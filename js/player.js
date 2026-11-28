@@ -648,6 +648,9 @@ export class Player {
     // zoomed in (the magnifier): the hand drops down out of the picture, so it isn't a giant hand filling the view
     if (this.zoomK > 1.02) g.position.y -= 0.3 * Math.min(1, (this.zoomK - 1) / 0.8);
     if (this.handAway) g.position.y -= 0.3;      // (something big held in both arms: the hand's out of the way under it)
+    // holding someone (or something heavy by a point on it): the hand's AT that point, closed round it, not down by your side
+    if (this.gripWorld) { this.camera.updateMatrixWorld(true); const lp = this.camera.worldToLocal(_v.copy(this.gripWorld)); g.position.lerp(lp, this.gripLerp = Math.min(1, (this.gripLerp || 0) + dt * 8)); g.rotation.set(FLAT_REST - 0.6, 0.6, -0.4); }
+    else this.gripLerp = 0;
     if (this.flatHandModel.ready) { const c = f.held ? holdTransform(f.held.type, 'right').curl : (this.extraCurl ?? 0.35); for (const n in this.flatHandModel.curl) this.flatHandModel.curl[n] += (c - this.flatHandModel.curl[n]) * 0.3; this.flatHandModel.update(); }
     if (f.held && f.held.dead) f.held = null;
   }

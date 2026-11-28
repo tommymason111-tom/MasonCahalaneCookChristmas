@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import { sweep } from '../sweep.js';
 import { gripFor, shapeOf, frameQ } from './grips.js';
+import { hitWord } from './hitwords.js';
 const AXV = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)], ZP = new THREE.Vector3(0, 0, 1), YP = new THREE.Vector3(0, 1, 0);
 const _sw = {};
 
@@ -47,6 +48,8 @@ export class Loose {
     const groups = new Map();
     for (const e of entries) { e.parts = []; e.mesh.updateMatrixWorld(true);
       e.mesh.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || o.isBatchedMesh || Array.isArray(o.material) || !o.visible || !o.geometry || !o.geometry.attributes.position) return;
+        if (o.geometry.attributes.uv && !o.material.map) return;
+        if (o.children.some(ch => ch.isObject3D)) return;      // (hiding a mesh hides everything on it: a frame's photo is its child)      // (a textured part still waiting for its picture (a level swaps the material in when the texture's ready): left as it is, or the batch would draw it plain grey for ever)
         const g = o.geometry, sig = o.material.uuid + '|' + (g.index ? 'i' : 'n') + '|' + Object.keys(g.attributes).sort().map(k => k + g.attributes[k].itemSize + (g.attributes[k].normalized ? 'n' : '')).join(',') + '|' + o.castShadow + o.receiveShadow;
         let gr = groups.get(sig); if (!gr) groups.set(sig, gr = { mat: o.material, list: [] }); gr.list.push({ e, o }); }); }
     for (const { mat, list } of groups.values()) {
@@ -60,6 +63,29 @@ export class Loose {
       this.g.scene.add(bm); (this.batches || (this.batches = [])).push(bm);
     }
   }
+  // things that move but are never picked up (the doors, drawers and cupboard fronts that open): drawn together the same
+  // way, each copy following its own mesh as it swings or slides (checked every frame: only the ones that moved are sent)
+  batchMovers(groups) {
+    const bym = new Map();
+    for (const gr of groups) { if (!gr) continue; gr.updateMatrixWorld(true);
+      gr.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || o.isBatchedMesh || Array.isArray(o.material) || !o.visible || !o.geometry || !o.geometry.attributes.position || o.material.transparent) return;
+        if (o.geometry.attributes.uv && !o.material.map) return;
+        if (o.children.some(ch => ch.isObject3D)) return;      // (hiding a mesh hides everything on it: a frame's photo is its child)
+        const g = o.geometry, sig = o.material.uuid + '|' + (g.index ? 'i' : 'n') + '|' + Object.keys(g.attributes).sort().map(k => k + g.attributes[k].itemSize).join(',') + '|' + o.castShadow + o.receiveShadow;
+        let l = bym.get(sig); if (!l) bym.set(sig, l = { mat: o.material, list: [] }); l.list.push(o); }); }
+    this.movers = this.movers || [];
+    for (const { mat, list } of bym.values()) {
+      if (list.length < 2) continue;
+      const geos = new Map(); let nv = 0, ni = 0;
+      for (const o of list) if (!geos.has(o.geometry)) { geos.set(o.geometry, -1); nv += o.geometry.attributes.position.count; ni += o.geometry.index ? o.geometry.index.count : 0; }
+      const bm = new THREE.BatchedMesh(list.length, nv, Math.max(1, ni), mat);
+      for (const g of geos.keys()) geos.set(g, bm.addGeometry(g));
+      for (const o of list) { const id = bm.addInstance(geos.get(o.geometry)); bm.setMatrixAt(id, o.matrixWorld); this.movers.push({ bm, id, o, m: o.matrixWorld.clone() }); o.visible = false; }
+      bm.castShadow = list[0].castShadow; bm.receiveShadow = list[0].receiveShadow; bm.userData.live = true; bm.name = 'mover-batch'; bm.frustumCulled = false; bm.perObjectFrustumCulled = true;
+      this.g.scene.add(bm);
+    }
+  }
+  updateMovers() { if (!this.movers) return; for (const mv of this.movers) { const o = mv.o; o.updateWorldMatrix(true, false); if (!o.matrixWorld.equals(mv.m)) { mv.m.copy(o.matrixWorld); mv.bm.setMatrixAt(mv.id, mv.m); } } }
   unbatch(e) { for (const p of e.parts || []) { p.bm.setVisibleAt(p.id, false); p.o.visible = true; } e.parts = []; }
   isPicture(e) { return !!e && (e.kind === 'picture' || /photo|frame|picture/i.test(e.name || '')); }
   // world centre of a prop (its mesh origin can be anywhere)
@@ -82,6 +108,7 @@ export class Loose {
   }
   // pick it up (phone / computer)
   grab(e) {
+    if (!e) return;
     if (this.held) this.drop();
     const g = this.g, p = g.player; p.flatDrop && p.flatDrop();
     this.take(e); this.held = e; this.looking = false; this.lookYaw = this.lookPitch = 0;
@@ -145,6 +172,7 @@ export class Loose {
   }
   update(dt) {
     if (this.n !== (this.g.room.loose ? this.g.room.loose.length : 0)) this.refresh();
+    this.updateMovers();
     const g = this.g, p = g.player, cam = g.camera;
     // in your hand (phone / computer): in its grip in the on-screen hand (both arms for something big), or up close (LOOK)
     const e = this.held;
@@ -181,7 +209,7 @@ export class Loose {
         (f.hit || (f.hit = new Set())).add(who);
         const m = f.mass || 0.3, k = m * (m >= 1 ? 6 : 3.5) * (who.id === 'michael' ? 0.6 : 1);      // (a mug: a bonk and a word; a chair or a spade: over they go)      // (Michael's wobbly: only a proper whack knocks him down)
         const res = who.hitBy(part, c.clone(), f.vel.clone().multiplyScalar(k), false);
-        g.sfx(res === 'ko' ? 'punch' : 'bonk', c, res === 'ko' ? 1 : 0.6); g.words.show(res === 'ko' ? ['WALLOP!', 'DOOF!', 'BONK!'][Math.floor(Math.random() * 3)] : 'BONK!', c.clone().add({ x: 0, y: 0.3, z: 0 }), res === 'ko' ? '#ff5a36' : '#ff9a36', res === 'ko' ? 0.24 : 0.16, 1.1);
+        const hw = hitWord(res === 'ko' ? 'heavy' : spd * m > 2 ? 'medium' : 'light', (f.kind || '') + ' ' + (f.name || '')); g.sfx(hw.sfx, c, hw.vol); g.words.show(hw.text, c.clone().add({ x: 0, y: 0.3, z: 0 }), hw.color, hw.size, 1.1);
         f.vel.multiplyScalar(-0.25); break; }
       const gy = this.groundAt(c.x, c.z, c.y - f.halfY), q = f.mesh.quaternion.clone();
       if (f.spin && f.spin.lengthSq() > 1e-4) { _q2.setFromEuler(_e.set(f.spin.x * dt, f.spin.y * dt, f.spin.z * dt)); q.premultiply(_q2); }

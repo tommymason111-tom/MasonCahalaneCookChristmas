@@ -26,6 +26,7 @@ import { Teddy } from './teddy.js';
 import { Life } from './life.js';      // (the family getting on with their own day, and their everyday habits)
 import { Loose } from './loose.js';      // (the little things you can pick up: mugs, frames, cushions... room.loose)
 import { sweep } from '../sweep.js';
+import { hitWord } from './hitwords.js';      // (BOP! THWACK! WALLOP!: a different word each time)
 
 addChristmasFood();
 // the family join the squad list, so they're built exactly like Ronnie Simulator's characters
@@ -147,7 +148,7 @@ const game = { touch: null, scene, camera, renderer, room, player, items, cast, 
 // claim(seat, who) / release(who) / taken(seat, who): Nan's seat in Feed Nan, Michael's sit-downs and yours all go through
 // here, and the family's own sit-downs (life.js) see yours in its seat list too, so nobody sits on anybody
 const SEATS = (() => { const all = [...(room.seats || []), ...((room.quiz && room.quiz.seats) || []), ...(room.quiz && room.quiz.host ? [room.quiz.host] : []), ...((room.dinner && room.dinner.seats) || [])], out = [];
-  for (const s of all) if (s && isFinite(s.x) && !out.some(o => Math.hypot(o.x - s.x, o.z - s.z) < 0.15)) out.push({ x: s.x, z: s.z, yaw: s.yaw || 0, h: s.h || 0.47 }); return out; })();
+  for (const s of all) if (s && isFinite(s.x) && !out.some(o => Math.hypot(o.x - s.x, o.z - s.z) < 0.15)) out.push({ x: s.x, z: s.z, yaw: s.yaw || 0, h: s.h || 0.47, id: s.id }); return out; })();
 const seatClaims = new Map();      // who -> seat
 const seats = {
   list: SEATS,
@@ -173,9 +174,10 @@ game.teddy = teddy;
 let life = null; try { life = new Life(game); } catch (e) { console.warn('life', e); }
 let loose = null; try { loose = new Loose(game); } catch (e) { console.warn('loose', e); }
 game.loose = loose;
+if (loose && room.doors && room.doors.length) try { loose.batchMovers(room.doors.map(d => d.group)); } catch (e) { console.warn('door batch', e); }      // (the doors, drawers and cupboard fronts: a few draw calls, not one each)
 // a chair (or stool) that's picked up stops being a seat till it's put down again, the right way up, wherever it lands
 if (loose) {
-  const seatRefs = (e) => { if (e.seatRefs) return e.seatRefs; const c = e.home || e.centre, r = (e.size || 0.5) * 0.6; return (e.seatRefs = e.kind === 'furniture' && c ? SEATS.filter(s => Math.hypot(s.x - c.x, s.z - c.z) < r).map(s => { s.home = s.home || { x: s.x, z: s.z, yaw: s.yaw }; return { s, dx: s.home.x - c.x, dz: s.home.z - c.z, yaw: s.home.yaw }; }) : []); };
+  const seatRefs = (e) => { if (e.seatRefs) return e.seatRefs; const c = e.home || e.centre, r = (e.size || 0.5) * 0.6, ids = e.seatIds || (e.seatId ? [e.seatId] : null); return (e.seatRefs = (ids || e.kind === 'furniture') && c ? SEATS.filter(s => ids ? ids.includes(s.id) : Math.hypot(s.x - c.x, s.z - c.z) < r).map(s => { s.home = s.home || { x: s.x, z: s.z, yaw: s.yaw }; return { s, dx: s.home.x - c.x, dz: s.home.z - c.z, yaw: s.home.yaw }; }) : []); };
   const lifeSeats = (s) => (game.life && game.life.seats || []).filter(o => Math.hypot(o.x - s.x, o.z - s.z) < 0.15);
   loose.onTake = (e) => { for (const { s } of seatRefs(e)) { if (seats.taken(s, 'me') && !s.gone && cast.some(c => c.seated && Math.hypot(c.rag.root.x - s.x, c.rag.root.z - s.z) < 0.45)) continue; for (const o of lifeSeats(s)) if (!o.who) o.who = 'gone'; s.gone = true; if (player.seat === s) player.standUp(); } };
   loose.onSettle = (e, dyaw) => { const refs = seatRefs(e); if (!refs.length) return; const c = loose.centreOf(e, new THREE.Vector3()), cs = Math.cos(dyaw), sn = Math.sin(dyaw);
@@ -266,8 +268,7 @@ function hits() {
     if (mode && mode.onHitWith && mode.onHitWith(c, it)) continue;      // (Feed Nan: she catches it)
     _a.copy(it.vel).multiplyScalar(it.def.mass * 6 * (c.id === 'michael' ? 0.6 : 1));      // (Michael's wobbly: only a proper whack knocks him down)
     const res = c.hitBy(part, it.pos, _a, false);
-    sfx('splat', it.pos, res === 'ko' ? 1 : 0.6);
-    words.show(res === 'ko' ? ['WALLOP!', 'SPLAT!', 'POW!'][Math.floor(Math.random() * 3)] : 'SPLAT!', it.pos.clone().add({ x: 0, y: 0.25, z: 0 }), res === 'ko' ? '#ff5a36' : '#ff9a36', res === 'ko' ? 0.25 : 0.16, 1.1);
+    { const hw = hitWord(res === 'ko' ? 'heavy' : it.vel.length() * it.def.mass > 1.5 ? 'medium' : 'light', it.type); sfx(hw.sfx, it.pos, hw.vol); words.show(hw.text, it.pos.clone().add({ x: 0, y: 0.25, z: 0 }), hw.color, hw.size, 1.1); }
     it.vel.multiplyScalar(-0.25); it.thrownByPlayer = false;
   }
 }
@@ -276,7 +277,7 @@ function slaps() {
   for (const h of player.hands) {
     if (!h.tracked || h.held || h.heldPart || h.speed < 1.4) continue;
     for (const c of cast) { if (mode && mode.noGrab && mode.noGrab(c)) continue; const part = c.partAt(h.pos, 0.09); if (!part) continue;      // (Nan's Hangry: no slapping Nan)
-      const res = c.slap(part, h.pos, h.vel); if (res) { sfx(res === 'ko' ? 'punch' : 'slap', h.pos, 1); words.show(res === 'ko' ? 'WALLOP!' : 'SLAP!', h.pos.clone().add({ x: 0, y: 0.25, z: 0 }), '#ff5a36', 0.2, 1); h.pulse(1, 80); }
+      const res = c.slap(part, h.pos, h.vel); if (res) { const hw = hitWord(res === 'ko' ? 'heavy' : h.speed > 2.5 ? 'medium' : 'light', 'hand'); sfx(hw.sfx, h.pos, hw.vol); words.show(hw.text, h.pos.clone().add({ x: 0, y: 0.25, z: 0 }), '#ff5a36', 0.2, 1); h.pulse(1, 80); }
       break; }
   }
 }
@@ -326,7 +327,7 @@ const touch = setupTouch({
       if (mode && mode.onTapPerson && mode.onTapPerson(c, part, ray)) return;      // (give Nan a sweet, fling someone)
       const pos = part.body.position; _b.set(pos.x, pos.y, pos.z);
       const res = c.slap(part, _b, _a.copy(ray.direction).multiplyScalar(4.2));
-      if (res) { sfx(res === 'ko' ? 'punch' : 'slap', _b, 1); words.show(res === 'ko' ? 'WALLOP!' : 'NUDGE!', _b.clone().add({ x: 0, y: 0.3, z: 0 }), '#ff5a36', 0.22, 1); }
+      if (res) { const hw = res === 'ko' ? hitWord('heavy', 'hand') : { text: 'NUDGE!', sfx: 'slap', vol: 0.8 }; sfx(hw.sfx, _b, hw.vol); words.show(hw.text, _b.clone().add({ x: 0, y: 0.3, z: 0 }), '#ff5a36', 0.22, 1); }
       return;
     }
     if (!best) return;

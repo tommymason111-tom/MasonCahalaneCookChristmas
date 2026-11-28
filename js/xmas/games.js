@@ -194,6 +194,7 @@ export class Fling {
     this.cur = this.queue.find(c => !this.thrown.has(c)) || null;
     if (!this.cur) { this.finishing = 1.6; return; }
     const at = this.at(-this.lane.runup + 1.1, 0.5); this.pick = { x: at.x, z: at.z };
+    this.popTo(this.cur, at.x, at.z, Math.atan2(this.lane.origin.x - at.x, this.lane.origin.z - at.z));      // (straight there, facing you: nobody walks in Fling)
     this.g.hud.toast(`${this.cur.fam ? this.cur.fam.emoji || '' : ''} ${this.cur.name} is up! GRAB them.`.trim(), 2.5);
     this.cur.say(['Be gentle with me!', 'Oh no. Not me.', 'Go on then, I trust you.', 'Mind the shed!'][Math.floor(Math.random() * 4)], 3);
   }
@@ -231,6 +232,13 @@ export class Fling {
     g.words.show(foul ? 'OVER THE LINE!' : big ? 'MEGA FLING!' : timing > 0.8 ? 'PERFECT TIMING!' : 'FLING!', c.pos.clone().add({ x: 0, y: 1, z: 0 }), foul ? '#ff7a7a' : '#ff5a36', 0.28, 1.2);
     this.launched(c, foul);
   }
+  // somewhere in a puff: no walking, no getting stuck
+  popTo(c, x, z, yaw) {
+    if (!c || c.down || c.rag.mode !== 'anim') return;
+    const g = this.g, fy = g.room.floorAt ? g.room.floorAt(x, z) || 0 : 0;
+    if (Math.hypot(c.rag.root.x - x, c.rag.root.z - z) > 0.6) { g.crumbs.burst(c.pos.clone(), ['#ffffff', '#e8eef6', '#ffd27a'], 18, 1.2); g.crumbs.burst(new THREE.Vector3(x, fy + 0.9, z), ['#ffffff', '#e8eef6', '#ffd27a'], 22, 1.4); g.sfx('whoosh', null, 0.35); }
+    c.state = 'idle'; c.glide = null; c.seated = false; c.rag.placeAt(x, z, yaw); c.faceYaw = yaw;
+  }
   later(t, fn) { (this.timers || (this.timers = [])).push({ t, fn }); }      // (in game time: paused with the game)
   launched(c, foul) { this.flying = { c, t: 0, still: 0, foul }; }
   update(dt) {
@@ -239,14 +247,15 @@ export class Fling {
     // your speed down the lane (the run-up), smoothed
     if (this.lastHead) { const vs = Math.hypot(p.head.x - this.lastHead.x, p.head.z - this.lastHead.z) / Math.max(dt, 1e-3); this.speed += (Math.min(8, vs) - this.speed) * Math.min(1, dt * 6); }
     (this.lastHead || (this.lastHead = new THREE.Vector3())).copy(p.head);
+    for (const q of this.queue || []) if (q.popAt > 0 && (q.popAt -= dt) <= 0) { if (q.down || q.rag.mode !== 'anim') q.popAt = 0.5; else if (q.spot) this.popTo(q, q.spot.x, q.spot.z, Math.atan2(-this.lane.side.x, -this.lane.side.z)); }
     if (this.timers) for (let i = this.timers.length - 1; i >= 0; i--) { const tm = this.timers[i]; if ((tm.t -= dt) <= 0) { this.timers.splice(i, 1); tm.fn(); } }
     for (const sg of this.signs) if (sg.userData.grow < 1) { const k = sg.userData.grow = Math.min(1, sg.userData.grow + dt * 2.5); sg.scale.setScalar(k < 1 ? Math.max(0.01, Math.sin(k * Math.PI * 0.62) / Math.sin(Math.PI * 0.62)) : 1); }      // (the signs pop up out of the grass)
     if (this.finishing != null) { if ((this.finishing -= dt) <= 0) { this.finishing = null; this.finish(); } return; }
     // whoever's up waits at the front, facing you; the rest stand in the queue
-    for (const c of this.queue) { if (c === this.cur || c.down || c.state !== 'idle') continue; if (c.spot && Math.hypot(c.rag.root.x - c.spot.x, c.rag.root.z - c.spot.z) > 0.25) c.backTo(c.spot.x, c.spot.z, Math.atan2(-l.side.x, -l.side.z)); }
+    for (const c of this.queue) { if (c === this.cur || c.down || c.state === 'grabbed' || c.rag.mode !== 'anim') continue; if (c.spot && Math.hypot(c.rag.root.x - c.spot.x, c.rag.root.z - c.spot.z) > 0.25 && !(c.popAt > 0)) this.popTo(c, c.spot.x, c.spot.z, Math.atan2(-l.side.x, -l.side.z)); }
     const c = this.cur;
     if (c && !this.carry && !this.flying) {
-      if (c.state === 'idle' && !c.down) { c.faceYaw = Math.atan2(p.head.x - c.pos.x, p.head.z - c.pos.z); if (Math.hypot(c.rag.root.x - this.pick.x, c.rag.root.z - this.pick.z) > 0.3) c.backTo(this.pick.x, this.pick.z, c.faceYaw); }
+      if (c.state === 'idle' && !c.down) { c.faceYaw = Math.atan2(p.head.x - c.pos.x, p.head.z - c.pos.z); if (Math.hypot(c.rag.root.x - this.pick.x, c.rag.root.z - this.pick.z) > 0.3) this.popTo(c, this.pick.x, this.pick.z, c.faceYaw); }
     }
     // VR: grabbed by hand (any of the queue), and let go = launched (foot over the line: no throw)
     if (!this.carry && !this.flying) for (const q of this.queue) { if (this.thrown.has(q)) continue;
@@ -265,6 +274,8 @@ export class Fling {
       const f = this.flying, fc = f.c; f.t += dt;
       const pp = fc.rag.pos('pelvis', _w); let sp = 0; for (const pt of fc.rag.list) { const v = pt.body.velocity; sp = Math.max(sp, Math.hypot(v.x, v.y, v.z)); }
       f.still = sp < 0.6 ? f.still + dt : 0;
+      // a long fling: your view follows them down the lane (on a screen: turning a headset's view for you would make you ill)
+      if (!xr && f.t > 0.3) { const dx = pp.x - p.head.x, dz = pp.z - p.head.z; if (dx * dx + dz * dz > 25) { const want = Math.atan2(-dx, -dz) - p.rig.rotation.y; let d = want - p.flatYaw; d = Math.atan2(Math.sin(d), Math.cos(d)); p.flatYaw += d * Math.min(1, dt * 3); p.flatPitch += (-0.12 - p.flatPitch) * Math.min(1, dt * 3); } }
       if ((f.still > 0.5 && f.t > 1) || f.t > 7 || (f.t > 1 && fc.state !== 'ko' && fc.state !== 'grabbed')) this.landed(f, f.rest || pp.clone());
       if (fc.state === 'ko' && f.still > 0.2 && !f.rest) f.rest = pp.clone();      // (where they first came to rest, before they get up)
     }
@@ -290,7 +301,7 @@ export class Fling {
       g.hud.board(this.results.slice().sort((a, b) => b.d - a.d));
     }
     c.active = false; this.cur = null;
-    this.later(2.6, () => { if (c.spot) c.goTo(c.spot.x, c.spot.z, 1); });
+    c.popAt = 2.6;      // (back in the queue in a puff once they're up: see update)
     this.later(1.3, () => { this.toStart(); this.next(); });
   }
   // a little sign in the grass where they landed: their name and how far, facing back up the lane
@@ -345,14 +356,16 @@ export class Carry {
   }
   // where you hold them: out in front, at shoulder height, a little to the right (so you can see the line past them)
   holdPoint(out) { const p = this.g.player; _w.set(p.fwd.x, 0, p.fwd.z).normalize(); return out.copy(p.head).addScaledVector(_w, 1.0).add({ x: -_w.z * 0.5, y: -0.28 + (p.jumpY || 0) * 0.5, z: _w.x * 0.5 }); }
-  drop() { const k = this.k; if (!k) return null; this.k = null; const w = this.g.physics.world; w.removeConstraint(k.joint); k.joint2 && w.removeConstraint(k.joint2); k.part.grabbed = false; return k; }
+  drop() { const k = this.k; if (!k) return null; this.k = null; this.g.player.gripWorld = null; this.g.player.extraCurl = null; const w = this.g.physics.world; w.removeConstraint(k.joint); k.joint2 && w.removeConstraint(k.joint2); k.part.grabbed = false; return k; }
   // let go of them flying: (dx, dz) a direction along the ground, v its speed, up the upward speed
   launch(dx, dz, v, up) { const k = this.drop(); if (!k) return null; const c = k.c; for (const pt of c.rag.list) pt.body.velocity.set(dx * v, up, dz * v); c.released(); return c; }
   update(dt) {
-    const k = this.k; if (!k) return;
+    const k = this.k, p = this.g.player; if (!k) { if (p.gripWorld) { p.gripWorld = null; p.extraCurl = null; } return; }
+    // your hand's on them: on the collar (the top of the chest, the near side), fingers closed round it
+    const cb0 = k.part.body.position; (p.gripWorld || (p.gripWorld = new THREE.Vector3())).set(cb0.x, cb0.y + 0.12, cb0.z); p.extraCurl = 0.9;
     this.holdPoint(_v); const cb = this.carryBody, idt = 1 / Math.max(dt, 1e-3);
     cb.velocity.set((_v.x - cb.position.x) * idt, (_v.y - cb.position.y) * idt, (_v.z - cb.position.z) * idt); cb.position.set(_v.x, _v.y, _v.z);
-    if (k.c.state !== 'grabbed') this.drop();
+    if (k.c.state !== 'grabbed') { this.drop(); p.gripWorld = null; p.extraCurl = null; }
   }
 
 }
