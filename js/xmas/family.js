@@ -105,10 +105,19 @@ export const FAMILY = {
       michael: ['Michael.', 'MICHAEL.', 'Michael, leave it.', 'For God\'s sake, Michael.', "Don't encourage him, Paul."],
       right: ['Yes! Thank you! I KNEW it.', 'See, Karen? I\'m the clever one.'], wrong: ['Michael wrote that.', "That's Michael's handwriting."],
       hit: ['I\'ve been on my feet all week!', 'Oi! I work at Asda, I\'ll get you barred!'], slap: ['MICHAEL! Was that you?'], grabbed: ['Put me down! Karen, tell your son!'], launched: ['MICHAAAAEL—'],
+      // Teddy (teddy.js): said when he wanders off, when she finds him, a kiss, him eating off the floor, her sharing her dinner, you making a fuss of him
+      teddyLost: ['Where\'s Teddy? TEDDY!', 'Has anyone seen Teddy? He was RIGHT here!', 'TEDDY! Teddy, come to Mummy! Michael, where\'s the dog?', 'Who\'s left a door open? TEDDY!', 'Teddy? Teddy-bear? Oh my God, where is he?', 'Nobody move. Teddy\'s gone. TEDDY!'],
+      teddyFound: ['There you are! Don\'t you EVER do that to Mummy again.', 'Oh, thank God. Come here, you. Come HERE.', 'Teddy! Where\'ve you been? Look at your little face!', 'Found him! Panic over. Michael, panic over.', 'Were you sniffing about? Were you? Mummy was worried sick.'],
+      teddyKiss: ['Give Mummy a kiss. On the lips. Mwah!', 'Who\'s a good boy? You are. Mwah!', 'Mwah! Oh, he loves his mummy.', 'Kisses for Mummy! Mwah mwah mwah.', 'Ooh, that\'s a big kiss. That\'s turkey breath, that.'],
+      teddyAte: ['Teddy! Is that a pig in blanket? ...Go on then, it\'s Christmas.', 'He\'s had a roastie off the floor. Five second rule. For dogs it\'s ten.', 'Good boy, you eat that up. Don\'t tell Karen.', 'Who dropped that? Teddy\'s tidying up. Good boy!', 'He\'s helping with the clearing up. He\'s better than Michael.'],
+      teddyNo: ['Not the chocolate, Teddy! Chocolate\'s bad for dogs!', 'Teddy, leave it! That\'s got raisins in!', 'NO, Teddy. That\'s Nan\'s.'],
+      teddyFed: ['Go on, have a bit of Mummy\'s turkey. And a bit more.', 'Sit. Good boy. Have some of Mummy\'s dinner.', 'One more bit. One more. Oh, have the plate.', 'Teddy, have a sip of Mummy\'s drink. Just a sip. It\'s Christmas.', 'Look at his little face. How can you say no to that face?'],
+      teddyPet: ['Aww, he likes you! He doesn\'t like everyone. He likes everyone.', 'Gentle with him! He\'s only little.', 'Look at his tail going! He loves a fuss.', 'Mind his ears, I\'ve just had him groomed.', 'He\'s showing off now. Aren\'t you? Aren\'t you, Teddy?'],
     },
   },
   michael: {
     name: 'Michael', role: "Lisa's husband · retired postman", team: 'cahalane', color: '#d35400', voicePitch: 0.8, emoji: '✉️', heavy: true,
+    prop: 'stick', walkMul: 0.82, steady: 1,      // (his walking stick, in his right hand, and a slower, steadier walk: js/xmas/stick.js)
     model: './assets/family/michael.glb', modelBody: { h: H.michael, fit: true, girth: 1.15, bind: PROC_BINDS.michael.bind },
     blurb: "Lisa's husband. Retired postman, gets about with his stick, still can't walk past a letterbox, and will tell you about his mum whether you ask or not.",
     banks: {
@@ -120,6 +129,8 @@ export const FAMILY = {
         'My mum\'s doing Christmas on her own. Her choice. She chose that.', 'Has anyone seen my stick? ...Teddy\'s got my stick.', 'Jimmy, pass us my stick, son. No, the stick. That\'s the remote.'],
       right: ['Signed, sealed, DELIVERED!', 'First class answer, that.'], wrong: ['Must\'ve got lost in the post.', "That's Lisa's fault."],
       hit: ['Oi! I\'ve had worse from a Jack Russell.', 'Return to sender!'], slap: ['Lisa! He hit me! LISA!'], grabbed: ['Handle with care! FRAGILE!'], launched: ['AIRMAAAAIL—'],
+      stick: ['There we go. Me and my stick, back in business.', 'Got it. Don\'t worry, I\'m alright.', 'Where\'d you go? There you are.'],
+      stickFetch: ['Teddy! Good lad. Give it here. Ta, mate.', 'He\'s brought my stick! Better than Jimmy, this dog.', 'Ta, Teddy. Now let go. Let GO. Teddy.', 'Good boy! Lisa, he fetched my stick! He\'s never fetched anything for you.'],
     },
   },
   sophie: {

@@ -325,8 +325,9 @@ export class Gait {
     const r = this.r, c = this.c, P = r.pose, kH = this.kH, run = this.run, spr = this.spr, mw = this.moveW, h = this.heavy;
     const ph = this.ph, m = this.duty * 0.5, cyc = Math.cos(TAU * ph), side = Math.cos(TAU * (ph - m)), dbl = Math.cos(2 * TAU * (ph - m));
     // the pelvis: twists with the legs, drops on the swinging side, tips forward with speed (and a belly makes it all bigger)
-    const pYaw = -mix3(5, 7, 9, run, spr) * D * cyc * mw;
-    const obl = mix3(4, 6, 5, run, spr) * D * (1 + h) * side * mw - this.shift * 0.045 * (1 - mw);
+    const stdy = 1 - 0.35 * clamp(c.steady || 0, 0, 1);      // (a steadier walk: less twist and drop of the hips, e.g. Michael with his stick)
+    const pYaw = -mix3(5, 7, 9, run, spr) * D * cyc * mw * stdy;
+    const obl = mix3(4, 6, 5, run, spr) * D * (1 + h) * side * mw * stdy - this.shift * 0.045 * (1 - mw);
     const ck = clamp(c.crouchK || 0, 0, 1);      // (crouched: set by a mode, e.g. Search & Destroy; the hips go down, the feet stay planted, so the knees bend)
     const tilt = (mix3(2, 7, 12, run, spr) + mix3(1.5, 2.5, 3, run, spr) * dbl) * D * mw + 22 * D * ck;
     const roll = -this.bank;
@@ -353,7 +354,7 @@ export class Gait {
     // the arms: opposite to the legs (a touch behind them), out round a belly; elbows bend more the faster, most when the
     // arm's forward (hand up by the chin at a sprint, down by the hip at the back)
     const ca = Math.cos(TAU * (ph - mix3(-0.05, -0.15, -0.19, run, spr))),      // (the arm's furthest back as its thigh's furthest forward: late in the swing, and later the faster)
-      A = mix3(20, 32, 50, run, spr) * D * mw * (1 - 0.25 * h), mean = mix3(-2, 3, -3, run, spr) * D * mw;
+      A = mix3(20, 32, 50, run, spr) * D * mw * (1 - 0.25 * h) * (1 - 0.3 * clamp(c.steady || 0, 0, 1)), mean = mix3(-2, 3, -3, run, spr) * D * mw;
     const eB = mix3(22, 82, 92, run, spr) * D, eV = mix3(12, 10, 20, run, spr) * D, ab = mix3(8, 12, 10, run, spr) * D + 28 * D * h;
     const st = Math.sin(thor), ct = Math.cos(thor), lean = this.lean * 0.6, sl = Math.sin(lean), cl = Math.cos(lean);
     for (const S of SIDES) {

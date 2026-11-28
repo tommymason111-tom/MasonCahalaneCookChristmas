@@ -1,0 +1,227 @@
+// MICHAEL'S WALKING STICK: a dark wooden cane with a crook handle and a rubber tip, in his right hand.
+//
+// Walking, the tip goes with his LEFT leg (the opposite leg, the way you're taught to use a stick): planted on the floor
+// beside his right foot while the left foot's down, swung forward with the left leg, planted again as it lands. Stood
+// still (or talking), it's planted by his right foot with his hand on the crook. Sat down, it's leant against his seat.
+// Knocked over, it falls out of his hand (flies, if he does) and lies on the floor; when he's up he bends down and picks
+// it up, or, if it's gone a long way, Teddy fetches it for him (teddy.js), or he walks over for it.
+//
+// The arm is posed with two-bone IK onto the crook before the body is drawn (arm(), from SquadMember.afterPose), and the
+// stick placed from where the hand really is after (place(), from afterUpdate). Nothing is allocated per frame.
+import * as THREE from 'three';
+import { FLOOR } from '../ragdoll.js';
+import { nearBlockers } from '../perf.js';
+
+const R = 0.04;          // the crook's radius
+const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _d = new THREE.Vector3(), _e = new THREE.Vector3();
+const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _m = new THREE.Matrix4();
+const _x = new THREE.Vector3(), _y = new THREE.Vector3(), _z = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
+const floorAt = (x, z) => (FLOOR.at ? FLOOR.at(x, z) : 0);
+
+// the cane: origin at the top of the crook (where the palm goes), the shaft down local -Y (behind the crook, at z = -R),
+// the hook curling forward (+Z). The shaft is a unit cylinder scaled to the length each frame
+function makeStickMesh() {
+  const g = new THREE.Group();
+  const wood = new THREE.MeshLambertMaterial({ color: 0x3b2414 }), rubber = new THREE.MeshLambertMaterial({ color: 0x111111 }), band = new THREE.MeshLambertMaterial({ color: 0xb08d57 });
+  const crook = new THREE.Mesh(new THREE.TorusGeometry(R, 0.0115, 7, 14, Math.PI), wood);
+  crook.rotation.y = Math.PI / 2; crook.position.y = -R;                 // (a half ring in the YZ plane: from the shaft at z = -R, up over the top, down to z = +R)
+  const lip = new THREE.Mesh(new THREE.CylinderGeometry(0.0105, 0.0095, 0.04, 7), wood);
+  lip.position.set(0, -R - 0.02, R);
+  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.0128, 0.0128, 0.018, 8), band);
+  collar.position.set(0, -R - 0.012, -R);
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.0115, 0.0098, 1, 8), wood);
+  const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.0135, 0.015, 0.04, 8), rubber);
+  g.add(crook, lip, collar, shaft, tip);
+  g.userData = { shaft, tip };
+  for (const o of g.children) { o.castShadow = true; }
+  return g;
+}
+
+export class Stick {
+  constructor(c) {
+    this.c = c; this.mesh = makeStickMesh(); c.scene.add(this.mesh);
+    this.mode = 'hand';            // hand | fall | lying | pickup | lean | teddy
+    this.tip = new THREE.Vector3(); this.tipSet = false;
+    this.grip = new THREE.Vector3();                     // where the hand's aiming the crook (world)
+    this.len = 0.82;                                     // crook top to tip: worked out from his arm once his model's in
+    this.vel = new THREE.Vector3(); this.spin = new THREE.Vector3(); this.t = 0;
+    this.from = { p: new THREE.Vector3(), q: new THREE.Quaternion() };
+    this.lie = new THREE.Quaternion();
+    this.waitT = 0;
+    this.setLen(this.len);
+  }
+  dispose() { this.c.scene.remove(this.mesh); }
+  get pos() { return this.mesh.position; }
+  setLen(L) { const u = this.mesh.userData, s = Math.max(0.3, L - R - 0.03); u.shaft.scale.y = s; u.shaft.position.set(0, -R - 0.02 - s / 2, -R); u.tip.position.set(0, -R - 0.02 - s - 0.005, -R); this.shaftL = L; }
+  holding() { const c = this.c, s = c.state; return this.mode === 'hand' && !c.down && !c.seated && c.rag.mode !== 'ragdoll' && (s === 'idle' || s === 'enter' || s === 'walk'); }
+
+  // a point on a body part, from where the physics has it now (bind point p, in metres on the model)
+  partPoint(name, p, out) { const part = this.c.rag.parts[name], b = part.body; _q.set(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w); return out.copy(p).sub(part.def.center).applyQuaternion(_q).add(_e.set(b.position.x, b.position.y, b.position.z)); }
+
+  // where the tip goes this frame (world): beside his right foot, level with his left one, lifted as the left leg swings
+  tipTarget(out) {
+    const c = this.c, r = c.rag, kH = r.height / 1.68, yaw = r.yaw, s = Math.sin(yaw), co = Math.cos(yaw), g = c.gait;
+    let fx = r.root.x, fz = r.root.z, lift = 0;
+    if (g && g.feet) { const ft = g.feet[0];      // (feet[0] is the left)
+      if (ft.stance) { fx = ft.px; fz = ft.pz; } else { fx = ft.ax; fz = ft.az; lift = Math.max(0, Math.min(0.07, (ft.ay - ft.py) * 0.7)); }
+      // (from the left foot across to the right of the right foot; the left foot's out at +x)
+      const lx = (fx - r.root.x) * co - (fz - r.root.z) * s;       // (how far left of the middle the left foot is)
+      const side = 0.27 * kH + lx, fwd = 0.07 * kH;
+      out.set(fx - co * side + s * fwd, 0, fz + s * side + co * fwd);
+    } else out.set(fx - co * 0.27 * kH + s * 0.07 * kH, 0, fz + s * 0.27 * kH + co * 0.07 * kH);
+    out.y = floorAt(out.x, out.z) + lift;
+    return out;
+  }
+
+  // ---- before the body's drawn: the right arm onto the crook (two-bone IK, in the body's own turned frame) ----
+  arm(dt) {
+    const c = this.c, r = c.rag;
+    if (!r.mesh || !this.holding()) { this.tipSet = false; return; }
+    const P = r.parts, ua = P.uArmR, la = P.lArmR;
+    const L1 = ua.def.a.distanceTo(ua.def.b);
+    const S = this.partPoint('uArmR', ua.def.a, _a); S.x += r.moveVel.x * dt; S.z += r.moveVel.z * dt;
+    const E = this.partPoint('lArmR', la.def.a, _b), H = r.grip('lArmR', _c), L2 = Math.max(0.15, E.distanceTo(H));
+    // (the stick's length: his hand on the crook with the elbow a little bent, the way a stick's meant to be measured)
+    if (!this.measured) { this.measured = true; const sy = ua.def.a.y; this.len = THREE.MathUtils.clamp(sy - Math.sqrt(Math.max(0.01, (0.93 * (L1 + L2)) ** 2 - 0.012)) - 0.01, 0.62, 1.0); this.setLen(this.len); }
+    const T = this.tipTarget(_d);
+    if (!this.tipSet) { this.tip.copy(T); this.tipSet = true; } else this.tip.lerp(T, 1 - Math.exp(-dt * 30));
+    const yaw = r.yaw, s = Math.sin(yaw), co = Math.cos(yaw);
+    // the crook straight above the tip (a touch forward of the shaft: the hook's in front)
+    const G = this.grip.set(this.tip.x + s * R * 0.5, this.tip.y + this.len, this.tip.z + co * R * 0.5);
+    if (this.tip.y > floorAt(this.tip.x, this.tip.z) + 0.005) G.y -= (this.tip.y - floorAt(this.tip.x, this.tip.z)) * 0.6;      // (lifting it: mostly the stick swinging, not the hand)
+    // into his turned frame
+    const vx = G.x - S.x, vy = G.y - S.y, vz = G.z - S.z;
+    let lx = vx * co - vz * s, ly = vy, lz = vx * s + vz * co;
+    let d = Math.hypot(lx, ly, lz); const dMax = (L1 + L2) * 0.995;
+    if (d < 0.05) return;
+    lx /= d; ly /= d; lz /= d; d = Math.min(d, dMax);
+    // the elbow points back and a little out (his right is -x here)
+    let px = -0.25, py = -0.1, pz = -1; const pd = px * lx + py * ly + pz * lz; px -= pd * lx; py -= pd * ly; pz -= pd * lz; const pl = Math.hypot(px, py, pz) || 1; px /= pl; py /= pl; pz /= pl;
+    const cosA = THREE.MathUtils.clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1), sinA = Math.sqrt(1 - cosA * cosA);
+    const ux = lx * cosA + px * sinA, uy = ly * cosA + py * sinA, uz = lz * cosA + pz * sinA;
+    let wx = lx * d - ux * L1, wy = ly * d - uy * L1, wz = lz * d - uz * L1; const wl = Math.hypot(wx, wy, wz) || 1;
+    r.aim('uArmR', ux, uy, uz); r.aim('lArmR', wx / wl, wy / wl, wz / wl);
+  }
+
+  // the stick placed from its crook (at `g`) pointing at the tip (`t`), the hook facing `yaw`
+  orient(g, t, yaw) {
+    _y.subVectors(g, t); const L = _y.length(); if (L < 1e-4) return; _y.divideScalar(L);
+    _z.set(Math.sin(yaw), 0, Math.cos(yaw)); _z.addScaledVector(_y, -_z.dot(_y)); if (_z.lengthSq() < 1e-6) _z.set(0, 0, 1); _z.normalize();
+    _x.crossVectors(_y, _z);
+    _m.makeBasis(_x, _y, _z); this.mesh.quaternion.setFromRotationMatrix(_m);
+    this.mesh.position.copy(g);
+    return L;
+  }
+
+  // ---- after the body's drawn: the stick where it is ----
+  place(dt) {
+    const c = this.c, r = c.rag, m = this.mesh, kH = r.height / 1.68;
+    m.visible = !!r.mesh && !c.benched;
+    if (!r.mesh) return;
+    // knocked over / picked up / flung: out of his hand it goes
+    if (c.down && (this.mode === 'hand' || this.mode === 'lean' || this.mode === 'pickup')) this.drop();
+    switch (this.mode) {
+      case 'hand': {
+        if (c.seated && !c.down) { this.mode = 'lean'; break; }
+        const hand = r.grip('lArmR', _a);
+        if (!this.tipSet) this.tipTarget(this.tip);
+        // the crook in his palm; the shaft from there to the tip (on the floor), with its length as made
+        _b.copy(this.tip); _b.x += Math.sin(r.yaw) * R; _b.z += Math.cos(r.yaw) * R;
+        const L = this.orient(hand, _b, r.yaw) || this.len; this.setLen(THREE.MathUtils.clamp(L, this.len * 0.85, this.len * 1.1));      // (the hand's a touch off the crook's spot: the tip still on the floor)
+        const hp = r.handPose && r.handPose.lArmR; if (hp && !(c.emote && c.emote.active)) hp.curl = 0.22;
+        break; }
+      case 'lean': {        // sat down: leant against the front of his seat, by his right knee
+        if (!c.seated || c.down) { if (!c.down) { this.startPickup(); } break; }
+        const yaw = r.yaw, s = Math.sin(yaw), co = Math.cos(yaw), rt = r.root, rx = -co, rz = s;
+        const tx = rt.x + rx * 0.33 * kH + s * 0.5 * kH, tz = rt.z + rz * 0.33 * kH + co * 0.5 * kH;
+        _b.set(tx, floorAt(tx, tz), tz);
+        _a.set(rt.x + rx * 0.36 * kH + s * 0.3 * kH, 0, rt.z + rz * 0.36 * kH + co * 0.3 * kH);
+        const hy = Math.sqrt(Math.max(0.1, this.len * this.len - _a.distanceToSquared(_c.set(tx, _a.y, tz))));
+        _a.y = _b.y + hy;
+        this.orient(_a, _b, yaw + 0.5); this.setLen(this.len);
+        const hp = r.handPose && r.handPose.lArmR; if (hp) hp.curl = 0;
+        break; }
+      case 'fall': this.fall(dt); break;
+      case 'lying':
+        if (!c.down && c.state === 'idle' && c.rag.mode === 'anim') {
+          const d = Math.hypot(m.position.x - r.root.x, m.position.z - r.root.z);
+          if (d < 1.25 * kH) this.startPickup();
+          else { this.mode = 'waitFetch'; this.waitT = 0; }      // (too far to reach: Teddy might bring it; teddy.js)
+        }
+        break;
+      case 'waitFetch':
+        if (c.down) { this.mode = 'lying'; break; }
+        this.waitT += dt;
+        // nobody's brought it: he goes and gets it himself
+        if (this.waitT > 9) { if (c.state === 'idle' && !c.down) { const d = Math.hypot(m.position.x - r.root.x, m.position.z - r.root.z);
+          if (d < 1.1 * kH) { this.startPickup(); c.active = this.wasActive ?? true; }
+          else if (this.waitT - (this.walkT || 0) > 2) { this.walkT = this.waitT; if (this.wasActive == null) this.wasActive = c.active; c.active = false; c.goTo(m.position.x, m.position.z, 0.8); } } }
+        break;
+      case 'teddy': break;          // in Teddy's mouth: he places it (teddy.js)
+      case 'pickup': this.pickup(dt); break;
+    }
+  }
+
+  // out of his hand: it keeps the hand's speed, tumbles, lands and lies flat
+  drop() {
+    const r = this.c.rag; this.mode = 'fall'; this.t = 0;
+    const v = r.vel('pelvis', this.vel).lerp(r.vel('lArmR', _d), 0.3); if (v.lengthSq() > 144) v.setLength(12);      // (it goes the way he goes: flung, it flies with him)
+    v.x += (Math.random() - 0.5) * 0.6; v.z += (Math.random() - 0.5) * 0.6; v.y += 0.6;
+    this.spin.set((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 2, (Math.random() - 0.5) * 6);
+    if (this.wasActive != null) { this.c.active = this.wasActive; this.wasActive = null; }
+    const hp = r.handPose && r.handPose.lArmR; if (hp) hp.curl = 0;
+  }
+  fall(dt) {
+    const m = this.mesh, p = m.position, b = this.c.room.bounds; this.t += dt;
+    if (this.landed == null) {
+      this.vel.y -= 9.8 * dt; const dr = Math.exp(-dt * 0.5); this.vel.x *= dr; this.vel.z *= dr; p.addScaledVector(this.vel, dt);
+      const w = this.spin.length(); if (w > 1e-4) { _q.setFromAxisAngle(_a.copy(this.spin).divideScalar(w), w * dt); m.quaternion.premultiply(_q); }
+      if (b) { p.x = THREE.MathUtils.clamp(p.x, b.x0 + 0.2, b.x1 - 0.2); p.z = THREE.MathUtils.clamp(p.z, b.z0 + 0.2, b.z1 - 0.2); }
+      // the lowest end on the floor: it lands
+      _b.set(0, -this.shaftL, -R).applyQuaternion(m.quaternion).add(p);
+      const f = floorAt(p.x, p.z);
+      if (Math.min(_b.y, p.y) < f + 0.02 || this.t > 4) {
+        this.landed = 0; this.from.q.copy(m.quaternion); this.from.p.copy(p);
+        // lying flat along whichever way it was pointing, the hook on its side
+        _y.set(0, 1, 0).applyQuaternion(m.quaternion); _y.y = 0; if (_y.lengthSq() < 1e-4) _y.set(1, 0, 0); _y.normalize();
+        _z.set(_y.z, 0, -_y.x); _x.crossVectors(_y, _z); _m.makeBasis(_x, _y, _z); this.lie.setFromRotationMatrix(_m);
+        // (the middle of the stick stays where it came down)
+        _c.set(0, -this.shaftL / 2, -R).applyQuaternion(m.quaternion).add(p);
+        // (not inside the furniture: out to the nearest side of anything it came down in)
+        for (const k of nearBlockers(this.c.room, _c.x, _c.z)) { const pd = 0.06; if (_c.x > k.x0 - pd && _c.x < k.x1 + pd && _c.z > k.z0 - pd && _c.z < k.z1 + pd) {
+          const dl = _c.x - k.x0 + pd, dr = k.x1 + pd - _c.x, dn = _c.z - k.z0 + pd, df = k.z1 + pd - _c.z, mn = Math.min(dl, dr, dn, df);
+          if (mn === dl) _c.x = k.x0 - pd; else if (mn === dr) _c.x = k.x1 + pd; else if (mn === dn) _c.z = k.z0 - pd; else _c.z = k.z1 + pd; this.vel.set(0, 0, 0); } }
+        this.restP = new THREE.Vector3(_c.x, f + 0.013, _c.z).addScaledVector(_y, this.shaftL / 2);
+        this.vel.y = 0;
+      }
+    } else {
+      this.landed += dt; const k = Math.min(1, this.landed / 0.3), e = k * k * (3 - 2 * k);
+      m.quaternion.slerpQuaternions(this.from.q, this.lie, e); p.lerpVectors(this.from.p, this.restP, e);
+      this.restP.x += this.vel.x * dt * (1 - e); this.restP.z += this.vel.z * dt * (1 - e); this.vel.multiplyScalar(Math.exp(-dt * 6));
+      if (k >= 1 && this.landed > 0.3) { this.landed = null; this.mode = 'lying'; }
+    }
+  }
+
+  // he bends down (stoopK, SquadMember.stoopPose) and it comes back up into his hand; also from Teddy's mouth
+  startPickup() {
+    this.mode = 'pickup'; this.t = 0; this.from.p.copy(this.mesh.position); this.from.q.copy(this.mesh.quaternion); this.landed = null;
+    if (this.c.seated) this.t = 0.5;      // (getting up out of a seat: it's right there)
+    this.c.nextMove = Math.max(this.c.nextMove || 0, 2.5);
+  }
+  pickup(dt) {
+    const c = this.c, r = c.rag, m = this.mesh; this.t += dt;
+    if (c.down) { this.drop(); return; }
+    const near = this.from.p.y < floorAt(this.from.p.x, this.from.p.z) + 0.3;      // (off the floor: he bends right down for it)
+    const T = 1.3, k = Math.min(1, this.t / T);
+    c.stoopK = near ? Math.sin(Math.min(1, k * 1.15) * Math.PI) * 0.85 : 0;
+    // where it's going: in his hand, tip on the floor
+    const hand = r.grip('lArmR', _a); this.tipTarget(this.tip); _b.copy(this.tip); _b.x += Math.sin(r.yaw) * R; _b.z += Math.cos(r.yaw) * R;
+    this.orient(hand, _b, r.yaw); this.setLen(this.len);
+    _q2.copy(m.quaternion);
+    const w = THREE.MathUtils.smoothstep(k, 0.3, 0.75);
+    m.quaternion.slerpQuaternions(this.from.q, _q2, w); m.position.lerpVectors(this.from.p, hand, w);
+    if (k >= 1) { c.stoopK = 0; this.mode = 'hand'; this.tipSet = false; if (c.banks && c.banks.stick && Math.random() < 0.6) c.say('stick', 3); }
+  }
+  // Teddy hands it back (teddy.js)
+  fromTeddy() { this.startPickup(); this.waitT = 0; if (this.wasActive != null) { this.c.active = this.wasActive; this.wasActive = null; } }
+}

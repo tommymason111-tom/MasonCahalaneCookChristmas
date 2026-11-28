@@ -15,6 +15,7 @@ import { sfx } from './audio.js';
 import { canvasTex, FONT } from './textures.js';
 import { seatInfo, sitLegs, seatArms, smoothPose } from './seating.js';
 import { playClip, fadeOut, poseAt } from './punteranims.js';
+import { Stick } from './xmas/stick.js';      // (Michael's walking stick: a prop with its own hold, planting, falling and picking up)
 
 const _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4(), _lq = new THREE.Quaternion(), _lx = new THREE.Vector3(1, 0, 0);
 // how long each signature move lasts (seconds)
@@ -615,7 +616,9 @@ export class SquadMember extends Character {
         this.rag.setMesh(buildBody(this.rag, def.look), new THREE.MeshLambertMaterial({ vertexColors: true }));
       });
     } else this.rag.setMesh(buildBody(this.rag, def.look), new THREE.MeshLambertMaterial({ vertexColors: true }));
-    if (def.look.prop) { this.prop = makeProp(def.look.prop, this.rag.height / 1.68); scene.add(this.prop); }
+    if (def.look.prop === 'stick') this.stick = new Stick(this);      // (a walking stick: held, planted with each step, leant on the seat, dropped and picked up: stick.js)
+    else if (def.look.prop) { this.prop = makeProp(def.look.prop, this.rag.height / 1.68); scene.add(this.prop); }
+    this.walkMul = def.walkMul || 1; this.steady = def.steady || 0;      // (a slower, steadier walk: Michael with his stick)
     this.stayPut = !!def.stayPut;      // (Aidan W: the knee. He doesn't walk anywhere)
     if (def.shoes) this.rag.wearShoes(def.shoes);
     this.ready = true;
@@ -627,6 +630,7 @@ export class SquadMember extends Character {
     this.rag.dispose();
     for (const o of [this.fx, this.bubble, this.prop, this.heldItem, ...this.stars]) if (o) this.scene.remove(o);
     if (this.extra) this.extra.forEach(o => this.scene.remove(o));
+    if (this.stick) this.stick.dispose();
     if (this.clingJoint) { this.physics.world.removeConstraint(this.clingJoint); this.clingJoint = null; }
   }
 
@@ -649,9 +653,23 @@ export class SquadMember extends Character {
     if (sat !== this._wasSat) { this._wasSat = sat; this.sitT = this.t; }
     if (this.state === 'walk' || this.state === 'ko' || this.state === 'grabbed') this.rag.shiftZ = 0;      // (a lunge or sitting back only while stood or sat there)
     if (this.clipOut) fadeOut(this);
+    if (this.stoopK != null) this.stoopPose();
     const easing = this.t - (this.sitT ?? -9) < 0.7;
     if (this.state === 'idle' || this.state === 'enter' || (this.state === 'walk' && easing)) smoothPose(this, dt, easing ? 6 : (this.clip ? 16 : 12));
     else this._smooth = null;
+    if (this.stick) this.stick.arm(dt);      // (the hand on the stick's handle, over whatever else the arm was doing)
+  }
+  // bending down to something on the floor (Lisa to kiss Teddy, Michael for his stick): stoopK 0..1, set by whoever
+  // wants it (eased by them). The knees bend (gait.js crouchK), the back bends over, both hands reach down in front
+  stoopPose() {
+    const k = Math.max(0, Math.min(1, this.stoopK || 0)), r = this.rag;
+    this.crouchK = k * 0.9;
+    if (k < 0.002 || this.down || this.seated || this.state === 'walk') return;
+    r.pose.chest.premultiply(_lq.setFromAxisAngle(_lx, 0.95 * k));
+    const sx = Math.sin(this.t * 3) * 0.05 * k;
+    if (!this.stick || this.stick.mode !== 'hand') { r.aim('uArmR', -0.25, -1 + 0.55 * k, 0.85 * k); r.aim('lArmR', -0.1 + sx, -1 + 0.6 * k, 0.9 * k); }
+    r.aim('uArmL', 0.25, -1 + 0.55 * k, 0.85 * k); r.aim('lArmL', 0.1 - sx, -1 + 0.6 * k, 0.9 * k);
+    const he = this._stoopHead || (this._stoopHead = { yaw: 0, pitch: 0, roll: 0 }); he.pitch = 0.55 * k; this.headExtra = he;
   }
   dancePose(t) {     // Chloe's strange little victory dance
     const r = this.rag, s = Math.sin(t * 7), c2 = Math.cos(t * 7);
@@ -769,6 +787,7 @@ export class SquadMember extends Character {
     if (this.oasisKit) this.placeOasisKit();
     if (this.state !== 'act' && this.attackProps && this.attackProps.length) this.endAttackProps();
     this.placeProp(dt, ctx);
+    if (this.stick) this.stick.place(dt);
     this.actAfter && this.actAfter(dt, ctx);
   }
   // walking with a pint: the gait swings the arms (the base layer); the arm with the glass is held steady over it, forearm

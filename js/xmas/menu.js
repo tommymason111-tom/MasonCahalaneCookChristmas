@@ -4,11 +4,13 @@
 import { FAMILY, TEAMS } from './family.js';
 
 // the game's version (bump this with each update: then run  python3 tools/stamp.py)
-export const GAME_VERSION = '2.1.0';
+export const GAME_VERSION = '2.2.0';
 // when each update came out (UK time)
-const GAME_WHEN = { '2.1.0': '2026-11-28T23:00', '2.0.5': '2026-11-28T22:20', '2.0.4': '2026-11-28T22:15', '2.0.3': '2026-11-28T22:00', '2.0.2': '2026-11-28T21:30', '2.0.1': '2026-11-28T21:00', '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
+const GAME_WHEN = { '2.2.0': '2026-11-28T23:30', '2.1.0': '2026-11-28T23:00', '2.0.5': '2026-11-28T22:20', '2.0.4': '2026-11-28T22:15', '2.0.3': '2026-11-28T22:00', '2.0.2': '2026-11-28T21:30', '2.0.1': '2026-11-28T21:00', '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
 // what's new (newest first): shown under the settings cog
 const GAME_UPDATES = [
+  ['2.2.0', ['🐩 Teddy the poodle! He follows Lisa, wanders off to sniff about (Lisa: "Where\'s Teddy? TEDDY!"), eats food off the floor, begs at the table, gets kisses on the lips, and you can stroke him (tap him, or your hand in VR)',
+    '🦯 Michael has his walking stick: planted as he walks, by his side when he sits, and if it goes flying Teddy fetches it back']],
   ['2.1.0', ["🏡 Nan's Sandy Bay house: the decking steps come up from the left (from the drive), no airing cupboard, and leaflets by the door (Nan walks everywhere, no scooter)",
     '🛋️ Living room: a sofa where the fire was, and the fire is now under the TV on a chimney breast with a mantel and stockings', '🚪 A wide double door from the kitchen to the living room, nearer the garden; the oven tower is the last cupboard on that wall',
     '🍽️ Kitchen: the island runs the other way with four bar stools, and the table turns lengthways with six chairs (Christmas dinner: six at the table, three on the stools)',

@@ -448,7 +448,7 @@ export class Character {
         _v2.normalize(); this.steer(_v2, pos);                                           // edge round anyone in the way
         if (this.drunk) { const w = Math.sin(this.t * 1.7) * 0.45 * this.drunk; const c2 = Math.cos(w), s2 = Math.sin(w), x = _v2.x; _v2.x = x * c2 + _v2.z * s2; _v2.z = -x * s2 + _v2.z * c2; }   // a stagger
         this.turnTo(Math.atan2(_v2.x, _v2.z), dt, 6);
-        const sp = (this.walkSpeed || 0.9) * 1.15;   // a touch brisker than a stroll
+        const sp = (this.walkSpeed || 0.9) * 1.15 * (this.walkMul || 1);   // a touch brisker than a stroll (walkMul: someone who walks slower, e.g. with a stick)
         r.moveVel.copy(_v2).multiplyScalar(Math.min(sp, d * 2.5));
         this.walkPose(dt, r.moveVel.length());
         break;
@@ -558,7 +558,7 @@ export class Character {
     _v2.set(wp.x - pos.x, 0, wp.y - pos.z); if (_v2.lengthSq() < 1e-6) _v2.set(gx - pos.x, 0, gz - pos.z);
     _v2.normalize(); this.steer(_v2, pos);
     this.turnTo(Math.atan2(_v2.x, _v2.z), dt, 9);
-    const sp = Math.min(speed, Math.max(1.0, (dist - stopAt) * 3));                       // slow up as they arrive
+    const sp = Math.min(speed * (this.walkMul || 1), Math.max(1.0 * (this.walkMul || 1), (dist - stopAt) * 3));      // slow up as they arrive
     r.moveVel.copy(_v2).multiplyScalar(sp);
     this.walkPose(dt, sp);
     // stuck on something? a sidestep and a fresh plan

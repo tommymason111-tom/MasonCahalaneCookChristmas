@@ -21,10 +21,11 @@ import { addChristmasFood, XMAS_SPREAD, SWEETS } from './xfood.js';
 import { Hangry, Fling } from './games.js';
 import { Hud } from './hud.js';
 import { Carols } from './carols.js';
+import { Teddy } from './teddy.js';
 
 addChristmasFood();
 // the family join the squad list, so they're built exactly like Ronnie Simulator's characters
-for (const id of FAMILY_IDS) { const f = FAMILY[id]; SQUAD[id] = { ...f, look: { skin: 0xf1c3a5, top: 0xaa2222, bottom: 0x222233 }, body: { h: f.h }, title: '', fail: '' }; }
+for (const id of FAMILY_IDS) { const f = FAMILY[id]; SQUAD[id] = { ...f, look: { skin: 0xf1c3a5, top: 0xaa2222, bottom: 0x222233, prop: f.prop }, body: { h: f.h }, title: '', fail: '' }; }
 
 const SEL = await window.xmasMenu;      // { me, place, mode }
 if (SEL.me === 'joan' && SEL.mode === 'hangry') SEL.mode = 'roam';      // (Nan can't feed herself. Well, she can. That's the problem.)
@@ -127,14 +128,40 @@ const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _q = new THREE.Quatern
 const hud = new Hud({ me: ME, mode: SEL.mode, place: SEL.place, onPause: () => setPaused(!paused) });
 const G = { time: 0, over: false };
 const ctx = { head: player.head, fwd: player.fwd, player, items };
-const game = { scene, camera, renderer, room, player, items, cast, who, words, crumbs, tint, hud, sfx, me: ME, G, physics,
+const game = { scene, camera, renderer, room, player, items, cast, who, words, crumbs, tint, hud, sfx, me: ME, modeId: SEL.mode, G, physics,
   say: (id, bank, pri) => { const c = who(id); return c ? c.say(bank, pri) : false; },
   over: (title, lines) => gameOver(title, lines) };
 let mode = null;
 if (SEL.mode === 'hangry') mode = new Hangry(game);
 else if (SEL.mode === 'fling') mode = new Fling(game);
 hud.setMode(SEL.mode);
-window.XM = { THREE, game, mode, cast, player, room, scene, renderer, camera, items, sim: (dt) => frame(dt) };
+// Teddy, the Cahalanes' poodle: by Lisa, in every house and every game (teddy.js)
+let teddy = null; try { teddy = new Teddy(game); } catch (e) { console.warn('teddy', e); }
+game.teddy = teddy;
+window.XM = { THREE, game, mode, cast, player, room, scene, renderer, camera, items, teddy, sim: (dt) => frame(dt) };
+
+// Michael has a sit down now and then (Free Roam, Feed Nan): a free seat in the lounge (not Nan's), his stick leant on it
+const sitter = { t: 30 + Math.random() * 25, seat: null, sat: 0, for: 30 };
+function michaelSits(dt) {
+  const m = who('michael'); if (!m || SEL.mode === 'fling' || !room.quiz || !room.quiz.seats) return;
+  if (m.down) { if (sitter.seat) { sitter.seat = null; m.seated = false; m.active = true; m.faceYaw = null; sitter.t = 40; } return; }
+  if (!sitter.seat) {
+    if ((sitter.t -= dt) > 0 || m.state !== 'idle' || !m.active || m.seated) return;
+    const h = room.quiz.host, free = room.quiz.seats.filter(s => !(h && Math.hypot(s.x - h.x, s.z - h.z) < 0.2) && cast.every(c => c === m || Math.hypot(c.rag.root.x - s.x, c.rag.root.z - s.z) > 0.5));
+    if (!free.length) { sitter.t = 15; return; }
+    sitter.seat = free[Math.floor(Math.random() * free.length)]; sitter.sat = 0; sitter.go = 0; sitter.for = 25 + Math.random() * 20; m.active = false; return;
+  }
+  const s = sitter.seat;
+  if (!m.seated || m.glide) { sitter.go += dt; m.backTo(s.x, s.z, s.yaw, true); if (sitter.go > 30) { sitter.seat = null; m.active = true; sitter.t = 30; } return; }
+  m.faceYaw = s.yaw; sitter.sat += dt;
+  if (sitter.sat > sitter.for && m.state === 'idle') {      // up again: out of the seat to the floor in front of it
+    let x = s.x + Math.sin(s.yaw) * 0.7, z = s.z + Math.cos(s.yaw) * 0.7;
+    if (room.nav) { const k = room.nav.nearestFree(x, z); if (k >= 0) { const c = room.nav.center(k); x = c.x; z = c.y; } }
+    m.seated = false; m.faceYaw = null; m.glide = { x0: m.rag.root.x, z0: m.rag.root.z, x, z, y0: m.rag.yaw, yaw: s.yaw, t: 0, dur: 0.9 };
+    m.active = true; m.nextMove = 3; sitter.seat = null; sitter.t = 50 + Math.random() * 40;
+  }
+}
+XM.michaelSits = sitter;
 
 // ---------------- eating ----------------
 const SNACK_WORDS = { mincepie: ['MINCE PIE!', 'FESTIVE!'], pigblanket: ['PIGGY!', 'BLANKET!'], roastie: ['CRUNCH!', 'ROASTIE!'], turkeyleg: ['GOBBLE!', 'TURKEY!'], pudding: ['PUD!', 'BRANDY!'],
@@ -231,6 +258,9 @@ const touch = setupTouch({
     for (const x2 of cast) for (const p of x2.rag.list) { const b = p.body.position; _b.set(b.x, b.y, b.z);
       const along = _a.subVectors(_b, ray.origin).dot(ray.direction);
       if (along > 0 && along < bd && ray.distanceSqToPoint(_b) < (p.radius + 0.05) ** 2) { bd = along; part = p; c = x2; best = null; } }
+    // Teddy: a tap on him is always a pet (never a slap, never a fling)
+    const td = teddy ? teddy.rayHit(ray) : Infinity;
+    if (td < bd) { if (td > reach) { touch.hint('Get closer to Teddy!'); return; } teddy.pet('tap'); return; }
     if (part) {
       if (bd > reach + (mode && mode.tapReach || 0)) { touch.hint(`Get closer to ${c.name}!`); return; }
       if (mode && mode.onTapPerson && mode.onTapPerson(c, part, ray)) return;      // (give Nan a sweet, fling someone)
@@ -325,6 +355,7 @@ function frame(simDt) {
     if (menuCam.aspect !== camera.aspect) { menuCam.aspect = camera.aspect; menuCam.fov = camera.fov; menuCam.updateProjectionMatrix(); }
     room.camera = menuCam; room.update && room.update(dt); room.camera = camera;
     for (const c of cast) c.update(dt, { head: menuCam.position, fwd: _a.set(0, 0, -1) });
+    if (teddy) teddy.update(dt);
     renderer.render(scene, menuCam); return;
   }
   player.update(dt, G.time); player.updateFace(dt);
@@ -343,6 +374,8 @@ function frame(simDt) {
       const dx = b.root.x - a.root.x, dz = b.root.z - a.root.z, d = Math.hypot(dx, dz);
       if (d < 0.55 && d > 1e-3) { const p = (0.55 - d) / 2 / d; a.root.x -= dx * p; a.root.z -= dz * p; b.root.x += dx * p; b.root.z += dz * p; } }
   }
+  if (teddy) { teddy.update(dt); if (xr) teddy.vrPet(player.hands); }
+  michaelSits(dt);
   if (mode && !G.over) mode.update(dt);
   placeTags();
   crumbs.update(dt); words.update(dt); tint.update(dt);
