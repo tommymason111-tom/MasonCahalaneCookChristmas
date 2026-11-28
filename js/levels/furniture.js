@@ -13,7 +13,9 @@ const shade = (c, k) => new THREE.Color(c).multiplyScalar(k).getHex();
 // a sofa (or armchair when seats = 1). Faces local -z, like the chairs; ry turns it.
 export function sofa(k, { x, z, len, depth = 0.88, ry = 0, color = 0x5a6a7a, seats = 3, armL = true, armR = true, pillows = 2, throwCol = null, back = true }) {
   const c = Math.cos(ry), s = Math.sin(ry);
-  const P = (geo, col, lx, y, lz, rot = [0, 0, 0]) => { const px = x + lx * c + lz * s, pz = z - lx * s + lz * c; k.parts.push(part(geo, col, [px, y, pz], [rot[0], ry + rot[1], rot[2]])); };
+  // (each piece's own tilt is applied in the sofa's frame first, then the whole is turned by ry: a sofa turned side-on
+  // still has its back cushions leaning back, not sideways)
+  const P = (geo, col, lx, y, lz, rot = [0, 0, 0]) => { const px = x + lx * c + lz * s, pz = z - lx * s + lz * c; if (rot[0] || rot[1] || rot[2]) geo.applyQuaternion(new THREE.Quaternion().setFromEuler(new THREE.Euler(rot[0], rot[1], rot[2]))); k.parts.push(part(geo, col, [px, y, pz], [0, ry, 0])); };
   const arm = 0.18, inner = len - (armL ? arm : 0) - (armR ? arm : 0), x0 = -len / 2 + (armL ? arm : 0);
   const dark = shade(color, 0.8), light = shade(color, 1.08);
   P(rbox(len - 0.04, 0.24, depth - 0.06, 0.03), dark, 0, 0.2, 0.0);                                        // the base
@@ -23,7 +25,7 @@ export function sofa(k, { x, z, len, depth = 0.88, ry = 0, color = 0x5a6a7a, sea
     const lx = x0 + sw * (i + 0.5);
     P(rbox(sw - 0.02, 0.15, depth - 0.24, 0.06), light, lx, 0.39, -0.08);                                 // seat cushion
     if (k.seats) k.seats.push({ x: x + lx * c - 0.06 * s, z: z - lx * s - 0.06 * c, yaw: ry + Math.PI, h: 0.465 });      // (sat on the cushion: hips a little forward of the back cushions)
-    if (back) P(rbox(sw - 0.03, 0.46, 0.2, 0.08), light, lx, 0.66, depth / 2 - 0.22, [-0.16, 0, 0]);     // back cushion, leaning back
+    if (back) P(rbox(sw - 0.03, 0.46, 0.2, 0.08), light, lx, 0.69, depth / 2 - 0.30, [0.16, 0, 0]);      // back cushion, sat on the seat's back edge, leaning back against the frame
   }
   if (back) P(rbox(len - 0.02, 0.62, 0.16, 0.05), color, 0, 0.55, depth / 2 - 0.08);                       // the frame behind
   for (const [on, lx] of [[armL, -len / 2 + arm / 2], [armR, len / 2 - arm / 2]]) if (on) {
@@ -31,7 +33,7 @@ export function sofa(k, { x, z, len, depth = 0.88, ry = 0, color = 0x5a6a7a, sea
     P(rbox(arm + 0.02, 0.1, depth, 0.05), light, lx, 0.6, 0);
   }
   const PILL = [0xd8c8a0, 0xb84a3a, 0xe8e0d0, 0x3a5a4a];
-  for (let i = 0; i < pillows; i++) { const lx = i % 2 ? len / 2 - (armR ? arm : 0) - 0.2 : -len / 2 + (armL ? arm : 0) + 0.2; P(rbox(0.36, 0.34, 0.11, 0.06), PILL[i % 4], lx, 0.62, depth / 2 - 0.36, [-0.3, (i % 2 ? -0.3 : 0.3), (i % 2 ? 0.15 : -0.15)]); }
+  for (let i = 0; i < pillows; i++) { const lx = i % 2 ? len / 2 - (armR ? arm : 0) - 0.2 : -len / 2 + (armL ? arm : 0) + 0.2; P(rbox(0.36, 0.34, 0.11, 0.06), PILL[i % 4], lx, 0.645, depth / 2 - 0.52, [0.26, (i % 2 ? -0.2 : 0.2), (i % 2 ? 0.08 : -0.08)]); }   // (sat on the seat cushion, leaning back on the back cushions: not inside them)
   if (throwCol != null) { P(new THREE.BoxGeometry(0.5, 0.012, depth - 0.1), throwCol, len / 2 - (armR ? arm : 0) - 0.3, 0.475, -0.06, [0, 0.1, 0]); P(new THREE.BoxGeometry(0.5, 0.42, 0.012), throwCol, len / 2 - (armR ? arm : 0) - 0.3, 0.27, -depth / 2 + 0.03, [0, 0.1, 0]); }
   // footprint for walking / collisions
   const hx = Math.abs(c) * len / 2 + Math.abs(s) * depth / 2, hz = Math.abs(s) * len / 2 + Math.abs(c) * depth / 2;

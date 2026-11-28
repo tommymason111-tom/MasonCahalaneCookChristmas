@@ -1,6 +1,6 @@
 // Sandy Bay pieces: park-home shells (cladding, windows, a pitched roof batched with every other roof into one
 // mesh), Christmas lights (low-poly instanced bulbs + glow halos), the Christmas tree, presents, gnomes, the
-// light-up reindeer, Joan's mobility scooter, lamp posts, benches, the postbox, and the canvas textures
+// light-up reindeer, lamp posts, benches, the postbox, and the canvas textures
 // (cladding, frosty grass, decking, tarmac, the fake flames, the calendar, the HANGRY-O-METER...).
 import * as THREE from 'three';
 import { part, sph, cyl } from '../geo.js';
@@ -225,30 +225,6 @@ export function rotaryLine(k, x, z) {
   k.cyl(0.015, 0.015, 0.1, x, 2.05, z, 0x222222, 6); k.cyl(0.05, 0.05, 0.03, x, 0.02, z, 0x666666, 10);
   for (let i = 0; i < 4; i++) { const a = i * 1.57 + 0.4; k.box(0.012, 0.6, 0.012, x + Math.cos(a) * 0.06, 1.15, z + Math.sin(a) * 0.06, 0xb8bcc0, { rot: [Math.sin(a) * 0.12, 0, -Math.cos(a) * 0.12] }); }
   for (let i = 0; i < 3; i++) k.box(0.02, 0.06, 0.04, x + 0.08, 1.6 - i * 0.2, z, [0xff6a9a, 0x6aaaff, 0xffd84a][i]);   // pegs left on it
-}
-// Joan's mobility scooter: faces local -z (ry turns it)
-export function scooter(k, x, z, ry = 0) {
-  const c = Math.cos(ry), s = Math.sin(ry), P = (g, col, lx, y, lz, rot = [0, 0, 0]) => k.parts.push(part(g, col, [x + lx * c + lz * s, y, z - lx * s + lz * c], [rot[0], ry + rot[1], rot[2]]));
-  const BODY = 0xb81a2a, DARK = 0x1a1a1a;
-  P(new THREE.BoxGeometry(0.56, 0.12, 1.15), DARK, 0, 0.2, 0.0);                                  // chassis
-  P(new THREE.BoxGeometry(0.58, 0.18, 0.4), BODY, 0, 0.32, -0.45, [0.25, 0, 0]);                  // front shroud
-  P(new THREE.BoxGeometry(0.6, 0.22, 0.42), BODY, 0, 0.33, 0.42);                                 // rear shroud
-  P(new THREE.BoxGeometry(0.52, 0.03, 0.55), 0x2a2a2a, 0, 0.27, -0.05);                           // footplate
-  for (const [lx, lz] of [[-0.27, -0.42], [0.27, -0.42], [-0.29, 0.42], [0.29, 0.42]]) { P(cyl(0.12, 0.12, 0.08, 12), DARK, lx, 0.12, lz, [0, 0, Math.PI / 2]); P(cyl(0.06, 0.06, 0.085, 8), 0xb0b0b0, lx, 0.12, lz, [0, 0, Math.PI / 2]); }
-  P(cyl(0.035, 0.035, 0.35, 6), 0x2a2a2a, 0, 0.6, 0.25); P(new THREE.BoxGeometry(0.48, 0.1, 0.46), 0x2a2a30, 0, 0.8, 0.25);   // seat post + seat
-  P(new THREE.BoxGeometry(0.46, 0.48, 0.09), 0x2a2a30, 0, 1.08, 0.48, [-0.15, 0, 0]);             // backrest
-  for (const sx of [-1, 1]) P(new THREE.BoxGeometry(0.05, 0.04, 0.34), 0x3a3a3a, sx * 0.26, 0.93, 0.22);   // armrests
-  P(cyl(0.03, 0.035, 0.7, 6), 0x2a2a2a, 0, 0.62, -0.42, [-0.35, 0, 0]);                           // tiller
-  P(new THREE.BoxGeometry(0.5, 0.06, 0.12), 0x2a2a2a, 0, 0.96, -0.55); P(new THREE.BoxGeometry(0.2, 0.08, 0.14), BODY, 0, 0.99, -0.53);   // handlebar + console
-  // the basket on the front, with tinsel round it
-  P(new THREE.BoxGeometry(0.4, 0.24, 0.28), 0x8a8a8a, 0, 0.82, -0.78); P(new THREE.BoxGeometry(0.36, 0.2, 0.24), 0x3a3a3a, 0, 0.84, -0.78);
-  for (let i = 0; i < 26; i++) { const t = i / 26, a = t * Math.PI * 2; P(new THREE.IcosahedronGeometry(0.03, 0), i % 2 ? 0xd8b84a : 0xc8102e, Math.cos(a) * 0.22, 0.95 + Math.sin(i * 1.3) * 0.015, -0.78 + Math.sin(a) * 0.16); }
-  P(new THREE.BoxGeometry(0.16, 0.12, 0.1), 0x6a1aa0, -0.08, 0.98, -0.76); P(new THREE.BoxGeometry(0.1, 0.07, 0.08), 0xd4af37, 0.1, 0.97, -0.8);   // shopping in the basket
-  P(cyl(0.008, 0.008, 1.1, 4), 0xff7a00, 0.24, 1.2, 0.55); P(new THREE.ConeGeometry(0.06, 0.16, 3), 0xff7a00, 0.24, 1.78, 0.55, [0, 0, -Math.PI / 2]);   // the orange safety flag
-  P(sph(0.04, 8, 6), 0xffffe0, 0, 0.45, -0.67);                                                    // headlamp
-  const hx = Math.abs(c) * 0.34 + Math.abs(s) * 0.62, hz = Math.abs(s) * 0.34 + Math.abs(c) * 0.62;
-  k.blockers.push({ x0: x - hx, x1: x + hx, z0: z - hz, z1: z + hz, y1: 1.1 });
-  return { plate: [x + 0 * c + 0.64 * s, 0.33, z + 0.64 * c] };
 }
 export function lampPost(k, x, z, dir = 1) {
   k.cyl(0.07, 0.09, 0.3, x, 0.15, z, 0x1a2a1a, 10, { block: true }); k.cyl(0.04, 0.05, 3.2, x, 1.75, z, 0x1a2a1a, 8);
