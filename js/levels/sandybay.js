@@ -43,6 +43,8 @@ import { nissan } from './nissan.js';
 import { L, buildResort, car, metreUV2 } from './sandybay_resort.js';
 import * as F from './sandybay_furn.js';
 import * as RM from './sandybay_rooms.js';
+import * as KR2 from './sandybay_rooms2.js';
+import { bag, chromeCyl, inside, rbox } from './sandybay_rooms.js';
 
 const _skyV = new THREE.Vector3();
 const FAM = (n) => './assets/family/' + n + '.glb';
@@ -411,7 +413,7 @@ export function buildSandyBay(scene) {
     // ---- floors, as the photos show them: light grey-beige oak wide planks through the kitchen-diner, the living room and
     // the front-door entry; grey oak HERRINGBONE in the inner hall (from the bathroom and bedroom doors, the airing
     // cupboard too); carpet in the bedrooms; light grey stone-effect vinyl in the bathrooms
-    T('plank', P1, ZI0, XI1, ZI1, 0.02, 0.0, 2.4); T('carpet', XI0, ZI0, XW, ZI1, 0.02, 0.0, 0.5);
+    T('plank', P1, ZI0, XI1, ZI1, 0.02, 0.0, 2.4); T('carpetG', XI0, ZI0, XW, ZM, 0.02, 0.0, 0.5); T('carpet', XI0, ZM, XW, ZI1, 0.02, 0.0, 0.5);
     T('plank', XC1, ZI0, P1, ZI1, 0.02, 0.0, 2.4); T('herring', XW, ZE, XA, ZM, 0.02, 0.0, TX.HERRING_M); T('herring', XW, ZM, XC1, ZBA, 0.02, 0.0, TX.HERRING_M);
     T('plank', XBA, ZBA, XC1, ZI1, 0.02, 0.0, 2.4); T('plank', XC0, ZI0, XC1, ZM, 0.02, 0.0, 2.4);
     T('bfloor', XW, ZI0, XC0, ZE, 0.021, 0.0, 1.5); T('bfloor', XA, ZE, XC0, ZM, 0.021, 0.0, 1.5); T('bfloor', XW, ZBA, XBA, ZI1, 0.021, 0.0, 1.5);
@@ -434,7 +436,7 @@ export function buildSandyBay(scene) {
     skinH('z', XW - DW, ZI0, ZM - DW, -1, PAINT.red, hRed); skinH('z', XW - DW, ZM + DW, ZI1, -1, PAINT.yel, hYel);
     tiles('z', XW + DW, ZI0, ZE - DW, 1, [[D.ens.z0, D.ens.z1]]);
     // red bedroom | yellow bedroom: a deep red feature wall behind the red room's bed, mustard behind the yellow one's
-    wall('x', ZM, XI0, XW - DW, [], PAINT.red); skin('x', ZM - DW, XWF, XW - DW, -1, PAINT.redF); skin('x', ZM + DW, XWF, XW - DW, 1, PAINT.yelF);
+    wall('x', ZM, XI0, XW - DW, [], PAINT.red); skin('x', ZM - DW, XWF, XW - DW, -1, PAINT.red); skin('x', ZM + DW, XWF, XW - DW, 1, PAINT.yelF);
     // the en-suite's wall along the hall, the shower's walls; the en-suite | kitchen wall (no airing cupboard: the hall's
     // wall carries on past the shower to the end of the fridge's recess, so the fridge is housed, its side never bare)
     wall('x', ZE, XW + DW, XA + DW, [], PAINT.hall); tiles('x', ZE - DW, XW + DW, XA + DW, -1);
@@ -472,7 +474,7 @@ export function buildSandyBay(scene) {
     wall('z', P1, ZI0, ZI1, [[D.kl.z0, D.kl.z1, 2.1]], PAINT.kitchen, 0.12); skinH('z', P1 + 0.06, ZI0, ZI1, 1, PAINT.lounge, [[D.kl.z0, D.kl.z1, 2.1]]);
     gableTop(P1, PAINT.lounge); gableTop(XC1, PAINT.kitchen);
     // ---- ceilings: flat over the bedroom wing; vaulted (white tongue and groove) over the kitchen and living room, an oak beam
-    { const m = new THREE.Mesh(new THREE.PlaneGeometry(XC1 - XI0, ZI1 - ZI0), new THREE.MeshLambertMaterial({ color: 0xfaf3f2, emissive: 0x3a3835 })); m.rotation.x = Math.PI / 2; m.position.set((XI0 + XC1) / 2, IH, (ZI0 + ZI1) / 2); scene.add(m); }
+    { const m = new THREE.Mesh(new THREE.PlaneGeometry(XC1 - XI0, ZI1 - ZI0), new THREE.MeshLambertMaterial({ color: 0xfff0f4, emissive: 0x5e5a58 })); m.rotation.x = Math.PI / 2; m.position.set((XI0 + XC1) / 2, IH, (ZI0 + ZI1) / 2); scene.add(m); }
     for (const s of [-1, 1]) { const x0 = XC1, x1 = XI1, za = ZC + s * HZH, zr = ZC, g = new THREE.BufferGeometry(), sl = Math.hypot(HZH, VAULT - IH);
       const pos = s < 0 ? [x0, IH, za, x1, IH, za, x1, VAULT, zr, x0, IH, za, x1, VAULT, zr, x0, VAULT, zr] : [x1, IH, za, x0, IH, za, x0, VAULT, zr, x1, IH, za, x0, VAULT, zr, x1, VAULT, zr];
       const uv = []; for (let i = 0; i < 6; i++) { const px = pos[i * 3], py = pos[i * 3 + 1]; uv.push(px, (py - IH) / (VAULT - IH) * sl); }
@@ -619,36 +621,66 @@ export function buildSandyBay(scene) {
     F.socket(k, 'x', ZI1, P1 + 1.0, 0.3, -1); F.socket(k, 'x', ZI0, P1 + 1.2, 0.3, 1); F.socket(k, 'z', P1 + 0.06, D.kl.z0 - 0.16, 1.2, 1, { sw: true });
     k.spawns.push(new THREE.Vector3(CT.x + 0.2, 0.5, CT.z - 0.1));
 
-    // ================================================ THE KITCHEN-DINER: THE HUB. Down the left-hand wall (the en-suite's: the
-    // old airing cupboard's space is the kitchen's now) from the back: the tall larder in the corner, a run of cupboards
-    // (base units, worktop, wall cupboards), the American fridge recessed at the front end; along the back wall a cupboard
-    // between the larder and the back door, then the run with the sink under the window; down the living-room wall the run
-    // with the hob and its hood, ending with the floor-to-ceiling oven + microwave tower (the LAST unit: nothing after it,
-    // just the HANGRY-O-METER on the bare wall, then the double doors to the living room); the island across the middle
-    // (four bar stools along its front); the table for six running front to back toward the window
-    const WT2 = 0.93, RX = KR, LX = KL, HOB = (LAR.z1 + TOWZ.z0) / 2, LF = LX + 0.6, RF = RX - 0.6;
-    // THE LARDER: a floor-to-ceiling charcoal double cupboard on the back wall, in the corner beside the back door, its
-    // doors facing into the kitchen (long black bar handles); the run down the left-hand wall starts in the corner beside
-    // it (a blind corner unit: no doors where the larder's side is)
+    // ================================================ THE KITCHEN-DINER: THE HUB, from the family's photos. Every unit dark
+    // charcoal WOODGRAIN, handleless (a J-pull lip along each door and drawer), a dark woodgrain worktop with a rounded
+    // edge. Down the left-hand wall (the hall side) from the back: the TALL HOUSING UNIT in the corner by the back door (an
+    // open recess at the bottom for the bin), base units and drawers with a low metro upstand, wall units, the fridge at the
+    // front end; along the back wall: the white uPVC back door, a boxed-in pillar, the integrated dishwasher and the sink
+    // under the window (metro tiles along its foot, a white venetian blind); round the corner down the living-room wall:
+    // the GAS HOB under a stainless CHIMNEY HOOD (white bevelled metro tiles behind it), drawers under it, then the OVEN
+    // TOWER with its lit double oven, LAST (just the HANGRY-O-METER on the bare wall after it, then the doors to the living
+    // room); the ISLAND across the middle (its far end rounded, four tall dark grey stools); the dining table toward the
+    // front window under its polka-dot cloth; a roof window in the slope
+    const WT2 = 0.93, RX = KR, LX = KL, LF = LX + 0.6, RF = RX - 0.6;
+    const RUN = { z0: ZI0 + 0.6, z1: TOWZ.z0 }, RW = (RUN.z1 - RUN.z0) / 4, HOB = RUN.z0 + RW * 2.5;          // the hob run's four units; the hob over the third
+    const PIL = { x0: BKD.x1 + 0.04, x1: BKD.x1 + 0.2 };                                                    // the boxed-in pillar right of the back door
+    const steelSock = (axis, c, a, y, d) => { const B = (w, h, t, aa, yy, off, col) => axis === 'x' ? k.box(w, h, t, aa, yy, c + d * off, col) : k.box(t, h, w, c + d * off, yy, aa, col);
+      B(0.146, 0.086, 0.008, a, y, 0.004, 0x9a9b98); for (const u of [-0.036, 0.036]) { B(0.006, 0.012, 0.004, a + u, y + 0.016, 0.0085, 0x1a1a1a); B(0.01, 0.005, 0.004, a + u - 0.012, y - 0.008, 0.0085, 0x1a1a1a); B(0.01, 0.005, 0.004, a + u + 0.012, y - 0.008, 0.0085, 0x1a1a1a); B(0.012, 0.008, 0.005, a + u + 0.024, y + 0.028, 0.009, 0x2a2a2a); } };
+    // THE TALL HOUSING UNIT in the corner beside the back door (Nan's "larder"): a cupboard at the top, a tall door, an open
+    // recess at the bottom with the pedal bin and the carrier bags
     const LARX = { x0: LF + 0.02, x1: BKD.x0 - 0.07 };
-    { const { x0, x1 } = LARX, w = x1 - x0, m = (x0 + x1) / 2, h = IH - 0.02, f = ZI0 + 0.6;
-      F.towerUnit(k, 'x', ZI0, x0, x1, 1, { h, ovens: false });
-      for (const s2 of [-1, 1]) { const dm = m + s2 * w / 4; k.box(w / 2 - 0.008, h - 0.08, 0.02, dm, h / 2 + 0.02, f + 0.006, 0x34373b);
-        k.box(0.025, 0.9, 0.03, m + s2 * 0.05, 1.05, f + 0.035, 0x111214); for (const y of [0.62, 1.48]) k.box(0.025, 0.025, 0.03, m + s2 * 0.05, y, f + 0.02, 0x111214); }
-      k.box(0.006, h - 0.08, 0.022, m, h / 2 + 0.02, f + 0.007, 0x202224);
-      k.label('calendar', 0.3, 0.38, [m - w / 4, 1.5, f + 0.02], [0, 0, 0], { tex: calendarTex() });
-      note("NAN'S LARDER: 14 TINS OF QUALITY STREET, 1 BROOM, 0 ROOM.", 0.3, 0.1, m + w / 4, 1.25, f + 0.02, 0, '#fffbe8', '#5a2a14', 30); }
-    // the cupboards along the left-hand wall from the corner to the fridge: base units, the worktop, wall cupboards above;
-    // the coffee machine on the corner
-    F.baseRun(k, 'z', LX, ZI0, FRZ0, 1, { skip: [[ZI0, LAR.z1 + 0.02]] });
-    F.wallUnits(k, 'z', LX, ZI0, FRZ0, 1);
-    T('marbleK', LX, ZI0, LX + 0.012, FRZ0, 0.5, WT2 + 0.28, 1);                     // the splashback
-    F.socket(k, 'z', LX + 0.012, LAR.z1 + 0.45, 1.1, 1); F.socket(k, 'z', LX + 0.012, FRZ0 - 0.5, 1.1, 1);
-    { const cx = LX + 0.24, cz = ZI0 + 0.3; k.box(0.32, 0.34, 0.24, cx, WT2 + 0.17, cz, 0x1e1f21); k.box(0.02, 0.06, 0.2, cx + 0.165, WT2 + 0.28, cz, 0x3a3c40); k.box(0.004, 0.016, 0.05, cx + 0.176, WT2 + 0.28, cz - 0.05, 0x3ad8ff);
-      k.box(0.1, 0.04, 0.08, cx + 0.12, WT2 + 0.2, cz, 0x5a5c60); k.cyl(0.035, 0.03, 0.08, cx + 0.12, WT2 + 0.052, cz, 0xf4f4f4, 10); k.box(0.12, 0.012, 0.2, cx + 0.12, WT2 + 0.006, cz, 0x2a2a2c); }
-    // the back wall: base units from the back door to the corner, the sink under the window
-    F.baseRun(k, 'x', ZI0, BKD.x1 + 0.06, RX, 1);
-    T('marbleK', BKD.x1 + 0.06, ZI0, WB.sink[0], ZI0 + 0.012, 0.62, WT2 + 0.31, 1); T('marbleK', WB.sink[1], ZI0, RX, ZI0 + 0.012, 0.62, WT2 + 0.31, 1); T('marbleK', WB.sink[0], ZI0, WB.sink[1], ZI0 + 0.012, 0.11, WT2 + 0.055, 1);
+    { const { x0, x1 } = LARX, m = (x0 + x1) / 2, f = ZI0 + 0.6;
+      KR2.kHousing(X, 'x', ZI0, x0, x1, 1, IH - 0.01);
+      k.label('calendar', 0.3, 0.38, [m, 1.3, f + 0.012], [0, 0, 0], { tex: calendarTex() });
+      note("NAN'S CUPBOARD: 14 TINS OF QUALITY STREET, 1 BROOM, 0 ROOM.", 0.3, 0.1, m, 0.98, f + 0.012, 0, '#fffbe8', '#5a2a14', 30); }
+    // the left-hand wall: drawers and cupboards, the worktop, a low metro upstand, wall units over; the corner blind
+    KR2.kBase(X, 'z', LX, ZI0, FRZ0, 1, { skip: [[ZI0, LAR.z1 + 0.02]], drawers: [[FRZ0 - 1.25, FRZ0 - 0.6]], ends: [FRZ0 - 0.01] });
+    KR2.kWall(X, 'z', LX, ZI0, FRZ0, 1, { ends: [FRZ0 - 0.01] });
+    T('metro', LX, ZI0, LX + 0.012, FRZ0, 0.15, WT2 + 0.075, 0.4);
+    steelSock('z', LX + 0.012, LAR.z1 + 0.45, 1.16, 1); steelSock('z', LX + 0.012, FRZ0 - 0.5, 1.16, 1);
+    // the white FAMILY frame: the word in raised letters on top, a strip of little photos
+    { const zc = LAR.z1 + 0.6, x = LX + 0.012, y = 1.26; k.box(0.016, 0.13, 0.62, x + 0.008, y, zc, 0xf6f6f4);
+      ['karen', 'lisa', 'joan', 'sophie'].forEach((who, i) => fam('z', x + 0.016, zc - 0.225 + i * 0.15, y, 0.11, 0.09, 1, [who], 'studio', '', 0xf6f6f4));
+      const m = k.label('family', 0.42, 0.1, [x + 0.012, y + 0.12, zc], [0, Math.PI / 2, 0], { tex: TX.familyWordTex() }); m.material.transparent = true; m.material.alphaTest = 0.3; }
+    note("KETTLE ON = 4 OF NAN'S FRIENDS ARRIVE WITHIN 4 MINUTES", 0.4, 0.14, LX + 0.012, 1.31, FRZ0 - 0.55, Math.PI / 2, '#fffbe8', '#222', 30);
+    // on the worktop: the cream hobnail KETTLE, a cola bottle and fizzy cans, the wire fruit basket with bananas, a black
+    // handbag, a couple of letters
+    KETTLE = { x: LX + 0.3, y: WT2 + 0.12 + FL, z: FRZ0 - 0.45 };
+    { const kx = KETTLE.x, kz = KETTLE.z; k.cyl(0.085, 0.1, 0.22, kx, WT2 + 0.12, kz, 0xf0e8d8, 18); for (let r = 0; r < 6; r++) for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2 + r * 0.2, rr = 0.1 - r * 0.0028 + 0.002; k.parts.push(part(sph(0.009, 5, 4), 0xf4ecdc, [kx + Math.cos(a) * rr, WT2 + 0.03 + r * 0.032, kz + Math.sin(a) * rr])); }
+      k.box(0.03, 0.15, 0.06, kx - 0.1, WT2 + 0.14, kz, 0xece2d0); k.cyl(0.09, 0.09, 0.02, kx, WT2 + 0.24, kz, 0xeae0cc, 16); k.cyl(0.11, 0.11, 0.012, kx, WT2 + 0.006, kz, 0xd8d0c0, 16); k.box(0.06, 0.04, 0.04, kx + 0.1, WT2 + 0.2, kz, 0xeee4d2, { rot: [0, 0, -0.5] }); }
+    { const bz = FRZ0 - 0.95, bx = LX + 0.15; k.cyl(0.04, 0.045, 0.3, bx, WT2 + 0.15, bz, 0x2a1a14, 12); k.cyl(0.015, 0.03, 0.06, bx, WT2 + 0.33, bz, 0x2a1a14, 10); k.cyl(0.016, 0.016, 0.02, bx, WT2 + 0.37, bz, 0x1e3a8a, 10); k.cyl(0.046, 0.046, 0.08, bx, WT2 + 0.18, bz, 0x1e3a8a, 12); k.cyl(0.0465, 0.0465, 0.012, bx, WT2 + 0.17, bz, 0xc8102e, 12);
+      k.label('FIZZ COLA', 0.07, 0.03, [bx + 0.0475, WT2 + 0.2, bz], [0, Math.PI / 2, 0], { bg: '#1e3a8a', fg: '#ffffff', border: null, size: 50 });
+      for (const [dz, col] of [[0.55, 0xd84a7a], [0.63, 0xc8102e]]) { k.cyl(0.033, 0.033, 0.12, LX + 0.2, WT2 + 0.06, FRZ0 - 0.2 - dz * 0.3, col, 14); k.cyl(0.028, 0.028, 0.004, LX + 0.2, WT2 + 0.122, FRZ0 - 0.2 - dz * 0.3, 0xc8ccd0, 12); } }
+    { const fx = LX + 0.28, fz = FRZ0 - 1.45; for (const y of [0.02, 0.08, 0.13]) bag(W, 'chrome', new THREE.TorusGeometry(0.13 - y * 0.2, 0.003, 4, 24).rotateX(Math.PI / 2), [fx, WT2 + y, fz]); for (let i = 0; i < 6; i++) { const a = i * 1.05; chromeCyl(W, 0.002, 0.13, fx + Math.cos(a) * 0.115, WT2 + 0.07, fz + Math.sin(a) * 0.115, [Math.sin(a) * 0.3, 0, -Math.cos(a) * 0.3], 4); }
+      for (let i = 0; i < 4; i++) { const g = new THREE.TorusGeometry(0.1, 0.018, 6, 10, 1.6); g.rotateZ(-0.8); k.parts.push(part(g, i % 2 ? 0xf0d040 : 0xe8c838, [fx - 0.02 + i * 0.015, WT2 + 0.14, fz - 0.03 + i * 0.02], [Math.PI / 2 - 0.3, i * 0.3, 0])); } }
+    k.parts.push(part(rbox(0.32, 0.22, 0.13, 0.04), 0x151516, [LX + 0.32, WT2 + 0.11, FRZ0 - 1.85], [0, 0.4, 0])); k.parts.push(part(new THREE.TorusGeometry(0.11, 0.008, 6, 18, Math.PI), 0x151516, [LX + 0.32, WT2 + 0.22, FRZ0 - 1.85], [0, 0.4 + Math.PI / 2, 0]));
+    for (let i = 0; i < 2; i++) k.box(0.22, 0.003, 0.11, LX + 0.25, WT2 + 0.002 + i * 0.003, FRZ0 - 0.85 + i * 0.05, 0xf8f8f6, { rot: [0, 0.3 + i * 0.4, 0] });
+    // the back wall: the pillar beside the back door, the dishwasher and the sink run, the window (metro along its foot, a
+    // white venetian blind), wall units in the corner; the microwave, toaster and pod coffee machine in the corner
+    k.box(PIL.x1 - PIL.x0, ceilAt(ZI0 + 0.62), 0.62, (PIL.x0 + PIL.x1) / 2, ceilAt(ZI0 + 0.62) / 2, ZI0 + 0.31, 0xe8e5de, { collide: true, block: true });
+    KR2.kBase(X, 'x', ZI0, PIL.x1, RX, 1);
+    k.box(0.5, 0.012, 0.004, PIL.x1 + 0.32, 0.8, ZI0 + 0.602, 0x3a3a3c);                                               // (the dishwasher's control slot)
+    T('metro', WB.sink[0], ZI0, WB.sink[1], ZI0 + 0.012, 0.11, WT2 + 0.055, 0.4);
+    RM.venetian(X, 'x', HZ0 + 0.06, WB.sink[0], WB.sink[1], 2.03, 1.5, 1, { col: 0xeeeeec });
+    KR2.kWall(X, 'x', ZI0, WB.sink[1] + 0.05, RX, 1, { ends: [WB.sink[1] + 0.06] });
+    steelSock('x', ZI0, WB.sink[1] + 0.35, 1.16, 1);
+    { const sx = WB.sink[1] + 0.62, y = 1.2; k.box(0.16, 0.2, 0.008, sx, y, ZI0 + 0.004, 0xb8a26a); for (let i = 0; i < 6; i++) k.box(0.035, 0.03, 0.006, sx - 0.028 + (i % 2) * 0.056, y + 0.05 - Math.floor(i / 2) * 0.05, ZI0 + 0.009, 0xc8b27a); }
+    { const mx = RX - 0.32, mz = ZI0 + 0.3; k.parts.push(part(rbox(0.46, 0.27, 0.34, 0.02), 0xf4f4f2, [mx, WT2 + 0.135, mz])); k.box(0.3, 0.19, 0.006, mx - 0.06, WT2 + 0.135, mz + 0.171, 0x1e2226); k.box(0.08, 0.2, 0.006, mx + 0.16, WT2 + 0.135, mz + 0.171, 0xe8e8e6); k.box(0.04, 0.015, 0.004, mx + 0.16, WT2 + 0.2, mz + 0.175, 0x3ad8ff);
+      const tx = WB.sink[1] + 0.3, tz = ZI0 + 0.25; k.parts.push(part(rbox(0.28, 0.19, 0.17, 0.03), 0xf4f4f2, [tx, WT2 + 0.095, tz])); for (const s2 of [-1, 1]) k.box(0.2, 0.004, 0.03, tx, WT2 + 0.191, tz + s2 * 0.035, 0x1a1a1a); k.box(0.02, 0.03, 0.02, tx + 0.15, WT2 + 0.1, tz, 0xc8ccd0);
+      const cx = RX - 0.25, cz = ZI0 + 0.78; k.parts.push(part(rbox(0.2, 0.3, 0.3, 0.04), 0x151516, [cx, WT2 + 0.15, cz])); k.box(0.04, 0.03, 0.12, cx - 0.1, WT2 + 0.2, cz, 0x2a2a2c); k.cyl(0.03, 0.025, 0.06, cx - 0.06, WT2 + 0.05, cz, 0xf4f4f4, 10); k.box(0.14, 0.012, 0.14, cx - 0.06, WT2 + 0.006, cz, 0x2a2a2c);
+      // oven gloves, a tray of mince pies
+      k.parts.push(part(rbox(0.32, 0.03, 0.16, 0.02), 0x9a9ea2, [WB.sink[0] - 0.3, WT2 + 0.015, ZI0 + 0.32], [0, 0.2, 0])); k.box(0.3, 0.004, 0.13, WB.sink[0] - 0.3, WT2 + 0.032, ZI0 + 0.32, 0xc8ccd0, { rot: [0, 0.2, 0] });
+      k.box(0.34, 0.012, 0.24, RX - 0.35, WT2 + 0.006, TOWZ.z0 - 0.35, 0xb8bcc0); for (let i = 0; i < 6; i++) { const px = RX - 0.46 + (i % 3) * 0.11, pz = TOWZ.z0 - 0.4 + Math.floor(i / 3) * 0.1; k.cyl(0.04, 0.035, 0.03, px, WT2 + 0.027, pz, 0xd8a050, 10); k.cyl(0.035, 0.035, 0.005, px, WT2 + 0.043, pz, 0xf4f0e6, 10); } }
     // THE SINK: an undermount stainless bowl and drainer grooves cut in the worktop, a black swan-neck mixer tap, a plug
     const SINKX = (WB.sink[0] + WB.sink[1]) / 2, SZ = ZI0 + 0.33, TOPY = WT2;
     { k.box(0.56, 0.004, 0.42, SINKX - 0.1, TOPY + 0.001, SZ, 0xa8acb0); k.box(0.5, 0.004, 0.36, SINKX - 0.1, TOPY + 0.0025, SZ, 0x55585c); k.box(0.46, 0.004, 0.32, SINKX - 0.1, TOPY + 0.0035, SZ, 0x6e7276);
@@ -659,40 +691,36 @@ export function buildSandyBay(scene) {
       k.parts.push(part(new THREE.TorusGeometry(0.09, 0.014, 6, 14, Math.PI).rotateY(-Math.PI / 2), TAP, [tx, TOPY + 0.34, tz + 0.09]));
       k.cyl(0.014, 0.012, 0.08, tx, TOPY + 0.3, tz + 0.18, TAP, 10); k.box(0.012, 0.012, 0.07, tx + 0.04, TOPY + 0.12, tz, TAP, { rot: [0.5, 0, 0] });
       k.box(0.07, 0.1, 0.05, SINKX + 0.32, TOPY + 0.05, ZI0 + 0.1, 0x2f6d73); }                                   // the washing-up liquid's bottle (teal)
-    // the living-room wall: units from the corner to the tower (the hob in them, its hood over), then THE OVEN TOWER, LAST
-    F.baseRun(k, 'z', RX, ZI0 + 0.6, TOWZ.z0, -1);
-    F.towerUnit(k, 'z', RX, TOWZ.z0, TOWZ.z1, -1, { h: IH - 0.02 });
-    bulb(k, RF - 0.01, 0.92, (TOWZ.z0 + TOWZ.z1) / 2, 0xffb060, 0.001, 0.45);          // the oven's lit (the potatoes)
-    F.hobAndHood(k, 'z', RX, HOB, -1, WT2);
-    F.wallUnits(k, 'z', RX, ZI0 + 0.6, HOB - 0.36, -1); F.wallUnits(k, 'z', RX, HOB + 0.36, TOWZ.z0, -1);
-    T('marbleK', RX - 0.012, ZI0 + 0.6, RX, TOWZ.z0, 0.5, WT2 + 0.28, 1);
-    F.socket(k, 'z', RX - 0.012, HOB - 0.6, 1.1, -1); F.socket(k, 'z', RX - 0.012, TOWZ.z0 - 0.3, 1.1, -1);
+    // the living-room wall: drawers under the GAS HOB, cupboards, the plinth heater; the CHIMNEY HOOD over white bevelled
+    // metro tiles; wall units either side of it; then THE OVEN TOWER, LAST
+    KR2.kBase(X, 'z', RX, RUN.z0, RUN.z1, -1, { drawers: [[HOB - RW / 2, HOB + RW / 2]], vent: RUN.z1 - RW / 2 });
+    KR2.kOvenTower(X, 'z', RX, TOWZ.z0, TOWZ.z1, -1, IH - 0.02);
+    KR2.gasHob(X, 'z', RX, HOB, -1, WT2);
+    T('metro', RX - 0.012, HOB - 0.45, RX, HOB + 0.45, 0.68, WT2 + 0.34, 0.4);
+    KR2.chimneyHood(X, 'z', RX, HOB, -1, ceilAt(HOB));
+    KR2.kWall(X, 'z', RX, ZI0 + 0.35, HOB - 0.47, -1, { ends: [HOB - 0.48] }); KR2.kWall(X, 'z', RX, HOB + 0.47, TOWZ.z0, -1, { ends: [HOB + 0.48] });
+    KR2.pansOnHob(X, RX - 0.31, HOB, WT2, 'z');
+    steelSock('z', RX - 0.012, HOB - 0.62, 1.16, -1); steelSock('z', RX - 0.012, TOWZ.z0 - 0.3, 1.16, -1);
     sign("NAN'S KITCHEN: OPEN 24 HOURS (FOR TEA)", 0.9, 0.18, RX - 0.005, 2.55, (TOWZ.z0 + TOWZ.z1) / 2, -Math.PI / 2, { bg: '#2b2d30', fg: '#ffffff', border: '#6dcfcf', size: 40 });
-    // open oak shelves in the back corner, by the window
-    const SHX = RX - 0.36;
-    for (const y of [1.42, 1.82]) { k.box(0.55, 0.035, 0.26, SHX, y, ZI0 + 0.13, F.OAK); for (const s2 of [-1, 1]) k.box(0.02, 0.1, 0.18, SHX + s2 * 0.22, y - 0.06, ZI0 + 0.1, F.BLK); }
-    for (let i = 0; i < 3; i++) k.cyl(0.04, 0.035, 0.1, SHX - 0.15 + i * 0.15, 1.4875, ZI0 + 0.13, [0xf4f4f4, 0x2f6d73, 0xc9a03a][i], 10);
-    for (let i = 0; i < 3; i++) k.box(0.07, 0.16, 0.07, SHX - 0.15 + i * 0.15, 1.9175, ZI0 + 0.12, [0xd8d0c0, 0xc8c0b0, 0xb8b0a0][i]);
-    // the kettle, the toaster, mugs, the cooking on the hob (sprouts, gravy)
-    KETTLE = { x: WB.sink[1] + 0.3, y: WT2 + 0.12 + FL, z: ZI0 + 0.3 };
-    k.cyl(0.09, 0.11, 0.22, KETTLE.x, TOPY + 0.11, KETTLE.z, 0x2a2c2e, 14); k.box(0.04, 0.14, 0.1, KETTLE.x, TOPY + 0.13, KETTLE.z + 0.13, 0x1a1a1a); k.cyl(0.12, 0.12, 0.012, KETTLE.x, TOPY + 0.006, KETTLE.z, 0x1a1a1a, 14);
-    note("KETTLE ON = 4 OF NAN'S FRIENDS ARRIVE WITHIN 4 MINUTES", 0.4, 0.14, SHX, 1.17, ZI0 + 0.015, 0, '#fffbe8', '#222', 30);
-    k.box(0.3, 0.18, 0.18, LX + 0.3, TOPY + 0.09, LAR.z1 + 0.4, 0x2a2c2e, { rot: [0, Math.PI / 2, 0] }); for (const s2 of [-1, 1]) k.box(0.2, 0.004, 0.03, LX + 0.3 + s2 * 0.04, TOPY + 0.182, LAR.z1 + 0.4, 0x111111, { rot: [0, Math.PI / 2, 0] });
-    for (let i = 0; i < 3; i++) k.cyl(0.04, 0.035, 0.1, LX + 0.35, TOPY + 0.05, FRZ0 - 0.35 - i * 0.1, [0xf4f4f4, 0xc8102e, 0x2f6d73][i], 10);
-    k.cyl(0.11, 0.11, 0.14, RX - 0.17, WT2 + 0.08, HOB - 0.15, 0xb0b4b8, 14); for (let i = 0; i < 8; i++) k.parts.push(part(sph(0.025, 6, 4), 0x4a8a2a, [RX - 0.17 + Math.cos(i) * 0.05, WT2 + 0.15, HOB - 0.15 + Math.sin(i) * 0.05]));
-    k.cyl(0.08, 0.08, 0.12, RX - 0.42, WT2 + 0.07, HOB + 0.15, 0xb0b4b8, 12); k.cyl(0.075, 0.075, 0.01, RX - 0.42, WT2 + 0.13, HOB + 0.15, 0x5a2a14, 12);
-    note('GRAVY: KAREN. NO, LISA. NO, KAREN. (NAN IS DOING IT.)', 0.4, 0.13, RX - 0.012, 1.25, HOB, -Math.PI / 2, '#fffbe8', '#5a2a14', 30);
+    note('GRAVY: KAREN. NO, LISA. NO, KAREN. (NAN IS DOING IT.)', 0.36, 0.13, RX - 0.012, 1.24, HOB + 0.66, -Math.PI / 2, '#fffbe8', '#5a2a14', 30);
     // LISA: the Asda bag for life on the worktop, and her note
     { const ax = LX + 0.3, az = FRZ0 - 1.1, y = TOPY; k.box(0.32, 0.36, 0.2, ax, y + 0.18, az, 0x5a9a2a); for (const s2 of [-1, 1]) k.box(0.02, 0.16, 0.02, ax + s2 * 0.06, y + 0.42, az, 0x4a8a22);
       k.label('ASDA', 0.24, 0.1, [ax + 0.162, y + 0.2, az], [0, Math.PI / 2, 0], { bg: '#5a9a2a', fg: '#ffffff', border: null, size: 70 });
       k.box(0.08, 0.08, 0.07, ax - 0.05, y + 0.38, az, 0xffd84a); k.box(0.07, 0.12, 0.06, ax + 0.06, y + 0.4, az, 0x8a1a1a);
       note("LISA'S STAFF DISCOUNT APPLIES TO NOTHING HERE", 0.26, 0.1, ax + 0.05, y + 0.003, az + 0.32, [-Math.PI / 2, 0, Math.PI / 2], '#fffbe8', '#2a6a1a', 30); }
-    k.spawns.push(new THREE.Vector3(SHX - 0.6, WT2 + 0.1, ZI0 + 0.4), new THREE.Vector3(RX - 0.35, WT2 + 0.1, HOB - 0.75), new THREE.Vector3(RX - 0.35, WT2 + 0.1, HOB + 0.6),
+    k.spawns.push(new THREE.Vector3(RX - 0.3, WT2 + 0.1, RUN.z0 + 0.35), new THREE.Vector3(RX - 0.35, WT2 + 0.1, HOB + 0.6),
       new THREE.Vector3(LX + 0.32, WT2 + 0.1, FRZ0 - 0.75), new THREE.Vector3(LX + 0.32, WT2 + 0.1, LAR.z1 + 0.85), new THREE.Vector3(LX + 0.3, WT2 + 0.1, LAR.z1 + 0.25));
+    // the roof window in the slope over the sink side: the sky through it, a white lining and frame
+    { const x0 = 2.55, x1 = 3.5, z0 = ZI0 + 1.05, z1 = ZI0 + 2.0, yA = ceilAt(z0) - 0.01, yB = ceilAt(z1) - 0.01, ang = Math.atan2(yB - yA, z1 - z0), L = Math.hypot(z1 - z0, yB - yA);
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([x0, yA, z0, x1, yA, z0, x1, yB, z1, x0, yA, z0, x1, yB, z1, x0, yB, z1], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1], 2));
+      const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: TX.skylightTex(), side: THREE.DoubleSide })); scene.add(m);
+      for (const x of [x0, x1]) k.box(0.07, 0.06, L + 0.07, x, (yA + yB) / 2 - 0.02, (z0 + z1) / 2, 0xf6f6f4, { rot: [-ang, 0, 0] });
+      for (const [z, y] of [[z0, yA], [z1, yB]]) k.box(x1 - x0 + 0.07, 0.06, 0.07, (x0 + x1) / 2, y - 0.02, z, 0xf6f6f4);
+      k.box(x1 - x0 - 0.04, 0.02, 0.02, (x0 + x1) / 2, (yA + yB) / 2 - 0.012, (z0 + z1) / 2, 0xf0f0ee, { rot: [-ang, 0, 0] }); }
     // THE FRIDGE on the left-hand wall, recessed into the old cupboard's space: magnets and notes (its doors face into the
     // kitchen, toward +x); a cupboard over it
     const FR = F.americanFridge(k, 'z', LX, FRZ0, FRZ0 + 0.9, 1);
-    F.wallUnits(k, 'z', LX, FRZ0, FRZ0 + 0.9, 1, { y0: 1.84, h: 0.42, depth: 0.6 });
+    KR2.kWall(X, 'z', LX, FRZ0, FRZ0 + 0.9, 1, { y0: 1.84, h: 0.42, depth: 0.6 });
     { const fx = FR.front, fzm = FRZ0 + 0.45, R2 = Math.PI / 2;
       note('DINNER AT 2. NAN GETS HANGRY AT 2:01', 0.38, 0.2, fx, 1.6, fzm + 0.2, R2, '#fff3c0', '#c8102e', 40, '#c8102e');
       note("SOPHIE'S TRAIN BACK TO LONDON: 6:42 (DON'T MISS IT AGAIN)", 0.36, 0.15, fx, 1.35, fzm - 0.2, R2, '#e0f0ff', '#1a3a8a', 30);
@@ -702,27 +730,37 @@ export function buildSandyBay(scene) {
       for (const [dz, y, c] of [[0.35, 1.75, 0xc8102e], [-0.35, 1.5, 0x1e88e5], [0.35, 1.2, 0xffd84a], [-0.35, 0.95, 0x4caf50], [0.35, 0.7, 0xff7a00]]) k.box(0.02, 0.05, 0.05, fx + 0.005, y, fzm + dz, c);
       k.box(0.008, 0.11, 0.16, fx + 0.002, 0.55, fzm - 0.3, 0x7aa0c8); FRIDGE = { x: fx + 0.35, z: fzm }; }
     F.downlight(k, (XC0 + XC1) / 2, IH, LAR.z1 + 0.6); F.downlight(k, (XC0 + XC1) / 2, IH, FRZ0 + 0.45);
-    // THE ISLAND: charcoal and stone, oak ends, LANDSCAPE (its length along x, parallel to the back wall) between the fridge
-    // and the oven tower, its doors toward the sink, an overhang along the front for FOUR BAR STOOLS; the turkey resting on
-    // it, the pudding; place settings for the three on the stools nearest the table
+    // THE ISLAND: dark woodgrain, LANDSCAPE (its length along x, parallel to the back wall) between the fridge and the oven
+    // tower, its far end (toward the oven) ROUNDED, a deep overhang along the front for the FOUR TALL DARK GREY STOOLS; on
+    // it the turkey resting, the pudding, the black PREPARE board, the colander, a flask, a yogurt, a slice of cake, a
+    // waffle, a can, the tubs; place settings for the three on the stools nearest the table
     const IS = { x: (FR.front + RF) / 2, z: ZI0 + 0.62 + 1.08 + 0.46, w: 2.0, d: 0.92 };
-    F.island(k, IS.x, IS.z, IS.w, IS.d, { over: 0.3 }); ISLAND = { x: IS.x, z: IS.z - 0.12 }; LARDER = { x: (LARX.x0 + LARX.x1) / 2, z: ZI0 + 0.3 }; KCOUNTER = { x: LX + 0.32, z: FRZ0 - 0.55 };
-    const stools = []; for (let i = 0; i < 4; i++) { const sx = IS.x - IS.w / 2 + IS.w * (i + 0.5) / 4, sz = IS.z + IS.d / 2 + 0.17; F.barStool(k, sx, sz, Math.PI, { seat: 0x8c8e90 }); stools.push(k.seats[k.seats.length - 1]); }
+    KR2.roundIsland(X, IS.x, IS.z, IS.w, IS.d, 0.3); ISLAND = { x: IS.x, z: IS.z - 0.12 }; LARDER = { x: (LARX.x0 + LARX.x1) / 2, z: ZI0 + 0.3 }; KCOUNTER = { x: LX + 0.32, z: FRZ0 - 0.55 };
+    const stools = []; for (let i = 0; i < 4; i++) { const sx = IS.x - IS.w / 2 + IS.w * (i + 0.5) / 4, sz = IS.z + IS.d / 2 + 0.17; KR2.darkStool(X, sx, sz, Math.PI); stools.push(k.seats[k.seats.length - 1]); }
     { const y = 0.93, x = IS.x - 0.55, z = IS.z - 0.2; k.box(0.46, 0.06, 0.34, x, y + 0.03, z, 0x9aa0a8); k.box(0.42, 0.02, 0.3, x, y + 0.05, z, 0x6a3a14);
       k.parts.push(part(sph(0.16, 14, 10), 0xc0742c, [x, y + 0.15, z], [0, 0, 0], [1.3, 0.85, 1])); for (const s2 of [-1, 1]) { k.parts.push(part(sph(0.06, 8, 6), 0xb0642a, [x + 0.15, y + 0.12, z + s2 * 0.1], [0, 0, 0], [1.6, 0.8, 0.8])); k.parts.push(part(cyl(0.012, 0.012, 0.06, 5), 0xf4f0e6, [x + 0.25, y + 0.13, z + s2 * 0.1], [0, 0, Math.PI / 2])); }
       note('TURKEY IN: 9AM. TURKEY OUT: WHEN NAN SAYS.', 0.3, 0.1, x - 0.4, y + 0.005, z + 0.02, [-Math.PI / 2, 0, Math.PI / 2], '#fff2e0', '#8a1a1a', 30);
       k.spawns.push(new THREE.Vector3(x, y + 0.32, z));
       const px = IS.x + 0.65, pz = IS.z - 0.2; k.cyl(0.13, 0.12, 0.02, px, y + 0.01, pz, 0xf4f4f4, 14); k.parts.push(part(new THREE.SphereGeometry(0.1, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), 0x3a1a0e, [px, y + 0.02, pz])); k.parts.push(part(new THREE.SphereGeometry(0.102, 12, 4, 0, Math.PI * 2, 0, 0.6), 0xf4f0e0, [px, y + 0.02, pz])); for (let i = 0; i < 3; i++) k.parts.push(part(new THREE.IcosahedronGeometry(0.02, 0), i ? 0x1e5a2a : 0xc8102e, [px + (i - 1) * 0.02, y + 0.13, pz]));
       k.spawns.push(new THREE.Vector3(px, y + 0.15, pz), new THREE.Vector3(IS.x + 0.05, y + 0.08, IS.z - 0.25)); }
+    { const y = 0.93, bx = IS.x, bz = IS.z - 0.22;     // (the front half is kept clear for the three place settings)
+      k.box(0.46, 0.012, 0.34, bx, y + 0.006, bz, 0x111112, { rot: [0, 0.06, 0] }); k.label('prepare', 0.44, 0.32, [bx, y + 0.0125, bz], yxz(-Math.PI / 2, 0.06), { tex: TX.prepareTex() });
+      { const cx = IS.x - 0.55, cz = IS.z + 0.15; k.parts.push(part(new THREE.SphereGeometry(0.12, 18, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), 0xf0ead8, [cx, y + 0.13, cz])); k.parts.push(part(inside(new THREE.SphereGeometry(0.114, 18, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2)), 0xe8e0cc, [cx, y + 0.13, cz])); k.cyl(0.06, 0.07, 0.03, cx, y + 0.015, cz, 0xe8e0cc, 14); k.box(0.04, 0.015, 0.16, cx, y + 0.125, cz - 0.2, 0xf0ead8); k.box(0.012, 0.012, 0.22, cx + 0.03, y + 0.17, cz - 0.02, 0xc8ccd0, { rot: [0.9, 0, 0] }); }
+      k.cyl(0.04, 0.04, 0.24, IS.x - 0.88, y + 0.12, IS.z + 0.24, 0xe4e6e6, 16); k.cyl(0.03, 0.03, 0.03, IS.x - 0.88, y + 0.255, IS.z + 0.24, 0xd8dadb, 12);
+      k.cyl(0.04, 0.035, 0.08, IS.x - 0.76, y + 0.04, IS.z + 0.33, 0xf4f4f2, 14); k.cyl(0.041, 0.041, 0.004, IS.x - 0.76, y + 0.082, IS.z + 0.33, 0x1e4aa8, 14);
+      k.cyl(0.12, 0.11, 0.012, IS.x + 0.38, y + 0.006, IS.z - 0.3, 0xf6f6f4, 18); k.parts.push(part(new THREE.CylinderGeometry(0.08, 0.08, 0.05, 3, 1, false, 0, Math.PI * 0.4), 0xf2ead8, [IS.x + 0.38, y + 0.037, IS.z - 0.3])); k.box(0.012, 0.004, 0.14, IS.x + 0.46, y + 0.014, IS.z - 0.3, 0xc8ccd0, { rot: [0, 0.4, 0] });
+      k.box(0.11, 0.022, 0.1, IS.x - 0.9, y + 0.011, IS.z + 0.02, 0x6a3e1a); k.box(0.12, 0.024, 0.11, IS.x - 0.9, y + 0.012, IS.z + 0.02, 0xe6eef2, { rot: [0, 0.2, 0] });
+      k.cyl(0.033, 0.033, 0.12, IS.x - 0.6, y + 0.06, IS.z + 0.37, 0xd8dcde, 14); k.cyl(0.028, 0.028, 0.004, IS.x - 0.6, y + 0.122, IS.z + 0.37, 0xb8bcc0, 12);
+      for (const [dx, dz] of [[0.86, -0.12], [0.88, 0.04]]) { k.box(0.13, 0.07, 0.1, IS.x + dx, y + 0.035, IS.z + dz, 0xeef2f4); k.box(0.135, 0.01, 0.105, IS.x + dx, y + 0.072, IS.z + dz, 0xa8d0e8); } }
     for (const dx of [-0.5, 0.5]) F.globePendant(k, IS.x + dx, IS.z, ceilAt(IS.z) - 0.02, 1.75);
-    // THE TABLE for six: the oak table running front to back, three cross-back chairs down each side; a red runner,
-    // crackers, crowns, plates, place cards, food. Christmas dinner is for nine: the six at the table and the three on the
-    // island's stools nearest it (Jimmy's on a stool: leg room). Nan at the head of the table: the window end, the
-    // living-room side
+    // THE TABLE for six: the chunky oak table running front to back under a red/pink POLKA-DOT cloth, three dark grey
+    // high-back chairs down each side; crackers, crowns, plates, place cards, food. Christmas dinner is for nine: the six at
+    // the table and the three on the island's stools nearest it (Jimmy's on a stool: leg room). Nan at the head of the
+    // table: the window end, the living-room side
     { const { x: TX, z: TZ, w: TW, d: TD, h: TH } = TBL;
-      F.diningTable(k, TX, TZ, TW, TD, { h: TH });
+      KR2.polkaTable(X, TX, TZ, TW, TD, TH);
       const s0 = k.seats.length, cx = TW / 2 + 0.33;
-      for (const dz of [0.6, 0, -0.6]) { F.crossChair(k, TX + cx, TZ + dz, -Math.PI / 2, dz === 0.6 ? { seat: 0xc9a03a } : undefined); F.crossChair(k, TX - cx, TZ + dz, Math.PI / 2, dz === -0.6 ? { wood: 0xf2f0ea, seat: 0x9aa0a6 } : undefined); }   // (Nan's has the mustard seat; the white one's borrowed from Pat next door)
+      for (const dz of [0.6, 0, -0.6]) { KR2.greyChair(X, TX + cx, TZ + dz, -Math.PI / 2); KR2.greyChair(X, TX - cx, TZ + dz, Math.PI / 2); }
       const chairs = k.seats.slice(s0);
       quizSeats.push(...[chairs[2], chairs[4]].map(s => ({ ...s })));                                                   // (two of the chairs count for the TV too)
       const near = stools.slice().sort((p, q) => Math.hypot(p.x - TX, p.z - TZ) - Math.hypot(q.x - TX, q.z - TZ)).slice(0, 3);
@@ -760,9 +798,17 @@ export function buildSandyBay(scene) {
       note('(QUALITY STREETS INSIDE. NOT THE COCONUT ONES.)', 0.42, 0.07, bx, 1.3, zf + 0.012, 0, '#ffffff', '#c8102e', 30);
       cardString(k, [XK + 0.2, 2.22, ZI1 - 0.02], [P1 - 0.3, 2.22, ZI1 - 0.02], 'x', -1, rnd, 22);
       fam('z', XK + DW, (ZK + SL.z0) / 2, 1.6, 0.8, 0.56, 1, ['karen', 'paul', 'tommy', 'charli'], 'beach', 'Karen, Paul, Tommy & Charli · Tenerife');
-      fam('x', ZI1, WF.kit[1] + 0.45, 1.55, 0.42, 0.55, -1, ['tommy'], 'studio', 'Tommy · Marketing Award (for crisps)');
+      fam('x', ZI1, WF.kit[1] + 0.55, 1.55, 0.42, 0.55, -1, ['tommy'], 'studio', 'Tommy · Marketing Award (for crisps)');
       fam('z', XK + DW, (SL.z1 + ZI1) / 2, 1.6, 0.3, 0.4, 1, ['charli'], 'studio', 'Charli · "I said that first"');
-      fam('x', ZI1, PX(0.7), 1.55, 0.34, 0.42, -1, ['karen', 'lisa'], 'studio', 'Karen & Lisa · already arguing');
+      fam('z', P1 - 0.06, (D.kl.z1 + ZI1) / 2 + 0.25, 1.6, 0.34, 0.42, -1, ['karen', 'lisa'], 'studio', 'Karen & Lisa · already arguing');
+      // THE DINING END, from the photo: the telly on the wall beside the window (a little box on a glass shelf under it),
+      // grey eyelet curtains drawn back with rope tie-backs, white vertical blinds, a white radiator under the window
+      KR2.wallTV(X, 'x', ZI1, XK + DW + 0.34, 1.86, -1, { w: 0.56, h: 0.34, shelf: true });
+      RM.curtainPole(X, 'x', ZI1 - 0.09, WF.kit[0] - 0.12, WF.kit[1] + 0.32, 2.2);
+      RM.drawnCurtain(X, { axis: 'x', c: ZI1, nr: -1, aw: WF.kit[0] - 0.1, ua: 1, top: 2.17, tieY: 1.05, wTop: 0.26, wBot: 0.3 });
+      RM.drawnCurtain(X, { axis: 'x', c: ZI1, nr: -1, aw: WF.kit[1] + 0.3, ua: -1, top: 2.17, tieY: 1.05, wTop: 0.26, wBot: 0.3 });
+      KR2.verticalBlind(X, 'x', HZ1 - 0.06, WF.kit[0], WF.kit[1], 2.03, 1.08, -1);
+      RM.radiatorTRV(X, ZI1, (WF.kit[0] + WF.kit[1]) / 2, 1.0, -1, { y: 0.42 });
       F.socket(k, 'z', P1 - 0.06, D.kl.z1 + 0.45, 0.3, -1); F.socket(k, 'z', P1 - 0.06, D.kl.z1 + 0.2, 1.2, -1, { sw: true }); }
     // THE DOUBLE GLAZED DOORS into the living room (1.6 m): lined and architraved, both leaves open into the living room:
     // one folded back flat against the living-room wall, the other stood open beside the sofa's arm
@@ -824,7 +870,7 @@ export function buildSandyBay(scene) {
       // the back door (glazed, opens out: swung back flat against the outside of the house, past the larder); THE FRONT
       // DOOR (white uPVC, its crescent of smoky glass): open out on to the deck, back on its hinges by the partition side,
       // so the way in is clear and the curtain's drawn back beside it
-      F.openDoor(k, BKD.x0 + 0.02, ZI0 - WT - 0.04, true, -1, BKD.x1 - BKD.x0 - 0.04, { col: C.WHITE, glazed: glassQuad });
+      KR2.backDoorLeaf(X, BKD.x0 + 0.02, ZI0 - WT - 0.04, Math.PI, BKD.x1 - BKD.x0 - 0.04);
       RM.frontDoor(X, FD.x1 - 0.04, HZ1 + 0.005, Math.PI / 2, DOOR - 0.05);
       k.blockers.push({ x0: FD.x1 - 0.085, x1: FD.x1 + 0.005, z0: HZ1, z1: HZ1 + DOOR - 0.03, y1: 2.1, hard: true }); }
     // the hall's and the bathroom's coving (white, where the walls meet the ceiling)
@@ -857,20 +903,29 @@ export function buildSandyBay(scene) {
       for (const z of [ZBA + 0.75, ZBA + 1.55]) for (const x of [XW + 0.9, XBA - 1.0]) F.downlight(k, x, IH, z);
       for (let x = XW + 0.6; x < XBA - 0.1; x += 0.6) k.box(0.006, 0.002, ZI1 - ZBA - DW, x, IH - 0.001, (ZBA + ZI1) / 2, 0xe4e2dc);       // the ceiling's panels
       k.spawns.push(new THREE.Vector3(XBA - DW - 0.08, 0.65, ZI1 - 0.25)); }
-    // THE RED BEDROOM (Nan's): the double bed (its head against the deep red feature wall), red bedding, a red throw
-    // and cushions, red curtains, a red rug; bedsides, the floor-to-ceiling mirrored sliding wardrobes
-    { const bx = PX(-5.48), RED = 0xb3142a, DRED = 0x7a1620;
-      F.bed(k, bx, ZM - DW - 1.11, Math.PI, { w: 1.6, l: 2.0, head: DRED, duvet: 0xf6efe8, throwCol: RED, pillow: 0xf4e6e6, cushions: [RED, 0xf2e2c8, RED] });   // (a king)
-      F.bedside(k, bx - 1.2, ZM - 0.3, Math.PI); F.bedside(k, bx + 1.2, ZM - 0.3, Math.PI); k.spawns.push(new THREE.Vector3(bx - 1.2, 0.62, ZM - 0.3), new THREE.Vector3(bx, 0.75, ZM - 1.4));
-      { const oz = ZM - DW - 2.45; k.box(1.4, 0.42, 0.45, bx, 0.21, oz, 0x7a1620, { block: true }); k.box(1.42, 0.06, 0.47, bx, 0.44, oz, 0x8e1b26);   // a velvet ottoman at the foot of the bed
-        note('NAN\'S SPARE BLANKETS (AND, SOMEHOW, MORE QUALITY STREET)', 0.32, 0.12, bx + 0.3, 0.475, oz, [-Math.PI / 2, 0, 0], '#fffbe8', '#8a1a1a', 28); k.spawns.push(new THREE.Vector3(bx - 0.4, 0.55, oz)); }
-      F.mirrorWardrobe(k, 'z', XI0, ZI0, ZM - DW - 0.01, 1, { depth: XWF - XI0, h: IH, mirror: true }); F.radiator(k, 'x', ZI0, (WB.red[0] + WB.red[1]) / 2, 1.0, 1);
-      F.curtains(k, 'x', ZI0, ...WB.red, 1, 2.27, { col: 0xa3182a, col2: 0x6a0f1a });
-      F.rug(k, bx - 1.5, ZM - DW - 2.9, bx + 1.5, ZM - DW - 0.3, RED, 0xd8b84a);
-      F.socket(k, 'x', ZM - DW, bx - 1.62, 0.3, -1); F.socket(k, 'x', ZM - DW, bx + 1.62, 0.3, -1); F.socket(k, 'z', XW - DW, D.red.z1 + 0.04, 1.2, -1, { sw: true, dbl: false });
+    // THE RED BEDROOM (Nan's), as it really is in the photo: floor-to-ceiling MIRRORED SLIDING WARDROBES right across the
+    // end wall, the divan (head against the hall-side wall) with its ditsy floral duvet, the grey satin runner across the
+    // foot and the dusty pink corduroy cushions; the tall window with white vertical blinds and grey eyelet curtains tied
+    // back with rope, the radiator under it with the white airer hooked over, the telly high in the corner, the grey chest
+    // of drawers; soft grey carpet, pale walls, white coving; a little heart on the door handle
+    { const bx = PX(-5.48), wm = (WB.red[0] + WB.red[1]) / 2;
+      KR2.mirrorSlides(X, XI0, XWF, ZI0, ZM - DW - 0.01, IH);
+      KR2.nanBed(X, bx, ZM - DW, -1, { w: 1.6, l: 2.0 });
+      F.bedside(k, bx - 1.2, ZM - 0.3, Math.PI); F.bedside(k, bx + 1.2, ZM - 0.3, Math.PI); k.spawns.push(new THREE.Vector3(bx - 1.2, 0.62, ZM - 0.3), new THREE.Vector3(bx, 0.78, ZM - 1.4));
+      RM.curtainPole(X, 'x', ZI0 + 0.09, WB.red[0] - 0.28, WB.red[1] + 0.28, 2.2);
+      RM.drawnCurtain(X, { axis: 'x', c: ZI0, nr: 1, aw: WB.red[0] - 0.25, ua: 1, top: 2.17, tieY: 1.0, wTop: 0.27 });
+      RM.drawnCurtain(X, { axis: 'x', c: ZI0, nr: 1, aw: WB.red[1] + 0.25, ua: -1, top: 2.17, tieY: 1.0, wTop: 0.27 });
+      KR2.verticalBlind(X, 'x', HZ0 + 0.06, WB.red[0], WB.red[1], 2.03, 0.93, 1);
+      RM.radiatorTRV(X, ZI0, wm, 1.0, 1, { y: 0.42 }); KR2.airer(X, 'x', ZI0, wm, 0.9, 1, 0.68);
+      KR2.wallTV(X, 'x', ZI0, XW - DW - 0.5, 1.98, 1, { w: 0.6, h: 0.36, out: 0.14 });
+      KR2.greyChest(X, ZI0, XWF + 0.5, 1);
+      F.socket(k, 'x', ZM - DW, bx - 1.62, 0.3, -1); F.socket(k, 'x', ZM - DW, bx + 1.62, 0.3, -1); RM.steelSwitch(X, 'z', XW - DW, D.red.z1 + 0.1, 1.2, -1, 1);
       F.framed(k, 'x', ZM - DW, bx, 1.75, 1.0, 0.45, -1, TX.printTex(3));
       note("NAN'S ROOM. THE PRESENTS ARE NOT UNDER THE BED. (THEY ARE.)", 0.42, 0.16, PX(-4.2), 1.4, ZI0 + 0.012, 0, '#ffffff', '#8a1a1a', 30);
-      for (let i = 0; i < 3; i++) { const x = bx - 0.5 + i * 0.5; k.parts.push(part(sph(0.05, 8, 6), [0xc8102e, 0xd4af37, 0xc8102e][i], [x, 2.05 - (i % 2) * 0.06, ZM - DW - 0.04])); } }
+      for (let i = 0; i < 3; i++) { const x = bx - 0.5 + i * 0.5; k.parts.push(part(sph(0.05, 8, 6), [0xc8102e, 0xd4af37, 0xc8102e][i], [x, 2.05 - (i % 2) * 0.06, ZM - DW - 0.04])); }
+      { const hx = XW - DW - 0.041, hz = D.red.z0 + 0.02, w = D.red.z1 - D.red.z0 - 0.06; KR2.heartSign(X, hx - 0.075, 0.9, hz - (w - 0.1), -Math.PI / 2, TX.heartTex()); }
+      for (const [axis, c, a0, a1, side] of [['x', ZI0, XWF, XW - DW, 1], ['x', ZM - DW, XWF, XW - DW, -1], ['z', XW - DW, ZI0, ZM - DW, -1]]) coving(axis, c, a0, a1, side);
+      F.downlight(k, bx, IH, ZM - 2.4); }
     // THE YELLOW BEDROOM: a double bed (head against the mustard wall), yellow bedding, cushions and curtains, the
     // mirrored wardrobes, a bedside
     { const bx = PX(-5.52), YEL = 0xf0c02a, DYEL = 0xc9961c;
@@ -1039,11 +1094,13 @@ function buildMats() {
     paving: lam(TX.pavingTex()), slab: lam(TX.slabTex()), tarmac: lam(TX.tarmacTex()), coping: lam(TX.slabTex([244, 243, 238])),
     render, renderTri: render, brick: lam(TX.brickTex()), skirt: lam(TX.skirtTex()),
     pool: lam(TX.poolTex(), { emissive: 0x0a3a55 }), sand: lam(TX.sandTex()), deck: lam(TX.deckTex()),
-    carpet: lam(TX.carpetTex()), vinyl: lam(TX.vinylTex()), slat: lam(TX.slatTex()), tng: lam(TX.tngTex(), { emissive: 0x2a2824 }),
+    carpet: lam(TX.carpetTex()), vinyl: lam(TX.vinylTex()), slat: lam(TX.slatTex()), tng: lam(TX.tngTex(), { emissive: 0x4a4644 }),
     marbleK: lam(TX.marbleTex({ cols: 1, rows: 2 })), marbleB: lam(TX.marbleTex({ base: '#e6dccb', vein: 'rgba(150,130,105,', cols: 2, rows: 4 })),
     rugL: lam(TX.carpetTex([150, 146, 140])),
     // the inside, from the family's photos: the floors, the bathroom's tiles, the oak doors, the curtain fabric; mirrors
     // and chrome (a soft reflection of a room: no extra render)
+    carpetG: lam(TX.carpetTex([148, 147, 145])), kwood: new THREE.MeshPhongMaterial({ map: TX.kitchenWoodTex(false), shininess: 14, specular: 0x1c1c1c }), ktop: new THREE.MeshPhongMaterial({ map: TX.kitchenWoodTex(true), shininess: 30, specular: 0x262626 }),
+    metro: new THREE.MeshPhongMaterial({ map: TX.metroTex(), shininess: 90, specular: 0x5a5a5a }), polka: lam(TX.polkaTex()), floral: lam(TX.floralTex()), satin: new THREE.MeshPhongMaterial({ map: TX.satinTex(), shininess: 70, specular: 0x6a6a6a }), cord: lam(TX.corduroyTex()),
     herring: lam(TX.herringTex()), plank: lam(TX.plankTex()), bfloor: lam(TX.stoneVinylTex()),
     tileL: new THREE.MeshPhongMaterial({ map: TX.stoneTileTex(false), shininess: 60, specular: 0x2a2a2a }), tileD: new THREE.MeshPhongMaterial({ map: TX.stoneTileTex(true), shininess: 60, specular: 0x2a2a2a }),
     oakDoor: new THREE.MeshPhongMaterial({ map: TX.oakDoorTex(), shininess: 18, specular: 0x1a1a1a }), curtain: lam(TX.curtainTex(), { side: THREE.DoubleSide }),

@@ -129,7 +129,7 @@ export function slatTex(slat = [84, 87, 92]) {
   }));
 }
 // white tongue-and-groove ceiling boards (1 m square), boards 100 mm
-export function tngTex(base = '#f6f3ec') {
+export function tngTex(base = '#fbf2f2') {
   return rep(canvasTex(256, 256, (g, w, h) => {
     g.fillStyle = base; g.fillRect(0, 0, w, h);
     for (let y = 0; y < h; y += h / 10) { g.fillStyle = 'rgba(120,105,80,0.22)'; g.fillRect(0, y, w, 2); g.fillStyle = 'rgba(255,255,255,0.7)'; g.fillRect(0, y + 2, w, 1); }
@@ -430,8 +430,7 @@ export function roomEnvTex() {
     g.fillStyle = sky; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 10; i++) { const x = (i + 0.5) / 10 * w, y = h * 0.14 + (i % 2) * 24, gr = g.createRadialGradient(x, y, 0, x, y, 22); gr.addColorStop(0, 'rgba(255,255,250,1)'); gr.addColorStop(1, 'rgba(255,255,250,0)'); g.fillStyle = gr; g.fillRect(x - 26, y - 26, 52, 52); }
     // doors, a window, pictures, the floor's boards
-    for (const [x0, ww, col] of [[0.06, 0.07, '#c4914f'], [0.42, 0.07, '#c99a5a'], [0.78, 0.06, '#f4f4f2']]) { g.fillStyle = '#f7f7f5'; g.fillRect(w * (x0 - 0.006), h * 0.355, w * (ww + 0.012), h * 0.29); g.fillStyle = col; g.fillRect(w * x0, h * 0.365, w * ww, h * 0.28);
-      g.fillStyle = 'rgba(80,50,20,0.35)'; for (let i = 1; i < 7; i++) g.fillRect(w * x0, h * (0.365 + i * 0.04), w * ww, 1.5); }
+    for (const [x0, ww, col] of [[0.06, 0.035, '#c8c2b6'], [0.78, 0.035, '#f0f0ee']]) { g.fillStyle = '#f7f7f5'; g.fillRect(w * (x0 - 0.004), h * 0.355, w * (ww + 0.008), h * 0.29); g.fillStyle = col; g.fillRect(w * x0, h * 0.365, w * ww, h * 0.28); }
     g.fillStyle = '#e8eef2'; g.fillRect(w * 0.58, h * 0.38, w * 0.1, h * 0.15); g.fillStyle = '#9aa0a6'; for (let i = 0; i < 14; i++) g.fillRect(w * 0.58, h * (0.38 + i * 0.011), w * 0.1, 2);
     for (const [x0, col] of [[0.22, '#2f6d73'], [0.3, '#b3142a'], [0.9, '#d9a441']]) { g.fillStyle = '#1e1f21'; g.fillRect(w * x0, h * 0.42, w * 0.05, h * 0.08); g.fillStyle = col; g.fillRect(w * x0 + 4, h * 0.42 + 4, w * 0.05 - 8, h * 0.08 - 8); }
     for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(${R() < 0.5 ? '255,255,255' : '0,0,0'},0.08)`; g.fillRect(R() * w, h * 0.66 + R() * h * 0.34, 40 + R() * 80, 3); }
@@ -472,5 +471,77 @@ export function hippoTex() {
 export function skylightTex() {
   return canvasTex(128, 128, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#9cc0e6'); gr.addColorStop(1, '#e4eef6'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 6; i++) { g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.ellipse(R() * w, R() * h, 20 + R() * 20, 6 + R() * 6, 0, 0, 7); g.fill(); } });
+}
+
+// DARK CHARCOAL WOODGRAIN (the kitchen's units): strong horizontal grain, 1 m square. top = the worktop's (a touch darker
+// and smoother)
+export function kitchenWoodTex(top = false) {
+  const N = 512;
+  return rep(canvasTex(N, N, (g) => {
+    const img = g.createImageData(N, N), d = img.data, base = top ? [74, 74, 76] : [88, 87, 88];
+    for (let py = 0; py < N; py++) { const y = py / N, lane = Math.floor(y * 11), ly = y * 11 - lane, r1 = hsh(lane, top ? 3 : 1), r2 = hsh(lane, 5);
+      for (let px = 0; px < N; px++) { const x = px / N;
+        const arch = Math.sin((Math.abs(ly - 0.5) * 5 + Math.abs(Math.sin(x * 6.28 * (0.5 + r2 * 0.5) + r1 * 6)) * 0.5) * 3.2 + r1 * 4);
+        const streak = Math.sin(y * (top ? 900 : 1300) + Math.sin(x * 11 + r1 * 7) * 0.7) * 0.5 + Math.sin(y * 420 + Math.sin(x * 5 + r2 * 3) * 0.9) * 0.5;
+        const fleck = hsh(Math.floor(x * 300), Math.floor(y * 900)) > 0.96 ? (top ? 0.06 : 0.14) : 0;
+        const k = (0.92 + r1 * 0.12) * (1 + arch * (top ? 0.03 : 0.045) + streak * (top ? 0.05 : 0.1) + fleck);
+        const q = (py * N + px) * 4; d[q] = Math.min(255, base[0] * k); d[q + 1] = Math.min(255, base[1] * k); d[q + 2] = Math.min(255, base[2] * k); d[q + 3] = 255; } }
+    g.putImageData(img, 0, 0);
+  }));
+}
+// WHITE BEVELLED METRO TILES, 0.2 x 0.1 m in brick bond: 0.4 m square (2 x 4), soft bevel shading, light grey grout
+export function metroTex() {
+  return rep(canvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = '#cfccc6'; g.fillRect(0, 0, w, h); const tw = w / 2, th = h / 4;
+    for (let r = 0; r < 4; r++) for (let c = -1; c < 3; c++) { const x0 = c * tw + (r % 2) * tw / 2 + 2, y0 = r * th + 2, ww = tw - 4, hh = th - 4;
+      const gr = g.createLinearGradient(x0, y0, x0, y0 + hh); gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.12, '#f4f4f2'); gr.addColorStop(0.85, '#eeeeec'); gr.addColorStop(1, '#d4d4d0'); g.fillStyle = gr; g.fillRect(x0, y0, ww, hh);
+      const gl = g.createLinearGradient(x0, 0, x0 + ww, 0); gl.addColorStop(0, 'rgba(255,255,255,0.7)'); gl.addColorStop(0.06, 'rgba(255,255,255,0)'); gl.addColorStop(0.94, 'rgba(0,0,0,0)'); gl.addColorStop(1, 'rgba(0,0,0,0.12)'); g.fillStyle = gl; g.fillRect(x0, y0, ww, hh); }
+  }));
+}
+// a RED/PINK POLKA-DOT tablecloth, 0.4 m square
+export function polkaTex() {
+  return rep(canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#d8405e'; g.fillRect(0, 0, w, h); for (let i = 0; i < 6000; i++) { g.fillStyle = 'rgba(255,255,255,0.03)'; g.fillRect(R() * w, R() * h, 2, 1); }
+    g.fillStyle = '#fbeef0'; for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) { g.beginPath(); g.arc((c + (r % 2) * 0.5) * w / 8 + 8, r * h / 8 + 16, 4.5, 0, 7); g.fill(); } }));
+}
+// NAN'S DUVET: white with a tiny ditsy floral in dusty pink, grey and mauve, 0.5 m square
+export function floralTex() {
+  seed(141);
+  return rep(canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#f4f0ee'; g.fillRect(0, 0, w, h);
+    const C = ['#c88a90', '#d9a2a6', '#8e8a94', '#a58aa6', '#b47a80', '#7a7f78'];
+    for (let i = 0; i < 520; i++) { const x = R() * w, y = R() * h, c = C[i % C.length], r = 2.5 + R() * 3.5, n = 5;
+      for (const ox of [0, x > w - 12 ? -w : 0]) for (const oy of [0, y > h - 12 ? -h : 0]) { g.fillStyle = c; for (let p = 0; p < n; p++) { const a = p / n * 6.28 + i; g.beginPath(); g.ellipse(x + ox + Math.cos(a) * r, y + oy + Math.sin(a) * r, r * 0.75, r * 0.5, a, 0, 7); g.fill(); }
+        g.fillStyle = '#f2e6c8'; g.beginPath(); g.arc(x + ox, y + oy, r * 0.45, 0, 7); g.fill(); }
+      g.strokeStyle = 'rgba(120,130,110,0.55)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y + r); g.quadraticCurveTo(x + 4, y + r + 6, x + 1, y + r + 11); g.stroke(); }
+    for (let i = 0; i < 400; i++) { g.fillStyle = C[i % C.length]; g.beginPath(); g.arc(R() * w, R() * h, 1.2, 0, 7); g.fill(); } }));
+}
+// the grey shimmery SATIN BED RUNNER: a fine vertical crinkle, 0.3 m square
+export function satinTex() {
+  seed(151);
+  return rep(canvasTex(256, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, 0); gr.addColorStop(0, '#7e7c78'); gr.addColorStop(0.5, '#8c8a86'); gr.addColorStop(1, '#7e7c78'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 3) { for (let y = 0; y < h; y += 4 + R() * 10) { g.fillStyle = `rgba(${R() < 0.55 ? '235,232,226' : '40,38,36'},${0.1 + R() * 0.25})`; g.fillRect(x, y, 1.4, 2 + R() * 9); } } }));
+}
+// DUSTY PINK CORDUROY: wide ribs, 0.25 m square
+export function corduroyTex() {
+  return rep(canvasTex(128, 128, (g, w, h) => { for (let x = 0; x < w; x++) { const t = (x % 11) / 11, v = Math.sin(t * Math.PI); g.fillStyle = `rgb(${Math.round(170 + v * 34)},${Math.round(120 + v * 26)},${Math.round(122 + v * 24)})`; g.fillRect(x, 0, 1, h); }
+    for (let i = 0; i < 800; i++) { g.fillStyle = 'rgba(255,255,255,0.05)'; g.fillRect(R() * w, R() * h, 1, 2); } }));
+}
+// the island's chopping board: black, ornate vintage "PREPARE" lettering (a made-up maker), a cream border
+export function prepareTex() {
+  return canvasTex(512, 384, (g, w, h) => { g.fillStyle = '#121213'; g.fillRect(0, 0, w, h); g.strokeStyle = '#e8e2d2'; g.lineWidth = 5; g.strokeRect(14, 14, w - 28, h - 28); g.lineWidth = 1.5; g.strokeRect(24, 24, w - 48, h - 48);
+    g.fillStyle = '#e8e2d2'; g.textAlign = 'center'; g.font = '600 15px Georgia'; g.fillText('PANTRY & CO. · TRADITIONAL', w / 2, 70);
+    g.font = '700 86px Georgia'; g.fillText('PREPARE', w / 2, 220); g.font = 'italic 18px Georgia'; g.fillText('est. Sandy Bay', w / 2, 260);
+    g.lineWidth = 2; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(w / 2 + s * 40, 110); g.bezierCurveTo(w / 2 + s * 110, 80, w / 2 + s * 160, 140, w / 2 + s * 200, 110); g.stroke(); g.beginPath(); g.arc(w / 2 + s * 205, 108, 6, 0, 7); g.stroke();
+      g.beginPath(); g.moveTo(w / 2 + s * 60, 290); g.bezierCurveTo(w / 2 + s * 120, 320, w / 2 + s * 170, 270, w / 2 + s * 210, 300); g.stroke(); }
+    g.beginPath(); g.moveTo(w / 2 - 18, 120); g.lineTo(w / 2, 96); g.lineTo(w / 2 + 18, 120); g.lineTo(w / 2, 140); g.closePath(); g.stroke(); });
+}
+// the raised white word FAMILY (letters only, on clear)
+export function familyWordTex() {
+  return canvasTex(512, 128, (g, w, h) => { g.clearRect(0, 0, w, h); g.textAlign = 'center'; g.font = '700 104px Georgia'; g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillText('FAMILY', w / 2 + 4, 106); g.fillStyle = '#fbfbf9'; g.fillText('FAMILY', w / 2, 102); });
+}
+// the heart on Nan's door handle: white wood, pink handwriting
+export function heartTex(lines = ["Nan's room", 'love you lots']) {
+  return canvasTex(256, 256, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = '#f8f6f2'; g.beginPath(); g.moveTo(128, 236); g.bezierCurveTo(10, 150, 0, 60, 70, 40); g.bezierCurveTo(110, 30, 128, 70, 128, 80); g.bezierCurveTo(128, 70, 146, 30, 186, 40); g.bezierCurveTo(256, 60, 246, 150, 128, 236); g.fill();
+    g.strokeStyle = '#e8b8c4'; g.lineWidth = 3; g.stroke(); g.fillStyle = '#d0607e'; g.textAlign = 'center'; g.font = 'italic 700 28px Georgia'; g.fillText(lines[0], 128, 118); g.font = 'italic 24px Georgia'; g.fillText(lines[1], 128, 152);
+    g.fillStyle = '#e88aa0'; for (const [x, y] of [[80, 180], [176, 180], [128, 196]]) { g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); } });
 }
 export { FONT };

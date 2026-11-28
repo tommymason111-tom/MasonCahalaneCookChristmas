@@ -10,28 +10,28 @@ import { part, sph } from '../geo.js';
 import { bulb } from './sandybay_props.js';
 import * as TX from './sandybay_tex.js';
 
-const rbox = (w, h, d, r = 0.03, seg = 3) => new RoundedBoxGeometry(w, h, d, seg, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001));
+export const rbox = (w, h, d, r = 0.03, seg = 3) => new RoundedBoxGeometry(w, h, d, seg, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001));
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _v = new THREE.Vector3(), _s = new THREE.Vector3();
 const xf = (g, pos, rot, scl) => { g.applyMatrix4(_m.compose(_v.set(...(pos || [0, 0, 0])), _q.setFromEuler(_e.set(...(rot || [0, 0, 0]))), _s.set(...(scl || [1, 1, 1])))); return g; };
 // a shiny / textured piece into the bag: keeps (or adds) UVs
-function bag(W, key, g, pos, rot, scl) {
+export function bag(W, key, g, pos, rot, scl) {
   g = g.index ? g.toNonIndexed() : g;
   if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
   if (!g.attributes.normal) g.computeVertexNormals();
   W.add(key, xf(g, pos, rot, scl));
 }
-const chromeBox = (W, w, h, d, x, y, z, rot) => bag(W, 'chrome', new THREE.BoxGeometry(w, h, d), [x, y, z], rot);
-const chromeCyl = (W, r, h, x, y, z, rot, seg = 12) => bag(W, 'chrome', new THREE.CylinderGeometry(r, r, h, seg), [x, y, z], rot);
+export const chromeBox = (W, w, h, d, x, y, z, rot) => bag(W, 'chrome', new THREE.BoxGeometry(w, h, d), [x, y, z], rot);
+export const chromeCyl = (W, r, h, x, y, z, rot, seg = 12) => bag(W, 'chrome', new THREE.CylinderGeometry(r, r, h, seg), [x, y, z], rot);
 // a geometry turned inside out (a bowl / bath seen from inside): winding and normals flipped
-function inside(g) {
+export function inside(g) {
   g = g.index ? g.toNonIndexed() : g; const p = g.attributes.position.array, n = g.attributes.normal.array;
   for (let i = 0; i < p.length; i += 9) for (let j = 0; j < 3; j++) { const a = i + 3 + j, b = i + 6 + j; [p[a], p[b]] = [p[b], p[a]]; [n[a], n[b]] = [n[b], n[a]]; }
   for (let i = 0; i < n.length; i++) n[i] = -n[i];
   return g;
 }
 // a piece in a local frame (u along `dir`, y up, n off its face) -> world: the basis for doors and anything at an angle
-const basis = (hx, hz, ang) => { const dx = Math.cos(ang), dz = Math.sin(ang); return new THREE.Matrix4().makeBasis(_v.set(dx, 0, dz).clone(), new THREE.Vector3(0, 1, 0), new THREE.Vector3(-dz, 0, dx)).setPosition(hx, 0, hz); };
-const P = (k, g, col, M) => { g = g.index ? g.toNonIndexed() : g; g.applyMatrix4(M); k.parts.push(part(g, col)); };
+export const basis = (hx, hz, ang) => { const dx = Math.cos(ang), dz = Math.sin(ang); return new THREE.Matrix4().makeBasis(_v.set(dx, 0, dz).clone(), new THREE.Vector3(0, 1, 0), new THREE.Vector3(-dz, 0, dx)).setPosition(hx, 0, hz); };
+export const P = (k, g, col, M) => { g = g.index ? g.toNonIndexed() : g; g.applyMatrix4(M); k.parts.push(part(g, col)); };
 const local = (g, x, y, z, rot) => xf(g, [x, y, z], rot || [0, 0, 0]);
 
 // ---------------------------------------------------------------- doors

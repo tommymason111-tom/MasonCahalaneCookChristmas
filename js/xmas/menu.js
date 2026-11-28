@@ -4,11 +4,15 @@
 import { FAMILY, TEAMS } from './family.js';
 
 // the game's version (bump this with each update: then run  python3 tools/stamp.py)
-export const GAME_VERSION = '2.4.0';
+export const GAME_VERSION = '2.5.0';
 // when each update came out (UK time)
-const GAME_WHEN = { '2.4.0': '2026-11-29T00:20', '2.3.0': '2026-11-28T23:59', '2.2.0': '2026-11-28T23:30', '2.1.0': '2026-11-28T23:00', '2.0.5': '2026-11-28T22:20', '2.0.4': '2026-11-28T22:15', '2.0.3': '2026-11-28T22:00', '2.0.2': '2026-11-28T21:30', '2.0.1': '2026-11-28T21:00', '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
+const GAME_WHEN = { '2.5.0': '2026-11-29T00:40', '2.4.0': '2026-11-29T00:20', '2.3.0': '2026-11-28T23:59', '2.2.0': '2026-11-28T23:30', '2.1.0': '2026-11-28T23:00', '2.0.5': '2026-11-28T22:20', '2.0.4': '2026-11-28T22:15', '2.0.3': '2026-11-28T22:00', '2.0.2': '2026-11-28T21:30', '2.0.1': '2026-11-28T21:00', '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
 // what's new (newest first): shown under the settings cog
 const GAME_UPDATES = [
+  ['2.5.0', ["🍳 Nan's kitchen copied from the photos: dark grey woodgrain cupboards with no handles, the gas hob under a stainless chimney hood and white metro tiles, and the double oven lit up with roast potatoes in it",
+    '🪑 The island with its rounded end and four tall dark grey stools, the tall cupboard by the back door (the bin lives at the bottom), the cream bobbly kettle, the FAMILY photos, and a roof window letting the light in',
+    '🔴 The dining table under its polka-dot tablecloth with the dark grey chairs, the telly on the wall, and grey curtains with vertical blinds',
+    "🛏️ Nan's bedroom as it really is: mirrored sliding wardrobes, the flowery duvet with the grey satin runner and pink cushions, grey curtains, the airer on the radiator, a soft grey carpet, and a little heart on the door: Nan's room · love you lots"]],
   ['2.4.0', ["🚪 Nan's front door at Sandy Bay, just like the real one: the white door with its crescent of smoky glass, the grey eyelet curtain drawn back with a rope tie-back, and the slatted screen (with a bit of ivy) looking through to the dining table",
     '👟 The sliding cupboard as you walk in, the cards Michael sorted on its shelf, Nan\'s shopping trolley with her coat over it (and her leaflets), and everyone\'s shoes by the door',
     '🌸 The hall: oak doors everywhere, the little mirrored table with its flowers and fairy lights, the radiator at the end, and the AIRING CUPBOARD opposite Nan\'s room (the door\'s a bit open: towels and the hot-water tank)',
