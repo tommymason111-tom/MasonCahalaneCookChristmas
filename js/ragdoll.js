@@ -189,7 +189,7 @@ export class Ragdoll {
     this.splayed = !bodyOpts.wideStance && !!(bodyOpts.bind && bodyOpts.bind.ankX != null && Math.abs(bodyOpts.bind.ankX - bodyOpts.bind.hipX) > 0.02);      // (wideStance: stays stood as scanned, e.g. a long dress over the feet)      // (feet apart in the scan: gait.js stands them under the hips)
     this.softShoulders = !!bodyOpts.softShoulders;
     this.neckR = bodyOpts.neckR || 0;
-    this.rigid = !!bodyOpts.rigid; this.armFix = !!bodyOpts.armFix;      // (armFix: the arms' skin found by a cut inside the arm, not nearest bone: see the skinning)      // (every part a solid piece: see rigidify)
+    this.rigid = !!bodyOpts.rigid; this.armFix = !!bodyOpts.armFix; this.smooth = bodyOpts.smooth || 0; this.hairTex = bodyOpts.hairTex || 0;      // (armFix: the arms' skin found by a cut inside the arm, not nearest bone: see the skinning)      // (every part a solid piece: see rigidify)
     this.skirt = bodyOpts.skirt || 0; this.skirtShin = bodyOpts.skirtShin || 0;      // (a dress: its hem's height, a fraction of the person's: see the skinning)      // (arms-up scans: see the skinning)      // (scale the model to this height: see loadModel)
     this.parts = {};
     this.list = [];
@@ -459,6 +459,7 @@ export class Ragdoll {
         // (a T-pose scan: the arms own nothing of the front and back of the body below and inside the shoulder: an open jacket's
         // fronts were pulled open by the arm coming down)
         if (tposeSoft && armSh[k] && _v.y < armSh[k].y - 0.045 * kH && Math.abs(_v.x) < Math.abs(armSh[k].x) + 0.035 * kH) ds[k] += 1;
+        if (tposeSoft && armSh[k] && _v.y < armSh[k].y - 0.12 * kH && Math.abs(_v.x) < Math.abs(armSh[k].x) + 0.16 * kH) ds[k] += 1;      // (nor a jacket hanging open well below the arm)
         if (k === headIdx && Math.abs(_v.x) > 0.13 * kH) ds[k] += 1;      // (and the head owns nothing out over the shoulders)      // (nor anything of the head: a T-posed arm's top is near the jaw)
         // thighs never own the torso (belly, shirt hem) above the hips
         if (sideOf[k] && this.defs[k].name.startsWith('uLeg') && _v.y > hipJointY + 0.05 * kH) ds[k] += 1;
@@ -534,10 +535,22 @@ export class Ragdoll {
         for (let i = 0; i < n; i++) { _v.fromBufferAttribute(pos, i); if (_v.y > top || _v.x * sx <= 0.02 * kH) continue;
           const b0 = this.defs[skinIndex[i * 4]]; if (b0 && (b0.name === 'head' || b0.name.includes('Leg'))) continue;
           const du = segDist(_v, u.a, u.b), dl = segDist(_v, l.a, l.b), dm = Math.min(du, dl);
-          const side = _v.x * sx > cut && _v.y > bot && dm < 0.11 * kH, ahead = _v.z > front + 0.02 * kH && dm < 0.07 * kH;
+          const side = _v.x * sx > cut && _v.y > bot && dm < 0.072 * kH, ahead = _v.z > front + 0.02 * kH && dm < 0.07 * kH;
           if (!(side || ahead || (b0 && b0.name.includes('Arm')))) continue;
           const k = du <= dl ? ku : kl; skinIndex[i * 4] = k; skinWeight[i * 4] = 1; for (let j = 1; j < 4; j++) { skinIndex[i * 4 + j] = 0; skinWeight[i * 4 + j] = 0; } }
       }
+      // (long hair hanging down over the shoulders and the arms (modelBody.hairTex): told apart from the sleeve by its colour in
+      // the model's own picture (lighter, warmer than a dark top), and it goes with the head, all of it, never the arm)
+      if (this.hairTex && geo.attributes.uv && skin.map && skin.map.image) try {
+        const im = skin.map.image, cv = document.createElement('canvas'), N = 256; cv.width = cv.height = N; const g2 = cv.getContext('2d', { willReadFrequently: true }); g2.drawImage(im, 0, 0, N, N);
+        const px = g2.getImageData(0, 0, N, N).data, uv = geo.attributes.uv, flip = skin.map.flipY, shY = this.defs.find(d => d.name === 'uArmL').a.y, shX = Math.abs(this.defs.find(d => d.name === 'uArmL').a.x);
+        for (let i = 0; i < n; i++) { _v.fromBufferAttribute(pos, i); if (_v.y < shY - 0.32 * kH || Math.abs(_v.x) > shX + 0.06 * kH) continue;
+          const b0 = this.defs[skinIndex[i * 4]]; if (!b0 || b0.name === 'head') continue;
+          let u = uv.getX(i) % 1, w = uv.getY(i) % 1; if (u < 0) u += 1; if (w < 0) w += 1; const X = Math.min(N - 1, Math.floor(u * N)), Y = Math.min(N - 1, Math.floor((flip ? 1 - w : w) * N)), o = (Y * N + X) * 4;
+          const r = px[o] / 255, gg = px[o + 1] / 255, bb = px[o + 2] / 255, lum = 0.3 * r + 0.59 * gg + 0.11 * bb;
+          if (lum > this.hairTex && r - bb > 0.05 && r < 0.75) { skinIndex[i * 4] = headIdx; skinWeight[i * 4] = 1; for (let j = 1; j < 4; j++) { skinIndex[i * 4 + j] = 0; skinWeight[i * 4 + j] = 0; } } }
+        cv.width = cv.height = 1;
+      } catch (e) { console.warn('hairTex', e); }
       // (and skin of the body out in the air away from the torso, beside an arm (a hand held out in front in the scan): the arm's)
       const torso = [chestIdx, pelvisIdx], arms = this.defs.map((d, i) => d.name.includes('Arm') ? i : -1).filter(i => i >= 0);
       for (let i = 0; i < n; i++) { if (!torso.includes(skinIndex[i * 4])) continue; _v.fromBufferAttribute(pos, i);
@@ -653,6 +666,10 @@ export class Ragdoll {
       this.cutTriangles = cut;
     }
     }
+    // SMOOTHED SEAMS (modelBody.smooth: passes): each vertex's weights averaged with its neighbours' a few times, between
+    // parts that are joined, so a hard seam between two parts (an arm found by a cut, a dress over the legs) bends over a
+    // band of skin instead of stretching one row of triangles (the head, the hands and the feet are left as they are)
+    if (this.smooth && geo.index) this.smoothWeights(geo, skinIndex, skinWeight, this.smooth);
     this.solidifyPieces(geo, skinIndex, skinWeight);
     this.measureHands(geo, skinIndex, skinWeight);
     this.splitHands(geo, skinIndex, skinWeight);
@@ -848,6 +865,25 @@ export class Ragdoll {
   // and head each move as a solid piece and nothing can stretch between them. Triangles that straddled two parts are
   // copied, one copy riding on each part (fresh vertices: no piece shares one with another), so a bent joint overlaps a
   // little where the pieces meet instead of opening a hole.
+  smoothWeights(geo, skinIndex, skinWeight, passes) {
+    const n = geo.attributes.position.count, idx = geo.index.array, D = this.defs, B = D.length;
+    const nb = Array.from({ length: n }, () => new Set()); for (let f = 0; f < idx.length; f += 3) for (let e = 0; e < 3; e++) { const p = idx[f + e], q = idx[f + (e + 1) % 3]; nb[p].add(q); nb[q].add(p); }
+    const par = D.map(d => d.parent ? D.findIndex(e => e.name === d.parent) : -1), joined = (a, b) => a === b || par[a] === b || par[b] === a;
+    const fixed = (k) => k >= B || D[k].name === 'head';
+    let W = new Float32Array(n * B), W2 = new Float32Array(n * B);
+    for (let v = 0; v < n; v++) for (let j = 0; j < 4; j++) { const k = skinIndex[v * 4 + j], w = skinWeight[v * 4 + j]; if (w > 0 && k < B) W[v * B + k] += w; }
+    const skip = new Uint8Array(n); for (let v = 0; v < n; v++) for (let j = 0; j < 4; j++) if (skinWeight[v * 4 + j] > 0.01 && fixed(skinIndex[v * 4 + j])) skip[v] = 1;
+    for (let it = 0; it < passes; it++) {
+      W2.set(W);
+      for (let v = 0; v < n; v++) { if (skip[v]) continue; let main = 0; for (let k = 1; k < B; k++) if (W[v * B + k] > W[v * B + main]) main = k;
+        let c = 1; const acc = W2.subarray(v * B, v * B + B); acc.fill(0); for (let k = 0; k < B; k++) acc[k] = W[v * B + k];
+        for (const q of nb[v]) { if (skip[q]) continue; c++; for (let k = 0; k < B; k++) if (W[q * B + k] && joined(k, main)) acc[k] += W[q * B + k]; }
+        let t = 0; for (let k = 0; k < B; k++) t += acc[k]; for (let k = 0; k < B; k++) acc[k] /= t || 1; }
+      const tmp = W; W = W2; W2 = tmp;
+    }
+    for (let v = 0; v < n; v++) { if (skip[v]) continue; const ks = []; for (let k = 0; k < B; k++) if (W[v * B + k] > 0.01) ks.push(k); ks.sort((a, b) => W[v * B + b] - W[v * B + a]); ks.length = Math.min(4, ks.length);
+      let t = 0; for (const k of ks) t += W[v * B + k]; for (let j = 0; j < 4; j++) { const k = ks[j]; skinIndex[v * 4 + j] = k ?? 0; skinWeight[v * 4 + j] = k == null ? 0 : W[v * B + k] / t; } }
+  }
   rigidify(geo, skinIndex, skinWeight) {
     if (!geo.index) return { skinIndex, skinWeight };
     const n = geo.attributes.position.count, idx = geo.index.array, prim = new Int32Array(n);
