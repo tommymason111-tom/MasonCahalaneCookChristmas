@@ -1091,24 +1091,27 @@ export class Ragdoll {
     const fing = list.filter(i => v.fromBufferAttribute(pos, i).sub(hc).dot(along) > knA - blend);
     let uMin = 1e9, uMax = -1e9; for (const i of fing) { const u = v.fromBufferAttribute(pos, i).sub(hc).dot(width); uMin = Math.min(uMin, u); uMax = Math.max(uMax, u); }
     const hb = this.handBone[name], restB = this.defs.length + this.extraBones.length, midB = restB + 1;
+    // (three rigid segments a finger, like a real one: from the knuckle, the middle joint at ~45% of the finger's length,
+    // the last joint at ~75%. Each further segment is its own bone that bends at its joint as well as at the ones before it)
+    const j2 = knA + fl * 0.45, j3 = knA + fl * 0.75, seg = (t) => t < j2 ? 0 : t < j3 ? 2 : 4;      // (0: the first bones; +2 / +4: restB2/midB2, restB3/midB3)
     for (const i of fing) {
       v.fromBufferAttribute(pos, i).sub(hc); const t = v.dot(along), un = (v.dot(width) - uMin) / Math.max(1e-6, uMax - uMin);
-      const w = THREE.MathUtils.smoothstep(t, knA - blend, knA + blend), fb = un > 0.5 && un < 0.73 ? midB : restB;
+      const w = THREE.MathUtils.smoothstep(t, knA - blend, knA + blend), fb = (un > 0.5 && un < 0.73 ? midB : restB) + seg(t);
       skinIndex[i * 4] = fb; skinWeight[i * 4] = w; skinIndex[i * 4 + 1] = hb; skinWeight[i * 4 + 1] = 1 - w; skinIndex[i * 4 + 2] = skinIndex[i * 4 + 3] = 0; skinWeight[i * 4 + 2] = skinWeight[i * 4 + 3] = 0;
     }
     // the middle finger comes away from the ones either side of it (scanned fingers are often joined up)
     if (geo.index) { const idx = geo.index.array, keep = [], isF = new Set(fing);
       for (let f = 0; f < idx.length; f += 3) { const a = idx[f], b = idx[f + 1], c = idx[f + 2];
         if (isF.has(a) && isF.has(b) && isF.has(c)) { const ba = skinIndex[a * 4], bb = skinIndex[b * 4], bc = skinIndex[c * 4];
-          if ((ba === midB || bb === midB || bc === midB) && !(ba === midB && bb === midB && bc === midB) && [a, b, c].every(q => v.fromBufferAttribute(pos, q).sub(hc).dot(along) > knA + blend * 0.4)) continue; }
+          const isM = (b) => b === midB || b === midB + 2 || b === midB + 4; if ((isM(ba) || isM(bb) || isM(bc)) && !(isM(ba) && isM(bb) && isM(bc)) && [a, b, c].every(q => v.fromBufferAttribute(pos, q).sub(hc).dot(along) > knA + blend * 0.4)) continue; }
         keep.push(a, b, c); }
       geo.setIndex(keep); }
     const knuckle = hc.clone().addScaledVector(along, knA).addScaledVector(palm, 0.006 * kH), wristP = hc.clone().addScaledVector(along, aMin + 0.01 * kH);
     // which way round the knuckle line curls the fingers in towards the palm
     const curlSign = new THREE.Vector3().crossVectors(width, along).dot(palm) > 0 ? 1 : -1;
-    this.handAxes[name] = { along, width, palm, knuckle, wrist: wristP, curlSign };
+    this.handAxes[name] = { along, width, palm, knuckle, wrist: wristP, curlSign, joint2: knuckle.clone().addScaledVector(along, fl * 0.45), joint3: knuckle.clone().addScaledVector(along, fl * 0.75) };
     this.handPose[name] = { q: new THREE.Quaternion(), curl: 0, mid: 0 };
-    this.extraBones.push({ kind: 'fingers', name }, { kind: 'middle', name });
+    this.extraBones.push({ kind: 'fingers', name }, { kind: 'middle', name }, { kind: 'fingers', name, seg: 1 }, { kind: 'middle', name, seg: 1 }, { kind: 'fingers', name, seg: 2 }, { kind: 'middle', name, seg: 2 });
   }
   // world position of the middle of a hand (falls back to just short of the fingertips)
   grip(name, out) {
@@ -1339,7 +1342,11 @@ export class Ragdoll {
       if (ax && hp) {
         if (hp.q.w < 0.99999) _hm.multiply(pivotM(ax.wrist, hp.q));
         const curl = eb.kind === 'fingers' ? hp.curl : eb.kind === 'middle' ? hp.mid : 0;
-        if (curl) _hm.multiply(pivotM(ax.knuckle, _hq2.setFromAxisAngle(ax.width, curl * 1.55 * ax.curlSign)));
+        // (the knuckle takes about half the curl, each further joint a bit more, so a closing hand wraps round, not folds flat)
+        if (curl) { const sg = eb.seg || 0, a = curl * 1.55 * ax.curlSign;
+          _hm.multiply(pivotM(ax.knuckle, _hq2.setFromAxisAngle(ax.width, sg ? a * 0.55 : a * (ax.joint2 ? 0.55 : 1))));
+          if (sg >= 1) _hm.multiply(pivotM(ax.joint2, _hq2.setFromAxisAngle(ax.width, a * 0.7)));
+          if (sg >= 2) _hm.multiply(pivotM(ax.joint3, _hq2.setFromAxisAngle(ax.width, a * 0.5))); }
       }
       // a hand that's hidden (a gesture hand stands in for it) shrinks away into the wrist, not the middle of the arm
       if (this.handHide[eb.name]) { const w = ax ? ax.wrist : this.parts[eb.name].def.b; _hm.multiply(_hm3.makeTranslation(w.x, w.y, w.z).multiply(_pmR.makeScale(0.001, 0.001, 0.001)).multiply(_pmT.makeTranslation(-w.x, -w.y, -w.z))); }
