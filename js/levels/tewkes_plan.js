@@ -75,7 +75,7 @@ export const D = {
   ens: { ax: 'z', c: XWC, a0: -9.88, a1: -8.78 },                  // Nan's room → the en-suite (swings in)
   dk: { ax: 'z', c: XDK, a0: -9.88, a1: -8.68 },                   // dining → kitchen (an open doorway)
   box: { ax: 'x', c: ZDU, a0: -7.42, a1: -6.32 },                  // dining → the utility (swings in)
-  french: { ax: 'x', c: ZDN, a0: -5.75, a1: -4.16, y1: 2.08 },     // dining → garden room (white bifold doors in the corner, folded right back)
+  french: { ax: 'x', c: ZDN, a0: -6.46, a1: -5.16, y1: 2.08 },     // dining → garden room: the double doors in the middle of the glazed screen
   back: { ax: 'x', c: ZN, a0: -2.8, a1: -1.84, y1: 2.06 },         // kitchen → the deck (swings out)
 };
 export const WIN = {

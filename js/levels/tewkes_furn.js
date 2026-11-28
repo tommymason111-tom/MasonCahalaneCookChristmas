@@ -55,7 +55,7 @@ export function suitePiece(k, x, z, f, { len = 2.0, seats = 3, col = 0x8a6a3a, d
   for (let i = 0; i < seats; i++) { const lx = -inner / 2 + sw * (i + 0.5);
     F.r(sw - 0.012, 0.14, zS1 - zS0, lx, DECK + 0.07, zc, light, 0.05);
     F.b(sw - 0.05, 0.01, 0.01, lx, DECK + 0.07, zS1 + 0.001, dark);                                             // the piping
-    out.push(F.seat(lx, zc - 0.1, DECK + 0.14));
+    out.push(F.seat(lx, zS1 - 0.2, DECK + 0.17));                                               // (the hips well forward on the cushion, like Sandy Bay's: thighs along it, the shins down in front)
     // the back cushion: 0.5 tall, 0.17 thick, leaning back 0.1 rad, its bottom-front edge on the deck just behind the seat cushion
     F.r(sw - 0.02, 0.5, 0.17, lx, 0.617, backZ0 + 0.27, light, 0.06, [-0.1, 0, 0]);
     if (lace) { F.b(Math.min(0.38, sw - 0.1), 0.005, backT + 0.02, lx, 0.9 + 0.003, backZ0 + backT / 2, 0xece4d6); F.b(Math.min(0.38, sw - 0.1), 0.05, 0.005, lx, 0.877, backZ0 + backT + 0.012, 0xece4d6); }

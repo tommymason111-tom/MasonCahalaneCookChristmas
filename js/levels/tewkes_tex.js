@@ -439,7 +439,8 @@ export const mirrorTex = once(() => canvasTex(128, 128, (g, w, h) => { const gr 
 // travertine marble (the dining table): cream-beige, soft horizontal veins, little pits, polished
 export const travMarbleTex = once(() => canvasTex(512, 256, (g, w, h) => {
   g.fillStyle = '#d8c8ae'; g.fillRect(0, 0, w, h);
-  for (let y = 0; y < h; y += 2) { const v = Math.sin(y * 0.09) * 8 + Math.sin(y * 0.031 + 1) * 10 + (rnd() - 0.5) * 6; g.fillStyle = `rgb(${214 + v},${198 + v},${172 + v * 0.8})`; g.fillRect(0, y, w, 2); }
+  for (let y = 0; y < h; y += 2) { const v = Math.sin(y * 0.09) * 3 + Math.sin(y * 0.031 + 1) * 4 + (rnd() - 0.5) * 2; g.fillStyle = `rgb(${214 + v},${198 + v},${172 + v * 0.8})`; g.fillRect(0, y, w, 2); }
   for (let i = 0; i < 26; i++) { const y = rnd() * h; g.strokeStyle = `rgba(${rnd() < 0.5 ? '170,146,112' : '236,226,208'},${0.25 + rnd() * 0.3})`; g.lineWidth = 1 + rnd() * 3; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= w; x += 32) g.lineTo(x, y + Math.sin(x * 0.02 + i) * 3 + (rnd() - 0.5) * 2); g.stroke(); }
+  for (let i = 0; i < 40; i++) { const x = rnd() * w, y = rnd() * h, r = 20 + rnd() * 60, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${rnd() < 0.5 ? '240,232,216' : '196,176,146'},0.35)`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
   for (let i = 0; i < 260; i++) { g.fillStyle = 'rgba(150,126,96,0.35)'; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 1 + rnd() * 5, 0.6 + rnd(), 0, 0, 7); g.fill(); }
 }));

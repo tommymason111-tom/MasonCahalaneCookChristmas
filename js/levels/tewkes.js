@@ -31,6 +31,7 @@ import { buildStreet } from './tewkes_street.js';
 import { wireDoors } from './sandybay_garden.js';
 
 const _skyV = new THREE.Vector3();
+const SC = 1.1;          // (the whole place is built at the plan's size, then made a tenth bigger across the ground: see the end)
 const FAM = (n) => `./assets/family/${n}.glb`;
 
 export function buildTewkesRoad(scene) {
@@ -114,7 +115,8 @@ export function buildTewkesRoad(scene) {
     else { k.box(0.025, h + 0.08, w + 0.08, f + dir * 0.0125, y, a, frameCol); k.box(0.004, h + 0.01, w + 0.01, f + dir * 0.027, y, a, 0xf6f2e8); k.label('photo', w - 0.04, h - 0.04, [f + dir * 0.036, y, a], [0, ry, 0], { tex: sl.tex }); }
   }
   // a standing photo frame on a surface
-  function standPhoto(x, y, z, ry, w, h, who, bg, caption, frameCol = BRASS) {
+  function standPhoto(x, y, z, ry, w, h, who, bg, caption, frameCol = BRASS) { return loose('picture', 'photo: ' + caption, 0.4, () => standPhoto0(x, y, z, ry, w, h, who, bg, caption, frameCol)); }
+  function standPhoto0(x, y, z, ry, w, h, who, bg, caption, frameCol = BRASS) {
     const sl = photoSlot(w > h ? 320 : 240, w > h ? 250 : 320, { who: who.map(FAM), bg, caption }); photos.push(sl);
     const fx = Math.sin(ry), fz = Math.cos(ry);
     k.box(w + 0.03, h + 0.03, 0.015, x - fx * 0.004, y + h / 2 + 0.015, z - fz * 0.004, frameCol, { rot: [-0.12, ry, 0] });
@@ -175,8 +177,19 @@ export function buildTewkesRoad(scene) {
   sky.onBeforeRender = (r, sc, cam) => { _skyV.setFromMatrixPosition(cam.matrixWorld); if (skyRig.position.distanceToSquared(_skyV) > 1e-6) { skyRig.position.copy(_skyV); skyRig.updateMatrixWorld(true); } };
   const ground = k.floor(-70, -70, 70, 70, TX.frostGrassTex(), -0.004, 2.2);
 
+  // LOOSE THINGS (room.loose): small props built as their own mesh (not merged into the room), so they can be picked up. build() runs
+  // the usual code; whatever it makes (parts, labels, meshes) becomes one mesh centred on itself, its labels and meshes children of it
+  const looseList = [];
+  const loose = (kind, name, mass, build) => { const saved = k.parts, nB = k.blockers.length, nC = k.colliders.length, n0 = scene.children.length; k.parts = []; build(); const parts = k.parts; k.parts = saved; k.blockers.length = nB; k.colliders.length = nC;
+    const extra = scene.children.slice(n0); if (!parts.length && !extra.length) return null;
+    const box = new THREE.Box3(); for (const g of parts) { g.computeBoundingBox(); box.union(g.boundingBox); } for (const o of extra) box.expandByObject(o); const c = box.getCenter(new THREE.Vector3());
+    const geo = parts.length ? merge(parts) : new THREE.BufferGeometry(); if (parts.length) geo.translate(-c.x, -c.y, -c.z);
+    const mesh = new THREE.Mesh(geo, vcLambert); mesh.position.copy(c); mesh.castShadow = true; mesh.userData.keep = true; mesh.userData.loose = name; scene.add(mesh); mesh.updateMatrixWorld(true);
+    for (const o of extra) mesh.attach(o);
+    looseList.push({ mesh, kind, name, mass }); return mesh; };
+
   // ======================================================== THE HOUSE, ROOM BY ROOM, THE GARDENS, THE STREET
-  const C = { k, Q, fl, scene, photos, R, PI, LAMPC, faceRy, yawTo, soft, wall, skin, trim, arch, wsign, photo, standPhoto, glaze, drapes, appliedWin, polyFloor, icicles, shade: TX_shade,
+  const C = { k, Q, fl, scene, photos, R, PI, LAMPC, faceRy, yawTo, soft, wall, skin, trim, arch, wsign, photo, standPhoto, glaze, drapes, appliedWin, polyFloor, icicles, loose, shade: TX_shade,
     mats: { glassMat, laceMat, frostMat, darkGlass, winMats, roofMat, roofMats, brickMat, wreathMat, BRICK, FENCE } };
   const H = buildHouse(C);
   const RM = buildRooms(C, H);
@@ -184,6 +197,9 @@ export function buildTewkesRoad(scene) {
   const ST = buildStreet(C, H);
 
   // ======================================================== FINISH
+  // every seat sits inside its own (soft) footprint, so people walk up to it and then glide back on to it (sat down properly)
+  // rather than walking right on to the seat point and standing in the chair (the dining chairs had none)
+  for (const st of k.seats) { if (!k.blockers.some(b => st.x > b.x0 && st.x < b.x1 && st.z > b.z0 && st.z < b.z1)) k.blockers.push({ x0: st.x - 0.22, x1: st.x + 0.22, z0: st.z - 0.22, z1: st.z + 0.22, y1: st.h + 0.4, soft: true }); }
   // small things never stop the player (they're soft: you slide past); the family still walk round them on the nav grid
   for (const b of k.blockers) { const w = b.x1 - b.x0, d = b.z1 - b.z0; if (!b.hard && Math.max(w, d) <= 0.8 && w * d <= 0.5 && (b.y1 ?? 0.5) < 1.9) b.soft = true; }
   Q.build();
@@ -257,7 +273,7 @@ export function buildTewkesRoad(scene) {
   const seen = (c, s) => PORT[s.room].some(([ax, k0, a0, a1]) => { const cu = ax === 'x' ? c.x : c.z, pu = ax === 'x' ? s.p.x : s.p.z; if ((cu - k0) * (pu - k0) >= 0) return false;
     const t = (k0 - cu) / (pu - cu), v = ax === 'x' ? c.z + t * (s.p.z - c.z) : c.x + t * (s.p.x - c.x); return v > a0 - s.m && v < a1 + s.m; });
   const camP = new THREE.Vector3(); let signT = 0;
-  const signLOD = () => { const c = room.camera; if (!c) return; c.getWorldPosition(camP); const here = roomAt(camP.x, camP.z, 1.0);
+  const signLOD = () => { const c = room.camera; if (!c) return; c.getWorldPosition(camP); camP.x /= SC; camP.z /= SC; const here = roomAt(camP.x, camP.z, 1.0);
     for (const s of signs) { const v = s.p.distanceToSquared(camP) < s.d2 && (!s.room || s.room === here || seen(camP, s)); if (s.o.visible !== v) s.o.visible = v; } };
   room.signLOD = signLOD;
   const baseUpdate = room.update.bind(room); let shT = 0;
@@ -292,6 +308,21 @@ export function buildTewkesRoad(scene) {
   room.gate = G.gate; room.fixedSpawns = [...(G.fixedSpawns || []), ...(RM.fixedSpawns || [])];
   room.audit = { openings: [...Object.values(D), ...Object.values(WIN)].map(o => ({ ...o, y0: o.y0 ?? 0, y1: o.y1 ?? 2.05 })), wallItems: H.wallItems };
   room.activities = [{ x: hostSeat.x, z: hostSeat.z, yaw: hostSeat.yaw, pose: 'sit' }, ...quizSeats.slice(0, 4).map(s => ({ x: s.x, z: s.z, yaw: s.yaw, pose: 'sit' })), ...RM.activities, ...G.activities];
+  // ---- THE WHOLE PLACE A TENTH BIGGER across the ground (the rooms, the furniture's footprint, the garden, the street), the heights left
+  // as they are (2.4 m ceilings, 2.05 m doors, 0.9 m worktops): everything in the scene goes in one group, and every position the game
+  // reads is scaled to match (and the ones it hands back are scaled back down where the plan's own numbers are used)
+  { const world = new THREE.Group(); world.scale.set(SC, 1, SC); for (const o of [...scene.children]) if (o !== skyRig) world.add(o); scene.add(world); world.updateMatrixWorld(true);
+    const done = new Set(), sp = (o) => { if (!o || done.has(o)) return; done.add(o); if (typeof o.x === 'number') o.x *= SC; if (typeof o.z === 'number') o.z *= SC; for (const kk of ['x0', 'x1', 'z0', 'z1']) if (typeof o[kk] === 'number') o[kk] *= SC; };
+    for (const b of room.blockers) sp(b); for (const c of room.colliders) { sp(c.min); sp(c.max); } for (const st of room.seats) sp(st); for (const v of room.spawns) sp(v); for (const f of room.fixedSpawns || []) sp(f.pos);
+    sp(room.bounds); sp(room.start); sp(room.gardenStart); sp(room.lawn); sp(room.stash); sp(room.tree); sp(room.drinks); sp(room.gate);
+    for (const z of Object.values(room.zones)) sp(z); for (const r of room.roamArea) sp(r); for (const a of room.activities) sp(a);
+    sp(room.quiz.host); room.quiz.seats.forEach(sp); room.quiz.stand.forEach(sp); sp(room.quiz.tv); room.quiz.tv.w *= SC;
+    room.dinner.seats.forEach(sp); sp(room.dinner.table); room.dinner.table.w *= SC; room.dinner.table.d *= SC;
+    for (const v of Object.values(room.kitchen)) sp(v);
+    const fA = room.floorAt, iA = room.indoors, rA = room.inRoam; room.floorAt = (x, z) => fA(x / SC, z / SC); room.indoors = (x, z) => iA(x / SC, z / SC); room.inRoam = rA;      // (roamArea's rects are scaled already)
+    room.nav = new NavGrid(room); const tsp = room.nav.sampleSpots(160).filter(q => room.inRoam(q.x, q.y)); room.tommySpots = tsp.length >= 12 ? tsp.slice(0, 40) : room.nav.sampleSpots(30);
+    room.scale = SC; room.world = world; }
+  room.loose = looseList;
   wireDoors(room, [...(RM.doors || []), ...(G.doors || [])]);      // (the fridge's door, Grandad's shed door: tap them, or grab them in VR)
   return room;
 }
