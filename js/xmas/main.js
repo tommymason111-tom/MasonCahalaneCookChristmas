@@ -61,7 +61,7 @@ scene.background = new THREE.Color(0xb8c8e0);
 const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.05, 120);
 
 const BUILD = { sandybay: buildSandyBay, tewkes: buildTewkesRoad };
-const room = (BUILD[SEL.place] || buildSandyBay)(scene);
+const room = (BUILD[SEL.place] || buildSandyBay)(scene, SEL);      // (the level knows the mode: Sandy Bay lays out a longer garden for Fling)
 room.placeId = SEL.place;
 for (const e of room.loose || []) if (e && e.mesh) e.mesh.traverse(o => { o.userData.live = true; });      // (things you can pick up keep their own pictures: not put in the sign atlas, which would leave them on the wall)
 atlasSigns(scene); mergeMaterialGroups(scene);

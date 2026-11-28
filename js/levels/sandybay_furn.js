@@ -306,13 +306,26 @@ export function bed(k, x, z, ry, { w = 1.5, l = 2.0, head = 0x9d9184, duvet = 0x
   { const b = k.blockers[k.blockers.length - 1]; k.colliders.push({ min: new THREE.Vector3(b.x0 + 0.05, 0, b.z0 + 0.05), max: new THREE.Vector3(b.x1 - 0.05, 0.6, b.z1 - 0.05) }); }   // (things dropped on it land on the duvet)
 }
 // an oak-effect bedside unit (two drawers), a lamp on it
-export function bedside(k, x, z, ry, { lamp = true } = {}) {
+export function bedside(k, x, z, ry, { lamp = true, opener = null, n = 0, loose = null } = {}) {
   const f = frame(x, z, ry), B = (w, h, d, lx, y, lz, col) => Bx(k, f, ry, w, h, d, lx, y, lz, col);
-  B(0.45, 0.5, 0.4, 0, 0.3, 0, OAK); B(0.45, 0.05, 0.4, 0, 0.03, 0, 0x2a2a2a);
-  for (const y of [0.2, 0.42]) { B(0.42, 0.005, 0.01, 0, y + 0.1, 0.2, OAKD); B(0.12, 0.012, 0.02, 0, y, 0.205, BLK); }
+  if (!opener) { B(0.45, 0.5, 0.4, 0, 0.3, 0, OAK); B(0.45, 0.05, 0.4, 0, 0.03, 0, 0x2a2a2a);
+    for (const y of [0.2, 0.42]) { B(0.42, 0.005, 0.01, 0, y + 0.1, 0.2, OAKD); B(0.12, 0.012, 0.02, 0, y, 0.205, BLK); } }
+  else {      // TWO DRAWERS THAT OPEN: a hollow oak carcass, each drawer a tray with something in it
+    const IN = 0xd8c49a; B(0.45, 0.05, 0.4, 0, 0.03, 0, 0x2a2a2a); B(0.45, 0.02, 0.4, 0, 0.54, 0, OAK); B(0.45, 0.02, 0.38, 0, 0.065, -0.01, OAK);
+    for (const s2 of [-1, 1]) B(0.02, 0.47, 0.4, s2 * 0.215, 0.305, 0, OAK); B(0.41, 0.47, 0.02, 0, 0.305, -0.19, OAKD); B(0.41, 0.015, 0.36, 0, 0.3, -0.01, IN);
+    const [dx, dz] = [f.s, f.c];
+    [[0.075, 0.295], [0.31, 0.53]].forEach(([y0, y1], r) => { const [px, pz] = f.at(0, 0.2);
+      opener('a bedside drawer', [px, y0, pz], { slide: [dx * 0.27, 0, dz * 0.27] }, () => {
+        const h = y1 - y0; B(0.43, h - 0.006, 0.02, 0, y0 + h / 2, 0.19, OAK); B(0.42, 0.005, 0.01, 0, y1 - 0.004, 0.2, OAKD); B(0.12, 0.012, 0.02, 0, y0 + h * 0.55, 0.205, BLK);
+        B(0.38, 0.01, 0.32, 0, y0 + 0.012, 0.02, IN); for (const s2 of [-1, 1]) B(0.01, h - 0.05, 0.32, s2 * 0.19, y0 + (h - 0.05) / 2 + 0.012, 0.02, IN); B(0.38, h - 0.05, 0.01, 0, y0 + (h - 0.05) / 2 + 0.012, -0.14, IN);
+        if (r === 1) { B(0.13, 0.03, 0.19, -0.08, y0 + 0.032, 0.02, [0x2a4a7a, 0x7a2a2a][n % 2]); B(0.12, 0.002, 0.18, -0.08, y0 + 0.048, 0.02, 0xf2eee2); B(0.14, 0.025, 0.05, 0.1, y0 + 0.03, 0.05, 0x1a1b1d); }    // a paperback, a glasses case
+        else for (let i = 0; i < 4; i++) B(0.07, 0.04, 0.12, -0.12 + i * 0.08, y0 + 0.037, 0.0, [0xf4f0e6, 0x3a3c40, 0xc8102e, 0x6a8ab0][(i + n) % 4]); });   // rolled socks
+    }); }
   k.colliders.push({ min: new THREE.Vector3(x - 0.22, 0.5, z - 0.2), max: new THREE.Vector3(x + 0.22, 0.55, z + 0.2) });
   k.blockers.push({ x0: x - 0.24, x1: x + 0.24, z0: z - 0.24, z1: z + 0.24, y1: 0.55 });
   if (lamp) tableLamp(k, x, 0.55, z, { base: 0x9aa0a4 });
+  if (loose) loose('object', 'a book', 0.4, () => { const [px, pz] = f.at(0.13, 0.06), cols = [0x1e4e7a, 0x8a1a2a, 0x2a5a3a, 0xd8b04a];      // a book on top, beside the lamp
+    k.box(0.14, 0.035, 0.21, px, 0.57, pz, cols[n % 4], { rot: [0, ry + 0.2, 0] }); k.box(0.13, 0.03, 0.2, px + 0.004, 0.57, pz, 0xf2eee2, { rot: [0, ry + 0.2, 0] }); });
 }
 // mirrored sliding wardrobes along a wall (axis 'x' = along x at z = c, d = the room side)
 // mirror: floor-to-ceiling mirrored sliding doors (bright silver-grey glass in slim frames, soft streaks of 'reflection')

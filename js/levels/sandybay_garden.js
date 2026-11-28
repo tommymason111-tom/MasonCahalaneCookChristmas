@@ -44,6 +44,7 @@ export class SwingDoor {
 // AN OPENER: anything else that opens (a cupboard door, an oven's drop-down door, a drawer, a sliding wardrobe door). Its
 // parts are captured into a group at a pivot; it either turns about an axis through the pivot ('x' | 'y' | 'z', by
 // angle) or slides by a vector. Only animated while moving; house ones shut themselves after a while (auto, seconds)
+const _bx = new THREE.Box3(), _by = new THREE.Box3(), _one = new THREE.Vector3(1, 1, 1), _q = new THREE.Quaternion();
 const _ax = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0), z: new THREE.Vector3(0, 0, 1) };
 export class Opener {
   constructor(group, { name, axis = 'y', angle = 0, slide = null, box, handle, auto = 0 }) {
@@ -62,13 +63,51 @@ export class Opener {
   update(dt) {
     if (this.auto && this.target === 1 && (this.openFor += dt) > this.auto) this.target = 0;
     const d = this.target - this.t; if (Math.abs(d) < 1e-4) return;
-    this.t = Math.abs(d) < 0.002 ? this.target : this.t + d * Math.min(1, dt * 7);
-    if (this.slide) this.group.position.copy(this.p0).addScaledVector(this.slide, this.t); else this.group.quaternion.slerpQuaternions(this.q0, this.q1, this.t);
+    const t0 = this.t; this.t = Math.abs(d) < 0.002 ? this.target : this.t + d * Math.min(1, dt * 7);
+    // (a slide moves on from wherever it really is: the level lifts the home's contents on to its floor after they're
+    // made, so the position it was made at is not where it sits; going back to that dropped drawers into the carcass)
+    if (this.slide) this.group.position.addScaledVector(this.slide, this.t - t0); else this.group.quaternion.slerpQuaternions(this.q0, this.q1, this.t);
+    this.sync(); this.sweep();
   }
+  // a low one (a drawer, a base unit's door, the oven's, the dishwasher's) can't come through you: while it's open, the
+  // space it's swung or slid into is a blocker (growing with it), so it eases you back instead of sliding through your head
+  sweep() {
+    const B = this.room && this.room.blockers; if (!B || this.lowY === false) return;
+    if (this.lowY === undefined) { this.group.updateMatrixWorld(true); _bx.copy(this.box).applyMatrix4(this.group.matrixWorld); this.lowY = _bx.min.y < (this.room.floorY ?? 0.65) + 1.0 ? _bx.max.y : false; if (this.lowY === false) return; }
+    if (this.t <= 0.001) { if (this.blk) { const i = B.indexOf(this.blk); if (i >= 0) B.splice(i, 1); this.blk = null; } return; }
+    const at = (t, out) => { if (this.slide) _m.compose(_v.copy(this.group.position).addScaledVector(this.slide, t - this.t), this.group.quaternion, _one); else _m.compose(this.group.position, _q.slerpQuaternions(this.q0, this.q1, t), _one);
+      if (this.group.parent) _m.premultiply(this.group.parent.matrixWorld); return out.copy(this.box).applyMatrix4(_m); };
+    if (!this.blk) { at(1, _bx); for (const t of [0.25, 0.5, 0.75]) _bx.union(at(t, _by)); this.blk = { x0: _bx.min.x, x1: _bx.max.x, z0: _bx.min.z, z1: _bx.max.z, y1: this.lowY, door: true }; B.push(this.blk); }   // (its full reach first, so the blocker grid covers it)
+    at(this.t, _bx); _bx.union(at(this.t * 0.5, _by)); if (!this.slide) _bx.union(at(this.t * 0.25, _by)).union(at(this.t * 0.75, _by));
+    const b = this.blk; b.x0 = _bx.min.x; b.x1 = _bx.max.x; b.z0 = _bx.min.z; b.z1 = _bx.max.z;
+  }
+  // (its pieces are drawn in the level's shared door batches: move their copies with it)
+  sync() { if (!this.parts) return; this.group.updateMatrixWorld(true); for (const p of this.parts) p.bm.setMatrixAt(p.id, p.o.matrixWorld); }
+}
+// ALL THE OPENERS DRAWN TOGETHER: every door, drawer front and handle goes into one BatchedMesh per material (and vertex
+// layout), so thirty-odd cupboard doors cost a few draw calls, not three or four each (twice over in VR). Each opener's
+// own meshes are hidden; while it moves, it moves its copies. (Labels, see-through glass and anything else odd stay as
+// they are.) Call once the level's materials are set.
+export function batchOpeners(scene, doors) {
+  const groups = new Map();
+  for (const d of doors) { if (!(d instanceof Opener)) continue; d.parts = []; d.group.updateMatrixWorld(true);
+    d.group.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || o.isBatchedMesh || Array.isArray(o.material) || !o.visible || !o.geometry || !o.geometry.attributes.position || !o.geometry.attributes.position.count || o.material.transparent || o.userData.sign) return;
+      const g = o.geometry, sig = o.material.uuid + '|' + (g.index ? 'i' : 'n') + '|' + Object.keys(g.attributes).sort().map(k => k + g.attributes[k].itemSize + (g.attributes[k].normalized ? 'n' : '')).join(',') + '|' + o.castShadow + o.receiveShadow;
+      let gr = groups.get(sig); if (!gr) groups.set(sig, gr = { mat: o.material, list: [] }); gr.list.push({ d, o }); }); }
+  let n = 0;
+  for (const { mat, list } of groups.values()) {
+    if (list.length < 2) continue;
+    let nv = 0, ni = 0; for (const { o } of list) { nv += o.geometry.attributes.position.count; ni += o.geometry.index ? o.geometry.index.count : 0; }
+    const bm = new THREE.BatchedMesh(list.length, nv, Math.max(1, ni), mat);
+    for (const { d, o } of list) { const id = bm.addInstance(bm.addGeometry(o.geometry)); bm.setMatrixAt(id, o.matrixWorld); d.parts.push({ bm, id, o }); if (o.children.length) o.geometry.setDrawRange(0, 0); else o.visible = false; }      // (hiding a mesh would hide what's on it, like the fridge's notes: it just draws nothing itself)
+    bm.castShadow = list[0].o.castShadow; bm.receiveShadow = list[0].o.receiveShadow; bm.frustumCulled = false; bm.userData.live = true; bm.name = 'door-batch';
+    scene.add(bm); n++;
+  }
+  return n;
 }
 // hook a level's doors on to its room (see the top of this file)
 export function wireDoors(room, doors) {
-  room.doors = doors;
+  room.doors = doors; for (const d of doors) if (d instanceof Opener) d.room = room;
   room.doorTap = (ray, maxDist = 3) => { let best = null, bd = maxDist; for (const d of doors) { const t = d.rayHit(ray); if (t < bd) { bd = t; best = d; } } if (best) { best.toggle(); return true; } return false; };
   room.doorHands = (hands) => {
     for (const h of hands || []) { const p = h.pos, pressed = !!(h.sq || h.sel); if (!p) continue;

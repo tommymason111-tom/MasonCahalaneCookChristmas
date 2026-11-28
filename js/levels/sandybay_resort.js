@@ -41,7 +41,19 @@ export function buildResort(k, scene, W, rnd) {
   flat('tarmac', 5.21, RD.z1, 11.21, 70, 0.0085, 4);                                           // Seafarer Drive, off to the north
   flat('tarmac', -31.5, L.PEBBLE.z0, 46, L.PEBBLE.z1, 0.008, 4); flat('tarmac', -31.5, 38.4, 46, 43.9, 0.008, 4);   // Pebble Road (behind the green verge), Clearwater Drive
   flat('tarmac', -38.0, -90, -31.5, 90, 0.0075, 4);                                            // Thorney Bay Road
-  const kerb = (x0, z0, x1, z1) => R(x0, z0, x1, z1, 0.1, 0.05, C.KERB);
+  // (the kerbs are listed here and built at the end, once every home's drive and path is known: each one stops at the
+  // kerb, never on the road, and the kerb is dropped across it)
+  const kerbs = [], drops = [], kerb = (x0, z0, x1, z1) => kerbs.push([x0, z0, x1, z1]);
+  // the roads (with their kerbs): a drive or path that reaches one is cut off at its kerb's back edge
+  const ROADS = [{ ax: 'z', a0: RD.z0 - 0.15, a1: RD.z1 + 0.15, b0: RD.x0 - 8, b1: 46 }, { ax: 'z', a0: L.PEBBLE.z0 - 0.15, a1: L.PEBBLE.z1 + 0.15, b0: -31.5, b1: 46 },
+    { ax: 'z', a0: 38.25, a1: 44.05, b0: -31.5, b1: 46 }, { ax: 'x', a0: 5.06, a1: 11.36, b0: RD.z1, b1: 70 }, { ax: 'x', a0: -38.0, a1: -31.5, b0: -90, b1: 90 }];
+  const toKerb = (x0, z0, x1, z1) => { let r = { x0, z0, x1, z1 };
+    for (const rd of ROADS) { const [p0, p1, q0, q1] = rd.ax === 'z' ? ['z0', 'z1', 'x0', 'x1'] : ['x0', 'x1', 'z0', 'z1'];
+      if (r[q1] <= rd.b0 || r[q0] >= rd.b1 || r[p1] <= rd.a0 || r[p0] >= rd.a1) continue;
+      if ((r[p0] + r[p1]) / 2 < (rd.a0 + rd.a1) / 2) r[p1] = rd.a0; else r[p0] = rd.a1;
+      drops.push({ ax: rd.ax, at: (r[p0] + r[p1]) / 2 < rd.a0 ? rd.a0 : rd.a1, s0: Math.max(r[q0], rd.b0), s1: Math.min(r[q1], rd.b1) }); }
+    return r.x1 - r.x0 < 0.05 || r.z1 - r.z0 < 0.05 ? null : r; };
+  const flatK = (key, x0, z0, x1, z1, y, tile) => { const r = toKerb(x0, z0, x1, z1); if (r) flat(key, r.x0, r.z0, r.x1, r.z1, y, tile); };
   // Nan's side of Wave Road, with the kerb dropped across her drive (low in the middle, ramping up at each end)
   { const D = L.DROP; kerb(RD.x0 - 8, RD.z0 - 0.15, D.x0 - 0.3, RD.z0); kerb(D.x1 + 0.3, RD.z0 - 0.15, 40, RD.z0);
     R(D.x0, RD.z0 - 0.15, D.x1, RD.z0, 0.03, 0.015, C.KERB);
@@ -253,11 +265,11 @@ export function buildResort(k, scene, W, rnd) {
   const decks = [];
   homes.forEach((h, n) => { const M = MODELS[h.model], hx = M.L / 2, doorX = M.noDeck ? (M.ends[0] === 'cathedral' ? hx - 3.6 : -hx + 3.6) : 0, DK = M.noDeck ? null : deckSpan(M, doorX, hx, 3.05), sd = DK ? -DK.ds : -1, out = DK ? 2.9 : 1.0;   // (the drive on the end away from the deck; the door in the middle)
     const [ax, , az] = homePoint(h, sd * (hx + 3.2), 0, 3.05 + 4.0), [bx, , bz] = homePoint(h, sd * (hx + 0.2), 0, -2.5);
-    if (!h.noDrive) flat('paving', Math.min(ax, bx), Math.min(az, bz), Math.max(ax, bx), Math.max(az, bz), 0.011, 1);
+    if (!h.noDrive) flatK('paving', Math.min(ax, bx), Math.min(az, bz), Math.max(ax, bx), Math.max(az, bz), 0.011, 1);
     // the path: from the road up to the deck's steps at the side (or to the door's steps, for a home with no deck)
     const PXa = DK ? DK.a - DK.ds * 0.9 : doorX - 0.55, PXb = DK ? DK.a - DK.ds * 2.0 : doorX + 0.55, PZa = DK ? 3.05 + 0.4 : 3.05 + out;
     const [px0, , pz0] = homePoint(h, PXa, 0, PZa), [px1, , pz1] = homePoint(h, PXb, 0, 3.05 + out + 3.0);
-    if (!h.noPath) flat('slab', Math.min(px0, px1), Math.min(pz0, pz1), Math.max(px0, px1), Math.max(pz0, pz1), 0.012, 1.2);
+    if (!h.noPath) flatK('slab', Math.min(px0, px1), Math.min(pz0, pz1), Math.max(px0, px1), Math.max(pz0, pz1), 0.012, 1.2);
     if (n % 3 !== 2 && !h.noDrive) { const [cx, , cz] = homePoint(h, sd * (hx + 1.7), 0, 1.6); car(k, cx, cz, h.ry + Math.PI / 2, CARS[n % CARS.length], h.near); }
     if (h.lights) { const p0 = homePoint(h, -hx - 0.2, EAVE - 0.2, 3.05 + 0.42), p1 = homePoint(h, hx + 0.2, EAVE - 0.2, 3.05 + 0.42);
       lightString(k, [p0, p1], { spacing: h.near ? 0.22 : 0.4, sag: 0.06, colors: n % 2 ? MULTI : WARM, halo: h.near ? 0.08 : 0, wire: null }); }
@@ -275,6 +287,12 @@ export function buildResort(k, scene, W, rnd) {
       for (const r of [DK.front, DK.side]) { const a = homePoint(h, r.x0, 0, r.z0), b = homePoint(h, r.x1, 0, r.z1); k.colliders.push({ min: new THREE.Vector3(Math.min(a[0], b[0]), 0, Math.min(a[2], b[2])), max: new THREE.Vector3(Math.max(a[0], b[0]), FL, Math.max(a[2], b[2])) }); }
       decks.push({ h, DK }); }
   });
+  // the kerbs, dropped (low in the middle, ramped up each end) wherever a drive or a path meets one
+  for (const [x0, z0, x1, z1] of kerbs) { const alongX = x1 - x0 >= z1 - z0, A0 = alongX ? x0 : z0, A1 = alongX ? x1 : z1, c0 = alongX ? z0 : x0, c1 = alongX ? z1 : x1;
+    const cut = drops.filter(d => (d.ax === 'z') === alongX && d.at >= c0 - 0.01 && d.at <= c1 + 0.01 && d.s1 > A0 && d.s0 < A1).map(d => [Math.max(A0, d.s0 - 0.3), Math.min(A1, d.s1 + 0.3)]).sort((p, q) => p[0] - q[0]);
+    const seg = (a, b, h) => { if (b - a < 0.005) return; alongX ? R(a, z0, b, z1, h, h / 2, C.KERB) : R(x0, a, x1, b, h, h / 2, C.KERB); };
+    let a = A0; for (const [s0, s1] of cut) { if (s1 <= a) continue; const u0 = Math.max(a, s0); seg(a, u0, 0.1); seg(u0, Math.min(s1, u0 + 0.3), 0.065); seg(u0 + 0.3, s1 - 0.3, 0.03); seg(Math.max(u0 + 0.3, s1 - 0.3), s1, 0.065); a = s1; }
+    seg(a, A1, 0.1); }
   return { homes, decks };
 }
 

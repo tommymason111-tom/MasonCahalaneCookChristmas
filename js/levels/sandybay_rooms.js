@@ -172,14 +172,15 @@ export function slidingCupboard({ k }, xw, xf, z0, z1, h, wallCol, { open = fals
 // what's in the cupboard's open bay (the last third, by the front door): a shelf (hats, a scarf folded, Nan's leaflets,
 // the post), a chrome rail of coats on hangers (Nan's long black puffer, a red mac, a camel coat, a grey fleece), boots
 // and shoes on the floor, a bag hung on a hook, an umbrella leant in the corner. Returns the bay's z range
-export function cupboardOpenBay({ k, W }, xw, xf, z0, z1, h, rnd) {
+export function cupboardOpenBay({ k, W, loose }, xw, xf, z0, z1, h, rnd) {
+  const LZ2 = (name, fn) => loose ? loose('soft', name, 1.2, fn) : fn();
   const d = Math.sign(xf - xw), bz = z0 + (z1 - z0) * 2 / 3, cx = (xw + xf) / 2 - d * 0.025, zm = (bz + z1) / 2;
   k.box(Math.abs(xf - xw) - 0.08, 0.02, z1 - bz - 0.04, cx, 1.78, zm, 0xe6e2da);                                                  // the shelf
   chromeCyl(W, 0.012, z1 - bz - 0.06, cx, 1.66, zm, [Math.PI / 2, 0, 0], 10);                                                    // the rail
   [[0x16171a, 0.95], [0xa8121e, 0.8], [0xb8946a, 0.88], [0x7a7e82, 0.62], [0x2a3a5a, 0.85]].forEach(([col, L], i) => { const z = bz + 0.08 + i * (z1 - bz - 0.16) / 4;
-    k.box(0.3, 0.012, 0.012, cx, 1.62, z, 0xc8ccd0, { rot: [0, 0, 0] }); k.parts.push(part(new THREE.TorusGeometry(0.02, 0.003, 4, 10, Math.PI), 0xc8ccd0, [cx, 1.645, z], [0, Math.PI / 2, 0]));
+    LZ2(['Nan\'s black puffer coat', 'a red mac', 'a camel coat', 'a grey fleece', 'a navy coat'][i], () => { k.box(0.3, 0.012, 0.012, cx, 1.62, z, 0xc8ccd0, { rot: [0, 0, 0] }); k.parts.push(part(new THREE.TorusGeometry(0.02, 0.003, 4, 10, Math.PI), 0xc8ccd0, [cx, 1.645, z], [0, Math.PI / 2, 0]));
     k.parts.push(part(rbox(0.34, L, 0.07, 0.03), col, [cx + (rnd() - 0.5) * 0.02, 1.61 - L / 2, z], [(rnd() - 0.5) * 0.06, 0, (rnd() - 0.5) * 0.04]));
-    k.parts.push(part(rbox(0.1, L * 0.7, 0.06, 0.02), new THREE.Color(col).multiplyScalar(0.9).getHex(), [cx + d * 0.12, 1.58 - L * 0.35, z + 0.02], [0, 0, 0.05])); });  // (a sleeve)
+    k.parts.push(part(rbox(0.1, L * 0.7, 0.06, 0.02), new THREE.Color(col).multiplyScalar(0.9).getHex(), [cx + d * 0.12, 1.58 - L * 0.35, z + 0.02], [0, 0, 0.05])); }); });  // (a sleeve)
   for (let i = 0; i < 2; i++) { const z = bz + 0.1 + i * 0.22; k.parts.push(part(sph(0.08, 10, 6), i ? 0x6a2a3a : 0xd8d0c0, [cx, 1.86, z], [0, 0, 0], [1, 0.6, 1])); k.cyl(0.11, 0.11, 0.01, cx, 1.8, z, i ? 0x6a2a3a : 0xd8d0c0, 14); }   // hats
   k.box(0.22, 0.05, 0.12, cx, 1.815, z1 - 0.32, 0x4a5a78); for (let i = 0; i < 5; i++) k.box(0.222, 0.052, 0.01, cx, 1.815, z1 - 0.37 + i * 0.025, i % 2 ? 0xd8dce6 : 0x2a3a5a);   // a striped scarf, folded
   for (let i = 0; i < 6; i++) k.box(0.15, 0.012, 0.11, cx + d * 0.05, 1.797 + i * 0.012, bz + 0.32, [0xf4f0e6, 0xc8102e, 0xe8e0d0, 0x1e5a2a][i % 4], { rot: [0, i * 0.15, 0] });   // the post
