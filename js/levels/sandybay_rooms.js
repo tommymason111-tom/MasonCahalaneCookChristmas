@@ -153,16 +153,43 @@ export function slatScreen({ k }, c, z0, z1, y0, y1, t, rnd) {
 }
 // FLOOR-TO-CEILING SLIDING CUPBOARD along a wall along z (back at xw, front at xf, z0..z1): three white/light grey panels
 // on two tracks in slim grey aluminium frames, a rail across each, a white pelmet and a floor track
-export function slidingCupboard({ k }, xw, xf, z0, z1, h, wallCol) {
-  const d = Math.sign(xf - xw), m = (z0 + z1) / 2, len = z1 - z0, AL = 0x9ea3a7, PAN = 0xe9e9e6;
-  k.box(Math.abs(xf - xw) - 0.05, h, len, (xw + xf) / 2 - d * 0.025, h / 2, m, wallCol, { block: true, collide: true });
+export function slidingCupboard({ k }, xw, xf, z0, z1, h, wallCol, { open = false } = {}) {
+  const d = Math.sign(xf - xw), m = (z0 + z1) / 2, len = z1 - z0, AL = 0x9ea3a7, PAN = 0xe9e9e6, n = 3, bz = z0 + len * 2 / 3;
+  // the carcass: solid behind the shut doors; with open, the last bay (by the front door) is hollow, its door slid across
+  const sz1 = open ? bz : z1; k.box(Math.abs(xf - xw) - 0.05, h, sz1 - z0, (xw + xf) / 2 - d * 0.025, h / 2, (z0 + sz1) / 2, wallCol, { collide: true });
+  k.blockers.push({ x0: Math.min(xw, xf), x1: Math.max(xw, xf), z0, z1, y1: h, hard: true });
+  if (open) { const IN = 0xf2f0ec, dep = Math.abs(xf - xw) - 0.05, cx = (xw + xf) / 2 - d * 0.025;
+    k.box(0.02, h, z1 - bz, xw + d * 0.01, h / 2, (bz + z1) / 2, IN); k.box(dep, 0.02, z1 - bz, cx, 0.03, (bz + z1) / 2, IN); k.box(dep, 0.02, z1 - bz, cx, h - 0.1, (bz + z1) / 2, IN);
+    k.box(dep, h, 0.02, cx, h / 2, z1 - 0.01, IN); k.box(dep, h, 0.02, cx, h / 2, bz + 0.01, IN); }
   k.box(0.07, 0.09, len, xf - d * 0.02, h - 0.045, m, 0xf6f6f4); k.box(0.07, 0.02, len, xf - d * 0.02, 0.01, m, AL);           // pelmet, floor track
-  const n = 3, pw = len / n + 0.04;
-  for (let i = 0; i < n; i++) { const zc = z0 + len * (i + 0.5) / n, x = xf - d * (i === 1 ? 0.045 : 0.012), py = (h - 0.11) / 2 + 0.02, ph = h - 0.11;
+  const pw = len / n + 0.04;
+  for (let i = 0; i < n; i++) { const zc = z0 + len * ((open && i === 2 ? 1 : i) + 0.5) / n, x = xf - d * (i === 1 ? 0.045 : 0.012) + (open && i === 2 ? d * 0.03 : 0), py = (h - 0.11) / 2 + 0.02, ph = h - 0.11;
     k.box(0.018, ph, pw - 0.05, x, py, zc, PAN);
     for (const s of [-1, 1]) k.box(0.028, ph, 0.028, x + d * 0.005, py, zc + s * (pw / 2 - 0.014), AL);
     k.box(0.028, 0.028, pw, x + d * 0.005, ph + 0.006, zc, AL); k.box(0.028, 0.028, pw, x + d * 0.005, 0.034, zc, AL); k.box(0.024, 0.026, pw - 0.03, x + d * 0.004, 1.52, zc, AL);
     k.box(0.004, ph - 0.1, pw * 0.16, x + d * 0.011, py, zc - pw * 0.18, 0xf4f4f2); }
+}
+// what's in the cupboard's open bay (the last third, by the front door): a shelf (hats, a scarf folded, Nan's leaflets,
+// the post), a chrome rail of coats on hangers (Nan's long black puffer, a red mac, a camel coat, a grey fleece), boots
+// and shoes on the floor, a bag hung on a hook, an umbrella leant in the corner. Returns the bay's z range
+export function cupboardOpenBay({ k, W }, xw, xf, z0, z1, h, rnd) {
+  const d = Math.sign(xf - xw), bz = z0 + (z1 - z0) * 2 / 3, cx = (xw + xf) / 2 - d * 0.025, zm = (bz + z1) / 2;
+  k.box(Math.abs(xf - xw) - 0.08, 0.02, z1 - bz - 0.04, cx, 1.78, zm, 0xe6e2da);                                                  // the shelf
+  chromeCyl(W, 0.012, z1 - bz - 0.06, cx, 1.66, zm, [Math.PI / 2, 0, 0], 10);                                                    // the rail
+  [[0x16171a, 0.95], [0xa8121e, 0.8], [0xb8946a, 0.88], [0x7a7e82, 0.62], [0x2a3a5a, 0.85]].forEach(([col, L], i) => { const z = bz + 0.08 + i * (z1 - bz - 0.16) / 4;
+    k.box(0.3, 0.012, 0.012, cx, 1.62, z, 0xc8ccd0, { rot: [0, 0, 0] }); k.parts.push(part(new THREE.TorusGeometry(0.02, 0.003, 4, 10, Math.PI), 0xc8ccd0, [cx, 1.645, z], [0, Math.PI / 2, 0]));
+    k.parts.push(part(rbox(0.34, L, 0.07, 0.03), col, [cx + (rnd() - 0.5) * 0.02, 1.61 - L / 2, z], [(rnd() - 0.5) * 0.06, 0, (rnd() - 0.5) * 0.04]));
+    k.parts.push(part(rbox(0.1, L * 0.7, 0.06, 0.02), new THREE.Color(col).multiplyScalar(0.9).getHex(), [cx + d * 0.12, 1.58 - L * 0.35, z + 0.02], [0, 0, 0.05])); });  // (a sleeve)
+  for (let i = 0; i < 2; i++) { const z = bz + 0.1 + i * 0.22; k.parts.push(part(sph(0.08, 10, 6), i ? 0x6a2a3a : 0xd8d0c0, [cx, 1.86, z], [0, 0, 0], [1, 0.6, 1])); k.cyl(0.11, 0.11, 0.01, cx, 1.8, z, i ? 0x6a2a3a : 0xd8d0c0, 14); }   // hats
+  k.box(0.22, 0.05, 0.12, cx, 1.815, z1 - 0.32, 0x4a5a78); for (let i = 0; i < 5; i++) k.box(0.222, 0.052, 0.01, cx, 1.815, z1 - 0.37 + i * 0.025, i % 2 ? 0xd8dce6 : 0x2a3a5a);   // a striped scarf, folded
+  for (let i = 0; i < 6; i++) k.box(0.15, 0.012, 0.11, cx + d * 0.05, 1.797 + i * 0.012, bz + 0.32, [0xf4f0e6, 0xc8102e, 0xe8e0d0, 0x1e5a2a][i % 4], { rot: [0, i * 0.15, 0] });   // the post
+  k.box(0.004, 0.08, 0.004, cx + d * 0.05, 1.86, bz + 0.32, 0xc8102e);
+  for (const [lz, col, hh] of [[z1 - 0.18, 0xffd84a, 0.07], [z1 - 0.08, 0x6dcfcf, 0.05]]) { k.box(0.13, hh, 0.09, cx + d * 0.04, 1.79 + hh / 2, lz, col); k.box(0.135, 0.006, 0.01, cx + d * 0.04, 1.79 + hh * 0.6, lz, 0xc8102e); }   // the leaflets
+  // shoes and boots on the floor of the bay, a bag on a hook, an umbrella in the corner
+  for (let i = 0; i < 3; i++) { const z = bz + 0.1 + i * 0.16; k.parts.push(part(rbox(0.24, i === 1 ? 0.28 : 0.09, 0.09, 0.035), [0x2a1e16, 0x16171a, 0xf4f4f2][i], [cx, (i === 1 ? 0.28 : 0.09) / 2 + 0.04, z])); k.parts.push(part(rbox(0.24, i === 1 ? 0.28 : 0.09, 0.09, 0.035), [0x2a1e16, 0x16171a, 0xf4f4f2][i], [cx + d * 0.02, (i === 1 ? 0.28 : 0.09) / 2 + 0.04, z + 0.07])); }
+  k.parts.push(part(rbox(0.06, 0.3, 0.32, 0.03), 0x8a3a2a, [xw + d * 0.06, 1.15, z1 - 0.2])); chromeCyl(W, 0.008, 0.05, xw + d * 0.04, 1.36, z1 - 0.2, [0, 0, Math.PI / 2], 6);
+  k.cyl(0.01, 0.01, 0.82, cx + d * 0.08, 0.45, z1 - 0.06, 0x1a1a1c, 6); k.parts.push(part(new THREE.ConeGeometry(0.05, 0.55, 8), 0x1e3a6a, [cx + d * 0.08, 0.38, z1 - 0.06])); k.parts.push(part(new THREE.TorusGeometry(0.035, 0.008, 5, 10, Math.PI), 0x1a1a1c, [cx + d * 0.08 + 0.035, 0.87, z1 - 0.06], [0, Math.PI / 2, 0]));
+  return { z0: bz, z1 };
 }
 // NAN'S SHOPPING TROLLEY (red handle, a tartan-grey bag) with her black coat thrown over it and a striped scarf; her
 // leaflets poking out of the top
@@ -193,7 +220,7 @@ export function shoesByDoor({ k }, x, z, rnd) {
 // two drawers with crystal knobs; on it a dark grey ribbed vase of white anemones with dark centres, lavender, and a
 // string of warm fairy lights through them
 export function mirrorConsole({ k, W }, xw, zc, dir, rnd) {
-  const w = 0.46, d = 0.36, h = 0.62, x = xw + dir * d / 2, SIL = 0xc6cacc;
+  const w = 0.4, d = 0.34, h = 0.62, x = xw + dir * d / 2, SIL = 0xc6cacc;
   k.box(d - 0.02, h - 0.02, w - 0.02, x, h / 2, zc, 0x3a3e42, { block: true });
   W.tbox('mirror', d, 0.008, w, x, h - 0.004, zc, 1); W.tbox('mirror', 0.006, h - 0.02, w, x + dir * (d / 2 - 0.003), h / 2, zc, 1);
   for (const s of [-1, 1]) W.tbox('mirror', d, h - 0.02, 0.006, x, h / 2, zc + s * (w / 2 - 0.003), 1);

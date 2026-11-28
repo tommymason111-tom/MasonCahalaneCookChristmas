@@ -122,8 +122,18 @@ export const MODELS = {
 // a home's wrap-round deck in its own (local) frame: the front strip (from just past the door to the end nearest it) and
 // the side strip round that end
 export function deckSpan(spec, doorX, hx, hz) {
-  const ds = doorX > 0 ? 1 : -1, DF = 2.0, DS = 2.0, a = doorX - ds * 1.2, b = ds * hx;
-  return { ds, front: { x0: Math.min(a, b), x1: Math.max(a, b), z0: hz, z1: hz + DF }, side: { x0: Math.min(ds * hx, ds * (hx + DS)), x1: Math.max(ds * hx, ds * (hx + DS)), z0: -hz - 0.3, z1: hz + DF } };
+  // the deck wraps round the glazed (cathedral) end where there is one; the steps come up at the OTHER end of the front
+  // strip, from the side (like Nan's: you walk along the front of the house and step up on to the deck sideways)
+  const ds = spec.ends[0] === 'cathedral' ? -1 : 1, DF = 2.0, DS = 2.0, a = doorX - ds * 1.6, b = ds * hx, sa = a - ds * 0.9;
+  return { ds, a, DF, front: { x0: Math.min(a, b), x1: Math.max(a, b), z0: hz, z1: hz + DF }, side: { x0: Math.min(ds * hx, ds * (hx + DS)), x1: Math.max(ds * hx, ds * (hx + DS)), z0: -hz - 0.3, z1: hz + DF },
+    steps: { x0: Math.min(a, sa), x1: Math.max(a, sa), z0: hz + 0.25, z1: hz + DF - 0.25 } };
+}
+// the height of a home's deck (or its steps) at a point in the home's own frame; null if not on it
+export function deckFloorLocal(DK, lx, lz) {
+  const inR = (r) => lx > r.x0 && lx < r.x1 && lz > r.z0 && lz < r.z1;
+  if (inR(DK.front) || inR(DK.side)) return FL;
+  if (inR(DK.steps)) { const d = (DK.a - lx) * DK.ds; return FL * (3 - Math.min(2, Math.floor(d / 0.3))) / 4; }
+  return null;
 }
 export function homeModel(spec) {
   const L = spec.L, W = 6.1, hx = L / 2, hz = W / 2, bag = new Bag(), fr = spec.frame;
@@ -152,13 +162,13 @@ export function homeModel(spec) {
     }
   }
   // the front: a door near one end with three steps, windows along; the back: windows
-  const doorX = spec.ends[0] === 'cathedral' ? hx - 3.6 : -hx + 3.6;
+  const doorX = spec.noDeck ? (spec.ends[0] === 'cathedral' ? hx - 3.6 : -hx + 3.6) : 0;      // (the front door in the middle of the front)
   const B = (w, h, d, x, y, z, col) => bag.box(w, h, d, x, y, z, col);
   B(1.0, 2.05, 0.06, doorX, FL + 1.03, hz + 0.02, C.ANTH); B(0.18, 1.5, 0.065, doorX - 0.2, FL + 1.15, hz + 0.02, 0xd7dde0);   // composite door, sandblasted glass strip
   B(1.14, 0.07, 0.08, doorX, FL + 2.08, hz + 0.03, fr); for (const s of [-1, 1]) B(0.07, 2.1, 0.08, doorX + s * 0.54, FL + 1.05, hz + 0.03, fr);
-  // THE DECK, like Nan's: along the front from just past the door to the end nearest it, wrapping round that end; dark
-  // composite boards, a clear glass balustrade on black posts, three steps down from the front at the door
-  const ds = doorX > 0 ? 1 : -1, DF = 2.0, DS = 2.0, DK = deckSpan(spec, doorX, hx, hz);
+  // THE DECK, like Nan's: along the front past the door to the glazed end, wrapping round it; dark composite boards, a
+  // clear glass balustrade on black posts, the steps up at the other end of the front strip, from the side
+  const DK = deckSpan(spec, doorX, hx, hz), ds = DK.ds, DS = 2.0;
   if (spec.noDeck) {
     for (let i = 0; i < 3; i++) B(1.5, FL - i * FL / 3, 0.32, doorX, (FL - i * FL / 3) / 2, hz + 0.16 + i * 0.3, C.STEP);
     for (const s of [-1, 1]) { B(0.04, 0.95, 0.04, doorX + s * 0.78, FL + 0.48 - 0.25, hz + 0.6, C.ANTH); B(0.04, 0.04, 0.9, doorX + s * 0.78, FL + 0.7, hz + 0.5, C.ANTH); }
@@ -172,12 +182,12 @@ export function homeModel(spec) {
         alongX ? B(Math.abs(x1 - x0) - 0.06, 0.88, 0.02, mx, FL + 0.5, mz, C.BALU) : B(0.02, 0.88, Math.abs(z1 - z0) - 0.06, mx, FL + 0.5, mz, C.BALU);
         B(0.045, 1.0, 0.045, x0, FL + 0.5, z0, BL); alongX ? B(Math.abs(x1 - x0) + 0.04, 0.04, 0.05, mx, FL + 1.0, mz, BL) : B(0.05, 0.04, Math.abs(z1 - z0) + 0.04, mx, FL + 1.0, mz, BL); }
       B(0.045, 1.0, 0.045, bx, FL + 0.5, bz, BL); };
-    const ex = ds * (hx + DS);
-    glassRun(Math.min(fa.x0, fa.x1) === fa.x0 && ds > 0 ? fa.x0 : fa.x1, fa.z1, ex, fa.z1, [[Math.min(doorX - 0.75, doorX + 0.75), Math.max(doorX - 0.75, doorX + 0.75)]].map(g => g));
-    glassRun(ex, fa.z1, ex, sa.z0); glassRun(ex, sa.z0, ds * hx, sa.z0);
-    const inner = ds > 0 ? fa.x0 : fa.x1; glassRun(inner, hz, inner, fa.z1);
-    for (let i = 0; i < 3; i++) B(1.4, FL - (i + 1) * FL / 4, 0.3, doorX, (FL - (i + 1) * FL / 4) / 2, fa.z1 + 0.15 + i * 0.3, 0x3e3f41);
-    for (const s of [-1, 1]) { const x = doorX + s * 0.72; B(0.045, 1.0, 0.045, x, FL + 0.5 - 0.02, fa.z1 + 0.02, BL); B(0.045, 1.0, 0.045, x, 0.5 + FL * 0.25, fa.z1 + 0.88, BL); bag.box(0.045, 0.045, 0.98, x, FL * 0.62 + 1.0, fa.z1 + 0.45, BL, [Math.atan2(FL * 0.75, 0.86), 0, 0]); }
+    const ex = ds * (hx + DS), st = DK.steps, ia = DK.a;
+    glassRun(ia, fa.z1, ex, fa.z1); glassRun(ex, fa.z1, ex, sa.z0); glassRun(ex, sa.z0, ds * hx, sa.z0);
+    glassRun(ia, hz, ia, st.z0); glassRun(ia, st.z1, ia, fa.z1);
+    // the steps, from the side: three treads down away from the deck, lighter nosings, a black handrail each side
+    for (let i = 0; i < 3; i++) { const h = FL * (3 - i) / 4, xa = ia - ds * 0.3 * i, xb = ia - ds * 0.3 * (i + 1); B(0.3, h, st.z1 - st.z0, (xa + xb) / 2, h / 2, (st.z0 + st.z1) / 2, 0x3e3f41); B(0.035, 0.02, st.z1 - st.z0, xb + ds * 0.017, h - 0.01, (st.z0 + st.z1) / 2, 0x8a8c8e); }
+    for (const z of [st.z0, st.z1]) { B(0.045, 1.0, 0.045, ia, FL + 0.5, z, BL); B(0.045, 1.0, 0.045, ia - ds * 0.88, 0.5 + FL * 0.25, z, BL); bag.box(0.98, 0.045, 0.045, ia - ds * 0.45, FL * 0.62 + 1.0, z, BL, [0, 0, ds * Math.atan2(FL * 0.75, 0.86)]); }
   }
   for (const s of [-1, 1]) { B(0.12, 0.2, 0.1, doorX + s * 0.8, FL + 1.85, hz + 0.06, 0x1e1f21); B(0.08, 0.12, 0.06, doorX + s * 0.8, FL + 1.83, hz + 0.1, C.LAMP); }
   const PY = spec.noDeck ? 0 : FL;

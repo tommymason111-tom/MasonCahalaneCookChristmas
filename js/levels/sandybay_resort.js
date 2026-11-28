@@ -16,7 +16,7 @@ import { FL, EAVE, C, Bag, roofGeo, roofTrim, porchRoof, bagWindow, homePoint, M
 export const L = {
   ROAD: { z0: 7.5, z1: 13.0, x0: -46, x1: 46 },
   GATE_X: -27, SEA_X: 48.0, SEA_T: 0.8, PROM: 4.0,
-  BOUNDS: { x0: -27, x1: 52.7, z0: -26.4, z1: 15.5 },
+  BOUNDS: { x0: -27, x1: 52.7, z0: -26.4, z1: 17.0 },      // (z1: in far enough to walk up on to the decks across the road)
   CLUB: { x0: 27.4, x1: 46.0, z0: -9.5, z1: 6.2 },            // the pool garden (the clubhouse behind it)
   HEDGE: { z0: -13.8, z1: -13.1 },                             // the long hedge across the bottom of Nan's garden, right along the backs of her sheds
   DROP: { x0: -14.0, x1: -9.42 },                              // Nan's drive's dropped kerb (her side hedge to the side of her home)
@@ -250,21 +250,32 @@ export function buildResort(k, scene, W, rnd) {
   row(L.PEBBLE.z0 - 4.0 - 3.05, 0, -29, 46, ['sonata', 'sofia', 'majestic', 'residence'], { lights: 0.6 });   // across Pebble Road, facing it
   // every home: block paving for one car beside it, a slab path to the steps, a car on some
   const CARS = [0x1e2a44, 0xd8d8d4, 0x8a1a1e, 0x3a3c40, 0x6a7a8a, 0xf4f4f0];
-  homes.forEach((h, n) => { const M = MODELS[h.model], hx = M.L / 2, doorX = M.ends[0] === 'cathedral' ? hx - 3.6 : -hx + 3.6, DK = M.noDeck ? null : deckSpan(M, doorX, hx, 3.05), sd = DK ? -DK.ds : -1, out = DK ? 2.9 : 1.0;   // (the drive on the end away from the deck)
+  const decks = [];
+  homes.forEach((h, n) => { const M = MODELS[h.model], hx = M.L / 2, doorX = M.noDeck ? (M.ends[0] === 'cathedral' ? hx - 3.6 : -hx + 3.6) : 0, DK = M.noDeck ? null : deckSpan(M, doorX, hx, 3.05), sd = DK ? -DK.ds : -1, out = DK ? 2.9 : 1.0;   // (the drive on the end away from the deck; the door in the middle)
     const [ax, , az] = homePoint(h, sd * (hx + 3.2), 0, 3.05 + 4.0), [bx, , bz] = homePoint(h, sd * (hx + 0.2), 0, -2.5);
     if (!h.noDrive) flat('paving', Math.min(ax, bx), Math.min(az, bz), Math.max(ax, bx), Math.max(az, bz), 0.011, 1);
-    const [px0, , pz0] = homePoint(h, doorX - 0.55, 0, 3.05 + out), [px1, , pz1] = homePoint(h, doorX + 0.55, 0, 3.05 + out + 3.0);
+    // the path: from the road up to the deck's steps at the side (or to the door's steps, for a home with no deck)
+    const PXa = DK ? DK.a - DK.ds * 0.9 : doorX - 0.55, PXb = DK ? DK.a - DK.ds * 2.0 : doorX + 0.55, PZa = DK ? 3.05 + 0.4 : 3.05 + out;
+    const [px0, , pz0] = homePoint(h, PXa, 0, PZa), [px1, , pz1] = homePoint(h, PXb, 0, 3.05 + out + 3.0);
     if (!h.noPath) flat('slab', Math.min(px0, px1), Math.min(pz0, pz1), Math.max(px0, px1), Math.max(pz0, pz1), 0.012, 1.2);
     if (n % 3 !== 2 && !h.noDrive) { const [cx, , cz] = homePoint(h, sd * (hx + 1.7), 0, 1.6); car(k, cx, cz, h.ry + Math.PI / 2, CARS[n % CARS.length], h.near); }
     if (h.lights) { const p0 = homePoint(h, -hx - 0.2, EAVE - 0.2, 3.05 + 0.42), p1 = homePoint(h, hx + 0.2, EAVE - 0.2, 3.05 + 0.42);
       lightString(k, [p0, p1], { spacing: h.near ? 0.22 : 0.4, sag: 0.06, colors: n % 2 ? MULTI : WARM, halo: h.near ? 0.08 : 0, wire: null }); }
-    if (h.near && n % 2 === 0 && !h.noPath) { const [rx, , rz] = homePoint(h, doorX - (DK ? DK.ds : -1) * 2.5, 0, 3.05 + out + 1.0); reindeer(k, rx, rz, h.ry + 0.4, 0.75); }
+    if (h.near && n % 2 === 0 && !h.noPath) { const [rx, , rz] = homePoint(h, DK ? DK.ds * (hx - 1.2) : doorX + 2.5, 0, 3.05 + out + 1.0); reindeer(k, rx, rz, h.ry + 0.4, 0.75); }
     if (h.solid) { const box = (lx0, lz0, lx1, lz1, y1) => { const a = homePoint(h, lx0, 0, lz0), b = homePoint(h, lx1, 0, lz1);
         k.blockers.push({ x0: Math.min(a[0], b[0]), x1: Math.max(a[0], b[0]), z0: Math.min(a[2], b[2]), z1: Math.max(a[2], b[2]), y1 }); };
       box(-hx - 0.1, -3.15, hx + 0.1, 3.15, EAVE); box(doorX - 0.8, 3.05, doorX + 0.8, 3.05 + 1.05, FL); }
-    if (DK && h.near) for (const r of [DK.front, DK.side]) { const a = homePoint(h, r.x0, 0, r.z0), b = homePoint(h, r.x1, 0, r.z1); k.blockers.push({ x0: Math.min(a[0], b[0]), x1: Math.max(a[0], b[0]), z0: Math.min(a[2], b[2]), z1: Math.max(a[2], b[2]), y1: FL + 1.0, hard: true }); }
+    // A DECK YOU CAN WALK ON (the homes you can reach): the home itself is solid, the deck's glass sides stop you, you
+    // step up at the side; its floor (and the steps) are handed back for the level's floorAt, and things dropped land on it
+    if (DK && h.near) { const W = (lx0, lz0, lx1, lz1, y1, hard = true) => { const a = homePoint(h, lx0, 0, lz0), b = homePoint(h, lx1, 0, lz1); const r = { x0: Math.min(a[0], b[0]), x1: Math.max(a[0], b[0]), z0: Math.min(a[2], b[2]), z1: Math.max(a[2], b[2]), y1, hard }; k.blockers.push(r); return r; };
+      W(-hx - 0.1, -3.15, hx + 0.1, 3.15, EAVE); const ex = DK.ds * (hx + 2.0), fz = 3.05 + DK.DF, t = 0.05, st = DK.steps;
+      W(Math.min(DK.a, ex), fz - t, Math.max(DK.a, ex), fz + t, FL + 1.0); W(ex - t, -3.35, ex + t, fz, FL + 1.0); W(Math.min(ex, DK.ds * hx), -3.4, Math.max(ex, DK.ds * hx), -3.3, FL + 1.0);
+      W(DK.a - t, 3.05, DK.a + t, st.z0, FL + 1.0); W(DK.a - t, st.z1, DK.a + t, fz, FL + 1.0);
+      W(Math.min(DK.a, DK.a - DK.ds * 0.9), st.z0 - t, Math.max(DK.a, DK.a - DK.ds * 0.9), st.z0 + t, FL, false); W(Math.min(DK.a, DK.a - DK.ds * 0.9), st.z1 - t, Math.max(DK.a, DK.a - DK.ds * 0.9), st.z1 + t, FL, false);
+      for (const r of [DK.front, DK.side]) { const a = homePoint(h, r.x0, 0, r.z0), b = homePoint(h, r.x1, 0, r.z1); k.colliders.push({ min: new THREE.Vector3(Math.min(a[0], b[0]), 0, Math.min(a[2], b[2])), max: new THREE.Vector3(Math.max(a[0], b[0]), FL, Math.max(a[2], b[2])) }); }
+      decks.push({ h, DK }); }
   });
-  return { homes };
+  return { homes, decks };
 }
 
 // a parked car (faces along ry: 0 = +x), simple and tidy; near ones block

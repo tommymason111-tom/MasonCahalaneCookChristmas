@@ -1,18 +1,7 @@
-// Family photos made from the characters' own 3D scans: each photo slot is a canvas texture in the level; once
-// the models have loaded, the people are posed side by side, photographed (rendered offscreen, head and
-// shoulders), and printed onto the canvas over a painted backdrop with a caption.
+// Family photos taken of the characters themselves: each photo slot is a canvas texture in the level; once the
+// models have loaded, the people (the game's own skinned bodies) are POSED together, photographed offscreen, and
+// printed onto the canvas over a painted backdrop with a caption (see paintPhotos).
 import * as THREE from 'three';
-import { fetchModel, skinOf, toFloat } from './ragdoll.js';
-
-async function personMesh(url) {
-  const gltf = await fetchModel(url);
-  let src = null; gltf.scene.traverse(o => { if (o.isMesh && !src) src = o; });
-  src.updateWorldMatrix(true, false);
-  const geo = toFloat(src.geometry.clone()); geo.applyMatrix4(src.matrixWorld); if (!geo.attributes.normal) geo.computeVertexNormals();      // (compressed scans: plain floats first)
-  const old = src.material, skin = skinOf(gltf, old), vcol = !skin.map && !!geo.attributes.color, mat = new THREE.MeshLambertMaterial({ map: skin.map, color: 0xffffff, emissive: vcol ? 0x111111 : 0x2a2a2a, emissiveMap: skin.map, vertexColors: vcol });      // (the made-up people: colours on the vertices)
-  if (old.aoMap) { mat.alphaMap = skin.alphaMap; mat.alphaTest = 0.5; mat.side = THREE.DoubleSide; }
-  return new THREE.Mesh(geo, mat);
-}
 
 const BACKDROPS = {
   studio: (g, w, h) => { const gr = g.createRadialGradient(w / 2, h * 0.4, 10, w / 2, h / 2, w * 0.8); gr.addColorStop(0, '#9aa8b8'); gr.addColorStop(1, '#3a4656'); g.fillStyle = gr; g.fillRect(0, 0, w, h); },
@@ -33,58 +22,127 @@ export function photoSlot(w, h, { who, bg = 'studio', caption = '', pose = null 
   return { canvas: c, tex, who, bg, caption, pose };
 }
 
+// THE PHOTOS ARE TAKEN OF THE GAME'S OWN CHARACTERS: each person is the same skinned body the family walk about as (a
+// Ragdoll with their model skinned on it the game's own way, so a photo always matches them in the game), stood in a
+// little studio and POSED with the ragdoll's own pose API (rag.aim on every limb, set relative to the body). Arms that
+// reach for something (a shoulder, a hip, a glass held up, a chocolate held in front) are placed with a two-bone solve,
+// so hands land where they should and no arm goes through anybody. Every photo is rendered once, at load, then the
+// studio's thrown away: nothing runs per frame.
+const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _d = new THREE.Vector3();
+// the elbow for an arm from S to a hand at T (lengths L1, L2), bending toward pole
+function elbowFor(S, T, L1, L2, pole, out) {
+  const D = _a.subVectors(T, S), dist = Math.min(D.length(), (L1 + L2) * 0.995), dir = D.normalize();
+  const x = (L1 * L1 - L2 * L2 + dist * dist) / (2 * dist), h = Math.sqrt(Math.max(0, L1 * L1 - x * x));
+  const side = _b.copy(pole).addScaledVector(dir, -pole.dot(dir)).normalize();
+  return out.copy(S).addScaledVector(dir, x).addScaledVector(side, h);
+}
+// the world position of a part's joint (def.a) and its end (def.b), from the ragdoll's forward kinematics
+const jointOf = (rag, name, end, out) => { const i = rag.defs.findIndex(d => d.name === name), d = rag.defs[i], f = rag._fk[i]; return out.copy(end ? d.b : d.a).sub(d.center).applyQuaternion(f.q).add(f.p); };
+// reach a hand (side 'L' / 'R') to a world point T, the elbow toward pole (a direction)
+function reach(rag, side, T, pole) {
+  rag.computeFK(rag._fk);
+  const u = rag.defs.find(d => d.name === 'uArm' + side), l = rag.defs.find(d => d.name === 'lArm' + side), L1 = u.a.distanceTo(u.b), L2 = l.a.distanceTo(l.b);
+  const S = jointOf(rag, 'uArm' + side, false, new THREE.Vector3()), E = elbowFor(S, T, L1, L2, pole, new THREE.Vector3());
+  const d1 = _c.subVectors(E, S), d2 = _d.subVectors(T, E); rag.aim('uArm' + side, d1.x, d1.y, d1.z); rag.aim('lArm' + side, d2.x, d2.y, d2.z);
+}
+const curl = (rag, side, k) => { const hp = rag.handPose && rag.handPose['lArm' + side]; if (hp) { hp.curl = k; hp.mid = k; } };
+// an arm left loose by the side, a little bent
+function relaxed(rag, side, j = 0) { const s = side === 'L' ? 1 : -1; rag.aim('uArm' + side, s * (0.12 + j * 0.05), -1, 0.04); rag.aim('lArm' + side, s * 0.06, -1, 0.2 + j * 0.1); curl(rag, side, 0.25); }
+
 export async function paintPhotos(renderer, slots) {
-  const people = {};
-  for (const s of slots) for (const u of s.who) if (!people[u]) people[u] = personMesh(u).catch(() => null);
+  const [{ Ragdoll, FLOOR }, { SQUAD }, CANNON] = await Promise.all([import('./ragdoll.js'), import('./squad.js'), import('cannon-es')]);
+  const physics = { world: new CANNON.World(), STEP: 1 / 60 };
   const scene = new THREE.Scene();
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7a6a, 2.2)); const key = new THREE.DirectionalLight(0xfff4e8, 1.6); key.position.set(-1, 2, 3); scene.add(key);
-  for (const s of slots) {
-    const meshes = (await Promise.all(s.who.map(u => people[u]))).filter(Boolean);
-    if (!meshes.length) continue;
-    const { canvas: c } = s, W = c.width, Hh = c.height, g = c.getContext('2d');
-    // stand them side by side, shoulder to shoulder, heads lined up roughly
-    const grp = new THREE.Group(); let x = 0, top = 0, minTop = Infinity;
-    let hsh = 0; for (const ch of s.who.join() + s.caption + s.bg) hsh = (hsh * 31 + ch.charCodeAt(0)) >>> 0;
-    const pose = s.pose || POSES[hsh % POSES.length], tight = pose === 'huddle' || pose === 'selfie' ? 0.42 : 0.47;
-    const placed = meshes.map(m => { const mm = m.clone(); mm.material = m.material.clone(); m.geometry.computeBoundingBox(); const b0 = m.geometry.boundingBox, sc = 1.8 / (b0.max.y - b0.min.y); mm.scale.setScalar(sc); const bb = b0.clone(); bb.min.multiplyScalar(sc); bb.max.multiplyScalar(sc); const P = m.geometry.attributes.position, cx0 = (b0.min.x + b0.max.x) / 2, thr = (b0.max.y - b0.min.y) * 0.04; let ht = -Infinity;      // (the top of the head: the highest point near the middle, not a raised hand)
-      if (m.userData.head == null) { for (let i = 0; i < P.count; i++) if (Math.abs(P.getX(i) - cx0) < thr && P.getY(i) > ht) ht = P.getY(i); m.userData.head = ht > -Infinity ? ht : b0.max.y; }
-      return { mm, bb, wd: meshes.length > 1 ? tight : 0.5, head: (m.userData.head - b0.min.y) * sc }; });   // (scaled to a person's height)
-    const totalW = placed.reduce((a, p) => a + p.wd, 0);
-    // (each person's arms are trimmed off at the shoulders by two clipping planes)
-    for (const p of placed) { p.mm.position.set(x - totalW / 2 + p.wd / 2 - (p.bb.min.x + p.bb.max.x) / 2, -p.bb.min.y, -(p.bb.min.z + p.bb.max.z) / 2); const cx = x - totalW / 2 + p.wd / 2; p.mm.material.clippingPlanes = [new THREE.Plane(new THREE.Vector3(-1, 0, 0), cx + 0.235), new THREE.Plane(new THREE.Vector3(1, 0, 0), -(cx - 0.235))]; x += p.wd; grp.add(p.mm); top = Math.max(top, p.bb.max.y - p.bb.min.y); minTop = Math.min(minTop, p.bb.max.y - p.bb.min.y); }
-    // THE POSE: lean in together, turn a little, props in hand and on heads
-    const props = new THREE.Group(); grp.add(props); const n = placed.length, R = (i, k) => (((hsh >> (i * 3 + k)) & 7) / 7 - 0.5);
-    placed.forEach((p, i) => { const off = n > 1 ? i - (n - 1) / 2 : 0, cx = p.mm.position.x + (p.bb.min.x + p.bb.max.x) / 2;
-      const lean = (n > 1 ? -Math.sign(off) * (pose === 'selfie' ? 0.1 : 0.05 + 0.03 * Math.min(2, Math.abs(off))) : 0) + (pose === 'crowns' ? R(i, 0) * 0.22 : R(i, 1) * 0.06);
-      p.mm.rotation.z = lean; p.mm.rotation.y = off * -0.12 + R(i, 2) * 0.15; p.mm.position.z += (pose === 'selfie' && i === 0 ? 0.15 : 0);
-      const hx = cx - Math.sin(lean) * p.head * 0.95, hy = p.head * Math.cos(lean), M = (col) => new THREE.MeshLambertMaterial({ color: col }), add = (g, col, x, y, z, rz = 0) => { const m = new THREE.Mesh(g, M(col)); m.position.set(x, y, z); m.rotation.z = rz; props.add(m); };
-      if (pose === 'hats') { add(new THREE.ConeGeometry(0.11, 0.26, 16), 0xc8102e, hx + 0.03, hy + 0.1, 0.02, lean - 0.35); add(new THREE.TorusGeometry(0.1, 0.03, 8, 20).rotateX(Math.PI / 2), 0xffffff, hx, hy - 0.02, 0.02, lean); add(new THREE.SphereGeometry(0.035, 10, 8), 0xffffff, hx + 0.12, hy + 0.18, 0.02); }
-      if (pose === 'antlers') for (const sd of [-1, 1]) { add(new THREE.CylinderGeometry(0.012, 0.015, 0.2, 6), 0x7a4a22, hx + sd * 0.07, hy + 0.08, 0, lean + sd * 0.35); add(new THREE.CylinderGeometry(0.01, 0.012, 0.09, 6), 0x7a4a22, hx + sd * 0.12, hy + 0.13, 0, lean + sd * 1.1); }
-      if (pose === 'crowns') { const g = new THREE.CylinderGeometry(0.1, 0.1, 0.08, 10, 1, true); const pz = g.attributes.position; for (let j = 0; j < pz.count; j++) if (pz.getY(j) > 0) pz.setY(j, pz.getY(j) + (j % 2 ? 0.03 : -0.01)); add(g, [0xffd84a, 0xc8102e, 0x2a8a4a, 0x1e88e5][i % 4], hx, hy - 0.01, 0, lean); }
-      if (pose === 'cheers' || pose === 'selfie') { const flute = new THREE.LatheGeometry([[0, 0], [0.03, 0], [0.004, 0.01], [0.004, 0.09], [0.022, 0.12], [0.026, 0.22], [0, 0.22]].map(([a, b]) => new THREE.Vector2(a, b)), 14);
-        if (pose === 'cheers' || i === n - 1) add(flute, pose === 'cheers' && i % 2 ? 0xf6e7a8 : 0xe8d27a, cx - off * 0.12, p.head * 0.68 + (pose === 'cheers' ? 0.12 : 0), 0.35, -off * 0.25); }
-      if (pose === 'selfie' && i === 0) { add(new THREE.BoxGeometry(0.08, 0.15, 0.012), 0x1a1a1c, cx - 0.18, p.head * 0.85, 0.45, 0.2); }
-      if (/joan/.test(s.who[i] || '')) { add(new THREE.BoxGeometry(0.16, 0.05, 0.02), 0x5a1a8a, hx + 0.1, hy - 0.32, 0.3, 0.5); add(new THREE.BoxGeometry(0.06, 0.052, 0.022), 0x6a3a1a, hx + 0.15, hy - 0.29, 0.3, 0.5); }
-    });
-    if (pose === 'selfie') grp.rotation.z = 0.09;
-    scene.add(grp);
-    // head and shoulders: from a bit above the tallest head down to mid chest
-    const yTop = top + (pose === 'hats' || pose === 'antlers' ? 0.22 : 0.08), yBot = minTop * (pose === 'selfie' ? 0.7 : 0.62), cam = new THREE.OrthographicCamera(), aspect = W / (Hh - 26);
-    const fh = yTop - yBot, fw = Math.max(fh * aspect, totalW * 1.05);
-    const fhh = fw / aspect; cam.left = -fw / 2; cam.right = fw / 2; cam.top = fhh / 2; cam.bottom = -fhh / 2; cam.near = 0.01; cam.far = 20;
-    cam.position.set(0, yTop - fhh / 2, 5); cam.lookAt(0, yTop - fhh / 2, 0); cam.updateProjectionMatrix();
-    const rt = new THREE.WebGLRenderTarget(W, Hh - 26); rt.texture.colorSpace = THREE.SRGBColorSpace;
-    const prevRT = renderer.getRenderTarget(), prevXR = renderer.xr.enabled, prevC = new THREE.Color(), prevA = renderer.getClearAlpha(); renderer.getClearColor(prevC);
-    const prevClip = renderer.localClippingEnabled; renderer.localClippingEnabled = true; renderer.xr.enabled = false; renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, cam);
-    const px = new Uint8Array(W * (Hh - 26) * 4); renderer.readRenderTargetPixels(rt, 0, 0, W, Hh - 26, px);
-    renderer.setRenderTarget(prevRT); renderer.setClearColor(prevC, prevA); renderer.xr.enabled = prevXR; renderer.localClippingEnabled = prevClip; rt.dispose(); scene.remove(grp);
-    const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = Hh - 26; const tg = tmp.getContext('2d'), img = tg.createImageData(W, Hh - 26);
-    for (let y = 0; y < Hh - 26; y++) img.data.set(px.subarray((Hh - 27 - y) * W * 4, (Hh - 26 - y) * W * 4), y * W * 4);   // (flip it the right way up)
-    tg.putImageData(img, 0, 0);
-    (BACKDROPS[s.bg] || BACKDROPS.studio)(g, W, Hh); g.drawImage(tmp, 0, 0);
-    g.fillStyle = 'rgba(255,230,190,0.08)'; g.fillRect(0, 0, W, Hh - 26);                           // a warm old-photo tint
-    g.fillStyle = '#f4f2ec'; g.fillRect(0, Hh - 26, W, 26); g.fillStyle = '#3a3a3a'; g.font = 'italic 15px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s.caption, W / 2, Hh - 13, W - 10);
-    s.tex.needsUpdate = true; if (s.onPaint) s.onPaint(s);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7a6a, 2.1)); const key = new THREE.DirectionalLight(0xfff4e8, 1.7); key.position.set(-1.5, 2.5, 4); scene.add(key); const rim = new THREE.DirectionalLight(0xdde8ff, 0.6); rim.position.set(2, 2, -2); scene.add(rim);
+  const props = new THREE.Group(); scene.add(props);
+  const defOf = (url) => Object.values(SQUAD).find(d => d.model === url);
+  const rags = {}, getRag = (url) => rags[url] || (rags[url] = (async () => { const def = defOf(url); if (!def) return null; const r = new Ragdoll(scene, physics, def.modelBody); await r.loadModel(def.model); if (def.shoes) r.wearShoes(def.shoes); r.group.visible = false; return r; })().catch(() => null));
+  const floorWas = FLOOR.at; FLOOR.at = null;
+  try {
+    for (const s of slots) {
+      const list = []; for (const u of s.who) { const r = await getRag(u); if (r) list.push({ u, r, joan: /joan/.test(u) }); }
+      if (!list.length) continue;
+      let hsh = 0; for (const ch of s.who.join() + s.caption + s.bg) hsh = (hsh * 31 + ch.charCodeAt(0)) >>> 0;
+      const rnd = () => (hsh = (hsh * 1103515245 + 12345) >>> 0) / 4294967296;
+      const n = list.length, scene0 = s.pose || (n === 1 ? ['wave', 'glass', 'thumbs', 'hips', 'smile', 'selfie'][Math.floor(rnd() * 6)] : ['hug', 'hug', 'cheers', 'cracker', 'mixed'][Math.floor(rnd() * 5)]);
+      // stand them in a row facing the camera (+z), shoulder to shoulder, the middle ones a touch further back
+      let x = 0; const gap = scene0 === 'hug' ? 0.46 : 0.55;
+      list.forEach((p, i) => { const k = p.r.height / 1.68; p.x = x; x += gap * Math.max(0.9, k); });
+      const mid = x - gap; list.forEach((p, i) => { p.x -= mid / 2; p.z = -Math.abs(i - (n - 1) / 2) * 0.06; });
+      while (props.children.length) props.remove(props.children[0]);
+      const prop = (g, col, pos, rot = [0, 0, 0]) => { const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ color: col })); m.position.copy(pos); m.rotation.set(...rot); props.add(m); return m; };
+      const flute = () => new THREE.LatheGeometry([[0, 0], [0.03, 0], [0.004, 0.01], [0.004, 0.09], [0.022, 0.12], [0.026, 0.22], [0, 0.22]].map(([a, b]) => new THREE.Vector2(a, b)), 14);
+      for (const p of list) { const r = p.r; for (const nm in r.pose) r.pose[nm].identity(); for (const sd of ['L', 'R']) curl(r, sd, 0);
+        r.yaw = 0; r.root.set(p.x, 0, p.z); r.bob = 0; r.shiftZ = 0; r.swayX = 0;
+        r.aim('uLegL', 0.03, -1, 0); r.aim('lLegL', 0.02, -1, 0.02); r.aim('uLegR', -0.03, -1, 0); r.aim('lLegR', -0.02, -1, 0.02);
+        r.group.visible = true; }
+      const at = (p, name, end) => { p.r.computeFK(p.r._fk); return jointOf(p.r, name, end, new THREE.Vector3()); };
+      const handT = (p, sd) => { p.r.computeFK(p.r._fk); return jointOf(p.r, 'lArm' + sd, true, new THREE.Vector3()); };
+      const solo = (p, kind, side = rnd() < 0.5 ? 'L' : 'R') => { const r = p.r, o = side === 'L' ? 'R' : 'L', sg = side === 'L' ? 1 : -1, ch = at(p, 'chest', true), pel = at(p, 'pelvis', false), k = r.height / 1.68;
+        if (p.joan) kind = 'choc';
+        switch (kind) {
+          case 'wave': r.aim('uArm' + side, sg * 0.55, 0.6, 0.15); r.aim('lArm' + side, sg * 0.1, 1, 0.12); relaxed(r, o); break;
+          case 'glass': reach(r, side, ch.clone().add(new THREE.Vector3(sg * 0.2 * k, 0.12 * k, 0.3 * k)), new THREE.Vector3(sg, -1, 0)); curl(r, side, 0.8); relaxed(r, o); prop(flute(), 0xe8d27a, handT(p, side).add(new THREE.Vector3(0, -0.06, 0.02))); break;
+          case 'thumbs': reach(r, side, ch.clone().add(new THREE.Vector3(sg * 0.24 * k, -0.12 * k, 0.32 * k)), new THREE.Vector3(sg, -1, -0.2)); curl(r, side, 1); relaxed(r, o);
+            prop(new THREE.CapsuleGeometry(0.012 * k, 0.035 * k, 4, 8), 0xd8a888, handT(p, side).add(new THREE.Vector3(0, 0.05 * k, 0.02))); break;
+          case 'hips': for (const sd of ['L', 'R']) { const g = sd === 'L' ? 1 : -1; reach(r, sd, pel.clone().add(new THREE.Vector3(g * 0.2 * k, 0.04 * k, 0.03)), new THREE.Vector3(g, 0.1, -0.4)); curl(r, sd, 0.5); } break;
+          case 'selfie': reach(r, side, at(p, 'head', true).add(new THREE.Vector3(sg * 0.3 * k, -0.02, 0.5 * k)), new THREE.Vector3(sg, -1, 0)); curl(r, side, 0.7); relaxed(r, o);
+            prop(new THREE.BoxGeometry(0.075, 0.15, 0.01), 0x1a1a1c, handT(p, side).add(new THREE.Vector3(0, 0.04, 0.02))); break;
+          case 'cheers': reach(r, side, at(p, 'head', true).add(new THREE.Vector3(-p.x * 0.35 + sg * 0.05, 0.05, 0.3 * k)), new THREE.Vector3(sg, -0.6, 0)); curl(r, side, 0.8); relaxed(r, o); prop(flute(), rnd() < 0.5 ? 0xe8d27a : 0xf6e7a8, handT(p, side).add(new THREE.Vector3(0, -0.07, 0.02)), [0, 0, -sg * 0.2]); break;
+          case 'choc': { const T = ch.clone().add(new THREE.Vector3(0, -0.2 * k, 0.28 * k)); for (const sd of ['L', 'R']) { const g = sd === 'L' ? 1 : -1; reach(r, sd, T.clone().add(new THREE.Vector3(g * 0.09, 0, 0)), new THREE.Vector3(g, -1, -0.3)); curl(r, sd, 0.6); }
+            prop(new THREE.BoxGeometry(0.2, 0.07, 0.03), 0x5a1a8a, T.clone().add(new THREE.Vector3(0, 0.02, 0.03))); prop(new THREE.BoxGeometry(0.08, 0.072, 0.032), 0x6a3a1a, T.clone().add(new THREE.Vector3(0.05, 0.02, 0.031))); break; }
+          default: relaxed(r, 'L', rnd()); relaxed(r, 'R', rnd());
+        } };
+      // a little life in everyone: a turn toward the middle, the head tipped, the weight on one side
+      for (const p of list) { const c = n > 1 ? -Math.sign(p.x) * Math.min(0.25, Math.abs(p.x) * 0.4) : (rnd() - 0.5) * 0.3;
+        p.r.pose.chest.setFromEuler(new THREE.Euler((rnd() - 0.5) * 0.06, c, (rnd() - 0.5) * 0.08)); p.r.pose.head.setFromEuler(new THREE.Euler((rnd() - 0.6) * 0.15, c * 1.3, (rnd() - 0.5) * 0.25 - (n > 1 ? Math.sign(p.x) * 0.08 : 0)));
+        p.r.pose.pelvis.setFromEuler(new THREE.Euler(0, c * 0.5, (rnd() - 0.5) * 0.04)); }
+      if (n === 1) solo(list[0], scene0);
+      else if (scene0 === 'cheers') list.forEach((p, i) => solo(p, 'cheers', p.x < 0 ? 'L' : 'R'));
+      else if (scene0 === 'cracker') { for (let i = 0; i < n; i++) { const p = list[i]; if (p.joan) { solo(p, 'choc'); continue; } const q = list[i % 2 ? i - 1 : i + 1];
+          if (!q || q.joan) { solo(p, ['wave', 'glass'][i % 2]); continue; } const mid2 = at(p, 'chest', true).add(at(q, 'chest', true)).multiplyScalar(0.5).add(new THREE.Vector3(0, -0.12, 0.35)), sd = q.x > p.x ? 'L' : 'R', g = sd === 'L' ? 1 : -1;
+          reach(p.r, sd, mid2.clone().add(new THREE.Vector3(-g * 0.12, 0, 0)), new THREE.Vector3(-g * 0.3, -1, 0)); curl(p.r, sd, 0.9); relaxed(p.r, sd === 'L' ? 'R' : 'L');
+          if (i % 2 === 0) { const c2 = prop(new THREE.CylinderGeometry(0.025, 0.025, 0.24, 12), 0xc8102e, mid2, [0, 0, Math.PI / 2]); for (const e of [-1, 1]) prop(new THREE.CylinderGeometry(0.02, 0.03, 0.06, 12), 0xd4af37, mid2.clone().add(new THREE.Vector3(e * 0.15, 0, 0)), [0, 0, Math.PI / 2]); void c2; } } }
+      else {      // the hug: arms over the shoulders (or round the waist) of the one beside; the outer arms free
+        for (let i = 0; i < n; i++) { const p = list[i]; if (p.joan) { solo(p, 'choc'); continue; }
+          const used = {};
+          for (const [q, sd] of [[list[i + 1], 'L'], [list[i - 1], 'R']]) { if (!q) continue; const g = sd === 'L' ? 1 : -1, k = q.r.height / 1.68;
+            if (sd === 'L' || q.joan) { const shq = at(q, 'uArm' + (sd === 'L' ? 'R' : 'L'), false), top = shq.add(new THREE.Vector3(g * 0.04, 0.06 * k, -0.07 * k)); reach(p.r, sd, top, new THREE.Vector3(0, 0.3, -1)); curl(p.r, sd, 0.4); }
+            else { const wq = at(q, 'pelvis', false).add(new THREE.Vector3(Math.sign(p.x - q.x) * 0.1 * k, 0.16 * k, -0.13 * k));      /* (round the near side of their waist, just behind) */ reach(p.r, sd, wq, new THREE.Vector3(0, -0.4, -1)); curl(p.r, sd, 0.3); }
+            used[sd] = 1; }
+          for (const sd of ['L', 'R']) if (!used[sd]) { const r = p.r, g = sd === 'L' ? 1 : -1, pick = scene0 === 'mixed' ? ['wave', 'glass', 'thumbs', 'hips'][Math.floor(rnd() * 4)] : ['hips', 'side', 'glass', 'wave'][Math.floor(rnd() * 4)];
+            if (pick === 'hips') { reach(r, sd, at(p, 'pelvis', false).add(new THREE.Vector3(g * 0.2 * r.height / 1.68, 0.04, 0.03)), new THREE.Vector3(g, 0.1, -0.4)); curl(r, sd, 0.5); }
+            else if (pick === 'wave') { r.aim('uArm' + sd, g * 0.55, 0.6, 0.15); r.aim('lArm' + sd, g * 0.1, 1, 0.12); }
+            else if (pick === 'glass' || pick === 'thumbs') { const ch = at(p, 'chest', true); reach(r, sd, ch.add(new THREE.Vector3(g * 0.22, pick === 'glass' ? 0.1 : -0.12, 0.3)), new THREE.Vector3(g, -1, 0)); curl(r, sd, 0.9); if (pick === 'glass') prop(flute(), 0xe8d27a, handT(p, sd).add(new THREE.Vector3(0, -0.06, 0.02))); }
+            else relaxed(r, sd); } } }
+      for (const p of list) { p.r.animate(0); p.r.sync(); if (p.r.mesh) p.r.mesh.frustumCulled = false; }
+      // frame them: from just over the tallest head down to the hips (or the knees for one person), wide enough for everyone
+      let top = 0, x0 = Infinity, x1 = -Infinity, hipY = Infinity; for (const p of list) { top = Math.max(top, at(p, 'head', true).y); hipY = Math.min(hipY, at(p, 'pelvis', false).y); x0 = Math.min(x0, p.x - 0.3); x1 = Math.max(x1, p.x + 0.3);
+        for (const sd of ['L', 'R']) { const h = at(p, 'lArm' + sd, true); top = Math.max(top, h.y + 0.06); x0 = Math.min(x0, h.x - 0.08); x1 = Math.max(x1, h.x + 0.08); } }      // (hands and all: a wave's never cut off)
+      for (const m of props.children) top = Math.max(top, m.position.y + 0.12);
+      const W = s.canvas.width, Hh = s.canvas.height, ph = Hh - 26, aspect = W / ph, yTop = top + 0.08, yBot = n === 1 ? hipY * 0.6 : hipY * 0.92;
+      const fh = yTop - yBot, fw = Math.max(fh * aspect, (x1 - x0) + 0.15), fhh = fw / aspect, cam = new THREE.OrthographicCamera(-fw / 2, fw / 2, fhh / 2, -fhh / 2, 0.01, 30), cy = yTop - fhh / 2;
+      cam.position.set((x0 + x1) / 2, cy, 6); cam.lookAt((x0 + x1) / 2, cy, 0); cam.updateProjectionMatrix();
+      const rt = new THREE.WebGLRenderTarget(W, ph); rt.texture.colorSpace = THREE.SRGBColorSpace;
+      const prevRT = renderer.getRenderTarget(), prevXR = renderer.xr.enabled, prevC = new THREE.Color(), prevA = renderer.getClearAlpha(); renderer.getClearColor(prevC);
+      renderer.xr.enabled = false; renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, cam);
+      const px = new Uint8Array(W * ph * 4); renderer.readRenderTargetPixels(rt, 0, 0, W, ph, px);
+      renderer.setRenderTarget(prevRT); renderer.setClearColor(prevC, prevA); renderer.xr.enabled = prevXR; rt.dispose();
+      for (const p of list) p.r.group.visible = false;
+      const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = ph; const tg = tmp.getContext('2d'), img = tg.createImageData(W, ph);
+      for (let y = 0; y < ph; y++) img.data.set(px.subarray((ph - 1 - y) * W * 4, (ph - y) * W * 4), y * W * 4);   // (flip it the right way up)
+      tg.putImageData(img, 0, 0);
+      const g = s.canvas.getContext('2d');
+      (BACKDROPS[s.bg] || BACKDROPS.studio)(g, W, Hh); g.drawImage(tmp, 0, 0);
+      g.fillStyle = 'rgba(255,230,190,0.08)'; g.fillRect(0, 0, W, ph);                           // a warm old-photo tint
+      g.fillStyle = '#f4f2ec'; g.fillRect(0, ph, W, 26); g.fillStyle = '#3a3a3a'; g.font = 'italic 15px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s.caption, W / 2, Hh - 13, W - 10);
+      s.tex.needsUpdate = true; if (s.onPaint) s.onPaint(s);
+      await new Promise(r => setTimeout(r, 0));      // (one photo at a time: the game keeps running)
+    }
+  } finally {
+    FLOOR.at = floorWas;
+    for (const k of Object.keys(rags)) { const r = await rags[k]; if (r) { r.dispose(); if (r.mesh) { r.mesh.geometry.dispose(); } } }
+    while (props.children.length) { const m = props.children[0]; m.geometry.dispose(); m.material.dispose(); props.remove(m); }
   }
 }
 
