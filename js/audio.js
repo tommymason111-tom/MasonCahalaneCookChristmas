@@ -855,7 +855,7 @@ function startAmbience() {
   ambGain.gain.setTargetAtTime(1, ctx.currentTime + 0.2, 1.5);    // fade in
   ambNext = ctx.currentTime + 0.3; ambBar = 0; nextEvent = { a: ctx.currentTime + 3, b: ctx.currentTime + 6, c: ctx.currentTime + 25 };
   if (ambKind === 'pub') pubMurmur();
-  if (ambKind === 'garden') { roomTone([[900, 0.012, 0.07], [2400, 0.004, 0.11]]); }      // (a breeze through the trees)
+  // (no constant breeze any more: its filtered noise read as a rustling hiss under everything; the birds still chirp now and then)
   if (ambKind === 'bedroom') roomTone([[120, 0.01, 0.05]]);      // (a quiet house: the fridge humming)
   const tick = () => {
     if (ctx.state === 'running') { while (ambNext < ctx.currentTime + 1.2) ambNext = BAR[ambKind](ambNext); if (!hush) events(); }
