@@ -81,6 +81,8 @@ player.room = room;
 { const spots = (room.spawns || []).slice().sort(() => Math.random() - 0.5); let i = 0;
   for (const s of spots) items.spawn(XMAS_SPREAD[i++ % XMAS_SPREAD.length], s);
   items.minFood = Math.min(60, spots.length); items.respawnDelay = 6; }
+// particular foods and drinks at particular spots (Sandy Bay: the drinks in the fridge in the shed)
+for (const f of room.fixedSpawns || []) items.spawn(f.id, f.pos);
 // Nan's chocolate tin
 if (room.stash) for (let i = 0; i < 5; i++) items.spawn(['qstreet', 'celebration', 'qstreet', 'choc', 'qstreet'][i], new THREE.Vector3(room.stash.x + (i - 2) * 0.035, room.stash.y + 0.03, room.stash.z));
 
@@ -261,6 +263,7 @@ const touch = setupTouch({
     // Teddy: a tap on him is always a pet (never a slap, never a fling)
     const td = teddy ? teddy.rayHit(ray) : Infinity;
     if (td < bd) { if (td > reach) { touch.hint('Get closer to Teddy!'); return; } teddy.pet('tap'); return; }
+    if (room.doorTap && room.doorTap(ray, Math.min(bd, reach))) return;      // (a door you can open: the sheds', the fridge's)
     if (part) {
       if (bd > reach + (mode && mode.tapReach || 0)) { touch.hint(`Get closer to ${c.name}!`); return; }
       if (mode && mode.onTapPerson && mode.onTapPerson(c, part, ray)) return;      // (give Nan a sweet, fling someone)
@@ -375,6 +378,7 @@ function frame(simDt) {
       if (d < 0.55 && d > 1e-3) { const p = (0.55 - d) / 2 / d; a.root.x -= dx * p; a.root.z -= dz * p; b.root.x += dx * p; b.root.z += dz * p; } }
   }
   if (teddy) { teddy.update(dt); if (xr) teddy.vrPet(player.hands); }
+  if (xr && room.doorHands) room.doorHands(player.hands);      // (grab a door's handle to swing it)
   michaelSits(dt);
   if (mode && !G.over) mode.update(dt);
   placeTags();

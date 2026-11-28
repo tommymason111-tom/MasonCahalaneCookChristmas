@@ -22,11 +22,15 @@ const BACKDROPS = {
   lake: (g, w, h) => { const s = g.createLinearGradient(0, 0, 0, h); s.addColorStop(0, '#a8c8e0'); s.addColorStop(0.45, '#e0eef6'); s.addColorStop(0.46, '#4a6a3a'); s.addColorStop(0.55, '#3a6a8a'); s.addColorStop(1, '#2a5a7a'); g.fillStyle = s; g.fillRect(0, 0, w, h); g.fillStyle = '#2e4a2a'; for (let x = 0; x < w; x += 14) { g.beginPath(); g.moveTo(x, h * 0.46); g.lineTo(x + 7, h * 0.3 - (x % 3) * 6); g.lineTo(x + 14, h * 0.46); g.fill(); } },
 };
 // draw a placeholder straight away (so the frame never looks empty) and return a slot
-export function photoSlot(w, h, { who, bg = 'studio', caption = '' }) {
+// poses: every photo is a moment, not a line-up. huddle (squeezed in, leaning together), cheers (glasses raised), hats
+// (Santa hats, tipped), selfie (tilted, close, everyone leaning in), antlers (reindeer headbands), crowns (cracker hats,
+// heads at silly angles). Nan always has a chocolate. A slot can ask for one ({ pose }); otherwise one's picked from it.
+export const POSES = ['huddle', 'cheers', 'hats', 'selfie', 'antlers', 'crowns'];
+export function photoSlot(w, h, { who, bg = 'studio', caption = '', pose = null }) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
   (BACKDROPS[bg] || BACKDROPS.studio)(g, w, h); g.fillStyle = '#f4f2ec'; g.fillRect(0, h - 26, w, 26);
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-  return { canvas: c, tex, who, bg, caption };
+  return { canvas: c, tex, who, bg, caption, pose };
 }
 
 export async function paintPhotos(renderer, slots) {
@@ -40,13 +44,32 @@ export async function paintPhotos(renderer, slots) {
     const { canvas: c } = s, W = c.width, Hh = c.height, g = c.getContext('2d');
     // stand them side by side, shoulder to shoulder, heads lined up roughly
     const grp = new THREE.Group(); let x = 0, top = 0, minTop = Infinity;
-    const placed = meshes.map(m => { const mm = m.clone(); mm.material = m.material.clone(); m.geometry.computeBoundingBox(); const b0 = m.geometry.boundingBox, sc = 1.8 / (b0.max.y - b0.min.y); mm.scale.setScalar(sc); const bb = b0.clone(); bb.min.multiplyScalar(sc); bb.max.multiplyScalar(sc); return { mm, bb, wd: 0.5 }; });   // (scaled to a person's height)
+    let hsh = 0; for (const ch of s.who.join() + s.caption + s.bg) hsh = (hsh * 31 + ch.charCodeAt(0)) >>> 0;
+    const pose = s.pose || POSES[hsh % POSES.length], tight = pose === 'huddle' || pose === 'selfie' ? 0.42 : 0.47;
+    const placed = meshes.map(m => { const mm = m.clone(); mm.material = m.material.clone(); m.geometry.computeBoundingBox(); const b0 = m.geometry.boundingBox, sc = 1.8 / (b0.max.y - b0.min.y); mm.scale.setScalar(sc); const bb = b0.clone(); bb.min.multiplyScalar(sc); bb.max.multiplyScalar(sc); const P = m.geometry.attributes.position, cx0 = (b0.min.x + b0.max.x) / 2, thr = (b0.max.y - b0.min.y) * 0.04; let ht = -Infinity;      // (the top of the head: the highest point near the middle, not a raised hand)
+      if (m.userData.head == null) { for (let i = 0; i < P.count; i++) if (Math.abs(P.getX(i) - cx0) < thr && P.getY(i) > ht) ht = P.getY(i); m.userData.head = ht > -Infinity ? ht : b0.max.y; }
+      return { mm, bb, wd: meshes.length > 1 ? tight : 0.5, head: (m.userData.head - b0.min.y) * sc }; });   // (scaled to a person's height)
     const totalW = placed.reduce((a, p) => a + p.wd, 0);
     // (each person's arms are trimmed off at the shoulders by two clipping planes)
     for (const p of placed) { p.mm.position.set(x - totalW / 2 + p.wd / 2 - (p.bb.min.x + p.bb.max.x) / 2, -p.bb.min.y, -(p.bb.min.z + p.bb.max.z) / 2); const cx = x - totalW / 2 + p.wd / 2; p.mm.material.clippingPlanes = [new THREE.Plane(new THREE.Vector3(-1, 0, 0), cx + 0.235), new THREE.Plane(new THREE.Vector3(1, 0, 0), -(cx - 0.235))]; x += p.wd; grp.add(p.mm); top = Math.max(top, p.bb.max.y - p.bb.min.y); minTop = Math.min(minTop, p.bb.max.y - p.bb.min.y); }
+    // THE POSE: lean in together, turn a little, props in hand and on heads
+    const props = new THREE.Group(); grp.add(props); const n = placed.length, R = (i, k) => (((hsh >> (i * 3 + k)) & 7) / 7 - 0.5);
+    placed.forEach((p, i) => { const off = n > 1 ? i - (n - 1) / 2 : 0, cx = p.mm.position.x + (p.bb.min.x + p.bb.max.x) / 2;
+      const lean = (n > 1 ? -Math.sign(off) * (pose === 'selfie' ? 0.1 : 0.05 + 0.03 * Math.min(2, Math.abs(off))) : 0) + (pose === 'crowns' ? R(i, 0) * 0.22 : R(i, 1) * 0.06);
+      p.mm.rotation.z = lean; p.mm.rotation.y = off * -0.12 + R(i, 2) * 0.15; p.mm.position.z += (pose === 'selfie' && i === 0 ? 0.15 : 0);
+      const hx = cx - Math.sin(lean) * p.head * 0.95, hy = p.head * Math.cos(lean), M = (col) => new THREE.MeshLambertMaterial({ color: col }), add = (g, col, x, y, z, rz = 0) => { const m = new THREE.Mesh(g, M(col)); m.position.set(x, y, z); m.rotation.z = rz; props.add(m); };
+      if (pose === 'hats') { add(new THREE.ConeGeometry(0.11, 0.26, 16), 0xc8102e, hx + 0.03, hy + 0.1, 0.02, lean - 0.35); add(new THREE.TorusGeometry(0.1, 0.03, 8, 20).rotateX(Math.PI / 2), 0xffffff, hx, hy - 0.02, 0.02, lean); add(new THREE.SphereGeometry(0.035, 10, 8), 0xffffff, hx + 0.12, hy + 0.18, 0.02); }
+      if (pose === 'antlers') for (const sd of [-1, 1]) { add(new THREE.CylinderGeometry(0.012, 0.015, 0.2, 6), 0x7a4a22, hx + sd * 0.07, hy + 0.08, 0, lean + sd * 0.35); add(new THREE.CylinderGeometry(0.01, 0.012, 0.09, 6), 0x7a4a22, hx + sd * 0.12, hy + 0.13, 0, lean + sd * 1.1); }
+      if (pose === 'crowns') { const g = new THREE.CylinderGeometry(0.1, 0.1, 0.08, 10, 1, true); const pz = g.attributes.position; for (let j = 0; j < pz.count; j++) if (pz.getY(j) > 0) pz.setY(j, pz.getY(j) + (j % 2 ? 0.03 : -0.01)); add(g, [0xffd84a, 0xc8102e, 0x2a8a4a, 0x1e88e5][i % 4], hx, hy - 0.01, 0, lean); }
+      if (pose === 'cheers' || pose === 'selfie') { const flute = new THREE.LatheGeometry([[0, 0], [0.03, 0], [0.004, 0.01], [0.004, 0.09], [0.022, 0.12], [0.026, 0.22], [0, 0.22]].map(([a, b]) => new THREE.Vector2(a, b)), 14);
+        if (pose === 'cheers' || i === n - 1) add(flute, pose === 'cheers' && i % 2 ? 0xf6e7a8 : 0xe8d27a, cx - off * 0.12, p.head * 0.68 + (pose === 'cheers' ? 0.12 : 0), 0.35, -off * 0.25); }
+      if (pose === 'selfie' && i === 0) { add(new THREE.BoxGeometry(0.08, 0.15, 0.012), 0x1a1a1c, cx - 0.18, p.head * 0.85, 0.45, 0.2); }
+      if (/joan/.test(s.who[i] || '')) { add(new THREE.BoxGeometry(0.16, 0.05, 0.02), 0x5a1a8a, hx + 0.1, hy - 0.32, 0.3, 0.5); add(new THREE.BoxGeometry(0.06, 0.052, 0.022), 0x6a3a1a, hx + 0.15, hy - 0.29, 0.3, 0.5); }
+    });
+    if (pose === 'selfie') grp.rotation.z = 0.09;
     scene.add(grp);
     // head and shoulders: from a bit above the tallest head down to mid chest
-    const yTop = top + 0.05, yBot = minTop * 0.64, cam = new THREE.OrthographicCamera(), aspect = W / (Hh - 26);
+    const yTop = top + (pose === 'hats' || pose === 'antlers' ? 0.22 : 0.08), yBot = minTop * (pose === 'selfie' ? 0.7 : 0.62), cam = new THREE.OrthographicCamera(), aspect = W / (Hh - 26);
     const fh = yTop - yBot, fw = Math.max(fh * aspect, totalW * 1.05);
     const fhh = fw / aspect; cam.left = -fw / 2; cam.right = fw / 2; cam.top = fhh / 2; cam.bottom = -fhh / 2; cam.near = 0.01; cam.far = 20;
     cam.position.set(0, yTop - fhh / 2, 5); cam.lookAt(0, yTop - fhh / 2, 0); cam.updateProjectionMatrix();
@@ -61,6 +84,6 @@ export async function paintPhotos(renderer, slots) {
     (BACKDROPS[s.bg] || BACKDROPS.studio)(g, W, Hh); g.drawImage(tmp, 0, 0);
     g.fillStyle = 'rgba(255,230,190,0.08)'; g.fillRect(0, 0, W, Hh - 26);                           // a warm old-photo tint
     g.fillStyle = '#f4f2ec'; g.fillRect(0, Hh - 26, W, 26); g.fillStyle = '#3a3a3a'; g.font = 'italic 15px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s.caption, W / 2, Hh - 13, W - 10);
-    s.tex.needsUpdate = true;
+    s.tex.needsUpdate = true; if (s.onPaint) s.onPaint(s);
   }
 }

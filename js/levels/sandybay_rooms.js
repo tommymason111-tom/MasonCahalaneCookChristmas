@@ -251,7 +251,11 @@ export function tileBand({ W, T }, axis, c, a0, a1, side, { y1 = 1.2, key = 'til
   let a = a0;
   for (const [s0, s1, ya, yb] of holes.slice().sort((p, q) => p[0] - q[0])) { seg(a, s0, 0, y1); if (yb === undefined) { /* a doorway */ } else { seg(s0, s1, 0, Math.min(ya, y1)); if (yb < y1) seg(s0, s1, yb, y1); } a = s1; }
   seg(a, a1, 0, y1);
-  if (y1 < 2) { const len = a1 - a0, m = (a0 + a1) / 2, o = c + side * 0.012; axis === 'x' ? chromeBox(W, len, 0.012, 0.008, m, y1 + 0.006, o) : chromeBox(W, 0.008, 0.012, len, o, y1 + 0.006, m); }
+  // the chrome trim along the top: broken at every doorway and window (never a bar across an opening)
+  if (y1 < 2) { const o = c + side * 0.012; let t = a0;
+    const run = (s0, s1) => { if (s1 - s0 < 0.01) return; const len = s1 - s0, m = (s0 + s1) / 2; axis === 'x' ? chromeBox(W, len, 0.012, 0.008, m, y1 + 0.006, o) : chromeBox(W, 0.008, 0.012, len, o, y1 + 0.006, m); };
+    for (const [s0, s1, ya, yb] of holes.slice().sort((p, q) => p[0] - q[0])) { if (yb !== undefined && (y1 < ya || y1 > yb)) continue; run(t, s0); t = s1; }
+    run(t, a1); }
 }
 // a grey aluminium venetian blind in a window (axis 'x' = window along x at z = c, d = the room side), mostly down
 export function venetian({ k }, axis, c, a0, a1, yTop, yBot, d, { col = 0xa3a8ad } = {}) {

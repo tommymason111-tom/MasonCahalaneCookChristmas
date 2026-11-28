@@ -2,7 +2,7 @@
 // neighbour either side, her back garden ending at a long hedge with no home behind it, just the green verge running
 // along PEBBLE ROAD; past her left-hand neighbour the next home backs on to theirs and fronts Pebble Road, and across
 // Pebble Road a row of homes faces it. Also: the entrance off Thorney Bay Road (barrier, the turquoise SANDY BAY sign,
-// the Sales Office & Car Wash), the CLUBHOUSE (slate roof, mock-Tudor front gable, the brick-pier terrace) and its
+// the Sales Office), the CLUBHOUSE (slate roof, mock-Tudor front gable, the brick-pier terrace) and its
 // HEATED POOL, the white SEA WALL with the promenade, the stepped revetment, the beach and the estuary, lamp posts,
 // street names, and row after row of neighbours' park homes (instanced).
 import * as THREE from 'three';
@@ -10,7 +10,7 @@ import { part, sph, cyl } from '../geo.js';
 import { bulb, lightString, MULTI, WARM, xmasTree, reindeer, shade } from './sandybay_props.js';
 import { waterMaterial } from './outdoor.js';
 import * as TX from './sandybay_tex.js';
-import { FL, EAVE, C, Bag, roofGeo, roofTrim, porchRoof, bagWindow, homePoint, MODELS } from './sandybay_estate.js';
+import { FL, EAVE, C, Bag, roofGeo, roofTrim, porchRoof, bagWindow, homePoint, MODELS, deckSpan } from './sandybay_estate.js';
 
 // ---- the layout (x along Nan's street, +z toward the road in front of her home)
 export const L = {
@@ -76,18 +76,14 @@ export function buildResort(k, scene, W, rnd) {
     for (const z of [RD.z0 - 1.25, RD.z0 - 0.75]) k.box(0.06, 1.15, 0.06, gx + 0.88, 0.58, z, BLACK);
     k.label("SANDY BAY CHRISTMAS: 'NO VISITORS' PARKING AFTER 2PM. JOAN'S FAMILY, PARK AT THE CLUBHOUSE.", 1.1, 0.4, [gx + 0.9, 0.85, RD.z0 - 1.0], [0, Math.PI / 2, 0], { bg: '#ffffff', fg: '#4a4e55', border: '#5ec8c8', size: 36 });
   }
-  // ---- across the road: the Sales Office & Car Wash
+  // ---- across the road: the Sales Office (no car wash at Sandy Bay: a little car park beside it)
   { const x0 = -25.5, x1 = -19.0, z0 = 16.4, z1 = 22.0, ev = 3.0;
     R(x0, z0, x1, z1, ev, ev / 2, 0xeeeeea, { block: true }); W.sbox(x1 - x0 + 0.02, ev - 0.4, z1 - z0 + 0.02, (x0 + x1) / 2, 0.4 + (ev - 0.4) / 2, (z0 + z1) / 2, 'sidG');
     const b = new Bag(), r = roofGeo(W, 'roof', x0, x1, z0, z1, { eave: ev, slope: 0.42 }); roofTrim(b, r); k.parts.push(...b.trim);
     k.box(4.0, 1.7, 0.05, -22.25, 1.45, z0 - 0.02, C.GLASS); for (let i = 0; i <= 4; i++) k.box(0.06, 1.8, 0.08, -24.25 + i, 1.45, z0 - 0.04, ANTH);
-    k.label('sales', 4.4, 0.55, [-22.25, 2.68, z0 - 0.08], [0, Math.PI, 0], { tex: TX.parkSignTex(['Sales Office & Car Wash', 'NEW HOMES FROM THE SONATA TO THE RESIDENCE · ASK INSIDE'], { bg: '#4a4e55' }) });
-    // the car wash: a canopy on slim posts over a bay, a jet-wash unit, a hose
+    k.label('sales', 4.4, 0.55, [-22.25, 2.68, z0 - 0.08], [0, Math.PI, 0], { tex: TX.parkSignTex(['Sales Office', 'NEW HOMES FROM THE SONATA TO THE RESIDENCE · ASK INSIDE'], { bg: '#4a4e55' }) });
     const cx0 = -18.0, cx1 = -12.5, cz0 = 16.2, cz1 = 21.5;
-    for (const x of [cx0, cx1]) for (const z of [cz0, cz1]) k.box(0.12, 3.0, 0.12, x, 1.5, z, 0x9aa0a6);
-    R(cx0 - 0.2, cz0 - 0.2, cx1 + 0.2, cz1 + 0.2, 0.25, 3.1, 0xe8e8e4); R(cx0 - 0.22, cz0 - 0.22, cx1 + 0.22, cz0 - 0.18, 0.3, 3.1, TURQ);
-    k.label('carwash', 3.0, 0.28, [(cx0 + cx1) / 2, 3.1, cz0 - 0.235], [0, Math.PI, 0], { bg: '#5ec8c8', fg: '#ffffff', border: null, size: 70 });
-    flat('paving', cx0, cz0, cx1, cz1, 0.012, 1); k.box(0.6, 1.4, 0.4, cx1 - 0.5, 0.7, cz1 - 0.5, 0x2a4a7a);
+    flat('paving', cx0, cz0, cx1, cz1, 0.012, 1); for (let i = 1; i < 4; i++) k.box(0.08, 0.006, 4.2, cx0 + i * (cx1 - cx0) / 4, 0.016, (cz0 + cz1) / 2 + 0.4, 0xf4f4f2);   // its parking bays
   }
 
   // ================================================= the CLUBHOUSE and its heated pool
@@ -247,25 +243,26 @@ export function buildResort(k, scene, W, rnd) {
   row(50.95, Math.PI, -29, 46, ['majestic', 'sonata', 'residence', 'sofia'], { lights: 0.4 });
   // Nan's own row on Wave Road: a neighbour each side (no drive: the left one's would run into the fence by the gate, the
   // right one's into Nan's side path); you can't walk through them
-  homes.push({ model: 'sonata', x: L.NEXT.x, z: 0, ry: 0, lights: true, near: true, noDrive: true, solid: true },
-    { model: 'sonata', x: L.NEXT.xp, z: -0.5, ry: Math.PI / 2, lights: true, near: true, noDrive: true, noPath: true, solid: true });
+  homes.push({ model: 'sonataN', x: L.NEXT.x, z: 0, ry: 0, lights: true, near: true, noDrive: true, solid: true },
+    { model: 'sonataN', x: L.NEXT.xp, z: -0.5, ry: Math.PI / 2, lights: true, near: true, noDrive: true, noPath: true, solid: true });
   // behind the left-hand neighbour, back to back with it: a home fronting Pebble Road (behind Nan herself, only the hedge)
-  homes.push({ model: 'sonata', x: L.NEXT.x, z: -13.6, ry: Math.PI, lights: true, near: true, noDrive: true, solid: true });
+  homes.push({ model: 'sonataN', x: L.NEXT.x, z: -13.6, ry: Math.PI, lights: true, near: true, noDrive: true, solid: true });
   row(L.PEBBLE.z0 - 4.0 - 3.05, 0, -29, 46, ['sonata', 'sofia', 'majestic', 'residence'], { lights: 0.6 });   // across Pebble Road, facing it
   // every home: block paving for one car beside it, a slab path to the steps, a car on some
   const CARS = [0x1e2a44, 0xd8d8d4, 0x8a1a1e, 0x3a3c40, 0x6a7a8a, 0xf4f4f0];
-  homes.forEach((h, n) => { const M = MODELS[h.model], hx = M.L / 2, doorX = M.ends[0] === 'cathedral' ? hx - 3.6 : -hx + 3.6;
-    const [ax, , az] = homePoint(h, -hx - 3.2, 0, 3.05 + 4.0), [bx, , bz] = homePoint(h, -hx - 0.2, 0, -2.5);
+  homes.forEach((h, n) => { const M = MODELS[h.model], hx = M.L / 2, doorX = M.ends[0] === 'cathedral' ? hx - 3.6 : -hx + 3.6, DK = M.noDeck ? null : deckSpan(M, doorX, hx, 3.05), sd = DK ? -DK.ds : -1, out = DK ? 2.9 : 1.0;   // (the drive on the end away from the deck)
+    const [ax, , az] = homePoint(h, sd * (hx + 3.2), 0, 3.05 + 4.0), [bx, , bz] = homePoint(h, sd * (hx + 0.2), 0, -2.5);
     if (!h.noDrive) flat('paving', Math.min(ax, bx), Math.min(az, bz), Math.max(ax, bx), Math.max(az, bz), 0.011, 1);
-    const [px0, , pz0] = homePoint(h, doorX - 0.55, 0, 3.05 + 1.0), [px1, , pz1] = homePoint(h, doorX + 0.55, 0, 3.05 + 4.0);
+    const [px0, , pz0] = homePoint(h, doorX - 0.55, 0, 3.05 + out), [px1, , pz1] = homePoint(h, doorX + 0.55, 0, 3.05 + out + 3.0);
     if (!h.noPath) flat('slab', Math.min(px0, px1), Math.min(pz0, pz1), Math.max(px0, px1), Math.max(pz0, pz1), 0.012, 1.2);
-    if (n % 3 !== 2 && !h.noDrive) { const [cx, , cz] = homePoint(h, -hx - 1.7, 0, 1.6); car(k, cx, cz, h.ry + Math.PI / 2, CARS[n % CARS.length], h.near); }
+    if (n % 3 !== 2 && !h.noDrive) { const [cx, , cz] = homePoint(h, sd * (hx + 1.7), 0, 1.6); car(k, cx, cz, h.ry + Math.PI / 2, CARS[n % CARS.length], h.near); }
     if (h.lights) { const p0 = homePoint(h, -hx - 0.2, EAVE - 0.2, 3.05 + 0.42), p1 = homePoint(h, hx + 0.2, EAVE - 0.2, 3.05 + 0.42);
       lightString(k, [p0, p1], { spacing: h.near ? 0.22 : 0.4, sag: 0.06, colors: n % 2 ? MULTI : WARM, halo: h.near ? 0.08 : 0, wire: null }); }
-    if (h.near && n % 2 === 0 && !h.noPath) { const [rx, , rz] = homePoint(h, doorX + 2.5, 0, 3.05 + 2.0); reindeer(k, rx, rz, h.ry + 0.4, 0.75); }
+    if (h.near && n % 2 === 0 && !h.noPath) { const [rx, , rz] = homePoint(h, doorX - (DK ? DK.ds : -1) * 2.5, 0, 3.05 + out + 1.0); reindeer(k, rx, rz, h.ry + 0.4, 0.75); }
     if (h.solid) { const box = (lx0, lz0, lx1, lz1, y1) => { const a = homePoint(h, lx0, 0, lz0), b = homePoint(h, lx1, 0, lz1);
         k.blockers.push({ x0: Math.min(a[0], b[0]), x1: Math.max(a[0], b[0]), z0: Math.min(a[2], b[2]), z1: Math.max(a[2], b[2]), y1 }); };
       box(-hx - 0.1, -3.15, hx + 0.1, 3.15, EAVE); box(doorX - 0.8, 3.05, doorX + 0.8, 3.05 + 1.05, FL); }
+    if (DK && h.near) for (const r of [DK.front, DK.side]) { const a = homePoint(h, r.x0, 0, r.z0), b = homePoint(h, r.x1, 0, r.z1); k.blockers.push({ x0: Math.min(a[0], b[0]), x1: Math.max(a[0], b[0]), z0: Math.min(a[2], b[2]), z1: Math.max(a[2], b[2]), y1: FL + 1.0, hard: true }); }
   });
   return { homes };
 }

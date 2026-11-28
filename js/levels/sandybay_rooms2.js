@@ -388,3 +388,28 @@ export function oakGlazedLeaf({ k, W, glassQuad }, hx, hz, ang, w, { h = 2.06, t
   for (let i = 0; i < n; i++) { const a = y0 + i * ph; if (i) oak(w - 0.24, 0.05, t, w / 2, a); glassQuad(Wp(0.12, a + 0.025), Wp(w - 0.12, a + 0.025), Wp(w - 0.12, a + ph - 0.025), Wp(0.12, a + ph - 0.025)); }
   for (const s of [-1, 1]) { const g = new THREE.BoxGeometry(0.12, 0.018, 0.018); g.translate(w - 0.12, 1.02, s * (t / 2 + 0.04)); g.applyMatrix4(M); bag(W, 'chrome', g); const r = new THREE.CylinderGeometry(0.025, 0.025, 0.01, 14); r.rotateX(Math.PI / 2); r.translate(w - 0.07, 1.02, s * (t / 2 + 0.005)); r.applyMatrix4(M); bag(W, 'chrome', r); }
 }
+
+// ---------------------------------------------------------------- outside
+// A GREY CORNER SOFA on a deck (its outer corner at (xc, zc): one side along -x from it, one along -z), plump grey
+// cushions, and a grey table in front of it. y0 = the deck's height. Seats recorded (h above the deck). Returns the table.
+export function cornerSofa({ k }, xc, zc, y0, { la = 2.3, lb = 1.7, D = 0.8 } = {}) {
+  const FR = 0x67696d, CU = 0xb2b4b6, BK = 0xa2a4a6;
+  const R = (w, h, d, x, y, z, col, r = 0.05) => k.parts.push(part(rbox(w, h, d, r, 3), col, [x, y0 + y, z]));
+  // the long side (along the front, facing -z) and the short side (along the end, facing -x)
+  R(la, 0.36, D, xc - la / 2, 0.2, zc - D / 2, FR); R(D, 0.36, lb - D, xc - D / 2, 0.2, zc - D - (lb - D) / 2, FR);
+  R(la, 0.62, 0.16, xc - la / 2, 0.43, zc - 0.08, FR); R(0.16, 0.62, lb, xc - 0.08, 0.43, zc - lb / 2, FR);
+  R(0.16, 0.5, D, xc - la + 0.08, 0.37, zc - D / 2, FR); R(D, 0.5, 0.16, xc - D / 2, 0.37, zc - lb + 0.08, FR);
+  const seats = [], nA = 3, nB = 1;
+  for (let i = 0; i < nA; i++) { const w = (la - 0.16 - D) / nA + (i === nA - 1 ? 0 : 0), x = xc - la + 0.16 + w * (i + 0.5); R(w - 0.02, 0.14, D - 0.2, x, 0.45, zc - D / 2 - 0.06, CU, 0.06); R(w - 0.04, 0.42, 0.16, x, 0.72, zc - 0.22, BK, 0.07); seats.push({ x, z: zc - D / 2 - 0.1, yaw: Math.PI, h: 0.45 }); }
+  R(D - 0.18, 0.14, D - 0.18, xc - D / 2 - 0.06, 0.45, zc - D / 2 - 0.06, CU, 0.06); R(0.4, 0.4, 0.14, xc - 0.3, 0.72, zc - 0.22, BK, 0.07); R(0.14, 0.4, 0.4, xc - 0.22, 0.72, zc - 0.3, BK, 0.07);
+  for (let i = 0; i < nB; i++) { const z = zc - D - (lb - D - 0.16) / 2; R(D - 0.2, 0.14, lb - D - 0.18, xc - D / 2 - 0.06, 0.45, z, CU, 0.06); R(0.16, 0.42, lb - D - 0.2, xc - 0.22, 0.72, z, BK, 0.07); seats.push({ x: xc - D / 2 - 0.1, z, yaw: -Math.PI / 2, h: 0.45 }); }
+  for (const [x, z, c2] of [[xc - 0.9, zc - 0.35, 0xc8102e], [xc - 0.35, zc - 1.2, 0x2f6d73]]) R(0.36, 0.36, 0.12, x, 0.68, z, c2, 0.06);
+  k.seats.push(...seats);
+  k.blockers.push({ x0: xc - la, x1: xc, z0: zc - D, z1: zc, y1: y0 + 0.8 }, { x0: xc - D, x1: xc, z0: zc - lb, z1: zc - D, y1: y0 + 0.8 });
+  const tx = xc - D - 0.62, tz = zc - D - 0.5, th = 0.42;
+  k.parts.push(part(rbox(0.8, 0.05, 0.7, 0.02), 0x5a5c60, [tx, y0 + th - 0.025, tz])); for (let i = 0; i < 7; i++) k.box(0.1, 0.006, 0.68, tx - 0.33 + i * 0.11, y0 + th + 0.002, tz, 0x6a6c70);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) k.box(0.05, th - 0.05, 0.05, tx + sx * 0.35, y0 + (th - 0.05) / 2, tz + sz * 0.3, 0x4a4c50);
+  k.blockers.push({ x0: tx - 0.4, x1: tx + 0.4, z0: tz - 0.35, z1: tz + 0.35, y1: y0 + th }); k.colliders.push({ min: new THREE.Vector3(tx - 0.4, y0, tz - 0.35), max: new THREE.Vector3(tx + 0.4, y0 + th, tz + 0.35) });
+  k.spawns.push(new THREE.Vector3(tx + 0.15, y0 + th + 0.08, tz));
+  return { tx, tz, th, seats };
+}

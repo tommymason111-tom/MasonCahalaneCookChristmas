@@ -114,10 +114,17 @@ export function bagWindow(bag, axis, c, a, y, w, h, dir, { frame = C.WHITE, pane
 // L = length (x), W = width (z). ends: 'hip' | 'gable' | 'cathedral' (left = -x end, right = +x end). Front at +z.
 export const MODELS = {
   sonata: { L: 12.19, ends: ['hip', 'hip'], siding: 'white', frame: C.WHITE, deck: null, porch: false },
+  sonataN: { L: 12.19, ends: ['hip', 'hip'], siding: 'white', frame: C.WHITE, deck: null, porch: false, noDeck: true },     // (Nan's own neighbours: no room for the wrap-round deck)
   sofia: { L: 13.72, ends: ['hip', 'cathedral'], siding: 'band', frame: C.ANTH, deck: 'right', porch: false },
   majestic: { L: 15.24, ends: ['cathedral', 'hip'], siding: 'grey', frame: C.WHITE, deck: 'left', porch: true },
   residence: { L: 18.29, ends: ['hip', 'cathedral'], siding: 'band', frame: C.WHITE, deck: 'right', porch: true },
 };
+// a home's wrap-round deck in its own (local) frame: the front strip (from just past the door to the end nearest it) and
+// the side strip round that end
+export function deckSpan(spec, doorX, hx, hz) {
+  const ds = doorX > 0 ? 1 : -1, DF = 2.0, DS = 2.0, a = doorX - ds * 1.2, b = ds * hx;
+  return { ds, front: { x0: Math.min(a, b), x1: Math.max(a, b), z0: hz, z1: hz + DF }, side: { x0: Math.min(ds * hx, ds * (hx + DS)), x1: Math.max(ds * hx, ds * (hx + DS)), z0: -hz - 0.3, z1: hz + DF } };
+}
 export function homeModel(spec) {
   const L = spec.L, W = 6.1, hx = L / 2, hz = W / 2, bag = new Bag(), fr = spec.frame;
   // skirting (grey brick effect, in colour here), the siding shell, corner boards, a trim line over the grey band
@@ -149,18 +156,40 @@ export function homeModel(spec) {
   const B = (w, h, d, x, y, z, col) => bag.box(w, h, d, x, y, z, col);
   B(1.0, 2.05, 0.06, doorX, FL + 1.03, hz + 0.02, C.ANTH); B(0.18, 1.5, 0.065, doorX - 0.2, FL + 1.15, hz + 0.02, 0xd7dde0);   // composite door, sandblasted glass strip
   B(1.14, 0.07, 0.08, doorX, FL + 2.08, hz + 0.03, fr); for (const s of [-1, 1]) B(0.07, 2.1, 0.08, doorX + s * 0.54, FL + 1.05, hz + 0.03, fr);
-  for (let i = 0; i < 3; i++) B(1.5, FL - i * FL / 3, 0.32, doorX, (FL - i * FL / 3) / 2, hz + 0.16 + i * 0.3, C.STEP);
-  for (const s of [-1, 1]) { B(0.04, 0.95, 0.04, doorX + s * 0.78, FL + 0.48 - 0.25, hz + 0.6, C.ANTH); B(0.04, 0.04, 0.9, doorX + s * 0.78, FL + 0.7, hz + 0.5, C.ANTH); }
+  // THE DECK, like Nan's: along the front from just past the door to the end nearest it, wrapping round that end; dark
+  // composite boards, a clear glass balustrade on black posts, three steps down from the front at the door
+  const ds = doorX > 0 ? 1 : -1, DF = 2.0, DS = 2.0, DK = deckSpan(spec, doorX, hx, hz);
+  if (spec.noDeck) {
+    for (let i = 0; i < 3; i++) B(1.5, FL - i * FL / 3, 0.32, doorX, (FL - i * FL / 3) / 2, hz + 0.16 + i * 0.3, C.STEP);
+    for (const s of [-1, 1]) { B(0.04, 0.95, 0.04, doorX + s * 0.78, FL + 0.48 - 0.25, hz + 0.6, C.ANTH); B(0.04, 0.04, 0.9, doorX + s * 0.78, FL + 0.7, hz + 0.5, C.ANTH); }
+  } else {
+    const fa = DK.front, sa = DK.side, BL = 0x1e1f21;
+    B(fa.x1 - fa.x0, FL, fa.z1 - fa.z0, (fa.x0 + fa.x1) / 2, FL / 2, (fa.z0 + fa.z1) / 2, C.DECK); B(sa.x1 - sa.x0, FL, sa.z1 - sa.z0, (sa.x0 + sa.x1) / 2, FL / 2, (sa.z0 + sa.z1) / 2, C.DECK);
+    B(fa.x1 - fa.x0 + 0.02, 0.02, fa.z1 - fa.z0 + 0.02, (fa.x0 + fa.x1) / 2, FL + 0.005, (fa.z0 + fa.z1) / 2, 0x55575a); B(sa.x1 - sa.x0 + 0.02, 0.02, sa.z1 - sa.z0 + 0.02, (sa.x0 + sa.x1) / 2, FL + 0.005, (sa.z0 + sa.z1) / 2, 0x55575a);
+    const glassRun = (ax, az, bx, bz, gaps = []) => { const len = Math.hypot(bx - ax, bz - az), alongX = Math.abs(bx - ax) > Math.abs(bz - az), n = Math.max(1, Math.round(len / 1.2));
+      for (let i = 0; i < n; i++) { const t0 = i / n, t1 = (i + 1) / n, x0 = ax + (bx - ax) * t0, x1 = ax + (bx - ax) * t1, z0 = az + (bz - az) * t0, z1 = az + (bz - az) * t1, mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
+        if (gaps.some(([g0, g1]) => (alongX ? mx : mz) > g0 && (alongX ? mx : mz) < g1)) continue;
+        alongX ? B(Math.abs(x1 - x0) - 0.06, 0.88, 0.02, mx, FL + 0.5, mz, C.BALU) : B(0.02, 0.88, Math.abs(z1 - z0) - 0.06, mx, FL + 0.5, mz, C.BALU);
+        B(0.045, 1.0, 0.045, x0, FL + 0.5, z0, BL); alongX ? B(Math.abs(x1 - x0) + 0.04, 0.04, 0.05, mx, FL + 1.0, mz, BL) : B(0.05, 0.04, Math.abs(z1 - z0) + 0.04, mx, FL + 1.0, mz, BL); }
+      B(0.045, 1.0, 0.045, bx, FL + 0.5, bz, BL); };
+    const ex = ds * (hx + DS);
+    glassRun(Math.min(fa.x0, fa.x1) === fa.x0 && ds > 0 ? fa.x0 : fa.x1, fa.z1, ex, fa.z1, [[Math.min(doorX - 0.75, doorX + 0.75), Math.max(doorX - 0.75, doorX + 0.75)]].map(g => g));
+    glassRun(ex, fa.z1, ex, sa.z0); glassRun(ex, sa.z0, ds * hx, sa.z0);
+    const inner = ds > 0 ? fa.x0 : fa.x1; glassRun(inner, hz, inner, fa.z1);
+    for (let i = 0; i < 3; i++) B(1.4, FL - (i + 1) * FL / 4, 0.3, doorX, (FL - (i + 1) * FL / 4) / 2, fa.z1 + 0.15 + i * 0.3, 0x3e3f41);
+    for (const s of [-1, 1]) { const x = doorX + s * 0.72; B(0.045, 1.0, 0.045, x, FL + 0.5 - 0.02, fa.z1 + 0.02, BL); B(0.045, 1.0, 0.045, x, 0.5 + FL * 0.25, fa.z1 + 0.88, BL); bag.box(0.045, 0.045, 0.98, x, FL * 0.62 + 1.0, fa.z1 + 0.45, BL, [Math.atan2(FL * 0.75, 0.86), 0, 0]); }
+  }
   for (const s of [-1, 1]) { B(0.12, 0.2, 0.1, doorX + s * 0.8, FL + 1.85, hz + 0.06, 0x1e1f21); B(0.08, 0.12, 0.06, doorX + s * 0.8, FL + 1.83, hz + 0.1, C.LAMP); }
-  for (const s of [-1, 1]) { bag.cyl(0.19, 0.15, 0.4, doorX + s * 1.15, 0.2, hz + 1.05, 0x3a3c40, 10); bag.cyl(0.02, 0.02, 0.4, doorX + s * 1.15, 0.6, hz + 1.05, 0x5a4030, 5); bag.part(new THREE.IcosahedronGeometry(0.24, 1), 0x2f5a26, [doorX + s * 1.15, 0.92, hz + 1.05]); }
-  for (let i = 0; i < 5; i++) { const x = -hx + 1.2 + i * (L - 2.4) / 4; if (Math.abs(x - doorX) < 1.6) continue; bag.part(new THREE.IcosahedronGeometry(0.28, 1), [0x3a6a2a, 0x4a7a32, 0x355f26][i % 3], [x, 0.22, hz + 0.45], [0, i, 0], [1.3, 0.8, 1.1]); }   // a few neat shrubs along the front
+  const PY = spec.noDeck ? 0 : FL;
+  for (const s of [-1, 1]) { bag.cyl(0.19, 0.15, 0.4, doorX + s * 1.15, PY + 0.2, hz + 1.05, 0x3a3c40, 10); bag.cyl(0.02, 0.02, 0.4, doorX + s * 1.15, PY + 0.6, hz + 1.05, 0x5a4030, 5); bag.part(new THREE.IcosahedronGeometry(0.24, 1), 0x2f5a26, [doorX + s * 1.15, PY + 0.92, hz + 1.05]); }
+  for (let i = 0; i < 5; i++) { const x = -hx + 1.2 + i * (L - 2.4) / 4; if (Math.abs(x - doorX) < 1.6 || (!spec.noDeck && x > Math.min(DK.front.x0, DK.front.x1) - 0.3 && x < Math.max(DK.front.x0, DK.front.x1) + 0.3)) continue; bag.part(new THREE.IcosahedronGeometry(0.28, 1), [0x3a6a2a, 0x4a7a32, 0x355f26][i % 3], [x, 0.22, hz + 0.45], [0, i, 0], [1.3, 0.8, 1.1]); }   // a few neat shrubs along the front
   if (spec.porch) porchRoof(bag, doorX, hz - 1.2, hz + 1.05, 2.0, EAVE - 0.1, 0.65, { posts: true });
   const wins = [];
   for (let x = -hx + 1.6; x < hx - 1.2; x += 2.6) if (Math.abs(x - doorX) > 1.4) wins.push(x);
   for (const x of wins) bagWindow(bag, 'x', hz, x, FL + 1.45, 1.4, 1.15, 1, { frame: fr, panes: 3 });
   for (let x = -hx + 1.8; x < hx - 1.2; x += 3.1) bagWindow(bag, 'x', -hz, x, FL + 1.5, 1.1, 1.0, -1, { frame: fr, panes: 2 });
   // decking at one end with a clear glass balustrade
-  if (spec.deck) { const s = spec.deck === 'right' ? 1 : -1, x0 = s * hx, x1 = s * (hx + 2.2), xm = (x0 + x1) / 2;
+  if (spec.deck && spec.noDeck) { const s = spec.deck === 'right' ? 1 : -1, x0 = s * hx, x1 = s * (hx + 2.2), xm = (x0 + x1) / 2;
     B(2.2, FL, W + 0.6, xm, FL / 2, -0.3, C.DECK); B(2.22, 0.03, W + 0.62, xm, FL + 0.005, -0.3, 0x666666);
     B(0.02, 0.95, W + 0.6, x1, FL + 0.5, -0.3, C.BALU); B(2.2, 0.95, 0.02, xm, FL + 0.5, -hz - 0.6, C.BALU);
     B(0.05, 0.05, W + 0.65, x1, FL + 1.0, -0.3, 0x1e1f21); B(2.2, 0.05, 0.05, xm, FL + 1.0, -hz - 0.6, 0x1e1f21);

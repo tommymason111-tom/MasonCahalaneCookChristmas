@@ -21,6 +21,11 @@ export const XFOODS = {
   prosecco:   { label: 'Glass of Prosecco', chonk: 8, bites: 1, radius: 0.035, mass: 0.2, drink: true, booze: true },
   baileys:    { label: 'Baileys', chonk: 12, bites: 1, radius: 0.035, mass: 0.2, drink: true, booze: true },
   sherry:     { label: "Nan's sherry", chonk: 8, bites: 1, radius: 0.03, mass: 0.15, drink: true, booze: true },
+  // the drinks in the fridge in the shed (you have to go out and fetch them)
+  cokezero:   { label: 'Coke Zero', chonk: 2, bites: 1, radius: 0.035, mass: 0.35, drink: true },
+  j20:        { label: 'J2O (orange & passion fruit)', chonk: 8, bites: 1, radius: 0.03, mass: 0.35, drink: true },
+  lemonade:   { label: 'Lemonade', chonk: 9, bites: 1, radius: 0.04, mass: 0.5, drink: true },
+  beercan:    { label: 'Can of lager', chonk: 15, bites: 1, radius: 0.035, mass: 0.45, drink: true, beer: true, booze: true },
 };
 // what lies about the house on Christmas Day
 export const XMAS_SPREAD = ['mincepie', 'pigblanket', 'roastie', 'turkeyleg', 'pudding', 'qstreet', 'celebration', 'selectbox', 'sausageroll', 'choc', 'sprout', 'cracker', 'prosecco', 'baileys', 'beer'];
@@ -102,6 +107,18 @@ const GEO = {
     for (let i = 0; i < 3; i++) p.push(part(box(0.018, 0.018, 0.018), 0xeef8ff, [(i - 1) * 0.014, 0.012, (i % 2) * 0.01], [0.3 * i, 0.5, 0]));      // ice
     return merge(p);
   },
+  cokezero() { return canGeo(0x141416, 0xd4141e, 0xd4141e); },
+  beercan() { return canGeo(0xc9a23a, 0x1e3a6a, 0xf4f0e0); },
+  j20() {
+    const p = [part(lathe([[0, -0.07], [0.028, -0.07], [0.03, -0.06], [0.03, 0.0], [0.024, 0.03], [0.013, 0.05], [0.013, 0.07], [0, 0.07]], 18), 0xe8761e)];
+    p.push(part(cyl(0.0305, 0.0305, 0.05, 18), 0xf6f2e6, [0, -0.035, 0]), part(cyl(0.031, 0.031, 0.012, 18), 0x5a1a6a, [0, -0.02, 0]), part(cyl(0.014, 0.014, 0.012, 12), 0xc8ccd0, [0, 0.074, 0]));
+    return merge(p);
+  },
+  lemonade() {
+    const p = [part(lathe([[0, -0.12], [0.038, -0.12], [0.04, -0.1], [0.04, 0.04], [0.03, 0.08], [0.014, 0.1], [0.014, 0.115], [0, 0.115]], 18), 0xdff2e8)];
+    p.push(part(cyl(0.0405, 0.0405, 0.06, 18), 0x2a9a3a, [0, -0.04, 0]), part(cyl(0.0406, 0.0406, 0.014, 18), 0xf4e04a, [0, -0.04, 0]), part(cyl(0.016, 0.016, 0.02, 12), 0x1e8a2a, [0, 0.122, 0]));
+    return merge(p);
+  },
   sherry() {
     const G = 0xd8ecf2, p = [part(cyl(0.022, 0.024, 0.004, 14), G, [0, -0.06, 0]), part(cyl(0.004, 0.004, 0.04, 8), G, [0, -0.04, 0])];
     p.push(part(lathe([[0.004, -0.02], [0.02, -0.005], [0.024, 0.02], [0.022, 0.04]], 14), G), part(lathe([[0, -0.016], [0.019, -0.004], [0.022, 0.02], [0, 0.02]], 14), 0x8a3a12));
@@ -109,6 +126,12 @@ const GEO = {
   },
 };
 
+// a drinks can: body, a band of colour, a silver lid and ring pull
+function canGeo(body, band, band2) {
+  const p = [part(cyl(0.033, 0.033, 0.11, 20), body), part(cyl(0.0335, 0.0335, 0.03, 20), band, [0, 0.015, 0]), part(cyl(0.0336, 0.0336, 0.008, 20), band2, [0, -0.025, 0])];
+  p.push(part(cyl(0.028, 0.033, 0.01, 20), 0xc8ccd0, [0, 0.06, 0]), part(cyl(0.028, 0.03, 0.008, 20), 0xc8ccd0, [0, -0.058, 0]), part(box(0.012, 0.002, 0.02), 0xb8bcc0, [0, 0.066, 0.006]));
+  return merge(p);
+}
 let done = false;
 export function addChristmasFood() {
   if (done) return; done = true;
