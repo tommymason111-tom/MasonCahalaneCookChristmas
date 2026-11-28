@@ -182,13 +182,15 @@ export function buildTewkesRoad(scene) {
   // LOOSE THINGS (room.loose): small props built as their own mesh (not merged into the room), so they can be picked up. build() runs
   // the usual code; whatever it makes (parts, labels, meshes) becomes one mesh centred on itself, its labels and meshes children of it
   const looseList = [];
-  const loose = (kind, name, mass, build) => { const saved = k.parts, nB = k.blockers.length, nC = k.colliders.length, n0 = scene.children.length; k.parts = []; build(); const parts = k.parts; k.parts = saved; k.blockers.length = nB; k.colliders.length = nC;
+  let seatN = 0;
+  const loose = (kind, name, mass, build) => { const saved = k.parts, nB = k.blockers.length, nC = k.colliders.length, n0 = scene.children.length, s0 = k.seats.length; k.parts = []; build(); const seatsIn = k.seats.slice(s0); for (const st of seatsIn) st.id = st.id || 'tewkes-seat-' + (++seatN); const parts = k.parts; k.parts = saved; k.blockers.length = nB; k.colliders.length = nC;
     const extra = scene.children.slice(n0); if (!parts.length && !extra.length) return null;
     const box = new THREE.Box3(); for (const g of parts) { g.computeBoundingBox(); box.union(g.boundingBox); } for (const o of extra) box.expandByObject(o); const c = box.getCenter(new THREE.Vector3());
     const geo = parts.length ? merge(parts) : new THREE.BufferGeometry(); if (parts.length) geo.translate(-c.x, -c.y, -c.z);
     const mesh = new THREE.Mesh(geo, vcLambert); mesh.position.copy(c); mesh.castShadow = true; mesh.userData.keep = true; mesh.userData.loose = name; scene.add(mesh); mesh.updateMatrixWorld(true);
     for (const o of extra) mesh.attach(o);
-    looseList.push({ mesh, kind, name, mass }); return mesh; };
+    const e = { mesh, kind, name, mass }; if (seatsIn.length) { e.seatId = seatsIn[0].id; if (seatsIn.length > 1) e.seatIds = seatsIn.map(st => st.id); for (const st of seatsIn) st.loose = name; }
+    looseList.push(e); return mesh; };
 
   // ======================================================== THE HOUSE, ROOM BY ROOM, THE GARDENS, THE STREET
   const C = { k, Q, fl, scene, photos, R, PI, LAMPC, faceRy, yawTo, soft, wall, skin, trim, arch, wsign, photo, standPhoto, glaze, drapes, appliedWin, polyFloor, icicles, loose, shade: TX_shade,
