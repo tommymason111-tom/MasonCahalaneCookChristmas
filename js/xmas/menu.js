@@ -4,11 +4,12 @@
 import { FAMILY, TEAMS } from './family.js';
 
 // the game's version (bump this with each update: then run  python3 tools/stamp.py)
-export const GAME_VERSION = '2.0.2';
+export const GAME_VERSION = '2.0.3';
 // when each update came out (UK time)
-const GAME_WHEN = { '2.0.2': '2026-11-28T21:30', '2.0.1': '2026-11-28T21:00', '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
+const GAME_WHEN = { '2.0.3': '2026-11-28T22:00', '2.0.2': '2026-11-28T21:30', '2.0.1': '2026-11-28T21:00', '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
 // what's new (newest first): shown under the settings cog
 const GAME_UPDATES = [
+  ['2.0.3', ['🙂 Real faces on the Who are you? cards, the big preview and the ready screen, taken from everyone\'s 3D model']],
   ['2.0.2', ['🍭 The loading bar really moves now: it fills as each person arrives and the house is built, and keeps creeping along in between']],
   ['2.0.1', ['🎯 Everyone reacts to WHO hit them: Nan to Michael "Mind your stick, love", Lisa to Michael "Michael. What did I JUST say."',
     '🔧 Paul fixes everything on the cheap; 🧽 Karen keeps everything spotless (coasters!); 🚆 Charli\'s Shoeburyness train; 🐩 Lisa can\'t stop worrying about Teddy',
@@ -167,16 +168,18 @@ document.addEventListener('animationend', (e) => { const c = e.target.classList;
 function drawWho() {
   let n = 0;
   $('#who-list').innerHTML = GROUPS.map(g => `<div class="grp"><h3 class="deal" style="--c:${g.color};--i:${n}">${g.name}</h3><div class="cards">${g.ids.map(id => { const f = FAMILY[id];
-    return `<button class="pc deal${id === sel.me ? ' sel' : ''}" data-id="${id}" style="--c:${f.color};--i:${++n}"><span class="em">${f.emoji}</span><b>${f.name}</b><i>${TAGS[id] || ''}</i></button>`; }).join('')}</div></div>`).join('');
+    return `<button class="pc deal${id === sel.me ? ' sel' : ''}" data-id="${id}" style="--c:${f.color};--i:${++n}"><span class="em">${face(id)}</span><b>${f.name}</b><i>${TAGS[id] || ''}</i></button>`; }).join('')}</div></div>`).join('');
   hero(false);
 }
 // the big preview of whoever's picked
 function hero(anim) {
   const f = FAMILY[sel.me], h = $('#who-hero'); h.style.setProperty('--c', f.color);
-  $('#who-av').textContent = f.emoji; $('#who-name').innerHTML = `${f.name}<small>${f.team === 'cook' ? 'The Cooks' : f.team === 'cahalane' ? 'The Cahalanes' : 'The Masons'}</small>`;
+  $('#who-av').innerHTML = face(sel.me); $('#who-name').innerHTML = `${f.name}<small>${f.team === 'cook' ? 'The Cooks' : f.team === 'cahalane' ? 'The Cahalanes' : 'The Masons'}</small>`;
   $('#who-role').textContent = f.role || ''; $('#who-blurb').textContent = f.blurb;
   if (anim) restart(h, 'swap');
 }
+// each person's face (rendered from their own 3D model: tools/faces.html), over their emoji in case it doesn't load
+const face = (id) => `<img class="face" src="./assets/faces/${id}.png" alt="" draggable="false" onerror="this.remove()">${FAMILY[id].emoji}`;
 const card = (x, on, extra = '', i = 0, txt = x.desc) => `<button class="bc deal${on ? ' sel' : ''}${extra ? ' off' : ''}" data-id="${x.id}" style="--i:${i}" ${extra}><span class="art">${ART[x.id] || ''}</span><span class="txt"><b>${x.ico} ${x.name}</b>${x.sub ? `<u>${x.sub}</u>` : ''}<i>${txt}</i></span></button>`;
 function drawWhere() { $('#where-list').innerHTML = PLACES.map((p, i) => card(p, p.id === sel.place, '', i)).join(''); }
 function drawWhat() {
@@ -217,7 +220,7 @@ window.__lp = (p) => { lpTarget = Math.max(lpTarget, Math.min(100, p)); };
 window.__ls = (k) => { const order = ['family', 'house', 'go'], i = order.indexOf(k); document.querySelectorAll('#ls-steps li').forEach((li, j) => { li.classList.toggle('done', j < i || k === 'go'); li.classList.toggle('now', j === i && k !== 'go'); });
   window.__lp(({ family: 4, house: 55, go: 100 })[k] || 2);
   if (k === 'go') { lpShow = 100; $('#ls-fill').style.width = '100%'; clearInterval(tipT); $('#loadscreen').hidden = true; $('#ready-screen').hidden = false; const f = FAMILY[sel.me], p = PLACES.find(x => x.id === sel.place), m = MODES.find(x => x.id === sel.mode);
-    $('#ready-av').textContent = f.emoji; $('#ready-av').style.setProperty('--c', f.color); $('#ready-who').textContent = DEV ? '>_ DEVELOPER MODE' : `You're ${f.name}`; $('#ready-what').textContent = `${m.ico} ${m.name} · ${p.ico} ${p.sub}`; } };
+    $('#ready-av').innerHTML = face(sel.me); $('#ready-av').style.setProperty('--c', f.color); $('#ready-who').textContent = DEV ? '>_ DEVELOPER MODE' : `You're ${f.name}`; $('#ready-what').textContent = `${m.ico} ${m.name} · ${p.ico} ${p.sub}`; } };
 
 // ---------------------------------------------------------------- the settings cog: version, updates, developer mode
 const when = (v) => { const w = GAME_WHEN[v]; if (!w) return ''; const d = new Date(w + ':00Z');
