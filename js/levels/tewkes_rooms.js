@@ -119,7 +119,8 @@ export function buildRooms(C, H) {
   // the coffee table (oak, a glass top), the Radio Times, a bowl of satsumas and nuts
   { const cx = -2.85, cz = -2.95; R(cx - 0.5, cz - 0.28, cx + 0.5, cz + 0.28, 0.03, 0.42, OAKL, { collide: true }); for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) R(cx + sx * 0.46 - 0.025, cz + sz * 0.24 - 0.025, cx + sx * 0.46 + 0.025, cz + sz * 0.24 + 0.025, 0.4, 0.2, 0x8a6a42); R(cx - 0.46, cz - 0.24, cx + 0.46, cz + 0.24, 0.02, 0.12, OAKL);
     k.blockers.push({ x0: cx - 0.5, x1: cx + 0.5, z0: cz - 0.28, z1: cz + 0.28, y1: 0.44, soft: true });
-    loose('object', "the bowl of satsumas", 0.8, () => { k.cyl(0.14, 0.09, 0.06, cx + 0.2, 0.465, cz, 0xf4f0e6, 18); for (let i = 0; i < 8; i++) k.parts.push(part(sph(0.032, 8, 6), 0xff8a1a, [cx + 0.2 + Math.cos(i * 2.4) * 0.06, 0.505 + (i % 3) * 0.012, cz + Math.sin(i * 2.4) * 0.06])); });
+    loose('object', "the fruit bowl", 0.6, () => k.cyl(0.14, 0.09, 0.06, cx + 0.2, 0.465, cz, 0xf4f0e6, 18));      // (the bowl, and each satsuma on its own)
+    for (let i = 0; i < 8; i++) loose('object', 'a satsuma', 0.1, () => { k.parts.push(part(sph(0.032, 8, 6), 0xff8a1a, [cx + 0.2 + Math.cos(i * 2.4) * 0.06, 0.505 + (i % 3) * 0.012, cz + Math.sin(i * 2.4) * 0.06])); k.parts.push(part(sph(0.006, 5, 4), 0x3a6a2a, [cx + 0.2 + Math.cos(i * 2.4) * 0.06, 0.537 + (i % 3) * 0.012, cz + Math.sin(i * 2.4) * 0.06])); });
     loose('object', "the Radio Times", 0.3, () => { k.box(0.21, 0.01, 0.28, cx - 0.22, 0.44, cz + 0.02, 0xc62828, { rot: [0, 0.2, 0] }); k.label('RADIO TIMES — CHRISTMAS DOUBLE ISSUE (CIRCLED IN BIRO: EVERYTHING)', 0.19, 0.26, [cx - 0.22, 0.447, cz + 0.02], [-PI / 2, 0, 0.2], { bg: '#c62828', fg: '#fff', border: null, size: 44 }); });
     k.spawns.push(new THREE.Vector3(cx + 0.2, 0.52, cz), new THREE.Vector3(cx - 0.3, 0.5, cz - 0.1)); }
   // NAN'S side table at the end of the right-hand sofa (her chocolate: the tin; Nan doesn't have an armchair, she has the end of the sofa nearest it)
@@ -485,7 +486,7 @@ export function buildRooms(C, H) {
       k.label("NAN'S ALTERATIONS\nPAUL: TROUSERS UP 1\"\nMICHAEL: BUTTON (AGAIN)\nJIMMY: LET DOWN ALL OF THEM", 0.2, 0.17, [sx + 1.05, y + 0.135, sz + 0.02], [-PI / 2, 0, 0.1], { bg: '#fffbe8', fg: '#1a3aa8', border: null, size: 40 });
       k.spawns.push(new THREE.Vector3(sx + 0.75, y + 0.06, sz)); }
     // folded clothes in piles on the right-hand worktop (done, ready to go back), an iron on its heel
-    for (let p2 = 0; p2 < 3; p2++) loose('soft', 'a pile of folded clothes', 1.2, () => { for (let i = 0; i < 4 + p2; i++) k.box(0.3, 0.035, 0.26, x1 - 0.3, 0.935 + i * 0.035, -7.9 + p2 * 0.42, [0xf4f4f0, 0x2a3a5a, 0xc62828, 0x6a8ab8, 0x3a3a3a, 0xe8d8b8][(i + p2 * 2) % 6], { rot: [0, (i % 2) * 0.08, 0] }); });
+    for (let p2 = 0; p2 < 3; p2++) for (let i = 0; i < 4 + p2; i++) loose('soft', ['a folded shirt', 'a pair of trousers', 'a folded jumper', 'a folded shirt', 'a pair of trousers', 'a cardigan'][(i + p2 * 2) % 6], 0.3, () => k.box(0.3, 0.035, 0.26, x1 - 0.3, 0.935 + i * 0.035, -7.9 + p2 * 0.42, [0xf4f4f0, 0x2a3a5a, 0xc62828, 0x6a8ab8, 0x3a3a3a, 0xe8d8b8][(i + p2 * 2) % 6], { rot: [0, (i % 2) * 0.08, 0] }));      // (each one its own)
     k.label("DONE. COLLECT YOUR OWN. — NAN", 0.22, 0.06, [x1 - 0.006, 1.28, -7.9], [0, -PI / 2, 0], { bg: '#fffbe8', fg: '#c62828', border: null, size: 44 });
     k.box(0.12, 0.13, 0.24, x0 + 0.3, 0.99, -7.3, 0x8a1a8a, { rot: [0, 0.4, 0] }); k.box(0.1, 0.012, 0.22, x0 + 0.3, 0.93, -7.3, 0xc0c0c8, { rot: [0, 0.4, 0] });
     k.box(0.6, 0.05, 0.12, (x0 + x1) / 2, CEIL - 0.03, (z0 + z1) / 2, 0xf4f4f4); k.halo((x0 + x1) / 2, CEIL - 0.08, (z0 + z1) / 2, 0.6, 0xe8f0ff); k.light((x0 + x1) / 2, 2.0, (z0 + z1) / 2, 0xf4f4ff, 2.0, 5);
@@ -562,11 +563,10 @@ export function buildRooms(C, H) {
   { const g = H.gardenRoom, gx0 = g.x0 + 0.07, gx1 = g.x1 - 0.07, gz0 = g.z0 + 0.07, tx = -5.95, tz = gz0 + 0.46;
     // the table pushed back against the far wall (no chairs round it: they're stacked up on the left)
     k.table(tx, tz, 1.9, 0.9, { h: 0.74, top: 0xb08a5a, legs: 0x8a6a42, chairs: 0, spots: 2 });
-    const stackChair = (x, z, n) => { for (let i = 0; i < n; i++) { const y = i * 0.09, F = frame(k, x, z, PI / 2);
+    const stackChair = (x, z, n) => { for (let i = 0; i < n; i++) loose('furniture', 'a garden chair', 4, () => { const y = i * 0.09, F = frame(k, x, z, PI / 2);
         F.b(0.42, 0.04, 0.42, 0, 0.45 + y, 0, 0x8a6a42); F.b(0.38, 0.05, 0.38, 0, 0.49 + y, 0.0, 0x2e5a3a); F.b(0.42, 0.06, 0.04, 0, 0.9 + y, -0.2, 0x8a6a42); for (const t of [-0.12, 0, 0.12]) F.b(0.025, 0.38, 0.025, t, 0.68 + y, -0.2, 0x8a6a42);
-        for (const [a2, b2] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) F.b(0.035, 0.45, 0.035, a2 * 0.18, 0.225 + y, b2 * 0.18, 0x6a4a2a); }
-      k.blockers.push({ x0: x - 0.24, x1: x + 0.24, z0: z - 0.24, z1: z + 0.24, y1: 1.3, hard: true }); };
-    for (const dx of [0.3, 0.82]) loose('furniture', 'a stack of garden chairs', 14, () => stackChair(gx0 + dx, g.z1 - 0.34, 3));                             // two neat stacks of three, on the left
+        for (const [a2, b2] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) F.b(0.035, 0.45, 0.035, a2 * 0.18, 0.225 + y, b2 * 0.18, 0x6a4a2a); }); };      // (each chair in the stack its own: pick one off the top)
+    for (const dx of [0.3, 0.82]) stackChair(gx0 + dx, g.z1 - 0.34, 3);                             // two neat stacks of three, on the left
     // the oak-effect cupboard on the left wall, the big TV on the wall over it with a soundbar
     { const xa = gx0 + 0.01, xb = xa + 0.45, za = -14.85, zb = -13.75; hollow(k, 'z', xa, 1, za, zb, 0, 0.86, 0.44, { col: 0xb88a52, inside: 0xd8b888, shelves: [0.45] }); doorRow(C.scene, out.doors = out.doors || [], 'z', xb, 1, za, zb, 0.06, 0.84, { n: 2, col: 0xc89a62, panel: 0xb88a52, knob: 0xc0c0c0, name: 'the oak cupboard' });
       stock(k, 'z', za + 0.03, zb - 0.03, 0.46, xa + 0.03, xb - 0.04, 'crockery'); stock(k, 'z', za + 0.03, zb - 0.03, 0.018, xa + 0.03, xb - 0.04, 'linen');

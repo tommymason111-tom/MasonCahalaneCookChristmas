@@ -246,6 +246,7 @@ export function buildHouse(C) {
       B(len - 0.02, WY0 - 0.008, 0.008, m, WY0 / 2, 0xe6d2ba, dir * 0.074); B(len - 0.02, 0.13, 0.02, m, 0.07, SKIRT, dir * 0.08);                                   // inside: beige-peach, skirting
       B(len, 0.03, 0.2, m, WY0 + 0.015, WHITE, dir * 0.03);                                                                                                      // the window board
       for (let i = 0; i < 3; i++) { const a = a0 + len * (i + 0.5) / 3; Q.add(glassMat, len / 3 - 0.08, WY1 - WY0 - 0.06, axis === 'x' ? a : c, (WY0 + WY1) / 2, axis === 'x' ? c : a, axis === 'x' ? 0 : PI / 2); }
+      k.colliders.push(axis === 'x' ? { min: new THREE.Vector3(a0, WY0, c - 0.04), max: new THREE.Vector3(a1, WY1, c + 0.04) } : { min: new THREE.Vector3(c - 0.04, WY0, a0), max: new THREE.Vector3(c + 0.04, WY1, a1) });      // (the glass stops thrown things)
       for (let i = 0; i <= 3; i++) B(0.07, WY1 - WY0, 0.1, a0 + len * i / 3, (WY0 + WY1) / 2, WHITE); B(len, 0.05, 0.1, m, WY0 + 0.025, WHITE); B(len, 0.05, 0.1, m, WY1 - 0.025, WHITE);
       k.blockers.push(axis === 'x' ? { x0: a0, x1: a1, z0: c - 0.08, z1: c + 0.08, y1: TOP, hard: true } : { x0: c - 0.08, x1: c + 0.08, z0: a0, z1: a1, y1: TOP, hard: true }); };
     // the garden side: the white uPVC conservatory glazing on its panelled dwarf wall, vertical blinds (as it always was); the left side: the high windows
@@ -255,6 +256,7 @@ export function buildHouse(C) {
       for (let i = 0; i <= n; i++) B(0.07, TOP - DW, 0.1, a0 + pw * i, (TOP + DW) / 2, WHITE);
       for (let i = 0; i < n; i++) { const a = a0 + pw * (i + 0.5); Q.add(glassMat, pw - 0.07, TOP - DW - 0.12, axis === 'x' ? a : c, (TOP + DW) / 2, axis === 'x' ? c : a, axis === 'x' ? 0 : PI / 2);
         Q.add(blindMat, pw - 0.04, TOP - DW - 0.4, axis === 'x' ? a : c + dir * 0.1, TOP - 0.25 - (TOP - DW - 0.4) / 2, axis === 'x' ? c + dir * 0.1 : a, axis === 'x' ? 0 : PI / 2); }
+      k.colliders.push(axis === 'x' ? { min: new THREE.Vector3(a0, DW, c - 0.04), max: new THREE.Vector3(a1, TOP, c + 0.04) } : { min: new THREE.Vector3(c - 0.04, DW, a0), max: new THREE.Vector3(c + 0.04, TOP, a1) });      // (the glass stops thrown things)
       k.blockers.push(axis === 'x' ? { x0: a0, x1: a1, z0: c - 0.08, z1: c + 0.08, y1: TOP, hard: true } : { x0: c - 0.08, x1: c + 0.08, z0: a0, z1: a1, y1: TOP, hard: true }); }; };
     sideGlass('z', x1, ZDN + IT / 2, ZN + 0.02, -1); side('z', x0, ZDN + IT / 2, ZDU - IT / 2, 1);
     for (const [x, z] of [[x0, ZDN], [x1, ZDN]]) k.box(0.14, TOP, 0.14, x, TOP / 2, z, WHITE, { collide: true, block: true });

@@ -132,6 +132,7 @@ export function buildTewkesRoad(scene) {
   function glaze(axis, c, s0, s1, y0, y1, { frame: fc = WHITE, nets = 0, netSide = 1, bars = 1, sill = true, t = 0.25, mat = glassMat } = {}) {
     const w = s1 - s0, hh = y1 - y0, mid = (s0 + s1) / 2, my = (y0 + y1) / 2;
     Q.add(mat, w, hh, axis === 'x' ? mid : c, my, axis === 'x' ? c : mid, axis === 'x' ? 0 : PI / 2);
+    k.colliders.push(axis === 'x' ? { min: new THREE.Vector3(s0, y0, c - 0.03), max: new THREE.Vector3(s1, y1, c + 0.03) } : { min: new THREE.Vector3(c - 0.03, y0, s0), max: new THREE.Vector3(c + 0.03, y1, s1) });      // (the glass stops thrown things)
     const fb = (len, h, a, y, dep = 0.07) => axis === 'x' ? k.box(len, h, dep, a, y, c, fc) : k.box(dep, h, len, c, y, a, fc);
     fb(w + 0.06, 0.07, mid, y1 - 0.035); fb(w + 0.06, 0.07, mid, y0 + 0.035); fb(0.07, hh, s0 + 0.035, my); fb(0.07, hh, s1 - 0.035, my);
     for (let i = 1; i <= bars; i++) fb(0.07, hh, s0 + w * i / (bars + 1), my); fb(w, 0.06, mid, y1 - hh * 0.3, 0.075);              // mullions, the transom (top lights)
@@ -272,7 +273,8 @@ export function buildTewkesRoad(scene) {
   room.indoors = (x, z) => RECTS.some(([, x0, z0, x1, z1]) => x > x0 && x < x1 && z > z0 && z < z1) || G.indoors(x, z);
   // SIGNS BY DISTANCE: a small sign is only drawn within the distance it could be read from (about 28 times the size of its
   // lettering); one inside a room only when you're in that room or could see it through one of the room's openings
-  const signs = []; scene.traverse(o => { if (o.isMesh && o.userData.sign && o.userData.size) { o.updateMatrixWorld(); const [w, h] = o.userData.size, read = Math.min(Math.max(w, h), 2.5 * Math.min(w, h)) * (String(o.userData.sign).length <= 3 ? 3 : 1); signs.push({ o, p: new THREE.Vector3().setFromMatrixPosition(o.matrixWorld), d2: Math.pow(Math.max(16, read * 28), 2) }); } });
+  const inLoose = (o) => { for (let p = o; p; p = p.parent) if (p.userData && p.userData.loose) return true; return false; };      // (a label or photo on something you can carry is always drawn)
+  const signs = []; scene.traverse(o => { if (o.isMesh && o.userData.sign && o.userData.size && !inLoose(o)) { o.updateMatrixWorld(); const [w, h] = o.userData.size, read = Math.min(Math.max(w, h), 2.5 * Math.min(w, h)) * (String(o.userData.sign).length <= 3 ? 3 : 1); signs.push({ o, p: new THREE.Vector3().setFromMatrixPosition(o.matrixWorld), d2: Math.pow(Math.max(16, read * 28), 2) }); } });
   // each room's openings ([plane axis ('x': the plane x = c), c, a0, a1]): found from the plan, every door and window and the open doorways
   const PORT = {};
   const addPort = (ax, c, a0, a1) => { const m = (a0 + a1) / 2, P = (o) => ax === 'x' ? [c + o, m] : [m, c + o]; for (const o of [-0.3, 0.3]) { const [x, z] = P(o), r = roomAt(x, z, 1.0); if (r) (PORT[r] = PORT[r] || []).push([ax, c, a0, a1]); } };
