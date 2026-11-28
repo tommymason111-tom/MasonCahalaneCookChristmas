@@ -189,7 +189,7 @@ export class Ragdoll {
     this.splayed = !bodyOpts.wideStance && !!(bodyOpts.bind && bodyOpts.bind.ankX != null && Math.abs(bodyOpts.bind.ankX - bodyOpts.bind.hipX) > 0.02);      // (wideStance: stays stood as scanned, e.g. a long dress over the feet)      // (feet apart in the scan: gait.js stands them under the hips)
     this.softShoulders = !!bodyOpts.softShoulders;
     this.neckR = bodyOpts.neckR || 0;
-    this.rigid = !!bodyOpts.rigid; this.armFix = !!bodyOpts.armFix; this.smooth = bodyOpts.smooth || 0; this.hairTex = bodyOpts.hairTex || 0;      // (armFix: the arms' skin found by a cut inside the arm, not nearest bone: see the skinning)      // (every part a solid piece: see rigidify)
+    this.rigid = !!bodyOpts.rigid; this.armFix = !!bodyOpts.armFix; this.smooth = bodyOpts.smooth || 0; this.noCut = !!bodyOpts.noCut;      // (noCut: nothing's cut apart at the seams: they bend (with smooth) instead of opening holes) this.hairTex = bodyOpts.hairTex || 0;      // (armFix: the arms' skin found by a cut inside the arm, not nearest bone: see the skinning)      // (every part a solid piece: see rigidify)
     this.skirt = bodyOpts.skirt || 0; this.skirtShin = bodyOpts.skirtShin || 0;      // (a dress: its hem's height, a fraction of the person's: see the skinning)      // (arms-up scans: see the skinning)      // (scale the model to this height: see loadModel)
     this.parts = {};
     this.list = [];
@@ -483,6 +483,9 @@ export class Ragdoll {
         // the chest blend over a much wider, softer band there, and it stretches smoothly instead of tearing into shards)
         const shJ = this.softShoulders && ((this.defs[k].name.startsWith('uArm') && this.defs[best].name === 'chest') || (this.defs[best].name.startsWith('uArm') && this.defs[k].name === 'chest'));
         if (shJ) w = Math.exp(-(ds[k] - ds[best]) / 0.09);
+        // (arms-up scans: the top of the shoulder, in from the joint, stays with the chest when the arm comes down: it stood up
+        // in a flap)
+        if (shJ && this.defs[k].name.startsWith('uArm') && _v.y > this.defs[k].a.y - 0.01 * kH && Math.abs(_v.x) < Math.abs(this.defs[k].a.x) + 0.02 * kH) w *= 0.15;
         w *= Math.max(0, 1 - _v.distanceTo(joint) / ((shJ ? 0.2 : 0.09) * kH));
         if (w > 0.02) { slotK[ns] = k; slotW[ns] = w; ns++; }
       }
@@ -646,7 +649,7 @@ export class Ragdoll {
       const core = this.defs.map(d => d.name === 'pelvis' || d.name === 'chest' || d.name.startsWith('uLeg'));
       const hipTop = this.defs.find(d => d.name === 'pelvis').a.y + 0.02 * kH;
       let cut = 0; this._cutTris = [];
-      for (let f = 0; f < (this.rigid ? 0 : idx.length); f += 3) {      // (rigid pieces: nothing's cut, every triangle across two parts is copied onto both: rigidify)
+      for (let f = 0; f < (this.rigid || this.noCut ? 0 : idx.length); f += 3) {      // (rigid pieces: nothing's cut, every triangle across two parts is copied onto both: rigidify)
         const a = skinIndex[idx[f] * 4], b = skinIndex[idx[f + 1] * 4], c = skinIndex[idx[f + 2] * 4];
         let ok = true;
         if ((a !== b || b !== c) && !(cloth && (cloth[idx[f]] || cloth[idx[f + 1]] || cloth[idx[f + 2]]))) {      // (a skirt stretches, never tears)
@@ -662,7 +665,7 @@ export class Ragdoll {
         }
         if (ok) keep.push(idx[f], idx[f + 1], idx[f + 2]); else { cut++; this._cutTris.push(idx[f], idx[f + 1], idx[f + 2]); }
       }
-      if (cut && !this.rigid) geo.setIndex(keep);
+      if (cut && !this.rigid && !this.noCut) geo.setIndex(keep);
       this.cutTriangles = cut;
     }
     }

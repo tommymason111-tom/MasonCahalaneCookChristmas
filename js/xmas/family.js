@@ -34,7 +34,7 @@ const H = { tommy: 1.68, paul: 1.70, karen: 1.70, charli: 1.68, lisa: 1.70, mich
 export const FAMILY = {
   tommy: {
     name: 'Tommy', role: "Karen and Paul's son · marketing in London", team: 'mason', color: '#3a7bd5', voicePitch: 1.0, emoji: '😎',
-    model: './assets/family/tommy.glb', modelBody: { h: H.tommy, fit: true, smooth: 3, softShoulders: true, bind: bindFromMarks(H.tommy, { sh: [0.102, 0.842], el: [0.233, 0.885], ha: [0.199, 1.036] }) },      // (his scan from the Boxing Day quiz: arms raised; marks from its glbrig.js)
+    model: './assets/family/tommy.glb', modelBody: { h: H.tommy, fit: true, smooth: 8, softShoulders: true, bind: bindFromMarks(H.tommy, { sh: [0.102, 0.842], el: [0.233, 0.885], ha: [0.199, 1.036] }) },      // (his scan from the Boxing Day quiz: arms raised; marks from its glbrig.js)
     blurb: 'Works in marketing in London. Thinks he could rebrand Christmas. Going out with Tasha (Nan wants to know when he\'s marrying her).',
     banks: {
       greet: ['Merry Christmas, Nan! I got the early train. Well, the second train.', "Right, who's on the Prosecco? Cahalanes, I'm looking at you."],

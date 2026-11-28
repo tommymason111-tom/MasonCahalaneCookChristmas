@@ -50,7 +50,7 @@ function makeProp(kind) {
 // pose(c, r, u, e, t, h): u 0..1 through it, e the ease in/out weight, t the time, h the habit itself (somewhere to keep things)
 export const HABITS = {
   // EVERYONE
-  sip: { dur: 7, sit: true, prop: 'mug', pose(c, r, u, e, t) { const up = band(u, 0.35, 0.55, 0.1);
+  sip: { dur: 7, sit: true, prop: 'mug', pose(c, r, u, e, t, h) { const up = band(u, 0.35, 0.55, 0.1); h.tilt = band(u, 0.4, 0.52, 0.06) * e;
     aimMix(r, 'uArmR', -0.15, -1 + 0.8 * up, 0.3 + 0.7 * up, e); aimMix(r, 'lArmR', -0.05 + 0.45 * up, 0.15 + 0.85 * up, 1 - 1.3 * up, e); c.headExtra = { yaw: 0, pitch: -0.18 * up * e }; } },
   laugh: { dur: 2.6, sit: true, pose(c, r, u, e, t) { const s = Math.sin(t * 23) * 0.035 * e, k = band(u, 0.05, 0.9);
     chestTurn(r, _X, (-0.1 + s) * e * k); chestTurn(r, _Z, s * 0.6); aimMix(r, 'uArmL', 0.2, -1, 0.4, e); aimMix(r, 'lArmL', -0.9, 0.15, 0.5, e * k);
@@ -113,7 +113,7 @@ export const HABITS = {
     aimMix(r, 'uArmR', -0.4, 0.55, 0.75, e * k); aimMix(r, 'lArmR', -0.1, 0.4, 1, e * k); aimMix(r, 'uArmL', 0.8, -0.6, -0.1, e * k); aimMix(r, 'lArmL', -0.7, -0.6, 0.1, e * k);
     h.flash = u > 0.62 && u < 0.67; c.headExtra = { yaw: -0.15 * e * k, pitch: -0.2 * e * k }; } },
   scroll: { dur: 6, who: ['sophie', 'charli', 'tommy', 'jimmy'], sit: true, prop: 'phone', pose: phonePose },
-  cheers: { dur: 3.6, who: ['sophie', 'charli', 'karen', 'lisa', 'paul', 'michael'], sit: true, prop: 'flute', line: 'cheers', lineP: 0.6, lineAt: 0.35, pose(c, r, u, e) { const k = band(u, 0.08, 0.9), up = band(u, 0.3, 0.55, 0.1);
+  cheers: { dur: 3.6, who: ['sophie', 'charli', 'karen', 'lisa', 'paul', 'michael'], sit: true, prop: 'flute', line: 'cheers', lineP: 0.6, lineAt: 0.35, pose(c, r, u, e, t, h) { const k = band(u, 0.08, 0.9), up = band(u, 0.3, 0.55, 0.1); h.tilt = band(u, 0.62, 0.8, 0.06) * e; if (h.tilt > 0.01) { aimMix(r, 'uArmR', -0.2, -0.3, 1, h.tilt); aimMix(r, 'lArmR', 0.35, 0.95, -0.2, h.tilt); c.headExtra = { yaw: 0, pitch: -0.2 * h.tilt }; }
     aimMix(r, 'uArmR', -0.3, -0.4 + 0.75 * up, 0.9, e * k); aimMix(r, 'lArmR', -0.1, 0.35 + 0.6 * up, 1 - 0.5 * up, e * k); } },
   // TOMMY (beside Nan: life.js brings them together)
   helpNan: { dur: 9, who: ['tommy'], pose(c, r, u, e, t, h) { const k = band(u, 0.06, 0.93), tap = Math.max(0, Math.sin(t * 4)) * 0.12 * band(u, 0.25, 0.8);
@@ -157,7 +157,7 @@ function cuddleEnd(c, h, H) { const td = H.g.teddy; c.stoopK = 0; if (td && td.c
 // ragdoll.js splitFingers). palm: the way the palm faces, in the body's own frame (in: toward the body's middle).
 const GRIPS = {
   phone: { palm: [0.25, 0.8, -0.55], curl: 0.22 }, leaflets: { palm: [-0.25, 0.8, -0.55], curl: 0.2 }, handheld: { palm: [0.35, 0.75, -0.5], curl: 0.25, both: true },
-  mug: { palm: ['in', 0, 0.15], curl: 0.42 }, flute: { palm: ['in', 0, 0.15], curl: 0.4 }, choc: { palm: ['in', 0.55, -0.3], curl: 0.35 },
+  mug: { palm: ['in', 0, 0.15], curl: 0.42 }, flute: { palm: ['in', 0.35, 0.1], curl: 0.62 }, choc: { palm: ['in', 0.55, -0.3], curl: 0.35 },
   screwdriver: { palm: ['in', 0.2, 0], curl: 0.55 }, gadget: { palm: ['in', 0.7, -0.2], curl: 0.3 }, roastie: { palm: [0, 0.85, 0.3], curl: 0.15 },
   cloth: { palm: [0, -1, 0.1], curl: 0.08 }, cushion: { palm: ['in', 0, 0], curl: 0.15, both: true },
 };
@@ -240,9 +240,12 @@ export class Habits {
     // the hand's own frame, as it is now: palm (out of the palm), along (to the fingertips), width (across)
     const q = r.partQuat(a1, _q2), P = _p.copy(ax ? ax.palm : _Y).applyQuaternion(q).normalize(), A = _t.copy(ax ? ax.along : _Y).applyQuaternion(q).normalize(), Wd = _c3.crossVectors(P, A).normalize();
     switch (kind) {
-      case 'mug': case 'flute': {      // stood upright in the curl of the fingers, its side against the palm
-        const rad = kind === 'mug' ? 0.04 : 0.024; _u.copy(P); _u.y = 0; if (_u.lengthSq() < 1e-4) _u.set(Math.sin(yaw), 0, Math.cos(yaw)); _u.normalize();
-        m.position.addScaledVector(_u, rad + 0.012 * s); m.position.y += 0.01 * s; m.rotation.set(0, Math.atan2(-_u.x, -_u.z) + (kind === 'mug' ? -Math.PI / 2 : 0), 0); break; }
+      case 'mug': case 'flute': {      // a mug stood in the curl of the fingers, its side against the palm; a flute pinched by its stem, the bowl above the hand
+        const rad = kind === 'mug' ? 0.04 : 0.004; _u.copy(P); _u.y = 0; if (_u.lengthSq() < 1e-4) _u.set(Math.sin(yaw), 0, Math.cos(yaw)); _u.normalize();
+        m.position.addScaledVector(_u, rad + (kind === 'mug' ? 0.012 : 0.008) * s); m.position.y += (kind === 'mug' ? 0.01 : 0.035) * s; m.rotation.set(0, Math.atan2(-_u.x, -_u.z) + (kind === 'mug' ? -Math.PI / 2 : 0), 0);
+        // sipping: tipped up to the lips with the wrist (the rim toward the mouth)
+        if (h.tilt > 0.001) { c.headPos(_v); _v.sub(m.position); _v.y = 0; if (_v.lengthSq() > 1e-6) { _v.normalize(); _ax.set(_v.z, 0, -_v.x); m.rotateOnWorldAxis(_ax, h.tilt * 1.15); } }
+        break; }
       case 'phone': case 'leaflets': case 'handheld': {      // lying on the palm and fingers, screen up (away from the palm)
         const th = kind === 'handheld' ? 0.016 : kind === 'leaflets' ? 0.014 : 0.009;
         if (arm !== 'both') m.position.addScaledVector(P, th * s).addScaledVector(A, 0.012 * s); else { m.position.addScaledVector(P, th * s); }

@@ -23,6 +23,13 @@ export const KO_IMPULSE = 6;          // N·s — anything harder than this knoc
 
 let starTex = null;
 
+const GETUP_KEYS = {
+  sit:   { chest: -0.25, uArmL: [0.3, -1, -0.45], lArmL: [0.1, -1, -0.2], uLegL: [0.12, -0.12, 1], lLegL: [0.05, -0.2, 1] },
+  fours: { chest: 1.25, uArmL: [0.18, -1, 0.12], lArmL: [0.08, -1, 0.1], uLegL: [0.1, -1, 0.05], lLegL: [0.03, -0.12, -1] },
+  knee:  { chest: 0.45, uArmL: [0.2, -0.75, 0.6], lArmL: [-0.05, -0.85, 0.45], uArmR: [-0.15, -1, 0.1], lArmR: [-0.06, -1, 0.15],
+           uLegL: [0.06, -0.1, 1], lLegL: [0.02, -1, 0.04], uLegR: [-0.06, -1, -0.04], lLegR: [-0.02, -0.12, -1] },
+  stand: { chest: 0.04, uArmL: [0.1, -1, 0.02], lArmL: [0.05, -1, 0.15], uLegL: [0.04, -1, 0], lLegL: [0.02, -1, 0.02] },
+};
 export class Character {
   static ALL = new Set();          // everyone currently in the level (for steering round each other)
   // cfg: { id, name, color, body: {h, sw, girth, limb}, banks: { bank: [lines] }, spawn: [x, z, yaw] }
@@ -238,7 +245,15 @@ export class Character {
     return 'slap';
   }
 
+  // grabbed, hit or knocked over while sat down: out of the seat completely, so the whole body goes (nothing held to the chair)
+  unseat() {
+    if (!this.seated && !this.glide) return;
+    this.seated = false; this.glide = null; this.activity = null; const r = this.rag; r.bob = 0; r.shiftZ = 0; this._seat = null;
+    const L = this.life; if (L && L.seat) { if (L.seat.who === this) L.seat.who = null; this.life = { k: 'none' }; }
+    this.onUnseat && this.onUnseat();
+  }
   knockOut(line = 'hit') {
+    this.unseat();
     if (!this.banks[line] && !(this.cfg.globalBanks && BANKS[line])) line = 'hit';
     this.hits++;
     this.dropHeld();
@@ -253,6 +268,7 @@ export class Character {
   }
 
   grabbed() {
+    this.unseat();
     this.grabbedBy++;
     if (this.state !== 'grabbed') {
       if (this.state === 'clinging') this.letGo(false);
@@ -345,6 +361,20 @@ export class Character {
   // stepping round on the spot when they turn a long way (not sliding round on their heels): the feet stay planted and
   // step round on their own as the body turns (gait.js)
   turnSteps(dt, dyaw) {}
+  // GETTING UP: key poses (in the body's own turned frame, left side; the right mirrored), eased one into the next. On their back
+  // they sit up first; then everyone's on all fours, then up on one knee (a hand on it), then stood
+  getUpPose(u) {
+    const r = this.rag, P = r.parts, uL = P.uLegL.def, lL = P.lLegL.def, L1 = uL.a.distanceTo(uL.b), L2 = lL.a.distanceTo(lL.b), hip = uL.a.y;
+    const K = GETUP_KEYS, kneel = L1 + 0.05 * r.height / 1.68 - hip, sat = 0.12 * r.height / 1.68 - hip;
+    const seq = this.landed === 'back' ? [K.sit, K.fours, K.knee, K.stand] : [K.fours, K.fours, K.knee, K.stand];
+    const bobs = this.landed === 'back' ? [sat, kneel, kneel, 0] : [kneel, kneel, kneel, 0];
+    const tt = Math.max(0, (u - 0.2) / 0.8) * (seq.length - 1), i = Math.min(seq.length - 2, Math.floor(tt)), f = tt - i, e = f * f * (3 - 2 * f), A = seq[i], B = seq[i + 1];
+    const mix = (a, b) => _v.set(a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e, a[2] + (b[2] - a[2]) * e);
+    for (const nm of ['uArm', 'lArm', 'uLeg', 'lLeg']) for (const S of ['L', 'R']) { const key = nm + S, a = A[key] || A[nm + 'L'], b = B[key] || B[nm + 'L'], m = mix(a, b), sg = S === 'R' && !(A[key] && B[key]) ? -1 : 1; r.aim(key, m.x * sg, m.y, m.z); }
+    r.pose.chest.setFromAxisAngle(_v.set(1, 0, 0), A.chest + (B.chest - A.chest) * e);
+    r.pose.pelvis.identity(); r.bob = bobs[i] + (bobs[i + 1] - bobs[i]) * e; r.shiftZ = 0;
+    this.headExtra = { yaw: 0, pitch: -0.2 * (1 - u) };
+  }
   // each character can override this for their own idle (flexing, filming, holding a pint...)
   personalityPose(t) {}
   // talking with their hands: both hands go, palms out on the big words, a nod or a head tilt now and then
@@ -479,11 +509,17 @@ export class Character {
         this.clingUpdate && this.clingUpdate(dt, ctx);
         break;
       case 'ko':                     // a proper limp ragdoll
-        if (this.stateT > (this.cfg.koTime || 2.2)) { this.state = 'recover'; this.stateT = 0; this.setIdlePose(this.t); r.pose.head.identity(); r.getUp(0.9); }
+        if (this.stateT > (this.cfg.koTime || 2.2)) { this.state = 'recover'; this.stateT = 0; this.setIdlePose(this.t); r.pose.head.identity();
+          // how they landed (on their back, front or side): which way to get up
+          const q = r.parts.pelvis.body.quaternion; _q.set(q.x, q.y, q.z, q.w); const fy = _v.set(0, 0, 1).applyQuaternion(_q).y, uy = _v.set(0, 1, 0).applyQuaternion(_q).y;
+          this.landed = uy > 0.6 ? 'up' : fy > 0.45 ? 'back' : fy < -0.45 ? 'front' : 'side';
+          this.getUpDur = this.landed === 'up' ? 0.9 : ((this.def && this.def.quick) ? 1.3 : 2.1);
+          r.getUp(this.landed === 'up' ? 0.9 : this.getUpDur * 0.3); }
         break;
-      case 'recover':                // blend from where they landed back to standing
+      case 'recover':                // getting up: a real get-up (a roll, all fours, a knee, up), blended out of how they lay
         this.setIdlePose(this.t);
-        if (r.mode === 'anim') {
+        if (this.landed && this.landed !== 'up') this.getUpPose(Math.min(1, this.stateT / this.getUpDur));
+        if (r.mode === 'anim' && (!this.landed || this.landed === 'up' || this.stateT >= this.getUpDur)) {
           this.state = 'idle'; this.stateT = 0; this.upAt = this.t;
           if (this.pendingLine) { this.say(this.pendingLine, 4); this.pendingLine = null; }
           this.onEvent && this.onEvent('up', this);
