@@ -37,6 +37,8 @@ const FAM = (n) => `./assets/family/${n}.glb`;
 export function buildTewkesRoad(scene) {
   const B = { x0: -13, x1: 13.5, z0: -17, z1: 17 };
   const k = new Kit(scene, { ...B, y1: 9 });
+  if (/[?&]audit=1/.test(location.search)) { const rec = window.__boxes = [], b0 = k.box.bind(k);
+    k.box = (w, h, d, x, y, z, color, opts = {}) => { const st = (new Error().stack || '').split('\n').slice(2).find(l => /tewkes_(rooms|garden|house|street|furn)\.js/.test(l)) || ''; if (Math.min(w, h, d) > 0.015 && !(opts && opts.rot && (opts.rot[0] || opts.rot[2]))) { const ry = opts && opts.rot ? opts.rot[1] : 0, c = Math.abs(Math.cos(ry)), s2 = Math.abs(Math.sin(ry)), hx = (c * w + s2 * d) / 2, hz = (s2 * w + c * d) / 2; rec.push({ x0: x - hx, x1: x + hx, y0: y - h / 2, y1: y + h / 2, z0: z - hz, z1: z + hz, site: st.trim().replace(/^at /, '').replace(/https?:\/\/[^/]+\//, '').replace(/\?v=[^:]*/, '') }); } return b0(w, h, d, x, y, z, color, opts); }; }
   const Q = new Quads(scene), fl = new FairyLights(k), photos = [];
   const R = (x0, z0, x1, z1, h, y, color, opts) => k.box(Math.abs(x1 - x0), h, Math.abs(z1 - z0), (x0 + x1) / 2, y ?? h / 2, (z0 + z1) / 2, color, opts);
   const PI = Math.PI, LAMPC = 0xffe6b8;
@@ -323,7 +325,10 @@ export function buildTewkesRoad(scene) {
     room.nav = new NavGrid(room); const tsp = room.nav.sampleSpots(160).filter(q => room.inRoam(q.x, q.y)); room.tommySpots = tsp.length >= 12 ? tsp.slice(0, 40) : room.nav.sampleSpots(30);
     room.scale = SC; room.world = world; }
   room.loose = looseList;
-  wireDoors(room, [...(RM.doors || []), ...(G.doors || [])]);      // (the fridge's door, Grandad's shed door: tap them, or grab them in VR)
+  wireDoors(room, [...(RM.doors || []), ...(G.doors || [])]);
+  for (const d of room.doors) { const f0 = d.follow.bind(d); d.follow = (p) => f0({ x: p.x / SC, y: p.y, z: p.z / SC }); }   // (a hand in VR is in world space; the door's hinge is in the scaled group's)
+  // (for the overlap audit: ?audit=1 records where every solid box came from)
+      // (the fridge's door, Grandad's shed door: tap them, or grab them in VR)
   return room;
 }
 

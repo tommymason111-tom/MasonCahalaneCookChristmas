@@ -151,7 +151,7 @@ export function buildHouse(C) {
     const w = o.a1 - o.a0, mid = (o.a0 + o.a1) / 2, B = (bw, bh, bd, a, y, off, cl) => o.ax === 'x' ? k.box(bw, bh, bd, a, y, o.c + off, cl) : k.box(bd, bh, bw, o.c + off, y, a, cl);
     B(w + 0.12, 0.05, 0.16, mid, o.y0 - 0.03, -inside * (t / 2 + 0.06), front ? 0xf4f2ec : 0x9a4a32);      // the outside sill (red tiles round the back)
     if (!front) for (let i = 0; i < Math.round(w / 0.16); i++) B(0.15, 0.012, 0.165, o.a0 + 0.08 + i * (w / Math.round(w / 0.16)), o.y0 - 0.001, -inside * (t / 2 + 0.06), 0x6a2a1a);
-    { const bd = o === WIN.sink ? 0.1 : 0.2; B(w + 0.1, 0.025, bd, mid, o.y0 - 0.0125, inside * (t / 2 - 0.02 + bd / 2), WHITE); }      // the window board (a narrow one over the sink, behind the tap)
+    { const bd = o === WIN.sink ? 0.1 : o === WIN.ens ? 0.06 : 0.2; B(w + 0.1, 0.025, bd, mid, o.y0 - 0.0125, inside * (t / 2 - 0.02 + bd / 2), WHITE); }      // the window board (a narrow one over the sink, behind the tap)
     if (blinds) { const bh = (o.y1 - o.y0 + 0.12) * blinds, off = inside * (t / 2 + 0.11);
       const P = o.ax === 'x' ? [mid, o.y1 + 0.06 - bh / 2, o.c + off] : [o.c + off, o.y1 + 0.06 - bh / 2, mid]; Q.add(blindMat, w + 0.12, bh, P[0], P[1], P[2], o.ax === 'x' ? 0 : PI / 2, 0, 0);
       B(w + 0.16, 0.05, 0.06, mid, o.y1 + 0.08, inside * (t / 2 + 0.11), 0xf0ece0); }
