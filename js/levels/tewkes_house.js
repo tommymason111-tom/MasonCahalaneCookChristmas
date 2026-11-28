@@ -241,9 +241,12 @@ export function buildHouse(C) {
   // just under the conservatory-style roof (three white panes a side), the hipped polycarbonate roof over it
   { const TOP = 2.3, WY0 = 1.74, WY1 = 2.22, x0 = W, x1 = XDK;
     const side = (axis, c, a0, a1, dir) => { const len = a1 - a0, m = (a0 + a1) / 2, B = (w, h, d, a, y, cl, o = 0, opts) => axis === 'x' ? k.box(w, h, d, a, y, c + o, cl, opts) : k.box(d, h, w, c + o, y, a, cl, opts);
-      B(len, TOP, 0.14, m, TOP / 2, WHITE, 0, { collide: true });                                                                                        // (solid to the roof: no strip of high windows)
-      for (let i = 0; i < Math.round(len / 0.6); i++) B(0.008, TOP - 0.2, 0.01, a0 + (i + 0.5) * len / Math.round(len / 0.6), TOP / 2 + 0.05, 0xdcdcd8, -dir * 0.075);      // the panels' joints outside
-      B(len - 0.02, TOP - 0.008, 0.008, m, TOP / 2, 0xe6d2ba, dir * 0.074); B(len - 0.02, 0.13, 0.02, m, 0.07, SKIRT, dir * 0.08);                                   // inside: beige-peach, skirting
+      B(len, WY0, 0.14, m, WY0 / 2, WHITE, 0, { collide: true }); B(len, TOP - WY1, 0.14, m, (TOP + WY1) / 2, WHITE);
+      for (let i = 0; i < Math.round(len / 0.6); i++) B(0.008, WY0 - 0.2, 0.01, a0 + (i + 0.5) * len / Math.round(len / 0.6), WY0 / 2 + 0.05, 0xdcdcd8, -dir * 0.075);      // the panels' joints outside
+      B(len - 0.02, WY0 - 0.008, 0.008, m, WY0 / 2, 0xe6d2ba, dir * 0.074); B(len - 0.02, 0.13, 0.02, m, 0.07, SKIRT, dir * 0.08);                                   // inside: beige-peach, skirting
+      B(len, 0.03, 0.2, m, WY0 + 0.015, WHITE, dir * 0.03);                                                                                                      // the window board
+      for (let i = 0; i < 3; i++) { const a = a0 + len * (i + 0.5) / 3; Q.add(glassMat, len / 3 - 0.08, WY1 - WY0 - 0.06, axis === 'x' ? a : c, (WY0 + WY1) / 2, axis === 'x' ? c : a, axis === 'x' ? 0 : PI / 2); }
+      for (let i = 0; i <= 3; i++) B(0.07, WY1 - WY0, 0.1, a0 + len * i / 3, (WY0 + WY1) / 2, WHITE); B(len, 0.05, 0.1, m, WY0 + 0.025, WHITE); B(len, 0.05, 0.1, m, WY1 - 0.025, WHITE);
       k.blockers.push(axis === 'x' ? { x0: a0, x1: a1, z0: c - 0.08, z1: c + 0.08, y1: TOP, hard: true } : { x0: c - 0.08, x1: c + 0.08, z0: a0, z1: a1, y1: TOP, hard: true }); };
     // the garden side: the white uPVC conservatory glazing on its panelled dwarf wall, vertical blinds (as it always was); the left side: the high windows
     const sideGlass = (axis, c, a0, a1, dir) => { const DW = 0.62; { const len = a1 - a0, n = Math.max(2, Math.round(len / 0.72)), pw = len / n, B = (w, h, d, a, y, cl, o = 0) => axis === 'x' ? k.box(w, h, d, a, y, c + o, cl, { collide: true }) : k.box(d, h, w, c + o, y, a, cl, { collide: true });
@@ -260,6 +263,9 @@ export function buildHouse(C) {
     const CR = hipRoof(Q, k, polyMat, { x0: x0 - 0.12, x1: x1 + 0.12, z0: ZDN - 0.12, z1: ZDU, y: TOP + 0.02, p: 0.42, ov: 0.12, axis: 'z', ends: { z1: 'open' }, edges: { x0: true, x1: true, z0: false, z1: false }, ridgeCol: WHITE, fascia: WHITE, tile: 1.2 });
     const xm = (x0 + x1) / 2; k.cyl(0.03, 0.05, 0.4, xm, CR.top + 0.2, ZDN - 0.12 + (x1 - x0 + 0.24) / 2, WHITE, 8); k.parts.push(part(new THREE.SphereGeometry(0.05, 8, 6), WHITE, [xm, CR.top + 0.42, ZDN - 0.12 + (x1 - x0 + 0.24) / 2]));
     for (let i = 1; i < 5; i++) { const z = ZDN + (ZDU - ZDN) * i / 5, h = CR.height(xm, z); for (const s of [-1, 1]) stick(k, new THREE.Vector3(xm + s * ((x1 - x0) / 2 + 0.1), TOP + 0.04, z), new THREE.Vector3(xm, h + 0.02, z), 0.02, 0.02, WHITE, 4); }
+    // the end against the house (the utility wall): filled in up to the roof, so there's no gap to the sky over the end wall
+    { const sh = new THREE.Shape(); sh.moveTo(x0 - 0.12, TOP); sh.lineTo(x1 + 0.12, TOP); sh.lineTo(xm, CR.top + 0.02); sh.closePath();
+      for (const [dz, ry] of [[-0.06, PI], [0.0, 0]]) { const g = new THREE.ShapeGeometry(sh); if (ry) { g.rotateY(PI); g.translate(2 * xm, 0, 0); } k.parts.push(part(g, 0xe6d2ba, [0, 0, ZDU - IT / 2 + dz])); } }
     out.consTop = CR.top; }
 
   // ======================================================== THE GARDEN ROOM (white vertical cladding, a flat roof, the awning off its deck side)

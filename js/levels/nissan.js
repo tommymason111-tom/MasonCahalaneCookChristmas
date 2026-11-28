@@ -82,6 +82,8 @@ export function nissan(scene, k, x, z, ry, { color = 0xaeb2b8, plate = 'JOAN 1',
     put(trim, new THREE.BoxGeometry(0.1, 0.02, 0.02), 0xff9a20, [s * (W / 2 + 0.13), 1.02, 0.85]);
     put(trim, new THREE.BoxGeometry(0.05, 0.08, 2.0), 0x1d1e20, [s * (W / 2 - 0.02), 0.3, -0.06]);
   }
+  // the number-plate holders (the plates sit on them, never in the air)
+  for (const [y, zz] of [[0.47, 1.905], [0.7, -1.905]]) put(trim, new THREE.BoxGeometry(0.55, 0.135, 0.04), 0x1a1b1c, [0, y, zz]);
   // wipers resting at the bottom of the windscreen, the aerial on the roof
   for (const s of [-0.3, 0.32]) put(trim, new THREE.BoxGeometry(0.55, 0.015, 0.02), 0x0f1011, [s, 0.99, 0.88], [0, 0.1, 0]);
   put(trim, new THREE.CylinderGeometry(0.008, 0.012, 0.22, 6), 0x111111, [0, 1.56, -1.15], [-0.5, 0, 0]);

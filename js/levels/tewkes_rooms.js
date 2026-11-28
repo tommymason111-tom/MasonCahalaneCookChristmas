@@ -32,6 +32,17 @@ export function buildRooms(C, H) {
   const tb = (tex, w, h, d, x, y, z, tile = 0.5, opts = {}) => k.texBox(w, h, d, x, y, z, tex, { tile, ...opts });
   const iL = (c, t, d) => c + d * t / 2;
   const seatMark = () => k.seats.length, take = (m0) => k.seats.slice(m0);
+  // a chest of drawers / bedside that OPENS (each drawer slides out, clothes folded in it), its back to a wall, facing f
+  const CLOTHES = [0xf4f0e6, 0x2a3a5a, 0xc62828, 0x6a8ab8, 0x3a3a3a, 0xe8b8c8, 0xd8c8a8];
+  const openDrawers = (x, z, f, { w = 0.8, d = 0.45, h = 0.8, col = 0xf6f6f2 } = {}) => { const F = frame(k, x, z, f), sh = (c2) => new THREE.Color(c2).multiplyScalar(0.85).getHex();
+    F.b(w, h - 0.06, 0.016, 0, 0.06 + (h - 0.06) / 2, -d / 2 + 0.008, col); for (const sx of [-1, 1]) F.b(0.018, h - 0.06, d, sx * (w / 2 - 0.009), 0.06 + (h - 0.06) / 2, 0, col);
+    F.b(w + 0.02, 0.025, d + 0.02, 0, h + 0.0125, 0, sh(col)); F.b(w - 0.04, 0.06, d - 0.04, 0, 0.03, 0, sh(sh(col))); F.b(w - 0.036, 0.012, d - 0.02, 0, 0.066, 0, 0xf2efe6);
+    F.block(w, d, h, { soft: w <= 0.8 }); F.collide(w, d, h - 0.01, h + 0.025);
+    const n = 3, dh = (h - 0.08) / n; out.doors = out.doors || [];
+    for (let i = 0; i < n; i++) { const y = 0.07 + dh * (i + 0.5), [fx, fz] = F.at(0, d / 2 + 0.012);
+      out.doors.push(new SlideDrawer(C.scene, { name: 'a drawer', at: [fx, y, fz], out: [Math.sin(f), Math.cos(f)], w: w - 0.04, h: dh - 0.01, d: d - 0.05, col: new THREE.Color(col).multiplyScalar(1.0).getHex(), panel: sh(col), knob: BRASS, look: 'plain',
+        contents: (add, b) => { for (let j = 0; j < Math.max(1, Math.floor(b.w / 0.16)); j++) for (let m2 = 0; m2 < 2; m2++) add(new THREE.BoxGeometry(0.14, 0.035, b.d * 0.42), CLOTHES[(i * 3 + j * 2 + m2) % CLOTHES.length], [-b.w / 2 + 0.08 + j * 0.16, b.y + 0.018 + m2 * 0.036, b.zc + (m2 ? 0.02 : -0.03)]); } })); }
+    return F; };
   const pendant = (x, z, { col = 0xf8f4ea, drop = 0.35, light = 2.4, dist = 6.5, glow = LAMPC } = {}) => { k.cyl(0.05, 0.05, 0.03, x, CEIL - 0.015, z, WHITE, 10); k.cyl(0.006, 0.006, drop, x, CEIL - drop / 2, z, 0xeeeeee, 4);
     k.parts.push(part(sph(0.07, 10, 8), col, [x, CEIL - drop - 0.05, z])); k.lamp(x, CEIL - drop - 0.05, z, glow, 0.05); if (light) k.light(x, CEIL - drop - 0.2, z, 0xffe8c8, light, dist); };
   const out = {};
@@ -366,14 +377,14 @@ export function buildRooms(C, H) {
       k.box(bw + 0.22, 1.3, 0.13, BX2, 0.65 + 0.1, bz0 + 0.065, 0x1a1a1c); k.box(bw + 0.26, 0.08, 0.15, BX2, 1.42, bz0 + 0.075, 0x141416);      // the chunky faux-leather headboard, buttoned
       for (let i = 0; i < 7; i++) for (let j = 0; j < 3; j++) k.parts.push(part(sph(0.014, 6, 4), 0x0a0a0a, [BX2 - bw / 2 + 0.08 + i * (bw - 0.16) / 6 + (j % 2) * 0.1, 0.8 + j * 0.18, bz0 + 0.133]));
       k.blockers.push({ x0: BX2 - bw / 2 - 0.04, x1: BX2 + bw / 2 + 0.04, z0: bz0, z1: bz1 + 0.04, y1: 0.62 }); for (const s2 of [-1, 1]) k.seats.push({ x: BX2 + s2 * 0.35, z: bz1 - 0.2, yaw: 0, h: 0.62 });
-      for (const sx of [-1, 1]) drawers(k, BX2 + sx * (bw / 2 + 0.33), bz0 + 0.38, 0, { w: 0.5, d: 0.42, h: 0.62, col: 0xf6f6f2 });
+      for (const sx of [-1, 1]) openDrawers(BX2 + sx * (bw / 2 + 0.33), bz0 + 0.38, 0, { w: 0.5, d: 0.42, h: 0.62, col: 0xf6f6f2 });
       { const ox = BX2, oz = bz1 + 0.27; R(ox - 0.6, oz - 0.2, ox + 0.6, oz + 0.2, 0.42, 0.21, 0x6a6c72, { collide: true }); k.box(1.22, 0.06, 0.42, ox, 0.44, oz, 0x7a7c82); k.blockers.push({ x0: ox - 0.62, x1: ox + 0.62, z0: oz - 0.22, z1: oz + 0.22, y1: 0.47, soft: true }); k.seats.push({ x: ox, z: oz, yaw: 0, h: 0.47 }); }   // a padded ottoman at the foot
       for (const sx of [-1, 1]) { const lx = BX2 + sx * (bw / 2 + 0.33), lz = bz0 + 0.32; k.cyl(0.07, 0.08, 0.03, lx, 0.655, lz, 0xd8d0c0, 12); k.cyl(0.012, 0.012, 0.24, lx, 0.79, lz, CHROME, 6); k.cyl(0.08, 0.13, 0.17, lx, 0.97, lz, 0xf4ecd8, 12); k.lamp(lx, 0.94, lz, 0xffe6b8, 0.04); } }
     // the yellow pinch-pleat curtains on a chrome pole over the blinds
     { const za = WIN.bed2.a0 - 0.35, zb = WIN.bed2.a1 + 0.35, xf = x1 - 0.22; { const g = new THREE.CylinderGeometry(0.015, 0.015, zb - za, 8); g.rotateX(PI / 2); k.parts.push(part(g, CHROME, [xf, 2.25, (za + zb) / 2])); }
       for (const [z, s2] of [[za + 0.2, 1], [zb - 0.2, -1]]) for (let i = 0; i < 5; i++) k.box(0.06 + (i % 2) * 0.03, 1.85, 0.08, xf - 0.02 - (i % 2) * 0.02, 1.27, z - s2 * 0.16 + s2 * i * 0.07, i % 2 ? 0xf2e2a0 : 0xe6d488); }
     // a white chest of drawers on the hall wall with a mirror over it, a vase of winter flowers, a little Christmas card
-    { const cx = 2.4; drawers(k, cx, z1 - 0.26, PI, { w: 1.25, d: 0.5, h: 0.9, col: 0xf6f6f2 }); Q.add(new THREE.MeshLambertMaterial({ map: TX.mirrorTex() }), 0.6, 0.7, cx, 1.45, z1 - 0.012, PI); k.box(0.66, 0.76, 0.02, cx, 1.45, z1 - 0.004, 0xd8d8dc);
+    { const cx = 2.4; openDrawers(cx, z1 - 0.26, PI, { w: 1.25, d: 0.5, h: 0.9, col: 0xf6f6f2 }); Q.add(new THREE.MeshLambertMaterial({ map: TX.mirrorTex() }), 0.6, 0.7, cx, 1.45, z1 - 0.012, PI); k.box(0.66, 0.76, 0.02, cx, 1.45, z1 - 0.004, 0xd8d8dc);
       loose('object', "a vase of winter flowers", 0.9, () => { k.cyl(0.05, 0.04, 0.22, cx - 0.25, 1.04, z1 - 0.2, 0xe8f0f4, 10); for (let i = 0; i < 5; i++) k.parts.push(part(sph(0.03, 8, 6), [0xc62828, 0xf4f4f4, 0xc62828, 0x2e7d32, 0xf4f4f4][i], [cx - 0.25 + Math.cos(i * 1.3) * 0.05, 1.2 + (i % 2) * 0.04, z1 - 0.2 + Math.sin(i * 1.3) * 0.05])); });
       k.label('card', 0.11, 0.15, [cx + 0.2, 0.99, z1 - 0.2], [0, PI + 0.2, 0], { tex: TX.cardTex(4) }); k.spawns.push(new THREE.Vector3(cx + 0.05, 0.96, z1 - 0.22)); }
     wsign('z', x1, -1, -2.75, 1.55, 0.4, 0.26, 'SPARE ROOM. TOWELS ON THE BED. WI-FI PASSWORD: NAN1234 (JIMMY SET IT UP)', { bg: '#fffaf0', fg: '#2a2a2a', border: '#c8a050', size: 40 });
