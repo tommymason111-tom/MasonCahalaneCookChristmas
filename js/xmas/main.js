@@ -16,7 +16,7 @@ import { mergeMaterialGroups, atlasSigns } from '../perf.js';
 import * as quality from '../quality.js';
 import { buildSandyBay } from '../levels/sandybay.js';
 import { buildTewkesRoad } from '../levels/tewkes.js';
-import { FAMILY, FAMILY_IDS, TEAMS } from './family.js';
+import { FAMILY, FAMILY_IDS, TEAMS, HIT_BY } from './family.js';
 import { addChristmasFood, XMAS_SPREAD, SWEETS } from './xfood.js';
 import { Hangry, Fling } from './games.js';
 import { Hud } from './hud.js';
@@ -88,6 +88,8 @@ FAMILY_IDS.filter(id => id !== ME).forEach((id, i) => {
   const s = spots[i % Math.max(1, spots.length)] || { x: room.start.x + i * 0.6, y: room.start.z - 2 };
   const c = new SquadMember(scene, room, physics, id, [s.x, s.y, Math.random() * 6], gameStub);
   c.fam = FAMILY[id];
+  // (they react to whoever's hitting them: you)
+  const hb = HIT_BY[id] && HIT_BY[id][ME]; if (hb && hb.length) { c.banks = { ...c.banks, hit: hb.concat(c.banks.hit || []).slice(0, hb.length + 1), slap: hb }; }
   cast.push(c);
 });
 const who = (id) => cast.find(c => c.id === id) || null;

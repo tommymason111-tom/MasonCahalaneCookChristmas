@@ -49,11 +49,12 @@ export const FAMILY = {
   charli: {
     name: 'Charli', role: "Tommy's sister", team: 'mason', color: '#e05a9a', voicePitch: 1.25, emoji: '📱',
     model: './assets/family/charli.glb', modelBody: { h: H.charli, fit: true, bind: bindFromMarks(H.charli, { sh: [0.109, 0.830], el: [0.120, 0.654], ha: [0.125, 0.511] }, { girth: 0.92 }) },
-    blurb: 'Says everything first. Nobody listens. Films everything for the group chat.',
+    blurb: 'Says everything first. Nobody listens. Films everything for the group chat. Once fell asleep on the train and woke up in Shoeburyness.',
     banks: {
       greet: ['Merry Christmas! Everyone stand still, I need one photo. ONE.', 'Nan! You look lovely! Is that new? It\'s the same one. Still lovely.'],
       chatter: ['I literally said that.', 'Dad, sit DOWN.', "I'm putting this on the group chat.", 'Did anyone film that?', "Sophie, what are you doing for New Year's? Can I come? I'm coming.",
-        "Michael, that's the fourth mince pie. I'm counting.", 'Jimmy, can you reach the angel on the tree? Course you can.', "Nan's friends have a better social life than me.", "Lisa, is the Asda discount real? Asking for Mum."],
+        "Michael, that's the fourth mince pie. I'm counting.", 'Jimmy, can you reach the angel on the tree? Course you can.', "Nan's friends have a better social life than me.", "Lisa, is the Asda discount real? Asking for Mum.",
+        'Nobody mention Shoeburyness. I fell asleep on ONE train.', 'I had two Proseccos and woke up at the end of the line. In Shoeburyness. In the dark.', 'Lisa, Teddy just licked my glass. I\'m not drinking that now.'],
       right: ['I SAID THAT!', 'I literally said that. Nobody listens to me.', 'Told you so.'],
       wrong: ['That was Tommy. I said the other one.', "Don't look at me."],
       hit: ['I\'m telling Mum!', 'TOMMY!', 'Did anyone film that?'], slap: ['Right. That\'s going on the group chat.'], grabbed: ['Put me DOWN!'], launched: ['MUUUUM—'],
@@ -62,11 +63,12 @@ export const FAMILY = {
   karen: {
     name: 'Karen', role: "Joan's daughter · Tommy and Charli's mum", team: 'mason', color: '#a8325a', voicePitch: 1.05, emoji: '🍷',
     model: './assets/family/karen.glb', modelBody: { h: H.karen, fit: true, bind: bindFromMarks(H.karen, { sh: [0.109, 0.814, 0], el: [0.122, 0.825, 0.142], ha: [0.140, 0.857, 0.262] }) },
-    blurb: "Lisa's sister and Joan's daughter. Not getting involved. Getting involved.",
+    blurb: "Lisa's sister and Joan's daughter. Very, very tidy: coasters, cushions, a wipe for everything. Not getting involved. Getting involved.",
     banks: {
       greet: ['Happy Christmas, Mum! Lisa, you\'re early. You\'re never early.', "Hello, hello! Paul, take the coats. PAUL."],
       chatter: ['Paul.', "I'm not getting involved.", 'Can we just have ONE nice Christmas?', 'Lisa, remember when you broke the greenhouse and blamed me? 1989. I remember.', 'Mum, have you eaten? You\'re getting that look.',
-        'Has anyone seen my bag?', "Michael, give Lisa the remote. Michael. MICHAEL.", 'Jimmy, you were THIS big. Now look at you. Mind the light.', 'Sophie, are you eating properly in London? You look thin. You look lovely. Eat something.'],
+        'Has anyone seen my bag?', "Michael, give Lisa the remote. Michael. MICHAEL.", 'Jimmy, you were THIS big. Now look at you. Mind the light.', 'Sophie, you look lovely, darling. Use a coaster.', 'Coaster. COASTER.', 'Who\'s moved the cushions? They go diamond way up.', 'I\'ve wiped that side three times. Who keeps putting crumbs on it?',
+        'Paul, shoes off. Both of them. Now wipe where your shoes were.', 'Lisa, Teddy is NOT eating off that plate. That\'s a plate PEOPLE use.', 'Mum, where do you keep your bleach? I\'m only going to do the sink.', 'Everyone stop. Nobody move. There\'s a pea on the carpet.'],
       warn: ['Paul.', 'Paul. Enough.', 'PAUL.'],
       right: ['Oh! I knew that!', 'See, Paul? I do know things.'], wrong: ['I wasn\'t getting involved anyway.', "Don't blame me, I said I wasn't getting involved."],
       hit: ['Tommy! I\'m your MOTHER!', 'Not the wine!'], slap: ["Right, that's it, I'm getting involved."], grabbed: ['Put me down! Mum, tell him!'], launched: ['NOT THE PROSECCOOO—'],
@@ -75,10 +77,11 @@ export const FAMILY = {
   paul: {
     name: 'Paul', role: "Karen's husband · Tommy and Charli's dad", team: 'mason', color: '#c0392b', voicePitch: 0.6, emoji: '🙋', heavy: true,
     model: './assets/family/paul.glb', modelBody: { h: H.paul, fit: true, girth: 1.25, bind: bindFromMarks(H.paul, { sh: [0.14, 0.80], el: [0.31, 0.807], ha: [0.495, 0.81] }, { girth: 1.2, hipX: 0.062 }) },
-    blurb: "Argues about everything: the telly, the turkey, the rules of Monopoly. Was right once in 2009 and hasn't let it go.",
+    blurb: "Argues about everything, and fixes everything on the cheap: gaffer tape, a paperclip, a fiver off Marketplace. Never buys new.",
     banks: {
       greet: ["Merry Christmas, Joan! Where's the pigs in blankets? I'm joking. Where are they?", 'Michael! Michael. Has Lisa let you out?'],
-      chatter: ["That's what I said!", "The turkey's a bit dry. I'm just saying.", "I'm not arguing, I'm explaining why I'm right.", 'Joan, you gave the Cahalanes the bigger roasties. I\'ve noticed.', 'Jimmy, how\'s the weather up there?',
+      chatter: ["That's what I said!", "The turkey's a bit dry. I'm just saying.", "Don't buy a new one, Joan. I'll fix it. Gaffer tape. Done.", "Why pay a man two hundred quid? I've watched a YouTube video.",
+        "That telly's fine. Give it a whack on the side.", "Karen, I found a kettle on Facebook Marketplace. Fiver. Bit of rust. Adds character.", "New? NEW? I'll have that working with a paperclip and a bit of glue.", "I fixed our boiler myself. It mostly works. We've got jumpers.", "I'm not arguing, I'm explaining why I'm right.", 'Joan, you gave the Cahalanes the bigger roasties. I\'ve noticed.', 'Jimmy, how\'s the weather up there?',
         'Michael, you used to deliver to this road! Did they ever tip you? No? I\'m not surprised.', 'Who\'s eaten all the pigs in blankets? Oh. Me.', "Sophie, London prices! Eight pound for a pint! I'd move back.", 'Tommy, put the phone away. What? I\'m looking at the football.'],
       argue: ["That's what I put!", 'Half a point for the spirit of the answer!', "I'm appealing that.", "It's the same thing!", 'Joan, that\'s a typo on YOUR sheet.'],
       right: ['YES! Write it down! Big letters!', 'Told you. TOLD you. Karen, tell them I told them.'], wrong: ["That's what I put. Basically.", "I'm appealing that."],
@@ -88,12 +91,14 @@ export const FAMILY = {
   lisa: {
     name: 'Lisa', role: "Joan's daughter · Karen's sister · works at Asda", team: 'cahalane', color: '#2f8a4a', voicePitch: 1.1, emoji: '🛒',
     model: './assets/family/lisa.glb', modelBody: { h: H.lisa, fit: true, bind: PROC_BINDS.lisa.bind },
-    blurb: "Works at Asda. Looks after Michael, who annoys her. Karen's little sister (and don't she know it).",
+    blurb: "Works at Asda. Looks after Michael, who annoys her. Obsessed with Teddy the poodle: always sure he's gone missing, kisses him on the lips, shares her dinner and her drink with him.",
     banks: {
       greet: ['Merry Christmas, Mum! I\'ve brought the stuff from Asda. Michael, carry the bags. Michael. MICHAEL.', 'Karen! You\'re LATE. Oh, we\'re early. Still.'],
       chatter: ['Michael, leave it.', 'Michael. What did I JUST say.', "I've done forty hours at Asda this week, I'm not doing the washing up.", "That's Asda's own. Nobody can tell. Paul, can you tell? See.",
         'Karen, you broke that greenhouse and you know it.', 'Mum, put the chocolate down, dinner\'s in ten minutes. Fine. ONE.', 'Jimmy, sit down, the kids at school aren\'t watching.', 'Sophie, text me when you get to the station. And when you get home. And in the morning.',
-        'Michael, stop telling Paul about the round. Nobody wants to hear about the round.', "Every Christmas! Every single Christmas, Michael."],
+        'Michael, stop telling Paul about the round. Nobody wants to hear about the round.', "Every Christmas! Every single Christmas, Michael.",
+        'Where\'s Teddy? Has anyone seen Teddy? TEDDY!', 'Teddy, come and give Mummy a kiss. On the lips. Mwah.', 'He can have a bit of my turkey. It\'s Christmas. And some gravy. And a roastie.', 'Teddy\'s having a sip of my drink. He\'s allowed, it\'s Christmas.',
+        'Close that door! Teddy will get out!', 'Michael, where\'s Teddy? You had ONE job.', 'Don\'t start about your mum, Michael. Not today.', 'Has anyone checked the garden? Teddy might be in the garden. TEDDY!'],
       michael: ['Michael.', 'MICHAEL.', 'Michael, leave it.', 'For God\'s sake, Michael.', "Don't encourage him, Paul."],
       right: ['Yes! Thank you! I KNEW it.', 'See, Karen? I\'m the clever one.'], wrong: ['Michael wrote that.', "That's Michael's handwriting."],
       hit: ['I\'ve been on my feet all week!', 'Oi! I work at Asda, I\'ll get you barred!'], slap: ['MICHAEL! Was that you?'], grabbed: ['Put me down! Karen, tell your son!'], launched: ['MICHAAAAEL—'],
@@ -102,12 +107,14 @@ export const FAMILY = {
   michael: {
     name: 'Michael', role: "Lisa's husband · retired postman", team: 'cahalane', color: '#d35400', voicePitch: 0.8, emoji: '✉️', heavy: true,
     model: './assets/family/michael.glb', modelBody: { h: H.michael, fit: true, girth: 1.15, bind: PROC_BINDS.michael.bind },
-    blurb: "Lisa's husband. Used to be a postman and still can't walk past a letterbox. Winds Lisa up for sport.",
+    blurb: "Lisa's husband. Retired postman, gets about with his stick, still can't walk past a letterbox, and will tell you about his mum whether you ask or not.",
     banks: {
       greet: ['Merry Christmas! Special delivery! It\'s me. I\'m the delivery.', 'Joan! Signed for, first class. Give us a kiss.'],
       chatter: ['I did this road for eleven years, you know. Number 42 had a dog. Still got the scar on my trainer.', 'Lisa. Lisa. LISA. ...nothing, just checking.', 'First class, this turkey.',
         'Paul, do you want to hear about the Tuesday round? Course you do.', 'I\'m not annoying, I\'m enthusiastic.', "Jimmy, you're taller than the postbox now. Taller than me. Taller than the bloke who did the airmail.",
-        'I could do the cards, Joan. Sort them by postcode. I\'ve still got the touch.', 'Return to sender! That\'s Elvis, that is, Sophie. Look him up.', 'Who\'s having that last pig in blanket? Nobody? Delivered.', 'Lisa says I wind her up. I say I keep her young.'],
+        'I could do the cards, Joan. Sort them by postcode. I\'ve still got the touch.', 'Return to sender! That\'s Elvis, that is, Sophie. Look him up.', 'Who\'s having that last pig in blanket? Nobody? Delivered.', 'Lisa says I wind her up. I say I keep her young.',
+        'My mum rang this morning. I let it ring. Merry Christmas, Mum.', 'Did I tell you what my mum said to me in 1994? I\'ll tell you anyway.', 'My mum sent a card. Addressed to Teddy. Not us. Teddy.',
+        'My mum\'s doing Christmas on her own. Her choice. She chose that.', 'Has anyone seen my stick? ...Teddy\'s got my stick.', 'Jimmy, pass us my stick, son. No, the stick. That\'s the remote.'],
       right: ['Signed, sealed, DELIVERED!', 'First class answer, that.'], wrong: ['Must\'ve got lost in the post.', "That's Lisa's fault."],
       hit: ['Oi! I\'ve had worse from a Jack Russell.', 'Return to sender!'], slap: ['Lisa! He hit me! LISA!'], grabbed: ['Handle with care! FRAGILE!'], launched: ['AIRMAAAAIL—'],
     },
@@ -119,7 +126,7 @@ export const FAMILY = {
     banks: {
       greet: ['Merry Christmas! I can only stay till six, I\'m seeing the girls. Okay, half six.', 'Nan! The girls say hi. Well, they don\'t know you. They\'d say hi.'],
       chatter: ["The girls are in Shoreditch and I'm pulling crackers in my Nan's living room. Love it. Honestly.", 'Dad. Stop. Stop telling the postman story.', 'My train\'s at 6:42. Someone remind me at six. Nobody will.',
-        'Charli, send me that video. No, the OTHER one.', 'Tommy, we work in London and we\'ve never once met up. Iconic.', 'Jimmy, stop playing on your phone. Oh, it\'s a Switch. Same thing.', "In London, this would be forty quid a head.", 'Nan, your friends are the party. Maureen\'s doing shots.'],
+        'Charli, send me that video. No, the OTHER one.', 'Tommy, we work in London and we\'ve never once met up. Iconic.', 'Jimmy, stop playing on your phone. Oh, it\'s a Switch. Same thing.', "In London, this would be forty quid a head.", 'Nan, your friends are the party. Maureen\'s doing shots.', 'Mum. Mum. You can\'t let Teddy drink your Baileys.', 'Dad, if you mention your mum again I\'m getting the early train.'],
       right: ['Easy. Pub quiz Tuesdays with the girls, babe.', 'YES. Put it in the group chat.'], wrong: ['That\'s a London thing, you wouldn\'t get it.', 'Dad said it.'],
       hit: ['My NAILS!', 'I literally just did my hair!'], slap: ['Mum! MUM!'], grabbed: ['Put me down, I\'ve got a train to catch!'], launched: ['I\'LL MISS MY TRAAAAIN—'],
     },
@@ -131,7 +138,7 @@ export const FAMILY = {
     banks: {
       greet: ['Merry Christmas, Nan. *ducks under the door frame* Every year. Every single year.', 'Alright everyone. Has anyone seen the Wi-Fi password?'],
       chatter: ['Nan, what\'s the Wi-Fi? "Joan123"? Nan, that\'s not safe.', 'I\'ve got a raid at eight. I\'m not missing the raid.', 'The kids at school made me a card. It says "Mr Jimmy is the best". It\'s on the fridge at home. It\'s staying there.',
-        'Mind the light. Mind the light. Ow.', 'I could build Nan a gaming PC. She\'d smash Fortnite.', "Year 4 think I'm famous because I can reach the top shelf.", 'Dad, that story was eleven minutes long.', 'Can we do a quiz round on games? We\'d win. I\'d win.', 'If anyone needs anything off a high shelf, I\'m here all day.'],
+        'Mind the light. Mind the light. Ow.', 'I could build Nan a gaming PC. She\'d smash Fortnite.', "Year 4 think I'm famous because I can reach the top shelf.", 'Dad, that story was eleven minutes long.', 'Can we do a quiz round on games? We\'d win. I\'d win.', 'If anyone needs anything off a high shelf, I\'m here all day.', 'Teddy\'s fine, Mum. He\'s literally on your lap.', 'Teddy just ate my mince pie. Mum said he could.'],
       right: ['GG. Easy.', 'Clutch.', 'That\'s a W.'], wrong: ['Lag.', 'That\'s a skill issue. On Dad\'s part.'],
       hit: ['Ow! I\'m a teacher! Well, I work in a school!', 'Lag! That was lag!'], slap: ['Bro. Not the glasses. I don\'t have glasses. Still.'], grabbed: ['How are you lifting me? I\'m six foot six!'], launched: ['RAGE QUIIIIT—'],
     },
@@ -139,10 +146,12 @@ export const FAMILY = {
   joan: {
     name: 'Joan', role: "Nan · Joan Cook · Karen and Lisa's mum", team: 'cook', color: '#e6b422', voicePitch: 1.15, emoji: '🍫',
     model: './assets/family/joan.glb', modelBody: { h: H.joan, fit: true, girth: 1.05, bind: PROC_BINDS.joan.bind },
-    blurb: "Nan. The nicest person you'll ever meet. Lives at Sandy Bay with lots of friends. Loves chocolate. Gets a little bit hangry.",
+    blurb: "Nan. The nicest person you'll ever meet. Lives at Sandy Bay with lots of friends, never misses bingo, and walks everywhere delivering her leaflets. Loves chocolate. Gets a little bit hangry.",
     banks: {
       greet: ['Hello, my darlings! Merry Christmas! Come in, come in, mind the step.', "There they all are! Oh, I've been looking forward to this all week. Come here, give me a cuddle."],
-      chatter: ["Pat from number 9 says hello. And Maureen. And Brenda. And Dot. And Pam. And Val.", "Has anyone seen my chocolates? I only had one. Or four.", "Dinner's at two, darlings. Try not to fill up on crisps.", 'I\'ve got bingo Tuesday, aqua aerobics Wednesday and Maureen\'s birthday Thursday. I\'m very busy.',
+      chatter: ["Pat from number 9 says hello. And Maureen. And Brenda. And Dot. And Pam. And Val.", "Has anyone seen my chocolates? I only had one. Or four.", "Dinner's at two, darlings. Try not to fill up on crisps.", 'I\'ve got bingo Tuesday and Thursday and Maureen\'s birthday Wednesday. I\'m very busy.', 'They\'ve barred me from the club bar. All I had was a little bottle of Baileys in my handbag. Well. Two.',
+        'Big Sue says she called house first. She did NOT. I\'ve got witnesses.', 'I\'ll say this for Big Sue: she\'s big. That\'s all I\'ll say.', 'I did two hundred leaflets this morning. My legs are like a racehorse\'s.',
+        'I don\'t need a lift, darling, I\'ll walk. I walk everywhere.', 'Bingo\'s my night. Nobody sits in my seat. Especially not Big Sue.',
         'Lisa, take that chocolate away from me before I eat the lot. ...Actually, just one more.', "Karen, you were such a good girl. Still are, darling.", 'Jimmy, you were the smallest baby on the ward. Look at you now! Mind the light, love.',
         'Michael, you can help me with the cards, love. You were always the best postman.', 'Sophie, you look beautiful. Are you eating properly up in London?', 'Tommy, I tell all my friends about your job in London. I don\'t know what it is, but I tell them.',
         "Charli, send me that video, darling. The one where Paul fell over.", "Paul, you're a good man. Now sit down, love.", "I'm so lucky having you all here.", "Don't call me grandma, darling. It's Nan."],
@@ -155,3 +164,44 @@ export const FAMILY = {
 export const FAMILY_IDS = Object.keys(FAMILY);
 export const PLAYERS = FAMILY_IDS;       // anyone can be played, Nan too
 for (const id of FAMILY_IDS) FAMILY[id].h = H[id];
+
+// WHO HIT ME: each person reacts differently depending on who's thrown something at them or slapped them (the player).
+// HIT_BY[victim][hitter] = lines. main.js swaps them in for the person you're playing as (anyone else: their own `hit`).
+export const HIT_BY = {
+  tommy: {
+    charli: ['Charli! I\'m telling Mum!', 'Right, that\'s going on MY story now.'], karen: ['Mum! What was that for?', 'Sorry, sorry! I\'ll use a coaster!'], paul: ['DAD! Every year!', 'Did you just fix me with gaffer tape, Dad?'],
+    lisa: ['Auntie Lisa! I didn\'t touch Teddy, I swear!'], michael: ['Michael! Mind your stick, you\'ll have someone over!'], sophie: ['Sophie! We\'re meant to be the London ones!'], jimmy: ['Jimmy, you\'ve got a reach like a crane!'], joan: ['Nan! Ha! Fair enough, I had that coming.'],
+  },
+  charli: {
+    tommy: ['TOMMY! I\'m telling Mum!', 'Did anyone film that? Tommy did it!'], karen: ['Mum! I only moved ONE cushion!'], paul: ['DAD! That\'s it, you\'re not fixing my car.'],
+    lisa: ['Lisa! Was that Teddy\'s toy?'], michael: ['Michael! Your mum would be proud. Probably.'], sophie: ['Soph! Not the hair, we\'re going out!'], jimmy: ['Jimmy! Pick on someone your own height!'], joan: ['Nan! Hahaha! Do it again, I wasn\'t filming!'],
+  },
+  karen: {
+    tommy: ['Tommy! I\'m your MOTHER!', 'Tommy! Now I\'ve got to hoover that up.'], charli: ['Charli! I\'ve just cleaned in here!'], paul: ['PAUL. Pick that up. And wipe where it was.'],
+    lisa: ['Lisa! You\'ve been doing that since 1979!', 'This is the greenhouse all over again, Lisa.'], michael: ['Michael! Lisa, control your husband.'], sophie: ['Sophie! Coaster! I mean... ow!'], jimmy: ['Jimmy! You were such a nice little boy!'], joan: ['Mum! What have I done now?'],
+  },
+  paul: {
+    tommy: ['Tommy! I made you!', 'Oi! That\'s my good side, Tommy!'], charli: ['Charli! I paid for your phone!'], karen: ['Karen! I was getting the gaffer tape!', 'Alright, Karen, I\'ll take my shoes off!'],
+    lisa: ['Lisa! I fixed your gate! With string, but I fixed it!'], michael: ['Michael! Twenty years and that\'s your best shot?'], sophie: ['Sophie! London\'s made you violent!'], jimmy: ['Jimmy! That\'s from a great height, that!'], joan: ['Joan! What did I say? I didn\'t say anything!'],
+  },
+  lisa: {
+    tommy: ['Tommy! You nearly hit Teddy!'], charli: ['Charli! Where\'s Teddy? Did you scare him off?'], karen: ['Karen! This is the greenhouse all over again!'], paul: ['Paul! Fix your aim, it\'s probably broken too.'],
+    michael: ['MICHAEL!', 'Michael. What did I JUST say.', 'Right, Michael, you\'re on Teddy duty all night.'], sophie: ['Sophie! I gave birth to you!'], jimmy: ['James Cahalane! I carried you for nine months!'], joan: ['Mum! I\'m forty-something!'],
+  },
+  michael: {
+    tommy: ['Oi, Tommy! I\'ve had worse from a Jack Russell!'], charli: ['Charli! Return to sender!'], karen: ['Karen! I\'ve used a coaster! I\'ve used three!'], paul: ['Paul! I know where you live, I delivered your post!'],
+    lisa: ['Lisa! I didn\'t even say anything about my mum!', 'Alright, Lisa, alright! I\'ll find Teddy!'], sophie: ['Sophie! You sound like my mother!'], jimmy: ['Jimmy! Who taught you that? Was it your nan?'], joan: ['Joan! What was that for? I brought sprouts!'],
+  },
+  sophie: {
+    tommy: ['Tommy! I\'ll see you on the Central line!'], charli: ['Charli! Not the nails!'], karen: ['Auntie Karen! I put it on a coaster!'], paul: ['Uncle Paul! Is that how you fix things?'],
+    lisa: ['Mum! Teddy\'s fine, I promise!'], michael: ['Dad! If this is about your mum...'], jimmy: ['Jimmy! I\'m telling Mum! MUM!'], joan: ['Nan! I\'ll still miss my train, you know.'],
+  },
+  jimmy: {
+    tommy: ['Tommy, mate! That\'s not fair, I can\'t duck in here!'], charli: ['Charli! I\'ll put that in the group chat.'], karen: ['Auntie Karen! I\'ll hoover it, I\'ll hoover it!'], paul: ['Uncle Paul! That\'s a foul!'],
+    lisa: ['Mum! Teddy\'s behind the sofa, calm down!'], michael: ['Dad! Lag! That was lag!'], sophie: ['Sophie! You\'re three foot shorter than me, how?'], joan: ['Nan! Ha! Nice shot. Do it again.'],
+  },
+  joan: {
+    tommy: ['Ooh! Tommy! You cheeky monkey!'], charli: ['Charli! Was that for your video, darling?'], karen: ['Karen! You were always the tidy one, not the rough one!'], paul: ['Paul! I\'m telling Karen. Karen! KAREN!'],
+    lisa: ['Lisa! Go and give Teddy a cuddle, darling, you\'re all worked up.'], michael: ['Michael! Mind your stick, love, you\'ll go over.'], sophie: ['Sophie! You\'ve been mixing with those London girls!'], jimmy: ['Jimmy! You\'re too big to be doing that to your Nan!'],
+  },
+};

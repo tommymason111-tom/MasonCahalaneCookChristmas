@@ -4,11 +4,14 @@
 import { FAMILY, TEAMS } from './family.js';
 
 // the game's version (bump this with each update: then run  python3 tools/stamp.py)
-export const GAME_VERSION = '2.0.0';
+export const GAME_VERSION = '2.0.1';
 // when each update came out (UK time)
-const GAME_WHEN = { '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
+const GAME_WHEN = { '2.0.1': '2026-11-28T21:00', '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
 // what's new (newest first): shown under the settings cog
 const GAME_UPDATES = [
+  ['2.0.1', ['🎯 Everyone reacts to WHO hit them: Nan to Michael "Mind your stick, love", Lisa to Michael "Michael. What did I JUST say."',
+    '🔧 Paul fixes everything on the cheap; 🧽 Karen keeps everything spotless (coasters!); 🚆 Charli\'s Shoeburyness train; 🐩 Lisa can\'t stop worrying about Teddy',
+    '✉️ Michael talks about his mum (a lot) and has his stick; 🍫 Nan: bingo, her leaflet rounds, barred from the club bar for smuggling Baileys, and Big Sue']],
   ['2.0.0', ['✨ A brand new look: Nan\'s bungalow at night on the title, gold lettering, real fairy lights, screens that slide, a 1·2·3 step guide, character cards with a big preview, drawn pictures for each house and game',
     '🍫 In the game: glassy buttons with icons, a chocolate-bar hangry meter that wobbles when Nan\'s hungry, nicer pause and results (with confetti)',
     '😎 Tommy is his real 3D scan from the Boxing Day quiz', '🌳 Sandy Bay: the back hedge runs along the back of the sheds; the driveway is paved all the way from the side hedge to the house, with a dropped kerb']],
