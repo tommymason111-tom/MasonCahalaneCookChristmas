@@ -16,7 +16,7 @@ import { FAMILY, FAMILY_IDS } from './family.js';
 import { SOUND_NAMES, sfx, initAudio } from '../audio.js';
 import * as quality from '../quality.js';
 
-const PLACE_NAMES = { lounge: '🛋️ Lounge', kitchen: '🍳 Kitchen', dinner: '🍽️ Dining', hall: '🚪 Hall', study: "💻 Grandad's office", dining: '🍽️ Dining room', ensuite: '🚿 En-suite', boxroom: '👕 Box room', gardenroom: '🌤️ Garden room', side: '🚲 Side garden', bed2: '🛏️ Karen & Lisa\'s room', bed: '🛏️ Nan\'s room', master: '🛏️ Nan\'s room',
+const PLACE_NAMES = { lounge: '🛋️ Lounge', kitchen: '🍳 Kitchen', dinner: '🍽️ Dining', hall: '🚪 Hall', study: "💻 Grandad's office", dining: '🍽️ Dining room', ensuite: '🚿 En-suite', gardenroom: '🌤️ Garden room', side: '🚲 Side garden', bed2: '🛏️ Spare room', bed: '🛏️ Nan\'s room', master: '🛏️ Nan\'s room',
   bath: '🛁 Bathroom', util: '🧺 Utility', utility: '🧺 Utility', deck: '🎄 Deck (front door)', garden: '🌳 Back garden', green: '🟩 The Green', front: '🏡 Front garden', road: '🛣️ Wave Road', pool: '🏊 Clubhouse pool',
   frontroom: '📺 Front room', backroom: '🍽️ Back room', loo: '🚽 Loo', street: '🛣️ The street', patio: '🪴 Patio' };
 

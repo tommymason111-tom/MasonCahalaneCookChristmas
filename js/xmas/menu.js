@@ -4,11 +4,17 @@
 import { FAMILY, TEAMS } from './family.js';
 
 // the game's version (bump this with each update: then run  python3 tools/stamp.py)
-export const GAME_VERSION = '2.9.0';
+export const GAME_VERSION = '2.10.0';
 // when each update came out (UK time)
-const GAME_WHEN = { '2.9.0': '2026-11-29T03:00', '2.8.0': '2026-11-29T02:30', '2.7.0': '2026-11-29T01:30', '2.6.0': '2026-11-29T01:00', '2.5.0': '2026-11-29T00:40', '2.4.0': '2026-11-29T00:20', '2.3.0': '2026-11-28T23:59', '2.2.0': '2026-11-28T23:30', '2.1.0': '2026-11-28T23:00', '2.0.5': '2026-11-28T22:20', '2.0.4': '2026-11-28T22:15', '2.0.3': '2026-11-28T22:00', '2.0.2': '2026-11-28T21:30', '2.0.1': '2026-11-28T21:00', '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
+const GAME_WHEN = { '2.10.0': '2026-11-29T04:30', '2.9.0': '2026-11-29T03:00', '2.8.0': '2026-11-29T02:30', '2.7.0': '2026-11-29T01:30', '2.6.0': '2026-11-29T01:00', '2.5.0': '2026-11-29T00:40', '2.4.0': '2026-11-29T00:20', '2.3.0': '2026-11-28T23:59', '2.2.0': '2026-11-28T23:30', '2.1.0': '2026-11-28T23:00', '2.0.5': '2026-11-28T22:20', '2.0.4': '2026-11-28T22:15', '2.0.3': '2026-11-28T22:00', '2.0.2': '2026-11-28T21:30', '2.0.1': '2026-11-28T21:00', '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
 // what's new (newest first): shown under the settings cog
 const GAME_UPDATES = [
+  ['2.10.0', ["🏠 Tewkes Road, round two: the front's right now. A raised half-moon bed in the middle with the conifer, the hydrangea and the shrubs, drives down both sides (Nan's car on the right), and you walk up either side and round to the porch",
+    "🧵 The utility's back: worktops all the way round with cupboards over, the washing machine and the tumble dryer, and Nan's sewing machine out with the pins, the cotton reels and everyone's trousers waiting to be taken up",
+    "🍳 The kitchen's left side as it really was: the tall cream housing with the black oven and microwave, the integrated fridge behind its tongue-and-groove door, the drawer stack with the birdcage knobs",
+    "🛏️ The front bedroom's a proper spare room now, with a fitted wardrobe built into the wall, floor to ceiling. The height marks moved to the kitchen doorway's frame",
+    "🍺 A drinks fridge out on the deck (Coke Zero, J2O, lemonade, lager: take one), the rattan table pushed back with its chairs stacked, the wood shed's door round the side, black fencing behind the metal shed, real grass down the side",
+    "🖼️ No more floating pictures or radiators in doorways, photos don't vanish at odd angles, a proper wall-hung basin in the bathroom, a little chair in the hall for your shoes, and the living room's sofa back against the wall"]],
   ['2.9.0', ["🚪 Sandy Bay's sheds open now: tap the door (or grab the handle in VR). In shed 1 there's a drinks fridge full of Coke Zero, J2O, lemonade and lager that you have to go out and fetch",
     "🍳 Nan's kitchen is narrower: the tall cupboard is on the end of the left-hand units with the back door right beside it, and the island has two stools along the front and one at each end",
     '🎄 The tree is in the back corner of the living room by a new tall window, with a window each side of a big mirror on the back wall',
@@ -171,7 +177,7 @@ const ART = {
 
 const PLACES = [
   { id: 'sandybay', ico: '🏡', name: "Nan's new house", sub: 'Sandy Bay', desc: 'Nan\'s park home at Sandy Bay, where half the over-60s of Essex are her best friends. Lounge, kitchen-diner, the garden with her garages and her silver Micra, the green out the back, and the neighbours\' lights.' },
-  { id: 'tewkes', ico: '🏠', name: "Nan's old house", sub: 'Tewkes Road', desc: "Number 10, room for room from the family's own floor plan: the living room with the wall fire and the photo collage, Nan's red rose bedroom, Grandad's office, the conservatory with the quartz table, the deck with Grandad's gate, the koi pond, and the height marks on the door frame." },
+  { id: 'tewkes', ico: '🏠', name: "Nan's old house", sub: 'Tewkes Road', desc: "Number 10, room for room from the family's own floor plan: the living room with the wall fire and the photo collage, Nan's red rose bedroom, Grandad's office, Nan's sewing in the utility, the conservatory with the quartz table, the deck with the drinks fridge and Grandad's gate, the koi pond, and the height marks on the kitchen door frame." },
 ];
 const MODES = [
   { id: 'hangry', ico: '🍫', name: 'Feed Nan', sub: 'Three minutes · beat the hangry', desc: 'Three minutes. Nan is getting HANGRY. Find what she wants and get it to her before she blows.', noJoan: true },

@@ -318,7 +318,7 @@ export const doorTex = once(() => canvasTex(164, 400, (g, w, h) => {
     g.fillStyle = 'rgba(225,222,212,0.35)'; p(); g.fill(); };
   panel(24, 40, w - 48, 200, 26); panel(24, 268, w - 48, 104, 0);
 }));
-// carpets: oatmeal (the living room, the bedrooms), grey (Karen & Lisa's)
+// carpets: oatmeal (the living room, the bedrooms), grey (the spare room)
 export function carpetTex(base = '#cfc4b0', fleck = ['#bdb19c', '#ddd3c0', '#c6baa4', '#e4dccb']) {
   return canvasTex(256, 256, (g, w, h) => { g.fillStyle = base; g.fillRect(0, 0, w, h); speck(g, w, h, 9000, fleck, 0.4, 1.1);
     for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(255,255,255,0.03)'; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 20 + rnd() * 40, 8 + rnd() * 20, rnd() * 3, 0, 7); g.fill(); } });
@@ -373,8 +373,15 @@ export const deckTex = once(() => canvasTex(256, 256, (g, w, h) => {
     g.fillStyle = '#2a1c14'; g.fillRect(0, i * 32 + 30, w, 2); if (i % 2) { g.fillStyle = '#2a1c14'; g.fillRect((i * 70) % 256, i * 32, 2, 32); } }
 }));
 // artificial grass (a bright, even green with a curly thatch); real grass (greener, patchy, a bit muddy)
-export const astroTex = once(() => canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#5a8a32'; g.fillRect(0, 0, w, h); for (let i = 0; i < 16000; i++) { const v = rnd(); g.strokeStyle = v < 0.4 ? '#6a9e3a' : v < 0.7 ? '#4e7c2c' : v < 0.92 ? '#78ac44' : '#9a8a4a'; g.lineWidth = 1; const x = rnd() * w, y = rnd() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + rnd() * 3 - 1.5, y - 2 - rnd() * 3); g.stroke(); } }));
-export const grassTex = once(() => canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#4e7434'; g.fillRect(0, 0, w, h); for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(${rnd() < 0.5 ? '90,80,40' : '70,110,50'},0.18)`; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 10 + rnd() * 30, 6 + rnd() * 20, rnd(), 0, 7); g.fill(); } for (let i = 0; i < 12000; i++) { const v = rnd(); g.strokeStyle = v < 0.5 ? '#5c8840' : v < 0.85 ? '#3e6428' : '#8aa860'; const x = rnd() * w, y = rnd() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + rnd() * 4 - 2, y - 3 - rnd() * 4); g.stroke(); } for (let i = 0; i < 700; i++) { g.fillStyle = 'rgba(235,242,250,0.35)'; g.fillRect(rnd() * w, rnd() * h, 1.4, 1.4); } }));
+export const astroTex = once(() => canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#5c9a34'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 64) { g.fillStyle = y % 128 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)'; g.fillRect(0, y, w, 64); }
+  for (let i = 0; i < 18000; i++) { const v = rnd(); g.strokeStyle = v < 0.45 ? '#6aa63c' : v < 0.75 ? '#549030' : v < 0.95 ? '#78b448' : '#a89a52'; g.lineWidth = 1; const x = rnd() * w, y = rnd() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + rnd() * 2 - 1, y - 2 - rnd() * 2); g.stroke(); } }));
+export const blackFenceTex = once(() => canvasTex(256, 256, (g, w, h) => { for (let x = 0; x < w; x += 16) { const v = Math.floor(rnd() * 8); g.fillStyle = `rgb(${26 + v},${27 + v},${30 + v})`; g.fillRect(x, 0, 16, h); g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(x + 15, 0, 1, h); g.fillStyle = 'rgba(255,255,255,0.04)'; g.fillRect(x + 2, 0, 2, h); } g.fillStyle = '#1a1a1c'; g.fillRect(0, 36, w, 12); g.fillRect(0, 208, w, 12); }));
+export const grassTex = once(() => canvasTex(512, 512, (g, w, h) => {
+  g.fillStyle = '#4a6a30'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 90; i++) { const t = rnd(); g.fillStyle = t < 0.35 ? 'rgba(120,104,60,0.22)' : t < 0.6 ? 'rgba(40,70,28,0.28)' : t < 0.85 ? 'rgba(96,130,60,0.22)' : 'rgba(150,140,90,0.25)'; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 14 + rnd() * 50, 8 + rnd() * 30, rnd() * 3, 0, 7); g.fill(); }
+  for (let i = 0; i < 26000; i++) { const v = rnd(); g.strokeStyle = v < 0.4 ? '#567a3a' : v < 0.7 ? '#3a5a26' : v < 0.88 ? '#6e8e48' : v < 0.95 ? '#8a8a50' : '#2e4a20'; g.lineWidth = 1; const x = rnd() * w, y = rnd() * h, a = (rnd() - 0.5) * 1.6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.sin(a) * (3 + rnd() * 5), y - Math.cos(a) * (3 + rnd() * 5)); g.stroke(); }
+  for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(240,240,220,0.5)'; g.beginPath(); g.arc(rnd() * w, rnd() * h, 1.5, 0, 7); g.fill(); }        // (a few daisies)
+}));
 // red block paving, herringbone (the paths, the drive) — 20 x 10 cm blocks
 export const blockPaveTex = once(() => canvasTex(256, 256, (g, w, h) => {
   g.fillStyle = '#6a5048'; g.fillRect(0, 0, w, h); const U = 16;
@@ -416,7 +423,7 @@ export const roseDuvetTex = once(() => canvasTex(512, 512, (g, w, h) => {
   for (let i = 0; i < 60; i++) petal(rnd() * w, rnd() * h, 6 + rnd() * 9, rnd() * 6);
   for (const [x, y, r] of [[90, 100, 64], [300, 70, 52], [450, 200, 70], [180, 280, 78], [400, 400, 60], [70, 450, 56], [280, 470, 44], [512 + 90 - 512, 100, 0]]) if (r) { rose(x, y, r); if (x < r) rose(x + w, y, r); if (x > w - r) rose(x - w, y, r); if (y > h - r) rose(x, y - h, r); if (y < r) rose(x, y + h, r); }
 }));
-// grey check curtains (the office), a yellow pinch-pleat (Karen & Lisa's): the curtain cloth
+// grey check curtains (the office), a yellow pinch-pleat (the spare room): the curtain cloth
 export const checkTex = once(() => canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#ecebe6'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(110,112,118,0.55)'; for (let x = 8; x < w; x += 64) g.fillRect(x, 0, 12, h); for (let y = 30; y < h; y += 64) g.fillRect(0, y, w, 12); g.fillStyle = 'rgba(110,112,118,0.25)'; for (let x = 36; x < w; x += 64) g.fillRect(x, 0, 3, h); for (let y = 58; y < h; y += 64) g.fillRect(0, y, w, 3); }));
 // pale blue paint (the box room), black faux leather (the headboard), the grey awning canvas, polycarbonate roof sheet
 export const awningTex = once(() => canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#c4c6c4'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 2) { g.fillStyle = `rgba(${rnd() < 0.5 ? '255,255,255' : '0,0,0'},0.04)`; g.fillRect(0, y, w, 1); } g.fillStyle = 'rgba(0,0,0,0.08)'; g.fillRect(0, 60, w, 4); }));

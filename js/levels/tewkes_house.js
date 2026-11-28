@@ -25,8 +25,7 @@ export function buildHouse(C) {
   const frontGlass = new THREE.MeshBasicMaterial({ map: TX.frontGlassTex(), color: 0xc8c8c8 });
   const DH = (o, h = 2.05) => [o.a0, o.a1, 0, o.y1 || h];
   const WH = (o) => [o.a0, o.a1, o.y0, o.y1];
-  const OPS = [...Object.values(D).map(o => ({ ...o, y0: 0, y1: o.y1 || 2.05 })), ...Object.values(WIN),
-    { ax: 'z', c: XU, a0: -8.32, a1: -7.12, y0: 0, y1: 2.0 }];            // (the washer & dryer cupboard's doors)
+  const OPS = [...Object.values(D).map(o => ({ ...o, y0: 0, y1: o.y1 || 2.05 })), ...Object.values(WIN)];
   const holesAt = (axis, f) => OPS.filter(o => o.ax === axis && Math.abs(o.c - f) < 0.14).map(o => [o.a0, o.a1, o.y0, o.y1]);
   // a room's wall faces: [axis, face, a0, a1, dir] → paint/tiles from y0 to y1 (holes found from the plan's openings)
   const finish = (faces, look, { y0 = 0, y1 = CEIL, tile = 0.6, trimOpts = null, extraHoles = [] } = {}) => { for (const [axis, f, a0, a1, dir] of faces) { const holes = [...holesAt(axis, f), ...extraHoles]; skin(axis, f, a0, a1, y0, y1, holes, dir, look, tile); if (trimOpts) trim(axis, f, a0, a1, dir, holes, trimOpts); } };
@@ -35,9 +34,10 @@ export function buildHouse(C) {
   // ======================================================== FLOORS
   const OAT = TX.carpetTex(), GREYC = TX.carpetTex('#a6a6a4', ['#969694', '#b4b4b2', '#9c9c9a', '#bcbcba']);
   polyFloor([[[LW, ZS], [XKE, ZS], [XKE, ZP], [XB, ZP], [XB, ZH], [XHW, ZH], [XHW, ZLF], [LW, ZLF]], [[XKE, ZWC], [XWC, ZWC], [XWC, ZB2], [XB, ZB2], [XB, ZP], [XKE, ZP]]], OAT, 0.008, 1.2);   // living room, inner hall
-  polyFloor([[[XWC, ZN], [E, ZN], [E, ZB2], [XWC, ZB2]], [[W, ZS], [LW, ZS], [LW, ZST], [W, ZST]], [[W, ZDU], [XU, ZDU], [XU, ZS], [W, ZS]]], OAT, 0.0081, 1.2);   // Nan's, the office, the box room
-  polyFloor([[[XB, ZB2], [E, ZB2], [E, ZH], [XB, ZH]]], GREYC, 0.0082, 1.2);                                                 // Karen & Lisa's: grey
-  polyFloor([[[XDK, ZN], [XKE, ZN], [XKE, ZS], [XF, ZS], [XF, ZDU], [XDK, ZDU]], [[XU, ZDU], [XF, ZDU], [XF, ZS], [XU, ZS]]], TX.slateTex(), 0.0083, 1.2);   // the kitchen's slate, the washer cupboard
+  polyFloor([[[XWC, ZN], [E, ZN], [E, ZB2], [XWC, ZB2]], [[W, ZS], [LW, ZS], [LW, ZST], [W, ZST]], ], OAT, 0.0081, 1.2);   // Nan's, the office
+  polyFloor([[[XB, ZB2], [E, ZB2], [E, ZH], [XB, ZH]]], GREYC, 0.0082, 1.2);                                                 // the spare room: grey
+  polyFloor([[[XDK, ZN], [XKE, ZN], [XKE, ZS], [XF, ZS], [XF, ZDU], [XDK, ZDU]]], TX.slateTex(), 0.0083, 1.2);   // the kitchen's slate
+  polyFloor([[[W, ZDU], [XDK, ZDU], [XDK, ZS], [W, ZS]]], tileTex('#c8beb0', '#bcb2a4', '#8a8074', 64), 0.0083, 0.6);   // the utility's tiles
   polyFloor([[[XHW, ZH], [XHE, ZH], [XHE, ZF], [XHW, ZF]], [[W, ZDN], [XDK, ZDN], [XDK, ZDU], [W, ZDU]]], TX.laminateTex(), 0.0084, 1.6);   // the hall, the conservatory
   polyFloor([[[XHE, ZH], [E, ZH], [E, ZF], [XHE, ZF]]], TX.travFloorTex(), 0.0085, 0.9);                                      // the bathroom
   polyFloor([[[XKE, ZN], [XWC, ZN], [XWC, ZWC], [XKE, ZWC]]], tileTex('#d6d6d4', '#cacac8', '#9a9a98', 64), 0.0086, 0.6);   // the en-suite
@@ -61,7 +61,7 @@ export function buildHouse(C) {
   for (const [x0, x1, z] of [[XHW - WT / 2, D.front.a0 - 0.05, ZF], [D.front.a1 + 0.05, E + WT / 2, ZF], [LW - WT / 2, XHW, ZLF], [W - WT / 2, LW + WT / 2, ZST]]) k.box(x1 - x0, 0.05, 0.05, (x0 + x1) / 2, PL + 0.02, z + WT / 2 + 0.02, 0x7a3a2a);
   // interior walls
   const iw = (axis, c, a0, a1, t = IT) => wall(axis, c, a0, a1, 0, CEIL, holesAt(axis, c), { t });
-  iw('z', XDK, ZN, ZS); iw('x', ZDU, W, XDK); iw('z', XU, ZDU, ZS); iw('x', ZS, W, XKE); iw('z', LW, ZS, ZST);
+  iw('z', XDK, ZN, ZS); iw('x', ZDU, W, XDK); iw('x', ZS, W, XKE); iw('z', LW, ZS, ZST);
   iw('z', XKE, ZN - WT / 2, ZS + IT / 2, 0.2); iw('x', ZWC, XKE, XWC); iw('z', XWC, ZN, ZWC); iw('z', XWC, ZWC, ZB2); iw('x', ZB2, XB, E); iw('x', ZP, XKE, XB);
   iw('z', XB, ZB2, ZH); iw('x', ZH, XHW, E); iw('z', XHW, ZH, ZLF); iw('z', XHE, ZH, ZF);
   // the living room's chimney breast (the wall-hung fire is on it)
@@ -81,21 +81,20 @@ export function buildHouse(C) {
   finish([['z', iL(XKE, 0.2, 1), ZWC, ZS, 1], ['x', iL(ZWC, IT, 1), XKE, XWC, 1], ['x', iL(ZB2, IT, -1), XB, XWC, -1], ['z', iL(XB, IT, -1), ZB2, ZP, -1], ['x', iL(ZP, IT, -1), XKE, XB, -1]], CREAM, { trimOpts: TRIM });
   // the hall
   finish([['z', iL(XHW, IT, 1), ZH, ZLF, 1], ['z', iL(XHW, WT, 1), ZLF, ZF, 1], ['z', iL(XHE, IT, -1), ZH, ZF, -1], ['x', iL(ZH, IT, 1), XHW, XHE, 1], ['x', iL(ZF, WT, -1), XHW, XHE, -1]], CREAM, { trimOpts: TRIM });
-  // the office (a warm beige), Nan's room (soft white), Karen & Lisa's (cream)
+  // the office (a warm beige), Nan's room (soft white), the spare room (cream)
   finish([['z', iL(W, WT, 1), ZS, ZST, 1], ['z', iL(LW, IT, -1), ZS, ZST, -1], ['x', iL(ZS, IT, 1), W, LW, 1], ['x', iL(ZST, WT, -1), W, LW, -1]], 0xe8dccb, { trimOpts: TRIM });
   finish([['z', iL(XWC, IT, 1), ZN, ZB2, 1], ['z', iL(E, WT, -1), ZN, ZB2, -1], ['x', iL(ZN, WT, 1), XWC, E, 1], ['x', iL(ZB2, IT, -1), XWC, E, -1]], 0xf2eee6, { trimOpts: TRIM });
   finish([['z', iL(XB, IT, 1), ZB2, ZH, 1], ['z', iL(E, WT, -1), ZB2, ZH, -1], ['x', iL(ZB2, IT, 1), XB, E, 1], ['x', iL(ZH, IT, -1), XB, E, -1]], 0xefe6d0, { trimOpts: TRIM });
-  // the box room: pale blue over white tongue-and-groove panelling (to 1.0 m) with a little rail
-  { const F = [['z', iL(W, WT, 1), ZDU, ZS, 1], ['z', iL(XU, IT, -1), ZDU, ZS, -1], ['x', iL(ZDU, IT, 1), W, XU, 1], ['x', iL(ZS, IT, -1), W, XU, -1]];
-    finish(F, 0xb4c8d8, { y0: 1.0, trimOpts: TRIM }); finish(F, TX.tngTex(), { y1: 1.0, tile: 0.5 }); finish(F, 0xf6f5f0, { y0: 0.98, y1: 1.04 }); }
+  // the utility: soft cream, white metro tiles between the worktops and the wall cupboards
+  { const F = [['z', iL(W, WT, 1), ZDU, ZS, 1], ['z', iL(XDK, IT, -1), ZDU, ZS, -1], ['x', iL(ZDU, IT, 1), W, XDK, 1], ['x', iL(ZS, IT, -1), W, XDK, -1]];
+    finish(F, 0xf0e8d8, { trimOpts: TRIM }); finish([F[0], F[1], F[3]].map(([a, f, a0, a1, d]) => [a, f + d * 0.002, a0, a1, d]), TX.metroTex(), { y0: 0.92, y1: 1.45, tile: 0.5 }); }
   // the kitchen: cream, white metro tiles to the ceiling round the sink and the back door, and between the worktops and the wall units
   { const MET = TX.metroTex();
     finish([['x', iL(ZN, WT, 1), XDK, XKE, 1]], MET, { tile: 0.5 });
-    finish([['z', iL(XDK, IT, 1), ZN, ZDU, 1], ['z', iL(XKE, 0.2, -1), ZN, ZS, -1], ['x', iL(ZS, IT, -1), XF, XKE, -1], ['x', iL(ZDU, IT, -1), XDK, XF, -1], ['z', XF, ZDU, ZS, 1]], 0xf2ead6, { trimOpts: TRIM });
-    finish([['z', iL(XKE, 0.2, -1) - 0.002, ZN, -6.5, -1], ['z', XF + 0.002, ZDU, -7.7, 1]], MET, { y0: 0.92, y1: 1.5, tile: 0.5 });
+    finish([['z', iL(XDK, IT, 1), ZN, ZDU, 1], ['z', iL(XKE, 0.2, -1), ZN, ZS, -1], ['x', iL(ZS, IT, -1), XF, XKE, -1], ['x', iL(ZDU, IT, -1), XDK, XF, -1]], 0xf2ead6, { trimOpts: TRIM });
+    finish([['z', iL(XKE, 0.2, -1) - 0.002, ZN, -6.5, -1]], MET, { y0: 0.92, y1: 1.5, tile: 0.5 });
     finish([['z', iL(XDK, IT, 1), ZDU, ZS, 1], ['x', iL(ZS, IT, -1), XDK, XF, -1]], 0xf2ead6, {}); }
   // the washer & dryer cupboard (painted), the bathroom (travertine-look tiles to the ceiling, a mosaic border), the en-suite (white gloss, grey mosaic)
-  finish([['z', iL(XU, IT, 1), ZDU, ZS, 1], ['z', iL(XDK, IT, -1), ZDU, ZS, -1], ['x', iL(ZDU, IT, 1), XU, XDK, 1], ['x', iL(ZS, IT, -1), XU, XDK, -1]], 0xece6d8, {});
   { const F = [['z', iL(XHE, IT, 1), ZH, ZF, 1], ['z', iL(E, WT, -1), ZH, ZF, -1], ['x', iL(ZH, IT, 1), XHE, E, 1], ['x', iL(ZF, WT, -1), XHE, E, -1]];
     finish(F, TX.travTex(), { tile: 0.9 }); finish(F.map(([a, f, a0, a1, d]) => [a, f + d * 0.002, a0, a1, d]), TX.mosaicTex(), { y0: 1.02, y1: 1.07, tile: 0.25 }); trim; }
   { const F = [['z', iL(XKE, 0.2, 1), ZN, ZWC, 1], ['z', iL(XWC, IT, -1), ZN, ZWC, -1], ['x', iL(ZN, WT, 1), XKE, XWC, 1], ['x', iL(ZWC, IT, -1), XKE, XWC, -1]];
@@ -137,9 +136,6 @@ export function buildHouse(C) {
     const mesh = new THREE.MeshBasicMaterial({ map: flyTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide, color: 0x9a9a9a });
     const fw = (D.back.a1 - D.back.a0 - 0.08) / 2; for (const s of [0, 1]) Q.add(mesh, fw, 2.0, D.back.a0 + 0.04 + fw * (s + 0.5), 1.02, ZN - 0.06, 0);
     k.box(D.back.a1 - D.back.a0, 0.012, 0.012, (D.back.a0 + D.back.a1) / 2, 1.02, ZN - 0.06, 0x111111); }
-  // the washer & dryer cupboard's louvred doors (on the box room side), shut
-  for (const [z0, z1] of [[-8.32, -7.72], [-7.72, -7.12]]) { const x = iL(XU, IT, -1) - 0.02; k.box(0.03, 2.0, z1 - z0 - 0.01, x, 1.0, (z0 + z1) / 2, WHITE); for (let i = 0; i < 20; i++) k.box(0.035, 0.025, z1 - z0 - 0.09, x - 0.005, 0.2 + i * 0.085, (z0 + z1) / 2, 0xe8e6de, { rot: [0, 0, 0.5] }); k.cyl(0.015, 0.015, 0.03, x - 0.03, 1.0, z0 < -8 ? z1 - 0.06 : z0 + 0.06, CHROME, 8); }
-  k.blockers.push({ x0: XU - 0.1, x1: XU + 0.02, z0: -8.32, z1: -7.12, y1: 2.0 });
 
   // ======================================================== WINDOWS, BLINDS, RADIATORS
   // a window in its hole: the frame (white or anthracite), the glazing (top-opening lights), a tiled sill outside, a
@@ -158,19 +154,20 @@ export function buildHouse(C) {
   window_(WIN.liv, { inside: -1, col: ANTH, front: true, blinds: 0.35 }); window_(WIN.bath, { inside: -1, col: ANTH, front: true, blinds: 0.9 }); window_(WIN.study, { inside: -1, col: ANTH, front: true, blinds: 0.25 });
   window_(WIN.box, { inside: 1, blinds: 0.4 }); window_(WIN.sink, { inside: 1, blinds: 0.85 }); window_(WIN.ens, { inside: 1, frost: true, blinds: 0 }); window_(WIN.nan, { inside: 1, blinds: 0.95 }); window_(WIN.bed2, { inside: -1, blinds: 0.95 });
   // a single white panel radiator under a window (or on a wall): axis/f the wall face, dir into the room, a = the middle along it
-  const radiator = (axis, f, dir, a, w = 1.0, h = 0.5, y0 = 0.15) => { const P = (o) => axis === 'x' ? [a, y0 + h / 2, f + dir * o] : [f + dir * o, y0 + h / 2, a];
+  out.wallItems = [];
+  const radiator = (axis, f, dir, a, w = 1.0, h = 0.5, y0 = 0.15) => { out.wallItems.push({ name: 'radiator', ax: axis, f, dir, a0: a - w / 2, a1: a + w / 2, y0, y1: y0 + h }); const P = (o) => axis === 'x' ? [a, y0 + h / 2, f + dir * o] : [f + dir * o, y0 + h / 2, a];
     { const [x, y, z] = P(0.06); axis === 'x' ? k.box(w, h, 0.05, x, y, z, 0xf4f4f2) : k.box(0.05, h, w, x, y, z, 0xf4f4f2); }
     for (let i = 0; i < Math.round(w / 0.05); i++) { const s = -w / 2 + 0.025 + i * 0.05, [x, y, z] = P(0.088); axis === 'x' ? k.box(0.012, h - 0.04, 0.008, x + s, y, z, 0xe4e4e2) : k.box(0.008, h - 0.04, 0.012, x, y, z + s, 0xe4e4e2); }
     { const [x, y, z] = P(0.06); axis === 'x' ? k.box(w, 0.02, 0.06, x, y0 + h + 0.01, z, 0xe8e8e6) : k.box(0.06, 0.02, w, x, y0 + h + 0.01, z, 0xe8e8e6); }
     for (const s of [-1, 1]) { const [x, , z] = P(0.06), ax = axis === 'x' ? x + s * (w / 2 + 0.04) : x, az = axis === 'x' ? z : z + s * (w / 2 + 0.04); k.cyl(0.012, 0.012, y0, ax, y0 / 2, az, 0xe8e8e8, 6); k.cyl(0.02, 0.02, 0.06, ax, y0 + 0.02, az, s > 0 ? 0xf4f4f4 : CHROME, 8); } };
   out.radiator = radiator;
   radiator('x', iL(ZLF, WT, -1), -1, (WIN.liv.a0 + WIN.liv.a1) / 2, 1.4, 0.5, 0.12);
-  radiator('z', iL(W, WT, 1), 1, (WIN.box.a0 + WIN.box.a1) / 2, 0.9);
+  radiator('x', iL(ZDU, IT, 1), 1, -5.5, 0.8);                                                  // the utility's (the worktops are under its window)
   radiator('x', iL(ZN, WT, 1), 1, (WIN.nan.a0 + WIN.nan.a1) / 2, 1.2);
   radiator('z', iL(E, WT, -1), -1, (WIN.bed2.a0 + WIN.bed2.a1) / 2, 1.4);
   radiator('x', iL(ZST, WT, -1), -1, (WIN.study.a0 + WIN.study.a1) / 2, 1.0);
-  radiator('z', iL(XHE, IT, 1), 1, -0.45, 0.5, 0.6, 0.15);                                      // the bathroom's (by the toilet)
-  radiator('z', iL(XHW, IT, 1), 1, -1.6, 0.6, 0.5, 0.15);                                       // the hall's
+  radiator('x', iL(ZH, IT, 1), 1, 3.2, 0.5, 0.6, 0.15);                                        // the bathroom's (on the back wall, clear of the bath and the basin)
+  radiator('x', iL(ZH, IT, 1), 1, -0.64, 0.5, 0.5, 0.15);                                       // the hall's (on the back wall, beside the spare room's door)
 
   // ======================================================== THE ROOFS (brown concrete interlocking tiles, white fascias)
   const roofMat = C.mats.roofMat, BARGE = WHITE, P = 0.6;

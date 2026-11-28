@@ -7,11 +7,11 @@
 //   the en-suite      white gloss tiles with grey mosaic strips, the walk-in shower, the vanity basin, the mirror
 //   Nan's room        the RED ROSE bedroom: white fitted wardrobes either side of the bed with the bridging cupboards
 //                     over it, the black divan with the red rose duvet, the red crystal chandelier
-//   Karen & Lisa's    the black faux-leather headboard, the white bedside drawers, the yellow curtains; the Bros posters,
-//                     the Smash Hits pile and the record player still there, the height marks on the door frame
+//   the spare room    the built-in floor-to-ceiling wardrobe, the black faux-leather headboard, the white bedside, the
+//                     yellow curtains over the blinds; the height marks are on the kitchen doorway's frame
 //   the bathroom      travertine-look tiles and the mosaic band, the boxed-in bath with oak shaker panels and the tall
 //                     oak cabinet at its end, the striped glass bath screen, the little curved basin by the door
-//   the box room      pale blue over white tongue-and-groove, the white day bed, the clothes rail, check curtains
+//   the utility       worktops all round, wall cupboards, the washing machine and tumble dryer, Nan's sewing machine
 //   Grandad's office  Robert Cook's corner desk and PC, his chair, his books and files, the big bevelled mirror
 //   the conservatory  the quartz dining table laid for nine, the drinks on the sideboard
 import * as THREE from 'three';
@@ -70,7 +70,7 @@ export function buildRooms(C, H) {
   // ---- the sofas (as the plan has them: one along the right, facing the fire; one under the front window), the wicker chair
   const quizSeats = []; let m0 = seatMark();
   const SOFA = 0x8a8278, SC = [0xc62828, 0xece4d4, 0x2e5a3a];
-  const RS = { x: -1.55, z: -3.72, len: 2.2 }; suitePiece(k, RS.x, RS.z, -PI / 2, { len: RS.len, seats: 3, col: SOFA, scatter: [[-0.62, SC[0]], [0.62, SC[1]]], lace: false, valance: false });
+  const RS = { x: iL(XB, IT, -1) - 0.46, z: -3.72, len: 2.2 }; suitePiece(k, RS.x, RS.z, -PI / 2, { len: RS.len, seats: 3, col: SOFA, scatter: [[-0.62, SC[0]], [0.62, SC[1]]], lace: false, valance: false });
   const FS = { x: -2.95, z: sZ - 0.5, len: 2.1 }; suitePiece(k, FS.x, FS.z, PI, { len: FS.len, seats: 3, col: SOFA, scatter: [[-0.6, SC[2]], [0.6, SC[0]]], lace: false, valance: false });
   quizSeats.push(...take(m0));
   // the wicker chair (teal seat cushion), by the fire
@@ -86,7 +86,7 @@ export function buildRooms(C, H) {
     k.box(0.21, 0.01, 0.28, cx - 0.22, 0.44, cz + 0.02, 0xc62828, { rot: [0, 0.2, 0] }); k.label('RADIO TIMES — CHRISTMAS DOUBLE ISSUE (CIRCLED IN BIRO: EVERYTHING)', 0.19, 0.26, [cx - 0.22, 0.447, cz + 0.02], [-PI / 2, 0, 0.2], { bg: '#c62828', fg: '#fff', border: null, size: 44 });
     k.spawns.push(new THREE.Vector3(cx + 0.2, 0.52, cz), new THREE.Vector3(cx - 0.3, 0.5, cz - 0.1)); }
   // NAN'S side table at the end of the right-hand sofa (her chocolate: the tin; Nan doesn't have an armchair, she has the end of the sofa nearest it)
-  const ST = { x: -1.55, z: RS.z - RS.len / 2 - 0.26 };
+  const ST = { x: RS.x + 0.12, z: RS.z - RS.len / 2 - 0.26 };
   k.cyl(0.19, 0.19, 0.03, ST.x, 0.58, ST.z, MAHOG, 18, { collide: true }); k.cyl(0.025, 0.035, 0.56, ST.x, 0.29, ST.z, MAHOG, 8); k.cyl(0.15, 0.17, 0.03, ST.x, 0.015, ST.z, MAHOG, 12); k.blockers.push({ x0: ST.x - 0.19, x1: ST.x + 0.19, z0: ST.z - 0.19, z1: ST.z + 0.19, y1: 0.6, soft: true });
   const stash = { x: ST.x - 0.02, y: 0.69, z: ST.z + 0.03 };
   { const tin = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.09, 24, 1, true), new THREE.MeshLambertMaterial({ map: TX.tinTex() })); tin.position.set(stash.x, 0.64, stash.z); tin.rotation.y = -0.8; C.scene.add(tin);
@@ -106,9 +106,9 @@ export function buildRooms(C, H) {
   k.box(0.08, 0.08, 0.012, D.kit.a1 + 0.12, 1.25, nZ + 0.006, 0xf4f4f0);
   pendant(-2.9, -4.1); pendant(-2.9, -1.9, { light: 1.8 });
   for (const [a, b] of [[[fW + 0.03, 2.33, nZ + 0.03], [-1.35, 2.33, nZ + 0.03]], [[eX - 0.03, 2.33, ZP + 0.1], [eX - 0.03, 2.33, iL(ZH, IT, -1) - 0.03]], [[fW + 0.03, 2.33, sZ - 0.03], [iL(XHW, IT, -1), 2.33, sZ - 0.03]]]) tinsel(k, a, b, 0xd4af37, { sag: 0.1 });
-  for (let i = 0; i < 2; i++) { const z = -5.6 + i * 1.6; k.box(0.004, 0.004, 1.2, eX - 0.01, 1.85 - i * 0.3, z, 0xc62828); for (let j = 0; j < 6; j++) k.label('card', 0.1, 0.14, [eX - 0.008, 1.76 - i * 0.3, z - 0.5 + j * 0.2], [0, -PI / 2, 0], { tex: TX.cardTex(j + i * 6) }); }
+  for (let i = 0; i < 2; i++) { const z = [-4.65, -2.85][i]; k.box(0.004, 0.004, 1.0, eX - 0.012, 1.85, z, 0xc62828); for (let j = 0; j < 5; j++) k.label('card', 0.1, 0.14, [eX - 0.016, 1.76, z - 0.4 + j * 0.2], [0, -PI / 2, 0], { tex: TX.cardTex(j + i * 6) }); }
   for (const [x, z] of [[fW + 0.05, nZ + 0.05], [eX - 0.05, ZP + 0.05], [eX - 0.05, iL(ZH, IT, -1) - 0.05], [fW + 0.05, sZ - 0.05]]) paperChain(k, [x, CEIL - 0.05, z], [-2.9, CEIL - 0.1, -3.2], { sag: 0.28 });
-  wsign('x', iL(ZH, IT, -1), -1, -0.55, 1.6, 0.6, 0.42, "NAN'S HOUSE RULES\n1. NAN IS ALWAYS RIGHT\n2. PAUL MAY ARGUE ONCE\n3. 'I LITERALLY SAID THAT' DOESN'T COUNT AFTERWARDS, CHARLI\n4. NO PHONES AT THE TABLE (TOMMY)", { bg: '#fff8e7', fg: '#1a1a1a', border: '#c0392b', size: 44, board: 0xb08a3a });
+  wsign('z', eX, -1, -3.72, 1.62, 0.6, 0.42, "NAN'S HOUSE RULES\n1. NAN IS ALWAYS RIGHT\n2. PAUL MAY ARGUE ONCE\n3. 'I LITERALLY SAID THAT' DOESN'T COUNT AFTERWARDS, CHARLI\n4. NO PHONES AT THE TABLE (TOMMY)", { bg: '#fff8e7', fg: '#1a1a1a', border: '#c0392b', size: 44, board: 0xb08a3a });
   const STAND = [{ x: -3.4, z: -4.6 }, { x: -2.4, z: -4.3 }, { x: -3.9, z: -3.5 }, { x: -2.2, z: -2.0 }];
 
   // ======================================================== THE KITCHEN
@@ -116,7 +116,7 @@ export function buildRooms(C, H) {
   // a cream cottage unit front: tongue-and-groove door(s) with an arched top rail, a black birdcage knob
   const front = (axis, f, dir, a0, a1, y0, y1, { drawers = 0, knob = 'knob' } = {}) => { const w = a1 - a0, n = Math.max(1, Math.round(w / 0.5)), dw = w / n;
     for (let i = 0; i < n; i++) { const a = a0 + dw * (i + 0.5), B = (bw, bh, bd, aa, y, o, cl) => axis === 'x' ? k.box(bw, bh, bd, aa, y, f + dir * o, cl) : k.box(bd, bh, bw, f + dir * o, y, aa, cl);
-      if (drawers) { for (let j = 0; j < drawers; j++) { const hh = (y1 - y0) / drawers, y = y0 + hh * (j + 0.5); B(dw - 0.008, hh - 0.008, 0.02, a, y, 0.01, CREAMU); B(dw - 0.08, hh - 0.08, 0.004, a, y, 0.022, 0xe4dcc2); B(0.1, 0.018, 0.02, a, y + hh * 0.15, 0.035, 0x1a1a1a); } continue; }
+      if (drawers) { for (let j = 0; j < drawers; j++) { const hh = (y1 - y0) / drawers, y = y0 + hh * (j + 0.5); B(dw - 0.008, hh - 0.008, 0.02, a, y, 0.01, CREAMU); B(dw - 0.08, hh - 0.08, 0.004, a, y, 0.022, 0xe4dcc2); axis === 'x' ? k.cyl(0.012, 0.012, 0.04, a, y + hh * 0.15, f + dir * 0.04, 0x1a1a1a, 8) : k.cyl(0.012, 0.012, 0.04, f + dir * 0.04, y + hh * 0.15, a, 0x1a1a1a, 8); { const g = new THREE.SphereGeometry(0.02, 8, 6); g.scale(1, 1.25, 1); k.parts.push(part(g, 0x111111, axis === 'x' ? [a, y + hh * 0.15, f + dir * 0.065] : [f + dir * 0.065, y + hh * 0.15, a])); } } continue; }
       B(dw - 0.008, y1 - y0 - 0.008, 0.02, a, (y0 + y1) / 2, 0.01, CREAMU);
       for (let j = 1; j < Math.round((dw - 0.12) / 0.06); j++) B(0.004, y1 - y0 - 0.22, 0.003, a - dw / 2 + 0.06 + j * 0.06, (y0 + y1) / 2 - 0.04, 0.022, 0xd8d0b6);
       B(dw - 0.1, 0.035, 0.006, a, y1 - 0.09, 0.022, 0xe4dcc2); B(dw - 0.1, 0.035, 0.006, a, y0 + 0.06, 0.022, 0xe4dcc2);
@@ -131,16 +131,29 @@ export function buildRooms(C, H) {
     if (!skipTop) axis === 'x' ? tb(GRAN, len + 0.02, 0.04, dep + 0.03, m, 0.9, f + dir * (dep + 0.03) / 2, 0.6, { collide: true }) : tb(GRAN, dep + 0.03, 0.04, len + 0.02, f + dir * (dep + 0.03) / 2, 0.9, m, 0.6, { collide: true }); };
   const wallUnit = (axis, f, dir, a0, a1, y0 = 1.45, y1 = 2.2, dep = 0.32) => { axis === 'x' ? R(a0, Math.min(f, f + dir * dep), a1, Math.max(f, f + dir * dep), y1 - y0, (y0 + y1) / 2, CREAMU) : R(Math.min(f, f + dir * dep), a0, Math.max(f, f + dir * dep), a1, y1 - y0, (y0 + y1) / 2, CREAMU);
     front(axis, f + dir * dep, dir, a0, a1, y0, y1); axis === 'x' ? k.box(a1 - a0 + 0.04, 0.05, dep + 0.04, (a0 + a1) / 2, y1 + 0.025, f + dir * dep / 2, CREAMU) : k.box(dep + 0.04, 0.05, a1 - a0 + 0.04, f + dir * dep / 2, y1 + 0.025, (a0 + a1) / 2, CREAMU);
-    axis === 'x' ? k.box(a1 - a0, 0.02, dep, (a0 + a1) / 2, y0 - 0.01, f + dir * dep / 2, 0xfff4d8) : k.box(dep, 0.02, a1 - a0, f + dir * dep / 2, y0 - 0.01, (a0 + a1) / 2, 0xfff4d8); };
+    axis === 'x' ? k.box(a1 - a0, 0.02, dep, (a0 + a1) / 2, y0 - 0.01, f + dir * dep / 2, 0xfff4d8) : k.box(dep, 0.02, a1 - a0, f + dir * dep / 2, y0 - 0.01, (a0 + a1) / 2, 0xfff4d8);
+    axis === 'x' ? k.box(a1 - a0 + 0.04, 0.05, 0.025, (a0 + a1) / 2, y0 - 0.02, f + dir * (dep + 0.02), CREAMU) : k.box(0.025, 0.05, a1 - a0 + 0.04, f + dir * (dep + 0.02), y0 - 0.02, (a0 + a1) / 2, CREAMU);              // the pelmet
+    axis === 'x' ? k.box(a1 - a0 + 0.06, 0.035, 0.03, (a0 + a1) / 2, y1 + 0.065, f + dir * (dep + 0.03), 0xe6dec4) : k.box(0.03, 0.035, a1 - a0 + 0.06, f + dir * (dep + 0.03), y1 + 0.065, (a0 + a1) / 2, 0xe6dec4); };   // the cornice
   // the west run in the recess: the black oven tower, the tall fridge-freezer housing, a drawer stack and a cupboard
   const fR = XF - 0.04;
   { const z0 = iL(ZS, IT, -1), TW = 0.6;
-    R(kW, z0 - TW, fR, z0, 2.22, 1.11, BLACK, { block: true, collide: true });
-    const FX = fR + 0.005, oz = z0 - TW / 2; k.box(0.012, 0.6, 0.56, FX, 0.95, oz, 0x0c0c0e); k.box(0.012, 0.42, 0.56, FX, 1.62, oz, 0x0c0c0e); k.box(0.03, 0.03, 0.44, FX + 0.02, 1.22, oz, CHROME); k.box(0.03, 0.03, 0.44, FX + 0.02, 1.8, oz, CHROME);
-    k.box(0.006, 0.06, 0.4, FX + 0.008, 1.32, oz, 0x161618); k.label('16:42', 0.06, 0.025, [FX + 0.012, 1.32, oz + 0.1], [0, PI / 2, 0], { bg: '#000', fg: '#ff2a1a', border: null, size: 60, glow: true });
-    for (let i = 0; i < 4; i++) k.cyl(0.012, 0.012, 0.02, FX + 0.012, 1.32, oz - 0.15 + i * 0.05, 0x3a3a3a, 8);
-    k.box(0.012, 0.3, 0.44, FX + 0.002, 0.95, oz, 0x26282c); k.label('TURKEY. 7KG. IN SINCE 6AM. DO NOT TOUCH.', 0.3, 0.1, [FX + 0.02, 0.62, oz], [0, PI / 2, 0], { bg: '#fffbe8', fg: '#b71c1c', border: null, size: 48 });
-    const fz1 = z0 - TW, fz0 = fz1 - 0.62; R(kW, fz0, fR, fz1, 2.22, 1.11, CREAMU, { block: true, collide: true }); front('z', fR, 1, fz0, fz1, 0.08, 1.3); front('z', fR, 1, fz0, fz1, 1.32, 2.2);
+    // the tall cream housing: a cupboard at the bottom, the built-in black oven, the black microwave over it, a cupboard on top
+    R(kW, z0 - TW, fR, z0, 2.22, 1.11, CREAMU, { block: true, collide: true }); k.box(0.62, 0.05, TW + 0.04, (kW + fR) / 2 + 0.01, 2.245, z0 - TW / 2, 0xe6dec4);
+    const FX = fR + 0.005, oz = z0 - TW / 2; front('z', fR, 1, z0 - TW + 0.01, z0 - 0.01, 0.1, 0.8); front('z', fR, 1, z0 - TW + 0.01, z0 - 0.01, 1.9, 2.2);
+    k.box(0.03, 0.62, 0.58, FX + 0.01, 1.12, oz, 0x0c0c0e); k.box(0.006, 0.4, 0.46, FX + 0.027, 1.06, oz, 0x1a1c20); k.box(0.004, 0.36, 0.42, FX + 0.031, 1.06, oz, 0x26282e);   // the oven: a black glass door, its window
+    k.box(0.04, 0.025, 0.44, FX + 0.05, 1.31, oz, CHROME); for (const dz of [-0.2, 0.2]) k.box(0.03, 0.02, 0.02, FX + 0.035, 1.31, oz + dz, CHROME);
+    k.box(0.006, 0.07, 0.56, FX + 0.027, 1.39, oz, 0x101012); k.label('16:42', 0.07, 0.03, [FX + 0.032, 1.39, oz], [0, PI / 2, 0], { bg: '#050505', fg: '#ff2a1a', border: null, size: 60, glow: true });
+    for (let i = 0; i < 4; i++) k.cyl(0.012, 0.012, 0.02, FX + 0.035, 1.39, oz + (i < 2 ? -0.22 + i * 0.05 : 0.12 + (i - 2) * 0.05), 0x3a3a3a, 8);
+    k.box(0.03, 0.42, 0.58, FX + 0.01, 1.66, oz, 0x0c0c0e); k.box(0.004, 0.28, 0.36, FX + 0.027, 1.66, oz - 0.08, 0x1e2024); k.box(0.004, 0.36, 0.12, FX + 0.027, 1.66, oz + 0.2, 0x141416);   // the microwave
+    k.label('0:30', 0.06, 0.025, [FX + 0.03, 1.78, oz + 0.2], [0, PI / 2, 0], { bg: '#050505', fg: '#ff2a1a', border: null, size: 60, glow: true }); for (let i = 0; i < 6; i++) k.box(0.006, 0.02, 0.03, FX + 0.03, 1.7 - Math.floor(i / 2) * 0.04, oz + 0.18 + (i % 2) * 0.04, 0x3a3a3a);
+    k.box(0.02, 0.012, 0.012, FX + 0.04, 1.86, oz, 0x0c0c0e); k.box(0.02, 0.012, 0.012, FX + 0.04, 0.84, oz, 0x0c0c0e);
+    k.label('TURKEY. 7KG. IN SINCE 6AM. DO NOT TOUCH.', 0.3, 0.08, [FX + 0.035, 0.92, oz], [0, PI / 2, 0], { bg: '#fffbe8', fg: '#b71c1c', border: null, size: 48 }); k.lamp(FX + 0.03, 1.06, oz, 0xff9a4a, 0.04, false);
+    // the INTEGRATED FRIDGE: one tall tongue-and-groove door with an arched top rail and two birdcage knobs
+    const fz1 = z0 - TW, fz0 = fz1 - 0.62; R(kW, fz0, fR, fz1, 2.22, 1.11, CREAMU, { block: true, collide: true }); k.box(0.62, 0.05, 0.66, (kW + fR) / 2 + 0.01, 2.245, (fz0 + fz1) / 2, 0xe6dec4);
+    { const zc = (fz0 + fz1) / 2, dw = fz1 - fz0 - 0.01; k.box(0.02, 2.1, dw, fR + 0.01, 1.14, zc, CREAMU); for (let j = 1; j < 9; j++) k.box(0.003, 1.8, 0.004, fR + 0.021, 1.08, fz0 + 0.07 + j * 0.06, 0xd8d0b6);
+      { const sh = new THREE.Shape(); sh.moveTo(-dw / 2 + 0.05, 0); sh.lineTo(-dw / 2 + 0.05, 0.08); sh.quadraticCurveTo(0, 0.18, dw / 2 - 0.05, 0.08); sh.lineTo(dw / 2 - 0.05, 0); sh.lineTo(dw / 2 - 0.05, -0.04); sh.quadraticCurveTo(0, 0.1, -dw / 2 + 0.05, -0.04); const g = new THREE.ExtrudeGeometry(sh, { depth: 0.006, bevelEnabled: false }); g.rotateY(PI / 2); k.parts.push(part(g, 0xe4dcc2, [fR + 0.02, 1.92, zc])); }
+      k.box(0.006, 0.04, dw - 0.1, fR + 0.023, 0.16, zc, 0xe4dcc2);
+      for (const y of [1.25, 0.95]) { k.cyl(0.012, 0.012, 0.045, fR + 0.04, y, fz0 + 0.06, 0x1a1a1a, 8); const g = new THREE.SphereGeometry(0.022, 10, 8); g.scale(1, 1.3, 1); k.parts.push(part(g, 0x111111, [fR + 0.07, y, fz0 + 0.06])); for (let r = 0; r < 4; r++) { const t = new THREE.TorusGeometry(0.022, 0.002, 4, 10); t.rotateX(PI / 2); t.rotateY(r * PI / 4); k.parts.push(part(t, 0x111111, [fR + 0.07, y, fz0 + 0.06], [0, 0, PI / 2])); } } }
     out.fridge = { x: fR + 0.35, z: (fz0 + fz1) / 2 };
     // magnets and notes on the tall doors
     const F = (z, y, w, h, text, bg, fg) => k.label(text, w, h, [fR + 0.033, y, z], [0, PI / 2, (rnd() - 0.5) * 0.12], { bg, fg, border: null, size: 44 });
@@ -178,9 +191,8 @@ export function buildRooms(C, H) {
   wsign('x', kN, 1, (D.back.a0 + D.back.a1) / 2, 2.2, 0.7, 0.12, 'JIMMY: MIND YOUR HEAD', { bg: '#ffd400', fg: '#111', border: '#111', size: 52 });
   // the HANGRY-O-METER and the break-glass box (on the wall by the living-room doorway)
   k.label('hangry-o-meter', 0.5, 0.41, [kE - 0.008, 1.7, -6.6], [0, -PI / 2, 0], { tex: TX.hangryTex() }); k.box(0.012, 0.46, 0.56, kE - 0.004, 1.7, -6.6, 0x2a2a2a);
-  { const x = XF + 0.04, z = iL(ZS, IT, -1) - 0.05; k.box(0.3, 0.36, 0.06, (D.kit.a0 + XF) / 2 + 0.25, 1.55, iL(ZS, IT, -1) - 0.03, 0xc62828); x; z;
-    k.label('IN CASE OF HANGRY NAN: BREAK GLASS (QUALITY STREET INSIDE)', 0.28, 0.08, [(D.kit.a0 + XF) / 2 + 0.25, 1.78, iL(ZS, IT, -1) - 0.065], [0, PI, 0], { bg: '#c62828', fg: '#fff', border: null, size: 46 }); }
-  wsign('x', iL(ZS, IT, -1), -1, D.kit.a1 + 0.08, 2.0, 0.2, 0.2, 'clock', { bg: '#fffaf0', fg: '#222', border: '#222', size: 30 });
+  { const z = -7.15; k.box(0.06, 0.36, 0.3, kE - 0.03, 1.55, z, 0xc62828); k.box(0.004, 0.26, 0.22, kE - 0.062, 1.53, z, 0xbfe4ff); for (let i = 0; i < 6; i++) k.box(0.02, 0.03, 0.05, kE - 0.05, 1.45 + (i % 3) * 0.07, z - 0.05 + Math.floor(i / 3) * 0.08, [0xffd400, 0xff4a8a, 0x4ad8ff, 0x7aff4a, 0xff8a1a, 0x8e24aa][i], { rot: [0.5, 0, 0.3 * i] });
+    k.label('IN CASE OF HANGRY NAN: BREAK GLASS (QUALITY STREET INSIDE)', 0.28, 0.08, [kE - 0.065, 1.78, z], [0, -PI / 2, 0], { bg: '#c62828', fg: '#fff', border: null, size: 46 }); }
   k.box(1.2, 0.05, 0.12, (kW + kE) / 2, CEIL - 0.03, -8.0, 0xf4f4f4); k.halo((kW + kE) / 2, CEIL - 0.08, -8.0, 0.8, 0xe8f0ff); k.light((kW + kE) / 2, 2.1, -8.0, 0xf4f4ff, 2.6, 6);
   for (const z of [-9.4, -7.0]) { k.cyl(0.04, 0.04, 0.02, (kW + kE) / 2, CEIL - 0.01, z, 0xf4f4f4, 10); k.lamp((kW + kE) / 2, CEIL - 0.025, z, 0xfff4e0, 0.02, false); }
   k.box(0.6, 0.012, 0.4, (D.back.a0 + D.back.a1) / 2, 0.012, kN + 0.3, 0x5a4a3a);                                      // the doormat
@@ -244,56 +256,39 @@ export function buildRooms(C, H) {
     wsign('z', x0, 1, -9.0, 1.55, 0.45, 0.34, "BINGO WITH BIG SUE\nTUESDAYS & THURSDAYS\n(SHE'S CALLED BIG SUE BECAUSE OF HER BIG LAUGH)", { bg: '#fff0f8', fg: '#8a1a5a', border: '#8a1a5a', size: 44, board: 0xd8b868 });
     tinsel(k, [x0 + 0.04, 2.3, z0 + 0.04], [x1 - 0.65, 2.3, z0 + 0.04], 0xc62828, { sag: 0.1 }); fl.string([WIN.nan.a0, WIN.nan.y1 + 0.16, z0 + 0.12], [WIN.nan.a1, WIN.nan.y1 + 0.16, z0 + 0.12], 16, { sag: 0.05, colors: [0xff3030, 0xffffff] }); }
 
-  // ======================================================== KAREN & LISA'S OLD ROOM
+  // ======================================================== THE SPARE ROOM (the front bedroom): a guest room, nicely made up
   { const x0 = iL(XB, IT, 1), x1 = iL(E, WT, -1), z0 = iL(ZB2, IT, 1), z1 = iL(ZH, IT, -1), BX2 = 2.8;
-    // the wardrobe on the left wall (white, two doors; the 80s stickers still on it)
-    { const xa = x0, xb = x0 + 0.6, za = -6.0, zb = -4.25; R(xa, za, xb, zb, 2.1, 1.05, 0xf4f2ec, { block: true, collide: true }); for (let i = 0; i < 3; i++) { const zc = za + (zb - za) * (i + 0.5) / 3; Q.add(H.doorMat, (zb - za) / 3 - 0.02, 1.85, xb + 0.002, 1.0, zc, PI / 2); k.box(0.02, 0.12, 0.012, xb + 0.01, 1.05, zc + (i === 1 ? -1 : 1) * 0.2, CHROME); }
-      for (let i = 0; i < 6; i++) { const g = new THREE.CylinderGeometry(0.03, 0.03, 0.004, 10); g.rotateZ(PI / 2); k.parts.push(part(g, [0xff4a8a, 0xffd400, 0x4ad8ff, 0x7aff4a, 0xff8a1a, 0xf4f4f4][i], [xb + 0.008, 1.1 + Math.floor(i / 3) * 0.3, za + 0.25 + (i % 3) * 0.55])); } }
-    // the bed: black faux-leather headboard, a black divan, white bedding, two teddies (theirs, still)
+    // the fitted wardrobe: built in floor to ceiling along the left wall, its doors flush with a boxed-in return (white arched-panel doors, chrome knobs)
+    { const xb = x0 + 0.62, za = z0, zb = -3.72, n = 4, dw = (zb - za) / n;
+      R(x0, za, xb, zb, CEIL, CEIL / 2, 0xf2f0ea, { block: true, collide: true });
+      for (let i = 0; i < n; i++) { const zc = za + dw * (i + 0.5); Q.add(H.doorMat, dw - 0.02, 2.12, xb + 0.003, 0.1 + 1.06, zc, PI / 2); k.box(0.012, 0.012, dw - 0.01, xb + 0.006, 2.25, zc, 0xe8e6de); k.cyl(0.016, 0.016, 0.03, xb + 0.02, 1.1, zc + (i % 2 ? -1 : 1) * (dw / 2 - 0.07), CHROME, 8); }
+      k.box(0.03, 0.12, zb - za, xb + 0.015, 0.06, (za + zb) / 2, 0xf6f4ee); k.box(0.05, 0.07, zb - za + 0.06, xb + 0.025, CEIL - 0.035, (za + zb) / 2, 0xf6f4ee);
+      R(x0, zb, xb + 0.06, zb + 0.06, CEIL, CEIL / 2, 0xefe6d0, { collide: true }); k.box(0.66, 0.14, 0.02, x0 + 0.33, 0.07, zb + 0.07, 0xf8f6f0); k.box(0.66, 0.07, 0.05, x0 + 0.33, CEIL - 0.035, zb + 0.085, 0xf8f6f0); }
+    // the bed: a black faux-leather headboard, a black divan, crisp white bedding, a grey throw, towels folded for the guests
     { const bz0 = z0, bz1 = z0 + 1.95, bw = 1.35; R(BX2 - bw / 2, bz0 + 0.06, BX2 + bw / 2, bz1, 0.3, 0.2, 0x1a1a1c, { collide: true }); R(BX2 - bw / 2 + 0.02, bz0 + 0.08, BX2 + bw / 2 - 0.02, bz1 - 0.02, 0.2, 0.45, 0xf4f2ee);
-      R(BX2 - bw / 2 - 0.02, bz0 + 0.4, BX2 + bw / 2 + 0.02, bz1 + 0.02, 0.08, 0.56, 0xf6f4f8); for (const s of [-1, 1]) { R(BX2 + s * (bw / 2 + 0.01) - 0.012, bz0 + 0.4, BX2 + s * (bw / 2 + 0.01) + 0.012, bz1, 0.3, 0.44, 0xf6f4f8); k.box(0.55, 0.14, 0.36, BX2 + s * 0.32, 0.66, bz0 + 0.3, 0xffffff, { rot: [-0.3, 0, 0] }); }
+      R(BX2 - bw / 2 - 0.02, bz0 + 0.42, BX2 + bw / 2 + 0.02, bz1 + 0.02, 0.08, 0.56, 0xf8f8fa); for (const s2 of [-1, 1]) { R(BX2 + s2 * (bw / 2 + 0.01) - 0.012, bz0 + 0.42, BX2 + s2 * (bw / 2 + 0.01) + 0.012, bz1, 0.3, 0.44, 0xf8f8fa); k.box(0.55, 0.14, 0.36, BX2 + s2 * 0.32, 0.66, bz0 + 0.3, 0xffffff, { rot: [-0.3, 0, 0] }); }
+      R(BX2 - bw / 2 - 0.03, bz1 - 0.55, BX2 + bw / 2 + 0.03, bz1 - 0.1, 0.03, 0.615, 0x7a7c82); for (let i = 0; i < 3; i++) k.box(0.36, 0.035, 0.26, BX2 - 0.2 + (i % 2) * 0.05, 0.645 + i * 0.035, bz1 - 0.75, [0xf4f4f0, 0xe8d8b8, 0xf4f4f0][i]);
       k.box(bw + 0.08, 0.7, 0.08, BX2, 0.95, bz0 + 0.04, 0x1a1a1c); for (let i = 0; i < 5; i++) k.box(0.005, 0.66, 0.085, BX2 - bw / 2 + 0.25 * (i + 0.7), 0.95, bz0 + 0.04, 0x0c0c0e);
-      for (const [dx, col] of [[-0.3, 0xb8865a], [0.3, 0xe8e0d8]]) { k.parts.push(part(sph(0.08, 10, 8), col, [BX2 + dx, 0.68, bz0 + 0.6], [0, 0, 0], [1, 1.15, 0.85])); k.parts.push(part(sph(0.06, 10, 8), col, [BX2 + dx, 0.8, bz0 + 0.6])); }
-      k.blockers.push({ x0: BX2 - bw / 2 - 0.04, x1: BX2 + bw / 2 + 0.04, z0: bz0, z1: bz1 + 0.04, y1: 0.62 }); for (const s of [-1, 1]) k.seats.push({ x: BX2 + s * 0.35, z: bz1 - 0.3, yaw: 0, h: 0.6 });
-      const cab = drawers(k, BX2 + bw / 2 + 0.36, bz0 + 0.24, 0, { w: 0.42, d: 0.4, h: 0.6, col: 0xf6f6f2 }); cab;
-      k.box(0.12, 0.1, 0.2, BX2 + bw / 2 + 0.36, 0.66, bz0 + 0.2, 0x1a1a1a); k.box(0.1, 0.02, 0.06, BX2 + bw / 2 + 0.3, 0.7, bz0 + 0.2, 0xc0c0c0); }
+      k.blockers.push({ x0: BX2 - bw / 2 - 0.04, x1: BX2 + bw / 2 + 0.04, z0: bz0, z1: bz1 + 0.04, y1: 0.62 }); for (const s2 of [-1, 1]) k.seats.push({ x: BX2 + s2 * 0.35, z: bz1 - 0.3, yaw: 0, h: 0.6 });
+      drawers(k, BX2 + bw / 2 + 0.36, bz0 + 0.24, 0, { w: 0.42, d: 0.4, h: 0.6, col: 0xf6f6f2 });
+      k.cyl(0.06, 0.07, 0.03, BX2 + bw / 2 + 0.36, 0.635, bz0 + 0.2, 0xd8d0c0, 12); k.cyl(0.012, 0.012, 0.22, BX2 + bw / 2 + 0.36, 0.76, bz0 + 0.2, CHROME, 6); k.cyl(0.07, 0.11, 0.15, BX2 + bw / 2 + 0.36, 0.93, bz0 + 0.2, 0xf4ecd8, 12); k.lamp(BX2 + bw / 2 + 0.36, 0.9, bz0 + 0.2, 0xffe6b8, 0.04); }
     // the yellow pinch-pleat curtains on a chrome pole over the blinds
     { const za = WIN.bed2.a0 - 0.35, zb = WIN.bed2.a1 + 0.35, xf = x1 - 0.14; { const g = new THREE.CylinderGeometry(0.015, 0.015, zb - za, 8); g.rotateX(PI / 2); k.parts.push(part(g, CHROME, [xf, 2.25, (za + zb) / 2])); }
-      for (const [z, s] of [[za + 0.2, 1], [zb - 0.2, -1]]) for (let i = 0; i < 5; i++) k.box(0.06 + (i % 2) * 0.03, 1.85, 0.08, xf - 0.02 - (i % 2) * 0.02, 1.27, z - s * 0.16 + s * i * 0.07, i % 2 ? 0xf2e2a0 : 0xe6d488); }
-    // the desk along the hall wall: the Dansette, the Smash Hits pile, a Rubik's cube, the cassette player, the lamp
-    { const dx0 = 1.6, dx1 = 3.4, dz1 = z1, dz0 = z1 - 0.5, Hd = 0.74; R(dx0, dz0, dx1, dz1, 0.03, Hd - 0.015, 0xf4f0f4, { collide: true }); for (const x of [dx0 + 0.25, dx1 - 0.25]) R(x - 0.22, dz0 + 0.02, x + 0.22, dz1, Hd - 0.06, (Hd - 0.06) / 2, 0xf4eaf0);
-      k.blockers.push({ x0: dx0, x1: dx1, z0: dz0, z1: dz1, y1: Hd, soft: true });
-      { const px = 1.95; k.box(0.36, 0.12, 0.3, px, Hd + 0.06, dz0 + 0.25, 0xc62828); k.box(0.34, 0.01, 0.28, px, Hd + 0.125, dz0 + 0.25, 0xe8e0d0); k.cyl(0.13, 0.13, 0.008, px, Hd + 0.13, dz0 + 0.25, 0x1a1a1a, 18); k.cyl(0.03, 0.03, 0.01, px, Hd + 0.135, dz0 + 0.25, 0xffd400, 10); }
-      for (let i = 0; i < 6; i++) k.box(0.23, 0.006, 0.3, 2.5, Hd + 0.005 + i * 0.007, dz0 + 0.26, [0xff4a8a, 0xffd400, 0x4ad8ff, 0xff8a1a, 0x7aff4a, 0xf4f4f4][i], { rot: [0, i * 0.1, 0] });
-      k.label('SMASH HITS', 0.22, 0.29, [2.5, Hd + 0.05, dz0 + 0.26], [-PI / 2, 0, 0.5], { bg: '#ff2a6a', fg: '#fff', border: '#ffd400', size: 70 });
-      { const cx = 2.9, cy = Hd + 0.03, cz = dz0 + 0.2, Cc = [0xffffff, 0xffd400, 0xc62828, 0xff8a1a, 0x1e5aa8, 0x2e7d32]; for (let i = 0; i < 27; i++) { const a = i % 3, b = Math.floor(i / 3) % 3, c = Math.floor(i / 9); k.box(0.018, 0.018, 0.018, cx + (a - 1) * 0.019, cy + c * 0.019, cz + (b - 1) * 0.019, Cc[(a + b * 2 + c) % 6]); } }
-      k.cyl(0.06, 0.07, 0.03, 3.2, Hd + 0.015, dz0 + 0.3, 0xf8c8e0, 10); k.cyl(0.012, 0.012, 0.3, 3.2, Hd + 0.17, dz0 + 0.3, 0xe8e8e8, 6); k.cyl(0.08, 0.13, 0.15, 3.2, Hd + 0.36, dz0 + 0.3, 0xf8c8e0, 12); k.lamp(3.2, Hd + 0.32, dz0 + 0.3, 0xffd8e8, 0.04);
-      k.chair(2.3, dz0 - 0.35, 0, 0xf4f0f4, 0xff7ab0); k.spawns.push(new THREE.Vector3(2.2, Hd + 0.06, dz0 + 0.3)); }
-    // the masking-tape line down the middle of the carpet (and up the wall)
-    k.box(0.05, 0.003, z1 - z0 - 2.2, BX2, 0.012, (z0 + 2.0 + z1 - 0.6) / 2, 0xe8dca0);
-    k.label("KAREN'S SIDE", 0.5, 0.14, [BX2 - 0.35, 0.014, -3.6], [-PI / 2, 0, 0], { bg: '#f4e8b0', fg: '#8a1a5a', border: null, size: 60 });
-    k.label("LISA'S SIDE", 0.5, 0.14, [BX2 + 0.35, 0.014, -3.6], [-PI / 2, 0, 0], { bg: '#f4e8b0', fg: '#1a3a8a', border: null, size: 60 });
-    // the posters (faded, curling, the sellotape gone yellow)
-    const poster = (axis, f, dir, a, y, v, w = 0.42, h = 0.6, tilt = 0) => { const ry = axis === 'x' ? (dir > 0 ? 0 : PI) : (dir > 0 ? PI / 2 : -PI / 2); k.label('poster', w, h, axis === 'x' ? [a, y, f + dir * 0.006] : [f + dir * 0.006, y, a], [0, ry, tilt], { tex: TX.posterTex(v) }); };
-    poster('x', z0, 1, 1.0, 1.6, 0, 0.46, 0.64, 0.03); poster('x', z0, 1, 4.0, 1.55, 1, 0.42, 0.6, -0.04); poster('x', z1, -1, 1.2, 1.6, 2); poster('x', z1, -1, 3.8, 1.55, 3, 0.42, 0.6, 0.05);
-    poster('z', x1, -1, -2.9, 1.6, 4, 0.42, 0.6, -0.02); poster('z', x1, -1, -5.8, 1.6, 5, 0.42, 0.6, 0.03);
-    wsign('x', z0, 1, BX2 - 0.45, 1.6, 0.32, 0.2, 'KEEP OUT. THIS MEANS YOU, LISA.', { bg: '#fffaf0', fg: '#8a1a5a', border: '#8a1a5a', size: 44 });
-    wsign('x', z0, 1, BX2 + 0.45, 1.6, 0.32, 0.2, 'NO, YOU KEEP OUT. — LISA', { bg: '#fffaf0', fg: '#1a3a8a', border: '#1a3a8a', size: 44 });
-    photo('z', x1, -1, -2.6, 1.0, 0.3, 0.38, ['karen', 'lisa'], 'beach', 'Karen & Lisa · Butlins 1987', 0xf4f4f4);
-    k.box(0.35, 0.12, 0.25, 1.2, 0.06, -3.2, 0xf4f4f4, { rot: [0, 0.4, 0] }); for (const s of [-1, 1]) k.cyl(0.03, 0.03, 0.02, 1.2 + s * 0.11, 0.02, -3.3 + s * 0.05, 0xff4a8a, 8);   // roller boots
-    pendant((x0 + x1) / 2, (z0 + z1) / 2, { col: 0xf8c8e0, light: 2.2 });
-    fl.string([x0 + 0.05, 2.3, z0 + 0.05], [x1 - 0.05, 2.3, z0 + 0.05], 24, { sag: 0.08, colors: [0xff40ff, 0x30ff50, 0x3080ff, 0xffd030] });
-    // the sign on the door, and the DOOR FRAME WITH THE HEIGHT MARKS (hall side): pencil lines and names from 1972 on
-    const dz = H.bed2Door; k.label("KAREN AND LISA'S ROOM: KNOCK", 0.42, 0.3, [dz.x + 0.025, 1.45, dz.z], [0, PI / 2, 0], { bg: '#ffd1e8', fg: '#8a1a5a', border: '#8a1a5a', size: 40 });
-    k.label('(IT STILL HAS THE BROS POSTERS UP)', 0.42, 0.08, [dz.x + 0.025, 1.2, dz.z], [0, PI / 2, 0], { bg: '#f4f0e8', fg: '#555', border: null, size: 46 });
-    const fz = iL(ZH, IT, 1) + 0.012, xL = D.bed2.a0 - 0.035, xR = D.bed2.a1 + 0.035;
-    const marks = [
-      [xL, -1, 1.02, 'LISA age 4'], [xL, -1, 1.14, 'KAREN age 6'], [xL, -1, 1.26, 'LISA 8'], [xL, -1, 1.33, 'KAREN 9'], [xL, -1, 1.42, 'LISA 10 (ON TIPTOES)'], [xL, -1, 1.5, 'KAREN 12'], [xL, -1, 1.57, 'LISA 13'], [xL, -1, 1.70, 'KAREN 16 — DONE GROWING'], [xL, -1, 2.0, 'MICHAEL (STOOD ON A CHAIR)'],
-      [xR, 1, 1.06, 'SOPHIE 5'], [xR, 1, 1.13, 'CHARLI 6'], [xR, 1, 1.21, 'TOMMY 7'], [xR, 1, 1.28, 'JIMMY 7'], [xR, 1, 1.36, 'SOPHIE 10'], [xR, 1, 1.42, 'CHARLI 10 (I LITERALLY SAID 1.43)'], [xR, 1, 1.49, 'TOMMY 11'], [xR, 1, 1.57, 'NAN. STILL.'], [xR, 1, 1.86, 'JIMMY 16 — TALLER THAN DAD']];
-    for (const [x, side, y, name] of marks) { k.box(0.07, 0.006, 0.004, x, y, fz + 0.008, 0x555555); k.box(0.05, 0.006, 0.004, x + side * 0.06, y, fz - 0.004, 0x666666);
-      const w = Math.min(0.5, 0.07 + name.length * 0.0165); k.label(name, w, 0.042, [x + side * (0.07 + w / 2), y + 0.012, fz], [0, 0, 0], { bg: '#f1e8d2', fg: name.startsWith('KAREN') || name.startsWith('LISA') ? '#4a5a8a' : '#2a2a2a', border: null, size: Math.round(0.03 * 512 / w) }); }
-    C.wsign('x', fz - 0.012, 1, (xL + xR) / 2, 2.22, 0.5, 0.08, 'DO NOT PAINT THIS DOOR FRAME. EVER. — NAN', { bg: '#fffaf0', fg: '#b71c1c', border: null, size: 48 });
-    k.spawns.push(new THREE.Vector3(BX2 + 1.0, 0.68, z0 + 0.24)); }
+      for (const [z, s2] of [[za + 0.2, 1], [zb - 0.2, -1]]) for (let i = 0; i < 5; i++) k.box(0.06 + (i % 2) * 0.03, 1.85, 0.08, xf - 0.02 - (i % 2) * 0.02, 1.27, z - s2 * 0.16 + s2 * i * 0.07, i % 2 ? 0xf2e2a0 : 0xe6d488); }
+    // a white chest of drawers on the hall wall with a mirror over it, a vase of winter flowers, a little Christmas card
+    { const cx = 2.4; drawers(k, cx, z1 - 0.23, PI, { w: 0.9, d: 0.44, h: 0.8, col: 0xf6f6f2 }); Q.add(new THREE.MeshLambertMaterial({ map: TX.mirrorTex() }), 0.6, 0.7, cx, 1.45, z1 - 0.012, PI); k.box(0.66, 0.76, 0.02, cx, 1.45, z1 - 0.004, 0xd8d8dc);
+      k.cyl(0.05, 0.04, 0.22, cx - 0.25, 0.94, z1 - 0.2, 0xe8f0f4, 10); for (let i = 0; i < 5; i++) k.parts.push(part(sph(0.03, 8, 6), [0xc62828, 0xf4f4f4, 0xc62828, 0x2e7d32, 0xf4f4f4][i], [cx - 0.25 + Math.cos(i * 1.3) * 0.05, 1.1 + (i % 2) * 0.04, z1 - 0.2 + Math.sin(i * 1.3) * 0.05]));
+      k.label('card', 0.11, 0.15, [cx + 0.2, 0.89, z1 - 0.2], [0, PI + 0.2, 0], { tex: TX.cardTex(4) }); k.spawns.push(new THREE.Vector3(cx + 0.05, 0.86, z1 - 0.22)); }
+    wsign('z', x1, -1, -2.75, 1.55, 0.4, 0.26, 'SPARE ROOM. TOWELS ON THE BED. WI-FI PASSWORD: NAN1234 (JIMMY SET IT UP)', { bg: '#fffaf0', fg: '#2a2a2a', border: '#c8a050', size: 40 });
+    pendant((x0 + x1) / 2 + 0.3, (z0 + z1) / 2, { light: 2.2 });
+    fl.string([x0 + 0.7, 2.32, z0 + 0.05], [x1 - 0.05, 2.32, z0 + 0.05], 20, { sag: 0.08, colors: [0xfff0c8] }); }
+
+  // ---- the HEIGHT MARKS: on the kitchen doorway's frame (the kitchen side), pencil lines and names from 1972 on
+  { const fz = iL(ZS, IT, -1) - 0.012, xL = D.kit.a0 - 0.035;
+    const marks = [[1.02, 'LISA age 4'], [1.14, 'KAREN age 6'], [1.21, 'TOMMY 7'], [1.28, 'JIMMY 7'], [1.33, 'KAREN 9'], [1.42, 'LISA 10 (TIPTOES)'], [1.49, 'TOMMY 11'], [1.57, 'NAN. STILL.'], [1.64, 'LISA 13'], [1.70, 'KAREN 16, DONE'], [1.86, 'JIMMY 16 — TALLER THAN DAD'], [2.0, 'MICHAEL (ON A CHAIR)'], [1.06, 'SOPHIE 5'], [1.13, 'CHARLI 6'], [1.36, 'SOPHIE 10'], [1.45, 'CHARLI 10 (I SAID 1.43)']];
+    for (const [y, name] of marks) { k.box(0.07, 0.006, 0.004, xL, y, fz - 0.008, 0x555555); const w = Math.min(0.42, 0.06 + name.length * 0.0155), left = /^(SOPHIE|CHARLI)/.test(name);
+      k.label(name, w, 0.036, [xL - (0.07 + w / 2) - (left ? 0 : 0), y + 0.01, fz - 0.002], [0, PI, 0], { bg: '#f1e8d2', fg: /^(KAREN|LISA)/.test(name) ? '#4a5a8a' : '#2a2a2a', border: null, size: Math.round(0.026 * 512 / w) }); }
+    wsign('x', fz + 0.012, -1, xL - 0.27, 2.2, 0.48, 0.07, 'DO NOT PAINT THIS DOOR FRAME. EVER. — NAN', { bg: '#fffaf0', fg: '#b71c1c', border: null, size: 46 }); }
 
   // ======================================================== THE HALL
   { const x0 = iL(XHW, IT, 1), x1 = iL(XHE, IT, -1), z0 = iL(ZH, IT, 1), z1 = iL(ZF, WT, -1);
@@ -301,13 +296,14 @@ export function buildRooms(C, H) {
     k.box(0.025, 0.08, 0.7, x0 + 0.012, 1.72, -0.55, 0xd8d8d0); const COATS = [0x1a2a4a, 0x6a3a1a, 0x2a2a2a, 0x7a1a2a];
     COATS.forEach((col, i) => { const z = -0.8 + i * 0.17, L = 0.8 + (i % 2) * 0.12; const g = new THREE.CylinderGeometry(0.07, 0.13, L, 8); g.scale(0.7, 1, 1.2); k.parts.push(part(g, col, [x0 + 0.1, 1.66 - L / 2, z])); k.parts.push(part(sph(0.06, 8, 6), col, [x0 + 0.09, 1.68, z], [0, 0, 0], [1, 0.8, 1.3])); });
     k.blockers.push({ x0, x1: x0 + 0.24, z0: -0.92, z1: -0.25, y1: 1.8, soft: true });
-    { const xa = x1 - 0.36, za = -0.95, zb = -0.25; R(xa, za, x1, zb, 0.8, 0.4, WHITE, { block: true, collide: true }); for (let i = 0; i < 2; i++) k.box(0.012, 0.32, (zb - za) / 2 - 0.02, xa - 0.006, 0.55, za + (zb - za) * (i + 0.5) / 2, 0xeeeeea); k.box(0.38, 0.025, zb - za + 0.02, xa + 0.18, 0.81, (za + zb) / 2, 0xd8c8a8);
-      for (let i = 0; i < 4; i++) k.box(0.16, 0.004, 0.22, xa + 0.18, 0.825 + i * 0.004, za + 0.2 + (i % 2) * 0.04, [0xf4f0e6, 0xd8e0f0, 0xfff0d0, 0xc62828][i], { rot: [0, i * 0.2, 0] });
-      k.label("NAN'S POST: 40 CHRISTMAS CARDS, ALL FROM SANDY BAY. AND A BILL.", 0.16, 0.08, [xa + 0.18, 0.845, za + 0.25], [-PI / 2, 0, -PI / 2], { bg: '#fffaf0', fg: '#222', border: null, size: 40 });
-      Q.add(new THREE.MeshLambertMaterial({ map: TX.mirrorTex() }), 0.5, 0.7, x1 - 0.006, 1.5, (za + zb) / 2, -PI / 2); k.box(0.02, 0.76, 0.56, x1 - 0.003, 1.5, (za + zb) / 2, 0xc9a24a);
-      k.spawns.push(new THREE.Vector3(xa + 0.18, 0.86, zb - 0.12)); }
+    { const cx = x1 - 0.28, cz = -0.62, F = frame(k, cx, cz, -PI / 2), OAKC = 0x8a6a42;                                  // the little hall chair: put your shoes on (oak, a padded seat)
+      for (const [lx, lz] of [[-0.18, -0.17], [0.18, -0.17], [-0.18, 0.17], [0.18, 0.17]]) F.b(0.035, 0.44, 0.035, lx, 0.22, lz, OAKC);
+      F.b(0.42, 0.04, 0.4, 0, 0.45, 0, OAKC); F.r(0.4, 0.06, 0.38, 0, 0.5, 0.01, 0x8a2a3a, 0.025); F.b(0.04, 0.46, 0.035, -0.18, 0.7, -0.18, OAKC); F.b(0.04, 0.46, 0.035, 0.18, 0.7, -0.18, OAKC); F.b(0.4, 0.12, 0.025, 0, 0.86, -0.18, OAKC); F.b(0.4, 0.05, 0.02, 0, 0.66, -0.18, OAKC);
+      F.b(0.36, 0.03, 0.02, 0, 0.12, 0.17, OAKC); F.block(0.46, 0.44, 0.9, { soft: true }); k.seats.push({ x: cx - 0.02, z: cz, yaw: -PI / 2, h: 0.53 });
+      for (const dz of [-0.07, 0.07]) { k.box(0.1, 0.08, 0.27, cx + 0.02, 0.04, cz + 0.42 + dz * 0, 0x2a1a10, { rot: [0, dz * 2, 0] }); }
+      Q.add(new THREE.MeshLambertMaterial({ map: TX.mirrorTex() }), 0.5, 0.7, x1 - 0.006, 1.5, cz, -PI / 2); k.box(0.02, 0.76, 0.56, x1 - 0.003, 1.5, cz, 0xc9a24a); }
     k.box(0.9, 0.012, 0.55, 0, 0.012, z1 - 0.4, 0x5a4a32); k.label('WIPE YOUR FEET', 0.65, 0.26, [0, 0.02, z1 - 0.4], [-PI / 2, 0, 0], { bg: '#5a4a32', fg: '#d8c8a0', border: null, size: 60 });
-    photo('z', x0, 1, -1.5, 1.6, 0.4, 0.32, ['karen', 'paul'], 'studio', 'Karen & Paul'); photo('x', z0, 1, -0.5, 1.6, 0.4, 0.32, ['lisa', 'michael'], 'beach', 'Lisa & Michael');
+    photo('x', z1, -1, -0.72, 1.5, 0.36, 0.3, ['karen', 'paul'], 'studio', 'Karen & Paul'); photo('x', z0, 1, -0.5, 1.6, 0.4, 0.32, ['lisa', 'michael'], 'beach', 'Lisa & Michael');
     wsign('x', z1, -1, -0.65, 2.2, 0.6, 0.1, 'SHUT THAT DOOR! WERE YOU BORN IN A BARN?', { bg: '#fff8e7', fg: '#222', border: null, size: 44 });
     pendant(0.0, -1.2, { light: 2.0 }); fl.string([x0 + 0.05, 2.3, z1 - 0.1], [x0 + 0.05, 2.3, z0 + 0.1], 18, { sag: 0.08 });
     paperChain(k, [x0 + 0.05, CEIL - 0.05, z0 + 0.05], [x1 - 0.05, CEIL - 0.05, z1 - 0.05], { sag: 0.22 }); }
@@ -326,7 +322,14 @@ export function buildRooms(C, H) {
     for (let i = 0; i < 5; i++) k.cyl(0.03, 0.035, 0.12 + (i % 2) * 0.05, x1 - 0.3 - (i % 2) * 0.12, 0.62, z1 - 0.55 + (i % 3) * 0.05, [0xf4f4f0, 0x2a6ab8, 0xf0c8d8, 0xff8a1a, 0x2e7d32][i], 8);
     // the toilet on the left by the door, the little curved basin, towels, the bath mat
     { const F = frame(k, x0 + 0.34, -0.62, PI / 2); F.cy(0.13, 0.11, 0.38, 0, 0.19, 0.05, 0xf8f8f6, 14); F.r(0.38, 0.06, 0.5, 0, 0.41, 0.05, 0xf8f8f6, 0.03); F.r(0.42, 0.36, 0.18, 0, 0.62, -0.25, 0xf8f8f6, 0.03); F.b(0.05, 0.02, 0.05, 0.12, 0.81, -0.25, CHROME); F.block(0.42, 0.7, 0.8, { soft: true }); }
-    { const bxp = 2.5, F = frame(k, bxp, z0 + 0.2, 0); { const g = new THREE.CylinderGeometry(0.22, 0.2, 0.16, 20, 1, false, -PI / 2, PI); g.scale(1, 1, 0.8); F.g(g, 0xfafafa, 0, 0.8, -0.02); } F.cy(0.03, 0.03, 0.1, 0, 0.93, -0.14, CHROME, 8); F.b(0.03, 0.03, 0.1, 0, 0.98, -0.1, CHROME); F.cy(0.04, 0.06, 0.6, 0, 0.42, -0.1, 0xfafafa, 10); F.block(0.44, 0.3, 0.85, { soft: true }); }
+    { const bxp = 2.5, bz = z0, top = 0.86, g = new THREE.CylinderGeometry(0.24, 0.2, 0.15, 24, 1, false, -PI / 2, PI); g.scale(1, 1, 1.15); k.parts.push(part(g, 0xfafafa, [bxp, top - 0.075, bz]));
+      { const c = new THREE.CircleGeometry(0.2, 20, 0, PI); c.rotateX(-PI / 2); c.scale(1, 1, 1.12); k.parts.push(part(c, 0xfdfdfd, [bxp, top + 0.001, bz + 0.002])); }
+      { const b = new THREE.SphereGeometry(0.15, 16, 8, 0, PI * 2, PI / 2, PI / 2); b.scale(1, 0.55, 0.85); k.parts.push(part(b, 0xe8eef0, [bxp, top + 0.002, bz + 0.13])); }
+      k.box(0.5, 0.15, 0.02, bxp, top - 0.075, bz + 0.01, 0xf6f6f6);                                                                          // its back, flat on the tiles
+      { const p2 = new THREE.CylinderGeometry(0.1, 0.075, 0.3, 14, 1, false, -PI / 2, PI); k.parts.push(part(p2, 0xfafafa, [bxp, top - 0.3, bz])); }   // the half pedestal over the trap
+      k.cyl(0.018, 0.022, 0.12, bxp, top + 0.06, bz + 0.055, CHROME, 10); { const sp = new THREE.CylinderGeometry(0.012, 0.012, 0.1, 8); sp.rotateX(PI / 2); k.parts.push(part(sp, CHROME, [bxp, top + 0.11, bz + 0.1])); } k.box(0.08, 0.012, 0.02, bxp, top + 0.125, bz + 0.05, CHROME, { rot: [0, 0.4, 0] });
+      k.box(0.07, 0.04, 0.05, bxp + 0.15, top + 0.02, bz + 0.05, 0xf0c8d8); k.cyl(0.025, 0.025, 0.1, bxp - 0.15, top + 0.05, bz + 0.05, 0x2a6ab8, 8);
+      k.blockers.push({ x0: bxp - 0.25, x1: bxp + 0.25, z0: bz, z1: bz + 0.3, y1: 0.9, soft: true }); k.colliders.push({ min: new THREE.Vector3(bxp - 0.22, top - 0.16, bz), max: new THREE.Vector3(bxp + 0.22, top, bz + 0.25) }); }
     k.box(0.5, 0.012, 0.8, bx0 - 0.4, 0.012, -1.1, 0xe8dcc8);
     k.cyl(0.012, 0.012, 0.6, x0 + 0.03, 1.1, -1.5, CHROME, 6); k.box(0.06, 0.55, 0.45, x0 + 0.05, 0.95, -1.5, 0xe8d8c0);
     k.cyl(0.1, 0.12, 0.08, (x0 + x1) / 2, CEIL - 0.04, -1.2, 0xf8f8f4, 14); k.lamp((x0 + x1) / 2, CEIL - 0.09, -1.2, 0xfff6e8, 0.05); k.light((x0 + x1) / 2, 2.0, -1.2, 0xfff4e8, 2.0, 5);
@@ -334,25 +337,38 @@ export function buildRooms(C, H) {
     wsign('x', z0, 1, 1.9, 1.6, 0.34, 0.12, 'PLEASE DO NOT USE THE GUEST SOAP.', { bg: '#e8f4f8', fg: '#1a3a5a', border: null, size: 44 });
     k.spawns.push(new THREE.Vector3(bx0 + 0.3, 0.62, z1 - 0.7)); }
 
-  // ======================================================== THE BOX ROOM
-  { const x0 = iL(W, WT, 1), x1 = iL(XU, IT, -1), z0 = iL(ZDU, IT, 1), z1 = iL(ZS, IT, -1);
-    // the white day bed (tongue-and-groove back and ends, drawers under), a duvet, cushions
-    { const xa = x0 + 0.02, xb = xa + 1.98, za = z1 - 0.95; R(xa, za, xb, z1, 0.3, 0.15, 0xf6f6f2, { collide: true }); for (let i = 0; i < 2; i++) { k.box(0.9, 0.22, 0.012, xa + 0.5 + i * 0.98, 0.14, za - 0.006, 0xfafaf8); k.cyl(0.015, 0.015, 0.02, xa + 0.5 + i * 0.98, 0.15, za - 0.02, 0xd8d8d8, 8); }
-      R(xa + 0.04, za + 0.04, xb - 0.04, z1 - 0.04, 0.16, 0.38, 0xf4f2ee); R(xa + 0.08, za + 0.02, xb - 0.15, z1 - 0.02, 0.06, 0.49, 0xf8f8fa);
-      k.texBox(xb - xa, 0.55, 0.05, (xa + xb) / 2, 0.72, z1 - 0.025, TX.tngTex(), { tile: 0.5 }); for (const x of [xa + 0.025, xb - 0.025]) k.texBox(0.05, 0.75, 0.95, x, 0.375, (za + z1) / 2, TX.tngTex(), { tile: 0.5 });
-      k.box(0.45, 0.14, 0.3, xb - 0.35, 0.6, z1 - 0.25, 0xffffff, { rot: [-0.3, 0, 0] }); k.box(0.35, 0.3, 0.12, xb - 0.8, 0.66, z1 - 0.15, 0xc62828, { rot: [-0.2, 0, 0] });
-      k.blockers.push({ x0: xa, x1: xb, z0: za, z1, y1: 0.75 }); k.seats.push({ x: (xa + xb) / 2, z: za + 0.3, yaw: PI, h: 0.5 }); }
-    // the clothes rail across the wall, stuffed with clothes on hangers
-    { const z = z1 - 0.32, xa = x0 + 0.1, xb = x1 - 0.15; { const g = new THREE.CylinderGeometry(0.012, 0.012, xb - xa, 8); g.rotateZ(PI / 2); k.parts.push(part(g, CHROME, [(xa + xb) / 2, 2.0, z])); } for (const x of [xa, xb]) k.box(0.02, 0.02, 0.32, x, 2.0, z + 0.16, CHROME);
-      const CL = [0x1a1a1a, 0xf4f4f0, 0x6a1a2a, 0x2a3a5a, 0xc8a080, 0x3a3a3a, 0x2e7d32, 0xe8b8c8, 0x5a4a3a, 0x8a1a1a, 0x1e3a6a, 0xd8d0c0];
-      for (let i = 0; i < 34; i++) { const x = xa + 0.06 + i * (xb - xa - 0.12) / 33, L = 0.55 + rnd() * 0.5, col = CL[i % CL.length]; k.box(0.045, L, 0.42, x, 2.0 - 0.06 - L / 2, z, col, { rot: [0, (rnd() - 0.5) * 0.2, 0] }); k.box(0.012, 0.04, 0.012, x, 1.97, z, CHROME); } }
-    // the white chest of drawers with the trainers on it
-    { drawers(k, -5.85, z0 + 0.22, 0, { w: 0.6, d: 0.4, h: 0.82, col: 0xf6f6f2 }); for (const s of [-1, 1]) { k.box(0.11, 0.08, 0.28, -5.85 + s * 0.08, 0.88, z0 + 0.22, 0x111111); k.box(0.115, 0.025, 0.285, -5.85 + s * 0.08, 0.845, z0 + 0.22, 0xf4f4f4); }
-      k.spawns.push(new THREE.Vector3(-5.85, 0.9, z0 + 0.3)); }
-    // grey check curtains with eyelets on a pole
-    { const za = WIN.box.a0 - 0.3, zb = WIN.box.a1 + 0.3, xf = x0 + 0.13; { const g = new THREE.CylinderGeometry(0.015, 0.015, zb - za, 8); g.rotateX(PI / 2); k.parts.push(part(g, CHROME, [xf, 2.22, (za + zb) / 2])); }
-      for (const [z, s] of [[za + 0.15, 1], [zb - 0.15, -1]]) k.texBox(0.05, 1.95, 0.36, xf + 0.02, 1.22, z - s * 0.02, TX.checkTex(), { tile: 0.5 }); }
-    pendant((x0 + x1) / 2, (z0 + z1) / 2, { light: 1.8 }); }
+  // ======================================================== THE UTILITY (where Nan does her sewing: everyone's trousers taken up)
+  { const x0 = iL(W, WT, 1), x1 = iL(XDK, IT, -1), z0 = iL(ZDU, IT, 1), z1 = iL(ZS, IT, -1), WX = x1 - 0.6;
+    // the worktops: right round the room from the window (left) to the far wall (right), cupboards under, wall cupboards over
+    run('x', z1, -1, x0, x1, { dep: 0.6 });                                                  // along the back wall
+    run('z', x0, 1, -7.62, z1 - 0.6, { dep: 0.6 });                                        // under the window (clear of the door's swing)
+    run('z', x1, -1, z0, z1 - 0.6, { dep: 0.6 });                                          // down the right-hand wall
+    wallUnit('x', z1, -1, x0 + 0.62, x1, 1.45, 2.2, 0.32); wallUnit('z', x1, -1, z0, z1 - 0.32, 1.45, 2.2, 0.32);
+    // the WASHING MACHINE (under the right-hand worktop, nearest the door) and the TUMBLE DRYER (under the back worktop, at the far end)
+    const appliance = (axis, f, dir, a, label, drum = 0x9ab0c0) => { const P = (o, y) => axis === 'x' ? [a, y, f + dir * o] : [f + dir * o, y, a], B = (w, h, d, o, y, cl) => { const [x, yy, z] = P(o, y); axis === 'x' ? k.box(w, h, d, x, yy, z, cl) : k.box(d, h, w, x, yy, z, cl); };
+      B(0.59, 0.84, 0.03, 0.63, 0.43, 0xf8f8f6); B(0.59, 0.1, 0.005, 0.648, 0.78, 0xe8e8e8); { const [x, y, z] = P(0.652, 0.42); const g = new THREE.TorusGeometry(0.17, 0.035, 8, 24); if (axis === 'x') g.rotateX(0); else g.rotateY(PI / 2); k.parts.push(part(g, 0xd8dadc, [x, y, z])); const d = new THREE.CircleGeometry(0.15, 20); if (axis !== 'x') d.rotateY(dir > 0 ? PI / 2 : -PI / 2); else if (dir < 0) d.rotateY(PI); k.parts.push(part(d, drum, [x + (axis === 'x' ? 0 : dir * 0.002), y, z + (axis === 'x' ? dir * 0.002 : 0)])); }
+      { const [x, y, z] = P(0.652, 0.78); axis === 'x' ? k.cyl(0.025, 0.025, 0.02, x + 0.18, y, z, 0xc8c8cc, 12) : k.cyl(0.025, 0.025, 0.02, x, y, z + 0.18, 0xc8c8cc, 12); }
+      { const [x, y, z] = P(0.652, 0.79); k.label(label, 0.2, 0.04, [axis === 'x' ? x - 0.12 : x, y, axis === 'x' ? z : z - 0.12], [0, axis === 'x' ? (dir > 0 ? 0 : PI) : (dir > 0 ? PI / 2 : -PI / 2), 0], { bg: '#e8e8e8', fg: '#333', border: null, size: 60 }); } };
+    appliance('z', x1, -1, z0 + 0.35, 'WASHER  40°');
+    appliance('x', z1, -1, x0 + 0.35, 'DRYER', 0x6a7078);
+    // THE SEWING MACHINE out on the back worktop: fabric, the pin cushion, cotton reels, the scissors, a tape measure, the pile of alterations
+    { const sx = -5.7, sz = z1 - 0.3, y = 0.92; k.box(0.42, 0.06, 0.2, sx, y + 0.03, sz, 0xf4f2ec); k.box(0.1, 0.24, 0.18, sx + 0.16, y + 0.18, sz, 0xf4f2ec); k.box(0.34, 0.09, 0.14, sx + 0.02, y + 0.3, sz, 0xf4f2ec); k.box(0.06, 0.12, 0.08, sx - 0.15, y + 0.2, sz, 0xf4f2ec);
+      { const g = new THREE.CylinderGeometry(0.05, 0.05, 0.03, 14); g.rotateZ(PI / 2); k.parts.push(part(g, 0xc8c8cc, [sx + 0.22, y + 0.24, sz])); }
+      k.cyl(0.004, 0.004, 0.08, sx - 0.15, y + 0.11, sz, 0xc8c8cc, 4); k.box(0.3, 0.004, 0.012, sx + 0.02, y + 0.35, sz + 0.07, 0xc62828); k.label('SINGER-ISH', 0.12, 0.03, [sx + 0.02, y + 0.31, sz + 0.071], [0, 0, 0], { bg: '#f4f2ec', fg: '#8a1a1a', border: null, size: 60 });
+      k.box(0.5, 0.004, 0.36, sx - 0.05, y + 0.062, sz + 0.02, 0x2a4a8a, { rot: [0, 0.15, 0] }); k.box(0.3, 0.12, 0.2, sx - 0.05, y - 0.02, sz + 0.2, 0x2a4a8a, { rot: [0.3, 0.15, 0] });   // the fabric under the foot, falling off the front
+      k.parts.push(part(new THREE.SphereGeometry(0.045, 10, 6, 0, PI * 2, 0, PI / 2), 0xc62828, [sx + 0.4, y, sz + 0.05])); for (let i = 0; i < 7; i++) k.cyl(0.002, 0.002, 0.03, sx + 0.4 + Math.cos(i) * 0.025, y + 0.04, sz + 0.05 + Math.sin(i) * 0.025, [0xffd400, 0x2a6ab8, 0x2e7d32][i % 3], 4);
+      for (let i = 0; i < 6; i++) { k.cyl(0.016, 0.016, 0.04, sx + 0.52 + (i % 3) * 0.045, y + 0.02, sz - 0.05 + Math.floor(i / 3) * 0.05, [0xc62828, 0x1e5aa8, 0x2e7d32, 0xf4f4f4, 0x1a1a1a, 0xe8b8c8][i], 10); k.cyl(0.02, 0.02, 0.005, sx + 0.52 + (i % 3) * 0.045, y + 0.042, sz - 0.05 + Math.floor(i / 3) * 0.05, 0xe8d8b0, 10); }
+      for (const s2 of [-1, 1]) k.box(0.12, 0.006, 0.02, sx - 0.42, y + 0.004, sz + 0.1 + s2 * 0.015, 0x2a2a2a, { rot: [0, s2 * 0.2, 0] }); k.cyl(0.025, 0.025, 0.008, sx - 0.33, y + 0.004, sz + 0.1, 0xd01828, 10); k.cyl(0.025, 0.025, 0.008, sx - 0.33, y + 0.004, sz + 0.13, 0xd01828, 10);
+      { const g = new THREE.CylinderGeometry(0.035, 0.035, 0.02, 14); k.parts.push(part(g, 0xffd400, [sx - 0.62, y + 0.01, sz])); k.box(0.3, 0.002, 0.016, sx - 0.8, y + 0.002, sz + 0.02, 0xffd400, { rot: [0, 0.3, 0] }); }
+      for (let i = 0; i < 4; i++) k.box(0.32, 0.03, 0.24, sx + 1.05, y + 0.015 + i * 0.03, sz, [0x2a3a5a, 0x3a3a3a, 0x5a4a3a, 0x2a2a2a][i], { rot: [0, (i % 2) * 0.12, 0] });
+      k.label("NAN'S ALTERATIONS\nPAUL: TROUSERS UP 1\"\nMICHAEL: BUTTON (AGAIN)\nJIMMY: LET DOWN ALL OF THEM", 0.2, 0.17, [sx + 1.05, y + 0.135, sz + 0.02], [-PI / 2, 0, 0.1], { bg: '#fffbe8', fg: '#1a3aa8', border: null, size: 40 });
+      k.chair(sx, sz - 0.7, PI, 0xd8d0c0, 0xc62828); k.spawns.push(new THREE.Vector3(sx + 0.75, y + 0.06, sz)); }
+    // folded clothes in piles on the right-hand worktop (done, ready to go back), an iron on its heel
+    for (let p2 = 0; p2 < 3; p2++) for (let i = 0; i < 4 + p2; i++) k.box(0.3, 0.035, 0.26, x1 - 0.3, 0.935 + i * 0.035, -7.9 + p2 * 0.42, [0xf4f4f0, 0x2a3a5a, 0xc62828, 0x6a8ab8, 0x3a3a3a, 0xe8d8b8][(i + p2 * 2) % 6], { rot: [0, (i % 2) * 0.08, 0] });
+    k.label("DONE. COLLECT YOUR OWN. — NAN", 0.22, 0.06, [x1 - 0.45, 1.25, -7.9], [0, -PI / 2, 0], { bg: '#fffbe8', fg: '#c62828', border: null, size: 44 });
+    k.box(0.12, 0.13, 0.24, x0 + 0.3, 0.99, -7.3, 0x8a1a8a, { rot: [0, 0.4, 0] }); k.box(0.1, 0.012, 0.22, x0 + 0.3, 0.93, -7.3, 0xc0c0c8, { rot: [0, 0.4, 0] });
+    k.box(0.6, 0.05, 0.12, (x0 + x1) / 2, CEIL - 0.03, (z0 + z1) / 2, 0xf4f4f4); k.halo((x0 + x1) / 2, CEIL - 0.08, (z0 + z1) / 2, 0.6, 0xe8f0ff); k.light((x0 + x1) / 2, 2.0, (z0 + z1) / 2, 0xf4f4ff, 2.0, 5);
+    for (const v of [[-4.8, 0.98, z1 - 0.3], [x1 - 0.3, 0.98, -7.0]]) k.spawns.push(new THREE.Vector3(...v)); }
 
   // ======================================================== GRANDAD'S OFFICE (Robert Cook)
   { const x0 = iL(W, WT, 1), x1 = iL(LW, IT, -1), z0 = iL(ZS, IT, 1), z1 = iL(ZST, WT, -1), DK = 0x7a5232, DH = 0.74;
@@ -382,7 +398,7 @@ export function buildRooms(C, H) {
       k.label('ATLAS OF BRITAIN · DIY MANUAL (1978) · THE AA BOOK OF THE ROAD · WISDEN', 0.5, 0.06, [xa - 0.01, 1.72, (za + zb) / 2], [0, -PI / 2, 0], { bg: '#e8d8b0', fg: '#3a2a1a', border: null, size: 40 }); }
     R(x0, z1 - 0.5, x0 + 0.46, z1, 1.0, 0.5, 0x8a8c90, { block: true, collide: true }); for (let i = 0; i < 3; i++) { k.box(0.012, 0.28, 0.42, x0 + 0.466, 0.18 + i * 0.32, z1 - 0.25, 0x9a9ca0); k.box(0.015, 0.03, 0.12, x0 + 0.48, 0.28 + i * 0.32, z1 - 0.25, 0x5a5c60); }
     { const mz = -4.2; Q.add(new THREE.MeshLambertMaterial({ map: TX.mirrorTex() }), 1.0, 0.72, x0 + 0.03, 1.6, mz, PI / 2); for (const [w, h, dy, dz] of [[0.06, 0.86, 0, -0.56], [0.06, 0.86, 0, 0.56], [0.06, 0.06, 0.4, 0], [0.06, 0.06, -0.4, 0]]) k.box(0.03, dz ? h : 0.08, dz ? 0.1 : 1.2, x0 + 0.02, 1.6 + dy, mz + dz, 0xd8dee4); }
-    photo('z', x1, -1, -5.6, 1.55, 0.42, 0.32, ['joan'], 'beach', 'Joan · Canvey, 1972 (on his desk for fifty years)', 0x8a6a3a);
+    standPhoto(x0 + 0.25, DH, z0 + 0.95, PI / 2, 0.2, 0.16, ['joan'], 'beach', 'Joan · Canvey, 1972 (on his desk for fifty years)', 0x8a6a3a);
     wsign('x', z0, 1, x0 + 0.75, 1.45, 0.62, 0.3, "GRANDAD'S OFFICE\nROBERT COOK\nPLEASE DON'T MOVE ANYTHING.\nHE KNEW WHERE EVERYTHING WAS.", { bg: '#f4ecd8', fg: '#2a1a08', border: '#8a6a3a', size: 44, board: 0x7a5232 });
     pendant((x0 + x1) / 2 + 0.3, (z0 + z1) / 2, { light: 2.0 });
     { const za = WIN.study.a0 - 0.3, zb = WIN.study.a1 + 0.3; for (const [x, s] of [[za + 0.15, 1], [zb - 0.15, -1]]) k.texBox(0.36, 1.95, 0.05, x - s * 0.02, 1.22, z1 - 0.14, TX.checkTex(), { tile: 0.5 }); { const g = new THREE.CylinderGeometry(0.015, 0.015, zb - za, 8); g.rotateZ(PI / 2); k.parts.push(part(g, CHROME, [(za + zb) / 2, 2.22, z1 - 0.13])); } }

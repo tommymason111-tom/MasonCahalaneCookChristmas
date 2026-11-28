@@ -19,6 +19,7 @@ import { stick, rnd, BULBS } from './tewkes_props.js';
 import { part, sph } from '../geo.js';
 import { DECKH, W, XDK, E, ZPN, ZDN, ZN, ZST, ZLF, ZF, XHW, LW, XPE, XPW, ZPAVE, LAWN, POND, BBQ, WOOD, STRIP, MSHED, GATEZ, STEPS } from './tewkes_plan.js';
 
+const CHROME_ = () => 0xd4d8dc;
 const PINE = 0xa0582a, PINED = 0x7a4020, BLACK = 0x161618, CONC = 0xa8a49c;
 
 export function buildGarden(C, H) {
@@ -46,7 +47,8 @@ export function buildGarden(C, H) {
     along ? k.texBox(len, h - 0.15, 0.04, a0 + len / 2, 0.15 + (h - 0.15) / 2, z0, tex, { tile: 1.83, collide: true, block: true }) : k.texBox(0.04, h - 0.15, len, x0, 0.15 + (h - 0.15) / 2, a0 + len / 2, tex, { tile: 1.83, collide: true, block: true });
     along ? k.box(len, 0.15, 0.05, a0 + len / 2, 0.075, z0, CONC) : k.box(0.05, 0.15, len, x0, 0.075, a0 + len / 2, CONC);
     for (let t = 0; t <= len + 0.01; t += Math.min(1.83, len)) { const px = along ? a0 + t : x0, pz = along ? z0 : a0 + t; k.box(0.1, h + 0.08, 0.1, px, (h + 0.08) / 2, pz, posts); for (const y of [0.5, 1.0, 1.5]) k.cyl(0.012, 0.012, 0.11, px, y, pz, 0x6a6a6a, 6); } };
-  fence(XDK, ZPN - 0.02, XPE, ZPN - 0.02); fence(XPE, ZPN, XPE, GATEZ, { tex: CB });
+  fence(XDK, ZPN - 0.02, XPE, ZPN - 0.02); fence(XPE, ZPN, XPE, -4.6, { tex: CB });
+  { const BLK = TX.blackFenceTex(); fence(XPE, -4.6, XPE, GATEZ, { tex: BLK, h: 1.95, posts: 0x1c1c1e }); fence(MSHED.x0 - 0.02, GATEZ, XPE, GATEZ, { tex: BLK, h: 1.95, posts: 0x1c1c1e }); }
   fence(XPW, ZST, XPW, 5.0, { h: 1.2, tex: TX.closeBoardTex(), posts: 0x9a968e });
   k.blockers.push({ x0: XPE, x1: XPE + 0.5, z0: ZPN, z1: GATEZ, y1: 2, hard: true }, { x0: XDK, x1: XPE, z0: ZPN - 0.5, z1: ZPN, y1: 2, hard: true });
 
@@ -87,12 +89,30 @@ export function buildGarden(C, H) {
     k.blockers.push({ x0: x - 0.2, x1: x + 0.2, z0: z - 0.2, z1: z + 0.2, y1: 1.3 }); }
   { const x = XDK + 0.35, z = -11.0; for (let i = 0; i < 3; i++) k.cyl(0.18 - i * 0.04, 0.18 - i * 0.04, 0.012, x, DECKH + 0.25 + i * 0.3, z, 0x1a1a1a, 12); for (let i = 0; i < 3; i++) stick(k, new THREE.Vector3(x + Math.cos(i * 2.1) * 0.18, DECKH, z + Math.sin(i * 2.1) * 0.18), new THREE.Vector3(x + Math.cos(i * 2.1) * 0.06, DECKH + 0.85, z + Math.sin(i * 2.1) * 0.06), 0.008, 0.008, 0x1a1a1a, 4);
     k.cyl(0.1, 0.07, 0.12, x, DECKH + 0.92, z, 0x3a3a3a, 10); bush(x, DECKH + 1.05, z, 0.12, [0x2a5a24, 0x3a6a2a], 10); k.blockers.push({ x0: x - 0.2, x1: x + 0.2, z0: z - 0.2, z1: z + 0.2, y1: 1.1 }); }
-  // the black rattan cube set: a glass-topped table, cube chairs tucked under it, a corner sofa module
-  { const tx = -2.7, tz = -15.05, wv = TX.blackShedTex();
-    R(tx - 0.55, tz - 0.55, tx + 0.55, tz + 0.55, 0.7, DECKH + 0.35, 0x1c1c1e, { block: true }); for (let i = 0; i < 10; i++) k.box(1.12, 0.012, 0.012, tx, DECKH + 0.06 + i * 0.065, tz + 0.555, 0x2a2a2c);
+  // the black rattan cube set: the glass-topped table pushed back against the back fence, its cube chairs stacked up at the side
+  { const tx = -2.9, tz = ZPN + 0.62;
+    R(tx - 0.55, tz - 0.55, tx + 0.55, tz + 0.55, 0.7, DECKH + 0.35, 0x1c1c1e, { block: true, collide: true }); for (let i = 0; i < 10; i++) k.box(1.12, 0.012, 0.012, tx, DECKH + 0.06 + i * 0.065, tz + 0.555, 0x2a2a2c);
     Q.add(new THREE.MeshLambertMaterial({ color: 0x1a2228, transparent: true, opacity: 0.85 }), 1.14, 1.14, tx, DECKH + 0.715, tz, 0, -PI / 2);
-    for (const [ox, oz] of [[-0.85, 0.0], [0.85, 0.0]]) { R(tx + ox - 0.25, tz - 0.25, tx + ox + 0.25, tz + 0.25, 0.45, DECKH + 0.225, 0x1c1c1e, { block: true }); k.box(0.48, 0.08, 0.48, tx + ox, DECKH + 0.49, tz, 0x3a3a3c); k.seats.push({ x: tx + ox, z: tz, yaw: ox > 0 ? -PI / 2 : PI / 2, h: DECKH + 0.52 }); }
-    R(-1.75, ZPN + 0.05, -1.1, ZPN + 0.75, 0.6, DECKH + 0.3, 0x1c1c1e, { block: true }); wv; out.activities.push({ x: tx, z: tz + 0.9, yaw: PI, pose: 'chat' }); }
+    for (let j = 0; j < 4; j++) { const cx = tx + 0.95 + (j % 2) * 0.0, cz = tz - 0.12 + (j >= 2 ? 0.0 : 0), y = DECKH + (j % 2) * 0.46, h = j < 2 ? 0 : 0.92; const yy = DECKH + j * 0.46;
+      R(cx - 0.24, cz - 0.24, cx + 0.24, cz + 0.24, 0.42, yy + 0.21, 0x1c1c1e); k.box(0.46, 0.04, 0.46, cx, yy + 0.44, cz, 0x3a3a3c); y; h; for (let i = 0; i < 5; i++) k.box(0.48, 0.01, 0.01, cx, yy + 0.05 + i * 0.08, cz + 0.243, 0x2a2a2c); }
+    k.blockers.push({ x0: tx + 0.7, x1: tx + 1.2, z0: tz - 0.37, z1: tz + 0.13, y1: 1.9, hard: true });
+    k.spawns.push(new THREE.Vector3(tx - 0.2, DECKH + 0.78, tz), new THREE.Vector3(tx + 0.25, DECKH + 0.78, tz + 0.1)); out.activities.push({ x: tx, z: tz + 0.95, yaw: PI, pose: 'chat' }); }
+  // THE DRINKS FRIDGE (like Sandy Bay's): a glass-door under-counter fridge against the garden room, lit, full of cans and bottles; door open
+  { const fx0 = XDK + 0.08, fx1 = fx0 + 0.6, fz0 = -13.55, fz1 = -12.95, H = 0.86, y0 = DECKH;
+    for (const [x0b, x1b, z0b, z1b] of [[fx0, fx1, fz0, fz0 + 0.03], [fx0, fx1, fz1 - 0.03, fz1], [fx0, fx0 + 0.03, fz0, fz1]]) { R(x0b, z0b, x1b, z1b, H, y0 + H / 2, 0x1a1a1c, { collide: true }); }
+    R(fx0, fz0, fx1, fz1, 0.04, y0 + H - 0.02, 0x1a1a1c, { collide: true }); R(fx0, fz0, fx1, fz1, 0.08, y0 + 0.04, 0x1a1a1c, { collide: true }); R(fx0 + 0.03, fz0 + 0.03, fx1 - 0.02, fz1 - 0.03, H - 0.12, y0 + H / 2, 0xf4f8fa);
+    k.blockers.push({ x0: fx0, x1: fx1, z0: fz0, z1: fz1, y1: y0 + H, hard: true });
+    const drinks = [], shelves = [y0 + 0.1, y0 + 0.38, y0 + 0.62];
+    for (const sy of shelves) { R(fx0 + 0.04, fz0 + 0.04, fx1 - 0.03, fz1 - 0.04, 0.012, sy, 0xd8e4ea, { collide: true }); k.colliders.push({ min: new THREE.Vector3(fx0 + 0.04, sy - 0.006, fz0 + 0.04), max: new THREE.Vector3(fx1 - 0.03, sy + 0.006, fz1 - 0.04) }); }
+    const CAN = [0x141416, 0xc62828, 0xe8d020, 0x1e3a6a, 0x2e7d32, 0xf4f4f4], kinds = ['cokezero', 'j20', 'lemonade', 'beercan'];
+    shelves.forEach((sy, r) => { for (let i = 0; i < 5; i++) { const z = fz0 + 0.1 + i * 0.1, x = fx0 + 0.12 + (i % 2) * 0.18; if (r === 1 && i % 2) continue; if (r === 2) { k.cyl(0.03, 0.03, 0.22, x, sy + 0.12, z, [0x2a5a2a, 0x6a3a1a, 0xe8e0c8][i % 3], 10); k.cyl(0.012, 0.025, 0.06, x, sy + 0.26, z, [0x2a5a2a, 0x6a3a1a, 0xe8e0c8][i % 3], 8); } else k.cyl(0.033, 0.033, 0.12, x, sy + 0.066, z, CAN[(i + r * 2) % 6], 12); } });
+    out.fixedSpawns = []; for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) out.fixedSpawns.push({ id: kinds[(i + r) % 4], pos: new THREE.Vector3(fx1 - 0.1, shelves[r] + 0.08, fz0 + 0.1 + i * 0.11) });   // (real drinks you can take: main.js puts room.fixedSpawns in)
+    k.lamp(fx0 + 0.3, y0 + H - 0.08, (fz0 + fz1) / 2, 0xe8f4ff, 0.05, false); k.light(fx1 + 0.2, y0 + 0.5, (fz0 + fz1) / 2, 0xd8ecff, 0.6, 1.6);
+    // its glass door, swung open toward the house
+    { const hz = fz1, hx = fx1, w = 0.58; k.box(0.03, H - 0.04, 0.04, hx + 0.02, y0 + H / 2, hz + 0.02, 0x1a1a1c); k.box(w, 0.04, 0.04, hx + 0.02 + w / 2, y0 + H - 0.04, hz + 0.02, 0x1a1a1c); k.box(w, 0.04, 0.04, hx + 0.02 + w / 2, y0 + 0.06, hz + 0.02, 0x1a1a1c);
+      Q.add(C.mats.glassMat, w - 0.04, H - 0.14, hx + 0.02 + w / 2, y0 + H / 2, hz + 0.02, 0); k.box(0.03, H - 0.04, 0.04, hx + w, y0 + H / 2, hz + 0.02, 0x1a1a1c); k.box(0.02, 0.3, 0.03, hx + w - 0.03, y0 + H / 2, hz + 0.05, CHROME_()); k.blockers.push({ x0: hx, x1: hx + w + 0.02, z0: hz, z1: hz + 0.05, y1: 1, soft: true }); }
+    k.label("THE DRINKS FRIDGE. COKE ZERO, J2O, LEMONADE AND PAUL'S LAGER. HELP YOURSELF (NOT THE LAGER, TOMMY).", 0.5, 0.12, [fx1 + 0.002, y0 + H + 0.12, (fz0 + fz1) / 2], [0, PI / 2, 0], { bg: '#fffaf0', fg: '#1e3a6a', border: null, size: 40 });
+    out.activities.push({ x: fx1 + 0.6, z: (fz0 + fz1) / 2, yaw: -PI / 2, pose: 'drink' }); }
   // the hanging egg swing seat on its black A-frame
   { const sx = -0.78, sz = -14.55, H2 = 2.0, frame = BLACK;
     for (const s of [-1, 1]) { stick(k, new THREE.Vector3(sx - 0.55, DECKH, sz + s * 0.6), new THREE.Vector3(sx, DECKH + H2, sz), 0.03, 0.03, frame, 6); stick(k, new THREE.Vector3(sx + 0.55, DECKH, sz + s * 0.6), new THREE.Vector3(sx, DECKH + H2, sz), 0.03, 0.03, frame, 6); }
@@ -156,11 +176,13 @@ export function buildGarden(C, H) {
     const felt = new THREE.MeshLambertMaterial({ map: TX.feltTex(), side: THREE.DoubleSide }), half = (z1 - z0) / 2 + 0.15, sl = Math.hypot(half, top - Hw + 0.05), ang = Math.atan2(top - Hw + 0.05, half);
     for (const s of [-1, 1]) { const g = new THREE.PlaneGeometry(x1 - x0 + 0.3, sl); g.rotateX(-PI / 2); g.rotateX(s * ang); g.translate((x0 + x1) / 2, (Hw + top) / 2 - 0.02, zm + s * half / 2); Q.geo(felt, g); }
     for (const s of [-1, 1]) k.box(0.03, 0.14, sl + 0.02, x0 - 0.16, (Hw + top) / 2 - 0.06, zm + s * half / 2, 0x1a1a1c, { rot: [s * ang, 0, 0] });
-    // the door and the window on the gable end facing the lawn
-    const fx = x0 - 0.012; k.box(0.02, 1.85, 0.8, fx, 0.93, z1 - 0.7, 0x141416); k.box(0.03, 0.04, 0.12, fx - 0.02, 1.0, z1 - 0.38, 0x8a8a8a); for (const y of [0.4, 1.5]) k.box(0.025, 0.06, 0.18, fx - 0.005, y, z1 - 1.02, 0x2a2a2a);
-    { const wz = z0 + 0.9; Q.add(C.mats.darkGlass, 0.72, 0.62, fx - 0.004, 1.45, wz, -PI / 2); k.box(0.03, 0.04, 0.8, fx - 0.01, 1.45, wz, 0x2a2a2c); k.box(0.03, 0.7, 0.04, fx - 0.01, 1.45, wz, 0x2a2a2c); for (const [dy, dz, w, h] of [[0.33, 0, 0.8, 0.05], [-0.33, 0, 0.84, 0.05], [0, 0.38, 0.05, 0.7], [0, -0.38, 0.05, 0.7]]) k.box(0.04, h, w, fx - 0.012, 1.45 + dy, wz + dz, 0x1e1e20); }
-    // the log store: a lean-to along the shed's side, stacked full
-    { const lz0 = z1, lz1 = z1 + 0.5, lx0 = x0 + 0.2, lx1 = x1 - 0.1; R(lx0, lz0, lx1, lz1, 0.04, 1.3, 0x2a2a2c); for (const x of [lx0, lx1]) R(x - 0.03, lz1 - 0.06, x + 0.03, lz1, 1.3, 0.65, 0x2a2a2c);
+    // the 4-pane window on the front (facing the lawn), the door round on its right-hand side (facing the patio)
+    const fx = x0 - 0.012;
+    { const wz = (z0 + z1) / 2; Q.add(C.mats.darkGlass, 0.72, 0.62, fx - 0.004, 1.45, wz, -PI / 2); k.box(0.03, 0.04, 0.8, fx - 0.01, 1.45, wz, 0x2a2a2c); k.box(0.03, 0.7, 0.04, fx - 0.01, 1.45, wz, 0x2a2a2c); for (const [dy, dz, w, h] of [[0.33, 0, 0.8, 0.05], [-0.33, 0, 0.84, 0.05], [0, 0.38, 0.05, 0.7], [0, -0.38, 0.05, 0.7]]) k.box(0.04, h, w, fx - 0.012, 1.45 + dy, wz + dz, 0x1e1e20); }
+    { const dz = z1 + 0.012, dx = x0 + 0.62; k.box(0.8, 1.85, 0.02, dx, 0.93, dz, 0x141416); for (let i = 0; i < 6; i++) k.box(0.005, 1.8, 0.022, dx - 0.33 + i * 0.13, 0.93, dz + 0.002, 0x222224); for (const y of [0.4, 1.5]) k.box(0.7, 0.06, 0.025, dx, y, dz + 0.01, 0x2a2a2a);
+      k.box(0.06, 1.5, 0.025, dx, 0.95, dz + 0.012, 0x2a2a2a, { rot: [0, 0, 0.7] }); k.box(0.12, 0.04, 0.03, dx + 0.3, 1.0, dz + 0.03, 0x8a8a8a); k.box(0.04, 0.12, 0.02, dx - 0.36, 1.2, dz + 0.02, 0x6a6a6a); }
+    // the log store: an open lean-to beside the door, stacked full
+    { const lz0 = z1, lz1 = z1 + 0.48, lx0 = x0 + 1.15, lx1 = x1 - 0.05; R(lx0, lz0, lx1, lz1, 0.04, 1.3, 0x2a2a2c); for (const x of [lx0, lx1]) R(x - 0.03, lz1 - 0.06, x + 0.03, lz1, 1.3, 0.65, 0x2a2a2c);
       k.texBox(lx1 - lx0 - 0.1, 1.15, 0.42, (lx0 + lx1) / 2, 0.6, (lz0 + lz1) / 2, TX.logEndTex(), { tile: 0.5, block: true, collide: true });
       k.label('LOGS (GRANDAD CUT THESE. NOBODY HAS THE HEART TO BURN THEM.)', 0.5, 0.1, [(lx0 + lx1) / 2, 1.42, lz1 + 0.01], [0, 0, 0], { bg: '#f4ecd8', fg: '#3a2418', border: null, size: 40 }); }
     out.wood = { x0, x1, z0, z1 }; }
@@ -193,24 +215,29 @@ export function buildGarden(C, H) {
   k.box(0.06, 0.1, 0.06, E + 0.16, 0.6, -8.4, 0xc8a24a); k.box(0.04, 0.5, 0.4, E + 0.145, 0.8, -3.2, 0xe8e4d8);
 
   // ======================================================== THE FRONT GARDEN
-  // the curved bed (brick edging, pebble mulch) with the conifer, the hydrangea, box balls, a photinia, white planters
-  { const pts = [], cx = -2.75, cz = 3.0; for (let i = 0; i <= 28; i++) { const a = i / 28 * PI * 2; pts.push([cx + Math.cos(a) * 1.9, cz + Math.sin(a) * 2.25]); }
+  // the raised SEMICIRCULAR bed out the front, centred on the house (its straight side along the path in front of the porch, its round side
+  // to the pavement): curved brick edging, pebbles, the conifer, the pink hydrangea, box balls and a photinia. You go up the drive either side and round to the door
+  const BED = { cx: -0.2, z0: 2.25, r: 2.7 };
+  { const { cx, z0, r } = BED, pts = []; for (let i = 0; i <= 32; i++) { const a = i / 32 * PI; pts.push([cx + Math.cos(a) * r, z0 + Math.sin(a) * r]); }
     const sh = new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z))); const g = new THREE.ShapeGeometry(sh); g.rotateX(-PI / 2); const uv = g.attributes.uv, p = g.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / 0.7, p.getZ(i) / 0.7);
-    const t = TX.chipsTex().clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: t, color: 0xb8aa98, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -3 })); m.position.y = 0.04; C.scene.add(m);
-    for (let i = 0; i < 40; i++) { const a = i / 40 * PI * 2; k.box(0.2, 0.1, 0.1, cx + Math.cos(a) * 1.95, 0.05, cz + Math.sin(a) * 2.3, 0x9a4a32, { rot: [0, -a + PI / 2, 0] }); }
+    const t = TX.chipsTex().clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: t, color: 0xb0a490 })); m.position.y = 0.3; C.scene.add(m);
+    for (let i = 0; i < 44; i++) { const a = (i + 0.5) / 44 * PI, x = cx + Math.cos(a) * (r + 0.06), z = z0 + Math.sin(a) * (r + 0.06); k.texBox(0.42, 0.32, 0.12, x, 0.16, z, C.mats.BRICK, { tile: 0.6 }).rotation.y = -a + PI / 2; k.box(0.44, 0.03, 0.16, x, 0.335, z, 0xb8b0a4, { rot: [0, -a + PI / 2, 0] }); }
+    k.texBox(2 * r + 0.2, 0.32, 0.12, cx, 0.16, z0 - 0.06, C.mats.BRICK, { tile: 0.6 }); k.box(2 * r + 0.24, 0.03, 0.16, cx, 0.335, z0 - 0.06, 0xb8b0a4);
+    k.colliders.push({ min: new THREE.Vector3(cx - r * 0.75, 0, z0), max: new THREE.Vector3(cx + r * 0.75, 0.3, z0 + r * 0.9) });
+    for (let i = 0; i < 6; i++) { const a0 = i / 6 * PI, a1 = (i + 1) / 6 * PI, xa = cx + Math.cos(a0) * r, xb = cx + Math.cos(a1) * r, zb2 = z0 + Math.max(Math.sin(a0), Math.sin(a1)) * r; k.blockers.push({ x0: Math.min(xa, xb) - 0.08, x1: Math.max(xa, xb) + 0.08, z0: z0 - 0.12, z1: zb2 + 0.1, y1: 0.4, hard: true }); }
     // the conifer: a Norway spruce, about the height of the house's ridge (half the size it really got), warm lights round it
-    { const tx = -2.55, tz = 2.55, Ht = 4.4; stick(k, new THREE.Vector3(tx, 0, tz), new THREE.Vector3(tx, Ht, tz), 0.12, 0.03, 0x4a3426, 6);
-      const tiers = 20; for (let t = 0; t < tiers; t++) { const f = t / tiers, y = 0.3 + f * (Ht - 0.35), r = 1.25 * Math.pow(1 - f, 0.9) + 0.1, n = Math.max(6, Math.round(12 * (1 - f)) + 5);
-        for (let i = 0; i < n; i++) { const a = i / n * PI * 2 + t * 0.7, bx = tx + Math.cos(a) * r, bz = tz + Math.sin(a) * r, by = y - r * 0.25; stick(k, new THREE.Vector3(tx, y, tz), new THREE.Vector3(bx, by, bz), 0.03, 0.01, 0x3a2a1e, 4);
+    { const tx = cx - 0.45, tz = z0 + 1.0, Ht = 4.4; stick(k, new THREE.Vector3(tx, 0.3, tz), new THREE.Vector3(tx, Ht, tz), 0.12, 0.03, 0x4a3426, 6);
+      const tiers = 20; for (let t = 0; t < tiers; t++) { const f = t / tiers, y = 0.5 + f * (Ht - 0.55), rr = 1.15 * Math.pow(1 - f, 0.9) + 0.1, n = Math.max(6, Math.round(12 * (1 - f)) + 5);
+        for (let i = 0; i < n; i++) { const a = i / n * PI * 2 + t * 0.7, bx = tx + Math.cos(a) * rr, bz = tz + Math.sin(a) * rr, by = y - rr * 0.25; stick(k, new THREE.Vector3(tx, y, tz), new THREE.Vector3(bx, by, bz), 0.03, 0.01, 0x3a2a1e, 4);
           for (let j = 0; j < 5; j++) { const q = 0.25 + j * 0.18, gg = new THREE.IcosahedronGeometry(0.13 + 0.1 * (1 - f), 0); gg.scale(1.5, 0.45, 1.2); gg.rotateY(a); gg.rotateZ(0.2); k.parts.push(part(gg, [0x1e3a22, 0x24452a, 0x1a3420, 0x2a4a2c][(i + j + t) % 4], [tx + (bx - tx) * q, y + (by - y) * q - 0.04, tz + (bz - tz) * q])); } }
-        for (let i = 0; i < 9 - Math.floor(f * 6); i++) { const a = i / (9 - Math.floor(f * 6)) * PI * 2 + t, rr = r * 0.85; fl.add(tx + Math.cos(a) * rr, y - rr * 0.2, tz + Math.sin(a) * rr, [0xffd890, 0xfff0c8, 0xffc060][i % 3], 0.018, i % 2 === 0); } }
-      k.parts.push(part(new THREE.ConeGeometry(0.12, 0.5, 6), 0x24452a, [tx, Ht + 0.15, tz])); fl.add(tx, Ht + 0.45, tz, 0xffe080, 0.05, true);
-      k.blockers.push({ x0: tx - 0.7, x1: tx + 0.7, z0: tz - 0.7, z1: tz + 0.7, y1: 4, hard: true }); }
-    // the big pink hydrangea, box balls, the red-leaved photinia
-    { const hx = -1.45, hz = 4.3; bush(hx, 0.55, hz, 0.7, [0x3a6a2a, 0x4a7a30, 0x2e5a22], 50, 0.8); for (let i = 0; i < 44; i++) { const u = rnd() * 0.9 + 0.1, a = rnd() * PI * 2, s = Math.sqrt(1 - u * u); k.parts.push(part(new THREE.IcosahedronGeometry(0.11 + rnd() * 0.05, 1), [0xe87aa8, 0xd8609a, 0xf0a0c0, 0xc8508a][i % 4], [hx + Math.cos(a) * s * 0.72, 0.55 + u * 0.55, hz + Math.sin(a) * s * 0.72])); } k.blockers.push({ x0: hx - 0.7, x1: hx + 0.7, z0: hz - 0.7, z1: hz + 0.7, y1: 1.2 }); }
-    for (const [bx, bz, r] of [[-3.9, 4.4, 0.42], [-4.1, 2.0, 0.38], [-3.3, 1.2, 0.34], [-2.0, 1.35, 0.3]]) { bush(bx, r * 0.95, bz, r, [0x1e4a1e, 0x2a5a24, 0x24521e], 0, 0.95); k.blockers.push({ x0: bx - r, x1: bx + r, z0: bz - r, z1: bz + r, y1: r * 2 }); }
-    { const px = -1.1, pz = 2.6; bush(px, 0.5, pz, 0.45, [0x8a1a1a, 0xa82a22, 0x5a3a22, 0x6a2a1a], 34, 1.1); k.blockers.push({ x0: px - 0.45, x1: px + 0.45, z0: pz - 0.45, z1: pz + 0.45, y1: 1 }); }
-    for (const [x, z] of [[-2.0, 5.15], [-2.7, 5.25], [-0.95, 4.95]]) { k.box(0.26, 0.24, 0.26, x, 0.12, z, 0xf4f4f0); bush(x, 0.3, z, 0.14, [0x3a6a2a, 0x2e5a22], 10); } }
+        for (let i = 0; i < 9 - Math.floor(f * 6); i++) { const a = i / (9 - Math.floor(f * 6)) * PI * 2 + t, r2 = rr * 0.85; fl.add(tx + Math.cos(a) * r2, y - r2 * 0.2, tz + Math.sin(a) * r2, [0xffd890, 0xfff0c8, 0xffc060][i % 3], 0.018, i % 2 === 0); } }
+      k.parts.push(part(new THREE.ConeGeometry(0.12, 0.5, 6), 0x24452a, [tx, Ht + 0.15, tz])); fl.add(tx, Ht + 0.45, tz, 0xffe080, 0.05, true); }
+    // the big pink hydrangea, box balls, the red-leaved photinia, little white planters along the front of it
+    { const hx = cx + 1.35, hz = z0 + 0.9; bush(hx, 0.85, hz, 0.7, [0x3a6a2a, 0x4a7a30, 0x2e5a22], 50, 0.8); for (let i = 0; i < 44; i++) { const u = rnd() * 0.9 + 0.1, a = rnd() * PI * 2, s2 = Math.sqrt(1 - u * u); k.parts.push(part(new THREE.IcosahedronGeometry(0.11 + rnd() * 0.05, 1), [0xe87aa8, 0xd8609a, 0xf0a0c0, 0xc8508a][i % 4], [hx + Math.cos(a) * s2 * 0.72, 0.85 + u * 0.55, hz + Math.sin(a) * s2 * 0.72])); } }
+    for (const [bx, bz, rr] of [[cx - 1.9, z0 + 0.5, 0.36], [cx - 1.2, z0 + 1.9, 0.34], [cx + 0.6, z0 + 2.2, 0.3], [cx + 2.0, z0 + 0.35, 0.32]]) bush(bx, 0.3 + rr * 0.95, bz, rr, [0x1e4a1e, 0x2a5a24, 0x24521e], 0, 0.95);
+    { const px = cx + 0.55, pz = z0 + 0.45; bush(px, 0.75, pz, 0.42, [0x8a1a1a, 0xa82a22, 0x5a3a22, 0x6a2a1a], 34, 1.1); }
+    for (const [x, z] of [[cx - 0.6, z0 + 2.75], [cx + 0.3, z0 + 2.78], [cx + 1.2, z0 + 2.5]]) { k.box(0.26, 0.24, 0.26, x, 0.12, z, 0xf4f4f0); bush(x, 0.3, z, 0.14, [0x3a6a2a, 0x2e5a22], 10); k.blockers.push({ x0: x - 0.15, x1: x + 0.15, z0: z - 0.15, z1: z + 0.15, y1: 0.4 }); } }
+  out.bed = BED;
   // the cobalt blue pot with the cordyline by the porch, hanging baskets on the brick corners, a wreath on the porch post
   { const px = -1.3, pz = 0.5; k.cyl(0.22, 0.16, 0.42, px, 0.21, pz, 0x1a3aa8, 16); k.cyl(0.22, 0.22, 0.02, px, 0.42, pz, 0x2a1e14, 16); for (let i = 0; i < 26; i++) { const a = i * 2.4, up = 0.3 + (i % 5) * 0.12; stick(k, new THREE.Vector3(px, 0.6, pz), new THREE.Vector3(px + Math.cos(a) * 0.45, 0.6 + up + 0.4, pz + Math.sin(a) * 0.45), 0.012, 0.004, [0x4a6a2a, 0x5a7a32, 0x3a5a24][i % 3], 3); } stick(k, new THREE.Vector3(px, 0.42, pz), new THREE.Vector3(px, 0.75, pz), 0.04, 0.035, 0x6a5a3a, 6);
     k.blockers.push({ x0: px - 0.25, x1: px + 0.25, z0: pz - 0.25, z1: pz + 0.25, y1: 1.2 }); }
@@ -220,11 +247,11 @@ export function buildGarden(C, H) {
     for (let z = -1.3; z < 5.8; z += 0.55) bush((x0 + x1) / 2, 1.1 + rnd() * 0.15, z, 0.55, [0xa89a3a, 0x8a8a2a, 0x6a7a26, 0xb0a040, 0x5a6e24], 30, 1.4);
     k.blockers.push({ x0, x1: XPE + 0.3, z0: -1.6, z1: 5.8, y1: 2, hard: true }); }
   // Nan's car: a silver little hatchback (taller and shorter than Sandy Bay's Micra), nose to the house, on the drive
-  { const n0 = C.scene.children.length, cx = 2.7, cz = 3.2; nissan(C.scene, k, cx, cz, PI, { color: 0xb8bcc2, plate: 'NAN 1' });
+  { const n0 = C.scene.children.length, cx = 4.55, cz = 3.4; nissan(C.scene, k, cx, cz, PI, { color: 0xb8bcc2, plate: 'NAN 1' });
     const M = new THREE.Matrix4().makeTranslation(cx, 0, cz).multiply(new THREE.Matrix4().makeScale(1.03, 1.12, 0.92)).multiply(new THREE.Matrix4().makeTranslation(-cx, 0, -cz));
     for (const o of C.scene.children.slice(n0)) { if (o.userData.sign) { o.position.applyMatrix4(M); continue; } if (o.isMesh) { o.geometry.applyMatrix4(M); o.geometry.computeBoundingSphere(); o.userData.keep = true; } }
     k.label("NAN'S LITTLE SILVER CAR. 30 MPH, ALWAYS. EVEN ON THE A130.", 0.5, 0.12, [cx, 0.75, cz + 1.9], [0, 0, 0], { bg: '#fffaf0', fg: '#222', border: null, size: 44 }); }
-  k.label("SANTA: PLEASE STOP HERE (NAN HAS BEEN GOOD. MOSTLY.)", 0.5, 0.32, [-4.4, 0.7, 5.3], [0, 0.2, 0], { bg: '#c62828', fg: '#fff', border: '#ffd84a', size: 52 }); k.box(0.04, 0.6, 0.04, -4.4, 0.3, 5.28, 0x6a4a2a);
+  k.label("SANTA: PLEASE STOP HERE (NAN HAS BEEN GOOD. MOSTLY.)", 0.5, 0.32, [-4.6, 0.7, 5.3], [0, 0.2, 0], { bg: '#c62828', fg: '#fff', border: '#ffd84a', size: 52 }); k.box(0.04, 0.6, 0.04, -4.6, 0.3, 5.28, 0x6a4a2a);
   // the house's own lights: icicles along the front eaves and the porch, a wreath on the door
   C.icicles(XHW - 0.3, E + 0.3, ZF + 0.35, 0xf4f8ff, 30, EAVE_() - 0.15); C.icicles(LW - 0.3, XHW, ZLF + 0.35, 0xf4f8ff, 18, EAVE_() - 0.15);
   out.activities.push({ x: 1.0, z: -10.6, yaw: PI, pose: 'chat' }, { x: -1.5, z: -11.6, yaw: -PI / 2, pose: 'drink' }, { x: 5.0, z: -11.5, yaw: PI, pose: 'phone' });

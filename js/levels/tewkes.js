@@ -11,7 +11,7 @@
 //   x -4.0 .. 0, z -15.85 .. -10.1    the decking (the swing seat, the rattan set, Grandad's gate, the steps to the lawn)
 //   x 0 .. 8.5, z -15.85 .. -10.1     the koi pond, the BBQ, the wood shed, the artificial lawn, the patio
 //   x 4.5 .. 8.5, z -10.1 .. -2       the side garden: the brick path, the grass strip with the rotary line, the metal shed, the side gate
-//   z 0 .. 6.2                         the front garden (the conifer, the hydrangea, the block-paved drive, Nan's silver car)
+//   z 0 .. 6.2                         the front: a raised semicircular bed in the middle (the conifer, the hydrangea), block-paved drives either side (Nan's silver car on the right)
 //   z 6.2 ..                           the pavement and Tewkes Road (tewkes_street.js: the neighbours, the street)
 import * as THREE from 'three';
 import { Kit, brickTex } from './kit.js';
@@ -109,15 +109,15 @@ export function buildTewkesRoad(scene) {
   function photo(axis, f, dir, a, y, w, h, who, bg, caption, frameCol = 0x2a1a10) {
     const sl = photoSlot(w > h ? 320 : 240, w > h ? 250 : 320, { who: who.map(FAM), bg, caption }); photos.push(sl);
     const ry = axis === 'x' ? (dir > 0 ? 0 : PI) : (dir > 0 ? PI / 2 : -PI / 2);
-    if (axis === 'x') { k.box(w + 0.08, h + 0.08, 0.025, a, y, f + dir * 0.0125, frameCol); k.box(w + 0.01, h + 0.01, 0.004, a, y, f + dir * 0.027, 0xf6f2e8); k.label('photo', w - 0.04, h - 0.04, [a, y, f + dir * 0.03], [0, ry, 0], { tex: sl.tex }); }
-    else { k.box(0.025, h + 0.08, w + 0.08, f + dir * 0.0125, y, a, frameCol); k.box(0.004, h + 0.01, w + 0.01, f + dir * 0.027, y, a, 0xf6f2e8); k.label('photo', w - 0.04, h - 0.04, [f + dir * 0.03, y, a], [0, ry, 0], { tex: sl.tex }); }
+    if (axis === 'x') { k.box(w + 0.08, h + 0.08, 0.025, a, y, f + dir * 0.0125, frameCol); k.box(w + 0.01, h + 0.01, 0.004, a, y, f + dir * 0.027, 0xf6f2e8); k.label('photo', w - 0.04, h - 0.04, [a, y, f + dir * 0.036], [0, ry, 0], { tex: sl.tex }); }
+    else { k.box(0.025, h + 0.08, w + 0.08, f + dir * 0.0125, y, a, frameCol); k.box(0.004, h + 0.01, w + 0.01, f + dir * 0.027, y, a, 0xf6f2e8); k.label('photo', w - 0.04, h - 0.04, [f + dir * 0.036, y, a], [0, ry, 0], { tex: sl.tex }); }
   }
   // a standing photo frame on a surface
   function standPhoto(x, y, z, ry, w, h, who, bg, caption, frameCol = BRASS) {
     const sl = photoSlot(w > h ? 320 : 240, w > h ? 250 : 320, { who: who.map(FAM), bg, caption }); photos.push(sl);
     const fx = Math.sin(ry), fz = Math.cos(ry);
     k.box(w + 0.03, h + 0.03, 0.015, x - fx * 0.004, y + h / 2 + 0.015, z - fz * 0.004, frameCol, { rot: [-0.12, ry, 0] });
-    k.label('photo', w, h, [x + fx * 0.006, y + h / 2 + 0.015, z + fz * 0.006], [-0.12, ry, 0], { tex: sl.tex });
+    k.label('photo', w, h, [x + fx * 0.012, y + h / 2 + 0.015, z + fz * 0.012], [-0.12, ry, 0], { tex: sl.tex });
     { const g = new THREE.BoxGeometry(0.02, h * 0.7, 0.012); g.rotateX(0.35); k.parts.push(part(g, frameCol, [x - fx * 0.06, y + h * 0.33, z - fz * 0.06], [0, ry, 0])); }   // the strut at the back
   }
   // a window in a hole: glazing, a white uPVC frame (a top opener), sill, nets on the room side
@@ -188,7 +188,7 @@ export function buildTewkesRoad(scene) {
   Q.build();
   // which room a point's in (the furniture is merged one room at a time; signs are only drawn from their own room or through its doorways)
   const RECTS = [['hall', XHW, ZH, XHE, ZF], ['bath', XHE, ZH, E, ZF], ['bed2', XB, ZB2, E, ZH], ['nan', XWC, ZN, E, ZB2], ['ens', XKE, ZN, XWC, ZWC], ['inner', XKE, ZWC, XWC, ZB2], ['inner', XKE, ZB2, XB, ZP],
-    ['kitchen', XDK, ZN, XKE, ZS], ['box', W, ZDU, XDK, ZS], ['dining', W, ZDN, XDK, ZDU], ['groom', W, ZPN, XDK, ZDN], ['study', W, ZS, LW, ZST], ['living', LW, ZS, XB, ZLF]];
+    ['kitchen', XDK, ZN, XKE, ZS], ['util', W, ZDU, XDK, ZS], ['dining', W, ZDN, XDK, ZDU], ['groom', W, ZPN, XDK, ZDN], ['study', W, ZS, LW, ZST], ['living', LW, ZS, XB, ZLF]];
   const roomAt = (x, z, y) => { if (y > EAVE + 0.05) return null; for (const [n, x0, z0, x1, z1] of RECTS) if (x > x0 - 0.04 && x < x1 + 0.04 && z > z0 - 0.04 && z < z1 + 0.04) return n; return null; };
   const interiorMeshes = new Set();
   { const groups = new Map(), c = new THREE.Vector3();
@@ -200,7 +200,7 @@ export function buildTewkesRoad(scene) {
   const room = k.finish({
     name: "Nan's old house (Tewkes Road)",
     sky: 0xd8e4f4, ground: 0x7a8a6a, hemiI: 1.25, sun: 0xffd8a8, sunI: 2.4, sunPos: [SUN_DIR.x * 30, SUN_DIR.y * 30, SUN_DIR.z * 30], ambient: 0.42,
-    start: { x: 0, z: 2.6, yaw: 0 },
+    start: { x: 0, z: 1.7, yaw: 0 },
     board: { x: -0.2, y: 1.5, z: -5.2, ry: 0 },
     startFood: ['mince', 'cookie', 'can', 'crisps', 'chicken', 'sausageroll', 'cookie', 'can', 'pizza', 'burger'],
     spotCount: 30,
@@ -270,7 +270,7 @@ export function buildTewkesRoad(scene) {
   room.zones = {
     lounge: { x0: LW, x1: XB, z0: ZS, z1: ZLF }, hall: { x0: XHW, x1: XHE, z0: ZH, z1: ZF }, dining: { x0: W, x1: XDK, z0: ZDN, z1: ZDU },
     kitchen: { x0: XDK, x1: XKE, z0: ZN, z1: ZS }, bed: { x0: XWC, x1: E, z0: ZN, z1: ZB2 }, ensuite: { x0: XKE, x1: XWC, z0: ZN, z1: ZWC }, bed2: { x0: XB, x1: E, z0: ZB2, z1: ZH },
-    bath: { x0: XHE, x1: E, z0: ZH, z1: ZF }, study: { x0: W, x1: LW, z0: ZS, z1: ZST }, boxroom: { x0: W, x1: XU, z0: ZDU, z1: ZS }, gardenroom: { x0: W, x1: XDK, z0: ZPN, z1: ZDN },
+    bath: { x0: XHE, x1: E, z0: ZH, z1: ZF }, study: { x0: W, x1: LW, z0: ZS, z1: ZST }, utility: { x0: W, x1: XDK, z0: ZDU, z1: ZS }, gardenroom: { x0: W, x1: XDK, z0: ZPN, z1: ZDN },
     deck: { x0: XDK, x1: 0.04, z0: ZPN, z1: ZN }, garden: { x0: 0.04, x1: XPE, z0: ZPN, z1: ZN }, side: { x0: E, x1: XPE, z0: ZN, z1: -2.0 }, front: { x0: XPW, x1: XPE, z0: ZF, z1: 6.2 }, road: { x0: -12, x1: 12, z0: 6.2, z1: 15.8 },
   };
   room.quiz = {
@@ -285,7 +285,8 @@ export function buildTewkesRoad(scene) {
   room.lawn = { ...LAWN }; room.gardenStart = { x: (LAWN.x0 + LAWN.x1) / 2, z: -11.0, yaw: 0 };
   room.familyPhotos = photos;
   room.fairyLights = fl;
-  room.gate = G.gate;
+  room.gate = G.gate; room.fixedSpawns = G.fixedSpawns || [];
+  room.audit = { openings: [...Object.values(D), ...Object.values(WIN)].map(o => ({ ...o, y0: o.y0 ?? 0, y1: o.y1 ?? 2.05 })), wallItems: H.wallItems };
   room.activities = [{ x: hostSeat.x, z: hostSeat.z, yaw: hostSeat.yaw, pose: 'sit' }, ...quizSeats.slice(0, 4).map(s => ({ x: s.x, z: s.z, yaw: s.yaw, pose: 'sit' })), ...RM.activities, ...G.activities];
   return room;
 }
