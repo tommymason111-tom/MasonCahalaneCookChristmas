@@ -52,7 +52,7 @@ export const FAMILY = {
   },
   charli: {
     name: 'Charli', role: "Tommy's sister · insurance in London", team: 'mason', color: '#e05a9a', voicePitch: 1.25, emoji: '📱',
-    model: './assets/family/charli.glb', modelBody: { h: H.charli, fit: true, bind: bindFromMarks(H.charli, { sh: [0.109, 0.830], el: [0.120, 0.654], ha: [0.125, 0.511] }, { girth: 0.92 }) },
+    model: './assets/family/charli.glb', modelBody: { h: H.charli, fit: true, armFix: true, bind: bindFromMarks(H.charli, { sh: [0.109, 0.830, -0.02], el: [0.120, 0.654, -0.033], ha: [0.125, 0.511, 0.005] }, { girth: 0.92 }) },
     blurb: 'Works in insurance in London and is always off travelling somewhere new (once on a girls\' trip with twelve women she\'d never met). Once fell asleep on the train and woke up in Shoeburyness.',
     banks: {
       greet: ['Merry Christmas! Everyone stand still, I need one photo. ONE.', 'Nan! You look lovely! Is that new? It\'s the same one. Still lovely.'],
@@ -66,7 +66,7 @@ export const FAMILY = {
   },
   karen: {
     name: 'Karen', role: "Joan's daughter · Tommy and Charli's mum", team: 'mason', color: '#a8325a', voicePitch: 1.05, emoji: '🍷',
-    model: './assets/family/karen.glb', modelBody: { h: H.karen, fit: true, bind: bindFromMarks(H.karen, { sh: [0.109, 0.814, 0], el: [0.122, 0.825, 0.142], ha: [0.140, 0.857, 0.262] }) },
+    model: './assets/family/karen.glb', modelBody: { h: H.karen, fit: true, armFix: true, bind: bindFromMarks(H.karen, { sh: [0.109, 0.814, 0], el: [0.122, 0.825, 0.142], ha: [0.140, 0.857, 0.262] }) },
     blurb: "Lisa's sister and Joan's daughter. Very, very tidy: coasters, cushions, a wipe for everything. Cleans for people as her job, then comes home and cleans her own.",
     banks: {
       greet: ['Happy Christmas, Mum! Lisa, you\'re early. You\'re never early.', "Hello, hello! Paul, take the coats. PAUL."],

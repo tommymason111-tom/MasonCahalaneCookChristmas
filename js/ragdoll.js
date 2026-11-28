@@ -189,7 +189,7 @@ export class Ragdoll {
     this.splayed = !bodyOpts.wideStance && !!(bodyOpts.bind && bodyOpts.bind.ankX != null && Math.abs(bodyOpts.bind.ankX - bodyOpts.bind.hipX) > 0.02);      // (wideStance: stays stood as scanned, e.g. a long dress over the feet)      // (feet apart in the scan: gait.js stands them under the hips)
     this.softShoulders = !!bodyOpts.softShoulders;
     this.neckR = bodyOpts.neckR || 0;
-    this.rigid = !!bodyOpts.rigid;      // (every part a solid piece: see rigidify)
+    this.rigid = !!bodyOpts.rigid; this.armFix = !!bodyOpts.armFix;      // (armFix: the arms' skin found by a cut inside the arm, not nearest bone: see the skinning)      // (every part a solid piece: see rigidify)
     this.skirt = bodyOpts.skirt || 0; this.skirtShin = bodyOpts.skirtShin || 0;      // (a dress: its hem's height, a fraction of the person's: see the skinning)      // (arms-up scans: see the skinning)      // (scale the model to this height: see loadModel)
     this.parts = {};
     this.list = [];
@@ -521,6 +521,30 @@ export class Ragdoll {
       for (let j = 0; j < ns; j++) total += slotW[j];
       for (let j = 0; j < ns; j++) { skinIndex[i * 4 + j] = slotK[j]; skinWeight[i * 4 + j] = slotW[j] / total; }
     }
+    // RIGID SCANS, THE ARMS: a scan with its arms against its body (or held out in front) had most of the arm's skin given
+    // to the chest (nearest bone), so only a thin strip went with the arm and the rest stayed behind as a ghost of the arm.
+    // Here the arm is everything out past a cut just inside the arm (the shoulder joint less the arm's own thickness), from
+    // the hips up to the shoulder, plus anything near the arm out in front of the chest; each of those goes to the upper arm
+    // or the forearm, whichever bone it's nearer
+    if (this.rigid || this.armFix) {
+      const cD = this.defs[chestIdx], front = cD.center.z + (cD.half ? cD.half[2] : 0.1 * kH);
+      for (const S of ['L', 'R']) {
+        const ku = this.defs.findIndex(d => d.name === 'uArm' + S), kl = this.defs.findIndex(d => d.name === 'lArm' + S); if (ku < 0 || kl < 0) continue;
+        const u = this.defs[ku], l = this.defs[kl], sx = S === 'L' ? 1 : -1, cut = Math.abs(u.a.x) - (this.armCut || 0.042) * kH, top = u.a.y + 0.05 * kH, bot = hipJointY + 0.03 * kH;
+        for (let i = 0; i < n; i++) { _v.fromBufferAttribute(pos, i); if (_v.y > top || _v.x * sx <= 0.02 * kH) continue;
+          const b0 = this.defs[skinIndex[i * 4]]; if (b0 && (b0.name === 'head' || b0.name.includes('Leg'))) continue;
+          const du = segDist(_v, u.a, u.b), dl = segDist(_v, l.a, l.b), dm = Math.min(du, dl);
+          const side = _v.x * sx > cut && _v.y > bot && dm < 0.11 * kH, ahead = _v.z > front + 0.02 * kH && dm < 0.07 * kH;
+          if (!(side || ahead || (b0 && b0.name.includes('Arm')))) continue;
+          const k = du <= dl ? ku : kl; skinIndex[i * 4] = k; skinWeight[i * 4] = 1; for (let j = 1; j < 4; j++) { skinIndex[i * 4 + j] = 0; skinWeight[i * 4 + j] = 0; } }
+      }
+      // (and skin of the body out in the air away from the torso, beside an arm (a hand held out in front in the scan): the arm's)
+      const torso = [chestIdx, pelvisIdx], arms = this.defs.map((d, i) => d.name.includes('Arm') ? i : -1).filter(i => i >= 0);
+      for (let i = 0; i < n; i++) { if (!torso.includes(skinIndex[i * 4])) continue; _v.fromBufferAttribute(pos, i);
+        let dt = Infinity; for (const k of torso) { const D = this.defs[k]; dt = Math.min(dt, segDist(_v, D.a, D.b) - (D.half ? Math.max(D.half[0], D.half[2]) : 0.12 * kH)); }
+        if (dt < 0.06 * kH) continue; let best = -1, bd = 0.09 * kH; for (const k of arms) { const d = segDist(_v, this.defs[k].a, this.defs[k].b); if (d < bd) { bd = d; best = k; } }
+        if (best >= 0) { skinIndex[i * 4] = best; skinWeight[i * 4] = 1; for (let j = 1; j < 4; j++) { skinIndex[i * 4 + j] = 0; skinWeight[i * 4 + j] = 0; } } }
+    }
     // Elbows and knees bend smoothly: across a band either side of the joint the skin blends from the upper bone to
     // the lower one by how far along the limb it is (nearest-bone weights left sharp creases and spikes there)
     for (const [up, lo] of [['uArmL', 'lArmL'], ['uArmR', 'lArmR'], ['uLegL', 'lLegL'], ['uLegR', 'lLegR']]) {
@@ -609,7 +633,7 @@ export class Ragdoll {
       const core = this.defs.map(d => d.name === 'pelvis' || d.name === 'chest' || d.name.startsWith('uLeg'));
       const hipTop = this.defs.find(d => d.name === 'pelvis').a.y + 0.02 * kH;
       let cut = 0; this._cutTris = [];
-      for (let f = 0; f < idx.length; f += 3) {
+      for (let f = 0; f < (this.rigid ? 0 : idx.length); f += 3) {      // (rigid pieces: nothing's cut, every triangle across two parts is copied onto both: rigidify)
         const a = skinIndex[idx[f] * 4], b = skinIndex[idx[f + 1] * 4], c = skinIndex[idx[f + 2] * 4];
         let ok = true;
         if ((a !== b || b !== c) && !(cloth && (cloth[idx[f]] || cloth[idx[f + 1]] || cloth[idx[f + 2]]))) {      // (a skirt stretches, never tears)
@@ -625,7 +649,7 @@ export class Ragdoll {
         }
         if (ok) keep.push(idx[f], idx[f + 1], idx[f + 2]); else { cut++; this._cutTris.push(idx[f], idx[f + 1], idx[f + 2]); }
       }
-      if (cut) geo.setIndex(keep);
+      if (cut && !this.rigid) geo.setIndex(keep);
       this.cutTriangles = cut;
     }
     }
@@ -828,6 +852,19 @@ export class Ragdoll {
     if (!geo.index) return { skinIndex, skinWeight };
     const n = geo.attributes.position.count, idx = geo.index.array, prim = new Int32Array(n);
     for (let v = 0; v < n; v++) { let b = 0; for (let j = 1; j < 4; j++) if (skinWeight[v * 4 + j] > skinWeight[v * 4 + b]) b = j; prim[v] = skinIndex[v * 4 + b]; }
+    // (bits of the body left out in the air, away from the torso but beside an arm, e.g. skin of a hand held out in front in
+    // the scan: those are the arm's, or they'd hang in the air where the arm was)
+    { const D = this.defs, kH = this.height / 1.68, pos = geo.attributes.position, _p = new THREE.Vector3(), torso = D.map((d, i) => d.name === 'chest' || d.name === 'pelvis' ? i : -1).filter(i => i >= 0), arms = D.map((d, i) => d.name.includes('Arm') ? i : -1).filter(i => i >= 0);
+      for (let v = 0; v < n; v++) { if (!torso.includes(prim[v])) continue; _p.fromBufferAttribute(pos, v);
+        let dt = Infinity; for (const k of torso) dt = Math.min(dt, segDist(_p, D[k].a, D[k].b) - (D[k].half ? Math.max(D[k].half[0], D[k].half[2]) : 0.12 * kH));
+        if (dt < 0.06 * kH) continue; let best = -1, bd = 0.09 * kH; for (const k of arms) { const d = segDist(_p, D[k].a, D[k].b); if (d < bd) { bd = d; best = k; } }
+        if (best >= 0) prim[v] = best; } }
+    // (specks: a vertex on a part none of its neighbours are on goes with the part most of them are on)
+    { const nb = Array.from({ length: n }, () => []); for (let f = 0; f < idx.length; f += 3) for (let e = 0; e < 3; e++) { const p = idx[f + e], q = idx[f + (e + 1) % 3]; nb[p].push(q); nb[q].push(p); }
+      const cnt = new Map();
+      for (let it = 0; it < 4; it++) { let ch = 0; for (let v = 0; v < n; v++) { const L = nb[v]; if (L.length < 3) continue; cnt.clear(); for (const q of L) cnt.set(prim[q], (cnt.get(prim[q]) || 0) + 1);
+          const own = cnt.get(prim[v]) || 0; if (own * 4 >= L.length) continue; let best = prim[v], bc = own; for (const [k, c] of cnt) if (c > bc) { bc = c; best = k; } if (best !== prim[v]) { prim[v] = best; ch++; } }
+        if (!ch) break; } }
     const dup = new Map(), extra = [], out = [];
     for (let f = 0; f < idx.length; f += 3) {
       const a = idx[f], b = idx[f + 1], c = idx[f + 2], pa = prim[a], pb = prim[b], pc = prim[c];
