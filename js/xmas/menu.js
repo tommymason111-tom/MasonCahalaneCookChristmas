@@ -4,11 +4,15 @@
 import { FAMILY, TEAMS } from './family.js';
 
 // the game's version (bump this with each update: then run  python3 tools/stamp.py)
-export const GAME_VERSION = '2.7.0';
+export const GAME_VERSION = '2.8.0';
 // when each update came out (UK time)
-const GAME_WHEN = { '2.7.0': '2026-11-29T01:30', '2.6.0': '2026-11-29T01:00', '2.5.0': '2026-11-29T00:40', '2.4.0': '2026-11-29T00:20', '2.3.0': '2026-11-28T23:59', '2.2.0': '2026-11-28T23:30', '2.1.0': '2026-11-28T23:00', '2.0.5': '2026-11-28T22:20', '2.0.4': '2026-11-28T22:15', '2.0.3': '2026-11-28T22:00', '2.0.2': '2026-11-28T21:30', '2.0.1': '2026-11-28T21:00', '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
+const GAME_WHEN = { '2.8.0': '2026-11-29T02:30', '2.7.0': '2026-11-29T01:30', '2.6.0': '2026-11-29T01:00', '2.5.0': '2026-11-29T00:40', '2.4.0': '2026-11-29T00:20', '2.3.0': '2026-11-28T23:59', '2.2.0': '2026-11-28T23:30', '2.1.0': '2026-11-28T23:00', '2.0.5': '2026-11-28T22:20', '2.0.4': '2026-11-28T22:15', '2.0.3': '2026-11-28T22:00', '2.0.2': '2026-11-28T21:30', '2.0.1': '2026-11-28T21:00', '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
 // what's new (newest first): shown under the settings cog
 const GAME_UPDATES = [
+  ['2.8.0', ["🏠 Nan's old house on Tewkes Road, room for room from the family's own floor plan and photos: the living room with the wall fire, the photo collage, the TV over the mahogany sideboard and the wicker chair; the cream cottage kitchen with the black worktops and the oven tower; the conservatory with the quartz table laid for nine",
+    "🌹 Nan's red rose bedroom with the white fitted wardrobes and the red crystal chandelier, and her en-suite with the walk-in shower; Karen & Lisa's old room (still got the Bros posters, and the height marks on the door frame); the box room with the clothes rail; and Grandad's office: Robert Cook's corner desk, his mug and his books",
+    "🪵 Out the back: the deck with the turned-spindle rails, the rattan set, the egg swing seat and Grandad's gate (he built it: it stays open), the awning out from the garden room, the koi pond, the cherry trees in the white chippings, the BBQ, the black wood shed with its logs, the side garden with the rotary line and the metal shed",
+    "🎄 Out the front: white render over the brick, the little porch with its sunburst gable, the conifer lit up, the pink hydrangea and Nan's silver car on the drive. And Tewkes Road itself: the neighbours' bungalows either side and across the road, telegraph poles, lamp posts"]],
   ['2.7.0', ['🧍 New proper 3D scans of Lisa, Michael, Sophie, Jimmy and Nan! Real faces, real clothes (Lisa\'s denim jacket, Sophie\'s black dress, Nan\'s flowery frock), and they move like everyone else',
     '👗 Dresses swing as they walk now instead of splitting in two, and shoulders fold down properly from the scan instead of sticking out',
     '📏 Everyone\'s their real height: Jimmy\'s the tallest at 6\'2", Michael 6\'0", Karen, Lisa and Paul 5\'7", Tommy and Charli 5\'6", Sophie 5\'3" and Nan 5\'2"',
@@ -96,22 +100,31 @@ const ART = {
     <ellipse cx="128" cy="105" rx="24" ry="6" fill="#bfe9ff" opacity="0.6"/><rect x="106" y="100" width="44" height="9" rx="4.5" fill="url(#aSbP)" stroke="#f4f8ff" stroke-width="1.4"/>
     <path d="M112 104 q3 -1.5 6 0 t6 0 M128 105 q3 -1.5 6 0 t6 0" stroke="#e6fbff" stroke-width="0.8" fill="none" opacity="0.8"/>
     <path d="M58 103 l6 -10 l6 10 Z M60 96 l4 -7 l4 7 Z" fill="#1d6b45"/>`),
-  // Tewkes Road: Nan's old red-brick bungalow: one storey under a wide hipped roof, a chimney, the bay window, a little porch, snow, and the lamp post outside
-  tewkes: svg(`<defs>${SKY('aTwS', '#3a3a7a', '#141634')}${WIN('aTwW')}<pattern id="aTwB" width="8" height="5" patternUnits="userSpaceOnUse"><rect width="8" height="5" fill="#a24f36"/><path d="M0 2.5 H8 M0 5 H8 M4 0 V2.5 M0 2.5 V5 M8 2.5 V5" stroke="#d29a7c" stroke-width="0.5" opacity="0.6"/></pattern>
+  // Tewkes Road: Nan's old bungalow as it looks from the street: white render over a red-brick base, a brown-tiled front gable,
+  // a lower gable on the living room set back, anthracite windows with cream blinds, the little porch with its sunburst gable,
+  // the conifer lit up, the pink hydrangea, Nan's silver hatchback on the drive, snow and the lamp-glow
+  tewkes: svg(`<defs>${SKY('aTwS', '#3a3a7a', '#141634')}<pattern id="aTwB" width="8" height="5" patternUnits="userSpaceOnUse"><rect width="8" height="5" fill="#a24f36"/><path d="M0 2.5 H8 M0 5 H8 M4 0 V2.5 M0 2.5 V5 M8 2.5 V5" stroke="#d29a7c" stroke-width="0.5" opacity="0.6"/></pattern>
+    <pattern id="aTwR" width="6" height="3" patternUnits="userSpaceOnUse"><rect width="6" height="3" fill="#6a4232"/><path d="M0 3 H6" stroke="#4a2c22" stroke-width="0.6"/></pattern>
+    <linearGradient id="aTwG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3f48"/><stop offset="1" stop-color="#20242a"/></linearGradient>
     <radialGradient id="aTwL" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffd27a" stop-opacity="0.75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>
     <rect width="200" height="120" fill="url(#aTwS)"/>${STARS}
-    <path d="M0 98 H200 V120 H0 Z" fill="#dfe9fb"/><rect y="96" width="200" height="5" fill="#9fb0c8"/>
-    <rect x="104" y="28" width="10" height="16" fill="url(#aTwB)"/><rect x="103" y="26" width="12" height="3" fill="#f4f8ff"/>
-    <path d="M24 64 L54 40 L120 40 L150 64 Z" fill="#5a3a32"/><path d="M22 65 L54 39 L120 39 L152 65" fill="none" stroke="#f4f8ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M54 40 L60 46 M120 40 L114 46" stroke="#3e2924" stroke-width="1"/>
-    <rect x="30" y="64" width="114" height="33" fill="url(#aTwB)"/>
-    <path d="M36 70 h30 l-3 -5 h-24 Z" fill="#f4f8ff"/><path class="tw" d="M37 71 h28 v17 h-28 Z" fill="url(#aTwW)" stroke="#f4f8ff" stroke-width="1.2"/><path d="M46.3 71 V88 M55.6 71 V88" stroke="#f4f8ff" stroke-width="1"/><rect x="35" y="88" width="32" height="3" fill="#f4f8ff"/>
-    <path d="M74 70 h20 l-2 -4 h-16 Z" fill="#f4f8ff"/><rect x="78" y="72" width="11" height="25" fill="#2f6b45"/><circle cx="83.5" cy="80" r="2.6" fill="none" stroke="#e8405a" stroke-width="1.3"/><circle cx="87" cy="86" r="0.9" fill="#ffd27a"/>
-    <rect class="tw b" x="100" y="72" width="13" height="13" fill="url(#aTwW)" stroke="#f4f8ff" stroke-width="1.2"/><rect class="tw c" x="120" y="72" width="16" height="13" fill="url(#aTwW)" stroke="#f4f8ff" stroke-width="1.2"/><path d="M128 72 V85" stroke="#f4f8ff" stroke-width="1"/>
-    <rect x="98" y="85" width="17" height="2" fill="#f4f8ff"/><rect x="118" y="85" width="20" height="2" fill="#f4f8ff"/>
-    <rect x="26" y="90" width="122" height="7" fill="#8a4a34"/><rect x="26" y="89" width="122" height="2" fill="#f4f8ff"/>
-    <circle cx="172" cy="42" r="22" fill="url(#aTwL)"/><rect x="170.8" y="44" width="2.6" height="54" fill="#22263a"/><path d="M167 44 h10 l-2 -6 h-6 Z" fill="#2c3146"/><rect x="168.5" y="40" width="7" height="3" fill="#ffe7a8"/><path d="M167 98 h10 v-3 h-10 Z" fill="#22263a"/>
-    <path d="M166 38 h12 l-1.5 -2 h-9 Z" fill="#f4f8ff"/>`),
+    <path d="M0 98 H200 V120 H0 Z" fill="#dfe9fb"/><rect y="96" width="200" height="4" fill="#9fb0c8"/>
+    <path d="M14 72 L44 52 L74 72 Z" fill="url(#aTwR)"/><path d="M20 72 L44 56 L68 72 Z" fill="#eeeee8"/><path d="M13 73 L44 51.5 L75 73" fill="none" stroke="#f4f8ff" stroke-width="2.2" stroke-linejoin="round"/>
+    <rect x="20" y="72" width="48" height="25" fill="#eeeee8"/><rect x="20" y="88" width="48" height="9" fill="url(#aTwB)"/>
+    <rect x="28" y="75" width="32" height="12" fill="url(#aTwG)" stroke="#2c3036" stroke-width="1.4"/><path d="M28.5 76 h31 v6 h-31 Z" fill="#efe4c4" opacity="0.85"/><path d="M38.6 75 V87 M49.3 75 V87" stroke="#2c3036" stroke-width="1"/>
+    <path d="M60 68 L110 32 L160 68 Z" fill="url(#aTwR)"/><path d="M68 68 L110 37.5 L152 68 Z" fill="#f2f2ec"/><path d="M59 69 L110 31.5 L161 69" fill="none" stroke="#f4f8ff" stroke-width="2.6" stroke-linejoin="round"/>
+    <rect x="68" y="68" width="84" height="29" fill="#f2f2ec"/><rect x="68" y="87" width="84" height="10" fill="url(#aTwB)"/><rect x="66" y="68" width="4" height="29" fill="url(#aTwB)"/><rect x="150" y="68" width="4" height="29" fill="url(#aTwB)"/>
+    <rect x="108" y="73" width="36" height="13" fill="url(#aTwG)" stroke="#2c3036" stroke-width="1.4"/><path d="M108.5 74 h35 v9 h-35 Z" fill="#efe4c4" opacity="0.9"/><path d="M120 73 V86 M132 73 V86 M108 77 H144" stroke="#2c3036" stroke-width="0.9"/>
+    <rect x="80" y="74" width="11" height="23" fill="#5a5e64"/><rect x="84" y="76" width="3" height="15" fill="#c8d4da" opacity="0.8"/>
+    <path d="M74 74 L85.5 64 L97 74 Z" fill="url(#aTwR)"/><path d="M77 73 L85.5 66 L94 73 Z" fill="#f4f8ff"/><g stroke="#c8ccd4" stroke-width="0.5"><path d="M85.5 73 L85.5 66.5 M85.5 73 L80 70.5 M85.5 73 L91 70.5 M85.5 73 L82 68.5 M85.5 73 L89 68.5"/></g><rect x="76" y="74" width="1.6" height="23" fill="#f4f8ff"/><rect x="93.4" y="74" width="1.6" height="23" fill="#f4f8ff"/>
+    <path d="M128 33 v-8 M124 27 h8 M125 29.5 h6" stroke="#9aa4b4" stroke-width="0.7"/>
+    <g class="lt"><circle cx="72" cy="69" r="1.2" fill="#fff6e0"/><circle cx="84" cy="69" r="1.2" fill="#fff6e0"/><circle cx="100" cy="69" r="1.2" fill="#fff6e0"/><circle cx="116" cy="69" r="1.2" fill="#fff6e0"/><circle cx="132" cy="69" r="1.2" fill="#fff6e0"/><circle cx="148" cy="69" r="1.2" fill="#fff6e0"/></g>
+    <path d="M52 40 L42 60 L46 60 L38 76 L43 76 L34 93 L70 93 L61 76 L66 76 L58 60 L62 60 Z" fill="#1e3a26"/><rect x="50.5" y="93" width="3" height="5" fill="#4a3426"/>
+    <g class="lt o"><circle cx="52" cy="40" r="1.8" fill="#ffe080"/><circle cx="47" cy="56" r="1.1" fill="#ffd890"/><circle cx="57" cy="58" r="1.1" fill="#fff0c8"/><circle cx="43" cy="72" r="1.1" fill="#ffc060"/><circle cx="53" cy="70" r="1.1" fill="#ffd890"/><circle cx="62" cy="74" r="1.1" fill="#fff0c8"/><circle cx="40" cy="88" r="1.1" fill="#ffd890"/><circle cx="51" cy="86" r="1.1" fill="#ffc060"/><circle cx="64" cy="89" r="1.1" fill="#fff0c8"/></g>
+    <g fill="#d8609a"><circle cx="72" cy="93" r="4"/><circle cx="77" cy="91" r="3.5"/><circle cx="68" cy="95" r="3"/></g><g fill="#f0a0c0"><circle cx="74" cy="90" r="1.6"/><circle cx="70" cy="93" r="1.3"/></g><circle cx="30" cy="94" r="3.5" fill="#24521e"/><circle cx="99" cy="95" r="2.6" fill="#1a3aa8"/>
+    <path d="M150 99 v-9 q0 -4 4 -6 l4 -6 h16 l4 6 q4 2 4 6 v9 Z" fill="#b8bcc2"/><path d="M159 79 h14 l3 5 h-20 Z" fill="#26303a"/><rect x="153" y="88" width="4" height="2.4" fill="#c62828"/><rect x="175" y="88" width="4" height="2.4" fill="#c62828"/><rect x="161" y="91" width="10" height="3" fill="#f8d020"/><rect x="151" y="98" width="5" height="2" fill="#1a1a1a"/><rect x="176" y="98" width="5" height="2" fill="#1a1a1a"/>
+    <circle cx="192" cy="42" r="20" fill="url(#aTwL)"/><rect x="190.8" y="44" width="2.6" height="54" fill="#22263a"/><path d="M187 44 h10 l-2 -6 h-6 Z" fill="#2c3146"/><rect x="188.5" y="40" width="7" height="3" fill="#ffe7a8"/>
+    <path d="M186 38 h12 l-1.5 -2 h-9 Z" fill="#f4f8ff"/>`),
   // Feed Nan: a bar of chocolate in Nan's own wrapper, a bite out of the corner, hearts and sparkles
   hangry: svg(`<defs>${SKY('aHgS', '#4a1f3a', '#1a0f24')}<linearGradient id="aHgF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset="0.5" stop-color="#c99a3a"/><stop offset="1" stop-color="#ffe39e"/></linearGradient>
     <mask id="aHgM"><rect width="200" height="120" fill="#fff"/><circle cx="128" cy="30" r="7" fill="#000"/><circle cx="136" cy="38" r="6" fill="#000"/><circle cx="131" cy="25" r="5" fill="#000"/></mask></defs>
@@ -152,7 +165,7 @@ const ART = {
 
 const PLACES = [
   { id: 'sandybay', ico: '🏡', name: "Nan's new house", sub: 'Sandy Bay', desc: 'Nan\'s park home at Sandy Bay, where half the over-60s of Essex are her best friends. Lounge, kitchen-diner, the garden with her garages and her silver Micra, the green out the back, and the neighbours\' lights.' },
-  { id: 'tewkes', ico: '🏠', name: "Nan's old house", sub: 'Tewkes Road', desc: 'The red-brick bungalow where Karen and Lisa grew up. The bay-window lounge with the gas fire, the dining room, the kitchen, the long back garden, and the height marks on the door frame.' },
+  { id: 'tewkes', ico: '🏠', name: "Nan's old house", sub: 'Tewkes Road', desc: "Number 10, room for room from the family's own floor plan: the living room with the wall fire and the photo collage, Nan's red rose bedroom, Grandad's office, the conservatory with the quartz table, the deck with Grandad's gate, the koi pond, and the height marks on the door frame." },
 ];
 const MODES = [
   { id: 'hangry', ico: '🍫', name: 'Feed Nan', sub: 'Three minutes · beat the hangry', desc: 'Three minutes. Nan is getting HANGRY. Find what she wants and get it to her before she blows.', noJoan: true },

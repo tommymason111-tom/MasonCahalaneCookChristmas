@@ -306,3 +306,125 @@ export function bungWindowTex(v = 0) {
   });
 }
 export { THREE };
+
+// ======== the house as it really was (from the family's photos) ========
+const speck = (g, w, h, n, cols, r0 = 0.6, r1 = 1.6) => { for (let i = 0; i < n; i++) { g.fillStyle = cols[Math.floor(rnd() * cols.length)]; g.beginPath(); g.arc(rnd() * w, rnd() * h, r0 + rnd() * (r1 - r0), 0, 7); g.fill(); } };
+// a white moulded two-panel door: a tall panel with an ARCHED top over a short one (the face is 0.82 x 2.0 m)
+export const doorTex = once(() => canvasTex(164, 400, (g, w, h) => {
+  g.fillStyle = '#f6f5f0'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 300; i++) { g.fillStyle = 'rgba(0,0,0,0.012)'; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 30, 1); }       // (a faint wood grain in the moulding)
+  const panel = (x, y, pw, ph, arch) => { const p = () => { g.beginPath(); if (arch) { g.moveTo(x, y + ph); g.lineTo(x, y + arch); g.quadraticCurveTo(x + pw / 2, y - arch * 0.7, x + pw, y + arch); g.lineTo(x + pw, y + ph); } else g.rect(x, y, pw, ph); g.closePath(); };
+    g.lineWidth = 7; g.strokeStyle = 'rgba(150,146,135,0.55)'; p(); g.stroke(); g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,0.95)'; g.save(); g.translate(2, 2); p(); g.stroke(); g.restore();
+    g.fillStyle = 'rgba(225,222,212,0.35)'; p(); g.fill(); };
+  panel(24, 40, w - 48, 200, 26); panel(24, 268, w - 48, 104, 0);
+}));
+// carpets: oatmeal (the living room, the bedrooms), grey (Karen & Lisa's)
+export function carpetTex(base = '#cfc4b0', fleck = ['#bdb19c', '#ddd3c0', '#c6baa4', '#e4dccb']) {
+  return canvasTex(256, 256, (g, w, h) => { g.fillStyle = base; g.fillRect(0, 0, w, h); speck(g, w, h, 9000, fleck, 0.4, 1.1);
+    for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(255,255,255,0.03)'; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 20 + rnd() * 40, 8 + rnd() * 20, rnd() * 3, 0, 7); g.fill(); } });
+}
+// big dark slate-grey floor tiles (the kitchen): 60 cm, riven
+export const slateTex = once(() => canvasTex(256, 256, (g, w, h) => {
+  for (let y = 0; y < 2; y++) for (let x = 0; x < 2; x++) { const v = 52 + Math.floor(rnd() * 14); g.fillStyle = `rgb(${v},${v + 2},${v + 6})`; g.fillRect(x * 128, y * 128, 128, 128); speck(g, 128, 128, 0, []);
+    for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(${rnd() < 0.5 ? '255,255,255' : '0,0,0'},0.05)`; g.beginPath(); g.ellipse(x * 128 + rnd() * 128, y * 128 + rnd() * 128, 6 + rnd() * 30, 2 + rnd() * 6, rnd(), 0, 7); g.fill(); } }
+  g.strokeStyle = '#2a2c30'; g.lineWidth = 3; for (let p = 0; p <= w; p += 128) { g.beginPath(); g.moveTo(p, 0); g.lineTo(p, h); g.stroke(); g.beginPath(); g.moveTo(0, p); g.lineTo(w, p); g.stroke(); }
+}));
+// white metro tiles (brick bond), grey grout
+export const metroTex = once(() => canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#b8b8b4'; g.fillRect(0, 0, w, h);
+  for (let r = 0; r < 16; r++) for (let c = -1; c < 5; c++) { const x = c * 64 + (r % 2) * 32, y = r * 16; const gr = g.createLinearGradient(0, y, 0, y + 16); gr.addColorStop(0, '#fbfbf8'); gr.addColorStop(0.5, '#f1f1ec'); gr.addColorStop(1, '#e2e2dc'); g.fillStyle = gr; g.fillRect(x + 1.5, y + 1.5, 61, 13); g.fillStyle = 'rgba(255,255,255,0.7)'; g.fillRect(x + 4, y + 3, 30, 2); }
+}));
+// beige travertine-look wall tiles (the bathroom, floor to ceiling): 30 x 45, veined
+export const travTex = once(() => canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#9c8f7c'; g.fillRect(0, 0, w, h);
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { const v = Math.floor(rnd() * 14); g.fillStyle = `rgb(${200 + v},${188 + v},${168 + v})`; g.fillRect(c * 64 + 1, r * 64 + 1, 62, 62);
+    for (let i = 0; i < 9; i++) { g.strokeStyle = `rgba(${rnd() < 0.5 ? '150,130,105' : '235,228,212'},0.35)`; g.lineWidth = 1 + rnd() * 2; g.beginPath(); const y0 = r * 64 + rnd() * 64; g.moveTo(c * 64 + 1, y0); g.bezierCurveTo(c * 64 + 20, y0 + rnd() * 10 - 5, c * 64 + 44, y0 + rnd() * 10 - 5, c * 64 + 63, y0 + rnd() * 8 - 4); g.stroke(); }
+    speck(g, 0, 0, 0, []); for (let i = 0; i < 30; i++) { g.fillStyle = 'rgba(120,100,80,0.25)'; g.fillRect(c * 64 + rnd() * 62, r * 64 + rnd() * 62, 1 + rnd() * 3, 1); } }
+}));
+export const travFloorTex = once(() => canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#a89a86'; g.fillRect(0, 0, w, h);
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) { const v = Math.floor(rnd() * 12); g.fillStyle = `rgb(${208 + v},${196 + v},${176 + v})`; g.fillRect(c * 128 + 2, r * 128 + 2, 124, 124); for (let i = 0; i < 120; i++) { g.fillStyle = 'rgba(140,120,95,0.18)'; g.fillRect(c * 128 + rnd() * 124, r * 128 + rnd() * 124, 1 + rnd() * 5, 1 + rnd()); } }
+}));
+// a strip of little glass mosaic squares: beige/brown (the bathroom) or grey/silver (the en-suite)
+export function mosaicTex(cols = ['#8a7a64', '#b8a888', '#6a5a48', '#c8b898', '#9a8a70']) {
+  return canvasTex(256, 32, (g, w, h) => { g.fillStyle = '#d8d4cc'; g.fillRect(0, 0, w, h); for (let r = 0; r < 2; r++) for (let c = 0; c < 16; c++) { g.fillStyle = cols[Math.floor(rnd() * cols.length)]; g.fillRect(c * 16 + 1, r * 16 + 1, 14, 14); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(c * 16 + 2, r * 16 + 2, 12, 3); } });
+}
+// white gloss tiles with a fine vertical texture (the en-suite): 25 x 50, portrait
+export const glossTileTex = once(() => canvasTex(128, 256, (g, w, h) => {
+  g.fillStyle = '#c8c8c6'; g.fillRect(0, 0, w, h);
+  for (let r = 0; r < 2; r++) for (let c = 0; c < 2; c++) { g.fillStyle = '#f6f6f4'; g.fillRect(c * 64 + 1, r * 128 + 1, 62, 126); for (let x = 0; x < 62; x += 2) { g.fillStyle = `rgba(${rnd() < 0.5 ? '0,0,0' : '255,255,255'},${0.03 + rnd() * 0.04})`; g.fillRect(c * 64 + 1 + x, r * 128 + 1, 1, 126); } g.fillStyle = 'rgba(255,255,255,0.6)'; g.fillRect(c * 64 + 6, r * 128 + 4, 4, 118); }
+}));
+// a black granite-look worktop (sparkly), a white/grey quartz table top (glossy, fine speckle)
+export const graniteTex = once(() => canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#16171a'; g.fillRect(0, 0, w, h); speck(g, w, h, 5000, ['#26282c', '#30323a', '#0c0c0e', '#3a3c42'], 0.4, 1.4); speck(g, w, h, 500, ['#8a8c94', '#c8ccd4'], 0.3, 0.8); }));
+export const quartzTex = once(() => canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#eeeeec'; g.fillRect(0, 0, w, h); speck(g, w, h, 7000, ['#d4d4d2', '#c4c4c6', '#e0e0de', '#b4b4b8', '#a8aab0'], 0.4, 1.3); speck(g, w, h, 700, ['#ffffff', '#f8f8ff'], 0.4, 1.0); speck(g, w, h, 160, ['#8c8e94', '#6a6c72'], 0.5, 1.2); }));
+// oak-effect laminate (the conservatory, the hall), white tongue-and-groove (the box room), white uPVC cladding
+export const laminateTex = once(() => canvasTex(256, 256, (g, w, h) => {
+  for (let r = 0; r < 8; r++) { const off = (r * 97) % 256; for (let c = -1; c < 2; c++) { const v = Math.floor(rnd() * 26); g.fillStyle = `rgb(${176 + v},${136 + v},${92 + v * 0.6})`; g.fillRect(off + c * 256, r * 32, 256, 32); for (let i = 0; i < 18; i++) { g.strokeStyle = 'rgba(110,70,40,0.16)'; g.beginPath(); const y = r * 32 + rnd() * 32; g.moveTo(off + c * 256, y); g.bezierCurveTo(off + c * 256 + 80, y + rnd() * 4 - 2, off + c * 256 + 170, y + rnd() * 4 - 2, off + c * 256 + 256, y); g.stroke(); } g.fillStyle = 'rgba(60,35,20,0.5)'; g.fillRect(off + c * 256, r * 32, 1.5, 32); } g.fillStyle = 'rgba(60,35,20,0.45)'; g.fillRect(0, r * 32, w, 1.5); }
+}));
+export const tngTex = once(() => canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#f4f3ee'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 16) { g.fillStyle = 'rgba(120,118,110,0.45)'; g.fillRect(x, 0, 2, h); g.fillStyle = 'rgba(255,255,255,0.9)'; g.fillRect(x + 2, 0, 2, h); } }));
+export const cladTex = once(() => canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#eceeee'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 16) { const gr = g.createLinearGradient(x, 0, x + 16, 0); gr.addColorStop(0, '#d0d4d6'); gr.addColorStop(0.15, '#f4f6f6'); gr.addColorStop(1, '#e4e8e8'); g.fillStyle = gr; g.fillRect(x, 0, 16, h); g.fillStyle = 'rgba(90,96,100,0.45)'; g.fillRect(x, 0, 1.5, h); } }));
+// white render (a fine sand texture) and the house's red-brown brick
+export const renderTex = once(() => canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#f0efea'; g.fillRect(0, 0, w, h); speck(g, w, h, 6000, ['#e2e0d8', '#fafaf6', '#e8e6de', '#d8d6ce'], 0.4, 1.2); for (let i = 0; i < 8; i++) { g.fillStyle = 'rgba(160,150,130,0.04)'; g.fillRect(0, rnd() * h, w, 10 + rnd() * 30); } }));
+// decking: dark brown grooved boards (14 cm), a bit weathered
+export const deckTex = once(() => canvasTex(256, 256, (g, w, h) => {
+  for (let i = 0; i < 8; i++) { const v = Math.floor(rnd() * 16); g.fillStyle = `rgb(${86 + v},${62 + v},${48 + v})`; g.fillRect(0, i * 32, w, 32);
+    for (let j = 0; j < 6; j++) { g.fillStyle = 'rgba(40,26,18,0.35)'; g.fillRect(0, i * 32 + 4 + j * 4.5, w, 1); }
+    for (let j = 0; j < 14; j++) { g.fillStyle = 'rgba(200,180,160,0.07)'; g.fillRect(rnd() * w, i * 32 + rnd() * 30, 20 + rnd() * 60, 1.5); }
+    g.fillStyle = '#2a1c14'; g.fillRect(0, i * 32 + 30, w, 2); if (i % 2) { g.fillStyle = '#2a1c14'; g.fillRect((i * 70) % 256, i * 32, 2, 32); } }
+}));
+// artificial grass (a bright, even green with a curly thatch); real grass (greener, patchy, a bit muddy)
+export const astroTex = once(() => canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#5a8a32'; g.fillRect(0, 0, w, h); for (let i = 0; i < 16000; i++) { const v = rnd(); g.strokeStyle = v < 0.4 ? '#6a9e3a' : v < 0.7 ? '#4e7c2c' : v < 0.92 ? '#78ac44' : '#9a8a4a'; g.lineWidth = 1; const x = rnd() * w, y = rnd() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + rnd() * 3 - 1.5, y - 2 - rnd() * 3); g.stroke(); } }));
+export const grassTex = once(() => canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#4e7434'; g.fillRect(0, 0, w, h); for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(${rnd() < 0.5 ? '90,80,40' : '70,110,50'},0.18)`; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 10 + rnd() * 30, 6 + rnd() * 20, rnd(), 0, 7); g.fill(); } for (let i = 0; i < 12000; i++) { const v = rnd(); g.strokeStyle = v < 0.5 ? '#5c8840' : v < 0.85 ? '#3e6428' : '#8aa860'; const x = rnd() * w, y = rnd() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + rnd() * 4 - 2, y - 3 - rnd() * 4); g.stroke(); } for (let i = 0; i < 700; i++) { g.fillStyle = 'rgba(235,242,250,0.35)'; g.fillRect(rnd() * w, rnd() * h, 1.4, 1.4); } }));
+// red block paving, herringbone (the paths, the drive) — 20 x 10 cm blocks
+export const blockPaveTex = once(() => canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#6a5048'; g.fillRect(0, 0, w, h); const U = 16;
+  for (let r = -2; r < 18; r++) for (let c = -2; c < 18; c++) { const x0 = c * U * 2 + r * U, y0 = r * U - c * U * 0; for (const [bx, by, bw, bh] of [[x0, y0, U * 2, U], [x0 + U * 2, y0 - U, U, U * 2]]) { const v = Math.floor(rnd() * 30), t = rnd(); g.fillStyle = t < 0.3 ? `rgb(${150 + v},${78 + v * 0.6},${58 + v * 0.4})` : t < 0.7 ? `rgb(${168 + v},${96 + v * 0.6},${72 + v * 0.4})` : `rgb(${136 + v},${86 + v * 0.5},${70 + v * 0.4})`; g.fillRect(((bx % w) + w) % w + 1, ((by % h) + h) % h + 1, bw - 2, bh - 2); } }
+  speck(g, w, h, 1200, ['rgba(0,0,0,0.12)', 'rgba(255,240,220,0.12)'], 0.3, 1);
+}));
+// white stone chippings, grey feather-edge/waney lap fence panels (horizontal, weathered), dark close-board, black shed
+export const chipsTex = once(() => canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#c8c6c0'; g.fillRect(0, 0, w, h); for (let i = 0; i < 3000; i++) { const v = 205 + Math.floor(rnd() * 50); g.fillStyle = `rgb(${v},${v},${v - 4})`; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 1.5 + rnd() * 3, 1 + rnd() * 2.2, rnd() * 3, 0, 7); g.fill(); g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(rnd() * w, rnd() * h, 2, 1); } }));
+export const lapFenceTex = once(() => canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#5a5650'; g.fillRect(0, 0, w, h);
+  for (let y = 0; y < h; y += 16) { const v = Math.floor(rnd() * 20); const gr = g.createLinearGradient(0, y, 0, y + 16); gr.addColorStop(0, `rgb(${118 + v},${114 + v},${106 + v})`); gr.addColorStop(1, `rgb(${148 + v},${144 + v},${134 + v})`); g.fillStyle = gr;
+    g.beginPath(); g.moveTo(0, y + rnd() * 3); for (let x = 0; x <= w; x += 32) g.lineTo(x, y + rnd() * 4); g.lineTo(w, y + 16); g.lineTo(0, y + 16); g.fill(); g.fillStyle = 'rgba(40,36,32,0.6)'; g.fillRect(0, y + 15, w, 1.5);
+    for (let i = 0; i < 6; i++) { g.fillStyle = 'rgba(70,66,60,0.25)'; g.fillRect(rnd() * w, y + 4 + rnd() * 9, 20 + rnd() * 60, 1); } }
+  g.fillStyle = '#6a6258'; g.fillRect(0, 0, 6, h); g.fillRect(w - 6, 0, 6, h); g.fillRect(w / 2 - 3, 0, 6, h);
+}));
+export const closeBoardTex = once(() => canvasTex(256, 256, (g, w, h) => { for (let x = 0; x < w; x += 16) { const v = Math.floor(rnd() * 14); g.fillStyle = `rgb(${62 + v},${56 + v},${50 + v})`; g.fillRect(x, 0, 16, h); g.fillStyle = 'rgba(0,0,0,0.4)'; g.fillRect(x + 15, 0, 1, h); for (let i = 0; i < 5; i++) { g.fillStyle = 'rgba(255,255,255,0.04)'; g.fillRect(x + rnd() * 14, 0, 1, h); } } g.fillStyle = '#4a4640'; g.fillRect(0, 40, w, 12); g.fillRect(0, 200, w, 12); }));
+export const blackShedTex = once(() => canvasTex(128, 128, (g, w, h) => { for (let y = 0; y < h; y += 16) { g.fillStyle = '#1e1f22'; g.fillRect(0, y, w, 16); g.fillStyle = '#2c2e32'; g.fillRect(0, y, w, 3); g.fillStyle = '#0c0c0e'; g.fillRect(0, y + 15, w, 1); } }));
+export const feltTex = once(() => canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#26272a'; g.fillRect(0, 0, w, h); speck(g, w, h, 1500, ['#34363a', '#1a1b1d', '#40424a'], 0.4, 1); for (let y = 0; y < h; y += 64) { g.fillStyle = '#18191b'; g.fillRect(0, y, w, 2); } }));
+// a green & white corrugated metal shed sheet (vertical ribs)
+export function corrugatedTex(col = '#3e7a5a') { return canvasTex(128, 128, (g, w, h) => { for (let x = 0; x < w; x += 8) { const gr = g.createLinearGradient(x, 0, x + 8, 0); gr.addColorStop(0, col); gr.addColorStop(0.5, '#ffffff22'); gr.addColorStop(1, col); g.fillStyle = col; g.fillRect(x, 0, 8, h); g.fillStyle = gr; g.fillRect(x, 0, 8, h); g.fillStyle = 'rgba(0,0,0,0.2)'; g.fillRect(x + 7, 0, 1, h); } }); }
+// cream vertical blinds: 9 cm louvres with the scalloped chain along the bottom (the room side of nearly every window)
+export const blindsTex = once(() => canvasTex(256, 256, (g, w, h) => {
+  g.clearRect(0, 0, w, h);
+  for (let x = 0; x < w; x += 16) { const gr = g.createLinearGradient(x, 0, x + 16, 0); gr.addColorStop(0, '#e8e0c8'); gr.addColorStop(0.5, '#f6f0de'); gr.addColorStop(1, '#ddd4bc'); g.fillStyle = gr; g.fillRect(x + 0.5, 6, 14, h - 14); g.fillStyle = 'rgba(255,255,255,0.18)'; g.fillRect(x + 3, 6, 2, h - 14); }
+  g.fillStyle = '#e0dccc'; g.fillRect(0, 0, w, 7);
+  g.strokeStyle = '#d8d0b8'; g.lineWidth = 1.5; for (let x = 0; x < w; x += 16) { g.beginPath(); g.arc(x + 8, h - 10, 7, 0, Math.PI); g.stroke(); }
+}));
+// the RED ROSE duvet: big photo-real red roses with dark leaves, petals scattered over white
+export const roseDuvetTex = once(() => canvasTex(512, 512, (g, w, h) => {
+  g.fillStyle = '#f8f4f2'; g.fillRect(0, 0, w, h);
+  const petal = (x, y, s, a) => { g.save(); g.translate(x, y); g.rotate(a); const gr = g.createRadialGradient(0, 0, 1, 0, 0, s); gr.addColorStop(0, '#d8101c'); gr.addColorStop(1, '#8a0410'); g.fillStyle = gr; g.beginPath(); g.ellipse(0, 0, s, s * 0.62, 0, 0, 7); g.fill(); g.restore(); };
+  const leaf = (x, y, s, a) => { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = '#1e4a24'; g.beginPath(); g.moveTo(-s, 0); g.quadraticCurveTo(0, -s * 0.6, s, 0); g.quadraticCurveTo(0, s * 0.6, -s, 0); g.fill(); g.strokeStyle = '#4a7a40'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(-s, 0); g.lineTo(s, 0); g.stroke(); g.restore(); };
+  const rose = (x, y, R) => {
+    for (let i = 0; i < 3; i++) leaf(x + Math.cos(i * 2.2 + R) * R * 1.05, y + Math.sin(i * 2.2 + R) * R * 1.05, R * 0.6, i * 2.2 + R);
+    for (let ring = 0; ring < 5; ring++) { const rr = R * (1 - ring * 0.18), n = 6 + ring; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2 + ring * 0.5; const gr = g.createRadialGradient(x + Math.cos(a) * rr * 0.5, y + Math.sin(a) * rr * 0.5, 1, x, y, rr);
+      gr.addColorStop(0, ['#e8202c', '#d01422', '#b80a18', '#a00614', '#7a020c'][ring]); gr.addColorStop(1, '#5a0008'); g.fillStyle = gr; g.beginPath(); g.ellipse(x + Math.cos(a) * rr * 0.45, y + Math.sin(a) * rr * 0.45, rr * 0.55, rr * 0.36, a + 1.4, 0, 7); g.fill();
+      g.strokeStyle = 'rgba(255,120,120,0.35)'; g.lineWidth = 1.5; g.beginPath(); g.arc(x + Math.cos(a) * rr * 0.4, y + Math.sin(a) * rr * 0.4, rr * 0.4, a + 0.6, a + 2.2); g.stroke(); } }
+    g.fillStyle = '#4a0006'; g.beginPath(); g.arc(x, y, R * 0.12, 0, 7); g.fill(); };
+  for (let i = 0; i < 60; i++) petal(rnd() * w, rnd() * h, 6 + rnd() * 9, rnd() * 6);
+  for (const [x, y, r] of [[90, 100, 64], [300, 70, 52], [450, 200, 70], [180, 280, 78], [400, 400, 60], [70, 450, 56], [280, 470, 44], [512 + 90 - 512, 100, 0]]) if (r) { rose(x, y, r); if (x < r) rose(x + w, y, r); if (x > w - r) rose(x - w, y, r); if (y > h - r) rose(x, y - h, r); if (y < r) rose(x, y + h, r); }
+}));
+// grey check curtains (the office), a yellow pinch-pleat (Karen & Lisa's): the curtain cloth
+export const checkTex = once(() => canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#ecebe6'; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(110,112,118,0.55)'; for (let x = 8; x < w; x += 64) g.fillRect(x, 0, 12, h); for (let y = 30; y < h; y += 64) g.fillRect(0, y, w, 12); g.fillStyle = 'rgba(110,112,118,0.25)'; for (let x = 36; x < w; x += 64) g.fillRect(x, 0, 3, h); for (let y = 58; y < h; y += 64) g.fillRect(0, y, w, 3); }));
+// pale blue paint (the box room), black faux leather (the headboard), the grey awning canvas, polycarbonate roof sheet
+export const awningTex = once(() => canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#c4c6c4'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 2) { g.fillStyle = `rgba(${rnd() < 0.5 ? '255,255,255' : '0,0,0'},0.04)`; g.fillRect(0, y, w, 1); } g.fillStyle = 'rgba(0,0,0,0.08)'; g.fillRect(0, 60, w, 4); }));
+export const polyTex = once(() => canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#e8ecee'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 8) { g.fillStyle = 'rgba(160,170,176,0.5)'; g.fillRect(x, 0, 1.5, h); } }));
+// log ends (the wood shed's store)
+export const logEndTex = once(() => canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#3a2618'; g.fillRect(0, 0, w, h); for (let i = 0; i < 26; i++) { const x = rnd() * w, y = rnd() * h, r = 7 + rnd() * 8; g.fillStyle = '#5a3a22'; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.fillStyle = '#c89a62'; g.beginPath(); g.arc(x, y, r * 0.82, 0, 7); g.fill(); g.strokeStyle = 'rgba(120,80,40,0.6)'; g.lineWidth = 1; for (let k = 1; k < 4; k++) { g.beginPath(); g.arc(x, y, r * 0.2 * k, 0, 7); g.stroke(); } } }));
+// the anthracite front windows' blinds from outside (cream, half drawn)
+export const frontGlassTex = once(() => canvasTex(128, 128, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#8a98a6'); gr.addColorStop(1, '#3a424a'); g.fillStyle = gr; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 8) { g.fillStyle = 'rgba(236,228,206,0.82)'; g.fillRect(x, 0, 7, h * 0.85); } g.fillStyle = 'rgba(255,255,255,0.18)'; g.beginPath(); g.moveTo(0, 20); g.lineTo(w, 0); g.lineTo(w, 16); g.lineTo(0, 40); g.fill(); }));
+// a strip of the sitting room's photo collage frame (clear acrylic: the photos come from the family's portraits)
+// the en-suite's mirror (a frameless mirror of tiles, silvery): a soft reflection of the room
+export const mirrorTex = once(() => canvasTex(128, 128, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#d8e0e4'); gr.addColorStop(0.5, '#a8b4bc'); gr.addColorStop(1, '#ccd6dc'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,0.25)'; g.beginPath(); g.moveTo(10, h); g.lineTo(50, 0); g.lineTo(70, 0); g.lineTo(30, h); g.fill(); }));
