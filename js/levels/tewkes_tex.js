@@ -212,4 +212,97 @@ export function streetSignTex(name, sub) {
 export function carPlateTex(t) {
   return canvasTex(256, 56, (g, w, h) => { g.fillStyle = '#f7d117'; g.fillRect(0, 0, w, h); g.fillStyle = '#111'; g.font = '700 38px "Arial Narrow", Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, w / 2, h / 2 + 2); });
 }
+
+// ---- the bungalow (Tewkes Road is a road of 1960s/70s bungalows on Canvey Island)
+// concrete interlocking roof tiles (brown, red-brown, a darker brown, grey) with a sugaring of frost; 1 m square
+export function roofTileTex(v = 0) {
+  const C = [[122, 74, 54], [138, 66, 44], [92, 64, 50], [96, 92, 90]][v % 4];
+  return canvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = `rgb(${C[0] * 0.6 | 0},${C[1] * 0.6 | 0},${C[2] * 0.6 | 0})`; g.fillRect(0, 0, w, h);
+    const RH = 256 / 9, TW = 256 / 7;                                                    // ~11 courses a metre... (9 rows, 7 tiles: 1 m)
+    for (let r = 0; r < 9; r++) for (let i = -1; i < 8; i++) { const x = i * TW + (r % 2) * TW / 2, y = r * RH, d = rnd() * 22 - 11;
+      g.fillStyle = `rgb(${C[0] + d | 0},${C[1] + d * 0.8 | 0},${C[2] + d * 0.7 | 0})`; g.fillRect(x + 1, y + 1, TW - 2, RH - 1);
+      g.fillStyle = 'rgba(255,255,255,0.08)'; g.fillRect(x + 1, y + 1, TW - 2, 3);                          // the tile's nose catching the light
+      g.fillStyle = 'rgba(0,0,0,0.28)'; g.fillRect(x + 1, y + RH - 5, TW - 2, 4);                            // the shadow under the next course
+      g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(x + TW * 0.5, y + 4, 2, RH - 9); }                       // the interlock's roll
+    for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(234,240,248,${0.15 + rnd() * 0.4})`; g.fillRect(rnd() * w, rnd() * h, 1.4, 1.4); }
+    for (let i = 0; i < 120; i++) { g.fillStyle = 'rgba(90,110,60,0.25)'; g.beginPath(); g.arc(rnd() * w, rnd() * h, 1 + rnd() * 2.5, 0, 7); g.fill(); }   // a bit of moss
+  });
+}
+// Nan's bedroom: pale lilac paper with little sprigs of violets
+export const lilacWallTex = once(() => canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#e6dcea'; g.fillRect(0, 0, w, h);
+  for (let x = 0; x < w; x += 32) { g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(x, 0, 10, h); }
+  for (let y = 16; y < h; y += 64) for (let x = (y / 64 % 2) * 32 + 16; x < w; x += 64) {
+    g.strokeStyle = '#6a8a5a'; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x, y + 14); g.quadraticCurveTo(x - 4, y + 6, x + 2, y); g.stroke();
+    for (let i = 0; i < 5; i++) { const a = i / 5 * 6.28; g.fillStyle = '#8a5aa8'; g.beginPath(); g.ellipse(x + 2 + Math.cos(a) * 4, y + Math.sin(a) * 4, 3.2, 2.2, a, 0, 7); g.fill(); }
+    g.fillStyle = '#f4d040'; g.beginPath(); g.arc(x + 2, y, 1.6, 0, 7); g.fill(); g.fillStyle = '#7a9a62'; g.beginPath(); g.ellipse(x + 6, y + 10, 4, 2, 0.6, 0, 7); g.fill(); }
+}));
+// Karen and Lisa's room: pink with white hearts and a candy stripe (chosen 1983, never changed)
+export const pinkWallTex = once(() => canvasTex(128, 256, (g, w, h) => {
+  g.fillStyle = '#f2c4d4'; g.fillRect(0, 0, w, h); g.fillStyle = '#f8dce6'; g.fillRect(0, 0, 40, h); g.fillStyle = 'rgba(200,80,130,0.5)'; g.fillRect(40, 0, 3, h); g.fillRect(88, 0, 2, h);
+  for (let y = 20; y < h; y += 52) { const x = 20, s = 7; g.fillStyle = '#fff'; g.beginPath(); g.moveTo(x, y + s); g.bezierCurveTo(x - s * 1.6, y - s * 0.2, x - s * 0.4, y - s * 1.4, x, y - s * 0.3); g.bezierCurveTo(x + s * 0.4, y - s * 1.4, x + s * 1.6, y - s * 0.2, x, y + s); g.fill();
+    g.fillStyle = '#e87aa8'; g.beginPath(); g.arc(66, y + 26, 3, 0, 7); g.fill(); g.beginPath(); g.arc(110, y + 6, 2.5, 0, 7); g.fill(); }
+}));
+// the bathroom: beige tiles (15 cm), every so often one with a brown flower on it
+export const bathTileTex = once(() => canvasTex(256, 256, (g, w, h) => {
+  const S = 256 / 6.67;
+  for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) { const x = c * S, y = r * S, v = rnd() * 10;
+    g.fillStyle = `rgb(${226 + v | 0},${214 + v | 0},${186 + v | 0})`; g.fillRect(x, y, S, S);
+    if ((r * 3 + c * 5) % 7 === 2) { g.fillStyle = '#8a5a2a'; for (let i = 0; i < 6; i++) { const a = i / 6 * 6.28; g.beginPath(); g.ellipse(x + S / 2 + Math.cos(a) * 7, y + S / 2 + Math.sin(a) * 7, 6, 3, a, 0, 7); g.fill(); } g.fillStyle = '#d8a030'; g.beginPath(); g.arc(x + S / 2, y + S / 2, 4, 0, 7); g.fill(); }
+    g.fillStyle = 'rgba(255,255,255,0.25)'; g.fillRect(x + 3, y + 3, S - 10, 4); }
+  g.strokeStyle = '#f4f0e6'; g.lineWidth = 2.5; for (let i = 0; i <= 7; i++) { g.beginPath(); g.moveTo(i * S, 0); g.lineTo(i * S, h); g.stroke(); g.beginPath(); g.moveTo(0, i * S); g.lineTo(w, i * S); g.stroke(); }
+}));
+// cushioned vinyl for the bathroom floor: a brown and orange mosaic
+export const cushionFloorTex = once(() => canvasTex(256, 256, (g, w, h) => {
+  for (let y = 0; y < h; y += 32) for (let x = 0; x < w; x += 32) { g.fillStyle = ['#c8a070', '#a87048', '#d8b888', '#b8804a'][((x + y * 3) / 32) % 4]; g.fillRect(x, y, 32, 32);
+    g.fillStyle = '#e8c890'; g.beginPath(); g.moveTo(x + 16, y + 4); g.lineTo(x + 28, y + 16); g.lineTo(x + 16, y + 28); g.lineTo(x + 4, y + 16); g.fill(); g.strokeStyle = '#6a4a2a'; g.lineWidth = 1.5; g.strokeRect(x, y, 32, 32); }
+}));
+// an Artex ceiling: swirls in white
+export const artexTex = once(() => canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#f4efe4'; g.fillRect(0, 0, w, h);
+  for (let y = 0; y < h + 32; y += 40) for (let x = (y / 40 % 2) * 20; x < w + 32; x += 40) { for (let i = 0; i < 5; i++) { g.strokeStyle = i % 2 ? 'rgba(255,255,255,0.9)' : 'rgba(170,160,140,0.35)'; g.lineWidth = 1.5; g.beginPath(); g.arc(x, y, 6 + i * 3.5, 0.3 * i, 0.3 * i + 4.6); g.stroke(); } }
+}));
+// a candlewick bedspread: rows of tufts in a diamond pattern on cotton
+export function candlewickTex(base = '#f4ecdc', tuft = '#fffaf0') {
+  return canvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = base; g.fillRect(0, 0, w, h);
+    const dot = (x, y) => { g.fillStyle = 'rgba(0,0,0,0.12)'; g.beginPath(); g.arc(x + 1, y + 1.5, 3.2, 0, 7); g.fill(); g.fillStyle = tuft; g.beginPath(); g.arc(x, y, 3, 0, 7); g.fill(); };
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const cx = 32 + i * 64, cy = 32 + j * 64; for (let t = 0; t < 16; t++) { const a = t / 16 * 6.28; dot(cx + Math.cos(a) * 22, cy + Math.sin(a) * 22); } for (let t = 0; t < 8; t++) { const a = t / 8 * 6.28; dot(cx + Math.cos(a) * 10, cy + Math.sin(a) * 10); } dot(cx, cy); }
+    for (let x = 0; x < w; x += 8) { dot(x, 2); dot(x, h - 2); }
+  });
+}
+// a pop poster from the late 1980s (bold type, no pictures of anyone): v = which
+export function posterTex(v = 0) {
+  const P = [['BROS', 'LIVE 1988', '#111', '#ffd400', '#ff2a6a'], ['WHAM!', "WEMBLEY '86", '#1a6ad8', '#fff', '#ffd400'], ['DURAN DURAN', 'ON TOUR', '#e8e0d0', '#c62828', '#1a1a1a'],
+    ['KYLIE & JASON', 'SMASH HITS POSTER', '#ff7ab0', '#fff', '#2a2aa8'], ['TOP OF THE POPS', 'EVERY THURSDAY', '#0a0a3a', '#ff4ad8', '#4ad8ff'], ['A-HA', 'TOUR 1986', '#c8e0f0', '#1a3a6a', '#d01818']][v % 6];
+  return canvasTex(256, 360, (g, w, h) => {
+    g.fillStyle = P[2]; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 14; i++) { g.fillStyle = i % 2 ? P[4] : P[3]; g.globalAlpha = 0.18; g.beginPath(); g.moveTo(0, i * 30); g.lineTo(w, i * 30 + 60); g.lineTo(w, i * 30 + 72); g.lineTo(0, i * 30 + 12); g.fill(); } g.globalAlpha = 1;
+    g.fillStyle = P[3]; g.textAlign = 'center'; g.textBaseline = 'middle'; const n = P[0], sz = n.length > 9 ? 38 : n.length > 5 ? 52 : 92;
+    g.font = `900 ${sz}px Impact, "Arial Black", Arial`; g.save(); g.translate(w / 2, h * 0.42); g.rotate(-0.08); g.fillText(n, 0, 0); g.strokeStyle = P[4]; g.lineWidth = 3; g.strokeText(n, 0, 0); g.restore();
+    g.fillStyle = P[4]; g.fillRect(20, h * 0.66, w - 40, 40); g.fillStyle = P[2]; g.font = '900 24px Arial'; g.fillText(P[1], w / 2, h * 0.66 + 21);
+    g.fillStyle = 'rgba(255,255,255,0.12)'; g.fillRect(0, 0, w, 6); for (const [x, y] of [[8, 8], [w - 8, 8], [8, h - 8], [w - 8, h - 8]]) { g.fillStyle = '#e8e0a0'; g.fillRect(x - 6, y - 6, 12, 12); }   // Blu-Tack... sellotape
+  });
+}
+// concrete for the drive: big slabs with a brushed finish, oil stains where Paul parks
+export const driveTex = once(() => canvasTex(256, 256, (g, w, h) => {
+  g.fillStyle = '#a8a49c'; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 5000; i++) { const v = 140 + Math.floor(rnd() * 50); g.fillStyle = `rgb(${v},${v - 3},${v - 9})`; g.fillRect(rnd() * w, rnd() * h, 1.5, 1.5); }
+  for (let y = 0; y < h; y += 3) { g.fillStyle = 'rgba(0,0,0,0.025)'; g.fillRect(0, y, w, 1); }
+  g.strokeStyle = '#6a6660'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, h / 2); g.lineTo(w, h / 2); g.stroke();
+  for (let i = 0; i < 3; i++) { const x = rnd() * w, y = rnd() * h, r = 12 + rnd() * 16, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(40,36,30,0.35)'); gr.addColorStop(1, 'rgba(40,36,30,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); }
+  for (let i = 0; i < 900; i++) { g.fillStyle = 'rgba(240,245,250,0.3)'; g.fillRect(rnd() * w, rnd() * h, 1.5, 1.5); }
+}));
+// a bungalow's window at night-ish (warm room, nets, maybe a tree with lights): like xmasWindowTex but with the nets drawn in
+export function bungWindowTex(v = 0) {
+  return canvasTex(128, 96, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, ['#5a4030', '#40404a', '#584a30', '#4a3a3a'][v % 4]); gr.addColorStop(1, ['#8a6a40', '#6a5a5a', '#806a3a', '#7a5a4a'][v % 4]); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.fillStyle = 'rgba(255,225,160,0.35)'; g.beginPath(); g.arc(w * 0.5, h * 0.1, 26, 0, 7); g.fill();
+    if (v % 3 !== 1) { const tx = v % 2 ? w * 0.28 : w * 0.72; g.fillStyle = '#1e3a22'; g.beginPath(); g.moveTo(tx, h * 0.2); g.lineTo(tx + 22, h * 0.95); g.lineTo(tx - 22, h * 0.95); g.fill();
+      for (let i = 0; i < 18; i++) { const t = rnd(), x = tx + (rnd() - 0.5) * 40 * t, y = h * 0.24 + t * h * 0.66; g.fillStyle = ['#ffd84a', '#ff4a4a', '#6ab8ff', '#7aff7a', '#ffffff'][i % 5]; g.beginPath(); g.arc(x, y, 2.2, 0, 7); g.fill(); } }
+    g.fillStyle = 'rgba(250,248,240,0.45)'; g.fillRect(0, h * 0.35, w, h * 0.65); g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 1; for (let x = 0; x < w; x += 6) { g.beginPath(); g.moveTo(x, h * 0.35); g.lineTo(x + 3, h); g.stroke(); }
+    g.fillStyle = ['#7a2a2a', '#c8a86a', '#3a5a4a', '#6a3a6a'][v % 4]; g.fillRect(0, 0, 12, h); g.fillRect(w - 12, 0, 12, h);
+  });
+}
 export { THREE };
