@@ -285,6 +285,9 @@ export function buildTewkesRoad(scene) {
   room.lawn = { ...LAWN }; room.gardenStart = { x: (LAWN.x0 + LAWN.x1) / 2, z: -11.0, yaw: 0 };
   room.familyPhotos = photos;
   room.fairyLights = fl;
+  // where the family may wander on their own: the house, the deck, the back garden, the side path, the front garden (never the road)
+  room.roamArea = [...RECTS.map(([, x0, z0, x1, z1]) => ({ x0, z0, x1, z1 })), room.zones.deck, room.zones.garden, room.zones.side, { x0: XPW, x1: XPE, z0: ZF, z1: 6.0 }, { x0: XPW, x1: LW, z0: ZST, z1: ZF }];
+  { const inRoam = (x, z) => room.roamArea.some(r => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1); const sp = room.nav.sampleSpots(160).filter(q => inRoam(q.x, q.y)); if (sp.length >= 12) room.tommySpots = sp.slice(0, 40); room.inRoam = inRoam; }   // (the spots people wander to: all on the plot)
   room.gate = G.gate; room.fixedSpawns = G.fixedSpawns || [];
   room.audit = { openings: [...Object.values(D), ...Object.values(WIN)].map(o => ({ ...o, y0: o.y0 ?? 0, y1: o.y1 ?? 2.05 })), wallItems: H.wallItems };
   room.activities = [{ x: hostSeat.x, z: hostSeat.z, yaw: hostSeat.yaw, pose: 'sit' }, ...quizSeats.slice(0, 4).map(s => ({ x: s.x, z: s.z, yaw: s.yaw, pose: 'sit' })), ...RM.activities, ...G.activities];

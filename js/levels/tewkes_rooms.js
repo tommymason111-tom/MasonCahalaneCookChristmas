@@ -52,9 +52,14 @@ export function buildRooms(C, H) {
     R(x0 + 0.02, z1 - 0.02, x1 - 0.02, z1 + 0.02, 0.06, 0.03, 0x2a120c);
     k.box(0.36, 0.06, 0.24, TVX - 0.05, Hs + 0.05, nZ + 0.2, 0x151517); k.box(0.3, 0.05, 0.2, TVX - 0.02, Hs + 0.105, nZ + 0.2, 0x202024); k.lamp(TVX + 0.1, Hs + 0.05, nZ + 0.322, 0x40ff60, 0.006, false);
     // Christmas cards along the top, a little LED village
-    for (let i = 0; i < 9; i++) { const x = x0 + 0.08 + i * 0.16, h = 0.13 + (i % 3) * 0.02; if (Math.abs(x - TVX) < 0.25) continue; k.label('card', 0.1, h, [x, Hs + 0.035 + h / 2, nZ + 0.1 + (i % 2) * 0.05], [0, (i % 3 - 1) * 0.3, 0], { tex: TX.cardTex(i) }); }
+    for (let i = 0; i < 9; i++) { const x = x0 + 0.08 + i * 0.16, h = 0.13 + (i % 3) * 0.02; if (Math.abs(x - TVX) < 0.25 || Math.abs(x - (TVX - 0.52)) < 0.16 || Math.abs(x - (TVX + 0.52)) < 0.16) continue; k.label('card', 0.1, h, [x, Hs + 0.035 + h / 2, nZ + 0.1 + (i % 2) * 0.05], [0, (i % 3 - 1) * 0.3, 0], { tex: TX.cardTex(i) }); }
     tinsel(k, [x0, Hs + 0.03, z1 + 0.04], [x1, Hs + 0.03, z1 + 0.04], 0xc62828, { sag: 0.02, r: 0.03 });
-    k.spawns.push(new THREE.Vector3(TVX + 0.4, Hs + 0.06, nZ + 0.25)); }
+    // the family dogs, remembered: Max (the Masons' Shih Tzu) and Archie (the Cahalanes'), in little silver frames at either end
+    for (const [dx, who, ry] of [[-0.52, 'max', 0.12], [0.52, 'archie', -0.12]]) { const px = TVX + dx, pz = nZ + 0.16, fw = 0.2, fh = 0.25, fx = Math.sin(ry), fz = Math.cos(ry);
+      k.box(fw + 0.035, fh + 0.035, 0.016, px - fx * 0.004, Hs + 0.035 + fh / 2 + 0.015, pz - fz * 0.004, 0xc8ccd2, { rot: [-0.12, ry, 0] });
+      k.label('photo', fw, fh, [px + fx * 0.008, Hs + 0.035 + fh / 2 + 0.015, pz + fz * 0.008], [-0.12, ry, 0], { tex: TX.dogPhotoTex(who) });
+      { const g = new THREE.BoxGeometry(0.02, fh * 0.7, 0.012); g.rotateX(0.35); k.parts.push(part(g, 0xc8ccd2, [px - fx * 0.06, Hs + 0.035 + fh * 0.33, pz - fz * 0.06], [0, ry, 0])); } }
+    k.spawns.push(new THREE.Vector3(TVX + 0.3, Hs + 0.06, nZ + 0.34)); }
   // ---- the wall-hung black electric fire on the breast, black pebbles, a flame glow; the clear acrylic photo collage over it
   const BX = H.breast.x, FZ = (H.breast.z0 + H.breast.z1) / 2;
   { k.box(0.1, 0.56, 0.98, BX + 0.05, 0.92, FZ, 0x0e0e10); k.box(0.012, 0.42, 0.78, BX + 0.104, 0.92, FZ, 0x050506);
@@ -285,9 +290,11 @@ export function buildRooms(C, H) {
 
   // ---- the HEIGHT MARKS: on the kitchen doorway's frame (the kitchen side), pencil lines and names from 1972 on
   { const fz = iL(ZS, IT, -1) - 0.012, xL = D.kit.a0 - 0.035;
-    const marks = [[1.02, 'LISA age 4'], [1.14, 'KAREN age 6'], [1.21, 'TOMMY 7'], [1.28, 'JIMMY 7'], [1.33, 'KAREN 9'], [1.42, 'LISA 10 (TIPTOES)'], [1.49, 'TOMMY 11'], [1.57, 'NAN. STILL.'], [1.64, 'LISA 13'], [1.70, 'KAREN 16, DONE'], [1.86, 'JIMMY 16 — TALLER THAN DAD'], [2.0, 'MICHAEL (ON A CHAIR)'], [1.06, 'SOPHIE 5'], [1.13, 'CHARLI 6'], [1.36, 'SOPHIE 10'], [1.45, 'CHARLI 10 (I SAID 1.43)']];
-    for (const [y, name] of marks) { k.box(0.07, 0.006, 0.004, xL, y, fz - 0.008, 0x555555); const w = Math.min(0.42, 0.06 + name.length * 0.0155), left = /^(SOPHIE|CHARLI)/.test(name);
-      k.label(name, w, 0.036, [xL - (0.07 + w / 2) - (left ? 0 : 0), y + 0.01, fz - 0.002], [0, PI, 0], { bg: '#f1e8d2', fg: /^(KAREN|LISA)/.test(name) ? '#4a5a8a' : '#2a2a2a', border: null, size: Math.round(0.026 * 512 / w) }); }
+    const marks = [[1.02, 'LISA age 4'], [1.14, 'KAREN age 6'], [1.21, 'TOMMY 7'], [1.28, 'JIMMY 7'], [1.33, 'KAREN 9'], [1.42, 'LISA 10 (TIPTOES)'], [1.49, 'TOMMY 11'], [1.57, 'NAN. STILL.'], [1.64, 'LISA 13'], [1.70, 'KAREN 16 — DONE GROWING'], [1.86, 'JIMMY 16 — TALLER THAN DAD'], [2.0, 'MICHAEL (ON A CHAIR)'], [1.06, 'SOPHIE 5'], [1.13, 'CHARLI 6'], [1.36, 'SOPHIE 10'], [1.45, 'CHARLI 10 (I SAID 1.43)']];
+    marks.sort((p2, q2) => p2[0] - q2[0]); let ly = 0;
+    for (const [y, name] of marks) { k.box(0.07, 0.006, 0.004, xL, y, fz - 0.008, 0x555555); const w = Math.min(0.42, 0.06 + name.length * 0.0155); ly = Math.max(y + 0.01, ly + 0.04);
+      if (ly - y > 0.02) k.box(0.05, 0.004, 0.003, xL - 0.06, (y + ly) / 2, fz - 0.006, 0x777777, { rot: [0, 0, Math.atan2(ly - y, 0.05)] });
+      k.label(name, w, 0.036, [xL - (0.07 + w / 2), ly, fz - 0.002], [0, PI, 0], { bg: '#f1e8d2', fg: /^(KAREN|LISA)/.test(name) ? '#4a5a8a' : '#2a2a2a', border: null, size: Math.round(0.026 * 512 / w) }); }
     wsign('x', fz + 0.012, -1, xL - 0.27, 2.2, 0.48, 0.07, 'DO NOT PAINT THIS DOOR FRAME. EVER. — NAN', { bg: '#fffaf0', fg: '#b71c1c', border: null, size: 46 }); }
 
   // ======================================================== THE HALL

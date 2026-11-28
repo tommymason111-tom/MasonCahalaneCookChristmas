@@ -4,11 +4,14 @@
 import { FAMILY, TEAMS } from './family.js';
 
 // the game's version (bump this with each update: then run  python3 tools/stamp.py)
-export const GAME_VERSION = '2.11.0';
+export const GAME_VERSION = '2.12.0';
 // when each update came out (UK time)
-const GAME_WHEN = { '2.11.0': '2026-11-29T03:30', '2.10.0': '2026-11-29T04:30', '2.9.0': '2026-11-29T03:00', '2.8.0': '2026-11-29T02:30', '2.7.0': '2026-11-29T01:30', '2.6.0': '2026-11-29T01:00', '2.5.0': '2026-11-29T00:40', '2.4.0': '2026-11-29T00:20', '2.3.0': '2026-11-28T23:59', '2.2.0': '2026-11-28T23:30', '2.1.0': '2026-11-28T23:00', '2.0.5': '2026-11-28T22:20', '2.0.4': '2026-11-28T22:15', '2.0.3': '2026-11-28T22:00', '2.0.2': '2026-11-28T21:30', '2.0.1': '2026-11-28T21:00', '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
+const GAME_WHEN = { '2.12.0': '2026-11-29T05:30', '2.11.0': '2026-11-29T03:30', '2.10.0': '2026-11-29T04:30', '2.9.0': '2026-11-29T03:00', '2.8.0': '2026-11-29T02:30', '2.7.0': '2026-11-29T01:30', '2.6.0': '2026-11-29T01:00', '2.5.0': '2026-11-29T00:40', '2.4.0': '2026-11-29T00:20', '2.3.0': '2026-11-28T23:59', '2.2.0': '2026-11-28T23:30', '2.1.0': '2026-11-28T23:00', '2.0.5': '2026-11-28T22:20', '2.0.4': '2026-11-28T22:15', '2.0.3': '2026-11-28T22:00', '2.0.2': '2026-11-28T21:30', '2.0.1': '2026-11-28T21:00', '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
 // what's new (newest first): shown under the settings cog
 const GAME_UPDATES = [
+  ['2.12.0', ["🐶 On the sideboard at Nan's old house: Max and Archie, in little silver frames. Max barked at everything; Archie never missed a sunny spot ❤",
+    "📏 The height marks on the kitchen door frame are everyone's real heights now (Karen done growing at 1.70, Nan still 1.57, Jimmy taller than his dad at 1.86), and they don't overlap",
+    "🏡 The family stay on Nan's plot at Tewkes Road: no more wandering off down the road"]],
   ['2.11.0', ['🏡 Everyone gets on with their own Christmas now instead of following you round: they wander about, sit down on the sofas and chairs, gather in little groups for a natter, pop out to the deck and the garden, and only now and then tag along with you (nobody wanders off down the road)',
     '🐩 Lisa picks Teddy up for a cuddle and a big kiss (on the lips, obviously), checks where he is every five minutes, and slips him bits of her dinner',
     '🧽 Karen wipes the sides, plumps the cushions and straightens everything; 🪛 Paul tinkers with his screwdriver and hunts for deals on his phone',
