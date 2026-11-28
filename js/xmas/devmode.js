@@ -99,7 +99,7 @@ export function startDev(XM) {
       return `<input class="dv-search" id="dv-sq" placeholder="search ${SOUND_NAMES.length} sounds" value="${soundQ}"><div class="dv-grid">${list.map(n => `<button class="dv-act" data-snd="${n}">▶ ${n}</button>`).join('')}</div>`; },
     games() {
       const m = XM.mode, hg = m && m.hunger;
-      return `<h5>START A GAME HERE</h5><div class="dv-grid"><button class="dv-act" data-go="hangry">🍫 Feed Nan</button><button class="dv-act" data-go="fling">🚀 Fling the Family</button><button class="dv-act" data-go="roam">🎁 Free Roam</button></div>
+      return `<h5>START A GAME HERE</h5><div class="dv-grid"><button class="dv-act" data-go="hangry">🍫 Nan's Hangry</button><button class="dv-act" data-go="fling">🚀 Fling the Family</button><button class="dv-act" data-go="roam">🎁 Free Roam</button></div>
         <h5>HOUSE</h5><div class="dv-grid"><button class="dv-act" data-house="sandybay">🏡 Sandy Bay</button><button class="dv-act" data-house="tewkes">🏠 Tewkes Road</button></div>
         <h5>PLAY AS</h5><div class="dv-row">${FAMILY_IDS.map(id => `<button class="dv-chip${id === game.me ? ' on' : ''}" data-me="${id}">${FAMILY[id].emoji} ${FAMILY[id].name}</button>`).join('')}</div>
         ${hg ? `<h5>NAN'S HUNGER</h5><div class="dv-row">${[0, 0.5, 0.8, 1].map(v => `<button class="dv-chip" data-hunger="${v}">${Math.round(v * 100)}%</button>`).join('')}</div>

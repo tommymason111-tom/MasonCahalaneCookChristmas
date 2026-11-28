@@ -18,7 +18,8 @@ import { buildSandyBay } from '../levels/sandybay.js';
 import { buildTewkesRoad } from '../levels/tewkes.js';
 import { FAMILY, FAMILY_IDS, TEAMS, HIT_BY } from './family.js';
 import { addChristmasFood, XMAS_SPREAD, SWEETS } from './xfood.js';
-import { Hangry, Fling, Carry } from './games.js';
+import { Fling, Carry } from './games.js';
+import { Hangry, cleanSpawns, rescueFood } from './feednan.js';      // (Nan's Hangry, and the food-spot checks every game uses)
 import { Hud } from './hud.js';
 import { Carols } from './carols.js';
 import { Teddy } from './teddy.js';
@@ -81,14 +82,19 @@ const physics = createPhysics(room);
 player.setPhysics(physics);
 player.room = room;
 
-// the Christmas spread: food on every table and counter
-{ const spots = (room.spawns || []).slice().sort(() => Math.random() - 0.5); let i = 0;
+// every food spot checked first: on a floor or a top you can reach, never under Sandy Bay's raised floor or inside anything (feednan.js)
+cleanSpawns(room);
+// the Christmas spread: food on every table and counter (again on an in-place restart)
+function spreadFood() {
+  const spots = (room.spawns || []).slice().sort(() => Math.random() - 0.5); let i = 0;
   for (const s of spots) items.spawn(XMAS_SPREAD[i++ % XMAS_SPREAD.length], s);
-  items.minFood = Math.min(60, spots.length); items.respawnDelay = 6; }
-// particular foods and drinks at particular spots (Sandy Bay: the drinks in the fridge in the shed)
-for (const f of room.fixedSpawns || []) items.spawn(f.id, f.pos);
-// Nan's chocolate tin
-if (room.stash) for (let i = 0; i < 5; i++) items.spawn(['qstreet', 'celebration', 'qstreet', 'choc', 'qstreet'][i], new THREE.Vector3(room.stash.x + (i - 2) * 0.035, room.stash.y + 0.03, room.stash.z));
+  items.minFood = Math.min(60, spots.length); items.respawnDelay = 6;
+  // particular foods and drinks at particular spots (Sandy Bay: the drinks in the fridge in the shed)
+  for (const f of room.fixedSpawns || []) items.spawn(f.id, f.pos);
+  // Nan's chocolate tin
+  if (room.stash) for (let i = 0; i < 5; i++) items.spawn(['qstreet', 'celebration', 'qstreet', 'choc', 'qstreet'][i], new THREE.Vector3(room.stash.x + (i - 2) * 0.035, room.stash.y + 0.03, room.stash.z));
+}
+spreadFood();
 
 // ---------------- the family ----------------
 const cast = []; player.cast = cast;
@@ -269,7 +275,7 @@ function hits() {
 function slaps() {
   for (const h of player.hands) {
     if (!h.tracked || h.held || h.heldPart || h.speed < 1.4) continue;
-    for (const c of cast) { const part = c.partAt(h.pos, 0.09); if (!part) continue;
+    for (const c of cast) { if (mode && mode.noGrab && mode.noGrab(c)) continue; const part = c.partAt(h.pos, 0.09); if (!part) continue;      // (Nan's Hangry: no slapping Nan)
       const res = c.slap(part, h.pos, h.vel); if (res) { sfx(res === 'ko' ? 'punch' : 'slap', h.pos, 1); words.show(res === 'ko' ? 'WALLOP!' : 'SLAP!', h.pos.clone().add({ x: 0, y: 0.25, z: 0 }), '#ff5a36', 0.2, 1); h.pulse(1, 80); }
       break; }
   }
@@ -283,7 +289,8 @@ const touch = setupTouch({
   onMove: (x, z) => { if (player.flatMode) { player.flatMove.x = x; player.flatMove.z = z; } },
   onLook: (dx, dy) => { if (!player.flatMode || G.over) return; if (loose && loose.looking) { loose.turn(dx, dy); return; }      // (looking at a picture: drag turns it)
     const k = 1 / zoom.k; player.flatYaw -= dx * k; player.flatPitch = THREE.MathUtils.clamp(player.flatPitch - dy * k, -1.35, 1.35); },      // (zoomed in: finer looking)
-  onEat: () => { const h = player.flatHolder?.held; if (!h) return; if (mode && mode.give && mode.give(h)) return; if (h.def.cracker) { pullCracker(h); return; } player.flatEat(); },      // (Feed Nan: GIVE, by Nan)
+  onEat: () => { const h = player.flatHolder?.held; if (!h) return; if (mode && mode.give && mode.give(h)) return; if (mode && mode.noEat) { touch.hint('No eating! Give it to Nan'); return; }      // (Nan's Hangry: it's all for Nan)
+    if (h.def.cracker) { pullCracker(h); return; } player.flatEat(); },      // (Feed Nan: GIVE, by Nan)
   onThrow: () => { if (SEL.mode === 'fling') { mode && mode.onGrabButton(); return; } grabOrThrow(); },
   onGrab: () => { if (SEL.mode === 'fling') { mode && mode.onGrabButton && mode.onGrabButton(); return; } grabOrThrow(); },
   onJump: () => { if (player.jump()) sfx('boing', null, 0.4); },
@@ -368,7 +375,7 @@ function inReach() {
 // what GRAB would take: whoever you're looking at, close (they're picked up like in Fling), or else food or a loose prop in reach
 function aimTarget() {
   if (carrier && !carrier.who) { let best = null, bd = 2.1; camera.getWorldPosition(_a); camera.getWorldDirection(_b);
-    for (const c of cast) { if (c.down || c.seated && c === null) continue; for (const pt of c.rag.list) { const p = pt.body.position; const vx = p.x - _a.x, vy = p.y - _a.y, vz = p.z - _a.z, along = vx * _b.x + vy * _b.y + vz * _b.z;
+    for (const c of cast) { if (c.down || c.seated && c === null || (mode && mode.noGrab && mode.noGrab(c))) continue; for (const pt of c.rag.list) { const p = pt.body.position; const vx = p.x - _a.x, vy = p.y - _a.y, vz = p.z - _a.z, along = vx * _b.x + vy * _b.y + vz * _b.z;
       if (along <= 0 || along > bd) continue; const dx = vx - _b.x * along, dy = vy - _b.y * along, dz = vz - _b.z * along; if (dx * dx + dy * dy + dz * dz < (pt.radius + 0.14) ** 2 && !doorBetween(_a, _p0.set(p.x, p.y, p.z))) { bd = along; best = { c }; } } }
     if (best) return best; }
   return inReach();
@@ -398,7 +405,7 @@ function updateTouchUI() {
   const give = held && mode && mode.canGive && mode.canGive(held);
   const label = !held ? 'EAT' : give ? 'GIVE' : held.def.cracker ? 'PULL' : held.def.drink ? 'DRINK' : held.def.prop ? '—' : 'EAT';
   if (eat.textContent !== label) eat.textContent = label;
-  const off = !held || (!!held.def.prop && !held.def.cracker);      // (a real true/false: toggle('off', undefined) flips the class every frame, which made EAT flicker)
+  const off = !held || (!!held.def.prop && !held.def.cracker) || (!!(mode && mode.noEat) && !give);      // (a real true/false: toggle('off', undefined) flips the class every frame, which made EAT flicker. Nan's Hangry: only GIVE, by Nan)
   if (eat.classList.contains('off') !== off) eat.classList.toggle('off', off);
   document.getElementById('btn-throw')?.classList.toggle('off', !held);
   // EAT only when you're holding something you can eat (or drink, or pull); THROW only when you're holding something
@@ -454,9 +461,31 @@ fitCamera(); window.addEventListener('resize', fitCamera);
 let paused = false;
 // RESTART / PLAY AGAIN: straight back into the same game (same person, house and game; developer mode kept, it's in this
 // tab's sessionStorage). MENU: back to the menu on the what-to-play screen, your picks remembered (never starts by itself)
-function replay() { location.href = location.pathname + `?go=1&me=${encodeURIComponent(SEL.me)}&place=${encodeURIComponent(SEL.place)}&mode=${encodeURIComponent(SEL.mode)}`; }
+// (Nan's Hangry restarts where it is, no reload: the house, the family and the models are all still here)
+function replay() { if (SEL.mode === 'hangry' && mode && mode.dispose) { try { restartInPlace(); return; } catch (e) { console.warn('restart', e); } } location.href = location.pathname + `?go=1&me=${encodeURIComponent(SEL.me)}&place=${encodeURIComponent(SEL.place)}&mode=${encodeURIComponent(SEL.mode)}`; }
 function toMenu() { try { sessionStorage.removeItem('xm_dev'); } catch (e) {} location.href = location.pathname + '?at=what'; }
-function setPaused(on) { paused = on; document.body.classList.toggle('paused', on); hud.pause(on, { where: () => ({ hangry: '🍫 Feed Nan', fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode] + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
+function setPaused(on) { paused = on; document.body.classList.toggle('paused', on); hud.pause(on, { where: () => ({ hangry: "🍫 Nan's Hangry", fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode] + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
+function restartInPlace() {
+  const t0 = performance.now();
+  mode.dispose(); if (paused) setPaused(false); document.getElementById('hud-result').hidden = true;
+  // you: back at the door, nothing in your hands
+  player.flatDrop && player.flatDrop(); if (carrier && carrier.who) carrier.drop(); if (loose && loose.held) loose.drop(); if (player.seated) player.standUp();
+  player.knock = null; player.throwAnim = null; player.clearEffects && player.clearEffects();
+  player.rig.position.set(room.start.x, 0, room.start.z); player.rig.rotation.set(0, room.start.yaw, 0); player.flatYaw = 0; player.flatPitch = -0.22; player.floorY = 0; player.sitY = 0;
+  // the food: all put out fresh
+  for (const it of items.items.slice()) if (!it.heldBy) items.remove(it); items.respawnQueue.length = 0; spreadFood();
+  // everyone: on their feet, back about the house
+  seatClaims.clear(); const sp = (inside.length >= 4 ? inside : spots0).slice().sort(() => Math.random() - 0.5);
+  cast.forEach((c, i) => { const s = sp[i % Math.max(1, sp.length)] || { x: room.start.x + i * 0.6, y: room.start.z - 2 };
+    if (life) { life.habits.stop(c); life.release(c); } if (c.rag.mode !== 'anim') c.rag.setMode('anim', 0);
+    c.state = 'idle'; c.stateT = 0; c.seated = false; c.glide = null; c.path = null; c.chase = null; c.faceYaw = null; c.active = true; c.life = { k: 'none', until: 0 }; c.nextMove = 1 + Math.random() * 4; c.stoopK = 0;
+    c.rag.placeAt(s.x, s.y, Math.random() * 6);
+    if (c.stick && c.stick.mode !== 'hand') { c.stick.mode = 'hand'; c.stick.tipSet = false; } });
+  if (teddy) { teddy.carriedBy = null; const l = who('lisa'); teddy.place(l ? l.rag.root.x + 0.6 : room.start.x, l ? l.rag.root.z + 0.4 : room.start.z - 1); teddy.setMode('follow'); }
+  G.over = false;
+  mode = new Hangry(game); window.XM.mode = mode; hud.setMode(SEL.mode); mode.start();
+  window.__restartMs = performance.now() - t0;
+}
 function gameOver(title, lines) {
   if (G.over) return; G.over = true;
   hud.result(title, lines, { again: () => replay(), menu: () => toMenu() });
@@ -499,7 +528,8 @@ function frame(simDt) {
   }
   if (player.flatMode) updateZoom(dt);
   player.update(dt, G.time); player.updateFace(dt);
-  for (const h of player.flatMode ? [player.flatHolder] : player.hands) { const it = h && h.held; if (!it || it.dead) continue; if (mouthGap(it) < TUNING.mouthRadius) bite(it, h); }
+  if (!(mode && mode.noEat)) for (const h of player.flatMode ? [player.flatHolder] : player.hands) { const it = h && h.held; if (!it || it.dead) continue; if (mouthGap(it) < TUNING.mouthRadius) bite(it, h); }
+  rescueFood(game, dt);      // (anything that's ended up where you can't get to it goes back on a proper spot)
   items.update(dt);
   hits(); if (xr) slaps();
   physics.step(dt);

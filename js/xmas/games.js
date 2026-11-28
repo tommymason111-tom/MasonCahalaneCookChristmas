@@ -1,4 +1,4 @@
-// Nan's hunger (in every game: Joan gets HANGRY), FEED NAN (keep her fed for three minutes) and FLING THE FAMILY
+// Nan's hunger (NanHunger: the old background meter; Nan's Hangry itself is feednan.js) and FLING THE FAMILY
 // (line everyone up in the garden, grab them, run up and launch them down the lawn from the line; the furthest fling wins).
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
@@ -13,18 +13,9 @@ const label = (t) => (FOODS[t] && FOODS[t].label) || t;
 const nice = (t) => `${EMOJI[t] || '🍫'} ${label(t)}`;
 const rnd = (a, b) => a + Math.random() * (b - a);
 
-// Feed Nan's numbers (all in one place). The meter runs 0 (happy) .. 1 (full hangry).
-export const HANGRY_TUNING = {
-  start: 0.2,            // where the meter starts
-  graceStart: 8,         // seconds before it starts to rise (time to find your feet)
-  secsToFill0: 125,      // at the start, an empty meter would fill in this many seconds...
-  secsToFill1: 80,       // ...and by the end of the three minutes, in this many (she gets hungrier as the afternoon goes on)
-  dropWanted: 0.42,      // what she asked for knocks this much off
-  dropSweet: 0.28,       // any other sweet / chocolate
-  dropOther: 0.15,       // anything else she'll eat
-  meltdown: 12,          // at full hangry: this many seconds to get something to her before she has to have a sit down
-  minWanted: 2,          // there are always at least this many of what she wants about the house
-};
+// Nan's numbers live with Nan's Hangry now (feednan.js, the mode itself); NanHunger below still reads them
+import { HANGRY_TUNING } from './feednan.js';
+export { HANGRY_TUNING };
 
 // little text / glow pictures for the markers and signs
 function canvasTex(w, h, draw) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; draw(cv.getContext('2d'), w, h); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; }
@@ -81,136 +72,7 @@ export class NanHunger {
   get wantLabel() { return this.on ? nice(this.want) : ''; }
 }
 
-// ---------------- the way to the treat: a glowing arrow over the nearest one she wants (through walls), a softer glow
-// over every sweet and chocolate, the tin and the drinks marked, and a ring round Nan when you've something she'd eat ----------------
-class TreatGuide {
-  constructor(game, hunger) {
-    this.g = game; this.h = hunger; this.t = 0;
-    const root = this.root = new THREE.Group(); game.scene.add(root);
-    const gold = (o = 1, dt = true) => new THREE.MeshBasicMaterial({ color: 0xffc83a, transparent: true, opacity: o, depthWrite: false, depthTest: dt, fog: false });
-    // the arrow: a fat gold arrow pointing down at it, a glow behind, and a soft beam of light up from it (seen across the house)
-    const arrow = this.arrow = new THREE.Group();
-    const head = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.2, 24), gold(0.95, false)); head.rotation.x = Math.PI; head.position.y = 0.1;
-    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.16, 16), gold(0.95, false)); shaft.position.y = 0.27;
-    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false })); halo.scale.setScalar(0.42); halo.position.y = 0.04; halo.material.opacity = 0.7;
-    for (const m of [head, shaft, halo]) { m.renderOrder = 30; arrow.add(m); }
-    const beam = this.beam = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.11, 2.2, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0xffd060, transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false }));
-    beam.position.y = 1.1; beam.renderOrder = 13; arrow.add(beam);
-    this.tag = labelSprite('NAN WANTS THIS', { h: 0.1, depthTest: false }); this.tag.position.y = 0.52; this.tag.renderOrder = 31; arrow.add(this.tag);
-    root.add(arrow); arrow.visible = false;
-    // softer glows over every other sweet and chocolate (and anything else of what she wants)
-    this.glows = []; for (let i = 0; i < 28; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.55, fog: false })); s.scale.setScalar(0.22); s.visible = false; s.renderOrder = 12; root.add(s); this.glows.push(s); }
-    // the ring round Nan's feet (and a glow round her) when you're holding something she'd eat
-    const ring = this.ring = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.5, 48), gold(0.85)); ring.rotation.x = -Math.PI / 2; ring.renderOrder = 12;
-    const ring2 = this.ring2 = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.58, 48), gold(0.5)); ring2.rotation.x = -Math.PI / 2;
-    this.nanGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.6, fog: false })); this.nanGlow.scale.setScalar(1.4);
-    this.nanTag = labelSprite('GIVE IT TO NAN!', { h: 0.12, depthTest: false }); this.nanTag.renderOrder = 31;
-    this.nan = new THREE.Group(); this.nan.add(ring, ring2, this.nanGlow, this.nanTag); this.nan.visible = false; root.add(this.nan);
-    // the chocolate tin and the drinks: always marked
-    const r = game.room;
-    if (r.stash) { const s = labelSprite("🍫 NAN'S TIN", { h: 0.11 }); s.position.set(r.stash.x, r.stash.y + 0.32, r.stash.z); root.add(s); }
-    if (r.drinks) { const s = labelSprite('🍷 DRINKS', { h: 0.11, border: '#ff9ad0', fg: '#ffd6ec', bg: 'rgba(50,8,30,0.85)' }); s.position.set(r.drinks.x, r.drinks.y + 0.45, r.drinks.z); root.add(s); }
-  }
-  holding() { const p = this.g.player, f = p.flatHolder; if (f && f.held) return f.held; for (const h of p.hands) if (h.held) return h.held; return null; }
-  // the nearest one of `type` that's lying about (not in someone's hand)
-  nearest(type, from) { let best = null, bd = Infinity; for (const it of this.g.items.items) { if (it.dead || it.heldBy || it.type !== type) continue; const d = it.pos.distanceToSquared(from); if (d < bd) { bd = d; best = it; } } return best; }
-  update(dt) {
-    const g = this.g, h = this.h, p = g.player, j = h.joan; this.t += dt;
-    const held = this.holding(), edible = h.edible(held), wanted = edible && held.type === h.want;
-    // the arrow: over the nearest thing she wants (none while you're carrying it to her)
-    const tgt = wanted ? null : this.nearest(h.want, p.head); this.target = tgt;
-    this.arrow.visible = !!tgt;
-    if (tgt) { const bob = Math.sin(this.t * 4) * 0.04; this.arrow.position.set(tgt.pos.x, tgt.pos.y + (tgt.radius || 0.04) + 0.06 + bob, tgt.pos.z); this.arrow.rotation.y += dt * 2;
-      const d = tgt.pos.distanceTo(p.head); this.arrow.scale.setScalar(THREE.MathUtils.clamp(0.7 + d * 0.12, 0.8, 2)); this.beam.visible = d > 1.5; this.tag.visible = d < 6; }
-    // the softer glows: every sweet / chocolate lying about, and any more of what she wants
-    let n = 0;
-    for (const it of g.items.items) { if (n >= this.glows.length) break; if (it.dead || it.heldBy || it === tgt) continue; if (!(SWEETS.includes(it.type) || it.type === h.want)) continue;
-      if (it.pos.distanceToSquared(p.head) > 14 * 14) continue;
-      const s = this.glows[n++]; s.visible = true; s.position.set(it.pos.x, it.pos.y + 0.03, it.pos.z); s.material.opacity = (it.type === h.want ? 0.75 : 0.4) + 0.15 * Math.sin(this.t * 3 + n); s.scale.setScalar(it.type === h.want ? 0.3 : 0.2); }
-    for (; n < this.glows.length; n++) this.glows[n].visible = false;
-    // Nan: a ring and a glow when you've got something she'd eat (gold and big for what she asked for)
-    this.nan.visible = !!(edible && j);
-    if (this.nan.visible) { const rt = j.rag.root, hy = j.headPos(_v).y, fy = g.room.floorAt ? g.room.floorAt(rt.x, rt.z) || 0 : 0;
-      this.nan.position.set(rt.x, 0, rt.z); this.ring.position.y = fy + 0.02; this.ring2.position.y = fy + 0.021;
-      const pulse = 1 + 0.08 * Math.sin(this.t * 5); this.ring.scale.setScalar(pulse); this.ring2.scale.setScalar(1 + 0.15 * ((this.t * 0.8) % 1));
-      this.ring2.material.opacity = 0.5 * (1 - ((this.t * 0.8) % 1));
-      this.nanGlow.position.y = hy - 0.35; this.nanGlow.material.opacity = (wanted ? 0.55 : 0.3) + 0.12 * Math.sin(this.t * 5); this.nanTag.position.y = hy + 0.55;
-      this.ring.material.color.set(wanted ? 0xffc83a : 0xffffff); this.nanTag.visible = j.headPos(_v).distanceTo(p.head) > 1.0; }
-    return { held, edible, wanted, tgt };
-  }
-  dispose() { this.g.scene.remove(this.root); }
-}
-
-// ---------------- FEED NAN: three minutes, keep her from going full hangry ----------------
-export class Hangry {
-  constructor(game) {
-    const T = HANGRY_TUNING;
-    this.g = game; this.t = 180; this.hunger = new NanHunger(game, { rate: 1 / T.secsToFill0, start: T.start }); this.score = 0; this.tapReach = 1.5; this.supplyT = 0;
-    this.hunger.onFed = (it, wanted) => { this.score += wanted ? 3 : 1; };
-    this.g.hud.objective('FEED NAN! Bring her what she wants before she goes full HANGRY');
-  }
-  start() {
-    this.started = true; const j = this.hunger.joan;
-    if (j) { const q = this.g.room.quiz; if (q && q.host) { j.active = false; this.seat = q.host; this.g.seats && this.g.seats.claim(q.host, 'joan'); } j.say('hangry', 5); }
-    this.guide = new TreatGuide(this.g, this.hunger);
-    this.g.hud.toast(`🍫 Nan is getting peckish! Follow the gold arrow to what she wants (${nice(this.hunger.want)}), pick it up, then tap Nan to give it to her.`, 7);
-  }
-  // there's always enough of what she wants: some in her tin (sweets), at the drinks (drinks), about the house (the rest)
-  supply() {
-    const g = this.g, items = g.items, w = this.hunger.want, r = g.room;
-    const have = items.items.filter(it => !it.dead && it.type === w).length;
-    for (let i = have; i < HANGRY_TUNING.minWanted; i++) {
-      const def = FOODS[w] || {}; let at = null;
-      if (def.drink && r.drinks) at = new THREE.Vector3(r.drinks.x + rnd(-0.12, 0.12), r.drinks.y + 0.05, r.drinks.z + rnd(-0.06, 0.06));
-      else if (SWEETS.includes(w) && r.stash) at = new THREE.Vector3(r.stash.x + rnd(-0.05, 0.05), r.stash.y + 0.03, r.stash.z + rnd(-0.04, 0.04));
-      else if (r.spawns && r.spawns.length) at = items.freeSpawn().clone();
-      if (at) items.spawn(w, at);
-    }
-  }
-  update(dt) {
-    if (!this.started) return;
-    const T = HANGRY_TUNING, h = this.hunger, g = this.g; this.t -= dt;
-    const el = 180 - this.t;
-    h.rate = 1 / (T.secsToFill0 + (T.secsToFill1 - T.secsToFill0) * Math.min(1, el / 180));      // (she gets hungrier faster as the afternoon goes on)
-    h.update(dt, el < T.graceStart);
-    if ((this.supplyT -= dt) <= 0) { this.supplyT = 1.5; this.supply(); }
-    const j = h.joan; if (j && this.seat && !j.down) j.backTo(this.seat.x, this.seat.z, this.seat.yaw, true);
-    const G = this.guide.update(dt);
-    // the meltdown: at full hangry there's still a moment to get something to her
-    if (h.v >= 1) { h.melt += dt; if (h.melt === dt) { g.sfx('warn', null, 0.8); j && j.say("Oh, I've gone all wobbly, darling. Have we got anything?", 6); } } else h.melt = 0;
-    g.hud.hangry(h.v, h.wantLabel);
-    this.nav(G);
-    const left = Math.max(0, Math.ceil(this.t));
-    g.hud.objective(h.melt > 0 ? `🚨 NAN'S GONE ALL WOBBLY! Get her something in ${Math.max(0, Math.ceil(T.meltdown - h.melt))}s!` : `FEED NAN · ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} · fed ${h.fed}`);
-    if (h.melt >= T.meltdown) return this.end(false);
-    if (this.t <= 0) this.end(true);
-  }
-  // the HUD's arrow: to the treat she wants, or to Nan once you've got something she'd eat
-  nav(G) {
-    const g = this.g, p = g.player, j = this.hunger.joan, vr = g.renderer.xr.isPresenting;
-    let to = null, text = '', hint = '';
-    if (G.edible && j) { to = j.headPos(_w); const d = Math.hypot(to.x - p.head.x, to.z - p.head.z);
-      text = `NAN · ${d.toFixed(0)} m`;
-      hint = vr ? 'Hold it up to Nan\'s mouth (or throw it to her)' : d < 2.6 ? (G.wanted ? '👆 Tap Nan (or GIVE) to give it to her!' : '👆 Tap Nan to give it to her (she\'d rather the one she asked for!)') : (G.wanted ? 'Got it! Now take it to Nan' : 'Take it to Nan (or find what she asked for)'); }
-    else if (G.tgt) { to = _w.copy(G.tgt.pos); const d = Math.hypot(to.x - p.head.x, to.z - p.head.z); text = `${EMOJI[this.hunger.want] || ''} ${d < 1 ? 'here!' : d.toFixed(0) + ' m'}`; hint = d < 2.5 ? (vr ? 'Grab it with the grip' : '👆 Tap it to pick it up') : 'Follow the gold arrow'; }
-    let ang = null;
-    if (to) { _v.subVectors(to, p.head).applyQuaternion(_q.copy(g.camera.getWorldQuaternion(_q)).invert()); ang = Math.atan2(_v.x, -_v.z); }
-    g.hud.nav(ang, text, hint, !!G.edible);
-  }
-  // phone: GIVE (the EAT button) when you're near Nan with something she'd eat
-  canGive(it) { const j = this.hunger.joan; return !!(j && this.hunger.edible(it) && j.headPos(_v).distanceTo(this.g.player.head) < 2.6); }
-  give(it) { return this.canGive(it) && this.hunger.feed(it); }
-  onTapPerson(c) { return this.hunger.onTapPerson(c); }
-  onHitWith(c, it) { return this.hunger.onHitWith(c, it); }
-  end(won) {
-    const j = this.hunger.joan; this.ended = true;
-    this.g.hud.nav(null, '', '');
-    if (!won && j) j.say("Oh, darlings, I'm so hungry I've gone all wobbly. I'll just have a little sit down.", 6);
-    this.g.over(won ? 'NAN SURVIVED CHRISTMAS 🎄' : 'NAN GOT TOO HUNGRY 🍫', [
-      won ? 'You kept Nan fed for the whole afternoon.' : 'Nan got too peckish and had to have a sit down with a cup of tea.',
-      `Treats delivered: ${this.hunger.fed}`, `Points: ${this.score}`, won ? 'Nan: "Ooh, you ARE good to me."' : 'Nan: "Never mind, darling. Pass me the Quality Street."']);
-  }
-}
+// (Feed Nan, its treat guide and its pointer: now NAN'S HANGRY, in feednan.js)
 
 // ---------------- FLING THE FAMILY ----------------
 // Everyone's lined up beside a run-up lane at the end of the lawn. Whoever's up steps forward; GRAB them (the grip in VR),
