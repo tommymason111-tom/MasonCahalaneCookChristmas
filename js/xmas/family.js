@@ -137,7 +137,7 @@ export const FAMILY = {
   sophie: {
     name: 'Sophie', role: "Lisa and Michael's daughter · works in London", team: 'cahalane', color: '#8e44ad', voicePitch: 1.3, emoji: '🍸',
     heels: 1,      // (in her heels: her feet roll less as she walks: gait.js)
-    model: './assets/family/sophie.glb', modelBody: { h: H.sophie, fit: true, softShoulders: true, neckR: 0.09, skirt: 0.055, skirtShin: 0.35, smooth: 6, girth: 0.92, bind: bindFromMarks(H.sophie, { sh: [0.10, 0.800, -0.035], el: [0.233, 0.797, -0.043], ha: [0.470, 0.800, -0.01] }, { girth: 0.88, hipX: 0.06, kneeX: 0.11, ankX: 0.175, neckY: 0.85 }) },      // (T-pose, feet apart, long dress with a slit)
+    model: './assets/family/sophie.glb', modelBody: { h: H.sophie, fit: true, softShoulders: true, neckR: 0.09, skirt: 0.01, skirtShin: 0, skirtStiff: 0.35, smooth: 6, girth: 0.92, bind: bindFromMarks(H.sophie, { sh: [0.10, 0.800, -0.035], el: [0.233, 0.797, -0.043], ha: [0.470, 0.800, -0.01] }, { girth: 0.88, hipX: 0.06, kneeX: 0.11, ankX: 0.175, neckY: 0.85 }) },      // (T-pose, feet apart, long dress with a slit)
     blurb: 'Works in London and goes out with the girls. Loves a brunch, a Prosecco and a holiday with her friends.',
     banks: {
       greet: ['Merry Christmas! I can only stay till six, I\'m seeing the girls. Okay, half six.', 'Nan! The girls say hi. Well, they don\'t know you. They\'d say hi.'],
