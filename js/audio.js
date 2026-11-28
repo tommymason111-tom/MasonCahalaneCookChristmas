@@ -19,6 +19,7 @@ export function getMix() { return { ...MIX }; }
 export function setMix(k, v) { if (!MIX_KEYS.includes(k)) return; MIX[k] = Math.max(0, Math.min(1, +v || 0)); try { localStorage.setItem('rs_mix', JSON.stringify(MIX)); } catch (e) {} applyMix(); }
 export function mixGains() { const o = { master: master ? master.gain.value / 0.8 : null }; for (const k in BUS) o[k] = BUS[k].gain.value; return o; }      // (for the tests)
 export function chatBus() { return ctx && BUS.chat ? { ctx, out: BUS.chat } : null; }      // (voice chat comes in here: voicechat.js)
+export function fxBus() { return ctx && BUS.fx && !hush ? { ctx, out: BUS.fx, noise: noiseBuf } : null; }      // (the little details' own synthesised sounds go out here, with the other effects: xmas/details_sound.js)
 let noiseBuf = null;
 let musicGain = null;
 let pitchScale = 1;

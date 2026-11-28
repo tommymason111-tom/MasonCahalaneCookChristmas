@@ -26,6 +26,7 @@ import { Teddy } from './teddy.js';
 import { Life } from './life.js';      // (the family getting on with their own day, and their everyday habits)
 import { Loose } from './loose.js';      // (the little things you can pick up: mugs, frames, cushions... room.loose)
 import { sweep } from '../sweep.js';
+import { initDetails } from './details.js';      // (the little details: steam, the tree's lights, the clocks, the cat, the post... details.js)
 import { hitWord, showHit } from './hitwords.js';      // (BOP! THWACK! WALLOP!: a different word each time)
 
 addChristmasFood();
@@ -189,6 +190,7 @@ game.carrier = carrier;
 player.grabExtra = (h) => !!(loose && SEL.mode !== 'fling' && loose.grabVR(h)); player.releaseExtra = (h) => loose && loose.releaseVR(h);
 game.life = life;
 window.XM = { THREE, game, mode, cast, player, room, scene, renderer, camera, items, teddy, sim: (dt) => frame(dt) };
+let details = null; try { details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); }
 
 // Michael has a sit down now and then (Free Roam, Feed Nan): a free seat in the lounge (not Nan's), his stick leant on it
 const sitter = { t: 30 + Math.random() * 25, seat: null, sat: 0, for: 30 };
@@ -557,6 +559,7 @@ function frame(simDt) {
   placeTags();
   crumbs.update(dt); words.update(dt); tint.update(dt);
   room.update && room.update(dt);
+  if (details) details.update(dt);
   setListener(player.head, player.fwd, _b.set(0, 1, 0).applyQuaternion(camera.getWorldQuaternion(_q)));
   if (player.flatMode) updateTouchUI();
   hud.update(dt, mode);

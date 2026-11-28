@@ -1,0 +1,301 @@
+// LITTLE DETAILS: the shared kit (details.js runs them). Everything here is added on top of a level at runtime: nothing in
+// the level files is changed.
+//
+//   SurfaceMap   the level drawn into a fine grid seen from above (5 cm cells): the highest surface that faces up in each cell
+//                below head height (tables, worktops, sills, floors, seats), what colour it is, how much room there is above
+//                it, and the walls (with their exact faces, for hanging things). place() finds a flat, clear spot of a given
+//                size on the surface it's asked for, so nothing a detail adds floats or cuts into anything.
+//   Atlas        one canvas for every printed thing (cards, labels, wrappers, magazines): one texture, one draw call.
+//   Builder      little models made of coloured boxes and shapes (and printed panels) in their own frame, then put down in
+//                the world (merged into the static detail meshes) or kept as their own mesh (anything that moves).
+//   Taps         things you can tap (a phone or computer) or touch with a hand in VR: the level's door tapping is wrapped, so
+//                main.js only needs the one call.
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { part, merge, vcLambert } from '../geo.js';
+
+export const rng = (seed) => { let s = seed >>> 0 || 1; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
+export const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+export const smooth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+export const lerp = (a, b, t) => a + (b - a) * t;
+export const TAU = Math.PI * 2;
+
+// =============================================================================================================== SurfaceMap
+const CAPH = 1.85;             // (the highest surface counted above the floor: head height. Shelves above it don't hide worktops)
+export class SurfaceMap {
+  constructor(room, rect, cell = 0.05) {
+    this.room = room; this.cell = cell;
+    this.x0 = rect.x0; this.z0 = rect.z0; this.nx = Math.ceil((rect.x1 - rect.x0) / cell); this.nz = Math.ceil((rect.z1 - rect.z0) / cell);
+    const n = this.nx * this.nz;
+    this.top = new Float32Array(n).fill(-9); this.above = new Float32Array(n).fill(99); this.col = new Uint32Array(n); this.floor = new Float32Array(n);
+    this.wall = new Uint8Array(n); this.used = new Uint8Array(n);      // used: 1 = taken (a loose prop, a food spot, a seat, a detail already put down)
+    const fa = room.floorAt;
+    for (let j = 0; j < this.nz; j++) for (let i = 0; i < this.nx; i++) { const x = this.x0 + (i + 0.5) * cell, z = this.z0 + (j + 0.5) * cell; this.floor[j * this.nx + i] = fa ? (fa(x, z) || 0) : 0; }
+  }
+  idx(x, z) { const i = Math.floor((x - this.x0) / this.cell), j = Math.floor((z - this.z0) / this.cell); return i < 0 || j < 0 || i >= this.nx || j >= this.nz ? -1 : j * this.nx + i; }
+  // draw every triangle of these meshes in (two passes: the tops, then the room above them)
+  build(meshes) { for (const _ of this.steps(meshes)) {} }
+  // the same, a bit at a time (a generator: each step a few milliseconds' work), so the game never stalls for it
+  *steps(meshes) {
+    const t00 = performance.now();
+    const tris = [], cols = [], P = new THREE.Vector3(), C = new THREE.Color();
+    const X1 = this.x0 + this.nx * this.cell, Z1 = this.z0 + this.nz * this.cell;
+    for (const m of meshes) {
+      const g = m.geometry, pos = g.attributes.position; if (!pos) continue;
+      m.updateWorldMatrix(true, false);
+      const bb = g.boundingBox || (g.computeBoundingBox(), g.boundingBox), wb = bb.clone().applyMatrix4(m.matrixWorld);
+      if (wb.max.x < this.x0 || wb.min.x > X1 || wb.max.z < this.z0 || wb.min.z > Z1) continue;
+      const col = g.attributes.color, mc = m.material && m.material.color, idx = g.index, n = idx ? idx.count : pos.count;
+      const W = new Float32Array(pos.count * 3);
+      for (let i = 0; i < pos.count; i++) { P.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld); W[i * 3] = P.x; W[i * 3 + 1] = P.y; W[i * 3 + 2] = P.z; }
+      yield 1;
+      for (let t = 0; t < n; t += 3) {
+        const a = idx ? idx.getX(t) : t, b = idx ? idx.getX(t + 1) : t + 1, c = idx ? idx.getX(t + 2) : t + 2;
+        const ax = W[a * 3], az = W[a * 3 + 2], bx = W[b * 3], bz = W[b * 3 + 2], cx = W[c * 3], cz = W[c * 3 + 2];
+        if (Math.max(ax, bx, cx) < this.x0 || Math.min(ax, bx, cx) > X1 || Math.max(az, bz, cz) < this.z0 || Math.min(az, bz, cz) > Z1) continue;
+        tris.push(ax, W[a * 3 + 1], az, bx, W[b * 3 + 1], bz, cx, W[c * 3 + 1], cz);
+        if (col) C.fromBufferAttribute(col, a); else if (mc) C.copy(mc); else C.setRGB(0.5, 0.5, 0.5);
+        cols.push(C.getHex());
+      }
+    }
+    const tA = performance.now(); this.tris = new Float32Array(tris); this.tcol = cols; const NT = this.tris.length / 9, CH = 12000;
+    for (let a = 0; a < NT; a += CH) { this.pass(1, a, Math.min(NT, a + CH)); yield 1; }
+    const tB = performance.now(); this._pc = []; this._pv = []; this._vt = []; this._vn = 0; this._lc = -1; this._lt = -1;
+    for (let a = 0; a < NT; a += CH) { this.pass(2, a, Math.min(NT, a + CH)); yield 1; }
+    this.index(); this.prof = { collect: tA - t00, p1: tB - tA, p2: performance.now() - tB, tris: NT, meshes: meshes.length };
+    this.tris = null;
+  }
+  pass(k, t0, t1) {
+    const T = this.tris, cs = this.cell, nx = this.nx, top = this.top, above = this.above, fl = this.floor;
+    let vn = this._vn || 0, lastC = this._lc ?? -1, lastT = this._lt ?? -1;
+    for (let ti = t0, t = t0 * 9; ti < t1; t += 9, ti++) {
+      const ax = T[t], ay = T[t + 1], az = T[t + 2], bx = T[t + 3], by = T[t + 4], bz = T[t + 5], cx = T[t + 6], cy = T[t + 7], cz = T[t + 8];
+      const ux = bx - ax, uy = by - ay, uz = bz - az, vx = cx - ax, vy = cy - ay, vz = cz - az;
+      let nX = uy * vz - uz * vy, nY = uz * vx - ux * vz, nZ = ux * vy - uy * vx; const nl = Math.hypot(nX, nY, nZ); if (nl < 1e-9) continue; nX /= nl; nY /= nl; nZ /= nl;
+      const ymin = Math.min(ay, by, cy), ymax = Math.max(ay, by, cy);
+      if (Math.abs(nY) < 0.2) {      // a wall's face: a thin line from above
+        const x0 = Math.min(ax, bx, cx), x1 = Math.max(ax, bx, cx), z0 = Math.min(az, bz, cz), z1 = Math.max(az, bz, cz);
+        const len = Math.hypot(x1 - x0, z1 - z0), steps = Math.max(1, Math.ceil(len / (cs * 0.5)));
+        // (the segment the triangle stands on: its two furthest-apart corners seen from above)
+        let px = ax, pz = az, qx = bx, qz = bz, best = Math.hypot(bx - ax, bz - az);
+        const dAC = Math.hypot(cx - ax, cz - az), dBC = Math.hypot(cx - bx, cz - bz); if (dAC > best) { best = dAC; qx = cx; qz = cz; } if (dBC > best) { px = bx; pz = bz; qx = cx; qz = cz; }
+        for (let s = 0; s <= steps; s++) { const u = s / steps, i = this.idx(px + (qx - px) * u, pz + (qz - pz) * u); if (i < 0) continue;
+          const f = fl[i];
+          if (k === 1) { if (ymin < f + 0.3 && ymax > f + 0.25) { const v = Math.min(ymax, f + CAPH); if (v > top[i]) { top[i] = v; this.col[i] = this.tcol[ti]; } this.wall[i] = 1; } }
+          else { if (ymin > top[i] + 0.003 && ymin < above[i]) above[i] = ymin;
+            if (lastC !== i || lastT !== vn) { this._pc.push(i); this._pv.push(vn); lastC = i; lastT = vn; } } }
+        if (k === 2) { this._vt.push(ax, ay, az, bx, by, bz, cx, cy, cz); vn++; }
+        continue;
+      }
+      const i0 = Math.max(0, Math.floor((Math.min(ax, bx, cx) - this.x0) / cs)), i1 = Math.min(nx - 1, Math.floor((Math.max(ax, bx, cx) - this.x0) / cs));
+      const j0 = Math.max(0, Math.floor((Math.min(az, bz, cz) - this.z0) / cs)), j1 = Math.min(this.nz - 1, Math.floor((Math.max(az, bz, cz) - this.z0) / cs));
+      if (i1 < i0 || j1 < j0) continue;
+      const det = ux * vz - uz * vx; if (Math.abs(det) < 1e-12) continue;
+      for (let j = j0; j <= j1; j++) { const z = this.z0 + (j + 0.5) * cs;
+        for (let i = i0; i <= i1; i++) { const x = this.x0 + (i + 0.5) * cs, px = x - ax, pz = z - az;
+          const s = (px * vz - pz * vx) / det, r = (ux * pz - uz * px) / det; if (s < -1e-4 || r < -1e-4 || s + r > 1.0001) continue;
+          const y = ay + s * uy + r * vy, c = j * nx + i, f = fl[c];
+          if (k === 1) { if (nY > 0 && y <= f + CAPH && y > top[c]) { top[c] = y; this.col[c] = this.tcol[ti]; } }
+          else if (y > top[c] + 0.003 && y < above[c]) above[c] = y;
+        } }
+    }
+    if (k === 2) { this._vn = vn; this._lc = lastC; this._lt = lastT; }
+  }
+  // the walls' faces by cell (a compact index: start[cell]..start[cell+1] into list), for wallRay
+  index() {
+    const n = this.top.length, cnt = new Int32Array(n + 1), pc = this._pc, pv = this._pv;
+    for (const c of pc) cnt[c + 1]++; for (let i = 0; i < n; i++) cnt[i + 1] += cnt[i];
+    const fill = cnt.slice(), list = new Int32Array(pc.length); for (let k = 0; k < pc.length; k++) list[fill[pc[k]]++] = pv[k];
+    this.vStart = cnt; this.vList = list; this.vTri = new Float32Array(this._vt); this._pc = this._pv = this._vt = null;
+  }
+  topAt(x, z) { const i = this.idx(x, z); return i < 0 ? null : this.top[i]; }
+  // mark a rectangle (centre, size, turn) as taken
+  mark(x, z, w, d, ry = 0, v = 1) { this.cells(x, z, w, d, ry, (i) => { this.used[i] = v; }); }
+  markBox(b) { const cs = this.cell; for (let z = b.min.z; z <= b.max.z + cs * 0.5; z += cs) for (let x = b.min.x; x <= b.max.x + cs * 0.5; x += cs) { const i = this.idx(x, z); if (i >= 0) this.used[i] = 1; } }
+  cells(x, z, w, d, ry, fn) {
+    const cs = this.cell * 0.7, c = Math.cos(ry), s = Math.sin(ry);
+    for (let v = -d / 2; v <= d / 2 + 1e-6; v += cs) for (let u = -w / 2; u <= w / 2 + 1e-6; u += cs) { const i = this.idx(x + u * c + v * s, z - u * s + v * c); if (i >= 0 && fn(i) === false) return false; }
+    return true;
+  }
+  // is this footprint flat (all at one height), clear above for h, and free? returns the surface height, or null
+  fits(x, z, w, d, ry, h, { lo = -9, hi = 99, tol = 0.012, margin = 0.02, allowUsed = false, floorOnly = false, notFloor = false, col = null } = {}) {
+    const i0 = this.idx(x, z); if (i0 < 0) return null; const y = this.top[i0];
+    if (y < lo || y > hi) return null;
+    if (floorOnly && Math.abs(y - this.floor[i0]) > 0.02) return null;
+    if (notFloor && Math.abs(y - this.floor[i0]) < 0.05) return null;
+    if (col && !col(this.col[i0])) return null;
+    const ok = this.cells(x, z, w + margin * 2, d + margin * 2, ry, (i) => {
+      if (Math.abs(this.top[i] - y) > tol || this.wall[i]) return false;
+      if (this.above[i] - y < h) return false;
+      if (!allowUsed && this.used[i]) return false;
+    });
+    return ok ? y : null;
+  }
+  // the nearest spot (to x, z, within rad) where a w x d footprint fits: { x, y, z } or null. Turns tried: ry, then ry +/- 90 degrees
+  place(x, z, w, d, h, opts = {}) {
+    const rad = opts.rad ?? 0.8, ry = opts.ry ?? 0, step = opts.step ?? this.cell, tries = opts.turns ? [ry, ry + Math.PI / 2] : [ry];
+    const ind = this.room.indoors ? this.room.indoors.bind(this.room) : null, side = ind && !opts.anySide ? ind(x, z) : null;      // (never through a wall or a window: the same side, in or out, as where it was asked for)
+    for (let r = 0; r <= rad + 1e-6; r += step) {
+      const n = r === 0 ? 1 : Math.max(6, Math.round(TAU * r / step));
+      for (let k = 0; k < n; k++) { const a = k / n * TAU + (opts.phase || 0), px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r;
+        if (opts.inside && !opts.inside(px, pz)) continue;
+        if (side !== null && ind(px, pz) !== side) continue;
+        for (const t of tries) { const y = this.fits(px, pz, w, d, t, h, opts); if (y != null) { if (opts.mark !== false) this.mark(px, pz, w, d, t); return { x: px, y, z: pz, ry: t }; } } }
+    }
+    return null;
+  }
+  // a ray along the ground plane at height y from (x, z) in direction (dx, dz): the first wall face it meets { x, z, d, nx, nz }
+  wallRay(x, y, z, dx, dz, maxD = 6) {
+    const l = Math.hypot(dx, dz); dx /= l; dz /= l; const step = this.cell * 0.5; let best = null;
+    const O = new THREE.Vector3(x, y, z), D = new THREE.Vector3(dx, 0, dz), A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), hit = new THREE.Vector3(), ray = new THREE.Ray(O, D);
+    const seen = new Set();
+    for (let s = 0; s <= maxD; s += step) {
+      const i = this.idx(x + dx * s, z + dz * s); if (i < 0) break;
+      for (let q = this.vStart[i]; q < this.vStart[i + 1]; q++) { const ti = this.vList[q]; if (seen.has(ti)) continue; seen.add(ti); const v = this.vTri, o = ti * 9;
+        A.set(v[o], v[o + 1], v[o + 2]); B.set(v[o + 3], v[o + 4], v[o + 5]); C.set(v[o + 6], v[o + 7], v[o + 8]);
+        if (ray.intersectTriangle(A, B, C, false, hit)) { const d = hit.distanceTo(O); if (!best || d < best.d) { const n = new THREE.Vector3().subVectors(B, A).cross(C.clone().sub(A)).normalize(); if (n.x * dx + n.z * dz > 0) n.negate(); best = { x: hit.x, z: hit.z, d, nx: n.x, nz: n.z }; } } }
+      if (best && s > best.d + step * 2) break;
+    }
+    return best;
+  }
+  // is the wall at this hit flat and clear over [a0, a1] along it and [y0, y1] up it (nothing stood in front within depth)?
+  wallClear(hit, halfW, y0, y1, depth = 0.08) {
+    const tx = -hit.nz, tz = hit.nx;
+    for (let u = -halfW; u <= halfW + 1e-6; u += this.cell) {
+      const px = hit.x + tx * u, pz = hit.z + tz * u;
+      for (const yy of [y0, (y0 + y1) / 2, y1]) { const w = this.wallRay(px + hit.nx * 0.3, yy, pz + hit.nz * 0.3, -hit.nx, -hit.nz, 0.6); if (!w || Math.abs(w.d - 0.3) > 0.012) return false; }
+      for (let dd = this.cell; dd <= depth; dd += this.cell) { const i = this.idx(px + hit.nx * dd, pz + hit.nz * dd); if (i < 0) return false; if (this.top[i] > y0 - 0.02 && this.top[i] < y1) return false; if (this.used[i] === 2) return false; }
+    }
+    return true;
+  }
+  isFloor(i) { return Math.abs(this.top[i] - this.floor[i]) < 0.02; }
+}
+
+// the meshes that make up the level itself (not people, food, loose props, glows, the sky, the player)
+export function levelMeshes(scene, skip) {
+  const out = [];
+  scene.traverse(o => {
+    if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || o.geometry.isInstancedBufferGeometry) return;
+    const m = o.material; if (!m || Array.isArray(m) || m.isShaderMaterial || m.isSpriteMaterial || (m.transparent && m.opacity < 0.15) || m.blending === THREE.AdditiveBlending) return;
+    for (let p = o; p; p = p.parent) { if (skip.has(p) || !p.visible || (p.userData && (p.userData.loose || p.userData.live))) return; }
+    const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); if (g.boundingSphere.radius > 120) return;
+    out.push(o);
+  });
+  return out;
+}
+
+// =============================================================================================================== Atlas
+export class Atlas {
+  constructor(size = 2048) {
+    this.size = size; this.cv = document.createElement('canvas'); this.cv.width = this.cv.height = size; this.g = this.cv.getContext('2d');
+    this.x = 0; this.y = 0; this.rowH = 0; this.pad = 6;
+    this.tex = new THREE.CanvasTexture(this.cv); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 4;
+    this.mat = new THREE.MeshLambertMaterial({ map: this.tex, side: THREE.DoubleSide, alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    this.glow = new THREE.MeshBasicMaterial({ map: this.tex, side: THREE.DoubleSide, alphaTest: 0.5, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  }
+  // a w x h pixel rectangle drawn by draw(g, w, h) (g already moved to its corner): its uv rect [u0, v0, u1, v1]
+  rect(w, h, draw) {
+    w = Math.ceil(w); h = Math.ceil(h);
+    if (this.x + w + this.pad > this.size) { this.x = 0; this.y += this.rowH + this.pad; this.rowH = 0; }
+    if (this.y + h > this.size) { console.warn('details: atlas full'); return [0, 0, 0.001, 0.001]; }
+    const x = this.x, y = this.y, g = this.g;
+    g.save(); g.translate(x, y); g.beginPath(); g.rect(0, 0, w, h); g.clip(); draw(g, w, h); g.restore();
+    // (a copy of the edge pixels round it, so mipmaps don't bleed in the neighbours)
+    this.x += w + this.pad; this.rowH = Math.max(this.rowH, h); this.tex.needsUpdate = true;
+    const S = this.size; return [(x + 0.5) / S, 1 - (y + h - 0.5) / S, (x + w - 0.5) / S, 1 - (y + 0.5) / S];
+  }
+}
+// a plane w x h (in its own xy, facing +z) showing an atlas rect
+export function quadGeo(w, h, uv, flipX = false) {
+  const g = new THREE.PlaneGeometry(w, h), a = g.attributes.uv;
+  for (let i = 0; i < a.count; i++) { let u = a.getX(i), v = a.getY(i); if (flipX) u = 1 - u; a.setXY(i, uv[0] + (uv[2] - uv[0]) * u, uv[1] + (uv[3] - uv[1]) * v); }
+  return g;
+}
+
+// =============================================================================================================== Builder
+// pieces in a little model's own frame (y up from its base, facing +z), then put down somewhere
+const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _p = new THREE.Vector3();
+export class Builder {
+  constructor() { this.vc = []; this.tx = []; this.gl = []; }
+  geo(g, color, pos = [0, 0, 0], rot = [0, 0, 0], scl = [1, 1, 1]) { this.vc.push(part(g, color, pos, rot, scl)); return this; }
+  box(w, h, d, x, y, z, color, rot) { return this.geo(new THREE.BoxGeometry(w, h, d), color, [x, y, z], rot); }
+  cyl(rt, rb, h, x, y, z, color, seg = 12, rot) { return this.geo(new THREE.CylinderGeometry(rt, rb, h, seg), color, [x, y, z], rot); }
+  sph(r, x, y, z, color, scl = [1, 1, 1], seg = 10) { return this.geo(new THREE.SphereGeometry(r, seg, Math.max(4, seg * 0.7 | 0)), color, [x, y, z], [0, 0, 0], scl); }
+  // a printed panel: w x h, its uv rect, at pos, turned rot (a plane facing +z before turning)
+  print(uv, w, h, pos, rot = [0, 0, 0], glow = false) { const g = quadGeo(w, h, uv); _m4.compose(_p.set(...pos), _q.setFromEuler(_e.set(rot[0], rot[1], rot[2], rot[3] || 'XYZ')), _s.set(1, 1, 1)); g.applyMatrix4(_m4); (glow ? this.gl : this.tx).push(g); return this; }
+  // a printed panel lying flat on a surface at height y (text the right way up for someone at +z looking down)
+  flat(uv, w, d, x, y, z, ry = 0) { return this.print(uv, w, d, [x, y, z], [-Math.PI / 2, ry, 0, 'YXZ']); }
+  // every piece moved into the world: at (x, y, z), turned ry about y (and an optional extra matrix)
+  out(x, y, z, ry = 0, extra = null) {
+    _m4.compose(_p.set(x, y, z), _q.setFromAxisAngle(_s.set(0, 1, 0), ry), _s.set(1, 1, 1)); if (extra) _m4.multiply(extra);
+    const M = _m4.clone(); for (const l of [this.vc, this.tx, this.gl]) for (const g of l) g.applyMatrix4(M);
+    return this;
+  }
+  // all of it as one object (its own mesh, for anything that moves): a group with up to three meshes, origin at the model's own origin
+  mesh(atlas) {
+    const grp = new THREE.Group();
+    if (this.vc.length) grp.add(new THREE.Mesh(merge(this.vc), vcLambert));
+    if (this.tx.length) grp.add(new THREE.Mesh(mergeGeometries(this.tx.map(clean), false), atlas.mat));
+    if (this.gl.length) grp.add(new THREE.Mesh(mergeGeometries(this.gl.map(clean), false), atlas.glow));
+    for (const m of grp.children) { m.castShadow = false; m.receiveShadow = true; }
+    this.vc = []; this.tx = []; this.gl = [];
+    return grp;
+  }
+}
+const clean = (g) => { g = g.index ? g.toNonIndexed() : g; for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); return g; };
+
+// the static detail meshes: everything put down that never moves, merged by material in 8 m patches
+export class Statics {
+  constructor(scene, atlas) { this.scene = scene; this.atlas = atlas; this.cells = new Map(); this.meshes = []; }
+  add(b) {
+    const key = (g) => { g.computeBoundingBox(); const c = g.boundingBox.getCenter(_p); return Math.floor(c.x / 8) + ',' + Math.floor(c.z / 8); };
+    for (const [list, kind] of [[b.vc, 'vc'], [b.tx, 'tx'], [b.gl, 'gl']]) for (const g of list) { const k = kind + ':' + key(g); (this.cells.get(k) || this.cells.set(k, []).get(k)).push(g); }
+    b.vc = []; b.tx = []; b.gl = [];
+  }
+  build() {
+    for (const [k, list] of this.cells) {
+      const kind = k.split(':')[0];
+      const m = kind === 'vc' ? new THREE.Mesh(merge(list), vcLambert) : new THREE.Mesh(mergeGeometries(list.map(clean), false), kind === 'tx' ? this.atlas.mat : this.atlas.glow);
+      m.receiveShadow = true; m.castShadow = false; m.name = 'details ' + k; m.userData.details = true; this.scene.add(m); this.meshes.push(m);
+    }
+    this.cells.clear();
+  }
+}
+
+// =============================================================================================================== Taps
+// things to tap: { pos (Vector3, or a function giving one), r (how near the ray must pass), reach, onTap(), hint, live() }
+export class Taps {
+  constructor(room) {
+    this.list = []; this.room = room;
+    const base = room.doorTap ? room.doorTap.bind(room) : null, baseH = room.doorHands ? room.doorHands.bind(room) : null, P = new THREE.Vector3(), Q = new THREE.Vector3();
+    room.doorTap = (ray, maxDist = 3) => {
+      let best = null, bd = Math.min(maxDist, 3.2);
+      for (const t of this.list) { if (t.live && !t.live()) continue; const p = typeof t.pos === 'function' ? t.pos(P) : P.copy(t.pos);
+        const along = Q.subVectors(p, ray.origin).dot(ray.direction); if (along <= 0 || along > Math.min(bd, t.reach || 3)) continue;
+        if (ray.distanceSqToPoint(p) < (t.r || 0.12) ** 2) { bd = along; best = t; } }
+      // (a door nearer than any detail still wins)
+      if (best && base) { const saved = best; if (base(ray, bd)) return true; best = saved; }
+      if (best) { best.onTap(); return true; }
+      return base ? base(ray, maxDist) : false;
+    };
+    // VR: a hand pressed (grip or trigger) right at one of them
+    room.doorHands = (hands) => {
+      if (baseH) baseH(hands);
+      for (const h of hands || []) { const p = h.pos, pressed = !!(h.sq || h.sel); if (!p) continue;
+        if (pressed && !h._detWas && !h._door && !h.held) for (const t of this.list) { if (t.live && !t.live()) continue; const q = typeof t.pos === 'function' ? t.pos(P) : P.copy(t.pos); if (q.distanceTo(p) < Math.max(0.1, (t.r || 0.12) * 1.2)) { t.onTap(); h.pulse && h.pulse(0.5, 40); break; } }
+        h._detWas = pressed; }
+    };
+  }
+  add(t) { this.list.push(t); return t; }
+}
+
+// a soft round blob texture (puffs of steam, glows)
+let _blob = null;
+export function blobTex() {
+  if (_blob) return _blob;
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  _blob = new THREE.CanvasTexture(c); return _blob;
+}
+// a canvas texture of its own (for the few things that change: a phone's screen, the snow globe's scene)
+export function ownTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.userData.canvas = c; return t; }

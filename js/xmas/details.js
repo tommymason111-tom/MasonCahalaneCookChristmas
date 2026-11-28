@@ -1,0 +1,96 @@
+// LITTLE DETAILS: the hundred-and-twenty-five little things that make it Christmas Day at Nan's (steam off the tea, the
+// tree's lights and their switch, crumbs and Karen's dustpan, Teddy's tail, the dripping tap Paul "fixed", the clocks
+// chiming, the cat on the fence, the birds, the wind chimes, the post, paper hats, someone asleep on the sofa...).
+// The list, and where each one goes, is in details_25.js (the first twenty-five) and details_more*.js (the hundred more).
+//
+// HOW: main.js calls initDetails(game) once (after the family are in) and details.update(dt) every frame. Everything is
+// added on top of the level at runtime (no level file is changed): the house is drawn into a surface map seen from above
+// (details_core.js), so each thing is put down on a real surface (flat, clear above, not on anything else, not where food
+// appears or someone sits) or on a real wall; anything that can't be placed is quietly left out (XM.details.skipped says
+// which and why). Things that never move are merged into a few meshes (by material, in 8 m patches); printed things share
+// one atlas texture; the moving ones are their own small meshes and only update while you're near enough to see them.
+import * as THREE from 'three';
+import { SurfaceMap, levelMeshes, Atlas, Statics, Taps, Builder, rng } from './details_core.js';
+import { Puffs } from './details_fx.js';
+import { snd, loop, westminster, westminsterQ, carriageChime, churchBells, tvBabble } from './details_sound.js';
+import { build25 } from './details_25.js';
+import { build25b } from './details_25b.js';
+import { buildMore1 } from './details_more1.js';
+import { buildMore2 } from './details_more2.js';
+import { buildMore3 } from './details_more3.js';
+// (released in batches: the first twenty-five, then the hundred more in three parts)
+const MODULES = [['25', build25], ['25b', build25b]];
+export const LATER = { more1: buildMore1, more2: buildMore2, more3: buildMore3 };
+
+export function initDetails(game) {
+  if (/[?&]nodetails/.test(location.search)) return null;      // (for comparing: the game without them)
+  const { scene, room, player } = game;
+  const t0 = performance.now();
+  const D = {
+    THREE, game, room, scene, player, place: room.placeId || 'sandybay', S: room.scale || 1, t: 0,
+    snd, loop, westminster, westminsterQ, carriageChime, churchBells, tvBabble, rng,
+    skipped: [], placed: [], list: [], ups: [], cam: new THREE.Vector3(), camDir: new THREE.Vector3(),
+    note(id, name, ok, why) { (ok ? this.placed : this.skipped).push(ok ? id + ' ' + name : id + ' ' + name + ': ' + why); },
+    // a function to run every frame while the camera's within r of pos (or always, with no pos)
+    tick(fn, pos = null, r = 12) { const u = { fn, pos, r, on: !pos, id: this.cur }; this.ups.push(u); return u; },
+    near(p, r) { return this.cam.distanceToSquared(p) < r * r; },
+    hour() { const d = new Date(); return d.getHours() + d.getMinutes() / 60; },
+    builder: () => new Builder(),
+  };
+  // the surface map: Nan's plot (where you can go) and a bit round it
+  const ra = room.roamArea && room.roamArea.length ? room.roamArea : [room.bounds];
+  const R = { x0: Infinity, x1: -Infinity, z0: Infinity, z1: -Infinity };
+  for (const r of ra) { R.x0 = Math.min(R.x0, r.x0, r.x1); R.x1 = Math.max(R.x1, r.x0, r.x1); R.z0 = Math.min(R.z0, r.z0, r.z1); R.z1 = Math.max(R.z1, r.z0, r.z1); }
+  R.x0 -= 3; R.x1 += 3; R.z0 -= 3; R.z1 += 3;
+  const skip = new Set([player.rig, ...(game.cast || []).flatMap(c => [c.rag && c.rag.group, c.stick && c.stick.mesh]).filter(Boolean)]);
+  if (game.teddy && game.teddy.root) skip.add(game.teddy.root);
+  for (const it of (game.items && game.items.items) || []) if (it.obj) skip.add(it.obj);
+  for (const l of room.loose || []) skip.add(l.mesh);
+  // everything from here is done a little at a time, a few milliseconds a frame, once the game's running (so loading's no
+  // slower): the surface map first, then each detail in turn (XM.details.finish() does the lot at once, for the tests)
+  const jobs = D.jobs = [];
+  jobs.push(function* () {
+    const meshes = levelMeshes(scene, skip);
+    D.map = new SurfaceMap(room, R, 0.05); yield* D.map.steps(meshes);
+    const bb = new THREE.Box3();
+    for (const l of room.loose || []) { bb.setFromObject(l.mesh); bb.expandByScalar(0.03); D.map.markBox(bb); }
+    for (const s of [...(room.spawns || []), ...((room.fixedSpawns || []).map(f => f.pos))]) if (s) D.map.mark(s.x, s.z, 0.2, 0.2);
+    for (const it of (game.items && game.items.items) || []) if (it.pos) D.map.mark(it.pos.x, it.pos.z, 0.16, 0.16);
+    if (room.stash) D.map.mark(room.stash.x, room.stash.z, 0.4, 0.4);
+    for (const s of game.seats ? game.seats.list : (room.seats || [])) D.map.mark(s.x, s.z, 0.5, 0.5);
+    for (const d of room.doors || []) { if (!d.group) continue; d.group.updateWorldMatrix(true, false); const h = new THREE.Vector3().setFromMatrixPosition(d.group.matrixWorld); if ((d.h || 1) > 1.6) { const r = (d.w || 0.8) * 2.1; D.map.mark(h.x, h.z, r, r); } else { const r = (d.w || 0.5) * 1.3; D.map.cells(h.x, h.z, r, r, 0, (i) => { if (D.map.isFloor(i)) D.map.used[i] = 1; }); } }      // (a room door's swing; a cupboard's only on the floor in front of it)
+    D.mapMs = performance.now() - t0;
+    // the details: each module queues its own (one that fails doesn't stop the rest)
+    const run = (id, name, fn) => jobs.push(() => { const t1 = performance.now(); D.lastPos = null; D.cur = id; try { const r = fn(); if (D.lastPos) D.where[id] = D.lastPos; D.note(id, name, r === true || r === undefined, typeof r === 'string' ? r : 'could not be placed'); } catch (e) { console.warn('detail ' + id, e); D.note(id, name, false, e.message); } D.times[id] = Math.round(performance.now() - t1); });
+    D.times = {}; D.where = {};
+    for (const [name, fn] of MODULES) { try { fn(D, run); } catch (e) { console.warn('details ' + name, e); D.skipped.push(name + ': ' + e.message); } }
+    jobs.push(() => { D.statics.build(); D.buildMs = performance.now() - t0; D.done = true; });
+  });
+  D.atlas = new Atlas(2048); D.statics = new Statics(scene, D.atlas); D.taps = new Taps(room);
+  D.puffs = new Puffs(scene, 520, false); D.motes = new Puffs(scene, 160, true);
+  D.wind = { x: 0.35, z: -0.15 };
+  let cur = null;
+  D.workMs = 0;
+  const work = (budget) => { const st = performance.now(), end = st + budget; try { return work2(end); } finally { D.workMs += performance.now() - st; } };
+  const work2 = (end) => {
+    while (performance.now() < end) {
+      if (!cur) { const j = jobs.shift(); if (!j) return false; const r = j(); cur = r && typeof r.next === 'function' ? r : null; continue; }
+      const { done } = cur.next(); if (done) cur = null; }
+    return true; };
+  let chk = 0;
+  const api = {
+    D, get skipped() { return D.skipped; }, get placed() { return D.placed; }, get ready() { return !!D.done; },
+    finish() { while (work(1e6)) {} },
+    workMs: () => D.workMs,
+    update(dt) {
+      if (!D.done) { work(D.t < 1.5 ? 2 : 6); }
+      D.t += dt;
+      const cam = room.camera || game.camera; if (cam) { cam.getWorldPosition(D.cam); cam.getWorldDirection(D.camDir); }
+      if ((chk -= dt) <= 0) { chk = 0.25; for (const u of D.ups) if (u.pos) u.on = D.cam.distanceToSquared(u.pos) < u.r * u.r; }
+      const prof = window.__detProf;
+      for (const u of D.ups) if (u.on) { const tq = prof ? performance.now() : 0; try { u.fn(dt); if (prof) { const k = u.id || '?'; prof[k] = (prof[k] || 0) + performance.now() - tq; } } catch (e) { console.warn('details tick', e); u.on = false; u.pos = u.pos || D.cam.clone().setY(-999); } }
+      D.puffs.update(dt, D.wind); D.motes.update(dt, D.wind);
+    },
+  };
+  return api;
+}
