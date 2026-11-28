@@ -55,6 +55,17 @@ export function baseRun(k, axis, c, a0, a1, dir, { depth = 0.6, h = 0.9, top = S
     B(w * 0.6, 0.016, 0.03, a, h - 0.07, depth - 0.01, BLK); B(w - 0.006, 0.005, 0.022, a, h - 0.14, depth - 0.035, 0x202224); }
   void cz;
 }
+// wall cupboards over a run (matt charcoal slab doors, a black bar along each bottom edge, a light strip under them)
+export function wallUnits(k, axis, c, a0, a1, dir, { y0 = 1.45, h = 0.72, depth = 0.35, col = CHAR } = {}) {
+  const len = a1 - a0, m = (a0 + a1) / 2;
+  const B = (w, hh, d, aa, y, off, cl) => axis === 'x' ? k.box(w, hh, d, aa, y, c + dir * off, cl) : k.box(d, hh, w, c + dir * off, y, aa, cl);
+  B(len, h, depth - 0.02, m, y0 + h / 2, (depth - 0.02) / 2, col);
+  B(len - 0.04, 0.012, 0.03, m, y0 - 0.006, depth - 0.06, 0xfff2d8);                  // the under-cupboard LED strip
+  const n = Math.max(1, Math.round(len / 0.5)), w = len / n;
+  for (let i = 0; i < n; i++) { const a = a0 + w * (i + 0.5);
+    B(w - 0.006, h - 0.02, 0.02, a, y0 + h / 2, depth - 0.01, col); B(0.006, h, 0.022, a - w / 2, y0 + h / 2, depth - 0.01, 0x202224);
+    B(w * 0.6, 0.016, 0.03, a, y0 + 0.04, depth + 0.005, BLK); }
+}
 // a tall unit (oven + microwave stacked, or a larder) on a wall, fronts facing dir
 export function towerUnit(k, axis, c, a0, a1, dir, { h = 2.2, depth = 0.6, col = CHAR, ovens = true } = {}) {
   const m = (a0 + a1) / 2, w = a1 - a0, B = (ww, hh, d, aa, y, off, cl, opts) => axis === 'x' ? k.box(ww, hh, d, aa, y, c + dir * off, cl, opts) : k.box(d, hh, ww, c + dir * off, y, aa, cl, opts);
@@ -82,7 +93,13 @@ export function hobAndHood(k, axis, c, a, dir, wt = 0.93) {
   B(0.25, 0.6, 0.25, a, 2.25, 0.14, 0x141416);
 }
 // the island: charcoal slab doors on the kitchen side, an oak-clad end, stone top with an overhang for stools
-export function island(k, x, z, w, d, { over = 0.28, top = STONE, col = CHAR, wt = 0.03, h = 0.9 } = {}) {
+// (alongZ: its length w runs along z, the doors on the -x side)
+export function island(k, x, z, w, d, { over = 0.28, top = STONE, col = CHAR, wt = 0.03, h = 0.9, alongZ = false } = {}) {
+  if (alongZ) {      // (built along x, then each box turned a quarter round about the island's middle)
+    const box = k.box.bind(k), sw = (bw, bh, bd2, bx, by, bz, cl, opts) => box(bd2, bh, bw, x + (bz - z), by, z - (bx - x), cl, opts);
+    k.box = sw; try { island(k, x, z, w, d, { over, top, col, wt, h }); } finally { k.box = box; }
+    return;
+  }
   const bd = d - over;      // the cabinet depth (the overhang is on +z)
   k.box(w, h - 0.1, bd, x, 0.1 + (h - 0.1) / 2, z - over / 2, col, { block: true }); k.box(w - 0.06, 0.1, bd - 0.06, x, 0.05, z - over / 2, 0x161718);
   k.box(w + 0.04, wt, d + 0.02, x, h + wt / 2, z, top, { collide: true, block: true });
@@ -206,13 +223,20 @@ export function mirrorWardrobe(k, axis, c, a0, a1, d, { h = 2.25, depth = 0.62, 
   for (let i = 0; i < n; i++) { const a = a0 + w * (i + 0.5); B(w - 0.03, h - 0.12, 0.02, a, h / 2, depth + 0.01 + (i % 2) * 0.03, i % 2 ? 0xb9c8d0 : 0xa9bac4); B(w - 0.01, h - 0.08, 0.015, a, h / 2, depth + 0.004 + (i % 2) * 0.03, 0x9aa0a4); }
   B(len, 0.04, 0.06, m, h - 0.02, depth + 0.03, 0x9aa0a4); B(len, 0.04, 0.06, m, 0.02, depth + 0.03, 0x9aa0a4);
 }
-// a white bath along a wall with a chrome shower over it and a glass screen; axis 'z' = along z at x = c, d = room side
-export function bath(k, axis, c, a0, a1, d) {
+// a fitted white bath along a wall (panelled, wall to wall from a0 to a1) with a chrome shower over it at the a1 end and a
+// glass screen; ledge = a tiled shelf boxed in at the a0 end (toiletries on it); axis 'z' = along z at x = c, d = room side
+export function bath(k, axis, c, a0, a1, d, { ledge = 0, width = 0.75 } = {}) {
   const m = (a0 + a1) / 2, len = a1 - a0, B = (w, h, t, a, y, off, col, opts) => axis === 'x' ? k.box(w, h, t, a, y, c + d * off, col, opts) : k.box(t, h, w, c + d * off, y, a, col, opts);
-  B(len, 0.56, 0.72, m, 0.28, 0.36, 0xf8f8f6, { block: true }); B(len - 0.14, 0.04, 0.56, m, 0.55, 0.36, 0xe4eef2);
+  const hw = width / 2, t0 = a0 + ledge, tm = (t0 + a1) / 2, tl = a1 - t0;
+  B(len, 0.56, width, m, 0.28, hw, 0xf8f8f6, { block: true });                       // the bath panel, wall to wall
+  B(len, 0.03, width + 0.02, m, 0.575, hw + 0.01, 0xfbfbfa);                         // its rim
+  B(tl - 0.16, 0.035, width - 0.18, tm, 0.575, hw, 0xe4eef2);                        // the tub
+  for (let i = 1; i < Math.round(len / 0.6); i++) B(0.006, 0.5, 0.004, a0 + i * len / Math.round(len / 0.6), 0.27, width + 0.002, 0xe6e6e2);   // the panel's joints
+  if (ledge > 0.05) { B(ledge, 0.012, width, a0 + ledge / 2, 0.596, hw, 0xdcd8d0);
+    [[0.12, 0.2, 0xf4f4f4, 0.035], [0.25, 0.15, 0x2f6d73, 0.03], [0.35, 0.12, 0xc9a03a, 0.04]].forEach(([u, h, col, r]) => { if (u < ledge - 0.05) { const a = a0 + u, o = c + d * (width * 0.6); axis === 'x' ? k.cyl(r, r, h, a, 0.6 + h / 2, o, col, 10) : k.cyl(r, r, h, o, 0.6 + h / 2, a, col, 10); } }); }
   B(0.04, 1.4, 0.04, a1 - 0.25, 1.4, 0.06, CHROME); B(0.2, 0.02, 0.2, a1 - 0.25, 2.1, 0.16, CHROME); B(0.12, 0.12, 0.06, a1 - 0.25, 1.0, 0.04, CHROME);
-  B(0.8, 1.4, 0.01, a1 - 0.45, 1.27, 0.72, 0xcfe6ee);       // the glass screen
-  B(0.03, 1.4, 0.03, a1 - 0.06, 1.27, 0.72, CHROME);
+  B(0.8, 1.4, 0.01, a1 - 0.85 + 0.4, 1.27, width, 0xcfe6ee);       // the glass screen
+  B(0.03, 1.4, 0.03, a1 - 0.85, 1.27, width, CHROME);
 }
 // a grey gloss vanity unit + basin, an LED mirror above (axis/c/d as above; a = centre)
 export function vanity(k, axis, c, a, d, { w = 0.7 } = {}) {

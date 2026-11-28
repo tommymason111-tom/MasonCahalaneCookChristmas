@@ -14,14 +14,14 @@ import { FL, EAVE, C, Bag, roofGeo, roofTrim, porchRoof, bagWindow, homePoint, M
 
 // ---- the layout (x along Nan's street, +z toward the road in front of her home)
 export const L = {
-  ROAD: { z0: 8.5, z1: 14.0, x0: -46, x1: 46 },
+  ROAD: { z0: 7.5, z1: 13.0, x0: -46, x1: 46 },
   GATE_X: -27, SEA_X: 48.0, SEA_T: 0.8, PROM: 4.0,
-  BOUNDS: { x0: -27, x1: 52.7, z0: -26.4, z1: 16.0 },
+  BOUNDS: { x0: -27, x1: 52.7, z0: -26.4, z1: 15.5 },
   CLUB: { x0: 27.4, x1: 46.0, z0: -9.5, z1: 6.2 },            // the pool garden (the clubhouse behind it)
-  HEDGE: { z0: -16.4, z1: -15.7 },                             // the long hedge across the bottom of Nan's garden (deep: her sheds are at the bottom)
+  HEDGE: { z0: -14.8, z1: -14.1 },                             // the long hedge across the bottom of Nan's garden (deep: her sheds are at the bottom)
   HEDGE_NEXT: { z0: -9.5, z1: -8.8 },                          // the hedge between her left-hand neighbour and the home behind it
   PEBBLE: { z0: -26.15, z1: -20.65 },                          // Pebble Road, behind the green verge
-  NEXT: { x: -21.0, xp: 23.0 },                                // Nan's neighbours' middles (the left one, -x; the right one, +x, turned end-on to the road to fit beside her bigger home)
+  NEXT: { x: -21.0, xp: 20.6 },                                // Nan's neighbours' middles (the left one, -x; the right one, +x, turned end-on to the road to fit beside her bigger home)
   POOL: { x0: 29.0, x1: 41.0, z0: -3.0, z1: 3.0 },
   N1Z: 19.25,                                                   // across the road: the homes' middle line
 };
