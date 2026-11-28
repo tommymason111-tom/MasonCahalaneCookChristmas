@@ -26,6 +26,7 @@ import { FOODS } from '../config.js';
 import { FAMILY } from './family.js';
 import { SWEETS } from './xfood.js';
 import { HABITS } from './habits.js';
+import { Character } from '../character.js';
 
 // ---------------------------------------------------------------- the numbers
 // The meter runs 0 (full and happy: you win) .. 1 (full hangry). With nothing fed it fills from the start to full in
@@ -331,10 +332,10 @@ body.nh-on #hud-toast { top: max(214px, calc(env(safe-area-inset-top) + 204px)) 
 #nh-act { position: absolute; left: 50%; bottom: max(196px, calc(env(safe-area-inset-bottom) + 186px)); transform: translateX(-50%); pointer-events: auto; padding: 14px 22px; border-radius: 999px; border: 3px solid #fff;
   background: linear-gradient(180deg, #ff6b8a, #d42a52); color: #fff; font: 900 17px var(--fh); letter-spacing: 0.02em; box-shadow: 0 8px 22px rgba(0,0,0,0.45), 0 0 22px rgba(255,90,130,0.6); animation: nhpulse 0.9s ease-in-out infinite; white-space: nowrap; }
 @keyframes nhpulse { 50% { transform: translateX(-50%) scale(1.07); } }
-#nh-dz { position: absolute; inset: 0; pointer-events: auto; display: flex; align-items: center; justify-content: center; padding: calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px); box-sizing: border-box;
+#nh-dz { position: absolute; inset: 0; pointer-events: auto; display: flex; align-items: flex-end; justify-content: center; padding: calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px); box-sizing: border-box;
   background: radial-gradient(120% 90% at 50% 45%, rgba(40,6,20,0.35), rgba(8,4,20,0.78)); }
 @keyframes nhfade { from { opacity: 0; } }
-#nh-dz .cd { position: relative; width: min(440px, 100%); max-height: 100%; overflow: auto; box-sizing: border-box; border-radius: 24px; padding: 14px 14px 14px; background: linear-gradient(160deg, #1d2a5e, #11183a 60%, #1b1236);
+#nh-dz .cd { position: relative; width: min(440px, 100%); max-height: min(100%, 680px); overflow: auto; box-sizing: border-box; border-radius: 24px; padding: 14px 14px 14px; background: linear-gradient(160deg, #1d2a5e, #11183a 60%, #1b1236);
   border: 2.5px solid var(--pc, #ffd27a); box-shadow: 0 14px 40px rgba(0,0,0,0.6), 0 0 30px color-mix(in srgb, var(--pc, #ffd27a) 45%, transparent); animation: nhcard 0.42s cubic-bezier(.25,1.5,.45,1); }
 @keyframes nhcard { from { transform: translateY(40px) scale(0.7) rotate(-4deg); } }
 #nh-dz .hd { display: flex; align-items: center; gap: 12px; }
@@ -415,6 +416,7 @@ body.nh-on #hud-toast { top: max(214px, calc(env(safe-area-inset-top) + 204px)) 
 @keyframes nhlick { 0% { transform: translateY(-30%) scaleY(0.5); } 50% { transform: translateY(-62%) scaleY(1.15) rotate(6deg); } 100% { transform: translateY(-30%) scaleY(0.5); } }
 @keyframes nhpop { from { transform: scale(0.4); opacity: 1; } to { transform: scale(1.3) translateY(-30px); opacity: 0; } }
 @keyframes nhup { from { transform: translateY(0) scale(0.6); opacity: 1; } to { transform: translateY(-120px) scale(1.2); opacity: 0; } }
+@media (min-width: 700px) { #nh-dz { align-items: center; justify-content: flex-end; padding-right: max(24px, env(safe-area-inset-right)); } }
 @media (orientation: landscape) and (max-height: 540px) { #nh-dz .cd { width: min(620px, 100%); } #nh-dz .bd { flex-direction: row; justify-content: center; flex-wrap: wrap; } .ph { transform: scale(0.78); margin: -46px -26px; } #nh-act { bottom: max(120px, calc(env(safe-area-inset-bottom) + 110px)); } }
 `;
 const ARROW_SVG = '<svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 2 L21 20 L12 15.5 L3 20 Z" fill="#fff" stroke="rgba(0,0,0,0.35)" stroke-width="1.2" stroke-linejoin="round"/></svg>';
@@ -471,11 +473,17 @@ class VrPanel {
   constructor(g) {
     this.g = g; const cv = this.cv = document.createElement('canvas'); cv.width = 512; cv.height = 200; this.ctx = cv.getContext('2d');
     this.tex = new THREE.CanvasTexture(cv); this.tex.colorSpace = THREE.SRGBColorSpace;
-    this.sp = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.18), new THREE.MeshBasicMaterial({ map: this.tex, transparent: true, depthTest: false, depthWrite: false, fog: false }));
-    this.sp.renderOrder = 40; this.sp.position.set(0, -0.3, -0.95); this.sp.rotation.x = -0.3; this.sp.visible = false; g.camera.add(this.sp); this.t = 0; this.key = '';
+    this.sp = new THREE.Mesh(new THREE.PlaneGeometry(0.52, 0.203), new THREE.MeshBasicMaterial({ map: this.tex, transparent: true, depthTest: false, depthWrite: false, fog: false }));
+    this.sp.renderOrder = 40; this.sp.visible = false; this.sp.frustumCulled = false; g.scene.add(this.sp); this.t = 0; this.key = ''; this.init = false;
   }
   update(dt, on, v, stage, l1, l2, l3, ang) {
-    this.sp.visible = on; if (!on) return; this.t -= dt; if (this.t > 0) return; this.t = 0.25;
+    this.sp.visible = on; if (!on) { this.init = false; return; }
+    // a metre in front of your eyes, a little below, turned to face you; it follows your head round lazily (no jitter)
+    const xc = this.g.renderer.xr.getCamera(); xc.getWorldPosition(_v); xc.getWorldQuaternion(_q);
+    const f = _u.set(0, 0, -1).applyQuaternion(_q); f.y = 0; if (f.lengthSq() < 1e-4) f.set(0, 0, -1); f.normalize();
+    _w.set(_v.x + f.x * 0.9, _v.y - 0.32, _v.z + f.z * 0.9);
+    if (!this.init) { this.sp.position.copy(_w); this.init = true; } else this.sp.position.lerp(_w, Math.min(1, dt * 3));
+    this.sp.lookAt(_v.x, _v.y, _v.z); this.t -= dt; if (this.t > 0) return; this.t = 0.25;
     const key = [Math.round(v * 50), stage, l1, l2, l3, Math.round((ang || 0) * 8)].join('|'); if (key === this.key) return; this.key = key;
     const g = this.ctx, W = 512; g.clearRect(0, 0, W, 200);
     g.fillStyle = 'rgba(10,18,44,0.88)'; g.beginPath(); g.roundRect(4, 4, W - 8, 192, 26); g.fill();
@@ -483,11 +491,11 @@ class VrPanel {
     g.fillStyle = `hsl(${Math.round(125 * (1 - v))},85%,50%)`; g.beginPath(); g.roundRect(20, 18, Math.max(30, (W - 40) * clamp(v, 0, 1)), 30, 15); g.fill();
     g.font = '900 20px Arial'; g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(`${STAGES[stage].face} NAN: ${STAGES[stage].name}`, 32, 34);
     if (ang != null) { g.save(); g.translate(56, 110); g.rotate(ang); g.fillStyle = '#3a7bff'; g.beginPath(); g.arc(0, 0, 34, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(0, -24); g.lineTo(18, 18); g.lineTo(0, 9); g.lineTo(-18, 18); g.closePath(); g.fill(); g.restore(); }
-    g.textBaseline = 'alphabetic'; g.fillStyle = '#fff'; g.font = '900 26px Arial'; g.fillText(l1.slice(0, 30), 104, 102); g.fillStyle = '#ffd27a'; g.font = '800 20px Arial'; g.fillText(l2.slice(0, 38), 104, 132);
-    g.fillStyle = '#d8e4ff'; g.font = '800 19px Arial'; g.fillText(l3.replace(/<[^>]+>/g, '').slice(0, 44), 24, 180);
+    g.textBaseline = 'alphabetic'; g.fillStyle = '#fff'; g.font = '900 23px Arial'; g.fillText(l1, 104, 102, W - 120); g.fillStyle = '#ffd27a'; g.font = '800 19px Arial'; g.fillText(l2, 104, 132, W - 120);
+    g.fillStyle = '#d8e4ff'; g.font = '800 19px Arial'; g.fillText(l3.replace(/<[^>]+>/g, ''), 24, 180, W - 48);
     this.tex.needsUpdate = true;
   }
-  dispose() { this.g.camera.remove(this.sp); this.tex.dispose(); }
+  dispose() { this.g.scene.remove(this.sp); this.tex.dispose(); }
 }
 
 // ---------------------------------------------------------------- in the world: a gold arrow over what she wants, a ring round Nan
@@ -656,14 +664,14 @@ class Distraction {
     const ui = this.M.ui, c = this.c, f = FAMILY[this.id] || {}, sp = this.spec, el = ui.el.dz;
     el.innerHTML = `<div class="cd" style="--pc:${f.color ? '#' + new THREE.Color(f.color).getHexString() : '#ffd27a'}"><div class="hd"><div class="pf">${this.id === 'teddy' ? '🐩' : faceImg(this.id)}</div><div><div class="kk">${esc(sp.kicker)}</div><h3>${esc(sp.title)}</h3></div></div>
       ${this.line ? `<div class="sy">${esc(this.line)}</div>` : ''}<div class="bd">${body}</div><div class="ft">${foot}</div>${ok ? `<div class="bd"><button class="ok" data-ok>${esc(ok)}</button></div>` : ''}</div>`;
-    el.hidden = false; this.cardEl = el.querySelector('.cd'); this.busy(true);
+    el.hidden = false; this.cardEl = el.querySelector('.cd'); this.busy(true); this.M.hush();
     if (ok) el.querySelector('[data-ok]').onclick = () => this.onOk && this.onOk();
     return el.querySelector('.cd .bd');
   }
   hideCard() { const el = this.M.ui.el.dz; el.hidden = true; el.innerHTML = ''; this.cardEl = null; this.busy(false); }
   busy(on) { const t = this.g.touch; if (t && t.busy) t.busy(on); document.body.classList.toggle('nh-modal', on); }      // (the on-screen controls hide while a card's up, as they do for Ronnie Simulator's attacks)
   shake() { const c = this.cardEl; if (!c) return; c.classList.remove('nh-shake'); void c.offsetWidth; c.classList.add('nh-shake'); this.g.sfx('ph_wrong', null, 0.5); }
-  personSay(t, pri = 4) { if (this.c) this.c.say(t, pri); }
+  personSay(t, pri = 4) { const sy = this.cardEl && this.cardEl.querySelector('.sy'); if (sy) { sy.textContent = t; this.line = t; return; } if (this.c) this.c.say(t, pri); }      // (a card's up: the words go in its bubble, not a second one over their head)
   setProgress(f) { this.progress = f; const b = this.M.ui.el.dz.querySelector('.pr i'); if (b) b.style.width = Math.round(clamp(f, 0, 1) * 100) + '%'; }
   // the task, once they've arrived
   startTask() {
@@ -698,9 +706,19 @@ class Distraction {
   cleanup() {
     if (this.ended) return; this.ended = true; this.hideCard(); const ui = this.M.ui; ui.action(null); ui.banner(null);
     TASKS[this.task] && TASKS[this.task].end && !this.endedTask && TASKS[this.task].end(this, false);
-    const c = this.c; if (c) { c.faceYaw = null; c.habitT = rnd(6, 12); if (c.id !== 'joan') { c.active = true; c.life = { k: 'none', until: 0 }; c.nextMove = rnd(2, 5); } }
+    const c = this.c; if (c) { c.faceYaw = null; c.habitT = rnd(6, 12); this.sendAway(c); if (c.id !== 'joan') { c.active = true; c.life = { k: 'none', until: 0 }; c.nextMove = rnd(2, 5); } }
     if (this.dzSprite) { this.g.scene.remove(this.dzSprite); this.dzSprite.material.map.dispose(); this.dzSprite = null; }
     this.M.dzEnded(this);
+  }
+  // done: they pop back off out of your way (Nan to her seat, everyone else somewhere else in the house), with a puff
+  sendAway(c) {
+    const g = this.g, p = this.p; if (c.down || c.rag.mode !== 'anim') return; const H = this.M.H; if (H) H.stop(c);
+    const from = c.headPos(new THREE.Vector3()); let to = null;
+    if (c.id === 'joan' && this.M.nan.seat) { const s = this.M.nan.seat; c.rag.placeAt(s.x, s.z, s.yaw); c.seated = true; to = true; this.M.nan.want = 'sit'; }
+    else { const sp = (g.life && g.life.spots) || []; let best = null, bs = -1;
+      for (let i = 0; i < 24 && sp.length; i++) { const q = pick(sp), d = Math.hypot(q.x - p.head.x, q.y - p.head.z); if (d < 4.5 || g.cast.some(o => o !== c && Math.hypot(o.rag.root.x - q.x, o.rag.root.z - q.y) < 0.9)) continue; const sc = Math.min(d, 9) + Math.random() * 3; if (sc > bs) { bs = sc; best = q; } }
+      if (best) { c.rag.placeAt(best.x, best.y, Math.random() * 6); to = true; } }
+    if (to) { this.M.puff(from); c.bubble.visible = false; c.speakT = 0; }
   }
   beginKnock() {
     const g = this.g, td = g.teddy, p = this.p; if (!td) return false;
@@ -789,14 +807,14 @@ const TASKS = {
   listen: {
     start(dz, extra = '', foot = 'Stand and listen…', secs = 6) {
       dz.listenFor = secs; dz.listenT = 0;
-      if (dz.vr) { const s = dz.dzSprite = labelSprite(`${(FAMILY[dz.id] || {}).name || ''}: LISTEN… ${secs}s`, { h: 0.12, depthTest: false }); s.renderOrder = 32; dz.g.scene.add(s); return; }
+      if (dz.vr) return;      // (in the headset: the countdown's on your panel)
       const body = dz.card(`${extra}<svg class="ring" viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/><circle class="fg" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314"/><text x="60" y="60">${secs}</text></svg>`, foot);
       dz.ringEl = body.querySelector('.fg'); dz.ringTx = body.querySelector('text');
     },
     update(dz, dt) {
       dz.listenT += dt; const f = dz.listenT / dz.listenFor, left = Math.max(0, Math.ceil(dz.listenFor - dz.listenT));
       if (dz.ringEl) { dz.ringEl.setAttribute('stroke-dashoffset', String(Math.round(314 * (1 - clamp(f, 0, 1))))); if (dz.ringTx.textContent !== String(left)) dz.ringTx.textContent = String(left); }
-      if (dz.dzSprite && dz.c) { dz.c.headPos(_v); dz.dzSprite.position.set(_v.x, _v.y + 0.5, _v.z); if (dz.lastLeft !== left) { dz.lastLeft = left; const s = labelSprite(`${(FAMILY[dz.id] || {}).name || ''}: LISTEN… ${left}s`, { h: 0.12, depthTest: false }); dz.dzSprite.material.map.dispose(); dz.dzSprite.material.map = s.material.map; dz.dzSprite.material.needsUpdate = true; } }
+      if (dz.dzSprite && dz.c) { dz.c.headPos(_v); dz.dzSprite.position.set(_v.x, _v.y + 1.0, _v.z); if (dz.lastLeft !== left) { dz.lastLeft = left; const s = labelSprite(`${(FAMILY[dz.id] || {}).name || ''}: LISTEN… ${left}s`, { h: 0.12, depthTest: false }); dz.dzSprite.material.map.dispose(); dz.dzSprite.material.map = s.material.map; dz.dzSprite.material.needsUpdate = true; } }
       if (f >= 1) dz.finish(true);
     },
   },
@@ -1011,6 +1029,7 @@ export class Hangry {
       // you can't grab, slap, knock over or fling Nan in this game
       this.nanWas = { slap: j.slap, hitBy: j.hitBy }; j.slap = () => null; j.hitBy = () => null;
       this.castWas = g.player.cast; g.player.cast = g.cast.filter(c => c !== j); }
+    this.gateWas = Character.sayGate; Character.sayGate = (c) => this.sayGate(c) && (!this.gateWas || this.gateWas(c));
     this.pickWant(true);
     g.hud.toast("🍫 Nan's HANGRY! Bring her what she wants (the GPS shows the way) and fill her right up to win.", 6);
   }
@@ -1019,6 +1038,7 @@ export class Hangry {
     if (this.dz) { const d = this.dz; this.dz = null; d.cleanup(); }
     const j = this.joan; if (j && this.nanWas) { j.slap = this.nanWas.slap; j.hitBy = this.nanWas.hitBy; this.nanWas = null; }
     if (this.castWas) { g.player.cast = this.castWas; this.castWas = null; }
+    if (this.gateWas !== undefined) { Character.sayGate = this.gateWas || null; this.gateWas = undefined; }
     this.ui && this.ui.dispose(); this.vrp && this.vrp.dispose(); this.mk && this.mk.dispose();
     if (j) { j.habitT = rnd(4, 9); j.waveCool = 0; }
   }
@@ -1052,9 +1072,9 @@ export class Hangry {
     const r = this.g.room, zone = zoneAt(r, p.x, p.z), zn = zoneName(zone), fl = floorY(r, p.x, p.z), hy = p.y - fl;
     // behind a door that opens (a fridge, a cupboard, a drawer, the oven): say which, and to open it
     let door = null, dd = 1.0; for (const d of r.doors || []) { if (!d.name || /shed|gate|radiator|door$/i.test(d.name) || !d.handle) continue; const h = d.handle(), fr = /fridge/i.test(d.name); const dist = Math.hypot(h.x - p.x, h.z - p.z); if (dist < (fr ? 1.15 : 0.8) && dist < dd && Math.abs(h.y - p.y) < (fr ? 1.2 : 0.6)) { dd = dist; door = d; } }
-    if (door) { const nmd = door.name.replace(/^(the|a|an) /i, ''); return zone === 'kitchen' && /^fridge$/i.test(nmd) ? 'in the kitchen fridge (open the door)' : `in the ${nmd} ${inZone(zone)} (open it)`; }
+    if (door) { const nmd = door.name.replace(/^(the|a|an) /i, ''); return zone === 'kitchen' && /^fridge$/i.test(nmd) ? 'in the kitchen fridge (open it)' : `in the ${nmd} ${inZone(zone)} (open it)`; }
     if (r.stash && Math.hypot(r.stash.x - p.x, r.stash.z - p.z) < 0.35) return "in Nan's chocolate tin, right by her";
-    const tb = r.dinner && r.dinner.table; if (tb && Math.abs(p.x - tb.x) < (tb.w || 1) / 2 + 0.2 && Math.abs(p.z - tb.z) < (tb.d || 1) / 2 + 0.2 && hy > 0.4) return `on the dinner table ${inZone(zone)}`;
+    const tb = r.dinner && r.dinner.table; if (tb && Math.abs(p.x - tb.x) < (tb.w || 1) / 2 + 0.2 && Math.abs(p.z - tb.z) < (tb.d || 1) / 2 + 0.2 && hy > 0.4) return 'on the dining table';
     const k = r.kitchen || {}; for (const [o, t] of [[k.island, 'on the island'], [k.counter, 'on the worktop']]) if (o && Math.hypot(o.x - p.x, o.z - p.z) < 1.3 && hy > 0.6) return `${t} ${inZone(zone)}`;
     if (r.tree && Math.hypot(r.tree.x - p.x, r.tree.z - p.z) < 1.2) return `under the Christmas tree ${inZone(zone)}`;
     if (hy < 0.15) return zone === 'deck' || zone === 'lawn' ? inZone(zone) : `on the floor ${inZone(zone)}`;
@@ -1105,6 +1125,10 @@ export class Hangry {
     it.vel.multiplyScalar(-0.25); it.thrownByPlayer = false; return true;      // (anything else just bounces off her: no knocking Nan over)
   }
   noGrab(c) { return !!c && c.id === 'joan'; }
+  // while someone's distracting you, only they talk (and with their card up, not even them: it's in the card), and
+  // anyone else's bubble goes: one card, one bubble, nothing over anything
+  hush() { for (const c of this.g.cast) { if (this.dz && c === this.dz.c && !this.dz.cardEl) continue; if (c.bubble) c.bubble.visible = false; c.speakT = 0; } }
+  sayGate(c) { const d = this.dz; return !d || d.ended || (c === d.c && !d.cardEl); }
   // ------------------------------------------------ distractions
   puff(at) { const g = this.g; g.crumbs.burst(at, ['#ffffff', '#eef3ff', '#ffd27a', '#ffffff'], 34, 1.8); }
   dzPick(only) {
@@ -1120,8 +1144,7 @@ export class Hangry {
   }
   dzStart(only = null) {
     if (this.dz || this.ended) return false; const id = this.dzPick(only); if (!id) return false;
-    const d = new Distraction(this, id); if (!d.begin()) return false;
-    this.dz = d; this.dzCount++; this.lastDz = id; this.dzLog.push(id);
+    const d = new Distraction(this, id); this.dz = d; this.hush(); if (!d.begin()) { this.dz = null; return false; } this.dzCount++; this.lastDz = id; this.dzLog.push(id);
     const g = this.g; if (g.carrier && g.carrier.who) g.carrier.drop();
     return true;
   }
@@ -1155,7 +1178,7 @@ export class Hangry {
     else if (kind === 'dz') l2 = `${what} · ${Math.max(1, Math.round(G.dist))} m`;
     else if (goal) { l2 = `${what} · ${this.tgtWhere || ''}`; if (edible && !wantedHeld) l1 = `That's not it! She wants ${aName(this.want)}`; else if (G.dist < 1.4) l1 = g.renderer.xr.isPresenting ? '✊ Grab it!' : '👆 Tap it to pick it up'; }
     else { l1 = 'Have a look round'; l2 = `Nan wants ${aName(this.want)}`; }
-    if (this.dz && !dzt && this.dz.c) l1 = `Help ${who(this.dz.id)} first!`;
+    if (this.dz && !dzt && this.dz.c) l1 = this.dz.task === 'listen' && this.dz.listenFor ? `👂 Listen to ${who(this.dz.id)}… ${Math.max(0, Math.ceil(this.dz.listenFor - this.dz.listenT))} s` : `Help ${who(this.dz.id)} first!`;
     let l3, l3c = '';
     if (this.dz) { const n = who(this.dz.id); l3 = `🛑 <b>${esc(n.toUpperCase())}</b> has stopped you!`; l3c = 'on'; }
     else { const s = Math.max(0, Math.ceil(this.dzNext)); l3 = `⏳ Next distraction in <b>${mmss(s)}</b>`; l3c = s <= 5 ? 'soon' : ''; }
