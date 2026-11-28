@@ -319,4 +319,158 @@ export function printTex(seedN = 1) {
     g.globalAlpha = 1; g.strokeStyle = '#3a3d42'; g.lineWidth = 3; g.beginPath(); g.moveTo(30, 260); g.bezierCurveTo(90, 180, 160, 300, 226, 120); g.stroke();
   });
 }
+
+// ---------------------------------------------------------------- the inside of Nan's home, from the family's photos
+// a small hash for per-board / per-block variation (repeats with the picture)
+const hsh = (a, b = 0, c = 0) => { let x = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return x - Math.floor(x); };
+// GREY OAK HERRINGBONE vinyl (the inner hall): blocks 0.6 x 0.1 m at 45 degrees. One picture is 1.697 m square (12 x 2
+// of the pattern's own repeats), so tile = HERRING_M. Each block has its own shade, long wood grain along it with
+// cathedral arches and pores, a soft bevel at its edges
+export const HERRING_M = 12 * Math.SQRT2 * 0.1;
+export function herringTex() {
+  const N = 1024, Wb = 0.1, n = 6;
+  return rep(canvasTex(N, N, (g) => {
+    const img = g.createImageData(N, N), d = img.data, s2 = Math.SQRT2;
+    for (let py = 0; py < N; py++) for (let px = 0; px < N; px++) {
+      const u = px / N * HERRING_M, v = py / N * HERRING_M, X = (u + v) / s2 / Wb, Y = (u - v) / s2 / Wb;
+      const cx = Math.floor(X), cy = Math.floor(Y), dd = cx - cy, m = Math.floor((dd + n) / (2 * n)), xl = X - n * m, yl = Y + n * m, dl = dd - 2 * n * m;
+      let t, along, across, type;
+      if (dl >= 0) { type = 0; t = Math.floor(yl); along = (xl - t) / n; across = yl - t; } else { type = 1; t = Math.floor(xl); along = (yl - t - 1) / n; across = xl - t; }
+      const id = ((t % 12) + 12) % 12, mm = ((m % 2) + 2) % 2, r1 = hsh(type, id, mm), r2 = hsh(id + 3.1, mm, type + 7), r3 = hsh(mm + 9, type, id + 2.2);
+      const sh = 0.84 + r1 * 0.3;                                                                                     // the block's own shade
+      const L = along * 0.6, A = across * 0.1;                                                                         // metres along / across the block
+      const arch = Math.sin((A * 60 + Math.abs(Math.sin(L * 3.2 + r2 * 6)) * 2.2 * (0.5 + r3)) * 3.1 + r1 * 9);           // cathedral grain
+      const fine = Math.sin(A * 1400 + Math.sin(L * 9 + r3 * 5) * 6) * 0.5 + Math.sin(A * 610 + r2 * 20) * 0.5;
+      const pore = hsh(Math.floor(L * 900), Math.floor(A * 2600), id) > 0.93 ? -0.09 : 0;
+      let k = sh * (1 + arch * 0.07 + fine * 0.035 + pore);
+      const e = Math.min(across, 1 - across) * 0.1, f = Math.min(along, 1 - along) * 0.6;                                // the bevel
+      if (e < 0.0025 || f < 0.0025) k *= 0.62; else if (e < 0.005 || f < 0.005) k *= 0.86;
+      const q = (py * N + px) * 4, warm = 0.5 + r2 * 0.5;
+      d[q] = Math.min(255, (122 + warm * 10) * k); d[q + 1] = Math.min(255, (116 + warm * 6) * k); d[q + 2] = Math.min(255, (108 + warm * 2) * k); d[q + 3] = 255;
+    }
+    g.putImageData(img, 0, 0);
+  }));
+}
+// LIGHT GREY-BEIGE OAK wide-plank laminate (the kitchen-diner, the living room, the front-door entry): 2.4 m square,
+// boards 0.2 m x 1.2 m staggered, long soft grain, knots, a hairline bevel
+export function plankTex() {
+  const N = 1024, M = 2.4;
+  return rep(canvasTex(N, N, (g) => {
+    const img = g.createImageData(N, N), d = img.data, rows = 12, offs = [0, 0.37, 0.71, 0.18, 0.55, 0.88, 0.29, 0.64, 0.06, 0.45, 0.8, 0.22];
+    for (let py = 0; py < N; py++) { const vz = py / N * M, r = Math.floor(vz / 0.2), across = vz / 0.2 - r;
+      for (let px = 0; px < N; px++) { const ux = px / N * M + offs[r % rows] * 1.2, b = Math.floor(ux / 1.2), along = ux / 1.2 - b, id = ((b % 2) + 2) % 2;
+        const r1 = hsh(r, id), r2 = hsh(r + 5, id + 2), A = across * 0.2, L = along * 1.2;
+        const sh = 0.9 + r1 * 0.16;
+        const arch = Math.sin((A * 38 + Math.abs(Math.sin(L * 1.6 + r2 * 5)) * 2.8) * 3.0 + r1 * 7);
+        const fine = Math.sin(A * 900 + Math.sin(L * 5 + r2 * 9) * 4) * 0.5 + Math.sin(A * 420 + r1 * 13) * 0.5;
+        const kx = (0.3 + r2 * 0.5) * 1.2, ky = 0.06 + r1 * 0.08, kd = Math.hypot((L - kx) / 0.035, (A - ky) / 0.012), knot = r2 > 0.55 && kd < 1 ? -0.25 * (1 - kd) : 0;
+        let k = sh * (1 + arch * 0.045 + fine * 0.025 + knot);
+        if (across < 0.012 || across > 0.988 || along < 0.002 || along > 0.998) k *= 0.8;
+        const q = (py * N + px) * 4; d[q] = Math.min(255, 196 * k); d[q + 1] = Math.min(255, 189 * k); d[q + 2] = Math.min(255, 178 * k); d[q + 3] = 255; } }
+    g.putImageData(img, 0, 0);
+  }));
+}
+// light grey stone-effect sheet vinyl (the bathrooms), 1.5 m square: soft clouds and fine speckle
+export function stoneVinylTex() {
+  seed(71);
+  return rep(canvasTex(512, 512, (g, w, h) => {
+    g.fillStyle = '#c3c1bd'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 60; i++) { const x = R() * w, y = R() * h, r = 30 + R() * 90, gr = g.createRadialGradient(x, y, 0, x, y, r), c = R() < 0.5 ? '255,255,255' : '120,116,110';
+      gr.addColorStop(0, `rgba(${c},${0.06 + R() * 0.06})`); gr.addColorStop(1, `rgba(${c},0)`); for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) { g.save(); g.translate(ox, oy); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); g.restore(); } }
+    speckle(g, w, h, 9000, ['rgba(90,88,84,0.25)', 'rgba(255,255,255,0.35)', 'rgba(150,146,140,0.3)'], 1.5);
+  }));
+}
+// large stone-effect wall tiles, 0.6 x 0.3 m, half-bond, light grout: 1.2 m square (2 x 4 tiles). dark = the bath wall
+export function stoneTileTex(dark = false) {
+  seed(dark ? 83 : 79);
+  const base = dark ? [128, 129, 129] : [202, 198, 191];
+  return rep(canvasTex(512, 512, (g, w, h) => {
+    const tw = w / 2, th = h / 4;
+    for (let r = 0; r < 4; r++) for (let c = -1; c < 3; c++) { const x0 = c * tw + (r % 2) * tw / 2, y0 = r * th, v = R() * 12 - 6;
+      g.fillStyle = `rgb(${base[0] + v},${base[1] + v},${base[2] + v})`; g.fillRect(x0, y0, tw, th);
+      for (let i = 0; i < 14; i++) { const x = x0 + R() * tw, y = y0 + R() * th, rr = 10 + R() * 40, gr = g.createRadialGradient(x, y, 0, x, y, rr), cc = R() < 0.5 ? '255,255,255' : '60,60,60';
+        gr.addColorStop(0, `rgba(${cc},${0.05 + R() * 0.05})`); gr.addColorStop(1, `rgba(${cc},0)`); g.save(); g.beginPath(); g.rect(x0, y0, tw, th); g.clip(); g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2); g.restore(); }
+      g.save(); g.beginPath(); g.rect(x0, y0, tw, th); g.clip(); speckle(g, w, h, 0, []); for (let i = 0; i < 500; i++) { g.fillStyle = R() < 0.5 ? 'rgba(255,255,255,0.18)' : 'rgba(40,40,40,0.12)'; g.fillRect(x0 + R() * tw, y0 + R() * th, 1.4, 1.4); } g.restore(); }
+    g.fillStyle = dark ? 'rgba(215,215,212,0.9)' : 'rgba(236,233,228,0.95)';
+    for (let r = 0; r <= 4; r++) g.fillRect(0, r * th - 1.5, w, 3);
+    for (let r = 0; r < 4; r++) for (let c = -1; c < 3; c++) g.fillRect(c * tw + (r % 2) * tw / 2 - 1.5, r * th, 3, th);
+  }));
+}
+// LIGHT OAK door veneer (Palermo-style doors): vertical grain, crown figure, 1 m square
+export function oakDoorTex() {
+  const N = 512;
+  return rep(canvasTex(N, N, (g) => {
+    const img = g.createImageData(N, N), d = img.data;
+    for (let py = 0; py < N; py++) for (let px = 0; px < N; px++) { const x = px / N, y = py / N, lane = Math.floor(x * 5), lx = x * 5 - lane, r1 = hsh(lane, 1), r2 = hsh(lane, 2);
+      const crown = Math.sin((Math.abs(lx - 0.5) * 9 + Math.abs(Math.sin(y * 6.28 * (1 + r2) + r1 * 6)) * 1.6) * 3.4 + r1 * 5);
+      const fine = Math.sin(x * 2600 + Math.sin(y * 31 + r1 * 4) * 3) * 0.5 + Math.sin(x * 900 + r2 * 11) * 0.5;
+      const ray = hsh(Math.floor(x * 400), Math.floor(y * 60)) > 0.985 ? 0.06 : 0;
+      const k = (0.94 + r1 * 0.08) * (1 + crown * 0.06 + fine * 0.03 + ray);
+      const q = (py * N + px) * 4; d[q] = Math.min(255, 214 * k); d[q + 1] = Math.min(255, 158 * k); d[q + 2] = Math.min(255, 86 * k); d[q + 3] = 255; }
+    g.putImageData(img, 0, 0);
+  }));
+}
+// GREY textured eyelet curtain fabric (a woven slub with a faint lighter check), 0.5 m square
+export function curtainTex() {
+  seed(91);
+  return rep(canvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = '#a19e98'; g.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 2) { g.fillStyle = `rgba(${R() < 0.5 ? '255,255,255' : '60,58,55'},${0.03 + R() * 0.05})`; g.fillRect(0, y, w, 1); }
+    for (let x = 0; x < w; x += 2) { g.fillStyle = `rgba(${R() < 0.5 ? '255,255,255' : '60,58,55'},${0.03 + R() * 0.04})`; g.fillRect(x, 0, 1, h); }
+    for (let i = 0; i < 8; i++) { g.fillStyle = 'rgba(240,238,232,0.1)'; g.fillRect(0, i * 32 + 10, w, 3); g.fillRect(i * 32 + 18, 0, 3, h); }
+    for (let i = 0; i < 1800; i++) { g.fillStyle = `rgba(${R() < 0.5 ? '235,233,228' : '80,78,74'},0.18)`; g.fillRect(R() * w, R() * h, 2 + R() * 7, 1.2); }
+  }));
+}
+// a soft room reflection for mirrors and chrome (equirectangular): pale walls, a white ceiling with downlights, a grey
+// floor, an oak door and a window
+export function roomEnvTex() {
+  seed(19);
+  const t = canvasTex(1024, 512, (g, w, h) => {
+    const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, '#eeece8'); sky.addColorStop(0.3, '#dcd8d0'); sky.addColorStop(0.34, '#f4f4f2'); sky.addColorStop(0.36, '#b4ada2'); sky.addColorStop(0.6, '#a39c91'); sky.addColorStop(0.63, '#f2f2f0'); sky.addColorStop(0.65, '#6e6962'); sky.addColorStop(1, '#4e4a45');
+    g.fillStyle = sky; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 10; i++) { const x = (i + 0.5) / 10 * w, y = h * 0.14 + (i % 2) * 24, gr = g.createRadialGradient(x, y, 0, x, y, 22); gr.addColorStop(0, 'rgba(255,255,250,1)'); gr.addColorStop(1, 'rgba(255,255,250,0)'); g.fillStyle = gr; g.fillRect(x - 26, y - 26, 52, 52); }
+    // doors, a window, pictures, the floor's boards
+    for (const [x0, ww, col] of [[0.06, 0.07, '#c4914f'], [0.42, 0.07, '#c99a5a'], [0.78, 0.06, '#f4f4f2']]) { g.fillStyle = '#f7f7f5'; g.fillRect(w * (x0 - 0.006), h * 0.355, w * (ww + 0.012), h * 0.29); g.fillStyle = col; g.fillRect(w * x0, h * 0.365, w * ww, h * 0.28);
+      g.fillStyle = 'rgba(80,50,20,0.35)'; for (let i = 1; i < 7; i++) g.fillRect(w * x0, h * (0.365 + i * 0.04), w * ww, 1.5); }
+    g.fillStyle = '#e8eef2'; g.fillRect(w * 0.58, h * 0.38, w * 0.1, h * 0.15); g.fillStyle = '#9aa0a6'; for (let i = 0; i < 14; i++) g.fillRect(w * 0.58, h * (0.38 + i * 0.011), w * 0.1, 2);
+    for (const [x0, col] of [[0.22, '#2f6d73'], [0.3, '#b3142a'], [0.9, '#d9a441']]) { g.fillStyle = '#1e1f21'; g.fillRect(w * x0, h * 0.42, w * 0.05, h * 0.08); g.fillStyle = col; g.fillRect(w * x0 + 4, h * 0.42 + 4, w * 0.05 - 8, h * 0.08 - 8); }
+    for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(${R() < 0.5 ? '255,255,255' : '0,0,0'},0.08)`; g.fillRect(R() * w, h * 0.66 + R() * h * 0.34, 40 + R() * 80, 3); }
+  }, { mips: true });
+  t.mapping = THREE.EquirectangularReflectionMapping;
+  return t;
+}
+// the bathroom's print: a soft pencil sketch of a hippo lying down and a tiny mouse beside it, on cream paper
+export function hippoTex() {
+  seed(5);
+  return canvasTex(512, 256, (g, w, h) => {
+    g.fillStyle = '#f3eee2'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 1500; i++) { g.fillStyle = 'rgba(160,150,130,0.06)'; g.fillRect(R() * w, R() * h, 2, 2); }
+    const pencil = (a) => `rgba(70,64,58,${a})`;
+    for (let i = 0; i < 160; i++) { const x = 40 + R() * 440, y = 170 + R() * 26; g.strokeStyle = pencil(0.08 + R() * 0.12); g.lineWidth = 0.8; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 8 + R() * 30, y + R() * 3 - 1.5); g.stroke(); }
+    // the hippo, lying down (a long rounded body, its big head on its front feet, little ears)
+    g.save(); g.translate(205, 150);
+    const body = new Path2D(); body.moveTo(-80, 25); body.bezierCurveTo(-95, -10, -70, -48, -20, -50); body.bezierCurveTo(30, -52, 70, -40, 85, -12); body.bezierCurveTo(95, 8, 92, 24, 80, 28); body.closePath();
+    g.fillStyle = 'rgba(120,108,100,0.55)'; g.fill(body);
+    for (let i = 0; i < 380; i++) { const a = R() * 6.28, rr = R(); const x = Math.cos(a) * 80 * rr, y = -14 + Math.sin(a) * 36 * rr; g.strokeStyle = pencil(0.12 + R() * 0.2); g.lineWidth = 0.7; g.beginPath(); g.moveTo(x, y); g.lineTo(x + 6, y + 4 + R() * 3); g.stroke(); }
+    g.strokeStyle = pencil(0.75); g.lineWidth = 1.6; g.stroke(body);
+    g.beginPath(); g.ellipse(-62, 8, 30, 22, -0.1, 0, 7); g.fillStyle = 'rgba(140,124,116,0.6)'; g.fill(); g.stroke();   // the head
+    g.beginPath(); g.ellipse(-84, 14, 14, 13, 0, 0, 7); g.fillStyle = 'rgba(150,130,124,0.6)'; g.fill(); g.stroke();      // the muzzle
+    g.fillStyle = pencil(0.9); g.beginPath(); g.arc(-90, 10, 1.8, 0, 7); g.arc(-80, 9, 1.8, 0, 7); g.fill(); g.beginPath(); g.arc(-60, -2, 2.2, 0, 7); g.fill();
+    for (const ex of [-56, -44]) { g.beginPath(); g.ellipse(ex, -14, 4, 6, 0.3, 0, 7); g.fillStyle = 'rgba(120,100,95,0.7)'; g.fill(); g.stroke(); }
+    g.lineWidth = 1.2; for (const fx of [-40, 50]) { g.beginPath(); g.ellipse(fx, 26, 14, 5, 0, 0, 7); g.stroke(); }
+    g.restore();
+    // the little mouse, sat up looking at it
+    g.save(); g.translate(355, 168); g.strokeStyle = pencil(0.8); g.lineWidth = 1.2; g.fillStyle = 'rgba(110,100,92,0.55)';
+    g.beginPath(); g.ellipse(0, 0, 9, 12, 0.1, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.ellipse(-3, -15, 6, 6, 0, 0, 7); g.fill(); g.stroke();
+    for (const ex of [-8, 2]) { g.beginPath(); g.arc(ex, -21, 4, 0, 7); g.stroke(); }
+    g.beginPath(); g.moveTo(8, 8); g.bezierCurveTo(22, 12, 26, 2, 34, 6); g.stroke(); g.fillStyle = pencil(0.9); g.beginPath(); g.arc(-7, -15, 1.2, 0, 7); g.fill();
+    g.restore();
+    g.fillStyle = pencil(0.45); g.font = 'italic 11px Georgia'; g.fillText('the hippo & the mouse', 218, 236);
+  });
+}
+// a pale sky through a roof window (afternoon)
+export function skylightTex() {
+  return canvasTex(128, 128, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#9cc0e6'); gr.addColorStop(1, '#e4eef6'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 6; i++) { g.fillStyle = 'rgba(255,255,255,0.35)'; g.beginPath(); g.ellipse(R() * w, R() * h, 20 + R() * 20, 6 + R() * 6, 0, 0, 7); g.fill(); } });
+}
 export { FONT };
