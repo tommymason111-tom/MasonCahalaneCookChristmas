@@ -68,9 +68,11 @@ Every update bumps the version (like Ronnie Simulator).
 
 - `assets/family/<id>.glb`. Tommy, Charli, Karen and Paul are scans (Karen/Charli/Paul from the Boxing Day quiz,
   meshopt-compressed, 1 unit tall: `fit: true` scales them; their joints are marked in family.js with `bindFromMarks`).
-  Lisa, Michael, Sophie, Jimmy and Joan are procedural, made by `tools/makefamily.html` (run `LIB=<three package dir>
-  node tools/makefamily.mjs`) as RIGGED GLBs: the game uses their own skin weights (`rigMap`), and their joints go in
-  `js/xmas/procbinds.js`.
+  Lisa, Michael, Sophie, Jimmy and Joan are textured T-pose scans (Tripo, unrigged), cut from ~1.9M to 55k triangles
+  (faces and hands kept densest) with their pictures at 2048 (Lisa's and Jimmy's came at 512), normal map kept. They're
+  skinned like the others, with `softShoulders` (T-pose shoulders fold down without fins), `neckR`, `skirt`/`skirtShin`
+  (dresses swing as cloth) and `kneeX`/`ankX` in their marks (feet apart in the scan). The old procedural people
+  (`tools/makefamily.*`, `js/xmas/procbinds.js`) are kept for reference only.
 - A rigged model (Mixamo, Meshy/Tripo auto-rig, Character Creator) dropped in keeps its own weights. It still needs its
   `bind` joints in family.js (shoulder, elbow, fingertip, hips, knees, neck, top of head, in metres on the model).
 - Views: `tools/scanview.html?m=<id>` (a model front-on with a grid), `tools/levelview.html?place=<id>&cam=x,y,z&look=x,y,z`.

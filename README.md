@@ -66,8 +66,8 @@ Their lines, heights and models are in `js/xmas/family.js`. Change anything to m
 
 ## The 3D models
 
-The models are in `assets/family/`. Tommy, Charli, Karen and Paul are their real scans. Lisa, Michael, Sophie, Jimmy and Joan are
-detailed procedural stand-ins (built by `tools/makefamily.html`) until real models are made.
+The models are in `assets/family/`. Everyone is their real 3D scan: Tommy, Charli, Karen and Paul from the Boxing Day quiz,
+and Lisa, Michael, Sophie, Jimmy and Joan from textured scans (cut down to 55k triangles each, with their textures).
 
 **For the best models** (detailed, and no smearing when they move): a photo of each person standing in an A-pose (arms
 30-45° out, hands open, feet apart), turned into a textured 3D model (Tripo, Meshy, Rodin), then **rigged** (the tool's

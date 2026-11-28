@@ -7,18 +7,19 @@
 // Every entry is a squad-style definition (see js/squad.js SquadMember): the game registers them into SQUAD so they get
 // the same ragdoll, gait, seating, speech bubbles and physics as everyone in Ronnie Simulator.
 //
-// MODELS: Tommy, Charli, Karen and Paul are their real 3D scans (from the Boxing Day quiz). Lisa, Michael, Sophie, Jimmy
-// and Joan are procedural for now (tools/makefamily.html builds them; their joints are in procbinds.js). To swap in a
-// real model, drop a GLB in assets/family/<id>.glb and set its `bind` (where the shoulders, elbows, hands, hips and knees
-// are, in metres on the model; see boundDefs in js/ragdoll.js). `fit: true` scales whatever size the model is to `h`.
-import { PROC_BINDS } from './procbinds.js';
+// MODELS: everyone is their real 3D scan. Tommy, Charli, Karen and Paul are from the Boxing Day quiz; Lisa, Michael,
+// Sophie, Jimmy and Joan are textured T-pose scans (cut down from ~1.9M to 55k triangles, faces and hands kept densest,
+// 2048 pictures where the scan had them). None of them is rigged: their joints are marked here (bindFromMarks) and
+// js/ragdoll.js skins them. To swap in a model, drop a GLB in assets/family/<id>.glb and set its `bind` (where the
+// shoulders, elbows, hands, hips and knees are; see boundDefs in js/ragdoll.js). `fit: true` scales it to `h`.
+// (tools/makefamily.* and procbinds.js are the old made-up people, kept for reference.)
 
 // joints from marks measured on a front-on picture of a scan, in fractions of the person's height
 // (arms: shoulder, elbow, fingertip as [x, y, z forward]; left side, mirrored for the right)
 function bindFromMarks(h, m, o = {}) {
   const f = (v) => Math.round(v * h * 1000) / 1000, P = (p) => [f(p[0]), f(p[1]), f(p[2] || 0)];
   const g = o.girth || 1;
-  return { sh: P(m.sh), el: P(m.el), ha: P(m.ha), hipX: f(o.hipX || 0.056), hipY: f(o.hipY || 0.50), kneeY: f(o.kneeY || 0.275), neckY: f(o.neckY || 0.835), topY: f(1.0), headZ: f(o.headZ || 0),
+  return { sh: P(m.sh), el: P(m.el), ha: P(m.ha), hipX: f(o.hipX || 0.056), hipY: f(o.hipY || 0.50), kneeY: f(o.kneeY || 0.275), kneeX: o.kneeX ? f(o.kneeX) : undefined, ankX: o.ankX ? f(o.ankX) : undefined, neckY: f(o.neckY || 0.835), topY: f(1.0), headZ: f(o.headZ || 0),
     chestW: f(0.1 * g), chestD: f(0.072 * g), pelvisW: f(0.088 * g), arm: f(0.03 * g), leg: f(0.045 * g) };
 }
 
@@ -28,7 +29,7 @@ export const TEAMS = {
   cook: { name: 'The Cooks', short: 'COOK', color: '#e6b422', members: ['joan'] },
 };
 
-const H = { tommy: 1.80, paul: 1.80, karen: 1.62, charli: 1.65, lisa: 1.60, michael: 1.77, sophie: 1.66, jimmy: 1.98, joan: 1.52 };
+const H = { tommy: 1.68, paul: 1.70, karen: 1.70, charli: 1.68, lisa: 1.70, michael: 1.83, sophie: 1.60, jimmy: 1.88, joan: 1.57 };      // (5'6", 5'7", 5'7", 5'6", 5'7", 6'0", 5'3", 6'2", 5'2")
 
 export const FAMILY = {
   tommy: {
@@ -93,7 +94,7 @@ export const FAMILY = {
   },
   lisa: {
     name: 'Lisa', role: "Joan's daughter · Karen's sister · works at Asda", team: 'cahalane', color: '#2f8a4a', voicePitch: 1.1, emoji: '🛒',
-    model: './assets/family/lisa.glb', modelBody: { h: H.lisa, fit: true, bind: PROC_BINDS.lisa.bind },
+    model: './assets/family/lisa.glb', modelBody: { h: H.lisa, fit: true, softShoulders: true, neckR: 0.09, skirt: 0.03, bind: bindFromMarks(H.lisa, { sh: [0.125, 0.797, -0.02], el: [0.276, 0.800, -0.033], ha: [0.500, 0.813, -0.047] }, { girth: 1.2, hipX: 0.06, kneeX: 0.12, ankX: 0.2, neckY: 0.85 }) },      // (her scan: T-pose, feet apart, long dress)
     blurb: "Works at Asda. Looks after Michael, who annoys her. Obsessed with Teddy the poodle: always sure he's gone missing, kisses him on the lips, shares her dinner and her drink with him.",
     banks: {
       greet: ['Merry Christmas, Mum! I\'ve brought the stuff from Asda. Michael, carry the bags. Michael. MICHAEL.', 'Karen! You\'re LATE. Oh, we\'re early. Still.'],
@@ -117,8 +118,8 @@ export const FAMILY = {
   },
   michael: {
     name: 'Michael', role: "Lisa's husband · retired postman", team: 'cahalane', color: '#d35400', voicePitch: 0.8, emoji: '✉️', heavy: true,
-    prop: 'stick', walkMul: 0.82, steady: 1,      // (his walking stick, in his right hand, and a slower, steadier walk: js/xmas/stick.js)
-    model: './assets/family/michael.glb', modelBody: { h: H.michael, fit: true, girth: 1.15, bind: PROC_BINDS.michael.bind },
+    prop: 'stick', walkMul: 0.82, steady: 1, wobble: 1,      // (his walking stick, in his right hand, and a slower, steadier walk: js/xmas/stick.js)
+    model: './assets/family/michael.glb', modelBody: { h: H.michael, fit: true, softShoulders: true, neckR: 0.09, girth: 1.15, bind: bindFromMarks(H.michael, { sh: [0.13, 0.800, -0.02], el: [0.279, 0.811, -0.022], ha: [0.502, 0.822, 0.042] }, { girth: 1.15, hipX: 0.068, hipY: 0.47, kneeY: 0.27, kneeX: 0.11, ankX: 0.16, neckY: 0.85 }) },      // (T-pose, feet apart)
     blurb: "Lisa's husband. Retired postman, gets about with his stick, still can't walk past a letterbox, and will tell you about his mum whether you ask or not.",
     banks: {
       greet: ['Merry Christmas! Special delivery! It\'s me. I\'m the delivery.', 'Joan! Signed for, first class. Give us a kiss.'],
@@ -135,7 +136,7 @@ export const FAMILY = {
   },
   sophie: {
     name: 'Sophie', role: "Lisa and Michael's daughter · works in London", team: 'cahalane', color: '#8e44ad', voicePitch: 1.3, emoji: '🍸',
-    model: './assets/family/sophie.glb', modelBody: { h: H.sophie, fit: true, girth: 0.92, bind: PROC_BINDS.sophie.bind },
+    model: './assets/family/sophie.glb', modelBody: { h: H.sophie, fit: true, softShoulders: true, neckR: 0.09, skirt: 0.055, skirtShin: 0.6, girth: 0.92, bind: bindFromMarks(H.sophie, { sh: [0.10, 0.800, -0.035], el: [0.233, 0.797, -0.043], ha: [0.470, 0.800, -0.01] }, { girth: 0.88, hipX: 0.06, kneeX: 0.11, ankX: 0.175, neckY: 0.85 }) },      // (T-pose, feet apart, long dress with a slit)
     blurb: 'Works in London and goes out with the girls every weekend. Has a train to catch. Will miss it.',
     banks: {
       greet: ['Merry Christmas! I can only stay till six, I\'m seeing the girls. Okay, half six.', 'Nan! The girls say hi. Well, they don\'t know you. They\'d say hi.'],
@@ -147,19 +148,20 @@ export const FAMILY = {
   },
   jimmy: {
     name: 'Jimmy', role: "Lisa and Michael's son · works in a school", team: 'cahalane', color: '#16a085', voicePitch: 0.75, emoji: '🎮',
-    model: './assets/family/jimmy.glb', modelBody: { h: H.jimmy, fit: true, girth: 0.95, bind: PROC_BINDS.jimmy.bind },
+    lanky: 1,      // (long loping strides, a bit of a stoop, long loose arms: gait.js)
+    model: './assets/family/jimmy.glb', modelBody: { h: H.jimmy, fit: true, softShoulders: true, neckR: 0.09, girth: 0.95, bind: bindFromMarks(H.jimmy, { sh: [0.115, 0.785, -0.017], el: [0.271, 0.789, -0.022], ha: [0.500, 0.794, 0.017] }, { girth: 0.95, hipX: 0.058, hipY: 0.49, kneeY: 0.285, kneeX: 0.11, ankX: 0.18, neckY: 0.85 }) },      // (T-pose, feet apart)
     blurb: 'Very tall. Lives on his PC. Works in a school, where all the kids think he is a legend.',
     banks: {
       greet: ['Merry Christmas, Nan. *ducks under the door frame* Every year. Every single year.', 'Alright everyone. Has anyone seen the Wi-Fi password?'],
       chatter: ['Nan, what\'s the Wi-Fi? "Joan123"? Nan, that\'s not safe.', 'I\'ve got a raid at eight. I\'m not missing the raid.', 'The kids at school made me a card. It says "Mr Jimmy is the best". It\'s on the fridge at home. It\'s staying there.',
         'Mind the light. Mind the light. Ow.', 'I could build Nan a gaming PC. She\'d smash Fortnite.', "Year 4 think I'm famous because I can reach the top shelf.", 'Dad, that story was eleven minutes long.', 'Can we do a quiz round on games? We\'d win. I\'d win.', 'If anyone needs anything off a high shelf, I\'m here all day.', 'Teddy\'s fine, Mum. He\'s literally on your lap.', 'Teddy just ate my mince pie. Mum said he could.'],
       right: ['GG. Easy.', 'Clutch.', 'That\'s a W.'], wrong: ['Lag.', 'That\'s a skill issue. On Dad\'s part.'],
-      hit: ['Ow! I\'m a teacher! Well, I work in a school!', 'Lag! That was lag!'], slap: ['Bro. Not the glasses. I don\'t have glasses. Still.'], grabbed: ['How are you lifting me? I\'m six foot six!'], launched: ['RAGE QUIIIIT—'],
+      hit: ['Ow! I\'m a teacher! Well, I work in a school!', 'Lag! That was lag!'], slap: ['Bro. Not the glasses. I don\'t have glasses. Still.'], grabbed: ['How are you lifting me? I\'m six foot two!'], launched: ['RAGE QUIIIIT—'],
     },
   },
   joan: {
     name: 'Joan', role: "Nan · Joan Cook · Karen and Lisa's mum", team: 'cook', color: '#e6b422', voicePitch: 1.15, emoji: '🍫',
-    model: './assets/family/joan.glb', modelBody: { h: H.joan, fit: true, girth: 1.05, bind: PROC_BINDS.joan.bind },
+    model: './assets/family/joan.glb', modelBody: { h: H.joan, fit: true, softShoulders: true, neckR: 0.09, skirt: 0.2, girth: 1.05, bind: bindFromMarks(H.joan, { sh: [0.11, 0.795, -0.03], el: [0.255, 0.788, -0.047], ha: [0.500, 0.783, -0.083] }, { girth: 1.0, hipX: 0.065, hipY: 0.49, kneeX: 0.115, ankX: 0.172, neckY: 0.85 }) },      // (T-pose, feet apart, dress)
     blurb: "Nan. The nicest person you'll ever meet. Lives at Sandy Bay with lots of friends, never misses bingo, and walks everywhere delivering her leaflets. Loves chocolate. Gets a little bit hangry.",
     banks: {
       greet: ['Hello, my darlings! Merry Christmas! Come in, come in, mind the step.', "There they all are! Oh, I've been looking forward to this all week. Come here, give me a cuddle."],

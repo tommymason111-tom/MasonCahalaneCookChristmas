@@ -172,7 +172,8 @@ export class Gait {
     // how far out from the middle each foot lands: walking a little inside the hips, running nearly in a line, a big belly
     // further out (the legs go round it)
     const narrow = mix3(0.035, 0.06, 0.075, run, spr) * kH * mw;
-    const x = foot.side * Math.max(0.02 * kH, Math.abs(leg.ank.x) - narrow + 0.07 * h * kH + 0.01 * (1 - mw) * kH), z = leg.ank.z;
+    const ax = this.r.splayed ? Math.min(Math.abs(leg.ank.x), Math.abs(leg.hip.x) + 0.035 * kH) : Math.abs(leg.ank.x);      // (a scan stood with its feet apart: stood under the hips)
+    const x = foot.side * Math.max(0.02 * kH, ax - narrow + 0.07 * h * kH + 0.01 * (1 - mw) * kH), z = leg.ank.z;
     const [sx] = this._s;
     const s = Math.sin(yaw), cy = Math.cos(yaw);
     out.x = rx + (x * cy + z * s) * sx; out.z = rz + (-x * s + z * cy) * sx;

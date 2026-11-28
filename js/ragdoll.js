@@ -120,19 +120,20 @@ const legSide = (d) => d.name.includes('Leg') ? (d.name.endsWith('L') ? 1 : -1) 
 //  twist: max twist (rad)   hinge: [axis, min, max]
 // A skeleton measured from a model in any pose (arms down, T-pose, arms forward).
 // All values in metres on the model; left side given, right side mirrored.
-//  sh/el/ha: shoulder, elbow, fingertip   hipX/hipY/kneeY: legs   neckY/topY/headZ: head
+//  sh/el/ha: shoulder, elbow, fingertip   hipX/hipY/kneeY (kneeX/ankX: feet apart): legs   neckY/topY/headZ: head
 //  chestW/chestD/pelvisW: half sizes   arm/leg: limb thickness (half)   zOff: body depth offset
 function boundDefs(b) {
   const z = b.zOff || 0, mir = (p, s) => [s * p[0], p[1], p[2]];
   const gx = b.girth || 1, h = b.h;
   const hipY = b.hipY, kneeY = b.kneeY ?? hipY * 0.55, ankY = 0.04 * h / 1.68;
+  const kneeX = b.kneeX ?? b.hipX, ankX = b.ankX ?? kneeX;      // (a scan stood with its feet apart: the legs slope out to the knees and ankles)
   const arm = (side, s) => [
     { name: 'uArm' + side, parent: 'chest', a: mir(b.sh, s), b: mir(b.el, s), r: b.arm * 1.25, t: b.arm, mass: 2.2 * gx, joint: 'cone', cone: 2.4, twist: 1.0 },
     { name: 'lArm' + side, parent: 'uArm' + side, a: mir(b.el, s), b: mir(b.ha, s), r: b.arm, t: b.arm * 0.85, mass: 1.6 * gx, joint: 'hinge', bend: 'fwd', lim: [0, 2.5] },
   ];
   const leg = (side, s) => [
-    { name: 'uLeg' + side, parent: 'pelvis', a: [s * b.hipX, hipY, z], b: [s * b.hipX, kneeY, z], r: b.leg * 1.1, t: b.leg, mass: 6 * gx, joint: 'cone', cone: 1.05, twist: 0.5 },
-    { name: 'lLeg' + side, parent: 'uLeg' + side, a: [s * b.hipX, kneeY, z], b: [s * b.hipX, ankY, z + 0.03], r: b.leg * 0.85, t: b.leg * 0.8, mass: 4 * Math.sqrt(gx), joint: 'hinge', bend: 'back', lim: [-0.05, 2.4] },
+    { name: 'uLeg' + side, parent: 'pelvis', a: [s * b.hipX, hipY, z], b: [s * kneeX, kneeY, z], r: b.leg * 1.1, t: b.leg, mass: 6 * gx, joint: 'cone', cone: 1.05, twist: 0.5 },
+    { name: 'lLeg' + side, parent: 'uLeg' + side, a: [s * kneeX, kneeY, z], b: [s * ankX, ankY, z + 0.03], r: b.leg * 0.85, t: b.leg * 0.8, mass: 4 * Math.sqrt(gx), joint: 'hinge', bend: 'back', lim: [-0.05, 2.4] },
   ];
   const pelB = hipY + 0.14 * h / 1.68;
   const defs = [
@@ -185,7 +186,10 @@ export class Ragdoll {
     this.defs = partDefs(bodyOpts);
     this.height = bodyOpts.h || 1.68;
     this.fitModel = !!bodyOpts.fit;
-    this.softShoulders = !!bodyOpts.softShoulders;      // (arms-up scans: see the skinning)      // (scale the model to this height: see loadModel)
+    this.splayed = !!(bodyOpts.bind && bodyOpts.bind.ankX != null && Math.abs(bodyOpts.bind.ankX - bodyOpts.bind.hipX) > 0.02);      // (feet apart in the scan: gait.js stands them under the hips)
+    this.softShoulders = !!bodyOpts.softShoulders;
+    this.neckR = bodyOpts.neckR || 0;
+    this.skirt = bodyOpts.skirt || 0; this.skirtShin = bodyOpts.skirtShin || 0;      // (a dress: its hem's height, a fraction of the person's: see the skinning)      // (arms-up scans: see the skinning)      // (scale the model to this height: see loadModel)
     this.parts = {};
     this.list = [];
     this.mode = 'anim';         // 'anim' | 'ragdoll' | 'blend'
@@ -411,6 +415,7 @@ export class Ragdoll {
     const headIdx = this.defs.findIndex(d => d.name === 'head'), chestIdx = this.defs.findIndex(d => d.name === 'chest');
     const kH = this.height / 1.68, neckY = this.defs[headIdx].a.y;
     const shoulderX = Math.abs(this.defs.find(d => d.name === 'uArmL').a.x);
+    const tposeSoft = this.softShoulders && Math.abs(this.defs.find(d => d.name === 'uArmL').dir.y) < 0.2;      // (softShoulders on a scan stood with its arms out straight)
     const armSh = this.defs.map(d => d.name.startsWith('uArm') || d.name.startsWith('lArm') ? this.defs.find(e => e.name === 'uArm' + d.name.slice(-1)).a : null);
     const sideOf = this.defs.map(d => d.name.includes('Leg') ? (d.name.endsWith('L') ? 1 : -1) : 0);
     const pelvisIdx = this.defs.findIndex(d => d.name === 'pelvis'), hipJointY = this.defs.find(d => d.name === 'uLegL').a.y;
@@ -450,6 +455,9 @@ export class Ragdoll {
         // arms don't own collars / hoods: nothing inboard of the shoulder joint, at or above it
         if (armSh[k] && _v.y > armSh[k].y - 0.08 * kH && Math.abs(_v.x) < Math.abs(armSh[k].x) - 0.035 * kH) ds[k] += 1;
         if (armSh[k] && _v.y > neckY + 0.03 * kH && Math.abs(_v.x) < Math.abs(armSh[k].x) + 0.06 * kH) ds[k] += 1;
+        // (a T-pose scan: the arms own nothing of the front and back of the body below and inside the shoulder: an open jacket's
+        // fronts were pulled open by the arm coming down)
+        if (tposeSoft && armSh[k] && _v.y < armSh[k].y - 0.045 * kH && Math.abs(_v.x) < Math.abs(armSh[k].x) + 0.035 * kH) ds[k] += 1;
         if (k === headIdx && Math.abs(_v.x) > 0.13 * kH) ds[k] += 1;      // (and the head owns nothing out over the shoulders)      // (nor anything of the head: a T-posed arm's top is near the jaw)
         // thighs never own the torso (belly, shirt hem) above the hips
         if (sideOf[k] && this.defs[k].name.startsWith('uLeg') && _v.y > hipJointY + 0.05 * kH) ds[k] += 1;
@@ -476,6 +484,16 @@ export class Ragdoll {
         w *= Math.max(0, 1 - _v.distanceTo(joint) / ((shJ ? 0.2 : 0.09) * kH));
         if (w > 0.02) { slotK[ns] = k; slotW[ns] = w; ns++; }
       }
+      // (a T-pose scan, over the top of the shoulder: the arm turns ~80 degrees down, and skin half on the chest and half on
+      // the arm ends up halfway between, standing out as a fin. So up there it goes over from chest to arm across a short
+      // band just inside the shoulder joint, by how far out it is: the shoulder folds over like a real one)
+      if (tposeSoft && (this.defs[best].name.startsWith('uArm') || best === chestIdx)) {
+        const side = _v.x >= 0 ? 'L' : 'R', ka = this.defs.findIndex(d => d.name === 'uArm' + side), sj = this.defs[ka].a, ax = Math.abs(_v.x), sx = Math.abs(sj.x);
+        if (_v.y > sj.y - 0.02 * kH && ax > sx - 0.07 * kH && ax < sx + 0.12 * kH && _v.y < neckY + 0.06 * kH) {
+          const wa = THREE.MathUtils.smoothstep(ax, sx - 0.02 * kH, sx + 0.035 * kH);
+          ns = 0; if (wa > 0.01) { slotK[ns] = ka; slotW[ns] = wa; ns++; } if (wa < 0.99) { slotK[ns] = chestIdx; slotW[ns] = 1 - wa; ns++; }
+        }
+      }
       // the head is rigid: everything above the jaw follows the head bone 100%
       // (so the face moves exactly with the eyes, which are attached to that bone);
       // only a short band across the neck blends between chest and head
@@ -486,9 +504,11 @@ export class Ragdoll {
       if (best === headIdx || best === chestIdx || inHead) {
         const y = _v.y, lo = neckY - 0.045 * kH, hi = neckY + 0.025 * kH;
         if ((best === headIdx || inHead) && y >= hi) { ns = 1; slotK[0] = headIdx; slotW[0] = 1; }
-        else if (y > lo && y < hi && Math.abs(_v.x) < 0.12 * kH) { const t = (y - lo) / (hi - lo); ns = 2; slotK[0] = headIdx; slotW[0] = t; slotK[1] = chestIdx; slotW[1] = 1 - t; }
+        else if (y > lo && y < hi && Math.abs(_v.x) < 0.12 * kH && rh < (this.neckR || 1) * kH) { const t = (y - lo) / (hi - lo); ns = 2; slotK[0] = headIdx; slotW[0] = t; slotK[1] = chestIdx; slotW[1] = 1 - t; }
+        else if (this.neckR && y < hi && rh >= this.neckR * kH && !this.defs[best].name.includes('Arm')) { ns = 1; slotK[0] = chestIdx; slotW[0] = 1; }
         else if (best === chestIdx) { let m = 0; for (let j = 0; j < ns; j++) if (slotK[j] !== headIdx) { slotK[m] = slotK[j]; slotW[m] = slotW[j]; m++; } ns = m; }
       }
+      // (neckR, a scan stood with its shoulders up: only the neck itself blends into the head, not the top of the back)
       // heaviest first (a stable sort, as Array.sort is: equal weights keep their order), the top four kept
       for (let j = 1; j < ns; j++) { const kk = slotK[j], ww = slotW[j]; let q = j - 1; while (q >= 0 && slotW[q] < ww) { slotK[q + 1] = slotK[q]; slotW[q + 1] = slotW[q]; q--; } slotK[q + 1] = kk; slotW[q + 1] = ww; }
       if (ns > 4) ns = 4;
@@ -505,6 +525,36 @@ export class Ragdoll {
         const w = THREE.MathUtils.smoothstep(sAlong, -r, r);
         skinIndex[i * 4] = il; skinWeight[i * 4] = w; skinIndex[i * 4 + 1] = iu; skinWeight[i * 4 + 1] = 1 - w; skinIndex[i * 4 + 2] = skinIndex[i * 4 + 3] = 0; skinWeight[i * 4 + 2] = skinWeight[i * 4 + 3] = 0;
         if (w > 0.5) continue; skinIndex[i * 4] = iu; skinWeight[i * 4] = 1 - w; skinIndex[i * 4 + 1] = il; skinWeight[i * 4 + 1] = w;      // (the bigger share first)
+      }
+    }
+    // A DRESS OR A SKIRT (modelBody.skirt: the hem's height, a fraction of the person's): the cloth below the hips that
+    // isn't the leg itself (the scan's skirt surface, the part between the legs) moves as one piece of cloth: held at the
+    // waist, swung by the two thighs by how far over to each side it hangs, never by the shins (so it doesn't fold at the
+    // knee). Nearest-bone weights had torn it into two trouser legs and dragged ragged strips between them.
+    const cloth = this.skirt ? new Uint8Array(n) : null;
+    if (cloth) {
+      const hemY = this.skirt * this.height, legs = ['uLegL', 'lLegL', 'uLegR', 'lLegR'].map(nm => this.defs.find(d => d.name === nm)), uL = this.defs.indexOf(legs[0]), uR = this.defs.indexOf(legs[2]), lL = this.defs.indexOf(legs[1]), lR = this.defs.indexOf(legs[3]);
+      const hx = Math.abs(legs[0].a.x), top = hipJointY + 0.04 * kH, acc = new Float64Array(this.defs.length);
+      for (let i = 0; i < n; i++) {
+        _v.fromBufferAttribute(pos, i); if (_v.y < hemY || _v.y > top) continue;
+        // how far it is from the nearest leg's middle line: the leg's own skin is near it, cloth stands off it
+        // (a leg is thick at the top of the thigh and thin at the ankle: the leg's skin is within that of its middle line)
+        let dl = Infinity; for (const d of legs) { closestOnSeg(_v, d.a, d.b, _c); const tt = d.a.distanceTo(d.b) > 1e-4 ? _c.distanceTo(d.a) / d.a.distanceTo(d.b) : 0;
+          dl = Math.min(dl, _v.distanceTo(_c) - (d.name[0] === 'u' ? 0.095 - 0.03 * tt : 0.062 - 0.022 * tt) * kH); }
+        // (and the shoes are the feet's, whatever hangs over them)
+        let foot = 0; for (const d of [legs[1], legs[3]]) if (_v.y < 0.075 * kH && Math.hypot(_v.x - d.b.x, _v.z - d.b.z) < 0.13 * kH) foot = 1;
+        const c = (1 - foot) * THREE.MathUtils.smoothstep(dl, 0.008 * kH, 0.03 * kH) * THREE.MathUtils.smoothstep(_v.y, hemY - 0.01 * kH, hemY + 0.01 * kH) * (1 - THREE.MathUtils.smoothstep(_v.y, hipJointY - 0.02 * kH, top));
+        if (c <= 0) continue;
+        const t = THREE.MathUtils.clamp((hipJointY - _v.y) / Math.max(0.05, hipJointY - hemY), 0, 1);
+        const wPel = 1 - 0.72 * THREE.MathUtils.smoothstep(t, 0, 0.55), sL = THREE.MathUtils.smoothstep(_v.x, -1.3 * hx, 1.3 * hx);
+        acc.fill(0);
+        for (let j = 0; j < 4; j++) acc[skinIndex[i * 4 + j]] += skinWeight[i * 4 + j] * (1 - c);
+        // (a tight dress: lower down, the shins take a share too, so the feet don't kick out of the bottom of it)
+        const shin = (this.skirtShin || 0) * THREE.MathUtils.smoothstep(t, 0.45, 1), wLeg = c * (1 - wPel);
+        acc[pelvisIdx] += c * wPel; acc[uL] += wLeg * sL * (1 - shin); acc[uR] += wLeg * (1 - sL) * (1 - shin); acc[lL] += wLeg * sL * shin; acc[lR] += wLeg * (1 - sL) * shin;
+        const order = [...acc.keys()].filter(k => acc[k] > 0.001).sort((x, y) => acc[y] - acc[x]).slice(0, 4); let tot = 0; for (const k of order) tot += acc[k];
+        for (let j = 0; j < 4; j++) { const k = order[j]; skinIndex[i * 4 + j] = k ?? 0; skinWeight[i * 4 + j] = k == null ? 0 : acc[k] / tot; }
+        if (c > 0.3) cloth[i] = 1;
       }
     }
     // Scans made with arms down have the arms fused to the torso/hips where they
@@ -549,7 +599,7 @@ export class Ragdoll {
       for (let f = 0; f < idx.length; f += 3) {
         const a = skinIndex[idx[f] * 4], b = skinIndex[idx[f + 1] * 4], c = skinIndex[idx[f + 2] * 4];
         let ok = true;
-        if (a !== b || b !== c) {
+        if ((a !== b || b !== c) && !(cloth && (cloth[idx[f]] || cloth[idx[f + 1]] || cloth[idx[f + 2]]))) {      // (a skirt stretches, never tears)
           const cx = (pos.getX(idx[f]) + pos.getX(idx[f + 1]) + pos.getX(idx[f + 2])) / 3;
           const cy = (pos.getY(idx[f]) + pos.getY(idx[f + 1]) + pos.getY(idx[f + 2])) / 3;
           const cz = (pos.getZ(idx[f]) + pos.getZ(idx[f + 1]) + pos.getZ(idx[f + 2])) / 3;

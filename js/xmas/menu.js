@@ -4,11 +4,18 @@
 import { FAMILY, TEAMS } from './family.js';
 
 // the game's version (bump this with each update: then run  python3 tools/stamp.py)
-export const GAME_VERSION = '2.6.0';
+export const GAME_VERSION = '2.7.0';
 // when each update came out (UK time)
-const GAME_WHEN = { '2.6.0': '2026-11-29T01:00', '2.5.0': '2026-11-29T00:40', '2.4.0': '2026-11-29T00:20', '2.3.0': '2026-11-28T23:59', '2.2.0': '2026-11-28T23:30', '2.1.0': '2026-11-28T23:00', '2.0.5': '2026-11-28T22:20', '2.0.4': '2026-11-28T22:15', '2.0.3': '2026-11-28T22:00', '2.0.2': '2026-11-28T21:30', '2.0.1': '2026-11-28T21:00', '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
+const GAME_WHEN = { '2.7.0': '2026-11-29T01:30', '2.6.0': '2026-11-29T01:00', '2.5.0': '2026-11-29T00:40', '2.4.0': '2026-11-29T00:20', '2.3.0': '2026-11-28T23:59', '2.2.0': '2026-11-28T23:30', '2.1.0': '2026-11-28T23:00', '2.0.5': '2026-11-28T22:20', '2.0.4': '2026-11-28T22:15', '2.0.3': '2026-11-28T22:00', '2.0.2': '2026-11-28T21:30', '2.0.1': '2026-11-28T21:00', '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
 // what's new (newest first): shown under the settings cog
 const GAME_UPDATES = [
+  ['2.7.0', ['🧍 New proper 3D scans of Lisa, Michael, Sophie, Jimmy and Nan! Real faces, real clothes (Lisa\'s denim jacket, Sophie\'s black dress, Nan\'s flowery frock), and they move like everyone else',
+    '👗 Dresses swing as they walk now instead of splitting in two, and shoulders fold down properly from the scan instead of sticking out',
+    '📏 Everyone\'s their real height: Jimmy\'s the tallest at 6\'2", Michael 6\'0", Karen, Lisa and Paul 5\'7", Tommy and Charli 5\'6", Sophie 5\'3" and Nan 5\'2"',
+    '🦯 Michael\'s a bit wobbly on his feet: a little sway, his arms out for balance, the odd lurch, and his stick to steady him',
+    '🎮 Jimmy lopes about with long strides, a bit of a stoop and long loose arms (mind the door frames)',
+    '🐩 Teddy\'s a white poodle now, as he should be',
+    '🖼️ New faces on the who-are-you cards']],
   ['2.6.0', ["🎄 Nan's living room from the photos: the tall slim tree by the French doors (poinsettias, red ribbons, a big bow on top), the TAKE YOUR PICK board, the black wall fire with its clock and stockings under the telly, and the silver wave wallpaper",
     '🛋️ Cream leather recliners (one footrest up), the big photo collage of the family over the sofa, two tall windows with vertical blinds and grey curtains, the oak coffee table full of chocolate tubs on a stripy rug, and Teddy\'s fluffy bed',
     '🕯️ The oak sideboard with its candle and ginger jar, the tall cabinet in red tinsel, the tripod floor lamp, a folding chair, and oak glass-panelled doors through to the kitchen',
