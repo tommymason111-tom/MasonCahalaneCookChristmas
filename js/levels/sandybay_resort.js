@@ -18,7 +18,8 @@ export const L = {
   GATE_X: -27, SEA_X: 48.0, SEA_T: 0.8, PROM: 4.0,
   BOUNDS: { x0: -27, x1: 52.7, z0: -26.4, z1: 15.5 },
   CLUB: { x0: 27.4, x1: 46.0, z0: -9.5, z1: 6.2 },            // the pool garden (the clubhouse behind it)
-  HEDGE: { z0: -14.8, z1: -14.1 },                             // the long hedge across the bottom of Nan's garden (deep: her sheds are at the bottom)
+  HEDGE: { z0: -13.8, z1: -13.1 },                             // the long hedge across the bottom of Nan's garden, right along the backs of her sheds
+  DROP: { x0: -14.0, x1: -9.42 },                              // Nan's drive's dropped kerb (her side hedge to the side of her home)
   HEDGE_NEXT: { z0: -9.5, z1: -8.8 },                          // the hedge between her left-hand neighbour and the home behind it
   PEBBLE: { z0: -26.15, z1: -20.65 },                          // Pebble Road, behind the green verge
   NEXT: { x: -21.0, xp: 20.6 },                                // Nan's neighbours' middles (the left one, -x; the right one, +x, turned end-on to the road to fit beside her bigger home)
@@ -41,7 +42,11 @@ export function buildResort(k, scene, W, rnd) {
   flat('tarmac', -31.5, L.PEBBLE.z0, 46, L.PEBBLE.z1, 0.008, 4); flat('tarmac', -31.5, 38.4, 46, 43.9, 0.008, 4);   // Pebble Road (behind the green verge), Clearwater Drive
   flat('tarmac', -38.0, -90, -31.5, 90, 0.0075, 4);                                            // Thorney Bay Road
   const kerb = (x0, z0, x1, z1) => R(x0, z0, x1, z1, 0.1, 0.05, C.KERB);
-  kerb(RD.x0 - 8, RD.z0 - 0.15, 40, RD.z0); kerb(RD.x0 - 8, RD.z1, 5.21, RD.z1 + 0.15); kerb(11.21, RD.z1, 40, RD.z1 + 0.15);
+  // Nan's side of Wave Road, with the kerb dropped across her drive (low in the middle, ramping up at each end)
+  { const D = L.DROP; kerb(RD.x0 - 8, RD.z0 - 0.15, D.x0 - 0.3, RD.z0); kerb(D.x1 + 0.3, RD.z0 - 0.15, 40, RD.z0);
+    R(D.x0, RD.z0 - 0.15, D.x1, RD.z0, 0.03, 0.015, C.KERB);
+    for (const [a, b] of [[D.x0 - 0.3, D.x0], [D.x1, D.x1 + 0.3]]) R(a, RD.z0 - 0.15, b, RD.z0, 0.065, 0.0325, C.KERB); }
+  kerb(RD.x0 - 8, RD.z1, 5.21, RD.z1 + 0.15); kerb(11.21, RD.z1, 40, RD.z1 + 0.15);
   kerb(5.06, RD.z1, 5.21, 70); kerb(11.21, RD.z1, 11.36, 70);
   for (const z of [L.PEBBLE.z0 - 0.15, L.PEBBLE.z1, 38.25, 43.9]) kerb(-31.5, z, 46, z + 0.15);
   kerb(40, RD.z0 - 1.55, 46.6, RD.z0 - 1.4); kerb(40, RD.z1 + 1.5, 46.6, RD.z1 + 1.65);

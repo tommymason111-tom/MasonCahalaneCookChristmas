@@ -184,7 +184,8 @@ export class Ragdoll {
     this.world = physics.world;
     this.defs = partDefs(bodyOpts);
     this.height = bodyOpts.h || 1.68;
-    this.fitModel = !!bodyOpts.fit;      // (scale the model to this height: see loadModel)
+    this.fitModel = !!bodyOpts.fit;
+    this.softShoulders = !!bodyOpts.softShoulders;      // (arms-up scans: see the skinning)      // (scale the model to this height: see loadModel)
     this.parts = {};
     this.list = [];
     this.mode = 'anim';         // 'anim' | 'ragdoll' | 'blend'
@@ -357,7 +358,10 @@ export class Ragdoll {
     geo.applyMatrix4(src.matrixWorld);
     // a model made at any size (the family scans are 1 unit tall): stood on the floor, centred, scaled to the person's height
     // (centred on the torso, not the whole box: arms held out in front would pull the middle forward)
-    if (this.fitModel) { geo.computeBoundingBox(); const b0 = geo.boundingBox, hh = b0.max.y - b0.min.y, k0 = this.height / hh, pa = geo.attributes.position;
+    if (this.fitModel) { geo.computeBoundingBox(); const b0 = geo.boundingBox, pa = geo.attributes.position, mx0 = (b0.min.x + b0.max.x) / 2;
+      // (scaled by the top of the HEAD, not the whole box: a scan with its arms up has its hands above its head)
+      let top = -Infinity; const bw = b0.max.y - b0.min.y; for (let i = 0; i < pa.count; i++) if (Math.abs(pa.getX(i) - mx0) < 0.07 * bw) top = Math.max(top, pa.getY(i));
+      const hh = top > b0.min.y ? top - b0.min.y : bw, k0 = this.height / hh;
       // (the middle of the chest, front to back, between the shoulders: a belly or a bust doesn't pull it forward)
       let cx = 0, cn = 0, z0 = Infinity, z1 = -Infinity; for (let i = 0; i < pa.count; i++) { const y = (pa.getY(i) - b0.min.y) / hh, x = pa.getX(i) - (b0.min.x + b0.max.x) / 2;
         if (y > 0.5 && y < 0.72 && Math.abs(x) < 0.16 * hh) { cx += pa.getX(i); cn++; }
@@ -445,7 +449,8 @@ export class Ragdoll {
         if (k === pelvisIdx && _v.y < hipJointY - 0.03 * kH && Math.abs(_v.x) > 0.03 * kH) ds[k] += 0.3;
         // arms don't own collars / hoods: nothing inboard of the shoulder joint, at or above it
         if (armSh[k] && _v.y > armSh[k].y - 0.08 * kH && Math.abs(_v.x) < Math.abs(armSh[k].x) - 0.035 * kH) ds[k] += 1;
-        if (armSh[k] && _v.y > neckY + 0.03 * kH && Math.abs(_v.x) < Math.abs(armSh[k].x) + 0.06 * kH) ds[k] += 1;      // (nor anything of the head: a T-posed arm's top is near the jaw)
+        if (armSh[k] && _v.y > neckY + 0.03 * kH && Math.abs(_v.x) < Math.abs(armSh[k].x) + 0.06 * kH) ds[k] += 1;
+        if (k === headIdx && Math.abs(_v.x) > 0.13 * kH) ds[k] += 1;      // (and the head owns nothing out over the shoulders)      // (nor anything of the head: a T-posed arm's top is near the jaw)
         // thighs never own the torso (belly, shirt hem) above the hips
         if (sideOf[k] && this.defs[k].name.startsWith('uLeg') && _v.y > hipJointY + 0.05 * kH) ds[k] += 1;
         // legs never own skin from the other side of the body (legs pressed together)
@@ -464,7 +469,11 @@ export class Ragdoll {
         // only blend near the joint the two bones share (arms hanging against the
         // torso must not be glued to the chest along their whole length)
         const joint = parentIdx[k] === best ? this.defs[k].a : this.defs[best].a;
-        w *= Math.max(0, 1 - _v.distanceTo(joint) / (0.09 * kH));
+        // (a scan made with its arms UP: the shoulder skin has to stretch a long way when the arm comes down, so the arm and
+        // the chest blend over a much wider, softer band there, and it stretches smoothly instead of tearing into shards)
+        const shJ = this.softShoulders && ((this.defs[k].name.startsWith('uArm') && this.defs[best].name === 'chest') || (this.defs[best].name.startsWith('uArm') && this.defs[k].name === 'chest'));
+        if (shJ) w = Math.exp(-(ds[k] - ds[best]) / 0.09);
+        w *= Math.max(0, 1 - _v.distanceTo(joint) / ((shJ ? 0.2 : 0.09) * kH));
         if (w > 0.02) { slotK[ns] = k; slotW[ns] = w; ns++; }
       }
       // the head is rigid: everything above the jaw follows the head bone 100%

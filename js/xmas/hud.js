@@ -10,10 +10,10 @@ export class Hud {
     const root = this.root = document.createElement('div'); root.id = 'hud';
     root.innerHTML = `
       <div id="hud-top">
-        <div id="hud-obj"></div>
+        <div id="hud-obj" class="chip"></div>
       </div>
-      <div id="hud-hangry" hidden><div class="hl">🍫 NAN'S HANGRY-O-METER</div><div class="hbar"><i id="hangry-fill"></i></div><div id="hangry-want"></div></div>
-      <button id="hud-pause" aria-label="Pause">❚❚</button>
+      <div id="hud-hangry" class="chip" hidden><div class="hl"><span>🍫 NAN'S HANGRY-O-METER</span><em id="hangry-lvl">HAPPY</em></div><div class="hbar"><i id="hangry-fill"></i></div><div id="hangry-want"></div></div>
+      <button id="hud-pause" class="chip" aria-label="Pause">❚❚</button>
       <div id="hud-toast"></div>
       <div id="hud-pausemenu" hidden><div class="pm"><div class="pm-ico">⏸️</div><h2>Paused</h2><div class="pm-sub" id="pm-sub"></div>
         <button class="primary" data-p="resume">▶ Back to Nan's</button>
@@ -28,7 +28,9 @@ export class Hud {
   show(on) { this.root.classList.toggle('on', on); }
   setMode(mode) { $('#hud-hangry').hidden = mode !== 'hangry'; }
   objective(t) { const o = $('#hud-obj'); if (o.textContent !== t) o.textContent = t; }
-  hangry(v, want) { $('#hangry-fill').style.width = Math.round(Math.max(0, Math.min(1, v)) * 100) + '%'; $('#hud-hangry').classList.toggle('red', v > 0.75);
+  hangry(v, want) { $('#hangry-fill').style.width = Math.round(Math.max(0, Math.min(1, v)) * 100) + '%';
+    const lvl = v > 0.75 ? 2 : v > 0.45 ? 1 : 0;
+    if (lvl !== this._lvl) { this._lvl = lvl; const h = $('#hud-hangry'); h.classList.toggle('red', lvl === 2); h.classList.toggle('warm', lvl === 1); $('#hangry-lvl').textContent = ['HAPPY', 'PECKISH', 'HANGRY!'][lvl]; }
     const w = $('#hangry-want'); const t = want ? 'Nan wants: ' + want : ''; if (w.textContent !== t) w.textContent = t; }
   toast(text, secs = 3) { const t = $('#hud-toast'); t.textContent = text; t.classList.add('on'); clearTimeout(this._tt); this._tt = setTimeout(() => t.classList.remove('on'), secs * 1000); }
   pause(on, act) {
@@ -41,6 +43,11 @@ export class Hud {
   }
   result(title, lines, act) {
     const r = $('#hud-result'); r.hidden = false; $('#rs-title').textContent = title;
+    // a burst of confetti behind the card (one go, CSS only)
+    r.querySelector('.confetti')?.remove(); const cols = ['#ff5a6e', '#ffd27a', '#5ad6ff', '#6cf09a', '#ffffff', '#c084fc'], cf = document.createElement('div'); cf.className = 'confetti';
+    cf.innerHTML = Array.from({ length: 64 }, (_, i) => { const a = Math.random() * Math.PI * 2, d = 120 + Math.random() * 240;
+      return `<i style="--c:${cols[i % cols.length]};--x:${(Math.cos(a) * d).toFixed(0)}px;--y:${(Math.sin(a) * d * 0.85 - 70).toFixed(0)}px;--r:${(Math.random() * 1080 - 540).toFixed(0)}deg;--d:${(2.4 + Math.random() * 1.4).toFixed(2)}s;--w:${(Math.random() * 0.25).toFixed(2)}s"></i>`; }).join('');
+    r.prepend(cf);
     $('#rs-lines').innerHTML = lines.map(l => `<div class="rl">${esc(l)}</div>`).join('');
     r.onclick = (e) => { const b = e.target.closest('[data-r]'); if (b) act[b.dataset.r](); };
   }

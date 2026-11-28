@@ -7,7 +7,8 @@
 // z = (py - 702.5) * 0.01284 * 1.3 - 1.1, so the drawing's right is +x and its bottom is +z).
 //   x -27          the way in: barrier, the turquoise SANDY BAY sign, the Sales Office & Car Wash (across)
 //   x -27 .. -15   Nan's left-hand neighbour (a Sonata), and the home behind it that fronts Pebble Road
-//   x -12.9..-9.9  NAN'S DRIVE down the left of her plot (pale block paving), her silver Nissan Micra parked on it
+//   x -14.0..-9.4  NAN'S DRIVE down the left of her plot, side hedge to home (pale block paving, a dropped kerb),
+//                  from the road right back to the back hedge beside the sheds; her silver Nissan Micra parked on it
 //   z 7.5 .. 13    Wave Road (tarmac, low pale kerbs, slim anthracite lamp posts), Seafarer Drive off it to the north
 //   z -5.1..2.9    NAN'S HOME (x -9.4 .. 10.4), floor up on its chassis (0.65 m). West to east: the mirrored wardrobes |
 //                  the RED BEDROOM (back, with its en-suite + walk-in shower) and the YELLOW BEDROOM (front) | the
@@ -16,10 +17,11 @@
 //                  against the sofa) | the LIVING ROOM (the sofa, fire, TV, the French doors on to the deck)
 //   z 2.9 .. 5.4   the L-shaped DECKING along the front and down the living room's end (clear glass balustrade);
 //                  the decking stairs at its bottom-left up to the FRONT DOOR, stairs off the back of the end strip
-//   z -5.1..-14.1  her back garden: grass, two garden SHEDS in the back left-hand corner facing in toward the lawn,
-//                  the back door's steps, the washing line; side hedges
-//   z -14.1..-14.8 the long back hedge (a little gate at the side path). No home behind her: just the hedge, then
-//   z -14.8..-20.6 THE GREEN, the long grass verge along Pebble Road
+//   z -5.1..-13.1  her back garden: grass, two garden SHEDS in the back left-hand corner facing in toward the lawn,
+//                  their backs to the back hedge; the back door's steps, the washing line; side hedges
+//   z -13.1..-13.8 the long back hedge, right along the backs of the sheds (a little gate at the side path). No home
+//                  behind her: just the hedge, then
+//   z -13.8..-20.6 THE GREEN, the long grass verge along Pebble Road
 //   x 17.5 .. 23.8 Nan's right-hand neighbour (a Sonata, end-on to the road); the green carries on behind it
 //   x 27 .. 46     the clubhouse (mock-Tudor gable) and its heated pool behind brick piers and railings
 //   x 48           the white sea wall, a gate through to the promenade, the revetment, the beach, the estuary
@@ -70,11 +72,17 @@ const DECK = { x0: PX(-4.03), x1: HX1 + 2.6, z1: PZ(4.98), zb: PZ(-3.63), endX: 
 const DSTEP = { x0: PX(-3.35) - 0.8, x1: PX(-3.35) + 0.8, z0: DECK.z1, z1: DECK.z1 + 0.9 };   // THE DECKING STAIRS (bottom-left), down toward the road
 const BDSTEP = { x0: (HX1 + DECK.x1) / 2 - 0.8, x1: (HX1 + DECK.x1) / 2 + 0.8, z0: DECK.zb - 0.9, z1: DECK.zb };     // the deck's back stairs, down to the back garden
 const BSTEP = { x0: BKD.x0 - 0.1, x1: BKD.x1 + 0.1, z0: HZ0 - 0.9, z1: HZ0 };   // the back door's steps
-const LAWN = { x0: -6.15, x1: 9.0, z0: -13.95, z1: -6.9 };                 // the back garden's clear lawn (Fling the Family is played on it)
-const SHED = { x0: -9.7, x1: -7.45, z0: PZ(-6.75) - 1.85, zm: PZ(-6.75), z1: PZ(-6.75) + 1.85 };     // the two garden sheds (px 493..648, py 57..318), doors east on to the lawn
-const DRIVE = { x0: -12.9, x1: -9.9, z0: -11.0 };                         // the drive (the line at px 87, py 145..1180), beside the sheds
+// THE BACK of her plot: the long back hedge runs right along the backs of the sheds (the drawing's "garage" boxes), so
+// the garden ends there. The sheds sit 1.25 m further back than the drawing has them, so the clear lawn between the back
+// of the home and the hedge is a full 7 m deep for Fling the Family (the back door's steps stay off it).
+const SHED = { x0: -9.7, x1: -7.45, z0: L.HEDGE.z1 + 0.12, zm: L.HEDGE.z1 + 0.12 + 1.85, z1: L.HEDGE.z1 + 0.12 + 3.7 };   // the two garden sheds (px 493..648, py 57..318), doors east on to the lawn, backs to the hedge
+const LAWN = { x0: -6.15, x1: 10.15, z0: L.HEDGE.z1 + 0.1, z1: HZ0 - 0.92 };    // the back garden's clear lawn (Fling the Family is played on it): 16.3 m by 7.0 m
 const PLOT = { x0: -14.4, x1: DECK.x1 + 2.0, gate0: DECK.x1 + 0.1, gate1: DECK.x1 + 1.25 };         // Nan's plot's sides (hedges), the back gate in the hedge
-const GREEN = { x0: -13.4, x1: 24.6, z0: -20.4, z1: -15.5 };              // THE GREEN: the verge behind the back hedge
+// NAN'S DRIVE (the line at px 87, py 145..1180): the whole strip from her side hedge to the side of her home, from Wave
+// Road (a dropped kerb) all the way back past the sheds to the back hedge. x1 is the home's skirting; behind the home it
+// stops at the sheds' bases (xb). L.DROP (the dropped kerb, in sandybay_resort.js) is the same width.
+const DRIVE = { x0: PLOT.x0 + 0.4, x1: HX0 - 0.015, xb: SHED.x0 - 0.1, z0: L.HEDGE.z1 };
+const GREEN = { x0: -13.4, x1: 24.6, z0: -20.4, z1: L.HEDGE.z0 - 0.7 };   // THE GREEN: the verge behind the back hedge
 const HZH = (HZ1 - HZ0) / 2 - 0.1;                                         // the vault's half-span inside (from the ridge over ZC)
 // THE KITCHEN's runs (the owner's sketch over the screenshot): down the left-hand (hall-side) wall from the back, the tall
 // larder in the corner beside the back door, base units + worktop + wall cupboards, then the American fridge; opposite
@@ -299,15 +307,23 @@ export function buildSandyBay(scene) {
   }
 
   // ======================================================== the plot: the drive (left), the path to the decking stairs, the front lawn
-  T('paving', DRIVE.x0, DRIVE.z0, DRIVE.x1, L.ROAD.z0 - 0.15, 0.012, 0.007, 1);                               // NAN'S DRIVE down the left (pale block paving)
+  // NAN'S DRIVE (pale block paving), side hedge to home and road to back hedge, with a charcoal block edging round it
+  T('paving', DRIVE.x0, HZ0, DRIVE.x1, L.ROAD.z0 - 0.15, 0.012, 0.007, 1);                                    // beside the home, out to the dropped kerb
+  T('paving', DRIVE.x0, DRIVE.z0, DRIVE.xb, HZ0, 0.012, 0.007, 1);                                             // on past the back of the home, beside the sheds
+  { const EDGE = 0x5d5e5c, e = (x0, z0, x1, z1) => R(x0, z0, x1, z1, 0.022, 0.011, EDGE);
+    e(DRIVE.x0, DRIVE.z0, DRIVE.x0 + 0.1, L.ROAD.z0 - 0.15);                                                   // along the side hedge
+    e(DRIVE.x0, DRIVE.z0, DRIVE.xb, DRIVE.z0 + 0.1);                                                           // across the back, at the hedge
+    e(DRIVE.xb - 0.1, SHED.z1 + 0.1, DRIVE.xb, HZ0);                                                            // behind the home, between the sheds and the home: the drive | the garden
+    e(DRIVE.x1 - 0.1, HZ1 + 0.03, DRIVE.x1, DECK.z1 + 0.05);                                                    // in front of the home: the drive | the front lawn (the path to the deck carries on from it)
+    e(DRIVE.x0, L.ROAD.z0 - 0.25, DRIVE.x1, L.ROAD.z0 - 0.15); }                                                 // at the dropped kerb
   T('slab', DRIVE.x1, DECK.z1 + 0.05, DSTEP.x1 + 0.2, L.ROAD.z0 - 0.15, 0.012, 0.006, 1.2);                     // the path from the drive to the decking stairs (along the deck's front)
   T('slab', DSTEP.x0 - 0.1, DSTEP.z1 - 0.05, DSTEP.x1 + 0.1, DSTEP.z1 + 0.05, 0.012, 0.0062, 1.2);
   T('slab', PLOT.gate0, DECK.z1 + 0.1, PLOT.gate1, L.ROAD.z0 - 0.15, 0.012, 0.006, 1.2);                       // the side path from Wave Road...
   T('slab', PLOT.gate0, L.HEDGE.z0 - 0.1, PLOT.gate1, DECK.z1 + 0.1, 0.012, 0.006, 1.2);                       // ...round to the back gate
   T('slab', BDSTEP.x0, BDSTEP.z0 - 0.9, PLOT.gate0, BDSTEP.z0, 0.012, 0.006, 1.2);                            // off the deck's back stairs to the side path
   T('slab', BSTEP.x0, BSTEP.z0 - 0.9, BSTEP.x1, BSTEP.z0, 0.012, 0.006, 1.2);                                 // off the back door's steps
-  // Nan's car: a silver Nissan Micra on the drive, nose toward the road
-  { const cx = (DRIVE.x0 + DRIVE.x1) / 2, cz = -0.6; nissan(scene, k, cx, cz, 0, { plate: 'JOAN 1' });
+  // Nan's car: a silver Nissan Micra on the drive, nose toward the road, tucked over by the side hedge (2.3 m clear beside the home)
+  { const cx = DRIVE.x0 + 1.45, cz = 1.0; nissan(scene, k, cx, cz, 0, { plate: 'JOAN 1' });
     note('NAN\'S CAR (SHE ONLY DRIVES TO THE CLUBHOUSE. IT\'S 60 METRES.)', 0.6, 0.14, cx + 0.86, 1.0, cz - 0.4, Math.PI / 2, '#ffffff', '#2b2d30', 34); }
   // the front lawn: a light-up reindeer pair, Santa's sign, little solar lights along the path
   reindeer(k, PX(3.6), DSTEP.z1 - 0.3, 0.6, 0.85); reindeer(k, PX(5.0), DSTEP.z1 - 0.15, -0.3, 0.7);
@@ -319,7 +335,7 @@ export function buildSandyBay(scene) {
   const hedge = (x0, z0, x1, z1, h = 1.1) => { T('hedge', x0, z0, x1, z1, h, h / 2, 1); k.blockers.push({ x0, x1, z0, z1, y1: h }); };
   hedge(PLOT.x0 + 0.4, L.HEDGE.z0, PLOT.gate0, L.HEDGE.z1); hedge(PLOT.gate1, L.HEDGE.z0, L.CLUB.x0 - 0.3, L.HEDGE.z1);
   hedge(L.BOUNDS.x0, L.HEDGE_NEXT.z0, PLOT.x0, L.HEDGE_NEXT.z1);                                                       // her left-hand neighbour's back hedge
-  hedge(PLOT.x0, L.PEBBLE.z1 + 0.15, PLOT.x0 + 0.4, -2.6, 0.95); hedge(PLOT.x1 - 0.35, L.HEDGE.z1, PLOT.x1, -3.3, 0.95);     // down each side of her garden
+  hedge(PLOT.x0, L.PEBBLE.z1 + 0.15, PLOT.x0 + 0.4, L.ROAD.z0 - 0.6, 0.95); hedge(PLOT.x1 - 0.35, L.HEDGE.z1, PLOT.x1, -3.3, 0.95);     // down each side of her garden
   { const gz = (L.HEDGE.z0 + L.HEDGE.z1) / 2;                                                                       // the gate: two posts, a slatted grey gate swung open
     for (const x of [PLOT.gate0 + 0.05, PLOT.gate1 - 0.05]) k.box(0.1, 1.15, 0.1, x, 0.575, gz, 0x4a4c50, { block: true });
     for (let i = 0; i < 7; i++) k.box(0.13, 0.95, 0.03, PLOT.gate1 - 0.12, 0.55, gz - 0.12 - i * 0.15, 0x6a6c70);
@@ -354,7 +370,7 @@ export function buildSandyBay(scene) {
     // (the wreath sits in shed 2's door's own plane, turned to face the garden)
     T('paving', SHED.x1 + 0.1, SHED.z0 - 0.1, SHED.x1 + 1.1, SHED.z1 + 0.1, 0.012, 0.0072, 1);
     lightString(k, [[SHED.x1 + 0.25, 0.08 + 1.9, SHED.z0], [SHED.x1 + 0.25, 0.08 + 1.9, SHED.z1]], { spacing: 0.22, sag: 0.06, colors: MULTI, halo: 0.07, wire: null });
-    R(SHED.x0 + 0.1, SHED.z0 - 0.75, SHED.x0 + 0.7, SHED.z0 - 0.15, 1.05, 0.525, 0x5a5c60, { block: true }); }        // the gas bottles' cover behind them
+    R(HX0 + 0.5, HZ0 - 0.65, HX0 + 1.1, HZ0 - 0.05, 1.05, 0.525, 0x5a5c60, { block: true }); }        // the gas bottles' cover, against the back of the home by the drive
   { const x = LAWN.x1 + 1.5, z = (LAWN.z0 + LAWN.z1) / 2; k.cyl(0.05, 0.05, 1.8, x, 0.9, z, 0xc8ccd0, 8); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + 0.3; k.box(1.3, 0.025, 0.025, x + Math.cos(a) * 0.65, 1.75, z + Math.sin(a) * 0.65, 0xc8ccd0, { rot: [0, -a, 0] }); } k.blockers.push({ x0: x - 0.1, x1: x + 0.1, z0: z - 0.1, z1: z + 0.1, y1: 1.8 }); }
   // a few neat round bushes and a cordyline or two along the plot's edges (Canvey's palm trees)
   const cordyline = (x, z, h = 1.6) => { k.cyl(0.07, 0.1, h, x, h / 2, z, 0x6a5440, 6); for (let i = 0; i < 16; i++) { const a = i * 2.4, e = 0.2 + (i % 4) * 0.35; const g = new THREE.ConeGeometry(0.035, 0.75, 3); g.translate(0, 0.37, 0); g.rotateZ(e); g.rotateY(a); k.parts.push(part(g, i % 2 ? 0x4a6a2a : 0x5a7a34, [x, h, z])); } k.blockers.push({ x0: x - 0.15, x1: x + 0.15, z0: z - 0.15, z1: z + 0.15, y1: h + 0.5 }); };

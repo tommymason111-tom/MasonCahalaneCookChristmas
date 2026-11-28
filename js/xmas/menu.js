@@ -4,11 +4,14 @@
 import { FAMILY, TEAMS } from './family.js';
 
 // the game's version (bump this with each update: then run  python3 tools/stamp.py)
-export const GAME_VERSION = '1.9.2';
+export const GAME_VERSION = '2.0.0';
 // when each update came out (UK time)
-const GAME_WHEN = { '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
+const GAME_WHEN = { '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
 // what's new (newest first): shown under the settings cog
 const GAME_UPDATES = [
+  ['2.0.0', ['✨ A brand new look: Nan\'s bungalow at night on the title, gold lettering, real fairy lights, screens that slide, a 1·2·3 step guide, character cards with a big preview, drawn pictures for each house and game',
+    '🍫 In the game: glassy buttons with icons, a chocolate-bar hangry meter that wobbles when Nan\'s hungry, nicer pause and results (with confetti)',
+    '😎 Tommy is his real 3D scan from the Boxing Day quiz', '🌳 Sandy Bay: the back hedge runs along the back of the sheds; the driveway is paved all the way from the side hedge to the house, with a dropped kerb']],
   ['1.9.2', ['📱 iPhone and iPad no longer open zoomed in (the falling snow was making Safari think the page was wider than the screen), and if Safari remembers an old zoom the page snaps back to normal size',
     "🍫 Nan doesn't have an armchair: she sits on the sofa with everyone, by her chocolate tin", "💛 Nan is lovely: kinder lines, and no more \"out of the will\". Her emoji is 🍫", "🍫 Feed Nan: if she gets too hungry she just has a little sit down"]],
   ['1.9.1', ['📱 No more zooming in on a phone when you tap quickly (or pinch): quick taps still press buttons']],
@@ -32,20 +35,103 @@ const GAME_UPDATES = [
 ];
 
 
+// little scenes for the house and game cards (inline SVG, no image files). Each is drawn to be cropped: the subject
+// sits in the middle, so it reads as a square on a phone and as a wide banner on a computer.
+const SKY = (id, a, b) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const WIN = (id) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset="1" stop-color="#ffb347"/></linearGradient>`;
+const STARS = '<g fill="#fff"><circle cx="18" cy="14" r="1"/><circle cx="46" cy="30" r="0.8"/><circle cx="150" cy="10" r="1"/><circle cx="182" cy="34" r="0.9"/><circle cx="120" cy="20" r="0.7"/><circle cx="74" cy="8" r="0.8"/></g>';
+const svg = (inner) => `<svg viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${inner}</svg>`;
+const ART = {
+  // Sandy Bay: Nan's park home, long and low, decking with a rail and steps, fairy lights, the park pool glowing
+  sandybay: svg(`<defs>${SKY('aSbS', '#24468c', '#0d1838')}${WIN('aSbW')}<radialGradient id="aSbP" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7fe3ff"/><stop offset="1" stop-color="#1e8fd0"/></radialGradient></defs>
+    <rect width="200" height="120" fill="url(#aSbS)"/>${STARS}<circle cx="168" cy="22" r="8" fill="#fbf1cf"/><circle cx="172" cy="19" r="7" fill="#1c3a78"/>
+    <rect y="70" width="200" height="10" fill="#14305e"/><path d="M0 74 H200" stroke="#5f88c9" stroke-width="0.6" opacity="0.6"/>
+    <path d="M0 94 Q100 84 200 94 V120 H0 Z" fill="#dfe9fb"/>
+    <path d="M50 60 L100 47 L150 60 Z" fill="#59647c"/><path d="M48 61 L100 46.5 L152 61" fill="none" stroke="#f4f8ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="56" y="60" width="88" height="28" fill="#eef1ea"/><rect x="56" y="85" width="88" height="4" fill="#a3a8b0"/>
+    <rect class="tw" x="62" y="66" width="14" height="11" rx="1" fill="url(#aSbW)"/><rect class="tw b" x="80" y="66" width="10" height="11" rx="1" fill="url(#aSbW)"/>
+    <rect x="94" y="65" width="11" height="21" fill="#2b4a6a"/><circle cx="99.5" cy="72" r="3" fill="none" stroke="#2f8a4a" stroke-width="1.8"/>
+    <rect class="tw c" x="110" y="66" width="14" height="11" rx="1" fill="url(#aSbW)"/><rect class="tw" x="128" y="66" width="11" height="11" rx="1" fill="url(#aSbW)"/>
+    <g class="lt"><circle cx="58" cy="62" r="1.4" fill="#ff5a6e"/><circle cx="78" cy="62" r="1.4" fill="#5ad6ff"/><circle cx="98" cy="62" r="1.4" fill="#ff5a6e"/><circle cx="118" cy="62" r="1.4" fill="#5ad6ff"/><circle cx="138" cy="62" r="1.4" fill="#ff5a6e"/></g>
+    <g class="lt o"><circle cx="68" cy="63" r="1.4" fill="#ffd27a"/><circle cx="88" cy="63" r="1.4" fill="#6cf09a"/><circle cx="108" cy="63" r="1.4" fill="#ffd27a"/><circle cx="128" cy="63" r="1.4" fill="#6cf09a"/><circle cx="146" cy="63" r="1.4" fill="#ffd27a"/></g>
+    <rect x="48" y="88" width="104" height="4" fill="#9a6a3c"/><rect x="48" y="91" width="104" height="2" fill="#6d4826"/>
+    <g stroke="#c89a62" stroke-width="1.3"><path d="M48 80 H152"/><path d="M50 80 V88 M60 80 V88 M70 80 V88 M80 80 V88 M120 80 V88 M130 80 V88 M140 80 V88 M150 80 V88"/></g>
+    <path d="M40 93 h8 v-2 h-3 v-2 h-3 v-2 h-2 Z" fill="#9a6a3c"/>
+    <ellipse cx="128" cy="105" rx="24" ry="6" fill="#bfe9ff" opacity="0.6"/><rect x="106" y="100" width="44" height="9" rx="4.5" fill="url(#aSbP)" stroke="#f4f8ff" stroke-width="1.4"/>
+    <path d="M112 104 q3 -1.5 6 0 t6 0 M128 105 q3 -1.5 6 0 t6 0" stroke="#e6fbff" stroke-width="0.8" fill="none" opacity="0.8"/>
+    <path d="M58 103 l6 -10 l6 10 Z M60 96 l4 -7 l4 7 Z" fill="#1d6b45"/>`),
+  // Tewkes Road: a red-brick semi with a hip roof and a chimney, bay windows, snow, and the lamp post outside
+  tewkes: svg(`<defs>${SKY('aTwS', '#3a3a7a', '#141634')}${WIN('aTwW')}<pattern id="aTwB" width="8" height="5" patternUnits="userSpaceOnUse"><rect width="8" height="5" fill="#a24f36"/><path d="M0 2.5 H8 M0 5 H8 M4 0 V2.5 M0 2.5 V5 M8 2.5 V5" stroke="#d29a7c" stroke-width="0.5" opacity="0.6"/></pattern>
+    <radialGradient id="aTwL" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#ffd27a" stop-opacity="0.75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient></defs>
+    <rect width="200" height="120" fill="url(#aTwS)"/>${STARS}
+    <path d="M0 98 H200 V120 H0 Z" fill="#dfe9fb"/><rect y="96" width="200" height="5" fill="#9fb0c8"/>
+    <rect x="86" y="14" width="10" height="16" fill="url(#aTwB)"/><rect x="85" y="12" width="12" height="3" fill="#f4f8ff"/>
+    <path d="M52 40 L72 22 L114 22 L134 40 Z" fill="#4a3a3f"/><path d="M50 41 L72 21 L114 21 L136 41" fill="none" stroke="#f4f8ff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    <rect x="56" y="40" width="74" height="57" fill="url(#aTwB)"/><path d="M93 40 V97" stroke="#7a3524" stroke-width="1"/>
+    <rect class="tw" x="62" y="46" width="11" height="11" fill="url(#aTwW)" stroke="#f4f8ff" stroke-width="1.2"/><rect class="tw b" x="78" y="46" width="11" height="11" fill="url(#aTwW)" stroke="#f4f8ff" stroke-width="1.2"/>
+    <rect x="98" y="46" width="11" height="11" fill="#28345a" stroke="#f4f8ff" stroke-width="1.2"/><rect class="tw c" x="114" y="46" width="11" height="11" fill="url(#aTwW)" stroke="#f4f8ff" stroke-width="1.2"/>
+    <path d="M60 66 h18 v14 h-18 Z" fill="url(#aTwW)" class="tw" stroke="#f4f8ff" stroke-width="1.4"/><path d="M58 65 h22 l-2 -3 h-18 Z" fill="#f4f8ff"/>
+    <rect x="82" y="72" width="9" height="25" fill="#2f6b45"/><path d="M80 71 h13 l-1.5 -3 h-10 Z" fill="#f4f8ff"/><circle cx="86.5" cy="78" r="2.4" fill="none" stroke="#e8405a" stroke-width="1.3"/>
+    <rect x="95" y="72" width="9" height="25" fill="#3a5a8a"/><path d="M94 71 h13 l-1.5 -3 h-10 Z" fill="#f4f8ff"/>
+    <path d="M108 66 h18 v14 h-18 Z" fill="#28345a" stroke="#f4f8ff" stroke-width="1.4"/><path d="M106 65 h22 l-2 -3 h-18 Z" fill="#f4f8ff"/>
+    <rect x="52" y="90" width="82" height="7" fill="#8a4a34"/><rect x="52" y="89" width="82" height="2" fill="#f4f8ff"/>
+    <circle cx="146" cy="42" r="22" fill="url(#aTwL)"/><rect x="144.8" y="44" width="2.6" height="54" fill="#22263a"/><path d="M141 44 h10 l-2 -6 h-6 Z" fill="#2c3146"/><rect x="142.5" y="40" width="7" height="3" fill="#ffe7a8"/><path d="M141 98 h10 v-3 h-10 Z" fill="#22263a"/>
+    <path d="M140 38 h12 l-1.5 -2 h-9 Z" fill="#f4f8ff"/>`),
+  // Feed Nan: a bar of chocolate in Nan's own wrapper, a bite out of the corner, hearts and sparkles
+  hangry: svg(`<defs>${SKY('aHgS', '#4a1f3a', '#1a0f24')}<linearGradient id="aHgF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset="0.5" stop-color="#c99a3a"/><stop offset="1" stop-color="#ffe39e"/></linearGradient>
+    <mask id="aHgM"><rect width="200" height="120" fill="#fff"/><circle cx="128" cy="30" r="7" fill="#000"/><circle cx="136" cy="38" r="6" fill="#000"/><circle cx="131" cy="25" r="5" fill="#000"/></mask></defs>
+    <rect width="200" height="120" fill="url(#aHgS)"/><circle cx="100" cy="60" r="56" fill="#ff8aa0" opacity="0.12"/>
+    <g transform="rotate(-14 100 62)"><g mask="url(#aHgM)"><rect x="66" y="22" width="68" height="44" rx="4" fill="#5a2c16"/>
+      <g fill="#7a4022" stroke="#3e1d0c" stroke-width="1"><rect x="69" y="25" width="19" height="17" rx="2"/><rect x="90.5" y="25" width="19" height="17" rx="2"/><rect x="112" y="25" width="19" height="17" rx="2"/>
+      <rect x="69" y="45" width="19" height="17" rx="2"/><rect x="90.5" y="45" width="19" height="17" rx="2"/><rect x="112" y="45" width="19" height="17" rx="2"/></g>
+      <g fill="#a1603a" opacity="0.7"><rect x="71" y="27" width="15" height="3" rx="1.5"/><rect x="92.5" y="27" width="15" height="3" rx="1.5"/><rect x="114" y="27" width="15" height="3" rx="1.5"/><rect x="71" y="47" width="15" height="3" rx="1.5"/><rect x="92.5" y="47" width="15" height="3" rx="1.5"/><rect x="114" y="47" width="15" height="3" rx="1.5"/></g></g>
+      <path d="M62 58 L138 58 L140 102 L60 102 Z" fill="url(#aHgF)"/><rect x="60" y="64" width="80" height="38" rx="3" fill="#c8243c"/><rect x="60" y="64" width="80" height="5" fill="#e8405a"/>
+      <text x="100" y="90" text-anchor="middle" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-weight="900" font-size="15" fill="#fff4d6" letter-spacing="1">NAN'S</text></g>
+    <path class="sp" d="M40 30 l2.5 6 l6 2.5 l-6 2.5 l-2.5 6 l-2.5 -6 l-6 -2.5 l6 -2.5 Z" fill="#ffe39e"/><path class="sp b" d="M160 78 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 Z" fill="#ffe39e"/>
+    <path class="sp c" d="M156 26 c-3 -5 -10 -2 -8 3 c1 3 8 7 8 7 s7 -4 8 -7 c2 -5 -5 -8 -8 -3 Z" fill="#ff6b8a"/><path class="sp" d="M46 88 c-2 -4 -8 -2 -6 2 c1 2 6 5 6 5 s5 -3 6 -5 c2 -4 -4 -6 -6 -2 Z" fill="#ff6b8a"/>`),
+  // Fling the Family: a launch arc down the lawn, someone mid-flight, distance markers and a flag
+  fling: svg(`<defs>${SKY('aFlS', '#1f3f86', '#0c1a3c')}</defs><rect width="200" height="120" fill="url(#aFlS)"/>${STARS}
+    <path d="M0 92 Q100 84 200 92 V120 H0 Z" fill="#2f6b45"/><path d="M0 96 Q100 89 200 96" stroke="#dfe9fb" stroke-width="2.5" fill="none" opacity="0.7"/>
+    <g fill="#f4f8ff" opacity="0.85"><rect x="78" y="88" width="1.5" height="7"/><rect x="104" y="87" width="1.5" height="7"/><rect x="130" y="88" width="1.5" height="7"/></g>
+    <g font-family="Arial, sans-serif" font-size="6" font-weight="700" fill="#cfe3ff" text-anchor="middle"><text x="79" y="104">10m</text><text x="105" y="103">20m</text><text x="131" y="104">30m</text></g>
+    <path d="M52 88 Q96 4 148 86" fill="none" stroke="#ffd27a" stroke-width="2.4" stroke-dasharray="5 4" stroke-linecap="round"/>
+    <path d="M44 92 L58 80 L62 84 L50 94 Z" fill="#8a5a32"/><rect x="40" y="90" width="20" height="4" rx="2" fill="#5a3a22"/>
+    <path d="M148 86 V66" stroke="#f4f8ff" stroke-width="1.5"/><path d="M148.5 66 L162 70 L148.5 74 Z" fill="#e8405a"/>
+    <g class="fl"><g transform="translate(100 40) rotate(-20)"><circle r="5" fill="#ffd7b0"/><path d="M-5 -2 Q0 -11 6 -3 Z" fill="#e8405a"/><circle cx="6.5" cy="-3.5" r="1.6" fill="#fff"/>
+      <rect x="-4.5" y="5" width="9" height="11" rx="3" fill="#e8405a"/><path d="M-4 8 L-12 2 M4 8 L12 3 M-2 16 L-6 25 M2 16 L7 24" stroke="#ffd7b0" stroke-width="2.6" stroke-linecap="round"/></g></g>
+    <g stroke="#fff" stroke-width="1.2" opacity="0.6" stroke-linecap="round"><path d="M84 44 h-8 M86 50 h-10 M88 38 h-6"/></g>`),
+  // Free Roam: the tree and a pile of presents
+  roam: svg(`<defs>${SKY('aRmS', '#16486a', '#0a1a30')}<linearGradient id="aRmT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2fa36a"/><stop offset="1" stop-color="#14634a"/></linearGradient></defs>
+    <rect width="200" height="120" fill="url(#aRmS)"/>${STARS}<circle cx="80" cy="60" r="48" fill="#ffd27a" opacity="0.1"/>
+    <path d="M0 98 Q100 92 200 98 V120 H0 Z" fill="#dfe9fb"/>
+    <rect x="73" y="86" width="8" height="12" fill="#5a3a22"/><path d="M77 22 L96 52 L58 52 Z M77 38 L102 72 L52 72 Z M77 56 L108 90 L46 90 Z" fill="url(#aRmT)"/>
+    <path d="M60 60 Q77 68 94 58 M54 80 Q77 88 100 78" fill="none" stroke="#ffd27a" stroke-width="1.2"/>
+    <g class="lt"><circle cx="70" cy="48" r="2" fill="#ff5a6e"/><circle cx="88" cy="66" r="2" fill="#5ad6ff"/><circle cx="62" cy="84" r="2" fill="#ffd27a"/></g><g class="lt o"><circle cx="82" cy="46" r="2" fill="#ffd27a"/><circle cx="66" cy="68" r="2" fill="#6cf09a"/><circle cx="94" cy="84" r="2" fill="#ff5a6e"/></g>
+    <path class="sp" d="M77 12 L79.5 18 L86 18.5 L81 22.5 L82.5 29 L77 25.5 L71.5 29 L73 22.5 L68 18.5 L74.5 18 Z" fill="#ffe39e"/>
+    <rect x="104" y="72" width="30" height="26" rx="2" fill="#e8405a"/><rect x="116" y="72" width="6" height="26" fill="#ffd27a"/><rect x="104" y="82" width="30" height="5" fill="#ffd27a"/>
+    <path d="M119 72 c-8 -8 -14 -2 -6 0 Z M119 72 c8 -8 14 -2 6 0 Z" fill="#ffd27a"/>
+    <rect x="136" y="80" width="22" height="18" rx="2" fill="#3a7bd5"/><rect x="145" y="80" width="4" height="18" fill="#f4f8ff"/><path d="M147 80 c-6 -6 -10 -1 -4 0 Z M147 80 c6 -6 10 -1 4 0 Z" fill="#f4f8ff"/>
+    <rect x="110" y="56" width="20" height="16" rx="2" fill="#2f8a4a"/><rect x="118" y="56" width="4" height="16" fill="#e8405a"/><path d="M120 56 c-6 -6 -10 -1 -4 0 Z M120 56 c6 -6 10 -1 4 0 Z" fill="#e8405a"/>
+    <path class="sp b" d="M160 56 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2 Z" fill="#fff"/><path class="sp c" d="M38 40 l1.6 4 l4 1.6 l-4 1.6 l-1.6 4 l-1.6 -4 l-4 -1.6 l4 -1.6 Z" fill="#fff"/>`),
+};
+
 const PLACES = [
   { id: 'sandybay', ico: '🏡', name: "Nan's new house", sub: 'Sandy Bay', desc: 'Nan\'s park home at Sandy Bay, where half the over-60s of Essex are her best friends. Lounge, kitchen-diner, the garden with her garages and her silver Micra, the green out the back, and the neighbours\' lights.' },
   { id: 'tewkes', ico: '🏠', name: "Nan's old house", sub: 'Tewkes Road', desc: 'The family home where Karen and Lisa grew up. Front room with the gas fire, the dining room, the kitchen, the long back garden, and the height marks on the door frame.' },
 ];
 const MODES = [
-  { id: 'hangry', ico: '🍫', name: 'Feed Nan', desc: 'Three minutes. Nan is getting HANGRY. Find what she wants and get it to her before she blows.', noJoan: true },
-  { id: 'fling', ico: '🚀', name: 'Fling the Family', desc: 'Out in the garden. Everyone queues up; launch them down the lawn. Furthest fling wins.' },
-  { id: 'roam', ico: '🎁', name: 'Free Roam', desc: 'No timer. Wander round, eat everything, pull crackers, annoy Michael.' },
+  { id: 'hangry', ico: '🍫', name: 'Feed Nan', sub: 'Three minutes · beat the hangry', desc: 'Three minutes. Nan is getting HANGRY. Find what she wants and get it to her before she blows.', noJoan: true },
+  { id: 'fling', ico: '🚀', name: 'Fling the Family', sub: 'Furthest fling wins', desc: 'Out in the garden. Everyone queues up; launch them down the lawn. Furthest fling wins.' },
+  { id: 'roam', ico: '🎁', name: 'Free Roam', sub: 'No timer · go wild', desc: 'No timer. Wander round, eat everything, pull crackers, annoy Michael.' },
 ];
 const GROUPS = [
   { name: 'The Masons', color: TEAMS.mason.color, ids: TEAMS.mason.members },
   { name: 'The Cahalanes', color: TEAMS.cahalane.color, ids: TEAMS.cahalane.members },
   { name: 'Nan (Joan Cook)', color: TEAMS.cook.color, ids: TEAMS.cook.members },
 ];
+// a few words under each name on their card
+const TAGS = { tommy: 'Marketing whizz', charli: 'Films it all', karen: 'Not involved. Involved.', paul: 'Always right', lisa: 'Asda legend', michael: 'Retired postie',
+  sophie: 'London girl', jimmy: 'Tall. Gamer.', joan: 'Loves chocolate' };
 
 const $ = (s) => document.querySelector(s);
 const q = new URLSearchParams(location.search);
@@ -58,27 +144,51 @@ if (sel.me === 'joan' && sel.mode === 'hangry') sel.mode = 'roam';
 
 let resolve; window.xmasMenu = new Promise(r => { resolve = r; });
 const screens = ['title', 'who', 'where', 'what'];
-function show(id) { for (const s of screens) $('#sc-' + s).hidden = s !== id; $('#menu').scrollTop = 0; blip(); }
+// screen changes: the old one slips out (170ms), the new one slides in from the side you're heading, cards dealt in
+let cur = null, swapT = 0;
+const restart = (el, c) => { el.classList.remove(c); void el.offsetWidth; el.classList.add(c); };
+function show(id) {
+  const dir = cur && screens.indexOf(id) < screens.indexOf(cur) ? 'b' : 'f', old = cur && cur !== id ? $('#sc-' + cur) : null;
+  clearTimeout(swapT); cur = id;
+  const swap = () => { for (const s of screens) { const el = $('#sc-' + s); el.hidden = s !== id; el.classList.remove('in-f', 'in-b', 'out-f', 'out-b'); }
+    restart($('#sc-' + id), 'in-' + dir); $('#menu').scrollTop = 0; };
+  if (old && !old.hidden) { old.classList.add('out-' + dir); swapT = setTimeout(swap, 170); } else swap();
+  blip();
+}
 function blip() { try { const a = blip.ctx || (blip.ctx = new (window.AudioContext || window.webkitAudioContext)()); const o = a.createOscillator(), g = a.createGain(); o.type = 'triangle'; o.frequency.value = 660 + Math.random() * 200; g.gain.setValueAtTime(0.05, a.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + 0.15); o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + 0.16); } catch (e) {} }
+// every big button gives a little bounce when it's let go
+document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('.big'); if (b) restart(b, 'bounce'); }, true);
+document.addEventListener('animationend', (e) => { const c = e.target.classList; if (c && (c.contains('bounce') || c.contains('pop'))) c.remove('bounce', 'pop'); });
 
 function drawWho() {
-  $('#who-list').innerHTML = GROUPS.map(g => `<div class="grp"><h3 style="--c:${g.color}">${g.name}</h3><div class="cards">${g.ids.map(id => { const f = FAMILY[id];
-    return `<button class="pc${id === sel.me ? ' sel' : ''}" data-id="${id}" style="--c:${f.color}"><span class="em">${f.emoji}</span><b>${f.name}</b></button>`; }).join('')}</div></div>`).join('');
-  $('#who-blurb').textContent = FAMILY[sel.me].blurb;
+  let n = 0;
+  $('#who-list').innerHTML = GROUPS.map(g => `<div class="grp"><h3 class="deal" style="--c:${g.color};--i:${n}">${g.name}</h3><div class="cards">${g.ids.map(id => { const f = FAMILY[id];
+    return `<button class="pc deal${id === sel.me ? ' sel' : ''}" data-id="${id}" style="--c:${f.color};--i:${++n}"><span class="em">${f.emoji}</span><b>${f.name}</b><i>${TAGS[id] || ''}</i></button>`; }).join('')}</div></div>`).join('');
+  hero(false);
 }
-function drawWhere() { $('#where-list').innerHTML = PLACES.map(p => `<button class="bc${p.id === sel.place ? ' sel' : ''}" data-id="${p.id}"><span class="em">${p.ico}</span><b>${p.name}</b><u>${p.sub}</u><i>${p.desc}</i></button>`).join(''); }
+// the big preview of whoever's picked
+function hero(anim) {
+  const f = FAMILY[sel.me], h = $('#who-hero'); h.style.setProperty('--c', f.color);
+  $('#who-av').textContent = f.emoji; $('#who-name').innerHTML = `${f.name}<small>${f.team === 'cook' ? 'The Cooks' : f.team === 'cahalane' ? 'The Cahalanes' : 'The Masons'}</small>`;
+  $('#who-role').textContent = f.role || ''; $('#who-blurb').textContent = f.blurb;
+  if (anim) restart(h, 'swap');
+}
+const card = (x, on, extra = '', i = 0, txt = x.desc) => `<button class="bc deal${on ? ' sel' : ''}${extra ? ' off' : ''}" data-id="${x.id}" style="--i:${i}" ${extra}><span class="art">${ART[x.id] || ''}</span><span class="txt"><b>${x.ico} ${x.name}</b>${x.sub ? `<u>${x.sub}</u>` : ''}<i>${txt}</i></span></button>`;
+function drawWhere() { $('#where-list').innerHTML = PLACES.map((p, i) => card(p, p.id === sel.place, '', i)).join(''); }
 function drawWhat() {
-  $('#what-list').innerHTML = MODES.map(m => { const off = m.noJoan && sel.me === 'joan';
-    return `<button class="bc${m.id === sel.mode ? ' sel' : ''}${off ? ' off' : ''}" data-id="${m.id}" ${off ? 'disabled' : ''}><span class="em">${m.ico}</span><b>${m.name}</b><i>${off ? "You can't feed yourself, Nan. Well, you can. That's the problem." : m.desc}</i></button>`; }).join('');
+  $('#what-list').innerHTML = MODES.map((m, i) => { const off = m.noJoan && sel.me === 'joan';
+    return card(m, m.id === sel.mode, off ? 'disabled' : '', i, off ? "You can't feed yourself, Nan. Well, you can. That's the problem." : m.desc); }).join('');
 }
+// picking a card: move the glow onto it (no redraw, so nothing deals in again) and give it a pop
+function pick(list, b) { list.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); restart(b, 'pop'); blip(); }
 function go() {
   try { localStorage.setItem('xm_menu', JSON.stringify(sel)); } catch (e) {}
   $('#menu').hidden = true; $('#loadscreen').hidden = false; tips(); resolve({ ...sel });      // (straight to loading)
 }
 
-$('#who-list').addEventListener('click', (e) => { const b = e.target.closest('.pc'); if (!b) return; sel.me = b.dataset.id; if (sel.me === 'joan' && sel.mode === 'hangry') sel.mode = 'roam'; drawWho(); blip(); });
-$('#where-list').addEventListener('click', (e) => { const b = e.target.closest('.bc'); if (!b) return; sel.place = b.dataset.id; drawWhere(); blip(); });
-$('#what-list').addEventListener('click', (e) => { const b = e.target.closest('.bc'); if (!b || b.disabled) return; sel.mode = b.dataset.id; drawWhat(); blip(); });
+$('#who-list').addEventListener('click', (e) => { const b = e.target.closest('.pc'); if (!b) return; sel.me = b.dataset.id; if (sel.me === 'joan' && sel.mode === 'hangry') sel.mode = 'roam'; pick($('#who-list'), b); hero(true); });
+$('#where-list').addEventListener('click', (e) => { const b = e.target.closest('.bc'); if (!b) return; sel.place = b.dataset.id; pick($('#where-list'), b); });
+$('#what-list').addEventListener('click', (e) => { const b = e.target.closest('.bc'); if (!b || b.disabled) return; sel.mode = b.dataset.id; pick($('#what-list'), b); });
 $('#btn-play').addEventListener('click', () => { drawWho(); show('who'); });
 $('#who-next').addEventListener('click', () => { drawWhere(); show('where'); });
 $('#where-back').addEventListener('click', () => { drawWho(); show('who'); });

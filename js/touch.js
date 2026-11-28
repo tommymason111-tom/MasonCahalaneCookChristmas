@@ -39,6 +39,9 @@ export function setupTouch(cb) {
 #emote-wheel .ew-x { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; border: 3px solid #fff; background: rgba(0,0,0,0.6); color: #fff; font: 900 26px Arial; }`; document.head.appendChild(st);
   const stick = root.querySelector('#stick'), knob = root.querySelector('#knob');
   const eat = root.querySelector('#btn-eat'), thr = root.querySelector('#btn-throw'), hint = root.querySelector('#hint'), spr = root.querySelector('#btn-sprint');
+  // (the EAT button's icon follows its label: main.js changes the text to PULL / DRINK, the stylesheet picks the icon)
+  const tagEat = () => { if (eat.dataset.l !== eat.textContent) eat.dataset.l = eat.textContent; }; tagEat();
+  try { new MutationObserver(tagEat).observe(eat, { childList: true, characterData: true, subtree: true }); } catch (e) {}
   const showSprint = (on) => { spr.classList.toggle('on', on); spr.textContent = on ? '🏃 SPRINTING' : '🏃 SPRINT'; };
 
   // ---- joystick ----
