@@ -257,7 +257,7 @@ export function buildHouse(C) {
         Q.add(blindMat, pw - 0.04, TOP - DW - 0.4, axis === 'x' ? a : c + dir * 0.1, TOP - 0.25 - (TOP - DW - 0.4) / 2, axis === 'x' ? c + dir * 0.1 : a, axis === 'x' ? 0 : PI / 2); }
       k.blockers.push(axis === 'x' ? { x0: a0, x1: a1, z0: c - 0.08, z1: c + 0.08, y1: TOP, hard: true } : { x0: c - 0.08, x1: c + 0.08, z0: a0, z1: a1, y1: TOP, hard: true }); }; };
     sideGlass('z', x1, ZDN + IT / 2, ZN + 0.02, -1); side('z', x0, ZDN + IT / 2, ZDU - IT / 2, 1);
-    for (const [x, z] of [[x0, ZDN], [x1, ZDN]]) k.box(0.14, TOP, 0.14, x, TOP / 2, z, WHITE, { collide: true });
+    for (const [x, z] of [[x0, ZDN], [x1, ZDN]]) k.box(0.14, TOP, 0.14, x, TOP / 2, z, WHITE, { collide: true, block: true });
     // the roof: hipped, polycarbonate panes between white glazing bars, a ridge with a finial at the garden end
     const polyMat = new THREE.MeshLambertMaterial({ map: TX.polyTex(), transparent: true, opacity: 0.7, side: THREE.DoubleSide, depthWrite: false });
     const CR = hipRoof(Q, k, polyMat, { x0: x0 - 0.12, x1: x1 + 0.12, z0: ZDN - 0.12, z1: ZDU, y: TOP + 0.02, p: 0.42, ov: 0.12, axis: 'z', ends: { z1: 'open' }, edges: { x0: true, x1: true, z0: false, z1: false }, ridgeCol: WHITE, fascia: WHITE, tile: 1.2 });

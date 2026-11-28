@@ -10,7 +10,7 @@ import * as TX from './tewkes_tex.js';
 import { hipRoof } from './tewkes_bung.js';
 import { stick, lampPost, car, BULBS } from './tewkes_props.js';
 import { part, sph } from '../geo.js';
-import { ZPAVE, ZROAD, ZROAD2, ZPAVE2, XPW, XPE } from './tewkes_plan.js';
+import { ZPAVE, ZROAD, ZROAD2, ZPAVE2, XPW, XPE, FLANE } from './tewkes_plan.js';
 
 const FRONT2 = 21.4;            // the fronts of the bungalows across the road
 
@@ -30,7 +30,7 @@ export function buildStreet(C, H) {
   for (const x of [-20, 6, 30]) k.box(0.5, 0.01, 0.3, x, 0.005, ZROAD + 0.25, 0x222222);
   for (const [x, z, ry] of [[-44.5, ZROAD - 0.3, 0], [49.5, ZROAD2 + 0.3, 0]]) for (let i = 0; i < 6; i++) k.box(0.5, 0.006, 0.1, x - 2.5 + i, 0.006, z, 0xe8e8e0);
   // (nobody wanders into the neighbours' gardens or the houses across the road: the edge of the pavement is as far as anyone goes)
-  k.blockers.push({ x0: -14, x1: 14, z0: ZPAVE2 + 0.1, z1: 17.5, y1: 1, hard: true }, { x0: -14, x1: XPW, z0: -18, z1: ZPAVE - 0.05, y1: 2, hard: true }, { x0: XPE, x1: 14, z0: -18, z1: ZPAVE - 0.05, y1: 2, hard: true });
+  k.blockers.push({ x0: -14, x1: 14, z0: ZPAVE2 + 0.1, z1: 17.5, y1: 1, hard: true }, { x0: -14, x1: XPW, z0: -18, z1: ZPAVE - 0.05, y1: 2, hard: true }, ...(C.fling ? [{ x0: XPE, x1: 32, z0: -18, z1: FLANE.z0, y1: 2, hard: true }, { x0: XPE, x1: 32, z0: FLANE.z1, z1: ZPAVE - 0.05, y1: 2, hard: true }, { x0: FLANE.x1, x1: 32, z0: -18, z1: ZPAVE, y1: 2, hard: true }] : [{ x0: XPE, x1: 14, z0: -18, z1: ZPAVE - 0.05, y1: 2, hard: true }]));      // (Fling: a strip open over next door's back garden)
   // the street sign at the end of the drive
   { const sign = TX.streetSignTex('TEWKES ROAD', 'CANVEY ISLAND · SS8'); for (const [x, z, ry] of [[-6.8, ZPAVE + 0.2, 0], [9.0, ZPAVE2 + 0.25, PI]]) { for (const dx of [-0.55, 0.55]) k.box(0.06, 1.0, 0.06, x + dx, 0.5, z, 0x2a2a2a); k.box(1.25, 0.32, 0.04, x, 1.0, z, 0x2a2a2a); k.label('TEWKES ROAD', 1.2, 0.28, [x, 1.0, z + (ry ? -0.025 : 0.025)], [0, ry, 0], { tex: sign }); } }
 
@@ -96,6 +96,6 @@ export function buildStreet(C, H) {
     const wg = new THREE.PlaneGeometry(1.4, 1.1); const wi = new THREE.InstancedMesh(wg, C.mats.winMats[1], wins.length); wins.forEach(([x, y, z, dir], i) => wi.setMatrixAt(i, m4.compose(v.set(x, y, z), q.setFromEuler(new THREE.Euler(0, dir > 0 ? 0 : PI, 0)), s.set(1, 1, 1))));
     for (const m of [bi, ri, wi]) { m.instanceMatrix.needsUpdate = true; m.userData.keep = true; m.castShadow = false; C.scene.add(m); } }
   // trees in the gardens round about
-  for (const [x, z, s] of [[-22, -12, 1.2], [20, -14, 1.3], [-14, 26, 1.1], [30, 26, 1.0], [-40, -6, 1.2], [44, -8, 1.1]]) { k.cyl(0.18 * s, 0.25 * s, 2.6 * s, x, 1.3 * s, z, 0x4a3a2a, 8); k.parts.push(part(new THREE.IcosahedronGeometry(1.6 * s, 1), 0x3a5a2a, [x, 3.6 * s, z])); }
+  for (const [x, z, s] of [[-22, -12, 1.2], [20, C.fling ? -17.5 : -14, 1.3], [-14, 26, 1.1], [30, 26, 1.0], [-40, -6, 1.2], [44, -8, 1.1]]) { k.cyl(0.18 * s, 0.25 * s, 2.6 * s, x, 1.3 * s, z, 0x4a3a2a, 8); k.parts.push(part(new THREE.IcosahedronGeometry(1.6 * s, 1), 0x3a5a2a, [x, 3.6 * s, z])); }
   return {};
 }

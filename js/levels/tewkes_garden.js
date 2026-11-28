@@ -19,7 +19,7 @@ import { SwingDoor } from './sandybay_garden.js';
 import { LidHinge } from './tewkes_open.js';
 import { stick, rnd, BULBS, backing } from './tewkes_props.js';
 import { part, sph, merge, vcLambert } from '../geo.js';
-import { DECKH, W, XDK, E, ZPN, ZDN, ZN, ZST, ZLF, ZF, XHW, LW, XPE, XPW, ZPAVE, LAWN, POND, BBQ, WOOD, STRIP, MSHED, GATEZ, STEPS } from './tewkes_plan.js';
+import { DECKH, W, XDK, E, ZPN, ZDN, ZN, ZST, ZLF, ZF, XHW, LW, XPE, XPW, ZPAVE, LAWN, POND, BBQ, WOOD, STRIP, MSHED, GATEZ, STEPS, FLANE } from './tewkes_plan.js';
 
 const CHROME_ = () => 0xd4d8dc;
 const PINE = 0xa0582a, PINED = 0x7a4020, BLACK = 0x161618, CONC = 0xa8a49c;
@@ -49,10 +49,13 @@ export function buildGarden(C, H) {
     along ? k.texBox(len, h - 0.15, 0.04, a0 + len / 2, 0.15 + (h - 0.15) / 2, z0, tex, { tile: 1.83, collide: true, block: true }) : k.texBox(0.04, h - 0.15, len, x0, 0.15 + (h - 0.15) / 2, a0 + len / 2, tex, { tile: 1.83, collide: true, block: true });
     along ? k.box(len, 0.15, 0.05, a0 + len / 2, 0.075, z0, CONC) : k.box(0.05, 0.15, len, x0, 0.075, a0 + len / 2, CONC);
     for (let t = 0; t <= len + 0.01; t += Math.min(1.83, len)) { const px = along ? a0 + t : x0, pz = along ? z0 : a0 + t; k.box(0.1, h + 0.08, 0.1, px, (h + 0.08) / 2, pz, posts); for (const y of [0.5, 1.0, 1.5]) k.cyl(0.012, 0.012, 0.11, px, y, pz, 0x6a6a6a, 6); } };
-  fence(XDK, ZPN - 0.02, XPE, ZPN - 0.02); fence(XPE, ZPN, XPE, -4.6, { tex: CB });
+  fence(XDK, ZPN - 0.02, XPE, ZPN - 0.02); if (C.fling) { fence(XPE, ZPN, XPE, FLANE.z0, { tex: CB }); fence(XPE, FLANE.z1, XPE, -4.6, { tex: CB }); } else fence(XPE, ZPN, XPE, -4.6, { tex: CB });
   { const BLK = TX.blackFenceTex(); fence(XPE, -4.6, XPE, GATEZ, { tex: BLK, h: 1.95, posts: 0x1c1c1e }); fence(MSHED.x0 - 0.02, GATEZ, XPE, GATEZ, { tex: BLK, h: 1.95, posts: 0x1c1c1e }); }
   fence(XPW, ZST, XPW, 5.0, { h: 1.2, tex: TX.closeBoardTex(), posts: 0x9a968e });
-  k.blockers.push({ x0: XPE, x1: XPE + 0.5, z0: ZPN, z1: GATEZ, y1: 2, hard: true }, { x0: XDK, x1: XPE, z0: ZPN - 0.5, z1: ZPN, y1: 2, hard: true });
+  k.blockers.push(...(C.fling ? [{ x0: XPE, x1: XPE + 0.5, z0: ZPN, z1: FLANE.z0, y1: 2, hard: true }, { x0: XPE, x1: XPE + 0.5, z0: FLANE.z1, z1: GATEZ, y1: 2, hard: true }] : [{ x0: XPE, x1: XPE + 0.5, z0: ZPN, z1: GATEZ, y1: 2, hard: true }]), { x0: XDK, x1: XPE, z0: ZPN - 0.5, z1: ZPN + 0.07, y1: 2, hard: true });
+  // FLING THE FAMILY: no wood shed, a gap in the fence, and the lawn carries on over next door's back garden (their house off to the side)
+  if (C.fling) { polyFloor([[[WOOD.x0 - 0.05, WOOD.z0], [XPE, WOOD.z0], [XPE, WOOD.z1 + 0.02], [WOOD.x0 - 0.05, WOOD.z1 + 0.02]]], TX.astroTex(), 0.005, 1.2); polyFloor([[[XPE, ZPN], [FLANE.x1, ZPN], [FLANE.x1, -9.6], [XPE, -9.6]]], TX.grassTex(), 0.0048, 1.6);
+    for (const z of [ZPN, -9.6]) fence(XPE + 0.3, z, FLANE.x1, z, { tex: CB }); }
 
   // ======================================================== THE DECKING
   const DT = TX.deckTex(), dx0 = XDK + 0.07, dz0 = ZPN + 0.02, dz1 = ZN - 0.125;
@@ -146,11 +149,11 @@ export function buildGarden(C, H) {
       for (let i = 0; i <= n; i++) { const a = (along ? x0 : z0) + i * L / n; along ? k.box(0.02, h, 0.02, a, y0 + h / 2, fz + 0.04, 0xd8c8a8) : k.box(0.02, h, 0.02, fz - 0.04, y0 + h / 2, a, 0xd8c8a8); }
       for (let j = 0; j <= Math.round(h / 0.15); j++) along ? k.box(L, 0.02, 0.02, (x0 + x1) / 2, y0 + j * 0.15, fz + 0.05, 0xd8c8a8) : k.box(0.02, 0.02, L, fz - 0.05, y0 + j * 0.15, (z0 + z1) / 2, 0xd8c8a8);
       for (let i = 0; i < L * 30; i++) { const t = rnd(), y = y0 + 0.1 + rnd() * (h - 0.1), a = (along ? x0 : z0) + t * L, p = along ? [a, y, fz + 0.06 + rnd() * 0.05] : [fz - 0.06 - rnd() * 0.05, y, a]; const g = new THREE.IcosahedronGeometry(0.06 + rnd() * 0.05, 0); k.parts.push(part(g, [0x2a4a1e, 0x3a5a24, 0x2e5222][i % 3], p)); if (i % 3 === 0) k.parts.push(part(sph(0.015, 5, 4), 0xfafaf4, [p[0] + (along ? 0 : -0.04), p[1] + 0.03, p[2] + (along ? 0.04 : 0)])); } };
-    trellis(BBQ.x0 + 0.1, ZPN + 0.03, 6.1, ZPN + 0.03); trellis(XPE - 0.03, -12.5, XPE - 0.03, -10.3, 1.4, 0.3);
+    trellis(BBQ.x0 + 0.1, ZPN + 0.03, 6.1, ZPN + 0.03); if (!C.fling) trellis(XPE - 0.03, -12.5, XPE - 0.03, -10.3, 1.4, 0.3);
     k.cyl(0.25, 0.2, 0.4, 5.7, 0.2, -14.9, 0x6a3a2a, 12); bush(5.7, 0.55, -14.9, 0.25, GRN, 20); k.blockers.push({ x0: 5.45, x1: 5.95, z0: -15.15, z1: -14.65, y1: 0.6 }); }
 
   // ======================================================== THE WOOD SHED (black, apex, a 4-pane window and a door to the lawn, the log store along its side)
-  { const { x0, x1, z0, z1 } = WOOD, Hw = 2.0, top = 2.6, zm = (z0 + z1) / 2, BS = TX.blackShedTex();
+  if (!C.fling) { const { x0, x1, z0, z1 } = WOOD, Hw = 2.0, top = 2.6, zm = (z0 + z1) / 2, BS = TX.blackShedTex();
     const DX0 = x0 + 0.22, DX1s = x0 + 1.12, T = 0.05;                                                  // (the door's opening on the right-hand side)
     for (const [a0, a1, z, ax] of [[z0, z1, x0 + T / 2, 'z'], [z0, z1, x1 - T / 2, 'z'], [x0, x1, z0 + T / 2, 'x'], [x0, DX0, z1 - T / 2, 'x'], [DX1s, x1, z1 - T / 2, 'x']]) { const L = a1 - a0, m = (a0 + a1) / 2;
       ax === 'x' ? k.texBox(L, Hw, T, m, Hw / 2, z, BS, { tile: 0.6, collide: true, block: true }) : k.texBox(T, Hw, L, z, Hw / 2, m, BS, { tile: 0.6, collide: true, block: true }); }
@@ -247,14 +250,15 @@ export function buildGarden(C, H) {
   // ======================================================== THE FRONT GARDEN
   // the raised SEMICIRCULAR bed out the front, centred on the house (its straight side along the path in front of the porch, its round side
   // to the pavement): curved brick edging, pebbles, the conifer, the pink hydrangea, box balls and a photinia. You go up the drive either side and round to the door
-  const BED = { cx: -0.2, z0: ZPAVE - 0.08, r: 2.7 };          // (z0: its straight edge, on the pavement; it curves back toward the house)
-  { const { cx, z0, r } = BED, pts = []; for (let i = 0; i <= 32; i++) { const a = i / 32 * PI; pts.push([cx + Math.cos(a) * r, z0 - Math.sin(a) * r]); }
+  const BED = { cx: -0.2, z0: ZPAVE - 0.08, r: 2.7, rz: ZPAVE - 0.08 - 1.52 };          // (z0: its straight edge, on the pavement; it curves back right up to the front step)
+  { const { cx, z0, r, rz } = BED, pts = []; for (let i = 0; i <= 48; i++) { const a = i / 48 * PI; pts.push([cx + Math.cos(a) * r, z0 - Math.sin(a) * rz]); }
     const sh = new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z))); const g = new THREE.ShapeGeometry(sh); g.rotateX(-PI / 2); const uv = g.attributes.uv, p = g.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / 0.7, p.getZ(i) / 0.7);
     const t = TX.chipsTex().clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: t, color: 0xb0a490 })); m.position.y = 0.3; C.scene.add(m);
-    for (let i = 0; i < 44; i++) { const a = (i + 0.5) / 44 * PI, x = cx + Math.cos(a) * (r + 0.06), z = z0 - Math.sin(a) * (r + 0.06); k.texBox(0.42, 0.32, 0.12, x, 0.16, z, C.mats.BRICK, { tile: 0.6 }).rotation.y = a - PI / 2; k.box(0.44, 0.03, 0.16, x, 0.335, z, 0xb8b0a4, { rot: [0, a - PI / 2, 0] }); }
+    { const E2 = []; for (let i = 0; i <= 160; i++) { const a = i / 160 * PI; E2.push([cx + Math.cos(a) * (r + 0.06), z0 - Math.sin(a) * (rz + 0.06)]); } let acc = 0; for (let i = 1; i < E2.length; i++) { const [xa, za] = E2[i - 1], [xb, zb] = E2[i]; acc += Math.hypot(xb - xa, zb - za); if (acc < 0.42 && i < E2.length - 1) continue; acc = 0; const j = Math.max(0, i - 3), [xs, zs] = E2[j], L = Math.hypot(xb - xs, zb - zs), ry = Math.atan2(-(zb - zs), xb - xs);      // (the brick edging round the curve, a brick every 42 cm)
+      k.texBox(0.42, 0.32, 0.12, (xb + xs) / 2, 0.16, (zb + zs) / 2, C.mats.BRICK, { tile: 0.6 }).rotation.y = ry; k.box(0.44, 0.03, 0.16, (xb + xs) / 2, 0.335, (zb + zs) / 2, 0xb8b0a4, { rot: [0, ry, 0] }); void L; } }
     k.texBox(2 * r + 0.2, 0.32, 0.12, cx, 0.16, z0 + 0.06, C.mats.BRICK, { tile: 0.6 }); k.box(2 * r + 0.24, 0.03, 0.16, cx, 0.335, z0 + 0.06, 0xb8b0a4);
-    k.colliders.push({ min: new THREE.Vector3(cx - r * 0.75, 0, z0 - r * 0.9), max: new THREE.Vector3(cx + r * 0.75, 0.3, z0) });
-    for (let i = 0; i < 6; i++) { const a0 = i / 6 * PI, a1 = (i + 1) / 6 * PI, xa = cx + Math.cos(a0) * r, xb = cx + Math.cos(a1) * r, zb2 = z0 - Math.max(Math.sin(a0), Math.sin(a1)) * r; k.blockers.push({ x0: Math.min(xa, xb) - 0.08, x1: Math.max(xa, xb) + 0.08, z0: zb2 - 0.1, z1: z0 + 0.12, y1: 0.4, hard: true }); }
+    k.colliders.push({ min: new THREE.Vector3(cx - r * 0.75, 0, z0 - rz * 0.9), max: new THREE.Vector3(cx + r * 0.75, 0.3, z0) });
+    for (let i = 0; i < 12; i++) { const a0 = i / 12 * PI, a1 = (i + 1) / 12 * PI, xa = cx + Math.cos(a0) * r, xb = cx + Math.cos(a1) * r, zb2 = z0 - Math.max(Math.sin(a0), Math.sin(a1)) * rz; k.blockers.push({ x0: Math.min(xa, xb) - 0.08, x1: Math.max(xa, xb) + 0.08, z0: zb2 - 0.1, z1: z0 + 0.12, y1: 0.4, hard: true }); }
     // the conifer: a Norway spruce, about the height of the house's ridge (half the size it really got), warm lights round it
     { const tx = cx - 0.45, tz = z0 - 1.0, Ht = 4.4; stick(k, new THREE.Vector3(tx, 0.3, tz), new THREE.Vector3(tx, Ht, tz), 0.12, 0.03, 0x4a3426, 6);
       const tiers = 20; for (let t = 0; t < tiers; t++) { const f = t / tiers, y = 0.5 + f * (Ht - 0.55), rr = 1.15 * Math.pow(1 - f, 0.9) + 0.1, n = Math.max(6, Math.round(12 * (1 - f)) + 5);

@@ -12,6 +12,8 @@ import { part, merge, vcLambert } from '../geo.js';
 
 const _r = new THREE.Ray(), _m = new THREE.Matrix4(), _v = new THREE.Vector3(), _b = new THREE.Box3();
 const AUTO = 25;      // (seconds an untouched cupboard stays open)
+// while a door or drawer is open or moving it's never culled (its bounds were worked out shut, inside the scaled level)
+const cull = (g, moving) => { if (g.userData.cullOff === moving) return; g.userData.cullOff = moving; g.traverse(o => { if (o.isMesh) o.frustumCulled = !moving; }); };
 
 // a cupboard door: a SwingDoor that eases and closes itself after a while
 export class CabDoor extends SwingDoor {
@@ -19,6 +21,7 @@ export class CabDoor extends SwingDoor {
   update(dt) {
     if (!this.drag) { const d = this.target - this.angle; if (Math.abs(d) > 1e-4) { this.angle += d * Math.min(1, dt * this.speed); this.group.rotation.y = this.angle; } }
     if (this.isOpen && !this.drag) { if ((this.openT += dt) > AUTO) { this.close(); this.openT = 0; } } else this.openT = 0;
+    cull(this.group, !!this.drag || Math.abs(this.angle - this.closed) > 0.01 || Math.abs(this.target - this.closed) > 0.01);
   }
 }
 
@@ -75,6 +78,7 @@ export class SlideDrawer {
   update(dt) {
     if (!this.drag) { const d = this.target - this.t; if (Math.abs(d) > 1e-4) { this.t += d * Math.min(1, dt * 8); this.place(); } }
     if (this.isOpen && !this.drag) { if ((this.openT += dt) > AUTO) { this.close(); this.openT = 0; } } else this.openT = 0;
+    cull(this.group, !!this.drag || this.t > 0.005 || this.target > 0.005);
   }
   follow(p) { const s = ((p.x - this.x0) * this.ox + (p.z - this.z0) * this.oz) / this.travel; this.t = this.target = Math.max(0, Math.min(1, s)); this.place(); }
 }
@@ -99,7 +103,7 @@ export class LidHinge {
     _b.min.set(-this.w / 2 - 0.02, -0.02, -0.02); _b.max.set(this.w / 2 + 0.02, 0.08, this.d + 0.03);
     const p = _r.intersectBox(_b, _v); return p ? p.applyMatrix4(this.pivot.matrixWorld).distanceTo(ray.origin) : Infinity;
   }
-  update(dt) { if (this.drag) return; const d = this.target - this.angle; if (Math.abs(d) > 1e-4) { this.angle += d * Math.min(1, dt * 6); this.pivot.rotation.x = this.angle; } }
+  update(dt) { cull(this.group, !!this.drag || this.angle < -0.01 || this.target < -0.01); if (this.drag) return; const d = this.target - this.angle; if (Math.abs(d) > 1e-4) { this.angle += d * Math.min(1, dt * 6); this.pivot.rotation.x = this.angle; } }
   follow(p) { this.group.updateMatrixWorld(true); _v.set(p.x, p.y, p.z); if (this.group.parent) this.group.parent.localToWorld(_v); const l = this.group.worldToLocal(_v); const a = -Math.atan2(l.y, Math.max(0.01, l.z)); this.angle = this.target = Math.max(this.openA, Math.min(0, a)); this.pivot.rotation.x = this.angle; }
 }
 

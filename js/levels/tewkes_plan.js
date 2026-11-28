@@ -61,6 +61,8 @@ export const WOOD = { x0: 6.2, x1: 8.35, z0: -15.7, z1: -12.74 };
 export const STRIP = { x0: 5.52, x1: 8.34, z0: -9.86, z1: -4.52 };
 export const MSHED = { x0: 6.12, x1: 8.28, z0: -3.44, z1: -2.1 };
 export const GATEZ = -2.0;
+// FLING THE FAMILY only: the landing strip carries on east from the lawn, through the back fence, over next door's back garden (z0..z1, out to x1)
+export const FLANE = { z0: -15.0, z1: -10.4, x1: 29.5 };
 export const STEPS = { x0: -0.72, x1: 0.04, z0: -13.0, z1: -11.4 };
 
 // ---- the openings: ax = the wall's axis ('x': the wall runs along x at z = c; 'z': along z at x = c), a0..a1 along it, y0..y1

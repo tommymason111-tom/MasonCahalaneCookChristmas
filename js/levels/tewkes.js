@@ -23,19 +23,22 @@ import * as TX from './tewkes_tex.js';
 import * as BGU from 'three/addons/utils/BufferGeometryUtils.js';
 import { Quads, FairyLights } from './tewkes_props.js';
 import { NavGrid } from '../nav.js';
-import { CEIL, EAVE, DECKH, W, LW, XU, XDK, XKE, XHW, XB, XWC, XHE, E, ZPN, ZDN, ZN, ZDU, ZWC, ZS, ZB2, ZP, ZST, ZH, ZLF, ZF, D, WIN, LAWN, STEPS, XPE, XPW } from './tewkes_plan.js';
+import { FLANE, CEIL, EAVE, DECKH, W, LW, XU, XDK, XKE, XHW, XB, XWC, XHE, E, ZPN, ZDN, ZN, ZDU, ZWC, ZS, ZB2, ZP, ZST, ZH, ZLF, ZF, D, WIN, LAWN, STEPS, XPE, XPW } from './tewkes_plan.js';
 import { buildHouse } from './tewkes_house.js';
 import { buildRooms } from './tewkes_rooms.js';
 import { buildGarden } from './tewkes_garden.js';
 import { buildStreet } from './tewkes_street.js';
 import { wireDoors } from './sandybay_garden.js';
+import { CabDoor, SlideDrawer, LidHinge } from './tewkes_open.js';
 
 const _skyV = new THREE.Vector3();
 const SC = 1.1;          // (the whole place is built at the plan's size, then made a tenth bigger across the ground: see the end)
 const FAM = (n) => `./assets/family/${n}.glb`;
 
 export function buildTewkesRoad(scene) {
-  const B = { x0: -13, x1: 13.5, z0: -17, z1: 17 };
+  // Fling the Family gets a long landing strip east over next door's back garden (the mode's picked before the level's built: menu.js keeps it)
+  const FLING = (() => { try { const m = JSON.parse(localStorage.getItem('xm_menu') || 'null'); if (m && m.mode) return m.mode === 'fling'; } catch (e) {} return new URLSearchParams(location.search).get('mode') === 'fling'; })();
+  const B = { x0: -13, x1: FLING ? 31 : 13.5, z0: -17, z1: 17 };
   const k = new Kit(scene, { ...B, y1: 9 });
   if (/[?&]audit=1/.test(location.search)) { const rec = window.__boxes = [], b0 = k.box.bind(k);
     k.box = (w, h, d, x, y, z, color, opts = {}) => { const st = (new Error().stack || '').split('\n').slice(2).find(l => /tewkes_(rooms|garden|house|street|furn)\.js/.test(l)) || ''; if (Math.min(w, h, d) > 0.015 && !(opts && opts.rot && (opts.rot[0] || opts.rot[2]))) { const ry = opts && opts.rot ? opts.rot[1] : 0, c = Math.abs(Math.cos(ry)), s2 = Math.abs(Math.sin(ry)), hx = (c * w + s2 * d) / 2, hz = (s2 * w + c * d) / 2; rec.push({ x0: x - hx, x1: x + hx, y0: y - h / 2, y1: y + h / 2, z0: z - hz, z1: z + hz, site: st.trim().replace(/^at /, '').replace(/https?:\/\/[^/]+\//, '').replace(/\?v=[^:]*/, '') }); } const r = b0(w, h, d, x, y, z, color, opts); const g = k.parts[k.parts.length - 1]; if (g) g.userData.auditSite = st.trim().replace(/^at /, '').replace(/https?:\/\/[^/]+\//, '').replace(/\?v=[^:]*/, ''); return r; }; }
@@ -193,7 +196,7 @@ export function buildTewkesRoad(scene) {
     looseList.push(e); return mesh; };
 
   // ======================================================== THE HOUSE, ROOM BY ROOM, THE GARDENS, THE STREET
-  const C = { k, Q, fl, scene, photos, R, PI, LAMPC, faceRy, yawTo, soft, wall, skin, trim, arch, wsign, photo, standPhoto, glaze, drapes, appliedWin, polyFloor, icicles, loose, shade: TX_shade,
+  const C = { fling: FLING, k, Q, fl, scene, photos, R, PI, LAMPC, faceRy, yawTo, soft, wall, skin, trim, arch, wsign, photo, standPhoto, glaze, drapes, appliedWin, polyFloor, icicles, loose, shade: TX_shade,
     mats: { glassMat, laceMat, frostMat, darkGlass, winMats, roofMat, roofMats, brickMat, wreathMat, BRICK, FENCE } };
   const H = buildHouse(C);
   const RM = buildRooms(C, H);
@@ -222,7 +225,7 @@ export function buildTewkesRoad(scene) {
   const room = k.finish({
     name: "Nan's old house (Tewkes Road)",
     sky: 0xd8e4f4, ground: 0x7a8a6a, hemiI: 1.25, sun: 0xffd8a8, sunI: 2.4, sunPos: [SUN_DIR.x * 30, SUN_DIR.y * 30, SUN_DIR.z * 30], ambient: 0.42,
-    start: { x: 0, z: 1.7, yaw: 0 },
+    start: { x: 0, z: 1.05, yaw: 0 },      // (on the front step: the bed comes right up to it)
     board: { x: -0.2, y: 1.5, z: -5.2, ry: 0 },
     startFood: ['mince', 'cookie', 'can', 'crisps', 'chicken', 'sausageroll', 'cookie', 'can', 'pizza', 'burger'],
     spotCount: 30,
@@ -306,10 +309,12 @@ export function buildTewkesRoad(scene) {
   room.kitchen = RM.kitchen;
   room.stash = RM.stash; room.tree = { x: RM.tree.x, z: RM.tree.z }; room.drinks = RM.drinks;
   room.lawn = { ...LAWN }; room.gardenStart = { x: (LAWN.x0 + LAWN.x1) / 2, z: -11.0, yaw: 0 };
+  if (FLING) { const zm = (LAWN.z0 + LAWN.z1) / 2; room.flingLane = { x0: LAWN.x0 + 0.3, z0: zm, x1: FLANE.x1 - 0.4, z1: zm, w: 2.9 }; room.lawn = { x0: LAWN.x0, x1: FLANE.x1, z0: FLANE.z0, z1: FLANE.z1 }; room.flingLawn = { ...room.lawn }; }
   room.familyPhotos = photos;
   room.fairyLights = fl;
   // where the family may be put or wander on their own: the house, the deck, the back garden, the side path (never the front or the road)
   room.roamArea = [...RECTS.map(([, x0, z0, x1, z1]) => ({ x0, z0, x1, z1 })), room.zones.deck, room.zones.garden, room.zones.side];      // (not the front: nobody starts or wanders out there)
+  if (FLING) room.roamArea.push({ x0: XPE, x1: FLANE.x1, z0: FLANE.z0, z1: FLANE.z1 });
   { const inRoam = (x, z) => room.roamArea.some(r => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1); const sp = room.nav.sampleSpots(160).filter(q => inRoam(q.x, q.y)); if (sp.length >= 12) room.tommySpots = sp.slice(0, 40); room.inRoam = inRoam; }   // (the spots people wander to: all on the plot)
   room.gate = G.gate; room.fixedSpawns = [...(G.fixedSpawns || []), ...(RM.fixedSpawns || [])];
   room.auditRects = RECTS;
@@ -321,7 +326,7 @@ export function buildTewkesRoad(scene) {
   { const world = new THREE.Group(); world.scale.set(SC, 1, SC); for (const o of [...scene.children]) if (o !== skyRig) world.add(o); scene.add(world); world.updateMatrixWorld(true);
     const done = new Set(), sp = (o) => { if (!o || done.has(o)) return; done.add(o); if (typeof o.x === 'number') o.x *= SC; if (typeof o.z === 'number') o.z *= SC; for (const kk of ['x0', 'x1', 'z0', 'z1']) if (typeof o[kk] === 'number') o[kk] *= SC; };
     for (const b of room.blockers) sp(b); for (const c of room.colliders) { sp(c.min); sp(c.max); } for (const st of room.seats) sp(st); for (const v of room.spawns) sp(v); for (const f of room.fixedSpawns || []) sp(f.pos);
-    sp(room.bounds); sp(room.start); sp(room.gardenStart); sp(room.lawn); sp(room.stash); sp(room.tree); sp(room.drinks); sp(room.gate);
+    sp(room.bounds); sp(room.start); sp(room.gardenStart); sp(room.lawn); sp(room.stash); sp(room.tree); sp(room.drinks); sp(room.gate); sp(room.flingLane); sp(room.flingLawn);
     for (const z of Object.values(room.zones)) sp(z); for (const r of room.roamArea) sp(r); for (const a of room.activities) sp(a);
     sp(room.quiz.host); room.quiz.seats.forEach(sp); room.quiz.stand.forEach(sp); sp(room.quiz.tv); room.quiz.tv.w *= SC;
     room.dinner.seats.forEach(sp); sp(room.dinner.table); room.dinner.table.w *= SC; room.dinner.table.d *= SC;
@@ -332,6 +337,7 @@ export function buildTewkesRoad(scene) {
     room.scale = SC; G.scale = SC; room.world = world; }
   room.loose = looseList;
   wireDoors(room, [...(H.doors || []), ...(RM.doors || []), ...(G.doors || [])]);
+  for (const d of room.doors) if (!(d instanceof CabDoor) && !(d instanceof SlideDrawer) && !(d instanceof LidHinge)) d.group.traverse(o => { if (o.isMesh) o.frustumCulled = false; });      // (the big doors: never culled once they swing)
   for (const d of room.doors) { const f0 = d.follow.bind(d); d.follow = (p) => f0({ x: p.x / SC, y: p.y, z: p.z / SC }); }   // (a hand in VR is in world space; the door's hinge is in the scaled group's)
   // (for the overlap audit: ?audit=1 records where every solid box came from)
       // (the fridge's door, Grandad's shed door: tap them, or grab them in VR)
