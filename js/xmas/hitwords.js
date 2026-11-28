@@ -12,6 +12,16 @@ const SPECIAL = [
   [/qstreet|celebration|choc|sweet/i, ['PING!', 'ting']], [/prosecco|baileys|sherry|beer|wine|glass|mug|cup/i, ['SPLOSH!', 'slosh']],
 ];
 let last = '';
+// show it: one word per person at a time (a newer hit replaces theirs), stacked clear of other words (fx.js Words),
+// and kept on screen and above the buttons at the bottom (moved in towards the middle of the view if it would be cut off)
+const _p = { x: 0, y: 0, z: 0 };
+export function showHit(words, hw, pos, who) {
+  const cam = words.camera; let at = pos;
+  if (cam && pos.clone) { const v = pos.clone().project(cam);
+    if (v.z < 1 && v.z > -1) { const cx = Math.max(-0.7, Math.min(0.7, v.x)), cy = Math.max(-0.45, Math.min(0.78, v.y));
+      if (cx !== v.x || cy !== v.y) { v.x = cx; v.y = cy; at = v.unproject(cam); } } }
+  words.show(hw.text, at, hw.color, hw.size, 1.1, who ? 'hit:' + who : null);
+}
 export function hitWord(strength, what = '') {
   const s = strength === 'ko' ? 'heavy' : strength === 'hit' ? 'medium' : (WORDS[strength] ? strength : 'medium');
   let pick = null;

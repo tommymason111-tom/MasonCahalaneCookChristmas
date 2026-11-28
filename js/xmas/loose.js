@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { sweep } from '../sweep.js';
 import { gripFor, shapeOf, frameQ } from './grips.js';
-import { hitWord } from './hitwords.js';
+import { hitWord, showHit } from './hitwords.js';
 const AXV = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)], ZP = new THREE.Vector3(0, 0, 1), YP = new THREE.Vector3(0, 1, 0);
 const _sw = {};
 
@@ -184,8 +184,9 @@ export class Loose {
         _q2.setFromEuler(_e.set(this.lookPitch, this.lookYaw, 0, 'YXZ'));
         this.place(e, _v, _q.clone().multiply(_q2).multiply(e.faceQ || this.uprightQ(e, cam)));
       } else if (e.grip.two || !p.flatGrip) {
+        // big things: held low and off to the side (further out the bigger they are), so you can still see where you're going
         _w.set(0, 0, -1).applyQuaternion(_q); _w.y = 0; _w.normalize();
-        _v.copy(cam.getWorldPosition(_a)).addScaledVector(_w, 0.42 + e.size * 0.55); _v.y -= 0.3 + e.size * 0.25;
+        _v.copy(cam.getWorldPosition(_a)).addScaledVector(_w, 0.45 + e.size * 0.75).add({ x: -_w.z * (0.2 + e.size * 0.35), y: 0, z: _w.x * (0.2 + e.size * 0.35) }); _v.y -= 0.42 + e.size * 0.5;
         this.place(e, _v, this.uprightQ(e, cam));
       } else this.inGrip(e, p.flatGrip, false);
       this.easeIn(e, dt);
@@ -209,7 +210,7 @@ export class Loose {
         (f.hit || (f.hit = new Set())).add(who);
         const m = f.mass || 0.3, k = m * (m >= 1 ? 6 : 3.5) * (who.id === 'michael' ? 0.6 : 1);      // (a mug: a bonk and a word; a chair or a spade: over they go)      // (Michael's wobbly: only a proper whack knocks him down)
         const res = who.hitBy(part, c.clone(), f.vel.clone().multiplyScalar(k), false);
-        const hw = hitWord(res === 'ko' ? 'heavy' : spd * m > 2 ? 'medium' : 'light', (f.kind || '') + ' ' + (f.name || '')); g.sfx(hw.sfx, c, hw.vol); g.words.show(hw.text, c.clone().add({ x: 0, y: 0.3, z: 0 }), hw.color, hw.size, 1.1);
+        const hw = hitWord(res === 'ko' ? 'heavy' : spd * m > 2 ? 'medium' : 'light', (f.kind || '') + ' ' + (f.name || '')); g.sfx(hw.sfx, c, hw.vol); showHit(g.words, hw, c.clone().add({ x: 0, y: 0.3, z: 0 }), who.id);
         f.vel.multiplyScalar(-0.25); break; }
       const gy = this.groundAt(c.x, c.z, c.y - f.halfY), q = f.mesh.quaternion.clone();
       if (f.spin && f.spin.lengthSq() > 1e-4) { _q2.setFromEuler(_e.set(f.spin.x * dt, f.spin.y * dt, f.spin.z * dt)); q.premultiply(_q2); }
