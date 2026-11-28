@@ -206,13 +206,14 @@ export function trolley({ k }, x, z, ry) {
   for (let i = 0; i < 3; i++) B(0.2, 0.012, 0.14, 0.02, 0.73 + i * 0.013, -0.02, [0xffd84a, 0x6dcfcf, 0xf4f0e6][i], -0.5);         // the leaflets
 }
 // shoes and boots by the door: UGG-style mini boots, white trainers, a cream sherpa jacket in a heap, a bag of bits
-export function shoesByDoor({ k }, x, z, rnd) {
+export function shoesByDoor({ k, loose }, x, z, rnd) {
+  const LZ = (kind, name, mass, fn) => loose ? loose(kind, name, mass, fn) : fn();
   const boot = (bx, bz, ry) => { k.parts.push(part(rbox(0.11, 0.15, 0.24, 0.045), 0xc4b29a, [bx, 0.095, bz], [0, ry, 0])); k.parts.push(part(rbox(0.115, 0.03, 0.25, 0.012), 0xb8a48a, [bx, 0.015, bz], [0, ry, 0])); k.parts.push(part(new THREE.CylinderGeometry(0.05, 0.05, 0.015, 12), 0xf0e6d6, [bx, 0.17, bz - 0.04 * Math.cos(ry)], [0, ry, 0], [1, 1, 1.3])); };
-  boot(x, z, 0.2); boot(x + 0.13, z + 0.03, 0.1);
+  LZ('object', 'a pair of UGG-style boots', 1.0, () => { boot(x, z, 0.2); boot(x + 0.13, z + 0.03, 0.1); });
   const trainer = (tx, tz, ry) => { k.parts.push(part(rbox(0.1, 0.075, 0.27, 0.035), 0xf6f6f4, [tx, 0.05, tz], [0, ry, 0])); k.parts.push(part(rbox(0.105, 0.025, 0.28, 0.01), 0xffffff, [tx, 0.012, tz], [0, ry, 0]));
     const c = Math.cos(ry), s = Math.sin(ry); k.parts.push(part(new THREE.BoxGeometry(0.06, 0.012, 0.1), 0xe8e8e8, [tx + s * 0.03, 0.09, tz + c * 0.03], [0.3, ry, 0])); };
-  trainer(x - 0.05, z - 0.3, -0.3); trainer(x + 0.09, z - 0.36, 0.25);
-  for (let i = 0; i < 9; i++) k.parts.push(part(sph(0.09 + rnd() * 0.05, 10, 7), i % 3 ? 0xeee6d6 : 0xe2d8c6, [x + 0.1 + (rnd() - 0.5) * 0.25, 0.07 + rnd() * 0.12, z + 0.25 + (rnd() - 0.5) * 0.2], [rnd(), rnd(), 0], [1.3, 0.6, 1]));   // the sherpa jacket
+  LZ('object', 'a pair of white trainers', 0.8, () => { trainer(x - 0.05, z - 0.3, -0.3); trainer(x + 0.09, z - 0.36, 0.25); });
+  LZ('soft', 'a cream sherpa jacket', 0.9, () => { for (let i = 0; i < 9; i++) k.parts.push(part(sph(0.09 + rnd() * 0.05, 10, 7), i % 3 ? 0xeee6d6 : 0xe2d8c6, [x + 0.1 + (rnd() - 0.5) * 0.25, 0.07 + rnd() * 0.12, z + 0.25 + (rnd() - 0.5) * 0.2], [rnd(), rnd(), 0], [1.3, 0.6, 1])); });   // the sherpa jacket
 }
 
 // ---------------------------------------------------------------- the inner hall
@@ -297,7 +298,8 @@ export function venetian({ k }, axis, c, a0, a1, yTop, yBot, d, { col = 0xa3a8ad
 // z1 (the window wall): a white panel, a rim round a real tub (rounded, sunk in), chrome grab handles and a deck mixer,
 // a curved-top frameless glass screen on a chrome hinge strip (a folded section by the wall), the thermostatic riser with
 // a square rain head, a hand shower and a little shelf; the red fluffy mat over the edge, a candle, little bottles
-export function bath({ k, W, glassQuad, glassTri }, xw, z0, z1, dir) {
+export function bath({ k, W, glassQuad, glassTri, loose }, xw, z0, z1, dir) {
+  const LZ = (kind, name, mass, fn) => loose ? loose(kind, name, mass, fn) : fn();
   const BW = 0.75, len = z1 - z0, RIM = 0.6, xo = xw + dir * BW, zm = (z0 + z1) / 2, WH = 0xf8f8f6;
   k.box(0.02, RIM - 0.04, len, xo - dir * 0.01, (RIM - 0.04) / 2, zm, 0xf6f6f4);                                        // the panel
   k.box(0.022, 0.006, len, xo - dir * 0.01, 0.1, zm, 0xdedede); k.box(0.022, 0.006, 0.004, xo - dir * 0.01, 0.28, zm, 0xdedede);
@@ -311,9 +313,9 @@ export function bath({ k, W, glassQuad, glassTri }, xw, z0, z1, dir) {
   for (const s of [-1, 1]) { const g = new THREE.TorusGeometry(0.075, 0.009, 6, 16, Math.PI); g.rotateY(Math.PI / 2); bag(W, 'chrome', g, [xw + dir * (0.375 + s * 0.28), RIM - 0.14, z0 + 0.95], [0, 0, 0]); }
   // the deck mixer at the tap end, by the wall; little bottles
   { const tx = xw + dir * 0.16, tz = z0 + 0.05; chromeCyl(W, 0.025, 0.09, tx, RIM + 0.045, tz, null, 12); chromeBox(W, 0.04, 0.03, 0.14, tx, RIM + 0.08, tz + 0.07); for (const s of [-1, 1]) { chromeCyl(W, 0.018, 0.06, tx + dir * s * 0.08, RIM + 0.03, tz, null, 10); chromeBox(W, 0.012, 0.012, 0.06, tx + dir * s * 0.08, RIM + 0.065, tz + 0.02); } }
-  [[0.05, 0x2a2a2a, 0.1], [0.09, 0xf4f4f2, 0.12], [0.13, 0x6a4422, 0.09], [0.17, 0xe8e0c8, 0.08]].forEach(([u, col, h]) => k.cyl(0.018, 0.018, h, xw + dir * 0.04, RIM + h / 2, z0 + 0.04 + u, col, 10));
+  [[0.05, 0x2a2a2a, 0.1, 'shampoo'], [0.09, 0xf4f4f2, 0.12, 'conditioner'], [0.13, 0x6a4422, 0.09, 'bubble bath'], [0.17, 0xe8e0c8, 0.08, 'body wash']].forEach(([u, col, h, nm]) => LZ('object', 'a bottle of ' + nm, 0.3, () => { k.cyl(0.018, 0.018, h, xw + dir * 0.04, RIM + h / 2, z0 + 0.04 + u, col, 10); k.cyl(0.01, 0.012, 0.02, xw + dir * 0.04, RIM + h + 0.01, z0 + 0.04 + u, 0xf4f4f2, 8); }));
   // the candle in its jar at the far corner, the red fluffy mat folded over the edge
-  { const cx = xw + dir * 0.06, cz = z1 - 0.07; k.cyl(0.035, 0.035, 0.08, cx, RIM + 0.04, cz, 0xe2ecef, 14); k.cyl(0.03, 0.03, 0.05, cx, RIM + 0.026, cz, 0xf4ece0, 12); bulb(k, cx, RIM + 0.07, cz, 0xffb850, 0.008, 0.12); k.lamp(cx, RIM + 0.1, cz, 0xffc070, 0.0, true); }
+  LZ('object', 'a candle in a jar', 0.4, () => { const cx = xw + dir * 0.06, cz = z1 - 0.07; k.cyl(0.035, 0.035, 0.08, cx, RIM + 0.04, cz, 0xe2ecef, 14); k.cyl(0.03, 0.03, 0.05, cx, RIM + 0.026, cz, 0xf4ece0, 12); bulb(k, cx, RIM + 0.07, cz, 0xffb850, 0.008, 0.12); k.lamp(cx, RIM + 0.1, cz, 0xffc070, 0.0, true); });
   { const mz = z1 - 0.38; k.parts.push(part(rbox(0.3, 0.035, 0.5, 0.015), 0xa8121e, [xo - dir * 0.13, RIM + 0.02, mz])); k.parts.push(part(rbox(0.035, 0.22, 0.5, 0.015), 0xa8121e, [xo + dir * 0.012, RIM - 0.09, mz]));
     for (let i = 0; i < 40; i++) k.parts.push(part(sph(0.012, 5, 4), i % 2 ? 0xb8141f : 0x9a0f1a, [xo - dir * (0.02 + (i % 8) * 0.035), RIM + 0.04, mz - 0.22 + Math.floor(i / 8) * 0.11])); }
   // the screen: a folded section by the wall, the main panel with its curved top, on a chrome hinge strip
@@ -349,12 +351,20 @@ export function squareToilet({ k, W }, xw, z, dir) {
 }
 // a WHITE GLOSS VANITY (two doors, long brushed steel bar handles, little feet) against a wall along z, an oval white
 // vessel basin on top, a tall chrome mixer, a soap bottle
-export function vanity({ k, W }, xw, z, dir, { w = 0.6, d = 0.45, h = 0.82 } = {}) {
+export function vanity({ k, W, opener }, xw, z, dir, { w = 0.6, d = 0.45, h = 0.82 } = {}) {
   const X = (o) => xw + dir * o;
-  k.box(d, h - 0.06, w, X(d / 2), 0.06 + (h - 0.06) / 2, z, 0xf6f6f4, { block: true }); k.box(d - 0.04, 0.06, w - 0.04, X(d / 2 - 0.01), 0.03, z, 0xd8d8d6);
+  if (opener) {      // hollow, its two doors open: toiletries inside
+    const IN = 0xf0f0ee; k.box(0.016, h - 0.06, w, X(0.008), 0.06 + (h - 0.06) / 2, z, IN); for (const s of [-1, 1]) k.box(d - 0.02, h - 0.06, 0.016, X((d - 0.02) / 2), 0.06 + (h - 0.06) / 2, z + s * (w / 2 - 0.008), 0xf6f6f4);
+    k.box(d - 0.02, 0.016, w, X((d - 0.02) / 2), 0.068, z, IN); k.box(d - 0.04, 0.012, w - 0.03, X((d - 0.04) / 2), 0.44, z, IN);
+    k.blockers.push({ x0: Math.min(xw, X(d)), x1: Math.max(xw, X(d)), z0: z - w / 2, z1: z + w / 2, y1: h });
+    [[0.08, 0xf4f4f2, 0.2], [0.14, 0x2a6a9a, 0.16], [0.2, 0xc8508a, 0.12]].forEach(([u, col, hh], i) => { k.cyl(0.03, 0.03, hh, X(0.15 + (i % 2) * 0.1), 0.08 + hh / 2, z - 0.18 + u, col, 10); });
+    for (let i = 0; i < 3; i++) k.parts.push(part(rbox(0.16, 0.08, 0.2, 0.03), [0xf4f0e6, 0xa8121e, 0x2f6d73][i], [X(0.15), 0.49 + i * 0.08, z + 0.12]));
+    k.box(0.12, 0.04, 0.22, X(0.2), 0.47, z - 0.15, 0x1e88e5);
+  } else k.box(d, h - 0.06, w, X(d / 2), 0.06 + (h - 0.06) / 2, z, 0xf6f6f4, { block: true });
+  k.box(d - 0.04, 0.06, w - 0.04, X(d / 2 - 0.01), 0.03, z, 0xd8d8d6);
   k.parts.push(part(rbox(d + 0.01, 0.025, w + 0.01, 0.008), 0xffffff, [X(d / 2), h + 0.012, z]));
-  k.box(0.004, h - 0.08, 0.004, X(d + 0.001), 0.06 + (h - 0.06) / 2, z, 0xd6d6d4);
-  for (const s of [-1, 1]) chromeBox(W, 0.016, 0.26, 0.016, X(d + 0.02), h - 0.22, z + s * 0.04);
+  if (opener) for (const s of [-1, 1]) opener('the vanity cupboard', [X(d + 0.01), 0, z + s * w / 2], { axis: 'y', angle: -s * dir * 1.8 }, () => { k.box(0.02, h - 0.08, w / 2 - 0.004, X(d + 0.01), 0.06 + (h - 0.06) / 2, z + s * w / 4, 0xfafaf8); chromeBox(W, 0.016, 0.26, 0.016, X(d + 0.03), h - 0.22, z + s * 0.04); });
+  else { k.box(0.004, h - 0.08, 0.004, X(d + 0.001), 0.06 + (h - 0.06) / 2, z, 0xd6d6d4); for (const s of [-1, 1]) chromeBox(W, 0.016, 0.26, 0.016, X(d + 0.02), h - 0.22, z + s * 0.04); }
   { const bx = X(d / 2 + 0.02), by = h + 0.025, R = (g) => g;
     k.parts.push(part(R(new THREE.SphereGeometry(1, 28, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2)), 0xfafafa, [bx, by + 0.13, z], [0, 0, 0], [0.17, 0.13, 0.25]));
     k.parts.push(part(inside(new THREE.SphereGeometry(1, 28, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2)), 0xeef1f2, [bx, by + 0.13, z], [0, 0, 0], [0.158, 0.12, 0.236]));

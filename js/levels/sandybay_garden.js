@@ -41,6 +41,31 @@ export class SwingDoor {
     let best = a; for (const k of [-2, -1, 0, 1, 2]) { const c = a + k * Math.PI * 2; if (Math.abs(c - this.angle) < Math.abs(best - this.angle)) best = c; }
     const lo = Math.min(this.closed, this.openA), hi = Math.max(this.closed, this.openA); this.angle = Math.max(lo, Math.min(hi, best)); this.target = this.angle; this.group.rotation.y = this.angle; }
 }
+// AN OPENER: anything else that opens (a cupboard door, an oven's drop-down door, a drawer, a sliding wardrobe door). Its
+// parts are captured into a group at a pivot; it either turns about an axis through the pivot ('x' | 'y' | 'z', by
+// angle) or slides by a vector. Only animated while moving; house ones shut themselves after a while (auto, seconds)
+const _ax = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0), z: new THREE.Vector3(0, 0, 1) };
+export class Opener {
+  constructor(group, { name, axis = 'y', angle = 0, slide = null, box, handle, auto = 0 }) {
+    this.name = name; this.group = group; this.p0 = group.position.clone(); this.slide = slide ? new THREE.Vector3(...slide) : null;
+    this.q1 = new THREE.Quaternion().setFromAxisAngle(_ax[axis], angle); this.q0 = new THREE.Quaternion();
+    this.t = 0; this.target = 0; this.box = box; this.handleL = handle; this.auto = auto; this.openFor = 0;
+  }
+  toggle() { this.target = this.target > 0.5 ? 0 : 1; this.openFor = 0; return this; }
+  open() { this.target = 1; this.openFor = 0; } close() { this.target = 0; }
+  get isOpen() { return this.t > 0.1; }
+  handle() { return this.group.localToWorld(_v.copy(this.handleL)).clone(); }
+  rayHit(ray) {
+    this.group.updateMatrixWorld(true); _r.copy(ray).applyMatrix4(_m.copy(this.group.matrixWorld).invert());
+    const p = _r.intersectBox(this.box, _v); return p ? p.applyMatrix4(this.group.matrixWorld).distanceTo(ray.origin) : Infinity;
+  }
+  update(dt) {
+    if (this.auto && this.target === 1 && (this.openFor += dt) > this.auto) this.target = 0;
+    const d = this.target - this.t; if (Math.abs(d) < 1e-4) return;
+    this.t = Math.abs(d) < 0.002 ? this.target : this.t + d * Math.min(1, dt * 7);
+    if (this.slide) this.group.position.copy(this.p0).addScaledVector(this.slide, this.t); else this.group.quaternion.slerpQuaternions(this.q0, this.q1, this.t);
+  }
+}
 // hook a level's doors on to its room (see the top of this file)
 export function wireDoors(room, doors) {
   room.doors = doors;
@@ -48,7 +73,7 @@ export function wireDoors(room, doors) {
   room.doorHands = (hands) => {
     for (const h of hands || []) { const p = h.pos, pressed = !!(h.sq || h.sel); if (!p) continue;
       if (h._door) { if (pressed) h._door.follow(p); else { h._door.drag = null; h._door = null; } }
-      else if (pressed && !h._doorWas) for (const d of doors) if (!d.drag && d.handle().distanceTo(p) < 0.16) { d.drag = h; h._door = d; break; }
+      else if (pressed && !h._doorWas) for (const d of doors) if (!d.drag && d.handle().distanceTo(p) < 0.16) { if (d.follow) { d.drag = h; h._door = d; } else d.toggle(); break; }
       h._doorWas = pressed; }
   };
   const up = room.update ? room.update.bind(room) : null;

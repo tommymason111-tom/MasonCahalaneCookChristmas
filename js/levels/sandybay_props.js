@@ -167,13 +167,13 @@ export function xmasTree(k, x, z, { h = 2.05, R = 0.68, rnd = Math.random, light
   k.halo(x, y0 + h + 0.06, z, 0.5, 0xffe080);
 }
 // presents: wrapped boxes with ribbons and bows
-export function presents(k, x, z, n, rnd, spread = 0.75) {
+export function presents(k, x, z, n, rnd, spread = 0.75, each = (f) => f()) {
   const WRAP = [[0xc8102e, 0xd4af37], [0x1e6a3a, 0xc8102e], [0x1e4ea8, 0xf0f0f0], [0xd4af37, 0xc8102e], [0xf0f0f0, 0xc8102e], [0x8a1aa0, 0xd4af37], [0xe86aa0, 0xffffff]];
   const out = [];
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2 + rnd() * 0.4, d = spread * (0.75 + rnd() * 0.35), px = x + Math.cos(a) * d, pz = z + Math.sin(a) * d;
     const w = 0.2 + rnd() * 0.22, hh = 0.12 + rnd() * 0.22, dd = 0.18 + rnd() * 0.2, [wc, rc] = WRAP[i % WRAP.length], ry = rnd() * 1.2;
-    present(k, px, pz, w, hh, dd, wc, rc, ry); out.push([px, hh, pz]);
+    each(() => present(k, px, pz, w, hh, dd, wc, rc, ry)); out.push([px, hh, pz]);
   }
   return out;
 }
