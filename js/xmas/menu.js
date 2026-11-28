@@ -4,11 +4,19 @@
 import { FAMILY, TEAMS } from './family.js';
 
 // the game's version (bump this with each update: then run  python3 tools/stamp.py)
-export const GAME_VERSION = '2.16.0';
+export const GAME_VERSION = '2.16.1';
 // when each update came out (UK time)
-const GAME_WHEN = { '2.16.0': '2026-11-29T11:00', '2.15.1': '2026-11-29T00:20', '2.15.0': '2026-11-29T06:00', '2.14.0': '2026-11-29T08:00', '2.13.2': '2026-11-29T00:05', '2.13.1': '2026-11-28T23:59', '2.13.0': '2026-11-29T06:00', '2.12.0': '2026-11-29T05:30', '2.11.0': '2026-11-29T03:30', '2.10.0': '2026-11-29T04:30', '2.9.0': '2026-11-29T03:00', '2.8.0': '2026-11-29T02:30', '2.7.0': '2026-11-29T01:30', '2.6.0': '2026-11-29T01:00', '2.5.0': '2026-11-29T00:40', '2.4.0': '2026-11-29T00:20', '2.3.0': '2026-11-28T23:59', '2.2.0': '2026-11-28T23:30', '2.1.0': '2026-11-28T23:00', '2.0.5': '2026-11-28T22:20', '2.0.4': '2026-11-28T22:15', '2.0.3': '2026-11-28T22:00', '2.0.2': '2026-11-28T21:30', '2.0.1': '2026-11-28T21:00', '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
+const GAME_WHEN = { '2.16.1': '2026-11-29T11:30', '2.16.0': '2026-11-29T11:00', '2.15.1': '2026-11-29T00:20', '2.15.0': '2026-11-29T06:00', '2.14.0': '2026-11-29T08:00', '2.13.2': '2026-11-29T00:05', '2.13.1': '2026-11-28T23:59', '2.13.0': '2026-11-29T06:00', '2.12.0': '2026-11-29T05:30', '2.11.0': '2026-11-29T03:30', '2.10.0': '2026-11-29T04:30', '2.9.0': '2026-11-29T03:00', '2.8.0': '2026-11-29T02:30', '2.7.0': '2026-11-29T01:30', '2.6.0': '2026-11-29T01:00', '2.5.0': '2026-11-29T00:40', '2.4.0': '2026-11-29T00:20', '2.3.0': '2026-11-28T23:59', '2.2.0': '2026-11-28T23:30', '2.1.0': '2026-11-28T23:00', '2.0.5': '2026-11-28T22:20', '2.0.4': '2026-11-28T22:15', '2.0.3': '2026-11-28T22:00', '2.0.2': '2026-11-28T21:30', '2.0.1': '2026-11-28T21:00', '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
 // what's new (newest first): shown under the settings cog
 const GAME_UPDATES = [
+  ['2.16.1', ['🧍 No more stretchy arms: Karen and Charli now move in solid pieces (arms, legs, body, head), and everyone\'s whole head turns as one, chin and all',
+    '📱 Things are held properly: phones lie on the palm with the screen up, cups and glasses are held sideways with the fingers round them',
+    '🐩 Lisa holds Teddy lower in her arms for his cuddle, so you can see her face (and she leans down for the kiss)',
+    '🪑 Sat on a sofa, legs go in front, not inside the furniture',
+    '🥾 Nobody sinks through the floor when they\'re knocked flying, and Michael\'s stick always leans on something or lies on the floor when he\'s not using it',
+    '👠 Sophie walks better in her heels and her dress',
+    '🏎️ Nan does everything quick and drives like a whippet: brisk little steps, and the others can\'t keep up',
+    '✏️ Everyone\'s descriptions are truer (Charli\'s travels and insurance job, Paul fixing everything, Sophie\'s brunches, and more)']],
   ['2.16.0', ["🪑 Tewkes Road: everyone sits properly now, on the sofas, the chairs, the swing and the stools: hips on the cushion, legs in front, never through the furniture. And the whole house is a tenth bigger, so it doesn't feel cramped",
     "🪟 The dining room: a glazed wall to the garden room with double doors in the middle and blinds over the glass, the high windows only on the left-hand wall, the normal conservatory glazing back on the garden side, and a proper marble look to the table",
     "📺 The garden room: the table pushed back against the wall, the chairs stacked up on the left, a big TV, and the drinks fridge in here now (open it and help yourself). The deck's clear again, apart from the swing",

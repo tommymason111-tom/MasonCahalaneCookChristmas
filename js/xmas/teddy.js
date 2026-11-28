@@ -558,11 +558,11 @@ export class Teddy {
     if (this.carriedBy) { const l = this.carriedBy, r = l.rag;
       if (l.down || r.mode !== 'anim') { this.carriedBy = null; this.setMode('follow'); }
       else { this.carryK = Math.min(1, (this.carryK || 0) + dt / 0.5); const s = Math.sin(r.yaw), c = Math.cos(r.yaw);
-        r.pos('chest', _w); _w.y -= 0.12 * r.height / 1.68; _w.x += s * 0.16; _w.z += c * 0.16;      // (in her arms, against her chest)
+        r.pos('chest', _w); _w.y -= 0.42 * r.height / 1.68; _w.x += s * 0.2; _w.z += c * 0.2;      // (in her arms, held low against her chest: her face over him)
         const fx = r.root.x + s * 0.45, fz = r.root.z + c * 0.45, fy = floorAt(fx, fz), k = this.carryK * this.carryK * (3 - 2 * this.carryK);
         this.x = fx + (_w.x + s * 0.1 - fx) * k; this.z = fz + (_w.z + c * 0.1 - fz) * k; this.yaw = r.yaw + Math.PI;
         this.stop(); this.speed = 0; this.idle = 'sit'; this.pose(dt);
-        this.root.position.set(this.x, fy + (_w.y - 0.3 - fy) * k, this.z);      // (his middle in her hands) this.root.rotation.y = this.yaw;
+        this.root.position.set(this.x, fy + (_w.y - fy) * k, this.z); this.root.rotation.y = this.yaw;
         this.updateHearts(dt); return; } }
     this.think(dt);
     this.move(dt);

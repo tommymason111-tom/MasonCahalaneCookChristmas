@@ -251,6 +251,7 @@ export class Gait {
       if (dt > 0) { this.lurchV = (this.lurchV || 0) + (-30 * (this.lurch || 0) - 5 * (this.lurchV || 0)) * dt; this.lurch = (this.lurch || 0) + this.lurchV * dt; }
     }
     if (lk > 0) f *= 1 - 0.16 * lk;
+    if (c.quick > 0) f *= 1 + 0.28 * clamp(c.quick, 0, 1);      // (QUICK (Nan): quick little steps, the same speed in more of them)
     this.duty = clamp(ev(DUTY, vn) + 0.05 * h * this.run, 0.25, 0.7);
     const feet = this.feet, anySwing = !feet[0].stance || !feet[1].stance;
     // stood still: only step when a foot's been left behind (turning on the spot, a shove) or one's still in the air
@@ -449,7 +450,7 @@ export class Gait {
       const ft = this.feet[i], leg = this.leg[i];
       if (ft.stance) {
         const u = clamp(ft.ph / Math.max(0.05, this.duty), 0, 1);
-        let pitch = ev3(ST_PITCH, u, this.run, this.spr) * (1 - this.idleW) * Math.min(1, this.moveW * 2 + 0.3);
+        let pitch = ev3(ST_PITCH, u, this.run, this.spr) * (1 - this.idleW) * Math.min(1, this.moveW * 2 + 0.3) * (1 - 0.6 * clamp(this.c.heels || 0, 0, 1));      // (in heels: the foot rolls much less, heel to toe)
         if (!leg.foot) pitch = clamp(ft.rigid, -0.5, 0.6);        // (no ankle in this body: the whole foot rolls as the shin tips)
         this.rocker(ft, leg, ft.px, ft.py, ft.pz, ft.pyaw, pitch, _rk);
         ft.ax = _rk.x; ft.ay = _rk.y; ft.az = _rk.z; ft.pitch = pitch; ft.fyaw = ft.pyaw;
@@ -528,8 +529,8 @@ export class Gait {
       // the foot: flat on the floor (or rolled to its pitch) whatever the shin's doing, within what an ankle can do
       _v.copy(_Z).applyQuaternion(P['lLeg' + S]); const rigid = Math.atan2(-_v.y, Math.hypot(_v.x, _v.z)); ft.rigid = rigid;
       if (!ft.stance) {        // in the air: the ankle points the toes after toe-off, comes back to neutral, then sets for landing
-        const w = ft.w, hs = ev3(ST_PITCH, 0, this.run, this.spr);
-        const rel = ft.ank0 * (1 - sstep(0, 0.55, w)), gw = sstep(0.6, 1, w);
+        const hl = 1 - 0.6 * clamp(this.c.heels || 0, 0, 1), w = ft.w, hs = ev3(ST_PITCH, 0, this.run, this.spr) * hl;
+        const rel = ft.ank0 * hl * (1 - sstep(0, 0.55, w)), gw = sstep(0.6, 1, w);
         ft.pitch = (rigid + rel) * (1 - gw) + hs * gw;
       }
       ft.ankRel = ft.pitch - rigid;

@@ -186,9 +186,10 @@ export class Ragdoll {
     this.defs = partDefs(bodyOpts);
     this.height = bodyOpts.h || 1.68;
     this.fitModel = !!bodyOpts.fit;
-    this.splayed = !!(bodyOpts.bind && bodyOpts.bind.ankX != null && Math.abs(bodyOpts.bind.ankX - bodyOpts.bind.hipX) > 0.02);      // (feet apart in the scan: gait.js stands them under the hips)
+    this.splayed = !bodyOpts.wideStance && !!(bodyOpts.bind && bodyOpts.bind.ankX != null && Math.abs(bodyOpts.bind.ankX - bodyOpts.bind.hipX) > 0.02);      // (wideStance: stays stood as scanned, e.g. a long dress over the feet)      // (feet apart in the scan: gait.js stands them under the hips)
     this.softShoulders = !!bodyOpts.softShoulders;
     this.neckR = bodyOpts.neckR || 0;
+    this.rigid = !!bodyOpts.rigid;      // (every part a solid piece: see rigidify)
     this.skirt = bodyOpts.skirt || 0; this.skirtShin = bodyOpts.skirtShin || 0;      // (a dress: its hem's height, a fraction of the person's: see the skinning)      // (arms-up scans: see the skinning)      // (scale the model to this height: see loadModel)
     this.parts = {};
     this.list = [];
@@ -503,8 +504,13 @@ export class Ragdoll {
       const inHead = (rh < 0.14 * kH || (rh < 0.2 * kH && _v.y > neckY + 0.07 * kH)) && !this.defs[best].name.includes('Arm');      // (well above the shoulders, a nose or a big jaw further forward is still head)
       if (best === headIdx || best === chestIdx || inHead) {
         const y = _v.y, lo = neckY - 0.045 * kH, hi = neckY + 0.025 * kH;
-        if ((best === headIdx || inHead) && y >= hi) { ns = 1; slotK[0] = headIdx; slotW[0] = 1; }
-        else if (y > lo && y < hi && Math.abs(_v.x) < 0.12 * kH && rh < (this.neckR || 1) * kH) { const t = (y - lo) / (hi - lo); ns = 2; slotK[0] = headIdx; slotW[0] = t; slotK[1] = chestIdx; slotW[1] = 1 - t; }
+        // (the whole head is one piece: the chin and the underside of the jaw dip below the neck mark at the front, so in front of
+        // the neck they're head down to the mark itself; the neck below blends)
+        const jaw = (best === headIdx || inHead) && y >= neckY - 0.01 * kH && (_v.z - headA.z) > 0.035 * kH;
+        // (rigid pieces: the hair hanging down the back of the neck goes with the head too, so the head turns with all its hair)
+        const hairBack = this.rigid && y > lo - 0.05 * kH && _v.z < headA.z - 0.02 * kH && rh < 0.12 * kH && !this.defs[best].name.includes('Arm');
+        if ((best === headIdx || inHead || hairBack) && (y >= hi || jaw || hairBack)) { ns = 1; slotK[0] = headIdx; slotW[0] = 1; }
+        else if (y > lo && y < hi && Math.abs(_v.x) < 0.12 * kH && rh < (this.neckR || 1) * kH) { const he = (_v.z - headA.z) > 0.035 * kH ? neckY - 0.01 * kH : hi, t = Math.min(1, (y - lo) / (he - lo)); ns = 2; slotK[0] = headIdx; slotW[0] = t; slotK[1] = chestIdx; slotW[1] = 1 - t; }
         else if (this.neckR && y < hi && rh >= this.neckR * kH && !this.defs[best].name.includes('Arm')) { ns = 1; slotK[0] = chestIdx; slotW[0] = 1; }
         else if (best === chestIdx) { let m = 0; for (let j = 0; j < ns; j++) if (slotK[j] !== headIdx) { slotK[m] = slotK[j]; slotW[m] = slotW[j]; m++; } ns = m; }
       }
@@ -527,6 +533,13 @@ export class Ragdoll {
         if (w > 0.5) continue; skinIndex[i * 4] = iu; skinWeight[i * 4] = 1 - w; skinIndex[i * 4 + 1] = il; skinWeight[i * 4 + 1] = w;      // (the bigger share first)
       }
     }
+    // the chest never owns anything down at the legs (a belly overhanging the thighs in the scan, a shirt's hem against them):
+    // it goes with the thigh on its side, or it stretched in a strand from the thigh to the chest with every step
+    { const uLi = this.defs.findIndex(d => d.name === 'uLegL'), uRi = this.defs.findIndex(d => d.name === 'uLegR'), lowY = hipJointY - 0.06 * kH;
+      for (let i = 0; i < n; i++) { if (skinIndex[i * 4] !== chestIdx && !(skinIndex[i * 4 + 1] === chestIdx && skinWeight[i * 4 + 1] > 0)) continue; const y = pos.getY(i); if (y > lowY) continue;
+        const leg = pos.getX(i) >= 0 ? uLi : uRi; for (let j = 0; j < 4; j++) if (skinIndex[i * 4 + j] === chestIdx) skinIndex[i * 4 + j] = leg;
+        // (two slots now on the same bone: merge them)
+        for (let j = 1; j < 4; j++) for (let q = 0; q < j; q++) if (skinIndex[i * 4 + j] === skinIndex[i * 4 + q] && skinWeight[i * 4 + j] > 0) { skinWeight[i * 4 + q] += skinWeight[i * 4 + j]; skinWeight[i * 4 + j] = 0; skinIndex[i * 4 + j] = 0; } } }
     // A DRESS OR A SKIRT (modelBody.skirt: the hem's height, a fraction of the person's): the cloth below the hips that
     // isn't the leg itself (the scan's skirt surface, the part between the legs) moves as one piece of cloth: held at the
     // waist, swung by the two thighs by how far over to each side it hangs, never by the shins (so it doesn't fold at the
@@ -542,7 +555,7 @@ export class Ragdoll {
         let dl = Infinity; for (const d of legs) { closestOnSeg(_v, d.a, d.b, _c); const tt = d.a.distanceTo(d.b) > 1e-4 ? _c.distanceTo(d.a) / d.a.distanceTo(d.b) : 0;
           dl = Math.min(dl, _v.distanceTo(_c) - (d.name[0] === 'u' ? 0.095 - 0.03 * tt : 0.062 - 0.022 * tt) * kH); }
         // (and the shoes are the feet's, whatever hangs over them)
-        let foot = 0; for (const d of [legs[1], legs[3]]) if (_v.y < 0.075 * kH && Math.hypot(_v.x - d.b.x, _v.z - d.b.z) < 0.13 * kH) foot = 1;
+        let foot = 0; for (const d of [legs[1], legs[3]]) if (_v.y < 0.065 * kH) foot = Math.max(foot, (1 - THREE.MathUtils.smoothstep(Math.hypot(_v.x - d.b.x, (_v.z - d.b.z) * 0.6), 0.045 * kH, 0.07 * kH)) * (1 - THREE.MathUtils.smoothstep(_v.y, 0.035 * kH, 0.065 * kH)));      // (fading out round the shoe: a hem over it goes partly with it)
         const c = (1 - foot) * THREE.MathUtils.smoothstep(dl, 0.008 * kH, 0.03 * kH) * THREE.MathUtils.smoothstep(_v.y, hemY - 0.01 * kH, hemY + 0.01 * kH) * (1 - THREE.MathUtils.smoothstep(_v.y, hipJointY - 0.02 * kH, top));
         if (c <= 0) continue;
         const t = THREE.MathUtils.clamp((hipJointY - _v.y) / Math.max(0.05, hipJointY - hemY), 0, 1);
@@ -587,9 +600,9 @@ export class Ragdoll {
           if (!changes.length) break;
         }
       }
-      const near = (a, b, cx, cy, cz) => {
+      const near = (a, b, cx, cy, cz, k = 1) => {
         const j = parentIdx[b] === a ? this.defs[b].a : this.defs[a].a;
-        return Math.hypot(cx - j.x, cy - j.y, cz - j.z) < 0.11 * kH;
+        return Math.hypot(cx - j.x, cy - j.y, cz - j.z) < 0.11 * kH * k;
       };
       const isArm = this.defs.map(d => d.name.includes('Arm'));
       const shoulder = (a, b) => this.defs[a].name.startsWith('uArm') && this.defs[b].name === 'chest';
@@ -606,7 +619,7 @@ export class Ragdoll {
           for (const [p, q] of [[a, b], [b, c], [a, c]]) {
             if (p === q) continue;
             if (core[p] && core[q] && !(sideOf[p] && sideOf[q] && sideOf[p] !== sideOf[q])) continue;   // shirt hems over the hips stay joined (but the two legs come apart)
-            if (adjacent(p, q) && (shoulder(p, q) || shoulder(q, p))) continue;        // the armpit: the skin stretches with the arm, never tears open
+            if (adjacent(p, q) && (shoulder(p, q) || shoulder(q, p)) && near(p, q, cx, cy, cz, 1)) continue;        // the armpit: the skin stretches with the arm, never tears open (but an arm held against the body in the scan comes away from it further down)
             if (!adjacent(p, q) || ((isArm[p] || isArm[q]) && !near(p, q, cx, cy, cz))) { ok = false; break; }
           }
         }
@@ -622,7 +635,8 @@ export class Ragdoll {
     try { this.splitFeet(geo, skinIndex, skinWeight); } catch (e) { console.warn('feet', e); this.footAxes = null; }
     this.bellyRides(geo, skinIndex, skinWeight);
     this.weldWeights(geo, skinIndex, skinWeight);
-    const sk = this.capCuts(geo, skinIndex, skinWeight);
+    let sk = this.capCuts(geo, skinIndex, skinWeight);
+    if (this.rigid) sk = this.rigidify(geo, sk.skinIndex, sk.skinWeight);      // (modelBody.rigid: every part a separate solid piece)
     geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(sk.skinIndex, 4));
     geo.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sk.skinWeight, 4));
 
@@ -805,6 +819,39 @@ export class Ragdoll {
     }
     this.weldedSeams = fixed;
   }
+  // RIGID PIECES (modelBody.rigid): for a scan whose skin stretched between parts (arms held against the body in the scan),
+  // every vertex goes 100% with the one part it mostly belonged to, so the upper arm, forearm, hand, thigh, shin, foot, torso
+  // and head each move as a solid piece and nothing can stretch between them. Triangles that straddled two parts are
+  // copied, one copy riding on each part (fresh vertices: no piece shares one with another), so a bent joint overlaps a
+  // little where the pieces meet instead of opening a hole.
+  rigidify(geo, skinIndex, skinWeight) {
+    if (!geo.index) return { skinIndex, skinWeight };
+    const n = geo.attributes.position.count, idx = geo.index.array, prim = new Int32Array(n);
+    for (let v = 0; v < n; v++) { let b = 0; for (let j = 1; j < 4; j++) if (skinWeight[v * 4 + j] > skinWeight[v * 4 + b]) b = j; prim[v] = skinIndex[v * 4 + b]; }
+    const dup = new Map(), extra = [], out = [];
+    for (let f = 0; f < idx.length; f += 3) {
+      const a = idx[f], b = idx[f + 1], c = idx[f + 2], pa = prim[a], pb = prim[b], pc = prim[c];
+      if (pa === pb && pb === pc) { out.push(a, b, c); continue; }
+      for (const B of new Set([pa, pb, pc])) for (const v of [a, b, c]) {
+        if (prim[v] === B) { out.push(v); continue; }
+        const key = v * 512 + B; let nv = dup.get(key); if (nv === undefined) { nv = n + extra.length; dup.set(key, nv); extra.push([v, B]); }
+        out.push(nv);
+      }
+    }
+    const m = n + extra.length;
+    for (const name of Object.keys(geo.attributes)) {
+      const at = geo.attributes[name], k = at.itemSize, arr = new at.array.constructor(m * k);
+      for (let v = 0; v < n; v++) for (let c = 0; c < k; c++) arr[v * k + c] = at.getComponent(v, c);
+      extra.forEach(([v], j) => { for (let c = 0; c < k; c++) arr[(n + j) * k + c] = at.getComponent(v, c); });
+      geo.setAttribute(name, new THREE.BufferAttribute(arr, k, at.normalized));
+    }
+    const si = new Uint16Array(m * 4), sw = new Float32Array(m * 4);
+    for (let v = 0; v < n; v++) { si[v * 4] = prim[v]; sw[v * 4] = 1; }
+    extra.forEach(([, B], j) => { si[(n + j) * 4] = B; sw[(n + j) * 4] = 1; });
+    geo.setIndex(m > 65535 ? new THREE.BufferAttribute(new Uint32Array(out), 1) : new THREE.BufferAttribute(new Uint16Array(out), 1));
+    this.rigidSeams = extra.length;
+    return { skinIndex: si, skinWeight: sw };
+  }
   capCuts(geo, skinIndex, skinWeight) {
     const tris = this._cutTris || []; this._cutTris = null; if (!tris.length || !geo.index) return { skinIndex, skinWeight };
     const D = this.defs, n = geo.attributes.position.count, rank = (b) => { const nm = D[b] ? D[b].name : ''; return nm === 'chest' ? 5 : nm === 'pelvis' ? 4 : nm.startsWith('uLeg') ? 3 : nm === 'head' ? 2 : nm.startsWith('lLeg') ? 1 : 0; };
@@ -927,6 +974,7 @@ export class Ragdoll {
       const nb = this.defs.length + this.extraBones.length, lo = ankY - 0.015 * kH, hi = ankY + 0.03 * kH;
       for (let i = 0; i < n; i++) {
         if (skinIndex[i * 4] !== k) continue; const y = pos.getY(i); if (y > hi) continue;
+        if (this.skirt && (Math.abs(pos.getX(i) - cx) > 0.075 * kH || pos.getZ(i) < heel - 0.015 * kH || pos.getZ(i) > toe + 0.015 * kH)) continue;      // (a dress's hem round the shoe isn't the foot)
         const w = 1 - THREE.MathUtils.smoothstep(y, lo, hi);       // (1 = all foot, below the ankle)
         if (w > 0.5) { skinIndex[i * 4] = nb; skinWeight[i * 4] = w; skinIndex[i * 4 + 1] = k; skinWeight[i * 4 + 1] = 1 - w; }
         else { skinIndex[i * 4] = k; skinWeight[i * 4] = 1 - w; skinIndex[i * 4 + 1] = nb; skinWeight[i * 4 + 1] = w; }
@@ -1140,10 +1188,20 @@ export class Ragdoll {
     this.pose[name].setFromUnitVectors(d.dir, _v);
   }
 
+  // a safety net under a ragdoll: no part ever ends up under the floor (a raised floor, a deck, a step: FLOOR.at gives its height
+  // at x, z), and nothing goes fast enough to tunnel through a floor in one step (hit hard: the speed is capped at 14 m/s)
+  floorNet() {
+    for (const p of this.list) { const b = p.body, v = b.velocity, sp = v.x * v.x + v.y * v.y + v.z * v.z;
+      if (sp > 196) { const k = 14 / Math.sqrt(sp); v.x *= k; v.y *= k; v.z *= k; }
+      const f = FLOOR.at ? FLOOR.at(b.position.x, b.position.z) : 0, r = Math.min(0.12, p.radius || 0.08);
+      if (b.position.y < f + r * 0.5 - 0.06 || b.position.y < -0.3) { b.position.y = Math.max(f, 0) + r; if (v.y < 0) v.y = 0; }
+    }
+  }
   // ---- ragdoll mode: joint limits every substep, plus weak flailing muscles when held ----
   control() {
     if (this.mode !== 'ragdoll') return;
     this.yawQ.setFromAxisAngle(Y_AXIS, this.yaw);
+    this.floorNet();
     this.limits();
     const s = this.strength;
     if (s <= 0.001) return;

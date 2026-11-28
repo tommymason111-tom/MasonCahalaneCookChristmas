@@ -44,12 +44,12 @@ Local test: `python3 -m http.server 8000` in this folder, then open `http://loca
 | | Who | |
 |---|---|---|
 | 😎 | **Tommy** | Karen and Paul's son. Marketing in London. Could rebrand Christmas. |
-| 📱 | **Charli** | Tommy's sister. Knows every answer; nobody listens. "I literally said that." |
-| 🍷 | **Karen** | Joan's daughter, Lisa's sister. Not getting involved. Getting involved. |
-| 🙋 | **Paul** | Karen's husband. Argues every answer. |
+| 📱 | **Charli** | Tommy's sister. Insurance in London; always off travelling. "I literally said that." |
+| 🍷 | **Karen** | Joan's daughter, Lisa's sister. Very tidy; cleans for people as her job. |
+| 🙋 | **Paul** | Karen's husband. Fixes everything on the cheap, loves a bargain, works for BT. Argues too. |
 | 🛒 | **Lisa** | Joan's daughter, Karen's sister. Works at Asda. Looks after Michael, who annoys her. |
 | ✉️ | **Michael** | Lisa's husband. Retired postman; still can't walk past a letterbox. |
-| 🍸 | **Sophie** | Lisa and Michael's daughter. Works in London, out with the girls every weekend. |
+| 🍸 | **Sophie** | Lisa and Michael's daughter. Works in London, out with the girls; loves a brunch. |
 | 🎮 | **Jimmy** | Lisa and Michael's son. Very tall. PC gamer. Works in a school where the kids think he's a legend. |
 | 👵 | **Joan (Nan)** | Joan Cook. Lives at Sandy Bay with half the over-60s of Essex as her mates. Loves chocolate. Gets HANGRY. |
 

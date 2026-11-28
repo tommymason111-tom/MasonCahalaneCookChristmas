@@ -612,7 +612,7 @@ export class Character {
   backTo(x, z, yaw, sit = false) {
     if (this.glide) return false;
     const rt = this.rag.root, d = Math.hypot(rt.x - x, rt.z - z);
-    if (d <= 0.12) { this.backTries = 0; this.rag.placeAt(x, z, yaw); return true; }
+    if (d <= 0.12) { this.backTries = 0; this.rag.placeAt(x, z, yaw); if (sit) this.seated = true; return true; }      // (already there: still sat down properly, not stood in the chair)
     // close (a chair is inside the furniture, so walking stops short of it), or the walks keep failing: a smooth glide in
     if (d <= 1.5 || (this.backTries || 0) >= 3) { if (this.state === 'idle' && this.rag.mode === 'anim') { this.backTries = 0; this.seated = !!sit; this.glide = { x0: rt.x, z0: rt.z, x, z, y0: this.rag.yaw, yaw, t: 0, dur: Math.max(0.35, d * 0.45) }; } return false; }
     if (this.state === 'idle' && this.rag.mode === 'anim') { this.backTries = (this.backTries || 0) + 1; this.seated = false; this.activity = null; this.goTo(x, z, 1.0); }

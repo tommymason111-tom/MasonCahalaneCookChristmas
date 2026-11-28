@@ -26,7 +26,9 @@ export class Life {
   constructor(g) {
     this.g = g; this.habits = new Habits(g); this.t = 0; this.on = true;      // (in Fling the Family the queue has everyone: it sets them inactive, which takes them off us)
     const room = g.room, zones = room.zones || {};
-    this.zones = Object.entries(zones).filter(([k]) => !OFF.test(k)).map(([, z]) => z);
+    // where they may go: the level's own roaming area if it has one (rects: Nan's plot, no road), else its named zones minus the off-limits ones
+    const ra = Array.isArray(room.roamArea) ? room.roamArea.filter(z => z && isFinite(z.x0) && isFinite(z.x1) && isFinite(z.z0) && isFinite(z.z1)) : null;
+    this.zones = ra && ra.length ? ra.map(z => ({ x0: Math.min(z.x0, z.x1), x1: Math.max(z.x0, z.x1), z0: Math.min(z.z0, z.z1), z1: Math.max(z.z0, z.z1) })) : Object.entries(zones).filter(([k]) => !OFF.test(k)).map(([, z]) => z);
     const ok = (x, z) => this.allowed(x, z);
     const nav = room.nav;
     this.spots = nav ? nav.sampleSpots(80, 1.3).filter(s => ok(s.x, s.y)) : [];

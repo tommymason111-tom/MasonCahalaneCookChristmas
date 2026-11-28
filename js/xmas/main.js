@@ -446,7 +446,7 @@ function frame(simDt) {
   }
   if (teddy) { teddy.update(dt); if (xr) teddy.vrPet(player.hands); }
   if (xr && room.doorHands) room.doorHands(player.hands);      // (grab a door's handle to swing it)
-  michaelSits(dt);
+  // (Michael's sit-downs are life.js's now, with everyone else's: michaelSits no longer runs)
   if (mode && !G.over) mode.update(dt);
   placeTags();
   crumbs.update(dt); words.update(dt); tint.update(dt);

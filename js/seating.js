@@ -21,7 +21,13 @@ export function seatInfo(room, x, z, yaw) {
   for (const d of [0.35, 0.5, 0.65]) { const px = x + fx * d, pz = z + fz * d;
     for (const b of nearBlockers(room, px, pz)) if (b.y1 > 0.6 && b.y1 < 0.92 && px > b.x0 && px < b.x1 && pz > b.z0 && pz < b.z1 && Math.abs(b.x1 - b.x0) < 4 && Math.abs(b.z1 - b.z0) < 4) { table = Math.max(table, b.y1); }
     if (table) break; }
-  return { h, table, seat: best };
+  // how far in front of the hips the seat's front edge is (the seat's own furniture, from the level's blockers): the knees
+  // go past it, so the lower legs hang down in front of the seat instead of inside it
+  let front = 0;
+  if (best) for (let d = 0.02; d < 0.8; d += 0.02) { const px = x + fx * d, pz = z + fz * d; let inside = false;
+    for (const b of nearBlockers(room, px, pz)) if (px > b.x0 && px < b.x1 && pz > b.z0 && pz < b.z1 && (b.y1 == null || (b.y1 > h - 0.2 && b.y1 < h + 0.9))) { inside = true; break; }
+    if (!inside) { front = d; break; } }
+  return { h, table, seat: best, front };
 }
 
 // the legs (and hips) for sitting on a seat of height h: returns the bob (hip height) and how far back the hips sit
@@ -43,7 +49,10 @@ export function sitLegs(c, info, t) {
   r.aim('uLegL', out, -drop, 1); r.aim('uLegR', -out, -drop, 1);
   r.aim('lLegL', 0.02, sy, sz); r.aim('lLegR', -0.02, sy, sz * (c.rp && c.rp.kind === 'kid' ? 0.9 : 1));
   r.pose.pelvis.identity();
-  return { bob: hipY - ul.a.y - 0.02, back: -0.045 * k - (P.pelvis.def.center.z || 0) };      // (sat back in the seat; a model whose hips aren't over its feet is put right)
+  let back = -0.045 * k - (P.pelvis.def.center.z || 0);
+  // (knees past the seat's front edge: sat further forward if they wouldn't be, up to 18 cm)
+  if (info.front) { const kneeZ = (ul.a.z || 0) + back + thighLen / n; if (kneeZ < info.front + 0.06 * k) back += Math.min(0.18, info.front + 0.06 * k - kneeZ); }
+  return { bob: hipY - ul.a.y - 0.02, back };      // (sat back in the seat; a model whose hips aren't over its feet is put right)
 }
 
 // the arms at rest: forearms on the table (when it's at a height they can reach), else hands in the lap

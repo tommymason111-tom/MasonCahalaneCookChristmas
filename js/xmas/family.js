@@ -35,12 +35,12 @@ export const FAMILY = {
   tommy: {
     name: 'Tommy', role: "Karen and Paul's son · marketing in London", team: 'mason', color: '#3a7bd5', voicePitch: 1.0, emoji: '😎',
     model: './assets/family/tommy.glb', modelBody: { h: H.tommy, fit: true, softShoulders: true, bind: bindFromMarks(H.tommy, { sh: [0.102, 0.842], el: [0.233, 0.885], ha: [0.199, 1.036] }) },      // (his scan from the Boxing Day quiz: arms raised; marks from its glbrig.js)
-    blurb: 'Works in marketing in London. Thinks he could rebrand Christmas. Gets wound up by his dad every single year.',
+    blurb: 'Works in marketing in London. Thinks he could rebrand Christmas. Going out with Tasha (Nan wants to know when he\'s marrying her).',
     banks: {
       greet: ['Merry Christmas, Nan! I got the early train. Well, the second train.', "Right, who's on the Prosecco? Cahalanes, I'm looking at you."],
       chatter: ["In London we'd call this a team-building exercise.", 'I do marketing, Nan. I could rebrand Christmas for you. "Nan-ta Claus."', 'Dad. DAD. It\'s not your turn.', "Jimmy, mate, you don't have to duck in EVERY doorway. Oh. You do.",
-        'Sophie, which line are you getting back? Same. We could share a train and not talk.', 'Nan, how many friends have you GOT round here? The whole street waved at me.', "Michael's been here ten minutes and he's already got the remote. How?",
-        "Dad's like a pop-up ad. You close him and he comes straight back.", 'Charli, stop filming me eating.', 'Has anyone seen the Quality Street? Oh. Nan.',
+        'Sophie, brunch on Boxing Day? You pick. You always pick.', 'Nan, how many friends have you GOT round here? The whole street waved at me.', "Michael's been here ten minutes and he's already got the remote. How?",
+        "Dad's like a pop-up ad. You close him and he comes straight back.", 'Charli, where are you off to next? Is it somewhere I can pronounce?', 'Has anyone seen the Quality Street? Oh. Nan.',
         'Nan, give it here. You\'ve turned the torch on again.', 'Nan, you\'ve sent the whole family a voice note of your pocket. Again.', 'No, Nan, that\'s not WhatsApp, that\'s the calculator.',
         'Nan, you don\'t need to hold it up to your face to text. Okay, you do it your way.', 'Nan, you\'ve changed your phone to Spanish. How? HOW?', 'I\'ve put the big text on for you, Nan. Bigger. Bigger. Okay, that\'s one word a screen.',
         'Nan, it\'s not broken, it\'s on silent. It\'s been on silent since August.', 'Nan, Maureen didn\'t ignore you, you sent it to Mum.'],
@@ -51,37 +51,37 @@ export const FAMILY = {
     },
   },
   charli: {
-    name: 'Charli', role: "Tommy's sister", team: 'mason', color: '#e05a9a', voicePitch: 1.25, emoji: '📱',
-    model: './assets/family/charli.glb', modelBody: { h: H.charli, fit: true, bind: bindFromMarks(H.charli, { sh: [0.109, 0.830], el: [0.120, 0.654], ha: [0.125, 0.511] }, { girth: 0.92 }) },
-    blurb: 'Says everything first. Nobody listens. Films everything for the group chat. Once fell asleep on the train and woke up in Shoeburyness.',
+    name: 'Charli', role: "Tommy's sister · insurance in London", team: 'mason', color: '#e05a9a', voicePitch: 1.25, emoji: '📱',
+    model: './assets/family/charli.glb', modelBody: { h: H.charli, fit: true, rigid: true, bind: bindFromMarks(H.charli, { sh: [0.109, 0.830], el: [0.120, 0.654], ha: [0.125, 0.511] }, { girth: 0.92 }) },
+    blurb: 'Works in insurance in London and is always off travelling somewhere new (once on a girls\' trip with twelve women she\'d never met). Once fell asleep on the train and woke up in Shoeburyness.',
     banks: {
       greet: ['Merry Christmas! Everyone stand still, I need one photo. ONE.', 'Nan! You look lovely! Is that new? It\'s the same one. Still lovely.'],
-      chatter: ['I literally said that.', 'Dad, sit DOWN.', "I'm putting this on the group chat.", 'Did anyone film that?', "Sophie, what are you doing for New Year's? Can I come? I'm coming.",
+      chatter: ['I literally said that.', 'Dad, sit DOWN.', 'I\'m in insurance, Dad. I can tell you exactly how likely you are to fall off that ladder.', 'Back from Lisbon on Tuesday, off to Prague in March. I live out of a suitcase.', "Sophie, what are you doing for New Year's? Can I come? I'm coming.",
         "Michael, that's the fourth mince pie. I'm counting.", 'Jimmy, can you reach the angel on the tree? Course you can.', "Nan's friends have a better social life than me.", "Lisa, is the Asda discount real? Asking for Mum.",
         'Nobody mention Shoeburyness. I fell asleep on ONE train.', 'I had two Proseccos and woke up at the end of the line. In Shoeburyness. In the dark.', 'Lisa, Teddy just licked my glass. I\'m not drinking that now.'],
       right: ['I SAID THAT!', 'I literally said that. Nobody listens to me.', 'Told you so.'],
       wrong: ['That was Tommy. I said the other one.', "Don't look at me."],
-      hit: ['I\'m telling Mum!', 'TOMMY!', 'Did anyone film that?'], slap: ['Right. That\'s going on the group chat.'], grabbed: ['Put me DOWN!'], launched: ['MUUUUM—'],
+      hit: ['I\'m telling Mum!', 'TOMMY!', 'I\'ve got a flight on Thursday!'], slap: ['Right. That\'s not covered, that.'], grabbed: ['Put me DOWN!'], launched: ['MUUUUM—'],
     },
   },
   karen: {
     name: 'Karen', role: "Joan's daughter · Tommy and Charli's mum", team: 'mason', color: '#a8325a', voicePitch: 1.05, emoji: '🍷',
-    model: './assets/family/karen.glb', modelBody: { h: H.karen, fit: true, bind: bindFromMarks(H.karen, { sh: [0.109, 0.814, 0], el: [0.122, 0.825, 0.142], ha: [0.140, 0.857, 0.262] }) },
-    blurb: "Lisa's sister and Joan's daughter. Very, very tidy: coasters, cushions, a wipe for everything. Not getting involved. Getting involved.",
+    model: './assets/family/karen.glb', modelBody: { h: H.karen, fit: true, rigid: true, bind: bindFromMarks(H.karen, { sh: [0.109, 0.814, 0], el: [0.122, 0.825, 0.142], ha: [0.140, 0.857, 0.262] }) },
+    blurb: "Lisa's sister and Joan's daughter. Very, very tidy: coasters, cushions, a wipe for everything. Cleans for people as her job, then comes home and cleans her own.",
     banks: {
       greet: ['Happy Christmas, Mum! Lisa, you\'re early. You\'re never early.', "Hello, hello! Paul, take the coats. PAUL."],
-      chatter: ['Paul.', "I'm not getting involved.", 'Can we just have ONE nice Christmas?', 'Lisa, remember when you broke the greenhouse and blamed me? 1989. I remember.', 'Mum, have you eaten? You\'re getting that look.',
+      chatter: ['Paul.', 'Can we just have ONE nice Christmas?', 'Lisa, remember when you broke the greenhouse and blamed me? 1989. I remember.', 'Mum, have you eaten? You\'re getting that look.',
         'Has anyone seen my bag?', "Michael, give Lisa the remote. Michael. MICHAEL.", 'Jimmy, you were THIS big. Now look at you. Mind the light.', 'Sophie, you look lovely, darling. Use a coaster.', 'Coaster. COASTER.', 'Who\'s moved the cushions? They go diamond way up.', 'I\'ve wiped that side three times. Who keeps putting crumbs on it?',
         'Paul, shoes off. Both of them. Now wipe where your shoes were.', 'Lisa, Teddy is NOT eating off that plate. That\'s a plate PEOPLE use.', 'Mum, where do you keep your bleach? I\'m only going to do the sink.', 'Everyone stop. Nobody move. There\'s a pea on the carpet.'],
       warn: ['Paul.', 'Paul. Enough.', 'PAUL.'],
-      right: ['Oh! I knew that!', 'See, Paul? I do know things.'], wrong: ['I wasn\'t getting involved anyway.', "Don't blame me, I said I wasn't getting involved."],
-      hit: ['Tommy! I\'m your MOTHER!', 'Not the wine!'], slap: ["Right, that's it, I'm getting involved."], grabbed: ['Put me down! Mum, tell him!'], launched: ['NOT THE PROSECCOOO—'],
+      right: ['Oh! I knew that!', 'See, Paul? I do know things.'], wrong: ['I wasn\'t even playing.', "Don't blame me, I was wiping the table."],
+      hit: ['Tommy! I\'m your MOTHER!', 'Not the wine!'], slap: ["Right. I've just cleaned in here!"], grabbed: ['Put me down! Mum, tell him!'], launched: ['NOT THE PROSECCOOO—'],
     },
   },
   paul: {
     name: 'Paul', role: "Karen's husband · Tommy and Charli's dad", team: 'mason', color: '#c0392b', voicePitch: 0.6, emoji: '🙋', heavy: true,
     model: './assets/family/paul.glb', modelBody: { h: H.paul, fit: true, girth: 1.25, bind: bindFromMarks(H.paul, { sh: [0.14, 0.80], el: [0.31, 0.807], ha: [0.495, 0.81] }, { girth: 1.2, hipX: 0.062 }) },
-    blurb: "Argues about everything, and fixes everything on the cheap: gaffer tape, a paperclip, a fiver off Marketplace. Never buys new.",
+    blurb: "Fixes everything, on the cheap: gaffer tape, a paperclip, a fiver off Marketplace. Never buys new, loves a bargain, and works for BT (have you tried turning it off and on again?). Argues about everything, too.",
     banks: {
       greet: ["Merry Christmas, Joan! Where's the pigs in blankets? I'm joking. Where are they?", 'Michael! Michael. Has Lisa let you out?'],
       chatter: ["That's what I said!", "The turkey's a bit dry. I'm just saying.", "Don't buy a new one, Joan. I'll fix it. Gaffer tape. Done.", "Why pay a man two hundred quid? I've watched a YouTube video.",
@@ -94,8 +94,8 @@ export const FAMILY = {
   },
   lisa: {
     name: 'Lisa', role: "Joan's daughter · Karen's sister · works at Asda", team: 'cahalane', color: '#2f8a4a', voicePitch: 1.1, emoji: '🛒',
-    model: './assets/family/lisa.glb', modelBody: { h: H.lisa, fit: true, softShoulders: true, neckR: 0.09, skirt: 0.03, bind: bindFromMarks(H.lisa, { sh: [0.125, 0.797, -0.02], el: [0.276, 0.800, -0.033], ha: [0.500, 0.813, -0.047] }, { girth: 1.2, hipX: 0.06, kneeX: 0.12, ankX: 0.2, neckY: 0.85 }) },      // (her scan: T-pose, feet apart, long dress)
-    blurb: "Works at Asda. Looks after Michael, who annoys her. Obsessed with Teddy the poodle: always sure he's gone missing, kisses him on the lips, shares her dinner and her drink with him.",
+    model: './assets/family/lisa.glb', modelBody: { h: H.lisa, fit: true, wideStance: true, softShoulders: true, neckR: 0.09, skirt: 0.005, bind: bindFromMarks(H.lisa, { sh: [0.125, 0.797, -0.02], el: [0.276, 0.800, -0.033], ha: [0.500, 0.813, -0.047] }, { girth: 1.2, hipX: 0.06, kneeX: 0.12, ankX: 0.2, neckY: 0.85 }) },      // (her scan: T-pose, feet apart, long dress)
+    blurb: "Works at Asda. Looks after Michael, who annoys her. Obsessed with Teddy the poodle: always worried he's gone missing, kisses him, shares her dinner and her drink with him.",
     banks: {
       greet: ['Merry Christmas, Mum! I\'ve brought the stuff from Asda. Michael, carry the bags. Michael. MICHAEL.', 'Karen! You\'re LATE. Oh, we\'re early. Still.'],
       chatter: ['Michael, leave it.', 'Michael. What did I JUST say.', "I've done forty hours at Asda this week, I'm not doing the washing up.", "That's Asda's own. Nobody can tell. Paul, can you tell? See.",
@@ -119,7 +119,7 @@ export const FAMILY = {
   michael: {
     name: 'Michael', role: "Lisa's husband · retired postman", team: 'cahalane', color: '#d35400', voicePitch: 0.8, emoji: '✉️', heavy: true,
     prop: 'stick', walkMul: 0.82, steady: 1, wobble: 1.6,      // (his walking stick, in his right hand, and a slower, steadier walk: js/xmas/stick.js)
-    model: './assets/family/michael.glb', modelBody: { h: H.michael, fit: true, softShoulders: true, neckR: 0.09, girth: 1.15, bind: bindFromMarks(H.michael, { sh: [0.13, 0.800, -0.02], el: [0.279, 0.811, -0.022], ha: [0.502, 0.822, 0.042] }, { girth: 1.15, hipX: 0.068, hipY: 0.47, kneeY: 0.27, kneeX: 0.11, ankX: 0.16, neckY: 0.85 }) },      // (T-pose, feet apart)
+    model: './assets/family/michael.glb', modelBody: { h: H.michael, fit: true, softShoulders: true, neckR: 0.09, girth: 1.15, bind: bindFromMarks(H.michael, { sh: [0.13, 0.800, -0.02], el: [0.279, 0.811, -0.022], ha: [0.502, 0.822, 0.042] }, { girth: 1.15, hipX: 0.068, hipY: 0.45, kneeY: 0.27, kneeX: 0.11, ankX: 0.16, neckY: 0.85 }) },      // (T-pose, feet apart)
     blurb: "Lisa's husband. Retired postman, gets about with his stick, still can't walk past a letterbox, and will tell you about his mum whether you ask or not.",
     banks: {
       greet: ['Merry Christmas! Special delivery! It\'s me. I\'m the delivery.', 'Joan! Signed for, first class. Give us a kiss.'],
@@ -136,20 +136,21 @@ export const FAMILY = {
   },
   sophie: {
     name: 'Sophie', role: "Lisa and Michael's daughter · works in London", team: 'cahalane', color: '#8e44ad', voicePitch: 1.3, emoji: '🍸',
-    model: './assets/family/sophie.glb', modelBody: { h: H.sophie, fit: true, softShoulders: true, neckR: 0.09, skirt: 0.055, skirtShin: 0.6, girth: 0.92, bind: bindFromMarks(H.sophie, { sh: [0.10, 0.800, -0.035], el: [0.233, 0.797, -0.043], ha: [0.470, 0.800, -0.01] }, { girth: 0.88, hipX: 0.06, kneeX: 0.11, ankX: 0.175, neckY: 0.85 }) },      // (T-pose, feet apart, long dress with a slit)
-    blurb: 'Works in London and goes out with the girls every weekend. Has a train to catch. Will miss it.',
+    heels: 1,      // (in her heels: her feet roll less as she walks: gait.js)
+    model: './assets/family/sophie.glb', modelBody: { h: H.sophie, fit: true, softShoulders: true, neckR: 0.09, skirt: 0.055, skirtShin: 0.35, girth: 0.92, bind: bindFromMarks(H.sophie, { sh: [0.10, 0.800, -0.035], el: [0.233, 0.797, -0.043], ha: [0.470, 0.800, -0.01] }, { girth: 0.88, hipX: 0.06, kneeX: 0.11, ankX: 0.175, neckY: 0.85 }) },      // (T-pose, feet apart, long dress with a slit)
+    blurb: 'Works in London and goes out with the girls. Loves a brunch, a Prosecco and a holiday with her friends.',
     banks: {
       greet: ['Merry Christmas! I can only stay till six, I\'m seeing the girls. Okay, half six.', 'Nan! The girls say hi. Well, they don\'t know you. They\'d say hi.'],
-      chatter: ["The girls are in Shoreditch and I'm pulling crackers in my Nan's living room. Love it. Honestly.", 'Dad. Stop. Stop telling the postman story.', 'My train\'s at 6:42. Someone remind me at six. Nobody will.',
-        'Charli, send me that video. No, the OTHER one.', 'Tommy, we work in London and we\'ve never once met up. Iconic.', 'Jimmy, stop playing on your phone. Oh, it\'s a Switch. Same thing.', "In London, this would be forty quid a head.", 'Nan, your friends are the party. Maureen\'s doing shots.', 'Mum. Mum. You can\'t let Teddy drink your Baileys.', 'Dad, if you mention your mum again I\'m getting the early train.'],
-      right: ['Easy. Pub quiz Tuesdays with the girls, babe.', 'YES. Put it in the group chat.'], wrong: ['That\'s a London thing, you wouldn\'t get it.', 'Dad said it.'],
-      hit: ['My NAILS!', 'I literally just did my hair!'], slap: ['Mum! MUM!'], grabbed: ['Put me down, I\'ve got a train to catch!'], launched: ['I\'LL MISS MY TRAAAAIN—'],
+      chatter: ["The girls are in Shoreditch and I'm pulling crackers in my Nan's living room. Love it. Honestly.", 'Dad. Stop. Stop telling the postman story.', 'Brunch on Boxing Day, anyone? Bottomless. I\'ve booked it. You\'re all coming.',
+        'Charli, send me that video. No, the OTHER one.', 'Tommy, we work in London and we\'ve never once met up. Iconic.', 'Jimmy, stop playing on your phone. Oh, it\'s a Switch. Same thing.', "In London, this would be forty quid a head.", 'Nan, your friends are the party. Maureen\'s doing shots.', 'Mum. Mum. You can\'t let Teddy drink your Baileys.', 'Dad, if you mention your mum again I\'m going to brunch without you.'],
+      right: ['Easy. Pub quiz Tuesdays with the girls, babe.', 'YES. The girls would be proud.'], wrong: ['That\'s a London thing, you wouldn\'t get it.', 'Dad said it.'],
+      hit: ['My NAILS!', 'I literally just did my hair!'], slap: ['Mum! MUM!'], grabbed: ['Put me down, I\'ve got brunch tomorrow!'], launched: ['NOT BEFORE BRUNCHHHH—'],
     },
   },
   jimmy: {
     name: 'Jimmy', role: "Lisa and Michael's son · works in a school", team: 'cahalane', color: '#16a085', voicePitch: 0.75, emoji: '🎮',
     lanky: 1,      // (long loping strides, a bit of a stoop, long loose arms: gait.js)
-    model: './assets/family/jimmy.glb', modelBody: { h: H.jimmy, fit: true, softShoulders: true, neckR: 0.09, girth: 0.95, bind: bindFromMarks(H.jimmy, { sh: [0.115, 0.785, -0.017], el: [0.271, 0.789, -0.022], ha: [0.500, 0.794, 0.017] }, { girth: 0.95, hipX: 0.058, hipY: 0.49, kneeY: 0.285, kneeX: 0.11, ankX: 0.18, neckY: 0.85 }) },      // (T-pose, feet apart)
+    model: './assets/family/jimmy.glb', modelBody: { h: H.jimmy, fit: true, softShoulders: true, neckR: 0.09, girth: 0.95, bind: bindFromMarks(H.jimmy, { sh: [0.115, 0.785, -0.017], el: [0.271, 0.789, -0.022], ha: [0.500, 0.794, 0.017] }, { girth: 0.95, hipX: 0.058, hipY: 0.455, kneeY: 0.285, kneeX: 0.11, ankX: 0.18, neckY: 0.85 }) },      // (T-pose, feet apart)
     blurb: 'Very tall. Lives on his PC. Works in a school, where all the kids think he is a legend.',
     banks: {
       greet: ['Merry Christmas, Nan. *ducks under the door frame* Every year. Every single year.', 'Alright everyone. Has anyone seen the Wi-Fi password?'],
@@ -161,8 +162,9 @@ export const FAMILY = {
   },
   joan: {
     name: 'Joan', role: "Nan · Joan Cook · Karen and Lisa's mum", team: 'cook', color: '#e6b422', voicePitch: 1.15, emoji: '🍫',
+    walkMul: 1.25, quick: 1, habitSpeed: 1.25, heels: 0.6,      // (she does everything quick: brisk little steps, like a whippet)
     model: './assets/family/joan.glb', modelBody: { h: H.joan, fit: true, softShoulders: true, neckR: 0.09, skirt: 0.2, girth: 1.05, bind: bindFromMarks(H.joan, { sh: [0.11, 0.795, -0.03], el: [0.255, 0.788, -0.047], ha: [0.500, 0.783, -0.083] }, { girth: 1.0, hipX: 0.065, hipY: 0.49, kneeX: 0.115, ankX: 0.172, neckY: 0.85 }) },      // (T-pose, feet apart, dress)
-    blurb: "Nan. The nicest person you'll ever meet. Lives at Sandy Bay with lots of friends, never misses bingo, and walks everywhere delivering her leaflets. Loves chocolate. Gets a little bit hangry.",
+    blurb: "Nan. Kind to everyone, a cuddle for everybody, and does everything at a hundred miles an hour (drives like a whippet, too). Lives at Sandy Bay with lots of friends, never misses bingo, and walks everywhere delivering her leaflets. Loves chocolate. Gets a little bit hangry.",
     banks: {
       greet: ['Hello, my darlings! Merry Christmas! Come in, come in, mind the step.', "There they all are! Oh, I've been looking forward to this all week. Come here, give me a cuddle."],
       chatter: ["Pat from number 9 says hello. And Maureen. And Brenda. And Dot. And Pam. And Val.", "Has anyone seen my chocolates? I only had one. Or four.", "Dinner's at two, darlings. Try not to fill up on crisps.", 'I\'ve got bingo Tuesday and Thursday and Maureen\'s birthday Wednesday. I\'m very busy.', 'They\'ve barred me from the club bar. All I had was a little bottle of Baileys in my handbag. Well. Two.',
@@ -187,7 +189,7 @@ export const FAMILY = {
 // Max and Archie are only ever remembered fondly.
 const MORE = {
   paul: {
-    chatter: ["Karen, this jumper was four quid. FOUR. In the sale. Feel the quality.", "I never pay full price. Full price is for people who don't know what they're doing.", 'Joan, have you tried turning it off and on again? ...The telly, Joan, not the oven.',
+    chatter: ["Slow down, Joan! You're like a whippet!", "Joan overtook me on the A13 last week. In the Fiesta. Waved as she went past.", "Karen, this jumper was four quid. FOUR. In the sale. Feel the quality.", "I never pay full price. Full price is for people who don't know what they're doing.", 'Joan, have you tried turning it off and on again? ...The telly, Joan, not the oven.',
       "I'm BT, Joan. I know broadband. Your router's in a drawer. It needs air. It needs to BREATHE.", "Thirty-odd years at BT. I've seen every cable in Essex. Some of them twice.", "The BT van's outside if anyone needs a ladder. I'm not supposed to. I'm off.",
       "Charli, two-for-one on suitcases. I've bought you one. And one for me. I'm not going anywhere.", "Buy one get one free, Karen. I've got eleven of them now.", "Max used to bark at the BT van. Every morning. My own van.",
       "Tommy, how's Tasha? Has she seen the light yet? I'm joking. She's lovely. Too good for you."],
@@ -209,7 +211,7 @@ const MORE = {
     selfie: ['Everyone squeeze in. Not you, Dad. Fine, you.', 'One more. Chin down. CHIN.', "That's going on the story."],
   },
   tommy: {
-    chatter: ['Tasha says Merry Christmas, everyone. She\'s at her mum\'s. She says sorry about Dad in advance.', "Yes, Nan, I'm still with Tasha. Yes, she's lovely. No, I haven't. Nan!", "Mum, Tasha's not coming next year if you've already made up the spare room. That's pressure.",
+    chatter: ["Slow down, Nan, you're like a whippet!", 'Nan gave me a lift from the station. I\'ve still got my eyes shut.', 'Tasha says Merry Christmas, everyone. She\'s at her mum\'s. She says sorry about Dad in advance.', "Yes, Nan, I'm still with Tasha. Yes, she's lovely. No, I haven't. Nan!", "Mum, Tasha's not coming next year if you've already made up the spare room. That's pressure.",
       "Dad's been on BT hold music since the Queen's speech. He WORKS there.", 'Max used to bark at me for coming in my own front door. Every single time.'],
     nanPhone: ['Right, Nan. Give it here. No, keep hold of it, just... tap THERE.', 'See that little green button? Not that one. The other green one.', "Nan, that's the torch. Again."],
   },
@@ -246,10 +248,12 @@ const MORE = {
       "Maureen's organising a cruise. A little one. Three nights. We'll need a holiday after it.", "I've been to more places this year than you lot. I've got the magnets to prove it.",
       "Twenty-two years of bingo and I've never won a full house. Not once. Big Sue wins every week. I'm happy for her. I am.", "I was one number off a line on Thursday. ONE. Pat had it. Good for Pat.",
       "I don't mind not winning at bingo, darling. It's the company. ...I'd like to win once."],
+    quick: ["Keep up, darlings! I've done the leaflets, the bingo and the big shop and it's not even eleven.", 'I got to Tesco in four minutes this morning. Four! The lights were on my side.', "Come on, slowcoaches! Dinner won't put itself on the table.",
+      "I don't hang about, darling. Life's too short and the car park fills up.", "Pat says I drive like I stole it. I didn't steal it, it's a Fiesta.", "I've hoovered, I've done the sprouts, I've walked round the park twice. What have you lot done?"],
     leaflets: ['Bingo Tuesday, darlings. Take one.', 'That\'s the Sandy Bay newsletter. I deliver it. I\'m very important.'],
   },
 };
-MORE.joan.chatter = MORE.joan.chatter.concat(MORE.joan.holiday);      // (Nan's holidays with the Sandy Bay girls, and the bingo she never wins: in her chatter too)
+MORE.joan.chatter = MORE.joan.chatter.concat(MORE.joan.holiday, MORE.joan.quick);      // (Nan's holidays with the Sandy Bay girls, and the bingo she never wins: in her chatter too)
 for (const id in MORE) for (const b in MORE[id]) FAMILY[id].banks[b] = (FAMILY[id].banks[b] || []).concat(MORE[id][b]);
 export const FAMILY_IDS = Object.keys(FAMILY);
 export const PLAYERS = FAMILY_IDS;       // anyone can be played, Nan too
@@ -263,8 +267,8 @@ export const HIT_BY = {
     lisa: ['Auntie Lisa! I didn\'t touch Teddy, I swear!'], michael: ['Michael! Mind your stick, you\'ll have someone over!'], sophie: ['Sophie! We\'re meant to be the London ones!'], jimmy: ['Jimmy, you\'ve got a reach like a crane!'], joan: ['Nan! Ha! Fair enough, I had that coming.'],
   },
   charli: {
-    tommy: ['TOMMY! I\'m telling Mum!', 'Did anyone film that? Tommy did it!'], karen: ['Mum! I only moved ONE cushion!'], paul: ['DAD! That\'s it, you\'re not fixing my car.'],
-    lisa: ['Lisa! Was that Teddy\'s toy?'], michael: ['Michael! Your mum would be proud. Probably.'], sophie: ['Soph! Not the hair, we\'re going out!'], jimmy: ['Jimmy! Pick on someone your own height!'], joan: ['Nan! Hahaha! Do it again, I wasn\'t filming!'],
+    tommy: ['TOMMY! I\'m telling Mum!', 'Tommy! I\'ve got a flight to catch with this face!'], karen: ['Mum! I only moved ONE cushion!'], paul: ['DAD! That\'s it, you\'re not fixing my car.'],
+    lisa: ['Lisa! Was that Teddy\'s toy?'], michael: ['Michael! Your mum would be proud. Probably.'], sophie: ['Soph! Not the hair, we\'re going out!'], jimmy: ['Jimmy! Pick on someone your own height!'], joan: ['Nan! Hahaha! Do it again, I wasn\'t looking!'],
   },
   karen: {
     tommy: ['Tommy! I\'m your MOTHER!', 'Tommy! Now I\'ve got to hoover that up.'], charli: ['Charli! I\'ve just cleaned in here!'], paul: ['PAUL. Pick that up. And wipe where it was.'],
@@ -284,10 +288,10 @@ export const HIT_BY = {
   },
   sophie: {
     tommy: ['Tommy! I\'ll see you on the Central line!'], charli: ['Charli! Not the nails!'], karen: ['Auntie Karen! I put it on a coaster!'], paul: ['Uncle Paul! Is that how you fix things?'],
-    lisa: ['Mum! Teddy\'s fine, I promise!'], michael: ['Dad! If this is about your mum...'], jimmy: ['Jimmy! I\'m telling Mum! MUM!'], joan: ['Nan! I\'ll still miss my train, you know.'],
+    lisa: ['Mum! Teddy\'s fine, I promise!'], michael: ['Dad! If this is about your mum...'], jimmy: ['Jimmy! I\'m telling Mum! MUM!'], joan: ['Nan! I\'m telling the girls at brunch about this!'],
   },
   jimmy: {
-    tommy: ['Tommy, mate! That\'s not fair, I can\'t duck in here!'], charli: ['Charli! I\'ll put that in the group chat.'], karen: ['Auntie Karen! I\'ll hoover it, I\'ll hoover it!'], paul: ['Uncle Paul! That\'s a foul!'],
+    tommy: ['Tommy, mate! That\'s not fair, I can\'t duck in here!'], charli: ['Charli! Is that how they do it in Lisbon?'], karen: ['Auntie Karen! I\'ll hoover it, I\'ll hoover it!'], paul: ['Uncle Paul! That\'s a foul!'],
     lisa: ['Mum! Teddy\'s behind the sofa, calm down!'], michael: ['Dad! Lag! That was lag!'], sophie: ['Sophie! You\'re three foot shorter than me, how?'], joan: ['Nan! Ha! Nice shot. Do it again.'],
   },
   joan: {

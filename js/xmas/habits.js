@@ -1,7 +1,7 @@
 // EVERYDAY HABITS: the little things each of the family does while they're stood (or sat) about, chosen by who they are.
 // Everyone sips a cuppa, laughs (shoulders going), yawns, stretches, scratches their head, waves when you come over,
 // points, claps, and hugs the people they'd hug (life.js brings the pairs together). And their own:
-//   Lisa picks Teddy up for a cuddle and a kiss (on the lips), checks where he is, shares her dinner with him
+//   Lisa picks Teddy up for a cuddle and a kiss, checks where he is, shares her dinner with him
 //   Karen wipes the sides, plumps the cushions, straightens things      Paul tinkers with a screwdriver, checks his phone for deals
 //   Nan unwraps a chocolate (the purple one), sorts her leaflets, sits down with a sigh     Jimmy ducks under doorways, plays his handheld
 //   Sophie and Charli take selfies, scroll, raise a glass       Tommy helps Nan with her phone      Michael leans on his stick, shifts his weight
@@ -12,7 +12,7 @@
 // it. Nothing is allocated per frame.
 import * as THREE from 'three';
 
-const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _u = new THREE.Vector3(), _X = new THREE.Vector3(1, 0, 0), _Z = new THREE.Vector3(0, 0, 1), _Y = new THREE.Vector3(0, 1, 0);
+const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _u = new THREE.Vector3(), _X = new THREE.Vector3(1, 0, 0), _Z = new THREE.Vector3(0, 0, 1), _Y = new THREE.Vector3(0, 1, 0);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const band = (u, a, b, f = 0.08) => sm(a - f, a, u) * (1 - sm(b, b + f, u));      // 0..1 over [a, b] of the habit, eased at both ends
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -145,12 +145,32 @@ function cuddlePose(c, r, u, e, t, h, H) {
   if (td && T > 1.0 && T < 6.7) { if (!td.carriedBy) { td.carriedBy = c; td.carryK = 0; } }
   else if (td && td.carriedBy === c && T >= 6.7) cuddleEnd(c, h, H);
   if (holding) { const k = band(T, 1.2, 6.2, 0.4), sw = Math.sin(t * 2.2) * 0.07 * band(T, 3.2, 5.8, 0.3);
-    aimMix(r, 'uArmL', 0.18, -0.65, 0.75, k); aimMix(r, 'lArmL', -0.75, 0.25, 0.6, k); aimMix(r, 'uArmR', -0.18, -0.65, 0.75, k); aimMix(r, 'lArmR', 0.75, 0.25, 0.6, k);
-    chestTurn(r, _Z, sw); const kiss = band(T, 2.3, 3.1, 0.25); c.headExtra = { yaw: 0, pitch: (0.25 + 0.25 * kiss) * k };
+    aimMix(r, 'uArmL', 0.2, -0.85, 0.5, k); aimMix(r, 'lArmL', -0.8, -0.05, 0.6, k); aimMix(r, 'uArmR', -0.2, -0.85, 0.5, k); aimMix(r, 'lArmR', 0.8, 0.0, 0.6, k);
+    chestTurn(r, _Z, sw); const kiss = band(T, 2.2, 3.2, 0.3); chestTurn(r, _X, 0.3 * kiss * k); c.headExtra = { yaw: 0, pitch: (0.3 + 0.35 * kiss) * k };      // (the kiss: a lean down to his head)
     if (!h.kissed && T > 2.7) { h.kissed = true; if (td) { td.headPos(_w); _w.y += 0.12; td.heart(_w); td.happyT = 4; H.g.sfx && H.g.sfx('kiss', _w, 0.8); } sayB(c, 'teddyKiss', 4); } }
 }
 function cuddleEnd(c, h, H) { const td = H.g.teddy; c.stoopK = 0; if (td && td.carriedBy === c) { td.carriedBy = null; const r = c.rag, s = Math.sin(r.yaw), co = Math.cos(r.yaw); td.x = r.root.x + s * 0.45; td.z = r.root.z + co * 0.45; td.setMode && td.setMode('follow'); } }
 
+// GRIPS: how each prop is held. The forearm is turned (rolled round its own length) so the palm faces the right way: up
+// and toward the face for a phone (it lies on the palm, screen up), sideways (thumb up) for a mug or a glass (it stands in
+// the curl of the fingers), and the fingers curl round it (the scans' fingers are one rigid piece hinged at the knuckles:
+// ragdoll.js splitFingers). palm: the way the palm faces, in the body's own frame (in: toward the body's middle).
+const GRIPS = {
+  phone: { palm: [0.25, 0.8, -0.55], curl: 0.22 }, leaflets: { palm: [-0.25, 0.8, -0.55], curl: 0.2 }, handheld: { palm: [0.35, 0.75, -0.5], curl: 0.25, both: true },
+  mug: { palm: ['in', 0, 0.15], curl: 0.42 }, flute: { palm: ['in', 0, 0.15], curl: 0.4 }, choc: { palm: ['in', 0.55, -0.3], curl: 0.35 },
+  screwdriver: { palm: ['in', 0.2, 0], curl: 0.55 }, gadget: { palm: ['in', 0.7, -0.2], curl: 0.3 }, roastie: { palm: [0, 0.85, 0.3], curl: 0.15 },
+  cloth: { palm: [0, -1, 0.1], curl: 0.08 }, cushion: { palm: ['in', 0, 0], curl: 0.15, both: true },
+};
+const _ax = new THREE.Vector3(), _p = new THREE.Vector3(), _t = new THREE.Vector3(), _c3 = new THREE.Vector3();
+function gripArm(r, n, g, e) {
+  const ax = r.handAxes && r.handAxes[n]; if (!ax || e <= 0.001) return;
+  const pose = r.pose[n], side = n.endsWith('L') ? 1 : -1;
+  _ax.copy(r.parts[n].def.dir).applyQuaternion(pose).normalize();
+  _p.copy(ax.palm).applyQuaternion(pose); _p.addScaledVector(_ax, -_p.dot(_ax));
+  _t.set(g.palm[0] === 'in' ? -side : g.palm[0] * (g.both ? -side : 1), g.palm[1], g.palm[2]); _t.addScaledVector(_ax, -_t.dot(_ax));
+  if (_p.lengthSq() > 1e-6 && _t.lengthSq() > 1e-6) { _p.normalize(); _t.normalize(); const a = Math.atan2(_c3.crossVectors(_p, _t).dot(_ax), _p.dot(_t)); pose.premultiply(_q2.setFromAxisAngle(_ax, a * e)); }
+  const hp = r.handPose && r.handPose[n]; if (hp) { hp.curl += (g.curl * e - hp.curl) * 0.35; hp.mid = hp.curl; }
+}
 export class Habits {
   constructor(g) { this.g = g; }
   teddyNear(c, d) { const td = this.g.teddy; return !!td && !td.carriedBy && Math.hypot(td.x - c.rag.root.x, td.z - c.rag.root.z) < d; }
@@ -169,7 +189,7 @@ export class Habits {
     if (c.seated ? !d.sit : d.stand === false) return false;
     if (d.need && !d.need(c, this)) return false;
     if (c.habit) this.stop(c);
-    const h = c.habit = { kind, d, t0: c.t, dur: opts.dur || d.dur, ...opts };
+    const h = c.habit = { kind, d, t0: c.t, dur: (opts.dur || d.dur) / ((c.def && c.def.habitSpeed) || 1), ...opts };      // (habitSpeed: Nan does everything quick)
     d.start && d.start(c, h, this);
     if (d.line && !d.lineAt && Math.random() < (d.lineP ?? 0.5)) sayB(c, d.line);
     return true;
@@ -197,6 +217,10 @@ export class Habits {
     const e = Math.min(1, u * h.dur / 0.45, (1 - u) * h.dur / 0.45);      // (eased in and out over ~0.45 s)
     if (c.speakT > 0 && !h.keep) { /* talking: their hands go with the talking (talkPose runs after this) */ }
     h.d.pose(c, r, u, Math.max(0, e), t, h, this);
+    // the hands round what they're holding
+    const d = h.d, ee = Math.max(0, e) * (u > 0.04 && u < 0.96 ? 1 : 0);
+    if (d.prop && GRIPS[d.prop]) { gripArm(r, 'lArmR', GRIPS[d.prop], ee); if (d.two || GRIPS[d.prop].both) gripArm(r, 'lArmL', GRIPS[d.prop], ee); }
+    if (d.prop2 && GRIPS[d.prop2]) gripArm(r, 'lArmL', GRIPS[d.prop2], ee);
     if (h.d.line && h.d.lineAt && !h.said && u > h.d.lineAt) { h.said = true; if (Math.random() < (h.d.lineP ?? 0.5)) sayB(c, h.d.line); }
   }
   prop(c, kind) { return c.props[kind] || (c.props[kind] = (() => { const m = makeProp(kind); this.g.scene.add(m); return m; })()); }
@@ -210,18 +234,27 @@ export class Habits {
     if (d.prop2) { const m = this.prop(c, d.prop2); m.visible = vis; if (vis) this.hold(c, m, d.prop2, 'lArmL', h); }
   }
   hold(c, m, kind, arm, h) {
-    const r = c.rag, yaw = r.yaw;
+    const r = c.rag, yaw = r.yaw, a1 = arm === 'both' ? 'lArmR' : arm, ax = r.handAxes && r.handAxes[a1], s = r.height / 1.68;
     if (arm === 'both' || kind === 'cushion') { r.grip('lArmL', _v); r.grip('lArmR', _w); m.position.addVectors(_v, _w).multiplyScalar(0.5); }
     else r.grip(arm, m.position);
-    c.headPos(_u);
+    // the hand's own frame, as it is now: palm (out of the palm), along (to the fingertips), width (across)
+    const q = r.partQuat(a1, _q2), P = _p.copy(ax ? ax.palm : _Y).applyQuaternion(q).normalize(), A = _t.copy(ax ? ax.along : _Y).applyQuaternion(q).normalize(), Wd = _c3.crossVectors(P, A).normalize();
     switch (kind) {
-      case 'mug': case 'flute': m.position.y += 0.02; m.rotation.set(0, yaw + (kind === 'mug' ? Math.PI / 2 : 0), 0); break;
-      case 'cloth': m.position.y -= 0.03; m.rotation.set(0, yaw, 0); break;
+      case 'mug': case 'flute': {      // stood upright in the curl of the fingers, its side against the palm
+        const rad = kind === 'mug' ? 0.04 : 0.024; _u.copy(P); _u.y = 0; if (_u.lengthSq() < 1e-4) _u.set(Math.sin(yaw), 0, Math.cos(yaw)); _u.normalize();
+        m.position.addScaledVector(_u, rad + 0.012 * s); m.position.y += 0.01 * s; m.rotation.set(0, Math.atan2(-_u.x, -_u.z) + (kind === 'mug' ? -Math.PI / 2 : 0), 0); break; }
+      case 'phone': case 'leaflets': case 'handheld': {      // lying on the palm and fingers, screen up (away from the palm)
+        const th = kind === 'handheld' ? 0.016 : kind === 'leaflets' ? 0.014 : 0.009;
+        if (arm !== 'both') m.position.addScaledVector(P, th * s).addScaledVector(A, 0.012 * s); else { m.position.addScaledVector(P, th * s); }
+        if (kind === 'handheld') { c.headPos(_u); _v.copy(_u).sub(m.position).normalize(); m.lookAt(_u); }
+        else { _m4.makeBasis(_v.crossVectors(A, P).normalize(), A, P); m.quaternion.setFromRotationMatrix(_m4); }
+        if (m.userData.screen) m.userData.screen.material.color.setHex(h.flash ? 0xffffff : kind === 'handheld' ? 0x7bed9f : 0x5aa0e8); break; }
+      case 'choc': m.position.addScaledVector(A, 0.03 * s).addScaledVector(P, 0.018 * s); m.quaternion.setFromUnitVectors(_X, Wd); break;      // pinched at the fingers
+      case 'screwdriver': m.position.addScaledVector(P, 0.022 * s); m.quaternion.setFromUnitVectors(_Y, Wd.y < 0 ? Wd.negate() : Wd); break;      // through the fist, across the palm
+      case 'gadget': m.position.addScaledVector(P, 0.04 * s); m.lookAt(_u.copy(m.position).add(P)); break;
+      case 'cloth': m.position.addScaledVector(P, 0.01 * s); m.rotation.set(0, yaw, 0); break;
       case 'cushion': m.position.y -= 0.02; m.rotation.set(0, yaw + 0.785, 0); if (m.userData.squash) m.userData.squash.scale.y = h.squash ?? 1; break;
-      case 'screwdriver': { const p = r.parts.lArmR, q = r.partQuat('lArmR', _q2); _v.copy(p.def.dir).applyQuaternion(q); m.quaternion.setFromUnitVectors(_Y, _v); break; }
-      case 'roastie': m.position.y -= 0.02; break;
-      default: {      // things you look at (a phone, leaflets, a chocolate, a handheld): facing your eyes (a selfie: the camera at them too)
-        m.lookAt(_u); if (m.userData.screen) m.userData.screen.material.color.setHex(h.flash ? 0xffffff : kind === 'handheld' ? 0x7bed9f : 0x5aa0e8); }
+      case 'roastie': m.position.addScaledVector(P, 0.025 * s); break;
     }
   }
   // walking: Jimmy ducks through doorways (a gap in a wall just ahead, indoors)

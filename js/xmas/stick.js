@@ -227,10 +227,20 @@ export class Stick {
   // right foot), and he goes without it (no stick poses, a touch less steady) until he goes back for it
   park() {
     const c = this.c, r = c.rag; if (this.mode !== 'hand' || !this.holding()) return false;
-    const kH = r.height / 1.68, y = r.yaw, s = Math.sin(y), co = Math.cos(y);
-    const tx = r.root.x - co * 0.3 * kH + s * 0.12 * kH, tz = r.root.z + s * 0.3 * kH + co * 0.12 * kH;
-    _b.set(tx, floorAt(tx, tz), tz); _a.set(tx - co * 0.12, _b.y + this.len * 0.99, tz + s * 0.12);      // (leant over a touch, toward where he was)
-    this.orient(_a, _b, y); this.setLen(this.len); this.mode = 'parked'; this.parkedAt = new THREE.Vector3(tx, 0, tz);
+    const kH = r.height / 1.68, y = r.yaw, s = Math.sin(y), co = Math.cos(y), rx = r.root.x, rz = r.root.z, L = this.len;
+    // leant against the nearest wall or piece of furniture within reach (its crook on the edge, its tip on the floor)...
+    let best = null, bd = 0.95;
+    for (const b of c.room.blockers || []) { if (b.y1 != null && b.y1 < 0.55) continue;
+      const px = Math.min(b.x1, Math.max(b.x0, rx)), pz = Math.min(b.z1, Math.max(b.z0, rz)), d = Math.hypot(px - rx, pz - rz);
+      if (d > 0.02 && d < bd) { bd = d; best = { px, pz, top: b.y1 == null ? 2 : b.y1 }; } }
+    if (best) { const nx = (rx - best.px) / bd, nz = (rz - best.pz) / bd, f = floorAt(best.px + nx * 0.05, best.pz + nz * 0.05), h = Math.min(L * 0.96, best.top - f - 0.03), out = 0.03 + Math.sqrt(Math.max(0.01, L * L - h * h));
+      _a.set(best.px + nx * 0.03, f + h, best.pz + nz * 0.03); _b.set(best.px + nx * out, 0, best.pz + nz * out); _b.y = floorAt(_b.x, _b.z);
+      this.orient(_a, _b, Math.atan2(-nx, -nz)); this.setLen(_a.distanceTo(_b)); this.parkedAt = new THREE.Vector3(_b.x, 0, _b.z); }
+    // ...or, with nothing to lean it on, laid down flat on the floor beside him
+    else { const tx = rx - co * 0.32 * kH, tz = rz + s * 0.32 * kH, f = floorAt(tx, tz);
+      _a.set(tx, f + 0.014, tz); _b.set(tx + s * L, floorAt(tx + s * L, tz + co * L) + 0.014, tz + co * L);
+      this.orient(_a, _b, y + Math.PI / 2); this.setLen(L); this.mesh.rotateY(0); this.parkedAt = new THREE.Vector3(tx + s * L * 0.5, 0, tz + co * L * 0.5); }
+    this.mode = 'parked';
     if (c.steady0 == null) c.steady0 = c.steady || 0; c.steady = 0;
     const hp = r.handPose && r.handPose.lArmR; if (hp) hp.curl = 0;
     return true;
