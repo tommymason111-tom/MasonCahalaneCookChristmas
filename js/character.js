@@ -313,6 +313,8 @@ export class Character {
     // the other foot; still moving (slowing to a stop, being shoved, turning round) they step, and the arms and trunk ease
     // out of the walk
     const g = this.gait || (this.gait = new Gait(this)); g.shift = shift; g.update(null, false);
+    if (this.wobble && !this.drunk) { const w = this.wobble, sw = (Math.sin(t * 0.9 + ph) * 0.6 + Math.sin(t * 2.3 + ph) * 0.4) * 0.045 * w;   // (a wobbly stand: never quite still)
+      r.pose.chest.premultiply(_q.setFromAxisAngle(_v.set(0, 0, 1), sw)); r.pose.pelvis.premultiply(_q.setFromAxisAngle(_v.set(0, 0, 1), -sw * 0.4)); }
     if (this.drunk) { const sw = Math.sin(t * 1.3 + ph) * 0.09 * this.drunk, sw2 = Math.sin(t * 0.83 + ph) * 0.07 * this.drunk;   // swaying where they stand
       r.pose.chest.premultiply(_q.setFromAxisAngle(_v.set(0, 0, 1), sw)).premultiply(_q.setFromAxisAngle(_v.set(1, 0, 0), sw2 + 0.06 * this.drunk)); r.pose.pelvis.premultiply(_q.setFromAxisAngle(_v.set(0, 0, 1), -sw * 0.5)); }
     if (this.state === 'idle' && !(this.speakT > 0) && !this.clip) this.fidget(t);      // (someone playing a move from punteranims.js has their own)

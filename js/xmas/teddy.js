@@ -1,6 +1,6 @@
 // TEDDY: the Cahalanes' toy poodle (Lisa's baby). In both houses, in every mode.
 //
-// THE DOG: made here, no assets. An apricot curly coat of clustered lumpy balls (each one pushed in and out by a little
+// THE DOG: made here, no assets. A white curly coat of clustered lumpy balls (each one pushed in and out by a little
 // 3D noise, and darker in its dips, so it reads as curls), a pom-pom topknot, long fluffy ears, fluffy legs with pom-pom
 // "bracelets" at the paws, a pom-pom tail, a smooth clipped muzzle, dark eyes and nose, and a red Christmas collar with
 // a green bow and a little gold bell. ~38 cm at the shoulder. ONE skinned mesh (one draw call, ~6k triangles), each
@@ -72,7 +72,7 @@ function buildTeddy() {
     g.setAttribute('color', new THREE.BufferAttribute(ci, 3)); g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
     parts.push(g);
   };
-  const FUR = 0xdca46a;
+  const FUR = 0xf3efe7;
   // a curl: a lumpy ball, pushed in and out by the noise, darker in the dips
   // (`out`: which way is outward from whatever it's part of: its inner side is in the shade of the rest of the coat)
   const lump = (x, y, z, r, bone, hex = FUR, out = null) => {
@@ -101,7 +101,7 @@ function buildTeddy() {
       lump(px, py, pz, r * rnd(0.85, 1.15), bone, hex, OUT.set(px - x, py - y, pz - z).normalize()); }
   };
   // ---- body: a fluffy barrel ----
-  ball(0, 0.30, 0, 1, 'body', 0xb98450, 0.072, 0.072, 0.15, 12);
+  ball(0, 0.30, 0, 1, 'body', 0xd9d3c7, 0.072, 0.072, 0.15, 12);
   for (let i = 0; i < 64; i++) { const yy = 1 - 2 * (i + 0.5) / 64, rr = Math.sqrt(1 - yy * yy), a = i * 2.39996;
     const px = Math.cos(a) * rr * 0.07, py = 0.30 + Math.sin(a) * rr * 0.072, pz = yy * 0.155;
     lump(px, py, pz, rnd(0.03, 0.036), 'body', FUR, OUT.set(px / 0.07, (py - 0.30) / 0.072, pz / 0.155).normalize()); }
@@ -120,29 +120,29 @@ function buildTeddy() {
   // ---- head: the skull (curls round the back and sides, the face clipped), topknot, muzzle, eyes, nose ----
   const face = (x, y, z) => !(z > 0.205 && y < 0.478);
   cluster(0, 0.458, 0.178, 0.04, 16, 0.028, 'head', FUR, face);
-  ball(0, 0.456, 0.19, 0.046, 'head', 0xe2b07c, 1, 0.95, 1, 12);                                   // (the clipped face)
-  cluster(0, 0.515, 0.172, 0.042, 14, 0.03, 'head', 0xe3ad72);                                     // the topknot pom-pom
-  ball(0, 0.438, 0.25, 0.025, 'head', 0xe7b98c, 1, 0.9, 1.65, 12);                                 // the muzzle
+  ball(0, 0.456, 0.19, 0.046, 'head', 0xf1ece3, 1, 0.95, 1, 12);                                   // (the clipped face)
+  cluster(0, 0.515, 0.172, 0.042, 14, 0.03, 'head', 0xf6f3ed);                                     // the topknot pom-pom
+  ball(0, 0.438, 0.25, 0.025, 'head', 0xf4f0e9, 1, 0.9, 1.65, 12);                                 // the muzzle
   ball(0, 0.442, 0.289, 0.0125, 'head', 0x14100e, 1.15, 0.9, 1, 10);                               // the nose
   ball(0, 0.426, 0.26, 0.012, 'head', 0x5a2e2a, 1.3, 0.35, 1.4, 8);                               // (the mouth line)
   for (const s of [1, -1]) {
     ball(s * 0.023, 0.462, 0.232, 0.0095, 'head', 0x0c0806, 1, 1, 0.8, 10);                        // the eyes
     ball(s * 0.0205, 0.4655, 0.2395, 0.0026, 'head', 0xffffff, 1, 1, 1, 6);                         // (a glint)
-    ball(s * 0.024, 0.471, 0.228, 0.008, 'head', 0xc0905c, 1.6, 0.5, 0.8, 8);                       // (a brow)
+    ball(s * 0.024, 0.471, 0.228, 0.008, 'head', 0xd6cfc2, 1.6, 0.5, 0.8, 8);                       // (a brow)
   }
   ball(0, 0.428, 0.28, 0.011, 'tongue', 0xe86a7d, 1.1, 0.35, 1.9, 8);                              // the tongue (out when he's happy)
   // ---- ears: long and fluffy, hanging from the sides of the head ----
   for (const [s, bone] of [[1, 'earL'], [-1, 'earR']]) for (let i = 0; i < 8; i++) { const t = i / 7;
-    lump(s * (0.06 + 0.012 * Math.sin(t * 3) + (i % 2) * 0.008), 0.47 - t * 0.11, 0.16 - t * 0.012 + ((i % 3) - 1) * 0.008, 0.026 - t * 0.003, bone, 0xcf955c); }
+    lump(s * (0.06 + 0.012 * Math.sin(t * 3) + (i % 2) * 0.008), 0.47 - t * 0.11, 0.16 - t * 0.012 + ((i % 3) - 1) * 0.008, 0.026 - t * 0.003, bone, 0xe8e2d7); }
   // ---- legs: fluffy thighs, slimmer shins, a pom-pom round each paw ----
   for (const L of LEGS) { const [x, , z] = J[L.u];
     for (let i = 0; i < 4; i++) lump(x + (i % 2 ? 0.006 : -0.004) * Math.sign(x), 0.258 - i * 0.033, z + (i % 2 ? 0.006 : -0.005), 0.028, L.u);
     for (let i = 0; i < 2; i++) lump(x, 0.13 - i * 0.035, z, 0.021, L.l);
-    cluster(x, 0.042, z + 0.008, 0.021, 8, 0.019, L.l, 0xe0aa70);
+    cluster(x, 0.042, z + 0.008, 0.021, 8, 0.019, L.l, 0xf2eee6);
     ball(x, 0.012, z + 0.018, 0.016, L.l, 0x2c211c, 1, 0.5, 1.2, 8); }      // (the paw pads, under the pom-pom)
   // ---- tail: a short stalk and a pom-pom ----
-  { const g = new THREE.CylinderGeometry(0.009, 0.012, 0.075, 6); g.rotateX(-0.45); g.translate(0, 0.37, -0.172); base.setHex(0xd59c62); tag(g, 'tail', (i, c) => c.copy(base)); }
-  cluster(0, 0.425, -0.195, 0.026, 10, 0.025, 'tail', 0xe3ad72);
+  { const g = new THREE.CylinderGeometry(0.009, 0.012, 0.075, 6); g.rotateX(-0.45); g.translate(0, 0.37, -0.172); base.setHex(0xe6e0d4); tag(g, 'tail', (i, c) => c.copy(base)); }
+  cluster(0, 0.425, -0.195, 0.026, 10, 0.025, 'tail', 0xf6f3ed);
 
   const geo = mergeGeometries(parts, false);
   for (const g of parts) g.dispose();
