@@ -23,8 +23,8 @@ import { Hud } from './hud.js';
 import { Carols } from './carols.js';
 import { Teddy } from './teddy.js';
 import { Life } from './life.js';      // (the family getting on with their own day, and their everyday habits)
-import { Loose } from './loose.js';
-import { sweep } from '../sweep.js';      // (the little things you can pick up: mugs, frames, cushions... room.loose)
+import { Loose } from './loose.js';      // (the little things you can pick up: mugs, frames, cushions... room.loose)
+import { sweep } from '../sweep.js';
 
 addChristmasFood();
 // the family join the squad list, so they're built exactly like Ronnie Simulator's characters
@@ -61,6 +61,7 @@ const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerH
 const BUILD = { sandybay: buildSandyBay, tewkes: buildTewkesRoad };
 const room = (BUILD[SEL.place] || buildSandyBay)(scene);
 room.placeId = SEL.place;
+for (const e of room.loose || []) if (e && e.mesh) e.mesh.traverse(o => { o.userData.live = true; });      // (things you can pick up keep their own pictures: not put in the sign atlas, which would leave them on the wall)
 atlasSigns(scene); mergeMaterialGroups(scene);
 FLOOR.at = room.floorAt || null;
 if (room.shadows) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
@@ -147,6 +148,8 @@ const seats = {
   claim(s, who) { seatClaims.set(who, s); },
   release(who) { seatClaims.delete(who); },
   taken(s, who = 'me') {
+    if (s.gone) return true;      // (a chair someone's picked up, or moved: not a seat where it was)
+    for (const o of SEATS) if (o !== s && (o.gone || o.moved) && o.home && Math.hypot(o.home.x - s.x, o.home.z - s.z) < 0.15) return true;
     for (const [w, o] of seatClaims) if (w !== who && Math.hypot(o.x - s.x, o.z - s.z) < 0.45) return true;
     for (const c of cast) if (c.id !== who && Math.hypot(c.rag.root.x - s.x, c.rag.root.z - s.z) < 0.45) return true;
     const ls = game.life && game.life.seats; if (ls) for (const o of ls) if (o.who && o.who !== who && Math.hypot(o.x - s.x, o.z - s.z) < 0.45) return true;
@@ -164,6 +167,15 @@ game.teddy = teddy;
 let life = null; try { life = new Life(game); } catch (e) { console.warn('life', e); }
 let loose = null; try { loose = new Loose(game); } catch (e) { console.warn('loose', e); }
 game.loose = loose;
+// a chair (or stool) that's picked up stops being a seat till it's put down again, the right way up, wherever it lands
+if (loose) {
+  const seatRefs = (e) => { if (e.seatRefs) return e.seatRefs; const c = e.home || e.centre, r = (e.size || 0.5) * 0.6; return (e.seatRefs = e.kind === 'furniture' && c ? SEATS.filter(s => Math.hypot(s.x - c.x, s.z - c.z) < r).map(s => { s.home = s.home || { x: s.x, z: s.z, yaw: s.yaw }; return { s, dx: s.home.x - c.x, dz: s.home.z - c.z, yaw: s.home.yaw }; }) : []); };
+  const lifeSeats = (s) => (game.life && game.life.seats || []).filter(o => Math.hypot(o.x - s.x, o.z - s.z) < 0.15);
+  loose.onTake = (e) => { for (const { s } of seatRefs(e)) { if (seats.taken(s, 'me') && !s.gone && cast.some(c => c.seated && Math.hypot(c.rag.root.x - s.x, c.rag.root.z - s.z) < 0.45)) continue; for (const o of lifeSeats(s)) if (!o.who) o.who = 'gone'; s.gone = true; if (player.seat === s) player.standUp(); } };
+  loose.onSettle = (e, dyaw) => { const refs = seatRefs(e); if (!refs.length) return; const c = loose.centreOf(e, new THREE.Vector3()), cs = Math.cos(dyaw), sn = Math.sin(dyaw);
+    for (const { s, dx, dz, yaw } of refs) { const ls = lifeSeats(s); s.x = c.x + dx * cs + dz * sn; s.z = c.z - dx * sn + dz * cs; s.yaw = yaw + dyaw; s.gone = false; s.moved = Math.hypot(s.x - s.home.x, s.z - s.home.z) > 0.15;
+      for (const o of ls) { o.x = s.x; o.z = s.z; o.yaw = s.yaw; if (o.who === 'gone') o.who = null; } } };
+}
 const carrier = SEL.mode === 'fling' ? null : new Carry(game);      // (Free Roam, Feed Nan: GRAB someone, like in Fling)
 game.carrier = carrier;
 player.grabExtra = (h) => !!(loose && SEL.mode !== 'fling' && loose.grabVR(h)); player.releaseExtra = (h) => loose && loose.releaseVR(h);
@@ -246,7 +258,7 @@ function hits() {
     for (const x of cast) { part = x.partAt(it.pos, it.radius + 0.04) || x.partAt(_b, it.radius + 0.04); if (part) { c = x; break; } }
     if (!part) continue;
     if (mode && mode.onHitWith && mode.onHitWith(c, it)) continue;      // (Feed Nan: she catches it)
-    _a.copy(it.vel).multiplyScalar(it.def.mass * 6);
+    _a.copy(it.vel).multiplyScalar(it.def.mass * 6 * (c.id === 'michael' ? 0.6 : 1));      // (Michael's wobbly: only a proper whack knocks him down)
     const res = c.hitBy(part, it.pos, _a, false);
     sfx('splat', it.pos, res === 'ko' ? 1 : 0.6);
     words.show(res === 'ko' ? ['WALLOP!', 'SPLAT!', 'POW!'][Math.floor(Math.random() * 3)] : 'SPLAT!', it.pos.clone().add({ x: 0, y: 0.25, z: 0 }), res === 'ko' ? '#ff5a36' : '#ff9a36', res === 'ko' ? 0.25 : 0.16, 1.1);
@@ -300,6 +312,7 @@ const touch = setupTouch({
     if (room.doorTap && room.doorTap(ray, Math.min(bd, reach))) return;      // (a door you can open: the sheds', the fridge's)
     // a loose prop (a mug, a photo frame, a cushion) nearer than anything else: pick it up
     const lh = loose && SEL.mode !== 'fling' ? loose.rayHit(ray, Math.min(bd, 6)) : null;
+    if (lh && room.doors) { let dd = Infinity; for (const dr of room.doors) dd = Math.min(dd, dr.rayHit(ray)); if (dd < lh.d) { room.doorTap(ray, reach); return; } }      // (a closed door in the way: that's what you tapped)
     if (lh) { if (lh.d > reach) { touch.hint('Too far — walk closer'); return; } loose.grab(lh.e); return; }
     if (part) {
       if (bd > reach + (mode && mode.tapReach || 0)) { touch.hint(`Get closer to ${c.name}!`); return; }
@@ -340,19 +353,23 @@ function toggleSit() {
 }
 player.onStand = (s) => { seats.release('me'); const ls = lifeSeat(s); if (ls && ls.who === 'me') ls.who = null; };
 player.onSitButton = () => toggleSit();
+// a closed door (the fridge's, a shed's, a cupboard's) between you and something: you can't reach it till you open it
+const _dr = new THREE.Ray();
+function doorBetween(a, b) { if (!room.doors || !room.doors.length) return false; const d = a.distanceTo(b); _dr.origin.copy(a); _dr.direction.subVectors(b, a).normalize(); for (const dr of room.doors) if (dr.rayHit(_dr) < d - 0.03) return true; return false; }
+player.canReach = (p) => !doorBetween(player.head, p);
 // GRAB (phone / computer, outside Fling): whatever's in reach in front of you: food or a loose prop
 function inReach() {
   if (player.flatHolder?.held || (loose && loose.held)) return null;
   let best = null, bs = 0.88;
-  for (const it of items.items) { if (it.dead || it.heldBy) continue; _a.subVectors(it.pos, player.head); const d = _a.length(); if (d > 1.7) continue; const s = _a.dot(player.fwd) / Math.max(d, 1e-3); if (s > bs) { bs = s; best = { it }; } }
-  const e = loose && loose.inReach(player.head, player.fwd); if (e) { loose.centreOf(e, _a).sub(player.head); const s = _a.dot(player.fwd) / Math.max(_a.length(), 1e-3); if (s > bs) best = { e }; }
+  for (const it of items.items) { if (it.dead || it.heldBy) continue; _a.subVectors(it.pos, player.head); const d = _a.length(); if (d > 1.7) continue; const s = _a.dot(player.fwd) / Math.max(d, 1e-3); if (s > bs && !doorBetween(player.head, it.pos)) { bs = s; best = { it }; } }
+  const e = loose && loose.inReach(player.head, player.fwd); if (e && !doorBetween(player.head, loose.centreOf(e, _b))) { loose.centreOf(e, _a).sub(player.head); const s = _a.dot(player.fwd) / Math.max(_a.length(), 1e-3); if (s > bs) best = { e }; }
   return best;
 }
 // what GRAB would take: whoever you're looking at, close (they're picked up like in Fling), or else food or a loose prop in reach
 function aimTarget() {
   if (carrier && !carrier.who) { let best = null, bd = 2.1; camera.getWorldPosition(_a); camera.getWorldDirection(_b);
     for (const c of cast) { if (c.down || c.seated && c === null) continue; for (const pt of c.rag.list) { const p = pt.body.position; const vx = p.x - _a.x, vy = p.y - _a.y, vz = p.z - _a.z, along = vx * _b.x + vy * _b.y + vz * _b.z;
-      if (along <= 0 || along > bd) continue; const dx = vx - _b.x * along, dy = vy - _b.y * along, dz = vz - _b.z * along; if (dx * dx + dy * dy + dz * dz < (pt.radius + 0.14) ** 2) { bd = along; best = { c }; } } }
+      if (along <= 0 || along > bd) continue; const dx = vx - _b.x * along, dy = vy - _b.y * along, dz = vz - _b.z * along; if (dx * dx + dy * dy + dz * dz < (pt.radius + 0.14) ** 2 && !doorBetween(_a, _p0.set(p.x, p.y, p.z))) { bd = along; best = { c }; } } }
     if (best) return best; }
   return inReach();
 }

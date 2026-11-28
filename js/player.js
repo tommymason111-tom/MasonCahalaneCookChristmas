@@ -337,7 +337,7 @@ export class Player {
     if (span > 0.005 && span < 0.5) { h.vel.subVectors(h.palm, oldest.p).multiplyScalar(1 / span); h.speed = h.vel.length(); }
 
     // fingers follow the trigger / grip
-    if (h.ctrlHand && !h.isHand) h.ctrlHand.fromGamepad(h.source.gamepad, h.held && !h.isHand ? holdTransform(h.held.type, h.handedness).curl : h.heldPart ? 0.85 : 0);
+    if (h.ctrlHand && !h.isHand) h.ctrlHand.fromGamepad(h.source.gamepad, h.held && !h.isHand ? holdTransform(h.held.type, h.handedness).curl : h.heldPart ? 0.85 : h.extra ? (h.extraCurl ?? 0.7) : 0);
 
     // physics hand follows the palm (with its velocity, so it imparts momentum)
     if (h.body) {
@@ -391,6 +391,7 @@ export class Player {
     let best = null, bs = 1e9;
     for (const it of this.items.items) {
       if (it.dead || it.heldBy || it.empty || !it.obj.visible || it.def.gun) continue;
+      if (this.canReach && !this.canReach(it.pos)) continue;      // (not through a closed door)
       _pw.subVectors(it.pos, _pv); const along = _pw.dot(_pd); if (along < 0.35 || along > 7) continue;
       const off = Math.sqrt(Math.max(0, _pw.lengthSq() - along * along)), tol = Math.max(0.09, it.radius * 1.3) + along * 0.025;
       if (off > tol) continue; const score = off / tol + along * 0.05; if (score < bs) { bs = score; best = it; }
@@ -646,7 +647,8 @@ export class Player {
       g.position.set(RX - 0.012 * P * this.pumpRun, RY + Math.sin(t * 2) * 0.004 + 0.035 * P * this.pumpRun, -0.4 - 0.06 * P * this.pumpRun); g.rotation.set(FLAT_REST + 0.25 * P * this.pumpRun, 0.3, 0); }
     // zoomed in (the magnifier): the hand drops down out of the picture, so it isn't a giant hand filling the view
     if (this.zoomK > 1.02) g.position.y -= 0.3 * Math.min(1, (this.zoomK - 1) / 0.8);
-    if (this.flatHandModel.ready) { const c = f.held ? holdTransform(f.held.type, 'right').curl : 0.35; for (const n in this.flatHandModel.curl) this.flatHandModel.curl[n] += (c - this.flatHandModel.curl[n]) * 0.3; this.flatHandModel.update(); }
+    if (this.handAway) g.position.y -= 0.3;      // (something big held in both arms: the hand's out of the way under it)
+    if (this.flatHandModel.ready) { const c = f.held ? holdTransform(f.held.type, 'right').curl : (this.extraCurl ?? 0.35); for (const n in this.flatHandModel.curl) this.flatHandModel.curl[n] += (c - this.flatHandModel.curl[n]) * 0.3; this.flatHandModel.update(); }
     if (f.held && f.held.dead) f.held = null;
   }
 

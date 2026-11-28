@@ -1,0 +1,111 @@
+// GRIPS: how things sit in a hand, so the fingers go round them instead of the thing floating beside the hand.
+// Grip space is the hand's (hold.js / hands.js): the fist wraps the grip's Z axis, the palm faces -X, the fingers curl
+// from the knuckles (-Y) round to -X, the wrist is up at +Y; something sat on top of the fist has its "up" along -Z
+// (the thumb side) and its front along -Y (the way the knuckles face).
+//   wrap:  round it (a mug, a can, a glass, a bottle, a vase): the fingers close to its radius
+//   rest:  sat on the thumb and fingers, the right way up (a mince pie, a photo frame by its bottom edge, a book, a plate)
+//   two:   too big for one hand (a chair, a stool, a lamp, a big present): held in front with both arms
+// The Christmas food gets its entries in hold.js (addHoldSpecs); anything else (room.loose props) gets one worked out from
+// its own shape: its size along each of its axes, which way was up where it stood, and which side of a picture is the front.
+// (The family's hands can use gripFor() too: it only needs the shape.)
+import * as THREE from 'three';
+import { addHoldSpecs } from '../hold.js';
+
+const X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1], nY = [0, -1, 0], nZ = [0, 0, -1];
+addHoldSpecs({
+  mincepie:   { rest: [0, -0.018, 0.03], fwd: nZ },          // flat, held at its edge, lid up
+  pigblanket: { rest: [0, -0.015, 0], fwd: X },
+  roastie:    { r: 0.03 },
+  turkeyleg:  { axis: X, up: Y, at: [-0.06, 0, 0], r: 0.011 },  // by the bone
+  pudding:    { rest: [0, -0.05, 0], fwd: nZ },              // sat on the hand, holly up
+  qstreet:    { rest: [0, -0.012, 0], fwd: X },              // pinched, twists either side
+  celebration:{ rest: [0, -0.012, 0], fwd: X },
+  selectbox:  { rest: [0, -0.02, 0.04], fwd: nZ },           // the box flat on the hand, by its near edge
+  cracker:    { axis: X, up: Y, at: [0.04, 0, 0], r: 0.017 },// round one end, ready to pull
+  prosecco:   { axis: nY, up: Z, at: [0, -0.03, 0], r: 0.008 },   // by the stem
+  baileys:    { axis: nY, up: Z, at: [0, 0, 0], r: 0.034 },
+  sherry:     { axis: nY, up: Z, at: [0, -0.02, 0], r: 0.007 },
+});
+
+// the fist's hole at each curl (hold.js FIST): curl, centre x, centre y, inner radius
+const FIST = [[0.40, -0.0317, -0.0126, 0.0424], [0.50, -0.0209, -0.0113, 0.0323], [0.60, -0.0141, -0.0100, 0.0259], [0.70, -0.0086, -0.0096, 0.0210], [0.85, -0.0031, -0.0086, 0.0162]];
+const ZC = 0.038, REST_AT = new THREE.Vector3(-0.012, -0.03, -0.022);
+const _m = new THREE.Matrix4(), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3();
+
+// the item's own frame, given two of its local directions: q takes item -> grip
+export function frameQ(itemA, gripA, itemB, gripB) {
+  const ia = itemA.clone().normalize(), ib = itemB.clone().addScaledVector(ia, -itemB.dot(ia)).normalize(), ic = new THREE.Vector3().crossVectors(ia, ib);
+  const ga = gripA.clone().normalize(), gb = gripB.clone().addScaledVector(ga, -gripB.dot(ga)).normalize(), gc = new THREE.Vector3().crossVectors(ga, gb);
+  const Mi = new THREE.Matrix4().makeBasis(ia, ib, ic), Mg = new THREE.Matrix4().makeBasis(ga, gb, gc);
+  return new THREE.Quaternion().setFromRotationMatrix(Mg.multiply(Mi.invert()));
+}
+// wrap round an axis (item-local), r its radius there, at the point that sits mid-fist
+export function wrapGrip(axis, up, at, r) {
+  let i = 0; while (i < FIST.length - 2 && FIST[i + 1][3] > r) i++;
+  const A = FIST[i], B = FIST[i + 1], t = THREE.MathUtils.clamp((A[3] - r) / (A[3] - B[3]), 0, 1);
+  const curl = A[0] + (B[0] - A[0]) * t, cx = A[1] + (B[1] - A[1]) * t, cy = A[2] + (B[2] - A[2]) * t;
+  const q = frameQ(axis, new THREE.Vector3(0, 0, 1), up, new THREE.Vector3(0, 1, 0));
+  const p = new THREE.Vector3(cx, cy, ZC).sub(at.clone().applyQuaternion(q));
+  return { p, q, curl };
+}
+// sat on top of the fist: `bottom` (item-local) on the hand, `up` the item's up, `fwd` the item's side that faces away from you
+export function restGrip(bottom, up, fwd, curl = 0.85) {
+  const q = frameQ(up, new THREE.Vector3(0, 0, -1), fwd, new THREE.Vector3(0, -1, 0));
+  const p = REST_AT.clone().sub(bottom.clone().applyQuaternion(q));
+  return { p, q, curl };
+}
+
+const AX = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)];
+const NAMES = { cup: /mug|cup|glass|tumbler|can\b|bottle|vase|candle|jar|tin\b|flask|pot\b/i, flat: /plate|tray|board|book|magazine|card|coaster|frame|photo|picture/i, slim: /remote|phone|pen|spoon|knife|fork|brush|comb|controller/i };
+// shape: { size: Vector3 (local, metres), centre: Vector3 (local), up: axis index, upSign, thin: axis index, front: ±1 (pictures) }
+export function gripFor(e) {
+  const sh = e.shape, L = sh.size, C = sh.centre, name = e.name || '';
+  const big = Math.max(L.x, L.y, L.z), mass = e.mass || 0.3;
+  if (e.kind === 'furniture' || big > 0.42 || mass > 2.5 || (e.kind === 'soft' && big > 0.26)) return { two: true, curl: 0.55 };      // (a big cushion's hugged)
+  const u = sh.up, U = AX[u].clone().multiplyScalar(sh.upSign), hU = [L.x, L.y, L.z][u] / 2;
+  const others = [0, 1, 2].filter(i => i !== u), oa = others.map(i => [L.x, L.y, L.z][i]);
+  const foot = Math.max(...oa), footMin = Math.min(...oa), height = hU * 2;
+  const bottom = C.clone().addScaledVector(U, -hU);
+  const longH = AX[oa[0] >= oa[1] ? others[0] : others[1]].clone(), shortH = AX[oa[0] >= oa[1] ? others[1] : others[0]].clone();
+  // a picture: by its bottom edge, upright, the photo facing you
+  if (e.kind === 'picture' || /photo|frame|picture/i.test(name)) {
+    const Fn = AX[sh.thin].clone().multiplyScalar(sh.front || 1);       // the front's normal (towards whoever's looking)
+    return restGrip(bottom, U, Fn.clone().negate(), 0.85);
+  }
+  if (e.kind === 'soft') return restGrip(bottom, U, longH, 0.6);      // (squeezed)
+  // round it: a mug, a glass, a tin, a bottle (or anything taller than it's wide and slim enough to get a hand round)
+  if ((NAMES.cup.test(name) || height >= foot * 0.8) && footMin <= 0.11) return wrapGrip(U.clone().negate(), shortH, C, THREE.MathUtils.clamp(footMin / 2, 0.012, 0.045));
+  // slim things lying in the palm, thumb on top (a remote, a phone)
+  if (NAMES.slim.test(name) || foot >= 2.4 * footMin) return restGrip(bottom.clone().addScaledVector(longH, -foot * 0.15), U, longH, 0.75);
+  // flat things on the hand (a plate, a book, a card): by the near edge
+  if (NAMES.flat.test(name) || height < 0.3 * footMin) return restGrip(bottom.clone().addScaledVector(shortH, footMin * 0.3), U, shortH.clone().negate(), 0.8);
+  // small things pinched; the rest sat on the hand
+  return restGrip(bottom, U, longH, big < 0.1 ? 0.85 : 0.65);
+}
+
+// the shape of a prop, worked out where it stands: its size and centre in its own frame, which axis was up, its thinnest
+// axis, and (a picture) which side is the front: the side with the photo on it, or else the side away from the wall
+export function shapeOf(e, room) {
+  const m = e.mesh; m.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(m.matrixWorld).invert(), lb = new THREE.Box3(), mm = new THREE.Matrix4(), photo = new THREE.Box3(), photoN = new THREE.Vector3();
+  m.traverse(o => { if (!o.isMesh || !o.geometry) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox.clone().applyMatrix4(mm.multiplyMatrices(inv, o.matrixWorld)); lb.union(bb);
+    mm.multiplyMatrices(inv, o.matrixWorld);
+    if (!Array.isArray(o.material)) { if (o.material && o.material.map) { photo.union(bb); const nA = o.geometry.attributes.normal; if (nA) photoN.add(new THREE.Vector3().fromBufferAttribute(nA, 0).transformDirection(mm)); } return; }
+    // (a box with a photo on one face: the faces whose material has a picture on it)
+    const pos = o.geometry.attributes.position, idx = o.geometry.index, v = new THREE.Vector3();
+    for (const gr of o.geometry.groups) { const mat = o.material[gr.materialIndex]; if (!mat || !mat.map) continue;
+      for (let i = gr.start; i < gr.start + gr.count; i++) { v.fromBufferAttribute(pos, idx ? idx.getX(i) : i).applyMatrix4(mm); photo.expandByPoint(v); } } });
+  const ws = m.getWorldScale(new THREE.Vector3()), size = lb.getSize(new THREE.Vector3()).multiply(ws), centre = lb.getCenter(new THREE.Vector3()).multiply(ws);      // (in the prop's own frame, at its size in the world)
+  // up: the local axis closest to the world's up where it stood
+  const q = m.getWorldQuaternion(new THREE.Quaternion()); let up = 1, upSign = 1, bd = -1;
+  AX.forEach((a, i) => { const d = _a.copy(a).applyQuaternion(q).y; if (Math.abs(d) > bd) { bd = Math.abs(d); up = i; upSign = Math.sign(d) || 1; } });
+  const dims = [size.x, size.y, size.z]; let thin = [0, 1, 2].filter(i => i !== up).sort((a, b) => dims[a] - dims[b])[0]; if (dims[up] < dims[thin] * 0.5 && !(e.kind === 'picture')) thin = up;
+  let front = 1;
+  let known = false;
+  if (photoN.lengthSq() > 1e-6 && Math.abs(photoN.getComponent(thin)) > 0.5 * photoN.length()) { front = Math.sign(photoN.getComponent(thin)); known = true; }      // (the way the photo itself faces)
+  if (!known && !photo.isEmpty()) { const pc = photo.getCenter(new THREE.Vector3()).multiply(ws), d = pc.getComponent(thin) - centre.getComponent(thin); if (Math.abs(d) > 1e-4) { front = Math.sign(d); known = true; } }
+  if (!known && room) { const wc = new THREE.Vector3(), n = AX[thin].clone().applyQuaternion(q); new THREE.Box3().setFromObject(m).getCenter(wc);
+    const inWall = (s) => { const p = wc.clone().addScaledVector(n, s * 0.12); return (room.blockers || []).some(b => !b.soft && (b.y1 ?? 0) > 1.5 && p.x > b.x0 && p.x < b.x1 && p.z > b.z0 && p.z < b.z1); };
+    if (inWall(1) && !inWall(-1)) front = -1; }
+  return { size, centre, up, upSign, thin, front };
+}

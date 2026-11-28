@@ -77,6 +77,8 @@ const SPEC = {
 };
 
 const cache = {};
+// more things to hold (js/xmas/grips.js adds the Christmas food): same fields as SPEC above
+export function addHoldSpecs(map) { Object.assign(SPEC, map); for (const k in cache) delete cache[k]; }
 const _a = new THREE.Vector3(), _u = new THREE.Vector3(), _w = new THREE.Vector3(), _m1 = new THREE.Matrix4(), _m2 = new THREE.Matrix4(), _q = new THREE.Quaternion();
 export function holdTransform(type, side = 'right') {
   const key = type + side;

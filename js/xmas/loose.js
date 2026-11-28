@@ -6,9 +6,11 @@
 // A picture can be looked at close up: LOOK brings it up in front of you, drag to turn it, LOOK again to lower it.
 import * as THREE from 'three';
 import { sweep } from '../sweep.js';
+import { gripFor, shapeOf, frameQ } from './grips.js';
+const AXV = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)], ZP = new THREE.Vector3(0, 0, 1), YP = new THREE.Vector3(0, 1, 0);
 const _sw = {};
 
-const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _b = new THREE.Box3(), _e = new THREE.Euler();
+const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _a = new THREE.Vector3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _b = new THREE.Box3(), _e = new THREE.Euler();
 const ray = new THREE.Raycaster();
 
 export class Loose {
@@ -29,12 +31,11 @@ export class Loose {
       const size = _b.getSize(new THREE.Vector3()); e.size = Math.max(size.x, size.y, size.z); e.halfY = size.y / 2;
       e.centre = _b.getCenter(new THREE.Vector3()); e.mass = e.mass || 0.3; e.vel = null; e.spin = null; e.restQ = null;
       e.mesh.traverse(o => { o.userData.live = true; });
-      // a picture faces you when you LOOK at it: its thinnest side (in its own frame) turned towards you, upright
-      if (this.isPicture(e)) { const inv = new THREE.Matrix4().copy(e.mesh.matrixWorld).invert(), lb = new THREE.Box3(), m = new THREE.Matrix4();
-        e.mesh.traverse(o => { if (!o.isMesh || !o.geometry) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); lb.union(o.geometry.boundingBox.clone().applyMatrix4(m.multiplyMatrices(inv, o.matrixWorld))); });
-        const ls = lb.getSize(new THREE.Vector3()); e.faceQ = new THREE.Quaternion();
-        if (ls.x < ls.z && ls.x < ls.y) e.faceQ.setFromAxisAngle(new THREE.Vector3(0, 1, 0), -Math.PI / 2);
-        else if (ls.y < ls.z && ls.y < ls.x) e.faceQ.setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2); }
+      // how it sits in a hand (grips.js: from its shape: a frame by its edge, a mug round it, a chair in both arms), and
+      // for LOOK, which way a picture's front faces
+      try { e.shape = shapeOf(e, this.g.room); e.grip = gripFor(e); } catch (err) { e.grip = { two: true, curl: 0.55 }; }
+      if (e.shape && this.isPicture(e) && e.shape.thin !== e.shape.up) e.faceQ = frameQ(AXV[e.shape.thin].clone().multiplyScalar(e.shape.front || 1), ZP, AXV[e.shape.up].clone().multiplyScalar(e.shape.upSign), YP);
+      e.homeYaw = _e.setFromQuaternion(e.mesh.getWorldQuaternion(_q), 'YXZ').y; e.home = e.centre.clone();
       this.list.push(e); fresh.push(e);
     }
     try { this.batch(fresh); } catch (err) { console.warn('loose batch', err); for (const e of fresh) this.unbatch(e); }
@@ -84,20 +85,22 @@ export class Loose {
     if (this.held) this.drop();
     const g = this.g, p = g.player; p.flatDrop && p.flatDrop();
     this.take(e); this.held = e; this.looking = false; this.lookYaw = this.lookPitch = 0;
-    // (how it sits in your hand: as it was, relative to your view, so a frame you picked up facing you still faces you)
-    e.holdQ = g.camera.getWorldQuaternion(_q).invert().multiply(e.mesh.getWorldQuaternion(_q2)).clone();
+    // (it goes into the hand the right way round whatever way up it landed: its grip, eased in over 0.15 s)
+    e.snap = { t: 0, p: e.mesh.position.clone(), q: e.mesh.quaternion.clone() };
+    e.yawOff = _e.setFromQuaternion(e.restQ || e.mesh.quaternion, 'YXZ').y - _e.setFromQuaternion(g.camera.getWorldQuaternion(_q), 'YXZ').y;
+    p.extraCurl = e.grip.two ? 0.55 : e.grip.curl; p.handAway = !!e.grip.two;
     g.sfx('pickup', null, 0.5);
   }
-  take(e) { this.unbatch(e); const sc = this.g.scene; if (e.mesh.parent !== sc) sc.attach(e.mesh); if (!e.restQ) e.restQ = e.mesh.quaternion.clone(); e.vel = null; e.spin = null; this.flying.delete(e); }
+  take(e) { this.unbatch(e); this.onTake && this.onTake(e); const sc = this.g.scene; if (e.mesh.parent !== sc) sc.attach(e.mesh); if (!e.restQ) e.restQ = e.mesh.quaternion.clone(); e.vel = null; e.spin = null; this.flying.delete(e); }
   drop(vel = null) {
-    const e = this.held; if (!e) return; this.held = null; this.setLook(false);
+    const e = this.held; if (!e) return; this.held = null; this.setLook(false); this.g.player.extraCurl = null; this.g.player.handAway = false;
     e.vel = vel ? vel.clone() : new THREE.Vector3(0, 0, 0); e.spin = vel ? new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(Math.min(14, vel.length() * 2)) : new THREE.Vector3();
     this.flying.add(e);
   }
   throw() {
     if (!this.held) return false;
-    const c = this.g.camera, d = c.getWorldDirection(new THREE.Vector3()); const m = THREE.MathUtils.clamp(1.2 / Math.sqrt(this.held.mass || 0.3), 0.6, 1.4);
-    this.drop(d.multiplyScalar(7 * m).add({ x: 0, y: 1.6, z: 0 })); this.g.sfx('throw', null, 0.6); return true;
+    const c = this.g.camera, d = c.getWorldDirection(new THREE.Vector3()); const m = THREE.MathUtils.clamp(1.2 / Math.sqrt(this.held.mass || 0.3), 0.35, 1.4);      // (a chair goes a couple of metres; a mug flies)
+    this.drop(d.multiplyScalar(7 * m).add({ x: 0, y: 1.2 + 0.6 * m, z: 0 })); this.g.sfx('throw', null, 0.6); return true;
   }
   // LOOK (a picture): up in front of you, filling most of the view; again to lower it
   setLook(on) { this.looking = !!on && this.isPicture(this.held); this.vignette.style.opacity = this.looking ? '1' : '0'; if (!this.looking) this.lookYaw = this.lookPitch = 0; return this.looking; }
@@ -108,17 +111,31 @@ export class Loose {
     let best = null, bd = 0.14;
     for (const e of this.list) { if (e.heldBy || e === this.held) continue; this.centreOf(e, _v); const d = _v.distanceTo(h.pos) - e.size * 0.45; if (d < bd) { bd = d; best = e; } }
     if (!best) return false;
-    this.take(best); best.heldBy = h; h.extra = best;
+    this.take(best); best.heldBy = h; h.extra = best; h.extraCurl = best.grip.two ? 0.6 : best.grip.curl; best.snap = { t: 0, p: best.mesh.position.clone(), q: best.mesh.quaternion.clone() };
     best.vrOffQ = _q.copy(h.quat).invert().multiply(best.mesh.getWorldQuaternion(_q2)).clone();
     best.vrOffP = this.centreOf(best, new THREE.Vector3()).sub(h.pos).applyQuaternion(_q.copy(h.quat).invert()).multiplyScalar(0.3);
     best.mesh.getWorldPosition(_w); best.originOff = _w.sub(this.centreOf(best, _v)).applyQuaternion(_q.copy(best.mesh.quaternion).invert()).clone();
     h.pulse && h.pulse(0.4, 30); return true;
   }
-  releaseVR(h) { const e = h.extra; if (!e) return; h.extra = null; e.heldBy = null; this.held = e; this.drop(h.vel.clone().multiplyScalar(1.3)); }
+  releaseVR(h) { const e = h.extra; if (!e) return; h.extra = null; h.extraCurl = null; e.heldBy = null; this.held = e; this.drop(h.vel.clone().multiplyScalar(1.3)); }
   // where a prop's mesh goes so its centre is at p with orientation q
   place(e, p, q) {
     e.mesh.quaternion.copy(q); e.mesh.position.copy(p); e.mesh.updateMatrixWorld(true);
     this.centreOf(e, _v); e.mesh.position.add(_w.subVectors(p, _v)); e.mesh.updateMatrixWorld(true);
+  }
+  // upright, turned the way it was relative to you when you picked it up
+  uprightQ(e, cam) { const r = _e.setFromQuaternion(e.restQ || e.mesh.quaternion, 'YXZ'), x = r.x, z = r.z, y = _e.setFromQuaternion(cam.getWorldQuaternion(_q2), 'YXZ').y + (e.yawOff || 0); return new THREE.Quaternion().setFromEuler(_e.set(x, y, z, 'YXZ')); }
+  // in a hand's grip (grips.js: p, q in the hand's grip space; left hand mirrored)
+  inGrip(e, gripObj, left) {
+    gripObj.updateMatrixWorld(true); gripObj.matrixWorld.decompose(_v, _q, _a);
+    const gp = e.grip.p.clone(), gq = e.grip.q.clone(); if (left) { gp.x = -gp.x; gq.set(gq.x, -gq.y, -gq.z, gq.w); }
+    e.mesh.position.copy(gp.multiplyScalar(_a.x)).applyQuaternion(_q).add(_v); e.mesh.quaternion.copy(_q).multiply(gq); e.mesh.updateMatrixWorld(true);
+  }
+  // the first moment in a hand: eased from where it was into the grip, never a snap
+  easeIn(e, dt) {
+    const sn = e.snap; if (!sn) return; sn.t += dt; const k = Math.min(1, sn.t / 0.15), s = k * k * (3 - 2 * k);
+    if (k >= 1) { e.snap = null; return; }
+    e.mesh.position.lerpVectors(sn.p, e.mesh.position, s); e.mesh.quaternion.slerpQuaternions(sn.q, e.mesh.quaternion.clone(), s); e.mesh.updateMatrixWorld(true);
   }
   // the ground under a falling prop: the floor, or the top of whatever furniture it's over
   groundAt(x, z, y) {
@@ -129,7 +146,7 @@ export class Loose {
   update(dt) {
     if (this.n !== (this.g.room.loose ? this.g.room.loose.length : 0)) this.refresh();
     const g = this.g, p = g.player, cam = g.camera;
-    // in your hand (phone / computer)
+    // in your hand (phone / computer): in its grip in the on-screen hand (both arms for something big), or up close (LOOK)
     const e = this.held;
     if (e) {
       cam.getWorldQuaternion(_q);
@@ -137,16 +154,19 @@ export class Loose {
         const fov = cam.fov * Math.PI / 180, d = Math.max(0.25, e.size / (2 * Math.tan(fov / 2) * 0.6));
         _v.set(0, 0, -d).applyQuaternion(_q).add(cam.getWorldPosition(_w));
         _q2.setFromEuler(_e.set(this.lookPitch, this.lookYaw, 0, 'YXZ'));
-        this.place(e, _v, _q.clone().multiply(_q2).multiply(e.faceQ || e.holdQ));
-      } else {
-        const halfH = Math.tan(cam.fov * Math.PI / 360), d = 0.42 + e.size * 0.6;
-        _v.set(Math.min(0.2, halfH * cam.aspect * 0.55) * d / 0.42, -halfH * 0.45 * d, -d).applyQuaternion(_q).add(cam.getWorldPosition(_w));
-        this.place(e, _v, _q.clone().multiply(e.holdQ));
-      }
+        this.place(e, _v, _q.clone().multiply(_q2).multiply(e.faceQ || this.uprightQ(e, cam)));
+      } else if (e.grip.two || !p.flatGrip) {
+        _w.set(0, 0, -1).applyQuaternion(_q); _w.y = 0; _w.normalize();
+        _v.copy(cam.getWorldPosition(_a)).addScaledVector(_w, 0.42 + e.size * 0.55); _v.y -= 0.3 + e.size * 0.25;
+        this.place(e, _v, this.uprightQ(e, cam));
+      } else this.inGrip(e, p.flatGrip, false);
+      this.easeIn(e, dt);
     }
-    // in a hand (VR)
+    // in a hand (VR): in the controller's fist, by the same grip (tracked fingers: where they pinched it)
     for (const h of p.hands) { const x = h.extra; if (!x) continue; if (!h.tracked) { this.releaseVR(h); continue; }
-      _v.copy(x.vrOffP).applyQuaternion(h.quat).add(h.pos); this.place(x, _v, _q.copy(h.quat).multiply(x.vrOffQ)); }
+      if (!h.isHand && h.grip && !x.grip.two) this.inGrip(x, h.grip, h.handedness === 'left');
+      else { _v.copy(x.vrOffP).applyQuaternion(h.quat).add(h.pos); this.place(x, _v, _q.copy(h.quat).multiply(x.vrOffQ)); }
+      this.easeIn(x, dt); }
     // thrown or dropped: falls, bounces off walls, lands and settles
     for (const f of this.flying) {
       const c = this.centreOf(f, new THREE.Vector3());
@@ -155,6 +175,14 @@ export class Loose {
       const c0 = c.clone(); c.addScaledVector(f.vel, dt);
       for (let k = 0; k < 3 && sweep(g.room, c0, c, Math.min(0.12, f.size * 0.35), _sw, true); k++) { const vn = f.vel.dot(_sw.n); if (vn < 0) f.vel.addScaledVector(_sw.n, -vn * (f.kind === 'soft' ? 1.1 : 1.35)).multiplyScalar(0.55);
         const rest = 1 - _sw.t; c0.copy(_sw.p); c.copy(_sw.p).addScaledVector(f.vel, dt * rest); if (!f.thud) { g.sfx('thud', c0, 0.35); f.thud = true; } }
+      // it hits someone: a flinch and a word for something light, knocked flat by something heavy or fast (character.js hitBy)
+      const spd = f.vel.length();
+      if (spd > 2.2) for (const who of g.cast) { if (f.hit && f.hit.has(who)) continue; const part = who.partAt(c, Math.min(0.3, f.size * 0.5) + 0.04); if (!part) continue;
+        (f.hit || (f.hit = new Set())).add(who);
+        const m = f.mass || 0.3, k = m * (m >= 1 ? 6 : 3.5) * (who.id === 'michael' ? 0.6 : 1);      // (a mug: a bonk and a word; a chair or a spade: over they go)      // (Michael's wobbly: only a proper whack knocks him down)
+        const res = who.hitBy(part, c.clone(), f.vel.clone().multiplyScalar(k), false);
+        g.sfx(res === 'ko' ? 'punch' : 'bonk', c, res === 'ko' ? 1 : 0.6); g.words.show(res === 'ko' ? ['WALLOP!', 'DOOF!', 'BONK!'][Math.floor(Math.random() * 3)] : 'BONK!', c.clone().add({ x: 0, y: 0.3, z: 0 }), res === 'ko' ? '#ff5a36' : '#ff9a36', res === 'ko' ? 0.24 : 0.16, 1.1);
+        f.vel.multiplyScalar(-0.25); break; }
       const gy = this.groundAt(c.x, c.z, c.y - f.halfY), q = f.mesh.quaternion.clone();
       if (f.spin && f.spin.lengthSq() > 1e-4) { _q2.setFromEuler(_e.set(f.spin.x * dt, f.spin.y * dt, f.spin.z * dt)); q.premultiply(_q2); }
       if (c.y - f.halfY <= gy) {
@@ -163,7 +191,8 @@ export class Loose {
         else { // settled: back the way up it was, turned to where it ended up
           _e.setFromQuaternion(q, 'YXZ'); const yaw = _e.y; _e.setFromQuaternion(f.restQ, 'YXZ');
           q.setFromEuler(_e.set(_e.x, yaw, _e.z, 'YXZ')); f.vel = null; f.spin = null; f.thud = false; this.flying.delete(f);
-          f.mesh.quaternion.copy(q); f.mesh.updateMatrixWorld(true); _b.setFromObject(f.mesh); f.halfY = (_b.max.y - _b.min.y) / 2; c.y = gy + f.halfY; }
+          f.mesh.quaternion.copy(q); f.mesh.updateMatrixWorld(true); _b.setFromObject(f.mesh); f.halfY = (_b.max.y - _b.min.y) / 2; c.y = gy + f.halfY; f.hit = null;
+          this.place(f, c, q); this.onSettle && this.onSettle(f, yaw - (f.homeYaw || 0)); continue; }
       }
       this.place(f, c, q);
     }
