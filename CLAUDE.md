@@ -36,6 +36,15 @@ Every update bumps the version (like Ronnie Simulator).
   girlfriends. Jimmy is very tall, loves games and his PC, and works in a school where the kids love him. Joan is shorter,
   gets hangry, loves chocolate and lives at Sandy Bay (an over-50s/60s park) with lots of friends there. Nan is very nice:
   keep her lines kind. She doesn't have an armchair, and she doesn't like being called grandma (it's Nan). Her emoji is 🍫.
+- Paul loves a bargain (and fixing things cheap rather than buying new) and works for BT. Karen stays at home and does
+  cleaning for people as a job (very tidy, OCD-clean). Charli works in London in insurance, goes travelling, and once went on
+  a girls' group trip with people she didn't know. Tommy has a girlfriend, Tasha. Sophie goes for drinks and on holidays
+  with her girls. Jimmy has a gaming PC. Sophie and Charli are single, and their mums and Nan try to set them up (Nan tried
+  to set Sophie up with someone's son at Sandy Bay).
+- Pets: the Cahalanes have Teddy (a white poodle, Lisa's baby). Two much-loved dogs have passed away: the Masons' Max (a
+  small Shih Tzu with funny eyes who barked at everything) and the Cahalanes' Archie (a black dog who loved lying in the
+  sun). Remember them fondly only (photos, a kind word); never a joke at their expense.
+- Nan's old house: 10 Tewkes Road, Canvey Island (the owner asked for it and its street to be copied as they really are).
 - Who they are, their lines, models and heights: `js/xmas/family.js`.
 
 ## Where things are
