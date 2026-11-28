@@ -377,6 +377,13 @@ export class Ragdoll {
     const old = src.material;
     // a little self-lighting from his own texture softens the low-poly facets under harsh lights
     const skin = skinOf(gltf, old);
+    // the model's own picture, small, for telling things apart by colour (a black dress from a tan shoe, hair from a sleeve)
+    this._lum = null;
+    if ((this.skirtStiff != null || this.hairTex) && geo.attributes.uv && skin.map && skin.map.image) try {
+      const im = skin.map.image, N = 256, cv = document.createElement('canvas'); cv.width = cv.height = N; const g2 = cv.getContext('2d', { willReadFrequently: true }); g2.drawImage(im, 0, 0, N, N);
+      const px = g2.getImageData(0, 0, N, N).data, uv = geo.attributes.uv, flip = skin.map.flipY; cv.width = cv.height = 1;
+      this._lum = (i) => { let u = uv.getX(i) % 1, w = uv.getY(i) % 1; if (u < 0) u += 1; if (w < 0) w += 1; const o = (Math.min(N - 1, Math.floor((flip ? 1 - w : w) * N)) * N + Math.min(N - 1, Math.floor(u * N))) * 4; return (0.3 * px[o] + 0.59 * px[o + 1] + 0.11 * px[o + 2]) / 255; };
+    } catch (e) { this._lum = null; }
     const vcol = !skin.map && !!geo.attributes.color;      // (a made-up person: their colours are painted on the vertices, no picture)
     const mat = new THREE.MeshLambertMaterial({ map: skin.map, normalMap: phoneNormal(gltf, old.normalMap), color: vcol ? 0xffffff : 0xe6e6e6, emissive: vcol ? 0x161616 : 0x3a3a3a, emissiveMap: skin.map, vertexColors: vcol, side: old.side || THREE.FrontSide });   // (double-sided if the model says so)
     if (mat.map) mat.map.colorSpace = THREE.SRGBColorSpace;
@@ -596,6 +603,7 @@ export class Ragdoll {
           dl = Math.min(dl, _v.distanceTo(_c) - (d.name[0] === 'u' ? 0.095 - 0.03 * tt : 0.062 - 0.022 * tt) * kH); }
         // (and the shoes are the feet's, whatever hangs over them)
         let foot = 0; for (const d of [legs[1], legs[3]]) if (_v.y < 0.065 * kH) foot = Math.max(foot, (1 - THREE.MathUtils.smoothstep(Math.hypot(_v.x - d.b.x, (_v.z - d.b.z) * 0.6), (this.skirtStiff != null ? 0.028 : 0.045) * kH, (this.skirtStiff != null ? 0.042 : 0.07) * kH)) * (1 - THREE.MathUtils.smoothstep(_v.y, 0.035 * kH, 0.065 * kH)));      // (fading out round the shoe: a hem over it goes partly with it)
+        if (foot > 0 && this._lum && this.skirtStiff != null && this._lum(i) < 0.1) foot = 0;      // (dark: the dress's hem round the shoe, not the shoe)
         const c = (1 - foot) * THREE.MathUtils.smoothstep(dl, 0.008 * kH, 0.03 * kH) * THREE.MathUtils.smoothstep(_v.y, hemY - 0.01 * kH, hemY + 0.01 * kH) * (1 - THREE.MathUtils.smoothstep(_v.y, hipJointY - 0.02 * kH, top));
         if (c <= 0) continue;
         const t = THREE.MathUtils.clamp((hipJointY - _v.y) / Math.max(0.05, hipJointY - hemY), 0, 1);
@@ -1042,15 +1050,15 @@ export class Ragdoll {
       const ankY = minY + 0.075 * kH;
       // the leg's middle just above the foot
       let cx = 0, cz = 0, cn = 0; for (let i = 0; i < n; i++) { if (skinIndex[i * 4] !== k) continue; const y = pos.getY(i); if (y > minY + 0.11 * kH && y < minY + 0.16 * kH) { cx += pos.getX(i); cz += pos.getZ(i); cn++; } }
-      if (cn < 8) continue; cx /= cn; cz /= cn;
+      if (cn < 8) { if (!this.skirt) continue; cx = this.defs[k].b.x; cz = this.defs[k].b.z; } else { cx /= cn; cz /= cn; }      // (a long dress over the ankle: the leg's own line)
       // the foot: the leg's skin below the top of the ankle; the heel and toes from the part of it near the floor
       let heel = Infinity, toe = -Infinity, fn = 0;
       for (let i = 0; i < n; i++) { if (skinIndex[i * 4] !== k) continue; const y = pos.getY(i); if (y > minY + 0.045 * kH) continue; const z = pos.getZ(i); if (Math.abs(pos.getX(i) - cx) > 0.09 * kH) continue; if (z < heel) heel = z; if (z > toe) toe = z; fn++; }
-      if (fn < 8 || !(toe - heel > 0.12 * kH)) continue;
+      if (fn < 8 || !(toe - heel > (this.skirt ? 0.05 : 0.12) * kH)) continue;      // (in heels or under a long dress, less of the foot's on the floor)
       const nb = this.defs.length + this.extraBones.length, lo = ankY - 0.015 * kH, hi = ankY + 0.03 * kH;
       for (let i = 0; i < n; i++) {
         if (skinIndex[i * 4] !== k) continue; const y = pos.getY(i); if (y > hi) continue;
-        if (this.skirt && (Math.abs(pos.getX(i) - cx) > 0.075 * kH || pos.getZ(i) < heel - 0.015 * kH || pos.getZ(i) > toe + 0.015 * kH)) continue;      // (a dress's hem round the shoe isn't the foot)
+        if (this.skirt && (Math.abs(pos.getX(i) - cx) > 0.075 * kH || pos.getZ(i) < heel - 0.015 * kH || pos.getZ(i) > toe + 0.015 * kH || (this._lum && this.skirtStiff != null && this._lum(i) < 0.1))) continue;      // (a dress's hem round the shoe isn't the foot)
         const w = this.rigidFeet ? (y < (lo + hi) / 2 ? 1 : 0) : 1 - THREE.MathUtils.smoothstep(y, lo, hi);       // (1 = all foot, below the ankle; rigidFeet: the shoe one solid piece)
         if (w > 0.5) { skinIndex[i * 4] = nb; skinWeight[i * 4] = w; skinIndex[i * 4 + 1] = k; skinWeight[i * 4 + 1] = 1 - w; }
         else { skinIndex[i * 4] = k; skinWeight[i * 4] = 1 - w; skinIndex[i * 4 + 1] = nb; skinWeight[i * 4 + 1] = w; }

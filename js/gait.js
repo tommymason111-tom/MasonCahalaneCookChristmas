@@ -452,7 +452,7 @@ export class Gait {
       const ft = this.feet[i], leg = this.leg[i];
       if (ft.stance) {
         const u = clamp(ft.ph / Math.max(0.05, this.duty), 0, 1);
-        let pitch = ev3(ST_PITCH, u, this.run, this.spr) * (1 - this.idleW) * Math.min(1, this.moveW * 2 + 0.3) * (1 - 0.6 * clamp(this.c.heels || 0, 0, 1));      // (in heels: the foot rolls much less, heel to toe)
+        let pitch = ev3(ST_PITCH, u, this.run, this.spr) * (1 - this.idleW) * Math.min(1, this.moveW * 2 + 0.3) * (1 - 0.6 * clamp(this.c.heels || 0, 0, 1)) * (1 - clamp(this.c.dress || 0, 0, 1));      // (in heels: the foot rolls much less, heel to toe; in a long dress, not at all)
         if (!leg.foot) pitch = clamp(ft.rigid, -0.5, 0.6);        // (no ankle in this body: the whole foot rolls as the shin tips)
         this.rocker(ft, leg, ft.px, ft.py, ft.pz, ft.pyaw, pitch, _rk);
         ft.ax = _rk.x; ft.ay = _rk.y; ft.az = _rk.z; ft.pitch = pitch; ft.fyaw = ft.pyaw;
@@ -537,10 +537,9 @@ export class Gait {
       }
       ft.ankRel = ft.pitch - rigid;
       const fp = r.footPose && r.footPose['lLeg' + S];
-      if (fp && this.c.dress && !ft.stance) { fp.q.slerp(_qi.identity(), 0.35); }      // (a long dress: in the swing the foot just goes with the shin, no flick of the shoe)
-      else if (fp) { _F.setFromAxisAngle(_Y, fy).multiply(_q.setFromAxisAngle(_X, ft.pitch));
+      if (fp) { _F.setFromAxisAngle(_Y, fy).multiply(_q.setFromAxisAngle(_X, this.c.dress && !ft.stance ? 0 : ft.pitch));      // (a long dress: the swinging foot kept flat and pointing forward)
         fp.q.copy(P['lLeg' + S]).invert().multiply(_F);
-        const ang = 2 * Math.acos(clamp(Math.abs(fp.q.w), 0, 1)); if (ang > 0.85) fp.q.slerp(_qi.identity(), 1 - 0.85 / ang); }
+        const amax = this.c.dress ? 1.6 : 0.85, ang = 2 * Math.acos(clamp(Math.abs(fp.q.w), 0, 1)); if (ang > amax) fp.q.slerp(_qi.identity(), 1 - amax / ang); }
     }
   }
   // Called by the ragdoll just before it places the body (after the walking's moved it): the legs again, from where it
