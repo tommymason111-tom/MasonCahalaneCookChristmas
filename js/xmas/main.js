@@ -10,7 +10,7 @@ import { Player } from '../player.js';
 import { initAudio, sfx, setListener, setAmbience, setMuted } from '../audio.js';
 import { createPhysics } from '../physics.js';
 import { setupTouch } from '../touch.js';
-import { preloadModels, FLOOR } from '../ragdoll.js';
+import { fetchModel, FLOOR } from '../ragdoll.js';
 import { SQUAD, SquadMember } from '../squad.js';
 import { mergeMaterialGroups, atlasSigns } from '../perf.js';
 import * as quality from '../quality.js';
@@ -29,11 +29,15 @@ for (const id of FAMILY_IDS) { const f = FAMILY[id]; SQUAD[id] = { ...f, look: {
 const SEL = await window.xmasMenu;      // { me, place, mode }
 if (SEL.me === 'joan' && SEL.mode === 'hangry') SEL.mode = 'roam';      // (Nan can't feed herself. Well, she can. That's the problem.)
 const ME = SEL.me;
-const MODEL_LOAD = preloadModels(FAMILY_IDS.filter(id => id !== ME).map(id => FAMILY[id].model));
+const lp = (p) => window.__lp && window.__lp(p);
+const breathe = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 0))));      // (let the loading screen draw before the next long step)
 window.__ls && window.__ls('family');
+const MODEL_URLS = FAMILY_IDS.filter(id => id !== ME).map(id => FAMILY[id].model);
+let modelsIn = 0;
+const MODEL_LOAD = Promise.allSettled(MODEL_URLS.map(u => fetchModel(u).finally(() => lp(4 + 46 * (++modelsIn / MODEL_URLS.length)))));      // (4 -> 50%: each person's model downloaded)
 await Promise.race([MODEL_LOAD, new Promise(r => setTimeout(r, 25000))]);
 window.__ls && window.__ls('house');
-await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+await breathe();
 
 // ---------------- renderer / scene ----------------
 const renderer = new THREE.WebGLRenderer({ antialias: quality.antialias(), powerPreference: 'high-performance' });
@@ -84,14 +88,19 @@ const cast = []; player.cast = cast;
 const gameStub = { running: true };
 const spots0 = (room.tommySpots || []).slice(), inside = room.indoors && room.nav ? room.nav.sampleSpots(240).filter(s => room.indoors(s.x, s.y)) : [];
 const spots = (SEL.mode === 'fling' ? spots0 : inside.length >= 4 ? inside : spots0).sort(() => Math.random() - 0.5);      // (everyone starts in the house: it's cold out)
-FAMILY_IDS.filter(id => id !== ME).forEach((id, i) => {
+lp(66); await breathe();      // (the house is built)
+const CAST_IDS = FAMILY_IDS.filter(id => id !== ME);
+for (let i = 0; i < CAST_IDS.length; i++) { const id = CAST_IDS[i];
   const s = spots[i % Math.max(1, spots.length)] || { x: room.start.x + i * 0.6, y: room.start.z - 2 };
   const c = new SquadMember(scene, room, physics, id, [s.x, s.y, Math.random() * 6], gameStub);
   c.fam = FAMILY[id];
   // (they react to whoever's hitting them: you)
   const hb = HIT_BY[id] && HIT_BY[id][ME]; if (hb && hb.length) { c.banks = { ...c.banks, hit: hb.concat(c.banks.hit || []).slice(0, hb.length + 1), slap: hb }; }
   cast.push(c);
-});
+  // (each person's model is skinned onto their skeleton: a moment each. The bar moves on as each arrives)
+  for (let t = 0; t < 40 && !c.rag.modelLoaded; t++) await breathe();
+  lp(66 + 32 * (i + 1) / CAST_IDS.length); await breathe();
+}
 const who = (id) => cast.find(c => c.id === id) || null;
 // name tags over everyone's heads, edged in their team's colour (hidden while they're talking: the bubble has the name)
 for (const c of cast) {

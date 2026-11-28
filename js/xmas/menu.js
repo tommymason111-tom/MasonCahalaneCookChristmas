@@ -4,11 +4,12 @@
 import { FAMILY, TEAMS } from './family.js';
 
 // the game's version (bump this with each update: then run  python3 tools/stamp.py)
-export const GAME_VERSION = '2.0.1';
+export const GAME_VERSION = '2.0.2';
 // when each update came out (UK time)
-const GAME_WHEN = { '2.0.1': '2026-11-28T21:00', '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
+const GAME_WHEN = { '2.0.2': '2026-11-28T21:30', '2.0.1': '2026-11-28T21:00', '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
 // what's new (newest first): shown under the settings cog
 const GAME_UPDATES = [
+  ['2.0.2', ['🍭 The loading bar really moves now: it fills as each person arrives and the house is built, and keeps creeping along in between']],
   ['2.0.1', ['🎯 Everyone reacts to WHO hit them: Nan to Michael "Mind your stick, love", Lisa to Michael "Michael. What did I JUST say."',
     '🔧 Paul fixes everything on the cheap; 🧽 Karen keeps everything spotless (coasters!); 🚆 Charli\'s Shoeburyness train; 🐩 Lisa can\'t stop worrying about Teddy',
     '✉️ Michael talks about his mum (a lot) and has his stick; 🍫 Nan: bingo, her leaflet rounds, barred from the club bar for smuggling Baileys, and Big Sue']],
@@ -204,9 +205,18 @@ const TIPS = ['Tip: hold a sweet and tap Nan to give it to her. She WILL get han
   'Tip: in Fling the Family, everyone queues up on the green. Furthest fling wins.', 'Tip: tap someone to give them a nudge. Michael will notice.',
   "Tip: Nan's car is on the drive. She only drives it to the clubhouse. It's 60 metres.", 'Tip: the Quality Street are in the tin. The purple ones are already gone.'];
 let tipT = 0; function tips() { let i = Math.floor(Math.random() * TIPS.length); $('#ls-tip').textContent = TIPS[i]; clearInterval(tipT); tipT = setInterval(() => { i = (i + 1) % TIPS.length; $('#ls-tip').textContent = TIPS[i]; }, 3800); }
+// THE LOADING BAR follows the real loading (main.js calls __lp(percent): each model downloaded, the house built, each
+// person skinned), and between those it keeps creeping forward a little, so it's always moving
+let lpTarget = 0, lpShow = 0, lpLast = 0;
+window.__lp = (p) => { lpTarget = Math.max(lpTarget, Math.min(100, p)); };
+(function lpTick(t) { const dt = Math.min(0.1, (t - lpLast) / 1000 || 0); lpLast = t;
+  if (!$('#loadscreen').hidden && lpShow < 100) { const cap = Math.min(99, lpTarget + 9);      // (creeps up to 9% past the last real step, slowing as it goes)
+    lpShow += Math.max((lpTarget - lpShow) * Math.min(1, dt * 4), (cap - lpShow) * dt * 0.12); lpShow = Math.min(lpShow, cap);
+    const f = $('#ls-fill'); if (f) f.style.width = Math.max(3, lpShow).toFixed(1) + '%'; }
+  requestAnimationFrame(lpTick); })(0);
 window.__ls = (k) => { const order = ['family', 'house', 'go'], i = order.indexOf(k); document.querySelectorAll('#ls-steps li').forEach((li, j) => { li.classList.toggle('done', j < i || k === 'go'); li.classList.toggle('now', j === i && k !== 'go'); });
-  $('#ls-fill').style.width = ({ family: '30%', house: '68%', go: '100%' })[k] || '8%';
-  if (k === 'go') { clearInterval(tipT); $('#loadscreen').hidden = true; $('#ready-screen').hidden = false; const f = FAMILY[sel.me], p = PLACES.find(x => x.id === sel.place), m = MODES.find(x => x.id === sel.mode);
+  window.__lp(({ family: 4, house: 55, go: 100 })[k] || 2);
+  if (k === 'go') { lpShow = 100; $('#ls-fill').style.width = '100%'; clearInterval(tipT); $('#loadscreen').hidden = true; $('#ready-screen').hidden = false; const f = FAMILY[sel.me], p = PLACES.find(x => x.id === sel.place), m = MODES.find(x => x.id === sel.mode);
     $('#ready-av').textContent = f.emoji; $('#ready-av').style.setProperty('--c', f.color); $('#ready-who').textContent = DEV ? '>_ DEVELOPER MODE' : `You're ${f.name}`; $('#ready-what').textContent = `${m.ico} ${m.name} · ${p.ico} ${p.sub}`; } };
 
 // ---------------------------------------------------------------- the settings cog: version, updates, developer mode
