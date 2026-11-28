@@ -34,7 +34,8 @@ Every update bumps the version (like Ronnie Simulator).
 - Karen and Lisa are sisters; Joan is their mum. Lisa works at Asda and looks after Michael, who annoys her. Michael is a
   retired postman who had a brain injury: never joke about the injury. Sophie works in London and goes out with her
   girlfriends. Jimmy is very tall, loves games and his PC, and works in a school where the kids love him. Joan is shorter,
-  gets hangry, loves chocolate and lives at Sandy Bay (an over-50s/60s park) with lots of friends there.
+  gets hangry, loves chocolate and lives at Sandy Bay (an over-50s/60s park) with lots of friends there. Nan is very nice:
+  keep her lines kind. She doesn't have an armchair, and she doesn't like being called grandma (it's Nan). Her emoji is 🍫.
 - Who they are, their lines, models and heights: `js/xmas/family.js`.
 
 ## Where things are
@@ -48,7 +49,7 @@ Every update bumps the version (like Ronnie Simulator).
 - `js/xmas/carols.js`: the synthesised carol music box.
 - `js/xmas/xfood.js`: the Christmas food and drink (added to `config.js` FOODS and `foods.js` EXTRA_GEO).
 - `js/levels/sandybay.js` (Nan's new house) and `js/levels/tewkes.js` (Nan's old house): built with `js/levels/kit.js`.
-  Each returns the room object plus `zones`, `quiz { host, seats, tv, stand }` (the lounge's seating: host = Nan's armchair), `dinner`, `kitchen`, `stash`, `tree`,
+  Each returns the room object plus `zones`, `quiz { host, seats, tv, stand }` (the lounge's seating: host = Nan's seat on the sofa, nearest her chocolate), `dinner`, `kitchen`, `stash`, `tree`,
   `drinks`, `lawn`, `gardenStart`, `start`, `indoors()`.
 - Engine (from Ronnie Simulator): `ragdoll.js` (models skinned onto 11 bodies; `rigMap` maps a rigged model's bones by name),
   `character.js`, `squad.js` (SquadMember: the family are registered into SQUAD), `gait.js`, `player.js`, `touch.js`,

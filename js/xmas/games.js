@@ -72,10 +72,10 @@ export class Hangry {
   onHitWith(c, it) { return this.hunger.onHitWith(c, it); }
   end(won) {
     const j = this.hunger.joan;
-    if (!won && j) { j.say("THAT'S IT! NOBODY IS GETTING ANY PRESENTS!", 6); for (const c of this.g.cast) if (c !== j && c.pos.distanceTo(j.pos) < 4) setTimeout(() => c.knockOut && c.knockOut('hit'), 400 + Math.random() * 900); }
-    this.g.over(won ? 'NAN SURVIVED CHRISTMAS 🎄' : 'NAN WENT FULL HANGRY 😡', [
-      won ? 'You kept Nan fed for the whole afternoon.' : 'Nan has gone full hangry. Everyone has been told off. Even Jimmy.',
-      `Treats delivered: ${this.hunger.fed}`, `Points: ${this.score}`, won ? 'Nan: "Ooh, you ARE good to me."' : 'Nan: "And you can tell Michael to stop laughing."']);
+    if (!won && j) j.say("Oh, darlings, I'm so hungry I've gone all wobbly. I'll just have a little sit down.", 6);
+    this.g.over(won ? 'NAN SURVIVED CHRISTMAS 🎄' : 'NAN GOT TOO HUNGRY 🍫', [
+      won ? 'You kept Nan fed for the whole afternoon.' : 'Nan got too peckish and had to have a sit down with a cup of tea.',
+      `Treats delivered: ${this.hunger.fed}`, `Points: ${this.score}`, won ? 'Nan: "Ooh, you ARE good to me."' : 'Nan: "Never mind, darling. Pass me the Quality Street."']);
   }
 }
 

@@ -13,7 +13,7 @@
 //                  the RED BEDROOM (back, with its en-suite + walk-in shower) and the YELLOW BEDROOM (front) | the
 //                  hall (both bedroom doors straight ahead, the bathroom on the left), the airing cupboard, the
 //                  front-door corridor | the KITCHEN-DINER, the hub (L of units, island, the table set for nine
-//                  against the sofa) | the LIVING ROOM (Nan's armchair, fire, TV, the French doors on to the deck)
+//                  against the sofa) | the LIVING ROOM (the sofa, fire, TV, the French doors on to the deck)
 //   z 2.9 .. 5.4   the L-shaped DECKING along the front and down the living room's end (clear glass balustrade);
 //                  the decking stairs at its bottom-left up to the FRONT DOOR, stairs off the back of the end strip
 //   z -5.1..-14.1  her back garden: grass, two garden SHEDS in the back left-hand corner facing in toward the lawn,
@@ -441,7 +441,7 @@ export function buildSandyBay(scene) {
     for (const x of [0.25, 1.45, 2.6, 4.1, 5.4, 6.7]) for (const s of [-1, 1]) { const z = ZC + s * 2.6; F.downlight(k, PX(x), ceilAt(z), z); }
     k.light(PX(5.4), 2.6, ZC, 0xfff0dc, 3.8, 13); k.light(PX(1.5), 2.6, ZC, 0xfff4e6, 3.4, 12); k.light(PX(-2.2), 2.0, PZ(0.4), 0xfff0dc, 2.2, 10); k.light(PX(-5.4), 2.0, ZC, 0xfff0dc, 2.1, 10);
 
-    // ================================================ THE LIVING ROOM (x 4.4 .. 10.15): Nan's armchair in the back corner by the door
+    // ================================================ THE LIVING ROOM (x 4.4 .. 10.15): the sofa, the fire and the TV
     // from the kitchen side, the long low unit along the back, the fire on the kitchen wall, the TV on the end wall,
     // the 3-seater along the front, the French doors out to the deck
     // the TV on the end wall: a charcoal slatted feature panel behind it, the oak media unit, the TV (a paused film)
@@ -472,22 +472,15 @@ export function buildSandyBay(scene) {
       fam('z', fx, FZ, 1.75, 0.95, 0.62, 1, ['joan', 'karen', 'lisa'], 'xmas', 'Joan & her girls · Christmas', 0x1e1f21);
       note("MICHAEL: DO NOT DELIVER THE CHRISTMAS CARDS. YOU'RE RETIRED. (LOVE, NAN)", 0.5, 0.18, fx + 0.006, 2.18, FZ, Math.PI / 2, '#c8102e', '#ffffff', 32, '#ffd84a');
       k.spawns.push(new THREE.Vector3(fx + 0.2, 1.15, FZ + 0.55)); }
-    // the seats: the 3-seater along the front wall, a pouffe; NAN'S ARMCHAIR angled in the back corner, facing the TV
+    // the seats: the sofa along the front wall, a pouffe (Nan sits on the sofa)
     const SOFA = 0xcfc4b4, take = (n0) => { for (let i = n0; i < k.seats.length; i++) quizSeats.push({ ...k.seats[i] }); };
     const cushions = (x, z, ry, len, cols) => { const c = Math.cos(ry), s = Math.sin(ry); cols.forEach((col, i) => { const lx = (i / (cols.length - 1) - 0.5) * (len - 0.55), lz = 0.2; k.parts.push(part(new THREE.BoxGeometry(0.4, 0.38, 0.1), col, [x + lx * c + lz * s, 0.66, z - lx * s + lz * c], [-0.3, ry + (i % 2 ? 0.25 : -0.25), 0])); }); };
     const LS = { x: PX(5.44), z: ZI1 - 0.49, len: 3.1 };
     let n0 = k.seats.length; sofa(k, { x: LS.x, z: LS.z, len: LS.len, depth: 0.95, ry: 0, color: SOFA, seats: 4, pillows: 0, throwCol: 0x7a7e82 }); take(n0); cushions(LS.x, LS.z, 0, LS.len, [0x2f6d73, 0xc9a03a, 0x2b3a5a, 0xc9a03a, 0x2f6d73]);
     { const px = PX(4.3), pz = PZ(0.75); k.cyl(0.3, 0.3, 0.38, px, 0.19, pz, 0x2f6d73, 18); k.cyl(0.29, 0.29, 0.03, px, 0.39, pz, 0x3a7d83, 18); k.blockers.push({ x0: px - 0.3, x1: px + 0.3, z0: pz - 0.3, z1: pz + 0.3, y1: 0.4 });
       const s = { x: px, z: pz, yaw: Math.atan2(TVX - px, TVZ - pz), h: 0.4 }; k.seats.push(s); quizSeats.push({ ...s }); }
-    const NAN = { x: P1 + 1.0, z: ZI0 + 0.85 }, NANYAW = Math.atan2(TVX - NAN.x, TVZ - NAN.z);
-    { const seatN = k.seats.length; sofa(k, { x: NAN.x, z: NAN.z, len: 0.95, depth: 0.9, ry: NANYAW + Math.PI, color: 0x9c8f7e, seats: 1, pillows: 0 }); hostSeat = { ...k.seats[seatN] }; k.seats.splice(seatN, 1); k.seats.push(hostSeat);
-      const fx = Math.sin(NANYAW), fz = Math.cos(NANYAW), bt = blanketTex();
-      const m1 = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.64, 0.03), new THREE.MeshLambertMaterial({ map: bt })); m1.position.set(NAN.x - fx * 0.3, 0.72, NAN.z - fz * 0.3); m1.rotation.set(...yxz(-0.16, NANYAW)); scene.add(m1);
-      const m2 = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.3, 0.02), m1.material); m2.position.set(NAN.x + fx * 0.27, 0.36, NAN.z + fz * 0.27); m2.rotation.set(...yxz(0.15, NANYAW)); scene.add(m2);
-      k.parts.push(part(new THREE.BoxGeometry(0.42, 0.38, 0.1), 0xc9a03a, [NAN.x - fx * 0.12, 0.65, NAN.z - fz * 0.12], [-0.3, NANYAW, 0]));
-      for (const s of [-1, 1]) k.parts.push(part(sph(0.07, 8, 6), 0xe86aa0, [NAN.x + fx * 0.7 + Math.cos(NANYAW) * s * 0.09, 0.035, NAN.z + fz * 0.7 - Math.sin(NANYAW) * s * 0.09], [0, NANYAW, 0], [0.7, 0.45, 1.5]));
-      sign("NAN'S CHAIR. RESERVED. FOREVER.", 0.42, 0.12, NAN.x - fx * 0.47, 1.12, NAN.z - fz * 0.47, NANYAW, { bg: '#ffd84a', fg: '#2b2d30', border: '#2b2d30', size: 40 }); }
-    // her side table beside it (between the chair and the fire), with THE TIN
+    // (Nan doesn't have an armchair: she sits on the sofa with everyone, at the end nearest her chocolate)
+    // her side table by the fire, with THE TIN
     { const sx = P1 + 0.45, sz = PZ(-1.58), h = F.sideTable(k, sx, sz, { r: 0.22 });
       k.cyl(0.12, 0.12, 0.08, sx + 0.03, h + 0.04, sz + 0.02, 0x6a1aa0, 20); k.cyl(0.125, 0.125, 0.02, sx + 0.03, h + 0.085, sz + 0.02, 0xd4af37, 20);   // THE TIN
       k.label("NAN'S", 0.16, 0.06, [sx + 0.03, h + 0.097, sz + 0.02], [-Math.PI / 2, 0, 0], { bg: '#6a1aa0', fg: '#ffd84a', border: null, size: 60 });
@@ -495,6 +488,8 @@ export function buildSandyBay(scene) {
       k.cyl(0.04, 0.035, 0.09, sx - 0.12, h + 0.045, sz - 0.1, 0xf4f4f4, 10); k.cyl(0.034, 0.034, 0.005, sx - 0.12, h + 0.088, sz - 0.1, 0x8a5a3a, 10);
       for (let i = 0; i < 4; i++) k.box(0.05, 0.02, 0.03, sx + 0.12 - i * 0.04, h + 0.01, sz - 0.14, [0x8a1aa0, 0xffd84a, 0x2a8a4a, 0xc8102e][i], { rot: [0, i, 0] });
       STASH = { x: sx + 0.03, y: h + 0.1 + FL, z: sz + 0.02 }; }
+    // Nan's place: the sofa seat nearest her chocolate (taken out of the others' seats)
+    { let bi = 0, bd = Infinity; quizSeats.forEach((q, i) => { const d = Math.hypot(q.x - STASH.x, q.z - STASH.z); if (d < bd) { bd = d; bi = i; } }); hostSeat = quizSeats.splice(bi, 1)[0]; }
     // the long low unit along the back wall (under the window): cards, a lamp, candles
     { const x0 = P1 + 1.75, x1 = XI1 - 1.45, d = 0.45, h = 0.6, z = ZI0 + d / 2;
       R(x0, ZI0, x1, ZI0 + d, h, h / 2, F.OAK, { block: true, collide: true }); R(x0 + 0.02, ZI0 + d, x1 - 0.02, ZI0 + d + 0.005, 0.06, 0.03, 0x1e1f21);

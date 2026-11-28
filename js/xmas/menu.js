@@ -4,18 +4,20 @@
 import { FAMILY, TEAMS } from './family.js';
 
 // the game's version (bump this with each update: then run  python3 tools/stamp.py)
-export const GAME_VERSION = '1.9.1';
+export const GAME_VERSION = '1.9.2';
 // when each update came out (UK time)
-const GAME_WHEN = { '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
+const GAME_WHEN = { '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
 // what's new (newest first): shown under the settings cog
 const GAME_UPDATES = [
+  ['1.9.2', ['📱 iPhone and iPad no longer open zoomed in (the falling snow was making Safari think the page was wider than the screen), and if Safari remembers an old zoom the page snaps back to normal size',
+    "🍫 Nan doesn't have an armchair: she sits on the sofa with everyone, by her chocolate tin", "💛 Nan is lovely: kinder lines, and no more \"out of the will\". Her emoji is 🍫", "🍫 Feed Nan: if she gets too hungry she just has a little sit down"]],
   ['1.9.1', ['📱 No more zooming in on a phone when you tap quickly (or pinch): quick taps still press buttons']],
   ['1.9.0', ["🏡 Nan's house is a better size (1.3× the plan) and the rooms are properly furnished: the bath runs wall to wall, the en-suite shower fills its alcove, mirrored wardrobes the full width of each bedroom, bigger beds, rugs that fit",
     '🧊 Kitchen like the photo: cupboards and a worktop run from the fridge to a tall larder by the back door, wall cupboards above, and the oven in a tall unit opposite the fridge', '🛋️ A bigger sofa and a long low unit in the living room']],
   ['1.8.0', ["🏡 Nan's house is much bigger (1.7× the plan): wide doorways, a roomy hallway and space round all the furniture", '🧱 No more getting stuck: only walls and big furniture stop you now, you slide along walls, and the steps are smooth',
     "🧊 Kitchen: the fridge is on the other side (the hallway side), the island beside it, and a tall larder cupboard next to the back door", '🛁 Bathroom: the bath and shower and the sink have swapped sides']],
   ['1.7.0', ["🏡 Nan's Sandy Bay house laid out exactly like the family's floor plan", '🚪 Up the decking steps (bottom left) to the front door, which opens into the kitchen: the hub of the house, with the island, the kitchen sofa and the table set for nine',
-    '🛋️ The living room is through the kitchen, with Nan\'s armchair in the corner and French doors out onto the decking', '🛏️ The hallway: two bedroom doors straight ahead, the bathroom on the left. The red bedroom has the en-suite and walk-in shower; the other is yellow. Floor-to-ceiling mirrored wardrobes in both',
+    '🛋️ The living room is through the kitchen, with Nan\'s chocolate tin by the fire and French doors out onto the decking', '🛏️ The hallway: two bedroom doors straight ahead, the bathroom on the left. The red bedroom has the en-suite and walk-in shower; the other is yellow. Floor-to-ceiling mirrored wardrobes in both',
     '🪴 The garages are garden sheds now, facing into the back garden; back door and steps down to the grass; the driveway down the left with the Micra', '🧹 No office or utility room any more', '🚀 Fling the Family is on the back lawn']],
   ['1.6.0', ['⚙️ A settings cog on the title screen: the version you\'re playing, when it came out and every update', '🔄 The game always runs the newest version: open it and it moves itself onto the latest update',
     '🛠️ DEVELOPER MODE (behind a code): jump to any room, bring, fling or line up the family, any food in your hand, walk through walls, slow motion, a stats readout, every sound, and start any game from there',

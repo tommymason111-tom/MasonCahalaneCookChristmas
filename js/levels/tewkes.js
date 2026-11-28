@@ -284,14 +284,8 @@ export function buildTewkesRoad(scene) {
   }
   wsign('z', -2.7, 1, 6.1, 2.25, 0.6, 0.14, 'NO, YOU CAN\'T TURN THE FIRE UP. — NAN', { bg: '#fffaf0', fg: '#6a1a2a', border: '#b08a3a', size: 52 });
 
-  // ---- Nan's armchair (her throne), side table, the "sewing kit" tin
-  const NAN = { x: -2.3, z: 7.55 }, nanRy = faceRy(NAN.x, NAN.z, 0.3, 5.3);
-  sofa(k, { x: NAN.x, z: NAN.z, len: 0.95, depth: 0.9, ry: nanRy, color: 0x8a4a5a, seats: 1, pillows: 1 });
-  const hostSeat = k.seats[k.seats.length - 1];
-  { const c = Math.cos(nanRy), s = Math.sin(nanRy), at = (lx, lz) => [NAN.x + lx * c + lz * s, NAN.z - lx * s + lz * c];
-    const [ax, az] = at(0, 0.36); k.box(0.42, 0.3, 0.01, ax, 0.84, az, 0xf4f0e4, { rot: [-0.16, nanRy, 0] });            // the lace antimacassar
-    const [px, pz] = at(0, -0.62); k.box(0.36, 0.1, 0.3, px, 0.05, pz, 0x6a3a4a, { rot: [0, nanRy, 0] });                // her footstool... well, her slippers' stool
-    for (const sx of [-0.08, 0.08]) { const [qx, qz] = at(sx, -0.62); k.box(0.09, 0.06, 0.22, qx, 0.13, qz, 0xd8a0b0, { rot: [0, nanRy, 0] }); } }
+  // ---- Nan's side table and the "sewing kit" tin (Nan doesn't have an armchair: she sits on the settee nearest it)
+  let hostSeat = null;
   const ST = { x: -2.88, z: 7.08 };
   k.cyl(0.18, 0.18, 0.03, ST.x, 0.6, ST.z, MAHOG, 18, { collide: true, block: true }); k.cyl(0.025, 0.035, 0.58, ST.x, 0.3, ST.z, MAHOG, 8); k.cyl(0.14, 0.16, 0.03, ST.x, 0.015, ST.z, MAHOG, 12);
   const stash = { x: ST.x + 0.02, y: 0.71, z: ST.z + 0.02 };
@@ -300,7 +294,6 @@ export function buildTewkesRoad(scene) {
   k.label("NAN'S CHOCOLATE. NOT YOURS. NOT EVEN AT CHRISTMAS.", 0.14, 0.1, [ST.x + 0.08, 0.63, ST.z - 0.13], [-PI / 2 + 0.25, 0.4, 0], { bg: '#fffbe8', fg: '#1a3aa8', border: null, size: 48 });
   k.box(0.1, 0.012, 0.07, ST.x - 0.07, 0.62, ST.z - 0.1, 0x222222); k.cyl(0.025, 0.022, 0.07, ST.x - 0.1, 0.65, ST.z + 0.1, 0xf4e0c0, 10);   // the remote (hers), a sherry glass
   k.spawns.push(new THREE.Vector3(ST.x + 0.06, 0.66, ST.z + 0.08));
-  wsign('z', iX0, 1, 7.6, 1.6, 0.42, 0.34, "NAN'S CHAIR.\nSIT IN IT AND YOU'RE OUT OF THE WILL.", { bg: '#f4ecd8', fg: '#6a1a2a', border: '#8a6a3a', size: 50, board: 0x8a6a3a });
 
   // ---- the TV in the corner (a plain dark screen: the telly) on a corner unit
   const TVP = { x: -2.6, z: 3.85 }, tvYaw = yawTo(TVP.x, TVP.z, -0.1, 5.7), fx = Math.sin(tvYaw), fz = Math.cos(tvYaw);
@@ -886,6 +879,8 @@ export function buildTewkesRoad(scene) {
   room.update = (dt) => { baseUpdate(dt); fl.update(room.t);
     if ((shT -= dt) <= 0) { shT = 1; scene.traverse(o => { if ((o.isSkinnedMesh || (o.isMesh && o.parent && o.parent.isBone)) && !o.userData.shad) { o.castShadow = true; o.userData.shad = true; } }); } };
 
+  // Nan's place: the seat nearest her tin (taken out of the others' seats)
+  { let bi = 0, bd = Infinity; quizSeats.forEach((q, i) => { const d = Math.hypot(q.x - stash.x, q.z - stash.z); if (d < bd) { bd = d; bi = i; } }); hostSeat = quizSeats.splice(bi, 1)[0]; }
   // ---- what the game needs to know about the place
   room.zones = {
     lounge: { x0: HX0, x1: 1.3, z0: 3.4, z1: 9.3 }, hall: { x0: 1.3, x1: HX1, z0: HZB, z1: HZF }, dining: { x0: HX0, x1: 1.3, z0: HZB, z1: 3.4 },
