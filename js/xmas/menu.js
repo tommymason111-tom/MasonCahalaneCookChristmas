@@ -4,11 +4,12 @@
 import { FAMILY, TEAMS } from './family.js';
 
 // the game's version (bump this with each update: then run  python3 tools/stamp.py)
-export const GAME_VERSION = '1.9.0';
+export const GAME_VERSION = '1.9.1';
 // when each update came out (UK time)
-const GAME_WHEN = { '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
+const GAME_WHEN = { '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
 // what's new (newest first): shown under the settings cog
 const GAME_UPDATES = [
+  ['1.9.1', ['📱 No more zooming in on a phone when you tap quickly (or pinch): quick taps still press buttons']],
   ['1.9.0', ["🏡 Nan's house is a better size (1.3× the plan) and the rooms are properly furnished: the bath runs wall to wall, the en-suite shower fills its alcove, mirrored wardrobes the full width of each bedroom, bigger beds, rugs that fit",
     '🧊 Kitchen like the photo: cupboards and a worktop run from the fridge to a tall larder by the back door, wall cupboards above, and the oven in a tall unit opposite the fridge', '🛋️ A bigger sofa and a long low unit in the living room']],
   ['1.8.0', ["🏡 Nan's house is much bigger (1.7× the plan): wide doorways, a roomy hallway and space round all the furniture", '🧱 No more getting stuck: only walls and big furniture stop you now, you slide along walls, and the steps are smooth',
