@@ -22,7 +22,9 @@ const HIST = 6;
 const _m = new THREE.Matrix4(), _s = new THREE.Vector3(), _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _q = new THREE.Quaternion(), _qi = new THREE.Quaternion();
 const _pv = new THREE.Vector3(), _pd = new THREE.Vector3(), _pw = new THREE.Vector3(), _pq = new THREE.Quaternion();
 const UP = new THREE.Vector3(0, 1, 0);
-const FLAT_REST = 1.45;   // on-screen hand: fist upright (controller-handle axis pointing up)
+const FLAT_REST = 1.45;
+export const SELF_LAYER = 5;      // your own body: never drawn by your own camera (see buildBelly)
+const SIT_EYE = 0.68;             // seated eye height above the seat top (phone / computer)   // on-screen hand: fist upright (controller-handle axis pointing up)
 
 class Hand {
   constructor(i) {
@@ -269,7 +271,44 @@ export class Player {
     this.placeHeld();
     this.updateWristParent(xr); this.wristFx(dt);
     this.updateBelly(dt, t);
+    this.updateSeat(dt, xr);
   }
+
+  // ---------------- sitting down (any seat: sofas, chairs, stools) ----------------
+  // seat: { x, z, yaw (the way a sitter faces), h (the seat top) }. The view glides into the seat, lowers to a seated eye
+  // height and turns to face the seat's way. Moving (or SIT again) stands you back up in front of it.
+  sitAt(seat) {
+    if (!seat) return;
+    this.rig.updateMatrixWorld(true); this.camera.getWorldPosition(_v);
+    const xr = this.renderer.xr.isPresenting;
+    // how far down: on a screen your eye is at 1.6 m, so down to the seat plus a sitting eye height. In a headset your
+    // real head height counts (if you've really sat down, it barely moves; stood up, you go down to the seat)
+    const eyeLocal = xr ? this.camera.position.y * this.scale : 1.6;
+    const drop = Math.max(0, eyeLocal - (seat.h + (xr ? 0.74 : SIT_EYE)));
+    this.seat = seat;
+    this.seatAnim = { t: 0, dur: 0.5, x0: _v.x, z0: _v.z, x1: seat.x, z1: seat.z, y0: this.sitY || 0, y1: drop };
+    if (xr) { const have = Math.atan2(-this.fwd.x, -this.fwd.z), want = seat.yaw + Math.PI; this.rotateAroundHead(Math.atan2(Math.sin(want - have), Math.cos(want - have))); }
+    else { this.flatYaw = seat.yaw + Math.PI - this.rig.rotation.y; this.flatPitch = -0.12; }
+  }
+  standUp() {
+    const s = this.seat; if (!s) return;
+    this.seat = null;
+    this.rig.updateMatrixWorld(true); this.camera.getWorldPosition(_v);
+    this.seatAnim = { t: 0, dur: 0.4, x0: _v.x, z0: _v.z, x1: s.x + Math.sin(s.yaw) * 0.6, z1: s.z + Math.cos(s.yaw) * 0.6, y0: this.sitY || 0, y1: 0, up: true };
+    this.onStand && this.onStand(s);
+  }
+  get seated() { return !!this.seat; }
+  updateSeat(dt) {
+    const a = this.seatAnim; if (!a) return;
+    a.t += dt; const k = Math.min(1, a.t / a.dur), e = k * k * (3 - 2 * k);
+    this.rig.updateMatrixWorld(true); this.camera.getWorldPosition(_v);
+    this.rig.position.x += a.x0 + (a.x1 - a.x0) * e - _v.x; this.rig.position.z += a.z0 + (a.z1 - a.z0) * e - _v.z;
+    const y = a.y0 + (a.y1 - a.y0) * e; this.rig.position.y -= y - (this.sitY || 0); this.sitY = y;
+    if (k >= 1) { this.seatAnim = null; if (a.up) this.clampHead(); }
+  }
+
+  // JUMP (Fling the Family, on a screen): a little hop of the view
+  jump() { if (this.flatMode && !(this.jumpY > 0) && !this.seat) { this.jumpV = 3.3; this.jumpY = 0.0001; return true; } return false; }
 
   updateHand(h, dt, t) {
     h.tracked = false;
@@ -449,7 +488,11 @@ export class Player {
       const ay = gp.axes.length >= 4 ? gp.axes[3] : gp.axes[1] || 0;
       if (h.handedness === 'left') { mx = ax; mz = ay; const click = !!(gp.buttons[3] && gp.buttons[3].pressed); if (click && !this.sprintHeld) { this.sprint = !this.sprint; h.pulse && h.pulse(0.5, 60); } this.sprintHeld = click; }   // click the left stick: sprint on / off
       else turn = (this.noTurn || this.emoteLock) ? 0 : ax;      // (not while the emote wheel is using the stick)
+      const ab = !!(gp.buttons[4] && gp.buttons[4].pressed), k = 'abHeld' + h.handedness;      // A (right) / X (left): sit down in the seat you're by, or stand up
+      if (ab && !this[k]) { this.onSitButton && this.onSitButton(); h.pulse && h.pulse(0.4, 50); } this[k] = ab;
     }
+    if (this.seat && (Math.abs(mx) > 0.5 || Math.abs(mz) > 0.5)) this.standUp();
+    if (this.seat || this.seatAnim) { mx = 0; mz = 0; }
     if (Math.abs(mx) > 0.15 || Math.abs(mz) > 0.15) {
       _v.set(this.fwd.x, 0, this.fwd.z).normalize();
       _v2.crossVectors(_v, UP);       // right
@@ -465,6 +508,7 @@ export class Player {
 
   // Keep Ronnie's head inside the room and out of the furniture.
   clampHead() {
+    if (this.seat || this.seatAnim) return;      // (sat in a seat, or getting in or out of it: the seat is inside the sofa)
     this.rig.updateMatrixWorld(true);
     this.camera.getWorldPosition(_v);
     if (this.zoomLean > 0.001) { const f = new THREE.Vector3(0, 0, -1).applyQuaternion(this.camera.getWorldQuaternion(new THREE.Quaternion())); _v.addScaledVector(f, -this.zoomLean); }   // (ignore the darts lean-in)
@@ -564,6 +608,9 @@ export class Player {
       this.shakeA *= Math.exp(-dt * 9); } else this.shakeA = 0;
     if (this.zoomLean > 0.001) { const f = new THREE.Vector3(0, 0, -1).applyEuler(this.camera.rotation); this.camera.position.addScaledVector(f, this.zoomLean); }
     const mx = this.flatMove.x, mz = this.flatMove.z, moving = Math.abs(mx) > 0.05 || Math.abs(mz) > 0.05;
+    if (this.seat && Math.hypot(mx, mz) > 0.35) this.standUp();      // (walk off: up out of the seat)
+    if (this.jumpY > 0) { this.jumpV -= 9.8 * dt; this.jumpY += this.jumpV * dt; if (this.jumpY <= 0) { this.jumpY = 0; this.jumpV = 0; this.onLand && this.onLand(); } this.camera.position.y += this.jumpY; }
+    if (this.seat || this.seatAnim) { this.viewBob(dt, 0); this.placeFlatHand(dt, t); return; }
     this.viewBob(dt, moving ? TUNING.moveSpeed * 0.9 * Math.min(1, Math.hypot(mx, mz)) * (this.speedMul || 1) * (this.puSpeed || 1) * (this.sprint ? 2.1 : 1) / (this.scale || 1) : 0);
     if (moving) {
       const sp = TUNING.moveSpeed * dt * 0.9 * (this.speedMul || 1) * (this.puSpeed || 1) * (this.sprint ? 2.1 : 1) * (this.ghost ? 1.25 : 1);
@@ -572,6 +619,9 @@ export class Player {
       this.rig.position.z += (-cy * -mz - sy * mx) * sp;
     }
     this.clampHead();
+    this.placeFlatHand(dt, t);
+  }
+  placeFlatHand(dt, t) {
     if (this.flatBody) { const p = this.flatAnchorPos(); this.flatBody.position.set(p.x, p.y, p.z); }
     // the eat swing: grip moves from its rest spot to just under the nose and back
     const g = this.flatGrip, f = this.flatHolder;
@@ -592,6 +642,8 @@ export class Player {
       g.rotation.set(FLAT_REST + (drink ? 1.7 : 0.2) * k, 0.3 * (1 - k), 0);
     } else { const P = this.pump || 0;      // (running: the hand pumps with the arm, forward and up, back and down, in time with the steps)
       g.position.set(RX - 0.012 * P * this.pumpRun, RY + Math.sin(t * 2) * 0.004 + 0.035 * P * this.pumpRun, -0.4 - 0.06 * P * this.pumpRun); g.rotation.set(FLAT_REST + 0.25 * P * this.pumpRun, 0.3, 0); }
+    // zoomed in (the magnifier): the hand drops down out of the picture, so it isn't a giant hand filling the view
+    if (this.zoomK > 1.02) g.position.y -= 0.3 * Math.min(1, (this.zoomK - 1) / 0.8);
     if (this.flatHandModel.ready) { const c = f.held ? holdTransform(f.held.type, 'right').curl : 0.35; for (const n in this.flatHandModel.curl) this.flatHandModel.curl[n] += (c - this.flatHandModel.curl[n]) * 0.3; this.flatHandModel.update(); }
     if (f.held && f.held.dead) f.held = null;
   }
@@ -844,6 +896,10 @@ export class Player {
     this.bellyBall = this.bellyModel.group;
     this.belly.add(this.bellyBall);
     this.rig.add(this.belly);
+    // (your own body, seen from inside your own eyes, is just the inside of a belly when you look down: it goes on a
+    // layer of its own (SELF_LAYER) that your camera, and the headset's eye cameras copied from it, never draw. Anything
+    // that should see you (a real mirror, a spectator's camera) turns that layer on: camera.layers.enable(SELF_LAYER))
+    this.belly.traverse(o => o.layers.set(SELF_LAYER));
     this.bellyTarget = 1; this.bellyNow = 1; this.bellyVel = 0;
   }
 

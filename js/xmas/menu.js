@@ -4,11 +4,22 @@
 import { FAMILY, TEAMS } from './family.js';
 
 // the game's version (bump this with each update: then run  python3 tools/stamp.py)
-export const GAME_VERSION = '2.14.0';
+export const GAME_VERSION = '2.15.0';
 // when each update came out (UK time)
-const GAME_WHEN = { '2.14.0': '2026-11-29T08:00', '2.13.2': '2026-11-29T00:05', '2.13.1': '2026-11-28T23:59', '2.13.0': '2026-11-29T06:00', '2.12.0': '2026-11-29T05:30', '2.11.0': '2026-11-29T03:30', '2.10.0': '2026-11-29T04:30', '2.9.0': '2026-11-29T03:00', '2.8.0': '2026-11-29T02:30', '2.7.0': '2026-11-29T01:30', '2.6.0': '2026-11-29T01:00', '2.5.0': '2026-11-29T00:40', '2.4.0': '2026-11-29T00:20', '2.3.0': '2026-11-28T23:59', '2.2.0': '2026-11-28T23:30', '2.1.0': '2026-11-28T23:00', '2.0.5': '2026-11-28T22:20', '2.0.4': '2026-11-28T22:15', '2.0.3': '2026-11-28T22:00', '2.0.2': '2026-11-28T21:30', '2.0.1': '2026-11-28T21:00', '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
+const GAME_WHEN = { '2.15.0': '2026-11-29T06:00', '2.14.0': '2026-11-29T08:00', '2.13.2': '2026-11-29T00:05', '2.13.1': '2026-11-28T23:59', '2.13.0': '2026-11-29T06:00', '2.12.0': '2026-11-29T05:30', '2.11.0': '2026-11-29T03:30', '2.10.0': '2026-11-29T04:30', '2.9.0': '2026-11-29T03:00', '2.8.0': '2026-11-29T02:30', '2.7.0': '2026-11-29T01:30', '2.6.0': '2026-11-29T01:00', '2.5.0': '2026-11-29T00:40', '2.4.0': '2026-11-29T00:20', '2.3.0': '2026-11-28T23:59', '2.2.0': '2026-11-28T23:30', '2.1.0': '2026-11-28T23:00', '2.0.5': '2026-11-28T22:20', '2.0.4': '2026-11-28T22:15', '2.0.3': '2026-11-28T22:00', '2.0.2': '2026-11-28T21:30', '2.0.1': '2026-11-28T21:00', '2.0.0': '2026-11-28T20:00', '1.9.2': '2026-11-28T18:00', '1.9.1': '2026-11-28T17:00', '1.9.0': '2026-11-28T16:30', '1.8.0': '2026-11-28T15:00', '1.7.0': '2026-11-28T13:30', '1.6.0': '2026-11-28T11:50', '1.5.1': '2026-11-28T11:15', '1.5.0': '2026-11-28T10:40', '1.4.0': '2026-11-28T10:33', '1.3.0': '2026-11-27T22:02', '1.2.0': '2026-11-27T17:04', '1.1.0': '2026-11-27T16:02', '1.0.0': '2026-11-27T15:51' };
 // what's new (newest first): shown under the settings cog
 const GAME_UPDATES = [
+  ['2.15.0', ['🚀 Fling the Family, rebuilt: everyone\'s lined up beside a proper long-jump run-up from the start (no more waiting for them to wander out). GRAB whoever\'s up, SPRINT down the run-up and THROW at the white line: the faster your run-up the further they go, with a bit extra for letting go right at the line',
+    '📏 A white throw line and a big measuring tape down the lawn with a line every metre and big numbers every five. Wherever someone lands, a little sign goes in the grass with their name and the distance. A foot over the line is a NO THROW (they get another go). At Tewkes Road you run up off the deck, and a fling over the fence still counts',
+    '📱 Fling on a phone has just three buttons now: GRAB (it turns into THROW), JUMP and SPRINT',
+    '🍫 Feed Nan is kinder: her meter rises much more slowly, treats knock off more, and at full hangry you get 12 seconds to get something to her before she has to sit down',
+    '✨ You can always find what Nan wants: a big gold arrow and a beam of light over the nearest one (you can see it through walls), a glow on every sweet and chocolate, her tin and the drinks marked, and an arrow on screen pointing the way. Pick it up and a gold ring lights up round Nan: tap her or press GIVE',
+    '🪑 Sit down anywhere: walk up to any sofa, chair or stool and press SIT (A or X in VR). Walk off to stand up. Nobody sits on you, and you can\'t sit on anyone',
+    '😋 EAT only shows up when you\'re holding something to eat, and THROW only when you\'re holding something',
+    '🔍 A ZOOM button (bottom right) for a closer look at things (or pinch, or the mouse wheel)',
+    '👁️ A wider view on phones and computers, and a View width slider in the pause menu (60° to 100°) to set it how you like it',
+    '👀 No more seeing the inside of your own belly when you look down',
+    '↻ Restart and Play again go straight back into the same game; Menu takes you back to the menu with your picks remembered']],
   ['2.14.0', ["🏠 Tewkes Road, round three: the dining room's as it really was, with the travertine marble table on its stone pedestals, beige walls, a strip of high windows under the conservatory roof, and white bifold doors folded back into the garden room (roof light, the metal leaf wall art, the oak cupboard)",
     "🔨 Grandad's shed: go in! His workbench and vice, the pegboard with every tool drawn round, jars of screws, his toolbox with R. COOK on it, the stepladder, the creosote. The door really opens",
     "🧊 The fridge is behind the tall cream door left of the oven: open it (tap it, or grab the knob in VR) and help yourself. The drinks fridge outside is under the awning by the table now",
@@ -326,4 +337,5 @@ if (!q.get('go')) { try { sessionStorage.removeItem('xm_dev'); } catch (e) {} }
 const DEV = (() => { try { return sessionStorage.getItem('xm_dev') === '1' && localStorage.getItem('xm_dev_locked') !== '1'; } catch (e) { return false; } })();
 if (DEV) document.body.classList.add('devmode');
 
-if (q.get('go')) go(); else show('title');
+// (only ?go=1 starts a game by itself; the in-game MENU button comes back with ?at=what: the what-to-play screen, your last picks remembered)
+if (q.get('go')) go(); else if (q.get('at') === 'what') { drawWhat(); show('what'); } else show('title');

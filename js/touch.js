@@ -2,7 +2,8 @@
 //   Left thumb:  virtual joystick to walk.
 //   Right thumb: drag anywhere to look around.
 //   Tap:         grab food / swat broccoli / slap Tommy.
-//   Buttons:     EAT (or DRINK) and THROW.
+//   Buttons:     EAT (or DRINK / GIVE) and THROW, SPRINT, 🔍 ZOOM (and pinch / the mouse wheel), 🪑 SIT (by a seat).
+//   Fling the Family: just GRAB (THROW once you've got someone), JUMP and SPRINT.
 export function setupTouch(cb) {
   const root = document.createElement('div');
   root.id = 'touch';
@@ -12,6 +13,9 @@ export function setupTouch(cb) {
     <button id="btn-throw" class="tbtn">THROW</button>
     <button id="btn-sprint" class="tbtn">🏃 SPRINT</button>
     <button id="btn-zoom" class="tbtn">🔍 ZOOM</button>
+    <button id="btn-sit" class="tbtn">SIT</button>
+    <button id="btn-grab" class="tbtn" data-l="GRAB">GRAB</button>
+    <button id="btn-jump" class="tbtn">JUMP</button>
     <button id="btn-emote" class="tbtn">😎 EMOTE</button>
     <div id="emote-wheel"><div class="ew-ring"></div><button class="ew-x">✕</button></div>
     <div id="hint"></div>`;
@@ -71,8 +75,13 @@ export function setupTouch(cb) {
   press(spr, () => showSprint(cb.onSprint()));
   const zm = root.querySelector('#btn-zoom'), showZoom = (on) => { zm.classList.toggle('on', on); zm.textContent = on ? '🔍 ZOOMED' : '🔍 ZOOM'; };
   press(zm, () => showZoom(cb.onZoom()));
-  // mouse wheel zooms too (while it's allowed)
-  window.addEventListener('wheel', (e) => { if (!root.classList.contains('on') || !zm.classList.contains('show')) return; showZoom(cb.onZoom(e.deltaY < 0)); }, { passive: true });          // tap to switch sprinting on / off (no cooldown)
+  // mouse wheel zooms too (while it's allowed): a notch at a time
+  window.addEventListener('wheel', (e) => { if (!root.classList.contains('on') || !zm.classList.contains('show')) return; showZoom(cb.onZoom(e.deltaY < 0 ? 'in' : 'out')); }, { passive: true });
+  const sit = root.querySelector('#btn-sit'), grab = root.querySelector('#btn-grab'), jmp = root.querySelector('#btn-jump');
+  const showSit = (seated) => { const l = seated ? 'STAND' : 'SIT'; if (sit.dataset.l !== l) { sit.dataset.l = l; sit.textContent = l; } };
+  press(sit, () => cb.onSit && cb.onSit());
+  press(grab, () => cb.onGrab && cb.onGrab());
+  press(jmp, () => cb.onJump && cb.onJump());
 
   // ---- emotes (multiplayer): the button opens a wheel, tap one ----
   const emb = root.querySelector('#btn-emote'), wheel = root.querySelector('#emote-wheel');
@@ -105,9 +114,14 @@ export function setupTouch(cb) {
     looks.set(e.pointerId, { x: e.clientX, y: e.clientY, moved: 0, t: performance.now() });
     try { canvas.setPointerCapture(e.pointerId); } catch (err) { /* fine */ }
   });
+  let pinch0 = 0;
+  const pinchGap = () => { const [a, b] = [...looks.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
   canvas.addEventListener('pointermove', (e) => {
     const l = looks.get(e.pointerId); if (!l) return;
     const dx = e.clientX - l.x, dy = e.clientY - l.y; l.x = e.clientX; l.y = e.clientY;
+    // two fingers on the view: pinch to zoom (when zoom's allowed), not look
+    if (looks.size === 2 && e.pointerType !== 'mouse') { l.moved += 99; const d = pinchGap(); if (pinch0 > 0 && zm.classList.contains('show') && cb.onPinch) showZoom(cb.onPinch(d / pinch0)); pinch0 = d; return; }
+    pinch0 = 0;
     l.moved += Math.abs(dx) + Math.abs(dy);
     const k = e.pointerType === 'mouse' ? 0.004 : 0.006;
     cb.onLook(dx * k, dy * k);
@@ -129,6 +143,9 @@ export function setupTouch(cb) {
   window.addEventListener('keydown', (e) => {
     if (!root.classList.contains('on')) return;
     if (e.code === 'KeyE') cb.onEat();
+    else if (e.code === 'KeyC' && sit.classList.contains('show')) cb.onSit && cb.onSit();
+    else if (e.code === 'KeyQ' && document.body.classList.contains('ui-fling')) cb.onGrab && cb.onGrab();
+    else if (e.code === 'Space' && document.body.classList.contains('ui-fling')) { e.preventDefault(); cb.onJump && cb.onJump(); }
     else if (e.code === 'Space' || e.code === 'KeyF') { e.preventDefault(); cb.onThrow(); }
     else if (e.code === 'KeyZ' && zm.classList.contains('show')) showZoom(cb.onZoom());
     else if (e.code === 'KeyG' && emb.classList.contains('show')) openWheel(!wheel.classList.contains('open'));
@@ -146,6 +163,10 @@ export function setupTouch(cb) {
     setEatLabel(txt, enabled) { eat.textContent = txt; eat.classList.toggle('off', !enabled); },
     setEmotes, setEmoteAvailable(on) { if (emb.classList.contains('show') !== on) emb.classList.toggle('show', on); if (!on) openWheel(false); },
     setThrowEnabled(on) { thr.classList.toggle('off', !on); },
+    // the SIT button: there when you're by a free seat (or sat in one: then it's STAND)
+    setSit(avail, seated) { const on = !!(avail || seated); if (sit.classList.contains('show') !== on) sit.classList.toggle('show', on); showSit(!!seated); },
+    // Fling the Family: GRAB, and THROW once you're holding someone (hot: you're at a sprint, or right at the line)
+    setGrab(label, hot = false) { if (grab.dataset.l !== label) { grab.dataset.l = label; grab.textContent = label; } if (grab.classList.contains('hot') !== hot) grab.classList.toggle('hot', hot); },
     hint(txt) { hint.textContent = txt; hint.classList.add('on'); clearTimeout(hint._t); hint._t = setTimeout(() => hint.classList.remove('on'), 2200); },
   };
 }

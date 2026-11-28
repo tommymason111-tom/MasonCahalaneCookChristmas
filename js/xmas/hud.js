@@ -12,13 +12,17 @@ export class Hud {
       <div id="hud-top">
         <div id="hud-obj" class="chip"></div>
       </div>
-      <div id="hud-hangry" class="chip" hidden><div class="hl"><span>🍫 NAN'S HANGRY-O-METER</span><em id="hangry-lvl">HAPPY</em></div><div class="hbar"><i id="hangry-fill"></i></div><div id="hangry-want"></div></div>
+      <div id="hud-hangry" class="chip" hidden><div class="hl"><span>🍫 NAN'S HANGRY-O-METER</span><em id="hangry-lvl">HAPPY</em></div><div class="hbar"><i id="hangry-fill"></i></div><div id="hangry-want"></div>
+        <div id="hangry-nav" hidden><i id="hangry-arrow"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2 L21 20 L12 15.5 L3 20 Z" fill="currentColor" stroke="#2a1405" stroke-width="1.4" stroke-linejoin="round"/></svg></i><span id="hangry-navt"></span></div>
+        <div id="hangry-hint"></div></div>
+      <div id="hud-board" class="chip" hidden></div>
       <button id="hud-pause" class="chip" aria-label="Pause">❚❚</button>
       <div id="hud-toast"></div>
       <div id="hud-pausemenu" hidden><div class="pm"><div class="pm-ico">⏸️</div><h2>Paused</h2><div class="pm-sub" id="pm-sub"></div>
         <button class="primary" data-p="resume">▶ Back to Nan's</button>
         <button class="row on" data-p="music"><span class="lbl">🎵 Carols</span><span class="sw"></span></button>
         <button class="row on" data-p="mute"><span class="lbl">🔈 Sound</span><span class="sw"></span></button>
+        <label class="row fovrow"><span class="lbl">👁️ View width</span><input type="range" id="pm-fov" min="60" max="100" step="1"><em id="pm-fovv"></em></label>
         <div class="two"><button data-p="restart">↻ Restart</button><button data-p="menu">🏠 Menu</button></div></div></div>
       <div id="hud-result" hidden><div class="rs"><div class="pm-ico">🏆</div><h1 id="rs-title"></h1><div id="rs-lines"></div><div class="rs-b"><button class="primary" data-r="again">↻ Play again</button><button data-r="menu">🏠 Main menu</button></div></div></div>`;
     document.body.appendChild(root);
@@ -26,18 +30,30 @@ export class Hud {
     this.muted = false;
   }
   show(on) { this.root.classList.toggle('on', on); }
-  setMode(mode) { $('#hud-hangry').hidden = mode !== 'hangry'; }
+  setMode(mode) { $('#hud-hangry').hidden = mode !== 'hangry'; document.body.classList.toggle('hangry-on', mode === 'hangry'); $('#hud-board').hidden = true; }
   objective(t) { const o = $('#hud-obj'); if (o.textContent !== t) o.textContent = t; }
   hangry(v, want) { $('#hangry-fill').style.width = Math.round(Math.max(0, Math.min(1, v)) * 100) + '%';
     const lvl = v > 0.75 ? 2 : v > 0.45 ? 1 : 0;
     if (lvl !== this._lvl) { this._lvl = lvl; const h = $('#hud-hangry'); h.classList.toggle('red', lvl === 2); h.classList.toggle('warm', lvl === 1); $('#hangry-lvl').textContent = ['HAPPY', 'PECKISH', 'HANGRY!'][lvl]; }
     const w = $('#hangry-want'); const t = want ? 'Nan wants: ' + want : ''; if (w.textContent !== t) w.textContent = t; }
+  // Feed Nan's pointer: an arrow turned the way to go (0 = straight ahead), what it's pointing at and how far; and a hint
+  nav(angle, text, hint, hot = false) {
+    const n = $('#hangry-nav'), on = angle != null; if (n.hidden === on) n.hidden = !on;
+    if (on) { $('#hangry-arrow').style.transform = `rotate(${(angle * 180 / Math.PI).toFixed(0)}deg)`; const t = $('#hangry-navt'); if (t.textContent !== text) t.textContent = text; }
+    if (n.classList.contains('nan') !== hot) n.classList.toggle('nan', hot);
+    const h = $('#hangry-hint'); if (h.textContent !== (hint || '')) h.textContent = hint || '';
+  }
+  // Fling the Family's board: the furthest flings so far
+  board(rows) { const b = $('#hud-board'); b.hidden = !rows.length; if (!rows.length) return;
+    const html = '<div class="bt">📏 FURTHEST</div>' + rows.slice(0, 3).map((r, i) => `<div class="br"><b>${['🥇', '🥈', '🥉'][i]}</b><span>${esc(r.name)}</span><em>${r.foul ? 'NO THROW' : r.d.toFixed(1) + ' m'}</em></div>`).join('');
+    if (b.innerHTML !== html) b.innerHTML = html; }
   toast(text, secs = 3) { const t = $('#hud-toast'); t.textContent = text; t.classList.add('on'); clearTimeout(this._tt); this._tt = setTimeout(() => t.classList.remove('on'), secs * 1000); }
   pause(on, act) {
     const m = $('#hud-pausemenu'); m.hidden = !on; if (!on) return;
     const mb = m.querySelector('[data-p="music"]'); if (mb && act.musicOn) mb.classList.toggle('on', !!act.musicOn());
     const sb = m.querySelector('[data-p="mute"]'); sb.classList.toggle('on', !this.muted); sb.querySelector('.lbl').textContent = this.muted ? '🔇 Sound' : '🔈 Sound';
     if (act.where) $('#pm-sub').textContent = act.where();
+    const fr = $('#pm-fov'); if (act.fov && fr) { fr.value = act.fov(); $('#pm-fovv').textContent = fr.value + '°'; fr.oninput = () => { $('#pm-fovv').textContent = fr.value + '°'; act.fov(+fr.value); }; }
     m.onclick = (e) => { const b = e.target.closest('[data-p]'); if (!b) return; const k = b.dataset.p;
       if (k === 'resume') $('#hud-pause').click(); else if (k === 'music') { b.classList.toggle('on', !!act.music()); } else if (k === 'mute') { this.muted = !this.muted; act.mute(this.muted); b.classList.toggle('on', !this.muted); b.querySelector('.lbl').textContent = this.muted ? '🔇 Sound' : '🔈 Sound'; } else act[k](); };
   }

@@ -131,9 +131,27 @@ const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _q = new THREE.Quatern
 const hud = new Hud({ me: ME, mode: SEL.mode, place: SEL.place, onPause: () => setPaused(!paused) });
 const G = { time: 0, over: false };
 const ctx = { head: player.head, fwd: player.fwd, player, items };
-const game = { scene, camera, renderer, room, player, items, cast, who, words, crumbs, tint, hud, sfx, me: ME, modeId: SEL.mode, G, physics,
+const game = { touch: null, scene, camera, renderer, room, player, items, cast, who, words, crumbs, tint, hud, sfx, me: ME, modeId: SEL.mode, G, physics,
   say: (id, bank, pri) => { const c = who(id); return c ? c.say(bank, pri) : false; },
   over: (title, lines) => gameOver(title, lines) };
+// ---------------- seats: every seat in the house (sofas, chairs, stools, the deck sofa), and who's in them ----------------
+// claim(seat, who) / release(who) / taken(seat, who): Nan's seat in Feed Nan, Michael's sit-downs and yours all go through
+// here, and the family's own sit-downs (life.js) see yours in its seat list too, so nobody sits on anybody
+const SEATS = (() => { const all = [...(room.seats || []), ...((room.quiz && room.quiz.seats) || []), ...(room.quiz && room.quiz.host ? [room.quiz.host] : []), ...((room.dinner && room.dinner.seats) || [])], out = [];
+  for (const s of all) if (s && isFinite(s.x) && !out.some(o => Math.hypot(o.x - s.x, o.z - s.z) < 0.15)) out.push({ x: s.x, z: s.z, yaw: s.yaw || 0, h: s.h || 0.47 }); return out; })();
+const seatClaims = new Map();      // who -> seat
+const seats = {
+  list: SEATS,
+  claim(s, who) { seatClaims.set(who, s); },
+  release(who) { seatClaims.delete(who); },
+  taken(s, who = 'me') {
+    for (const [w, o] of seatClaims) if (w !== who && Math.hypot(o.x - s.x, o.z - s.z) < 0.45) return true;
+    for (const c of cast) if (c.id !== who && Math.hypot(c.rag.root.x - s.x, c.rag.root.z - s.z) < 0.45) return true;
+    const ls = game.life && game.life.seats; if (ls) for (const o of ls) if (o.who && o.who !== who && Math.hypot(o.x - s.x, o.z - s.z) < 0.45) return true;
+    return false;
+  },
+};
+game.seats = seats;
 let mode = null;
 if (SEL.mode === 'hangry') mode = new Hangry(game);
 else if (SEL.mode === 'fling') mode = new Fling(game);
@@ -149,21 +167,21 @@ window.XM = { THREE, game, mode, cast, player, room, scene, renderer, camera, it
 const sitter = { t: 30 + Math.random() * 25, seat: null, sat: 0, for: 30 };
 function michaelSits(dt) {
   const m = who('michael'); if (!m || SEL.mode === 'fling' || !room.quiz || !room.quiz.seats) return;
-  if (m.down) { if (sitter.seat) { sitter.seat = null; m.seated = false; m.active = true; m.faceYaw = null; sitter.t = 40; } return; }
+  if (m.down) { if (sitter.seat) { sitter.seat = null; seats.release('michael'); m.seated = false; m.active = true; m.faceYaw = null; sitter.t = 40; } return; }
   if (!sitter.seat) {
     if ((sitter.t -= dt) > 0 || m.state !== 'idle' || !m.active || m.seated) return;
-    const h = room.quiz.host, free = room.quiz.seats.filter(s => !(h && Math.hypot(s.x - h.x, s.z - h.z) < 0.2) && cast.every(c => c === m || Math.hypot(c.rag.root.x - s.x, c.rag.root.z - s.z) > 0.5));
+    const h = room.quiz.host, free = room.quiz.seats.filter(s => !(h && Math.hypot(s.x - h.x, s.z - h.z) < 0.2) && !seats.taken(s, 'michael'));
     if (!free.length) { sitter.t = 15; return; }
-    sitter.seat = free[Math.floor(Math.random() * free.length)]; sitter.sat = 0; sitter.go = 0; sitter.for = 25 + Math.random() * 20; m.active = false; return;
+    sitter.seat = free[Math.floor(Math.random() * free.length)]; seats.claim(sitter.seat, 'michael'); sitter.sat = 0; sitter.go = 0; sitter.for = 25 + Math.random() * 20; m.active = false; return;
   }
   const s = sitter.seat;
-  if (!m.seated || m.glide) { sitter.go += dt; m.backTo(s.x, s.z, s.yaw, true); if (sitter.go > 30) { sitter.seat = null; m.active = true; sitter.t = 30; } return; }
+  if (!m.seated || m.glide) { sitter.go += dt; m.backTo(s.x, s.z, s.yaw, true); if (sitter.go > 30) { sitter.seat = null; seats.release('michael'); m.active = true; sitter.t = 30; } return; }
   m.faceYaw = s.yaw; sitter.sat += dt;
   if (sitter.sat > sitter.for && m.state === 'idle') {      // up again: out of the seat to the floor in front of it
     let x = s.x + Math.sin(s.yaw) * 0.7, z = s.z + Math.cos(s.yaw) * 0.7;
     if (room.nav) { const k = room.nav.nearestFree(x, z); if (k >= 0) { const c = room.nav.center(k); x = c.x; z = c.y; } }
     m.seated = false; m.faceYaw = null; m.glide = { x0: m.rag.root.x, z0: m.rag.root.z, x, z, y0: m.rag.yaw, yaw: s.yaw, t: 0, dur: 0.9 };
-    m.active = true; m.nextMove = 3; sitter.seat = null; sitter.t = 50 + Math.random() * 40;
+    m.active = true; m.nextMove = 3; sitter.seat = null; seats.release('michael'); sitter.t = 50 + Math.random() * 40;
   }
 }
 XM.michaelSits = sitter;
@@ -244,11 +262,15 @@ const touch = setupTouch({
   canvas: renderer.domElement,
   onUserGesture: () => initAudio(),
   onMove: (x, z) => { if (player.flatMode) { player.flatMove.x = x; player.flatMove.z = z; } },
-  onLook: (dx, dy) => { if (!player.flatMode || G.over) return; player.flatYaw -= dx; player.flatPitch = THREE.MathUtils.clamp(player.flatPitch - dy, -1.35, 1.35); },
-  onEat: () => { const h = player.flatHolder?.held; if (!h) return; if (h.def.cracker) { pullCracker(h); return; } player.flatEat(); },
-  onThrow: () => player.flatThrow(),
+  onLook: (dx, dy) => { if (!player.flatMode || G.over) return; const k = 1 / zoom.k; player.flatYaw -= dx * k; player.flatPitch = THREE.MathUtils.clamp(player.flatPitch - dy * k, -1.35, 1.35); },      // (zoomed in: finer looking)
+  onEat: () => { const h = player.flatHolder?.held; if (!h) return; if (mode && mode.give && mode.give(h)) return; if (h.def.cracker) { pullCracker(h); return; } player.flatEat(); },      // (Feed Nan: GIVE, by Nan)
+  onThrow: () => { if (SEL.mode === 'fling') { mode && mode.onGrabButton(); return; } player.flatThrow(); },
+  onGrab: () => mode && mode.onGrabButton && mode.onGrabButton(),
+  onJump: () => { if (player.jump()) sfx('boing', null, 0.4); },
+  onSit: () => toggleSit(),
+  onPinch: (k) => { zoom.goal = THREE.MathUtils.clamp(zoom.goal * k, 1, ZOOM_MAX); return zoom.goal > 1.05; },
   onEmote: () => {},
-  onZoom: () => false,
+  onZoom: (how) => { zoom.goal = how === 'in' ? Math.min(ZOOM_MAX, zoom.goal * 1.25) : how === 'out' ? Math.max(1, zoom.goal / 1.25) : zoom.goal > 1.05 ? 1 : ZOOM_MAX; if (zoom.goal < 1.04) zoom.goal = 1; return zoom.goal > 1.05; },
   onSprint: () => { player.sprint = !player.sprint; return player.sprint; },
   onTap: (x, y) => {
     if (!player.flatMode || G.over) return;
@@ -280,21 +302,52 @@ const touch = setupTouch({
     player.flatGrab(best);
   },
 });
+// ---------------- zoom (phone / computer): 🔍, the mouse wheel or a pinch narrows the view for a closer look ----------------
+const ZOOM_MAX = 2.5, zoom = { k: 1, goal: 1, base: 70 };
+function updateZoom(dt) {
+  if (renderer.xr.isPresenting) { zoom.goal = 1; }      // (a headset's view can't be narrowed: no zoom in VR)
+  zoom.k += (zoom.goal - zoom.k) * Math.min(1, dt * 8); if (Math.abs(zoom.k - zoom.goal) < 0.002) zoom.k = zoom.goal;
+  const fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(zoom.base / 2)) / zoom.k));
+  if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
+  player.zoomK = zoom.k;
+}
+// ---------------- sitting down: any free seat near you (SIT on a screen, A / X in VR); moving stands you up ----------------
+function nearSeat() {
+  let best = null, bd = 1.25;
+  for (const s of SEATS) { const d = Math.hypot(s.x - player.head.x, s.z - player.head.z); if (d < bd && Math.abs((room.floorAt ? room.floorAt(s.x, s.z) || 0 : 0) - (player.floorY || 0)) < 0.4 && !seats.taken(s, 'me')) { bd = d; best = s; } }
+  return best;
+}
+function lifeSeat(s) { const ls = game.life && game.life.seats; return ls ? ls.find(o => Math.hypot(o.x - s.x, o.z - s.z) < 0.15) : null; }
+function toggleSit() {
+  if (G.over || SEL.mode === 'fling') return;
+  if (player.seated) { player.standUp(); return; }
+  const s = nearSeat(); if (!s) { touch.hint('No free seat here'); return; }
+  seats.claim(s, 'me'); const ls = lifeSeat(s); if (ls && !ls.who) ls.who = 'me';
+  player.sitAt(s); sfx('thud', null, 0.3);
+}
+player.onStand = (s) => { seats.release('me'); const ls = lifeSeat(s); if (ls && ls.who === 'me') ls.who = null; };
+player.onSitButton = () => toggleSit();
 function updateTouchUI() {
   const held = player.flatHolder?.held, eat = document.getElementById('btn-eat');
   if (!eat) return;
-  const label = !held ? 'EAT' : held.def.cracker ? 'PULL' : held.def.drink ? 'DRINK' : held.def.prop ? '—' : 'EAT';
+  if (SEL.mode !== 'fling') touch.setSit(!!nearSeat(), player.seated);
+  const give = held && mode && mode.canGive && mode.canGive(held);
+  const label = !held ? 'EAT' : give ? 'GIVE' : held.def.cracker ? 'PULL' : held.def.drink ? 'DRINK' : held.def.prop ? '—' : 'EAT';
   if (eat.textContent !== label) eat.textContent = label;
   const off = !held || (!!held.def.prop && !held.def.cracker);      // (a real true/false: toggle('off', undefined) flips the class every frame, which made EAT flicker)
   if (eat.classList.contains('off') !== off) eat.classList.toggle('off', off);
   document.getElementById('btn-throw')?.classList.toggle('off', !held);
+  // EAT only when you're holding something you can eat (or drink, or pull); THROW only when you're holding something
+  const noEat = off || !!held.def.veg, noThrow = !held, B = document.body.classList;
+  if (B.contains('ui-noeat') !== noEat) B.toggle('ui-noeat', noEat); if (B.contains('ui-nothrow') !== noThrow) B.toggle('ui-nothrow', noThrow);
 }
 // keyboard on a computer: WASD / arrows to walk (touch.js), E eat, F / space throw, mouse drag to look
 function startFlat() {
   initAudio();
   document.body.classList.add('flat', 'playing');
   player.enterFlat();
-  touch.show(true);
+  touch.show(true); touch.setZoomAvailable(SEL.mode !== 'fling', false);
+  document.body.classList.toggle('ui-fling', SEL.mode === 'fling');      // (Fling the Family: just GRAB / THROW, JUMP and SPRINT)
   hud.show(true);
   mode && mode.start && mode.start();
 }
@@ -323,20 +376,29 @@ const vrBtn = document.getElementById('enter-vr');
 document.getElementById('play-flat').addEventListener('click', () => { document.getElementById('ready-screen').hidden = true; startFlat(); });
 if (vrBtn) vrBtn.addEventListener('click', () => { document.getElementById('ready-screen').hidden = true; });
 
+game.touch = touch;
+function fovSetting() { let f = 80; try { const v = +localStorage.getItem('xm_fov'); if (v >= 60 && v <= 100) f = v; } catch (e) {} return f; }
 function fitCamera() {
   const aspect = window.innerWidth / window.innerHeight; camera.aspect = aspect;
-  const hHalf = Math.tan(THREE.MathUtils.degToRad(37.5));
-  camera.fov = THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(2 * Math.atan(hHalf / aspect)), 60, 100);
+  // the field of view (pause menu: VIEW WIDTH, 60-100°, saved): the vertical angle on a landscape screen; a phone held
+  // upright gets more (it's narrow), so it still sees a good width
+  const F = fovSetting();
+  zoom.base = aspect < 1 ? THREE.MathUtils.clamp(F + 25 * (1 - aspect) / 0.55, F, 110) : F;
+  camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(zoom.base / 2)) / zoom.k));
   camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight);
 }
 fitCamera(); window.addEventListener('resize', fitCamera);
 
 // ---------------- pause & the end ----------------
 let paused = false;
-function setPaused(on) { paused = on; document.body.classList.toggle('paused', on); hud.pause(on, { where: () => ({ hangry: '🍫 Feed Nan', fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode] + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, restart: () => location.reload(), menu: () => { location.href = location.pathname; }, mute: (m) => setMuted(m) }); }
+// RESTART / PLAY AGAIN: straight back into the same game (same person, house and game; developer mode kept, it's in this
+// tab's sessionStorage). MENU: back to the menu on the what-to-play screen, your picks remembered (never starts by itself)
+function replay() { location.href = location.pathname + `?go=1&me=${encodeURIComponent(SEL.me)}&place=${encodeURIComponent(SEL.place)}&mode=${encodeURIComponent(SEL.mode)}`; }
+function toMenu() { try { sessionStorage.removeItem('xm_dev'); } catch (e) {} location.href = location.pathname + '?at=what'; }
+function setPaused(on) { paused = on; document.body.classList.toggle('paused', on); hud.pause(on, { where: () => ({ hangry: '🍫 Feed Nan', fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode] + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, fov: (v) => { if (v != null) { try { localStorage.setItem('xm_fov', String(v)); } catch (e) {} fitCamera(); } return fovSetting(); }, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
 function gameOver(title, lines) {
   if (G.over) return; G.over = true;
-  hud.result(title, lines, { again: () => location.reload(), menu: () => { location.href = location.pathname; } });
+  hud.result(title, lines, { again: () => replay(), menu: () => toMenu() });
   sfx('victory', null, 1);
 }
 
@@ -364,6 +426,7 @@ function frame(simDt) {
     if (teddy) teddy.update(dt);
     renderer.render(scene, menuCam); return;
   }
+  if (player.flatMode) updateZoom(dt);
   player.update(dt, G.time); player.updateFace(dt);
   for (const h of player.flatMode ? [player.flatHolder] : player.hands) { const it = h && h.held; if (!it || it.dead) continue; if (mouthGap(it) < TUNING.mouthRadius) bite(it, h); }
   items.update(dt);
