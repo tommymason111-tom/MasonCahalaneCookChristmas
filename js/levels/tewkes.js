@@ -329,7 +329,7 @@ export function buildTewkesRoad(scene) {
     const fA = room.floorAt, iA = room.indoors, rA = room.inRoam; room.floorAt = (x, z) => fA(x / SC, z / SC); room.indoors = (x, z) => iA(x / SC, z / SC); room.inRoam = rA;      // (roamArea's rects are scaled already)
     for (const b of H.doorBlocks || []) sp(b);
     room.nav = new NavGrid(room); room.blockers.push(...(H.doorBlocks || [])); const tsp = room.nav.sampleSpots(160).filter(q => room.inRoam(q.x, q.y)); room.tommySpots = (tsp.length >= 6 ? tsp : room.nav.sampleSpots(400).filter(q => room.inRoam(q.x, q.y))).slice(0, 40);
-    room.scale = SC; room.world = world; }
+    room.scale = SC; G.scale = SC; room.world = world; }
   room.loose = looseList;
   wireDoors(room, [...(H.doors || []), ...(RM.doors || []), ...(G.doors || [])]);
   for (const d of room.doors) { const f0 = d.follow.bind(d); d.follow = (p) => f0({ x: p.x / SC, y: p.y, z: p.z / SC }); }   // (a hand in VR is in world space; the door's hinge is in the scaled group's)

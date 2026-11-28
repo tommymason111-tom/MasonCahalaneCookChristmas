@@ -16,6 +16,7 @@ import * as THREE from 'three';
 import * as TX from './tewkes_tex.js';
 import { nissan } from './nissan.js';
 import { SwingDoor } from './sandybay_garden.js';
+import { LidHinge } from './tewkes_open.js';
 import { stick, rnd, BULBS, backing } from './tewkes_props.js';
 import { part, sph, merge, vcLambert } from '../geo.js';
 import { DECKH, W, XDK, E, ZPN, ZDN, ZN, ZST, ZLF, ZF, XHW, LW, XPE, XPW, ZPAVE, LAWN, POND, BBQ, WOOD, STRIP, MSHED, GATEZ, STEPS } from './tewkes_plan.js';
@@ -95,7 +96,8 @@ export function buildGarden(C, H) {
     const bench = new THREE.Mesh(merge(parts), vcLambert); const pivot = new THREE.Group(); pivot.position.set(sx, TOPY, sz); pivot.add(bench); C.scene.add(pivot); bench.castShadow = true; bench.userData.keep = true; pivot.userData.keep = true;
     out.swing = pivot;
     k.blockers.push({ x0: sx - 0.7, x1: sx + 0.7, z0: sz - HL - 0.06, z1: sz + HL + 0.06, y1: 2.0 });
-    for (let i = 0; i < 3; i++) k.seats.push({ x: sx - 0.1, z: sz - 0.6 + i * 0.6, yaw: -PI / 2, h: Y + 0.6 }); }
+    out.swingSeats = []; out.swingL = TOPY - (Y + 0.585);      // (the seats sit on the cushions, and move with the swing as it sways: see out.update)
+    for (let i = 0; i < 3; i++) { const st = { x: sx + 0.03, z: sz - 0.6 + i * 0.6, yaw: -PI / 2, h: 0.585 }; k.seats.push(st); out.swingSeats.push(st); } }      // (h is above the floor there: the deck's already 0.2 up)
   // THE SHELTER: the awning pulled out from the garden room over the back of the deck (grey canvas, two arms, a front bar)
   { const ax0 = XDK + 0.08, ax1 = XDK + 2.4, z0 = ZPN + 0.12, z1 = ZDN - 0.1, y0 = 2.38, y1 = 2.05, len = Math.hypot(ax1 - ax0, y0 - y1), ang = Math.atan2(y0 - y1, ax1 - ax0);
     k.box(0.18, 0.18, z1 - z0 + 0.1, XDK + 0.16, y0 + 0.03, (z0 + z1) / 2, 0xe8e8e6);
@@ -168,8 +170,14 @@ export function buildGarden(C, H) {
       hang(bx0 + 1.5, BH + 0.65, new THREE.BoxGeometry(0.04, 0.2, 0.02), 0xc62828, [0, 0, 0.15]);                                                                   // pliers
       R(bx0 + 0.1, z0 + T, bx1 - 0.1, z0 + T + 0.18, 0.02, BH + 1.05, WOODC);                                                                                     // the shelf over it: jars of screws and nails
       for (let i = 0; i < 9; i++) loose('object', i % 2 ? 'a jar of nails' : 'a jar of screws', 0.5, () => { const x = bx0 + 0.2 + i * 0.17; k.cyl(0.04, 0.04, 0.1, x, BH + 1.11, z0 + T + 0.09, 0xd8e4ea, 10); k.cyl(0.041, 0.041, 0.02, x, BH + 1.17, z0 + T + 0.09, [0xc62828, 0x2e5a2a, 0xd4af37][i % 3], 10); k.cyl(0.032, 0.032, 0.05, x, BH + 1.085, z0 + T + 0.09, 0x8a8478, 8); });
-      loose('object', "Grandad's toolbox", 4.5, () => { const tx = bx1 - 0.35, tz = bz0 + 0.3; k.box(0.45, 0.2, 0.22, tx, BH + 0.1, tz, 0xb01e24); k.box(0.46, 0.03, 0.23, tx, BH + 0.215, tz, 0x8a1418); k.box(0.2, 0.03, 0.03, tx, BH + 0.25, tz, 0x2a2a2a);
-        k.label('R. COOK', 0.2, 0.06, [tx, BH + 0.11, tz + 0.112], [0, 0, 0], { bg: '#b01e24', fg: '#f4ecd8', border: null, size: 60 }); });   // his toolbox: R. COOK painted on it
+      { const tx = bx1 - 0.35, tz = bz0 + 0.3, RD = 0xb01e24;      // his toolbox: R. COOK painted on it. The lid lifts: his spanners, screwdrivers, a tape and a pencil in the tray
+        k.box(0.45, 0.012, 0.22, tx, BH + 0.006, tz, RD); for (const sz of [-1, 1]) k.box(0.45, 0.2, 0.012, tx, BH + 0.1, tz + sz * 0.104, RD); for (const sx of [-1, 1]) k.box(0.012, 0.2, 0.22, tx + sx * 0.219, BH + 0.1, tz, RD);
+        k.box(0.42, 0.006, 0.19, tx, BH + 0.14, tz, 0x8a1418); for (let i = 0; i < 5; i++) k.box(0.2 - i * 0.02, 0.008, 0.018, tx - 0.08, BH + 0.148, tz - 0.07 + i * 0.03, 0xb0b4b8);
+        for (let i = 0; i < 3; i++) { k.cyl(0.012, 0.012, 0.09, tx + 0.06 + i * 0.035, BH + 0.153, tz + 0.02, [0xc62828, 0xffd400, 0x2a6ab8][i], 6); } k.box(0.07, 0.04, 0.07, tx + 0.15, BH + 0.163, tz - 0.05, 0xffd400); k.cyl(0.004, 0.004, 0.15, tx + 0.1, BH + 0.148, tz + 0.07, 0x2a6a2a, 5);
+        k.blockers.push({ x0: tx - 0.23, x1: tx + 0.23, z0: tz - 0.11, z1: tz + 0.11, y1: BH + 0.2 });
+        k.label('R. COOK', 0.2, 0.06, [tx, BH + 0.1, tz + 0.112], [0, 0, 0], { bg: '#b01e24', fg: '#f4ecd8', border: null, size: 60 });
+        (out.doors = out.doors || []).push(new LidHinge(C.scene, { name: "Grandad's toolbox", hinge: [tx, BH + 0.2, tz - 0.11], w: 0.46, d: 0.23, open: 1.9,
+          build: (add) => { add(new THREE.BoxGeometry(0.46, 0.03, 0.23), 0x8a1418, [0, 0.015, 0.115]); add(new THREE.BoxGeometry(0.2, 0.025, 0.03), 0x2a2a2a, [0, 0.045, 0.115]); for (const sx of [-1, 1]) add(new THREE.BoxGeometry(0.03, 0.04, 0.012), 0xc8c8cc, [sx * 0.15, 0.0, 0.232]); } })); }
       loose('object', "Grandad's drill", 1.6, () => { const dx0 = bx0 + 0.55, dz0 = bz0 + 0.3, r = [0, 0.5, 0], sn = Math.sin(0.5), cs = Math.cos(0.5), at = (lz) => [dx0 + sn * lz, dz0 + cs * lz]; k.box(0.08, 0.06, 0.12, dx0, BH + 0.03, dz0, 0x1a1a1a, { rot: r });     // the battery, the grip, the body, the chuck and bit
         k.box(0.05, 0.16, 0.06, dx0, BH + 0.14, dz0, 0x2a6ab8, { rot: r }); k.box(0.07, 0.08, 0.2, ...((p) => [p[0], BH + 0.25, p[1]])(at(0.05)), 0x2a6ab8, { rot: r }); k.box(0.02, 0.03, 0.02, ...((p) => [p[0], BH + 0.19, p[1]])(at(0.03)), 0x1a1a1a, { rot: r });
         { const [px, pz] = at(0.17), g = new THREE.CylinderGeometry(0.022, 0.026, 0.05, 10); g.rotateX(PI / 2); g.rotateY(0.5); k.parts.push(part(g, 0x2a2a2a, [px, BH + 0.25, pz])); const [qx, qz] = at(0.22), g2 = new THREE.CylinderGeometry(0.004, 0.004, 0.06, 6); g2.rotateX(PI / 2); g2.rotateY(0.5); k.parts.push(part(g2, 0xb0b4b8, [qx, BH + 0.25, qz])); } });   // the drill
@@ -282,7 +290,11 @@ export function buildGarden(C, H) {
   // ======================================================== WHAT'S INDOORS OUT HERE (the sheds), the fish swimming
   const IN = [[WOOD.x0, WOOD.z0, WOOD.x1, WOOD.z1], [MSHED.x0, MSHED.z0, MSHED.x1, MSHED.z1]];
   out.indoors = (x, z) => IN.some(([a, b, c, d]) => x > a && x < c && z > b && z < d);
-  out.update = (dt, t) => { if (out.swing) out.swing.rotation.z = Math.sin(t * 0.9) * 0.035; for (const f of out.fish) { const a = t * f.sp + f.ph; f.m.position.set(f.cx + Math.cos(a) * f.r * 1.6, 0.3, f.cz + Math.sin(a) * f.r); f.m.rotation.y = -a - PI / 2 * (f.sp > 0 ? 1 : -1) + PI; } };
+  let swDx = 0;
+  out.update = (dt, t) => { if (out.swing) { const an = Math.sin(t * 0.9) * 0.035; out.swing.rotation.z = an;
+      // the seats ride with the bench (in the world's own units: the level is scaled across the ground by room.scale), and so does whoever's sat on it
+      const S = out.scale || 1, dx = Math.sin(an) * out.swingL * S, dd = dx - swDx; swDx = dx; const cast = (typeof window !== 'undefined' && window.XM && window.XM.cast) || [];
+      for (const st of out.swingSeats) { if (st.x0 == null) st.x0 = st.x; st.x = st.x0 + dx; for (const c of cast) { const r = c.rag && c.rag.root; if (r && c.seated && !c.glide && Math.abs(r.x - st.x + dd) < 0.3 && Math.abs(r.z - st.z) < 0.3) r.x += dd; } } } for (const f of out.fish) { const a = t * f.sp + f.ph; f.m.position.set(f.cx + Math.cos(a) * f.r * 1.6, 0.3, f.cz + Math.sin(a) * f.r); f.m.rotation.y = -a - PI / 2 * (f.sp > 0 ? 1 : -1) + PI; } };
   return out;
 }
 const EAVE_ = () => 2.5;

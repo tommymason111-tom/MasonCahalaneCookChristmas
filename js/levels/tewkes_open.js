@@ -1,0 +1,173 @@
+// Tewkes Road: THINGS THAT OPEN. Cupboard doors on their hinges, drawers that slide out, a lid that lifts; each its own
+// little mesh (like the doors in sandybay_garden.js: tap / click to open or shut, grab the handle in VR and pull), and
+// what's inside them merged in with the room (plates, tins, towels, clothes on a rail...): nothing opens on to a blank box.
+// A cupboard left open swings itself shut after a while (so nobody's left walking into an open door all evening).
+//   cabDoor(scene, o)   a side-hinged leaf (o: name, hinge [x, y, z], along [ax, az] (hinge -> the far edge), out [ox, oz]
+//                       (the way it opens), w, h, t, col, panel, knob)
+//   SlideDrawer         a drawer: its front at `at` (the middle of the front's face), sliding out along `out`
+//   LidHinge            a lid hinged along its back edge (the toolbox)
+import * as THREE from 'three';
+import { SwingDoor } from './sandybay_garden.js';
+import { part, merge, vcLambert } from '../geo.js';
+
+const _r = new THREE.Ray(), _m = new THREE.Matrix4(), _v = new THREE.Vector3(), _b = new THREE.Box3();
+const AUTO = 25;      // (seconds an untouched cupboard stays open)
+
+// a cupboard door: a SwingDoor that eases and closes itself after a while
+export class CabDoor extends SwingDoor {
+  constructor(scene, o) { super(scene, o); this.speed = o.speed ?? 6; this.openT = 0; }
+  update(dt) {
+    if (!this.drag) { const d = this.target - this.angle; if (Math.abs(d) > 1e-4) { this.angle += d * Math.min(1, dt * this.speed); this.group.rotation.y = this.angle; } }
+    if (this.isOpen && !this.drag) { if ((this.openT += dt) > AUTO) { this.close(); this.openT = 0; } } else this.openT = 0;
+  }
+}
+
+export function cabDoor(scene, { name = 'a cupboard', hinge, along, out, w, h, t = 0.02, col = 0xeee6cc, panel = 0xe2d9bc, knob = 0x1a1a1a, glass = null, look = 'shaker', open = 1.7, build = null, handleAt = null }) {
+  const closed = Math.atan2(-along[1], along[0]);
+  // which way round it swings: the far edge heads toward `out`
+  const s = (-Math.sin(closed) * out[0] - Math.cos(closed) * out[1]) > 0 ? 1 : -1;
+  // the leaf's own +z must face out when shut (its knob side): with a hinge on the right the leaf is flipped, so the knob goes on -z
+  const fz = (Math.sin(closed) * out[0] + Math.cos(closed) * out[1]) >= 0 ? 1 : -1;
+  const door = new CabDoor(scene, { name, hinge, w, h, t, closed, open: closed + s * open, handle: handleAt ? [handleAt[0], handleAt[1], fz * handleAt[2]] : [w - 0.05, h / 2, fz * 0.04], glass,
+    build: (add) => { if (build) return build(add, fz);
+      add(new THREE.BoxGeometry(w - 0.004, h, t), col, [w / 2, h / 2, 0]);
+      if (look === 'shaker') { const ins = 0.065; add(new THREE.BoxGeometry(w - ins * 2, h - ins * 2, 0.004), panel, [w / 2, h / 2, fz * (t / 2 + 0.001)]);
+        for (let j = 1; j < Math.round((w - 0.14) / 0.06); j++) add(new THREE.BoxGeometry(0.004, h - ins * 2 - 0.02, 0.003), 0xd8d0b6, [0.07 + j * 0.06, h / 2, fz * (t / 2 + 0.003)]); }
+      else if (look === 'panel') { for (const yy of [0.25, 0.75]) add(new THREE.BoxGeometry(w - 0.1, h * 0.4, 0.006), panel, [w / 2, h * yy, fz * (t / 2 + 0.002)]); }
+      const ky = h > 1.2 ? h * 0.48 : (h > 0.5 ? h - 0.1 : h / 2);
+      add(new THREE.CylinderGeometry(0.012, 0.012, 0.04, 8), knob, [w - 0.05, ky, fz * (t / 2 + 0.02)], [Math.PI / 2, 0, 0]);
+      add(new THREE.SphereGeometry(0.02, 8, 6), knob, [w - 0.05, ky, fz * (t / 2 + 0.042)]);
+      add(new THREE.BoxGeometry(0.01, 0.06, 0.012), 0x9a9ea2, [0.004, h * 0.15, 0]); add(new THREE.BoxGeometry(0.01, 0.06, 0.012), 0x9a9ea2, [0.004, h * 0.85, 0]);      // the hinges
+    } });
+  door.fz = fz; return door;
+}
+
+// a drawer: built in its own frame (x across, y up, z out: the front's face at z = 0, the box behind it to z = -d)
+export class SlideDrawer {
+  constructor(scene, { name = 'a drawer', at, out, w, h, d = 0.45, travel = null, col = 0xeee6cc, panel = 0xe2d9bc, knob = 0x1a1a1a, contents = null, look = 'shaker' }) {
+    this.name = name; this.w = w; this.h = h; this.d = d; this.travel = travel ?? d * 0.75; this.drag = null; this.t = 0; this.target = 0; this.openT = 0;
+    this.x0 = at[0]; this.y0 = at[1]; this.z0 = at[2]; this.ox = out[0]; this.oz = out[1];
+    const parts = [], add = (g, c, p, r = [0, 0, 0]) => parts.push(part(g, c, p, r));
+    add(new THREE.BoxGeometry(w - 0.006, h - 0.006, 0.02), col, [0, 0, -0.01]);
+    if (look === 'shaker') add(new THREE.BoxGeometry(w - 0.09, h - 0.07, 0.004), panel, [0, 0, 0.001]);
+    add(new THREE.CylinderGeometry(0.012, 0.012, 0.04, 8), knob, [0, h > 0.3 ? h / 2 - 0.08 : 0, 0.02], [Math.PI / 2, 0, 0]); add(new THREE.SphereGeometry(0.02, 8, 6), knob, [0, h > 0.3 ? h / 2 - 0.08 : 0, 0.042]);
+    // the box: a floor, two sides, a back (the top's open), pale inside
+    const bh = Math.max(0.06, h - 0.05), by = -h / 2 + 0.02 + bh / 2, IN = 0xf4ecd8;
+    add(new THREE.BoxGeometry(w - 0.05, 0.012, d - 0.03), IN, [0, -h / 2 + 0.026, -0.02 - (d - 0.03) / 2]);
+    for (const sx of [-1, 1]) add(new THREE.BoxGeometry(0.012, bh, d - 0.03), IN, [sx * (w / 2 - 0.031), by, -0.02 - (d - 0.03) / 2]);
+    add(new THREE.BoxGeometry(w - 0.05, bh, 0.012), IN, [0, by, -d + 0.016]);
+    if (contents) contents(add, { w: w - 0.07, d: d - 0.06, y: -h / 2 + 0.032, zc: -0.02 - (d - 0.03) / 2, h: bh });
+    this.group = new THREE.Group(); this.group.position.set(...at); this.group.rotation.y = Math.atan2(out[0], out[1]); scene.add(this.group);
+    const mesh = new THREE.Mesh(merge(parts), vcLambert); mesh.castShadow = true; this.group.add(mesh);
+    this.handleL = new THREE.Vector3(0, h > 0.3 ? h / 2 - 0.08 : 0, 0.04);
+  }
+  get isOpen() { return this.t > 0.1; }
+  get angle() { return this.t; } get closed() { return 0; }
+  toggle() { this.target = this.target > 0.5 ? 0 : 1; return this; }
+  open() { this.target = 1; } close() { this.target = 0; }
+  handle() { return this.group.localToWorld(_v.copy(this.handleL)).clone(); }
+  rayHit(ray) {
+    this.group.updateMatrixWorld(true); _r.copy(ray).applyMatrix4(_m.copy(this.group.matrixWorld).invert());
+    _b.min.set(-this.w / 2, -this.h / 2, -0.03); _b.max.set(this.w / 2, this.h / 2, 0.05);
+    const p = _r.intersectBox(_b, _v); return p ? p.applyMatrix4(this.group.matrixWorld).distanceTo(ray.origin) : Infinity;
+  }
+  place() { const s = this.t * this.travel; this.group.position.set(this.x0 + this.ox * s, this.y0, this.z0 + this.oz * s); }
+  update(dt) {
+    if (!this.drag) { const d = this.target - this.t; if (Math.abs(d) > 1e-4) { this.t += d * Math.min(1, dt * 8); this.place(); } }
+    if (this.isOpen && !this.drag) { if ((this.openT += dt) > AUTO) { this.close(); this.openT = 0; } } else this.openT = 0;
+  }
+  follow(p) { const s = ((p.x - this.x0) * this.ox + (p.z - this.z0) * this.oz) / this.travel; this.t = this.target = Math.max(0, Math.min(1, s)); this.place(); }
+}
+
+// a lid hinged along its back edge: built in its own frame (x across, z from the hinge forward, y up); opens upward
+export class LidHinge {
+  constructor(scene, { name = 'a lid', hinge, yaw = 0, w, d, build, open = 1.9 }) {
+    this.name = name; this.w = w; this.d = d; this.drag = null; this.angle = 0; this.target = 0; this.openA = -open; this.closedA = 0;
+    const parts = [], add = (g, c, p, r = [0, 0, 0]) => parts.push(part(g, c, p, r)); build(add);
+    this.group = new THREE.Group(); this.group.position.set(...hinge); this.group.rotation.order = 'YXZ'; this.group.rotation.y = yaw; scene.add(this.group);
+    this.pivot = new THREE.Group(); this.group.add(this.pivot);
+    const mesh = new THREE.Mesh(merge(parts), vcLambert); mesh.castShadow = true; this.pivot.add(mesh);
+    this.handleL = new THREE.Vector3(0, 0.03, d);
+  }
+  get closed() { return 0; }
+  get isOpen() { return this.angle < -0.15; }
+  toggle() { this.target = this.target < -0.5 ? 0 : this.openA; return this; }
+  open() { this.target = this.openA; } close() { this.target = 0; }
+  handle() { return this.pivot.localToWorld(_v.copy(this.handleL)).clone(); }
+  rayHit(ray) {
+    this.pivot.updateMatrixWorld(true); _r.copy(ray).applyMatrix4(_m.copy(this.pivot.matrixWorld).invert());
+    _b.min.set(-this.w / 2 - 0.02, -0.02, -0.02); _b.max.set(this.w / 2 + 0.02, 0.08, this.d + 0.03);
+    const p = _r.intersectBox(_b, _v); return p ? p.applyMatrix4(this.pivot.matrixWorld).distanceTo(ray.origin) : Infinity;
+  }
+  update(dt) { if (this.drag) return; const d = this.target - this.angle; if (Math.abs(d) > 1e-4) { this.angle += d * Math.min(1, dt * 6); this.pivot.rotation.x = this.angle; } }
+  follow(p) { this.group.updateMatrixWorld(true); _v.set(p.x, p.y, p.z); if (this.group.parent) this.group.parent.localToWorld(_v); const l = this.group.worldToLocal(_v); const a = -Math.atan2(l.y, Math.max(0.01, l.z)); this.angle = this.target = Math.max(this.openA, Math.min(0, a)); this.pivot.rotation.x = this.angle; }
+}
+
+// ---------------------------------------------------------------- what's inside (a few deterministic "random" picks)
+let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+// stock a shelf: x across (a0..a1) along the run, at height y, from the back (zb) to the front (zf) of the shelf, in world
+// coordinates. axis: 'x' (a run along x: the shelf's depth is along z) or 'z'. kind: 'pans' | 'crockery' | 'food' | 'glass' | 'towels' | 'tins'
+export function stock(k, axis, a0, a1, y, zb, zf, kind) {
+  const P = (a, dz) => axis === 'x' ? [a, zb + (zf - zb) * dz] : [zb + (zf - zb) * dz, a];
+  const box = (w, h, d, a, yy, dz, c) => { const [x, z] = P(a, dz); axis === 'x' ? k.box(w, h, d, x, yy, z, c) : k.box(d, h, w, x, yy, z, c); };
+  const cyl = (r0, r1, h, a, yy, dz, c, s = 12) => { const [x, z] = P(a, dz); k.cyl(r0, r1, h, x, yy, z, c, s); };
+  const len = a1 - a0; let a = a0 + 0.06;
+  const next = (w) => { const p = a + w / 2; a += w + 0.025; return p <= a1 - w / 2 ? p : null; };
+  for (let i = 0; i < 12; i++) {
+    const r = rnd();
+    if (kind === 'crockery') {
+      if (r < 0.4) { const p = next(0.24); if (p == null) break; for (let j = 0; j < 6; j++) cyl(0.11, 0.1, 0.012, p, y + 0.008 + j * 0.016, 0.45, j % 2 ? 0xf4f4f0 : 0xeeeee8, 16); }        // a stack of plates
+      else if (r < 0.65) { const p = next(0.16); if (p == null) break; for (let j = 0; j < 3; j++) cyl(0.075, 0.045, 0.05, p, y + 0.026 + j * 0.03, 0.4, 0xf4f0e6, 14); }                          // bowls
+      else if (r < 0.85) { const p = next(0.2); if (p == null) break; for (let j = 0; j < 2; j++) for (const dz of [0.3, 0.65]) cyl(0.04, 0.035, 0.09, p - 0.05 + j * 0.1, y + 0.045, dz, [0xf4f4f4, 0xc62828, 0x1e5aa8, 0xffd84a][(i + j) % 4], 10); }     // mugs
+      else { const p = next(0.18); if (p == null) break; for (let j = 0; j < 3; j++) cyl(0.035, 0.03, 0.12, p - 0.06 + j * 0.06, y + 0.06, 0.55, 0xd8e8ee, 10); }                                 // glasses
+    } else if (kind === 'food') {
+      if (r < 0.35) { const p = next(0.08); if (p == null) break; const c = [0xd8a020, 0xc62828, 0x2e7d32, 0x1e5aa8][i % 4]; box(0.07, 0.28, 0.2, p, y + 0.14, 0.5, c); box(0.05, 0.1, 0.002, p, y + 0.17, 0.5, 0xfff8e8); }   // cereal boxes
+      else if (r < 0.7) { const p = next(0.18); if (p == null) break; for (let j = 0; j < 4; j++) cyl(0.037, 0.037, 0.11, p - 0.045 + (j % 2) * 0.09, y + 0.055, 0.35 + Math.floor(j / 2) * 0.3, [0xc62828, 0x2e7d32, 0xd8a020, 0x1e5aa8][(i + j) % 4], 12); }   // tins
+      else if (r < 0.85) { const p = next(0.12); if (p == null) break; cyl(0.04, 0.045, 0.22, p, y + 0.11, 0.5, [0x6a3a1a, 0xd8c060, 0x2a5a2a][i % 3], 10); cyl(0.02, 0.02, 0.03, p, y + 0.235, 0.5, 0xc62828, 8); }   // bottles: vinegar, oil
+      else { const p = next(0.16); if (p == null) break; box(0.14, 0.1, 0.1, p, y + 0.05, 0.5, 0xf4f0e6); box(0.145, 0.03, 0.105, p, y + 0.11, 0.5, 0xc62828); }                                      // a tea caddy
+    } else if (kind === 'pans') {
+      if (r < 0.5) { const p = next(0.3); if (p == null) break; cyl(0.13, 0.12, 0.09, p, y + 0.045, 0.45, 0x8a8e92, 18); cyl(0.115, 0.115, 0.004, p, y + 0.092, 0.45, 0x5a5e62, 18); cyl(0.11, 0.1, 0.07, p, y + 0.13, 0.45, 0x9a9ea2, 16); }   // nested saucepans
+      else if (r < 0.75) { const p = next(0.32); if (p == null) break; cyl(0.15, 0.14, 0.05, p, y + 0.025, 0.5, 0x2a2a2a, 18); }                      // a frying pan
+      else { const p = next(0.36); if (p == null) break; box(0.34, 0.06, 0.26, p, y + 0.03, 0.5, 0x6a6e72); box(0.3, 0.004, 0.22, p, y + 0.062, 0.5, 0x3a3a3c); }     // the roasting tin
+    } else if (kind === 'towels') {
+      const p = next(0.3); if (p == null) break; for (let j = 0; j < 4; j++) box(0.28, 0.05, 0.22, p, y + 0.026 + j * 0.052, 0.5, [0xf4f0e8, 0xe8b8c8, 0xa8c8e0, 0xf4f0e8][(i + j) % 4]);
+    } else if (kind === 'toiletries') {
+      const p = next(0.06); if (p == null) break; const h = 0.1 + r * 0.08; cyl(0.025, 0.028, h, p, y + h / 2, 0.5, [0xf4f4f0, 0x2a6ab8, 0xf0c8d8, 0xff8a1a, 0x2e7d32][i % 5], 10); cyl(0.012, 0.016, 0.025, p, y + h + 0.012, 0.5, 0x2a2a2a, 8);
+    } else if (kind === 'tins') {
+      const p = next(0.1); if (p == null) break; cyl(0.045, 0.045, 0.14 + (i % 2) * 0.06, p, y + 0.07 + (i % 2) * 0.03, 0.5, [0x6a3a1a, 0xf4f4f0, 0x2a6ab8, 0xc62828][i % 4], 12);
+    } else if (kind === 'linen') {
+      const p = next(0.34); if (p == null) break; for (let j = 0; j < 5; j++) box(0.32, 0.04, 0.26, p, y + 0.021 + j * 0.042, 0.5, [0xf8f4f0, 0xe8d8e8, 0xd8e4f0, 0xf4e8d8][(i + j) % 4]);
+    } else if (kind === 'shoes') {
+      const p = next(0.22); if (p == null) break; for (const dx of [-0.05, 0.05]) { box(0.08, 0.03, 0.24, p + dx, y + 0.015, 0.55, [0x2a1a10, 0x1a1a1a, 0x6a3a1a, 0xc8a080][i % 4]); box(0.075, 0.05, 0.11, p + dx, y + 0.05, 0.62, [0x3a2414, 0x2a2a2a, 0x7a4a2a, 0xd8b090][i % 4]); }
+    }
+  }
+}
+// clothes on a rail: a chrome rail from a0 to a1 at height y, the hangers and clothes hanging toward the floor
+export function rail(k, axis, a0, a1, y, c, cols = [0x2a3a5a, 0xc62828, 0xf4f0e6, 0x3a3a3a, 0x8a6a9a, 0x2e7d32, 0xe8b8c8, 0x6a8ab8]) {
+  const len = a1 - a0, g = new THREE.CylinderGeometry(0.012, 0.012, len, 8); g.rotateZ(Math.PI / 2); if (axis === 'z') g.rotateY(Math.PI / 2);
+  k.parts.push(part(g, 0xc8ccd0, axis === 'x' ? [(a0 + a1) / 2, y, c] : [c, y, (a0 + a1) / 2]));
+  const n = Math.floor(len / 0.075);
+  for (let i = 0; i < n; i++) { const a = a0 + 0.04 + i * (len - 0.08) / Math.max(1, n - 1), col = cols[(i * 5) % cols.length], L = 0.6 + ((i * 7) % 5) * 0.12, W = 0.42;
+    const gg = new THREE.BoxGeometry(axis === 'x' ? 0.03 : W, L, axis === 'x' ? W : 0.03); k.parts.push(part(gg, col, axis === 'x' ? [a, y - 0.06 - L / 2, c] : [c, y - 0.06 - L / 2, a]));
+    const hg = new THREE.BoxGeometry(axis === 'x' ? 0.01 : 0.4, 0.012, axis === 'x' ? 0.4 : 0.01); k.parts.push(part(hg, 0x8a6a42, axis === 'x' ? [a, y - 0.04, c] : [c, y - 0.04, a])); }
+}
+
+// ---------------------------------------------------------------- fitted furniture that opens
+// a hollow carcass in a run's own terms: `fb` the back's plane, `dir` the way the front faces, a along the run (a0..a1),
+// from y0 to y1, `depth` deep. Shelves at the heights given. Returns nothing (all merged)
+export function hollow(k, axis, fb, dir, a0, a1, y0, y1, depth, { col = 0xf8f8f4, inside = 0xf2efe6, shelves = [], block = true } = {}) {
+  const S = (b0, b1, d0, d1, yy0, yy1, c) => { const za = fb + dir * d0, zb = fb + dir * d1, w = Math.abs(b1 - b0), d = Math.abs(zb - za), h = yy1 - yy0;
+    axis === 'x' ? k.box(w, h, d, (b0 + b1) / 2, (yy0 + yy1) / 2, (za + zb) / 2, c) : k.box(d, h, w, (za + zb) / 2, (yy0 + yy1) / 2, (b0 + b1) / 2, c); };
+  S(a0, a1, 0, 0.016, y0, y1, inside); S(a0, a0 + 0.018, 0, depth, y0, y1, col); S(a1 - 0.018, a1, 0, depth, y0, y1, col);
+  S(a0, a1, 0, depth, y0, y0 + 0.018, inside); S(a0, a1, 0, depth, y1 - 0.018, y1, col);
+  for (const y of shelves) S(a0 + 0.018, a1 - 0.018, 0.016, depth - 0.03, y - 0.009, y + 0.009, inside);
+  if (block) { const za = fb, zb = fb + dir * depth; k.blockers.push(axis === 'x' ? { x0: a0, x1: a1, z0: Math.min(za, zb), z1: Math.max(za, zb), y1: y1, hard: y1 > 1.6 } : { x0: Math.min(za, zb), x1: Math.max(za, zb), z0: a0, z1: a1, y1: y1, hard: y1 > 1.6 }); }
+}
+// a row of hinged doors across a front (the plane f, facing dir), n leaves in pairs (left one hinged left, right one right)
+export function doorRow(scene, list, axis, f, dir, a0, a1, y0, y1, { n = null, col = 0xf8f8f4, panel = 0xeeeeea, knob = 0xe8f4ff, look = 'panel', name = 'a cupboard', t = 0.02 } = {}) {
+  const w = a1 - a0; n = n || Math.max(1, Math.round(w / 0.5)); const dw = w / n, o = axis === 'x' ? [0, dir] : [dir, 0], made = [];
+  for (let i = 0; i < n; i++) { const a = a0 + dw * (i + 0.5), left = i % 2 === 0, edge = left ? a - dw / 2 + 0.002 : a + dw / 2 - 0.002, along = axis === 'x' ? [left ? 1 : -1, 0] : [0, left ? 1 : -1];
+    const d = cabDoor(scene, { name, hinge: axis === 'x' ? [edge, y0 + 0.004, f + dir * (t / 2 + 0.002)] : [f + dir * (t / 2 + 0.002), y0 + 0.004, edge], along, out: o, w: dw - 0.006, h: y1 - y0 - 0.008, t, col, panel, knob, look });
+    list.push(d); made.push(d); }
+  return made;
+}
