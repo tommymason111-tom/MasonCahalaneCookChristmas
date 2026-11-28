@@ -415,6 +415,7 @@ export class Player {
     if (!h.tracked || h.held || h.heldPart || h.remoteGrab || !this.items) return;
     const r = TUNING.grabRadius * Math.max(1, this.scale);
     let it = this.items.nearest(h.pos, r);
+    if (!it && this.grabExtra && this.grabExtra(h)) return;      // (a loose prop in that hand: a mug, a frame, a cushion)
     if (!it) { this.grabTommy(h); if (h.heldPart || h.heldWho || h.remoteGrab || h.joint) return;
       it = h.sel ? (h.ptrTarget || this.pointTarget(h)) : null; if (!it) return;          // pointing at something: it comes to you
       it.pos.copy(h.pos); it.prev.copy(h.pos); it.resting = false; it.shelf = false; this.items.onPointGrab && this.items.onPointGrab(it); }
@@ -464,6 +465,7 @@ export class Player {
   }
 
   release(h, silent = false) {
+    if (h.extra) { this.releaseExtra && this.releaseExtra(h); h.extra = null; return; }
     if (h.heldPart || h.remoteGrab) { this.releaseTommy(h); return; }
     const it = h.held;
     if (!it) return;

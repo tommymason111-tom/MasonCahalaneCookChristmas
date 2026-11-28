@@ -22,7 +22,6 @@ export class Hud {
         <button class="primary" data-p="resume">▶ Back to Nan's</button>
         <button class="row on" data-p="music"><span class="lbl">🎵 Carols</span><span class="sw"></span></button>
         <button class="row on" data-p="mute"><span class="lbl">🔈 Sound</span><span class="sw"></span></button>
-        <label class="row fovrow"><span class="lbl">👁️ View width</span><input type="range" id="pm-fov" min="60" max="100" step="1"><em id="pm-fovv"></em></label>
         <div class="two"><button data-p="restart">↻ Restart</button><button data-p="menu">🏠 Menu</button></div></div></div>
       <div id="hud-result" hidden><div class="rs"><div class="pm-ico">🏆</div><h1 id="rs-title"></h1><div id="rs-lines"></div><div class="rs-b"><button class="primary" data-r="again">↻ Play again</button><button data-r="menu">🏠 Main menu</button></div></div></div>`;
     document.body.appendChild(root);
@@ -53,7 +52,6 @@ export class Hud {
     const mb = m.querySelector('[data-p="music"]'); if (mb && act.musicOn) mb.classList.toggle('on', !!act.musicOn());
     const sb = m.querySelector('[data-p="mute"]'); sb.classList.toggle('on', !this.muted); sb.querySelector('.lbl').textContent = this.muted ? '🔇 Sound' : '🔈 Sound';
     if (act.where) $('#pm-sub').textContent = act.where();
-    const fr = $('#pm-fov'); if (act.fov && fr) { fr.value = act.fov(); $('#pm-fovv').textContent = fr.value + '°'; fr.oninput = () => { $('#pm-fovv').textContent = fr.value + '°'; act.fov(+fr.value); }; }
     m.onclick = (e) => { const b = e.target.closest('[data-p]'); if (!b) return; const k = b.dataset.p;
       if (k === 'resume') $('#hud-pause').click(); else if (k === 'music') { b.classList.toggle('on', !!act.music()); } else if (k === 'mute') { this.muted = !this.muted; act.mute(this.muted); b.classList.toggle('on', !this.muted); b.querySelector('.lbl').textContent = this.muted ? '🔇 Sound' : '🔈 Sound'; } else act[k](); };
   }

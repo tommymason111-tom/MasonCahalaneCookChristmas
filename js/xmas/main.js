@@ -18,11 +18,12 @@ import { buildSandyBay } from '../levels/sandybay.js';
 import { buildTewkesRoad } from '../levels/tewkes.js';
 import { FAMILY, FAMILY_IDS, TEAMS, HIT_BY } from './family.js';
 import { addChristmasFood, XMAS_SPREAD, SWEETS } from './xfood.js';
-import { Hangry, Fling } from './games.js';
+import { Hangry, Fling, Carry } from './games.js';
 import { Hud } from './hud.js';
 import { Carols } from './carols.js';
 import { Teddy } from './teddy.js';
 import { Life } from './life.js';      // (the family getting on with their own day, and their everyday habits)
+import { Loose } from './loose.js';      // (the little things you can pick up: mugs, frames, cushions... room.loose)
 
 addChristmasFood();
 // the family join the squad list, so they're built exactly like Ronnie Simulator's characters
@@ -160,6 +161,11 @@ hud.setMode(SEL.mode);
 let teddy = null; try { teddy = new Teddy(game); } catch (e) { console.warn('teddy', e); }
 game.teddy = teddy;
 let life = null; try { life = new Life(game); } catch (e) { console.warn('life', e); }
+let loose = null; try { loose = new Loose(game); } catch (e) { console.warn('loose', e); }
+game.loose = loose;
+const carrier = SEL.mode === 'fling' ? null : new Carry(game);      // (Free Roam, Feed Nan: GRAB someone, like in Fling)
+game.carrier = carrier;
+player.grabExtra = (h) => !!(loose && SEL.mode !== 'fling' && loose.grabVR(h)); player.releaseExtra = (h) => loose && loose.releaseVR(h);
 game.life = life;
 window.XM = { THREE, game, mode, cast, player, room, scene, renderer, camera, items, teddy, sim: (dt) => frame(dt) };
 
@@ -262,15 +268,17 @@ const touch = setupTouch({
   canvas: renderer.domElement,
   onUserGesture: () => initAudio(),
   onMove: (x, z) => { if (player.flatMode) { player.flatMove.x = x; player.flatMove.z = z; } },
-  onLook: (dx, dy) => { if (!player.flatMode || G.over) return; const k = 1 / zoom.k; player.flatYaw -= dx * k; player.flatPitch = THREE.MathUtils.clamp(player.flatPitch - dy * k, -1.35, 1.35); },      // (zoomed in: finer looking)
+  onLook: (dx, dy) => { if (!player.flatMode || G.over) return; if (loose && loose.looking) { loose.turn(dx, dy); return; }      // (looking at a picture: drag turns it)
+    const k = 1 / zoom.k; player.flatYaw -= dx * k; player.flatPitch = THREE.MathUtils.clamp(player.flatPitch - dy * k, -1.35, 1.35); },      // (zoomed in: finer looking)
   onEat: () => { const h = player.flatHolder?.held; if (!h) return; if (mode && mode.give && mode.give(h)) return; if (h.def.cracker) { pullCracker(h); return; } player.flatEat(); },      // (Feed Nan: GIVE, by Nan)
-  onThrow: () => { if (SEL.mode === 'fling') { mode && mode.onGrabButton(); return; } player.flatThrow(); },
-  onGrab: () => mode && mode.onGrabButton && mode.onGrabButton(),
+  onThrow: () => { if (SEL.mode === 'fling') { mode && mode.onGrabButton(); return; } grabOrThrow(); },
+  onGrab: () => { if (SEL.mode === 'fling') { mode && mode.onGrabButton && mode.onGrabButton(); return; } grabOrThrow(); },
   onJump: () => { if (player.jump()) sfx('boing', null, 0.4); },
   onSit: () => toggleSit(),
   onPinch: (k) => { zoom.goal = THREE.MathUtils.clamp(zoom.goal * k, 1, ZOOM_MAX); return zoom.goal > 1.05; },
   onEmote: () => {},
-  onZoom: (how) => { zoom.goal = how === 'in' ? Math.min(ZOOM_MAX, zoom.goal * 1.25) : how === 'out' ? Math.max(1, zoom.goal / 1.25) : zoom.goal > 1.05 ? 1 : ZOOM_MAX; if (zoom.goal < 1.04) zoom.goal = 1; return zoom.goal > 1.05; },
+  onZoom: (how) => { if (!how && loose && loose.held && loose.isPicture(loose.held)) return loose.toggleLook();      // (holding a picture: the button is LOOK)
+    zoom.goal = how === 'in' ? Math.min(ZOOM_MAX, zoom.goal * 1.25) : how === 'out' ? Math.max(1, zoom.goal / 1.25) : zoom.goal > 1.05 ? 1 : ZOOM_MAX; if (zoom.goal < 1.04) zoom.goal = 1; return zoom.goal > 1.05; },
   onSprint: () => { player.sprint = !player.sprint; return player.sprint; },
   onTap: (x, y) => {
     if (!player.flatMode || G.over) return;
@@ -289,6 +297,9 @@ const touch = setupTouch({
     const td = teddy ? teddy.rayHit(ray) : Infinity;
     if (td < bd) { if (td > reach) { touch.hint('Get closer to Teddy!'); return; } teddy.pet('tap'); return; }
     if (room.doorTap && room.doorTap(ray, Math.min(bd, reach))) return;      // (a door you can open: the sheds', the fridge's)
+    // a loose prop (a mug, a photo frame, a cushion) nearer than anything else: pick it up
+    const lh = loose && SEL.mode !== 'fling' ? loose.rayHit(ray, Math.min(bd, 6)) : null;
+    if (lh) { if (lh.d > reach) { touch.hint('Too far — walk closer'); return; } loose.grab(lh.e); return; }
     if (part) {
       if (bd > reach + (mode && mode.tapReach || 0)) { touch.hint(`Get closer to ${c.name}!`); return; }
       if (mode && mode.onTapPerson && mode.onTapPerson(c, part, ray)) return;      // (give Nan a sweet, fling someone)
@@ -299,6 +310,7 @@ const touch = setupTouch({
     }
     if (!best) return;
     if (bd > reach) { touch.hint('Too far — walk closer'); return; }
+    loose && loose.held && loose.drop();
     player.flatGrab(best);
   },
 });
@@ -327,9 +339,43 @@ function toggleSit() {
 }
 player.onStand = (s) => { seats.release('me'); const ls = lifeSeat(s); if (ls && ls.who === 'me') ls.who = null; };
 player.onSitButton = () => toggleSit();
+// GRAB (phone / computer, outside Fling): whatever's in reach in front of you: food or a loose prop
+function inReach() {
+  if (player.flatHolder?.held || (loose && loose.held)) return null;
+  let best = null, bs = 0.88;
+  for (const it of items.items) { if (it.dead || it.heldBy) continue; _a.subVectors(it.pos, player.head); const d = _a.length(); if (d > 1.7) continue; const s = _a.dot(player.fwd) / Math.max(d, 1e-3); if (s > bs) { bs = s; best = { it }; } }
+  const e = loose && loose.inReach(player.head, player.fwd); if (e) { loose.centreOf(e, _a).sub(player.head); const s = _a.dot(player.fwd) / Math.max(_a.length(), 1e-3); if (s > bs) best = { e }; }
+  return best;
+}
+// what GRAB would take: whoever you're looking at, close (they're picked up like in Fling), or else food or a loose prop in reach
+function aimTarget() {
+  if (carrier && !carrier.who) { let best = null, bd = 2.1; camera.getWorldPosition(_a); camera.getWorldDirection(_b);
+    for (const c of cast) { if (c.down || c.seated && c === null) continue; for (const pt of c.rag.list) { const p = pt.body.position; const vx = p.x - _a.x, vy = p.y - _a.y, vz = p.z - _a.z, along = vx * _b.x + vy * _b.y + vz * _b.z;
+      if (along <= 0 || along > bd) continue; const dx = vx - _b.x * along, dy = vy - _b.y * along, dz = vz - _b.z * along; if (dx * dx + dy * dy + dz * dz < (pt.radius + 0.14) ** 2) { bd = along; best = { c }; } } }
+    if (best) return best; }
+  return inReach();
+}
+function grabOrThrow() {
+  if (G.over) return;
+  if (carrier && carrier.who) { camera.getWorldDirection(_b); _b.y = 0; _b.normalize(); const v = 3 + Math.min(5, runSpeed) * 1.1; const c = carrier.launch(_b.x, _b.z, v, 3.2);
+    if (c) { sfx('throw', c.pos, 1); words.show(runSpeed > 3.5 ? 'MEGA THROW!' : 'THROW!', c.pos.clone().add({ x: 0, y: 1, z: 0 }), '#ff5a36', 0.24, 1.1); } return; }
+  if (loose && loose.throw()) return;
+  if (player.flatHolder?.held) { player.flatThrow(); return; }
+  const r = aimTarget(); if (!r) { touch.hint('Nothing in reach: aim at someone or something'); return; }
+  if (r.c) { player.flatDrop(); carrier.grab(r.c); } else if (r.e) loose.grab(r.e); else player.flatGrab(r.it);
+}
+let runSpeed = 0; const _lastHead = new THREE.Vector3();
 function updateTouchUI() {
   const held = player.flatHolder?.held, eat = document.getElementById('btn-eat');
   if (!eat) return;
+  if (SEL.mode !== 'fling') {
+    const lh = loose && loose.held, pic = !!(lh && loose.isPicture(lh)), holding = !!(held || lh || (carrier && carrier.who)), B = document.body.classList;
+    // the one GRAB button: dimmed until you're aiming at someone (or something) in reach; THROW while you're holding anything
+    if (!B.contains('ui-grabmode')) B.add('ui-grabmode');
+    touch.setGrab(holding ? 'THROW' : 'GRAB', false); const gb = document.getElementById('btn-grab'), off = !holding && !aimTarget(); if (gb && gb.classList.contains('off') !== off) gb.classList.toggle('off', off);
+    touch.setZoomLabel(pic ? '🖼️ LOOK' : '🔍 ZOOM', pic ? '🖼️ LOWER' : '🔍 ZOOMED', pic ? !!loose.looking : zoom.goal > 1.05);
+    if (lh) { document.getElementById('btn-throw')?.classList.remove('off'); if (!B.contains('ui-noeat')) B.add('ui-noeat'); if (B.contains('ui-nothrow')) B.remove('ui-nothrow'); touch.setSit(!!nearSeat(), player.seated); return; }
+  }
   if (SEL.mode !== 'fling') touch.setSit(!!nearSeat(), player.seated);
   const give = held && mode && mode.canGive && mode.canGive(held);
   const label = !held ? 'EAT' : give ? 'GIVE' : held.def.cracker ? 'PULL' : held.def.drink ? 'DRINK' : held.def.prop ? '—' : 'EAT';
@@ -377,13 +423,10 @@ document.getElementById('play-flat').addEventListener('click', () => { document.
 if (vrBtn) vrBtn.addEventListener('click', () => { document.getElementById('ready-screen').hidden = true; });
 
 game.touch = touch;
-function fovSetting() { let f = 80; try { const v = +localStorage.getItem('xm_fov'); if (v >= 60 && v <= 100) f = v; } catch (e) {} return f; }
 function fitCamera() {
   const aspect = window.innerWidth / window.innerHeight; camera.aspect = aspect;
-  // the field of view (pause menu: VIEW WIDTH, 60-100°, saved): the vertical angle on a landscape screen; a phone held
-  // upright gets more (it's narrow), so it still sees a good width
-  const F = fovSetting();
-  zoom.base = aspect < 1 ? THREE.MathUtils.clamp(F + 25 * (1 - aspect) / 0.55, F, 110) : F;
+  const hHalf = Math.tan(THREE.MathUtils.degToRad(37.5));
+  zoom.base = THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(2 * Math.atan(hHalf / aspect)), 60, 100);
   camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(zoom.base / 2)) / zoom.k));
   camera.updateProjectionMatrix(); renderer.setSize(window.innerWidth, window.innerHeight);
 }
@@ -395,7 +438,7 @@ let paused = false;
 // tab's sessionStorage). MENU: back to the menu on the what-to-play screen, your picks remembered (never starts by itself)
 function replay() { location.href = location.pathname + `?go=1&me=${encodeURIComponent(SEL.me)}&place=${encodeURIComponent(SEL.place)}&mode=${encodeURIComponent(SEL.mode)}`; }
 function toMenu() { try { sessionStorage.removeItem('xm_dev'); } catch (e) {} location.href = location.pathname + '?at=what'; }
-function setPaused(on) { paused = on; document.body.classList.toggle('paused', on); hud.pause(on, { where: () => ({ hangry: '🍫 Feed Nan', fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode] + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, fov: (v) => { if (v != null) { try { localStorage.setItem('xm_fov', String(v)); } catch (e) {} fitCamera(); } return fovSetting(); }, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
+function setPaused(on) { paused = on; document.body.classList.toggle('paused', on); hud.pause(on, { where: () => ({ hangry: '🍫 Feed Nan', fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode] + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
 function gameOver(title, lines) {
   if (G.over) return; G.over = true;
   hud.result(title, lines, { again: () => replay(), menu: () => toMenu() });
@@ -435,6 +478,9 @@ function frame(simDt) {
   if (room.nav) room.nav.spent = 0;
   for (const c of cast) c.update(dt, ctx);
   if (life) life.update(dt);
+  if (loose) loose.update(dt);
+  if (carrier) carrier.update(dt);
+  if (dt > 0) { runSpeed += (Math.min(8, Math.hypot(player.head.x - _lastHead.x, player.head.z - _lastHead.z) / dt) - runSpeed) * Math.min(1, dt * 6); _lastHead.copy(player.head); }
   // nobody walks through anybody (or you)
   for (let i = 0; i < cast.length; i++) {
     const a = cast[i].rag; if (a.mode === 'ragdoll' || cast[i].seated) continue;

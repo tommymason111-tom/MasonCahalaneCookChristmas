@@ -73,7 +73,7 @@ export function setupTouch(cb) {
   press(eat, () => cb.onEat());
   press(thr, () => cb.onThrow());
   press(spr, () => showSprint(cb.onSprint()));
-  const zm = root.querySelector('#btn-zoom'), showZoom = (on) => { zm.classList.toggle('on', on); zm.textContent = on ? '🔍 ZOOMED' : '🔍 ZOOM'; };
+  const zm = root.querySelector('#btn-zoom'), showZoom = (on) => { zm.classList.toggle('on', on); zm.textContent = on ? (zm.dataset.onl || '🔍 ZOOMED') : (zm.dataset.off || '🔍 ZOOM'); };
   press(zm, () => showZoom(cb.onZoom()));
   // mouse wheel zooms too (while it's allowed): a notch at a time
   window.addEventListener('wheel', (e) => { if (!root.classList.contains('on') || !zm.classList.contains('show')) return; showZoom(cb.onZoom(e.deltaY < 0 ? 'in' : 'out')); }, { passive: true });
@@ -160,6 +160,8 @@ export function setupTouch(cb) {
     busy(on) { if (root.classList.contains('busy') !== on) { root.classList.toggle('busy', on); if (stickId !== null) { stickId = null; setKnob(0, 0); } } },      // (let go of the stick when they hide or come back)
     setSprint: showSprint,
     setZoomAvailable(on, zoomed) { zm.classList.toggle('show', on); showZoom(on && zoomed); },
+    // (the zoom button's words: it's LOOK while you're holding a picture)
+    setZoomLabel(off, on, isOn) { if (zm.dataset.off === off && zm.dataset.onl === on && zm.classList.contains('on') === isOn) return; zm.dataset.off = off; zm.dataset.onl = on; showZoom(isOn); },
     setEatLabel(txt, enabled) { eat.textContent = txt; eat.classList.toggle('off', !enabled); },
     setEmotes, setEmoteAvailable(on) { if (emb.classList.contains('show') !== on) emb.classList.toggle('show', on); if (!on) openWheel(false); },
     setThrowEnabled(on) { thr.classList.toggle('off', !on); },

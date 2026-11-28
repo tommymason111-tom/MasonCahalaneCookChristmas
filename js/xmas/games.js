@@ -220,7 +220,7 @@ export class Hangry {
 export class Fling {
   constructor(game) {
     this.g = game; this.results = []; this.signs = []; this.tapReach = 0.5; this.thrown = new Set(); this.tries = new Map();
-    this.cur = null; this.carry = null; this.flying = null; this.speed = 0;
+    this.cur = null; this.carrier = new Carry(game); this.flying = null; this.speed = 0;
     game.hud.objective('FLING THE FAMILY · everyone is lining up…');
   }
   // the lane, from room.lawn (read when the game starts: the levels can change): along the lawn's long side, starting
@@ -346,27 +346,12 @@ export class Fling {
     if (!best) { this.g.hud.toast(this.cur ? `Get right up to ${this.cur.name} to grab them!` : 'Nobody in front of you!', 1.8); return; }
     this.grab(best);
   }
-  grab(c) {
-    const g = this.g, part = c.rag.parts.chest || c.rag.list[0];
-    this.cur = c;
-    if (!this.carryBody) { this.carryBody = new CANNON.Body({ mass: 0, type: CANNON.Body.KINEMATIC, collisionFilterGroup: 0, collisionFilterMask: 0 }); this.carryBody.addShape(new CANNON.Sphere(0.03)); g.physics.world.addBody(this.carryBody); }
-    this.holdPoint(_v); this.carryBody.position.set(_v.x, _v.y, _v.z);
-    c.grabbed(part); part.grabbed = true;
-    // held upright, off to your right: by the chest, and the hips held under it (so they don't swing upside down)
-    const pel = c.rag.parts.pelvis, ph = part.body.position.y - (pel ? pel.body.position.y : part.body.position.y - 0.45);
-    const joint = new CANNON.PointToPointConstraint(this.carryBody, new CANNON.Vec3(0, 0, 0), part.body, new CANNON.Vec3(0, 0, 0), 2500);
-    const joint2 = pel ? new CANNON.PointToPointConstraint(this.carryBody, new CANNON.Vec3(0, -Math.max(0.3, ph), 0), pel.body, new CANNON.Vec3(0, 0, 0), 1500) : null;
-    g.physics.world.addConstraint(joint); joint2 && g.physics.world.addConstraint(joint2);
-    this.carry = { c, part, joint, joint2 };
-    g.sfx('whoosh', c.pos, 0.6); g.words.show('GOT YOU!', c.pos.clone().add({ x: 0, y: 0.9, z: 0 }), '#ffd400', 0.2, 1);
-  }
-  // where you hold them: out in front, at shoulder height, a little to the right (so you can see the line past them)
-  holdPoint(out) { const p = this.g.player; _w.set(p.fwd.x, 0, p.fwd.z).normalize(); return out.copy(p.head).addScaledVector(_w, 1.0).add({ x: -_w.z * 0.5, y: -0.28 + (p.jumpY || 0) * 0.5, z: _w.x * 0.5 }); }
-  drop(k) { const w = this.g.physics.world; w.removeConstraint(k.joint); k.joint2 && w.removeConstraint(k.joint2); k.part.grabbed = false; }
+  grab(c) { this.cur = c; this.carrier.grab(c); }
+  get carry() { return this.carrier.k; }
   throwNow() {
     const k = this.carry; if (!k) return;
     const g = this.g, p = g.player, l = this.lane, c = k.c;
-    this.drop(k); this.carry = null;
+    this.carrier.drop();
     const gap = -this.along(p.head);                    // how far behind the line you are (negative: over it)
     const timing = gap < 0 ? 0 : Math.max(0, 1 - gap / 1.6);
     const foul = gap < -0.12;
@@ -385,7 +370,7 @@ export class Fling {
     this.launched(c, foul);
   }
   later(t, fn) { (this.timers || (this.timers = [])).push({ t, fn }); }      // (in game time: paused with the game)
-  launched(c, foul) { this.flying = { c, t: 0, still: 0, foul }; this.carry = null; }
+  launched(c, foul) { this.flying = { c, t: 0, still: 0, foul }; }
   update(dt) {
     if (!this.started) return;
     const g = this.g, p = g.player, l = this.lane, xr = g.renderer.xr.isPresenting;
@@ -406,11 +391,7 @@ export class Fling {
       if (q.state === 'grabbed') { this.vrHeld = q; this.cur = q; }
       else if (this.vrHeld === q) { this.vrHeld = null; if (q.rag.speed() > 1.5) { this.launched(q, this.along(p.head) > 0.12); g.sfx('whoosh', q.pos, 0.8); } } }
     // carrying (phone / computer): they come with you, held out in front
-    if (this.carry) {
-      const k = this.carry; this.holdPoint(_v); const cb = this.carryBody;
-      cb.velocity.set((_v.x - cb.position.x) / Math.max(dt, 1e-3), (_v.y - cb.position.y) / Math.max(dt, 1e-3), (_v.z - cb.position.z) / Math.max(dt, 1e-3)); cb.position.set(_v.x, _v.y, _v.z);
-      if (k.c.state !== 'grabbed') { this.drop(k); this.carry = null; }
-    }
+    this.carrier.update(dt);
     // the objective line: who's up, your speed (the power) and how far to the line
     const bars = Math.round(Math.min(1, this.speed / 5) * 8), gap = -this.along(p.head);
     if (this.carry || this.vrHeld) g.hud.objective(`🚀 ${(this.carry || { c: this.vrHeld }).c.name} · SPEED ${'▮'.repeat(bars)}${'▯'.repeat(8 - bars)} · ${gap > 0.12 ? `line in ${gap.toFixed(1)} m` : gap > -0.12 ? 'THROW NOW!' : 'OVER THE LINE!'}`);
@@ -474,5 +455,39 @@ export class Fling {
     const r = this.results.slice().sort((a, b) => b.d - a.d), tot = r.reduce((s, x) => s + x.d, 0), fouls = r.filter(x => x.foul).length;
     this.g.over('FLING THE FAMILY 🚀', [`Furthest fling: ${r[0] ? r[0].name + ' — ' + r[0].d.toFixed(1) + ' m' : '—'}`, ...r.slice(1, 4).map(x => `${x.name}: ${x.foul ? 'no throw' : x.d.toFixed(1) + ' m'}`), `Total: ${tot.toFixed(1)} m${fouls ? ` · ${fouls} no throw${fouls > 1 ? 's' : ''}` : ''}`, 'Nan: "You\'ll be clearing that lawn up."']);
   }
+}
+
+// ---------------- carrying someone (phone / computer): GRAB in any game (Fling the Family, Free Roam, Feed Nan) ----------------
+// They're held upright out in front of you, a little to the right, by the chest with the hips held under it; launch()
+// lets go with a velocity. (In VR you grab people with your own hands: player.js)
+export class Carry {
+  constructor(game) { this.g = game; this.k = null; this.body = null; }
+  get who() { return this.k ? this.k.c : null; }
+  grab(c) {
+    const g = this.g, part = c.rag.parts.chest || c.rag.list[0];
+    if (this.k) this.drop();
+    if (!this.carryBody) { this.carryBody = new CANNON.Body({ mass: 0, type: CANNON.Body.KINEMATIC, collisionFilterGroup: 0, collisionFilterMask: 0 }); this.carryBody.addShape(new CANNON.Sphere(0.03)); g.physics.world.addBody(this.carryBody); }
+    this.holdPoint(_v); this.carryBody.position.set(_v.x, _v.y, _v.z);
+    c.grabbed(part); part.grabbed = true;
+    // held upright, off to your right: by the chest, and the hips held under it (so they don't swing upside down)
+    const pel = c.rag.parts.pelvis, ph = part.body.position.y - (pel ? pel.body.position.y : part.body.position.y - 0.45);
+    const joint = new CANNON.PointToPointConstraint(this.carryBody, new CANNON.Vec3(0, 0, 0), part.body, new CANNON.Vec3(0, 0, 0), 2500);
+    const joint2 = pel ? new CANNON.PointToPointConstraint(this.carryBody, new CANNON.Vec3(0, -Math.max(0.3, ph), 0), pel.body, new CANNON.Vec3(0, 0, 0), 1500) : null;
+    g.physics.world.addConstraint(joint); joint2 && g.physics.world.addConstraint(joint2);
+    this.k = { c, part, joint, joint2 };
+    g.sfx('whoosh', c.pos, 0.6); g.words.show('GOT YOU!', c.pos.clone().add({ x: 0, y: 0.9, z: 0 }), '#ffd400', 0.2, 1);
+  }
+  // where you hold them: out in front, at shoulder height, a little to the right (so you can see the line past them)
+  holdPoint(out) { const p = this.g.player; _w.set(p.fwd.x, 0, p.fwd.z).normalize(); return out.copy(p.head).addScaledVector(_w, 1.0).add({ x: -_w.z * 0.5, y: -0.28 + (p.jumpY || 0) * 0.5, z: _w.x * 0.5 }); }
+  drop() { const k = this.k; if (!k) return null; this.k = null; const w = this.g.physics.world; w.removeConstraint(k.joint); k.joint2 && w.removeConstraint(k.joint2); k.part.grabbed = false; return k; }
+  // let go of them flying: (dx, dz) a direction along the ground, v its speed, up the upward speed
+  launch(dx, dz, v, up) { const k = this.drop(); if (!k) return null; const c = k.c; for (const pt of c.rag.list) pt.body.velocity.set(dx * v, up, dz * v); c.released(); return c; }
+  update(dt) {
+    const k = this.k; if (!k) return;
+    this.holdPoint(_v); const cb = this.carryBody, idt = 1 / Math.max(dt, 1e-3);
+    cb.velocity.set((_v.x - cb.position.x) * idt, (_v.y - cb.position.y) * idt, (_v.z - cb.position.z) * idt); cb.position.set(_v.x, _v.y, _v.z);
+    if (k.c.state !== 'grabbed') this.drop();
+  }
+
 }
 const G_OVER = (g) => !!(g.G && g.G.over);
