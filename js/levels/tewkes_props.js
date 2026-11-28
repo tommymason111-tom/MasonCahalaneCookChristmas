@@ -53,6 +53,11 @@ export class FairyLights {
 }
 
 // a thin stick between two points (branches, chains, poles)
+// a card or board behind a sign (so it's ON something, never floating): the same size plus a margin, just behind it
+export function backing(k, w, h, pos, rot, col = 0xf4f0e6, t = 0.006, m = 0.01) {
+  const n = new THREE.Vector3(0, 0, 1).applyEuler(new THREE.Euler(...rot)), d = t / 2 + 0.004;
+  k.box(w + m * 2, h + m * 2, t, pos[0] - n.x * d, pos[1] - n.y * d, pos[2] - n.z * d, col, { rot });
+}
 export function stick(k, a, b, r0, r1, col, seg = 6) {
   const d = new THREE.Vector3().subVectors(b, a), L = d.length(); if (L < 1e-4) return;
   const g = new THREE.CylinderGeometry(r1, r0, L, seg); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()));

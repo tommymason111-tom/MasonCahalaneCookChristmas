@@ -38,7 +38,7 @@ export function buildTewkesRoad(scene) {
   const B = { x0: -13, x1: 13.5, z0: -17, z1: 17 };
   const k = new Kit(scene, { ...B, y1: 9 });
   if (/[?&]audit=1/.test(location.search)) { const rec = window.__boxes = [], b0 = k.box.bind(k);
-    k.box = (w, h, d, x, y, z, color, opts = {}) => { const st = (new Error().stack || '').split('\n').slice(2).find(l => /tewkes_(rooms|garden|house|street|furn)\.js/.test(l)) || ''; if (Math.min(w, h, d) > 0.015 && !(opts && opts.rot && (opts.rot[0] || opts.rot[2]))) { const ry = opts && opts.rot ? opts.rot[1] : 0, c = Math.abs(Math.cos(ry)), s2 = Math.abs(Math.sin(ry)), hx = (c * w + s2 * d) / 2, hz = (s2 * w + c * d) / 2; rec.push({ x0: x - hx, x1: x + hx, y0: y - h / 2, y1: y + h / 2, z0: z - hz, z1: z + hz, site: st.trim().replace(/^at /, '').replace(/https?:\/\/[^/]+\//, '').replace(/\?v=[^:]*/, '') }); } return b0(w, h, d, x, y, z, color, opts); }; }
+    k.box = (w, h, d, x, y, z, color, opts = {}) => { const st = (new Error().stack || '').split('\n').slice(2).find(l => /tewkes_(rooms|garden|house|street|furn)\.js/.test(l)) || ''; if (Math.min(w, h, d) > 0.015 && !(opts && opts.rot && (opts.rot[0] || opts.rot[2]))) { const ry = opts && opts.rot ? opts.rot[1] : 0, c = Math.abs(Math.cos(ry)), s2 = Math.abs(Math.sin(ry)), hx = (c * w + s2 * d) / 2, hz = (s2 * w + c * d) / 2; rec.push({ x0: x - hx, x1: x + hx, y0: y - h / 2, y1: y + h / 2, z0: z - hz, z1: z + hz, site: st.trim().replace(/^at /, '').replace(/https?:\/\/[^/]+\//, '').replace(/\?v=[^:]*/, '') }); } const r = b0(w, h, d, x, y, z, color, opts); const g = k.parts[k.parts.length - 1]; if (g) g.userData.auditSite = st.trim().replace(/^at /, '').replace(/https?:\/\/[^/]+\//, '').replace(/\?v=[^:]*/, ''); return r; }; }
   const Q = new Quads(scene), fl = new FairyLights(k), photos = [];
   const R = (x0, z0, x1, z1, h, y, color, opts) => k.box(Math.abs(x1 - x0), h, Math.abs(z1 - z0), (x0 + x1) / 2, y ?? h / 2, (z0 + z1) / 2, color, opts);
   const PI = Math.PI, LAMPC = 0xffe6b8;
@@ -209,6 +209,7 @@ export function buildTewkesRoad(scene) {
   const RECTS = [['hall', XHW, ZH, XHE, ZF], ['bath', XHE, ZH, E, ZF], ['bed2', XB, ZB2, E, ZH], ['nan', XWC, ZN, E, ZB2], ['ens', XKE, ZN, XWC, ZWC], ['inner', XKE, ZWC, XWC, ZB2], ['inner', XKE, ZB2, XB, ZP],
     ['kitchen', XDK, ZN, XKE, ZS], ['util', W, ZDU, XDK, ZS], ['dining', W, ZDN, XDK, ZDU], ['groom', W, ZPN, XDK, ZDN], ['study', W, ZS, LW, ZST], ['living', LW, ZS, XB, ZLF]];
   const roomAt = (x, z, y) => { if (y > EAVE + 0.05) return null; for (const [n, x0, z0, x1, z1] of RECTS) if (x > x0 - 0.04 && x < x1 + 0.04 && z > z0 - 0.04 && z < z1 + 0.04) return n; return null; };
+  if (window.__boxes) window.__prims = k.parts.map(g => { g.computeBoundingBox(); const b = g.boundingBox; return { min: b.min.toArray(), max: b.max.toArray(), site: g.userData.auditSite || null, c: g.attributes.color ? [g.attributes.color.array[0], g.attributes.color.array[1], g.attributes.color.array[2]] : null }; });   // (the detail audit)
   const interiorMeshes = new Set();
   { const groups = new Map(), c = new THREE.Vector3();
     for (const g of k.parts) { g.computeBoundingBox(); g.boundingBox.getCenter(c); const r = roomAt(c.x, c.z, c.y), key = r || ('out' + Math.floor((c.x + 12) / 24) + ',' + Math.floor((c.z + 12) / 24));
@@ -227,6 +228,7 @@ export function buildTewkesRoad(scene) {
   // the deck (a step up from the garden), its steps down to the lawn, the step out of the back door
   const onDeck = (x, z) => x > XDK && x < 0.04 && z > ZPN && z < ZN;
   room.floorAt = (x, z) => {
+    const fs = H.frontStep; if (fs && x > fs.x0 && x < fs.x1 && z > fs.z0 && z < fs.z1) return fs.h;      // the front step
     if (!onDeck(x, z)) return 0;
     if (x > STEPS.x0 && z > STEPS.z0 && z < STEPS.z1) return x < -0.33 ? DECKH * 2 / 3 : DECKH / 3;
     return DECKH;
@@ -265,7 +267,7 @@ export function buildTewkesRoad(scene) {
   room.indoors = (x, z) => RECTS.some(([, x0, z0, x1, z1]) => x > x0 && x < x1 && z > z0 && z < z1) || G.indoors(x, z);
   // SIGNS BY DISTANCE: a small sign is only drawn within the distance it could be read from (about 28 times the size of its
   // lettering); one inside a room only when you're in that room or could see it through one of the room's openings
-  const signs = []; scene.traverse(o => { if (o.isMesh && o.userData.sign && o.userData.size) { o.updateMatrixWorld(); const [w, h] = o.userData.size, read = Math.min(Math.max(w, h), 2.5 * Math.min(w, h)) * (String(o.userData.sign).length <= 3 ? 3 : 1); signs.push({ o, p: new THREE.Vector3().setFromMatrixPosition(o.matrixWorld), d2: Math.pow(Math.max(3.5, read * 28), 2) }); } });
+  const signs = []; scene.traverse(o => { if (o.isMesh && o.userData.sign && o.userData.size) { o.updateMatrixWorld(); const [w, h] = o.userData.size, read = Math.min(Math.max(w, h), 2.5 * Math.min(w, h)) * (String(o.userData.sign).length <= 3 ? 3 : 1); signs.push({ o, p: new THREE.Vector3().setFromMatrixPosition(o.matrixWorld), d2: Math.pow(Math.max(16, read * 28), 2) }); } });
   // each room's openings ([plane axis ('x': the plane x = c), c, a0, a1]): found from the plan, every door and window and the open doorways
   const PORT = {};
   const addPort = (ax, c, a0, a1) => { const m = (a0 + a1) / 2, P = (o) => ax === 'x' ? [c + o, m] : [m, c + o]; for (const o of [-0.3, 0.3]) { const [x, z] = P(o), r = roomAt(x, z, 1.0); if (r) (PORT[r] = PORT[r] || []).push([ax, c, a0, a1]); } };
@@ -276,7 +278,7 @@ export function buildTewkesRoad(scene) {
     const t = (k0 - cu) / (pu - cu), v = ax === 'x' ? c.z + t * (s.p.z - c.z) : c.x + t * (s.p.x - c.x); return v > a0 - s.m && v < a1 + s.m; });
   const camP = new THREE.Vector3(); let signT = 0;
   const signLOD = () => { const c = room.camera; if (!c) return; c.getWorldPosition(camP); camP.x /= SC; camP.z /= SC; const here = roomAt(camP.x, camP.z, 1.0);
-    for (const s of signs) { const v = s.p.distanceToSquared(camP) < s.d2 && (!s.room || s.room === here || seen(camP, s)); if (s.o.visible !== v) s.o.visible = v; } };
+    for (const s of signs) { const v = s.p.distanceToSquared(camP) < s.d2; if (s.o.visible !== v) s.o.visible = v; } };     // (by distance only, and never closer than 16 m: walking round, a sign never vanishes)
   room.signLOD = signLOD;
   const baseUpdate = room.update.bind(room); let shT = 0;
   room.update = (dt) => { baseUpdate(dt); fl.update(room.t); G.update && G.update(dt, room.t); RM.update && RM.update(dt); if ((signT -= dt) <= 0) { signT = 0.2; signLOD(); }
@@ -304,10 +306,11 @@ export function buildTewkesRoad(scene) {
   room.lawn = { ...LAWN }; room.gardenStart = { x: (LAWN.x0 + LAWN.x1) / 2, z: -11.0, yaw: 0 };
   room.familyPhotos = photos;
   room.fairyLights = fl;
-  // where the family may wander on their own: the house, the deck, the back garden, the side path, the front garden (never the road)
-  room.roamArea = [...RECTS.map(([, x0, z0, x1, z1]) => ({ x0, z0, x1, z1 })), room.zones.deck, room.zones.garden, room.zones.side, { x0: XPW, x1: XPE, z0: ZF, z1: 6.0 }, { x0: XPW, x1: LW, z0: ZST, z1: ZF }];
+  // where the family may be put or wander on their own: the house, the deck, the back garden, the side path (never the front or the road)
+  room.roamArea = [...RECTS.map(([, x0, z0, x1, z1]) => ({ x0, z0, x1, z1 })), room.zones.deck, room.zones.garden, room.zones.side];      // (not the front: nobody starts or wanders out there)
   { const inRoam = (x, z) => room.roamArea.some(r => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1); const sp = room.nav.sampleSpots(160).filter(q => inRoam(q.x, q.y)); if (sp.length >= 12) room.tommySpots = sp.slice(0, 40); room.inRoam = inRoam; }   // (the spots people wander to: all on the plot)
   room.gate = G.gate; room.fixedSpawns = [...(G.fixedSpawns || []), ...(RM.fixedSpawns || [])];
+  room.auditRects = RECTS;
   room.audit = { openings: [...Object.values(D), ...Object.values(WIN)].map(o => ({ ...o, y0: o.y0 ?? 0, y1: o.y1 ?? 2.05 })), wallItems: H.wallItems };
   room.activities = [{ x: hostSeat.x, z: hostSeat.z, yaw: hostSeat.yaw, pose: 'sit' }, ...quizSeats.slice(0, 4).map(s => ({ x: s.x, z: s.z, yaw: s.yaw, pose: 'sit' })), ...RM.activities, ...G.activities];
   // ---- THE WHOLE PLACE A TENTH BIGGER across the ground (the rooms, the furniture's footprint, the garden, the street), the heights left
@@ -322,10 +325,11 @@ export function buildTewkesRoad(scene) {
     room.dinner.seats.forEach(sp); sp(room.dinner.table); room.dinner.table.w *= SC; room.dinner.table.d *= SC;
     for (const v of Object.values(room.kitchen)) sp(v);
     const fA = room.floorAt, iA = room.indoors, rA = room.inRoam; room.floorAt = (x, z) => fA(x / SC, z / SC); room.indoors = (x, z) => iA(x / SC, z / SC); room.inRoam = rA;      // (roamArea's rects are scaled already)
-    room.nav = new NavGrid(room); const tsp = room.nav.sampleSpots(160).filter(q => room.inRoam(q.x, q.y)); room.tommySpots = tsp.length >= 12 ? tsp.slice(0, 40) : room.nav.sampleSpots(30);
+    for (const b of H.doorBlocks || []) sp(b);
+    room.nav = new NavGrid(room); room.blockers.push(...(H.doorBlocks || [])); const tsp = room.nav.sampleSpots(160).filter(q => room.inRoam(q.x, q.y)); room.tommySpots = (tsp.length >= 6 ? tsp : room.nav.sampleSpots(400).filter(q => room.inRoam(q.x, q.y))).slice(0, 40);
     room.scale = SC; room.world = world; }
   room.loose = looseList;
-  wireDoors(room, [...(RM.doors || []), ...(G.doors || [])]);
+  wireDoors(room, [...(H.doors || []), ...(RM.doors || []), ...(G.doors || [])]);
   for (const d of room.doors) { const f0 = d.follow.bind(d); d.follow = (p) => f0({ x: p.x / SC, y: p.y, z: p.z / SC }); }   // (a hand in VR is in world space; the door's hinge is in the scaled group's)
   // (for the overlap audit: ?audit=1 records where every solid box came from)
       // (the fridge's door, Grandad's shed door: tap them, or grab them in VR)

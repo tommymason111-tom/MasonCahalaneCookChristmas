@@ -11,7 +11,15 @@ import { hipRoof } from './tewkes_bung.js';
 import { stick } from './tewkes_props.js';
 import { tileTex } from './kit.js';
 import { part } from '../geo.js';
-import { CEIL, EAVE, WT, IT, W, LW, XU, XDK, XF, XKE, XHW, XB, XWC, XHE, E, ZPN, ZDN, ZN, ZDU, ZWC, ZS, ZB2, ZP, ZST, ZH, ZLF, ZF, D, WIN } from './tewkes_plan.js';
+import { SwingDoor } from './sandybay_garden.js';
+
+// a big heavy door: Sandy Bay's SwingDoor with its own (slower) speed, and a blocker that's there while it's shut and gone once it's open
+export class HeavyDoor extends SwingDoor {
+  constructor(scene, o) { super(scene, o); this.speed = o.speed ?? 7; this.blk = o.blocker || null; this.sync(); }
+  update(dt) { if (!this.drag) { const d = this.target - this.angle; if (Math.abs(d) > 1e-4) { this.angle += d * Math.min(1, dt * this.speed); this.group.rotation.y = this.angle; } } this.sync(); }
+  sync() { if (!this.blk) return; const open = Math.abs(this.angle - this.closed) > 0.7; this.blk.y1 = open ? 0.001 : 2.0; this.blk.soft = open; this.blk.hard = !open; }
+}
+import { DECKH, CEIL, EAVE, WT, IT, W, LW, XU, XDK, XF, XKE, XHW, XB, XWC, XHE, E, ZPN, ZDN, ZN, ZDU, ZWC, ZS, ZB2, ZP, ZST, ZH, ZLF, ZF, D, WIN } from './tewkes_plan.js';
 
 export const CREAM = 0xefe5cf, WHITE = 0xf6f5f0, ANTH = 0x3a3d42, CHROME = 0xd4d8dc, SKIRT = 0xf8f6f0;
 
@@ -36,7 +44,8 @@ export function buildHouse(C) {
   polyFloor([[[LW, ZS], [XKE, ZS], [XKE, ZP], [XB, ZP], [XB, ZH], [XHW, ZH], [XHW, ZLF], [LW, ZLF]], [[XKE, ZWC], [XWC, ZWC], [XWC, ZB2], [XB, ZB2], [XB, ZP], [XKE, ZP]]], OAT, 0.008, 1.2);   // living room, inner hall
   polyFloor([[[XWC, ZN], [E, ZN], [E, ZB2], [XWC, ZB2]], [[W, ZS], [LW, ZS], [LW, ZST], [W, ZST]], ], OAT, 0.0081, 1.2);   // Nan's, the office
   polyFloor([[[XB, ZB2], [E, ZB2], [E, ZH], [XB, ZH]]], GREYC, 0.0082, 1.2);                                                 // the spare room: grey
-  polyFloor([[[XDK, ZN], [XKE, ZN], [XKE, ZS], [XF, ZS], [XF, ZDU], [XDK, ZDU]]], TX.slateTex(), 0.0083, 1.2);   // the kitchen's slate
+  polyFloor([[[XDK, ZN - WT / 2 - 0.01], [XKE, ZN - WT / 2 - 0.01], [XKE, ZS], [XDK, ZS]]], TX.slateTex(), 0.0083, 1.2);   // the kitchen's slate (the fridge/oven recess too, and out to the back doorstep)
+  polyFloor([[[D.front.a0 - 0.1, ZF], [D.front.a1 + 0.1, ZF], [D.front.a1 + 0.1, ZF + WT / 2 + 0.01], [D.front.a0 - 0.1, ZF + WT / 2 + 0.01]]], TX.laminateTex(), 0.0084, 1.6);   // the front doorstep
   polyFloor([[[W, ZDU], [XDK, ZDU], [XDK, ZS], [W, ZS]]], tileTex('#c8beb0', '#bcb2a4', '#8a8074', 64), 0.0083, 0.6);   // the utility's tiles
   polyFloor([[[XHW, ZH], [XHE, ZH], [XHE, ZF], [XHW, ZF]]], TX.laminateTex(), 0.0084, 1.6); polyFloor([[[W, ZDN], [XDK, ZDN], [XDK, ZDU], [W, ZDU]]], TX.carpetTex('#d2c4ac', ['#c2b49a', '#dcd0ba', '#c8ba9e', '#e2d8c4']), 0.0084, 1.2);   // the dining room's beige carpet   // the hall, the conservatory
   polyFloor([[[XHE, ZH], [E, ZH], [E, ZF], [XHE, ZF]]], TX.travFloorTex(), 0.0085, 0.9);                                      // the bathroom
@@ -134,9 +143,14 @@ export function buildHouse(C) {
       k.blockers.push({ x0: a, x1: b, z0: z - 0.06, z1: z + 0.06, y1: 2.2, hard: true }); k.colliders.push({ min: new THREE.Vector3(a, 0, z - 0.05), max: new THREE.Vector3(b, Y1, z + 0.05) }); };
     P(x0, D.french.a0 - 0.04); P(D.french.a1 + 0.04, x1);
     k.box(x1 - x0, 0.12, 0.12, (x0 + x1) / 2, Y1 + 0.06, z, WHITE); k.box(x1 - x0, CEIL - Y1 - 0.12, 0.1, (x0 + x1) / 2, (CEIL + Y1 + 0.12) / 2, z, 0xf2f0ea);
-    for (const [hx, s2] of [[D.french.a0 + 0.01, 1], [D.french.a1 - 0.01, -1]]) { const w = (D.french.a1 - D.french.a0) / 2 - 0.02, xx = hx + s2 * 0.035, z0 = z - 0.06;
-      k.box(0.06, 2.0, w, xx, 1.02, z0 - w / 2, WHITE); Q.add(glassMat, 1.75, w - 0.14, xx + s2 * 0.031, 1.05, z0 - w / 2, PI / 2, PI / 2); k.box(0.03, 0.2, 0.03, xx + s2 * 0.045, 1.05, z0 - w + 0.08, CHROME);
-      k.blockers.push({ x0: xx - 0.05, x1: xx + 0.05, z0: z0 - w, z1: z0, y1: 2, soft: true }); } }
+    // the big white double doors: they really open (tap them, or grab a handle in VR), slowly, being big and heavy; shut, they block the way
+    out.doors = out.doors || [];
+    const w = (D.french.a1 - D.french.a0) / 2 - 0.02;
+    for (const [hx, closed, name] of [[D.french.a0 + 0.01, 0, 'the garden room door (left)'], [D.french.a1 - 0.01, PI, 'the garden room door (right)']]) {
+      const blk = { x0: Math.min(hx, hx + (closed ? -w : w)), x1: Math.max(hx, hx + (closed ? -w : w)), z0: z - 0.05, z1: z + 0.05, y1: 2.0, hard: true }; (out.doorBlocks = out.doorBlocks || []).push(blk);      // (added after the walking map's made: the family can go through when it's open)
+      out.doors.push(new HeavyDoor(C.scene, { name, hinge: [hx, 0.02, z], w, h: 2.0, t: 0.06, closed, open: PI / 2, speed: 7, blocker: blk, handle: [w - 0.08, 1.05, 0.05], glass: { w: w - 0.16, h: 1.72, x: w / 2, y: 1.04 },
+        build: (add) => { add(new THREE.BoxGeometry(w, 0.1, 0.06), WHITE, [w / 2, 0.05, 0]); add(new THREE.BoxGeometry(w, 0.1, 0.06), WHITE, [w / 2, 1.95, 0]); add(new THREE.BoxGeometry(0.08, 2.0, 0.06), WHITE, [0.04, 1.0, 0]); add(new THREE.BoxGeometry(0.08, 2.0, 0.06), WHITE, [w - 0.04, 1.0, 0]);
+          for (const sd of [-1, 1]) add(new THREE.BoxGeometry(0.03, 0.2, 0.03), CHROME, [w - 0.08, 1.05, sd * 0.045]); } })); } }
   // the back doorway: the black mesh fly screen across it (two halves that meet in the middle, no collider)
   {     // (the back door itself is off: just the black magnetic fly screen in the doorway, which you walk straight through)
     const mesh = new THREE.MeshBasicMaterial({ map: flyTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide, color: 0x9a9a9a });
@@ -212,7 +226,12 @@ export function buildHouse(C) {
     for (let i = 1; i < 8; i++) { const a = PI * i / 8, L = (ptop - by) / (Math.sin(a) + Math.abs(Math.cos(a)) * (ptop - py) / half) * 0.88; stick(k, new THREE.Vector3(xm, by, pz1 + 0.08), new THREE.Vector3(xm + Math.cos(a) * L, by + Math.sin(a) * L, pz1 + 0.08), 0.012, 0.012, WHITE, 4); }
     { const g = new THREE.CylinderGeometry(0.13, 0.13, 0.05, 16, 1, false, 0, PI); g.rotateX(PI / 2); g.rotateZ(PI / 2); k.parts.push(part(g, WHITE, [xm, by + 0.02, pz1 + 0.08])); }
     k.box(px1 - px0 - 0.1, 0.02, pz1 - 0.05, xm, py - 0.08, pz1 / 2, 0xf4f4f0);                 // the porch ceiling
-    k.box(px1 - px0 + 0.2, 0.08, pz1 + 0.3, xm, 0.04, pz1 / 2 + 0.1, 0x8a7a6e, { collide: true });   // the step (red quarry tiles)
+    // the front step: a slight step up (15 cm) of red quarry tiles with a blue-brick edge, the coir doormat on it, a hardwood sill in the doorway
+    { const SH = 0.15, sw = px1 - px0 + 0.2, sd = pz1 + 0.3; k.texBox(sw, SH, sd, xm, SH / 2, sd / 2, tileTex('#8e3c2c', '#823628', '#5a2a20', 64), { tile: 0.6, collide: true });
+      for (const [w, d, x, z] of [[sw + 0.04, 0.06, xm, sd + 0.01], [0.06, sd, xm - sw / 2 - 0.01, sd / 2], [0.06, sd, xm + sw / 2 + 0.01, sd / 2]]) k.box(w, SH + 0.005, d, x, (SH + 0.005) / 2, z, 0x3a3a44);
+      k.box(0.8, 0.018, 0.48, xm, SH + 0.009, 0.42, 0x9a7a4a); k.box(0.72, 0.004, 0.4, xm, SH + 0.019, 0.42, 0xb08e5a); for (let i = 0; i < 2; i++) k.box(0.7 - i * 0.14, 0.004, 0.02, xm, SH + 0.021, 0.3 + i * 0.24, 0x5a3a20);
+      k.box(D.front.a1 - D.front.a0, SH, WT + 0.02, xm, SH / 2, ZF, 0x8a5a32, { collide: true }); k.box(D.front.a1 - D.front.a0, 0.012, 0.03, xm, SH + 0.006, ZF - WT / 2 - 0.005, 0xb8b8b4);
+      out.frontStep = { x0: xm - sw / 2 - 0.04, x1: xm + sw / 2 + 0.04, z0: ZF - WT / 2 - 0.01, z1: sd + 0.04, h: SH }; }
     k.lamp(xm, py - 0.12, pz1 / 2, 0xffe6b8, 0.04); k.cyl(0.07, 0.05, 0.1, xm, py - 0.12, pz1 / 2, 0xf8f8f4, 10); }
   // the front door's glass panel (tall, frosted, from outside: the door stands open), the letterbox, the number plate left off
   { const hx = D.front.a1 - 0.03, hz = iL(ZF, WT, -1) - 0.02; Q.add(frostMat, 0.2, 1.3, hx + 0.021, 1.15, hz - 0.44, PI / 2); Q.add(frostMat, 0.2, 1.3, hx - 0.021, 1.15, hz - 0.44, -PI / 2);
@@ -222,12 +241,9 @@ export function buildHouse(C) {
   // just under the conservatory-style roof (three white panes a side), the hipped polycarbonate roof over it
   { const TOP = 2.3, WY0 = 1.74, WY1 = 2.22, x0 = W, x1 = XDK;
     const side = (axis, c, a0, a1, dir) => { const len = a1 - a0, m = (a0 + a1) / 2, B = (w, h, d, a, y, cl, o = 0, opts) => axis === 'x' ? k.box(w, h, d, a, y, c + o, cl, opts) : k.box(d, h, w, c + o, y, a, cl, opts);
-      B(len, WY0, 0.14, m, WY0 / 2, WHITE, 0, { collide: true }); B(len, TOP - WY1, 0.14, m, (TOP + WY1) / 2, WHITE);
-      for (let i = 0; i < Math.round(len / 0.6); i++) B(0.008, WY0 - 0.2, 0.01, a0 + (i + 0.5) * len / Math.round(len / 0.6), WY0 / 2 + 0.05, 0xdcdcd8, -dir * 0.075);      // the panels' joints outside
-      B(len - 0.02, WY0 - 0.008, 0.008, m, WY0 / 2, 0xe6d2ba, dir * 0.074); B(len - 0.02, 0.13, 0.02, m, 0.07, SKIRT, dir * 0.08);                                   // inside: beige-peach, skirting
-      B(len, 0.03, 0.2, m, WY0 + 0.015, WHITE, dir * 0.03);                                                                                                      // the window board
-      for (let i = 0; i < 3; i++) { const a = a0 + len * (i + 0.5) / 3; Q.add(glassMat, len / 3 - 0.08, WY1 - WY0 - 0.06, axis === 'x' ? a : c, (WY0 + WY1) / 2, axis === 'x' ? c : a, axis === 'x' ? 0 : PI / 2); }
-      for (let i = 0; i <= 3; i++) B(0.07, WY1 - WY0, 0.1, a0 + len * i / 3, (WY0 + WY1) / 2, WHITE); B(len, 0.05, 0.1, m, WY0 + 0.025, WHITE); B(len, 0.05, 0.1, m, WY1 - 0.025, WHITE);
+      B(len, TOP, 0.14, m, TOP / 2, WHITE, 0, { collide: true });                                                                                        // (solid to the roof: no strip of high windows)
+      for (let i = 0; i < Math.round(len / 0.6); i++) B(0.008, TOP - 0.2, 0.01, a0 + (i + 0.5) * len / Math.round(len / 0.6), TOP / 2 + 0.05, 0xdcdcd8, -dir * 0.075);      // the panels' joints outside
+      B(len - 0.02, TOP - 0.008, 0.008, m, TOP / 2, 0xe6d2ba, dir * 0.074); B(len - 0.02, 0.13, 0.02, m, 0.07, SKIRT, dir * 0.08);                                   // inside: beige-peach, skirting
       k.blockers.push(axis === 'x' ? { x0: a0, x1: a1, z0: c - 0.08, z1: c + 0.08, y1: TOP, hard: true } : { x0: c - 0.08, x1: c + 0.08, z0: a0, z1: a1, y1: TOP, hard: true }); };
     // the garden side: the white uPVC conservatory glazing on its panelled dwarf wall, vertical blinds (as it always was); the left side: the high windows
     const sideGlass = (axis, c, a0, a1, dir) => { const DW = 0.62; { const len = a1 - a0, n = Math.max(2, Math.round(len / 0.72)), pw = len / n, B = (w, h, d, a, y, cl, o = 0) => axis === 'x' ? k.box(w, h, d, a, y, c + o, cl, { collide: true }) : k.box(d, h, w, c + o, y, a, cl, { collide: true });
@@ -248,12 +264,24 @@ export function buildHouse(C) {
 
   // ======================================================== THE GARDEN ROOM (white vertical cladding, a flat roof, the awning off its deck side)
   { const H = 2.45, CLAD = TX.cladTex();
-    for (const [axis, c, a0, a1] of [['z', XDK, ZPN, ZDN - IT / 2], ['x', ZPN, W - 0.1, XDK + 0.1], ['z', W, ZPN, ZDN]]) { const len = a1 - a0, m = (a0 + a1) / 2;
+    const GD0 = ZPN + 0.07, GD1 = ZPN + 1.87;      // (Grandad's big door: the deck end of the clad wall, from the fence)
+    for (const [axis, c, a0, a1] of [['z', XDK, GD1, ZDN - IT / 2], ['x', ZPN, W - 0.1, XDK + 0.1], ['z', W, ZPN, ZDN]]) { const len = a1 - a0, m = (a0 + a1) / 2;
       axis === 'x' ? k.texBox(len, H, 0.14, m, H / 2, c, CLAD, { tile: 0.8, collide: true, block: true }) : k.texBox(0.14, H, len, c, H / 2, m, CLAD, { tile: 0.8, collide: true, block: true }); }
     k.box(XDK - W + 0.3, 0.12, ZDN - ZPN + 0.25, (W + XDK) / 2, H + 0.06, (ZPN + ZDN) / 2 - 0.05, 0x3a3a3c); k.box(XDK - W + 0.32, 0.16, 0.04, (W + XDK) / 2, H + 0.02, ZPN - 0.13, WHITE); k.box(0.04, 0.16, ZDN - ZPN + 0.25, XDK + 0.16, H + 0.02, (ZPN + ZDN) / 2, WHITE);
     k.box(XDK - W - 0.1, CEIL - H + 0.2, 0.12, (W + XDK) / 2, H - 0.06, ZDN, 0xf4f0e6);
     { const cx = (W + XDK) / 2, cz = (ZPN + ZDN) / 2; Q.add(new THREE.MeshBasicMaterial({ color: 0xdceaf6 }), 1.2, 0.7, cx, CEIL - 0.004, cz, 0, PI / 2); for (const [w, d, dx, dz] of [[1.3, 0.05, 0, 0.375], [1.3, 0.05, 0, -0.375], [0.05, 0.8, 0.625, 0], [0.05, 0.8, -0.625, 0]]) k.box(w, 0.06, d, cx + dx, CEIL - 0.03, cz + dz, WHITE);
       k.box(1.3, 0.1, 0.8, cx, H + 0.16, cz, 0xe8eef2); k.light(cx, 1.9, cz, 0xe8f2ff, 1.6, 4.5); }                                              // the roof light
+    // GRANDAD'S DOOR: the big white clad door at the deck end of the garden room (he built it). It swings out, slowly (it's heavy),
+    // hinged on the fence side, right round flat against the fence; tap it, or grab it in VR. It starts shut
+    { const w = GD1 - GD0, hh = H - 0.15 - DECKH, blk = { x0: XDK - 0.08, x1: XDK + 0.08, z0: GD0, z1: GD1, y1: 2.2, hard: true }; (out.doorBlocks = out.doorBlocks || []).push(blk);
+      out.doors = out.doors || [];
+      out.doors.push(new HeavyDoor(C.scene, { name: "Grandad's door", hinge: [XDK + 0.075, DECKH + 0.006, GD0], w, h: hh, t: 0.07, closed: -PI / 2, open: -0.04, speed: 1.6, blocker: blk, handle: [w - 0.12, 1.05, 0.06],
+        build: (add) => { add(new THREE.BoxGeometry(w, hh, 0.07), 0xeceeee, [w / 2, hh / 2, 0]); for (let i = 1; i < Math.round(w / 0.12); i++) for (const sd of [-1, 1]) add(new THREE.BoxGeometry(0.006, hh - 0.02, 0.004), 0xc8ccce, [i * 0.12, hh / 2, sd * 0.036]);
+          for (const y of [0.35, hh / 2, hh - 0.35]) for (const sd of [-1, 1]) add(new THREE.BoxGeometry(w - 0.06, 0.08, 0.012), 0xe2e6e6, [w / 2, y, sd * 0.04]);
+          for (const sd of [-1, 1]) { add(new THREE.BoxGeometry(0.16, 0.035, 0.03), 0x2a2a2a, [w - 0.12, 1.05, sd * 0.05]); add(new THREE.BoxGeometry(0.03, 0.08, 0.03), 0x2a2a2a, [w - 0.06, 1.05, sd * 0.045]); }
+          for (const y of [0.4, hh - 0.4]) add(new THREE.BoxGeometry(0.3, 0.04, 0.08), 0x2a2a2a, [0.15, y, 0]); } }));
+      C.k.box(0.16, DECKH, w, XDK, DECKH / 2, (GD0 + GD1) / 2, 0xd8dcdc); C.k.box(0.16, 0.15, w + 0.14, XDK, H - 0.075, (GD0 + GD1) / 2, 0xeceeee);   // the sill (the deck's height) and the head over it
+      out.bigDoor = { hinge: [XDK + 0.075, GD0], w }; }
     out.gardenRoom = { x0: W, x1: XDK, z0: ZPN, z1: ZDN, H }; }
   return out;
 }
