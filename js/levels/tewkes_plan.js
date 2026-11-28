@@ -6,7 +6,7 @@
 // not mirrored: the study/office is on the left, the bathroom bottom right, the koi pond and wood shed top right.)
 //
 // The rooms (px on the drawing → metres):
-//   the conservatory DINING ROOM   px 140..442, py 312..668   x -7.62..-4.00, z -12.84..-8.57   (3.6 x 4.3 m)
+//   the DINING ROOM (under the conservatory roof) px 140..442, py 312..668  x -7.62..-4.00, z -12.84..-8.57 (3.6 x 4.3 m: solid walls, a strip of high windows)
 //   the GARDEN ROOM (white clad)   px 140..442, py  50..312   x -7.62..-4.00, z -15.85..-12.84  (the awning off it)
 //   the UTILITY (Nan's sewing room) px 140..442, py 668..852  x -7.62..-4.00, z  -8.57..-6.36   (3.6 x 2.2 m: worktops all round)
 //   the KITCHEN (an L)             px 442..669, py 543..668 + px 500..669, py 668..852 (the fridge/oven recess px 442..500)
@@ -75,14 +75,13 @@ export const D = {
   ens: { ax: 'z', c: XWC, a0: -9.88, a1: -8.78 },                  // Nan's room → the en-suite (swings in)
   dk: { ax: 'z', c: XDK, a0: -9.88, a1: -8.68 },                   // dining → kitchen (an open doorway)
   box: { ax: 'x', c: ZDU, a0: -7.42, a1: -6.32 },                  // dining → the utility (swings in)
-  french: { ax: 'x', c: ZDN, a0: -6.75, a1: -4.95, y1: 2.08 },     // dining → garden room (French doors, swung out)
+  french: { ax: 'x', c: ZDN, a0: -5.75, a1: -4.16, y1: 2.08 },     // dining → garden room (white bifold doors in the corner, folded right back)
   back: { ax: 'x', c: ZN, a0: -2.8, a1: -1.84, y1: 2.06 },         // kitchen → the deck (swings out)
 };
 export const WIN = {
   liv: { ax: 'x', c: ZLF, a0: -4.1, a1: -2.2, y0: 0.95, y1: 2.1, front: true },
   bath: { ax: 'x', c: ZF, a0: 1.75, a1: 3.55, y0: 1.0, y1: 2.1, front: true },
   study: { ax: 'x', c: ZST, a0: -6.95, a1: -5.65, y0: 0.95, y1: 2.1, front: true },
-  box: { ax: 'z', c: W, a0: -8.05, a1: -6.95, y0: 0.95, y1: 2.1 },
   sink: { ax: 'x', c: ZN, a0: -3.68, a1: -3.0, y0: 1.08, y1: 2.08 },
   ens: { ax: 'x', c: ZN, a0: -0.95, a1: -0.35, y0: 1.4, y1: 2.08, frost: true },
   nan: { ax: 'x', c: ZN, a0: 1.75, a1: 3.35, y0: 0.95, y1: 2.1 },

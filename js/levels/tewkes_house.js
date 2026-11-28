@@ -38,7 +38,7 @@ export function buildHouse(C) {
   polyFloor([[[XB, ZB2], [E, ZB2], [E, ZH], [XB, ZH]]], GREYC, 0.0082, 1.2);                                                 // the spare room: grey
   polyFloor([[[XDK, ZN], [XKE, ZN], [XKE, ZS], [XF, ZS], [XF, ZDU], [XDK, ZDU]]], TX.slateTex(), 0.0083, 1.2);   // the kitchen's slate
   polyFloor([[[W, ZDU], [XDK, ZDU], [XDK, ZS], [W, ZS]]], tileTex('#c8beb0', '#bcb2a4', '#8a8074', 64), 0.0083, 0.6);   // the utility's tiles
-  polyFloor([[[XHW, ZH], [XHE, ZH], [XHE, ZF], [XHW, ZF]], [[W, ZDN], [XDK, ZDN], [XDK, ZDU], [W, ZDU]]], TX.laminateTex(), 0.0084, 1.6);   // the hall, the conservatory
+  polyFloor([[[XHW, ZH], [XHE, ZH], [XHE, ZF], [XHW, ZF]]], TX.laminateTex(), 0.0084, 1.6); polyFloor([[[W, ZDN], [XDK, ZDN], [XDK, ZDU], [W, ZDU]]], TX.carpetTex('#d2c4ac', ['#c2b49a', '#dcd0ba', '#c8ba9e', '#e2d8c4']), 0.0084, 1.2);   // the dining room's beige carpet   // the hall, the conservatory
   polyFloor([[[XHE, ZH], [E, ZH], [E, ZF], [XHE, ZF]]], TX.travFloorTex(), 0.0085, 0.9);                                      // the bathroom
   polyFloor([[[XKE, ZN], [XWC, ZN], [XWC, ZWC], [XKE, ZWC]]], tileTex('#d6d6d4', '#cacac8', '#9a9a98', 64), 0.0086, 0.6);   // the en-suite
   polyFloor([[[W, ZPN], [XDK, ZPN], [XDK, ZDN], [W, ZDN]]], tileTex('#b8a690', '#ad9a84', '#7a6a58', 64), 0.0087, 0.9);     // the garden room
@@ -52,8 +52,8 @@ export function buildHouse(C) {
   ext('z', XHW, ZLF + WT / 2, ZF - WT / 2, true, []);
   ext('x', ZST, W - WT / 2, LW + WT / 2, true, [WH(WIN.study)]);
   ext('z', LW, ZST + WT / 2, ZLF - WT / 2, false, []);
-  ext('z', W, ZDU - IT / 2, ZST - WT / 2, false, [WH(WIN.box)]);
-  ext('x', ZN, XDK - IT / 2, E + WT / 2, false, [DH(D.back, 2.06), WH(WIN.sink), WH(WIN.ens), WH(WIN.nan)]);
+  ext('z', W, ZDU - IT / 2, ZST - WT / 2, false, []);
+  ext('x', ZN, XDK + 0.07, E + WT / 2, false, [DH(D.back, 2.06), WH(WIN.sink), WH(WIN.ens), WH(WIN.nan)]);
   ext('z', E, ZN + WT / 2, ZF - WT / 2, false, [WH(WIN.bed2)]);
   // brick quoins up the front corners and pillars (they show through the render), the plinth's brick-on-edge course
   for (const [x, z] of [[XHW - WT / 2, ZF], [E + WT / 2, ZF], [LW - WT / 2, ZLF], [W - WT / 2, ZST], [LW + WT / 2, ZST]]) for (let i = 0; i < 9; i++) { const y = PL + 0.04 + i * 0.19, w = i % 2 ? 0.34 : 0.24;
@@ -61,7 +61,7 @@ export function buildHouse(C) {
   for (const [x0, x1, z] of [[XHW - WT / 2, D.front.a0 - 0.05, ZF], [D.front.a1 + 0.05, E + WT / 2, ZF], [LW - WT / 2, XHW, ZLF], [W - WT / 2, LW + WT / 2, ZST]]) k.box(x1 - x0, 0.05, 0.05, (x0 + x1) / 2, PL + 0.02, z + WT / 2 + 0.02, 0x7a3a2a);
   // interior walls
   const iw = (axis, c, a0, a1, t = IT) => wall(axis, c, a0, a1, 0, CEIL, holesAt(axis, c), { t });
-  iw('z', XDK, ZN, ZS); iw('x', ZDU, W, XDK); iw('x', ZS, W, XKE); iw('z', LW, ZS, ZST);
+  iw('z', XDK, ZN, ZS); iw('x', ZDU, W, XDK); iw('x', ZDN, W + 0.07, XDK - 0.07); iw('x', ZS, W, XKE); iw('z', LW, ZS, ZST);
   iw('z', XKE, ZN - WT / 2, ZS + IT / 2, 0.2); iw('x', ZWC, XKE, XWC); iw('z', XWC, ZN, ZWC); iw('z', XWC, ZWC, ZB2); iw('x', ZB2, XB, E); iw('x', ZP, XKE, XB);
   iw('z', XB, ZB2, ZH); iw('x', ZH, XHW, E); iw('z', XHW, ZH, ZLF); iw('z', XHE, ZH, ZF);
   // the living room's chimney breast (the wall-hung fire is on it)
@@ -100,7 +100,7 @@ export function buildHouse(C) {
   { const F = [['z', iL(XKE, 0.2, 1), ZN, ZWC, 1], ['z', iL(XWC, IT, -1), ZN, ZWC, -1], ['x', iL(ZN, WT, 1), XKE, XWC, 1], ['x', iL(ZWC, IT, -1), XKE, XWC, -1]];
     finish(F, TX.glossTileTex(), { tile: 0.5 }); finish(F.map(([a, f, a0, a1, d]) => [a, f + d * 0.002, a0, a1, d]), TX.mosaicTex(['#8a8c90', '#c8cace', '#5a5c60', '#e0e2e6', '#a0a2a6']), { y0: 1.22, y1: 1.27, tile: 0.25 }); }
   // the conservatory's two solid walls (the box room's and the garden room's side), the garden room's lining (white cladding)
-  finish([['x', iL(ZDU, IT, -1), W, XDK, -1], ['x', iL(ZDN, IT, 1), W, XDK, 1]], 0xf4f0e6, { trimOpts: { cove: false } });
+  finish([['x', iL(ZDU, IT, -1), W, XDK, -1], ['x', iL(ZDN, IT, 1), W, XDK, 1]], 0xe6d2ba, { y1: 2.28, trimOpts: { cove: false, ceil: 2.28 } });   // (beige-peach)
   finish([['x', iL(ZDN, IT, -1), W, XDK, -1]], TX.cladTex(), { tile: 0.8 });
 
   // ======================================================== CEILINGS (smooth white), the loft hatch
@@ -121,15 +121,17 @@ export function buildHouse(C) {
   };
   out.leaf = leaf;
   leaf(D.front.a1 - 0.03, iL(ZF, WT, -1) - 0.02, 0, -1, 0.88, { mat: new THREE.MeshLambertMaterial({ color: 0x6a6e74 }), col: 0x5a5e64, lever: false });   // the grey composite front door (its glass panel added outside)
-  out.livDoor = leaf(iL(XHW, IT, -1) - 0.02, D.liv.a0 + 0.04, -1, 0, 0.82);
+  // (the living room's door from the hall came off: it was in the way. Just the frame now)
   leaf(iL(XHE, IT, 1) + 0.02, D.bath.a0 + 0.04, 1, 0, 0.82);
   out.bed2Door = leaf(D.bed2.a0 + 0.04, iL(ZH, IT, -1) - 0.02, 0, -1, 0.82);
   leaf(iL(LW, IT, -1) - 0.02, D.study.a0 + 0.04, -1, 0, 0.82);
   leaf(iL(XWC, IT, -1) - 0.02, D.ens.a0 + 0.04, -1, 0, 0.82);
   leaf(D.box.a0 + 0.04, iL(ZDU, IT, 1) + 0.02, 0, 1, 0.82);
-  // the French doors, conservatory → garden room: white uPVC, glazed, both swung right open
-  for (const [hx, s] of [[D.french.a0 + 0.02, 1], [D.french.a1 - 0.02, -1]]) { const z0 = iL(ZDN, IT, -1) - 0.03, w = 0.86, x = hx + s * 0.035;
-    k.box(0.07, 2.0, w, x, 1.02, z0 - w / 2, WHITE); Q.add(glassMat, 1.7, w - 0.16, x + 0.036, 1.05, z0 - w / 2, PI / 2, PI / 2); k.box(0.02, 0.18, 0.03, x + s * 0.045, 1.05, z0 - w + 0.1, CHROME); k.blockers.push({ x0: x - 0.05, x1: x + 0.05, z0: z0 - w, z1: z0, y1: 2, soft: true }); }
+  // the BIFOLD doors, dining room → garden room: white uPVC, four glazed panels folded right back into the corner
+  { const z0 = iL(ZDN, IT, -1) - 0.02, pw = 0.4, x0 = D.french.a1 - 0.03;
+    for (let i = 0; i < 4; i++) { const x = x0 - 0.035 - i * 0.065, ang = (i % 2 ? -1 : 1) * 0.12; k.box(0.055, 2.0, pw, x, 1.02, z0 - pw / 2, WHITE, { rot: [0, ang, 0] }); Q.add(glassMat, 1.78, pw - 0.12, x + 0.029, 1.02, z0 - pw / 2, PI / 2 + ang, PI / 2); }
+    k.box(0.04, 0.2, 0.03, x0 - 0.3, 1.05, z0 - pw + 0.04, CHROME); k.box(D.french.a1 - D.french.a0, 0.04, 0.1, (D.french.a0 + D.french.a1) / 2, 2.08, ZDN, 0xd8d8d8);
+    k.blockers.push({ x0: x0 - 0.3, x1: x0, z0: z0 - pw - 0.03, z1: z0, y1: 2, hard: true }); }
   // the back door (white uPVC, half glazed) swung out on to the deck, the black mesh fly screen across the doorway
   { const hx = D.back.a0 + 0.04, z0 = ZN - WT / 2 - 0.03, w = 0.88; k.box(0.06, 2.0, w, hx, 1.03, z0 - w / 2, WHITE); Q.add(glassMat, 1.1, w - 0.2, hx + 0.031, 1.35, z0 - w / 2, PI / 2, PI / 2); k.box(0.02, 0.2, 0.03, hx + 0.045, 1.0, z0 - w + 0.08, CHROME);
     k.blockers.push({ x0: hx - 0.05, x1: hx + 0.05, z0: z0 - w, z1: z0, y1: 2, soft: true });
@@ -152,7 +154,7 @@ export function buildHouse(C) {
   };
   out.window = window_;
   window_(WIN.liv, { inside: -1, col: ANTH, front: true, blinds: 0.35 }); window_(WIN.bath, { inside: -1, col: ANTH, front: true, blinds: 0.9 }); window_(WIN.study, { inside: -1, col: ANTH, front: true, blinds: 0.25 });
-  window_(WIN.box, { inside: 1, blinds: 0.4 }); window_(WIN.sink, { inside: 1, blinds: 0.85 }); window_(WIN.ens, { inside: 1, frost: true, blinds: 0 }); window_(WIN.nan, { inside: 1, blinds: 0.95 }); window_(WIN.bed2, { inside: -1, blinds: 0.95 });
+  window_(WIN.sink, { inside: 1, blinds: 0.85 }); window_(WIN.ens, { inside: 1, frost: true, blinds: 0 }); window_(WIN.nan, { inside: 1, blinds: 0.95 }); window_(WIN.bed2, { inside: -1, blinds: 0.95 });
   // a single white panel radiator under a window (or on a wall): axis/f the wall face, dir into the room, a = the middle along it
   out.wallItems = [];
   const radiator = (axis, f, dir, a, w = 1.0, h = 0.5, y0 = 0.15) => { out.wallItems.push({ name: 'radiator', ax: axis, f, dir, a0: a - w / 2, a1: a + w / 2, y0, y1: y0 + h }); const P = (o) => axis === 'x' ? [a, y0 + h / 2, f + dir * o] : [f + dir * o, y0 + h / 2, a];
@@ -212,16 +214,18 @@ export function buildHouse(C) {
   { const hx = D.front.a1 - 0.03, hz = iL(ZF, WT, -1) - 0.02; Q.add(frostMat, 0.2, 1.3, hx + 0.021, 1.15, hz - 0.44, PI / 2); Q.add(frostMat, 0.2, 1.3, hx - 0.021, 1.15, hz - 0.44, -PI / 2);
     k.box(0.05, 0.05, 0.3, hx, 0.8, hz - 0.44, CHROME); k.box(0.06, 0.3, 0.02, hx, 1.05, hz - 0.8, CHROME); }
 
-  // ======================================================== THE CONSERVATORY (the dining room): white uPVC on a white panelled dwarf wall, a hipped polycarbonate roof
-  { const DW = 0.62, TOP = 2.3, x0 = W, x1 = XDK;
-    const side = (axis, c, a0, a1, dir) => { const len = a1 - a0, n = Math.max(2, Math.round(len / 0.72)), pw = len / n, B = (w, h, d, a, y, cl, o = 0) => axis === 'x' ? k.box(w, h, d, a, y, c + o, cl, { collide: true }) : k.box(d, h, w, c + o, y, a, cl, { collide: true });
-      B(len, DW, 0.12, (a0 + a1) / 2, DW / 2, WHITE); for (let i = 0; i < n; i++) B(pw - 0.08, DW - 0.12, 0.01, a0 + pw * (i + 0.5), DW / 2, 0xe8e8e4, dir * 0.065);
-      B(len + 0.06, 0.05, 0.2, (a0 + a1) / 2, DW + 0.025, WHITE); B(len, 0.12, 0.12, (a0 + a1) / 2, TOP - 0.06, WHITE); B(len, 0.06, 0.08, (a0 + a1) / 2, TOP - 0.55, WHITE);
-      for (let i = 0; i <= n; i++) B(0.07, TOP - DW, 0.1, a0 + pw * i, (TOP + DW) / 2, WHITE);
-      for (let i = 0; i < n; i++) { const a = a0 + pw * (i + 0.5); Q.add(glassMat, pw - 0.07, TOP - DW - 0.12, axis === 'x' ? a : c, (TOP + DW) / 2, axis === 'x' ? c : a, axis === 'x' ? 0 : PI / 2);
-        Q.add(blindMat, pw - 0.04, TOP - DW - 0.4, axis === 'x' ? a : c + dir * 0.1, TOP - 0.25 - (TOP - DW - 0.4) / 2, axis === 'x' ? c + dir * 0.1 : a, axis === 'x' ? 0 : PI / 2); }
+  // ======================================================== THE DINING ROOM: solid walls (white uPVC panelling outside, beige-peach in) with a strip of short HIGH windows
+  // just under the conservatory-style roof (three white panes a side), the hipped polycarbonate roof over it
+  { const TOP = 2.3, WY0 = 1.74, WY1 = 2.22, x0 = W, x1 = XDK;
+    const side = (axis, c, a0, a1, dir) => { const len = a1 - a0, m = (a0 + a1) / 2, B = (w, h, d, a, y, cl, o = 0, opts) => axis === 'x' ? k.box(w, h, d, a, y, c + o, cl, opts) : k.box(d, h, w, c + o, y, a, cl, opts);
+      B(len, WY0, 0.14, m, WY0 / 2, WHITE, 0, { collide: true }); B(len, TOP - WY1, 0.14, m, (TOP + WY1) / 2, WHITE);
+      for (let i = 0; i < Math.round(len / 0.6); i++) B(0.008, WY0 - 0.2, 0.01, a0 + (i + 0.5) * len / Math.round(len / 0.6), WY0 / 2 + 0.05, 0xdcdcd8, -dir * 0.075);      // the panels' joints outside
+      B(len - 0.02, WY0 - 0.008, 0.008, m, WY0 / 2, 0xe6d2ba, dir * 0.074); B(len - 0.02, 0.13, 0.02, m, 0.07, SKIRT, dir * 0.08);                                   // inside: beige-peach, skirting
+      B(len, 0.03, 0.2, m, WY0 + 0.015, WHITE, dir * 0.03);                                                                                                      // the window board
+      for (let i = 0; i < 3; i++) { const a = a0 + len * (i + 0.5) / 3; Q.add(glassMat, len / 3 - 0.08, WY1 - WY0 - 0.06, axis === 'x' ? a : c, (WY0 + WY1) / 2, axis === 'x' ? c : a, axis === 'x' ? 0 : PI / 2); }
+      for (let i = 0; i <= 3; i++) B(0.07, WY1 - WY0, 0.1, a0 + len * i / 3, (WY0 + WY1) / 2, WHITE); B(len, 0.05, 0.1, m, WY0 + 0.025, WHITE); B(len, 0.05, 0.1, m, WY1 - 0.025, WHITE);
       k.blockers.push(axis === 'x' ? { x0: a0, x1: a1, z0: c - 0.08, z1: c + 0.08, y1: TOP, hard: true } : { x0: c - 0.08, x1: c + 0.08, z0: a0, z1: a1, y1: TOP, hard: true }); };
-    side('z', x1, ZDN + IT / 2, ZN - WT / 2, -1); side('z', x0, ZDN + IT / 2, ZDU - IT / 2, 1);
+    side('z', x1, ZDN + IT / 2, ZN + 0.02, -1); side('z', x0, ZDN + IT / 2, ZDU - IT / 2, 1);
     for (const [x, z] of [[x0, ZDN], [x1, ZDN]]) k.box(0.14, TOP, 0.14, x, TOP / 2, z, WHITE, { collide: true });
     // the roof: hipped, polycarbonate panes between white glazing bars, a ridge with a finial at the garden end
     const polyMat = new THREE.MeshLambertMaterial({ map: TX.polyTex(), transparent: true, opacity: 0.7, side: THREE.DoubleSide, depthWrite: false });
@@ -236,6 +240,8 @@ export function buildHouse(C) {
       axis === 'x' ? k.texBox(len, H, 0.14, m, H / 2, c, CLAD, { tile: 0.8, collide: true, block: true }) : k.texBox(0.14, H, len, c, H / 2, m, CLAD, { tile: 0.8, collide: true, block: true }); }
     k.box(XDK - W + 0.3, 0.12, ZDN - ZPN + 0.25, (W + XDK) / 2, H + 0.06, (ZPN + ZDN) / 2 - 0.05, 0x3a3a3c); k.box(XDK - W + 0.32, 0.16, 0.04, (W + XDK) / 2, H + 0.02, ZPN - 0.13, WHITE); k.box(0.04, 0.16, ZDN - ZPN + 0.25, XDK + 0.16, H + 0.02, (ZPN + ZDN) / 2, WHITE);
     k.box(XDK - W - 0.1, CEIL - H + 0.2, 0.12, (W + XDK) / 2, H - 0.06, ZDN, 0xf4f0e6);
+    { const cx = (W + XDK) / 2, cz = (ZPN + ZDN) / 2; Q.add(new THREE.MeshBasicMaterial({ color: 0xdceaf6 }), 1.2, 0.7, cx, CEIL - 0.004, cz, 0, PI / 2); for (const [w, d, dx, dz] of [[1.3, 0.05, 0, 0.375], [1.3, 0.05, 0, -0.375], [0.05, 0.8, 0.625, 0], [0.05, 0.8, -0.625, 0]]) k.box(w, 0.06, d, cx + dx, CEIL - 0.03, cz + dz, WHITE);
+      k.box(1.3, 0.1, 0.8, cx, H + 0.16, cz, 0xe8eef2); k.light(cx, 1.9, cz, 0xe8f2ff, 1.6, 4.5); }                                              // the roof light
     out.gardenRoom = { x0: W, x1: XDK, z0: ZPN, z1: ZDN, H }; }
   return out;
 }

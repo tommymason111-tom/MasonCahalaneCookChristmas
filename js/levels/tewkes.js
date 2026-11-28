@@ -28,6 +28,7 @@ import { buildHouse } from './tewkes_house.js';
 import { buildRooms } from './tewkes_rooms.js';
 import { buildGarden } from './tewkes_garden.js';
 import { buildStreet } from './tewkes_street.js';
+import { wireDoors } from './sandybay_garden.js';
 
 const _skyV = new THREE.Vector3();
 const FAM = (n) => `./assets/family/${n}.glb`;
@@ -260,7 +261,7 @@ export function buildTewkesRoad(scene) {
     for (const s of signs) { const v = s.p.distanceToSquared(camP) < s.d2 && (!s.room || s.room === here || seen(camP, s)); if (s.o.visible !== v) s.o.visible = v; } };
   room.signLOD = signLOD;
   const baseUpdate = room.update.bind(room); let shT = 0;
-  room.update = (dt) => { baseUpdate(dt); fl.update(room.t); G.update && G.update(dt, room.t); if ((signT -= dt) <= 0) { signT = 0.2; signLOD(); }
+  room.update = (dt) => { baseUpdate(dt); fl.update(room.t); G.update && G.update(dt, room.t); RM.update && RM.update(dt); if ((signT -= dt) <= 0) { signT = 0.2; signLOD(); }
     if ((shT -= dt) <= 0) { shT = 1; scene.traverse(o => { if ((o.isSkinnedMesh || (o.isMesh && o.parent && o.parent.isBone)) && !o.userData.shad) { o.castShadow = true; o.userData.shad = true; } }); } };
 
   // Nan's place: the seat nearest her tin (on the sofa: taken out of the others' seats)
@@ -288,9 +289,10 @@ export function buildTewkesRoad(scene) {
   // where the family may wander on their own: the house, the deck, the back garden, the side path, the front garden (never the road)
   room.roamArea = [...RECTS.map(([, x0, z0, x1, z1]) => ({ x0, z0, x1, z1 })), room.zones.deck, room.zones.garden, room.zones.side, { x0: XPW, x1: XPE, z0: ZF, z1: 6.0 }, { x0: XPW, x1: LW, z0: ZST, z1: ZF }];
   { const inRoam = (x, z) => room.roamArea.some(r => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1); const sp = room.nav.sampleSpots(160).filter(q => inRoam(q.x, q.y)); if (sp.length >= 12) room.tommySpots = sp.slice(0, 40); room.inRoam = inRoam; }   // (the spots people wander to: all on the plot)
-  room.gate = G.gate; room.fixedSpawns = G.fixedSpawns || [];
+  room.gate = G.gate; room.fixedSpawns = [...(G.fixedSpawns || []), ...(RM.fixedSpawns || [])];
   room.audit = { openings: [...Object.values(D), ...Object.values(WIN)].map(o => ({ ...o, y0: o.y0 ?? 0, y1: o.y1 ?? 2.05 })), wallItems: H.wallItems };
   room.activities = [{ x: hostSeat.x, z: hostSeat.z, yaw: hostSeat.yaw, pose: 'sit' }, ...quizSeats.slice(0, 4).map(s => ({ x: s.x, z: s.z, yaw: s.yaw, pose: 'sit' })), ...RM.activities, ...G.activities];
+  wireDoors(room, [...(RM.doors || []), ...(G.doors || [])]);      // (the fridge's door, Grandad's shed door: tap them, or grab them in VR)
   return room;
 }
 

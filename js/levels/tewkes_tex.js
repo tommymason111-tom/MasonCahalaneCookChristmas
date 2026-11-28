@@ -436,38 +436,10 @@ export const frontGlassTex = once(() => canvasTex(128, 128, (g, w, h) => { const
 // the en-suite's mirror (a frameless mirror of tiles, silvery): a soft reflection of the room
 export const mirrorTex = once(() => canvasTex(128, 128, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#d8e0e4'); gr.addColorStop(0.5, '#a8b4bc'); gr.addColorStop(1, '#ccd6dc'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,0.25)'; g.beginPath(); g.moveTo(10, h); g.lineTo(50, 0); g.lineTo(70, 0); g.lineTo(30, h); g.fill(); }));
 
-// ======== the family dogs, remembered: two little photos on Nan's sideboard (drawn, in the wall photos' style) ========
-// MAX: the Masons' cream-and-brown Shih Tzu, big funny eyes, his topknot tied up in a red bow, sat on the settee
-// ARCHIE: the Cahalanes' black dog, fast asleep in a patch of sun on the grass
-export function dogPhotoTex(who) {
-  return canvasTex(256, 320, (g, w, h) => {
-    const H2 = h - 28, blob = (x, y, rx, ry, col, a = 0) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, rx, ry, a, 0, 7); g.fill(); };
-    const fur = (x, y, rx, ry, cols, n) => { for (let i = 0; i < n; i++) { const a = rnd() * 6.28, r = Math.sqrt(rnd()); g.strokeStyle = cols[Math.floor(rnd() * cols.length)]; g.lineWidth = 1.6; const px = x + Math.cos(a) * rx * r, py = y + Math.sin(a) * ry * r; g.beginPath(); g.moveTo(px, py); g.quadraticCurveTo(px + Math.cos(a) * 5, py + 6, px + Math.cos(a) * 7, py + 11 + rnd() * 5); g.stroke(); } };
-    if (who === 'max') {
-      const bg = g.createLinearGradient(0, 0, 0, H2); bg.addColorStop(0, '#8a5a4a'); bg.addColorStop(1, '#5a3a32'); g.fillStyle = bg; g.fillRect(0, 0, w, H2);   // the settee
-      blob(w / 2, H2 - 10, 120, 40, '#7a4a3c'); blob(60, 70, 50, 40, 'rgba(255,240,220,0.08)');
-      blob(w / 2, 212, 78, 62, '#e8d8bc'); fur(w / 2, 212, 74, 58, ['#f4e8d2', '#d8c09a', '#c8a478', '#fff4e4'], 600);                      // his body
-      blob(w / 2, 128, 64, 58, '#ecdcc0'); blob(w / 2 - 44, 150, 26, 52, '#8a5a32', 0.2); blob(w / 2 + 44, 150, 26, 52, '#8a5a32', -0.2);    // head, brown ears
-      fur(w / 2 - 44, 152, 22, 48, ['#9a6a3a', '#6a4220', '#b8844a'], 220); fur(w / 2 + 44, 152, 22, 48, ['#9a6a3a', '#6a4220', '#b8844a'], 220);
-      fur(w / 2, 132, 58, 50, ['#f6ead6', '#e0caa4', '#fff8ec', '#d0b088'], 520); blob(w / 2, 108, 30, 14, '#a8743e');                         // the brown patch over his eyes
-      for (const s of [-1, 1]) { blob(w / 2 + s * 21, 118, 14, 15, '#fff'); blob(w / 2 + s * 21, 120, 11, 12, '#2a1a10'); blob(w / 2 + s * 24, 115, 3.5, 3.5, '#fff'); }   // big funny eyes
-      blob(w / 2, 142, 10, 7, '#1a1010'); blob(w / 2 - 2, 140, 3, 2, 'rgba(255,255,255,0.6)'); g.strokeStyle = '#3a2418'; g.lineWidth = 2; g.beginPath(); g.moveTo(w / 2, 149); g.quadraticCurveTo(w / 2 - 8, 158, w / 2 - 14, 154); g.moveTo(w / 2, 149); g.quadraticCurveTo(w / 2 + 8, 158, w / 2 + 14, 154); g.stroke();
-      blob(w / 2, 158, 7, 6, '#e86a7a');                                                                                                       // his tongue out
-      fur(w / 2, 80, 16, 16, ['#e8d8bc', '#c8a478'], 120); blob(w / 2, 64, 16, 8, '#d0202c'); blob(w / 2 - 14, 64, 10, 7, '#d0202c', 0.4); blob(w / 2 + 14, 64, 10, 7, '#d0202c', -0.4);   // the topknot and its bow
-    } else {
-      const bg = g.createLinearGradient(0, 0, 0, H2); bg.addColorStop(0, '#5a8a3a'); bg.addColorStop(1, '#3a6a28'); g.fillStyle = bg; g.fillRect(0, 0, w, H2);   // the lawn
-      for (let i = 0; i < 2500; i++) { g.strokeStyle = rnd() < 0.5 ? '#6a9a44' : '#2e5a20'; g.beginPath(); const x = rnd() * w, y = rnd() * H2; g.moveTo(x, y); g.lineTo(x + rnd() * 3 - 1.5, y - 4 - rnd() * 4); g.stroke(); }
-      const sun = g.createRadialGradient(w * 0.55, H2 * 0.55, 10, w * 0.55, H2 * 0.55, 150); sun.addColorStop(0, 'rgba(255,240,170,0.55)'); sun.addColorStop(1, 'rgba(255,240,170,0)'); g.fillStyle = sun; g.fillRect(0, 0, w, H2);
-      blob(w * 0.55, 205, 96, 40, 'rgba(20,40,10,0.35)');                                                                                     // his shadow
-      blob(w * 0.56, 182, 86, 42, '#1a1a1c'); fur(w * 0.56, 182, 82, 38, ['#2a2a2e', '#121214', '#3a3a40'], 500);                              // curled up asleep
-      blob(w * 0.3, 176, 40, 30, '#1c1c1e'); fur(w * 0.3, 176, 36, 26, ['#2a2a2e', '#121214', '#44444a'], 240); blob(w * 0.24, 160, 18, 26, '#141416', 0.6);   // head on his paws, a floppy ear
-      blob(w * 0.36, 200, 30, 9, '#1c1c1e'); blob(w * 0.14, 184, 8, 6, '#0a0a0a');                                                              // paws, nose
-      g.strokeStyle = '#8a8a8a'; g.lineWidth = 2; g.beginPath(); g.moveTo(w * 0.26, 174); g.quadraticCurveTo(w * 0.29, 178, w * 0.32, 174); g.stroke();   // eyes shut
-      g.strokeStyle = '#1a1a1c'; g.lineWidth = 10; g.lineCap = 'round'; g.beginPath(); g.moveTo(w * 0.86, 190); g.quadraticCurveTo(w * 0.95, 215, w * 0.78, 222); g.stroke();   // his tail
-      g.fillStyle = 'rgba(255,255,255,0.18)'; g.beginPath(); g.ellipse(w * 0.6, 160, 50, 10, -0.2, 0, 7); g.fill();                           // the sun on his coat
-      g.fillStyle = '#ffd84a'; for (let i = 0; i < 6; i++) { g.beginPath(); g.arc(20 + rnd() * (w - 40), 30 + rnd() * 80, 3, 0, 7); g.fill(); }   // buttercups
-    }
-    g.fillStyle = '#f4f2ec'; g.fillRect(0, h - 28, w, 28); g.fillStyle = '#3a3a3a'; g.font = 'italic 16px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.fillText(who === 'max' ? 'Max — barked at everything ❤' : 'Archie — sunbathing champion ❤', w / 2, h - 14, w - 10);
-  });
-}
+// travertine marble (the dining table): cream-beige, soft horizontal veins, little pits, polished
+export const travMarbleTex = once(() => canvasTex(512, 256, (g, w, h) => {
+  g.fillStyle = '#d8c8ae'; g.fillRect(0, 0, w, h);
+  for (let y = 0; y < h; y += 2) { const v = Math.sin(y * 0.09) * 8 + Math.sin(y * 0.031 + 1) * 10 + (rnd() - 0.5) * 6; g.fillStyle = `rgb(${214 + v},${198 + v},${172 + v * 0.8})`; g.fillRect(0, y, w, 2); }
+  for (let i = 0; i < 26; i++) { const y = rnd() * h; g.strokeStyle = `rgba(${rnd() < 0.5 ? '170,146,112' : '236,226,208'},${0.25 + rnd() * 0.3})`; g.lineWidth = 1 + rnd() * 3; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= w; x += 32) g.lineTo(x, y + Math.sin(x * 0.02 + i) * 3 + (rnd() - 0.5) * 2); g.stroke(); }
+  for (let i = 0; i < 260; i++) { g.fillStyle = 'rgba(150,126,96,0.35)'; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 1 + rnd() * 5, 0.6 + rnd(), 0, 0, 7); g.fill(); }
+}));
