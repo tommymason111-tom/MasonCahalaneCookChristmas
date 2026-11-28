@@ -33,7 +33,7 @@ import * as THREE from 'three';
 import { Kit } from './kit.js';
 import { NavGrid } from '../nav.js';
 import { part, sph, cyl, merge, vcLambert } from '../geo.js';
-import { photoSlot } from '../portraits.js';
+import { photoSlot, dogPhotoTex } from '../portraits.js';
 import { canvasTex } from '../textures.js';
 import { updateOutdoor, pottedPlant } from './outdoor.js';
 import { rng, bulb, buildBulbs, lightString, MULTI, WARM, wreath, xmasTree, presents, reindeer, hangryTex, calendarTex, flameTex, blanketTex } from './sandybay_props.js';
@@ -588,8 +588,11 @@ export function buildSandyBay(scene) {
     // THE BACK WALL: a window either side of a big mirror, the OAK SIDEBOARD under them (candles, a ginger jar, a vase, a
     // present; the cards), the TALL CABINET in red tinsel, then the tall window (glazed to the floor, like the French doors)
     { const x0 = WB.liv[1] - 0.1, x1 = WB.liv2[0] + 0.1, h = KR2.oakSideboard(X, ZI0, x0, x1, 1), z = ZI0 + 0.225, mx = (WB.liv[1] + WB.liv2[0]) / 2;
-      for (let i = 0; i < 6; i++) { const x = x0 + 0.6 + i * 0.1; k.box(0.1, 0.13 + (i % 3) * 0.03, 0.005, x, h + 0.065 + (i % 3) * 0.015, z - (i % 2) * 0.08, [0xf4f0e6, 0xc8102e, 0x1e5a2a, 0x1e3a8a, 0xd4af37][i % 5], { rot: [0, (i % 2 ? 0.3 : -0.3), 0] }); }
-      k.spawns.push(new THREE.Vector3(x1 - 0.55, h + 0.08, z), new THREE.Vector3(x0 + 0.75, h + 0.08, z + 0.1));
+      // MAX and ARCHIE, the family's dogs, remembered fondly: two framed photos stood on the sideboard
+      [['max', x0 + 0.66, 0.12], ['archie', x0 + 0.98, -0.1]].forEach(([dog, fx, ry]) => { const fz = z - 0.04, fw = 0.26, fh = 0.21, tilt = -0.16;
+        k.box(fw + 0.04, fh + 0.04, 0.02, fx, h + fh / 2 + 0.03, fz, 0x5a3a22, { rot: [tilt, ry, 0] }); k.box(0.02, 0.17, 0.012, fx - Math.sin(ry) * 0.06, h + 0.08, fz - Math.cos(ry) * 0.06, 0x5a3a22, { rot: [-0.45, ry, 0] });
+        const c = Math.cos(ry), sn = Math.sin(ry), off = 0.0115; k.label(dog, fw, fh, [fx + sn * off, h + fh / 2 + 0.03 + Math.sin(-tilt) * off * 0, fz + c * off], yxz(tilt, ry), { tex: dogPhotoTex(dog) }); });
+      k.spawns.push(new THREE.Vector3(x1 - 0.2, h + 0.08, z + 0.15));
       note("CARDS FROM SANDY BAY: 61. CARDS FROM THE FAMILY: 4. (THANKS, EVERYONE.)", 0.32, 0.1, mx, h + 0.004, z + 0.14, [-Math.PI / 2, 0, 0], '#fffbe8', '#8a1a1a', 30);
       k.box(0.86, 0.96, 0.02, mx, 1.6, ZI0 + 0.01, 0xd8dcde); W.tbox('mirror', 0.82, 0.92, 0.004, mx, 1.6, ZI0 + 0.022, 1);
       KR2.tallCabinet(X, ZI0, (WB.liv2[1] + WB.livT[0]) / 2, 1, { w: 0.5 });
@@ -1116,6 +1119,10 @@ export function buildSandyBay(scene) {
   room.tree = { x: TREE.x, z: TREE.z };
   room.drinks = DRINKS;
   room.dogBed = DOGBED;      // Teddy's fluffy bed by the coffee table
+  // Nan's plot, where the family can wander on their own: the home, the L of decking, the back garden, the paving by the
+  // sheds (not the drive, the road or anyone else's garden)
+  room.roamArea = [{ x0: HX0, x1: HX1, z0: HZ0, z1: HZ1 }, { x0: DECK.x0, x1: DECK.x1, z0: HZ1, z1: DECK.z1 }, { x0: DECK.endX, x1: DECK.x1, z0: DECK.zb, z1: HZ1 },
+    { x0: DRIVE.xb, x1: PLOT.x1 - 0.4, z0: L.HEDGE.z1, z1: HZ0 }];
   // the doors you can open (the sheds', the drinks fridge's) and the drinks in the fridge (see sandybay_garden.js)
   GD.wireDoors(room, doors); room.fixedSpawns = fixedSpawns;
   room.lawn = LAWN;

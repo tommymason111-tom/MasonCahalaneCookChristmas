@@ -273,7 +273,7 @@ export function reclinerSofa({ k }, { x, z, len, ry = 0, seats = 3, footUp = [],
     R(sw - 0.06, 0.006, 0.012, lx, 0.8, 0.17, SEAM, 0.002);
     if (footUp.includes(i)) { R(sw - 0.06, 0.09, 0.42, lx, 0.36, -D / 2 - 0.25, col, 0.04); for (const sd of [-1, 1]) { const [bx, bz] = at(lx + sd * (sw / 2 - 0.08), -D / 2 - 0.12); k.box(0.02, 0.02, 0.3, bx, 0.24, bz, 0x1a1a1a, { rot: [0.5, ry, 0] }); } }
     else R(sw - 0.04, 0.26, 0.05, lx, 0.24, -D / 2 + 0.07, SEAM, 0.02);
-    const [px, pz] = at(lx, -0.05); const st = { x: px, z: pz, yaw: ry + Math.PI, h: 0.5 }; k.seats.push(st); out.push(st); }
+    const [px, pz] = at(lx, -0.22); const st = { x: px, z: pz, yaw: ry + Math.PI, h: 0.53 }; k.seats.push(st); out.push(st); }      // (the hips well forward on the cushion: the shins hang in front of the sofa, never through it)
   const ext = footUp.length ? 0.45 : 0, hx = Math.abs(c) * len / 2 + Math.abs(s) * (D + ext) / 2, hz = Math.abs(s) * len / 2 + Math.abs(c) * (D + ext) / 2, [cx, cz] = at(0, -ext / 2);
   k.blockers.push({ x0: cx - hx, x1: cx + hx, z0: cz - hz, z1: cz + hz, y1: 0.95 });
   return out;
@@ -400,9 +400,9 @@ export function cornerSofa({ k }, xc, zc, y0, { la = 2.3, lb = 1.7, D = 0.8 } = 
   R(la, 0.62, 0.16, xc - la / 2, 0.43, zc - 0.08, FR); R(0.16, 0.62, lb, xc - 0.08, 0.43, zc - lb / 2, FR);
   R(0.16, 0.5, D, xc - la + 0.08, 0.37, zc - D / 2, FR); R(D, 0.5, 0.16, xc - D / 2, 0.37, zc - lb + 0.08, FR);
   const seats = [], nA = 3, nB = 1;
-  for (let i = 0; i < nA; i++) { const w = (la - 0.16 - D) / nA + (i === nA - 1 ? 0 : 0), x = xc - la + 0.16 + w * (i + 0.5); R(w - 0.02, 0.14, D - 0.2, x, 0.45, zc - D / 2 - 0.06, CU, 0.06); R(w - 0.04, 0.42, 0.16, x, 0.72, zc - 0.22, BK, 0.07); seats.push({ x, z: zc - D / 2 - 0.1, yaw: Math.PI, h: 0.45 }); }
+  for (let i = 0; i < nA; i++) { const w = (la - 0.16 - D) / nA + (i === nA - 1 ? 0 : 0), x = xc - la + 0.16 + w * (i + 0.5); R(w - 0.02, 0.14, D - 0.2, x, 0.45, zc - D / 2 - 0.06, CU, 0.06); R(w - 0.04, 0.42, 0.16, x, 0.72, zc - 0.22, BK, 0.07); seats.push({ x, z: zc - D + 0.24, yaw: Math.PI, h: 0.5 }); }
   R(D - 0.18, 0.14, D - 0.18, xc - D / 2 - 0.06, 0.45, zc - D / 2 - 0.06, CU, 0.06); R(0.4, 0.4, 0.14, xc - 0.3, 0.72, zc - 0.22, BK, 0.07); R(0.14, 0.4, 0.4, xc - 0.22, 0.72, zc - 0.3, BK, 0.07);
-  for (let i = 0; i < nB; i++) { const z = zc - D - (lb - D - 0.16) / 2; R(D - 0.2, 0.14, lb - D - 0.18, xc - D / 2 - 0.06, 0.45, z, CU, 0.06); R(0.16, 0.42, lb - D - 0.2, xc - 0.22, 0.72, z, BK, 0.07); seats.push({ x: xc - D / 2 - 0.1, z, yaw: -Math.PI / 2, h: 0.45 }); }
+  for (let i = 0; i < nB; i++) { const z = zc - D - (lb - D - 0.16) / 2; R(D - 0.2, 0.14, lb - D - 0.18, xc - D / 2 - 0.06, 0.45, z, CU, 0.06); R(0.16, 0.42, lb - D - 0.2, xc - 0.22, 0.72, z, BK, 0.07); seats.push({ x: xc - D + 0.24, z, yaw: -Math.PI / 2, h: 0.5 }); }
   for (const [x, z, c2] of [[xc - 0.9, zc - 0.35, 0xc8102e], [xc - 0.35, zc - 1.2, 0x2f6d73]]) R(0.36, 0.36, 0.12, x, 0.68, z, c2, 0.06);
   k.seats.push(...seats);
   k.blockers.push({ x0: xc - la, x1: xc, z0: zc - D, z1: zc, y1: y0 + 0.8 }, { x0: xc - D, x1: xc, z0: zc - lb, z1: zc - D, y1: y0 + 0.8 });

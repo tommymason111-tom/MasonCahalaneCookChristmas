@@ -87,3 +87,47 @@ export async function paintPhotos(renderer, slots) {
     s.tex.needsUpdate = true; if (s.onPaint) s.onPaint(s);
   }
 }
+
+// THE FAMILY'S DOGS, remembered fondly: a painted photo of each (the same two dogs in both of Nan's houses).
+// dogPhotoTex('max') : the Masons' little cream-and-brown Shih Tzu, big funny eyes and a topknot with a bow
+// dogPhotoTex('archie'): the Cahalanes' black dog, asleep in a patch of sun on the grass
+// Returns a CanvasTexture (320 x 250, a caption strip along the bottom, like the wall photos)
+export function dogPhotoTex(name, { w = 320, h = 250 } = {}) {
+  let sd = name === 'max' ? 11 : 23; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;      // (seeded: the same dog every time)
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), ph = h - 30;
+  const heart = (x, y, s, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x, y + s * 0.3); g.bezierCurveTo(x, y, x - s * 0.5, y, x - s * 0.5, y + s * 0.3); g.bezierCurveTo(x - s * 0.5, y + s * 0.6, x, y + s * 0.8, x, y + s); g.bezierCurveTo(x, y + s * 0.8, x + s * 0.5, y + s * 0.6, x + s * 0.5, y + s * 0.3); g.bezierCurveTo(x + s * 0.5, y, x, y, x, y + s * 0.3); g.fill(); };
+  const fur = (x, y, rx, ry, cols, n = 260, len = 7) => { for (let i = 0; i < n; i++) { const a = rnd() * Math.PI * 2, r = Math.sqrt(rnd()); const px = x + Math.cos(a) * rx * r, py = y + Math.sin(a) * ry * r; g.strokeStyle = cols[i % cols.length]; g.lineWidth = 2; g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.cos(a) * len * 0.6, py + Math.sin(a) * len + 2); g.stroke(); } };
+  if (name === 'max') {
+    const bg = g.createRadialGradient(w / 2, ph * 0.4, 10, w / 2, ph / 2, w * 0.7); bg.addColorStop(0, '#f2e6d4'); bg.addColorStop(1, '#b89a7a'); g.fillStyle = bg; g.fillRect(0, 0, w, ph);
+    g.fillStyle = '#8a6a8a'; g.fillRect(0, ph * 0.78, w, ph * 0.22);                                                // the cushion he's sat on
+    const cx = w / 2, cy = ph * 0.52;
+    g.fillStyle = '#e8d8bc'; g.beginPath(); g.ellipse(cx, cy + 50, 70, 52, 0, 0, 7); g.fill(); fur(cx, cy + 50, 68, 50, ['#efe2c8', '#d8c4a0', '#f6ecd8']);      // the body (long cream fur)
+    for (const s of [-1, 1]) { g.fillStyle = '#8a5a32'; g.beginPath(); g.ellipse(cx + s * 52, cy + 6, 22, 42, s * 0.25, 0, 7); g.fill(); fur(cx + s * 52, cy + 10, 20, 40, ['#9a6a3a', '#7a4a22', '#b07a44'], 140, 9); }   // the brown ears
+    g.fillStyle = '#efe2c8'; g.beginPath(); g.ellipse(cx, cy, 50, 44, 0, 0, 7); g.fill(); fur(cx, cy, 48, 42, ['#f6ecd8', '#e2d0b0', '#d4b48a']);
+    g.fillStyle = '#a87444'; g.beginPath(); g.ellipse(cx, cy - 18, 26, 14, 0, 0, 7); g.fill();                     // the brown patch over his eyes
+    for (const s of [-1, 1]) { g.fillStyle = '#1a1210'; g.beginPath(); g.ellipse(cx + s * 19, cy - 6, 11, 12, 0, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.arc(cx + s * 19 - 3, cy - 10, 3.5, 0, 7); g.fill(); g.beginPath(); g.arc(cx + s * 19 + 4, cy - 3, 1.5, 0, 7); g.fill(); }   // BIG FUNNY EYES
+    g.fillStyle = '#2a1a14'; g.beginPath(); g.ellipse(cx, cy + 12, 8, 6, 0, 0, 7); g.fill();                       // the nose
+    g.strokeStyle = '#6a4a3a'; g.lineWidth = 2; g.beginPath(); g.arc(cx - 5, cy + 20, 5, 0.2, Math.PI - 0.2); g.arc(cx + 5, cy + 20, 5, 0.2, Math.PI - 0.2); g.stroke();
+    g.fillStyle = '#e86a8a'; g.beginPath(); g.ellipse(cx + 2, cy + 28, 5, 7, 0, 0, 7); g.fill();                    // a little tongue
+    g.fillStyle = '#efe2c8'; g.beginPath(); g.ellipse(cx, cy - 52, 14, 18, 0, 0, 7); g.fill(); fur(cx, cy - 56, 12, 16, ['#f6ecd8', '#d8c4a0'], 60, 6);   // the topknot...
+    g.fillStyle = '#d0304a'; g.beginPath(); g.moveTo(cx, cy - 42); g.lineTo(cx - 16, cy - 50); g.lineTo(cx - 16, cy - 34); g.closePath(); g.fill(); g.beginPath(); g.moveTo(cx, cy - 42); g.lineTo(cx + 16, cy - 50); g.lineTo(cx + 16, cy - 34); g.closePath(); g.fill(); g.beginPath(); g.arc(cx, cy - 42, 4, 0, 7); g.fill();   // ...with its bow
+  } else {
+    const sky = g.createLinearGradient(0, 0, 0, ph); sky.addColorStop(0, '#8ec0e8'); sky.addColorStop(0.35, '#d8ecf6'); sky.addColorStop(0.36, '#6aa04a'); sky.addColorStop(1, '#4a8a34'); g.fillStyle = sky; g.fillRect(0, 0, w, ph);
+    for (let i = 0; i < 900; i++) { g.strokeStyle = rnd() < 0.5 ? '#3a7a2a' : '#7ab45a'; g.lineWidth = 1.2; const x = rnd() * w, y = ph * 0.36 + rnd() * ph * 0.64; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (rnd() - 0.5) * 4, y - 6); g.stroke(); }
+    const sun = g.createRadialGradient(w * 0.55, ph * 0.72, 10, w * 0.55, ph * 0.72, 150); sun.addColorStop(0, 'rgba(255,240,170,0.55)'); sun.addColorStop(1, 'rgba(255,240,170,0)'); g.fillStyle = sun; g.fillRect(0, 0, w, ph);   // his patch of sun
+    const cx = w * 0.52, cy = ph * 0.72;
+    g.fillStyle = '#141414'; g.beginPath(); g.ellipse(cx, cy, 92, 34, -0.05, 0, 7); g.fill(); fur(cx, cy, 90, 32, ['#1a1a1a', '#2a2a2a', '#0e0e0e', '#3a3a38'], 400, 6);      // curled up asleep
+    g.beginPath(); g.ellipse(cx - 84, cy + 4, 34, 26, 0.2, 0, 7); g.fill(); fur(cx - 84, cy + 4, 32, 24, ['#1a1a1a', '#2e2e2e'], 160, 5);                                  // the head, resting on his paws
+    g.fillStyle = '#0a0a0a'; g.beginPath(); g.ellipse(cx - 74, cy - 14, 16, 10, -0.6, 0, 7); g.fill();                                                                   // a floppy ear
+    g.beginPath(); g.ellipse(cx - 112, cy + 10, 16, 11, 0.1, 0, 7); g.fill(); g.fillStyle = '#2a2a2a'; g.beginPath(); g.arc(cx - 124, cy + 8, 4, 0, 7); g.fill();          // the muzzle, the nose
+    g.strokeStyle = '#5a5a5a'; g.lineWidth = 2; g.beginPath(); g.arc(cx - 92, cy, 6, 0.2, Math.PI - 0.2); g.stroke();                                                       // eyes shut, content
+    for (const dx of [-64, -44]) { g.fillStyle = '#1a1a1a'; g.beginPath(); g.ellipse(cx + dx, cy + 26, 16, 8, 0, 0, 7); g.fill(); }
+    g.strokeStyle = '#141414'; g.lineWidth = 9; g.beginPath(); g.moveTo(cx + 84, cy + 6); g.quadraticCurveTo(cx + 110, cy + 30, cx + 70, cy + 32); g.stroke();             // the tail curled round
+    g.fillStyle = 'rgba(255,255,255,0.5)'; g.font = 'italic 16px Georgia, serif'; g.fillText('z', cx - 70, cy - 40); g.font = 'italic 12px Georgia, serif'; g.fillText('z', cx - 58, cy - 52);
+  }
+  g.fillStyle = 'rgba(255,230,190,0.1)'; g.fillRect(0, 0, w, ph);
+  g.fillStyle = '#f4f2ec'; g.fillRect(0, ph, w, 30); g.fillStyle = '#3a3a3a'; g.font = 'italic 15px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const cap = name === 'max' ? 'Max — barked at everything' : 'Archie — sunbathing champion', tw = g.measureText(cap).width;
+  g.fillText(cap, w / 2 - 8, ph + 15); heart(w / 2 + tw / 2 + 2, ph + 8, 13, '#c8304a');
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
+}
