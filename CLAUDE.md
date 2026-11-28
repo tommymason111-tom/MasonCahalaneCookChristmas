@@ -30,7 +30,7 @@ Every update bumps the version (like Ronnie Simulator).
 
 ## The family (real people: keep the jokes affectionate)
 
-- The Masons: Tommy, Charli, Karen, Paul. The Cahalanes: Lisa, Michael, Sophie, Jimmy. The Cooks: Joan (Nan). The owner doesn't want a quiz.
+- The Masons: Tommy, Charli, Karen, Paul. The Cahalanes: Lisa, Michael, Sophie, Jimmy. The Cooks: Joan (Nan); Grandad is Robert Cook (Nan's husband: his office was on the left of Tewkes Road from the living room, and he built the big gate on the decking). Keep anything about him warm and respectful. The owner doesn't want a quiz.
 - Karen and Lisa are sisters; Joan is their mum. Lisa works at Asda and looks after Michael, who annoys her. Michael is a
   retired postman who had a brain injury: never joke about the injury. Sophie works in London and goes out with her
   girlfriends. Jimmy is very tall, loves games and his PC, and works in a school where the kids love him. Joan is shorter,
