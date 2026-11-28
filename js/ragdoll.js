@@ -619,7 +619,7 @@ export class Ragdoll {
           for (const [p, q] of [[a, b], [b, c], [a, c]]) {
             if (p === q) continue;
             if (core[p] && core[q] && !(sideOf[p] && sideOf[q] && sideOf[p] !== sideOf[q])) continue;   // shirt hems over the hips stay joined (but the two legs come apart)
-            if (adjacent(p, q) && (shoulder(p, q) || shoulder(q, p)) && near(p, q, cx, cy, cz, 1)) continue;        // the armpit: the skin stretches with the arm, never tears open (but an arm held against the body in the scan comes away from it further down)
+            if (adjacent(p, q) && (shoulder(p, q) || shoulder(q, p))) continue;        // the armpit: the skin stretches with the arm, never tears open (but an arm held against the body in the scan comes away from it further down)
             if (!adjacent(p, q) || ((isArm[p] || isArm[q]) && !near(p, q, cx, cy, cz))) { ok = false; break; }
           }
         }
