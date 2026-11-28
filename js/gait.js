@@ -234,12 +234,19 @@ export class Gait {
     let f = ev(CADENCE, vn) / 120 * (1 + 0.2 * h);
     // WOBBLY (Michael): an unsteady walk, never quite in time, and every few seconds a lurch to one side he catches
     // himself from. LANKY (Jimmy): long loping strides, fewer of them
-    const wob = clamp(c.wobble || 0, 0, 1), lk = clamp(c.lanky || 0, 0, 1);
+    const wob = clamp(c.wobble || 0, 0, 2), lk = clamp(c.lanky || 0, 0, 1);
     this.wt = (this.wt || 0) + dt;
     if (wob > 0) {
       f *= 1 + 0.1 * wob * Math.sin(this.wt * 1.7) * Math.sin(this.wt * 0.63 + 1);
       this.lurchT = (this.lurchT == null ? 2 + Math.random() * 4 : this.lurchT) - dt * this.moveW;
-      if (this.lurchT <= 0) { this.lurchT = 3 + Math.random() * 5; this.lurchV = (Math.random() < 0.5 ? -1 : 1) * (3.5 + Math.random() * 2.5) * wob; }
+      if (this.lurchT <= 0) { this.lurchT = 2.5 + Math.random() * 4; this.lurchV = (Math.random() < 0.5 ? -1 : 1) * (3.5 + Math.random() * 2.5) * wob; }
+      // NEAR FALLS: every so often (walking or stood) a big stumble: the body pitches over to one side, the arms windmill,
+      // a staggered catch-step or two, and he's back. He never goes over on his own
+      this.nfT = (this.nfT ?? 8 + Math.random() * 10) - dt;
+      if (this.nfT <= 0 && !this.nf && r.mode === 'anim' && !c.seated && !c.down && c.state !== 'act') { this.nfT = 12 + Math.random() * 16; this.nf = 1e-3; this.nfSide = Math.random() < 0.5 ? -1 : 1; this.lurchV = (this.lurchV || 0) + this.nfSide * 13 * Math.min(1, wob); c.onNearFall && c.onNearFall(); }
+      if (this.nf > 0) { this.nf += dt; if (this.nf >= 1.6 || c.seated || c.down || r.mode !== 'anim') this.nf = 0;
+        else if (this.nf < 0.55 && dt > 0) { const p = 0.75 * (1 - this.nf / 0.55), y = r.yaw;      // (pitched over: the body carried a step or two sideways and on, the feet catch up)
+          root.x += (Math.cos(y) * this.nfSide * 0.8 + Math.sin(y) * 0.45) * p * dt; root.z += (-Math.sin(y) * this.nfSide * 0.8 + Math.cos(y) * 0.45) * p * dt; } }
       // (a spring: kicks over, overshoots a touch on the way back, settles)
       if (dt > 0) { this.lurchV = (this.lurchV || 0) + (-30 * (this.lurch || 0) - 5 * (this.lurchV || 0)) * dt; this.lurch = (this.lurch || 0) + this.lurchV * dt; }
     }
@@ -344,7 +351,7 @@ export class Gait {
     const ck = clamp(c.crouchK || 0, 0, 1);      // (crouched: set by a mode, e.g. Search & Destroy; the hips go down, the feet stay planted, so the knees bend)
     const tilt = (mix3(2, 7, 12, run, spr) + mix3(1.5, 2.5, 3, run, spr) * dbl) * D * mw + 22 * D * ck;
     const roll = -this.bank;
-    const wob = clamp(c.wobble || 0, 0, 1), lk = clamp(c.lanky || 0, 0, 1), wt = this.wt || 0, lu = wob > 0 ? (this.lurch || 0) * mw : 0;
+    const wob = clamp(c.wobble || 0, 0, 2), lk = clamp(c.lanky || 0, 0, 1), wt = this.wt || 0, lu = wob > 0 ? (this.lurch || 0) * Math.max(mw, this.nf > 0 ? Math.sin(Math.PI * Math.min(1, this.nf / 1.6)) : 0) : 0;
     // (wobbly: an uneven drift, side to side and fore and aft, that never repeats, plus the lurch)
     const wn = wob > 0 ? (Math.sin(wt * 1.13) * 0.6 + Math.sin(wt * 2.71 + 2) * 0.4) * wob * mw : 0, wf = wob > 0 ? Math.sin(wt * 0.87 + 4) * Math.sin(wt * 1.9) * wob * mw : 0;
     this.wn = wn; this.wf = wf; this.lu = lu;
@@ -360,13 +367,22 @@ export class Gait {
     r.jiggle = h > 0.02 ? clamp(-this.thud / kH * 6 * h, -0.25, 0.25) : 0;
     this.upper(walking);
   }
+  // a near fall (wobbly: see advance): the arms windmill for balance over whatever they were doing, eased in and out; stood
+  // still, the chest pitches over to the side too (walking, the lurch does that)
+  nearFall(stood) {
+    const r = this.r, P = r.pose, k = this.nf / 1.6, b = Math.sin(Math.PI * Math.min(1, k * 1.4)) ** 0.7;
+    for (const S of SIDES) { const sx = S === 'L' ? 1 : -1, a = this.nf * 12 + (S === 'L' ? 0 : 2.2);
+      _q2.copy(P['uArm' + S]); r.aim('uArm' + S, sx * 0.85, 0.35 + 0.55 * Math.sin(a), 0.6 * Math.cos(a)); P['uArm' + S].copy(_q2.slerp(P['uArm' + S], b));
+      _q2.copy(P['lArm' + S]); r.aim('lArm' + S, sx * 0.7, 0.55 + 0.5 * Math.sin(a + 0.7), 0.6 * Math.cos(a + 0.7)); P['lArm' + S].copy(_q2.slerp(P['lArm' + S], b)); }
+    if (stood) P.chest.premultiply(_q.setFromAxisAngle(_Z, -(this.lurch || 0) * 7 * D * b));
+  }
   upper(walking) {
     const r = this.r, c = this.c, P = r.pose, run = this.run, spr = this.spr, mw = this.moveW, h = this.heavy;
-    if (mw < 0.002 && !walking) { this.curlTo(0); return; }
+    if (mw < 0.002 && !walking) { this.curlTo(0); if (this.nf > 0) this.nearFall(true); return; }
     const ph = this.ph, cyc = Math.cos(TAU * ph);
     // the chest: turns against the pelvis, leans with speed (a big lean at a sprint) and into a speed-up, banks into turns
     const thor = mix3(6, 10, 14, run, spr) * D * cyc * mw;
-    const wob = clamp(c.wobble || 0, 0, 1), lk = clamp(c.lanky || 0, 0, 1), wn = this.wn || 0, wf = this.wf || 0, lu = this.lu || 0;
+    const wob = clamp(c.wobble || 0, 0, 2), lk = clamp(c.lanky || 0, 0, 1), wn = this.wn || 0, wf = this.wf || 0, lu = this.lu || 0;
     // (wobbly: the chest rocks over the hips and throws the other way to catch a lurch; lanky: a slight stoop, the head
     // poked forward, as tall people do)
     _q.setFromAxisAngle(_Y, thor * (1 + 0.4 * lk)).multiply(_q2.setFromAxisAngle(_X, this.lean + (7 * lk * mw + 5 * wf) * D)).multiply(_qi.setFromAxisAngle(_Z, -this.bank * 0.5 - (7 * wn + 6 * lu) * D));
@@ -390,6 +406,7 @@ export class Gait {
       if (W > 0.999) { r.aim('uArm' + S, u0, u1, u2); r.aim('lArm' + S, _v.x, _v.y, _v.z); }
       else { _q2.copy(P['uArm' + S]); r.aim('uArm' + S, u0, u1, u2); P['uArm' + S].copy(_q2.slerp(P['uArm' + S], W)); _q2.copy(P['lArm' + S]); r.aim('lArm' + S, _v.x, _v.y, _v.z); P['lArm' + S].copy(_q2.slerp(P['lArm' + S], W)); }
     }
+    if (this.nf > 0) this.nearFall(false);
     // hands: relaxed walking, a loose fist running
     this.curlTo((0.2 + 0.32 * run) * mw);
     // the head stays level and looks where it's going (it's posed on its own, not carried by the chest)

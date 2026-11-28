@@ -118,7 +118,7 @@ export const FAMILY = {
   },
   michael: {
     name: 'Michael', role: "Lisa's husband · retired postman", team: 'cahalane', color: '#d35400', voicePitch: 0.8, emoji: '✉️', heavy: true,
-    prop: 'stick', walkMul: 0.82, steady: 1, wobble: 1,      // (his walking stick, in his right hand, and a slower, steadier walk: js/xmas/stick.js)
+    prop: 'stick', walkMul: 0.82, steady: 1, wobble: 1.6,      // (his walking stick, in his right hand, and a slower, steadier walk: js/xmas/stick.js)
     model: './assets/family/michael.glb', modelBody: { h: H.michael, fit: true, softShoulders: true, neckR: 0.09, girth: 1.15, bind: bindFromMarks(H.michael, { sh: [0.13, 0.800, -0.02], el: [0.279, 0.811, -0.022], ha: [0.502, 0.822, 0.042] }, { girth: 1.15, hipX: 0.068, hipY: 0.47, kneeY: 0.27, kneeX: 0.11, ankX: 0.16, neckY: 0.85 }) },      // (T-pose, feet apart)
     blurb: "Lisa's husband. Retired postman, gets about with his stick, still can't walk past a letterbox, and will tell you about his mum whether you ask or not.",
     banks: {
@@ -179,6 +179,78 @@ export const FAMILY = {
     },
   },
 };
+// MORE ABOUT EVERYONE: lines added to their banks (and the banks their everyday habits use: js/xmas/habits.js).
+// Paul loves a bargain and works for BT; Karen cleans for people (as well as her own house, twice); Charli's in insurance in
+// London and goes travelling; Tommy's girlfriend is Tasha; Sophie's drinks and holidays with the girls; Jimmy's gaming PC;
+// Sophie and Charli are single and their mums and Nan keep trying to set them up. And the two dogs we remember: the Masons'
+// Max (a little Shih Tzu with funny eyes who barked at everything) and the Cahalanes' Archie (a black dog who loved the sun).
+// Max and Archie are only ever remembered fondly.
+const MORE = {
+  paul: {
+    chatter: ["Karen, this jumper was four quid. FOUR. In the sale. Feel the quality.", "I never pay full price. Full price is for people who don't know what they're doing.", 'Joan, have you tried turning it off and on again? ...The telly, Joan, not the oven.',
+      "I'm BT, Joan. I know broadband. Your router's in a drawer. It needs air. It needs to BREATHE.", "Thirty-odd years at BT. I've seen every cable in Essex. Some of them twice.", "The BT van's outside if anyone needs a ladder. I'm not supposed to. I'm off.",
+      "Charli, two-for-one on suitcases. I've bought you one. And one for me. I'm not going anywhere.", "Buy one get one free, Karen. I've got eleven of them now.", "Max used to bark at the BT van. Every morning. My own van.",
+      "Tommy, how's Tasha? Has she seen the light yet? I'm joking. She's lovely. Too good for you."],
+    deal: ['Ooh. Half price. HALF.', 'Look at that. Ninety-nine pence. Nobody tell Karen.', "That's a bargain, that. I don't need it. It's a bargain.", 'Free delivery! That\'s basically free money.'],
+    tinker: ["Hang on, this is just a loose screw. Ten seconds.", "There. Fixed. Don't touch it.", "Who made this? A screw like that? Criminal."],
+    hit: ["Oi! Have you tried turning yourself off and on again?", 'That was a bargain shot, that.'],
+  },
+  karen: {
+    chatter: ["I did three houses this week. Three. And then I came home and did mine.", "People pay me to clean, Mum. You get it free. Lift your feet.", "I've cleaned for a woman with seven cats. I'm not scared of anything.",
+      'Charli, there\'s a lovely boy at work. Well, his mum\'s house. I clean it. He\'s got a van.', "Charli, Sophie, I'm only SAYING, Jean's son is single.", 'Lisa, our girls are single. We should do something. We\'re doing something.',
+      'Tommy, bring Tasha next year. I\'ll do the spare room. I\'ve already done the spare room.', "Max would've barked at that cracker. He barked at everything, bless him.", 'I still put Max\'s little bowl out at Christmas. Don\'t look at me like that.'],
+    clean: ['There. Look at that shine.', 'Who keeps putting crumbs HERE?', 'Mum, when did you last do behind this? Don\'t answer.', 'I can\'t sit down with it like that.'],
+    plump: ['Diamond way up. Diamond. Way. Up.', 'There. Now nobody sit on them.'],
+  },
+  charli: {
+    chatter: ["I do insurance. In London. No, I can't get you a better quote on the van, Dad.", "Technically, Michael, that stick is a pre-existing condition.", "I'm booking somewhere for spring. Nowhere with a train to Shoeburyness.",
+      "I went on a girls' trip with twelve women I'd never met. Now I've got twelve best friends and a tattoo.", 'Mum, stop setting me up. I\'m not meeting Jean\'s son. I don\'t care that he\'s got a van.',
+      'Nan, I\'m not going on a date with Brenda\'s grandson. ...Is he tall?', 'Sophie, they\'re doing it again. The mums. Look at them. Plotting.', 'Tommy, is Tasha coming next year or has she seen sense?', "Max would've barked at Jimmy. He barked at anything taller than a chair."],
+    selfie: ['Everyone squeeze in. Not you, Dad. Fine, you.', 'One more. Chin down. CHIN.', "That's going on the story."],
+  },
+  tommy: {
+    chatter: ['Tasha says Merry Christmas, everyone. She\'s at her mum\'s. She says sorry about Dad in advance.', "Yes, Nan, I'm still with Tasha. Yes, she's lovely. No, I haven't. Nan!", "Mum, Tasha's not coming next year if you've already made up the spare room. That's pressure.",
+      "Dad's been on BT hold music since the Queen's speech. He WORKS there.", 'Max used to bark at me for coming in my own front door. Every single time.'],
+    nanPhone: ['Right, Nan. Give it here. No, keep hold of it, just... tap THERE.', 'See that little green button? Not that one. The other green one.', "Nan, that's the torch. Again."],
+  },
+  sophie: {
+    chatter: ["The girls are doing Ibiza in June. I'm going. I've already told work. Sort of.", "Prosecco o'clock. It's always Prosecco o'clock.", 'Nan, I\'m not going on a date with Maureen\'s son. He\'s fifty-four.',
+      'Mum, stop. I can find my own boyfriend. ...Who were you going to say?', 'Charli, they\'re doing it again. The setting up. Run.', 'Holiday with the girls, then I\'ll think about boys. Then another holiday.',
+      "Archie would've been flat out in that sunny window, wouldn't he? Bless him.", 'Teddy, you\'re lovely, but you\'re not Archie. Don\'t tell Mum I said that.'],
+    selfie: ['Wait, wait, good light. GOOD LIGHT.', 'Girls are going to love this.', 'Nan, look at the phone. No, the phone. Nan!'],
+    cheers: ['Cheers, everyone! To Nan!', 'Merry Christmas! Bottoms up!'],
+  },
+  jimmy: {
+    chatter: ["My PC's got more lights on it than Nan's tree.", "I built my gaming PC myself. It cost more than my car. My car's worse.", 'Mum, I\'m not on my phone, it\'s a handheld. It\'s completely different.',
+      "Archie used to lie in the sun by the back door all day. Best dog ever. Don't tell Teddy.", 'The kids asked what I want for Christmas. I said a new graphics card. They made me a card. Close enough.'],
+    duck: ['Mind the frame. Every time.', 'Who builds doors this small?'],
+  },
+  lisa: {
+    chatter: ['Sophie, Brenda\'s nephew is single. He works at the Asda in Basildon. Management.', 'Karen, I\'ve got a plan for the girls. Nan\'s in on it.', 'Archie loved this weather. He\'d find the one patch of sun and that was him for the day.',
+      "I still miss Archie. Teddy, you're my baby now. Don't tell Archie."],
+    teddyCheck: ['Where\'s Teddy? Oh, there he is.', 'Teddy? ...Good boy. Stay there.', 'Just checking on my baby.'],
+  },
+  michael: {
+    wobble: ['Whoa! ...I\'m alright. I\'m alright!', 'Steady, Michael. Steady.', 'Did the floor just move? That floor moved.', 'Woah-oh-oh! ...Nobody saw that.', 'I meant to do that. Dance move.', 'Hold on, hold on... and we\'re back!'],
+    stickLeave: ['I\'ll leave that there for a bit. Don\'t let Teddy have it.', 'Don\'t need it, me. Not today.'],
+    stickGet: ['Where\'s my stick? There it is.', 'Better have my stick, before Lisa says.'],
+    chatter: ['Archie used to follow the sun round the garden. He\'d move every hour. Clever dog.', "Sophie's single, you know. Lisa's got a list. I've seen the list."],
+  },
+  joan: {
+    chatter: ["Sophie, darling, Maureen's son is single. He's ever so nice. He's got his own bungalow.", 'Charli, love, Brenda\'s grandson is coming to the club on Friday. I\'m only saying.', 'Tommy, darling, when are you going to marry that lovely Tasha?',
+      "Tommy, bring Tasha round, I'll do a trifle.", 'Max would bark at the postman, the paper boy and the wind. Funny little face, bless him.', 'Archie used to lie in that sunny patch in the garden all afternoon. Lovely dog.',
+      'I miss those two dogs. Max and Archie. Our little family.', "Sophie and Charli, I'm going to find you both a nice young man if it's the last thing I do."],
+    choc: ['Ooh, just the one.', 'The purple one. Always the purple one.', 'Don\'t tell Lisa.'],
+    sigh: ['Ooh, that\'s better.', 'Ooh, my legs. Two hundred leaflets.', 'Lovely. Now nobody ask me to get up.'],
+    holiday: ["The Sandy Bay girls and me are off to Torquay in March. Then Benidorm in June. Then we'll see.", "We've booked a coach trip to the Lakes, darlings. Twelve of us and a flask.",
+      "Maureen's organising a cruise. A little one. Three nights. We'll need a holiday after it.", "I've been to more places this year than you lot. I've got the magnets to prove it.",
+      "Twenty-two years of bingo and I've never won a full house. Not once. Big Sue wins every week. I'm happy for her. I am.", "I was one number off a line on Thursday. ONE. Pat had it. Good for Pat.",
+      "I don't mind not winning at bingo, darling. It's the company. ...I'd like to win once."],
+    leaflets: ['Bingo Tuesday, darlings. Take one.', 'That\'s the Sandy Bay newsletter. I deliver it. I\'m very important.'],
+  },
+};
+MORE.joan.chatter = MORE.joan.chatter.concat(MORE.joan.holiday);      // (Nan's holidays with the Sandy Bay girls, and the bingo she never wins: in her chatter too)
+for (const id in MORE) for (const b in MORE[id]) FAMILY[id].banks[b] = (FAMILY[id].banks[b] || []).concat(MORE[id][b]);
 export const FAMILY_IDS = Object.keys(FAMILY);
 export const PLAYERS = FAMILY_IDS;       // anyone can be played, Nan too
 for (const id of FAMILY_IDS) FAMILY[id].h = H[id];

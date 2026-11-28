@@ -40,7 +40,7 @@ function makeStickMesh() {
 export class Stick {
   constructor(c) {
     this.c = c; this.mesh = makeStickMesh(); c.scene.add(this.mesh);
-    this.mode = 'hand';            // hand | fall | lying | pickup | lean | teddy
+    this.mode = 'hand';            // hand | fall | lying | pickup | lean | teddy | parked
     this.tip = new THREE.Vector3(); this.tipSet = false;
     this.grip = new THREE.Vector3();                     // where the hand's aiming the crook (world)
     this.len = 0.82;                                     // crook top to tip: worked out from his arm once his model's in
@@ -157,6 +157,7 @@ export class Stick {
           if (d < 1.1 * kH) { this.startPickup(); c.active = this.wasActive ?? true; }
           else if (this.waitT - (this.walkT || 0) > 2) { this.walkT = this.waitT; if (this.wasActive == null) this.wasActive = c.active; c.active = false; c.goTo(m.position.x, m.position.z, 0.8); } } }
         break;
+      case 'parked': break;         // left stood up somewhere: it stays there till he comes back for it (collect)
       case 'teddy': break;          // in Teddy's mouth: he places it (teddy.js)
       case 'pickup': this.pickup(dt); break;
     }
@@ -222,6 +223,21 @@ export class Stick {
     m.quaternion.slerpQuaternions(this.from.q, _q2, w); m.position.lerpVectors(this.from.p, hand, w);
     if (k >= 1) { c.stoopK = 0; this.mode = 'hand'; this.tipSet = false; if (c.banks && c.banks.stick && Math.random() < 0.6) c.say('stick', 3); }
   }
+  // SOMETIMES HE HAS IT, SOMETIMES HE DOESN'T (js/xmas/life.js decides): left stood up, leant a little, where he is (by his
+  // right foot), and he goes without it (no stick poses, a touch less steady) until he goes back for it
+  park() {
+    const c = this.c, r = c.rag; if (this.mode !== 'hand' || !this.holding()) return false;
+    const kH = r.height / 1.68, y = r.yaw, s = Math.sin(y), co = Math.cos(y);
+    const tx = r.root.x - co * 0.3 * kH + s * 0.12 * kH, tz = r.root.z + s * 0.3 * kH + co * 0.12 * kH;
+    _b.set(tx, floorAt(tx, tz), tz); _a.set(tx - co * 0.12, _b.y + this.len * 0.99, tz + s * 0.12);      // (leant over a touch, toward where he was)
+    this.orient(_a, _b, y); this.setLen(this.len); this.mode = 'parked'; this.parkedAt = new THREE.Vector3(tx, 0, tz);
+    if (c.steady0 == null) c.steady0 = c.steady || 0; c.steady = 0;
+    const hp = r.handPose && r.handPose.lArmR; if (hp) hp.curl = 0;
+    return true;
+  }
+  // back for it: he's there (life.js walks him over)
+  collect() { if (this.mode !== 'parked') return false; this.startPickup(); if (this.c.steady0 != null) this.c.steady = this.c.steady0; return true; }
+  get parked() { return this.mode === 'parked'; }
   // Teddy hands it back (teddy.js)
   fromTeddy() { this.startPickup(); this.waitT = 0; if (this.wasActive != null) { this.c.active = this.wasActive; this.wasActive = null; } }
 }

@@ -22,6 +22,7 @@ import { Hangry, Fling } from './games.js';
 import { Hud } from './hud.js';
 import { Carols } from './carols.js';
 import { Teddy } from './teddy.js';
+import { Life } from './life.js';      // (the family getting on with their own day, and their everyday habits)
 
 addChristmasFood();
 // the family join the squad list, so they're built exactly like Ronnie Simulator's characters
@@ -140,6 +141,8 @@ hud.setMode(SEL.mode);
 // Teddy, the Cahalanes' poodle: by Lisa, in every house and every game (teddy.js)
 let teddy = null; try { teddy = new Teddy(game); } catch (e) { console.warn('teddy', e); }
 game.teddy = teddy;
+let life = null; try { life = new Life(game); } catch (e) { console.warn('life', e); }
+game.life = life;
 window.XM = { THREE, game, mode, cast, player, room, scene, renderer, camera, items, teddy, sim: (dt) => frame(dt) };
 
 // Michael has a sit down now and then (Free Roam, Feed Nan): a free seat in the lounge (not Nan's), his stick leant on it
@@ -368,6 +371,7 @@ function frame(simDt) {
   physics.step(dt);
   if (room.nav) room.nav.spent = 0;
   for (const c of cast) c.update(dt, ctx);
+  if (life) life.update(dt);
   // nobody walks through anybody (or you)
   for (let i = 0; i < cast.length; i++) {
     const a = cast[i].rag; if (a.mode === 'ragdoll' || cast[i].seated) continue;

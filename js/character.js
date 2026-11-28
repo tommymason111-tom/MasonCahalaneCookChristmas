@@ -323,6 +323,8 @@ export class Character {
   // rub their hands, put their hands on their hips, fold their arms. One at a time, eased in and out.
   fidget(t) {
     const r = this.rag;
+    if (this.gait && this.gait.nf > 0) return;      // (mid-wobble: the arms are out for balance)
+    if (this.habit) return;      // (busy with something of their own: js/xmas/habits.js)
     if (this.fidgetT == null) { this.fidgetT = 3 + Math.random() * 6; this.fidgetK = null; }
     if (!this.fidgetK) { if (t > (this.fidgetAt ?? (this.fidgetAt = t + this.fidgetT))) { this.fidgetK = ['look', 'scratch', 'watch', 'stretch', 'rub', 'hips', 'fold', 'look', 'nod'][Math.floor(Math.random() * 9)]; this.fidgetS = t; this.fidgetD = 1.8 + Math.random() * 2.2; this.fidgetSide = Math.random() < 0.5 ? -1 : 1; } return; }
     const u = (t - this.fidgetS) / this.fidgetD;
@@ -417,7 +419,7 @@ export class Character {
         if (this.headExtra && !this.fidgetK && !(this.speakT > 0)) this.headExtra = null;
         this.setIdlePose(this.t);
         this.personalityPose(this.t);
-        if (this.speakT > 0 && !this.cfg.noTalkPose && !this.busyHands) this.talkPose(this.t);
+        if (this.speakT > 0 && !this.cfg.noTalkPose && !this.busyHands && !this.habit) this.talkPose(this.t);      // (busy with a habit: js/xmas/habits.js)
         { const want = this.faceYaw ?? toPlayerYaw, dy = wrapAngle(want - r.yaw); if (Math.abs(dy) > 0.35 && !this.seated && !this.activity) this.turnSteps(dt, dy); this.turnTo(want, dt, 3); }
         if (!this.active) break;
         this.nextMove -= dt;
