@@ -127,6 +127,16 @@ function insideAt(room, x, y, z, r = 0.035) {
     if (x > b.x0 + 0.005 && x < b.x1 - 0.005 && z > b.z0 + 0.005 && z < b.z1 - 0.005 && y - r < top - 0.03 && y + r > bot) return true; }
   return false;
 }
+// where food belongs: the kitchen, the dining room, the living room, the garden room, the deck (its table), the fridges
+// (inside and out) and Nan's tin. Never the bathrooms, the bedrooms, the hall or out on the lawn
+const FOOD_ZONES = /^(kitchen|dining|lounge|living|livingroom|gardenroom|conservatory|deck|diner)$/i;
+function nearFridge(room, p) { for (const d of room.doors || []) { if (!/fridge/i.test(d.name || '') || !d.handle) continue; const h = d.handle(); if (Math.hypot(h.x - p.x, h.z - p.z) < 1.15 && Math.abs(h.y - p.y) < 1.2) return true; } return false; }
+export function sensibleSpot(room, p) {
+  if (FOOD_ZONES.test(zoneAt(room, p.x, p.z) || '')) return true;
+  const s = room.stash; if (s && Math.hypot(s.x - p.x, s.z - p.z) < 0.4) return true;
+  const k = room.kitchen || {}; for (const o of [k.counter, k.island, k.fridge]) if (o && Math.hypot(o.x - p.x, o.z - p.z) < 2.2 && !/bath|ensuite|bed/i.test(zoneAt(room, p.x, p.z) || '')) return true;
+  return nearFridge(room, p);
+}
 // a spot for food: ok, or where to move it to (null if there's nowhere good near)
 export function checkSpot(room, p, r = 0.04, why = null) {
   const good = (x, y, z) => {
@@ -151,8 +161,9 @@ export function checkSpot(room, p, r = 0.04, why = null) {
 export function cleanSpawns(room) {
   const sp = room.spawns; if (!sp || !sp.length || room.__nhClean) return { kept: sp ? sp.length : 0, moved: 0, dropped: 0 };
   let moved = 0, dropped = 0; const out = [], log = [];
-  for (const p of sp) { const why = {}, q = checkSpot(room, p, 0.04, why); if (!q) { dropped++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), why.r, zoneAt(room, p.x, p.z)]); continue; } if (q !== p) { moved++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), 'moved:' + why.r]); p.copy(q); } out.push(p); }
-  if (out.length >= 4) { sp.length = 0; sp.push(...out); } else dropped = 0;      // (never leave a house with nowhere for food at all)
+  for (const p of sp) { if (!sensibleSpot(room, p)) { dropped++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), 'not a food place', zoneAt(room, p.x, p.z)]); continue; }
+    const why = {}, q = checkSpot(room, p, 0.04, why); if (!q) { dropped++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), why.r, zoneAt(room, p.x, p.z)]); continue; } if (q !== p) { moved++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), 'moved:' + why.r]); p.copy(q); } out.push(p); }
+  if (out.length >= 6) { sp.length = 0; sp.push(...out); } else dropped = 0;      // (never leave a house with nowhere for food at all)
   room.__nhClean = { kept: out.length, moved, dropped, log };
   return room.__nhClean;
 }
@@ -294,7 +305,7 @@ body.nh-modal #hud-toast { visibility: hidden; }
 body.nh-on #hud-hangry, body.nh-on #hud-obj, body.nh-on #hangry-nav { display: none !important; }
 body.nh-on #hud-pause { top: calc(max(6px, env(safe-area-inset-top)) + 38px); }
 body.nh-on #hud-top { top: calc(max(6px, env(safe-area-inset-top)) + 38px); }
-body.nh-on #hud-toast { top: max(214px, calc(env(safe-area-inset-top) + 204px)) !important; }
+body.nh-on #hud-toast { top: max(250px, calc(env(safe-area-inset-top) + 240px)) !important; }
 #nh { position: absolute; inset: 0; pointer-events: none; font-family: var(--fh); color: #fff; }
 #nh-bar { position: absolute; left: 0; right: 0; top: max(6px, env(safe-area-inset-top)); padding: 0 max(8px, env(safe-area-inset-right)) 0 max(8px, env(safe-area-inset-left)); box-sizing: border-box; }
 #nh-bar .tr { position: relative; height: 24px; border-radius: 12px; background: rgba(8,12,34,0.82); border: 1.5px solid rgba(255,255,255,0.28); box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
@@ -316,8 +327,8 @@ body.nh-on #hud-toast { top: max(214px, calc(env(safe-area-inset-top) + 204px)) 
 #nh-gps.nan .ar { background: radial-gradient(circle at 40% 35%, #ffcf5a, #e08a12); } #nh-gps.dz .ar { background: radial-gradient(circle at 40% 35%, #ff6b8a, #c4234a); }
 #nh-gps .ar i { display: block; width: 26px; height: 26px; transition: transform 0.15s linear; }
 #nh-gps .tx { min-width: 0; flex: 1; }
-#nh-gps .l1 { font: 900 15px/1.2 var(--fh); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-#nh-gps .l2 { font: 800 12px/1.3 var(--fh); color: var(--gold, #ffd27a); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+#nh-gps .l1 { font: 900 15px/1.2 var(--fh); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#nh-gps .l2 { font: 800 12px/1.3 var(--fh); color: var(--gold, #ffd27a); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 2px; }
 #nh-gps .l3 { display: flex; align-items: center; gap: 6px; padding: 4px 10px 5px; font: 800 11.5px var(--fb); letter-spacing: 0.02em; background: rgba(255,255,255,0.07); border-top: 1px solid rgba(255,255,255,0.1); color: #d8e4ff; }
 #nh-gps .l3 b { font-variant-numeric: tabular-nums; color: #fff; } #nh-gps .l3.soon { color: #ffd2a0; } #nh-gps .l3.soon b { color: #ffb15a; } #nh-gps .l3.on { background: rgba(232,64,90,0.35); color: #fff; }
 #nh-want { position: absolute; left: max(10px, env(safe-area-inset-left)); width: min(440px, calc(100% - 20px)); box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 16px;
@@ -456,6 +467,8 @@ class NhUI {
     this.set(this.el.l1, 'l1', l1); this.set(this.el.l2, 'l2', l2); this.set(this.el.l3, 'l3', l3, 'innerHTML');
     if (this.cache.l3c !== l3cls) { this.cache.l3c = l3cls; this.el.l3.className = 'l3 ' + (l3cls || ''); }
     if (this.cache.gk !== kind) { this.cache.gk = kind; this.el.gps.className = kind || ''; }
+    // (the GPS can grow to two lines: whatever sits under it moves down with it, never over it)
+    const h = this.el.gps.offsetHeight; if (h !== this.cache.gh) { this.cache.gh = h; this.place(this.el.want); if (!this.el.dzb.hidden) this.place(this.el.dzb); }
   }
   // the pop-up under the GPS: what Nan wants and where it is
   showWant(emoji, title, where, secs = 5) {
@@ -1044,7 +1057,7 @@ export class Hangry {
   }
   // what she's after next: something that's really in the house (or that can be put out), not what she just had
   pickWant(first = false) {
-    const g = this.g, room = g.room, old = this.want, have = new Set(g.items.items.filter(it => !it.dead && itemReachable(room, it)).map(it => it.type)), fixed = new Set((room.fixedSpawns || []).map(f => f.id));
+    const g = this.g, room = g.room, old = this.want, have = new Set(g.items.items.filter(it => !it.dead && itemReachable(room, it) && sensibleSpot(room, it.pos)).map(it => it.type)), fixed = new Set((room.fixedSpawns || []).filter(f => sensibleSpot(room, f.pos)).map(f => f.id));
     const cand = Object.entries(WANTS).filter(([t]) => FOODS[t] && t !== old && (have.has(t) || fixed.has(t) || (room.spawns && room.spawns.length && !FOODS[t].drink)));
     let tot = 0; for (const [, w] of cand) tot += w; let x = Math.random() * tot, w = cand.length ? cand[0][0] : 'qstreet'; for (const [t, ww] of cand) { if ((x -= ww) <= 0) { w = t; break; } }
     this.want = w; this.wantN++; this.supply(true);
@@ -1054,13 +1067,13 @@ export class Hangry {
       this.ui.showWant(EMOJI[w] || '🍫', `Nan wants ${aName(w)}!`, where ? `It's ${where}` : 'Have a look round the house', 5.5); this.g.sfx('notify', null, 0.6); };
     if (first) say(); else setTimeout(say, 1800);
   }
-  nearestWanted() { const p = this.g.player.head; let best = null, bd = Infinity; for (const it of this.g.items.items) { if (it.dead || it.heldBy || it.type !== this.want || !itemReachable(this.g.room, it)) continue; const d = it.pos.distanceToSquared(p); if (d < bd) { bd = d; best = it; } } return best; }
+  nearestWanted() { const p = this.g.player.head; let best = null, bd = Infinity; for (const it of this.g.items.items) { if (it.dead || it.heldBy || it.type !== this.want || !itemReachable(this.g.room, it) || !sensibleSpot(this.g.room, it.pos)) continue; const d = it.pos.distanceToSquared(p); if (d < bd) { bd = d; best = it; } } return best; }
   // there's always enough of what she wants: in the outside fridge (its drinks), in her tin (sweets), about the house (the rest)
   supply(now = false) {
     const g = this.g, items = g.items, w = this.want, room = g.room;
-    let have = 0; for (const it of items.items) if (!it.dead && it.type === w && (it.heldBy || itemReachable(room, it))) have++;
+    let have = 0; for (const it of items.items) if (!it.dead && it.type === w && (it.heldBy || (itemReachable(room, it) && sensibleSpot(room, it.pos)))) have++;
     for (let i = have; i < T.minWanted; i++) {
-      let at = null; const fs = (room.fixedSpawns || []).filter(f => f.id === w && !items.items.some(it => !it.dead && it.pos.distanceTo(f.pos) < 0.06));
+      let at = null; const fs = (room.fixedSpawns || []).filter(f => f.id === w && sensibleSpot(room, f.pos) && !items.items.some(it => !it.dead && it.pos.distanceTo(f.pos) < 0.06));
       if (fs.length) at = pick(fs).pos.clone();
       else if (SWEETS.includes(w) && room.stash) at = new THREE.Vector3(room.stash.x + rnd(-0.05, 0.05), room.stash.y + 0.03, room.stash.z + rnd(-0.04, 0.04));
       else if (room.spawns && room.spawns.length) at = items.freeSpawn().clone();
@@ -1069,7 +1082,10 @@ export class Hangry {
   }
   // where something is, in words: "in the drinks fridge in the shed", "on the kitchen worktop", "in Nan's chocolate tin"
   where(p) {
-    const r = this.g.room, zone = zoneAt(r, p.x, p.z), zn = zoneName(zone), fl = floorY(r, p.x, p.z), hy = p.y - fl;
+    const r = this.g.room, fl = floorY(r, p.x, p.z), hy = p.y - fl; let zone = zoneAt(r, p.x, p.z);
+    // (the kitchen's units run past the edge of its zone on the plans: anything by the worktop, the island or the fridge is in the kitchen)
+    { const k = r.kitchen || {}; for (const o of [k.counter, k.island, k.fridge]) if (o && Math.hypot(o.x - p.x, o.z - p.z) < 2.2) { zone = 'kitchen'; break; } }
+    const zn = zoneName(zone);
     // behind a door that opens (a fridge, a cupboard, a drawer, the oven): say which, and to open it
     let door = null, dd = 1.0; for (const d of r.doors || []) { if (!d.name || /shed|gate|radiator|door$/i.test(d.name) || !d.handle) continue; const h = d.handle(), fr = /fridge/i.test(d.name); const dist = Math.hypot(h.x - p.x, h.z - p.z); if (dist < (fr ? 1.15 : 0.8) && dist < dd && Math.abs(h.y - p.y) < (fr ? 1.2 : 0.6)) { dd = dist; door = d; } }
     if (door) { const nmd = door.name.replace(/^(the|a|an) /i, ''); return zone === 'kitchen' && /^fridge$/i.test(nmd) ? 'in the kitchen fridge (open it)' : `in the ${nmd} ${inZone(zone)} (open it)`; }
