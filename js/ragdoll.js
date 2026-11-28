@@ -190,7 +190,7 @@ export class Ragdoll {
     this.softShoulders = !!bodyOpts.softShoulders;
     this.neckR = bodyOpts.neckR || 0;
     this.rigid = !!bodyOpts.rigid; this.armFix = !!bodyOpts.armFix; this.smooth = bodyOpts.smooth || 0; this.noCut = !!bodyOpts.noCut;      // (noCut: nothing's cut apart at the seams: they bend (with smooth) instead of opening holes) this.hairTex = bodyOpts.hairTex || 0;      // (armFix: the arms' skin found by a cut inside the arm, not nearest bone: see the skinning)      // (every part a solid piece: see rigidify)
-    this.skirt = bodyOpts.skirt || 0; this.skirtShin = bodyOpts.skirtShin || 0; this.skirtStiff = bodyOpts.skirtStiff;      // (skirtStiff: how much the legs swing it, 0..1)      // (a dress: its hem's height, a fraction of the person's: see the skinning)      // (arms-up scans: see the skinning)      // (scale the model to this height: see loadModel)
+    this.skirt = bodyOpts.skirt || 0; this.skirtShin = bodyOpts.skirtShin || 0; this.skirtStiff = bodyOpts.skirtStiff; this.skirtTube = bodyOpts.skirtTube || 0; this.rigidFeet = !!bodyOpts.rigidFeet;      // (skirtStiff: how much the legs swing it, 0..1)      // (a dress: its hem's height, a fraction of the person's: see the skinning)      // (arms-up scans: see the skinning)      // (scale the model to this height: see loadModel)
     this.parts = {};
     this.list = [];
     this.mode = 'anim';         // 'anim' | 'ragdoll' | 'blend'
@@ -599,11 +599,11 @@ export class Ragdoll {
         const c = (1 - foot) * THREE.MathUtils.smoothstep(dl, 0.008 * kH, 0.03 * kH) * THREE.MathUtils.smoothstep(_v.y, hemY - 0.01 * kH, hemY + 0.01 * kH) * (1 - THREE.MathUtils.smoothstep(_v.y, hipJointY - 0.02 * kH, top));
         if (c <= 0) continue;
         const t = THREE.MathUtils.clamp((hipJointY - _v.y) / Math.max(0.05, hipJointY - hemY), 0, 1);
-        const wPel = 1 - (this.skirtStiff ?? 0.72) * THREE.MathUtils.smoothstep(t, 0, 0.55), sL = THREE.MathUtils.smoothstep(_v.x, -1.3 * hx, 1.3 * hx);
+        const wPel = 1 - (this.skirtStiff ?? 0.72) * THREE.MathUtils.smoothstep(t, 0, 0.55), sL0 = THREE.MathUtils.smoothstep(_v.x, -1.3 * hx, 1.3 * hx), tube = (this.skirtTube || 0) * THREE.MathUtils.smoothstep(t, 0.4, 0.75), sL = sL0 + (0.5 - sL0) * tube;      // (skirtTube: below the knee, a tube on both legs equally)
         acc.fill(0);
         for (let j = 0; j < 4; j++) acc[skinIndex[i * 4 + j]] += skinWeight[i * 4 + j] * (1 - c);
         // (a tight dress: lower down, the shins take a share too, so the feet don't kick out of the bottom of it)
-        const shin = (this.skirtShin || 0) * THREE.MathUtils.smoothstep(t, 0.45, 1), wLeg = c * (1 - wPel);
+        const shin = Math.max(this.skirtShin || 0, tube * 0.6) * THREE.MathUtils.smoothstep(t, 0.45, 1), wLeg = c * (1 - wPel);
         acc[pelvisIdx] += c * wPel; acc[uL] += wLeg * sL * (1 - shin); acc[uR] += wLeg * (1 - sL) * (1 - shin); acc[lL] += wLeg * sL * shin; acc[lR] += wLeg * (1 - sL) * shin;
         const order = [...acc.keys()].filter(k => acc[k] > 0.001).sort((x, y) => acc[y] - acc[x]).slice(0, 4); let tot = 0; for (const k of order) tot += acc[k];
         for (let j = 0; j < 4; j++) { const k = order[j]; skinIndex[i * 4 + j] = k ?? 0; skinWeight[i * 4 + j] = k == null ? 0 : acc[k] / tot; }
@@ -1051,7 +1051,7 @@ export class Ragdoll {
       for (let i = 0; i < n; i++) {
         if (skinIndex[i * 4] !== k) continue; const y = pos.getY(i); if (y > hi) continue;
         if (this.skirt && (Math.abs(pos.getX(i) - cx) > 0.075 * kH || pos.getZ(i) < heel - 0.015 * kH || pos.getZ(i) > toe + 0.015 * kH)) continue;      // (a dress's hem round the shoe isn't the foot)
-        const w = 1 - THREE.MathUtils.smoothstep(y, lo, hi);       // (1 = all foot, below the ankle)
+        const w = this.rigidFeet ? (y < (lo + hi) / 2 ? 1 : 0) : 1 - THREE.MathUtils.smoothstep(y, lo, hi);       // (1 = all foot, below the ankle; rigidFeet: the shoe one solid piece)
         if (w > 0.5) { skinIndex[i * 4] = nb; skinWeight[i * 4] = w; skinIndex[i * 4 + 1] = k; skinWeight[i * 4 + 1] = 1 - w; }
         else { skinIndex[i * 4] = k; skinWeight[i * 4] = 1 - w; skinIndex[i * 4 + 1] = nb; skinWeight[i * 4 + 1] = w; }
         skinIndex[i * 4 + 2] = skinIndex[i * 4 + 3] = 0; skinWeight[i * 4 + 2] = skinWeight[i * 4 + 3] = 0;

@@ -618,7 +618,7 @@ export class SquadMember extends Character {
     } else this.rag.setMesh(buildBody(this.rag, def.look), new THREE.MeshLambertMaterial({ vertexColors: true }));
     if (def.look.prop === 'stick') this.stick = new Stick(this);      // (a walking stick: held, planted with each step, leant on the seat, dropped and picked up: stick.js)
     else if (def.look.prop) { this.prop = makeProp(def.look.prop, this.rag.height / 1.68); scene.add(this.prop); }
-    this.walkMul = def.walkMul || 1; this.steady = def.steady || 0; this.wobble = def.wobble || 0; this.lanky = def.lanky || 0; this.quick = def.quick || 0; this.heels = def.heels || 0;      // (slower and steadier: Michael with his stick; wobbly: Michael; lanky: Jimmy (gait.js))
+    this.walkMul = def.walkMul || 1; this.steady = def.steady || 0; this.wobble = def.wobble || 0; this.lanky = def.lanky || 0; this.quick = def.quick || 0; this.heels = def.heels || 0; this.dress = def.dress || 0;      // (slower and steadier: Michael with his stick; wobbly: Michael; lanky: Jimmy (gait.js))
     this.stayPut = !!def.stayPut;      // (Aidan W: the knee. He doesn't walk anywhere)
     if (def.shoes) this.rag.wearShoes(def.shoes);
     this.ready = true;

@@ -173,7 +173,7 @@ export class Gait {
     // further out (the legs go round it)
     const narrow = mix3(0.035, 0.06, 0.075, run, spr) * kH * mw;
     const ax = this.r.splayed ? Math.min(Math.abs(leg.ank.x), Math.abs(leg.hip.x) + 0.035 * kH) : Math.abs(leg.ank.x);      // (a scan stood with its feet apart: stood under the hips)
-    const x = foot.side * Math.max(0.02 * kH, ax - narrow + 0.07 * h * kH + 0.01 * (1 - mw) * kH), z = leg.ank.z;
+    const x = foot.side * Math.max(0.02 * kH, ax - 0.03 * clamp(this.c.dress || 0, 0, 1) * kH - narrow + 0.07 * h * kH + 0.01 * (1 - mw) * kH), z = leg.ank.z;
     const [sx] = this._s;
     const s = Math.sin(yaw), cy = Math.cos(yaw);
     out.x = rx + (x * cy + z * s) * sx; out.z = rz + (-x * s + z * cy) * sx;
@@ -251,7 +251,8 @@ export class Gait {
       if (dt > 0) { this.lurchV = (this.lurchV || 0) + (-30 * (this.lurch || 0) - 5 * (this.lurchV || 0)) * dt; this.lurch = (this.lurch || 0) + this.lurchV * dt; }
     }
     if (lk > 0) f *= 1 - 0.16 * lk;
-    if (c.quick > 0) f *= 1 + 0.28 * clamp(c.quick, 0, 1);      // (QUICK (Nan): quick little steps, the same speed in more of them)
+    if (c.quick > 0) f *= 1 + 0.28 * clamp(c.quick, 0, 1);
+    const dr = clamp(c.dress || 0, 0, 1); if (dr > 0) f *= 1 + 0.5 * dr;      // (DRESS (a long tight dress): short quick steps)      // (QUICK (Nan): quick little steps, the same speed in more of them)
     this.duty = clamp(ev(DUTY, vn) + 0.05 * h * this.run, 0.25, 0.7);
     const feet = this.feet, anySwing = !feet[0].stance || !feet[1].stance;
     // stood still: only step when a foot's been left behind (turning on the spot, a shove) or one's still in the air
@@ -335,8 +336,8 @@ export class Gait {
   swingFK(w, leg, amp, out) {
     // (a heavy body lifts its knees less: up to ~45% less hip flexion at the biggest. A big belly stops a high knee in real
     // life, and on the model a thigh driven up into the belly folded the shorts up through the shirt)
-    let a = ev3(SW_HIP, w, this.run, this.spr) * amp; if (a > 0) a *= 1 - 0.45 * this.heavy;
-    const kn = ev3(SW_KNEE, w, this.run, this.spr) * amp * (1 - 0.15 * this.heavy) * (1 - 0.4 * clamp(this.c.heels || 0, 0, 1));      // (in heels and a long dress: a smaller kick-up of the heel)
+    const dr = clamp(this.c.dress || 0, 0, 1); let a = ev3(SW_HIP, w, this.run, this.spr) * amp * (1 - 0.45 * dr); if (a > 0) a *= 1 - 0.45 * this.heavy;
+    const kn = ev3(SW_KNEE, w, this.run, this.spr) * amp * (1 - 0.15 * this.heavy) * (1 - 0.4 * clamp(this.c.heels || 0, 0, 1)) * (1 - 0.5 * dr);      // (in heels and a long dress: a smaller kick-up of the heel)
     out.al = leg.L1 * Math.sin(a) + leg.L2 * Math.sin(a - kn); out.up = -leg.L1 * Math.cos(a) - leg.L2 * Math.cos(a - kn);
     return out;
   }
@@ -347,8 +348,9 @@ export class Gait {
     const ph = this.ph, m = this.duty * 0.5, cyc = Math.cos(TAU * ph), side = Math.cos(TAU * (ph - m)), dbl = Math.cos(2 * TAU * (ph - m));
     // the pelvis: twists with the legs, drops on the swinging side, tips forward with speed (and a belly makes it all bigger)
     const stdy = 1 - 0.35 * clamp(c.steady || 0, 0, 1);      // (a steadier walk: less twist and drop of the hips, e.g. Michael with his stick)
-    const pYaw = -mix3(5, 7, 9, run, spr) * D * cyc * mw * stdy;
-    const obl = mix3(4, 6, 5, run, spr) * D * (1 + h) * side * mw * stdy - this.shift * 0.045 * (1 - mw);
+    const drs = 1 - 0.6 * clamp(c.dress || 0, 0, 1);
+    const pYaw = -mix3(5, 7, 9, run, spr) * D * cyc * mw * stdy * drs;
+    const obl = mix3(4, 6, 5, run, spr) * D * (1 + h) * side * mw * stdy * drs - this.shift * 0.045 * (1 - mw);
     const ck = clamp(c.crouchK || 0, 0, 1);      // (crouched: set by a mode, e.g. Search & Destroy; the hips go down, the feet stay planted, so the knees bend)
     const tilt = (mix3(2, 7, 12, run, spr) + mix3(1.5, 2.5, 3, run, spr) * dbl) * D * mw + 22 * D * ck;
     const roll = -this.bank;
@@ -535,7 +537,8 @@ export class Gait {
       }
       ft.ankRel = ft.pitch - rigid;
       const fp = r.footPose && r.footPose['lLeg' + S];
-      if (fp) { _F.setFromAxisAngle(_Y, fy).multiply(_q.setFromAxisAngle(_X, ft.pitch));
+      if (fp && this.c.dress && !ft.stance) { fp.q.slerp(_qi.identity(), 0.35); }      // (a long dress: in the swing the foot just goes with the shin, no flick of the shoe)
+      else if (fp) { _F.setFromAxisAngle(_Y, fy).multiply(_q.setFromAxisAngle(_X, ft.pitch));
         fp.q.copy(P['lLeg' + S]).invert().multiply(_F);
         const ang = 2 * Math.acos(clamp(Math.abs(fp.q.w), 0, 1)); if (ang > 0.85) fp.q.slerp(_qi.identity(), 1 - 0.85 / ang); }
     }
