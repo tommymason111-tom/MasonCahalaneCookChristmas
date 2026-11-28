@@ -544,4 +544,50 @@ export function heartTex(lines = ["Nan's room", 'love you lots']) {
     g.strokeStyle = '#e8b8c4'; g.lineWidth = 3; g.stroke(); g.fillStyle = '#d0607e'; g.textAlign = 'center'; g.font = 'italic 700 28px Georgia'; g.fillText(lines[0], 128, 118); g.font = 'italic 24px Georgia'; g.fillText(lines[1], 128, 152);
     g.fillStyle = '#e88aa0'; for (const [x, y] of [[80, 180], [176, 180], [128, 196]]) { g.beginPath(); g.arc(x, y, 5, 0, 7); g.fill(); } });
 }
+
+// THE FEATURE WALLPAPER (the TV wall): metallic silver-grey with soft vertical WAVES, a shimmering pleated look. 1 m square
+export function waveWallTex() {
+  const N = 512;
+  return rep(canvasTex(N, N, (g) => {
+    const img = g.createImageData(N, N), d = img.data;
+    for (let py = 0; py < N; py++) for (let px = 0; px < N; px++) { const x = px / N, y = py / N;
+      const wv = x * 12 + Math.sin(y * Math.PI * 2 * 2 + x * 3) * 0.18;                    // 12 soft pleats a metre, gently waving
+      const f = wv - Math.floor(wv), sh = Math.sin(f * Math.PI * 2), hi = Math.pow(Math.max(0, Math.sin(f * Math.PI * 2 - 0.6)), 6);
+      const fine = Math.sin(y * 900 + x * 40) * 0.5 + Math.sin(x * 2200) * 0.5, n = hsh(Math.floor(x * 256), Math.floor(y * 256));
+      const k = 0.86 + sh * 0.08 + hi * 0.18 + fine * 0.015 + (n - 0.5) * 0.04;
+      const q = (py * N + px) * 4; d[q] = Math.min(255, 196 * k); d[q + 1] = Math.min(255, 192 * k); d[q + 2] = Math.min(255, 184 * k); d[q + 3] = 255; }
+    g.putImageData(img, 0, 0);
+  }));
+}
+// THE STRIPED RUG: grey, charcoal, cream and mustard stripes (across), a soft pile. 2 m square
+export function stripeRugTex() {
+  seed(171);
+  return rep(canvasTex(512, 512, (g, w, h) => {
+    const C = ['#9a9a98', '#5a5b5d', '#d8d2c4', '#b8b6b2', '#c9a03a', '#6e6f71', '#e2ddd0', '#8a8a88', '#4a4b4d', '#c4c0b6', '#d0a844', '#a8a8a6'];
+    let x = 0, i = 0; while (x < w) { const sw = 6 + R() * 26; g.fillStyle = C[i % C.length]; g.fillRect(x, 0, sw, h); x += sw; i++; }
+    for (let j = 0; j < 30000; j++) { g.fillStyle = `rgba(${R() < 0.5 ? '255,255,255' : '0,0,0'},0.06)`; g.fillRect(R() * w, R() * h, 1.5, 3); }
+  }));
+}
+// LAUREL HEDGE: big glossy dark-green leaves, clipped flat. 1 m square
+export function laurelTex() {
+  seed(181);
+  return rep(canvasTex(512, 512, (g, w, h) => {
+    g.fillStyle = '#1c3a14'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 1300; i++) { const x = R() * w, y = R() * h, L = 26 + R() * 30, a = R() * 6.28, c = 40 + R() * 50;
+      for (const ox of [0, x > w - 40 ? -w : x < 40 ? w : 0]) for (const oy of [0, y > h - 40 ? -h : y < 40 ? h : 0]) { g.save(); g.translate(x + ox, y + oy); g.rotate(a);
+        const gr = g.createLinearGradient(0, -L / 3, 0, L / 3); gr.addColorStop(0, `rgb(${30 + c * 0.4},${70 + c},${28 + c * 0.3})`); gr.addColorStop(1, `rgb(${20 + c * 0.2},${50 + c * 0.6},${18 + c * 0.2})`);
+        g.fillStyle = gr; g.beginPath(); g.ellipse(0, 0, L / 2, L / 5, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(200,230,170,0.25)'; g.lineWidth = 1; g.beginPath(); g.moveTo(-L / 2, 0); g.lineTo(L / 2, 0); g.stroke();
+        g.fillStyle = 'rgba(255,255,255,0.12)'; g.beginPath(); g.ellipse(-L * 0.1, -L * 0.05, L / 4, L / 14, 0, 0, 7); g.fill(); g.restore(); } }
+  }));
+}
+// THE PATIO: charcoal block paving in a herringbone (0.2 x 0.1 m blocks), grey speckled. 1.6 m square
+export function patioTex() {
+  seed(191);
+  return rep(canvasTex(1024, 1024, (g, w, h) => {
+    const u = w / 16; g.fillStyle = '#2e2f31'; g.fillRect(0, 0, w, h);
+    const brick = (x, y, bw, bh) => { const v = R() * 18 - 9; g.fillStyle = `rgb(${84 + v},${86 + v},${90 + v})`; g.fillRect(x * u + 1.5, y * u + 1.5, bw * u - 3, bh * u - 3);
+      for (let i = 0; i < bw * bh * 26; i++) { g.fillStyle = R() < 0.6 ? 'rgba(225,225,222,0.7)' : 'rgba(30,30,32,0.5)'; g.fillRect(x * u + 2 + R() * (bw * u - 4), y * u + 2 + R() * (bh * u - 4), 1.6, 1.6); } };
+    for (let y = -2; y < 18; y++) for (let x = -2; x < 18; x++) { const dd = (((x + y) % 4) + 4) % 4; if (dd === 0) brick(x, y, 2, 1); else if (dd === 2) brick(x, y, 1, 2); }
+  }));
+}
 export { FONT };
