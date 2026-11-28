@@ -35,9 +35,9 @@ Local test: `python3 -m http.server 8000` in this folder, then open `http://loca
 
 | Mode | What it is |
 |---|---|
-| 🍫 Feed Nan | Three minutes. Nan's Hangry-o-Meter keeps rising, faster as the afternoon goes on. She tells you what she wants (Quality Street, a mince pie, a Baileys...). Get it to her: hold it and tap her, throw it to her (she catches it), or hold it to her face in VR. |
-| 🚀 Fling the Family | Out in the garden. Everyone queues up; launch them down the lawn (tap when the power bar's high, or grab and throw in VR). Furthest fling wins. |
-| 🎁 Free Roam | No timer. Eat everything, pull crackers (a BANG and a terrible joke), annoy Michael. |
+| 🍫 Feed Nan | Three minutes. Nan's Hangry-o-Meter creeps up, a little faster as the afternoon goes on. She tells you what she wants (Quality Street, a mince pie, a Baileys...) and a gold arrow and a beam of light show you the nearest one (through walls); every sweet glows, and her tin and the drinks are labelled. Pick it up and a gold ring lights up round Nan: tap her or press GIVE, throw it to her (she catches it), or hold it to her face in VR. At full hangry you get 12 seconds to get something to her. |
+| 🚀 Fling the Family | Out in the garden. Everyone's lined up beside a long-jump run-up. GRAB whoever's up, SPRINT down the run-up and THROW at the white line: the faster your run-up the further they go, plus a bit for letting go right at the line (a foot over it is a NO THROW: one more go). A measuring tape runs down the lawn and a sign goes in the grass where each person lands, with their name and the distance. Furthest fling wins. In VR: grip, run, swing and let go. |
+| 🎁 Free Roam | No timer. Eat everything, pull crackers (a BANG and a terrible joke), sit on any sofa or chair, pick people up and carry them about, pick up the odds and ends (and have a proper look at the photos), annoy Michael. |
 
 ## The family
 
@@ -59,10 +59,10 @@ Their lines, heights and models are in `js/xmas/family.js`. Change anything to m
 
 | | |
 |---|---|
-| **Quest (controllers)** | Grip: grab food or people. Let go mid-swing: throw. Bring food to your mouth to eat. Swing into someone: slap. Left stick: walk. Right stick: turn. Quiz: point at an answer on the TV and pull the trigger. |
+| **Quest (controllers)** | Grip: grab food, things or people. Let go mid-swing: throw. Bring food to your mouth to eat. Swing into someone: slap. Left stick: walk (click it to sprint). Right stick: turn. A / X: sit down in the seat you're by (move to stand up). |
 | **Quest (hands)** | Pinch to grab, the rest as above. |
-| **Phone / tablet** | Joystick: walk. Drag: look. Tap food: pick it up. EAT / PULL / DRINK, THROW. Tap a person: nudge them (in Feed Nan, with food in your hand: give it to Nan; in Fling: launch them). Quiz: tap an answer card. |
-| **Computer** | WASD / arrows, drag to look, click to pick up, E to eat, F or Space to throw. |
+| **Phone / tablet** | Joystick: walk. Drag: look. Tap food or a thing: pick it up. GRAB (lights up when you aim at someone or something in reach; turns into THROW while you're holding something). EAT / PULL / DRINK / GIVE only when you're holding something to eat. SPRINT. 🔍 ZOOM (or pinch); holding a photo it's LOOK. SIT by a seat. Tap a person: nudge them (in Feed Nan, with food in your hand: give it to Nan). Fling the Family has just GRAB / THROW, JUMP and SPRINT. |
+| **Computer** | WASD / arrows, drag to look, click to pick up, E to eat, F to grab / throw, Shift to sprint, Z or the mouse wheel to zoom, C to sit. Fling: Q to grab / throw, Space to jump. |
 
 ## The 3D models
 

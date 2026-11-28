@@ -181,7 +181,7 @@ export class Hangry {
     g.hud.hangry(h.v, h.wantLabel);
     this.nav(G);
     const left = Math.max(0, Math.ceil(this.t));
-    g.hud.objective(h.melt > 0 ? `⚠ NAN'S GONE ALL WOBBLY! Get her something in ${Math.max(0, Math.ceil(T.meltdown - h.melt))}s!` : `FEED NAN · ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} · fed ${h.fed}`);
+    g.hud.objective(h.melt > 0 ? `🚨 NAN'S GONE ALL WOBBLY! Get her something in ${Math.max(0, Math.ceil(T.meltdown - h.melt))}s!` : `FEED NAN · ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} · fed ${h.fed}`);
     if (h.melt >= T.meltdown) return this.end(false);
     if (this.t <= 0) this.end(true);
   }
@@ -191,7 +191,7 @@ export class Hangry {
     let to = null, text = '', hint = '';
     if (G.edible && j) { to = j.headPos(_w); const d = Math.hypot(to.x - p.head.x, to.z - p.head.z);
       text = `NAN · ${d.toFixed(0)} m`;
-      hint = vr ? 'Hold it up to Nan\'s mouth (or throw it to her)' : d < 2.6 ? (G.wanted ? '👆 Tap Nan (or GIVE) to give it to her!' : '👆 Tap Nan to give it to her (she\'d rather the one she asked for!)') : (G.wanted ? 'Got it! Now take it to Nan →' : 'Take it to Nan (or find what she asked for)'); }
+      hint = vr ? 'Hold it up to Nan\'s mouth (or throw it to her)' : d < 2.6 ? (G.wanted ? '👆 Tap Nan (or GIVE) to give it to her!' : '👆 Tap Nan to give it to her (she\'d rather the one she asked for!)') : (G.wanted ? 'Got it! Now take it to Nan' : 'Take it to Nan (or find what she asked for)'); }
     else if (G.tgt) { to = _w.copy(G.tgt.pos); const d = Math.hypot(to.x - p.head.x, to.z - p.head.z); text = `${EMOJI[this.hunger.want] || ''} ${d < 1 ? 'here!' : d.toFixed(0) + ' m'}`; hint = d < 2.5 ? (vr ? 'Grab it with the grip' : '👆 Tap it to pick it up') : 'Follow the gold arrow'; }
     let ang = null;
     if (to) { _v.subVectors(to, p.head).applyQuaternion(_q.copy(g.camera.getWorldQuaternion(_q)).invert()); ang = Math.atan2(_v.x, -_v.z); }
@@ -393,8 +393,9 @@ export class Fling {
     // carrying (phone / computer): they come with you, held out in front
     this.carrier.update(dt);
     // the objective line: who's up, your speed (the power) and how far to the line
-    const bars = Math.round(Math.min(1, this.speed / 5) * 8), gap = -this.along(p.head);
-    if (this.carry || this.vrHeld) g.hud.objective(`🚀 ${(this.carry || { c: this.vrHeld }).c.name} · SPEED ${'▮'.repeat(bars)}${'▯'.repeat(8 - bars)} · ${gap > 0.12 ? `line in ${gap.toFixed(1)} m` : gap > -0.12 ? 'THROW NOW!' : 'OVER THE LINE!'}`);
+    const gap = -this.along(p.head);
+    const holding = !!(this.carry || this.vrHeld); g.hud.meter(holding ? Math.min(1, this.speed / 5) : null, gap > -0.12 && gap < 1.2);      // (the speed bar: a real bar under the objective)
+    if (holding) g.hud.objective(`🚀 ${(this.carry || { c: this.vrHeld }).c.name} · ${gap > 0.12 ? `line in ${gap.toFixed(1)} m` : gap > -0.12 ? 'THROW NOW!' : 'OVER THE LINE!'}`);
     else if (c && !this.flying) g.hud.objective(`FLING THE FAMILY · ${c.name} is up · ${xr ? 'grab them with the grip' : 'GRAB them'} (${this.thrown.size + 1} of ${this.queue.length})`);
     if (!xr) g.touch && g.touch.setGrab(this.carry ? 'THROW' : 'GRAB', !!this.carry && (this.speed > 3.6 || (gap < 1.2 && gap > -0.12)));
     // in the air: when they've come to rest, measure from the line and plant their sign
@@ -409,7 +410,10 @@ export class Fling {
   landed(f, at) {
     const g = this.g, c = f.c; this.flying = null;
     const d = Math.max(0, this.along(at)), tries = (this.tries.get(c) || 0) + 1; this.tries.set(c, tries);
-    if (f.foul && tries < 2) {
+    if (!f.foul && this.along(at) < 0.3 && tries < 3) {      // (didn't even reach the line: thrown from way back, or dropped. Not a fling: again)
+      g.hud.toast(`📏 ${c.name} didn't reach the line! Run right up to it and THROW. Another go.`, 3);
+      g.words.show('SHORT!', at.clone().add({ x: 0, y: 0.8, z: 0 }), '#ffd27a', 0.24, 1.4);
+    } else if (f.foul && tries < 2) {
       g.hud.toast(`🚩 NO THROW: a foot over the line! ${c.name} gets another go.`, 3); g.sfx('whistle_ref', null, 0.7);
       g.words.show('NO THROW', at.clone().add({ x: 0, y: 0.8, z: 0 }), '#ff8a8a', 0.26, 1.6);
     } else {

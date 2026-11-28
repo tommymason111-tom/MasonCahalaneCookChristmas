@@ -23,7 +23,8 @@ import { Hud } from './hud.js';
 import { Carols } from './carols.js';
 import { Teddy } from './teddy.js';
 import { Life } from './life.js';      // (the family getting on with their own day, and their everyday habits)
-import { Loose } from './loose.js';      // (the little things you can pick up: mugs, frames, cushions... room.loose)
+import { Loose } from './loose.js';
+import { sweep } from '../sweep.js';      // (the little things you can pick up: mugs, frames, cushions... room.loose)
 
 addChristmasFood();
 // the family join the squad list, so they're built exactly like Ronnie Simulator's characters
@@ -452,6 +453,16 @@ setAmbience('garden', () => player.head);
 const menuCam = new THREE.PerspectiveCamera(60, 1, 0.05, 120); let menuT = 0, menuSpot = 0;
 document.body.classList.add('ready');
 window.__ls && window.__ls('go');
+// people flung or thrown never go through a wall (or a fence): each body part's move this step is tested against the level's
+// tall boxes (sweep.js), and one that would cross is put back at the wall and bounced off it
+const _sw = {}, _p0 = new THREE.Vector3(), _p1 = new THREE.Vector3();
+function keepInside() {
+  for (const c of cast) { const r = c.rag; if (r.mode !== 'ragdoll') { c._prevParts = null; continue; }
+    const prev = c._prevParts || (c._prevParts = r.list.map(pt => new THREE.Vector3(pt.body.position.x, pt.body.position.y, pt.body.position.z)));
+    r.list.forEach((pt, i) => { const b = pt.body, q = b.position; _p1.set(q.x, q.y, q.z);
+      if (sweep(room, prev[i], _p1, Math.min(0.12, (pt.radius || 0.08) * 0.7), _sw, true)) { q.set(_sw.p.x, _sw.p.y, _sw.p.z); const v = b.velocity, vn = v.x * _sw.n.x + v.y * _sw.n.y + v.z * _sw.n.z; if (vn < 0) { v.x -= _sw.n.x * vn * 1.3; v.y -= _sw.n.y * vn * 1.3; v.z -= _sw.n.z * vn * 1.3; v.x *= 0.5; v.z *= 0.5; } }
+      prev[i].set(q.x, q.y, q.z); }); }
+}
 function frame(simDt) {
   const dt = (simDt ?? Math.min(clock.getDelta(), 0.05)) * (window.__timeScale || 1);      // (developer mode's slow motion)
   carols.update();
@@ -475,6 +486,7 @@ function frame(simDt) {
   items.update(dt);
   hits(); if (xr) slaps();
   physics.step(dt);
+  keepInside();
   if (room.nav) room.nav.spent = 0;
   for (const c of cast) c.update(dt, ctx);
   if (life) life.update(dt);

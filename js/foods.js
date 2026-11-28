@@ -1,6 +1,8 @@
 // Food & veg: low-poly merged meshes + a tiny custom physics engine
 // (sphere vs. room/furniture boxes). No physics library needed.
 import * as THREE from 'three';
+import { sweep } from './sweep.js';
+const _sw = {};
 import { FOODS, TUNING, pickJunk } from './config.js';
 import { part, merge, vcLambert, cyl, sph, box } from './geo.js';
 import { canLabelTex } from './textures.js';
@@ -730,7 +732,10 @@ export class ItemManager {
       it.prev.copy(it.pos);
       it.vel.y += g * dt;
       const fe = it.feel; if (fe.drag && !it.def.dart) it.vel.multiplyScalar(Math.exp(-fe.drag * dt));      // (air: a magazine flutters down, a can doesn't notice)
+      if (it.vel.lengthSq() > 18 * 18) it.vel.setLength(18);      // (nothing leaves a hand faster than this)
       it.pos.addScaledVector(it.vel, dt);
+      // never through a wall: the whole move is tested, and a hit bounces off the face it met (sweep.js)
+      if (!it.def.dart && sweep(this.room, it.prev, it.pos, it.radius * 0.9, _sw)) { it.pos.copy(_sw.p); const vn = it.vel.dot(_sw.n); if (vn < 0) it.vel.addScaledVector(_sw.n, -vn * (1 + (it.feel.bounce || 0.25))).multiplyScalar(0.6); }
       if (it.def.dart) {           // darts fly point first, and can stick in the board
         if (it.vel.lengthSq() > 1) it.obj.quaternion.setFromUnitVectors(_c.set(0, 0, -1), _v.copy(it.vel).normalize());
         if (this.room.dartboard && this.room.dartboard.hitTest(it)) continue;

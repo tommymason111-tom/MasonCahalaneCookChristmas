@@ -169,6 +169,8 @@ export function setupTouch(cb) {
     setSit(avail, seated) { const on = !!(avail || seated); if (sit.classList.contains('show') !== on) sit.classList.toggle('show', on); showSit(!!seated); },
     // Fling the Family: GRAB, and THROW once you're holding someone (hot: you're at a sprint, or right at the line)
     setGrab(label, hot = false) { if (grab.dataset.l !== label) { grab.dataset.l = label; grab.textContent = label; } if (grab.classList.contains('hot') !== hot) grab.classList.toggle('hot', hot); },
-    hint(txt) { hint.textContent = txt; hint.classList.add('on'); clearTimeout(hint._t); hint._t = setTimeout(() => hint.classList.remove('on'), 2200); },
+    hint(txt) { hint.textContent = txt; hint.classList.add('on');
+      // (under the HUD's top line, never over it)
+      const top = document.getElementById('hud-top'); hint.style.top = top && top.offsetParent ? Math.round(top.getBoundingClientRect().bottom + 8) + 'px' : ''; clearTimeout(hint._t); hint._t = setTimeout(() => hint.classList.remove('on'), 2200); },
   };
 }

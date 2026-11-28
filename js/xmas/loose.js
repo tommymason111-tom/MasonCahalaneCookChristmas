@@ -5,6 +5,8 @@
 // of its own (gravity, the floor, the tops of furniture, bouncing off walls) until it settles again.
 // A picture can be looked at close up: LOOK brings it up in front of you, drag to turn it, LOOK again to lower it.
 import * as THREE from 'three';
+import { sweep } from '../sweep.js';
+const _sw = {};
 
 const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _b = new THREE.Box3(), _e = new THREE.Euler();
 const ray = new THREE.Raycaster();
@@ -20,6 +22,7 @@ export class Loose {
   // (re)read room.loose: a level can add to it later
   refresh() {
     const src = this.g.room.loose; if (!Array.isArray(src) || src.length === this.n) return; this.n = src.length;
+    const fresh = [];
     for (const e of src) {
       if (!e || !e.mesh || e.kind === 'food' || this.list.includes(e)) continue;
       e.mesh.updateMatrixWorld(true); _b.setFromObject(e.mesh); if (_b.isEmpty()) continue;
@@ -32,9 +35,31 @@ export class Loose {
         const ls = lb.getSize(new THREE.Vector3()); e.faceQ = new THREE.Quaternion();
         if (ls.x < ls.z && ls.x < ls.y) e.faceQ.setFromAxisAngle(new THREE.Vector3(0, 1, 0), -Math.PI / 2);
         else if (ls.y < ls.z && ls.y < ls.x) e.faceQ.setFromAxisAngle(new THREE.Vector3(1, 0, 0), Math.PI / 2); }
-      this.list.push(e);
+      this.list.push(e); fresh.push(e);
+    }
+    try { this.batch(fresh); } catch (err) { console.warn('loose batch', err); for (const e of fresh) this.unbatch(e); }
+  }
+  // Untouched props are drawn together: one BatchedMesh per material (and vertex layout), so forty-odd little things cost a
+  // handful of draw calls, not one each. A prop's own meshes are hidden until it's first picked up; then its copies in the
+  // batch are hidden and its own meshes come back.
+  batch(entries) {
+    const groups = new Map();
+    for (const e of entries) { e.parts = []; e.mesh.updateMatrixWorld(true);
+      e.mesh.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || o.isBatchedMesh || Array.isArray(o.material) || !o.visible || !o.geometry || !o.geometry.attributes.position) return;
+        const g = o.geometry, sig = o.material.uuid + '|' + (g.index ? 'i' : 'n') + '|' + Object.keys(g.attributes).sort().map(k => k + g.attributes[k].itemSize + (g.attributes[k].normalized ? 'n' : '')).join(',') + '|' + o.castShadow + o.receiveShadow;
+        let gr = groups.get(sig); if (!gr) groups.set(sig, gr = { mat: o.material, list: [] }); gr.list.push({ e, o }); }); }
+    for (const { mat, list } of groups.values()) {
+      if (list.length < 2) continue;
+      const geos = new Map(); let nv = 0, ni = 0;
+      for (const { o } of list) if (!geos.has(o.geometry)) { geos.set(o.geometry, -1); nv += o.geometry.attributes.position.count; ni += o.geometry.index ? o.geometry.index.count : 0; }
+      const bm = new THREE.BatchedMesh(list.length, nv, Math.max(1, ni), mat);
+      for (const g of geos.keys()) geos.set(g, bm.addGeometry(g));
+      for (const { e, o } of list) { const id = bm.addInstance(geos.get(o.geometry)); bm.setMatrixAt(id, o.matrixWorld); e.parts.push({ bm, id, o }); o.visible = false; }
+      bm.castShadow = list[0].o.castShadow; bm.receiveShadow = list[0].o.receiveShadow; bm.userData.live = true; bm.name = 'loose-batch';
+      this.g.scene.add(bm); (this.batches || (this.batches = [])).push(bm);
     }
   }
+  unbatch(e) { for (const p of e.parts || []) { p.bm.setVisibleAt(p.id, false); p.o.visible = true; } e.parts = []; }
   isPicture(e) { return !!e && (e.kind === 'picture' || /photo|frame|picture/i.test(e.name || '')); }
   // world centre of a prop (its mesh origin can be anywhere)
   centreOf(e, out) { _b.setFromObject(e.mesh); return _b.getCenter(out); }
@@ -63,7 +88,7 @@ export class Loose {
     e.holdQ = g.camera.getWorldQuaternion(_q).invert().multiply(e.mesh.getWorldQuaternion(_q2)).clone();
     g.sfx('pickup', null, 0.5);
   }
-  take(e) { const sc = this.g.scene; if (e.mesh.parent !== sc) sc.attach(e.mesh); if (!e.restQ) e.restQ = e.mesh.quaternion.clone(); e.vel = null; e.spin = null; this.flying.delete(e); }
+  take(e) { this.unbatch(e); const sc = this.g.scene; if (e.mesh.parent !== sc) sc.attach(e.mesh); if (!e.restQ) e.restQ = e.mesh.quaternion.clone(); e.vel = null; e.spin = null; this.flying.delete(e); }
   drop(vel = null) {
     const e = this.held; if (!e) return; this.held = null; this.setLook(false);
     e.vel = vel ? vel.clone() : new THREE.Vector3(0, 0, 0); e.spin = vel ? new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(Math.min(14, vel.length() * 2)) : new THREE.Vector3();
@@ -125,9 +150,11 @@ export class Loose {
     // thrown or dropped: falls, bounces off walls, lands and settles
     for (const f of this.flying) {
       const c = this.centreOf(f, new THREE.Vector3());
-      f.vel.y -= 9.8 * dt; c.addScaledVector(f.vel, dt);
-      for (const b of g.room.blockers || []) { if (b.soft || !((b.y1 ?? 1) > 1.6)) continue; if (c.x > b.x0 && c.x < b.x1 && c.z > b.z0 && c.z < b.z1) { const dx0 = c.x - b.x0, dx1 = b.x1 - c.x, dz0 = c.z - b.z0, dz1 = b.z1 - c.z, m = Math.min(dx0, dx1, dz0, dz1);
-        if (m === dx0) { c.x = b.x0 - 0.01; f.vel.x = -Math.abs(f.vel.x) * 0.3; } else if (m === dx1) { c.x = b.x1 + 0.01; f.vel.x = Math.abs(f.vel.x) * 0.3; } else if (m === dz0) { c.z = b.z0 - 0.01; f.vel.z = -Math.abs(f.vel.z) * 0.3; } else { c.z = b.z1 + 0.01; f.vel.z = Math.abs(f.vel.z) * 0.3; } } }
+      f.vel.y -= 9.8 * dt; if (f.vel.lengthSq() > 16 * 16) f.vel.setLength(16);
+      // the whole move is tested against the walls and furniture (sweep.js): a hit bounces off, damped; never through
+      const c0 = c.clone(); c.addScaledVector(f.vel, dt);
+      for (let k = 0; k < 3 && sweep(g.room, c0, c, Math.min(0.12, f.size * 0.35), _sw, true); k++) { const vn = f.vel.dot(_sw.n); if (vn < 0) f.vel.addScaledVector(_sw.n, -vn * (f.kind === 'soft' ? 1.1 : 1.35)).multiplyScalar(0.55);
+        const rest = 1 - _sw.t; c0.copy(_sw.p); c.copy(_sw.p).addScaledVector(f.vel, dt * rest); if (!f.thud) { g.sfx('thud', c0, 0.35); f.thud = true; } }
       const gy = this.groundAt(c.x, c.z, c.y - f.halfY), q = f.mesh.quaternion.clone();
       if (f.spin && f.spin.lengthSq() > 1e-4) { _q2.setFromEuler(_e.set(f.spin.x * dt, f.spin.y * dt, f.spin.z * dt)); q.premultiply(_q2); }
       if (c.y - f.halfY <= gy) {

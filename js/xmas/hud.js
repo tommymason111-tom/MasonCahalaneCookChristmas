@@ -11,6 +11,7 @@ export class Hud {
     root.innerHTML = `
       <div id="hud-top">
         <div id="hud-obj" class="chip"></div>
+        <div id="hud-meter" class="chip" hidden><span>SPEED</span><div class="mbar"><i id="hud-meter-fill"></i></div></div>
       </div>
       <div id="hud-hangry" class="chip" hidden><div class="hl"><span>🍫 NAN'S HANGRY-O-METER</span><em id="hangry-lvl">HAPPY</em></div><div class="hbar"><i id="hangry-fill"></i></div><div id="hangry-want"></div>
         <div id="hangry-nav" hidden><i id="hangry-arrow"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 2 L21 20 L12 15.5 L3 20 Z" fill="currentColor" stroke="#2a1405" stroke-width="1.4" stroke-linejoin="round"/></svg></i><span id="hangry-navt"></span></div>
@@ -46,7 +47,13 @@ export class Hud {
   board(rows) { const b = $('#hud-board'); b.hidden = !rows.length; if (!rows.length) return;
     const html = '<div class="bt">📏 FURTHEST</div>' + rows.slice(0, 3).map((r, i) => `<div class="br"><b>${['🥇', '🥈', '🥉'][i]}</b><span>${esc(r.name)}</span><em>${r.foul ? 'NO THROW' : r.d.toFixed(1) + ' m'}</em></div>`).join('');
     if (b.innerHTML !== html) b.innerHTML = html; }
-  toast(text, secs = 3) { const t = $('#hud-toast'); t.textContent = text; t.classList.add('on'); clearTimeout(this._tt); this._tt = setTimeout(() => t.classList.remove('on'), secs * 1000); }
+  toast(text, secs = 3) { const t = $('#hud-toast'); t.textContent = text; t.classList.add('on'); this.placeToast(); clearTimeout(this._tt); this._tt = setTimeout(() => t.classList.remove('on'), secs * 1000); }
+  // toasts never cover a HUD panel: below the lowest panel they'd overlap (the objective, Nan's meter, the board)
+  placeToast() { const t = $('#hud-toast'); if (!t.classList.contains('on')) return; t.style.top = ''; const r0 = t.getBoundingClientRect(); let top = r0.top;
+    for (const el of [$('#hud-top'), $('#hud-hangry'), $('#hud-board')]) { if (!el || el.hidden || !el.offsetParent) continue; const r = el.getBoundingClientRect(); if (r.height && r.left < r0.right && r.right > r0.left && r.bottom + 8 > top && r.top < top + r0.height) top = r.bottom + 8; }
+    if (top !== r0.top) t.style.top = Math.round(top) + 'px'; }
+  // Fling's speed bar (null hides it); hot: right at the line
+  meter(f, hot = false) { const m = $('#hud-meter'), on = f != null; if (m.hidden === on) m.hidden = !on; if (!on) return; $('#hud-meter-fill').style.width = Math.round(f * 100) + '%'; if (m.classList.contains('hot') !== hot) m.classList.toggle('hot', hot); }
   pause(on, act) {
     const m = $('#hud-pausemenu'); m.hidden = !on; if (!on) return;
     const mb = m.querySelector('[data-p="music"]'); if (mb && act.musicOn) mb.classList.toggle('on', !!act.musicOn());
@@ -65,5 +72,5 @@ export class Hud {
     $('#rs-lines').innerHTML = lines.map(l => `<div class="rl">${esc(l)}</div>`).join('');
     r.onclick = (e) => { const b = e.target.closest('[data-r]'); if (b) act[b.dataset.r](); };
   }
-  update() {}
+  update() { if (this._tt) this.placeToast(); }
 }
