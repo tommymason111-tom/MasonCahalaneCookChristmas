@@ -116,9 +116,11 @@ export async function paintPhotos(renderer, slots) {
             else if (pick === 'glass' || pick === 'thumbs') { const ch = at(p, 'chest', true); reach(r, sd, ch.add(new THREE.Vector3(g * 0.22, pick === 'glass' ? 0.1 : -0.12, 0.3)), new THREE.Vector3(g, -1, 0)); curl(r, sd, 0.9); if (pick === 'glass') prop(flute(), 0xe8d27a, handT(p, sd).add(new THREE.Vector3(0, -0.06, 0.02))); }
             else relaxed(r, sd); } } }
       // (the older scans (arms held against the body, or up, when they were scanned) can't take an arm right up over the head:
-      // their upper arms are kept no higher than the shoulder, the forearm still up for a wave)
+      // the elbow is kept down below the shoulder, the forearm still up for a wave or a glass)
       for (const p of list) if (/(karen|charli|tommy|paul)\.glb/.test(p.u)) for (const sd of ['L', 'R']) { const r = p.r, n = 'uArm' + sd, d = _c.copy(r.parts[n].def.dir).applyQuaternion(r.pose[n]);
-        if (d.y > 0.12) { const h = Math.hypot(d.x, d.z) || 1, k = Math.sqrt(1 - 0.12 * 0.12) / h; const ln = 'lArm' + sd, f = _d.copy(r.parts[ln].def.dir).applyQuaternion(r.pose[ln]); r.aim(n, d.x * k, 0.12, d.z * k); r.aim(ln, f.x, f.y, f.z); } }
+        if (d.y > -0.1) { const g = sd === 'L' ? 1 : -1, ln = 'lArm' + sd, f = _d.copy(r.parts[ln].def.dir).applyQuaternion(r.pose[ln]); const h0 = handT(p, sd).clone();
+          r.aim(n, g * 0.22, -0.9, 0.38); if (f.y > -0.2) r.aim(ln, g * 0.12, 0.85, 0.5);
+          const h1 = handT(p, sd); for (const m of props.children) if (m.position.distanceTo(h0) < 0.3) m.position.add(_a.subVectors(h1, h0)); } }      // (whatever was in that hand comes down with it)      // (an elbow-down wave, a glass held up from the elbow)
       for (const p of list) { p.r.animate(0); p.r.sync(); if (p.r.mesh) p.r.mesh.frustumCulled = false; }
       // frame them: from just over the tallest head down to the hips (or the knees for one person), wide enough for everyone
       let top = 0, x0 = Infinity, x1 = -Infinity, hipY = Infinity; for (const p of list) { top = Math.max(top, at(p, 'head', true).y); hipY = Math.min(hipY, at(p, 'pelvis', false).y); x0 = Math.min(x0, p.x - 0.3); x1 = Math.max(x1, p.x + 0.3);
