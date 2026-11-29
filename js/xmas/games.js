@@ -5,6 +5,8 @@ import * as CANNON from 'cannon-es';
 import { FOODS } from '../config.js';
 import { FAMILY, TEAMS } from './family.js';
 import { SWEETS } from './xfood.js';
+import { POSES } from './grips.js';
+const FIST_POSE = POSES.fist;
 
 const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _q = new THREE.Quaternion();
 const WANTS = ['qstreet', 'celebration', 'mincepie', 'choc', 'baileys', 'selectbox', 'sherry', 'pigblanket', 'roastie', 'pudding'];
@@ -120,7 +122,7 @@ export class Fling {
     const tape = Math.max(9, Math.floor(onLawn - 0.25));
     const laneW = THREE.MathUtils.clamp(cross - 1.5, 1.4, 2.6);
     let fy = y(line.x, line.z); for (let i = 1; i <= 3; i++) { const p = line.clone().addScaledVector(dir, Math.min(tape, onLawn - 0.3) * i / 3); fy = Math.max(fy, y(p.x, p.z)); }
-    this.lane = { dir, side, origin, line, runup, tape, laneW, y: fy, power: THREE.MathUtils.clamp(onLawn / 11, 0.9, 1), yaw: Math.atan2(dir.x, dir.z) };
+    this.lane = { dir, side, origin, line, runup, tape, laneW, y: fy, power: THREE.MathUtils.clamp(onLawn / 28, 0.35, 1), yaw: Math.atan2(dir.x, dir.z) };
   }
   // along the lane from the line (metres; negative behind it)
   along(p) { const l = this.lane; return (p.x - l.line.x) * l.dir.x + (p.z - l.line.z) * l.dir.z; }
@@ -216,19 +218,21 @@ export class Fling {
     const g = this.g, p = g.player, l = this.lane, c = k.c;
     this.carrier.drop();
     const gap = -this.along(p.head);                    // how far behind the line you are (negative: over it)
-    const timing = gap < 0 ? 0 : Math.max(0, 1 - gap / 1.6);
+    const timing = gap < -0.12 ? 0 : gap <= 0 ? 1 : Math.max(0, 1 - gap / 1.6);      // (right on the line, toes touching it: perfect)
     const foul = gap < -0.12;
     // power: your run-up speed, plus a little for letting go right at the line
-    const s = Math.min(5.5, this.speed), K = l.power;
-    const v = (2.4 + s * 1.05 + timing * 1.0) * K, up = (2.7 + s * 0.3 + timing * 0.6) * Math.sqrt(K);
+    // standing still: 4-6 m; a sprint: ~16 m; a sprint let go right at the line: 20-25 m; a MEGA one: near the end of a 30 m lane
+    // (a short garden scales it all down to fit: lane.power)
+    const q = Math.min(1, this.speed / 4.9), K = Math.sqrt(l.power);
+    const v = (5 + 5.5 * q + 5 * timing * q) * K, up = (4.8 + 3.5 * q + 3 * timing * q) * K;      // (ragdoll.js caps a body's speed at 14 m/s: a perfect throw lands ~19-20 m)
     _w.set(p.fwd.x, 0, p.fwd.z).normalize();
     // (aimed where you're looking, but kept within 25° of straight down the lane)
     let a = Math.atan2(_w.x * l.dir.z - _w.z * l.dir.x, _w.x * l.dir.x + _w.z * l.dir.z); a = THREE.MathUtils.clamp(a, -0.44, 0.44);
     const dx = l.dir.x * Math.cos(a) + l.dir.z * Math.sin(a), dz = l.dir.z * Math.cos(a) - l.dir.x * Math.sin(a);
+    c.released();      // (first: letting go resets the body's speeds from its pose; then the throw's)
     for (const pt of c.rag.list) pt.body.velocity.set(dx * v, up, dz * v);
-    c.released();
     g.sfx('throw', c.pos, 1); g.sfx('whoosh', c.pos, 0.8);
-    const big = s > 3.6 && timing > 0.6;
+    const big = q > 0.8 && timing > 0.75;
     g.words.show(foul ? 'OVER THE LINE!' : big ? 'MEGA FLING!' : timing > 0.8 ? 'PERFECT TIMING!' : 'FLING!', c.pos.clone().add({ x: 0, y: 1, z: 0 }), foul ? '#ff7a7a' : '#ff5a36', 0.28, 1.2);
     this.launched(c, foul);
   }
@@ -356,16 +360,16 @@ export class Carry {
   }
   // where you hold them: out in front, at shoulder height, a little to the right (so you can see the line past them)
   holdPoint(out) { const p = this.g.player; _w.set(p.fwd.x, 0, p.fwd.z).normalize(); return out.copy(p.head).addScaledVector(_w, 1.0).add({ x: -_w.z * 0.5, y: -0.28 + (p.jumpY || 0) * 0.5, z: _w.x * 0.5 }); }
-  drop() { const k = this.k; if (!k) return null; this.k = null; this.g.player.gripWorld = null; this.g.player.extraCurl = null; const w = this.g.physics.world; w.removeConstraint(k.joint); k.joint2 && w.removeConstraint(k.joint2); k.part.grabbed = false; return k; }
+  drop() { const k = this.k; if (!k) return null; this.k = null; this.g.player.gripWorld = null; this.g.player.extraCurl = null; this.g.player.extraPose = null; const w = this.g.physics.world; w.removeConstraint(k.joint); k.joint2 && w.removeConstraint(k.joint2); k.part.grabbed = false; return k; }
   // let go of them flying: (dx, dz) a direction along the ground, v its speed, up the upward speed
-  launch(dx, dz, v, up) { const k = this.drop(); if (!k) return null; const c = k.c; for (const pt of c.rag.list) pt.body.velocity.set(dx * v, up, dz * v); c.released(); return c; }
+  launch(dx, dz, v, up) { const k = this.drop(); if (!k) return null; const c = k.c; c.released(); for (const pt of c.rag.list) pt.body.velocity.set(dx * v, up, dz * v); return c; }
   update(dt) {
-    const k = this.k, p = this.g.player; if (!k) { if (p.gripWorld) { p.gripWorld = null; p.extraCurl = null; } return; }
+    const k = this.k, p = this.g.player; if (!k) { if (p.gripWorld) { p.gripWorld = null; p.extraCurl = null; p.extraPose = null; } return; }
     // your hand's on them: on the collar (the top of the chest, the near side), fingers closed round it
-    const cb0 = k.part.body.position; (p.gripWorld || (p.gripWorld = new THREE.Vector3())).set(cb0.x, cb0.y + 0.12, cb0.z); p.extraCurl = 0.9;
+    const cb0 = k.part.body.position, rr = (k.part.radius || 0.15) * 1.4 + 0.05; _w.set(p.head.x - cb0.x, 0, p.head.z - cb0.z).normalize(); (p.gripWorld || (p.gripWorld = new THREE.Vector3())).set(cb0.x + _w.x * rr, cb0.y + 0.14, cb0.z + _w.z * rr);      // (on the front of the collar, the side facing you) p.extraCurl = 0.9; p.extraPose = FIST_POSE;
     this.holdPoint(_v); const cb = this.carryBody, idt = 1 / Math.max(dt, 1e-3);
     cb.velocity.set((_v.x - cb.position.x) * idt, (_v.y - cb.position.y) * idt, (_v.z - cb.position.z) * idt); cb.position.set(_v.x, _v.y, _v.z);
-    if (k.c.state !== 'grabbed') { this.drop(); p.gripWorld = null; p.extraCurl = null; }
+    if (k.c.state !== 'grabbed') { this.drop(); p.gripWorld = null; p.extraCurl = null; p.extraPose = null; }
   }
 
 }

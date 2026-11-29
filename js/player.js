@@ -15,6 +15,7 @@ import { FONT, roundRect } from './textures.js';
 import { ControllerHand, skinTrackedHand } from './hands.js';
 import { GROUP } from './physics.js';
 import { holdTransform } from './hold.js';
+import { POSES, foodPose } from './xmas/grips.js';
 import { CADENCE, DUTY, ev as gaitEv } from './gait.js';
 import { haptics } from './haptics.js';
 
@@ -337,7 +338,7 @@ export class Player {
     if (span > 0.005 && span < 0.5) { h.vel.subVectors(h.palm, oldest.p).multiplyScalar(1 / span); h.speed = h.vel.length(); }
 
     // fingers follow the trigger / grip
-    if (h.ctrlHand && !h.isHand) h.ctrlHand.fromGamepad(h.source.gamepad, h.held && !h.isHand ? holdTransform(h.held.type, h.handedness).curl : h.heldPart ? 0.85 : h.extra ? (h.extraCurl ?? 0.7) : 0);
+    if (h.ctrlHand && !h.isHand) h.ctrlHand.fromGamepad(h.source.gamepad, h.held && !h.isHand ? foodPose(h.held.type) : h.heldPart ? POSES.fist : h.extra ? (h.extraPose || h.extraCurl || 0.7) : 0);
 
     // physics hand follows the palm (with its velocity, so it imparts momentum)
     if (h.body) {
@@ -551,6 +552,9 @@ export class Player {
     this.flatHandModel = new ControllerHand('right');
     this.flatHandModel.load().then(() => { this.flatHandModel.root.visible = true; }).catch(() => {});
     this.flatGrip.add(this.flatHandModel.root);
+    // the other hand: only there when something big is held in both arms (gripping its left side)
+    this.flatGripL = new THREE.Group(); this.camera.add(this.flatGripL); this.flatGripL.visible = false;
+    this.flatHandL = new ControllerHand('left'); this.flatHandL.load().then(() => { this.flatHandL.root.visible = true; }).catch(() => {}); this.flatGripL.add(this.flatHandL.root);
     this.flatHolder = { isFlat: true, held: null, pulse() {}, vel: new THREE.Vector3(), speed: 0 };
     this.flatEatT = -1;
   }
@@ -647,11 +651,20 @@ export class Player {
       g.position.set(RX - 0.012 * P * this.pumpRun, RY + Math.sin(t * 2) * 0.004 + 0.035 * P * this.pumpRun, -0.4 - 0.06 * P * this.pumpRun); g.rotation.set(FLAT_REST + 0.25 * P * this.pumpRun, 0.3, 0); }
     // zoomed in (the magnifier): the hand drops down out of the picture, so it isn't a giant hand filling the view
     if (this.zoomK > 1.02) g.position.y -= 0.3 * Math.min(1, (this.zoomK - 1) / 0.8);
-    if (this.handAway) g.position.y -= 0.3;      // (something big held in both arms: the hand's out of the way under it)
+    if (this.holdSize > 0.12) { const k = this.holdSize - 0.12; g.position.z -= k * 1.6; g.position.y -= k * 0.6; g.position.x += k * 0.5; }      // (a bigger thing held further out, lower and to the side: in view, not in your face)
+    if (this.handAway && !this.twoHands) g.position.y -= 0.3;      // (something big held in both arms: the hand's out of the way under it)
     // holding someone (or something heavy by a point on it): the hand's AT that point, closed round it, not down by your side
     if (this.gripWorld) { this.camera.updateMatrixWorld(true); const lp = this.camera.worldToLocal(_v.copy(this.gripWorld)); g.position.lerp(lp, this.gripLerp = Math.min(1, (this.gripLerp || 0) + dt * 8)); g.rotation.set(FLAT_REST - 0.6, 0.6, -0.4); }
     else this.gripLerp = 0;
-    if (this.flatHandModel.ready) { const c = f.held ? holdTransform(f.held.type, 'right').curl : (this.extraCurl ?? 0.35); for (const n in this.flatHandModel.curl) this.flatHandModel.curl[n] += (c - this.flatHandModel.curl[n]) * 0.3; this.flatHandModel.update(); }
+    // the hand's shape: a pose per kind of grip (grips.js POSES: wrapped round a mug, a flute by the stem, a frame by its edge, a
+    // plate on the flat of the hand, a sweet pinched, a cushion squeezed, a fist on a collar), eased over ~0.15 s
+    const pose = f.held ? foodPose(f.held.type) : (this.extraPose || POSES.open), kk = 1 - Math.exp(-dt / 0.05);
+    if (this.flatHandModel.ready) { for (const n in this.flatHandModel.curl) this.flatHandModel.curl[n] += ((pose[n] ?? 0.3) - this.flatHandModel.curl[n]) * kk; this.flatHandModel.update(); }
+    // both hands round something big: each on its side of it
+    const L = this.flatGripL, two = this.twoHands;
+    if (L) { L.visible = !!two;
+      if (two) { this.camera.updateMatrixWorld(true); L.position.copy(this.camera.worldToLocal(_v.copy(two.left))); L.rotation.set(FLAT_REST - 0.2, -0.5, 0); g.position.copy(this.camera.worldToLocal(_v.copy(two.right))); g.rotation.set(FLAT_REST - 0.2, 0.5, 0);
+        if (this.flatHandL.ready) { for (const n in this.flatHandL.curl) this.flatHandL.curl[n] += ((POSES.carry[n] ?? 0.5) - this.flatHandL.curl[n]) * kk; this.flatHandL.update(); } } }
     if (f.held && f.held.dead) f.held = null;
   }
 

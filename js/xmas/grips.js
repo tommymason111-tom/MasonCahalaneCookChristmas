@@ -9,7 +9,7 @@
 // its own shape: its size along each of its axes, which way was up where it stood, and which side of a picture is the front.
 // (The family's hands can use gripFor() too: it only needs the shape.)
 import * as THREE from 'three';
-import { addHoldSpecs } from '../hold.js';
+import { addHoldSpecs, holdSpec, holdTransform } from '../hold.js';
 
 const X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1], nY = [0, -1, 0], nZ = [0, 0, -1];
 addHoldSpecs({
@@ -61,7 +61,7 @@ const NAMES = { cup: /mug|cup|glass|tumbler|can\b|bottle|vase|candle|jar|tin\b|f
 export function gripFor(e) {
   const sh = e.shape, L = sh.size, C = sh.centre, name = e.name || '';
   const big = Math.max(L.x, L.y, L.z), mass = e.mass || 0.3;
-  if (e.kind === 'furniture' || big > 0.42 || mass > 2.5 || (e.kind === 'soft' && big > 0.26)) return { two: true, curl: 0.55 };      // (a big cushion's hugged)
+  if (e.kind === 'furniture' || big > 0.42 || mass > 2.5 || (e.kind === 'soft' && big > 0.26)) return { two: true, curl: 0.55, pose: e.kind === 'soft' ? POSES.squeeze : POSES.carry };      // (a big cushion's hugged)
   const u = sh.up, U = AX[u].clone().multiplyScalar(sh.upSign), hU = [L.x, L.y, L.z][u] / 2;
   const others = [0, 1, 2].filter(i => i !== u), oa = others.map(i => [L.x, L.y, L.z][i]);
   const foot = Math.max(...oa), footMin = Math.min(...oa), height = hU * 2;
@@ -70,17 +70,17 @@ export function gripFor(e) {
   // a picture: by its bottom edge, upright, the photo facing you
   if (e.kind === 'picture' || /photo|frame|picture/i.test(name)) {
     const Fn = AX[sh.thin].clone().multiplyScalar(sh.front || 1);       // the front's normal (towards whoever's looking)
-    return restGrip(bottom, U, Fn.clone().negate(), 0.85);
+    return { ...restGrip(bottom, U, Fn.clone().negate(), 0.85), pose: POSES.edge };
   }
-  if (e.kind === 'soft') return restGrip(bottom, U, longH, 0.6);      // (squeezed)
+  if (e.kind === 'soft') return { ...restGrip(bottom, U, longH, 0.6), pose: POSES.squeeze };      // (squeezed)
   // round it: a mug, a glass, a tin, a bottle (or anything taller than it's wide and slim enough to get a hand round)
-  if ((NAMES.cup.test(name) || height >= foot * 0.8) && footMin <= 0.11) return wrapGrip(U.clone().negate(), shortH, C, THREE.MathUtils.clamp(footMin / 2, 0.012, 0.045));
+  if ((NAMES.cup.test(name) || height >= foot * 0.8) && footMin <= 0.11) { const g = wrapGrip(U.clone().negate(), shortH, C, THREE.MathUtils.clamp(footMin / 2, 0.012, 0.045)); return { ...g, pose: /kettle|toolbox|bag|basket|pan\b/i.test(name) ? POSES.handle : withCurl(POSES.wrap, g.curl) }; }
   // slim things lying in the palm, thumb on top (a remote, a phone)
-  if (NAMES.slim.test(name) || foot >= 2.4 * footMin) return restGrip(bottom.clone().addScaledVector(longH, -foot * 0.15), U, longH, 0.75);
+  if (NAMES.slim.test(name) || foot >= 2.4 * footMin) return { ...restGrip(bottom.clone().addScaledVector(longH, -foot * 0.15), U, longH, 0.75), pose: POSES.edge };
   // flat things on the hand (a plate, a book, a card): by the near edge
-  if (NAMES.flat.test(name) || height < 0.3 * footMin) return restGrip(bottom.clone().addScaledVector(shortH, footMin * 0.3), U, shortH.clone().negate(), 0.8);
+  if (NAMES.flat.test(name) || height < 0.3 * footMin) return { ...restGrip(bottom.clone().addScaledVector(shortH, footMin * 0.3), U, shortH.clone().negate(), 0.8), pose: /plate|tray/i.test(name) || foot > 0.2 ? POSES.flat : POSES.edge };
   // small things pinched; the rest sat on the hand
-  return restGrip(bottom, U, longH, big < 0.1 ? 0.85 : 0.65);
+  return { ...restGrip(bottom, U, longH, big < 0.1 ? 0.85 : 0.65), pose: big < 0.1 ? POSES.pinch : /clock|kettle|toolbox|bag|basket/i.test(name) ? POSES.handle : POSES.squeeze };
 }
 
 // the shape of a prop, worked out where it stands: its size and centre in its own frame, which axis was up, its thinnest
@@ -108,4 +108,32 @@ export function shapeOf(e, room) {
     const inWall = (s) => { const p = wc.clone().addScaledVector(n, s * 0.12); return (room.blockers || []).some(b => !b.soft && (b.y1 ?? 0) > 1.5 && p.x > b.x0 && p.x < b.x1 && p.z > b.z0 && p.z < b.z1); };
     if (inWall(1) && !inWall(-1)) front = -1; }
   return { size, centre, up, upSign, thin, front };
+}
+
+// ---------------- HAND POSES: how far each finger (and the thumb) closes, per kind of grip ----------------
+// 0 = straight, 1 = fully curled (hands.js bends each finger at its three knuckles). Every grip has its own shape:
+export const POSES = {
+  open:    { thumb: 0.15, index: 0.1, middle: 0.15, ring: 0.2, pinky: 0.25 },     // nothing held: relaxed
+  wrap:    { thumb: 0.75, index: 0.6, middle: 0.62, ring: 0.64, pinky: 0.68 },    // round a mug / can / bottle (closed to its radius)
+  stem:    { thumb: 0.8, index: 0.78, middle: 0.72, ring: 0.98, pinky: 1.0 },     // a flute by the stem: thumb and two fingers, the rest tucked under
+  edge:    { thumb: 0.72, index: 0.12, middle: 0.12, ring: 0.16, pinky: 0.2 },    // a frame / board / book: thumb in front, fingers flat behind
+  flat:    { thumb: 0.05, index: 0.0, middle: 0.0, ring: 0.02, pinky: 0.05 },     // a plate / tray on the flat of the hand
+  pinch:   { thumb: 0.82, index: 0.85, middle: 0.35, ring: 0.3, pinky: 0.3 },     // a sweet, a mince pie: thumb and finger tips together
+  squeeze: { thumb: 0.5, index: 0.5, middle: 0.55, ring: 0.55, pinky: 0.55 },     // a cushion: fingers sunk in
+  handle:  { thumb: 0.85, index: 0.88, middle: 0.9, ring: 0.9, pinky: 0.9 },      // a kettle / toolbox handle, a turkey leg's bone
+  fist:    { thumb: 0.95, index: 1.0, middle: 1.0, ring: 1.0, pinky: 1.0 },       // a collar
+  carry:   { thumb: 0.45, index: 0.55, middle: 0.58, ring: 0.6, pinky: 0.62 },    // both hands round the sides of something big
+};
+const withCurl = (pose, c) => { const o = {}; for (const k in pose) o[k] = k === 'thumb' ? pose[k] : Math.min(1, pose[k] + (c - 0.62)); return o; };
+// the pose for a loose prop's grip (set by gripFor) or a piece of food (from its hold spec)
+export function poseOf(grip) { if (!grip) return POSES.open; return grip.pose || POSES.open; }
+const foodPoses = {};
+export function foodPose(type) {
+  if (foodPoses[type]) return foodPoses[type];
+  const s = holdSpec(type) || { r: 0.03 }, ht = holdTransform(type, 'right');
+  let p;
+  if (s.rest) p = (s.rest[1] > -0.016 ? POSES.pinch : POSES.edge);      // flat food: pinched if it's thin, else on the thumb and fingers
+  else if (s.axis && (s.r || 0.03) < 0.012) p = /chicken|turkey/.test(type) ? POSES.handle : POSES.stem;   // a stem, a bone
+  else p = withCurl(POSES.wrap, ht.curl);
+  return (foodPoses[type] = p);
 }

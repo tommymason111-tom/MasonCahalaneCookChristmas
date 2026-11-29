@@ -103,6 +103,7 @@ export class ControllerHand {
     const b = gp.buttons, val = (i) => (b[i] ? b[i].value : 0), touch = (i) => !!(b[i] && (b[i].touched || b[i].pressed));
     const trig = val(0), grip = val(1);
     const k = 0.35;   // smoothing
+    if (holding && typeof holding === 'object') { for (const f in this.curl) this.curl[f] += ((holding[f] ?? 0.6) - this.curl[f]) * k; this.update(); return; }      // (a pose per grip: grips.js POSES)
     const tgt = {
       // holding: fingers close exactly round the item (holding = that curl), no further
       index: holding ? holding : 0.12 + 0.88 * trig,

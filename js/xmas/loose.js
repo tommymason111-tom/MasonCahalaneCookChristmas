@@ -120,12 +120,12 @@ export class Loose {
     // (it goes into the hand the right way round whatever way up it landed: its grip, eased in over 0.15 s)
     e.snap = { t: 0, p: e.mesh.position.clone(), q: e.mesh.quaternion.clone() };
     e.yawOff = _e.setFromQuaternion(e.restQ || e.mesh.quaternion, 'YXZ').y - _e.setFromQuaternion(g.camera.getWorldQuaternion(_q), 'YXZ').y;
-    p.extraCurl = e.grip.two ? 0.55 : e.grip.curl; p.handAway = !!e.grip.two;
+    p.extraCurl = e.grip.two ? 0.55 : e.grip.curl; p.extraPose = e.grip.pose || null; p.handAway = !!e.grip.two; p.holdSize = e.grip.two ? 0 : e.size;
     g.sfx('pickup', null, 0.5);
   }
   take(e) { this.unbatch(e); this.onTake && this.onTake(e); const sc = this.g.scene; if (e.mesh.parent !== sc) sc.attach(e.mesh); if (!e.restQ) e.restQ = e.mesh.quaternion.clone(); e.vel = null; e.spin = null; this.flying.delete(e); }
   drop(vel = null) {
-    const e = this.held; if (!e) return; this.held = null; this.setLook(false); this.g.player.extraCurl = null; this.g.player.handAway = false;
+    const e = this.held; if (!e) return; this.held = null; this.setLook(false); this.g.player.extraCurl = null; this.g.player.extraPose = null; this.g.player.holdSize = 0; this.g.player.handAway = false; this.g.player.twoHands = null;
     e.vel = vel ? vel.clone() : new THREE.Vector3(0, 0, 0); e.spin = vel ? new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(Math.min(14, vel.length() * 2)) : new THREE.Vector3();
     this.flying.add(e);
   }
@@ -143,13 +143,13 @@ export class Loose {
     let best = null, bd = 0.14;
     for (const e of this.list) { if (e.heldBy || e === this.held) continue; this.centreOf(e, _v); const d = _v.distanceTo(h.pos) - e.size * 0.45; if (d < bd) { bd = d; best = e; } }
     if (!best) return false;
-    this.take(best); best.heldBy = h; h.extra = best; h.extraCurl = best.grip.two ? 0.6 : best.grip.curl; best.snap = { t: 0, p: best.mesh.position.clone(), q: best.mesh.quaternion.clone() };
+    this.take(best); best.heldBy = h; h.extra = best; h.extraCurl = best.grip.two ? 0.6 : best.grip.curl; h.extraPose = best.grip.pose || null; best.snap = { t: 0, p: best.mesh.position.clone(), q: best.mesh.quaternion.clone() };
     best.vrOffQ = _q.copy(h.quat).invert().multiply(best.mesh.getWorldQuaternion(_q2)).clone();
     best.vrOffP = this.centreOf(best, new THREE.Vector3()).sub(h.pos).applyQuaternion(_q.copy(h.quat).invert()).multiplyScalar(0.3);
     best.mesh.getWorldPosition(_w); best.originOff = _w.sub(this.centreOf(best, _v)).applyQuaternion(_q.copy(best.mesh.quaternion).invert()).clone();
     h.pulse && h.pulse(0.4, 30); return true;
   }
-  releaseVR(h) { const e = h.extra; if (!e) return; h.extra = null; h.extraCurl = null; e.heldBy = null; this.held = e; this.drop(h.vel.clone().multiplyScalar(1.3)); }
+  releaseVR(h) { const e = h.extra; if (!e) return; h.extra = null; h.extraCurl = null; h.extraPose = null; e.heldBy = null; this.held = e; this.drop(h.vel.clone().multiplyScalar(1.3)); }
   // where a prop's mesh goes so its centre is at p with orientation q
   place(e, p, q) {
     e.mesh.quaternion.copy(q); e.mesh.position.copy(p); e.mesh.updateMatrixWorld(true);
@@ -182,7 +182,7 @@ export class Loose {
     // in your hand (phone / computer): in its grip in the on-screen hand (both arms for something big), or up close (LOOK)
     const e = this.held;
     if (e) {
-      cam.getWorldQuaternion(_q);
+      cam.getWorldQuaternion(_q); if (!e.grip.two || this.looking) p.twoHands = null;
       if (this.looking) {
         const fov = cam.fov * Math.PI / 180, d = Math.max(0.25, e.size / (2 * Math.tan(fov / 2) * 0.6));
         _v.set(0, 0, -d).applyQuaternion(_q).add(cam.getWorldPosition(_w));
@@ -191,8 +191,11 @@ export class Loose {
       } else if (e.grip.two || !p.flatGrip) {
         // big things: held low and off to the side (further out the bigger they are), so you can still see where you're going
         _w.set(0, 0, -1).applyQuaternion(_q); _w.y = 0; _w.normalize();
-        _v.copy(cam.getWorldPosition(_a)).addScaledVector(_w, 0.45 + e.size * 0.75).add({ x: -_w.z * (0.2 + e.size * 0.35), y: 0, z: _w.x * (0.2 + e.size * 0.35) }); _v.y -= 0.42 + e.size * 0.5;
+        _v.copy(cam.getWorldPosition(_a)).addScaledVector(_w, 0.45 + e.size * 0.75).add({ x: -_w.z * (0.08 + e.size * 0.12), y: 0, z: _w.x * (0.08 + e.size * 0.12) }); _v.y -= 0.4 + e.size * 0.45;      // (both hands still in view)
         this.place(e, _v, this.uprightQ(e, cam));
+        // both hands on its sides (left and right of its middle, as you see it)
+        if (p.flatGrip) { const half = Math.min(0.4, e.size * 0.52); _a.set(-_w.z, 0, _w.x); const tw = p.twoHands || (p.twoHands = { left: new THREE.Vector3(), right: new THREE.Vector3() });
+          tw.right.copy(_v).addScaledVector(_a, half).add({ x: 0, y: e.size * 0.1, z: 0 }); tw.left.copy(_v).addScaledVector(_a, -half).add({ x: 0, y: e.size * 0.1, z: 0 }); }
       } else this.inGrip(e, p.flatGrip, false);
       this.easeIn(e, dt);
     }
