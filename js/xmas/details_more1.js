@@ -20,7 +20,7 @@ import { TAU, rng, clamp } from './details_core.js';
 import { coffeeTable, looseBy, worldPos, frontDoor, sinkTap, wallsAround, inZone, patchAt } from './details_find.js';
 import { floorY, put, obj, toast, who, print, textCard, pick, drawLock, paperUV, turkeyModel } from './details_25.js';
 
-const _v = new THREE.Vector3();
+const _v = new THREE.Vector3(), _q0 = new THREE.Quaternion();
 // places to put things (centres to search round, and how far)
 export function anchors(D) {
   if (D.A) return D.A;
@@ -134,7 +134,7 @@ export function buildMore1(D, run) {
     b.geo(new THREE.CylinderGeometry(0.008, 0.01, 0.07, 6), 0xeee0c8, [0.1, 0.04, 0.07], [0, 0, 1.2]);
     b.box(0.24, 0.004, 0.025, 0.06, 0.03, -0.11, 0xd8dcdf, [0, 0.3, 0]); b.box(0.09, 0.016, 0.022, -0.1, 0.034, -0.1, 0x1a1a1a, [0, 0.3, 0]);      // the carving knife
   });
-  run('M14', 'the washing-up waiting by the sink', () => { const s = A.sink; if (!s) return 'no sink'; const sp = D.map.place(s.cx + 0.8, s.cz, 0.26, 0.26, 0.2, { rad: 0.45, lo: s.top - 0.02, hi: s.top + 0.03, turns: true }) || D.map.place(s.cx - 0.8, s.cz, 0.26, 0.26, 0.2, { rad: 0.45, lo: s.top - 0.02, hi: s.top + 0.03, turns: true }); /* (just past the sink and its drainer) */ if (!sp) return 'no room by the sink';
+  run('M14', 'the washing-up waiting by the sink', () => { const s = A.sink; if (!s) return 'no sink'; const dr = s.drainer, sp = dr ? D.map.place((dr.x0 + dr.x1) / 2, (dr.z0 + dr.z1) / 2, 0.26, 0.26, 0.2, { rad: 0.3, lo: s.top - 0.03, hi: s.top + 0.03, allowUsed: true, tol: 0.02 }) || D.map.place(s.cx + 0.8, s.cz, 0.26, 0.26, 0.2, { rad: 0.6, lo: s.top - 0.02, hi: s.top + 0.03, turns: true }) : D.map.place(s.cx + 0.8, s.cz, 0.26, 0.26, 0.2, { rad: 0.45, lo: s.top - 0.02, hi: s.top + 0.03, turns: true }) || D.map.place(s.cx - 0.8, s.cz, 0.26, 0.26, 0.2, { rad: 0.45, lo: s.top - 0.02, hi: s.top + 0.03, turns: true }); /* (just past the sink and its drainer) */ if (!sp) return 'no room by the sink';
     const b = D.builder(); for (let i = 0; i < 6; i++) { b.cyl(0.12 - i * 0.002, 0.09, 0.012, (i % 2) * 0.006, 0.008 + i * 0.014, 0, 0xf4f2ee, 22); b.geo(new THREE.TorusGeometry(0.105, 0.003, 4, 22), 0x2a5a9a, [(i % 2) * 0.006, 0.014 + i * 0.014, 0], [Math.PI / 2, 0, 0]); }
     b.cyl(0.115, 0.115, 0.002, 0, 0.092, 0, 0xb87a3a, 22);      // gravy on the top one
     for (let i = 0; i < 5; i++) b.box(0.18, 0.003, 0.012, 0.02, 0.095 + i * 0.002, -0.02 + i * 0.01, 0xc8ccd0, [0, 0.2 + i * 0.3, 0]);
@@ -159,7 +159,7 @@ export function buildMore1(D, run) {
     const b = D.builder(); for (let i = 0; i < 4; i++) b.geo(new THREE.TorusGeometry(0.03 + i * 0.002, 0.0016, 4, 14), 0xc9b48a, [hd.x, hd.y - 0.01 + i * 0.006, hd.z], [Math.PI / 2 + 0.2, 0, i * 0.5]);
     const note = textCard(D, 'DON\'T OPEN. HINGE. I\'LL DO IT BOXING DAY. — PAUL', { w: 192, h: 128, bg: '#fff7a8', fg: '#1a2a6a', hand: true, font: 'bold 24px x' }); b.print(note, 0.1, 0.066, [hd.x, hd.y - 0.07, hd.z], [0, Math.atan2(D.cam.x - hd.x, D.cam.z - hd.z), 0]);
     D.statics.add(b); D.taps.add({ pos: hd, r: 0.1, onTap: () => { toast(D, '🧵 Tied shut with garden string. "Don\'t open. Hinge." — Paul', 3); const p = who(D, 'paul'); if (p) p.say('Leave that! It\'s holding.', 3); } }); return true; });
-  run('M18', "Paul's remote tied to the coffee table", () => { const ct = coffeeTable(D); if (!ct) return 'no coffee table'; const s = D.map.place(ct.x1 - 0.12, ct.cz, 0.06, 0.2, 0.03, { rad: 0.25, lo: ct.y - 0.01, hi: ct.y + 0.01, ry: Math.PI / 2 }); if (!s) return 'the coffee table is full';
+  run('M18', "Paul's remote tied to the coffee table", () => { const ct = coffeeTable(D); if (!ct) return 'no coffee table'; const s = D.map.place(ct.cx, ct.cz, 0.055, 0.2, 0.03, { rad: 0.6, lo: ct.y - 0.02, hi: ct.y + 0.03, turns: true, tol: 0.015, margin: 0, inside: (x, z) => x > ct.x0 && x < ct.x1 && z > ct.z0 && z < ct.z1 }); if (!s) return 'the coffee table is full';
     const b = D.builder(); b.box(0.05, 0.022, 0.19, 0, 0.011, 0, 0x1a1a1a); for (let i = 0; i < 12; i++) b.box(0.01, 0.003, 0.008, -0.013 + (i % 3) * 0.013, 0.0235, -0.06 + Math.floor(i / 3) * 0.022, i === 0 ? 0xc8102e : 0x6a6a6a);
     b.box(0.052, 0.024, 0.03, 0, 0.012, 0.07, 0xb8b0a0); const lab = textCard(D, 'THE REMOTE. STAYS HERE.', { w: 128, h: 40, bg: '#b8b0a0', fg: '#222', font: 'bold 18px Arial' }); b.flat(lab, 0.05, 0.016, 0, 0.0245, 0.07, 0);      // gaffer tape round it
     const pts = []; for (let i = 0; i <= 12; i++) { const u = i / 12; pts.push(new THREE.Vector3(Math.sin(u * 3) * 0.02, 0.003 + Math.sin(u * Math.PI) * 0.004, 0.09 + u * 0.12)); } b.geo(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.0016, 4), 0xc9b48a);
@@ -213,17 +213,24 @@ export function buildMore1(D, run) {
     const s = D.map.place(fx, fz, 0.24, 0.28, 0.1, { rad: 0.5, floorOnly: true, ry: h.yaw }); if (!s) return 'no floor in front of her seat';
     const b = D.builder(); for (const sx of [-0.06, 0.06]) { b.geo(new THREE.CapsuleGeometry(0.045, 0.16, 4, 10), 0xf2c6d6, [sx, 0.03, 0], [Math.PI / 2, 0, sx * 0.6], [1, 1, 0.55]); const R = rng(sx > 0 ? 2 : 4); for (let i = 0; i < 26; i++) b.geo(new THREE.IcosahedronGeometry(0.011, 0), 0xfbe0ea, [sx + (R() - 0.5) * 0.07, 0.045 + R() * 0.02, 0.03 + R() * 0.07]); b.sph(0.016, sx, 0.07, 0.08, 0xffffff); }
     put(D, b, s.x, s.y, s.z, s.ry); return true; });
-  run('M28', "Charli's holiday fridge magnets", () => { const f = D.room.kitchen && D.room.kitchen.fridge, k = A.kitchen; if (!f || !k) return 'no fridge';
+  run('M28', "Charli's holiday fridge magnets", () => {
+    const M = [['TENERIFE', '#f0a020', '#1a5ac8'], ['DUBAI', '#d4af37', '#1a1a1a'], ['BALI', '#2aa86a', '#ffffff'], ['NEW YORK', '#1a1a1a', '#ffd400'], ['LANZAROTE', '#e83a2a', '#ffffff'], ['IBIZA', '#3ac8e8', '#ffffff'], ['ROME', '#c8a060', '#5a1a1a'], ['MARRAKECH', '#c8402a', '#ffe0a0']];
+    const mag = (b, t, bg, fg) => { const uv = textCard(D, t, { w: 128, h: 80, bg, fg, font: '900 26px Arial', border: fg }); const tl = (Math.random() - 0.5) * 0.3; b.box(0.085, 0.055, 0.006, 0, 0, 0.003, new THREE.Color(bg).getHex(), [0, 0, tl]); b.print(uv, 0.08, 0.05, [0, 0, 0.0065], [0, 0, tl]); };
+    const FF = D.room.anchors && D.room.anchors.fridgeFront;
+    if (FF && FF.doors && FF.doors.length) {      // (the level's fridge: each magnet stuck to whichever door it's on, so it swings with it)
+      const ry = Math.atan2(FF.nx, FF.nz); let n = 0;
+      M.forEach(([t, bg, fg], i) => { const u = ((i % 4) - 1.5) / 4 * FF.w * 0.8, y = FF.y0 + FF.h * (0.52 + Math.floor(i / 4) * 0.14) + (Math.random() - 0.5) * 0.02;
+        const wp = new THREE.Vector3(FF.x + FF.nx * 0.004 + FF.ux * u, y, FF.cz + FF.nz * 0.004 + FF.uz * u);
+        let best = null, bd = Infinity; for (const g of FF.doors) { const h = worldPos(g, new THREE.Vector3()); const d = Math.hypot(h.x - wp.x, h.z - wp.z); if (d < bd) { bd = d; best = g; } } if (!best) return;
+        const b = D.builder(); mag(b, t, bg, fg); const m = b.mesh(D.atlas); best.updateWorldMatrix(true, false); m.position.copy(best.worldToLocal(wp.clone())); const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ry); best.getWorldQuaternion(_q0); m.quaternion.copy(_q0.invert().multiply(q)); best.add(m); n++; });
+      D.taps.add({ pos: new THREE.Vector3(FF.x + FF.nx * 0.03, FF.y0 + FF.h * 0.6, FF.cz), r: 0.3, onTap: () => toast(D, '🧲 Charli\'s magnets. One from everywhere. "I\'ve been more places than you lot."', 3) });
+      D.lastPos = [FF.x, FF.y0 + FF.h * 0.6, FF.cz]; return n ? true : 'no fridge doors'; }
+    const f = D.room.kitchen && D.room.kitchen.fridge, k = A.kitchen; if (!f || !k) return 'no fridge';
     const fy = floorY(D, f.x, f.z); let face = null;
     for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const h = D.map.wallRay(f.x + dx * 1.2, fy + 1.3, f.z + dz * 1.2, -dx, -dz, 1.3); if (h && Math.hypot(h.x - f.x, h.z - f.z) < 0.7 && D.room.indoors(h.x + h.nx * 0.3, h.z + h.nz * 0.3)) { face = h; break; } }
     if (!face) return 'no fridge door face';
-    const ry = Math.atan2(face.nx, face.nz), tx = Math.cos(ry), tz = -Math.sin(ry), b = D.builder();
-    const M = [['TENERIFE', '#f0a020', '#1a5ac8'], ['DUBAI', '#d4af37', '#1a1a1a'], ['BALI', '#2aa86a', '#ffffff'], ['NEW YORK', '#1a1a1a', '#ffd400'], ['LANZAROTE', '#e83a2a', '#ffffff'], ['IBIZA', '#3ac8e8', '#ffffff'], ['ROME', '#c8a060', '#5a1a1a'], ['MARRAKECH', '#c8402a', '#ffe0a0']];
-    let n = 0; M.forEach(([t, bg, fg], i) => { const u = (i % 4 - 1.5) * 0.11 + (Math.random() - 0.5) * 0.02, y = fy + 1.15 + Math.floor(i / 4) * 0.12 + (Math.random() - 0.5) * 0.02;
-      const px = face.x + tx * u, pz = face.z + tz * u; const h = D.map.wallRay(px + face.nx * 0.2, y, pz + face.nz * 0.2, -face.nx, -face.nz, 0.4); if (!h || Math.abs(h.d - 0.2) > 0.01) return;
-      const uv = textCard(D, t, { w: 128, h: 80, bg, fg, font: '900 26px Arial', border: fg }); b.box(0.085, 0.055, 0.006, 0, 0, 0.003, new THREE.Color(bg).getHex(), [0, 0, (Math.random() - 0.5) * 0.3]);
-      b.print(uv, 0.08, 0.05, [0, 0, 0.0065], [0, 0, 0]); b.out(px, y, pz, ry); D.statics.add(b); n++; });
-    D.taps.add({ pos: new THREE.Vector3(face.x + face.nx * 0.02, fy + 1.2, face.z + face.nz * 0.02), r: 0.25, onTap: () => toast(D, '🧲 Charli\'s magnets. One from everywhere. "I\'ve been more places than you lot."', 3) });
+    const ry = Math.atan2(face.nx, face.nz), tx = Math.cos(ry), tz = -Math.sin(ry), b = D.builder(); let n = 0;
+    M.forEach(([t, bg, fg], i) => { const u = (i % 4 - 1.5) * 0.11, y = fy + 1.15 + Math.floor(i / 4) * 0.12; const px = face.x + tx * u, pz = face.z + tz * u; const h = D.map.wallRay(px + face.nx * 0.2, y, pz + face.nz * 0.2, -face.nx, -face.nz, 0.4); if (!h || Math.abs(h.d - 0.2) > 0.01) return; mag(b, t, bg, fg); b.out(px, y, pz, ry); D.statics.add(b); n++; });
     return n ? true : 'the fridge front is covered'; });
   run('M29', "Tommy and Tasha's photo", () => { const s = spot(D, side, 0.16, 0.06, 0.22, { lo: 0.5, hi: 1.3 }); if (!s) return 'no room';
     const pic = print(D, 160, 120, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#9ad0f0'); gr.addColorStop(0.6, '#f0e0b0'); gr.addColorStop(1, '#e8c890'); g.fillStyle = gr; g.fillRect(0, 0, w, h);

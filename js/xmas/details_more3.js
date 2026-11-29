@@ -10,7 +10,7 @@
 //  M99 solar fairy lights along the fence   M100 a frosty spider's web on the fence, beaded with ice
 import * as THREE from 'three';
 import { TAU, rng, clamp, smooth, ownTex } from './details_core.js';
-import { ledges, skyline, wallsAround, worldPos, inZone, looseBy } from './details_find.js';
+import { ledges, skyline, wallsAround, worldPos, inZone, looseBy, anchorsOf } from './details_find.js';
 import { floorY, put, obj, toast, who, print, textCard, pick, blobGlow } from './details_25.js';
 import { anchors } from './details_more1.js';
 import { flock } from './details_25b.js';
@@ -60,7 +60,11 @@ export function buildMore3(D, run) {
         F.set(i, p.clone(), yaw, Math.sin(D.t * 4 + i) > 0.6 ? Math.sin(D.t * 9 + i) * 0.7 : 0.15, true, 0); }
       F.done(); if ((cry -= dt) < 0) { cry = 9 + Math.random() * 14; if (!room.indoors(D.cam.x, D.cam.z)) D.snd('gull', c, D.place === 'sandybay' ? 0.5 : 0.3); } });
     return true; });
-  run('M75', 'pigeons cooing on a roof ridge', () => { const R = { x0: M.x0 - 10, x1: M.x0 + M.nx * M.cell + 10, z0: M.z0 - 10, z1: M.z0 + M.nz * M.cell + 10 }; const sky = D.sky || (D.sky = skyline(D, R)); let best = null;
+  run('M75', 'pigeons cooing on a roof ridge', () => { const RF = anchorsOf(D);
+    if (RF && RF.ridges.length) { const [a0, b0] = RF.ridges[0], F = flock(D, 2, [0x8a8e98, 0x6a7080, 0x3a3a3a, 0x8a8e98, 0x7a8090], 1.9), along = [b0.x - a0.x, b0.z - a0.z], L = Math.hypot(...along) || 1;
+      const ps = [0.35, 0.42].map(u => new THREE.Vector3(a0.x + (b0.x - a0.x) * u, a0.y + (b0.y - a0.y) * u + 0.06, a0.z + (b0.z - a0.z) * u)); const yaw = Math.atan2(along[1], -along[0]); let coo = 5;
+      outdoorTick((dt) => { ps.forEach((p, i) => F.set(i, p, yaw + (i ? Math.PI : 0) + Math.sin(D.t * 0.5 + i) * 0.3, 0, true, Math.sin(D.t * 3 + i) > 0.8 ? 0.4 : 0)); F.done(); if ((coo -= dt) < 0) { coo = 7 + Math.random() * 9; D.snd('coo', ps[0], 0.4); } }, ps[0], 30); D.lastPos = ps[0].toArray(); return true; }
+    const R = { x0: M.x0 - 10, x1: M.x0 + M.nx * M.cell + 10, z0: M.z0 - 10, z1: M.z0 + M.nz * M.cell + 10 }; const sky = D.sky || (D.sky = skyline(D, R)); let best = null;
     for (let k = 0; k < 600 && !best; k++) { const x = R.x0 + Math.random() * (R.x1 - R.x0), z = R.z0 + Math.random() * (R.z1 - R.z0), y = sky.at(x, z); if (y < 3.2 || y > 7 || room.indoors(x, z)) continue; let hi = true; for (const [dx, dz] of [[0.5, 0], [-0.5, 0], [0, 0.5], [0, -0.5]]) if (sky.at(x + dx, z + dz) > y + 0.02) hi = false; if (!hi) continue;
       const along = Math.abs(sky.at(x + 0.5, z) - y) < Math.abs(sky.at(x, z + 0.5) - y) ? [1, 0] : [0, 1]; if (Math.abs(sky.at(x + along[0] * 0.6, z + along[1] * 0.6) - y) > 0.06) continue; best = { x, z, y, along }; }
     if (!best) return 'no roof ridge'; const F = flock(D, 2, [0x8a8e98, 0x6a7080, 0x3a3a3a, 0x8a8e98, 0x7a8090], 1.9); const ps = [0, 1].map(i => new THREE.Vector3(best.x + best.along[0] * (i * 0.35 - 0.17), best.y + 0.04, best.z + best.along[1] * (i * 0.35 - 0.17)));
@@ -98,8 +102,9 @@ export function buildMore3(D, run) {
     D.tick((dt) => { const me = D.player.head, d = Math.hypot(me.x - s.x, me.z - s.z); g.rotation.y = Math.atan2(me.x - s.x, me.z - s.z); cool -= dt;
       if (d < 16 && !room.indoors(me.x, me.z) && cool <= 0) { wave = 3; cool = 40; toast(D, '👋 ' + pick(['Maureen', 'Val', 'Pat', 'Den']) + ' from over the road waves. "Merry Christmas, love!"', 3); }
       if (wave > 0) { wave -= dt; arm.rotation.z = 2.6 + Math.sin(wave * 12) * 0.4; } else arm.rotation.z = 0.15; }, g.position, 30); return true; });
-  run('M82', "next door's inflatable snowman, wobbling", () => { if (!road) return 'no road'; const R = room.roamArea || []; let s = null;
-    for (let k = 0; k < 60 && !s; k++) { const x = road.x0 + 3 + Math.random() * (road.x1 - road.x0 - 6), z = road.z0 - 1.5 - Math.random() * 3; if (R.some(r => x > r.x0 - 2 && x < r.x1 + 2 && z > r.z0 - 2 && z < r.z1 + 2)) continue; s = M.place(x, z, 0.9, 0.9, 2.2, { rad: 0.5, floorOnly: true, inside: (xx, zz) => !room.indoors(xx, zz) }); }
+  run('M82', "next door's inflatable snowman, wobbling", () => { const NS = anchorsOf(D) && anchorsOf(D).neighbours; const R = room.roamArea || []; let s = null;
+    if (NS && NS.length) { const q = NS[0]; s = { x: q.x, y: q.y, z: q.z }; } else if (!road) return 'no road';
+    for (let k = 0; k < 60 && !s && road; k++) { const x = road.x0 + 3 + Math.random() * (road.x1 - road.x0 - 6), z = road.z0 - 1.5 - Math.random() * 3; if (R.some(r => x > r.x0 - 2 && x < r.x1 + 2 && z > r.z0 - 2 && z < r.z1 + 2)) continue; s = M.place(x, z, 0.9, 0.9, 2.2, { rad: 0.5, floorOnly: true, inside: (xx, zz) => !room.indoors(xx, zz) }); }
     if (!s) return 'no garden next door';
     const g = new THREE.Group(), cone = new THREE.ConeGeometry(0.05, 0.25, 8).rotateX(Math.PI / 2), scarf = new THREE.TorusGeometry(0.25, 0.06, 6, 16).rotateX(Math.PI / 2);
     const m = vcm(D, [[new THREE.SphereGeometry(0.42, 16, 12), 0xf8f8f8, [0, 0.42, 0]], [new THREE.SphereGeometry(0.3, 16, 12), 0xf8f8f8, [0, 1.05, 0]], [new THREE.CylinderGeometry(0.2, 0.2, 0.32, 14), 0x1a1a1a, [0, 1.48, 0]], [new THREE.CylinderGeometry(0.3, 0.3, 0.03, 14), 0x1a1a1a, [0, 1.33, 0]], [cone, 0xf07020, [0, 1.08, 0.3]], [scarf, 0xc8102e, [0, 0.82, 0]], [new THREE.SphereGeometry(0.03, 6, 4), 0x111111, [-0.1, 1.16, 0.26]], [new THREE.SphereGeometry(0.03, 6, 4), 0x111111, [0.1, 1.16, 0.26]]]);
@@ -172,8 +177,10 @@ export function buildMore3(D, run) {
         const sp = Math.hypot(l.vx, l.vz); l.r += sp * dt * 8; l.fl = Math.min(0.15, sp * 0.3);
         _m.compose(_v.set(l.x, l.y + 0.004 + l.fl * Math.abs(Math.sin(l.r)), l.z), _q.setFromEuler(_e.set(-Math.PI / 2 + Math.sin(l.r) * l.fl * 4, l.r, 0)), _w.set(1, 1, 1)); im.setMatrixAt(i, _m); });
       im.instanceMatrix.needsUpdate = true; }, new THREE.Vector3(L[0].x, 0, L[0].z), 20); return true; });
-  run('M92', 'drips off the gutter', () => { const dz = room.zones.deck || gz; if (!dz) return 'no outside edge'; let e = null;
-    for (let k = 0; k < 300 && !e; k++) { const x = dz.x0 + Math.random() * (dz.x1 - dz.x0), z = dz.z0 + Math.random() * (dz.z1 - dz.z0), i = M.idx(x, z); if (i < 0 || room.indoors(x, z)) continue; const ab = M.above[i] - M.floor[i]; if (ab < 2.0 || ab > 3.2) continue;
+  run('M92', 'drips off the gutter', () => { const RF = anchorsOf(D); let e = null;
+    if (RF && RF.gutters.length) for (const [a0, b0] of RF.gutters) { if (e) break; for (const u of [0.3, 0.55, 0.75, 0.15]) { const x = a0.x + (b0.x - a0.x) * u, z = a0.z + (b0.z - a0.z) * u, i = M.idx(x, z); if (i < 0) continue; const fy = M.top[i]; if (fy > a0.y - 0.5) continue; e = { x, z, y: a0.y + (b0.y - a0.y) * u - 0.04, fy }; break; } }
+    const dz = room.zones.deck || gz; if (!e && !dz) return 'no outside edge';
+    for (let k = 0; k < 300 && !e && dz; k++) { const x = dz.x0 + Math.random() * (dz.x1 - dz.x0), z = dz.z0 + Math.random() * (dz.z1 - dz.z0), i = M.idx(x, z); if (i < 0 || room.indoors(x, z)) continue; const ab = M.above[i] - M.floor[i]; if (ab < 2.0 || ab > 3.2) continue;
       for (const [dx, dzz] of [[0.1, 0], [-0.1, 0], [0, 0.1], [0, -0.1]]) { const j = M.idx(x + dx, z + dzz); if (j >= 0 && M.above[j] > 50) { e = { x, z, y: M.above[i] - 0.02, fy: M.top[i] }; break; } } }
     if (!e) return 'no gutter edge found'; const drop = new THREE.Mesh(new THREE.SphereGeometry(0.006, 8, 6), new THREE.MeshPhongMaterial({ color: 0xdfefff, transparent: true, opacity: 0.8, shininess: 120 })); drop.userData.details = true; D.scene.add(drop); let y = e.y, v = 0, wait = 1;
     D.tick((dt) => { if (wait > 0) { wait -= dt; drop.position.set(e.x, e.y, e.z); drop.scale.setScalar(1 - wait / 3); return; } v += 9.8 * dt; y -= v * dt; drop.position.set(e.x, y, e.z); if (y < e.fy) { y = e.y; v = 0; wait = 2 + Math.random() * 3; if (D.near(drop.position, 6)) D.snd('drip', _v.set(e.x, e.fy, e.z), 0.3); } }, new THREE.Vector3(e.x, e.y, e.z), 10); return true; });

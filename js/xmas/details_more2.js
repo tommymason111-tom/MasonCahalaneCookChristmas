@@ -12,7 +12,7 @@
 //  M69 Christmas socks and a jumper drying on the airer   M70 the biscuit tin (that's Nan's sewing kit, obviously)
 import * as THREE from 'three';
 import { TAU, rng, clamp, smooth, ownTex } from './details_core.js';
-import { looseBy, worldPos, coffeeTable, wallsAround, inZone } from './details_find.js';
+import { looseBy, worldPos, coffeeTable, wallsAround, inZone, anchorsOf } from './details_find.js';
 import { floorY, put, obj, toast, who, print, textCard, pick, blobGlow, paperUV } from './details_25.js';
 import { anchors, spot } from './details_more1.js';
 import { cardArt, cardInside } from './details_25b.js';
@@ -194,8 +194,9 @@ export function buildMore2(D, run) {
       if (ring > 0) { ring -= dt; g.rotation.z = Math.sin(ring * 60) * 0.06; g.position.x = s.x + Math.sin(ring * 70) * 0.002; } else g.rotation.z = 0; }, P, 14); return true; });
   run('M59', 'the boiler firing up', () => { const k = A.kitchen || A.util; if (!k) return 'no kitchen'; const P = new THREE.Vector3(k[0], floorY(D, k[0], k[1]) + 1.8, k[1]); let next = 30 + Math.random() * 60;
     D.tick((dt) => { if ((next -= dt) < 0) { next = 150 + Math.random() * 150; D.snd('boiler', P, 0.45); D.radTick = 25; } }, P, 14); return true; });
-  run('M60', 'the radiators ticking as they warm', () => { const M = D.map, rads = [];
-    for (const p of D.panes || []) { const fy = floorY(D, p.c.x + p.n.x * 0.3, p.c.z + p.n.z * 0.3); const x = p.c.x + p.n.x * 0.09, z = p.c.z + p.n.z * 0.09, i = M.idx(x, z); if (i < 0) continue; const h = M.top[i] - fy; if (h > 0.4 && h < 0.9 && !M.isFloor(i)) { const j = M.idx(p.c.x + p.n.x * 0.3, p.c.z + p.n.z * 0.3); if (j >= 0 && M.isFloor(j)) rads.push({ x, z, y: M.top[i], n: p.n, w: p.w }); } }
+  run('M60', 'the radiators ticking as they warm', () => { const M = D.map, rads = []; const AR = anchorsOf(D) && anchorsOf(D).radiators;
+    if (AR && AR.length) for (const r of AR) rads.push({ x: r.x, z: r.z, y: r.top, n: new THREE.Vector3(r.nx, 0, r.nz), w: r.w });
+    if (!rads.length) for (const p of D.panes || []) { const fy = floorY(D, p.c.x + p.n.x * 0.3, p.c.z + p.n.z * 0.3); const x = p.c.x + p.n.x * 0.09, z = p.c.z + p.n.z * 0.09, i = M.idx(x, z); if (i < 0) continue; const h = M.top[i] - fy; if (h > 0.4 && h < 0.9 && !M.isFloor(i)) { const j = M.idx(p.c.x + p.n.x * 0.3, p.c.z + p.n.z * 0.3); if (j >= 0 && M.isFloor(j)) rads.push({ x, z, y: M.top[i], n: p.n, w: p.w }); } }
     if (!rads.length) return 'no radiators found under the windows';
     for (const r of rads.slice(0, 4)) { const P = new THREE.Vector3(r.x, r.y, r.z); let acc = 0;
       D.tick((dt) => { if ((D.radTick || 0) > 0) { D.radTick -= dt / rads.length; if (Math.random() < dt * 1.2) D.snd('tick', P, 0.25); }
@@ -235,7 +236,20 @@ export function buildMore2(D, run) {
     const face = (t, red) => print(D, 64, 96, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = red ? '#c8102e' : '#111'; g.font = 'bold 22px Georgia'; g.fillText(t, 6, 24); g.font = '40px Georgia'; g.textAlign = 'center'; g.fillText(red ? '♥' : '♠', w / 2, h / 2 + 18); });
     for (let i = 0; i < 6; i++) b.box(0.063, 0.0012 * (i + 1), 0.089, -0.12, 0.0006 * (i + 1), 0, 0xb01828); b.flat(back, 0.062, 0.088, -0.12, 0.0075, 0, 0);
     [['7', 1], ['8', 1], ['9', 1], ['K', 0], ['K', 0], ['K', 1]].forEach(([t, r], i) => b.flat(face(t, r), 0.062, 0.088, 0.0 + (i % 3) * 0.025 + Math.floor(i / 3) * 0.1, 0.0012 + i * 0.0003, -0.04 + Math.floor(i / 3) * 0.02, 0.1 - Math.floor(i / 3) * 0.2)); });
-  run('M68', 'a Santa hat on the lamp', () => { if (!lampTop) return 'no lamp for it'; const g = lampTop.g, b = D.builder();
+  // THE LEVEL'S OWN LAMPS (room.anchors.lamps): tap one and it goes off (its bulb, its glow), tap again and it's on
+  const AL = (D.room.anchors && D.room.anchors.lamps) || [];
+  if (AL.length) run('M42b', "the house's lamps switch on and off", () => {
+    const M4 = new THREE.Matrix4(), V = new THREE.Vector3(); let n = 0;
+    for (const L of AL) { const b = L.bulb || { x: L.x, y: L.y - 0.1, z: L.z }, B = new THREE.Vector3(b.x, b.y, b.z), hit = [];
+      D.scene.traverse(o => { if (o.isInstancedMesh && !o.userData.details && o.count < 400) { o.updateWorldMatrix(true, false); for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M4); V.setFromMatrixPosition(M4).applyMatrix4(o.matrixWorld); if (V.distanceTo(B) < 0.12) { const c = new THREE.Color(); if (o.instanceColor) o.getColorAt(i, c); hit.push({ o, i, m: M4.clone(), c }); } } }
+        const g = o.geometry; if (o.isMesh && g && g.isInstancedBufferGeometry && g.attributes.iPos && g.attributes.iColor) { o.updateWorldMatrix(true, false); const P = g.attributes.iPos, C = g.attributes.iColor; for (let i = 0; i < g.instanceCount; i++) { V.set(P.getX(i), P.getY(i), P.getZ(i)).applyMatrix4(o.matrixWorld); if (V.distanceTo(B) < 0.35) hit.push({ g, i, c: [C.getX(i), C.getY(i), C.getZ(i)] }); } } });
+      let on = true; const set = () => { for (const h of hit) { if (h.o) { if (h.o.instanceColor) { h.o.setColorAt(h.i, on ? h.c : new THREE.Color(0x3a3020)); h.o.instanceColor.needsUpdate = true; } else { h.o.setMatrixAt(h.i, on ? h.m : M4.makeScale(0, 0, 0)); h.o.instanceMatrix.needsUpdate = true; } } else { h.g.attributes.iColor.setXYZ(h.i, ...(on ? h.c : [0, 0, 0])); h.g.attributes.iColor.needsUpdate = true; } } };
+      D.taps.add({ pos: B, r: Math.max(0.14, (L.shadeR || 0.14) + 0.04), onTap: () => { on = !on; set(); D.snd('click', B, 0.6); } }); n++; }
+    D.lastPos = [AL[0].x, AL[0].y, AL[0].z]; return n ? true : 'no lamps'; });
+  run('M68', 'a Santa hat on the lamp', () => {
+    const tl = AL.find(l => l.kind === 'table') || AL[0];
+    if (!lampTop && tl) { const b = D.builder(), y = 0; b.geo(new THREE.ConeGeometry(0.08, 0.17, 16), 0xc8102e, [0.02, y + 0.07, 0], [0, 0, -0.45]); b.geo(new THREE.TorusGeometry(0.075, 0.016, 8, 18), 0xffffff, [0, y, 0], [Math.PI / 2, 0, 0]); b.sph(0.022, 0.1, y + 0.12, 0, 0xffffff); put(D, b, tl.x, tl.y, tl.z, Math.random() * TAU); return true; }
+    if (!lampTop) return 'no lamp for it'; const g = lampTop.g, b = D.builder();
     b.geo(new THREE.ConeGeometry(0.08, 0.17, 16), 0xc8102e, [0.02, lampTop.y + 0.07, 0], [0, 0, -0.45]); b.geo(new THREE.TorusGeometry(0.075, 0.016, 8, 18), 0xffffff, [0, lampTop.y + 0.0, 0], [Math.PI / 2, 0, 0]); b.sph(0.022, 0.1, lampTop.y + 0.12, 0, 0xffffff);
     g.add(b.mesh(D.atlas)); return true; });
   P2('M69', 'Christmas socks and a jumper drying on the airer', [A.util, A.spare, A.bed], 0.7, 0.5, 1.0, { floor: true }, (b) => {

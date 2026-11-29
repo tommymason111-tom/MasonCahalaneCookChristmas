@@ -6,6 +6,17 @@ import * as THREE from 'three';
 const zoneC = (z) => ({ x: (z.x0 + z.x1) / 2, z: (z.z0 + z.z1) / 2 });
 export const inZone = (z, x, zz, m = 0) => z && x > z.x0 + m && x < z.x1 - m && zz > z.z0 + m && zz < z.z1 - m;
 
+// THE LEVEL'S ANCHORS, in one shape whichever house handed them over (Sandy Bay and Tewkes name a few differently)
+export function anchorsOf(D) {
+  if (D._anc !== undefined) return D._anc; const A = D.room.anchors; if (!A) return (D._anc = null);
+  const seg = (v) => Array.isArray(v) ? v : v && v.a ? [v.a, v.b] : null, roof = A.roof || {};
+  const ridges = (roof.ridges || A.ridges || []).map(seg).filter(Boolean);
+  let gutters = (roof.gutters || []).map(seg).filter(Boolean);
+  if (!gutters.length && A.eaves) gutters = A.eaves.map(e => { const o = e.out || { x: 0, z: 0 }; return [{ x: e.a.x + o.x * 0.05, y: e.a.y - 0.05, z: e.a.z + o.z * 0.05 }, { x: e.b.x + o.x * 0.05, y: e.b.y - 0.05, z: e.b.z + o.z * 0.05 }]; });
+  const radiators = (A.radiators || []).map(r => ({ x: r.x, z: r.z, top: r.top ?? r.y1 ?? r.y, nx: r.nx ?? (r.n && r.n.x) ?? 0, nz: r.nz ?? (r.n && r.n.z) ?? 0, w: r.w || 0.8 }));
+  const curtains = (Array.isArray(A.curtains) ? A.curtains : A.curtains ? [A.curtains] : []).map(c => c && (c.isObject3D ? c : c.mesh)).filter(Boolean);
+  return (D._anc = { ...A, ridges, gutters, radiators, curtains, neighbours: A.neighbourSpots || A.neighbourGardens || [], hangs: (A.deck && (A.deck.hang || A.deck.hangs)) || [] });
+}
 // a loose prop by name (its world position now)
 export function looseBy(room, re) { const out = []; for (const l of room.loose || []) if (re.test(l.name)) out.push(l); return out; }
 export function worldPos(o, v = new THREE.Vector3()) { o.updateWorldMatrix(true, false); return v.setFromMatrixPosition(o.matrixWorld); }
@@ -109,6 +120,8 @@ export function ledges(D, { minLen = 2.5, maxW = 0.75, lo = 0.7, hi = 2.1 } = {}
 
 // THE WINDOWS: every pane of glass in an outside wall, as { c (centre), n (normal pointing indoors), u (along), w, h }
 export function windowPanes(D) {
+  const AW = D.room.anchors && D.room.anchors.windows;      // (the level's own list, when it has one: c the middle of the glass, n into the room)
+  if (AW && AW.length) return AW.map(w => ({ c: new THREE.Vector3(w.c.x, w.c.y, w.c.z), n: new THREE.Vector3(w.n.x, 0, w.n.z).normalize(), u: new THREE.Vector3(w.u.x, 0, w.u.z).normalize(), w: w.w, h: w.h, frosted: w.frosted }));
   const { room, scene } = D, panes = [];
   const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), N = new THREE.Vector3(), E1 = new THREE.Vector3(), E2 = new THREE.Vector3();
   scene.traverse(o => {

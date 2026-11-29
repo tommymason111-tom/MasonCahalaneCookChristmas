@@ -13,7 +13,7 @@
 //  25  reflections in the oven glass and the TV screen (tap the TV to switch it off and see the room in it)
 import * as THREE from 'three';
 import { clamp, smooth, TAU, rng, ownTex, quadGeo } from './details_core.js';
-import { looseBy, worldPos, frontDoor, ledges, skyline, wallsAround, inZone, coffeeTable } from './details_find.js';
+import { looseBy, worldPos, frontDoor, ledges, skyline, wallsAround, inZone, coffeeTable, anchorsOf } from './details_find.js';
 import { floorY, put, obj, toast, who, print, textCard, pick, aimMix, blobGlow } from './details_25.js';
 import { HABITS } from './habits.js';
 
@@ -322,6 +322,8 @@ function chimneys(D) {
 function curtains(D) {
   const mats = new Set();
   D.scene.traverse(o => { if (!o.isMesh || o.userData.details) return; const m = o.material; if (!m || Array.isArray(m)) return; const bag = o.userData.bag || ''; if (/curtain|drape|lace|net/i.test(bag) || (m.map && m.map.userData && /curtain|lace|net/i.test(m.map.userData.kind || '')) || m.userData.curtain || m === (D.room.curtainMat)) mats.add(o); });
+  const AN = anchorsOf(D);      // (the level's curtains, as meshes, when it hands them over)
+  if (AN) for (const c of AN.curtains) { if (c.isMesh) mats.add(c); else c.traverse(o => { if (o.isMesh) mats.add(o); }); }
   if (!mats.size) return 'no curtains found';
   const outside = (D.room.doors || []).filter(d => !/fridge|cupboard|drawer|wardrobe|oven|microwave|washer|box|unit|door \d|larder/i.test(d.name || '') && (d.h || 2) > 1.6 && d.group);
   const U = { uT: { value: 0 }, uAmp: { value: 0 }, uDoor: { value: new THREE.Vector3(0, -99, 0) }, uWind: { value: new THREE.Vector2(D.wind.x, D.wind.z) } };
