@@ -502,7 +502,7 @@ function stepDown(fps) {
   const i = TIERS.indexOf(S.live); if (i < 0 || i >= TIERS.length - 1) return;
   S.dropped = TIERS[i + 1]; S.live = S.dropped; W.cool = COOLDOWN; W.list.length = 0; W.sum = 0; S.drops = (S.drops || 0) + 1;
   applyLive(); refreshUI();
-  toast(`Quality lowered to ${NAMES[S.live]} to keep it smooth`);
+  // (no pop-up: the owner doesn't want a 'quality lowered' notice)
   console.log('quality: stepped down to', S.live, 'at', Math.round(fps), 'fps');
 }
 
