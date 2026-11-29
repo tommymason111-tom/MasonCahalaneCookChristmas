@@ -363,6 +363,7 @@ function makeDetail(renderer) {
 let R = null;      // { renderer, scene, camera, room }
 export function attach(o) {
   R = o; S.t0 = now(); S.grace = 8;
+  wrapShadows(o.renderer, o.scene);
   makeDetail(o.renderer);
   if (S.build === 'ultra' && !(o.room && o.room.shadows)) makeBlobs(o.scene);
   applyLive(true);
@@ -389,6 +390,56 @@ function updateCasters(camPos) {
     const on = lim === Infinity || Math.hypot(pb.position.x - camPos.x, pb.position.z - camPos.z) < lim;
     if (m.castShadow !== on) rag.group.traverse(o => { if (o.isSkinnedMesh || (o.isMesh && o.parent && o.parent.isBone)) o.castShadow = on; }); }
 }
+// THE SUN'S SHADOWS, SMOOTHER (every tier, nothing looks different):
+//  - only drawn again when something that casts one has moved (or appeared, or gone): a still frame, a still house, no
+//    second drawing of every caster just to get the same picture
+//  - each person's shadow is drawn from a lighter copy of their own model (the same points and bones, about a third of the
+//    triangles, made once each in the quiet moments after loading). At the shadow's sharpness (a couple of centimetres to a
+//    texel) it's the same shadow, for a fraction of the work: nine 55k-triangle people were the biggest part of it
+let SHADOW_SIG = NaN, SHADOW_SKIPS = 0, SHADOW_DRAWS = 0;
+const _sm = [];
+function shadowSig(scene) {
+  let h = 0, n = 0;
+  scene.traverseVisible((o) => { if (!o.castShadow || !(o.isMesh || o.isPoints || o.isLine)) return; n++; const e = o.matrixWorld.elements;
+    h += e[0] * 1.3 + e[1] * 1.7 + e[2] * 2.3 + e[5] * 2.9 + e[9] * 3.1 + e[12] * 3.7 + e[13] * 4.1 + e[14] * 4.7 + n * 1e-3;
+    if (o.isSkinnedMesh && o.skeleton) { const b = o.skeleton.bones; for (let i = 0; i < b.length; i++) { const m = b[i].matrixWorld.elements; h += m[0] * 0.7 + m[4] * 1.1 + m[9] * 1.9 + m[12] * 2.3 + m[13] * 2.7 + m[14] * 3.3; } }
+    if (o.morphTargetInfluences) for (const v of o.morphTargetInfluences) h += v * 5.3; });
+  return h + n * 1e6;
+}
+function wrapShadows(renderer, scene) {
+  const sm = renderer && renderer.shadowMap; if (!sm || sm.__xmWrapped) return; sm.__xmWrapped = true;
+  const base = sm.render;
+  sm.render = function (lights, sc, cam) {
+    if (!sm.enabled || !lights || !lights.length) return base.call(this, lights, sc, cam);
+    let fresh = false; for (const l of lights) if (!l.shadow || !l.shadow.map) fresh = true;      // (the first time, or after a quality change)
+    const sig = shadowSig(sc);
+    if (!fresh && sig === SHADOW_SIG) { SHADOW_SKIPS++; return; }
+    SHADOW_SIG = sig; SHADOW_DRAWS++;
+    // the lighter copies stand in just for this drawing (the frame's own drawing has already taken the full models)
+    _sm.length = 0;
+    for (const rag of RAGS) { const m = rag.mesh, q = rag.qlod; if (m && q && q.shadow && m.geometry === q.base && m.castShadow) { _sm.push(m); m.geometry = q.shadow; } }
+    try { return base.call(this, lights, sc, cam); } finally { for (const m of _sm) m.geometry = m.userData.rag.qlod.base; }
+  };
+}
+// a person's shadow copy: their model with about a third of the triangles (the same points: nothing extra on the chip but an index)
+function makeShadowGeo(rag) {
+  const q = rag.qlod; if (!q || q.shadow !== undefined || !SIMP || !q.base.index) return false;
+  q.shadow = null;
+  try { const geo = q.base, P = geo.attributes.position, n = P.count, pos = new Float32Array(n * 3);
+    for (let i = 0; i < n; i++) { pos[i * 3] = P.getX(i); pos[i * 3 + 1] = P.getY(i); pos[i * 3 + 2] = P.getZ(i); }
+    const src = geo.index.array, idx = src instanceof Uint32Array ? src : new Uint32Array(src), want = Math.max(3, Math.round(idx.length / 3 * 0.33) * 3);
+    const [out] = SIMP.simplify(idx, pos, 3, want, 0.01);
+    if (out.length > idx.length * 0.7) return true;      // (couldn't get it much lighter without changing its outline: the full model it is)
+    const g = new THREE.BufferGeometry();
+    for (const name of Object.keys(geo.attributes)) g.setAttribute(name, geo.attributes[name]);
+    for (const name of Object.keys(geo.morphAttributes)) g.morphAttributes[name] = geo.morphAttributes[name];
+    g.morphTargetsRelative = geo.morphTargetsRelative; g.setIndex(new THREE.BufferAttribute(n > 65535 ? out : new Uint16Array(out), 1));
+    g.userData.shared = true; g.userData.keep = true; if (geo.boundingSphere) g.boundingSphere = geo.boundingSphere; if (geo.boundingBox) g.boundingBox = geo.boundingBox;
+    q.shadow = g; rag.mesh.userData.rag = rag;
+  } catch (e) { console.warn('quality: shadow copy', e); }
+  return true;
+}
+export const shadowStats = () => ({ skips: SHADOW_SKIPS, draws: SHADOW_DRAWS, copies: [...RAGS].filter(r => r.qlod && r.qlod.shadow).length });
 // ULTRA indoors (no sun): a soft contact shadow on the floor under everyone, all of them in one draw
 let BLOB = null; const BLOB_N = 32;
 function makeBlobs(scene) {
@@ -431,6 +482,7 @@ const WINDOW = 3, COOLDOWN = 10;
 export function frame(simDt, busy, cam) {
   if (!R) return;
   if (relevel.length) relevelStep();
+  else if (SIMP && R.room && R.room.shadows) for (const rag of RAGS) if (rag.mesh && makeShadowGeo(rag)) break;      // (one person's shadow copy a frame, until everyone has one)
   const c = cam || R.camera; c.getWorldPosition(_cp);
   updateLods(_cp); updateCasters(_cp); updateBlobs();
   if (simDt != null) return;      // (a test stepping the game by hand: no real frames to time)

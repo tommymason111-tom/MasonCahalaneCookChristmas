@@ -552,6 +552,21 @@ function keepInside() {
       if (sweep(room, prev[i], _p1, Math.min(0.12, (pt.radius || 0.08) * 0.7), _sw, true)) { q.set(_sw.p.x, _sw.p.y, _sw.p.z); const v = b.velocity, vn = v.x * _sw.n.x + v.y * _sw.n.y + v.z * _sw.n.z; if (vn < 0) { v.x -= _sw.n.x * vn * 1.3; v.y -= _sw.n.y * vn * 1.3; v.z -= _sw.n.z * vn * 1.3; v.x *= 0.5; v.z *= 0.5; } }
       prev[i].set(q.x, q.y, q.z); }); }
 }
+// SMOOTHER: the family's animation in full for anyone you can see or who's near you; anyone out of view and over 5 m away
+// (behind you, in another room) is moved on every other frame instead, with the time saved up, so they walk and turn
+// exactly as far. Nobody you can see is ever touched, nor anyone flying, being carried or getting up
+const _cfr = new THREE.Frustum(), _cpm = new THREE.Matrix4(), _csp = new THREE.Sphere(); let castTick = 0, uiTick = 0;
+function updateCast(dt) {
+  castTick++;
+  const xr = renderer.xr.isPresenting, cam = xr ? renderer.xr.getCamera() : camera;
+  _cpm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); _cfr.setFromProjectionMatrix(_cpm); _csp.radius = xr ? 3 : 1.8;
+  for (let i = 0; i < cast.length; i++) { const c = cast[i], r = c.rag;
+    let full = r.mode !== 'anim' || !r.mesh || (carrier && carrier.who === c) || c.glide;
+    if (!full) { const dx = r.root.x - player.head.x, dz = r.root.z - player.head.z; full = dx * dx + dz * dz < 25; }
+    if (!full) { _csp.center.set(r.root.x, (FLOOR.at ? FLOOR.at(r.root.x, r.root.z) || 0 : 0) + 0.9, r.root.z); full = _cfr.intersectsSphere(_csp); }
+    const acc = (c._lodDt || 0) + dt;
+    if (full || ((castTick + i) & 1) === 0 || acc > 0.1) { c._lodDt = 0; c.update(Math.min(acc, 0.1), ctx); } else c._lodDt = acc; }
+}
 function frame(simDt) {
   const dt = (simDt ?? Math.min(clock.getDelta(), 0.05)) * (window.__timeScale || 1);      // (developer mode's slow motion)
   carols.update();
@@ -578,7 +593,7 @@ function frame(simDt) {
   physics.step(dt);
   keepInside();
   if (room.nav) room.nav.spent = 0;
-  for (const c of cast) c.update(dt, ctx);
+  updateCast(dt);
   if (life) life.update(dt);
   if (loose) loose.update(dt);
   if (carrier) carrier.update(dt);
@@ -601,7 +616,7 @@ function frame(simDt) {
   room.update && room.update(dt);
   if (details) details.update(dt);
   setListener(player.head, player.fwd, _b.set(0, 1, 0).applyQuaternion(camera.getWorldQuaternion(_q)));
-  if (player.flatMode) updateTouchUI();
+  if (player.flatMode && (++uiTick % 3 === 0 || simDt != null)) updateTouchUI();      // (the buttons' labels and states: ten-odd times a second is plenty)
   hud.update(dt, mode);
   quality.frame && quality.frame(simDt, false, camera);
   if (simDt == null) renderer.render(scene, camera);

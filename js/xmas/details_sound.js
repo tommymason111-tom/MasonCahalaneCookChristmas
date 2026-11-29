@@ -146,11 +146,13 @@ export function loop(kind) {
     set(vol, pos) {
       if (!bus() || B.ctx.state !== 'running') return;
       const { ctx } = B;
-      if (vol > 0.002 && !g) { g = out(pos, 0); g.gain.value = 0; srcs = LOOPS[kind](ctx, g); for (const s of srcs) s.start(); }
+      if (vol > 0.002 && !g) { g = out(pos, 0); g.gain.value = 0; srcs = LOOPS[kind](ctx, g); for (const s of srcs) s.start(); this._v = undefined; this._p = null; this._pi = undefined; }
       if (!g) return;
-      if (pos && g._p) { const p = g._p; if (p.positionX) { p.positionX.value = pos.x; p.positionY.value = pos.y; p.positionZ.value = pos.z; } }
-      g.gain.setTargetAtTime(vol, ctx.currentTime, 0.15);
-      if (g._f && this.pitch) g._f.frequency.setTargetAtTime(this.pitch, ctx.currentTime, 0.3);
+      // (only told when something's changed: a new ramp every frame for every sound piled up work for the audio thread)
+      const moved = pos && (!this._p || Math.abs(pos.x - this._p.x) + Math.abs(pos.y - this._p.y) + Math.abs(pos.z - this._p.z) > 0.01);
+      if (moved && g._p) { const p = g._p; if (p.positionX) { p.positionX.value = pos.x; p.positionY.value = pos.y; p.positionZ.value = pos.z; } (this._p || (this._p = { x: 0, y: 0, z: 0 })).x = pos.x; this._p.y = pos.y; this._p.z = pos.z; }
+      if (this._v === undefined || Math.abs(vol - this._v) > Math.max(0.0015, this._v * 0.03) || (vol <= 0.002 && this._v > 0)) { g.gain.setTargetAtTime(vol, ctx.currentTime, 0.15); this._v = vol <= 0.002 ? 0 : vol; }
+      if (g._f && this.pitch && (this._pi === undefined || Math.abs(this.pitch - this._pi) > this._pi * 0.005)) { g._f.frequency.setTargetAtTime(this.pitch, ctx.currentTime, 0.3); this._pi = this.pitch; }
       if (vol <= 0.002) { if ((offT += 1) > 120) { for (const s of srcs) try { s.stop(); } catch (e) {} const gg = g; setTimeout(() => { try { gg.disconnect(); gg._p && gg._p.disconnect(); } catch (e) {} }, 300); g = null; srcs = null; offT = 0; } }
       else offT = 0;
     },

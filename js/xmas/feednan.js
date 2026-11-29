@@ -529,7 +529,7 @@ class NhUI {
     document.body.classList.add('nh-on');
     this.cache = {};
   }
-  set(el, key, val, how = 'textContent') { if (this.cache[key] === val) return; this.cache[key] = val; el[how] = val; }
+  set(el, key, val, how = 'textContent') { if (this.cache[key] === val) return false; this.cache[key] = val; el[how] = val; return true; }
   meter(v, stage, time, melt) {
     const p = clamp(v, 0, 1), hue = Math.round(125 * (1 - p)), col = `hsl(${hue}, 85%, ${p > 0.8 ? 52 : 50}%)`;
     this.set(this.el.fill.style, 'fw', (p * 100).toFixed(1) + '%', 'width'); this.set(this.el.face.style, 'fl', `calc(${(p * 100).toFixed(1)}% + ${(18 - 36 * p).toFixed(1)}px)`, 'left');
@@ -540,10 +540,12 @@ class NhUI {
   }
   gps(ang, l1, l2, l3, kind, l3cls) {
     if (ang != null) { const d = Math.round(ang * 180 / Math.PI / 3) * 3; this.set(this.el.arrow.style, 'ang', `rotate(${d}deg)`, 'transform'); }
-    this.set(this.el.l1, 'l1', l1); this.set(this.el.l2, 'l2', l2); this.set(this.el.l3, 'l3', l3, 'innerHTML');
-    if (this.cache.l3c !== l3cls) { this.cache.l3c = l3cls; this.el.l3.className = 'l3 ' + (l3cls || ''); }
-    if (this.cache.gk !== kind) { this.cache.gk = kind; this.el.gps.className = kind || ''; }
-    // (the GPS can grow to two lines: whatever sits under it moves down with it, never over it)
+    let ch = this.set(this.el.l1, 'l1', l1); ch = this.set(this.el.l2, 'l2', l2) || ch; ch = this.set(this.el.l3, 'l3', l3, 'innerHTML') || ch;
+    if (this.cache.l3c !== l3cls) { this.cache.l3c = l3cls; this.el.l3.className = 'l3 ' + (l3cls || ''); ch = true; }
+    if (this.cache.gk !== kind) { this.cache.gk = kind; this.el.gps.className = kind || ''; ch = true; }
+    // (the GPS can grow to two lines: whatever sits under it moves down with it, never over it. Measured only when its words
+    // change: reading its height every frame made the browser lay the page out again every frame)
+    if (!ch && this.cache.gh !== undefined) return;
     const h = this.el.gps.offsetHeight; if (h !== this.cache.gh) { this.cache.gh = h; this.place(this.el.want); if (!this.el.dzb.hidden) this.place(this.el.dzb); }
   }
   // the pop-up under the GPS: what Nan wants and where it is
@@ -668,11 +670,13 @@ class Gps {
     if (!goal) { o.ang = null; o.l1 = ''; o.dist = 0; this.path = null; return o; }
     this.t -= dt;
     const moved = Math.hypot(goal.x - this.goal.x, goal.z - this.goal.z) > 0.5;
-    if (nav && (this.t <= 0 || moved || !this.path) && !(nav.busy && this.path && !moved)) { this.t = 0.4; this.goal.copy(goal); this.path = nav.path(p.x, p.z, goal.x, goal.z) || null; }
+    // (the route's worked out again when the goal moves, or every 0.4 s once you've walked half a metre: standing still, it stays)
+    const walked = !this.from || Math.hypot(p.x - this.from.x, p.z - this.from.z) > 0.5;
+    if (nav && ((this.t <= 0 && walked) || moved || !this.path) && !(nav.busy && this.path && !moved)) { this.t = 0.4; this.goal.copy(goal); (this.from || (this.from = new THREE.Vector2())).set(p.x, p.z); this.path = nav.path(p.x, p.z, goal.x, goal.z) || null; }
     // the route: from you, along the waypoints, to it
-    const pts = this.pts || (this.pts = []); pts.length = 0; pts.push(_V2.set(p.x, p.z).clone());
+    const pts = this.pts || (this.pts = []), me = this._me || (this._me = new THREE.Vector2()), gl = this._gl || (this._gl = new THREE.Vector2()); pts.length = 0; pts.push(me.set(p.x, p.z));
     if (this.path) { let i = 0; while (i < this.path.length - 1 && Math.hypot(this.path[i].x - p.x, this.path[i].y - p.z) < 0.45) i++; for (; i < this.path.length; i++) pts.push(this.path[i]); }
-    pts.push(new THREE.Vector2(goal.x, goal.z));
+    pts.push(gl.set(goal.x, goal.z));
     let total = 0; for (let i = 1; i < pts.length; i++) total += pts[i].distanceTo(pts[i - 1]);
     o.dist = total;
     // which way: to the next waypoint, in your view (0 = straight ahead, + = right)

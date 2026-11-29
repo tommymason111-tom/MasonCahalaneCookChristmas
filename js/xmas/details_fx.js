@@ -20,6 +20,7 @@ const FRAG = `
     #include <colorspace_fragment>
   }`;
 
+const PUFF_ATTRS = ['iPos', 'iCol', 'iSize', 'iRot'];
 export class Puffs {
   constructor(scene, max = 480, additive = false) {
     this.max = max; this.n = 0;
@@ -50,7 +51,7 @@ export class Puffs {
       const a = q.a * Math.min(1, u / q.fadeIn) * (1 - u) * (1 - u * 0.3);
       P[n * 3] = q.x; P[n * 3 + 1] = q.y; P[n * 3 + 2] = q.z; C[n * 4] = q.r; C[n * 4 + 1] = q.gg; C[n * 4 + 2] = q.b; C[n * 4 + 3] = a; S[n] = q.s0 + (q.s1 - q.s0) * Math.sqrt(u); R[n] = q.rot; n++; }
     this.n = n; this.g.instanceCount = n;
-    if (n) for (const k of ['iPos', 'iCol', 'iSize', 'iRot']) { const at = this.g.attributes[k]; at.needsUpdate = true; at.updateRange && (at.updateRange.count = -1); }
+    if (n) for (const k of PUFF_ATTRS) { const at = this.g.attributes[k]; at.clearUpdateRanges(); at.addUpdateRange(0, n * at.itemSize); at.needsUpdate = true; }      // (only the live ones sent to the chip)
   }
 }
 

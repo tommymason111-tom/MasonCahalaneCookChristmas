@@ -48,6 +48,44 @@ export function fetchModel(url) {
   }
   return MODELS.get(url);
 }
+// THE SKIN CACHE (IndexedDB, on this device): a model's geometry and its smoothed skin weights, the slow part of skinning a
+// scan (seconds on a phone, for each of the family), kept after the first load. The key is the model (its address and a
+// fingerprint of its points), the person's body options (family.js) and this file's own fingerprint (the ?v= the page
+// loads it with), so any change to the model, the marks or this code skins it afresh. Nothing is ever kept in a private
+// window or where storage is blocked: it just skins as before.
+const SKIN_DB = 'xm-skins', SKIN_STORE = 'skins', SKIN_V = 1;
+const skinCache = (() => {
+  let dbP = null;
+  const open = () => dbP || (dbP = new Promise((res) => { try { if (!self.indexedDB || /[?&]noskincache/.test(location.search)) return res(null); const rq = indexedDB.open(SKIN_DB, SKIN_V);
+    rq.onupgradeneeded = () => { try { rq.result.createObjectStore(SKIN_STORE); } catch (e) {} }; rq.onsuccess = () => res(rq.result); rq.onerror = () => res(null); rq.onblocked = () => res(null); } catch (e) { res(null); } }));
+  const tx = (db, mode) => db.transaction(SKIN_STORE, mode).objectStore(SKIN_STORE);
+  const fp = (src) => { const p = src.geometry.attributes.position, n = p.count; let h = n | 0; const step = Math.max(1, Math.floor(n / 512)); for (let i = 0; i < n; i += step) h = (Math.imul(h, 31) + Math.round(p.getX(i) * 1e4) + Math.round(p.getY(i) * 1e4) * 7 + Math.round(p.getZ(i) * 1e4) * 13) | 0; return n + ':' + h + ':' + (src.geometry.index ? src.geometry.index.count : 0); };
+  return {
+    async get(rag, url, src) {
+      const out = { key: null, hit: null };
+      try { if (!rag._optsKey) return out; out.key = [url, fp(src), import.meta.url.split('?')[1] || '', skinCaps().skin, rag._optsKey].join('|');
+        const db = await open(); if (!db) { out.key = null; return out; }
+        const rec = await new Promise((res) => { try { const rq = tx(db, 'readonly').get(out.key); rq.onsuccess = () => res(rq.result || null); rq.onerror = () => res(null); } catch (e) { res(null); } });
+        if (!rec || !rec.attrs) return out;
+        const geo = new THREE.BufferGeometry();
+        for (const a of rec.attrs) geo.setAttribute(a.name, new THREE.BufferAttribute(a.array, a.itemSize, a.normalized));
+        if (rec.index) geo.setIndex(new THREE.BufferAttribute(rec.index, 1));
+        out.hit = { geo, si: rec.si, sw: rec.sw, rigged: rec.rigged, cutTris: rec.cutTris ? Array.from(rec.cutTris) : rec.cutTris, cutTriangles: rec.cutTriangles };
+      } catch (e) { out.hit = null; }
+      return out;
+    },
+    put(SK, geo, si, sw, rag) {
+      if (!SK.key) return;
+      try { const rec = { attrs: Object.entries(geo.attributes).map(([name, a]) => ({ name, array: a.array.slice(), itemSize: a.itemSize, normalized: a.normalized })), index: geo.index ? geo.index.array.slice() : null,
+          si: si.slice(), sw: sw.slice(), rigged: rag.rigged, cutTris: rag._cutTris ? Int32Array.from(rag._cutTris) : rag._cutTris, cutTriangles: rag.cutTriangles };
+        open().then((db) => { if (!db) return; try { const st = tx(db, 'readwrite'); const url = SK.key.split('|')[0];
+          // (older copies of this model go: a different fingerprint, marks or code)
+          const rq = st.openCursor(); rq.onsuccess = () => { const c = rq.result; if (!c) { st.put(rec, SK.key); return; } if (c.key !== SK.key && String(c.key).split('|')[0] === url) c.delete(); c.continue(); };
+        } catch (e) {} });
+      } catch (e) {}
+    },
+  };
+})();
 // A character's picture and its cut-out mask (the eye openings; the model keeps it in its occlusion slot) made into
 // ONE picture: the mask goes in the colour picture's spare alpha channel. Drawn exactly the same (the mask is cut at
 // the same 0.5 either way, and filtered the same), but one picture on the graphics chip instead of two, and the
@@ -184,6 +222,7 @@ export class Ragdoll {
     this.physics = physics;
     this.world = physics.world;
     this.defs = partDefs(bodyOpts);
+    this._optsKey = (() => { try { return JSON.stringify(bodyOpts); } catch (e) { return null; } })();      // (the skin cache's key: SKIN_CACHE)
     this.height = bodyOpts.h || 1.68;
     this.fitModel = !!bodyOpts.fit;
     this.splayed = !bodyOpts.wideStance && !!(bodyOpts.bind && bodyOpts.bind.ankX != null && Math.abs(bodyOpts.bind.ankX - bodyOpts.bind.hipX) > 0.02);      // (wideStance: stays stood as scanned, e.g. a long dress over the feet)      // (feet apart in the scan: gait.js stands them under the hips)
@@ -350,8 +389,13 @@ export class Ragdoll {
     let src = null;
     gltf.scene.traverse(o => { if (o.isMesh && !src) src = o; });
     src.updateWorldMatrix(true, false);
+    // SKIN CACHE: everything up to the smoothed skin weights is kept on the device after the first time (skinCache below),
+    // so the next load only does the light finishing steps
+    const SK = await skinCache.get(this, url, src), hit = SK.hit;
+    let geo;
+    if (hit) geo = hit.geo; else {
     const quantN = src.geometry.attributes.normal && !(src.geometry.attributes.normal.array instanceof Float32Array);      // (squashed into 8 bits: too rough for the smoothing up close)
-    const geo = toFloat(src.geometry.clone());
+    geo = toFloat(src.geometry.clone());
     if (quantN) { const { mergeVertices } = await import('three/addons/utils/BufferGeometryUtils.js'); const keep = geo.attributes.uv; geo.deleteAttribute('normal');
       // smooth normals across the texture seams (welded by position for the sums, then copied back to every vertex)
       const welded = mergeVertices(geo.clone().deleteAttribute('uv'), 1e-5); welded.computeVertexNormals();
@@ -374,6 +418,7 @@ export class Ragdoll {
       cx = cn ? cx / cn : (b0.min.x + b0.max.x) / 2; const cz = z1 > z0 ? (z0 + z1) / 2 : (b0.min.z + b0.max.z) / 2;
       geo.translate(-cx, -b0.min.y, -cz); geo.scale(k0, k0, k0); }
     if (!geo.attributes.normal) geo.computeVertexNormals();
+    }
     const old = src.material;
     // a little self-lighting from his own texture softens the low-poly facets under harsh lights
     const skin = skinOf(gltf, old);
@@ -415,8 +460,10 @@ export class Ragdoll {
     charMat(mat);      // (ULTRA's skin and cloth detail: quality.js)
 
     // ---- automatic skinning: weight each vertex by closeness to each bone segment ----
+    let skinIndex, skinWeight;
+    if (hit) { skinIndex = hit.si; skinWeight = hit.sw; this.rigged = hit.rigged; this._cutTris = hit.cutTris; this.cutTriangles = hit.cutTriangles; } else {
     const pos = geo.attributes.position, n = pos.count;
-    const skinIndex = new Uint16Array(n * 4), skinWeight = new Float32Array(n * 4);
+    skinIndex = new Uint16Array(n * 4); skinWeight = new Float32Array(n * 4);
     const ds = new Float32Array(this.defs.length);
     const parentIdx = this.defs.map(d => d.parent ? this.defs.findIndex(e => e.name === d.parent) : -1);
     const adjacent = (i, j) => parentIdx[i] === j || parentIdx[j] === i;
@@ -683,6 +730,8 @@ export class Ragdoll {
     // parts that are joined, so a hard seam between two parts (an arm found by a cut, a dress over the legs) bends over a
     // band of skin instead of stretching one row of triangles (the head, the hands and the feet are left as they are)
     if (this.smooth && geo.index) this.smoothWeights(geo, skinIndex, skinWeight, this.smooth);
+    skinCache.put(SK, geo, skinIndex, skinWeight, this);
+    }
     this.solidifyPieces(geo, skinIndex, skinWeight);
     this.measureHands(geo, skinIndex, skinWeight);
     this.splitHands(geo, skinIndex, skinWeight);
