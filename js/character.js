@@ -283,7 +283,7 @@ export class Character {
   released() {
     this.grabbedBy = Math.max(0, this.grabbedBy - 1);
     if (this.grabbedBy > 0 || this.state !== 'grabbed') return;
-    const sp = this.rag.speed();
+    const sp = this.rag.speed(); this.rag.flung = sp > 5;      // (thrown: no speed cap till they're up again (ragdoll.js floorNet))
     this.state = 'ko'; this.stateT = sp > 3 ? 0 : 1.2;
     this.rag.setMode('ragdoll', 0);
     this.pendingLine = 'hit';
@@ -519,6 +519,7 @@ export class Character {
           const st = this.stick; if (st && this.landed !== 'up' && (st.mode === 'lying' || st.mode === 'fall') && Math.hypot(st.pos.x - r.root.x, st.pos.z - r.root.z) < 1.4) { st.mode = 'getup'; this.getUpDur *= 1.15; } }
         break;
       case 'recover':                // getting up: a real get-up (a roll, all fours, a knee, up), blended out of how they lay
+        r.flung = false;
         this.setIdlePose(this.t);
         if (this.landed && this.landed !== 'up') this.getUpPose(Math.min(1, this.stateT / this.getUpDur));
         if (this.stick && this.stick.mode === 'getup' && this.landed !== 'up') { const k = Math.min(1, this.stateT / this.getUpDur), e = Math.sin(Math.PI * Math.min(1, Math.max(0, (k - 0.25) / 0.7))); if (e > 0.01) { r.aim('uArmR', -0.3, -0.55, 0.55); r.aim('lArmR', -0.15, -0.75, 0.45); } }

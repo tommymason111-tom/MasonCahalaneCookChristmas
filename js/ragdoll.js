@@ -685,6 +685,16 @@ export class Ragdoll {
     this.measureHands(geo, skinIndex, skinWeight);
     this.splitHands(geo, skinIndex, skinWeight);
     try { this.splitFeet(geo, skinIndex, skinWeight); } catch (e) { console.warn('feet', e); this.footAxes = null; }
+    // (a long dress: the dress and the shoes never share a triangle: the hem that touched the shoe in the scan comes away from
+    // it, so a stepping foot doesn't drag a strip of dress behind it)
+    if (this.skirtStiff != null && geo.index && this.footBone) {
+      const fb = new Set(Object.values(this.footBone)), legI = new Set(['uLegL', 'uLegR', 'lLegL', 'lLegR'].map(nm => this.defs.findIndex(d => d.name === nm))), pel = this.defs.findIndex(d => d.name === 'pelvis');
+      const isFoot = (v) => fb.has(skinIndex[v * 4]) && skinWeight[v * 4] > 0.5, isDress = (v) => { let w = 0; for (let j = 0; j < 4; j++) if (skinIndex[v * 4 + j] === pel) w += skinWeight[v * 4 + j]; return w > 0.35; };
+      const idx = geo.index.array, keep = []; let cutN = 0;
+      for (let f = 0; f < idx.length; f += 3) { const a = idx[f], b = idx[f + 1], c = idx[f + 2], ft = isFoot(a) || isFoot(b) || isFoot(c), dr = isDress(a) || isDress(b) || isDress(c);
+        if (ft && dr) { cutN++; continue; } keep.push(a, b, c); }
+      if (cutN) geo.setIndex(keep); this.hemCut = cutN;
+    }
     this.bellyRides(geo, skinIndex, skinWeight);
     this.weldWeights(geo, skinIndex, skinWeight);
     let sk = this.capCuts(geo, skinIndex, skinWeight);
@@ -1276,10 +1286,11 @@ export class Ragdoll {
   }
 
   // a safety net under a ragdoll: no part ever ends up under the floor (a raised floor, a deck, a step: FLOOR.at gives its height
-  // at x, z), and nothing goes fast enough to tunnel through a floor in one step (hit hard: the speed is capped at 14 m/s)
+  // at x, z), and nothing goes fast enough to tunnel through a floor in one step (hit hard: the speed is capped at 14 m/s, 40 if they were flung on purpose)
   floorNet() {
     for (const p of this.list) { const b = p.body, v = b.velocity, sp = v.x * v.x + v.y * v.y + v.z * v.z;
-      if (sp > 196) { const k = 14 / Math.sqrt(sp); v.x *= k; v.y *= k; v.z *= k; }
+      const cap = this.flung ? 40 : 14;      // (flung on purpose (Fling the Family: Character.released): fast enough to go the length of the lane)
+      if (sp > cap * cap) { const k = cap / Math.sqrt(sp); v.x *= k; v.y *= k; v.z *= k; }
       const f = FLOOR.at ? FLOOR.at(b.position.x, b.position.z) : 0, r = Math.min(0.12, p.radius || 0.08);
       if (b.position.y < f + r * 0.5 - 0.06 || b.position.y < -0.3) { b.position.y = Math.max(f, 0) + r; if (v.y < 0) v.y = 0; }
     }
