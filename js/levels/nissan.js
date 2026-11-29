@@ -10,6 +10,7 @@ import { part } from '../geo.js';
 const L = 3.83, W = 1.66, ROOF = 1.47, WHEEL_R = 0.3, AXLE = 1.24, TRACK = 0.71;
 
 export function nissan(scene, k, x, z, ry, { color = 0xaeb2b8, plate = 'JOAN 1', block = true } = {}) {
+  if (globalThis.__SB_AUDIT) globalThis.__SB_INST = (globalThis.__SB_INST || 0) + 1;      // (the overlap audit: one instance)
   const M = new THREE.Matrix4().makeRotationY(ry).setPosition(x, 0, z);
   const body = [], glass = [], trim = [];
   const put = (list, g, col, pos = [0, 0, 0], rot = [0, 0, 0], scl = [1, 1, 1]) => { const p = part(g, col, pos, rot, scl); p.applyMatrix4(M); list.push(p); };

@@ -390,7 +390,7 @@ export function oakCoffeeTable({ k, W, loose }, x, z, w = 1.1, d = 0.6, h = 0.45
   W.tbox('oakDoor', w - 0.12, 0.03, d - 0.12, x, 0.12, z, 1);
   k.blockers.push({ x0: x - w / 2, x1: x + w / 2, z0: z - d / 2, z1: z + d / 2, y1: h });
   const y = h;
-  LZ(loose, 'object', 'a tub of chocolates (purple)', 0.9, () => { k.cyl(0.1, 0.1, 0.11, x - 0.3, y + 0.055, z - 0.08, 0x5a1a8a, 18); k.cyl(0.103, 0.103, 0.02, x - 0.3, y + 0.115, z - 0.08, 0x7a2aaa, 18); k.label('CHOC-A-BLOCK', 0.14, 0.05, [x - 0.3, y + 0.126, z - 0.08], [-Math.PI / 2, 0, 0], { bg: '#7a2aaa', fg: '#ffd84a', border: null, size: 40 }); });
+  LZ(loose, 'object', 'a tub of chocolates (purple)', 0.9, () => { k.cyl(0.1, 0.1, 0.11, x - 0.24, y + 0.055, z - 0.04, 0x5a1a8a, 18); k.cyl(0.103, 0.103, 0.02, x - 0.24, y + 0.115, z - 0.04, 0x7a2aaa, 18); k.label('CHOC-A-BLOCK', 0.14, 0.05, [x - 0.24, y + 0.126, z - 0.04], [-Math.PI / 2, 0, 0], { bg: '#7a2aaa', fg: '#ffd84a', border: null, size: 40 }); });
   LZ(loose, 'object', 'a tub of sweets (red)', 0.8, () => { k.cyl(0.11, 0.11, 0.09, x + 0.05, y + 0.045, z + 0.1, 0xc8102e, 18); k.cyl(0.113, 0.113, 0.02, x + 0.05, y + 0.095, z + 0.1, 0xe8303a, 18); k.label('SWEET TREATS', 0.15, 0.05, [x + 0.05, y + 0.106, z + 0.1], [-Math.PI / 2, 0, 0], { bg: '#e8303a', fg: '#ffffff', border: null, size: 40 }); });
   for (const [mx, mz, col] of [[x + 0.3, z - 0.15, 0xf4f0e6]]) LZ(loose, 'object', 'a mug', 0.3, () => { k.cyl(0.04, 0.036, 0.1, mx, y + 0.05, mz, col, 14); k.cyl(0.034, 0.034, 0.004, mx, y + 0.098, mz, 0x6a4022, 12); k.parts.push(part(new THREE.TorusGeometry(0.025, 0.007, 5, 10, Math.PI), col, [mx + 0.045, y + 0.05, mz], [0, 0, -Math.PI / 2])); });
   LZ(loose, 'object', 'a bottle', 0.8, () => { k.cyl(0.03, 0.03, 0.2, x + 0.18, y + 0.1, z - 0.02, 0x2a5a2a, 10); k.cyl(0.012, 0.016, 0.06, x + 0.18, y + 0.23, z - 0.02, 0x2a5a2a, 8); });
@@ -444,10 +444,10 @@ export function oakSideboard({ k, W, loose, opener }, c, x0, x1, d, { h = 0.8, d
   k.blockers.push({ x0, x1, z0: Math.min(c, c + d * dep), z1: Math.max(c, c + d * dep), y1: h }); k.colliders.push({ min: new THREE.Vector3(x0, 0, Math.min(c, c + d * dep)), max: new THREE.Vector3(x1, h, Math.max(c, c + d * dep)) });
   if (!opener) { const n = Math.max(2, Math.round(len / 0.5)), w = len / n; for (let i = 0; i < n; i++) { const a = x0 + w * (i + 0.5); k.box(0.004, h - 0.08, 0.004, x0 + w * i, h / 2, c + d * (dep + 0.002), 0x7a5428); k.box(w - 0.04, 0.004, 0.004, a, h - 0.2, c + d * (dep + 0.002), 0x7a5428); chromeBox(W, 0.1, 0.012, 0.02, a, h - 0.12, c + d * (dep + 0.012)); } }
   const y = h;
-  LZ(loose, 'object', 'a pillar candle', 0.6, () => { k.cyl(0.05, 0.05, 0.16, x0 + 0.2, y + 0.08, z, 0xf4ecd8, 16); bulb(k, x0 + 0.2, y + 0.175, z, 0xffb850, 0.01, 0.14); k.lamp(x0 + 0.2, y + 0.2, z, 0xffc070, 0.0, true); k.cyl(0.08, 0.08, 0.015, x0 + 0.2, y + 0.008, z, 0x1a1a1a, 14); });
-  LZ(loose, 'object', 'a ginger jar', 1.2, () => { k.parts.push(part(sph(0.09, 14, 10), 0xf4f4f2, [x0 + 0.48, y + 0.11, z], [0, 0, 0], [1, 1.2, 1])); for (let i = 0; i < 8; i++) k.parts.push(part(sph(0.022, 6, 4), 0x2a4a8a, [x0 + 0.48 + Math.cos(i * 0.8) * 0.088, y + 0.08 + (i % 3) * 0.04, z + Math.sin(i * 0.8) * 0.088], [0, 0, 0], [0.3, 1, 1])); k.cyl(0.05, 0.06, 0.05, x0 + 0.48, y + 0.23, z, 0xf4f4f2, 12); });
-  LZ(loose, 'object', 'a vase of flowers', 0.8, () => { k.cyl(0.05, 0.035, 0.26, x1 - 0.5, y + 0.13, z, 0xd8e6ea, 12); for (let i = 0; i < 4; i++) k.parts.push(part(sph(0.03, 6, 4), 0xc8102e, [x1 - 0.5 + (i - 1.5) * 0.03, y + 0.29 + (i % 2) * 0.03, z])); });
-  LZ(loose, 'object', 'a present', 0.6, () => { k.box(0.2, 0.14, 0.16, x1 - 0.22, y + 0.07, z, 0xc8102e); k.box(0.205, 0.142, 0.025, x1 - 0.22, y + 0.07, z, 0xd4af37); k.box(0.025, 0.142, 0.165, x1 - 0.22, y + 0.07, z, 0xd4af37); });
+  LZ(loose, 'object', 'a pillar candle', 0.6, () => { k.cyl(0.05, 0.05, 0.16, x0 + 0.13, y + 0.08, z, 0xf4ecd8, 16); bulb(k, x0 + 0.13, y + 0.175, z, 0xffb850, 0.01, 0.14); k.lamp(x0 + 0.13, y + 0.2, z, 0xffc070, 0.0, true); k.cyl(0.08, 0.08, 0.015, x0 + 0.13, y + 0.008, z, 0x1a1a1a, 14); });
+  LZ(loose, 'object', 'a ginger jar', 1.2, () => { k.parts.push(part(sph(0.09, 14, 10), 0xf4f4f2, [x0 + 0.36, y + 0.11, z], [0, 0, 0], [1, 1.2, 1])); for (let i = 0; i < 8; i++) k.parts.push(part(sph(0.022, 6, 4), 0x2a4a8a, [x0 + 0.36 + Math.cos(i * 0.8) * 0.088, y + 0.08 + (i % 3) * 0.04, z + Math.sin(i * 0.8) * 0.088], [0, 0, 0], [0.3, 1, 1])); k.cyl(0.05, 0.06, 0.05, x0 + 0.36, y + 0.23, z, 0xf4f4f2, 12); });
+  LZ(loose, 'object', 'a vase of flowers', 0.8, () => { k.cyl(0.05, 0.035, 0.26, x1 - 0.1, y + 0.13, z + 0.1, 0xd8e6ea, 12); for (let i = 0; i < 4; i++) k.parts.push(part(sph(0.03, 6, 4), 0xc8102e, [x1 - 0.1 + (i - 1.5) * 0.03, y + 0.29 + (i % 2) * 0.03, z + 0.1])); });
+  LZ(loose, 'object', 'a present', 0.6, () => { k.box(0.2, 0.14, 0.16, x1 - 0.34, y + 0.07, z + 0.11, 0xc8102e); k.box(0.205, 0.142, 0.025, x1 - 0.34, y + 0.07, z + 0.11, 0xd4af37); k.box(0.025, 0.142, 0.165, x1 - 0.34, y + 0.07, z + 0.11, 0xd4af37); });
   return y;
 }
 // a TALL OAK CABINET against a wall along x, red tinsel round it
@@ -512,7 +512,7 @@ export function cornerSofa({ k, loose }, xc, zc, y0, { la = 2.3, lb = 1.7, D = 0
   for (let i = 0; i < nA; i++) { const w = (la - 0.16 - D) / nA + (i === nA - 1 ? 0 : 0), x = xc - la + 0.16 + w * (i + 0.5); R(w - 0.02, 0.14, D - 0.2, x, 0.45, zc - D / 2 - 0.06, CU, 0.06); R(w - 0.04, 0.42, 0.16, x, 0.72, zc - 0.22, BK, 0.07); seats.push({ x, z: zc - D + 0.24, yaw: Math.PI, h: 0.5 }); }
   R(D - 0.18, 0.14, D - 0.18, xc - D / 2 - 0.06, 0.45, zc - D / 2 - 0.06, CU, 0.06); R(0.4, 0.4, 0.14, xc - 0.3, 0.72, zc - 0.22, BK, 0.07); R(0.14, 0.4, 0.4, xc - 0.22, 0.72, zc - 0.3, BK, 0.07);
   for (let i = 0; i < nB; i++) { const z = zc - D - (lb - D - 0.16) / 2; R(D - 0.2, 0.14, lb - D - 0.18, xc - D / 2 - 0.06, 0.45, z, CU, 0.06); R(0.16, 0.42, lb - D - 0.2, xc - 0.22, 0.72, z, BK, 0.07); seats.push({ x: xc - D + 0.24, z, yaw: -Math.PI / 2, h: 0.5 }); }
-  for (const [x, z, c2] of [[xc - 0.9, zc - 0.35, 0xc8102e], [xc - 0.35, zc - 1.2, 0x2f6d73]]) LZ(loose, 'soft', 'a cushion', 0.4, () => puffyCushion(k, x, y0 + 0.68, z, c2));
+  for (const [x, z, c2, ry] of [[xc - 0.9, zc - 0.41, 0xc8102e, 0], [xc - 0.41, zc - 1.2, 0x2f6d73, Math.PI / 2]])      /* (each sat against its back, tipped back on to it: the long side's back is at +z, the short side's at +x) */ LZ(loose, 'soft', 'a cushion', 0.4, () => puffyCushion(k, x, y0 + 0.66, z, c2, 0.38, ry, 0.28));
   k.seats.push(...seats);
   k.blockers.push({ x0: xc - la, x1: xc, z0: zc - D, z1: zc, y1: y0 + 0.8 }, { x0: xc - D, x1: xc, z0: zc - lb, z1: zc - D, y1: y0 + 0.8 });
   const tx = xc - D - 0.62, tz = zc - D - 0.5, th = 0.42;
@@ -525,23 +525,23 @@ export function cornerSofa({ k, loose }, xc, zc, y0, { la = 2.3, lb = 1.7, D = 0
 
 // A PLUMP SCATTER CUSHION (upright, its faces toward ±z): soft rounded edges, both faces puffed out, a cream piping round
 // its edge, a festive band across each face (a cream stripe with little green-and-red stars), a covered button in the middle
-export function puffyCushion(k, x, y, z, col, w = 0.38) {
-  const t = 0.13, P2 = (g, c, pos, rot = [0, 0, 0], scl = [1, 1, 1]) => k.parts.push(part(g, c, pos, rot, scl));
-  P2(rbox(w, w, t * 0.7, 0.045, 3), col, [x, y, z]);                                                                   // the body
-  for (const s of [-1, 1]) P2(sph(1, 16, 10), col, [x, y, z + s * 0.012], [0, 0, 0], [w * 0.47, w * 0.47, t * 0.42]);  // the puffed faces
-  const pc = 0xf2ead6; for (const s of [-1, 1]) { P2(new THREE.CylinderGeometry(0.008, 0.008, w - 0.03, 6).rotateZ(Math.PI / 2), pc, [x, y + s * (w / 2 - 0.016), z]); P2(new THREE.CylinderGeometry(0.008, 0.008, w - 0.03, 6), pc, [x + s * (w / 2 - 0.016), y, z]); }
+export function puffyCushion(k, x, y, z, col, w = 0.38, ry = 0, lean = 0) {      // (ry: which way its face turns, from +z; lean: tipped back against a sofa's back)
+  const t = 0.13, P2 = (g, c, pos, rot = [0, 0, 0], scl = [1, 1, 1]) => { const pg = part(g, c, pos, rot, scl); if (lean) pg.rotateX(lean); if (ry) pg.rotateY(ry); pg.translate(x, y, z); k.parts.push(pg); };
+  P2(rbox(w, w, t * 0.7, 0.045, 3), col, [0, 0, 0]);                                                                   // the body
+  for (const s of [-1, 1]) P2(sph(1, 16, 10), col, [0, 0, s * 0.012], [0, 0, 0], [w * 0.47, w * 0.47, t * 0.42]);  // the puffed faces
+  const pc = 0xf2ead6; for (const s of [-1, 1]) { P2(new THREE.CylinderGeometry(0.008, 0.008, w - 0.03, 6).rotateZ(Math.PI / 2), pc, [0, s * (w / 2 - 0.016), 0]); P2(new THREE.CylinderGeometry(0.008, 0.008, w - 0.03, 6), pc, [s * (w / 2 - 0.016), 0, 0]); }
   const bz = t * 0.55, rx = w * 0.47;                                                                                 // the band (a stripe over both puffed faces) and its stars, the buttons
-  P2(sph(1, 18, 6), pc, [x, y - 0.06, z], [0, 0, 0], [rx, 0.032, bz]);
+  P2(sph(1, 18, 6), pc, [0, -0.06, 0], [0, 0, 0], [rx, 0.032, bz]);
   for (const s of [-1, 1]) { for (let i = 0; i < 4; i++) { const sx = -w * 0.27 + i * w * 0.18, sz = bz * Math.sqrt(Math.max(0, 1 - (sx / rx) ** 2));
-      P2(new THREE.OctahedronGeometry(0.014, 0), i % 2 ? 0x2a7a3a : 0xc8102e, [x + sx, y - 0.06, z + s * (sz + 0.002)], [0, 0, 0], [1, 1, 0.4]); }
-    P2(new THREE.CylinderGeometry(0.016, 0.016, 0.01, 10).rotateX(Math.PI / 2), new THREE.Color(col).multiplyScalar(0.75).getHex(), [x, y + 0.03, z + s * (t * 0.42 + 0.01)]); }
+      P2(new THREE.OctahedronGeometry(0.014, 0), i % 2 ? 0x2a7a3a : 0xc8102e, [sx, -0.06, s * (sz + 0.002)], [0, 0, 0], [1, 1, 0.4]); }
+    P2(new THREE.CylinderGeometry(0.016, 0.016, 0.01, 10).rotateX(Math.PI / 2), new THREE.Color(col).multiplyScalar(0.75).getHex(), [0, 0.03, s * (t * 0.42 + 0.01)]); }
 }
 // A FOLDED DECKCHAIR leant on a wall (its back toward -z): a beech frame (two long rails, the leg frame folded flat
 // beside them, cross-bars), a striped canvas sling in col and cream; tilted back a little at the top
-export function foldedDeckchair(k, x, z, col, tilt = 0.06) {
-  const WOOD = 0xc89a62, yc = 0.6, sn = Math.sin(tilt), B2 = (w, h, d, lx, y, dz, c) => k.box(w, h, d, x + lx, y, z + dz + (y - yc) * sn, c, { rot: [tilt, 0, 0] });
+export function foldedDeckchair(k, x, z, col, tilt = 0.06, y0 = 0) {      // (y0: the floor it stands on)
+  const WOOD = 0xc89a62, yc = 0.6 + y0, sn = Math.sin(tilt), B2 = (w, h, d, lx, y, dz, c) => k.box(w, h, d, x + lx, y, z + dz + (y - yc) * sn, c, { rot: [tilt, 0, 0] });
   for (const s of [-1, 1]) { B2(0.035, 1.12, 0.024, s * 0.27, yc, 0, WOOD); B2(0.03, 0.95, 0.022, s * 0.235, yc - 0.06, 0.03, WOOD); }   // the rails, the folded leg frame
-  for (const y of [0.1, 1.12]) B2(0.56, 0.03, 0.024, 0, y, 0, WOOD); B2(0.5, 0.025, 0.02, 0, 0.2, 0.03, WOOD); B2(0.5, 0.025, 0.02, 0, 0.95, 0.03, WOOD);
+  for (const y of [0.1 + y0, 1.12 + y0]) B2(0.56, 0.03, 0.024, 0, y, 0, WOOD); B2(0.5, 0.025, 0.02, 0, 0.2 + y0, 0.03, WOOD); B2(0.5, 0.025, 0.02, 0, 0.95 + y0, 0.03, WOOD);
   for (let i = 0; i < 7; i++) B2(0.5 / 7, 0.9, 0.008, -0.25 + (i + 0.5) * 0.5 / 7, yc + 0.03, -0.016, i % 2 ? 0xf2ead6 : col);       // the striped canvas
-  for (const s of [-1, 1]) B2(0.02, 0.04, 0.03, s * 0.27, 0.55, 0.02, 0x8a8e92);                                         // the hinges
+  for (const s of [-1, 1]) B2(0.02, 0.04, 0.03, s * 0.27, 0.55 + y0, 0.02, 0x8a8e92);                                         // the hinges
 }

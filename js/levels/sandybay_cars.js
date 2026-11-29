@@ -8,6 +8,7 @@ import { part } from '../geo.js';
 
 const rbox = (w, h, d, r) => new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001));
 export function ecosport(k, x, z, ry, { color = 0x16171a, plate = 'K4REN' } = {}) {
+  if (globalThis.__SB_AUDIT) globalThis.__SB_INST = (globalThis.__SB_INST || 0) + 1;      // (the overlap audit: one instance)
   const L = 4.1, W = 1.77, c = Math.cos(ry), s = Math.sin(ry), at = (lx, ly, lz) => [x + lx * c + lz * s, ly, z - lx * s + lz * c];
   const put = (g, col, lx, ly, lz, rot = [0, 0, 0]) => { g.rotateX(rot[0]); g.rotateZ(rot[2]); k.parts.push(part(g, col, at(lx, ly, lz), [0, ry + rot[1], 0])); };
   const CLAD = 0x222325, GLASS = 0x141c24, CHROME = 0xc8ccd0;

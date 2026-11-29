@@ -326,8 +326,8 @@ export function bedside(k, x, z, ry, { lamp = true, opener = null, n = 0, loose 
   k.colliders.push({ min: new THREE.Vector3(x - 0.22, 0.5, z - 0.2), max: new THREE.Vector3(x + 0.22, 0.55, z + 0.2) });
   k.blockers.push({ x0: x - 0.24, x1: x + 0.24, z0: z - 0.24, z1: z + 0.24, y1: 0.55 });
   if (lamp) tableLamp(k, x, 0.55, z, { base: 0x9aa0a4 });
-  if (loose) loose('object', 'a book', 0.4, () => { const [px, pz] = f.at(0.13, 0.06), cols = [0x1e4e7a, 0x8a1a2a, 0x2a5a3a, 0xd8b04a];      // a book on top, beside the lamp
-    k.box(0.14, 0.035, 0.21, px, 0.57, pz, cols[n % 4], { rot: [0, ry + 0.2, 0] }); k.box(0.13, 0.03, 0.2, px + 0.004, 0.57, pz, 0xf2eee2, { rot: [0, ry + 0.2, 0] }); });
+  if (loose) loose('object', 'a book', 0.4, () => { const [px, pz] = f.at(0.155, 0.07), cols = [0x1e4e7a, 0x8a1a2a, 0x2a5a3a, 0xd8b04a];      // a book on top, beside the lamp (clear of its base)
+    k.box(0.12, 0.035, 0.19, px, 0.57, pz, cols[n % 4], { rot: [0, ry + 0.12, 0] }); k.box(0.11, 0.03, 0.18, px + 0.004, 0.57, pz, 0xf2eee2, { rot: [0, ry + 0.12, 0] }); });
 }
 // mirrored sliding wardrobes along a wall (axis 'x' = along x at z = c, d = the room side)
 // mirror: floor-to-ceiling mirrored sliding doors (bright silver-grey glass in slim frames, soft streaks of 'reflection')

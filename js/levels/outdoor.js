@@ -106,6 +106,7 @@ export function leafyHedge(k, x0, z0, x1, z1, h, opts = {}) {
 }
 // a round bush / tree crown: a ball of clumps
 export function leafyBall(k, x, y, z, R, opts = {}) {
+  if (globalThis.__SB_AUDIT) globalThis.__SB_INST = (globalThis.__SB_INST || 0) + 1;      // (the overlap audit: one instance)
   const n = opts.n || Math.round(R > 1.2 ? 34 * R * R + 12 : 60 * R * R + 12), r = opts.r || Math.max(0.12, R > 1.2 ? R * 0.27 : R * 0.22);   // (big crowns: fewer, larger clumps)
   k.parts.push(part(new THREE.IcosahedronGeometry(R * 0.82, 1), shade(GREENS[0], 0.8), [x, y, z]));
   for (let i = 0; i < n; i++) { const u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, s = Math.sqrt(1 - u * u), rr = R * (0.85 + rnd() * 0.2);
@@ -114,6 +115,7 @@ export function leafyBall(k, x, y, z, R, opts = {}) {
 
 // ---- a full potted plant (a kentia-palm / fern sort: arching fronds thick with leaflets) in a pot with soil
 export function pottedPlant(k, x, z, { s = 1, pot = 0x2a2420, rim = null, fronds = 18, kind = 'palm' } = {}) {
+  if (globalThis.__SB_AUDIT) globalThis.__SB_INST = (globalThis.__SB_INST || 0) + 1;      // (the overlap audit: one instance)
   const ph = 0.46 * s, pr = 0.22 * s;
   k.parts.push(part(new THREE.CylinderGeometry(pr, pr * 0.75, ph, 18), pot, [x, ph / 2, z]));
   k.parts.push(part(new THREE.CylinderGeometry(pr * 1.06, pr * 1.06, 0.04 * s, 18), rim ?? shade(pot, 1.25), [x, ph - 0.01, z]));
@@ -262,6 +264,7 @@ function roofTex() {
 // ---- a tall indoor fig (ficus) in a pot: braided trunks, branches arching out, a dense crown of broad glossy leaves,
 // each one a curved oval with a midrib, darker underneath, angled every which way
 export function figTree(k, x, z, { h = 2.1, pot = 0x2a2420, rim = 0xc9a24a } = {}) {
+  if (globalThis.__SB_AUDIT) globalThis.__SB_INST = (globalThis.__SB_INST || 0) + 1;      // (the overlap audit: one instance)
   seed = (Math.abs(Math.round(x * 1000 + z * 77)) % 2147483646) + 1;
   const ph = 0.44, pr = 0.24;
   k.parts.push(part(new THREE.CylinderGeometry(pr, pr * 0.78, ph, 20), pot, [x, ph / 2, z]));

@@ -270,7 +270,9 @@ export function buildResort(k, scene, W, rnd) {
     const PXa = DK ? DK.a - DK.ds * 0.9 : doorX - 0.55, PXb = DK ? DK.a - DK.ds * 2.0 : doorX + 0.55, PZa = DK ? 3.05 + 0.4 : 3.05 + out;
     const [px0, , pz0] = homePoint(h, PXa, 0, PZa), [px1, , pz1] = homePoint(h, PXb, 0, 3.05 + out + 3.0);
     if (!h.noPath) flatK('slab', Math.min(px0, px1), Math.min(pz0, pz1), Math.max(px0, px1), Math.max(pz0, pz1), 0.012, 1.2);
-    if (n % 3 !== 2 && !h.noDrive) { const [cx, , cz] = homePoint(h, sd * (hx + 1.7), 0, 1.6); car(k, cx, cz, h.ry + Math.PI / 2, CARS[n % CARS.length], h.near); }
+    // (a car only where it fits: never out on a road, or in the verge hedge along the west edge)
+    if (n % 3 !== 2 && !h.noDrive) { const [cx, , cz] = homePoint(h, sd * (hx + 1.7), 0, 1.6), r = 2.3, inBand = (rd) => rd.ax === 'z' ? cz + r > rd.a0 && cz - r < rd.a1 && cx + r > rd.b0 && cx - r < rd.b1 : cx + r > rd.a0 && cx - r < rd.a1 && cz + r > rd.b0 && cz - r < rd.b1;
+      if (!ROADS.some(inBand) && cx - r > -28.5) car(k, cx, cz, h.ry + Math.PI / 2, CARS[n % CARS.length], h.near); }
     if (h.lights) { const p0 = homePoint(h, -hx - 0.2, EAVE - 0.2, 3.05 + 0.42), p1 = homePoint(h, hx + 0.2, EAVE - 0.2, 3.05 + 0.42);
       lightString(k, [p0, p1], { spacing: h.near ? 0.22 : 0.4, sag: 0.06, colors: n % 2 ? MULTI : WARM, halo: h.near ? 0.08 : 0, wire: null }); }
     if (h.near && n % 2 === 0 && !h.noPath) { const [rx, , rz] = homePoint(h, DK ? DK.ds * (hx - 1.2) : doorX + 2.5, 0, 3.05 + out + 1.0); reindeer(k, rx, rz, h.ry + 0.4, 0.75); }
@@ -298,6 +300,7 @@ export function buildResort(k, scene, W, rnd) {
 
 // a parked car (faces along ry: 0 = +x), simple and tidy; near ones block
 export function car(k, x, z, ry, col, block = false) {
+  if (globalThis.__SB_AUDIT) globalThis.__SB_INST = (globalThis.__SB_INST || 0) + 1;      // (the overlap audit: one instance)
   const c = Math.cos(ry), s = Math.sin(ry), P = (w, h, d, lx, y, lz, cl) => k.box(w, h, d, x + lx * c, y, z - lx * s, cl, { rot: [0, ry, 0] });
   P(4.1, 0.62, 1.78, 0, 0.55, 0, col); P(2.3, 0.56, 1.6, -0.25, 1.1, 0, col); P(2.2, 0.46, 1.64, -0.25, 1.12, 0, 0x2a3440);
   for (const dx of [-1.35, 1.35]) for (const dz of [-0.85, 0.85]) k.parts.push(part(cyl(0.33, 0.33, 0.24, 12), 0x161616, [x + dx * c + dz * s, 0.33, z - dx * s + dz * c], [Math.PI / 2, ry, 0]));

@@ -159,6 +159,7 @@ export function drinksFridge(k, scene, xb, z, y0) {
 const STONE = [0x9c9c98, 0x8e8f8c, 0xa8a8a4, 0x858683, 0x94958f];
 // one grey stone-effect statue of kind at (x, z) facing ry; returns its footprint radius
 export function statue(k, kind, x, z, ry, n = 0) {
+  if (globalThis.__SB_AUDIT) globalThis.__SB_INST = (globalThis.__SB_INST || 0) + 1;      // (the overlap audit: one instance)
   const c = STONE[n % STONE.length], c2 = STONE[(n + 2) % STONE.length], cs = Math.cos(ry), sn = Math.sin(ry), at = (lx, lz) => [x + lx * cs + lz * sn, z - lx * sn + lz * cs];
   const P = (g, col, lx, y, lz, rot = [0, 0, 0], scl = [1, 1, 1]) => { const [px, pz] = at(lx, lz); k.parts.push(part(g, col, [px, y, pz], [rot[0], ry + rot[1], rot[2]], scl)); };
   const plinth = (w, h, d) => { P(new THREE.BoxGeometry(w, h, d), c2, 0, h / 2, 0); P(new THREE.BoxGeometry(w + 0.06, 0.04, d + 0.06), c2, 0, h + 0.02, 0); return h + 0.04; };
@@ -199,5 +200,6 @@ export function statueGarden(k, x0, z0, x1, z1, ry, rnd, keep = []) {
   for (const s of [-1, 1]) put('lion', mx + s * 1.3, mz, ry);
   const kinds = ['gnome', 'gnome', 'gnome', 'meerkat', 'cherub', 'heron', 'planter', 'eagle', 'buddha', 'gnome', 'meerkat', 'lion', 'cherub', 'gnome'];
   for (let i = 0, tries = 0; tries < 900 && placed.length < 70; tries++) { const kind = kinds[i % kinds.length]; if (put(kind, x0 + 0.3 + rnd() * (x1 - x0 - 0.6), z0 + 0.3 + rnd() * (z1 - z0 - 0.6), ry + (rnd() - 0.5) * 0.7)) i++; }
+  for (const p of placed) keep.push({ x0: p.x - p.r, x1: p.x + p.r, z0: p.z - p.r, z1: p.z + p.r });      // (a garden next to it keeps clear of these)
   return placed.length;
 }
