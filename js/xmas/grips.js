@@ -10,6 +10,7 @@
 // (The family's hands can use gripFor() too: it only needs the shape.)
 import * as THREE from 'three';
 import { addHoldSpecs, holdSpec, holdTransform } from '../hold.js';
+import { FOODS } from '../config.js';
 
 const X = [1, 0, 0], Y = [0, 1, 0], Z = [0, 0, 1], nY = [0, -1, 0], nZ = [0, 0, -1];
 addHoldSpecs({
@@ -25,6 +26,10 @@ addHoldSpecs({
   prosecco:   { axis: nY, up: Z, at: [0, -0.03, 0], r: 0.008 },   // by the stem
   baileys:    { axis: nY, up: Z, at: [0, 0, 0], r: 0.034 },
   sherry:     { axis: nY, up: Z, at: [0, -0.02, 0], r: 0.007 },
+  cokezero:   { axis: nY, up: Z, at: [0, 0, 0], r: 0.033 },      // the drinks fridge: a can, two bottles
+  beercan:    { axis: nY, up: Z, at: [0, 0, 0], r: 0.033 },
+  j20:        { axis: nY, up: Z, at: [0, -0.02, 0], r: 0.028 },
+  lemonade:   { axis: nY, up: Z, at: [0, -0.03, 0], r: 0.034 },
 });
 
 // the fist's hole at each curl (hold.js FIST): curl, centre x, centre y, inner radius
@@ -124,12 +129,18 @@ export const POSES = {
   fist:    { thumb: 0.95, index: 1.0, middle: 1.0, ring: 1.0, pinky: 1.0 },       // a collar
   carry:   { thumb: 0.45, index: 0.55, middle: 0.58, ring: 0.6, pinky: 0.62 },    // both hands round the sides of something big
 };
-const withCurl = (pose, c) => { const o = {}; for (const k in pose) o[k] = k === 'thumb' ? pose[k] : Math.min(1, pose[k] + (c - 0.62)); return o; };
+const withCurl = (pose, c) => { const o = {}; for (const k in pose) o[k] = k === 'thumb' ? pose[k] : Math.min(1, Math.max(0.55, pose[k] + (c - 0.62) + 0.12)); return o; };      // (never less than well curled: it's round something)
 // the pose for a loose prop's grip (set by gripFor) or a piece of food (from its hold spec)
 export function poseOf(grip) { if (!grip) return POSES.open; return grip.pose || POSES.open; }
 const foodPoses = {};
+// any food with no grip of its own gets one from what it is (a drink: wrapped round, upright; small: pinched; else in the palm)
+export function ensureHoldSpec(type) {
+  if (holdSpec(type)) return; const d = FOODS[type] || {}, r = d.radius || 0.03;
+  addHoldSpecs({ [type]: d.drink || d.vessel ? { axis: nY, up: Z, at: [0, 0, 0], r: Math.min(0.04, r) } : r < 0.03 ? { rest: [0, -r * 0.5, 0], fwd: X } : { r: Math.min(0.045, r) } });
+}
 export function foodPose(type) {
   if (foodPoses[type]) return foodPoses[type];
+  ensureHoldSpec(type);
   const s = holdSpec(type) || { r: 0.03 }, ht = holdTransform(type, 'right');
   let p;
   if (s.rest) p = (s.rest[1] > -0.016 ? POSES.pinch : POSES.edge);      // flat food: pinched if it's thin, else on the thumb and fingers

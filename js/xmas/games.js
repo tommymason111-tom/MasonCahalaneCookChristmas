@@ -359,7 +359,7 @@ export class Carry {
     g.sfx('whoosh', c.pos, 0.6); g.words.show('GOT YOU!', c.pos.clone().add({ x: 0, y: 0.9, z: 0 }), '#ffd400', 0.2, 1);
   }
   // where you hold them: out in front, at shoulder height, a little to the right (so you can see the line past them)
-  holdPoint(out) { const p = this.g.player; _w.set(p.fwd.x, 0, p.fwd.z).normalize(); return out.copy(p.head).addScaledVector(_w, 1.0).add({ x: -_w.z * 0.5, y: -0.28 + (p.jumpY || 0) * 0.5, z: _w.x * 0.5 }); }
+  holdPoint(out) { const p = this.g.player; _w.set(p.fwd.x, 0, p.fwd.z).normalize(); return out.copy(p.head).addScaledVector(_w, 1.2).add({ x: -_w.z * 0.42, y: -0.45 + (p.jumpY || 0) * 0.5, z: _w.x * 0.42 }); }      // (further out and a bit to the right, held lower: your fist on their collar's in view, clear of their arms)
   drop() { const k = this.k; if (!k) return null; this.k = null; this.g.player.gripWorld = null; this.g.player.extraCurl = null; this.g.player.extraPose = null; const w = this.g.physics.world; w.removeConstraint(k.joint); k.joint2 && w.removeConstraint(k.joint2); k.part.grabbed = false; return k; }
   // let go of them flying: (dx, dz) a direction along the ground, v its speed, up the upward speed
   launch(dx, dz, v, up) { const k = this.drop(); if (!k) return null; const c = k.c; c.released(); for (const pt of c.rag.list) pt.body.velocity.set(dx * v, up, dz * v); return c; }

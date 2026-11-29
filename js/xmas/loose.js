@@ -11,7 +11,7 @@ import { hitWord, showHit } from './hitwords.js';
 const AXV = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)], ZP = new THREE.Vector3(0, 0, 1), YP = new THREE.Vector3(0, 1, 0);
 const _sw = {};
 
-const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _a = new THREE.Vector3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _b = new THREE.Box3(), _e = new THREE.Euler();
+const _v2 = new THREE.Vector3(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _a = new THREE.Vector3(), _c = new THREE.Vector3(), _tip = new THREE.Vector3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _b = new THREE.Box3(), _e = new THREE.Euler();
 const ray = new THREE.Raycaster();
 
 export class Loose {
@@ -161,7 +161,31 @@ export class Loose {
   inGrip(e, gripObj, left) {
     gripObj.updateMatrixWorld(true); gripObj.matrixWorld.decompose(_v, _q, _a);
     const gp = e.grip.p.clone(), gq = e.grip.q.clone(); if (left) { gp.x = -gp.x; gq.set(gq.x, -gq.y, -gq.z, gq.w); }
-    e.mesh.position.copy(gp.multiplyScalar(_a.x)).applyQuaternion(_q).add(_v); e.mesh.quaternion.copy(_q).multiply(gq); e.mesh.updateMatrixWorld(true);
+    e.mesh.position.copy(gp.multiplyScalar(_a.x)).applyQuaternion(_q).add(_v); e.mesh.quaternion.copy(_q).multiply(gq);
+    if (e.fix) e.mesh.position.add(_c.copy(e.fix).applyQuaternion(_q));
+    e.mesh.updateMatrixWorld(true);
+    this.contact(e, gripObj === this.g.player.flatGrip ? this.g.player.flatHandModel : null, _q);
+  }
+  // CONTACT: the fingertips (thumb, index, middle) against the thing held: none inside its box, and the nearest within ~1 cm
+  // of it; the thing's offset in the hand is nudged a little each frame until that's true (e.fix, in the hand's own frame)
+  contact(e, hand, gq) {
+    if (!hand || !hand.ready || !hand.bones || !e.shape) return;
+    // in the thing's own frame (its real shape: a box for a frame or a board, a cylinder for a mug), not a world box round it
+    const sh = e.shape, ws = e.mesh.getWorldScale(_a), half = _c.copy(sh.size).multiplyScalar(0.5), up = sh.up, round = e.grip.pose && e.grip.pose.thumb === 0.75 && e.grip.pose !== undefined && (sh.size.getComponent((up + 1) % 3) < 0.13);
+    let worst = 0, near = Infinity, nearL = null;      // worst: deepest a fingertip goes in (m); near: smallest gap outside
+    for (const n of ['thumb-tip', 'index-finger-tip', 'middle-finger-tip']) { const b = hand.bones[n]; if (!b) continue;
+      b.getWorldPosition(_tip); e.mesh.worldToLocal(_tip).multiply(ws).sub(sh.centre);
+      let depth, gap;
+      if (round) { const ax = up, r = Math.min(sh.size.getComponent((ax + 1) % 3), sh.size.getComponent((ax + 2) % 3)) / 2, rad = Math.hypot(_tip.getComponent((ax + 1) % 3), _tip.getComponent((ax + 2) % 3)), along = Math.abs(_tip.getComponent(ax)) - half.getComponent(ax);
+        depth = along < 0 ? r - rad : -1; gap = Math.max(rad - r, along, 0); }
+      else { const dx = half.x - Math.abs(_tip.x), dy = half.y - Math.abs(_tip.y), dz = half.z - Math.abs(_tip.z); depth = Math.min(dx, dy, dz); gap = Math.hypot(Math.max(0, -dx), Math.max(0, -dy), Math.max(0, -dz)); }
+      if (depth > worst) worst = depth; if (depth <= 0 && gap < near) { near = gap; nearL = n; } }
+    e.contactInside = worst > 0.002; e.contactDepth = worst; e.contactGap = worst > 0.002 ? 0 : near;
+    // nudge the thing in the hand: out from a finger that's in it, in towards the hand if there's a gap (never more than 2.5 cm in all)
+    const hp = hand.root.getWorldPosition(_tip), cen = this.centreOf(e, _v2), dir = _c.subVectors(cen, hp).normalize();
+    let step = 0; if (worst > 0.002) step = Math.min(0.004, worst); else if (near > 0.012 && near < 0.2) step = -Math.min(0.004, near - 0.008);
+    if (!step) return;
+    e.fix = (e.fix || new THREE.Vector3()).add(dir.multiplyScalar(step).applyQuaternion(_q2.copy(gq).invert())).clampLength(0, 0.06);
   }
   // the first moment in a hand: eased from where it was into the grip, never a snap
   easeIn(e, dt) {
@@ -194,8 +218,11 @@ export class Loose {
         _v.copy(cam.getWorldPosition(_a)).addScaledVector(_w, 0.45 + e.size * 0.75).add({ x: -_w.z * (0.08 + e.size * 0.12), y: 0, z: _w.x * (0.08 + e.size * 0.12) }); _v.y -= 0.4 + e.size * 0.45;      // (both hands still in view)
         this.place(e, _v, this.uprightQ(e, cam));
         // both hands on its sides (left and right of its middle, as you see it)
-        if (p.flatGrip) { const half = Math.min(0.4, e.size * 0.52); _a.set(-_w.z, 0, _w.x); const tw = p.twoHands || (p.twoHands = { left: new THREE.Vector3(), right: new THREE.Vector3() });
-          tw.right.copy(_v).addScaledVector(_a, half).add({ x: 0, y: e.size * 0.1, z: 0 }); tw.left.copy(_v).addScaledVector(_a, -half).add({ x: 0, y: e.size * 0.1, z: 0 }); }
+        // (on its real outside: its width as you see it, from its own box, plus a hand's thickness; a soft thing a little less, the fingers sunk in)
+        if (p.flatGrip) { _a.set(1, 0, 0).applyQuaternion(cam.getWorldQuaternion(_q2)); _a.y = 0; _a.normalize(); _b.setFromObject(e.mesh); this.centreOf(e, _v); let lo = Infinity, hi = -Infinity;      // (_a: your right, as you look)
+          for (let i = 0; i < 8; i++) { const cx = i & 1 ? _b.max.x : _b.min.x, cz = i & 4 ? _b.max.z : _b.min.z, d = (cx - _v.x) * _a.x + (cz - _v.z) * _a.z; lo = Math.min(lo, d); hi = Math.max(hi, d); }
+          const sink = e.kind === 'soft' ? -0.015 : 0.02, tw = p.twoHands || (p.twoHands = { left: new THREE.Vector3(), right: new THREE.Vector3() }), yy = (_b.max.y + _b.min.y) / 2 + (_b.max.y - _b.min.y) * 0.15;
+          tw.right.copy(_v).addScaledVector(_a, hi + sink); tw.right.y = yy; tw.left.copy(_v).addScaledVector(_a, lo - sink); tw.left.y = yy; }
       } else this.inGrip(e, p.flatGrip, false);
       this.easeIn(e, dt);
     }
