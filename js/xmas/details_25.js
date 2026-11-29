@@ -172,10 +172,14 @@ function treeLights(D) {
     const tx = Math.cos(ry), tz = -Math.sin(ry), px = sock.x + tx * -0.035 + sock.nx * 0.03, pz = sock.z + tz * -0.035 + sock.nz * 0.03;
     const toTree = Math.atan2(T.z - pz, T.x - px), dT = Math.hypot(T.x - px, T.z - pz);
     const bx = px + Math.cos(toTree) * Math.min(0.5, dT * 0.5), bz = pz + Math.sin(toTree) * Math.min(0.5, dT * 0.5);
-    const spot = D.map.place(bx, bz, 0.12, 0.07, 0.05, { rad: 0.35, floorOnly: true, ry: toTree });
+    const spot0 = D.map.place(bx, bz, 0.12, 0.07, 0.05, { rad: 0.35, floorOnly: true, ry: toTree });
+    const spot = spot0 || D.map.place(px + sock.nx * 0.12, pz + sock.nz * 0.12, 0.12, 0.07, 0.05, { rad: 0.45, floorOnly: true, ry: toTree });      // (else on the floor by the socket)
     const cx = spot ? spot.x : bx, cz = spot ? spot.z : bz, cy = spot ? spot.y : fy;
     const potR = 0.26, ex = T.x - Math.cos(toTree) * potR, ez = T.z - Math.sin(toTree) * potR;
     const pts = [new THREE.Vector3(px, sy - 0.05, pz), new THREE.Vector3(px, fy + 0.006, pz), new THREE.Vector3(cx, cy + 0.006, cz), new THREE.Vector3(ex, fy + 0.006, ez)];
+    // (the last run, box to pot, only if it's clear floor all the way: otherwise it's tucked away behind the tree, not across the presents)
+    const clearRun = (a, c) => { for (let t = 0; t <= 1; t += 0.05) { const i = D.map.idx(a.x + (c.x - a.x) * t, a.z + (c.z - a.z) * t); if (i < 0 || D.map.picked(i) || !D.map.isFloor(i)) return false; } return true; };
+    if (!clearRun(pts[2], pts[3])) pts.pop(); if (pts.length > 2 && !clearRun(pts[1], pts[2]) && !spot) pts.pop();
     const flex = D.builder(); for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], c = pts[i + 1], L = a.distanceTo(c); if (L < 0.01) continue; const g = new THREE.CylinderGeometry(0.003, 0.003, L, 5); g.translate(0, L / 2, 0); g.applyQuaternion(_q.setFromUnitVectors(_w.set(0, 1, 0), _v.subVectors(c, a).normalize())); g.translate(a.x, a.y, a.z); flex.geo(g, 0x1a2a1a); }
     D.statics.add(flex);
     // the controller box: grey-green, a round button, its red light, "8 FUNCTIONS" printed on it
@@ -451,16 +455,17 @@ function wrapping(D) {
   const T = D.room.tree; if (!T) return 'no tree';
   const M = D.map, R = rng(D.place === 'tewkes' ? 31 : 17); let n = 0;
   const fy = floorY(D, T.x, T.z);
-  const floorNearStuff = (x, z) => { for (let a = 0; a < TAU; a += 0.8) { const i = M.idx(x + Math.cos(a) * 0.35, z + Math.sin(a) * 0.35); if (i >= 0 && !M.isFloor(i)) return true; } return false; };
+  const tIn = D.room.indoors(T.x, T.z), side = (x, z) => D.room.indoors(x, z) === tIn;      // (the tree's side of the wall, never out through the window)
+  const floorNearStuff = (x, z) => { if (!side(x, z)) return false; for (let a = 0; a < TAU; a += 0.8) { const i = M.idx(x + Math.cos(a) * 0.35, z + Math.sin(a) * 0.35); if (i >= 0 && !M.isFloor(i)) return true; } return false; };
   // torn flat sheets (printed paper, creased), lying on the floor
   for (let k = 0; k < 4; k++) { const a = R() * TAU, r = 0.75 + R() * 0.75, ry = R() * TAU;
-    const sp = M.place(T.x + Math.cos(a) * r, T.z + Math.sin(a) * r, 0.32, 0.24, 0.02, { rad: 0.5, floorOnly: true, ry, inside: floorNearStuff, phase: R() * 6 }); if (!sp) continue;
+    const sp = M.place(T.x + Math.cos(a) * r, T.z + Math.sin(a) * r, 0.32, 0.24, 0.02, { rad: 0.5, floorOnly: true, ry, inside: floorNearStuff, phase: R() * 6, anySide: true }); if (!sp) continue;
     const b = D.builder(), uv = paperUV(D, k + 1), g = quadGeo(0.32, 0.24, uv), p = g.attributes.position;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, Math.abs(Math.sin(x * 14 + y * 9)) * 0.008); } g.computeVertexNormals();
     g.rotateX(-Math.PI / 2); g.translate(0, 0.003, 0); b.tx.push(g); put(D, b, sp.x, sp.y, sp.z, sp.ry); n++; }
   // ribbons curling across the floor, and stick-on bows
   for (let k = 0; k < 4; k++) { const a = R() * TAU, r = 0.6 + R() * 0.9;
-    const sp = M.place(T.x + Math.cos(a) * r, T.z + Math.sin(a) * r, 0.24, 0.1, 0.03, { rad: 0.6, floorOnly: true, ry: R() * TAU }); if (!sp) continue;
+    const sp = M.place(T.x + Math.cos(a) * r, T.z + Math.sin(a) * r, 0.24, 0.1, 0.03, { rad: 0.6, floorOnly: true, ry: R() * TAU, inside: side, anySide: true }); if (!sp) continue;
     const b = D.builder(), col = [0xd4af37, 0xc8102e, 0xc0c8d0, 0x2a8a4a][k];
     const pts = []; for (let i = 0; i <= 24; i++) { const u = i / 24; pts.push(new THREE.Vector3(-0.12 + u * 0.24, 0.006 + Math.max(0, Math.sin(u * 9)) * 0.012 * (1 - u), Math.sin(u * 7 + k) * 0.035)); }
     const tube = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.004, 4); tube.scale(1, 1, 1); b.geo(tube, col, [0, 0, 0], [0, 0, 0], [1, 1, 1]);
@@ -469,7 +474,7 @@ function wrapping(D) {
   // CRUMPLED BALLS of paper: they roll when anyone walks through them (a rustle)
   const balls = []; let ballGeo = null;
   for (let k = 0; k < 7; k++) { const a = R() * TAU, r = 0.6 + R() * 1.0;
-    const sp = M.place(T.x + Math.cos(a) * r, T.z + Math.sin(a) * r, 0.11, 0.11, 0.1, { rad: 0.6, floorOnly: true, mark: false }); if (!sp) continue;
+    const sp = M.place(T.x + Math.cos(a) * r, T.z + Math.sin(a) * r, 0.11, 0.11, 0.1, { rad: 0.6, floorOnly: true, mark: false, inside: side, anySide: true }); if (!sp) continue;
     const g = new THREE.IcosahedronGeometry(0.05, 1), p = g.attributes.position; const r2 = rng(k * 13 + 5);
     for (let i = 0; i < p.count; i++) { _v.fromBufferAttribute(p, i); const s = 0.7 + r2() * 0.5; p.setXYZ(i, _v.x * s, _v.y * s * 0.85, _v.z * s); }
     const [bg] = PAPERS[k % PAPERS.length]; ballGeo = ballGeo || g;
@@ -482,7 +487,7 @@ function wrapping(D) {
     for (const b of balls) { for (const f of feet) { const dx = b.m.position.x - f.x, dz = b.m.position.z - f.z, d = Math.hypot(dx, dz); if (d < 0.22 && d > 1e-3) { const k = (0.22 - d) * 9; if (Math.hypot(b.vx, b.vz) < 0.3) D.snd('rustle', b.m.position, 0.35); b.vx += dx / d * k; b.vz += dz / d * k; } }
       const sp = Math.hypot(b.vx, b.vz); if (sp < 0.005) continue;
       const nx = b.m.position.x + b.vx * dt, nz = b.m.position.z + b.vz * dt, i = M.idx(nx, nz);
-      if (i < 0 || !M.isFloor(i) || Math.abs(M.top[i] - b.y) > 0.01) { b.vx *= -0.4; b.vz *= -0.4; continue; }
+      if (i < 0 || !M.isFloor(i) || M.picked(i) || Math.abs(M.top[i] - b.y) > 0.01) { b.vx *= -0.4; b.vz *= -0.4; continue; }      // (they bounce off the presents and the other pickups)
       b.m.position.x = nx; b.m.position.z = nz; b.m.rotation.x += b.vz * dt / 0.045; b.m.rotation.z -= b.vx * dt / 0.045; const k = Math.exp(-dt * 2.2); b.vx *= k; b.vz *= k; b.m.updateMatrix(); bim.setMatrixAt(balls.indexOf(b), b.m.matrix); bim.instanceMatrix.needsUpdate = true; }
   }, new THREE.Vector3(T.x, fy, T.z), 9);
   return n ? true : 'no clear floor by the tree';

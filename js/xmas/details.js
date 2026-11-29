@@ -53,9 +53,9 @@ export function initDetails(game) {
     const meshes = levelMeshes(scene, skip);
     D.map = new SurfaceMap(room, R, 0.05); yield* D.map.steps(meshes);
     const bb = new THREE.Box3();
-    for (const l of room.loose || []) { bb.setFromObject(l.mesh); bb.expandByScalar(0.03); D.map.markBox(bb); }
+    for (const l of room.loose || []) { bb.setFromObject(l.mesh); bb.expandByScalar(0.03); D.map.markBox(bb, true); }      // (the pickups: nothing's put in, on or under them)
     for (const s of [...(room.spawns || []), ...((room.fixedSpawns || []).map(f => f.pos))]) if (s) D.map.mark(s.x, s.z, 0.2, 0.2);
-    for (const it of (game.items && game.items.items) || []) if (it.pos) D.map.mark(it.pos.x, it.pos.z, 0.16, 0.16);
+    for (const it of (game.items && game.items.items) || []) if (it.pos) { const r = Math.max(0.08, (it.radius || 0.06) + 0.03); D.map.markBox(new THREE.Box3(new THREE.Vector3(it.pos.x - r, 0, it.pos.z - r), new THREE.Vector3(it.pos.x + r, 0, it.pos.z + r)), true); }      // (the food, likewise)
     if (room.stash) D.map.mark(room.stash.x, room.stash.z, 0.4, 0.4);
     for (const s of game.seats ? game.seats.list : (room.seats || [])) D.map.mark(s.x, s.z, 0.95, 0.95);      // (the seat and the arms either side)
     for (const d of room.doors || []) { if (!d.group) continue; d.group.updateWorldMatrix(true, false); const h = new THREE.Vector3().setFromMatrixPosition(d.group.matrixWorld); if ((d.h || 1) > 1.6) { const r = (d.w || 0.8) * 2.1; D.map.mark(h.x, h.z, r, r); } else { const r = (d.w || 0.5) * 1.3; D.map.cells(h.x, h.z, r, r, 0, (i) => { if (D.map.isFloor(i)) D.map.used[i] = 1; }); } }      // (a room door's swing; a cupboard's only on the floor in front of it)

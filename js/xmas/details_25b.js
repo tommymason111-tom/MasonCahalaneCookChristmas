@@ -409,11 +409,11 @@ function needles(D) {
   const tIn = D.room.indoors(T.x, T.z), N = 520, g = new THREE.BoxGeometry(0.024, 0.0018, 0.0022), im = new THREE.InstancedMesh(g, new THREE.MeshLambertMaterial(), N); let k = 0;
   const R = rng(5);
   for (let t = 0; t < N * 4 && k < N; t++) { const a = R() * TAU, r = 0.18 + Math.pow(R(), 1.6) * 0.95, x = T.x + Math.cos(a) * r, z = T.z + Math.sin(a) * r, i = M.idx(x, z);
-    if (i < 0 || !M.isFloor(i) || Math.abs(M.top[i] - fy) > 0.03 || D.room.indoors(x, z) !== tIn) continue;
+    if (i < 0 || !M.isFloor(i) || M.picked(i) || Math.abs(M.top[i] - fy) > 0.03 || D.room.indoors(x, z) !== tIn) continue;      // (never under a present or anything else that's there)
     _m.compose(_v.set(x, M.top[i] + 0.0012, z), _q.setFromEuler(_e.set(0, R() * TAU, (R() - 0.5) * 0.1)), _w.set(0.7 + R() * 0.6, 1, 1)); im.setMatrixAt(k, _m);
     im.setColorAt(k, _c.setHex([0x2a4a24, 0x3a5a2a, 0x6a6a34, 0x8a7a40, 0x2a3e22][Math.floor(R() * 5)])); k++; }
   im.count = k; im.userData.details = true; im.receiveShadow = true; D.scene.add(im);
-  return k > 40 ? true : 'no clear floor under the tree';
+  return k > 12 ? true : 'no clear floor under the tree';      // (however little floor the presents leave)
 }
 
 // ================================================================ 24. DOORMATS

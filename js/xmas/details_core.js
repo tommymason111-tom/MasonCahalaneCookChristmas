@@ -120,7 +120,8 @@ export class SurfaceMap {
   topAt(x, z) { const i = this.idx(x, z); return i < 0 ? null : this.top[i]; }
   // mark a rectangle (centre, size, turn) as taken
   mark(x, z, w, d, ry = 0, v = 1) { this.cells(x, z, w, d, ry, (i) => { this.used[i] = v; }); }
-  markBox(b) { const cs = this.cell; for (let z = b.min.z; z <= b.max.z + cs * 0.5; z += cs) for (let x = b.min.x; x <= b.max.x + cs * 0.5; x += cs) { const i = this.idx(x, z); if (i >= 0) this.used[i] = 1; } }
+  markBox(b, pick = false) { const cs = this.cell; if (pick && !this.pick) this.pick = new Uint8Array(this.used.length); for (let z = b.min.z; z <= b.max.z + cs * 0.5; z += cs) for (let x = b.min.x; x <= b.max.x + cs * 0.5; x += cs) { const i = this.idx(x, z); if (i >= 0) { this.used[i] = 1; if (pick) this.pick[i] = 1; } } }      // (pick: a pickup or food is there, kept in its own mask too)
+  picked(i) { return !!(this.pick && this.pick[i]); }
   cells(x, z, w, d, ry, fn) {
     const cs = this.cell * 0.7, c = Math.cos(ry), s = Math.sin(ry);
     for (let v = -d / 2; v <= d / 2 + 1e-6; v += cs) for (let u = -w / 2; u <= w / 2 + 1e-6; u += cs) { const i = this.idx(x + u * c + v * s, z - u * s + v * c); if (i >= 0 && fn(i) === false) return false; }
