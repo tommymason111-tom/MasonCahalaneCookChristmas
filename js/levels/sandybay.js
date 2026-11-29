@@ -753,6 +753,9 @@ export function buildSandyBay(scene, sel = {}) {
         k.box(fw + 0.04, fh + 0.04, 0.02, fx, h + fh / 2 + 0.03, fz, fc, { rot: [tilt, ry, 0] }); k.box(0.02, 0.17, 0.012, fx - Math.sin(ry) * 0.06, h + 0.08, fz - Math.cos(ry) * 0.06, fc, { rot: [-0.45, ry, 0] });
         const c = Math.cos(ry), sn = Math.sin(ry), off = 0.0115; k.label(who, fw, fh, [fx + sn * off, h + fh / 2 + 0.03, fz + c * off], yxz(tilt, ry), { tex: who === 'grandad' ? grandadPhotoTex() : dogPhotoTex(who, { w: 250, h: 320 }) }); })));
       /* (no food spawns on the sideboard: nothing lands in front of the photos) */
+      // ...and nothing else either: room.anchors.noDetail = boxes ({ x0, x1, z0, z1, y0, y1 }) the little details and the
+      // food keep clear of: the whole sideboard top, the memorial photos and the space in front of them
+      (AN.noDetail = AN.noDetail || []).push(aP({ x0: x0 - 0.02, x1: x1 + 0.02, z0: ZI0, z1: ZI0 + 0.47, y0: h - 0.02, y1: h + 0.45 }));
       note("CARDS FROM SANDY BAY: 61. CARDS FROM THE FAMILY: 4. (THANKS, EVERYONE.)", 0.32, 0.1, mx - 0.12, h + 0.004, z + 0.14, [-Math.PI / 2, 0, 0], '#fffbe8', '#8a1a1a', 30);
       k.box(0.86, 0.96, 0.02, mx, 1.6, ZI0 + 0.01, 0xd8dcde); W.tbox('mirror', 0.82, 0.92, 0.004, mx, 1.6, ZI0 + 0.022, 1);
       for (const wv of [WB.liv, WB.liv2]) KR2.verticalBlind(X, 'x', HZ0 + 0.06, ...wv, 2.08, 1.03, 1);
