@@ -175,3 +175,27 @@ export function doorRow(scene, list, axis, f, dir, a0, a1, y0, y1, { n = null, c
     list.push(d); made.push(d); }
   return made;
 }
+
+// ---------------------------------------------------------------- the house's inside doors
+// a room door that opens and shuts (tap / click, or grab its lever in VR). It starts as it was (open against the wall);
+// shut, it swings itself open for anyone of the family walking up to it (and for you, if you walk into it), so nobody's stuck
+export class HouseDoor extends SwingDoor {
+  constructor(scene, o) { super(scene, o); this.speed = 5; this.cx = o.centre[0]; this.cz = o.centre[1]; this.angle = this.target = o.start ?? o.open; this.group.rotation.y = this.angle; }
+  update(dt) {
+    if (!this.drag) { const d = this.target - this.angle; if (Math.abs(d) > 1e-4) { this.angle += d * Math.min(1, dt * this.speed); this.group.rotation.y = this.angle; } }
+    if ((this.chk = (this.chk || 0) - dt) > 0) return; this.chk = 0.25;
+    if (Math.abs(this.target - this.closed) > 0.05 || this.drag) return;
+    const X = (typeof window !== 'undefined' && window.XM) || null; if (!X) return; const S = (X.room && X.room.scale) || 1, cx = this.cx * S, cz = this.cz * S;
+    const near = (x, z, r) => (x - cx) * (x - cx) + (z - cz) * (z - cz) < r * r;
+    for (const c of X.cast || []) { const r = c.rag && c.rag.root; if (r && c.active !== false && near(r.x, r.z, 1.0)) { this.open(); return; } }
+    const p = X.player && X.player.rig && X.player.rig.position; if (p && near(p.x, p.z, 0.55)) this.open();
+  }
+}
+// hinge (hx, hz); the leaf open along (ox, oz) as it stands now, shut along (sx, sz); w wide, h tall; white moulded panels, chrome levers
+export function houseDoor(scene, { name = 'a door', hinge, open: [ox, oz], shut: [sx, sz], w, h = 1.98, col = 0xf8f8f6, panel = 0xeeeeea, lever = 0xc8ccd0 }) {
+  const oa = Math.atan2(-oz, ox); let ca = Math.atan2(-sz, sx); while (ca - oa > Math.PI) ca -= Math.PI * 2; while (oa - ca > Math.PI) ca += Math.PI * 2;
+  return new HouseDoor(scene, { name, hinge, w, h, t: 0.04, closed: ca, open: oa, start: oa, centre: [hinge[0] + sx * w / 2, hinge[2] + sz * w / 2], handle: [w - 0.07, 1.0, 0.05],
+    build: (add) => { add(new THREE.BoxGeometry(w, h, 0.038), col, [w / 2, h / 2, 0]);
+      for (const s of [-1, 1]) { for (const [py, ph] of [[h * 0.72, h * 0.4], [h * 0.26, h * 0.38]]) add(new THREE.BoxGeometry(w - 0.16, ph, 0.006), panel, [w / 2, py, s * 0.021]);
+        add(new THREE.BoxGeometry(0.04, 0.16, 0.012), lever, [w - 0.07, 1.0, s * 0.025]); add(new THREE.BoxGeometry(0.12, 0.018, 0.02), lever, [w - 0.12, 1.04, s * 0.045]); } } });
+}

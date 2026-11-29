@@ -444,3 +444,34 @@ export const travMarbleTex = once(() => canvasTex(512, 256, (g, w, h) => {
   for (let i = 0; i < 40; i++) { const x = rnd() * w, y = rnd() * h, r = 20 + rnd() * 60, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${rnd() < 0.5 ? '240,232,216' : '196,176,146'},0.35)`); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
   for (let i = 0; i < 260; i++) { g.fillStyle = 'rgba(150,126,96,0.35)'; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 1 + rnd() * 5, 0.6 + rnd(), 0, 0, 7); g.fill(); }
 }));
+
+// GRANDAD (Robert Cook): no photo of him to hand, so a gentle painted portrait in the same style as the others: an older
+// gentleman in a cardigan, shirt and tie, glasses, a kind smile, a warm background; captioned. (the fallback: portraits.js grandadPhotoTex() is used when it exists)
+export function grandadFallbackTex({ w = 240, h = 300, caption = 'Grandad · Robert Cook ❤' } = {}) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), ph = h - 32, cx = w / 2;
+  const bg = g.createRadialGradient(cx, ph * 0.38, 10, cx, ph * 0.5, w * 0.8); bg.addColorStop(0, '#f4e2c4'); bg.addColorStop(1, '#a8845e'); g.fillStyle = bg; g.fillRect(0, 0, w, ph);
+  const E = (x, y, rx, ry, col, rot = 0) => { g.fillStyle = col; g.beginPath(); g.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2); g.fill(); };
+  // shoulders: an oatmeal cardigan over a pale blue shirt, a dark red tie
+  g.fillStyle = '#b89a72'; g.beginPath(); g.moveTo(cx - 105, ph); g.quadraticCurveTo(cx - 98, ph * 0.7, cx - 40, ph * 0.66); g.lineTo(cx + 40, ph * 0.66); g.quadraticCurveTo(cx + 98, ph * 0.7, cx + 105, ph); g.closePath(); g.fill();
+  g.fillStyle = '#cfe0ee'; g.beginPath(); g.moveTo(cx - 30, ph * 0.66); g.lineTo(cx + 30, ph * 0.66); g.lineTo(cx + 12, ph); g.lineTo(cx - 12, ph); g.closePath(); g.fill();
+  g.fillStyle = '#8a1e24'; g.beginPath(); g.moveTo(cx - 7, ph * 0.7); g.lineTo(cx + 7, ph * 0.7); g.lineTo(cx + 11, ph); g.lineTo(cx - 11, ph); g.closePath(); g.fill(); E(cx, ph * 0.69, 8, 6, '#7a1a20');
+  g.strokeStyle = '#9a7e5a'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx - 30, ph * 0.66); g.lineTo(cx - 12, ph); g.moveTo(cx + 30, ph * 0.66); g.lineTo(cx + 12, ph); g.stroke();
+  for (let i = 0; i < 3; i++) E(cx - 17 + i * 0.5, ph * 0.84 + i * 14, 2.4, 2.4, '#6a5238');
+  // neck, ears, face
+  E(cx, ph * 0.6, 22, 22, '#e2b494'); for (const s of [-1, 1]) E(cx + s * 44, ph * 0.4, 9, 15, '#dca88a');
+  E(cx, ph * 0.38, 44, 56, '#ebc0a0'); E(cx, ph * 0.5, 30, 12, '#e4b494');
+  // grey hair: thinning on top, fuller at the sides
+  g.fillStyle = '#c8c4bc'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(cx + s * 38, ph * 0.3, 12, 26, s * 0.25, 0, Math.PI * 2); g.fill(); }
+  g.beginPath(); g.ellipse(cx, ph * 0.16, 40, 16, 0, Math.PI, Math.PI * 2); g.fill(); g.fillStyle = '#ebc0a0'; g.beginPath(); g.ellipse(cx + 4, ph * 0.17, 24, 9, 0, Math.PI, Math.PI * 2); g.fill();
+  // eyebrows, glasses, eyes, a gentle smile, the lines of a lifetime of smiling
+  g.strokeStyle = '#a8a29a'; g.lineWidth = 4; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(cx + s * 8, ph * 0.3); g.quadraticCurveTo(cx + s * 18, ph * 0.28, cx + s * 30, ph * 0.31); g.stroke(); }
+  g.strokeStyle = '#4a3a2e'; g.lineWidth = 2.5; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(cx + s * 18, ph * 0.36, 13, 10, 0, 0, Math.PI * 2); g.stroke(); } g.beginPath(); g.moveTo(cx - 5, ph * 0.355); g.lineTo(cx + 5, ph * 0.355); g.stroke();
+  for (const s of [-1, 1]) { E(cx + s * 18, ph * 0.365, 4, 3.5, '#3a2e26'); E(cx + s * 18 - 1, ph * 0.358, 1.3, 1.3, '#fff'); }
+  g.strokeStyle = '#c48a6e'; g.lineWidth = 2; g.beginPath(); g.moveTo(cx, ph * 0.37); g.quadraticCurveTo(cx - 6, ph * 0.43, cx + 1, ph * 0.445); g.stroke();
+  g.strokeStyle = '#a05a4a'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx - 16, ph * 0.49); g.quadraticCurveTo(cx, ph * 0.53, cx + 16, ph * 0.49); g.stroke();
+  g.strokeStyle = 'rgba(160,110,90,0.45)'; g.lineWidth = 1.5; for (const s of [-1, 1]) { g.beginPath(); g.moveTo(cx + s * 22, ph * 0.46); g.quadraticCurveTo(cx + s * 26, ph * 0.5, cx + s * 22, ph * 0.54); g.stroke(); g.beginPath(); g.moveTo(cx + s * 32, ph * 0.355); g.lineTo(cx + s * 38, ph * 0.345); g.stroke(); }
+  // a soft vignette, the caption on a cream strip
+  const v = g.createRadialGradient(cx, ph / 2, ph * 0.35, cx, ph / 2, ph * 0.75); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(40,24,10,0.35)'); g.fillStyle = v; g.fillRect(0, 0, w, ph);
+  g.fillStyle = '#fbf6ec'; g.fillRect(0, ph, w, h - ph); g.fillStyle = '#4a2a1a'; g.font = 'italic 17px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(caption, cx, ph + (h - ph) / 2, w - 12);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}

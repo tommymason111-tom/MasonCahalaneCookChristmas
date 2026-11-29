@@ -26,6 +26,7 @@ const PINE = 0xa0582a, PINED = 0x7a4020, BLACK = 0x161618, CONC = 0xa8a49c;
 
 export function buildGarden(C, H) {
   const { k, Q, fl, PI, R, polyFloor, wsign, loose } = C;
+  const fixed = (kind, name, mass, build) => build();      // (big and heavy things stay put: chairs, stools, the stepladder, planters, the BBQ...)
   const out = { activities: [] };
   const shade = (c, s) => new THREE.Color(c).multiplyScalar(s).getHex();
   const bush = (x, y, z, r, cols, n = 0, sy = 1) => { k.parts.push(part(new THREE.IcosahedronGeometry(r * 0.8, 1), shade(cols[0], 0.7), [x, y, z], [0, 0, 0], [1, sy, 1])); for (let i = 0, N = n || Math.round(30 * r * r + 10); i < N; i++) { const u = rnd() * 2 - 1, a = rnd() * PI * 2, s = Math.sqrt(1 - u * u), g = new THREE.IcosahedronGeometry(r * (0.2 + rnd() * 0.12), 0); g.rotateY(rnd() * 6); k.parts.push(part(g, shade(cols[Math.floor(rnd() * cols.length)], 0.85 + rnd() * 0.3), [x + Math.cos(a) * s * r, y + u * r * sy * 0.9, z + Math.sin(a) * s * r])); } };
@@ -76,11 +77,11 @@ export function buildGarden(C, H) {
   for (const z of [STEPS.z0 - 0.04, STEPS.z1 + 0.04]) { post(STEPS.x0, z); rail(STEPS.x0, z, DX1 - 0.05, z); }          // the railing down each side of the steps
   post(DX1 - 0.05, -15.72); rail(DX1 - 0.05, -15.72, DX1 - 0.05, GZ1);                                                   // ...and behind the swing seat
   // the steps' planters (zinc, tapered) with box cone topiary, the wrought-iron plant stand
-  for (const z of [STEPS.z0 + 0.26, STEPS.z1 - 0.26]) loose('furniture', 'a zinc planter', 14, () => { const x = -0.12, y = DECKH / 3;      // (on the steps, not into the deck's edge)
+  for (const z of [STEPS.z0 + 0.26, STEPS.z1 - 0.26]) fixed('furniture', 'a zinc planter', 14, () => { const x = -0.12, y = DECKH / 3;      // (on the steps, not into the deck's edge)
     { const g = new THREE.CylinderGeometry(0.2, 0.14, 0.45, 4); g.rotateY(PI / 4); k.parts.push(part(g, 0x9aa2a6, [x, y + 0.225, z])); } k.cyl(0.18, 0.18, 0.02, x, y + 0.44, z, 0x3a2a1a, 4);   // ON the steps, either side
     for (let i = 0; i < 6; i++) { const t = i / 6, r = 0.2 * (1 - t) + 0.04; bush(x, y + 0.55 + t * 0.7, z, r, [0x1e4a1e, 0x2a5a24, 0x24521e], 14, 0.9); }
     k.blockers.push({ x0: x - 0.2, x1: x + 0.2, z0: z - 0.2, z1: z + 0.2, y1: 1.3 }); });
-  loose('furniture', 'the plant stand', 6, () => { const x = XDK + 0.35, z = -11.0; for (let i = 0; i < 3; i++) k.cyl(0.18 - i * 0.04, 0.18 - i * 0.04, 0.012, x, DECKH + 0.25 + i * 0.3, z, 0x1a1a1a, 12); for (let i = 0; i < 3; i++) stick(k, new THREE.Vector3(x + Math.cos(i * 2.1) * 0.18, DECKH, z + Math.sin(i * 2.1) * 0.18), new THREE.Vector3(x + Math.cos(i * 2.1) * 0.06, DECKH + 0.85, z + Math.sin(i * 2.1) * 0.06), 0.008, 0.008, 0x1a1a1a, 4);
+  fixed('furniture', 'the plant stand', 6, () => { const x = XDK + 0.35, z = -11.0; for (let i = 0; i < 3; i++) k.cyl(0.18 - i * 0.04, 0.18 - i * 0.04, 0.012, x, DECKH + 0.25 + i * 0.3, z, 0x1a1a1a, 12); for (let i = 0; i < 3; i++) stick(k, new THREE.Vector3(x + Math.cos(i * 2.1) * 0.18, DECKH, z + Math.sin(i * 2.1) * 0.18), new THREE.Vector3(x + Math.cos(i * 2.1) * 0.06, DECKH + 0.85, z + Math.sin(i * 2.1) * 0.06), 0.008, 0.008, 0x1a1a1a, 4);
     k.cyl(0.1, 0.07, 0.12, x, DECKH + 0.92, z, 0x3a3a3a, 10); bush(x, DECKH + 1.05, z, 0.12, [0x2a5a24, 0x3a6a2a], 10); k.blockers.push({ x0: x - 0.2, x1: x + 0.2, z0: z - 0.2, z1: z + 0.2, y1: 1.1 }); });
   // THE GARDEN SWING: a 3-seat swing hammock (a charcoal steel A-frame with curved legs and splayed feet, a flat grey canopy with a
   // valance, the bench hung on four rods, three thick grey button-tufted cushions, armrests), where the plan has the swing chair; it sways
@@ -146,7 +147,7 @@ export function buildGarden(C, H) {
       bush(tx + 0.05, hh * 0.8, tz, 0.75, [0x3a5a28, 0x4a6a30, 0x2e4a22, 0x56703a], 46, 0.75); k.blockers.push({ x0: tx - 0.12, x1: tx + 0.12, z0: tz - 0.12, z1: tz + 0.12, y1: 2 }); } }
 
   // ======================================================== THE BBQ AREA (slabs, the BBQ under its black cover), trellis with jasmine
-  { const bx = 4.9, bz = -15.25; loose('furniture', 'the BBQ (under its cover)', 18, () => { k.box(0.9, 1.05, 0.6, bx, 0.55, bz, 0x1a1a1c); k.parts.push(part(new THREE.CylinderGeometry(0.3, 0.3, 0.9, 16, 1, false, 0, PI), 0x1e1e20, [bx, 1.05, bz], [0, 0, PI / 2]));
+  { const bx = 4.9, bz = -15.25; fixed('furniture', 'the BBQ (under its cover)', 18, () => { k.box(0.9, 1.05, 0.6, bx, 0.55, bz, 0x1a1a1c, { block: true, collide: true }); k.parts.push(part(new THREE.CylinderGeometry(0.3, 0.3, 0.9, 16, 1, false, 0, PI), 0x1e1e20, [bx, 1.05, bz], [0, 0, PI / 2]));
     for (let i = 0; i < 4; i++) k.box(0.92, 0.01, 0.005, bx, 0.3 + i * 0.2, bz + 0.302, 0x2a2a2c); k.label('BBQ (NOT TODAY. IT\'S DECEMBER, PAUL.)', 0.4, 0.1, [bx, 0.8, bz + 0.31], [0, 0, 0], { bg: '#1a1a1c', fg: '#e8e8e8', border: null, size: 44 }); for (let i = 0; i < 6; i++) { k.box(0.014, 0.85, 0.006, bx - 0.4 + i * 0.16, 0.5, bz + 0.304, 0x0e0e10); k.box(0.006, 0.85, 0.014, bx + (i < 3 ? -0.453 : 0.453), 0.5, bz - 0.2 + (i % 3) * 0.2, 0x0e0e10); } k.box(0.92, 0.03, 0.62, bx, 0.07, bz, 0x0e0e10); k.box(0.16, 0.06, 0.004, bx + 0.3, 0.98, bz + 0.305, 0xc8c8cc); for (const sx of [-1, 1]) { k.box(0.06, 0.12, 0.03, bx + sx * 0.3, 0.06, bz + 0.31, 0x1a1a1c); k.cyl(0.05, 0.05, 0.03, bx + sx * 0.38, 0.05, bz - 0.25, 0x2a2a2a, 10); } k.box(0.3, 0.025, 0.02, bx, 1.1, bz + 0.3, 0x2a2a2c); });
     const trellis = (x0, z0, x1, z1, h = 1.6, y0 = 0.25) => { const along = Math.abs(x1 - x0) > Math.abs(z1 - z0), L = along ? x1 - x0 : z1 - z0, n = Math.round(L / 0.15), fz = along ? z0 : x0;
       for (let i = 0; i <= n; i++) { const a = (along ? x0 : z0) + i * L / n; along ? k.box(0.02, h, 0.02, a, y0 + h / 2, fz + 0.04, 0xd8c8a8) : k.box(0.02, h, 0.02, fz - 0.04, y0 + h / 2, a, 0xd8c8a8); }
@@ -191,7 +192,7 @@ export function buildGarden(C, H) {
       for (const cx of [bx0 + 0.9, bx0 + 1.05]) loose('object', 'a clamp', 0.7, () => { k.box(0.02, 0.18, 0.14, cx, BH + 0.09, bz1 - 0.02, 0xc62828); k.box(0.02, 0.02, 0.14, cx, BH + 0.18, bz1 - 0.02, 0x2a2a2a); });   // clamps
       k.spawns.push(new THREE.Vector3(bx0 + 0.9, BH + 0.06, bz0 + 0.25)); }
     // the stepladder against the far wall, the tins of paint and creosote, a coil of hose, his old radio, a light
-    { const lx = x1 - T - 0.08; loose('furniture', 'the stepladder', 5, () => { for (const dz of [-0.2, 0.2]) stick(k, new THREE.Vector3(lx - 0.25, 0.02, -13.6 + dz), new THREE.Vector3(lx, 1.6, -13.6 + dz), 0.025, 0.02, 0xb8bcc0, 6); for (let i = 1; i < 5; i++) { k.box(0.07, 0.02, 0.4, lx - 0.25 + i * 0.05, i * 0.32, -13.6, 0xb8bcc0); k.box(0.07, 0.004, 0.36, lx - 0.25 + i * 0.05, i * 0.32 + 0.012, -13.6, 0x8a8e92); } k.box(0.12, 0.03, 0.4, lx - 0.02, 1.58, -13.6, 0x2a6ab8); });
+    { const lx = x1 - T - 0.08; fixed('furniture', 'the stepladder', 5, () => { for (const dz of [-0.2, 0.2]) stick(k, new THREE.Vector3(lx - 0.25, 0.02, -13.6 + dz), new THREE.Vector3(lx, 1.6, -13.6 + dz), 0.025, 0.02, 0xb8bcc0, 6); for (let i = 1; i < 5; i++) { k.box(0.07, 0.02, 0.4, lx - 0.25 + i * 0.05, i * 0.32, -13.6, 0xb8bcc0); k.box(0.07, 0.004, 0.36, lx - 0.25 + i * 0.05, i * 0.32 + 0.012, -13.6, 0x8a8e92); } k.box(0.12, 0.03, 0.4, lx - 0.02, 1.58, -13.6, 0x2a6ab8); });
       for (let i = 0; i < 5; i++) { const x = x1 - 0.25 - (i % 2) * 0.22, z = -13.1 - Math.floor(i / 2) * 0.0 - (i % 3) * 0.05; k.cyl(0.09, 0.09, 0.2, x - (i > 2 ? 0.5 : 0), 0.1, z, [0x6a3a1a, 0xf4f4f0, 0x2e5a3a, 0x5a3a1a, 0xf4f4f0][i], 12); }
       k.label('CREOSOTE', 0.14, 0.05, [x1 - 0.25, 0.12, -13.009], [0, 0, 0], { bg: '#5a3a1a', fg: '#ffd84a', border: null, size: 60 });
       k.blockers.push({ x0: x1 - 0.6, x1: x1 - T, z0: -13.9, z1: -12.95, y1: 0.6, soft: true });

@@ -359,6 +359,9 @@ export function buildTewkesRoad(scene) {
     A.radiators = (H.wallItems || []).filter(w => w.name === 'radiator').map(w => { const m = (w.a0 + w.a1) / 2, f = w.f + w.dir * 0.08; return { ...(w.ax === 'x' ? P(m, (w.y0 + w.y1) / 2, f) : P(f, (w.y0 + w.y1) / 2, m)), w: (w.a1 - w.a0) * SC, y0: w.y0, y1: w.y1, n: w.ax === 'x' ? { x: 0, z: w.dir } : { x: w.dir, z: 0 } }; });
     A.deck = { hangs: (G.hangs || []).map(h => P(...h)), x0: XDK * SC, x1: 0.04 * SC, z0: ZPN * SC, z1: ZN * SC, y: DECKH };
     A.neighbourGardens = [[-14, -13], [-11.5, -11], [-16, -14.5], [12, -13], [15.5, -11.5], [13.5, -14.8]].map(([x, z]) => P(x, 0, z)).filter(p => !(room.flingLane && p.z > room.flingLane.z0 - 1.6 && p.z < room.flingLane.z0 + 1.6 && p.x > 0));
+    // places the little details must leave alone: the back door's fly screen and the front door (world coordinates)
+    A.noDetail = [[D.back.a0 - 0.1, D.back.a1 + 0.1, ZN - 0.35, ZN + 0.35], [D.front.a0 - 0.1, D.front.a1 + 0.1, ZF - 0.35, ZF + 0.35]].map(([x0, x1, z0, z1]) => ({ x0: x0 * SC, x1: x1 * SC, z0: z0 * SC, z1: z1 * SC, y0: 0, y1: 2.2, why: 'a doorway' }));
+    for (const b of RM.noDetail || []) A.noDetail.push({ x0: b.x0 * SC, x1: b.x1 * SC, z0: b.z0 * SC, z1: b.z1 * SC, y0: b.y0, y1: b.y1, why: 'inside a fridge (it has real things in it)' });
     A.kettle = RM.kettleMesh ? looseList.find(e => e.mesh === RM.kettleMesh) || null : null; }
   room.loose = looseList;
   wireDoors(room, [...(H.doors || []), ...(RM.doors || []), ...(G.doors || [])]);

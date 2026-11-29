@@ -12,6 +12,7 @@ import { stick } from './tewkes_props.js';
 import { tileTex } from './kit.js';
 import { part } from '../geo.js';
 import { SwingDoor } from './sandybay_garden.js';
+import { houseDoor } from './tewkes_open.js';
 
 // a big heavy door: Sandy Bay's SwingDoor with its own (slower) speed, and a blocker that's there while it's shut and gone once it's open
 export class HeavyDoor extends SwingDoor {
@@ -130,11 +131,13 @@ export function buildHouse(C) {
   out.leaf = leaf;
   leaf(D.front.a1 - 0.03, iL(ZF, WT, -1) - 0.02, 0, -1, 0.88, { mat: new THREE.MeshLambertMaterial({ color: 0x6a6e74 }), col: 0x5a5e64, lever: false });   // the grey composite front door (its glass panel added outside)
   // (the living room's door from the hall came off: it was in the way. Just the frame now)
-  leaf(iL(XHE, IT, 1) + 0.02, D.bath.a0 + 0.04, 1, 0, 0.82);
-  out.bed2Door = leaf(D.bed2.a0 + 0.04, iL(ZH, IT, -1) - 0.02, 0, -1, 0.82);
-  leaf(iL(LW, IT, -1) - 0.02, D.study.a0 + 0.04, -1, 0, 0.82);
-  leaf(iL(XWC, IT, -1) - 0.02, D.ens.a0 + 0.04, -1, 0, 0.82);
-  leaf(D.box.a0 + 0.04, iL(ZDU, IT, 1) + 0.02, 0, 1, 0.82);
+  // the room doors open and shut now (they start open against the wall, as they always stood): tap one, or grab its lever in VR
+  const DW = (o) => o.a1 - o.a0 - 0.08, hd = (name, hx, hz, open, shut, w) => { (out.doors = out.doors || []).push(houseDoor(C.scene, { name, hinge: [hx, 0.01, hz], open, shut, w })); return { x: hx + open[0] * w / 2, z: hz + open[1] * w / 2, nx: -open[1], nz: open[0], ry: Math.atan2(-open[1], open[0]) }; };
+  hd('the bathroom door', iL(XHE, IT, 1) + 0.02, D.bath.a0 + 0.04, [1, 0], [0, 1], DW(D.bath));
+  out.bed2Door = hd('the spare room door', D.bed2.a0 + 0.04, iL(ZH, IT, -1) - 0.02, [0, -1], [1, 0], DW(D.bed2));
+  hd("Grandad's office door", iL(LW, IT, -1) - 0.02, D.study.a0 + 0.04, [-1, 0], [0, 1], DW(D.study));
+  hd('the en-suite door', iL(XWC, IT, -1) - 0.02, D.ens.a0 + 0.04, [-1, 0], [0, 1], DW(D.ens));
+  hd('the box room door', D.box.a0 + 0.04, iL(ZDU, IT, 1) + 0.02, [0, 1], [1, 0], DW(D.box));
   // the GLAZED SCREEN between the dining room and the garden room: white uPVC, full-height glass either side with cream vertical
   // blinds over each pane, and a pair of glazed doors in the middle, both open into the garden room
   { const z = ZDN, Y1 = 2.1, x0 = W + 0.07, x1 = XDK - 0.07, P = (a, b) => { const n = Math.max(1, Math.round((b - a) / 0.7)), w = (b - a) / n;
@@ -172,7 +175,7 @@ export function buildHouse(C) {
   };
   out.window = window_;
   window_(WIN.liv, { inside: -1, col: ANTH, front: true, blinds: 0.35 }); window_(WIN.bath, { inside: -1, col: ANTH, front: true, blinds: 0.6 }); window_(WIN.study, { inside: -1, col: ANTH, front: true, blinds: 0.25 });
-  window_(WIN.sink, { inside: 1, blinds: 0.45 }); window_(WIN.ens, { inside: 1, frost: true, blinds: 0 }); window_(WIN.nan, { inside: 1, blinds: 0.42 });      // (half up: Nan's photos on the sill show) window_(WIN.bed2, { inside: -1, blinds: 0.95 });
+  window_(WIN.sink, { inside: 1, blinds: 0.45 }); window_(WIN.ens, { inside: 1, frost: true, blinds: 0 }); window_(WIN.nan, { inside: 1, blinds: 0.42 }); window_(WIN.bed2, { inside: -1, blinds: 0.95 });      // (Nan's blind half up: her photos on the sill show)
   // a single white panel radiator under a window (or on a wall): axis/f the wall face, dir into the room, a = the middle along it
   out.wallItems = [];
   const radiator = (axis, f, dir, a, w = 1.0, h = 0.5, y0 = 0.15) => { out.wallItems.push({ name: 'radiator', ax: axis, f, dir, a0: a - w / 2, a1: a + w / 2, y0, y1: y0 + h }); const P = (o) => axis === 'x' ? [a, y0 + h / 2, f + dir * o] : [f + dir * o, y0 + h / 2, a];
@@ -297,6 +300,7 @@ export function buildHouse(C) {
           for (const sd of [-1, 1]) { add(new THREE.BoxGeometry(0.16, 0.035, 0.03), 0x2a2a2a, [w - 0.12, 1.05, sd * 0.05]); add(new THREE.BoxGeometry(0.03, 0.08, 0.03), 0x2a2a2a, [w - 0.06, 1.05, sd * 0.045]); }
           for (const y of [0.4, hh - 0.4]) add(new THREE.BoxGeometry(0.3, 0.04, 0.08), 0x2a2a2a, [0.15, y, 0]); } }));
       C.k.box(0.16, DECKH, w, XDK, DECKH / 2, (GD0 + GD1) / 2, 0xd8dcdc); C.k.box(0.16, 0.15, w + 0.14, XDK, H - 0.075, (GD0 + GD1) / 2, 0xeceeee);   // the sill (the deck's height) and the head over it
+      { const gd = out.doors[out.doors.length - 1]; gd.target = gd.angle = gd.openA; gd.group.rotation.y = gd.angle; gd.sync(); }      // (it starts open, back against the fence)
       out.bigDoor = { hinge: [XDK + 0.075, GD0], w }; }
     out.gardenRoom = { x0: W, x1: XDK, z0: ZPN, z1: ZDN, H }; }
   return out;
