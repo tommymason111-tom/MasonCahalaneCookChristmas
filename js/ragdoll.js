@@ -229,6 +229,7 @@ export class Ragdoll {
     this.softShoulders = !!bodyOpts.softShoulders;
     this.neckR = bodyOpts.neckR || 0;
     this.rigid = !!bodyOpts.rigid; this.armFix = !!bodyOpts.armFix; this.smooth = bodyOpts.smooth || 0; this.noCut = !!bodyOpts.noCut;      // (noCut: nothing's cut apart at the seams: they bend (with smooth) instead of opening holes) this.hairTex = bodyOpts.hairTex || 0;      // (armFix: the arms' skin found by a cut inside the arm, not nearest bone: see the skinning)      // (every part a solid piece: see rigidify)
+    this.narrow = bodyOpts.narrow || null;
     this.skirt = bodyOpts.skirt || 0; this.skirtShin = bodyOpts.skirtShin || 0; this.skirtStiff = bodyOpts.skirtStiff; this.skirtTube = bodyOpts.skirtTube || 0; this.rigidFeet = !!bodyOpts.rigidFeet; this.doubleSide = !!bodyOpts.doubleSide;      // (skirtStiff: how much the legs swing it, 0..1)      // (a dress: its hem's height, a fraction of the person's: see the skinning)      // (arms-up scans: see the skinning)      // (scale the model to this height: see loadModel)
     this.parts = {};
     this.list = [];
@@ -417,6 +418,18 @@ export class Ragdoll {
         if (y > 0.7 && y < 0.79 && Math.abs(x) < 0.08 * hh) { z0 = Math.min(z0, pa.getZ(i)); z1 = Math.max(z1, pa.getZ(i)); } }
       cx = cn ? cx / cn : (b0.min.x + b0.max.x) / 2; const cz = z1 > z0 ? (z0 + z1) / 2 : (b0.min.z + b0.max.z) / 2;
       geo.translate(-cx, -b0.min.y, -cz); geo.scale(k0, k0, k0); }
+    // LEGS BROUGHT TOGETHER (modelBody.narrow: { kneeX, ankX, hipY, kneeY }, the scan's own leg line in metres): a scan stood with
+    // its feet wide apart is reshaped once, here, into legs straight down under the hips (the bind marks give where they end up).
+    // Each leg (and whatever's outside it) slides in by how far its line comes in at that height; the gap between the legs
+    // (a dress's middle) closes up with it. The feet keep their shape: they only slide
+    if (this.narrow) { const N = this.narrow, pa = geo.attributes.position, uL = this.defs.find(d => d.name === 'uLegL'), lL = this.defs.find(d => d.name === 'lLegL');
+      const line = (y, hx, kx, ax, hy, ky, ay) => y >= hy ? hx : y >= ky ? kx + (hx - kx) * (y - ky) / (hy - ky) : y >= ay ? ax + (kx - ax) * (y - ay) / (ky - ay) : ax;
+      const hy = uL.a.y, ky = lL.a.y, ay = lL.b.y, legR = 0.055 * this.height / 1.68;
+      for (let i = 0; i < pa.count; i++) { const y = pa.getY(i); if (y >= hy) continue; const x = pa.getX(i), ax = Math.abs(x), sg = Math.sign(x) || 1;
+        const from = line(y, Math.abs(uL.a.x), N.kneeX, N.ankX, hy, ky, ay), to = line(y, Math.abs(uL.a.x), Math.abs(lL.a.x), Math.abs(lL.b.x), hy, ky, ay), D = from - to; if (D <= 0) continue;
+        const inner = Math.max(0.005, from - legR);
+        pa.setX(i, ax >= inner ? x - sg * D : x * Math.max(0.05, (inner - D) / inner)); }
+      pa.needsUpdate = true; }
     if (!geo.attributes.normal) geo.computeVertexNormals();
     }
     const old = src.material;

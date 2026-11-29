@@ -49,9 +49,10 @@ export function sitLegs(c, info, t) {
   r.aim('uLegL', out, -drop, 1); r.aim('uLegR', -out, -drop, 1);
   r.aim('lLegL', 0.02, sy, sz); r.aim('lLegR', -0.02, sy, sz * (c.rp && c.rp.kind === 'kid' ? 0.9 : 1));
   r.pose.pelvis.identity();
-  let back = -0.045 * k - (P.pelvis.def.center.z || 0);
+  // (sat right back in it: a sofa or an armchair (nothing in front) deeper than a dining chair, the back of the hips against the backrest)
+  let back = (info.table ? -0.045 : -0.1) * k - (P.pelvis.def.center.z || 0);
   // (knees past the seat's front edge: sat further forward if they wouldn't be, up to 18 cm)
-  if (info.front) { const kneeZ = (ul.a.z || 0) + back + thighLen / n; if (kneeZ < info.front + 0.06 * k) back += Math.min(0.18, info.front + 0.06 * k - kneeZ); }
+  if (info.front) { const kneeZ = (ul.a.z || 0) + back + thighLen / n; if (kneeZ < info.front + 0.06 * k) back += Math.min(0.04, info.front + 0.06 * k - kneeZ); }
   return { bob: hipY - ul.a.y - 0.02, back };      // (sat back in the seat; a model whose hips aren't over its feet is put right)
 }
 

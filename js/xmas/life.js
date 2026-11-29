@@ -33,7 +33,7 @@ export class Life {
     const nav = room.nav;
     this.spots = nav ? nav.sampleSpots(80, 1.3).filter(s => ok(s.x, s.y)) : [];
     if (this.spots.length < 6) this.spots = (room.tommySpots || []).filter(s => ok(s.x, s.y));
-    this.seats = (room.seats || []).filter(s => ok(s.x, s.z)).map(s => ({ ...s, who: null }));
+    this.seats = (room.seats || []).filter(s => ok(s.x, s.z)); for (const s of this.seats) s.who = null;      // (the level's own seat objects: one that moves (the swing) carries whoever's on it)
     for (const c of g.cast) this.attach(c);
   }
   allowed(x, z) { if (!this.zones.length) return true; for (const z0 of this.zones) if (x > z0.x0 && x < z0.x1 && z > z0.z0 && z < z0.z1) return true; return false; }

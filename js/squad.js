@@ -644,7 +644,7 @@ export class SquadMember extends Character {
   sitPose(t = this.t) {
     const r = this.rag, info = this.seatHere(), legs = sitLegs(this, info, t);
     r.bob = legs.bob; r.shiftZ = legs.back;
-    r.pose.chest.setFromAxisAngle(_lx, info.table ? 0.06 : -0.04);
+    r.pose.chest.setFromAxisAngle(_lx, info.table ? 0.06 : -0.12);      // (at a table, leaning in; on a sofa, leaning back on it)
     this.seatArmsAt = seatArms(this, info, legs.bob + r.parts.uLegL.def.a.y + 0.02);
   }
   // after the pose for this frame: everything eased (see seating.js smoothPose): quickly while stood or sat about,
@@ -660,6 +660,9 @@ export class SquadMember extends Character {
     else this._smooth = null;
     if (this.stick) this.stick.arm(dt);      // (the hand on the stick's handle, over whatever else the arm was doing)
     if (this.def && this.def.lowArms && this.rag.mode !== 'ragdoll') this.capArms();
+    // sat down: kept exactly on the seat, every frame, whatever else moved them (a seat that moves, a nudge, a skipped frame)
+    const st = this.seated && !this.glide && !this.down && this.rag.mode === 'anim' && this.life && this.life.seat;
+    if (st && this.life.sat !== false) { const rt = this.rag.root, d = Math.hypot(rt.x - st.x, rt.z - st.z); if (d > 0.002 && d < 0.6) { rt.x = st.x; rt.z = st.z; } }
   }
   // the older scans (modelBody marks from the Boxing Day quiz) can't take an arm right up over the head: whatever pose this frame
   // asked for (an emote, a game's animation, a grab's flailing while animated), the elbow is kept down, the forearm still up
