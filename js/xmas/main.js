@@ -85,6 +85,11 @@ room.start = room.start || { x: 0, z: 0, yaw: 0 };
 const player = new Player(renderer, scene, camera);
 player.rig.position.set(room.start.x, 0, room.start.z);
 player.rig.rotation.y = room.start.yaw;
+// your eyes at your own height (on a screen: the headset sets its own): the character's height less ~11 cm (Tommy 1.68 -> 1.57,
+// Jimmy 1.88 -> 1.77), standing on the floor where you start (a raised floor counts)
+const EYE = ((FAMILY[ME] && ((FAMILY[ME].modelBody && FAMILY[ME].modelBody.h) || FAMILY[ME].h)) || 1.68) - 0.11;
+player.eyeH = EYE;
+{ const f0 = room.floorAt ? room.floorAt(room.start.x, room.start.z) || 0 : 0; player.rig.position.y = f0; player.floorY = f0; }
 const items = new ItemManager(scene, room);
 { const before = scene.onBeforeRender; scene.onBeforeRender = function (r, sc, cam, ...a) { if (before) before.call(this, r, sc, cam, ...a); try { items.syncDraw(cam); } catch (e) {} }; }
 player.items = items;
@@ -494,7 +499,7 @@ function restartInPlace() {
   // you: back at the door, nothing in your hands
   player.flatDrop && player.flatDrop(); if (carrier && carrier.who) carrier.drop(); if (loose && loose.held) loose.drop(); if (player.seated) player.standUp();
   player.knock = null; player.throwAnim = null; player.clearEffects && player.clearEffects();
-  player.rig.position.set(room.start.x, 0, room.start.z); player.rig.rotation.set(0, room.start.yaw, 0); player.flatYaw = 0; player.flatPitch = -0.22; player.floorY = 0; player.sitY = 0;
+  { const f0 = room.floorAt ? room.floorAt(room.start.x, room.start.z) || 0 : 0; player.rig.position.set(room.start.x, f0, room.start.z); player.floorY = f0; } player.rig.rotation.set(0, room.start.yaw, 0); player.flatYaw = 0; player.flatPitch = -0.22; player.sitY = 0;
   // the food: all put out fresh
   for (const it of items.items.slice()) if (!it.heldBy) items.remove(it); items.respawnQueue.length = 0; spreadFood();
   // everyone: on their feet, back about the house
@@ -576,7 +581,7 @@ function frame(simDt) {
   // waiting on the ready screen: a slow look round the house
   if (!xr && !player.flatMode && simDt == null) {
     menuT -= dt; const sp = room.tommySpots || [];
-    if (menuT <= 0 && sp.length) { menuT = 6; menuSpot = (menuSpot + 7) % sp.length; const s = sp[menuSpot]; menuCam.position.set(s.x, 1.6, s.y); menuCam.userData.yaw = Math.random() * 6.28; }
+    if (menuT <= 0 && sp.length) { menuT = 6; menuSpot = (menuSpot + 7) % sp.length; const s = sp[menuSpot]; menuCam.position.set(s.x, (room.floorAt ? room.floorAt(s.x, s.y) || 0 : 0) + EYE, s.y); menuCam.userData.yaw = Math.random() * 6.28; }      // (eye height, on whatever floor's there)
     menuCam.userData.yaw = (menuCam.userData.yaw || 0) + dt * 0.08; menuCam.rotation.set(-0.1, menuCam.userData.yaw, 0, 'YXZ');
     if (menuCam.aspect !== camera.aspect) { menuCam.aspect = camera.aspect; menuCam.fov = camera.fov; menuCam.updateProjectionMatrix(); }
     room.camera = menuCam; room.update && room.update(dt); room.camera = camera;
