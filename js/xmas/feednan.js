@@ -273,6 +273,10 @@ export function spotBlocked(game, p, r, self = null, food = true) {
 export function guardSpawns(game) {
   const items = game.items, room = game.room; if (items.__nhGuard) return; items.__nhGuard = true;
   const orig = items.spawn.bind(items);
+  // a drink that lives in a fridge comes back in its fridge (on one of its own spots, once one's free), never on a table
+  const fridgeIds = new Set((room.fixedSpawns || []).map(f => f.id)), origQ = items.queueRespawn.bind(items);
+  items.__nhFridgeQ = [];
+  items.queueRespawn = (type, delay = items.respawnDelay) => { if (fridgeIds.has(type) && FOODS[type] && FOODS[type].drink) items.__nhFridgeQ.push({ type, t: delay ?? 6 }); else origQ(type, delay); };
   items.spawn = (type, pos, vel = null, v = null) => {
     const it = orig(type, pos, vel, v); if (vel || !it || game.__nhNoGuard) return it;
     it.nhSpot = room.spawns && room.spawns.includes(pos) ? pos : null; it.nhFromY = it.pos.y;      // (where it was put: if it ends up well below that, the spot's no good: rescueFood)
@@ -306,6 +310,12 @@ export function itemReachable(room, it) {
 // every couple of seconds (main.js, every game): anything lying somewhere you can't get to (under the house, behind
 // the units, on top of a wardrobe) goes back on a proper spot
 export function rescueFood(game, dt) {
+  // fridge drinks waiting to come back: on a free spot of their own fridge
+  const fq = game.items.__nhFridgeQ;
+  if (fq && fq.length) for (let i = fq.length - 1; i >= 0; i--) { const q = fq[i]; if ((q.t -= dt) > 0) continue;
+    const spots = (game.room.fixedSpawns || []).filter(f => f.id === q.type && !game.items.items.some(o => !o.dead && o.pos.distanceTo(f.pos) < 0.08));
+    if (!spots.length) { q.t = 3; continue; }      // (the fridge is full of them: it waits)
+    fq.splice(i, 1); game.items.spawn(q.type, pick(spots).pos.clone()); }
   const s = game.__nhRescue || (game.__nhRescue = { t: 2 }); if ((s.t -= dt) > 0) return 0; s.t = 2;
   const items = game.items, room = game.room; if (!room.spawns || !room.spawns.length) return 0;
   let n = 0;
