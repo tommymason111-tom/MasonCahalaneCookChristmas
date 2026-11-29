@@ -34,6 +34,7 @@ const H = { tommy: 1.68, paul: 1.70, karen: 1.70, charli: 1.68, lisa: 1.70, mich
 export const FAMILY = {
   tommy: {
     name: 'Tommy', role: "Karen and Paul's son · marketing in London", team: 'mason', color: '#3a7bd5', voicePitch: 1.0, emoji: '😎',
+    lowArms: true,      // (no arm right up over the head: squad.js capArms)
     model: './assets/family/tommy.glb', modelBody: { h: H.tommy, fit: true, smooth: 8, softShoulders: true, bind: bindFromMarks(H.tommy, { sh: [0.102, 0.842], el: [0.233, 0.885], ha: [0.199, 1.036] }) },      // (his scan from the Boxing Day quiz: arms raised; marks from its glbrig.js)
     blurb: 'Works in marketing in London. Thinks he could rebrand Christmas. Going out with Tasha (Nan wants to know when he\'s marrying her).',
     banks: {
@@ -52,6 +53,7 @@ export const FAMILY = {
   },
   charli: {
     name: 'Charli', role: "Tommy's sister · insurance in London", team: 'mason', color: '#e05a9a', voicePitch: 1.25, emoji: '📱',
+    lowArms: true,      // (no arm right up over the head: squad.js capArms)
     model: './assets/family/charli.glb', modelBody: { h: H.charli, fit: true, doubleSide: true, armFix: true, smooth: 3, hairTex: 0.22, bind: bindFromMarks(H.charli, { sh: [0.109, 0.830, -0.02], el: [0.120, 0.654, -0.033], ha: [0.125, 0.511, 0.005] }, { girth: 0.92 }) },
     blurb: 'Works in insurance in London and is always off travelling somewhere new (once on a girls\' trip with twelve women she\'d never met). Once fell asleep on the train and woke up in Shoeburyness.',
     banks: {
@@ -66,6 +68,7 @@ export const FAMILY = {
   },
   karen: {
     name: 'Karen', role: "Joan's daughter · Tommy and Charli's mum", team: 'mason', color: '#a8325a', voicePitch: 1.05, emoji: '🍷',
+    lowArms: true,      // (no arm right up over the head: squad.js capArms)
     model: './assets/family/karen.glb', modelBody: { h: H.karen, fit: true, armFix: true, smooth: 3, bind: bindFromMarks(H.karen, { sh: [0.109, 0.814, 0], el: [0.122, 0.825, 0.142], ha: [0.140, 0.857, 0.262] }) },
     blurb: "Lisa's sister and Joan's daughter. Very, very tidy: coasters, cushions, a wipe for everything. Cleans for people as her job, then comes home and cleans her own.",
     banks: {
@@ -80,6 +83,7 @@ export const FAMILY = {
   },
   paul: {
     name: 'Paul', role: "Karen's husband · Tommy and Charli's dad", team: 'mason', color: '#c0392b', voicePitch: 0.6, emoji: '🙋', heavy: true,
+    lowArms: true,      // (no arm right up over the head: squad.js capArms)
     model: './assets/family/paul.glb', modelBody: { h: H.paul, fit: true, smooth: 3, girth: 1.25, bind: bindFromMarks(H.paul, { sh: [0.14, 0.80], el: [0.31, 0.807], ha: [0.495, 0.81] }, { girth: 1.2, hipX: 0.062 }) },
     blurb: "Fixes everything, on the cheap: gaffer tape, a paperclip, a fiver off Marketplace. Never buys new, loves a bargain, and works for BT (have you tried turning it off and on again?). Argues about everything, too.",
     banks: {

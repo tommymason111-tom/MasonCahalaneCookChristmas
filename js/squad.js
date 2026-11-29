@@ -602,6 +602,7 @@ const SAT_ACTS = new Set(['phone', 'drink', 'chat', 'watch', 'waiter']);
 // ---------------------------------------------------------------------------
 // A squad member
 // ---------------------------------------------------------------------------
+const _cv = new THREE.Vector3(), _cv2 = new THREE.Vector3(), _cq = new THREE.Quaternion();
 export class SquadMember extends Character {
   constructor(scene, room, physics, id, spawn, game) {
     const def = SQUAD[id];
@@ -658,6 +659,16 @@ export class SquadMember extends Character {
     if (this.state === 'idle' || this.state === 'enter' || (this.state === 'walk' && easing)) smoothPose(this, dt, easing ? 6 : (this.clip ? 16 : 12));
     else this._smooth = null;
     if (this.stick) this.stick.arm(dt);      // (the hand on the stick's handle, over whatever else the arm was doing)
+    if (this.def && this.def.lowArms && this.rag.mode !== 'ragdoll') this.capArms();
+  }
+  // the older scans (modelBody marks from the Boxing Day quiz) can't take an arm right up over the head: whatever pose this frame
+  // asked for (an emote, a game's animation, a grab's flailing while animated), the elbow is kept down, the forearm still up
+  capArms() {
+    const r = this.rag;
+    for (const sd of ['L', 'R']) { const n = 'uArm' + sd, d = _cv.copy(r.parts[n].def.dir).applyQuaternion(r.pose[n]); if (d.y <= -0.1) continue;
+      const g = sd === 'L' ? 1 : -1, k = Math.min(1, (d.y + 0.1) / 0.25), ln = 'lArm' + sd, up = _cv2.copy(r.parts[ln].def.dir).applyQuaternion(r.pose[ln]).y > -0.2;
+      _cq.copy(r.pose[n]); r.aim(n, g * 0.22, -0.9, 0.38); r.pose[n].copy(_cq.slerp(r.pose[n], k));
+      if (up) { _cq.copy(r.pose[ln]); r.aim(ln, g * 0.12, 0.85, 0.5); r.pose[ln].copy(_cq.slerp(r.pose[ln], k)); } }
   }
   // bending down to something on the floor (Lisa to kiss Teddy, Michael for his stick): stoopK 0..1, set by whoever
   // wants it (eased by them). The knees bend (gait.js crouchK), the back bends over, both hands reach down in front

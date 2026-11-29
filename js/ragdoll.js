@@ -543,10 +543,12 @@ export class Ragdoll {
         const ku = this.defs.findIndex(d => d.name === 'uArm' + S), kl = this.defs.findIndex(d => d.name === 'lArm' + S); if (ku < 0 || kl < 0) continue;
         const u = this.defs[ku], l = this.defs[kl], sx = S === 'L' ? 1 : -1, cut = Math.abs(u.a.x) - (this.armCut || 0.042) * kH, top = u.a.y + 0.05 * kH, bot = hipJointY + 0.03 * kH;
         for (let i = 0; i < n; i++) { _v.fromBufferAttribute(pos, i); if (_v.y > top || _v.x * sx <= 0.02 * kH) continue;
-          const b0 = this.defs[skinIndex[i * 4]]; if (b0 && (b0.name === 'head' || b0.name.includes('Leg'))) continue;
+          const b0 = this.defs[skinIndex[i * 4]]; if (b0 && b0.name === 'head') continue;
+          if (b0 && b0.name.includes('Leg') && _v.distanceTo(l.b) >= 0.16 * kH) continue;
           const du = segDist(_v, u.a, u.b), dl = segDist(_v, l.a, l.b), dm = Math.min(du, dl);
           const side = _v.x * sx > cut && _v.y > bot && dm < 0.072 * kH, ahead = _v.z > front + 0.02 * kH && dm < 0.07 * kH;
-          if (!(side || ahead || (b0 && b0.name.includes('Arm')))) continue;
+          const hand = _v.distanceTo(l.b) < 0.16 * kH && _v.y < l.b.y + 0.04 * kH && (_v.x * sx > Math.abs(l.b.x) - 0.05 * kH);      // (the hand, held against the hip or thigh in the scan: all of it's the arm's)
+          if (!(side || ahead || hand || (b0 && b0.name.includes('Arm')))) continue;
           const k = du <= dl ? ku : kl; skinIndex[i * 4] = k; skinWeight[i * 4] = 1; for (let j = 1; j < 4; j++) { skinIndex[i * 4 + j] = 0; skinWeight[i * 4 + j] = 0; } }
       }
       // (long hair hanging down over the shoulders and the arms (modelBody.hairTex): told apart from the sleeve by its colour in
