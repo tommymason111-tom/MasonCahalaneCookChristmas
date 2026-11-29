@@ -83,6 +83,11 @@ export function initDetails(game) {
   const api = {
     D, get skipped() { return D.skipped; }, get placed() { return D.placed; }, get ready() { return !!D.done; },
     finish() { while (work(1e6)) {} },
+    // built on the loading screen (main.js): a slice of work, then a frame for the loading screen, until it's all done.
+    // progress(k) is told how far through it is (0..1, by the jobs left)
+    async buildAsync(slice = 28, pause = () => new Promise(r => setTimeout(r, 0)), progress = null) {
+      let most = 1; while (work(slice)) { most = Math.max(most, jobs.length); if (progress) try { progress(1 - jobs.length / most); } catch (e) {} await pause(); }
+      if (progress) try { progress(1); } catch (e) {} },
     workMs: () => D.workMs,
     update(dt) {
       if (!D.done) { work(D.t < 1.5 ? 2 : 6); }

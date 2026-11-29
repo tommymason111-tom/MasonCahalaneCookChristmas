@@ -49,14 +49,27 @@ const curl = (rag, side, k) => { const hp = rag.handPose && rag.handPose['lArm' 
 // an arm left loose by the side, a little bent
 function relaxed(rag, side, j = 0) { const s = side === 'L' ? 1 : -1; rag.aim('uArm' + side, s * (0.12 + j * 0.05), -1, 0.04); rag.aim('lArm' + side, s * 0.06, -1, 0.2 + j * 0.1); curl(rag, side, 0.25); }
 
-export async function paintPhotos(renderer, slots) {
+// opts.rags: { model url: a Ragdoll that's already loaded } (main.js lends the family's own, so nobody's model is skinned a
+// second time just for the photos: that used to be a second full load of everyone, in the first seconds of play). Each one
+// lent is stood in the studio for its photos, then put back exactly where and how it was. opts.pause: awaited between photos
+export async function paintPhotos(renderer, slots, opts = {}) {
+  const lent = opts.rags || {}, borrowed = new Map(), pause = opts.pause || (() => new Promise(r => setTimeout(r, 0)));
   const [{ Ragdoll, FLOOR }, { SQUAD }, CANNON] = await Promise.all([import('./ragdoll.js'), import('./squad.js'), import('cannon-es')]);
   const physics = { world: new CANNON.World(), STEP: 1 / 60 };
   const scene = new THREE.Scene();
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8a7a6a, 2.1)); const key = new THREE.DirectionalLight(0xfff4e8, 1.7); key.position.set(-1.5, 2.5, 4); scene.add(key); const rim = new THREE.DirectionalLight(0xdde8ff, 0.6); rim.position.set(2, 2, -2); scene.add(rim);
   const props = new THREE.Group(); scene.add(props);
   const defOf = (url) => Object.values(SQUAD).find(d => d.model === url);
-  const rags = {}, getRag = (url) => rags[url] || (rags[url] = (async () => { const def = defOf(url); if (!def) return null; const r = new Ragdoll(scene, physics, def.modelBody); await r.loadModel(def.model); if (def.shoes) r.wearShoes(def.shoes); r.group.visible = false; return r; })().catch(() => null));
+  const borrow = (r) => { if (borrowed.has(r)) return r; const hp = {}; for (const sd of ['L', 'R']) { const h = r.handPose && r.handPose['lArm' + sd]; if (h) hp[sd] = { curl: h.curl, mid: h.mid }; }
+    borrowed.set(r, { parent: r.group.parent, visible: r.group.visible, root: r.root.clone(), yaw: r.yaw, bob: r.bob, shiftZ: r.shiftZ, swayX: r.swayX, mode: r.mode, hp,
+      pose: Object.fromEntries(Object.entries(r.pose).map(([k, q]) => [k, q.clone()])), constrain: r.constrain, legIK: r.legIK, fc: r.mesh ? r.mesh.frustumCulled : false });
+    r.constrain = null; r.legIK = null;      // (no walls or planted feet in the studio)
+    if (r.mode !== 'anim') r.setMode('anim'); scene.add(r.group); r.group.visible = false; return r; };
+  const giveBack = (r, b) => { for (const k in b.pose) r.pose[k].copy(b.pose[k]); for (const sd in b.hp) { const h = r.handPose['lArm' + sd]; h.curl = b.hp[sd].curl; h.mid = b.hp[sd].mid; }
+    r.constrain = b.constrain; r.legIK = b.legIK; r.bob = b.bob; r.shiftZ = b.shiftZ; r.swayX = b.swayX; if (r.mesh) r.mesh.frustumCulled = b.fc;
+    if (b.parent) b.parent.add(r.group); r.group.visible = b.visible; r.placeAt(b.root.x, b.root.z, b.yaw); r.sync(); };
+  const rags = {}, getRag = (url) => rags[url] || (rags[url] = (async () => { if (lent[url] && lent[url].modelLoaded) return borrow(lent[url]);
+    const def = defOf(url); if (!def) return null; const r = new Ragdoll(scene, physics, def.modelBody); await r.loadModel(def.model); if (def.shoes) r.wearShoes(def.shoes); r.group.visible = false; return r; })().catch(() => null));
   const floorWas = FLOOR.at; FLOOR.at = null;
   try {
     for (const s of slots) {
@@ -132,9 +145,12 @@ export async function paintPhotos(renderer, slots) {
       const rt = new THREE.WebGLRenderTarget(W, ph); rt.texture.colorSpace = THREE.SRGBColorSpace;
       const prevRT = renderer.getRenderTarget(), prevXR = renderer.xr.enabled, prevC = new THREE.Color(), prevA = renderer.getClearAlpha(); renderer.getClearColor(prevC);
       renderer.xr.enabled = false; renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, cam);
-      const px = new Uint8Array(W * ph * 4); renderer.readRenderTargetPixels(rt, 0, 0, W, ph, px);
-      renderer.setRenderTarget(prevRT); renderer.setClearColor(prevC, prevA); renderer.xr.enabled = prevXR; rt.dispose();
+      renderer.setRenderTarget(prevRT); renderer.setClearColor(prevC, prevA); renderer.xr.enabled = prevXR;
       for (const p of list) p.r.group.visible = false;
+      // read back without stalling: the graphics chip finishes the photo while the page carries on (a plain read waits for it)
+      const px = new Uint8Array(W * ph * 4);
+      try { await renderer.readRenderTargetPixelsAsync(rt, 0, 0, W, ph, px); } catch (e) { renderer.readRenderTargetPixels(rt, 0, 0, W, ph, px); }
+      rt.dispose();
       const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = ph; const tg = tmp.getContext('2d'), img = tg.createImageData(W, ph);
       for (let y = 0; y < ph; y++) img.data.set(px.subarray((ph - 1 - y) * W * 4, (ph - y) * W * 4), y * W * 4);   // (flip it the right way up)
       tg.putImageData(img, 0, 0);
@@ -143,11 +159,13 @@ export async function paintPhotos(renderer, slots) {
       g.fillStyle = 'rgba(255,230,190,0.08)'; g.fillRect(0, 0, W, ph);                           // a warm old-photo tint
       g.fillStyle = '#f4f2ec'; g.fillRect(0, ph, W, 26); g.fillStyle = '#3a3a3a'; g.font = 'italic 15px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s.caption, W / 2, Hh - 13, W - 10);
       s.tex.needsUpdate = true; if (s.onPaint) s.onPaint(s);
-      await new Promise(r => setTimeout(r, 0));      // (one photo at a time: the game keeps running)
+      await pause();      // (one photo at a time: the loading screen keeps moving)
     }
   } finally {
     FLOOR.at = floorWas;
-    for (const k of Object.keys(rags)) { const r = await rags[k]; if (r) { r.dispose(); if (r.mesh) { r.mesh.geometry.dispose(); } } }
+    for (const k of Object.keys(rags)) { const r = await rags[k]; if (!r) continue; const b = borrowed.get(r);
+      if (b) { try { giveBack(r, b); } catch (e) { console.warn('photos: give back', e); } continue; }      // (one of the family's own: back where they were)
+      r.dispose(); if (r.mesh) { r.mesh.geometry.dispose(); } }
     while (props.children.length) { const m = props.children[0]; m.geometry.dispose(); m.material.dispose(); props.remove(m); }
   }
 }

@@ -33,7 +33,14 @@ addChristmasFood();
 // the family join the squad list, so they're built exactly like Ronnie Simulator's characters
 for (const id of FAMILY_IDS) { const f = FAMILY[id]; SQUAD[id] = { ...f, look: { skin: 0xf1c3a5, top: 0xaa2222, bottom: 0x222233, prop: f.prop }, body: { h: f.h }, title: '', fail: '' }; }
 
+// FASTER START: everyone's model starts downloading (and unpacking) while you're still on the menu, not after LET'S GO
+// (yours too: you're in the photos on the walls). fetchModel keeps each one, so nothing's fetched twice
+const PREFETCH = setTimeout(() => { for (const id of FAMILY_IDS) fetchModel(FAMILY[id].model).catch(() => {}); }, 250);      // (once the title's drawn)
 const SEL = await window.xmasMenu;      // { me, place, mode }
+clearTimeout(PREFETCH);
+// LOADING TIMES: each step's start is marked (performance.mark 'xm:<step>'), so XM.loadTimes() says where the time went
+const PM = (n) => { try { performance.mark('xm:' + n); } catch (e) {} };
+PM('menu-done');
 if (SEL.me === 'joan' && SEL.mode === 'hangry') SEL.mode = 'roam';      // (Nan can't feed herself. Well, she can. That's the problem.)
 const ME = SEL.me;
 const lp = (p) => window.__lp && window.__lp(p);
@@ -43,6 +50,7 @@ const MODEL_URLS = FAMILY_IDS.filter(id => id !== ME).map(id => FAMILY[id].model
 let modelsIn = 0;
 const MODEL_LOAD = Promise.allSettled(MODEL_URLS.map(u => fetchModel(u).finally(() => lp(4 + 46 * (++modelsIn / MODEL_URLS.length)))));      // (4 -> 50%: each person's model downloaded)
 await Promise.race([MODEL_LOAD, new Promise(r => setTimeout(r, 25000))]);
+PM('models-in');
 window.__ls && window.__ls('house');
 await breathe();
 
@@ -61,15 +69,15 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xb8c8e0);
 const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.05, 120);
 
+PM('level');
 const BUILD = { sandybay: buildSandyBay, tewkes: buildTewkesRoad };
 const room = (BUILD[SEL.place] || buildSandyBay)(scene, SEL);      // (the level knows the mode: Sandy Bay lays out a longer garden for Fling)
 room.placeId = SEL.place;
 for (const e of room.loose || []) if (e && e.mesh) e.mesh.traverse(o => { o.userData.live = true; });      // (things you can pick up keep their own pictures: not put in the sign atlas, which would leave them on the wall)
-atlasSigns(scene); mergeMaterialGroups(scene);
+PM('atlas'); atlasSigns(scene); mergeMaterialGroups(scene); PM('player');
 FLOOR.at = room.floorAt || null;
 if (room.shadows) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
 quality.attach({ renderer, scene, camera, room });
-if (room.familyPhotos) setTimeout(() => import('../portraits.js').then(m => m.paintPhotos(renderer, room.familyPhotos)).catch(e => console.warn('photos', e)), 400);      // (the family photos on the walls, taken from their own 3D models)
 room.camera = camera;
 room.start = room.start || { x: 0, z: 0, yaw: 0 };
 
@@ -85,7 +93,7 @@ player.setPhysics(physics);
 player.room = room;
 
 // every food spot checked first: on a floor or a top you can reach, never under Sandy Bay's raised floor or inside anything (feednan.js)
-cleanSpawns(room);
+PM('spawns'); cleanSpawns(room);
 // the Christmas spread: food on every table and counter (again on an in-place restart)
 function spreadFood() {
   const spots = (room.spawns || []).slice().sort(() => Math.random() - 0.5); let i = 0;
@@ -104,8 +112,10 @@ const gameStub = { running: true };
 const spots0 = (room.tommySpots || []).slice(), inside = room.indoors && room.nav ? room.nav.sampleSpots(240).filter(s => room.indoors(s.x, s.y)) : [];
 const spots = (SEL.mode === 'fling' ? spots0 : inside.length >= 4 ? inside : spots0).sort(() => Math.random() - 0.5);      // (everyone starts in the house: it's cold out)
 lp(66); await breathe();      // (the house is built)
+PM('family');
 const CAST_IDS = FAMILY_IDS.filter(id => id !== ME);
 for (let i = 0; i < CAST_IDS.length; i++) { const id = CAST_IDS[i];
+  PM('skin-' + id);
   const s = spots[i % Math.max(1, spots.length)] || { x: room.start.x + i * 0.6, y: room.start.z - 2 };
   const c = new SquadMember(scene, room, physics, id, [s.x, s.y, Math.random() * 6], gameStub);
   c.fam = FAMILY[id];
@@ -114,8 +124,15 @@ for (let i = 0; i < CAST_IDS.length; i++) { const id = CAST_IDS[i];
   cast.push(c);
   // (each person's model is skinned onto their skeleton: a moment each. The bar moves on as each arrives)
   for (let t = 0; t < 40 && !c.rag.modelLoaded; t++) await breathe();
-  lp(66 + 32 * (i + 1) / CAST_IDS.length); await breathe();
+  lp(66 + 22 * (i + 1) / CAST_IDS.length); await breathe();
 }
+PM('games');
+// the family photos on the walls, taken of the family themselves (portraits.js): done here, on the loading screen, with
+// everyone's own skinned body borrowed for a moment (so nobody's skinned twice), not in the first seconds of play
+PM('photos');
+if (room.familyPhotos) try { const { paintPhotos } = await import('../portraits.js'); const rags = {}; for (const c of cast) if (c.rag.modelLoaded) rags[FAMILY[c.id].model] = c.rag;
+  await paintPhotos(renderer, room.familyPhotos, { rags, pause: () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))) }); } catch (e) { console.warn('photos', e); }
+lp(92);
 const who = (id) => cast.find(c => c.id === id) || null;
 // name tags over everyone's heads, edged in their team's colour (hidden while they're talking: the bubble has the name)
 for (const c of cast) {
@@ -190,7 +207,10 @@ game.carrier = carrier;
 player.grabExtra = (h) => !!(loose && SEL.mode !== 'fling' && loose.grabVR(h)); player.releaseExtra = (h) => loose && loose.releaseVR(h);
 game.life = life;
 window.XM = { THREE, game, mode, cast, player, room, scene, renderer, camera, items, teddy, sim: (dt) => frame(dt) };
-let details = null; try { details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); }
+PM('details'); let details = null; try { details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); }
+// ...and built here, a slice at a time while the loading screen keeps moving (they used to be built in the first seconds of
+// play, a few milliseconds every frame, and each new batch of them made the graphics chip stop to build its shaders)
+if (details && details.buildAsync) try { await details.buildAsync(28, () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))), (k) => lp(92 + 5 * k)); } catch (e) { console.warn('details build', e); }
 
 // Michael has a sit down now and then (Free Roam, Feed Nan): a free seat in the lounge (not Nan's), his stick leant on it
 const sitter = { t: 30 + Math.random() * 25, seat: null, sat: 0, for: 30 };
@@ -466,7 +486,7 @@ let paused = false;
 // tab's sessionStorage). MENU: back to the menu on the what-to-play screen, your picks remembered (never starts by itself)
 // (Nan's Hangry restarts where it is, no reload: the house, the family and the models are all still here)
 function replay() { if (SEL.mode === 'hangry' && mode && mode.dispose) { try { restartInPlace(); return; } catch (e) { console.warn('restart', e); } } location.href = location.pathname + `?go=1&me=${encodeURIComponent(SEL.me)}&place=${encodeURIComponent(SEL.place)}&mode=${encodeURIComponent(SEL.mode)}`; }
-function toMenu() { try { sessionStorage.removeItem('xm_dev'); } catch (e) {} location.href = location.pathname + '?at=what'; }
+function toMenu() { try { sessionStorage.removeItem('xm_dev'); sessionStorage.setItem('xm_at', '1'); } catch (e) {} location.href = location.pathname + '?at=what'; }      // (what-to-play, just this once: menu.js)
 function setPaused(on) { paused = on; document.body.classList.toggle('paused', on); hud.pause(on, { where: () => ({ hangry: "🍫 Nan's Hangry", fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode] + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
 function restartInPlace() {
   const t0 = performance.now();
@@ -496,6 +516,26 @@ function gameOver(title, lines) {
 }
 
 // ---------------- the loop ----------------
+// WARM UP: every shader the house, the family, the food and the details will need is built now (in parallel where the
+// browser can), every picture is sent to the graphics chip, and one frame is drawn from where you'll start (the sun's
+// shadow shaders too), so nothing stops to build or upload on first sight once you're playing
+PM('warmup');
+await (async () => {
+  const yieldF = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+  try { player.rig.updateMatrixWorld(true);
+    // (a piece of the scene at a time, with the scene's own lights, so the loading screen keeps moving between shaders)
+    let t0 = performance.now(); for (const o of scene.children.slice()) { let lit = false; o.traverse(x => { if (x.isLight) lit = true; }); if (lit) continue;      /* (anything with a light in it: done with the whole scene below) */ renderer.compile(o, camera, scene); if (performance.now() - t0 > 30) { await yieldF(); t0 = performance.now(); } }
+    await Promise.race([renderer.compileAsync(scene, camera), new Promise(r => setTimeout(r, 12000))]); } catch (e) { console.warn('warm: compile', e); }
+  lp(98);
+  try { const texs = new Set(), KEYS = ['map', 'normalMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap', 'roughnessMap', 'metalnessMap', 'specularMap', 'lightMap', 'envMap', 'matcap', 'gradientMap', 'displacementMap'];
+    scene.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) { for (const k of KEYS) if (m[k] && m[k].isTexture) texs.add(m[k]); if (m.uniforms) for (const u in m.uniforms) { const v = m.uniforms[u] && m.uniforms[u].value; if (v && v.isTexture) texs.add(v); } } });
+    if (scene.background && scene.background.isTexture) texs.add(scene.background);
+    let t0 = performance.now(); for (const t of texs) { if (t.isRenderTargetTexture || t.isVideoTexture) continue; try { renderer.initTexture(t); } catch (e) {} if (performance.now() - t0 > 24) { await yieldF(); t0 = performance.now(); } }
+  } catch (e) { console.warn('warm: textures', e); }
+  try { renderer.render(scene, camera); } catch (e) { console.warn('warm: frame', e); }
+  lp(99); await yieldF();
+})();
+PM('ready');
 const clock = new THREE.Clock();
 const carols = new Carols(); try { if (localStorage.getItem('xm_music') === '0') carols.toggle(false); } catch (e) {}
 setAmbience('garden', () => player.head);

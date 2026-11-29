@@ -38,27 +38,33 @@ export class SurfaceMap {
   // the same, a bit at a time (a generator: each step a few milliseconds' work), so the game never stalls for it
   *steps(meshes) {
     const t00 = performance.now();
-    const tris = [], cols = [], P = new THREE.Vector3(), C = new THREE.Color();
-    const X1 = this.x0 + this.nx * this.cell, Z1 = this.z0 + this.nz * this.cell;
+    // (the triangles go straight into growing typed arrays, a slice of points at a time: no giant plain arrays to collect)
+    let tris = new Float32Array(9 << 15), cols = new Uint32Array(1 << 15), nt = 0; const C = new THREE.Color();
+    const grow = () => { const t2 = new Float32Array(tris.length * 2); t2.set(tris); tris = t2; const c2 = new Uint32Array(cols.length * 2); c2.set(cols); cols = c2; };
+    const X1 = this.x0 + this.nx * this.cell, Z1 = this.z0 + this.nz * this.cell, SLICE = 24000;
     for (const m of meshes) {
       const g = m.geometry, pos = g.attributes.position; if (!pos) continue;
       m.updateWorldMatrix(true, false);
       const bb = g.boundingBox || (g.computeBoundingBox(), g.boundingBox), wb = bb.clone().applyMatrix4(m.matrixWorld);
       if (wb.max.x < this.x0 || wb.min.x > X1 || wb.max.z < this.z0 || wb.min.z > Z1) continue;
       const col = g.attributes.color, mc = m.material && m.material.color, idx = g.index, n = idx ? idx.count : pos.count;
-      const W = new Float32Array(pos.count * 3);
-      for (let i = 0; i < pos.count; i++) { P.fromBufferAttribute(pos, i).applyMatrix4(m.matrixWorld); W[i * 3] = P.x; W[i * 3 + 1] = P.y; W[i * 3 + 2] = P.z; }
+      const W = new Float32Array(pos.count * 3), e = m.matrixWorld.elements;
+      for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), w = 1 / (e[3] * x + e[7] * y + e[11] * z + e[15]);
+        W[i * 3] = (e[0] * x + e[4] * y + e[8] * z + e[12]) * w; W[i * 3 + 1] = (e[1] * x + e[5] * y + e[9] * z + e[13]) * w; W[i * 3 + 2] = (e[2] * x + e[6] * y + e[10] * z + e[14]) * w;
+        if (i % SLICE === SLICE - 1) yield 1; }
       yield 1;
+      const mHex = mc ? mc.getHex() : 0x808080;
       for (let t = 0; t < n; t += 3) {
+        if (t % (SLICE * 3) === SLICE * 3 - 3) yield 1;
         const a = idx ? idx.getX(t) : t, b = idx ? idx.getX(t + 1) : t + 1, c = idx ? idx.getX(t + 2) : t + 2;
         const ax = W[a * 3], az = W[a * 3 + 2], bx = W[b * 3], bz = W[b * 3 + 2], cx = W[c * 3], cz = W[c * 3 + 2];
         if (Math.max(ax, bx, cx) < this.x0 || Math.min(ax, bx, cx) > X1 || Math.max(az, bz, cz) < this.z0 || Math.min(az, bz, cz) > Z1) continue;
-        tris.push(ax, W[a * 3 + 1], az, bx, W[b * 3 + 1], bz, cx, W[c * 3 + 1], cz);
-        if (col) C.fromBufferAttribute(col, a); else if (mc) C.copy(mc); else C.setRGB(0.5, 0.5, 0.5);
-        cols.push(C.getHex());
+        if (nt >= cols.length) grow();
+        const o = nt * 9; tris[o] = ax; tris[o + 1] = W[a * 3 + 1]; tris[o + 2] = az; tris[o + 3] = bx; tris[o + 4] = W[b * 3 + 1]; tris[o + 5] = bz; tris[o + 6] = cx; tris[o + 7] = W[c * 3 + 1]; tris[o + 8] = cz;
+        cols[nt++] = col ? C.fromBufferAttribute(col, a).getHex() : mHex;
       }
     }
-    const tA = performance.now(); this.tris = new Float32Array(tris); this.tcol = cols; const NT = this.tris.length / 9, CH = 12000;
+    const tA = performance.now(); this.tris = tris.subarray(0, nt * 9); this.tcol = cols.subarray(0, nt); const NT = nt, CH = 12000;
     for (let a = 0; a < NT; a += CH) { this.pass(1, a, Math.min(NT, a + CH)); yield 1; }
     const tB = performance.now(); this._pc = []; this._pv = []; this._vt = []; this._vn = 0; this._lc = -1; this._lt = -1;
     for (let a = 0; a < NT; a += CH) { this.pass(2, a, Math.min(NT, a + CH)); yield 1; }

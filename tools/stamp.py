@@ -5,10 +5,12 @@ ones (the same as Ronnie Simulator's).
 Run after bumping GAME_VERSION in js/xmas/menu.js (and adding its line to GAME_UPDATES / GAME_WHEN):
     python3 tools/stamp.py
   - writes version.json (the page checks it on load and reloads itself once if it's out of date)
-  - rewrites the import map in index.html so every module under js/ is loaded as  js/x.js?v=<version>
-  - sets window.GAME_BUILD and the ?v= on the two page scripts
+  - rewrites the import map in index.html so every module under js/ is loaded as  js/x.js?v=<a hash of that file>
+    (each file's own fingerprint, not the version: after an update a phone only downloads the files that changed, and
+    keeps the rest from its cache; the service worker (sw.js) keeps them for good)
+  - sets window.GAME_BUILD (the version) and the ?v= (the file's hash) on the two page scripts
 """
-import json, os, re
+import hashlib, json, os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 menu = open(os.path.join(ROOT, 'js/xmas/menu.js')).read()
@@ -22,8 +24,10 @@ imports = {
     'cannon-es': 'https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js',
     'meshoptimizer/simplifier': 'https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_simplifier.module.js',
 }
+def fp(rel):
+    return hashlib.sha1(open(os.path.join(ROOT, rel), 'rb').read()).hexdigest()[:10]
 for m in mods:
-    imports['./' + m] = './' + m + '?v=' + v
+    imports['./' + m] = './' + m + '?v=' + fp(m)
 
 p = os.path.join(ROOT, 'index.html')
 html = open(p).read()
@@ -31,7 +35,7 @@ block = '<script type="importmap">\n' + json.dumps({'imports': imports}, indent=
 html = re.sub(r'<script type="importmap">.*?</script>', lambda _: block, html, count=1, flags=re.S)
 html = re.sub(r"window\.GAME_BUILD = '[^']*'", "window.GAME_BUILD = '" + v + "'", html)
 for s in ('menu', 'main'):
-    html = re.sub(r'src="\./js/xmas/' + s + r'\.js(\?v=[^"]*)?"', 'src="./js/xmas/' + s + '.js?v=' + v + '"', html)
+    html = re.sub(r'src="\./js/xmas/' + s + r'\.js(\?v=[^"]*)?"', 'src="./js/xmas/' + s + '.js?v=' + fp('js/xmas/' + s + '.js') + '"', html)
 open(p, 'w').write(html)
 open(os.path.join(ROOT, 'version.json'), 'w').write(json.dumps({'v': v}) + '\n')
 print('stamped', v, len(mods), 'modules')

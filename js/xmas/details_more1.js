@@ -37,7 +37,8 @@ export function anchors(D) {
   D.A = A; return A;
 }
 // the first good spot round any of these: on a surface (not the floor) between lo and hi above its floor, or on the floor
-const inBath = (D, x, z) => { const Z = D.room.zones || {}; for (const k in Z) if (/bath|ensuite|wc|loo|toilet|shower/i.test(k)) { const q = Z[k]; if (x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1) return true; } return false; };
+const inBath = (D, x, z) => { const B = D._baths || (D._baths = Object.entries(D.room.zones || {}).filter(([k]) => /bath|ensuite|wc|loo|toilet|shower/i.test(k)).map(([, q]) => q));      // (the bathrooms, found once: this is asked for every spot tried)
+  for (const q of B) if (x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1) return true; return false; };
 export function spot(D, list, w, d, h, o = {}) {
   for (const a of list) { if (!a) continue; const [x, z, rad = 1] = a; const fy = floorY(D, x, z);
     const s = D.map.place(x, z, w, d, h, { rad: o.rad ?? rad, ry: o.ry ?? Math.random() * TAU, turns: true, phase: Math.random() * 6, margin: o.margin ?? 0.01, step: rad > 1.5 ? 0.07 : 0.05, notFloor: !o.floor, floorOnly: !!o.floor, lo: o.lo != null ? fy + o.lo : -9, hi: o.hi != null ? fy + o.hi : 99, inside: o.outdoor ? o.inside : (xx, zz) => D.room.indoors(xx, zz) && !inBath(D, xx, zz) && (!o.inside || o.inside(xx, zz)), tol: o.tol ?? 0.01, bed: o.bed, anySide: true });
