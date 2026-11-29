@@ -18,7 +18,7 @@ addHoldSpecs({
   pigblanket: { rest: [0, -0.015, 0], fwd: X },
   roastie:    { r: 0.03 },
   turkeyleg:  { axis: X, up: Y, at: [-0.06, 0, 0], r: 0.011 },  // by the bone
-  pudding:    { rest: [0, -0.05, 0], fwd: nZ },              // sat on the hand, holly up
+  pudding:    { rest: [0, -0.06, 0], fwd: nZ },              // sat on the flat of the hand, holly up
   qstreet:    { rest: [0, -0.012, 0], fwd: X },              // pinched, twists either side
   celebration:{ rest: [0, -0.012, 0], fwd: X },
   selectbox:  { rest: [0, -0.02, 0.04], fwd: nZ },           // the box flat on the hand, by its near edge
@@ -142,8 +142,9 @@ export function foodPose(type) {
   if (foodPoses[type]) return foodPoses[type];
   ensureHoldSpec(type);
   const s = holdSpec(type) || { r: 0.03 }, ht = holdTransform(type, 'right');
-  let p;
-  if (s.rest) p = (s.rest[1] > -0.016 ? POSES.pinch : POSES.edge);      // flat food: pinched if it's thin, else on the thumb and fingers
+  let p; const big = ((FOODS[type] || {}).radius || 0.03) >= 0.055 && !s.axis;
+  if (big) p = POSES.flat;      // (a pudding, a selection box: sat on the flat of the hand, underneath)
+  else if (s.rest) p = (s.rest[1] > -0.016 ? POSES.pinch : POSES.edge);      // flat food: pinched if it's thin, else on the thumb and fingers
   else if (s.axis && (s.r || 0.03) < 0.012) p = /chicken|turkey/.test(type) ? POSES.handle : POSES.stem;   // a stem, a bone
   else p = withCurl(POSES.wrap, ht.curl);
   return (foodPoses[type] = p);

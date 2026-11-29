@@ -651,7 +651,8 @@ export class Player {
       g.position.set(RX - 0.012 * P * this.pumpRun, RY + Math.sin(t * 2) * 0.004 + 0.035 * P * this.pumpRun, -0.4 - 0.06 * P * this.pumpRun); g.rotation.set(FLAT_REST + 0.25 * P * this.pumpRun, 0.3, 0); }
     // zoomed in (the magnifier): the hand drops down out of the picture, so it isn't a giant hand filling the view
     if (this.zoomK > 1.02) g.position.y -= 0.3 * Math.min(1, (this.zoomK - 1) / 0.8);
-    if (this.holdSize > 0.12) { const k = this.holdSize - 0.12; g.position.z -= k * 1.6; g.position.y -= k * 0.6; g.position.x += k * 0.5; }      // (a bigger thing held further out, lower and to the side: in view, not in your face)
+    const hs = f.held ? (((f.held.def && f.held.def.radius) || f.held.radius || 0) >= 0.055 && f.held.type !== 'turkeyleg' ? (f.held.radius || 0.06) * 3.2 : 0) : (this.holdSize || 0);      // (a big bit of food too: further out and lower, so the hand under it shows)
+    if (hs > 0.12) { const k = hs - 0.12; g.position.z -= k * 1.6; g.position.y -= k * 0.6; g.position.x += k * 0.5; }      // (a bigger thing held further out, lower and to the side: in view, not in your face)
     if (this.handAway && !this.twoHands) g.position.y -= 0.3;      // (something big held in both arms: the hand's out of the way under it)
     // holding someone (or something heavy by a point on it): the hand's AT that point, closed round it, not down by your side
     if (this.gripWorld) { this.camera.updateMatrixWorld(true); const lp = this.camera.worldToLocal(_v.copy(this.gripWorld)); g.position.lerp(lp, this.gripLerp = Math.min(1, (this.gripLerp || 0) + dt * 8)); g.rotation.set(FLAT_REST - 0.6, 0.6, -0.4); }

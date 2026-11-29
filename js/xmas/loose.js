@@ -183,9 +183,9 @@ export class Loose {
     e.contactInside = worst > 0.002; e.contactDepth = worst; e.contactGap = worst > 0.002 ? 0 : near;
     // nudge the thing in the hand: out from a finger that's in it, in towards the hand if there's a gap (never more than 2.5 cm in all)
     const hp = hand.root.getWorldPosition(_tip), cen = this.centreOf(e, _v2), dir = _c.subVectors(cen, hp).normalize();
-    let step = 0; if (worst > 0.002) step = Math.min(0.004, worst); else if (near > 0.012 && near < 0.2) step = -Math.min(0.004, near - 0.008);
+    let step = 0; if (worst > 0.002) step = Math.min(0.012, worst * 1.2); else if (near > 0.012 && near < 0.2) step = -Math.min(0.008, near - 0.008);      // (quick to settle: a few frames)
     if (!step) return;
-    e.fix = (e.fix || new THREE.Vector3()).add(dir.multiplyScalar(step).applyQuaternion(_q2.copy(gq).invert())).clampLength(0, 0.06);
+    e.fix = (e.fix || new THREE.Vector3()).add(dir.multiplyScalar(step).applyQuaternion(_q2.copy(gq).invert())).clampLength(0, 0.09);
   }
   // the first moment in a hand: eased from where it was into the grip, never a snap
   easeIn(e, dt) {
