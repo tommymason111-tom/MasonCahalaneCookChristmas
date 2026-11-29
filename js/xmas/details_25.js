@@ -320,7 +320,7 @@ function drippingTap(D) {
   const s = sinkTap(D); if (!s) return 'no kitchen sink found';
   if (!s.spout) return 'no tap found over the sink';
   const sp = s.spout, P = new THREE.Vector3(sp.x, sp.y - 0.004, sp.z), bottom = sp.floorY + 0.004;
-  D.sink = s; D.map.mark(sp.x, sp.z, 0.55, 0.55);
+  D.sink = s; D.map.mark(sp.x, sp.z, 1.2, 1.2);      // (the bowl and the drainer: nothing's put down in the sink)
   // the drop (forms, swells, falls) and the ripple where it lands
   const drop = new THREE.Mesh(new THREE.SphereGeometry(0.006, 10, 8), new THREE.MeshPhongMaterial({ color: 0xcfe6f5, transparent: true, opacity: 0.75, shininess: 120, specular: 0xffffff }));
   drop.position.copy(P); D.scene.add(drop);

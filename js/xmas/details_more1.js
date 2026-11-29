@@ -33,17 +33,19 @@ export function anchors(D) {
   A.host = r.quiz && r.quiz.host ? [r.quiz.host.x, r.quiz.host.z, 0.9] : null;
   A.lounge = c(z.lounge); A.kitchen = c(z.kitchen); A.hall = c(z.hall || z.corridor); A.dining = c(z.dining) || A.kitchen;
   A.spare = c(z.bed2 || z.yellowBedroom || z.study); A.util = c(z.utility || z.kitchen); A.bed = c(z.bed || z.redBedroom);
-  A.fd = frontDoor(D); A.sink = sinkTap(D);
+  A.fd = frontDoor(D); Object.defineProperty(A, 'sink', { get: () => D.sink || (D.sink = sinkTap(D)) });      // (asked for when it's used: the sink needs the windows, found by then)
   D.A = A; return A;
 }
 // the first good spot round any of these: on a surface (not the floor) between lo and hi above its floor, or on the floor
+const inBath = (D, x, z) => { const Z = D.room.zones || {}; for (const k in Z) if (/bath|ensuite|wc|loo|toilet|shower/i.test(k)) { const q = Z[k]; if (x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1) return true; } return false; };
 export function spot(D, list, w, d, h, o = {}) {
   for (const a of list) { if (!a) continue; const [x, z, rad = 1] = a; const fy = floorY(D, x, z);
-    const s = D.map.place(x, z, w, d, h, { rad: o.rad ?? rad, ry: o.ry ?? Math.random() * TAU, turns: true, phase: Math.random() * 6, margin: o.margin ?? 0.01, step: rad > 1.5 ? 0.07 : 0.05, notFloor: !o.floor, floorOnly: !!o.floor, lo: o.lo != null ? fy + o.lo : -9, hi: o.hi != null ? fy + o.hi : 99, inside: o.inside, tol: o.tol ?? 0.01 });
+    const s = D.map.place(x, z, w, d, h, { rad: o.rad ?? rad, ry: o.ry ?? Math.random() * TAU, turns: true, phase: Math.random() * 6, margin: o.margin ?? 0.01, step: rad > 1.5 ? 0.07 : 0.05, notFloor: !o.floor, floorOnly: !!o.floor, lo: o.lo != null ? fy + o.lo : -9, hi: o.hi != null ? fy + o.hi : 99, inside: o.outdoor ? o.inside : (xx, zz) => D.room.indoors(xx, zz) && !inBath(D, xx, zz) && (!o.inside || o.inside(xx, zz)), tol: o.tol ?? 0.01, bed: o.bed, anySide: true });
     if (s) return s; }
   // the room it belongs in is full: the nearest other room with a free surface (the bedrooms, the spare room...)
   if (o.anywhere === false) return null;
-  const first = list.find(Boolean), zs = Object.values(D.room.zones || {}).filter(z => D.room.indoors((z.x0 + z.x1) / 2, (z.z0 + z.z1) / 2) && (z.x1 - z.x0) * (z.z1 - z.z0) < 60);
+  if (!o.bed && !o.hard && !o.floor && !o._bedTry) { const r = spot(D, list, w, d, h, { ...o, _bedTry: true, bed: false }); if (r) return r; return spot(D, list, w, d, h, { ...o, _bedTry: true, bed: true }); }
+  const first = list.find(Boolean), zs = Object.entries(D.room.zones || {}).filter(([k, z]) => !/bath|ensuite|wc|loo|toilet|shower|bedrooms/i.test(k) && D.room.indoors((z.x0 + z.x1) / 2, (z.z0 + z.z1) / 2) && (z.x1 - z.x0) * (z.z1 - z.z0) < 60).map(([, z]) => z);
   if (first) zs.sort((a, b) => Math.hypot((a.x0 + a.x1) / 2 - first[0], (a.z0 + a.z1) / 2 - first[1]) - Math.hypot((b.x0 + b.x1) / 2 - first[0], (b.z0 + b.z1) / 2 - first[1]));
   for (const z of zs) { const s = spot(D, [[(z.x0 + z.x1) / 2, (z.z0 + z.z1) / 2, Math.max(z.x1 - z.x0, z.z1 - z.z0) / 2]], w, d, h, { ...o, anywhere: false, rad: undefined, inside: (x, zz) => x > z.x0 && x < z.x1 && zz > z.z0 && zz < z.z1 && (!o.inside || o.inside(x, zz)) }); if (s) return s; }
   return null;
@@ -125,27 +127,27 @@ export function buildMore1(D, run) {
       b.cyl(0.002, 0.002, 0.02, 0, 0.17, 0.01, 0x888888, 4, [Math.PI / 2, 0, 0]);
       put(D, b, h.x, Y, h.z, Math.atan2(h.nx, h.nz)); D.map.mark(h.x, h.z, 0.3, 0.12, Math.atan2(h.nx, h.nz), 2); return true; } }
     return 'no clear wall'; });
-  P('M13', 'the turkey carcass on the carving board', [A.kc, A.island], 0.42, 0.3, 0.16, { lo: 0.8, hi: 1.1 }, (b) => {
+  P('M13', 'the turkey carcass on the carving board', [A.kc, A.island], 0.42, 0.3, 0.16, { anywhere: false, lo: 0.8, hi: 1.1 }, (b) => {
     b.box(0.42, 0.025, 0.3, 0, 0.0125, 0, 0x9a6a3a); b.box(0.38, 0.004, 0.012, 0, 0.026, 0.13, 0x7a4a22);
     b.geo(new THREE.SphereGeometry(0.09, 12, 8, 0, TAU, 0, Math.PI / 2), 0xd8b080, [-0.02, 0.025, 0], [0, 0, 0], [1.25, 0.9, 0.95]);
     for (let i = 0; i < 7; i++) { const a = -1 + i * 0.33; b.geo(new THREE.CylinderGeometry(0.006, 0.006, 0.12, 5), 0xeee0c8, [-0.02 + Math.sin(a) * 0.06, 0.08, Math.cos(a) * 0.01], [0, 0, a]); }      // the ribs showing
     b.geo(new THREE.CylinderGeometry(0.008, 0.01, 0.07, 6), 0xeee0c8, [0.1, 0.04, 0.07], [0, 0, 1.2]);
     b.box(0.24, 0.004, 0.025, 0.06, 0.03, -0.11, 0xd8dcdf, [0, 0.3, 0]); b.box(0.09, 0.016, 0.022, -0.1, 0.034, -0.1, 0x1a1a1a, [0, 0.3, 0]);      // the carving knife
   });
-  run('M14', 'the washing-up waiting by the sink', () => { const s = A.sink; if (!s) return 'no sink'; const sp = D.map.place(s.cx + 0.45, s.cz, 0.26, 0.26, 0.2, { rad: 0.5, lo: s.top - 0.02, hi: s.top + 0.03, turns: true }) || D.map.place(s.cx - 0.45, s.cz, 0.26, 0.26, 0.2, { rad: 0.5, lo: s.top - 0.02, hi: s.top + 0.03 }); if (!sp) return 'no room by the sink';
+  run('M14', 'the washing-up waiting by the sink', () => { const s = A.sink; if (!s) return 'no sink'; const sp = D.map.place(s.cx + 0.8, s.cz, 0.26, 0.26, 0.2, { rad: 0.45, lo: s.top - 0.02, hi: s.top + 0.03, turns: true }) || D.map.place(s.cx - 0.8, s.cz, 0.26, 0.26, 0.2, { rad: 0.45, lo: s.top - 0.02, hi: s.top + 0.03, turns: true }); /* (just past the sink and its drainer) */ if (!sp) return 'no room by the sink';
     const b = D.builder(); for (let i = 0; i < 6; i++) { b.cyl(0.12 - i * 0.002, 0.09, 0.012, (i % 2) * 0.006, 0.008 + i * 0.014, 0, 0xf4f2ee, 22); b.geo(new THREE.TorusGeometry(0.105, 0.003, 4, 22), 0x2a5a9a, [(i % 2) * 0.006, 0.014 + i * 0.014, 0], [Math.PI / 2, 0, 0]); }
     b.cyl(0.115, 0.115, 0.002, 0, 0.092, 0, 0xb87a3a, 22);      // gravy on the top one
     for (let i = 0; i < 5; i++) b.box(0.18, 0.003, 0.012, 0.02, 0.095 + i * 0.002, -0.02 + i * 0.01, 0xc8ccd0, [0, 0.2 + i * 0.3, 0]);
     put(D, b, sp.x, sp.y, sp.z, sp.ry);
     const tt = D.builder(), u = paperUV(D, 3); const g = new THREE.PlaneGeometry(0.25, 0.4); tt.box(0.25, 0.003, 0.18, 0, 0.0015, 0, 0xf4f0e6); tt.box(0.06, 0.003, 0.17, -0.06, 0.003, 0, 0xc8102e); tt.box(0.06, 0.003, 0.17, 0.06, 0.003, 0, 0xc8102e);
-    const t2 = D.map.place(s.cx, s.cz + 0.45, 0.25, 0.18, 0.02, { rad: 0.6, lo: s.top - 0.02, hi: s.top + 0.03, turns: true }); if (t2) put(D, tt, t2.x, t2.y, t2.z, t2.ry);
+    const t2 = D.map.place(s.cx - 0.85, s.cz, 0.25, 0.18, 0.02, { rad: 0.5, lo: s.top - 0.02, hi: s.top + 0.03, turns: true }); if (t2) put(D, tt, t2.x, t2.y, t2.z, t2.ry);
     return true; });
   P('M15', 'a black sack of wrapping paper by the back door', [A.kitchen && [...A.kitchen, 2.5], A.util], 0.42, 0.42, 0.62, { floor: true, inside: nearWall(D, 0.35) }, (b) => {
     const g = new THREE.SphereGeometry(0.2, 14, 10), p = g.attributes.position; for (let i = 0; i < p.count; i++) { _v.fromBufferAttribute(p, i); const k = 1 + Math.sin(_v.x * 40) * 0.04 + Math.cos(_v.z * 35) * 0.04; p.setXYZ(i, _v.x * k, (_v.y < -0.12 ? -0.12 : _v.y) * 1.1, _v.z * k); } g.computeVertexNormals(); b.geo(g, 0x161616, [0, 0.132, 0]);
     b.geo(new THREE.ConeGeometry(0.08, 0.14, 10), 0x161616, [0, 0.4, 0], [Math.PI, 0, 0]); b.cyl(0.03, 0.03, 0.03, 0, 0.33, 0, 0x161616, 8);
     for (let i = 0; i < 6; i++) b.geo(new THREE.IcosahedronGeometry(0.04, 0), [0xc8102e, 0x1e5a2a, 0xd4af37, 0x1e3a8a][i % 4], [Math.cos(i) * 0.05, 0.47 + (i % 2) * 0.03, Math.sin(i) * 0.05], [i, i, 0], [1, 0.7, 1]);      // paper poking out the top
   });
-  run('M16', "Karen's yellow rubber gloves and the washing-up liquid", () => { const s = A.sink; if (!s) return 'no sink'; const sp = D.map.place(s.cx, s.cz - 0.32, 0.18, 0.14, 0.24, { rad: 0.5, lo: s.top - 0.02, hi: s.top + 0.03, turns: true }); if (!sp) return 'no room';
+  run('M16', "Karen's yellow rubber gloves and the washing-up liquid", () => { const s = A.sink; if (!s) return 'no sink'; const sp = D.map.place(s.cx - 0.7, s.cz, 0.18, 0.14, 0.24, { rad: 0.45, lo: s.top - 0.02, hi: s.top + 0.03, turns: true }) || D.map.place(s.cx + 0.7, s.cz, 0.18, 0.14, 0.24, { rad: 0.45, lo: s.top - 0.02, hi: s.top + 0.03, turns: true }); if (!sp) return 'no room';
     const b = D.builder(); b.cyl(0.026, 0.03, 0.17, -0.05, 0.085, 0, 0x3ac83a, 12); b.cyl(0.01, 0.014, 0.03, -0.05, 0.185, 0, 0xf4f4f4, 8);
     for (const s2 of [0, 1]) { b.geo(new THREE.CapsuleGeometry(0.022, 0.12, 4, 8), 0xf6d21a, [0.03 + s2 * 0.035, 0.016, 0], [Math.PI / 2, 0, s2 * 0.4 - 0.2], [1, 1, 0.45]); for (let f = 0; f < 4; f++) b.geo(new THREE.CapsuleGeometry(0.007, 0.03, 3, 5), 0xf6d21a, [0.022 + s2 * 0.035 + f * 0.009 - 0.012, 0.012, 0.085], [Math.PI / 2, 0, 0], [1, 1, 0.6]); }
     put(D, b, sp.x, sp.y, sp.z, sp.ry); return true; });
@@ -183,12 +185,12 @@ export function buildMore1(D, run) {
       const t = textCard(D, names[p], { w: 96, h: 32, bg: '#ffffff', fg: '#c8102e', font: 'bold 22px Arial' }); b.flat(t, 0.05, 0.016, x, 0.0045 * (4 + p) + 0.003, 0.03, 0); }
     return { after: (s) => D.taps.add({ pos: new THREE.Vector3(s.x, s.y + 0.03, s.z), r: 0.12, onTap: () => { toast(D, '✉️ Michael\'s sorted the post. By postcode. Then by size.', 3); const m = who(D, 'michael'); if (m) m.say('Don\'t mix them up. That\'s a system.', 3); } }) };
   });
-  P('M23', "Sophie's brunch receipts", [A.spare, ...side], 0.18, 0.16, 0.03, { lo: 0.3, hi: 1.2 }, (b) => {
+  P('M23', "Sophie's brunch receipts", [A.spare, ...side], 0.18, 0.16, 0.03, { lo: 0.3, hi: 1.2, bed: true }, (b) => {
     const T = ['BOTTOMLESS BRUNCH ×4  £180.00  "worth it x"', 'AVO & EGGS £14.50 MIMOSA ×6 £54.00', 'SHOREDITCH · ESPRESSO MARTINI ×3 £39'];
     for (let i = 0; i < 3; i++) { const t = textCard(D, T[i], { w: 96, h: 192, bg: '#fbfbf6', fg: '#333', font: '15px Courier New', pad: 6 }); const g = new THREE.PlaneGeometry(0.06, 0.12, 4, 8), p = g.attributes.position; for (let k = 0; k < p.count; k++) p.setZ(k, Math.sin(p.getY(k) * 50 + i) * 0.004 + 0.004);
       b.print(t, 0.06, 0.12, [-0.05 + i * 0.05, 0.003 + i * 0.0015, 0], [-Math.PI / 2, i * 0.5 - 0.5, 0, 'YXZ']); }
   });
-  P('M24', "Sophie's sparkly clutch bag and lipstick", [A.spare, ...side], 0.24, 0.14, 0.1, { lo: 0.3, hi: 1.2 }, (b) => {
+  P('M24', "Sophie's sparkly clutch bag and lipstick", [A.spare, ...side], 0.24, 0.14, 0.1, { lo: 0.3, hi: 1.2, bed: true }, (b) => {
     b.geo(new THREE.CapsuleGeometry(0.04, 0.14, 4, 10), 0xd8c8e0, [0, 0.04, 0], [0, 0, Math.PI / 2], [1, 1, 0.55]); const R = rng(9); for (let i = 0; i < 40; i++) b.box(0.006, 0.006, 0.002, -0.08 + R() * 0.16, 0.02 + R() * 0.045, 0.024, [0xffffff, 0xf0d0ff, 0xd4af37][i % 3]);
     b.box(0.03, 0.012, 0.006, 0, 0.068, 0.02, 0xd4af37); b.cyl(0.008, 0.008, 0.06, 0.07, 0.008, 0.055, 0xd4af37, 10, [0, 0, Math.PI / 2]); b.cyl(0.006, 0.007, 0.018, 0.108, 0.008, 0.055, 0xc81a3a, 10, [0, 0, Math.PI / 2]);
   });
@@ -269,16 +271,16 @@ export function buildMore1(D, run) {
     b.geo(new THREE.SphereGeometry(0.035, 12, 8), 0x5a2a10, [0.1, 0.03, 0], [0, 0, 0], [1, 0.9, 1]); b.geo(new THREE.SphereGeometry(0.036, 12, 6, 0, TAU, 0, 0.9), 0xffffff, [0.1, 0.03, 0]); b.geo(new THREE.SphereGeometry(0.008, 6, 4), 0xd01818, [0.1, 0.068, 0]);
     return { after: (s) => D.taps.add({ pos: new THREE.Vector3(s.x, s.y + 0.03, s.z), r: 0.1, onTap: () => { D.snd('squeak', new THREE.Vector3(s.x, s.y, s.z), 0.6); const td = D.game.teddy; if (td && td.pet) td.happyT = 3; toast(D, '🐶 SQUEAK! Teddy\'s ears go up.', 2); } }) };
   });
-  P('M36', "Teddy's treats jar", [A.kc, A.island], 0.12, 0.12, 0.2, { lo: 0.8, hi: 1.1 }, (b) => {
+  P('M36', "Teddy's treats jar", [A.kc, A.island], 0.12, 0.12, 0.2, { anywhere: false, lo: 0.8, hi: 1.1 }, (b) => {
     b.cyl(0.05, 0.05, 0.14, 0, 0.07, 0, 0xdde8ec, 16); b.cyl(0.052, 0.052, 0.03, 0, 0.155, 0, 0xc8102e, 16); b.sph(0.015, 0, 0.175, 0, 0xc8102e);
     for (let i = 0; i < 14; i++) b.geo(new THREE.CapsuleGeometry(0.008, 0.02, 3, 5), 0xb87a3a, [Math.cos(i) * 0.03, 0.015 + i * 0.006, Math.sin(i * 2) * 0.03], [i, i, 0]);
     const t = textCard(D, "TEDDY'S TREATS (NOT FOR MICHAEL)", { w: 160, h: 64, bg: '#ffffff', fg: '#c8102e', font: 'bold 20px Arial' }); b.print(t, 0.085, 0.034, [0, 0.07, 0.0505]);
   });
-  P('M37', "Lisa's work fleece, folded, her name badge on it", [A.spare, A.kitchen && [...A.kitchen, 2.4], ...side], 0.32, 0.26, 0.08, { lo: 0.3, hi: 1.2 }, (b) => {
+  P('M37', "Lisa's work fleece, folded, her name badge on it", [A.spare, A.kitchen && [...A.kitchen, 2.4], ...side], 0.32, 0.26, 0.08, { lo: 0.3, hi: 1.2, bed: true }, (b) => {
     b.box(0.3, 0.05, 0.24, 0, 0.025, 0, 0x2a8a3a); b.box(0.29, 0.012, 0.23, 0, 0.055, 0, 0x2a8a3a); b.box(0.02, 0.004, 0.2, -0.05, 0.062, 0, 0x6a6a6a);      // the zip
     const t = textCard(D, 'LISA · HAPPY TO HELP', { w: 160, h: 48, bg: '#ffffff', fg: '#2a8a3a', font: 'bold 18px Arial', border: '#2a8a3a' }); b.box(0.08, 0.003, 0.025, 0.07, 0.063, -0.05, 0xffffff); b.flat(t, 0.078, 0.023, 0.07, 0.065, -0.05, 0);
   });
-  P('M38', "Jimmy's school lanyard and a card from the kids", [A.spare, ...side], 0.24, 0.2, 0.15, { lo: 0.3, hi: 1.2 }, (b) => {
+  P('M38', "Jimmy's school lanyard and a card from the kids", [A.spare, ...side], 0.24, 0.2, 0.15, { lo: 0.3, hi: 1.2, bed: true }, (b) => {
     const pts = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * TAU; pts.push(new THREE.Vector3(Math.cos(a) * 0.06 - 0.04, 0.003, Math.sin(a) * 0.08)); } b.geo(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 30, 0.004, 3), 0x1a3ac8, [0, 0, 0], [0, 0, 0], [1, 0.3, 1]);
     const id = textCard(D, 'MR CAHALANE · STAFF', { w: 128, h: 80, bg: '#ffffff', fg: '#1a3ac8', font: 'bold 18px Arial' }); b.box(0.055, 0.003, 0.085, -0.04, 0.003, 0.1, 0xffffff); b.flat(id, 0.05, 0.03, -0.04, 0.005, 0.11, 0);
     const card = print(D, 128, 160, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#e83a2a'; g.font = 'bold 15px Comic Sans MS, cursive'; g.textAlign = 'center'; g.fillText('TO MR C', w / 2, 24); g.fillStyle = '#1a3ac8'; g.fillText('BEST TEACHER', w / 2, 46); g.fillText('EVER!!!', w / 2, 66); g.fillStyle = '#2a8a3a'; g.beginPath(); g.moveTo(64, 80); g.lineTo(94, 140); g.lineTo(34, 140); g.fill(); g.fillStyle = '#ffd400'; g.beginPath(); g.arc(64, 80, 6, 0, TAU); g.fill(); g.fillStyle = '#c84a8a'; g.font = '11px cursive'; g.fillText('from class 4 (we love Fortnite)', w / 2, 154); });

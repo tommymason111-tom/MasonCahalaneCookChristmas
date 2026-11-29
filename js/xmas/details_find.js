@@ -56,32 +56,27 @@ export function frontDoor(D) {
   return { x: cx, z: cz, w, nx: -dx, nz: -dz, inX: dx, inZ: dz, y: fy(cx + dx * 0.3, cz + dz * 0.3), yOut: fy(cx - dx * 0.4, cz - dz * 0.4), found: !!best };
 }
 
-// THE KITCHEN SINK AND TAP: the tap's swan neck, a small patch of the worktop (or the sink in it) with something low over
-// it (the spout, 10 to 45 cm up: wall cupboards are higher and wider), next to a tall thin thing (the tap's body)
+// THE KITCHEN SINK AND TAP: kitchen sinks are under a window, the tap in the middle: the tall thin thing on the worktop under
+// a kitchen window, nearest the window's middle; its swan neck reaches about 17 cm out into the room, over the bowl
 export function sinkTap(D) {
   const { room, map: M } = D; if (room.anchors && room.anchors.sinkTap) return room.anchors.sinkTap;
   const kz = room.zones && room.zones.kitchen, kc = room.kitchen && room.kitchen.counter; if (!kz || !kc) return null;
-  const top = kc.y, cs = M.cell, seen = new Uint8Array(M.top.length); let best = null;
-  const spoutCell = (k) => { const h = M.top[k], ab = M.above[k] - h; return !M.wall[k] && h > top - 0.35 && h < top + 0.05 && ab > 0.09 && ab < 0.45; };
-  for (let z = kz.z0; z < kz.z1; z += cs) for (let x = kz.x0; x < kz.x1; x += cs) {
-    const i = M.idx(x, z); if (i < 0 || seen[i] || !spoutCell(i)) continue;
-    const st = [i], cells = []; seen[i] = 1;
-    while (st.length && cells.length < 60) { const c = st.pop(); cells.push(c); const ii = c % M.nx, jj = (c / M.nx) | 0;
-      for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const k = (jj + b) * M.nx + ii + a; if (k < 0 || k >= M.top.length || seen[k] || !spoutCell(k)) continue; seen[k] = 1; st.push(k); } }
-    if (cells.length >= 60 || cells.length < 1) continue;
-    // the tap's body: something tall and thin close by
-    const c0 = cells.reduce((a, c) => (M.above[c] < M.above[a] ? c : a), cells[0]), ci = c0 % M.nx, cj = (c0 / M.nx) | 0, sx = M.x0 + (ci + 0.5) * cs, sz = M.z0 + (cj + 0.5) * cs;
-    let tap = null; for (let di = -6; di <= 6; di++) for (let dj = -6; dj <= 6; dj++) { const k = (cj + dj) * M.nx + ci + di; if (k < 0 || k >= M.top.length) continue; const hh = M.top[k];
-      if (hh > top + 0.12 && hh < top + 0.55 && !M.wall[k]) { let narrow = 0; for (const [a, b] of [[2, 0], [-2, 0], [0, 2], [0, -2]]) { const q = k + b * M.nx + a; if (q >= 0 && q < M.top.length && M.top[q] < top + 0.06) narrow++; } if (narrow >= 3 && (!tap || hh > tap.y)) tap = { x: M.x0 + (ci + di + 0.5) * cs, z: M.z0 + (cj + dj + 0.5) * cs, y: hh }; } }
-    if (!tap) continue;
-    // the spout's end: the patch cell furthest from the body
-    let sp = null; for (const c of cells) { const x2 = M.x0 + (c % M.nx + 0.5) * cs, z2 = M.z0 + (((c / M.nx) | 0) + 0.5) * cs, d = Math.hypot(x2 - tap.x, z2 - tap.z); if (!sp || d > sp.dd) sp = { x: x2, z: z2, y: M.above[c], dd: d, floorY: M.top[c] }; }
-    const near = room.panesNear ? 0 : 0, sc = { cx: sp.x, cz: sp.z, x0: sp.x - 0.2, x1: sp.x + 0.2, z0: sp.z - 0.15, z1: sp.z + 0.15, y: sp.floorY, top, tap, spout: sp };
-    // (sinks are under the windows: the one nearest a window, if there are any)
-    sc.win = (D.panes || []).reduce((m, p) => Math.min(m, Math.hypot(p.c.x - sp.x, p.c.z - sp.z)), 9);
-    if (!best || sc.win < best.win - 0.2 || (Math.abs(sc.win - best.win) <= 0.2 && sp.dd > best.spout.dd)) best = sc;
+  const top = kc.y, cs = M.cell; let best = null;
+  const panes = (D.panes || []).filter(p => inZone(kz, p.c.x, p.c.z, -0.6));
+  for (const p of panes) {
+    for (let a = -0.7; a <= 0.7; a += cs) for (let d = 0.05; d <= 0.6; d += cs) {
+      const x = p.c.x + p.u.x * a + p.n.x * d, z = p.c.z + p.u.z * a + p.n.z * d, k = M.idx(x, z); if (k < 0 || M.wall[k]) continue;
+      const hh = M.top[k]; if (hh < top + 0.25 || hh > top + 0.6) continue;
+      let narrow = 0; for (const [dx, dz] of [[0.1, 0], [-0.1, 0], [0, 0.1], [0, -0.1]]) { const q = M.idx(x + dx, z + dz); if (q >= 0 && M.top[q] < top + 0.1) narrow++; }
+      if (narrow < 2) continue;
+      const sc = Math.abs(a) + d * 0.3; if (!best || sc < best.sc) best = { sc, x, z, y: hh, p };
+    }
   }
-  return best && best.win < 2.2 ? best : best && !(D.panes && D.panes.length) ? best : null;
+  if (!best) return null;
+  const n = best.p.n, sx = best.x + n.x * 0.17, sz = best.z + n.z * 0.17, k = M.idx(sx, sz); if (k < 0) return null;
+  const surf = top + 0.005, sy = best.y - 0.1;      // (the bowl's flush with the worktop in both kitchens; the drop forms under the neck's end)
+  const spout = { x: sx, z: sz, y: sy, floorY: surf };
+  return { cx: sx, cz: sz, x0: sx - 0.2, x1: sx + 0.2, z0: sz - 0.15, z1: sz + 0.15, y: surf, top, tap: { x: best.x, z: best.z, y: best.y }, spout, win: 0 };
 }
 
 // FENCE AND HEDGE TOPS (and garden walls): long, narrow raised runs outdoors, for birds and the cat to sit and walk on.

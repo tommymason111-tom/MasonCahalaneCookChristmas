@@ -259,15 +259,15 @@ function birdGeos() {
   const wing = new THREE.BoxGeometry(0.05, 0.004, 0.045); wing.translate(0.025, 0, 0);
   return { body: [body, head, beak, tail], wing };
 }
-export function flock(D, n, colours) {
+export function flock(D, n, colours, scale = 1) {
   const G = birdGeos(), cols = []; const geos = G.body.map((g, i) => { const c = new THREE.Color(colours[i] ?? colours[0]); const k = g.attributes.position.count, a = new Float32Array(k * 3); for (let j = 0; j < k; j++) c.toArray(a, j * 3); g = g.index ? g.toNonIndexed() : g; const kk = g.attributes.position.count, aa = new Float32Array(kk * 3); for (let j = 0; j < kk; j++) c.toArray(aa, j * 3); g.setAttribute('color', new THREE.BufferAttribute(aa, 3)); return g; });
   const body = mergeVC(geos), mat = new THREE.MeshLambertMaterial({ vertexColors: true }), wmat = new THREE.MeshLambertMaterial({ color: colours[4] ?? colours[0] });
   const B = new THREE.InstancedMesh(body, mat, n), WL = new THREE.InstancedMesh(G.wing, wmat, n), WR = new THREE.InstancedMesh(G.wing, wmat, n);
   for (const m of [B, WL, WR]) { m.frustumCulled = false; m.userData.details = true; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); D.scene.add(m); }
-  const S = new THREE.Vector3(1, 1, 1), Z = new THREE.Matrix4().makeScale(0, 0, 0);
+  const S = new THREE.Vector3(scale, scale, scale), S1 = new THREE.Vector3(1, 1, 1), Z = new THREE.Matrix4().makeScale(0, 0, 0);
   return { n, set(i, p, yaw, flap, vis = true, pitch = 0) { if (!vis) { B.setMatrixAt(i, Z); WL.setMatrixAt(i, Z); WR.setMatrixAt(i, Z); return; }
       _q.setFromEuler(_e.set(pitch, yaw, 0, 'YXZ')); _m.compose(p, _q, S); B.setMatrixAt(i, _m);
-      const w = new THREE.Matrix4(); for (const [M, s] of [[WL, 1], [WR, -1]]) { w.compose(_v.set(s * 0.025, 0.012, 0), new THREE.Quaternion().setFromEuler(_e.set(0, s > 0 ? 0 : Math.PI, flap)), S); M.setMatrixAt(i, _m.clone().multiply(w)); } },
+      const w = new THREE.Matrix4(); for (const [M, s] of [[WL, 1], [WR, -1]]) { w.compose(_v.set(s * 0.025, 0.012, 0), new THREE.Quaternion().setFromEuler(_e.set(0, s > 0 ? 0 : Math.PI, flap)), S1); M.setMatrixAt(i, _m.clone().multiply(w)); } },
     done() { for (const m of [B, WL, WR]) m.instanceMatrix.needsUpdate = true; } };
 }
 function mergeVC(list) { let n = 0; for (const g of list) n += g.attributes.position.count; const P = new Float32Array(n * 3), N = new Float32Array(n * 3), C = new Float32Array(n * 3); let o = 0; for (const g of list) { g.computeVertexNormals(); P.set(g.attributes.position.array, o * 3); N.set(g.attributes.normal.array, o * 3); C.set(g.attributes.color.array, o * 3); o += g.attributes.position.count; } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setAttribute('color', new THREE.BufferAttribute(C, 3)); return g; }

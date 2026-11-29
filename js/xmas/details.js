@@ -19,7 +19,7 @@ import { buildMore1 } from './details_more1.js';
 import { buildMore2 } from './details_more2.js';
 import { buildMore3 } from './details_more3.js';
 // (released in batches: the first twenty-five, then the hundred more in three parts)
-const MODULES = [['25', build25], ['25b', build25b]];
+const MODULES = [['25', build25], ['25b', build25b], ['more1', buildMore1], ['more2', buildMore2]];
 export const LATER = { more1: buildMore1, more2: buildMore2, more3: buildMore3 };
 
 export function initDetails(game) {
@@ -57,8 +57,10 @@ export function initDetails(game) {
     for (const s of [...(room.spawns || []), ...((room.fixedSpawns || []).map(f => f.pos))]) if (s) D.map.mark(s.x, s.z, 0.2, 0.2);
     for (const it of (game.items && game.items.items) || []) if (it.pos) D.map.mark(it.pos.x, it.pos.z, 0.16, 0.16);
     if (room.stash) D.map.mark(room.stash.x, room.stash.z, 0.4, 0.4);
-    for (const s of game.seats ? game.seats.list : (room.seats || [])) D.map.mark(s.x, s.z, 0.5, 0.5);
+    for (const s of game.seats ? game.seats.list : (room.seats || [])) D.map.mark(s.x, s.z, 0.95, 0.95);      // (the seat and the arms either side)
     for (const d of room.doors || []) { if (!d.group) continue; d.group.updateWorldMatrix(true, false); const h = new THREE.Vector3().setFromMatrixPosition(d.group.matrixWorld); if ((d.h || 1) > 1.6) { const r = (d.w || 0.8) * 2.1; D.map.mark(h.x, h.z, r, r); } else { const r = (d.w || 0.5) * 1.3; D.map.cells(h.x, h.z, r, r, 0, (i) => { if (D.map.isFloor(i)) D.map.used[i] = 1; }); } }      // (a room door's swing; a cupboard's only on the floor in front of it)
+    yield 1; D.map.findBeds();
+    if (room.dogBed) D.map.mark(room.dogBed.x, room.dogBed.z, 0.9, 0.9);
     D.mapMs = performance.now() - t0;
     // the details: each module queues its own (one that fails doesn't stop the rest)
     const run = (id, name, fn) => jobs.push(() => { const t1 = performance.now(); D.lastPos = null; D.cur = id; try { const r = fn(); if (D.lastPos) D.where[id] = D.lastPos; D.note(id, name, r === true || r === undefined, typeof r === 'string' ? r : 'could not be placed'); } catch (e) { console.warn('detail ' + id, e); D.note(id, name, false, e.message); } D.times[id] = Math.round(performance.now() - t1); });

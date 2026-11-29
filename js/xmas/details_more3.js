@@ -53,16 +53,15 @@ export function buildMore3(D, run) {
         else if (b2.st === 'in') { const k = 1 - Math.max(0, b2.t) / 0.8; b2.p.lerpVectors(b2.from, perch, k); F.set(b2.i, b2.p, Math.atan2(perch.x - b2.from.x, perch.z - b2.from.z), Math.sin(D.t * 50), true); if (b2.t < 0) { b2.st = 'eat'; b2.t = 3 + Math.random() * 5; } }
         else { b2.p.copy(perch); F.set(b2.i, b2.p, s.ry + (b2.i ? Math.PI / 2 : -Math.PI / 2), 0, true, Math.sin(D.t * 12 + b2.i) > 0.6 ? 0.7 : 0); if (b2.t < 0 || D.cam.distanceTo(perch) < 1.6) { b2.st = 'away'; b2.t = 4 + Math.random() * 8; D.snd('wings', perch, 0.25); } } }
       F.done(); }, new THREE.Vector3(fx, s.y + 1.2, fz), 25); return true; });
-  run('M74', 'gulls wheeling over Canvey', () => { const F = flock(D, 3, [0xf4f4f4, 0xf0f0f0, 0xe8b020, 0xc8c8cc, 0xb8bcc4]); const c = new THREE.Vector3(gc ? gc[0] : 0, 14, gc ? gc[1] - 6 : 0); let cry = 6;
+  run('M74', 'gulls wheeling over Canvey', () => { const F = flock(D, 3, [0xf4f4f4, 0xf0f0f0, 0xe8b020, 0xc8c8cc, 0xb8bcc4], 5);      // (a herring gull's wingspan, high up) const c = new THREE.Vector3(gc ? gc[0] : 0, 14, gc ? gc[1] - 6 : 0); let cry = 6;
     outdoorTick((dt) => { for (let i = 0; i < 3; i++) { const a = D.t * (0.12 + i * 0.03) + i * 2.1, r = 9 + i * 4; const p = _v.set(c.x + Math.cos(a) * r, c.y + i * 2 + Math.sin(D.t * 0.3 + i) * 1.5, c.z + Math.sin(a) * r * 0.7); _q.identity(); const S = 3.2; const yaw = Math.atan2(-Math.sin(a), Math.cos(a) * 0.7) ;
         F.set(i, p.clone(), yaw, Math.sin(D.t * 4 + i) > 0.6 ? Math.sin(D.t * 9 + i) * 0.7 : 0.15, true, 0); }
       F.done(); if ((cry -= dt) < 0) { cry = 9 + Math.random() * 14; if (!room.indoors(D.cam.x, D.cam.z)) D.snd('gull', c, D.place === 'sandybay' ? 0.5 : 0.3); } });
-    // (gulls are big: the flock's meshes scaled up)
-    D.scene.children.slice(-3).forEach(m => { if (m.isInstancedMesh) m.scale.setScalar(1); }); return true; });
+    return true; });
   run('M75', 'pigeons cooing on a roof ridge', () => { const R = { x0: M.x0 - 10, x1: M.x0 + M.nx * M.cell + 10, z0: M.z0 - 10, z1: M.z0 + M.nz * M.cell + 10 }; const sky = D.sky || (D.sky = skyline(D, R)); let best = null;
     for (let k = 0; k < 600 && !best; k++) { const x = R.x0 + Math.random() * (R.x1 - R.x0), z = R.z0 + Math.random() * (R.z1 - R.z0), y = sky.at(x, z); if (y < 3.2 || y > 7 || room.indoors(x, z)) continue; let hi = true; for (const [dx, dz] of [[0.5, 0], [-0.5, 0], [0, 0.5], [0, -0.5]]) if (sky.at(x + dx, z + dz) > y + 0.02) hi = false; if (!hi) continue;
       const along = Math.abs(sky.at(x + 0.5, z) - y) < Math.abs(sky.at(x, z + 0.5) - y) ? [1, 0] : [0, 1]; if (Math.abs(sky.at(x + along[0] * 0.6, z + along[1] * 0.6) - y) > 0.06) continue; best = { x, z, y, along }; }
-    if (!best) return 'no roof ridge'; const F = flock(D, 2, [0x8a8e98, 0x6a7080, 0x3a3a3a, 0x8a8e98, 0x7a8090]); const ps = [0, 1].map(i => new THREE.Vector3(best.x + best.along[0] * (i * 0.35 - 0.17), best.y + 0.04, best.z + best.along[1] * (i * 0.35 - 0.17)));
+    if (!best) return 'no roof ridge'; const F = flock(D, 2, [0x8a8e98, 0x6a7080, 0x3a3a3a, 0x8a8e98, 0x7a8090], 1.9); const ps = [0, 1].map(i => new THREE.Vector3(best.x + best.along[0] * (i * 0.35 - 0.17), best.y + 0.04, best.z + best.along[1] * (i * 0.35 - 0.17)));
     let coo = 5; outdoorTick((dt) => { ps.forEach((p, i) => F.set(i, p, Math.atan2(best.along[1], -best.along[0]) + (i ? Math.PI : 0) + Math.sin(D.t * 0.5 + i) * 0.3, 0, true, Math.sin(D.t * 3 + i) > 0.8 ? 0.4 : 0)); F.done(); if ((coo -= dt) < 0) { coo = 7 + Math.random() * 9; D.snd('coo', ps[0], 0.4); } }, ps[0], 30); return true; });
   run('M76', 'a squirrel running along the fence', () => { const f = fences[0]; if (!f) return 'no fence';
     const g = new THREE.Group(); const L = (geo, c, p, s = [1, 1, 1], r = [0, 0, 0]) => { const m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: c })); m.position.set(...p); m.scale.set(...s); m.rotation.set(...r); g.add(m); return m; };

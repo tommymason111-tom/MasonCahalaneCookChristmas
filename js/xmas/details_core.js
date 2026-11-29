@@ -91,6 +91,9 @@ export class SurfaceMap {
       const j0 = Math.max(0, Math.floor((Math.min(az, bz, cz) - this.z0) / cs)), j1 = Math.min(this.nz - 1, Math.floor((Math.max(az, bz, cz) - this.z0) / cs));
       if (i1 < i0 || j1 < j0) continue;
       const det = ux * vz - uz * vx; if (Math.abs(det) < 1e-12) continue;
+      if (i1 - i0 <= 1 && j1 - j0 <= 1) {      // (a small triangle, thinner than a cell: a tap's spout, a lamp's stem: counted at its middle too)
+        const mx = (ax + bx + cx) / 3, mz = (az + bz + cz) / 3, my = (ay + by + cy) / 3, c = this.idx(mx, mz);
+        if (c >= 0) { const f = fl[c]; if (k === 1) { if (nY > 0 && my <= f + CAPH && my > top[c]) { top[c] = my; this.col[c] = this.tcol[ti]; } } else if (my > top[c] + 0.003 && my < above[c]) above[c] = my; } }
       for (let j = j0; j <= j1; j++) { const z = this.z0 + (j + 0.5) * cs;
         for (let i = i0; i <= i1; i++) { const x = this.x0 + (i + 0.5) * cs, px = x - ax, pz = z - az;
           const s = (px * vz - pz * vx) / det, r = (ux * pz - uz * px) / det; if (s < -1e-4 || r < -1e-4 || s + r > 1.0001) continue;
@@ -118,12 +121,14 @@ export class SurfaceMap {
     return true;
   }
   // is this footprint flat (all at one height), clear above for h, and free? returns the surface height, or null
-  fits(x, z, w, d, ry, h, { lo = -9, hi = 99, tol = 0.012, margin = 0.02, allowUsed = false, floorOnly = false, notFloor = false, col = null } = {}) {
+  fits(x, z, w, d, ry, h, opts = {}) {
+    const { lo = -9, hi = 99, tol = 0.012, margin = 0.02, allowUsed = false, floorOnly = false, notFloor = false, col = null } = opts;
     const i0 = this.idx(x, z); if (i0 < 0) return null; const y = this.top[i0];
     if (y < lo || y > hi) return null;
     if (floorOnly && Math.abs(y - this.floor[i0]) > 0.02) return null;
     if (notFloor && Math.abs(y - this.floor[i0]) < 0.05) return null;
     if (col && !col(this.col[i0])) return null;
+    if (!opts.bed && this.bed && this.bed[i0]) return null;      // (not on a bed or a sofa's seat: big soft surfaces)
     const ok = this.cells(x, z, w + margin * 2, d + margin * 2, ry, (i) => {
       if (Math.abs(this.top[i] - y) > tol || this.wall[i]) return false;
       if (this.above[i] - y < h) return false;
@@ -169,6 +174,15 @@ export class SurfaceMap {
     return true;
   }
   isFloor(i) { return Math.abs(this.top[i] - this.floor[i]) < 0.02; }
+  // beds (and big sofa seats): connected surfaces 30 to 72 cm up, bigger than 1.1 square metres, indoors
+  findBeds() {
+    const n = this.top.length, bed = new Uint8Array(n), seen = new Uint8Array(n), nx = this.nx, cs = this.cell;
+    for (let i0 = 0; i0 < n; i0++) { if (seen[i0]) continue; const h0 = this.top[i0] - this.floor[i0]; if (h0 < 0.3 || h0 > 0.72 || this.wall[i0]) { seen[i0] = 1; continue; }
+      const st = [i0], cells = []; seen[i0] = 1; const y = this.top[i0];
+      while (st.length) { const c = st.pop(); cells.push(c); const i = c % nx, j = (c / nx) | 0; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const ii = i + a, jj = j + b; if (ii < 0 || jj < 0 || ii >= nx || jj >= this.nz) continue; const k = jj * nx + ii; if (seen[k] || this.wall[k] || Math.abs(this.top[k] - y) > 0.06) continue; seen[k] = 1; st.push(k); } }
+      if (cells.length * cs * cs > 1.1) { const c = cells[0]; const x = this.x0 + (c % nx + 0.5) * cs, z = this.z0 + (((c / nx) | 0) + 0.5) * cs; if (!this.room.indoors || this.room.indoors(x, z)) for (const k of cells) bed[k] = 1; } }
+    this.bed = bed;
+  }
 }
 
 // the meshes that make up the level itself (not people, food, loose props, glows, the sky, the player)
@@ -244,11 +258,11 @@ export class Builder {
 }
 const clean = (g) => { g = g.index ? g.toNonIndexed() : g; for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); return g; };
 
-// the static detail meshes: everything put down that never moves, merged by material in 8 m patches
+// the static detail meshes: everything put down that never moves, merged by material in 16 m patches
 export class Statics {
   constructor(scene, atlas) { this.scene = scene; this.atlas = atlas; this.cells = new Map(); this.meshes = []; }
   add(b) {
-    const key = (g) => { g.computeBoundingBox(); const c = g.boundingBox.getCenter(_p); return Math.floor(c.x / 8) + ',' + Math.floor(c.z / 8); };
+    const key = (g) => { g.computeBoundingBox(); const c = g.boundingBox.getCenter(_p); return Math.floor(c.x / 16) + ',' + Math.floor(c.z / 16); };      // (16 m blocks: few draws, still culled when behind you)
     for (const [list, kind] of [[b.vc, 'vc'], [b.tx, 'tx'], [b.gl, 'gl']]) for (const g of list) { const k = kind + ':' + key(g); (this.cells.get(k) || this.cells.set(k, []).get(k)).push(g); }
     b.vc = []; b.tx = []; b.gl = [];
   }

@@ -37,7 +37,7 @@ export function buildMore2(D, run) {
       else { if (off < 2.5 && Math.random() < dt * 14) D.puffs.emit(top.x, top.y - 0.005, top.z, { vy: 0.12, rise: 0.02, drag: 0.4, life: 2.2, s0: 0.004, s1: 0.03, a: 0.3 * (1 - off / 2.5), color: 0xb0b0b0, wob: 0.02 }); if ((off += dt) > 25) { lit = true; f.visible = halo.visible = true; D.snd('match', top, 0.5); } } }, top, 10);
     D.taps.add({ pos: top, r: 0.08, onTap: () => { if (!lit) return; lit = false; off = 0; f.visible = halo.visible = false; D.snd('blow', top, 0.6); toast(D, '🕯️ Phoo. (Nan will light it again.)', 2); } }); return true; });
   let lampTop = null;
-  run('M42', 'a table lamp you can switch on and off', () => { const s = spot(D, side, 0.26, 0.26, 0.62, { lo: 0.4, hi: 1.1 }); if (!s) return 'no room';
+  run('M42', 'a table lamp you can switch on and off', () => { const s = spot(D, side, 0.24, 0.24, 0.6, { lo: 0.4, hi: 1.1, hard: true }); if (!s) return 'no room';
     const b = D.builder(); b.cyl(0.07, 0.08, 0.025, 0, 0.0125, 0, 0xd4af37, 18); b.geo(new THREE.SphereGeometry(0.07, 16, 12), 0x2a5a8a, [0, 0.11, 0], [0, 0, 0], [1, 1.2, 1]); b.cyl(0.008, 0.008, 0.16, 0, 0.27, 0, 0xd4af37, 8);
     const shade = new THREE.CylinderGeometry(0.08, 0.13, 0.17, 24, 1, true); b.geo(shade, 0xf2e8d4, [0, 0.4, 0]); b.cyl(0.081, 0.081, 0.006, 0, 0.485, 0, 0xd4af37, 24); b.cyl(0.131, 0.131, 0.006, 0, 0.315, 0, 0xd4af37, 24);
     const g = obj(D, b, s.x, s.y, s.z, s.ry); g.children[0].material = g.children[0].material.clone(); g.children[0].material.side = THREE.DoubleSide;
@@ -49,10 +49,10 @@ export function buildMore2(D, run) {
     const set = () => { bulb.visible = inner.visible = pool.visible = halo.visible = on; };
     D.tick(() => { halo.quaternion.copy(D.game.camera.quaternion); }, P, 12);
     D.taps.add({ pos: P, r: 0.16, onTap: () => { on = !on; set(); D.snd('click', P, 0.6); } }); lampTop = { g, y: 0.488 }; return true; });
-  run('M43', 'Christmas cards stood on the side (tap to open)', () => { const s = spot(D, [A.lounge && [...A.lounge, 2.8], ...side], 0.62, 0.12, 0.2, { lo: 0.5, hi: 1.4 }); if (!s) return 'no room';
+  run('M43', 'Christmas cards stood on the side (tap to open)', () => { const s = spot(D, [A.lounge && [...A.lounge, 2.8], ...side], 0.4, 0.12, 0.2, { lo: 0.5, hi: 1.4, hard: true }); if (!s) return 'no room';
     const grp = new THREE.Group(); grp.position.set(s.x, s.y, s.z); grp.rotation.y = s.ry; D.scene.add(grp); const cards = [];
-    for (let i = 0; i < 5; i++) { const k = 3 + i * 2, w = 0.1, h = 0.13, front = cardArt(D, k), ins = cardInside(D, k);
-      const c = new THREE.Group(); c.position.set(-0.24 + i * 0.12, 0, (i % 2) * 0.02); c.rotation.y = (i - 2) * 0.12; grp.add(c);
+    for (let i = 0; i < 3; i++) { const k = 3 + i * 2, w = 0.1, h = 0.13, front = cardArt(D, k), ins = cardInside(D, k);
+      const c = new THREE.Group(); c.position.set(-0.13 + i * 0.13, 0, (i % 2) * 0.02); c.rotation.y = (i - 1) * 0.15; grp.add(c);
       const back = new THREE.Group(); back.rotation.y = 0.45; c.add(back); const bb = D.builder(); bb.print(ins, w, h, [-w / 2, h / 2, 0.0006], [0, 0, 0]); bb.box(w, h, 0.001, -w / 2, h / 2, 0, 0xfbf8f0); back.add(bb.mesh(D.atlas));
       const fr = new THREE.Group(); fr.rotation.y = -0.45; c.add(fr); const fb = D.builder(); fb.print(front, w, h, [w / 2, h / 2, 0.0006], [0, 0, 0]); fb.print(ins, w, h, [w / 2, h / 2, -0.0006], [0, Math.PI, 0]); fr.add(fb.mesh(D.atlas));
       cards.push({ c, fr, back, open: 0, want: 0, k });
@@ -85,7 +85,7 @@ export function buildMore2(D, run) {
       else if (st === 'done') { rumble.set(0, P); if (t > 30) st = 'idle'; }
       em(dt, true); }, worldPos(m, new THREE.Vector3()), 14);
     D.taps.add({ pos: () => worldPos(m, _v).add(_w.set(0, bb.min.y + 0.02, 0)), r: 0.05, onTap: boil }); D.boilKettle = boil; return true; });
-  run('M46', 'a toaster (tap: POP)', () => { const s = spot(D, [A.kc, A.island], 0.3, 0.18, 0.32, { lo: 0.8, hi: 1.1 }); if (!s) return 'no room on the side';
+  run('M46', 'a toaster (tap: POP)', () => { const s = spot(D, [A.kc, A.island], 0.3, 0.18, 0.32, { anywhere: false, lo: 0.8, hi: 1.1, hard: true }); if (!s) return 'no room on the side';
     const b = D.builder(); b.geo(new THREE.CapsuleGeometry(0.075, 0.13, 4, 12), 0xe8e0c8, [0, 0.09, 0], [0, 0, Math.PI / 2], [1, 1.15, 0.95]); b.box(0.27, 0.012, 0.15, 0, 0.006, 0, 0x2a2a2a);
     for (const z of [-0.025, 0.025]) b.box(0.15, 0.004, 0.022, 0, 0.176, z, 0x111111); b.box(0.02, 0.06, 0.006, 0.12, 0.1, 0.075, 0x666666); b.cyl(0.012, 0.012, 0.012, -0.11, 0.06, 0.078, 0x222222, 10, [Math.PI / 2, 0, 0]);
     const g = obj(D, b, s.x, s.y, s.z, s.ry);
@@ -133,7 +133,7 @@ export function buildMore2(D, run) {
     grp.traverse(o => { o.userData.details = true; }); let open = 0, want = 0; const P = new THREE.Vector3(s.x, s.y + 0.01, s.z);
     D.tick((dt) => { open += (want - open) * Math.min(1, dt * 4); lid.rotation.z = open * 2.4; if (want && open > 0.98 && Math.random() < dt * 0.05) want = 0; }, P, 6);
     D.taps.add({ pos: P, r: 0.09, onTap: () => { want = want ? 0 : 1; if (want) { D.snd('tune', P, 0.5); toast(D, '🎵 It plays a tinny tune. It will now play forever.', 2.5); } } }); return true; });
-  run('M52', 'a dancing Santa (tap: he dances)', () => { const s = spot(D, [A.tree, ...side], 0.14, 0.14, 0.34, { lo: 0.0, hi: 1.2, floor: false }) || spot(D, [A.tree], 0.14, 0.14, 0.34, { floor: true }); if (!s) return 'no room';
+  run('M52', 'a dancing Santa (tap: he dances)', () => { const s = spot(D, [A.tree, ...side], 0.14, 0.14, 0.34, { lo: 0.3, hi: 1.2, hard: true }) || spot(D, [A.tree], 0.14, 0.14, 0.34, { floor: true }); if (!s) return 'no room';
     const base = D.builder(); base.cyl(0.06, 0.065, 0.03, 0, 0.015, 0, 0x1a1a1a, 16); const lab = textCard(D, 'PRESS ME', { w: 96, h: 32, bg: '#1a1a1a', fg: '#ffd400', font: 'bold 20px Arial' }); base.print(lab, 0.05, 0.016, [0, 0.015, 0.0652]);
     const g = obj(D, base, s.x, s.y, s.z, s.ry); const body = new THREE.Group(); body.position.y = 0.03; g.add(body); const sb = D.builder();
     sb.geo(new THREE.CylinderGeometry(0.035, 0.05, 0.12, 12), 0xc8102e, [0, 0.06, 0]); sb.box(0.1, 0.012, 0.012, 0, 0.065, 0.0, 0x1a1a1a); sb.sph(0.03, 0, 0.145, 0, 0xf1c3a5); sb.geo(new THREE.SphereGeometry(0.032, 10, 8, 0, TAU, Math.PI / 2, Math.PI / 2), 0xffffff, [0, 0.14, 0.008]); sb.geo(new THREE.ConeGeometry(0.03, 0.06, 10), 0xc8102e, [0, 0.19, 0], [0, 0, -0.3]); sb.sph(0.009, 0.015, 0.215, 0, 0xffffff);
@@ -182,7 +182,7 @@ export function buildMore2(D, run) {
   run('M57', "the tree's lights glowing on the wall behind", () => { const T = D.room.tree; if (!T) return 'no tree'; const fy = floorY(D, T.x, T.z); const ws = wallsAround(D, T.x, fy + 1.1, T.z, 1.6).filter(w => w.d < 1.4); if (!ws.length) return 'no wall behind the tree';
     const ms = ws.slice(0, 2).map((w, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.8), glowMat([0xffb060, 0xff7090][i], 0.22)); m.position.set(w.x + w.nx * 0.01, fy + 1.1, w.z + w.nz * 0.01); m.lookAt(m.position.clone().add(new THREE.Vector3(w.nx, 0, w.nz))); D.scene.add(m); return m; });
     D.tick(() => { const k = D.treeGlow ?? 1; ms.forEach((m, i) => { m.material.opacity = 0.05 + 0.2 * k * (0.85 + 0.15 * Math.sin(D.t * (2 + i))); }); }, new THREE.Vector3(T.x, fy + 1, T.z), 12); return true; });
-  run('M58', 'the kitchen timer (TURKEY RESTING)', () => { const s = spot(D, [A.kc, A.island], 0.1, 0.1, 0.1, { lo: 0.8, hi: 1.1 }); if (!s) return 'no room';
+  run('M58', 'the kitchen timer (TURKEY RESTING)', () => { const s = spot(D, [A.kc, A.island], 0.1, 0.1, 0.1, { anywhere: false, lo: 0.8, hi: 1.1 }); if (!s) return 'no room';
     const b = D.builder(); b.geo(new THREE.SphereGeometry(0.035, 14, 10), 0xf6f2e8, [0, 0.036, 0], [0, 0, 0], [1, 1.15, 1]); b.geo(new THREE.SphereGeometry(0.0355, 14, 6, 0, TAU, 0, 0.8), 0xc8102e, [0, 0.036, 0], [0, 0, 0], [1, 1.15, 1]); for (let i = 0; i < 12; i++) { const a = i / 12 * TAU; b.box(0.002, 0.008, 0.002, Math.cos(a) * 0.0355, 0.03, Math.sin(a) * 0.0355, 0x222222, [0, -a, 0]); }
     const lab = textCard(D, 'TURKEY RESTING', { w: 128, h: 32, bg: '#fff7a8', fg: '#c8102e', font: 'bold 18px Arial' }); b.box(0.07, 0.004, 0.02, 0, 0.002, 0.06, 0xfff7a8); b.flat(lab, 0.068, 0.017, 0, 0.0045, 0.06, 0);
     const g = obj(D, b, s.x, s.y, s.z, s.ry); let next = 120 + Math.random() * 120, ring = 0; const P = new THREE.Vector3(s.x, s.y + 0.04, s.z);
@@ -201,7 +201,7 @@ export function buildMore2(D, run) {
     D.tick((dt) => { t += dt; const on = (t % 600) < 420; l.set(on ? clamp(2 / Math.max(1, D.cam.distanceTo(P)), 0, 1) * 0.1 : 0, P); }, P, 8); return true; });
   run('M62', 'the doorbell: a neighbour with a card', () => { const fd = A.fd; if (!fd) return 'no front door'; const P = new THREE.Vector3(fd.x + fd.inX * 1.5, fd.y + 2, fd.z + fd.inZ * 1.5); let next = 200 + Math.random() * 200;
     D.tick((dt) => { if ((next -= dt) < 0) { next = 300 + Math.random() * 300; D.snd('doorbell', P, 0.8); const who2 = pick(['Val from number 9', 'Maureen', 'Pat and Ron', 'Big Sue', 'the Johnsons']); setTimeout(() => { toast(D, '🔔 Ding dong! Just ' + who2 + ' dropping a card round. Merry Christmas!', 4); if (D.post) D.post(); const n = who(D, 'joan'); if (n) n.say(pick(['That\'ll be for me.', 'Ooh, who\'s that? Tell them to come in!', 'Everyone on the park knows I\'m in today.']), 3); }, 1500); } }); return true; });
-  run('M63', 'the Christmas pudding (tap: light the brandy)', () => { const s = spot(D, [A.table, A.kc, A.island], 0.2, 0.2, 0.2, { lo: 0.7, hi: 1.1 }); if (!s) return 'no room';
+  run('M63', 'the Christmas pudding (tap: light the brandy)', () => { const s = spot(D, [A.table, A.kc, A.island], 0.2, 0.2, 0.2, { anywhere: false, lo: 0.7, hi: 1.1 }); if (!s) return 'no room';
     const b = D.builder(); b.cyl(0.1, 0.09, 0.012, 0, 0.006, 0, 0xf6f4ee, 22); b.geo(new THREE.SphereGeometry(0.07, 16, 10, 0, TAU, 0, Math.PI / 2), 0x4a2210, [0, 0.012, 0], [0, 0, 0], [1, 1.05, 1]); const R = rng(6); for (let i = 0; i < 20; i++) { const a = R() * TAU, e = R() * 1.3; b.sph(0.005, Math.cos(a) * Math.cos(e) * 0.07, 0.012 + Math.sin(e) * 0.07, Math.sin(a) * Math.cos(e) * 0.07, 0x2a1008); }
     const cust = new THREE.SphereGeometry(0.072, 16, 6, 0, TAU, 0, 0.6); b.geo(cust, 0xfaf3dc, [0, 0.012, 0], [0, 0, 0], [1, 1.05, 1]); for (const k of [-1, 1]) b.geo(new THREE.SphereGeometry(0.02, 6, 4), 0x2a6a2a, [k * 0.015, 0.088, 0], [0, 0, k * 0.5], [1.4, 0.3, 0.6]); for (let i = 0; i < 3; i++) b.sph(0.006, -0.006 + i * 0.006, 0.09, 0.008, 0xd01818);
     const g = obj(D, b, s.x, s.y, s.z, s.ry); const fl = []; for (let i = 0; i < 6; i++) { const f = flame(2.2); f.material = f.material.clone(); f.material.color.setHex(0x6080ff); const a = i / 6 * TAU; f.position.set(Math.cos(a) * 0.04, 0.07, Math.sin(a) * 0.04); f.visible = false; g.add(f); fl.push(f); }
