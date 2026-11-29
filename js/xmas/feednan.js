@@ -239,6 +239,7 @@ export function cleanSpawns(room) {
   const sp = room.spawns; if (!sp || !sp.length || room.__nhClean) return { kept: sp ? sp.length : 0, moved: 0, dropped: 0 };
   let moved = 0, dropped = 0; const out = [], log = [];
   for (const p of sp) { if (room.stash && Math.hypot(room.stash.x - p.x, room.stash.z - p.z) < 0.4) { dropped++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), "Nan's tin: Quality Street only"]); continue; }
+    if (inKeepClear(room, p, 0.03)) { dropped++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), 'keep-clear box']); continue; }
     if (!sensibleSpot(room, p)) { dropped++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), 'not a food place', zoneAt(room, p.x, p.z)]); continue; }
     const why = {}, q = checkSpot(room, p, 0.04, why); if (!q) { dropped++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), why.r, zoneAt(room, p.x, p.z)]); continue; } if (q !== p) { moved++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), 'moved:' + why.r]); p.copy(q); } out.push(p); }
   if (out.length >= 6) { sp.length = 0; sp.push(...out); } else dropped = 0;      // (never leave a house with nowhere for food at all)
@@ -251,7 +252,17 @@ export function cleanSpawns(room) {
 // is nudged across the same surface to a clear spot, or else put on another free spawn spot. Thrown things aren't touched.
 const GAP = 0.025, _bb = new THREE.Box3(), _q3 = new THREE.Vector3(); let keepSpawn = false;      // (keepSpawn: this one stays even if it's crowded: its spot was cleared for it)
 function looseBox(e) { if (!e.mesh) return null; if (!e.heldBy && e._nhBox && e._nhAt && e.mesh.position.equals(e._nhAt)) return e._nhBox; e.mesh.updateMatrixWorld(true); e._nhBox = (e._nhBox || new THREE.Box3()).setFromObject(e.mesh); e._nhAt = (e._nhAt || new THREE.Vector3()).copy(e.mesh.position); return e._nhBox; }
+// the level's keep-clear boxes (room.anchors.noDetail: the memorial frames, the fly screen, the fridges' insides, the
+// doorways): no food is put or nudged into them, except food meant to be in a fridge (its own fixed spot)
+export function inKeepClear(room, p, r = 0) {
+  const nd = room.anchors && room.anchors.noDetail; if (!nd) return false;
+  for (const b of nd) if (b && p.x > b.x0 - r && p.x < b.x1 + r && p.z > b.z0 - r && p.z < b.z1 + r && p.y > (b.y0 ?? -9) - r && p.y < (b.y1 ?? 9) + r) return true;
+  return false;
+}
+const nearFixedSpot = (room, p) => (room.fixedSpawns || []).some(f => f.pos.distanceTo(p) < 0.18);      // (a fridge's drinks settle a little)
+const atFixedSpot = (room, p) => (room.fixedSpawns || []).some(f => Math.abs(f.pos.x - p.x) < 0.03 && Math.abs(f.pos.z - p.z) < 0.03 && Math.abs(f.pos.y - p.y) < 0.06);
 export function spotBlocked(game, p, r, self = null, food = true) {
+  if (!game.__fixedOK && inKeepClear(game.room, p, r)) return 'keep-clear';
   if (food) for (const it of game.items.items) { if (it === self || it.dead || it.heldBy) continue; const d = r + it.radius + GAP; if (it.pos.distanceToSquared(p) < d * d) return 'food'; }
   // (a box under it counts too: dropped on to a remote or a chopping board, it'd land on it)
   const near = (b) => { _q3.copy(p); if (p.y > b.max.y && p.y - b.max.y < 0.35) _q3.y = b.max.y; return b.distanceToPoint(_q3) < r + GAP; };
@@ -265,7 +276,7 @@ export function guardSpawns(game) {
   items.spawn = (type, pos, vel = null, v = null) => {
     const it = orig(type, pos, vel, v); if (vel || !it || game.__nhNoGuard) return it;
     it.nhSpot = room.spawns && room.spawns.includes(pos) ? pos : null; it.nhFromY = it.pos.y;      // (where it was put: if it ends up well below that, the spot's no good: rescueFood)
-    const r = it.radius; if (!spotBlocked(game, it.pos, r, it)) return it;
+    const r = it.radius; game.__fixedOK = atFixedSpot(room, it.pos); const blocked = spotBlocked(game, it.pos, r, it); game.__fixedOK = false; if (!blocked) return it;
     const p0 = it.pos.clone(), top0 = restTop(room, p0.x, p0.y, p0.z);
     for (let d = 0.04; d <= 0.5; d += 0.04) for (let a = 0; a < 16; a++) {
       const x = p0.x + Math.cos((a + d * 7) / 16 * Math.PI * 2) * d, z = p0.z + Math.sin((a + d * 7) / 16 * Math.PI * 2) * d;
@@ -302,7 +313,7 @@ export function rescueFood(game, dt) {
     // put on a spot that turned out not to hold anything (it fell through to the floor): that spot's dropped, and it's put elsewhere
     if (it.nhFromY != null && it.age < 10 && !it.thrownByPlayer && it.pos.y < it.nhFromY - 0.3) { const sp = room.spawns, k = it.nhSpot ? sp.indexOf(it.nhSpot) : -1; if (k >= 0 && sp.length > 6) sp.splice(k, 1); it.nhFromY = null;
       const type = it.type; items.remove(it); items.spawn(type, items.freeSpawn()); n++; continue; }
-    if (itemReachable(room, it)) continue;
+    if (itemReachable(room, it) && !(inKeepClear(room, it.pos, 0) && !nearFixedSpot(room, it.pos) && !it.thrownByPlayer)) continue;
     const type = it.type; items.remove(it); items.spawn(type, items.freeSpawn()); n++; }
   return n;
 }
@@ -1237,7 +1248,7 @@ export class Hangry {
     const fixed = (room.fixedSpawns || []).filter(f => f.id === w && sensibleSpot(room, f.pos)).map(f => f.pos);
     const tables = FOODS[w].drink && !/prosecco|baileys|sherry/.test(w) ? [] : (room.spawns || []).filter(q => sensibleSpot(room, q));
     const pool = (fixed.length ? fixed : []).concat(tables), far = (q) => last.every(l => Math.hypot(l.x - q.x, l.z - q.z) > 0.5) && (!last.length || roomAt(room, q.x, q.z) !== last[last.length - 1].room || Math.hypot(q.x - last[last.length - 1].x, q.z - last[last.length - 1].z) > 4);
-    const clear = (q) => !spotBlocked(g, q, r, null, false);      // (no prop or detail in the way: food there just makes way)
+    const clear = (q) => { g.__fixedOK = fixed.includes(q); const b = spotBlocked(g, q, r, null, false); g.__fixedOK = false; return !b; };      // (no prop or detail in the way: food there just makes way)
     let opts = pool.filter(q => far(q) && clear(q)); if (!opts.length) opts = pool.filter(far); if (!opts.length) opts = pool.filter(q => last.every(l => Math.hypot(l.x - q.x, l.z - q.z) > 0.5)); if (!opts.length) opts = pool;
     if (!opts.length) { this.wantItem = null; return null; }
     // a drink in its fridge if it lives in one (most of the time), else a table / worktop
@@ -1245,6 +1256,7 @@ export class Hangry {
     // clear the spot: whatever's sat right on it (the Christmas spread) makes way
     for (const o of items.items.slice()) if (!o.dead && !o.heldBy && o.pos.distanceTo(at) < Math.max(0.12, r + o.radius)) { items.remove(o); items.queueRespawn(o.type, 8); }
     keepSpawn = true; let it; try { it = items.spawn(w, at); } finally { keepSpawn = false; } this.wantItem = it;
+    for (const o of items.items.slice()) if (o !== it && !o.dead && !o.heldBy && o.pos.distanceTo(it.pos) < it.radius + o.radius + 0.025) { items.remove(o); items.queueRespawn(o.type, 8); }      // (hers has the spot: anything crowding it moves along)
     last.push({ x: it.pos.x, z: it.pos.z, room: roomAt(room, it.pos.x, it.pos.z) }); if (last.length > 2) last.shift();
     return it;
   }
