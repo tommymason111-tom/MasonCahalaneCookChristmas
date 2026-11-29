@@ -423,7 +423,7 @@ function seenBlocked(a, b) {
 player.canGrabNow = (a, p, box = null) => { if (!reachable(a, p)) return false;
   // sample points inside the thing's own box (its middle, and towards its top, bottom and sides: never outside it)
   const B = box || new THREE.Box3().setFromCenterAndSize(p, new THREE.Vector3(0.06, 0.06, 0.06)), c = B.getCenter(new THREE.Vector3()), hs = B.getSize(new THREE.Vector3()).multiplyScalar(0.35);
-  const from = [a, a.clone().add({ x: 0, y: -0.35, z: 0 })];      // (from your eye, or reaching in lower down with your arm: under a shelf)
+  const from = [a, a.clone().add({ x: 0, y: -0.35, z: 0 }), a.clone().add({ x: 0, y: -0.8, z: 0 })];      // (from your eye, reaching in lower down with your arm (under a shelf), or bending down to a low one)
   for (const f of from) for (const o of [[0, 0, 0], [0, -1, 0], [0, 1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]]) if (!seenBlocked(f, _md.set(c.x + o[0] * hs.x, c.y + o[1] * hs.y, c.z + o[2] * hs.z).clone())) return true;
   return false; };
 player.canReach = (p) => reachable(player.head, p);
