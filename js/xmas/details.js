@@ -19,6 +19,12 @@ import { buildMore1 } from './details_more1.js';
 import { buildMore2 } from './details_more2.js';
 import { buildMore3 } from './details_more3.js';
 // (released in batches: the first twenty-five, then the hundred more in three parts)
+// THE OWNER ASKED FOR THESE OFF (both houses): paper hats on people's heads (R21), the garden gnome (M90), litter outside (the leaves
+// skittering about, M91; the paper aeroplane in the hedge, M97), puddles (M84), the washing line (M83), the bird feeder and its blue tits
+// (M73), the bird bath (M88), floor clutter (the RC car box M10, Karen's tubs M19 and caddy M20, Nan's trolley bag M31, Charli's
+// suitcase M39, Paul's toolbox M40, the airer M69, the biscuit-tin sewing kit M70), the doorbell visitors (M62), the car going by
+// and the traffic hum (M77, M78)
+const OWNER_OFF = new Set(['R21', 'M90', 'M91', 'M97', 'M84', 'M83', 'M73', 'M88', 'M10', 'M19', 'M20', 'M31', 'M39', 'M40', 'M69', 'M70', 'M62', 'M77', 'M78']);
 const MODULES = [['25', build25], ['25b', build25b], ['more1', buildMore1], ['more2', buildMore2], ['more3', buildMore3]];
 export const LATER = { more1: buildMore1, more2: buildMore2, more3: buildMore3 };
 
@@ -57,13 +63,16 @@ export function initDetails(game) {
     for (const s of [...(room.spawns || []), ...((room.fixedSpawns || []).map(f => f.pos))]) if (s) D.map.mark(s.x, s.z, 0.2, 0.2);
     for (const it of (game.items && game.items.items) || []) if (it.pos) { const r = Math.max(0.08, (it.radius || 0.06) + 0.03); D.map.markBox(new THREE.Box3(new THREE.Vector3(it.pos.x - r, 0, it.pos.z - r), new THREE.Vector3(it.pos.x + r, 0, it.pos.z + r)), true); }      // (the food, likewise)
     if (room.stash) D.map.mark(room.stash.x, room.stash.z, 0.4, 0.4);
+    // the level's keep-clear boxes (a fly screen, a doorway, inside the fridges): nothing on the floor there, nothing hung there
+    for (const b of (room.anchors && room.anchors.noDetail) || []) { const q = b.min && b.max ? { x0: b.min.x, x1: b.max.x, z0: b.min.z, z1: b.max.z } : b; if (!isFinite(q.x0) || !isFinite(q.x1)) continue;
+      for (let z = Math.min(q.z0, q.z1); z <= Math.max(q.z0, q.z1) + 0.025; z += D.map.cell) for (let x = Math.min(q.x0, q.x1); x <= Math.max(q.x0, q.x1) + 0.025; x += D.map.cell) { const i = D.map.idx(x, z); if (i >= 0) D.map.used[i] = 2; } }
     for (const s of game.seats ? game.seats.list : (room.seats || [])) D.map.mark(s.x, s.z, 0.95, 0.95);      // (the seat and the arms either side)
     for (const d of room.doors || []) { if (!d.group) continue; d.group.updateWorldMatrix(true, false); const h = new THREE.Vector3().setFromMatrixPosition(d.group.matrixWorld); if ((d.h || 1) > 1.6) { const r = (d.w || 0.8) * 2.1; D.map.mark(h.x, h.z, r, r); } else { const r = (d.w || 0.5) * 1.3; D.map.cells(h.x, h.z, r, r, 0, (i) => { if (D.map.isFloor(i)) D.map.used[i] = 1; }); } }      // (a room door's swing; a cupboard's only on the floor in front of it)
     yield 1; D.map.findBeds();
     if (room.dogBed) D.map.mark(room.dogBed.x, room.dogBed.z, 0.9, 0.9);
     D.mapMs = performance.now() - t0;
     // the details: each module queues its own (one that fails doesn't stop the rest)
-    const run = (id, name, fn) => jobs.push(() => { const t1 = performance.now(); D.lastPos = null; D.cur = id; try { const r = fn(); if (D.lastPos) D.where[id] = D.lastPos; D.note(id, name, r === true || r === undefined, typeof r === 'string' ? r : 'could not be placed'); } catch (e) { console.warn('detail ' + id, e); D.note(id, name, false, e.message); } D.times[id] = Math.round(performance.now() - t1); });
+    const run = (id, name, fn) => { if (OWNER_OFF.has(id)) return; jobs.push(() => { const t1 = performance.now(); D.lastPos = null; D.cur = id; try { const r = fn(); if (D.lastPos) D.where[id] = D.lastPos; D.note(id, name, r === true || r === undefined, typeof r === 'string' ? r : 'could not be placed'); } catch (e) { console.warn('detail ' + id, e); D.note(id, name, false, e.message); } D.times[id] = Math.round(performance.now() - t1); }); };
     D.times = {}; D.where = {};
     for (const [name, fn] of MODULES) { try { fn(D, run); } catch (e) { console.warn('details ' + name, e); D.skipped.push(name + ': ' + e.message); } }
     jobs.push(() => { D.statics.build(); D.buildMs = performance.now() - t0; D.done = true; });

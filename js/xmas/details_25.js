@@ -403,24 +403,22 @@ function footprints(D) {
 // ================================================================ 8. THE FRIDGE (its hum; its light when it's opened)
 function fridges(D) {
   let n = 0; const fr = (D.room.doors || []).filter(d => /fridge/i.test(d.name || ''));
-  const glowTex = ownTex(128, 256, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#fdfefe'); gr.addColorStop(1, '#dfeaf2'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    g.fillStyle = 'rgba(160,180,195,0.9)'; for (let i = 1; i < 5; i++) g.fillRect(4, i * h / 5, w - 8, 4);
-    const C = ['#c8102e', '#e8c040', '#3a8a3a', '#f4f4f4', '#7a4a2a', '#2a5ac8']; for (let s = 0; s < 4; s++) for (let i = 0; i < 6; i++) { if ((s * 7 + i) % 3 === 0) continue; g.fillStyle = C[(s + i) % C.length]; g.fillRect(8 + i * 19, (s + 1) * h / 5 - 30, 14, 26); } });
+      // (no painted contents: the fridge's own things show; just its light)
   for (const d of fr) {
     const grp = d.group; if (!grp || !grp.parent) continue; grp.updateWorldMatrix(true, false);
     const par = grp.parent.matrixWorld, H = grp.position.clone(), w = d.w || 0.6, h = d.h || 1.2;
     const at = (ang, u, v) => new THREE.Vector3(u * Math.cos(ang), v, -u * Math.sin(ang)).add(H).applyMatrix4(par);
     const h0 = at(d.closed, 0, 0), e0 = at(d.closed, w, 0), e1 = at(d.openA, w, 0), top = at(d.closed, 0, h);
     const along = e0.clone().sub(h0), W = along.length(); along.normalize(); let nrm = new THREE.Vector3(-along.z, 0, along.x); if (nrm.dot(e1.clone().sub(e0)) > 0) nrm.negate();      // (nrm: into the fridge)
-    const Hh = top.y - h0.y, cen = h0.clone().addScaledVector(along, W / 2).addScaledVector(nrm, 0.05); cen.y += Hh / 2;
-    const plane = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.86, Hh * 0.9), new THREE.MeshBasicMaterial({ map: glowTex, transparent: true, opacity: 0, toneMapped: false, depthWrite: false }));
-    plane.position.copy(cen); plane.lookAt(cen.clone().sub(nrm)); plane.visible = false; D.scene.add(plane);
+    const Hh = top.y - h0.y, cen = h0.clone().addScaledVector(along, W / 2).addScaledVector(nrm, 0.05); cen.y += Hh / 2; const back = cen.clone().addScaledVector(nrm, 0.5);      // (the glow at the back, behind whatever's on the shelves)
+    const plane = new THREE.Mesh(new THREE.PlaneGeometry(W * 0.8, Hh * 0.85), new THREE.MeshBasicMaterial({ map: blobGlow(), color: 0xe8f2ff, transparent: true, opacity: 0, toneMapped: false, depthWrite: false, blending: THREE.AdditiveBlending }));      // (a soft plain glow, no picture)
+    plane.position.copy(back); plane.lookAt(back.clone().sub(nrm)); plane.visible = false; D.scene.add(plane);
     const spill = new THREE.Mesh(new THREE.PlaneGeometry(1.4, 1.1), new THREE.MeshBasicMaterial({ map: blobGlow(), color: 0xdfefff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
     spill.rotation.x = -Math.PI / 2; const fl = h0.clone().addScaledVector(along, W / 2).addScaledVector(nrm, -0.55); spill.position.set(fl.x, floorY(D, fl.x, fl.z) + 0.006, fl.z); spill.visible = false; D.scene.add(spill);
     const hum = D.loop('fridge'); let was = 0;
     D.tick(() => {
       const open = clamp(Math.abs((d.angle ?? d.closed) - d.closed) / Math.max(0.2, Math.abs(d.openA - d.closed)) * 3, 0, 1);
-      plane.visible = spill.visible = open > 0.01; plane.material.opacity = open; spill.material.opacity = open * 0.35;
+      plane.visible = spill.visible = open > 0.01; plane.material.opacity = open * 0.55; spill.material.opacity = open * 0.35;
       const dd = D.cam.distanceTo(cen); hum.set(clamp(1.6 / Math.max(0.6, dd), 0, 1) * (0.05 + open * 0.05), cen);
       if (was > 0.05 && open <= 0.01) D.snd('seal', cen, 0.6); was = open;
     }, cen, 9);

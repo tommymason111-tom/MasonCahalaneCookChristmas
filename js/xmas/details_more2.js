@@ -124,7 +124,7 @@ export function buildMore2(D, run) {
       if (v > 0.6 && c <= 0) { cool.set(d, 1.1); D.snd('creak', worldPos(d.group, _v), /grandad|shed|garden/i.test(d.name || '') ? 0.6 : 0.35); } } }); return true; });
   run('M50', "what's left after a cracker's pulled", () => { const hud = D.game.hud; if (!hud || !hud.toast) return 'no hud'; const base = hud.toast.bind(hud);
     hud.toast = (msg, s) => { const r = base(msg, s); try { if (typeof msg === 'string' && msg.startsWith('🎉 ') && !msg.includes('Only the')) remains(msg.slice(3)); } catch (e) {} return r; };
-    const remains = (joke) => { const p = D.player.head, f = D.player.fwd; const sp = D.map.place(p.x + f.x * 0.6, p.z + f.z * 0.6, 0.3, 0.16, 0.05, { rad: 0.9, ry: Math.random() * TAU }); if (!sp) return;
+    const remains = (joke) => { const p = D.player.head, f = D.player.fwd; if (!D.room.indoors(p.x, p.z)) return;      // (no litter left outside) const sp = D.map.place(p.x + f.x * 0.6, p.z + f.z * 0.6, 0.3, 0.16, 0.05, { rad: 0.9, ry: Math.random() * TAU }); if (!sp) return;
       const b = D.builder(), col = pick([0xc8102e, 0x1e5a2a, 0xd4af37, 0x1e3a8a]); for (const s of [-1, 1]) { b.cyl(0.02, 0.02, 0.08, s * 0.1, 0.02, 0, col, 12, [0, 0, Math.PI / 2]); b.cyl(0.016, 0.022, 0.03, s * 0.045, 0.02, 0, col, 12, [0, 0, Math.PI / 2]); }
       b.geo(new THREE.CylinderGeometry(0.06, 0.06, 0.004, 12), pick([0xf0d020, 0x2ab04a, 0xe8302a]), [0, 0.003, 0.05], [0, 0, 0], [1, 1, 0.6]);
       const uv = textCard(D, joke, { w: 256, h: 96, bg: '#fffef6', fg: '#202020', font: '20px Georgia' }); b.flat(uv, 0.1, 0.038, 0.02, 0.0015, -0.05, 0.2);

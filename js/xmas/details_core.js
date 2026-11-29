@@ -48,6 +48,7 @@ export class SurfaceMap {
       const bb = g.boundingBox || (g.computeBoundingBox(), g.boundingBox), wb = bb.clone().applyMatrix4(m.matrixWorld);
       if (wb.max.x < this.x0 || wb.min.x > X1 || wb.max.z < this.z0 || wb.min.z > Z1) continue;
       const col = g.attributes.color, mc = m.material && m.material.color, idx = g.index, n = idx ? idx.count : pos.count;
+      const mm = m.material, see = mm && (mm.transparent || mm.alphaTest > 0 || (mm.opacity ?? 1) < 0.99) ? 0x1000000 : 0;      // (see-through: glass, a fly screen, net curtains: never hung on)
       const W = new Float32Array(pos.count * 3), e = m.matrixWorld.elements;
       for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), w = 1 / (e[3] * x + e[7] * y + e[11] * z + e[15]);
         W[i * 3] = (e[0] * x + e[4] * y + e[8] * z + e[12]) * w; W[i * 3 + 1] = (e[1] * x + e[5] * y + e[9] * z + e[13]) * w; W[i * 3 + 2] = (e[2] * x + e[6] * y + e[10] * z + e[14]) * w;
@@ -61,12 +62,12 @@ export class SurfaceMap {
         if (Math.max(ax, bx, cx) < this.x0 || Math.min(ax, bx, cx) > X1 || Math.max(az, bz, cz) < this.z0 || Math.min(az, bz, cz) > Z1) continue;
         if (nt >= cols.length) grow();
         const o = nt * 9; tris[o] = ax; tris[o + 1] = W[a * 3 + 1]; tris[o + 2] = az; tris[o + 3] = bx; tris[o + 4] = W[b * 3 + 1]; tris[o + 5] = bz; tris[o + 6] = cx; tris[o + 7] = W[c * 3 + 1]; tris[o + 8] = cz;
-        cols[nt++] = col ? C.fromBufferAttribute(col, a).getHex() : mHex;
+        cols[nt++] = (col ? C.fromBufferAttribute(col, a).getHex() : mHex) | see;
       }
     }
     const tA = performance.now(); this.tris = tris.subarray(0, nt * 9); this.tcol = cols.subarray(0, nt); const NT = nt, CH = 12000;
     for (let a = 0; a < NT; a += CH) { this.pass(1, a, Math.min(NT, a + CH)); yield 1; }
-    const tB = performance.now(); this._pc = []; this._pv = []; this._vt = []; this._vn = 0; this._lc = -1; this._lt = -1;
+    const tB = performance.now(); this._pc = []; this._pv = []; this._vt = []; this._vs = []; this._vn = 0; this._lc = -1; this._lt = -1;
     for (let a = 0; a < NT; a += CH) { this.pass(2, a, Math.min(NT, a + CH)); yield 1; }
     this.index(); this.prof = { collect: tA - t00, p1: tB - tA, p2: performance.now() - tB, tris: NT, meshes: meshes.length };
     this.tris = null;
@@ -90,7 +91,7 @@ export class SurfaceMap {
           if (k === 1) { if (ymin < f + 0.3 && ymax > f + 0.25) { const v = Math.min(ymax, f + CAPH); if (v > top[i]) { top[i] = v; this.col[i] = this.tcol[ti]; } this.wall[i] = 1; } }
           else { if (ymin > top[i] + 0.003 && ymin < above[i]) above[i] = ymin;
             if (lastC !== i || lastT !== vn) { this._pc.push(i); this._pv.push(vn); lastC = i; lastT = vn; } } }
-        if (k === 2) { this._vt.push(ax, ay, az, bx, by, bz, cx, cy, cz); vn++; }
+        if (k === 2) { this._vt.push(ax, ay, az, bx, by, bz, cx, cy, cz); this._vs.push((this.tcol[ti] >>> 24) & 1); vn++; }
         continue;
       }
       const i0 = Math.max(0, Math.floor((Math.min(ax, bx, cx) - this.x0) / cs)), i1 = Math.min(nx - 1, Math.floor((Math.max(ax, bx, cx) - this.x0) / cs));
@@ -115,7 +116,7 @@ export class SurfaceMap {
     const n = this.top.length, cnt = new Int32Array(n + 1), pc = this._pc, pv = this._pv;
     for (const c of pc) cnt[c + 1]++; for (let i = 0; i < n; i++) cnt[i + 1] += cnt[i];
     const fill = cnt.slice(), list = new Int32Array(pc.length); for (let k = 0; k < pc.length; k++) list[fill[pc[k]]++] = pv[k];
-    this.vStart = cnt; this.vList = list; this.vTri = new Float32Array(this._vt); this._pc = this._pv = this._vt = null;
+    this.vStart = cnt; this.vList = list; this.vTri = new Float32Array(this._vt); this.vSee = Uint8Array.from(this._vs); this._pc = this._pv = this._vt = this._vs = null;
   }
   topAt(x, z) { const i = this.idx(x, z); return i < 0 ? null : this.top[i]; }
   // mark a rectangle (centre, size, turn) as taken
@@ -165,17 +166,19 @@ export class SurfaceMap {
       const i = this.idx(x + dx * s, z + dz * s); if (i < 0) break;
       for (let q = this.vStart[i]; q < this.vStart[i + 1]; q++) { const ti = this.vList[q]; if (seen.has(ti)) continue; seen.add(ti); const v = this.vTri, o = ti * 9;
         A.set(v[o], v[o + 1], v[o + 2]); B.set(v[o + 3], v[o + 4], v[o + 5]); C.set(v[o + 6], v[o + 7], v[o + 8]);
-        if (ray.intersectTriangle(A, B, C, false, hit)) { const d = hit.distanceTo(O); if (!best || d < best.d) { const n = new THREE.Vector3().subVectors(B, A).cross(C.clone().sub(A)).normalize(); if (n.x * dx + n.z * dz > 0) n.negate(); best = { x: hit.x, z: hit.z, d, nx: n.x, nz: n.z }; } } }
+        if (ray.intersectTriangle(A, B, C, false, hit)) { const d = hit.distanceTo(O); if (!best || d < best.d) { const n = new THREE.Vector3().subVectors(B, A).cross(C.clone().sub(A)).normalize(); if (n.x * dx + n.z * dz > 0) n.negate(); best = { x: hit.x, z: hit.z, d, nx: n.x, nz: n.z, see: !!this.vSee[ti] }; } } }
       if (best && s > best.d + step * 2) break;
     }
     return best;
   }
   // is the wall at this hit flat and clear over [a0, a1] along it and [y0, y1] up it (nothing stood in front within depth)?
   wallClear(hit, halfW, y0, y1, depth = 0.08) {
+    if (hit.see) return false;
     const tx = -hit.nz, tz = hit.nx;
     for (let u = -halfW; u <= halfW + 1e-6; u += this.cell) {
       const px = hit.x + tx * u, pz = hit.z + tz * u;
-      for (const yy of [y0, (y0 + y1) / 2, y1]) { const w = this.wallRay(px + hit.nx * 0.3, yy, pz + hit.nz * 0.3, -hit.nx, -hit.nz, 0.6); if (!w || Math.abs(w.d - 0.3) > 0.012) return false; }
+      for (const yy of [y0, (y0 + y1) / 2, y1]) { const w = this.wallRay(px + hit.nx * 0.3, yy, pz + hit.nz * 0.3, -hit.nx, -hit.nz, 0.6); if (!w || w.see || Math.abs(w.d - 0.3) > 0.012) return false; }
+      for (const dd of [-0.03, 0.01]) { const i = this.idx(px + hit.nx * dd, pz + hit.nz * dd); if (i >= 0 && this.used[i] === 2) return false; }      // (a keep-clear box at the wall itself)
       for (let dd = this.cell; dd <= depth; dd += this.cell) { const i = this.idx(px + hit.nx * dd, pz + hit.nz * dd); if (i < 0) return false; if (this.top[i] > y0 - 0.02 && this.top[i] < y1) return false; if (this.used[i] === 2) return false; }
     }
     return true;

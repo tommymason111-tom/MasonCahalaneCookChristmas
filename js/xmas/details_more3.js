@@ -93,14 +93,14 @@ export function buildMore3(D, run) {
       trail.scale.set(0.5 + u * 0.5, L, 1); trail.position.set(0, 0, -L / 2 - 1.5); trail.material.opacity = 0.5; if (u > 1) { g.visible = false; t = 150 + Math.random() * 150; } }); return true; });
   run('M80', 'church bells in the distance', () => { const P = new THREE.Vector3((gc ? gc[0] : 0) - 60, 20, (gc ? gc[1] : 0) - 80); let last = -1, next = 200 + Math.random() * 200;
     D.tick((dt) => { const d = new Date(), h = d.getHours(); if (d.getMinutes() === 0 && d.getSeconds() < 3 && last !== h && h >= 8 && h <= 19) { last = h; D.churchBells(P, 16, 0.5); } if ((next -= dt) < 0) { next = 400 + Math.random() * 300; D.churchBells(P, 8, 0.35); } }); return true; });
-  run('M81', 'a neighbour waving from over the way', () => { if (!road) return 'no road'; const zf = road.z1 + 0.8; let s = null;
+  run('M81', 'a neighbour waving from her own garden, now and then', () => { if (!road) return 'no road'; const zf = road.z1 + 0.8; let s = null;
     for (let k = 0; k < 30 && !s; k++) { const x = road.x0 + 4 + Math.random() * (road.x1 - road.x0 - 8); const i = M.idx(x, zf); if (i >= 0) { s = M.place(x, zf, 0.5, 0.5, 1.8, { rad: 1.5, floorOnly: true }); } }
     if (!s) { const x = (road.x0 + road.x1) / 2 + 6; s = { x, y: floorY(D, x, road.z1 + 0.6), z: road.z1 + 0.6 }; }
     const g = new THREE.Group(); g.add(vcm(D, [[new THREE.CylinderGeometry(0.19, 0.22, 0.75, 10), 0x7a3a8a, [0, 1.05, 0]], [new THREE.CylinderGeometry(0.1, 0.1, 0.7, 8), 0x2a2a3a, [-0.09, 0.35, 0]], [new THREE.CylinderGeometry(0.1, 0.1, 0.7, 8), 0x2a2a3a, [0.09, 0.35, 0]], [new THREE.SphereGeometry(0.12, 12, 10), 0xf1c3a5, [0, 1.58, 0]], [new THREE.SphereGeometry(0.13, 12, 8, 0, TAU, 0, 1.4), 0xe8e8f0, [0, 1.62, -0.01]], [new THREE.CylinderGeometry(0.045, 0.045, 0.6, 6), 0x7a3a8a, [-0.22, 1.08, 0]], [new THREE.BoxGeometry(0.06, 0.08, 0.04), 0x1a1a1a, [-0.09, 0.02, 0.04]], [new THREE.BoxGeometry(0.06, 0.08, 0.04), 0x1a1a1a, [0.09, 0.02, 0.04]]]));
     const arm = new THREE.Group(); arm.position.set(0.22, 1.35, 0); g.add(arm); arm.add(vcm(D, [[new THREE.CylinderGeometry(0.045, 0.045, 0.6, 6), 0x7a3a8a, [0, 0.28, 0]], [new THREE.SphereGeometry(0.05, 8, 6), 0xf1c3a5, [0, 0.6, 0]]]));
-    g.position.set(s.x, s.y, s.z); g.rotation.y = Math.PI; g.traverse(o => { o.userData.details = true; }); D.scene.add(g); let wave = 0, cool = 0;
+    g.position.set(s.x, s.y, s.z); g.rotation.y = Math.PI; g.traverse(o => { o.userData.details = true; }); D.scene.add(g); let wave = 0, cool = 90 + Math.random() * 180;
     D.tick((dt) => { const me = D.player.head, d = Math.hypot(me.x - s.x, me.z - s.z); g.rotation.y = Math.atan2(me.x - s.x, me.z - s.z); cool -= dt;
-      if (d < 16 && !room.indoors(me.x, me.z) && cool <= 0) { wave = 3; cool = 40; toast(D, '👋 ' + pick(['Maureen', 'Val', 'Pat', 'Den']) + ' from over the road waves. "Merry Christmas, love!"', 3); }
+      if (d < 16 && !room.indoors(me.x, me.z) && cool <= 0) { wave = 1.6; cool = 300 + Math.random() * 240; } /* (now and then, a quick wave from her own front garden: she doesn't come round) */
       if (wave > 0) { wave -= dt; arm.rotation.z = 2.6 + Math.sin(wave * 12) * 0.4; } else arm.rotation.z = 0.15; }, g.position, 30); return true; });
   run('M82', "next door's inflatable snowman, wobbling", () => { const NS = anchorsOf(D) && anchorsOf(D).neighbours; const R = room.roamArea || []; let s = null;
     if (NS && NS.length) { const q = NS[0]; s = { x: q.x, y: q.y, z: q.z }; } else if (!road) return 'no road';

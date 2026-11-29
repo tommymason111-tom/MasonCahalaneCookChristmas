@@ -45,13 +45,21 @@ export function spot(D, list, w, d, h, o = {}) {
     if (s) return s; }
   // the room it belongs in is full: the nearest other room with a free surface (the bedrooms, the spare room...)
   if (o.anywhere === false) return null;
-  if (!o.bed && !o.hard && !o.floor && !o._bedTry) { const r = spot(D, list, w, d, h, { ...o, _bedTry: true, bed: false }); if (r) return r; return spot(D, list, w, d, h, { ...o, _bedTry: true, bed: true }); }
+  // (never on a bed: the owner wants the beds left clear)
   const first = list.find(Boolean), zs = Object.entries(D.room.zones || {}).filter(([k, z]) => !/bath|ensuite|wc|loo|toilet|shower|bedrooms/i.test(k) && D.room.indoors((z.x0 + z.x1) / 2, (z.z0 + z.z1) / 2) && (z.x1 - z.x0) * (z.z1 - z.z0) < 60).map(([, z]) => z);
   if (first) zs.sort((a, b) => Math.hypot((a.x0 + a.x1) / 2 - first[0], (a.z0 + a.z1) / 2 - first[1]) - Math.hypot((b.x0 + b.x1) / 2 - first[0], (b.z0 + b.z1) / 2 - first[1]));
   for (const z of zs) { const s = spot(D, [[(z.x0 + z.x1) / 2, (z.z0 + z.z1) / 2, Math.max(z.x1 - z.x0, z.z1 - z.z0) / 2]], w, d, h, { ...o, anywhere: false, rad: undefined, inside: (x, zz) => x > z.x0 && x < z.x1 && zz > z.z0 && zz < z.z1 && (!o.inside || o.inside(x, zz)) }); if (s) return s; }
   return null;
 }
 const nearWall = (D, r = 0.3) => (x, z) => { for (let a = 0; a < TAU; a += 0.8) { const i = D.map.idx(x + Math.cos(a) * r, z + Math.sin(a) * r); if (i >= 0 && D.map.wall[i]) return true; } return false; };
+// not on the dinner table (the food's put out there)
+const offTable = (D) => { const t = D.room.dinner && D.room.dinner.table; return (x, z) => !t || Math.abs(x - t.x) > t.w / 2 + 0.15 || Math.abs(z - t.z) > t.d / 2 + 0.15; };
+// a corner: walls close by on two sides at right angles (one along x, one along z)
+const corner = (D, r) => (x, z) => {
+  const w = (x0, z0, dx, dz) => { for (let t = 0.05; t <= r; t += 0.05) { const i = D.map.idx(x0 + dx * t, z0 + dz * t); if (i >= 0 && D.map.wall[i]) return true; } return false; };
+  // (a real corner: each wall carries on at least 40 cm either way along it, so a door's jamb or an opening doesn't count)
+  const wx = (dx) => w(x, z, dx, 0) && w(x, z + 0.4, dx, 0) && w(x, z - 0.4, dx, 0), wz = (dz) => w(x, z, 0, dz) && w(x + 0.4, z, 0, dz) && w(x - 0.4, z, 0, dz);
+  return (wx(1) || wx(-1)) && (wz(1) || wz(-1)); };
 const hugging = (D, r = 0.32) => (x, z) => { for (let a = 0; a < TAU; a += 0.6) { const i = D.map.idx(x + Math.cos(a) * r, z + Math.sin(a) * r); if (i >= 0 && !D.map.isFloor(i)) return true; } return false; };
 
 export function buildMore1(D, run) {
@@ -59,7 +67,7 @@ export function buildMore1(D, run) {
   const P = (id, name, list, w, d, h, o, model) => run(id, name, () => { const s = spot(D, list, w, d, h, o); if (!s) return 'no clear surface for it'; const b = D.builder(); const r = model(b, s); if (r && r.obj) { obj(D, b, s.x, s.y, s.z, s.ry); } else put(D, b, s.x, s.y, s.z, s.ry); if (r && r.after) r.after(s); return true; });
   const lounge = [A.ct, A.lounge && [...A.lounge, 2.4]], side = [A.lounge && [...A.lounge, 2.6], A.ct, A.kc];
 
-  P('M1', 'a selection box, half eaten', [A.ct, A.tree, ...lounge], 0.3, 0.2, 0.05, { lo: 0.2, hi: 1.1 }, (b) => {
+  P('M1', 'a selection box, half eaten', [A.ct, A.tree, ...lounge], 0.3, 0.2, 0.05, { lo: 0.2, hi: 1.1, inside: offTable(D) }, (b) => {
     const art = print(D, 192, 128, (g, w, h) => { const gr = g.createLinearGradient(0, 0, w, h); gr.addColorStop(0, '#c8102e'); gr.addColorStop(1, '#7a0a1a'); g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = '#ffd84a'; g.font = '900 30px Arial Black, Arial'; g.textAlign = 'center'; g.fillText('SELECTION', w / 2, 44); g.font = 'bold 18px Arial'; g.fillText('★ 8 favourites ★', w / 2, 72); g.fillStyle = '#fff'; for (let i = 0; i < 20; i++) { g.beginPath(); g.arc((i * 37) % w, 90 + (i * 13) % 34, 2, 0, TAU); g.fill(); } });
     b.box(0.3, 0.012, 0.2, 0, 0.006, 0, 0xf2eee4); b.box(0.29, 0.03, 0.006, 0, 0.02, -0.097, 0xc8102e); b.box(0.29, 0.03, 0.006, 0, 0.02, 0.097, 0xc8102e); b.box(0.006, 0.03, 0.2, -0.147, 0.02, 0, 0xc8102e); b.box(0.006, 0.03, 0.2, 0.147, 0.02, 0, 0xc8102e);
     for (let i = 0; i < 3; i++) b.box(0.003, 0.025, 0.19, -0.075 + i * 0.075, 0.019, 0, 0xe8e2d4);      // the plastic tray's slots
@@ -119,14 +127,14 @@ export function buildMore1(D, run) {
     for (let i = 0; i < 4; i++) b.box(0.05, 0.016, 0.022, -0.03 + (i % 2) * 0.05, 0.012 + Math.floor(i / 2) * 0.016, -0.02 + (i % 2) * 0.03, 0x2a5ac8, [0, i, 0]);      // the Bounties (blue), at the bottom
     const lab = textCard(D, 'Celebrations · only Bounty left', { w: 192, h: 64, bg: '#ffffff', fg: '#6a2a9a', font: 'bold 22px Arial' }); b.print(lab, 0.12, 0.04, [0, 0.07, 0.096]);
   });
-  run('M12', 'the advent calendar, every door open', () => { const z = A.kitchen || A.lounge; if (!z) return 'no room'; const fy = floorY(D, z[0], z[1]), Y = fy + 1.45;
+  run('M12', 'the advent calendar, every door open', () => { for (const z of [A.kitchen, A.lounge, A.hall, A.dining].filter(Boolean)) for (const dy of [1.45, 1.6, 1.3]) { const fy = floorY(D, z[0], z[1]), Y = fy + dy;      // (a solid bit of wall: never glass, a fly screen or a keep-clear box)
     for (const w of wallsAround(D, z[0], Y, z[1], 4).sort((a, b) => a.d - b.d)) { for (const off of [0, 0.4, -0.4, 0.8, -0.8]) { const tx = -w.nz, tz = w.nx, h = D.map.wallRay(w.x + tx * off + w.nx * 0.3, Y, w.z + tz * off + w.nz * 0.3, -w.nx, -w.nz, 0.8); if (!h || !D.map.wallClear(h, 0.18, Y - 0.25, Y + 0.25, 0.06)) continue;
       const art = print(D, 192, 256, (g, W, H) => { g.fillStyle = '#1a2a5a'; g.fillRect(0, 0, W, H); g.fillStyle = '#fff'; for (let i = 0; i < 40; i++) { g.beginPath(); g.arc((i * 47) % W, (i * 31) % H, 1.5, 0, TAU); g.fill(); } g.fillStyle = '#ffd84a'; g.font = 'bold 18px Georgia'; g.textAlign = 'center'; g.fillText('Advent', W / 2, 22);
         for (let i = 0; i < 24; i++) { const x = 14 + (i % 5) * 34, y = 34 + Math.floor(i / 5) * 42; g.fillStyle = '#2a1a0a'; g.fillRect(x, y, 26, 32); g.fillStyle = ['#c8102e', '#ffd84a', '#3aa04a'][i % 3]; g.beginPath(); g.arc(x + 13, y + 16, 6, 0, TAU); g.fill(); } });
       const b = D.builder(); b.box(0.24, 0.32, 0.006, 0, 0, 0.003, 0x1a2a5a); b.print(art, 0.235, 0.315, [0, 0, 0.0065]);
       for (let i = 0; i < 24; i++) { const x = -0.12 + (14 + (i % 5) * 34 + 13) / 192 * 0.235 - 0.0013, y = 0.1575 - (34 + Math.floor(i / 5) * 42 + 16) / 256 * 0.315; b.box(0.0012, 0.04, 0.032, x - 0.017, y, 0.022, 0xd8c8a8, [0, 0.4, 0]); }      // the doors, all open
       b.cyl(0.002, 0.002, 0.02, 0, 0.17, 0.01, 0x888888, 4, [Math.PI / 2, 0, 0]);
-      put(D, b, h.x, Y, h.z, Math.atan2(h.nx, h.nz)); D.map.mark(h.x, h.z, 0.3, 0.12, Math.atan2(h.nx, h.nz), 2); return true; } }
+      put(D, b, h.x, Y, h.z, Math.atan2(h.nx, h.nz)); D.map.mark(h.x, h.z, 0.3, 0.12, Math.atan2(h.nx, h.nz), 2); return true; } } }
     return 'no clear wall'; });
   P('M13', 'the turkey carcass on the carving board', [A.kc, A.island], 0.42, 0.3, 0.16, { anywhere: false, lo: 0.8, hi: 1.1 }, (b) => {
     b.box(0.42, 0.025, 0.3, 0, 0.0125, 0, 0x9a6a3a); b.box(0.38, 0.004, 0.012, 0, 0.026, 0.13, 0x7a4a22);
@@ -143,7 +151,7 @@ export function buildMore1(D, run) {
     const tt = D.builder(), u = paperUV(D, 3); const g = new THREE.PlaneGeometry(0.25, 0.4); tt.box(0.25, 0.003, 0.18, 0, 0.0015, 0, 0xf4f0e6); tt.box(0.06, 0.003, 0.17, -0.06, 0.003, 0, 0xc8102e); tt.box(0.06, 0.003, 0.17, 0.06, 0.003, 0, 0xc8102e);
     const t2 = D.map.place(s.cx - 0.85, s.cz, 0.25, 0.18, 0.02, { rad: 0.5, lo: s.top - 0.02, hi: s.top + 0.03, turns: true }); if (t2) put(D, tt, t2.x, t2.y, t2.z, t2.ry);
     return true; });
-  P('M15', 'a black sack of wrapping paper by the back door', [A.kitchen && [...A.kitchen, 2.5], A.util], 0.42, 0.42, 0.62, { floor: true, inside: nearWall(D, 0.35) }, (b) => {
+  P('M15', 'a black sack of wrapping paper, tucked in a corner', [A.kitchen && [...A.kitchen, 3], A.util, A.hall && [...A.hall, 2.5]], 0.42, 0.42, 0.62, { floor: true, inside: corner(D, 0.34) }, (b) => {
     const g = new THREE.SphereGeometry(0.2, 14, 10), p = g.attributes.position; for (let i = 0; i < p.count; i++) { _v.fromBufferAttribute(p, i); const k = 1 + Math.sin(_v.x * 40) * 0.04 + Math.cos(_v.z * 35) * 0.04; p.setXYZ(i, _v.x * k, (_v.y < -0.12 ? -0.12 : _v.y) * 1.1, _v.z * k); } g.computeVertexNormals(); b.geo(g, 0x161616, [0, 0.132, 0]);
     b.geo(new THREE.ConeGeometry(0.08, 0.14, 10), 0x161616, [0, 0.4, 0], [Math.PI, 0, 0]); b.cyl(0.03, 0.03, 0.03, 0, 0.33, 0, 0x161616, 8);
     for (let i = 0; i < 6; i++) b.geo(new THREE.IcosahedronGeometry(0.04, 0), [0xc8102e, 0x1e5a2a, 0xd4af37, 0x1e3a8a][i % 4], [Math.cos(i) * 0.05, 0.47 + (i % 2) * 0.03, Math.sin(i) * 0.05], [i, i, 0], [1, 0.7, 1]);      // paper poking out the top
@@ -186,12 +194,12 @@ export function buildMore1(D, run) {
       const t = textCard(D, names[p], { w: 96, h: 32, bg: '#ffffff', fg: '#c8102e', font: 'bold 22px Arial' }); b.flat(t, 0.05, 0.016, x, 0.0045 * (4 + p) + 0.003, 0.03, 0); }
     return { after: (s) => D.taps.add({ pos: new THREE.Vector3(s.x, s.y + 0.03, s.z), r: 0.12, onTap: () => { toast(D, '✉️ Michael\'s sorted the post. By postcode. Then by size.', 3); const m = who(D, 'michael'); if (m) m.say('Don\'t mix them up. That\'s a system.', 3); } }) };
   });
-  P('M23', "Sophie's brunch receipts", [A.spare, ...side], 0.18, 0.16, 0.03, { lo: 0.3, hi: 1.2, bed: true }, (b) => {
+  P('M23', "Sophie's brunch receipts", [A.spare, ...side], 0.18, 0.16, 0.03, { lo: 0.3, hi: 1.2 }, (b) => {
     const T = ['BOTTOMLESS BRUNCH ×4  £180.00  "worth it x"', 'AVO & EGGS £14.50 MIMOSA ×6 £54.00', 'SHOREDITCH · ESPRESSO MARTINI ×3 £39'];
     for (let i = 0; i < 3; i++) { const t = textCard(D, T[i], { w: 96, h: 192, bg: '#fbfbf6', fg: '#333', font: '15px Courier New', pad: 6 }); const g = new THREE.PlaneGeometry(0.06, 0.12, 4, 8), p = g.attributes.position; for (let k = 0; k < p.count; k++) p.setZ(k, Math.sin(p.getY(k) * 50 + i) * 0.004 + 0.004);
       b.print(t, 0.06, 0.12, [-0.05 + i * 0.05, 0.003 + i * 0.0015, 0], [-Math.PI / 2, i * 0.5 - 0.5, 0, 'YXZ']); }
   });
-  P('M24', "Sophie's sparkly clutch bag and lipstick", [A.spare, ...side], 0.24, 0.14, 0.1, { lo: 0.3, hi: 1.2, bed: true }, (b) => {
+  P('M24', "Sophie's sparkly clutch bag and lipstick", [A.spare, ...side], 0.24, 0.14, 0.1, { lo: 0.3, hi: 1.2 }, (b) => {
     b.geo(new THREE.CapsuleGeometry(0.04, 0.14, 4, 10), 0xd8c8e0, [0, 0.04, 0], [0, 0, Math.PI / 2], [1, 1, 0.55]); const R = rng(9); for (let i = 0; i < 40; i++) b.box(0.006, 0.006, 0.002, -0.08 + R() * 0.16, 0.02 + R() * 0.045, 0.024, [0xffffff, 0xf0d0ff, 0xd4af37][i % 3]);
     b.box(0.03, 0.012, 0.006, 0, 0.068, 0.02, 0xd4af37); b.cyl(0.008, 0.008, 0.06, 0.07, 0.008, 0.055, 0xd4af37, 10, [0, 0, Math.PI / 2]); b.cyl(0.006, 0.007, 0.018, 0.108, 0.008, 0.055, 0xc81a3a, 10, [0, 0, Math.PI / 2]);
   });
@@ -284,11 +292,11 @@ export function buildMore1(D, run) {
     for (let i = 0; i < 14; i++) b.geo(new THREE.CapsuleGeometry(0.008, 0.02, 3, 5), 0xb87a3a, [Math.cos(i) * 0.03, 0.015 + i * 0.006, Math.sin(i * 2) * 0.03], [i, i, 0]);
     const t = textCard(D, "TEDDY'S TREATS (NOT FOR MICHAEL)", { w: 160, h: 64, bg: '#ffffff', fg: '#c8102e', font: 'bold 20px Arial' }); b.print(t, 0.085, 0.034, [0, 0.07, 0.0505]);
   });
-  P('M37', "Lisa's work fleece, folded, her name badge on it", [A.spare, A.kitchen && [...A.kitchen, 2.4], ...side], 0.32, 0.26, 0.08, { lo: 0.3, hi: 1.2, bed: true }, (b) => {
+  P('M37', "Lisa's work fleece, folded, her name badge on it", [A.spare, A.kitchen && [...A.kitchen, 2.4], ...side], 0.32, 0.26, 0.08, { lo: 0.3, hi: 1.2 }, (b) => {
     b.box(0.3, 0.05, 0.24, 0, 0.025, 0, 0x2a8a3a); b.box(0.29, 0.012, 0.23, 0, 0.055, 0, 0x2a8a3a); b.box(0.02, 0.004, 0.2, -0.05, 0.062, 0, 0x6a6a6a);      // the zip
     const t = textCard(D, 'LISA · HAPPY TO HELP', { w: 160, h: 48, bg: '#ffffff', fg: '#2a8a3a', font: 'bold 18px Arial', border: '#2a8a3a' }); b.box(0.08, 0.003, 0.025, 0.07, 0.063, -0.05, 0xffffff); b.flat(t, 0.078, 0.023, 0.07, 0.065, -0.05, 0);
   });
-  P('M38', "Jimmy's school lanyard and a card from the kids", [A.spare, ...side], 0.24, 0.2, 0.15, { lo: 0.3, hi: 1.2, bed: true }, (b) => {
+  P('M38', "Jimmy's school lanyard and a card from the kids", [A.spare, ...side], 0.24, 0.2, 0.15, { lo: 0.3, hi: 1.2 }, (b) => {
     const pts = []; for (let i = 0; i <= 20; i++) { const a = i / 20 * TAU; pts.push(new THREE.Vector3(Math.cos(a) * 0.06 - 0.04, 0.003, Math.sin(a) * 0.08)); } b.geo(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 30, 0.004, 3), 0x1a3ac8, [0, 0, 0], [0, 0, 0], [1, 0.3, 1]);
     const id = textCard(D, 'MR CAHALANE · STAFF', { w: 128, h: 80, bg: '#ffffff', fg: '#1a3ac8', font: 'bold 18px Arial' }); b.box(0.055, 0.003, 0.085, -0.04, 0.003, 0.1, 0xffffff); b.flat(id, 0.05, 0.03, -0.04, 0.005, 0.11, 0);
     const card = print(D, 128, 160, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#e83a2a'; g.font = 'bold 15px Comic Sans MS, cursive'; g.textAlign = 'center'; g.fillText('TO MR C', w / 2, 24); g.fillStyle = '#1a3ac8'; g.fillText('BEST TEACHER', w / 2, 46); g.fillText('EVER!!!', w / 2, 66); g.fillStyle = '#2a8a3a'; g.beginPath(); g.moveTo(64, 80); g.lineTo(94, 140); g.lineTo(34, 140); g.fill(); g.fillStyle = '#ffd400'; g.beginPath(); g.arc(64, 80, 6, 0, TAU); g.fill(); g.fillStyle = '#c84a8a'; g.font = '11px cursive'; g.fillText('from class 4 (we love Fortnite)', w / 2, 154); });

@@ -70,15 +70,15 @@
     "./js/touch.js": "./js/touch.js?v=439dd757cc",
     "./js/voices.js": "./js/voices.js?v=12003ebc88",
     "./js/xmas/carols.js": "./js/xmas/carols.js?v=630558ff75",
-    "./js/xmas/details.js": "./js/xmas/details.js?v=7be2eb5c21",
-    "./js/xmas/details_25.js": "./js/xmas/details_25.js?v=95a0a5af3c",
+    "./js/xmas/details.js": "./js/xmas/details.js?v=46c9726e65",
+    "./js/xmas/details_25.js": "./js/xmas/details_25.js?v=b626afc393",
     "./js/xmas/details_25b.js": "./js/xmas/details_25b.js?v=75658959bf",
-    "./js/xmas/details_core.js": "./js/xmas/details_core.js?v=3698b397fc",
+    "./js/xmas/details_core.js": "./js/xmas/details_core.js?v=33e6559d98",
     "./js/xmas/details_find.js": "./js/xmas/details_find.js?v=59cde9c0df",
     "./js/xmas/details_fx.js": "./js/xmas/details_fx.js?v=7143cdff7e",
-    "./js/xmas/details_more1.js": "./js/xmas/details_more1.js?v=bf03087013",
-    "./js/xmas/details_more2.js": "./js/xmas/details_more2.js?v=bc4f08844c",
-    "./js/xmas/details_more3.js": "./js/xmas/details_more3.js?v=b0a3d3f4bb",
+    "./js/xmas/details_more1.js": "./js/xmas/details_more1.js?v=7fccf0af29",
+    "./js/xmas/details_more2.js": "./js/xmas/details_more2.js?v=78175841cb",
+    "./js/xmas/details_more3.js": "./js/xmas/details_more3.js?v=961f269d9d",
     "./js/xmas/details_sound.js": "./js/xmas/details_sound.js?v=446faf4984",
     "./js/xmas/devmode.js": "./js/xmas/devmode.js?v=89b8db7df4",
     "./js/xmas/family.js": "./js/xmas/family.js?v=4407207418",
@@ -91,7 +91,7 @@
     "./js/xmas/life.js": "./js/xmas/life.js?v=c33479dba5",
     "./js/xmas/loose.js": "./js/xmas/loose.js?v=0fbb92664d",
     "./js/xmas/main.js": "./js/xmas/main.js?v=c252c360ac",
-    "./js/xmas/menu.js": "./js/xmas/menu.js?v=55ae128c07",
+    "./js/xmas/menu.js": "./js/xmas/menu.js?v=c1eaf863b9",
     "./js/xmas/procbinds.js": "./js/xmas/procbinds.js?v=3e0a659b5b",
     "./js/xmas/stick.js": "./js/xmas/stick.js?v=d8e0384b84",
     "./js/xmas/teddy.js": "./js/xmas/teddy.js?v=77086f5f68",
@@ -127,7 +127,7 @@
   <script>
     // Always run the newest version: if this page is an old cached copy, reload it once (the import map loads every
     // script with the version on it, so old and new files can never get mixed up on a phone). Like Ronnie Simulator.
-    window.GAME_BUILD = '2.36.6';
+    window.GAME_BUILD = '2.36.7';
     (() => { try { fetch('./version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
       if (!j || !j.v || j.v === window.GAME_BUILD) return; const k = 'xm_reload_' + j.v; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1');
       const u = new URL(location.href); u.searchParams.set('v', j.v); location.replace(u.toString()); }).catch(() => {}); } catch (e) {} })();
@@ -851,7 +851,7 @@
       <div class="nav"><button class="big green" id="play-flat">▶ Play on this screen</button><button class="big" id="enter-vr" hidden>🥽 Play in VR</button></div>
       <div class="howto"><div><b>📱 Phone</b>Joystick to walk, drag to look. Tap food to pick it up, tap people to nudge them.</div><div><b>⌨️ Computer</b>WASD to walk, drag to look. E to eat, F to throw, Shift to sprint.</div></div></div></section>
   </div>
-  <script type="module" src="./js/xmas/menu.js?v=55ae128c07"></script>
+  <script type="module" src="./js/xmas/menu.js?v=c1eaf863b9"></script>
   <script type="module" src="./js/xmas/main.js?v=c252c360ac"></script>
 </body>
 </html>
