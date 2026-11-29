@@ -131,11 +131,79 @@ function insideAt(room, x, y, z, r = 0.035) {
 // (inside and out) and Nan's tin. Never the bathrooms, the bedrooms, the hall or out on the lawn
 const FOOD_ZONES = /^(kitchen|dining|lounge|living|livingroom|gardenroom|conservatory|deck|diner)$/i;
 function nearFridge(room, p) { for (const d of room.doors || []) { if (!/fridge/i.test(d.name || '') || !d.handle) continue; const h = d.handle(); if (Math.hypot(h.x - p.x, h.z - p.z) < 1.15 && Math.abs(h.y - p.y) < 1.2) return true; } return false; }
+// which room something's in: the zone it's actually in. Only where the plan has no room there (Sandy Bay's open-plan
+// kitchen: its units run past the kitchen's zone into the hall / deck rectangles) does the worktop, island or fridge
+// close by make it the kitchen. A point inside any other named room (the utility, a bedroom) keeps that room
+const OPEN_EDGE = /^(deck|hall|corridor)$/;
+export function roomAt(room, x, z) {
+  const zone = zoneAt(room, x, z);
+  if (!zone || OPEN_EDGE.test(zone)) { const k = room.kitchen || {}; for (const o of [k.counter, k.island, k.fridge]) if (o && Math.hypot(o.x - x, o.z - z) < 1.6) return 'kitchen'; }
+  return zone;
+}
 export function sensibleSpot(room, p) {
-  if (FOOD_ZONES.test(zoneAt(room, p.x, p.z) || '')) return true;
+  if (FOOD_ZONES.test(roomAt(room, p.x, p.z) || '')) return true;
   const s = room.stash; if (s && Math.hypot(s.x - p.x, s.z - p.z) < 0.4) return true;
-  const k = room.kitchen || {}; for (const o of [k.counter, k.island, k.fridge]) if (o && Math.hypot(o.x - p.x, o.z - p.z) < 2.2 && !/bath|ensuite|bed/i.test(zoneAt(room, p.x, p.z) || '')) return true;
   return nearFridge(room, p);
+}
+// ---------------------------------------------------------------- cupboards, drawers, fridges: which one, in words
+// Every door that opens is looked at once (shut): its front's box, which way it faces (toward the floor you'd stand on),
+// what kind it is. Something inside one is described by where that one is: which drawer of a stack, which door of a
+// row, and its place beside the landmarks (the oven, the fridge, the sink, the hob, the kettle...)
+const LANDMARK = /oven|fridge|freezer|dishwasher|microwave|washer|dryer|sink|hob|kettle/i;
+class Containers {
+  constructor(room) {
+    this.room = room; this.list = [];
+    for (const d of room.doors || []) {
+      if (!d.name || /shed|gate|radiator|front door|back door|^door$/i.test(d.name)) continue;
+      const o = d.group || d.pivot; if (!o) continue; o.updateMatrixWorld(true);
+      const box = d.box ? d.box.clone().applyMatrix4(o.matrixWorld) : new THREE.Box3().setFromObject(o);      // (an opener's box is its own, round its pivot)
+      if (box.isEmpty()) continue;
+      const c = box.getCenter(new THREE.Vector3()), sz = box.getSize(new THREE.Vector3());
+      // facing: across its thinnest side, toward somewhere you can stand
+      const ax = sz.x < sz.z ? 'x' : 'z'; let out = null;
+      for (const sg of [1, -1]) { const nx = ax === 'x' ? sg : 0, nz = ax === 'z' ? sg : 0; if (reachableNear(room, c.x + nx * 0.6, c.z + nz * 0.6, 0.35)) { out = { x: nx, z: nz }; break; } }
+      if (!out) { const sg = 1; out = { x: ax === 'x' ? sg : 0, z: ax === 'z' ? sg : 0 }; }
+      const right = { x: -(-out.z), z: -out.x };      // (stood facing it: your right)
+      const name = d.name.replace(/^(the|a|an) /i, '').replace(/'s door$/i, '');
+      const kind = /drawer/i.test(name) ? 'drawer' : /fridge|freezer/i.test(name) ? 'fridge' : /oven|microwave|dishwasher|washer|dryer/i.test(name) ? 'appliance' : 'cupboard';
+      this.list.push({ d, box, c, sz, out, right, name, kind, w: ax === 'x' ? sz.z : sz.x, fl: floorY(room, c.x, c.z) });
+    }
+    const k = room.kitchen || {}; this.marks = this.list.filter(e => LANDMARK.test(e.name)).map(e => ({ name: e.name, c: e.c, e }));
+    if (k.kettle && !this.marks.some(m => /kettle/.test(m.name))) this.marks.push({ name: 'kettle', c: new THREE.Vector3(k.kettle.x, k.kettle.y || 1, k.kettle.z) });
+    for (const key of ['sink', 'hob', 'oven', 'window']) { const o = k[key]; if (o && isFinite(o.x)) this.marks.push({ name: key, c: new THREE.Vector3(o.x, o.y || 1, o.z) }); }
+    if (k.fridge && !this.marks.some(m => /fridge/.test(m.name))) this.marks.push({ name: 'fridge', c: new THREE.Vector3(k.fridge.x, 1, k.fridge.z) });
+  }
+  // the one a point is inside (behind its front, within its width and height), or null
+  at(p) {
+    let best = null, bd = Infinity;
+    for (const e of this.list) {
+      const dx = p.x - e.c.x, dz = p.z - e.c.z, s = dx * e.out.x + dz * e.out.z, lat = dx * e.right.x + dz * e.right.z;
+      const deep = e.kind === 'drawer' ? 0.62 : e.kind === 'fridge' ? 0.8 : 0.7;
+      if (s > 0.06 || s < -deep || Math.abs(lat) > e.w / 2 + 0.06 || p.y < e.box.min.y - 0.08 || p.y > e.box.max.y + 0.08) continue;
+      const d = Math.abs(lat) + Math.abs(s) * 0.3; if (d < bd) { bd = d; best = e; }
+    }
+    return best;
+  }
+  describe(e) {
+    let what = e.name;
+    // a stack of drawers: which one
+    if (e.kind === 'drawer') { const stack = this.list.filter(o => o.kind === 'drawer' && Math.abs((o.c.x - e.c.x) * e.right.x + (o.c.z - e.c.z) * e.right.z) < 0.15 && Math.abs((o.c.x - e.c.x) * e.out.x + (o.c.z - e.c.z) * e.out.z) < 0.15).sort((a, b) => b.c.y - a.c.y);
+      const i = stack.indexOf(e), n = stack.length; what = n <= 1 ? 'drawer' : (i === 0 ? 'top' : i === n - 1 ? 'bottom' : n === 3 ? 'middle' : ['second', 'third', 'fourth'][i - 1] || 'middle') + ' drawer'; }
+    // a row of the same thing side by side (the sideboard's doors): which one, from your left
+    else { const row = this.list.filter(o => o.name === e.name && Math.abs(o.c.y - e.c.y) < 0.25 && Math.abs((o.c.x - e.c.x) * e.out.x + (o.c.z - e.c.z) * e.out.z) < 0.2 && o.c.distanceTo(e.c) < 2.2)
+        .sort((a, b) => ((a.c.x - e.c.x) * e.right.x + (a.c.z - e.c.z) * e.right.z) - ((b.c.x - e.c.x) * e.right.x + (b.c.z - e.c.z) * e.right.z));
+      if (row.length > 1) { const i = row.indexOf(e), n = row.length, pos = i === 0 ? 'left' : i === n - 1 ? 'right' : n === 3 ? 'middle' : null, nth = ['second', 'third', 'fourth'][i - 1] || 'middle';
+        what = /cupboard$/i.test(e.name) && !/^(oak|tall|airing|vanity)/i.test(e.name) ? (pos ? `${pos} cupboard door` : `${nth} cupboard door from the left`) : `${e.name}'s ${pos || nth + ' from the left'} door`; }
+      else if (e.kind === 'cupboard' && /^(kitchen )?cupboard$/i.test(e.name)) what = e.c.y - e.fl > 1.25 ? 'wall cupboard' : e.sz.y > 1.2 ? 'tall cupboard' : 'cupboard'; }
+    // beside what: the nearest landmark (not itself)
+    let mk = null, md = 1.9; for (const m of this.marks) { if (m.e === e || m.name === e.name) continue; const d = Math.hypot(m.c.x - e.c.x, m.c.z - e.c.z); if (d < md) { md = d; mk = m; } }
+    let rel = '';
+    if (mk) { const lat = (mk.c.x - e.c.x) * e.right.x + (mk.c.z - e.c.z) * e.right.z, mn = mk.name.replace(/'s door$/i, '');
+      if (Math.abs(lat) < 0.35) rel = e.c.y > mk.c.y + 0.25 ? `above the ${mn}` : e.c.y < mk.c.y - 0.25 ? `under the ${mn}` : `by the ${mn}`;
+      else rel = lat > 0 ? `left of the ${mn}` : `right of the ${mn}`; }
+    else if (e.c.y - e.fl > 1.25 && !/wall/.test(what)) rel = 'up high';
+    return `${/door( from the left)?$/.test(what) ? 'behind' : 'in'} the ${what}${rel ? ' ' + rel : ''}`;
+  }
 }
 // a spot for food: ok, or where to move it to (null if there's nowhere good near)
 export function checkSpot(room, p, r = 0.04, why = null) {
@@ -336,7 +404,7 @@ body.nh-on #hud-toast { top: max(250px, calc(env(safe-area-inset-top) + 240px)) 
   transform: translateY(-10px) scale(0.96); opacity: 0; transition: opacity 0.25s, transform 0.3s cubic-bezier(.3,1.4,.5,1); }
 #nh-want.on { opacity: 1; transform: none; }
 #nh-want .em { flex: none; font-size: 34px; line-height: 1; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.5)); }
-#nh-want b { display: block; font: 900 16px/1.2 var(--fh); color: #fff; } #nh-want span { display: block; font: 800 13px/1.3 var(--fh); color: #ffd27a; margin-top: 2px; }
+#nh-want > div > b { display: block; font: 900 16px/1.2 var(--fh); color: #fff; } #nh-want span { display: block; font: 800 13px/1.3 var(--fh); color: #ffd27a; margin-top: 2px; } #nh-want span b { color: #fff; letter-spacing: 0.06em; font-weight: 900; }
 #nh-dzb { position: absolute; left: max(10px, env(safe-area-inset-left)); width: min(440px, calc(100% - 20px)); box-sizing: border-box; display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 14px;
   background: rgba(150,20,50,0.9); border: 1.5px solid rgba(255,255,255,0.45); font: 800 13px/1.3 var(--fh); box-shadow: 0 6px 18px rgba(0,0,0,0.4); }
 #nh-dzb img { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff; object-fit: cover; background: #ffd27a; }
@@ -471,8 +539,8 @@ class NhUI {
     const h = this.el.gps.offsetHeight; if (h !== this.cache.gh) { this.cache.gh = h; this.place(this.el.want); if (!this.el.dzb.hidden) this.place(this.el.dzb); }
   }
   // the pop-up under the GPS: what Nan wants and where it is
-  showWant(emoji, title, where, secs = 5) {
-    const w = this.el.want; w.innerHTML = `<div class="em">${emoji}</div><div><b>${esc(title)}</b><span>${esc(where)}</span></div>`; this.place(w); void w.offsetWidth; w.classList.add('on');
+  showWant(emoji, title, where, secs = 5, html = false) {
+    const w = this.el.want; w.innerHTML = `<div class="em">${emoji}</div><div><b>${esc(title)}</b><span>${html ? where : esc(where)}</span></div>`; this.place(w); void w.offsetWidth; w.classList.add('on');
     clearTimeout(this.wantT); this.wantT = setTimeout(() => w.classList.remove('on'), secs * 1000);
   }
   place(el) { const r = this.el.gps.getBoundingClientRect(); el.style.top = Math.round(r.bottom + 8) + 'px'; }
@@ -566,6 +634,20 @@ class Markers {
         if (!cross) continue; const side = i % 2 ? 1 : -1, yaw = nan.rag.yaw, cx = Math.cos(yaw), sx = Math.sin(yaw);
         s.position.set(hp.x + cx * side * (0.1 + u.t * 0.12), hp.y + 0.04 + u.t * 0.35, hp.z - sx * side * (0.1 + u.t * 0.12)); s.scale.setScalar(0.05 + u.t * 0.14); s.material.opacity = 0.75 * Math.sin(u.t * Math.PI); }
     } else { this.bubble.visible = false; for (const s of this.steam) s.visible = false; }
+  }
+  // the cupboard / drawer / fridge door to open: a glowing gold outline round it, pulsing, and a glow on its handle
+  door(dt, e) {
+    if (!this.dOut) { this.dOut = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)), new THREE.LineBasicMaterial({ color: 0xffd040, transparent: true, depthTest: false, fog: false }));
+      this.dOut.renderOrder = 33; this.dGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false })); this.dGlow.renderOrder = 33;
+      this.dTag = labelSprite('OPEN ME!', { h: 0.08, depthTest: false }); this.dTag.renderOrder = 34;
+      this.dFill = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: 0xffc83a, transparent: true, opacity: 0.2, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false })); this.dFill.renderOrder = 32;
+      this.root.add(this.dOut, this.dFill, this.dGlow, this.dTag); }
+    const on = !!e; this.dOut.visible = this.dFill.visible = this.dGlow.visible = this.dTag.visible = on; if (!on) return;
+    const b = e.box, k = 0.6 + 0.4 * Math.sin(this.t * 6); b.getCenter(this.dOut.position); b.getSize(this.dOut.scale).addScalar(0.03);
+    this.dOut.material.opacity = k; const open = e.d.isOpen; this.dOut.material.color.set(open ? 0x7dff9a : 0xffd040);
+    this.dFill.position.copy(this.dOut.position); this.dFill.scale.copy(this.dOut.scale); this.dFill.material.opacity = (open ? 0.08 : 0.22) * k; this.dFill.material.color.set(open ? 0x7dff9a : 0xffc83a);
+    const h = e.d.handle ? e.d.handle() : e.c; this.dGlow.position.copy(h); this.dGlow.scale.setScalar(0.18 + 0.08 * k); this.dGlow.material.opacity = 0.8 * k;
+    this.dTag.position.set(e.c.x + e.out.x * 0.1, b.max.y + 0.12, e.c.z + e.out.z * 0.1); this.dTag.visible = !open;
   }
   dispose() { this.g.scene.remove(this.root); }
 }
@@ -1061,10 +1143,10 @@ export class Hangry {
     const cand = Object.entries(WANTS).filter(([t]) => FOODS[t] && t !== old && (have.has(t) || fixed.has(t) || (room.spawns && room.spawns.length && !FOODS[t].drink)));
     let tot = 0; for (const [, w] of cand) tot += w; let x = Math.random() * tot, w = cand.length ? cand[0][0] : 'qstreet'; for (const [t, ww] of cand) { if ((x -= ww) <= 0) { w = t; break; } }
     this.want = w; this.wantN++; this.supply(true);
-    const it = this.nearestWanted(), where = it ? this.where(it.pos) : null;
+    const it = this.nearestWanted(), pl = it ? this.itemPlace(it) : null, where = pl ? `${pl.room} · ${pl.text}` : null;
     this.wantWhere = where;
     const say = () => { if (this.ended) return; const j = this.joan; if (j) j.say(pick([`Ooh, I could just go ${aName(w)} now, darling.`, `Is there ${aName(w)} going, sweetheart?`, `You know what I fancy? ${aName(w)[0].toUpperCase() + aName(w).slice(1)}.`]), 4);
-      this.ui.showWant(EMOJI[w] || '🍫', `Nan wants ${aName(w)}!`, where ? `It's ${where}` : 'Have a look round the house', 5.5); this.g.sfx('notify', null, 0.6); };
+      this.ui.showWant(EMOJI[w] || '🍫', `Nan wants ${aName(w)}!`, pl ? `<b>${esc(pl.room)}</b> · ${esc(pl.text)}` : 'Have a look round the house', 5.5, true); this.g.sfx('notify', null, 0.6); };
     if (first) say(); else setTimeout(say, 1800);
   }
   nearestWanted() { const p = this.g.player.head; let best = null, bd = Infinity; for (const it of this.g.items.items) { if (it.dead || it.heldBy || it.type !== this.want || !itemReachable(this.g.room, it) || !sensibleSpot(this.g.room, it.pos)) continue; const d = it.pos.distanceToSquared(p); if (d < bd) { bd = d; best = it; } } return best; }
@@ -1081,21 +1163,23 @@ export class Hangry {
     }
   }
   // where something is, in words: "in the drinks fridge in the shed", "on the kitchen worktop", "in Nan's chocolate tin"
-  where(p) {
-    const r = this.g.room, fl = floorY(r, p.x, p.z), hy = p.y - fl; let zone = zoneAt(r, p.x, p.z);
-    // (the kitchen's units run past the edge of its zone on the plans: anything by the worktop, the island or the fridge is in the kitchen)
-    { const k = r.kitchen || {}; for (const o of [k.counter, k.island, k.fridge]) if (o && Math.hypot(o.x - p.x, o.z - p.z) < 2.2) { zone = 'kitchen'; break; } }
-    const zn = zoneName(zone);
-    // behind a door that opens (a fridge, a cupboard, a drawer, the oven): say which, and to open it
-    let door = null, dd = 1.0; for (const d of r.doors || []) { if (!d.name || /shed|gate|radiator|door$/i.test(d.name) || !d.handle) continue; const h = d.handle(), fr = /fridge/i.test(d.name); const dist = Math.hypot(h.x - p.x, h.z - p.z); if (dist < (fr ? 1.15 : 0.8) && dist < dd && Math.abs(h.y - p.y) < (fr ? 1.2 : 0.6)) { dd = dist; door = d; } }
-    if (door) { const nmd = door.name.replace(/^(the|a|an) /i, ''); return zone === 'kitchen' && /^fridge$/i.test(nmd) ? 'in the kitchen fridge (open it)' : `in the ${nmd} ${inZone(zone)} (open it)`; }
-    if (r.stash && Math.hypot(r.stash.x - p.x, r.stash.z - p.z) < 0.35) return "in Nan's chocolate tin, right by her";
-    const tb = r.dinner && r.dinner.table; if (tb && Math.abs(p.x - tb.x) < (tb.w || 1) / 2 + 0.2 && Math.abs(p.z - tb.z) < (tb.d || 1) / 2 + 0.2 && hy > 0.4) return 'on the dining table';
-    const k = r.kitchen || {}; for (const [o, t] of [[k.island, 'on the island'], [k.counter, 'on the worktop']]) if (o && Math.hypot(o.x - p.x, o.z - p.z) < 1.3 && hy > 0.6) return `${t} ${inZone(zone)}`;
-    if (r.tree && Math.hypot(r.tree.x - p.x, r.tree.z - p.z) < 1.2) return `under the Christmas tree ${inZone(zone)}`;
-    if (hy < 0.15) return zone === 'deck' || zone === 'lawn' ? inZone(zone) : `on the floor ${inZone(zone)}`;
-    return `on the side ${inZone(zone)}`;
+  // where something is: { room: 'KITCHEN', text: 'in the top drawer right of the oven (open it)', door } (door: the one to open)
+  place(p) {
+    const r = this.g.room, fl = floorY(r, p.x, p.z), hy = p.y - fl, zone = roomAt(r, p.x, p.z), rn = zone ? zoneName(zone).replace(/^the /, '') : 'house';
+    const out = (text, door = null) => ({ room: rn.toUpperCase(), text, door });
+    const cb = (this.cont || (this.cont = new Containers(r))).at(p);
+    if (cb) { const t = this.cont.describe(cb); return out(cb.kind === 'fridge' && zone === 'kitchen' && /^fridge$/i.test(cb.name) ? 'in the fridge (open it)' : `${t} (open it)`, cb); }
+    if (r.stash && Math.hypot(r.stash.x - p.x, r.stash.z - p.z) < 0.35) return out("in Nan's chocolate tin, right by her");
+    const tb = r.dinner && r.dinner.table; if (tb && Math.abs(p.x - tb.x) < (tb.w || 1) / 2 + 0.2 && Math.abs(p.z - tb.z) < (tb.d || 1) / 2 + 0.2 && hy > 0.4) return out('on the dining table');
+    const k = r.kitchen || {}; if (zone === 'kitchen') for (const [o, t] of [[k.island, 'on the island'], [k.counter, 'on the worktop']]) if (o && Math.hypot(o.x - p.x, o.z - p.z) < 1.3 && hy > 0.6) return out(t);
+    if (r.tree && Math.hypot(r.tree.x - p.x, r.tree.z - p.z) < 1.2) return out('under the Christmas tree');
+    if (zone === 'deck') return out(hy < 0.15 ? 'on the decking' : 'on the table out there');
+    if (hy < 0.15) return out(zone === 'lawn' ? 'on the grass' : 'on the floor');
+    return out(hy > 0.5 && zone === 'kitchen' ? 'on the worktop' : hy > 0.55 ? 'on the side' : 'on the coffee table');
   }
+  where(p) { const q = this.place(p); return `${q.room[0]}${q.room.slice(1).toLowerCase()}: ${q.text}`; }
+  // an item's place, worked out once (until it moves)
+  itemPlace(it) { const c = it.nhPlace; if (c && c.x === it.pos.x && c.y === it.pos.y && c.z === it.pos.z) return c.q; const q = this.place(it.pos); it.nhPlace = { x: it.pos.x, y: it.pos.y, z: it.pos.z, q }; return q; }
   // ------------------------------------------------ feeding her
   edible(it) { return !!(it && !it.dead && FOODS[it.type] && !it.def.prop); }      // (anything you could eat: the wrong thing is still food, it's just wrong)
   holding() { const p = this.g.player, f = p.flatHolder; if (f && f.held) return f.held; for (const h of p.hands) if (h.held) return h.held; return null; }
@@ -1183,11 +1267,13 @@ export class Hangry {
     else if (!g.G.over && (this.dzNext -= dt) <= 0) { if (!this.dzStart()) this.dzNext = 3; }
     // the HUD
     const st = stageOf(h.v), held = this.holding(), edible = this.edible(held), wantedHeld = edible && held.type === this.want;
-    let goal = null, what = '', kind = '', near = 1.4;
+    let goal = null, what = '', kind = '', near = 1.4, tgtDoor = null;
     const dzt = this.dz && this.dz.phase !== 'intro' ? this.dz.target() : null;
     if (dzt) { goal = _w.set(dzt.x, dzt.y, dzt.z); what = dzt.what; kind = 'dz'; near = dzt.near || 1.4; }
     else if (wantedHeld && j) { j.headPos(_w); goal = _w; what = '👵 Nan'; kind = 'nan'; near = 2.4; }
-    else { const it = this.nearestWanted(); if (it) { goal = _w.copy(it.pos); what = nice(this.want); this.tgtWhere = this.where(it.pos); } }
+    else { const it = this.nearestWanted(); if (it) { const pl = this.itemPlace(it); goal = _w.copy(it.pos); what = nice(this.want); this.tgtWhere = `${pl.room} · ${pl.text}`; tgtDoor = pl.door;
+      if (tgtDoor) { const hd = tgtDoor.d.handle ? tgtDoor.d.handle() : tgtDoor.c; goal.set(hd.x + tgtDoor.out.x * 0.05, hd.y, hd.z + tgtDoor.out.z * 0.05); } } }
+    this.mk.door(dt, tgtDoor && !this.dz && g.player.head.distanceTo(tgtDoor.c) < 3.2 ? tgtDoor : null);
     const G = this.gps.update(dt, goal, near);
     let l1 = G.l1 || '', l2 = '';
     if (kind === 'nan') { l2 = `Give it to Nan · ${Math.round(G.dist)} m`; if (G.dist < 2.6) l1 = g.renderer.xr.isPresenting ? 'Hold it to her mouth, or throw it!' : '👆 Tap Nan or GIVE (or throw it!)'; }
