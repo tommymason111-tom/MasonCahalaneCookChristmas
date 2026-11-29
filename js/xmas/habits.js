@@ -171,6 +171,7 @@ function gripArm(r, n, g, e) {
   if (_p.lengthSq() > 1e-6 && _t.lengthSq() > 1e-6) { _p.normalize(); _t.normalize(); const a = Math.atan2(_c3.crossVectors(_p, _t).dot(_ax), _p.dot(_t)); pose.premultiply(_q2.setFromAxisAngle(_ax, a * e)); }
   const hp = r.handPose && r.handPose[n]; if (hp) { hp.curl += (g.curl * e - hp.curl) * 0.35; hp.mid = hp.curl; }
 }
+const OLD_SCANS = new Set(['karen', 'charli', 'tommy', 'paul']);
 export class Habits {
   constructor(g) { this.g = g; }
   teddyNear(c, d) { const td = this.g.teddy; return !!td && !td.carriedBy && Math.hypot(td.x - c.rag.root.x, td.z - c.rag.root.z) < d; }
@@ -217,6 +218,12 @@ export class Habits {
     const e = Math.min(1, u * h.dur / 0.45, (1 - u) * h.dur / 0.45);      // (eased in and out over ~0.45 s)
     if (c.speakT > 0 && !h.keep) { /* talking: their hands go with the talking (talkPose runs after this) */ }
     h.d.pose(c, r, u, Math.max(0, e), t, h, this);
+    // (the older scans (Karen, Charli, Tommy, Paul) can't take an arm right up over the head: the elbow's kept down, the forearm
+    // still up, for a wave or a stretch or a glass raised)
+    if (OLD_SCANS.has(c.id)) for (const sd of ['L', 'R']) { const n = 'uArm' + sd, d = _ax.copy(r.parts[n].def.dir).applyQuaternion(r.pose[n]);
+      if (d.y > -0.1) { const g = sd === 'L' ? 1 : -1, k = Math.min(1, (d.y + 0.1) / 0.25), ln = 'lArm' + sd, f = _p.copy(r.parts[ln].def.dir).applyQuaternion(r.pose[ln]), up = f.y > -0.2;
+        _q.copy(r.pose[n]); r.aim(n, g * 0.22, -0.9, 0.38); r.pose[n].copy(_q.slerp(r.pose[n], k));
+        if (up) { _q.copy(r.pose[ln]); r.aim(ln, g * 0.12, 0.85, 0.5); r.pose[ln].copy(_q.slerp(r.pose[ln], k)); } } }
     // the hands round what they're holding
     const d = h.d, ee = Math.max(0, e) * (u > 0.04 && u < 0.96 ? 1 : 0);
     if (d.prop && GRIPS[d.prop]) { gripArm(r, 'lArmR', GRIPS[d.prop], ee); if (d.two || GRIPS[d.prop].both) gripArm(r, 'lArmL', GRIPS[d.prop], ee); }
