@@ -70,6 +70,7 @@ export async function paintPhotos(renderer, slots, opts = {}) {
     if (b.parent) b.parent.add(r.group); r.group.visible = b.visible; r.placeAt(b.root.x, b.root.z, b.yaw); r.sync(); };
   const rags = {}, getRag = (url) => rags[url] || (rags[url] = (async () => { if (lent[url] && lent[url].modelLoaded) return borrow(lent[url]);
     const def = defOf(url); if (!def) return null; const r = new Ragdoll(scene, physics, def.modelBody); await r.loadModel(def.model); if (def.shoes) r.wearShoes(def.shoes); r.group.visible = false; return r; })().catch(() => null));
+  try { await paintPortraits(renderer); } catch (e) { console.warn('portraits', e); }      // (Grandad's, from his model)
   const floorWas = FLOOR.at; FLOOR.at = null;
   try {
     for (const s of slots) {
@@ -211,7 +212,24 @@ export function dogPhotoTex(name, { w = 320, h = 250 } = {}) {
   g.fillStyle = '#f4f2ec'; g.fillRect(0, ph, w, 30); g.fillStyle = '#3a3a3a'; g.font = 'italic 15px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
   const cap = name === 'max' ? 'Max — barked at everything' : 'Archie — sunbathing champion', tw = g.measureText(cap).width;
   g.fillText(cap, w / 2 - 8, ph + 15); heart(w / 2 + tw / 2 + 2, ph + 8, 13, '#c8304a');
-  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  // ...and then THE REAL PHOTO the family sent (assets/photos/<name>.jpg), cropped to the frame round his face, the same
+  // caption under it; the painted one stays if the photo can't be loaded
+  realPhoto(c, tex, 'assets/photos/' + name + '.jpg', DOG_FACE[name] || [0.5, 0.45], ph, () => { g.fillStyle = '#f4f2ec'; g.fillRect(0, ph, w, h - ph); g.fillStyle = '#3a3a3a'; g.font = 'italic 15px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(cap, w / 2 - 8, ph + (h - ph) / 2); heart(w / 2 + tw / 2 + 2, ph + (h - ph) / 2 - 7, 13, '#c8304a'); });
+  return tex;
+}
+// where each dog's face is in his photo (0..1 across, down): the crop centres there
+const DOG_FACE = { max: [0.5, 0.47], archie: [0.42, 0.4] };
+// draw an image file into the top ph pixels of a canvas, cover-cropped round (fx, fy), then the caption (cap()), and
+// refresh its texture
+function realPhoto(c, tex, url, [fx, fy], ph, cap) {
+  if (typeof Image === 'undefined') return;
+  const img = new Image(); img.decoding = 'async';
+  img.onload = () => { try { const g = c.getContext('2d'), W = c.width, s = Math.max(W / img.width, ph / img.height), sw = W / s, sh = ph / s;
+    const sx = Math.max(0, Math.min(img.width - sw, img.width * fx - sw / 2)), sy = Math.max(0, Math.min(img.height - sh, img.height * fy - sh / 2));
+    g.drawImage(img, sx, sy, sw, sh, 0, 0, W, ph); g.fillStyle = 'rgba(255,230,190,0.06)'; g.fillRect(0, 0, W, ph); cap(); tex.needsUpdate = true; } catch (e) { console.warn('photo', url, e); } };
+  img.onerror = () => console.warn('photo: kept the painted one', url);
+  img.src = url;
 }
 
 // GRANDAD: a framed portrait of Robert Cook, Nan's husband, remembered with love (kept on the sideboard with Max and
@@ -253,5 +271,42 @@ export function grandadPhotoTex({ w = 250, h = 320 } = {}) {
   g.fillStyle = 'rgba(255,230,190,0.12)'; g.fillRect(0, 0, w, ph);
   g.fillStyle = '#f4f2ec'; g.fillRect(0, ph, w, 32); g.fillStyle = '#3a3a3a'; g.font = 'italic 15px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
   const cap = 'Grandad · Robert Cook', tw = g.measureText(cap).width; g.fillText(cap, w / 2 - 8, ph + 16); heart(w / 2 + tw / 2 + 2, ph + 9, 13, '#c8304a');
-  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  // (the real portrait: photographed from his own 3D model when the photos are taken, on the loading screen)
+  PORTRAITS.push({ canvas: c, tex, ph, url: 'assets/photos/rob.glb', cap: () => { g.fillStyle = '#f4f2ec'; g.fillRect(0, ph, w, h - ph); g.fillStyle = '#3a3a3a'; g.font = 'italic 15px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(cap, w / 2 - 8, ph + 16); heart(w / 2 + tw / 2 + 2, ph + 9, 13, '#c8304a'); } });
+  return tex;
+}
+// PORTRAITS FROM A MODEL (Grandad's): his model, head and shoulders, softly lit against a warm studio backdrop, rendered
+// once with the game's renderer, then printed into the frame's canvas over the painted stand-in
+const PORTRAITS = [];
+async function paintPortraits(renderer) {
+  if (!PORTRAITS.length) return;
+  const [{ GLTFLoader }, { MeshoptDecoder }] = await Promise.all([import('three/addons/loaders/GLTFLoader.js'), import('three/addons/libs/meshopt_decoder.module.js')]);
+  const models = new Map();
+  for (const job of PORTRAITS.splice(0)) {
+    try {
+      if (!models.has(job.url)) { const ld = new GLTFLoader(); ld.setMeshoptDecoder(MeshoptDecoder); models.set(job.url, ld.loadAsync(job.url)); }
+      const gl = await models.get(job.url), model = gl.scene, scene = new THREE.Scene();
+      scene.add(new THREE.HemisphereLight(0xfff6ea, 0x6a5a4a, 1.6)); const key = new THREE.DirectionalLight(0xfff0dc, 2.2); key.position.set(-1.2, 1.8, 2.5); scene.add(key);
+      const fill = new THREE.DirectionalLight(0xe8eeff, 0.7); fill.position.set(1.5, 1.0, 2); scene.add(fill); const rim = new THREE.DirectionalLight(0xffffff, 0.9); rim.position.set(0.5, 2, -2); scene.add(rim);
+      scene.add(model); model.updateMatrixWorld(true);
+      const bb = new THREE.Box3().setFromObject(model), H = bb.max.y - bb.min.y, W = job.canvas.width, ph = job.ph, aspect = W / ph;
+      const yTop = bb.max.y + H * 0.03, fh = H * 0.46, fw = fh * aspect, cx = (bb.min.x + bb.max.x) / 2, cy = yTop - fh / 2;      // (head and shoulders)
+      const cam = new THREE.OrthographicCamera(-fw / 2, fw / 2, fh / 2, -fh / 2, 0.01, 50); cam.position.set(cx, cy, bb.max.z + 5); cam.lookAt(cx, cy, 0); cam.updateProjectionMatrix();
+      const S2 = 2, rt = new THREE.WebGLRenderTarget(W * S2, ph * S2); rt.texture.colorSpace = THREE.SRGBColorSpace;
+      const prevRT = renderer.getRenderTarget(), prevXR = renderer.xr.enabled, prevC = new THREE.Color(), prevA = renderer.getClearAlpha(); renderer.getClearColor(prevC);
+      renderer.xr.enabled = false; renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear(); renderer.render(scene, cam);
+      renderer.setRenderTarget(prevRT); renderer.setClearColor(prevC, prevA); renderer.xr.enabled = prevXR;
+      const px = new Uint8Array(W * S2 * ph * S2 * 4); try { await renderer.readRenderTargetPixelsAsync(rt, 0, 0, W * S2, ph * S2, px); } catch (e) { renderer.readRenderTargetPixels(rt, 0, 0, W * S2, ph * S2, px); }
+      rt.dispose();
+      const tmp = document.createElement('canvas'); tmp.width = W * S2; tmp.height = ph * S2; const tg = tmp.getContext('2d'), img = tg.createImageData(W * S2, ph * S2);
+      for (let y = 0; y < ph * S2; y++) img.data.set(px.subarray((ph * S2 - 1 - y) * W * S2 * 4, (ph * S2 - y) * W * S2 * 4), y * W * S2 * 4);
+      tg.putImageData(img, 0, 0);
+      const g = job.canvas.getContext('2d'), bg = g.createRadialGradient(W * 0.5, ph * 0.38, 8, W * 0.5, ph * 0.5, W * 0.85); bg.addColorStop(0, '#efe2cc'); bg.addColorStop(0.6, '#c9b08e'); bg.addColorStop(1, '#8a7258');
+      g.fillStyle = bg; g.fillRect(0, 0, W, ph); g.drawImage(tmp, 0, 0, W, ph); g.fillStyle = 'rgba(255,228,190,0.08)'; g.fillRect(0, 0, W, ph);
+      job.cap(); job.tex.needsUpdate = true;
+      scene.remove(model);
+    } catch (e) { console.warn('portrait: kept the painted one', job.url, e); }
+  }
+  for (const m of models.values()) { try { const gl = await m; gl.scene.traverse(o => { if (o.isMesh) { o.geometry.dispose(); for (const mt of [].concat(o.material)) { for (const k in mt) if (mt[k] && mt[k].isTexture) mt[k].dispose(); mt.dispose(); } } }); } catch (e) {} }
 }

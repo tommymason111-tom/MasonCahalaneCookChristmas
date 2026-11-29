@@ -27,7 +27,7 @@
     "./js/levels/kit.js": "./js/levels/kit.js?v=9203759ca9",
     "./js/levels/nissan.js": "./js/levels/nissan.js?v=f8efde0f75",
     "./js/levels/outdoor.js": "./js/levels/outdoor.js?v=ba94dc8ae1",
-    "./js/levels/sandybay.js": "./js/levels/sandybay.js?v=d6714c3f39",
+    "./js/levels/sandybay.js": "./js/levels/sandybay.js?v=c8c0b7dca4",
     "./js/levels/sandybay_cars.js": "./js/levels/sandybay_cars.js?v=beca222fb3",
     "./js/levels/sandybay_estate.js": "./js/levels/sandybay_estate.js?v=a54ec0a944",
     "./js/levels/sandybay_furn.js": "./js/levels/sandybay_furn.js?v=995a0c093b",
@@ -58,7 +58,7 @@
     "./js/pint.js": "./js/pint.js?v=0810c70128",
     "./js/playbutton.js": "./js/playbutton.js?v=35928acfc0",
     "./js/player.js": "./js/player.js?v=f53e91a153",
-    "./js/portraits.js": "./js/portraits.js?v=083440303c",
+    "./js/portraits.js": "./js/portraits.js?v=4262e7f025",
     "./js/punteranims.js": "./js/punteranims.js?v=3d6b8421fe",
     "./js/quality.js": "./js/quality.js?v=5954f8cf65",
     "./js/ragdoll.js": "./js/ragdoll.js?v=db0fe0e360",
@@ -89,9 +89,9 @@
     "./js/xmas/hitwords.js": "./js/xmas/hitwords.js?v=dfd8c981d2",
     "./js/xmas/hud.js": "./js/xmas/hud.js?v=41ed146e70",
     "./js/xmas/life.js": "./js/xmas/life.js?v=fb35b5c575",
-    "./js/xmas/loose.js": "./js/xmas/loose.js?v=2e2beab19f",
-    "./js/xmas/main.js": "./js/xmas/main.js?v=23acb99470",
-    "./js/xmas/menu.js": "./js/xmas/menu.js?v=ff4384a251",
+    "./js/xmas/loose.js": "./js/xmas/loose.js?v=0fbb92664d",
+    "./js/xmas/main.js": "./js/xmas/main.js?v=7424bea677",
+    "./js/xmas/menu.js": "./js/xmas/menu.js?v=4667f5c7d8",
     "./js/xmas/procbinds.js": "./js/xmas/procbinds.js?v=3e0a659b5b",
     "./js/xmas/stick.js": "./js/xmas/stick.js?v=d8e0384b84",
     "./js/xmas/teddy.js": "./js/xmas/teddy.js?v=77086f5f68",
@@ -127,7 +127,7 @@
   <script>
     // Always run the newest version: if this page is an old cached copy, reload it once (the import map loads every
     // script with the version on it, so old and new files can never get mixed up on a phone). Like Ronnie Simulator.
-    window.GAME_BUILD = '2.35.0';
+    window.GAME_BUILD = '2.35.1';
     (() => { try { fetch('./version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
       if (!j || !j.v || j.v === window.GAME_BUILD) return; const k = 'xm_reload_' + j.v; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1');
       const u = new URL(location.href); u.searchParams.set('v', j.v); location.replace(u.toString()); }).catch(() => {}); } catch (e) {} })();
@@ -851,7 +851,7 @@
       <div class="nav"><button class="big green" id="play-flat">▶ Play on this screen</button><button class="big" id="enter-vr" hidden>🥽 Play in VR</button></div>
       <div class="howto"><div><b>📱 Phone</b>Joystick to walk, drag to look. Tap food to pick it up, tap people to nudge them.</div><div><b>⌨️ Computer</b>WASD to walk, drag to look. E to eat, F to throw, Shift to sprint.</div></div></div></section>
   </div>
-  <script type="module" src="./js/xmas/menu.js?v=ff4384a251"></script>
-  <script type="module" src="./js/xmas/main.js?v=23acb99470"></script>
+  <script type="module" src="./js/xmas/menu.js?v=4667f5c7d8"></script>
+  <script type="module" src="./js/xmas/main.js?v=7424bea677"></script>
 </body>
 </html>

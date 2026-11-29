@@ -160,6 +160,9 @@ export function buildSandyBay(scene, sel = {}) {
     box.min.sub(c); box.max.sub(c);
     return { mesh, box };
   }
+  // a KEEPSAKE (the memorial photos: Max, Archie, Grandad): picked up to LOOK at, and PLACE puts it back where it stood
+  // (loose.js: never thrown or dropped elsewhere)
+  function keepsake(mesh) { const e = mesh && looseList.find(q => q.mesh === mesh); if (e) e.keepsake = true; return mesh; }
   function loose(kind, name, mass, fn) {
     // (only small things you'd pick up in one hand: chairs, stools, the ottoman, plants in pots, lamps, bins, the bike,
     // the mower stay put, as part of the room, and their seats stay seats)
@@ -746,10 +749,10 @@ export function buildSandyBay(scene, sel = {}) {
     { const x0 = WB.liv[1] - 0.1, x1 = WB.liv2[0] + 0.1, h = KR2.oakSideboard(X, ZI0, x0, x1, 1), z = ZI0 + 0.225, mx = (WB.liv[1] + WB.liv2[0]) / 2;
       // MAX and ARCHIE, the family's dogs, remembered fondly: two framed photos stood on the sideboard
       // ...and GRANDAD between them: Robert Cook, Nan's husband, a kind portrait in a dark oak frame, remembered with love
-      [['max', x0 + 0.4, 0.14, 0.26, 0.21, 'Max (photo)'], ['grandad', x0 + 0.66, 0, 0.2, 0.256, 'Grandad (photo)'], ['archie', x0 + 0.92, -0.12, 0.26, 0.21, 'Archie (photo)']].forEach(([who, fx, ry, fw, fh, name]) => loose('picture', name, 0.4, () => { const fz = z - 0.09, tilt = -0.16, fc = who === 'grandad' ? 0x3a2414 : 0x5a3a22;      /* (stood towards the back; the candle, the cards, the present and the vase in front, clear of them) */
+      [['max', x0 + 0.4, 0.14, 0.2, 0.256, 'Max (photo)'], ['grandad', x0 + 0.66, 0, 0.2, 0.256, 'Grandad (photo)'], ['archie', x0 + 0.92, -0.12, 0.2, 0.256, 'Archie (photo)']].forEach(([who, fx, ry, fw, fh, name]) => keepsake(loose('picture', name, 0.4, () => { const fz = z - 0.09, tilt = -0.16, fc = who === 'grandad' ? 0x3a2414 : 0x5a3a22;      /* (stood towards the back; the candle, the cards, the present and the vase in front, clear of them) */
         k.box(fw + 0.04, fh + 0.04, 0.02, fx, h + fh / 2 + 0.03, fz, fc, { rot: [tilt, ry, 0] }); k.box(0.02, 0.17, 0.012, fx - Math.sin(ry) * 0.06, h + 0.08, fz - Math.cos(ry) * 0.06, fc, { rot: [-0.45, ry, 0] });
-        const c = Math.cos(ry), sn = Math.sin(ry), off = 0.0115; k.label(who, fw, fh, [fx + sn * off, h + fh / 2 + 0.03, fz + c * off], yxz(tilt, ry), { tex: who === 'grandad' ? grandadPhotoTex() : dogPhotoTex(who) }); }));
-      k.spawns.push(new THREE.Vector3(x1 - 0.2, h + 0.08, z + 0.15));
+        const c = Math.cos(ry), sn = Math.sin(ry), off = 0.0115; k.label(who, fw, fh, [fx + sn * off, h + fh / 2 + 0.03, fz + c * off], yxz(tilt, ry), { tex: who === 'grandad' ? grandadPhotoTex() : dogPhotoTex(who, { w: 250, h: 320 }) }); })));
+      /* (no food spawns on the sideboard: nothing lands in front of the photos) */
       note("CARDS FROM SANDY BAY: 61. CARDS FROM THE FAMILY: 4. (THANKS, EVERYONE.)", 0.32, 0.1, mx - 0.12, h + 0.004, z + 0.14, [-Math.PI / 2, 0, 0], '#fffbe8', '#8a1a1a', 30);
       k.box(0.86, 0.96, 0.02, mx, 1.6, ZI0 + 0.01, 0xd8dcde); W.tbox('mirror', 0.82, 0.92, 0.004, mx, 1.6, ZI0 + 0.022, 1);
       for (const wv of [WB.liv, WB.liv2]) KR2.verticalBlind(X, 'x', HZ0 + 0.06, ...wv, 2.08, 1.03, 1);

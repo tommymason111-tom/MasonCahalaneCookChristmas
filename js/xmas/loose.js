@@ -32,6 +32,7 @@ export class Loose {
       const size = _b.getSize(new THREE.Vector3()); e.size = Math.max(size.x, size.y, size.z); e.halfY = size.y / 2;
       e.centre = _b.getCenter(new THREE.Vector3()); e.mass = e.mass || 0.3; e.vel = null; e.spin = null; e.restQ = null;
       e.mesh.traverse(o => { o.userData.live = true; });
+      if (e.keepsake && !e.homePose) e.homePose = { pos: e.mesh.position.clone(), quat: e.mesh.quaternion.clone(), parent: e.mesh.parent };      // (a KEEPSAKE (the memorial photos): looked at, never thrown; let go, it goes back here)
       // how it sits in a hand (grips.js: from its shape: a frame by its edge, a mug round it, a chair in both arms), and
       // for LOOK, which way a picture's front faces
       try { e.shape = shapeOf(e, this.g.room); e.grip = gripFor(e); } catch (err) { e.grip = { two: true, curl: 0.55 }; }
@@ -125,12 +126,12 @@ export class Loose {
   }
   take(e) { this.unbatch(e); this.onTake && this.onTake(e); const sc = this.g.scene; if (e.mesh.parent !== sc) sc.attach(e.mesh); if (!e.restQ) e.restQ = e.mesh.quaternion.clone(); e.vel = null; e.spin = null; this.flying.delete(e); }
   drop(vel = null) {
-    const e = this.held; if (!e) return; this.held = null; this.setLook(false); this.g.player.extraCurl = null; this.g.player.extraPose = null; this.g.player.holdSize = 0; this.g.player.handAway = false; this.g.player.twoHands = null;
+    const e = this.held; if (!e) return; if (e.keepsake) return this.putBack(); this.held = null; this.setLook(false); this.g.player.extraCurl = null; this.g.player.extraPose = null; this.g.player.holdSize = 0; this.g.player.handAway = false; this.g.player.twoHands = null;
     e.vel = vel ? vel.clone() : new THREE.Vector3(0, 0, 0); e.spin = vel ? new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(Math.min(14, vel.length() * 2)) : new THREE.Vector3();
     this.flying.add(e);
   }
   throw() {
-    if (!this.held) return false;
+    if (!this.held) return false; if (this.held.keepsake) { this.putBack(); return true; }      // (a keepsake: PLACE, back where it was)
     const c = this.g.camera, d = c.getWorldDirection(new THREE.Vector3()); const m = THREE.MathUtils.clamp(1.2 / Math.sqrt(this.held.mass || 0.3), 0.35, 1.4);      // (a chair goes a couple of metres; a mug flies)
     this.drop(d.multiplyScalar(7 * m).add({ x: 0, y: 1.2 + 0.6 * m, z: 0 })); this.g.sfx('throw', null, 0.6); return true;
   }
@@ -150,6 +151,12 @@ export class Loose {
     h.pulse && h.pulse(0.4, 30); return true;
   }
   releaseVR(h) { const e = h.extra; if (!e) return; h.extra = null; h.extraCurl = null; h.extraPose = null; e.heldBy = null; this.held = e; this.drop(h.vel.clone().multiplyScalar(1.3)); }
+  // a keepsake put back exactly where it stood (no flight, no bounce)
+  putBack() {
+    const e = this.held; if (!e) return; this.held = null; this.setLook(false); const p = this.g.player; p.extraCurl = null; p.extraPose = null; p.holdSize = 0; p.handAway = false; p.twoHands = null;
+    const H = e.homePose; if (H) { if (H.parent && e.mesh.parent !== H.parent) H.parent.add(e.mesh); e.mesh.position.copy(H.pos); e.mesh.quaternion.copy(H.quat); e.mesh.updateMatrixWorld(true); }
+    e.vel = null; e.spin = null; e.snap = null; this.flying.delete(e); this.g.sfx && this.g.sfx('pickup', null, 0.35);
+  }
   // where a prop's mesh goes so its centre is at p with orientation q
   place(e, p, q) {
     e.mesh.quaternion.copy(q); e.mesh.position.copy(p); e.mesh.updateMatrixWorld(true);
