@@ -73,7 +73,8 @@ export function buildRooms(C, H) {
     R(x0 + 0.02, z1 - 0.02, x1 - 0.02, z1 + 0.02, 0.06, 0.03, 0x2a120c);
     k.box(0.36, 0.05, 0.22, TVX, Hs + 0.05, nZ + 0.13, 0x151517); k.box(0.34, 0.012, 0.004, TVX, Hs + 0.06, nZ + 0.241, 0x2a2a30); for (let i = 0; i < 3; i++) k.box(0.014, 0.008, 0.004, TVX - 0.12 + i * 0.03, Hs + 0.04, nZ + 0.242, 0x3a3a40); for (let i = 0; i < 6; i++) k.box(0.2, 0.002, 0.006, TVX - 0.03, Hs + 0.0755, nZ + 0.06 + i * 0.025, 0x0a0a0c); k.lamp(TVX + 0.15, Hs + 0.05, nZ + 0.242, 0x40ff60, 0.006, false);        // the set-top box, behind the clock
     // the old dark-brown mantel clock (a Napoleon hat), centred under the TV: a cream face, black Roman numerals, a brass bezel, brass hands that keep the real time
-    loose('object', 'the mantel clock', 1.6, () => { const cx = TVX, cz = nZ + 0.34, y0 = Hs + 0.035, D2 = 0.11, WD = 0x3a1e12;
+    loose('object', 'the mantel clock', 1.6, () => { const cx = TVX - 0.18, cz = nZ + 0.34,      // (a little left of centre: room for Grandad's photo)
+      y0 = Hs + 0.035, D2 = 0.11, WD = 0x3a1e12;
       for (const [dx, dz] of [[-0.15, -0.035], [0.15, -0.035], [-0.15, 0.035], [0.15, 0.035]]) k.parts.push(part(sph(0.016, 8, 6), WD, [cx + dx, y0 + 0.012, cz + dz]));
       k.box(0.38, 0.03, D2 + 0.02, cx, y0 + 0.035, cz, 0x2a140a); k.box(0.36, 0.06, D2, cx, y0 + 0.08, cz, WD);
       { const sh = new THREE.Shape(); sh.moveTo(-0.2, 0); sh.bezierCurveTo(-0.2, 0.05, -0.12, 0.06, -0.08, 0.1); sh.bezierCurveTo(-0.05, 0.15, 0.05, 0.15, 0.08, 0.1); sh.bezierCurveTo(0.12, 0.06, 0.2, 0.05, 0.2, 0); sh.lineTo(-0.2, 0);
@@ -86,11 +87,11 @@ export function buildRooms(C, H) {
       out.clockTick = () => { const d = new Date(), sec = d.getSeconds(), min = d.getMinutes() + sec / 60, hr = (d.getHours() % 12) + min / 60; hS.rotation.z = -sec / 60 * PI * 2; hM.rotation.z = -min / 60 * PI * 2; hH.rotation.z = -hr / 12 * PI * 2; };
       out.clockTick(); });
     // Christmas cards along the top, a little LED village
-    for (let i = 0; i < 9; i++) { const x = x0 + 0.08 + i * 0.16, h = 0.13 + (i % 3) * 0.02; if (Math.abs(x - TVX) < 0.25 || Math.abs(x - (TVX - 0.3)) < 0.14 || Math.abs(x - (TVX - 0.56)) < 0.16 || Math.abs(x - (TVX + 0.56)) < 0.16) continue; k.label('card', 0.1, h, [x, Hs + 0.035 + h / 2, nZ + 0.1 + (i % 2) * 0.05], [0, (i % 3 - 1) * 0.3, 0], { tex: TX.cardTex(i) }); }
+    for (let i = 0; i < 9; i++) { const x = x0 + 0.08 + i * 0.16, h = 0.13 + (i % 3) * 0.02; if (Math.abs(x - (TVX - 0.18)) < 0.26 || Math.abs(x - (TVX + 0.2)) < 0.15 || Math.abs(x - (TVX - 0.56)) < 0.16 || Math.abs(x - (TVX + 0.56)) < 0.16) continue; k.label('card', 0.1, h, [x, Hs + 0.035 + h / 2, nZ + 0.1 + (i % 2) * 0.05], [0, (i % 3 - 1) * 0.3, 0], { tex: TX.cardTex(i) }); }
     tinsel(k, [x0, Hs + 0.03, z1 + 0.04], [x1, Hs + 0.03, z1 + 0.04], 0xc62828, { sag: 0.02, r: 0.03 });
     // the family dogs, remembered: Max (the Masons' Shih Tzu) and Archie (the Cahalanes'), in little silver frames at either end
     // and Grandad (Robert Cook), in a wooden frame beside them: a gentle painted portrait, "Grandad · Robert Cook ❤"
-    loose('picture', 'Grandad', 0.4, () => { const px = TVX - 0.3, pz = nZ + 0.2, fw = 0.2, fh = 0.25, ry = 0.08, fx = Math.sin(ry), fz = Math.cos(ry);
+    loose('picture', 'Grandad', 0.4, () => { const px = TVX + 0.2, pz = nZ + 0.2, fw = 0.2, fh = 0.25, ry = 0.08, fx = Math.sin(ry), fz = Math.cos(ry);
       k.box(fw + 0.04, fh + 0.04, 0.018, px - fx * 0.004, Hs + 0.035 + fh / 2 + 0.02, pz - fz * 0.004, 0x6a4a2a, { rot: [-0.12, ry, 0] });
       k.label('photo', fw, fh, [px + fx * 0.009, Hs + 0.035 + fh / 2 + 0.02, pz + fz * 0.009], [-0.12, ry, 0], { tex: PT.grandadPhotoTex ? PT.grandadPhotoTex() : TX.grandadFallbackTex() });
       { const g = new THREE.BoxGeometry(0.02, fh * 0.7, 0.012); g.rotateX(0.35); k.parts.push(part(g, 0x6a4a2a, [px - fx * 0.07, Hs + 0.035 + fh * 0.33, pz - fz * 0.07], [0, ry, 0])); } });
@@ -98,7 +99,7 @@ export function buildRooms(C, H) {
       k.box(fw + 0.035, fh + 0.035, 0.016, px - fx * 0.004, Hs + 0.035 + fh / 2 + 0.015, pz - fz * 0.004, 0xc8ccd2, { rot: [-0.12, ry, 0] });
       k.label('photo', fw, fh, [px + fx * 0.008, Hs + 0.035 + fh / 2 + 0.015, pz + fz * 0.008], [-0.12, ry, 0], { tex: dogPhotoTex(who) });
       { const g = new THREE.BoxGeometry(0.02, fh * 0.7, 0.012); g.rotateX(0.35); k.parts.push(part(g, 0xc8ccd2, [px - fx * 0.06, Hs + 0.035 + fh * 0.33, pz - fz * 0.06], [0, ry, 0])); } });
-    k.spawns.push(new THREE.Vector3(TVX - 0.3, Hs + 0.06, nZ + 0.38)); }
+    out.sideboardTop = { x0, x1, z0, z1, y0: Hs, y1: Hs + 0.45 }; }      // (no food spawns on the sideboard: the photos, the clock and the cards have it)
   // ---- the wall-hung black electric fire on the breast, black pebbles, a flame glow; the clear acrylic photo collage over it
   const BX = H.breast.x, FZ = (H.breast.z0 + H.breast.z1) / 2;
   { k.box(0.1, 0.56, 0.98, BX + 0.05, 0.92, FZ, 0x0e0e10); k.box(0.012, 0.42, 0.78, BX + 0.104, 0.92, FZ, 0x050506);
@@ -631,7 +632,7 @@ export function buildRooms(C, H) {
     { x: -2.2, z: -7.2, yaw: -PI / 2, pose: 'phone' }, { x: 0.0, z: -1.5, yaw: PI, pose: 'chat' }, { x: -1.6, z: -12.0, yaw: PI, pose: 'phone' }, { x: 0.0, z: 2.3, yaw: 0, pose: 'phone' },
     { x: 2.2, z: -4.4, yaw: PI / 2, pose: 'chat' }, { x: -6.4, z: -13.6, yaw: 0, pose: 'drink' },
   ];
-  return { noDetail: [out.fridgeBox, out.drinksBox].filter(Boolean), curtains: out.curtains || [], kettleMesh: out.kettleMesh, sinkTap: out.sinkTap, coffee: out.coffee, update: (dt) => { if (out.clockTick && (out._ct = (out._ct || 0) + dt) > 0.25) { out._ct = 0; out.clockTick(); } }, doors: out.doors || [], fixedSpawns: out.fixedSpawns || [], quizSeats, STAND, tv: { x: scr.x, y: scr.y, z: scr.z, ry: 0, w: TVW, h: TVH }, dinnerSeats, table: TB, kitchen: { kettle, fridge: out.fridge, counter }, stash, tree: TREE, drinks: out.drinksAt, activities, fire: { x: BX, z: FZ } };
+  return { noDetail: [out.fridgeBox, out.drinksBox, out.sideboardTop].filter(Boolean), curtains: out.curtains || [], kettleMesh: out.kettleMesh, sinkTap: out.sinkTap, coffee: out.coffee, update: (dt) => { if (out.clockTick && (out._ct = (out._ct || 0) + dt) > 0.25) { out._ct = 0; out.clockTick(); } }, doors: out.doors || [], fixedSpawns: out.fixedSpawns || [], quizSeats, STAND, tv: { x: scr.x, y: scr.y, z: scr.z, ry: 0, w: TVW, h: TVH }, dinnerSeats, table: TB, kitchen: { kettle, fridge: out.fridge, counter }, stash, tree: TREE, drinks: out.drinksAt, activities, fire: { x: BX, z: FZ } };
 }
 
 // a desk lamp (a black anglepoise): base, two arms, the shade with a warm glow
