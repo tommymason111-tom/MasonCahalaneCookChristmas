@@ -100,6 +100,7 @@ export function kOvenTower({ k, W, glassQuad, opener, scene }, axis, c, a0, a1, 
   const B = runBox(k, axis, c, dir), TT = runTex(W, axis, c, dir), w = a1 - a0, m = (a0 + a1) / 2, D = 0.6;
   B(w, 0.62, D - 0.02, m, 0.31, (D - 0.02) / 2, DARK, { block: true, collide: true }); B(w, h - 1.62, D - 0.02, m, (h + 1.62) / 2, (D - 0.02) / 2, DARK, { collide: true });
   B(w, 1.0, D - 0.24, m, 1.12, (D - 0.24) / 2, DARK, { block: true });
+  for (const sgn of [-1, 1]) B(0.02, 1.0, D - 0.02, m + sgn * (w / 2 - 0.01), 1.12, (D - 0.02) / 2, DARK);      // (the tower's sides closed round the ovens: solid from every angle)
   B(w - 0.004, 0.12, 0.02, m, 0.06, D - 0.03, PLINTH); for (const u of [-0.18, 0.18]) { const [x, z] = axis === 'x' ? [m + u, c + dir * (D - 0.018)] : [c + dir * (D - 0.018), m + u]; k.parts.push(part(new THREE.CylinderGeometry(0.035, 0.035, 0.004, 14).rotateX(Math.PI / 2).rotateY(axis === 'x' ? 0 : Math.PI / 2), 0x2a2b2d, [x, 0.06, z])); }
   TT('kwood', w - 0.006, 0.46, 0.02, m, 0.13 + 0.23, D - 0.01); B(w - 0.006, 0.022, 0.016, m, 0.6, D - 0.022, GROOVE);
   // the oven's stainless surround (0.62 .. 1.62): the control strip on top, the bands between and beside the doors
@@ -294,7 +295,7 @@ export function nanBed({ k, W, loose }, x, zh, fd, { w = 1.6, l = 2.0 } = {}) {
   for (const s of [-1, 1]) put('satin', new THREE.BoxGeometry(0.006, 0.38, 0.48), [x + s * (w / 2 + 0.072), top - 0.115, rz], 0, 0.3);
   // pillows (white floral) against the wall, cushions propped on them
   for (const s of [-1, 1]) { const g = rbox(0.68, 0.15, 0.44, 0.07, 4); g.rotateX(fd * 0.35); put('floral', g, [x + s * 0.38, top + 0.12, Z(0.25)], 0, 0.5); }
-  for (const [u, sz, tilt] of [[-0.42, 0.5, 0.42], [0, 0.48, 0.38], [0.42, 0.5, 0.42]]) LZ(loose, 'soft', 'a pink corduroy cushion', 0.5, () => { const g = rbox(sz, sz * 0.92, 0.15, 0.06, 4); g.rotateX(-fd * tilt); put('cord', g, [x + u, top + 0.07 + sz * 0.42, Z(0.56)], 0, 0.25); });
+  for (const [u, sz, tilt] of [[0, 0.48, 0.38]]) LZ(loose, 'soft', 'a pink corduroy cushion', 0.5, () => { const g = rbox(sz, sz * 0.92, 0.15, 0.06, 4); g.rotateX(-fd * tilt); put('cord', g, [x + u, top + 0.07 + sz * 0.42, Z(0.56)], 0, 0.25); });
   k.blockers.push({ x0: x - w / 2 - 0.06, x1: x + w / 2 + 0.06, z0: Math.min(zh, zf), z1: Math.max(zh, zf), y1: 0.75 });
   k.colliders.push({ min: new THREE.Vector3(x - w / 2, 0, Math.min(zh, zf) + 0.05), max: new THREE.Vector3(x + w / 2, top + 0.05, Math.max(zh, zf) - 0.05) });
 }
@@ -445,9 +446,9 @@ export function oakSideboard({ k, W, loose, opener }, c, x0, x1, d, { h = 0.8, d
   if (!opener) { const n = Math.max(2, Math.round(len / 0.5)), w = len / n; for (let i = 0; i < n; i++) { const a = x0 + w * (i + 0.5); k.box(0.004, h - 0.08, 0.004, x0 + w * i, h / 2, c + d * (dep + 0.002), 0x7a5428); k.box(w - 0.04, 0.004, 0.004, a, h - 0.2, c + d * (dep + 0.002), 0x7a5428); chromeBox(W, 0.1, 0.012, 0.02, a, h - 0.12, c + d * (dep + 0.012)); } }
   const y = h;
   LZ(loose, 'object', 'a pillar candle', 0.6, () => { k.cyl(0.05, 0.05, 0.16, x0 + 0.13, y + 0.08, z, 0xf4ecd8, 16); bulb(k, x0 + 0.13, y + 0.175, z, 0xffb850, 0.01, 0.14); k.lamp(x0 + 0.13, y + 0.2, z, 0xffc070, 0.0, true); k.cyl(0.08, 0.08, 0.015, x0 + 0.13, y + 0.008, z, 0x1a1a1a, 14); });
-  LZ(loose, 'object', 'a ginger jar', 1.2, () => { k.parts.push(part(sph(0.09, 14, 10), 0xf4f4f2, [x0 + 0.36, y + 0.11, z], [0, 0, 0], [1, 1.2, 1])); for (let i = 0; i < 8; i++) k.parts.push(part(sph(0.022, 6, 4), 0x2a4a8a, [x0 + 0.36 + Math.cos(i * 0.8) * 0.088, y + 0.08 + (i % 3) * 0.04, z + Math.sin(i * 0.8) * 0.088], [0, 0, 0], [0.3, 1, 1])); k.cyl(0.05, 0.06, 0.05, x0 + 0.36, y + 0.23, z, 0xf4f4f2, 12); });
+  /* (no ginger jar: the sideboard's for the family's photos) */
   LZ(loose, 'object', 'a vase of flowers', 0.8, () => { k.cyl(0.05, 0.035, 0.26, x1 - 0.1, y + 0.13, z + 0.1, 0xd8e6ea, 12); for (let i = 0; i < 4; i++) k.parts.push(part(sph(0.03, 6, 4), 0xc8102e, [x1 - 0.1 + (i - 1.5) * 0.03, y + 0.29 + (i % 2) * 0.03, z + 0.1])); });
-  LZ(loose, 'object', 'a present', 0.6, () => { k.box(0.2, 0.14, 0.16, x1 - 0.34, y + 0.07, z + 0.11, 0xc8102e); k.box(0.205, 0.142, 0.025, x1 - 0.34, y + 0.07, z + 0.11, 0xd4af37); k.box(0.025, 0.142, 0.165, x1 - 0.34, y + 0.07, z + 0.11, 0xd4af37); });
+  /* (no present on it either: nothing in front of the photos) */
   return y;
 }
 // a TALL OAK CABINET against a wall along x, red tinsel round it

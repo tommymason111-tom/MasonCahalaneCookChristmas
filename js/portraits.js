@@ -213,3 +213,45 @@ export function dogPhotoTex(name, { w = 320, h = 250 } = {}) {
   g.fillText(cap, w / 2 - 8, ph + 15); heart(w / 2 + tw / 2 + 2, ph + 8, 13, '#c8304a');
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
 }
+
+// GRANDAD: a framed portrait of Robert Cook, Nan's husband, remembered with love (kept on the sideboard with Max and
+// Archie, at both of Nan's homes). A kind, painted likeness in the same style as the dogs' photos: an older gentleman in a
+// warm cardigan over a shirt and tie, silver hair, a gentle smile, soft light; the caption under it. (Portrait: w x h.)
+export function grandadPhotoTex({ w = 250, h = 320 } = {}) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'), ph = h - 32;
+  let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  const heart = (x, y, s, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(x, y + s * 0.3); g.bezierCurveTo(x, y, x - s * 0.5, y, x - s * 0.5, y + s * 0.3); g.bezierCurveTo(x - s * 0.5, y + s * 0.6, x, y + s * 0.8, x, y + s); g.bezierCurveTo(x, y + s * 0.8, x + s * 0.5, y + s * 0.6, x + s * 0.5, y + s * 0.3); g.bezierCurveTo(x + s * 0.5, y, x, y, x, y + s * 0.3); g.fill(); };
+  // a soft summer garden behind him, out of focus
+  const bg = g.createLinearGradient(0, 0, 0, ph); bg.addColorStop(0, '#cfe0c4'); bg.addColorStop(0.6, '#9ab88a'); bg.addColorStop(1, '#6f8f62'); g.fillStyle = bg; g.fillRect(0, 0, w, ph);
+  for (let i = 0; i < 40; i++) { const x = rnd() * w, y = rnd() * ph * 0.7, r = 6 + rnd() * 16; const b = g.createRadialGradient(x, y, 0, x, y, r); b.addColorStop(0, rnd() < 0.3 ? 'rgba(255,240,200,0.5)' : 'rgba(230,245,215,0.35)'); b.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = b; g.fillRect(x - r, y - r, r * 2, r * 2); }
+  const cx = w / 2, hy = ph * 0.4;
+  // shoulders: a warm brown cardigan, a pale blue shirt, a navy tie
+  g.fillStyle = '#7a5a3e'; g.beginPath(); g.moveTo(cx - 112, ph); g.quadraticCurveTo(cx - 104, hy + 72, cx - 40, hy + 66); g.lineTo(cx + 40, hy + 66); g.quadraticCurveTo(cx + 104, hy + 72, cx + 112, ph); g.closePath(); g.fill();
+  for (let i = 0; i < 240; i++) { const x = cx - 105 + rnd() * 210, y = hy + 72 + rnd() * (ph - hy - 72); g.fillStyle = rnd() < 0.5 ? 'rgba(90,64,44,0.35)' : 'rgba(150,112,80,0.25)'; g.fillRect(x, y, 2, 3); }   // its knit
+  g.fillStyle = '#cfe0f0'; g.beginPath(); g.moveTo(cx - 34, hy + 62); g.lineTo(cx + 34, hy + 62); g.lineTo(cx + 14, ph); g.lineTo(cx - 14, ph); g.closePath(); g.fill();
+  g.fillStyle = '#26365a'; g.beginPath(); g.moveTo(cx - 7, hy + 70); g.lineTo(cx + 7, hy + 70); g.lineTo(cx + 11, ph); g.lineTo(cx - 11, ph); g.closePath(); g.fill(); g.fillStyle = '#1e2c4a'; g.beginPath(); g.moveTo(cx - 9, hy + 62); g.lineTo(cx + 9, hy + 62); g.lineTo(cx + 6, hy + 74); g.lineTo(cx - 6, hy + 74); g.closePath(); g.fill();
+  for (const s of [-1, 1]) { g.fillStyle = '#e6eef6'; g.beginPath(); g.moveTo(cx, hy + 64); g.lineTo(cx + s * 34, hy + 60); g.lineTo(cx + s * 20, hy + 80); g.closePath(); g.fill(); }        // the collar
+  for (const y of [hy + 110, hy + 140]) { g.fillStyle = '#4a3424'; g.beginPath(); g.arc(cx + 30, y, 3.5, 0, 7); g.fill(); }                                                           // the cardigan's buttons
+  // his neck, his face
+  g.fillStyle = '#e2b496'; g.fillRect(cx - 22, hy + 34, 44, 32);
+  const sk = g.createRadialGradient(cx - 10, hy - 10, 8, cx, hy, 62); sk.addColorStop(0, '#f2c8aa'); sk.addColorStop(1, '#d9a585'); g.fillStyle = sk; g.beginPath(); g.ellipse(cx, hy, 48, 58, 0, 0, 7); g.fill();
+  for (const s of [-1, 1]) { g.fillStyle = '#dca88a'; g.beginPath(); g.ellipse(cx + s * 48, hy + 4, 9, 15, 0, 0, 7); g.fill(); }                                                      // his ears
+  // silver hair, neatly combed, a little thin on top
+  g.fillStyle = '#d8d8d6'; g.beginPath(); g.ellipse(cx, hy - 44, 46, 20, 0, Math.PI, 0); g.fill(); for (const s of [-1, 1]) { g.beginPath(); g.ellipse(cx + s * 42, hy - 20, 10, 26, s * 0.15, 0, 7); g.fill(); }
+  for (let i = 0; i < 60; i++) { const a = Math.PI + rnd() * Math.PI, r = 40 + rnd() * 6; g.strokeStyle = rnd() < 0.5 ? '#c4c4c2' : '#eeeeec'; g.lineWidth = 1; g.beginPath(); g.moveTo(cx + Math.cos(a) * r, hy - 40 + Math.sin(a) * 16); g.lineTo(cx + Math.cos(a) * (r - 8), hy - 36 + Math.sin(a) * 12); g.stroke(); }
+  // kind eyes (smiling, a few laughter lines), glasses, eyebrows, a gentle smile
+  for (const s of [-1, 1]) { const ex = cx + s * 18, ey = hy - 6;
+    g.strokeStyle = '#3a2a22'; g.lineWidth = 2.5; g.beginPath(); g.arc(ex, ey + 2, 6, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
+    g.strokeStyle = 'rgba(140,90,70,0.5)'; g.lineWidth = 1; for (let i = 0; i < 2; i++) { g.beginPath(); g.moveTo(ex + s * 10, ey + i * 4); g.lineTo(ex + s * 16, ey - 2 + i * 6); g.stroke(); }
+    g.strokeStyle = '#8a8a8a'; g.lineWidth = 3; g.beginPath(); g.moveTo(ex - 9, ey - 13); g.quadraticCurveTo(ex, ey - 17, ex + 9, ey - 13); g.stroke();
+    g.strokeStyle = '#4a4440'; g.lineWidth = 1.6; g.beginPath(); g.ellipse(ex, ey, 12, 9, 0, 0, 7); g.stroke(); }
+  g.beginPath(); g.moveTo(cx - 6, hy - 6); g.lineTo(cx + 6, hy - 6); g.stroke(); for (const s of [-1, 1]) { g.beginPath(); g.moveTo(cx + s * 30, hy - 7); g.lineTo(cx + s * 46, hy - 10); g.stroke(); }
+  g.strokeStyle = '#b8846a'; g.lineWidth = 2; g.beginPath(); g.moveTo(cx - 3, hy + 2); g.quadraticCurveTo(cx - 6, hy + 16, cx, hy + 18); g.stroke();                                       // his nose
+  g.strokeStyle = '#8a4a3a'; g.lineWidth = 2.6; g.beginPath(); g.moveTo(cx - 17, hy + 28); g.quadraticCurveTo(cx, hy + 40, cx + 17, hy + 28); g.stroke();                                   // the smile
+  g.fillStyle = 'rgba(230,120,110,0.18)'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(cx + s * 26, hy + 16, 10, 7, 0, 0, 7); g.fill(); }
+  // warm light over it all, the caption
+  g.fillStyle = 'rgba(255,230,190,0.12)'; g.fillRect(0, 0, w, ph);
+  g.fillStyle = '#f4f2ec'; g.fillRect(0, ph, w, 32); g.fillStyle = '#3a3a3a'; g.font = 'italic 15px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  const cap = 'Grandad · Robert Cook', tw = g.measureText(cap).width; g.fillText(cap, w / 2 - 8, ph + 16); heart(w / 2 + tw / 2 + 2, ph + 9, 13, '#c8304a');
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
+}

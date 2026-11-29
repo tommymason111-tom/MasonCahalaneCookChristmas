@@ -47,10 +47,10 @@ export class SwingDoor {
 const _bx = new THREE.Box3(), _by = new THREE.Box3(), _one = new THREE.Vector3(1, 1, 1), _q = new THREE.Quaternion();
 const _ax = { x: new THREE.Vector3(1, 0, 0), y: new THREE.Vector3(0, 1, 0), z: new THREE.Vector3(0, 0, 1) };
 export class Opener {
-  constructor(group, { name, axis = 'y', angle = 0, slide = null, box, handle, auto = 0 }) {
+  constructor(group, { name, axis = 'y', angle = 0, slide = null, box, handle, auto = 0, noSweep = false }) {
     this.name = name; this.group = group; this.p0 = group.position.clone(); this.slide = slide ? new THREE.Vector3(...slide) : null;
     this.q1 = new THREE.Quaternion().setFromAxisAngle(_ax[axis], angle); this.q0 = new THREE.Quaternion();
-    this.t = 0; this.target = 0; this.box = box; this.handleL = handle; this.auto = auto; this.openFor = 0;
+    this.t = 0; this.target = 0; this.box = box; this.handleL = handle; this.auto = auto; this.openFor = 0; if (noSweep) this.lowY = false;      // (a room's door: no swept blocker, it'd shut the doorway)
   }
   toggle() { this.target = this.target > 0.5 ? 0 : 1; this.openFor = 0; return this; }
   open() { this.target = 1; this.openFor = 0; } close() { this.target = 0; }

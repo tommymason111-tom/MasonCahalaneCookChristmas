@@ -250,13 +250,13 @@ export function buildResort(k, scene, W, rnd) {
     for (;;) { const m = pattern[i % pattern.length], Lm = MODELS[m].L; if (x + Lm > x1) break;
       homes.push({ model: m, x: x + Lm / 2, z, ry, lights: opts.lights ? rnd() < opts.lights : false, near: !!opts.near }); x += Lm + 6.0; i++; } };
   // across the road (fronts facing Nan's street)
-  homes.push({ model: 'sofia', x: -1.65, z: L.N1Z, ry: Math.PI, lights: true, near: true, noDrive: true }, { model: 'majestic', x: 18.83, z: L.N1Z, ry: Math.PI, lights: true, near: true }, { model: 'sonata', x: 38.5, z: L.N1Z, ry: Math.PI, lights: true, near: true });
+  homes.push({ model: 'sofia', x: -1.65, z: L.N1Z, ry: Math.PI, lights: true, near: true, noDrive: true, num: 21 }, { model: 'majestic', x: 18.83, z: L.N1Z, ry: Math.PI, lights: true, near: true, num: 20 }, { model: 'sonata', x: 38.5, z: L.N1Z, ry: Math.PI, lights: true, near: true, num: 19 });
   row(31.35, 0, -29, 46, ['sonata', 'majestic', 'sofia', 'residence'], { lights: 0.5 });           // their back-to-back neighbours (fronts on Clearwater Drive)
   row(50.95, Math.PI, -29, 46, ['majestic', 'sonata', 'residence', 'sofia'], { lights: 0.4 });
   // Nan's own row on Wave Road: a neighbour each side (no drive: the left one's would run into the fence by the gate, the
   // right one's into Nan's side path); you can't walk through them
-  homes.push({ model: 'sonataN', x: L.NEXT.x, z: 0, ry: 0, lights: true, near: true, noDrive: true, solid: true },
-    { model: 'sonataN', x: L.NEXT.xp, z: -0.5, ry: Math.PI / 2, lights: true, near: true, noDrive: true, noPath: true, solid: true });
+  homes.push({ model: 'sonataN', x: L.NEXT.x, z: 0, ry: 0, lights: true, near: true, noDrive: true, solid: true, num: 6 },
+    { model: 'sonataN', x: L.NEXT.xp, z: -0.5, ry: Math.PI / 2, lights: true, near: true, noDrive: true, noPath: true, solid: true, num: 8 });      // (Nan's No. 7, between them)
   // behind the left-hand neighbour, back to back with it: a home fronting Pebble Road (behind Nan herself, only the hedge)
   homes.push({ model: 'sonataN', x: L.NEXT.x, z: -13.6, ry: Math.PI, lights: true, near: true, noDrive: true, solid: true });
   row(L.PEBBLE.z0 - 4.0 - 3.05, 0, -29, 46, ['sonata', 'sofia', 'majestic', 'residence'], { lights: 0.6 });   // across Pebble Road, facing it
@@ -273,6 +273,7 @@ export function buildResort(k, scene, W, rnd) {
     // (a car only where it fits: never out on a road, or in the verge hedge along the west edge)
     if (n % 3 !== 2 && !h.noDrive) { const [cx, , cz] = homePoint(h, sd * (hx + 1.7), 0, 1.6), r = 2.3, inBand = (rd) => rd.ax === 'z' ? cz + r > rd.a0 && cz - r < rd.a1 && cx + r > rd.b0 && cx - r < rd.b1 : cx + r > rd.a0 && cx - r < rd.a1 && cz + r > rd.b0 && cz - r < rd.b1;
       if (!ROADS.some(inBand) && cx - r > -28.5) car(k, cx, cz, h.ry + Math.PI / 2, CARS[n % CARS.length], h.near); }
+    if (h.num) { const [nx, , nz] = homePoint(h, doorX - 0.75, 0, 3.05 + 0.13); k.label(String(h.num), 0.3, 0.16, [nx, FL + 1.62, nz], [0, h.ry || 0, 0], { bg: '#2b2d30', fg: '#ffffff', border: null, size: 80 }); }      // (its number by the door)
     if (h.lights) { const p0 = homePoint(h, -hx - 0.2, EAVE - 0.2, 3.05 + 0.42), p1 = homePoint(h, hx + 0.2, EAVE - 0.2, 3.05 + 0.42);
       lightString(k, [p0, p1], { spacing: h.near ? 0.22 : 0.4, sag: 0.06, colors: n % 2 ? MULTI : WARM, halo: h.near ? 0.08 : 0, wire: null }); }
     if (h.near && n % 2 === 0 && !h.noPath) { const [rx, , rz] = homePoint(h, DK ? DK.ds * (hx - 1.2) : doorX + 2.5, 0, 3.05 + out + 1.0); reindeer(k, rx, rz, h.ry + 0.4, 0.75); }
