@@ -11,6 +11,7 @@
 // person, shown only while it's in use, placed after the body each frame). Walking, being knocked over, grabbed or flung ends
 // it. Nothing is allocated per frame.
 import * as THREE from 'three';
+import { gripFor, shapeOf } from './grips.js';      // (the same grips as the player's own hands)
 
 const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _u = new THREE.Vector3(), _X = new THREE.Vector3(1, 0, 0), _Z = new THREE.Vector3(0, 0, 1), _Y = new THREE.Vector3(0, 1, 0);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -162,6 +163,17 @@ const GRIPS = {
   cloth: { palm: [0, -1, 0.1], curl: 0.08 }, cushion: { palm: ['in', 0, 0], curl: 0.15, both: true },
 };
 const _ax = new THREE.Vector3(), _p = new THREE.Vector3(), _t = new THREE.Vector3(), _c3 = new THREE.Vector3();
+// NPC GRIPS FROM grips.js: the prop's own shape (shapeOf) and the grip the player's hand would use for it (gripFor: wrap round,
+// rest on the fingers, or two hands) set how far the family's fingers close round it; the palm's facing stays per prop (GRIPS).
+// Worked out once per prop.
+export function npcGripFor(mesh, kind) {
+  if (mesh.userData.npcGrip) return mesh.userData.npcGrip;
+  let out = GRIPS[kind] || { palm: ['in', 0, 0], curl: 0.3 };
+  try { const was = mesh.visible; mesh.visible = true; const e = { mesh, kind: 'prop', name: kind }; e.shape = shapeOf(e); const g = gripFor(e); mesh.visible = was;
+    if (g && g.curl != null) out = { ...out, curl: THREE.MathUtils.clamp(g.two ? out.curl : (out.curl + g.curl) / 2, 0.05, 0.85), grip: g.two ? 'two' : g.q && g.p ? 'held' : 'rest' };
+  } catch (e) { /* (a prop grips.js can't measure keeps its own) */ }
+  return (mesh.userData.npcGrip = out);
+}
 function gripArm(r, n, g, e) {
   const ax = r.handAxes && r.handAxes[n]; if (!ax || e <= 0.001) return;
   const pose = r.pose[n], side = n.endsWith('L') ? 1 : -1;
@@ -226,8 +238,8 @@ export class Habits {
         if (up) { _q.copy(r.pose[ln]); r.aim(ln, g * 0.12, 0.85, 0.5); r.pose[ln].copy(_q.slerp(r.pose[ln], k)); } } }
     // the hands round what they're holding
     const d = h.d, ee = Math.max(0, e) * (u > 0.04 && u < 0.96 ? 1 : 0);
-    if (d.prop && GRIPS[d.prop]) { gripArm(r, 'lArmR', GRIPS[d.prop], ee); if (d.two || GRIPS[d.prop].both) gripArm(r, 'lArmL', GRIPS[d.prop], ee); }
-    if (d.prop2 && GRIPS[d.prop2]) gripArm(r, 'lArmL', GRIPS[d.prop2], ee);
+    if (d.prop) { const G = npcGripFor(this.prop(c, d.prop), d.prop); gripArm(r, 'lArmR', G, ee); if (d.two || G.both) gripArm(r, 'lArmL', G, ee); }
+    if (d.prop2) gripArm(r, 'lArmL', npcGripFor(this.prop(c, d.prop2), d.prop2), ee);
     if (h.d.line && h.d.lineAt && !h.said && u > h.d.lineAt) { h.said = true; if (Math.random() < (h.d.lineP ?? 0.5)) sayB(c, h.d.line); }
   }
   prop(c, kind) { return c.props[kind] || (c.props[kind] = (() => { const m = makeProp(kind); this.g.scene.add(m); return m; })()); }
