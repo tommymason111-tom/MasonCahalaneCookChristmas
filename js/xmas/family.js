@@ -119,7 +119,7 @@ export const FAMILY = {
   michael: {
     name: 'Michael', role: "Lisa's husband · retired postman", team: 'cahalane', color: '#d35400', voicePitch: 0.8, emoji: '✉️', heavy: true,
     prop: 'stick', walkMul: 0.82, steady: 1, wobble: 1.6,      // (his walking stick, in his right hand, and a slower, steadier walk: js/xmas/stick.js)
-    model: './assets/family/michael.glb', modelBody: { h: H.michael, fit: true, softShoulders: true, neckR: 0.09, girth: 1.15, bind: bindFromMarks(H.michael, { sh: [0.13, 0.800, -0.02], el: [0.279, 0.811, -0.022], ha: [0.502, 0.822, 0.042] }, { girth: 1.15, hipX: 0.068, hipY: 0.45, kneeY: 0.27, kneeX: 0.11, ankX: 0.16, neckY: 0.85 }) },      // (T-pose, feet apart)
+    model: './assets/family/michael.glb', modelBody: { h: H.michael, fit: true, smooth: 4, softShoulders: true, neckR: 0.09, girth: 1.15, bind: bindFromMarks(H.michael, { sh: [0.13, 0.800, -0.02], el: [0.279, 0.811, -0.022], ha: [0.502, 0.822, 0.042] }, { girth: 1.15, hipX: 0.068, hipY: 0.45, kneeY: 0.27, kneeX: 0.11, ankX: 0.16, neckY: 0.85 }) },      // (T-pose, feet apart)
     blurb: "Lisa's husband. Retired postman, gets about with his stick, still can't walk past a letterbox, and will tell you about his mum whether you ask or not.",
     banks: {
       greet: ['Merry Christmas! Special delivery! It\'s me. I\'m the delivery.', 'Joan! Signed for, first class. Give us a kiss.'],
@@ -150,7 +150,7 @@ export const FAMILY = {
   jimmy: {
     name: 'Jimmy', role: "Lisa and Michael's son · works in a school", team: 'cahalane', color: '#16a085', voicePitch: 0.75, emoji: '🎮',
     lanky: 1,      // (long loping strides, a bit of a stoop, long loose arms: gait.js)
-    model: './assets/family/jimmy.glb', modelBody: { h: H.jimmy, fit: true, softShoulders: true, neckR: 0.09, girth: 0.95, bind: bindFromMarks(H.jimmy, { sh: [0.115, 0.785, -0.017], el: [0.271, 0.789, -0.022], ha: [0.500, 0.794, 0.017] }, { girth: 0.95, hipX: 0.058, hipY: 0.455, kneeY: 0.285, kneeX: 0.11, ankX: 0.18, neckY: 0.85 }) },      // (T-pose, feet apart)
+    model: './assets/family/jimmy.glb', modelBody: { h: H.jimmy, fit: true, smooth: 4, softShoulders: true, neckR: 0.09, girth: 0.95, bind: bindFromMarks(H.jimmy, { sh: [0.115, 0.785, -0.017], el: [0.271, 0.789, -0.022], ha: [0.500, 0.794, 0.017] }, { girth: 0.95, hipX: 0.058, hipY: 0.455, kneeY: 0.285, kneeX: 0.11, ankX: 0.18, neckY: 0.85 }) },      // (T-pose, feet apart)
     blurb: 'Very tall. Lives on his PC. Works in a school, where all the kids think he is a legend.',
     banks: {
       greet: ['Merry Christmas, Nan. *ducks under the door frame* Every year. Every single year.', 'Alright everyone. Has anyone seen the Wi-Fi password?'],

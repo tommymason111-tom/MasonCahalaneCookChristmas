@@ -514,11 +514,14 @@ export class Character {
           const q = r.parts.pelvis.body.quaternion; _q.set(q.x, q.y, q.z, q.w); const fy = _v.set(0, 0, 1).applyQuaternion(_q).y, uy = _v.set(0, 1, 0).applyQuaternion(_q).y;
           this.landed = uy > 0.6 ? 'up' : fy > 0.45 ? 'back' : fy < -0.45 ? 'front' : 'side';
           this.getUpDur = this.landed === 'up' ? 0.9 : ((this.def && this.def.quick) ? 1.3 : 2.1);
-          r.getUp(this.landed === 'up' ? 0.9 : this.getUpDur * 0.3); }
+          r.getUp(this.landed === 'up' ? 0.9 : this.getUpDur * 0.3);
+          // (Michael: his stick, if it's landed within reach, is what he gets up on)
+          const st = this.stick; if (st && this.landed !== 'up' && (st.mode === 'lying' || st.mode === 'fall') && Math.hypot(st.pos.x - r.root.x, st.pos.z - r.root.z) < 1.4) { st.mode = 'getup'; this.getUpDur *= 1.15; } }
         break;
       case 'recover':                // getting up: a real get-up (a roll, all fours, a knee, up), blended out of how they lay
         this.setIdlePose(this.t);
         if (this.landed && this.landed !== 'up') this.getUpPose(Math.min(1, this.stateT / this.getUpDur));
+        if (this.stick && this.stick.mode === 'getup' && this.landed !== 'up') { const k = Math.min(1, this.stateT / this.getUpDur), e = Math.sin(Math.PI * Math.min(1, Math.max(0, (k - 0.25) / 0.7))); if (e > 0.01) { r.aim('uArmR', -0.3, -0.55, 0.55); r.aim('lArmR', -0.15, -0.75, 0.45); } }
         if (r.mode === 'anim' && (!this.landed || this.landed === 'up' || this.stateT >= this.getUpDur)) {
           this.state = 'idle'; this.stateT = 0; this.upAt = this.t;
           if (this.pendingLine) { this.say(this.pendingLine, 4); this.pendingLine = null; }

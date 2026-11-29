@@ -157,6 +157,13 @@ export class Stick {
           if (d < 1.1 * kH) { this.startPickup(); c.active = this.wasActive ?? true; }
           else if (this.waitT - (this.walkT || 0) > 2) { this.walkT = this.waitT; if (this.wasActive == null) this.wasActive = c.active; c.active = false; c.goTo(m.position.x, m.position.z, 0.8); } } }
         break;
+      case 'getup': {      // getting up off the floor: leaning on it, the tip planted out to his right, his hand on the crook
+        if (c.state !== 'recover') { this.mode = c.down ? 'lying' : 'hand'; this.tipSet = false; break; }
+        const hand = r.grip('lArmR', _a), y = r.yaw, s2 = Math.sin(y), co = Math.cos(y);
+        _b.set(hand.x - co * 0.1 + s2 * 0.12, 0, hand.z + s2 * 0.1 + co * 0.12); _b.y = floorAt(_b.x, _b.z);
+        const L = this.orient(hand, _b, y) || this.len; this.setLen(THREE.MathUtils.clamp(L, 0.3, this.len * 1.05));
+        const hp = r.handPose && r.handPose.lArmR; if (hp) hp.curl = 0.5;
+        break; }
       case 'parked': break;         // left stood up somewhere: it stays there till he comes back for it (collect)
       case 'teddy': break;          // in Teddy's mouth: he places it (teddy.js)
       case 'pickup': this.pickup(dt); break;
