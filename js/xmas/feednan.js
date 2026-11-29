@@ -167,7 +167,7 @@ class Containers {
       const name = d.name.replace(/^(the|a|an) /i, '').replace(/'s door$/i, '');
       if (!/cupboard|drawer|fridge|freezer|oven|microwave|dishwasher|washer|dryer|sideboard|cabinet|wardrobe|toolbox|chest|unit|larder|box/i.test(name)) continue;      // (only things you'd keep something in)
       const kind = /drawer/i.test(name) ? 'drawer' : /fridge|freezer/i.test(name) ? 'fridge' : /oven|microwave|dishwasher|washer|dryer/i.test(name) ? 'appliance' : 'cupboard';
-      this.list.push({ d, box, c, sz, out, right, name, kind, w: ax === 'x' ? sz.z : sz.x, fl: floorY(room, c.x, c.z), rm: roomAt(room, c.x + out.x * 0.4, c.z + out.z * 0.4) });
+      this.list.push({ d, box, c, sz, out, right, name, kind, w: ax === 'x' ? sz.z : sz.x, fl: floorY(room, c.x, c.z), rm: roomAt(room, c.x - out.x * 0.2, c.z - out.z * 0.2) });      // (the room by the same rule as the label: just inside it, so Sandy Bay's open-plan kitchen units all count as the kitchen)
     }
     const k = room.kitchen || {}; this.marks = this.list.filter(e => LANDMARK.test(e.name)).map(e => ({ name: e.name, c: e.c, e }));
     if (k.kettle && !this.marks.some(m => /kettle/.test(m.name))) this.marks.push({ name: 'kettle', c: new THREE.Vector3(k.kettle.x, k.kettle.y || 1, k.kettle.z) });
