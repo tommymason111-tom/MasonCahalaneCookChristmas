@@ -396,7 +396,7 @@ function updateCasters(camPos) {
 //  - each person's shadow is drawn from a lighter copy of their own model (the same points and bones, about a third of the
 //    triangles, made once each in the quiet moments after loading). At the shadow's sharpness (a couple of centimetres to a
 //    texel) it's the same shadow, for a fraction of the work: nine 55k-triangle people were the biggest part of it
-let SHADOW_SIG = NaN, SHADOW_SKIPS = 0, SHADOW_DRAWS = 0;
+let SHADOW_SIG = NaN, SHADOW_SKIPS = 0, SHADOW_DRAWS = 0, SHADOW_SWAPS = 0;
 const _sm = [];
 function shadowSig(scene) {
   let h = 0, n = 0;
@@ -418,6 +418,7 @@ function wrapShadows(renderer, scene) {
     // the lighter copies stand in just for this drawing (the frame's own drawing has already taken the full models)
     _sm.length = 0;
     for (const rag of RAGS) { const m = rag.mesh, q = rag.qlod; if (m && q && q.shadow && m.geometry === q.base && m.castShadow) { _sm.push(m); m.geometry = q.shadow; } }
+    SHADOW_SWAPS += _sm.length;
     try { return base.call(this, lights, sc, cam); } finally { for (const m of _sm) m.geometry = m.userData.rag.qlod.base; }
   };
 }
@@ -439,7 +440,7 @@ function makeShadowGeo(rag) {
   } catch (e) { console.warn('quality: shadow copy', e); }
   return true;
 }
-export const shadowStats = () => ({ skips: SHADOW_SKIPS, draws: SHADOW_DRAWS, copies: [...RAGS].filter(r => r.qlod && r.qlod.shadow).length });
+export const shadowStats = () => ({ skips: SHADOW_SKIPS, draws: SHADOW_DRAWS, swaps: SHADOW_SWAPS, copies: [...RAGS].filter(r => r.qlod && r.qlod.shadow).length });
 // ULTRA indoors (no sun): a soft contact shadow on the floor under everyone, all of them in one draw
 let BLOB = null; const BLOB_N = 32;
 function makeBlobs(scene) {

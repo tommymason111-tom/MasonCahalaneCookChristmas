@@ -60,8 +60,8 @@
     "./js/player.js": "./js/player.js?v=e6b6fa4d7d",
     "./js/portraits.js": "./js/portraits.js?v=89ad193f20",
     "./js/punteranims.js": "./js/punteranims.js?v=3d6b8421fe",
-    "./js/quality.js": "./js/quality.js?v=37c705df1d",
-    "./js/ragdoll.js": "./js/ragdoll.js?v=3f13ce0be4",
+    "./js/quality.js": "./js/quality.js?v=5954f8cf65",
+    "./js/ragdoll.js": "./js/ragdoll.js?v=db0fe0e360",
     "./js/roomopts.js": "./js/roomopts.js?v=0228eba6fc",
     "./js/seating.js": "./js/seating.js?v=836c89233c",
     "./js/squad.js": "./js/squad.js?v=dc65c10ae5",
@@ -72,17 +72,17 @@
     "./js/xmas/carols.js": "./js/xmas/carols.js?v=630558ff75",
     "./js/xmas/details.js": "./js/xmas/details.js?v=7be2eb5c21",
     "./js/xmas/details_25.js": "./js/xmas/details_25.js?v=95a0a5af3c",
-    "./js/xmas/details_25b.js": "./js/xmas/details_25b.js?v=a4553bd346",
+    "./js/xmas/details_25b.js": "./js/xmas/details_25b.js?v=75658959bf",
     "./js/xmas/details_core.js": "./js/xmas/details_core.js?v=287f4a9630",
     "./js/xmas/details_find.js": "./js/xmas/details_find.js?v=59cde9c0df",
-    "./js/xmas/details_fx.js": "./js/xmas/details_fx.js?v=b52780204b",
+    "./js/xmas/details_fx.js": "./js/xmas/details_fx.js?v=7143cdff7e",
     "./js/xmas/details_more1.js": "./js/xmas/details_more1.js?v=bf03087013",
     "./js/xmas/details_more2.js": "./js/xmas/details_more2.js?v=bc4f08844c",
     "./js/xmas/details_more3.js": "./js/xmas/details_more3.js?v=b0a3d3f4bb",
-    "./js/xmas/details_sound.js": "./js/xmas/details_sound.js?v=f047ed846c",
+    "./js/xmas/details_sound.js": "./js/xmas/details_sound.js?v=446faf4984",
     "./js/xmas/devmode.js": "./js/xmas/devmode.js?v=89b8db7df4",
     "./js/xmas/family.js": "./js/xmas/family.js?v=d2c1a112aa",
-    "./js/xmas/feednan.js": "./js/xmas/feednan.js?v=1bf0c4c2fd",
+    "./js/xmas/feednan.js": "./js/xmas/feednan.js?v=086be51d8f",
     "./js/xmas/games.js": "./js/xmas/games.js?v=4bcec780b9",
     "./js/xmas/grips.js": "./js/xmas/grips.js?v=696714abbe",
     "./js/xmas/habits.js": "./js/xmas/habits.js?v=317395b679",
@@ -90,8 +90,8 @@
     "./js/xmas/hud.js": "./js/xmas/hud.js?v=41ed146e70",
     "./js/xmas/life.js": "./js/xmas/life.js?v=fb35b5c575",
     "./js/xmas/loose.js": "./js/xmas/loose.js?v=2e2beab19f",
-    "./js/xmas/main.js": "./js/xmas/main.js?v=367c078fe5",
-    "./js/xmas/menu.js": "./js/xmas/menu.js?v=a6238a17d6",
+    "./js/xmas/main.js": "./js/xmas/main.js?v=ae82299fd3",
+    "./js/xmas/menu.js": "./js/xmas/menu.js?v=4a1f34e9e2",
     "./js/xmas/procbinds.js": "./js/xmas/procbinds.js?v=3e0a659b5b",
     "./js/xmas/stick.js": "./js/xmas/stick.js?v=d8e0384b84",
     "./js/xmas/teddy.js": "./js/xmas/teddy.js?v=77086f5f68",
@@ -127,7 +127,7 @@
   <script>
     // Always run the newest version: if this page is an old cached copy, reload it once (the import map loads every
     // script with the version on it, so old and new files can never get mixed up on a phone). Like Ronnie Simulator.
-    window.GAME_BUILD = '2.33.3';
+    window.GAME_BUILD = '2.34.0';
     (() => { try { fetch('./version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
       if (!j || !j.v || j.v === window.GAME_BUILD) return; const k = 'xm_reload_' + j.v; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1');
       const u = new URL(location.href); u.searchParams.set('v', j.v); location.replace(u.toString()); }).catch(() => {}); } catch (e) {} })();
@@ -851,7 +851,7 @@
       <div class="nav"><button class="big green" id="play-flat">▶ Play on this screen</button><button class="big" id="enter-vr" hidden>🥽 Play in VR</button></div>
       <div class="howto"><div><b>📱 Phone</b>Joystick to walk, drag to look. Tap food to pick it up, tap people to nudge them.</div><div><b>⌨️ Computer</b>WASD to walk, drag to look. E to eat, F to throw, Shift to sprint.</div></div></div></section>
   </div>
-  <script type="module" src="./js/xmas/menu.js?v=a6238a17d6"></script>
-  <script type="module" src="./js/xmas/main.js?v=367c078fe5"></script>
+  <script type="module" src="./js/xmas/menu.js?v=4a1f34e9e2"></script>
+  <script type="module" src="./js/xmas/main.js?v=ae82299fd3"></script>
 </body>
 </html>

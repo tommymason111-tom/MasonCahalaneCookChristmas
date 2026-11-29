@@ -448,12 +448,14 @@ function doormats(D) {
 function reflections(D) {
   const r = D.game.renderer; if (!r) return 'no renderer';
   const tv = D.room.quiz && D.room.quiz.tv; let n = 0;
-  // (the room seen from the glass: a little cube map, taken the first time you're close enough to see it, not while loading)
+  // (the room seen from the glass: a little cube map, taken here, while the loading screen's up: the details are built there
+  // now, and taking it the first time you came near stopped the game for a moment to draw the room six times)
   const envAt = (p) => { const rt = new THREE.WebGLCubeRenderTarget(64, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }); const cc = new THREE.CubeCamera(0.05, 30, rt); cc.position.copy(p); D.scene.add(cc); try { cc.update(r, D.scene); } catch (e) {} D.scene.remove(cc); return rt.texture; };
   if (tv) {
     const ry = tv.ry || 0, nx = Math.sin(ry), nz = Math.cos(ry), c = new THREE.Vector3(tv.x + nx * 0.006, tv.y, tv.z + nz * 0.006);
     const glass = new THREE.Mesh(new THREE.PlaneGeometry(tv.w || 1.2, tv.h || 0.7), new THREE.MeshPhongMaterial({ color: 0x050607, envMap: null, reflectivity: 0.32, combine: THREE.MixOperation, shininess: 140, specular: 0x333333 }));
     glass.position.copy(c); glass.rotation.y = ry; glass.visible = false; glass.userData.details = true; D.scene.add(glass);
+    try { glass.material.envMap = envAt(new THREE.Vector3(tv.x + nx * 0.5, tv.y, tv.z + nz * 0.5)); } catch (e) {}
     let on = true, babT = 2, stT = 30;
     D.taps.add({ pos: c, r: Math.min(tv.w || 1.2, tv.h || 0.7) * 0.5, reach: 6, onTap: () => { on = !on; if (!on && !glass.material.envMap) { glass.material.envMap = envAt(new THREE.Vector3(tv.x + nx * 0.5, tv.y, tv.z + nz * 0.5)); glass.material.needsUpdate = true; } glass.visible = !on; D.snd('click', c, 0.6); toast(D, on ? '📺 TV on' : '📺 TV off (look: you can see the room in it)', 2.5); if (on) D.snd('tvSting', c, 0.4); } });
     D.tick((dt) => { D.tvOn = on; if (!on) return; if ((babT -= dt) < 0) { babT = 1.4 + Math.random() * 1.6; if (D.near(c, 7)) D.tvBabble(c, 0.25); } if ((stT -= dt) < 0) { stT = 40 + Math.random() * 40; if (D.near(c, 7)) D.snd('tvSting', c, 0.25); } }, c, 9);
@@ -473,6 +475,6 @@ function reflections(D) {
       const c = new THREE.Vector3(cx + nrm.x * 0.004, best.cy, cz + nrm.z * 0.004);
       const g = new THREE.Mesh(new THREE.PlaneGeometry(best.w * 0.82, best.h * 0.72), new THREE.MeshPhongMaterial({ color: 0x0a0a0c, envMap: null, reflectivity: 0.38, combine: THREE.MixOperation, shininess: 120, specular: 0x444444, transparent: true, opacity: 0.92 }));
       g.position.copy(c); g.lookAt(c.clone().add(nrm)); g.userData.details = true; D.scene.add(g); D.oven = c; n++;
-      const u = D.tick(() => { if (g.material.envMap || D.cam.distanceTo(c) > 4.5) return; g.material.envMap = envAt(c.clone().addScaledVector(nrm, 0.4)); g.material.needsUpdate = true; u.pos = new THREE.Vector3(0, -999, 0); }, c, 4.5); } }
+      try { g.material.envMap = envAt(c.clone().addScaledVector(nrm, 0.4)); g.material.needsUpdate = true; } catch (e) {} } }
   return n ? true : 'no TV or oven found';
 }
