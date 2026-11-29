@@ -171,8 +171,8 @@ export function buildHouse(C) {
       B(w + 0.16, 0.05, 0.06, mid, o.y1 + 0.08, inside * (t / 2 + 0.11), 0xf0ece0); }
   };
   out.window = window_;
-  window_(WIN.liv, { inside: -1, col: ANTH, front: true, blinds: 0.35 }); window_(WIN.bath, { inside: -1, col: ANTH, front: true, blinds: 0.9 }); window_(WIN.study, { inside: -1, col: ANTH, front: true, blinds: 0.25 });
-  window_(WIN.sink, { inside: 1, blinds: 0.85 }); window_(WIN.ens, { inside: 1, frost: true, blinds: 0 }); window_(WIN.nan, { inside: 1, blinds: 0.95 }); window_(WIN.bed2, { inside: -1, blinds: 0.95 });
+  window_(WIN.liv, { inside: -1, col: ANTH, front: true, blinds: 0.35 }); window_(WIN.bath, { inside: -1, col: ANTH, front: true, blinds: 0.6 }); window_(WIN.study, { inside: -1, col: ANTH, front: true, blinds: 0.25 });
+  window_(WIN.sink, { inside: 1, blinds: 0.45 }); window_(WIN.ens, { inside: 1, frost: true, blinds: 0 }); window_(WIN.nan, { inside: 1, blinds: 0.42 });      // (half up: Nan's photos on the sill show) window_(WIN.bed2, { inside: -1, blinds: 0.95 });
   // a single white panel radiator under a window (or on a wall): axis/f the wall face, dir into the room, a = the middle along it
   out.wallItems = [];
   const radiator = (axis, f, dir, a, w = 1.0, h = 0.5, y0 = 0.15) => { out.wallItems.push({ name: 'radiator', ax: axis, f, dir, a0: a - w / 2, a1: a + w / 2, y0, y1: y0 + h }); const P = (o) => axis === 'x' ? [a, y0 + h / 2, f + dir * o] : [f + dir * o, y0 + h / 2, a];

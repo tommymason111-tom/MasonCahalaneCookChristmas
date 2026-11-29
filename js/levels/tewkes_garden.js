@@ -76,7 +76,8 @@ export function buildGarden(C, H) {
   for (const z of [STEPS.z0 - 0.04, STEPS.z1 + 0.04]) { post(STEPS.x0, z); rail(STEPS.x0, z, DX1 - 0.05, z); }          // the railing down each side of the steps
   post(DX1 - 0.05, -15.72); rail(DX1 - 0.05, -15.72, DX1 - 0.05, GZ1);                                                   // ...and behind the swing seat
   // the steps' planters (zinc, tapered) with box cone topiary, the wrought-iron plant stand
-  for (const z of [STEPS.z0 + 0.26, STEPS.z1 - 0.26]) loose('furniture', 'a zinc planter', 14, () => { const x = -0.17, y = DECKH / 3; { const g = new THREE.CylinderGeometry(0.2, 0.14, 0.45, 4); g.rotateY(PI / 4); k.parts.push(part(g, 0x9aa2a6, [x, y + 0.225, z])); } k.cyl(0.18, 0.18, 0.02, x, y + 0.44, z, 0x3a2a1a, 4);   // ON the steps, either side
+  for (const z of [STEPS.z0 + 0.26, STEPS.z1 - 0.26]) loose('furniture', 'a zinc planter', 14, () => { const x = -0.12, y = DECKH / 3;      // (on the steps, not into the deck's edge)
+    { const g = new THREE.CylinderGeometry(0.2, 0.14, 0.45, 4); g.rotateY(PI / 4); k.parts.push(part(g, 0x9aa2a6, [x, y + 0.225, z])); } k.cyl(0.18, 0.18, 0.02, x, y + 0.44, z, 0x3a2a1a, 4);   // ON the steps, either side
     for (let i = 0; i < 6; i++) { const t = i / 6, r = 0.2 * (1 - t) + 0.04; bush(x, y + 0.55 + t * 0.7, z, r, [0x1e4a1e, 0x2a5a24, 0x24521e], 14, 0.9); }
     k.blockers.push({ x0: x - 0.2, x1: x + 0.2, z0: z - 0.2, z1: z + 0.2, y1: 1.3 }); });
   loose('furniture', 'the plant stand', 6, () => { const x = XDK + 0.35, z = -11.0; for (let i = 0; i < 3; i++) k.cyl(0.18 - i * 0.04, 0.18 - i * 0.04, 0.012, x, DECKH + 0.25 + i * 0.3, z, 0x1a1a1a, 12); for (let i = 0; i < 3; i++) stick(k, new THREE.Vector3(x + Math.cos(i * 2.1) * 0.18, DECKH, z + Math.sin(i * 2.1) * 0.18), new THREE.Vector3(x + Math.cos(i * 2.1) * 0.06, DECKH + 0.85, z + Math.sin(i * 2.1) * 0.06), 0.008, 0.008, 0x1a1a1a, 4);
@@ -130,16 +131,17 @@ export function buildGarden(C, H) {
       fish.push({ m, cx: 0.9 + (i % 3) * 0.6, cz: -15.1 + (i % 2) * 0.25, r: 0.2 + (i % 3) * 0.08, sp: 0.35 + i * 0.07, ph: i * 1.3 }); }
     for (let i = 0; i < 5; i++) { const g = new THREE.CylinderGeometry(0.09 + (i % 2) * 0.03, 0.09 + (i % 2) * 0.03, 0.01, 12, 1, false, 0.3, PI * 1.8); k.parts.push(part(g, 0x3a7a2a, [x0 + 0.35 + i * 0.5, h - 0.075, z0 + 0.25 + (i % 3) * 0.35])); if (i % 2 === 0) k.parts.push(part(sph(0.03, 6, 4), 0xf4c8d8, [x0 + 0.38 + i * 0.5, h - 0.05, z0 + 0.25 + (i % 3) * 0.35])); }
     { const hx = x0 + 0.25, hz = z0 + 0.15; k.cyl(0.006, 0.006, 0.4, hx, h + 0.2, hz, 0x5a5a5a, 4); k.parts.push(part(sph(0.08, 10, 8), 0x8a9098, [hx, h + 0.5, hz], [0, 0, 0], [1.6, 1, 0.9])); stick(k, new THREE.Vector3(hx + 0.08, h + 0.55, hz), new THREE.Vector3(hx + 0.12, h + 0.8, hz), 0.02, 0.015, 0x8a9098, 6); k.parts.push(part(new THREE.ConeGeometry(0.015, 0.14, 6), 0xd8b040, [hx + 0.2, h + 0.8, hz], [0, 0, -PI / 2])); }
-    backing(k, 0.4, 0.1, [x1 - 0.7, h + 0.06, z1 + 0.15], [-0.4, 0, 0], 0x6a4a2a, 0.02, 0.02); for (const dx of [-0.17, 0.17]) k.box(0.025, 0.12, 0.025, x1 - 0.7 + dx, h - 0.02, z1 + 0.13, 0x5a3a1a);   // (a little wooden sign on two pegs)
-    k.label('KOI. DO NOT FEED THEM MINCE PIES. (THAT MEANS YOU, MICHAEL.)', 0.4, 0.1, [x1 - 0.7, h + 0.06, z1 + 0.15], [-0.4, 0, 0], { bg: '#fffaf0', fg: '#1a4a3a', border: null, size: 44 });
+    backing(k, 0.4, 0.1, [x1 - 0.7, h + 0.13, z1 + 0.22], [-0.4, 0, 0], 0x6a4a2a, 0.02, 0.02); for (const dx of [-0.17, 0.17]) k.box(0.025, 0.2, 0.025, x1 - 0.7 + dx, h + 0.02, z1 + 0.2, 0x5a3a1a);   // (a little wooden sign on two pegs)
+    k.label('KOI. DO NOT FEED THEM MINCE PIES. (THAT MEANS YOU, MICHAEL.)', 0.4, 0.1, [x1 - 0.7, h + 0.13, z1 + 0.22], [-0.4, 0, 0], { bg: '#fffaf0', fg: '#1a4a3a', border: null, size: 44 });
     out.fish = fish; }
 
   // ======================================================== THE CHERRY TREES (a curved bed of white chippings, a stone-block edge)
-  { const cx = 3.5, cz = -15.15, rx = 0.78, rz = 0.62, sh = new THREE.Shape(); sh.absellipse(cx, -cz, rx, rz, 0, PI * 2); const g = new THREE.ShapeGeometry(sh, 24); g.rotateX(-PI / 2);
+  { const cx = 3.85, cz = -15.15, rx = 0.55, rz = 0.62, sh = new THREE.Shape(); sh.absellipse(cx, -cz, rx, rz, 0, PI * 2); const g = new THREE.ShapeGeometry(sh, 24); g.rotateX(-PI / 2);
     const uv = g.attributes.uv, p = g.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / 0.6, p.getZ(i) / 0.6); const t = TX.chipsTex(); t.wrapS = t.wrapT = THREE.RepeatWrapping;
     const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: t, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -3 })); m.position.y = 0.03; C.scene.add(m);
     for (let i = 0; i < 26; i++) { const a = i / 26 * PI * 2, x = cx + Math.cos(a) * (rx + 0.05), z = cz + Math.sin(a) * (rz + 0.05); if (z < ZPN + 0.05) continue; k.box(0.14, 0.1, 0.12, x, 0.05, z, 0xc8b89a, { rot: [0, -a, 0] }); }
-    for (const [tx, tz, hh] of [[3.25, -15.25, 2.6], [3.85, -15.0, 2.9]]) { stick(k, new THREE.Vector3(tx, 0, tz), new THREE.Vector3(tx + 0.05, hh * 0.55, tz), 0.06, 0.04, 0x4a3a30, 6);
+    for (const [tx, tz, hh] of [[3.62, -15.05, 2.6], [4.12, -14.85, 2.9]])      // (clear of the pond's wall and the back fence)
+      { stick(k, new THREE.Vector3(tx, 0, tz), new THREE.Vector3(tx + 0.05, hh * 0.55, tz), 0.06, 0.04, 0x4a3a30, 6);
       for (let j = 0; j < 4; j++) { const a = j * 1.6, bx = tx + Math.cos(a) * 0.5, bz = tz + Math.sin(a) * 0.4; stick(k, new THREE.Vector3(tx + 0.05, hh * 0.5, tz), new THREE.Vector3(bx, hh * 0.78, bz), 0.03, 0.015, 0x4a3a30, 5); }
       bush(tx + 0.05, hh * 0.8, tz, 0.75, [0x3a5a28, 0x4a6a30, 0x2e4a22, 0x56703a], 46, 0.75); k.blockers.push({ x0: tx - 0.12, x1: tx + 0.12, z0: tz - 0.12, z1: tz + 0.12, y1: 2 }); } }
 
@@ -172,8 +174,8 @@ export function buildGarden(C, H) {
       for (let i = 0; i < 4; i++) hang(bx0 + 0.85 + i * 0.06, BH + 0.62, new THREE.BoxGeometry(0.018, 0.2 - i * 0.02, 0.01), 0xb0b4b8, [0, 0, 0]);                 // spanners
       for (let i = 0; i < 4; i++) { hang(bx0 + 1.15 + i * 0.05, BH + 0.7, new THREE.CylinderGeometry(0.012, 0.012, 0.1, 6), [0xc62828, 0xffd400, 0x2a6ab8, 0x2e7d32][i], [0, 0, 0]); hang(bx0 + 1.15 + i * 0.05, BH + 0.6, new THREE.CylinderGeometry(0.003, 0.003, 0.1, 4), 0xb0b4b8, [0, 0, 0]); }   // screwdrivers
       hang(bx0 + 1.5, BH + 0.65, new THREE.BoxGeometry(0.04, 0.2, 0.02), 0xc62828, [0, 0, 0.15]);                                                                   // pliers
-      R(bx0 + 0.1, z0 + T, bx1 - 0.1, z0 + T + 0.18, 0.02, BH + 1.05, WOODC);                                                                                     // the shelf over it: jars of screws and nails
-      for (let i = 0; i < 9; i++) loose('object', i % 2 ? 'a jar of nails' : 'a jar of screws', 0.5, () => { const x = bx0 + 0.2 + i * 0.17; k.cyl(0.04, 0.04, 0.1, x, BH + 1.11, z0 + T + 0.09, 0xd8e4ea, 10); k.cyl(0.041, 0.041, 0.02, x, BH + 1.17, z0 + T + 0.09, [0xc62828, 0x2e5a2a, 0xd4af37][i % 3], 10); k.cyl(0.032, 0.032, 0.05, x, BH + 1.085, z0 + T + 0.09, 0x8a8478, 8); });
+      R(bx0 + 0.1, z0 + T, bx1 - 0.1, z0 + T + 0.18, 0.02, BH + 0.97, WOODC);      // (just over the pegboard, under the eaves)                                                                                     // the shelf over it: jars of screws and nails
+      for (let i = 0; i < 9; i++) loose('object', i % 2 ? 'a jar of nails' : 'a jar of screws', 0.5, () => { const x = bx0 + 0.2 + i * 0.17; k.cyl(0.04, 0.04, 0.08, x, BH + 1.02, z0 + T + 0.09, 0xd8e4ea, 10); k.cyl(0.041, 0.041, 0.018, x, BH + 1.069, z0 + T + 0.09, [0xc62828, 0x2e5a2a, 0xd4af37][i % 3], 10); k.cyl(0.032, 0.032, 0.04, x, BH + 1.0, z0 + T + 0.09, 0x8a8478, 8); });
       { const tx = bx1 - 0.35, tz = bz0 + 0.3, RD = 0xb01e24;      // his toolbox: R. COOK painted on it. The lid lifts: his spanners, screwdrivers, a tape and a pencil in the tray
         k.box(0.45, 0.012, 0.22, tx, BH + 0.006, tz, RD); for (const sz of [-1, 1]) k.box(0.45, 0.2, 0.012, tx, BH + 0.1, tz + sz * 0.104, RD); for (const sx of [-1, 1]) k.box(0.012, 0.2, 0.22, tx + sx * 0.219, BH + 0.1, tz, RD);
         k.box(0.42, 0.006, 0.19, tx, BH + 0.14, tz, 0x8a1418); for (let i = 0; i < 5; i++) k.box(0.2 - i * 0.02, 0.008, 0.018, tx - 0.08, BH + 0.148, tz - 0.07 + i * 0.03, 0xb0b4b8);
@@ -221,7 +223,7 @@ export function buildGarden(C, H) {
   { const wx = 6.95, wz = -6.9; k.cyl(0.025, 0.03, 1.9, wx, 0.95, wz, 0x1e5a2a, 8, { block: true }); k.box(0.12, 0.08, 0.12, wx, 0.04, wz, 0x8a8a8a);
     for (let i = 0; i < 4; i++) { const a = i * PI / 2 + 0.4; stick(k, new THREE.Vector3(wx, 1.7, wz), new THREE.Vector3(wx + Math.cos(a) * 1.2, 1.95, wz + Math.sin(a) * 1.2), 0.012, 0.01, 0x1e5a2a, 4); stick(k, new THREE.Vector3(wx, 1.4, wz), new THREE.Vector3(wx + Math.cos(a) * 0.6, 1.75, wz + Math.sin(a) * 0.6), 0.01, 0.01, 0x1e5a2a, 4); }
     for (const r of [0.4, 0.65, 0.9, 1.15]) for (let i = 0; i < 4; i++) { const a0 = i * PI / 2 + 0.4, a1 = a0 + PI / 2; stick(k, new THREE.Vector3(wx + Math.cos(a0) * r, 1.72 + r * 0.2, wz + Math.sin(a0) * r), new THREE.Vector3(wx + Math.cos(a1) * r, 1.72 + r * 0.2, wz + Math.sin(a1) * r), 0.003, 0.003, 0xe8d020, 3); } }
-  for (let z = -9.5; z < -4.8; z += 0.7) bush(XPE - 0.35, 0.35, z, 0.32 + rnd() * 0.12, GRN, 16);
+  for (let z = -9.5; z < -4.8; z += 0.7) bush(XPE - 0.5, 0.35, z, 0.32 + rnd() * 0.12, GRN, 16);      // (in front of the fence, not through it)
   k.blockers.push({ x0: XPE - 0.7, x1: XPE, z0: -9.8, z1: -4.6, y1: 0.8 });
   { const { x0, x1, z0, z1 } = MSHED, Hs = 1.8, top = 2.05, xm = (x0 + x1) / 2, CG = TX.corrugatedTex('#3e7a5a'), CW = TX.corrugatedTex('#e8eae6');
     k.texBox(x1 - x0, Hs, z1 - z0, xm, Hs / 2, (z0 + z1) / 2, CG, { tile: 0.6, collide: true, block: true });
