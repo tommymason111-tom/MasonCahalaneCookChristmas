@@ -374,6 +374,7 @@ export function silverVase({ k, W }, x, z) {
 }
 // a chrome spotlight FLOOR LAMP on a black tripod
 export function tripodLamp({ k, W }, x, z, face = 0) {
+  { const o = { x, y: 1.8, z, kind: 'floor', y0: 0, bulb: { x: x + Math.sin(face) * 0.04, y: 1.66, z: z + Math.cos(face) * 0.04 }, shadeR: 0.14 }; (k.lampA = k.lampA || []).push(o); (k.anchorPts = k.anchorPts || []).push(o); }      // (room.anchors.lamps)
   for (let i = 0; i < 3; i++) { const a = i * Math.PI * 2 / 3 + face, g = new THREE.CylinderGeometry(0.012, 0.012, 1.25, 6); g.rotateZ(0.32); g.rotateY(-a); k.parts.push(part(g, 0x151516, [x + Math.cos(a) * 0.19, 0.6, z + Math.sin(a) * 0.19])); }
   k.cyl(0.016, 0.016, 0.5, x, 1.38, z, 0x151516, 8);
   bag(W, 'chrome', new THREE.SphereGeometry(0.14, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.55).rotateX(Math.PI / 2).rotateY(face), [x, 1.66, z]);
@@ -391,13 +392,12 @@ export function oakCoffeeTable({ k, W, loose }, x, z, w = 1.1, d = 0.6, h = 0.45
   const y = h;
   LZ(loose, 'object', 'a tub of chocolates (purple)', 0.9, () => { k.cyl(0.1, 0.1, 0.11, x - 0.3, y + 0.055, z - 0.08, 0x5a1a8a, 18); k.cyl(0.103, 0.103, 0.02, x - 0.3, y + 0.115, z - 0.08, 0x7a2aaa, 18); k.label('CHOC-A-BLOCK', 0.14, 0.05, [x - 0.3, y + 0.126, z - 0.08], [-Math.PI / 2, 0, 0], { bg: '#7a2aaa', fg: '#ffd84a', border: null, size: 40 }); });
   LZ(loose, 'object', 'a tub of sweets (red)', 0.8, () => { k.cyl(0.11, 0.11, 0.09, x + 0.05, y + 0.045, z + 0.1, 0xc8102e, 18); k.cyl(0.113, 0.113, 0.02, x + 0.05, y + 0.095, z + 0.1, 0xe8303a, 18); k.label('SWEET TREATS', 0.15, 0.05, [x + 0.05, y + 0.106, z + 0.1], [-Math.PI / 2, 0, 0], { bg: '#e8303a', fg: '#ffffff', border: null, size: 40 }); });
-  for (const [mx, mz, col] of [[x + 0.3, z - 0.15, 0xf4f0e6], [x - 0.05, z - 0.2, 0xe8d8e8]]) LZ(loose, 'object', 'a mug', 0.3, () => { k.cyl(0.04, 0.036, 0.1, mx, y + 0.05, mz, col, 14); k.cyl(0.034, 0.034, 0.004, mx, y + 0.098, mz, 0x6a4022, 12); k.parts.push(part(new THREE.TorusGeometry(0.025, 0.007, 5, 10, Math.PI), col, [mx + 0.045, y + 0.05, mz], [0, 0, -Math.PI / 2])); });
+  for (const [mx, mz, col] of [[x + 0.3, z - 0.15, 0xf4f0e6]]) LZ(loose, 'object', 'a mug', 0.3, () => { k.cyl(0.04, 0.036, 0.1, mx, y + 0.05, mz, col, 14); k.cyl(0.034, 0.034, 0.004, mx, y + 0.098, mz, 0x6a4022, 12); k.parts.push(part(new THREE.TorusGeometry(0.025, 0.007, 5, 10, Math.PI), col, [mx + 0.045, y + 0.05, mz], [0, 0, -Math.PI / 2])); });
   LZ(loose, 'object', 'a bottle', 0.8, () => { k.cyl(0.03, 0.03, 0.2, x + 0.18, y + 0.1, z - 0.02, 0x2a5a2a, 10); k.cyl(0.012, 0.016, 0.06, x + 0.18, y + 0.23, z - 0.02, 0x2a5a2a, 8); });
   LZ(loose, 'object', 'a glass', 0.15, () => k.cyl(0.036, 0.03, 0.1, x + 0.26, y + 0.05, z + 0.02, 0xe0f0f6, 12));
   LZ(loose, 'object', 'the TV remote', 0.12, () => k.box(0.05, 0.02, 0.18, x - 0.12, y + 0.01, z + 0.18, 0x111112, { rot: [0, 0.3, 0] }));
   LZ(loose, 'object', 'the other remote', 0.12, () => k.box(0.045, 0.02, 0.16, x + 0.4, y + 0.01, z + 0.18, 0x151516, { rot: [0, -0.2, 0] }));
   LZ(loose, 'object', 'a phone', 0.2, () => k.box(0.075, 0.008, 0.15, x + 0.42, y + 0.004, z - 0.02, 0x0c0c0c, { rot: [0, 0.5, 0] }));
-  LZ(loose, 'object', 'another phone', 0.2, () => k.box(0.075, 0.008, 0.15, x - 0.45, y + 0.004, z + 0.15, 0x0c0c0c, { rot: [0, -0.3, 0] }));
   LZ(loose, 'object', 'a mosaic candle lamp', 0.5, () => { { const lx = x - 0.45, lz = z - 0.16; for (let i = 0; i < 40; i++) { const a = (i % 10) / 10 * Math.PI * 2, yy = y + 0.02 + Math.floor(i / 10) * 0.035; k.box(0.025, 0.03, 0.006, lx + Math.cos(a) * 0.055, yy, lz + Math.sin(a) * 0.055, [0xe8e0c8, 0xc8b890, 0xf4f0e0, 0xd8c8a0][i % 4], { rot: [0, -a + Math.PI / 2, 0] }); } k.lamp(lx, y + 0.08, lz, 0xffc870, 0.03, true); } });
   for (const [px, col] of [[x - 0.3, 0xc8102e], [x + 0.02, 0x1e5a2a], [x + 0.32, 0x5a1a8a]]) { k.box(0.24, 0.12, 0.3, px, 0.2, z, col); k.box(0.245, 0.122, 0.03, px, 0.2, z, 0xd4af37); }
 }

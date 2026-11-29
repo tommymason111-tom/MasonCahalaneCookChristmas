@@ -246,7 +246,9 @@ export function mirrorConsole({ k, W }, xw, zc, dir, rnd) {
   k.spawns.push(new THREE.Vector3(x, h + 0.06, zc - 0.14));
 }
 // a white single-panel radiator with a thermostatic valve (TRV), on a wall along x at z = c (d = room side)
+const _rp = (k, o) => { (k.radA = k.radA || []).push(o); (k.anchorPts = k.anchorPts || []).push(o); };      // (the level's anchors: room.anchors.radiators)
 export function radiatorTRV({ k, W }, c, a, w, d, { y = 0.38, h = 0.5 } = {}) {
+  _rp(k, { x: a, y, z: c + d * 0.06, w, h, top: y + h / 2, nx: 0, nz: d, ux: 1, uz: 0 });
   k.box(w, h, 0.05, a, y, c + d * 0.06, 0xf4f4f2); for (let i = 1; i < Math.round(w / 0.05); i++) k.box(0.008, h - 0.06, 0.006, a - w / 2 + i * 0.05, y, c + d * 0.088, 0xe2e2de);
   k.box(w, 0.012, 0.06, a, y + h / 2 + 0.006, c + d * 0.06, 0xe8e8e4);
   const tx = a + w / 2 + 0.05; chromeCyl(W, 0.012, 0.1, tx, y - h / 2 - 0.02, c + d * 0.06, [0, 0, 0], 10); k.cyl(0.022, 0.024, 0.07, tx, y - h / 2 + 0.06, c + d * 0.06, 0xf6f6f4, 14);

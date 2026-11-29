@@ -122,6 +122,9 @@ export function buildSandyBay(scene, sel = {}) {
   let deckSofa = null, drinksSpot = null; const doors = [], fixedSpawns = [];
   const BD = L.BOUNDS;
   const k = new Kit(scene, { ...BD, y1: 8 });
+  // ANCHORS for the little details (js/xmas/details*.js): points made while building go in k.anchorPts too, so lift()
+  // raises them with everything else on to the home's floor
+  const AN = { windows: [], radiators: k.radA = [], lamps: k.lampA = [], deck: { hang: [], rails: [] }, neighbourSpots: [] }, aP = (o) => { (k.anchorPts = k.anchorPts || []).push(o); return o; };
   const rnd = rng(2512);
   const W = new Bag();
   // LOOSE THINGS you can pick up (room.loose): whatever fn builds is kept out of the static merge and made its own mesh,
@@ -197,7 +200,7 @@ export function buildSandyBay(scene, sel = {}) {
   function lift(dy, fn) {
     const n0 = { p: k.parts.length, r: (k.boxRec || []).length, c: k.colliders.length, b: k.blockers.length, s: k.spawns.length, ch: scene.children.length, l: (k.lights || []).length, bu: (k._bulbs || []).length,
       h: k.halos ? k.halos.list.length : 0, po: k.pools ? k.pools.list.length : 0, lamps: new Map([...(k.lamps || new Map())].map(([c, l]) => [c, l.length])), g: glassPos.length,
-      W: new Map([...W.lists].map(([key, l]) => [key, l.length])), Wt: W.trim.length };
+      W: new Map([...W.lists].map(([key, l]) => [key, l.length])), Wt: W.trim.length, ap: (k.anchorPts || []).length };
     fn();
     for (let i = n0.p; i < k.parts.length; i++) k.parts[i].translate(0, dy, 0);
     const rec = k.boxRec || []; for (let i = n0.r; i < rec.length; i++) { rec[i].min[1] += dy; rec[i].max[1] += dy; }
@@ -211,6 +214,8 @@ export function buildSandyBay(scene, sel = {}) {
     if (k.pools) for (let i = n0.po; i < k.pools.list.length; i++) k.pools.list[i][1] += dy;
     for (const [c, l] of k.lamps || []) for (let i = n0.lamps.get(c) || 0; i < l.length; i++) l[i][1] += dy;
     for (let i = n0.g + 1; i < glassPos.length; i += 3) glassPos[i] += dy;
+    const upY = (o) => { for (const key of ['y', 'top', 'y0', 'y1', 'cy', 'bowlY', 'floorY']) if (typeof o[key] === 'number') o[key] += dy; for (const v of Object.values(o)) if (v && typeof v === 'object' && !Array.isArray(v) && !v.isObject3D && typeof v.y === 'number') upY(v); };
+    for (let i = n0.ap; i < (k.anchorPts || []).length; i++) upY(k.anchorPts[i]);
     for (const [key, l] of W.lists) for (let i = n0.W.get(key) || 0; i < l.length; i++) l[i].translate(0, dy, 0);
     for (let i = n0.Wt; i < W.trim.length; i++) W.trim[i].translate(0, dy, 0);
   }
@@ -280,6 +285,7 @@ export function buildSandyBay(scene, sel = {}) {
   // white uPVC (or anthracite) frame + glazing in a hole of an outside wall (absolute y); frosted = obscure glass
   function glaze(axis, c, s0, s1, y0, y1, dir, { frame = C.ANTH, panes = 2, transom = true, sill = true, frosted = false } = {}) {
     const w = s1 - s0, hh = y1 - y0, mid = (s0 + s1) / 2, my = (y0 + y1) / 2, gc = c - dir * 0.05;
+    AN.windows.push({ c: axis === 'x' ? { x: mid, y: my, z: gc } : { x: gc, y: my, z: mid }, u: axis === 'x' ? { x: 1, z: 0 } : { x: 0, z: 1 }, n: axis === 'x' ? { x: 0, z: -dir } : { x: -dir, z: 0 }, w, h: hh, y0, y1, frosted, sillIn: sill ? (axis === 'x' ? { x: mid, y: y0 + 0.03, z: c - dir * 0.2 } : { x: c - dir * 0.2, y: y0 + 0.03, z: mid }) : null });      // (n points into the room)
     if (frosted) { axis === 'x' ? k.box(w, hh, 0.012, mid, my, gc, 0xe4eaec, { collide: true }) : k.box(0.012, hh, w, gc, my, mid, 0xe4eaec, { collide: true }); }
     else if (axis === 'x') glassQuad([s0, y0, gc], [s1, y0, gc], [s1, y1, gc], [s0, y1, gc]); else glassQuad([gc, y0, s0], [gc, y0, s1], [gc, y1, s1], [gc, y1, s0]);
     const fb = (len, h, a, y, dd = 0.09, off = 0) => axis === 'x' ? k.box(len, h, dd, a, y, gc + off, frame) : k.box(dd, h, len, gc + off, y, a, frame);
@@ -383,7 +389,8 @@ export function buildSandyBay(scene, sel = {}) {
     for (const [ax, c, a0, a1] of runs) {
       const n = Math.max(1, Math.round((a1 - a0) / 1.1)), w = (a1 - a0) / n;
       for (let i = 0; i < n; i++) { const s0 = a0 + i * w + 0.03, s1 = a0 + (i + 1) * w - 0.03; ax === 'x' ? glassQuad([s0, FL + 0.06, c], [s1, FL + 0.06, c], [s1, FL + 0.98, c], [s0, FL + 0.98, c]) : glassQuad([c, FL + 0.06, s0], [c, FL + 0.06, s1], [c, FL + 0.98, s1], [c, FL + 0.98, s0]); }
-      for (let i = 0; i <= n; i++) { const a = a0 + i * w; ax === 'x' ? k.box(0.04, 1.02, 0.04, a, FL + 0.51, c, 0x1e1f21) : k.box(0.04, 1.02, 0.04, c, FL + 0.51, a, 0x1e1f21); }
+      for (let i = 0; i <= n; i++) { const a = a0 + i * w; ax === 'x' ? k.box(0.04, 1.02, 0.04, a, FL + 0.51, c, 0x1e1f21) : k.box(0.04, 1.02, 0.04, c, FL + 0.51, a, 0x1e1f21); AN.deck.hang.push(ax === 'x' ? { x: a, y: FL + 1.02, z: c } : { x: c, y: FL + 1.02, z: a }); }
+      AN.deck.rails.push(ax === 'x' ? [{ x: a0, y: FL + 1.0, z: c }, { x: a1, y: FL + 1.0, z: c }] : [{ x: c, y: FL + 1.0, z: a0 }, { x: c, y: FL + 1.0, z: a1 }]);
       ax === 'x' ? k.box(a1 - a0 + 0.04, 0.04, 0.05, (a0 + a1) / 2, FL + 1.02, c, 0x1e1f21) : k.box(0.05, 0.04, a1 - a0 + 0.04, c, FL + 1.02, (a0 + a1) / 2, 0x1e1f21);
       k.blockers.push(ax === 'x' ? { x0: a0, x1: a1, z0: c - 0.04, z1: c + 0.04, y1: FL + 1.0, hard: true } : { x0: c - 0.04, x1: c + 0.04, z0: a0, z1: a1, y1: FL + 1.0, hard: true });
       if (a1 - a0 > 0.8) lightString(k, [ax === 'x' ? [a0 + 0.05, FL + 1.0, c] : [c, FL + 1.0, a0 + 0.05], ax === 'x' ? [a1 - 0.05, FL + 1.0, c] : [c, FL + 1.0, a1 - 0.05]], { spacing: 0.18, sag: 0.05, colors: WARM, halo: 0.06, wire: null });
@@ -739,6 +746,7 @@ export function buildSandyBay(scene, sel = {}) {
     // the coffee table on the striped rug, Teddy's bed
     const CT = { x: LS.x, z: LS.z - 1.35 };
     KR2.oakCoffeeTable(X, CT.x, CT.z);
+    AN.coffeeTable = aP({ cx: CT.x, cz: CT.z, x0: CT.x - 0.55, x1: CT.x + 0.55, z0: CT.z - 0.3, z1: CT.z + 0.3, y: 0.45 });
     note("REMOTE: NAN'S. ASK. (DON'T.)", 0.2, 0.06, CT.x - 0.1, 0.4515, CT.z + 0.26, [-Math.PI / 2, 0, 0.3], '#fffbe8', '#c8102e', 34);
     T('rugS', CT.x - 1.5, CT.z - 1.25, CT.x + 1.5, LS.z - 0.2, 0.012, 0.007, 2);
     DOGBED = { x: CT.x - 1.25, z: CT.z + 0.35 }; KR2.dogBed(X, DOGBED.x, DOGBED.z, rnd);
@@ -863,7 +871,7 @@ export function buildSandyBay(scene, sel = {}) {
       const tx = WB.sink[1] + 0.3, tz = ZI0 + 0.25; k.parts.push(part(rbox(0.28, 0.19, 0.17, 0.03), 0xf4f4f2, [tx, WT2 + 0.095, tz])); for (const s2 of [-1, 1]) k.box(0.2, 0.004, 0.03, tx, WT2 + 0.191, tz + s2 * 0.035, 0x1a1a1a); k.box(0.02, 0.03, 0.02, tx + 0.15, WT2 + 0.1, tz, 0xc8ccd0);
       const cx = RX - 0.25, cz = ZI0 + 0.78; k.parts.push(part(rbox(0.2, 0.3, 0.3, 0.04), 0x151516, [cx, WT2 + 0.15, cz])); k.box(0.04, 0.03, 0.12, cx - 0.1, WT2 + 0.2, cz, 0x2a2a2c); k.cyl(0.03, 0.025, 0.06, cx - 0.06, WT2 + 0.05, cz, 0xf4f4f4, 10); k.box(0.14, 0.012, 0.14, cx - 0.06, WT2 + 0.006, cz, 0x2a2a2c);
       // oven gloves, a tray of mince pies
-      k.parts.push(part(rbox(0.32, 0.03, 0.16, 0.02), 0x9a9ea2, [WB.sink[0] - 0.3, WT2 + 0.015, ZI0 + 0.32], [0, 0.2, 0])); k.box(0.3, 0.004, 0.13, WB.sink[0] - 0.3, WT2 + 0.032, ZI0 + 0.32, 0xc8ccd0, { rot: [0, 0.2, 0] });
+      /* (the worktop left of the sink kept clear: room to put things down) */
       k.box(0.34, 0.012, 0.24, RX - 0.35, WT2 + 0.006, TOWZ.z0 - 0.35, 0xb8bcc0); for (let i = 0; i < 6; i++) { const px = RX - 0.46 + (i % 3) * 0.11, pz = TOWZ.z0 - 0.4 + Math.floor(i / 3) * 0.1; k.cyl(0.04, 0.035, 0.03, px, WT2 + 0.027, pz, 0xd8a050, 10); k.cyl(0.035, 0.035, 0.005, px, WT2 + 0.043, pz, 0xf4f0e6, 10); } }
     // THE SINK: an undermount stainless bowl and drainer grooves cut in the worktop, a black swan-neck mixer tap, a plug
     const SINKX = (WB.sink[0] + WB.sink[1]) / 2, SZ = ZI0 + 0.33, TOPY = WT2;
@@ -873,7 +881,8 @@ export function buildSandyBay(scene, sel = {}) {
       const tx = SINKX - 0.1, tz = ZI0 + 0.195, TAP = 0x1a1b1d;      // (in front of the window board)
       k.cyl(0.028, 0.03, 0.04, tx, TOPY + 0.02, tz, TAP, 12); k.cyl(0.014, 0.014, 0.3, tx, TOPY + 0.19, tz, TAP, 10);
       k.parts.push(part(new THREE.TorusGeometry(0.09, 0.014, 6, 14, Math.PI).rotateY(-Math.PI / 2), TAP, [tx, TOPY + 0.34, tz + 0.09]));
-      k.cyl(0.014, 0.012, 0.08, tx, TOPY + 0.3, tz + 0.18, TAP, 10); k.box(0.012, 0.012, 0.07, tx + 0.04, TOPY + 0.12, tz, TAP, { rot: [0.5, 0, 0] });
+      k.cyl(0.014, 0.012, 0.08, tx, TOPY + 0.3, tz + 0.18, TAP, 10);
+      AN.sinkTap = aP({ cx: SINKX - 0.1, cz: SZ, x0: SINKX - 0.33, x1: SINKX + 0.13, z0: SZ - 0.16, z1: SZ + 0.16, y: TOPY + 0.005, top: TOPY, bowlY: TOPY - 0.18, tap: { x: tx, y: TOPY + 0.34, z: tz }, spout: { x: tx, y: TOPY + 0.26, z: tz + 0.18, floorY: TOPY - 0.18 }, drainer: { x0: SINKX + 0.21, x1: SINKX + 0.51, z0: SZ - 0.16, z1: SZ + 0.16 }, win: 0 }); k.box(0.012, 0.012, 0.07, tx + 0.04, TOPY + 0.12, tz, TAP, { rot: [0.5, 0, 0] });
       loose('object', 'the washing-up liquid', 0.5, () => { k.parts.push(part(rbox(0.07, 0.17, 0.045, 0.02), 0x2a9a6a, [SINKX + 0.32, TOPY + 0.085, ZI0 + 0.1])); k.cyl(0.012, 0.016, 0.03, SINKX + 0.32, TOPY + 0.185, ZI0 + 0.1, 0xf4f4f2, 8); k.box(0.05, 0.06, 0.002, SINKX + 0.32, TOPY + 0.09, ZI0 + 0.123, 0xf4f4f2); }); }                                   // the washing-up liquid's bottle (teal)
     // the living-room wall: drawers under the GAS HOB, cupboards, the plinth heater; the CHIMNEY HOOD over white bevelled
     // metro tiles; wall units either side of it; then THE OVEN TOWER, LAST
@@ -925,8 +934,9 @@ export function buildSandyBay(scene, sel = {}) {
       k.blockers.push({ x0: LX, x1: LX + FD2, z0: fz0, z1: fz1, y1: FH }); }
     // the doors: the freezer's (left, hinged at its far edge) and the fridge's (right, with the notes and magnets)
     const fx = FR.front, R2 = Math.PI / 2, doorSlab = (z0, z1) => { k.box(0.06, FH - 0.04, z1 - z0 - 0.006, LX + FD2 - 0.0, FH / 2, (z0 + z1) / 2, 0x1c1d1f); k.box(0.004, FH - 0.08, z1 - z0 - 0.04, LX + FD2 + 0.032, FH / 2, (z0 + z1) / 2, 0x26282a); };
-    opener("the freezer's door", [LX + FD2, 0, fz0], { axis: 'y', angle: 1.8 }, () => { doorSlab(fz0, fzm); k.box(0.04, 0.7, 0.025, fx + 0.03, 1.05, fzm - 0.05, 0x7a7d80); k.box(0.012, 0.3, 0.2, fx + 0.02, 1.15, fz0 + 0.2, 0x2c2e30); k.box(0.012, 0.02, 0.14, fx + 0.024, 1.32, fz0 + 0.2, 0x58c8ff); });
-    opener("the fridge's door", [LX + FD2, 0, fz1], { axis: 'y', angle: -1.8 }, () => { doorSlab(fzm, fz1); k.box(0.04, 0.7, 0.025, fx + 0.03, 1.05, fzm + 0.05, 0x7a7d80);
+    const frD = [];
+    frD.push(opener("the freezer's door", [LX + FD2, 0, fz0], { axis: 'y', angle: 1.8 }, () => { doorSlab(fz0, fzm); k.box(0.04, 0.7, 0.025, fx + 0.03, 1.05, fzm - 0.05, 0x7a7d80); k.box(0.012, 0.3, 0.2, fx + 0.02, 1.15, fz0 + 0.2, 0x2c2e30); k.box(0.012, 0.02, 0.14, fx + 0.024, 1.32, fz0 + 0.2, 0x58c8ff); }));
+    frD.push(opener("the fridge's door", [LX + FD2, 0, fz1], { axis: 'y', angle: -1.8 }, () => { doorSlab(fzm, fz1); k.box(0.04, 0.7, 0.025, fx + 0.03, 1.05, fzm + 0.05, 0x7a7d80);
       note('DINNER AT 2. NAN GETS HANGRY AT 2:01', 0.38, 0.2, fx, 1.6, fzm + 0.24, R2, '#fff3c0', '#c8102e', 40, '#c8102e');
       note("SOPHIE: BOXING DAY BRUNCH WITH THE GIRLS, 11AM (BOTTOMLESS. OBVIOUSLY.)", 0.36, 0.15, fx, 1.35, fzm + 0.244, R2, '#e0f0ff', '#1a3a8a', 30);
       note("TOMMY: NO 'SYNERGY' AT THE DINNER TABLE", 0.34, 0.12, fx, 1.05, fzm + 0.24, R2, '#ffe6f0', '#6a1a4a', 30);
@@ -934,8 +944,10 @@ export function buildSandyBay(scene, sel = {}) {
       note('CHARLI: YES, YOU LITERALLY SAID THAT', 0.34, 0.12, fx, 0.55, fzm + 0.24, R2, '#fff', '#8a1aa0', 30);
       for (const [dz, y, c] of [[0.35, 1.75, 0xc8102e], [-0.35, 1.5, 0x1e88e5], [0.35, 1.2, 0xffd84a], [-0.35, 0.95, 0x4caf50], [0.35, 0.7, 0xff7a00]]) k.box(0.02, 0.05, 0.05, fx + 0.005, y, fzm + dz, c);
       for (const [dz, y, c] of [[0.35, 1.75, 0xc8102e], [0.15, 1.5, 0x1e88e5], [0.35, 1.2, 0xffd84a], [0.15, 0.95, 0x4caf50], [0.35, 0.7, 0xff7a00]]) k.box(0.02, 0.05, 0.05, fx + 0.005, y, fzm + dz, c);
-      k.box(0.008, 0.11, 0.16, fx + 0.002, 0.42, fzm + 0.24, 0x7aa0c8); });
+      k.box(0.008, 0.11, 0.16, fx + 0.002, 0.42, fzm + 0.24, 0x7aa0c8); }));
     FRIDGE = { x: fx + 0.35, z: fzm };
+    // (its front: the two doors' faces, facing +x; magnets put on it should ride on the doors: doors[0] the freezer's, doors[1] the fridge's)
+    AN.fridgeFront = aP({ x: LX + FD2 + 0.03, cx: LX + FD2 + 0.03, cy: FH / 2, cz: fzm, z0: fz0, z1: fz1, y0: 0.08, y1: FH - 0.04, w: fz1 - fz0, h: FH - 0.12, nx: 1, nz: 0, ux: 0, uz: 1, doors: frD.filter(Boolean).map(d => d.group) });
     F.downlight(k, (XC0 + XC1) / 2, IH, LAR.z1 + 0.6); F.downlight(k, (XC0 + XC1) / 2, IH, FRZ0 + 0.45);
     // THE ISLAND: dark woodgrain, LANDSCAPE (its length along x, parallel to the back wall) between the fridge and the oven
     // tower, its far end (toward the oven) ROUNDED, a deep overhang along the front for the FOUR TALL DARK GREY STOOLS; on
@@ -1282,6 +1294,23 @@ export function buildSandyBay(scene, sel = {}) {
     { x0: DRIVE.xb, x1: PLOT.x1 - 0.4, z0: L.HEDGE.z1, z1: HZ0 }];
   // the doors you can open (the sheds', the drinks fridge's) and the drinks in the fridge (see sandybay_garden.js)
   GD.wireDoors(room, doors); GD.batchOpeners(scene, doors); room.fixedSpawns = fixedSpawns;
+  // ANCHORS for the little details: where things are, so they needn't be found from the surface map. Doors: x, z the
+  // opening's middle (in the wall), in = the way into the home, y the floor inside, yOut outside. Windows: c the middle of
+  // the glass, n into the room. Roof: lines as pairs of points. Lamps: y the shade's top (bulb inside it)
+  { const fdw = FD.x1 - FD.x0, lw = DOOR - 0.05;
+    AN.frontDoor = { x: (FD.x0 + FD.x1) / 2, z: HZ1 - WT / 2, w: fdw, nx: 0, nz: 1, inX: 0, inZ: -1, y: FL, yOut: FL - 0.02, found: true, open: true,
+      letterbox: { x: FD.x1 - 0.04, y: FL + 0.27, z: HZ1 + 0.005 + lw * 0.7, nx: -1, nz: 0 }, hall: { x: (FD.x0 + FD.x1) / 2, y: FL, z: HZ1 - WT - 0.4 } };
+    AN.backDoor = { x: (BKD.x0 + BKD.x1) / 2, z: HZ0 + WT / 2, w: BKD.x1 - BKD.x0, nx: 0, nz: -1, inX: 0, inZ: 1, y: FL, yOut: FL, found: true, open: true, letterbox: null };
+    AN.frenchDoors = { x: HX1 - WT / 2, z: (FRD.z0 + FRD.z1) / 2, w: FRD.z1 - FRD.z0, nx: 1, nz: 0, inX: -1, inZ: 0, y: FL, yOut: FL - 0.02 };
+    const ov = 0.35, xa = HX0 - ov, xb = HX1 + ov, za = HZ0 - ov, zb = HZ1 + ov, zc = (HZ0 + HZ1) / 2, hd = (zb - za) / 2, ye = EAVE - ov * PITCH, yr = ye + hd * PITCH, rxa = xa + hd;
+    const p3 = (x, y, z) => ({ x, y, z });
+    AN.roof = { ridges: [[p3(rxa, yr, zc), p3(xb, yr, zc)]], hips: [[p3(xa, ye, za), p3(rxa, yr, zc)], [p3(xa, ye, zb), p3(rxa, yr, zc)]],
+      eaves: [[p3(xa, ye, zb), p3(xb, ye, zb)], [p3(xa, ye, za), p3(xb, ye, za)], [p3(xa, ye, za), p3(xa, ye, zb)]], gutters: [[p3(xa, ye - 0.06, zb + 0.05), p3(xb, ye - 0.06, zb + 0.05)], [p3(xa, ye - 0.06, za - 0.05), p3(xb, ye - 0.06, za - 0.05)]],
+      gable: [[p3(xb, ye, za), p3(xb, yr, zc)], [p3(xb, ye, zb), p3(xb, yr, zc)]] };
+    // the neighbours' front gardens (Nan's own row, and the home behind): clear grass for a snowman or such
+    for (const h of resort.homes || []) { if (h.model !== 'sonataN') continue; const hx = MODELS[h.model].L / 2;
+      for (const lx of [-hx + 1.4, hx - 1.4]) { const [x, , z] = homePoint(h, lx, 0, 3.05 + 1.9); if (!k.blockers.some(b => !b.soft && x > b.x0 - 0.5 && x < b.x1 + 0.5 && z > b.z0 - 0.5 && z < b.z1 + 0.5)) AN.neighbourSpots.push({ x, y: room.floorAt ? room.floorAt(x, z) || 0 : 0, z, faceYaw: h.ry || 0 }); } } }
+  room.anchors = AN;
   room.lawn = FLING ? XLAWN : LAWN;
   if (FLING) room.flingLane = { x0: LANE.x0, z0: LANE.z, x1: LANE.x1, z1: LANE.z, w: 3.0 };      // (Fling: from the back of the run-up, by the sheds, to the far end: about 30 m)
   room.gardenStart = { x: LAWN.x0 + 0.5, z: (LAWN.z0 + LAWN.z1) / 2, yaw: -Math.PI / 2 };      // the lawn's left-hand end (by the sheds), flinging down its length; the queue lines up behind toward the house

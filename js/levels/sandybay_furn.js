@@ -213,6 +213,7 @@ export function sideTable(k, x, z, { r = 0.26, h = 0.56 } = {}) {
 }
 // a table lamp: ceramic base, oatmeal drum shade, a glow
 export function tableLamp(k, x, y, z, { base = 0x5a6a70, shade = 0xe8dfcf } = {}) {
+  { const o = { x, y: y + 0.53, z, kind: 'table', y0: y, bulb: { x, y: y + 0.38, z }, shadeR: 0.15 }; (k.lampA = k.lampA || []).push(o); (k.anchorPts = k.anchorPts || []).push(o); }      // (room.anchors.lamps: y = the shade's top)
   k.parts.push(part(sph(0.09, 12, 8), base, [x, y + 0.118, z], [0, 0, 0], [1, 1.2, 1])); k.cyl(0.01, 0.01, 0.18, x, y + 0.28, z, CHROME, 5);
   k.parts.push(part(new THREE.CylinderGeometry(0.15, 0.17, 0.2, 18, 1, true), shade, [x, y + 0.43, z]));                     // the shade (open top and bottom: the bulb's glow shows)
   for (const yy of [0.33, 0.53]) k.parts.push(part(new THREE.TorusGeometry(yy < 0.4 ? 0.17 : 0.15, 0.005, 4, 18).rotateX(Math.PI / 2), new THREE.Color(shade).multiplyScalar(0.85).getHex(), [x, y + yy, z]));   // its trims
@@ -232,6 +233,7 @@ export function globePendant(k, x, z, top, y) {
 }
 // a slim white panel radiator on a wall (axis 'x' = along x at z = c, d = the room's side)
 export function radiator(k, axis, c, a, w, d, { y = 0.42, h = 0.5 } = {}) {
+  { const o = axis === 'x' ? { x: a, y, z: c + d * 0.06, nx: 0, nz: d, ux: 1, uz: 0 } : { x: c + d * 0.06, y, z: a, nx: d, nz: 0, ux: 0, uz: 1 }; Object.assign(o, { w, h, top: y + h / 2 }); (k.radA = k.radA || []).push(o); (k.anchorPts = k.anchorPts || []).push(o); }      // (room.anchors.radiators)
   const B = (ww, hh, t, aa, yy, off, col) => axis === 'x' ? k.box(ww, hh, t, aa, yy, c + d * off, col) : k.box(t, hh, ww, c + d * off, yy, aa, col);
   B(w, h, 0.06, a, y, 0.06, 0xf4f4f2); for (let i = 1; i < Math.round(w / 0.08); i++) B(0.006, h - 0.04, 0.005, a - w / 2 + i * 0.08, y, 0.092, 0xdcdcd8);
   B(0.03, 0.06, 0.03, a + w / 2 + 0.02, y - h / 2 - 0.02, 0.05, CHROME);
