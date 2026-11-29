@@ -198,19 +198,27 @@ export function buildHouse(C) {
     for (const s of [-1, 1]) { k.box(len + 0.05, 0.2, 0.04, xm - s * (x1 - x0) / 4, (y + top) / 2 - 0.08, z + 0.3, BARGE, { rot: [0, 0, s * ang] }); k.box(len + 0.05, 0.03, 0.3, xm - s * (x1 - x0) / 4, (y + top) / 2 + 0.03, z + 0.16, 0x5a3a2a, { rot: [0, 0, s * ang] }); }
   };
   const rendMat = new THREE.MeshLambertMaterial({ map: (() => { const t = REND.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })(), side: THREE.DoubleSide });
+  // (each roof's ridge and its gutter lines are noted for the little details: room.anchors)
+  out.ridges = []; out.eaves = [];
+  const HR = (o) => { const r = hipRoof(Q, k, roofMat, o); const { x0, x1, z0, z1, y } = o, alongX = o.axis ? o.axis === 'x' : x1 - x0 >= z1 - z0, hw = (alongX ? z1 - z0 : x1 - x0) / 2, E2 = (e) => ((o.ends || {})[e] || 'hip') === 'hip';
+    if (alongX) out.ridges.push({ a: [E2('x0') ? x0 + hw : x0, r.top, (z0 + z1) / 2], b: [E2('x1') ? x1 - hw : x1, r.top, (z0 + z1) / 2] }); else out.ridges.push({ a: [(x0 + x1) / 2, r.top, E2('z0') ? z0 + hw : z0], b: [(x0 + x1) / 2, r.top, E2('z1') ? z1 - hw : z1] });
+    const ed = o.edges || { x0: true, x1: true, z0: true, z1: true }, gy = y - 0.1;
+    if (ed.z0) out.eaves.push({ a: [x0, gy, z0 - 0.07], b: [x1, gy, z0 - 0.07], out: [0, -1] }); if (ed.z1) out.eaves.push({ a: [x0, gy, z1 + 0.07], b: [x1, gy, z1 + 0.07], out: [0, 1] });
+    if (ed.x0) out.eaves.push({ a: [x0 - 0.07, gy, z0], b: [x0 - 0.07, gy, z1], out: [-1, 0] }); if (ed.x1) out.eaves.push({ a: [x1 + 0.07, gy, z0], b: [x1 + 0.07, gy, z1], out: [1, 0] });
+    return r; };
   // the main roof over the bedrooms, en-suite, hall and bathroom: hipped at the back, a GABLE to the street
-  const R1 = hipRoof(Q, k, roofMat, { x0: XKE - 0.3, x1: E + 0.35, z0: ZN - 0.35, z1: ZF + 0.3, y: EAVE, p: P, ov: 0.35, axis: 'z', ends: { z1: 'open' }, edges: { x0: false, x1: true, z0: true, z1: false } });
+  const R1 = HR({ x0: XKE - 0.3, x1: E + 0.35, z0: ZN - 0.35, z1: ZF + 0.3, y: EAVE, p: P, ov: 0.35, axis: 'z', ends: { z1: 'open' }, edges: { x0: false, x1: true, z0: true, z1: false } });
   gable(XKE - 0.3, E + 0.35, ZF, EAVE, R1.top, rendMat, XHW - WT / 2, E + WT / 2);
   // the living room: a lower gable, set back
-  const R2 = hipRoof(Q, k, roofMat, { x0: LW - 0.35, x1: XKE + 0.05, z0: ZS - 0.2, z1: ZLF + 0.3, y: EAVE, p: P, ov: 0.35, axis: 'z', ends: { z1: 'open' }, edges: { x0: true, x1: false, z0: false, z1: false } });
+  const R2 = HR({ x0: LW - 0.35, x1: XKE + 0.05, z0: ZS - 0.2, z1: ZLF + 0.3, y: EAVE, p: P, ov: 0.35, axis: 'z', ends: { z1: 'open' }, edges: { x0: true, x1: false, z0: false, z1: false } });
   gable(LW - 0.35, XKE + 0.05, ZLF, EAVE, R2.top, rendMat, LW - WT / 2, XHW - 0.05);
   // the back: the box room / washer / kitchen block, the kitchen's back, the office (all hipped)
-  hipRoof(Q, k, roofMat, { x0: W - 0.35, x1: XKE + 0.1, z0: ZDU - 0.1, z1: ZS + 0.35, y: EAVE, p: P, ov: 0.35, axis: 'x', edges: { x0: true, x1: false, z0: false, z1: false } });
-  hipRoof(Q, k, roofMat, { x0: XDK - 0.1, x1: XKE + 0.1, z0: ZN - 0.35, z1: ZDU + 0.4, y: EAVE, p: P, ov: 0.35, axis: 'x', ends: { x0: 'open' }, edges: { x0: false, x1: false, z0: true, z1: false } });
-  hipRoof(Q, k, roofMat, { x0: W - 0.35, x1: LW + 0.3, z0: ZS - 0.3, z1: ZST + 0.35, y: EAVE, p: P, ov: 0.35, axis: 'z', ends: { z0: 'open' }, edges: { x0: true, x1: false, z0: false, z1: true } });
+  HR({ x0: W - 0.35, x1: XKE + 0.1, z0: ZDU - 0.1, z1: ZS + 0.35, y: EAVE, p: P, ov: 0.35, axis: 'x', edges: { x0: true, x1: false, z0: false, z1: false } });
+  HR({ x0: XDK - 0.1, x1: XKE + 0.1, z0: ZN - 0.35, z1: ZDU + 0.4, y: EAVE, p: P, ov: 0.35, axis: 'x', ends: { x0: 'open' }, edges: { x0: false, x1: false, z0: true, z1: false } });
+  HR({ x0: W - 0.35, x1: LW + 0.3, z0: ZS - 0.3, z1: ZST + 0.35, y: EAVE, p: P, ov: 0.35, axis: 'z', ends: { z0: 'open' }, edges: { x0: true, x1: false, z0: false, z1: true } });
   out.roofTop = R1.top; out.R1 = R1;
   // soffits/eaves under the gables' overhang, the TV aerial, white downpipes
-  { const cx = 1.6, cz = -6.5, top = R1.top; k.cyl(0.02, 0.02, 1.6, cx, top + 0.6, cz, 0x9a9a9a, 6); for (let i = 0; i < 7; i++) k.box(0.012, 0.012, 0.55 - i * 0.05, cx + 0.05 + i * 0.07, top + 1.3, cz, 0x9a9a9a); k.box(0.5, 0.015, 0.015, cx + 0.25, top + 1.3, cz, 0x9a9a9a); }
+  { const cx = 1.6, cz = -6.5, top = R1.top; out.aerial = { x: cx, y: top + 1.3, z: cz }; k.cyl(0.02, 0.02, 1.6, cx, top + 0.6, cz, 0x9a9a9a, 6); for (let i = 0; i < 7; i++) k.box(0.012, 0.012, 0.55 - i * 0.05, cx + 0.05 + i * 0.07, top + 1.3, cz, 0x9a9a9a); k.box(0.5, 0.015, 0.015, cx + 0.25, top + 1.3, cz, 0x9a9a9a); }
   for (const [x, z] of [[E + 0.17, ZN + 0.25], [E + 0.17, ZF - 0.3], [XHW - 0.18, ZLF + 0.15], [W - 0.17, ZST - 0.3], [-0.5, ZN - 0.17]]) { k.cyl(0.035, 0.035, EAVE - 0.15, x, (EAVE - 0.15) / 2, z, 0xf2f2f0, 8); k.box(0.12, 0.08, 0.12, x, 0.04, z, 0x6a6a6a); }
 
   // ======================================================== THE PORCH (open, a little pitched roof, a sunburst gable on white posts)

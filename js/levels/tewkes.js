@@ -337,6 +337,23 @@ export function buildTewkesRoad(scene) {
     for (const b of H.doorBlocks || []) sp(b);
     room.nav = new NavGrid(room); room.blockers.push(...(H.doorBlocks || [])); const tsp = room.nav.sampleSpots(160).filter(q => room.inRoam(q.x, q.y)); room.tommySpots = (tsp.length >= 6 ? tsp : room.nav.sampleSpots(400).filter(q => room.inRoam(q.x, q.y))).slice(0, 40);
     room.scale = SC; G.scale = SC; room.world = world; }
+  // ---- ANCHORS for the little details (js/xmas/details*.js): named places, all in world coordinates (after the 1.1 scale)
+  { const P = (x, y, z) => ({ x: x * SC, y, z: z * SC }), seg = (r) => ({ a: P(...r.a), b: P(...r.b), out: r.out ? { x: r.out[0], z: r.out[1] } : undefined }), wp = (o) => { o.updateWorldMatrix(true, false); return new THREE.Vector3().setFromMatrixPosition(o.matrixWorld); };
+    const st = RM.sinkTap, ct = RM.coffee, A = room.anchors = {};
+    A.curtains = (RM.curtains || []).map(c => { const p = wp(c.mesh); return { mesh: c.mesh, x: p.x, y: p.y, z: p.z, w: c.w * SC, h: c.h }; });      // (each hangs from its top: sway mesh.rotation)
+    if (st) { const sp2 = P(...st.spout); A.sinkTap = { cx: st.cx * SC, cz: st.cz * SC, x0: (st.cx - st.rx) * SC, x1: (st.cx + st.rx) * SC, z0: (st.cz - st.rz) * SC, z1: (st.cz + st.rz) * SC, y: st.bowlY, top: st.top, bowlY: st.bowlY, tap: P(...st.tap), spout: { ...sp2, floorY: st.bowlY } }; }
+    if (ct) A.coffeeTable = { x0: ct.x0 * SC, x1: ct.x1 * SC, z0: ct.z0 * SC, z1: ct.z1 * SC, y: ct.y, cx: (ct.x0 + ct.x1) / 2 * SC, cz: (ct.z0 + ct.z1) / 2 * SC };
+    { const fc = (D.front.a0 + D.front.a1) / 2; A.frontDoor = { x: fc * SC, z: ZF * SC, w: (D.front.a1 - D.front.a0) * SC, nx: 0, nz: 1, inX: 0, inZ: -1, y: 0, yOut: H.frontStep ? H.frontStep.h : 0, found: true, letterbox: P(fc, 1.0, ZF + 0.05) }; }
+    { const bc = (D.back.a0 + D.back.a1) / 2; A.backDoor = { x: bc * SC, z: ZN * SC, w: (D.back.a1 - D.back.a0) * SC, nx: 0, nz: -1, inX: 0, inZ: 1, y: 0, yOut: DECKH, found: true }; }
+    const INSIDE = { liv: -1, bath: -1, study: -1, sink: 1, ens: 1, nan: 1, bed2: -1 };      // (which side of each window's plane is the room)
+    A.windows = Object.entries(WIN).map(([name, o]) => { const s2 = INSIDE[name] ?? 1, m = (o.a0 + o.a1) / 2, c = o.ax === 'x' ? P(m, (o.y0 + o.y1) / 2, o.c) : P(o.c, (o.y0 + o.y1) / 2, m);
+      return { name, c, w: (o.a1 - o.a0) * SC, h: o.y1 - o.y0, y0: o.y0, y1: o.y1, u: o.ax === 'x' ? { x: 1, z: 0 } : { x: 0, z: 1 }, n: o.ax === 'x' ? { x: 0, z: s2 } : { x: s2, z: 0 } }; });      // (n points into the room)
+    A.chimneys = []; A.aerial = H.aerial ? P(H.aerial.x, H.aerial.y, H.aerial.z) : null;
+    A.ridges = (H.ridges || []).map(seg); A.eaves = (H.eaves || []).map(seg);      // (the gutters: a and b at the gutter's height, out = which way is outside)
+    A.radiators = (H.wallItems || []).filter(w => w.name === 'radiator').map(w => { const m = (w.a0 + w.a1) / 2, f = w.f + w.dir * 0.08; return { ...(w.ax === 'x' ? P(m, (w.y0 + w.y1) / 2, f) : P(f, (w.y0 + w.y1) / 2, m)), w: (w.a1 - w.a0) * SC, y0: w.y0, y1: w.y1, n: w.ax === 'x' ? { x: 0, z: w.dir } : { x: w.dir, z: 0 } }; });
+    A.deck = { hangs: (G.hangs || []).map(h => P(...h)), x0: XDK * SC, x1: 0.04 * SC, z0: ZPN * SC, z1: ZN * SC, y: DECKH };
+    A.neighbourGardens = [[-14, -13], [-11.5, -11], [-16, -14.5], [12, -13], [15.5, -11.5], [13.5, -14.8]].map(([x, z]) => P(x, 0, z)).filter(p => !(room.flingLane && p.z > room.flingLane.z0 - 1.6 && p.z < room.flingLane.z0 + 1.6 && p.x > 0));
+    A.kettle = RM.kettleMesh ? looseList.find(e => e.mesh === RM.kettleMesh) || null : null; }
   room.loose = looseList;
   wireDoors(room, [...(H.doors || []), ...(RM.doors || []), ...(G.doors || [])]);
   for (const d of room.doors) if (!(d instanceof CabDoor) && !(d instanceof SlideDrawer) && !(d instanceof LidHinge)) d.group.traverse(o => { if (o.isMesh) o.frustumCulled = false; });      // (the big doors: never culled once they swing)
