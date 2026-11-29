@@ -140,7 +140,7 @@ export class SurfaceMap {
     const ok = this.cells(x, z, w + margin * 2, d + margin * 2, ry, (i) => {
       if (Math.abs(this.top[i] - y) > tol || this.wall[i]) return false;
       if (this.above[i] - y < h) return false;
-      if (!allowUsed && this.used[i]) return false;
+      if (!allowUsed && this.used[i] && !(opts.allowSoft && this.used[i] === 1)) return false;      // (allowSoft: a flat thing may go where a door swings over, never in a keep-clear box)
     });
     return ok ? y : null;
   }
@@ -179,7 +179,7 @@ export class SurfaceMap {
       const px = hit.x + tx * u, pz = hit.z + tz * u;
       for (const yy of [y0, (y0 + y1) / 2, y1]) { const w = this.wallRay(px + hit.nx * 0.3, yy, pz + hit.nz * 0.3, -hit.nx, -hit.nz, 0.6); if (!w || w.see || Math.abs(w.d - 0.3) > 0.012) return false; }
       for (const dd of [-0.03, 0.01]) { const i = this.idx(px + hit.nx * dd, pz + hit.nz * dd); if (i >= 0 && this.used[i] === 2) return false; }      // (a keep-clear box at the wall itself)
-      for (let dd = this.cell; dd <= depth; dd += this.cell) { const i = this.idx(px + hit.nx * dd, pz + hit.nz * dd); if (i < 0) return false; if (this.top[i] > y0 - 0.02 && this.top[i] < y1) return false; if (this.used[i] === 2) return false; }
+      for (let dd = this.cell; dd <= depth; dd += this.cell) { const i = this.idx(px + hit.nx * dd, pz + hit.nz * dd); if (i < 0) return false; if (this.top[i] > y0 - 0.02 && this.top[i] < y1) return false; if (this.used[i] === 2 || (this.wall[i] && this.top[i] > y0 - 0.02)) return false; }      // (nothing tall stood in front: a hung thing mustn't end up behind a cupboard)
     }
     return true;
   }

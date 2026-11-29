@@ -433,14 +433,18 @@ function doormats(D) {
     const has = D.place === 'sandybay';      // (Sandy Bay's front mat already says WIPE YOUR FEET, MICHAEL)
     if (found) mat(found.x, found.z, found.y + 0.0005, ry, 'OH NO,\nNOT YOU AGAIN', 0.66, 0.4, true);
     else if (!has) { const sp = M.place(ox, oz, 0.72, 0.44, 0.03, { rad: 0.3, ry, floorOnly: false, tol: 0.006 }); if (sp) mat(sp.x, sp.z, sp.y, ry, 'NAN\'S HOUSE\nSHOES OFF · HUGS ON'); } }
-  // the back door, the French doors / garden room doors: one each, outside them, if there's flat floor
-  const outsideDoors = (D.room.doors || []).filter(d => /garden room|french|back/i.test(d.name || '') && d.group);
+  // the back door, the French doors / garden room doors: one each, on the floor outside (from the level's door anchors when it
+  // gives them); a mat may lie where a door swings over it (it's flat), never in a keep-clear box
   const texts = ['WIPE YOUR PAWS,\nTEDDY', 'COME IN, THE\nKETTLE\'S ON', 'GO AWAY\n(UNLESS YOU\'VE GOT CHOCOLATE)'];
-  const spots = outsideDoors.map(d => worldPos(d.group, new THREE.Vector3()));
-  if (!spots.length && D.room.zones && D.room.zones.deck && D.place === 'sandybay') { const dz = D.room.zones.deck, lz = D.room.zones.lounge; if (lz) spots.push(new THREE.Vector3(lz.x1 + 0.5, 0, (lz.z0 + lz.z1) / 2 + 1.2)); const kz = D.room.zones.kitchen; if (kz) spots.push(new THREE.Vector3(kz.x0 + 1.25, 0, kz.z0 - 0.5)); }
+  const AD = D.room.anchors ? [D.room.anchors.frenchDoors, D.room.anchors.backDoor].filter(d => d && isFinite(d.x) && isFinite(d.inX)) : [];
   let ti = 0;
-  for (const p of spots.slice(0, 2)) { if (D.room.indoors(p.x, p.z)) { let best = null; for (const [dx, dz] of [[0.6, 0], [-0.6, 0], [0, 0.6], [0, -0.6]]) if (!D.room.indoors(p.x + dx, p.z + dz)) best = [dx, dz]; if (!best) continue; p.x += best[0]; p.z += best[1]; }
-    const ry = Math.random() < 0.5 ? 0 : Math.PI / 2, sp = M.place(p.x, p.z, 0.7, 0.42, 0.03, { rad: 0.5, ry, turns: true, tol: 0.006 }); if (sp) mat(sp.x, sp.z, sp.y, sp.ry, texts[ti++ % texts.length]); }
+  for (const d of AD) { const ry = Math.atan2(-d.inX, -d.inZ), x = d.x - d.inX * 0.5, z = d.z - d.inZ * 0.5;
+    const sp = M.place(x, z, 0.7, 0.42, 0.03, { rad: 0.35, ry, tol: 0.008, allowSoft: true, anySide: true, inside: (xx, zz) => !D.room.indoors(xx, zz) }); if (sp) mat(sp.x, sp.z, sp.y, ry, texts[ti++ % texts.length]); }
+  if (!AD.length) {
+    const outsideDoors = (D.room.doors || []).filter(d => /garden room|french|back/i.test(d.name || '') && d.group);
+    const spots = outsideDoors.map(d => worldPos(d.group, new THREE.Vector3()));
+    for (const p of spots.slice(0, 2)) { if (D.room.indoors(p.x, p.z)) { let best = null; for (const [dx, dz] of [[0.6, 0], [-0.6, 0], [0, 0.6], [0, -0.6]]) if (!D.room.indoors(p.x + dx, p.z + dz)) best = [dx, dz]; if (!best) continue; p.x += best[0]; p.z += best[1]; }
+      const ry = Math.random() < 0.5 ? 0 : Math.PI / 2, sp = M.place(p.x, p.z, 0.7, 0.42, 0.03, { rad: 0.5, ry, turns: true, tol: 0.006, allowSoft: true }); if (sp) mat(sp.x, sp.z, sp.y, sp.ry, texts[ti++ % texts.length]); } }
   return n ? true : 'no floor at the doors';
 }
 

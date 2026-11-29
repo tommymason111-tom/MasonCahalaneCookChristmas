@@ -127,14 +127,15 @@ export function buildMore1(D, run) {
     for (let i = 0; i < 4; i++) b.box(0.05, 0.016, 0.022, -0.03 + (i % 2) * 0.05, 0.012 + Math.floor(i / 2) * 0.016, -0.02 + (i % 2) * 0.03, 0x2a5ac8, [0, i, 0]);      // the Bounties (blue), at the bottom
     const lab = textCard(D, 'Celebrations · only Bounty left', { w: 192, h: 64, bg: '#ffffff', fg: '#6a2a9a', font: 'bold 22px Arial' }); b.print(lab, 0.12, 0.04, [0, 0.07, 0.096]);
   });
-  run('M12', 'the advent calendar, every door open', () => { for (const z of [A.kitchen, A.lounge, A.hall, A.dining].filter(Boolean)) for (const dy of [1.45, 1.6, 1.3]) { const fy = floorY(D, z[0], z[1]), Y = fy + dy;      // (a solid bit of wall: never glass, a fly screen or a keep-clear box)
-    for (const w of wallsAround(D, z[0], Y, z[1], 4).sort((a, b) => a.d - b.d)) { for (const off of [0, 0.4, -0.4, 0.8, -0.8]) { const tx = -w.nz, tz = w.nx, h = D.map.wallRay(w.x + tx * off + w.nx * 0.3, Y, w.z + tz * off + w.nz * 0.3, -w.nx, -w.nz, 0.8); if (!h || !D.map.wallClear(h, 0.18, Y - 0.25, Y + 0.25, 0.06)) continue;
+  run('M12', 'the advent calendar, every door open', () => { const RZ = D.room.zones || {}, rooms = ['kitchen', 'dining', 'lounge'].map(k => RZ[k]).filter(Boolean), inRoom = (x, z) => rooms.some(q => x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1) && !inBath(D, x, z);
+    for (const z of [A.kitchen, A.dining, A.lounge].filter(Boolean)) for (const dy of [1.45, 1.6, 1.3]) { /* (kitchen, then the dining room, then the lounge: never a bathroom) */ const fy = floorY(D, z[0], z[1]), Y = fy + dy;      // (a solid bit of wall: never glass, a fly screen or a keep-clear box)
+    for (const w of wallsAround(D, z[0], Y, z[1], 4).sort((a, b) => a.d - b.d)) { for (const off of [0, 0.4, -0.4, 0.8, -0.8]) { const tx = -w.nz, tz = w.nx, h = D.map.wallRay(w.x + tx * off + w.nx * 0.3, Y, w.z + tz * off + w.nz * 0.3, -w.nx, -w.nz, 0.8); if (!h || !inRoom(h.x + h.nx * 0.3, h.z + h.nz * 0.3) || !D.map.wallClear(h, 0.18, Y - 0.25, Y + 0.25, 0.6)) continue;
       const art = print(D, 192, 256, (g, W, H) => { g.fillStyle = '#1a2a5a'; g.fillRect(0, 0, W, H); g.fillStyle = '#fff'; for (let i = 0; i < 40; i++) { g.beginPath(); g.arc((i * 47) % W, (i * 31) % H, 1.5, 0, TAU); g.fill(); } g.fillStyle = '#ffd84a'; g.font = 'bold 18px Georgia'; g.textAlign = 'center'; g.fillText('Advent', W / 2, 22);
         for (let i = 0; i < 24; i++) { const x = 14 + (i % 5) * 34, y = 34 + Math.floor(i / 5) * 42; g.fillStyle = '#2a1a0a'; g.fillRect(x, y, 26, 32); g.fillStyle = ['#c8102e', '#ffd84a', '#3aa04a'][i % 3]; g.beginPath(); g.arc(x + 13, y + 16, 6, 0, TAU); g.fill(); } });
       const b = D.builder(); b.box(0.24, 0.32, 0.006, 0, 0, 0.003, 0x1a2a5a); b.print(art, 0.235, 0.315, [0, 0, 0.0065]);
       for (let i = 0; i < 24; i++) { const x = -0.12 + (14 + (i % 5) * 34 + 13) / 192 * 0.235 - 0.0013, y = 0.1575 - (34 + Math.floor(i / 5) * 42 + 16) / 256 * 0.315; b.box(0.0012, 0.04, 0.032, x - 0.017, y, 0.022, 0xd8c8a8, [0, 0.4, 0]); }      // the doors, all open
       b.cyl(0.002, 0.002, 0.02, 0, 0.17, 0.01, 0x888888, 4, [Math.PI / 2, 0, 0]);
-      put(D, b, h.x, Y, h.z, Math.atan2(h.nx, h.nz)); D.map.mark(h.x, h.z, 0.3, 0.12, Math.atan2(h.nx, h.nz), 2); return true; } } }
+      put(D, b, h.x, Y, h.z, Math.atan2(h.nx, h.nz)); D.map.mark(h.x, h.z, 0.3, 0.12, Math.atan2(h.nx, h.nz), 2); D.advent = { x: h.x, y: Y, z: h.z, nx: h.nx, nz: h.nz }; return true; } } }
     return 'no clear wall'; });
   P('M13', 'the turkey carcass on the carving board', [A.kc, A.island], 0.42, 0.3, 0.16, { anywhere: false, lo: 0.8, hi: 1.1 }, (b) => {
     b.box(0.42, 0.025, 0.3, 0, 0.0125, 0, 0x9a6a3a); b.box(0.38, 0.004, 0.012, 0, 0.026, 0.13, 0x7a4a22);
