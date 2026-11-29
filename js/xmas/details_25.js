@@ -40,7 +40,7 @@ export function build25(D, run) {
 // ---------------------------------------------------------------- shared little bits
 export function floorY(D, x, z) { return (D.room.floorAt ? D.room.floorAt(x, z) : 0) || 0; }
 export function put(D, b, x, y, z, ry = 0) { b.out(x, y, z, ry); D.statics.add(b); if (!D.lastPos) D.lastPos = [x, y, z]; }
-export function obj(D, b, x, y, z, ry = 0) { if (!D.lastPos) D.lastPos = [x, y, z]; const g = b.mesh(D.atlas); g.position.set(x, y, z); g.rotation.y = ry; D.scene.add(g); return g; }
+export function obj(D, b, x, y, z, ry = 0, far = 10) { if (!D.lastPos) D.lastPos = [x, y, z]; const g = b.mesh(D.atlas); g.position.set(x, y, z); g.rotation.y = ry; D.scene.add(g); if (far) D.culls.push({ o: g, r2: far * far, ind: D.room.indoors(x, z) }); return g; }      // (a little thing: not drawn from further than far metres)
 export function toast(D, msg, s = 4) { const h = D.game.hud; if (h && h.toast) h.toast(msg, s); }
 export function who(D, id) { return (D.game.cast || []).find(c => c.id === id) || null; }
 // printed things: a rect in the atlas drawn by fn(g, w, h)

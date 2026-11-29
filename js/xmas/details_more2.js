@@ -104,17 +104,21 @@ export function buildMore2(D, run) {
     const loop = D.loop('tap'); let on = 0; const P = new THREE.Vector3(sp.x, bot, sp.z);
     D.tick((dt) => { if (on > 0) { on -= dt; stream.visible = true; tex.offset.y -= dt * 3; loop.set(0.25, P); if (Math.random() < dt * 30) D.puffs.emit(sp.x + (Math.random() - 0.5) * 0.04, bot + 0.01, sp.z + (Math.random() - 0.5) * 0.04, { vy: 0.15, life: 0.3, s0: 0.006, s1: 0.012, a: 0.4, color: 0xe8f4ff }); if (on <= 0) stream.visible = false; } else loop.set(0, P); }, P, 8);
     D.taps.add({ pos: new THREE.Vector3(sp.x, (top + bot) / 2, sp.z), r: 0.12, onTap: () => { on = on > 0 ? 0 : 6; if (on) toast(D, '🚰 The tap runs. (Paul: "Don\'t force it!")', 2); } }); return true; });
-  run('M48', 'baubles that swing and tinkle', () => { const T = D.room.tree; if (!T) return 'no tree'; const fy = floorY(D, T.x, T.z), list = [];
-    // hung on the outside of the tree: each found by walking in from outside to the first branch
+  run('M48', 'baubles that swing and tinkle', () => { const T = D.room.tree; if (!T) return 'no tree'; const fy = floorY(D, T.x, T.z), list = [], tIn = D.room.indoors(T.x, T.z);
+    // hung on the outside of the tree: each found by walking in from outside to the first branch; all seven in one draw
     for (let i = 0; i < 7; i++) { const a = i / 7 * TAU + 0.4, y = fy + 0.7 + (i % 3) * 0.35; let r = null; for (let d = 1.1; d > 0.12; d -= 0.02) { const i2 = D.map.idx(T.x + Math.cos(a) * d, T.z + Math.sin(a) * d); if (i2 >= 0 && D.map.top[i2] > y - 0.05 && D.map.top[i2] < y + 1.5 && !D.map.isFloor(i2)) { r = d; break; } }
-      if (r == null || D.room.indoors(T.x + Math.cos(a) * (r + 0.02), T.z + Math.sin(a) * (r + 0.02)) !== D.room.indoors(T.x, T.z)) continue; const piv = new THREE.Group(); piv.position.set(T.x + Math.cos(a) * (r + 0.02), y + 0.05, T.z + Math.sin(a) * (r + 0.02)); D.scene.add(piv);
-      const col = [0xc8102e, 0xd4af37, 0xc0c8d0, 0x1e4ea8][i % 4]; const bl = new THREE.Mesh(new THREE.SphereGeometry(0.03, 14, 10), new THREE.MeshPhongMaterial({ color: col, shininess: 120, specular: 0xffffff })); bl.position.y = -0.06; piv.add(bl);
-      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.01, 6), new THREE.MeshLambertMaterial({ color: 0xd4af37 })); cap.position.y = -0.028; piv.add(cap); const th = new THREE.Mesh(new THREE.CylinderGeometry(0.0007, 0.0007, 0.025, 3), new THREE.MeshBasicMaterial({ color: 0xd4af37 })); th.position.y = -0.0115; piv.add(th);
-      piv.traverse(o => { o.userData.details = true; }); list.push({ piv, a: 0, v: 0, cool: 0 }); }
+      if (r == null) continue; const px = T.x + Math.cos(a) * (r + 0.02), pz = T.z + Math.sin(a) * (r + 0.02); if (D.room.indoors(px, pz) !== tIn) continue;
+      list.push({ p: new THREE.Vector3(px, y + 0.05, pz), col: [0xc8102e, 0xd4af37, 0xc0c8d0, 0x1e4ea8][i % 4], a: 0, v: 0, cool: 0 }); }
     if (!list.length) return 'no branches to hang them on';
+    const parts = [new THREE.SphereGeometry(0.03, 14, 10).translate(0, -0.06, 0), new THREE.CylinderGeometry(0.007, 0.007, 0.01, 6).translate(0, -0.028, 0), new THREE.CylinderGeometry(0.0007, 0.0007, 0.025, 3).translate(0, -0.0115, 0)].map(g => g.toNonIndexed());
+    const geo = new THREE.BufferGeometry(); for (const k of ['position', 'normal']) { let n = 0; for (const g of parts) n += g.attributes[k].array.length; const A2 = new Float32Array(n); let o = 0; for (const g of parts) { A2.set(g.attributes[k].array, o); o += g.attributes[k].array.length; } geo.setAttribute(k, new THREE.BufferAttribute(A2, 3)); }
+    const im = new THREE.InstancedMesh(geo, new THREE.MeshPhongMaterial({ shininess: 120, specular: 0xffffff }), list.length); im.userData.details = true; im.frustumCulled = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); D.scene.add(im);
+    list.forEach((b, k) => im.setColorAt(k, new THREE.Color(b.col)));
+    const o = new THREE.Object3D();
     D.tick((dt) => { const ps = [D.player.head, ...(D.game.cast || []).map(c => c.rag.root)]; const td = D.game.teddy; if (td) ps.push({ x: td.x, z: td.z });
-      for (const b of list) { b.cool -= dt; for (const p of ps) { const d = Math.hypot(p.x - b.piv.position.x, p.z - b.piv.position.z); if (d < 0.45 && b.cool <= 0) { b.v += 3; b.cool = 1.2; D.snd('tinkle', b.piv.position, 0.4); } }
-        b.v += -b.a * 30 * dt; b.v *= Math.exp(-dt * 1.4); b.a += b.v * dt; b.piv.rotation.z = b.a; b.piv.rotation.x = b.a * 0.5; } }, new THREE.Vector3(T.x, fy + 1, T.z), 10); return true; });
+      list.forEach((b, k) => { b.cool -= dt; for (const p of ps) { const d = Math.hypot(p.x - b.p.x, p.z - b.p.z); if (d < 0.45 && b.cool <= 0) { b.v += 3; b.cool = 1.2; D.snd('tinkle', b.p, 0.4); } }
+        b.v += -b.a * 30 * dt; b.v *= Math.exp(-dt * 1.4); b.a += b.v * dt; o.position.copy(b.p); o.rotation.set(b.a * 0.5, 0, b.a); o.updateMatrix(); im.setMatrixAt(k, o.matrix); });
+      im.instanceMatrix.needsUpdate = true; }, new THREE.Vector3(T.x, fy + 1, T.z), 10); return true; });
   run('M49', 'doors creaking as they swing', () => { const ds = (D.room.doors || []).filter(d => (d.h || 2) > 1.5 && d.group && !/fridge/i.test(d.name || '')); if (!ds.length) return 'no doors';
     const last = new Map(), cool = new Map(); D.tick((dt) => { for (const d of ds) { const a = d.angle ?? 0, p = last.get(d) ?? a; last.set(d, a); const v = Math.abs(a - p) / Math.max(dt, 1e-3); const c = (cool.get(d) || 0) - dt; cool.set(d, c);
       if (v > 0.6 && c <= 0) { cool.set(d, 1.1); D.snd('creak', worldPos(d.group, _v), /grandad|shed|garden/i.test(d.name || '') ? 0.6 : 0.35); } } }); return true; });

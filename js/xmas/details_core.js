@@ -258,11 +258,11 @@ export class Builder {
 }
 const clean = (g) => { g = g.index ? g.toNonIndexed() : g; for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); return g; };
 
-// the static detail meshes: everything put down that never moves, merged by material in 16 m patches
+// the static detail meshes: everything put down that never moves, merged by material (one mesh each for the whole plot)
 export class Statics {
   constructor(scene, atlas) { this.scene = scene; this.atlas = atlas; this.cells = new Map(); this.meshes = []; }
   add(b) {
-    const key = (g) => { g.computeBoundingBox(); const c = g.boundingBox.getCenter(_p); return Math.floor(c.x / 16) + ',' + Math.floor(c.z / 16); };      // (16 m blocks: few draws, still culled when behind you)
+    const key = (g) => { g.computeBoundingBox(); const c = g.boundingBox.getCenter(_p); return 'all'; };      // (one block for the whole plot: they're light, three draws beat dozens)
     for (const [list, kind] of [[b.vc, 'vc'], [b.tx, 'tx'], [b.gl, 'gl']]) for (const g of list) { const k = kind + ':' + key(g); (this.cells.get(k) || this.cells.set(k, []).get(k)).push(g); }
     b.vc = []; b.tx = []; b.gl = [];
   }

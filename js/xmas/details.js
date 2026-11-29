@@ -19,7 +19,7 @@ import { buildMore1 } from './details_more1.js';
 import { buildMore2 } from './details_more2.js';
 import { buildMore3 } from './details_more3.js';
 // (released in batches: the first twenty-five, then the hundred more in three parts)
-const MODULES = [['25', build25], ['25b', build25b], ['more1', buildMore1], ['more2', buildMore2]];
+const MODULES = [['25', build25], ['25b', build25b], ['more1', buildMore1], ['more2', buildMore2], ['more3', buildMore3]];
 export const LATER = { more1: buildMore1, more2: buildMore2, more3: buildMore3 };
 
 export function initDetails(game) {
@@ -29,7 +29,7 @@ export function initDetails(game) {
   const D = {
     THREE, game, room, scene, player, place: room.placeId || 'sandybay', S: room.scale || 1, t: 0,
     snd, loop, westminster, westminsterQ, carriageChime, churchBells, tvBabble, rng,
-    skipped: [], placed: [], list: [], ups: [], cam: new THREE.Vector3(), camDir: new THREE.Vector3(),
+    skipped: [], placed: [], list: [], ups: [], culls: [], cam: new THREE.Vector3(), camDir: new THREE.Vector3(),
     note(id, name, ok, why) { (ok ? this.placed : this.skipped).push(ok ? id + ' ' + name : id + ' ' + name + ': ' + why); },
     // a function to run every frame while the camera's within r of pos (or always, with no pos)
     tick(fn, pos = null, r = 12) { const u = { fn, pos, r, on: !pos, id: this.cur }; this.ups.push(u); return u; },
@@ -88,7 +88,9 @@ export function initDetails(game) {
       if (!D.done) { work(D.t < 1.5 ? 2 : 6); }
       D.t += dt;
       const cam = room.camera || game.camera; if (cam) { cam.getWorldPosition(D.cam); cam.getWorldDirection(D.camDir); }
-      if ((chk -= dt) <= 0) { chk = 0.25; for (const u of D.ups) if (u.pos) u.on = D.cam.distanceToSquared(u.pos) < u.r * u.r; }
+      if ((chk -= dt) <= 0) { chk = 0.25; for (const u of D.ups) if (u.pos) u.on = D.cam.distanceToSquared(u.pos) < u.r * u.r;
+        const ci = room.indoors ? room.indoors(D.cam.x, D.cam.z) : true;
+        for (const c of D.culls) { const d2 = D.cam.distanceToSquared(c.o.position), v = d2 < (c.ind === ci ? c.r2 : 16); if (c.o.visible !== v) c.o.visible = v; } }      // (the other side of a wall: only close up, through a window)      // (small things far away aren't drawn: distance culling, not less detail)
       const prof = window.__detProf;
       for (const u of D.ups) if (u.on) { const tq = prof ? performance.now() : 0; try { u.fn(dt); if (prof) { const k = u.id || '?'; prof[k] = (prof[k] || 0) + performance.now() - tq; } } catch (e) { console.warn('details tick', e); u.on = false; u.pos = u.pos || D.cam.clone().setY(-999); } }
       D.puffs.update(dt, D.wind); D.motes.update(dt, D.wind);
