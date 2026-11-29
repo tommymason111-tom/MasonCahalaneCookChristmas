@@ -16,7 +16,9 @@ Every update bumps the version (like Ronnie Simulator).
 - **To bump:**
   1. Edit `GAME_VERSION` in `js/xmas/menu.js`, add its time to `GAME_WHEN` and its notes to the top of `GAME_UPDATES`
      (shown under the settings cog on the title screen).
-  2. Run `python3 tools/stamp.py`. This writes `version.json` and the `?v=` cache-busters in `index.html`.
+  2. Run `python3 tools/stamp.py`. This writes `version.json` and the `?v=` cache-busters in `index.html` (each file's
+     `?v=` is its own content hash, so only changed files are re-downloaded; `sw.js` keeps the fingerprinted scripts and
+     the pinned CDN libraries cached on the device).
 - Every page load checks `version.json` and reloads itself into a newer version, so players are moved onto it as soon
   as they open the game.
 
