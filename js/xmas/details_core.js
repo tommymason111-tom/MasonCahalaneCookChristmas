@@ -269,6 +269,8 @@ const clean = (g) => { g = g.index ? g.toNonIndexed() : g; for (const k of Objec
 export class Statics {
   constructor(scene, atlas) { this.scene = scene; this.atlas = atlas; this.cells = new Map(); this.meshes = []; }
   add(b) {
+    // (each detail's own box, so food can keep clear of it: feednan.js reads statics.boxes)
+    { const bx = new THREE.Box3(); for (const g of [...b.vc, ...b.tx, ...b.gl]) { if (!g.boundingBox) g.computeBoundingBox(); bx.union(g.boundingBox); } if (!bx.isEmpty()) (this.boxes || (this.boxes = [])).push(bx); }
     const key = (g) => { g.computeBoundingBox(); const c = g.boundingBox.getCenter(_p); return 'all'; };      // (one block for the whole plot: they're light, three draws beat dozens)
     for (const [list, kind] of [[b.vc, 'vc'], [b.tx, 'tx'], [b.gl, 'gl']]) for (const g of list) { const k = kind + ':' + key(g); (this.cells.get(k) || this.cells.set(k, []).get(k)).push(g); }
     b.vc = []; b.tx = []; b.gl = [];

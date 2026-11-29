@@ -29,24 +29,25 @@ import { HABITS } from './habits.js';
 import { Character } from '../character.js';
 
 // ---------------------------------------------------------------- the numbers
-// The meter runs 0 (full and happy: you win) .. 1 (full hangry). With nothing fed it fills from the start to full in
-// about 70 s (a 6 s grace, then faster and faster), quicker while someone's distracting you and a little quicker after
-// every distraction. (2.15.0's was about 109 s to fail: too slow. The one before was about 40 s: too hard.)
+// The meter runs 0 (full and happy: you win) .. 1 (full hangry). She starts properly hungry (0.75); each right thing
+// knocks off 0.18, so it takes about 8-10 of them, over 3-4 minutes at a good pace (one every 20 s or so). Slower than
+// one every half a minute or so and she gets the better of you. With nothing fed she's at meltdown in about a minute.
+// (2.22: it was three things and done. Too easy.)
 export const HANGRY_TUNING = {
-  start: 0.5,            // where the meter starts
+  start: 0.75,           // where the meter starts
   graceStart: 6,         // seconds before it starts to rise
-  secsToFill0: 165,      // at the start, an empty meter would fill in this many seconds...
-  secsToFill1: 90,       // ...and after rampSecs, in this many
-  rampSecs: 120,
-  dzRate: 1.2,           // while a distraction's on, it rises this much faster
-  perDz: 0.05,           // and every distraction you've had adds this much to the rate for good (they pile on)
-  dropWanted: 0.3,       // what she asked for knocks this much off
+  secsToFill0: 240,      // at the start, an empty meter would fill in this many seconds...
+  secsToFill1: 180,      // ...and after rampSecs, in this many
+  rampSecs: 180,
+  dzRate: 1.1,           // while a distraction's on, it rises this much faster
+  perDz: 0,              // (every distraction adding to the rate for good: off, it snowballed)
+  dropWanted: 0.18,      // what she asked for knocks this much off
   wrongUp: 0.08,         // anything else puts it UP this much
   meltdown: 8,           // at full hangry: this many seconds to get her what she wants before she has to have a sit down
-  minWanted: 2,          // there are always at least this many of what she wants about the house
-  dzFirst: 16,           // the first distraction, this many seconds in...
-  dzEvery0: 30,          // ...then every 30 s...
-  dzEvery1: 15,          // ...coming down to every 15 s
+  minWanted: 1,          // (what she wants is put out fresh when she asks for it: feednan.js pickWant)
+  dzFirst: 18,           // the first distraction, this many seconds in...
+  dzEvery0: 20,          // ...then one about every 20 s (18-22)...
+  dzEvery1: 18,          // ...a touch quicker late on (16-20)
   dzRampSecs: 150,
   // (NanHunger in games.js, the old background hunger, reads these too)
   dropSweet: 0.28, dropOther: 0.15,
@@ -237,11 +238,46 @@ export function checkSpot(room, p, r = 0.04, why = null) {
 export function cleanSpawns(room) {
   const sp = room.spawns; if (!sp || !sp.length || room.__nhClean) return { kept: sp ? sp.length : 0, moved: 0, dropped: 0 };
   let moved = 0, dropped = 0; const out = [], log = [];
-  for (const p of sp) { if (!sensibleSpot(room, p)) { dropped++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), 'not a food place', zoneAt(room, p.x, p.z)]); continue; }
+  for (const p of sp) { if (room.stash && Math.hypot(room.stash.x - p.x, room.stash.z - p.z) < 0.4) { dropped++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), "Nan's tin: Quality Street only"]); continue; }
+    if (!sensibleSpot(room, p)) { dropped++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), 'not a food place', zoneAt(room, p.x, p.z)]); continue; }
     const why = {}, q = checkSpot(room, p, 0.04, why); if (!q) { dropped++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), why.r, zoneAt(room, p.x, p.z)]); continue; } if (q !== p) { moved++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), 'moved:' + why.r]); p.copy(q); } out.push(p); }
   if (out.length >= 6) { sp.length = 0; sp.push(...out); } else dropped = 0;      // (never leave a house with nowhere for food at all)
   room.__nhClean = { kept: out.length, moved, dropped, log };
   return room.__nhClean;
+}
+// ---------------------------------------------------------------- food never in or on anything else
+// Every bit of food put down has its own room: its ball (radius) plus 2.5 cm clear of every other bit of food, every
+// loose prop (a mug, a frame, a chocolate box...) and every little detail (details.js). Any spawn that would land in one
+// is nudged across the same surface to a clear spot, or else put on another free spawn spot. Thrown things aren't touched.
+const GAP = 0.025, _bb = new THREE.Box3(), _q3 = new THREE.Vector3(); let keepSpawn = false;      // (keepSpawn: this one stays even if it's crowded: its spot was cleared for it)
+function looseBox(e) { if (!e.mesh) return null; if (!e.heldBy && e._nhBox && e._nhAt && e.mesh.position.equals(e._nhAt)) return e._nhBox; e.mesh.updateMatrixWorld(true); e._nhBox = (e._nhBox || new THREE.Box3()).setFromObject(e.mesh); e._nhAt = (e._nhAt || new THREE.Vector3()).copy(e.mesh.position); return e._nhBox; }
+export function spotBlocked(game, p, r, self = null, food = true) {
+  if (food) for (const it of game.items.items) { if (it === self || it.dead || it.heldBy) continue; const d = r + it.radius + GAP; if (it.pos.distanceToSquared(p) < d * d) return 'food'; }
+  // (a box under it counts too: dropped on to a remote or a chopping board, it'd land on it)
+  const near = (b) => { _q3.copy(p); if (p.y > b.max.y && p.y - b.max.y < 0.35) _q3.y = b.max.y; return b.distanceToPoint(_q3) < r + GAP; };
+  for (const e of (game.loose && game.loose.list) || game.room.loose || []) { if (e.heldBy || (game.loose && game.loose.held === e)) continue; const b = looseBox(e); if (b && !b.isEmpty() && near(b)) return 'prop'; }
+  const D = globalThis.XM && globalThis.XM.details, st = D && (D.statics || (D.D && D.D.statics)), bx = st && st.boxes; if (bx) for (const b of bx) if (near(b)) return 'detail';
+  return null;
+}
+export function guardSpawns(game) {
+  const items = game.items, room = game.room; if (items.__nhGuard) return; items.__nhGuard = true;
+  const orig = items.spawn.bind(items);
+  items.spawn = (type, pos, vel = null, v = null) => {
+    const it = orig(type, pos, vel, v); if (vel || !it || game.__nhNoGuard) return it;
+    it.nhSpot = room.spawns && room.spawns.includes(pos) ? pos : null; it.nhFromY = it.pos.y;      // (where it was put: if it ends up well below that, the spot's no good: rescueFood)
+    const r = it.radius; if (!spotBlocked(game, it.pos, r, it)) return it;
+    const p0 = it.pos.clone(), top0 = restTop(room, p0.x, p0.y, p0.z);
+    for (let d = 0.04; d <= 0.5; d += 0.04) for (let a = 0; a < 16; a++) {
+      const x = p0.x + Math.cos((a + d * 7) / 16 * Math.PI * 2) * d, z = p0.z + Math.sin((a + d * 7) / 16 * Math.PI * 2) * d;
+      if (Math.abs(restTop(room, x, p0.y, z) - top0) > 0.02) continue;                                     // (still on the same table / shelf)
+      let edge = false; for (const [ox, oz] of [[r, 0], [-r, 0], [0, r], [0, -r]]) if (Math.abs(restTop(room, x + ox, p0.y, z + oz) - top0) > 0.02) { edge = true; break; } if (edge) continue;
+      _bb.min.set(x, p0.y, z); if (insideAt(room, x, Math.max(p0.y, top0 + r), z, r) || spotBlocked(game, _bb.min, r, it)) continue;
+      it.pos.set(x, p0.y, z); it.prev.copy(it.pos); return it; }
+    for (let k = 0; k < 16 && room.spawns && room.spawns.length; k++) { const s = items.freeSpawn(); if (!spotBlocked(game, s, r, it)) { it.pos.copy(s); it.prev.copy(s); return it; } }
+    // nowhere clear just now (every spot's taken): it waits and tries again later, rather than landing on something
+    if (!keepSpawn) { items.remove(it); items.queueRespawn(type, 12); }
+    return it;
+  };
 }
 // near one of the level's own fixed spots (the fridge's shelves, the chocolate tin): those are always fine
 function atFixed(room, p) {
@@ -263,6 +299,9 @@ export function rescueFood(game, dt) {
   const items = game.items, room = game.room; if (!room.spawns || !room.spawns.length) return 0;
   let n = 0;
   for (let i = items.items.length - 1; i >= 0; i--) { const it = items.items[i]; if (it.dead || it.heldBy || !it.resting || it.def.prop) continue;
+    // put on a spot that turned out not to hold anything (it fell through to the floor): that spot's dropped, and it's put elsewhere
+    if (it.nhFromY != null && it.age < 10 && !it.thrownByPlayer && it.pos.y < it.nhFromY - 0.3) { const sp = room.spawns, k = it.nhSpot ? sp.indexOf(it.nhSpot) : -1; if (k >= 0 && sp.length > 6) sp.splice(k, 1); it.nhFromY = null;
+      const type = it.type; items.remove(it); items.spawn(type, items.freeSpawn()); n++; continue; }
     if (itemReachable(room, it)) continue;
     const type = it.type; items.remove(it); items.spawn(type, items.freeSpawn()); n++; }
   return n;
@@ -288,7 +327,7 @@ const MOVES = {
     aimMix(r, 'uArmL', 0.15, -0.85, 0.5, k); aimMix(r, 'lArmL', -0.7, 0.05 + pat, 0.7, k); aimMix(r, 'uArmR', -0.15, -0.85, 0.5, k); aimMix(r, 'lArmR', 0.7, 0.05, 0.7, k);
     chestTurn(r, _X, -0.06 * k); head(c, 0, -0.18 * k, 0.12 * k); } },
   // PECKISH
-  nh_tap: { dur: 4.5, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e, tap = Math.max(0, Math.sin(t * 9));
+  nh_tap: { dur: 4.5, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e, tap = Math.max(0, Math.sin(t * 9));
     folded(r, k * 0.8); if (!c.seated) { aimMix(r, 'uLegR', -0.05, -1, 0.12, k); aimMix(r, 'lLegR', 0, -1, 0.02 + 0.32 * tap, k); }
     head(c, 0.15 * k, 0.12 * k, 0.15 * k); } },
   nh_watch: { dur: 4, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e, tp = Math.max(0, Math.sin(t * 10)) * band(u, 0.35, 0.7);
@@ -297,7 +336,7 @@ const MOVES = {
   nh_tummy: { dur: 4.5, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e, a = t * 5;
     aimMix(r, 'uArmR', -0.15, -0.82, 0.45, k); aimMix(r, 'lArmR', 0.6 + 0.16 * Math.cos(a), 0.05 + 0.14 * Math.sin(a), 0.72, k); aimMix(r, 'uArmL', 0.15, -0.85, 0.4, k); aimMix(r, 'lArmL', -0.55, -0.15, 0.75, k);
     chestTurn(r, _X, 0.1 * k); head(c, 0, 0.35 * k); } },
-  nh_peer: { dur: 5, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e;
+  nh_peer: { dur: 5, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e;
     aimMix(r, 'uArmR', -0.4, 0.35, 0.8, k); aimMix(r, 'lArmR', 0.75, 0.55, 0.25, k); chestTurn(r, _X, 0.22 * k); chestTurn(r, _Y, Math.sin(t * 1.6) * 0.25 * k);
     aimMix(r, 'uArmL', 0.3, -0.9, 0.15, k); head(c, Math.sin(t * 1.6) * 0.55 * k, 0.15 * k); } },
   nh_lookround: { dur: 4, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e, s = Math.sin(u * Math.PI * 2);
@@ -310,30 +349,30 @@ const MOVES = {
   nh_finger: { dur: 3.6, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e, w = Math.sin(t * 12);
     aimMix(r, 'uArmR', -0.3, 0.2, 1, k); aimMix(r, 'lArmR', -0.05 + w * 0.35, 0.8, 0.5, k); aimMix(r, 'uArmL', 0.62, -0.62, -0.12, k); aimMix(r, 'lArmL', -0.55, -0.35, 0.25, k);
     chestTurn(r, _X, 0.08 * k); head(c, w * 0.08 * k, 0.05 * k, -w * 0.05 * k); } },
-  nh_stomp: { dur: 3.6, stand: true, pose(c, r, u, e, t, h) { const k = band(u, 0.06, 0.94) * e, ph = Math.sin(t * 8), L = Math.max(0, ph), R = Math.max(0, -ph);
+  nh_stomp: { dur: 3.6, sit: true, pose(c, r, u, e, t, h) { const k = band(u, 0.06, 0.94) * e, ph = Math.sin(t * 8), L = Math.max(0, ph), R = Math.max(0, -ph);
     if (!c.seated) { aimMix(r, 'uLegL', 0.05, -0.85, 0.55 * L, k); aimMix(r, 'lLegL', 0, -1, -0.1 * L, k); aimMix(r, 'uLegR', -0.05, -0.85, 0.55 * R, k); aimMix(r, 'lLegR', 0, -1, -0.1 * R, k); }
     aimMix(r, 'uArmL', 0.3, -1, 0.05, k); aimMix(r, 'lArmL', 0.1, -1, 0.15 + 0.2 * L, k); aimMix(r, 'uArmR', -0.3, -1, 0.05, k); aimMix(r, 'lArmR', -0.1, -1, 0.15 + 0.2 * R, k);
     const s = ph > 0 ? 1 : -1; if (h.s !== s && u > 0.1 && u < 0.9) { h.s = s; h.stomps = (h.stomps || 0) + 1; c.nhStomp = (c.nhStomp || 0) + 1; }
     head(c, 0, 0.2 * k, Math.sin(t * 8) * 0.08 * k); } },
-  nh_hips: { dur: 4, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e; onHips(r, k); chestTurn(r, _X, 0.12 * k); head(c, 0, 0.1 * k, 0.22 * k); } },
+  nh_hips: { dur: 4, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e; onHips(r, k); chestTurn(r, _X, 0.12 * k); head(c, 0, 0.1 * k, 0.22 * k); } },
   nh_fan: { dur: 4, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e, f = Math.sin(t * 15);
     aimMix(r, 'uArmR', -0.3, -0.15, 0.7, k); aimMix(r, 'lArmR', 0.25 + f * 0.45, 0.85, 0.25, k); aimMix(r, 'uArmL', 0.4, -0.85, 0.2, k);
     chestTurn(r, _X, -0.1 * k); head(c, -0.15 * k, -0.3 * k); } },
   nh_sulk: { dur: 6, sit: true, stand: false, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e; folded(r, k); chestTurn(r, _X, 0.14 * k); chestTurn(r, _Y, 0.25 * k); head(c, 0.95 * k, 0.22 * k, 0.1 * k); } },
-  nh_bang: { dur: 3.6, pose(c, r, u, e, t, h) { const k = band(u, 0.08, 0.92) * e, ph = (t * 2.6) % 1, hit = ph < 0.5 ? ph / 0.5 : 1 - (ph - 0.5) / 0.5;
+  nh_bang: { dur: 3.6, sit: true, pose(c, r, u, e, t, h) { const k = band(u, 0.08, 0.92) * e, ph = (t * 2.6) % 1, hit = ph < 0.5 ? ph / 0.5 : 1 - (ph - 0.5) / 0.5;
     aimMix(r, 'uArmR', -0.2, -0.35, 0.9, k); aimMix(r, 'lArmR', 0, 0.55 - 1.3 * hit, 0.8, k); aimMix(r, 'uArmL', 0.62, -0.62, -0.12, k); aimMix(r, 'lArmL', -0.55, -0.35, 0.25, k);
     chestTurn(r, _X, 0.18 * k); const down = hit > 0.9 ? 1 : 0; if (down && !h.dn && u > 0.08 && u < 0.92) { c.nhBang = (c.nhBang || 0) + 1; } h.dn = down; head(c, 0, 0.3 * k); } },
   // MELTDOWN
-  nh_wobble: { dur: 4.5, pose(c, r, u, e, t) { const k = band(u, 0.06, 0.94) * e, s = Math.sin(t * 3.2);
+  nh_wobble: { dur: 4.5, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.06, 0.94) * e, s = Math.sin(t * 3.2);
     chestTurn(r, _Z, s * 0.26 * k); if (!c.seated) pelvisTurn(r, _Z, -s * 0.1 * k); aimMix(r, 'uArmL', 1, 0.15 + 0.3 * s, 0.1, k); aimMix(r, 'lArmL', 1, 0.3 - 0.4 * s, 0.2, k);
     aimMix(r, 'uArmR', -1, 0.15 - 0.3 * s, 0.1, k); aimMix(r, 'lArmR', -1, 0.3 + 0.4 * s, 0.2, k); head(c, 0, -0.1 * k, -s * 0.3 * k); } },
   nh_faint: { dur: 6, sit: true, stand: false, pose(c, r, u, e, t) { const k = band(u, 0.06, 0.94) * e, fl = band(u, 0.2, 0.9);
     aimMix(r, 'uArmR', -0.25, 0.55, 0.55, k); aimMix(r, 'lArmR', 0.7, 0.62, -0.2, k); aimMix(r, 'uArmL', 0.75, -0.55 - 0.2 * fl, 0.05, k); aimMix(r, 'lArmL', 0.6, -0.8, 0.1, k);
     chestTurn(r, _X, -0.38 * k * fl - 0.05 * k); chestTurn(r, _Z, -0.12 * k * fl); head(c, -0.2 * k, -0.45 * k * fl, 0.35 * k * fl); } },
-  nh_fists: { dur: 4, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e, sh = Math.sin(t * 17) * 0.16;
+  nh_fists: { dur: 4, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e, sh = Math.sin(t * 17) * 0.16;
     aimMix(r, 'uArmL', 0.4, 1, 0.12, k); aimMix(r, 'lArmL', 0.2 + sh, 1, 0.25, k); aimMix(r, 'uArmR', -0.4, 1, 0.12, k); aimMix(r, 'lArmR', -0.2 - sh, 1, 0.25, k);
     chestTurn(r, _X, -0.15 * k); head(c, Math.sin(t * 9) * 0.06 * k, -0.55 * k); } },
-  nh_drama: { dur: 4.5, pose(c, r, u, e, t) { const k = band(u, 0.06, 0.94) * e, wide = band(u, 0.05, 0.42), cheeks = band(u, 0.5, 0.95);
+  nh_drama: { dur: 4.5, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.06, 0.94) * e, wide = band(u, 0.05, 0.42), cheeks = band(u, 0.5, 0.95);
     aimMix(r, 'uArmL', 0.9 * wide + 0.25 * cheeks, 0.5 * wide - 0.3 * cheeks, 0.25 + 0.5 * cheeks, k); aimMix(r, 'lArmL', 0.8 * wide - 0.55 * cheeks, 0.6 * wide + 0.75 * cheeks, 0.3, k);
     aimMix(r, 'uArmR', -0.9 * wide - 0.25 * cheeks, 0.5 * wide - 0.3 * cheeks, 0.25 + 0.5 * cheeks, k); aimMix(r, 'lArmR', -0.8 * wide + 0.55 * cheeks, 0.6 * wide + 0.75 * cheeks, 0.3, k);
     chestTurn(r, _X, -0.2 * wide * k); head(c, Math.sin(t * 7) * 0.2 * cheeks * k, -0.35 * wide * k, Math.sin(t * 5) * 0.15 * k); } },
@@ -422,22 +461,37 @@ body.nh-on #hud-toast { top: max(250px, calc(env(safe-area-inset-top) + 240px)) 
 #nh-dz { position: absolute; inset: 0; pointer-events: auto; display: flex; align-items: flex-end; justify-content: center; padding: calc(env(safe-area-inset-top) + 12px) 12px calc(env(safe-area-inset-bottom) + 12px); box-sizing: border-box;
   background: radial-gradient(120% 90% at 50% 45%, rgba(40,6,20,0.35), rgba(8,4,20,0.78)); }
 @keyframes nhfade { from { opacity: 0; } }
-#nh-dz .cd { position: relative; width: min(440px, 100%); max-height: min(100%, 680px); overflow: auto; box-sizing: border-box; border-radius: 24px; padding: 14px 14px 14px; background: linear-gradient(160deg, #1d2a5e, #11183a 60%, #1b1236);
-  border: 2.5px solid var(--pc, #ffd27a); box-shadow: 0 14px 40px rgba(0,0,0,0.6), 0 0 30px color-mix(in srgb, var(--pc, #ffd27a) 45%, transparent); animation: nhcard 0.42s cubic-bezier(.25,1.5,.45,1); }
-@keyframes nhcard { from { transform: translateY(40px) scale(0.7) rotate(-4deg); } }
-#nh-dz .hd { display: flex; align-items: center; gap: 12px; }
-#nh-dz .pf { flex: none; width: 68px; height: 68px; border-radius: 50%; border: 3px solid var(--pc, #ffd27a); background: #ffd27a center/cover; box-shadow: 0 4px 12px rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; font-size: 36px; overflow: hidden; }
-#nh-dz .pf img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
-#nh-dz .kk { font: 900 10.5px var(--fb); letter-spacing: 0.14em; color: var(--pc, #ffd27a); text-transform: uppercase; }
-#nh-dz h3 { margin: 2px 0 0; font: 900 20px/1.15 var(--fh); }
-#nh-dz .sy { position: relative; margin: 12px 2px 10px; padding: 9px 12px; border-radius: 14px; background: #fff; color: #222; font: 800 14px/1.35 var(--fh); }
-#nh-dz .sy::before { content: ''; position: absolute; left: 26px; top: -9px; border: 9px solid transparent; border-top: 0; border-bottom-color: #fff; }
+#nh-dz .cd { position: relative; width: min(440px, 100%); max-height: min(100%, 700px); overflow: auto; box-sizing: border-box; border-radius: 26px; padding: 0 14px 14px;
+  background: radial-gradient(140% 70% at 50% 0%, color-mix(in srgb, var(--pc, #ffd27a) 34%, #141c44), #121838 55%, #1a1234); border: 3px solid var(--pc, #ffd27a);
+  box-shadow: 0 16px 44px rgba(0,0,0,0.6), 0 0 0 6px color-mix(in srgb, var(--pc, #ffd27a) 22%, transparent), 0 0 36px color-mix(in srgb, var(--pc, #ffd27a) 50%, transparent); animation: nhcard 0.5s cubic-bezier(.2,1.45,.4,1); }
+#nh-dz .cd::before { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: 23px; opacity: 0.55;
+  background: radial-gradient(2px 2px at 12% 18%, #fff, transparent), radial-gradient(1.5px 1.5px at 80% 12%, #fff, transparent), radial-gradient(2px 2px at 64% 30%, #fff8, transparent), radial-gradient(1.5px 1.5px at 30% 8%, #fff9, transparent), radial-gradient(2px 2px at 92% 40%, #fff7, transparent);
+  animation: nhtw 2.4s ease-in-out infinite alternate; }
+@keyframes nhtw { to { opacity: 0.15; transform: translateY(-4px); } }
+@keyframes nhcard { 0% { transform: translateY(70px) scale(0.6) rotate(-6deg); } 70% { transform: translateY(-6px) scale(1.03) rotate(1deg); } }
+#nh-dz .hd { position: relative; display: flex; align-items: center; gap: 12px; margin: 0 -14px; padding: 14px 14px 10px; border-radius: 23px 23px 0 0; background: linear-gradient(180deg, color-mix(in srgb, var(--pc, #ffd27a) 55%, transparent), transparent); }
+#nh-dz .pf { flex: none; width: 92px; height: 92px; border-radius: 50%; border: 4px solid #fff; background: #ffd27a center/cover; box-shadow: 0 0 0 4px var(--pc, #ffd27a), 0 8px 18px rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; font-size: 50px; overflow: hidden; animation: nhpop 0.55s cubic-bezier(.2,1.6,.4,1); }
+@keyframes nhpop { from { transform: scale(0.3) rotate(-20deg); } }
+#nh-dz .pf img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; transform: scale(1.12); }
+#nh-dz .hx { min-width: 0; flex: 1; }
+#nh-dz .kk { display: inline-block; padding: 2px 9px; border-radius: 8px; background: var(--pc, #ffd27a); color: #111; font: 900 11px var(--fb); letter-spacing: 0.12em; text-transform: uppercase; }
+#nh-dz .tk { margin-top: 5px; font: 900 23px/1.08 var(--fh); letter-spacing: 0.01em; text-transform: uppercase; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,0.35), 0 0 16px color-mix(in srgb, var(--pc, #ffd27a) 60%, transparent); }
+#nh-dz .ic { flex: none; width: 62px; height: 62px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 40px; background: rgba(255,255,255,0.14); box-shadow: inset 0 0 0 2px rgba(255,255,255,0.25); animation: nhwig 1.2s ease-in-out infinite; }
+@keyframes nhwig { 0%, 100% { transform: rotate(-8deg) scale(1); } 50% { transform: rotate(8deg) scale(1.08); } }
+#nh-dz .sy { position: relative; margin: 4px 2px 10px; padding: 7px 11px; border-radius: 12px; background: rgba(255,255,255,0.95); color: #222; font: 800 13px/1.3 var(--fh); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#nh-dz .sy::before { content: ''; position: absolute; left: 38px; top: -8px; border: 8px solid transparent; border-top: 0; border-bottom-color: rgba(255,255,255,0.95); }
 #nh-dz .bd { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-#nh-dz .ft { margin-top: 10px; text-align: center; font: 800 12.5px/1.35 var(--fb); color: #cfdaff; }
-#nh-dz .pr { height: 10px; border-radius: 5px; background: rgba(255,255,255,0.15); overflow: hidden; margin-top: 8px; } #nh-dz .pr i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #5ad6ff, #6cf09a); border-radius: 5px; transition: width 0.1s linear; }
-#nh-dz .ok { margin-top: 6px; padding: 12px 26px; border-radius: 999px; border: 0; background: linear-gradient(180deg, #6cf09a, #22a35a); color: #06321a; font: 900 16px var(--fh); box-shadow: 0 6px 16px rgba(0,0,0,0.4); }
+#nh-dz .ft { margin-top: 8px; text-align: center; font: 800 12px/1.3 var(--fb); color: #cfdaff; }
+#nh-dz .pr { position: relative; height: 14px; border-radius: 7px; background: rgba(255,255,255,0.14); overflow: hidden; margin-top: 10px; box-shadow: inset 0 1px 3px rgba(0,0,0,0.4); }
+#nh-dz .pr i { position: relative; display: block; height: 100%; width: 0; border-radius: 7px; background: linear-gradient(90deg, var(--pc, #5ad6ff), #6cf09a); transition: width 0.15s linear; box-shadow: 0 0 10px #6cf09a; overflow: hidden; }
+#nh-dz .pr i::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, rgba(255,255,255,0.22) 0 8px, transparent 8px 16px); }
+#nh-dz .ok { margin-top: 6px; padding: 13px 28px; border-radius: 999px; border: 0; background: linear-gradient(180deg, #6cf09a, #22a35a); color: #06321a; font: 900 17px var(--fh); box-shadow: 0 6px 16px rgba(0,0,0,0.4); }
 #nh-dz .ok[disabled] { opacity: 0.4; }
-#nh-dz .done { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font: 900 30px var(--fh); background: rgba(20,120,60,0.85); border-radius: 22px; animation: nhfade 0.2s; }
+#nh-dz .done { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 23px; background: radial-gradient(circle, rgba(30,160,80,0.82), rgba(10,60,30,0.9)); overflow: hidden; }
+#nh-dz .done b { font: 900 38px var(--fh); color: #fff; padding: 8px 20px; border: 5px solid #fff; border-radius: 16px; transform: rotate(-8deg); text-shadow: 0 3px 0 rgba(0,0,0,0.3); animation: nhstamp 0.45s cubic-bezier(.2,1.6,.4,1); }
+@keyframes nhstamp { from { transform: rotate(-8deg) scale(2.4); } }
+#nh-dz .done i { position: absolute; left: 50%; top: 50%; width: 9px; height: 14px; border-radius: 2px; background: var(--c); animation: nhconf var(--d) cubic-bezier(.15,.6,.3,1) forwards; }
+@keyframes nhconf { to { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0; } }
 #nh-dz .ring { width: 120px; height: 120px; } #nh-dz .ring circle { fill: none; stroke-width: 10; } #nh-dz .ring .bg { stroke: rgba(255,255,255,0.15); } #nh-dz .ring .fg { stroke: #6cf09a; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; }
 #nh-dz .ring text { fill: #fff; font: 900 26px var(--fh); text-anchor: middle; dominant-baseline: central; }
 .nh-shake { animation: nhshake 0.35s; } @keyframes nhshake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
@@ -711,32 +765,34 @@ class Gps {
 // arriving), play their moves, show their card, and you're stood still until it's sorted (the fetch ones: Teddy, the
 // stick: you go and get it, with the GPS). In the headset (no page) the on-screen tasks are a chat you stand and listen to.
 const DZ = {
-  joan: { title: 'Help me with my phone, darling!', kicker: "NAN'S PHONE", task: 'phone', moves: ['nanPhone', 'nh_plead', 'nh_lookround'],
+  joan: { tl: "FIX NAN'S PHONE!", icon: '📱', title: 'Help me with my phone, darling!', kicker: "NAN'S PHONE", task: 'phone', moves: ['nanPhone', 'nh_plead', 'nh_lookround'],
     say: ["It's gone all funny again, darling. I only pressed one button!", 'Tommy usually does this for me. Can you have a look, my love?', "Ooh, it's done the thing again. Can you fix it, sweetheart?"],
     meSay: { tommy: 'Tommy! My favourite helpdesk! It\'s gone funny again.' },
     chat: ['Karen says it\'s "user error". What\'s that, darling?', 'Tommy set it up for me. He\'s ever so clever.', "I don't know what I did. I was only looking at the bingo."], thanks: ['Ooh, you\'re a genius! Just like Tommy.', 'Thank you, darling. I\'ll ring you when it does it again.'] },
-  tommy: { title: "Nan's phone's doing the thing again", kicker: 'TOMMY · THE HELPDESK', task: 'phone', moves: ['scroll', 'scratch', 'nh_plead'],
+  tommy: { tl: "FIX NAN'S PHONE!", icon: '📱', title: "Nan's phone's doing the thing again", kicker: 'TOMMY · THE HELPDESK', task: 'phone', moves: ['scroll', 'scratch', 'nh_plead'],
     say: ["Nan's phone's doing the thing again. You do it, I've done it nine times today!", "Helpdesk's closed for Christmas. You're on Nan's phone duty."], chat: ['Have you tried turning it off and on again?', 'Honestly, I should be charging her for this.'], thanks: ['Legend. Same time tomorrow?', 'Ticket closed. Nice work.'] },
-  lisa: { title: "Teddy's run off!", kicker: "LISA · TEDDY'S MUM", task: 'teddyRun', moves: ['nh_plead', 'teddyCheck', 'point'],
+  lisa: { tl: "FIND TEDDY & CLIP HIS LEAD!", icon: '🦮', title: "Teddy's run off!", kicker: "LISA · TEDDY'S MUM", task: 'teddyRun', moves: ['nh_plead', 'teddyCheck', 'point'],
     say: ["Teddy's run off! Help me find him and put his lead on!", "Where's Teddy gone? TEDDY! Can you find him and clip his lead on?"], chat: ['TEDDY! Come to Mummy!', "He's only little!"], thanks: ['Oh, my baby! Thank you! Come here, Teddy.', "There he is! Who's a naughty boy?"] },
-  michael: { title: "I've dropped my stick!", kicker: "MICHAEL · HIS STICK", task: 'stick', moves: ['point', 'nh_plead', 'scratch'],
+  michael: { tl: "FETCH MICHAEL'S STICK!", icon: '🦯', title: "I've dropped my stick!", kicker: "MICHAEL · HIS STICK", task: 'stick', moves: ['point', 'nh_plead', 'scratch'],
     say: ["I've dropped my stick, can you grab it for me? It's gone over there somewhere.", 'Have you seen my stick? It was here a minute ago.'], chat: ["It's over there, look.", 'Ta. I\'d be lost without it.'], thanks: ['Ta, love. Couldn\'t do without that.', 'Lovely. Cheers, mate.'] },
-  teddy: { title: 'TEDDY!', kicker: 'TEDDY · INCOMING', task: 'knock', moves: [], say: [], thanks: [] },
-  karen: { title: "You've tracked mud in!", kicker: 'KAREN · HER FLOOR', task: 'mud', moves: ['nh_hips', 'point', 'wipe'],
+  teddy: { tl: 'INCOMING POODLE!', icon: '🐩', title: 'TEDDY!', kicker: 'TEDDY · INCOMING', task: 'knock', moves: [], say: [], thanks: [] },
+  karen: { tl: 'MOP UP THE MUD!', icon: '🧽', title: "You've tracked mud in!", kicker: 'KAREN · HER FLOOR', task: 'mud', moves: ['nh_hips', 'point', 'wipe'],
     say: ["You've tracked mud in! Wipe your feet, I've only just done that floor!", 'Look at the state of my floor! Mop that up, quick.'], chat: ["I'm not getting involved. But wipe your feet.", "It's not my house but I've just done it!"], thanks: ['Thank you. Was that so hard?', 'Lovely. See? Spotless.'] },
-  paul: { title: 'Hold this a sec!', kicker: 'PAUL · HANDYMAN', task: 'paul', moves: ['tinker', 'nh_hold', 'deals', 'point'],
+  paul: { tl: 'HOLD THE STRING!', icon: '🧵', title: 'Hold this a sec!', kicker: 'PAUL · HANDYMAN', task: 'paul', moves: ['tinker', 'nh_hold', 'deals', 'point'],
     say: ['Hold this while I fix the telly with a bit of string. Don\'t let go!'], chat: ['Right. Bit of string, bit of tape. Job done.', "Trust me, I've done this before."], thanks: ['There you go. Good as new. Ish.', 'See? Told you. Right every time.'] },
-  charli: { title: 'You HAVE to see my holiday photos', kicker: 'CHARLI · HOLIDAY SNAPS', task: 'photos', moves: ['scroll', 'laugh', 'point'],
+  charli: { tl: 'SWIPE HER HOLIDAY SNAPS!', icon: '🏖️', title: 'You HAVE to see my holiday photos', kicker: 'CHARLI · HOLIDAY SNAPS', task: 'photos', moves: ['scroll', 'laugh', 'point'],
     say: ['You HAVE to see my holiday photos. I literally said we should go there and nobody listened.'], chat: ['I literally said that.', 'Wait, there\'s more.'], thanks: ['See? Literally the best holiday.', "I literally told everyone. Nobody listens."] },
-  sophie: { title: 'Selfie! Get in!', kicker: 'SOPHIE · GROUP CHAT', task: 'selfie', moves: ['selfie', 'wave', 'cheers'],
+  sophie: { tl: 'STRIKE A POSE!', icon: '📸', title: 'Selfie! Get in!', kicker: 'SOPHIE · GROUP CHAT', task: 'selfie', moves: ['selfie', 'wave', 'cheers'],
     say: ['Selfie! Get in, quick, it\'s for the girls\' group chat!', 'Oh my God, get in this selfie! The girls need to see Nan\'s.'], chat: ['Hold on, the light\'s better here.', 'One more!'], thanks: ['Cute! Going straight on the group chat.', 'Love it. You look amazing.'] },
-  jimmy: { title: 'Watch me do this level!', kicker: 'JIMMY · GAMER', task: 'mash', moves: ['handheld', 'clap', 'nh_cheer'],
+  jimmy: { tl: 'MASH A + B!', icon: '🎮', title: 'Watch me do this level!', kicker: 'JIMMY · GAMER', task: 'mash', moves: ['handheld', 'clap', 'nh_cheer'],
     say: ['Watch me do this level! The kids at school can\'t get past it.', 'You have to see this. Help me beat this boss, quick!'], chat: ['Mash it! MASH IT!', 'The kids at school think I\'m a legend.'], thanks: ['GG! Told you.', 'Easy. Legend.'] },
 };
 
 // the phone's problems (Nan's, or Tommy handing you Nan's)
 const PHONE = ['mute', 'bright', 'green', 'ads', 'caps', 'photos'];
 const PHONE_NAN = { mute: "Karen's ringing and I can't hear a thing!", bright: "It's gone all black, darling!", green: "How do I ring Lisa back? There's all these buttons!", ads: "It keeps saying I've won a cruise!", caps: "Why is it SHOUTING at everyone?", photos: "I want to show you my photos and it's gone on the torch!" };
+const PHONE_LINE = { mute: "UNMUTE NAN'S PHONE!", bright: 'TURN THE BRIGHTNESS UP!', green: 'TAP THE GREEN BUTTON!', ads: 'CLOSE ALL 5 ADS!', caps: 'TURN OFF CAPS LOCK!', photos: 'OPEN HER PHOTOS!' };
+const PHONE_ICON = { mute: '🔇', bright: '☀️', green: '📞', ads: '❌', caps: '⇪', photos: '🖼️' };
 const PHONE_TASK = { mute: 'Tap the speaker to turn the sound back on', bright: 'Slide the brightness right up', green: 'Find the GREEN call button', ads: 'Close all five pop-up ads (the ✕s)', caps: 'Turn off CAPS LOCK (the ⇪ key)', photos: "She's on the wrong app: go home (the bar at the bottom) and open Photos" };
 const ADS = [['🎰 BINGO BONANZA! CLAIM NOW', '#ff4fa0'], ['🚢 YOU\'VE WON A CRUISE!*', '#2f7bff'], ['🧶 KNITTING DEALS NEAR YOU', '#9b59ff'], ['🧦 SOCKS 70% OFF', '#ff8a1f'], ['🍫 FREE CHOCOLATE?! (not really)', '#1fbf6a']];
 const BARGAINS = ['48 batteries for a fiver. FORTY-EIGHT.', 'A drill, half price, still in the box. Well, a box.', 'Twelve rolls of parcel tape, ninety-nine p!', 'A sat nav for two quid. It only goes to Clacton.'];
@@ -750,9 +806,10 @@ class Distraction {
   begin() {
     const g = this.g, c = this.c, p = this.p, sp = this.spec; this.task = sp.task;
     if (this.vr && !['teddyRun', 'stick', 'knock'].includes(this.task)) this.task = 'listen';
-    if (this.task === 'paul') { this.task = Math.random() < 0.55 ? 'hold' : 'bargain'; if (this.task === 'bargain') this.spec = { ...sp, title: 'Look at this bargain!', kicker: 'PAUL · BARGAIN HUNTER', say: ['Look at this bargain I got!'] }; }
+    if (this.task === 'paul') { this.task = Math.random() < 0.55 ? 'hold' : 'bargain'; if (this.task === 'bargain') this.spec = { ...sp, tl: 'NOD AT THE BARGAIN!', icon: '🏷️', title: 'Look at this bargain!', kicker: 'PAUL · BARGAIN HUNTER', say: ['Look at this bargain I got!'] }; }
     if (this.task === 'knock') return this.beginKnock();
     if (!c) return false;
+    if (c.id === 'joan') return this.beginNan();
     // into their hands: off whatever they were doing, out of their seat
     const H = this.M.H; if (H) H.stop(c); if (g.life) g.life.release(c); c.seated = false; c.glide = null; c.state = 'idle'; c.stateT = 0; c.path = null; c.chase = null; c.walkGoal = null; c.active = false;
     const from = c.headPos(new THREE.Vector3());
@@ -766,11 +823,20 @@ class Distraction {
     this.introT = 0.7; this.blocks = !['teddyRun', 'stick'].includes(this.task);
     return true;
   }
+  // Nan doesn't get up (she never moves in this game): she calls you from her seat, and the card's her
+  beginNan() {
+    const g = this.g, c = this.c, H = this.M.H; c.habitT = 99;
+    this.lastLine = (this.spec.meSay && this.spec.meSay[g.me]) || pick(this.spec.say); c.say(this.lastLine, 5);
+    g.sfx('attack_in', null, 0.6); g.sfx('notify', null, 0.6); if (H) H.start(c, 'nh_plead');
+    this.introT = 0.5; this.blocks = true; return true;
+  }
   // the card: who, what, and the task (or "on it!" for the fetch ones)
-  card(body = '', foot = '', { ok = null, wide = false } = {}) {
-    const ui = this.M.ui, c = this.c, f = FAMILY[this.id] || {}, sp = this.spec, el = ui.el.dz;
-    el.innerHTML = `<div class="cd" style="--pc:${f.color ? '#' + new THREE.Color(f.color).getHexString() : '#ffd27a'}"><div class="hd"><div class="pf">${this.id === 'teddy' ? '🐩' : faceImg(this.id)}</div><div><div class="kk">${esc(sp.kicker)}</div><h3>${esc(sp.title)}</h3></div></div>
-      ${this.line ? `<div class="sy">${esc(this.line)}</div>` : ''}<div class="bd">${body}</div><div class="ft">${foot}</div>${ok ? `<div class="bd"><button class="ok" data-ok>${esc(ok)}</button></div>` : ''}</div>`;
+  card(body = '', foot = '', { ok = null, task = null, icon = null } = {}) {
+    const ui = this.M.ui, f = FAMILY[this.id] || {}, sp = this.spec, el = ui.el.dz;
+    const pc = this.id === 'teddy' ? '#ff8fb8' : f.color ? '#' + new THREE.Color(f.color).getHexString() : '#ffd27a';
+    const big = task || this.taskLine || sp.tl || sp.title, ic = icon || this.icon || sp.icon || '❗';
+    el.innerHTML = `<div class="cd" style="--pc:${pc}"><div class="hd"><div class="pf">${this.id === 'teddy' ? '🐩' : faceImg(this.id)}</div><div class="hx"><div class="kk">${esc(who(this.id))}</div><div class="tk">${esc(big)}</div></div><div class="ic">${ic}</div></div>
+      ${this.line ? `<div class="sy">${esc(this.line)}</div>` : ''}<div class="bd">${body}</div>${foot ? `<div class="ft">${foot}</div>` : ''}${ok ? `<div class="bd"><button class="ok" data-ok>${esc(ok)}</button></div>` : ''}<div class="pr"><i></i></div></div>`;
     el.hidden = false; this.cardEl = el.querySelector('.cd'); this.busy(true); this.M.hush();
     if (ok) el.querySelector('[data-ok]').onclick = () => this.onOk && this.onOk();
     return el.querySelector('.cd .bd');
@@ -790,7 +856,7 @@ class Distraction {
     if (this.blocks && p.effect) p.effect('frozen', 0.25);      // (you can't get past them till it's sorted)
     if (c) {
       if (c.down) { this.finish(false, 'skip'); return; }
-      c.faceYaw = Math.atan2(p.head.x - c.rag.root.x, p.head.z - c.rag.root.z); c.habitT = 99;
+      if (c.id !== 'joan') c.faceYaw = Math.atan2(p.head.x - c.rag.root.x, p.head.z - c.rag.root.z); c.habitT = 99;
       const H = this.M.H; if (H && !c.habit && this.phase !== 'intro' && this.spec.moves.length && (this.moveT = (this.moveT || 0) - dt) <= 0) { this.moveT = rnd(0.6, 1.6); H.start(c, this.spec.moves[this.moveI++ % this.spec.moves.length]); }
       if ((this.chatT -= dt) <= 0 && this.spec.chat && this.phase === 'task') { this.chatT = rnd(6, 9); this.personSay(pick(this.spec.chat), 3); }
     }
@@ -804,7 +870,9 @@ class Distraction {
   finish(ok, why = '') {
     if (this.phase === 'done' || this.ended) return; this.phase = 'done'; this.doneT = this.cardEl ? 0.9 : 0.1; this.ok = ok;
     const g = this.g, ui = this.M.ui; ui.action(null); ui.banner(null);
-    if (this.cardEl) { const d = document.createElement('div'); d.className = 'done'; d.textContent = ok ? '✅ SORTED!' : why === 'timeout' ? '⌛ Never mind!' : '👋'; this.cardEl.appendChild(d); }
+    if (this.cardEl) { const d = document.createElement('div'); d.className = 'done'; const cols = ['#ff5a6e', '#ffd27a', '#5ad6ff', '#6cf09a', '#ffffff', '#c084fc'];
+      d.innerHTML = `<b>${ok ? 'SORTED! ✔' : why === 'timeout' ? 'NEVER MIND!' : '👋'}</b>` + (ok ? Array.from({ length: 36 }, (_, i) => { const a = Math.random() * Math.PI * 2, r = 90 + Math.random() * 170; return `<i style="--c:${cols[i % cols.length]};--x:${(Math.cos(a) * r).toFixed(0)}px;--y:${(Math.sin(a) * r).toFixed(0)}px;--r:${(Math.random() * 720 - 360).toFixed(0)}deg;--d:${(0.8 + Math.random() * 0.6).toFixed(2)}s"></i>`; }).join('') : '');
+      this.cardEl.appendChild(d); this.setProgress(ok ? 1 : this.progress); this.doneT = 1.1; }
     if (ok) { g.sfx('ding', null, 0.7); g.sfx('coin', null, 0.5); }
     if (this.c && this.spec.thanks.length) this.personSay(ok ? pick(this.spec.thanks) : 'Oh, never mind, I\'ll ask Tommy.', 4);
     if (this.c && ok && this.M.H) this.M.H.start(this.c, 'clap');
@@ -819,7 +887,7 @@ class Distraction {
   }
   // done: they pop back off out of your way (Nan to her seat, everyone else somewhere else in the house), with a puff
   sendAway(c) {
-    const g = this.g, p = this.p; if (c.down || c.rag.mode !== 'anim') return; const H = this.M.H; if (H) H.stop(c);
+    const g = this.g, p = this.p; if (c.id === 'joan' || c.down || c.rag.mode !== 'anim') return;      // (Nan never moved) const H = this.M.H; if (H) H.stop(c);
     const from = c.headPos(new THREE.Vector3()); let to = null;
     if (c.id === 'joan' && this.M.nan.seat) { const s = this.M.nan.seat; c.rag.placeAt(s.x, s.z, s.yaw); c.seated = true; to = true; this.M.nan.want = 'sit'; }
     else { const sp = (g.life && g.life.spots) || []; let best = null, bs = -1;
@@ -846,7 +914,7 @@ const TASKS = {
   // ------------------------------------------------ Nan's phone (and Tommy passing it to you)
   phone: {
     start(dz) {
-      const kind = dz.phoneKind = pick(PHONE), nan = dz.g.who('joan'), sayer = dz.id === 'joan' ? dz.c : nan;
+      const kind = dz.phoneKind = pick(PHONE), nan = dz.g.who('joan'), sayer = dz.id === 'joan' ? dz.c : nan; dz.taskLine = PHONE_LINE[kind]; dz.icon = PHONE_ICON[kind];
       const body = dz.card(`<div class="ph"><div class="sc"><div class="nt"></div><div class="sb"><span>12:41</span><span>📶 🔋</span></div><div class="ap"></div></div></div>`, `📱 ${PHONE_TASK[kind]}`);
       const sc = body.querySelector('.sc'), ap = body.querySelector('.ap'); dz.sayer = sayer;
       const ok = () => { dz.g.sfx('unlock', null, 0.6); setTimeout(() => dz.finish(true), 500); };
@@ -881,15 +949,16 @@ const TASKS = {
     start(dz) {
       const mat = Math.random() < 0.5; dz.line = mat ? "You've tracked mud in! Wipe your feet, I've only just done that floor!" : 'Look at the state of my floor! Mop those footprints up, quick.';
       if (dz.line !== dz.lastLine) dz.personSay(dz.line, 5);
+      dz.taskLine = mat ? 'WIPE YOUR FEET!' : 'MOP UP THE MUD!'; dz.icon = mat ? '👣' : '🧽';
       if (mat) {
-        const body = dz.card(`<div class="nh-mat">WELCOME<i style="left:20%;top:30%">👣</i><i style="left:62%;top:52%">👣</i></div>`, '👣 Rub your feet on the doormat (drag back and forth on it)<div class="pr"><i></i></div>');
+        const body = dz.card(`<div class="nh-mat">WELCOME<i style="left:20%;top:30%">👣</i><i style="left:62%;top:52%">👣</i></div>`, '👣 Rub your feet on the doormat (drag back and forth on it)');
         const mat = body.querySelector('.nh-mat'), prints = mat.querySelectorAll('i'); let rub = 0, last = null;
         const mv = (x) => { if (last != null) { rub += Math.abs(x - last); dz.setProgress(rub / 1400); prints.forEach(p => p.style.opacity = String(1 - Math.min(1, rub / 1400))); if (Math.random() < 0.08) dz.g.sfx('wipe', null, 0.4); if (rub >= 1400 && !dz.okd) { dz.okd = true; dz.finish(true); } } last = x; };
         mat.addEventListener('pointerdown', (e) => { last = e.clientX; mat.setPointerCapture && mat.setPointerCapture(e.pointerId); });
         mat.addEventListener('pointermove', (e) => { if (e.buttons || e.pointerType === 'touch') mv(e.clientX); }); mat.addEventListener('pointerup', () => { last = null; });
       } else {
         const N = 5, spots = Array.from({ length: N }, (_, i) => ({ x: 10 + (i % 3) * 85 + rnd(0, 30), y: 12 + Math.floor(i / 3) * 90 + rnd(0, 40) }));
-        const body = dz.card(`<div class="nh-floor">${spots.map((s, i) => `<button data-s="${i}" style="left:${s.x}px;top:${s.y}px" aria-label="mud"></button>`).join('')}</div>`, '🧽 Tap the muddy footprints to mop them up<div class="pr"><i></i></div>');
+        const body = dz.card(`<div class="nh-floor">${spots.map((s, i) => `<button data-s="${i}" style="left:${s.x}px;top:${s.y}px" aria-label="mud"></button>`).join('')}</div>`, '🧽 Tap the muddy footprints to mop them up');
         let left = N; body.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { b.classList.add('gone'); dz.g.sfx('mop', null, 0.5); dz.setProgress((N - --left) / N); if (left <= 0) dz.finish(true); });
       }
     },
@@ -898,7 +967,7 @@ const TASKS = {
   hold: {
     start(dz) {
       dz.line = "Hold this while I fix the telly with a bit of string. Don't let go!";
-      const body = dz.card(`<div class="nh-tv">📺🧵</div><button class="nh-hold">HOLD IT<br>STILL!</button>`, '✋ Press and HOLD the button for 3 seconds (let go and it slips!)<div class="pr"><i></i></div>');
+      const body = dz.card(`<div class="nh-tv">📺🧵</div><button class="nh-hold">HOLD IT<br>STILL!</button>`, '✋ Press and HOLD the button for 3 seconds (let go and it slips!)');
       const b = body.querySelector('.nh-hold'); dz.held = false; dz.holdT = 0;
       const on = (e) => { e.preventDefault(); dz.held = true; b.classList.add('on'); dz.g.sfx('ratchet', null, 0.4); }, off = () => { if (dz.held && dz.holdT < 3) { dz.personSay(pick(["Oi! I said don't let go!", 'Hold it STILL!']), 4); dz.shake(); } dz.held = false; b.classList.remove('on'); };
       b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off);
@@ -919,7 +988,7 @@ const TASKS = {
       dz.ringEl = body.querySelector('.fg'); dz.ringTx = body.querySelector('text');
     },
     update(dz, dt) {
-      dz.listenT += dt; const f = dz.listenT / dz.listenFor, left = Math.max(0, Math.ceil(dz.listenFor - dz.listenT));
+      dz.listenT += dt; const f = dz.listenT / dz.listenFor; dz.setProgress(f); const left = Math.max(0, Math.ceil(dz.listenFor - dz.listenT));
       if (dz.ringEl) { dz.ringEl.setAttribute('stroke-dashoffset', String(Math.round(314 * (1 - clamp(f, 0, 1))))); if (dz.ringTx.textContent !== String(left)) dz.ringTx.textContent = String(left); }
       if (dz.dzSprite && dz.c) { dz.c.headPos(_v); dz.dzSprite.position.set(_v.x, _v.y + 1.0, _v.z); if (dz.lastLeft !== left) { dz.lastLeft = left; const s = labelSprite(`${(FAMILY[dz.id] || {}).name || ''}: LISTEN… ${left}s`, { h: 0.12, depthTest: false }); dz.dzSprite.material.map.dispose(); dz.dzSprite.material.map = s.material.map; dz.dzSprite.material.needsUpdate = true; } }
       if (f >= 1) dz.finish(true);
@@ -936,7 +1005,7 @@ const TASKS = {
       dz.onOk = go; dz.okb = okb;
       let x0 = null; box.addEventListener('pointerdown', (e) => { x0 = e.clientX; }); box.addEventListener('pointerup', (e) => { if (x0 != null && x0 - e.clientX > 40) go(); x0 = null; });
     },
-    update(dz, dt) { dz.picT += dt; if (dz.okb && dz.okb.disabled && dz.picT >= 1.1) dz.okb.disabled = false; },
+    update(dz, dt) { dz.setProgress(dz.pi / 3); dz.picT += dt; if (dz.okb && dz.okb.disabled && dz.picT >= 1.1) dz.okb.disabled = false; },
   },
   // ------------------------------------------------ Sophie's selfie: pick a pose, 3-2-1, flash
   selfie: {
@@ -946,7 +1015,7 @@ const TASKS = {
       body.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { if (dz.cnt != null) return; dz.camEl.querySelector('.pz').textContent = b.dataset.p; dz.cnt = 3.2; body.querySelector('.nh-poses').style.visibility = 'hidden'; dz.personSay('Three, two, one... say Nan!', 4); });
     },
     update(dz, dt) {
-      if (dz.cnt == null) return; if (dz.snapped) { if ((dz.snapT -= dt) <= 0) dz.finish(true); return; } const prev = Math.ceil(dz.cnt); dz.cnt -= dt; const n = Math.ceil(dz.cnt), cn = dz.camEl.querySelector('.cn');
+      if (dz.cnt == null) return; dz.setProgress(dz.snapped ? 1 : 1 - Math.max(0, dz.cnt) / 3.2); if (dz.snapped) { if ((dz.snapT -= dt) <= 0) dz.finish(true); return; } const prev = Math.ceil(dz.cnt); dz.cnt -= dt; const n = Math.ceil(dz.cnt), cn = dz.camEl.querySelector('.cn');
       if (n !== prev && n > 0) { cn.textContent = String(n); dz.g.sfx('tick', null, 0.5); }
       if (dz.cnt <= 0 && !dz.snapped) { dz.snapped = true; cn.textContent = ''; const fl = dz.camEl.querySelector('.fl'); fl.style.transition = 'none'; fl.style.opacity = '1'; void fl.offsetWidth; fl.style.transition = ''; fl.style.opacity = '0';
         dz.g.sfx('shutter', null, 0.8); const cap = document.createElement('div'); cap.className = 'cap'; cap.textContent = `Sophie & ${(FAMILY[dz.g.me] || {}).name || 'me'} · Christmas at Nan's 🎄`; dz.camEl.appendChild(cap); dz.snapT = 1.4; }
@@ -959,7 +1028,7 @@ const TASKS = {
       dz.pow = 0; dz.gbar = body.querySelector('.gp i'); dz.ghero = body.querySelector('.gh');
       body.querySelectorAll('[data-b]').forEach(b => b.addEventListener('pointerdown', (e) => { e.preventDefault(); dz.pow = Math.min(1, dz.pow + 0.065); dz.g.sfx('tap', null, 0.25); if (dz.pow >= 0.999 && !dz.won) { dz.won = true; dz.g.sfx('powerup', null, 0.6); dz.finish(true); } }));
     },
-    update(dz, dt) { dz.pow = Math.max(0, dz.pow - dt * 0.1); dz.gbar.style.width = Math.round(dz.pow * 100) + '%'; dz.ghero.style.left = (10 + dz.pow * 150) + 'px';  },
+    update(dz, dt) { dz.pow = Math.max(0, dz.pow - dt * 0.1); dz.gbar.style.width = Math.round(dz.pow * 100) + '%'; dz.setProgress(dz.pow); dz.ghero.style.left = (10 + dz.pow * 150) + 'px';  },
   },
   // ------------------------------------------------ Lisa: Teddy's run off. Find him, clip his lead on, bring him back
   teddyRun: {
@@ -1081,40 +1150,39 @@ const TASKS = {
 // ---------------------------------------------------------------- NAN: where she is and what she's doing
 class NanMood {
   constructor(M) {
-    this.M = M; this.g = M.g; this.nextT = 1.2; this.lineT = rnd(8, 11); this.want = 'sit'; this.last = []; const r = this.g.room;
-    this.seat = r.quiz && r.quiz.host ? r.quiz.host : null;
-    if (this.seat) { const s = this.seat; let x = s.x + Math.sin(s.yaw) * 0.75, z = s.z + Math.cos(s.yaw) * 0.75; const nav = r.nav; if (nav) { const k = nav.nearestFree(x, z); if (k >= 0) { const c = nav.center(k); x = c.x; z = c.y; } } this.spot = { x, z }; }
+    this.M = M; this.g = M.g; this.nextT = 1.2; this.lineT = rnd(8, 11); this.last = []; const r = this.g.room;
+    // where she sits all game: a seat picked at random each game, indoors, somewhere sensible (the lounge, the kitchen,
+    // the dining room, the garden room), free and somewhere you can get to. She stays put the whole game
+    const all = (this.g.seats && this.g.seats.list) || r.seats || [], ok = all.filter(q => q && isFinite(q.x) && !q.gone && FOOD_ZONES.test(roomAt(r, q.x, q.z) || '') && (!r.indoors || r.indoors(q.x, q.z)) && reachableNear(r, q.x + Math.sin(q.yaw || 0) * 0.6, q.z + Math.cos(q.yaw || 0) * 0.6, 0.6));
+    this.seat = ok.length ? pick(ok) : (r.quiz && r.quiz.host) || null; this.seatChoices = ok.length;
   }
   get j() { return this.g.who('joan'); }
-  inPlace(j) { if (j.glide || j.state !== 'idle' || j.down || j.rag.mode !== 'anim') return false; if (this.want === 'sit') return !this.seat || j.seated; return !j.seated && (!this.spot || Math.hypot(j.rag.root.x - this.spot.x, j.rag.root.z - this.spot.z) < 0.5); }
+  // into her seat, and kept there (nobody moves her: not the family, not a distraction)
+  sitDown(j) {
+    const s = this.seat, g = this.g; if (!s || !j) return;
+    if (g.life) { g.life.release(j); for (const o of g.life.seats || []) if (Math.hypot(o.x - s.x, o.z - s.z) < 0.3) o.who = j; }
+    for (const c of g.cast) if (c !== j && Math.hypot(c.rag.root.x - s.x, c.rag.root.z - s.z) < 0.45) { if (g.life) g.life.release(c); c.seated = false; c.rag.placeAt(s.x + Math.sin(s.yaw) * 0.9, s.z + Math.cos(s.yaw) * 0.9, c.rag.yaw); }
+    if (j.rag.mode !== 'anim') j.rag.setMode('anim', 0); j.state = 'idle'; j.glide = null; j.path = null; j.rag.placeAt(s.x, s.z, s.yaw || 0); j.seated = true; j.faceYaw = s.yaw || 0;
+    g.seats && g.seats.claim(s, 'joan');
+  }
   update(dt, v) {
     const j = this.j, H = this.M.H; if (!j) return;
     j.habitT = 99; j.waveCool = 1e9; j.active = false;      // (in this game her moves are all ours)
+    if (this.seat && (!j.seated || j.glide || Math.hypot(j.rag.root.x - this.seat.x, j.rag.root.z - this.seat.z) > 0.08)) this.sitDown(j);
+    else if (this.seat) j.faceYaw = this.seat.yaw || 0;
     const dz = this.M.dz; if (dz && dz.id === 'joan' && !dz.ended) return;
     if (j.down || j.rag.mode !== 'anim') return;
-    // into position: sat on her seat, or stood just in front of it
-    if (this.seat) {
-      if (this.want === 'sit') { if (!j.seated || j.glide) { if (j.state === 'idle') j.backTo(this.seat.x, this.seat.z, this.seat.yaw, true); } else j.faceYaw = this.seat.yaw; }
-      else if (j.seated && !j.glide) { if (j.habit && H) H.stop(j); j.seated = false; j.faceYaw = null; const sp = this.spot; j.glide = { x0: j.rag.root.x, z0: j.rag.root.z, x: sp.x, z: sp.z, y0: j.rag.yaw, yaw: this.seat.yaw, t: 0, dur: 0.8 }; this.g.seats && this.g.seats.release('joan'); }
-      else if (!j.glide && j.state === 'idle' && this.spot && Math.hypot(j.rag.root.x - this.spot.x, j.rag.root.z - this.spot.z) > 0.5) j.backTo(this.spot.x, this.spot.z, this.seat.yaw, false);
-      else if (!j.seated) j.faceYaw = null;
-      if (this.want === 'sit' && this.g.seats) this.g.seats.claim(this.seat, 'joan');
-    }
     // her lines: crosser and crosser
     const st = stageOf(v);
     if ((this.lineT -= dt) <= 0 && j.speakT <= 0) { this.lineT = [14, 11, 9, 7][st] + rnd(0, 4); const w = this.M.want; j.say(pick(NAN_LINES[st]).replace('{wa}', w ? aName(w) : 'a chocolate').replace('{w}', w ? nm(w) : 'chocolate'), 3); }
     if (!H || j.habit) return;
     if ((this.nextT -= dt) > 0) return;
-    if (this.queued) { if (!this.inPlace(j)) { this.nextT = 0.25; if ((this.waitQ = (this.waitQ || 0) + 0.25) > 5) { this.queued = null; this.waitQ = 0; } return; } const k = this.queued; this.queued = null; this.waitQ = 0; if (H.start(j, k)) this.played(k); this.nextT = [2.2, 1.4, 0.7, 0.35][st] + rnd(0, 1); return; }
-    const pool = STAGES[st].moves.filter(k => HABITS[k] && !this.last.includes(k)); const k = pick(pool.length ? pool : STAGES[st].moves); const d = HABITS[k];
-    const need = d.stand === false ? 'sit' : !d.sit ? 'stand' : (Math.random() < (st >= 2 ? 0.55 : 0.25) ? 'stand' : 'sit');
-    if (!this.seat) { if (H.start(j, k)) this.played(k); this.nextT = 1; return; }
-    if (need !== this.want) { this.want = need; this.queued = k; this.nextT = 0.3; return; }
-    if (!this.inPlace(j)) { this.queued = k; this.nextT = 0.3; return; }
-    if (H.start(j, k)) this.played(k); this.nextT = [2.2, 1.4, 0.7, 0.35][st] + rnd(0, 1);
+    // her moves, all from her seat
+    const pool = STAGES[st].moves.filter(k => HABITS[k] && HABITS[k].sit && !this.last.includes(k)), all = STAGES[st].moves.filter(k => HABITS[k] && HABITS[k].sit);
+    const k = pick(pool.length ? pool : all); if (k && H.start(j, k)) this.played(k); this.nextT = [2.2, 1.4, 0.7, 0.35][st] + rnd(0, 1);
   }
   played(k) { this.last.push(k); if (this.last.length > 3) this.last.shift(); this.M.movesSeen.add(k); this.M.lastMove = k; }
-  react(k) { const j = this.j, H = this.M.H; if (!j || !H || j.down) return; this.queued = null; if (H.start(j, k)) this.played(k); this.nextT = 0.6; }
+  react(k) { const j = this.j, H = this.M.H; if (!j || !H || j.down) return; if (H.start(j, k)) this.played(k); this.nextT = 0.6; }
 }
 
 // ---------------------------------------------------------------- THE GAME
@@ -1132,7 +1200,7 @@ export class Hangry {
     if (this.started) return; this.started = true; const g = this.g;
     this.ui = new NhUI(this); this.vrp = new VrPanel(g); this.mk = new Markers(g); this.gps = new Gps(g); this.nan = new NanMood(this);
     const j = this.joan;
-    if (j) { j.active = false; if (this.nan.seat && g.seats) g.seats.claim(this.nan.seat, 'joan');
+    if (j) { j.active = false; this.nan.sitDown(j);
       // you can't grab, slap, knock over or fling Nan in this game
       this.nanWas = { slap: j.slap, hitBy: j.hitBy }; j.slap = () => null; j.hitBy = () => null;
       this.castWas = g.player.cast; g.player.cast = g.cast.filter(c => c !== j); }
@@ -1149,30 +1217,47 @@ export class Hangry {
     this.ui && this.ui.dispose(); this.vrp && this.vrp.dispose(); this.mk && this.mk.dispose();
     if (j) { j.habitT = rnd(4, 9); j.waveCool = 0; }
   }
-  // what she's after next: something that's really in the house (or that can be put out), not what she just had
+  // what she's after next, and it's put out FRESH for her, somewhere completely different from the last two: another
+  // room, or more than 4 m away (drinks in a drinks fridge, everything else on a proper food spot, with room round it)
   pickWant(first = false) {
-    const g = this.g, room = g.room, old = this.want, have = new Set(g.items.items.filter(it => !it.dead && itemReachable(room, it) && sensibleSpot(room, it.pos)).map(it => it.type)), fixed = new Set((room.fixedSpawns || []).filter(f => sensibleSpot(room, f.pos)).map(f => f.id));
-    const cand = Object.entries(WANTS).filter(([t]) => FOODS[t] && t !== old && (have.has(t) || fixed.has(t) || (room.spawns && room.spawns.length && !FOODS[t].drink)));
+    const g = this.g, room = g.room, old = this.want, fixedIds = new Set((room.fixedSpawns || []).filter(f => sensibleSpot(room, f.pos)).map(f => f.id)), spots = (room.spawns || []).length > 0;
+    const cand = Object.entries(WANTS).filter(([t]) => FOODS[t] && t !== old && (fixedIds.has(t) || (spots && (!FOODS[t].drink || /prosecco|baileys|sherry/.test(t)))));
     let tot = 0; for (const [, w] of cand) tot += w; let x = Math.random() * tot, w = cand.length ? cand[0][0] : 'qstreet'; for (const [t, ww] of cand) { if ((x -= ww) <= 0) { w = t; break; } }
-    this.want = w; this.wantN++; this.supply(true);
-    const it = this.nearestWanted(), pl = it ? this.itemPlace(it) : null, where = pl ? `${pl.room} · ${pl.text}` : null;
+    this.want = w; this.wantN++; this.putOut(w);
+    const it = this.wantItem, pl = it ? this.itemPlace(it) : null, where = pl ? `${pl.room} · ${pl.text}` : null;
     this.wantWhere = where;
     const say = () => { if (this.ended) return; const j = this.joan; if (j) j.say(pick([`Ooh, I could just go ${aName(w)} now, darling.`, `Is there ${aName(w)} going, sweetheart?`, `You know what I fancy? ${aName(w)[0].toUpperCase() + aName(w).slice(1)}.`]), 4);
-      this.ui.showWant(EMOJI[w] || '🍫', `Nan wants ${aName(w)}!`, pl ? `<b>${esc(pl.room)}</b> · ${esc(pl.text)}` : 'Have a look round the house', 5.5, true); this.g.sfx('notify', null, 0.6); };
+      const q = this.wantItem ? this.itemPlace(this.wantItem) : pl;
+      this.ui.showWant(EMOJI[w] || '🍫', `Nan wants ${aName(w)}!`, q ? `<b>${esc(q.room)}</b> · ${esc(q.text)}` : 'Have a look round the house', 5.5, true); this.g.sfx('notify', null, 0.6); };
     if (first) say(); else setTimeout(say, 1800);
   }
-  nearestWanted() { const p = this.g.player.head; let best = null, bd = Infinity; for (const it of this.g.items.items) { if (it.dead || it.heldBy || it.type !== this.want || !itemReachable(this.g.room, it) || !sensibleSpot(this.g.room, it.pos)) continue; const d = it.pos.distanceToSquared(p); if (d < bd) { bd = d; best = it; } } return best; }
-  // there's always enough of what she wants: in the outside fridge (its drinks), in her tin (sweets), about the house (the rest)
-  supply(now = false) {
-    const g = this.g, items = g.items, w = this.want, room = g.room;
-    let have = 0; for (const it of items.items) if (!it.dead && it.type === w && (it.heldBy || (itemReachable(room, it) && sensibleSpot(room, it.pos)))) have++;
-    for (let i = have; i < T.minWanted; i++) {
-      let at = null; const fs = (room.fixedSpawns || []).filter(f => f.id === w && sensibleSpot(room, f.pos) && !items.items.some(it => !it.dead && it.pos.distanceTo(f.pos) < 0.06));
-      if (fs.length) at = pick(fs).pos.clone();
-      else if (SWEETS.includes(w) && room.stash) at = new THREE.Vector3(room.stash.x + rnd(-0.05, 0.05), room.stash.y + 0.03, room.stash.z + rnd(-0.04, 0.04));
-      else if (room.spawns && room.spawns.length) at = items.freeSpawn().clone();
-      if (at) items.spawn(w, at);
-    }
+  // put one out: a spot that's far enough from the last two (another room, or 4 m+), clear of everything
+  putOut(w) {
+    const g = this.g, room = g.room, items = g.items, last = this.lastSpots || (this.lastSpots = []), r = (FOODS[w].radius || 0.04) * (FOODS[w].drink ? 1 : 1.6);
+    const fixed = (room.fixedSpawns || []).filter(f => f.id === w && sensibleSpot(room, f.pos)).map(f => f.pos);
+    const tables = FOODS[w].drink && !/prosecco|baileys|sherry/.test(w) ? [] : (room.spawns || []).filter(q => sensibleSpot(room, q));
+    const pool = (fixed.length ? fixed : []).concat(tables), far = (q) => last.every(l => Math.hypot(l.x - q.x, l.z - q.z) > 0.5) && (!last.length || roomAt(room, q.x, q.z) !== last[last.length - 1].room || Math.hypot(q.x - last[last.length - 1].x, q.z - last[last.length - 1].z) > 4);
+    const clear = (q) => !spotBlocked(g, q, r, null, false);      // (no prop or detail in the way: food there just makes way)
+    let opts = pool.filter(q => far(q) && clear(q)); if (!opts.length) opts = pool.filter(far); if (!opts.length) opts = pool.filter(q => last.every(l => Math.hypot(l.x - q.x, l.z - q.z) > 0.5)); if (!opts.length) opts = pool;
+    if (!opts.length) { this.wantItem = null; return null; }
+    // a drink in its fridge if it lives in one (most of the time), else a table / worktop
+    const fr = opts.filter(q => fixed.includes(q)), at = (fr.length && (Math.random() < 0.75 || opts.length === fr.length) ? pick(fr) : pick(opts.filter(q => !fixed.includes(q)).length ? opts.filter(q => !fixed.includes(q)) : opts)).clone();
+    // clear the spot: whatever's sat right on it (the Christmas spread) makes way
+    for (const o of items.items.slice()) if (!o.dead && !o.heldBy && o.pos.distanceTo(at) < Math.max(0.12, r + o.radius)) { items.remove(o); items.queueRespawn(o.type, 8); }
+    keepSpawn = true; let it; try { it = items.spawn(w, at); } finally { keepSpawn = false; } this.wantItem = it;
+    last.push({ x: it.pos.x, z: it.pos.z, room: roomAt(room, it.pos.x, it.pos.z) }); if (last.length > 2) last.shift();
+    return it;
+  }
+  // the one put out for her (or, if that's gone, the nearest of the same thing lying about)
+  nearestWanted() {
+    const it0 = this.wantItem; if (it0 && !it0.dead && !it0.heldBy && it0.type === this.want) return it0;
+    const p = this.g.player.head; let best = null, bd = Infinity; for (const it of this.g.items.items) { if (it.dead || it.heldBy || it.type !== this.want || !itemReachable(this.g.room, it) || !sensibleSpot(this.g.room, it.pos)) continue; const d = it.pos.distanceToSquared(p); if (d < bd) { bd = d; best = it; } } return best;
+  }
+  // there's always one: if hers has gone (eaten by Teddy, knocked somewhere silly) and nobody's holding one, another's put out
+  supply() {
+    const g = this.g, w = this.want; if (!w) return;
+    for (const it of g.items.items) if (!it.dead && it.type === w && (it.heldBy || (itemReachable(g.room, it) && sensibleSpot(g.room, it.pos)))) return;
+    this.putOut(w);
   }
   // where something is, in words: "in the drinks fridge in the shed", "on the kitchen worktop", "in Nan's chocolate tin"
   // where something is: { room: 'KITCHEN', text: 'in the top drawer right of the oven (open it)', door } (door: the one to open)
@@ -1261,7 +1346,7 @@ export class Hangry {
     return true;
   }
   dzEnded(d) { if (this.dz === d) { this.dz = null; if (d.ok) this.dzDone++; } this.dzNext = this.dzInterval(); }
-  dzInterval() { const k = Math.min(1, this.clock / T.dzRampSecs); return clamp(T.dzEvery0 + (T.dzEvery1 - T.dzEvery0) * k + rnd(-3, 3), 15, 30); }
+  dzInterval() { const k = Math.min(1, this.clock / T.dzRampSecs); return T.dzEvery0 + (T.dzEvery1 - T.dzEvery0) * k + rnd(-2, 2); }      // (a steady beat: about every 20 s)
   // ------------------------------------------------ every frame
   update(dt) {
     if (!this.started || this.ended) return;

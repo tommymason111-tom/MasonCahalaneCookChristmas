@@ -19,7 +19,7 @@ import { buildTewkesRoad } from '../levels/tewkes.js';
 import { FAMILY, FAMILY_IDS, TEAMS, HIT_BY } from './family.js';
 import { addChristmasFood, XMAS_SPREAD, SWEETS } from './xfood.js';
 import { Fling, Carry } from './games.js';
-import { Hangry, cleanSpawns, rescueFood } from './feednan.js';      // (Nan's Hangry, and the food-spot checks every game uses)
+import { Hangry, cleanSpawns, rescueFood, guardSpawns } from './feednan.js';      // (Nan's Hangry, and the food-spot checks every game uses)
 import { Hud } from './hud.js';
 import { Carols } from './carols.js';
 import { Teddy } from './teddy.js';
@@ -98,7 +98,7 @@ player.setPhysics(physics);
 player.room = room;
 
 // every food spot checked first: on a floor or a top you can reach, never under Sandy Bay's raised floor or inside anything (feednan.js)
-PM('spawns'); cleanSpawns(room);
+PM('spawns'); cleanSpawns(room); const spawnGuard = { items, room, loose: null }; guardSpawns(spawnGuard);      // (no food spawned in or on anything else, respawns included: feednan.js)
 // the Christmas spread: food on every table and counter (again on an in-place restart)
 function spreadFood() {
   const spots = (room.spawns || []).slice().sort(() => Math.random() - 0.5); let i = 0;
@@ -107,7 +107,8 @@ function spreadFood() {
   // particular foods and drinks at particular spots (Sandy Bay: the drinks in the fridge in the shed)
   for (const f of room.fixedSpawns || []) items.spawn(f.id, f.pos);
   // Nan's chocolate tin
-  if (room.stash) for (let i = 0; i < 5; i++) items.spawn(['qstreet', 'celebration', 'qstreet', 'choc', 'qstreet'][i], new THREE.Vector3(room.stash.x + (i - 2) * 0.035, room.stash.y + 0.03, room.stash.z));
+  // Nan's tin: just her Quality Street, two of them with room round each (nothing else piled on or round it)
+  if (room.stash) for (let i = 0; i < 2; i++) items.spawn('qstreet', new THREE.Vector3(room.stash.x + (i - 0.5) * 0.09, room.stash.y + 0.03, room.stash.z));
 }
 spreadFood();
 
@@ -196,7 +197,7 @@ let teddy = null; try { teddy = new Teddy(game); } catch (e) { console.warn('ted
 game.teddy = teddy;
 let life = null; try { life = new Life(game); } catch (e) { console.warn('life', e); }
 let loose = null; try { loose = new Loose(game); } catch (e) { console.warn('loose', e); }
-game.loose = loose;
+game.loose = loose; spawnGuard.loose = loose;
 if (loose && room.doors && room.doors.length) try { loose.batchMovers(room.doors.map(d => d.group)); } catch (e) { console.warn('door batch', e); }      // (the doors, drawers and cupboard fronts: a few draw calls, not one each)
 // a chair (or stool) that's picked up stops being a seat till it's put down again, the right way up, wherever it lands
 if (loose) {
