@@ -154,7 +154,7 @@ class Containers {
   constructor(room) {
     this.room = room; this.list = [];
     for (const d of room.doors || []) {
-      if (!d.name || /shed|gate|radiator|front door|back door|^door$/i.test(d.name)) continue;
+      if (!d.name || /shed|gate|radiator|^(the )?grandad$/i.test(d.name) || (/\bdoors?\b/i.test(d.name) && !/'s door$/i.test(d.name))) continue;      // (cupboards, drawers, fridges: not the house's own doors)
       const o = d.group || d.pivot; if (!o) continue; o.updateMatrixWorld(true);
       const box = d.box ? d.box.clone().applyMatrix4(o.matrixWorld) : new THREE.Box3().setFromObject(o);      // (an opener's box is its own, round its pivot)
       if (box.isEmpty()) continue;
@@ -165,13 +165,19 @@ class Containers {
       if (!out) { const sg = 1; out = { x: ax === 'x' ? sg : 0, z: ax === 'z' ? sg : 0 }; }
       const right = { x: -(-out.z), z: -out.x };      // (stood facing it: your right)
       const name = d.name.replace(/^(the|a|an) /i, '').replace(/'s door$/i, '');
+      if (!/cupboard|drawer|fridge|freezer|oven|microwave|dishwasher|washer|dryer|sideboard|cabinet|wardrobe|toolbox|chest|unit|larder|box/i.test(name)) continue;      // (only things you'd keep something in)
       const kind = /drawer/i.test(name) ? 'drawer' : /fridge|freezer/i.test(name) ? 'fridge' : /oven|microwave|dishwasher|washer|dryer/i.test(name) ? 'appliance' : 'cupboard';
-      this.list.push({ d, box, c, sz, out, right, name, kind, w: ax === 'x' ? sz.z : sz.x, fl: floorY(room, c.x, c.z) });
+      this.list.push({ d, box, c, sz, out, right, name, kind, w: ax === 'x' ? sz.z : sz.x, fl: floorY(room, c.x, c.z), rm: roomAt(room, c.x + out.x * 0.4, c.z + out.z * 0.4) });
     }
     const k = room.kitchen || {}; this.marks = this.list.filter(e => LANDMARK.test(e.name)).map(e => ({ name: e.name, c: e.c, e }));
     if (k.kettle && !this.marks.some(m => /kettle/.test(m.name))) this.marks.push({ name: 'kettle', c: new THREE.Vector3(k.kettle.x, k.kettle.y || 1, k.kettle.z) });
     for (const key of ['sink', 'hob', 'oven', 'window']) { const o = k[key]; if (o && isFinite(o.x)) this.marks.push({ name: key, c: new THREE.Vector3(o.x, o.y || 1, o.z) }); }
     if (k.fridge && !this.marks.some(m => /fridge/.test(m.name))) this.marks.push({ name: 'fridge', c: new THREE.Vector3(k.fridge.x, 1, k.fridge.z) });
+    // the level's own anchors: the sink, the windows, the fridge's front (the hob isn't marked: skipped)
+    const A = room.anchors || {};
+    if (A.sinkTap && isFinite(A.sinkTap.cx)) this.marks.push({ name: 'sink', c: new THREE.Vector3(A.sinkTap.cx, A.sinkTap.top ?? A.sinkTap.y ?? 1, A.sinkTap.cz), w: Math.abs((A.sinkTap.x1 ?? 0) - (A.sinkTap.x0 ?? 0)) || 0.5 });
+    if (A.fridgeFront && isFinite(A.fridgeFront.cx ?? A.fridgeFront.x) && !this.marks.some(m => /^fridge$/.test(m.name))) this.marks.push({ name: 'fridge', c: new THREE.Vector3(A.fridgeFront.cx ?? A.fridgeFront.x, A.fridgeFront.cy ?? 0.9, A.fridgeFront.cz ?? A.fridgeFront.z) });
+    for (const wn of A.windows || []) if (wn && wn.c && isFinite(wn.c.x)) this.marks.push({ name: 'window', c: new THREE.Vector3(wn.c.x, wn.c.y ?? 1.4, wn.c.z), w: wn.w || 1, pen: 0.5 });
   }
   // the one a point is inside (behind its front, within its width and height), or null
   at(p) {
@@ -192,17 +198,19 @@ class Containers {
     // a row of the same thing side by side (the sideboard's doors): which one, from your left
     else { const row = this.list.filter(o => o.name === e.name && Math.abs(o.c.y - e.c.y) < 0.25 && Math.abs((o.c.x - e.c.x) * e.out.x + (o.c.z - e.c.z) * e.out.z) < 0.2 && o.c.distanceTo(e.c) < 2.2)
         .sort((a, b) => ((a.c.x - e.c.x) * e.right.x + (a.c.z - e.c.z) * e.right.z) - ((b.c.x - e.c.x) * e.right.x + (b.c.z - e.c.z) * e.right.z));
-      if (row.length > 1) { const i = row.indexOf(e), n = row.length, pos = i === 0 ? 'left' : i === n - 1 ? 'right' : n === 3 ? 'middle' : null, nth = ['second', 'third', 'fourth'][i - 1] || 'middle';
-        what = /cupboard$/i.test(e.name) && !/^(oak|tall|airing|vanity)/i.test(e.name) ? (pos ? `${pos} cupboard door` : `${nth} cupboard door from the left`) : `${e.name}'s ${pos || nth + ' from the left'} door`; }
+      if (row.length > 1) { const i = row.indexOf(e), n = row.length, pos = i === 0 ? 'left' : i === n - 1 ? 'right' : n === 3 ? 'middle' : null, nth = ['second', 'third', 'fourth', 'fifth', 'sixth', 'seventh'][i - 1] || `${i + 1}th`;
+        const dp = pos ? `${pos} door` : `${nth} door from the left`, own = /'s /.test(e.name);
+        what = /cupboard$/i.test(e.name) && !/^(oak|tall|airing|vanity)/i.test(e.name) ? (pos ? `${pos} cupboard door` : `${nth} cupboard door from the left`) : own || / /.test(e.name) ? `${dp} of ${own ? '' : 'the '}${e.name}` : `${e.name}'s ${dp}`; }
       else if (e.kind === 'cupboard' && /^(kitchen )?cupboard$/i.test(e.name)) what = e.c.y - e.fl > 1.25 ? 'wall cupboard' : e.sz.y > 1.2 ? 'tall cupboard' : 'cupboard'; }
     // beside what: the nearest landmark (not itself)
-    let mk = null, md = 1.9; for (const m of this.marks) { if (m.e === e || m.name === e.name) continue; const d = Math.hypot(m.c.x - e.c.x, m.c.z - e.c.z); if (d < md) { md = d; mk = m; } }
+    let mk = null, md = 1.9; for (const m of this.marks) { if (m.e === e || m.name === e.name) continue; if ((m.e ? m.e.rm : roomAt(this.room, m.c.x, m.c.z)) !== e.rm) continue;      // (only things in the same room)
+      const d = Math.hypot(m.c.x - e.c.x, m.c.z - e.c.z) + (m.pen || 0); if (d < md) { md = d; mk = m; } }      // (a window only if nothing better's close)
     let rel = '';
     if (mk) { const lat = (mk.c.x - e.c.x) * e.right.x + (mk.c.z - e.c.z) * e.right.z, mn = mk.name.replace(/'s door$/i, '');
-      if (Math.abs(lat) < 0.35) rel = e.c.y > mk.c.y + 0.25 ? `above the ${mn}` : e.c.y < mk.c.y - 0.25 ? `under the ${mn}` : `by the ${mn}`;
+      if (Math.abs(lat) < Math.max(0.35, (mk.w || 0) / 2)) rel = e.c.y > mk.c.y + 0.25 ? `above the ${mn}` : e.c.y < mk.c.y - 0.25 ? `under the ${mn}` : `by the ${mn}`;
       else rel = lat > 0 ? `left of the ${mn}` : `right of the ${mn}`; }
     else if (e.c.y - e.fl > 1.25 && !/wall/.test(what)) rel = 'up high';
-    return `${/door( from the left)?$/.test(what) ? 'behind' : 'in'} the ${what}${rel ? ' ' + rel : ''}`;
+    return `${/\bdoor\b/.test(what) && !/'s door$/.test(e.d.name || '') ? 'behind' : 'in'} the ${what}${rel ? ' ' + rel : ''}`;
   }
 }
 // a spot for food: ok, or where to move it to (null if there's nowhere good near)
