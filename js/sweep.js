@@ -21,7 +21,7 @@ function build(room) {
   return { boxes, grid, n: (room.colliders || []).length + (room.blockers || []).length };
 }
 
-export function sweep(room, p0, p1, r, out, wallsOnly = false) {
+export function sweep(room, p0, p1, r, out, wallsOnly = false, inside = null) {
   let S = room.__sweep; const n = (room.colliders || []).length + (room.blockers || []).length;
   if (!S || S.n !== n) S = room.__sweep = build(room);
   const dx = p1.x - p0.x, dy = p1.y - p0.y, dz = p1.z - p0.z;
@@ -36,6 +36,7 @@ export function sweep(room, p0, p1, r, out, wallsOnly = false) {
     const l = S.grid.get(i * 4096 + j); if (!l) continue;
     for (const b of l) {
       if (b.s === s) continue; b.s = s; if (wallsOnly && !b.tall) continue;
+      if (inside && inside.x > b.x0 - 0.06 && inside.x < b.x1 + 0.06 && inside.y > b.y0 - 0.06 && inside.y < b.y1 + 0.06 && inside.z > b.z0 - 0.06 && inside.z < b.z1 + 0.06) continue;      // (the box the thing's in or on: a cupboard, a shelf, a table: its door decides, not its sides)
       const lo = [b.x0 - r, b.y0 - r, b.z0 - r], hi = [b.x1 + r, b.y1 + r, b.z1 + r];
       let tmin = 0, tmax = 1, axis = -1, sign = 0, miss = false;
       for (let a = 0; a < 3; a++) {

@@ -349,6 +349,7 @@ const touch = setupTouch({
     // a loose prop (a mug, a photo frame, a cushion) nearer than anything else: pick it up
     const lh = loose && SEL.mode !== 'fling' ? loose.rayHit(ray, Math.min(bd, 6)) : null;
     if (lh && room.doors) { let dd = Infinity; for (const dr of room.doors) dd = Math.min(dd, dr.rayHit(ray)); if (dd < lh.d) { room.doorTap(ray, reach); return; } }      // (a closed door in the way: that's what you tapped)
+    if (lh && !player.canGrabNow(player.head, loose.centreOf(lh.e, new THREE.Vector3()))) { touch.hint("Can't reach it from here"); return; }
     if (lh) { if (lh.d > reach) { touch.hint('Too far — walk closer'); return; } loose.grab(lh.e); return; }
     if (part) {
       if (bd > reach + (mode && mode.tapReach || 0)) { touch.hint(`Get closer to ${c.name}!`); return; }
@@ -361,6 +362,7 @@ const touch = setupTouch({
     if (!best) return;
     if (bd > reach) { touch.hint('Too far — walk closer'); return; }
     loose && loose.held && loose.drop();
+    if (!player.canGrabNow(player.head, best.pos)) { touch.hint("Can't reach it from here"); return; }
     player.flatGrab(best);
   },
 });
@@ -392,20 +394,41 @@ player.onSitButton = () => toggleSit();
 // a closed door (the fridge's, a shed's, a cupboard's) between you and something: you can't reach it till you open it
 const _dr = new THREE.Ray();
 function doorBetween(a, b) { if (!room.doors || !room.doors.length) return false; const d = a.distanceTo(b); _dr.origin.copy(a); _dr.direction.subVectors(b, a).normalize(); for (const dr of room.doors) if (dr.rayHit(_dr) < d - 0.03) return true; return false; }
-player.canReach = (p) => !doorBetween(player.head, p);
+// ...or a wall, a unit, a bit of furniture: the line from your eye (or hand) to it is tested against the level (sweep.js), except
+// the box it's in or on (a wardrobe, a cupboard, a table: there, its door decides)
+const _rs = {}, _rb = new THREE.Vector3();
+function lineBlocked(a, b) { if (doorBetween(a, b)) return true; const d = a.distanceTo(b); if (d < 0.05) return false; _rb.copy(b).addScaledVector(_rs.dir || (_rs.dir = new THREE.Vector3()).subVectors(a, b).normalize(), 0.04); return sweep(room, a, _rb, 0, _rs, false, b); }
+function reachable(a, b) { if (!lineBlocked(a, b)) return true; for (const o of [[0, 0.04, 0], [0.03, 0, 0], [-0.03, 0, 0], [0, 0, 0.03], [0, 0, -0.03]]) if (!lineBlocked(a, _rb.set(b.x + o[0], b.y + o[1], b.z + o[2]).clone())) return true; return false; }
+// ...and, when you actually go to take it, nothing you can SEE in the way either: a ray against the house's own meshes (a
+// wardrobe's sliding panel, a cupboard front, a wall) from your eye (or hand) to it. Only on a grab, never every frame.
+const _mr = new THREE.Raycaster(), _md = new THREE.Vector3();
+const isProp = (o) => { for (let q = o; q; q = q.parent) { if (q.userData && (q.userData.loose || q.userData.item || q.userData.live) || q.isSkinnedMesh || q === player.rig) return true; } return false; };
+function seenBlocked(a, b) {
+  const d = a.distanceTo(b); if (d < 0.12) return false;
+  _mr.set(a, _md.subVectors(b, a).normalize()); _mr.near = 0; _mr.far = d - 0.1; _mr.camera = camera;
+  const foodObjs = new Set(items.items.map(i => i.obj));      // (other food in the way doesn't count)
+  for (const h of _mr.intersectObjects(scene.children, true)) { const o = h.object; if (!o.isMesh || o.isBatchedMesh || o.isInstancedMesh) continue;
+    let vis = true, food = false; for (let q = o; q; q = q.parent) { if (q.visible === false) { vis = false; break; } if (foodObjs.has(q)) food = true; } if (!vis || food || isProp(o)) continue;
+    const m = o.material; if (m && (m.opacity < 0.2 || m.visible === false)) continue; return true; }
+  return false;
+}
+player.canGrabNow = (a, p) => reachable(a, p) && !seenBlocked(a, p);
+player.canReach = (p) => reachable(player.head, p);
+// VR: a hand reaching for something: not through a wall (head to hand), and nothing between the hand and the thing
+player.canReachVR = (h, p) => !lineBlocked(player.head, h.pos) && reachable(h.pos, p);
 // GRAB (phone / computer, outside Fling): whatever's in reach in front of you: food or a loose prop
 function inReach() {
   if (player.flatHolder?.held || (loose && loose.held)) return null;
   let best = null, bs = 0.88;
-  for (const it of items.items) { if (it.dead || it.heldBy) continue; _a.subVectors(it.pos, player.head); const d = _a.length(); if (d > 1.7) continue; const s = _a.dot(player.fwd) / Math.max(d, 1e-3); if (s > bs && !doorBetween(player.head, it.pos)) { bs = s; best = { it }; } }
-  const e = loose && loose.inReach(player.head, player.fwd); if (e && !doorBetween(player.head, loose.centreOf(e, _b))) { loose.centreOf(e, _a).sub(player.head); const s = _a.dot(player.fwd) / Math.max(_a.length(), 1e-3); if (s > bs) best = { e }; }
+  for (const it of items.items) { if (it.dead || it.heldBy) continue; _a.subVectors(it.pos, player.head); const d = _a.length(); if (d > 1.7) continue; const s = _a.dot(player.fwd) / Math.max(d, 1e-3); if (s > bs && reachable(player.head, it.pos)) { bs = s; best = { it }; } }
+  const e = loose && loose.inReach(player.head, player.fwd); if (e && reachable(player.head, loose.centreOf(e, _b).clone())) { loose.centreOf(e, _a).sub(player.head); const s = _a.dot(player.fwd) / Math.max(_a.length(), 1e-3); if (s > bs) best = { e }; }
   return best;
 }
 // what GRAB would take: whoever you're looking at, close (they're picked up like in Fling), or else food or a loose prop in reach
 function aimTarget() {
   if (carrier && !carrier.who) { let best = null, bd = 2.1; camera.getWorldPosition(_a); camera.getWorldDirection(_b);
     for (const c of cast) { if (c.down || c.seated && c === null || (mode && mode.noGrab && mode.noGrab(c))) continue; for (const pt of c.rag.list) { const p = pt.body.position; const vx = p.x - _a.x, vy = p.y - _a.y, vz = p.z - _a.z, along = vx * _b.x + vy * _b.y + vz * _b.z;
-      if (along <= 0 || along > bd) continue; const dx = vx - _b.x * along, dy = vy - _b.y * along, dz = vz - _b.z * along; if (dx * dx + dy * dy + dz * dz < (pt.radius + 0.14) ** 2 && !doorBetween(_a, _p0.set(p.x, p.y, p.z))) { bd = along; best = { c }; } } }
+      if (along <= 0 || along > bd) continue; const dx = vx - _b.x * along, dy = vy - _b.y * along, dz = vz - _b.z * along; if (dx * dx + dy * dy + dz * dz < (pt.radius + 0.14) ** 2 && !lineBlocked(_a, _p0.set(p.x, p.y, p.z))) { bd = along; best = { c }; } } }
     if (best) return best; }
   return inReach();
 }
@@ -416,6 +439,7 @@ function grabOrThrow() {
   if (loose && loose.throw()) return;
   if (player.flatHolder?.held) { player.flatThrow(); return; }
   const r = aimTarget(); if (!r) { touch.hint('Nothing in reach: aim at someone or something'); return; }
+  if ((r.it || r.e) && !player.canGrabNow(player.head, r.it ? r.it.pos : loose.centreOf(r.e, new THREE.Vector3()))) { touch.hint("Can't reach it from here"); return; }
   if (r.c) { player.flatDrop(); carrier.grab(r.c); } else if (r.e) loose.grab(r.e); else player.flatGrab(r.it);
 }
 let runSpeed = 0; const _lastHead = new THREE.Vector3();

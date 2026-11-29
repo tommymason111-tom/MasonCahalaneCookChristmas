@@ -417,9 +417,11 @@ export class Player {
     if (!h.tracked || h.held || h.heldPart || h.remoteGrab || !this.items) return;
     const r = TUNING.grabRadius * Math.max(1, this.scale);
     let it = this.items.nearest(h.pos, r);
+    if (it && ((this.canReachVR && !this.canReachVR(h, it.pos)) || (this.canGrabNow && !this.canGrabNow(this.head, h.pos)))) it = null;      // (not through a wall or a shut door)
     if (!it && this.grabExtra && this.grabExtra(h)) return;      // (a loose prop in that hand: a mug, a frame, a cushion)
     if (!it) { this.grabTommy(h); if (h.heldPart || h.heldWho || h.remoteGrab || h.joint) return;
       it = h.sel ? (h.ptrTarget || this.pointTarget(h)) : null; if (!it) return;          // pointing at something: it comes to you
+      if (this.canGrabNow && !this.canGrabNow(h.pos, it.pos)) return;      // (not if anything's in the way)
       it.pos.copy(h.pos); it.prev.copy(h.pos); it.resting = false; it.shelf = false; this.items.onPointGrab && this.items.onPointGrab(it); }
     if (it.heldBy && it.heldBy !== h) { it.heldBy.held = null; }
     it.heldBy = h; h.held = it; it.resting = false;

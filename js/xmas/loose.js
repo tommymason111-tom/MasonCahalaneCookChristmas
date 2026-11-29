@@ -144,6 +144,7 @@ export class Loose {
     let best = null, bd = 0.14;
     for (const e of this.list) { if (e.heldBy || e === this.held) continue; this.centreOf(e, _v); const d = _v.distanceTo(h.pos) - e.size * 0.45; if (d < bd) { bd = d; best = e; } }
     if (!best) return false;
+    if ((this.g.player.canReachVR && !this.g.player.canReachVR(h, this.centreOf(best, new THREE.Vector3()))) || (this.g.player.canGrabNow && !this.g.player.canGrabNow(this.g.player.head, h.pos))) return false;      // (not through a wall or a shut door)
     this.take(best); best.heldBy = h; h.extra = best; h.extraCurl = best.grip.two ? 0.6 : best.grip.curl; h.extraPose = best.grip.pose || null; best.snap = { t: 0, p: best.mesh.position.clone(), q: best.mesh.quaternion.clone() };
     best.vrOffQ = _q.copy(h.quat).invert().multiply(best.mesh.getWorldQuaternion(_q2)).clone();
     best.vrOffP = this.centreOf(best, new THREE.Vector3()).sub(h.pos).applyQuaternion(_q.copy(h.quat).invert()).multiplyScalar(0.3);
