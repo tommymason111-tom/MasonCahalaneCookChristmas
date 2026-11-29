@@ -413,9 +413,9 @@ function seenBlocked(a, b) {
   const d = a.distanceTo(b); if (d < 0.12) return false;
   _mr.set(a, _md.subVectors(b, a).normalize()); _mr.near = 0; _mr.far = d - 0.1; _mr.camera = camera;
   const foodObjs = new Set(items.items.map(i => i.obj));      // (other food in the way doesn't count)
-  for (const h of _mr.intersectObjects(scene.children, true)) { const o = h.object; if (!o.isMesh || o.isBatchedMesh || o.isInstancedMesh) continue;
-    let vis = true, food = false; for (let q = o; q; q = q.parent) { if (q.visible === false) { vis = false; break; } if (foodObjs.has(q)) food = true; } if (!vis || food || isProp(o)) continue;
-    const m = o.material; if (m && (m.opacity < 0.2 || m.visible === false)) continue; return true; }
+  for (const h of _mr.intersectObjects(scene.children, true)) { const o = h.object; if (!o.isMesh || o.isInstancedMesh || (o.isBatchedMesh && o.name !== 'mover-batch')) continue;      // (the batched doors and drawer fronts count; the batched little props don't)
+    let vis = true, food = false; for (let q = o; q; q = q.parent) { if (q.visible === false) { vis = false; break; } if (foodObjs.has(q)) food = true; } if (!vis || food || (o.name !== 'mover-batch' && isProp(o))) continue;
+    const m = o.material; if (m && (m.opacity < 0.04 || m.visible === false)) continue; return true; }      // (glass counts: you can see through a fridge door but not reach through it)
   return false;
 }
 // (a thing has size: if you can see any part of it (its middle, top, bottom or sides: a coat hanging in an open bay, under the
