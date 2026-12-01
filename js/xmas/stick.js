@@ -128,7 +128,7 @@ export class Stick {
         // the crook in his palm; the shaft from there to the tip (on the floor), with its length as made
         _b.copy(this.tip); _b.x += Math.sin(r.yaw) * R; _b.z += Math.cos(r.yaw) * R;
         const L = this.orient(hand, _b, r.yaw) || this.len; this.setLen(THREE.MathUtils.clamp(L, this.len * 0.85, this.len * 1.1));      // (the hand's a touch off the crook's spot: the tip still on the floor)
-        const hp = r.handPose && r.handPose.lArmR; if (hp && !(c.emote && c.emote.active)) hp.curl = 0.22;
+        const hp = r.handPose && r.handPose.lArmR; if (hp && !(c.emote && c.emote.active)) { hp.curl = 0.62; hp.mid = 0.62; }      // (a fist round the crook: grips.js handle)
         break; }
       case 'lean': {        // sat down: leant against the front of his seat, by his right knee
         if (!c.seated || c.down) { if (!c.down) { this.startPickup(); } break; }

@@ -11,7 +11,7 @@
 // person, shown only while it's in use, placed after the body each frame). Walking, being knocked over, grabbed or flung ends
 // it. Nothing is allocated per frame.
 import * as THREE from 'three';
-import { gripFor, shapeOf } from './grips.js';      // (the same grips as the player's own hands)
+import { gripFor, shapeOf, wrapGrip, frameQ, POSES } from './grips.js';      // (the same grips as the player's own hands)
 
 const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _u = new THREE.Vector3(), _X = new THREE.Vector3(1, 0, 0), _Z = new THREE.Vector3(0, 0, 1), _Y = new THREE.Vector3(0, 1, 0);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -168,22 +168,61 @@ const _ax = new THREE.Vector3(), _p = new THREE.Vector3(), _t = new THREE.Vector
 // NPC GRIPS FROM grips.js: the prop's own shape (shapeOf) and the grip the player's hand would use for it (gripFor: wrap round,
 // rest on the fingers, or two hands) set how far the family's fingers close round it; the palm's facing stays per prop (GRIPS).
 // Worked out once per prop.
+// NPC GRIPS FROM grips.js: what's in the hand sits in the scanned hand exactly as it would in the player's own: the same grip
+// (gripFor, from the prop's own shape: wrapped round a mug, pinched by a flute's stem, a sweet pinched, a screwdriver in the
+// fist, a phone or leaflets lying on the flat of the hand) gives where the prop sits in grip space and how far each finger
+// closes; the scanned hand's frame (handAxes: palm, along the fingers, across) is put onto grip space (X out of the back of
+// the hand, Y up the wrist, Z across to the little finger), and the forearm rolls so the prop's up stays up (a drink) or its
+// screen faces the eyes. Worked out once per prop; nothing per frame but a little vector maths.
+const _gq = new THREE.Quaternion(), _gm = new THREE.Matrix4(), _gx = new THREE.Vector3(), _gy = new THREE.Vector3(), _gz = new THREE.Vector3(), _go = new THREE.Vector3(), _gu = new THREE.Vector3();
+const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const avgCurl = (P) => P ? (P.index + P.ring + P.pinky) / 3 : 0.3;
 export function npcGripFor(mesh, kind) {
   if (mesh.userData.npcGrip) return mesh.userData.npcGrip;
-  let out = GRIPS[kind] || { palm: ['in', 0, 0], curl: 0.3 };
-  try { const was = mesh.visible; mesh.visible = true; const e = { mesh, kind: 'prop', name: kind }; e.shape = shapeOf(e); const g = gripFor(e); mesh.visible = was;
-    if (g && g.curl != null) out = { ...out, curl: THREE.MathUtils.clamp(g.two ? out.curl : (out.curl + g.curl) / 2, 0.05, 0.85), grip: g.two ? 'two' : g.q && g.p ? 'held' : 'rest' };
+  const base = GRIPS[kind] || { palm: ['in', 0, 0], curl: 0.3 }; let out = { ...base };
+  try {
+    let g = null, up = V(0, 1, 0), face = 'up', pose = null;
+    if (kind === 'phone' || kind === 'leaflets') {      // lying on the flat of the hand, screen (or the top sheet) up to the eyes
+      const th = kind === 'phone' ? 0.0045 : 0.009; g = { p: V(0.004 - th, -0.03, 0.038), q: frameQ(V(0, 0, 1), V(-1, 0, 0), V(0, 1, 0), V(0, -1, 0)) }; up = V(0, 0, 1); face = 'eyes'; pose = { index: 0.22, middle: 0.22, ring: 0.26, pinky: 0.3 };
+    } else if (kind === 'flute') { g = wrapGrip(V(0, -1, 0), V(0, 0, 1), V(0, -0.045, 0), 0.007); pose = POSES.stem; }      // by the stem, the bowl above the hand
+    else if (kind === 'screwdriver') { g = wrapGrip(V(0, -1, 0), V(0, 0, 1), V(0, 0, 0), 0.014); pose = POSES.handle; face = null; }      // round the handle, the blade out past the thumb
+    else if (kind !== 'cushion' && kind !== 'cloth' && kind !== 'handheld') {
+      const was = mesh.visible; mesh.visible = true; mesh.position.set(0, 0, 0); mesh.quaternion.identity(); const e = { mesh, kind: 'prop', name: kind }; e.shape = shapeOf(e); mesh.visible = was;
+      g = gripFor(e); pose = g && g.pose; if (g && g.two) g = null; if (kind === 'gadget') face = null; }
+    if (g && g.p && g.q) out = { ...out, gp: g.p.clone(), gq: g.q.clone(), up, face, curl: THREE.MathUtils.clamp(pose ? avgCurl(pose) : g.curl ?? out.curl, 0.05, 0.95), mid: THREE.MathUtils.clamp(pose ? pose.middle : g.curl ?? out.curl, 0.05, 0.95) };
   } catch (e) { /* (a prop grips.js can't measure keeps its own) */ }
   return (mesh.userData.npcGrip = out);
 }
+// the scanned hand's grip frame (in whatever frame its axes are given): X out of the back of the hand (the right; mirrored on the
+// left), Y up the wrist, Z across to the little finger
+function gripBasis(n, palm, along, width) { const R = n.endsWith('R'); _gx.copy(palm).multiplyScalar(R ? -1 : 1); _gy.copy(along).negate(); _gz.copy(width).negate(); }
+const mirror = (n, p, q, op, oq) => { op.copy(p); oq.copy(q); if (n.endsWith('L')) { op.x = -op.x; oq.set(oq.x, -oq.y, -oq.z, oq.w); } };
+const _mp = new THREE.Vector3(), _mq = new THREE.Quaternion();
 function gripArm(r, n, g, e) {
   const ax = r.handAxes && r.handAxes[n]; if (!ax || e <= 0.001) return;
   const pose = r.pose[n], side = n.endsWith('L') ? 1 : -1;
   _ax.copy(r.parts[n].def.dir).applyQuaternion(pose).normalize();
-  _p.copy(ax.palm).applyQuaternion(pose); _p.addScaledVector(_ax, -_p.dot(_ax));
-  _t.set(g.palm[0] === 'in' ? -side : g.palm[0] * (g.both ? -side : 1), g.palm[1], g.palm[2]); _t.addScaledVector(_ax, -_t.dot(_ax));
-  if (_p.lengthSq() > 1e-6 && _t.lengthSq() > 1e-6) { _p.normalize(); _t.normalize(); const a = Math.atan2(_c3.crossVectors(_p, _t).dot(_ax), _p.dot(_t)); pose.premultiply(_q2.setFromAxisAngle(_ax, a * e)); }
-  const hp = r.handPose && r.handPose[n]; if (hp) { hp.curl += (g.curl * e - hp.curl) * 0.35; hp.mid = hp.curl; }
+  if (g.gq && g.face) {      // (shape-driven: roll so the prop's up (or its screen) points where it should, in the body's own frame)
+    _p.copy(ax.palm).applyQuaternion(pose); _t.copy(ax.along).applyQuaternion(pose); _c3.copy(ax.width).applyQuaternion(pose); gripBasis(n, _p, _t, _c3);
+    mirror(n, g.gp, g.gq, _mp, _mq); _gu.copy(g.up).applyQuaternion(_mq); _go.set(0, 0, 0).addScaledVector(_gx, _gu.x).addScaledVector(_gy, _gu.y).addScaledVector(_gz, _gu.z);
+    _t.set(0, 1, 0); if (g.face === 'eyes') _t.set(0, 0.85, -0.55);
+    _go.addScaledVector(_ax, -_go.dot(_ax)); _t.addScaledVector(_ax, -_t.dot(_ax));
+    if (_go.lengthSq() > 1e-6 && _t.lengthSq() > 1e-6) { _go.normalize(); _t.normalize(); const a = Math.atan2(_c3.crossVectors(_go, _t).dot(_ax), _go.dot(_t)); pose.premultiply(_q2.setFromAxisAngle(_ax, a * e)); }
+  } else if (!g.gq) {
+    _p.copy(ax.palm).applyQuaternion(pose); _p.addScaledVector(_ax, -_p.dot(_ax));
+    _t.set(g.palm[0] === 'in' ? -side : g.palm[0] * (g.both ? -side : 1), g.palm[1], g.palm[2]); _t.addScaledVector(_ax, -_t.dot(_ax));
+    if (_p.lengthSq() > 1e-6 && _t.lengthSq() > 1e-6) { _p.normalize(); _t.normalize(); const a = Math.atan2(_c3.crossVectors(_p, _t).dot(_ax), _p.dot(_t)); pose.premultiply(_q2.setFromAxisAngle(_ax, a * e)); }
+  }
+  const hp = r.handPose && r.handPose[n]; if (hp) { hp.curl += (g.curl * e - hp.curl) * 0.35; hp.mid += ((g.mid ?? g.curl) * e - hp.mid) * 0.35; }
+}
+// where a shape-driven prop sits: the hand's grip frame now (world), the grip's place and turn in it
+function placeInHand(r, n, m, g) {
+  const ax = r.handAxes[n], q = r.partQuat(n, _gq), s = r.height / 1.68;
+  _p.copy(ax.palm).applyQuaternion(q); _t.copy(ax.along).applyQuaternion(q); _c3.copy(ax.width).applyQuaternion(q); gripBasis(n, _p, _t, _c3);
+  r.grip(n, _go); _go.addScaledVector(_p, 0.022 * s).addScaledVector(_t, -0.01 * s).addScaledVector(_c3, 0.038 * s);      // (grip space's origin in this hand: the fist's hole lands in the middle of the hand)
+  mirror(n, g.gp, g.gq, _mp, _mq);
+  m.position.copy(_go).addScaledVector(_gx, _mp.x * s).addScaledVector(_gy, _mp.y * s).addScaledVector(_gz, _mp.z * s);
+  _gm.makeBasis(_gx, _gy, _gz); m.quaternion.setFromRotationMatrix(_gm).multiply(_mq);
 }
 const OLD_SCANS = new Set(['karen', 'charli', 'tommy', 'paul']);
 export class Habits {
@@ -256,6 +295,9 @@ export class Habits {
   }
   hold(c, m, kind, arm, h) {
     const r = c.rag, yaw = r.yaw, a1 = arm === 'both' ? 'lArmR' : arm, ax = r.handAxes && r.handAxes[a1], s = r.height / 1.68;
+    const G = m.userData.npcGrip; if (G && G.gq && ax && arm !== 'both') { placeInHand(r, arm, m, G);
+      if (h.tilt > 0.001 && (kind === 'mug' || kind === 'flute')) { c.headPos(_v); _v.sub(m.position); _v.y = 0; if (_v.lengthSq() > 1e-6) { _v.normalize(); _ax.set(_v.z, 0, -_v.x); m.rotateOnWorldAxis(_ax, h.tilt * 1.15); } }
+      if (m.userData.screen) m.userData.screen.material.color.setHex(h.flash ? 0xffffff : 0x5aa0e8); return; }
     if (arm === 'both' || kind === 'cushion') { r.grip('lArmL', _v); r.grip('lArmR', _w); m.position.addVectors(_v, _w).multiplyScalar(0.5); }
     else r.grip(arm, m.position);
     // the hand's own frame, as it is now: palm (out of the palm), along (to the fingertips), width (across)
