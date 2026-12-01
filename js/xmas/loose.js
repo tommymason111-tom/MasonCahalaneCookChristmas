@@ -180,7 +180,7 @@ export class Loose {
   // CONTACT: the fingertips (thumb, index, middle) against the thing held: none inside its box, and the nearest within ~1 cm
   // of it; the thing's offset in the hand is nudged a little each frame until that's true (e.fix, in the hand's own frame)
   contact(e, hand, gq) {
-    if (!hand || !hand.ready || !hand.bones || !e.shape) return;
+    if (!hand || !hand.ready || !hand.bones || !e.shape || e.grip.type === 'shaft') return;      // (round a spade's shaft: its box takes in the blade, so a box test would push it out of your hand)
     // in the thing's own frame (its real shape: a box for a frame or a board, a cylinder for a mug), not a world box round it
     const sh = e.shape, ws = e.mesh.getWorldScale(_a), half = _c.copy(sh.size).multiplyScalar(0.5), up = sh.up, round = e.grip.pose && e.grip.pose.thumb === 0.75 && e.grip.pose !== undefined && (sh.size.getComponent((up + 1) % 3) < 0.13);
     let worst = 0, near = Infinity, nearL = null;      // worst: deepest a fingertip goes in (m); near: smallest gap outside

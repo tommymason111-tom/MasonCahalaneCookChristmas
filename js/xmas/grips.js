@@ -86,6 +86,8 @@ export function gripFor(e) {
   if (NAMES.hanging.test(name) && big > 0.4 && mass < 3) return T(wrapGrip(longH, U, top.clone().addScaledVector(U, -0.03), 0.012), 'hanger', POSES.handle);
   // a long tool (a spade, a rake, a broom, a spirit level, an umbrella): one hand round its shaft, a little above the middle
   if (/spade|rake|garden fork|broom|mop\b|spirit level|umbrella|walking stick|crutch/i.test(name) && mass < 3) { const ax = [L.x, L.y, L.z].indexOf(big), A = AX[ax].clone(), perp = AX[(ax + 1) % 3].clone(); return T(wrapGrip(A.clone().negate(), perp, C.clone().addScaledVector(A, big * 0.12), 0.016), 'shaft', POSES.handle); }
+  // shoes: by the heels (a pair too), hanging from the hand
+  if (NAMES.shoes.test(name)) return T(wrapGrip(longH, U, top.clone().addScaledVector(longH, -foot * 0.35), 0.02), 'handle', POSES.handle);
   if (e.kind === 'furniture' || mass > 2.5 || big > 0.55 || (big > 0.42 && !NAMES.handle.test(name)) || (e.kind === 'soft' && big > 0.26) || (NAMES.parcel.test(name) && big >= 0.25)) return { two: true, curl: 0.55, type: e.kind === 'soft' ? 'hug' : 'carry', pose: e.kind === 'soft' ? POSES.squeeze : POSES.carry };      // (a big cushion's hugged; a chair, a big present carried in both arms)
   // a picture: by its bottom edge, upright, the photo facing you
   if (e.kind === 'picture' || /photo|frame|picture/i.test(name)) {
@@ -95,15 +97,14 @@ export function gripFor(e) {
   // tiny things (a chocolate off the tree, a cotton reel): between finger and thumb
   if (NAMES.tiny.test(name) || big < 0.075) return T(restGrip(bottom, U, longH, 0.85), 'pinch', POSES.pinch);
   // shoes: by the heel; a handle (a kettle, a drill, a hairdryer, a bag): a fist round it, the thing below
-  if (NAMES.shoes.test(name)) return T(wrapGrip(longH, U, top.clone().addScaledVector(longH, -foot * 0.35), 0.02), 'handle', POSES.handle);
-  if (NAMES.handle.test(name)) return T(wrapGrip(longH, U, top.clone().addScaledVector(U, -Math.min(0.04, hU * 0.3)), 0.016), 'handle', POSES.handle);
+  if (NAMES.handle.test(name)) return T(wrapGrip(longH, U, top.clone().addScaledVector(U, 0.02), 0.016), 'handle', POSES.handle);      // (the fist just above its top, round the handle: the body hangs below it, the fingers never in it)
   if (e.kind === 'soft') return T(restGrip(bottom, U, longH, 0.6), 'squeeze', POSES.squeeze);      // (squeezed)
   // on the flat of the hand, from underneath: a slice of cake, a fruit bowl, a tub of sweets, the turkey under foil
   if (NAMES.onPalm.test(name) && foot > 0.1) return T(restGrip(bottom, U, longH, 0.1), 'flat', POSES.flat);
   // round it: a mug, a glass, a tin, a bottle (or anything taller than it's wide and slim enough to get a hand round)
   if ((NAMES.cup.test(name) || height >= foot * 0.8) && footMin <= 0.11) { const g = wrapGrip(U.clone().negate(), shortH, C, THREE.MathUtils.clamp(footMin / 2, 0.012, 0.045)); return T(g, 'wrap', withCurl(POSES.wrap, g.curl)); }
   // slim things lying along the palm, fingers round and the thumb on top (a remote, a phone, a tape measure)
-  if (NAMES.slim.test(name) || foot >= 2.4 * footMin) return T(restGrip(bottom.clone().addScaledVector(longH, -foot * 0.15), U, longH, 0.75), 'palm', POSES.palm);
+  if (NAMES.slim.test(name) || foot >= 2.4 * footMin) { const r = THREE.MathUtils.clamp(Math.min(footMin, height) / 2, 0.01, 0.03), g = wrapGrip(longH, U, C.clone().addScaledVector(longH, -foot * 0.12), r); return T(g, 'palm', { ...withCurl(POSES.wrap, g.curl), thumb: 0.35 }); }      // (in the palm, the fingers round it, the thumb along the top)
   // flat things (a book, a magazine, a board, a card): by the near edge, thumb on top, fingers underneath
   if (NAMES.flat.test(name) || height < 0.3 * footMin) return T(restGrip(bottom.clone().addScaledVector(shortH, footMin * 0.3), U, shortH.clone().negate(), 0.8), /plate|tray/i.test(name) ? 'flat' : 'edge', /plate|tray/i.test(name) ? POSES.flat : POSES.edge);
   // the rest: small ones pinched, bigger ones held round
