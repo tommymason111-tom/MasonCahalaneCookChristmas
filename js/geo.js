@@ -5,6 +5,12 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _p = new THREE.Vector3();
 
+// THE WIND (wind.js): anything made with part() inside windy({ sway, flutter, base, h }, () => { ... }) is a bit of plant:
+// kit.js merges those on their own, with each vertex weighted by its height above the plant's base, and they move in the
+// breeze. Trunks, pots and planters are made outside it, so they stay put.
+export const WIND_TAG = { cur: null };
+export function windy(tag, fn) { const prev = WIND_TAG.cur; WIND_TAG.cur = tag; try { return fn(); } finally { WIND_TAG.cur = prev; } }
+
 // Prepare a primitive: transform it, paint it one colour, strip UVs.
 export function part(geo, color, pos = [0, 0, 0], rot = [0, 0, 0], scl = [1, 1, 1]) {
   let g = geo.index ? geo.toNonIndexed() : geo;
@@ -16,6 +22,7 @@ export function part(geo, color, pos = [0, 0, 0], rot = [0, 0, 0], scl = [1, 1, 
   const arr = new Float32Array(n * 3);
   for (let i = 0; i < n; i++) { arr[i * 3] = c.r; arr[i * 3 + 1] = c.g; arr[i * 3 + 2] = c.b; }
   g.setAttribute('color', new THREE.BufferAttribute(arr, 3));
+  if (WIND_TAG.cur) g.userData.wind = WIND_TAG.cur;
   return g;
 }
 

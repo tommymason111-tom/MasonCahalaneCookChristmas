@@ -33,11 +33,12 @@ import * as THREE from 'three';
 import { Kit } from './kit.js';
 import { GlowBatch } from './glow.js';
 import { NavGrid } from '../nav.js';
-import { part, sph, cyl, merge, vcLambert } from '../geo.js';
+import { part, sph, cyl, merge, vcLambert, windy } from '../geo.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { photoSlot, dogPhotoTex, grandadPhotoTex } from '../portraits.js';
 import { canvasTex } from '../textures.js';
-import { updateOutdoor, pottedPlant } from './outdoor.js';
+import { windMesh } from '../wind.js';
+import { updateOutdoor, pottedPlant, leafBush, hedgeShell, LEAFY_HI } from './outdoor.js';
 import { rng, bulb, buildBulbs, lightString, MULTI, WARM, wreath, xmasTree, presents, reindeer, hangryTex, calendarTex, flameTex, blanketTex } from './sandybay_props.js';
 import * as TX from './sandybay_tex.js';
 import { FL, EAVE, PITCH, C, Bag, roofGeo, roofTrim, porchRoof, placeHomes, homePoint, deckFloorLocal, MODELS } from './sandybay_estate.js';
@@ -218,7 +219,7 @@ export function buildSandyBay(scene, sel = {}) {
       h: k.halos ? k.halos.list.length : 0, po: k.pools ? k.pools.list.length : 0, lamps: new Map([...(k.lamps || new Map())].map(([c, l]) => [c, l.length])), g: glassPos.length,
       W: new Map([...W.lists].map(([key, l]) => [key, l.length])), Wt: W.trim.length, ap: (k.anchorPts || []).length };
     fn();
-    for (let i = n0.p; i < k.parts.length; i++) k.parts[i].translate(0, dy, 0);
+    for (let i = n0.p; i < k.parts.length; i++) { const g = k.parts[i]; g.translate(0, dy, 0); if (g.userData.wind) g.userData.windDy = (g.userData.windDy || 0) + dy; }      // (a plant's base goes up with it: wind.js)
     const rec = k.boxRec || []; for (let i = n0.r; i < rec.length; i++) { rec[i].min[1] += dy; rec[i].max[1] += dy; }
     for (let i = n0.c; i < k.colliders.length; i++) { k.colliders[i].min.y += dy; k.colliders[i].max.y += dy; }
     for (let i = n0.b; i < k.blockers.length; i++) k.blockers[i].y1 = (k.blockers[i].y1 ?? 0.5) + dy;
@@ -233,7 +234,7 @@ export function buildSandyBay(scene, sel = {}) {
     const upY = (o) => { for (const key of ['y', 'top', 'y0', 'y1', 'cy', 'bowlY', 'floorY']) if (typeof o[key] === 'number') o[key] += dy; for (const v of Object.values(o)) if (v && typeof v === 'object' && !Array.isArray(v) && !v.isObject3D && typeof v.y === 'number') upY(v); };
     for (let i = n0.ap; i < (k.anchorPts || []).length; i++) upY(k.anchorPts[i]);
     for (const [key, l] of W.lists) for (let i = n0.W.get(key) || 0; i < l.length; i++) l[i].translate(0, dy, 0);
-    for (let i = n0.Wt; i < W.trim.length; i++) W.trim[i].translate(0, dy, 0);
+    for (let i = n0.Wt; i < W.trim.length; i++) { const g = W.trim[i]; g.translate(0, dy, 0); if (g.userData.wind) g.userData.windDy = (g.userData.windDy || 0) + dy; }
   }
 
   // ======================================================== SKY (a low winter sun), the ground
@@ -483,7 +484,7 @@ export function buildSandyBay(scene, sel = {}) {
   // the back garden: grass again (a big clear lawn), the washing line off to the right, TWO GARDEN SHEDS in the back
   // left-hand corner by the drive, facing in toward the garden; hedges round it, the long back hedge with a little gate
   // at the side path (no home behind Nan: just the hedge, then the green)
-  const hedge = (x0, z0, x1, z1, h = 1.1, key = 'hedge') => { T(key, x0, z0, x1, z1, h, h / 2, 1); k.blockers.push({ x0, x1, z0, z1, y1: h }); };
+  const hedge = (x0, z0, x1, z1, h = 1.1, key = 'hedge') => { T(key, x0, z0, x1, z1, h, h / 2, 1); k.blockers.push({ x0, x1, z0, z1, y1: h }); hedgeShell(k, x0, z0, x1, z1, h, key === 'laurel' ? { cols: [0x3e7a2a, 0x4a8a30, 0x56963a, 0x346c24, 0x60a040], r: 0.15 } : {}); };      // (HIGH / ULTRA: a leafy outline: outdoor.js)
   hedge(PLOT.x0 + 0.4, L.HEDGE.z0, PLOT.gate0, L.HEDGE.z1, 1.6, 'laurel'); hedge(PLOT.gate1, L.HEDGE.z0, L.CLUB.x0 - 0.3, L.HEDGE.z1, 1.6, 'laurel');     // (tall glossy laurel along her garden)
   hedge(L.BOUNDS.x0, L.HEDGE_NEXT.z0, PLOT.x0, L.HEDGE_NEXT.z1);                                                       // her left-hand neighbour's back hedge
   hedge(PLOT.x0, L.PEBBLE.z1 + 0.15, PLOT.x0 + 0.4, L.ROAD.z0 - 0.6, 0.95); hedge(PLOT.x1 - 0.35, FLING ? SIDECUT : L.HEDGE.z1, PLOT.x1, -3.3, 1.9, 'laurel');     // down each side of her garden
@@ -559,9 +560,9 @@ export function buildSandyBay(scene, sel = {}) {
     loose('furniture', 'the wheelie bin', 12, () => KR2.wheelieBin(k, HX0 + 0.8, HZ0 - 0.4, Math.PI)); k.blockers.push({ x0: HX0 + 0.45, x1: HX0 + 1.15, z0: HZ0 - 0.8, z1: HZ0 - 0.02, y1: 1.1 }); }        // the wheelie bin, against the back of the home by the drive (was: the gas bottles' cover, against the back of the home by the drive
   if (!FLING) { const x = LAWN.x1 + 1.5, z = (LAWN.z0 + LAWN.z1) / 2; k.cyl(0.05, 0.05, 1.8, x, 0.9, z, 0xc8ccd0, 8); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + 0.3; k.box(1.3, 0.025, 0.025, x + Math.cos(a) * 0.65, 1.75, z + Math.sin(a) * 0.65, 0xc8ccd0, { rot: [0, -a, 0] }); } k.blockers.push({ x0: x - 0.1, x1: x + 0.1, z0: z - 0.1, z1: z + 0.1, y1: 1.8 }); }
   // a few neat round bushes and a cordyline or two along the plot's edges (Canvey's palm trees)
-  const cordyline = (x, z, h = 1.6) => { k.cyl(0.07, 0.1, h, x, h / 2, z, 0x6a5440, 6); for (let i = 0; i < 16; i++) { const a = i * 2.4, e = 0.2 + (i % 4) * 0.35; const g = new THREE.ConeGeometry(0.035, 0.75, 3); g.translate(0, 0.37, 0); g.rotateZ(e); g.rotateY(a); k.parts.push(part(g, i % 2 ? 0x4a6a2a : 0x5a7a34, [x, h, z])); } k.blockers.push({ x0: x - 0.15, x1: x + 0.15, z0: z - 0.15, z1: z + 0.15, y1: h + 0.5 }); };
+  const cordyline = (x, z, h = 1.6) => { k.cyl(0.07, 0.1, h, x, h / 2, z, 0x6a5440, 6); for (let i = 0; i < 16; i++) { const a = i * 2.4, e = 0.2 + (i % 4) * 0.35; const g = new THREE.ConeGeometry(0.035, 0.75, 3); g.translate(0, 0.37, 0); g.rotateZ(e); g.rotateY(a); windy({ sway: 0.06, flutter: 0.018, base: h - 0.7, h: 1.4 }, () => k.parts.push(part(g, i % 2 ? 0x4a6a2a : 0x5a7a34, [x, h, z]))); } k.blockers.push({ x0: x - 0.15, x1: x + 0.15, z0: z - 0.15, z1: z + 0.15, y1: h + 0.5 }); };
   cordyline(DRIVE.x1 + 0.45, DPATH.z1 + 0.75); cordyline(DECK.x1 - 1.5, FRONTZ - 0.1, 1.9); cordyline(22.0, 6.6, 2.1); cordyline(-15.0, 4.5, 1.7);
-  for (const [x, z, r] of [[HX0 + 2.4, DPATH.z1 + 0.6, 0.35], [HX0 + 1.3, DPATH.z1 + 0.55, 0.3], [DECK.x1 - 3.7, FRONTZ - 0.2, 0.32], [8.0, HZ0 - 0.45, 0.3], [-3.0, HZ0 - 0.45, 0.28]]) { k.parts.push(part(new THREE.IcosahedronGeometry(r, 1), 0x3a6a2a, [x, r * 0.8, z], [0, 0, 0], [1.2, 0.85, 1.2])); k.blockers.push({ x0: x - r, x1: x + r, z0: z - r, z1: z + r, y1: r * 1.5 }); }
+  for (const [x, z, r] of [[HX0 + 2.4, DPATH.z1 + 0.6, 0.35], [HX0 + 1.3, DPATH.z1 + 0.55, 0.3], [DECK.x1 - 3.7, FRONTZ - 0.2, 0.32], [8.0, HZ0 - 0.45, 0.3], [-3.0, HZ0 - 0.45, 0.28]]) { if (LEAFY_HI) leafBush(k, x, r * 0.8, z, r * 1.15, { sy: 0.78, base: 0, h: r * 1.7, cols: [0x2e5a22, 0x3a6a2a, 0x46782f, 0x2a5220, 0x52843a] }); else windy({ sway: 0.025, flutter: 0.006, base: 0, h: r * 1.6 }, () => k.parts.push(part(new THREE.IcosahedronGeometry(r, 1), 0x3a6a2a, [x, r * 0.8, z], [0, 0, 0], [1.2, 0.85, 1.2]))); k.blockers.push({ x0: x - r, x1: x + r, z0: z - r, z1: z + r, y1: r * 1.5 }); }
   // THE GREEN behind Nan's hedge: clear grass along Pebble Road, a bench at its far end, a tree, the green's own sign
   { const bx = GREEN.x1 + 0.5, bz = (GREEN.z0 + GREEN.z1) / 2; for (const s of [-1, 1]) k.box(0.5, 0.45, 0.06, bx, 0.23, bz + s * 0.8, 0x1e1f21); for (let i = 0; i < 4; i++) k.box(0.1, 0.03, 1.7, bx - 0.15 + i * 0.12, 0.46, bz, 0x2e2f31);
     k.blockers.push({ x0: bx - 0.3, x1: bx + 0.3, z0: bz - 0.85, z1: bz + 0.85, y1: 0.9 }); k.seats.push({ x: bx, z: bz - 0.4, yaw: -Math.PI / 2, h: 0.47 }, { x: bx, z: bz + 0.4, yaw: -Math.PI / 2, h: 0.47 });
@@ -569,7 +570,7 @@ export function buildSandyBay(scene, sel = {}) {
       for (const d of [-1, 1]) k.label('green', 1.2, 0.4, [sx, 1.0, sz + d * 0.03], [0, d > 0 ? 0 : Math.PI, 0], { tex });
       for (const x of [sx - 0.45, sx + 0.45]) k.box(0.05, 1.0, 0.05, x, 0.5, sz, 0x26282a); k.blockers.push({ x0: sx - 0.6, x1: sx + 0.6, z0: sz - 0.1, z1: sz + 0.1, y1: 1.2 }); }
     const tx = GREEN.x1 + 1.6, tz = L.HEDGE.z0 - 1.4;
-    k.cyl(0.12, 0.18, 2.4, tx, 1.2, tz, 0x7a6a5a, 7); k.parts.push(part(new THREE.IcosahedronGeometry(1.4, 1), 0x4a6a32, [tx, 3.2, tz], [0, 0, 0], [1, 1.1, 1])); k.blockers.push({ x0: tx - 0.2, x1: tx + 0.2, z0: tz - 0.2, z1: tz + 0.2, y1: 3 }); }
+    k.cyl(0.12, 0.18, 2.4, tx, 1.2, tz, 0x7a6a5a, 7); if (LEAFY_HI) leafBush(k, tx, 3.2, tz, 1.45, { sy: 1.08, base: 0, h: 4.7, sway: 0.08, flutter: 0.01, cols: [0x3e5e2a, 0x4a6a32, 0x56763a, 0x34522a, 0x5e7e40] }); else windy({ sway: 0.07, flutter: 0.008, base: 0, h: 4.7 }, () => k.parts.push(part(new THREE.IcosahedronGeometry(1.4, 1), 0x4a6a32, [tx, 3.2, tz], [0, 0, 0], [1, 1.1, 1]))); k.blockers.push({ x0: tx - 0.2, x1: tx + 0.2, z0: tz - 0.2, z1: tz + 0.2, y1: 3 }); }
   // THE BACK DOOR'S STEPS: wide pale steps (a landing at the door, three treads down to the paving), a black railing with
   // glass either side; the garden hose on its reel to the right of them (as you face the house), an outdoor tap; a little
   // round bistro table for two on the paving beside them, a mug on it
@@ -1202,7 +1203,8 @@ export function buildSandyBay(scene, sel = {}) {
   k.parts.push(...W.trim); W.trim = [];
   const mats = buildMats();
   for (const [m, key] of loosePend) if (mats[key]) m.material = mats[key];
-  for (const [key] of W.lists) { const g = W.merged(key); if (!g) continue; const mat = mats[key]; if (!mat) { console.warn('sandybay: no material for', key); continue; } const m = new THREE.Mesh(g, mat); m.userData.bag = key; scene.add(m); }
+  for (const [key] of W.lists) { const g = W.merged(key); if (!g) continue; const mat = mats[key]; if (!mat) { console.warn('sandybay: no material for', key); continue; } const m = new THREE.Mesh(g, mat); m.userData.bag = key; scene.add(m);
+    if (key === 'hedge' || key === 'laurel') windMesh(m, 'height', { y0: 0.25, y1: key === 'laurel' ? 1.9 : 1.2, sway: 0.016, flutter: 0.005 }); }      // (the hedges stir in the wind from the ground up: wind.js)
   placeHomes(scene, resort.homes, { siding: { white: mats.sidW, band: mats.sidB, grey: mats.sidG }, roof: mats.roof, trim: vcLambert });
   buildBulbs(k, scene);
   // the outdoor furniture of the whole resort merged in big 30 m tiles (a handful of draws for the street, the club,
@@ -1356,7 +1358,7 @@ export function buildSandyBay(scene, sel = {}) {
 function buildMats() {
   const lam = (map, o = {}) => new THREE.MeshLambertMaterial({ map, ...o });
   const render = lam(TX.renderTex()), env = TX.roomEnvTex();
-  return {
+  const M = {
     sidB: lam(TX.sidingTex({ band: 0.9 })), sidW: lam(TX.sidingTex({ band: 0 })), sidG: lam(TX.sidingTex({ band: 0, base: '#c9cccc' })),
     sid: lam(TX.sidingTex({ band: 0.9 })),
     roof: lam(TX.roofTileTex(), { side: THREE.DoubleSide }), slate: lam(TX.slateTex(), { side: THREE.DoubleSide }),
@@ -1379,6 +1381,10 @@ function buildMats() {
     mirror: new THREE.MeshPhongMaterial({ color: 0xc8d2d6, envMap: env, combine: THREE.MixOperation, reflectivity: 0.9, shininess: 120, specular: 0x666666 }),
     chrome: new THREE.MeshPhongMaterial({ color: 0xc4c8cc, envMap: env, combine: THREE.MixOperation, reflectivity: 0.62, shininess: 110, specular: 0xffffff }),
   };
+  // (HIGH / ULTRA: the marble and the worktops catch a soft reflection of the room: look.js richMaterials)
+  for (const [key, k] of [['marbleK', 0.14], ['marbleB', 0.12], ['ktop', 0.1]]) if (M[key]) M[key].userData.gloss = k;
+  M.lawn.map.userData.grass = true;      // (real grass, not the artificial lawn: tufts grow on it on HIGH / ULTRA, outdoor.js grassTufts)
+  return M;
 }
 
 // Christmas cards hung on a ribbon along a wall: axis 'x' (along x at z) or 'z'; d = which way they face

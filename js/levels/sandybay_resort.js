@@ -6,7 +6,7 @@
 // HEATED POOL, the white SEA WALL with the promenade, the stepped revetment, the beach and the estuary, lamp posts,
 // street names, and row after row of neighbours' park homes (instanced).
 import * as THREE from 'three';
-import { part, sph, cyl } from '../geo.js';
+import { part, sph, cyl, windy } from '../geo.js';
 import { bulb, lightString, MULTI, WARM, xmasTree, reindeer, shade } from './sandybay_props.js';
 import { waterMaterial } from './outdoor.js';
 import * as TX from './sandybay_tex.js';
@@ -133,7 +133,7 @@ export function buildResort(k, scene, W, rnd) {
     const piers = (x0, x1, z, gap = null, h = 1.0) => {
       for (let x = x0; x <= x1 + 0.01; x += 2.6) { if (gap && x > gap[0] && x < gap[1]) continue;
         T('brick', x - 0.22, z - 0.22, x + 0.22, z + 0.22, h, h / 2, 1); k.blockers.push({ x0: x - 0.22, x1: x + 0.22, z0: z - 0.22, z1: z + 0.22, y1: h + 0.4 });
-        k.box(0.5, 0.06, 0.5, x, h + 0.03, z, 0xdedad0); k.box(0.42, 0.24, 0.42, x, h + 0.18, z, 0x2e2f31); k.parts.push(part(new THREE.IcosahedronGeometry(0.2, 1), 0x3e6a2a, [x, h + 0.38, z], [0, 0, 0], [1.1, 0.7, 1.1]));
+        k.box(0.5, 0.06, 0.5, x, h + 0.03, z, 0xdedad0); k.box(0.42, 0.24, 0.42, x, h + 0.18, z, 0x2e2f31); windy({ sway: 0.02, flutter: 0.006, base: h + 0.25, h: 0.35 }, () => k.parts.push(part(new THREE.IcosahedronGeometry(0.2, 1), 0x3e6a2a, [x, h + 0.38, z], [0, 0, 0], [1.1, 0.7, 1.1])));
         for (let i = 0; i < 4; i++) k.parts.push(part(sph(0.04, 6, 4), [0xc8102e, 0xf4f4f4, 0xc8102e, 0xffd84a][i], [x + Math.cos(i * 1.6) * 0.14, h + 0.45, z + Math.sin(i * 1.6) * 0.14]));    // winter pansies / cyclamen
         const nx = x + 2.6; if (nx <= x1 + 0.01 && !(gap && nx > gap[0] && nx < gap[1])) { k.box(2.16, 0.04, 0.04, x + 1.3, 0.95, z, BLACK); k.box(2.16, 0.04, 0.04, x + 1.3, 0.15, z, BLACK); for (let t = 0.12; t < 2.1; t += 0.13) k.box(0.02, 0.8, 0.02, x + 0.22 + t, 0.55, z, BLACK); k.blockers.push({ x0: x, x1: nx, z0: z - 0.05, z1: z + 0.05, y1: 1.0 }); }
       } };
@@ -164,7 +164,7 @@ export function buildResort(k, scene, W, rnd) {
     for (let x = 29.4; x < 41; x += 1.5) lounger(x, -4.55, 0);
     for (const x of [28.6, 32.1, 35.1, 38.1, 41.6]) { parasol(x, 4.75, x > 35 ? 0x23304a : 0x2c2d30); parasol(x + 0.1, -4.55, x > 35 ? 0x2c2d30 : 0x23304a); }
     // a Christmas tree on the terrace, outdoor heaters, a bench or two
-    xmasTree(k, 28.9, -7.6, { h: 3.0, R: 1.0, rnd });
+    xmasTree(k, 28.9, -7.6, { h: 3.0, R: 1.0, rnd, outdoor: true });
     for (const x of [30.2, 39.4]) { k.cyl(0.25, 0.28, 0.08, x, 0.04, -7.3, 0x5a5c5e, 10); k.cyl(0.05, 0.05, 2.1, x, 1.05, -7.3, 0x5a5c5e, 6); k.cyl(0.45, 0.2, 0.25, x, 2.2, -7.3, 0x6a6c6e, 12); k.blockers.push({ x0: x - 0.3, x1: x + 0.3, z0: -7.6, z1: -7.0, y1: 2.3 }); }
   }
 
@@ -181,7 +181,7 @@ export function buildResort(k, scene, W, rnd) {
     flat('slab', PX0, -90, PX1, 90, 0.012, 1.2); flat('slab', X - 1.5, gz0, PX0, gz1, 0.013, 1.2);
     for (let z = -60; z < 60; z += 7.5) {
       if (Math.abs(z - (gz0 + gz1) / 2) < 3) continue;
-      const pot = (zz) => { k.cyl(0.32, 0.24, 0.55, PX0 + 0.45, 0.275, zz, 0xb5653a, 12); k.cyl(0.34, 0.34, 0.05, PX0 + 0.45, 0.55, zz, 0xc27245, 12); k.cyl(0.03, 0.03, 0.8, PX0 + 0.45, 0.9, zz, 0x5a4030, 5); k.parts.push(part(new THREE.IcosahedronGeometry(0.42, 1), 0x2f5a26, [PX0 + 0.45, 1.55, zz])); k.blockers.push({ x0: PX0 + 0.13, x1: PX0 + 0.77, z0: zz - 0.32, z1: zz + 0.32, y1: 1.9 }); };
+      const pot = (zz) => { k.cyl(0.32, 0.24, 0.55, PX0 + 0.45, 0.275, zz, 0xb5653a, 12); k.cyl(0.34, 0.34, 0.05, PX0 + 0.45, 0.55, zz, 0xc27245, 12); k.cyl(0.03, 0.03, 0.8, PX0 + 0.45, 0.9, zz, 0x5a4030, 5); windy({ sway: 0.03, flutter: 0.006, base: 0.9, h: 1.1 }, () => k.parts.push(part(new THREE.IcosahedronGeometry(0.42, 1), 0x2f5a26, [PX0 + 0.45, 1.55, zz]))); k.blockers.push({ x0: PX0 + 0.13, x1: PX0 + 0.77, z0: zz - 0.32, z1: zz + 0.32, y1: 1.9 }); };
       pot(z - 1.4); pot(z + 1.4);
       // a dark bench (anthracite frame, dark slats) between the pots, facing the sea
       const bz = z; for (const s of [-1, 1]) k.box(0.5, 0.45, 0.06, PX0 + 0.5, 0.23, bz + s * 0.8, 0x1e1f21);
@@ -210,7 +210,7 @@ export function buildResort(k, scene, W, rnd) {
   }
 
   // ================================================= outside the park: Thorney Bay Road's verges, trees, Canvey's houses
-  { const tree = (x, z, s = 1) => { k.cyl(0.12 * s, 0.18 * s, 2.6 * s, x, 1.3 * s, z, 0x6a5a4a, 6); k.parts.push(part(new THREE.IcosahedronGeometry(1.5 * s, 1), [0x4a6a32, 0x557a3a, 0x3e5e2c][Math.abs(Math.round(x + z)) % 3], [x, 3.4 * s, z], [0, x, 0], [1, 1.15, 1])); };
+  { const tree = (x, z, s = 1) => { k.cyl(0.12 * s, 0.18 * s, 2.6 * s, x, 1.3 * s, z, 0x6a5a4a, 6); windy({ sway: 0.09 * s, flutter: 0.01, base: 0, h: 5 * s }, () => k.parts.push(part(new THREE.IcosahedronGeometry(1.5 * s, 1), [0x4a6a32, 0x557a3a, 0x3e5e2c][Math.abs(Math.round(x + z)) % 3], [x, 3.4 * s, z], [0, x, 0], [1, 1.15, 1]))); };
     const RDM = (RD.z0 + RD.z1) / 2;
     for (let z = -60; z < 70; z += 7) { if (Math.abs(z - RDM) < 6) continue; tree(-40.5, z + (Math.abs(z) % 3), 0.9 + (Math.abs(z) % 5) * 0.08); }
     for (let z = -60; z < 70; z += 9) if (Math.abs(z - RDM) > 8) T('hedge', -29.6, z, -28.6, z + 8.6, 1.4, 0.7, 1);
@@ -226,7 +226,7 @@ export function buildResort(k, scene, W, rnd) {
     const z = B.z1 - 0.25;
     for (const [x0, x1] of [[5.4, 7.6], [8.8, 11.0]]) { for (const x of [x0 + 0.1, x1 - 0.1]) for (const s of [-1, 1]) k.box(0.05, 1.05, 0.05, x, 0.5, z + s * 0.18, 0xf4f4f0, { rot: [s * 0.18, 0, 0] });
       for (const y of [0.85, 0.45]) for (let i = 0; i < 6; i++) k.box((x1 - x0) / 6, 0.18, 0.03, x0 + (i + 0.5) * (x1 - x0) / 6, y, z, (i + (y > 0.6 ? 0 : 1)) % 2 ? 0xc8102e : 0xf8f8f8); }
-    k.box(0.9, 0.45, 0.9, 8.2, 0.225, z + 0.1, 0x3a3c40); xmasTree(k, 8.2, z + 0.1, { h: 1.9, R: 0.55, rnd, y0: 0.45 });
+    k.box(0.9, 0.45, 0.9, 8.2, 0.225, z + 0.1, 0x3a3c40); xmasTree(k, 8.2, z + 0.1, { h: 1.9, R: 0.55, rnd, y0: 0.45, outdoor: true });
     lightString(k, [[5.4, 0.95, z - 0.03], [11.0, 0.95, z - 0.03]], { spacing: 0.22, sag: 0.04, colors: MULTI, halo: 0.07, wire: null });
     for (const x of [5.6, 7.4]) k.box(0.05, 1.45, 0.05, x, 0.72, z, 0x26282a); k.label('SEAFARER DRIVE CLOSED 2-5PM: SANDY BAY CAROL SINGERS (JOAN ON DESCANT)', 2.0, 0.32, [6.5, 1.3, z - 0.03], [0, Math.PI, 0], { bg: '#ffffff', fg: '#c8102e', border: '#2a5a3a', size: 40 });
     // the promenade's ends: groups of terracotta pots with clipped bays

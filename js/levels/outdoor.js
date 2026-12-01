@@ -2,7 +2,9 @@
 // moving water (ripples, sky reflections that get stronger at a glancing angle, sun glints), and leafy
 // foliage (hedges and trees covered in hundreds of overlapping leaf clumps, not smooth shapes).
 import * as THREE from 'three';
-import { part } from '../geo.js';
+import { part, windy, WIND_TAG } from '../geo.js';
+import { quality } from '../quality.js';
+import { makeWindy } from '../wind.js';
 
 // ---- the sky: a big sphere that follows the camera, drawn behind everything
 const SKY_VS = `varying vec3 vDir; void main() { vDir = normalize(position); vec4 p = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * p; gl_Position.z = gl_Position.w * 0.99999; }`;
@@ -88,6 +90,72 @@ export function updateOutdoor(t) { for (const m of waters) m.uniforms.uTime.valu
 const GREENS = [0x2e5a1e, 0x3a6a24, 0x4a7a2c, 0x56883a, 0x3e7030, 0x6a9a42, 0x2a4e1c];
 let seed = 1; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const shade = (c, k) => new THREE.Color(c).multiplyScalar(k).getHex();
+// (HIGH and ULTRA, phones and computers: the plants are leafier. The Quest (MEDIUM) keeps the lighter ones it's tuned for)
+export const LEAFY_HI = ['ultra', 'high'].includes(quality.buildTier);
+// a plant's wind (wind.js), unless it's part of something already given one
+const wind = (tag, fn) => windy(WIND_TAG.cur || tag, fn);
+
+// A LEAFY BUSH (or a tree's crown): a dark core and a skin of overlapping leaf clumps in a few greens, so it reads as a
+// mass of leaves, not a ball. Denser on HIGH / ULTRA. It moves in the wind from its base up (base / h: where the plant
+// stands and how tall it is, if that isn't just this ball: a crown on a trunk)
+export function leafBush(k, x, y, z, r, { cols = GREENS, sy = 1, n = 0, base = null, h = null, sway = null, flutter = null, indoor = false, seedAt = true } = {}) {
+  if (seedAt) seed = (Math.abs(Math.round(x * 997 + z * 131 + y * 17)) % 2147483646) + 1;
+  wind({ sway: sway ?? Math.min(0.09, 0.02 + r * 0.045), flutter: flutter ?? 0.007, base: base ?? (y - r * sy), h: h ?? Math.max(0.2, 2 * r * sy), indoor }, () => {
+    k.parts.push(part(new THREE.IcosahedronGeometry(r * 0.8, 1), shade(cols[0], 0.68), [x, y, z], [0, 0, 0], [1, sy, 1]));
+    const N = n ? Math.round(n * (LEAFY_HI ? 1.6 : 1)) : Math.round((LEAFY_HI ? 120 : 40) * r * r + (LEAFY_HI ? 16 : 10)), cr = LEAFY_HI ? 0.78 : 1;
+    for (let i = 0; i < N; i++) { const u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, s2 = Math.sqrt(1 - u * u), rr = r * (0.82 + rnd() * 0.22);
+      const g = new THREE.IcosahedronGeometry(r * (0.2 + rnd() * 0.13) * cr, 0); g.scale(1 + rnd() * 0.35, 0.7 + rnd() * 0.35, 1 + rnd() * 0.35); g.rotateY(rnd() * 6); g.rotateX((rnd() - 0.5) * 0.9);
+      const lit = 0.82 + 0.3 * (u * 0.5 + 0.5) + rnd() * 0.12;      // (a touch lighter on top, where the sun gets it)
+      k.parts.push(part(g, shade(cols[Math.floor(rnd() * cols.length)], lit), [x + Math.cos(a) * s2 * rr, y + u * rr * sy, z + Math.sin(a) * s2 * rr])); }
+  });
+}
+// A HEDGE'S LEAFY SKIN (HIGH / ULTRA): over a clipped hedge drawn as a textured box, a scatter of leaf clumps breaking up
+// its top edge and its faces, so it has a real, uneven outline against the sky; they stir in the wind with it
+export function hedgeShell(k, x0, z0, x1, z1, h, { cols = [0x3a6a2a, 0x467a30, 0x52863a, 0x30602a, 0x5a8e40], step = 0.32, r = 0.13, seedK = 1 } = {}) {
+  if (!LEAFY_HI) return;
+  seed = (Math.abs(Math.round(x0 * 131 + z0 * 71 + seedK * 7)) % 2147483646) + 1;
+  const along = x1 - x0 >= z1 - z0, L = along ? x1 - x0 : z1 - z0, a0 = along ? x0 : z0, w0 = along ? z0 : x0, w1 = along ? z1 : x1;
+  const P = (a, y, w, rr, lit) => { const g = new THREE.IcosahedronGeometry(rr, 0); g.scale(1 + rnd() * 0.4, 0.7 + rnd() * 0.3, 1 + rnd() * 0.4); g.rotateY(rnd() * 6); g.rotateX((rnd() - 0.5) * 0.8);
+    k.parts.push(part(g, shade(cols[Math.floor(rnd() * cols.length)], lit * (0.85 + rnd() * 0.3)), along ? [a, y, w] : [w, y, a])); };
+  windy({ sway: 0.018, flutter: 0.006, base: 0, h }, () => {
+    for (let a = a0 + step * 0.4; a < a0 + L - step * 0.2; a += step * (0.7 + rnd() * 0.5)) {
+      for (const w of [w0, w1]) P(a, h - 0.04 - rnd() * 0.06, w + (w === w0 ? 0.01 : -0.01), r * (0.8 + rnd() * 0.6), 1.12);      // (the top edges, sunlit)
+      if (rnd() < 0.7) P(a + (rnd() - 0.5) * step, h + 0.02, w0 + (w1 - w0) * (0.2 + rnd() * 0.6), r * (0.7 + rnd() * 0.5), 1.18);      // (tufts on top)
+      for (let y = 0.25 + rnd() * 0.2; y < h - 0.2; y += step * (1.1 + rnd() * 0.8)) for (const w of [w0, w1]) if (rnd() < 0.22) P(a + (rnd() - 0.5) * step * 0.8, y, w + (w === w0 ? -0.02 : 0.02), r * (0.6 + rnd() * 0.5), 0.92); }
+  });
+}
+// GRASS (HIGH / ULTRA): little tufts of blades on the real grass round the house (not the artificial lawn), in one
+// instanced draw, blowing in the wind (wind.js). Where they go: a ray down from above each spot must land on a floor whose
+// picture is grass (its texture's userData.grass), clear of anything solid and outside the house
+export function grassTufts(scene, room, { per = 6, max = 9000, R = 22 } = {}) {
+  if (!LEAFY_HI) return null;
+  const floors = []; scene.traverse(o => { if (!o.isMesh || o.isInstancedMesh || !o.material || Array.isArray(o.material) || !o.material.map) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox; if (o.material.polygonOffset || bb.max.y - bb.min.y < 0.25) floors.push(o); });
+  if (!floors.some(f => f.material.map.userData.grass)) return null;
+  const c = room.start || { x: 0, z: 0 }, x0 = c.x - R, x1 = c.x + R, z0 = c.z - R, z1 = c.z + R;      // (round where you start, over the fences too: the neighbours' grass and the verges)
+  const ray = new THREE.Raycaster(), dn = new THREE.Vector3(0, -1, 0), o = new THREE.Vector3(), spots = [];
+  seed = 4242; const N = Math.min(max * 3, Math.round((x1 - x0) * (z1 - z0) * per));
+  for (let i = 0; i < N && spots.length < max; i++) { const x = x0 + rnd() * (x1 - x0), z = z0 + rnd() * (z1 - z0);
+    if (room.indoors && room.indoors(x, z)) continue;
+    if ((room.blockers || []).some(k => x > k.x0 - 0.05 && x < k.x1 + 0.05 && z > k.z0 - 0.05 && z < k.z1 + 0.05)) continue;
+    ray.set(o.set(x, 4, z), dn); ray.far = 6; const hit = ray.intersectObjects(floors, false)[0];
+    if (!hit || !hit.object.material.map.userData.grass) continue;
+    spots.push([x, hit.point.y, z, hit.object.material.map]); }
+  if (!spots.length) return null;
+  // one tuft: five thin blades, leaning out a little, darker at the root
+  // (coloured like the grass they grow from: each grass picture's average colour, a little darker at the root, lighter at the tip)
+  const avg = new Map(), avgOf = (t) => { if (avg.has(t.image)) return avg.get(t.image); const c = document.createElement('canvas'); c.width = c.height = 1; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(t.image, 0, 0, 1, 1); const d = g.getImageData(0, 0, 1, 1).data;
+    const col = new THREE.Color().setRGB(d[0] / 255, d[1] / 255, d[2] / 255, THREE.SRGBColorSpace); avg.set(t.image, col); return col; };
+  const P = [], C = [], A = [], col = new THREE.Color(), base = new THREE.Color(0.55, 0.55, 0.55), tip = new THREE.Color(1.25, 1.3, 1.15);
+  for (let j = 0; j < 5; j++) { const a = j / 5 * Math.PI * 2 + rnd(), h = 0.05 + rnd() * 0.06, w = 0.006 + rnd() * 0.004, lx = Math.cos(a) * 0.03, lz = Math.sin(a) * 0.03, sx = -Math.sin(a) * w, sz = Math.cos(a) * w;
+    P.push(-sx, 0, -sz, sx, 0, sz, lx, h, lz); for (const k of [0, 0, 1]) { col.copy(base).lerp(tip, k); C.push(col.r, col.g, col.b); } A.push(0, 0, 0, 0, 0.03, 0.012); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setAttribute('aWind', new THREE.Float32BufferAttribute(A, 2)); g.computeVertexNormals();
+  for (let i = 0, n = g.attributes.normal; i < n.count; i++) n.setXYZ(i, 0, 1, 0);      // (lit like the ground they grow from)
+  const mat = makeWindy(new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), 'attr');
+  const im = new THREE.InstancedMesh(g, mat, spots.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), tc = new THREE.Color();
+  spots.forEach(([x, y, z, t], i) => { const k = 0.7 + rnd() * 0.7; im.setMatrixAt(i, m4.compose(v.set(x, y + 0.002, z), q.setFromAxisAngle(Y, rnd() * 6.28), s.set(k, k * (0.8 + rnd() * 0.5), k))); im.setColorAt(i, tc.copy(avgOf(t)).multiplyScalar(0.85 + rnd() * 0.3)); });
+  im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.computeBoundingSphere(); im.userData.windy = 'grass'; im.receiveShadow = true; im.name = 'grass tufts';
+  scene.add(im); return im;
+}
 function clump(k, x, y, z, r, greens = GREENS) {
   const g = new THREE.IcosahedronGeometry(r, 0); g.scale(1 + rnd() * 0.4, 0.75 + rnd() * 0.4, 1 + rnd() * 0.4); g.rotateY(rnd() * 6); g.rotateX((rnd() - 0.5) * 0.8);
   k.parts.push(part(g, shade(greens[Math.floor(rnd() * greens.length)], 0.85 + rnd() * 0.3), [x, y, z]));
@@ -97,24 +165,28 @@ export function leafyHedge(k, x0, z0, x1, z1, h, opts = {}) {
   const step = opts.step || 0.22, r = opts.r || 0.15, core = opts.core ?? 0x24461a;
   k.box(x1 - x0 - 0.12, h - 0.1, z1 - z0 - 0.12, (x0 + x1) / 2, (h - 0.1) / 2, (z0 + z1) / 2, core);
   const J = () => (rnd() - 0.5) * step * 0.7;
+  wind({ sway: 0.018, flutter: 0.006, base: 0, h }, () => {
   for (let x = x0 + step / 2; x < x1; x += step) for (let z = z0 + step / 2; z < z1; z += step) clump(k, x + J(), h - 0.05 + rnd() * 0.08, z + J(), r * (0.8 + rnd() * 0.5));    // the top
   for (let y = 0.12; y < h - 0.05; y += step * 0.9) {
     for (let x = x0 + step / 2; x < x1; x += step) for (const z of [z0 + 0.03, z1 - 0.03]) clump(k, x + J(), y + J(), z + J() * 0.3, r * (0.8 + rnd() * 0.5));
     for (let z = z0 + step / 2; z < z1; z += step) for (const x of [x0 + 0.03, x1 - 0.03]) clump(k, x + J() * 0.3, y + J(), z + J(), r * (0.8 + rnd() * 0.5));
   }
+  });
   k.blockers.push({ x0, x1, z0, z1, y1: h });
 }
 // a round bush / tree crown: a ball of clumps
 export function leafyBall(k, x, y, z, R, opts = {}) {
   if (globalThis.__SB_AUDIT) globalThis.__SB_INST = (globalThis.__SB_INST || 0) + 1;      // (the overlap audit: one instance)
   const n = opts.n || Math.round(R > 1.2 ? 34 * R * R + 12 : 60 * R * R + 12), r = opts.r || Math.max(0.12, R > 1.2 ? R * 0.27 : R * 0.22);   // (big crowns: fewer, larger clumps)
+  wind({ sway: Math.min(0.09, 0.02 + R * 0.045), flutter: 0.007, base: opts.base ?? (y - R), h: opts.h ?? 2 * R }, () => {
   k.parts.push(part(new THREE.IcosahedronGeometry(R * 0.82, 1), shade(GREENS[0], 0.8), [x, y, z]));
   for (let i = 0; i < n; i++) { const u = rnd() * 2 - 1, a = rnd() * Math.PI * 2, s = Math.sqrt(1 - u * u), rr = R * (0.85 + rnd() * 0.2);
     clump(k, x + Math.cos(a) * s * rr, y + u * rr * 0.85, z + Math.sin(a) * s * rr, r * (0.7 + rnd() * 0.6)); }
+  });
 }
 
 // ---- a full potted plant (a kentia-palm / fern sort: arching fronds thick with leaflets) in a pot with soil
-export function pottedPlant(k, x, z, { s = 1, pot = 0x2a2420, rim = null, fronds = 18, kind = 'palm' } = {}) {
+export function pottedPlant(k, x, z, { s = 1, pot = 0x2a2420, rim = null, fronds = 18, kind = 'palm', indoor = true } = {}) {
   if (globalThis.__SB_AUDIT) globalThis.__SB_INST = (globalThis.__SB_INST || 0) + 1;      // (the overlap audit: one instance)
   const ph = 0.46 * s, pr = 0.22 * s;
   k.parts.push(part(new THREE.CylinderGeometry(pr, pr * 0.75, ph, 18), pot, [x, ph / 2, z]));
@@ -122,7 +194,9 @@ export function pottedPlant(k, x, z, { s = 1, pot = 0x2a2420, rim = null, fronds
   k.parts.push(part(new THREE.CylinderGeometry(pr * 0.96, pr * 0.96, 0.02, 16), 0x3a2a1c, [x, ph - 0.02, z]));
   k.blockers.push({ x0: x - pr, x1: x + pr, z0: z - pr, z1: z + pr, y1: ph });
   const LEAF = [0x2e6a26, 0x3a7a2e, 0x2a5e22, 0x468a34, 0x356e28];
-  if (kind === 'bush') { leafyBall(k, x, ph + 0.35 * s, z, 0.42 * s, { n: 90, r: 0.07 * s }); return; }
+  const wt = { sway: 0.03 * s, flutter: 0.006, base: ph, h: 0.9 * s, indoor };
+  if (kind === 'bush') { wind(wt, () => leafyBall(k, x, ph + 0.35 * s, z, 0.42 * s, { n: 90, r: 0.07 * s })); return; }
+  wind(wt, () => {
   for (let f = 0; f < fronds; f++) {
     const a = f * 2.39996 + rnd() * 0.3, e = 0.95 + (f % 4) * 0.15 + rnd() * 0.15, L = (0.85 + rnd() * 0.5) * s, gr = (0.42 + rnd() * 0.25) / s;
     const dx = Math.cos(a), dz = Math.sin(a), sx = -dz, sz = dx, y0 = ph - 0.02;
@@ -137,6 +211,7 @@ export function pottedPlant(k, x, z, { s = 1, pot = 0x2a2420, rim = null, fronds
         const g = new THREE.SphereGeometry(1, 4, 2); g.scale(ll / 2, 0.003, 0.016 * s); g.rotateZ(-0.35 - t * 0.3); g.rotateY(Math.atan2(-lz, lx));
         k.parts.push(part(g, shade(col, 0.9 + rnd() * 0.2), [p[0] + lx * ll * 0.45, p[1] - 0.01, p[2] + lz * ll * 0.45])); } }
   }
+  });
 }
 
 // ---- the painted distance (sampled by the sky): u = compass bearing (+z at the middle, -x at a quarter: the river),
@@ -282,8 +357,10 @@ export function figTree(k, x, z, { h = 2.1, pot = 0x2a2420, rim = 0xc9a24a } = {
     const pos = g.attributes.position; for (let i = 0; i < pos.count; i++) { const u = pos.getX(i) / len; pos.setY(i, pos.getY(i) - 0.012 * u * u + (Math.abs(pos.getZ(i)) / (len * 0.48)) * 0.006); }   // curl down at the tip, cupped
     g.rotateX((rnd() - 0.5) * 0.9); g.rotateZ(droop); g.rotateY(-a);
     const col = LEAF[Math.floor(rnd() * LEAF.length)];
+    wind({ sway: 0.012, flutter: 0.004, base: ph, h, indoor: true }, () => {      // (a leaf stirs in a draught: wind.js)
     k.parts.push(part(g, col, c.toArray()));
     const mr = new THREE.BoxGeometry(len * 1.6, 0.002, 0.003); mr.rotateZ(droop); mr.rotateY(-a); k.parts.push(part(mr, new THREE.Color(col).multiplyScalar(1.5).getHex(), [c.x, c.y + 0.003, c.z]));   // the midrib
+    });
   };
   // three trunks twisting round each other
   const tops = [];

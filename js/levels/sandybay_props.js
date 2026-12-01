@@ -3,7 +3,7 @@
 // light-up reindeer, lamp posts, benches, the postbox, and the canvas textures
 // (cladding, frosty grass, decking, tarmac, the fake flames, the calendar, the HANGRY-O-METER...).
 import * as THREE from 'three';
-import { part, sph, cyl } from '../geo.js';
+import { part, sph, cyl, WIND_TAG } from '../geo.js';
 import { canvasTex, FONT } from '../textures.js';
 
 export const shade = (c, k) => new THREE.Color(c).multiplyScalar(k).getHex();
@@ -135,12 +135,15 @@ export function wreath(k, x, y, z, dir, R = 0.17) {
 }
 
 // ---------------------------------------------------------------- Christmas tree (real-looking: drooping layered branches)
-export function xmasTree(k, x, z, { h = 2.05, R = 0.68, rnd = Math.random, lights = true, y0 = 0 } = {}) {
+export function xmasTree(k, x, z, { h = 2.05, R = 0.68, rnd = Math.random, lights = true, y0 = 0, outdoor = false } = {}) {
   if (globalThis.__SB_AUDIT) globalThis.__SB_INST = (globalThis.__SB_INST || 0) + 1;      // (the overlap audit: one instance)
   // a red pot wrapped in gold, the trunk
   k.cyl(0.24, 0.2, 0.32, x, y0 + 0.16, z, 0xa01818, 14); k.cyl(0.25, 0.25, 0.05, x, y0 + 0.3, z, 0xd4af37, 14);
   k.cyl(0.04, 0.05, 0.5, x, y0 + 0.5, z, 0x4a3020, 6);
   const tiers = 9, GREENS = [0x1d4a26, 0x23552c, 0x1a4222, 0x2a5e32];
+  // (the branches, tinsel and baubles shiver when someone brushes past: wind.js, the tree's own nudge. Indoors, so the
+  // breeze only reaches it through an open door)
+  const wt0 = WIND_TAG.cur; WIND_TAG.cur = { tree: true, indoor: !outdoor, sway: 0.006, flutter: 0.0025, base: y0 + 0.4, h };
   for (let t = 0; t < tiers; t++) {
     const f = t / (tiers - 1), yb = y0 + 0.42 + f * (h - 0.62), r = R * (1 - f * 0.88), th = 0.42 - f * 0.12;
     const g = new THREE.ConeGeometry(r, th, 16, 2, true), p = g.attributes.position;
@@ -160,6 +163,7 @@ export function xmasTree(k, x, z, { h = 2.05, R = 0.68, rnd = Math.random, light
     const f = i / 60 * 0.9, a = f * 14 + s * Math.PI, [tx, ty, tz] = surf(f, a, 1.02);
     k.parts.push(part(new THREE.IcosahedronGeometry(0.03, 0), s ? 0xd8b84a : 0xc0c4cc, [tx, ty + 0.05, tz]));
   }
+  WIND_TAG.cur = wt0;
   if (lights) for (let i = 0; i < 70; i++) { const f = i / 70 * 0.92, a = i * 2.4, [lx, ly, lz] = surf(f, a, 0.98); bulb(k, lx, ly + 0.08, lz, [0xffd070, 0xff4040, 0x60a0ff, 0xffd070, 0x70ff90][i % 5], 0.018, 0.09); }
   // the star
   const star = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 + Math.PI / 2, rr = i % 2 ? 0.05 : 0.12; i ? star.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : star.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); }

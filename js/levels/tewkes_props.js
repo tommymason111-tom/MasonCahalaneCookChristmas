@@ -3,7 +3,7 @@
 // lamp posts, garden gnomes, a light-up reindeer.
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { part } from '../geo.js';
+import { part, WIND_TAG } from '../geo.js';
 
 let seed = 777; export const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const shade = (c, k) => new THREE.Color(c).multiplyScalar(k).getHex();
@@ -82,6 +82,8 @@ export function christmasTree(k, fl, x, z, { h = 2.15, r = 0.72, base = 0.32 } =
   // branches: whorls up the trunk, each a drooping stick covered in needle sprays that point out along it, with
   // little side sprigs, in mixed dark and blue-greens (lighter at the tips: this year's growth)
   const tiers = 11;
+  // (the branches, tinsel and baubles shiver when someone brushes past: wind.js, the tree's own nudge)
+  const wt0 = WIND_TAG.cur; WIND_TAG.cur = { tree: true, indoor: true, sway: 0.006, flutter: 0.0025, base: y0, h: top - y0 };
   for (let t = 0; t < tiers; t++) {
     const f = t / (tiers - 1), y = y0 + (top - 0.22 - y0) * f, R = r * (1 - f * 0.9) + 0.05, n = Math.max(5, Math.round(11 - f * 5));
     for (let i = 0; i < n; i++) {
@@ -118,6 +120,7 @@ export function christmasTree(k, fl, x, z, { h = 2.15, r = 0.72, base = 0.32 } =
       if (prev) tinsel(k, prev.toArray(), p.toArray(), col, { sag: 0.01, r: 0.035 });
       prev = p; }
   }
+  WIND_TAG.cur = wt0;
   // fairy lights: one long string spiralling up, multicoloured
   for (let i = 0; i < 110; i++) { const u = i / 110, y = y0 + u * (top - y0 - 0.3), a = u * Math.PI * 2 * 5.5 + 1, p = skin(y, a, 0.015); fl.add(p.x, p.y, p.z, BULBS[i % 5], 0.014, i % 2 === 0); }
   k.halo(x, base + h * 0.45, z, 1.6, 0xffc890);                          // the whole tree glowing softly

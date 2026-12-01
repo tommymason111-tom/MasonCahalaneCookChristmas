@@ -26,6 +26,10 @@ import { Teddy } from './teddy.js';
 import { Life } from './life.js';      // (the family getting on with their own day, and their everyday habits)
 import { Loose } from './loose.js';      // (the little things you can pick up: mugs, frames, cushions... room.loose)
 import { sweep } from '../sweep.js';
+import { updateWind } from '../wind.js';
+import { Look, richMaterials } from '../look.js';      // (HIGH / ULTRA: soft shading in the corners, the glow on the lights, the grade; richer materials)
+import { roomEnvTex } from '../levels/sandybay_tex.js';
+import { grassTufts } from '../levels/outdoor.js';      // (the breeze in the bushes, hedges and trees: all in the shader)
 import { initDetails } from './details.js';      // (the little details: steam, the tree's lights, the clocks, the cat, the post... details.js)
 import { hitWord, showHit } from './hitwords.js';      // (BOP! THWACK! WALLOP!: a different word each time)
 
@@ -74,9 +78,13 @@ const BUILD = { sandybay: buildSandyBay, tewkes: buildTewkesRoad };
 const room = (BUILD[SEL.place] || buildSandyBay)(scene, SEL);      // (the level knows the mode: Sandy Bay lays out a longer garden for Fling)
 room.placeId = SEL.place;
 for (const e of room.loose || []) if (e && e.mesh) e.mesh.traverse(o => { o.userData.live = true; });      // (things you can pick up keep their own pictures: not put in the sign atlas, which would leave them on the wall)
-PM('atlas'); atlasSigns(scene); mergeMaterialGroups(scene); PM('player');
+PM('atlas'); atlasSigns(scene); mergeMaterialGroups(scene);
+try { room.grass = grassTufts(scene, room); } catch (e) { console.warn('grass', e); }      // (HIGH / ULTRA: tufts of grass blowing about on the real grass) PM('player');
 FLOOR.at = room.floorAt || null;
-if (room.shadows) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
+if (room.shadows) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  // (HIGH / ULTRA: softer edges, seventeen filtered samples spread over a few texels of the sun's shadow map)
+  if (quality.softShadows() && room.sun && room.sun.shadow) { renderer.shadowMap.type = THREE.PCFShadowMap; room.sun.shadow.radius = 2.4; } }
+const look = new Look(renderer);
 quality.attach({ renderer, scene, camera, room });
 room.camera = camera;
 room.start = room.start || { x: 0, z: 0, yaw: 0 };
@@ -134,6 +142,9 @@ for (let i = 0; i < CAST_IDS.length; i++) { const id = CAST_IDS[i];
   lp(66 + 22 * (i + 1) / CAST_IDS.length); await breathe();
 }
 PM('games');
+// everyone casts a shadow in the sun at both houses (Tewkes already did; Sandy Bay too now, on HIGH / ULTRA: the Quest keeps
+// its budget there). Where it's on in the Quest, quality.js only lets those near you cast one
+if (room.shadows && (SEL.place !== 'sandybay' || quality.postOn())) for (const c of cast) c.rag.group.traverse(o => { if (o.isSkinnedMesh || (o.isMesh && o.parent && o.parent.isBone)) { o.castShadow = true; o.userData.shad = true; } });
 // the family photos on the walls, taken of the family themselves (portraits.js): done here, on the loading screen, with
 // everyone's own skinned body borrowed for a moment (so nobody's skinned twice), not in the first seconds of play
 PM('photos');
@@ -213,7 +224,7 @@ const carrier = SEL.mode === 'fling' ? null : new Carry(game);      // (Free Roa
 game.carrier = carrier;
 player.grabExtra = (h) => !!(loose && SEL.mode !== 'fling' && loose.grabVR(h)); player.releaseExtra = (h) => loose && loose.releaseVR(h);
 game.life = life;
-window.XM = { THREE, game, mode, cast, player, room, scene, renderer, camera, items, teddy, sim: (dt) => frame(dt) };
+window.XM = { look, THREE, game, mode, cast, player, room, scene, renderer, camera, items, teddy, sim: (dt) => frame(dt) };
 PM('details'); let details = null; try { details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); }
 // ...and built here, a slice at a time while the loading screen keeps moving (they used to be built in the first seconds of
 // play, a few milliseconds every frame, and each new batch of them made the graphics chip stop to build its shaders)
@@ -570,6 +581,7 @@ function gameOver(title, lines) {
 PM('warmup');
 await (async () => {
   const yieldF = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+  if (quality.postOn()) try { look.rich = await richMaterials(scene, renderer, { envTex: roomEnvTex(), yieldF }); } catch (e) { console.warn('warm: materials', e); }      // (before the shaders are built: they change them)
   try { player.rig.updateMatrixWorld(true);
     // (a piece of the scene at a time, with the scene's own lights, so the loading screen keeps moving between shaders)
     let t0 = performance.now(); for (const o of scene.children.slice()) { let lit = false; o.traverse(x => { if (x.isLight) lit = true; }); if (lit) continue;      /* (anything with a light in it: done with the whole scene below) */ renderer.compile(o, camera, scene); if (performance.now() - t0 > 30) { await yieldF(); t0 = performance.now(); } }
@@ -580,7 +592,7 @@ await (async () => {
     if (scene.background && scene.background.isTexture) texs.add(scene.background);
     let t0 = performance.now(); for (const t of texs) { if (t.isRenderTargetTexture || t.isVideoTexture) continue; try { renderer.initTexture(t); } catch (e) {} if (performance.now() - t0 > 24) { await yieldF(); t0 = performance.now(); } }
   } catch (e) { console.warn('warm: textures', e); }
-  try { renderer.render(scene, camera); } catch (e) { console.warn('warm: frame', e); }
+  try { look.setEnabled(quality.postOn()); look.render(scene, camera); } catch (e) { console.warn('warm: frame', e); }
   lp(99); await yieldF();
 })();
 PM('ready');
@@ -615,11 +627,24 @@ function updateCast(dt) {
     const acc = (c._lodDt || 0) + dt;
     if (full || ((castTick + i) & 1) === 0 || acc > 0.1) { c._lodDt = 0; c.update(Math.min(acc, 0.1), ctx); } else c._lodDt = acc; }
 }
+// THE WIND (wind.js): its clock; the draught (a door to the garden open: the indoor plants stir) and the Christmas tree's
+// shiver when someone brushes past it
+const OUTER_DOOR = /front door|back door|french|patio|garden door|side door|conservatory/i, _tn = { x: 0, z: 0, r: 0.6, k: 0 };
+let draughtT = 0, draught = 0;
+function windTick(dt) {
+  if ((draughtT -= dt) <= 0) { draughtT = 0.5; draught = 0; for (const d of room.doors || []) if (d && d.isOpen && OUTER_DOOR.test(d.name || '')) { draught = 1; break; } }
+  let nk = 0; const tr = room.tree;
+  if (tr) { _tn.x = tr.x; _tn.z = tr.z;
+    const near = (x, z, moving) => { if (!moving) return; const d = Math.hypot(x - tr.x, z - tr.z); if (d < 1.3) nk = Math.max(nk, 1 - d / 1.3); };
+    near(player.head.x, player.head.z, runSpeed > 0.3); for (const c of cast) near(c.rag.root.x, c.rag.root.z, c.state === 'walk' || c.rag.mode !== 'anim'); }
+  _tn.k = nk; updateWind(dt, { draught, nudge: tr ? _tn : null });
+}
 function frame(simDt) {
   const dt = (simDt ?? Math.min(clock.getDelta(), 0.05)) * (window.__timeScale || 1);      // (developer mode's slow motion)
   carols.update();
   const xr = renderer.xr.isPresenting;
-  if (paused && simDt == null && !xr) { renderer.render(scene, camera); return; }
+  look.setEnabled(quality.postOn());
+  if (paused && simDt == null && !xr) { look.render(scene, camera); return; }
   G.time += dt;
   // waiting on the ready screen: a slow look round the house
   if (!xr && !player.flatMode && simDt == null) {
@@ -627,10 +652,10 @@ function frame(simDt) {
     if (menuT <= 0 && sp.length) { menuT = 6; menuSpot = (menuSpot + 7) % sp.length; const s = sp[menuSpot]; menuCam.position.set(s.x, (room.floorAt ? room.floorAt(s.x, s.y) || 0 : 0) + EYE, s.y); menuCam.userData.yaw = Math.random() * 6.28; }      // (eye height, on whatever floor's there)
     menuCam.userData.yaw = (menuCam.userData.yaw || 0) + dt * 0.08; menuCam.rotation.set(-0.1, menuCam.userData.yaw, 0, 'YXZ');
     if (menuCam.aspect !== camera.aspect) { menuCam.aspect = camera.aspect; menuCam.fov = camera.fov; menuCam.updateProjectionMatrix(); }
-    room.camera = menuCam; room.update && room.update(dt); room.camera = camera;
+    room.camera = menuCam; room.update && room.update(dt); room.camera = camera; windTick(dt);
     for (const c of cast) c.update(dt, { head: menuCam.position, fwd: _a.set(0, 0, -1) });
     if (teddy) teddy.update(dt);
-    renderer.render(scene, menuCam); return;
+    look.render(scene, menuCam); return;
   }
   if (player.flatMode) updateZoom(dt);
   player.update(dt, G.time); player.updateFace(dt);
@@ -662,12 +687,13 @@ function frame(simDt) {
   placeTags();
   crumbs.update(dt); words.update(dt); tint.update(dt);
   room.update && room.update(dt);
+  windTick(dt);
   if (details) details.update(dt);
   setListener(player.head, player.fwd, _b.set(0, 1, 0).applyQuaternion(camera.getWorldQuaternion(_q)));
   if (player.flatMode && (++uiTick % 3 === 0 || simDt != null)) updateTouchUI();      // (the buttons' labels and states: ten-odd times a second is plenty)
   hud.update(dt, mode);
   quality.frame && quality.frame(simDt, false, camera);
-  if (simDt == null) renderer.render(scene, camera);
+  if (simDt == null) look.render(scene, camera);
 }
 renderer.setAnimationLoop(() => { try { frame(); } catch (e) { console.error('frame', e); } });
 // developer mode (settings cog -> DEVELOPER MODE -> the code -> a house): the test panel (devmode.js)

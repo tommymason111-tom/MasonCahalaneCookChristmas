@@ -57,6 +57,7 @@ const S = {
   dropped: null,          // AUTO's own step down this page (a tier), if it made one
   live: null,             // the tier in force now
   build: null,            // the tier this page's textures and shaders were made at (fixed for the page)
+  fxOff: false,           // AUTO's first step when the frame rate drops: the finishing touches (look.js) off, the tier kept
 };
 const autoTier = () => S.dropped || DETECTED;
 const want = () => (S.choice === 'auto' ? autoTier() : S.choice);
@@ -69,8 +70,8 @@ export const quality = {
 // skin: biggest character picture side; normal: biggest surface-detail picture side; geo: the levels of detail, near to
 // far ('sub' = smoothed, 'base' = the model as it is, a number = that share of its triangles), with where each ends (m)
 const SPEC = {
-  ultra: { skin: 4096, normal: 1e9, aniso: 16, pr: [1.25, 2], shadow: 4096, casters: Infinity, geo: [['sub', 4.5], ['base', Infinity]], blob: true, aa: true, xrScale: 1 },
-  high: { skin: PHONE ? 1024 : 4096, normal: PHONE ? 512 : 1e9, aniso: 4, pr: [0, 1.75], shadow: 2048, casters: Infinity, geo: [['base', Infinity]], aa: true, xrScale: 1 },
+  ultra: { skin: 4096, normal: 1e9, aniso: 16, pr: [1.25, 2], shadow: 4096, casters: Infinity, geo: [['sub', 4.5], ['base', Infinity]], blob: true, aa: true, xrScale: 1, post: true, soft: true },
+  high: { skin: PHONE ? 1024 : 4096, normal: PHONE ? 512 : 1e9, aniso: PHONE ? 8 : 16, pr: [0, 1.75], shadow: 2048, casters: Infinity, geo: [['base', Infinity]], aa: true, xrScale: 1, post: true, soft: true },
   medium: { skin: BIG_HEADSET ? 2048 : 1024, normal: BIG_HEADSET ? 1024 : 512, aniso: 4, pr: [0, 1.25], shadow: 1024, casters: 9, geo: [['base', 6], [0.5, Infinity]], aa: true, xrScale: 1 },
   low: { skin: 512, normal: 256, aniso: 2, pr: [0, 1], shadow: 512, casters: 4, geo: [[0.3, 3.5], [0.14, Infinity]], aa: false, xrScale: 0.85 },
 };
@@ -78,6 +79,11 @@ export const spec = (t = S.live) => SPEC[t] || SPEC.high;
 // the pictures are made once per model when it loads: at the page's own tier
 export const skinCaps = () => ({ skin: SPEC[S.build].skin, normal: SPEC[S.build].normal, aniso: SPEC[S.build].aniso });
 export const antialias = () => SPEC[S.build].aa;
+// THE FINISHING TOUCHES (look.js: soft shading in the corners, the glow on the lights, the grade): HIGH and ULTRA, phones
+// and computers, unless AUTO has turned them off to keep the frame rate (never in a headset: main.js draws straight there)
+export const postOn = () => !!spec(S.live).post && !S.fxOff;
+// softer sun shadows (17 filtered samples spread over a few texels, not 4): chosen when the game loads (a new shader)
+export const softShadows = () => !!SPEC[S.build].soft;
 export function pixelRatio(t = S.live) { const [lo, hi] = spec(t).pr, d = (typeof window !== 'undefined' && window.devicePixelRatio) || 1; return Math.min(hi, Math.max(lo, d)); }
 
 // ================================================================= THE CHARACTERS' SHAPES
@@ -499,6 +505,7 @@ export function frame(simDt, busy, cam) {
   if (fps < dropBelow(targetHz())) stepDown(fps);
 }
 function stepDown(fps) {
+  if (postOn()) { S.fxOff = true; W.cool = COOLDOWN; W.list.length = 0; W.sum = 0; S.drops = (S.drops || 0) + 1; refreshUI(); console.log('quality: finishing touches off at', Math.round(fps), 'fps'); return; }      // (first the effects, the tier kept)
   const i = TIERS.indexOf(S.live); if (i < 0 || i >= TIERS.length - 1) return;
   S.dropped = TIERS[i + 1]; S.live = S.dropped; W.cool = COOLDOWN; W.list.length = 0; W.sum = 0; S.drops = (S.drops || 0) + 1;
   applyLive(); refreshUI();
@@ -509,7 +516,7 @@ function stepDown(fps) {
 // ================================================================= SETTINGS
 export function setChoice(c) {
   if (c !== 'auto' && !TIERS.includes(c)) return;
-  S.choice = c; S.dropped = null; try { localStorage.setItem(KEY, c); } catch (e) {}
+  S.choice = c; S.dropped = null; S.fxOff = false; try { localStorage.setItem(KEY, c); } catch (e) {}
   const was = S.live; S.live = want();
   if (was !== S.live) applyLive();
   refreshUI();
@@ -517,7 +524,7 @@ export function setChoice(c) {
 }
 const needsReload = () => S.live !== S.build && (S.live === 'ultra' || S.build === 'ultra' || spec(S.live).skin !== spec(S.build).skin);
 const ORDER = ['auto', 'ultra', 'high', 'medium', 'low'];
-const label = () => `✨ QUALITY: ${S.choice === 'auto' ? 'AUTO · ' + NAMES[S.live] : NAMES[S.choice]}`;
+const label = () => `✨ QUALITY: ${S.choice === 'auto' ? 'AUTO · ' + NAMES[S.live] : NAMES[S.choice]}${spec(S.live).post && S.fxOff ? ' (EFFECTS OFF)' : ''}`;
 function refreshUI() {
   if (typeof document === 'undefined') return;
   for (const id of ['set-quality', 'pause-quality']) { const b = document.getElementById(id); if (b) b.textContent = label(); }
@@ -547,11 +554,11 @@ function toast(msg) {
 // for tests and the developer: what's going on
 const API = {
   get times() { return { sub: Math.round(TIMES.sub), dec: Math.round(TIMES.dec), detail: Math.round(TIMES.detail) }; },
-  get state() { return { choice: S.choice, tier: S.live, build: S.build, detected: DETECTED, dropped: S.dropped, drops: S.drops || 0, hz: HZ.value, fps: W.fps || 0, toast: S.lastToast || '' }; },
+  get state() { return { choice: S.choice, tier: S.live, build: S.build, detected: DETECTED, dropped: S.dropped, drops: S.drops || 0, post: postOn(), fxOff: S.fxOff, hz: HZ.value, fps: W.fps || 0, toast: S.lastToast || '' }; },
   setChoice, detectTier, dropBelow, estimateHz, frame, spec,
   setClock(f) { now = f || (() => performance.now()); W.last = 0; },
   setHz(h) { HZ.value = h; },
-  resetWatch() { S.grace = 0; W.grace = 0; W.cool = 0; W.list.length = 0; W.sum = 0; W.last = 0; },
+  resetWatch() { S.fxOff = false; S.grace = 0; W.grace = 0; W.cool = 0; W.list.length = 0; W.sum = 0; W.last = 0; },
   // every character's triangles (the level showing now, and each level)
   chars() { return [...RAGS].filter(r => r.qlod && r.mesh).map(r => ({ id: r.qlodId || '', tris: r.mesh.geometry.index.count / 3, levels: r.qlod.levels.map(l => ({ kind: l.kind, far: l.far, tris: l.geo.index.count / 3 })), cur: r.qlod.cur, base: r.qlod.base.index.count / 3 })); },
   detail: () => (DETAIL.value ? DETAIL.value.image.width || DETAIL.rt.width : 0),

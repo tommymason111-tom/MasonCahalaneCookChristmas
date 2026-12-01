@@ -7,6 +7,7 @@ import { canvasTex } from '../textures.js';
 let _seed = 12345;
 const rnd = () => (_seed = (_seed * 16807) % 2147483647) / 2147483647;
 const once = (f) => { let t = null; return () => t || (t = f()); };
+const grassy = (t) => { t.userData.grass = true; return t; };      // (real grass: tufts grow on it on HIGH / ULTRA, outdoor.js grassTufts)
 
 // cream wallpaper with trailing pink cabbage roses and gold pinstripes (the front room)
 export const roseWallTex = once(() => canvasTex(256, 256, (g, w, h) => {
@@ -72,12 +73,12 @@ export const kitchenTileTex = once(() => canvasTex(256, 256, (g, w, h) => {
   }
 }));
 // frosty grass: green with a white sugar frost, a bit thinner where the sun's been on it
-export const frostGrassTex = once(() => canvasTex(256, 256, (g, w, h) => {
+export const frostGrassTex = once(() => grassy(canvasTex(256, 256, (g, w, h) => {
   g.fillStyle = '#5f7f48'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 4000; i++) { g.fillStyle = ['#4e6e3a', '#6a8a50', '#587a42', '#7a9a62'][i % 4]; g.fillRect(rnd() * w, rnd() * h, 1.5, 3 + rnd() * 3); }
   for (let i = 0; i < 5200; i++) { g.fillStyle = `rgba(235,242,250,${0.25 + rnd() * 0.45})`; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 1.5, 1 + rnd() * 2); }
   for (let i = 0; i < 8; i++) { const x = rnd() * w, y = rnd() * h, r = 20 + rnd() * 30, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(230,238,245,0.35)'); gr.addColorStop(1, 'rgba(230,238,245,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); }
-}));
+})));
 // pebbledash render (the top half of the 1930s houses)
 export const pebbledashTex = once(() => canvasTex(256, 256, (g, w, h) => {
   g.fillStyle = '#d8cfbc'; g.fillRect(0, 0, w, h);
@@ -376,12 +377,12 @@ export const deckTex = once(() => canvasTex(256, 256, (g, w, h) => {
 export const astroTex = once(() => canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#5c9a34'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 64) { g.fillStyle = y % 128 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)'; g.fillRect(0, y, w, 64); }
   for (let i = 0; i < 18000; i++) { const v = rnd(); g.strokeStyle = v < 0.45 ? '#6aa63c' : v < 0.75 ? '#549030' : v < 0.95 ? '#78b448' : '#a89a52'; g.lineWidth = 1; const x = rnd() * w, y = rnd() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + rnd() * 2 - 1, y - 2 - rnd() * 2); g.stroke(); } }));
 export const blackFenceTex = once(() => canvasTex(256, 256, (g, w, h) => { for (let x = 0; x < w; x += 16) { const v = Math.floor(rnd() * 8); g.fillStyle = `rgb(${26 + v},${27 + v},${30 + v})`; g.fillRect(x, 0, 16, h); g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(x + 15, 0, 1, h); g.fillStyle = 'rgba(255,255,255,0.04)'; g.fillRect(x + 2, 0, 2, h); } g.fillStyle = '#1a1a1c'; g.fillRect(0, 36, w, 12); g.fillRect(0, 208, w, 12); }));
-export const grassTex = once(() => canvasTex(512, 512, (g, w, h) => {
+export const grassTex = once(() => grassy(canvasTex(512, 512, (g, w, h) => {
   g.fillStyle = '#4a6a30'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 90; i++) { const t = rnd(); g.fillStyle = t < 0.35 ? 'rgba(120,104,60,0.22)' : t < 0.6 ? 'rgba(40,70,28,0.28)' : t < 0.85 ? 'rgba(96,130,60,0.22)' : 'rgba(150,140,90,0.25)'; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 14 + rnd() * 50, 8 + rnd() * 30, rnd() * 3, 0, 7); g.fill(); }
   for (let i = 0; i < 26000; i++) { const v = rnd(); g.strokeStyle = v < 0.4 ? '#567a3a' : v < 0.7 ? '#3a5a26' : v < 0.88 ? '#6e8e48' : v < 0.95 ? '#8a8a50' : '#2e4a20'; g.lineWidth = 1; const x = rnd() * w, y = rnd() * h, a = (rnd() - 0.5) * 1.6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.sin(a) * (3 + rnd() * 5), y - Math.cos(a) * (3 + rnd() * 5)); g.stroke(); }
   for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(240,240,220,0.5)'; g.beginPath(); g.arc(rnd() * w, rnd() * h, 1.5, 0, 7); g.fill(); }        // (a few daisies)
-}));
+})));
 // red block paving, herringbone (the paths, the drive) — 20 x 10 cm blocks
 export const blockPaveTex = once(() => canvasTex(256, 256, (g, w, h) => {
   g.fillStyle = '#6a5048'; g.fillRect(0, 0, w, h); const U = 16;

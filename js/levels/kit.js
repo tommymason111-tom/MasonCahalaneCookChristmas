@@ -3,11 +3,32 @@
 // same "room" object the game uses (bounds, colliders, blockers, spawns...).
 import * as THREE from 'three';
 import { part, merge, vcLambert, box, cyl } from '../geo.js';
+import { makeWindy, windDepth, windWeights } from '../wind.js';
+import { quality } from '../quality.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { canvasTex, signTex, signFits, fitText, FONT } from '../textures.js';
 import { NavGrid } from '../nav.js';
 import { GlowBatch } from './glow.js';
 
+// THE WIND (wind.js): out of a patch's parts, the bits of plant (made inside geo.js windy(...)) are merged on their own,
+// each vertex weighted by its height in its own plant, with the wind's material and its shadow; outdoor plants, indoor
+// plants (they only stir in a draught) and the Christmas tree each their own. Returns the parts that stay still.
+const WIND_MATS = {};
+// (on the Quest (MEDIUM / LOW) the plants of the whole level are drawn in one go per kind (windyFlush), so the wind adds no
+// draws there; on HIGH / ULTRA each patch keeps its own, so the leafier plants out of view aren't drawn)
+const WIND_POOL = new Map(), PER_PATCH = ['ultra', 'high'].includes(quality.buildTier);
+export function windyFlush(scene) { for (const [kind, ps] of WIND_POOL) addWindy(scene, kind, ps, 'all'); WIND_POOL.clear(); }
+function addWindy(scene, kind, ps, key) { const opts = { indoor: kind === 'indoor', tree: kind === 'tree' };
+  const mat = WIND_MATS[kind] || (WIND_MATS[kind] = makeWindy(vcLambert.clone(), 'attr', opts)), dm = WIND_MATS[kind + 'D'] || (WIND_MATS[kind + 'D'] = windDepth('attr', opts));
+  const m = new THREE.Mesh(merge(ps), mat); m.customDepthMaterial = dm; m.userData.windy = kind; m.castShadow = true; m.name = 'windy ' + kind + ' ' + key; scene.add(m); }
+export function windyMerge(scene, list, key = '') {
+  const still = [], groups = new Map();
+  for (const p of list) { const tag = p.userData && p.userData.wind; if (!tag) { still.push(p); continue; }
+    const kind = tag.tree ? 'tree' : tag.indoor ? 'indoor' : 'plant'; windWeights(p, tag); delete p.userData.wind; delete p.userData.windDy;
+    (groups.get(kind) || groups.set(kind, []).get(kind)).push(p); }
+  for (const [kind, ps] of groups) { if (PER_PATCH) addWindy(scene, kind, ps, key); else (WIND_POOL.get(kind) || WIND_POOL.set(kind, []).get(kind)).push(...ps); }
+  return still;
+}
 export class Kit {
   constructor(scene, bounds) {
     this.scene = scene;
@@ -280,7 +301,10 @@ export class Kit {
     // merge the furniture in 12m patches (not one mesh for the whole level), so patches out of view aren't drawn
     const cells = new Map(), c = new THREE.Vector3();
     for (const p of this.parts) { p.computeBoundingBox(); p.boundingBox.getCenter(c); const w = this.splitX != null && c.x < this.splitX, cs = w ? 6 : 12, key = (w ? 'W' : '') + Math.floor(c.x / cs) + ',' + Math.floor(c.z / cs); (cells.get(key) || cells.set(key, []).get(key)).push(p); }
-    for (const list of cells.values()) this.scene.add(new THREE.Mesh(merge(list), vcLambert));
+    // (bits of plant: merged on their own, with the wind's material and shadow: windyMerge below)
+    for (const [key, list] of cells) cells.set(key, windyMerge(this.scene, list, key));
+    for (const list of cells.values()) if (list.length) this.scene.add(new THREE.Mesh(merge(list), vcLambert));
+    windyFlush(this.scene);
     this.parts = []; cells.clear();      // (merged: the separate pieces would otherwise sit in memory for the whole game)
     const hemi = new THREE.HemisphereLight(sky, ground, hemiI);
     this.scene.add(hemi);

@@ -18,7 +18,8 @@ import { nissan } from './nissan.js';
 import { SwingDoor } from './sandybay_garden.js';
 import { LidHinge } from './tewkes_open.js';
 import { stick, rnd, BULBS, backing } from './tewkes_props.js';
-import { part, sph, merge, vcLambert } from '../geo.js';
+import { part, sph, merge, vcLambert, windy, WIND_TAG } from '../geo.js';
+import { LEAFY_HI } from './outdoor.js';
 import { DECKH, W, XDK, E, ZPN, ZDN, ZN, ZST, ZLF, ZF, XHW, LW, XPE, XPW, ZPAVE, LAWN, POND, BBQ, WOOD, STRIP, MSHED, GATEZ, STEPS, FLANE } from './tewkes_plan.js';
 
 const CHROME_ = () => 0xd4d8dc;
@@ -29,7 +30,8 @@ export function buildGarden(C, H) {
   const fixed = (kind, name, mass, build) => build();      // (big and heavy things stay put: chairs, stools, the stepladder, planters, the BBQ...)
   const out = { activities: [] };
   const shade = (c, s) => new THREE.Color(c).multiplyScalar(s).getHex();
-  const bush = (x, y, z, r, cols, n = 0, sy = 1) => { k.parts.push(part(new THREE.IcosahedronGeometry(r * 0.8, 1), shade(cols[0], 0.7), [x, y, z], [0, 0, 0], [1, sy, 1])); for (let i = 0, N = n || Math.round(30 * r * r + 10); i < N; i++) { const u = rnd() * 2 - 1, a = rnd() * PI * 2, s = Math.sqrt(1 - u * u), g = new THREE.IcosahedronGeometry(r * (0.2 + rnd() * 0.12), 0); g.rotateY(rnd() * 6); k.parts.push(part(g, shade(cols[Math.floor(rnd() * cols.length)], 0.85 + rnd() * 0.3), [x + Math.cos(a) * s * r, y + u * r * sy * 0.9, z + Math.sin(a) * s * r])); } };
+  // (a bush: it moves in the wind from its base up (wind.js), and on HIGH / ULTRA it's leafier: more, smaller clumps)
+  const bush = (x, y, z, r, cols, n = 0, sy = 1) => windy(WIND_TAG.cur || { sway: Math.min(0.08, 0.018 + r * 0.045), flutter: 0.007, base: y - r * sy, h: 2 * r * sy }, () => { k.parts.push(part(new THREE.IcosahedronGeometry(r * 0.8, 1), shade(cols[0], 0.7), [x, y, z], [0, 0, 0], [1, sy, 1])); const HI = LEAFY_HI ? 1.7 : 1, cr = LEAFY_HI ? 0.8 : 1; for (let i = 0, N = Math.round((n || Math.round(30 * r * r + 10)) * HI); i < N; i++) { const u = rnd() * 2 - 1, a = rnd() * PI * 2, s = Math.sqrt(1 - u * u), g = new THREE.IcosahedronGeometry(r * (0.2 + rnd() * 0.12) * cr, 0); g.rotateY(rnd() * 6); if (LEAFY_HI) { g.scale(1 + rnd() * 0.3, 0.75 + rnd() * 0.3, 1 + rnd() * 0.3); g.rotateX((rnd() - 0.5) * 0.8); } k.parts.push(part(g, shade(cols[Math.floor(rnd() * cols.length)], (0.85 + rnd() * 0.3) * (LEAFY_HI ? 0.95 + 0.1 * u : 1)), [x + Math.cos(a) * s * r, y + u * r * sy * 0.9, z + Math.sin(a) * s * r])); } });
   const GRN = [0x2e5a1e, 0x3a6a24, 0x4a7a2c, 0x56883a, 0x2a4e1c];
 
   // ======================================================== GROUND
@@ -152,7 +154,7 @@ export function buildGarden(C, H) {
     const trellis = (x0, z0, x1, z1, h = 1.6, y0 = 0.25) => { const along = Math.abs(x1 - x0) > Math.abs(z1 - z0), L = along ? x1 - x0 : z1 - z0, n = Math.round(L / 0.15), fz = along ? z0 : x0;
       for (let i = 0; i <= n; i++) { const a = (along ? x0 : z0) + i * L / n; along ? k.box(0.02, h, 0.02, a, y0 + h / 2, fz + 0.04, 0xd8c8a8) : k.box(0.02, h, 0.02, fz - 0.04, y0 + h / 2, a, 0xd8c8a8); }
       for (let j = 0; j <= Math.round(h / 0.15); j++) along ? k.box(L, 0.02, 0.02, (x0 + x1) / 2, y0 + j * 0.15, fz + 0.05, 0xd8c8a8) : k.box(0.02, 0.02, L, fz - 0.05, y0 + j * 0.15, (z0 + z1) / 2, 0xd8c8a8);
-      for (let i = 0; i < L * 30; i++) { const t = rnd(), y = y0 + 0.1 + rnd() * (h - 0.1), a = (along ? x0 : z0) + t * L, p = along ? [a, y, fz + 0.06 + rnd() * 0.05] : [fz - 0.06 - rnd() * 0.05, y, a]; const g = new THREE.IcosahedronGeometry(0.06 + rnd() * 0.05, 0); k.parts.push(part(g, [0x2a4a1e, 0x3a5a24, 0x2e5222][i % 3], p)); if (i % 3 === 0) k.parts.push(part(sph(0.015, 5, 4), 0xfafaf4, [p[0] + (along ? 0 : -0.04), p[1] + 0.03, p[2] + (along ? 0.04 : 0)])); } };
+      for (let i = 0; i < L * 30; i++) { const t = rnd(), y = y0 + 0.1 + rnd() * (h - 0.1), a = (along ? x0 : z0) + t * L, p = along ? [a, y, fz + 0.06 + rnd() * 0.05] : [fz - 0.06 - rnd() * 0.05, y, a]; const g = new THREE.IcosahedronGeometry(0.06 + rnd() * 0.05, 0); windy({ sway: 0.01, flutter: 0.008, base: y0, h }, () => { k.parts.push(part(g, [0x2a4a1e, 0x3a5a24, 0x2e5222][i % 3], p)); if (i % 3 === 0) k.parts.push(part(sph(0.015, 5, 4), 0xfafaf4, [p[0] + (along ? 0 : -0.04), p[1] + 0.03, p[2] + (along ? 0.04 : 0)])); }); } };
     trellis(BBQ.x0 + 0.1, ZPN + 0.03, 6.1, ZPN + 0.03); if (!C.fling) trellis(XPE - 0.03, -12.5, XPE - 0.03, -10.3, 1.4, 0.3);
     k.cyl(0.25, 0.2, 0.4, 5.7, 0.2, -14.9, 0x6a3a2a, 12); bush(5.7, 0.55, -14.9, 0.25, GRN, 20); k.blockers.push({ x0: 5.45, x1: 5.95, z0: -15.15, z1: -14.65, y1: 0.6 }); }
 
@@ -267,11 +269,11 @@ export function buildGarden(C, H) {
     { const tx = cx - 0.45, tz = z0 - 1.0, Ht = 4.4; stick(k, new THREE.Vector3(tx, 0.3, tz), new THREE.Vector3(tx, Ht, tz), 0.12, 0.03, 0x4a3426, 6);
       const tiers = 20; for (let t = 0; t < tiers; t++) { const f = t / tiers, y = 0.5 + f * (Ht - 0.55), rr = 1.15 * Math.pow(1 - f, 0.9) + 0.1, n = Math.max(6, Math.round(12 * (1 - f)) + 5);
         for (let i = 0; i < n; i++) { const a = i / n * PI * 2 + t * 0.7, bx = tx + Math.cos(a) * rr, bz = tz + Math.sin(a) * rr, by = y - rr * 0.25; stick(k, new THREE.Vector3(tx, y, tz), new THREE.Vector3(bx, by, bz), 0.03, 0.01, 0x3a2a1e, 4);
-          for (let j = 0; j < 5; j++) { const q = 0.25 + j * 0.18, gg = new THREE.IcosahedronGeometry(0.13 + 0.1 * (1 - f), 0); gg.scale(1.5, 0.45, 1.2); gg.rotateY(a); gg.rotateZ(0.2); k.parts.push(part(gg, [0x1e3a22, 0x24452a, 0x1a3420, 0x2a4a2c][(i + j + t) % 4], [tx + (bx - tx) * q, y + (by - y) * q - 0.04, tz + (bz - tz) * q])); } }
+          for (let j = 0; j < 5; j++) windy({ sway: 0.035, flutter: 0.006, base: 0.3, h: Ht }, () => { const q = 0.25 + j * 0.18, gg = new THREE.IcosahedronGeometry(0.13 + 0.1 * (1 - f), 0); gg.scale(1.5, 0.45, 1.2); gg.rotateY(a); gg.rotateZ(0.2); k.parts.push(part(gg, [0x1e3a22, 0x24452a, 0x1a3420, 0x2a4a2c][(i + j + t) % 4], [tx + (bx - tx) * q, y + (by - y) * q - 0.04, tz + (bz - tz) * q])); }); }
         for (let i = 0; i < 9 - Math.floor(f * 6); i++) { const a = i / (9 - Math.floor(f * 6)) * PI * 2 + t, r2 = rr * 0.85; fl.add(tx + Math.cos(a) * r2, y - r2 * 0.2, tz + Math.sin(a) * r2, [0xffd890, 0xfff0c8, 0xffc060][i % 3], 0.018, i % 2 === 0); } }
       k.parts.push(part(new THREE.ConeGeometry(0.12, 0.5, 6), 0x24452a, [tx, Ht + 0.15, tz])); fl.add(tx, Ht + 0.45, tz, 0xffe080, 0.05, true); }
     // the big pink hydrangea, box balls, the red-leaved photinia, little white planters along the front of it
-    { const hx = cx + 1.35, hz = z0 - 0.9; bush(hx, 0.85, hz, 0.7, [0x3a6a2a, 0x4a7a30, 0x2e5a22], 50, 0.8); for (let i = 0; i < 44; i++) { const u = rnd() * 0.9 + 0.1, a = rnd() * PI * 2, s2 = Math.sqrt(1 - u * u); k.parts.push(part(new THREE.IcosahedronGeometry(0.11 + rnd() * 0.05, 1), [0xe87aa8, 0xd8609a, 0xf0a0c0, 0xc8508a][i % 4], [hx + Math.cos(a) * s2 * 0.72, 0.85 + u * 0.55, hz + Math.sin(a) * s2 * 0.72])); } }
+    { const hx = cx + 1.35, hz = z0 - 0.9; bush(hx, 0.85, hz, 0.7, [0x3a6a2a, 0x4a7a30, 0x2e5a22], 50, 0.8); for (let i = 0; i < 44; i++) { const u = rnd() * 0.9 + 0.1, a = rnd() * PI * 2, s2 = Math.sqrt(1 - u * u); windy({ sway: 0.04, flutter: 0.007, base: 0.3, h: 1.1 }, () => k.parts.push(part(new THREE.IcosahedronGeometry(0.11 + rnd() * 0.05, 1), [0xe87aa8, 0xd8609a, 0xf0a0c0, 0xc8508a][i % 4], [hx + Math.cos(a) * s2 * 0.72, 0.85 + u * 0.55, hz + Math.sin(a) * s2 * 0.72]))); } }
     for (const [bx, bz, rr] of [[cx - 1.9, z0 - 0.5, 0.36], [cx - 1.2, z0 - 1.9, 0.34], [cx + 0.6, z0 - 2.2, 0.3], [cx + 2.0, z0 - 0.35, 0.32]]) bush(bx, 0.3 + rr * 0.95, bz, rr, [0x1e4a1e, 0x2a5a24, 0x24521e], 0, 0.95);
     { const px = cx + 0.55, pz = z0 - 0.45; bush(px, 0.75, pz, 0.42, [0x8a1a1a, 0xa82a22, 0x5a3a22, 0x6a2a1a], 34, 1.1); }
     for (const [x, z] of [[cx - 1.6, z0 - 0.3], [cx + 0.2, z0 - 0.28], [cx + 1.8, z0 - 0.3]]) { k.box(0.26, 0.24, 0.26, x, 0.12, z, 0xf4f4f0); bush(x, 0.3, z, 0.14, [0x3a6a2a, 0x2e5a22], 10); k.blockers.push({ x0: x - 0.15, x1: x + 0.15, z0: z - 0.15, z1: z + 0.15, y1: 0.4 }); } }

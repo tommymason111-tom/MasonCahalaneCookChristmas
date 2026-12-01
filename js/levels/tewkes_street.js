@@ -9,7 +9,8 @@ import * as THREE from 'three';
 import * as TX from './tewkes_tex.js';
 import { hipRoof } from './tewkes_bung.js';
 import { stick, lampPost, car, BULBS } from './tewkes_props.js';
-import { part, sph } from '../geo.js';
+import { part, sph, windy } from '../geo.js';
+import { leafBush, LEAFY_HI } from './outdoor.js';
 import { ZPAVE, ZROAD, ZROAD2, ZPAVE2, XPW, XPE, FLANE } from './tewkes_plan.js';
 
 const FRONT2 = 21.4;            // the fronts of the bungalows across the road
@@ -66,7 +67,7 @@ export function buildStreet(C, H) {
     const fz0 = Math.min(zf, F(dir > 0 ? ZPAVE - zf : -(FRONT2 - ZPAVE2))), fz1 = Math.max(zf, F(dir > 0 ? ZPAVE - zf : -(FRONT2 - ZPAVE2)));
     polyFloor([[[x0 - 0.9, fz0], [x1 + 0.9, fz0], [x1 + 0.9, fz1], [x0 - 0.9, fz1]]], TX.blockPaveTex(), 0.0044, 1.6);
     const lx0 = drive === 'left' ? cx : x0 - 0.6, lx1 = drive === 'left' ? x1 + 0.6 : cx; polyFloor([[[lx0, fz0 + 0.3], [lx1, fz0 + 0.3], [lx1, fz1 - 0.3], [lx0, fz1 - 0.3]]], TX.grassTex(), 0.0049, 1.6);
-    for (let i = 0; i < 4; i++) { const bx = lx0 + 0.6 + i * (lx1 - lx0 - 1.2) / 3, bz = (fz0 + fz1) / 2 + (i % 2 - 0.5) * 1.2, r = 0.35 + (i % 3) * 0.12; k.parts.push(part(new THREE.IcosahedronGeometry(r, 1), [0x2a5a24, 0x3a6a2a, 0x8a1a1a, 0xd8609a][(i + v) % 4], [bx, r * 0.9, bz])); k.blockers.push({ x0: bx - r, x1: bx + r, z0: bz - r, z1: bz + r, y1: r * 2 }); }
+    for (let i = 0; i < 4; i++) { const bx = lx0 + 0.6 + i * (lx1 - lx0 - 1.2) / 3, bz = (fz0 + fz1) / 2 + (i % 2 - 0.5) * 1.2, r = 0.35 + (i % 3) * 0.12; { const col = [0x2a5a24, 0x3a6a2a, 0x8a1a1a, 0xd8609a][(i + v) % 4]; if (LEAFY_HI) leafBush(k, bx, r * 0.9, bz, r * 1.05, { base: 0, h: r * 1.9, cols: [col, new THREE.Color(col).multiplyScalar(1.15).getHex(), new THREE.Color(col).multiplyScalar(0.85).getHex()] }); else windy({ sway: 0.025, flutter: 0.006, base: 0, h: r * 1.9 }, () => k.parts.push(part(new THREE.IcosahedronGeometry(r, 1), col, [bx, r * 0.9, bz]))); } k.blockers.push({ x0: bx - r, x1: bx + r, z0: bz - r, z1: bz + r, y1: r * 2 }); }
     if (carCol != null) car(k, drive === 'left' ? x0 + 1.6 : x1 - 1.6, (fz0 + fz1) / 2 + dir * 0.3, dir > 0 ? PI : 0, carCol, { kind: 'hatch', frost: false });
     return main; };
   const L1 = [[0xff3030, 0x30ff50, 0x3080ff, 0xffd030], [0xfff6e0]], L2 = [[0x80c8ff], [0xffffff]], L4 = [[0xffd030], [0xfff6e0]];
@@ -96,6 +97,6 @@ export function buildStreet(C, H) {
     const wg = new THREE.PlaneGeometry(1.4, 1.1); const wi = new THREE.InstancedMesh(wg, C.mats.winMats[1], wins.length); wins.forEach(([x, y, z, dir], i) => wi.setMatrixAt(i, m4.compose(v.set(x, y, z), q.setFromEuler(new THREE.Euler(0, dir > 0 ? 0 : PI, 0)), s.set(1, 1, 1))));
     for (const m of [bi, ri, wi]) { m.instanceMatrix.needsUpdate = true; m.userData.keep = true; m.castShadow = false; C.scene.add(m); } }
   // trees in the gardens round about
-  for (const [x, z, s] of [[-22, -12, 1.2], [20, C.fling ? -17.5 : -14, 1.3], [-14, 26, 1.1], [30, 26, 1.0], [-40, -6, 1.2], [44, -8, 1.1]]) { k.cyl(0.18 * s, 0.25 * s, 2.6 * s, x, 1.3 * s, z, 0x4a3a2a, 8); k.parts.push(part(new THREE.IcosahedronGeometry(1.6 * s, 1), 0x3a5a2a, [x, 3.6 * s, z])); }
+  for (const [x, z, s] of [[-22, -12, 1.2], [20, C.fling ? -17.5 : -14, 1.3], [-14, 26, 1.1], [30, 26, 1.0], [-40, -6, 1.2], [44, -8, 1.1]]) { k.cyl(0.18 * s, 0.25 * s, 2.6 * s, x, 1.3 * s, z, 0x4a3a2a, 8); if (LEAFY_HI) leafBush(k, x, 3.6 * s, z, 1.6 * s, { base: 0, h: 5.2 * s, sway: 0.09 * s, flutter: 0.01, cols: [0x34522a, 0x3a5a2a, 0x46663a, 0x2e4a24, 0x506e3a] }); else windy({ sway: 0.09 * s, flutter: 0.01, base: 0, h: 5.2 * s }, () => k.parts.push(part(new THREE.IcosahedronGeometry(1.6 * s, 1), 0x3a5a2a, [x, 3.6 * s, z]))); }
   return {};
 }
