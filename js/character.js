@@ -30,6 +30,7 @@ const GETUP_KEYS = {
            uLegL: [0.06, -0.1, 1], lLegL: [0.02, -1, 0.04], uLegR: [-0.06, -1, -0.04], lLegR: [-0.02, -0.12, -1] },
   stand: { chest: 0.04, uArmL: [0.1, -1, 0.02], lArmL: [0.05, -1, 0.15], uLegL: [0.04, -1, 0], lLegL: [0.02, -1, 0.02] },
 };
+const TALK_GESTURES = [{ k: 'beat' }, { k: 'beat' }, { k: 'open' }, { k: 'still' }, { k: 'point', min: 0.4 }, { k: 'shrug', min: 0.3 }, { k: 'chest' }, { k: 'count', min: 0.6 }, { k: 'wave', min: 0.75 }];
 export class Character {
   static ALL = new Set();          // everyone currently in the level (for steering round each other)
   // cfg: { id, name, color, body: {h, sw, girth, limb}, banks: { bank: [lines] }, spawn: [x, z, yaw] }
@@ -319,9 +320,10 @@ export class Character {
   // Standing about: breathing, the weight slowly shifting from one leg to the other (hip drops, the other knee
   // softens), arms hanging and swaying with it, and every so often a little fidget of their own.
   setIdlePose(t) {
-    const r = this.rag, ph = this.idPhase ?? (this.idPhase = ((this.id || 'x').charCodeAt(0) * 0.37) % 6.28);
-    const breathe = Math.sin(t * 1.55 + ph) * 0.016, sway = Math.sin(t * 0.7 + ph) * 0.025;
-    const w = Math.sin(t * 0.33 + ph) , shift = Math.sign(w) * Math.min(1, Math.abs(w) * 2.2);     // which leg the weight's on (-1..1), held, then swapped
+    const r = this.rag; if (this.idPhase == null) { let h = 7; for (const ch of String(this.id || 'x')) h = (h * 31 + ch.charCodeAt(0)) >>> 0; this.idPhase = (h % 628) / 100; this.idRate = 0.86 + ((h >>> 9) % 29) / 100; }
+    const ph = this.idPhase, rt = t * this.idRate;      // (everyone's own rhythm: nobody breathes or shifts their weight in step with anyone else)
+    const breathe = Math.sin(rt * 1.55 + ph) * 0.016, sway = Math.sin(rt * 0.7 + ph) * 0.025;
+    const w = Math.sin(rt * 0.33 + ph) , shift = Math.sign(w) * Math.min(1, Math.abs(w) * 2.2);     // which leg the weight's on (-1..1), held, then swapped
     r.aim('uArmL', 0.1 + shift * 0.02, -1, 0.02 + sway); r.aim('lArmL', 0.05, -1, 0.16 + sway * 0.6);
     r.aim('uArmR', -0.1 + shift * 0.02, -1, 0.02 - sway); r.aim('lArmR', -0.05, -1, 0.16 - sway * 0.6);
     _q.setFromAxisAngle(_v.set(0, 0, 1), shift * 0.035); r.pose.chest.setFromAxisAngle(_v.set(1, 0, 0), breathe).premultiply(_q);
@@ -329,6 +331,8 @@ export class Character {
     // the other foot; still moving (slowing to a stop, being shoved, turning round) they step, and the arms and trunk ease
     // out of the walk
     const g = this.gait || (this.gait = new Gait(this)); g.shift = shift; g.update(null, false);
+    // (just stopped: the weight carries on forward a touch and settles back, a little rock over the feet)
+    if (this.stopV > 0.05) { const u = t - this.stopAt; if (u > 1.2 || u < 0) this.stopV = 0; else r.pose.chest.premultiply(_q.setFromAxisAngle(_v.set(1, 0, 0), 0.075 * Math.min(1.4, this.stopV) * Math.exp(-3.5 * u) * Math.sin(u * 8.5))); }
     if (this.wobble && !this.drunk) { const w = this.wobble, sw = (Math.sin(t * 0.9 + ph) * 0.6 + Math.sin(t * 2.3 + ph) * 0.4) * 0.045 * w;   // (a wobbly stand: never quite still)
       r.pose.chest.premultiply(_q.setFromAxisAngle(_v.set(0, 0, 1), sw)); r.pose.pelvis.premultiply(_q.setFromAxisAngle(_v.set(0, 0, 1), -sw * 0.4)); }
     if (this.drunk) { const sw = Math.sin(t * 1.3 + ph) * 0.09 * this.drunk, sw2 = Math.sin(t * 0.83 + ph) * 0.07 * this.drunk;   // swaying where they stand
@@ -378,12 +382,28 @@ export class Character {
   // each character can override this for their own idle (flexing, filming, holding a pint...)
   personalityPose(t) {}
   // talking with their hands: both hands go, palms out on the big words, a nod or a head tilt now and then
+  // (a different gesture every second or two, from a few kinds, weighted by how animated they are (cfg.gestures: 0 calm ..
+  // 1 lots); two people talking at once never move in step)
   talkPose(t) {
-    const g = Math.sin(t * 5), g2 = Math.sin(t * 3.7 + 1), beat = Math.max(0, Math.sin(t * 2.3));
-    this.rag.aim('uArmL', 0.5 + g2 * 0.1, -0.55, 0.45); this.rag.aim('lArmL', 0.25 + beat * 0.3, 0.15 + g * 0.25, 1);
-    if (Math.sin(t * 0.9) > -0.2) { this.rag.aim('uArmR', -0.45 - g * 0.08, -0.6, 0.4); this.rag.aim('lArmR', -0.3 - beat * 0.25, 0.1 + g2 * 0.25, 1); }
-    this.rag.pose.chest.premultiply(_q.setFromAxisAngle(_v.set(0, 1, 0), g2 * 0.06));
-    this.headExtra = { yaw: Math.sin(t * 1.3) * 0.12, pitch: Math.sin(t * 6.1) * 0.05 + beat * 0.05 };
+    const r = this.rag, E = this.cfg.gestures ?? 0.7;
+    if (!this.gest || t > this.gest.until || t < this.gest.t0) { const pool = TALK_GESTURES.filter(g => !g.min || E >= g.min), last = this.gest && this.gest.k;
+      let k = pool[Math.floor(Math.random() * pool.length)].k; if (k === last) k = pool[Math.floor(Math.random() * pool.length)].k;
+      this.gest = { k, t0: t, until: t + 1.1 + Math.random() * 1.6 * (1.3 - E * 0.5), side: Math.random() < 0.5 ? 1 : -1, f: 0.85 + Math.random() * 0.4 }; }
+    const G = this.gest, u = (t - G.t0) * G.f, s = G.side, E2 = 0.6 + 0.6 * E, beat = Math.max(0, Math.sin(u * 5.2)), g2 = Math.sin(u * 3.7 + 1);
+    const A = (n, x, y, z) => r.aim(n, x, y, z), L = s > 0 ? 'L' : 'R', R = s > 0 ? 'R' : 'L', sx = s;      // (the leading hand and the other)
+    switch (G.k) {
+      case 'beat': A('uArm' + L, sx * 0.45, -0.55, 0.45); A('lArm' + L, sx * (0.25 + beat * 0.25 * E2), 0.15 + beat * 0.3 * E2, 1); A('uArm' + R, -sx * 0.18, -1, 0.15); A('lArm' + R, -sx * 0.05, -0.85, 0.5); break;
+      case 'open': A('uArmL', 0.5, -0.6, 0.4); A('lArmL', 0.55 + g2 * 0.1, 0.05, 1); A('uArmR', -0.5, -0.6, 0.4); A('lArmR', -0.55 - g2 * 0.1, 0.05, 1); break;
+      case 'point': A('uArm' + L, sx * 0.2, -0.25, 1); A('lArm' + L, sx * 0.1, 0.05 + beat * 0.08, 1); A('uArm' + R, -sx * 0.12, -1, 0.1); A('lArm' + R, -sx * 0.05, -1, 0.25); break;
+      case 'shrug': { const k = Math.sin(Math.min(1, u / 0.8) * Math.PI); A('uArmL', 0.35, -0.8, 0.3); A('lArmL', 0.7, 0.05 + 0.2 * k, 0.75); A('uArmR', -0.35, -0.8, 0.3); A('lArmR', -0.7, 0.05 + 0.2 * k, 0.75);
+        this.headExtra = { yaw: 0, pitch: -0.05, roll: 0.18 * k * s }; return; }
+      case 'chest': A('uArm' + L, sx * 0.2, -0.9, 0.35); A('lArm' + L, -sx * 0.85, 0.35, 0.4); A('uArm' + R, -sx * 0.14, -1, 0.1); A('lArm' + R, -sx * 0.05, -0.9, 0.35); break;
+      case 'count': A('uArm' + L, sx * 0.3, -0.7, 0.6); A('lArm' + L, -sx * 0.15, 0.35, 1); A('uArm' + R, -sx * 0.3, -0.7, 0.6); A('lArm' + R, sx * 0.25, 0.4 + beat * 0.1, 1); break;
+      case 'wave': A('uArm' + L, sx * 0.4, -0.65, 0.5); A('lArm' + L, sx * (0.3 + Math.sin(u * 7) * 0.35), 0.15, 1); A('uArm' + R, -sx * 0.14, -1, 0.1); A('lArm' + R, -sx * 0.05, -0.9, 0.3); break;
+      case 'still': break;      // (just talking: the hands stay where they were, a nod)
+    }
+    r.pose.chest.premultiply(_q.setFromAxisAngle(_v.set(0, 1, 0), g2 * 0.05 * E2));
+    this.headExtra = { yaw: Math.sin(u * 1.3) * 0.1, pitch: Math.sin(u * 6.1) * 0.04 + beat * 0.045 * E2, roll: Math.sin(u * 0.9) * 0.05 };
   }
   // Walking, jogging or sprinting, whatever speed they're really going (gait.js): planted feet that never slide, the
   // swing leg on real hip and knee curves (a high knee and a kicked-up heel at a sprint), the hips bobbing, dropping and
@@ -450,7 +470,8 @@ export class Character {
         this.setIdlePose(this.t);
         this.personalityPose(this.t);
         if (this.speakT > 0 && !this.cfg.noTalkPose && !this.busyHands && !this.habit) this.talkPose(this.t);      // (busy with a habit: js/xmas/habits.js)
-        { const want = this.faceYaw ?? toPlayerYaw, dy = wrapAngle(want - r.yaw); if (Math.abs(dy) > 0.35 && !this.seated && !this.activity) this.turnSteps(dt, dy); this.turnTo(want, dt, 3); }
+        { const la = this.lookAt && this.t < (this.lookUntil || 0) ? this.lookAt : null, laYaw = la ? Math.atan2(la.x - pos.x, la.z - pos.z) : null;
+          const want = this.faceYaw ?? (this.distToPlayer < 3.5 || !this.cfg.ownLook ? toPlayerYaw : la && Math.abs(wrapAngle(laYaw - r.yaw)) > 1.1 ? laYaw : r.yaw), dy = wrapAngle(want - r.yaw); if (Math.abs(dy) > 0.35 && !this.seated && !this.activity) this.turnSteps(dt, dy); this.turnTo(want, dt, 3); }
         if (!this.active) break;
         this.nextMove -= dt;
         this.idleTick && this.idleTick(dt, ctx);
@@ -465,7 +486,7 @@ export class Character {
         _v2.set(this.moveTarget.x - pos.x, 0, this.moveTarget.y - pos.z);
         const d = _v2.length();
         if (d < 0.15 && this.path && this.path.length) { this.moveTarget = this.path.shift(); break; }   // next waypoint
-        if (d < 0.15 || this.stateT > (this.walkLimit || 8)) { this.state = this.afterWalk || 'idle'; this.afterWalk = null; this.stateT = 0; this.nextMove = 8 + Math.random() * 8; break; }
+        if (d < 0.15 || this.stateT > (this.walkLimit || 8)) { this.stopV = this.curSp || 0; this.stopAt = this.t; this.curSp = 0; this.walkDirYaw = null; this.state = this.afterWalk || 'idle'; this.afterWalk = null; this.stateT = 0; this.nextMove = 8 + Math.random() * 8; break; }
         // not getting anywhere (caught on a corner, a shelf, someone else)? find a new way round, and if that fails too, stop
         this.walkT = (this.walkT || 0) + dt;                                              // (keeps counting even when someone keeps re-aiming the walk)
         if (!this.walkProbe) this.walkProbe = { t: this.walkT, x: pos.x, z: pos.z, tries: 0 };
@@ -481,9 +502,14 @@ export class Character {
         }
         _v2.normalize(); this.steer(_v2, pos);                                           // edge round anyone in the way
         if (this.drunk) { const w = Math.sin(this.t * 1.7) * 0.45 * this.drunk; const c2 = Math.cos(w), s2 = Math.sin(w), x = _v2.x; _v2.x = x * c2 + _v2.z * s2; _v2.z = -x * s2 + _v2.z * c2; }   // a stagger
-        this.turnTo(Math.atan2(_v2.x, _v2.z), dt, 6);
+        const wantYaw = Math.atan2(_v2.x, _v2.z), turnLeft = Math.abs(wrapAngle(wantYaw - r.yaw)); this.walkDirYaw = wantYaw;
+        this.turnTo(wantYaw, dt, 6);
         const sp = (this.walkSpeed || 0.9) * 1.15 * (this.walkMul || 1);   // a touch brisker than a stroll (walkMul: someone who walks slower, e.g. with a stick)
-        r.moveVel.copy(_v2).multiplyScalar(Math.min(sp, d * 2.5));
+        // (getting going and slowing down take a moment: never from stood to full speed in a frame; facing the wrong way, they
+        // turn round first, a step or two on the spot, then set off)
+        const want = Math.min(sp, d * 2.5) * THREE.MathUtils.clamp(1 - (turnLeft - 0.7) / 1.3, 0.12, 1), cs = this.curSp || 0;
+        this.curSp = want > cs ? Math.min(want, cs + dt * 1.9) : Math.max(want, cs - dt * 3.2);
+        r.moveVel.copy(_v2).multiplyScalar(this.curSp);
         this.walkPose(dt, r.moveVel.length());
         break;
       }
@@ -537,11 +563,22 @@ export class Character {
     this.afterPose && this.afterPose(dt);      // (sitting down / getting up out of a seat, eased over whatever they're doing)
     // head turns smoothly to look at the player (within reason)
     if (!this.down) {
-      const rel = this.lookOverride != null ? this.lookOverride : THREE.MathUtils.clamp(wrapAngle(toPlayerYaw - r.yaw), -0.8, 0.8);
+      // WHERE THEY LOOK: something they've been given to look at (who's talking, Teddy running past, someone going over:
+      // js/xmas/life.js sets lookAt), else where they're walking (the head turns into a corner first), else you if you're
+      // close, else straight ahead. Within what a neck can do, with little saccades so the head's never dead still
+      let rel = 0, lp = 0; const la = this.lookAt && this.t < (this.lookUntil || 0) ? this.lookAt : null;
+      if (this.lookOverride != null) rel = this.lookOverride;
+      else if (la) { const hp = this.headPos(_v2), dx = la.x - hp.x, dz = la.z - hp.z, dh = Math.hypot(dx, dz) || 1; rel = THREE.MathUtils.clamp(wrapAngle(Math.atan2(dx, dz) - r.yaw), -1.25, 1.25); lp = THREE.MathUtils.clamp(-Math.atan2((la.y ?? hp.y) - hp.y, dh), -0.4, 0.5); }
+      else if (this.state === 'walk' && this.walkDirYaw != null) rel = THREE.MathUtils.clamp(wrapAngle(this.walkDirYaw - r.yaw) * 0.9, -0.9, 0.9);
+      else if (this.distToPlayer < 4) rel = THREE.MathUtils.clamp(wrapAngle(toPlayerYaw - r.yaw), -0.8, 0.8);
+      if (this.t > (this.sacAt || 0)) { this.sacAt = this.t + 0.25 + Math.random() * 1.2; this.sacY = (Math.random() - 0.5) * 0.08; this.sacP = (Math.random() - 0.5) * 0.05; }
+      this.sacCurY = (this.sacCurY || 0) + ((this.sacY || 0) - (this.sacCurY || 0)) * Math.min(1, dt * 22); this.sacCurP = (this.sacCurP || 0) + ((this.sacP || 0) - (this.sacCurP || 0)) * Math.min(1, dt * 22);
       const hx = this.headExtra || { yaw: 0, pitch: 0 };
       this.headYaw = (this.headYaw || 0) + (rel + hx.yaw - (this.headYaw || 0)) * Math.min(1, dt * 5);
-      this.headPitch = (this.headPitch || 0) + ((hx.pitch || 0) - (this.headPitch || 0)) * Math.min(1, dt * 6);
-      r.pose.head.setFromAxisAngle(_v.set(0, 1, 0), this.headYaw).multiply(_q.setFromAxisAngle(_v.set(1, 0, 0), this.headPitch));
+      this.headPitch = (this.headPitch || 0) + ((hx.pitch || 0) + lp - (this.headPitch || 0)) * Math.min(1, dt * 6);
+      r.pose.head.setFromAxisAngle(_v.set(0, 1, 0), this.headYaw + this.sacCurY).multiply(_q.setFromAxisAngle(_v.set(1, 0, 0), this.headPitch + this.sacCurP));
+      // (the shoulders go a little way with the head: a look over the shoulder turns the chest too)
+      if (!this.seated && r.mode === 'anim' && Math.abs(this.headYaw) > 0.2) r.pose.chest.premultiply(_q.setFromAxisAngle(_v.set(0, 1, 0), (this.headYaw - Math.sign(this.headYaw) * 0.2) * 0.28));
       this.headRoll = (this.headRoll || 0) + ((hx.roll || 0) - (this.headRoll || 0)) * Math.min(1, dt * 6);
       if (Math.abs(this.headRoll) > 1e-3) r.pose.head.multiply(_q.setFromAxisAngle(_v.set(0, 0, 1), this.headRoll));      // (a head tilt: singing, laughing, an argument)
       if (this.state !== 'idle' && this.state !== 'walk') this.headExtra = null;
@@ -668,7 +705,7 @@ export class Character {
     this.walkSpeed = speed;
     this.afterWalk = after;
     this.walkGoal = { x, z };
-    if (this.state !== 'walk') { this.walkProbe = null; this.walkT = 0; }
+    if (this.state !== 'walk') { this.walkProbe = null; this.walkT = 0; this.curSp = 0; }
     this.state = 'walk'; this.stateT = 0;
   }
 

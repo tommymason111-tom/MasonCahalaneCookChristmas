@@ -35,10 +35,15 @@ export class Life {
     if (this.spots.length < 6) this.spots = (room.tommySpots || []).filter(s => ok(s.x, s.y));
     this.seats = (room.seats || []).filter(s => ok(s.x, s.z)); for (const s of this.seats) s.who = null;      // (the level's own seat objects: one that moves (the swing) carries whoever's on it)
     for (const c of g.cast) this.attach(c);
+    window.__onSnd = (name, pos) => { if (/doorbell|bang|smash|crash|boom|pop\b|knock/i.test(name)) this.startle(pos, /doorbell|knock/.test(name) ? 1.4 : 1); };      // (details_sound.js: a sound that makes people jump)
   }
   allowed(x, z) { if (!this.zones.length) return true; for (const z0 of this.zones) if (x > z0.x0 && x < z0.x1 && z > z0.z0 && z < z0.z1) return true; return false; }
   attach(c) {
     this.habits.attach(c);
+    // (their own way of moving: how much they talk with their hands, a touch faster or slower and a longer or shorter stride)
+    c.cfg.ownLook = true; c.cfg.gestures = GESTURES[c.id] ?? 0.7;
+    { let h = 11; for (const ch of c.id) h = (h * 131 + ch.charCodeAt(0)) >>> 0; c.walkMul = (c.walkMul || 1) * (0.95 + (h % 11) / 100); c.cadenceMul = 0.93 + ((h >>> 7) % 15) / 100; }
+    c.lookNext = Math.random();
     if (!this.on) return;
     c.life = { k: 'start', until: 0 };
     c.pickSpot0 = c.pickSpot.bind(c);
@@ -212,6 +217,57 @@ export class Life {
   update(dt) {
     this.t += dt;
     for (const c of this.g.cast) if (!c.active || !this.on) this.habits.tick(c, dt);
+    this.react(dt);
+    for (const c of this.g.cast) if (this.t > c.lookNext) this.look(c);
+    if ((this.asideT = (this.asideT || 0) - dt) <= 0) { this.asideT = 0.3; this.stepAside(); }
+  }
+  // WHO THEY LOOK AT (every second or so each, staggered): someone who's just gone over, something flying at them, Teddy
+  // dashing past, whoever's talking near them (or the one they're chatting with), you if you're close; else nothing in
+  // particular (Character.update: where they're going, or ahead)
+  look(c) {
+    c.lookNext = this.t + 0.5 + Math.random() * 1.1;
+    if (c.down || !c.rag.mesh || (c.lookUntil > this.t + 0.4 && c.lookPri >= 3)) return;
+    const me = c.rag.root, yaw = c.rag.yaw, fx = Math.sin(yaw), fz = Math.cos(yaw); let best = null, bs = 0.15, pri = 0;
+    const consider = (x, y, z, score, p, maxD) => { const dx = x - me.x, dz = z - me.z, d = Math.hypot(dx, dz); if (d < 0.25 || d > maxD) return;
+      const front = (dx * fx + dz * fz) / d, sc = score * (front > -0.2 ? 1 : 0.35) * (1 - d / (maxD * 1.6)); if (sc > bs) { bs = sc; best = _lk.set(x, y, z).clone(); pri = p; } };
+    const grp = c.life && c.life.grp;
+    for (const o of this.g.cast) { if (o === c || !o.rag.mesh) continue; const r = o.rag;
+      if (o.down && o.stateT < 2) { const p = r.parts.pelvis.body.position; consider(p.x, p.y, p.z, 3, 3, 9); continue; }
+      o.headPos(_h); if (o.speakT > 0) consider(_h.x, _h.y, _h.z, grp && o.life && o.life.grp === grp ? 1.6 : 1.1, 2, 5);
+      else if (grp && o.life && o.life.grp === grp) consider(_h.x, _h.y, _h.z, 0.55 + Math.random() * 0.5, 1, 3); }
+    const td = this.g.teddy; if (td && td.speed > 0.9) { td.headPos ? td.headPos(_h) : _h.set(td.x, 0.3, td.z); consider(_h.x, _h.y, _h.z, 1.4, 2, 5); }
+    const ph = this.g.player && this.g.player.head; if (ph && c.distToPlayer < 3.2) consider(ph.x, ph.y, ph.z, 0.7 + (c.speakT > 0 ? 0.6 : 0), 1, 3.2);
+    if (best) { c.lookAt = best; c.lookUntil = this.t + 1.2 + Math.random() * 1.6; c.lookPri = pri; }
+    else if (!(c.lookPri >= 3) || !(c.lookUntil > this.t)) { c.lookAt = null; c.lookPri = 0; }
+  }
+  // THINGS FLYING ABOUT: anything thrown that comes past someone's head makes them flinch, duck back and watch it go
+  react(dt) {
+    const g = this.g, list = []; const its = g.items && g.items.items; if (its) for (const it of its) if (it.vel && it.vel.lengthSq() > 9 && !it.heldBy) list.push([it.pos, it.vel]);
+    if (g.loose && g.loose.flying) for (const e of g.loose.flying) if (e.vel && e.vel.lengthSq() > 9) list.push([e.mesh.position, e.vel]);
+    if (!list.length) return;
+    for (const c of g.cast) { if (c.down || !c.rag.mesh || (c.startleT || 0) > this.t) continue; c.headPos(_h);
+      for (const [p, v] of list) { const d = _h.distanceTo(p); if (d > 1.3) continue; const closing = (_h.x - p.x) * v.x + (_h.y - p.y) * v.y + (_h.z - p.z) * v.z; if (closing < -0.5 && d > 0.6) continue;
+        c.startleT = this.t + 1.5; c.flinch && c.flinch(_lk.set(-(p.x - _h.x), 0, -(p.z - _h.z)), 0.75); c.lookAt = p.clone(); c.lookUntil = this.t + 1.3; c.lookPri = 3;
+        if (c.habit) this.habits.stop(c); if (!c.seated && c.state === 'idle' && Math.random() < 0.6) this.habits.start(c, 'duckBack');
+        if (Math.random() < 0.3 && !(c.speakT > 0)) c.say(['Oi!', 'Whoa!', 'Watch it!', 'Careful!'][Math.floor(Math.random() * 4)], 3); break; } }
+  }
+  // a sound that makes anyone near jump (the doorbell, a bang): a startle and a look towards it (details_sound.js calls this)
+  startle(pos, loud = 1) {
+    for (const c of this.g.cast) { if (c.down || !c.rag.mesh) continue; const d = pos ? Math.hypot(c.rag.root.x - pos.x, c.rag.root.z - pos.z) : 3; if (d > 9 * loud) continue;
+      c.lookAt = pos ? pos.clone() : null; c.lookUntil = this.t + 1.8 + Math.random(); c.lookPri = 3; c.lookNext = this.t + 2;
+      if (d < 4 && !c.seated && c.state === 'idle' && Math.random() < 0.5) { if (c.habit) this.habits.stop(c); this.habits.start(c, 'startle'); } }
+  }
+  // STEPPING ASIDE: someone stood about in the way of someone walking steps out of their path (instead of being walked into)
+  stepAside() {
+    const cs = this.g.cast;
+    for (const w of cs) { if (w.state !== 'walk' || w.down) continue; const v = w.rag.moveVel, sp = Math.hypot(v.x, v.z); if (sp < 0.3) continue; const ux = v.x / sp, uz = v.z / sp;
+      for (const o of cs) { if (o === w || o.state !== 'idle' || o.seated || o.down || o.habit || !o.active || o.glide || (o.asideCool || 0) > this.t) continue;
+        const dx = o.rag.root.x - w.rag.root.x, dz = o.rag.root.z - w.rag.root.z, ahead = dx * ux + dz * uz, side = dx * uz - dz * ux;
+        if (ahead < 0.3 || ahead > 1.6 || Math.abs(side) > 0.45) continue;
+        const sg = side >= 0 ? 1 : -1, tx = o.rag.root.x + uz * sg * 0.55, tz = o.rag.root.z - ux * sg * 0.55, nav = this.g.room.nav;
+        if (nav) { const k = nav.idx(tx, tz); if (k < 0 || !nav.free[k]) continue; }
+        o.asideCool = this.t + 4; const back = o.nextMove; o.goTo(tx, tz, 0.7); o.nextMove = Math.max(back || 0, 3); o.lookAt = w.headPos(new THREE.Vector3()); o.lookUntil = this.t + 1.2; o.lookPri = 2; } }
   }
 }
-const _h = new THREE.Vector3();
+const _h = new THREE.Vector3(), _lk = new THREE.Vector3();
+const GESTURES = { paul: 0.95, charli: 0.9, lisa: 0.85, sophie: 0.8, tommy: 0.75, karen: 0.7, joan: 0.6, michael: 0.55, jimmy: 0.45 };

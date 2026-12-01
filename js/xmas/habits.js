@@ -61,6 +61,8 @@ export const HABITS = {
   stretch: { dur: 2.6, pose(c, r, u, e) { const k = band(u, 0.1, 0.85); aimMix(r, 'uArmL', 0.35, 1, -0.1, e * k); aimMix(r, 'lArmL', -0.1, 1, 0, e * k); aimMix(r, 'uArmR', -0.35, 1, -0.1, e * k); aimMix(r, 'lArmR', 0.1, 1, 0, e * k);
     chestTurn(r, _X, -0.2 * e * k); c.headExtra = { yaw: 0, pitch: -0.3 * e * k }; } },
   scratch: { dur: 2.2, sit: true, pose(c, r, u, e, t) { aimMix(r, 'uArmR', -0.55, 0.55, 0.3, e); aimMix(r, 'lArmR', 0.6, 0.5 + Math.sin(t * 22) * 0.12, -0.3, e); c.headExtra = { yaw: 0.1 * e, pitch: 0.12 * e }; } },
+  duckBack: { dur: 1.1, sit: true, pose(c, r, u, e) { const k = Math.sin(Math.PI * Math.min(1, u * 1.3)) * e; aimMix(r, 'uArmL', 0.35, 0.1, 0.9, k); aimMix(r, 'lArmL', -0.3, 0.9, 0.2, k); aimMix(r, 'uArmR', -0.35, 0.1, 0.9, k); aimMix(r, 'lArmR', 0.3, 0.9, 0.2, k); chestTurn(r, _X, -0.2 * k); } },
+  startle: { dur: 1.3, sit: true, pose(c, r, u, e) { const k = Math.exp(-4 * u) * Math.min(1, u * 12) * e; aimMix(r, 'uArmL', 0.45, -0.5, 0.35, k); aimMix(r, 'lArmL', 0.2, 0.3, 0.6, k); aimMix(r, 'uArmR', -0.45, -0.5, 0.35, k); aimMix(r, 'lArmR', -0.2, 0.3, 0.6, k); chestTurn(r, _X, -0.12 * k); r.bob = (r.bob || 0) + 0.02 * k; } },
   wave: { dur: 2.2, sit: true, pose(c, r, u, e, t) { aimMix(r, 'uArmR', -0.9, 0.45, 0.2, e); aimMix(r, 'lArmR', -0.25 + Math.sin(t * 9) * 0.45, 1, 0.1, e); c.headExtra = { yaw: 0, pitch: -0.05 * e }; } },
   point: { dur: 2.4, pose(c, r, u, e, t, h) { const k = band(u, 0.1, 0.85), s = h.side; aimMix(r, 'uArmR', -0.35 + s * 0.3, 0.1, 1, e * k); aimMix(r, 'lArmR', -0.3 + s * 0.3, 0.1, 1, e * k); c.headExtra = { yaw: s * 0.35 * e * k, pitch: -0.05 }; },
     start(c, h) { h.side = Math.random() < 0.5 ? -1 : 1; } },

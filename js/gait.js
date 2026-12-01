@@ -252,6 +252,7 @@ export class Gait {
     }
     if (lk > 0) f *= 1 - 0.16 * lk;
     if (c.quick > 0) f *= 1 + 0.28 * clamp(c.quick, 0, 1);
+    if (c.cadenceMul) f *= c.cadenceMul;      // (everyone's own stride: a few more, shorter steps or fewer, longer ones at the same speed)
     const dr = clamp(c.dress || 0, 0, 1); if (dr > 0) f *= 1 + 0.5 * dr;      // (DRESS (a long tight dress): short quick steps)      // (QUICK (Nan): quick little steps, the same speed in more of them)
     this.duty = clamp(ev(DUTY, vn) + 0.05 * h * this.run, 0.25, 0.7);
     const feet = this.feet, anySwing = !feet[0].stance || !feet[1].stance;

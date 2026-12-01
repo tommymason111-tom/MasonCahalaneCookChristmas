@@ -82,6 +82,7 @@ const S = {
 };
 export function snd(name, pos = null, vol = 1) {
   if (window.__sfxLog) window.__sfxLog.push('det:' + name);
+  try { window.__onSnd && window.__onSnd(name, pos, vol); } catch (e) {}      // (the family can jump at it: life.js)
   if (!bus() || B.ctx.state !== 'running' || !S[name]) return;
   const t = B.ctx.currentTime + 0.01, g = out(pos, vol); try { S[name](g, t); } catch (e) {} done(g, 10);
 }
