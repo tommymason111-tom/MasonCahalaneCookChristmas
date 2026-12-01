@@ -362,7 +362,7 @@ export class Carry {
   holdPoint(out) { const p = this.g.player; _w.set(p.fwd.x, 0, p.fwd.z).normalize(); return out.copy(p.head).addScaledVector(_w, 1.2).add({ x: -_w.z * 0.42, y: -0.45 + (p.jumpY || 0) * 0.5, z: _w.x * 0.42 }); }      // (further out and a bit to the right, held lower: your fist on their collar's in view, clear of their arms)
   drop() { const k = this.k; if (!k) return null; this.k = null; this.g.player.gripWorld = null; this.g.player.extraCurl = null; this.g.player.extraPose = null; const w = this.g.physics.world; w.removeConstraint(k.joint); k.joint2 && w.removeConstraint(k.joint2); k.part.grabbed = false; return k; }
   // let go of them flying: (dx, dz) a direction along the ground, v its speed, up the upward speed
-  launch(dx, dz, v, up) { const k = this.drop(); if (!k) return null; const c = k.c; c.released(); for (const pt of c.rag.list) pt.body.velocity.set(dx * v, up, dz * v); return c; }
+  launch(dx, dz, v, up) { const k = this.drop(); if (!k) return null; const c = k.c; this.g.player.swingHand && this.g.player.swingHand(v * 0.7); c.released(); for (const pt of c.rag.list) pt.body.velocity.set(dx * v, up, dz * v); return c; }
   update(dt) {
     const k = this.k, p = this.g.player; if (!k) { if (p.gripWorld) { p.gripWorld = null; p.extraCurl = null; p.extraPose = null; } return; }
     // your hand's on them: on the collar (the top of the chest, the near side), fingers closed round it

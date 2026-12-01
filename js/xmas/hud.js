@@ -23,6 +23,7 @@ export class Hud {
         <button class="primary" data-p="resume">▶ Back to Nan's</button>
         <button class="row on" data-p="music"><span class="lbl">🎵 Carols</span><span class="sw"></span></button>
         <button class="row on" data-p="mute"><span class="lbl">🔈 Sound</span><span class="sw"></span></button>
+        <button class="row on" data-p="headbob"><span class="lbl">🚶 Head bob</span><span class="sw"></span></button>
         <div class="two"><button data-p="restart">↻ Restart</button><button data-p="menu">🏠 Menu</button></div></div></div>
       <div id="hud-result" hidden><div class="rs"><div class="pm-ico">🏆</div><h1 id="rs-title"></h1><div id="rs-lines"></div><div class="rs-b"><button class="primary" data-r="again">↻ Play again</button><button data-r="menu">🏠 Main menu</button></div></div></div>`;
     document.body.appendChild(root);
@@ -59,8 +60,9 @@ export class Hud {
     const mb = m.querySelector('[data-p="music"]'); if (mb && act.musicOn) mb.classList.toggle('on', !!act.musicOn());
     const sb = m.querySelector('[data-p="mute"]'); sb.classList.toggle('on', !this.muted); sb.querySelector('.lbl').textContent = this.muted ? '🔇 Sound' : '🔈 Sound';
     if (act.where) $('#pm-sub').textContent = act.where();
+    const hb = m.querySelector('[data-p="headbob"]'); if (hb) { hb.hidden = !act.headBob; if (act.headBob) hb.classList.toggle('on', !!act.headBob()); }      // (the view's gentle bob and sway as you walk: off for comfort)
     m.onclick = (e) => { const b = e.target.closest('[data-p]'); if (!b) return; const k = b.dataset.p;
-      if (k === 'resume') $('#hud-pause').click(); else if (k === 'music') { b.classList.toggle('on', !!act.music()); } else if (k === 'mute') { this.muted = !this.muted; act.mute(this.muted); b.classList.toggle('on', !this.muted); b.querySelector('.lbl').textContent = this.muted ? '🔇 Sound' : '🔈 Sound'; } else act[k](); };
+      if (k === 'resume') $('#hud-pause').click(); else if (k === 'headbob') { if (act.headBob) b.classList.toggle('on', !!act.headBob(!act.headBob())); } else if (k === 'music') { b.classList.toggle('on', !!act.music()); } else if (k === 'mute') { this.muted = !this.muted; act.mute(this.muted); b.classList.toggle('on', !this.muted); b.querySelector('.lbl').textContent = this.muted ? '🔇 Sound' : '🔈 Sound'; } else act[k](); };
   }
   result(title, lines, act) {
     const r = $('#hud-result'); r.hidden = false; $('#rs-title').textContent = title;

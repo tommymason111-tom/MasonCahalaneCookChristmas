@@ -568,13 +568,32 @@ export class Player {
     if (f.held) this.flatDrop();
     if (it.heldBy && it.heldBy !== f) it.heldBy.held = null;
     it.heldBy = f; f.held = it; it.resting = false; it.vel.set(0, 0, 0);
+    this.reachFrom(it.pos);
     this.onGrab && this.onGrab(it, f);
   }
+  // ---------------- the on-screen hand's moves (phone / computer; never VR) ----------------
+  // a pick-up: the hand starts out at the thing (it reached for it) and comes back with it, the fingers closing as it does
+  reachFrom(world) {
+    if (!this.flatMode || !this.flatGrip) return;
+    this.camera.updateMatrixWorld(true); const rp = this.reachP || (this.reachP = new THREE.Vector3());
+    this.camera.worldToLocal(rp.copy(world)); rp.z = Math.min(-0.22, Math.max(-1.1, rp.z)); rp.x = Math.max(-0.5, Math.min(0.5, rp.x)); rp.y = Math.max(-0.7, Math.min(0.3, rp.y));
+    this.reachT = 0;
+  }
+  // a put-down: the hand lowers and opens; a throw: a short wind-up, then a follow-through as strong as the throw
+  lowerHand() { if (this.flatMode) this.dropT = 0; }
+  swingHand(power = 7) { if (this.flatMode) { this.swingT = 0; this.swingP = Math.max(0.3, Math.min(1.6, power / 7)); } }
 
   flatThrow(power = 7) {
     const f = this.flatHolder, it = f?.held;
     if (!it) return;
     if (it.def.bat && this.room && this.room.pingpong) { this.room.pingpong.smash(); return; }     // THROW with the bat = smash / serve
+    // a wind-up first (a tenth of a second: the arm goes back), then it's let go as the arm comes through (not darts: they go now)
+    if (!it.def.dart && !this.windup) { this.windup = { t: 0, power, it }; this.swingHand(power); return; }
+    this.releaseThrow(power);
+  }
+  releaseThrow(power) {
+    const f = this.flatHolder, it = f?.held; this.windup = null;
+    if (!it) return;
     f.held = null; it.heldBy = null;
     const fe = it.feel || feelFor(it.type, it.def); it.vel.copy(this.fwd).multiplyScalar(power * fe.throw); it.vel.y += 1.6 * Math.min(1, fe.throw + 0.1);      // (heavy things don't go as far)
     // darts on a phone/PC: they go where the middle of the screen is pointing (give or take a wobble)
@@ -601,7 +620,7 @@ export class Player {
 
   shake(k) { if (!(this.renderer && this.renderer.xr.isPresenting)) { this.shakeA = Math.min(1.2, Math.max(this.shakeA || 0, k)); this.shakeT = 0; } }
 
-  flatDrop() { const f = this.flatHolder; if (f?.held) { f.held.heldBy = null; f.held = null; } }
+  flatDrop() { const f = this.flatHolder; this.windup = null; if (f?.held) { f.held.heldBy = null; f.held = null; this.lowerHand(); } }
 
   // EAT button: swing the held food up to the mouth (the normal bite / chug code does the rest)
   flatEat() { if (this.flatHolder?.held && this.flatEatT < 0) this.flatEatT = 0; }
@@ -619,7 +638,9 @@ export class Player {
     if (this.zoomLean > 0.001) { const f = new THREE.Vector3(0, 0, -1).applyEuler(this.camera.rotation); this.camera.position.addScaledVector(f, this.zoomLean); }
     const mx = this.flatMove.x, mz = this.flatMove.z, moving = Math.abs(mx) > 0.05 || Math.abs(mz) > 0.05;
     if (this.seat && Math.hypot(mx, mz) > 0.35) this.standUp();      // (walk off: up out of the seat)
-    if (this.jumpY > 0) { this.jumpV -= 9.8 * dt; this.jumpY += this.jumpV * dt; if (this.jumpY <= 0) { this.jumpY = 0; this.jumpV = 0; this.onLand && this.onLand(); } this.camera.position.y += this.jumpY; }
+    if (this.jumpY > 0) { this.jumpV -= 9.8 * dt; this.jumpY += this.jumpV * dt; if (this.jumpY <= 0) { this.jumpY = 0; this.jumpV = 0; this.landK = 1; this.onLand && this.onLand(); } this.camera.position.y += this.jumpY; }
+    if (this.landK > 0.002) { this.landK *= Math.exp(-dt * 7); if (this.headBob !== false) this.camera.position.y -= 0.045 * this.landK * Math.min(1, (1 - this.landK) * 6 + 0.3); } else this.landK = 0;      // (landing: the knees give, the view dips and settles)
+    if (this.windup) { this.windup.t += dt; if (this.windup.t >= 0.1) this.releaseThrow(this.windup.power); }
     if (this.seat || this.seatAnim) { this.viewBob(dt, 0); this.placeFlatHand(dt, t); return; }
     this.viewBob(dt, moving ? TUNING.moveSpeed * 0.9 * Math.min(1, Math.hypot(mx, mz)) * (this.speedMul || 1) * (this.puSpeed || 1) * (this.sprint ? 2.1 : 1) / (this.scale || 1) : 0);
     if (moving) {
@@ -655,14 +676,15 @@ export class Player {
     // zoomed in (the magnifier): the hand drops down out of the picture, so it isn't a giant hand filling the view
     if (this.zoomK > 1.02) g.position.y -= 0.3 * Math.min(1, (this.zoomK - 1) / 0.8);
     const hs = f.held ? (((f.held.def && f.held.def.radius) || f.held.radius || 0) >= 0.055 && f.held.type !== 'turkeyleg' ? (f.held.radius || 0.06) * 3.2 : 0) : (this.holdSize || 0);      // (a big bit of food too: further out and lower, so the hand under it shows)
-    if (hs > 0.12) { const k = hs - 0.12; g.position.z -= k * 1.6; g.position.y -= k * 0.6; g.position.x += k * 0.5; }      // (a bigger thing held further out, lower and to the side: in view, not in your face)
+    if (hs > 0.12) { const k = Math.min(0.35, hs - 0.12); g.position.z -= k * 1.6; g.position.y -= k * 0.6; g.position.x += k * 0.5; }      // (a bigger thing held further out, lower and to the side: in view, not in your face)
     if (this.handAway && !this.twoHands) g.position.y -= 0.3;      // (something big held in both arms: the hand's out of the way under it)
+    this.handFeel(dt, g);
     // holding someone (or something heavy by a point on it): the hand's AT that point, closed round it, not down by your side
     if (this.gripWorld) { this.camera.updateMatrixWorld(true); const lp = this.camera.worldToLocal(_v.copy(this.gripWorld)); g.position.lerp(lp, this.gripLerp = Math.min(1, (this.gripLerp || 0) + dt * 8)); g.rotation.set(FLAT_REST - 0.6, 0.6, -0.4); }
     else this.gripLerp = 0;
     // the hand's shape: a pose per kind of grip (grips.js POSES: wrapped round a mug, a flute by the stem, a frame by its edge, a
     // plate on the flat of the hand, a sweet pinched, a cushion squeezed, a fist on a collar), eased over ~0.15 s
-    const pose = f.held ? foodPose(f.held.type) : (this.extraPose || POSES.open), kk = 1 - Math.exp(-dt / 0.05);
+    const pose = (this.reachT != null && this.reachT < 0.12) ? POSES.open : f.held ? foodPose(f.held.type) : (this.extraPose || POSES.open), kk = 1 - Math.exp(-dt / 0.05);      // (reaching for it: open, then closing round it)
     if (this.flatHandModel.ready) { for (const n in this.flatHandModel.curl) this.flatHandModel.curl[n] += ((pose[n] ?? 0.3) - this.flatHandModel.curl[n]) * kk; this.flatHandModel.update(); }
     // both hands round something big: each on its side of it
     const L = this.flatGripL, two = this.twoHands;
@@ -672,15 +694,43 @@ export class Player {
     if (f.held && f.held.dead) f.held = null;
   }
 
+  // THE HAND'S FEEL: it sways with your steps (side to side over each foot, a little up and down), lags a touch behind when
+  // you turn and look up or down (its weight), lifts in a jump and dips when you land, reaches out for things you pick up,
+  // lowers to put them down, winds up and follows through on a throw, and settles when you stop. All springs: no allocations.
+  handFeel(dt, g) {
+    // turning: the hand trails behind the view a little
+    const dy = this.flatYaw - (this.lastYaw ?? this.flatYaw), dp = this.flatPitch - (this.lastPitch ?? this.flatPitch); this.lastYaw = this.flatYaw; this.lastPitch = this.flatPitch;
+    const idt = 1 / Math.max(dt, 1e-3), k = Math.min(1, dt * 9);
+    this.lagY = (this.lagY || 0) + (Math.max(-6, Math.min(6, Math.atan2(Math.sin(dy), Math.cos(dy)) * idt)) - (this.lagY || 0)) * k;
+    this.lagP = (this.lagP || 0) + (Math.max(-6, Math.min(6, dp * idt)) - (this.lagP || 0)) * k;
+    g.position.x += Math.max(-0.045, Math.min(0.045, this.lagY * 0.012)); g.rotation.y += Math.max(-0.2, Math.min(0.2, this.lagY * 0.05));
+    g.position.y -= Math.max(-0.035, Math.min(0.035, this.lagP * 0.01));
+    // walking: side to side over each foot and a little lift each step (the run's pump is already in the rest pose)
+    if (this.bobW > 0.01) { g.position.x += 0.007 * this.bobSide; g.position.y += 0.005 * Math.abs(this.bobDbl) * this.bobW; g.rotation.z += 0.03 * this.bobSide; }
+    // a jump: the arms rise a little in the air, and the hand dips when you land
+    if (this.jumpY > 0) g.position.y += Math.min(0.03, this.jumpY * 0.08);
+    if (this.landK > 0) g.position.y -= 0.04 * this.landK;
+    // a pick-up: out at the thing, eased back in with it
+    if (this.reachT != null) { this.reachT += dt; const u = Math.min(1, this.reachT / 0.32), e = 1 - (1 - u) * (1 - u) * (1 - u), rp = this.reachP;
+      g.position.set(rp.x + (g.position.x - rp.x) * e, rp.y + (g.position.y - rp.y) * e, rp.z + (g.position.z - rp.z) * e); g.rotation.x -= 0.5 * (1 - e);
+      if (u >= 1) this.reachT = null; }
+    // a put-down: down and a little forward, then back up empty
+    if (this.dropT != null) { this.dropT += dt; const u = Math.min(1, this.dropT / 0.35), s = Math.sin(u * Math.PI); g.position.y -= 0.08 * s; g.position.z -= 0.05 * s; g.rotation.x -= 0.35 * s; if (u >= 1) this.dropT = null; }
+    // a throw: back and up (the wind-up), then through, forward and down (as hard as the throw), and back
+    if (this.swingT != null) { this.swingT += dt; const t = this.swingT, P = this.swingP || 1;
+      if (t < 0.1) { const u = t / 0.1; g.position.z += 0.07 * u; g.position.y += 0.05 * u; g.rotation.x -= 0.6 * u; }
+      else { const u = Math.min(1, (t - 0.1) / 0.32), s = Math.sin(u * Math.PI), back = 1 - Math.min(1, u * 3); g.position.z += 0.07 * back - 0.16 * P * s; g.position.y += 0.05 * back - 0.07 * P * s; g.rotation.x += -0.6 * back + 0.7 * P * s; if (u >= 1) this.swingT = null; } }
+  }
+
   // Walking and running on a phone or a computer: the view bobs in time with your steps, on the same stride and cadence
   // as everyone's legs (gait.js): highest mid-step walking, lowest mid-step running, a little side to side over each foot,
   // stronger and rhythmic at a sprint, and your hand pumps with your arm. Never in a headset (this is the flat view only:
   // a moving view you didn't make makes people sick in VR), and off with the screen shake setting (SOUND & FEEL).
   viewBob(dt, v) {
-    const on = haptics.shake && !this.ghost && !(this.renderer && this.renderer.xr.isPresenting);
+    const on = this.headBob !== false && !this.ghost && !(this.renderer && this.renderer.xr.isPresenting);      // (HEAD BOB in the pause menu: on unless you turn it off)
     const vn = on ? v : 0, k = 1 - Math.exp(-dt / 0.12);
     this.bobV = (this.bobV || 0) + (vn - (this.bobV || 0)) * k;
-    const sp = this.bobV, w = THREE.MathUtils.smoothstep(sp, 0.05, 0.6); if (w < 0.001) { this.pump = 0; this.pumpRun = 0; return; }
+    const sp = this.bobV, w = THREE.MathUtils.smoothstep(sp, 0.05, 0.6); this.bobW = w; if (w < 0.001) { this.pump = 0; this.pumpRun = 0; this.bobSide = 0; this.bobDbl = 0; return; }
     const run = THREE.MathUtils.smoothstep(sp, 1.95, 2.35), spr = THREE.MathUtils.smoothstep(sp, 3.4, 4.8);
     this.bobPh = ((this.bobPh || 0) + gaitEv(CADENCE, sp) / 120 * dt) % 1;
     const ph = this.bobPh, m = gaitEv(DUTY, sp) * 0.5, dbl = Math.cos(4 * Math.PI * (ph - m)), side = Math.cos(2 * Math.PI * (ph - m));
@@ -688,7 +738,7 @@ export class Player {
     const up = (0.009 * dbl * (1 - run) - (0.02 + 0.006 * spr) * dbl * run) * w;
     const c = this.camera; c.position.y += up; c.position.x += 0.006 * side * w * (1 - 0.5 * run);
     c.rotation.z += (0.004 + 0.006 * spr) * side * w; c.rotation.x += 0.004 * dbl * run * w;
-    this.pump = Math.cos(2 * Math.PI * (ph - 0.05)) * w; this.pumpRun = 0.25 + 0.75 * run;
+    this.pump = Math.cos(2 * Math.PI * (ph - 0.05)) * w; this.pumpRun = 0.25 + 0.75 * run; this.bobSide = side * w; this.bobDbl = dbl;
   }
 
   // After the rig jumps (snap turn, growth, teleport) hands would look like they

@@ -89,6 +89,7 @@ player.rig.rotation.y = room.start.yaw;
 // Jimmy 1.88 -> 1.77), standing on the floor where you start (a raised floor counts)
 const EYE = ((FAMILY[ME] && ((FAMILY[ME].modelBody && FAMILY[ME].modelBody.h) || FAMILY[ME].h)) || 1.68) - 0.11;
 player.eyeH = EYE;
+try { player.headBob = localStorage.getItem('xm_headbob') !== '0'; } catch (e) {}      // (HEAD BOB, in the pause menu: on unless turned off)
 { const f0 = room.floorAt ? room.floorAt(room.start.x, room.start.z) || 0 : 0; player.rig.position.y = f0; player.floorY = f0; }
 const items = new ItemManager(scene, room);
 { const before = scene.onBeforeRender; scene.onBeforeRender = function (r, sc, cam, ...a) { if (before) before.call(this, r, sc, cam, ...a); try { items.syncDraw(cam); } catch (e) {} }; }
@@ -371,7 +372,10 @@ const ZOOM_MAX = 2.5, zoom = { k: 1, goal: 1, base: 70 };
 function updateZoom(dt) {
   if (renderer.xr.isPresenting) { zoom.goal = 1; }      // (a headset's view can't be narrowed: no zoom in VR)
   zoom.k += (zoom.goal - zoom.k) * Math.min(1, dt * 8); if (Math.abs(zoom.k - zoom.goal) < 0.002) zoom.k = zoom.goal;
-  const fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(zoom.base / 2)) / zoom.k));
+  // sprinting: the view widens a touch (a gentle kick, eased; off with HEAD BOB)
+  const runK = player.sprint && player.flatMove && Math.hypot(player.flatMove.x, player.flatMove.z) > 0.3 && player.headBob !== false && !player.seated ? 1 : 0;
+  zoom.run = (zoom.run || 0) + (runK - (zoom.run || 0)) * Math.min(1, dt * 4);
+  const fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(zoom.base * (1 + 0.07 * zoom.run) / 2)) / zoom.k));
   if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix(); }
   player.zoomK = zoom.k;
 }
@@ -404,7 +408,8 @@ function doorBetween(a, b) { if (!room.doors || !room.doors.length) return false
 // the box it's in or on (a wardrobe, a cupboard, a table: there, its door decides)
 const _rs = {}, _rb = new THREE.Vector3();
 function lineBlocked(a, b) { if (doorBetween(a, b)) return true; const d = a.distanceTo(b); if (d < 0.05) return false; _rb.copy(b).addScaledVector(_rs.dir || (_rs.dir = new THREE.Vector3()).subVectors(a, b).normalize(), 0.04); return sweep(room, a, _rb, 0, _rs, false, b); }
-function reachable(a, b) { if (!lineBlocked(a, b)) return true; for (const o of [[0, 0.04, 0], [0.03, 0, 0], [-0.03, 0, 0], [0, 0, 0.03], [0, 0, -0.03]]) if (!lineBlocked(a, _rb.set(b.x + o[0], b.y + o[1], b.z + o[2]).clone())) return true; return false; }
+const _ro = new THREE.Vector3(), RO = [[0, 0.04, 0], [0.03, 0, 0], [-0.03, 0, 0], [0, 0, 0.03], [0, 0, -0.03]];
+function reachable(a, b) { if (!lineBlocked(a, b)) return true; for (const o of RO) if (!lineBlocked(a, _ro.set(b.x + o[0], b.y + o[1], b.z + o[2]))) return true; return false; }      // (no allocation: it runs every frame for GRAB's light)
 // ...and, when you actually go to take it, nothing you can SEE in the way either: a ray against the house's own meshes (a
 // wardrobe's sliding panel, a cupboard front, a wall) from your eye (or hand) to it. Only on a grab, never every frame.
 const _mr = new THREE.Raycaster(), _md = new THREE.Vector3();
@@ -530,7 +535,7 @@ let paused = false;
 // (Nan's Hangry restarts where it is, no reload: the house, the family and the models are all still here)
 function replay() { if (SEL.mode === 'hangry' && mode && mode.dispose) { try { restartInPlace(); return; } catch (e) { console.warn('restart', e); } } location.href = location.pathname + `?go=1&me=${encodeURIComponent(SEL.me)}&place=${encodeURIComponent(SEL.place)}&mode=${encodeURIComponent(SEL.mode)}`; }
 function toMenu() { try { sessionStorage.removeItem('xm_dev'); sessionStorage.setItem('xm_at', '1'); } catch (e) {} location.href = location.pathname + '?at=what'; }      // (what-to-play, just this once: menu.js)
-function setPaused(on) { paused = on; document.body.classList.toggle('paused', on); hud.pause(on, { where: () => ({ hangry: "🍫 Nan's Hangry", fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode] + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
+function setPaused(on) { paused = on; document.body.classList.toggle('paused', on); hud.pause(on, { where: () => ({ hangry: "🍫 Nan's Hangry", fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode] + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, headBob: (v) => { if (v != null) { player.headBob = !!v; try { localStorage.setItem('xm_headbob', v ? '1' : '0'); } catch (e) {} } return player.headBob !== false; }, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
 function restartInPlace() {
   const t0 = performance.now();
   mode.dispose(); if (paused) setPaused(false); document.getElementById('hud-result').hidden = true;

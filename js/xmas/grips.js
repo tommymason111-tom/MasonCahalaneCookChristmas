@@ -61,31 +61,64 @@ export function restGrip(bottom, up, fwd, curl = 0.85) {
 }
 
 const AX = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)];
-const NAMES = { cup: /mug|cup|glass|tumbler|can\b|bottle|vase|candle|jar|tin\b|flask|pot\b/i, flat: /plate|tray|board|book|magazine|card|coaster|frame|photo|picture/i, slim: /remote|phone|pen|spoon|knife|fork|brush|comb|controller/i };
-// shape: { size: Vector3 (local, metres), centre: Vector3 (local), up: axis index, upSign, thin: axis index, front: ±1 (pictures) }
+const NAMES = { cup: /mug|cup|glass|tumbler|can\b|bottle|vase|candle|jar|tin\b|flask|pot\b|shampoo|conditioner|radox|bubble bath|body wash|olay|head & shoulders|liquid|carton|milk|juice/i,
+  flat: /plate|tray|board|book|magazine|card|coaster|frame|photo|picture|radio times|paper|leaflet/i,
+  slim: /remote|phone|pen\b|spoon|knife|fork\b|brush|comb|controller|tape measure/i,
+  hanging: /coat|\bmac\b|fleece|jacket|anorak|dressing gown/i,
+  shoes: /shoe|trainer|boot|slipper|ugg/i,
+  handle: /kettle|toolbox|bag\b|handbag|basket|pan\b|drill|hairdryer|iron\b|clamp|torch|watering can|hammer|spirit level/i,
+  onPalm: /cake|plate|tray|turkey|bowl|tub of|tin of|pie dish|biscuit tin/i,
+  tiny: /chocolate (coin|star|snowman|bell|santa)|coin|reel|button|bauble|sweet\b|cracker hat/i,
+  parcel: /present|parcel|gift|box of/i };
+// (the long tools are matched by name in gripFor: one hand round the shaft)
+// A grip for each thing, from what it's called and its shape (where it stood: its size along its own axes, which way was up).
+// Every result carries `type` (its kind of grip) and `pose` (the hand's shape, POSES). Two-handed: { two: true }.
 export function gripFor(e) {
   const sh = e.shape, L = sh.size, C = sh.centre, name = e.name || '';
   const big = Math.max(L.x, L.y, L.z), mass = e.mass || 0.3;
-  if (e.kind === 'furniture' || big > 0.42 || mass > 2.5 || (e.kind === 'soft' && big > 0.26)) return { two: true, curl: 0.55, pose: e.kind === 'soft' ? POSES.squeeze : POSES.carry };      // (a big cushion's hugged)
   const u = sh.up, U = AX[u].clone().multiplyScalar(sh.upSign), hU = [L.x, L.y, L.z][u] / 2;
   const others = [0, 1, 2].filter(i => i !== u), oa = others.map(i => [L.x, L.y, L.z][i]);
   const foot = Math.max(...oa), footMin = Math.min(...oa), height = hU * 2;
-  const bottom = C.clone().addScaledVector(U, -hU);
+  const bottom = C.clone().addScaledVector(U, -hU), top = C.clone().addScaledVector(U, hU);
   const longH = AX[oa[0] >= oa[1] ? others[0] : others[1]].clone(), shortH = AX[oa[0] >= oa[1] ? others[1] : others[0]].clone();
+  const T = (g, type, pose) => ({ ...g, type, pose });
+  // a coat: by the hanger / the collar at its top, hanging down from your hand (one hand, however long it is)
+  if (NAMES.hanging.test(name) && big > 0.4 && mass < 3) return T(wrapGrip(longH, U, top.clone().addScaledVector(U, -0.03), 0.012), 'hanger', POSES.handle);
+  // a long tool (a spade, a rake, a broom, a spirit level, an umbrella): one hand round its shaft, a little above the middle
+  if (/spade|rake|garden fork|broom|mop\b|spirit level|umbrella|walking stick|crutch/i.test(name) && mass < 3) { const ax = [L.x, L.y, L.z].indexOf(big), A = AX[ax].clone(), perp = AX[(ax + 1) % 3].clone(); return T(wrapGrip(A.clone().negate(), perp, C.clone().addScaledVector(A, big * 0.12), 0.016), 'shaft', POSES.handle); }
+  if (e.kind === 'furniture' || mass > 2.5 || big > 0.55 || (big > 0.42 && !NAMES.handle.test(name)) || (e.kind === 'soft' && big > 0.26) || (NAMES.parcel.test(name) && big >= 0.25)) return { two: true, curl: 0.55, type: e.kind === 'soft' ? 'hug' : 'carry', pose: e.kind === 'soft' ? POSES.squeeze : POSES.carry };      // (a big cushion's hugged; a chair, a big present carried in both arms)
   // a picture: by its bottom edge, upright, the photo facing you
   if (e.kind === 'picture' || /photo|frame|picture/i.test(name)) {
     const Fn = AX[sh.thin].clone().multiplyScalar(sh.front || 1);       // the front's normal (towards whoever's looking)
-    return { ...restGrip(bottom, U, Fn.clone().negate(), 0.85), pose: POSES.edge };
+    return T(restGrip(bottom, U, Fn.clone().negate(), 0.85), 'edge', POSES.edge);
   }
-  if (e.kind === 'soft') return { ...restGrip(bottom, U, longH, 0.6), pose: POSES.squeeze };      // (squeezed)
+  // tiny things (a chocolate off the tree, a cotton reel): between finger and thumb
+  if (NAMES.tiny.test(name) || big < 0.075) return T(restGrip(bottom, U, longH, 0.85), 'pinch', POSES.pinch);
+  // shoes: by the heel; a handle (a kettle, a drill, a hairdryer, a bag): a fist round it, the thing below
+  if (NAMES.shoes.test(name)) return T(wrapGrip(longH, U, top.clone().addScaledVector(longH, -foot * 0.35), 0.02), 'handle', POSES.handle);
+  if (NAMES.handle.test(name)) return T(wrapGrip(longH, U, top.clone().addScaledVector(U, -Math.min(0.04, hU * 0.3)), 0.016), 'handle', POSES.handle);
+  if (e.kind === 'soft') return T(restGrip(bottom, U, longH, 0.6), 'squeeze', POSES.squeeze);      // (squeezed)
+  // on the flat of the hand, from underneath: a slice of cake, a fruit bowl, a tub of sweets, the turkey under foil
+  if (NAMES.onPalm.test(name) && foot > 0.1) return T(restGrip(bottom, U, longH, 0.1), 'flat', POSES.flat);
   // round it: a mug, a glass, a tin, a bottle (or anything taller than it's wide and slim enough to get a hand round)
-  if ((NAMES.cup.test(name) || height >= foot * 0.8) && footMin <= 0.11) { const g = wrapGrip(U.clone().negate(), shortH, C, THREE.MathUtils.clamp(footMin / 2, 0.012, 0.045)); return { ...g, pose: /kettle|toolbox|bag|basket|pan\b/i.test(name) ? POSES.handle : withCurl(POSES.wrap, g.curl) }; }
-  // slim things lying in the palm, thumb on top (a remote, a phone)
-  if (NAMES.slim.test(name) || foot >= 2.4 * footMin) return { ...restGrip(bottom.clone().addScaledVector(longH, -foot * 0.15), U, longH, 0.75), pose: POSES.edge };
-  // flat things on the hand (a plate, a book, a card): by the near edge
-  if (NAMES.flat.test(name) || height < 0.3 * footMin) return { ...restGrip(bottom.clone().addScaledVector(shortH, footMin * 0.3), U, shortH.clone().negate(), 0.8), pose: /plate|tray/i.test(name) || foot > 0.2 ? POSES.flat : POSES.edge };
-  // small things pinched; the rest sat on the hand
-  return { ...restGrip(bottom, U, longH, big < 0.1 ? 0.85 : 0.65), pose: big < 0.1 ? POSES.pinch : /clock|kettle|toolbox|bag|basket/i.test(name) ? POSES.handle : POSES.squeeze };
+  if ((NAMES.cup.test(name) || height >= foot * 0.8) && footMin <= 0.11) { const g = wrapGrip(U.clone().negate(), shortH, C, THREE.MathUtils.clamp(footMin / 2, 0.012, 0.045)); return T(g, 'wrap', withCurl(POSES.wrap, g.curl)); }
+  // slim things lying along the palm, fingers round and the thumb on top (a remote, a phone, a tape measure)
+  if (NAMES.slim.test(name) || foot >= 2.4 * footMin) return T(restGrip(bottom.clone().addScaledVector(longH, -foot * 0.15), U, longH, 0.75), 'palm', POSES.palm);
+  // flat things (a book, a magazine, a board, a card): by the near edge, thumb on top, fingers underneath
+  if (NAMES.flat.test(name) || height < 0.3 * footMin) return T(restGrip(bottom.clone().addScaledVector(shortH, footMin * 0.3), U, shortH.clone().negate(), 0.8), /plate|tray/i.test(name) ? 'flat' : 'edge', /plate|tray/i.test(name) ? POSES.flat : POSES.edge);
+  // the rest: small ones pinched, bigger ones held round
+  return T(restGrip(bottom, U, longH, big < 0.1 ? 0.85 : 0.65), big < 0.1 ? 'pinch' : 'hold', big < 0.1 ? POSES.pinch : withCurl(POSES.wrap, 0.55));
+}
+
+// the solid part of a prop's box (world): its meshes, not a glow sprite or a light's halo round a candle
+const _sb = new THREE.Box3();
+export function solidBox(obj, out) {
+  out.makeEmpty(); obj.updateMatrixWorld(true);
+  obj.traverse(o => { if (!o.isMesh || o.isSprite || !o.geometry) return; const m = Array.isArray(o.material) ? o.material[0] : o.material;
+    if (m && ((m.transparent && m.opacity < 0.6) || m.blending === THREE.AdditiveBlending)) return;
+    if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); _sb.copy(o.geometry.boundingBox).applyMatrix4(o.matrixWorld); out.union(_sb); });
+  if (out.isEmpty()) out.setFromObject(obj);
+  return out;
 }
 
 // the shape of a prop, worked out where it stands: its size and centre in its own frame, which axis was up, its thinnest
@@ -93,7 +126,7 @@ export function gripFor(e) {
 export function shapeOf(e, room) {
   const m = e.mesh; m.updateMatrixWorld(true);
   const inv = new THREE.Matrix4().copy(m.matrixWorld).invert(), lb = new THREE.Box3(), mm = new THREE.Matrix4(), photo = new THREE.Box3(), photoN = new THREE.Vector3();
-  m.traverse(o => { if (!o.isMesh || !o.geometry) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox.clone().applyMatrix4(mm.multiplyMatrices(inv, o.matrixWorld)); lb.union(bb);
+  m.traverse(o => { if (!o.isMesh || !o.geometry) return; { const mt = Array.isArray(o.material) ? o.material[0] : o.material; if (mt && ((mt.transparent && mt.opacity < 0.6) || mt.blending === THREE.AdditiveBlending)) return; } if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox.clone().applyMatrix4(mm.multiplyMatrices(inv, o.matrixWorld)); lb.union(bb);
     mm.multiplyMatrices(inv, o.matrixWorld);
     if (!Array.isArray(o.material)) { if (o.material && o.material.map) { photo.union(bb); const nA = o.geometry.attributes.normal; if (nA) photoN.add(new THREE.Vector3().fromBufferAttribute(nA, 0).transformDirection(mm)); } return; }
     // (a box with a photo on one face: the faces whose material has a picture on it)
@@ -128,6 +161,7 @@ export const POSES = {
   handle:  { thumb: 0.85, index: 0.88, middle: 0.9, ring: 0.9, pinky: 0.9 },      // a kettle / toolbox handle, a turkey leg's bone
   fist:    { thumb: 0.95, index: 1.0, middle: 1.0, ring: 1.0, pinky: 1.0 },       // a collar
   carry:   { thumb: 0.45, index: 0.55, middle: 0.58, ring: 0.6, pinky: 0.62 },    // both hands round the sides of something big
+  palm:    { thumb: 0.35, index: 0.48, middle: 0.52, ring: 0.56, pinky: 0.6 },    // a remote / phone along the palm, thumb on top
 };
 const withCurl = (pose, c) => { const o = {}; for (const k in pose) o[k] = k === 'thumb' ? pose[k] : Math.min(1, Math.max(0.55, pose[k] + (c - 0.62) + 0.12)); return o; };      // (never less than well curled: it's round something)
 // the pose for a loose prop's grip (set by gripFor) or a piece of food (from its hold spec)

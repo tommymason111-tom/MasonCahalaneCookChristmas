@@ -6,11 +6,12 @@
 // A picture can be looked at close up: LOOK brings it up in front of you, drag to turn it, LOOK again to lower it.
 import * as THREE from 'three';
 import { sweep } from '../sweep.js';
-import { gripFor, shapeOf, frameQ } from './grips.js';
+import { gripFor, shapeOf, frameQ, solidBox } from './grips.js';
 import { hitWord, showHit } from './hitwords.js';
 const AXV = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)], ZP = new THREE.Vector3(0, 0, 1), YP = new THREE.Vector3(0, 1, 0);
 const _sw = {};
 
+const _fc = new THREE.Vector3(), _fc0 = new THREE.Vector3(), _fq = new THREE.Quaternion(), _gp = new THREE.Vector3(), _gq = new THREE.Quaternion(), _uq = new THREE.Quaternion(), _lq = new THREE.Quaternion(), _hv = new THREE.Vector3(), _hp = new THREE.Vector3();      // (scratch: nothing's allocated frame to frame)
 const _v2 = new THREE.Vector3(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _a = new THREE.Vector3(), _c = new THREE.Vector3(), _tip = new THREE.Vector3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _b = new THREE.Box3(), _e = new THREE.Euler();
 const ray = new THREE.Raycaster();
 
@@ -28,9 +29,9 @@ export class Loose {
     const fresh = [];
     for (const e of src) {
       if (!e || !e.mesh || e.kind === 'food' || this.list.includes(e)) continue;
-      e.mesh.updateMatrixWorld(true); _b.setFromObject(e.mesh); if (_b.isEmpty()) continue;
+      e.mesh.updateMatrixWorld(true); solidBox(e.mesh, _b); if (_b.isEmpty()) continue;      // (its solid part: not a candle's glow)
       const size = _b.getSize(new THREE.Vector3()); e.size = Math.max(size.x, size.y, size.z); e.halfY = size.y / 2;
-      e.centre = _b.getCenter(new THREE.Vector3()); e.mass = e.mass || 0.3; e.vel = null; e.spin = null; e.restQ = null;
+      e.centre = _b.getCenter(new THREE.Vector3()); e.cLocal = e.mesh.worldToLocal(e.centre.clone()); e.mass = e.mass || 0.3; e.vel = null; e.spin = null; e.restQ = null;
       e.mesh.traverse(o => { o.userData.live = true; });
       if (e.keepsake && !e.homePose) e.homePose = { pos: e.mesh.position.clone(), quat: e.mesh.quaternion.clone(), parent: e.mesh.parent };      // (a KEEPSAKE (the memorial photos): looked at, never thrown; let go, it goes back here)
       // how it sits in a hand (grips.js: from its shape: a frame by its edge, a mug round it, a chair in both arms), and
@@ -95,7 +96,7 @@ export class Loose {
   unbatch(e) { for (const p of e.parts || []) { p.bm.setVisibleAt(p.id, false); p.o.visible = true; } e.parts = []; }
   isPicture(e) { return !!e && (e.kind === 'picture' || /photo|frame|picture/i.test(e.name || '')); }
   // world centre of a prop (its mesh origin can be anywhere)
-  centreOf(e, out) { _b.setFromObject(e.mesh); return _b.getCenter(out); }
+  centreOf(e, out) { if (e.cLocal) { e.mesh.updateMatrixWorld(); return e.mesh.localToWorld(out.copy(e.cLocal)); } _b.setFromObject(e.mesh); return _b.getCenter(out); }      // (its solid middle, carried with it: no box worked out every frame)
   // phone / computer: the nearest prop under a tap ray (distance along it), or null
   rayHit(r, maxD = 6) {
     let best = null, bd = maxD;
@@ -122,6 +123,7 @@ export class Loose {
     e.snap = { t: 0, p: e.mesh.position.clone(), q: e.mesh.quaternion.clone() };
     e.yawOff = _e.setFromQuaternion(e.restQ || e.mesh.quaternion, 'YXZ').y - _e.setFromQuaternion(g.camera.getWorldQuaternion(_q), 'YXZ').y;
     p.extraCurl = e.grip.two ? 0.55 : e.grip.curl; p.extraPose = e.grip.pose || null; p.handAway = !!e.grip.two; p.holdSize = e.grip.two ? 0 : e.size;
+    if (!e.grip.two) p.reachFrom && p.reachFrom(this.centreOf(e, _v));      // (the hand reaches out for it and comes back with it)
     g.sfx('pickup', null, 0.5);
   }
   take(e) { this.unbatch(e); this.onTake && this.onTake(e); const sc = this.g.scene; if (e.mesh.parent !== sc) sc.attach(e.mesh); if (!e.restQ) e.restQ = e.mesh.quaternion.clone(); e.vel = null; e.spin = null; this.flying.delete(e); }
@@ -129,6 +131,7 @@ export class Loose {
     const e = this.held; if (!e) return; if (e.keepsake) return this.putBack(); this.held = null; this.setLook(false); this.g.player.extraCurl = null; this.g.player.extraPose = null; this.g.player.holdSize = 0; this.g.player.handAway = false; this.g.player.twoHands = null;
     e.vel = vel ? vel.clone() : new THREE.Vector3(0, 0, 0); e.spin = vel ? new THREE.Vector3(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).multiplyScalar(Math.min(14, vel.length() * 2)) : new THREE.Vector3();
     this.flying.add(e);
+    const pl = this.g.player; if (pl.flatMode) { if (vel && vel.lengthSq() > 4) pl.swingHand && pl.swingHand(vel.length()); else pl.lowerHand && pl.lowerHand(); }      // (a throw's follow-through, or a put-down)
   }
   throw() {
     if (!this.held) return false; if (this.held.keepsake) { this.putBack(); return true; }      // (a keepsake: PLACE, back where it was)
@@ -164,11 +167,11 @@ export class Loose {
     this.centreOf(e, _v); e.mesh.position.add(_w.subVectors(p, _v)); e.mesh.updateMatrixWorld(true);
   }
   // upright, turned the way it was relative to you when you picked it up
-  uprightQ(e, cam) { const r = _e.setFromQuaternion(e.restQ || e.mesh.quaternion, 'YXZ'), x = r.x, z = r.z, y = _e.setFromQuaternion(cam.getWorldQuaternion(_q2), 'YXZ').y + (e.yawOff || 0); return new THREE.Quaternion().setFromEuler(_e.set(x, y, z, 'YXZ')); }
+  uprightQ(e, cam) { const r = _e.setFromQuaternion(e.restQ || e.mesh.quaternion, 'YXZ'), x = r.x, z = r.z, y = _e.setFromQuaternion(cam.getWorldQuaternion(_q2), 'YXZ').y + (e.yawOff || 0); return _uq.setFromEuler(_e.set(x, y, z, 'YXZ')); }
   // in a hand's grip (grips.js: p, q in the hand's grip space; left hand mirrored)
   inGrip(e, gripObj, left) {
     gripObj.updateMatrixWorld(true); gripObj.matrixWorld.decompose(_v, _q, _a);
-    const gp = e.grip.p.clone(), gq = e.grip.q.clone(); if (left) { gp.x = -gp.x; gq.set(gq.x, -gq.y, -gq.z, gq.w); }
+    const gp = _gp.copy(e.grip.p), gq = _gq.copy(e.grip.q); if (left) { gp.x = -gp.x; gq.set(gq.x, -gq.y, -gq.z, gq.w); }
     e.mesh.position.copy(gp.multiplyScalar(_a.x)).applyQuaternion(_q).add(_v); e.mesh.quaternion.copy(_q).multiply(gq);
     if (e.fix) e.mesh.position.add(_c.copy(e.fix).applyQuaternion(_q));
     e.mesh.updateMatrixWorld(true);
@@ -199,7 +202,7 @@ export class Loose {
   easeIn(e, dt) {
     const sn = e.snap; if (!sn) return; sn.t += dt; const k = Math.min(1, sn.t / 0.15), s = k * k * (3 - 2 * k);
     if (k >= 1) { e.snap = null; return; }
-    e.mesh.position.lerpVectors(sn.p, e.mesh.position, s); e.mesh.quaternion.slerpQuaternions(sn.q, e.mesh.quaternion.clone(), s); e.mesh.updateMatrixWorld(true);
+    e.mesh.position.lerpVectors(sn.p, e.mesh.position, s); e.mesh.quaternion.slerpQuaternions(sn.q, _gq.copy(e.mesh.quaternion), s); e.mesh.updateMatrixWorld(true);
   }
   // the ground under a falling prop: the floor, or the top of whatever furniture it's over
   groundAt(x, z, y) {
@@ -219,7 +222,7 @@ export class Loose {
         const fov = cam.fov * Math.PI / 180, d = Math.max(0.25, e.size / (2 * Math.tan(fov / 2) * 0.6));
         _v.set(0, 0, -d).applyQuaternion(_q).add(cam.getWorldPosition(_w));
         _q2.setFromEuler(_e.set(this.lookPitch, this.lookYaw, 0, 'YXZ'));
-        this.place(e, _v, _q.clone().multiply(_q2).multiply(e.faceQ || this.uprightQ(e, cam)));
+        this.place(e, _v, _lq.copy(_q).multiply(_q2).multiply(e.faceQ || this.uprightQ(e, cam)));
       } else if (e.grip.two || !p.flatGrip) {
         // big things: held low and off to the side (further out the bigger they are), so you can still see where you're going
         _w.set(0, 0, -1).applyQuaternion(_q); _w.y = 0; _w.normalize();
@@ -227,7 +230,7 @@ export class Loose {
         this.place(e, _v, this.uprightQ(e, cam));
         // both hands on its sides (left and right of its middle, as you see it)
         // (on its real outside: its width as you see it, from its own box, plus a hand's thickness; a soft thing a little less, the fingers sunk in)
-        if (p.flatGrip) { _a.set(1, 0, 0).applyQuaternion(cam.getWorldQuaternion(_q2)); _a.y = 0; _a.normalize(); _b.setFromObject(e.mesh); this.centreOf(e, _v); let lo = Infinity, hi = -Infinity;      // (_a: your right, as you look)
+        if (p.flatGrip) { _a.set(1, 0, 0).applyQuaternion(cam.getWorldQuaternion(_q2)); _a.y = 0; _a.normalize(); solidBox(e.mesh, _b); this.centreOf(e, _v); let lo = Infinity, hi = -Infinity;      // (_a: your right, as you look)
           for (let i = 0; i < 8; i++) { const cx = i & 1 ? _b.max.x : _b.min.x, cz = i & 4 ? _b.max.z : _b.min.z, d = (cx - _v.x) * _a.x + (cz - _v.z) * _a.z; lo = Math.min(lo, d); hi = Math.max(hi, d); }
           const sink = e.kind === 'soft' ? -0.015 : 0.02, tw = p.twoHands || (p.twoHands = { left: new THREE.Vector3(), right: new THREE.Vector3() }), yy = (_b.max.y + _b.min.y) / 2 + (_b.max.y - _b.min.y) * 0.15;
           tw.right.copy(_v).addScaledVector(_a, hi + sink); tw.right.y = yy; tw.left.copy(_v).addScaledVector(_a, lo - sink); tw.left.y = yy; }
@@ -241,10 +244,10 @@ export class Loose {
       this.easeIn(x, dt); }
     // thrown or dropped: falls, bounces off walls, lands and settles
     for (const f of this.flying) {
-      const c = this.centreOf(f, new THREE.Vector3());
+      const c = this.centreOf(f, _fc);
       f.vel.y -= 9.8 * dt; if (f.vel.lengthSq() > 16 * 16) f.vel.setLength(16);
       // the whole move is tested against the walls and furniture (sweep.js): a hit bounces off, damped; never through
-      const c0 = c.clone(); c.addScaledVector(f.vel, dt);
+      const c0 = _fc0.copy(c); c.addScaledVector(f.vel, dt);
       for (let k = 0; k < 3 && sweep(g.room, c0, c, Math.min(0.12, f.size * 0.35), _sw, true); k++) { const vn = f.vel.dot(_sw.n); if (vn < 0) f.vel.addScaledVector(_sw.n, -vn * (f.kind === 'soft' ? 1.1 : 1.35)).multiplyScalar(0.55);
         const rest = 1 - _sw.t; c0.copy(_sw.p); c.copy(_sw.p).addScaledVector(f.vel, dt * rest); if (!f.thud) { g.sfx('thud', c0, 0.35); f.thud = true; } }
       // it hits someone: a flinch and a word for something light, knocked flat by something heavy or fast (character.js hitBy)
@@ -252,10 +255,10 @@ export class Loose {
       if (spd > 2.2) for (const who of g.cast) { if (f.hit && f.hit.has(who)) continue; const part = who.partAt(c, Math.min(0.3, f.size * 0.5) + 0.04); if (!part) continue;
         (f.hit || (f.hit = new Set())).add(who);
         const m = f.mass || 0.3, k = m * (m >= 1 ? 6 : 3.5) * (who.id === 'michael' ? 0.6 : 1);      // (a mug: a bonk and a word; a chair or a spade: over they go)      // (Michael's wobbly: only a proper whack knocks him down)
-        const res = who.hitBy(part, c.clone(), f.vel.clone().multiplyScalar(k), false);
+        const res = who.hitBy(part, _hp.copy(c), _hv.copy(f.vel).multiplyScalar(k), false);
         const hw = hitWord(res === 'ko' ? 'heavy' : spd * m > 2 ? 'medium' : 'light', (f.kind || '') + ' ' + (f.name || '')); g.sfx(hw.sfx, c, hw.vol); showHit(g.words, hw, c.clone().add({ x: 0, y: 0.3, z: 0 }), who.id);
         f.vel.multiplyScalar(-0.25); break; }
-      const gy = this.groundAt(c.x, c.z, c.y - f.halfY), q = f.mesh.quaternion.clone();
+      const gy = this.groundAt(c.x, c.z, c.y - f.halfY), q = _fq.copy(f.mesh.quaternion);
       if (f.spin && f.spin.lengthSq() > 1e-4) { _q2.setFromEuler(_e.set(f.spin.x * dt, f.spin.y * dt, f.spin.z * dt)); q.premultiply(_q2); }
       if (c.y - f.halfY <= gy) {
         c.y = gy + f.halfY; const soft = f.kind === 'soft';
@@ -263,7 +266,7 @@ export class Loose {
         else { // settled: back the way up it was, turned to where it ended up
           _e.setFromQuaternion(q, 'YXZ'); const yaw = _e.y; _e.setFromQuaternion(f.restQ, 'YXZ');
           q.setFromEuler(_e.set(_e.x, yaw, _e.z, 'YXZ')); f.vel = null; f.spin = null; f.thud = false; this.flying.delete(f);
-          f.mesh.quaternion.copy(q); f.mesh.updateMatrixWorld(true); _b.setFromObject(f.mesh); f.halfY = (_b.max.y - _b.min.y) / 2; c.y = gy + f.halfY; f.hit = null;
+          f.mesh.quaternion.copy(q); f.mesh.updateMatrixWorld(true); solidBox(f.mesh, _b); f.halfY = (_b.max.y - _b.min.y) / 2; c.y = gy + f.halfY; f.hit = null;
           this.place(f, c, q); this.onSettle && this.onSettle(f, yaw - (f.homeYaw || 0)); continue; }
       }
       this.place(f, c, q);
