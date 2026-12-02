@@ -139,7 +139,7 @@ export class Stick {
         const hy = Math.sqrt(Math.max(0.1, this.len * this.len - _a.distanceToSquared(_c.set(tx, _a.y, tz))));
         _a.y = _b.y + hy;
         this.orient(_a, _b, yaw + 0.5); this.setLen(this.len);
-        const hp = r.handPose && r.handPose.lArmR; if (hp) hp.curl = 0;
+        const hp = r.handPose && r.handPose.lArmR; if (hp && !(hp.heldF != null && r.frameNo - hp.heldF < 3)) hp.curl = hp.mid = 0;      // (unless that hand's holding something else now: a cuppa)
         break; }
       case 'fall': this.fall(dt); break;
       case 'lying':
@@ -162,7 +162,7 @@ export class Stick {
         const hand = r.grip('lArmR', _a), y = r.yaw, s2 = Math.sin(y), co = Math.cos(y);
         _b.set(hand.x - co * 0.1 + s2 * 0.12, 0, hand.z + s2 * 0.1 + co * 0.12); _b.y = floorAt(_b.x, _b.z);
         const L = this.orient(hand, _b, y) || this.len; this.setLen(THREE.MathUtils.clamp(L, 0.3, this.len * 1.05));
-        const hp = r.handPose && r.handPose.lArmR; if (hp) hp.curl = 0.5;
+        const hp = r.handPose && r.handPose.lArmR; if (hp) hp.curl = hp.mid = 0.5;
         break; }
       case 'parked': break;         // left stood up somewhere: it stays there till he comes back for it (collect)
       case 'teddy': break;          // in Teddy's mouth: he places it (teddy.js)
@@ -177,7 +177,7 @@ export class Stick {
     v.x += (Math.random() - 0.5) * 0.6; v.z += (Math.random() - 0.5) * 0.6; v.y += 0.6;
     this.spin.set((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 2, (Math.random() - 0.5) * 6);
     if (this.wasActive != null) { this.c.active = this.wasActive; this.wasActive = null; }
-    const hp = r.handPose && r.handPose.lArmR; if (hp) hp.curl = 0;
+    const hp = r.handPose && r.handPose.lArmR; if (hp) hp.curl = hp.mid = 0;
   }
   fall(dt) {
     const m = this.mesh, p = m.position, b = this.c.room.bounds; this.t += dt;
@@ -249,7 +249,7 @@ export class Stick {
       this.orient(_a, _b, y + Math.PI / 2); this.setLen(L); this.mesh.rotateY(0); this.parkedAt = new THREE.Vector3(tx + s * L * 0.5, 0, tz + co * L * 0.5); }
     this.mode = 'parked';
     if (c.steady0 == null) c.steady0 = c.steady || 0; c.steady = 0;
-    const hp = r.handPose && r.handPose.lArmR; if (hp) hp.curl = 0;
+    const hp = r.handPose && r.handPose.lArmR; if (hp) hp.curl = hp.mid = 0;
     return true;
   }
   // back for it: he's there (life.js walks him over)

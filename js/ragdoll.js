@@ -17,6 +17,7 @@ import * as THREE from 'three';
 const _hm = new THREE.Matrix4(), _hm2 = new THREE.Matrix4(), _hm3 = new THREE.Matrix4(), _hp = new THREE.Vector3(), _hq = new THREE.Quaternion(), _hq2 = new THREE.Quaternion(), _hs = new THREE.Vector3();
 // a rotation q about the point p, as a matrix
 const _pmR = new THREE.Matrix4(), _pmT = new THREE.Matrix4();
+const _dp = new THREE.Vector3(), _dv1 = new THREE.Vector3(), _dv2 = new THREE.Vector3(), _dv3 = new THREE.Vector3(), _dq = new THREE.Quaternion(), _dqI = new THREE.Quaternion();      // (the dress's spring)
 const pivotM = (p, q) => _hm3.makeTranslation(p.x, p.y, p.z).multiply(_pmR.makeRotationFromQuaternion(q)).multiply(_pmT.makeTranslation(-p.x, -p.y, -p.z));
 import * as CANNON from 'cannon-es';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -230,7 +231,7 @@ export class Ragdoll {
     this.neckR = bodyOpts.neckR || 0;
     this.rigid = !!bodyOpts.rigid; this.armFix = !!bodyOpts.armFix; this.smooth = bodyOpts.smooth || 0; this.noCut = !!bodyOpts.noCut;      // (noCut: nothing's cut apart at the seams: they bend (with smooth) instead of opening holes) this.hairTex = bodyOpts.hairTex || 0;      // (armFix: the arms' skin found by a cut inside the arm, not nearest bone: see the skinning)      // (every part a solid piece: see rigidify)
     this.narrow = bodyOpts.narrow || null;
-    this.skirt = bodyOpts.skirt || 0; this.skirtShin = bodyOpts.skirtShin || 0; this.skirtStiff = bodyOpts.skirtStiff; this.skirtTube = bodyOpts.skirtTube || 0; this.rigidFeet = !!bodyOpts.rigidFeet; this.doubleSide = !!bodyOpts.doubleSide;      // (skirtStiff: how much the legs swing it, 0..1)      // (a dress: its hem's height, a fraction of the person's: see the skinning)      // (arms-up scans: see the skinning)      // (scale the model to this height: see loadModel)
+    this.skirt = bodyOpts.skirt || 0; this.skirtShin = bodyOpts.skirtShin || 0; this.skirtStiff = bodyOpts.skirtStiff; this.skirtTube = bodyOpts.skirtTube || 0; this.rigidFeet = !!bodyOpts.rigidFeet; this.doubleSide = !!bodyOpts.doubleSide; this.webbed = !!bodyOpts.webbed;      // (skirtStiff: how much the legs swing it, 0..1)      // (a dress: its hem's height, a fraction of the person's: see the skinning)      // (arms-up scans: see the skinning)      // (scale the model to this height: see loadModel)
     this.parts = {};
     this.list = [];
     this.mode = 'anim';         // 'anim' | 'ragdoll' | 'blend'
@@ -653,7 +654,7 @@ export class Ragdoll {
     // isn't the leg itself (the scan's skirt surface, the part between the legs) moves as one piece of cloth: held at the
     // waist, swung by the two thighs by how far over to each side it hangs, never by the shins (so it doesn't fold at the
     // knee). Nearest-bone weights had torn it into two trouser legs and dragged ragged strips between them.
-    const cloth = this.skirt ? new Uint8Array(n) : null;
+    const cloth = this._clothMask = this.skirt ? new Uint8Array(n) : null;
     if (cloth) {
       const hemY = this.skirt * this.height, legs = ['uLegL', 'lLegL', 'uLegR', 'lLegR'].map(nm => this.defs.find(d => d.name === nm)), uL = this.defs.indexOf(legs[0]), uR = this.defs.indexOf(legs[2]), lL = this.defs.indexOf(legs[1]), lR = this.defs.indexOf(legs[3]);
       const hx = Math.abs(legs[0].a.x), top = hipJointY + 0.04 * kH, acc = new Float64Array(this.defs.length);
@@ -761,6 +762,7 @@ export class Ragdoll {
     }
     this.bellyRides(geo, skinIndex, skinWeight);
     this.weldWeights(geo, skinIndex, skinWeight);
+    if (this._clothMask) try { const pI = this.defs.findIndex(d => d.name === 'pelvis'), hY = this.defs.find(d => d.name === 'uLegL').a.y; this.dressBone(geo, this._clothMask, skinIndex, skinWeight, pI, hY); this._clothMask = null; } catch (e) { console.warn('dress', e); }
     let sk = this.capCuts(geo, skinIndex, skinWeight);
     if (this.rigid) sk = this.rigidify(geo, sk.skinIndex, sk.skinWeight);      // (modelBody.rigid: every part a separate solid piece)
     geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(sk.skinIndex, 4));
@@ -1085,6 +1087,18 @@ export class Ragdoll {
   // belly is pushed up by a knee coming up. Stood still it changes nothing (every bone is where it was bound); with the
   // knee driven up (a sprint, sitting down) the belly above it lifts and folds with it, where before the thigh swung
   // forward through it and the shorts tore up through the shirt (worst with a big belly: see addBellyMorph)
+  // A DRESS THAT SWINGS: the dress's share that hangs from the waist (see the skirt's skinning above) hangs from its own
+  // bone, the pelvis's but on a spring about the hips: it trails a little when they set off, swings on when they stop, and
+  // flares out a touch when they turn. Never more than ~3 degrees (a couple of centimetres at the hem, inside the room
+  // the cloth already stands off the legs), and nothing at the waist itself (the turn's about the hips), so it never tears.
+  dressBone(geo, cloth, skinIndex, skinWeight, pelvisIdx, hipY) {
+    const kH = this.height / 1.68, pos = geo.attributes.position, n = pos.count, db = this.defs.length + this.extraBones.length; let cnt = 0, lo = 1e9, cx = 0, cz = 0;
+    for (let i = 0; i < n; i++) { if (!cloth[i]) continue; let hit = false; for (let j = 0; j < 4; j++) if (skinIndex[i * 4 + j] === pelvisIdx && skinWeight[i * 4 + j] > 0) { skinIndex[i * 4 + j] = db; hit = true; }
+      if (hit) { cnt++; lo = Math.min(lo, pos.getY(i)); cx += pos.getX(i); cz += pos.getZ(i); } }
+    if (!cnt) return;
+    this.extraBones.push({ kind: 'dress', name: 'pelvis' });
+    this.dressAxes = { pivot: new THREE.Vector3(cx / cnt, hipY + 0.02 * kH, cz / cnt), L: Math.max(0.2 * kH, hipY - lo), vel: new THREE.Vector3() };
+  }
   bellyRides(geo, skinIndex, skinWeight) {
     const D = this.defs, ix = (n) => D.findIndex(d => d.name === n), pel = ix('pelvis'), chest = ix('chest'), uL = ix('uLegL'), uR = ix('uLegR'); if (pel < 0 || uL < 0 || uR < 0) return;
     const pos = geo.attributes.position, kH = this.height / 1.68, hipY = D[uL].a.y, hipZ = (D[uL].a.z + D[uR].a.z) / 2, v = new THREE.Vector3();
@@ -1167,14 +1181,18 @@ export class Ragdoll {
     const hb = this.handBone[name], restB = this.defs.length + this.extraBones.length, midB = restB + 1;
     // (three rigid segments a finger, like a real one: from the knuckle, the middle joint at ~45% of the finger's length,
     // the last joint at ~75%. Each further segment is its own bone that bends at its joint as well as at the ones before it)
-    const j2 = knA + fl * 0.45, j3 = knA + fl * 0.75, seg = (t) => t < j2 ? 0 : t < j3 ? 2 : 4;      // (0: the first bones; +2 / +4: restB2/midB2, restB3/midB3)
+    const j2 = knA + fl * 0.45, j3 = knA + fl * 0.75, seg = (t) => t < j2 ? 0 : t < j3 ? 2 : 4, jb = Math.min(fl * 0.1, 0.007 * kH);      // (0: the first bones; +2 / +4: restB2/midB2, restB3/midB3)
     for (const i of fing) {
       v.fromBufferAttribute(pos, i).sub(hc); const t = v.dot(along), un = (v.dot(width) - uMin) / Math.max(1e-6, uMax - uMin);
-      const w = THREE.MathUtils.smoothstep(t, knA - blend, knA + blend), fb = (un > 0.5 && un < 0.73 ? midB : restB) + seg(t);
+      const w = THREE.MathUtils.smoothstep(t, knA - blend, knA + blend), f0 = un > 0.5 && un < 0.73 && !this.webbed ? midB : restB, fb = f0 + seg(t);      // (webbed: a scan whose fingers are joined by skin all the way along: they close together)
       skinIndex[i * 4] = fb; skinWeight[i * 4] = w; skinIndex[i * 4 + 1] = hb; skinWeight[i * 4 + 1] = 1 - w; skinIndex[i * 4 + 2] = skinIndex[i * 4 + 3] = 0; skinWeight[i * 4 + 2] = skinWeight[i * 4 + 3] = 0;
+      // (and either side of the two finger joints, the skin's shared by the segments that meet there, so a curled finger
+      // bends at its joints like skin, not like pieces of a toy with gaps between them)
+      if (w > 0.999) for (const [jt, sA, sB] of [[j2, 0, 2], [j3, 2, 4]]) if (Math.abs(t - jt) < jb) { const k = THREE.MathUtils.smoothstep(t, jt - jb, jt + jb);
+        skinIndex[i * 4] = f0 + sA; skinWeight[i * 4] = 1 - k; skinIndex[i * 4 + 1] = f0 + sB; skinWeight[i * 4 + 1] = k; }
     }
     // the middle finger comes away from the ones either side of it (scanned fingers are often joined up)
-    if (geo.index) { const idx = geo.index.array, keep = [], isF = new Set(fing);
+    if (geo.index && !this.webbed) { const idx = geo.index.array, keep = [], isF = new Set(fing);
       for (let f = 0; f < idx.length; f += 3) { const a = idx[f], b = idx[f + 1], c = idx[f + 2];
         if (isF.has(a) && isF.has(b) && isF.has(c)) { const ba = skinIndex[a * 4], bb = skinIndex[b * 4], bc = skinIndex[c * 4];
           const isM = (b) => b === midB || b === midB + 2 || b === midB + 4; if ((isM(ba) || isM(bb) || isM(bc)) && !(isM(ba) && isM(bb) && isM(bc)) && [a, b, c].every(q => v.fromBufferAttribute(pos, q).sub(hc).dot(along) > knA + blend * 0.4)) continue; }
@@ -1312,6 +1330,7 @@ export class Ragdoll {
 
   // Drive the bodies from the animation (anim / blend modes). Call once per frame.
   animate(dt) {
+    this._dt = dt;
     if (this.mode === 'ragdoll') { this.frameNo = (this.frameNo || 0) + 1; return; }
     if (this.constrain) this.constrain(this.root);
     // the legs again from where the body really is now it's moved this frame (gait.js: planted feet stay planted)
@@ -1410,6 +1429,7 @@ export class Ragdoll {
       const bone = this.bones[this.defs.length + j]; if (!bone) return; const b = this.parts[eb.name].body, c = this.parts[eb.name].def.center, ax = this.handAxes && this.handAxes[eb.name], hp = this.handPose && this.handPose[eb.name];
       _hm.compose(_hp.set(b.position.x, b.position.y, b.position.z), _hq.set(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w), _hs.set(1, 1, 1)).multiply(_hm2.makeTranslation(-c.x, -c.y, -c.z));
       // a foot: turned at the ankle (gait.js keeps it flat on the floor, rolls it heel to toe); gone with its leg if that's gone
+      if (eb.kind === 'dress') { this.swingDress(_hm); _hm.multiply(_hm2.makeTranslation(c.x, c.y, c.z)); _hm.decompose(bone.position, bone.quaternion, bone.scale); return; }
       if (eb.kind === 'foot') { const fa = this.footAxes[eb.name], fp = this.footPose[eb.name];
         if (fp && fp.q.w < 0.99999) _hm.multiply(pivotM(fa.ankle, fp.q));
         if (this.partHide && this.partHide[eb.name]) { const w = this.parts[eb.name].def.a; _hm.multiply(_hm3.makeTranslation(w.x, w.y, w.z).multiply(_pmR.makeScale(0.001, 0.001, 0.001)).multiply(_pmT.makeTranslation(-w.x, -w.y, -w.z))); }
@@ -1447,6 +1467,23 @@ export class Ragdoll {
   }
   // how big the body is drawn, around where it stands: bulk (a player's stage in multiplayer: taller and much wider)
   // times an emote's stretch (tall and thin...)
+  // the dress's spring (see dressBone): M is the pelvis's (rest pose to the world); its hem's middle a weight on a spring
+  // that follows where the hem would hang, the dress turned about the hips towards where it's got to
+  swingDress(M) {
+    const H = this.dressAxes; if (!H) return; const dt = Math.min(0.05, Math.max(0, this._dt || 1 / 60));
+    const P = _dp.copy(H.pivot).applyMatrix4(M), rest = _dv1.set(H.pivot.x, H.pivot.y - H.L, H.pivot.z).applyMatrix4(M).sub(P).normalize();
+    // (moved by how the hips speed up, slow down and turn, not by how fast they're going: walking along steadily, it hangs)
+    if (!H.prevP || this.mode === 'ragdoll' || dt <= 0 || H.prevP.distanceTo(P) > 0.5) { H.prevP = (H.prevP || new THREE.Vector3()).copy(P); H.prevV = (H.prevV || new THREE.Vector3()).set(0, 0, 0); H.off = (H.off || new THREE.Vector3()).set(0, 0, 0); H.vel.set(0, 0, 0); return; }
+    const v = _dv2.copy(P).sub(H.prevP).divideScalar(dt); H.prevP.copy(P);
+    v.y = 0; const acc = _dv3.copy(H.prevV); H.prevV.lerp(v, Math.min(1, dt / 0.2)); acc.sub(H.prevV).multiplyScalar(-0.6 / dt); if (acc.length() > 4) acc.setLength(4);      // (smoothed over a fifth of a second: not every step's bob)
+    const k = 60, damp = 6; H.vel.addScaledVector(H.off, -k * dt).addScaledVector(H.vel, -damp * dt).addScaledVector(acc, -dt); H.off.addScaledVector(H.vel, dt);
+    const dn = _dv2.copy(rest).multiplyScalar(H.L).add(H.off).normalize();
+    const a = Math.acos(Math.min(1, Math.max(-1, dn.dot(rest)))), MAX = 0.055;
+    if (a > MAX) { _dq.setFromUnitVectors(rest, dn); _dq.slerp(_dqI, 1 - MAX / a); dn.copy(rest).applyQuaternion(_dq); H.off.multiplyScalar(MAX / a); H.vel.multiplyScalar(0.6); }
+    if (dn.dot(rest) > 0.999999) return;
+    _dq.setFromUnitVectors(rest, dn);
+    M.premultiply(_hm3.makeTranslation(P.x, P.y, P.z).multiply(_pmR.makeRotationFromQuaternion(_dq)).multiply(_pmT.makeTranslation(-P.x, -P.y, -P.z)));
+  }
   applyScale() {
     const g = this.group; if (!g) return; const B = this.bulk, S = this.stretchS, W = (B ? B.w : 1) * (S ? S[0] : 1), H = (B ? B.h : 1) * (S ? S[1] : 1);
     if (W === 1 && H === 1) { if (g.scale.x !== 1 || g.scale.y !== 1) { g.scale.set(1, 1, 1); g.position.set(0, 0, 0); } return; }

@@ -429,8 +429,8 @@ export class Gait {
   // posed after this (an emote's hands) sets its own curl over the top
   curlTo(want) {
     const hp = this.r.handPose; if (!hp || this.curlF === this.frame) return; this.curlF = this.frame;
-    for (const n of FOREARMS) { const p = hp[n]; if (!p || (p.netF != null && this.r.frameNo - p.netF < 3)) continue;
-      p.curl += (want - p.curl) * 0.15; }
+    for (const n of FOREARMS) { const p = hp[n]; if (!p || (p.netF != null && this.r.frameNo - p.netF < 3) || (p.heldF != null && this.r.frameNo - p.heldF < 3)) continue;      // (or something's in that hand: habits.js closes it round it)
+      p.curl += (want - p.curl) * 0.15; if (p.mid != null) p.mid += (want - p.mid) * 0.15; }      // (the middle finger with the others)
   }
 
 
