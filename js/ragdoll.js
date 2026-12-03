@@ -231,7 +231,7 @@ export class Ragdoll {
     this.neckR = bodyOpts.neckR || 0;
     this.rigid = !!bodyOpts.rigid; this.armFix = !!bodyOpts.armFix; this.smooth = bodyOpts.smooth || 0; this.noCut = !!bodyOpts.noCut;      // (noCut: nothing's cut apart at the seams: they bend (with smooth) instead of opening holes) this.hairTex = bodyOpts.hairTex || 0;      // (armFix: the arms' skin found by a cut inside the arm, not nearest bone: see the skinning)      // (every part a solid piece: see rigidify)
     this.narrow = bodyOpts.narrow || null;
-    this.skirt = bodyOpts.skirt || 0; this.skirtShin = bodyOpts.skirtShin || 0; this.skirtStiff = bodyOpts.skirtStiff; this.skirtTube = bodyOpts.skirtTube || 0; this.rigidFeet = !!bodyOpts.rigidFeet; this.shoeLum = bodyOpts.shoeLum || 0; this.doubleSide = !!bodyOpts.doubleSide; this.webbed = !!bodyOpts.webbed;      // (skirtStiff: how much the legs swing it, 0..1)      // (a dress: its hem's height, a fraction of the person's: see the skinning)      // (arms-up scans: see the skinning)      // (scale the model to this height: see loadModel)
+    this.skirt = bodyOpts.skirt || 0; this.skirtShin = bodyOpts.skirtShin || 0; this.skirtStiff = bodyOpts.skirtStiff; this.skirtTube = bodyOpts.skirtTube || 0; this.rigidFeet = !!bodyOpts.rigidFeet; this.rigidAnkles = !!bodyOpts.rigidAnkles; this.shoeLum = bodyOpts.shoeLum || 0; this.doubleSide = !!bodyOpts.doubleSide; this.webbed = !!bodyOpts.webbed;      // (skirtStiff: how much the legs swing it, 0..1)      // (a dress: its hem's height, a fraction of the person's: see the skinning)      // (arms-up scans: see the skinning)      // (scale the model to this height: see loadModel)
     this.parts = {};
     this.list = [];
     this.mode = 'anim';         // 'anim' | 'ragdoll' | 'blend'
@@ -437,12 +437,11 @@ export class Ragdoll {
     // a little self-lighting from his own texture softens the low-poly facets under harsh lights
     const skin = skinOf(gltf, old);
     // the model's own picture, small, for telling things apart by colour (a black dress from a tan shoe, hair from a sleeve)
-    this._lum = null; this._lumPic = null;
-    if ((this.skirtStiff != null || this.hairTex || this.shoeLum) && geo.attributes.uv && skin.map && skin.map.image) try {
+    this._lum = null;
+    if ((this.skirtStiff != null || this.hairTex) && geo.attributes.uv && skin.map && skin.map.image) try {
       const im = skin.map.image, N = 256, cv = document.createElement('canvas'); cv.width = cv.height = N; const g2 = cv.getContext('2d', { willReadFrequently: true }); g2.drawImage(im, 0, 0, N, N);
       const px = g2.getImageData(0, 0, N, N).data, uv = geo.attributes.uv, flip = skin.map.flipY; cv.width = cv.height = 1;
-      this._lumPic = (i) => { let u = uv.getX(i) % 1, w = uv.getY(i) % 1; if (u < 0) u += 1; if (w < 0) w += 1; const o = (Math.min(N - 1, Math.floor((flip ? 1 - w : w) * N)) * N + Math.min(N - 1, Math.floor(u * N))) * 4; return (0.3 * px[o] + 0.59 * px[o + 1] + 0.11 * px[o + 2]) / 255; };
-      if (this.skirtStiff != null || this.hairTex) this._lum = this._lumPic;      // (only the shoes' tidy reads it for the rest: see tidyFeet)
+      this._lum = (i) => { let u = uv.getX(i) % 1, w = uv.getY(i) % 1; if (u < 0) u += 1; if (w < 0) w += 1; const o = (Math.min(N - 1, Math.floor((flip ? 1 - w : w) * N)) * N + Math.min(N - 1, Math.floor(u * N))) * 4; return (0.3 * px[o] + 0.59 * px[o + 1] + 0.11 * px[o + 2]) / 255; };
     } catch (e) { this._lum = null; }
     const vcol = !skin.map && !!geo.attributes.color;      // (a made-up person: their colours are painted on the vertices, no picture)
     const mat = new THREE.MeshLambertMaterial({ map: skin.map, normalMap: phoneNormal(gltf, old.normalMap), color: vcol ? 0xffffff : 0xe6e6e6, emissive: vcol ? 0x161616 : 0x3a3a3a, emissiveMap: skin.map, vertexColors: vcol, side: this.doubleSide ? THREE.DoubleSide : (old.side || THREE.FrontSide) });      // (doubleSide: a scan with gaps where it was pressed together (Charli's sides): the inside shows, not the room behind)   // (double-sided if the model says so)
@@ -759,8 +758,14 @@ export class Ragdoll {
       const fb = new Set(Object.values(this.footBone)), legI = new Set(['uLegL', 'uLegR', 'lLegL', 'lLegR'].map(nm => this.defs.findIndex(d => d.name === nm))), pel = this.defs.findIndex(d => d.name === 'pelvis');
       const isFoot = (v) => fb.has(skinIndex[v * 4]) && skinWeight[v * 4] > 0.5, isDress = (v) => { let w = 0; for (let j = 0; j < 4; j++) if (skinIndex[v * 4 + j] === pel) w += skinWeight[v * 4 + j]; return w > 0.35; };
       const idx = geo.index.array, keep = []; let cutN = 0;
+      // (and below the knee, where the dress's slit meets the shin: a triangle half on the shin and half on the dress was pulled
+      //  into a ragged spike along the panel's edge with every step; the panel's edge comes away from the leg instead)
+      const lLi = new Set(['lLegL', 'lLegR'].map(nm => this.defs.findIndex(d => d.name === nm))), kneeY = this.defs.find(d => d.name === 'lLegL').a.y;
+      const isShin = (v) => { let w = 0; for (let j = 0; j < 4; j++) if (lLi.has(skinIndex[v * 4 + j])) w += skinWeight[v * 4 + j]; return w > 0.5; }, P = geo.attributes.position;
       for (let f = 0; f < idx.length; f += 3) { const a = idx[f], b = idx[f + 1], c = idx[f + 2], ft = isFoot(a) || isFoot(b) || isFoot(c), dr = isDress(a) || isDress(b) || isDress(c);
-        if (ft && dr) { cutN++; continue; } keep.push(a, b, c); }
+        if (ft && dr) { cutN++; continue; }
+        if (dr && (isShin(a) || isShin(b) || isShin(c)) && Math.max(P.getY(a), P.getY(b), P.getY(c)) < kneeY) { cutN++; continue; }
+        keep.push(a, b, c); }
       if (cutN) geo.setIndex(keep); this.hemCut = cutN;
     }
     this.bellyRides(geo, skinIndex, skinWeight);
@@ -1066,26 +1071,54 @@ export class Ragdoll {
     let fixed = 0;
     for (let it = 0; it < 4; it++) { const ch = [];
       for (let v = 0; v < n; v++) { const L = nb[v]; if (!L || L.length < 3) continue; const c = [0, 0, 0]; for (const q of L) c[cls[q]]++;
-        let best = cls[v]; for (let k = 0; k < 3; k++) if (k !== cls[v] && c[k] >= 0.75 * L.length) best = k;
+        let best = cls[v]; for (let k = 0; k < 2; k++) if (k !== cls[v] && c[k] >= 0.75 * L.length) best = k;      // (only ever onto a leg or foot: a leg point taken onto the dress spread up her shin, pass by pass, and her shins swung with the hips)
         if (best !== cls[v]) { let src = -1; for (const q of L) if (cls[q] === best) { src = q; break; } ch.push([v, src, best]); } }
       for (const [v, src, b] of ch) { for (let j = 0; j < 4; j++) { skinIndex[v * 4 + j] = skinIndex[src * 4 + j]; skinWeight[v * 4 + j] = skinWeight[src * 4 + j]; } cls[v] = b; }
       fixed += ch.length; if (!ch.length) break; }
     // (a skirt to the floor over rigid shoes, Lisa's: no shin ever shows, so whatever below the knee is on a shin and not
     //  the shoe is the skirt's inside, and swung out through the hem as flaps with each step: it goes with the skirt nearest it)
-    if (this.rigidFeet && this.skirt) { const fw = (v) => { let w = 0; for (let j = 0; j < 4; j++) { const b = skinIndex[v * 4 + j]; if (b === fL || b === fR) w += skinWeight[v * 4 + j]; } return w; };
-      // (the shoe's box, from the foot's own measures: out past it, or over it, is the skirt's inside or the shin under it, never seen)
-      const box = Object.values(this.footAxes || {}).map(a => { const len = a.toe - a.heel; return [a.ankle.x - 0.2 * len, a.ankle.x + 0.2 * len, a.heel - 0.03 * len, a.toe + 0.03 * len, a.ankle.y + 0.08 * len, a.sole + 0.06 * len]; }), pad = 0;
-      const inBox = (v) => { const x = pos.getX(v), z = pos.getZ(v); for (const B of box) if (x > B[0] - pad && x < B[1] + pad && z > B[2] - pad && z < B[3] + pad && pos.getY(v) < B[4] + pad) return true; return false; };
-      // (the shoe is mostly white, the sole aside; the skirt's pattern, its white stripes too, is grey on average round any point)
-      let lum = null; if (this._lumPic) { lum = new Float32Array(n); for (let v = 0; v < n; v++) if (low[v]) lum[v] = this._lumPic(v);
-        for (let r = 0; r < 2; r++) { const nx = lum.slice(); for (let v = 0; v < n; v++) { const L = nb[v]; if (!L) continue; let t = lum[v]; for (const q of L) t += lum[q]; nx[v] = t / (L.length + 1); } lum.set(nx); } }
-      const soleOf = (v) => { const x = pos.getX(v), z = pos.getZ(v), y = pos.getY(v); for (const B of box) if (x > B[0] && x < B[1] && z > B[2] && z < B[3] && y < B[5]) return true; return false; };
-      // (in the shoe's box: its sole, dark or not; the shoe if not dark; the shin's points only if white, its collar)
-      const footW = (v) => !inBox(v) ? 0 : !lum || (soleOf(v) && fw(v) >= 0.5 && lum[v] >= 0.2) ? 1 : lum[v] >= (fw(v) >= 0.5 ? 0.3 : 0.65) ? 1 : 0;
-      // (the white of the shoe's collar, on the shin, goes wholly with the shoe: the shin under the skirt is never seen,
-      //  and a collar half on the shin swung out from the shoe as a flap)
-      const sideFoot = (v) => { let a = 0, b = 0; for (let j = 0; j < 4; j++) { const k = skinIndex[v * 4 + j], w = skinWeight[v * 4 + j]; if (k === fL || k === lL) a += w; else if (k === fR || k === lR) b += w; } return a >= b ? fL : fR; };
-      for (let v = 0; v < n; v++) { if (!low[v] || cls[v] === 2 || fw(v) >= 0.5 || !footW(v)) continue; skinIndex[v * 4] = sideFoot(v); skinWeight[v * 4] = 1; for (let j = 1; j < 4; j++) { skinIndex[v * 4 + j] = 0; skinWeight[v * 4 + j] = 0; } fixed++; }
+    // (strappy sandals under a dress that stops above them, Sophie's, after her feet were brought together: bits of strap and
+    //  ankle went with the dress, the thigh or the other leg, and were left by her ankles as chips and shards with every step.
+    //  Each foot and its ankle, up to a hand's width above it and blending into the shin above that, now go with that foot,
+    //  all but the black of the dress; a bit near the floor by neither foot is dropped)
+    if (this.rigidAnkles && this.footAxes) { const kH = this.height / 1.68, feet = Object.entries(this.footAxes).map(([nm, a]) => ({ f: this.footBone[nm], s: nm === 'lLegL' ? lL : lR, a })), y0 = Math.max(...feet.map(F => F.a.ankle.y));
+      const lo = y0 + 0.05 * kH, hi = y0 + 0.12 * kH; this._dropLow = new Uint8Array(n);
+      for (let v = 0; v < n; v++) { if (!low[v]) continue; const y = pos.getY(v); if (y > hi) continue; if (this._lum && this._lum(v) < 0.1) continue;
+        let F = null, bd = 0.11 * kH; for (const G of feet) { const d = Math.hypot(pos.getX(v) - G.a.ankle.x, pos.getZ(v) - G.a.ankle.z); if (d < bd) { bd = d; F = G; } }
+        if (!F) { if (y < lo) this._dropLow[v] = 1; continue; }
+        const t = y <= lo ? 1 : 1 - (y - lo) / (hi - lo); skinIndex[v * 4] = F.f; skinWeight[v * 4] = t; skinIndex[v * 4 + 1] = F.s; skinWeight[v * 4 + 1] = 1 - t; skinIndex[v * 4 + 2] = skinIndex[v * 4 + 3] = 0; skinWeight[v * 4 + 2] = skinWeight[v * 4 + 3] = 0;
+        if (t < 0.5) { skinIndex[v * 4] = F.s; skinWeight[v * 4] = 1 - t; skinIndex[v * 4 + 1] = F.f; skinWeight[v * 4 + 1] = t; } cls[v] = F.s === lL ? 0 : 1; fixed++; }
+      let k = 0; const keep = []; for (let t = 0; t < idx.length; t += 3) { const a0 = idx[t], b0 = idx[t + 1], c0 = idx[t + 2]; if (this._dropLow[a0] || this._dropLow[b0] || this._dropLow[c0]) { k++; continue; } keep.push(a0, b0, c0); }
+      if (k) geo.setIndex(keep); this.droppedChips = k; this._dropLow = null; }
+    if (this.rigidFeet && this.skirt && this.shoeLum) { const fw = (v) => { let w = 0; for (let j = 0; j < 4; j++) { const b = skinIndex[v * 4 + j]; if (b === fL || b === fR) w += skinWeight[v * 4 + j]; } return w; };
+      // (the trainers are whole pieces of the scan's picture of their own, touching the floor; the skirt's pieces stop above it.
+      //  A piece reaching the floor (or a small one wholly below the shoe's top: its laces, its collar) within a shoe's reach of
+      //  an ankle is that shoe, all of it (its ankle too, under the skirt), and nothing else is. Before, the shoe was guessed by a box round the ankle: the trainer sat a little outside the leg's
+      //  line in the scan, so part of it stayed on the skirt and tore away, and the box carried bits of hem as flaps. A piece
+      //  wider or longer than a shoe is the hem lying on the floor, and goes with the skirt.)
+      const kH0 = this.height / 1.68, shoe = new Int32Array(n).fill(-1); {
+        const par = new Int32Array(n); for (let v = 0; v < n; v++) par[v] = v; const fd = (v) => { while (par[v] !== v) { par[v] = par[par[v]]; v = par[v]; } return v; };
+        for (let t = 0; t < idx.length; t += 3) { const a0 = idx[t], b0 = idx[t + 1], c0 = idx[t + 2]; if (!low[a0] || !low[b0] || !low[c0]) continue; par[fd(a0)] = fd(b0); par[fd(b0)] = fd(c0); }
+        const C = new Map(); for (let v = 0; v < n; v++) { if (!low[v]) continue; const r = fd(v); let o = C.get(r); if (!o) C.set(r, o = { n: 0, x: 0, z: 0, y0: 1e9, y1: -1e9, x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9 }); o.n++; const x = pos.getX(v), z = pos.getZ(v); o.x += x; o.z += z; o.y0 = Math.min(o.y0, pos.getY(v)); o.y1 = Math.max(o.y1, pos.getY(v)); o.x0 = Math.min(o.x0, x); o.x1 = Math.max(o.x1, x); o.z0 = Math.min(o.z0, z); o.z1 = Math.max(o.z1, z); }
+        const feet = Object.entries(this.footAxes || {}).map(([nm, a]) => ({ f: this.footBone[nm], a }));
+        for (const o of C.values()) { o.x /= o.n; o.z /= o.n; o.f = -1; const lowest = Math.min(...feet.map(F => F.a.ankle.y)); if (o.y0 > 0.02 * kH0 && o.y1 > lowest + 0.05 * kH0) continue; if (o.x1 - o.x0 > 0.17 * kH0 || o.z1 - o.z0 > 0.34 * kH0) { o.hem = true; continue; }
+          let bd = 0.16 * kH0; for (const F of feet) { const d = Math.hypot(o.x - F.a.ankle.x, o.z - F.a.ankle.z); if (d < bd) { bd = d; o.f = F.f; } } }
+        // (and any piece lying wholly inside a shoe, its lining or insole, goes with it: left on the skirt it trailed behind as a stick)
+        for (const F of feet) { const S = [...C.values()].filter(o => o.f === F.f); if (!S.length) continue; const B = [Math.min(...S.map(o => o.x0)), Math.max(...S.map(o => o.x1)), Math.min(...S.map(o => o.z0)), Math.max(...S.map(o => o.z1)), Math.max(...S.map(o => o.y1))], e = 0.01 * kH0;
+          for (const o of C.values()) if (o.f < 0 && !o.hem && o.x0 > B[0] - e && o.x1 < B[1] + e && o.z0 > B[2] - e && o.z1 < B[3] + e && o.y1 < B[4] + e) o.f = F.f; }
+        for (let v = 0; v < n; v++) { if (!low[v]) continue; const o = C.get(fd(v)); if (o.hem) { cls[v] = 3; continue; } if (o.f < 0) continue; const F = feet.find(F => F.f === o.f); if (pos.getY(v) < F.a.ankle.y + 0.11 * kH0) shoe[v] = o.f; } }
+      // (parts of the scan's trainers face inward, so from some sides they vanished and only a sliver of the shoe showed, like a
+      //  stick: each shoe's faces and normals are turned to face out from its middle)
+      { const nor = geo.attributes.normal, A = new THREE.Vector3(), B = new THREE.Vector3(), Cc = new THREE.Vector3(), N = new THREE.Vector3(), M = new THREE.Vector3();
+        for (const f of new Set(shoe)) { if (f < 0) continue; const mid = new THREE.Vector3(); let k = 0; for (let v = 0; v < n; v++) if (shoe[v] === f) { mid.x += pos.getX(v); mid.y += pos.getY(v); mid.z += pos.getZ(v); k++; } mid.divideScalar(k);
+          for (let t = 0; t < idx.length; t += 3) { const a = idx[t], b = idx[t + 1], c = idx[t + 2]; if (shoe[a] !== f || shoe[b] !== f || shoe[c] !== f) continue;
+            A.fromBufferAttribute(pos, a); B.fromBufferAttribute(pos, b); Cc.fromBufferAttribute(pos, c); N.subVectors(B, A).cross(M.subVectors(Cc, A)); M.copy(A).add(B).add(Cc).divideScalar(3).sub(mid);
+            if (N.dot(M) < 0) { idx[t + 1] = c; idx[t + 2] = b; } }
+          if (nor) for (let v = 0; v < n; v++) if (shoe[v] === f) { N.fromBufferAttribute(nor, v); M.set(pos.getX(v), pos.getY(v), pos.getZ(v)).sub(mid); if (N.dot(M) < 0) nor.setXYZ(v, -N.x, -N.y, -N.z); } }
+        geo.index.needsUpdate = true; if (nor) nor.needsUpdate = true; }
+      const footW = (v) => shoe[v] >= 0 ? 1 : 0;
+      // (the trainer goes wholly onto its foot)
+      for (let v = 0; v < n; v++) { if (shoe[v] < 0) continue; skinIndex[v * 4] = shoe[v]; skinWeight[v * 4] = 1; for (let j = 1; j < 4; j++) { skinIndex[v * 4 + j] = 0; skinWeight[v * 4 + j] = 0; } cls[v] = shoe[v] === fL ? 0 : 1; fixed++; }
       const from = new Int32Array(n).fill(-1), queue = []; for (let v = 0; v < n; v++) if (low[v] && cls[v] === 2) { from[v] = v; queue.push(v); }
       for (let h = 0; h < queue.length; h++) { const v = queue[h]; for (const q of nb[v] || []) if (from[q] < 0 && cls[q] !== 2 && footW(q) < 0.3) { from[q] = from[v]; queue.push(q); } }
       // (a bit not joined to the skirt below the knee, only to the shoe, takes the nearest of the skirt's points)
