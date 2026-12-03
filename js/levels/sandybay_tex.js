@@ -100,7 +100,7 @@ export function carpetTex(base = [184, 176, 164]) {
     g.fillStyle = `rgb(${base.join(',')})`; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 9000; i++) { const v = R() * 34 - 17; g.fillStyle = `rgba(${base[0] + v},${base[1] + v},${base[2] + v - 2},0.55)`; g.fillRect(R() * w, R() * h, 1.5, 1.5); }
     for (let i = 0; i < 400; i++) { g.fillStyle = 'rgba(90,80,70,0.12)'; g.fillRect(R() * w, R() * h, 2, 1); }
-  }));
+  }, { cache: { id: 'carpet' + base, file: 'js/levels/sandybay_tex.js' } }));
 }
 // light-oak-effect vinyl planks: 1.2 m square tile, planks 180 mm x 1.2 m staggered, grain and knots
 export function vinylTex() {
@@ -162,7 +162,7 @@ export function lawnTex(base = [95, 168, 58], stripes = true) {
     g.fillStyle = `rgb(${base.join(',')})`; g.fillRect(0, 0, w, h);
     if (stripes) { g.fillStyle = 'rgba(255,255,255,0.05)'; g.fillRect(0, 0, w / 2, h); }
     for (let i = 0; i < 5200; i++) { const v = R() * 40 - 20; g.fillStyle = `rgba(${base[0] + v},${base[1] + v * 1.2},${base[2] + v * 0.6},0.7)`; g.fillRect(R() * w, R() * h, 1, 2 + R() * 2); }
-  }));
+  }, { cache: { id: 'lawn' + base + stripes, file: 'js/levels/sandybay_tex.js' } }));
 }
 // block paving (stretcher bond, 200 x 100 mm), pale grey; 1 m square
 export function pavingTex(base = [185, 183, 177]) {
@@ -216,7 +216,7 @@ export function hedgeTex(base = [52, 92, 40]) {
   return rep(canvasTex(256, 256, (g, w, h) => {
     g.fillStyle = `rgb(${base[0] - 22},${base[1] - 30},${base[2] - 18})`; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 3200; i++) { const v = R() * 50 - 22; g.fillStyle = `rgb(${base[0] + v},${base[1] + v * 1.3},${base[2] + v * 0.5})`; g.beginPath(); g.ellipse(R() * w, R() * h, 3 + R() * 3, 2 + R() * 2, R() * 3, 0, 7); g.fill(); }
-  }));
+  }, { cache: { id: 'hedge' + base, file: 'js/levels/sandybay_tex.js' } }));
 }
 // red-orange facing brick (the clubhouse piers), 1 m square
 export function brickTex(base = [168, 87, 58]) {
@@ -349,7 +349,7 @@ export function herringTex() {
       d[q] = Math.min(255, (122 + warm * 10) * k); d[q + 1] = Math.min(255, (116 + warm * 6) * k); d[q + 2] = Math.min(255, (108 + warm * 2) * k); d[q + 3] = 255;
     }
     g.putImageData(img, 0, 0);
-  }));
+  }, { cache: { id: 'herring', file: 'js/levels/sandybay_tex.js' } }));
 }
 // LIGHT GREY-BEIGE OAK wide-plank laminate (the kitchen-diner, the living room, the front-door entry): 2.4 m square,
 // boards 0.2 m x 1.2 m staggered, long soft grain, knots, a hairline bevel
@@ -368,7 +368,7 @@ export function plankTex() {
         if (across < 0.012 || across > 0.988 || along < 0.002 || along > 0.998) k *= 0.8;
         const q = (py * N + px) * 4; d[q] = Math.min(255, 196 * k); d[q + 1] = Math.min(255, 189 * k); d[q + 2] = Math.min(255, 178 * k); d[q + 3] = 255; } }
     g.putImageData(img, 0, 0);
-  }));
+  }, { cache: { id: 'plank', file: 'js/levels/sandybay_tex.js' } }));
 }
 // light grey stone-effect sheet vinyl (the bathrooms), 1.5 m square: soft clouds and fine speckle
 export function stoneVinylTex() {
@@ -408,7 +408,7 @@ export function oakDoorTex() {
       const k = (0.94 + r1 * 0.08) * (1 + crown * 0.06 + fine * 0.03 + ray);
       const q = (py * N + px) * 4; d[q] = Math.min(255, 214 * k); d[q + 1] = Math.min(255, 158 * k); d[q + 2] = Math.min(255, 86 * k); d[q + 3] = 255; }
     g.putImageData(img, 0, 0);
-  }));
+  }, { cache: { id: 'oakDoor', file: 'js/levels/sandybay_tex.js' } }));
 }
 // GREY textured eyelet curtain fabric (a woven slub with a faint lighter check), 0.5 m square
 export function curtainTex() {
@@ -487,7 +487,7 @@ export function kitchenWoodTex(top = false) {
         const k = (0.92 + r1 * 0.12) * (1 + arch * (top ? 0.03 : 0.045) + streak * (top ? 0.05 : 0.1) + fleck);
         const q = (py * N + px) * 4; d[q] = Math.min(255, base[0] * k); d[q + 1] = Math.min(255, base[1] * k); d[q + 2] = Math.min(255, base[2] * k); d[q + 3] = 255; } }
     g.putImageData(img, 0, 0);
-  }));
+  }, { cache: { id: 'kitchenWood' + (top ? 'Top' : ''), file: 'js/levels/sandybay_tex.js' } }));
 }
 // WHITE BEVELLED METRO TILES, 0.2 x 0.1 m in brick bond: 0.4 m square (2 x 4), soft bevel shading, light grey grout
 export function metroTex() {
@@ -512,7 +512,7 @@ export function floralTex() {
       for (const ox of [0, x > w - 12 ? -w : 0]) for (const oy of [0, y > h - 12 ? -h : 0]) { g.fillStyle = c; for (let p = 0; p < n; p++) { const a = p / n * 6.28 + i; g.beginPath(); g.ellipse(x + ox + Math.cos(a) * r, y + oy + Math.sin(a) * r, r * 0.75, r * 0.5, a, 0, 7); g.fill(); }
         g.fillStyle = '#f2e6c8'; g.beginPath(); g.arc(x + ox, y + oy, r * 0.45, 0, 7); g.fill(); }
       g.strokeStyle = 'rgba(120,130,110,0.55)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x, y + r); g.quadraticCurveTo(x + 4, y + r + 6, x + 1, y + r + 11); g.stroke(); }
-    for (let i = 0; i < 400; i++) { g.fillStyle = C[i % C.length]; g.beginPath(); g.arc(R() * w, R() * h, 1.2, 0, 7); g.fill(); } }));
+    for (let i = 0; i < 400; i++) { g.fillStyle = C[i % C.length]; g.beginPath(); g.arc(R() * w, R() * h, 1.2, 0, 7); g.fill(); } }, { cache: { id: 'floral', file: 'js/levels/sandybay_tex.js' } }));
 }
 // the grey shimmery SATIN BED RUNNER: a fine vertical crinkle, 0.3 m square
 export function satinTex() {
@@ -557,7 +557,7 @@ export function waveWallTex() {
       const k = 0.86 + sh * 0.08 + hi * 0.18 + fine * 0.015 + (n - 0.5) * 0.04;
       const q = (py * N + px) * 4; d[q] = Math.min(255, 196 * k); d[q + 1] = Math.min(255, 192 * k); d[q + 2] = Math.min(255, 184 * k); d[q + 3] = 255; }
     g.putImageData(img, 0, 0);
-  }));
+  }, { cache: { id: 'waveWall', file: 'js/levels/sandybay_tex.js' } }));
 }
 // THE STRIPED RUG: grey, charcoal, cream and mustard stripes (across), a soft pile. 2 m square
 export function stripeRugTex() {
@@ -566,7 +566,7 @@ export function stripeRugTex() {
     const C = ['#9a9a98', '#5a5b5d', '#d8d2c4', '#b8b6b2', '#c9a03a', '#6e6f71', '#e2ddd0', '#8a8a88', '#4a4b4d', '#c4c0b6', '#d0a844', '#a8a8a6'];
     let x = 0, i = 0; while (x < w) { const sw = 6 + R() * 26; g.fillStyle = C[i % C.length]; g.fillRect(x, 0, sw, h); x += sw; i++; }
     for (let j = 0; j < 30000; j++) { g.fillStyle = `rgba(${R() < 0.5 ? '255,255,255' : '0,0,0'},0.06)`; g.fillRect(R() * w, R() * h, 1.5, 3); }
-  }));
+  }, { cache: { id: 'stripeRug', file: 'js/levels/sandybay_tex.js' } }));
 }
 // LAUREL HEDGE: big glossy dark-green leaves, clipped flat. 1 m square
 export function laurelTex() {
@@ -578,7 +578,7 @@ export function laurelTex() {
         const gr = g.createLinearGradient(0, -L / 3, 0, L / 3); gr.addColorStop(0, `rgb(${30 + c * 0.4},${70 + c},${28 + c * 0.3})`); gr.addColorStop(1, `rgb(${20 + c * 0.2},${50 + c * 0.6},${18 + c * 0.2})`);
         g.fillStyle = gr; g.beginPath(); g.ellipse(0, 0, L / 2, L / 5, 0, 0, 7); g.fill(); g.strokeStyle = 'rgba(200,230,170,0.25)'; g.lineWidth = 1; g.beginPath(); g.moveTo(-L / 2, 0); g.lineTo(L / 2, 0); g.stroke();
         g.fillStyle = 'rgba(255,255,255,0.12)'; g.beginPath(); g.ellipse(-L * 0.1, -L * 0.05, L / 4, L / 14, 0, 0, 7); g.fill(); g.restore(); } }
-  }));
+  }, { cache: { id: 'laurel', file: 'js/levels/sandybay_tex.js' } }));
 }
 // THE PATIO: charcoal block paving in a herringbone (0.2 x 0.1 m blocks), grey speckled. 1.6 m square
 export function patioTex() {

@@ -1414,5 +1414,5 @@ function cloudTex() {
         const c = Math.max(0, Math.min(1, (n - 0.54) / 0.18)) * band, sh = 0.8 + 0.2 * Math.min(1, (n - 0.45) * 3);
         const q = (j * W + i) * 4; d[q] = 252 * sh; d[q + 1] = 249 * sh; d[q + 2] = 247 * sh; d[q + 3] = 255 * Math.pow(c, 0.8) * 0.8; } }
     g.putImageData(img, 0, 0);
-  }, { mips: true });
+  }, { mips: true, cache: { id: 'clouds', file: 'js/levels/sandybay.js' } });      // (kept on the device after the first time: piccache.js)
 }

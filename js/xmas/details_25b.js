@@ -454,10 +454,18 @@ function reflections(D) {
   const tv = D.room.quiz && D.room.quiz.tv; let n = 0;
   // (the room seen from the glass: a little cube map, taken here, while the loading screen's up: the details are built there
   // now, and taking it the first time you came near stopped the game for a moment to draw the room six times)
-  const envAt = (p) => { const rt = new THREE.WebGLCubeRenderTarget(64, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }); const cc = new THREE.CubeCamera(0.05, 30, rt); cc.position.copy(p); D.scene.add(cc); try { cc.update(r, D.scene); } catch (e) {} D.scene.remove(cc); return rt.texture; };
+  // (FASTER LOADING, perf agent: the little cube map is drawn the way the screen is (toned and in sRGB, flagged like a
+  // headset's target), so it's drawn with the very shaders the screen already uses: before, the six faces needed a second,
+  // linear copy of nearly every shader in the house built for them (~50 more, on the loading screen). The glass reads it
+  // back to linear (envSrgb below))
+  const envAt = (p) => { const rt = new THREE.WebGLCubeRenderTarget(64, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, colorSpace: THREE.SRGBColorSpace }); rt.isXRRenderTarget = true; const snap = () => { const cc = new THREE.CubeCamera(0.05, 30, rt); cc.position.copy(p); D.scene.add(cc); try { cc.update(r, D.scene); } catch (e) {} D.scene.remove(cc); };
+    // (and it's taken once the loading screen has built every shader and sent every picture (main.js afterWarm), so the six
+    // faces draw straight away rather than each one stopping to build what it needs)
+    if (D.game.afterWarm) D.game.afterWarm.push(snap); else snap(); return rt.texture; };
+  const envSrgb = (m) => { m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <envmap_fragment>', THREE.ShaderChunk.envmap_fragment.replace(/(vec4 envColor = textureCube\([^;]*;)/, '$1 envColor = sRGBTransferEOTF( envColor );')); }; m.customProgramCacheKey = () => 'xm-envsrgb'; return m; };
   if (tv) {
     const ry = tv.ry || 0, nx = Math.sin(ry), nz = Math.cos(ry), c = new THREE.Vector3(tv.x + nx * 0.006, tv.y, tv.z + nz * 0.006);
-    const glass = new THREE.Mesh(new THREE.PlaneGeometry(tv.w || 1.2, tv.h || 0.7), new THREE.MeshPhongMaterial({ color: 0x050607, envMap: null, reflectivity: 0.32, combine: THREE.MixOperation, shininess: 140, specular: 0x333333 }));
+    const glass = new THREE.Mesh(new THREE.PlaneGeometry(tv.w || 1.2, tv.h || 0.7), envSrgb(new THREE.MeshPhongMaterial({ color: 0x050607, envMap: null, reflectivity: 0.32, combine: THREE.MixOperation, shininess: 140, specular: 0x333333 })));
     glass.position.copy(c); glass.rotation.y = ry; glass.visible = false; glass.userData.details = true; D.scene.add(glass);
     try { glass.material.envMap = envAt(new THREE.Vector3(tv.x + nx * 0.5, tv.y, tv.z + nz * 0.5)); } catch (e) {}
     let on = true, babT = 2, stT = 30;
@@ -477,7 +485,7 @@ function reflections(D) {
       const cx = (Math.min(...P.map(p => p.x)) + Math.max(...P.map(p => p.x))) / 2, cz = (Math.min(...P.map(p => p.z)) + Math.max(...P.map(p => p.z))) / 2;
       if (!D.room.indoors(cx + nrm.x * 0.3, cz + nrm.z * 0.3) || M.topAt(cx + nrm.x * 0.3, cz + nrm.z * 0.3) > floorY(D, cx, cz) + 0.3) nrm.negate();
       const c = new THREE.Vector3(cx + nrm.x * 0.004, best.cy, cz + nrm.z * 0.004);
-      const g = new THREE.Mesh(new THREE.PlaneGeometry(best.w * 0.82, best.h * 0.72), new THREE.MeshPhongMaterial({ color: 0x0a0a0c, envMap: null, reflectivity: 0.38, combine: THREE.MixOperation, shininess: 120, specular: 0x444444, transparent: true, opacity: 0.92 }));
+      const g = new THREE.Mesh(new THREE.PlaneGeometry(best.w * 0.82, best.h * 0.72), envSrgb(new THREE.MeshPhongMaterial({ color: 0x0a0a0c, envMap: null, reflectivity: 0.38, combine: THREE.MixOperation, shininess: 120, specular: 0x444444, transparent: true, opacity: 0.92 })));
       g.position.copy(c); g.lookAt(c.clone().add(nrm)); g.userData.details = true; D.scene.add(g); D.oven = c; n++;
       try { g.material.envMap = envAt(c.clone().addScaledVector(nrm, 0.4)); g.material.needsUpdate = true; } catch (e) {} } }
   return n ? true : 'no TV or oven found';

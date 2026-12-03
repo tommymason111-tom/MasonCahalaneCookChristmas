@@ -23,6 +23,7 @@
 // in VR), the owner's 72 on fast screens, and on a 60Hz screen (most phones and laptops, which can never show more than
 // 60) it only steps down when it falls clearly under 60. One step down at a time, at most every 10s, never back up mid-game.
 import * as THREE from 'three';
+import { ver, takeData, keepData } from './piccache.js';
 
 export const TIERS = ['ultra', 'high', 'medium', 'low'];
 const NAMES = { auto: 'AUTO', ultra: 'ULTRA', high: 'HIGH', medium: 'MEDIUM', low: 'LOW' };
@@ -202,15 +203,24 @@ export function subdividePN(geo, curve = 0.75) {
 // MEDIUM / LOW, the good way: meshoptimizer collapses the edges that change the shape least (flat cheeks and backs go
 // first; noses, ears, fingers and the face's outline stay), and never pulls a texture seam apart. Only a new list of
 // triangles is made: the points, their texture positions and bone weights are the original model's, shared.
+// (FASTER LOADING: the lighter copy's triangles are kept on the device after the first time (piccache.js), keyed by the
+// model's shape and this file: the next load just reads them back instead of simplifying everyone again)
+const shapeFp = (geo) => { const p = geo.attributes.position, n = p.count; let h = n | 0; const step = Math.max(1, Math.floor(n / 512));
+  for (let i = 0; i < n; i += step) h = (Math.imul(h, 31) + Math.round(p.getX(i) * 1e4) + Math.round(p.getY(i) * 1e4) * 7 + Math.round(p.getZ(i) * 1e4) * 13) | 0;
+  return n + ':' + h + ':' + geo.index.count; };
 function simplifyMesh(geo, share) {
-  if (!SIMP) return null;
+  if (!geo.index) return null;
   try {
-    const P = geo.attributes.position, n = P.count, pos = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) { pos[i * 3] = P.getX(i); pos[i * 3 + 1] = P.getY(i); pos[i * 3 + 2] = P.getZ(i); }
-    const src = geo.index.array, idx = src instanceof Uint32Array ? src : new Uint32Array(src), T = idx.length / 3;
-    const want = Math.max(3, Math.round(T * share) * 3);
-    const [out] = SIMP.simplify(idx, pos, 3, want, 0.05);
-    if (out.length > want * 1.35) return null;      // (an unwelded model can get stuck: the grid method does those)
+    const P = geo.attributes.position, n = P.count;
+    const grp = 'lod|' + shapeFp(geo) + '|' + share, key = grp + '|' + ver('js/quality.js');
+    let out = takeData(key);
+    if (!out) { if (!SIMP) return null;
+      const pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { pos[i * 3] = P.getX(i); pos[i * 3 + 1] = P.getY(i); pos[i * 3 + 2] = P.getZ(i); }
+      const src = geo.index.array, idx = src instanceof Uint32Array ? src : new Uint32Array(src), T = idx.length / 3;
+      const want = Math.max(3, Math.round(T * share) * 3);
+      [out] = SIMP.simplify(idx, pos, 3, want, 0.05);
+      if (out.length > want * 1.35) return null;      // (an unwelded model can get stuck: the grid method does those)
+      keepData(key, grp, out); }
     const g = new THREE.BufferGeometry();
     for (const name of Object.keys(geo.attributes)) g.setAttribute(name, geo.attributes[name]);
     for (const name of Object.keys(geo.morphAttributes)) g.morphAttributes[name] = geo.morphAttributes[name];

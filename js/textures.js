@@ -1,12 +1,18 @@
 // Canvas-drawn textures: posters, labels, signs, wallpaper, the can label...
 // Drawing them at load time means no image files and very little memory.
 import * as THREE from 'three';
+import { ver, drawKept, keep } from './piccache.js';
 
-export function canvasTex(w, h, draw, { repeat = null, mips = true } = {}) {
+// cache: { id, file } for a picture that's slow to paint (worked out pixel by pixel): kept on the device after the first
+// time (piccache.js) and drawn back from there. id must say everything the picture depends on (its arguments); file is the
+// module that paints it, whose fingerprint is part of the key
+export function canvasTex(w, h, draw, { repeat = null, mips = true, cache = null } = {}) {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const g = c.getContext('2d');
-  draw(g, w, h);
+  if (cache) { const grp = `tex|${cache.file}|${cache.id}|${w}x${h}`, key = grp + '|' + ver(cache.file, 'js/textures.js');
+    if (!drawKept(key, c)) { draw(g, w, h); keep(key, grp, c); } }
+  else draw(g, w, h);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = 4;

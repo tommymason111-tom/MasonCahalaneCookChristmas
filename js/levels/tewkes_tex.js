@@ -78,7 +78,7 @@ export const frostGrassTex = once(() => grassy(canvasTex(256, 256, (g, w, h) => 
   for (let i = 0; i < 4000; i++) { g.fillStyle = ['#4e6e3a', '#6a8a50', '#587a42', '#7a9a62'][i % 4]; g.fillRect(rnd() * w, rnd() * h, 1.5, 3 + rnd() * 3); }
   for (let i = 0; i < 5200; i++) { g.fillStyle = `rgba(235,242,250,${0.25 + rnd() * 0.45})`; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 1.5, 1 + rnd() * 2); }
   for (let i = 0; i < 8; i++) { const x = rnd() * w, y = rnd() * h, r = 20 + rnd() * 30, gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, 'rgba(230,238,245,0.35)'); gr.addColorStop(1, 'rgba(230,238,245,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); }
-})));
+}, { cache: { id: 'frostGrass', file: 'js/levels/tewkes_tex.js' } })));
 // pebbledash render (the top half of the 1930s houses)
 export const pebbledashTex = once(() => canvasTex(256, 256, (g, w, h) => {
   g.fillStyle = '#d8cfbc'; g.fillRect(0, 0, w, h);
@@ -99,7 +99,7 @@ export const tarmacTex = once(() => canvasTex(256, 256, (g, w, h) => {
   g.fillStyle = '#3c3d40'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 9000; i++) { const v = 40 + Math.floor(rnd() * 60); g.fillStyle = `rgb(${v},${v},${v + 3})`; g.fillRect(rnd() * w, rnd() * h, 1.5, 1.5); }
   for (let i = 0; i < 600; i++) { g.fillStyle = 'rgba(220,228,236,0.25)'; g.fillRect(rnd() * w, rnd() * h, 1.2, 1.2); }
-}));
+}, { cache: { id: 'tarmac', file: 'js/levels/tewkes_tex.js' } }));
 export const gravelTex = once(() => canvasTex(256, 256, (g, w, h) => {
   g.fillStyle = '#b8ab92'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 4000; i++) { const v = 120 + Math.floor(rnd() * 110); g.fillStyle = `rgb(${v},${v - 8},${v - 24})`; g.beginPath(); g.arc(rnd() * w, rnd() * h, 1 + rnd() * 2.2, 0, 7); g.fill(); }
@@ -228,7 +228,7 @@ export function roofTileTex(v = 0) {
       g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(x + TW * 0.5, y + 4, 2, RH - 9); }                       // the interlock's roll
     for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(234,240,248,${0.15 + rnd() * 0.4})`; g.fillRect(rnd() * w, rnd() * h, 1.4, 1.4); }
     for (let i = 0; i < 120; i++) { g.fillStyle = 'rgba(90,110,60,0.25)'; g.beginPath(); g.arc(rnd() * w, rnd() * h, 1 + rnd() * 2.5, 0, 7); g.fill(); }   // a bit of moss
-  });
+  }, { cache: { id: 'roofTile' + v, file: 'js/levels/tewkes_tex.js' } });
 }
 // Nan's bedroom: pale lilac paper with little sprigs of violets
 export const lilacWallTex = once(() => canvasTex(256, 256, (g, w, h) => {
@@ -322,7 +322,7 @@ export const doorTex = once(() => canvasTex(164, 400, (g, w, h) => {
 // carpets: oatmeal (the living room, the bedrooms), grey (the spare room)
 export function carpetTex(base = '#cfc4b0', fleck = ['#bdb19c', '#ddd3c0', '#c6baa4', '#e4dccb']) {
   return canvasTex(256, 256, (g, w, h) => { g.fillStyle = base; g.fillRect(0, 0, w, h); speck(g, w, h, 9000, fleck, 0.4, 1.1);
-    for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(255,255,255,0.03)'; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 20 + rnd() * 40, 8 + rnd() * 20, rnd() * 3, 0, 7); g.fill(); } });
+    for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(255,255,255,0.03)'; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 20 + rnd() * 40, 8 + rnd() * 20, rnd() * 3, 0, 7); g.fill(); } }, { cache: { id: 'carpet' + base + fleck, file: 'js/levels/tewkes_tex.js' } });
 }
 // big dark slate-grey floor tiles (the kitchen): 60 cm, riven
 export const slateTex = once(() => canvasTex(256, 256, (g, w, h) => {
@@ -365,7 +365,7 @@ export const laminateTex = once(() => canvasTex(256, 256, (g, w, h) => {
 export const tngTex = once(() => canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#f4f3ee'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 16) { g.fillStyle = 'rgba(120,118,110,0.45)'; g.fillRect(x, 0, 2, h); g.fillStyle = 'rgba(255,255,255,0.9)'; g.fillRect(x + 2, 0, 2, h); } }));
 export const cladTex = once(() => canvasTex(128, 128, (g, w, h) => { g.fillStyle = '#eceeee'; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x += 16) { const gr = g.createLinearGradient(x, 0, x + 16, 0); gr.addColorStop(0, '#d0d4d6'); gr.addColorStop(0.15, '#f4f6f6'); gr.addColorStop(1, '#e4e8e8'); g.fillStyle = gr; g.fillRect(x, 0, 16, h); g.fillStyle = 'rgba(90,96,100,0.45)'; g.fillRect(x, 0, 1.5, h); } }));
 // white render (a fine sand texture) and the house's red-brown brick
-export const renderTex = once(() => canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#f0efea'; g.fillRect(0, 0, w, h); speck(g, w, h, 6000, ['#e2e0d8', '#fafaf6', '#e8e6de', '#d8d6ce'], 0.4, 1.2); for (let i = 0; i < 8; i++) { g.fillStyle = 'rgba(160,150,130,0.04)'; g.fillRect(0, rnd() * h, w, 10 + rnd() * 30); } }));
+export const renderTex = once(() => canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#f0efea'; g.fillRect(0, 0, w, h); speck(g, w, h, 6000, ['#e2e0d8', '#fafaf6', '#e8e6de', '#d8d6ce'], 0.4, 1.2); for (let i = 0; i < 8; i++) { g.fillStyle = 'rgba(160,150,130,0.04)'; g.fillRect(0, rnd() * h, w, 10 + rnd() * 30); } }, { cache: { id: 'render', file: 'js/levels/tewkes_tex.js' } }));
 // decking: dark brown grooved boards (14 cm), a bit weathered
 export const deckTex = once(() => canvasTex(256, 256, (g, w, h) => {
   for (let i = 0; i < 8; i++) { const v = Math.floor(rnd() * 16); g.fillStyle = `rgb(${86 + v},${62 + v},${48 + v})`; g.fillRect(0, i * 32, w, 32);
@@ -375,14 +375,14 @@ export const deckTex = once(() => canvasTex(256, 256, (g, w, h) => {
 }));
 // artificial grass (a bright, even green with a curly thatch); real grass (greener, patchy, a bit muddy)
 export const astroTex = once(() => canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#5c9a34'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 64) { g.fillStyle = y % 128 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)'; g.fillRect(0, y, w, 64); }
-  for (let i = 0; i < 18000; i++) { const v = rnd(); g.strokeStyle = v < 0.45 ? '#6aa63c' : v < 0.75 ? '#549030' : v < 0.95 ? '#78b448' : '#a89a52'; g.lineWidth = 1; const x = rnd() * w, y = rnd() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + rnd() * 2 - 1, y - 2 - rnd() * 2); g.stroke(); } }));
+  for (let i = 0; i < 18000; i++) { const v = rnd(); g.strokeStyle = v < 0.45 ? '#6aa63c' : v < 0.75 ? '#549030' : v < 0.95 ? '#78b448' : '#a89a52'; g.lineWidth = 1; const x = rnd() * w, y = rnd() * h; g.beginPath(); g.moveTo(x, y); g.lineTo(x + rnd() * 2 - 1, y - 2 - rnd() * 2); g.stroke(); } }, { cache: { id: 'astro', file: 'js/levels/tewkes_tex.js' } }));
 export const blackFenceTex = once(() => canvasTex(256, 256, (g, w, h) => { for (let x = 0; x < w; x += 16) { const v = Math.floor(rnd() * 8); g.fillStyle = `rgb(${26 + v},${27 + v},${30 + v})`; g.fillRect(x, 0, 16, h); g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect(x + 15, 0, 1, h); g.fillStyle = 'rgba(255,255,255,0.04)'; g.fillRect(x + 2, 0, 2, h); } g.fillStyle = '#1a1a1c'; g.fillRect(0, 36, w, 12); g.fillRect(0, 208, w, 12); }));
 export const grassTex = once(() => grassy(canvasTex(512, 512, (g, w, h) => {
   g.fillStyle = '#4a6a30'; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 90; i++) { const t = rnd(); g.fillStyle = t < 0.35 ? 'rgba(120,104,60,0.22)' : t < 0.6 ? 'rgba(40,70,28,0.28)' : t < 0.85 ? 'rgba(96,130,60,0.22)' : 'rgba(150,140,90,0.25)'; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 14 + rnd() * 50, 8 + rnd() * 30, rnd() * 3, 0, 7); g.fill(); }
   for (let i = 0; i < 26000; i++) { const v = rnd(); g.strokeStyle = v < 0.4 ? '#567a3a' : v < 0.7 ? '#3a5a26' : v < 0.88 ? '#6e8e48' : v < 0.95 ? '#8a8a50' : '#2e4a20'; g.lineWidth = 1; const x = rnd() * w, y = rnd() * h, a = (rnd() - 0.5) * 1.6; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.sin(a) * (3 + rnd() * 5), y - Math.cos(a) * (3 + rnd() * 5)); g.stroke(); }
   for (let i = 0; i < 40; i++) { g.fillStyle = 'rgba(240,240,220,0.5)'; g.beginPath(); g.arc(rnd() * w, rnd() * h, 1.5, 0, 7); g.fill(); }        // (a few daisies)
-})));
+}, { cache: { id: 'grass', file: 'js/levels/tewkes_tex.js' } })));
 // red block paving, herringbone (the paths, the drive) — 20 x 10 cm blocks
 export const blockPaveTex = once(() => canvasTex(256, 256, (g, w, h) => {
   g.fillStyle = '#6a5048'; g.fillRect(0, 0, w, h); const U = 16;
@@ -390,7 +390,7 @@ export const blockPaveTex = once(() => canvasTex(256, 256, (g, w, h) => {
   speck(g, w, h, 1200, ['rgba(0,0,0,0.12)', 'rgba(255,240,220,0.12)'], 0.3, 1);
 }));
 // white stone chippings, grey feather-edge/waney lap fence panels (horizontal, weathered), dark close-board, black shed
-export const chipsTex = once(() => canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#c8c6c0'; g.fillRect(0, 0, w, h); for (let i = 0; i < 3000; i++) { const v = 205 + Math.floor(rnd() * 50); g.fillStyle = `rgb(${v},${v},${v - 4})`; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 1.5 + rnd() * 3, 1 + rnd() * 2.2, rnd() * 3, 0, 7); g.fill(); g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(rnd() * w, rnd() * h, 2, 1); } }));
+export const chipsTex = once(() => canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#c8c6c0'; g.fillRect(0, 0, w, h); for (let i = 0; i < 3000; i++) { const v = 205 + Math.floor(rnd() * 50); g.fillStyle = `rgb(${v},${v},${v - 4})`; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, 1.5 + rnd() * 3, 1 + rnd() * 2.2, rnd() * 3, 0, 7); g.fill(); g.fillStyle = 'rgba(0,0,0,0.12)'; g.fillRect(rnd() * w, rnd() * h, 2, 1); } }, { cache: { id: 'chips', file: 'js/levels/tewkes_tex.js' } }));
 export const lapFenceTex = once(() => canvasTex(256, 256, (g, w, h) => {
   g.fillStyle = '#5a5650'; g.fillRect(0, 0, w, h);
   for (let y = 0; y < h; y += 16) { const v = Math.floor(rnd() * 20); const gr = g.createLinearGradient(0, y, 0, y + 16); gr.addColorStop(0, `rgb(${118 + v},${114 + v},${106 + v})`); gr.addColorStop(1, `rgb(${148 + v},${144 + v},${134 + v})`); g.fillStyle = gr;

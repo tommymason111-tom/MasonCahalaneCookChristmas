@@ -32,6 +32,7 @@ import { roomEnvTex } from '../levels/sandybay_tex.js';
 import { grassTufts } from '../levels/outdoor.js';      // (the breeze in the bushes, hedges and trees: all in the shader)
 import { initDetails } from './details.js';      // (the little details: steam, the tree's lights, the clocks, the cat, the post... details.js)
 import { hitWord, showHit } from './hitwords.js';      // (BOP! THWACK! WALLOP!: a different word each time)
+import * as piccache from '../piccache.js';      // (FASTER LOADING: the slow-to-paint pictures (floors, the family photos) kept on the device)
 
 addChristmasFood();
 // the family join the squad list, so they're built exactly like Ronnie Simulator's characters
@@ -44,7 +45,10 @@ const SEL = await window.xmasMenu;      // { me, place, mode }
 clearTimeout(PREFETCH);
 // LOADING TIMES: each step's start is marked (performance.mark 'xm:<step>'), so XM.loadTimes() says where the time went
 const PM = (n) => { try { performance.mark('xm:' + n); } catch (e) {} };
+window.__xmLoadTimes = () => { const m = performance.getEntriesByType('mark').filter(e => e.name.startsWith('xm:')); return m.map((e, i) => [e.name.slice(3), Math.round(e.startTime), Math.round((m[i + 1] ? m[i + 1].startTime : e.startTime) - e.startTime)]); };
 PM('menu-done');
+// (the pictures kept from last time (piccache.js) are read and unpacked while the models come in: the other house's left be)
+const PICS = piccache.preload({ skip: [SEL.place === 'tewkes' ? 'js/levels/sandybay_tex.js' : 'js/levels/tewkes_tex.js'] });
 if (SEL.me === 'joan' && SEL.mode === 'hangry') SEL.mode = 'roam';      // (Nan can't feed herself. Well, she can. That's the problem.)
 const ME = SEL.me;
 const lp = (p) => window.__lp && window.__lp(p);
@@ -73,11 +77,13 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xb8c8e0);
 const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.05, 120);
 
+await PICS;
 PM('level');
 const BUILD = { sandybay: buildSandyBay, tewkes: buildTewkesRoad };
 const room = (BUILD[SEL.place] || buildSandyBay)(scene, SEL);      // (the level knows the mode: Sandy Bay lays out a longer garden for Fling)
 room.placeId = SEL.place;
 for (const e of room.loose || []) if (e && e.mesh) e.mesh.traverse(o => { o.userData.live = true; });      // (things you can pick up keep their own pictures: not put in the sign atlas, which would leave them on the wall)
+lp(58); await breathe();      // (the loading screen gets a frame between the big steps)
 PM('atlas'); atlasSigns(scene); mergeMaterialGroups(scene);
 try { room.grass = grassTufts(scene, room); } catch (e) { console.warn('grass', e); }      // (HIGH / ULTRA: tufts of grass blowing about on the real grass) PM('player');
 FLOOR.at = room.floorAt || null;
@@ -107,6 +113,7 @@ player.setPhysics(physics);
 player.room = room;
 
 // every food spot checked first: on a floor or a top you can reach, never under Sandy Bay's raised floor or inside anything (feednan.js)
+lp(61); await breathe();
 PM('spawns'); cleanSpawns(room); const spawnGuard = { items, room, loose: null }; guardSpawns(spawnGuard);      // (no food spawned in or on anything else, respawns included: feednan.js)
 // the Christmas spread: food on every table and counter (again on an in-place restart)
 function spreadFood() {
@@ -179,7 +186,7 @@ const G = { time: 0, over: false };
 const ctx = { head: player.head, fwd: player.fwd, player, items };
 const game = { touch: null, scene, camera, renderer, room, player, items, cast, who, words, crumbs, tint, hud, sfx, me: ME, modeId: SEL.mode, G, physics,
   say: (id, bank, pri) => { const c = who(id); return c ? c.say(bank, pri) : false; },
-  over: (title, lines) => gameOver(title, lines) };
+  over: (title, lines) => gameOver(title, lines), afterWarm: [] };
 // ---------------- seats: every seat in the house (sofas, chairs, stools, the deck sofa), and who's in them ----------------
 // claim(seat, who) / release(who) / taken(seat, who): Nan's seat in Feed Nan, Michael's sit-downs and yours all go through
 // here, and the family's own sit-downs (life.js) see yours in its seat list too, so nobody sits on anybody
@@ -224,7 +231,7 @@ const carrier = SEL.mode === 'fling' ? null : new Carry(game);      // (Free Roa
 game.carrier = carrier;
 player.grabExtra = (h) => !!(loose && SEL.mode !== 'fling' && loose.grabVR(h)); player.releaseExtra = (h) => loose && loose.releaseVR(h);
 game.life = life;
-window.XM = { look, THREE, game, mode, cast, player, room, scene, renderer, camera, items, teddy, sim: (dt) => frame(dt) };
+window.XM = { loadTimes: () => window.__xmLoadTimes(), pics: piccache.stats, look, THREE, game, mode, cast, player, room, scene, renderer, camera, items, teddy, sim: (dt) => frame(dt) };
 PM('details'); let details = null; try { details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); }
 // ...and built here, a slice at a time while the loading screen keeps moving (they used to be built in the first seconds of
 // play, a few milliseconds every frame, and each new batch of them made the graphics chip stop to build its shaders)
@@ -507,6 +514,7 @@ function startFlat() {
 
 // ---------------- VR ----------------
 const vrBtn = document.getElementById('enter-vr');
+let vrFirst = false;
 (async () => {
   if (!('xr' in navigator)) return;
   const ok = await navigator.xr.isSessionSupported('immersive-vr').catch(() => false);
@@ -516,10 +524,11 @@ const vrBtn = document.getElementById('enter-vr');
   vrBtn.addEventListener('click', async () => {
     initAudio();
     if (session) { session.end(); return; }
+    PM('vr-click'); vrFirst = true;      // (XM.loadTimes(): the click, the headset's session, the first frame in it)
     try {
       session = await navigator.xr.requestSession('immersive-vr', { optionalFeatures: ['local-floor', 'bounded-floor', 'hand-tracking'] });
       session.addEventListener('end', () => { session = null; document.body.classList.remove('in-vr'); });
-      await renderer.xr.setSession(session);
+      await renderer.xr.setSession(session); PM('vr-session');
       if (player.flatMode) { player.flatDrop(); player.flatMode = false; if (player.flatGrip) player.flatGrip.visible = false; touch.show(false); }
       document.body.classList.add('in-vr', 'playing');
       hud.show(true); mode && mode.start && !mode.started && mode.start();
@@ -582,19 +591,25 @@ PM('warmup');
 await (async () => {
   const yieldF = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
   if (quality.postOn()) try { look.rich = await richMaterials(scene, renderer, { envTex: roomEnvTex(), yieldF }); } catch (e) { console.warn('warm: materials', e); }      // (before the shaders are built: they change them)
+  // (your VR hands aren't in the house until you're in the headset: their shader's built now, so entering VR builds nothing)
+  try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready && !ch.root.parent) { const v = ch.root.visible; ch.root.visible = true; renderer.compile(ch.root, camera, scene); ch.root.visible = v; } } catch (e) { console.warn('warm: hands', e); }
   try { player.rig.updateMatrixWorld(true);
     // (a piece of the scene at a time, with the scene's own lights, so the loading screen keeps moving between shaders)
     let t0 = performance.now(); for (const o of scene.children.slice()) { let lit = false; o.traverse(x => { if (x.isLight) lit = true; }); if (lit) continue;      /* (anything with a light in it: done with the whole scene below) */ renderer.compile(o, camera, scene); if (performance.now() - t0 > 30) { await yieldF(); t0 = performance.now(); } }
     await Promise.race([renderer.compileAsync(scene, camera), new Promise(r => setTimeout(r, 12000))]); } catch (e) { console.warn('warm: compile', e); }
-  lp(98);
+  lp(98); PM('warm-tex');
   try { const texs = new Set(), KEYS = ['map', 'normalMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap', 'roughnessMap', 'metalnessMap', 'specularMap', 'lightMap', 'envMap', 'matcap', 'gradientMap', 'displacementMap'];
     scene.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) { for (const k of KEYS) if (m[k] && m[k].isTexture) texs.add(m[k]); if (m.uniforms) for (const u in m.uniforms) { const v = m.uniforms[u] && m.uniforms[u].value; if (v && v.isTexture) texs.add(v); } } });
     if (scene.background && scene.background.isTexture) texs.add(scene.background);
     let t0 = performance.now(); for (const t of texs) { if (t.isRenderTargetTexture || t.isVideoTexture) continue; try { renderer.initTexture(t); } catch (e) {} if (performance.now() - t0 > 24) { await yieldF(); t0 = performance.now(); } }
   } catch (e) { console.warn('warm: textures', e); }
-  try { look.setEnabled(quality.postOn()); look.render(scene, camera); } catch (e) { console.warn('warm: frame', e); }
+  // (the reflections in the oven glass and the TV (details): their little cube maps taken now, every shader they need built)
+  PM('warm-refl'); for (const f of game.afterWarm.splice(0)) try { f(); } catch (e) { console.warn('warm: reflections', e); }
+  game.afterWarm = null;
+  PM('warm-frame'); try { look.setEnabled(quality.postOn()); look.render(scene, camera); } catch (e) { console.warn('warm: frame', e); }
   lp(99); await yieldF();
 })();
+piccache.release();
 PM('ready');
 const clock = new THREE.Clock();
 const carols = new Carols(); try { if (localStorage.getItem('xm_music') === '0') carols.toggle(false); } catch (e) {}
@@ -643,6 +658,7 @@ function frame(simDt) {
   const dt = (simDt ?? Math.min(clock.getDelta(), 0.05)) * (window.__timeScale || 1);      // (developer mode's slow motion)
   carols.update();
   const xr = renderer.xr.isPresenting;
+  if (xr && vrFirst) { vrFirst = false; PM('vr-frame'); }
   look.setEnabled(quality.postOn());
   if (paused && simDt == null && !xr) { look.render(scene, camera); return; }
   G.time += dt;

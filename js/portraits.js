@@ -2,6 +2,14 @@
 // models have loaded, the people (the game's own skinned bodies) are POSED together, photographed offscreen, and
 // printed onto the canvas over a painted backdrop with a caption (see paintPhotos).
 import * as THREE from 'three';
+import { ver, drawKept, keep } from './piccache.js';
+import { quality } from './quality.js';
+// (FASTER LOADING, perf agent: each photo, once taken, is kept on the device (piccache.js) and simply drawn back the next
+// time, so the photo shoot (and loading your own model just for it) only happens the first time. The key is everything a
+// photo depends on: who's in it, the backdrop, the caption, the pose, its size, the quality tier, and the fingerprints of
+// the code that skins and poses the family)
+const PHOTO_V = () => ver('js/portraits.js', 'js/ragdoll.js', 'js/xmas/family.js', 'js/squad.js', 'js/quality.js', 'js/hands.js', 'js/xmas/grips.js') + '|' + quality.buildTier;
+const photoKey = (s) => { const grp = ['photo', s.who.join('+'), s.bg, s.caption, s.pose || '', s.canvas.width + 'x' + s.canvas.height].join('|'); return [grp, grp + '|' + PHOTO_V()]; };
 
 const BACKDROPS = {
   studio: (g, w, h) => { const gr = g.createRadialGradient(w / 2, h * 0.4, 10, w / 2, h / 2, w * 0.8); gr.addColorStop(0, '#9aa8b8'); gr.addColorStop(1, '#3a4656'); g.fillStyle = gr; g.fillRect(0, 0, w, h); },
@@ -74,6 +82,8 @@ export async function paintPhotos(renderer, slots, opts = {}) {
   const floorWas = FLOOR.at; FLOOR.at = null;
   try {
     for (const s of slots) {
+      const [pgrp, pkey] = photoKey(s);
+      if (drawKept(pkey, s.canvas)) { s.tex.needsUpdate = true; if (s.onPaint) s.onPaint(s); continue; }      // (taken last time: no photo shoot)
       const list = []; for (const u of s.who) { const r = await getRag(u); if (r) list.push({ u, r, joan: /joan/.test(u) }); }
       if (!list.length) continue;
       let hsh = 0; for (const ch of s.who.join() + s.caption + s.bg) hsh = (hsh * 31 + ch.charCodeAt(0)) >>> 0;
@@ -159,7 +169,7 @@ export async function paintPhotos(renderer, slots, opts = {}) {
       (BACKDROPS[s.bg] || BACKDROPS.studio)(g, W, Hh); g.drawImage(tmp, 0, 0);
       g.fillStyle = 'rgba(255,230,190,0.08)'; g.fillRect(0, 0, W, ph);                           // a warm old-photo tint
       g.fillStyle = '#f4f2ec'; g.fillRect(0, ph, W, 26); g.fillStyle = '#3a3a3a'; g.font = 'italic 15px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s.caption, W / 2, Hh - 13, W - 10);
-      s.tex.needsUpdate = true; if (s.onPaint) s.onPaint(s);
+      s.tex.needsUpdate = true; if (s.onPaint) s.onPaint(s); keep(pkey, pgrp, s.canvas);
       await pause();      // (one photo at a time: the loading screen keeps moving)
     }
   } finally {
@@ -284,6 +294,8 @@ async function paintPortraits(renderer) {
   const [{ GLTFLoader }, { MeshoptDecoder }] = await Promise.all([import('three/addons/loaders/GLTFLoader.js'), import('three/addons/libs/meshopt_decoder.module.js')]);
   const models = new Map();
   for (const job of PORTRAITS.splice(0)) {
+    const grp = ['portrait', job.url, job.canvas.width + 'x' + job.canvas.height].join('|'), key = grp + '|' + ver('js/portraits.js');
+    if (drawKept(key, job.canvas)) { job.tex.needsUpdate = true; continue; }      // (kept from last time: his model isn't even downloaded)
     try {
       if (!models.has(job.url)) { const ld = new GLTFLoader(); ld.setMeshoptDecoder(MeshoptDecoder); models.set(job.url, ld.loadAsync(job.url)); }
       const gl = await models.get(job.url), model = gl.scene, scene = new THREE.Scene();
@@ -304,7 +316,7 @@ async function paintPortraits(renderer) {
       tg.putImageData(img, 0, 0);
       const g = job.canvas.getContext('2d'), bg = g.createRadialGradient(W * 0.5, ph * 0.38, 8, W * 0.5, ph * 0.5, W * 0.85); bg.addColorStop(0, '#efe2cc'); bg.addColorStop(0.6, '#c9b08e'); bg.addColorStop(1, '#8a7258');
       g.fillStyle = bg; g.fillRect(0, 0, W, ph); g.drawImage(tmp, 0, 0, W, ph); g.fillStyle = 'rgba(255,228,190,0.08)'; g.fillRect(0, 0, W, ph);
-      job.cap(); job.tex.needsUpdate = true;
+      job.cap(); job.tex.needsUpdate = true; keep(key, grp, job.canvas);
       scene.remove(model);
     } catch (e) { console.warn('portrait: kept the painted one', job.url, e); }
   }
