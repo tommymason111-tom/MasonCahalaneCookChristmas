@@ -461,7 +461,13 @@ function reflections(D) {
   const envAt = (p) => { const rt = new THREE.WebGLCubeRenderTarget(64, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, colorSpace: THREE.SRGBColorSpace }); rt.isXRRenderTarget = true; const snap = () => { const cc = new THREE.CubeCamera(0.05, 30, rt); cc.position.copy(p); D.scene.add(cc); try { cc.update(r, D.scene); } catch (e) {} D.scene.remove(cc); };
     // (and it's taken once the loading screen has built every shader and sent every picture (main.js afterWarm), so the six
     // faces draw straight away rather than each one stopping to build what it needs)
-    if (D.game.afterWarm) D.game.afterWarm.push(snap); else snap(); return rt.texture; };
+    // (GET IN SOONER: the details are built while you're playing now, so the six faces are drawn one a frame, not all at once)
+    const faces = () => { const cc = new THREE.CubeCamera(0.05, 30, rt); cc.position.copy(p); cc.updateMatrixWorld(true); let f = 0;
+      const u = D.tick(() => { if (f > 5) return; try { if (cc.coordinateSystem !== r.coordinateSystem) { cc.coordinateSystem = r.coordinateSystem; cc.updateCoordinateSystem(); cc.updateMatrixWorld(true); }
+        const rt0 = r.getRenderTarget(), face0 = r.getActiveCubeFace(), mip0 = r.getActiveMipmapLevel(), xr0 = r.xr.enabled, gm = rt.texture.generateMipmaps;
+        r.xr.enabled = false; if (f < 5) rt.texture.generateMipmaps = false; r.setRenderTarget(rt, f, 0); r.render(D.scene, cc.children[f]); rt.texture.generateMipmaps = gm;
+        r.setRenderTarget(rt0, face0, mip0); r.xr.enabled = xr0; } catch (e) { f = 5; } if (++f > 5) u.on = false; }); };
+    if (D.game.afterWarm) D.game.afterWarm.push(snap); else faces(); return rt.texture; };
   const envSrgb = (m) => { m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <envmap_fragment>', THREE.ShaderChunk.envmap_fragment.replace(/(vec4 envColor = textureCube\([^;]*;)/, '$1 envColor = sRGBTransferEOTF( envColor );')); }; m.customProgramCacheKey = () => 'xm-envsrgb'; return m; };
   if (tv) {
     const ry = tv.ry || 0, nx = Math.sin(ry), nz = Math.cos(ry), c = new THREE.Vector3(tv.x + nx * 0.006, tv.y, tv.z + nz * 0.006);

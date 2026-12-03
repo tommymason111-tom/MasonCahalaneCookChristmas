@@ -171,15 +171,22 @@ export class Fling {
     const l = this.lane, g = this.g;
     // everyone straight into the queue beside the run-up (no waiting for them to walk out): in the order they'll go
     this.queue = g.cast.slice().sort(() => Math.random() - 0.5);
-    this.queue.forEach((c, i) => {
+    this.queue.forEach((c, i) => this.lineUp(c, i));
+    this.toStart(); this.next();
+    g.hud.toast('🚀 GRAB whoever\'s up, SPRINT down the run-up and THROW at the white line! (In VR: grip, run, swing and let go.)', 6);
+  }
+  // (FASTER LOADING, main.js: the family come in one at a time once you're playing. Whoever arrives joins the back of the queue,
+  // and if everyone here's been flung, the next one up is whoever arrives next)
+  join(c) { if (!this.started || this.queue.includes(c)) return; this.queue.push(c); this.lineUp(c, this.queue.length - 1); if (this.waiting) { this.waiting = false; this.next(); } }
+  lineUp(c, i) {
+    const l = this.lane, g = this.g;
+    {
       const q = this.at(-l.runup + 0.35 + i * 0.68, l.laneW / 2 + 0.6); let x = q.x, z = q.z;
       if (g.room.nav) { const k = g.room.nav.nearestFree(x, z); if (k >= 0) { const cc = g.room.nav.center(k); if (Math.hypot(cc.x - x, cc.y - z) < 0.6) { x = cc.x; z = cc.y; } } }
       c.spot = { x, z }; c.active = false; c.seated = false; c.glide = null; c.activity = null; c.stayPut = true;
       if (c.state !== 'ko' && c.state !== 'recover') c.state = 'idle';
       const yaw = Math.atan2(-l.side.x, -l.side.z); c.rag.placeAt(x, z, yaw); c.faceYaw = yaw;
-    });
-    this.toStart(); this.next();
-    g.hud.toast('🚀 GRAB whoever\'s up, SPRINT down the run-up and THROW at the white line! (In VR: grip, run, swing and let go.)', 6);
+    }
   }
   // you: back to the back of the run-up, facing down the lane
   toStart() {
@@ -194,6 +201,7 @@ export class Fling {
   // the next one in the queue steps forward, to just in front of the back of the run-up
   next() {
     this.cur = this.queue.find(c => !this.thrown.has(c)) || null;
+    if (!this.cur && this.g.pending && this.g.pending.size) { this.waiting = true; return; }      // (someone's still on their way: main.js)
     if (!this.cur) { this.finishing = 1.6; return; }
     const at = this.at(-this.lane.runup + 1.1, 0.5); this.pick = { x: at.x, z: at.z };
     this.popTo(this.cur, at.x, at.z, Math.atan2(this.lane.origin.x - at.x, this.lane.origin.z - at.z));      // (straight there, facing you: nobody walks in Fling)

@@ -29,6 +29,27 @@ export function toFloat(geo) { for (const k of Object.keys(geo.attributes)) { co
   return geo; }
 import { characterGroup, GROUP } from './physics.js';
 import { skinCaps, charGeo, charMat, shellGeo } from './quality.js';      // (QUALITY TIERS: quality.js)
+import { getData, keepData, ver } from './piccache.js';
+// FASTER LOADING: Ragdoll.pace (main.js sets it) is awaited between the big steps of skinning someone, so a person
+// skinned while you're already playing takes a frame's slice at a time instead of one long stop
+const pace = () => (Ragdoll.pace ? Ragdoll.pace() : null);
+// the finished skin's own state kept as plain numbers (vectors and turns as short lists): anything else means it's not kept
+const freeze = (v) => { if (v == null || typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean') return v;
+  if (ArrayBuffer.isView(v)) return v.slice(); if (v.isVector3) return { __v3: [v.x, v.y, v.z] }; if (v.isQuaternion) return { __q: [v.x, v.y, v.z, v.w] };
+  if (Array.isArray(v)) return v.map(freeze); if (typeof v === 'object' && v.constructor === Object) { const o = {}; for (const k in v) o[k] = freeze(v[k]); return o; }
+  throw new Error('not plain'); };
+const thaw = (v) => { if (v == null || typeof v !== 'object') return v; if (ArrayBuffer.isView(v)) return v; if (Array.isArray(v)) return v.map(thaw);
+  if (v.__v3) return new THREE.Vector3(...v.__v3); if (v.__q) return new THREE.Quaternion(...v.__q); const o = {}; for (const k in v) o[k] = thaw(v[k]); return o; };
+// (the parts and their bones: the finishing steps mustn't have changed them, or what's kept wouldn't be the whole story)
+const finGuard = (r) => { try { return JSON.stringify([r.defs.map(d => [d.name, d.a, d.b, d.r, d.parent]), Object.keys(r.parts)]); } catch (e) { return Math.random(); } };
+const finGeo = (F) => { const g = new THREE.BufferGeometry(); for (const a of F.attrs) g.setAttribute(a.name, new THREE.BufferAttribute(a.array, a.itemSize, a.normalized));
+  if (F.index) g.setIndex(new THREE.BufferAttribute(F.index, 1)); for (const gr of F.groups || []) g.addGroup(gr.start, gr.count, gr.materialIndex); return g; };
+function finPut(key, url, geo, sk, r, before, guard0) { try {
+  if (finGuard(r) !== guard0 || (geo.morphAttributes && Object.keys(geo.morphAttributes).length)) return;
+  const state = {}; for (const [k, v] of Object.entries(r)) { if (before.has(k) && before.get(k) === v) continue; if (k === '_lum' || k === '_lumPic') continue; state[k] = freeze(v); }
+  keepData(key, 'fin|' + url, { attrs: Object.entries(geo.attributes).map(([name, a]) => ({ name, array: a.array.slice(), itemSize: a.itemSize, normalized: a.normalized })),
+    index: geo.index ? geo.index.array.slice() : null, groups: geo.groups.map(g => ({ ...g })), si: sk.skinIndex.slice(), sw: sk.skinWeight.slice(), state });
+} catch (e) {} }
 
 // Every model is downloaded once (shared by every character that uses it), started as early as possible
 // (while you're still on the menu), and retried if the connection drops, so nobody turns up invisible.
@@ -593,6 +614,7 @@ export class Ragdoll {
       for (let j = 0; j < ns; j++) total += slotW[j];
       for (let j = 0; j < ns; j++) { skinIndex[i * 4 + j] = slotK[j]; skinWeight[i * 4 + j] = slotW[j] / total; }
     }
+    await pace();      // (FASTER LOADING: a breath between the big steps, see pace below)
     // RIGID SCANS, THE ARMS: a scan with its arms against its body (or held out in front) had most of the arm's skin given
     // to the chest (nearest bone), so only a thin strip went with the arm and the rest stayed behind as a ghost of the arm.
     // Here the arm is everything out past a cut just inside the arm (the shoulder joint less the arm's own thickness), from
@@ -631,6 +653,7 @@ export class Ragdoll {
         if (dt < 0.06 * kH) continue; let best = -1, bd = 0.09 * kH; for (const k of arms) { const d = segDist(_v, this.defs[k].a, this.defs[k].b); if (d < bd) { bd = d; best = k; } }
         if (best >= 0) { skinIndex[i * 4] = best; skinWeight[i * 4] = 1; for (let j = 1; j < 4; j++) { skinIndex[i * 4 + j] = 0; skinWeight[i * 4 + j] = 0; } } }
     }
+    await pace();      // (FASTER LOADING: a breath between the big steps, see pace below)
     // Elbows and knees bend smoothly: across a band either side of the joint the skin blends from the upper bone to
     // the lower one by how far along the limb it is (nearest-bone weights left sharp creases and spikes there)
     for (const [up, lo] of [['uArmL', 'lArmL'], ['uArmR', 'lArmR'], ['uLegL', 'lLegL'], ['uLegR', 'lLegR']]) {
@@ -643,6 +666,7 @@ export class Ragdoll {
         if (w > 0.5) continue; skinIndex[i * 4] = iu; skinWeight[i * 4] = 1 - w; skinIndex[i * 4 + 1] = il; skinWeight[i * 4 + 1] = w;      // (the bigger share first)
       }
     }
+    await pace();      // (FASTER LOADING: a breath between the big steps, see pace below)
     // the chest never owns anything down at the legs (a belly overhanging the thighs in the scan, a shirt's hem against them):
     // it goes with the thigh on its side, or it stretched in a strand from the thigh to the chest with every step
     { const uLi = this.defs.findIndex(d => d.name === 'uLegL'), uRi = this.defs.findIndex(d => d.name === 'uLegR'), lowY = hipJointY - 0.06 * kH;
@@ -650,6 +674,7 @@ export class Ragdoll {
         const leg = pos.getX(i) >= 0 ? uLi : uRi; for (let j = 0; j < 4; j++) if (skinIndex[i * 4 + j] === chestIdx) skinIndex[i * 4 + j] = leg;
         // (two slots now on the same bone: merge them)
         for (let j = 1; j < 4; j++) for (let q = 0; q < j; q++) if (skinIndex[i * 4 + j] === skinIndex[i * 4 + q] && skinWeight[i * 4 + j] > 0) { skinWeight[i * 4 + q] += skinWeight[i * 4 + j]; skinWeight[i * 4 + j] = 0; skinIndex[i * 4 + j] = 0; } } }
+    await pace();      // (FASTER LOADING: a breath between the big steps, see pace below)
     // A DRESS OR A SKIRT (modelBody.skirt: the hem's height, a fraction of the person's): the cloth below the hips that
     // isn't the leg itself (the scan's skirt surface, the part between the legs) moves as one piece of cloth: held at the
     // waist, swung by the two thighs by how far over to each side it hangs, never by the shins (so it doesn't fold at the
@@ -682,6 +707,7 @@ export class Ragdoll {
         if (c > 0.3) cloth[i] = 1;
       }
     }
+    await pace();      // (FASTER LOADING: a breath between the big steps, see pace below)
     // Scans made with arms down have the arms fused to the torso/hips where they
     // touched. Cut triangles that bridge body parts which aren't joined (e.g.
     // forearm↔hip), and joined parts away from their joint (upper arm↔side of
@@ -741,39 +767,64 @@ export class Ragdoll {
       this.cutTriangles = cut;
     }
     }
+    await pace();      // (FASTER LOADING: a breath between the big steps, see pace below)
     // SMOOTHED SEAMS (modelBody.smooth: passes): each vertex's weights averaged with its neighbours' a few times, between
     // parts that are joined, so a hard seam between two parts (an arm found by a cut, a dress over the legs) bends over a
     // band of skin instead of stretching one row of triangles (the head, the hands and the feet are left as they are)
     if (this.smooth && geo.index) this.smoothWeights(geo, skinIndex, skinWeight, this.smooth);
     skinCache.put(SK, geo, skinIndex, skinWeight, this);
     }
-    this.solidifyPieces(geo, skinIndex, skinWeight);
-    this.measureHands(geo, skinIndex, skinWeight);
-    this.splitHands(geo, skinIndex, skinWeight);
-    try { this.splitFeet(geo, skinIndex, skinWeight); } catch (e) { console.warn('feet', e); this.footAxes = null; }
-    try { this.tidyFeet(geo, skinIndex, skinWeight); } catch (e) { console.warn('tidy feet', e); }
-    // (a long dress: the dress and the shoes never share a triangle: the hem that touched the shoe in the scan comes away from
-    // it, so a stepping foot doesn't drag a strip of dress behind it)
-    if (this.skirtStiff != null && geo.index && this.footBone) {
-      const fb = new Set(Object.values(this.footBone)), legI = new Set(['uLegL', 'uLegR', 'lLegL', 'lLegR'].map(nm => this.defs.findIndex(d => d.name === nm))), pel = this.defs.findIndex(d => d.name === 'pelvis');
-      const isFoot = (v) => fb.has(skinIndex[v * 4]) && skinWeight[v * 4] > 0.5, isDress = (v) => { let w = 0; for (let j = 0; j < 4; j++) if (skinIndex[v * 4 + j] === pel) w += skinWeight[v * 4 + j]; return w > 0.35; };
-      const idx = geo.index.array, keep = []; let cutN = 0;
-      // (and below the knee, where the dress's slit meets the shin: a triangle half on the shin and half on the dress was pulled
-      //  into a ragged spike along the panel's edge with every step; the panel's edge comes away from the leg instead)
-      const lLi = new Set(['lLegL', 'lLegR'].map(nm => this.defs.findIndex(d => d.name === nm))), kneeY = this.defs.find(d => d.name === 'lLegL').a.y;
-      const isShin = (v) => { let w = 0; for (let j = 0; j < 4; j++) if (lLi.has(skinIndex[v * 4 + j])) w += skinWeight[v * 4 + j]; return w > 0.5; }, P = geo.attributes.position;
-      for (let f = 0; f < idx.length; f += 3) { const a = idx[f], b = idx[f + 1], c = idx[f + 2], ft = isFoot(a) || isFoot(b) || isFoot(c), dr = isDress(a) || isDress(b) || isDress(c);
-        if (ft && dr) { cutN++; continue; }
-        if (dr && (isShin(a) || isShin(b) || isShin(c)) && Math.max(P.getY(a), P.getY(b), P.getY(c)) < kneeY) { cutN++; continue; }
-        keep.push(a, b, c); }
-      if (cutN) geo.setIndex(keep); this.hemCut = cutN;
+    // THE FINISHED SKIN KEPT TOO (FASTER LOADING): everything from here to the skeleton (the hands and fingers split, the
+    // feet tidied, the seams welded, the shoes' seams, the caps on the cuts) is kept on the device the first time (piccache.js,
+    // keyed like the skin cache above and by this file's, the family's and the squad's own fingerprints, so any change to how
+    // anyone's skinned makes it afresh), with what those steps work out about the person (where their hands, feet and fingers
+    // are), and simply put back the next time. Anything those steps make that can't be kept as plain numbers: it's not kept,
+    // and done afresh each time as before
+    const FK = SK.key ? 'fin|' + SK.key + '|' + ver('js/ragdoll.js', 'js/xmas/family.js', 'js/squad.js', 'js/quality.js') : null, FIN = FK ? await getData(FK) : null;
+    let sk = null;
+    if (FIN) try { geo = finGeo(FIN); for (const k in FIN.state) this[k] = thaw(FIN.state[k]); sk = { skinIndex: FIN.si, skinWeight: FIN.sw }; this.finCached = true; } catch (e) { sk = null; }
+    if (!sk) {
+      const before = new Map(Object.entries(this)), guard0 = finGuard(this);
+      await pace();
+      this.solidifyPieces(geo, skinIndex, skinWeight);
+      await pace();
+      this.measureHands(geo, skinIndex, skinWeight);
+      await pace();
+      this.splitHands(geo, skinIndex, skinWeight);
+      await pace();
+      try { this.splitFeet(geo, skinIndex, skinWeight); } catch (e) { console.warn('feet', e); this.footAxes = null; }
+      await pace();
+      try { this.tidyFeet(geo, skinIndex, skinWeight); } catch (e) { console.warn('tidy feet', e); }
+      // (a long dress: the dress and the shoes never share a triangle: the hem that touched the shoe in the scan comes away from
+      // it, so a stepping foot doesn't drag a strip of dress behind it)
+      await pace();
+      if (this.skirtStiff != null && geo.index && this.footBone) {
+        const fb = new Set(Object.values(this.footBone)), legI = new Set(['uLegL', 'uLegR', 'lLegL', 'lLegR'].map(nm => this.defs.findIndex(d => d.name === nm))), pel = this.defs.findIndex(d => d.name === 'pelvis');
+        const isFoot = (v) => fb.has(skinIndex[v * 4]) && skinWeight[v * 4] > 0.5, isDress = (v) => { let w = 0; for (let j = 0; j < 4; j++) if (skinIndex[v * 4 + j] === pel) w += skinWeight[v * 4 + j]; return w > 0.35; };
+        const idx = geo.index.array, keep = []; let cutN = 0;
+        // (and below the knee, where the dress's slit meets the shin: a triangle half on the shin and half on the dress was pulled
+        //  into a ragged spike along the panel's edge with every step; the panel's edge comes away from the leg instead)
+        const lLi = new Set(['lLegL', 'lLegR'].map(nm => this.defs.findIndex(d => d.name === nm))), kneeY = this.defs.find(d => d.name === 'lLegL').a.y;
+        const isShin = (v) => { let w = 0; for (let j = 0; j < 4; j++) if (lLi.has(skinIndex[v * 4 + j])) w += skinWeight[v * 4 + j]; return w > 0.5; }, P = geo.attributes.position;
+        for (let f = 0; f < idx.length; f += 3) { const a = idx[f], b = idx[f + 1], c = idx[f + 2], ft = isFoot(a) || isFoot(b) || isFoot(c), dr = isDress(a) || isDress(b) || isDress(c);
+          if (ft && dr) { cutN++; continue; }
+          if (dr && (isShin(a) || isShin(b) || isShin(c)) && Math.max(P.getY(a), P.getY(b), P.getY(c)) < kneeY) { cutN++; continue; }
+          keep.push(a, b, c); }
+        if (cutN) geo.setIndex(keep); this.hemCut = cutN;
+      }
+      await pace();
+      this.bellyRides(geo, skinIndex, skinWeight);
+      await pace();
+      this.weldWeights(geo, skinIndex, skinWeight);
+      await pace();
+      if (this._clothMask) try { const pI = this.defs.findIndex(d => d.name === 'pelvis'), hY = this.defs.find(d => d.name === 'uLegL').a.y; this.dressBone(geo, this._clothMask, skinIndex, skinWeight, pI, hY); this._clothMask = null; } catch (e) { console.warn('dress', e); }
+      await pace();
+      sk = this.capCuts(geo, skinIndex, skinWeight);
+      await pace();
+      try { sk = this.shoeSeams(geo, sk.skinIndex, sk.skinWeight); } catch (e) { console.warn('shoe seams', e); }
+      if (this.rigid) sk = this.rigidify(geo, sk.skinIndex, sk.skinWeight);      // (modelBody.rigid: every part a separate solid piece)
+      if (FK) finPut(FK, url, geo, sk, this, before, guard0);
     }
-    this.bellyRides(geo, skinIndex, skinWeight);
-    this.weldWeights(geo, skinIndex, skinWeight);
-    if (this._clothMask) try { const pI = this.defs.findIndex(d => d.name === 'pelvis'), hY = this.defs.find(d => d.name === 'uLegL').a.y; this.dressBone(geo, this._clothMask, skinIndex, skinWeight, pI, hY); this._clothMask = null; } catch (e) { console.warn('dress', e); }
-    let sk = this.capCuts(geo, skinIndex, skinWeight);
-    try { sk = this.shoeSeams(geo, sk.skinIndex, sk.skinWeight); } catch (e) { console.warn('shoe seams', e); }
-    if (this.rigid) sk = this.rigidify(geo, sk.skinIndex, sk.skinWeight);      // (modelBody.rigid: every part a separate solid piece)
     geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(sk.skinIndex, 4));
     geo.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sk.skinWeight, 4));
 

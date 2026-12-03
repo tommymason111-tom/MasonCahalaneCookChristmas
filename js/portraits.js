@@ -62,6 +62,9 @@ function relaxed(rag, side, j = 0) { const s = side === 'L' ? 1 : -1; rag.aim('u
 // lent is stood in the studio for its photos, then put back exactly where and how it was. opts.pause: awaited between photos
 export async function paintPhotos(renderer, slots, opts = {}) {
   const lent = opts.rags || {}, borrowed = new Map(), pause = opts.pause || (() => new Promise(r => setTimeout(r, 0)));
+  // (FASTER LOADING: keptOnly puts up just the photos kept from last time, straight away, and hands back the ones still to
+  // be taken: main.js takes those once everyone's arrived, while you're already playing)
+  const keptOnly = !!opts.keptOnly, left = [];
   const [{ Ragdoll, FLOOR }, { SQUAD }, CANNON] = await Promise.all([import('./ragdoll.js'), import('./squad.js'), import('cannon-es')]);
   const physics = { world: new CANNON.World(), STEP: 1 / 60 };
   const scene = new THREE.Scene();
@@ -78,12 +81,13 @@ export async function paintPhotos(renderer, slots, opts = {}) {
     if (b.parent) b.parent.add(r.group); r.group.visible = b.visible; r.placeAt(b.root.x, b.root.z, b.yaw); r.sync(); };
   const rags = {}, getRag = (url) => rags[url] || (rags[url] = (async () => { if (lent[url] && lent[url].modelLoaded) return borrow(lent[url]);
     const def = defOf(url); if (!def) return null; const r = new Ragdoll(scene, physics, def.modelBody); await r.loadModel(def.model); if (def.shoes) r.wearShoes(def.shoes); r.group.visible = false; return r; })().catch(() => null));
-  try { await paintPortraits(renderer); } catch (e) { console.warn('portraits', e); }      // (Grandad's, from his model)
+  try { await paintPortraits(renderer, keptOnly); } catch (e) { console.warn('portraits', e); }      // (Grandad's, from his model)
   const floorWas = FLOOR.at; FLOOR.at = null;
   try {
     for (const s of slots) {
       const [pgrp, pkey] = photoKey(s);
       if (drawKept(pkey, s.canvas)) { s.tex.needsUpdate = true; if (s.onPaint) s.onPaint(s); continue; }      // (taken last time: no photo shoot)
+      if (keptOnly) { left.push(s); continue; }
       const list = []; for (const u of s.who) { const r = await getRag(u); if (r) list.push({ u, r, joan: /joan/.test(u) }); }
       if (!list.length) continue;
       let hsh = 0; for (const ch of s.who.join() + s.caption + s.bg) hsh = (hsh * 31 + ch.charCodeAt(0)) >>> 0;
@@ -179,6 +183,7 @@ export async function paintPhotos(renderer, slots, opts = {}) {
       r.dispose(); if (r.mesh) { r.mesh.geometry.dispose(); } }
     while (props.children.length) { const m = props.children[0]; m.geometry.dispose(); m.material.dispose(); props.remove(m); }
   }
+  return left;
 }
 
 // THE FAMILY'S DOGS, remembered fondly: a painted photo of each (the same two dogs in both of Nan's houses).
@@ -289,13 +294,14 @@ export function grandadPhotoTex({ w = 250, h = 320 } = {}) {
 // PORTRAITS FROM A MODEL (Grandad's): his model, head and shoulders, softly lit against a warm studio backdrop, rendered
 // once with the game's renderer, then printed into the frame's canvas over the painted stand-in
 const PORTRAITS = [];
-async function paintPortraits(renderer) {
-  if (!PORTRAITS.length) return;
+async function paintPortraits(renderer, keptOnly = false) {
+  if (!PORTRAITS.length) return; const left = [];
   const [{ GLTFLoader }, { MeshoptDecoder }] = await Promise.all([import('three/addons/loaders/GLTFLoader.js'), import('three/addons/libs/meshopt_decoder.module.js')]);
   const models = new Map();
   for (const job of PORTRAITS.splice(0)) {
     const grp = ['portrait', job.url, job.canvas.width + 'x' + job.canvas.height].join('|'), key = grp + '|' + ver('js/portraits.js');
     if (drawKept(key, job.canvas)) { job.tex.needsUpdate = true; continue; }      // (kept from last time: his model isn't even downloaded)
+    if (keptOnly) { left.push(job); continue; }      // (taken later: main.js)
     try {
       if (!models.has(job.url)) { const ld = new GLTFLoader(); ld.setMeshoptDecoder(MeshoptDecoder); models.set(job.url, ld.loadAsync(job.url)); }
       const gl = await models.get(job.url), model = gl.scene, scene = new THREE.Scene();
@@ -320,5 +326,6 @@ async function paintPortraits(renderer) {
       scene.remove(model);
     } catch (e) { console.warn('portrait: kept the painted one', job.url, e); }
   }
+  PORTRAITS.push(...left);
   for (const m of models.values()) { try { const gl = await m; gl.scene.traverse(o => { if (o.isMesh) { o.geometry.dispose(); for (const mt of [].concat(o.material)) { for (const k in mt) if (mt[k] && mt[k].isTexture) mt[k].dispose(); mt.dispose(); } } }); } catch (e) {} }
 }

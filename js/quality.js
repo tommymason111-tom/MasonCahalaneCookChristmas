@@ -205,9 +205,12 @@ export function subdividePN(geo, curve = 0.75) {
 // triangles is made: the points, their texture positions and bone weights are the original model's, shared.
 // (FASTER LOADING: the lighter copy's triangles are kept on the device after the first time (piccache.js), keyed by the
 // model's shape and this file: the next load just reads them back instead of simplifying everyone again)
-const shapeFp = (geo) => { const p = geo.attributes.position, n = p.count; let h = n | 0; const step = Math.max(1, Math.floor(n / 512));
-  for (let i = 0; i < n; i += step) h = (Math.imul(h, 31) + Math.round(p.getX(i) * 1e4) + Math.round(p.getY(i) * 1e4) * 7 + Math.round(p.getZ(i) * 1e4) * 13) | 0;
-  return n + ':' + h + ':' + geo.index.count; };
+// (the key: every point and every triangle of the shape (a triangle turned the other way round changes it, though the
+// counts don't), and the code that makes the shape (ragdoll.js, the family's marks): any change makes it afresh)
+const shapeFp = (geo) => { const p = geo.attributes.position.array, ix = geo.index.array; let h = 2166136261 | 0, k = 0x9e3779b9 | 0;
+  for (let i = 0; i < p.length; i++) h = Math.imul(h ^ Math.round(p[i] * 1e4), 16777619);
+  for (let i = 0; i < ix.length; i++) k = Math.imul(k ^ ix[i], 16777619);
+  return p.length + ':' + (h >>> 0).toString(36) + ':' + ix.length + ':' + (k >>> 0).toString(36) + ':' + ver('js/ragdoll.js', 'js/xmas/family.js', 'js/squad.js'); };
 function simplifyMesh(geo, share) {
   if (!geo.index) return null;
   try {

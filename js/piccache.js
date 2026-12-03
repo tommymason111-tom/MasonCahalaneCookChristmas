@@ -8,6 +8,7 @@
 //   drawKept(key, canvas)       draw a kept one instead of painting it (false if there isn't one)
 //   keep(key, group, canvas)    keep a freshly painted one (group: what it is, without the fingerprint, so the old one goes)
 //   takeData / keepData         the same for plain data (typed arrays: a lighter copy of someone's shape, quality.js)
+//   getData(key)                a big one read on its own when it's wanted (keys 'fin|...': a person's finished skin, ragdoll.js)
 const DB = 'xm-pics', STORE = 'pics', DBV = 1;
 const OFF = (() => { try { return /[?&]nopiccache/.test(location.search); } catch (e) { return false; } })();
 const IMPORTS = (() => { try { return JSON.parse(document.querySelector('script[type="importmap"]').textContent).imports || {}; } catch (e) { return {}; } })();
@@ -23,11 +24,15 @@ let pre = null;
 export function preload({ skip = [] } = {}) {
   return pre || (pre = (async () => { const t0 = performance.now();
     try { const db = await open(); if (!db) return;
-      const recs = await new Promise((res) => { try { const out = [], rq = db.transaction(STORE, 'readonly').objectStore(STORE).openCursor();
-        rq.onsuccess = () => { const c = rq.result; if (!c) return res(out); out.push([c.key, c.value]); c.continue(); }; rq.onerror = () => res(out); } catch (e) { res([]); } });
+      // (the keys first: big records read on their own when they're wanted (a finished skin: getData) are left where they are)
+      const keys = await new Promise((res) => { try { const out = [], rq = db.transaction(STORE, 'readonly').objectStore(STORE).openKeyCursor();
+        rq.onsuccess = () => { const c = rq.result; if (!c) return res(out); out.push(c.key); c.continue(); }; rq.onerror = () => res(out); } catch (e) { res([]); } });
+      const st = db.transaction(STORE, 'readonly').objectStore(STORE);
+      const recs = await Promise.all(keys.filter(k => !String(k).startsWith('fin|')).map(k => new Promise((res) => { try { const rq = st.get(k); rq.onsuccess = () => res([k, rq.result]); rq.onerror = () => res([k, null]); } catch (e) { res([k, null]); } })));
       await Promise.all(recs.map(async ([key, v]) => { if (!v || !(v.blob || v.data)) return; if (v.group) groups.set(v.group, key); if (skip.some(x => String(key).includes(x))) return;
         if (v.data) { mem.set(key, v.data); stats.n++; return; }
         try { mem.set(key, await createImageBitmap(v.blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); stats.n++; } catch (e) {} }));
+      for (const k of keys) if (String(k).startsWith('fin|')) { const g = String(k).split('|').slice(0, 2).join('|'); groups.set(g, k); }
     } catch (e) {}
     stats.loadMs = Math.round(performance.now() - t0); })());
 }
@@ -60,5 +65,9 @@ function put(key, group, rec) { open().then((db) => { if (!db) return; try {
   if (old && old !== key) st.delete(old); if (group) groups.set(group, key); st.put(rec, key); stats.kept++;
 } catch (e) {} }); }
 export function keepData(key, group, data) { if (!OFF) put(key, group, { data, group, t: Date.now() }); }
+// one big record read when it's wanted (not unpacked by preload: keys starting 'fin|', a person's finished skin, ragdoll.js)
+export async function getData(key) { try { const db = await open(); if (!db) return null;
+  return await new Promise((res) => { try { const rq = db.transaction(STORE, 'readonly').objectStore(STORE).get(key); rq.onsuccess = () => res(rq.result ? rq.result.data || null : null); rq.onerror = () => res(null); } catch (e) { res(null); } });
+} catch (e) { return null; } }
 // pictures unpacked but never asked for this time (another house's, an old one): let go of their memory once loading's done
 export function release() { for (const b of mem.values()) try { b.close && b.close(); } catch (e) {} mem.clear(); }

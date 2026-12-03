@@ -10,7 +10,7 @@ import { Player } from '../player.js';
 import { initAudio, sfx, setListener, setAmbience, setMuted } from '../audio.js';
 import { createPhysics } from '../physics.js';
 import { setupTouch } from '../touch.js';
-import { fetchModel, FLOOR } from '../ragdoll.js';
+import { fetchModel, FLOOR, Ragdoll } from '../ragdoll.js';
 import { SQUAD, SquadMember } from '../squad.js';
 import { mergeMaterialGroups, atlasSigns } from '../perf.js';
 import * as quality from '../quality.js';
@@ -57,7 +57,7 @@ window.__ls && window.__ls('family');
 const MODEL_URLS = FAMILY_IDS.filter(id => id !== ME).map(id => FAMILY[id].model);
 let modelsIn = 0;
 const MODEL_LOAD = Promise.allSettled(MODEL_URLS.map(u => fetchModel(u).finally(() => lp(4 + 46 * (++modelsIn / MODEL_URLS.length)))));      // (4 -> 50%: each person's model downloaded)
-await Promise.race([MODEL_LOAD, new Promise(r => setTimeout(r, 25000))]);
+// (GET IN SOONER: the house doesn't wait for the family's downloads: they carry on, and everyone arrives once you're in)
 PM('models-in');
 window.__ls && window.__ls('house');
 await breathe();
@@ -134,33 +134,26 @@ const gameStub = { running: true };
 const spots0 = (room.tommySpots || []).slice(), inside = room.indoors && room.nav ? room.nav.sampleSpots(240).filter(s => room.indoors(s.x, s.y)) : [];
 const spots = (SEL.mode === 'fling' ? spots0 : inside.length >= 4 ? inside : spots0).sort(() => Math.random() - 0.5);      // (everyone starts in the house: it's cold out)
 lp(66); await breathe();      // (the house is built)
-PM('family');
+// GET IN SOONER: you're let into the house as soon as it's built and you're in it. The family come in once you're there, one
+// at a time (whoever the game needs first: Nan in Feed Nan, Lisa (and Teddy) next), each skinned a little each frame and
+// stood somewhere you're not looking: bringIn() below, after the loading screen
 const CAST_IDS = FAMILY_IDS.filter(id => id !== ME);
-for (let i = 0; i < CAST_IDS.length; i++) { const id = CAST_IDS[i];
-  PM('skin-' + id);
-  const s = spots[i % Math.max(1, spots.length)] || { x: room.start.x + i * 0.6, y: room.start.z - 2 };
-  const c = new SquadMember(scene, room, physics, id, [s.x, s.y, Math.random() * 6], gameStub);
-  c.fam = FAMILY[id];
-  // (they react to whoever's hitting them: you)
-  const hb = HIT_BY[id] && HIT_BY[id][ME]; if (hb && hb.length) { c.banks = { ...c.banks, hit: hb.concat(c.banks.hit || []).slice(0, hb.length + 1), slap: hb }; }
-  cast.push(c);
-  // (each person's model is skinned onto their skeleton: a moment each. The bar moves on as each arrives)
-  for (let t = 0; t < 40 && !c.rag.modelLoaded; t++) await breathe();
-  lp(66 + 22 * (i + 1) / CAST_IDS.length); await breathe();
-}
-PM('games');
+const ORDER = CAST_IDS.slice().sort((x, y) => rank(x) - rank(y));
+function rank(id) { return (SEL.mode === 'hangry' && id === 'joan' ? -10 : 0) + (id === 'lisa' ? -5 : 0) + (id === 'joan' ? -4 : 0); }
+const pending = new Set(ORDER);      // (not here yet)
 // everyone casts a shadow in the sun at both houses (Tewkes already did; Sandy Bay too now, on HIGH / ULTRA: the Quest keeps
 // its budget there). Where it's on in the Quest, quality.js only lets those near you cast one
-if (room.shadows && (SEL.place !== 'sandybay' || quality.postOn())) for (const c of cast) c.rag.group.traverse(o => { if (o.isSkinnedMesh || (o.isMesh && o.parent && o.parent.isBone)) { o.castShadow = true; o.userData.shad = true; } });
-// the family photos on the walls, taken of the family themselves (portraits.js): done here, on the loading screen, with
-// everyone's own skinned body borrowed for a moment (so nobody's skinned twice), not in the first seconds of play
+const shadowOn = (c) => { if (room.shadows && (SEL.place !== 'sandybay' || quality.postOn())) c.rag.group.traverse(o => { if (o.isSkinnedMesh || (o.isMesh && o.parent && o.parent.isBone)) { o.castShadow = true; o.userData.shad = true; } }); };
+// the family photos on the walls: the ones kept from last time go straight up (piccache.js); any still to take are taken
+// once everyone's here (portraits.js: a little photo shoot of each)
 PM('photos');
-if (room.familyPhotos) try { const { paintPhotos } = await import('../portraits.js'); const rags = {}; for (const c of cast) if (c.rag.modelLoaded) rags[FAMILY[c.id].model] = c.rag;
-  await paintPhotos(renderer, room.familyPhotos, { rags, pause: () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))) }); } catch (e) { console.warn('photos', e); }
+let photosLeft = [];
+if (room.familyPhotos) try { const { paintPhotos } = await import('../portraits.js');
+  photosLeft = await paintPhotos(renderer, room.familyPhotos, { keptOnly: true }) || []; } catch (e) { console.warn('photos', e); }
 lp(92);
 const who = (id) => cast.find(c => c.id === id) || null;
 // name tags over everyone's heads, edged in their team's colour (hidden while they're talking: the bubble has the name)
-for (const c of cast) {
+function makeTag(c) {
   const f = FAMILY[c.id], cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; const g = cv.getContext('2d');
   const col = f.team === 'host' ? '#e6b422' : TEAMS[f.team].color;
   g.font = '900 34px Arial Black, Arial'; const w = Math.min(244, g.measureText(f.name).width + 40);
@@ -168,7 +161,7 @@ for (const c of cast) {
   g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(f.name, 128, 33);
   const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
   const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false })); tag.scale.set(0.42, 0.105, 1); tag.renderOrder = 11; tag.userData.live = true;
-  scene.add(tag); c.tag = tag;
+  tag.visible = false; scene.add(tag); c.tag = tag;
 }
 const _tp = new THREE.Vector3();
 function placeTags() { for (const c of cast) { if (!c.tag) continue; c.headPos(_tp); const d = _tp.distanceTo(player.head); c.tag.visible = !!c.rag.mesh && !c.bubble.visible && d < 9 && d > 0.6; c.tag.position.set(_tp.x, _tp.y + 0.27, _tp.z); } }
@@ -213,6 +206,8 @@ else if (SEL.mode === 'fling') mode = new Fling(game);
 hud.setMode(SEL.mode);
 // Teddy, the Cahalanes' poodle: by Lisa, in every house and every game (teddy.js)
 let teddy = null; try { teddy = new Teddy(game); } catch (e) { console.warn('teddy', e); }
+// (Lisa's not here yet (bringIn, below): Teddy waits at the far end of the house from you, not at your feet)
+if (teddy && !who('lisa')) try { const far = (inside.length ? inside : spots0).slice().sort((p, q) => Math.hypot(q.x - room.start.x, q.y - room.start.z) - Math.hypot(p.x - room.start.x, p.y - room.start.z))[0]; if (far) teddy.place(far.x, far.y); } catch (e) {}
 game.teddy = teddy;
 let life = null; try { life = new Life(game); } catch (e) { console.warn('life', e); }
 let loose = null; try { loose = new Loose(game); } catch (e) { console.warn('loose', e); }
@@ -232,10 +227,7 @@ game.carrier = carrier;
 player.grabExtra = (h) => !!(loose && SEL.mode !== 'fling' && loose.grabVR(h)); player.releaseExtra = (h) => loose && loose.releaseVR(h);
 game.life = life;
 window.XM = { loadTimes: () => window.__xmLoadTimes(), pics: piccache.stats, look, THREE, game, mode, cast, player, room, scene, renderer, camera, items, teddy, sim: (dt) => frame(dt) };
-PM('details'); let details = null; try { details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); }
-// ...and built here, a slice at a time while the loading screen keeps moving (they used to be built in the first seconds of
-// play, a few milliseconds every frame, and each new batch of them made the graphics chip stop to build its shaders)
-if (details && details.buildAsync) try { await details.buildAsync(28, () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))), (k) => lp(92 + 5 * k)); } catch (e) { console.warn('details build', e); }
+let details = null;      // (the little details: built once everyone's here, a few milliseconds a frame while you play: bringIn() below)
 
 // Michael has a sit down now and then (Free Roam, Feed Nan): a free seat in the lounge (not Nan's), his stick leant on it
 const sitter = { t: 30 + Math.random() * 25, seat: null, sat: 0, for: 30 };
@@ -509,7 +501,7 @@ function startFlat() {
   touch.show(true); touch.setZoomAvailable(SEL.mode !== 'fling', false);
   document.body.classList.toggle('ui-fling', SEL.mode === 'fling');      // (Fling the Family: just GRAB / THROW, JUMP and SPRINT)
   hud.show(true);
-  mode && mode.start && mode.start();
+  startMode();
 }
 
 // ---------------- VR ----------------
@@ -531,7 +523,7 @@ let vrFirst = false;
       await renderer.xr.setSession(session); PM('vr-session');
       if (player.flatMode) { player.flatDrop(); player.flatMode = false; if (player.flatGrip) player.flatGrip.visible = false; touch.show(false); }
       document.body.classList.add('in-vr', 'playing');
-      hud.show(true); mode && mode.start && !mode.started && mode.start();
+      hud.show(true); startMode();
     } catch (err) { hud.toast('Could not start VR: ' + err.message, 4); session = null; }
   });
 })();
@@ -606,6 +598,19 @@ await (async () => {
   // (the reflections in the oven glass and the TV (details): their little cube maps taken now, every shader they need built)
   PM('warm-refl'); for (const f of game.afterWarm.splice(0)) try { f(); } catch (e) { console.warn('warm: reflections', e); }
   game.afterWarm = null;
+  // (GET IN SOONER: the house drawn a batch at a time, behind the loading screen, everything in it whether it's in view or
+  // not, so each batch's shapes go up to the graphics chip and every way of drawing it is ready (the sun's shadow too), a
+  // frame for the loading screen between batches, instead of all of it at once in the first frame)
+  PM('warm-geo'); try {
+    const kids = scene.children.slice(), lit = new Set(kids.filter(o => { let l = false; o.traverse(x => { if (x.isLight) l = true; }); return l; })), was = new Map(kids.map(o => [o, o.visible]));
+    const plain = kids.filter(o => !lit.has(o) && o.visible); let t0 = performance.now();
+    for (let i = 0; i < plain.length; i += 6) { const batch = new Set(plain.slice(i, i + 6)), culled = [];
+      for (const o of plain) o.visible = batch.has(o);
+      for (const o of batch) o.traverse(x => { if (x.frustumCulled) { x.frustumCulled = false; culled.push(x); } });
+      renderer.render(scene, camera);
+      for (const x of culled) x.frustumCulled = true;
+      if (performance.now() - t0 > 30) { for (const [o, v] of was) o.visible = v; await yieldF(); t0 = performance.now(); } }
+    for (const [o, v] of was) o.visible = v; } catch (e) { console.warn('warm: batches', e); }
   PM('warm-frame'); try { look.setEnabled(quality.postOn()); look.render(scene, camera); } catch (e) { console.warn('warm: frame', e); }
   lp(99); await yieldF();
 })();
@@ -655,6 +660,7 @@ function windTick(dt) {
   _tn.k = nk; updateWind(dt, { draught, nudge: tr ? _tn : null });
 }
 function frame(simDt) {
+  if (frameWaiters.length) { const w = frameWaiters.splice(0); setTimeout(() => { for (const f of w) f(); }, 0); }      // (bringIn's steps: one a frame, just after it)
   const dt = (simDt ?? Math.min(clock.getDelta(), 0.05)) * (window.__timeScale || 1);      // (developer mode's slow motion)
   carols.update();
   const xr = renderer.xr.isPresenting;
@@ -705,6 +711,7 @@ function frame(simDt) {
   room.update && room.update(dt);
   windTick(dt);
   if (details) details.update(dt);
+  if (detKnown) stageDetails();
   setListener(player.head, player.fwd, _b.set(0, 1, 0).applyQuaternion(camera.getWorldQuaternion(_q)));
   if (player.flatMode && (++uiTick % 3 === 0 || simDt != null)) updateTouchUI();      // (the buttons' labels and states: ten-odd times a second is plenty)
   hud.update(dt, mode);
@@ -712,6 +719,79 @@ function frame(simDt) {
   if (simDt == null) look.render(scene, camera);
 }
 renderer.setAnimationLoop(() => { try { frame(); } catch (e) { console.error('frame', e); } });
+
+// ---------------- the family arrive ----------------
+// GET IN SOONER: once you're in, everyone comes in one at a time, whoever the game needs first first. Each is skinned a step a
+// frame (Ragdoll.pace), their shaders built off to the side (compileAsync, so the headset builds them on its own threads), and
+// they're stood somewhere you can't see (not in view, not right by you). Then the photos still to take (the first time only)
+// and the little details. A game that needs someone (Nan, in Feed Nan) starts its clock once they're here
+const frameWaiters = [];
+let stepAt = 0; const STEPS = [];      // (how long each step took between frames: XM.steps)
+const nextFrame = () => { if (stepAt) { STEPS.push(Math.round(performance.now() - stepAt)); if (STEPS.length > 400) STEPS.shift(); }
+  return new Promise(r => { let done = false; const go = () => { if (done) return; done = true; stepAt = performance.now(); r(); }; frameWaiters.push(go); setTimeout(go, 150); }); };      // (the next frame drawn: or a moment, if none are)
+Ragdoll.pace = nextFrame;
+const _fr = new THREE.Frustum(), _pm = new THREE.Matrix4(), _sph = new THREE.Sphere(), _cp = new THREE.Vector3();
+const viewCam = () => renderer.xr.isPresenting ? renderer.xr.getCamera() : player.flatMode ? camera : menuCam;
+function unseen(x, z) { const cam = viewCam(); cam.updateMatrixWorld(); _pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); _fr.setFromProjectionMatrix(_pm);
+  const y = room.floorAt ? room.floorAt(x, z) || 0 : 0; _sph.center.set(x, y + 0.9, z); _sph.radius = 1.1; cam.getWorldPosition(_cp);
+  const d = Math.hypot(_cp.x - x, _cp.z - z); return d > 14 || (d > 2.5 && !_fr.intersectsSphere(_sph)); }
+function freeSpot() { const list = (SEL.mode === 'fling' ? spots0 : inside.length >= 4 ? inside : spots0).slice().sort(() => Math.random() - 0.5);
+  const clear = (s) => !cast.some(c => Math.hypot(c.rag.root.x - s.x, c.rag.root.z - s.y) < 0.8) && Math.hypot(player.head.x - s.x, player.head.z - s.y) > 1.5;
+  return list.find(s => clear(s) && unseen(s.x, s.y)) || list.find(s => unseen(s.x, s.y)) || list[0] || { x: room.start.x, y: room.start.z - 2 }; }
+const stage = new THREE.Scene();
+// (the details, while they're being built: whatever a slice of building adds to the house waits off to the side, out of
+// sight, while its shaders are built (compileAsync), then goes in: so nothing new stops a frame to build its shaders)
+let detKnown = null, detHeld = [], detBusy = false;
+function stageDetails() {
+  for (const o of scene.children) if (!detKnown.has(o)) { detKnown.add(o); if (!o.isLight && !o.isCamera && !(o.userData && o.userData.live)) detHeld.push(o); }
+  if (detHeld.length && !detBusy) { detBusy = true; const batch = detHeld.splice(0, 1);      // (one thing at a time: a browser that can't build shaders on its own threads waits for each in turn, a short stop each)
+    for (const o of batch) { scene.remove(o); stage.add(o); }
+    const vis = batch.map(o => o.visible); for (const o of batch) o.visible = true;
+    const p = renderer.compileAsync(stage, camera, scene); batch.forEach((o, i) => { o.visible = vis[i]; });      // (the shaders are listed straight away: then they're left to build)
+    p.catch(() => {}).then(() => { for (const o of batch) { if (o.parent === stage) { stage.remove(o); scene.add(o); } } detBusy = false; }); }
+  if (details && details.ready && !detHeld.length && !detBusy) detKnown = null;
+}
+async function arrive(id) {
+  const s0 = freeSpot();
+  const c = new SquadMember(scene, room, physics, id, [s0.x, s0.y, Math.random() * 6], gameStub);
+  c.fam = FAMILY[id];
+  // (they react to whoever's hitting them: you)
+  const hb = HIT_BY[id] && HIT_BY[id][ME]; if (hb && hb.length) { c.banks = { ...c.banks, hit: hb.concat(c.banks.hit || []).slice(0, hb.length + 1), slap: hb }; }
+  const held = [c.prop, c.stick && c.stick.mesh].filter(Boolean); c.rag.group.visible = false; for (const o of held) o.visible = false;
+  for (let t = 0; !c.rag.mesh && t < 2400; t++) await nextFrame();      // (their model downloaded and skinned)
+  shadowOn(c);
+  scene.remove(c.rag.group); stage.add(c.rag.group); c.rag.group.visible = true;
+  try { await renderer.compileAsync(stage, camera, scene); } catch (e) {}
+  stage.remove(c.rag.group); scene.add(c.rag.group);
+  const s = freeSpot(); c.rag.placeAt(s.x, s.y, Math.random() * 6); try { c.rag.sync(); } catch (e) {}
+  makeTag(c); for (const o of held) o.visible = true;
+  cast.push(c); pending.delete(id);
+  if (player.cast !== cast && !player.cast.includes(c)) player.cast.push(c);      // (Feed Nan keeps its own list of who you can grab)
+  if (life) try { life.attach(c); } catch (e) { console.warn('life attach', e); }
+  if (mode && mode.join) try { mode.join(c); } catch (e) { console.warn('join', e); }
+  if (wantStart) startMode();
+}
+let wantStart = false;
+function startMode() {
+  if (!mode || !mode.start || mode.started) return;
+  const need = SEL.mode === 'hangry' ? !pending.has('joan') : SEL.mode === 'fling' ? cast.length > 0 : true;
+  if (need) { wantStart = false; mode.start(); return; }
+  if (!wantStart) hud.toast(SEL.mode === 'hangry' ? "🍫 Nan's just coming in…" : '👪 The family are just coming in…', 3);
+  wantStart = true;
+}
+XM.pending = pending; game.pending = pending; XM.steps = STEPS;
+(async () => {
+  await nextFrame();
+  PM('family');
+  for (const id of ORDER) { PM('in-' + id); try { await arrive(id); } catch (e) { console.warn('arrive ' + id, e); pending.delete(id); } }
+  if (wantStart) startMode();
+  PM('photos-late');
+  if (room.familyPhotos) try { const { paintPhotos } = await import('../portraits.js'); await paintPhotos(renderer, photosLeft, { pause: nextFrame }); } catch (e) { console.warn('photos', e); }
+  PM('details');
+  detKnown = new Set(scene.children);
+  try { details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); }      // (then built a few milliseconds a frame: details.update)
+  PM('all-in'); XM.allIn = true;
+})();
 // developer mode (settings cog -> DEVELOPER MODE -> the code -> a house): the test panel (devmode.js)
 { let dev = false; try { dev = sessionStorage.getItem('xm_dev') === '1' && localStorage.getItem('xm_dev_locked') !== '1'; } catch (e) {}
   if (dev) import('./devmode.js').then(m => m.startDev(window.XM)).catch(e => console.warn('dev', e)); }

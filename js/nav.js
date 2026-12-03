@@ -11,9 +11,16 @@ export class NavGrid {
     this.free = new Uint8Array(this.nx * this.nz);
     for (let j = 0; j < this.nz; j++) for (let i = 0; i < this.nx; i++) {
       const x = this.x0 + (i + 0.5) * cell, z = this.z0 + (j + 0.5) * cell;
-      let ok = x > b.x0 + pad && x < b.x1 - pad && z > b.z0 + pad && z < b.z1 - pad;
-      if (ok) for (const k of room.blockers) if (x > k.x0 - pad && x < k.x1 + pad && z > k.z0 - pad && z < k.z1 + pad) { ok = false; break; }
-      this.free[j * this.nx + i] = ok ? 1 : 0;
+      this.free[j * this.nx + i] = x > b.x0 + pad && x < b.x1 - pad && z > b.z0 + pad && z < b.z1 - pad ? 1 : 0;
+    }
+    // (FASTER LOADING: each blocker marks just the cells round it, by the very same test, instead of every cell testing every
+    // blocker: the same grid, a fraction of the time (it was most of a second of the house's build on a headset))
+    const nx = this.nx, nz = this.nz, free = this.free;
+    for (const k of room.blockers) {
+      const i0 = Math.max(0, Math.floor((k.x0 - pad - this.x0) / cell - 0.5) - 1), i1 = Math.min(nx - 1, Math.ceil((k.x1 + pad - this.x0) / cell - 0.5) + 1);
+      const j0 = Math.max(0, Math.floor((k.z0 - pad - this.z0) / cell - 0.5) - 1), j1 = Math.min(nz - 1, Math.ceil((k.z1 + pad - this.z0) / cell - 0.5) + 1);
+      for (let j = j0; j <= j1; j++) { const z = this.z0 + (j + 0.5) * cell; if (!(z > k.z0 - pad && z < k.z1 + pad)) continue;
+        for (let i = i0; i <= i1; i++) { const q = j * nx + i; if (!free[q]) continue; const x = this.x0 + (i + 0.5) * cell; if (x > k.x0 - pad && x < k.x1 + pad) free[q] = 0; } }
     }
   }
   idx(x, z) {
