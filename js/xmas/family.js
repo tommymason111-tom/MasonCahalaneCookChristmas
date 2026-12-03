@@ -69,7 +69,7 @@ export const FAMILY = {
   karen: {
     name: 'Karen', role: "Joan's daughter · Tommy and Charli's mum", team: 'mason', color: '#a8325a', voicePitch: 1.05, emoji: '🍷',
     lowArms: true,      // (no arm right up over the head: squad.js capArms)
-    model: './assets/family/karen.glb', modelBody: { h: H.karen, fit: true, armFix: true, smooth: 3, bind: bindFromMarks(H.karen, { sh: [0.109, 0.814, 0], el: [0.122, 0.825, 0.142], ha: [0.140, 0.857, 0.262] }) },
+    model: './assets/family/karen.glb', modelBody: { h: H.karen, fit: true, doubleSide: true, armFix: true, smooth: 3, bind: bindFromMarks(H.karen, { sh: [0.109, 0.814, 0], el: [0.122, 0.825, 0.142], ha: [0.140, 0.857, 0.262] }) },
     blurb: "Lisa's sister and Joan's daughter. Very, very tidy: coasters, cushions, a wipe for everything. Cleans for people as her job, then comes home and cleans her own.",
     banks: {
       greet: ['Happy Christmas, Mum! Lisa, you\'re early. You\'re never early.', "Hello, hello! Paul, take the coats. PAUL."],
@@ -98,7 +98,7 @@ export const FAMILY = {
   },
   lisa: {
     name: 'Lisa', role: "Joan's daughter · Karen's sister · works at Asda", team: 'cahalane', color: '#2f8a4a', voicePitch: 1.1, emoji: '🛒',
-    model: './assets/family/lisa.glb', modelBody: { h: H.lisa, fit: true, smooth: 4, wideStance: true, softShoulders: true, neckR: 0.09, skirt: 0.005, bind: bindFromMarks(H.lisa, { sh: [0.125, 0.797, -0.02], el: [0.276, 0.800, -0.033], ha: [0.500, 0.813, -0.047] }, { girth: 1.2, hipX: 0.06, kneeX: 0.12, ankX: 0.2, neckY: 0.85 }) },      // (her scan: T-pose, feet apart, long dress)
+    model: './assets/family/lisa.glb', modelBody: { h: H.lisa, fit: true, smooth: 4, wideStance: true, softShoulders: true, neckR: 0.09, skirt: 0.005, rigidFeet: true, bind: bindFromMarks(H.lisa, { sh: [0.125, 0.797, -0.02], el: [0.276, 0.800, -0.033], ha: [0.500, 0.813, -0.047] }, { girth: 1.2, hipX: 0.06, kneeX: 0.12, ankX: 0.2, neckY: 0.85 }) },      // (her scan: T-pose, feet apart, long dress)
     blurb: "Works at Asda. Looks after Michael, who annoys her. Obsessed with Teddy the poodle: always worried he's gone missing, kisses him, shares her dinner and her drink with him.",
     banks: {
       greet: ['Merry Christmas, Mum! I\'ve brought the stuff from Asda. Michael, carry the bags. Michael. MICHAEL.', 'Karen! You\'re LATE. Oh, we\'re early. Still.'],
