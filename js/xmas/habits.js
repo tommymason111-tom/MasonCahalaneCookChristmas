@@ -52,7 +52,7 @@ function makeProp(kind) {
 export const HABITS = {
   // EVERYONE
   sip: { dur: 7, sit: true, prop: 'mug', pose(c, r, u, e, t, h) { const up = band(u, 0.35, 0.55, 0.1); h.tilt = band(u, 0.4, 0.52, 0.06) * e;
-    aimMix(r, 'uArmR', -0.15, -1 + 0.8 * up, 0.3 + 0.7 * up, e); aimMix(r, 'lArmR', -0.05 + 0.45 * up, 0.15 + 0.85 * up, 1 - 1.3 * up, e); c.headExtra = { yaw: 0, pitch: -0.18 * up * e }; } },
+    aimMix(r, 'uArmR', -0.15, -1 + 0.8 * up, 0.3 + 0.7 * up, e); aimMix(r, 'lArmR', -0.05 + 0.45 * up, 0.15 + 0.85 * up, 1 - 1.3 * up, e); c.headExtra = { yaw: 0, pitch: -0.32 * up * e }; } },
   laugh: { dur: 2.6, sit: true, pose(c, r, u, e, t) { const s = Math.sin(t * 23) * 0.035 * e, k = band(u, 0.05, 0.9);
     chestTurn(r, _X, (-0.1 + s) * e * k); chestTurn(r, _Z, s * 0.6); aimMix(r, 'uArmL', 0.2, -1, 0.4, e); aimMix(r, 'lArmL', -0.9, 0.15, 0.5, e * k);
     c.headExtra = { yaw: 0, pitch: (-0.25 + Math.sin(t * 20) * 0.05) * e * k }; } },
