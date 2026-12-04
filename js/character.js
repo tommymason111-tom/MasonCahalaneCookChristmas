@@ -6,7 +6,6 @@ import * as THREE from 'three';
 import { nearBlockers, NEAR_SAFE } from './perf.js';
 import { Ragdoll } from './ragdoll.js';
 import { Gait, netFeet } from './gait.js';
-import { Motion, spring } from './motion.js';      // (the twelve principles' live layer: follow-through, anticipation, breathing, squash: motion.js)
 import { canvasTex, fitText, roundRect, blobTex } from './textures.js';
 import { Dialogue, BANKS } from './dialogue.js';
 import { sfx, babble } from './audio.js';
@@ -46,7 +45,6 @@ export class Character {
     this.dialogue = new Dialogue();
     this.banks = cfg.banks || {};
     this.rag = new Ragdoll(scene, physics, cfg.body || {});
-    this.motion = cfg.motion === false ? null : new Motion(this);      // (cfg.motion false: no live layer)
     Character.ALL.add(this);
     this.koMul = cfg.koMul || 1;
 
@@ -303,24 +301,19 @@ export class Character {
     if (_v.lengthSq() < 1e-6) _v.set(0, 0, -1);
     _v.normalize().applyAxisAngle(_v2.set(0, 1, 0), -this.rag.yaw);     // into their own frame
     this.flinchDir = { x: _v.x, z: _v.z, amount, t: 0 };
-    // (with the live layer: a spring kicked by the hit, so the recoil snaps away, overshoots back past upright a little and
-    // settles (FOLLOW-THROUGH), a touch bigger for the livelier ones (EXAGGERATION, motion.js TEMPO.ex), with a hunch of the
-    // shoulders (SQUASH, volume kept))
-    if (this.motion) { this.flinchDir.s = new Float32Array([0, 17.3 * this.motion.T.ex]); this.motion.kick(0.35 * amount); }
   }
   applyFlinch(dt) {
     const f = this.flinchDir;
     if (!f) return;
     f.t += dt;
-    let k;
-    if (f.s) { k = spring(f.s, 0, 11, 0.35, dt); if (f.t > 1.2) { this.flinchDir = null; return; } }      // (peak ~0.12 s, a ~30% rebound, settled by ~0.8 s)
-    else { k = f.t < 0.12 ? f.t / 0.12 : Math.max(0, 1 - (f.t - 0.12) / 0.45); if (k <= 0 && f.t > 0.2) { this.flinchDir = null; return; } }
+    const k = f.t < 0.12 ? f.t / 0.12 : Math.max(0, 1 - (f.t - 0.12) / 0.45);
+    if (k <= 0 && f.t > 0.2) { this.flinchDir = null; return; }
     const a = 0.35 * f.amount * k;
     // lean away from the hit: rotate about the axis perpendicular to it
     _q.setFromAxisAngle(_v.set(f.z, 0, -f.x).normalize(), a);
     this.rag.pose.chest.premultiply(_q);
     this.rag.pose.head.premultiply(_q).premultiply(_q);
-    const kb = Math.max(0, k); this.rag.root.x += f.x * 0.25 * dt * kb * 6; this.rag.root.z += f.z * 0.25 * dt * kb * 6;   // step back a touch
+    this.rag.root.x += f.x * 0.25 * dt * k * 6; this.rag.root.z += f.z * 0.25 * dt * k * 6;   // step back a touch
   }
 
   // ---------------- poses (target directions in their own frame, +Z = forward) ----------------
@@ -329,28 +322,17 @@ export class Character {
   setIdlePose(t) {
     const r = this.rag; if (this.idPhase == null) { let h = 7; for (const ch of String(this.id || 'x')) h = (h * 31 + ch.charCodeAt(0)) >>> 0; this.idPhase = (h % 628) / 100; this.idRate = 0.86 + ((h >>> 9) % 29) / 100; }
     const ph = this.idPhase, rt = t * this.idRate;      // (everyone's own rhythm: nobody breathes or shifts their weight in step with anyone else)
-    // (the breath is motion.js's when there's a live layer: an in-and-out wave with the ribcage widening)
-    const M = this.motion, A = M ? M.asym : null, breathe = M ? 0 : Math.sin(rt * 1.55 + ph) * 0.016, sway = Math.sin(rt * 0.7 + ph) * 0.025;
-    // which leg the weight's on (-1..1), held, then swapped: eased over (slow in, slow out), never a linear slide
-    const w = Math.sin(rt * 0.33 + ph), wa = Math.min(1, Math.abs(w) * 2.2), shift = Math.sign(w) * wa * wa * (3 - 2 * wa);
-    // NO TWINS (solid posing): each arm drifts on its own slow sway, and each person has one arm a touch further forward
-    // and one elbow a touch more bent (motion.js asym), so the two sides are never a mirror image
-    const sw2 = M ? -0.6 * sway + Math.sin(rt * 0.57 + ph + 1.9) * 0.02 : -sway, fw = A ? A.fwd : 0, eb = A ? A.elb : 0;
-    r.aim('uArmL', 0.1 + shift * 0.02, -1, 0.02 + sway + fw); r.aim('lArmL', 0.05, -1, 0.16 + sway * 0.6 + fw + eb);
-    r.aim('uArmR', -0.1 + shift * 0.02, -1, 0.02 + sw2 - fw); r.aim('lArmR', -0.05, -1, 0.16 + sw2 * 0.6 - fw - eb);
-    // CONTRAPPOSTO: the weight on one leg: the hips drop on the free side and sit over the standing foot (gait.js), the
-    // shoulders tilt the other way (~3 deg), the chest turns a touch toward the free leg, and the head tilts back toward
-    // level (an S through the body, not a stack of blocks)
-    const ct = M ? 0.05 : 0.035;
-    _q.setFromAxisAngle(_v.set(0, 0, 1), shift * ct); r.pose.chest.setFromAxisAngle(_v.set(1, 0, 0), breathe).premultiply(_q);
-    if (M) r.pose.chest.premultiply(_q.setFromAxisAngle(_v.set(0, 1, 0), -shift * 0.03));
-    this.contraRoll = M ? -shift * 0.03 : 0;
+    const breathe = Math.sin(rt * 1.55 + ph) * 0.016, sway = Math.sin(rt * 0.7 + ph) * 0.025;
+    const w = Math.sin(rt * 0.33 + ph) , shift = Math.sign(w) * Math.min(1, Math.abs(w) * 2.2);     // which leg the weight's on (-1..1), held, then swapped
+    r.aim('uArmL', 0.1 + shift * 0.02, -1, 0.02 + sway); r.aim('lArmL', 0.05, -1, 0.16 + sway * 0.6);
+    r.aim('uArmR', -0.1 + shift * 0.02, -1, 0.02 - sway); r.aim('lArmR', -0.05, -1, 0.16 - sway * 0.6);
+    _q.setFromAxisAngle(_v.set(0, 0, 1), shift * 0.035); r.pose.chest.setFromAxisAngle(_v.set(1, 0, 0), breathe).premultiply(_q);
     // the legs and hips (gait.js): feet planted where they stand, the hip dropping on the relaxed side and the weight over
     // the other foot; still moving (slowing to a stop, being shoved, turning round) they step, and the arms and trunk ease
     // out of the walk
     const g = this.gait || (this.gait = new Gait(this)); g.shift = shift; g.update(null, false);
     // (just stopped: the weight carries on forward a touch and settles back, a little rock over the feet)
-    if (!this.motion && this.stopV > 0.05) { const u = t - this.stopAt; if (u > 1.2 || u < 0) this.stopV = 0; else r.pose.chest.premultiply(_q.setFromAxisAngle(_v.set(1, 0, 0), 0.075 * Math.min(1.4, this.stopV) * Math.exp(-3.5 * u) * Math.sin(u * 8.5))); }
+    if (this.stopV > 0.05) { const u = t - this.stopAt; if (u > 1.2 || u < 0) this.stopV = 0; else r.pose.chest.premultiply(_q.setFromAxisAngle(_v.set(1, 0, 0), 0.075 * Math.min(1.4, this.stopV) * Math.exp(-3.5 * u) * Math.sin(u * 8.5))); }
     if (this.wobble && !this.drunk) { const w = this.wobble, sw = (Math.sin(t * 0.9 + ph) * 0.6 + Math.sin(t * 2.3 + ph) * 0.4) * 0.045 * w;   // (a wobbly stand: never quite still)
       r.pose.chest.premultiply(_q.setFromAxisAngle(_v.set(0, 0, 1), sw)); r.pose.pelvis.premultiply(_q.setFromAxisAngle(_v.set(0, 0, 1), -sw * 0.4)); }
     if (this.drunk) { const sw = Math.sin(t * 1.3 + ph) * 0.09 * this.drunk, sw2 = Math.sin(t * 0.83 + ph) * 0.07 * this.drunk;   // swaying where they stand
@@ -367,7 +349,7 @@ export class Character {
     if (!this.fidgetK) { if (t > (this.fidgetAt ?? (this.fidgetAt = t + this.fidgetT))) { this.fidgetK = ['look', 'scratch', 'watch', 'stretch', 'rub', 'hips', 'fold', 'look', 'nod'][Math.floor(Math.random() * 9)]; this.fidgetS = t; this.fidgetD = 1.8 + Math.random() * 2.2; this.fidgetSide = Math.random() < 0.5 ? -1 : 1; } return; }
     const u = (t - this.fidgetS) / this.fidgetD;
     if (u >= 1) { this.fidgetK = null; this.fidgetAt = t + 4 + Math.random() * 8; this.headExtra = null; return; }
-    const e0 = Math.max(0, Math.min(1, u / 0.18, (1 - u) / 0.18)), e = e0 * e0 * (3 - 2 * e0), s = this.fidgetSide;      // (slow in, slow out)
+    const e = Math.min(1, u / 0.18, (1 - u) / 0.18), s = this.fidgetSide;
     const mixAim = (n, x, y, z) => { const p = r.target ? null : null; r.aim(n, x, y, z); };
     switch (this.fidgetK) {
       case 'look': this.headExtra = { yaw: s * 0.9 * e * Math.sin(Math.min(1, u * 1.4) * Math.PI), pitch: -0.05 * e }; break;
@@ -440,7 +422,7 @@ export class Character {
   }
   // winding up: weight back on the rear leg, the chest turned away, the throwing arm cocked back, the other arm out front aiming
   windupPose() {
-    const r = this.rag, k0 = Math.min(1, this.stateT / 0.35), k = k0 * k0 * (3 - 2 * k0);      // (eased in and out)
+    const r = this.rag, k = Math.min(1, this.stateT / 0.35);
     r.aim('uArmR', -0.3, 0.7, -0.7 * k); r.aim('lArmR', -0.1, 0.75, -0.85 * k);
     r.aim('uArmL', 0.25, 0.05, 1); r.aim('lArmL', 0.1, 0.1, 1);
     r.aim('uLegL', 0.05, -1, 0.3 * k); r.aim('lLegL', 0, -1, 0.25 * k); r.aim('uLegR', -0.03, -1, -0.15 * k); r.aim('lLegR', 0, -1, -0.32 * k);
@@ -449,8 +431,7 @@ export class Character {
   }
   // the throw: stepping into it, hips and chest whipping round, the arm coming through and following through low
   throwPose() {
-    // (fast out of the wind-up, past the release and on down (FOLLOW-THROUGH), easing back a touch to settle)
-    const r = this.rag, u = this.stateT / 0.18, k = u < 1 ? 1 - (1 - u) * (1 - u) * (1 - u) : 1 + 0.12 * Math.sin(Math.PI * Math.min(1, (u - 1) / 1.6));
+    const r = this.rag, k = Math.min(1, this.stateT / 0.18);
     r.aim('uArmR', -0.15 + 0.3 * k, 0.1 - 0.5 * k, 1); r.aim('lArmR', -0.1 + 0.35 * k, -0.2 - 0.5 * k, 1);
     r.aim('uArmL', 0.4, -0.8, -0.2); r.aim('lArmL', 0.2, -0.6, 0.3);
     r.aim('uLegL', 0.05, -1, 0.45); r.aim('lLegL', 0, -1, 0.3); r.aim('uLegR', -0.03, -1, -0.35); r.aim('lLegR', 0, -1, -0.55);
@@ -475,13 +456,13 @@ export class Character {
     this.distToPlayer = _v.length();
     r.moveVel.set(0, 0, 0);
     // gliding the last bit back into their seat / spot (backTo): smooth, never a jump
-    if (this.glide) { const g = this.glide; if (this.down || this.state !== 'idle') this.glide = null; else { g.t += dt; const k = Math.min(1, Math.max(0, g.t / g.dur)), e = k * k * (3 - 2 * k);      // (t < 0: a moment's wait first, e.g. getting up: motion.js)
+    if (this.glide) { const g = this.glide; if (this.down || this.state !== 'idle') this.glide = null; else { g.t += dt; const k = Math.min(1, g.t / g.dur), e = k * k * (3 - 2 * k);
       r.root.x = g.x0 + (g.x - g.x0) * e; r.root.z = g.z0 + (g.z - g.z0) * e; r.yaw = g.y0 + wrapAngle(g.yaw - g.y0) * e; if (k >= 1) this.glide = null; } }
 
     switch (this.state) {
       case 'enter':
         this.setIdlePose(this.t); this.personalityPose(this.t);
-        this.turnSmooth(this.faceYaw ?? toPlayerYaw, dt, 2);
+        this.turnTo(this.faceYaw ?? toPlayerYaw, dt, 2);
         if (this.stateT > 1.0 + (this.cfg.enterDelay || 0)) { this.say('greet'); this.state = 'idle'; this.stateT = 0; }
         break;
       case 'idle':
@@ -490,12 +471,7 @@ export class Character {
         this.personalityPose(this.t);
         if (this.speakT > 0 && !this.cfg.noTalkPose && !this.busyHands && !this.habit) this.talkPose(this.t);      // (busy with a habit: js/xmas/habits.js)
         { const la = this.lookAt && this.t < (this.lookUntil || 0) ? this.lookAt : null, laYaw = la ? Math.atan2(la.x - pos.x, la.z - pos.z) : null;
-          let want = this.faceYaw ?? (this.distToPlayer < 3.5 || !this.cfg.ownLook ? toPlayerYaw : la && Math.abs(wrapAngle(laYaw - r.yaw)) > 1.1 ? laYaw : r.yaw);
-          // STAGING: someone talking with you near enough to hear faces you; talking in a group they "cheat out" a quarter
-          // of the way toward you, as actors open up to the audience (the group stays a group, and you see their faces)
-          if (this.motion && this.speakT > 0 && !this.seated && !this.activity && this.distToPlayer < 6) want = this.faceYaw != null ? want + wrapAngle(toPlayerYaw - want) * 0.25 : toPlayerYaw;
-          const dy = wrapAngle(want - r.yaw); if (Math.abs(dy) > 0.35 && !this.seated && !this.activity) this.turnSteps(dt, dy); this.turnSmooth(want, dt, 3);
-          this._turnLead = this.seated ? 0 : dy; }
+          const want = this.faceYaw ?? (this.distToPlayer < 3.5 || !this.cfg.ownLook ? toPlayerYaw : la && Math.abs(wrapAngle(laYaw - r.yaw)) > 1.1 ? laYaw : r.yaw), dy = wrapAngle(want - r.yaw); if (Math.abs(dy) > 0.35 && !this.seated && !this.activity) this.turnSteps(dt, dy); this.turnTo(want, dt, 3); }
         if (!this.active) break;
         this.nextMove -= dt;
         this.idleTick && this.idleTick(dt, ctx);
@@ -531,14 +507,8 @@ export class Character {
         const sp = (this.walkSpeed || 0.9) * 1.15 * (this.walkMul || 1);   // a touch brisker than a stroll (walkMul: someone who walks slower, e.g. with a stick)
         // (getting going and slowing down take a moment: never from stood to full speed in a frame; facing the wrong way, they
         // turn round first, a step or two on the spot, then set off)
-        // (ANTICIPATION: from stood still, a moment's wind-up first (motion.js): the weight across onto one foot, a little
-        // sink; the feet stay put till it's done)
-        const hold = this.motion && this.motion.holding();
-        const want = hold ? 0 : Math.min(sp, d * 2.5) * THREE.MathUtils.clamp(1 - (turnLeft - 0.7) / 1.3, 0.12, 1), cs = this.curSp || 0;
-        if (this.motion) {      // SLOW IN / SLOW OUT: the speed on a critically damped spring: the push-off builds up (peak ~1.8 m/s^2 to a stroll), never a jolt
-          const ss = this._spS || (this._spS = new Float32Array(2)); if (!(cs > 0)) ss[1] = 0; ss[0] = cs;
-          this.curSp = Math.max(0, spring(ss, want, (want < cs ? 6.5 : 5) * Math.sqrt(this.motion.fk), 1, dt)); }
-        else this.curSp = want > cs ? Math.min(want, cs + dt * 1.9) : Math.max(want, cs - dt * 3.2);
+        const want = Math.min(sp, d * 2.5) * THREE.MathUtils.clamp(1 - (turnLeft - 0.7) / 1.3, 0.12, 1), cs = this.curSp || 0;
+        this.curSp = want > cs ? Math.min(want, cs + dt * 1.9) : Math.max(want, cs - dt * 3.2);
         r.moveVel.copy(_v2).multiplyScalar(this.curSp);
         this.walkPose(dt, r.moveVel.length());
         break;
@@ -603,25 +573,13 @@ export class Character {
       else if (this.distToPlayer < 4) rel = THREE.MathUtils.clamp(wrapAngle(toPlayerYaw - r.yaw), -0.8, 0.8);
       if (this.t > (this.sacAt || 0)) { this.sacAt = this.t + 0.25 + Math.random() * 1.2; this.sacY = (Math.random() - 0.5) * 0.08; this.sacP = (Math.random() - 0.5) * 0.05; }
       this.sacCurY = (this.sacCurY || 0) + ((this.sacY || 0) - (this.sacCurY || 0)) * Math.min(1, dt * 22); this.sacCurP = (this.sacCurP || 0) + ((this.sacP || 0) - (this.sacCurP || 0)) * Math.min(1, dt * 22);
-      const hx = this.headExtra || { yaw: 0, pitch: 0 }, M = this.motion;
-      if (M) {
-        // ANTICIPATION in a turn: the eyes and head go first, then the trunk, then the feet (the head leads by a share of
-        // the turn still to go, and by how fast the body's turning); within what a neck can do
-        if (this.lookOverride == null && !la) rel = THREE.MathUtils.clamp(rel + THREE.MathUtils.clamp(this._turnLead || 0, -0.8, 0.8) * 0.6 + THREE.MathUtils.clamp(M.wy * 0.12, -0.35, 0.35), -1.2, 1.2);
-        // SLOW IN / SLOW OUT: the head on critically damped springs (it sets off and arrives softly, about as quick as before)
-        const hs = this._hdS || (this._hdS = [new Float32Array([this.headYaw || 0, 0]), new Float32Array([this.headPitch || 0, 0])]);
-        hs[0][0] = this.headYaw || 0; hs[1][0] = this.headPitch || 0;
-        this.headYaw = spring(hs[0], rel + hx.yaw, 10 * Math.sqrt(M.fk), 1, dt);
-        // ARCS: a head turning dips a little through the middle of the turn (its path is a curve, not a flat swing)
-        this.headPitch = spring(hs[1], (hx.pitch || 0) + lp + Math.min(0.07, Math.abs(hs[0][1]) * 0.03), 12 * Math.sqrt(M.fk), 1, dt);
-      } else {
-        this.headYaw = (this.headYaw || 0) + (rel + hx.yaw - (this.headYaw || 0)) * Math.min(1, dt * 5);
-        this.headPitch = (this.headPitch || 0) + ((hx.pitch || 0) + lp - (this.headPitch || 0)) * Math.min(1, dt * 6); }
-      this._turnLead = 0;
+      const hx = this.headExtra || { yaw: 0, pitch: 0 };
+      this.headYaw = (this.headYaw || 0) + (rel + hx.yaw - (this.headYaw || 0)) * Math.min(1, dt * 5);
+      this.headPitch = (this.headPitch || 0) + ((hx.pitch || 0) + lp - (this.headPitch || 0)) * Math.min(1, dt * 6);
       r.pose.head.setFromAxisAngle(_v.set(0, 1, 0), this.headYaw + this.sacCurY).multiply(_q.setFromAxisAngle(_v.set(1, 0, 0), this.headPitch + this.sacCurP));
       // (the shoulders go a little way with the head: a look over the shoulder turns the chest too)
       if (!this.seated && r.mode === 'anim' && Math.abs(this.headYaw) > 0.2) r.pose.chest.premultiply(_q.setFromAxisAngle(_v.set(0, 1, 0), (this.headYaw - Math.sign(this.headYaw) * 0.2) * 0.28));
-      this.headRoll = (this.headRoll || 0) + ((hx.roll || 0) + (this.state === 'idle' ? this.contraRoll || 0 : 0) - (this.headRoll || 0)) * Math.min(1, dt * 6);      // (+ the contrapposto's head tilt)
+      this.headRoll = (this.headRoll || 0) + ((hx.roll || 0) - (this.headRoll || 0)) * Math.min(1, dt * 6);
       if (Math.abs(this.headRoll) > 1e-3) r.pose.head.multiply(_q.setFromAxisAngle(_v.set(0, 0, 1), this.headRoll));      // (a head tilt: singing, laughing, an argument)
       if (this.state !== 'idle' && this.state !== 'walk') this.headExtra = null;
       this.applyFlinch(dt);
@@ -629,11 +587,9 @@ export class Character {
     // animated characters walk by moving their feet (root); ragdolls are left to physics
     if (r.mode !== 'ragdoll') {
       r.root.x += r.moveVel.x * dt; r.root.z += r.moveVel.z * dt;
-      if (this.motion) this.motion.pose(dt);      // (follow-through, overlap, anticipation, breathing: motion.js)
       r.animate(dt);
     }
     r.sync();
-    if (this.motion) this.motion.skin();      // (squash and stretch, volume kept, on the bones just placed)
     this.afterUpdate && this.afterUpdate(dt, ctx);
 
     this.fx.position.set(pos.x, 0, pos.z);
@@ -709,21 +665,6 @@ export class Character {
     this.updateStars(this.netRag === 1, head);
   }
   turnTo(yaw, dt, speed) { this.rag.yaw += wrapAngle(yaw - this.rag.yaw) * Math.min(1, dt * speed); }
-  // SLOW IN / SLOW OUT for turning round where they stand: a critically damped spring on the body's heading, so a turn
-  // starts gently and arrives gently (the old turnTo jumped off at full speed). About as quick overall (w = 2.1 x speed)
-  // and never faster than ~3.5 rad/s. Walking keeps turnTo: steering wants an answer this frame
-  turnSmooth(yaw, dt, speed) {
-    if (!this.motion) return this.turnTo(yaw, dt, speed);
-    const r = this.rag, s = this._turnS || (this._turnS = new Float32Array(2)), f = r.frameNo || 0;
-    const m = this._turnM || (this._turnM = new Float32Array(2));
-    if (this._turnF !== f - 1 && this._turnF !== f) { s[1] = 0; m[0] = 0; m[1] = 0; } this._turnF = f;      // (not turned this way last frame: from still)
-    // (two critically damped springs in a row, the heading chasing a target that itself chases the goal: a true S-curve that
-    // leaves with no speed at all; a single implicit spring jumps to over half its top speed in the first frame)
-    const w = 3.4 * speed * Math.sqrt(this.motion.fk), goal = wrapAngle(yaw - r.yaw);
-    spring(m, goal, w, 1, dt);      // (m: where the heading's headed, relative to now)
-    s[0] = 0; spring(s, m[0], w, 1, dt); s[1] = Math.max(-3.5, Math.min(3.5, s[1]));
-    m[0] -= s[0]; r.yaw += s[0];
-  }
 
   yawFromBody() {
     const q = this.rag.parts.pelvis.body.quaternion; _q.set(q.x, q.y, q.z, q.w);
@@ -764,8 +705,7 @@ export class Character {
     this.walkSpeed = speed;
     this.afterWalk = after;
     this.walkGoal = { x, z };
-    if (this.state !== 'walk') { this.walkProbe = null; this.walkT = 0; this.curSp = 0;
-      if (this.motion && this.state === 'idle' && !this.glide && !this.seated && this.rag.mode === 'anim') this.motion.startSetOff(Math.atan2(x - pos.x, z - pos.z)); }
+    if (this.state !== 'walk') { this.walkProbe = null; this.walkT = 0; this.curSp = 0; }
     this.state = 'walk'; this.stateT = 0;
   }
 

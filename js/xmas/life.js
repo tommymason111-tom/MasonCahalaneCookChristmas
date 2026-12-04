@@ -65,7 +65,7 @@ export class Life {
     const L = c.life, s = L && L.seat; if (!s) { c.seated = false; return; }
     let x = s.x + Math.sin(s.yaw) * 0.7, z = s.z + Math.cos(s.yaw) * 0.7; const nav = this.g.room.nav;
     if (nav) { const k = nav.nearestFree(x, z); if (k >= 0) { const p = nav.center(k, _v2); x = p.x; z = p.y; } }
-    c.seated = false; c.faceYaw = null; c.glide = { x0: c.rag.root.x, z0: c.rag.root.z, x, z, y0: c.rag.yaw, yaw: s.yaw, t: c.motion ? -0.26 : 0, dur: 0.9 };      // (ANTICIPATION: the trunk tips forward over the feet before the hips leave the seat: motion.js)
+    c.seated = false; c.faceYaw = null; c.glide = { x0: c.rag.root.x, z0: c.rag.root.z, x, z, y0: c.rag.yaw, yaw: s.yaw, t: 0, dur: 0.9 };
     if (s.who === c) s.who = null;
   }
   // what next? (called when their last thing's run its time, or you've been stood on them a while)
@@ -236,13 +236,7 @@ export class Life {
       o.headPos(_h); if (o.speakT > 0) consider(_h.x, _h.y, _h.z, grp && o.life && o.life.grp === grp ? 1.6 : 1.1, 2, 5);
       else if (grp && o.life && o.life.grp === grp) consider(_h.x, _h.y, _h.z, 0.55 + Math.random() * 0.5, 1, 3); }
     const td = this.g.teddy; if (td && td.speed > 0.9) { td.headPos ? td.headPos(_h) : _h.set(td.x, 0.3, td.z); consider(_h.x, _h.y, _h.z, 1.4, 2, 5); }
-    const ph = this.g.player && this.g.player.head; let atYou = false; if (ph && c.distToPlayer < 3.2) { const b0 = best; consider(ph.x, ph.y, ph.z, 0.7 + (c.speakT > 0 ? 0.6 : 0), 1, 3.2); atYou = best !== b0; }
-    // (EYE CONTACT, NOT A STARE: people hold your eye for a few seconds, then glance away and come back (the equilibrium
-    // of closeness and gaze); a fixed stare from up close is uncomfortable, most of all in a headset)
-    if (atYou) { c.youLookT = (c.youLookT || 0) + (this.t - (c.youLookAt ?? this.t)); c.youLookAt = this.t;
-      if (c.youLookT > 3.5 + Math.random() * 2.5) { c.youLookT = 0; const s = Math.random() < 0.5 ? -1 : 1, a = c.rag.yaw + s * (0.6 + Math.random() * 0.5);
-        best = _lk.set(me.x + Math.sin(a) * 2, ph.y - 0.5 - Math.random() * 0.4, me.z + Math.cos(a) * 2).clone(); pri = 1; } }
-    else { c.youLookT = 0; c.youLookAt = null; }
+    const ph = this.g.player && this.g.player.head; if (ph && c.distToPlayer < 3.2) consider(ph.x, ph.y, ph.z, 0.7 + (c.speakT > 0 ? 0.6 : 0), 1, 3.2);
     if (best) { c.lookAt = best; c.lookUntil = this.t + 1.2 + Math.random() * 1.6; c.lookPri = pri; }
     else if (!(c.lookPri >= 3) || !(c.lookUntil > this.t)) { c.lookAt = null; c.lookPri = 0; }
   }

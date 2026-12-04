@@ -711,22 +711,15 @@ export class Player {
     if (this.jumpY > 0) g.position.y += Math.min(0.03, this.jumpY * 0.08);
     if (this.landK > 0) g.position.y -= 0.04 * this.landK;
     // a pick-up: out at the thing, eased back in with it
-    // (ARCS, docs/animation-principles.md: the hand comes back on a curve, lifting ~3 cm through the middle, not a straight
-    // line; and FOLLOW-THROUGH: it eases past its rest spot by a few millimetres and settles, the weight of what's in it)
     if (this.reachT != null) { this.reachT += dt; const u = Math.min(1, this.reachT / 0.32), e = 1 - (1 - u) * (1 - u) * (1 - u), rp = this.reachP;
       g.position.set(rp.x + (g.position.x - rp.x) * e, rp.y + (g.position.y - rp.y) * e, rp.z + (g.position.z - rp.z) * e); g.rotation.x -= 0.5 * (1 - e);
-      g.position.y += 0.03 * Math.sin(Math.PI * u);
-      if (u >= 1) { this.reachT = null; this.settleT = 0; } }
-    if (this.settleT != null) { this.settleT += dt; const t = this.settleT; g.position.y -= 0.006 * Math.exp(-6 * t) * Math.sin(14 * t); if (t > 0.6) this.settleT = null; }
+      if (u >= 1) this.reachT = null; }
     // a put-down: down and a little forward, then back up empty
     if (this.dropT != null) { this.dropT += dt; const u = Math.min(1, this.dropT / 0.35), s = Math.sin(u * Math.PI); g.position.y -= 0.08 * s; g.position.z -= 0.05 * s; g.rotation.x -= 0.35 * s; if (u >= 1) this.dropT = null; }
     // a throw: back and up (the wind-up), then through, forward and down (as hard as the throw), and back
     if (this.swingT != null) { this.swingT += dt; const t = this.swingT, P = this.swingP || 1;
-      // (ANTICIPATION eased in and out (it used to start at full speed); then the hand goes over the top on an ARC (up
-      // first, then forward and down, an overhand path, not a straight diagonal) and FOLLOWS THROUGH low before coming back)
-      if (t < 0.1) { const u0 = t / 0.1, u = u0 * u0 * (3 - 2 * u0); g.position.z += 0.07 * u; g.position.y += 0.05 * u; g.rotation.x -= 0.6 * u; }
-      else { const u = Math.min(1, (t - 0.1) / 0.32), s = Math.sin(u * Math.PI), back = 1 - Math.min(1, u * 3), over = Math.sin(Math.PI * Math.min(1, u * 2.2)) * (1 - u);
-        g.position.z += 0.07 * back - 0.16 * P * s; g.position.y += 0.05 * back - 0.07 * P * s + 0.035 * P * over; g.rotation.x += -0.6 * back + 0.7 * P * s; if (u >= 1) this.swingT = null; } }
+      if (t < 0.1) { const u = t / 0.1; g.position.z += 0.07 * u; g.position.y += 0.05 * u; g.rotation.x -= 0.6 * u; }
+      else { const u = Math.min(1, (t - 0.1) / 0.32), s = Math.sin(u * Math.PI), back = 1 - Math.min(1, u * 3); g.position.z += 0.07 * back - 0.16 * P * s; g.position.y += 0.05 * back - 0.07 * P * s; g.rotation.x += -0.6 * back + 0.7 * P * s; if (u >= 1) this.swingT = null; } }
   }
 
   // Walking and running on a phone or a computer: the view bobs in time with your steps, on the same stride and cadence

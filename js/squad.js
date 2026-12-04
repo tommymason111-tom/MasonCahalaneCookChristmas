@@ -14,7 +14,6 @@ import { pickVeg, pickJunk } from './config.js';
 import { sfx } from './audio.js';
 import { canvasTex, FONT } from './textures.js';
 import { seatInfo, sitLegs, seatArms, smoothPose } from './seating.js';
-import { springPose } from './motion.js';
 import { playClip, fadeOut, poseAt } from './punteranims.js';
 import { Stick } from './xmas/stick.js';      // (Michael's walking stick: a prop with its own hold, planting, falling and picking up)
 
@@ -652,17 +651,13 @@ export class SquadMember extends Character {
   // slowly for the moments around sitting down or getting up
   afterPose(dt) {
     const sat = !!(this.seated && !this.down && (this.state === 'idle' || this.state === 'enter'));
-    if (sat !== this._wasSat) { if (this._wasSat !== undefined && this.motion) this.motion.sitChange(sat); this._wasSat = sat; this.sitT = this.t; }      // (motion.js: the trunk's hinge forward, the squash on landing)
+    if (sat !== this._wasSat) { this._wasSat = sat; this.sitT = this.t; }
     if (this.state === 'walk' || this.state === 'ko' || this.state === 'grabbed') this.rag.shiftZ = 0;      // (a lunge or sitting back only while stood or sat there)
     if (this.clipOut) fadeOut(this);
     if (this.stoopK != null) this.stoopPose();
     const easing = this.t - (this.sitT ?? -9) < 0.7;
-    // SLOW IN / SLOW OUT: with the live layer, every joint on a critically damped spring (motion.js springPose); getting up,
-    // the hips stay on the seat for the first moment while the trunk tips forward over the feet (ANTICIPATION: the
-    // flexion-momentum phase of a real sit-to-stand), then rise
-    const rising = !sat && easing && this.t - (this.sitT ?? -9) < 0.28 && this.state !== 'walk';
-    if (this.state === 'idle' || this.state === 'enter' || (this.state === 'walk' && easing)) { if (this.motion) springPose(this, dt, easing ? 6 : (this.clip ? 16 : 12), rising); else smoothPose(this, dt, easing ? 6 : (this.clip ? 16 : 12)); }
-    else { this._smooth = null; this._spr = null; }
+    if (this.state === 'idle' || this.state === 'enter' || (this.state === 'walk' && easing)) smoothPose(this, dt, easing ? 6 : (this.clip ? 16 : 12));
+    else this._smooth = null;
     if (this.stick) this.stick.arm(dt);      // (the hand on the stick's handle, over whatever else the arm was doing)
     if (this.def && this.def.lowArms && this.rag.mode !== 'ragdoll') this.capArms();
     // sat down: kept exactly on the seat, every frame, whatever else moved them (a seat that moves, a nudge, a skipped frame)

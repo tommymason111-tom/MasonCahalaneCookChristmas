@@ -30,8 +30,6 @@ export function toFloat(geo) { for (const k of Object.keys(geo.attributes)) { co
 import { characterGroup, GROUP } from './physics.js';
 import { skinCaps, charGeo, charMat, shellGeo } from './quality.js';      // (QUALITY TIERS: quality.js)
 import { getData, keepData, ver } from './piccache.js';
-import { Rig, refineSkin } from './rig.js';      // (THE FINE RIG: the bones between the parts, rig.js)
-const NO_RIG = typeof location !== 'undefined' && /[?&]rig=0\b/.test(location.search);      // (?rig=0: without it, to compare)
 // FASTER LOADING: Ragdoll.pace (main.js sets it) is awaited between the big steps of skinning someone, so a person
 // skinned while you're already playing takes a frame's slice at a time instead of one long stop
 const pace = () => (Ragdoll.pace ? Ragdoll.pace() : null);
@@ -782,7 +780,7 @@ export class Ragdoll {
     // anyone's skinned makes it afresh), with what those steps work out about the person (where their hands, feet and fingers
     // are), and simply put back the next time. Anything those steps make that can't be kept as plain numbers: it's not kept,
     // and done afresh each time as before
-    const FK = SK.key ? 'fin|' + SK.key + '|' + ver('js/ragdoll.js', 'js/xmas/family.js', 'js/squad.js', 'js/quality.js', 'js/rig.js') + (NO_RIG ? '|norig' : '') : null, FIN = FK ? await getData(FK) : null;
+    const FK = SK.key ? 'fin|' + SK.key + '|' + ver('js/ragdoll.js', 'js/xmas/family.js', 'js/squad.js', 'js/quality.js') : null, FIN = FK ? await getData(FK) : null;
     let sk = null;
     if (FIN) try { geo = finGeo(FIN); for (const k in FIN.state) this[k] = thaw(FIN.state[k]); sk = { skinIndex: FIN.si, skinWeight: FIN.sw }; this.finCached = true; } catch (e) { sk = null; }
     if (!sk) {
@@ -825,8 +823,6 @@ export class Ragdoll {
       await pace();
       try { sk = this.shoeSeams(geo, sk.skinIndex, sk.skinWeight); } catch (e) { console.warn('shoe seams', e); }
       if (this.rigid) sk = this.rigidify(geo, sk.skinIndex, sk.skinWeight);      // (modelBody.rigid: every part a separate solid piece)
-      // (THE FINE RIG: each point's weights spread onto the rings round the joints, the twist bones and the helpers: rig.js)
-      else if (this.fineRig !== false && !NO_RIG) { await pace(); try { sk = refineSkin(this, geo, sk); } catch (e) { console.warn('rig', e); this.fineRig = false; } }
       if (FK) finPut(FK, url, geo, sk, this, before, guard0);
     }
     geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(sk.skinIndex, 4));
@@ -835,14 +831,10 @@ export class Ragdoll {
     // ---- one bone per body, all siblings, bind = T-pose ----
     this.bones = this.defs.map(d => { const b = new THREE.Bone(); b.position.copy(d.center); this.group.add(b); return b; });
     for (const eb of this.extraBones || []) { const b = new THREE.Bone(); b.position.copy(this.parts[eb.name].def.center); this.group.add(b); this.bones.push(b); }
-    // the fine rig's bones after those (worked out from them each frame in sync: rig.js)
-    this.rig = null;
-    if (!this.rigid && this.fineRig !== false && !NO_RIG) try { const rig = new Rig(this); if (rig.spec) { this.bones.push(...rig.makeBones(this.group)); this.rig = rig; } } catch (e) { console.warn('rig', e); }
     this.addBellyMorph(geo);
     this.mesh = new THREE.SkinnedMesh(charGeo(this, geo), mat);      // (the tier's levels of detail: quality.js)
     this.mesh.frustumCulled = false;
     this.group.add(this.mesh);
-    if (this.rig) { const rig = this.rig; this.mesh.onBeforeRender = () => { rig.drawnAt = performance.now(); }; }      // (its springs only move while it's being drawn)
     this.group.updateMatrixWorld(true);
     this.mesh.bind(new THREE.Skeleton(this.bones), this.mesh.matrixWorld);
     if (geo.morphAttributes.position) { this.mesh.updateMorphTargets(); this.mesh.morphTargetInfluences[0] = 0; }
@@ -1646,7 +1638,6 @@ export class Ragdoll {
       if (this.handHide[eb.name]) { const w = ax ? ax.wrist : this.parts[eb.name].def.b; _hm.multiply(_hm3.makeTranslation(w.x, w.y, w.z).multiply(_pmR.makeScale(0.001, 0.001, 0.001)).multiply(_pmT.makeTranslation(-w.x, -w.y, -w.z))); }
       _hm.multiply(_hm2.makeTranslation(c.x, c.y, c.z)); _hm.decompose(bone.position, bone.quaternion, bone.scale);
     });
-    if (this.rig && this.bones[this.bones.length - 1] === this.rig.bones[this.rig.bones.length - 1]) this.rig.update(Math.min(0.1, this._dt || 1 / 60));
     this.applyScale();
     this.cullBounds();
   }
