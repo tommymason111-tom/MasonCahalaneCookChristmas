@@ -37,7 +37,7 @@ export function spring(s, T, w, z, dt) {
   s[1] = v; s[0] += v * dt; return s[0];
 }
 const S = () => new Float32Array(2);
-export const JAW_MAX = 0.1;      // (see Motion.face)
+export const JAW_MAX = 0.4;      // (the most the jaw is ever opened: see Motion.face)
 // a quaternion on a critically damped spring (angular velocity kept as a vector): slow in and slow out for a whole joint
 const _dq = new THREE.Quaternion();
 export function qspring(q, vel, target, w, dt) {
@@ -88,7 +88,7 @@ export function rigAdapter(r) {
   // 11 parts inside ragdoll.sync() (rig.update), so the squash goes on the parts just before that (Motion.rigPre).
   if (R && R.params && R.pose && R.spec) {
     out.fine = R; out.breath = null;
-    const cl = (nm) => { const b = R.spec.bones && R.spec.bones.find(o => o.name === nm); return b ? { q: new THREE.Quaternion(), sg: (b.R && b.R.x < 0) ? 1 : -1 } : null; };
+    const cl = (nm) => { const b = R.spec.bones && R.spec.bones.find(o => o.name === nm); return b ? { q: new THREE.Quaternion(), sg: (b.R && b.R.x < 0) ? -1 : 1 } : null;      /* (+z lifts the left shoulder, -z the right: rig.md) */ };
     out.clav = [cl('clavicleL'), cl('clavicleR')];
   } else if (R) {      // (duck-typed on purpose: whichever of these the rig provides gets used)
     out.spine = Array.isArray(R.spine) && R.spine.length ? R.spine : null;
@@ -146,7 +146,7 @@ export class Motion {
   sitChange(sat) { this.sitT = 0; this.sitKind = sat ? 'down' : 'up'; this.sitLanded = false; }
 
   // ---- a REACTION: kick the body's squash spring (+ = squashed: a flinch, a hunch; - = stretched: a jump) ----
-  kick(v) { this.sq[1] += v * this.T.ex; this.shr[1] += 7 * v * this.T.ex; }      // (and the shoulders come up: a hunch)
+  kick(v) { this.sq[1] += v * this.T.ex; this.shr[1] += 3.2 * v * this.T.ex; }      // (and the shoulders come up: a hunch of 1-2 cm)
   // ---- chewing (Nan's chocolate, anything she's fed) ----
   chew(sec) { this.chewT = Math.max(this.chewT, sec); }
 
@@ -295,25 +295,28 @@ export class Motion {
     if (k === 'choc' && u > 0.64 && u < 0.98) this.chew(0.4);
     this.chewT = Math.max(0, this.chewT - dt); this.happyT = Math.max(0, this.happyT - dt); this.jawT += dt;
     const ph = this.jawT;
-    let jaw = 0, smile = 0.08, shr = 0.035 * this.b;
-    if (flung) { jaw = 0.55; smile = 0; }
-    else if (k === 'yawn') { jaw = 1.05 * Math.sin(Math.PI * clamp((u - 0.12) / 0.62, 0, 1)) ** 1.5; smile = 0; shr += 0.08 * jaw; }
-    else if (k === 'laugh') { jaw = 0.4 + 0.18 * Math.sin(ph * 23); smile = 1; shr += 0.05 + 0.05 * Math.sin(ph * 23); }
-    else if (this.chewT > 0) { jaw = 0.22 * (0.5 - 0.5 * Math.cos(ph * Math.PI * 2 * 1.6)); smile = 0.25; }
-    else if (k === 'sip') { jaw = 0.12 * (u > 0.38 && u < 0.56 ? 1 : 0); }
-    else if (c.speakT > 0.25) {      // (a phrase of syllables, a little pause between phrases)
-      const syl = 0.5 + 0.5 * Math.sin(ph * Math.PI * 2 * 4.4 + 0.8 * Math.sin(ph * 6.9)), phrase = Math.sin(ph * 2.7 + this.bph) > -0.55 ? 1 : 0;
-      jaw = (0.1 + 0.3 * syl) * phrase; smile = 0.3;
+    // (the jaw in rig units: 0 shut, 1 about 17 degrees; never past JAW_MAX. The shrug in radians about the inner end of
+    // the collarbone: 0.1 lifts the top of the shoulder about 1.2 cm)
+    let jaw = 0, smile = 0.08, shr = 0.018 * this.b;
+    if (flung) { jaw = 0.3; smile = 0; }
+    else if (k === 'yawn') { jaw = 0.4 * Math.sin(Math.PI * clamp((u - 0.12) / 0.62, 0, 1)) ** 1.5; smile = 0; shr += 0.12 * jaw; }
+    else if (k === 'laugh') { jaw = 0.2 + 0.07 * Math.sin(ph * 23); smile = 1; shr += 0.03 + 0.025 * Math.sin(ph * 23); }
+    else if (this.chewT > 0) { jaw = 0.17 * (0.5 - 0.5 * Math.cos(ph * Math.PI * 2 * 1.6)); smile = 0.25; }
+    else if (k === 'sip') { jaw = 0.06 * (u > 0.38 && u < 0.56 ? 1 : 0); }
+    else if (c.speakT > 0.25) {      // (syllables ~4.4 a second, each opening 0.15-0.3 (stressed ones wider), closing between; a short pause between phrases)
+      const syl = 0.5 + 0.5 * Math.sin(ph * Math.PI * 2 * 4.4 + 0.8 * Math.sin(ph * 6.9)), acc = 0.5 + 0.5 * Math.sin(ph * 3.1 + 1.3 * Math.sin(ph * 1.7));
+      const phrase = Math.sin(ph * 2.7 + this.bph) > -0.55 ? 1 : 0;
+      jaw = syl * (0.15 + 0.15 * acc) * phrase; smile = 0.3;
     }
     if (k === 'wave' || k === 'cheers' || k === 'clap' || k === 'selfie' || k === 'hug' || k === 'cuddle' || this.happyT > 0) smile = Math.max(smile, 0.7);
-    if (k === 'sigh') { smile = 0; shr -= 0.1 * Math.sin(Math.PI * clamp((u - 0.4) / 0.55, 0, 1)); }
+    if (k === 'sigh') { smile = 0; shr -= 0.06 * Math.sin(Math.PI * clamp((u - 0.4) / 0.55, 0, 1)); }
     if (hg && hg.v > 0.75 && this.happyT <= 0) smile = 0;      // (hangry: no smile till she's had something)
-    // (JAW_MAX: the scans' mouths are closed and the jaw's skin reaches up into the nose, so past about a tenth open it
-    // stretches the face. Kept to a murmur of movement until the rig's jaw has its own mouth weights: then raise it)
-    P.jaw = JAW_MAX * clamp(spring(this.jawS, jaw, 34, 0.85, dt), 0, 1.1);
+    // (the scans' mouths are closed: the rig's jaw moves the chin and lower lip, natural to about 0.5; JAW_MAX keeps it
+    // under that, so talking never gapes)
+    P.jaw = clamp(spring(this.jawS, jaw, 34, 0.85, dt), 0, JAW_MAX);
     P.smile = clamp(spring(this.smS, smile * this.T.ex, 7, 1, dt), 0, 1);
     P.breath = clamp(0.1 + 0.9 * this.b, 0, 1.5);
-    const sh = clamp(spring(this.shr, shr, 14 * this.fk, 0.4, dt), -0.15, 0.32);
+    const sh = clamp(spring(this.shr, shr, 14 * this.fk, 0.4, dt), -0.08, 0.16);      // (at most ~2 cm up, ~1 cm down)
     const L = R.clav && R.clav[0], Rt = R.clav && R.clav[1];
     if (Math.abs(sh) >= 1e-4) {
       if (L) { L.q.setFromAxisAngle(_Z, L.sg * sh); F.pose.clavicleL = L.q; }

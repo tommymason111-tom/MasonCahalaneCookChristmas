@@ -438,18 +438,15 @@ synchronised across a crowd. Fidgets that pop.
     fed. None while Nan's hangry or sighing.
   - **Shoulders:** they rise a touch after each breath in (the shoulders trail the chest), shake in a laugh, and drop in
     Nan's sigh.
-  - **Flagged: the jaw is held to a tenth open** (`JAW_MAX = 0.1`). The scans' mouths are closed, and at present the
-    jaw's skin reaches up into the nose: at 0.2 the nose visibly lengthens, and at 0.35 and above the lower face
-    stretches. A tenth gives a murmur of movement without distorting anyone's face. Raise `JAW_MAX` once the rig's jaw
-    has its own mouth weights.
-
-### 9. Timing
-
-**What it is.** The number of frames an action takes. It defines weight (heavy things take longer to start and stop),
-mood (quick is lively, slow is tired) and personality. "On ones" means 24 drawings a second, and "on twos" means 12.
-
-**Reference numbers.**
-
+  - **How far the jaw opens** (rig units: 0 shut, 1 about 17°; `JAW_MAX = 0.4`). The rig's jaw moves the chin and
+    lower lip only, and looks natural up to about 0.5. Talking syllables open 0.15-0.3, with stressed ones wider and
+    closing between. Chewing goes to 0.17, a laugh to 0.24, the peak of a yawn to 0.4, and being flung to 0.3. In
+    2.48.0-2.48.1 it was held to 0.1, because the first jaw weights pulled the nose. Karen's jaw doesn't move (her face
+    couldn't be measured). Paul's, Michael's and Jimmy's barely move.
+  - **How far the shoulders shrug:** the collarbones turn about their inner end. 0.08 rad lifts the top of the shoulder
+    about 1.1-1.7 cm, and 0.16 about 2.2-3.5 cm (measured on Nan, Lisa, Jimmy and Sophie). A flinch peaks at 0.08-0.125
+    rad (about 1-2.5 cm), a laugh at about 0.05, and breathing at about 0.02 (2-3 mm). The most it ever goes is 0.16 up
+    and 0.08 down. In 2.48.0-2.48.1 the shrug turned the wrong way, so it lowered the shoulders slightly.
 - **Walking:** Richard Williams (*The Animator's Survival Kit*) gives a natural walk as **12 frames a step at 24 fps**
   (0.5 s a step, two steps a second, a "brisk, business-like walk"). Eight frames a step is a slow run or "cartoon"
   walk, 6 a run, and 4 a very fast run.
@@ -597,9 +594,9 @@ to watch.
 | Follow-through and overlap | one fixed chest rock on stopping; dress spring | the head, arms and forearms; turns; successive breaking | the chest, head, upper arms and forearms chained on springs, from real accelerations |
 | Slow in / slow out | first-order lags (ease-out only); linear ramps | real S-curves | critically damped springs on every joint, the head, the walk speed; a double spring on turns; smoothstep and `smA` eases |
 | Arcs | feet and arms already on arcs | head dip; flat-view hand straight lines | head dips through turns; the flat hand's pick-up and throw on curves |
-| Secondary action | sine breath, fidgets, habits, saccades | a real breath shape, exertion, breath before speech, blinks, a face | all of these; on the fine rig the jaw talks and chews (held to a tenth open), the smile and the shoulders move; blinks wait for eyelids |
+| Secondary action | sine breath, fidgets, habits, saccades | a real breath shape, exertion, breath before speech, blinks, a face | all of these; on the fine rig the jaw talks (0.15-0.3 open) and chews, the smile and the shoulders move; blinks wait for eyelids |
 | Timing | gait data; Nan quick, Jimmy lanky, Michael's wobble | per-person tempo in everything else | `TEMPO`: springs, wind-ups, overlap, reactions, breathing |
-| Exaggeration | none | readable reactions | flinch overshoot, hunch (and a collarbone shrug on the fine rig), per-person size |
+| Exaggeration | none | readable reactions | flinch overshoot, hunch (and a 1-2.5 cm collarbone shrug on the fine rig), per-person size |
 | Solid posing | IK feet; weak contrapposto; mirrored arms | S-curve, asymmetry | stronger contrapposto, head counter-tilt, per-person asymmetric arms, arms on different springs |
 | Appeal | personality mostly in lines and habits | personality in motion | the above, per person |
 
