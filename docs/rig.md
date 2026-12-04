@@ -88,6 +88,10 @@ The elbow has no ring of bones. With one, the skin measured more stretched at a 
 - Helpers take a smooth share of the points in their patch.
 - A long dress's panel is left as it was. It gets its own chains in stage 2.
 
+### Shorts' hems at the knee (`js/segment.js` `hemSplit`)
+
+Before the fine weights, each triangle round the knee is told apart as cloth or skin by its colour in the scan's picture (the skin's colour is measured down the shin, the cloth's up the thigh). All of the cloth goes with the thigh, so the shorts don't bend at the knee. The skin is the shin's, blending in from the hem's edge over 6 cm of skin, measured over the skin's surface. Nothing is stretched across the hem, so no shards of skin poke out under it. `r.hemInfo` says what was found on each leg. Legs whose skin and cloth look alike (jeans, leggings) and hems below the knee (Charli's skirt) are left as they were.
+
 Each point still has at most 4 bones, so the graphics cost per vertex is unchanged. The bone texture grows from 28 to about 97 matrices.
 
 ## Cost

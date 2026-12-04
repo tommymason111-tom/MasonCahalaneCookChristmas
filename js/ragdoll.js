@@ -31,6 +31,7 @@ import { characterGroup, GROUP } from './physics.js';
 import { skinCaps, charGeo, charMat, shellGeo } from './quality.js';      // (QUALITY TIERS: quality.js)
 import { getData, keepData, ver } from './piccache.js';
 import { Rig, refineSkin } from './rig.js';      // (THE FINE RIG: the bones between the parts, rig.js)
+import { texSampler, hemSplit } from './segment.js';      // (body parts told apart by the scan's shape and picture: segment.js)
 const NO_RIG = typeof location !== 'undefined' && /[?&]rig=0\b/.test(location.search);      // (?rig=0: without it, to compare)
 // FASTER LOADING: Ragdoll.pace (main.js sets it) is awaited between the big steps of skinning someone, so a person
 // skinned while you're already playing takes a frame's slice at a time instead of one long stop
@@ -782,7 +783,7 @@ export class Ragdoll {
     // anyone's skinned makes it afresh), with what those steps work out about the person (where their hands, feet and fingers
     // are), and simply put back the next time. Anything those steps make that can't be kept as plain numbers: it's not kept,
     // and done afresh each time as before
-    const FK = SK.key ? 'fin|' + SK.key + '|' + ver('js/ragdoll.js', 'js/xmas/family.js', 'js/squad.js', 'js/quality.js', 'js/rig.js') + (NO_RIG ? '|norig' : '') : null, FIN = FK ? await getData(FK) : null;
+    const FK = SK.key ? 'fin|' + SK.key + '|' + ver('js/ragdoll.js', 'js/xmas/family.js', 'js/squad.js', 'js/quality.js', 'js/rig.js', 'js/segment.js') + (NO_RIG ? '|norig' : '') : null, FIN = FK ? await getData(FK) : null;
     let sk = null;
     if (FIN) try { geo = finGeo(FIN); for (const k in FIN.state) this[k] = thaw(FIN.state[k]); sk = { skinIndex: FIN.si, skinWeight: FIN.sw }; this.finCached = true; } catch (e) { sk = null; }
     if (!sk) {
@@ -824,6 +825,8 @@ export class Ragdoll {
       sk = this.capCuts(geo, skinIndex, skinWeight);
       await pace();
       try { sk = this.shoeSeams(geo, sk.skinIndex, sk.skinWeight); } catch (e) { console.warn('shoe seams', e); }
+      // (a pair of shorts' hem at the knee: the cloth with the thigh, the skin below it with the shin: segment.js)
+      if (!this.rigid && !this.skirt) try { this.hemInfo = hemSplit(this, geo, sk.skinIndex, sk.skinWeight, texSampler(skin.map, geo.attributes.uv)); } catch (e) { console.warn('hem', e); }
       if (this.rigid) sk = this.rigidify(geo, sk.skinIndex, sk.skinWeight);      // (modelBody.rigid: every part a separate solid piece)
       // (THE FINE RIG: each point's weights spread onto the rings round the joints, the twist bones and the helpers: rig.js)
       else if (this.fineRig !== false && !NO_RIG) { await pace(); try { sk = refineSkin(this, geo, sk); } catch (e) { console.warn('rig', e); this.fineRig = false; } }
