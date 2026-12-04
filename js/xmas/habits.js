@@ -15,11 +15,18 @@ import { gripFor, shapeOf, wrapGrip, frameQ, POSES } from './grips.js';      // 
 
 const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _u = new THREE.Vector3(), _X = new THREE.Vector3(1, 0, 0), _Z = new THREE.Vector3(0, 0, 1), _Y = new THREE.Vector3(0, 1, 0);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-const band = (u, a, b, f = 0.08) => sm(a - f, a, u) * (1 - sm(b, b + f, u));      // 0..1 over [a, b] of the habit, eased at both ends
+// ANTICIPATION, SLOW IN / OUT AND FOLLOW-THROUGH in one curve (docs/animation-principles.md): an S-curve with a small
+// counter-movement before it goes (~12% of the way, the other way, in the first fifth) and a little overshoot it settles back from (~5%).
+// Going back (1 - smA) it's the same in reverse: a lift before it drops, and a swing a touch past where it ends up
+const smA = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))), m = Math.max(0, (t - 0.18) / 0.82);
+  return m * m * (3 - 2 * m) - (t < 0.36 ? 0.12 * Math.sin(Math.PI * t / 0.36) : 0) + (t > 0.62 ? 0.06 * Math.sin(Math.PI * (t - 0.62) / 0.38) : 0); };      // (the wind-up first (~the first fifth), then the S-curve)
+const band = (u, a, b, f = 0.08) => smA(a - f, a, u) * (1 - smA(b, b + f, u));      // 0..1 over [a, b] of the habit, eased at both ends (with the wind-up and the settle)
+export const _smA = smA;      // (for the tests)
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 // aim a limb, mixed with where it was by e (0 = leave it, 1 = all the habit's)
-function aimMix(r, n, x, y, z, e) { if (e <= 0.001) return; const p = r.pose[n]; _q.copy(p); r.aim(n, x, y, z); if (e < 0.999) p.copy(_q.slerp(p, e)); }
+function aimMix(r, n, x, y, z, e) { if (Math.abs(e) <= 0.001) return;      // (e a little under 0: the wind-up the other way first; over 1: the overshoot)
+  const p = r.pose[n]; _q.copy(p); r.aim(n, x, y, z); if (e < 0.999) p.copy(_q.slerp(p, e)); }
 function chestTurn(r, axis, a) { r.pose.chest.premultiply(_q2.setFromAxisAngle(axis, a)); }
 
 // ---- the props: little, cheap, made once per person ----
@@ -53,7 +60,7 @@ export const HABITS = {
   // EVERYONE
   sip: { dur: 7, sit: true, prop: 'mug', pose(c, r, u, e, t, h) { const up = band(u, 0.35, 0.55, 0.1); h.tilt = band(u, 0.4, 0.52, 0.06) * e;
     aimMix(r, 'uArmR', -0.15, -1 + 0.8 * up, 0.3 + 0.7 * up, e); aimMix(r, 'lArmR', -0.05 + 0.45 * up, 0.15 + 0.85 * up, 1 - 1.3 * up, e); c.headExtra = { yaw: 0, pitch: -0.32 * up * e }; } },
-  laugh: { dur: 2.6, sit: true, pose(c, r, u, e, t) { const s = Math.sin(t * 23) * 0.035 * e, k = band(u, 0.05, 0.9);
+  laugh: { dur: 2.6, sit: true, pose(c, r, u, e, t) { const s = Math.sin(t * 23) * 0.035 * e * (c.motion ? c.motion.T.ex : 1), k = band(u, 0.05, 0.9);
     chestTurn(r, _X, (-0.1 + s) * e * k); chestTurn(r, _Z, s * 0.6); aimMix(r, 'uArmL', 0.2, -1, 0.4, e); aimMix(r, 'lArmL', -0.9, 0.15, 0.5, e * k);
     c.headExtra = { yaw: 0, pitch: (-0.25 + Math.sin(t * 20) * 0.05) * e * k }; } },
   yawn: { dur: 3.2, sit: true, pose(c, r, u, e) { const k = band(u, 0.1, 0.8); aimMix(r, 'uArmR', -0.15, -0.2, 1, e * k); aimMix(r, 'lArmR', 0.45, 1, -0.3, e * k);
@@ -61,8 +68,9 @@ export const HABITS = {
   stretch: { dur: 2.6, pose(c, r, u, e) { const k = band(u, 0.1, 0.85); aimMix(r, 'uArmL', 0.35, 1, -0.1, e * k); aimMix(r, 'lArmL', -0.1, 1, 0, e * k); aimMix(r, 'uArmR', -0.35, 1, -0.1, e * k); aimMix(r, 'lArmR', 0.1, 1, 0, e * k);
     chestTurn(r, _X, -0.2 * e * k); c.headExtra = { yaw: 0, pitch: -0.3 * e * k }; } },
   scratch: { dur: 2.2, sit: true, pose(c, r, u, e, t) { aimMix(r, 'uArmR', -0.55, 0.55, 0.3, e); aimMix(r, 'lArmR', 0.6, 0.5 + Math.sin(t * 22) * 0.12, -0.3, e); c.headExtra = { yaw: 0.1 * e, pitch: 0.12 * e }; } },
-  duckBack: { dur: 1.1, sit: true, pose(c, r, u, e) { const k = Math.sin(Math.PI * Math.min(1, u * 1.3)) * e; aimMix(r, 'uArmL', 0.35, 0.1, 0.9, k); aimMix(r, 'lArmL', -0.3, 0.9, 0.2, k); aimMix(r, 'uArmR', -0.35, 0.1, 0.9, k); aimMix(r, 'lArmR', 0.3, 0.9, 0.2, k); chestTurn(r, _X, -0.2 * k); } },
-  startle: { dur: 1.3, sit: true, pose(c, r, u, e) { const k = Math.exp(-4 * u) * Math.min(1, u * 12) * e; aimMix(r, 'uArmL', 0.45, -0.5, 0.35, k); aimMix(r, 'lArmL', 0.2, 0.3, 0.6, k); aimMix(r, 'uArmR', -0.45, -0.5, 0.35, k); aimMix(r, 'lArmR', -0.2, 0.3, 0.6, k); chestTurn(r, _X, -0.12 * k); r.bob = (r.bob || 0) + 0.02 * k; } },
+  duckBack: { dur: 1.1, sit: true, start(c) { if (c.motion) c.motion.kick(0.3); }, pose(c, r, u, e) { const k = Math.sin(Math.PI * Math.min(1, u * 1.3)) * e * (c.motion ? c.motion.T.ex : 1); aimMix(r, 'uArmL', 0.35, 0.1, 0.9, k); aimMix(r, 'lArmL', -0.3, 0.9, 0.2, k); aimMix(r, 'uArmR', -0.35, 0.1, 0.9, k); aimMix(r, 'lArmR', 0.3, 0.9, 0.2, k); chestTurn(r, _X, -0.2 * k); } },
+  startle: { dur: 1.3, sit: true, start(c) { if (c.motion) c.motion.kick(0.45); },      // (the shoulders hunch, the body draws in: a squash, volume kept)
+    pose(c, r, u, e) { const k = Math.exp(-4 * u) * Math.min(1, u * 12) * e * (c.motion ? c.motion.T.ex : 1);      /* (EXAGGERATION: a touch bigger for the livelier ones) */ aimMix(r, 'uArmL', 0.45, -0.5, 0.35, k); aimMix(r, 'lArmL', 0.2, 0.3, 0.6, k); aimMix(r, 'uArmR', -0.45, -0.5, 0.35, k); aimMix(r, 'lArmR', -0.2, 0.3, 0.6, k); chestTurn(r, _X, -0.12 * k); r.bob = (r.bob || 0) + 0.02 * k; } },
   wave: { dur: 2.2, sit: true, pose(c, r, u, e, t) { aimMix(r, 'uArmR', -0.9, 0.45, 0.2, e); aimMix(r, 'lArmR', -0.25 + Math.sin(t * 9) * 0.45, 1, 0.1, e); c.headExtra = { yaw: 0, pitch: -0.05 * e }; } },
   point: { dur: 2.4, pose(c, r, u, e, t, h) { const k = band(u, 0.1, 0.85), s = h.side; aimMix(r, 'uArmR', -0.35 + s * 0.3, 0.1, 1, e * k); aimMix(r, 'lArmR', -0.3 + s * 0.3, 0.1, 1, e * k); c.headExtra = { yaw: s * 0.35 * e * k, pitch: -0.05 }; },
     start(c, h) { h.side = Math.random() < 0.5 ? -1 : 1; } },
@@ -432,9 +440,9 @@ export class Habits {
     const r = c.rag, u = (t - h.t0) / h.dur;
     // walking off, knocked over, grabbed, flung, a game taking them: it's over (a cuddle puts Teddy down first)
     if (u >= 1 || c.down || r.mode !== 'anim' || (c.state !== 'idle' && c.state !== 'enter') || (c.gait && c.gait.nf > 0)) { this.stop(c); return; }
-    const e = Math.min(1, u * h.dur / 0.45, (1 - u) * h.dur / 0.45);      // (eased in and out over ~0.45 s)
+    const e0 = Math.max(0, Math.min(1, u * h.dur / 0.45, (1 - u) * h.dur / 0.45)), e = c.motion ? smA(0, 1, e0) : e0;      // (eased in and out over ~0.45 s: with the live layer, an S-curve with a wind-up and a settle)
     if (c.speakT > 0 && !h.keep) { /* talking: their hands go with the talking (talkPose runs after this) */ }
-    h.d.pose(c, r, u, Math.max(0, e), t, h, this);
+    h.d.pose(c, r, u, c.motion ? e : Math.max(0, e), t, h, this);
     // (the older scans (Karen, Charli, Tommy, Paul) can't take an arm right up over the head: the elbow's kept down, the forearm
     // still up, for a wave or a stretch or a glass raised)
     if (OLD_SCANS.has(c.id)) for (const sd of ['L', 'R']) { const n = 'uArm' + sd, d = _ax.copy(r.parts[n].def.dir).applyQuaternion(r.pose[n]);

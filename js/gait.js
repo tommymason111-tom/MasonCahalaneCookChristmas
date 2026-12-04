@@ -351,7 +351,9 @@ export class Gait {
     const stdy = 1 - 0.35 * clamp(c.steady || 0, 0, 1);      // (a steadier walk: less twist and drop of the hips, e.g. Michael with his stick)
     const drs = 1 - 0.6 * clamp(c.dress || 0, 0, 1);
     const pYaw = -mix3(5, 7, 9, run, spr) * D * cyc * mw * stdy * drs;
-    const obl = mix3(4, 6, 5, run, spr) * D * (1 + h) * side * mw * stdy * drs - this.shift * 0.045 * (1 - mw);
+    // (stood: CONTRAPPOSTO, the hip dropping ~3.7 deg on the free leg's side with the live layer (motion.js), ~2.6 without)
+    const cp = c.motion ? 1.45 : 1;
+    const obl = mix3(4, 6, 5, run, spr) * D * (1 + h) * side * mw * stdy * drs - this.shift * 0.045 * cp * (1 - mw);
     const ck = clamp(c.crouchK || 0, 0, 1);      // (crouched: set by a mode, e.g. Search & Destroy; the hips go down, the feet stay planted, so the knees bend)
     const tilt = (mix3(2, 7, 12, run, spr) + mix3(1.5, 2.5, 3, run, spr) * dbl) * D * mw + 22 * D * ck;
     const roll = -this.bank;
@@ -361,7 +363,7 @@ export class Gait {
     this.wn = wn; this.wf = wf; this.lu = lu;
     P.pelvis.setFromAxisAngle(_Y, pYaw * (1 + 0.5 * lk)).multiply(_q.setFromAxisAngle(_Z, obl * (1 + 0.8 * wob) + roll * 0.8 + 5 * D * wn + 9 * D * lu)).multiply(_q.setFromAxisAngle(_X, tilt));
     // side to side over the foot that's down (a waddle when heavy), into a turn, and the weight on one leg stood still
-    r.swayX = (mix3(0.022, 0.01, 0.006, run, spr) + 0.05 * h + 0.025 * wob) * kH * side * mw + this.bank * this.leg[0].hip.y * 0.6 - this.shift * 0.022 * kH * (1 - mw)
+    r.swayX = (mix3(0.022, 0.01, 0.006, run, spr) + 0.05 * h + 0.025 * wob) * kH * side * mw + this.bank * this.leg[0].hip.y * 0.6 - this.shift * 0.022 * cp * kH * (1 - mw)
       + (0.03 * wn + 0.05 * lu) * kH;
     // up and down: highest at mid-stance walking (vaulting over the leg), lowest at mid-stance running (the spring), a
     // bit lower overall running; heavier bounces more
