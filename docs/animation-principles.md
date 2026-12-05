@@ -710,6 +710,45 @@ The Quest's CPU runs these about 3 times slower than the test machine, so the es
 the whole family, which is within the 0.3 ms budget. Nothing is allocated per frame. Off-screen people still update
 at half rate (`main.js updateCast`), and the implicit springs take the longer step unchanged.
 
+### Fingers and thumbs (2.48.8)
+
+The re-cut hands (Nan, Lisa, Michael, Paul, Jimmy and Sophie's left) have a thumb and four fingers with their own
+joints (`handPose.index/.mid/.ring/.pinky/.thumb`; see `docs/rig.md`). The principles applied to them:
+
+- **Follow-through and overlap (staggered curls).** In a grip (`habits.js gripArm`) each finger eases at its own rate:
+  closing, the pinky leads and the index comes last (0.42, 0.36, 0.27 a frame); opening, the index lets go first and
+  the pinky last. In the idle layer (`motion.js fingers`) the same order runs on springs (pinky 14/s to index 9/s
+  closing, the reverse opening), so a hand never opens or shuts as one flat paddle.
+- **Solid posing (the relaxed cascade).** A hand at rest curls a little more from index to pinky (+0.10, +0.14, +0.19,
+  +0.25 of the free range), with the thumb resting partly across. Each hand of each person gets its own small offset
+  (±0.05 per finger, from a hash), so left and right and one person and the next aren't twins.
+- **Thumb opposition on grips.** The grip fit (`habits.js fitGen`) now closes the thumb on its own (a step then a
+  bisection on the thumb's own vertices) until it touches the prop, and each finger goes on separately until it
+  touches its own part of the prop. For mugs and the like the score prefers the fingers wrapping round over a pinch.
+- **Staging (gestures read).** Pointing curls the middle, ring and pinky in and leaves the index straight; a wave and a
+  stretch open the hand flat with a staggered flutter; a clap keeps the hand flat; a scratch wiggles the fingertips;
+  talking moves the fingers a touch.
+- **Secondary action and appeal (Nan drums).** When Nan is standing about with nothing to do and gets impatient, she
+  drums her free hand's fingers, pinky to index, in 2.6 s bursts every 10-28 s, four times as often once her hangry
+  meter is over half. Her lines and behaviour are unchanged; it's only her hand.
+
+What's left alone: Karen, Charli and Sophie's right hand aren't re-cut, so they keep the single curl; a prop in the hand
+(a grip, Michael's stick) always wins over the idle layer; the skirts' simulated bones are never driven from here.
+
+| Grip fit (contact, mm; 0 = touching) | before (2.48.6) | after |
+|---|---|---|
+| thumb on a mug or phone (re-cut hands) | 6-12 | 0 |
+| mug: Nan / Michael / Jimmy, index-middle curl | | 0.71 / 0.52 / 0.81 |
+| mug: ring and pinky curl | as the index | 0.96-0.97 (wrapping round) |
+| chocolate: thumb curl | 0.6 cap (0.75 × curl) | up to 0.85 |
+| deepest finger into the prop | | at most 3.9 |
+
+Michael's mug fit leaves his ring and pinky about 28 mm off the mug's far side (his hand is large for it); the index,
+middle and thumb touch. The fit runs as a background generator, so it costs nothing per frame.
+
+Cost: the motion layer's share of the cast update (A/B in one session, 8 people, fine rig on) went from 0.104 ms
+(2.48.6) to 0.116 ms, about +0.01 ms on the test machine, roughly +0.04 ms on the Quest.
+
 ---
 
 ## Sources

@@ -69,6 +69,9 @@ export const TEMPO = {
   tommy:   { f: 1.0,  antic: 0.22, ov: 1.05, ex: 1.1,  bpm: 13, lean: 1.0 },
 };
 const BASE = { f: 1, antic: 0.24, ov: 1, ex: 1, bpm: 14, lean: 1 };
+const FINGERS = ['index', 'mid', 'ring', 'pinky', 'thumb'], DRUM = ['pinky', 'ring', 'mid', 'index'], W = { index: 0, mid: 0, ring: 0, pinky: 0, thumb: 0 };
+const F_IN = { pinky: 14, ring: 12, mid: 10.5, index: 9, thumb: 8 }, F_OUT = { index: 14, mid: 12, ring: 10.5, pinky: 9, thumb: 12 };
+const G_POINT = { index: 0, mid: 0.72, ring: 0.8, pinky: 0.86, thumb: 0.5 }, G_OPEN = { index: 0, mid: 0.02, ring: 0.04, pinky: 0.06, thumb: 0 }, G_FLAT = { index: 0.05, mid: 0.05, ring: 0.06, pinky: 0.07, thumb: 0.08 };
 const hash = (s) => { let h = 7; for (const ch of String(s || 'x')) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
 
 // ---- the breath's shape: in over 40% of the breath (eased), out over 60% (passive, longer) ----
@@ -123,6 +126,11 @@ export class Motion {
     // breathing: each their own rate and phase
     this.bph = (h % 1000) / 1000; this.bpmK = 1 + ((h >> 5) % 7 - 3) * 0.02; this.exert = 0; this.b = 0; this.lastSpeak = 0;
     this.blinkT = 1 + (h % 30) / 10; this.blink = 0; this.blinkU = -1;
+    // the fingers (a re-cut hand: each finger and the thumb its own): where each is now, per hand, and each person's own
+    // relaxed hand (each finger a little different, left and right not the same)
+    this.fv = { lArmL: null, lArmR: null }; this.fOff = {};
+    for (const n of ['lArmL', 'lArmR']) { let k = hash(id + n); const o = {}; for (const f of FINGERS) { o[f] = ((k % 11) - 5) * 0.01; k = (k * 1103515245 + 12345) >>> 0; } this.fOff[n] = o; }
+    this.drumT = 8 + (h % 9); this.drumU = -1; this.fidT = 0;
     this.anticT = -1; this.anticD = 0; this.anticSide = 1;
     this.sitT = -1; this.sitKind = null; this.sitHold = 0;
     this.rig = null; this.rigFor = null; this.rigRan = false;
@@ -243,6 +251,8 @@ export class Motion {
     if (anticSway || anticBob) { r.swayX = (r.swayX || 0) + anticSway; r.bob += anticBob; }
     // ---- squash spring (sits, stands, flinches): settles with a little rebound ----
     spring(this.sq, 0, 15 * fk, 0.32, dt); this.sq[0] = clamp(this.sq[0], -0.06, 0.08); this.stat.sq = Math.max(this.stat.sq, Math.abs(this.sq[0]));
+    // ---- the fingers (SECONDARY ACTION, FOLLOW-THROUGH, SOLID POSING in the hands) ----
+    this.fingers(dt);
     // ---- blinks: ~10-20 a minute, closing fast (~75 ms) and opening slower (~150 ms), and one with most big head turns ----
     this.blinkT -= dt; if (this.blinkT <= 0 || (Math.abs(this.wy) > 1.6 && this.blinkU < 0 && Math.random() < dt * 4)) { this.blinkU = 0; this.blinkT = 2 + Math.random() * 4.5; }
     if (this.blinkU >= 0) { this.blinkU += dt; const u = this.blinkU; this.blink = u < 0.075 ? u / 0.075 : u < 0.11 ? 1 : Math.max(0, 1 - (u - 0.11) / 0.15); if (u > 0.26) { this.blinkU = -1; this.blink = 0; } }
@@ -276,6 +286,61 @@ export class Motion {
     if (pb && Math.abs(q) > 1e-4) { const w = 1 / Math.sqrt(1 - q); pb.scale.set(pb.scale.x * w, pb.scale.y * (1 - q), pb.scale.z * w); }
     // (the rig's eyelids, once it has them)
     if (R.lids && typeof R.lids.set === 'function') R.lids.set(this.blink);
+  }
+
+  // ================= the fingers and thumbs, on a re-cut hand (ragdoll.js handCut: handPose.index/.mid/.ring/.pinky/.thumb) ====
+  // RELAXED (solid posing, appeal): never flat. A resting hand's fingers curl more from the index to the little finger, the
+  //   thumb a little in, each person's and each hand's a touch different, drifting slowly (no two fingers, no two hands the
+  //   same). They sit on top of whatever the hand's doing (the walk's curl as they speed up, Michael's fist round his stick).
+  // FOLLOW-THROUGH: each finger on its own ease; closing, the little finger leads and the index follows; opening, the index
+  //   goes first. (A grip's own fingers are habits.js gripArm's: the thumb closed round the far side of the prop.)
+  // GESTURES: pointing (the index out, the others and the thumb tucked), a wave and a stretch (open), a clap (flat), a
+  //   scratch (the fingertips going), talking (the fingers on the move a little).
+  // NAN, IMPATIENT: she drums her fingers (little finger to index, a tap each ~70 ms) now and then when she's sat or stood
+  //   about, and most of the time once she's getting hangry.
+  fingers(dt) {
+    const c = this.c, r = c.rag, AX = r.handAxes, HP = r.handPose; if (!AX || !HP || dt <= 0) return;
+    if (c.emote && c.emote.active) return;
+    const t = c.t || 0, h = c.habit, k = h ? h.kind : null, u = h ? (t - h.t0) / Math.max(0.1, h.dur) : 0;
+    const hw = h ? clamp(Math.min(u, 1 - u) / 0.12, 0, 1) : 0, hwS = hw * hw * (3 - 2 * hw);
+    // Nan's drumming
+    let drum = null;
+    if (c.id === 'joan' && c.state === 'idle' && (!h || k === 'sigh')) {
+      const hg = typeof window !== 'undefined' && window.XM && window.XM.mode && window.XM.mode.hunger, imp = hg ? hg.v : 0;
+      this.drumT -= dt * (imp > 0.5 ? 4 : 1);
+      if (this.drumU < 0 && this.drumT <= 0) { this.drumU = 0; this.drumT = 10 + Math.random() * 18; this.drumSide = (HP.lArmL && !(HP.lArmL.heldF != null && r.frameNo - HP.lArmL.heldF < 3)) ? 'lArmL' : 'lArmR'; }
+    } else if (this.drumU >= 0 && this.drumU < 2.2) this.drumU = 2.2;      // (anything else: she stops, finishing the roll)
+    if (this.drumU >= 0) { this.drumU += dt; if (this.drumU > 2.6) this.drumU = -1; else drum = this.drumSide; }
+    for (const n of ['lArmL', 'lArmR']) {
+      const ax = AX[n], hp = HP[n]; if (!ax || !hp || !ax.f) continue;
+      let fv = this.fv[n]; if (!fv) fv = this.fv[n] = { index: hp.curl, mid: hp.mid, ring: hp.curl, pinky: hp.curl, thumb: Math.min(0.6, 0.75 * hp.curl) };
+      if ((hp.heldF != null && r.frameNo - hp.heldF < 3) || (hp.netF != null && r.frameNo - hp.netF < 3)) {      // (a grip: habits.js has them; follow it)
+        fv.index = hp.index ?? hp.curl; fv.mid = hp.mid; fv.ring = hp.ring ?? hp.curl; fv.pinky = hp.pinky ?? hp.curl; fv.thumb = hp.thumb ?? Math.min(0.6, 0.75 * hp.curl); continue; }
+      const o = this.fOff[n], R = n === 'lArmR', base = hp.curl || 0, free = 1 - clamp(base, 0, 1);
+      const dr = 0.03 * Math.sin(t * 0.37 + o.index * 300), dr2 = 0.03 * Math.sin(t * 0.29 + o.ring * 300);
+      // the relaxed hand (the cascade fades as the hand closes into a fist)
+      W.index = base + free * (0.1 + o.index + dr); W.mid = base + free * (0.14 + o.mid);
+      W.ring = base + free * (0.19 + o.ring + dr2); W.pinky = base + free * (0.25 + o.pinky + dr2);
+      W.thumb = Math.min(0.6, 0.75 * base) + free * (0.16 + o.thumb);
+      // gestures
+      let g = 0, gs = null;
+      if (k === 'point' && R) { gs = G_POINT; g = hwS; }
+      else if ((k === 'wave' && R) || k === 'stretch') { gs = G_OPEN; g = hwS; }
+      else if (k === 'clap') { gs = G_FLAT; g = hwS; }
+      if (gs) for (const f of FINGERS) W[f] += (gs[f] - W[f]) * g;
+      if (k === 'scratch' && R) { const sc = 0.12 * hwS; W.index += 0.25 * hwS + sc * Math.sin(t * 15); W.mid += 0.25 * hwS + sc * Math.sin(t * 15 + 1); W.ring += 0.25 * hwS + sc * Math.sin(t * 15 + 2); }
+      if (k === 'wave' && R) { const fl = 0.06 * hwS; W.index += fl * Math.sin(t * 9); W.mid += fl * Math.sin(t * 9 - 0.6); W.ring += fl * Math.sin(t * 9 - 1.2); W.pinky += fl * Math.sin(t * 9 - 1.8); }
+      if (c.speakT > 0.3 && !h) { const sp = 0.07; W.index += sp * Math.sin(t * 2.3 + (R ? 0 : 2)); W.mid += sp * Math.sin(t * 2.3 + (R ? 0.5 : 2.5)); W.thumb += sp * Math.sin(t * 1.7 + (R ? 1 : 3)); }
+      // Nan's fingers drumming: each lifts and comes down in turn, little finger first
+      let fast = false;
+      if (drum === n) { const p = (this.drumU * 2.3) % 1, on = clamp(Math.min(this.drumU / 0.3, (2.6 - this.drumU) / 0.3), 0, 1); fast = true;
+        for (let i = 0; i < 4; i++) { const f = DRUM[i], d = (p - 0.1 - 0.075 * i) / 0.045, lift = Math.exp(-d * d); W[f] = W[f] * (1 - on) + on * (0.42 - 0.38 * lift); }
+        W.thumb = W.thumb * (1 - on) + on * 0.25; }
+      // each finger eased on its own (closing: little finger first; opening: the index first)
+      for (const f of FINGERS) { const v = fv[f], w = W[f], rate = fast ? 40 : (w > v ? F_IN[f] : F_OUT[f]) * this.fk, kk = dt * rate / (1 + dt * rate); fv[f] = v + (w - v) * kk; }
+      hp.index = fv.index; hp.mid = fv.mid; hp.ring = fv.ring; hp.pinky = fv.pinky; if (ax.thumb) hp.thumb = fv.thumb;
+    }
+    this.stat.drum = drum ? 1 : 0;
   }
 
   // ================= the face and shoulders, on the fine rig (js/rig.js): SECONDARY ACTION, ANTICIPATION, APPEAL =========
