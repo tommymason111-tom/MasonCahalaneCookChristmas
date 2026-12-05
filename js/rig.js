@@ -328,6 +328,8 @@ Rig.prototype.hemStep = function (dt, seen) {
   const H = this.spec.hem, K = H.K, J1 = H.J + 1, N = K * J1, kH = this.spec.kH;
   let C = this.cloth;
   if (!C) { C = this.cloth = { x: new Float32Array(N * 3), pv: new Float32Array(N * 3), t: new Float32Array(N * 3), q: Array.from({ length: N }, () => new THREE.Quaternion()), live: false, cap: H.caps.map(() => [new THREE.Vector3(), new THREE.Vector3()]), rest: [] };
+    C.ring = new Float32Array(N); C.lj = new Float32Array(N); C.pt = new Float32Array(N * 3);
+    for (let m = 0; m < N; m++) { const q = ((Math.floor(m / J1) + 1) % K) * J1 + m % J1; C.ring[m] = Math.hypot(H.p[m * 3] - H.p[q * 3], H.p[m * 3 + 1] - H.p[q * 3 + 1], H.p[m * 3 + 2] - H.p[q * 3 + 2]); }
     for (let m = 0; m < N; m++) { const j = m % J1; C.rest[m] = j ? Math.hypot(H.p[m * 3] - H.p[m * 3 - 3], H.p[m * 3 + 1] - H.p[m * 3 - 2], H.p[m * 3 + 2] - H.p[m * 3 - 1]) : 0; } }
   const X = C.x, PV = C.pv, T = C.t, pt = _v3;
   // (where the skinning carries each point: each bone that carries any of them as a matrix, once a frame, then blended)
@@ -343,14 +345,17 @@ Rig.prototype.hemStep = function (dt, seen) {
   const h = Math.min(dt, 1 / 20);
   let snap = !seen || !C.live || !(h > 0);
   if (!snap) for (let m = 0; m < N; m += J1) if (Math.abs(T[m * 3] - X[m * 3]) + Math.abs(T[m * 3 + 2] - X[m * 3 + 2]) > 0.4) { snap = true; break; }      // (a jump: a teleport, sat down from across the room)
-  if (snap) { X.set(T); PV.set(T); C.live = seen; }
+  if (snap) { X.set(T); PV.set(T); C.pt.set(T); C.live = seen; }
   else {
     H.caps.forEach((c, ci) => { const A = C.cap[ci][0], B = C.cap[ci][1]; this.D(c.i, pt.set(c.a[0], c.a[1], c.a[2]), A); this.D(c.i, pt.set(c.b[0], c.b[1], c.b[2]), B); });
-    const drag = Math.exp(-2.5 * h), lim = 0.1 * kH;
+    const drag = Math.exp(-2.5 * h), lim = 0.07 * kH, vmax = 1.2 * h, PT = C.pt;
     for (let m = 0; m < N; m++) { const j = m % J1, o = m * 3;
       if (!j) { X[o] = T[o]; X[o + 1] = T[o + 1]; X[o + 2] = T[o + 2]; PV[o] = T[o]; PV[o + 1] = T[o + 1]; PV[o + 2] = T[o + 2]; continue; }
       const f = 1 - Math.exp(-(26 - 3 * j) * h);      // (the pull to where it should hang: firmer high up, looser at the hem)
       for (let c = 0; c < 3; c++) { const x = X[o + c], v = (x - PV[o + c]) * drag; PV[o + c] = x; X[o + c] = x + v + (T[o + c] - x - v) * f; }
+      // (and never faster than 1.2 m/s against where it should hang: a sudden turn can't fling it out)
+      { const ex = X[o] - PV[o] - (T[o] - PT[o]), ey = X[o + 1] - PV[o + 1] - (T[o + 1] - PT[o + 1]), ez = X[o + 2] - PV[o + 2] - (T[o + 2] - PT[o + 2]), ev = Math.hypot(ex, ey, ez);
+        if (ev > vmax) { const k = 1 - vmax / ev; X[o] -= ex * k; X[o + 1] -= ey * k; X[o + 2] -= ez * k; } }
       // (its length from the point above)
       const u = o - 3; let dx = X[o] - X[u], dy = X[o + 1] - X[u + 1], dz = X[o + 2] - X[u + 2]; const L = Math.hypot(dx, dy, dz) || 1, R = C.rest[m];
       if (L > 1.03 * R || L < 0.85 * R) { const k = Math.min(1.03 * R, Math.max(0.85 * R, L)) / L; X[o] = X[u] + dx * k; X[o + 1] = X[u + 1] + dy * k; X[o + 2] = X[u + 2] + dz * k; }
@@ -370,7 +375,17 @@ Rig.prototype.hemStep = function (dt, seen) {
       //  for the leg to come through it between the chains)
       dx = X[o] - T[o]; dy = X[o + 1] - T[o + 1]; dz = X[o + 2] - T[o + 2]; const e = Math.hypot(dx, dy, dz), lj = lim * j / H.J * Math.min(1, Math.max(0, room / (0.06 * kH)));
       if (e > lj) { const k = lj / e; X[o] = T[o] + dx * k; X[o + 1] = T[o + 1] + dy * k; X[o + 2] = T[o + 2] + dz * k; }
+      C.lj[m] = lj;
     }
+    // (round the hem: neighbouring chains never spread more than 1.3 times as far apart as they hang at rest, so the cloth
+    //  between them can't fan out into a stretched panel; then back within reach of where each should hang. Close round the
+    //  legs that reach is nearly nothing, so there it stretches only as the skinning itself does, never more)
+    for (let it = 0; it < 3; it++) for (let m = 0; m < N; m++) { const j = m % J1; if (!j) continue; const q = ((Math.floor(m / J1) + 1) % K) * J1 + j, a = m * 3, b = q * 3;
+      const dx = X[b] - X[a], dy = X[b + 1] - X[a + 1], dz = X[b + 2] - X[a + 2], d = Math.hypot(dx, dy, dz), mx = RINGMAX * C.ring[m];
+      if (d > mx) { const k = 0.5 * (d - mx) / d; X[a] += dx * k; X[a + 1] += dy * k; X[a + 2] += dz * k; X[b] -= dx * k; X[b + 1] -= dy * k; X[b + 2] -= dz * k; } }
+    for (let m = 0; m < N; m++) { if (!(m % J1)) continue; const o = m * 3, dx = X[o] - T[o], dy = X[o + 1] - T[o + 1], dz = X[o + 2] - T[o + 2], e = Math.hypot(dx, dy, dz), lj = C.lj[m];
+      if (e > lj) { const k = lj / e; X[o] = T[o] + dx * k; X[o + 1] = T[o + 1] + dy * k; X[o + 2] = T[o + 2] + dz * k; } }
+    PT.set(T);
   }
   // each point's turn: the dress's, swung so its rest line down the chain lies along where the chain should hang (the top
   // ring half of the way, so the waist above it turns smoothly into the cloth). The spring's own lag and swing only shift the
@@ -381,7 +396,7 @@ Rig.prototype.hemStep = function (dt, seen) {
     _v2.set(T[b * 3] - T[a * 3], T[b * 3 + 1] - T[a * 3 + 1], T[b * 3 + 2] - T[a * 3 + 2]).normalize();
     _q.setFromUnitVectors(_v, _v2); if (!j) _q.slerp(_qI, 0.5); C.q[m].copy(_q).multiply(Qd); }
 };
-const _qI = new THREE.Quaternion();
+const _qI = new THREE.Quaternion(), RINGMAX = 1.3;
 // the twist of q about the axis ax (a unit vector), as a quaternion / an angle
 function twistOf(q, ax, out) { const d = q.x * ax.x + q.y * ax.y + q.z * ax.z; out.set(ax.x * d, ax.y * d, ax.z * d, q.w); const l = out.length(); return l < 1e-6 ? out.set(0, 0, 0, 1) : out.set(out.x / l, out.y / l, out.z / l, out.w / l); }
 function twistAngle(q, ax) { let d = q.x * ax.x + q.y * ax.y + q.z * ax.z, w = q.w; if (w < 0) { d = -d; w = -w; } return 2 * Math.atan2(d, w); }

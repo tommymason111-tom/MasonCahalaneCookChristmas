@@ -134,7 +134,9 @@ Lisa, Sophie and Joan (anyone with a long dress, `modelBody.skirt`) have a hem r
   - it keeps its inertia, so the hem lags a start and swings on after a stop or a turn;
   - it is kept its length from the point above;
   - it is pushed off the legs, and never gets nearer a leg than where it should hang;
-  - it is never more than 10% of the height from its target, and only as far as it hangs off the nearest leg's skin (a dress hanging close round the calf can't be left behind for the knee to come through).
+  - it never moves faster than 1.2 m/s against where it should hang;
+  - neighbouring chains never spread more than 1.3 times as far apart as at rest, so the cloth can't fan out into a stretched panel;
+  - it is never more than 7% of the height from its target, and only as far as it hangs off the nearest leg's skin (a dress hanging close round the calf can't be left behind for the knee to come through). Close round the legs, then, the dress stretches only as much as the skinning itself makes it; the springs add none.
 - **Turning:** a point turns as the dress would hang. The spring's own lag only shifts the cloth, so the dress's inside between the legs can't swing out through it.
 - **Who runs it:** only people drawn in the last 0.6 s (`drawnAt`); anyone else's hangs where the skinning puts it. A jump of more than 0.4 m (a teleport, sitting down from across the room) snaps it, and it runs at the person's update rate (every other frame far away or off screen).
 - **Turning it off:** `?hem=0` turns it off to compare.
