@@ -8,7 +8,7 @@ The fine rig adds 67–69 bones between those parts:
 - twist bones down each arm and leg
 - helpers
 
-That makes 95–97 bones per person, up from 26–28. Each fine bone is worked out every frame from the parts, hands and feet as they are. Nothing animates a fine bone directly. Anything that moves the parts moves them too: the walk, the ragdoll, sitting and grips.
+That makes 95–97 bones per person, up from 26–28 (113–115 with the re-cut hands below). Each fine bone is worked out every frame from the parts, hands and feet as they are. Nothing animates a fine bone directly. Anything that moves the parts moves them too: the walk, the ragdoll, sitting and grips.
 
 ## Driving it (for gait.js, character.js, life.js, habits.js, squad.js)
 
@@ -66,14 +66,25 @@ Kinds `swing` and `twist`. Each takes part of the turn about the limb's own line
 - `belly`: a soft spring that lags a jolt by up to 1.2 cm. It is the only simulated bone in stage 1.
 - `jaw`, `cheekL`, `cheekR`: driven by `params`.
 
-### Fingers
+### Fingers and thumbs
 
-ragdoll.js already gives each hand 6 finger bones, driven by `handPose.curl`, `.mid` and the grip contact fit:
+The hands are re-cut from each scan's own shape (`js/segment.js` `handCut`). The hand is laid flat on the palm's plane at a millimetre a pixel and measured outward from the middle of the palm. Each finger and the thumb stays a piece of its own back down to the web where it meets the next (a merge tree), so the cut follows the real gaps between the fingers. Each finger gets its own line, its knuckle (a quarter of its length back into the hand from the web) and two further joints (at 47% and 76% from the knuckle to the tip). The thumb's three joints are its root by the wrist, the joint at the web and the one between.
 
-- `indexL1..3` / `indexR1..3` (ragdoll.js kind `fingers`): the index, ring and little fingers together, in 3 segments (knuckle, middle joint, last joint).
-- `middleL1..3` / `middleR1..3`: the middle finger, in 3 segments.
+On a re-cut hand, ragdoll.js's bones per hand are (in `extraBones` order after `handL/R`):
 
-The thumb is on the hand bone. Separate ring, little-finger, thumb and metacarpal bones were tried and taken out. On these scans the fingers aren't separate enough across the knuckles to split them cleanly, and no thumb could be found on any of the 8 scans tested. Splitting them would need the hands re-cut from the scans first.
+| bones | kind (`extraBones`) | driven by |
+|---|---|---|
+| `indexL1..3` / `indexR1..3` | `fingers`, `finger: 'index'` | `handPose.index`, else `handPose.curl` |
+| `middleL1..3` / `middleR1..3` | `middle` | `handPose.mid` |
+| `ringL1..3` / `ringR1..3` | `fingers`, `finger: 'ring'` | `handPose.ring`, else `handPose.curl` (new) |
+| `pinkyL1..3` / `pinkyR1..3` | `fingers`, `finger: 'pinky'` | `handPose.pinky`, else `handPose.curl` (new) |
+| `thumbL1..3` / `thumbR1..3` | `thumb` | `handPose.thumb`, else `min(0.6, 0.75 × curl)` (new) |
+
+- Each finger bends about its own line at its own joints: `handAxes[side].f[finger] = { k, j2, j3, bend }` (the knuckle, the two joints, and the axis a positive turn curls the finger towards the palm about). The thumb's is `handAxes[side].thumb = { c, k, j, bend }`.
+- The knuckle takes 0.55 of `curl × 1.55` rad, the middle joint 0.7 and the last joint 0.5, as before. The thumb's three joints take 0.5, 0.6 and 0.8 of its value in radians.
+- `handAxes[side].knuckle`, `.joint2` and `.joint3` are still there (the middle finger's lengths) for anything that works out a curl on its own, such as the grip fit in habits.js. That fit still treats the ring and little fingers as the index finger (kind `fingers`, `1 + seg`), and the thumb as part of the hand. To have the thumb touch a prop, give `thumb` its own code in `handData`, curl it in `curlHand` about `handAxes.thumb`, and set `handPose.thumb` from the fit.
+- Found on Joan, Lisa, Michael, Paul and Jimmy (both hands), and on Sophie's left hand. Karen's and Charli's scans (arms down, hands curled or under hair) and Sophie's right hand can't be cut cleanly. They keep the even split of `indexX1..3` (index, ring and little fingers together) and `middleX1..3`, with no thumb bones, so check `handAxes[side].thumb` before using one. `r.handCutInfo` says which hands were cut.
+- Either way, the skin at each finger joint is shared by the two segments over a band about a quarter of a segment wide, and nothing is cut away, so a curled finger stays whole.
 
 ## The elbow
 
@@ -92,7 +103,7 @@ The elbow has no ring of bones. With one, the skin measured more stretched at a 
 
 Before the fine weights, each triangle round the knee is told apart as cloth or skin by its colour in the scan's picture (the skin's colour is measured down the shin, the cloth's up the thigh). All of the cloth goes with the thigh, so the shorts don't bend at the knee. The skin is the shin's, blending in from the hem's edge over 6 cm of skin, measured over the skin's surface. Nothing is stretched across the hem, so no shards of skin poke out under it. `r.hemInfo` says what was found on each leg. Legs whose skin and cloth look alike (jeans, leggings) and hems below the knee (Charli's skirt) are left as they were.
 
-Each point still has at most 4 bones, so the graphics cost per vertex is unchanged. The bone texture grows from 28 to about 97 matrices.
+Each point still has at most 4 bones, so the graphics cost per vertex is unchanged. The bone texture grows from 28 to about 115 matrices.
 
 ## Cost
 

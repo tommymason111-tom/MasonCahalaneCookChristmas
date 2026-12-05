@@ -24,7 +24,8 @@ export function rigSpec(r) {
   const ei = (kind, nm) => { const j = E.findIndex(e => e.kind === kind && e.name === nm && !e.seg); return j < 0 ? -1 : nD + j; };
   const V = (p) => new THREE.Vector3(p.x, p.y, p.z);
   // (ragdoll.js's finger bones are the index finger's three ("fingers", which the ring and little fingers below follow) and the middle finger's three)
-  const names = D.map(d => d.name).concat(E.map(e => ({ hand: 'hand', foot: 'foot', dress: 'skirt', fingers: 'index', middle: 'middle' }[e.kind] || e.kind) + (e.kind === 'dress' ? '' : e.name.slice(-1)) + (e.kind === 'fingers' || e.kind === 'middle' ? (e.seg || 0) + 1 : '')));
+  // (a re-cut hand (segment.js) has the ring and little fingers' own three each as well ("fingers" bones named by .finger) and the thumb's three)
+  const names = D.map(d => d.name).concat(E.map(e => (e.finger || { hand: 'hand', foot: 'foot', dress: 'skirt', fingers: 'index', middle: 'middle' }[e.kind] || e.kind) + (e.kind === 'dress' ? '' : e.name.slice(-1)) + (e.kind === 'fingers' || e.kind === 'middle' || e.kind === 'thumb' ? (e.seg || 0) + 1 : '')));
   const rest = D.map(d => V(d.center)).concat(E.map(e => V(r.parts[e.name].def.center)));
   const bones = [], at = (b) => { b.i = nD + E.length + bones.length; bones.push(b); names.push(b.name); rest.push(b.R); return b.i; };
   const axis = (d) => V(d.b).sub(d.a).normalize();

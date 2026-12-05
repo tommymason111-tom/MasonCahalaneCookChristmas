@@ -31,7 +31,7 @@ import { characterGroup, GROUP } from './physics.js';
 import { skinCaps, charGeo, charMat, shellGeo } from './quality.js';      // (QUALITY TIERS: quality.js)
 import { getData, keepData, ver } from './piccache.js';
 import { Rig, refineSkin } from './rig.js';      // (THE FINE RIG: the bones between the parts, rig.js)
-import { texSampler, hemSplit } from './segment.js';      // (body parts told apart by the scan's shape and picture: segment.js)
+import { texSampler, hemSplit, handCut, handWeights } from './segment.js';      // (body parts told apart by the scan's shape and picture: segment.js)
 const NO_RIG = typeof location !== 'undefined' && /[?&]rig=0\b/.test(location.search);      // (?rig=0: without it, to compare)
 // FASTER LOADING: Ragdoll.pace (main.js sets it) is awaited between the big steps of skinning someone, so a person
 // skinned while you're already playing takes a frame's slice at a time instead of one long stop
@@ -1383,23 +1383,40 @@ export class Ragdoll {
     const hb = this.handBone[name], restB = this.defs.length + this.extraBones.length, midB = restB + 1;
     // (three rigid segments a finger, like a real one: from the knuckle, the middle joint at ~45% of the finger's length,
     // the last joint at ~75%. Each further segment is its own bone that bends at its joint as well as at the ones before it)
-    const j2 = knA + fl * 0.45, j3 = knA + fl * 0.75, seg = (t) => t < j2 ? 0 : t < j3 ? 2 : 4, jb = Math.min(fl * 0.1, 0.007 * kH);      // (0: the first bones; +2 / +4: restB2/midB2, restB3/midB3)
+    // (three segments a finger, like a real one: from the knuckle, the middle joint at ~45% of the finger's length, the last
+    // joint at ~75%. Each further segment is its own bone that bends at its joint as well as at the ones before it. Either
+    // side of each joint the skin is shared by the two segments over a band about a quarter of a segment wide (it was 7 mm:
+    // a curled finger broke into pieces at its joints), and across the hand the middle finger's share fades in and out over
+    // the gaps between the fingers, so the skin joining it to the others (scanned fingers are often joined up) stretches
+    // smoothly when it moves on its own. Nothing is cut away: every triangle stays joined to its neighbours as it bends)
+    // THE HAND RE-CUT FROM ITS SHAPE (segment.js): where the scan's fingers and thumb are apart, each finger on its own three
+    // bones along its own line and the thumb on three of its own; the even split below is for hands that can't be cut
+    const knuckle0 = hc.clone().addScaledVector(along, knA).addScaledVector(palm, 0.006 * kH);
+    let cut = null; try { cut = handCut(geo, list, { knuckle: knuckle0, along, width, palm }, kH); } catch (e) { console.warn('hand cut', e); }
+    if (cut) {
+      const B = { hand: hb, index: [restB, restB + 2, restB + 4], middle: [midB, midB + 2, midB + 4], ring: [restB + 6, restB + 7, restB + 8], pinky: [restB + 9, restB + 10, restB + 11], thumb: cut.thumb ? [restB + 12, restB + 13, restB + 14] : null };
+      handWeights(geo, list, cut, { knuckle: knuckle0, along, width, palm }, kH, B, skinIndex, skinWeight);
+      const curlSign = new THREE.Vector3().crossVectors(width, along).dot(palm) > 0 ? 1 : -1, fl2 = cut.fingers.middle.len;
+      const f = {}; for (const k in cut.fingers) { const F = cut.fingers[k]; f[k] = { k: F.k, j2: F.j2, j3: F.j3, bend: F.bend }; }
+      this.handAxes[name] = { along, width, palm, knuckle: knuckle0, wrist: hc.clone().addScaledVector(along, aMin + 0.01 * kH), curlSign, joint2: knuckle0.clone().addScaledVector(along, fl2 * 0.45), joint3: knuckle0.clone().addScaledVector(along, fl2 * 0.75),
+        f, thumb: cut.thumb ? { c: cut.thumb.c, k: cut.thumb.k, j: cut.thumb.j, bend: cut.thumb.bend } : null };
+      this.handPose[name] = { q: new THREE.Quaternion(), curl: 0, mid: 0 };
+      this.extraBones.push({ kind: 'fingers', name, finger: 'index' }, { kind: 'middle', name }, { kind: 'fingers', name, seg: 1, finger: 'index' }, { kind: 'middle', name, seg: 1 }, { kind: 'fingers', name, seg: 2, finger: 'index' }, { kind: 'middle', name, seg: 2 });
+      for (const fn of ['ring', 'pinky']) for (let sg = 0; sg < 3; sg++) this.extraBones.push({ kind: 'fingers', name, seg: sg, finger: fn });
+      if (cut.thumb) for (let sg = 0; sg < 3; sg++) this.extraBones.push({ kind: 'thumb', name, seg: sg });
+      (this.handCutInfo || (this.handCutInfo = {}))[name] = { thumb: !!cut.thumb, lens: Object.fromEntries(Object.entries(cut.fingers).map(([k, F]) => [k, +F.len.toFixed(3)])) };
+      return;
+    }
+    (this.handCutInfo || (this.handCutInfo = {}))[name] = null;
+    const j2 = knA + fl * 0.45, j3 = knA + fl * 0.75, jb = fl * 0.13, ss = THREE.MathUtils.smoothstep, ent = [];
     for (const i of fing) {
       v.fromBufferAttribute(pos, i).sub(hc); const t = v.dot(along), un = (v.dot(width) - uMin) / Math.max(1e-6, uMax - uMin);
-      const w = THREE.MathUtils.smoothstep(t, knA - blend, knA + blend), f0 = un > 0.5 && un < 0.73 && !this.webbed ? midB : restB, fb = f0 + seg(t);      // (webbed: a scan whose fingers are joined by skin all the way along: they close together)
-      skinIndex[i * 4] = fb; skinWeight[i * 4] = w; skinIndex[i * 4 + 1] = hb; skinWeight[i * 4 + 1] = 1 - w; skinIndex[i * 4 + 2] = skinIndex[i * 4 + 3] = 0; skinWeight[i * 4 + 2] = skinWeight[i * 4 + 3] = 0;
-      // (and either side of the two finger joints, the skin's shared by the segments that meet there, so a curled finger
-      // bends at its joints like skin, not like pieces of a toy with gaps between them)
-      if (w > 0.999) for (const [jt, sA, sB] of [[j2, 0, 2], [j3, 2, 4]]) if (Math.abs(t - jt) < jb) { const k = THREE.MathUtils.smoothstep(t, jt - jb, jt + jb);
-        skinIndex[i * 4] = f0 + sA; skinWeight[i * 4] = 1 - k; skinIndex[i * 4 + 1] = f0 + sB; skinWeight[i * 4 + 1] = k; }
+      const w = ss(t, knA - blend, knA + blend), a2 = ss(t, j2 - jb, j2 + jb), a3 = ss(t, j3 - jb, j3 + jb), sg = [1 - a2, a2 - a3, a3];
+      const m = this.webbed ? 0 : ss(un, 0.44, 0.52) * (1 - ss(un, 0.71, 0.79));      // (webbed: a scan whose fingers are joined by skin all the way along: they close together)
+      ent.length = 0; ent.push([hb, 1 - w]); for (let k = 0; k < 3; k++) ent.push([restB + 2 * k, w * (1 - m) * sg[k]], [midB + 2 * k, w * m * sg[k]]);
+      ent.sort((p, q) => q[1] - p[1]); let tot = 0; for (let j = 0; j < 4; j++) tot += ent[j][1];
+      for (let j = 0; j < 4; j++) { const e = ent[j], k = e[1] > 1e-4; skinIndex[i * 4 + j] = k ? e[0] : 0; skinWeight[i * 4 + j] = k ? e[1] / tot : 0; }
     }
-    // the middle finger comes away from the ones either side of it (scanned fingers are often joined up)
-    if (geo.index && !this.webbed) { const idx = geo.index.array, keep = [], isF = new Set(fing);
-      for (let f = 0; f < idx.length; f += 3) { const a = idx[f], b = idx[f + 1], c = idx[f + 2];
-        if (isF.has(a) && isF.has(b) && isF.has(c)) { const ba = skinIndex[a * 4], bb = skinIndex[b * 4], bc = skinIndex[c * 4];
-          const isM = (b) => b === midB || b === midB + 2 || b === midB + 4; if ((isM(ba) || isM(bb) || isM(bc)) && !(isM(ba) && isM(bb) && isM(bc)) && [a, b, c].every(q => v.fromBufferAttribute(pos, q).sub(hc).dot(along) > knA + blend * 0.4)) continue; }
-        keep.push(a, b, c); }
-      geo.setIndex(keep); }
     const knuckle = hc.clone().addScaledVector(along, knA).addScaledVector(palm, 0.006 * kH), wristP = hc.clone().addScaledVector(along, aMin + 0.01 * kH);
     // which way round the knuckle line curls the fingers in towards the palm
     const curlSign = new THREE.Vector3().crossVectors(width, along).dot(palm) > 0 ? 1 : -1;
@@ -1638,9 +1655,18 @@ export class Ragdoll {
         _hm.multiply(_hm2.makeTranslation(c.x, c.y, c.z)); _hm.decompose(bone.position, bone.quaternion, bone.scale); return; }
       if (ax && hp) {
         if (hp.q.w < 0.99999) _hm.multiply(pivotM(ax.wrist, hp.q));
-        const curl = eb.kind === 'fingers' ? hp.curl : eb.kind === 'middle' ? hp.mid : 0;
+        // (each finger on a re-cut hand bends about its own line at its own joints (handAxes.f), and takes hp.index / .ring / .pinky
+        //  when they're set, else the curl; the thumb takes hp.thumb, else most of the curl, up to a little over half closed)
+        const F = ax.f && (eb.kind === 'middle' ? ax.f.middle : eb.kind === 'fingers' ? ax.f[eb.finger || 'index'] : null), sg0 = eb.seg || 0;
+        if (eb.kind === 'thumb' && ax.thumb) { const T = ax.thumb, c = hp.thumb != null ? hp.thumb : Math.min(0.6, 0.75 * (hp.curl || 0));
+          if (c) { _hm.multiply(pivotM(T.c, _hq2.setFromAxisAngle(T.bend, c * 0.5))); if (sg0 >= 1) _hm.multiply(pivotM(T.k, _hq2.setFromAxisAngle(T.bend, c * 0.6))); if (sg0 >= 2) _hm.multiply(pivotM(T.j, _hq2.setFromAxisAngle(T.bend, c * 0.8))); } }
+        const curl = eb.kind === 'fingers' ? (F && hp[eb.finger] != null ? hp[eb.finger] : hp.curl) : eb.kind === 'middle' ? hp.mid : 0;
+        if (curl && F) { const a = curl * 1.55;
+          _hm.multiply(pivotM(F.k, _hq2.setFromAxisAngle(F.bend, a * 0.55)));
+          if (sg0 >= 1) _hm.multiply(pivotM(F.j2, _hq2.setFromAxisAngle(F.bend, a * 0.7)));
+          if (sg0 >= 2) _hm.multiply(pivotM(F.j3, _hq2.setFromAxisAngle(F.bend, a * 0.5))); }
         // (the knuckle takes about half the curl, each further joint a bit more, so a closing hand wraps round, not folds flat)
-        if (curl) { const sg = eb.seg || 0, a = curl * 1.55 * ax.curlSign;
+        else if (curl) { const sg = eb.seg || 0, a = curl * 1.55 * ax.curlSign;
           _hm.multiply(pivotM(ax.knuckle, _hq2.setFromAxisAngle(ax.width, sg ? a * 0.55 : a * (ax.joint2 ? 0.55 : 1))));
           if (sg >= 1) _hm.multiply(pivotM(ax.joint2, _hq2.setFromAxisAngle(ax.width, a * 0.7)));
           if (sg >= 2) _hm.multiply(pivotM(ax.joint3, _hq2.setFromAxisAngle(ax.width, a * 0.5))); }
