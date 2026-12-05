@@ -117,12 +117,30 @@ Charli's scan was taken with her arms against her sides, so the inside of each a
 
 ## Cost
 
-`rig.update` takes about 0.04 ms per person per frame on the test machine (all 8 people: about 0.2 ms at the MEDIUM (Quest) tier). People off-screen and far away update every other frame, as before (`main.js updateCast`).
+`rig.update` takes about 0.02 ms per person per frame on the test machine, warmed up, and about 0.05 ms for someone with a skirt (all 8 people: about 0.34 ms with the three skirts' springs). People off-screen and far away update every other frame, as before (`main.js updateCast`).
 
-## Stage 2 (not yet built)
+## Stage 2: the skirt's hem (built)
 
-These will be verlet chains with leg, hip and torso collision capsules:
+Lisa, Sophie and Joan (anyone with a long dress, `modelBody.skirt`) have a hem ring: 12 chains round the dress, each with 5 points from just under the hips (`ys[0]`) down to the hem.
 
-- a skirt hem ring (12 chains × 4)
-- coat tails and cuffs
-- hair from the back of the head
+- **Bones:** `skirt<k>_<j>`, kind `cloth`, 60 of them. `k` = 0..11 runs round from the front (+z) towards +x; `j` = 0..4 runs from the top down. That makes 164–175 bones for those three. `r.rig.names` and `PART_OF` put them in `skirt panel`.
+- **Measured once** (`measureHem`, in the finished-skin cache as `r.hemRing`):
+  - each point sits on the outside of the cloth at its height;
+  - where the skinning carries each point comes from the weights of the nearest bit of dress;
+  - each leg (thigh, shin) gets a collision capsule: as thick as the leg's own skin, but never reaching the dress as it stands.
+- **Skin:** the dress below `ys[0]` (any point with at least 15% on the dress panel) goes wholly onto the chains, the two either side round the dress and the two points either side down them. The waist above stays as it was, so the top ring meets it exactly.
+- **Each frame** (`Rig.hemStep`):
+  - every point is pulled towards where the skinning would carry it: firmer high up, looser at the hem;
+  - it keeps its inertia, so the hem lags a start and swings on after a stop or a turn;
+  - it is kept its length from the point above;
+  - it is pushed off the legs, and never gets nearer a leg than where it should hang;
+  - it is never more than 10% of the height from its target, and only as far as it hangs off the nearest leg's skin (a dress hanging close round the calf can't be left behind for the knee to come through).
+- **Turning:** a point turns as the dress would hang. The spring's own lag only shifts the cloth, so the dress's inside between the legs can't swing out through it.
+- **Who runs it:** only people drawn in the last 0.6 s (`drawnAt`); anyone else's hangs where the skinning puts it. A jump of more than 0.4 m (a teleport, sitting down from across the room) snaps it, and it runs at the person's update rate (every other frame far away or off screen).
+- **Turning it off:** `?hem=0` turns it off to compare.
+- **Cost:** about 0.03 ms a frame per skirt. All 8 people, all drawn, warmed up: 0.34 ms (0.18 ms without the hems).
+
+### Not built yet
+
+- **Coat tails, cardigan hems and sleeve cuffs:** not attempted. In these scans the cloth is one surface with the body or the sleeve. A chain would first need the cloth cut free and the body under it filled in, as was done for Charli's arms (`armSeparate`).
+- **Hair:** not attempted. Charli's long hair lies against the back of her dress and is joined to it in the scan. Freeing it needs the hair cut away and the back under it rebuilt, because the scan never saw that part.

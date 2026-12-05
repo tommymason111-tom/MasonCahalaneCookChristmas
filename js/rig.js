@@ -102,9 +102,53 @@ export function rigSpec(r) {
     }
   }
   const T = bones.filter(b => b.kind === 'toes'); if (T.length === 2) { T[0].other = T[1].i; T[1].other = T[0].i; }
+  // STAGE 2, A SKIRT'S HEM: K chains hung round the dress from just under the hips to the hem, each of J+1 points (measureHem,
+  // kept with the finished skin). Each point is a bone (skirt<k>_<j>, k round from the front, j down from the top): the top
+  // ring rides where the skinning had the dress, the rest are springs that follow it, lag and swing, and are pushed off the legs
+  const H = r.hemRing; let hem = null;
+  if (H && H.db < nD + E.length) { hem = { ...H, bi: [] }; for (let k = 0; k < H.K; k++) for (let j = 0; j <= H.J; j++) { const m = k * (H.J + 1) + j;
+    hem.bi[m] = at({ name: 'skirt' + k + '_' + j, kind: 'cloth', m, R: new THREE.Vector3(H.p[m * 3], H.p[m * 3 + 1], H.p[m * 3 + 2]) }); } }
   const dress = E.findIndex(e => e.kind === 'dress');
   const armBones = new Set(['uArmL', 'lArmL', 'uArmR', 'lArmR'].map(di).filter(i => i >= 0)); E.forEach((e, j) => { if (e.name.startsWith('lArm')) armBones.add(nD + j); });
-  return { bones, names, rest, pairs, chains, helpers, armBones, pelvis: pel, nCoarse: nD + E.length, dress: dress < 0 ? -1 : nD + dress, h, kH };
+  return { bones, names, rest, pairs, chains, helpers, armBones, pelvis: pel, nCoarse: nD + E.length, dress: dress < 0 ? -1 : nD + dress, hem, h, kH };
+}
+
+// A SKIRT'S HEM RING, measured from the scan (once, kept with the finished skin): round the dress (ragdoll.js's dress panel),
+// K chains from just under the hips down to the hem, each point on the outside of the cloth at its height; where the skinning
+// carries each point (the weights of the nearest bit of dress); and the legs it's pushed off (capsules a little inside the
+// legs' own skin, so the dress never touches them standing still)
+const NO_HEM = typeof location !== 'undefined' && /[?&]hem=0/.test(location.search);
+export function measureHem(r, geo, SI, SW) {
+  const D = r.defs, nD = D.length, E = r.extraBones || [], de = E.findIndex(e => e.kind === 'dress'); if (de < 0 || !r.dressAxes) return null;
+  const db = nD + de, P = geo.attributes.position, n = P.count, kH = (r.height || 1.7) / 1.68, pv = r.dressAxes.pivot, K = 12, J = 4;
+  const hipY = D.find(d => d.name === 'uLegL').a.y, top = hipY - 0.06 * kH; let lo = 1e9; const cl = [];
+  for (let i = 0; i < n; i++) { let w = 0; for (let j = 0; j < 4; j++) if (SI[i * 4 + j] === db) w += SW[i * 4 + j]; if (w < 0.15 || P.getY(i) > top + 0.02 * kH) continue; cl.push(i); lo = Math.min(lo, P.getY(i)); }
+  if (cl.length < 200 || top - lo < 0.15 * kH) return null;
+  const ys = []; for (let j = 0; j <= J; j++) ys.push(top - (top - lo - 0.01 * kH) * j / J);
+  const rad = new Float32Array(K * (J + 1)).fill(-1), step = ys[0] - ys[1];
+  for (const i of cl) { const y = P.getY(i), j = Math.round((ys[0] - y) / step); if (j < 0 || j > J || Math.abs(y - ys[j]) > 0.35 * step) continue;
+    const dx = P.getX(i) - pv.x, dz = P.getZ(i) - pv.z; let th = Math.atan2(dx, dz); if (th < 0) th += 2 * Math.PI; const u = th / (2 * Math.PI) * K, k = Math.round(u) % K; if (Math.abs(u - Math.round(u)) > 0.3) continue;
+    const m = k * (J + 1) + j; rad[m] = Math.max(rad[m], Math.hypot(dx, dz)); }
+  for (let it = 0; it < 3; it++) for (let k = 0; k < K; k++) for (let j = 0; j <= J; j++) { const m = k * (J + 1) + j; if (rad[m] > 0) continue;
+    const nb = [((k + 1) % K) * (J + 1) + j, ((k + K - 1) % K) * (J + 1) + j, j > 0 ? m - 1 : -1, j < J ? m + 1 : -1].filter(q => q >= 0 && rad[q] > 0); if (nb.length) rad[m] = nb.reduce((a, q) => a + rad[q], 0) / nb.length; }
+  if ([...rad].some(x => x <= 0)) return null;
+  const p = new Float32Array(K * (J + 1) * 3), w = [], _p = new THREE.Vector3();
+  for (let k = 0; k < K; k++) { const th = 2 * Math.PI * k / K; for (let j = 0; j <= J; j++) { const m = k * (J + 1) + j; p[m * 3] = pv.x + Math.sin(th) * rad[m]; p[m * 3 + 1] = ys[j]; p[m * 3 + 2] = pv.z + Math.cos(th) * rad[m];
+    let best = -1, bd = Infinity; for (const i of cl) { const d = (P.getX(i) - p[m * 3]) ** 2 + (P.getY(i) - ys[j]) ** 2 + (P.getZ(i) - p[m * 3 + 2]) ** 2; if (d < bd) { bd = d; best = i; } }
+    const ws = []; for (let q = 0; q < 4; q++) if (SW[best * 4 + q] > 0.01 && SI[best * 4 + q] < nD + E.length) ws.push(SI[best * 4 + q], SW[best * 4 + q]);
+    let tw = 0; for (let q = 1; q < ws.length; q += 2) tw += ws[q]; for (let q = 1; q < ws.length; q += 2) ws[q] /= tw || 1; w.push(ws); } }
+  // (the legs: a capsule along each thigh and shin, as thick as the leg but never reaching the dress as it stands)
+  const caps = [];
+  for (const nm of ['uLegL', 'lLegL', 'uLegR', 'lLegR']) { const ci = D.findIndex(d => d.name === nm); if (ci < 0) continue; const d = D[ci];
+    let md = Infinity; for (let m = 0; m < K * (J + 1); m++) { if (m % (J + 1) === 0) continue; _p.set(p[m * 3], p[m * 3 + 1], p[m * 3 + 2]); const ab = d.b.clone().sub(d.a), t = Math.min(1, Math.max(0, _p.clone().sub(d.a).dot(ab) / ab.lengthSq())); md = Math.min(md, _p.distanceTo(d.a.clone().addScaledVector(ab, t))); }
+    // (the leg's own skin: how far most of it stands off the leg's line, plus a centimetre, so a knee coming forward meets the
+    //  dress before it can poke through it)
+    const ds = [], ab = d.b.clone().sub(d.a), L2 = ab.lengthSq();
+    for (let i = 0; i < n; i += 3) { if (SI[i * 4] !== ci || SW[i * 4] < 0.6) continue; let wd = 0; for (let q = 0; q < 4; q++) if (SI[i * 4 + q] === db) wd += SW[i * 4 + q]; if (wd > 0.05) continue;
+      _p.set(P.getX(i), P.getY(i), P.getZ(i)); const t = _p.clone().sub(d.a).dot(ab) / L2; if (t < 0.1 || t > 0.95) continue; ds.push(_p.distanceTo(d.a.clone().addScaledVector(ab, t))); }
+    ds.sort((x, y) => x - y); const own = ds.length > 30 ? ds[Math.floor(ds.length * 0.85)] + 0.01 * kH : 0;
+    const rr = Math.min(Math.max(d.r || 0.06 * kH, own), 0.95 * md); if (rr > 0.01 * kH) caps.push({ i: ci, a: [d.a.x, d.a.y, d.a.z], b: [d.b.x, d.b.y, d.b.z], r: rr, own: Math.max(d.r || 0, own) }); }
+  return { K, J, ys, c: [pv.x, pv.z], p: Array.from(p), w, caps, db };
 }
 
 // ---------------------------------------------------------------- the skin's weights onto the fine bones (once, cached)
@@ -128,6 +172,7 @@ export function measureFace(r, geo, SI, SW) {
 
 export function refineSkin(r, geo, sk) {
   r.faceRig = null; try { r.faceRig = measureFace(r, geo, sk.skinIndex, sk.skinWeight); } catch (e) { console.warn('face', e); }
+  r.hemRing = null; if (!NO_HEM) try { r.hemRing = measureHem(r, geo, sk.skinIndex, sk.skinWeight); } catch (e) { console.warn('hem ring', e); }
   const spec = rigSpec(r); if (!spec) return sk;
   const P = geo.attributes.position, n = P.count, SI = sk.skinIndex.slice(), SW = sk.skinWeight.slice();      // (on copies: a failure leaves the skin as it was)
   const pairOf = new Map(); for (const p of spec.pairs) pairOf.set(p.P * 4096 + p.C, p);
@@ -156,7 +201,13 @@ export function refineSkin(r, geo, sk) {
   for (let i = 0; i < n; i++) {
     const o = i * 4; let dressy = false;
     for (let j = 0; j < 4; j++) if (SW[o + j] > 0 && SI[o + j] === spec.dress) dressy = true;
-    if (dressy) continue;
+    if (dressy) { const H = spec.hem; if (!H) continue; let wd = 0; for (let j = 0; j < 4; j++) if (SI[o + j] === spec.dress) wd += SW[o + j];
+      const y = P.getY(i); if (wd < 0.15 || y >= H.ys[0]) continue;      // (the waist, and skin the dress only just touches (round the shoes, the legs through a slit): as the skinning made it)
+      // (the dress itself: wholly on the hem's chains, the two either side of it round the dress, the two points either side of it down them)
+      let j0 = 0; while (j0 < H.J - 1 && y < H.ys[j0 + 1]) j0++; const fb = Math.min(1, Math.max(0, (H.ys[j0] - y) / (H.ys[j0] - H.ys[j0 + 1])));
+      let th = Math.atan2(P.getX(i) - H.c[0], P.getZ(i) - H.c[1]); if (th < 0) th += 2 * Math.PI; const u = th / (2 * Math.PI) * H.K, k0 = Math.floor(u) % H.K, k1 = (k0 + 1) % H.K, fa = u - Math.floor(u);
+      const B = (k, j) => H.bi[k * (H.J + 1) + j], ws = [[B(k0, j0), (1 - fa) * (1 - fb)], [B(k1, j0), fa * (1 - fb)], [B(k0, j0 + 1), (1 - fa) * fb], [B(k1, j0 + 1), fa * fb]].sort((x, z) => z[1] - x[1]);
+      for (let j = 0; j < 4; j++) { SI[o + j] = ws[j][0]; SW[o + j] = ws[j][1]; } continue; }
     // (skin the scan fused between an arm and the hips, an arm held down by the side: left as the skinning made it)
     let arm = 0, hips = 0; for (let j = 0; j < 4; j++) { const b = SI[o + j], w = SW[o + j]; if (w > 0.03 && spec.armBones.has(b)) arm = 1; if (w > 0.03 && b === spec.pelvis) hips = 1; }
     if (arm && hips) continue;      // (a long dress's panel is left as the skinning made it: the dress has its own bone and swing)
@@ -234,6 +285,7 @@ export class Rig {
     const all = r.bones, nC = s.nCoarse, P = this.P, Q = this.Q, S = this.S;
     for (let i = 0; i < nC; i++) { const b = all[i]; P[i].copy(b.position); Q[i].copy(b.quaternion); S[i].copy(b.scale); }
     this.t += dt; const now = performance.now(), seen = now - this.drawnAt < 600;
+    if (s.hem) this.hemStep(dt, seen);
     for (const b of s.bones) {
       const i = b.i, p = P[i], q = Q[i], sc = S[i];
       switch (b.kind) {
@@ -252,6 +304,7 @@ export class Rig {
             B.v.addScaledVector(acc.clampLength(0, 40), -dt).addScaledVector(B.o, -260 * dt).multiplyScalar(Math.exp(-14 * dt)); B.o.addScaledVector(B.v, dt).clampLength(0, 0.012 * s.kH); B.lastV.copy(vel); }
           else { B.o.set(0, 0, 0); B.v.set(0, 0, 0); B.lastV.set(0, 0, 0); }
           (B.last || (B.last = new THREE.Vector3())).copy(p); p.add(B.o); break; }
+        case 'cloth': { const C = this.cloth, m = b.m; p.set(C.x[m * 3], C.x[m * 3 + 1], C.x[m * 3 + 2]); q.copy(C.q[m]); sc.copy(S[s.hem.db]); break; }
         case 'jaw': q.copy(Q[b.B]).multiply(_q.setFromAxisAngle(_X, 0.3 * (this.params.jaw || 0))); this.D(b.B, b.R, p); sc.copy(S[b.B]); break;
         case 'cheek': { q.copy(Q[b.B]); this.D(b.B, b.R, p); const sm = this.params.smile || 0; sc.copy(S[b.B]).multiplyScalar(1 + 0.1 * sm); p.add(_v.set(0, 0.004 * s.kH * sm, 0).applyQuaternion(q)); break; }
         case 'toes': { q.copy(Q[b.B]); this.D(b.B, b.R, p); sc.copy(S[b.B]);
@@ -267,6 +320,68 @@ export class Rig {
     }
   }
 }
+// STAGE 2, THE HEM'S SPRINGS (each frame, before the bones): each point of the hem's chains follows where the skinning would
+// carry it (its target), lagging and swinging with how the hips move, kept its length from the point above, pushed off the
+// legs, and never more than a hand's width from its target. Only for people drawn lately (anyone else's hangs where the
+// skinning puts it), and at the rate the person is updated (every other frame far away or off screen: main.js).
+Rig.prototype.hemStep = function (dt, seen) {
+  const H = this.spec.hem, K = H.K, J1 = H.J + 1, N = K * J1, kH = this.spec.kH;
+  let C = this.cloth;
+  if (!C) { C = this.cloth = { x: new Float32Array(N * 3), pv: new Float32Array(N * 3), t: new Float32Array(N * 3), q: Array.from({ length: N }, () => new THREE.Quaternion()), live: false, cap: H.caps.map(() => [new THREE.Vector3(), new THREE.Vector3()]), rest: [] };
+    for (let m = 0; m < N; m++) { const j = m % J1; C.rest[m] = j ? Math.hypot(H.p[m * 3] - H.p[m * 3 - 3], H.p[m * 3 + 1] - H.p[m * 3 - 2], H.p[m * 3 + 2] - H.p[m * 3 - 1]) : 0; } }
+  const X = C.x, PV = C.pv, T = C.t, pt = _v3;
+  // (where the skinning carries each point: each bone that carries any of them as a matrix, once a frame, then blended)
+  if (!C.ub) { C.ub = [...new Set(H.w.flatMap(w => w.filter((_, q) => q % 2 === 0)))]; C.M = new Float64Array(C.ub.length * 12); C.slot = new Map(C.ub.map((b, i) => [b, i * 12])); C.wm = H.w.map(w => w.map((v, q) => q % 2 === 0 ? C.slot.get(v) : v)); }
+  const M = C.M, Q = this.Q, S = this.S, P = this.P, R = this.spec.rest;
+  for (let u = 0; u < C.ub.length; u++) { const b = C.ub[u], q = Q[b], sc = S[b], o = u * 12, x = q.x, y = q.y, z = q.z, w = q.w;
+    const r00 = 1 - 2 * (y * y + z * z), r01 = 2 * (x * y - z * w), r02 = 2 * (x * z + y * w), r10 = 2 * (x * y + z * w), r11 = 1 - 2 * (x * x + z * z), r12 = 2 * (y * z - x * w), r20 = 2 * (x * z - y * w), r21 = 2 * (y * z + x * w), r22 = 1 - 2 * (x * x + y * y);
+    M[o] = r00 * sc.x; M[o + 1] = r01 * sc.y; M[o + 2] = r02 * sc.z; M[o + 4] = r10 * sc.x; M[o + 5] = r11 * sc.y; M[o + 6] = r12 * sc.z; M[o + 8] = r20 * sc.x; M[o + 9] = r21 * sc.y; M[o + 10] = r22 * sc.z;
+    const rb = R[b]; M[o + 3] = P[b].x - (M[o] * rb.x + M[o + 1] * rb.y + M[o + 2] * rb.z); M[o + 7] = P[b].y - (M[o + 4] * rb.x + M[o + 5] * rb.y + M[o + 6] * rb.z); M[o + 11] = P[b].z - (M[o + 8] * rb.x + M[o + 9] * rb.y + M[o + 10] * rb.z); }
+  for (let m = 0; m < N; m++) { const w = C.wm[m], px = H.p[m * 3], py = H.p[m * 3 + 1], pz = H.p[m * 3 + 2]; let tx = 0, ty = 0, tz = 0;
+    for (let q = 0; q < w.length; q += 2) { const o = w[q], k = w[q + 1]; tx += k * (M[o] * px + M[o + 1] * py + M[o + 2] * pz + M[o + 3]); ty += k * (M[o + 4] * px + M[o + 5] * py + M[o + 6] * pz + M[o + 7]); tz += k * (M[o + 8] * px + M[o + 9] * py + M[o + 10] * pz + M[o + 11]); }
+    T[m * 3] = tx; T[m * 3 + 1] = ty; T[m * 3 + 2] = tz; }
+  const h = Math.min(dt, 1 / 20);
+  let snap = !seen || !C.live || !(h > 0);
+  if (!snap) for (let m = 0; m < N; m += J1) if (Math.abs(T[m * 3] - X[m * 3]) + Math.abs(T[m * 3 + 2] - X[m * 3 + 2]) > 0.4) { snap = true; break; }      // (a jump: a teleport, sat down from across the room)
+  if (snap) { X.set(T); PV.set(T); C.live = seen; }
+  else {
+    H.caps.forEach((c, ci) => { const A = C.cap[ci][0], B = C.cap[ci][1]; this.D(c.i, pt.set(c.a[0], c.a[1], c.a[2]), A); this.D(c.i, pt.set(c.b[0], c.b[1], c.b[2]), B); });
+    const drag = Math.exp(-2.5 * h), lim = 0.1 * kH;
+    for (let m = 0; m < N; m++) { const j = m % J1, o = m * 3;
+      if (!j) { X[o] = T[o]; X[o + 1] = T[o + 1]; X[o + 2] = T[o + 2]; PV[o] = T[o]; PV[o + 1] = T[o + 1]; PV[o + 2] = T[o + 2]; continue; }
+      const f = 1 - Math.exp(-(26 - 3 * j) * h);      // (the pull to where it should hang: firmer high up, looser at the hem)
+      for (let c = 0; c < 3; c++) { const x = X[o + c], v = (x - PV[o + c]) * drag; PV[o + c] = x; X[o + c] = x + v + (T[o + c] - x - v) * f; }
+      // (its length from the point above)
+      const u = o - 3; let dx = X[o] - X[u], dy = X[o + 1] - X[u + 1], dz = X[o + 2] - X[u + 2]; const L = Math.hypot(dx, dy, dz) || 1, R = C.rest[m];
+      if (L > 1.03 * R || L < 0.85 * R) { const k = Math.min(1.03 * R, Math.max(0.85 * R, L)) / L; X[o] = X[u] + dx * k; X[o + 1] = X[u + 1] + dy * k; X[o + 2] = X[u + 2] + dz * k; }
+      // (off the legs)
+      let room = Infinity;
+      for (let ci = 0; ci < H.caps.length; ci++) { const A = C.cap[ci][0], B = C.cap[ci][1], rc = H.caps[ci].r;
+        const ax = B.x - A.x, ay = B.y - A.y, az = B.z - A.z, t = Math.min(1, Math.max(0, ((X[o] - A.x) * ax + (X[o + 1] - A.y) * ay + (X[o + 2] - A.z) * az) / (ax * ax + ay * ay + az * az || 1)));
+        // (and never nearer the leg than where it should hang is, up to the leg's own thickness: a dress hanging close to the leg
+        //  isn't left behind for the knee or calf to come through it)
+        const tt = Math.min(1, Math.max(0, ((T[o] - A.x) * ax + (T[o + 1] - A.y) * ay + (T[o + 2] - A.z) * az) / (ax * ax + ay * ay + az * az || 1)));
+        const dT = Math.hypot(T[o] - (A.x + ax * tt), T[o + 1] - (A.y + ay * tt), T[o + 2] - (A.z + az * tt)), r = Math.max(rc, Math.min(0.98 * dT, H.caps[ci].own || 0));
+        room = Math.min(room, dT - (H.caps[ci].own || rc));
+        dx = X[o] - (A.x + ax * t); dy = X[o + 1] - (A.y + ay * t); dz = X[o + 2] - (A.z + az * t); const d = Math.hypot(dx, dy, dz);
+        if (d < r && d > 1e-6) { const k = r / d; X[o] = A.x + ax * t + dx * k; X[o + 1] = A.y + ay * t + dy * k; X[o + 2] = A.z + az * t + dz * k; } }
+      // (never far from where it should hang)
+      // (as far as it hangs off the nearest leg's skin: a dress close round the calf or the back of the knee can't be left behind
+      //  for the leg to come through it between the chains)
+      dx = X[o] - T[o]; dy = X[o + 1] - T[o + 1]; dz = X[o + 2] - T[o + 2]; const e = Math.hypot(dx, dy, dz), lj = lim * j / H.J * Math.min(1, Math.max(0, room / (0.06 * kH)));
+      if (e > lj) { const k = lj / e; X[o] = T[o] + dx * k; X[o + 1] = T[o + 1] + dy * k; X[o + 2] = T[o + 2] + dz * k; }
+    }
+  }
+  // each point's turn: the dress's, swung so its rest line down the chain lies along where the chain should hang (the top
+  // ring half of the way, so the waist above it turns smoothly into the cloth). The spring's own lag and swing only shift the
+  // cloth, never turn it: turned about its chain on the outside, the dress's inside between the legs swung out through it)
+  const Qd = this.Q[H.db];
+  for (let m = 0; m < N; m++) { const j = m % J1, a = j ? m - 1 : m, b = j ? m : m + 1;
+    _v.set(H.p[b * 3] - H.p[a * 3], H.p[b * 3 + 1] - H.p[a * 3 + 1], H.p[b * 3 + 2] - H.p[a * 3 + 2]).applyQuaternion(Qd).normalize();
+    _v2.set(T[b * 3] - T[a * 3], T[b * 3 + 1] - T[a * 3 + 1], T[b * 3 + 2] - T[a * 3 + 2]).normalize();
+    _q.setFromUnitVectors(_v, _v2); if (!j) _q.slerp(_qI, 0.5); C.q[m].copy(_q).multiply(Qd); }
+};
+const _qI = new THREE.Quaternion();
 // the twist of q about the axis ax (a unit vector), as a quaternion / an angle
 function twistOf(q, ax, out) { const d = q.x * ax.x + q.y * ax.y + q.z * ax.z; out.set(ax.x * d, ax.y * d, ax.z * d, q.w); const l = out.length(); return l < 1e-6 ? out.set(0, 0, 0, 1) : out.set(out.x / l, out.y / l, out.z / l, out.w / l); }
 function twistAngle(q, ax) { let d = q.x * ax.x + q.y * ax.y + q.z * ax.z, w = q.w; if (w < 0) { d = -d; w = -w; } return 2 * Math.atan2(d, w); }
