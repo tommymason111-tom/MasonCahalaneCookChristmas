@@ -31,7 +31,7 @@ import { characterGroup, GROUP } from './physics.js';
 import { skinCaps, charGeo, charMat, shellGeo } from './quality.js';      // (QUALITY TIERS: quality.js)
 import { getData, keepData, ver } from './piccache.js';
 import { Rig, refineSkin } from './rig.js';      // (THE FINE RIG: the bones between the parts, rig.js)
-import { texSampler, hemSplit, handCut, handWeights } from './segment.js';      // (body parts told apart by the scan's shape and picture: segment.js)
+import { texSampler, hemSplit, handCut, handWeights, armSeparate } from './segment.js';      // (body parts told apart by the scan's shape and picture: segment.js)
 const NO_RIG = typeof location !== 'undefined' && /[?&]rig=0\b/.test(location.search);      // (?rig=0: without it, to compare)
 // FASTER LOADING: Ragdoll.pace (main.js sets it) is awaited between the big steps of skinning someone, so a person
 // skinned while you're already playing takes a frame's slice at a time instead of one long stop
@@ -253,7 +253,8 @@ export class Ragdoll {
     this.splayed = !bodyOpts.wideStance && !!(bodyOpts.bind && bodyOpts.bind.ankX != null && Math.abs(bodyOpts.bind.ankX - bodyOpts.bind.hipX) > 0.02);      // (wideStance: stays stood as scanned, e.g. a long dress over the feet)      // (feet apart in the scan: gait.js stands them under the hips)
     this.softShoulders = !!bodyOpts.softShoulders;
     this.neckR = bodyOpts.neckR || 0;
-    this.rigid = !!bodyOpts.rigid; this.armFix = !!bodyOpts.armFix; this.smooth = bodyOpts.smooth || 0; this.noCut = !!bodyOpts.noCut;      // (noCut: nothing's cut apart at the seams: they bend (with smooth) instead of opening holes) this.hairTex = bodyOpts.hairTex || 0;      // (armFix: the arms' skin found by a cut inside the arm, not nearest bone: see the skinning)      // (every part a solid piece: see rigidify)
+    this.rigid = !!bodyOpts.rigid; this.armFix = !!bodyOpts.armFix; this.armSplit = bodyOpts.armSplit || 0;      // (armSplit: an arm fused to the side of the body in the scan comes away from it below the armpit: see the cut)
+    this.smooth = bodyOpts.smooth || 0; this.noCut = !!bodyOpts.noCut;      // (noCut: nothing's cut apart at the seams: they bend (with smooth) instead of opening holes) this.hairTex = bodyOpts.hairTex || 0;      // (armFix: the arms' skin found by a cut inside the arm, not nearest bone: see the skinning)      // (every part a solid piece: see rigidify)
     this.narrow = bodyOpts.narrow || null;
     this.skirt = bodyOpts.skirt || 0; this.skirtShin = bodyOpts.skirtShin || 0; this.skirtStiff = bodyOpts.skirtStiff; this.skirtTube = bodyOpts.skirtTube || 0; this.rigidFeet = !!bodyOpts.rigidFeet; this.rigidAnkles = !!bodyOpts.rigidAnkles; this.shoeLum = bodyOpts.shoeLum || 0; this.doubleSide = !!bodyOpts.doubleSide; this.webbed = !!bodyOpts.webbed;      // (skirtStiff: how much the legs swing it, 0..1)      // (a dress: its hem's height, a fraction of the person's: see the skinning)      // (arms-up scans: see the skinning)      // (scale the model to this height: see loadModel)
     this.parts = {};
@@ -656,6 +657,9 @@ export class Ragdoll {
         if (dt < 0.06 * kH) continue; let best = -1, bd = 0.09 * kH; for (const k of arms) { const d = segDist(_v, this.defs[k].a, this.defs[k].b); if (d < bd) { bd = d; best = k; } }
         if (best >= 0) { skinIndex[i * 4] = best; skinWeight[i * 4] = 1; for (let j = 1; j < 4; j++) { skinIndex[i * 4 + j] = 0; skinWeight[i * 4 + j] = 0; } } }
     }
+    // (an arm fused to the side of the body in the scan: the arm's skin and the body's told apart by which way they face, and
+    //  the skin the arm hid given its own part's picture: segment.js)
+    if (this.armSplit && geo.index) try { this.armSplitInfo = armSeparate(this, geo, skinIndex, skinWeight, texSampler(skin.map, geo.attributes.uv)); } catch (e) { console.warn('arm split', e); }
     await pace();      // (FASTER LOADING: a breath between the big steps, see pace below)
     // Elbows and knees bend smoothly: across a band either side of the joint the skin blends from the upper bone to
     // the lower one by how far along the limb it is (nearest-bone weights left sharp creases and spikes there)
@@ -749,6 +753,9 @@ export class Ragdoll {
       const shoulder = (a, b) => this.defs[a].name.startsWith('uArm') && this.defs[b].name === 'chest';
       const core = this.defs.map(d => d.name === 'pelvis' || d.name === 'chest' || d.name.startsWith('uLeg'));
       const hipTop = this.defs.find(d => d.name === 'pelvis').a.y + 0.02 * kH;
+      // (armSplit: below the armpit (that far under the shoulder joint, a fraction of the height) the inner arm and the side of
+      //  the body are fused in the scan: they come apart there, and the skin between is kept on both, see capCuts)
+      const pitY = Math.min(...['uArmL', 'uArmR'].map(nm => this.defs.find(d => d.name === nm).a.y)) - this.armSplit * kH;
       let cut = 0; this._cutTris = [];
       for (let f = 0; f < (this.rigid || this.noCut ? 0 : idx.length); f += 3) {      // (rigid pieces: nothing's cut, every triangle across two parts is copied onto both: rigidify)
         const a = skinIndex[idx[f] * 4], b = skinIndex[idx[f + 1] * 4], c = skinIndex[idx[f + 2] * 4];
@@ -760,7 +767,7 @@ export class Ragdoll {
           for (const [p, q] of [[a, b], [b, c], [a, c]]) {
             if (p === q) continue;
             if (core[p] && core[q] && !(sideOf[p] && sideOf[q] && sideOf[p] !== sideOf[q])) continue;   // shirt hems over the hips stay joined (but the two legs come apart)
-            if (adjacent(p, q) && (shoulder(p, q) || shoulder(q, p))) continue;        // the armpit: the skin stretches with the arm, never tears open (but an arm held against the body in the scan comes away from it further down)
+            if (adjacent(p, q) && (shoulder(p, q) || shoulder(q, p)) && !(this.armSplit && cy < pitY)) continue;        // the armpit: the skin stretches with the arm, never tears open (but an arm held against the body in the scan comes away from it further down)
             if (!adjacent(p, q) || ((isArm[p] || isArm[q]) && !near(p, q, cx, cy, cz))) { ok = false; break; }
           }
         }
@@ -1093,11 +1100,16 @@ export class Ragdoll {
       if (ls.every(l => D[l].name.startsWith('lLeg')) && new Set(ls.map(l => D[l].name)).size > 1) continue;      // (and where the two ankles touched in the scan: put back on one of them, it stuck out of the ankle like a fin with every step)
       let target = ls[0]; for (const l of ls) if (rank(l) > rank(target)) target = l;
       if (rank(target) === 0) { target = ls.find((l, i) => ls.indexOf(l) !== i) ?? ls[0]; }        // (no body part in it: whichever two of them share)
-      for (const v of vs) {
-        if (skinIndex[v * 4] === target && skinWeight[v * 4] > 0.99) { newTris.push(v); continue; }
-        const key = v * 64 + target; let nv = dup.get(key); if (nv === undefined) { nv = n + extra.length; dup.set(key, nv); extra.push([v, target]); }
+      // (armSplit: skin between an upper arm and the side of the body, fused in the scan, is kept on both: the body's copy keeps
+      //  its side whole and the arm's keeps the inside of the arm whole, so lifting the arm opens no hole on either, in the
+      //  scan's own picture)
+      const ua = this.armSplit ? ls.find(l => D[l].name.startsWith('uArm')) : undefined, both = ua != null && ls.every(l => l === ua || D[l].name === 'chest');
+      for (const T of both ? [target, ua] : [target]) for (const v of vs) {
+        if (skinIndex[v * 4] === T && skinWeight[v * 4] > 0.99) { newTris.push(v); continue; }
+        const key = v * 64 + T; let nv = dup.get(key); if (nv === undefined) { nv = n + extra.length; dup.set(key, nv); extra.push([v, T]); }
         newTris.push(nv);
       }
+      if (both) this.armSplitTris = (this.armSplitTris || 0) + 1;
     }
     const m = n + extra.length;
     for (const name of Object.keys(geo.attributes)) {

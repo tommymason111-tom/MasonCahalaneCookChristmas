@@ -105,6 +105,16 @@ Before the fine weights, each triangle round the knee is told apart as cloth or 
 
 Each point still has at most 4 bones, so the graphics cost per vertex is unchanged. The bone texture grows from 28 to about 115 matrices.
 
+### Arms fused to the body (`modelBody.armSplit`, `js/segment.js` `armSeparate`)
+
+Charli's scan was taken with her arms against her sides, so the inside of each arm and the side of her body were one surface. Lifting an arm dragged dark webs from the arm to the waist, and pulled strands of hair with it.
+
+- Below the armpit (`armSplit` × the height under the shoulder joint, 0.07 for Charli), the skin between the upper arm and the chest is no longer kept joined.
+- Each point there is told apart by which way it faces. A point facing out from the arm's middle line belongs to the arm. A point facing back at the arm belongs to the side of the body.
+- The triangles between them are kept twice, once on the body and once on the arm (`capCuts`). Lifting the arm opens no hole on either side, and both keep the scan's own picture.
+- Skin the arm hid in the scan was coloured by the scanner's guess, often the colour of the hair. That skin takes the picture of the nearest skin of its own part that could be seen. The search runs across the texture's own pieces, so no triangle spans two of them.
+- There are no new bones. `r.armSplitInfo` and `r.armSplitTris` record what was done.
+
 ## Cost
 
 `rig.update` takes about 0.04 ms per person per frame on the test machine (all 8 people: about 0.2 ms at the MEDIUM (Quest) tier). People off-screen and far away update every other frame, as before (`main.js updateCast`).

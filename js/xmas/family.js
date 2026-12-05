@@ -54,7 +54,7 @@ export const FAMILY = {
   charli: {
     name: 'Charli', role: "Tommy's sister · insurance in London", team: 'mason', color: '#e05a9a', voicePitch: 1.25, emoji: '📱',
     lowArms: true,      // (no arm right up over the head: squad.js capArms)
-    model: './assets/family/charli.glb', modelBody: { h: H.charli, fit: true, doubleSide: true, armFix: true, smooth: 3, hairTex: 0.22, bind: bindFromMarks(H.charli, { sh: [0.109, 0.830, -0.02], el: [0.120, 0.654, -0.033], ha: [0.125, 0.511, 0.005] }, { girth: 0.92 }) },
+    model: './assets/family/charli.glb', modelBody: { h: H.charli, fit: true, doubleSide: true, armFix: true, armSplit: 0.07, smooth: 3, hairTex: 0.22, bind: bindFromMarks(H.charli, { sh: [0.109, 0.830, -0.02], el: [0.120, 0.654, -0.033], ha: [0.125, 0.511, 0.005] }, { girth: 0.92 }) },
     blurb: 'Works in insurance in London and is always off travelling somewhere new. Once fell asleep on the train and woke up in Shoeburyness.',
     banks: {
       greet: ['Merry Christmas! Everyone stand still, I need one photo. ONE.', 'Nan! You look lovely! Is that new? It\'s the same one. Still lovely.'],

@@ -241,3 +241,69 @@ export function handWeights(geo, list, cut, ax, kH, B, si, sw) {
     for (let j = 0; j < 4; j++) { const x = e[j]; si[i * 4 + j] = x ? x[0] : 0; sw[i * 4 + j] = x ? x[1] / t : 0; }
   }
 }
+
+// ARMS FUSED TO THE BODY (modelBody.armSplit): a scan stood with its arms against its sides has the inside of each arm and
+// the side of the body as one surface, with the skin between them guessed by position, so lifting an arm dragged strips of
+// the sleeve off the body and left them hanging, or pulled the side of the body out with the arm. Below the armpit each point
+// there is told apart by which way it faces: a point facing out from the arm's middle line is the arm's, a point facing back
+// at the arm is the body's side. And the skin the arm hid in the scan (the scanner coloured it with whatever it guessed,
+// often the hair's colour) takes the picture of the nearest skin of its own part that could be seen, so the side of the body
+// and the inside of the arm show the dress, not a smear of hair, once the arm is up.
+export function armSeparate(r, geo, si, sw, tex) {
+  const pos = geo.attributes.position, uv = geo.attributes.uv, n = pos.count, D = r.defs, kH = r.height / 1.68, idx = geo.index && geo.index.array;
+  if (!idx) return null;
+  const I = (nm) => D.findIndex(d => d.name === nm), chest = I('chest'), pelvis = I('pelvis'), head = I('head');
+  // the scan's own surface facing (the welded copies of a point share it)
+  const nrm = new Float32Array(n * 3), W = weldIds(pos), acc = new Float32Array(W.count * 3);
+  for (let f = 0; f < idx.length; f += 3) { const a = idx[f], b = idx[f + 1], c = idx[f + 2];
+    const ux = pos.getX(b) - pos.getX(a), uy = pos.getY(b) - pos.getY(a), uz = pos.getZ(b) - pos.getZ(a), vx = pos.getX(c) - pos.getX(a), vy = pos.getY(c) - pos.getY(a), vz = pos.getZ(c) - pos.getZ(a);
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; for (const v of [a, b, c]) { const o = W.id[v] * 3; acc[o] += nx; acc[o + 1] += ny; acc[o + 2] += nz; } }
+  for (let v = 0; v < n; v++) { const o = W.id[v] * 3, l = Math.hypot(acc[o], acc[o + 1], acc[o + 2]) || 1; nrm[v * 3] = acc[o] / l; nrm[v * 3 + 1] = acc[o + 1] / l; nrm[v * 3 + 2] = acc[o + 2] / l; }
+  const pitY = Math.min(D[I('uArmL')].a.y, D[I('uArmR')].a.y) - r.armSplit * kH, hipY = D[I('uLegL')].a.y;
+  const seg = (v, d, out) => { const ax = d.b.x - d.a.x, ay = d.b.y - d.a.y, az = d.b.z - d.a.z, L2 = ax * ax + ay * ay + az * az || 1;
+    const t = Math.max(0, Math.min(1, ((pos.getX(v) - d.a.x) * ax + (pos.getY(v) - d.a.y) * ay + (pos.getZ(v) - d.a.z) * az) / L2));
+    out[0] = pos.getX(v) - (d.a.x + ax * t); out[1] = pos.getY(v) - (d.a.y + ay * t); out[2] = pos.getZ(v) - (d.a.z + az * t); return Math.hypot(out[0], out[1], out[2]); };
+  const set1 = (v, b) => { si[v * 4] = b; sw[v * 4] = 1; for (let j = 1; j < 4; j++) { si[v * 4 + j] = 0; sw[v * 4 + j] = 0; } };
+  const info = { toArm: 0, toBody: 0, hairBack: 0, recoloured: 0 }, zone = new Int8Array(n), dmA = new Float32Array(n).fill(1e9), off = [0, 0, 0], o2 = [0, 0, 0];
+  for (const S of ['L', 'R']) {
+    const ku = I('uArm' + S), kl = I('lArm' + S); if (ku < 0 || kl < 0) continue; const sx = S === 'L' ? 1 : -1;
+    for (let v = 0; v < n; v++) { const y = pos.getY(v); if (y > pitY + 0.02 * kH || y < hipY - 0.05 * kH || pos.getX(v) * sx < 0.03 * kH) continue;
+      const du = seg(v, D[ku], off), dl = seg(v, D[kl], o2), d = Math.min(du, dl), o = du <= dl ? off : o2, near = du <= dl ? ku : kl;
+      if (d > 0.11 * kH) continue; zone[v] = sx; dmA[v] = d;
+      if (y > pitY) continue;
+      const facing = (o[0] * nrm[v * 3] + o[1] * nrm[v * 3 + 1] + o[2] * nrm[v * 3 + 2]) / (d || 1), b = si[v * 4], isArm = b === ku || b === kl;
+      if (b === head) { set1(v, y > D[chest].a.y ? chest : pelvis); info.hairBack++; }      // (hair-coloured skin under the arm, taken for hair: it's the body's)
+      const b2 = si[v * 4];
+      if (!isArm && (b2 === chest || b2 === pelvis) && d < 0.07 * kH && facing > 0.35) { set1(v, near); info.toArm++; }
+      else if (isArm && facing < -0.35 && d > 0.025 * kH) { set1(v, y > D[chest].a.y ? chest : pelvis); info.toBody++; }
+    }
+  }
+  // the hidden skin's picture: each point the arm covered (the body's side beside the arm; the inside of the arm, facing the
+  // body), coloured unlike its part's skin that could be seen, takes the picture of the nearest such skin that could be seen,
+  // found across the surface's own picture (never across a seam in it, so no triangle spans two pieces of the picture)
+  if (tex && uv) {
+    const c = [0, 0, 0], grp = (v) => { const b = si[v * 4], nm = D[b] ? D[b].name : ''; return nm.includes('Arm') ? 1 : (b === chest || b === pelvis) ? 2 : 0; };
+    const ref = [null, [0, 0, 0, 0], [0, 0, 0, 0]], hidden = new Uint8Array(n);
+    for (let v = 0; v < n; v++) { if (!zone[v] || pos.getY(v) > pitY + 0.02 * kH) continue; const g = grp(v); if (!g) continue;
+      const inward = -nrm[v * 3] * zone[v];      // (facing the middle of the body)
+      const h = g === 2 ? dmA[v] < 0.085 * kH && nrm[v * 3] * zone[v] > -0.2 : inward > 0.45 && dmA[v] < 0.11 * kH;
+      if (h) { hidden[v] = g; continue; } tex.vert(v, c); const R = ref[g]; R[0] += c[0]; R[1] += c[1]; R[2] += c[2]; R[3]++; }
+    for (let g = 1; g < 3; g++) { const R = ref[g]; if (R[3]) { R[0] /= R[3]; R[1] /= R[3]; R[2] /= R[3]; } }
+    const off_ = (v, g) => { tex.vert(v, c); const R = ref[g]; return !R[3] || Math.hypot(c[0] - R[0], c[1] - R[1], c[2] - R[2]) >= 0.09; };
+    const bad = new Uint8Array(n); for (let v = 0; v < n; v++) if (hidden[v] && off_(v, hidden[v])) bad[v] = 1;
+    // (spread outwards from the good skin round each patch, edge by edge, within the picture's own pieces)
+    const nb = Array.from({ length: n }, () => null);
+    for (let f = 0; f < idx.length; f += 3) for (let e = 0; e < 3; e++) { const p = idx[f + e], q = idx[f + (e + 1) % 3]; if (!bad[p] && !bad[q]) continue; (nb[p] || (nb[p] = [])).push(q); (nb[q] || (nb[q] = [])).push(p); }
+    const from = new Int32Array(n).fill(-1); let Q = [];
+    for (let v = 0; v < n; v++) if (bad[v] && nb[v]) for (const q of nb[v]) if (!bad[q] && grp(q) === grp(v) && !off_(q, grp(v))) { from[v] = q; Q.push(v); break; }
+    while (Q.length) { const N2 = []; for (const v of Q) for (const q of nb[v] || []) if (bad[q] && from[q] < 0 && grp(q) === grp(v)) { from[q] = from[v]; N2.push(q); } Q = N2; }
+    // (a piece of the picture that's all hidden skin, with nothing seen to spread from: it all takes one point of the picture,
+    //  the seen skin's own colour, so it's evenly that colour and nothing smears across it)
+    const plain = [0, -1, -1];
+    for (let g = 1; g < 3; g++) { let bd = Infinity; const R = ref[g]; if (!R[3]) continue;
+      for (let v = 0; v < n; v++) { if (!zone[v] || hidden[v] || grp(v) !== g) continue; tex.vert(v, c); const d = Math.hypot(c[0] - R[0], c[1] - R[1], c[2] - R[2]); if (d < bd) { bd = d; plain[g] = v; } } }
+    for (let v = 0; v < n; v++) { const q = from[v] >= 0 ? from[v] : bad[v] && hidden[v] === 2 ? plain[2] : -1; if (q < 0) continue; uv.setXY(v, uv.getX(q), uv.getY(q)); if (from[v] >= 0) info.recoloured++; else info.plain = (info.plain || 0) + 1; }
+    uv.needsUpdate = true;
+  }
+  return info;
+}
