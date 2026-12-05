@@ -71,7 +71,11 @@ export const TEMPO = {
 const BASE = { f: 1, antic: 0.24, ov: 1, ex: 1, bpm: 14, lean: 1 };
 const FINGERS = ['index', 'mid', 'ring', 'pinky', 'thumb'], DRUM = ['pinky', 'ring', 'mid', 'index'], W = { index: 0, mid: 0, ring: 0, pinky: 0, thumb: 0 };
 const F_IN = { pinky: 14, ring: 12, mid: 10.5, index: 9, thumb: 8 }, F_OUT = { index: 14, mid: 12, ring: 10.5, pinky: 9, thumb: 12 };
-const G_POINT = { index: 0, mid: 0.72, ring: 0.8, pinky: 0.86, thumb: 0.5 }, G_OPEN = { index: 0, mid: 0.02, ring: 0.04, pinky: 0.06, thumb: 0 }, G_FLAT = { index: 0.05, mid: 0.05, ring: 0.06, pinky: 0.07, thumb: 0.08 };
+// (pointing: the index pushed straight (a touch past the scan's own relaxed bend) and the others tucked in, but not so far
+//  that a coarser hand's knuckles crumple (past ~0.75; Paul's older, coarser scan from ~0.6, so his go to 0.55);
+//  the thumb over the middle finger. The scans' fingers rest bent, so straight is about -0.4)
+const DRUM_D = 4.4;      // (a bout of Nan's drumming, seconds: the hand up (~0.6 s), the fingers going, the hand down)
+const G_POINT = { index: -0.4, mid: 0.68, ring: 0.72, pinky: 0.74, thumb: 0.55 }, G_OPEN = { index: 0, mid: 0.02, ring: 0.04, pinky: 0.06, thumb: 0 }, G_FLAT = { index: 0.05, mid: 0.05, ring: 0.06, pinky: 0.07, thumb: 0.08 };
 const hash = (s) => { let h = 7; for (const ch of String(s || 'x')) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
 
 // ---- the breath's shape: in over 40% of the breath (eased), out over 60% (passive, longer) ----
@@ -130,7 +134,7 @@ export class Motion {
     // relaxed hand (each finger a little different, left and right not the same)
     this.fv = { lArmL: null, lArmR: null }; this.fOff = {};
     for (const n of ['lArmL', 'lArmR']) { let k = hash(id + n); const o = {}; for (const f of FINGERS) { o[f] = ((k % 11) - 5) * 0.01; k = (k * 1103515245 + 12345) >>> 0; } this.fOff[n] = o; }
-    this.drumT = 8 + (h % 9); this.drumU = -1; this.fidT = 0;
+    this.drumT = 8 + (h % 9); this.drumU = -1; this.drumA = S(); this.fidT = 0;
     this.anticT = -1; this.anticD = 0; this.anticSide = 1;
     this.sitT = -1; this.sitKind = null; this.sitHold = 0;
     this.rig = null; this.rigFor = null; this.rigRan = false;
@@ -231,6 +235,10 @@ export class Motion {
     _q.setFromAxisAngle(_X, hdP + 0.5 * (anticP + sitP) * 0.6 + 0.008 * this.b + sitHead + anticHead); _q2.setFromAxisAngle(_Z, hdR); _q.premultiply(_q2);
     P.head.premultiply(_q);
     // the arms: upper arm on its spring, the forearm on the upper arm's (the whip), each side its own speed
+    // Nan's drumming hand comes up to rest on her tummy (so it's seen, not lost against her dress), on a spring, and goes down after
+    { const want = this.drumU >= 0 && this.drumU < DRUM_D - 0.55 ? 1 : 0; const a = clamp(spring(this.drumA, want, 7 * fk, 0.8, dt), 0, 1.05); if (a > 0.002 && this.drumSide) { const L = this.drumSide === 'lArmL', g = L ? 1 : -1, uN = L ? 'uArmL' : 'uArmR';
+        _q.copy(P[uN]); r.aim(uN, g * 0.2, -0.93, 0.32); P[uN].copy(_q.slerp(P[uN], a));
+        _q.copy(P[this.drumSide]); r.aim(this.drumSide, -g * 0.72, -0.05, 0.7); P[this.drumSide].copy(_q.slerp(P[this.drumSide], a)); } }
     const stickR = c.stick && c.stick.mode === 'hand', busy = c.habit && (c.habit.kind === 'hug' || c.habit.kind === 'cuddle');
     for (let i = 0; i < 2; i++) {
       const S2 = i === 0 ? 'L' : 'R', sg = i === 0 ? 1 : -1, wa = wA * this.armW[i];
@@ -309,8 +317,8 @@ export class Motion {
       const hg = typeof window !== 'undefined' && window.XM && window.XM.mode && window.XM.mode.hunger, imp = hg ? hg.v : 0;
       this.drumT -= dt * (imp > 0.5 ? 4 : 1);
       if (this.drumU < 0 && this.drumT <= 0) { this.drumU = 0; this.drumT = 10 + Math.random() * 18; this.drumSide = (HP.lArmL && !(HP.lArmL.heldF != null && r.frameNo - HP.lArmL.heldF < 3)) ? 'lArmL' : 'lArmR'; }
-    } else if (this.drumU >= 0 && this.drumU < 2.2) this.drumU = 2.2;      // (anything else: she stops, finishing the roll)
-    if (this.drumU >= 0) { this.drumU += dt; if (this.drumU > 2.6) this.drumU = -1; else drum = this.drumSide; }
+    } else if (this.drumU >= 0 && this.drumU < DRUM_D - 0.55) this.drumU = DRUM_D - 0.55;      // (anything else: she stops, finishing the roll, and the hand goes down)
+    if (this.drumU >= 0) { this.drumU += dt; if (this.drumU > DRUM_D) this.drumU = -1; else drum = this.drumSide; }
     for (const n of ['lArmL', 'lArmR']) {
       const ax = AX[n], hp = HP[n]; if (!ax || !hp || !ax.f) continue;
       let fv = this.fv[n]; if (!fv) fv = this.fv[n] = { index: hp.curl, mid: hp.mid, ring: hp.curl, pinky: hp.curl, thumb: Math.min(0.6, 0.75 * hp.curl) };
@@ -327,14 +335,16 @@ export class Motion {
       if (k === 'point' && R) { gs = G_POINT; g = hwS; }
       else if ((k === 'wave' && R) || k === 'stretch') { gs = G_OPEN; g = hwS; }
       else if (k === 'clap') { gs = G_FLAT; g = hwS; }
-      if (gs) for (const f of FINGERS) W[f] += (gs[f] - W[f]) * g;
+      if (gs) for (const f of FINGERS) { const gt = c.id === 'paul' && f !== 'index' ? Math.min(gs[f], 0.55) : gs[f]; W[f] += (gt - W[f]) * g; }
       if (k === 'scratch' && R) { const sc = 0.12 * hwS; W.index += 0.25 * hwS + sc * Math.sin(t * 15); W.mid += 0.25 * hwS + sc * Math.sin(t * 15 + 1); W.ring += 0.25 * hwS + sc * Math.sin(t * 15 + 2); }
       if (k === 'wave' && R) { const fl = 0.06 * hwS; W.index += fl * Math.sin(t * 9); W.mid += fl * Math.sin(t * 9 - 0.6); W.ring += fl * Math.sin(t * 9 - 1.2); W.pinky += fl * Math.sin(t * 9 - 1.8); }
       if (c.speakT > 0.3 && !h) { const sp = 0.07; W.index += sp * Math.sin(t * 2.3 + (R ? 0 : 2)); W.mid += sp * Math.sin(t * 2.3 + (R ? 0.5 : 2.5)); W.thumb += sp * Math.sin(t * 1.7 + (R ? 1 : 3)); }
       // Nan's fingers drumming: each lifts and comes down in turn, little finger first
       let fast = false;
-      if (drum === n) { const p = (this.drumU * 2.3) % 1, on = clamp(Math.min(this.drumU / 0.3, (2.6 - this.drumU) / 0.3), 0, 1); fast = true;
-        for (let i = 0; i < 4; i++) { const f = DRUM[i], d = (p - 0.1 - 0.075 * i) / 0.045, lift = Math.exp(-d * d); W[f] = W[f] * (1 - on) + on * (0.42 - 0.38 * lift); }
+      // (once the hand's on her tummy: the fingertips rest on it at 0.5 and each lifts ~0.45 clear, 1.7 rolls a second, each
+      //  finger up for long enough to be seen from across the room)
+      if (drum === n) { const u2 = this.drumU - 0.6, p = (Math.max(0, u2) * 1.7) % 1, on = clamp(Math.min(u2 / 0.3, (DRUM_D - 0.6 - this.drumU) / 0.3), 0, 1); fast = true;
+        for (let i = 0; i < 4; i++) { const f = DRUM[i], d = (p - 0.12 - 0.12 * i) / 0.07, lift = Math.exp(-d * d); W[f] = W[f] * (1 - on) + on * (0.5 - 0.45 * lift); }
         W.thumb = W.thumb * (1 - on) + on * 0.25; }
       // each finger eased on its own (closing: little finger first; opening: the index first)
       for (const f of FINGERS) { const v = fv[f], w = W[f], rate = fast ? 40 : (w > v ? F_IN[f] : F_OUT[f]) * this.fk, kk = dt * rate / (1 + dt * rate); fv[f] = v + (w - v) * kk; }

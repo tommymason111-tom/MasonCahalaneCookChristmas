@@ -379,10 +379,13 @@ function* fitGen(r, n, m, G) {
     // as well, not just the first finger to touch)
     let per = null;
     if (ax.f) { per = { index: cf, ring: cf, pinky: cf };
-      for (const fn of ['index', 'ring', 'pinky']) { const L = D.subOwn[fn]; if (!L.length) continue; let g2 = cf;
-        for (let c2 = cf + 0.03; c2 <= Math.min(cap, cf + 0.5) + 1e-6; c2 += 0.03) { per[fn] = c2; curlHand(D, cf, cm, L, T0, per); if (depth(D, sdf, Rr, Xs, L) > 0.002) break; g2 = c2; }
-        per[fn] = g2; }
-      { let g2 = cm; for (let c2 = cm + 0.03; c2 <= Math.min(cap, cm + 0.5) + 1e-6; c2 += 0.03) { curlHand(D, cf, c2, D.subM, T0, per); if (depth(D, sdf, Rr, Xs, D.subM) > 0.002) break; g2 = c2; } cm = g2; }      // (and the middle finger)
+      // (on the flat of the hand (a phone), a long finger that reaches past the edge curls on round it, up to 0.8, if it meets
+      //  it there; one that meets nothing just relaxes a little past the edge instead of lying out flat)
+      const pcap = fist ? cap : Math.max(cap, 0.8), keep = (g2, hit, c0) => hit || fist ? g2 : Math.min(g2, Math.max(c0, cap) + 0.15);
+      for (const fn of ['index', 'ring', 'pinky']) { const L = D.subOwn[fn]; if (!L.length) continue; let g2 = cf, hit = false;
+        for (let c2 = cf + 0.03; c2 <= Math.min(pcap, cf + 0.5) + 1e-6; c2 += 0.03) { per[fn] = c2; curlHand(D, cf, cm, L, T0, per); if (depth(D, sdf, Rr, Xs, L) > 0.002) { hit = true; break; } g2 = c2; }
+        per[fn] = keep(g2, hit, cf); }
+      { let g2 = cm, hit = false; for (let c2 = cm + 0.03; c2 <= Math.min(pcap, cm + 0.5) + 1e-6; c2 += 0.03) { curlHand(D, cf, c2, D.subM, T0, per); if (depth(D, sdf, Rr, Xs, D.subM) > 0.002) { hit = true; break; } g2 = c2; } cm = keep(g2, hit, cm); }      // (and the middle finger)
       yield; }
     // THE THUMB OPPOSES (a re-cut hand's own thumb): it closes round the other side until it touches, no further than a
     // fist's thumb (or, on the flat of the hand, just over the edge)
@@ -482,7 +485,8 @@ export class Habits {
     h.d.pose(c, r, u, c.motion ? e : Math.max(0, e), t, h, this);
     // (the older scans (Karen, Charli, Tommy, Paul) can't take an arm right up over the head: the elbow's kept down, the forearm
     // still up, for a wave or a stretch or a glass raised)
-    if (OLD_SCANS.has(c.id)) for (const sd of ['L', 'R']) { const n = 'uArm' + sd, d = _ax.copy(r.parts[n].def.dir).applyQuaternion(r.pose[n]);
+    if (OLD_SCANS.has(c.id) && h.kind !== 'point') for (const sd of ['L', 'R']) {      // (a point is held about level, which they can do)
+    const n = 'uArm' + sd, d = _ax.copy(r.parts[n].def.dir).applyQuaternion(r.pose[n]);
       if (d.y > -0.1) { const g = sd === 'L' ? 1 : -1, k = Math.min(1, (d.y + 0.1) / 0.25), ln = 'lArm' + sd, f = _p.copy(r.parts[ln].def.dir).applyQuaternion(r.pose[ln]), up = f.y > -0.2;
         _q.copy(r.pose[n]); r.aim(n, g * 0.22, -0.9, 0.38); r.pose[n].copy(_q.slerp(r.pose[n], k));
         if (up) { _q.copy(r.pose[ln]); r.aim(ln, g * 0.12, 0.85, 0.5); r.pose[ln].copy(_q.slerp(r.pose[ln], k)); } } }

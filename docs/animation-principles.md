@@ -715,6 +715,10 @@ at half rate (`main.js updateCast`), and the implicit springs take the longer st
 The re-cut hands (Nan, Lisa, Michael, Paul, Jimmy and Sophie's left) have a thumb and four fingers with their own
 joints (`handPose.index/.mid/.ring/.pinky/.thumb`; see `docs/rig.md`). The principles applied to them:
 
+- **Phones (flat grips).** On the flat of the hand the fingers used to stop at the phone's edge (0.42) and a long finger
+  lay out flat past it. Now each finger goes on round the edge (up to 0.8) if it meets the phone there, and one that
+  meets nothing relaxes a little past the edge (Paul's phone: 0.41 flat before, 0.47-0.62 now).
+
 - **Follow-through and overlap (staggered curls).** In a grip (`habits.js gripArm`) each finger eases at its own rate:
   closing, the pinky leads and the index comes last (0.42, 0.36, 0.27 a frame); opening, the index lets go first and
   the pinky last. In the idle layer (`motion.js fingers`) the same order runs on springs (pinky 14/s to index 9/s
@@ -725,12 +729,17 @@ joints (`handPose.index/.mid/.ring/.pinky/.thumb`; see `docs/rig.md`). The princ
 - **Thumb opposition on grips.** The grip fit (`habits.js fitGen`) now closes the thumb on its own (a step then a
   bisection on the thumb's own vertices) until it touches the prop, and each finger goes on separately until it
   touches its own part of the prop. For mugs and the like the score prefers the fingers wrapping round over a pinch.
-- **Staging (gestures read).** Pointing curls the middle, ring and pinky in and leaves the index straight; a wave and a
+- **Staging (gestures read).** Pointing pushes the index straight (curl -0.4: the scans' fingers rest bent, so 0 isn't
+  straight) and tucks the middle, ring and pinky in (0.68-0.74; Paul's coarser older scan crumples at the knuckles past
+  ~0.6, so his stop at 0.55). The older scans (Karen, Charli, Tommy, Paul) used to have a point folded up by the face by
+  the guard that keeps their arms from going overhead (`squad.js capArms`); a point is held about level, so it's let
+  through now; a wave and a
   stretch open the hand flat with a staggered flutter; a clap keeps the hand flat; a scratch wiggles the fingertips;
   talking moves the fingers a touch.
-- **Secondary action and appeal (Nan drums).** When Nan is standing about with nothing to do and gets impatient, she
-  drums her free hand's fingers, pinky to index, in 2.6 s bursts every 10-28 s, four times as often once her hangry
-  meter is over half. Her lines and behaviour are unchanged; it's only her hand.
+- **Secondary action and appeal (Nan drums).** When Nan is standing about with nothing to do and gets impatient, her
+  free hand comes up to rest on her tummy (on a spring, ~0.6 s) and she drums her fingers on it, pinky to index, 1.7
+  rolls a second, each finger lifting ~0.45 of a curl clear, then the hand goes down: 4.4 s bouts every 10-28 s, four
+  times as often once her hangry meter is over half. It reads from 1.5 m. Her lines and behaviour are unchanged.
 
 What's left alone: Karen, Charli and Sophie's right hand aren't re-cut, so they keep the single curl; a prop in the hand
 (a grip, Michael's stick) always wins over the idle layer; the skirts' simulated bones are never driven from here.
