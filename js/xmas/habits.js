@@ -400,7 +400,7 @@ function* fitGen(r, n, m, G) {
   //  short, or a mug shorter than the hand is wide, the little finger otherwise curls on past its end into nothing)
   const slides = fist ? [0, -0.012 * kH, 0.012 * kH] : [0];
   const tilts = fist && D.thumb ? [0, -0.2, -0.4] : [0];
-  for (const tl of tilts) for (const a0 of tries) for (const dw of slides) { turn(tl);
+  search: for (const tl of tilts) for (const a0 of tries) for (const dw of slides) { turn(tl);
     const w0 = (fist ? D.wF : D.wP) + dw;
     // let down onto the palm: the lowest it can go with nothing more than 1.5 mm into it
     curlHand(D, 0.12, 0.12, D.subAll, T0);
@@ -452,6 +452,7 @@ function* fitGen(r, n, m, G) {
     const gaps = (o) => { let g = 0; for (const k in o.fin) g += Math.max(0, o.fin[k] * 1000 - 2); return g; };
     const score = (o) => o.touch * 1000 + o.cnt[PALM] + o.cnt[INDEX] + o.cnt[MIDDLE] + o.cnt[THUMB] + (fist && o.per ? 400 * (o.per.index + o.cm) : 0) - 25 * gaps(o);
     if (!best || score(f) > score(best)) best = f;
+    if (best === f && f.touch >= 3 && gaps(f) <= 4 && f.deep <= 0.0025) break search;      // (good already: every finger on it, nothing through it; the other tilts and slides are only for a hand that isn't)
     yield;
   }
   if (!best) return null;
