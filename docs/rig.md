@@ -24,7 +24,7 @@ That makes 95–97 bones per person, up from 26–28 (113–115 with the re-cut 
 - `r.rig` exists only on a scan model. It is `null` on procedural bodies, `rigid` models and with `?rig=0`. Always guard: `if (r.rig) ...`.
 - `r.rig.params`: these may be set every frame.
   - `breath`: `null` breathes on its own, at 15–18 breaths a minute. A number from 0 (out) to 1 (in) holds the breath there. For example, use 1 for a gasp and a quick 0..1 for panting.
-  - `jaw`: 0 is closed and 1 is open (about 17°), about a hinge in front of the ears. Only the chin and lower lip move, fading out halfway up to the nose (measured from each scan). On a scan whose face couldn't be measured (Karen), the jaw moves nothing. Use it for chewing (Feed Nan), talking or a yawn. It defaults to 0.
+  - `jaw`: 0 is closed and 1 is open (about 17°), about a hinge in front of the ears. Only the chin and lower lip move, fading out halfway up to the nose (measured from each scan). Where the automatic measure fails, the nose and chin are given by hand in family.js (`modelBody.face`, Karen's). Use it for chewing (Feed Nan), talking or a yawn. It defaults to 0.
   - `smile`: 0 to 1. It lifts and rounds the cheeks.
 - `r.rig.pose[boneName] = THREE.Quaternion`: an extra local turn on one fine bone, about its own joint. Only that bone's skin moves; there is no hierarchy. Use it for small extras. For a shrug, `pose.clavicleL` turns about the inner end of the collarbone, so a turn about +z lifts the left shoulder (−z on the right). The clavicles carry up to 90% of the top of the shoulder. Use the parts for anything big.
 - `r.rig.drawnAt`: when the mesh was last drawn (`performance.now()`). The springs only run for people drawn in the last 0.6 s.
@@ -65,6 +65,7 @@ Kinds `swing` and `twist`. Each takes part of the turn about the limb's own line
 - `breath`: the chest swells a little.
 - `belly`: a soft spring that lags a jolt by up to 1.2 cm. It is the only simulated bone in stage 1.
 - `jaw`, `cheekL`, `cheekR`: driven by `params`.
+- **Eyelids** (`r.rig.lids.set(0..1)`, from motion.js's blink): no bones. Each eye is found once on the face (`measureEyes`: an eye-shaped window slid over the skin's picture either side of the nose, both eyes at once; `modelBody.eyes` can narrow the search or give them by hand), and the skin's shader draws the lid down over the painted eye, with the picture of the skin just above it sliding down too and a soft lash line at its edge. Nothing is drawn while the eyes are open.
 
 ### Fingers and thumbs
 
@@ -85,6 +86,12 @@ On a re-cut hand, ragdoll.js's bones per hand are (in `extraBones` order after `
 - `handAxes[side].knuckle`, `.joint2` and `.joint3` are still there (the middle finger's lengths) for anything that works out a curl on its own, such as the grip fit in habits.js. That fit still treats the ring and little fingers as the index finger (kind `fingers`, `1 + seg`), and the thumb as part of the hand. To have the thumb touch a prop, give `thumb` its own code in `handData`, curl it in `curlHand` about `handAxes.thumb`, and set `handPose.thumb` from the fit.
 - Found on Joan, Lisa, Michael, Paul and Jimmy (both hands), and on Sophie's left hand. Karen's and Charli's scans (arms down, hands curled or under hair) and Sophie's right hand can't be cut cleanly. They keep the even split of `indexX1..3` (index, ring and little fingers together) and `middleX1..3`, with no thumb bones, so check `handAxes[side].thumb` before using one. `r.handCutInfo` says which hands were cut.
 - Either way, the skin at each finger joint is shared by the two segments over a band about a quarter of a segment wide, and nothing is cut away, so a curled finger stays whole.
+
+### Thumbs that oppose, finer fingers
+
+- `handAxes[side].thumb.opp`: the thumb also swings across in front of the palm about its base (`handPose.opp`, radians). The grip fit tries it both ways and keeps the least that brings the thumb's pad onto what's held.
+- Something small held in the fingers (a sweet, a stem) is also tried as a pinch: nearer the thumb and lifted off the palm, scored on the thumb, first and middle fingers only, the ring and little fingers curling in under.
+- `modelBody.fineFingers` (Paul's older scan): each finger and thumb triangle is cut in four at skin time (`subdivFingers`, rounded out between the corners' normals, weights halfway), so a curled finger stays round. Kept in the finished-skin cache.
 
 ## The elbow
 

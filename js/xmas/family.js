@@ -69,7 +69,8 @@ export const FAMILY = {
   karen: {
     name: 'Karen', role: "Joan's daughter · Tommy and Charli's mum", team: 'mason', color: '#a8325a', voicePitch: 1.05, emoji: '🍷',
     lowArms: true,      // (no arm right up over the head: squad.js capArms)
-    model: './assets/family/karen.glb', modelBody: { h: H.karen, fit: true, doubleSide: true, armFix: true, smooth: 3, bind: bindFromMarks(H.karen, { sh: [0.109, 0.814, 0], el: [0.122, 0.825, 0.142], ha: [0.140, 0.857, 0.262] }) },
+    model: './assets/family/karen.glb', modelBody: { h: H.karen, fit: true, doubleSide: true, armFix: true, smooth: 3, face: { x: -0.004, noseY: 1.540, noseZ: 0.130, chinY: 1.463 }, eyes: { up: 0.038, wide: 0.038 },      // (face: her nose and chin, measured by hand off the scan's profile (her brow stands out as far as her nose, which fooled the automatic measure))
+      bind: bindFromMarks(H.karen, { sh: [0.109, 0.814, 0], el: [0.122, 0.825, 0.142], ha: [0.140, 0.857, 0.262] }) },
     blurb: "Lisa's sister and Joan's daughter. Very, very tidy: coasters, cushions, a wipe for everything. Cleans for people as her job, then comes home and cleans her own.",
     banks: {
       greet: ['Happy Christmas, Mum! Lisa, you\'re early. You\'re never early.', "Hello, hello! Paul, take the coats. PAUL."],
@@ -84,7 +85,7 @@ export const FAMILY = {
   paul: {
     name: 'Paul', role: "Karen's husband · Tommy and Charli's dad", team: 'mason', color: '#c0392b', voicePitch: 0.6, emoji: '🙋', heavy: true,
     lowArms: true,      // (no arm right up over the head: squad.js capArms)
-    model: './assets/family/paul.glb', modelBody: { h: H.paul, fit: true, doubleSide: true, smooth: 3, girth: 1.25, webbed: true, bind: bindFromMarks(H.paul, { sh: [0.14, 0.80], el: [0.31, 0.807], ha: [0.495, 0.81] }, { girth: 1.2, hipX: 0.062 }) },
+    model: './assets/family/paul.glb', modelBody: { h: H.paul, fit: true, doubleSide: true, smooth: 3, girth: 1.25, webbed: true, fineFingers: true, bind: bindFromMarks(H.paul, { sh: [0.14, 0.80], el: [0.31, 0.807], ha: [0.495, 0.81] }, { girth: 1.2, hipX: 0.062 }) },
     blurb: "Fixes everything, on the cheap: gaffer tape, a paperclip, a fiver off Marketplace. Never buys new, loves a bargain, and works for BT (have you tried turning it off and on again?). Argues about everything, too.",
     banks: {
       greet: ["Merry Christmas, Joan! Where's the pigs in blankets? I'm joking. Where are they?", 'Michael! Michael. Has Lisa let you out?'],
@@ -167,7 +168,7 @@ export const FAMILY = {
   joan: {
     name: 'Joan', role: "Nan · Joan Cook · Karen and Lisa's mum", team: 'cook', color: '#e6b422', voicePitch: 1.15, emoji: '🍫',
     walkMul: 1.25, quick: 1, habitSpeed: 1.25, heels: 0.6,      // (she does everything quick: brisk little steps, like a whippet)
-    model: './assets/family/joan.glb', modelBody: { h: H.joan, fit: true, doubleSide: true, softShoulders: true, neckR: 0.09, skirt: 0.17, skirtAll: true, girth: 1.05, bind: bindFromMarks(H.joan, { sh: [0.11, 0.795, -0.03], el: [0.255, 0.788, -0.047], ha: [0.500, 0.783, -0.083] }, { girth: 1.0, hipX: 0.065, hipY: 0.49, kneeX: 0.115, ankX: 0.172, neckY: 0.85 }) },      // (T-pose, feet apart, dress)
+    model: './assets/family/joan.glb', modelBody: { h: H.joan, fit: true, doubleSide: true, softShoulders: true, shoulderBand: [-0.04, 0.15], neckR: 0.09, skirt: 0.17, skirtAll: true, girth: 1.05, bind: bindFromMarks(H.joan, { sh: [0.11, 0.795, -0.03], el: [0.255, 0.788, -0.047], ha: [0.500, 0.783, -0.083] }, { girth: 1.0, hipX: 0.065, hipY: 0.49, kneeX: 0.115, ankX: 0.172, neckY: 0.85 }) },      // (T-pose, feet apart, dress)
     blurb: "Nan. Kind to everyone, a cuddle for everybody, and does everything at a hundred miles an hour. Lives at Sandy Bay with lots of friends, never misses bingo, and walks everywhere delivering her leaflets. Loves chocolate. Gets a little bit hangry.",
     banks: {
       greet: ['Hello, my darlings! Merry Christmas! Come in, come in, mind the step.', "There they all are! Oh, I've been looking forward to this all week. Come here, give me a cuddle."],

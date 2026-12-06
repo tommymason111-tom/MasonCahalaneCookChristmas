@@ -94,7 +94,7 @@ export function rigAdapter(r) {
   // extra local turn per fine bone (pose[name]) used for the collarbones' shrug. Its fine bones are worked out from the
   // 11 parts inside ragdoll.sync() (rig.update), so the squash goes on the parts just before that (Motion.rigPre).
   if (R && R.params && R.pose && R.spec) {
-    out.fine = R; out.breath = null;
+    out.fine = R; out.breath = null; out.lids = R.lids || null;
     const cl = (nm) => { const b = R.spec.bones && R.spec.bones.find(o => o.name === nm); return b ? { q: new THREE.Quaternion(), sg: (b.R && b.R.x < 0) ? -1 : 1 } : null;      /* (+z lifts the left shoulder, -z the right: rig.md) */ };
     out.clav = [cl('clavicleL'), cl('clavicleR')];
   } else if (R) {      // (duck-typed on purpose: whichever of these the rig provides gets used)
@@ -324,6 +324,7 @@ export class Motion {
       let fv = this.fv[n]; if (!fv) fv = this.fv[n] = { index: hp.curl, mid: hp.mid, ring: hp.curl, pinky: hp.curl, thumb: Math.min(0.6, 0.75 * hp.curl) };
       if ((hp.heldF != null && r.frameNo - hp.heldF < 3) || (hp.netF != null && r.frameNo - hp.netF < 3)) {      // (a grip: habits.js has them; follow it)
         fv.index = hp.index ?? hp.curl; fv.mid = hp.mid; fv.ring = hp.ring ?? hp.curl; fv.pinky = hp.pinky ?? hp.curl; fv.thumb = hp.thumb ?? Math.min(0.6, 0.75 * hp.curl); continue; }
+      if (hp.opp) { hp.opp *= Math.max(0, 1 - dt * 6); if (hp.opp < 1e-3) hp.opp = 0; }      // (a thumb brought across for a pinch goes back beside the hand)
       const o = this.fOff[n], R = n === 'lArmR', base = hp.curl || 0, free = 1 - clamp(base, 0, 1);
       const dr = 0.03 * Math.sin(t * 0.37 + o.index * 300), dr2 = 0.03 * Math.sin(t * 0.29 + o.ring * 300);
       // the relaxed hand (the cascade fades as the hand closes into a fist)
@@ -386,7 +387,10 @@ export class Motion {
     }
     if (k === 'wave' || k === 'cheers' || k === 'clap' || k === 'selfie' || k === 'hug' || k === 'cuddle' || this.happyT > 0) smile = Math.max(smile, 0.7);
     if (k === 'sigh') { smile = 0; shr -= 0.06 * Math.sin(Math.PI * clamp((u - 0.4) / 0.55, 0, 1)); }
-    if (hg && hg.v > 0.75 && this.happyT <= 0) smile = 0;      // (hangry: no smile till she's had something)
+    // (Nan's face with her hunger, kindly: a warm smile while she's content, just a little one when she's peckish, none once
+    //  she's hangry till she's had something, and her shoulders a touch up and tight with it; her happy moves smile)
+    if (hg) { const v = hg.v; if (v < 0.35) smile = Math.max(smile, 0.45); else if (v < 0.62) smile = Math.min(smile, 0.3); else { shr += 0.035; if (this.happyT <= 0) smile = 0; }
+      if (k === 'nh_hum' || k === 'nh_content' || k === 'nh_yum' || k === 'nh_cheer') smile = Math.max(smile, 0.75); }
     // (the scans' mouths are closed: the rig's jaw moves the chin and lower lip, natural to about 0.5; JAW_MAX keeps it
     // under that, so talking never gapes)
     P.jaw = clamp(spring(this.jawS, jaw, 34, 0.85, dt), 0, JAW_MAX);

@@ -335,6 +335,7 @@ function aimMix(r, n, x, y, z, e) { if (e <= 0.001) return; const p = r.pose[n];
 function chestTurn(r, axis, a) { r.pose.chest.premultiply(_qc.setFromAxisAngle(axis, a)); }
 function pelvisTurn(r, axis, a) { r.pose.pelvis.premultiply(_qc.setFromAxisAngle(axis, a)); }
 const folded = (r, k, shake = 0) => { aimMix(r, 'uArmL', 0.25, -0.62, 0.5, k); aimMix(r, 'lArmL', -0.92, 0.12 + shake, 0.32, k); aimMix(r, 'uArmR', -0.25, -0.62, 0.5, k); aimMix(r, 'lArmR', 0.92, 0.22 - shake, 0.32, k); };
+const clasped = (r, k, lift = 0) => { aimMix(r, 'uArmL', 0.1, -0.9, 0.36, k); aimMix(r, 'lArmL', -0.62, -0.22 + lift, 0.74, k); aimMix(r, 'uArmR', -0.1, -0.9, 0.36, k); aimMix(r, 'lArmR', 0.62, -0.22 + lift, 0.74, k); };      // (hands together low in front: content)
 const onHips = (r, k) => { aimMix(r, 'uArmL', 0.62, -0.62, -0.12, k); aimMix(r, 'lArmL', -0.55, -0.35, 0.25, k); aimMix(r, 'uArmR', -0.62, -0.62, -0.12, k); aimMix(r, 'lArmR', 0.55, -0.35, 0.25, k); };
 const head = (c, yaw, pitch, roll = 0) => { c.headExtra = { yaw, pitch, roll }; };
 
@@ -343,11 +344,11 @@ const head = (c, yaw, pitch, roll = 0) => { c.headExtra = { yaw, pitch, roll }; 
 // eased in and out, ended by walking, being knocked over or picked up. sit: can be done sat down; stand: false = sat only.
 const MOVES = {
   // HAPPY
-  nh_hum: { dur: 5, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e, s = Math.sin(t * 2.6);
-    chestTurn(r, _Z, s * 0.06 * k); aimMix(r, 'uArmL', 0.2, -0.78, 0.55, k); aimMix(r, 'lArmL', -0.75, 0.1, 0.62, k); aimMix(r, 'uArmR', -0.2, -0.78, 0.55, k); aimMix(r, 'lArmR', 0.75, 0.16, 0.62, k);
+  nh_hum: { dur: 5, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e, s = Math.sin(t * 2.6);      // (humming along, hands clasped in front, swaying)
+    chestTurn(r, _Z, s * 0.06 * k); clasped(r, k, 0.04 * s);
     head(c, s * 0.16 * k, -0.1 * k, s * 0.2 * k); } },
-  nh_content: { dur: 4.5, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e, pat = Math.max(0, Math.sin(t * 6)) * 0.12;
-    aimMix(r, 'uArmL', 0.15, -0.85, 0.5, k); aimMix(r, 'lArmL', -0.7, 0.05 + pat, 0.7, k); aimMix(r, 'uArmR', -0.15, -0.85, 0.5, k); aimMix(r, 'lArmR', 0.7, 0.05, 0.7, k);
+  nh_content: { dur: 4.5, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e, pat = Math.max(0, Math.sin(t * 6)) * 0.12;      // (content: hands folded on her tummy, one patting it)
+    clasped(r, k); aimMix(r, 'lArmL', -0.62, -0.18 + pat, 0.74, k);
     chestTurn(r, _X, -0.06 * k); head(c, 0, -0.18 * k, 0.12 * k); } },
   // PECKISH
   nh_tap: { dur: 4.5, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e, tap = Math.max(0, Math.sin(t * 9));
@@ -356,8 +357,8 @@ const MOVES = {
   nh_watch: { dur: 4, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e, tp = Math.max(0, Math.sin(t * 10)) * band(u, 0.35, 0.7);
     aimMix(r, 'uArmL', 0.25, -0.72, 0.6, k); aimMix(r, 'lArmL', -0.78, 0.35, 0.5, k); aimMix(r, 'uArmR', -0.1, -0.6, 0.7, k); aimMix(r, 'lArmR', 0.65, 0.3 + tp * 0.12, 0.6, k);
     head(c, 0.32 * k * (1 - band(u, 0.75, 1)), 0.45 * k * (1 - band(u, 0.75, 1)) - 0.15 * band(u, 0.75, 1) * e); } },
-  nh_tummy: { dur: 4.5, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e, a = t * 5;
-    aimMix(r, 'uArmR', -0.15, -0.82, 0.45, k); aimMix(r, 'lArmR', 0.6 + 0.16 * Math.cos(a), 0.05 + 0.14 * Math.sin(a), 0.72, k); aimMix(r, 'uArmL', 0.15, -0.85, 0.4, k); aimMix(r, 'lArmL', -0.55, -0.15, 0.75, k);
+  nh_tummy: { dur: 4.5, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e, a = t * 5;      // (a hand going round on her rumbling tummy)
+    aimMix(r, 'uArmR', -0.1, -0.9, 0.38, k); aimMix(r, 'lArmR', 0.55 + 0.16 * Math.cos(a), -0.3 + 0.13 * Math.sin(a), 0.75, k); aimMix(r, 'uArmL', 0.18, -0.95, 0.15, k); aimMix(r, 'lArmL', 0.05, -0.95, 0.3, k);
     chestTurn(r, _X, 0.1 * k); head(c, 0, 0.35 * k); } },
   nh_peer: { dur: 5, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e;
     aimMix(r, 'uArmR', -0.4, 0.35, 0.8, k); aimMix(r, 'lArmR', 0.75, 0.55, 0.25, k); chestTurn(r, _X, 0.22 * k); chestTurn(r, _Y, Math.sin(t * 1.6) * 0.25 * k);
@@ -407,8 +408,8 @@ const MOVES = {
   nh_catch: { dur: 1.8, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.0, 0.95, 0.04) * e, out = band(u, 0, 0.3, 0.05), inn = sm(0.3, 0.6, u);
     aimMix(r, 'uArmL', 0.2, 0.15 * out - 0.6 * inn, 1 - 0.4 * inn, k); aimMix(r, 'lArmL', -0.2 - 0.6 * inn, 0.35 * out + 0.25 * inn, 1 - 0.4 * inn, k);
     aimMix(r, 'uArmR', -0.2, 0.15 * out - 0.6 * inn, 1 - 0.4 * inn, k); aimMix(r, 'lArmR', 0.2 + 0.6 * inn, 0.35 * out + 0.25 * inn, 1 - 0.4 * inn, k); head(c, 0, -0.1 * out * k + 0.2 * inn * k); } },
-  nh_yum: { dur: 2.6, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.05, 0.93) * e, w = Math.sin(t * 9) * 0.05;
-    aimMix(r, 'uArmL', 0.18, -0.6, 0.65, k); aimMix(r, 'lArmL', -0.75, 0.45, 0.45, k); aimMix(r, 'uArmR', -0.18, -0.6, 0.65, k); aimMix(r, 'lArmR', 0.75, 0.5, 0.45, k);
+  nh_yum: { dur: 2.6, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.05, 0.93) * e, w = Math.sin(t * 9) * 0.05;      // (delighted: hands together up under her chin)
+    aimMix(r, 'uArmL', 0.12, -0.62, 0.7, k); aimMix(r, 'lArmL', -0.4, 0.8, 0.42, k); aimMix(r, 'uArmR', -0.12, -0.62, 0.7, k); aimMix(r, 'lArmR', 0.4, 0.8, 0.42, k);
     chestTurn(r, _Z, w * k); chestTurn(r, _X, -0.08 * k); head(c, w * 2 * k, -0.15 * k, w * 3 * k); } },
   // for whoever's distracting you
   nh_plead: { dur: 3.2, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.92) * e, b = Math.sin(t * 3) * 0.06;

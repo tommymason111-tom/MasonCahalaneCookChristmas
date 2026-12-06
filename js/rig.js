@@ -171,6 +171,7 @@ export function measureHem(r, geo, SI, SW) {
 // The face measured from the skin (once, kept with the finished skin): the tip of the nose and the bottom of the chin, on the
 // middle line of the head
 export function measureFace(r, geo, SI, SW) {
+  if (r.faceMarks) { const f = r.faceMarks; return { x: f.x || 0, noseY: f.noseY, noseZ: f.noseZ, chinY: f.chinY }; }      // (measured by hand: family.js modelBody.face)
   const D = r.defs, hi = D.findIndex(d => d.name === 'head'), hD = D[hi], P = geo.attributes.position, n = P.count, kH = (r.height || 1.7) / 1.68, Hh = hD.b.y - hD.a.y;
   let cx = 0, cn = 0; for (let i = 0; i < n; i++) if (SI[i * 4] === hi && SW[i * 4] > 0.8) { cx += P.getX(i); cn++; } if (cn < 50) return null; cx /= cn;
   let nz = -1e9, ny = 0;
@@ -179,6 +180,63 @@ export function measureFace(r, geo, SI, SW) {
   let cy = 1e9; for (let i = 0; i < n; i++) { if (Math.abs(P.getX(i) - cx) > 0.015 * kH || P.getY(i) > ny || P.getZ(i) < nz - 0.045 * kH) continue; let w = 0; for (let j = 0; j < 4; j++) if (SI[i * 4 + j] === hi) w += SW[i * 4 + j]; if (w > 0.5 && P.getY(i) < cy) cy = P.getY(i); }
   if (!(cy < ny - 0.03 * kH) || ny - cy > 0.12 * kH) return null;
   return { x: cx, noseY: ny, noseZ: nz, chinY: cy };
+}
+
+// THE EYELIDS (the scans have none: their eyes are painted open). Each eye is found on the face, once: the dark of the iris
+// and the lashes (the darkest of the skin's picture, either side of the nose, from the nose's height to under the brow, on
+// the front of the face), and the lid's colour is the skin just above it. A blink draws the lid down over the eye in the
+// skin's own shader (ragdoll.js: uBlink, uEyeL/R, uEyeSz, uLidCol), with a soft lash line at its edge: no extra mesh, so it
+// lies exactly on the scanned surface and costs nothing when the eyes are open. family.js modelBody.eyes can set them by hand.
+export function measureEyes(r) {
+  const m = r.mesh, F = r.faceRig, map = m && m.material && m.material.map, im = map && map.image; if (!m || !F || !im || !m.geometry.attributes.uv) return null;
+  const kH = (r.height || 1.7) / 1.68, P = m.geometry.attributes.position, UV = m.geometry.attributes.uv, n = P.count;
+  const N = 512, cv = document.createElement('canvas'); cv.width = cv.height = N; const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, N, N);
+  const px = g.getImageData(0, 0, N, N).data, flip = map.flipY, tex = (i) => { let u = UV.getX(i) % 1, w = UV.getY(i) % 1; if (u < 0) u += 1; if (w < 0) w += 1; return (Math.min(N - 1, Math.floor((flip ? 1 - w : w) * N)) * N + Math.min(N - 1, Math.floor(u * N))) * 4; };
+  const lum = (o) => (0.3 * px[o] + 0.59 * px[o + 1] + 0.11 * px[o + 2]) / 255;
+  // the front of the face: the vertices within 6 mm of the furthest forward in their 3 mm square
+  const y0 = F.noseY + 0.006 * kH, y1 = F.noseY + 0.05 * kH, front = new Map(), key = (x, y) => Math.round(x / 0.003) * 10007 + Math.round(y / 0.003), cand = [];
+  for (let i = 0; i < n; i++) { const x = P.getX(i) - F.x, y = P.getY(i), z = P.getZ(i), ax = Math.abs(x); if (y < y0 || y > y1 + 0.02 * kH || ax > 0.058 * kH || z < F.noseZ - 0.07 * kH) continue; const k = key(x, y); if (!(front.get(k) >= z)) front.set(k, z); cand.push(i); }
+  // (an eye-shaped window, 18 x 10 mm, slid over the front of the face either side of the nose: where it's darkest on
+  //  average is the eye: the iris, the pupil and the lashes. A brow is above it and longer; the nostrils are below the range)
+  const C = 0.002, dk = new Map(), ck = (cx, cy) => cx * 100003 + cy; const all = [];
+  // (sampled all over each triangle there, not only at its corners: on a coarse scan the iris is painted inside a triangle)
+  const ok = new Uint8Array(n); for (const i of cand) { const x = P.getX(i) - F.x, y = P.getY(i); if (P.getZ(i) >= front.get(key(x, y)) - 0.006) ok[i] = 1; }
+  const idx = m.geometry.index ? m.geometry.index.array : null, T = idx ? idx.length : n, uvAt = (u, w) => { u %= 1; w %= 1; if (u < 0) u += 1; if (w < 0) w += 1; return (Math.min(N - 1, Math.floor((flip ? 1 - w : w) * N)) * N + Math.min(N - 1, Math.floor(u * N))) * 4; };
+  for (let f = 0; f < T; f += 3) { const a = idx ? idx[f] : f, b = idx ? idx[f + 1] : f + 1, c = idx ? idx[f + 2] : f + 2; if (!ok[a] || !ok[b] || !ok[c]) continue;
+    const span = Math.max(Math.hypot(P.getX(a) - P.getX(b), P.getY(a) - P.getY(b)), Math.hypot(P.getX(b) - P.getX(c), P.getY(b) - P.getY(c)), Math.hypot(P.getX(c) - P.getX(a), P.getY(c) - P.getY(a))), K = Math.max(1, Math.min(8, Math.ceil(span / 0.0012)));
+    for (let p1 = 0; p1 <= K; p1++) for (let p2 = 0; p2 <= K - p1; p2++) { const wa = p1 / K, wb = p2 / K, wc = 1 - wa - wb;
+      const x = wa * P.getX(a) + wb * P.getX(b) + wc * P.getX(c) - F.x, y = wa * P.getY(a) + wb * P.getY(b) + wc * P.getY(c), z = wa * P.getZ(a) + wb * P.getZ(b) + wc * P.getZ(c);
+      const l = lum(uvAt(wa * UV.getX(a) + wb * UV.getX(b) + wc * UV.getX(c), wa * UV.getY(a) + wb * UV.getY(b) + wc * UV.getY(c))); all.push(l);
+      const k = ck(Math.round(x / C), Math.round(y / C)), e = dk.get(k); if (e) { e[0] += l; e[1]++; e[2] += z; } else dk.set(k, [l, 1, z]); } }
+  if (all.length < 60) { r.eyeWhy = 'few ' + all.length; return null; }
+  all.sort((a, b) => a - b); const med = all[all.length >> 1];
+  // (both eyes at once, mirrored about the middle of the face, so a shadow under one eye can't pull it off on its own; then
+  //  each settled on its own within 4 mm)
+  const win = (gx, gy) => { let sum = 0, num = 0, zs = 0; for (let dy = -2; dy <= 2; dy++) for (let dx = -4; dx <= 4; dx++) { const e = dk.get(ck(gx + dx, gy + dy)); if (!e) continue; sum += Math.max(0, 1 - e[0] / e[1] / med); num++; zs += e[2] / e[1]; } return num < 25 ? null : { sc: sum / 45, z: zs / num }; };
+  const fx = 0; let best = null;      // (the grid's x is from the middle of the face already)
+  const EM = r.eyeMarks || {}, up = EM.up || 0.046, wide = EM.wide || 0.044;      // (family.js modelBody.eyes: how far above the nose and out from the middle to look, where a fringe or a shadow gets in the way)
+  for (let cy = Math.round((F.noseY + 0.014 * kH) / C); cy <= Math.round((F.noseY + up * kH) / C); cy++) for (let cx = Math.round(0.018 * kH / C); cx <= Math.round(wide * kH / C); cx++) {
+    const a = win(fx + cx, cy), b = win(fx - cx, cy); if (!a || !b) continue; const sc = a.sc + b.sc - Math.abs(a.sc - b.sc) * 0.5; if (!best || sc > best.sc) best = { sc, cx, cy }; }
+  if (!best || best.sc < 0.16) { r.eyeWhy = 'pale ' + (best ? best.sc.toFixed(3) : '-'); return null; }
+  const eyes = [];
+  for (const sd of [1, -1]) { let bb = null; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const gx = fx + sd * best.cx + dx, gy = best.cy + dy, w = win(gx, gy); if (w && (!bb || w.sc > bb.sc)) bb = { sc: w.sc, z: w.z, gx, gy }; }
+    eyes.push(new THREE.Vector3(bb.gx * C + F.x, bb.gy * C, bb.z)); }
+  const [L, R] = eyes; if (Math.abs(L.y - R.y) > 0.012 * kH) { r.eyeWhy = 'level ' + JSON.stringify([L, R]); return null; }      // (two eyes level)
+  // the lid's colour: the skin round the eye (the lighter part of a ring just outside it, not the lashes, a brow or a shadow)
+  const sz = new THREE.Vector2(0.0155 * kH, 0.0085 * kH), cols = [];
+  for (const E of eyes) for (let i = 0; i < n; i++) { const dx = (P.getX(i) - E.x) / sz.x, dy = (P.getY(i) - E.y) / sz.y, q = dx * dx + dy * dy; if (q < 1.6 || q > 3.2 || Math.abs(P.getZ(i) - E.z) > 0.015 * kH) continue; const o = tex(i); cols.push([lum(o), px[o], px[o + 1], px[o + 2]]); }
+  if (cols.length < 6) { r.eyeWhy = 'nocol'; return null; } cols.sort((a, b) => a[0] - b[0]); const top = cols.slice(Math.floor(cols.length * 0.5), Math.floor(cols.length * 0.9)); const c = [0, 0, 0]; for (const t of top) for (let k = 0; k < 3; k++) c[k] += t[k + 1] / top.length;
+  return { L, R, col: new THREE.Color().setRGB(c[0] / 255 * 0.96, c[1] / 255 * 0.95, c[2] / 255 * 0.95, THREE.SRGBColorSpace), size: sz };
+}
+function lidsFor(r) {
+  const o = { v: 0, eyes: undefined, tries: 0,
+    set(b) { const P = r.paint; if (!P || !P.uBlink) return;
+      if (this.eyes === undefined) { if (!(r.mesh && r.mesh.material && r.mesh.material.map && r.mesh.material.map.image) || this.tries++ > 3) { if (this.tries > 3) this.eyes = null; return; }
+        const H = r.eyeMarks && r.eyeMarks.L ? r.eyeMarks : null; try { this.eyes = H ? { L: new THREE.Vector3(...H.L), R: new THREE.Vector3(...H.R), col: null, size: new THREE.Vector2(...(H.size || [0.0155, 0.0085])) } : measureEyes(r); } catch (e) { console.warn('eyes', e); this.eyes = null; }
+        if (H && this.eyes) { const M = measureEyes(r); this.eyes.col = H.col ? new THREE.Color(H.col) : M ? M.col : new THREE.Color(0xc89a84); }
+        if (this.eyes) { P.uEyeL.value.copy(this.eyes.L); P.uEyeR.value.copy(this.eyes.R); P.uEyeSz.value.copy(this.eyes.size); P.uLidCol.value.copy(this.eyes.col); } }
+      this.v = b; P.uBlink.value = this.eyes ? Math.max(0, Math.min(1, b)) : 0; } };
+  return o;
 }
 
 export function refineSkin(r, geo, sk) {
@@ -416,6 +474,7 @@ export class Rig {
     this.t = Math.random() * 10; this.rate = 0.25 + 0.05 * Math.random();
     this.belly = { o: new THREE.Vector3(), v: new THREE.Vector3(), last: null, lastV: new THREE.Vector3() };
     this.drawnAt = 0;
+    this.lids = lidsFor(r);      // (the eyelids: a blink, motion.js; measureEyes)
   }
   // the fine bones, added to the skeleton after ragdoll.js's own (in the bind pose: each where its joint is)
   makeBones(group) { for (const b of this.spec.bones) { const bone = new THREE.Bone(); bone.name = b.name; bone.position.copy(b.R); group.add(bone); this.bones.push(bone); } return this.bones; }

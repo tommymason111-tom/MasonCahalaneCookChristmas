@@ -241,6 +241,10 @@ const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.
 const _cv = new CANNON.Vec3(), _cv2 = new CANNON.Vec3(), _fl = new THREE.Vector3();
 const Y_AXIS = new THREE.Vector3(0, 1, 0);
 
+// the thumb's opposition axis: along the hand, through the base of the thumb, the way round that brings the thumb's tip in
+// front of the palm (a positive turn), so it can come across to meet the fingertips (a pinch) and not only fold down
+export function thumbOpp(T, along, palm) { const d = T.j.clone().sub(T.c), a = along.clone().normalize(); return new THREE.Vector3().crossVectors(a, d).dot(palm) >= 0 ? a : a.negate(); }
+
 export class Ragdoll {
   constructor(scene, physics, bodyOpts = {}) {
     this.scene = scene;
@@ -251,8 +255,10 @@ export class Ragdoll {
     this.height = bodyOpts.h || 1.68;
     this.fitModel = !!bodyOpts.fit;
     this.splayed = !bodyOpts.wideStance && !!(bodyOpts.bind && bodyOpts.bind.ankX != null && Math.abs(bodyOpts.bind.ankX - bodyOpts.bind.hipX) > 0.02);      // (wideStance: stays stood as scanned, e.g. a long dress over the feet)      // (feet apart in the scan: gait.js stands them under the hips)
-    this.softShoulders = !!bodyOpts.softShoulders;
+    this.softShoulders = !!bodyOpts.softShoulders; this.shoulderBand = bodyOpts.shoulderBand || null;
     this.neckR = bodyOpts.neckR || 0;
+    this.fineFingers = !!bodyOpts.fineFingers;      // (an older, coarser scan's fingers cut finer so they bend round: subdivFingers)
+    this.faceMarks = bodyOpts.face || null; this.eyeMarks = bodyOpts.eyes || null;      // (the tip of the nose and the bottom of the chin, measured by hand where the scan's own measure fails: rig.js measureFace)
     this.rigid = !!bodyOpts.rigid; this.armFix = !!bodyOpts.armFix; this.armSplit = bodyOpts.armSplit || 0;      // (armSplit: an arm fused to the side of the body in the scan comes away from it below the armpit: see the cut)
     this.smooth = bodyOpts.smooth || 0; this.noCut = !!bodyOpts.noCut;      // (noCut: nothing's cut apart at the seams: they bend (with smooth) instead of opening holes) this.hairTex = bodyOpts.hairTex || 0;      // (armFix: the arms' skin found by a cut inside the arm, not nearest bone: see the skinning)      // (every part a solid piece: see rigidify)
     this.narrow = bodyOpts.narrow || null;
@@ -478,13 +484,32 @@ export class Ragdoll {
     // between the knees and the neck), all from the model's own texture. Heights are bind-pose fractions of the model.
     geo.computeBoundingBox(); const bb = geo.boundingBox, hgt = bb.max.y - bb.min.y;
     const paint = this.paint = { uOrange: { value: 0 }, uHair: { value: 0 }, uHairCol: { value: new THREE.Color(0x39ff14) }, uCoat: { value: 0 }, uCoatCol: { value: new THREE.Color(0x14213d) },
-      uHairY: { value: bb.max.y - hgt * 0.065 }, uCoatY: { value: new THREE.Vector2(bb.min.y + hgt * 0.3, bb.min.y + hgt * 0.84) } };
+      uHairY: { value: bb.max.y - hgt * 0.065 }, uCoatY: { value: new THREE.Vector2(bb.min.y + hgt * 0.3, bb.min.y + hgt * 0.84) },
+      uBlink: { value: 0 }, uEyeL: { value: new THREE.Vector3() }, uEyeR: { value: new THREE.Vector3() }, uEyeSz: { value: new THREE.Vector2(0.015, 0.008) }, uLidCol: { value: new THREE.Color() } };      // (the eyelids: rig.js measureEyes)
     this.paintBB = { min: bb.min.y, h: hgt };
     mat.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, paint);
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vBindY;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBindY = position.y;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vBindY; uniform float uOrange, uHair, uHairY, uCoat; uniform vec3 uHairCol, uCoatCol; uniform vec2 uCoatY;')
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vBindY; varying vec3 vBindP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBindY = position.y; vBindP = position;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vBindY; varying vec3 vBindP; uniform float uOrange, uHair, uHairY, uCoat, uBlink; uniform vec3 uHairCol, uCoatCol, uEyeL, uEyeR, uLidCol; uniform vec2 uCoatY, uEyeSz;')
         .replace('#include <map_fragment>', `#include <map_fragment>
+        // a blink: the lid comes down over the painted eye from above, a soft lash line along its edge (nothing when open)
+        float lidK = 0.0; vec3 lidC = uLidCol;
+        if (uBlink > 0.002) { vec3 E = abs(vBindP.x - uEyeL.x) < abs(vBindP.x - uEyeR.x) ? uEyeL : uEyeR;
+          vec2 d = (vBindP.xy - E.xy) / uEyeSz; float r2 = d.x * d.x + d.y * d.y, open = sqrt(max(0.0, 1.0 - d.x * d.x));
+          float inEye = (1.0 - smoothstep(0.6, 1.0, r2)) * (1.0 - smoothstep(0.012, 0.02, abs(vBindP.z - E.z)));
+          float edge = mix(open + 0.1, -open * 0.9, uBlink);      // (the lid's edge: from over the top of the opening down to just above its bottom)
+          float cover = smoothstep(edge - 0.08, edge + 0.06, d.y);
+          lidK = inEye * cover;
+          float lash = inEye * (1.0 - smoothstep(0.0, 0.12, abs(d.y - edge))) * smoothstep(0.15, 0.5, uBlink);
+          #ifdef USE_MAP
+          // (the lid's own skin: the picture just above the eye, slid down with it, so its colour, its crease and any make-up
+          //  come down too. Where on the picture that is: the picture's slope over the skin here, from the screen's derivatives)
+          vec2 dpx = dFdx(vBindP.xy), dpy = dFdy(vBindP.xy), dux = dFdx(vMapUv), duy = dFdy(vMapUv); float det = dpx.x * dpy.y - dpx.y * dpy.x;
+          if (abs(det) > 1e-14) { vec2 upUv = (dpx.x * duy - dpy.x * dux) / det; float sh = (open + 0.25 + (d.y - edge) * 0.5 - d.y) * uEyeSz.y;
+            vec2 o = upUv * sh; if (dot(o, o) < 0.0025) lidC = mix(texture2D(map, vMapUv + o).rgb, uLidCol, 0.3); }
+          #endif
+          lidC *= 0.93 + 0.07 * smoothstep(edge, edge + 0.7, d.y);
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuse * lidC, lidK) * (1.0 - 0.3 * lash); }
         if (uOrange + uHair + uCoat > 0.0) { vec3 c = diffuseColor.rgb; float lum = dot(c, vec3(0.299, 0.587, 0.114));
           float skin = smoothstep(0.03, 0.1, c.r - c.b) * step(c.g, c.r) * smoothstep(0.12, 0.25, lum);
           float hair = uHair * smoothstep(uHairY - 0.015, uHairY + 0.015, vBindY) * (1.0 - smoothstep(0.1, 0.22, lum));
@@ -493,7 +518,7 @@ export class Ragdoll {
           c = mix(c, uHairCol * (0.75 + lum * 2.0), hair);
           c = mix(c, uCoatCol * (0.7 + lum * 0.8), coat);
           diffuseColor.rgb = c; }`)
-        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n        totalEmissiveRadiance = mix(totalEmissiveRadiance, diffuseColor.rgb * 0.3, clamp(uOrange + uHair + uCoat, 0.0, 1.0));');
+        .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n        totalEmissiveRadiance = mix(totalEmissiveRadiance, emissive * lidC, lidK);\n        totalEmissiveRadiance = mix(totalEmissiveRadiance, diffuseColor.rgb * 0.3, clamp(uOrange + uHair + uCoat, 0.0, 1.0));');
     };
 
     charMat(mat);      // (ULTRA's skin and cloth detail: quality.js)
@@ -587,8 +612,8 @@ export class Ragdoll {
       // band just inside the shoulder joint, by how far out it is: the shoulder folds over like a real one)
       if (tposeSoft && (this.defs[best].name.startsWith('uArm') || best === chestIdx)) {
         const side = _v.x >= 0 ? 'L' : 'R', ka = this.defs.findIndex(d => d.name === 'uArm' + side), sj = this.defs[ka].a, ax = Math.abs(_v.x), sx = Math.abs(sj.x);
-        if (_v.y > sj.y - 0.02 * kH && ax > sx - 0.07 * kH && ax < sx + 0.12 * kH && _v.y < neckY + 0.06 * kH) {
-          const wa = THREE.MathUtils.smoothstep(ax, sx - 0.02 * kH, sx + 0.035 * kH);
+        if (_v.y > sj.y - 0.02 * kH && ax > sx - 0.07 * kH && ax < sx + Math.max(0.12, (this.shoulderBand || [0, 0])[1] + 0.02) * kH && _v.y < neckY + 0.06 * kH) {
+          const SB = this.shoulderBand || [-0.02, 0.035], wa = THREE.MathUtils.smoothstep(ax, sx + SB[0] * kH, sx + SB[1] * kH);      // (shoulderBand: a big puff sleeve (Nan's) folds over a longer band, so its top isn't all stretched in one place)
           ns = 0; if (wa > 0.01) { slotK[ns] = ka; slotW[ns] = wa; ns++; } if (wa < 0.99) { slotK[ns] = chestIdx; slotW[ns] = 1 - wa; ns++; }
         }
       }
@@ -802,6 +827,7 @@ export class Ragdoll {
       await pace();
       this.splitHands(geo, skinIndex, skinWeight);
       await pace();
+      if (this.fineFingers) try { const o = this.subdivFingers(geo, skinIndex, skinWeight); if (o) { skinIndex = o.skinIndex; skinWeight = o.skinWeight; } } catch (e) { console.warn('fine fingers', e); }
       try { this.splitFeet(geo, skinIndex, skinWeight); } catch (e) { console.warn('feet', e); this.footAxes = null; }
       await pace();
       try { this.tidyFeet(geo, skinIndex, skinWeight); } catch (e) { console.warn('tidy feet', e); }
@@ -1273,6 +1299,51 @@ export class Ragdoll {
   }
   // Give each scanned hand (wrist to fingertips) its own bone that normally just follows the forearm, so a hand
   // can be tucked away inside the forearm (scaled to nothing) while a posed gesture hand stands in for it (emotes).
+  // FINER FINGERS (modelBody.fineFingers: Paul's older, coarser scan): every triangle on the fingers and thumbs is cut in four
+  // (each edge's middle a new point, rounded out between the two ends' own normals (Phong tessellation), its picture and
+  // weights halfway between theirs), and the triangles next to them are cut to meet those points (no cracks). A curled
+  // finger then bends over twice as many points and stays round instead of folding into flat facets. Once, at skin time;
+  // kept with the finished skin.
+  subdivFingers(geo, SI, SW) {
+    if (!geo.index || !this.extraBones) return null;
+    const B = this.defs.length, E = this.extraBones, pos = geo.attributes.position, nor = geo.attributes.normal, n = pos.count, idx = geo.index.array;
+    const isF = new Uint8Array(E.length); E.forEach((e, k) => { if (e.kind === 'fingers' || e.kind === 'middle' || e.kind === 'thumb') isF[k] = 1; });
+    const fw = new Float32Array(n); for (let i = 0; i < n; i++) { let w = 0; for (let j = 0; j < 4; j++) { const b = SI[i * 4 + j] - B; if (b >= 0 && isF[b]) w += SW[i * 4 + j]; } fw[i] = w; }
+    // (points welded by position: the same edge either side of a seam in the picture is cut the same way, at the same place)
+    const pk = new Int32Array(n), pmap = new Map(); for (let i = 0; i < n; i++) { const k = Math.round(pos.getX(i) * 2e4) + ',' + Math.round(pos.getY(i) * 2e4) + ',' + Math.round(pos.getZ(i) * 2e4); let id = pmap.get(k); if (id === undefined) { id = pmap.size; pmap.set(k, id); } pk[i] = id; }
+    const NN = new Float32Array(pmap.size * 3); if (nor) for (let i = 0; i < n; i++) { NN[pk[i] * 3] += nor.getX(i); NN[pk[i] * 3 + 1] += nor.getY(i); NN[pk[i] * 3 + 2] += nor.getZ(i); }
+    for (let k = 0; k < pmap.size; k++) { const l = Math.hypot(NN[k * 3], NN[k * 3 + 1], NN[k * 3 + 2]) || 1; NN[k * 3] /= l; NN[k * 3 + 1] /= l; NN[k * 3 + 2] /= l; }
+    const ek = (a, b) => { const x = pk[a], y = pk[b]; return x < y ? x * 4194304 + y : y * 4194304 + x; }, cutE = new Set();
+    let nT = 0; for (let f = 0; f < idx.length; f += 3) { const a = idx[f], b = idx[f + 1], c = idx[f + 2]; if (Math.max(fw[a], fw[b], fw[c]) < 0.25) continue; nT++; cutE.add(ek(a, b)); cutE.add(ek(b, c)); cutE.add(ek(c, a)); }
+    if (!nT) return null;
+    // the new points
+    const names = Object.keys(geo.attributes).filter(k => k !== 'skinIndex' && k !== 'skinWeight'), src = names.map(k => geo.attributes[k]), add = names.map(() => []), sIA = [], sWA = [];
+    const mid = new Map(); let m = n; const P0 = new THREE.Vector3(), P1 = new THREE.Vector3(), M = new THREE.Vector3(), Q = new THREE.Vector3(), R = new THREE.Vector3(), N0 = new THREE.Vector3(), N1 = new THREE.Vector3(), wm = new Map();
+    const midOf = (a, b) => { const k = a < b ? a + ',' + b : b + ',' + a; let v = mid.get(k); if (v !== undefined) return v; v = m++; mid.set(k, v);
+      names.forEach((nm, q) => { const A = src[q], s2 = A.itemSize; for (let j = 0; j < s2; j++) add[q].push((A.array[a * s2 + j] + A.array[b * s2 + j]) / 2); });
+      // (rounded out: the middle moved onto each end's own tangent plane, and three quarters of the way there)
+      P0.fromBufferAttribute(pos, a); P1.fromBufferAttribute(pos, b); M.addVectors(P0, P1).multiplyScalar(0.5); N0.fromArray(NN, pk[a] * 3); N1.fromArray(NN, pk[b] * 3);
+      Q.copy(M).addScaledVector(N0, -M.clone().sub(P0).dot(N0)); R.copy(M).addScaledVector(N1, -M.clone().sub(P1).dot(N1)); M.lerp(Q.add(R).multiplyScalar(0.5), 0.75);
+      const pi = names.indexOf('position'), o = add[pi].length - 3; add[pi][o] = M.x; add[pi][o + 1] = M.y; add[pi][o + 2] = M.z;
+      const ni = names.indexOf('normal'); if (ni >= 0) { const o2 = add[ni].length - 3; N0.add(N1).normalize(); add[ni][o2] = N0.x; add[ni][o2 + 1] = N0.y; add[ni][o2 + 2] = N0.z; }
+      wm.clear(); for (const u of [a, b]) for (let j = 0; j < 4; j++) { const w = SW[u * 4 + j]; if (w > 0) wm.set(SI[u * 4 + j], (wm.get(SI[u * 4 + j]) || 0) + w / 2); }
+      const top = [...wm.entries()].sort((x, y) => y[1] - x[1]).slice(0, 4), tot = top.reduce((s3, x) => s3 + x[1], 0) || 1;
+      for (let j = 0; j < 4; j++) { sIA.push(top[j] ? top[j][0] : 0); sWA.push(top[j] ? top[j][1] / tot : 0); }
+      return v; };
+    const out = [];
+    for (let f = 0; f < idx.length; f += 3) { let a = idx[f], b = idx[f + 1], c = idx[f + 2]; let s0 = cutE.has(ek(a, b)), s1 = cutE.has(ek(b, c)), s2 = cutE.has(ek(c, a)); const cnt = s0 + s1 + s2;
+      if (!cnt) { out.push(a, b, c); continue; }
+      if (cnt === 3) { const ab = midOf(a, b), bc = midOf(b, c), ca = midOf(c, a); out.push(a, ab, ca, ab, b, bc, ca, bc, c, ab, bc, ca); continue; }
+      // (turned round so the cut edges come first, keeping the winding)
+      while (!(cnt === 1 ? s0 : s0 && s1)) { [a, b, c] = [b, c, a]; [s0, s1, s2] = [s1, s2, s0]; }
+      if (cnt === 1) { const ab = midOf(a, b); out.push(a, ab, c, ab, b, c); }
+      else { const ab = midOf(a, b), bc = midOf(b, c); out.push(ab, b, bc, a, ab, bc, a, bc, c); } }
+    names.forEach((nm, q) => { const A = src[q], arr = new A.array.constructor(m * A.itemSize); arr.set(A.array); arr.set(add[q], n * A.itemSize); geo.setAttribute(nm, new THREE.BufferAttribute(arr, A.itemSize, A.normalized)); });
+    const nSI = new SI.constructor(m * 4), nSW = new SW.constructor(m * 4); nSI.set(SI); nSW.set(SW); nSI.set(sIA, n * 4); nSW.set(sWA, n * 4);
+    geo.setIndex(new THREE.BufferAttribute(m > 65535 ? new Uint32Array(out) : new Uint16Array(out), 1));
+    this.fineFingerInfo = { tris: nT, added: m - n, before: n };
+    return { skinIndex: nSI, skinWeight: nSW };
+  }
   splitHands(geo, skinIndex, skinWeight) {
     const pos = geo.attributes.position, kH = this.height / 1.68, v = new THREE.Vector3(), dir = new THREE.Vector3();
     this.handBone = {}; this.handHide = { lArmL: false, lArmR: false }; this.handLen = 0.165 * kH;
@@ -1414,7 +1485,7 @@ export class Ragdoll {
       const curlSign = new THREE.Vector3().crossVectors(width, along).dot(palm) > 0 ? 1 : -1, fl2 = cut.fingers.middle.len;
       const f = {}; for (const k in cut.fingers) { const F = cut.fingers[k]; f[k] = { k: F.k, j2: F.j2, j3: F.j3, bend: F.bend }; }
       this.handAxes[name] = { along, width, palm, knuckle: knuckle0, wrist: hc.clone().addScaledVector(along, aMin + 0.01 * kH), curlSign, joint2: knuckle0.clone().addScaledVector(along, fl2 * 0.45), joint3: knuckle0.clone().addScaledVector(along, fl2 * 0.75),
-        f, thumb: cut.thumb ? { c: cut.thumb.c, k: cut.thumb.k, j: cut.thumb.j, bend: cut.thumb.bend } : null };
+        f, thumb: cut.thumb ? { c: cut.thumb.c, k: cut.thumb.k, j: cut.thumb.j, bend: cut.thumb.bend, opp: thumbOpp(cut.thumb, along, palm) } : null };
       this.handPose[name] = { q: new THREE.Quaternion(), curl: 0, mid: 0 };
       this.extraBones.push({ kind: 'fingers', name, finger: 'index' }, { kind: 'middle', name }, { kind: 'fingers', name, seg: 1, finger: 'index' }, { kind: 'middle', name, seg: 1 }, { kind: 'fingers', name, seg: 2, finger: 'index' }, { kind: 'middle', name, seg: 2 });
       for (const fn of ['ring', 'pinky']) for (let sg = 0; sg < 3; sg++) this.extraBones.push({ kind: 'fingers', name, seg: sg, finger: fn });
@@ -1684,6 +1755,7 @@ export class Ragdoll {
         //  when they're set, else the curl; the thumb takes hp.thumb, else most of the curl, up to a little over half closed)
         const F = ax.f && (eb.kind === 'middle' ? ax.f.middle : eb.kind === 'fingers' ? ax.f[eb.finger || 'index'] : null), sg0 = eb.seg || 0;
         if (eb.kind === 'thumb' && ax.thumb) { const T = ax.thumb, c = hp.thumb != null ? hp.thumb : Math.min(0.6, 0.75 * (hp.curl || 0));
+          if (hp.opp && T.opp) _hm.multiply(pivotM(T.c, _hq2.setFromAxisAngle(T.opp, hp.opp)));      // (OPPOSITION: the whole thumb swung across in front of the palm, towards the fingers, about the base of the thumb)
           if (c) { _hm.multiply(pivotM(T.c, _hq2.setFromAxisAngle(T.bend, c * 0.5))); if (sg0 >= 1) _hm.multiply(pivotM(T.k, _hq2.setFromAxisAngle(T.bend, c * 0.6))); if (sg0 >= 2) _hm.multiply(pivotM(T.j, _hq2.setFromAxisAngle(T.bend, c * 0.8))); } }
         const curl = eb.kind === 'fingers' ? (F && hp[eb.finger] != null ? hp[eb.finger] : hp.curl) : eb.kind === 'middle' ? hp.mid : 0;
         if (curl && F) { const a = curl * 1.55;
