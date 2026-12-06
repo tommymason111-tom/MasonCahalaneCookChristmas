@@ -1205,7 +1205,7 @@ class NanMood {
     const k = pick(pool.length ? pool : all); if (k && H.start(j, k)) this.played(k); this.nextT = [2.2, 1.4, 0.7, 0.35][st] + rnd(0, 1);
   }
   played(k) { this.last.push(k); if (this.last.length > 3) this.last.shift(); this.M.movesSeen.add(k); this.M.lastMove = k; }
-  react(k) { const j = this.j, H = this.M.H; if (!j || !H || j.down) return; if (H.start(j, k)) this.played(k); this.nextT = 0.6; }
+  react(k, o) { const j = this.j, H = this.M.H; if (!j || !H || j.down) return; if (H.start(j, k, o)) this.played(k); this.nextT = 0.6; }
 }
 
 // ---------------------------------------------------------------- THE GAME
@@ -1315,7 +1315,7 @@ export class Hangry {
       g.items.remove(it); g.items.queueRespawn(it.type, 6);
       g.sfx('chomp', head, 1); g.sfx('ding', head, 0.8); g.crumbs.burst(head, ['#6a3a1a', '#d4a21a', '#ffffff'], 26, 1.4);
       g.words.show(how === 'throw' ? 'CAUGHT IT!' : 'JUST WHAT SHE WANTED!', head.clone().add({ x: 0, y: 0.35, z: 0 }), '#ffd400', 0.18, 1.4);
-      this.nan.react(how === 'throw' ? 'nh_catch' : 'nh_yum');
+      if (how === 'throw') this.nan.react('nh_catch'); else this.nan.react('nibble', { food: it.type });      // (given it: she has it from your hand, a bite or a sip, and chews)
       j.say(h.v <= 0.001 ? "Ooh, I'm FULL! You lot are wonderful." : pick(['Ooh, lovely! You ARE good to me.', 'Just what I fancied, darling.', 'Oh, you angel.', how === 'throw' ? 'Ooh! Good catch, Nan!' : 'Mmm. That\'s better.']), 5);
       if (h.v > 0.001) this.pickWant();
       return true;

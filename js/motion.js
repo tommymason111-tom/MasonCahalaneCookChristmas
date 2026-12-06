@@ -368,6 +368,7 @@ export class Motion {
     const hg = c.id === 'joan' && typeof window !== 'undefined' && window.XM && window.XM.mode && window.XM.mode.hunger;
     if (hg) { if (this.fedN >= 0 && hg.fed > this.fedN) { this.chew(2.6); this.happyT = 3; } this.fedN = hg.fed | 0; }
     if (k === 'choc' && u > 0.64 && u < 0.98) this.chew(0.4);
+    if (k === 'nibble' && h.bite) { this.chew(1.4); this.happyT = Math.max(this.happyT, 2); }      // (a bite of what she's been given)
     this.chewT = Math.max(0, this.chewT - dt); this.happyT = Math.max(0, this.happyT - dt); this.jawT += dt;
     const ph = this.jawT;
     // (the jaw in rig units: 0 shut, 1 about 17 degrees; never past JAW_MAX. The shrug in radians about the inner end of
@@ -377,7 +378,7 @@ export class Motion {
     else if (k === 'yawn') { jaw = 0.4 * Math.sin(Math.PI * clamp((u - 0.12) / 0.62, 0, 1)) ** 1.5; smile = 0; shr += 0.12 * jaw; }
     else if (k === 'laugh') { jaw = 0.2 + 0.07 * Math.sin(ph * 23); smile = 1; shr += 0.03 + 0.025 * Math.sin(ph * 23); }
     else if (this.chewT > 0) { jaw = 0.17 * (0.5 - 0.5 * Math.cos(ph * Math.PI * 2 * 1.6)); smile = 0.25; }
-    else if (k === 'sip') { jaw = 0.06 * (u > 0.38 && u < 0.56 ? 1 : 0); }
+    else if (k === 'sip' || (k === 'nibble' && h.drink)) { jaw = 0.06 * (k === 'sip' ? (u > 0.38 && u < 0.56 ? 1 : 0) : h.tilt > 0.4 ? 1 : 0); }
     else if (c.speakT > 0.25) {      // (syllables ~4.4 a second, each opening 0.15-0.3 (stressed ones wider), closing between; a short pause between phrases)
       const syl = 0.5 + 0.5 * Math.sin(ph * Math.PI * 2 * 4.4 + 0.8 * Math.sin(ph * 6.9)), acc = 0.5 + 0.5 * Math.sin(ph * 3.1 + 1.3 * Math.sin(ph * 1.7));
       const phrase = Math.sin(ph * 2.7 + this.bph) > -0.55 ? 1 : 0;

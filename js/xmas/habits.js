@@ -12,6 +12,8 @@
 // it. Nothing is allocated per frame.
 import * as THREE from 'three';
 import { gripFor, shapeOf, wrapGrip, frameQ, POSES } from './grips.js';      // (the same grips as the player's own hands)
+import { Item, FOOD_BIG } from '../foods.js';
+import { FOODS } from '../config.js';
 
 const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _u = new THREE.Vector3(), _X = new THREE.Vector3(1, 0, 0), _Z = new THREE.Vector3(0, 0, 1), _Y = new THREE.Vector3(0, 1, 0);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -33,6 +35,10 @@ function chestTurn(r, axis, a) { r.pose.chest.premultiply(_q2.setFromAxisAngle(a
 const MAT = {};
 const mat = (hex, o = {}) => MAT[hex + JSON.stringify(o)] || (MAT[hex + JSON.stringify(o)] = new THREE.MeshLambertMaterial({ color: hex, ...o }));
 function makeProp(kind) {
+  // (anything off the food list, 'food:<type>': the game's own food, at its real size (the food lying about comes bigger
+  // than life, to be easy to see and pick up))
+  if (kind.startsWith('food:')) { const t = kind.slice(5), d = FOODS[t] || {}, o = new Item(t).obj, k = d.prop || d.drink || d.poop ? 1 : FOOD_BIG;
+    o.scale.setScalar(1); if (k !== 1) o.children[0].scale.multiplyScalar(1 / k); o.traverse(x => { x.castShadow = false; }); o.visible = false; return o; }
   const g = new THREE.Group(); const add = (geo, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); g.add(o); return o; };
   switch (kind) {
     case 'mug': add(new THREE.CylinderGeometry(0.04, 0.036, 0.095, 12), mat(0xc0392b)); add(new THREE.CylinderGeometry(0.035, 0.035, 0.005, 12), mat(0x5a3418), 0, 0.044, 0);
@@ -79,6 +85,13 @@ export const HABITS = {
   hug: { dur: 3.4, pose(c, r, u, e, t) { const k = band(u, 0.12, 0.85), pat = Math.sin(t * 7) * 0.12 * sm(0.3, 0.4, u);
     aimMix(r, 'uArmL', 0.35, -0.05, 1, e * k); aimMix(r, 'lArmL', -0.85, 0.12 + pat, 0.55, e * k); aimMix(r, 'uArmR', -0.35, 0.05, 1, e * k); aimMix(r, 'lArmR', 0.85, 0.2, 0.55, e * k);
     chestTurn(r, _X, 0.12 * e * k); c.headExtra = { yaw: 0.45 * e * k, pitch: 0.05 }; } },
+  // EATING SOMETHING (Nan, when she's given what she wanted: opts.food): in the hand, up to the mouth for a bite (two for
+  // anything bigger), chewed; a drink tipped to the lips instead
+  nibble: { dur: 4.6, sit: true, start(c, h) { const f = FOODS[h.food] || {}, n = f.bites || 1; h.prop = 'food:' + h.food; h.drink = !!f.drink; h.two = n >= 2; h.last = f.drink || n > 2 ? 2 : h.two ? 0.78 : 0.5; },
+    pose(c, r, u, e, t, h) { const k = band(u, 0.06, 0.92), m = Math.max(band(u, 0.28, 0.44, 0.07), h.two ? band(u, 0.58, 0.72, 0.07) : 0);
+      aimMix(r, 'uArmR', -0.2 + 0.25 * m, -0.6 + 0.25 * m, 0.8 + 0.2 * m, e * k); aimMix(r, 'lArmR', 0.5 + 0.35 * m, 0.25 + 0.75 * m, 1 - 1.15 * m, e * k);      // (measured: the food comes to within a couple of cm of the lips)
+      h.tilt = h.drink ? 0.85 * m * e : 0; h.bite = !h.drink && m > 0.8; h.hide = u > h.last;
+      c.headExtra = { yaw: 0, pitch: (0.25 * (1 - m) - 0.1 * m) * e * k }; } },
   // LISA
   teddyCheck: { dur: 2.8, who: ['lisa'], line: 'teddyCheck', lineP: 0.5, pose(c, r, u, e, t, h) { const k = band(u, 0.1, 0.85); aimMix(r, 'uArmL', 0.4, 0.45, 0.6, e * k); aimMix(r, 'lArmL', -0.7, 0.65, 0.2, e * k);
     c.headExtra = { yaw: THREE.MathUtils.clamp(h.yaw || 0, -1.1, 1.1) * e * k, pitch: -0.05 }; },
@@ -183,7 +196,7 @@ const _ax = new THREE.Vector3(), _p = new THREE.Vector3(), _t = new THREE.Vector
 // the hand, Y up the wrist, Z across to the little finger), and the forearm rolls so the prop's up stays up (a drink) or its
 // screen faces the eyes. Worked out once per prop; nothing per frame but a little vector maths.
 const _gq = new THREE.Quaternion(), _gm = new THREE.Matrix4(), _gx = new THREE.Vector3(), _gy = new THREE.Vector3(), _gz = new THREE.Vector3(), _go = new THREE.Vector3(), _gu = new THREE.Vector3();
-const V = (x, y, z) => new THREE.Vector3(x, y, z);
+const V = (x, y, z) => new THREE.Vector3(x, y, z), AXV = [V(1, 0, 0), V(0, 1, 0), V(0, 0, 1)];
 const avgCurl = (P) => P ? (P.index + P.ring + P.pinky) / 3 : 0.3;
 export function npcGripFor(mesh, kind) {
   if (mesh.userData.npcGrip) return mesh.userData.npcGrip;
@@ -200,8 +213,22 @@ export function npcGripFor(mesh, kind) {
     else if (kind === 'gadget') { g = { p: V(0.004 - 0.025, -0.03, 0.038), q: frameQ(V(0, 1, 0), V(0, -1, 0), V(0, 0, 1), V(-1, 0, 0)) }; up = V(0, 0, 1); pose = { index: 0.6, middle: 0.6, ring: 0.6, pinky: 0.6 }; method = 'rest'; capv = 0.98; }      // Paul's gadget in his palm like a remote, face up to work on, the fingers and thumb up its sides (a 7 by 5 cm box is too thick for a fist round it: his fingers stopped on its face)
     else if (kind === 'roastie') { g = { p: V(-0.025, -0.03, 0.038), q: new THREE.Quaternion() }; pose = POSES.flat; method = 'rest'; face = null; }      // (for Teddy: offered on the flat of the hand)
     else if (kind !== 'cushion' && kind !== 'cloth' && kind !== 'handheld') {
-      const was = mesh.visible; mesh.visible = true; mesh.position.set(0, 0, 0); mesh.quaternion.identity(); const e = { mesh, kind: 'prop', name: kind }; e.shape = shapeOf(e); mesh.visible = was;
-      g = gripFor(e); pose = g && g.pose; if (g && g.two) g = null; }
+      const ft = kind.startsWith('food:') ? kind.slice(5) : null, nm = ft ? (FOODS[ft] && FOODS[ft].label) || ft : kind;
+      const was = mesh.visible; mesh.visible = true; mesh.position.set(0, 0, 0); mesh.quaternion.identity(); const e = { mesh, kind: 'prop', name: nm }; e.shape = shapeOf(e); mesh.visible = was;
+      g = gripFor(e); pose = g && g.pose; if (g && g.two) g = null;
+      // (food in someone's hand: fitted to their own hand like the mug, round it: a drink or anything taller than it's
+      //  wide in the fist; a sausage roll or a turkey leg along the palm; a sweet or a mince pie in the fingers, past the knuckles)
+      if (g && ft) { const sh = e.shape, L = [sh.size.x, sh.size.y, sh.size.z], C = sh.centre.clone(), U = AXV[sh.up].clone().multiplyScalar(sh.upSign || 1), o2 = [0, 1, 2].filter(i => i !== sh.up), oa = o2.map(i => L[i]);
+        const longH = AXV[oa[0] >= oa[1] ? o2[0] : o2[1]].clone(), shortH = AXV[oa[0] >= oa[1] ? o2[1] : o2[0]].clone(), footMin = Math.min(...oa), height = L[sh.up], cl = THREE.MathUtils.clamp;
+        const GLASS = { prosecco: [0.028, -0.09, -0.02, 0.022, 0.07, -0.058], sherry: [0.023, -0.062, -0.02, 0.022, 0.04, -0.042] }[ft];
+        if (GLASS) {      // (a glass on a stem: by the stem, the bowl above the hand; its shape as cylinders (the merged mesh's box would hide the stem))
+          const [br, y0, y1, gr, y2, ys] = GLASS, cyl = (x, y, z, r, a, b) => { const dr = Math.hypot(x, z) - r, dy = Math.max(a - y, y - b); return Math.hypot(Math.max(dr, 0), Math.max(dy, 0)) + Math.min(Math.max(dr, dy), 0); };
+          mesh.userData.sdf = (x, y, z) => Math.min(cyl(x, y, z, br, y0 - 0.002, y0 + 0.002), cyl(x, y, z, 0.004, y0, y1), cyl(x, y, z, gr, y1, y2));
+          fist(V(0, -1, 0), V(0, 0, 1), V(0, ys, 0), 0.003, POSES.stem); }
+        else if (ft === 'turkeyleg') { fist(V(-1, 0, 0), V(0, 1, 0), V(-0.065, 0, 0), 0.011, POSES.handle); up = V(1, 0, 0); }      // (by its bone, the meat up)
+        else if (g.type === 'wrap') fist(U.clone().negate(), shortH, C, cl(footMin / 2, 0.012, 0.045), POSES.wrap);
+        else if (g.type === 'palm' || g.type === 'hold') fist(longH, U, C, cl(Math.min(footMin, height) / 2, 0.01, 0.035), POSES.wrap);
+        else if (g.type === 'pinch') { fist(longH, U, C, cl(Math.min(footMin, height) / 2, 0.006, 0.02), POSES.handle); capv = 0.75; tries = [0.012, 0.02, 0.004]; } } }
     const wrap = method === 'fist' || pose === POSES.wrap || pose === POSES.handle;
     // (a guess at how far the fingers close, until the fit (fitGen) has measured it on the person's own hand)
     const cu = wrap ? Math.max(0.72, (pose ? avgCurl(pose) : g.curl) + 0.18) : pose ? avgCurl(pose) : g.curl ?? out.curl;
@@ -211,7 +238,10 @@ export function npcGripFor(mesh, kind) {
 }
 // the scanned hand's grip frame (in whatever frame its axes are given): X out of the back of the hand (the right; mirrored on the
 // left), Y up the wrist, Z across to the little finger
-function gripBasis(n, palm, along, width) { const R = n.endsWith('R'); _gx.copy(palm).multiplyScalar(R ? -1 : 1); _gy.copy(along).negate(); _gz.copy(width).negate(); }
+// (Z from the other two, so it's always a turn and never a mirror image: a hand that wasn't re-cut has its `width` whichever
+// way round the scan gave it (its curlSign says which); taken as it came, Karen's hands made a mirrored frame, and nothing
+// could be fitted in them: a mug or a phone was put through the back of her hand)
+function gripBasis(n, palm, along, width) { const R = n.endsWith('R'); _gx.copy(palm).multiplyScalar(R ? -1 : 1); _gy.copy(along).negate(); _gz.crossVectors(_gx, _gy).normalize(); }
 const mirror = (n, p, q, op, oq) => { op.copy(p); oq.copy(q); if (n.endsWith('L')) { op.x = -op.x; oq.set(oq.x, -oq.y, -oq.z, oq.w); } };
 const _mp = new THREE.Vector3(), _mq = new THREE.Quaternion();
 const FING = ['index', 'ring', 'pinky'], FIN_IN = { pinky: 0.42, ring: 0.36, index: 0.27 }, FIN_OUT = { index: 0.45, ring: 0.37, pinky: 0.3 };
@@ -221,7 +251,8 @@ function gripArm(r, n, g, e, tilt = 0) {
   _ax.copy(r.parts[n].def.dir).applyQuaternion(pose).normalize();
   if (g.gq && g.face) {      // (shape-driven: roll so the prop's up (or its screen) points where it should, in the body's own frame)
     _p.copy(ax.palm).applyQuaternion(pose); _t.copy(ax.along).applyQuaternion(pose); _c3.copy(ax.width).applyQuaternion(pose); gripBasis(n, _p, _t, _c3);
-    mirror(n, g.gp, g.gq, _mp, _mq); _gu.copy(g.up).applyQuaternion(_mq); _go.set(0, 0, 0).addScaledVector(_gx, _gu.x).addScaledVector(_gy, _gu.y).addScaledVector(_gz, _gu.z);
+    mirror(n, g.gp, g.gq, _mp, _mq); _gu.copy(g.up).applyQuaternion(_mq); { const Ft = g.fits && g.fits[n]; if (Ft && Ft.tilt) _gu.applyAxisAngle(_X, -Ft.tilt); }      // (held on the diagonal: the wrist turns that much more to keep it upright)
+    _go.set(0, 0, 0).addScaledVector(_gx, _gu.x).addScaledVector(_gy, _gu.y).addScaledVector(_gz, _gu.z);
     _t.set(0, 1, 0); if (g.face === 'eyes') _t.set(0, 0.85, -0.55); else if (tilt > 0.001) _t.set(0, Math.cos(tilt), -Math.sin(tilt));      // (a sip: the wrist turns the top towards the mouth, so the mug turns with the hand round it, not through the fingers)
     _go.addScaledVector(_ax, -_go.dot(_ax)); _t.addScaledVector(_ax, -_t.dot(_ax));
     if (_go.lengthSq() > 1e-6 && _t.lengthSq() > 1e-6) { _go.normalize(); _t.normalize(); const a = Math.atan2(_c3.crossVectors(_go, _t).dot(_ax), _go.dot(_t)); pose.premultiply(_q2.setFromAxisAngle(_ax, a * e)); }
@@ -296,18 +327,18 @@ function handData(r, n) {
   const idx = []; for (let i = 0; i < si.count; i++) { const e = E[si.getX(i) - B]; if (e && e.name === n && (e.kind === 'hand' || e.kind === 'fingers' || e.kind === 'middle' || e.kind === 'thumb')) idx.push(i); }
   const N = idx.length; if (N < 30) return (r[k] = null);
   const pos = new Float32Array(N * 3), bc = new Uint8Array(N * 2), bw = new Float32Array(N * 2), grp = new Uint8Array(N), A = new Float32Array(N), W = new Float32Array(N), Pp = new Float32Array(N);
-  const v = new THREE.Vector3(); let fwMin = 1e9, fwMax = -1e9, tipW = -1e9;
+  const v = new THREE.Vector3(), sW = ax.curlSign < 0 ? -1 : 1; let fwMin = 1e9, fwMax = -1e9, tipW = -1e9;      // (sW: which way across is the thumb's side)
   idx.forEach((i, j) => { v.fromBufferAttribute(P, i); pos[j * 3] = v.x; pos[j * 3 + 1] = v.y; pos[j * 3 + 2] = v.z;
     bc[j * 2] = code(si.getX(i)); bw[j * 2] = sw.getX(i); bc[j * 2 + 1] = code(si.getY(i)); bw[j * 2 + 1] = sw.getY(i);
     v.sub(ax.knuckle); A[j] = v.dot(ax.along); W[j] = v.dot(ax.width); Pp[j] = v.dot(ax.palm);
-    if (bc[j * 2] && bc[j * 2] < 7 && bw[j * 2] > 0.5) { fwMin = Math.min(fwMin, W[j]); fwMax = Math.max(fwMax, W[j]); } else if (!(bc[j * 2] >= 7) && A[j] > -0.11 * kH) tipW = Math.max(tipW, W[j]); });
+    if (bc[j * 2] && bc[j * 2] < 7 && bw[j * 2] > 0.5) { fwMin = Math.min(fwMin, W[j]); fwMax = Math.max(fwMax, W[j]); } else if (!(bc[j * 2] >= 7) && A[j] > -0.11 * kH) tipW = Math.max(tipW, sW * W[j]); });
   // (the palm: the palm side of the hand between the wrist and the knuckles; the thumb: the hand's furthest out on the thumb side)
   let pLo = 1e9, pHi = -1e9; for (let j = 0; j < N; j++) if (!(bc[j * 2] && bw[j * 2] > 0.5) && A[j] < 0.005 && A[j] > -0.085 * kH) { pLo = Math.min(pLo, Pp[j]); pHi = Math.max(pHi, Pp[j]); }
   let wc = 0, wn = 0, pc = 0, pn = 0;
   for (let j = 0; j < N; j++) { const f = bc[j * 2] && bw[j * 2] > 0.5 ? bc[j * 2] : 0;
     if (f >= 7 && f <= 9) grp[j] = THUMB;      // (a re-cut hand's own thumb)
-    else if (f) { grp[j] = f >= 10 ? OTHERS : f >= 4 ? MIDDLE : ax.f ? INDEX : (W[j] - fwMin) / Math.max(1e-6, fwMax - fwMin) > 0.72 ? INDEX : OTHERS; wc += W[j]; wn++; }
-    else if (W[j] > tipW - 0.03 * kH && A[j] < 0.02 * kH && A[j] > -0.11 * kH) grp[j] = THUMB;
+    else if (f) { const uw = (W[j] - fwMin) / Math.max(1e-6, fwMax - fwMin); grp[j] = f >= 10 ? OTHERS : f >= 4 ? MIDDLE : ax.f ? INDEX : (ax.curlSign < 0 ? 1 - uw : uw) > 0.72 ? INDEX : OTHERS; wc += W[j]; wn++; }
+    else if (sW * W[j] > tipW - 0.03 * kH && A[j] < 0.02 * kH && A[j] > -0.11 * kH) grp[j] = THUMB;
     else if (A[j] < 0.005 && A[j] > -0.085 * kH && Pp[j] > (pLo + pHi) / 2) { grp[j] = PALM; pc += W[j]; pn++; } }
   return (r[k] = { N, pos, bc, bw, grp, wF: wn ? wc / wn : 0, wP: pn ? pc / pn : 0, kH, ax, cur: new Float32Array(N * 3), thumb: !!ax.thumb });
 }
@@ -318,6 +349,7 @@ const _kM = new THREE.Matrix4();
 // (on a re-cut hand each finger bends about its own line (handAxes.f) and the thumb about its own joints (handAxes.thumb:
 // 0.5, 0.6 and 0.8 of its value at its root, web joint and middle joint), exactly as ragdoll.js turns them; ct: the thumb
 // (null: as ragdoll.js does when it's not set, most of the fingers' curl))
+const FIN_OF = [null, 'index', 'index', 'index', 'middle', 'middle', 'middle', 'thumb', 'thumb', 'thumb', 'ring', 'ring', 'ring', 'pinky', 'pinky', 'pinky'];      // (on a hand that isn't re-cut, 'index' is the three fingers together)
 const FCODE = [null, 'index', 'index', 'index', 'middle', 'middle', 'middle', null, null, null, 'ring', 'ring', 'ring', 'pinky', 'pinky', 'pinky'];
 function curlHand(D, cf, cm, list, ct = null, per = null) {
   const ax = D.ax, AF = ax.f;
@@ -352,16 +384,24 @@ function* fitGen(r, n, m, G) {
   const D = handData(r, n); if (!D || !G.gq) return null; subLists(D);
   const ax = D.ax, sdf = propSDF(m), kH = D.kH;
   gripBasis(n, ax.palm, ax.along, ax.width); mirror(n, G.gp, G.gq, _mp, _mq); _gm.makeBasis(_gx, _gy, _gz);
-  const Q = new THREE.Quaternion().setFromRotationMatrix(_gm).multiply(_mq), e = new THREE.Matrix4().makeRotationFromQuaternion(Q).elements;
-  const Rr = [e[0], e[1], e[2], e[4], e[5], e[6], e[8], e[9], e[10]];      // (world -> prop: the rotation's transpose, row by row)
-  const fist = G.method === 'fist', rr = G.r || 0.02, ra = G.ra || rr, at = (G.at || V(0, 0, 0)).clone().applyQuaternion(Q), cap = G.cap || (fist ? 0.98 : 0.42);      // (on the flat of the hand the fingers only curl up to its edge; a box held from below (cap) they close up its side)
+  const Q0 = new THREE.Quaternion().setFromRotationMatrix(_gm).multiply(_mq), GX = _gx.clone(), Q = new THREE.Quaternion(), _e4 = new THREE.Matrix4();
+  let Rr = null, at = null;      // (world -> prop: the rotation's transpose, row by row; and where the prop's held point is)
+  // (round something it's tried square across the hand and on the diagonal of the palm's crease too, the little finger's end
+  //  a little down towards the wrist, as a hand really holds a mug: the ring and little fingers' knuckles sit lower)
+  const turn = (t) => { Q.setFromAxisAngle(GX, -t).multiply(Q0); const e = _e4.makeRotationFromQuaternion(Q).elements; Rr = [e[0], e[1], e[2], e[4], e[5], e[6], e[8], e[9], e[10]]; at = (G.at || V(0, 0, 0)).clone().applyQuaternion(Q); };
+  turn(0);
+  const fist = G.method === 'fist', rr = G.r || 0.02, ra = G.ra || rr, cap = G.cap || (fist ? 0.98 : 0.42);      // (on the flat of the hand the fingers only curl up to its edge; a box held from below (cap) they close up its side)
   const X = new THREE.Vector3(), base = (a0, w0, p) => X.copy(ax.knuckle).addScaledVector(ax.along, a0).addScaledVector(ax.width, w0).addScaledVector(ax.palm, p).sub(at);
   const T0 = D.thumb ? 0.05 : null;      // (a re-cut hand's thumb kept open while the prop's placed and the fingers close; it closes last)
   const deepAt = (cf, cm, list, Xp, ct = T0) => { curlHand(D, cf, cm, list, ct); return depth(D, sdf, Rr, Xp, list); };
   let best = null;
   const tries = G.tries || (fist ? [-0.5 * ra - 0.006, -0.25 * ra - 0.003, -ra - 0.003] : [-0.03 * kH, -0.04 * kH]);
-  for (const a0 of tries) {
-    const w0 = fist ? D.wF : D.wP;
+  // (round something, it's also slid a little along its own length either way: on a hand whose ring and little fingers are
+  //  short, or a mug shorter than the hand is wide, the little finger otherwise curls on past its end into nothing)
+  const slides = fist ? [0, -0.012 * kH, 0.012 * kH] : [0];
+  const tilts = fist && D.thumb ? [0, -0.2, -0.4] : [0];
+  for (const tl of tilts) for (const a0 of tries) for (const dw of slides) { turn(tl);
+    const w0 = (fist ? D.wF : D.wP) + dw;
     // let down onto the palm: the lowest it can go with nothing more than 1.5 mm into it
     curlHand(D, 0.12, 0.12, D.subAll, T0);
     let lo = -0.04, hi = rr + 0.12; base(a0, w0, hi); if (depth(D, sdf, Rr, X, D.subAll) > 0.0015) continue;
@@ -383,7 +423,7 @@ function* fitGen(r, n, m, G) {
       //  it there; one that meets nothing just relaxes a little past the edge instead of lying out flat)
       const pcap = fist ? cap : Math.max(cap, 0.8), keep = (g2, hit, c0) => hit || fist ? g2 : Math.min(g2, Math.max(c0, cap) + 0.15);
       for (const fn of ['index', 'ring', 'pinky']) { const L = D.subOwn[fn]; if (!L.length) continue; let g2 = cf, hit = false;
-        for (let c2 = cf + 0.03; c2 <= Math.min(pcap, cf + 0.5) + 1e-6; c2 += 0.03) { per[fn] = c2; curlHand(D, cf, cm, L, T0, per); if (depth(D, sdf, Rr, Xs, L) > 0.002) { hit = true; break; } g2 = c2; }
+        for (let c2 = cf + 0.03; c2 <= Math.min(pcap, cf + (fist ? 1 : 0.5)) + 1e-6; c2 += 0.03) { per[fn] = c2; curlHand(D, cf, cm, L, T0, per); if (depth(D, sdf, Rr, Xs, L) > 0.002) { hit = true; break; } g2 = c2; }
         per[fn] = keep(g2, hit, cf); }
       { let g2 = cm, hit = false; for (let c2 = cm + 0.03; c2 <= Math.min(pcap, cm + 0.5) + 1e-6; c2 += 0.03) { curlHand(D, cf, c2, D.subM, T0, per); if (depth(D, sdf, Rr, Xs, D.subM) > 0.002) { hit = true; break; } g2 = c2; } cm = keep(g2, hit, cm); }      // (and the middle finger)
       yield; }
@@ -397,19 +437,27 @@ function* fitGen(r, n, m, G) {
       ct = tg; yield; }
     // what's touching it (all the hand's vertices)
     curlHand(D, cf, cm, D.every, ct, per); yield;
-    const near = [], cnt = []; let deep = 0; const { N, cur, grp } = D;
-    const measure = () => { near.length = cnt.length = 0; for (let g = 0; g < 6; g++) { near.push(1e9); cnt.push(0); } deep = 0;
+    const near = [], cnt = [], fin = {}; let deep = 0; const { N, cur, grp, bc, bw } = D;
+    const measure = () => { near.length = cnt.length = 0; for (let g = 0; g < 6; g++) { near.push(1e9); cnt.push(0); } deep = 0; for (const k in fin) delete fin[k];
       for (let j = 0; j < N; j++) { const x = cur[j * 3] - Xs.x, y = cur[j * 3 + 1] - Xs.y, z = cur[j * 3 + 2] - Xs.z, d = sdf(Rr[0] * x + Rr[1] * y + Rr[2] * z, Rr[3] * x + Rr[4] * y + Rr[5] * z, Rr[6] * x + Rr[7] * y + Rr[8] * z), gp = grp[j];
-        if (-d > deep) deep = -d; if (d < near[gp]) near[gp] = d; if (d < 0.01) cnt[gp]++; } };
+        if (-d > deep) deep = -d; if (d < near[gp]) near[gp] = d; if (d < 0.01) cnt[gp]++;
+        const fc = bw[j * 2] > 0.5 ? FIN_OF[bc[j * 2]] : null; if (fc && !(fin[fc] <= d)) fin[fc] = d; } };
     measure(); if (deep > 0.0025) { Xs.addScaledVector(ax.palm, deep - 0.002); yield; measure(); }      // (a vertex the search skipped went in: lifted off it that much)
-    const touch = [PALM, THUMB, INDEX, MIDDLE].filter(g => near[g] < 0.01).length, f = { X: Xs, cf, cm, ct, per, near, cnt, deep, touch };
-    const score = (o) => o.touch * 1000 + o.cnt[PALM] + o.cnt[INDEX] + o.cnt[MIDDLE] + o.cnt[THUMB] + (fist && o.per ? 400 * (o.per.index + o.cm) : 0);      // (round something: the hand that wraps it, not one pinching it at the fingertips)
+    // (still in it (a finger the search skipped, on a coarse older scan): the fingers open a touch at a time till it isn't)
+    for (let it = 0; it < 6 && deep > 0.003; it++) { cf = Math.max(0, cf - 0.04); cm = Math.max(0, cm - 0.04); if (per) for (const k in per) per[k] = Math.max(0, per[k] - 0.04); if (ct != null) ct = Math.max(0, ct - 0.05);
+      curlHand(D, cf, cm, D.every, ct, per); measure(); if (it % 2) yield; }
+    const touch = [PALM, THUMB, INDEX, MIDDLE].filter(g => near[g] < 0.01).length, f = { tl, Q: Q.clone(), X: Xs, cf, cm, ct, per, near: near.slice(), cnt: cnt.slice(), fin: { ...fin }, deep, touch };
+    // (round something: the hand that wraps it, not one pinching it at the fingertips; and every finger on it, not curled
+    //  past it into the air: each millimetre a finger's left short counts against it)
+    const gaps = (o) => { let g = 0; for (const k in o.fin) g += Math.max(0, o.fin[k] * 1000 - 2); return g; };
+    const score = (o) => o.touch * 1000 + o.cnt[PALM] + o.cnt[INDEX] + o.cnt[MIDDLE] + o.cnt[THUMB] + (fist && o.per ? 400 * (o.per.index + o.cm) : 0) - 25 * gaps(o);
     if (!best || score(f) > score(best)) best = f;
     yield;
   }
   if (!best) return null;
   const contacts = {}; GROUPS.forEach((g, i) => { if (g) contacts[g] = { mm: Math.round(Math.max(0, best.near[i]) * 1000), n: best.cnt[i] }; });
-  return { M: new THREE.Matrix4().compose(best.X, Q, new THREE.Vector3(1, 1, 1)), curl: best.cf, mid: best.cm, thumb: D.thumb ? best.ct : null, per: best.per, contacts, deepMM: +(best.deep * 1000).toFixed(1), touch: best.touch };
+  const fingers = {}; for (const k in best.fin) fingers[k] = Math.round(Math.max(0, best.fin[k]) * 1000);      // (each finger's own gap to it, mm: for checking)
+  return { M: new THREE.Matrix4().compose(best.X, best.Q, new THREE.Vector3(1, 1, 1)), curl: best.cf, mid: best.cm, thumb: D.thumb ? best.ct : null, per: best.per, contacts, fingers, tilt: best.tl, deepMM: +(best.deep * 1000).toFixed(1), touch: best.touch };
 }
 // the fits, worked out in the background: what someone's about to hold first, then everything they might
 const FITQ = []; let fitCur = null, pumpT = -1;
@@ -491,8 +539,8 @@ export class Habits {
         _q.copy(r.pose[n]); r.aim(n, g * 0.22, -0.9, 0.38); r.pose[n].copy(_q.slerp(r.pose[n], k));
         if (up) { _q.copy(r.pose[ln]); r.aim(ln, g * 0.12, 0.85, 0.5); r.pose[ln].copy(_q.slerp(r.pose[ln], k)); } } }
     // the hands round what they're holding
-    const d = h.d, ee = Math.max(0, e) * (u > 0.04 && u < 0.96 ? 1 : 0);
-    if (d.prop) { const m = this.prop(c, d.prop), G = npcGripFor(m, d.prop); if (G.method && !d.two) fitFor(r, 'lArmR', m, G, true); gripArm(r, 'lArmR', G, ee, (d.prop === 'mug' || d.prop === 'flute') && c.habit && c.habit.tilt ? c.habit.tilt * 1.15 : 0); if (d.two || G.both) gripArm(r, 'lArmL', G, ee); }
+    const d = h.d, ee = Math.max(0, e) * (u > 0.04 && u < 0.96 && !h.hide ? 1 : 0), pk = h.prop || d.prop;
+    if (pk) { const m = this.prop(c, pk), G = npcGripFor(m, pk); if (G.method && !d.two) fitFor(r, 'lArmR', m, G, true); gripArm(r, 'lArmR', G, ee, (pk === 'mug' || pk === 'flute' || h.drink) && c.habit && c.habit.tilt ? c.habit.tilt * 1.15 : 0); if (d.two || G.both) gripArm(r, 'lArmL', G, ee); }
     if (d.prop2) { const m = this.prop(c, d.prop2), G = npcGripFor(m, d.prop2); if (G.method) fitFor(r, 'lArmL', m, G, true); gripArm(r, 'lArmL', G, ee); }
     if (h.d.line && h.d.lineAt && !h.said && u > h.d.lineAt) { h.said = true; if (Math.random() < (h.d.lineP ?? 0.5)) sayB(c, h.d.line); }
   }
@@ -503,16 +551,17 @@ export class Habits {
     pumpFits();
     const h = c.habit; if (!h || !c.rag.mesh) { if (c.props) for (const k in c.props) c.props[k].visible = false; return; }
     const d = h.d, r = c.rag;
-    for (const k in c.props) if (k !== d.prop && k !== d.prop2) c.props[k].visible = false;
+    const pk = h.prop || d.prop;
+    for (const k in c.props) if (k !== pk && k !== d.prop2) c.props[k].visible = false;
     const u = (c.t - h.t0) / h.dur, vis = u > 0.06 && u < 0.94 && !h.hide;
-    if (d.prop) { const m = this.prop(c, d.prop); m.visible = vis; if (vis) this.hold(c, m, d.prop, d.two ? 'both' : 'lArmR', h); }
+    if (pk) { const m = this.prop(c, pk); m.visible = vis; if (vis) this.hold(c, m, pk, d.two ? 'both' : 'lArmR', h); }
     if (d.prop2) { const m = this.prop(c, d.prop2); m.visible = vis; if (vis) this.hold(c, m, d.prop2, 'lArmL', h); }
   }
   hold(c, m, kind, arm, h) {
     const r = c.rag, yaw = r.yaw, a1 = arm === 'both' ? 'lArmR' : arm, ax = r.handAxes && r.handAxes[a1], s = r.height / 1.68;
     const G = m.userData.npcGrip; if (G && G.gq && ax && arm !== 'both') { const F = G.method && fitFor(r, arm, m, G); if (F) placeFitted(r, arm, m, F); else placeGuess(r, arm, m, G);
       // (a sip: tipped towards the mouth, turned about where the hand holds it so it stays in the hand)
-      if (!F && h.tilt > 0.001 && (kind === 'mug' || kind === 'flute')) { c.headPos(_v); _v.sub(m.position); _v.y = 0; if (_v.lengthSq() > 1e-6) { _v.normalize(); _ax.set(_v.z, 0, -_v.x); if (G.at) _w.copy(G.at).applyQuaternion(m.quaternion); else _w.set(0, 0, 0); m.rotateOnWorldAxis(_ax, h.tilt * 1.15); if (G.at) m.position.add(_w).sub(_u.copy(G.at).applyQuaternion(m.quaternion)); } }
+      if (!F && h.tilt > 0.001 && (kind === 'mug' || kind === 'flute' || h.drink)) { c.headPos(_v); _v.sub(m.position); _v.y = 0; if (_v.lengthSq() > 1e-6) { _v.normalize(); _ax.set(_v.z, 0, -_v.x); if (G.at) _w.copy(G.at).applyQuaternion(m.quaternion); else _w.set(0, 0, 0); m.rotateOnWorldAxis(_ax, h.tilt * 1.15); if (G.at) m.position.add(_w).sub(_u.copy(G.at).applyQuaternion(m.quaternion)); } }
       if (m.userData.screen) m.userData.screen.material.color.setHex(h.flash ? 0xffffff : 0x5aa0e8); return; }
     if (arm === 'both' || kind === 'cushion') { r.grip('lArmL', _v); r.grip('lArmR', _w); m.position.addVectors(_v, _w).multiplyScalar(0.5); }
     else r.grip(arm, m.position);
