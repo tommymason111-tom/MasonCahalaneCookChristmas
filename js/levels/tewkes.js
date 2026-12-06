@@ -79,13 +79,17 @@ export function buildTewkesRoad(scene) {
     push(a, a1, y0, y1);
     return out;
   }
-  function wall(axis, c, a0, a1, y0, y1, holes = [], { t = 0.12, color = PAINT, tex = null, tile = 0.9, block = true } = {}) {
+  function wall(axis, c, a0, a1, y0, y1, holes = [], { t = 0.12, color = PAINT, tex = null, tile = 0.9, block = true, upTo = 0 } = {}) {
+    const nb = k.blockers.length;
     for (const [s0, s1, b0, b1] of rects(a0, a1, y0, y1, holes)) {
       const len = s1 - s0, mid = (s0 + s1) / 2, hh = b1 - b0, my = (b0 + b1) / 2;
       const w = axis === 'x' ? len : t, d = axis === 'x' ? t : len, x = axis === 'x' ? mid : c, z = axis === 'x' ? c : mid, bl = block && b0 < 0.5;
       if (tex) k.texBox(w, hh, d, x, my, z, tex, { tile: tex === BRICK ? 0.6 : tile, collide: true, block: bl }); else k.box(w, hh, d, x, my, z, color, { collide: true, block: bl });
     }
     if (block && y0 < 0.5) for (const [s0, s1, h0] of holes) if (h0 > 0.3 && s1 > a0 && s0 < a1) k.blockers.push(axis === 'x' ? { x0: s0, x1: s1, z0: c - t / 2, z1: c + t / 2, y1: 2.4 } : { x0: c - t / 2, x1: c + t / 2, z0: s0, z1: s1, y1: 2.4 });
+    // (a wall's always solid to you, however short a piece of it is: never 'soft' like a chair. upTo: a low course with more wall
+    // built on top of it (the brick plinth under the front's render) stops your head in a headset all the way up)
+    for (let i = nb; i < k.blockers.length; i++) { const b = k.blockers[i]; b.hard = true; if (upTo > (b.y1 ?? 0)) b.y1 = upTo; }
   }
   function skin(axis, f, a0, a1, y0, y1, holes, dir, look, tile = 0.7) {
     const T0 = 0.008, c = f + dir * T0 / 2;
@@ -204,7 +208,8 @@ export function buildTewkesRoad(scene) {
 
   // ======================================================== THE HOUSE, ROOM BY ROOM, THE GARDENS, THE STREET
   const C = { fling: FLING, k, Q, fl, scene, photos, R, PI, LAMPC, faceRy, yawTo, soft, wall, skin, trim, arch, wsign, photo, standPhoto, glaze, drapes, appliedWin, polyFloor, icicles, loose, shade: TX_shade,
-    mats: { glassMat, laceMat, frostMat, darkGlass, winMats, roofMat, roofMats, brickMat, wreathMat, BRICK, FENCE } };
+    mats: { glassMat, laceMat, frostMat, darkGlass, winMats, roofMat, roofMats, brickMat, wreathMat, BRICK, FENCE },
+    late: [] };      // (C.late: blockers added once the walking map's made, like the garden room doors': they keep your eye off something hung on a wall (blinds, curtains), the family's routes left as they were)
   const H = buildHouse(C);
   const RM = buildRooms(C, H);
   const G = buildGarden(C, H);
@@ -340,7 +345,7 @@ export function buildTewkesRoad(scene) {
     room.dinner.seats.forEach(sp); sp(room.dinner.table); room.dinner.table.w *= SC; room.dinner.table.d *= SC;
     for (const v of Object.values(room.kitchen)) sp(v);
     const fA = room.floorAt, iA = room.indoors, rA = room.inRoam; room.floorAt = (x, z) => fA(x / SC, z / SC); room.indoors = (x, z) => iA(x / SC, z / SC); room.inRoam = rA;      // (roamArea's rects are scaled already)
-    for (const b of H.doorBlocks || []) sp(b);
+    for (const b of [...(H.doorBlocks || []), ...C.late]) sp(b);
     room.nav = new NavGrid(room);
     // (the walking map's made again at the bigger scale, and its cells fall differently: anywhere that's now only reachable
     // corner-to-corner (the walking map never cuts a corner) is closed off too, so nobody's sent somewhere they can't get to)
@@ -348,8 +353,18 @@ export function buildTewkesRoad(scene) {
       while (st.length) { const c = st.pop(), i = c % n.nx, j = Math.floor(c / n.nx); for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= n.nx || b >= n.nz) continue; const m = b * n.nx + a; if (n.free[m] && !seen[m]) { seen[m] = 1; st.push(m); } } }
       let shut = 0; for (let m = 0; m < n.free.length; m++) if (n.free[m] && !seen[m]) { const c = n.center(m); room.blockers.push({ x0: c.x - 0.01, x1: c.x + 0.01, z0: c.y - 0.01, z1: c.y + 0.01, y1: 0.01, pocket: true, soft: true }); shut++; }
       if (shut) room.nav = new NavGrid(room); room.navShut2 = shut; }
+    // THE GARDEN ROOM IS A ROOM OF ITS OWN: a straight line out through its glazed screen (the double doors) or Grandad's door, or
+    // into either doorway from inside, is never 'clear'. The whole family sent in there gather round inside it: they used to take the
+    // free spots up to 2 m from the gathering place, straight out through the doorway or in it, and stood in the doorway or just the
+    // other side of the screen, in everyone's way. (A route still goes through: it keeps the waypoints either side, so they walk
+    // through the doorway square)
+    { const n = room.nav, clear0 = n.clear.bind(n), zs = ZDN * SC, xs = XDK * SC, gx0 = W * SC - 0.3, gz0 = ZPN * SC - 0.3;
+      const cut = (a, b, ax, v, lo, hi) => { const pa = ax === 'z' ? a.y : a.x, pb = ax === 'z' ? b.y : b.x; if ((pa - v) * (pb - v) >= 0) return false; const t = (v - pa) / (pb - pa), u = ax === 'z' ? a.x + (b.x - a.x) * t : a.y + (b.y - a.y) * t; return u > lo && u < hi; };
+      n.clear = (a, b) => { for (const v of [zs, zs - 0.4]) if (cut(a, b, 'z', v, gx0, xs + 0.3)) return false;
+        for (const v of [xs, xs - 0.4]) if (cut(a, b, 'x', v, gz0, zs)) return false;
+        return clear0(a, b); }; }
     for (const z of Object.values(room.zones)) { const c = room.nav.nearestFree((z.x0 + z.x1) / 2, (z.z0 + z.z1) / 2); if (c >= 0) { const v = room.nav.center(c); z.spot = { x: v.x, z: v.y }; } }      // (where the dev panel's PLACES land you: the clear floor nearest each zone's middle, not in the dining table)
-    room.blockers.push(...(H.doorBlocks || [])); const tsp = room.nav.sampleSpots(160).filter(q => room.inRoam(q.x, q.y)); room.tommySpots = (tsp.length >= 6 ? tsp : room.nav.sampleSpots(400).filter(q => room.inRoam(q.x, q.y))).slice(0, 40);
+    room.blockers.push(...(H.doorBlocks || []), ...C.late); const tsp = room.nav.sampleSpots(160).filter(q => room.inRoam(q.x, q.y)); room.tommySpots = (tsp.length >= 6 ? tsp : room.nav.sampleSpots(400).filter(q => room.inRoam(q.x, q.y))).slice(0, 40);
     room.scale = SC; G.scale = SC; room.world = world; }
   // ---- ANCHORS for the little details (js/xmas/details*.js): named places, all in world coordinates (after the 1.1 scale)
   { const P = (x, y, z) => ({ x: x * SC, y, z: z * SC }), seg = (r) => ({ a: P(...r.a), b: P(...r.b), out: r.out ? { x: r.out[0], z: r.out[1] } : undefined }), wp = (o) => { o.updateWorldMatrix(true, false); return new THREE.Vector3().setFromMatrixPosition(o.matrixWorld); };

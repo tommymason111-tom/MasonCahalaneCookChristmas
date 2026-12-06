@@ -37,15 +37,15 @@
     "./js/levels/sandybay_rooms.js": "./js/levels/sandybay_rooms.js?v=d0d8cf8c5b",
     "./js/levels/sandybay_rooms2.js": "./js/levels/sandybay_rooms2.js?v=ab2c17a160",
     "./js/levels/sandybay_tex.js": "./js/levels/sandybay_tex.js?v=30ec31c649",
-    "./js/levels/tewkes.js": "./js/levels/tewkes.js?v=8c0d0f5a95",
+    "./js/levels/tewkes.js": "./js/levels/tewkes.js?v=ea197507ad",
     "./js/levels/tewkes_bung.js": "./js/levels/tewkes_bung.js?v=3920955a5c",
     "./js/levels/tewkes_furn.js": "./js/levels/tewkes_furn.js?v=e1df758113",
     "./js/levels/tewkes_garden.js": "./js/levels/tewkes_garden.js?v=83e3548f81",
-    "./js/levels/tewkes_house.js": "./js/levels/tewkes_house.js?v=c1f2cd5314",
+    "./js/levels/tewkes_house.js": "./js/levels/tewkes_house.js?v=68132c94b5",
     "./js/levels/tewkes_open.js": "./js/levels/tewkes_open.js?v=c14573c32a",
     "./js/levels/tewkes_plan.js": "./js/levels/tewkes_plan.js?v=881f81f6e4",
     "./js/levels/tewkes_props.js": "./js/levels/tewkes_props.js?v=dd605f1538",
-    "./js/levels/tewkes_rooms.js": "./js/levels/tewkes_rooms.js?v=59d127fa61",
+    "./js/levels/tewkes_rooms.js": "./js/levels/tewkes_rooms.js?v=c9ee46a365",
     "./js/levels/tewkes_street.js": "./js/levels/tewkes_street.js?v=3d06a28b6d",
     "./js/levels/tewkes_tex.js": "./js/levels/tewkes_tex.js?v=eb5c671ab1",
     "./js/look.js": "./js/look.js?v=ceea7fdb6a",
@@ -97,7 +97,7 @@
     "./js/xmas/life.js": "./js/xmas/life.js?v=3c2c46034f",
     "./js/xmas/loose.js": "./js/xmas/loose.js?v=013cff0dfe",
     "./js/xmas/main.js": "./js/xmas/main.js?v=0a04b91794",
-    "./js/xmas/menu.js": "./js/xmas/menu.js?v=35468c4255",
+    "./js/xmas/menu.js": "./js/xmas/menu.js?v=d12e28faa4",
     "./js/xmas/procbinds.js": "./js/xmas/procbinds.js?v=3e0a659b5b",
     "./js/xmas/stick.js": "./js/xmas/stick.js?v=591c5f478d",
     "./js/xmas/teddy.js": "./js/xmas/teddy.js?v=77086f5f68",
@@ -133,7 +133,7 @@
   <script>
     // Always run the newest version: if this page is an old cached copy, reload it once (the import map loads every
     // script with the version on it, so old and new files can never get mixed up on a phone). Like Ronnie Simulator.
-    window.GAME_BUILD = '2.48.25';
+    window.GAME_BUILD = '2.48.26';
     (() => { try { fetch('./version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
       if (!j || !j.v || j.v === window.GAME_BUILD) return; const k = 'xm_reload_' + j.v; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1');
       const u = new URL(location.href); u.searchParams.set('v', j.v); location.replace(u.toString()); }).catch(() => {}); } catch (e) {} })();
@@ -857,7 +857,7 @@
       <div class="nav"><button class="big green" id="play-flat">▶ Play on this screen</button><button class="big" id="enter-vr" hidden>🥽 Play in VR</button></div>
       <div class="howto"><div><b>📱 Phone</b>Joystick to walk, drag to look. Tap food to pick it up, tap people to nudge them.</div><div><b>⌨️ Computer</b>WASD to walk, drag to look. E to eat, F to throw, Shift to sprint.</div></div></div></section>
   </div>
-  <script type="module" src="./js/xmas/menu.js?v=35468c4255"></script>
+  <script type="module" src="./js/xmas/menu.js?v=d12e28faa4"></script>
   <script type="module" src="./js/xmas/main.js?v=0a04b91794"></script>
 </body>
 </html>
