@@ -159,7 +159,7 @@ export function measureHem(r, geo, SI, SW) {
     w2.push([[uL, sL * th], [uR, (1 - sL) * th], [lL, sL * (1 - th)], [lR, (1 - sL) * (1 - th)]].filter(e => e[1] > 1e-3).flat()); }
   // (and the four leg bones' lines as they are, for a tight dress kept off them: hemStep)
   const segs = [uL, lL, uR, lR].map(i => ({ i, a: D[i].a.toArray(), b: D[i].b.toArray() }));
-  return { K, J, ys, c: [pv.x, pv.z], p: Array.from(p), w, w2, near, legs: [uL, uR], caps, segs, db };
+  return { K, J, ys, c: [pv.x, pv.z], p: Array.from(p), w, w2, near, legs: [uL, uR], caps, segs, db, rim: !r.skirtAll };
 }
 
 // ---------------------------------------------------------------- the skin's weights onto the fine bones (once, cached)
@@ -316,15 +316,8 @@ export function refineSkin(r, geo, sk) {
     // (the chains' top ring rides where the waist it meets is carried now)
     const H = spec.hem; H.w = H.w.slice(); for (let m = 0; m < H.K * (H.J + 1); m += H.J + 1) { const i = H.near[m], ws = []; let tw = 0; for (let q = 0; q < 4; q++) if (SW[i * 4 + q] > 0.01 && SI[i * 4 + q] < spec.nCoarse) { ws.push(SI[i * 4 + q], SW[i * 4 + q]); tw += SW[i * 4 + q]; } for (let q = 1; q < ws.length; q += 2) ws[q] /= tw || 1; if (ws.length) H.w[m] = ws; }
     r.hemRing.w = H.w; }
-  for (let i = 0; i < n; i++) {
-    const o = i * 4; let dressy = false;
-    for (let j = 0; j < 4; j++) if (SW[o + j] > 0 && SI[o + j] === spec.dress) dressy = true;
-    if (dressy && !spec.hem) continue;      // (a dress without its chains: as the skinning made it. With them, the waist goes onto the rings round the hips like the skin beside it)
-    // (skin the scan fused between an arm and the hips, an arm held down by the side: left as the skinning made it)
-    let arm = 0, hips = 0; for (let j = 0; j < 4; j++) { const b = SI[o + j], w = SW[o + j]; if (w > 0.03 && spec.armBones.has(b)) arm = 1; if (w > 0.03 && b === spec.pelvis) hips = 1; }
-    if (arm && hips) continue;      // (a long dress's panel is left as the skinning made it: the dress has its own bone and swing)
-    v.set(P.getX(i), P.getY(i), P.getZ(i));
-    acc.clear(); for (let j = 0; j < 4; j++) add(SI[o + j], SW[o + j]);
+  // (each point's weights in acc, at v, spread onto the fine bones: steps 1 to 3 below)
+  const fine = () => {
     // 1. a point shared by the two parts at a joint: onto that joint's ring
     const top = [...acc].sort((a, b) => b[1] - a[1]);
     if (top.length >= 2) {
@@ -343,14 +336,60 @@ export function refineSkin(r, geo, sk) {
     for (const [b, w] of [...acc]) { const hs = helpOf.get(b); if (!hs) continue; let left = w;
       for (const hl of hs) { const g = share(hl); if (g > 0) { const m = left * g; left -= m; add(hl.bone, m); } }
       acc.set(b, left); }
+  };
+  for (let i = 0; i < n; i++) {
+    const o = i * 4; let dressy = false;
+    for (let j = 0; j < 4; j++) if (SW[o + j] > 0 && SI[o + j] === spec.dress) dressy = true;
+    if (dressy && !spec.hem) continue;      // (a dress without its chains: as the skinning made it. With them, the waist goes onto the rings round the hips like the skin beside it)
+    // (skin the scan fused between an arm and the hips, an arm held down by the side: left as the skinning made it)
+    let arm = 0, hips = 0; for (let j = 0; j < 4; j++) { const b = SI[o + j], w = SW[o + j]; if (w > 0.03 && spec.armBones.has(b)) arm = 1; if (w > 0.03 && b === spec.pelvis) hips = 1; }
+    if (arm && hips) continue;      // (a long dress's panel is left as the skinning made it: the dress has its own bone and swing)
+    v.set(P.getX(i), P.getY(i), P.getZ(i));
+    acc.clear(); for (let j = 0; j < 4; j++) add(SI[o + j], SW[o + j]);
+    fine();
     // the four biggest, adding up to 1
     // (a point shared by more than four bones after all that would lose some of its weight: it stays as the skinning made it)
     if ([...acc].filter(e => e[1] > 0.02).length > 4) continue;
     const out = [...acc].filter(e => e[1] > 1e-4).sort((a, b) => b[1] - a[1]).slice(0, 4); let s = 0; for (const e of out) s += e[1];
     for (let j = 0; j < 4; j++) { const e = out[j]; SI[o + j] = e ? e[0] : 0; SW[o + j] = e ? e[1] / s : 0; }
   }
-  if (spec.hem) try { spec.lum = r.skirtStiff != null && r._lum || null; spec.hipX = Math.abs(r.defs.find(d => d.name === 'uLegL').a.x); const out = hemSeams(geo, SI, SW, hemV, spec); r.hemSeamInfo = spec.hemSeamInfo || null; return out; } catch (e) { console.warn('hem seams', e); for (let i = 0; i < n; i++) if (hemV[i]) chainW(spec.hem, P.getX(i), P.getY(i), P.getZ(i), SI, SW, i * 4); }
+  if (spec.hem) try { spec.lum = r.skirtStiff != null && r._lum || null;
+    // (the picture's brightness at a point by the geometry's own texture coordinates as they are now (copies made since the
+    //  model loaded included): a tight dark dress tells cloth from skin by it)
+    spec.lumAt = null; const tx = spec.lum && r._lum.tex, UVn = geo.attributes.uv; if (tx && UVn) { const { px, N, flip } = tx; spec.lumAt = (i) => { if (i >= UVn.count) return 0.5; let u = UVn.getX(i) % 1, w = UVn.getY(i) % 1; if (u < 0) u += 1; if (w < 0) w += 1; const o = (Math.min(N - 1, Math.floor((flip ? 1 - w : w) * N)) * N + Math.min(N - 1, Math.floor(u * N))) * 4; return (0.3 * px[o] + 0.59 * px[o + 1] + 0.11 * px[o + 2]) / 255; }; }
+    spec.hipX = Math.abs(r.defs.find(d => d.name === 'uLegL').a.x); const out = hemSeams(geo, SI, SW, hemV, spec); r.hemSeamInfo = spec.hemSeamInfo || null;
+    // (the legs under a tight dress: underlay below)
+    r.underlay = null; if (r.underOpt && geo.index) try { r.underlay = underlay(r, geo, out.skinIndex, out.skinWeight, spec, (x, y, z, ws) => { v.set(x, y, z); acc.clear(); for (let q = 0; q < ws.length; q += 2) add(ws[q], ws[q + 1]); fine();
+      const o = [...acc].filter(e => e[1] > 1e-4).sort((a, b) => b[1] - a[1]).slice(0, 4); let t = 0; for (const e of o) t += e[1]; return o.map(e => [e[0], e[1] / t]); }); } catch (e) { console.warn('underlay', e); r.underlay = null; }
+    try { r.ankleStrip = ankleStrip(r, geo, out.skinIndex, out.skinWeight, spec); } catch (e) { console.warn('ankle strip', e); }
+    return out; } catch (e) { console.warn('hem seams', e); for (let i = 0; i < n; i++) if (hemV[i]) chainW(spec.hem, P.getX(i), P.getY(i), P.getZ(i), SI, SW, i * 4); }
   return { skinIndex: SI, skinWeight: SW };
+}
+
+// THE STRIP BETWEEN THE ANKLES (under a long dress). Some scans join the two shins low down by a little web of skin, and the
+// skinning gave each of its points half to one shin and half to the other: striding, the shins part and every such point
+// sat halfway between them, the web pulled out up to 15 times its length. Each point goes wholly to its nearer shin, and a
+// triangle of the web with corners on both shins (hidden between the ankles, inside the dress) is left out.
+function ankleStrip(r, geo, SI, SW, spec) {
+  const side = new Map(); spec.names.forEach((nm, b) => { const m = /^(lLeg|uLeg|knee\d|shinTwist\d|ankleRoll|foot)([LR])$/.exec(nm); if (m) side.set(b, m[2]); });
+  const twin = new Map(); side.forEach((s2, b) => { const o = spec.names.indexOf(spec.names[b].slice(0, -1) + (s2 === 'L' ? 'R' : 'L')); if (o >= 0) twin.set(b, o); });      // (each bone's own on the other side)
+  const sh = { L: spec.names.indexOf('lLegL'), R: spec.names.indexOf('lLegR') }; if (sh.L < 0 || sh.R < 0) return null;
+  const dL = r.defs.find(d => d.name === 'lLegL'), dR = r.defs.find(d => d.name === 'lLegR'); if (!dL || !dR) return null;
+  const at = (d, y) => { const t = Math.min(1, Math.max(0, (y - d.a.y) / ((d.b.y - d.a.y) || 1e-6))); return [d.a.x + (d.b.x - d.a.x) * t, d.a.z + (d.b.z - d.a.z) * t]; };
+  const P = geo.attributes.position, n = P.count, strip = new Uint8Array(n), sd = new Int8Array(n); let moved = 0;
+  const yMax = dL.a.y;      // (below the knees)
+  for (let i = 0; i < n; i++) { if (P.getY(i) > yMax) continue; const o = i * 4; let mL = 0, mR = 0, tot = 0;
+    for (let j = 0; j < 4; j++) { const w = SW[o + j]; if (!(w > 0)) continue; tot += w; const s2 = side.get(SI[o + j]); if (s2 === 'L') mL += w; else if (s2 === 'R') mR += w; }
+    if (Math.min(mL, mR) < 0.1 * tot || mL + mR < 0.9 * tot) continue;
+    const x = P.getX(i), y = P.getY(i), z = P.getZ(i), a = at(dL, y), b = at(dR, y), keep = (x - a[0]) ** 2 + (z - a[1]) ** 2 <= (x - b[0]) ** 2 + (z - b[1]) ** 2 ? 'L' : 'R';
+    const acc = new Map(); for (let j = 0; j < 4; j++) { const w = SW[o + j]; if (!(w > 0)) continue; let bn = SI[o + j]; const s2 = side.get(bn); if (s2 && s2 !== keep) bn = twin.get(bn) ?? sh[keep]; acc.set(bn, (acc.get(bn) || 0) + w); }
+    const out = [...acc].sort((p, q) => q[1] - p[1]).slice(0, 4); let t = 0; for (const e of out) t += e[1]; for (let j = 0; j < 4; j++) { SI[o + j] = out[j] ? out[j][0] : 0; SW[o + j] = out[j] ? out[j][1] / t : 0; }
+    strip[i] = 1; sd[i] = keep === 'L' ? 1 : -1; moved++; }
+  if (moved) for (let i = 0; i < n; i++) if (!sd[i]) { const o = i * 4; let mL = 0, mR = 0; for (let j = 0; j < 4; j++) { const s2 = side.get(SI[o + j]); if (s2 === 'L') mL += SW[o + j]; else if (s2 === 'R') mR += SW[o + j]; } sd[i] = mL > 0.8 ? 1 : mR > 0.8 ? -1 : 0; }
+  let cut = 0; if (moved && geo.index) { const I = geo.index.array, keepT = [];
+    for (let t = 0; t < I.length; t += 3) { const a = I[t], b = I[t + 1], c = I[t + 2]; if ((strip[a] || strip[b] || strip[c]) && (sd[a] * sd[b] < 0 || sd[b] * sd[c] < 0 || sd[a] * sd[c] < 0)) { cut++; continue; } keepT.push(a, b, c); }
+    if (cut) geo.setIndex(new THREE.BufferAttribute(n > 65535 ? Uint32Array.from(keepT) : Uint16Array.from(keepT), 1)); }
+  return moved ? { moved, cut } : null;
 }
 
 // a point of a dress on the hem's chains: the two chains either side of it round the dress, the two points either side of it
@@ -359,6 +398,18 @@ function chainW(H, x, y, z, SI, SW, o) {
   let j0 = 0; while (j0 < H.J - 1 && y < H.ys[j0 + 1]) j0++; const fb = Math.min(1, Math.max(0, (H.ys[j0] - y) / (H.ys[j0] - H.ys[j0 + 1])));
   let th = Math.atan2(x - H.c[0], z - H.c[1]); if (th < 0) th += 2 * Math.PI; const u = th / (2 * Math.PI) * H.K, k0 = Math.floor(u) % H.K, k1 = (k0 + 1) % H.K, fa = u - Math.floor(u);
   const B = (k, j) => H.bi[k * (H.J + 1) + j], ws = [[B(k0, j0), (1 - fa) * (1 - fb)], [B(k1, j0), fa * (1 - fb)], [B(k0, j0 + 1), (1 - fa) * fb], [B(k1, j0 + 1), fa * fb]].sort((p, q) => q[1] - p[1]);
+  // (a point of the hem's inner rim, folded in near the dress's middle: neighbours there sit at very different angles round
+  //  it, so by angle alone they went with chains on opposite sides and, striding, the tiny triangles between them were pulled
+  //  out five to eight times. Near the middle a point goes partly with the chains across from it as well, all of it halfway
+  //  at the very middle, so it moves with the rim around it)
+  // (not a dress split up the side, whose flaps hang free)
+  if (H.rim && j0 === H.J - 1 && fb >= 0.5) { const R = (k) => Math.hypot(H.p[(k * (H.J + 1) + H.J) * 3] - H.c[0], H.p[(k * (H.J + 1) + H.J) * 3 + 2] - H.c[1]);
+    const f = Math.hypot(x - H.c[0], z - H.c[1]) / (0.6 * ((1 - fa) * R(k0) + fa * R(k1)));
+    if (f < 1) { const s = 0.5 + 0.5 * f, h = H.K / 2, q0 = (k0 + h) % H.K, q1 = (k1 + h) % H.K, g = f < 0.9 ? 0 : (f - 0.9) / 0.1, gg = g * g * (3 - 2 * g), acc = new Map(), ad = (b, w) => acc.set(b, (acc.get(b) || 0) + w);
+      for (const e of ws) ad(e[0], e[1] * gg);
+      ad(B(k0, H.J), (1 - fa) * s * (1 - gg)); ad(B(k1, H.J), fa * s * (1 - gg)); ad(B(q0, H.J), (1 - fa) * (1 - s) * (1 - gg)); ad(B(q1, H.J), fa * (1 - s) * (1 - gg));
+      const w2 = [...acc].sort((p, q) => q[1] - p[1]).slice(0, 4); let t = 0; for (const e of w2) t += e[1];
+      for (let j = 0; j < 4; j++) { SI[o + j] = w2[j] ? w2[j][0] : 0; SW[o + j] = w2[j] ? w2[j][1] / t : 0; } return; } }
   for (let j = 0; j < 4; j++) { SI[o + j] = ws[j][0]; SW[o + j] = ws[j][1]; }
 }
 
@@ -410,7 +461,9 @@ function hemSeams(geo, SI, SW, hemV, spec) {
       const lam = Math.min(1, (top - y) / fade), l2 = lam * lam * (3 - 2 * lam); let wd = 0; for (let j = 0; j < 4; j++) if (SI[o + j] === spec.dress || SI[o + j] === spec.pelvis) wd += SW[o + j]; wd *= l2;
       // (and the dress below the knee that the skinning hung from a thigh: from the shin on that side instead, or sitting it
       //  stuck out level with the lap, a flap over the shoes)
-      const kf = 1 - (spec.wasDress && spec.wasDress[i] ? sstep(spec.knee.y - 0.04 * spec.kH, spec.knee.y + 0.04 * spec.kH, y) : sstep(spec.knee.y - 0.2 * spec.kH, spec.knee.y - 0.14 * spec.kH, y)); let th = 0;      // (a leg's own skin has a thigh's share only round the knee)
+      // (but by its colour, the skin by the slit the skinning had on the dress is skin: with the dress's rule it went wholly
+      //  onto the shin a hand below the knee, beside skin still on the knee's rings, and sitting tore into teeth there)
+      const kf = 1 - (spec.wasDress && spec.wasDress[i] && !(spec.lumAt && spec.lumAt(i) >= 0.15) ? sstep(spec.knee.y - 0.04 * spec.kH, spec.knee.y + 0.04 * spec.kH, y) : sstep(spec.knee.y - 0.2 * spec.kH, spec.knee.y - 0.14 * spec.kH, y)); let th = 0;      // (a leg's own skin has a thigh's share only round the knee)
       if (kf > 0) for (let j = 0; j < 4; j++) if (SW[o + j] > 0 && spec.thighOf[SI[o + j]] != null) th += SW[o + j];
       if (wd < 1e-3 && th * kf < 1e-3) continue;
       const acc = new Map(); for (let j = 0; j < 4; j++) if (SW[o + j] > 0) { const b = SI[o + j], tb = kf > 0 ? spec.thighOf[b] : null, w = SW[o + j] * (b === spec.dress || b === spec.pelvis ? 1 - l2 : 1);
@@ -438,6 +491,146 @@ function hemSeams(geo, SI, SW, hemV, spec) {
     geo.setIndex(new THREE.BufferAttribute(N2 > 65535 ? newI : new Uint16Array(newI), 1)); }
   spec.hemSeamInfo = { flips, split, copies: extra.length, inner, recol: spec.recol || 0 };
   return { skinIndex: SI2, skinWeight: SW2 };
+}
+
+// THE LEGS UNDER A TIGHT DRESS (modelBody.underlay; once, kept with the finished skin). The scan is one surface: under the
+// dress there are no legs, only the dress's own inside. Where the slit's edge or the hem comes away from the leg (sitting,
+// striding) you looked into that hollow: dark teeth along the slit and the hem. So each leg gets a hidden leg of its own
+// under the dress: a tube round the thigh and the shin from under the hips to above the ankle, as thick as that leg's own
+// skin where the slit shows it (else the other leg's, mirrored) and always a centimetre and a half inside the dress as it
+// stands, carried by that thigh and shin alone (the knee's rings between them, no cloth), and coloured like the skin of that
+// leg nearest it. Drawn from the outside only, as a separate mesh on the same skeleton (ragdoll.js). Out of sight under the
+// dress; through any gap it's leg, not the hollow.
+const UA = 16;      // (round each leg)
+function underlay(r, geo, SI, SW, spec, fineOf) {
+  const H = spec.hem, P = geo.attributes.position, UV = geo.attributes.uv, n = P.count, kH = spec.kH, D = r.defs;
+  const ix = (nm) => D.findIndex(d => d.name === nm), sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const legs = [['uLegL', 'lLegL'], ['uLegR', 'lLegR']].map(([u, l]) => ({ u: ix(u), l: ix(l) }));
+  const chain = new Set(H.bi), onChain = (v) => { let any = false; for (let j = 0; j < 4; j++) { const w = SW[v * 4 + j]; if (!(w > 1e-3)) continue; if (!chain.has(SI[v * 4 + j])) return false; any = true; } return any; };
+  const legB = new Set(); for (let i = 0; i < spec.names.length; i++) if (/^(uLeg|lLeg|thigh|shin|knee|patella|ankleRoll|hip[LR])/.test(spec.names[i])) legB.add(i);
+  const isSkin = (v) => { let lw = 0; for (let q = 0; q < 4; q++) if (legB.has(SI[v * 4 + q])) lw += SW[v * 4 + q]; return lw > 0.95; };
+  const _p = new THREE.Vector3();
+  // the rows down each leg, level rings (the scan stands straight): from under the chains' top to the knee, the knee to above
+  // the ankle. Each ring's middle is the middle of that leg's own skin and dress there (a leg's bone runs down the front of the
+  // shin, not through its middle)
+  const top = H.ys[0] - 0.01 * kH, NT = 8, NS = 10, NR = NT + NS + 1, mid = (D[legs[0].u].a.x + D[legs[1].u].a.x) / 2, rows = [];
+  for (let s = 0; s < 2; s++) { const U = D[legs[s].u], Lg = D[legs[s].l], y0 = Math.min(top, U.a.y - 0.08 * kH), yk = Lg.a.y, y1 = Lg.b.y + 0.035 * kH;
+    for (let j = 0; j < NR; j++) rows.push({ s, y: j <= NT ? y0 + (yk - y0) * j / NT : yk + (y1 - yk) * (j - NT) / NS, x: 0, z: 0, k: 0 }); }
+  const dy = (rows[1].y - rows[0].y) / 2, sideOf = (x) => (x - mid) * Math.sign(D[legs[0].u].a.x - mid) >= 0 ? 0 : 1;
+  const rowOf = (s, y) => { let best = -1, bd = Infinity; for (let j = 0; j < NR; j++) { const d = Math.abs(rows[s * NR + j].y - y); if (d < bd) { bd = d; best = j; } } return bd <= Math.abs(rows[s * NR + 1].y - rows[s * NR].y) * 0.6 + 1e-4 ? best : -1; };
+  const kind = new Uint8Array(n), rowI = new Int16Array(n).fill(-1);
+  for (let v = 0; v < n; v++) { const y = P.getY(v); if (y > top + 0.03 * kH || y < 0.02 * kH) continue; kind[v] = onChain(v) ? 1 : isSkin(v) ? 2 : 0; if (!kind[v]) continue;
+    const s = sideOf(P.getX(v)), j = rowOf(s, y); if (j < 0) continue; rowI[v] = j; const R = rows[s * NR + j]; (R.pts || (R.pts = [])).push(P.getX(v), P.getZ(v));
+    // (the leg's own skin sets the middle, where the slit shows it: on that leg, and mirrored onto the other, which matches it)
+    if (kind[v] === 2) { (R.sk || (R.sk = [])).push(P.getX(v), P.getZ(v)); const j2 = rowOf(1 - s, y); if (j2 >= 0) { const R2 = rows[(1 - s) * NR + j2]; (R2.sm || (R2.sm = [])).push(2 * mid - P.getX(v), P.getZ(v)); } } }
+  // (round the middle of most of them: the dress's panel between the legs, low down, isn't the leg)
+  const med = (A) => { A.sort((x, y) => x - y); return A[A.length >> 1]; };
+  // (the skin the slit shows is only part of the way round the leg: a circle through it (a least-squares fit) finds the leg's
+  //  middle and thickness; without enough skin, the middle of the dress round it and the leg's own part's thickness)
+  const circ = (A) => { let a = 0, b = 0, c = 0, d = 0, e = 0, f = 0, g = 0, h = 0, k = 0; const m = A.length / 2;
+    for (let q = 0; q < A.length; q += 2) { const x = A[q], z = A[q + 1], w = -(x * x + z * z); a += x * x; b += x * z; c += x; d += z * z; e += z; g += w * x; h += w * z; k += w; } f = m;
+    const M = new THREE.Matrix3().set(a, b, c, b, d, e, c, e, f); if (Math.abs(M.determinant()) < 1e-14) return null; const S = new THREE.Vector3(g, h, k).applyMatrix3(M.invert());
+    const cx = -S.x / 2, cz = -S.y / 2, r2 = cx * cx + cz * cz - S.z; return r2 > 0 ? [cx, cz, Math.sqrt(r2)] : null; };
+  for (const R of rows) { const dl = R.s ? legs[1] : legs[0], Lg = R.y > D[dl.l].a.y ? D[dl.u] : D[dl.l], t = (Lg.a.y - R.y) / (Lg.a.y - Lg.b.y || 1), bx = Lg.a.x + (Lg.b.x - Lg.a.x) * t, bz = Lg.a.z + (Lg.b.z - Lg.a.z) * t;
+    if (!(R.sk && R.sk.length >= 24)) R.sk = (R.sk || []).concat(R.sm || []); const C = R.sk.length >= 24 ? circ(R.sk) : null;
+    if (C && C[2] > 0.025 * kH && C[2] < 0.1 * kH && Math.hypot(C[0] - bx, C[1] - bz) < 0.12 * kH) { R.x = C[0] * R.sk.length; R.z = C[1] * R.sk.length; R.k = R.sk.length; R.r = C[2]; }
+    else { const A = R.pts; if (A && A.length >= 16) { const mx = med(A.filter((_, q) => !(q & 1))), mz = med(A.filter((_, q) => q & 1));
+      for (let q = 0; q < A.length; q += 2) if (Math.hypot(A[q] - mx, A[q + 1] - mz) < 0.09 * kH) { R.x += A[q] * 0.25; R.z += A[q + 1] * 0.25; R.k += 0.25; } } }
+    R.pts = R.sk = R.sm = null; }
+  // (a straight line down the thigh and another down the shin through those middles, fitted: the scan's rings are ragged)
+  for (let s = 0; s < 2; s++) for (const [j0, j1] of [[0, NT], [NT, NR - 1]]) { let W = 0, sy = 0, sx = 0, sz = 0, syy = 0, sxy = 0, szy = 0;
+    for (let j = j0; j <= j1; j++) { const R = rows[s * NR + j]; if (!R.k) continue; const w = R.k, y = R.y, x = R.x / R.k, z = R.z / R.k; W += w; sy += w * y; sx += w * x; sz += w * z; syy += w * y * y; sxy += w * x * y; szy += w * z * y; }
+    const dn = W * syy - sy * sy, Lg = D[j0 ? legs[s].l : legs[s].u];
+    for (let j = j0; j <= j1; j++) { const R = rows[s * NR + j], y = R.y; let x, z;
+      if (W > 20 && Math.abs(dn) > 1e-9) { const bx = (W * sxy - sx * sy) / dn, bz = (W * szy - sz * sy) / dn; x = (sx - bx * sy) / W + bx * y; z = (sz - bz * sy) / W + bz * y; }
+      else { const t = (Lg.a.y - y) / (Lg.a.y - Lg.b.y || 1); x = Lg.a.x + (Lg.b.x - Lg.a.x) * t; z = Lg.a.z + (Lg.b.z - Lg.a.z) * t; }
+      // (down to the ankle itself towards the end of the shin, where the leg is thin round its bone: the sandal's straps and
+      //  the dress's hem there had pulled the fitted line off it)
+      if (j0) { const f = sstep(0.55, 1, (j - NT) / NS), t = (Lg.a.y - y) / (Lg.a.y - Lg.b.y || 1); x += (Lg.a.x + (Lg.b.x - Lg.a.x) * t - x) * f; z += (Lg.a.z + (Lg.b.z - Lg.a.z) * t - 0.01 * kH - z) * f; }
+      if (j === NT && j0 === NT && R.c) { R.c.x = (R.c.x + x) / 2; R.c.z = (R.c.z + z) / 2; } else R.c = new THREE.Vector3(x, y, z); } }
+  // what stands round each ring, in UA sectors (from the front, round towards -x): the nearest dress and the leg's own skin
+  const dressA = Array.from({ length: 2 * NR * UA }, () => []), skinA = Array.from({ length: 2 * NR * UA }, () => []);
+  for (let v = 0; v < n; v++) { const j = rowI[v]; if (j < 0) continue; const s = sideOf(P.getX(v)), c = rows[s * NR + j].c, dx = P.getX(v) - c.x, dz = P.getZ(v) - c.z, d = Math.hypot(dx, dz); if (d > 0.12 * kH) continue;
+    let th = Math.atan2(-dx, dz); if (th < 0) th += 2 * Math.PI; const o = (s * NR + j) * UA + Math.round(th / (2 * Math.PI) * UA) % UA;
+    (kind[v] === 1 ? dressA : skinA)[o].push(d); const R = rows[s * NR + j]; (R.pol || (R.pol = [])).push(v, th, d); }
+  // (the leg's own skin that the dress covers as she stands (a patch of the far knee the scanner caught under the cloth): it
+  //  can only ever come through the dress, never be seen by itself, so it goes; this hidden leg takes its place)
+  const hid = new Uint8Array(n), aw = 2 * Math.PI / 48;
+  for (let k = 0; k < 2 * NR; k++) { const A = rows[k].pol; if (!A) continue; const j = k % NR, near = [A]; if (j > 0 && rows[k - 1].pol) near.push(rows[k - 1].pol); if (j < NR - 1 && rows[k + 1].pol) near.push(rows[k + 1].pol);
+    for (let q = 0; q < A.length; q += 3) { const v = A[q]; if (kind[v] !== 2 || P.getY(v) < rows[rows[k].s * NR + NT + 4].y) continue; const th = A[q + 1], d = A[q + 2], y = P.getY(v);
+      let cover = false; for (const B of near) { for (let t = 0; t < B.length && !cover; t += 3) { const w = B[t]; if (kind[w] !== 1 || Math.abs(P.getY(w) - y) > 0.012 * kH) continue; let dt = Math.abs(B[t + 1] - th); if (dt > Math.PI) dt = 2 * Math.PI - dt; if (dt < aw && B[t + 2] > d + 0.008 * kH) cover = true; } if (cover) break; }
+      if (cover) hid[v] = 1; } rows[k].pol = null; }
+
+  const skinR = new Float32Array(2 * NR * UA).fill(NaN), dressMin = new Float32Array(2 * NR * UA).fill(Infinity);
+  for (let o = 0; o < skinR.length; o++) { const A = skinA[o], B = dressA[o]; if (A.length >= 2) { A.sort((x, y) => x - y); skinR[o] = A[Math.floor(A.length * 0.5)]; } if (B.length) { B.sort((x, y) => x - y); dressMin[o] = B[Math.floor(B.length * 0.1)]; } }
+  // (each sector: inside the dress by a centimetre and a half, and inside the leg's own skin (or the other leg's, mirrored);
+  //  a sector with neither: from those either side round the ring, else the rings above and below)
+  const rad = new Float32Array(2 * NR * UA).fill(NaN), off = 0.015 * kH;
+  for (let s = 0; s < 2; s++) for (let j = 0; j < NR; j++) for (let q = 0; q < UA; q++) { const o = (s * NR + j) * UA + q, om = ((1 - s) * NR + j) * UA + (UA - q) % UA; let r = Infinity;
+    if (dressMin[o] < 9) r = Math.min(r, dressMin[o] - off); if (skinR[o] === skinR[o]) r = Math.min(r, 0.95 * skinR[o]); if (skinR[om] === skinR[om]) r = Math.min(r, 0.95 * skinR[om]);
+    if (r < 9) rad[o] = r; }
+  // (each ring round: as thick as most of what was measured round it (the scan's rings are ragged), smoothed down the leg; a
+  //  ring with nothing measured takes the nearest one's. The drawing keeps it behind the dress and the skin anyway: underlayMesh)
+  const rr = new Float32Array(2 * NR).fill(NaN);
+  for (let k = 0; k < 2 * NR; k++) { if (rows[k].r) { rr[k] = 0.93 * rows[k].r; continue; } const A = Array.from(rad.slice(k * UA, k * UA + UA)).filter(x => x === x && x > 0.005 * kH).sort((x, y) => x - y); if (A.length >= 4) rr[k] = Math.min(A[A.length >> 1], (D[rows[k].y > D[legs[rows[k].s].l].a.y ? legs[rows[k].s].u : legs[rows[k].s].l].r || 0.05 * kH) * 0.9); }
+  for (let s = 0; s < 2; s++) { for (let j = 0; j < NR; j++) { const k = s * NR + j; if (rr[k] === rr[k]) continue; for (let d = 1; d < NR; d++) { const jj = [j - d, j + d].find(x => x >= 0 && x < NR && rr[s * NR + x] === rr[s * NR + x]); if (jj !== undefined) { rr[k] = rr[s * NR + jj]; break; } } if (!(rr[k] === rr[k])) rr[k] = 0.045 * kH; }
+    for (let it = 0; it < 3; it++) { const t = rr.slice(s * NR, s * NR + NR); for (let j = 0; j < NR; j++) rr[s * NR + j] = (t[Math.max(0, j - 1)] + 2 * t[j] + t[Math.min(NR - 1, j + 1)]) / 4; } }
+  for (let k = 0; k < 2 * NR; k++) { const j = k % NR; rad.fill(rr[k] * (j > NT ? 1 - 0.3 * sstep(0.6, 1, (j - NT) / NS) : 1) * (j === NT + 3 ? 0.8 : j === NT + 4 ? 0.5 : 1), k * UA, k * UA + UA); }      // (and closing in at its end, below the knee, inside the shin)      // (thinner towards the ankle: inside the scan's own)
+  // the tube's points, carried by that leg alone (the thigh above the knee, the shin below, the knee's rings between)
+  // (the tube goes from the hip to just past the knee: the shins are the scan's own, and a tube down them stood out beside
+  //  them as a leg too many. And a ring where the leg's own skin, still shown, goes most of the way round needs none either)
+  const cov = new Uint8Array(2 * NR * UA), ownRow = new Uint8Array(2 * NR);
+  for (let v = 0; v < n; v++) { const j = rowI[v]; if (j < 0 || kind[v] !== 2 || hid[v]) continue; const s = sideOf(P.getX(v)), c = rows[s * NR + j].c, dx = P.getX(v) - c.x, dz = P.getZ(v) - c.z; if (Math.hypot(dx, dz) > 0.12 * kH) continue;
+    let th = Math.atan2(-dx, dz); if (th < 0) th += 2 * Math.PI; cov[(s * NR + j) * UA + Math.round(th / (2 * Math.PI) * UA) % UA] = 1; }
+  for (let k = 0; k < 2 * NR; k++) { let c = 0; for (let q = 0; q < UA; q++) c += cov[k * UA + q]; ownRow[k] = c >= 0.6 * UA ? 1 : 0; }
+  const m = 2 * NR * UA, pos = new Float32Array(m * 3), si = new Uint16Array(m * 4), sw = new Float32Array(m * 4), side = new Uint8Array(m), idx = [];
+  for (let s = 0; s < 2; s++) for (let j = 0; j < NR; j++) { const R = rows[s * NR + j], Lg = legs[s], kY = D[Lg.l].a.y;
+    for (let q = 0; q < UA; q++) { const o = (s * NR + j) * UA + q, th = 2 * Math.PI * q / UA; _p.set(R.c.x - Math.sin(th) * rad[o], R.y, R.c.z + Math.cos(th) * rad[o]); pos.set([_p.x, _p.y, _p.z], o * 3); side[o] = s;
+      const tk = sstep(kY - 0.04 * kH, kY + 0.04 * kH, _p.y), w0 = []; if (tk > 1e-4) w0.push(Lg.u, tk); if (tk < 1 - 1e-4) w0.push(Lg.l, 1 - tk); const ws = fineOf(_p.x, _p.y, _p.z, w0);
+      for (let k = 0; k < 4; k++) { si[o * 4 + k] = ws[k] ? ws[k][0] : 0; sw[o * 4 + k] = ws[k] ? ws[k][1] : 0; } }
+    // (wound to face out: the sectors run from the front towards -x, the rings downwards)
+    if (j < NT + 4 && !(ownRow[s * NR + j] && ownRow[s * NR + j + 1])) for (let q = 0; q < UA; q++) { const a = (s * NR + j) * UA + q, b = (s * NR + j) * UA + (q + 1) % UA, c = a + UA, d = b + UA; idx.push(a, b, c, b, d, c); } }
+
+  // the colour: the skin of the same leg seen through the slit (and the other's, mirrored), nearest first (the scan's own
+  // picture). A thigh no slit shows is the dress's own colour instead: the cloth's inside, as it was, where a fold of the lap
+  // opens (bare skin there read as a hole in the dress); below the knee it's leg again, as a hem lifted off the shins shows
+  const tex = r._lum && r._lum.tex, col = new Float32Array(m * 3), avg = [0.55, 0.38, 0.28], dcol = [0.01, 0.01, 0.01];
+  if (tex && UV) { const { px, N, flip } = tex, own = [[], []], mir = [[], []], sum = [0, 0, 0, 0], ds = [0, 0, 0, 0], lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); };
+    for (let v = 0; v < n; v++) { const y = P.getY(v); if (y > top || y < 0.1 * kH || !kind[v] && !isSkin(v) && !onChain(v)) continue;
+      let u = UV.getX(v) % 1, w = UV.getY(v) % 1; if (u < 0) u += 1; if (w < 0) w += 1; const o = (Math.min(N - 1, Math.floor((flip ? 1 - w : w) * N)) * N + Math.min(N - 1, Math.floor(u * N))) * 4;
+      const c = [lin(px[o]), lin(px[o + 1]), lin(px[o + 2])], dark = (0.3 * px[o] + 0.59 * px[o + 1] + 0.11 * px[o + 2]) / 255 < 0.15;
+      if (onChain(v)) { if (dark) { ds[0] += c[0]; ds[1] += c[1]; ds[2] += c[2]; ds[3]++; } continue; }
+      if (dark || !isSkin(v)) continue; const s = sideOf(P.getX(v));
+      own[s].push(P.getX(v), y, P.getZ(v), ...c); mir[1 - s].push(2 * mid - P.getX(v), y, P.getZ(v), ...c); sum[0] += c[0]; sum[1] += c[1]; sum[2] += c[2]; sum[3]++; }
+    if (sum[3] > 20) for (let q = 0; q < 3; q++) avg[q] = sum[q] / sum[3]; if (ds[3] > 20) for (let q = 0; q < 3; q++) dcol[q] = ds[q] / ds[3];
+    const R2 = (0.07 * kH) ** 2, near = (S, x, y, z, out) => { let a = 0; out[0] = out[1] = out[2] = 0; for (let q = 0; q < S.length; q += 6) { const d2 = (S[q] - x) ** 2 + (S[q + 1] - y) ** 2 + (S[q + 2] - z) ** 2; if (d2 > R2) continue; const w = 1 - d2 / R2; a += w; out[0] += w * S[q + 3]; out[1] += w * S[q + 4]; out[2] += w * S[q + 5]; } return a; };
+    const cO = [0, 0, 0], cM = [0, 0, 0];
+    for (let j = 0; j < m; j++) { const s = side[j], x = pos[j * 3], y = pos[j * 3 + 1], z = pos[j * 3 + 2], aO = near(own[s], x, y, z, cO), aM = near(mir[s], x, y, z, cM), a = aO + aM, k = Math.min(1, a / 1.5);
+      const sk = [0, 1, 2].map(t => a > 0 ? ((cO[t] + cM[t]) / a) * k + avg[t] * (1 - k) : avg[t]), kY = D[legs[s].l].a.y, f = (1 - Math.min(1, aO / 1.5)) * sstep(kY - 0.02 * kH, kY + 0.08 * kH, y);
+      for (let t = 0; t < 3; t++) col[j * 3 + t] = sk[t] + (dcol[t] - sk[t]) * f; } }
+  else for (let j = 0; j < m; j++) col.set(avg, j * 3);
+  // (smoothed over the layer once: no blotches)
+  const nb = Array.from({ length: m }, () => new Set()); for (let f = 0; f < idx.length; f += 3) for (let e = 0; e < 3; e++) { const a = idx[f + e], b = idx[f + (e + 1) % 3]; nb[a].add(b); nb[b].add(a); }
+  { const c2 = col.slice(); for (let j = 0; j < m; j++) { let k = 2; for (let t = 0; t < 3; t++) c2[j * 3 + t] *= 2; for (const q of nb[j]) { k++; for (let t = 0; t < 3; t++) c2[j * 3 + t] += col[q * 3 + t]; } for (let t = 0; t < 3; t++) c2[j * 3 + t] /= k; } col.set(c2); }
+  { const I = geo.index.array, keep = []; let cut = 0; for (let f = 0; f < I.length; f += 3) { if (hid[I[f]] && hid[I[f + 1]] && hid[I[f + 2]]) { cut++; continue; } keep.push(I[f], I[f + 1], I[f + 2]); }
+    if (cut) geo.setIndex(new THREE.BufferAttribute(n > 65535 ? Uint32Array.from(keep) : Uint16Array.from(keep), 1)); r.underCut = cut; }
+  return { p: pos, c: col, i: m > 65535 ? Uint32Array.from(idx) : Uint16Array.from(idx), si, sw, avg, tris: idx.length / 3 };
+}
+// the hidden legs as a mesh on the person's own skeleton (ragdoll.js, once skinned): the front of each triangle only
+export function underlayMesh(r, mesh) {
+  const U = r.underlay; if (!U || !U.p) return null;
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(U.p, 3)); g.setAttribute('color', new THREE.BufferAttribute(U.c, 3));
+  g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(U.si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(U.sw, 4)); g.setIndex(new THREE.BufferAttribute(U.i, 1)); g.computeVertexNormals();
+  // (lit like the scan's own skin: its picture times 0.9, plus a little of itself as a glow (ragdoll.js's material))
+  const mat = new THREE.MeshLambertMaterial({ vertexColors: true, color: 0xe6e6e6, side: THREE.FrontSide }); const e = new THREE.Color(0x3a3a3a); mat.emissive.setRGB(e.r * U.avg[0], e.g * U.avg[1], e.b * U.avg[2]);
+  // (drawn as if a couple of centimetres further from the eye: wherever the dress or the leg's own skin lies over it, they're
+  //  what's seen, so it never shows through them; through a gap it's still in front of the dress's far side)
+  const push = { value: 0.025 * (r.height || 1.7) / 1.68 };
+  mat.onBeforeCompile = (sh) => { sh.uniforms.uPush = push; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nuniform float uPush;')
+    .replace('#include <project_vertex>', '#include <project_vertex>\n  mvPosition.xyz += normalize(mvPosition.xyz) * uPush; gl_Position = projectionMatrix * mvPosition;'); };
+  mat.customProgramCacheKey = () => 'xm-underlay-1';
+  const u = new THREE.SkinnedMesh(g, mat); u.name = 'underlay'; u.frustumCulled = false; u.position.copy(mesh.position); u.quaternion.copy(mesh.quaternion); u.scale.copy(mesh.scale);
+  mesh.parent.add(u); u.updateMatrixWorld(true); u.bind(mesh.skeleton, mesh.bindMatrix); return u;
 }
 
 // which body part each bone belongs to (the colour-labelled parts on the rig sheets, and the self-collision check)
