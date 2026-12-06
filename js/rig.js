@@ -196,18 +196,17 @@ export function refineSkin(r, geo, sk) {
     }
     return 0;
   };
+  const hemV = new Uint8Array(n);
   const acc = new Map();
   const add = (b, w) => { if (w > 1e-5) acc.set(b, (acc.get(b) || 0) + w); };
   for (let i = 0; i < n; i++) {
     const o = i * 4; let dressy = false;
     for (let j = 0; j < 4; j++) if (SW[o + j] > 0 && SI[o + j] === spec.dress) dressy = true;
     if (dressy) { const H = spec.hem; if (!H) continue; let wd = 0; for (let j = 0; j < 4; j++) if (SI[o + j] === spec.dress) wd += SW[o + j];
-      const y = P.getY(i); if (wd < 0.15 || y >= H.ys[0]) continue;      // (the waist, and skin the dress only just touches (round the shoes, the legs through a slit): as the skinning made it)
-      // (the dress itself: wholly on the hem's chains, the two either side of it round the dress, the two points either side of it down them)
-      let j0 = 0; while (j0 < H.J - 1 && y < H.ys[j0 + 1]) j0++; const fb = Math.min(1, Math.max(0, (H.ys[j0] - y) / (H.ys[j0] - H.ys[j0 + 1])));
-      let th = Math.atan2(P.getX(i) - H.c[0], P.getZ(i) - H.c[1]); if (th < 0) th += 2 * Math.PI; const u = th / (2 * Math.PI) * H.K, k0 = Math.floor(u) % H.K, k1 = (k0 + 1) % H.K, fa = u - Math.floor(u);
-      const B = (k, j) => H.bi[k * (H.J + 1) + j], ws = [[B(k0, j0), (1 - fa) * (1 - fb)], [B(k1, j0), fa * (1 - fb)], [B(k0, j0 + 1), (1 - fa) * fb], [B(k1, j0 + 1), fa * fb]].sort((x, z) => z[1] - x[1]);
-      for (let j = 0; j < 4; j++) { SI[o + j] = ws[j][0]; SW[o + j] = ws[j][1]; } continue; }
+      if (wd < 0.15 || P.getY(i) >= H.ys[0]) continue;      // (the waist, and skin the dress only just touches (round the shoes, the legs through a slit): as the skinning made it)
+      // (the dress itself: wholly on the hem's chains (hemSeams below puts it there), the two either side of it round the dress,
+      //  the two points either side of it down them; its weights as a body part are worked out too, for where it turns out not to be the dress's)
+      hemV[i] = 1; }
     // (skin the scan fused between an arm and the hips, an arm held down by the side: left as the skinning made it)
     let arm = 0, hips = 0; for (let j = 0; j < 4; j++) { const b = SI[o + j], w = SW[o + j]; if (w > 0.03 && spec.armBones.has(b)) arm = 1; if (w > 0.03 && b === spec.pelvis) hips = 1; }
     if (arm && hips) continue;      // (a long dress's panel is left as the skinning made it: the dress has its own bone and swing)
@@ -237,7 +236,71 @@ export function refineSkin(r, geo, sk) {
     const out = [...acc].filter(e => e[1] > 1e-4).sort((a, b) => b[1] - a[1]).slice(0, 4); let s = 0; for (const e of out) s += e[1];
     for (let j = 0; j < 4; j++) { const e = out[j]; SI[o + j] = e ? e[0] : 0; SW[o + j] = e ? e[1] / s : 0; }
   }
+  if (spec.hem) try { spec.hipX = Math.abs(r.defs.find(d => d.name === 'uLegL').a.x); const out = hemSeams(geo, SI, SW, hemV, spec); r.hemSeamInfo = spec.hemSeamInfo || null; return out; } catch (e) { console.warn('hem seams', e); for (let i = 0; i < n; i++) if (hemV[i]) chainW(spec.hem, P.getX(i), P.getY(i), P.getZ(i), SI, SW, i * 4); }
   return { skinIndex: SI, skinWeight: SW };
+}
+
+// a point of a dress on the hem's chains: the two chains either side of it round the dress, the two points either side of it
+// down them (bilinear), written into SI / SW at o
+function chainW(H, x, y, z, SI, SW, o) {
+  let j0 = 0; while (j0 < H.J - 1 && y < H.ys[j0 + 1]) j0++; const fb = Math.min(1, Math.max(0, (H.ys[j0] - y) / (H.ys[j0] - H.ys[j0 + 1])));
+  let th = Math.atan2(x - H.c[0], z - H.c[1]); if (th < 0) th += 2 * Math.PI; const u = th / (2 * Math.PI) * H.K, k0 = Math.floor(u) % H.K, k1 = (k0 + 1) % H.K, fa = u - Math.floor(u);
+  const B = (k, j) => H.bi[k * (H.J + 1) + j], ws = [[B(k0, j0), (1 - fa) * (1 - fb)], [B(k1, j0), fa * (1 - fb)], [B(k0, j0 + 1), (1 - fa) * fb], [B(k1, j0 + 1), fa * fb]].sort((p, q) => q[1] - p[1]);
+  for (let j = 0; j < 4; j++) { SI[o + j] = ws[j][0]; SW[o + j] = ws[j][1]; }
+}
+
+// THE DRESS CUT FROM THE LEGS (once, kept with the finished skin). On a scan the dress and the legs are one surface: where the
+// dress hangs against a leg (a slit, the hem over a shoe, the inside of the skirt by the thigh) a dress triangle and a leg
+// triangle share their corners. The dress swings on its chains and the leg goes its own way, so the triangles between them
+// were pulled into long webs and shards. Here the points below the hem's top ring are told apart (the dress's chains or the
+// body), little islands of one inside the other are put with what's round them (a scrap of dress the skinning gave to a
+// thigh, a fleck of leg in the dress), and each triangle goes wholly with what most of its corners are: a corner of the other
+// kind gets a copy of its own carried that way. The dress's edge then simply lies against the leg, as cloth does.
+const INNER = 0.7;
+function hemSeams(geo, SI, SW, hemV, spec) {
+  const H = spec.hem, P = geo.attributes.position, n = P.count, top = H.ys[0], idx = geo.index;
+  if (!idx) { for (let i = 0; i < n; i++) if (hemV[i]) chainW(H, P.getX(i), P.getY(i), P.getZ(i), SI, SW, i * 4); return { skinIndex: SI, skinWeight: SW }; }
+  // (copies of one point at a texture seam share a label)
+  const wid = new Int32Array(n), seen = new Map(); let m = 0; const q = 4000;
+  for (let i = 0; i < n; i++) { const k = Math.round(P.getX(i) * q) + ',' + Math.round(P.getY(i) * q) + ',' + Math.round(P.getZ(i) * q); let j = seen.get(k); if (j === undefined) { j = m++; seen.set(k, j); } wid[i] = j; }
+  // (the inside of the dress: the sheet a scan has between the legs, well inside the hem's ring, goes with the body as the
+  //  skinning made it: on the chains, a point by the middle took whichever chain it happened to face and was torn across)
+  const Rat = (x, y, z) => { let j0 = 0; while (j0 < H.J - 1 && y < H.ys[j0 + 1]) j0++; const fb = Math.min(1, Math.max(0, (H.ys[j0] - y) / (H.ys[j0] - H.ys[j0 + 1])));
+    let th = Math.atan2(x - H.c[0], z - H.c[1]); if (th < 0) th += 2 * Math.PI; const u = th / (2 * Math.PI) * H.K, k0 = Math.floor(u) % H.K, k1 = (k0 + 1) % H.K, fa = u - Math.floor(u);
+    const R = (k, j) => { const o = (k * (H.J + 1) + j) * 3; return Math.hypot(H.p[o] - H.c[0], H.p[o + 2] - H.c[1]); };
+    return (1 - fb) * ((1 - fa) * R(k0, j0) + fa * R(k1, j0)) + fb * ((1 - fa) * R(k0, j0 + 1) + fa * R(k1, j0 + 1)); };
+  const zone = new Uint8Array(m), lab = new Uint8Array(m); let inner = 0;
+  for (let i = 0; i < n; i++) { if (P.getY(i) < top) zone[wid[i]] = 1; if (hemV[i]) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i); if (Math.hypot(x - H.c[0], z - H.c[1]) < Math.min(INNER * Rat(x, y, z), 0.55 * spec.hipX)) { hemV[i] = 0; inner++; } else lab[wid[i]] = 1; } }
+  for (let i = 0; i < n; i++) if (P.getY(i) >= top) zone[wid[i]] = 0;
+  const I = idx.array, nT = I.length / 3, nb = Array.from({ length: m }, () => null);
+  for (let f = 0; f < nT; f++) for (let e = 0; e < 3; e++) { const a = wid[I[f * 3 + e]], b = wid[I[f * 3 + (e + 1) % 3]]; if (a === b || !zone[a] || !zone[b]) continue; (nb[a] || (nb[a] = new Set())).add(b); (nb[b] || (nb[b] = new Set())).add(a); }
+  // (islands: a point with most of its neighbours the other kind goes over, a few rounds)
+  let flips = 0;
+  for (let it = 0; it < 4; it++) { const nl = lab.slice(); let ch = 0;
+    for (let w = 0; w < m; w++) { if (!zone[w] || !nb[w]) continue; let h = 0, t = 0; for (const o of nb[w]) { t++; h += lab[o]; } const f = h / t;
+      if (!lab[w] && f >= 0.7) { nl[w] = 1; ch++; } else if (lab[w] && f <= 0.3) { nl[w] = 0; ch++; } }
+    lab.set(nl); flips += ch; if (!ch) break; }
+  // each point's weights by its label; the chains' for the dress
+  const CI = new Uint16Array(n * 4), CW = new Float32Array(n * 4);
+  for (let i = 0; i < n; i++) chainW(H, P.getX(i), P.getY(i), P.getZ(i), CI, CW, i * 4);
+  const isH = (v) => zone[wid[v]] && lab[wid[v]];
+  // each mixed triangle to its majority; the other corners copied
+  const dup = new Map(), extra = []; const newI = new Uint32Array(I.length); let split = 0;
+  for (let f = 0; f < nT; f++) { const v = [I[f * 3], I[f * 3 + 1], I[f * 3 + 2]];
+    if (!v.every(x => zone[wid[x]])) { newI.set(v, f * 3); continue; }
+    const hs = v.map(isH), k = hs.filter(Boolean).length;
+    if (k === 0 || k === 3) { newI.set(v, f * 3); continue; }
+    const own = k >= 2 ? 1 : 0; split++;
+    for (let e = 0; e < 3; e++) { let x = v[e]; if ((hs[e] ? 1 : 0) !== own) { const key = x * 2 + own; let d = dup.get(key); if (d === undefined) { d = n + extra.length; extra.push([x, own]); dup.set(key, d); } x = d; } newI[f * 3 + e] = x; } }
+  const N2 = n + extra.length, SI2 = new Uint16Array(N2 * 4), SW2 = new Float32Array(N2 * 4);
+  const put = (dst, src, hem) => { for (let j = 0; j < 4; j++) { SI2[dst * 4 + j] = hem ? CI[src * 4 + j] : SI[src * 4 + j]; SW2[dst * 4 + j] = hem ? CW[src * 4 + j] : SW[src * 4 + j]; } };
+  for (let i = 0; i < n; i++) put(i, i, isH(i));
+  extra.forEach(([x, own], j) => put(n + j, x, own === 1));
+  if (extra.length) { for (const name of Object.keys(geo.attributes)) { const a = geo.attributes[name], sz = a.itemSize, arr = new a.array.constructor(N2 * sz); arr.set(a.array);
+      extra.forEach(([x], j) => { for (let c = 0; c < sz; c++) arr[(n + j) * sz + c] = a.array[x * sz + c]; }); geo.setAttribute(name, new THREE.BufferAttribute(arr, sz, a.normalized)); }
+    geo.setIndex(new THREE.BufferAttribute(N2 > 65535 ? newI : new Uint16Array(newI), 1)); }
+  spec.hemSeamInfo = { flips, split, copies: extra.length, inner };
+  return { skinIndex: SI2, skinWeight: SW2 };
 }
 
 // which body part each bone belongs to (the colour-labelled parts on the rig sheets, and the self-collision check)

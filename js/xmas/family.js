@@ -35,7 +35,7 @@ export const FAMILY = {
   tommy: {
     name: 'Tommy', role: "Karen and Paul's son · marketing in London", team: 'mason', color: '#3a7bd5', voicePitch: 1.0, emoji: '😎',
     lowArms: true,      // (no arm right up over the head: squad.js capArms)
-    model: './assets/family/tommy.glb', modelBody: { h: H.tommy, fit: true, smooth: 8, softShoulders: true, bind: bindFromMarks(H.tommy, { sh: [0.102, 0.842], el: [0.233, 0.885], ha: [0.199, 1.036] }) },      // (his scan from the Boxing Day quiz: arms raised; marks from its glbrig.js)
+    model: './assets/family/tommy.glb', modelBody: { h: H.tommy, fit: true, doubleSide: true, smooth: 8, softShoulders: true, bind: bindFromMarks(H.tommy, { sh: [0.102, 0.842], el: [0.233, 0.885], ha: [0.199, 1.036] }) },      // (his scan from the Boxing Day quiz: arms raised; marks from its glbrig.js)
     blurb: 'Works in marketing in London. Thinks he could rebrand Christmas. Going out with Tasha.',
     banks: {
       greet: ['Merry Christmas, Nan! I got the early train. Well, the second train.', "Right, who's on the Prosecco? Cahalanes, I'm looking at you."],
@@ -84,7 +84,7 @@ export const FAMILY = {
   paul: {
     name: 'Paul', role: "Karen's husband · Tommy and Charli's dad", team: 'mason', color: '#c0392b', voicePitch: 0.6, emoji: '🙋', heavy: true,
     lowArms: true,      // (no arm right up over the head: squad.js capArms)
-    model: './assets/family/paul.glb', modelBody: { h: H.paul, fit: true, smooth: 3, girth: 1.25, webbed: true, bind: bindFromMarks(H.paul, { sh: [0.14, 0.80], el: [0.31, 0.807], ha: [0.495, 0.81] }, { girth: 1.2, hipX: 0.062 }) },
+    model: './assets/family/paul.glb', modelBody: { h: H.paul, fit: true, doubleSide: true, smooth: 3, girth: 1.25, webbed: true, bind: bindFromMarks(H.paul, { sh: [0.14, 0.80], el: [0.31, 0.807], ha: [0.495, 0.81] }, { girth: 1.2, hipX: 0.062 }) },
     blurb: "Fixes everything, on the cheap: gaffer tape, a paperclip, a fiver off Marketplace. Never buys new, loves a bargain, and works for BT (have you tried turning it off and on again?). Argues about everything, too.",
     banks: {
       greet: ["Merry Christmas, Joan! Where's the pigs in blankets? I'm joking. Where are they?", 'Michael! Michael. Has Lisa let you out?'],
@@ -98,7 +98,7 @@ export const FAMILY = {
   },
   lisa: {
     name: 'Lisa', role: "Joan's daughter · Karen's sister · works at Asda", team: 'cahalane', color: '#2f8a4a', voicePitch: 1.1, emoji: '🛒',
-    model: './assets/family/lisa.glb', modelBody: { h: H.lisa, fit: true, smooth: 4, wideStance: true, softShoulders: true, neckR: 0.09, skirt: 0.005, rigidFeet: true, shoeLum: 0.35, bind: bindFromMarks(H.lisa, { sh: [0.125, 0.797, -0.02], el: [0.276, 0.800, -0.033], ha: [0.500, 0.813, -0.047] }, { girth: 1.2, hipX: 0.06, kneeX: 0.12, ankX: 0.2, neckY: 0.85 }) },      // (her scan: T-pose, feet apart, long dress)
+    model: './assets/family/lisa.glb', modelBody: { h: H.lisa, fit: true, doubleSide: true, smooth: 4, wideStance: true, softShoulders: true, neckR: 0.09, skirt: 0.005, rigidFeet: true, shoeLum: 0.35, bind: bindFromMarks(H.lisa, { sh: [0.125, 0.797, -0.02], el: [0.276, 0.800, -0.033], ha: [0.500, 0.813, -0.047] }, { girth: 1.2, hipX: 0.06, kneeX: 0.12, ankX: 0.2, neckY: 0.85 }) },      // (her scan: T-pose, feet apart, long dress)
     blurb: "Works at Asda. Looks after Michael, who annoys her. Obsessed with Teddy the poodle: always worried he's gone missing, kisses him, shares her dinner and her drink with him.",
     banks: {
       greet: ['Merry Christmas, Mum! I\'ve brought the stuff from Asda. Michael, carry the bags. Michael. MICHAEL.', 'Karen! You\'re LATE. Oh, we\'re early. Still.'],
@@ -123,7 +123,7 @@ export const FAMILY = {
   michael: {
     name: 'Michael', role: "Lisa's husband · retired postman", team: 'cahalane', color: '#d35400', voicePitch: 0.8, emoji: '✉️', heavy: true,
     prop: 'stick', walkMul: 0.82, steady: 1, wobble: 1.6,      // (his walking stick, in his right hand, and a slower, steadier walk: js/xmas/stick.js)
-    model: './assets/family/michael.glb', modelBody: { h: H.michael, fit: true, smooth: 4, softShoulders: true, neckR: 0.09, girth: 1.15, bind: bindFromMarks(H.michael, { sh: [0.13, 0.800, -0.02], el: [0.279, 0.811, -0.022], ha: [0.502, 0.822, 0.042] }, { girth: 1.15, hipX: 0.068, hipY: 0.45, kneeY: 0.27, kneeX: 0.11, ankX: 0.16, neckY: 0.85 }) },      // (T-pose, feet apart)
+    model: './assets/family/michael.glb', modelBody: { h: H.michael, fit: true, doubleSide: true, smooth: 4, softShoulders: true, neckR: 0.09, girth: 1.15, bind: bindFromMarks(H.michael, { sh: [0.13, 0.800, -0.02], el: [0.279, 0.811, -0.022], ha: [0.502, 0.822, 0.042] }, { girth: 1.15, hipX: 0.068, hipY: 0.45, kneeY: 0.27, kneeX: 0.11, ankX: 0.16, neckY: 0.85 }) },      // (T-pose, feet apart)
     blurb: "Lisa's husband. Retired postman, gets about with his stick, still can't walk past a letterbox, and will tell you about his mum whether you ask or not.",
     banks: {
       greet: ['Merry Christmas! Special delivery! It\'s me. I\'m the delivery.', 'Joan! Signed for, first class. Give us a kiss.'],
@@ -141,7 +141,7 @@ export const FAMILY = {
   sophie: {
     name: 'Sophie', role: "Lisa and Michael's daughter · works in London", team: 'cahalane', color: '#8e44ad', voicePitch: 1.3, emoji: '🍸',
     heels: 1, dress: 1,      // (dress: short steps in a long tight dress; in her heels: her feet roll less as she walks: gait.js)
-    model: './assets/family/sophie.glb', modelBody: { h: H.sophie, fit: true, narrow: { kneeX: 0.11 * H.sophie, ankX: 0.175 * H.sophie }, softShoulders: true, neckR: 0.09, skirt: 0.01, skirtShin: 0, skirtStiff: 0.35, rigidAnkles: true, skirtTube: 1, rigidFeet: true, smooth: 6, girth: 0.92, bind: bindFromMarks(H.sophie, { sh: [0.10, 0.800, -0.035], el: [0.233, 0.797, -0.043], ha: [0.470, 0.800, -0.01] }, { girth: 0.88, hipX: 0.06, kneeX: 0.062, ankX: 0.064, neckY: 0.85 }) },      // (T-pose, feet apart in the scan (brought together: narrow), long dress with a slit)
+    model: './assets/family/sophie.glb', modelBody: { h: H.sophie, fit: true, doubleSide: true, narrow: { kneeX: 0.11 * H.sophie, ankX: 0.175 * H.sophie }, softShoulders: true, neckR: 0.09, skirt: 0.01, skirtShin: 0, skirtStiff: 0.35, rigidAnkles: true, skirtTube: 1, rigidFeet: true, smooth: 6, girth: 0.92, bind: bindFromMarks(H.sophie, { sh: [0.10, 0.800, -0.035], el: [0.233, 0.797, -0.043], ha: [0.470, 0.800, -0.01] }, { girth: 0.88, hipX: 0.06, kneeX: 0.062, ankX: 0.064, neckY: 0.85 }) },      // (T-pose, feet apart in the scan (brought together: narrow), long dress with a slit)
     blurb: 'Works in London and goes out with the girls. Loves a brunch, a Prosecco and a holiday with her friends.',
     banks: {
       greet: ['Merry Christmas! I can only stay till six, I\'m seeing the girls. Okay, half six.', 'Nan! The girls say hi. Well, they don\'t know you. They\'d say hi.'],
@@ -154,7 +154,7 @@ export const FAMILY = {
   jimmy: {
     name: 'Jimmy', role: "Lisa and Michael's son · works in a school", team: 'cahalane', color: '#16a085', voicePitch: 0.75, emoji: '🎮',
     lanky: 1,      // (long loping strides, a bit of a stoop, long loose arms: gait.js)
-    model: './assets/family/jimmy.glb', modelBody: { h: H.jimmy, fit: true, smooth: 4, softShoulders: true, neckR: 0.09, girth: 0.95, bind: bindFromMarks(H.jimmy, { sh: [0.115, 0.785, -0.017], el: [0.271, 0.789, -0.022], ha: [0.500, 0.794, 0.017] }, { girth: 0.95, hipX: 0.058, hipY: 0.455, kneeY: 0.285, kneeX: 0.11, ankX: 0.18, neckY: 0.85 }) },      // (T-pose, feet apart)
+    model: './assets/family/jimmy.glb', modelBody: { h: H.jimmy, fit: true, doubleSide: true, smooth: 4, softShoulders: true, neckR: 0.09, girth: 0.95, bind: bindFromMarks(H.jimmy, { sh: [0.115, 0.785, -0.017], el: [0.271, 0.789, -0.022], ha: [0.500, 0.794, 0.017] }, { girth: 0.95, hipX: 0.058, hipY: 0.455, kneeY: 0.285, kneeX: 0.11, ankX: 0.18, neckY: 0.85 }) },      // (T-pose, feet apart)
     blurb: 'Very tall. Lives on his PC. Works in a school, where all the kids think he is a legend.',
     banks: {
       greet: ['Merry Christmas, Nan. *ducks under the door frame* Every year. Every single year.', 'Alright everyone. Has anyone seen the Wi-Fi password?'],
@@ -167,7 +167,7 @@ export const FAMILY = {
   joan: {
     name: 'Joan', role: "Nan · Joan Cook · Karen and Lisa's mum", team: 'cook', color: '#e6b422', voicePitch: 1.15, emoji: '🍫',
     walkMul: 1.25, quick: 1, habitSpeed: 1.25, heels: 0.6,      // (she does everything quick: brisk little steps, like a whippet)
-    model: './assets/family/joan.glb', modelBody: { h: H.joan, fit: true, softShoulders: true, neckR: 0.09, skirt: 0.2, girth: 1.05, bind: bindFromMarks(H.joan, { sh: [0.11, 0.795, -0.03], el: [0.255, 0.788, -0.047], ha: [0.500, 0.783, -0.083] }, { girth: 1.0, hipX: 0.065, hipY: 0.49, kneeX: 0.115, ankX: 0.172, neckY: 0.85 }) },      // (T-pose, feet apart, dress)
+    model: './assets/family/joan.glb', modelBody: { h: H.joan, fit: true, doubleSide: true, softShoulders: true, neckR: 0.09, skirt: 0.2, girth: 1.05, bind: bindFromMarks(H.joan, { sh: [0.11, 0.795, -0.03], el: [0.255, 0.788, -0.047], ha: [0.500, 0.783, -0.083] }, { girth: 1.0, hipX: 0.065, hipY: 0.49, kneeX: 0.115, ankX: 0.172, neckY: 0.85 }) },      // (T-pose, feet apart, dress)
     blurb: "Nan. Kind to everyone, a cuddle for everybody, and does everything at a hundred miles an hour. Lives at Sandy Bay with lots of friends, never misses bingo, and walks everywhere delivering her leaflets. Loves chocolate. Gets a little bit hangry.",
     banks: {
       greet: ['Hello, my darlings! Merry Christmas! Come in, come in, mind the step.', "There they all are! Oh, I've been looking forward to this all week. Come here, give me a cuddle."],
