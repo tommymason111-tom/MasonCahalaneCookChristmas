@@ -124,9 +124,12 @@ export function measureHem(r, geo, SI, SW) {
   const hipY = D.find(d => d.name === 'uLegL').a.y, top = hipY - 0.06 * kH; let lo = 1e9; const cl = [];
   for (let i = 0; i < n; i++) { let w = 0; for (let j = 0; j < 4; j++) if (SI[i * 4 + j] === db) w += SW[i * 4 + j]; if (w < 0.15 || P.getY(i) > top + 0.02 * kH) continue; cl.push(i); lo = Math.min(lo, P.getY(i)); }
   if (cl.length < 200 || top - lo < 0.15 * kH) return null;
-  const ys = []; for (let j = 0; j <= J; j++) ys.push(top - (top - lo - 0.01 * kH) * j / J);
-  const rad = new Float32Array(K * (J + 1)).fill(-1), step = ys[0] - ys[1];
-  for (const i of cl) { const y = P.getY(i), j = Math.round((ys[0] - y) / step); if (j < 0 || j > J || Math.abs(y - ys[j]) > 0.35 * step) continue;
+  const ys = [], bot = lo + 0.01 * kH, kneeY = D.find(d => d.name === 'lLegL').a.y;
+  // (a ring at the knee itself when the dress reaches well past it: bent, the cloth turns there, not across a chord through the knee)
+  if (J === 4 && kneeY > bot + 0.1 * kH && kneeY < top - 0.1 * kH) ys.push(top, (top + kneeY) / 2, kneeY, (kneeY + bot) / 2, bot);
+  else for (let j = 0; j <= J; j++) ys.push(top - (top - bot) * j / J);
+  const rad = new Float32Array(K * (J + 1)).fill(-1);
+  for (const i of cl) { const y = P.getY(i); let j = 0; for (let q = 1; q <= J; q++) if (Math.abs(y - ys[q]) < Math.abs(y - ys[j])) j = q; const step = j < J ? ys[j] - ys[j + 1] : ys[j - 1] - ys[j]; if (Math.abs(y - ys[j]) > 0.35 * step) continue;
     const dx = P.getX(i) - pv.x, dz = P.getZ(i) - pv.z; let th = Math.atan2(dx, dz); if (th < 0) th += 2 * Math.PI; const u = th / (2 * Math.PI) * K, k = Math.round(u) % K; if (Math.abs(u - Math.round(u)) > 0.3) continue;
     const m = k * (J + 1) + j; rad[m] = Math.max(rad[m], Math.hypot(dx, dz)); }
   for (let it = 0; it < 3; it++) for (let k = 0; k < K; k++) for (let j = 0; j <= J; j++) { const m = k * (J + 1) + j; if (rad[m] > 0) continue;
@@ -150,7 +153,7 @@ export function measureHem(r, geo, SI, SW) {
     const rr = Math.min(Math.max(d.r || 0.06 * kH, own), 0.95 * md); if (rr > 0.01 * kH) caps.push({ i: ci, a: [d.a.x, d.a.y, d.a.z], b: [d.b.x, d.b.y, d.b.z], r: rr, own: Math.max(d.r || 0, own) }); }
   // (and where each point goes with the legs alone: the thigh above the knee, the shin below, on its own side. Sitting, the
   //  dress lies along the lap and down over the shins instead of hanging from the waist with the knees through it: hemStep)
-  const uL = D.findIndex(d => d.name === 'uLegL'), uR = D.findIndex(d => d.name === 'uLegR'), lL = D.findIndex(d => d.name === 'lLegL'), lR = D.findIndex(d => d.name === 'lLegR'), kneeY = D[lL].a.y, hx = Math.abs(D[uL].a.x), w2 = [];
+  const uL = D.findIndex(d => d.name === 'uLegL'), uR = D.findIndex(d => d.name === 'uLegR'), lL = D.findIndex(d => d.name === 'lLegL'), lR = D.findIndex(d => d.name === 'lLegR'), hx = Math.abs(D[uL].a.x), w2 = [];
   const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   for (let m = 0; m < K * (J + 1); m++) { const x = p[m * 3], y = p[m * 3 + 1], sL = ss(-1.3 * hx, 1.3 * hx, x), th = ss(kneeY - 0.04 * kH, kneeY + 0.04 * kH, y);
     w2.push([[uL, sL * th], [uR, (1 - sL) * th], [lL, sL * (1 - th)], [lR, (1 - sL) * (1 - th)]].filter(e => e[1] > 1e-3).flat()); }
@@ -256,7 +259,7 @@ export function refineSkin(r, geo, sk) {
   for (let i = 0; i < n; i++) {
     const o = i * 4; let dressy = false;
     for (let j = 0; j < 4; j++) if (SW[o + j] > 0 && SI[o + j] === spec.dress) dressy = true;
-    if (dressy && !hemV[i] && !(spec.hem && P.getY(i) < spec.hem.ys[0])) continue;      // (the waist, and skin the dress only just touches (round the shoes, the legs through a slit): as the skinning made it)
+    if (dressy && !spec.hem) continue;      // (a dress without its chains: as the skinning made it. With them, the waist goes onto the rings round the hips like the skin beside it)
     // (skin the scan fused between an arm and the hips, an arm held down by the side: left as the skinning made it)
     let arm = 0, hips = 0; for (let j = 0; j < 4; j++) { const b = SI[o + j], w = SW[o + j]; if (w > 0.03 && spec.armBones.has(b)) arm = 1; if (w > 0.03 && b === spec.pelvis) hips = 1; }
     if (arm && hips) continue;      // (a long dress's panel is left as the skinning made it: the dress has its own bone and swing)
