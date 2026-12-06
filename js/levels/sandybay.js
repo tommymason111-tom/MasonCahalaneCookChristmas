@@ -991,8 +991,9 @@ export function buildSandyBay(scene, sel = {}) {
     // waffle, a can, the tubs; place settings for the three on the stools nearest the table
     const IS = { x: (LF + RF) / 2, z: ZI0 + 0.62 + 1.08 + 0.46, w: 1.5, d: 0.92 };
     KR2.roundIsland(X, IS.x, IS.z, IS.w, IS.d, 0.3); ISLAND = { x: IS.x, z: IS.z - 0.12 }; LARDER = { x: LX + 0.3, z: (LARZ.z0 + LARZ.z1) / 2 }; KCOUNTER = { x: LX + 0.32, z: FRZ0 - 0.55 };
-    // (two stools along the front, one round each end: the far end's the rounded one)
-    const stools = []; for (const [sx, sz, ry] of [[IS.x - 0.38, IS.z + IS.d / 2 + 0.24, Math.PI], [IS.x + 0.38, IS.z + IS.d / 2 + 0.24, Math.PI], [IS.x - IS.w / 2 - 0.37, IS.z, Math.PI / 2], [IS.x + IS.w / 2 + 0.37, IS.z, -Math.PI / 2]]) { loose('furniture', 'a bar stool', 7, () => KR2.darkStool(X, sx, sz, ry)); stools.push(k.seats[k.seats.length - 1]); }
+    // (two stools along the front, one round each end: the far end's the rounded one. The near end's is tucked in close,
+    // so there's still a way past it between the island and the units to the back door and the sink)
+    const stools = []; for (const [sx, sz, ry] of [[IS.x - 0.38, IS.z + IS.d / 2 + 0.24, Math.PI], [IS.x + 0.38, IS.z + IS.d / 2 + 0.24, Math.PI], [IS.x - IS.w / 2 - 0.27, IS.z - 0.26, Math.PI / 2], [IS.x + IS.w / 2 + 0.37, IS.z, -Math.PI / 2]]) { loose('furniture', 'a bar stool', 7, () => KR2.darkStool(X, sx, sz, ry)); stools.push(k.seats[k.seats.length - 1]); }
     { const y = 0.93, x = IS.x - 0.42, z = IS.z - 0.2; k.box(0.46, 0.06, 0.34, x, y + 0.03, z, 0x9aa0a8); k.box(0.42, 0.02, 0.3, x, y + 0.05, z, 0x6a3a14);
       k.parts.push(part(sph(0.16, 14, 10), 0xc0742c, [x, y + 0.15, z], [0, 0, 0], [1.3, 0.85, 1])); for (const s2 of [-1, 1]) { k.parts.push(part(sph(0.06, 8, 6), 0xb0642a, [x + 0.15, y + 0.12, z + s2 * 0.1], [0, 0, 0], [1.6, 0.8, 0.8])); k.parts.push(part(cyl(0.012, 0.012, 0.06, 5), 0xf4f0e6, [x + 0.25, y + 0.13, z + s2 * 0.1], [0, 0, Math.PI / 2])); }
       note('TURKEY IN: 9AM. TURKEY OUT: WHEN NAN SAYS.', 0.3, 0.1, IS.x - 0.7, y + 0.005, z, [-Math.PI / 2, 0, Math.PI / 2], '#fff2e0', '#8a1a1a', 30);
@@ -1229,6 +1230,14 @@ export function buildSandyBay(scene, sel = {}) {
   // it all on the nav grid). Balustrades and the deck's edges are always hard.
   for (const b of k.blockers) { const w = b.x1 - b.x0, d = b.z1 - b.z0;
     if (!b.hard && Math.max(w, d) <= 0.8 && w * d <= 0.5 && (b.y1 ?? 0.5) < FL + 1.9) b.soft = true; }
+  // SOLID CEILINGS: the ceilings were only pictures, so anyone flung upwards went straight through the roof to the sky and
+  // fell back in. Flat over the bedroom wing (bedrooms, en-suite, hall, bathroom), and over the kitchen and the living room
+  // in strips along the vault (each strip's underside at the lower of its two edges: a few cm short of the boards at most)
+  { const XI0 = HX0 + WT, XI1 = HX1 - WT, ZI0 = HZ0 + WT, ZI1 = HZ1 - WT, V = THREE.Vector3;
+    k.colliders.push({ min: new V(XI0, Y(IH), ZI0), max: new V(XC1, Y(VAULT) + 0.3, ZI1) });      // (deep: the loft space. A thin one let someone flung hard enough tunnel through)
+    const n = 24, dz = (ZI1 - ZI0) / n;
+    for (let i = 0; i < n; i++) { const za = ZI0 + i * dz, zb = za + dz, y0 = Y(Math.min(ceilAt(za), ceilAt(zb)));
+      k.colliders.push({ min: new V(XC1, y0, za), max: new V(XI1, Y(VAULT) + 0.3, zb) }); } }
   const room = k.finish({
     name: "Nan's new house (Sandy Bay)",
     sky: 0xd8e4f0, ground: 0x6a8a5a, hemiI: 1.45, sun: 0xffdcb0, sunI: 2.4, sunPos: [-6, 4.2, 9], ambient: 0.42,
@@ -1288,7 +1297,14 @@ export function buildSandyBay(scene, sel = {}) {
   };
   room.indoors = (x, z) => inHome(x, z);
   const baseUpdate = room.update.bind(room);
-  room.update = (dt) => { baseUpdate(dt); const t = room.t || 0; updateOutdoor(t); if (flame) { flame.scale.y = 1 + Math.sin(t * 9) * 0.05 + Math.sin(t * 23) * 0.03; flame.position.y = flameY + (flame.scale.y - 1) * 0.2; } };
+  // a room door someone's shut opens again for the family walking up to it (or for you walking right into it): the
+  // house's doors have no blocker, so a shut one was walked straight through. (target 1 = shut for these: built open)
+  const roomDoors = doors.filter(d => d instanceof GD.Opener && d.lowY === false && /door/.test(d.name) && !/fridge|freezer|oven|shed|cupboard|wardrobe/.test(d.name));
+  let doorT = 0; const _db = new THREE.Box3(), _dc = new THREE.Vector3(); const doorsFor = (dt) => { if ((doorT += dt) < 0.2) return; doorT = 0; const X = globalThis.XM; if (!X) return;
+    for (const d of roomDoors) { if (d.target !== 1 || d.openFor < 1.5) continue; _db.setFromObject(d.group).getCenter(_dc); const cx = _dc.x, cz = _dc.z;      // (where the shut leaf is: its handle point isn't in the room's frame for these)
+      if ((X.cast || []).some(c => { const r = c.rag && c.rag.root; return r && !c.down && (r.x - cx) ** 2 + (r.z - cz) ** 2 < 1.0; })) { d.close(); continue; }
+      const p = X.player && X.player.rig && X.player.rig.position; if (p && (p.x - cx) ** 2 + (p.z - cz) ** 2 < 0.3) d.close(); } };
+  room.update = (dt) => { baseUpdate(dt); doorsFor(dt); const t = room.t || 0; updateOutdoor(t); if (flame) { flame.scale.y = 1 + Math.sin(t * 9) * 0.05 + Math.sin(t * 23) * 0.03; flame.position.y = flameY + (flame.scale.y - 1) * 0.2; } };
   // ---- what the game needs to know
   room.zones = {
     lounge: { x0: P1, x1: HX1, z0: HZ0, z1: HZ1 },

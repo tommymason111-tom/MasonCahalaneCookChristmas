@@ -199,7 +199,7 @@ export function darkStool({ k, W }, x, z, ry) {
   { const [bx, bz] = at(0, -0.2); k.box(0.36, 0.012, 0.012, bx, 0.97, bz, 0x2a2b2d, { rot: [0, ry, 0] }); }
   for (const a of [-0.15, 0.15]) for (const b of [-0.14, 0.14]) { const [lx, lz] = at(a, b); k.parts.push(part(new THREE.CylinderGeometry(0.012, 0.01, 0.68, 6), 0x161617, [lx, 0.34, lz], [b * 0.25, ry, -a * 0.25])); }
   const ring = new THREE.TorusGeometry(0.17, 0.009, 6, 24); ring.rotateX(Math.PI / 2); bag(W, 'chrome', ring, [x, 0.3, z]);
-  k.blockers.push({ x0: x - 0.21, x1: x + 0.21, z0: z - 0.21, z1: z + 0.21, y1: 0.95 });
+  k.blockers.push({ x0: x - 0.17, x1: x + 0.17, z0: z - 0.17, z1: z + 0.17, y1: 0.95 });      // (its legs' footprint: the seat overhangs them)
   k.seats.push({ x, z, yaw: ry, h: 0.765 });
 }
 // the back door's leaf: white uPVC, two glazed panes (top and bottom) with grey venetian blinds inside the glass, a mid
