@@ -72,7 +72,8 @@ export function buildGarden(C, H) {
     { const g = new THREE.CylinderGeometry(0.03, 0.03, L, 10); g.rotateZ(PI / 2); g.rotateY(ang); k.parts.push(part(g, PINE, [mx, DECKH + 1.0, mz])); }
     k.box(L, 0.05, 0.06, mx, DECKH + 0.1, mz, PINED, { rot: [0, ang, 0] }); k.box(L, 0.05, 0.06, mx, DECKH + 0.94, mz, PINED, { rot: [0, ang, 0] });
     for (let t = 0.1; t < L - 0.05; t += 0.12) { const sx = x0 + dx * t, sz = z0 + dz * t; k.cyl(0.018, 0.018, 0.82, sx, DECKH + 0.52, sz, PINE, 6); k.cyl(0.026, 0.026, 0.06, sx, DECKH + 0.3, sz, PINE, 8); k.cyl(0.026, 0.026, 0.06, sx, DECKH + 0.72, sz, PINE, 8); }
-    if (!gate) k.blockers.push({ x0: Math.min(x0, x1) - 0.05, x1: Math.max(x0, x1) + 0.05, z0: Math.min(z0, z1) - 0.05, z1: Math.max(z0, z1) + 0.05, y1: DECKH + 1.0, hard: true }); };
+    if (!gate) { k.blockers.push({ x0: Math.min(x0, x1) - 0.05, x1: Math.max(x0, x1) + 0.05, z0: Math.min(z0, z1) - 0.05, z1: Math.max(z0, z1) + 0.05, y1: DECKH + 1.0, hard: true });
+      for (const [px, pz] of [[x0, z0], [x1, z1]]) C.late.push({ x0: px - 0.06, x1: px + 0.06, z0: pz - 0.06, z1: pz + 0.06, y0: DECKH + 0.9, y1: 1.65, hard: true, hung: true }); } };      // (in a headset your head stops at the posts' caps; you can still lean over the handrail between them)
   const GZ1 = -14.3;                                                                     // Grandad's gate: the deck's east edge from the back fence to here
   for (const [z0, z1] of [[GZ1, STEPS.z0], [STEPS.z1, dz1]]) { post(DX1 - 0.05, z0); post(DX1 - 0.05, z1); rail(DX1 - 0.05, z0, DX1 - 0.05, z1); }
   post(DX1 - 0.05, dz0 + 0.06);
@@ -106,8 +107,9 @@ export function buildGarden(C, H) {
     out.swingSeats = []; out.swingL = TOPY - (Y + 0.585);      // (the seats sit on the cushions, and move with the swing as it sways: see out.update)
     for (let i = 0; i < 3; i++) { const st = { x: sx + 0.03, z: sz - 0.6 + i * 0.6, yaw: -PI / 2, h: 0.585 }; k.seats.push(st); out.swingSeats.push(st); } }      // (h is above the floor there: the deck's already 0.2 up)
   // THE SHELTER: the awning pulled out from the garden room over the back of the deck (grey canvas, two arms, a front bar)
-  { const ax0 = XDK + 0.08, ax1 = XDK + 2.4, z0 = ZPN + 0.12, z1 = ZDN - 0.1, y0 = 2.38, y1 = 2.05; out.hangs = []; for (let z = z0 + 0.3; z < z1 - 0.2; z += 0.6) out.hangs.push([ax1, y1 - 0.06, z]); }      // (hang points along the awning's front bar: room.anchors.deck)
-  { const ax0 = XDK + 0.08, ax1 = XDK + 2.4, z0 = ZPN + 0.12, z1 = ZDN - 0.1, y0 = 2.38, y1 = 2.05, len = Math.hypot(ax1 - ax0, y0 - y1), ang = Math.atan2(y0 - y1, ax1 - ax0);
+  // (its front bar, valance and arms are all 2 m up or more, a little over 1.8 m above the deck: a tall head in a headset goes under them, not into them)
+  { const ax0 = XDK + 0.08, ax1 = XDK + 2.4, z0 = ZPN + 0.12, z1 = ZDN - 0.1, y0 = 2.38, y1 = 2.22; out.hangs = []; for (let z = z0 + 0.3; z < z1 - 0.2; z += 0.6) out.hangs.push([ax1, y1 - 0.06, z]); }      // (hang points along the awning's front bar: room.anchors.deck)
+  { const ax0 = XDK + 0.08, ax1 = XDK + 2.4, z0 = ZPN + 0.12, z1 = ZDN - 0.1, y0 = 2.38, y1 = 2.22, len = Math.hypot(ax1 - ax0, y0 - y1), ang = Math.atan2(y0 - y1, ax1 - ax0);
     k.box(0.18, 0.18, z1 - z0 + 0.1, XDK + 0.16, y0 + 0.03, (z0 + z1) / 2, 0xe8e8e6);
     const m = new THREE.Mesh(new THREE.PlaneGeometry(len, z1 - z0), new THREE.MeshLambertMaterial({ map: TX.awningTex(), side: THREE.DoubleSide })); m.rotation.set(-PI / 2, 0, 0); m.rotateOnWorldAxis(new THREE.Vector3(0, 0, 1), -ang); m.position.set((ax0 + ax1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); C.scene.add(m);
     k.box(0.07, 0.07, z1 - z0 + 0.06, ax1, y1 - 0.02, (z0 + z1) / 2, 0xe8e8e6); for (let i = 0; i < 12; i++) k.box(0.005, 0.18, (z1 - z0) / 12 - 0.01, ax1 + 0.035, y1 - 0.12, z0 + (z1 - z0) * (i + 0.5) / 12, 0xb8bab8);
