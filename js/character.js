@@ -19,7 +19,7 @@ import { Item } from './foods.js';
 import { MODE_LINES, modeGroup, modeBank, STRICT } from './modelines.js';
 const PHONE_UI = typeof navigator !== 'undefined' && (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)));
 
-const _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion();
+const _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _fq = new THREE.Quaternion(), _fq2 = new THREE.Quaternion();
 export const KO_IMPULSE = 6;          // N·s — anything harder than this knocks someone out
 
 let starTex = null;
@@ -31,6 +31,7 @@ const GETUP_KEYS = {
            uLegL: [0.06, -0.1, 1], lLegL: [0.02, -1, 0.04], uLegR: [-0.06, -1, -0.04], lLegR: [-0.02, -0.12, -1] },
   stand: { chest: 0.04, uArmL: [0.1, -1, 0.02], lArmL: [0.05, -1, 0.15], uLegL: [0.04, -1, 0], lLegL: [0.02, -1, 0.02] },
 };
+const TALK_ARMS = ['uArmL', 'lArmL', 'uArmR', 'lArmR'];
 const TALK_GESTURES = [{ k: 'beat' }, { k: 'beat' }, { k: 'open' }, { k: 'still' }, { k: 'point', min: 0.4 }, { k: 'shrug', min: 0.3 }, { k: 'chest' }, { k: 'count', min: 0.6 }, { k: 'wave', min: 0.75 }];
 // how far it is to walk: along the path's corners to the goal
 const routeLen = (pos, path, x, z) => { let L = 0, px = pos.x, pz = pos.z; for (const p of path) { L += Math.hypot(p.x - px, p.y - pz); px = p.x; pz = p.y; } return L + Math.hypot(x - px, z - pz); };
@@ -370,16 +371,17 @@ export class Character {
     const u = (t - this.fidgetS) / this.fidgetD;
     if (u >= 1) { this.fidgetK = null; this.fidgetAt = t + 4 + Math.random() * 8; this.headExtra = null; return; }
     const e0 = Math.max(0, Math.min(1, u / 0.18, (1 - u) / 0.18)), e = e0 * e0 * (3 - 2 * e0), s = this.fidgetSide;      // (slow in, slow out)
-    const mixAim = (n, x, y, z) => { const p = r.target ? null : null; r.aim(n, x, y, z); };
+    // (each arm eased from where it was by e: they used to snap to the fidget once it was 30% in, and back again at the end)
+    const mixAim = (n, x, y, z) => { _fq.copy(r.pose[n]); r.aim(n, x, y, z); if (e < 0.999) r.pose[n].copy(_fq2.copy(_fq).slerp(r.pose[n], e)); };
     switch (this.fidgetK) {
       case 'look': this.headExtra = { yaw: s * 0.9 * e * Math.sin(Math.min(1, u * 1.4) * Math.PI), pitch: -0.05 * e }; break;
       case 'nod': this.headExtra = { yaw: 0, pitch: Math.sin(u * 18) * 0.12 * e }; break;
-      case 'scratch': if (e > 0.3) { mixAim('uArmR', -0.55, 0.55, 0.3); mixAim('lArmR', 0.6, 0.5 + Math.sin(t * 22) * 0.12, -0.3); this.headExtra = { yaw: 0.1, pitch: 0.12 }; } break;
-      case 'watch': if (e > 0.3) { mixAim('uArmL', 0.25, -0.75, 0.55); mixAim('lArmL', -0.75, 0.35, 0.5); this.headExtra = { yaw: 0.35, pitch: 0.42 }; } break;
-      case 'stretch': if (e > 0.3) { mixAim('uArmL', 0.35, 1, -0.1); mixAim('lArmL', -0.1, 1, 0); mixAim('uArmR', -0.35, 1, -0.1); mixAim('lArmR', 0.1, 1, 0); r.pose.chest.premultiply(_q.setFromAxisAngle(_v.set(1, 0, 0), -0.18 * e)); this.headExtra = { yaw: 0, pitch: -0.3 * e }; } break;
-      case 'rub': if (e > 0.3) { const k = Math.sin(t * 16) * 0.08; mixAim('uArmL', 0.15, -0.75, 0.55); mixAim('lArmL', -0.9, 0.05 + k, 0.45); mixAim('uArmR', -0.15, -0.75, 0.55); mixAim('lArmR', 0.9, 0.05 - k, 0.45); } break;
-      case 'hips': if (e > 0.3) { mixAim('uArmL', 0.8, -0.6, -0.1); mixAim('lArmL', -0.7, -0.6, 0.1); mixAim('uArmR', -0.8, -0.6, -0.1); mixAim('lArmR', 0.7, -0.6, 0.1); } break;
-      case 'fold': if (e > 0.3) { mixAim('uArmL', 0.2, -1, 0.35); mixAim('lArmL', -1, 0.15, 0.3); mixAim('uArmR', -0.2, -1, 0.35); mixAim('lArmR', 1, 0.2, 0.3); } break;
+      case 'scratch': { mixAim('uArmR', -0.55, 0.55, 0.3); mixAim('lArmR', 0.6, 0.5 + Math.sin(t * 22) * 0.12, -0.3); this.headExtra = { yaw: 0.1 * e, pitch: 0.12 * e }; } break;
+      case 'watch': { mixAim('uArmL', 0.25, -0.75, 0.55); mixAim('lArmL', -0.75, 0.35, 0.5); this.headExtra = { yaw: 0.35 * e, pitch: 0.42 * e }; } break;
+      case 'stretch': { mixAim('uArmL', 0.35, 1, -0.1); mixAim('lArmL', -0.1, 1, 0); mixAim('uArmR', -0.35, 1, -0.1); mixAim('lArmR', 0.1, 1, 0); r.pose.chest.premultiply(_q.setFromAxisAngle(_v.set(1, 0, 0), -0.18 * e)); this.headExtra = { yaw: 0, pitch: -0.3 * e }; } break;
+      case 'rub': { const k = Math.sin(t * 16) * 0.08; mixAim('uArmL', 0.15, -0.75, 0.55); mixAim('lArmL', -0.9, 0.05 + k, 0.45); mixAim('uArmR', -0.15, -0.75, 0.55); mixAim('lArmR', 0.9, 0.05 - k, 0.45); } break;
+      case 'hips': { mixAim('uArmL', 0.8, -0.6, -0.1); mixAim('lArmL', -0.7, -0.6, 0.1); mixAim('uArmR', -0.8, -0.6, -0.1); mixAim('lArmR', 0.7, -0.6, 0.1); } break;
+      case 'fold': { mixAim('uArmL', 0.2, -1, 0.35); mixAim('lArmL', -1, 0.15, 0.3); mixAim('uArmR', -0.2, -1, 0.35); mixAim('lArmR', 1, 0.2, 0.3); } break;
     }
   }
   // stepping round on the spot when they turn a long way (not sliding round on their heels): the feet stay planted and
@@ -419,26 +421,40 @@ export class Character {
   // (a different gesture every second or two, from a few kinds, weighted by how animated they are (cfg.gestures: 0 calm ..
   // 1 lots); two people talking at once never move in step)
   talkPose(t) {
-    const r = this.rag, E = this.cfg.gestures ?? 0.7;
-    if (!this.gest || t > this.gest.until || t < this.gest.t0) { const pool = TALK_GESTURES.filter(g => !g.min || E >= g.min), last = this.gest && this.gest.k;
-      let k = pool[Math.floor(Math.random() * pool.length)].k; if (k === last) k = pool[Math.floor(Math.random() * pool.length)].k;
-      this.gest = { k, t0: t, until: t + 1.1 + Math.random() * 1.6 * (1.3 - E * 0.5), side: Math.random() < 0.5 ? 1 : -1, f: 0.85 + Math.random() * 0.4 }; }
+    const r = this.rag, E = this.cfg.gestures ?? 0.7, talking = this.speakT > 0;
+    // (EASED, not snapped: the hands go into the talk over ~0.3 s from wherever they were, each new gesture blends on from the
+    //  last over ~0.3 s, and when the line's over they go back over ~0.4 s: no pop of the arms on a word or at the end)
+    const dt = Math.min(0.1, Math.max(0, t - (this._talkT ?? t))); this._talkT = t;
+    this.talkW = Math.min(1, Math.max(0, (this.talkW || 0) + (talking ? dt / 0.3 : -dt / 0.4)));
+    const ARMS = TALK_ARMS, base = this._talkBase || (this._talkBase = Object.fromEntries(ARMS.map(n => [n, new THREE.Quaternion()]))), last = this._talkLast || (this._talkLast = Object.fromEntries(ARMS.map(n => [n, new THREE.Quaternion()])));
+    for (const n of ARMS) base[n].copy(r.pose[n]);
+    if (talking && (!this.gest || t > this.gest.until || t < this.gest.t0)) { const pool = TALK_GESTURES.filter(g => !g.min || E >= g.min), lastK = this.gest && this.gest.k;
+      let k = pool[Math.floor(Math.random() * pool.length)].k; if (k === lastK) k = pool[Math.floor(Math.random() * pool.length)].k;
+      const from = this.gest && this._talkHad ? Object.fromEntries(ARMS.map(n => [n, last[n].clone()])) : null;
+      this.gest = { k, t0: t, until: t + 1.1 + Math.random() * 1.6 * (1.3 - E * 0.5), side: Math.random() < 0.5 ? 1 : -1, f: 0.85 + Math.random() * 0.4, from }; }
+    if (!this.gest) return;
     const G = this.gest, u = (t - G.t0) * G.f, s = G.side, E2 = 0.6 + 0.6 * E, beat = Math.max(0, Math.sin(u * 5.2)), g2 = Math.sin(u * 3.7 + 1);
     const A = (n, x, y, z) => r.aim(n, x, y, z), L = s > 0 ? 'L' : 'R', R = s > 0 ? 'R' : 'L', sx = s;      // (the leading hand and the other)
+    let head = null;
     switch (G.k) {
       case 'beat': A('uArm' + L, sx * 0.45, -0.55, 0.45); A('lArm' + L, sx * (0.25 + beat * 0.25 * E2), 0.15 + beat * 0.3 * E2, 1); A('uArm' + R, -sx * 0.18, -1, 0.15); A('lArm' + R, -sx * 0.05, -0.85, 0.5); break;
       case 'open': A('uArmL', 0.5, -0.6, 0.4); A('lArmL', 0.55 + g2 * 0.1, 0.05, 1); A('uArmR', -0.5, -0.6, 0.4); A('lArmR', -0.55 - g2 * 0.1, 0.05, 1); break;
       case 'point': A('uArm' + L, sx * 0.2, -0.25, 1); A('lArm' + L, sx * 0.1, 0.05 + beat * 0.08, 1); A('uArm' + R, -sx * 0.12, -1, 0.1); A('lArm' + R, -sx * 0.05, -1, 0.25); break;
       case 'shrug': { const k = Math.sin(Math.min(1, u / 0.8) * Math.PI); A('uArmL', 0.35, -0.8, 0.3); A('lArmL', 0.7, 0.05 + 0.2 * k, 0.75); A('uArmR', -0.35, -0.8, 0.3); A('lArmR', -0.7, 0.05 + 0.2 * k, 0.75);
-        this.headExtra = { yaw: 0, pitch: -0.05, roll: 0.18 * k * s }; return; }
+        head = { yaw: 0, pitch: -0.05, roll: 0.18 * k * s }; break; }
       case 'chest': A('uArm' + L, sx * 0.2, -0.9, 0.35); A('lArm' + L, -sx * 0.85, 0.35, 0.4); A('uArm' + R, -sx * 0.14, -1, 0.1); A('lArm' + R, -sx * 0.05, -0.9, 0.35); break;
       case 'count': A('uArm' + L, sx * 0.3, -0.7, 0.6); A('lArm' + L, -sx * 0.15, 0.35, 1); A('uArm' + R, -sx * 0.3, -0.7, 0.6); A('lArm' + R, sx * 0.25, 0.4 + beat * 0.1, 1); break;
       case 'wave': A('uArm' + L, sx * 0.4, -0.65, 0.5); A('lArm' + L, sx * (0.3 + Math.sin(u * 7) * 0.35), 0.15, 1); A('uArm' + R, -sx * 0.14, -1, 0.1); A('lArm' + R, -sx * 0.05, -0.9, 0.3); break;
       case 'still': break;      // (just talking: the hands stay where they were, a nod)
     }
-    r.pose.chest.premultiply(_q.setFromAxisAngle(_v.set(0, 1, 0), g2 * 0.05 * E2));
-    this.headExtra = { yaw: Math.sin(u * 1.3) * 0.1, pitch: Math.sin(u * 6.1) * 0.04 + beat * 0.045 * E2, roll: Math.sin(u * 0.9) * 0.05 };
+    const kx = G.from ? Math.min(1, (t - G.t0) / 0.3) : 1, kk = kx * kx * (3 - 2 * kx), w = this.talkW * this.talkW * (3 - 2 * this.talkW);
+    for (const n of ARMS) { if (kk < 1) r.pose[n].copy(_q.copy(G.from[n]).slerp(r.pose[n], kk)); last[n].copy(r.pose[n]); if (w < 1) r.pose[n].copy(_q.copy(base[n]).slerp(r.pose[n], w)); }
+    this._talkHad = true; if (!talking && this.talkW <= 0) { this._talkHad = false; this.gest = null; }
+    if (head) { this.headExtra = { yaw: head.yaw * w, pitch: head.pitch * w, roll: head.roll * w }; return; }
+    r.pose.chest.premultiply(_q.setFromAxisAngle(_v.set(0, 1, 0), g2 * 0.05 * E2 * w));
+    this.headExtra = { yaw: Math.sin(u * 1.3) * 0.1 * w, pitch: (Math.sin(u * 6.1) * 0.04 + beat * 0.045 * E2) * w, roll: Math.sin(u * 0.9) * 0.05 * w };
   }
+
   // Walking, jogging or sprinting, whatever speed they're really going (gait.js): planted feet that never slide, the
   // swing leg on real hip and knee curves (a high knee and a kicked-up heel at a sprint), the hips bobbing, dropping and
   // twisting, the chest turning against them and leaning with speed, the arms pumping opposite to the legs with the
@@ -504,7 +520,7 @@ export class Character {
         if (this.headExtra && !this.fidgetK && !(this.speakT > 0)) this.headExtra = null;
         this.setIdlePose(this.t);
         this.personalityPose(this.t);
-        if (this.speakT > 0 && !this.cfg.noTalkPose && !this.busyHands && !this.habit) this.talkPose(this.t);      // (busy with a habit: js/xmas/habits.js)
+        if ((this.speakT > 0 || this.talkW > 0.01) && !this.cfg.noTalkPose && !this.busyHands && !this.habit) this.talkPose(this.t); else this.talkW = 0;      // (busy with a habit: js/xmas/habits.js)
         { const la = this.lookAt && this.t < (this.lookUntil || 0) ? this.lookAt : null, laYaw = la ? Math.atan2(la.x - pos.x, la.z - pos.z) : null;
           let want = this.faceYaw ?? (this.distToPlayer < 3.5 || !this.cfg.ownLook ? toPlayerYaw : la && Math.abs(wrapAngle(laYaw - r.yaw)) > 1.1 ? laYaw : r.yaw);
           // STAGING: someone talking with you near enough to hear faces you; talking in a group they "cheat out" a quarter

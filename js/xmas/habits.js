@@ -554,9 +554,9 @@ export class Habits {
     // still up, for a wave or a stretch or a glass raised)
     if (OLD_SCANS.has(c.id) && h.kind !== 'point') for (const sd of ['L', 'R']) {      // (a point is held about level, which they can do)
     const n = 'uArm' + sd, d = _ax.copy(r.parts[n].def.dir).applyQuaternion(r.pose[n]);
-      if (d.y > -0.1) { const g = sd === 'L' ? 1 : -1, k = Math.min(1, (d.y + 0.1) / 0.25), ln = 'lArm' + sd, f = _p.copy(r.parts[ln].def.dir).applyQuaternion(r.pose[ln]), up = f.y > -0.2;
+      if (d.y > -0.1) { const g = sd === 'L' ? 1 : -1, k = Math.min(1, (d.y + 0.1) / 0.25), ln = 'lArm' + sd, f = _p.copy(r.parts[ln].def.dir).applyQuaternion(r.pose[ln]), up = Math.min(1, Math.max(0, (f.y + 0.35) / 0.3)), ku = k * up * up * (3 - 2 * up);      // (eased in as the forearm comes up: no pop)
         _q.copy(r.pose[n]); r.aim(n, g * 0.22, -0.9, 0.38); r.pose[n].copy(_q.slerp(r.pose[n], k));
-        if (up) { _q.copy(r.pose[ln]); r.aim(ln, g * 0.12, 0.85, 0.5); r.pose[ln].copy(_q.slerp(r.pose[ln], k)); } } }
+        if (ku > 0.001) { _q.copy(r.pose[ln]); r.aim(ln, g * 0.12, 0.85, 0.5); r.pose[ln].copy(_q.slerp(r.pose[ln], ku)); } } }
     // the hands round what they're holding
     const d = h.d, ee = Math.max(0, e) * (u > 0.04 && u < 0.96 && !h.hide ? 1 : 0), pk = h.prop || d.prop;
     if (pk) { const m = this.prop(c, pk), G = npcGripFor(m, pk); if (G.method && !d.two) fitFor(r, 'lArmR', m, G, true); gripArm(r, 'lArmR', G, ee, (pk === 'mug' || pk === 'flute' || h.drink) && c.habit && c.habit.tilt ? c.habit.tilt * 1.15 : 0); if (d.two || G.both) gripArm(r, 'lArmL', G, ee); }

@@ -675,9 +675,10 @@ export class SquadMember extends Character {
     const r = this.rag;
     for (const sd of ['L', 'R']) { const n = 'uArm' + sd, d = _cv.copy(r.parts[n].def.dir).applyQuaternion(r.pose[n]); if (d.y <= -0.1) continue;
       if (this.habit && this.habit.kind === 'point' && d.y < 0.3) continue;      // (a point is held about level, which they can do: capped, it went up by the face)
-      const g = sd === 'L' ? 1 : -1, k = Math.min(1, (d.y + 0.1) / 0.25), ln = 'lArm' + sd, up = _cv2.copy(r.parts[ln].def.dir).applyQuaternion(r.pose[ln]).y > -0.2;
+      // (the forearm's share eased in as it comes up, not switched on at a line: that popped the hand)
+      const g = sd === 'L' ? 1 : -1, k = Math.min(1, (d.y + 0.1) / 0.25), ln = 'lArm' + sd, fy = _cv2.copy(r.parts[ln].def.dir).applyQuaternion(r.pose[ln]).y, up = Math.min(1, Math.max(0, (fy + 0.35) / 0.3)), ku = k * up * up * (3 - 2 * up);
       _cq.copy(r.pose[n]); r.aim(n, g * 0.22, -0.9, 0.38); r.pose[n].copy(_cq.slerp(r.pose[n], k));
-      if (up) { _cq.copy(r.pose[ln]); r.aim(ln, g * 0.12, 0.85, 0.5); r.pose[ln].copy(_cq.slerp(r.pose[ln], k)); } }
+      if (ku > 0.001) { _cq.copy(r.pose[ln]); r.aim(ln, g * 0.12, 0.85, 0.5); r.pose[ln].copy(_cq.slerp(r.pose[ln], ku)); } }
   }
   // bending down to something on the floor (Lisa to kiss Teddy, Michael for his stick): stoopK 0..1, set by whoever
   // wants it (eased by them). The knees bend (gait.js crouchK), the back bends over, both hands reach down in front
