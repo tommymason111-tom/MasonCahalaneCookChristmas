@@ -316,7 +316,7 @@ export function buildCloth(r, geo, SI, SW, spec, fineOf) {
         let k = 1; if (!inside(1)) { let lo = lhid[m] ? 0.2 : 0.85, hi = 1; for (let it = 0; it < 12; it++) { const md = (lo + hi) / 2; if (inside(md)) lo = md; else hi = md; } k = lo; }
         const x = c[0] + dx * R * k, z = c[1] + dz * R * k; lp[m * 3] = x; lp[m * 3 + 1] = y; lp[m * 3 + 2] = z; luv[m * 2] = (s + q / NA) / 2; luv[m * 2 + 1] = (y - ly0) / (ly1 - ly0); ringMax[s * NL + j] = Math.max(ringMax[s * NL + j], R * k);
         const tk = sstep(kneeY - 0.06 * kH, kneeY + 0.06 * kH, y), w0 = []; if (tk > 1e-4) w0.push(U, tk); if (tk < 1 - 1e-4) w0.push(Lg, 1 - tk);
-        let w = fineOf(x, y, z, w0); const f = sstep(yCut - 0.06 * kH, yCut, y); if (f > 0) { const sv = nearAbove(x, y, z); if (sv >= 0) w = mixW(w, wOf(sv), f); }
+        let w = fineOf(x, y, z, w0); const f = sstep(yCut - (O.legBlend || 0.18) * kH, yCut + 0.004 * kH, y); if (f > 0) { const sv = nearAbove(x, y, z); if (sv >= 0) w = mixW(w, wOf(sv), f); }
         for (let t = 0; t < 4; t++) { lsi[m * 4 + t] = w[t] ? w[t][0] : 0; lsw[m * 4 + t] = w[t] ? w[t][1] : 0; } }
       if (j < NL - 1) for (let q = 0; q < NA; q++) { const a = (s * NL + j) * NA1 + q, b = a + NA1, c = a + 1, d = b + 1; if (sgnL * ms > 0) lIdx.push(a, b, c, c, b, d); else lIdx.push(a, c, b, c, d, b); } } }
   // (the skirt let out where a leg (as round as hers) would come through it standing, below the join; then each leg kept
@@ -427,21 +427,33 @@ export function clothStep(rig, dt, seen) {
   for (let ci = 0; ci < nc; ci++) { const A = CP[ci][0], B = CP[ci][1], c = caps[ci], q = ci * 12, ax = B.x - A.x, ay = B.y - A.y, az = B.z - A.z, L2 = ax * ax + ay * ay + az * az || 1e-9, rm = Math.max(c.ra, c.rb) + kc, br = 0.5 * Math.sqrt(L2) + rm;
     CA[q] = A.x; CA[q + 1] = A.y; CA[q + 2] = A.z; CA[q + 3] = ax; CA[q + 4] = ay; CA[q + 5] = az; CA[q + 6] = 1 / L2; CA[q + 7] = br * br; CA[q + 8] = (br + pad) * (br + pad); CA[q + 9] = c.ra + kc; CA[q + 10] = c.rb - c.ra; CA[q + 11] = c.s;
     const b = c.s * 6, e = rm + pad; for (let k = 0; k < 3; k++) { const u = k ? (k === 1 ? A.y : A.z) : A.x, v = k ? (k === 1 ? B.y : B.z) : B.x; BX[b + k] = Math.min(BX[b + k], u - e, v - e); BX[b + 3 + k] = Math.max(BX[b + 3 + k], u + e, v + e); } }
+  const C0 = st.ca0 || (st.ca0 = new Float64Array(nc * 6)), have0 = !!st.ca0ok && !snap;
+  const CL = st.cl || (st.cl = new Int32Array(NV).fill(-1)), cl = 0.02 * kH, NCI = st.nci || (st.nci = new Int16Array(NV * 2).fill(-1)), WIN = 3;      // (each point's nearest capsule on each leg, as last measured: only those round it are tried)      // (the capsules last frame)
   const half = nc >> 1, inBox = (A, o, s) => { const b = s * 6; return A[o] > BX[b] && A[o] < BX[b + 3] && A[o + 1] > BX[b + 1] && A[o + 1] < BX[b + 4] && A[o + 2] > BX[b + 2] && A[o + 2] < BX[b + 5]; };
   const pushOff = (m) => { const o = m * 3, ed = S.edge && S.edge[m], nb = m * nc;
-    for (let s = 0; s < 2; s++) { if ((ed && s === sl) || !inBox(X, o, s)) continue;
-      for (let ci = s * half, ce = ci + half; ci < ce; ci++) { const q = ci * 12, x = X[o] - CA[q], y = X[o + 1] - CA[q + 1], z = X[o + 2] - CA[q + 2], ax = CA[q + 3], ay = CA[q + 4], az = CA[q + 5];
+    for (let s = 0; s < 2; s++) { const nn = NCI[m * 2 + s]; if ((ed && s === sl) || nn < 0 || !inBox(X, o, s)) continue;
+      for (let ci = Math.max(s * half, nn - WIN), ce = Math.min(s * half + half, nn + WIN + 1); ci < ce; ci++) { const q = ci * 12, x = X[o] - CA[q], y = X[o + 1] - CA[q + 1], z = X[o + 2] - CA[q + 2], ax = CA[q + 3], ay = CA[q + 4], az = CA[q + 5];
         const mx = x - 0.5 * ax, my = y - 0.5 * ay, mz = z - 0.5 * az; if (mx * mx + my * my + mz * mz > CA[q + 7]) continue;
         const t = Math.min(1, Math.max(0, (x * ax + y * ay + z * az) * CA[q + 6])), rr = Math.min(CA[q + 9] + CA[q + 10] * t, 0.985 * d0[nb + ci]);
         const ex = x - ax * t, ey = y - ay * t, ez = z - az * t, d2 = ex * ex + ey * ey + ez * ez;
-        if (d2 < rr * rr && d2 > 1e-12) { const k = rr / Math.sqrt(d2) - 1; X[o] += ex * k; X[o + 1] += ey * k; X[o + 2] += ez * k; } } } };
+        if (d2 < (rr + cl) * (rr + cl)) CL[m] = fc;      // (near enough a leg that the faces round it are tried too)
+        if (d2 >= rr * rr) continue;
+        // (out on the side it belongs: its target's, where that's clear of the leg; else where it was last frame against where
+        //  the leg was, so a leg moving fast, or the cloth, never goes through and out the other side)
+        let sx = 0, sy = 0, sz = 0; { const tx = T[o] - CA[q], ty = T[o + 1] - CA[q + 1], tz = T[o + 2] - CA[q + 2], tt = Math.min(1, Math.max(0, (tx * ax + ty * ay + tz * az) * CA[q + 6])), rT = CA[q + 9] + CA[q + 10] * tt;
+          sx = tx - ax * tt; sy = ty - ay * tt; sz = tz - az * tt;
+          if (sx * sx + sy * sy + sz * sz < 0.64 * rT * rT) { if (have0) { const b = ci * 6, bx = C0[b + 3] - C0[b], by = C0[b + 4] - C0[b + 1], bz = C0[b + 5] - C0[b + 2], px = PV[o] - C0[b], py = PV[o + 1] - C0[b + 1], pz = PV[o + 2] - C0[b + 2], tp = (px * bx + py * by + pz * bz) / (bx * bx + by * by + bz * bz || 1e-9);
+            sx = px - bx * tp; sy = py - by * tp; sz = pz - bz * tp; const k = (sx * ax + sy * ay + sz * az) * CA[q + 6]; sx -= ax * k; sy -= ay * k; sz -= az * k;
+            if (tp < 0.02 || tp > 0.98 || t < 0.02 || t > 0.98 || sx * sx + sy * sy + sz * sz < 0.25 * rr * rr) sx = sy = sz = 0; } else sx = sy = sz = 0; } }
+        if ((sx * ex + sy * ey + sz * ez < 0 || d2 < 1e-10) && sx * sx + sy * sy + sz * sz > 1e-10) { const k = rr / H3(sx, sy, sz); X[o] = CA[q] + ax * t + sx * k; X[o + 1] = CA[q + 1] + ay * t + sy * k; X[o + 2] = CA[q + 2] + az * t + sz * k; }
+        else if (d2 > 1e-12) { const k = rr / Math.sqrt(d2) - 1; X[o] += ex * k; X[o + 1] += ey * k; X[o + 2] += ez * k; } } } };
   // (how near its target comes to a leg: the cloth gets less leeway there)
   const roomOf = (m) => { const o = m * 3; let room = Infinity;
-    for (let s = 0; s < 2; s++) { if (!inBox(T, o, s)) continue;
+    for (let s = 0; s < 2; s++) { NCI[m * 2 + s] = -1; if (!inBox(T, o, s)) continue; let best = Infinity;
       for (let ci = s * half, ce = ci + half; ci < ce; ci++) { const q = ci * 12, x = T[o] - CA[q], y = T[o + 1] - CA[q + 1], z = T[o + 2] - CA[q + 2], ax = CA[q + 3], ay = CA[q + 4], az = CA[q + 5];
         const mx = x - 0.5 * ax, my = y - 0.5 * ay, mz = z - 0.5 * az; if (mx * mx + my * my + mz * mz > CA[q + 8]) continue;
         const t = Math.min(1, Math.max(0, (x * ax + y * ay + z * az) * CA[q + 6])), ex = x - ax * t, ey = y - ay * t, ez = z - az * t;
-        room = Math.min(room, Math.sqrt(ex * ex + ey * ey + ez * ez) - (CA[q + 9] + CA[q + 10] * t)); } }
+        const d = Math.sqrt(ex * ex + ey * ey + ez * ez) - (CA[q + 9] + CA[q + 10] * t); if (d < best) { best = d; NCI[m * 2 + s] = ci; } room = Math.min(room, d); } }
     return room; };
   const RM = st.room || (st.room = new Float32Array(NV).fill(NaN)), fc = st.fc = (st.fc || 0) + 1;
   if (snap) { X.set(T); if (seen) for (let m = 0; m < NV; m++) if (!S.pin[m]) { RM[m] = roomOf(m); if (RM[m] < 0.02 * kH) pushOff(m); } PV.set(X); st.pt.set(T); st.live = seen; }
@@ -460,14 +472,45 @@ export function clothStep(rig, dt, seen) {
       if (e > lj) { const k = lj / (e || 1); X[o] = T[o] + dx * k; X[o + 1] = T[o + 1] + dy * k; X[o + 2] = T[o + 2] + dz * k; }
       st.lj[m] = lj; }
     // (round each row: neighbours never more than 1.3 times as far apart as they hang standing; then back within reach)
-    for (let it = 0; it < 3; it++) for (let m = 0; m < NV; m++) { const k = m % NC1, j = S.row[m]; if (k >= NC || S.pin[m]) continue; const q = k + 1 === NC && j <= n1 ? m - k : m + 1, a = m * 3, b = q * 3;
-      const dx = X[b] - X[a], dy = X[b + 1] - X[a + 1], dz = X[b + 2] - X[a + 2], d = H3(dx, dy, dz), mx = 1.3 * Math.max(st.ring[m], H3(T[b] - T[a], T[b + 1] - T[a + 1], T[b + 2] - T[a + 2]));
+    for (let it = 0; it < 2; it++) for (let m = 0; m < NV; m++) { const k = m % NC1, j = S.row[m]; if (k >= NC || S.pin[m]) continue; const q = k + 1 === NC && j <= n1 ? m - k : m + 1, a = m * 3, b = q * 3;
+      const dx = X[b] - X[a], dy = X[b + 1] - X[a + 1], dz = X[b + 2] - X[a + 2], d = H3(dx, dy, dz), mx = 1.3 * Math.max(st.ring[m], Math.min(1.5 * st.ring[m], H3(T[b] - T[a], T[b + 1] - T[a + 1], T[b + 2] - T[a + 2])));
       if (d > mx) { const kk = 0.5 * (d - mx) / d; X[a] += dx * kk; X[a + 1] += dy * kk; X[a + 2] += dz * kk; X[b] -= dx * kk; X[b + 1] -= dy * kk; X[b + 2] -= dz * kk; } }
+    // (the cloth's stiffness against bending: each point's offset from its target eased towards its neighbours', more so
+    //  lower down, so the hem swings as one edge instead of going ragged)
+    const D = st.tmp || (st.tmp = new Float32Array(NV * 3)), nbr = st.nbr || (st.nbr = (() => { const A = new Int32Array(NV * 4).fill(-1);
+      for (let m = 0; m < NV; m++) { const j = S.row[m], k = m % NC1, w = j <= n1; if (k === NC && w) continue; A[m * 4] = k > 0 ? m - 1 : w ? j * NC1 + NC - 1 : -1; A[m * 4 + 1] = k + 1 === NC && w ? j * NC1 : k < NC ? m + 1 : -1; A[m * 4 + 2] = j > 0 ? m - NC1 : -1; A[m * 4 + 3] = j < NR - 1 ? m + NC1 : -1; } return A; })());
+    { for (let m = 0; m < NV * 3; m++) D[m] = X[m] - T[m];
+      for (let m = 0; m < NV; m++) { if (S.pin[m] || nbr[m * 4] < 0 && nbr[m * 4 + 1] < 0) continue; const o = m * 3, fr = (S.row[m] - top) / Math.max(1, NR - 1 - top), be = 0.25 + 0.5 * fr; let ax = 0, ay = 0, az = 0, n = 0;
+        for (let e = 0; e < 4; e++) { const q = nbr[m * 4 + e]; if (q < 0) continue; const wq = e < 2 ? 1 : 0.5; ax += D[q * 3] * wq; ay += D[q * 3 + 1] * wq; az += D[q * 3 + 2] * wq; n += wq; }
+        if (n) { X[o] += be * (ax / n - D[o]); X[o + 1] += be * (ay / n - D[o + 1]); X[o + 2] += be * (az / n - D[o + 2]); } } }
+    // (no row passing the one above it, and no two neighbours round a row closer than half as far apart as they hang)
+    for (let m = NC1; m < NV; m++) { if (S.pin[m]) continue; const o = m * 3, u = o - NC1 * 3, tx = T[o] - T[u], ty = T[o + 1] - T[u + 1], tz = T[o + 2] - T[u + 2], L2 = tx * tx + ty * ty + tz * tz || 1e-9, pr = ((X[o] - X[u]) * tx + (X[o + 1] - X[u + 1]) * ty + (X[o + 2] - X[u + 2]) * tz) / L2;
+      if (pr < 0.45) { const k = 0.45 - pr; X[o] += tx * k; X[o + 1] += ty * k; X[o + 2] += tz * k; } }
+    for (let m = 0; m < NV; m++) { const k = m % NC1, j = S.row[m]; if (k >= NC) continue; const q = k + 1 === NC && j <= n1 ? m - k : m + 1, a = m * 3, b = q * 3, mn = 0.45 * st.ring[m]; if (S.pin[m] && S.pin[q]) continue;
+      const dx = X[b] - X[a], dy = X[b + 1] - X[a + 1], dz = X[b + 2] - X[a + 2], d = H3(dx, dy, dz); if (d >= mn || d < 1e-9) continue; const fa = S.pin[m] ? 0 : S.pin[q] ? 1 : 0.5, fb = 1 - fa, kk = (mn - d) / d;
+      X[a] -= dx * kk * fa; X[a + 1] -= dy * kk * fa; X[a + 2] -= dz * kk * fa; X[b] += dx * kk * fb; X[b + 1] += dy * kk * fb; X[b + 2] += dz * kk * fb; }
     for (let m = 0; m < NV; m++) { if (S.pin[m]) continue; const o = m * 3, dx = X[o] - T[o], dy = X[o + 1] - T[o + 1], dz = X[o + 2] - T[o + 2], e = H3(dx, dy, dz), lj = st.lj[m];
       if (e > lj) { const k = lj / (e || 1); X[o] = T[o] + dx * k; X[o + 1] = T[o + 1] + dy * k; X[o + 2] = T[o + 2] + dz * k; }
       if (RM[m] < lj + 0.02 * kH) pushOff(m); }      // (and last, off the legs (only those near enough one to touch it): nothing else gets the last word over that)
+    // (and each face's middle off them too, its corners moved together: a leg can't come through between the points)
+    const qk = kc, VS = st.vs || (st.vs = new Int32Array(4));      // (the faces kept off the legs themselves; the points a centimetre clear)
+    const pushSet = (n) => { let nf = 0, near = false, cx = 0, cy = 0, cz = 0, edq = false;
+      for (let i = 0; i < n; i++) { const v = VS[i]; if (!S.pin[v]) nf++; if (CL[v] === fc) near = true; if (S.edge && S.edge[v]) edq = true; cx += X[v * 3]; cy += X[v * 3 + 1]; cz += X[v * 3 + 2]; }
+      if (!nf || !near) return; cx /= n; cy /= n; cz /= n;
+      for (let s2 = 0; s2 < 2; s2++) { if (edq && s2 === sl) continue; const bb = s2 * 6; if (!(cx > BX[bb] && cx < BX[bb + 3] && cy > BX[bb + 1] && cy < BX[bb + 4] && cz > BX[bb + 2] && cz < BX[bb + 5])) continue;
+        let nn = -1; for (let i = 0; i < n && nn < 0; i++) nn = NCI[VS[i] * 2 + s2]; if (nn < 0) continue;
+        for (let ci = Math.max(s2 * half, nn - WIN), ce = Math.min(s2 * half + half, nn + WIN + 1); ci < ce; ci++) { const q = ci * 12, x = cx - CA[q], y = cy - CA[q + 1], z = cz - CA[q + 2], ax = CA[q + 3], ay = CA[q + 4], az = CA[q + 5];
+          const mx = x - 0.5 * ax, my = y - 0.5 * ay, mz = z - 0.5 * az; if (mx * mx + my * my + mz * mz > CA[q + 7]) continue;
+          let dr = 0; for (let i = 0; i < n; i++) dr += d0[VS[i] * nc + ci];
+          const t = Math.min(1, Math.max(0, (x * ax + y * ay + z * az) * CA[q + 6])), rr = Math.min(CA[q + 9] - qk + CA[q + 10] * t, 0.96 * dr / n);
+          const ex = x - ax * t, ey = y - ay * t, ez = z - az * t, d2 = ex * ex + ey * ey + ez * ez; if (d2 >= rr * rr || d2 < 1e-12) continue;
+          const dd = Math.sqrt(d2), k = Math.min(2 * (rr - dd), (rr - dd) * n / nf) / dd;
+          for (let i = 0; i < n; i++) { const v = VS[i]; if (S.pin[v]) continue; X[v * 3] += ex * k; X[v * 3 + 1] += ey * k; X[v * 3 + 2] += ez * k; } } } };
+    const vi = (j, k) => j * NC1 + (k === NC && j <= n1 ? 0 : k);
+    for (let j = 0; j < NR - 1; j++) for (let k = 0; k < NC; k++) { VS[0] = vi(j, k); VS[1] = vi(j + 1, k); VS[2] = vi(j, k + 1); VS[3] = vi(j + 1, k + 1); pushSet(4); }
     PT.set(T);
   }
+  for (let ci = 0; ci < nc; ci++) { const q = ci * 12, b = ci * 6; C0[b] = CA[q]; C0[b + 1] = CA[q + 1]; C0[b + 2] = CA[q + 2]; C0[b + 3] = CA[q] + CA[q + 3]; C0[b + 4] = CA[q + 1] + CA[q + 4]; C0[b + 5] = CA[q + 2] + CA[q + 5]; } st.ca0ok = true;
   // (the closed rows' last column is their first)
   for (let j = 0; j <= S.n1; j++) { const a = j * NC1, b = a + NC; X[b * 3] = X[a * 3]; X[b * 3 + 1] = X[a * 3 + 1]; X[b * 3 + 2] = X[a * 3 + 2]; }
   // into the hips' bone's own space (the drawing carries it back out): pos = rest + (S Q)^-1 (x - P)
