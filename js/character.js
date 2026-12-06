@@ -32,6 +32,8 @@ const GETUP_KEYS = {
   stand: { chest: 0.04, uArmL: [0.1, -1, 0.02], lArmL: [0.05, -1, 0.15], uLegL: [0.04, -1, 0], lLegL: [0.02, -1, 0.02] },
 };
 const TALK_GESTURES = [{ k: 'beat' }, { k: 'beat' }, { k: 'open' }, { k: 'still' }, { k: 'point', min: 0.4 }, { k: 'shrug', min: 0.3 }, { k: 'chest' }, { k: 'count', min: 0.6 }, { k: 'wave', min: 0.75 }];
+// how far it is to walk: along the path's corners to the goal
+const routeLen = (pos, path, x, z) => { let L = 0, px = pos.x, pz = pos.z; for (const p of path) { L += Math.hypot(p.x - px, p.y - pz); px = p.x; pz = p.y; } return L + Math.hypot(x - px, z - pz); };
 export class Character {
   static ALL = new Set();          // everyone currently in the level (for steering round each other)
   // cfg: { id, name, color, body: {h, sw, girth, limb}, banks: { bank: [lines] }, spawn: [x, z, yaw] }
@@ -506,17 +508,22 @@ export class Character {
         break;
       case 'walk': {
         if (this.pathLater && this.walkGoal && this.room.nav && !this.room.nav.busy) { const g = this.walkGoal; this.pathLater = false;
-          this.path = this.room.nav.path(pos.x, pos.z, g.x, g.z); if (this.path && this.path.length) { this.moveTarget = this.path.shift(); this.walkLimit = this.stateT + 8 + Math.hypot(g.x - pos.x, g.z - pos.z) * 1.6; } }
+          this.path = this.room.nav.path(pos.x, pos.z, g.x, g.z); if (this.path && this.path.length) { this.walkLimit = this.stateT + 8 + routeLen(pos, this.path, g.x, g.z) * 2.2 / Math.max(0.4, this.walkSpeed || 0.9); this.moveTarget = this.path.shift(); } }
         _v2.set(this.moveTarget.x - pos.x, 0, this.moveTarget.y - pos.z);
         const d = _v2.length();
         if (d < 0.15 && this.path && this.path.length) { this.moveTarget = this.path.shift(); break; }   // next waypoint
-        if (d < 0.15 || this.stateT > (this.walkLimit || 8)) { this.stopV = this.curSp || 0; this.stopAt = this.t; this.curSp = 0; this.walkDirYaw = null; this.state = this.afterWalk || 'idle'; this.afterWalk = null; this.stateT = 0; this.nextMove = 8 + Math.random() * 8; break; }
+        if (d < 0.15 || this.stateT > (this.walkLimit || 8) || (this.walkT || 0) > 45) {      /* (walkT: the whole walk, however often it was re-aimed) */ this.stopV = this.curSp || 0; this.stopAt = this.t; this.curSp = 0; this.walkDirYaw = null; this.state = this.afterWalk || 'idle'; this.afterWalk = null; this.stateT = 0; this.nextMove = 8 + Math.random() * 8; break; }
         // not getting anywhere (caught on a corner, a shelf, someone else)? find a new way round, and if that fails too, stop
         this.walkT = (this.walkT || 0) + dt;                                              // (keeps counting even when someone keeps re-aiming the walk)
         if (!this.walkProbe) this.walkProbe = { t: this.walkT, x: pos.x, z: pos.z, tries: 0 };
         if (this.walkT - this.walkProbe.t > 1.2) {
           const moved = Math.hypot(pos.x - this.walkProbe.x, pos.z - this.walkProbe.z);
           if (moved < 0.12) {
+            // (held up by someone in the way, a doorway or a crowd: wait for them to move, up to ten seconds, instead of giving up
+            //  a metre or two short. Over long runs with the whole family about, people stopped short of rooms this way)
+            if (this.walkGoal && (this.walkWait || 0) < 10 && [...Character.ALL].some(o => o !== this && !o.down && o.rag.mesh && Math.hypot(o.pos.x - pos.x, o.pos.z - pos.z) < 1.2)) {
+              this.walkWait = (this.walkWait || 0) + (this.walkT - this.walkProbe.t); this.walkLimit = Math.max(this.walkLimit || 8, this.stateT + 4);
+              this.walkProbe = { t: this.walkT, x: pos.x, z: pos.z, tries: this.walkProbe.tries }; if (this.walkGoal) { const g = this.walkGoal, after = this.afterWalk, sp0 = this.walkSpeed, w = this.walkWait, tr = this.walkProbe, lim = this.walkLimit, st = this.stateT; this.goTo(g.x, g.z, sp0, after); this.walkWait = w; this.walkProbe = tr; this.walkLimit = Math.max(this.walkLimit, lim - st); } break; }
             if (this.walkGoal && this.walkProbe.tries < 2) { const g = this.walkGoal, tries = this.walkProbe.tries + 1, after = this.afterWalk, sp0 = this.walkSpeed;
               const a = Math.random() * 6.28; pos.x += Math.cos(a) * 0.04; pos.z += Math.sin(a) * 0.04;          // a little wiggle free
               this.goTo(g.x, g.z, sp0, after); this.walkProbe = { t: this.walkT, x: pos.x, z: pos.z, tries }; break; }
@@ -759,8 +766,9 @@ export class Character {
     const nav = this.room.nav, pos = this.pos;
     this.pathLater = !!(nav && nav.busy);      // (path finding's had its time this frame: straight at it for now, the route next frame)
     this.path = nav && !this.pathLater ? nav.path(pos.x, pos.z, x, z) : null;
-    if (this.path && this.path.length) { this.moveTarget = this.path.shift(); this.walkLimit = 8 + Math.hypot(x - pos.x, z - pos.z) * 1.6; }
-    else { this.moveTarget = new THREE.Vector2(x, z); this.walkLimit = 8; }
+    if (this.path && this.path.length) { this.walkLimit = 8 + routeLen(pos, this.path, x, z) * 2.2 / Math.max(0.4, speed); this.moveTarget = this.path.shift(); }
+    else { this.moveTarget = new THREE.Vector2(x, z); this.walkLimit = 8 + Math.hypot(x - pos.x, z - pos.z) * 2.2 / Math.max(0.4, speed); }
+    this.walkWait = 0;
     this.walkSpeed = speed;
     this.afterWalk = after;
     this.walkGoal = { x, z };
