@@ -282,6 +282,7 @@ export class Ragdoll {
     this.splayed = !bodyOpts.wideStance && !!(bodyOpts.bind && bodyOpts.bind.ankX != null && Math.abs(bodyOpts.bind.ankX - bodyOpts.bind.hipX) > 0.02);      // (wideStance: stays stood as scanned, e.g. a long dress over the feet)      // (feet apart in the scan: gait.js stands them under the hips)
     this.softShoulders = !!bodyOpts.softShoulders; this.shoulderBand = bodyOpts.shoulderBand || null;
     this.neckR = bodyOpts.neckR || 0;
+    this.thumbEase = bodyOpts.thumbEase || null;      // (a hand's own easing out of the thumb's smoothed share past its knuckle, metres: segment.js handWeights)
     this.fineFingers = !!bodyOpts.fineFingers;      // (an older, coarser scan's fingers cut finer so they bend round: subdivFingers)
     this.faceMarks = bodyOpts.face || null; this.eyeMarks = bodyOpts.eyes || null;      // (the tip of the nose and the bottom of the chin, measured by hand where the scan's own measure fails: rig.js measureFace)
     this.rigid = !!bodyOpts.rigid; this.armFix = !!bodyOpts.armFix; this.armSplit = bodyOpts.armSplit || 0;      // (armSplit: an arm fused to the side of the body in the scan comes away from it below the armpit: see the cut)
@@ -1539,7 +1540,7 @@ export class Ragdoll {
     let cut = null; try { cut = handCut(geo, list, { knuckle: knuckle0, along, width, palm }, kH); } catch (e) { console.warn('hand cut', e); }
     if (cut) {
       const B = { hand: hb, index: [restB, restB + 2, restB + 4], middle: [midB, midB + 2, midB + 4], ring: [restB + 6, restB + 7, restB + 8], pinky: [restB + 9, restB + 10, restB + 11], thumb: cut.thumb ? [restB + 12, restB + 13, restB + 14] : null };
-      handWeights(geo, list, cut, { knuckle: knuckle0, along, width, palm }, kH, B, skinIndex, skinWeight);
+      handWeights(geo, list, cut, { knuckle: knuckle0, along, width, palm }, kH, B, skinIndex, skinWeight, this.thumbEase && this.thumbEase[name]);
       const curlSign = new THREE.Vector3().crossVectors(width, along).dot(palm) > 0 ? 1 : -1, fl2 = cut.fingers.middle.len;
       const f = {}; for (const k in cut.fingers) { const F = cut.fingers[k]; f[k] = { k: F.k, j2: F.j2, j3: F.j3, bend: F.bend }; }
       this.handAxes[name] = { along, width, palm, knuckle: knuckle0, wrist: hc.clone().addScaledVector(along, aMin + 0.01 * kH), curlSign, joint2: knuckle0.clone().addScaledVector(along, fl2 * 0.45), joint3: knuckle0.clone().addScaledVector(along, fl2 * 0.75),

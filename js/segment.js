@@ -214,7 +214,7 @@ export function handCut(geo, list, ax, kH) {
 // quarter of a segment wide), the palm's skin by the knuckles shared with the finger (or the two fingers) whose base it's
 // under, the thumb's on its three and the ball of the thumb on its first, the rest on the hand. B: { hand, index: [3],
 // middle: [3], ring: [3], pinky: [3], thumb: [3] } bone numbers.
-export function handWeights(geo, list, cut, ax, kH, B, si, sw) {
+export function handWeights(geo, list, cut, ax, kH, B, si, sw, ease) {
   const pos = geo.attributes.position, v = new THREE.Vector3(), names = ['index', 'middle', 'ring', 'pinky'], Fs = names.map(n => cut.fingers[n]), T = cut.thumb;
   const kb = 0.011 * kH, ent = new Map(), add = (b, w) => { if (w > 1e-5) ent.set(b, (ent.get(b) || 0) + w); };
   const segs = (f, s, w, bones) => { const jb = 0.13 * f.len, a2 = sstep(-jb, jb, s - 0.47 * f.len), a3 = sstep(-jb, jb, s - 0.76 * f.len); add(bones[0], w * (1 - a2)); add(bones[1], w * (a2 - a3)); add(bones[2], w * a3); };
@@ -236,7 +236,7 @@ export function handWeights(geo, list, cut, ax, kH, B, si, sw) {
       // (how coarse the skin is round there: on a hand with long edges there (Paul's, about 13 mm) the easing back spans only
       //  an edge or two, and only made it worse; that hand's smoothing ends 12 mm past the knuckle, as it did before)
       let el = 0, en = 0; { const pa = new THREE.Vector3(), pb = new THREE.Vector3(); for (const [w, qs] of qOf) { if (!qs.some(q => zone[q])) continue; const N = nb.get(w); if (!N) continue; pa.fromBufferAttribute(pos, list[qs[0]]); for (const b of N) { const qb = qOf.get(b); if (!qb) continue; pb.fromBufferAttribute(pos, list[qb[0]]); el += pa.distanceTo(pb); en++; } } }
-      el = en ? el / en : 0; const coarse = el > 0.012 * kH, t0 = coarse ? 0.012 : 0.006, t1 = coarse ? 0.0121 : 0.026;
+      el = en ? el / en : 0; const coarse = el > 0.012 * kH, t0 = ease ? ease[0] : coarse ? 0.012 : 0.006, t1 = ease ? ease[1] : coarse ? 0.0121 : 0.026;      // (or the hand's own, family.js modelBody.thumbEase)
       for (let q = 0; q < list.length; q++) if (zone[q]) { zf[q] = 1 - sstep(seg + t0 * kH, seg + t1 * kH, sq[q]); if (zf[q] <= 0) zone[q] = 0; }
       const ws = [...qOf.keys()].filter(w => qOf.get(w).some(q => zone[q])), val = new Map(); for (const [w, qs] of qOf) val.set(w, Math.max(...qs.map(q => TW[q])));
       const v0 = new Map(val);
