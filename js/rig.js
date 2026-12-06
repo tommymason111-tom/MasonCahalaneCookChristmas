@@ -12,6 +12,7 @@
 // they are, so everything that drives the parts (the walk, the ragdoll, sitting, grips) drives them too. The skin's
 // weights are refined once when the person is skinned (refineSkin) and kept with the finished skin (ragdoll.js).
 import * as THREE from 'three';
+import { buildCloth, clothStep } from './skirt.js';      // (a long dress rebuilt as cloth, with legs under it: skirt.js)
 
 const SLICES = { waist: 5, neck: 3, shoulder: 3, wrist: 2, hip: 3, knee: 3, ankle: 2 };
 
@@ -459,6 +460,9 @@ export function refineSkin(r, geo, sk) {
     try { r.ankleStrip = ankleStrip(r, geo, out.skinIndex, out.skinWeight, spec); } catch (e) { console.warn('ankle strip', e); }
     // (the legs' weights mended where they disagree with the skin round them: inpaintLegs below)
     r.inpaintInfo = null; if (r.inpaintOpt && geo.index) try { r.inpaintInfo = inpaintLegs(r, geo, out.skinIndex, out.skinWeight, spec, fineOf); } catch (e) { console.warn('inpaint', e); }
+    // (a long dress rebuilt as cloth, the scan's own dress and the legs under it cut away: skirt.js. Its own springs take over
+    //  from the hem's chains, which go)
+    r.cloth = null; if (r.clothOpt && !NO_HEM && geo.index) try { r.cloth = buildCloth(r, geo, out.skinIndex, out.skinWeight, spec, fineOf); if (r.cloth) r.hemRing = null; } catch (e) { console.warn('cloth', e); r.cloth = null; }
     return out; } catch (e) { console.warn('hem seams', e); for (let i = 0; i < n; i++) if (hemV[i]) chainW(spec.hem, P.getX(i), P.getY(i), P.getZ(i), SI, SW, i * 4); }
   return { skinIndex: SI, skinWeight: SW };
 }
@@ -934,6 +938,7 @@ export class Rig {
       else if (po) q.multiply(po);
       const bone = this.bones[i - nC]; bone.position.copy(p); bone.quaternion.copy(q); bone.scale.copy(sc);
     }
+    if (r.clothObj) clothStep(this, dt, seen);      // (the skirt rebuilt as cloth: skirt.js)
   }
 }
 // STAGE 2, THE HEM'S SPRINGS (each frame, before the bones): each point of the hem's chains follows where the skinning would
