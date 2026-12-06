@@ -54,6 +54,24 @@ function finPut(key, url, geo, sk, r, before, guard0) { try {
     index: geo.index ? geo.index.array.slice() : null, groups: geo.groups.map(g => ({ ...g })), si: sk.skinIndex.slice(), sw: sk.skinWeight.slice(), state });
 } catch (e) {} }
 
+// THE SKIN'S OWN LOWEST POINTS (so a body lying on the floor lies ON it): for each part, the points of its skin furthest out
+// in each of 26 directions (its corners, as near as matters), from where they're scanned, relative to the part. The
+// collision shapes are a little slimmer than the scans in places (a puff sleeve, a big jumper, a hip), and lying on the
+// floor the skin went up to 5 cm into it. Only what a part carries itself, and its hand: a dress or a skirt hangs from its
+// own bones, and the fingers and feet curl and turn
+function skinLowPoints(r, geo, SI, SW) {
+  const P = geo.attributes.position, n = P.count, D = r.defs, nd = D.length, EB = r.extraBones || [];
+  const map = new Int16Array(nd + EB.length).fill(-1); for (let k = 0; k < nd; k++) map[k] = k; EB.forEach((eb, j) => { if (eb.kind === 'hand') map[nd + j] = D.findIndex(d => d.name === eb.name); });
+  const dirs = []; for (let x = -1; x <= 1; x++) for (let y = -1; y <= 1; y++) for (let z = -1; z <= 1; z++) if (x || y || z) { const l = Math.hypot(x, y, z); dirs.push(x / l, y / l, z / l); }
+  const nD = dirs.length / 3, bs = new Float32Array(nd * nD).fill(-Infinity), bi = new Int32Array(nd * nD).fill(-1);
+  for (let i = 0; i < n; i++) { if (SW[i * 4] < 0.6) continue; const k = map[SI[i * 4]] ?? -1; if (k < 0) continue; const c = D[k].center, x = P.getX(i) - c.x, y = P.getY(i) - c.y, z = P.getZ(i) - c.z;
+    for (let j = 0; j < nD; j++) { const s = x * dirs[j * 3] + y * dirs[j * 3 + 1] + z * dirs[j * 3 + 2]; if (s > bs[k * nD + j]) { bs[k * nD + j] = s; bi[k * nD + j] = i; } } }
+  const at = new Uint16Array(nd + 1), pts = [];
+  for (let k = 0; k < nd; k++) { at[k] = pts.length / 3; const seen = new Set(), c = D[k].center; for (let j = 0; j < nD; j++) { const i = bi[k * nD + j]; if (i < 0 || seen.has(i)) continue; seen.add(i); pts.push(P.getX(i) - c.x, P.getY(i) - c.y, P.getZ(i) - c.z); } }
+  at[nd] = pts.length / 3;
+  return { at, p: new Float32Array(pts) };
+}
+
 // Every model is downloaded once (shared by every character that uses it), started as early as possible
 // (while you're still on the menu), and retried if the connection drops, so nobody turns up invisible.
 const MODELS = new Map();
@@ -239,6 +257,7 @@ export function partDefs(opts = {}) {
 
 const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.Vector3(), _v2 = new THREE.Vector3();
 const _cv = new CANNON.Vec3(), _cv2 = new CANNON.Vec3(), _fl = new THREE.Vector3();
+const _lq = new THREE.Quaternion(), _lq2 = new THREE.Quaternion(), _lqi = new THREE.Quaternion(), _lv = new THREE.Vector3(), _lX = new THREE.Vector3(1, 0, 0);      // (limpFeet)
 const Y_AXIS = new THREE.Vector3(0, 1, 0);
 
 // the thumb's opposition axis: along the hand, through the base of the thumb, the way round that brings the thumb's tip in
@@ -496,20 +515,29 @@ export class Ragdoll {
         float lidK = 0.0; vec3 lidC = uLidCol;
         if (uBlink > 0.002) { vec3 E = abs(vBindP.x - uEyeL.x) < abs(vBindP.x - uEyeR.x) ? uEyeL : uEyeR;
           vec2 d = (vBindP.xy - E.xy) / uEyeSz; float r2 = d.x * d.x + d.y * d.y, open = sqrt(max(0.0, 1.0 - d.x * d.x));
-          float inEye = (1.0 - smoothstep(0.6, 1.0, r2)) * (1.0 - smoothstep(0.012, 0.02, abs(vBindP.z - E.z)));
-          float edge = mix(open + 0.1, -open * 0.9, uBlink);      // (the lid's edge: from over the top of the opening down to just above its bottom)
+          // (the lid reaches a little past the painted opening, over its painted lashes, and fades out on the skin round it: an
+          //  edge kept inside the painted lashes left them as a dark ring round a pale disc)
+          float inEye = (1.0 - smoothstep(0.8, 1.35, r2)) * (1.0 - smoothstep(0.012, 0.02, abs(vBindP.z - E.z)));
+          float edge = mix(open + 0.12, -open - 0.04, uBlink);      // (the lid's edge: from over the top of the opening down to its bottom)
           float cover = smoothstep(edge - 0.08, edge + 0.06, d.y);
           lidK = inEye * cover;
-          float lash = inEye * (1.0 - smoothstep(0.0, 0.12, abs(d.y - edge))) * smoothstep(0.15, 0.5, uBlink);
+          float s = d.y - edge, ax = abs(d.x), xs = 1.0 - d.x * d.x;
+          // (THE LASH LINE: dark, thicker in the middle and tapering to the corners, coming in as the lid closes)
+          float lash = inEye * (1.0 - smoothstep(0.0, 0.07 + 0.07 * xs, abs(s + 0.02))) * smoothstep(0.1, 0.45, uBlink) * (1.0 - smoothstep(0.7, 1.05, ax));
           #ifdef USE_MAP
           // (the lid's own skin: the picture just above the eye, slid down with it, so its colour, its crease and any make-up
           //  come down too. Where on the picture that is: the picture's slope over the skin here, from the screen's derivatives)
           vec2 dpx = dFdx(vBindP.xy), dpy = dFdy(vBindP.xy), dux = dFdx(vMapUv), duy = dFdy(vMapUv); float det = dpx.x * dpy.y - dpx.y * dpy.x;
           if (abs(det) > 1e-14) { vec2 upUv = (dpx.x * duy - dpy.x * dux) / det; float sh = (open + 0.25 + (d.y - edge) * 0.5 - d.y) * uEyeSz.y;
-            vec2 o = upUv * sh; if (dot(o, o) < 0.0025) lidC = mix(texture2D(map, vMapUv + o).rgb, uLidCol, 0.3); }
+            vec2 o = upUv * sh; if (dot(o, o) < 0.0025) lidC = mix(texture2D(map, vMapUv + o).rgb, uLidCol, 0.4); }
           #endif
-          lidC *= 0.93 + 0.07 * smoothstep(edge, edge + 0.7, d.y);
-          diffuseColor.rgb = mix(diffuseColor.rgb, diffuse * lidC, lidK) * (1.0 - 0.3 * lash); }
+          // (A CURVED LID: the eyeball's round under it, so the light is on its middle and it shades down into the lash line
+          //  and out to the corners; a soft fold of a crease along the top of the opening as it closes)
+          float rnd = (0.8 + 0.2 * smoothstep(0.0, 0.6, s)) * (0.9 + 0.1 * xs) + 0.05 * exp(-(s - 0.75) * (s - 0.75) * 7.0) * xs;
+          float cy = open * 0.92 + 0.06, crease = exp(-(d.y - cy) * (d.y - cy) * 50.0) * smoothstep(0.4, 0.9, uBlink) * (1.0 - smoothstep(0.7, 1.0, ax));
+          lidC *= rnd * (1.0 - 0.2 * crease);
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuse * lidC, lidK);
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.3, 0.26, 0.24), 0.7 * lash); }
         if (uOrange + uHair + uCoat > 0.0) { vec3 c = diffuseColor.rgb; float lum = dot(c, vec3(0.299, 0.587, 0.114));
           float skin = smoothstep(0.03, 0.1, c.r - c.b) * step(c.g, c.r) * smoothstep(0.12, 0.25, lum);
           float hair = uHair * smoothstep(uHairY - 0.015, uHairY + 0.015, vBindY) * (1.0 - smoothstep(0.1, 0.22, lum));
@@ -863,6 +891,7 @@ export class Ragdoll {
       try { sk = this.shoeSeams(geo, sk.skinIndex, sk.skinWeight); } catch (e) { console.warn('shoe seams', e); }
       // (a pair of shorts' hem at the knee: the cloth with the thigh, the skin below it with the shin: segment.js)
       if (!this.rigid && !this.skirt) try { this.hemInfo = hemSplit(this, geo, sk.skinIndex, sk.skinWeight, texSampler(skin.map, geo.attributes.uv)); } catch (e) { console.warn('hem', e); }
+      try { this.skinLow = skinLowPoints(this, geo, sk.skinIndex, sk.skinWeight); } catch (e) { this.skinLow = null; }      // (the skin's own lowest points, for the floor: floorNet)
       if (this.rigid) sk = this.rigidify(geo, sk.skinIndex, sk.skinWeight);      // (modelBody.rigid: every part a separate solid piece)
       // (THE FINE RIG: each point's weights spread onto the rings round the joints, the twist bones and the helpers: rig.js)
       else if (this.fineRig !== false && !NO_RIG) { await pace(); try { sk = refineSkin(this, geo, sk); } catch (e) { console.warn('rig', e); this.fineRig = false; } }
@@ -1574,11 +1603,24 @@ export class Ragdoll {
     this.pieceInfo = { pieces, dropped };
   }
 
+  // THE FLOOR UNDER THE HIPS, eased over a step: stepping down off a deck or up a stair the hips go down or up over a
+  // moment (an S-curve: two critically damped springs in a row), as the weight goes over onto the other foot. Taken
+  // straight from under the middle of them, the whole body dropped the step's height in one frame (Michael coming down
+  // the deck steps at Tewkes Road: a jolt right through him and his stick). The feet always go where the floor really is
+  easeFloor(dt) {
+    const f = FLOOR.at ? FLOOR.at(this.root.x, this.root.z) : 0, S = this._fs || (this._fs = { y: f, v: 0, m: f, mv: 0 });
+    if (!(dt > 0) || !this._lastP || Math.abs(f - S.y) > 0.6) { S.y = S.m = f; S.v = S.mv = 0; return; }
+    const w = 13, h = Math.min(dt, 0.1) / 2;
+    for (let i = 0; i < 2; i++) { S.mv += (w * w * (f - S.m) - 2 * w * S.mv) * h; S.m += S.mv * h; S.v += (w * w * (S.m - S.y) - 2 * w * S.v) * h; S.y += S.v * h; }
+    if (Math.abs(f - S.y) < 1e-4 && Math.abs(S.v) < 1e-3) { S.y = S.m = f; S.v = S.mv = 0; }
+  }
+  rootFloor() { return this._fs && this.mode !== 'ragdoll' ? this._fs.y : FLOOR.at ? FLOOR.at(this.root.x, this.root.z) : 0; }
+
   // Forward kinematics: world transform of every part for the current pose,
   // root (feet) position and yaw.
   computeFK(out) {
     this.yawQ.setFromAxisAngle(Y_AXIS, this.yaw);
-    const base = _v2.set(this.root.x, 0.02 + this.bob + (FLOOR.at ? FLOOR.at(this.root.x, this.root.z) : 0), this.root.z);
+    const base = _v2.set(this.root.x, 0.02 + this.bob + this.rootFloor(), this.root.z);
     if (this.shiftZ) { base.x += Math.sin(this.yaw) * this.shiftZ; base.z += Math.cos(this.yaw) * this.shiftZ; }
     if (this.swayX) { base.x += Math.cos(this.yaw) * this.swayX; base.z -= Math.sin(this.yaw) * this.swayX; }      // (the hips over the foot that's down: gait.js)
     this.defs.forEach((d, i) => {     // parents always come first in defs
@@ -1636,8 +1678,9 @@ export class Ragdoll {
   // Drive the bodies from the animation (anim / blend modes). Call once per frame.
   animate(dt) {
     this._dt = dt;
-    if (this.mode === 'ragdoll') { this.frameNo = (this.frameNo || 0) + 1; return; }
+    if (this.mode === 'ragdoll') { this.frameNo = (this.frameNo || 0) + 1; this.limpFeet(); return; }
     if (this.constrain) this.constrain(this.root);
+    this.easeFloor(dt);
     // the legs again from where the body really is now it's moved this frame (gait.js: planted feet stay planted)
     if (this.legIK) this.legIK.late();
     this.frameNo = (this.frameNo || 0) + 1;
@@ -1658,6 +1701,7 @@ export class Ragdoll {
       if (k < 1) { const d = p.def, f = FLOOR.at ? FLOOR.at(P.x, P.z) : 0; let lo = Infinity;
         if (d.sphere) lo = P.y - d.sphere;
         else if (d.t) for (const e of [d.a, d.b]) lo = Math.min(lo, _fl.copy(e).sub(d.center).applyQuaternion(Q).y + P.y - d.t);
+        const SL = this.skinLow; if (SL && SL.at.length === this.list.length + 1) for (let j = SL.at[i]; j < SL.at[i + 1]; j++) lo = Math.min(lo, _fl.set(SL.p[j * 3], SL.p[j * 3 + 1], SL.p[j * 3 + 2]).applyQuaternion(Q).y + P.y + 0.004);      // (its skin too)
         if (lo < f) P.y += f - lo; }
       // its speed is how far the ANIMATION moved it since last frame, never measured from where the body is now: the physics
       // step carries a moving body on past its spot, and measuring from there fed back on itself (an arm overshooting further
@@ -1670,6 +1714,26 @@ export class Ragdoll {
       b.angularVelocity.setZero();
     });
     if (this.mode === 'blend' && k >= 1) this.setMode('anim');
+  }
+
+  // LIMP FEET (a ragdoll: flung, knocked down, lying there): no gait to set them, so each foot goes slack (back towards how it
+  // was scanned) and is turned at the ankle so its heel and toes stay on top of the floor, never through it. They kept the
+  // last pose the walk gave them, and a body lying on its front had its toes 5-10 cm down in the floor
+  limpFeet() {
+    const FP = this.footPose, FA = this.footAxes; if (!FP || !FA) return;
+    for (const name in FP) { const fa = FA[name], fp = FP[name], part = this.parts[name]; if (!fa || !part) continue;
+      const b = part.body, c = part.def.center; _lq.set(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w);
+      if (fp.q.w < 0.99999) fp.q.slerp(_lqi.identity(), 0.06);
+      // (the foot's heel, ball and toes on the sole, in the scan's own space; the floor under the ankle)
+      const ay = _lv.copy(fa.ankle).sub(c).applyQuaternion(_lq).y + b.position.y; if (ay > 0.5 + (FLOOR.at ? FLOOR.at(b.position.x, b.position.z) : 0)) continue;      // (well up off the floor: nothing to do)
+      const low = (q) => { let lo = Infinity; for (const z of [fa.heel, fa.ball, fa.toe]) { _lv.set(fa.ankle.x, fa.sole, z).sub(fa.ankle).applyQuaternion(q).add(fa.ankle).sub(c).applyQuaternion(_lq);
+          const wx = _lv.x + b.position.x, wz = _lv.z + b.position.z, f = FLOOR.at ? FLOOR.at(wx, wz) : 0; lo = Math.min(lo, _lv.y + b.position.y - f); } return lo; };
+      if (low(fp.q) >= 0.002) continue;
+      // (turned up or down at the ankle (about its own side to side), the least that clears the floor; within what an ankle does)
+      let best = null, bl = -Infinity;
+      for (const a of [0.12, -0.12, 0.25, -0.25, 0.4, -0.4, 0.6, -0.6, 0.8, -0.8]) { _lq2.setFromAxisAngle(_lX, a).multiply(fp.q); if (2 * Math.acos(Math.min(1, Math.abs(_lq2.w))) > 1.0) continue;
+        const l = low(_lq2); if (l >= 0.002) { best = a; break; } if (l > bl) { bl = l; best = a; } }
+      if (best != null) fp.q.premultiply(_lq2.setFromAxisAngle(_lX, best * 0.6)); }
   }
 
   // Helper: target local rotation that points a limb (bind direction) along dir.
@@ -1692,6 +1756,13 @@ export class Ragdoll {
         if (d.sphere) lo = b.position.y - d.sphere; else for (const e of [d.a, d.b]) lo = Math.min(lo, _fl.copy(e).sub(d.center).applyQuaternion(_q2).y + b.position.y - d.t);
         if (lo < f - 0.02) { b.position.y += f - 0.01 - lo; if (v.y < 0) v.y = 0; } }
     }
+    // (and the skin itself, not only its collision shape, kept on top of the floor: lifted out by what's under, the way the
+    // floor's contact would, with the grip the contact would have given it (or, lying there, it would skate))
+    const SL = this.skinLow; if (SL && SL.at.length === this.list.length + 1) this.list.forEach((p, k) => { const b = p.body; if (b.position.y > (FLOOR.at ? FLOOR.at(b.position.x, b.position.z) : 0) + 0.45) return;
+      _q2.set(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w); let lo = Infinity, lx = 0, lz = 0;
+      for (let j = SL.at[k]; j < SL.at[k + 1]; j++) { _fl.set(SL.p[j * 3], SL.p[j * 3 + 1], SL.p[j * 3 + 2]).applyQuaternion(_q2); if (_fl.y < lo) { lo = _fl.y; lx = _fl.x; lz = _fl.z; } }
+      const f = FLOOR.at ? FLOOR.at(b.position.x + lx, b.position.z + lz) : 0, dip = f - 0.004 - (lo + b.position.y);
+      if (dip > 0) { const v = b.velocity; b.position.y += dip; if (v.y < 0) v.y = 0; v.x *= 0.92; v.z *= 0.92; b.angularVelocity.scale(0.95, b.angularVelocity); } });
   }
   // ---- ragdoll mode: joint limits every substep, plus weak flailing muscles when held ----
   control() {

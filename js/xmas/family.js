@@ -124,7 +124,7 @@ export const FAMILY = {
   michael: {
     name: 'Michael', role: "Lisa's husband · retired postman", team: 'cahalane', color: '#d35400', voicePitch: 0.8, emoji: '✉️', heavy: true,
     prop: 'stick', walkMul: 0.82, steady: 1, wobble: 1.6,      // (his walking stick, in his right hand, and a slower, steadier walk: js/xmas/stick.js)
-    model: './assets/family/michael.glb', modelBody: { h: H.michael, fit: true, doubleSide: true, smooth: 4, softShoulders: true, neckR: 0.09, girth: 1.15, bind: bindFromMarks(H.michael, { sh: [0.13, 0.800, -0.02], el: [0.279, 0.811, -0.022], ha: [0.502, 0.822, 0.042] }, { girth: 1.15, hipX: 0.068, hipY: 0.45, kneeY: 0.27, kneeX: 0.11, ankX: 0.16, neckY: 0.85 }) },      // (T-pose, feet apart)
+    model: './assets/family/michael.glb', modelBody: { h: H.michael, fit: true, doubleSide: true, smooth: 4, eyes: { szK: [1.1, 1.35] },      /* (his eyes are rounder than the lids' usual size: closed, the bottom of the eye still showed) */ softShoulders: true, neckR: 0.09, girth: 1.15, bind: bindFromMarks(H.michael, { sh: [0.13, 0.800, -0.02], el: [0.279, 0.811, -0.022], ha: [0.502, 0.822, 0.042] }, { girth: 1.15, hipX: 0.068, hipY: 0.45, kneeY: 0.27, kneeX: 0.11, ankX: 0.16, neckY: 0.85 }) },      // (T-pose, feet apart)
     blurb: "Lisa's husband. Retired postman, gets about with his stick, still can't walk past a letterbox, and will tell you about his mum whether you ask or not.",
     banks: {
       greet: ['Merry Christmas! Special delivery! It\'s me. I\'m the delivery.', 'Joan! Signed for, first class. Give us a kiss.'],

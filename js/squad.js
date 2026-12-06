@@ -660,11 +660,13 @@ export class SquadMember extends Character {
     // SLOW IN / SLOW OUT: with the live layer, every joint on a critically damped spring (motion.js springPose); getting up,
     // the hips stay on the seat for the first moment while the trunk tips forward over the feet (ANTICIPATION: the
     // flexion-momentum phase of a real sit-to-stand), then rise
+    // (the older scans' arm cap goes on before the springs, not after: after, the elbow went down unsmoothed as the arm
+    //  came down past level at the end of a stretch, a one-frame jolt at the hands; the springs ease it like the rest)
+    if (this.def && this.def.lowArms && this.rag.mode !== 'ragdoll') this.capArms();
     const rising = !sat && easing && this.t - (this.sitT ?? -9) < 0.28 && this.state !== 'walk';
     if (this.state === 'idle' || this.state === 'enter' || (this.state === 'walk' && easing)) { if (this.motion) springPose(this, dt, easing ? 6 : (this.clip ? 16 : 12), rising); else smoothPose(this, dt, easing ? 6 : (this.clip ? 16 : 12)); }
     else { this._smooth = null; this._spr = null; }
     if (this.stick) this.stick.arm(dt);      // (the hand on the stick's handle, over whatever else the arm was doing)
-    if (this.def && this.def.lowArms && this.rag.mode !== 'ragdoll') this.capArms();
     // sat down: kept exactly on the seat, every frame, whatever else moved them (a seat that moves, a nudge, a skipped frame)
     const st = this.seated && !this.glide && !this.down && this.rag.mode === 'anim' && this.life && this.life.seat;
     if (st && this.life.sat !== false) { const rt = this.rag.root, d = Math.hypot(rt.x - st.x, rt.z - st.z); if (d > 0.002 && d < 0.6) { rt.x = st.x; rt.z = st.z; } }

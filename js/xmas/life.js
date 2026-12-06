@@ -205,13 +205,13 @@ export class Life {
       if (st.mode !== 'parked') { c.life = { k: 'none' }; return; }
       const p = st.parkedAt, d = Math.hypot(p.x - c.rag.root.x, p.z - c.rag.root.z);
       if (d < 0.85 && c.state === 'idle') { st.collect(); c.life = { k: 'none' }; if (Math.random() < 0.5) c.say('stickGet', 2); }
-      else if (c.state === 'idle' && this.t - (L.t0 || 0) > 2) { L.t0 = this.t; c.goTo(p.x, p.z, 0.8); }
+      else if (c.state === 'idle' && this.t - (L.t0 || 0) > 2) { L.t0 = this.t; (c.sideTrip || c.goTo).call(c, p.x, p.z, 0.8); }
       return;
     }
     if ((c.stickT -= dt) > 0 || c.state !== 'idle' || c.seated || c.habit) return;
     c.stickT = rnd(70, 140);
     if (st.mode === 'hand' && Math.random() < 0.6) { if (st.park() && Math.random() < 0.4) c.say('stickLeave', 2); }
-    else if (st.mode === 'parked') { this.release(c); c.life = { k: 'getStick', t0: this.t, until: this.t + 30 }; c.goTo(st.parkedAt.x, st.parkedAt.z, 0.8); c.nextMove = 30; }
+    else if (st.mode === 'parked') { this.release(c); c.life = { k: 'getStick', t0: this.t, until: this.t + 30 }; (c.sideTrip || c.goTo).call(c, st.parkedAt.x, st.parkedAt.z, 0.8); c.nextMove = 30; }
   }
   // every frame (main.js): the habits run for everyone, active or not (a game mode's people still sip their tea)
   update(dt) {
@@ -272,7 +272,7 @@ export class Life {
         if (ahead < 0.3 || ahead > 1.6 || Math.abs(side) > 0.45) continue;
         const sg = side >= 0 ? 1 : -1, tx = o.rag.root.x + uz * sg * 0.55, tz = o.rag.root.z - ux * sg * 0.55, nav = this.g.room.nav;
         if (nav) { const k = nav.idx(tx, tz); if (k < 0 || !nav.free[k]) continue; }
-        o.asideCool = this.t + 4; const back = o.nextMove; o.goTo(tx, tz, 0.7); o.nextMove = Math.max(back || 0, 3); o.lookAt = w.headPos(new THREE.Vector3()); o.lookUntil = this.t + 1.2; o.lookPri = 2; } }
+        o.asideCool = this.t + 4; const back = o.nextMove; o.sideTrip ? o.sideTrip(tx, tz, 0.7) : o.goTo(tx, tz, 0.7); o.nextMove = Math.max(back || 0, 3); o.lookAt = w.headPos(new THREE.Vector3()); o.lookUntil = this.t + 1.2; o.lookPri = 2; } }
   }
 }
 const _h = new THREE.Vector3(), _lk = new THREE.Vector3();

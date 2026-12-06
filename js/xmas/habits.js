@@ -21,14 +21,25 @@ const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
 // counter-movement before it goes (~12% of the way, the other way, in the first fifth) and a little overshoot it settles back from (~5%).
 // Going back (1 - smA) it's the same in reverse: a lift before it drops, and a swing a touch past where it ends up
 const smA = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))), m = Math.max(0, (t - 0.18) / 0.82);
-  return m * m * (3 - 2 * m) - (t < 0.36 ? 0.12 * Math.sin(Math.PI * t / 0.36) : 0) + (t > 0.62 ? 0.06 * Math.sin(Math.PI * (t - 0.62) / 0.38) : 0); };      // (the wind-up first (~the first fifth), then the S-curve)
-const band = (u, a, b, f = 0.08) => smA(a - f, a, u) * (1 - smA(b, b + f, u));      // 0..1 over [a, b] of the habit, eased at both ends (with the wind-up and the settle)
+  const w = t < 0.36 ? Math.sin(Math.PI * t / 0.36) : 0, o = t > 0.62 ? Math.sin(Math.PI * (t - 0.62) / 0.38) : 0;
+  return m * m * (3 - 2 * m) - 0.12 * w * w + 0.06 * o * o; };      // (the wind-up first (~the first fifth), then the S-curve. Each bump is a sine squared, so it leaves and rejoins the curve at the curve's own speed: a plain sine started and stopped it at full speed, a jolt at the hand three times a move)
+let BD = 3;      // (the habit being posed: how long it lasts, s)
+const band = (u, a, b, f = 0.08) => { f = Math.max(f, 0.34 / BD); return smA(a - f, a, u) * (1 - smA(b, b + f, u)); };      // 0..1 over [a, b] of the habit, eased at both ends (with the wind-up and the settle). (Never quicker than ~a third of a second: a share of a short habit (Nan's quick stretch) threw both arms overhead in a sixth of a second)
 export const _smA = smA;      // (for the tests)
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 // aim a limb, mixed with where it was by e (0 = leave it, 1 = all the habit's)
 function aimMix(r, n, x, y, z, e) { if (Math.abs(e) <= 0.001) return;      // (e a little under 0: the wind-up the other way first; over 1: the overshoot)
-  const p = r.pose[n]; _q.copy(p); r.aim(n, x, y, z); if (e < 0.999) p.copy(_q.slerp(p, e)); }
+  const p = r.pose[n]; _q.copy(p); r.aim(n, x, y, z); if (e >= 0.999) return;
+  const ang = _q.angleTo(p); if (ang < 2) { p.copy(_q.slerp(p, e)); return; }
+  // (nearly half a turn from where it was (a forearm from hanging down to straight up for a wave or a stretch): the shortest
+  //  way round flipped from over the front to over the back with the least sway of the body, so the hand jumped across in a
+  //  frame. It goes by way of in front of them instead, blended in as the turn gets that big)
+  const dd = r.parts[n].def.dir, m = _mA.copy(dd).applyQuaternion(_q).add(_mB.copy(dd).applyQuaternion(p)); m.z += Math.max(0, 0.9 - m.length());
+  _qT.copy(p); r.aim(n, m.x, m.y, m.z); _qM.copy(p);
+  _qD.copy(_q).slerp(_qT, e); if (e < 0.5) _qV.copy(_q).slerp(_qM, 2 * e); else _qV.copy(_qM).slerp(_qT, 2 * e - 1);
+  const w = Math.min(1, (ang - 2) / 0.6), ws = w * w * (3 - 2 * w); p.copy(_qD.slerp(_qV, ws)); }
+const _mA = new THREE.Vector3(), _mB = new THREE.Vector3(), _qT = new THREE.Quaternion(), _qM = new THREE.Quaternion(), _qD = new THREE.Quaternion(), _qV = new THREE.Quaternion();
 function chestTurn(r, axis, a) { r.pose.chest.premultiply(_q2.setFromAxisAngle(axis, a)); }
 
 // ---- the props: little, cheap, made once per person ----
@@ -71,7 +82,7 @@ export const HABITS = {
     c.headExtra = { yaw: 0, pitch: (-0.25 + Math.sin(t * 20) * 0.05) * e * k }; } },
   yawn: { dur: 3.2, sit: true, pose(c, r, u, e) { const k = band(u, 0.1, 0.8); aimMix(r, 'uArmR', -0.15, -0.2, 1, e * k); aimMix(r, 'lArmR', 0.45, 1, -0.3, e * k);
     aimMix(r, 'uArmL', 0.7, 0.55, -0.05, e * k); aimMix(r, 'lArmL', 0.3, 1, 0, e * k); chestTurn(r, _X, -0.15 * e * k); c.headExtra = { yaw: 0, pitch: -0.35 * e * k }; } },
-  stretch: { dur: 2.6, pose(c, r, u, e) { const k = band(u, 0.1, 0.85); aimMix(r, 'uArmL', 0.35, 1, -0.1, e * k); aimMix(r, 'lArmL', -0.1, 1, 0, e * k); aimMix(r, 'uArmR', -0.35, 1, -0.1, e * k); aimMix(r, 'lArmR', 0.1, 1, 0, e * k);
+  stretch: { dur: 2.6, pose(c, r, u, e) { const k = band(u, 0.3, 0.62, 0.25);      /* (the arms go up and come down over ~0.65 s: down in a third of a second, the hands whipped) */ aimMix(r, 'uArmL', 0.35, 1, -0.1, e * k); aimMix(r, 'lArmL', -0.1, 1, 0, e * k); aimMix(r, 'uArmR', -0.35, 1, -0.1, e * k); aimMix(r, 'lArmR', 0.1, 1, 0, e * k);
     chestTurn(r, _X, -0.2 * e * k); c.headExtra = { yaw: 0, pitch: -0.3 * e * k }; } },
   scratch: { dur: 2.2, sit: true, pose(c, r, u, e, t) { aimMix(r, 'uArmR', -0.55, 0.55, 0.3, e); aimMix(r, 'lArmR', 0.6, 0.5 + Math.sin(t * 22) * 0.12, -0.3, e); c.headExtra = { yaw: 0.1 * e, pitch: 0.12 * e }; } },
   duckBack: { dur: 1.1, sit: true, start(c) { if (c.motion) c.motion.kick(0.3); }, pose(c, r, u, e) { const k = Math.sin(Math.PI * Math.min(1, u * 1.3)) * e * (c.motion ? c.motion.T.ex : 1); aimMix(r, 'uArmL', 0.35, 0.1, 0.9, k); aimMix(r, 'lArmL', -0.3, 0.9, 0.2, k); aimMix(r, 'uArmR', -0.35, 0.1, 0.9, k); aimMix(r, 'lArmR', 0.3, 0.9, 0.2, k); chestTurn(r, _X, -0.2 * k); } },
@@ -522,6 +533,7 @@ export class Habits {
     if (d.need && !d.need(c, this)) return false;
     if (c.habit) this.stop(c);
     const h = c.habit = { kind, d, t0: c.t, dur: (opts.dur || d.dur) / ((c.def && c.def.habitSpeed) || 1), ...opts };      // (habitSpeed: Nan does everything quick)
+    c._oldK = null; c._oldT = undefined;      // (the older scans' elbow, below: from nothing again)
     d.start && d.start(c, h, this);
     if (d.line && !d.lineAt && Math.random() < (d.lineP ?? 0.5)) sayB(c, d.line);
     return true;
@@ -547,15 +559,19 @@ export class Habits {
     const r = c.rag, u = (t - h.t0) / h.dur;
     // walking off, knocked over, grabbed, flung, a game taking them: it's over (a cuddle puts Teddy down first)
     if (u >= 1 || c.down || r.mode !== 'anim' || (c.state !== 'idle' && c.state !== 'enter') || (c.gait && c.gait.nf > 0)) { this.stop(c); return; }
-    const e0 = Math.max(0, Math.min(1, u * h.dur / 0.45, (1 - u) * h.dur / 0.45)), e = c.motion ? smA(0, 1, e0) : e0;      // (eased in and out over ~0.45 s: with the live layer, an S-curve with a wind-up and a settle)
+    const ramp = h.dur >= 1.6 ? 0.55 : 0.45, e0 = Math.max(0, Math.min(1, u * h.dur / ramp, (1 - u) * h.dur / ramp)), e = c.motion ? smA(0, 1, e0) : e0; BD = h.dur;      // (eased in and out over ~0.45 s: with the live layer, an S-curve with a wind-up and a settle)
     if (c.speakT > 0 && !h.keep) { /* talking: their hands go with the talking (talkPose runs after this) */ }
     h.d.pose(c, r, u, c.motion ? e : Math.max(0, e), t, h, this);
     // (the older scans (Karen, Charli, Tommy, Paul) can't take an arm right up over the head: the elbow's kept down, the forearm
     // still up, for a wave or a stretch or a glass raised)
-    if (OLD_SCANS.has(c.id) && h.kind !== 'point') for (const sd of ['L', 'R']) {      // (a point is held about level, which they can do)
-    const n = 'uArm' + sd, d = _ax.copy(r.parts[n].def.dir).applyQuaternion(r.pose[n]);
-      if (d.y > -0.1) { const g = sd === 'L' ? 1 : -1, k = Math.min(1, (d.y + 0.1) / 0.25), ln = 'lArm' + sd, f = _p.copy(r.parts[ln].def.dir).applyQuaternion(r.pose[ln]), up = Math.min(1, Math.max(0, (f.y + 0.35) / 0.3)), ku = k * up * up * (3 - 2 * up);      // (eased in as the forearm comes up: no pop)
-        _q.copy(r.pose[n]); r.aim(n, g * 0.22, -0.9, 0.38); r.pose[n].copy(_q.slerp(r.pose[n], k));
+    if (OLD_SCANS.has(c.id) && h.kind !== 'point') { const dt = Math.min(0.1, Math.max(0, t - (c._oldT ?? t))), ko = c._oldK || (c._oldK = [0, 0, 0, 0]), kr = 1 - Math.exp(-dt * 9); c._oldT = t;
+      for (let i = 0; i < 2; i++) { const sd = i ? 'R' : 'L';      // (a point is held about level, which they can do)
+        const n = 'uArm' + sd, d = _ax.copy(r.parts[n].def.dir).applyQuaternion(r.pose[n]), g = i ? -1 : 1, ln = 'lArm' + sd, f = _p.copy(r.parts[ln].def.dir).applyQuaternion(r.pose[ln]);
+        const k0 = Math.min(1, Math.max(0, (d.y + 0.1) / 0.25)), up = Math.min(1, Math.max(0, (f.y + 0.35) / 0.3)), kt = k0 * k0 * (3 - 2 * k0), kut = kt * up * up * (3 - 2 * up);
+        // (how much of it, eased over time as well (~0.1 s): taken straight from where the arm was each frame, the elbow was
+        //  yanked down the moment the arm crossed level, a jolt at the hand on the way up and again on the way down)
+        ko[i] += (kt - ko[i]) * kr; ko[i + 2] += (kut - ko[i + 2]) * kr; const k = ko[i], ku = ko[i + 2];
+        if (k > 0.001) { _q.copy(r.pose[n]); r.aim(n, g * 0.22, -0.9, 0.38); r.pose[n].copy(_q.slerp(r.pose[n], k)); }
         if (ku > 0.001) { _q.copy(r.pose[ln]); r.aim(ln, g * 0.12, 0.85, 0.5); r.pose[ln].copy(_q.slerp(r.pose[ln], ku)); } } }
     // the hands round what they're holding
     const d = h.d, ee = Math.max(0, e) * (u > 0.04 && u < 0.96 && !h.hide ? 1 : 0), pk = h.prop || d.prop;

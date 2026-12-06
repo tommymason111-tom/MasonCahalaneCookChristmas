@@ -223,7 +223,7 @@ export function measureEyes(r) {
     eyes.push(new THREE.Vector3(bb.gx * C + F.x, bb.gy * C, bb.z)); }
   const [L, R] = eyes; if (Math.abs(L.y - R.y) > 0.012 * kH) { r.eyeWhy = 'level ' + JSON.stringify([L, R]); return null; }      // (two eyes level)
   // the lid's colour: the skin round the eye (the lighter part of a ring just outside it, not the lashes, a brow or a shadow)
-  const sz = new THREE.Vector2(0.0155 * kH, 0.0085 * kH), cols = [];
+  const sk = EM.szK || [1, 1], sz = new THREE.Vector2(0.0155 * kH * sk[0], 0.0085 * kH * sk[1]), cols = [];      // (szK: an eye bigger than most, family.js)
   for (const E of eyes) for (let i = 0; i < n; i++) { const dx = (P.getX(i) - E.x) / sz.x, dy = (P.getY(i) - E.y) / sz.y, q = dx * dx + dy * dy; if (q < 1.6 || q > 3.2 || Math.abs(P.getZ(i) - E.z) > 0.015 * kH) continue; const o = tex(i); cols.push([lum(o), px[o], px[o + 1], px[o + 2]]); }
   if (cols.length < 6) { r.eyeWhy = 'nocol'; return null; } cols.sort((a, b) => a[0] - b[0]); const top = cols.slice(Math.floor(cols.length * 0.5), Math.floor(cols.length * 0.9)); const c = [0, 0, 0]; for (const t of top) for (let k = 0; k < 3; k++) c[k] += t[k + 1] / top.length;
   return { L, R, col: new THREE.Color().setRGB(c[0] / 255 * 0.96, c[1] / 255 * 0.95, c[2] / 255 * 0.95, THREE.SRGBColorSpace), size: sz };

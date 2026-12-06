@@ -412,7 +412,7 @@ export class Character {
       if (d.sphere) lo = Math.min(lo, o.p.y - d.sphere);
       else if (d.t) for (const e of [d.a, d.b]) lo = Math.min(lo, _v.copy(e).sub(d.center).applyQuaternion(o.q).y + o.p.y - d.t);
       else { const h = d.half; for (let c = 0; c < 8; c++) lo = Math.min(lo, _v.set(c & 1 ? h[0] : -h[0], c & 2 ? h[1] : -h[1], c & 4 ? h[2] : -h[2]).applyQuaternion(o.q).y + o.p.y); } });
-    const f = FLOOR.at ? FLOOR.at(r.root.x, r.root.z) : 0;
+    const f = r.rootFloor ? r.rootFloor() : FLOOR.at ? FLOOR.at(r.root.x, r.root.z) : 0;
     if (lo < f) r.bob += f - lo;
   }
   // each character can override this for their own idle (flexing, filming, holding a pint...)
@@ -533,7 +533,8 @@ export class Character {
         this.idleTick && this.idleTick(dt, ctx);
         if (this.state !== 'idle') break;
         this.closeT = this.distToPlayer < 0.8 ? (this.closeT || 0) + dt : 0;
-        if ((this.nextMove <= 0 || this.closeT > 3) && !this.stayPut) { this.closeT = 0; this.pickSpot(playerHead, ctx.fwd); }
+        if (this.trip && this.resumeTrip()) break;
+        if ((this.nextMove <= 0 || this.closeT > 3) && !this.stayPut && !this.trip) { this.closeT = 0; this.pickSpot(playerHead, ctx.fwd); }
         if (this.quietT > (this.cfg.chatterEvery || 16) && this.speakT <= 0) this.say('chatter', 1);
         break;
       case 'walk': {
@@ -543,7 +544,7 @@ export class Character {
         const d = _v2.length();
         if (d < 0.15 && this.path && this.path.length) { this.moveTarget = this.path.shift(); break; }   // next waypoint
         if (d < 1.6 && !this.spreadDone && !(this.path && this.path.length) && this.t > (this.spreadT || 0)) { this.spreadT = this.t + 0.25; this.spreadOut(); }
-        if (d < 0.15 || this.stateT > (this.walkLimit || 8) || (this.walkT || 0) > 45) {      /* (walkT: the whole walk, however often it was re-aimed) */ this.stopV = this.curSp || 0; this.stopAt = this.t; this.curSp = 0; this.walkDirYaw = null; this.state = this.afterWalk || 'idle'; this.afterWalk = null; this.stateT = 0; this.nextMove = 8 + Math.random() * 8; break; }
+        if (d < 0.15 || this.stateT > (this.walkLimit || 8) || (this.walkT || 0) > 45) {      /* (walkT: the whole walk, however often it was re-aimed) */ this.noteTrip(); this.stopV = this.curSp || 0; this.stopAt = this.t; this.curSp = 0; this.walkDirYaw = null; this.state = this.afterWalk || 'idle'; this.afterWalk = null; this.stateT = 0; this.nextMove = 8 + Math.random() * 8; break; }
         // not getting anywhere (caught on a corner, a shelf, someone else)? find a new way round, and if that fails too, stop
         this.walkT = (this.walkT || 0) + dt;                                              // (keeps counting even when someone keeps re-aiming the walk)
         if (!this.walkProbe) this.walkProbe = { t: this.walkT, x: pos.x, z: pos.z, tries: 0 };
@@ -558,7 +559,7 @@ export class Character {
             if (this.walkGoal && this.walkProbe.tries < 2) { const g = this.walkGoal, tries = this.walkProbe.tries + 1, after = this.afterWalk, sp0 = this.walkSpeed;
               const a = Math.random() * 6.28; pos.x += Math.cos(a) * 0.04; pos.z += Math.sin(a) * 0.04;          // a little wiggle free
               this.goTo(g.x, g.z, sp0, after); this.walkProbe = { t: this.walkT, x: pos.x, z: pos.z, tries }; break; }
-            this.state = this.afterWalk || 'idle'; this.afterWalk = null; this.stateT = 0; this.nextMove = 2 + Math.random() * 3; this.walkProbe = null; this.walkT = 0; this.stallT = 3; break;
+            this.noteTrip(); this.state = this.afterWalk || 'idle'; this.afterWalk = null; this.stateT = 0; this.nextMove = 2 + Math.random() * 3; this.walkProbe = null; this.walkT = 0; this.stallT = 3; break;
           }
           this.walkProbe = { t: this.walkT, x: pos.x, z: pos.z, tries: 0 };
         }
@@ -760,7 +761,18 @@ export class Character {
     const w = 3.4 * speed * Math.sqrt(this.motion.fk), goal = wrapAngle(yaw - r.yaw);
     spring(m, goal, w, 1, dt);      // (m: where the heading's headed, relative to now)
     s[0] = 0; spring(s, m[0], w, 1, dt); s[1] = Math.max(-3.5, Math.min(3.5, s[1]));
-    m[0] -= s[0]; r.yaw += s[0];
+    // A STEP-TURN: stood on planted feet, the hips turn over them only as far as hips and ankles really twist (~35 deg);
+    // then they wait for a foot to step round (gait.js) before turning on. Turned past that, the scan's foot was dragged round
+    // with the leg and slid over the floor at up to ~1.5 m/s. (Only while the legs are being solved; not for ever: if no
+    // step comes within a second and a half the turn carries on)
+    const g = r.legIK;
+    if (g && g.feet && g.written && g.frame === r.frameNo && r.mode === 'anim' && !this.seated && (g.vb || 0) < 0.3 && (this._turnHeld || 0) < 1.5) {
+      const L = 0.6; let held = false;
+      for (const ft of g.feet) { if (!ft.stance) continue; const d = wrapAngle(r.yaw + s[0] - ft.pyaw);
+        if (d > L && s[0] > 0) { s[0] = Math.max(0, s[0] - (d - L)); held = true; } else if (d < -L && s[0] < 0) { s[0] = Math.min(0, s[0] - (d + L)); held = true; } }
+      if (held) { s[1] = dt > 0 ? s[0] / dt : 0; this._turnHeld = (this._turnHeld || 0) + dt; } else this._turnHeld = 0;
+    } else if (!g || (g.vb || 0) >= 0.3) this._turnHeld = 0;
+    m[0] -= s[0]; r.yaw += s[0]; r.turnAhead = m[0]; r.turnAheadF = f;      // (how much further they mean to turn: a foot stepping round lands turned that way already)
   }
 
   yawFromBody() {
@@ -809,6 +821,30 @@ export class Character {
     if (this.state === 'idle' && this.rag.mode === 'anim') { this.backTries = (this.backTries || 0) + 1; this.seated = false; this.activity = null; this.goTo(x, z, 1.0); }
     return false;
   }
+  // UNFINISHED TRIPS: a walk that stopped short (held up in a crowd at a doorway till they gave up) is remembered, and so is
+  // one cut short by stepping aside for someone or Michael going back for his stick; once they're stood free again they
+  // set off for it again (a few tries, for a minute or so) instead of staying wherever they ended up
+  noteTrip() {
+    const g = this.walkGoal, u = this.trip; if (!g) return;
+    if (u && Math.hypot(u.x - g.x, u.z - g.z) > 0.3) return;      // (a side walk ended: the trip it interrupted is still to do)
+    if (Math.hypot(g.x - this.pos.x, g.z - this.pos.z) < 0.5) { this.trip = null; return; }      // (got there)
+    this.trip = { x: g.x, z: g.z, sp: this.walkSpeed || 0.9, after: this.afterWalk, t0: u ? u.t0 : this.t, tries: u ? u.tries : 0, next: this.t + 1.5 + Math.random() * 1.5 };
+  }
+  // a side trip (stepping aside, the stick) that keeps the unfinished trip to go back to afterwards
+  sideTrip(x, z, speed, after) {
+    const g = this.state === 'walk' && !this.trip ? this.walkGoal : null;
+    if (g && Math.hypot(g.x - this.pos.x, g.z - this.pos.z) > 0.5) this.trip = { x: g.x, z: g.z, sp: this.walkSpeed || 0.9, after: this.afterWalk, t0: this.t, tries: 0, next: 0 };
+    this.keepTrip = true; this.goTo(x, z, speed, after); this.keepTrip = false;
+  }
+  resumeTrip() {
+    const u = this.trip;
+    if (this.stayPut) { this.trip = null; return false; }      // (a game's put them somewhere to stay)
+    if (this.seated || this.glide || this.down || this.habit || this.rag.mode !== 'anim' || this.t < u.next || (this.life && this.life.k === 'getStick')) return false;
+    if (Math.hypot(u.x - this.pos.x, u.z - this.pos.z) < 0.5 || u.tries >= 4 || this.t - u.t0 > 75) { this.trip = null; return false; }
+    u.tries++; u.next = this.t + 2 + Math.random() * 2;
+    this.keepTrip = true; this.goTo(u.x, u.z, u.sp, u.after); this.keepTrip = false;
+    return true;
+  }
   goTo(x, z, speed = 0.9, after = null) {
     // big levels: follow a path round the furniture
     const nav = this.room.nav, pos = this.pos;
@@ -816,6 +852,7 @@ export class Character {
     this.path = nav && !this.pathLater ? nav.path(pos.x, pos.z, x, z) : null;
     if (this.path && this.path.length) { this.walkLimit = 8 + routeLen(pos, this.path, x, z) * 2.2 / Math.max(0.4, speed); this.moveTarget = this.path.shift(); }
     else { this.moveTarget = new THREE.Vector2(x, z); this.walkLimit = 8 + Math.hypot(x - pos.x, z - pos.z) * 2.2 / Math.max(0.4, speed); }
+    if (!this.keepTrip) this.trip = null;      // (a new walk replaces any unfinished one, except a step aside or a fetch: see noteTrip)
     this.walkWait = 0; this.spreadDone = false;
     this.walkSpeed = speed;
     this.afterWalk = after;
