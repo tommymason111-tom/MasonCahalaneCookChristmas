@@ -132,9 +132,9 @@ export function measureHem(r, geo, SI, SW) {
   for (let it = 0; it < 3; it++) for (let k = 0; k < K; k++) for (let j = 0; j <= J; j++) { const m = k * (J + 1) + j; if (rad[m] > 0) continue;
     const nb = [((k + 1) % K) * (J + 1) + j, ((k + K - 1) % K) * (J + 1) + j, j > 0 ? m - 1 : -1, j < J ? m + 1 : -1].filter(q => q >= 0 && rad[q] > 0); if (nb.length) rad[m] = nb.reduce((a, q) => a + rad[q], 0) / nb.length; }
   if ([...rad].some(x => x <= 0)) return null;
-  const p = new Float32Array(K * (J + 1) * 3), w = [], _p = new THREE.Vector3();
+  const p = new Float32Array(K * (J + 1) * 3), w = [], near = [], _p = new THREE.Vector3();
   for (let k = 0; k < K; k++) { const th = 2 * Math.PI * k / K; for (let j = 0; j <= J; j++) { const m = k * (J + 1) + j; p[m * 3] = pv.x + Math.sin(th) * rad[m]; p[m * 3 + 1] = ys[j]; p[m * 3 + 2] = pv.z + Math.cos(th) * rad[m];
-    let best = -1, bd = Infinity; for (const i of cl) { const d = (P.getX(i) - p[m * 3]) ** 2 + (P.getY(i) - ys[j]) ** 2 + (P.getZ(i) - p[m * 3 + 2]) ** 2; if (d < bd) { bd = d; best = i; } }
+    let best = -1, bd = Infinity; for (const i of cl) { const d = (P.getX(i) - p[m * 3]) ** 2 + (P.getY(i) - ys[j]) ** 2 + (P.getZ(i) - p[m * 3 + 2]) ** 2; if (d < bd) { bd = d; best = i; } } near.push(best);
     const ws = []; for (let q = 0; q < 4; q++) if (SW[best * 4 + q] > 0.01 && SI[best * 4 + q] < nD + E.length) ws.push(SI[best * 4 + q], SW[best * 4 + q]);
     let tw = 0; for (let q = 1; q < ws.length; q += 2) tw += ws[q]; for (let q = 1; q < ws.length; q += 2) ws[q] /= tw || 1; w.push(ws); } }
   // (the legs: a capsule along each thigh and shin, as thick as the leg but never reaching the dress as it stands)
@@ -148,7 +148,13 @@ export function measureHem(r, geo, SI, SW) {
       _p.set(P.getX(i), P.getY(i), P.getZ(i)); const t = _p.clone().sub(d.a).dot(ab) / L2; if (t < 0.1 || t > 0.95) continue; ds.push(_p.distanceTo(d.a.clone().addScaledVector(ab, t))); }
     ds.sort((x, y) => x - y); const own = ds.length > 30 ? ds[Math.floor(ds.length * 0.85)] + 0.01 * kH : 0;
     const rr = Math.min(Math.max(d.r || 0.06 * kH, own), 0.95 * md); if (rr > 0.01 * kH) caps.push({ i: ci, a: [d.a.x, d.a.y, d.a.z], b: [d.b.x, d.b.y, d.b.z], r: rr, own: Math.max(d.r || 0, own) }); }
-  return { K, J, ys, c: [pv.x, pv.z], p: Array.from(p), w, caps, db };
+  // (and where each point goes with the legs alone: the thigh above the knee, the shin below, on its own side. Sitting, the
+  //  dress lies along the lap and down over the shins instead of hanging from the waist with the knees through it: hemStep)
+  const uL = D.findIndex(d => d.name === 'uLegL'), uR = D.findIndex(d => d.name === 'uLegR'), lL = D.findIndex(d => d.name === 'lLegL'), lR = D.findIndex(d => d.name === 'lLegR'), kneeY = D[lL].a.y, hx = Math.abs(D[uL].a.x), w2 = [];
+  const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  for (let m = 0; m < K * (J + 1); m++) { const x = p[m * 3], y = p[m * 3 + 1], sL = ss(-1.3 * hx, 1.3 * hx, x), th = ss(kneeY - 0.04 * kH, kneeY + 0.04 * kH, y);
+    w2.push([[uL, sL * th], [uR, (1 - sL) * th], [lL, sL * (1 - th)], [lR, (1 - sL) * (1 - th)]].filter(e => e[1] > 1e-3).flat()); }
+  return { K, J, ys, c: [pv.x, pv.z], p: Array.from(p), w, w2, near, legs: [uL, uR], caps, db };
 }
 
 // ---------------------------------------------------------------- the skin's weights onto the fine bones (once, cached)
@@ -199,14 +205,58 @@ export function refineSkin(r, geo, sk) {
   const hemV = new Uint8Array(n);
   const acc = new Map();
   const add = (b, w) => { if (w > 1e-5) acc.set(b, (acc.get(b) || 0) + w); };
+  // (the dress itself: wholly on the hem's chains (hemSeams below puts it there), the two either side of it round the dress,
+  //  the two points either side of it down them; its weights as a body part are worked out too, for where it turns out not to be the dress's)
+  const wasDress = spec.wasDress = spec.hem ? new Uint8Array(n) : null;
+  if (spec.hem) for (let i = 0; i < n; i++) { const o = i * 4; let wd = 0; for (let j = 0; j < 4; j++) if (SI[o + j] === spec.dress) wd += SW[o + j]; if (wd > 0.01) wasDress[i] = 1; if (wd >= 0.15 && P.getY(i) < spec.hem.ys[0]) hemV[i] = 1; }
+  // (A DRESS ROUND THE HIPS, before the rest: the hips', the chest's and the legs' shares each kept to their own height round the
+  //  hip joint, so they blend into each other from one point to the next instead of meeting in a seam. The scan's own
+  //  skinning had the chest at the side of the hips, the thigh above the hip joint and the hips and the dress halfway down
+  //  the thigh, side by side with points that had none: sitting, the thighs turn a quarter round and every seam like that
+  //  tore open into spikes. What's taken off goes to the hips (above the joint) or the legs (below it))
+  if (spec.hem) { const D = r.defs, ix = (nm) => D.findIndex(d => d.name === nm), uL = ix('uLegL'), uR = ix('uLegR'), lL = ix('lLegL'), lR = ix('lLegR'), ch = ix('chest'), hipY = D[uL].a.y, kneeY = D[lL].a.y, hx = Math.abs(D[uL].a.x), pel = spec.pelvis, db = spec.dress;
+    spec.knee = { y: kneeY, sh: new Map([[uL, lL], [uR, lR]]) };
+    const legW = spec.legW = (x, y) => { const sL = sstep(-1.3 * hx, 1.3 * hx, x), th = sstep(kneeY - 0.04 * kH, kneeY + 0.04 * kH, y); return [[uL, sL * th], [uR, (1 - sL) * th], [lL, sL * (1 - th)], [lR, (1 - sL) * (1 - th)]].filter(e => e[1] > 1e-3).flat(); };
+    const leg = new Set([uL, uR, lL, lR]), am = new Map();
+    for (let i = 0; i < n; i++) { const o = i * 4, x = P.getX(i), y = P.getY(i); if (y > hipY + 0.14 * kH || y < kneeY - 0.1 * kH) continue; let arm = false; for (let j = 0; j < 4; j++) if (SW[o + j] > 0.03 && spec.armBones.has(SI[o + j])) arm = true; if (arm) continue;
+      const capT = sstep(hipY - 0.16 * kH, hipY - 0.01 * kH, y), capL = 1 - sstep(hipY - 0.01 * kH, hipY + 0.07 * kH, y), capC = sstep(hipY + 0.01 * kH, hipY + 0.13 * kH, y);
+      am.clear(); let toPel = 0, toLeg = 0;
+      for (let j = 0; j < 4; j++) { const b = SI[o + j], w = SW[o + j]; if (!(w > 0)) continue; let k = w;
+        if (b === pel || b === db) { k = w * capT; toLeg += w - k; } else if (leg.has(b)) { k = w * capL; toPel += w - k; } else if (b === ch) { k = w * capC; toPel += w - k; }
+        am.set(b, (am.get(b) || 0) + k); }
+      if (toPel + toLeg < 1e-4) continue;
+      if (toPel) am.set(pel, (am.get(pel) || 0) + toPel);
+      if (toLeg) { const lw = legW(x, y); for (let q = 0; q < lw.length; q += 2) am.set(lw[q], (am.get(lw[q]) || 0) + toLeg * lw[q + 1]); }
+      const out = [...am].filter(e => e[1] > 1e-4).sort((a, b) => b[1] - a[1]).slice(0, 4); let t = 0; for (const e of out) t += e[1];
+      for (let j = 0; j < 4; j++) { SI[o + j] = out[j] ? out[j][0] : 0; SW[o + j] = out[j] ? out[j][1] / t : 0; } }
+    // (and then the hips' share against the legs' smoothed from point to point over the skin round the hips (a few dozen
+    //  passes, each point towards its neighbours; the band's edges held as they are): two points side by side, one mostly
+    //  hips and one mostly thigh, had been torn apart by every sitting down. Each point keeps how its legs' share splits
+    //  between the two legs, and how its hips' share splits between the hips, the dress and the chest)
+    if (geo.index) { const lo = kneeY - 0.02 * kH, hi = hipY + 0.12 * kH, tor = (b) => b === pel || b === db || b === ch;
+      const wid = new Int32Array(n), seen = new Map(); let m = 0; for (let i = 0; i < n; i++) { const k = Math.round(P.getX(i) * 4000) + ',' + Math.round(P.getY(i) * 4000) + ',' + Math.round(P.getZ(i) * 4000); let j = seen.get(k); if (j === undefined) { j = m++; seen.set(k, j); } wid[i] = j; }
+      const tau = new Float32Array(m), free = new Uint8Array(m), cnt = new Uint16Array(m);
+      for (let i = 0; i < n; i++) { const o = i * 4, y = P.getY(i); let t = 0, a = false; for (let j = 0; j < 4; j++) { if (tor(SI[o + j])) t += SW[o + j]; if (SW[o + j] > 0.03 && (spec.armBones.has(SI[o + j]) || SI[o + j] >= r.defs.length && SI[o + j] !== db)) a = true; }
+        tau[wid[i]] += t; cnt[wid[i]]++; if (y > lo && y < hi && !a) free[wid[i]] |= 1; else free[wid[i]] |= 2; }
+      for (let k = 0; k < m; k++) { tau[k] /= cnt[k] || 1; if (free[k] !== 1) free[k] = 0; }
+      const I = geo.index.array, nb = Array.from({ length: m }, () => null);
+      for (let f = 0; f < I.length; f += 3) for (let e = 0; e < 3; e++) { const a = wid[I[f + e]], b = wid[I[f + (e + 1) % 3]]; if (a === b || !(free[a] || free[b])) continue; if (free[a]) (nb[a] || (nb[a] = new Set())).add(b); if (free[b]) (nb[b] || (nb[b] = new Set())).add(a); }
+      const nbA = nb.map(x => x ? Int32Array.from(x) : null); let t2 = new Float32Array(tau);
+      for (let it = 0; it < 40; it++) { for (let k = 0; k < m; k++) { const L = nbA[k]; if (!free[k] || !L) continue; let sm = tau[k]; for (let q = 0; q < L.length; q++) sm += tau[L[q]]; t2[k] = sm / (L.length + 1); } const tt = tau; tau.set(t2); t2 = tt; t2.set(tau); }
+      for (let i = 0; i < n; i++) { const o = i * 4; if (!free[wid[i]]) continue; let t = 0, lg = 0; for (let j = 0; j < 4; j++) { if (tor(SI[o + j])) t += SW[o + j]; else lg += SW[o + j]; } const nt = Math.min(1, Math.max(0, tau[wid[i]]));
+        if (Math.abs(nt - t) < 1e-3) continue; am.clear();
+        for (let j = 0; j < 4; j++) { const b = SI[o + j], w = SW[o + j]; if (!(w > 0)) continue; am.set(b, (am.get(b) || 0) + w * (tor(b) ? nt / t : (1 - nt) / lg)); }
+        if (!(t > 1e-4)) am.set(pel, (am.get(pel) || 0) + nt); if (!(lg > 1e-4)) { const lw = legW(P.getX(i), P.getY(i)); for (let q = 0; q < lw.length; q += 2) am.set(lw[q], (am.get(lw[q]) || 0) + (1 - nt) * lw[q + 1]); }
+        for (const [b, w] of am) if (!Number.isFinite(w)) am.delete(b);
+        const out = [...am].filter(e => e[1] > 1e-4).sort((a, b) => b[1] - a[1]).slice(0, 4); let s2 = 0; for (const e of out) s2 += e[1]; if (!(s2 > 0)) continue;
+        for (let j = 0; j < 4; j++) { SI[o + j] = out[j] ? out[j][0] : 0; SW[o + j] = out[j] ? out[j][1] / s2 : 0; } } }
+    // (the chains' top ring rides where the waist it meets is carried now)
+    const H = spec.hem; H.w = H.w.slice(); for (let m = 0; m < H.K * (H.J + 1); m += H.J + 1) { const i = H.near[m], ws = []; let tw = 0; for (let q = 0; q < 4; q++) if (SW[i * 4 + q] > 0.01 && SI[i * 4 + q] < spec.nCoarse) { ws.push(SI[i * 4 + q], SW[i * 4 + q]); tw += SW[i * 4 + q]; } for (let q = 1; q < ws.length; q += 2) ws[q] /= tw || 1; if (ws.length) H.w[m] = ws; }
+    r.hemRing.w = H.w; }
   for (let i = 0; i < n; i++) {
     const o = i * 4; let dressy = false;
     for (let j = 0; j < 4; j++) if (SW[o + j] > 0 && SI[o + j] === spec.dress) dressy = true;
-    if (dressy) { const H = spec.hem; if (!H) continue; let wd = 0; for (let j = 0; j < 4; j++) if (SI[o + j] === spec.dress) wd += SW[o + j];
-      if (wd < 0.15 || P.getY(i) >= H.ys[0]) continue;      // (the waist, and skin the dress only just touches (round the shoes, the legs through a slit): as the skinning made it)
-      // (the dress itself: wholly on the hem's chains (hemSeams below puts it there), the two either side of it round the dress,
-      //  the two points either side of it down them; its weights as a body part are worked out too, for where it turns out not to be the dress's)
-      hemV[i] = 1; }
+    if (dressy && !hemV[i] && !(spec.hem && P.getY(i) < spec.hem.ys[0])) continue;      // (the waist, and skin the dress only just touches (round the shoes, the legs through a slit): as the skinning made it)
     // (skin the scan fused between an arm and the hips, an arm held down by the side: left as the skinning made it)
     let arm = 0, hips = 0; for (let j = 0; j < 4; j++) { const b = SI[o + j], w = SW[o + j]; if (w > 0.03 && spec.armBones.has(b)) arm = 1; if (w > 0.03 && b === spec.pelvis) hips = 1; }
     if (arm && hips) continue;      // (a long dress's panel is left as the skinning made it: the dress has its own bone and swing)
@@ -280,6 +330,23 @@ function hemSeams(geo, SI, SW, hemV, spec) {
     for (let w = 0; w < m; w++) { if (!zone[w] || !nb[w]) continue; let h = 0, t = 0; for (const o of nb[w]) { t++; h += lab[o]; } const f = h / t;
       if (!lab[w] && f >= 0.7) { nl[w] = 1; ch++; } else if (lab[w] && f <= 0.3) { nl[w] = 0; ch++; } }
     lab.set(nl); flips += ch; if (!ch) break; }
+  // (what's left of the dress below the chains' top that isn't on them (the sheet between the legs, scraps by the slit), and
+  //  the skin round it: its share on the dress's own bone and on the hips goes with the legs, as the chains do sitting, fading
+  //  in over a hand's width under their top. Left on the dress's bone it hung straight down from the hips with the lap gone
+  //  forward, a curtain to the floor; and the hips' share the smoothing had spread down the skin by the slit pulled that skin,
+  //  at the knee, halfway back to the hips: torn into spikes along the thigh)
+  if (spec.legW) { const fade = 0.1 * spec.kH, sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }; spec.thighOf = spec.names.map(nm => /^(uLeg|thigh|hip)[A-Za-z]*([LR])\d?$/.test(nm) ? spec.knee.sh.get(spec.names.indexOf('uLeg' + nm.match(/([LR])\d?$/)[1])) : null);
+    for (let i = 0; i < n; i++) { const o = i * 4, y = P.getY(i); if (!zone[wid[i]] || y >= top) continue;      // (on the chains' own points too: a copy of one kept with the body takes these)
+      const lam = Math.min(1, (top - y) / fade), l2 = lam * lam * (3 - 2 * lam); let wd = 0; for (let j = 0; j < 4; j++) if (SI[o + j] === spec.dress || SI[o + j] === spec.pelvis) wd += SW[o + j]; wd *= l2;
+      // (and the dress below the knee that the skinning hung from a thigh: from the shin on that side instead, or sitting it
+      //  stuck out level with the lap, a flap over the shoes)
+      const kf = 1 - (spec.wasDress && spec.wasDress[i] ? sstep(spec.knee.y - 0.04 * spec.kH, spec.knee.y + 0.04 * spec.kH, y) : sstep(spec.knee.y - 0.2 * spec.kH, spec.knee.y - 0.14 * spec.kH, y)); let th = 0;      // (a leg's own skin has a thigh's share only round the knee)
+      if (kf > 0) for (let j = 0; j < 4; j++) if (SW[o + j] > 0 && spec.thighOf[SI[o + j]] != null) th += SW[o + j];
+      if (wd < 1e-3 && th * kf < 1e-3) continue;
+      const acc = new Map(); for (let j = 0; j < 4; j++) if (SW[o + j] > 0) { const b = SI[o + j], tb = kf > 0 ? spec.thighOf[b] : null, w = SW[o + j] * (b === spec.dress || b === spec.pelvis ? 1 - l2 : 1);
+        if (tb != null) { acc.set(b, (acc.get(b) || 0) + w * (1 - kf)); acc.set(tb, (acc.get(tb) || 0) + w * kf); } else acc.set(b, (acc.get(b) || 0) + w); }
+      const lw = spec.legW(P.getX(i), y); for (let q = 0; q < lw.length; q += 2) acc.set(lw[q], (acc.get(lw[q]) || 0) + wd * lw[q + 1]);
+      const out = [...acc].filter(e => e[1] > 1e-4).sort((a, b) => b[1] - a[1]).slice(0, 4); let t = 0; for (const e of out) t += e[1]; for (let j = 0; j < 4; j++) { SI[o + j] = out[j] ? out[j][0] : 0; SW[o + j] = out[j] ? out[j][1] / t : 0; } } }
   // each point's weights by its label; the chains' for the dress
   const CI = new Uint16Array(n * 4), CW = new Float32Array(n * 4);
   for (let i = 0; i < n; i++) chainW(H, P.getX(i), P.getY(i), P.getZ(i), CI, CW, i * 4);
@@ -396,7 +463,10 @@ Rig.prototype.hemStep = function (dt, seen) {
     for (let m = 0; m < N; m++) { const j = m % J1; C.rest[m] = j ? Math.hypot(H.p[m * 3] - H.p[m * 3 - 3], H.p[m * 3 + 1] - H.p[m * 3 - 2], H.p[m * 3 + 2] - H.p[m * 3 - 1]) : 0; } }
   const X = C.x, PV = C.pv, T = C.t, pt = _v3;
   // (where the skinning carries each point: each bone that carries any of them as a matrix, once a frame, then blended)
-  if (!C.ub) { C.ub = [...new Set(H.w.flatMap(w => w.filter((_, q) => q % 2 === 0)))]; C.M = new Float64Array(C.ub.length * 12); C.slot = new Map(C.ub.map((b, i) => [b, i * 12])); C.wm = H.w.map(w => w.map((v, q) => q % 2 === 0 ? C.slot.get(v) : v)); }
+  if (!C.ub) { C.ub = [...new Set(H.w.concat(H.w2 || []).flatMap(w => w.filter((_, q) => q % 2 === 0)))]; C.M = new Float64Array(C.ub.length * 12); C.slot = new Map(C.ub.map((b, i) => [b, i * 12])); C.wm = H.w.map(w => w.map((v, q) => q % 2 === 0 ? C.slot.get(v) : v)); C.wm2 = H.w2 ? H.w2.map(w => w.map((v, q) => q % 2 === 0 ? C.slot.get(v) : v)) : null;
+    C.sit = new Float32Array(2); C.hx = Math.abs(this.r.defs[H.legs ? H.legs[0] : 0].a.x) || 0.1; C.ld = H.legs ? H.legs.map(i => { const d = this.r.defs[i]; return d.b.clone().sub(d.a).normalize(); }) : null; }
+  // (how far each thigh is lifted from the hips: sitting, the dress goes with the legs instead (w2); walking, as it hangs)
+  if (C.wm2) for (let s = 0; s < 2; s++) { _v.copy(C.ld[s]).applyQuaternion(this.Q[H.legs[s]]); _v2.set(0, -1, 0).applyQuaternion(this.Q[this.spec.pelvis]); const a = Math.acos(Math.max(-1, Math.min(1, _v.dot(_v2)))), t = Math.min(1, Math.max(0, (a - 0.8) / 0.5)); C.sit[s] = t * t * (3 - 2 * t); }
   const M = C.M, Q = this.Q, S = this.S, P = this.P, R = this.spec.rest;
   for (let u = 0; u < C.ub.length; u++) { const b = C.ub[u], q = Q[b], sc = S[b], o = u * 12, x = q.x, y = q.y, z = q.z, w = q.w;
     const r00 = 1 - 2 * (y * y + z * z), r01 = 2 * (x * y - z * w), r02 = 2 * (x * z + y * w), r10 = 2 * (x * y + z * w), r11 = 1 - 2 * (x * x + z * z), r12 = 2 * (y * z - x * w), r20 = 2 * (x * z - y * w), r21 = 2 * (y * z + x * w), r22 = 1 - 2 * (x * x + y * y);
@@ -404,6 +474,9 @@ Rig.prototype.hemStep = function (dt, seen) {
     const rb = R[b]; M[o + 3] = P[b].x - (M[o] * rb.x + M[o + 1] * rb.y + M[o + 2] * rb.z); M[o + 7] = P[b].y - (M[o + 4] * rb.x + M[o + 5] * rb.y + M[o + 6] * rb.z); M[o + 11] = P[b].z - (M[o + 8] * rb.x + M[o + 9] * rb.y + M[o + 10] * rb.z); }
   for (let m = 0; m < N; m++) { const w = C.wm[m], px = H.p[m * 3], py = H.p[m * 3 + 1], pz = H.p[m * 3 + 2]; let tx = 0, ty = 0, tz = 0;
     for (let q = 0; q < w.length; q += 2) { const o = w[q], k = w[q + 1]; tx += k * (M[o] * px + M[o + 1] * py + M[o + 2] * pz + M[o + 3]); ty += k * (M[o + 4] * px + M[o + 5] * py + M[o + 6] * pz + M[o + 7]); tz += k * (M[o + 8] * px + M[o + 9] * py + M[o + 10] * pz + M[o + 11]); }
+    if (C.wm2 && m % J1 && (C.sit[0] > 0 || C.sit[1] > 0)) { const sL = Math.min(1, Math.max(0, (px / C.hx + 1.3) / 2.6)), f = sL * C.sit[0] + (1 - sL) * C.sit[1];
+      if (f > 0) { const w2 = C.wm2[m]; let ux = 0, uy = 0, uz = 0; for (let q = 0; q < w2.length; q += 2) { const o = w2[q], k = w2[q + 1]; ux += k * (M[o] * px + M[o + 1] * py + M[o + 2] * pz + M[o + 3]); uy += k * (M[o + 4] * px + M[o + 5] * py + M[o + 6] * pz + M[o + 7]); uz += k * (M[o + 8] * px + M[o + 9] * py + M[o + 10] * pz + M[o + 11]); }
+        tx += (ux - tx) * f; ty += (uy - ty) * f; tz += (uz - tz) * f; } }
     T[m * 3] = tx; T[m * 3 + 1] = ty; T[m * 3 + 2] = tz; }
   const h = Math.min(dt, 1 / 20);
   let snap = !seen || !C.live || !(h > 0);
