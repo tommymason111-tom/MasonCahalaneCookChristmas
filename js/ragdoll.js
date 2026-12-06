@@ -263,6 +263,12 @@ const Y_AXIS = new THREE.Vector3(0, 1, 0);
 // the thumb's opposition axis: along the hand, through the base of the thumb, the way round that brings the thumb's tip in
 // front of the palm (a positive turn), so it can come across to meet the fingertips (a pinch) and not only fold down
 export function thumbOpp(T, along, palm) { const d = T.j.clone().sub(T.c), a = along.clone().normalize(); return new THREE.Vector3().crossVectors(a, d).dot(palm) >= 0 ? a : a.negate(); }
+// the thumb's SWING ACROSS the palm (about the palm's normal through the base of the thumb, the way that brings its tip in
+// towards the index finger's tip) and its ROLL (about its own line, the way that turns its pad from the palm's way round to
+// face the fingers): together with the opposition above, the thumb's base can bring its pad onto the first two fingertips
+export function thumbSwing(T, palm, to) { const d = T.j.clone().sub(T.c), n = palm.clone().normalize(); return new THREE.Vector3().crossVectors(n, d).dot(to.clone().sub(T.j)) >= 0 ? n : n.negate(); }
+export function thumbRoll(T, palm, to) { const d = T.j.clone().sub(T.c).normalize(); return new THREE.Vector3().crossVectors(d, palm).dot(to.clone().sub(T.j)) >= 0 ? d : d.negate(); }
+export const THUMB_ROLL = 0.8;      // (the roll that comes with the swing across, per radian: a saddle joint turns as it swings)
 
 export class Ragdoll {
   constructor(scene, physics, bodyOpts = {}) {
@@ -504,40 +510,44 @@ export class Ragdoll {
     geo.computeBoundingBox(); const bb = geo.boundingBox, hgt = bb.max.y - bb.min.y;
     const paint = this.paint = { uOrange: { value: 0 }, uHair: { value: 0 }, uHairCol: { value: new THREE.Color(0x39ff14) }, uCoat: { value: 0 }, uCoatCol: { value: new THREE.Color(0x14213d) },
       uHairY: { value: bb.max.y - hgt * 0.065 }, uCoatY: { value: new THREE.Vector2(bb.min.y + hgt * 0.3, bb.min.y + hgt * 0.84) },
-      uBlink: { value: 0 }, uEyeL: { value: new THREE.Vector3() }, uEyeR: { value: new THREE.Vector3() }, uEyeSz: { value: new THREE.Vector2(0.015, 0.008) }, uLidCol: { value: new THREE.Color() } };      // (the eyelids: rig.js measureEyes)
+      uBlink: { value: 0 }, uEyeL: { value: new THREE.Vector3() }, uEyeR: { value: new THREE.Vector3() }, uEyeSz: { value: new THREE.Vector2(0.015, 0.008) }, uLidCol: { value: new THREE.Color() },
+      uEyeA0: { value: new THREE.Vector4() }, uEyeA1: { value: new THREE.Vector4() }, uEyeB0: { value: new THREE.Vector4() }, uEyeB1: { value: new THREE.Vector4() }, uLidCs: { value: Array.from({ length: 6 }, () => new THREE.Color()) } };      // (the eyelids: rig.js measureEyes, eyeShapes)
     this.paintBB = { min: bb.min.y, h: hgt };
     mat.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, paint);
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vBindY; varying vec3 vBindP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBindY = position.y; vBindP = position;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vBindY; varying vec3 vBindP; uniform float uOrange, uHair, uHairY, uCoat, uBlink; uniform vec3 uHairCol, uCoatCol, uEyeL, uEyeR, uLidCol; uniform vec2 uCoatY, uEyeSz;')
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vBindY; varying vec3 vBindP; uniform float uOrange, uHair, uHairY, uCoat, uBlink; uniform vec3 uHairCol, uCoatCol, uEyeL, uEyeR, uLidCol; uniform vec2 uCoatY, uEyeSz; uniform vec4 uEyeA0, uEyeA1, uEyeB0, uEyeB1; uniform vec3 uLidCs[6];')
         .replace('#include <map_fragment>', `#include <map_fragment>
-        // a blink: the lid comes down over the painted eye from above, a soft lash line along its edge (nothing when open)
+        // A BLINK: the upper lid comes down over the painted eye (nothing when open). The lid follows the eye's own opening
+        // (rig.js eyeShapes: its corners, its slope, the curve of its top and bottom lines, an almond), from just over the top
+        // line down to just over the bottom one; it's the colour of the skin just above the eye, shading across it from the
+        // nose out, rounded over the eyeball, soft at every edge, with a curved lash line along its bottom edge
         float lidK = 0.0; vec3 lidC = uLidCol;
-        if (uBlink > 0.002) { vec3 E = abs(vBindP.x - uEyeL.x) < abs(vBindP.x - uEyeR.x) ? uEyeL : uEyeR;
-          vec2 d = (vBindP.xy - E.xy) / uEyeSz; float r2 = d.x * d.x + d.y * d.y, open = sqrt(max(0.0, 1.0 - d.x * d.x));
-          // (the lid reaches a little past the painted opening, over its painted lashes, and fades out on the skin round it: an
-          //  edge kept inside the painted lashes left them as a dark ring round a pale disc)
-          float inEye = (1.0 - smoothstep(0.8, 1.35, r2)) * (1.0 - smoothstep(0.012, 0.02, abs(vBindP.z - E.z)));
-          float edge = mix(open + 0.12, -open - 0.04, uBlink);      // (the lid's edge: from over the top of the opening down to its bottom)
-          float cover = smoothstep(edge - 0.08, edge + 0.06, d.y);
-          lidK = inEye * cover;
-          float s = d.y - edge, ax = abs(d.x), xs = 1.0 - d.x * d.x;
-          // (THE LASH LINE: dark, thicker in the middle and tapering to the corners, coming in as the lid closes)
-          float lash = inEye * (1.0 - smoothstep(0.0, 0.07 + 0.07 * xs, abs(s + 0.02))) * smoothstep(0.1, 0.45, uBlink) * (1.0 - smoothstep(0.7, 1.05, ax));
-          #ifdef USE_MAP
-          // (the lid's own skin: the picture just above the eye, slid down with it, so its colour, its crease and any make-up
-          //  come down too. Where on the picture that is: the picture's slope over the skin here, from the screen's derivatives)
-          vec2 dpx = dFdx(vBindP.xy), dpy = dFdy(vBindP.xy), dux = dFdx(vMapUv), duy = dFdy(vMapUv); float det = dpx.x * dpy.y - dpx.y * dpy.x;
-          if (abs(det) > 1e-14) { vec2 upUv = (dpx.x * duy - dpy.x * dux) / det; float sh = (open + 0.25 + (d.y - edge) * 0.5 - d.y) * uEyeSz.y;
-            vec2 o = upUv * sh; if (dot(o, o) < 0.0025) lidC = mix(texture2D(map, vMapUv + o).rgb, uLidCol, 0.4); }
-          #endif
-          // (A CURVED LID: the eyeball's round under it, so the light is on its middle and it shades down into the lash line
-          //  and out to the corners; a soft fold of a crease along the top of the opening as it closes)
-          float rnd = (0.8 + 0.2 * smoothstep(0.0, 0.6, s)) * (0.9 + 0.1 * xs) + 0.05 * exp(-(s - 0.75) * (s - 0.75) * 7.0) * xs;
-          float cy = open * 0.92 + 0.06, crease = exp(-(d.y - cy) * (d.y - cy) * 50.0) * smoothstep(0.4, 0.9, uBlink) * (1.0 - smoothstep(0.7, 1.0, ax));
-          lidC *= rnd * (1.0 - 0.2 * crease);
+        if (uBlink > 0.002) { bool e0 = abs(vBindP.x - uEyeA0.x) < abs(vBindP.x - uEyeA1.x); vec4 EA = e0 ? uEyeA0 : uEyeA1, EB = e0 ? uEyeB0 : uEyeB1;
+          vec2 p = vBindP.xy - EA.xy; float cs = cos(EA.w), sn = sin(EA.w), x = (p.x * cs + p.y * sn) / EA.z, y = -p.x * sn + p.y * cs;
+          float ax = abs(x), w = max(0.0, 1.0 - x * x), up = EB.x * pow(w, 0.7), lo = -EB.y * pow(w, 0.85);
+          float shut = lo + 0.18 * EB.y * w;      // (closed, the lid's edge lies a little over the bottom line, curving down with it)
+          float edge = mix(up + 0.0004, shut, uBlink), top = up + 0.3 * EB.x + 0.0008, sf = 0.00035 + 0.0002 * (1.0 - w);
+          float zk = 1.0 - smoothstep(0.012, 0.02, abs(vBindP.z - EB.z)), side = 1.0 - smoothstep(0.84, 1.05, ax);
+          float lidA = smoothstep(edge - sf, edge + sf, y) * (1.0 - smoothstep(up + 0.0002, top + 0.0012, y));
+          lidK = lidA * side * zk;
+          // (its colour: the skin above the eye, across it from one corner to the other)
+          int i0 = e0 ? 0 : 3; vec3 c0 = uLidCs[i0], c1 = uLidCs[i0 + 1], c2 = uLidCs[i0 + 2];
+          lidC = x < 0.0 ? mix(c1, c0, smoothstep(0.0, 1.0, -x)) : mix(c1, c2, smoothstep(0.0, 1.0, x));
+          // (rounded over the eyeball: lit across its middle, shading down into the lash line and out to the corners; a soft
+          //  fold of a crease where the top of the opening was, as it closes)
+          float t = clamp((y - edge) / max(1e-4, up - shut), 0.0, 1.0);
+          float rnd = (0.86 + 0.14 * smoothstep(0.0, 0.5, t)) * (0.94 + 0.06 * w) + 0.02 * w * exp(-(t - 0.6) * (t - 0.6) * 10.0);
+          float cr = (y - up - 0.12 * EB.x) / 0.0007, crease = exp(-cr * cr) * smoothstep(0.45, 0.9, uBlink) * w;
+          lidC *= rnd * (1.0 - 0.13 * crease);
           diffuseColor.rgb = mix(diffuseColor.rgb, diffuse * lidC, lidK);
-          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.3, 0.26, 0.24), 0.7 * lash); }
+          // (THE LASH LINE: along the lid's edge, curved with it, thickest in the middle and fading out to the corners, coming
+          //  in as the lid closes; and the lashes' soft shadow just under it)
+          float th = 0.00028 + 0.0004 * w, dl = y - edge + 0.25 * th;
+          float lash = (1.0 - smoothstep(0.35 * th, th, abs(dl))) * (1.0 - smoothstep(0.72, 0.98, ax)) * smoothstep(0.06, 0.35, uBlink) * zk;
+          float shade = (1.0 - smoothstep(0.0, 0.0011, edge - y)) * step(y, edge) * side * zk * smoothstep(0.02, 0.2, uBlink) * (1.0 - 0.6 * uBlink);
+          diffuseColor.rgb *= 1.0 - 0.3 * shade;
+          diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.24, 0.2, 0.19), 0.72 * lash); }
         if (uOrange + uHair + uCoat > 0.0) { vec3 c = diffuseColor.rgb; float lum = dot(c, vec3(0.299, 0.587, 0.114));
           float skin = smoothstep(0.03, 0.1, c.r - c.b) * step(c.g, c.r) * smoothstep(0.12, 0.25, lum);
           float hair = uHair * smoothstep(uHairY - 0.015, uHairY + 0.015, vBindY) * (1.0 - smoothstep(0.1, 0.22, lum));
@@ -1516,7 +1526,7 @@ export class Ragdoll {
       const curlSign = new THREE.Vector3().crossVectors(width, along).dot(palm) > 0 ? 1 : -1, fl2 = cut.fingers.middle.len;
       const f = {}; for (const k in cut.fingers) { const F = cut.fingers[k]; f[k] = { k: F.k, j2: F.j2, j3: F.j3, bend: F.bend }; }
       this.handAxes[name] = { along, width, palm, knuckle: knuckle0, wrist: hc.clone().addScaledVector(along, aMin + 0.01 * kH), curlSign, joint2: knuckle0.clone().addScaledVector(along, fl2 * 0.45), joint3: knuckle0.clone().addScaledVector(along, fl2 * 0.75),
-        f, thumb: cut.thumb ? { c: cut.thumb.c, k: cut.thumb.k, j: cut.thumb.j, bend: cut.thumb.bend, opp: thumbOpp(cut.thumb, along, palm) } : null };
+        f, thumb: cut.thumb ? (() => { const T = cut.thumb, I = cut.fingers.index, to = I.k.clone().addScaledVector(I.dir, I.len); return { c: T.c, k: T.k, j: T.j, bend: T.bend, opp: thumbOpp(T, along, palm), sw: thumbSwing(T, palm, to), roll: thumbRoll(T, palm, to) }; })() : null };
       this.handPose[name] = { q: new THREE.Quaternion(), curl: 0, mid: 0 };
       this.extraBones.push({ kind: 'fingers', name, finger: 'index' }, { kind: 'middle', name }, { kind: 'fingers', name, seg: 1, finger: 'index' }, { kind: 'middle', name, seg: 1 }, { kind: 'fingers', name, seg: 2, finger: 'index' }, { kind: 'middle', name, seg: 2 });
       for (const fn of ['ring', 'pinky']) for (let sg = 0; sg < 3; sg++) this.extraBones.push({ kind: 'fingers', name, seg: sg, finger: fn });
@@ -1829,6 +1839,7 @@ export class Ragdoll {
         const F = ax.f && (eb.kind === 'middle' ? ax.f.middle : eb.kind === 'fingers' ? ax.f[eb.finger || 'index'] : null), sg0 = eb.seg || 0;
         if (eb.kind === 'thumb' && ax.thumb) { const T = ax.thumb, c = hp.thumb != null ? hp.thumb : Math.min(0.6, 0.75 * (hp.curl || 0));
           if (hp.opp && T.opp) _hm.multiply(pivotM(T.c, _hq2.setFromAxisAngle(T.opp, hp.opp)));      // (OPPOSITION: the whole thumb swung across in front of the palm, towards the fingers, about the base of the thumb)
+          if (hp.swing && T.sw) { _hm.multiply(pivotM(T.c, _hq2.setFromAxisAngle(T.sw, hp.swing))); _hm.multiply(pivotM(T.c, _hq2.setFromAxisAngle(T.roll, hp.swing * THUMB_ROLL))); }      // (and across the palm towards the fingertips, rolling its pad round to face them)
           if (c) { _hm.multiply(pivotM(T.c, _hq2.setFromAxisAngle(T.bend, c * 0.5))); if (sg0 >= 1) _hm.multiply(pivotM(T.k, _hq2.setFromAxisAngle(T.bend, c * 0.6))); if (sg0 >= 2) _hm.multiply(pivotM(T.j, _hq2.setFromAxisAngle(T.bend, c * 0.8))); } }
         const curl = eb.kind === 'fingers' ? (F && hp[eb.finger] != null ? hp[eb.finger] : hp.curl) : eb.kind === 'middle' ? hp.mid : 0;
         if (curl && F) { const a = curl * 1.55;

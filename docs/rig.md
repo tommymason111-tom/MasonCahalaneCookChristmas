@@ -65,7 +65,11 @@ Kinds `swing` and `twist`. Each takes part of the turn about the limb's own line
 - `breath`: the chest swells a little.
 - `belly`: a soft spring that lags a jolt by up to 1.2 cm. It is the only simulated bone in stage 1.
 - `jaw`, `cheekL`, `cheekR`: driven by `params`.
-- **Eyelids** (`r.rig.lids.set(0..1)`, from motion.js's blink): no bones. Each eye is found once on the face (`measureEyes`: an eye-shaped window slid over the skin's picture either side of the nose, both eyes at once; `modelBody.eyes` can narrow the search or give them by hand), and the skin's shader draws the lid down over the painted eye, with the picture of the skin just above it sliding down too and a soft lash line at its edge. Nothing is drawn while the eyes are open.
+- **Eyelids** (`r.rig.lids.set(0..1)`, from motion.js's blink): no bones. Nothing is drawn while the eyes are open.
+  - Each eye is found once on the face (`measureEyes`: an eye-shaped window slid over the skin's picture either side of the nose; `modelBody.eyes` can narrow the search or give them by hand).
+  - Then the opening's own shape (`eyeShapes`): the picture round the eye laid out front on at 0.5 mm a pixel, what isn't skin (darker or greyer than the skin round it) joined up from the middle, its corners, its slope and the curve of its top and bottom lines. It's an almond: the lines' heights go as (1 − u²)^0.7 on top and ^0.85 underneath. Where the picture's too faint (only the iris shows), a usual opening round the iris. `modelBody.eyes.shape: { L: { hw, hu, hl, dx, dy, tilt } }` gives it by hand, in metres from the eye's middle (Karen's and Michael's).
+  - The lid's colour is the skin 1–4.5 mm above the top line, in three across (by the nose, the middle, the outside), blended along the lid.
+  - The shader (ragdoll.js, `uEyeA0/1`, `uEyeB0/1`, `uLidCs`) brings the lid's edge down from just over the top line to just over the bottom one. Every edge is soft. The lid is shaded round the eyeball, with a faint crease where the top of the opening was, a curved lash line along its edge (thickest in the middle) and the lashes' soft shadow just under it.
 
 ### Fingers and thumbs
 
@@ -90,6 +94,9 @@ On a re-cut hand, ragdoll.js's bones per hand are (in `extraBones` order after `
 ### Thumbs that oppose, finer fingers
 
 - `handAxes[side].thumb.opp`: the thumb also swings across in front of the palm about its base (`handPose.opp`, radians). The grip fit tries it both ways and keeps the least that brings the thumb's pad onto what's held.
+- `handAxes[side].thumb.sw` and `.roll`: the thumb's base also **swings across the palm** (about the palm's normal through its root, towards the index fingertip) and **rolls** its pad round to face the fingers as it goes (`THUMB_ROLL` = 0.8 of the swing, ragdoll.js), from `handPose.swing` (radians, 0 to about 1). The order at the root is opposition, swing, roll, then the bend. Without it Lisa's thumb pad couldn't come within 58 mm of her first fingertip.
+- `thumbMeet` (habits.js): once a hand, the opposition, swing, bend and finger curl that bring the thumb's pad onto the first fingertip (and near the middle one). A small thing (up to 2 cm across) is also tried held right there, a real pinch; the thumb's search runs round those values. On anything else the swing is only tried up to 0.5, and kept only if it helps.
+- The thumb's share of the skin is smoothed over the skin round its base, up to just past its knuckle (`handWeights`, 14 passes, welded seams kept together). At a pinch the worst 1% of edges there stretch 1.8–3.6 times (before smoothing it was 1.9–5.6), and nothing stretches more than about 3.5 times except on Sophie's left hand.
 - Something small held in the fingers (a sweet, a stem) is also tried as a pinch: nearer the thumb and lifted off the palm, scored on the thumb, first and middle fingers only, the ring and little fingers curling in under.
 - `modelBody.fineFingers` (Paul's older scan): each finger and thumb triangle is cut in four at skin time (`subdivFingers`, rounded out between the corners' normals, weights halfway), so a curled finger stays round. Kept in the finished-skin cache.
 

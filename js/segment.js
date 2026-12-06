@@ -219,13 +219,27 @@ export function handWeights(geo, list, cut, ax, kH, B, si, sw) {
   const kb = 0.011 * kH, ent = new Map(), add = (b, w) => { if (w > 1e-5) ent.set(b, (ent.get(b) || 0) + w); };
   const segs = (f, s, w, bones) => { const jb = 0.13 * f.len, a2 = sstep(-jb, jb, s - 0.47 * f.len), a3 = sstep(-jb, jb, s - 0.76 * f.len); add(bones[0], w * (1 - a2)); add(bones[1], w * (a2 - a3)); add(bones[2], w * a3); };
   const us = Fs.map(f => f.u);
+  // the thumb's share: its own skin all of it; the ball of the thumb below it, by how near the thumb's own line it is
+  // (then SMOOTHED over the skin round the base of the thumb, up to just past its knuckle: the thumb's own piece ends at the
+  //  web with a step from all of it to under half, and its swing across the palm (handAxes.thumb.sw) stretched the skin
+  //  over that step up to six times its length; spread over the skin there, the swing bends it smoothly)
+  const TW = new Float32Array(list.length);
+  if (T) { const seg = T.k.distanceTo(T.c), zone = new Uint8Array(list.length);
+    for (let q = 0; q < list.length; q++) { v.fromBufferAttribute(pos, list[q]); const lb = cut.label[q], s = v.clone().sub(T.c).dot(T.dir), r = v.distanceTo(T.c.clone().addScaledVector(T.dir, Math.max(0, s)));
+      TW[q] = lb === 4 ? 1 : lb < 0 ? 0.85 * (1 - sstep(0.012 * kH, 0.03 * kH, r)) * sstep(0.1 * seg, 0.6 * seg, s) : 0;
+      if (s < seg + 0.012 * kH && r < 0.04 * kH && lb !== 0 && lb !== 1) zone[q] = 1; }
+    const idx = geo.index && geo.index.array;
+    if (idx) { const W = weldIds(pos), qOf = new Map(); list.forEach((i, q) => { const w = W.id[i]; if (!qOf.has(w)) qOf.set(w, []); qOf.get(w).push(q); });
+      const nb = new Map(), link = (a, b) => { (nb.get(a) || nb.set(a, new Set()).get(a)).add(b); };
+      const inL = new Set(list.map(i => W.id[i]));
+      for (let f = 0; f < idx.length; f += 3) for (let k = 0; k < 3; k++) { const a = W.id[idx[f + k]], b = W.id[idx[f + (k + 1) % 3]]; if (a !== b && inL.has(a) && inL.has(b)) { link(a, b); link(b, a); } }
+      const ws = [...qOf.keys()].filter(w => qOf.get(w).some(q => zone[q])), val = new Map(); for (const [w, qs] of qOf) val.set(w, Math.max(...qs.map(q => TW[q])));
+      for (let it = 0; it < 14; it++) { const nx = new Map(); for (const w of ws) { const N = nb.get(w); if (!N || !N.size) continue; let t = 0; for (const b of N) t += val.get(b) ?? 0; nx.set(w, 0.5 * val.get(w) + 0.5 * t / N.size); } for (const [w, x] of nx) val.set(w, x); }
+      for (const w of ws) for (const q of qOf.get(w)) TW[q] = val.get(w); } }
   for (let q = 0; q < list.length; q++) {
     const i = list[q]; v.fromBufferAttribute(pos, i); ent.clear(); const lb = cut.label[q];
-    // the thumb's share: its own skin all of it; the ball of the thumb below it, by how near the thumb's own line it is
     let tw = 0;
-    if (T) { const s = v.clone().sub(T.c).dot(T.dir), cl = T.c.clone().addScaledVector(T.dir, Math.max(0, s)), r = v.distanceTo(cl), seg = T.k.distanceTo(T.c);
-      if (lb === 4) tw = 1;
-      else if (lb < 0) tw = 0.85 * (1 - sstep(0.012 * kH, 0.03 * kH, r)) * sstep(0.1 * seg, 0.6 * seg, s);
+    if (T) { tw = TW[q];
       if (tw > 0) { const sk = v.clone().sub(T.k).dot(T.dir), jb = 0.012 * kH, a2 = sstep(-jb, jb, sk), a3 = sstep(-jb, jb, sk - T.j.distanceTo(T.k)); add(B.thumb[0], tw * (1 - a2)); add(B.thumb[1], tw * (a2 - a3)); add(B.thumb[2], tw * a3); } }
     const rest = 1 - tw;
     if (rest > 1e-5) {

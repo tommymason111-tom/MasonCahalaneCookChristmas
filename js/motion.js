@@ -324,7 +324,8 @@ export class Motion {
       let fv = this.fv[n]; if (!fv) fv = this.fv[n] = { index: hp.curl, mid: hp.mid, ring: hp.curl, pinky: hp.curl, thumb: Math.min(0.6, 0.75 * hp.curl) };
       if ((hp.heldF != null && r.frameNo - hp.heldF < 3) || (hp.netF != null && r.frameNo - hp.netF < 3)) {      // (a grip: habits.js has them; follow it)
         fv.index = hp.index ?? hp.curl; fv.mid = hp.mid; fv.ring = hp.ring ?? hp.curl; fv.pinky = hp.pinky ?? hp.curl; fv.thumb = hp.thumb ?? Math.min(0.6, 0.75 * hp.curl); continue; }
-      if (hp.opp) { hp.opp *= Math.max(0, 1 - dt * 6); if (hp.opp < 1e-3) hp.opp = 0; }      // (a thumb brought across for a pinch goes back beside the hand)
+      if (hp.opp) { hp.opp *= Math.max(0, 1 - dt * 6); if (Math.abs(hp.opp) < 1e-3) hp.opp = 0; }      // (a thumb brought across for a pinch goes back beside the hand)
+      if (hp.swing) { hp.swing *= Math.max(0, 1 - dt * 6); if (hp.swing < 1e-3) hp.swing = 0; }
       const o = this.fOff[n], R = n === 'lArmR', base = hp.curl || 0, free = 1 - clamp(base, 0, 1);
       const dr = 0.03 * Math.sin(t * 0.37 + o.index * 300), dr2 = 0.03 * Math.sin(t * 0.29 + o.ring * 300);
       // the relaxed hand (the cascade fades as the hand closes into a fist)

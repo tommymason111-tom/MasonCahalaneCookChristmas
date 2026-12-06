@@ -228,13 +228,97 @@ export function measureEyes(r) {
   if (cols.length < 6) { r.eyeWhy = 'nocol'; return null; } cols.sort((a, b) => a[0] - b[0]); const top = cols.slice(Math.floor(cols.length * 0.5), Math.floor(cols.length * 0.9)); const c = [0, 0, 0]; for (const t of top) for (let k = 0; k < 3; k++) c[k] += t[k + 1] / top.length;
   return { L, R, col: new THREE.Color().setRGB(c[0] / 255 * 0.96, c[1] / 255 * 0.95, c[2] / 255 * 0.95, THREE.SRGBColorSpace), size: sz };
 }
+// THE SHAPE OF EACH EYE'S OPENING (for the lid to follow, not a round patch over the socket): the scan's picture round the
+// eye laid out flat, front on, at half a millimetre a pixel; what isn't skin (the whites, the iris, the lashes: darker, or
+// greyer, than the skin round it) joined up from the middle; its two corners, the slope between them and how high the
+// opening's top and bottom lines curve. And the lid's colour: the skin just above the eye, across it in three (by the nose,
+// the middle, the outside), so a lid coming down is the colour of the skin over it, shading smoothly from one end to the other.
+// Gives { L, R }: each { c (x, y), hw (half the width), tilt, hu, hl (the top and the bottom line's height over the middle),
+// z, cols (three colours) }, in the scan's own frame
+const EYE_SHAPE = { pu: 0.7, pl: 0.85 };      // (how pointed the corners are: the lines' heights go as (1 - u^2)^p)
+export function eyeShapes(r, E, ov) {
+  const m = r.mesh, map = m && m.material && m.material.map, im = map && map.image; if (!m || !im || !m.geometry.attributes.uv || !m.geometry.index) return null;
+  const kH = (r.height || 1.7) / 1.68, P = m.geometry.attributes.position, UV = m.geometry.attributes.uv, idx = m.geometry.index.array, flip = map.flipY;
+  const NT = 1024, cv = document.createElement('canvas'); cv.width = cv.height = NT; const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, NT, NT); const px = g.getImageData(0, 0, NT, NT).data;
+  const S = 0.0005, sx = E.size.x, sy = E.size.y, W = Math.ceil(3.6 * sx / S), H = Math.ceil(3.6 * sy / S), out = {};
+  const sst = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  for (const key of ['L', 'R']) { const e = E[key], col = new Float32Array(W * H * 3), zb = new Float32Array(W * H).fill(-1e9), has = new Uint8Array(W * H);
+    // (the picture, front on: the front-most skin at each point)
+    for (let f = 0; f < idx.length; f += 3) { const a = idx[f], b = idx[f + 1], c = idx[f + 2], x0 = P.getX(a), x1 = P.getX(b), x2 = P.getX(c), y0 = P.getY(a), y1 = P.getY(b), y2 = P.getY(c);
+      const xl = Math.min(x0, x1, x2), xh = Math.max(x0, x1, x2), yl = Math.min(y0, y1, y2), yh = Math.max(y0, y1, y2);
+      if (xl > e.x + W * S / 2 || xh < e.x - W * S / 2 || yl > e.y + H * S / 2 || yh < e.y - H * S / 2 || Math.abs(P.getZ(a) - e.z) > 0.03 * kH) continue;
+      const d = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0); if (d <= 1e-12) continue;      // (facing forwards only)
+      const z0 = P.getZ(a), z1 = P.getZ(b), z2 = P.getZ(c);
+      for (let py = Math.max(0, Math.floor((yl - e.y) / S + H / 2)); py <= Math.min(H - 1, Math.ceil((yh - e.y) / S + H / 2)); py++) for (let qx = Math.max(0, Math.floor((xl - e.x) / S + W / 2)); qx <= Math.min(W - 1, Math.ceil((xh - e.x) / S + W / 2)); qx++) {
+        const X = e.x + (qx - W / 2 + 0.5) * S, Y = e.y + (py - H / 2 + 0.5) * S, wb = ((X - x0) * (y2 - y0) - (x2 - x0) * (Y - y0)) / d, wc = ((x1 - x0) * (Y - y0) - (X - x0) * (y1 - y0)) / d, wa = 1 - wb - wc;
+        if (wa < -1e-4 || wb < -1e-4 || wc < -1e-4) continue; const z = wa * z0 + wb * z1 + wc * z2, o = py * W + qx; if (z < zb[o]) continue; zb[o] = z; has[o] = 1;
+        let u = wa * UV.getX(a) + wb * UV.getX(b) + wc * UV.getX(c), v = wa * UV.getY(a) + wb * UV.getY(b) + wc * UV.getY(c); u %= 1; v %= 1; if (u < 0) u++; if (v < 0) v++;
+        const t = (Math.min(NT - 1, Math.floor((flip ? 1 - v : v) * NT)) * NT + Math.min(NT - 1, Math.floor(u * NT))) * 4; col[o * 3] = px[t] / 255; col[o * 3 + 1] = px[t + 1] / 255; col[o * 3 + 2] = px[t + 2] / 255; } }
+    const dx = (qx) => (qx - W / 2 + 0.5) * S, dy = (py) => (py - H / 2 + 0.5) * S, q = (qx, py) => (dx(qx) / sx) ** 2 + (dy(py) / sy) ** 2;
+    const L = (o) => 0.3 * col[o * 3] + 0.59 * col[o * 3 + 1] + 0.11 * col[o * 3 + 2], C = (o) => (col[o * 3] - col[o * 3 + 2]) / Math.max(0.05, col[o * 3] + col[o * 3 + 1] + col[o * 3 + 2]);
+    // the skin round it: a ring outside the eye, not up into the brow; its lighter, middling half
+    const ring = []; for (let py = 0; py < H; py++) for (let qx = 0; qx < W; qx++) { const o = py * W + qx, qq = q(qx, py); if (has[o] && qq > 1.4 && qq < 2.8 && dy(py) < 1.1 * sy) ring.push(o); }
+    if (ring.length >= 50) ring.sort((a, b) => L(a) - L(b)); const mid = ring.slice(Math.floor(ring.length * 0.4), Math.floor(ring.length * 0.85)); let rL = 0, rC = 0; for (const o of mid) { rL += L(o); rC += C(o); } rL /= Math.max(1, mid.length); rC /= Math.max(1, mid.length);
+    // what isn't skin: darker (the iris, the lashes) or greyer (the whites) than it
+    const ey = new Float32Array(W * H); for (let o = 0; o < W * H; o++) if (has[o]) ey[o] = Math.min(1, Math.max(0, (0.8 * rL - L(o)) / (0.3 * rL), (0.55 * rC - C(o)) / (0.35 * Math.max(0.02, rC))));
+    // (by hand, family.js modelBody.eyes.shape: { L: { dx, dy, hw, hu, hl, tilt } } in metres from the eye's middle; else measured)
+    const fb = { cx: 0, cy: 0, hw: 0.92 * sx, tilt: 0, hu: 0.6 * sy, hl: 0.45 * sy, why: '' };
+    const detect = () => { if (ring.length < 50) return { ...fb, why: 'ring' };
+      const mk = new Uint8Array(W * H); for (let py = 1; py < H - 1; py++) for (let qx = 1; qx < W - 1; qx++) { if (q(qx, py) > 1.6) continue; let s2 = 0; for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) s2 += ey[(py + j) * W + qx + i]; if (s2 / 9 > 0.5) mk[py * W + qx] = 1; }
+      // (joined up from the middle of the eye)
+      const seen = new Uint8Array(W * H), st = []; for (let py = 0; py < H; py++) for (let qx = 0; qx < W; qx++) if (mk[py * W + qx] && q(qx, py) < 0.3) { seen[py * W + qx] = 1; st.push(py * W + qx); }
+      while (st.length) { const o = st.pop(), qx = o % W, py = (o - qx) / W; for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const x2 = qx + i, y2 = py + j; if (x2 < 0 || y2 < 0 || x2 >= W || y2 >= H) continue; const o2 = y2 * W + x2; if (mk[o2] && !seen[o2]) { seen[o2] = 1; st.push(o2); } } }
+      if (typeof window !== 'undefined' && window.__eyeDbg) (r.__eyeDbg || (r.__eyeDbg = {}))[key] = { W, H, ey: ey.slice(), seen: seen.slice(), rL, rC };
+      const top = new Float32Array(W).fill(NaN), bot = new Float32Array(W).fill(NaN), cnt = new Uint16Array(W);
+      // (the top line from the strongly dark only, the lashes along it, not a crease's softer shadow above)
+      const top2 = new Float32Array(W).fill(NaN);
+      for (let qx = 0; qx < W; qx++) for (let py = 0; py < H; py++) if (seen[py * W + qx]) { cnt[qx]++; const y = dy(py); if (!(top[qx] >= y)) top[qx] = y; if (!(bot[qx] <= y)) bot[qx] = y; if (ey[py * W + qx] > 0.75 && !(top2[qx] >= y)) top2[qx] = y; }
+      for (let qx = 0; qx < W; qx++) if (top2[qx] === top2[qx]) top[qx] = top2[qx];
+      // the corners: the run of columns through the middle with the opening in them
+      let xa = Math.floor(W / 2), xb = xa; if (cnt[xa] < 2) return { ...fb, why: 'middle' };
+      while (xa > 0 && cnt[xa - 1] >= 2) xa--; while (xb < W - 1 && cnt[xb + 1] >= 2) xb++;
+      // (the iris, the darkest part, sits about the middle of the opening: a side that runs on much further from it than the
+      //  other has run on into a shadow or the hair, and is cut back)
+      let ix = 0, iw = 0; for (let py = 0; py < H; py++) for (let qx = xa; qx <= xb; qx++) { const o = py * W + qx; if (!seen[o]) continue; const k = Math.max(0, 0.75 * rL - L(o)); ix += k * k * qx; iw += k * k; }
+      if (iw > 0) { ix /= iw; const eA = ix - xa, eB = xb - ix, lim = 1.3 * Math.min(eA, eB) + 2; if (eA > lim) xa = Math.ceil(ix - lim); if (eB > lim) xb = Math.floor(ix + lim); }
+      const half = (xb - xa + 1) * S / 2;
+      if (half < 0.6 * sx) return { ...fb, cx: iw > 0 ? dx(Math.round(ix)) : 0, hw: Math.max(0.72 * sx, half + 0.003 * kH), why: 'narrow ' + (half * 1000).toFixed(1) };      // (only the iris showed: a usual opening round it)
+      if (half > 1.25 * sx) return { ...fb, why: 'width ' + (half * 1000).toFixed(1) };
+      const endY = (from, dir) => { let s2 = 0, n2 = 0; for (let k = 0; k < 4; k++) { const qx = from + dir * k; if (cnt[qx] >= 2) { s2 += (top[qx] + bot[qx]) / 2; n2++; } } return s2 / Math.max(1, n2); };
+      const ya = endY(xa, 1), yb = endY(xb, -1), tilt = Math.max(-0.22, Math.min(0.22, Math.atan2(yb - ya, dx(xb) - dx(xa)))), cxm = (dx(xa) + dx(xb)) / 2, cym = (ya + yb) / 2, hw = Math.min(1.05 * sx, Math.max(0.75 * sx, half + 0.0008 * kH));
+      // how high the top and bottom lines curve, over the middle of the line between the corners
+      const cs = Math.cos(tilt), sn = Math.sin(tilt), us = [], ls = [];
+      for (let qx = xa; qx <= xb; qx++) { if (cnt[qx] < 2) continue; const X = dx(qx) - cxm, u = (X * cs + (0 - 0) * sn) / hw; if (Math.abs(u) > 0.75) continue; const w = 1 - u * u;
+        const t = -X * sn + (top[qx] - cym) * cs, b2 = -X * sn + (bot[qx] - cym) * cs; us.push(t / Math.pow(w, EYE_SHAPE.pu)); ls.push(-b2 / Math.pow(w, EYE_SHAPE.pl)); }
+      if (us.length < 6) return { ...fb, why: 'lines' };
+      us.sort((a, b) => a - b); ls.sort((a, b) => a - b); const pc = (A, f) => A[Math.min(A.length - 1, Math.floor(A.length * f))];
+      const hu = Math.min(0.0068 * kH, Math.max(0.0032 * kH, pc(us, 0.65) + 0.0004 * kH)), hl = Math.min(0.0052 * kH, Math.max(0.0022 * kH, pc(ls, 0.7) + 0.0003 * kH));
+      return { cx: cxm, cy: cym, hw, tilt, hu, hl, xa, xb, why: 'ok' };
+    };
+    const hm = ov && ov[key], sh = hm && hm.hw ? { cx: hm.dx || 0, cy: hm.dy || 0, hw: hm.hw * kH, tilt: hm.tilt || 0, hu: hm.hu * kH, hl: hm.hl * kH, why: 'marked' } : detect();
+    const { cx: cxm, cy: cym, hw, tilt, hu, hl } = sh, cs = Math.cos(tilt), sn = Math.sin(tilt);
+    // the lid's colour: the skin from a millimetre to four and a half above the top line, its lighter middling half, in three across
+    const cols = [[], [], []]; for (let py = 0; py < H; py++) for (let qx = 0; qx < W; qx++) { const o = py * W + qx; if (!has[o] || ey[o] > 0.3) continue; const X = dx(qx) - cxm, Y = dy(py) - cym, u = (X * cs + Y * sn) / hw, v = -X * sn + Y * cs; if (Math.abs(u) > 1) continue;
+      const tl = hu * Math.pow(Math.max(0, 1 - u * u), EYE_SHAPE.pu); if (v < tl + 0.001 * kH || v > tl + 0.0045 * kH) continue; cols[u < -0.33 ? 0 : u > 0.33 ? 2 : 1].push(o); }
+    const avg = (A) => { if (A.length < 8) return null; A.sort((a, b) => L(a) - L(b)); const B = A.slice(Math.floor(A.length * 0.25), Math.floor(A.length * 0.75)); const c = [0, 0, 0]; for (const o of B) for (let k = 0; k < 3; k++) c[k] += col[o * 3 + k] / B.length; return c; };
+    let cc = cols.map(avg); const ref = (() => { const c = [0, 0, 0]; for (const o of mid) for (let k = 0; k < 3; k++) c[k] += col[o * 3 + k] / mid.length; return c; })(); cc = cc.map(c => c || cc[1] || ref); if (!mid.length) { out[key] = null; continue; }
+    const mean = [0, 1, 2].map(k => (cc[0][k] + cc[1][k] + cc[2][k]) / 3); cc = cc.map(c => c.map((v, k) => v * 0.7 + mean[k] * 0.3));      // (each end drawn a little towards the middle: smooth across)
+    const zs = []; for (let py = 0; py < H; py++) for (let qx = 0; qx < W; qx++) { const o = py * W + qx; if (has[o] && Math.abs(dx(qx) - cxm) < 0.7 * hw && Math.abs(dy(py) - cym) < hl) zs.push(zb[o]); } zs.sort((a, b) => a - b);
+    out[key] = { c: [e.x + cxm, e.y + cym], hw, tilt, hu, hl, z: zs.length ? zs[zs.length >> 1] : e.z, cols: cc.map(c => new THREE.Color().setRGB(c[0] * 0.97, c[1] * 0.96, c[2] * 0.96, THREE.SRGBColorSpace)), why: sh.why }; }
+  return out;
+}
 function lidsFor(r) {
   const o = { v: 0, eyes: undefined, tries: 0,
     set(b) { const P = r.paint; if (!P || !P.uBlink) return;
       if (this.eyes === undefined) { if (!(r.mesh && r.mesh.material && r.mesh.material.map && r.mesh.material.map.image) || this.tries++ > 3) { if (this.tries > 3) this.eyes = null; return; }
         const H = r.eyeMarks && r.eyeMarks.L ? r.eyeMarks : null; try { this.eyes = H ? { L: new THREE.Vector3(...H.L), R: new THREE.Vector3(...H.R), col: null, size: new THREE.Vector2(...(H.size || [0.0155, 0.0085])) } : measureEyes(r); } catch (e) { console.warn('eyes', e); this.eyes = null; }
         if (H && this.eyes) { const M = measureEyes(r); this.eyes.col = H.col ? new THREE.Color(H.col) : M ? M.col : new THREE.Color(0xc89a84); }
-        if (this.eyes) { P.uEyeL.value.copy(this.eyes.L); P.uEyeR.value.copy(this.eyes.R); P.uEyeSz.value.copy(this.eyes.size); P.uLidCol.value.copy(this.eyes.col); } }
+        if (this.eyes) { P.uEyeL.value.copy(this.eyes.L); P.uEyeR.value.copy(this.eyes.R); P.uEyeSz.value.copy(this.eyes.size); P.uLidCol.value.copy(this.eyes.col);
+          // (the opening's own shape, and the lid's colours across it: eyeShapes; family.js modelBody.eyes.shape can adjust it)
+          let SH = null; try { SH = eyeShapes(r, this.eyes, r.eyeMarks && r.eyeMarks.shape); } catch (e) { console.warn('eye shape', e); } this.eyes.shape = SH;
+          ['L', 'R'].forEach((k, i) => { const e = this.eyes[k], s = (SH && SH[k]) || { c: [e.x, e.y], hw: 0.92 * this.eyes.size.x, tilt: 0, hu: 0.6 * this.eyes.size.y, hl: 0.45 * this.eyes.size.y, z: e.z, cols: null };
+            const A = i ? P.uEyeA1 : P.uEyeA0, B = i ? P.uEyeB1 : P.uEyeB0; A.value.set(s.c[0], s.c[1], s.hw, s.tilt); B.value.set(s.hu, s.hl, s.z, 0);
+            for (let j = 0; j < 3; j++) P.uLidCs.value[i * 3 + j].copy(s.cols ? s.cols[j] : this.eyes.col); }); } }
       this.v = b; P.uBlink.value = this.eyes ? Math.max(0, Math.min(1, b)) : 0; } };
   return o;
 }
