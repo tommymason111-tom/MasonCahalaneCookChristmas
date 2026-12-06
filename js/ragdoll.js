@@ -49,7 +49,7 @@ const finGeo = (F) => { const g = new THREE.BufferGeometry(); for (const a of F.
   if (F.index) g.setIndex(new THREE.BufferAttribute(F.index, 1)); for (const gr of F.groups || []) g.addGroup(gr.start, gr.count, gr.materialIndex); return g; };
 function finPut(key, url, geo, sk, r, before, guard0) { try {
   if (finGuard(r) !== guard0 || (geo.morphAttributes && Object.keys(geo.morphAttributes).length)) return;
-  const state = {}; for (const [k, v] of Object.entries(r)) { if (before.has(k) && before.get(k) === v) continue; if (k === '_lum' || k === '_lumPic') continue; state[k] = freeze(v); }
+  const state = {}; for (const [k, v] of Object.entries(r)) { if (before.has(k) && before.get(k) === v) continue; if (k === '_lum' || k === '_lumPic' || k === '_webTex') continue; state[k] = freeze(v); }
   keepData(key, 'fin|' + url, { attrs: Object.entries(geo.attributes).map(([name, a]) => ({ name, array: a.array.slice(), itemSize: a.itemSize, normalized: a.normalized })),
     index: geo.index ? geo.index.array.slice() : null, groups: geo.groups.map(g => ({ ...g })), si: sk.skinIndex.slice(), sw: sk.skinWeight.slice(), state });
 } catch (e) {} }
@@ -288,7 +288,7 @@ export class Ragdoll {
     this.rigid = !!bodyOpts.rigid; this.armFix = !!bodyOpts.armFix; this.armSplit = bodyOpts.armSplit || 0;      // (armSplit: an arm fused to the side of the body in the scan comes away from it below the armpit: see the cut)
     this.smooth = bodyOpts.smooth || 0; this.noCut = !!bodyOpts.noCut;      // (noCut: nothing's cut apart at the seams: they bend (with smooth) instead of opening holes) this.hairTex = bodyOpts.hairTex || 0;      // (armFix: the arms' skin found by a cut inside the arm, not nearest bone: see the skinning)      // (every part a solid piece: see rigidify)
     this.narrow = bodyOpts.narrow || null;
-    this.skirt = bodyOpts.skirt || 0; this.skirtShin = bodyOpts.skirtShin || 0; this.skirtStiff = bodyOpts.skirtStiff; this.skirtTube = bodyOpts.skirtTube || 0; this.skirtAll = !!bodyOpts.skirtAll; this.underOpt = !!bodyOpts.underlay; this.rigidFeet = !!bodyOpts.rigidFeet; this.rigidAnkles = !!bodyOpts.rigidAnkles; this.shoeLum = bodyOpts.shoeLum || 0; this.doubleSide = !!bodyOpts.doubleSide; this.webbed = !!bodyOpts.webbed;      // (skirtStiff: how much the legs swing it, 0..1)      // (a dress: its hem's height, a fraction of the person's: see the skinning)      // (arms-up scans: see the skinning)      // (scale the model to this height: see loadModel)
+    this.skirt = bodyOpts.skirt || 0; this.skirtShin = bodyOpts.skirtShin || 0; this.skirtStiff = bodyOpts.skirtStiff; this.skirtTube = bodyOpts.skirtTube || 0; this.skirtAll = !!bodyOpts.skirtAll; this.underOpt = !!bodyOpts.underlay; this.inpaintOpt = bodyOpts.inpaint || null; this.rigidFeet = !!bodyOpts.rigidFeet; this.rigidAnkles = !!bodyOpts.rigidAnkles; this.shoeLum = bodyOpts.shoeLum || 0; this.doubleSide = !!bodyOpts.doubleSide; this.webbed = !!bodyOpts.webbed;      // (skirtStiff: how much the legs swing it, 0..1)      // (a dress: its hem's height, a fraction of the person's: see the skinning)      // (arms-up scans: see the skinning)      // (scale the model to this height: see loadModel)
     this.parts = {};
     this.list = [];
     this.mode = 'anim';         // 'anim' | 'ragdoll' | 'blend'
@@ -495,10 +495,12 @@ export class Ragdoll {
     const skin = skinOf(gltf, old);
     // the model's own picture, small, for telling things apart by colour (a black dress from a tan shoe, hair from a sleeve)
     this._lum = null;
-    if ((this.skirtStiff != null || this.hairTex) && geo.attributes.uv && skin.map && skin.map.image) try {
+    const webTex = !!(this.inpaintOpt && this.inpaintOpt.web); this._webTex = null;
+    if ((this.skirtStiff != null || this.hairTex || webTex) && geo.attributes.uv && skin.map && skin.map.image) try {
       const im = skin.map.image, N = 256, cv = document.createElement('canvas'); cv.width = cv.height = N; const g2 = cv.getContext('2d', { willReadFrequently: true }); g2.drawImage(im, 0, 0, N, N);
       const px = g2.getImageData(0, 0, N, N).data, uv = geo.attributes.uv, flip = skin.map.flipY; cv.width = cv.height = 1;
       this._lum = (i) => { let u = uv.getX(i) % 1, w = uv.getY(i) % 1; if (u < 0) u += 1; if (w < 0) w += 1; const o = (Math.min(N - 1, Math.floor((flip ? 1 - w : w) * N)) * N + Math.min(N - 1, Math.floor(u * N))) * 4; return (0.3 * px[o] + 0.59 * px[o + 1] + 0.11 * px[o + 2]) / 255; }; this._lum.tex = { px, N, flip };      // (and the picture itself, small: the hidden legs' colour, rig.js underlay)
+      if (webTex) { this._webTex = this._lum.tex; if (this.skirtStiff == null && !this.hairTex) this._lum = null; }      // (just the picture, for rig.js hemSeams' web)
     } catch (e) { this._lum = null; }
     const vcol = !skin.map && !!geo.attributes.color;      // (a made-up person: their colours are painted on the vertices, no picture)
     const mat = new THREE.MeshLambertMaterial({ map: skin.map, normalMap: phoneNormal(gltf, old.normalMap), color: vcol ? 0xffffff : 0xe6e6e6, emissive: vcol ? 0x161616 : 0x3a3a3a, emissiveMap: skin.map, vertexColors: vcol, side: this.doubleSide ? THREE.DoubleSide : (old.side || THREE.FrontSide) });      // (doubleSide: a scan with gaps where it was pressed together (Charli's sides): the inside shows, not the room behind)   // (double-sided if the model says so)
