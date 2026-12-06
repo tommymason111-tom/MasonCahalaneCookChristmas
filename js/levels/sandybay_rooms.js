@@ -214,7 +214,7 @@ export function shoesByDoor({ k, loose }, x, z, rnd) {
   const trainer = (tx, tz, ry) => { k.parts.push(part(rbox(0.1, 0.075, 0.27, 0.035), 0xf6f6f4, [tx, 0.05, tz], [0, ry, 0])); k.parts.push(part(rbox(0.105, 0.025, 0.28, 0.01), 0xffffff, [tx, 0.012, tz], [0, ry, 0]));
     const c = Math.cos(ry), s = Math.sin(ry); k.parts.push(part(new THREE.BoxGeometry(0.06, 0.012, 0.1), 0xe8e8e8, [tx + s * 0.03, 0.09, tz + c * 0.03], [0.3, ry, 0])); };
   LZ('object', 'a pair of white trainers', 0.8, () => { trainer(x - 0.05, z - 0.3, -0.3); trainer(x + 0.09, z - 0.36, 0.25); });
-  LZ('soft', 'a cream sherpa jacket', 0.9, () => { for (let i = 0; i < 9; i++) k.parts.push(part(sph(0.09 + rnd() * 0.05, 10, 7), i % 3 ? 0xeee6d6 : 0xe2d8c6, [x + 0.1 + (rnd() - 0.5) * 0.25, 0.07 + rnd() * 0.12, z + 0.39 + (rnd() - 0.5) * 0.2], [rnd(), rnd(), 0], [1.3, 0.6, 1])); });   // the sherpa jacket
+  LZ('soft', 'a cream sherpa jacket', 0.9, () => { for (let i = 0; i < 9; i++) k.parts.push(part(sph(0.09 + rnd() * 0.05, 10, 7), i % 3 ? 0xeee6d6 : 0xe2d8c6, [x + 0.1 + (rnd() - 0.5) * 0.25, 0.086 + rnd() * 0.12, z + 0.39 + (rnd() - 0.5) * 0.2], [rnd(), rnd(), 0], [1.3, 0.6, 1])); });   // the sherpa jacket
 }
 
 // ---------------------------------------------------------------- the inner hall

@@ -74,7 +74,7 @@ export function kBase({ k, W, opener }, axis, c, a0, a1, dir, { depth = 0.6, ski
       else if (r === 1) for (let j = 0; j < 3; j++) B(0.3, 0.012, 0.2, a, ty + 0.01 + j * 0.014, depth - 0.25, [0xc8102e, 0xf4f0e6, 0x2a6a2a][j]);   // tea towels
       else { const pp = P(depth - 0.25, a); k.cyl(0.1, 0.09, 0.08, pp[0], ty + 0.045, pp[2], 0x9ea2a6, 18); k.cyl(0.12, 0.12, 0.012, pp[0] + (axis === 'x' ? 0.1 : 0), ty + 0.1, pp[2] + (axis === 'x' ? 0 : 0.1), 0x1a1b1d, 18); } }));     // a pan and a lid
   }
-  for (const ae of ends) TT('kwood', 0.02, 0.89, depth, ae, 0.445, depth / 2);
+  for (const ae of ends) TT('kwood', 0.026, 0.89, depth, ae, 0.445, depth / 2);      // (3 mm proud of the carcass's side each way: not in its plane)
   if (vent != null) { B(0.4, 0.07, 0.01, vent, 0.05, depth - 0.07, STEEL); for (let i = 0; i < 14; i++) B(0.006, 0.05, 0.012, vent - 0.17 + i * 0.026, 0.05, depth - 0.068, 0x5a5e60); }
 }
 // WALL UNITS: woodgrain doors with a handleless lip along the bottom, a dark shadow gap under them, an LED strip. open =
@@ -91,7 +91,7 @@ export function kWall({ k, W, opener }, axis, c, a0, a1, dir, { y0 = 1.45, h = 0
     for (const [y, j] of [[y0 + 0.016, i], [y0 + h / 2 + 0.007, i + 2]]) { const [x, , z] = P(0.17, a); cupboardStuff(k, x, y, z, w, j, axis === 'z'); }
     opener('a wall cupboard', P(depth, a - w / 2), { axis: 'y', angle: swingAng }, front); }
   TT('kwood', len + 0.01, 0.02, depth + 0.01, m, y0 + h + 0.01, (depth + 0.01) / 2);
-  for (const ae of ends) TT('kwood', 0.02, h + 0.02, depth, ae, y0 + h / 2, depth / 2);
+  for (const ae of ends) TT('kwood', 0.026, h + 0.02, depth, ae, y0 + h / 2, depth / 2);
 }
 // THE OVEN TOWER: floor to near the ceiling; a black plinth with round vents, a woodgrain door below, the built-in
 // stainless DOUBLE OVEN (two black glass doors with long bar handles, both lit with roast potatoes on their trays; a
@@ -135,7 +135,7 @@ export function kHousing({ k, W, loose }, axis, c, a0, a1, dir, h) {
   const B = runBox(k, axis, c, dir), TT = runTex(W, axis, c, dir), w = a1 - a0, m = (a0 + a1) / 2, D = 0.6;
   B(w, h - 0.56, D - 0.02, m, 0.56 + (h - 0.56) / 2, (D - 0.02) / 2, DARK, { collide: true });
   B(w, 0.56, 0.02, m, 0.28, 0.01, 0x111213); B(w, 0.02, D, m, 0.01, D / 2, 0x161718);
-  for (const s of [-1, 1]) TT('kwood', 0.02, h, D, m + s * (w / 2 - 0.01), h / 2, D / 2);
+  for (const s of [-1, 1]) TT('kwood', 0.026, h, D, m + s * (w / 2 - 0.01), h / 2, D / 2);      // (proud of the carcass's sides, not in their plane)
   TT('kwood', w - 0.046, 0.02, D, m, 0.55, D / 2);
   TT('kwood', w - 0.046, 1.18, 0.02, m, 0.58 + 0.59, D - 0.01); B(w - 0.046, 0.022, 0.016, m, 1.78, D - 0.022, GROOVE);
   TT('kwood', w - 0.046, h - 1.82, 0.02, m, 1.8 + (h - 1.82) / 2, D - 0.01);
@@ -189,7 +189,7 @@ export function roundIsland({ k, W }, x, z, w, d, over) {
   const n = Math.round((cx1 - x0) / 0.5), cw = (cx1 - x0) / n, fz = z - over / 2 - bd / 2;
   for (let i = 0; i < n; i++) { const a = x0 + cw * (i + 0.5); W.tbox('kwood', cw - 0.006, 0.76, 0.02, a, 0.48, fz - 0.01, 1); k.box(cw - 0.006, 0.022, 0.016, a, 0.871, fz + 0.002, GROOVE); }
   W.tbox('kwood', 0.02, 0.825, bd, x0 - 0.01, 0.51, z - over / 2, 1); W.tbox('kwood', 0.02, 0.825, bd, cx1 + 0.01, 0.51, z - over / 2, 1);
-  W.tbox('kwood', cx1 - x0, 0.7, 0.02, (x0 + cx1) / 2, 0.45, z + d / 2 - over - 0.01, 1);
+  W.tbox('kwood', cx1 - x0, 0.7, 0.026, (x0 + cx1) / 2, 0.45, z + d / 2 - over - 0.01, 1);      // (3 mm proud of the carcass's back)
 }
 // a TALL DARK GREY bar stool: an upholstered seat with a low back, slim black legs, a chrome footrest ring. Faces ry.
 export function darkStool({ k, W }, x, z, ry) {

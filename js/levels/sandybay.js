@@ -346,6 +346,10 @@ export function buildSandyBay(scene, sel = {}) {
     // (the threshold runs right through the wall, from a lip outside to over the floor's edge inside: no gap to see down)
     axis === 'x' ? k.box(s1 - s0, 0.03, 0.27, (s0 + s1) / 2, FL + 0.015, c - dir * 0.065, 0x5a5c5e) : k.box(0.27, 0.03, s1 - s0, c - dir * 0.065, FL + 0.015, (s0 + s1) / 2, 0x5a5c5e); };
   doorFrame('x', HZ1, FD.x0, FD.x1, 1, C.WHITE); doorFrame('x', HZ0, BKD.x0, BKD.x1, -1); doorFrame('z', HX1, FRD.z0, FRD.z1, 1);
+  // (the French doors hang just outside the wall: the frame steps out to meet them (a rebate), so looking up past the
+  // head or along a jamb there's no slit of sky between the frame and the shut leaves; open, they fold past it)
+  k.box(0.035, 0.07, FRD.z1 - FRD.z0, HX1 + 0.0175, Y(2.08), (FRD.z0 + FRD.z1) / 2, C.WHITE);
+  for (const zj of [FRD.z0 + 0.03, FRD.z1 - 0.03]) k.box(0.035, Y(2.08) - FL, 0.06, HX1 + 0.0175, (FL + Y(2.08)) / 2, zj, C.WHITE);
   glaze('z', HX1, TVW.z0, TVW.z1, FL + 0.02, Y(2.1), 1, { panes: 1, transom: false, sill: false });
   if (globalThis.__SB_AUDIT) globalThis.__SB_AUDIT.openings = [['x', FD.x0, FD.x1, HZ1 - WT, HZ1], ['x', BKD.x0, BKD.x1, HZ0, HZ0 + WT], ['z', FRD.z0, FRD.z1, HX1 - WT, HX1], ['z', TVW.z0, TVW.z1, HX1 - WT, HX1], ['x', WB.livT[0], WB.livT[1], HZ0, HZ0 + WT]];
   // (under the floor-length windows, a sill board through the wall's thickness; and they're glass to the floor: nobody walks out through them)
@@ -357,6 +361,11 @@ export function buildSandyBay(scene, sel = {}) {
     k.box(0.1, 0.08, hw * 2 + 0.08, x, y1 - 0.02, ZC, C.WHITE);
     for (const s of [-1, 1]) { const len = Math.hypot(hw, apex - y1); k.box(0.1, 0.07, len, x, (y1 + apex) / 2, ZC + s * hw / 2, C.WHITE, { rot: [s * Math.atan2(apex - y1, hw), 0, 0] }); }
     k.box(0.1, apex - y1, 0.06, x, (y1 + apex) / 2, ZC, C.WHITE);
+    // (the wall between the glass's sloping sides and the vaulted ceiling, inside: the ceiling meets the eaves line further
+    // out than the glass does, so without it a sliver of sky showed along both slopes and in the corners)
+    { const zE = HZH * (1 - (y1 - Y(IH)) / (VAULT - IH)), s = new THREE.Shape();
+      s.moveTo(-zE, y1); s.lineTo(-hw, y1); s.lineTo(0, apex); s.lineTo(hw, y1); s.lineTo(zE, y1); s.lineTo(0, Y(VAULT) + 0.06); s.closePath();
+      const g = new THREE.ExtrudeGeometry(s, { depth: 0.04, bevelEnabled: false }); g.translate(0, 0, -0.02); g.rotateY(Math.PI / 2); k.parts.push(part(g, PAINT.lounge, [HX1 - 0.07, 0, ZC])); }
     const xo = HX1 + 0.0125, top = EAVE + (HZ1 - ZC) * PITCH;
     const quad = (a, b, c, d) => { W.stri(a, b, c, 'renderN'); W.stri(a, c, d, 'renderN'); };
     quad([xo, EAVE, HZ1], [xo, EAVE, ZC + hw], [xo, apex, ZC], [xo, top, ZC]);
@@ -380,7 +389,7 @@ export function buildSandyBay(scene, sel = {}) {
   trimRun(HZ0 - 0.03, HZ1 + 0.03, [[FRD.z0, FRD.z1], [TVW.z0, TVW.z1]], (a, b) => k.box(0.03, 0.04, b - a, HX1 + 0.03, 0.71, (a + b) / 2, C.WHITE));
   // wall lanterns (anthracite, warm): either side of the front door, by the back door, by the French doors
   const lantern = (x, y, z, nx, nz) => { k.box(0.13, 0.22, 0.13, x + nx * 0.08, y, z + nz * 0.08, 0x1e1f21); k.box(0.09, 0.14, 0.09, x + nx * 0.085, y - 0.01, z + nz * 0.085, 0xffe0a0); k.lamp(x + nx * 0.09, y - 0.01, z + nz * 0.09, 0xffe2a8, 0.0, true); };
-  lantern(FD.x0 - 0.2, Y(1.9), HZ1, 0, 1); lantern(FD.x1 + 0.2, Y(1.9), HZ1, 0, 1); lantern(BKD.x1 + 0.2, Y(1.9), HZ0, 0, -1); lantern(HX1, Y(1.9), FRD.z0 - 0.3, 1, 0); lantern(HX1, Y(1.9), FRD.z1 + 0.3, 1, 0);
+  lantern(FD.x0 - 0.2, Y(1.9), HZ1, 0, 1); lantern(FD.x1 + 0.2, Y(1.9), HZ1, 0, 1); lantern(BKD.x1 + 0.2, Y(1.9), HZ0, 0, -1); lantern(HX1, Y(1.9), FRD.z0 - (FRD.z1 - FRD.z0) / 2 - 0.25, 1, 0); lantern(HX1 - 0.38, Y(1.9), HZ1, 0, 1);   // (the French doors' lanterns clear of the leaves folded back against the wall: one past the left leaf, one round the corner)
   // the Christmas wreath by the front door, the house number
   wreath(k, FD.x1 + 0.9, Y(1.72), HZ1 + 0.01, 1, 0.17);
   k.label('7', 0.3, 0.16, [FD.x0 - 0.62, Y(1.62), HZ1 + 0.03], [0, 0, 0], { bg: '#2b2d30', fg: '#ffffff', border: null, size: 80 });
@@ -1192,7 +1201,7 @@ export function buildSandyBay(scene, sel = {}) {
     for (const d of [D.red, D.yel, D.ens]) F.architrave(k, 'z', XW, d.z0, d.z1, 2.05, 0.1);
     F.architrave(k, 'x', ZBA, D.bath.x0, D.bath.x1, 2.05, 0.1);
     // the French doors: both glazed leaves open out against the house on to the deck
-    door('the French doors', HX1 + 0.06, FRD.z0, -Math.PI, () => F.openDoor(k, HX1 + 0.06, FRD.z0, false, -1, (FRD.z1 - FRD.z0) / 2 - 0.02, { glazed: glassQuad })); door('the French doors', HX1 + 0.06, FRD.z1, Math.PI, () => F.openDoor(k, HX1 + 0.06, FRD.z1, false, 1, (FRD.z1 - FRD.z0) / 2 - 0.02, { glazed: glassQuad }));
+    door('the French doors', HX1 + 0.06, FRD.z0, -Math.PI, () => F.openDoor(k, HX1 + 0.06, FRD.z0, false, -1, (FRD.z1 - FRD.z0) / 2 - 0.0005, { glazed: glassQuad, h: 2.075 })); door('the French doors', HX1 + 0.06, FRD.z1, Math.PI, () => F.openDoor(k, HX1 + 0.06, FRD.z1, false, 1, (FRD.z1 - FRD.z0) / 2 - 0.0005, { glazed: glassQuad, h: 2.075 }));   // (shut, they meet in the middle and reach up behind the frame's head: no slit of sky)
   });
   // the fire's flames flicker
   flameY = flame ? flame.position.y : 0;
@@ -1243,6 +1252,14 @@ export function buildSandyBay(scene, sel = {}) {
       return [...inside, ...base(n, minGap).filter(p => !inLiving(p.x, p.y))].slice(0, Math.max(n, inside.length));
     };
     room.tommySpots = nav.sampleSpots(30); }
+  // a straight line between waypoints is only "clear" if a body's width either side of it is too: the grid's own test
+  // checked the line alone, so a route could graze a lamp post or a door's corner closer than a body (0.22 m) fits, and
+  // whoever walked it was held on the corner till they gave up (Michael stood by the front garden's lamp post for good)
+  { const nav = room.nav, ok = (x, z) => { const q = nav.idx(x, z); return q >= 0 && nav.free[q]; };
+    nav.clear = (a, b) => { const d = a.distanceTo(b), steps = Math.ceil(d / (nav.cell * 0.5));
+      for (let s = 1; s < steps; s++) { const t = s / steps, x = a.x + (b.x - a.x) * t, z = a.y + (b.y - a.y) * t;
+        for (let dz = -0.1; dz < 0.15; dz += 0.1) for (let dx = -0.1; dx < 0.15; dx += 0.1) if (!ok(x + dx, z + dz)) return false; }
+      return true; }; }
   // a low winter sun with soft shadows over Nan's end of the street; a light haze out to the estuary
   room.shadows = true;
   const sun = room.sun; sun.castShadow = true;
@@ -1294,6 +1311,10 @@ export function buildSandyBay(scene, sel = {}) {
     pool: { x0: L.CLUB.x0, x1: L.CLUB.x1, z0: -6.4, z1: L.CLUB.z1 },
     promenade: { x0: L.SEA_X + L.SEA_T, x1: BD.x1, z0: BD.z0, z1: BD.z1 },
   };
+  // (where the dev panel's PLACES drops you for a zone whose middle is no good: in a cupboard, a wall, a car, the pool)
+  room.placeSpots = { lounge: { x: 6.45, z: 0.15 }, hall: { x: -2.7, z: -0.4 }, corridor: { x: 0.2, z: 1.4 }, ensuite: { x: -3.05, z: -3.55 }, redBedroom: { x: -6.6, z: -3.9 }, yellowBedroom: { x: -6.6, z: 2.1 }, bedrooms: { x: -4.95, z: 0.75 }, deck: { x: 5.0, z: 4.4 },
+    garden: { x: 0.4, z: -8.0 }, sheds: { x: -6.8, z: -10.5 }, drive: { x: -10.2, z: -3.0 }, pool: { x: 33.1, z: -4.0 } };
+  for (const [k, sp] of Object.entries(room.placeSpots)) if (room.zones[k]) room.zones[k].spot = sp;      // (the dev panel's PLACES reads a zone's spot)
   room.floor = FL;
   const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
   for (const s of [hostSeat, ...quizSeats, ...dinnerSeats]) s.yaw = wrap(s.yaw);
