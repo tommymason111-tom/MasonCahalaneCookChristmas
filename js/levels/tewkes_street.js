@@ -66,7 +66,7 @@ export function buildStreet(C, H) {
     if (lights) C.icicles(x0 - 0.3, x1 + 0.3, F(0.42), lights[1] ? lights[1][0] : 0xf4f8ff, Math.round(Wd * 4), 2.38);
     const fz0 = Math.min(zf, F(dir > 0 ? ZPAVE - zf : -(FRONT2 - ZPAVE2))), fz1 = Math.max(zf, F(dir > 0 ? ZPAVE - zf : -(FRONT2 - ZPAVE2)));
     polyFloor([[[x0 - 0.9, fz0], [x1 + 0.9, fz0], [x1 + 0.9, fz1], [x0 - 0.9, fz1]]], TX.blockPaveTex(), 0.0044, 1.6);
-    const lx0 = drive === 'left' ? cx : x0 - 0.6, lx1 = drive === 'left' ? x1 + 0.6 : cx; polyFloor([[[lx0, fz0 + 0.3], [lx1, fz0 + 0.3], [lx1, fz1 - 0.3], [lx0, fz1 - 0.3]]], TX.grassTex(), 0.0049, 1.6);
+    const lx0 = drive === 'left' ? cx : x0 - 0.6, lx1 = drive === 'left' ? x1 + 0.6 : cx; polyFloor([[[lx0, fz0 + 0.3], [lx1, fz0 + 0.3], [lx1, fz1 - 0.3], [lx0, fz1 - 0.3]]], TX.grassTex(), 0.011, 1.6);      // (well clear of the paving under it: no flicker from across the road)
     for (let i = 0; i < 4; i++) { const bx = lx0 + 0.6 + i * (lx1 - lx0 - 1.2) / 3, bz = (fz0 + fz1) / 2 + (i % 2 - 0.5) * 1.2, r = 0.35 + (i % 3) * 0.12; { const col = [0x2a5a24, 0x3a6a2a, 0x8a1a1a, 0xd8609a][(i + v) % 4]; if (LEAFY_HI) leafBush(k, bx, r * 0.9, bz, r * 1.05, { base: 0, h: r * 1.9, cols: [col, new THREE.Color(col).multiplyScalar(1.15).getHex(), new THREE.Color(col).multiplyScalar(0.85).getHex()] }); else windy({ sway: 0.025, flutter: 0.006, base: 0, h: r * 1.9 }, () => k.parts.push(part(new THREE.IcosahedronGeometry(r, 1), col, [bx, r * 0.9, bz]))); } k.blockers.push({ x0: bx - r, x1: bx + r, z0: bz - r, z1: bz + r, y1: r * 2 }); }
     if (carCol != null) car(k, drive === 'left' ? x0 + 1.6 : x1 - 1.6, (fz0 + fz1) / 2 + dir * 0.3, dir > 0 ? PI : 0, carCol, { kind: 'hatch', frost: false });
     return main; };

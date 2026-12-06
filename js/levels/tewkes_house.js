@@ -16,9 +16,18 @@ import { houseDoor } from './tewkes_open.js';
 
 // a big heavy door: Sandy Bay's SwingDoor with its own (slower) speed, and a blocker that's there while it's shut and gone once it's open
 export class HeavyDoor extends SwingDoor {
-  constructor(scene, o) { super(scene, o); this.speed = o.speed ?? 7; this.blk = o.blocker || null; this.sync(); }
-  update(dt) { if (!this.drag) { const d = this.target - this.angle; if (Math.abs(d) > 1e-4) { this.angle += d * Math.min(1, dt * this.speed); this.group.rotation.y = this.angle; } } this.sync(); }
-  sync() { if (!this.blk) return; const open = Math.abs(this.angle - this.closed) > 0.7; this.blk.y1 = open ? 0.001 : 2.0; this.blk.soft = open; this.blk.hard = !open; }
+  constructor(scene, o) { super(scene, o); this.speed = o.speed ?? 7; this.blk = o.blocker || null; this.cx = o.hinge[0] + Math.cos(o.closed) * o.w / 2; this.cz = o.hinge[2] - Math.sin(o.closed) * o.w / 2; this.sync(); }
+  update(dt) { this.live = true; if (!this.drag) { const d = this.target - this.angle; if (Math.abs(d) > 1e-4) { this.angle += d * Math.min(1, dt * this.speed); this.group.rotation.y = this.angle; } } this.sync();
+    // (shut, it opens for anyone of the family walking up to it, like the room doors: the walking map goes through it, so nobody's left stood at the glass)
+    if ((this.chk = (this.chk || 0) - dt) > 0) return; this.chk = 0.25;
+    if (Math.abs(this.target - this.closed) > 0.05 || this.drag) return;
+    const X = (typeof window !== 'undefined' && window.XM) || null; if (!X) return; const S = (X.room && X.room.scale) || 1, cx = this.cx * S, cz = this.cz * S;
+    for (const c of X.cast || []) { const r = c.rag && c.rag.root; if (r && c.active !== false && !c.down && (r.x - cx) * (r.x - cx) + (r.z - cz) * (r.z - cz) < 1.0) { this.target = this.openA; return; } } }
+  sync() { if (!this.blk) return; const open = Math.abs(this.angle - this.closed) > 0.7, b = this.blk; b.y1 = open ? 0.001 : 2.0; b.soft = open; b.hard = !open;
+    // (people are kept out of every blocker, soft or not: open, it's moved right out of the way, and put back when it shuts)
+    if (!this.live) return;      // (not while the house is still being built and scaled: from its first update on)
+    if (open && !this.away) { this.away = [b.x0, b.x1, b.z0, b.z1]; b.x0 = b.x1 = b.z0 = b.z1 = -9999; }
+    else if (!open && this.away) { [b.x0, b.x1, b.z0, b.z1] = this.away; this.away = null; } }
 }
 import { DECKH, CEIL, EAVE, WT, IT, W, LW, XU, XDK, XF, XKE, XHW, XB, XWC, XHE, E, ZPN, ZDN, ZN, ZDU, ZWC, ZS, ZB2, ZP, ZST, ZH, ZLF, ZF, D, WIN } from './tewkes_plan.js';
 
@@ -114,7 +123,7 @@ export function buildHouse(C) {
 
   // ======================================================== CEILINGS (smooth white), the loft hatch
   for (const [x0, z0, x1, z1] of [[XDK, ZN, XKE, ZS], [W, ZDU, XDK, ZS], [W, ZS, LW, ZST], [LW, ZS, XB, ZLF], [XKE, ZN, E, ZH], [XHW, ZH, E, ZF], [W, ZPN, XDK, ZDN]])
-    Q.add(ceilMat, x1 - x0, z1 - z0, (x0 + x1) / 2, CEIL, (z0 + z1) / 2, 0, PI / 2);
+    { Q.add(ceilMat, x1 - x0, z1 - z0, (x0 + x1) / 2, CEIL, (z0 + z1) / 2, 0, PI / 2); k.colliders.push({ min: new THREE.Vector3(x0, CEIL, z0), max: new THREE.Vector3(x1, CEIL + 0.3, z1) }); }      // (solid: nobody's flung up through it into the loft)
   { const lz = -1.2; k.box(0.7, 0.02, 0.6, 0.05, CEIL - 0.01, lz, WHITE); k.box(0.62, 0.012, 0.52, 0.05, CEIL - 0.025, lz, 0xfbfaf6); k.cyl(0.012, 0.012, 0.03, 0.3, CEIL - 0.04, lz, 0x9a9a9a, 6); }
 
   // ======================================================== THE DOORS
@@ -273,7 +282,8 @@ export function buildHouse(C) {
     for (const [x, z] of [[x0, ZDN], [x1, ZDN]]) k.box(0.14, TOP, 0.14, x, TOP / 2, z, WHITE, { collide: true, block: true });
     // the roof: hipped, polycarbonate panes between white glazing bars, a ridge with a finial at the garden end
     const polyMat = new THREE.MeshLambertMaterial({ map: TX.polyTex(), transparent: true, opacity: 0.7, side: THREE.DoubleSide, depthWrite: false });
-    const CR = hipRoof(Q, k, polyMat, { x0: x0 - 0.12, x1: x1 + 0.12, z0: ZDN - 0.12, z1: ZDU, y: TOP + 0.02, p: 0.42, ov: 0.12, axis: 'z', ends: { z1: 'open' }, edges: { x0: true, x1: true, z0: false, z1: false }, ridgeCol: WHITE, fascia: WHITE, tile: 1.2 });
+    k.colliders.push({ min: new THREE.Vector3(x0, TOP + 0.03, ZDN), max: new THREE.Vector3(x1, TOP + 0.33, ZDU) });      // (the roof stops anyone flung up at it)
+    const CR = hipRoof(Q, k, polyMat, { x0: x0 - 0.12, x1: x1 + 0.12, z0: ZDN - 0.12, z1: ZDU, y: TOP + 0.02, p: 0.42, ov: 0.12, axis: 'z', ends: { z1: 'open' }, edges: { x0: true, x1: true, z0: false, z1: false }, skip: { x1: [ZDN - 0.12, ZN + 0.1] }, ridgeCol: WHITE, fascia: WHITE, tile: 1.2 });      // (the garden side's gutter stops at the house: not on through the kitchen)
     const xm = (x0 + x1) / 2; k.cyl(0.03, 0.05, 0.4, xm, CR.top + 0.2, ZDN - 0.12 + (x1 - x0 + 0.24) / 2, WHITE, 8); k.parts.push(part(new THREE.SphereGeometry(0.05, 8, 6), WHITE, [xm, CR.top + 0.42, ZDN - 0.12 + (x1 - x0 + 0.24) / 2]));
     for (let i = 1; i < 5; i++) { const z = ZDN + (ZDU - ZDN) * i / 5, h = CR.height(xm, z); for (const s of [-1, 1]) stick(k, new THREE.Vector3(xm + s * ((x1 - x0) / 2 + 0.1), TOP + 0.04, z), new THREE.Vector3(xm, h + 0.02, z), 0.02, 0.02, WHITE, 4); }
     // the end against the house (the utility wall): filled in up to the roof, so there's no gap to the sky over the end wall
@@ -286,6 +296,7 @@ export function buildHouse(C) {
     const GD0 = ZPN + 0.07, GD1 = ZPN + 1.87;      // (Grandad's big door: the deck end of the clad wall, from the fence)
     for (const [axis, c, a0, a1] of [['z', XDK, GD1, ZDN - IT / 2], ['x', ZPN, W - 0.1, XDK + 0.1], ['z', W, ZPN, ZDN]]) { const len = a1 - a0, m = (a0 + a1) / 2;
       axis === 'x' ? k.texBox(len, H, 0.14, m, H / 2, c, CLAD, { tile: 0.8, collide: true, block: true }) : k.texBox(0.14, H, len, c, H / 2, m, CLAD, { tile: 0.8, collide: true, block: true }); }
+    k.texBox(0.14, 0.14, GD1 - GD0, XDK, H - 0.07, (GD0 + GD1) / 2, CLAD, { tile: 0.8 });      // (the clad header over Grandad's door: no strip of sky over it)
     k.box(XDK - W + 0.3, 0.12, ZDN - ZPN + 0.25, (W + XDK) / 2, H + 0.06, (ZPN + ZDN) / 2 - 0.05, 0x3a3a3c); k.box(XDK - W + 0.32, 0.16, 0.04, (W + XDK) / 2, H + 0.02, ZPN - 0.13, WHITE); k.box(0.04, 0.16, ZDN - ZPN + 0.25, XDK + 0.16, H + 0.02, (ZPN + ZDN) / 2, WHITE);
     k.box(XDK - W - 0.1, CEIL - H + 0.2, 0.12, (W + XDK) / 2, H - 0.06, ZDN, 0xf4f0e6);
     { const cx = (W + XDK) / 2, cz = (ZPN + ZDN) / 2; Q.add(new THREE.MeshBasicMaterial({ color: 0xdceaf6 }), 1.2, 0.7, cx, CEIL - 0.004, cz, 0, PI / 2); for (const [w, d, dx, dz] of [[1.3, 0.05, 0, 0.375], [1.3, 0.05, 0, -0.375], [0.05, 0.8, 0.625, 0], [0.05, 0.8, -0.625, 0]]) k.box(w, 0.06, d, cx + dx, CEIL - 0.03, cz + dz, WHITE);

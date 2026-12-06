@@ -79,10 +79,10 @@ export function buildGarden(C, H) {
   for (const z of [STEPS.z0 - 0.04, STEPS.z1 + 0.04]) { post(STEPS.x0, z); rail(STEPS.x0, z, DX1 - 0.05, z); }          // the railing down each side of the steps
   post(DX1 - 0.05, -15.72); rail(DX1 - 0.05, -15.72, DX1 - 0.05, GZ1);                                                   // ...and behind the swing seat
   // the steps' planters (zinc, tapered) with box cone topiary, the wrought-iron plant stand
-  for (const z of [STEPS.z0 + 0.26, STEPS.z1 - 0.26]) fixed('furniture', 'a zinc planter', 14, () => { const x = -0.12, y = DECKH / 3;      // (on the steps, not into the deck's edge)
+  for (const z of [STEPS.z0 + 0.19, STEPS.z1 - 0.19]) fixed('furniture', 'a zinc planter', 14, () => { const x = -0.12, y = DECKH / 3;      // (on the steps, not into the deck's edge)
     { const g = new THREE.CylinderGeometry(0.2, 0.14, 0.45, 4); g.rotateY(PI / 4); k.parts.push(part(g, 0x9aa2a6, [x, y + 0.225, z])); } k.cyl(0.18, 0.18, 0.02, x, y + 0.44, z, 0x3a2a1a, 4);   // ON the steps, either side
     for (let i = 0; i < 6; i++) { const t = i / 6, r = 0.2 * (1 - t) + 0.04; bush(x, y + 0.55 + t * 0.7, z, r, [0x1e4a1e, 0x2a5a24, 0x24521e], 14, 0.9); }
-    k.blockers.push({ x0: x - 0.2, x1: x + 0.2, z0: z - 0.2, z1: z + 0.2, y1: 1.3 }); });
+    k.blockers.push({ x0: x - 0.15, x1: x + 0.15, z0: z - 0.15, z1: z + 0.15, y1: 1.3 }); });      // (its own footprint, tucked to the sides: the way down the middle stays open for the family)
   fixed('furniture', 'the plant stand', 6, () => { const x = XDK + 0.35, z = -11.0; for (let i = 0; i < 3; i++) k.cyl(0.18 - i * 0.04, 0.18 - i * 0.04, 0.012, x, DECKH + 0.25 + i * 0.3, z, 0x1a1a1a, 12); for (let i = 0; i < 3; i++) stick(k, new THREE.Vector3(x + Math.cos(i * 2.1) * 0.18, DECKH, z + Math.sin(i * 2.1) * 0.18), new THREE.Vector3(x + Math.cos(i * 2.1) * 0.06, DECKH + 0.85, z + Math.sin(i * 2.1) * 0.06), 0.008, 0.008, 0x1a1a1a, 4);
     k.cyl(0.1, 0.07, 0.12, x, DECKH + 0.92, z, 0x3a3a3a, 10); bush(x, DECKH + 1.05, z, 0.12, [0x2a5a24, 0x3a6a2a], 10); k.blockers.push({ x0: x - 0.2, x1: x + 0.2, z0: z - 0.2, z1: z + 0.2, y1: 1.1 }); });
   // THE GARDEN SWING: a 3-seat swing hammock (a charcoal steel A-frame with curved legs and splayed feet, a flat grey canopy with a

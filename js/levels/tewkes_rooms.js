@@ -93,9 +93,9 @@ export function buildRooms(C, H) {
     // the family dogs, remembered: Max (the Masons' Shih Tzu) and Archie (the Cahalanes'), in little silver frames at either end
     // and Grandad (Robert Cook), in a wooden frame beside them: a gentle painted portrait, "Grandad · Robert Cook ❤"
     loose('picture', 'Grandad', 0.4, () => { const px = TVX + 0.2, pz = nZ + 0.2, fw = 0.2, fh = 0.25, ry = 0.08, fx = Math.sin(ry), fz = Math.cos(ry);
-      k.box(fw + 0.04, fh + 0.04, 0.018, px - fx * 0.004, Hs + 0.035 + fh / 2 + 0.02, pz - fz * 0.004, 0x6a4a2a, { rot: [-0.12, ry, 0] });
-      k.label('photo', fw, fh, [px + fx * 0.009, Hs + 0.035 + fh / 2 + 0.02, pz + fz * 0.009], [-0.12, ry, 0], { tex: PT.grandadPhotoTex ? PT.grandadPhotoTex() : TX.grandadFallbackTex() });
-      { const g = new THREE.BoxGeometry(0.02, fh * 0.7, 0.012); g.rotateX(0.35); k.parts.push(part(g, 0x6a4a2a, [px - fx * 0.07, Hs + 0.035 + fh * 0.33, pz - fz * 0.07], [0, ry, 0])); } });
+      k.box(fw + 0.04, fh + 0.04, 0.018, px - fx * 0.004, Hs + 0.019 + fh / 2 + 0.02, pz - fz * 0.004, 0x6a4a2a, { rot: [-0.12, ry, 0] });
+      k.label('photo', fw, fh, [px + fx * 0.009, Hs + 0.019 + fh / 2 + 0.02, pz + fz * 0.009], [-0.12, ry, 0], { tex: PT.grandadPhotoTex ? PT.grandadPhotoTex() : TX.grandadFallbackTex() });
+      { const g = new THREE.BoxGeometry(0.02, fh * 0.7, 0.012); g.rotateX(0.35); k.parts.push(part(g, 0x6a4a2a, [px - fx * 0.07, Hs + 0.019 + fh * 0.33, pz - fz * 0.07], [0, ry, 0])); } });
     for (const [dx, who, ry] of [[-0.56, 'max', 0.12], [0.56, 'archie', -0.12]]) loose('picture', who === 'max' ? 'Max' : 'Archie', 0.35, () => { const px = TVX + dx, pz = nZ + 0.16, fw = 0.256, fh = 0.2, fx = Math.sin(ry), fz = Math.cos(ry);
       k.box(fw + 0.035, fh + 0.035, 0.016, px - fx * 0.004, Hs + 0.035 + fh / 2 + 0.015, pz - fz * 0.004, 0xc8ccd2, { rot: [-0.12, ry, 0] });
       k.label('photo', fw, fh, [px + fx * 0.008, Hs + 0.035 + fh / 2 + 0.015, pz + fz * 0.008], [-0.12, ry, 0], { tex: dogPhotoTex(who) });
@@ -395,7 +395,7 @@ export function buildRooms(C, H) {
     // the bed: a black faux-leather headboard, a black divan, crisp white bedding, a grey throw, towels folded for the guests
     { const bz0 = z0, bz1 = z0 + 2.05, bw = 1.55; k.box(2.6, 0.01, 2.0, BX2, 0.012, bz1 - 0.6, 0xc8b8a0); k.box(2.5, 0.011, 1.9, BX2, 0.013, bz1 - 0.6, 0xd8ccb4); R(BX2 - bw / 2, bz0 + 0.06, BX2 + bw / 2, bz1, 0.3, 0.2, 0x1a1a1c, { collide: true }); R(BX2 - bw / 2 + 0.02, bz0 + 0.08, BX2 + bw / 2 - 0.02, bz1 - 0.02, 0.2, 0.45, 0xf4f2ee);
       R(BX2 - bw / 2 - 0.02, bz0 + 0.42, BX2 + bw / 2 + 0.02, bz1 + 0.02, 0.08, 0.56, 0xf8f8fa); for (const s2 of [-1, 1]) { R(BX2 + s2 * (bw / 2 + 0.01) - 0.012, bz0 + 0.42, BX2 + s2 * (bw / 2 + 0.01) + 0.012, bz1, 0.3, 0.44, 0xf8f8fa); k.box(0.55, 0.14, 0.36, BX2 + s2 * 0.32, 0.66, bz0 + 0.3, 0xffffff, { rot: [-0.3, 0, 0] }); }
-      R(BX2 - bw / 2 - 0.03, bz1 - 0.55, BX2 + bw / 2 + 0.03, bz1 - 0.1, 0.03, 0.615, 0x7a7c82); for (let i = 0; i < 3; i++) loose('soft', 'a folded towel', 0.4, () => k.box(0.36, 0.035, 0.26, BX2 - 0.2 + (i % 2) * 0.05, 0.645 + i * 0.035, bz1 - 0.75, [0xf4f4f0, 0xe8d8b8, 0xf4f4f0][i]));
+      R(BX2 - bw / 2 - 0.03, bz1 - 0.55, BX2 + bw / 2 + 0.03, bz1 - 0.1, 0.03, 0.615, 0x7a7c82); for (let i = 0; i < 3; i++) loose('soft', 'a folded towel', 0.4, () => k.box(0.36, 0.035, 0.26, BX2 - 0.2 + (i % 2) * 0.05, 0.6475 + i * 0.035, bz1 - 0.33, [0xf4f4f0, 0xe8d8b8, 0xf4f4f0][i]));
       k.box(bw + 0.22, 1.3, 0.13, BX2, 0.65 + 0.1, bz0 + 0.065, 0x1a1a1c); k.box(bw + 0.26, 0.08, 0.15, BX2, 1.42, bz0 + 0.075, 0x141416);      // the chunky faux-leather headboard, buttoned
       for (let i = 0; i < 7; i++) for (let j = 0; j < 3; j++) k.parts.push(part(sph(0.014, 6, 4), 0x0a0a0a, [BX2 - bw / 2 + 0.08 + i * (bw - 0.16) / 6 + (j % 2) * 0.1, 0.8 + j * 0.18, bz0 + 0.133]));
       k.blockers.push({ x0: BX2 - bw / 2 - 0.04, x1: BX2 + bw / 2 + 0.04, z0: bz0, z1: bz1 + 0.04, y1: 0.62 }); for (const s2 of [-1, 1]) k.seats.push({ x: BX2 + s2 * 0.35, z: bz1 - 0.2, yaw: 0, h: 0.62 });
@@ -435,7 +435,7 @@ export function buildRooms(C, H) {
       for (const [lx, lz] of [[-0.24, -0.15], [0.24, -0.15], [-0.24, 0.15], [0.24, 0.15]]) { F.cy(0.022, 0.016, 0.16, lx, 0.08, lz, OAKC, 8); F.ball(0.025, lx, 0.16, lz, OAKC); }
       F.r(0.6, 0.06, 0.38, 0, 0.2, 0, OAKC, 0.02); F.r(0.62, 0.22, 0.4, 0, 0.33, 0, FAB, 0.07); F.r(0.6, 0.04, 0.38, 0, 0.45, 0, shade_(FAB, 1.04), 0.03);
       for (let i = 0; i < 3; i++) for (let j = 0; j < 2; j++) F.ball(0.012, -0.18 + i * 0.18, 0.468, -0.08 + j * 0.16, shade_(FAB, 0.7));
-      F.block(0.62, 0.4, 0.47, { soft: true }); k.seats.push({ x: cx, z: cz, yaw: -PI / 2, h: 0.47 }); });
+      F.block(0.62, 0.4, 0.47, { soft: true }); });      // (not a seat for the family: the open front door stands a foot in front of it, so anyone sat there had their knees at the door)
       loose('object', "Nan's shoes", 0.6, () => { for (const dz of [-0.08, 0.08]) { const r = [0, dz * 2, 0], sx = Math.sin(dz * 2), cs = Math.cos(dz * 2), at = (lz) => [cx - 0.02 + sx * lz, cz + dz + cs * lz];
         k.box(0.09, 0.03, 0.26, cx - 0.02, 0.015, cz + dz, 0x1a0e08, { rot: r }); k.box(0.085, 0.05, 0.12, ...((p) => [p[0], 0.055, p[1]])(at(0.07)), 0x2a1a10, { rot: r }); k.box(0.08, 0.035, 0.1, ...((p) => [p[0], 0.045, p[1]])(at(-0.06)), 0x2a1a10, { rot: r }); k.box(0.07, 0.008, 0.06, ...((p) => [p[0], 0.072, p[1]])(at(-0.01)), 0x3a2414, { rot: r }); } });
       Q.add(new THREE.MeshLambertMaterial({ map: TX.mirrorTex() }), 0.42, 0.66, x1 - 0.012, 1.5, cz + 0.07, -PI / 2); k.box(0.02, 0.72, 0.48, x1 - 0.01, 1.5, cz + 0.07, 0xc9a24a); }
@@ -460,7 +460,7 @@ export function buildRooms(C, H) {
       for (const [y0, y1] of [[0.59, 1.37], [1.47, 2.25]]) doorRow(C.scene, out.doors = out.doors || [], 'z', x1 - 0.41, -1, za, z1, y0, y1, { n: 1, col: 0xd0b080, panel: 0xbc9a6a, knob: CHROME, name: 'the bathroom cabinet' }); }
     for (let i = 0; i < 5; i++) loose('object', ['the shampoo', 'the bubble bath', "Nan's Oil of Olay", 'the Radox', 'the Head & Shoulders'][i], 0.4, () => { const h = 0.12 + (i % 2) * 0.05, x = x1 - 0.3, z = z1 - 0.56 - i * 0.085,      // (in a row along the ledge, clear of the cabinet)
       c = [0xf4f4f0, 0x2a6ab8, 0xf0c8d8, 0xff8a1a, 0x2e7d32][i];
-      k.cyl(0.03, 0.035, h, x, 0.56 + h / 2, z, c, 10); k.cyl(0.018, 0.022, 0.03, x, 0.575 + h, z, i % 2 ? 0xf4f4f0 : 0x2a2a2a, 8); k.box(0.045, h * 0.5, 0.002, x, 0.56 + h * 0.45, z + 0.032, 0xfff8e8); });
+      k.cyl(0.03, 0.035, h, x, 0.571 + h / 2, z, c, 10); k.cyl(0.018, 0.022, 0.03, x, 0.586 + h, z, i % 2 ? 0xf4f4f0 : 0x2a2a2a, 8); k.box(0.045, h * 0.5, 0.002, x, 0.571 + h * 0.45, z + 0.032, 0xfff8e8); });      // (standing on the bath's white top, 0.571)
     // the toilet on the left by the door, the little curved basin, towels, the bath mat
     { const F = frame(k, x0 + 0.34, -0.62, PI / 2); F.cy(0.13, 0.11, 0.38, 0, 0.19, 0.05, 0xf8f8f6, 14); F.r(0.38, 0.06, 0.5, 0, 0.41, 0.05, 0xf8f8f6, 0.03); F.r(0.42, 0.36, 0.18, 0, 0.62, -0.25, 0xf8f8f6, 0.03); F.b(0.05, 0.02, 0.05, 0.12, 0.81, -0.25, CHROME); F.block(0.42, 0.7, 0.8, { soft: true }); }
     { const bxp = 2.5, bz = z0, top = 0.86, g = new THREE.CylinderGeometry(0.24, 0.2, 0.15, 24, 1, false, -PI / 2, PI); g.scale(1, 1, 1.15); k.parts.push(part(g, 0xfafafa, [bxp, top - 0.075, bz]));
@@ -541,7 +541,9 @@ export function buildRooms(C, H) {
       F.r(0.5, 0.08, 0.48, 0, 0.46, 0, 0x1a1a1c, 0.04); F.r(0.48, 0.6, 0.08, 0, 0.82, -0.24, 0x1a1a1c, 0.04, [-0.1, 0, 0]); for (const sx of [-1, 1]) F.b(0.05, 0.2, 0.3, sx * 0.25, 0.6, 0, 0x2a2a2a);
       F.block(0.6, 0.6, 1.1, { soft: true }); k.seats.push({ x: cx + Math.sin(-PI * 0.75) * 0.05, z: cz + Math.cos(-PI * 0.75) * 0.05, yaw: -PI * 0.75, h: 0.52 }); });
     // the bookcase by the door, the filing cabinet in the corner, the big bevelled mirror, his photo
-    { const xa = x1 - 0.34, za = -4.95, zb = -3.95; R(xa, za, x1, zb, 1.8, 0.9, DK, { block: true, collide: true }); for (let i = 0; i < 5; i++) { const y = 0.05 + i * 0.36; k.box(0.32, 0.025, zb - za - 0.04, xa + 0.16, y, (za + zb) / 2, 0x6a4628);
+    { const xa = x1 - 0.34, za = -4.85, zb = -3.85;      // (open-fronted: a back, two sides and a top, so his books show)
+      k.box(0.02, 1.8, zb - za, x1 - 0.01, 0.9, (za + zb) / 2, DK); for (const z of [za + 0.01, zb - 0.01]) k.box(0.34, 1.8, 0.02, xa + 0.17, 0.9, z, DK); k.box(0.34, 0.03, zb - za, xa + 0.17, 1.785, (za + zb) / 2, DK);
+      k.colliders.push({ min: new THREE.Vector3(xa, 0, za), max: new THREE.Vector3(x1, 1.8, zb) }); k.blockers.push({ x0: xa, x1, z0: za, z1: zb, y1: 1.8 }); for (let i = 0; i < 5; i++) { const y = 0.05 + i * 0.36; k.box(0.32, 0.025, zb - za - 0.04, xa + 0.16, y, (za + zb) / 2, 0x6a4628);
       if (i < 4) for (let j = 0; j < 14; j++) { const h = 0.22 + rnd() * 0.08; k.box(0.22, h, 0.05, xa + 0.13, y + 0.015 + h / 2, za + 0.06 + j * 0.065, [0x1e3a6a, 0x8a1a1a, 0x2a5a2a, 0xe8d8b0, 0x5a3a1a, 0x1a1a1a][(i * 3 + j) % 6]); } }
       k.label('ATLAS OF BRITAIN · DIY MANUAL (1978) · THE AA BOOK OF THE ROAD · WISDEN', 0.5, 0.06, [xa - 0.01, 1.72, (za + zb) / 2], [0, -PI / 2, 0], { bg: '#e8d8b0', fg: '#3a2a1a', border: null, size: 40 }); }
     R(x0, z1 - 0.5, x0 + 0.46, z1, 1.0, 0.5, 0x8a8c90, { block: true, collide: true }); for (let i = 0; i < 3; i++) { k.box(0.012, 0.28, 0.42, x0 + 0.466, 0.18 + i * 0.32, z1 - 0.25, 0x9a9ca0); k.box(0.015, 0.03, 0.12, x0 + 0.48, 0.28 + i * 0.32, z1 - 0.25, 0x5a5c60); }

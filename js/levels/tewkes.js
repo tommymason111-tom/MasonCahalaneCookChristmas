@@ -108,8 +108,8 @@ export function buildTewkesRoad(scene) {
     for (const d of [-1, 1]) { const off = d * (t / 2 + 0.01);
       if (axis === 'x') { k.box(0.07, h, 0.02, s0 - 0.035, h / 2, c + off, col); k.box(0.07, h, 0.02, s1 + 0.035, h / 2, c + off, col); k.box(s1 - s0 + 0.14, 0.07, 0.02, (s0 + s1) / 2, h + 0.035, c + off, col); }
       else { k.box(0.02, h, 0.07, c + off, h / 2, s0 - 0.035, col); k.box(0.02, h, 0.07, c + off, h / 2, s1 + 0.035, col); k.box(0.02, 0.07, s1 - s0 + 0.14, c + off, h + 0.035, (s0 + s1) / 2, col); } }
-    axis === 'x' ? k.box(s1 - s0, 0.02, t + 0.01, (s0 + s1) / 2, h + 0.01, c, col) : k.box(t + 0.01, 0.02, s1 - s0, c, h + 0.01, (s0 + s1) / 2, col);
-    for (const a of [s0 + 0.01, s1 - 0.01]) axis === 'x' ? k.box(0.02, h, t + 0.01, a, h / 2, c, col) : k.box(t + 0.01, h, 0.02, c, h / 2, a, col);
+    axis === 'x' ? k.box(s1 - s0, 0.02, t + 0.01, (s0 + s1) / 2, h + 0.008, c, col) : k.box(t + 0.01, 0.02, s1 - s0, c, h + 0.008, (s0 + s1) / 2, col);      // (2 mm proud of the wall's own faces: no flicker between them)
+    for (const a of [s0 + 0.008, s1 - 0.008]) axis === 'x' ? k.box(0.02, h, t + 0.01, a, h / 2, c, col) : k.box(t + 0.01, h, 0.02, c, h / 2, a, col);
   }
   // a sign on a wall face: axis = the wall's direction, f = its face, dir = the way the sign faces, a = along, y = up
   function wsign(axis, f, dir, a, y, w, h, text, opts = {}) {
@@ -341,7 +341,15 @@ export function buildTewkesRoad(scene) {
     for (const v of Object.values(room.kitchen)) sp(v);
     const fA = room.floorAt, iA = room.indoors, rA = room.inRoam; room.floorAt = (x, z) => fA(x / SC, z / SC); room.indoors = (x, z) => iA(x / SC, z / SC); room.inRoam = rA;      // (roamArea's rects are scaled already)
     for (const b of H.doorBlocks || []) sp(b);
-    room.nav = new NavGrid(room); room.blockers.push(...(H.doorBlocks || [])); const tsp = room.nav.sampleSpots(160).filter(q => room.inRoam(q.x, q.y)); room.tommySpots = (tsp.length >= 6 ? tsp : room.nav.sampleSpots(400).filter(q => room.inRoam(q.x, q.y))).slice(0, 40);
+    room.nav = new NavGrid(room);
+    // (the walking map's made again at the bigger scale, and its cells fall differently: anywhere that's now only reachable
+    // corner-to-corner (the walking map never cuts a corner) is closed off too, so nobody's sent somewhere they can't get to)
+    { const n = room.nav, seen = new Uint8Array(n.free.length), st = [n.nearestFree(room.start.x, room.start.z)]; seen[st[0]] = 1;
+      while (st.length) { const c = st.pop(), i = c % n.nx, j = Math.floor(c / n.nx); for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= n.nx || b >= n.nz) continue; const m = b * n.nx + a; if (n.free[m] && !seen[m]) { seen[m] = 1; st.push(m); } } }
+      let shut = 0; for (let m = 0; m < n.free.length; m++) if (n.free[m] && !seen[m]) { const c = n.center(m); room.blockers.push({ x0: c.x - 0.01, x1: c.x + 0.01, z0: c.y - 0.01, z1: c.y + 0.01, y1: 0.01, pocket: true, soft: true }); shut++; }
+      if (shut) room.nav = new NavGrid(room); room.navShut2 = shut; }
+    for (const z of Object.values(room.zones)) { const c = room.nav.nearestFree((z.x0 + z.x1) / 2, (z.z0 + z.z1) / 2); if (c >= 0) { const v = room.nav.center(c); z.spot = { x: v.x, z: v.y }; } }      // (where the dev panel's PLACES land you: the clear floor nearest each zone's middle, not in the dining table)
+    room.blockers.push(...(H.doorBlocks || [])); const tsp = room.nav.sampleSpots(160).filter(q => room.inRoam(q.x, q.y)); room.tommySpots = (tsp.length >= 6 ? tsp : room.nav.sampleSpots(400).filter(q => room.inRoam(q.x, q.y))).slice(0, 40);
     room.scale = SC; G.scale = SC; room.world = world; }
   // ---- ANCHORS for the little details (js/xmas/details*.js): named places, all in world coordinates (after the 1.1 scale)
   { const P = (x, y, z) => ({ x: x * SC, y, z: z * SC }), seg = (r) => ({ a: P(...r.a), b: P(...r.b), out: r.out ? { x: r.out[0], z: r.out[1] } : undefined }), wp = (o) => { o.updateWorldMatrix(true, false); return new THREE.Vector3().setFromMatrixPosition(o.matrixWorld); };

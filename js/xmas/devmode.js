@@ -67,7 +67,7 @@ export function startDev(XM) {
   // ---- the places: the house's own zones (their middles), plus where the game starts and the garden start
   const places = () => {
     const out = [], Z = room.zones || {};
-    for (const [k, z] of Object.entries(Z)) if (z && Number.isFinite(z.x0)) out.push([k, PLACE_NAMES[k] || ('📍 ' + k), (z.x0 + z.x1) / 2, (z.z0 + z.z1) / 2]);
+    for (const [k, z] of Object.entries(Z)) if (z && Number.isFinite(z.x0)) out.push([k, PLACE_NAMES[k] || ('📍 ' + k), z.spot ? z.spot.x : (z.x0 + z.x1) / 2, z.spot ? z.spot.z : (z.z0 + z.z1) / 2]);      // (a zone's spot, if the house gives one: Tewkes does)
     if (room.start) out.unshift(['start', '🎬 Where you start', room.start.x, room.start.z]);
     if (room.gardenStart) out.push(['gstart', '🚀 Fling start', room.gardenStart.x, room.gardenStart.z]);
     if (room.placeId === 'sandybay') out.push(['garage', '🚗 Sheds & Nan\'s car', Z.sheds ? (Z.sheds.x0 + Z.drive.x1) / 2 : -9.2, Z.sheds ? Z.sheds.z1 + 0.6 : -5.4], ['pebble', '🛣️ Pebble Road', 6, -23.3], ['sea', '🌊 The sea wall', 50.6, 0]);
