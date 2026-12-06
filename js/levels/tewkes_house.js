@@ -22,7 +22,8 @@ export class HeavyDoor extends SwingDoor {
     if ((this.chk = (this.chk || 0) - dt) > 0) return; this.chk = 0.25;
     if (Math.abs(this.target - this.closed) > 0.05 || this.drag) return;
     const X = (typeof window !== 'undefined' && window.XM) || null; if (!X) return; const S = (X.room && X.room.scale) || 1, cx = this.cx * S, cz = this.cz * S;
-    for (const c of X.cast || []) { const r = c.rag && c.rag.root; if (r && c.active !== false && !c.down && (r.x - cx) * (r.x - cx) + (r.z - cz) * (r.z - cz) < 1.0) { this.target = this.openA; return; } } }
+    for (const c of X.cast || []) { const r = c.rag && c.rag.root; if (r && c.active !== false && !c.down && (r.x - cx) * (r.x - cx) + (r.z - cz) * (r.z - cz) < 1.0) { this.target = this.openA; return; } }
+    const p = X.player && X.player.rig && X.player.rig.position; if (p && (p.x - cx) * (p.x - cx) + (p.z - cz) * (p.z - cz) < 0.3) this.target = this.openA; }      // (and for you, if you walk right into it)
   sync() { if (!this.blk) return; const open = Math.abs(this.angle - this.closed) > 0.7, b = this.blk; b.y1 = open ? 0.001 : 2.0; b.soft = open; b.hard = !open;
     // (people are kept out of every blocker, soft or not: open, it's moved right out of the way, and put back when it shuts)
     if (!this.live) return;      // (not while the house is still being built and scaled: from its first update on)
