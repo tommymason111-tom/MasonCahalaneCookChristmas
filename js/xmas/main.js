@@ -736,8 +736,11 @@ function unseen(x, z) { const cam = viewCam(); cam.updateMatrixWorld(); _pm.mult
   const y = room.floorAt ? room.floorAt(x, z) || 0 : 0; _sph.center.set(x, y + 0.9, z); _sph.radius = 1.1; cam.getWorldPosition(_cp);
   const d = Math.hypot(_cp.x - x, _cp.z - z); return d > 14 || (d > 2.5 && !_fr.intersectsSphere(_sph)); }
 function freeSpot() { const list = (SEL.mode === 'fling' ? spots0 : inside.length >= 4 ? inside : spots0).slice().sort(() => Math.random() - 0.5);
-  const clear = (s) => !cast.some(c => Math.hypot(c.rag.root.x - s.x, c.rag.root.z - s.y) < 0.8) && Math.hypot(player.head.x - s.x, player.head.z - s.y) > 1.5;
-  return list.find(s => clear(s) && unseen(s.x, s.y)) || list.find(s => unseen(s.x, s.y)) || list[0] || { x: room.start.x, y: room.start.z - 2 }; }
+  // (clear of everyone already in, and of the spots just given to the people still on their way in: two never arrive in one spot)
+  const clear = (s) => !cast.some(c => Math.hypot(c.rag.root.x - s.x, c.rag.root.z - s.y) < 0.8) && !spotsGiven.some(g => Math.hypot(g.x - s.x, g.y - s.y) < 0.8) && Math.hypot(player.head.x - s.x, player.head.z - s.y) > 1.5;
+  const s = list.find(s => clear(s) && unseen(s.x, s.y)) || list.find(clear) || list.find(s => unseen(s.x, s.y)) || list[0] || { x: room.start.x, y: room.start.z - 2 };
+  spotsGiven.push(s); if (spotsGiven.length > 12) spotsGiven.shift(); return s; }
+const spotsGiven = [];
 const stage = new THREE.Scene();
 // (the details, while they're being built: whatever a slice of building adds to the house waits off to the side, out of
 // sight, while its shaders are built (compileAsync), then goes in: so nothing new stops a frame to build its shaders)

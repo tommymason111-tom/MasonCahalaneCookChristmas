@@ -4,7 +4,7 @@
 // Tommy (tommy.js) and the squad (squad.js) build on this.
 import * as THREE from 'three';
 import { nearBlockers, NEAR_SAFE } from './perf.js';
-import { Ragdoll } from './ragdoll.js';
+import { Ragdoll, FLOOR } from './ragdoll.js';
 import { Gait, netFeet } from './gait.js';
 import { Motion, spring } from './motion.js';      // (the twelve principles' live layer: follow-through, anticipation, breathing, squash: motion.js)
 import { canvasTex, fitText, roundRect, blobTex } from './textures.js';
@@ -398,6 +398,20 @@ export class Character {
     r.pose.chest.setFromAxisAngle(_v.set(1, 0, 0), A.chest + (B.chest - A.chest) * e);
     r.pose.pelvis.identity(); r.bob = bobs[i] + (bobs[i + 1] - bobs[i]) * e; r.shiftZ = 0;
     this.headExtra = { yaw: 0, pitch: -0.2 * (1 - u) };
+    this.keepOffFloor();
+  }
+  // the key poses' hip drops are for a typical body: mid-blend a shin or a knee could be driven 10-30 cm under the floor
+  // (and the bodies drawn sunk into it), so lift the whole pose until its lowest point (a limb's end less its thickness,
+  // a box's lowest corner, a sphere's bottom) is on the floor
+  keepOffFloor() {
+    const r = this.rag, fk = r.computeFK(r._fk || (r._fk = r.list.map(() => ({ p: new THREE.Vector3(), q: new THREE.Quaternion() }))));
+    let lo = Infinity;
+    r.list.forEach((pt, i) => { const d = pt.def, o = fk[i];
+      if (d.sphere) lo = Math.min(lo, o.p.y - d.sphere);
+      else if (d.t) for (const e of [d.a, d.b]) lo = Math.min(lo, _v.copy(e).sub(d.center).applyQuaternion(o.q).y + o.p.y - d.t);
+      else { const h = d.half; for (let c = 0; c < 8; c++) lo = Math.min(lo, _v.set(c & 1 ? h[0] : -h[0], c & 2 ? h[1] : -h[1], c & 4 ? h[2] : -h[2]).applyQuaternion(o.q).y + o.p.y); } });
+    const f = FLOOR.at ? FLOOR.at(r.root.x, r.root.z) : 0;
+    if (lo < f) r.bob += f - lo;
   }
   // each character can override this for their own idle (flexing, filming, holding a pint...)
   personalityPose(t) {}

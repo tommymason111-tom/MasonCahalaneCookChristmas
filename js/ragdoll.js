@@ -238,7 +238,7 @@ export function partDefs(opts = {}) {
 }
 
 const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.Vector3(), _v2 = new THREE.Vector3();
-const _cv = new CANNON.Vec3(), _cv2 = new CANNON.Vec3();
+const _cv = new CANNON.Vec3(), _cv2 = new CANNON.Vec3(), _fl = new THREE.Vector3();
 const Y_AXIS = new THREE.Vector3(0, 1, 0);
 
 export class Ragdoll {
@@ -1579,6 +1579,12 @@ export class Ragdoll {
       const b = p.body;
       let P = fk[i].p, Q = fk[i].q;
       if (k < 1) { P = _v.copy(this._from[i].p).lerp(fk[i].p, k); Q = _q.copy(this._from[i].q).slerp(fk[i].q, k); }
+      // (blending out of a heap on the floor: a limb turning about its middle swings its end through the floor, so each part is
+      // kept on top of it)
+      if (k < 1) { const d = p.def, f = FLOOR.at ? FLOOR.at(P.x, P.z) : 0; let lo = Infinity;
+        if (d.sphere) lo = P.y - d.sphere;
+        else if (d.t) for (const e of [d.a, d.b]) lo = Math.min(lo, _fl.copy(e).sub(d.center).applyQuaternion(Q).y + P.y - d.t);
+        if (lo < f) P.y += f - lo; }
       // its speed is how far the ANIMATION moved it since last frame, never measured from where the body is now: the physics
       // step carries a moving body on past its spot, and measuring from there fed back on itself (an arm overshooting further
       // each frame, then swinging metres either side of the body; worst at a headset's 72/90 frames a second)
@@ -1607,6 +1613,10 @@ export class Ragdoll {
       if (sp > cap * cap) { const k = cap / Math.sqrt(sp); v.x *= k; v.y *= k; v.z *= k; }
       const f = FLOOR.at ? FLOOR.at(b.position.x, b.position.z) : 0, r = Math.min(0.12, p.radius || 0.08);
       if (b.position.y < f + r * 0.5 - 0.06 || b.position.y < -0.3) { b.position.y = Math.max(f, 0) + r; if (v.y < 0) v.y = 0; }
+      // (a hard landing: the contact lets a limb's end sink 5-10 cm into the floor for a frame or two; push it back up out of it)
+      else if (p.def.t || p.def.sphere) { const d = p.def; let lo = Infinity; _q2.set(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w);
+        if (d.sphere) lo = b.position.y - d.sphere; else for (const e of [d.a, d.b]) lo = Math.min(lo, _fl.copy(e).sub(d.center).applyQuaternion(_q2).y + b.position.y - d.t);
+        if (lo < f - 0.02) { b.position.y += f - 0.01 - lo; if (v.y < 0) v.y = 0; } }
     }
   }
   // ---- ragdoll mode: joint limits every substep, plus weak flailing muscles when held ----
