@@ -816,9 +816,12 @@ export class Ragdoll {
         //  into a ragged spike along the panel's edge with every step; the panel's edge comes away from the leg instead)
         const lLi = new Set(['lLegL', 'lLegR'].map(nm => this.defs.findIndex(d => d.name === nm))), kneeY = this.defs.find(d => d.name === 'lLegL').a.y;
         const isShin = (v) => { let w = 0; for (let j = 0; j < 4; j++) if (lLi.has(skinIndex[v * 4 + j])) w += skinWeight[v * 4 + j]; return w > 0.5; }, P = geo.attributes.position;
+        const dark = (v) => !!this._lum && this._lum(v) < 0.15;
         for (let f = 0; f < idx.length; f += 3) { const a = idx[f], b = idx[f + 1], c = idx[f + 2], ft = isFoot(a) || isFoot(b) || isFoot(c), dr = isDress(a) || isDress(b) || isDress(c);
           if (ft && dr) { cutN++; continue; }
-          if (dr && (isShin(a) || isShin(b) || isShin(c)) && Math.max(P.getY(a), P.getY(b), P.getY(c)) < kneeY) { cutN++; continue; }
+          // (but not the dress itself, by its colour: a patch of it the skinning gave the shin is the dress's again in rig.js,
+          //  and cut round it here it left holes in the dress that opened as she sat)
+          if (dr && (isShin(a) || isShin(b) || isShin(c)) && Math.max(P.getY(a), P.getY(b), P.getY(c)) < kneeY && !(dark(a) && dark(b) && dark(c))) { cutN++; continue; }
           keep.push(a, b, c); }
         if (cutN) geo.setIndex(keep); this.hemCut = cutN;
       }

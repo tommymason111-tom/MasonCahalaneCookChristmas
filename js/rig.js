@@ -157,7 +157,9 @@ export function measureHem(r, geo, SI, SW) {
   const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   for (let m = 0; m < K * (J + 1); m++) { const x = p[m * 3], y = p[m * 3 + 1], sL = ss(-1.3 * hx, 1.3 * hx, x), th = ss(kneeY - 0.04 * kH, kneeY + 0.04 * kH, y);
     w2.push([[uL, sL * th], [uR, (1 - sL) * th], [lL, sL * (1 - th)], [lR, (1 - sL) * (1 - th)]].filter(e => e[1] > 1e-3).flat()); }
-  return { K, J, ys, c: [pv.x, pv.z], p: Array.from(p), w, w2, near, legs: [uL, uR], caps, db };
+  // (and the four leg bones' lines as they are, for a tight dress kept off them: hemStep)
+  const segs = [uL, lL, uR, lR].map(i => ({ i, a: D[i].a.toArray(), b: D[i].b.toArray() }));
+  return { K, J, ys, c: [pv.x, pv.z], p: Array.from(p), w, w2, near, legs: [uL, uR], caps, segs, db };
 }
 
 // ---------------------------------------------------------------- the skin's weights onto the fine bones (once, cached)
@@ -289,7 +291,7 @@ export function refineSkin(r, geo, sk) {
     const out = [...acc].filter(e => e[1] > 1e-4).sort((a, b) => b[1] - a[1]).slice(0, 4); let s = 0; for (const e of out) s += e[1];
     for (let j = 0; j < 4; j++) { const e = out[j]; SI[o + j] = e ? e[0] : 0; SW[o + j] = e ? e[1] / s : 0; }
   }
-  if (spec.hem) try { spec.hipX = Math.abs(r.defs.find(d => d.name === 'uLegL').a.x); const out = hemSeams(geo, SI, SW, hemV, spec); r.hemSeamInfo = spec.hemSeamInfo || null; return out; } catch (e) { console.warn('hem seams', e); for (let i = 0; i < n; i++) if (hemV[i]) chainW(spec.hem, P.getX(i), P.getY(i), P.getZ(i), SI, SW, i * 4); }
+  if (spec.hem) try { spec.lum = r.skirtStiff != null && r._lum || null; spec.hipX = Math.abs(r.defs.find(d => d.name === 'uLegL').a.x); const out = hemSeams(geo, SI, SW, hemV, spec); r.hemSeamInfo = spec.hemSeamInfo || null; return out; } catch (e) { console.warn('hem seams', e); for (let i = 0; i < n; i++) if (hemV[i]) chainW(spec.hem, P.getX(i), P.getY(i), P.getZ(i), SI, SW, i * 4); }
   return { skinIndex: SI, skinWeight: SW };
 }
 
@@ -325,6 +327,13 @@ function hemSeams(geo, SI, SW, hemV, spec) {
   const zone = new Uint8Array(m), lab = new Uint8Array(m); let inner = 0;
   for (let i = 0; i < n; i++) { if (P.getY(i) < top) zone[wid[i]] = 1; if (hemV[i]) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i); if (Math.hypot(x - H.c[0], z - H.c[1]) < Math.min(INNER * Rat(x, y, z), 0.55 * spec.hipX)) { hemV[i] = 0; inner++; } else lab[wid[i]] = 1; } }
   for (let i = 0; i < n; i++) if (P.getY(i) >= top) zone[wid[i]] = 0;
+  // (a plain dark dress: which is dress and which is leg by its colour, not by how it was skinned: a patch of the dress lying
+  //  against the shin in the scan had gone with the shin, and sitting it sank into the leg and left a hole in the dress)
+  if (spec.lum) { const dk = new Float32Array(m), cnt = new Uint8Array(m), ft = /^(foot|ankle\d|toes)/;
+    for (let i = 0; i < n; i++) { const w = wid[i]; if (!zone[w]) continue; dk[w] += spec.lum(i) < 0.15 ? 1 : 0; cnt[w]++; }
+    for (let i = 0; i < n; i++) { const w = wid[i]; if (!zone[w] || !cnt[w] || ft.test(spec.names[SI[i * 4]] || '')) continue; const x = P.getX(i), y = P.getY(i), z = P.getZ(i);
+      if (Math.abs(x - H.c[0]) < 0.6 * spec.hipX && Math.hypot(x - H.c[0], z - H.c[1]) < INNER * Rat(x, y, z)) continue;      // (the sheet between the legs stays as it is)
+      const d = dk[w] / cnt[w] >= 0.5 ? 1 : 0; if (d !== lab[w]) { lab[w] = d; hemV[i] = d; spec.recol = (spec.recol || 0) + 1; } } }
   const I = idx.array, nT = I.length / 3, nb = Array.from({ length: m }, () => null);
   for (let f = 0; f < nT; f++) for (let e = 0; e < 3; e++) { const a = wid[I[f * 3 + e]], b = wid[I[f * 3 + (e + 1) % 3]]; if (a === b || !zone[a] || !zone[b]) continue; (nb[a] || (nb[a] = new Set())).add(b); (nb[b] || (nb[b] = new Set())).add(a); }
   // (islands: a point with most of its neighbours the other kind goes over, a few rounds)
@@ -369,7 +378,7 @@ function hemSeams(geo, SI, SW, hemV, spec) {
   if (extra.length) { for (const name of Object.keys(geo.attributes)) { const a = geo.attributes[name], sz = a.itemSize, arr = new a.array.constructor(N2 * sz); arr.set(a.array);
       extra.forEach(([x], j) => { for (let c = 0; c < sz; c++) arr[(n + j) * sz + c] = a.array[x * sz + c]; }); geo.setAttribute(name, new THREE.BufferAttribute(arr, sz, a.normalized)); }
     geo.setIndex(new THREE.BufferAttribute(N2 > 65535 ? newI : new Uint16Array(newI), 1)); }
-  spec.hemSeamInfo = { flips, split, copies: extra.length, inner };
+  spec.hemSeamInfo = { flips, split, copies: extra.length, inner, recol: spec.recol || 0 };
   return { skinIndex: SI2, skinWeight: SW2 };
 }
 
@@ -467,10 +476,16 @@ Rig.prototype.hemStep = function (dt, seen) {
   const X = C.x, PV = C.pv, T = C.t, pt = _v3;
   // (where the skinning carries each point: each bone that carries any of them as a matrix, once a frame, then blended)
   if (!C.ub) { C.ub = [...new Set(H.w.concat(H.w2 || []).flatMap(w => w.filter((_, q) => q % 2 === 0)))]; C.M = new Float64Array(C.ub.length * 12); C.slot = new Map(C.ub.map((b, i) => [b, i * 12])); C.wm = H.w.map(w => w.map((v, q) => q % 2 === 0 ? C.slot.get(v) : v)); C.wm2 = H.w2 ? H.w2.map(w => w.map((v, q) => q % 2 === 0 ? C.slot.get(v) : v)) : null;
+    if (this.r.skirtStiff != null && H.segs) { const nc = H.segs.length; C.d0 = new Float32Array(N * nc); C.sd = new Float32Array(N); C.seg = H.segs.map(() => [new THREE.Vector3(), new THREE.Vector3()]);
+      for (let m = 0; m < N; m++) { const x = H.p[m * 3], y = H.p[m * 3 + 1], z = H.p[m * 3 + 2]; C.sd[m] = Math.min(1, Math.max(0, (Math.abs(x) / Math.abs(this.r.defs[H.legs[0]].a.x) - 0.4) / 0.4));
+        H.segs.forEach((c, ci) => { const ax = c.b[0] - c.a[0], ay = c.b[1] - c.a[1], az = c.b[2] - c.a[2], t = Math.min(1, Math.max(0, ((x - c.a[0]) * ax + (y - c.a[1]) * ay + (z - c.a[2]) * az) / (ax * ax + ay * ay + az * az || 1)));
+          C.d0[m * nc + ci] = Math.hypot(x - c.a[0] - ax * t, y - c.a[1] - ay * t, z - c.a[2] - az * t); }); } }
     C.sit = new Float32Array(2); C.hx = Math.abs(this.r.defs[H.legs ? H.legs[0] : 0].a.x) || 0.1; C.ld = H.legs ? H.legs.map(i => { const d = this.r.defs[i]; return d.b.clone().sub(d.a).normalize(); }) : null; }
   // (how far each thigh is lifted from the hips: sitting, the dress goes with the legs instead (w2); walking, as it hangs)
   if (C.wm2) for (let s = 0; s < 2; s++) { _v.copy(C.ld[s]).applyQuaternion(this.Q[H.legs[s]]); _v2.set(0, -1, 0).applyQuaternion(this.Q[this.spec.pelvis]); const a = Math.acos(Math.max(-1, Math.min(1, _v.dot(_v2)))), t = Math.min(1, Math.max(0, (a - 0.8) / 0.5)); C.sit[s] = t * t * (3 - 2 * t); }
   const M = C.M, Q = this.Q, S = this.S, P = this.P, R = this.spec.rest;
+  H.caps.forEach((c, ci) => { const A = C.cap[ci][0], B = C.cap[ci][1]; this.D(c.i, pt.set(c.a[0], c.a[1], c.a[2]), A); this.D(c.i, pt.set(c.b[0], c.b[1], c.b[2]), B); });
+  if (C.seg) H.segs.forEach((c, ci) => { this.D(c.i, pt.set(c.a[0], c.a[1], c.a[2]), C.seg[ci][0]); this.D(c.i, pt.set(c.b[0], c.b[1], c.b[2]), C.seg[ci][1]); });
   for (let u = 0; u < C.ub.length; u++) { const b = C.ub[u], q = Q[b], sc = S[b], o = u * 12, x = q.x, y = q.y, z = q.z, w = q.w;
     const r00 = 1 - 2 * (y * y + z * z), r01 = 2 * (x * y - z * w), r02 = 2 * (x * z + y * w), r10 = 2 * (x * y + z * w), r11 = 1 - 2 * (x * x + z * z), r12 = 2 * (y * z - x * w), r20 = 2 * (x * z - y * w), r21 = 2 * (y * z + x * w), r22 = 1 - 2 * (x * x + y * y);
     M[o] = r00 * sc.x; M[o + 1] = r01 * sc.y; M[o + 2] = r02 * sc.z; M[o + 4] = r10 * sc.x; M[o + 5] = r11 * sc.y; M[o + 6] = r12 * sc.z; M[o + 8] = r20 * sc.x; M[o + 9] = r21 * sc.y; M[o + 10] = r22 * sc.z;
@@ -480,13 +495,20 @@ Rig.prototype.hemStep = function (dt, seen) {
     if (C.wm2 && m % J1 && (C.sit[0] > 0 || C.sit[1] > 0)) { const sL = Math.min(1, Math.max(0, (px / C.hx + 1.3) / 2.6)), f = sL * C.sit[0] + (1 - sL) * C.sit[1];
       if (f > 0) { const w2 = C.wm2[m]; let ux = 0, uy = 0, uz = 0; for (let q = 0; q < w2.length; q += 2) { const o = w2[q], k = w2[q + 1]; ux += k * (M[o] * px + M[o + 1] * py + M[o + 2] * pz + M[o + 3]); uy += k * (M[o + 4] * px + M[o + 5] * py + M[o + 6] * pz + M[o + 7]); uz += k * (M[o + 8] * px + M[o + 9] * py + M[o + 10] * pz + M[o + 11]); }
         tx += (ux - tx) * f; ty += (uy - ty) * f; tz += (uz - tz) * f; } }
+    // (a tight dress (skirtStiff), sitting: never nearer a leg than it hangs off it standing, and a little more, so a knee or a
+    //  calf bent up under it can't come through between the chains. Walking it hangs as before. Only the dress round each leg's own side: between the
+    //  legs and behind them it was pushed both ways at once; and a full skirt stands off the legs anyway)
+    if (C.d0 && m % J1) { const sd = C.sd[m], fs = C.wm2 ? Math.min(1, 2 * ((Math.min(1, Math.max(0, (px / C.hx + 1.3) / 2.6))) * C.sit[0] + (1 - Math.min(1, Math.max(0, (px / C.hx + 1.3) / 2.6))) * C.sit[1])) : 0;
+      if (sd * fs > 0) for (let ci = 0; ci < H.segs.length; ci++) { if ((H.segs[ci].a[0] > 0) !== (px > 0)) continue; const A = C.seg[ci][0], B = C.seg[ci][1], r = (C.d0[m * H.segs.length + ci] + SITOFF * kH) * sd * fs;
+        const ax = B.x - A.x, ay = B.y - A.y, az = B.z - A.z, t = Math.min(1, Math.max(0, ((tx - A.x) * ax + (ty - A.y) * ay + (tz - A.z) * az) / (ax * ax + ay * ay + az * az || 1)));
+        const dx = tx - (A.x + ax * t), dy = ty - (A.y + ay * t), dz = tz - (A.z + az * t), d = Math.hypot(dx, dy, dz);
+        if (d < r && d > 1e-6) { const k = r / d; tx = A.x + ax * t + dx * k; ty = A.y + ay * t + dy * k; tz = A.z + az * t + dz * k; } } }
     T[m * 3] = tx; T[m * 3 + 1] = ty; T[m * 3 + 2] = tz; }
   const h = Math.min(dt, 1 / 20);
   let snap = !seen || !C.live || !(h > 0);
   if (!snap) for (let m = 0; m < N; m += J1) if (Math.abs(T[m * 3] - X[m * 3]) + Math.abs(T[m * 3 + 2] - X[m * 3 + 2]) > 0.4) { snap = true; break; }      // (a jump: a teleport, sat down from across the room)
   if (snap) { X.set(T); PV.set(T); C.pt.set(T); C.live = seen; }
   else {
-    H.caps.forEach((c, ci) => { const A = C.cap[ci][0], B = C.cap[ci][1]; this.D(c.i, pt.set(c.a[0], c.a[1], c.a[2]), A); this.D(c.i, pt.set(c.b[0], c.b[1], c.b[2]), B); });
     const drag = Math.exp(-2.5 * h), lim = 0.07 * kH, vmax = 1.2 * h, PT = C.pt;
     for (let m = 0; m < N; m++) { const j = m % J1, o = m * 3;
       if (!j) { X[o] = T[o]; X[o + 1] = T[o + 1]; X[o + 2] = T[o + 2]; PV[o] = T[o]; PV[o + 1] = T[o + 1]; PV[o + 2] = T[o + 2]; continue; }
@@ -535,7 +557,7 @@ Rig.prototype.hemStep = function (dt, seen) {
     _v2.set(T[b * 3] - T[a * 3], T[b * 3 + 1] - T[a * 3 + 1], T[b * 3 + 2] - T[a * 3 + 2]).normalize();
     _q.setFromUnitVectors(_v, _v2); if (!j) _q.slerp(_qI, 0.5); C.q[m].copy(_q).multiply(Qd); }
 };
-const _qI = new THREE.Quaternion(), RINGMAX = 1.3;
+const _qI = new THREE.Quaternion(), RINGMAX = 1.3, SITOFF = 0.015;
 // the twist of q about the axis ax (a unit vector), as a quaternion / an angle
 function twistOf(q, ax, out) { const d = q.x * ax.x + q.y * ax.y + q.z * ax.z; out.set(ax.x * d, ax.y * d, ax.z * d, q.w); const l = out.length(); return l < 1e-6 ? out.set(0, 0, 0, 1) : out.set(out.x / l, out.y / l, out.z / l, out.w / l); }
 function twistAngle(q, ax) { let d = q.x * ax.x + q.y * ax.y + q.z * ax.z, w = q.w; if (w < 0) { d = -d; w = -w; } return 2 * Math.atan2(d, w); }
