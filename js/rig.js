@@ -303,8 +303,13 @@ export function eyeShapes(r, E, ov) {
     const avg = (A) => { if (A.length < 8) return null; A.sort((a, b) => L(a) - L(b)); const B = A.slice(Math.floor(A.length * 0.25), Math.floor(A.length * 0.75)); const c = [0, 0, 0]; for (const o of B) for (let k = 0; k < 3; k++) c[k] += col[o * 3 + k] / B.length; return c; };
     let cc = cols.map(avg); const ref = (() => { const c = [0, 0, 0]; for (const o of mid) for (let k = 0; k < 3; k++) c[k] += col[o * 3 + k] / mid.length; return c; })(); cc = cc.map(c => c || cc[1] || ref); if (!mid.length) { out[key] = null; continue; }
     const mean = [0, 1, 2].map(k => (cc[0][k] + cc[1][k] + cc[2][k]) / 3); cc = cc.map(c => c.map((v, k) => v * 0.7 + mean[k] * 0.3));      // (each end drawn a little towards the middle: smooth across)
+    // (and no lighter than the skin right round the opening: where the scan's shading darkens the socket (Michael), a lid in
+    //  the brow's lighter colour read as a pale almond. The ring just outside the shape, all the way round)
+    const rim = []; for (let py = 0; py < H; py++) for (let qx = 0; qx < W; qx++) { const o = py * W + qx; if (!has[o] || ey[o] > 0.3) continue; const X = dx(qx) - cxm, Y = dy(py) - cym, u = (X * cs + Y * sn) / hw, v = -X * sn + Y * cs, rr = Math.hypot(u, v / (v > 0 ? hu : hl)); if (rr > 1.12 && rr < 1.6) rim.push(o); }
+    const rc = avg(rim), lum3 = (c) => 0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2], rk = rc ? (lum3(cc[0]) + lum3(cc[1]) + lum3(cc[2])) / 3 / Math.max(0.02, lum3(rc)) : 1;
+    if (rk > 1.03) { const f = 1.03 / rk; cc = cc.map(c => c.map((v, k) => (v * 0.75 + rc[k] * rk * 0.25) * f)); }
     const zs = []; for (let py = 0; py < H; py++) for (let qx = 0; qx < W; qx++) { const o = py * W + qx; if (has[o] && Math.abs(dx(qx) - cxm) < 0.7 * hw && Math.abs(dy(py) - cym) < hl) zs.push(zb[o]); } zs.sort((a, b) => a - b);
-    out[key] = { c: [e.x + cxm, e.y + cym], hw, tilt, hu, hl, z: zs.length ? zs[zs.length >> 1] : e.z, cols: cc.map(c => new THREE.Color().setRGB(c[0] * 0.97, c[1] * 0.96, c[2] * 0.96, THREE.SRGBColorSpace)), why: sh.why }; }
+    out[key] = { c: [e.x + cxm, e.y + cym], hw, tilt, hu, hl, z: zs.length ? zs[zs.length >> 1] : e.z, cols: cc.map(c => new THREE.Color().setRGB(c[0] * 0.97, c[1] * 0.96, c[2] * 0.96, THREE.SRGBColorSpace)), why: sh.why, rk }; }
   return out;
 }
 function lidsFor(r) {

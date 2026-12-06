@@ -224,18 +224,19 @@ export function handWeights(geo, list, cut, ax, kH, B, si, sw) {
   //  web with a step from all of it to under half, and its swing across the palm (handAxes.thumb.sw) stretched the skin
   //  over that step up to six times its length; spread over the skin there, the swing bends it smoothly)
   const TW = new Float32Array(list.length);
-  if (T) { const seg = T.k.distanceTo(T.c), zone = new Uint8Array(list.length);
+  if (T) { const seg = T.k.distanceTo(T.c), zone = new Uint8Array(list.length), zf = new Float32Array(list.length);
     for (let q = 0; q < list.length; q++) { v.fromBufferAttribute(pos, list[q]); const lb = cut.label[q], s = v.clone().sub(T.c).dot(T.dir), r = v.distanceTo(T.c.clone().addScaledVector(T.dir, Math.max(0, s)));
       TW[q] = lb === 4 ? 1 : lb < 0 ? 0.85 * (1 - sstep(0.012 * kH, 0.03 * kH, r)) * sstep(0.1 * seg, 0.6 * seg, s) : 0;
-      if (s < seg + 0.012 * kH && r < 0.04 * kH && lb !== 0 && lb !== 1) zone[q] = 1; }
+      if (s < seg + 0.026 * kH && r < 0.04 * kH && lb !== 0 && lb !== 1) { zone[q] = 1; zf[q] = 1 - sstep(seg + 0.006 * kH, seg + 0.026 * kH, s); } }
     const idx = geo.index && geo.index.array;
     if (idx) { const W = weldIds(pos), qOf = new Map(); list.forEach((i, q) => { const w = W.id[i]; if (!qOf.has(w)) qOf.set(w, []); qOf.get(w).push(q); });
       const nb = new Map(), link = (a, b) => { (nb.get(a) || nb.set(a, new Set()).get(a)).add(b); };
       const inL = new Set(list.map(i => W.id[i]));
       for (let f = 0; f < idx.length; f += 3) for (let k = 0; k < 3; k++) { const a = W.id[idx[f + k]], b = W.id[idx[f + (k + 1) % 3]]; if (a !== b && inL.has(a) && inL.has(b)) { link(a, b); link(b, a); } }
       const ws = [...qOf.keys()].filter(w => qOf.get(w).some(q => zone[q])), val = new Map(); for (const [w, qs] of qOf) val.set(w, Math.max(...qs.map(q => TW[q])));
+      const v0 = new Map(val);
       for (let it = 0; it < 14; it++) { const nx = new Map(); for (const w of ws) { const N = nb.get(w); if (!N || !N.size) continue; let t = 0; for (const b of N) t += val.get(b) ?? 0; nx.set(w, 0.5 * val.get(w) + 0.5 * t / N.size); } for (const [w, x] of nx) val.set(w, x); }
-      for (const w of ws) for (const q of qOf.get(w)) TW[q] = val.get(w); } }
+      for (const w of ws) for (const q of qOf.get(w)) { const k = Math.max(...qOf.get(w).map(q2 => zf[q2])); TW[q] = v0.get(w) + (val.get(w) - v0.get(w)) * k; } } }      // (past the knuckle, back to its own share bit by bit: no step where the smoothing ends)
   for (let q = 0; q < list.length; q++) {
     const i = list[q]; v.fromBufferAttribute(pos, i); ent.clear(); const lb = cut.label[q];
     let tw = 0;

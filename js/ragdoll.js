@@ -515,8 +515,22 @@ export class Ragdoll {
     this.paintBB = { min: bb.min.y, h: hgt };
     mat.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, paint);
-      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vBindY; varying vec3 vBindP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBindY = position.y; vBindP = position;');
-      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vBindY; varying vec3 vBindP; uniform float uOrange, uHair, uHairY, uCoat, uBlink; uniform vec3 uHairCol, uCoatCol, uEyeL, uEyeR, uLidCol; uniform vec2 uCoatY, uEyeSz; uniform vec4 uEyeA0, uEyeA1, uEyeB0, uEyeB1; uniform vec3 uLidCs[6];')
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying float vBindY; varying vec3 vBindP;')
+        // (a closing lid's own normal, rounded over the eye like a lid over an eyeball, so it lights as smooth skin, not with the
+        //  scan's sculpted fold through it: in the scan's frame, carried through the skinning like the normal itself)
+        .replace('#include <common>', '#include <common>\nuniform vec4 uEyeA0, uEyeA1, uEyeB0, uEyeB1; varying vec3 vLidN;')
+        .replace('#include <defaultnormal_vertex>', `#include <defaultnormal_vertex>
+        { bool e0 = abs(position.x - uEyeA0.x) < abs(position.x - uEyeA1.x); vec4 EA = e0 ? uEyeA0 : uEyeA1, EB = e0 ? uEyeB0 : uEyeB1;
+          vec3 ln = normalize(vec3(0.55 * (position.x - EA.x), 0.75 * (position.y - EA.y), position.z - EB.z + 0.013));
+          #ifdef USE_SKINNING
+          ln = (skinMatrix * vec4(ln, 0.0)).xyz;
+          #endif
+          vLidN = normalMatrix * ln;
+          #ifdef FLIP_SIDED
+          vLidN = -vLidN;
+          #endif
+        }`).replace('#include <begin_vertex>', '#include <begin_vertex>\nvBindY = position.y; vBindP = position;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vBindY; varying vec3 vBindP; uniform float uOrange, uHair, uHairY, uCoat, uBlink; uniform vec3 uHairCol, uCoatCol, uEyeL, uEyeR, uLidCol; uniform vec2 uCoatY, uEyeSz; uniform vec4 uEyeA0, uEyeA1, uEyeB0, uEyeB1; uniform vec3 uLidCs[6]; varying vec3 vLidN;')
         .replace('#include <map_fragment>', `#include <map_fragment>
         // A BLINK: the upper lid comes down over the painted eye (nothing when open). The lid follows the eye's own opening
         // (rig.js eyeShapes: its corners, its slope, the curve of its top and bottom lines, an almond), from just over the top
@@ -527,9 +541,11 @@ export class Ragdoll {
           vec2 p = vBindP.xy - EA.xy; float cs = cos(EA.w), sn = sin(EA.w), x = (p.x * cs + p.y * sn) / EA.z, y = -p.x * sn + p.y * cs;
           float ax = abs(x), w = max(0.0, 1.0 - x * x), up = EB.x * pow(w, 0.7), lo = -EB.y * pow(w, 0.85);
           float shut = lo + 0.18 * EB.y * w;      // (closed, the lid's edge lies a little over the bottom line, curving down with it)
-          float edge = mix(up + 0.0004, shut, uBlink), top = up + 0.3 * EB.x + 0.0008, sf = 0.00035 + 0.0002 * (1.0 - w);
+          float edge = mix(up + 0.0004, shut, uBlink), top = up + (0.3 + 0.35 * uBlink) * EB.x + 0.0008 + 0.0006 * uBlink, sf = 0.00035 + 0.0002 * (1.0 - w);
+          // (closing, the lid covers further up too: the lashes and the dark line along the top of the opening come down with it,
+          //  instead of staying above a pale lid)
           float zk = 1.0 - smoothstep(0.012, 0.02, abs(vBindP.z - EB.z)), side = 1.0 - smoothstep(0.84, 1.05, ax);
-          float lidA = smoothstep(edge - sf, edge + sf, y) * (1.0 - smoothstep(up + 0.0002, top + 0.0012, y));
+          float lidA = smoothstep(edge - sf, edge + sf, y) * (1.0 - smoothstep(up + 0.0002 + 0.001 * uBlink, top + 0.0012, y));
           lidK = lidA * side * zk;
           // (its colour: the skin above the eye, across it from one corner to the other)
           int i0 = e0 ? 0 : 3; vec3 c0 = uLidCs[i0], c1 = uLidCs[i0 + 1], c2 = uLidCs[i0 + 2];
@@ -556,6 +572,7 @@ export class Ragdoll {
           c = mix(c, uHairCol * (0.75 + lum * 2.0), hair);
           c = mix(c, uCoatCol * (0.7 + lum * 0.8), coat);
           diffuseColor.rgb = c; }`)
+        .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n        normal = normalize(mix(normal, normalize(vLidN) * faceDirection, 0.85 * lidK));')      // (the lid: its own rounded normal, above)
         .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n        totalEmissiveRadiance = mix(totalEmissiveRadiance, emissive * lidC, lidK);\n        totalEmissiveRadiance = mix(totalEmissiveRadiance, diffuseColor.rgb * 0.3, clamp(uOrange + uHair + uCoat, 0.0, 1.0));');
     };
 

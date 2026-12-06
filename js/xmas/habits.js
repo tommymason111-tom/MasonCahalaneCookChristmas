@@ -237,6 +237,7 @@ export function npcGripFor(mesh, kind) {
           const [br, y0, y1, gr, y2, ys] = GLASS, cyl = (x, y, z, r, a, b) => { const dr = Math.hypot(x, z) - r, dy = Math.max(a - y, y - b); return Math.hypot(Math.max(dr, 0), Math.max(dy, 0)) + Math.min(Math.max(dr, dy), 0); };
           mesh.userData.sdf = (x, y, z) => Math.min(cyl(x, y, z, br, y0 - 0.002, y0 + 0.002), cyl(x, y, z, 0.004, y0, y1), cyl(x, y, z, gr, y1, y2));
           fist(V(0, -1, 0), V(0, 0, 1), V(0, ys, 0), 0.003, POSES.stem); }
+        else if (ft === 'bat') fist(V(0, -1, 0), V(0, 0, 1), V(0, -0.1, 0), 0.012, POSES.handle);      // (a table tennis bat: round its handle, the blade up past the thumb, not round the middle of its box)
         else if (ft === 'turkeyleg') { fist(V(-1, 0, 0), V(0, 1, 0), V(-0.065, 0, 0), 0.011, POSES.handle); up = V(1, 0, 0); }      // (by its bone, the meat up)
         else if (g.type === 'wrap') fist(U.clone().negate(), shortH, C, cl(footMin / 2, 0.012, 0.045), POSES.wrap);
         else if (g.type === 'palm' || g.type === 'hold') fist(longH, U, C, cl(Math.min(footMin, height) / 2, 0.01, 0.035), POSES.wrap);
@@ -670,4 +671,3 @@ export class Habits {
     else if (c.crouchK && !(c.stoopK > 0)) c.crouchK = 0;
   }
 }
-export const _fitGen = fitGen, _handData = handData, _curlHand = curlHand, _subLists = subLists, _thumbMeet = thumbMeet;      // (for the tests)
