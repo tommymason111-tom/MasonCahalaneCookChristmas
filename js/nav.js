@@ -105,11 +105,13 @@ export class NavGrid {
     { const tk = this.idx(x1, z1); if (tk >= 0 && this.free[tk]) out[out.length - 1] = new THREE.Vector2(x1, z1); }   // (a goal inside furniture: stop at the nearest free spot instead)
     return out;
   }
+  // a straight line is only "clear" if a body's width either side of it is too: the line alone let a route graze a lamp
+  // post or a door's corner closer than a body (0.22 m) fits, and whoever walked it was held on the corner till they gave up
   clear(a, b) {
     const d = a.distanceTo(b), steps = Math.ceil(d / (this.cell * 0.5));
     for (let s = 1; s < steps; s++) {
-      const t = s / steps, k = this.idx(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t);
-      if (k < 0 || !this.free[k]) return false;
+      const t = s / steps, x = a.x + (b.x - a.x) * t, z = a.y + (b.y - a.y) * t;
+      for (let dz = -0.1; dz < 0.15; dz += 0.1) for (let dx = -0.1; dx < 0.15; dx += 0.1) { const k = this.idx(x + dx, z + dz); if (k < 0 || !this.free[k]) return false; }
     }
     return true;
   }

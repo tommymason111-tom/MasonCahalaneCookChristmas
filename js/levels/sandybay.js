@@ -1261,14 +1261,6 @@ export function buildSandyBay(scene, sel = {}) {
       return [...inside, ...base(n, minGap).filter(p => !inLiving(p.x, p.y))].slice(0, Math.max(n, inside.length));
     };
     room.tommySpots = nav.sampleSpots(30); }
-  // a straight line between waypoints is only "clear" if a body's width either side of it is too: the grid's own test
-  // checked the line alone, so a route could graze a lamp post or a door's corner closer than a body (0.22 m) fits, and
-  // whoever walked it was held on the corner till they gave up (Michael stood by the front garden's lamp post for good)
-  { const nav = room.nav, ok = (x, z) => { const q = nav.idx(x, z); return q >= 0 && nav.free[q]; };
-    nav.clear = (a, b) => { const d = a.distanceTo(b), steps = Math.ceil(d / (nav.cell * 0.5));
-      for (let s = 1; s < steps; s++) { const t = s / steps, x = a.x + (b.x - a.x) * t, z = a.y + (b.y - a.y) * t;
-        for (let dz = -0.1; dz < 0.15; dz += 0.1) for (let dx = -0.1; dx < 0.15; dx += 0.1) if (!ok(x + dx, z + dz)) return false; }
-      return true; }; }
   // a low winter sun with soft shadows over Nan's end of the street; a light haze out to the estuary
   room.shadows = true;
   const sun = room.sun; sun.castShadow = true;

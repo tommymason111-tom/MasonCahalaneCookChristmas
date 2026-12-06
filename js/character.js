@@ -526,6 +526,7 @@ export class Character {
         _v2.set(this.moveTarget.x - pos.x, 0, this.moveTarget.y - pos.z);
         const d = _v2.length();
         if (d < 0.15 && this.path && this.path.length) { this.moveTarget = this.path.shift(); break; }   // next waypoint
+        if (d < 1.6 && !this.spreadDone && !(this.path && this.path.length) && this.t > (this.spreadT || 0)) { this.spreadT = this.t + 0.25; this.spreadOut(); }
         if (d < 0.15 || this.stateT > (this.walkLimit || 8) || (this.walkT || 0) > 45) {      /* (walkT: the whole walk, however often it was re-aimed) */ this.stopV = this.curSp || 0; this.stopAt = this.t; this.curSp = 0; this.walkDirYaw = null; this.state = this.afterWalk || 'idle'; this.afterWalk = null; this.stateT = 0; this.nextMove = 8 + Math.random() * 8; break; }
         // not getting anywhere (caught on a corner, a shelf, someone else)? find a new way round, and if that fails too, stop
         this.walkT = (this.walkT || 0) + dt;                                              // (keeps counting even when someone keeps re-aiming the walk)
@@ -766,6 +767,23 @@ export class Character {
   // centimetres go in one step; true once they're there. (Every mode used to put them straight back the moment they were
   // up: a knocked-over squad member got up and vanished back into their chair, metres away.) Only if three walks there in
   // a row get nowhere is it the instant way, so nobody's stuck for ever
+  // nearly there and someone's already stood on the spot (the whole family sent to one place): take the nearest free spot
+  // round it instead (open floor, in sight of the spot, nobody stood there or heading there), so they gather round it
+  // rather than queueing in the doorway pushing at whoever's in it. Not for a seat, a hug or a chat: those spots are exact
+  spreadOut() {
+    const nav = this.room.nav, g = this.walkGoal, L = this.life; if (!nav || !g || this.afterWalk || (L && !['none', 'wander', 'follow', 'start'].includes(L.k))) { this.spreadDone = true; return; }
+    const others = [...Character.ALL].filter(o => o !== this && !o.down && o.rag.mesh), taken = (x, z, r) => others.some(o => Math.hypot(o.pos.x - x, o.pos.z - z) < r || (o.state === 'walk' && o.walkGoal && Math.hypot(o.walkGoal.x - x, o.walkGoal.z - z) < r));
+    if (!others.some(o => o.state !== 'walk' && Math.hypot(o.pos.x - g.x, o.pos.z - g.z) < 0.55)) return;
+    this.spreadDone = true;
+    const pos = this.pos, at = new THREE.Vector2(g.x, g.z), c = new THREE.Vector2(); let best = null, bd = Infinity;
+    for (const rr of [0.65, 1.1, 1.55, 2]) { for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2 + rr; c.set(g.x + Math.cos(a) * rr, g.z + Math.sin(a) * rr);
+        const q = nav.idx(c.x, c.y); if (q < 0 || !nav.free[q] || !nav.clear(at, c) || taken(c.x, c.y, 0.6)) continue;
+        const dd = Math.hypot(c.x - pos.x, c.y - pos.z) + rr * 0.5; if (dd < bd) { bd = dd; best = c.clone(); } }
+      if (best) break; }
+    if (!best) return;
+    this.walkGoal = { x: best.x, z: best.y }; this.moveTarget = best; this.path = nav.clear(new THREE.Vector2(pos.x, pos.z), best) ? null : nav.path(pos.x, pos.z, best.x, best.y);
+    if (this.path && this.path.length) this.moveTarget = this.path.shift(); else this.path = null;
+  }
   backTo(x, z, yaw, sit = false) {
     if (this.glide) return false;
     const rt = this.rag.root, d = Math.hypot(rt.x - x, rt.z - z);
@@ -782,7 +800,7 @@ export class Character {
     this.path = nav && !this.pathLater ? nav.path(pos.x, pos.z, x, z) : null;
     if (this.path && this.path.length) { this.walkLimit = 8 + routeLen(pos, this.path, x, z) * 2.2 / Math.max(0.4, speed); this.moveTarget = this.path.shift(); }
     else { this.moveTarget = new THREE.Vector2(x, z); this.walkLimit = 8 + Math.hypot(x - pos.x, z - pos.z) * 2.2 / Math.max(0.4, speed); }
-    this.walkWait = 0;
+    this.walkWait = 0; this.spreadDone = false;
     this.walkSpeed = speed;
     this.afterWalk = after;
     this.walkGoal = { x, z };

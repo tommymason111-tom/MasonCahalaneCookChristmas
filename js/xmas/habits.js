@@ -513,6 +513,7 @@ export class Habits {
   tick(c, dt) {
     if (c.habit) return;
     if (!this.free(c)) return;
+    if (c.life && c.life.k === 'sit' && !c.seated) return;      // (on the way to a seat they've been given: nothing gets in the way of sitting down)
     // a wave when you come over (from a way off), now and then
     const far = c.distToPlayer > 4.5; if (far) c.wasFar = true;
     if (c.wasFar && c.distToPlayer < 2.6 && !(c.waveCool > c.t)) { c.wasFar = false; c.waveCool = c.t + rnd(30, 60); if (Math.random() < 0.6 && this.start(c, 'wave')) return; }
