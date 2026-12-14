@@ -68,12 +68,14 @@ Every update bumps the version (like Ronnie Simulator).
 
 ## Models
 
-- `assets/family/<id>.glb`. Tommy, Charli, Karen and Paul are scans (Karen/Charli/Paul from the Boxing Day quiz,
-  meshopt-compressed, 1 unit tall: `fit: true` scales them; their joints are marked in family.js with `bindFromMarks`).
-  Lisa, Michael, Sophie, Jimmy and Joan are textured T-pose scans (Tripo, unrigged), cut from ~1.9M to 55k triangles
-  (faces and hands kept densest) with their pictures at 2048 (Lisa's and Jimmy's came at 512), normal map kept. They're
-  skinned like the others, with `softShoulders` (T-pose shoulders fold down without fins), `neckR`, `skirt`/`skirtShin`
-  (dresses swing as cloth) and `kneeX`/`ankX` in their marks (feet apart in the scan). The old procedural people
+- `assets/family/<id>.glb` (2.48.37 on): all nine are new Tripo T-pose bodies with new Tripo heads put on (faces kept
+  exactly; ~30-55k triangles). Each is one mesh with one material: the body's and the head's pictures side by side in one
+  atlas (2048 each; any small extra pieces' pictures at 1024 in a row underneath), WebP, meshopt-compressed with float UVs
+  (`gltfpack -cc -vtf`: quantised UVs break the engine's own texture lookups for the eyes, hair and dresses), 1 unit tall,
+  facing +Z. `fit: true` scales them; joints marked with `bindFromMarks` (arms measured on the model, legs from the
+  crotch), `softShoulders` / `neckR` for the T-pose, and `eyes: { L, R }` (each eye's middle on the model, found on a
+  front-on picture of the face) because the automatic eye finder is thrown by these faces' lashes and shadows.
+  Skirts: `skirt` (hem height), `skirtAll`; Sophie's legs `narrow`ed together. The old procedural people
   (`tools/makefamily.*`, `js/xmas/procbinds.js`) are kept for reference only.
 - A rigged model (Mixamo, Meshy/Tripo auto-rig, Character Creator) dropped in keeps its own weights. It still needs its
   `bind` joints in family.js (shoulder, elbow, fingertip, hips, knees, neck, top of head, in metres on the model).
