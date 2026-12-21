@@ -11,6 +11,7 @@
 //   Taps         things you can tap (a phone or computer) or touch with a hand in VR: the level's door tapping is wrapped, so
 //                main.js only needs the one call.
 import * as THREE from 'three';
+import { SMALL_DEVICE, letGoAfterUpload } from '../letgo.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { part, merge, vcLambert } from '../geo.js';
 
@@ -217,9 +218,11 @@ export class Atlas {
     this.mat = new THREE.MeshLambertMaterial({ map: this.tex, side: THREE.DoubleSide, alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     this.glow = new THREE.MeshBasicMaterial({ map: this.tex, side: THREE.DoubleSide, alphaTest: 0.5, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   }
+  // everything's drawn: one last trip to the chip, then the page's copy goes (phones and headsets: letgo.js)
+  finish() { if (!SMALL_DEVICE) return; this.done = true; letGoAfterUpload(this.tex); this.tex.needsUpdate = true; }
   // a w x h pixel rectangle drawn by draw(g, w, h) (g already moved to its corner): its uv rect [u0, v0, u1, v1]
   rect(w, h, draw) {
-    w = Math.ceil(w); h = Math.ceil(h);
+    w = Math.ceil(w); h = Math.ceil(h); if (this.done) { console.warn('details: atlas finished with'); return [0, 0, 0.001, 0.001]; }
     if (this.x + w + this.pad > this.size) { this.x = 0; this.y += this.rowH + this.pad; this.rowH = 0; }
     if (this.y + h > this.size) { console.warn('details: atlas full'); return [0, 0, 0.001, 0.001]; }
     const x = this.x, y = this.y, g = this.g;

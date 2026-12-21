@@ -28,10 +28,13 @@ export function toFloat(geo) { for (const k of Object.keys(geo.attributes)) { co
     geo.setAttribute(k, new THREE.BufferAttribute(out, sz)); }
   return geo; }
 import { characterGroup, GROUP } from './physics.js';
-import { skinCaps, charGeo, charMat, shellGeo } from './quality.js';      // (QUALITY TIERS: quality.js)
+import { skinCaps, charGeo, charMat, shellGeo, quality } from './quality.js';      // (QUALITY TIERS: quality.js)
 import { getData, keepData, ver } from './piccache.js';
+import * as famtex from './famtex.js';      // (phones and headsets: each person's pictures ready-made for the graphics chip)
+import { picOf } from './famtex.js';
+import { SMALL_DEVICE } from './letgo.js';
 import { Rig, refineSkin, underlayMesh } from './rig.js';      // (THE FINE RIG: the bones between the parts, rig.js)
-import { clothMeshes } from './skirt.js';      // (a long dress rebuilt as cloth: skirt.js)
+import { clothMeshes, pixels as clothPixels } from './skirt.js';      // (a long dress rebuilt as cloth: skirt.js)
 import { texSampler, hemSplit, handCut, handWeights, armSeparate } from './segment.js';      // (body parts told apart by the scan's shape and picture: segment.js)
 const NO_RIG = typeof location !== 'undefined' && /[?&]rig=0\b/.test(location.search);      // (?rig=0: without it, to compare)
 // FASTER LOADING: Ragdoll.pace (main.js sets it) is awaited between the big steps of skinning someone, so a person
@@ -78,16 +81,23 @@ function skinLowPoints(r, geo, SI, SW) {
 const MODELS = new Map();
 // raised floors: the level can tell the ragdolls how high the floor is at (x, z)
 export const FLOOR = { at: null };
+const loadGLB = async (url) => { let err;
+  for (let i = 0; i < 4; i++) {
+    try { const ld = new GLTFLoader(); ld.setMeshoptDecoder(MeshoptDecoder); const g = await ld.loadAsync(url); g.parser = null; return g; }      // (the loader keeps the whole download and its pieces too: only the model's needed)
+    catch (e) { err = e; await new Promise(r => setTimeout(r, 600 * (i + 1))); }
+  }
+  throw err; };
+// (a phone or headset that can't use the ready-made pictures: the models' own, unpacked one person at a time and cut down to
+// what the device is given before the next, never everybody's at full size at once)
+let oneAtATime = Promise.resolve();
 export function fetchModel(url) {
   if (!MODELS.has(url)) {
     const p = (async () => {
-      let err;
-      for (let i = 0; i < 4; i++) {
-        try { const ld = new GLTFLoader(); ld.setMeshoptDecoder(MeshoptDecoder); const g = await ld.loadAsync(url); g.parser = null; return g; }      // (the loader keeps the whole download and its pieces too: only the model's needed)
-        catch (e) { err = e; await new Promise(r => setTimeout(r, 600 * (i + 1))); }
-      }
-      MODELS.delete(url); throw err;
+      if (famtex.ready(url)) try { return await famtex.openSet(url, loadGLB); } catch (e) { console.warn('ready-made pictures', e); }
+      if (SMALL_DEVICE) { const r = oneAtATime.then(async () => { const g = await loadGLB(url); let m = null; g.scene.traverse(o => { if (o.isMesh && !m) m = o.material; }); if (m) { skinOf(g, m); phoneNormal(g, m.normalMap); } return g; }); oneAtATime = r.catch(() => {}); return await r; }
+      return await loadGLB(url);
     })();
+    p.catch(() => MODELS.delete(url));
     MODELS.set(url, p);
   }
   return MODELS.get(url);
@@ -139,9 +149,9 @@ const skinCache = (() => {
 const SKIN_MAX = () => skinCaps().skin;      // (HIGH: as above. The other tiers: quality.js)
 // ...and their surface detail (the normal map) at 512 on a phone: you can't tell at phone size, and it's a quarter of the memory
 function phoneNormal(gltf, n) {
-  const NM = skinCaps().normal; if (!n || NM >= 1e8) return n || null; if (gltf.__normal) return gltf.__normal;
+  if (gltf.__normal) return gltf.__normal; const NM = skinCaps().normal; if (!n || NM >= 1e8) return n || null;
   try { const im = n.image; if (!im || !im.width || im.width <= NM) return (gltf.__normal = n);
-    const c = document.createElement('canvas'); c.width = c.height = NM; c.getContext('2d').drawImage(im, 0, 0, NM, NM);
+    const c = document.createElement('canvas'), k = NM / Math.max(im.width, im.height); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
     const t = new THREE.CanvasTexture(c); t.flipY = n.flipY; t.wrapS = n.wrapS; t.wrapT = n.wrapT; t.channel = n.channel; t.colorSpace = n.colorSpace;
     t.offset.copy(n.offset); t.repeat.copy(n.repeat); t.rotation = n.rotation; t.center.copy(n.center); t.anisotropy = 4; t.userData.keep = true;
     try { im.close && im.close(); } catch (e) {} n.dispose();
@@ -167,6 +177,11 @@ export function skinOf(gltf, old) {
       t.onUpdate = () => { t.image = { data: null, width: w, height: h }; };      // (on the chip: the spare copy goes)
       out = { map: t, alphaMap: null, packed: true, thumb: out.thumb };
       for (const im of [mi, a.image]) try { im.close && im.close(); } catch (e) {}
+    } else if (mi && mi.width && SMALL_DEVICE) {      // (no cut-out mask: the same limit all the same. A model without one used to go to a phone's graphics chip at whatever size it came)
+      const k = Math.min(1, (quality.buildTier === 'high' ? 2048 : SKIN_MAX()) / Math.max(mi.width, mi.height));
+      if (k < 1) { const c = document.createElement('canvas'); c.width = Math.round(mi.width * k); c.height = Math.round(mi.height * k); const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(mi, 0, 0, c.width, c.height);
+        const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.flipY = m.flipY; t.wrapS = m.wrapS; t.wrapT = m.wrapT; t.channel = m.channel; t.offset.copy(m.offset); t.repeat.copy(m.repeat); t.rotation = m.rotation; t.center.copy(m.center); t.anisotropy = 4; t.userData.keep = true;
+        try { mi.close && mi.close(); } catch (e) {} m.dispose(); out = { map: t, alphaMap: a || null, thumb: out.thumb }; }
     }
   } catch (e) { console.warn('skin', e); }
   if (out.map) out.map.userData.thumb = out.thumb;
@@ -445,7 +460,11 @@ export class Ragdoll {
   }
 
   async loadModel(url) {
-    const gltf = await fetchModel(url);
+    const gltf = await fetchModel(url), done = await famtex.openPic(gltf);      // (the little picture colours are read from: open while they're skinned)
+    try { await this._loadModel(url, gltf); if (gltf.__set && this.rig && this.rig.lids) this.rig.lids.set(0); }      // (their eyes are measured now too, while it's open)
+    finally { done(); }
+  }
+  async _loadModel(url, gltf) {
     let src = null;
     gltf.scene.traverse(o => { if (o.isMesh && !src) src = o; });
     src.updateWorldMatrix(true, false);
@@ -497,14 +516,14 @@ export class Ragdoll {
     // the model's own picture, small, for telling things apart by colour (a black dress from a tan shoe, hair from a sleeve)
     this._lum = null;
     const webTex = !!(this.inpaintOpt && this.inpaintOpt.web); this._webTex = null;
-    if ((this.skirtStiff != null || this.hairTex || webTex) && geo.attributes.uv && skin.map && skin.map.image) try {
-      const im = skin.map.image, N = 256, cv = document.createElement('canvas'); cv.width = cv.height = N; const g2 = cv.getContext('2d', { willReadFrequently: true }); g2.drawImage(im, 0, 0, N, N);
+    if ((this.skirtStiff != null || this.hairTex || webTex) && geo.attributes.uv && picOf(skin.map)) try {
+      const im = picOf(skin.map), N = 256, cv = document.createElement('canvas'); cv.width = cv.height = N; const g2 = cv.getContext('2d', { willReadFrequently: true }); g2.drawImage(im, 0, 0, N, N);
       const px = g2.getImageData(0, 0, N, N).data, uv = geo.attributes.uv, flip = skin.map.flipY; cv.width = cv.height = 1;
       this._lum = (i) => { let u = uv.getX(i) % 1, w = uv.getY(i) % 1; if (u < 0) u += 1; if (w < 0) w += 1; const o = (Math.min(N - 1, Math.floor((flip ? 1 - w : w) * N)) * N + Math.min(N - 1, Math.floor(u * N))) * 4; return (0.3 * px[o] + 0.59 * px[o + 1] + 0.11 * px[o + 2]) / 255; }; this._lum.tex = { px, N, flip };      // (and the picture itself, small: the hidden legs' colour, rig.js underlay)
       if (webTex) { this._webTex = this._lum.tex; if (this.skirtStiff == null && !this.hairTex) this._lum = null; }      // (just the picture, for rig.js hemSeams' web)
     } catch (e) { this._lum = null; }
     // (the full picture and its surface detail, for a dress rebuilt as cloth to take its look from: skirt.js. Let go of once skinned)
-    this._clothTex = this.clothOpt && skin.map && skin.map.image ? { map: skin.map.image, flip: skin.map.flipY, nrm: old.normalMap && old.normalMap.image || null, nflip: old.normalMap ? old.normalMap.flipY : false } : null;
+    this._clothTex = this.clothOpt && skin.map && skin.map.image ? { map: skin.map.image, flip: skin.map.flipY, nrm: old.normalMap && old.normalMap.image || null, nflip: old.normalMap ? old.normalMap.flipY : false, small: SMALL_DEVICE } : null;
     const vcol = !skin.map && !!geo.attributes.color;      // (a made-up person: their colours are painted on the vertices, no picture)
     const mat = new THREE.MeshLambertMaterial({ map: skin.map, normalMap: phoneNormal(gltf, old.normalMap), color: vcol ? 0xffffff : 0xe6e6e6, emissive: vcol ? 0x161616 : 0x3a3a3a, emissiveMap: skin.map, vertexColors: vcol, side: this.doubleSide ? THREE.DoubleSide : (old.side || THREE.FrontSide) });      // (doubleSide: a scan with gaps where it was pressed together (Charli's sides): the inside shows, not the room behind)   // (double-sided if the model says so)
     if (mat.map) mat.map.colorSpace = THREE.SRGBColorSpace;
@@ -726,8 +745,8 @@ export class Ragdoll {
       }
       // (long hair hanging down over the shoulders and the arms (modelBody.hairTex): told apart from the sleeve by its colour in
       // the model's own picture (lighter, warmer than a dark top), and it goes with the head, all of it, never the arm)
-      if (this.hairTex && geo.attributes.uv && skin.map && skin.map.image) try {
-        const im = skin.map.image, cv = document.createElement('canvas'), N = 256; cv.width = cv.height = N; const g2 = cv.getContext('2d', { willReadFrequently: true }); g2.drawImage(im, 0, 0, N, N);
+      if (this.hairTex && geo.attributes.uv && picOf(skin.map)) try {
+        const im = picOf(skin.map), cv = document.createElement('canvas'), N = 256; cv.width = cv.height = N; const g2 = cv.getContext('2d', { willReadFrequently: true }); g2.drawImage(im, 0, 0, N, N);
         const px = g2.getImageData(0, 0, N, N).data, uv = geo.attributes.uv, flip = skin.map.flipY, shY = this.defs.find(d => d.name === 'uArmL').a.y, shX = Math.abs(this.defs.find(d => d.name === 'uArmL').a.x);
         for (let i = 0; i < n; i++) { _v.fromBufferAttribute(pos, i); if (_v.y < shY - 0.32 * kH || Math.abs(_v.x) > shX + 0.06 * kH) continue;
           const b0 = this.defs[skinIndex[i * 4]]; if (!b0 || b0.name === 'head') continue;
@@ -876,11 +895,13 @@ export class Ragdoll {
     // anyone's skinned makes it afresh), with what those steps work out about the person (where their hands, feet and fingers
     // are), and simply put back the next time. Anything those steps make that can't be kept as plain numbers: it's not kept,
     // and done afresh each time as before
-    const FK = SK.key ? 'fin|' + SK.key + '|' + ver('js/ragdoll.js', 'js/xmas/family.js', 'js/squad.js', 'js/quality.js', 'js/rig.js', 'js/segment.js', 'js/skirt.js') + (NO_RIG ? '|norig' : '') : null, FIN = FK ? await getData(FK) : null;
+    const FK = SK.key ? 'fin|' + SK.key + '|' + ver('js/ragdoll.js', 'js/xmas/family.js', 'js/squad.js', 'js/quality.js', 'js/rig.js', 'js/segment.js', 'js/skirt.js', 'js/famtex.js') + (NO_RIG ? '|norig' : '') : null, FIN = FK ? await getData(FK) : null;
     let sk = null;
     if (FIN) try { geo = finGeo(FIN); for (const k in FIN.state) this[k] = thaw(FIN.state[k]); sk = { skinIndex: FIN.si, skinWeight: FIN.sw }; this.finCached = true; } catch (e) { sk = null; }
     if (!sk) {
       const before = new Map(Object.entries(this)), guard0 = finGuard(this);
+      // (a phone or headset doesn't keep the full-size pictures: a dress that's cut as cloth reads them from the model's own file, the first time only)
+      if (this._clothTex && this._clothTex.small) try { Object.assign(this._clothTex, await famtex.fullPics(url, clothPixels)); } catch (e) { console.warn('cloth pictures', e); this._clothTex = null; }
       await pace();
       this.solidifyPieces(geo, skinIndex, skinWeight);
       await pace();

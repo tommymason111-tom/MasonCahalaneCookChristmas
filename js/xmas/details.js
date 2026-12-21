@@ -75,7 +75,7 @@ export function initDetails(game) {
     const run = (id, name, fn) => { if (OWNER_OFF.has(id)) return; jobs.push(() => { const t1 = performance.now(); D.lastPos = null; D.cur = id; try { const r = fn(); if (D.lastPos) D.where[id] = D.lastPos; D.note(id, name, r === true || r === undefined, typeof r === 'string' ? r : 'could not be placed'); } catch (e) { console.warn('detail ' + id, e); D.note(id, name, false, e.message); } D.times[id] = Math.round(performance.now() - t1); }); };
     D.times = {}; D.where = {};
     for (const [name, fn] of MODULES) { try { fn(D, run); } catch (e) { console.warn('details ' + name, e); D.skipped.push(name + ': ' + e.message); } }
-    jobs.push(() => { D.statics.build(); D.buildMs = performance.now() - t0; D.done = true; });
+    jobs.push(() => { D.statics.build(); D.atlas.finish(); D.buildMs = performance.now() - t0; D.done = true; });
   });
   D.atlas = new Atlas(2048); D.statics = new Statics(scene, D.atlas); D.taps = new Taps(room);
   D.puffs = new Puffs(scene, 520, false); D.motes = new Puffs(scene, 160, true);

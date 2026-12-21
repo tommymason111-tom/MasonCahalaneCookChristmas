@@ -2,6 +2,7 @@
 // models have loaded, the people (the game's own skinned bodies) are POSED together, photographed offscreen, and
 // printed onto the canvas over a painted backdrop with a caption (see paintPhotos).
 import * as THREE from 'three';
+import { letGo } from './letgo.js';
 import { ver, drawKept, keep } from './piccache.js';
 import { quality } from './quality.js';
 // (FASTER LOADING, perf agent: each photo, once taken, is kept on the device (piccache.js) and simply drawn back the next
@@ -170,7 +171,7 @@ export async function paintPhotos(renderer, slots, opts = {}) {
       for (let y = 0; y < ph; y++) img.data.set(px.subarray((ph - 1 - y) * W * 4, (ph - y) * W * 4), y * W * 4);   // (flip it the right way up)
       tg.putImageData(img, 0, 0);
       const g = s.canvas.getContext('2d');
-      (BACKDROPS[s.bg] || BACKDROPS.studio)(g, W, Hh); g.drawImage(tmp, 0, 0);
+      (BACKDROPS[s.bg] || BACKDROPS.studio)(g, W, Hh); g.drawImage(tmp, 0, 0); letGo(tmp);
       g.fillStyle = 'rgba(255,230,190,0.08)'; g.fillRect(0, 0, W, ph);                           // a warm old-photo tint
       g.fillStyle = '#f4f2ec'; g.fillRect(0, ph, W, 26); g.fillStyle = '#3a3a3a'; g.font = 'italic 15px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s.caption, W / 2, Hh - 13, W - 10);
       s.tex.needsUpdate = true; if (s.onPaint) s.onPaint(s); keep(pkey, pgrp, s.canvas);
@@ -327,5 +328,5 @@ async function paintPortraits(renderer, keptOnly = false) {
     } catch (e) { console.warn('portrait: kept the painted one', job.url, e); }
   }
   PORTRAITS.push(...left);
-  for (const m of models.values()) { try { const gl = await m; gl.scene.traverse(o => { if (o.isMesh) { o.geometry.dispose(); for (const mt of [].concat(o.material)) { for (const k in mt) if (mt[k] && mt[k].isTexture) mt[k].dispose(); mt.dispose(); } } }); } catch (e) {} }
+  for (const m of models.values()) { try { const gl = await m; gl.scene.traverse(o => { if (o.isMesh) { o.geometry.dispose(); for (const mt of [].concat(o.material)) { for (const k in mt) if (mt[k] && mt[k].isTexture) { const im = mt[k].image; mt[k].dispose(); try { im && im.close && im.close(); } catch (e) {} } mt.dispose(); } } }); } catch (e) {} }
 }

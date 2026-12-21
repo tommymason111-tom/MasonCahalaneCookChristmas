@@ -6,6 +6,7 @@
 // though five of them used the very same material. Here every shape in the level is rearranged so all the faces that
 // share a material sit together: that box becomes two draws. The triangles themselves don't change at all.
 import * as THREE from 'three';
+import { letGoAfterUpload } from './letgo.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const regrouped = new Map();      // geometry uuid + which material each part uses -> the rearranged copy (shared)
@@ -115,7 +116,7 @@ export function atlasSigns(scene, { page = 2048, pad = 8, cell = 24 } = {}) {
         g.drawImage(t.image, r.x, r.y, r.w, r.h); }
       const tex = new THREE.CanvasTexture(cv); const t0 = s.items[0];
       tex.colorSpace = t0.colorSpace; tex.anisotropy = Math.max(...s.items.map(t => t.anisotropy || 1)); tex.magFilter = t0.magFilter; tex.minFilter = t0.minFilter; tex.generateMipmaps = t0.generateMipmaps;
-      s.tex = tex; s.H = H; pages++;
+      letGoAfterUpload(tex); s.tex = tex; s.H = H; pages++;
     }
     // each sheet's signs, part of the map by part of the map, as one shape
     const byCell = new Map();

@@ -77,6 +77,14 @@ Every update bumps the version (like Ronnie Simulator).
   front-on picture of the face) because the automatic eye finder is thrown by these faces' lashes and shadows.
   Skirts: `skirt` (hem height), `skirtAll`; Sophie's legs `narrow`ed together. The old procedural people
   (`tools/makefamily.*`, `js/xmas/procbinds.js`) are kept for reference only.
+- **After changing any model in `assets/family/`, run `node tools/maketex.mjs [id ...]`** (needs `pip install astc-encoder-py
+  pillow numpy` and `npm i meshoptimizer@0.22.0`), then `tools/stamp.py`. It writes `assets/family/astc/`: the shape alone, and
+  the pictures as ASTC, which phones' and headsets' graphics chips read without unpacking (`js/famtex.js`). Without it a 4096
+  atlas takes 48 MB a picture, twice a person, on the page and again on the chip: 1.4 GB in all, and an iPhone closes the page.
+  Computers still use the GLB's own WebP. `?tex=webp` / `?tex=astc` force one or the other. Read a character's picture with
+  `picOf(map)`, never `map.image`.
+- Memory on phones and headsets: `js/letgo.js` (canvases let go of once they're on the chip), `js/xmas/blackbox.js` (where
+  the game had got to, if it closed by itself: a report under the settings cog).
 - A rigged model (Mixamo, Meshy/Tripo auto-rig, Character Creator) dropped in keeps its own weights. It still needs its
   `bind` joints in family.js (shoulder, elbow, fingertip, hips, knees, neck, top of head, in metres on the model).
 - Views: `tools/scanview.html?m=<id>` (a model front-on with a grid), `tools/levelview.html?place=<id>&cam=x,y,z&look=x,y,z`.

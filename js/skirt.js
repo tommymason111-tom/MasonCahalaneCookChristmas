@@ -19,7 +19,7 @@ const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a)
 const wrapA = (a) => { a %= TAU; return a < 0 ? a + TAU : a; };
 
 // a picture's pixels (once, at skin time)
-function pixels(img) {
+export function pixels(img) {
   const W = img.width, H = img.height, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
   const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0); const px = g.getImageData(0, 0, W, H).data; cv.width = cv.height = 1;
   return { px, W, H };

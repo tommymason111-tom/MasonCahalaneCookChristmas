@@ -12,6 +12,8 @@
 // they are, so everything that drives the parts (the walk, the ragdoll, sitting, grips) drives them too. The skin's
 // weights are refined once when the person is skinned (refineSkin) and kept with the finished skin (ragdoll.js).
 import * as THREE from 'three';
+import { picOf } from './famtex.js';
+import { letGo } from './letgo.js';
 import { buildCloth, clothStep } from './skirt.js';      // (a long dress rebuilt as cloth, with legs under it: skirt.js)
 
 const SLICES = { waist: 5, neck: 3, shoulder: 3, wrist: 2, hip: 3, knee: 3, ankle: 2 };
@@ -189,10 +191,10 @@ export function measureFace(r, geo, SI, SW) {
 // skin's own shader (ragdoll.js: uBlink, uEyeL/R, uEyeSz, uLidCol), with a soft lash line at its edge: no extra mesh, so it
 // lies exactly on the scanned surface and costs nothing when the eyes are open. family.js modelBody.eyes can set them by hand.
 export function measureEyes(r) {
-  const m = r.mesh, F = r.faceRig, map = m && m.material && m.material.map, im = map && map.image; if (!m || !F || !im || !m.geometry.attributes.uv) return null;
+  const m = r.mesh, F = r.faceRig, map = m && m.material && m.material.map, im = picOf(map); if (!m || !F || !im || !m.geometry.attributes.uv) return null;
   const kH = (r.height || 1.7) / 1.68, P = m.geometry.attributes.position, UV = m.geometry.attributes.uv, n = P.count;
   const N = 512, cv = document.createElement('canvas'); cv.width = cv.height = N; const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, N, N);
-  const px = g.getImageData(0, 0, N, N).data, flip = map.flipY, tex = (i) => { let u = UV.getX(i) % 1, w = UV.getY(i) % 1; if (u < 0) u += 1; if (w < 0) w += 1; return (Math.min(N - 1, Math.floor((flip ? 1 - w : w) * N)) * N + Math.min(N - 1, Math.floor(u * N))) * 4; };
+  const px = g.getImageData(0, 0, N, N).data; letGo(cv); const flip = map.flipY, tex = (i) => { let u = UV.getX(i) % 1, w = UV.getY(i) % 1; if (u < 0) u += 1; if (w < 0) w += 1; return (Math.min(N - 1, Math.floor((flip ? 1 - w : w) * N)) * N + Math.min(N - 1, Math.floor(u * N))) * 4; };
   const lum = (o) => (0.3 * px[o] + 0.59 * px[o + 1] + 0.11 * px[o + 2]) / 255;
   // the front of the face: the vertices within 6 mm of the furthest forward in their 3 mm square
   const y0 = F.noseY + 0.006 * kH, y1 = F.noseY + 0.05 * kH, front = new Map(), key = (x, y) => Math.round(x / 0.003) * 10007 + Math.round(y / 0.003), cand = [];
@@ -238,9 +240,9 @@ export function measureEyes(r) {
 // z, cols (three colours) }, in the scan's own frame
 const EYE_SHAPE = { pu: 0.7, pl: 0.85 };      // (how pointed the corners are: the lines' heights go as (1 - u^2)^p)
 export function eyeShapes(r, E, ov) {
-  const m = r.mesh, map = m && m.material && m.material.map, im = map && map.image; if (!m || !im || !m.geometry.attributes.uv || !m.geometry.index) return null;
+  const m = r.mesh, map = m && m.material && m.material.map, im = picOf(map); if (!m || !im || !m.geometry.attributes.uv || !m.geometry.index) return null;
   const kH = (r.height || 1.7) / 1.68, P = m.geometry.attributes.position, UV = m.geometry.attributes.uv, idx = m.geometry.index.array, flip = map.flipY;
-  const NT = 1024, cv = document.createElement('canvas'); cv.width = cv.height = NT; const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, NT, NT); const px = g.getImageData(0, 0, NT, NT).data;
+  const NT = 1024, cv = document.createElement('canvas'); cv.width = cv.height = NT; const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, NT, NT); const px = g.getImageData(0, 0, NT, NT).data; letGo(cv);
   const S = 0.0005, sx = E.size.x, sy = E.size.y, W = Math.ceil(3.6 * sx / S), H = Math.ceil(3.6 * sy / S), out = {};
   const sst = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
   for (const key of ['L', 'R']) { const e = E[key], col = new Float32Array(W * H * 3), zb = new Float32Array(W * H).fill(-1e9), has = new Uint8Array(W * H);

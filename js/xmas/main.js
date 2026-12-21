@@ -32,6 +32,9 @@ import { roomEnvTex } from '../levels/sandybay_tex.js';
 import { grassTufts } from '../levels/outdoor.js';      // (the breeze in the bushes, hedges and trees: all in the shader)
 import { initDetails } from './details.js';      // (the little details: steam, the tree's lights, the clocks, the cat, the post... details.js)
 import { hitWord, showHit } from './hitwords.js';      // (BOP! THWACK! WALLOP!: a different word each time)
+import { SMALL_DEVICE, letGo } from '../letgo.js';
+import * as famtex from '../famtex.js';      // (phones and headsets: the family's pictures ready-made for the graphics chip)
+import * as blackbox from './blackbox.js';      // (where it had got to, if it ever closes by itself)
 import * as piccache from '../piccache.js';      // (FASTER LOADING: the slow-to-paint pictures (floors, the family photos) kept on the device)
 
 addChristmasFood();
@@ -43,8 +46,9 @@ for (const id of FAMILY_IDS) { const f = FAMILY[id]; SQUAD[id] = { ...f, look: {
 const PREFETCH = setTimeout(() => { for (const id of FAMILY_IDS) fetchModel(FAMILY[id].model).catch(() => {}); }, 250);      // (once the title's drawn)
 const SEL = await window.xmasMenu;      // { me, place, mode }
 clearTimeout(PREFETCH);
+blackbox.begin([SEL.me, SEL.place, SEL.mode].join(' '));
 // LOADING TIMES: each step's start is marked (performance.mark 'xm:<step>'), so XM.loadTimes() says where the time went
-const PM = (n) => { try { performance.mark('xm:' + n); } catch (e) {} };
+const PM = (n) => { try { performance.mark('xm:' + n); } catch (e) {} blackbox.step(n); };
 window.__xmLoadTimes = () => { const m = performance.getEntriesByType('mark').filter(e => e.name.startsWith('xm:')); return m.map((e, i) => [e.name.slice(3), Math.round(e.startTime), Math.round((m[i + 1] ? m[i + 1].startTime : e.startTime) - e.startTime)]); };
 PM('menu-done');
 // (the pictures kept from last time (piccache.js) are read and unpacked while the models come in: the other house's left be)
@@ -73,6 +77,20 @@ renderer.xr.enabled = true;
 renderer.xr.setReferenceSpaceType('local-floor');
 renderer.xr.setFoveation(1);
 document.getElementById('app').appendChild(renderer.domElement);
+// THE GRAPHICS CHIP CAN BE TAKEN AWAY (a phone that's short of memory, or that's had the game in the background a while):
+// the picture goes black for good. On a phone or headset the same game is started again with the same picks (the pictures the
+// page let go of can't be sent twice: letgo.js); more than twice in five minutes and it's back to the menu instead
+// LEAVING (a replay, the menu, another house: each is the page loaded again): a phone's browser can keep the page you've just
+// left in memory, ready for the back button, with the new one loading beside it: two of the game at once. So on the way out
+// this one lets its graphics go. Come back to it with the back button and it starts afresh
+let leaving = false;
+if (SMALL_DEVICE) {
+  addEventListener('pagehide', () => { leaving = true; try { renderer.setAnimationLoop(null); renderer.dispose(); renderer.forceContextLoss(); letGo(renderer.domElement); } catch (e) {} });
+  addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
+}
+if (SMALL_DEVICE) { let gone = false; const again = () => { if (!gone || leaving || document.hidden) return; gone = false; let l = []; try { l = JSON.parse(sessionStorage.getItem('xm_lost') || '[]').filter(t => Date.now() - t < 3e5); l.push(Date.now()); sessionStorage.setItem('xm_lost', JSON.stringify(l)); } catch (e) {}
+    location.replace(location.pathname + (l.length > 2 ? '' : `?go=1&me=${encodeURIComponent(SEL.me)}&place=${encodeURIComponent(SEL.place)}&mode=${encodeURIComponent(SEL.mode)}`)); };
+  renderer.domElement.addEventListener('webglcontextlost', () => { if (leaving) return; gone = true; blackbox.step('graphics lost'); setTimeout(again, 600); }); document.addEventListener('visibilitychange', () => setTimeout(again, 300)); }
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xb8c8e0);
 const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.05, 120);
@@ -763,6 +781,7 @@ async function arrive(id) {
   const held = [c.prop, c.stick && c.stick.mesh].filter(Boolean); c.rag.group.visible = false; for (const o of held) o.visible = false;
   for (let t = 0; !c.rag.mesh && t < 2400; t++) await nextFrame();      // (their model downloaded and skinned)
   shadowOn(c);
+  try { await famtex.settle(FAMILY[id].model, renderer); } catch (e) {}      // (at full size straight away, if the big pictures are here)
   scene.remove(c.rag.group); stage.add(c.rag.group); c.rag.group.visible = true;
   try { await renderer.compileAsync(stage, camera, scene); } catch (e) {}
   stage.remove(c.rag.group); scene.add(c.rag.group);
@@ -786,6 +805,7 @@ XM.pending = pending; game.pending = pending; XM.steps = STEPS;
 (async () => {
   await nextFrame();
   PM('family');
+  famtex.sharpenAll(renderer, ORDER.map(id => FAMILY[id].model), nextFrame, fetchModel);      // (and whoever's came later: as it comes in)
   for (const id of ORDER) { PM('in-' + id); try { await arrive(id); } catch (e) { console.warn('arrive ' + id, e); pending.delete(id); } }
   if (wantStart) startMode();
   PM('photos-late');
@@ -793,7 +813,7 @@ XM.pending = pending; game.pending = pending; XM.steps = STEPS;
   PM('details');
   detKnown = new Set(scene.children);
   try { details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); }      // (then built a few milliseconds a frame: details.update)
-  PM('all-in'); XM.allIn = true;
+  PM('all-in'); XM.allIn = true; blackbox.step('playing');
 })();
 // developer mode (settings cog -> DEVELOPER MODE -> the code -> a house): the test panel (devmode.js)
 { let dev = false; try { dev = sessionStorage.getItem('xm_dev') === '1' && localStorage.getItem('xm_dev_locked') !== '1'; } catch (e) {}

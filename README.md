@@ -82,6 +82,7 @@ js/xmas/              this game: menu, main loop, family, Feed Nan + Fling, HUD,
 js/levels/            the houses (sandybay.js, tewkes.js) and the level kit
 js/*.js               Ronnie Simulator's engine (only the parts this game uses): ragdolls, gait, characters, player, hands, food, physics, audio, quality
 assets/family/        the family's 3D models;  assets/hands/: hand models (WebXR Input Profiles, MIT)
+assets/family/astc/   the same models with ready-made pictures for phones and headsets (tools/maketex.mjs makes them)
 tools/                model maker, model and level viewers
 ```
 

@@ -41,7 +41,7 @@ open(p, 'w').write(html)
 assets = {}
 for d, _, fs in os.walk(os.path.join(ROOT, 'assets')):
     for f in fs:
-        if f.rsplit('.', 1)[-1].lower() in ('glb', 'png', 'jpg', 'jpeg', 'webp'):
+        if f.rsplit('.', 1)[-1].lower() in ('glb', 'tex', 'png', 'jpg', 'jpeg', 'webp'):
             rel = os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, '/'); assets[rel] = fp(rel)
 open(os.path.join(ROOT, 'version.json'), 'w').write(json.dumps({'v': v, 'assets': dict(sorted(assets.items()))}) + '\n')
 print('stamped', v, len(mods), 'modules')

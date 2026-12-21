@@ -3,13 +3,14 @@
 // and is kept with the finished skin (ragdoll.js), so it costs nothing on later loads.
 //   hemSplit: a pair of shorts' hem over the knee: the cloth goes with the thigh, the leg's skin below it with the shin.
 import * as THREE from 'three';
+import { picOf } from './famtex.js';
 
 const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 // the model's own picture, small, read back once: the colour (0..1 r, g, b) at a point's texture place
 export function texSampler(map, uv, N = 512) {
-  if (!map || !map.image || !uv || typeof document === 'undefined') return null;
-  const cv = document.createElement('canvas'); cv.width = cv.height = N; const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(map.image, 0, 0, N, N);
+  const im = picOf(map); if (!im || !uv || typeof document === 'undefined') return null;
+  const cv = document.createElement('canvas'); cv.width = cv.height = N; const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(im, 0, 0, N, N);
   const px = g.getImageData(0, 0, N, N).data, flip = map.flipY; cv.width = cv.height = 1;
   const at = (u, w, out) => { u %= 1; w %= 1; if (u < 0) u += 1; if (w < 0) w += 1; const o = (Math.min(N - 1, Math.floor((flip ? 1 - w : w) * N)) * N + Math.min(N - 1, Math.floor(u * N))) * 4;
     out[0] = px[o] / 255; out[1] = px[o + 1] / 255; out[2] = px[o + 2] / 255; return out; };
