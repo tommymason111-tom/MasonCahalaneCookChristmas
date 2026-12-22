@@ -45,7 +45,8 @@ export class TestRoom extends Panel {
     const tw = (X1 - X0 - 3 * 12) / 4; let B = null;
     super({ w: W / 1000, h: H / 1000, draw: (g) => { V.holly(g, 262, 80, 1.7, -0.4); V.holly(g, W - 262, 80, 1.7, 0.4); g.fillStyle = V.RED; V.fit(g, 'Test board', W / 2, 78, 400, 92, V.TITLE, 700); },
       buttons: [...PAGES.map(([k, name], i) => ({ x: X0 + i * (tw + 12), y: 136, w: tw, h: 92, it: { name }, isOn: () => !!B && B.page === k, fn: () => B.go(k) })), { x: X0, y: H - 140, w: X1 - X0, h: 100, it: { name: 'Put it away', icon: 'play', color: V.RED }, fn: () => ui.resume() }] });
-    B = this; this.ui = ui; this.g = game; this.bar = this.things; this.pages = {}; this.page = ''; this.mode = null; this.soon = 0; this.fridge = false; this.given = []; this.n = 0;
+    B = this; this.big = 1.35;      // (there's a lot more to read on it than on Y's card)
+    this.ui = ui; this.g = game; this.bar = this.things; this.pages = {}; this.page = ''; this.mode = null; this.soon = 0; this.fridge = false; this.given = []; this.n = 0;
     // (whatever's picked up and carried off: where it was to begin with. And the doors, drawers and cupboards)
     this.homes = new Map(); this.doors = (game.room.doors || []).filter(d => d && d.open && d.close).map(d => [d, !!d.isOpen]); const L = game.loose; if (L) { const was = L.onTake; L.onTake = (e) => { if (!this.homes.has(e)) this.homes.set(e, { parent: e.mesh.parent, pos: e.mesh.position.clone(), quat: e.mesh.quaternion.clone() }); if (was) was(e); }; }
   }
