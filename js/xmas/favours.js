@@ -276,7 +276,7 @@ export class Favour {
   look() { const f = this.p.fwd; return Math.atan2(f.x, f.z); }
   dist(c) { const r = c.rag.root, h = this.p.head; return Math.hypot(r.x - h.x, r.z - h.z); }
   hand(c, out) { return c.rag.grip('lArmR', out); }
-  holder() { const h = this.it && this.it.heldBy; return h || null; }      // (your hand that's got it)
+  holder() { const h = this.it && this.it.heldBy; if (h && !h.pos) h.pos = this.it.pos.clone(); return h || null; }      // (your hand that's got it)
   gap() { const h = this.holder(); return h ? h.pos.distanceTo(this.hand(this.c, _a)) : 0; }
   stand(x, z) { const nav = this.g.room.nav, h = this.p.head; if (!nav) return true; const k = nav.idx(x, z); return k >= 0 && !!nav.free[k] && nav.clear(_2a.set(h.x, h.z), _2b.set(x, z)); }
   // somewhere clear in front of you, where you're looking if there's room, on your floor, nobody in it nor stood in the way
