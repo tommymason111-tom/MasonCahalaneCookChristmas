@@ -5,6 +5,7 @@
 // built from shapes — heights, builds, hair, outfits, colours and props from
 // the doc — their own line banks, and their signature "intervention".
 // To swap in a real 3D model later, give them a GLB like Tommy's.
+import { dropAside } from './paintaside.js';
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -627,7 +628,7 @@ export class SquadMember extends Character {
   }
 
   dispose() {
-    this.disposed = true;
+    this.disposed = true; dropAside(this);
     Character.ALL.delete(this);
     this.rag.dispose();
     for (const o of [this.fx, this.bubble, this.prop, this.heldItem, ...this.stars]) if (o) this.scene.remove(o);

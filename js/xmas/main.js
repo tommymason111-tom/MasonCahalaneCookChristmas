@@ -7,6 +7,7 @@ import { TUNING } from '../config.js';
 import { ItemManager } from '../foods.js';
 import { Character } from '../character.js';
 import { Crumbs, Words, Tint } from '../fx.js';
+import { asideTick } from '../paintaside.js';
 import { Player, xrThings, makeHands } from '../player.js';
 import { initAudio, sfx, setListener, setAmbience, setMuted, audioCtx } from '../audio.js';
 import { createPhysics } from '../physics.js';
@@ -786,7 +787,7 @@ function frame(simDt) {
   rescueFood(game, dt);      // (anything that's ended up where you can't get to it goes back on a proper spot)
   items.update(dt);
   hits(); if (xr) slaps();
-  physics.step(dt);
+  physics.step(dt, xr);
   keepInside();
   if (room.nav) room.nav.spent = 0;
   updateCast(dt);
@@ -808,7 +809,7 @@ function frame(simDt) {
   // (Michael's sit-downs are life.js's now, with everyone else's: michaelSits no longer runs)
   if (mode && !G.over) mode.update(dt);
   placeTags();
-  crumbs.update(dt); words.update(dt); tint.update(dt);
+  asideTick(renderer, xr); crumbs.update(dt); words.update(dt); tint.update(dt);
   room.update && room.update(dt);
   windTick(dt);
   if (details) details.update(dt);

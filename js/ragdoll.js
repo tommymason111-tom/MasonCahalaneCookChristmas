@@ -1863,7 +1863,7 @@ export class Ragdoll {
       _q2.set(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w); let lo = Infinity, lx = 0, lz = 0;
       for (let j = SL.at[k]; j < SL.at[k + 1]; j++) { _fl.set(SL.p[j * 3], SL.p[j * 3 + 1], SL.p[j * 3 + 2]).applyQuaternion(_q2); if (_fl.y < lo) { lo = _fl.y; lx = _fl.x; lz = _fl.z; } }
       const f = FLOOR.at ? FLOOR.at(b.position.x + lx, b.position.z + lz) : 0, dip = f - 0.004 - (lo + b.position.y);
-      if (dip > 0) { const v = b.velocity; b.position.y += dip; if (v.y < 0) v.y = 0; v.x *= 0.92; v.z *= 0.92; b.angularVelocity.scale(0.95, b.angularVelocity); } });
+      if (dip > 0) { const v = b.velocity; b.position.y += dip; if (v.y < 0) v.y = 0; const t = this.world.dt * 90, gr = Math.pow(0.92, t); v.x *= gr; v.z *= gr; b.angularVelocity.scale(Math.pow(0.95, t), b.angularVelocity); } });
   }
   // ---- ragdoll mode: joint limits every substep, plus weak flailing muscles when held ----
   control() {
@@ -1873,6 +1873,7 @@ export class Ragdoll {
     this.limits();
     const s = this.strength;
     if (s <= 0.001) return;
+    const k = 1 - Math.pow(1 - 0.3 * s, this.world.dt * 90);      // (as strong however long the step is)
     for (const p of this.list) {
       const b = p.body;
       if (p.grabbed) continue;
@@ -1884,7 +1885,7 @@ export class Ragdoll {
       const ang = 2 * Math.atan2(sinHalf, _q.w);
       let tx = 0, ty = 0, tz = 0;
       if (sinHalf > 1e-5) { const f = ang * 12 / sinHalf; tx = _q.x * f; ty = _q.y * f; tz = _q.z * f; }
-      const w = b.angularVelocity, k = 0.3 * s;
+      const w = b.angularVelocity;
       w.x += (tx - w.x) * k; w.y += (ty - w.y) * k; w.z += (tz - w.z) * k;
     }
   }

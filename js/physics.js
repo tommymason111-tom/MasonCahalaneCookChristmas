@@ -85,11 +85,15 @@ export function createPhysics(room) {
   const addBox = (x0, x1, z0, z1, h = 0.5) => addStatic(new CANNON.Box(new CANNON.Vec3((x1 - x0) / 2, h / 2, (z1 - z0) / 2)), (x0 + x1) / 2, h / 2, (z0 + z1) / 2, null, true);
   return {
     world, removeBox, addBox,
-    step(dt) {
-      // fixed timestep so the ragdoll behaves the same at 72fps, 90fps or on a phone
-      acc += Math.min(dt, 0.05);
+    step(dt, even = false) {
       if ((refreshT -= dt) <= 0) { refreshT = 0.15; refresh(); }
       let n = 0;
+      // IN A HEADSET, just as much as this picture needs: one step the length of the picture (two if it came late, three at the very most). At
+      // ninety steps a second and 72 pictures, every fourth picture did two steps and the rest one: whoever you were carrying juddered in your
+      // hand, and that picture cost twice as much. And a late one did three, which made the next one late too
+      if (even) { const d = Math.min(dt, 0.05); acc = 0; if (d < 0.002) return 0; n = Math.max(1, Math.min(3, Math.round(d * 72 + 0.1))); for (let i = 0; i < n; i++) world.step(d / n); return n; }
+      // fixed timestep so the ragdoll behaves the same at 72fps, 90fps or on a phone
+      acc += Math.min(dt, 0.05);
       while (acc >= STEP && n < 3) { world.step(STEP); acc -= STEP; n++; }
       if (n === 3) acc = 0;                     // (never more than 3 catch-up steps a frame: no spiral when lots of people go flying)
       return n;
