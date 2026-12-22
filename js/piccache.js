@@ -8,7 +8,13 @@
 //   drawKept(key, canvas)       draw a kept one instead of painting it (false if there isn't one)
 //   keep(key, group, canvas)    keep a freshly painted one (group: what it is, without the fingerprint, so the old one goes)
 //   takeData / keepData         the same for plain data (typed arrays: a lighter copy of someone's shape, quality.js)
+//   takeGeo / keepGeo           the same for a shape (Teddy's coat, the belly)
 //   getData(key)                a big one read on its own when it's wanted (keys 'fin|...': a person's finished skin, ragdoll.js)
+// READY-MADE (assets/ready/, listed in js/ready.js): the very same records, made beforehand by tools/ready.mjs and sent with the
+// game, so the first time on a device is as quick as the next: nothing's painted, skinned or measured there. A pack's only fetched
+// if something in it is wanted and isn't kept already, and what's in it goes into the store like anything else. Each record's found
+// by its whole key (the fingerprint of the code that makes it and all), so a pack that's out of date is never used: it's just made here
+import READY from './ready.js';
 const DB = 'xm-pics' + (typeof location !== 'undefined' && /\/quest\//.test(location.pathname) ? '-test' : ''),      // (the test page (tools/questpage.sh) keeps its own: the real game's are never swapped for a test's)
    STORE = 'pics', DBV = 1;
 const OFF = (() => { try { return /[?&]nopiccache/.test(location.search); } catch (e) { return false; } })();
@@ -22,23 +28,47 @@ const mem = new Map();      // key -> ImageBitmap, unpacked and waiting to be dr
 const groups = new Map();   // group -> the key kept for it
 export const stats = { hits: 0, kept: 0, loadMs: 0, n: 0 };
 let pre = null;
+// (53 bits of a key: enough to tell a few hundred apart, and short enough to list)
+export const short = (k) => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < k.length; i++) { const c = k.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); };
+const packs = new Map(), NOPACKS = OFF || (() => { try { return /[?&]noready/.test(location.search); } catch (e) { return false; } })() || typeof DecompressionStream === 'undefined';
+const packOf = (key) => { if (NOPACKS) return null; const h = short(key); return READY.packs.find(p => p.keys.includes(h)) || null; };
+// a pack, fetched and opened: key -> record. (once: whatever's not been taken out of it is still there for whoever wants it next)
+function openPack(P) { let p = packs.get(P.f); if (p) return p;
+  p = (async () => { const t0 = performance.now(), res = await fetch('./' + P.f); if (!res.ok) throw new Error('ready-made ' + res.status);
+    const buf = await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), n = new DataView(buf).getUint32(0, true), head = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), from = 4 + n + ((4 - (n & 3)) & 3), T = { f32: Float32Array, u32: Uint32Array, u16: Uint16Array, u8: Uint8Array, i32: Int32Array, i16: Int16Array, i8: Int8Array, f64: Float64Array, u8c: Uint8ClampedArray };
+    const un = (v) => { if (v == null || typeof v !== 'object') return v; if (Array.isArray(v)) return v.map(un);
+      if (v.$a) return new T[v.$a](buf.slice(from + v.o, from + v.o + v.n)); if (v.$b) return new Blob([new Uint8Array(buf, from + v.o, v.n)], { type: v.$b }); const o = {}; for (const k in v) o[k] = un(v[k]); return o; };
+    const m = new Map(); for (const [k, group, v] of head) m.set(k, { group, v, open: () => un(v) }); stats.packs = (stats.packs || 0) + 1; stats.packMs = Math.round((stats.packMs || 0) + performance.now() - t0); return m; })();
+  packs.set(P.f, p); p.catch((e) => { console.warn('ready-made', P.f, e.message); }); return p; }
+// (started early: the family's, one after another, while there's nothing else to wait for)
+export async function fetchReady(who = null) { if (NOPACKS) return; const kept = await keysP; for (const P of READY.packs) if (P.who && (!who || who.includes(P.who)) && !P.keys.every(h => kept.has(h))) try { await openPack(P); } catch (e) {} }
+let keysIn; const keysP = new Promise(r => { keysIn = r; });      // (what's kept already, by short key)
 // (again: another house in the same page (the headset): its pictures read in too, and the same house's again)
 export function preload({ skip = [], again = false } = {}) {
   if (again) pre = null;
   return pre || (pre = (async () => { const t0 = performance.now();
-    try { const db = await open(); if (!db) return;
+    try { const db = await open(); if (!db) { keysIn(new Set()); await fromPacks(new Set(), skip, again); return; }
       // (the keys first: big records read on their own when they're wanted (a finished skin: getData) are left where they are)
       const keys = await new Promise((res) => { try { const out = [], rq = db.transaction(STORE, 'readonly').objectStore(STORE).openKeyCursor();
         rq.onsuccess = () => { const c = rq.result; if (!c) return res(out); out.push(c.key); c.continue(); }; rq.onerror = () => res(out); } catch (e) { res([]); } });
+      const have = new Set(keys.map(k => short(String(k)))); keysIn(have); const packed = fromPacks(have, skip, again);
       const st = db.transaction(STORE, 'readonly').objectStore(STORE);
       const recs = await Promise.all(keys.filter(k => !String(k).startsWith('fin|')).map(k => new Promise((res) => { try { const rq = st.get(k); rq.onsuccess = () => res([k, rq.result]); rq.onerror = () => res([k, null]); } catch (e) { res([k, null]); } })));
       await Promise.all(recs.map(async ([key, v]) => { if (!v || !(v.blob || v.data)) return; if (v.group) groups.set(v.group, key); if (skip.some(x => String(key).includes(x))) return;
         if (v.data) { mem.set(key, v.data); stats.n++; return; }
         try { mem.set(key, await createImageBitmap(v.blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); stats.n++; } catch (e) {} }));
       for (const k of keys) if (String(k).startsWith('fin|')) { const g = String(k).split('|').slice(0, 2).join('|'); groups.set(g, k); }
-    } catch (e) {}
+      await packed;
+    } catch (e) { keysIn(new Set()); }
     stats.loadMs = Math.round(performance.now() - t0); })());
 }
+// this house's ready-made pictures and small things, if any of them aren't kept here yet. (If they're slow to come, the house isn't
+// held up for them: it's painted here, as it always was)
+async function fromPacks(have, skip, again) { if (NOPACKS) return;
+  const want = READY.packs.filter(P => P.house && !skip.includes(P.house) && !P.keys.every(h => have.has(h))); if (!want.length) return;
+  const all = Promise.all(want.map(async (P) => { const m = await openPack(P); await Promise.all([...m].map(async ([key, q]) => { if (have.has(short(key)) || mem.has(key)) return; const r = q.open(); if (r.data) { mem.set(key, r.data); stats.n++; } else try { mem.set(key, await createImageBitmap(r.blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); stats.n++; } catch (e) {} put(key, q.group, { ...r, group: q.group, t: Date.now() }); })); packs.delete(P.f); }));
+  await Promise.race([all.catch(() => {}), new Promise(r => setTimeout(r, 6000))]); }
 // (a picture stays unpacked after it's drawn: the same one can be asked for twice (one carpet in two rooms); release() lets them all go)
 export function take(key) { const b = mem.get(key); if (!b || !b.close) return null; stats.hits++; return b; }
 export function takeData(key) { const b = mem.get(key); if (!b || b.close) return null; mem.delete(key); stats.hits++; return b; }
@@ -69,9 +99,16 @@ function put(key, group, rec) { open().then((db) => { if (!db) return; try {
 } catch (e) {} }); }
 export function keepData(key, group, data) { if (!OFF) put(key, group, { data, group, t: Date.now() }); }
 // one big record read when it's wanted (not unpacked by preload: keys starting 'fin|', a person's finished skin, ragdoll.js)
-export async function getData(key) { try { const db = await open(); if (!db) return null;
-  return await new Promise((res) => { try { const rq = db.transaction(STORE, 'readonly').objectStore(STORE).get(key); rq.onsuccess = () => res(rq.result ? rq.result.data || null : null); rq.onerror = () => res(null); } catch (e) { res(null); } });
+export async function getData(key) { try { const db = await open();
+  const got = db ? await new Promise((res) => { try { const rq = db.transaction(STORE, 'readonly').objectStore(STORE).get(key); rq.onsuccess = () => res(rq.result ? rq.result.data || null : null); rq.onerror = () => res(null); } catch (e) { res(null); } }) : null;
+  if (got) return got; const P = packOf(key); if (!P) return null;
+  // (ready-made: with it come the small things about the same person: their eyes, their grips, their lighter copies)
+  const m = await openPack(P), q = m.get(key); if (!q) return null; for (const [k, x] of m) if (k !== key && !mem.has(k) && !x.out) { x.out = true; const r = x.open(); mem.set(k, r.data || null); put(k, x.group, { ...r, group: x.group, t: Date.now() }); }
+  const r = q.open(); stats.hits++; put(key, q.group, { data: r.data, group: q.group, t: Date.now() }); if (db) packs.delete(P.f); return r.data;
 } catch (e) { return null; } }
+// a shape: only its lists of numbers (and which triangles)
+export function keepGeo(key, group, g) { keepData(key, group, { at: Object.entries(g.attributes).map(([name, a]) => ({ name, array: a.array.slice(), size: a.itemSize, norm: a.normalized })), index: g.index ? g.index.array.slice() : null }); }
+export function takeGeo(key, THREE) { const d = takeData(key); if (!d || !d.at) return null; const g = new THREE.BufferGeometry(); for (const a of d.at) g.setAttribute(a.name, new THREE.BufferAttribute(a.array, a.size, a.norm)); if (d.index) g.setIndex(new THREE.BufferAttribute(d.index, 1)); return g; }
 // pictures unpacked but never asked for this time (another house's, an old one): let go of their memory once loading's done.
 // (the plain data stays: it's small, and it's the family's shapes, who only come in once the house is up)
 export function release() { for (const [k, b] of [...mem]) if (b.close) { try { b.close(); } catch (e) {} mem.delete(k); } }
