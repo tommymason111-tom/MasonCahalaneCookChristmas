@@ -875,7 +875,7 @@ export class Hangry {
     // distractions: the countdown, then one of them
     // (never while you've got her treat in your hand, or someone picked up: that comes first)
     const held = this.holdingWanted() || this.holding(), edible = this.edible(held), wantedHeld = edible && held.type === this.want;
-    if (this.dz) this.dz.update(dt, wantedHeld);
+    if (this.dz) try { this.dz.update(dt, wantedHeld); } catch (e) { console.error('lending a hand', e); const d = this.dz; try { d.cleanup(); } catch (e2) { console.error(e2); } d.ended = true; if (this.dz === d) this.dz = null; this.dzNext = Math.max(10, this.dzNext || 0); }      // (whatever went wrong, the game carries on without it)
     else if (!g.G.over && !wantedHeld && !(g.carrier && g.carrier.who) && !g.player.hands.some(q => q.heldPart) && (this.dzNext -= dt) <= 0) { if (!this.dzStart()) this.dzNext = 1.5; }
     // the HUD
     const st = stageOf(h.v), dz = this.dz && !this.dz.ended ? this.dz : null, dw = dz ? dz.words() : null;
