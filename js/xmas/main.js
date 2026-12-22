@@ -1094,7 +1094,7 @@ renderer.xr.addEventListener('sessionstart', () => { try { renderer.xr.getRefere
   };
   vrBtn.addEventListener('click', press);
   // (a headset: from the title straight into the hallway, where the rest is chosen)
-  const tb = document.getElementById('title-vr'); if (AHEAD && tb) { tb.addEventListener('click', press); const up = () => { tb.textContent = 'PLAY IN VR'; tb.disabled = false; tb.hidden = false; }; if (APP.hallUp) up(); else { APP.onHall = up; hallReady(); setTimeout(up, 2500); } }
+  const tb = document.getElementById('title-vr'); if (AHEAD && tb) { tb.addEventListener('click', press); const up = () => { tb.textContent = 'PLAY IN VR'; tb.disabled = false; tb.hidden = false; }; if (APP.hallUp) up(); else { APP.onHall = up; hallReady(); setTimeout(up, 9000); } }      // (not before the hallway's really ready: gone into early, its first second was all stops and starts. After nine seconds, whatever)
   APP.xr = true;
 })();
 document.getElementById('play-flat').addEventListener('click', () => { document.getElementById('ready-screen').hidden = true; APP.world.startFlat(); });
