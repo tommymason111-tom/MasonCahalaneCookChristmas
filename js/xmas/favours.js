@@ -15,7 +15,9 @@ import { addHoldSpecs } from '../hold.js';
 import { part, merge, cyl, sph, box } from '../geo.js';
 import { FAMILY } from './family.js';
 import { HABITS } from './habits.js';
-import { reachableNear, sensibleSpot, roomAt, zoneAt, floorY, faceURL, who, nm, aName, EMOJI, aimMix } from './feednan.js';
+import { reachableNear, sensibleSpot, roomAt, zoneAt, floorY as boardsY, faceURL, who, nm, aName, EMOJI, aimMix } from './feednan.js';
+// (the floor you see, its planks and rugs, not the bare boards under it: floortop.js. The footprints, the mop and the lights lie on it)
+const floorY = (room, x, z) => (room.floorUnder ? room.floorUnder(x, z) : boardsY(room, x, z));
 
 const rnd = (a, b) => a + Math.random() * (b - a), pick = (a) => a[Math.floor(Math.random() * a.length)], clamp = (x, a, b) => x < a ? a : x > b ? b : x;
 const V3 = THREE.Vector3, _a = new V3(), _b = new V3(), _c = new V3(), _d = new V3(), _e = new V3(), _q = new THREE.Quaternion(), _2a = new THREE.Vector2(), _2b = new THREE.Vector2(), _m = new THREE.Matrix4(), _col = new THREE.Color();

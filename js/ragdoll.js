@@ -1870,6 +1870,10 @@ export class Ragdoll {
   // a safety net under a ragdoll: no part ever ends up under the floor (a raised floor, a deck, a step: FLOOR.at gives its height
   // at x, z), and nothing goes fast enough to tunnel through a floor in one step (hit hard: the speed is capped at 14 m/s, 40 if they were flung on purpose)
   floorNet() {
+    // (well down in the floor they're over: let go of with your hand under it. They're brought up on top all in one piece, and still. Each
+    //  part by itself pulled every joint apart, and with the ground pushing back at them as well they shot metres into the air)
+    const F = FLOOR.at, hp = this.parts.pelvis.body.position, fh = F ? F(hp.x, hp.z) : 0; let deep = 0; for (const p of this.list) { const b = p.body.position, f = F ? F(b.x, b.z) : 0, d = f + Math.min(0.12, p.radius || 0.08) - b.y; if (d > deep && Math.abs(f - fh) < 0.1) deep = d; }
+    if (deep > 0.22) for (const p of this.list) { const b = p.body, v = b.velocity, h = Math.hypot(v.x, v.z), k = h > 2 && !this.flung ? 2 / h : 1; b.position.y += deep; v.set(v.x * k, Math.min(0, v.y) * 0.3, v.z * k); if (!this.flung) b.angularVelocity.set(0, 0, 0); }
     for (const p of this.list) { const b = p.body, v = b.velocity, sp = v.x * v.x + v.y * v.y + v.z * v.z;
       const cap = this.flung ? 40 : 14;      // (flung on purpose (Fling the Family: Character.released): fast enough to go the length of the lane)
       if (sp > cap * cap) { const k = cap / Math.sqrt(sp); v.x *= k; v.y *= k; v.z *= k; }

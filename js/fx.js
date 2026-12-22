@@ -17,7 +17,7 @@ export class Crumbs {
     this.life = new Float32Array(MAX_CRUMBS);
     this.size = new Float32Array(MAX_CRUMBS);
     this.next = 0;
-    this.active = 0;
+    this.active = 0; this.floor = null;
     this._m = new THREE.Matrix4(); this._c = new THREE.Color();
     for (let i = 0; i < MAX_CRUMBS; i++) { this.mesh.setColorAt(i, this._c.set(0xffffff)); }
     this._m.makeScale(0, 0, 0);
@@ -51,7 +51,8 @@ export class Crumbs {
       const j = i * 3;
       this.v[j + 1] -= 9.8 * dt;
       this.p[j] += this.v[j] * dt; this.p[j + 1] += this.v[j + 1] * dt; this.p[j + 2] += this.v[j + 2] * dt;
-      if (this.p[j + 1] < 0.006) { this.p[j + 1] = 0.006; this.v[j + 1] *= -0.25; this.v[j] *= 0.5; this.v[j + 2] *= 0.5; }
+      const f = (this.floor ? this.floor(this.p[j], this.p[j + 2]) : 0) + 0.006;      // (the floor you see: floortop.js)
+      if (this.p[j + 1] < f) { this.p[j + 1] = f; this.v[j + 1] *= -0.25; this.v[j] *= 0.5; this.v[j + 2] *= 0.5; }
       const s = this.life[i] > 0 ? this.size[i] * Math.min(1, this.life[i] * 3) : 0;
       m.makeScale(s, s, s); m.setPosition(this.p[j], this.p[j + 1], this.p[j + 2]);
       this.mesh.setMatrixAt(i, m);
