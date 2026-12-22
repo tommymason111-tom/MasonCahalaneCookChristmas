@@ -19,11 +19,14 @@ function build(room) {
   for (const c of room.colliders || []) if (c && c.min && c.max) add(c.min.x, c.min.y, c.min.z, c.max.x, c.max.y, c.max.z);
   for (const b of room.blockers || []) if (b && !b.soft && !b.door && (b.y1 ?? 0) >= 1.5) add(      // (not an open door's keep-clear space: the door itself is what's solid)
    b.x0, (b.y0 ?? 0) - 0.5, b.z0, b.x1, b.y1, b.z1);
-  return { boxes, grid, n: (room.colliders || []).length + (room.blockers || []).length };
+  return { boxes, grid, n: (room.colliders || []).length + (room.blockers || []).length, m: still(room) };
 }
 
+// how many of them are really in it (a cupboard opening adds a keep-clear space that isn't: no need to sort the whole house again for that)
+function still(room) { let m = (room.colliders || []).length; for (const b of room.blockers || []) if (b && !b.door) m++; return m; }
 export function sweep(room, p0, p1, r, out, wallsOnly = false, inside = null) {
   let S = room.__sweep; const n = (room.colliders || []).length + (room.blockers || []).length;
+  if (S && S.n !== n && S.m === still(room)) S.n = n;
   if (!S || S.n !== n) S = room.__sweep = build(room);
   const dx = p1.x - p0.x, dy = p1.y - p0.y, dz = p1.z - p0.z;
   if (dx * dx + dy * dy + dz * dz < 1e-10) return false;
