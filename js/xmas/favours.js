@@ -245,7 +245,7 @@ const TASK = {
       if (f.stage === 'show') { mouth(); td.stop(); td.face = td.faceV.set(p.x, p.z); td.idle = 'up'; if (f.stT > 1.2) toss(); }      // (up on his back legs with it in his mouth, so you can't miss him; then he drops it at your feet)
       else if (f.stage === 'bring') { mouth(); const y = f.look(), w = f.vr ? 0.75 : 1.15, x = p.x + Math.sin(y) * w, z = p.z + Math.cos(y) * w, s = f.stand(x, z) ? { x, z } : { x: p.x, z: p.z }; const d = Math.hypot(td.x - s.x, td.z - s.z), dp = Math.hypot(td.x - p.x, td.z - p.z); if (d > 0.3 && dp > 0.6) td.goTo(s.x, s.z, 2, 0.22); else td.stop(); if (d <= 0.32 || dp <= 0.62 || f.stT > 6) toss(); }
       else if (f.stage === 'wait') { td.stop(); td.face = td.faceV.set(p.x, p.z); if (Math.random() < dt * 0.25) g.sfx('bark', td.pos, 0.35); if (f.stT > 3 && (it.pos.distanceTo(p) > 3.4 || f.stT > 14)) go('fetch'); }
-      else if (f.stage === 'held') { td.face = td.faceV.set(p.x, p.z); if (Math.random() < dt * 0.5) g.sfx('bark', td.pos, 0.4); if (!held) { if (it.vel.length() > 1.4) { f.throws++; g.sfx('bark', td.pos, 0.6); td.face = null; go('fetch'); } else go('wait'); } }
+      else if (f.stage === 'held') { td.face = td.faceV.set(p.x, p.z); if (Math.random() < dt * 0.5) g.sfx('bark', td.pos, 0.4); if (!held) { if (it.vel.length() > 0.8) { f.throws++; g.sfx('bark', td.pos, 0.6); td.face = null; go('fetch'); } else go('wait'); } }
       else if (f.stage === 'fetch') { const d = Math.hypot(td.x - it.pos.x, td.z - it.pos.z); td.goTo(it.pos.x, it.pos.z, 3.4, 0.2); if ((d < 0.42 && it.pos.y - floorY(g.room, it.pos.x, it.pos.z) < 0.4 && f.stT > 0.3) || f.stT > 5) { g.sfx('munch', td.pos, 0.4); mouth(); td.headPos(_b); _b.y += 0.14; td.heart(_b); if (f.throws >= f.want) { f.stage = 'done'; f.win(); } else go('bring'); } }
       else mouth(); },
     press(f) { if (f.stage === 'wait' && f.p.flatMode) f.take(f.p.flatHolder); },
@@ -294,13 +294,13 @@ export class Favour {
   // wide: this far round to the side will do too (radians)
   // (nose to a wall: after a second or so, just off to the side; nowhere there either, and only then, anywhere round you)
   wide() { const w = this.M.dzWait; return this.phase ? 1.35 : w > 3 ? 3.14 : w > 1.2 ? 1.35 : 0; }
-  spot(want, wide = 0, not = null) {
+  spot(want, wide = 0, not = null, bad = null) {
     const g = this.g, W = this.M.ways, h = this.p.head, y0 = this.look(), fl = this.floor(), lim = Math.max(this.half(), wide), go = this.M.going, td = this.id !== 'teddy' && this.id !== 'lisa' ? g.teddy : null, A = W.made ? W.about(h.x, h.z, 2.4) : null; let best = null, bs = 1e9;
     const ox = h.x + go.x, oz = h.z + go.y;      // (you're walking: a step or so further on)
     for (let i = 0; i < 80; i++) { const a = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.08; if (Math.abs(a) > lim) break; const sa = Math.sin(y0 + a), ca = Math.cos(y0 + a);
       for (let n = 0; n < 23; n++) { const d = want + (n % 2 ? 1 : -1) * Math.ceil(n / 2) * 0.1; if (d < 0.8 || d > 2) continue; let s = Math.abs(a) * 1.5 + Math.abs(d - want) * 0.5 + Math.max(0, 1.1 - d) * 3 + Math.max(0, d - 1.5) * 0.9; if (s >= bs) continue;
-        const x = ox + sa * d, z = oz + ca * d; if (A) { const q = W.free(x, z); if (!q) continue; if (q < 2) s += 0.05; const v = W.sees(A, h.x, h.z, x, z); if (!v) continue; if (v < 2) s += 0.4; } else if (!this.stand(x, z)) continue;
-        if (s >= bs || Math.abs(floorY(g.room, x, z) - fl) > 0.35) continue; if (td && Math.hypot(td.x - x, td.z - z) < 0.4) s += 0.3;
+        const x = ox + sa * d, z = oz + ca * d; if (A) { const q = W.free(x, z); if (!q) continue; if (q < 2) s += 0.2; if (s >= bs) continue; const v = W.sees(A, h.x, h.z, x, z); if (!v) continue; if (v < 2) s += 0.4; } else if (!this.stand(x, z)) continue;
+        if (s >= bs || Math.abs(floorY(g.room, x, z) - fl) > 0.35 || (bad && bad.some(o => Math.hypot(o.x - x, o.z - z) < 0.12))) continue; if (td && Math.hypot(td.x - x, td.z - z) < 0.4) s += 0.3;
         for (const o of g.cast) { if (o === this.c || !this.inWay(o, h, x, z)) continue; s += (not && not.has(o)) || !this.canMove(o) ? 99 : 0.45; if (s >= bs) break; } if (s >= Math.min(bs, 90)) continue;
         bs = s; best = { x, z, a, d }; } }
     return best; }
@@ -313,7 +313,11 @@ export class Favour {
     for (let i = 0; i < 16; i++) for (const d of [0.6, 0.85, 1.1, 1.5, 2]) { if (d >= bd) break; const x = q.x + Math.sin(i * 0.3927) * d, z = q.z + Math.cos(i * 0.3927) * d; if (!W.free(x, z) || Math.hypot(x - h.x, z - h.z) < 0.55 || Math.hypot(x - s.x, z - s.z) < 0.62 || W.walled(q.x, q.z, x, z) || Math.abs(floorY(g.room, x, z) - floorY(g.room, q.x, q.z)) > 0.3) continue; const dx = s.x - h.x, dz = s.z - h.z, u = clamp(((x - h.x) * dx + (z - h.z) * dz) / (dx * dx + dz * dz || 1), 0, 1); if (Math.hypot(x - h.x - dx * u, z - h.z - dz * u) < 0.42 || g.cast.some(e => e !== o && Math.hypot(e.rag.root.x - x, e.rag.root.z - z) < 0.45)) continue; bd = d; b = { x, z }; }
     if (!b) return false; if (this.M.H) this.M.H.stop(o); if (g.life) g.life.release(o); o.state = 'idle'; o.stateT = 0; o.path = o.chase = o.walkGoal = null; o.life = { k: 'none', until: (g.life ? g.life.t : 0) + 5 }; o.nextMove = 5; o.glide = { x0: q.x, z0: q.z, x: b.x, z: b.z, y0: o.rag.yaw, yaw: o.rag.yaw, t: 0, dur: 0.22 + bd * 0.12 }; return true; }
   // the spot, with anybody who was in it moved out of it
-  clearSpot(want, wide) { const not = new Set(); for (let n = 0; n < 5; n++) { const s = this.spot(want, wide, not); if (!s) return null; const L = this.g.cast.filter(o => o !== this.c && this.inWay(o, this.p.head, s.x, s.z)), no = L.find(o => !this.aside(o, s)); if (!no) return s; not.add(no); } return null; }
+  clearSpot(want, wide) { const not = new Set(), bad = [];
+    for (let n = 0; n < 7; n++) { const s = this.spot(want, wide, not, bad); if (!s) break; if (this.brushes(s)) { bad.push(s); continue; } const L = this.g.cast.filter(o => o !== this.c && this.inWay(o, this.p.head, s.x, s.z)), no = L.find(o => !this.aside(o, s)); if (!no) return s; not.add(no); }
+    return null; }
+  // stood there, they'd be touching something: the back of a chair, a cupboard's corner (gone by the house's real shapes)
+  brushes(s) { const S = globalThis.XM && globalThis.XM.solid; if (!S || !S.hits) return false; const y0 = floorY(this.g.room, s.x, s.z), H = this.id === 'teddy' ? [0.2] : [0.45, 0.9, 1.3]; for (const y of H) for (let i = 0; i < 8; i++) { _a.set(s.x, y0 + y, s.z); _b.set(s.x + Math.sin(i * 0.7854) * 0.18, y0 + y, s.z + Math.cos(i * 0.7854) * 0.18); if (S.hits(_a, _b, 0.18) || S.hits(_b, _a, 0.18)) return true; } return false; }
   make(type, at, loose = true) { const g = this.g; g.__nhNoGuard = loose; let it; try { it = g.items.spawn(type, at); } finally { g.__nhNoGuard = false; } it.temp = false; it.stick = false; it.onPlace = null; if (loose) it.resting = true; return it; }
   pulse(a, ms) { const h = this.holder(); if (h && h.pulse) h.pulse(a, ms); }
   hint(t) { if (this.vr) { if (this.g.vr && !(this.hintT > this.t)) { this.hintT = this.t + 3; this.g.vr.say(t, 2.2); } } else this.g.touch && this.g.touch.hint(t); }
