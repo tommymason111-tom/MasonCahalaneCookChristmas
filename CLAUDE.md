@@ -63,6 +63,10 @@ Every update bumps the version (like Ronnie Simulator).
   on the floor and the sign, the hop), `vrparts.js` (the cards, buttons, glow, gold pointer), `vrcards.js` (paper, holly, fonts), `vrhall.js` (the hallway), `vrcomfort.js` (walking
   speed, turning, sitting, the blink), `readout.js` (the test readout on the right wrist). Changing house, game or player
   never leaves VR or loads the page again: `switchTo()` in `main.js`. Anything held for one house must be let go in `clearHouse()`.
+- `js/xmas/ways.js`: the way to the food in Nan's Hangry (the lights on the floor in the headset, the arrow on a phone or
+  computer). A 10 cm map of where you can walk, made from the room's own blockers (the ones that stop the player), so a
+  route never goes through a wall; doors aren't walls (it says to open a shut one). If you add furniture, give it a
+  blocker and the route goes round it. `Gps` in `feednan.js` uses it; `vrhouse.js` draws the lights. (`js/nav.js` is the family's own.)
 - `js/xmas/carols.js`: the synthesised carol music box.
 - `js/xmas/xfood.js`: the Christmas food and drink (added to `config.js` FOODS and `foods.js` EXTRA_GEO).
 - `js/levels/sandybay.js` (Nan's new house) and `js/levels/tewkes.js` (Nan's old house): built with `js/levels/kit.js`.

@@ -130,7 +130,7 @@ export class HouseUi {
 }
 
 // ---------------- NAN'S HANGRY: the card over her head, the fairy lights, the sign ----------------
-const NL = 46, STEP = 0.3;
+const NL = 46, WIRE = NL + 60;      // (how many are lit at once: 14 m of them; the wire has more points, to go over the edge of each stair)
 class NanCards {
   constructor(R) {
     const G = this.root = new THREE.Group(); R.add(G); const w = 0.80, h = 0.27; this.t = 0;
@@ -142,18 +142,18 @@ class NanCards {
     const at = Array.from({ length: NL }, (_, i) => [0, -50, 0, ['#ffd27a', '#ff6a5a', '#7ae08a', '#ffd27a', '#7ab8ff'][i % 5]]); this.lights = fairy(at, 0.022); [this.bulbs, this.halo] = this.lights.children; this.col = this.halo.geometry.attributes.color.array.slice(); this.halo.material.fog = this.bulbs.material.fog = false;
     const pool = V.paint(0.1, 0.1, (g, W) => { g.clearRect(0, 0, W, W); const r = g.createRadialGradient(W / 2, W / 2, 0, W / 2, W / 2, W / 2); r.addColorStop(0, 'rgba(255,190,80,0.75)'); r.addColorStop(1, 'rgba(255,180,60,0)'); g.fillStyle = r; g.fillRect(0, 0, W, W); }, 640);
     this.pools = new THREE.InstancedMesh(new THREE.PlaneGeometry(0.36, 0.36).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: pool, transparent: true, depthWrite: false, toneMapped: false, fog: false }), NL); this.pools.renderOrder = 3;
-    const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NL * 6), 3).setUsage(THREE.DynamicDrawUsage)); { const I = []; for (let i = 0; i < NL - 1; i++) { const a = i * 2; I.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } wg.setIndex(I); } this.wire = new THREE.Mesh(wg, new THREE.MeshBasicMaterial({ color: 0x16402a, side: THREE.DoubleSide, fog: false }));
-    for (const o of [this.bulbs, this.halo, this.pools, this.wire]) { o.frustumCulled = false; } this.trail = new THREE.Group(); this.trail.add(this.lights, this.pools, this.wire); G.add(this.trail); G.traverse(quiet); this.n = 0; this.nextT = 0; this.from = new THREE.Vector2(1e6, 0); this.to = new THREE.Vector3(1e6, 0, 0); G.visible = false;
+    const wg = new THREE.BufferGeometry(); wg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(WIRE * 6), 3).setUsage(THREE.DynamicDrawUsage)); { const I = []; for (let i = 0; i < WIRE - 1; i++) { const a = i * 2; I.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } wg.setIndex(I); } this.wire = new THREE.Mesh(wg, new THREE.MeshBasicMaterial({ color: 0x16402a, side: THREE.DoubleSide, fog: false }));
+    for (const o of [this.bulbs, this.halo, this.pools, this.wire]) { o.frustumCulled = false; } this.trail = new THREE.Group(); this.trail.add(this.lights, this.pools, this.wire); G.add(this.trail); G.traverse(quiet); this.n = 0; this.R = null; this.rs = 0; G.visible = false;
   }
-  hide() { this.root.visible = false; this.nextT = 0; this.pop = 0; }
-  // D: { v, stage, nan, pts (the way there: Vector2s, from you to it), door ({ x, z }: where it goes into the next room), goal, near, name, line, pic, url, beside, where }
+  hide() { this.root.visible = false; this.R = null; this.pop = 0; }
+  // D: { v, stage, nan, way (the GPS: its route, and how far along it you are: feednan.js, ways.js), door ({ x, z }: where it goes into the next room), goal, near, name, line, pic, url, beside, where }
   update(dt, D, ui) {
-    this.root.visible = true; this.t += dt; const e = ui.eye(_v), ex = e.x, ey = e.y, ez = e.z, room = ui.W.room;
+    this.root.visible = true; this.t += dt; const e = ui.eye(_v), ex = e.x, ey = e.y, ez = e.z;
     // over her head: how she's doing
     const j = D.nan, M = this.meter; M.visible = !!j; if (j) { const h = j.headPos(_w), up = j.bubble && j.bubble.visible ? 0.84 : 0.40; this.up = this.up == null ? up : this.up + (up - this.up) * Math.min(1, dt * 7); const d = Math.hypot(h.x - ex, h.z - ez), k = clamp(d / 2.6, 0.55, 1.7); M.position.set(h.x, h.y + this.up + (k - 1) * 0.10, h.z); M.scale.setScalar(k * (D.stage >= 2 ? 1 + 0.025 * Math.sin(this.t * 7) : 1)); M.up.set(0, 1, 0); M.lookAt(ex, ey, ez); this.faces.forEach((f, i) => { f.visible = i === D.stage; });
       const v = Math.round(D.v * 100); if (v !== this.v) { this.v = v; again(this.btex, this.bw, this.bh, 900, (g, W, H) => bar(g, 1, 1, W - 2, H - 2, clamp(v / 100, 0.02, 1))); } }
-    // the lights: counted back from where they go, so each stays put as you walk
-    const has = !!(D.goal && D.pts && D.pts.length > 1); this.trail.visible = has; if (has && (this.nextT -= dt) <= 0) { this.nextT = 0.2; const a = D.pts[0], g = D.goal; if (Math.hypot(a.x - this.from.x, a.y - this.from.y) > 0.12 || this.to.distanceTo(g) > 0.1 || D.pts.length !== this.pn) { this.pn = D.pts.length; this.from.set(a.x, a.y); this.to.copy(g); this.lay(D.pts, room); } }
+    // the lights: counted back from where they go, so each stays put as you walk (the ones you've passed go out)
+    const G = D.way, R = D.goal && G && G.route, has = !!R; this.trail.visible = has; if (has && (R !== this.R || Math.abs(G.s - this.rs) > 0.1)) { this.R = R; this.rs = G.s; this.lay(R, G.s, G.ways); }
     if (has) { const c = this.halo.geometry.attributes.color, A = c.array, run = this.t * 5; for (let i = 0; i < this.n; i++) { const q = (i + run) % 9, k = 0.62 + 0.5 * Math.max(0, 1 - q / 2.2); A[i * 3] = this.col[i * 3] * k; A[i * 3 + 1] = this.col[i * 3 + 1] * k; A[i * 3 + 2] = this.col[i * 3 + 2] * k; } c.needsUpdate = true; }
     // the sign: at the next door on the way, over the thing itself once it's in the same room, or beside whoever's stopped you
     const S = this.sign, on = !!D.name && !!(D.goal || D.beside); if (on) {
@@ -164,10 +164,13 @@ class NanCards {
     } else { S.visible = false; this.pop = 0; }
     return { v: D.v, st: D.stage, what: D.title || D.name || '', where: D.where || D.line || '' };
   }
-  lay(pts, room) {
-    let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y); const all = Math.max(0, Math.floor((L - 0.55) / STEP) + 1), first = Math.max(0, all - NL), n = this.n = Math.min(NL, all), P = this.halo.geometry.attributes.position, wp = this.wire.geometry.attributes.position; const pos = (s) => { let r = s; for (let i = pts.length - 1; i > 0; i--) { const a = pts[i], b = pts[i - 1], l = Math.hypot(b.x - a.x, b.y - a.y); if (r <= l || i === 1) { const k = l ? clamp(r / l, 0, 1) : 0; return [a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k]; } r -= l; } return [pts[0].x, pts[0].y]; }; const Q = [];
-    for (let i = 0; i < NL; i++) { if (i >= n) { this.bulbs.setMatrixAt(i, _m.makeTranslation(0, -60, 0)); this.pools.setMatrixAt(i, _m); P.setXYZ(i, 0, -60, 0); continue; } const k = first + i, [x0, z0] = pos(k * STEP), x = x0 + Math.sin(k * 1.9) * 0.025, z = z0 + Math.cos(k * 2.3) * 0.025, y = room.floorAt ? room.floorAt(x, z) || 0 : 0; Q.push([x, y, z]); this.bulbs.setMatrixAt(i, _m.makeTranslation(x, y + 0.022, z)); this.pools.setMatrixAt(i, _m.makeTranslation(x, y + 0.009 + (k % 3) * 0.0012, z)); P.setXYZ(i, x, y + 0.03, z); }
-    for (let i = 0; i < NL; i++) { const q = Q[Math.min(i, n - 1)] || [0, -60, 0], a = Q[Math.max(0, Math.min(i, n - 1) - 1)] || q, b = Q[Math.min(n - 1, i + 1)] || q, dx = b[0] - a[0], dz = b[2] - a[2], l = Math.hypot(dx, dz) || 1, ox = -dz / l * 0.0045, oz = dx / l * 0.0045; wp.setXYZ(i * 2, q[0] + ox, q[1] + 0.012, q[2] + oz); wp.setXYZ(i * 2 + 1, q[0] - ox, q[1] + 0.012, q[2] - oz); }
+  lay(R, at, ways) {
+    const B = ways.lights(R); let all = B.length; while (all > 0 && B[all - 1].s < at + 0.5) all--;
+    const first = Math.max(0, all - NL), n = this.n = all - first, P = this.halo.geometry.attributes.position, wp = this.wire.geometry.attributes.position, L = [];
+    for (let i = 0; i < NL; i++) { if (i >= n) { this.bulbs.setMatrixAt(i, _m.makeTranslation(0, -60, 0)); this.pools.setMatrixAt(i, _m); P.setXYZ(i, 0, -60, 0); continue; } const k = first + i, q = B[k], w = q.step ? 0.72 : 1;      // (its pool of light's smaller on a stair: it stays on the tread)
+      this.bulbs.setMatrixAt(i, _m.makeTranslation(q.x, q.y + 0.022, q.z)); this.pools.setMatrixAt(i, _m.makeScale(w, 1, w).setPosition(q.x, q.y + 0.009 + (k % 3) * 0.0012, q.z)); P.setXYZ(i, q.x, q.y + 0.03, q.z); if (i < n - 1) ways.wire(R, q, B[k + 1], L); else L.push([q.x, q.y, q.z]); }
+    const c = Math.min(L.length, WIRE); for (let i = 0; i < c; i++) { const q = L[i], a = L[Math.max(0, i - 1)], b = L[Math.min(c - 1, i + 1)], dx = b[0] - a[0], dz = b[2] - a[2], l = Math.hypot(dx, dz) || 1, ox = -dz / l * 0.0045, oz = dx / l * 0.0045; wp.setXYZ(i * 2, q[0] + ox, q[1] + 0.012, q[2] + oz); wp.setXYZ(i * 2 + 1, q[0] - ox, q[1] + 0.012, q[2] - oz); }
+    this.wire.geometry.setDrawRange(0, Math.max(0, c - 1) * 6);
     for (const a of [this.bulbs.instanceMatrix, this.pools.instanceMatrix, P, wp]) a.needsUpdate = true;
   }
 }

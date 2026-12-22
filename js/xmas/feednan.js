@@ -23,6 +23,7 @@
 // raised floor or inside anything) and rescueFood(game) (anything that ends up somewhere you can't get to is put back).
 import * as THREE from 'three';
 import { later, step } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
+import { Ways } from './ways.js';      // (the way to everything, only ever where you can walk)
 import { FOODS } from '../config.js';
 import { FAMILY } from './family.js';
 import { SWEETS } from './xfood.js';
@@ -712,36 +713,37 @@ class Markers {
   dispose() { this.g.scene.remove(this.root); }
 }
 
-// ---------------------------------------------------------------- the GPS: the way there along the nav grid, turn by turn
+// ---------------------------------------------------------------- the GPS: the way there, turn by turn, only ever where you can walk (ways.js)
+const OFF = 0.7;      // (this far off the way, or a wall between you and it, and there's a new way from where you are)
 class Gps {
-  constructor(g) { this.g = g; this.t = 0; this.path = null; this.goal = new THREE.Vector3(1e9, 0, 1e9); this.out = { ang: null, l1: '', dist: 0 }; }
-  update(dt, goal, near = 1.4) {
-    const g = this.g, room = g.room, nav = room.nav, p = g.player.head, o = this.out;
-    if (!goal) { o.ang = null; o.l1 = ''; o.dist = 0; o.door = null; this.path = null; return o; }
-    this.t -= dt;
-    const moved = Math.hypot(goal.x - this.goal.x, goal.z - this.goal.z) > 0.5;
-    // (the route's worked out again when the goal moves, or every 0.4 s once you've walked half a metre: standing still, it stays)
-    const walked = !this.from || Math.hypot(p.x - this.from.x, p.z - this.from.z) > 0.5;
-    if (nav && ((this.t <= 0 && walked) || moved || !this.path) && !(nav.busy && this.path && !moved)) { this.t = 0.4; this.goal.copy(goal); (this.from || (this.from = new THREE.Vector2())).set(p.x, p.z); this.path = nav.path(p.x, p.z, goal.x, goal.z) || null; }
-    // the route: from you, along the waypoints, to it
-    const pts = this.pts || (this.pts = []), me = this._me || (this._me = new THREE.Vector2()), gl = this._gl || (this._gl = new THREE.Vector2()); pts.length = 0; pts.push(me.set(p.x, p.z));
-    if (this.path) { let i = 0; while (i < this.path.length - 1 && Math.hypot(this.path[i].x - p.x, this.path[i].y - p.z) < 0.45) i++; for (; i < this.path.length; i++) pts.push(this.path[i]); }
-    pts.push(gl.set(goal.x, goal.z));
-    let total = 0; for (let i = 1; i < pts.length; i++) total += pts[i].distanceTo(pts[i - 1]);
-    o.dist = total;
-    // which way: to the next waypoint, in your view (0 = straight ahead, + = right)
-    const nx = pts[1].x, nz = pts[1].y; _v.set(nx - p.x, 0, nz - p.z); if (_v.lengthSq() < 1e-6) _v.set(goal.x - p.x, 0, goal.z - p.z);
-    g.camera.getWorldQuaternion(_q); const fw = _u.set(0, 0, -1).applyQuaternion(_q); const camYaw = Math.atan2(fw.x, -fw.z), wpYaw = Math.atan2(_v.x, -_v.z);
-    o.ang = wrapA(wpYaw - camYaw);
-    if (total < near) { o.l1 = 'You\'re there!'; o.door = null; return o; }
-    // the first change of room along the way: "Through the hall · 4 m", "Out the back door · 6 m"
-    const z0 = zoneAt(room, p.x, p.z), in0 = indoorsAt(room, p.x, p.z), zg = zoneAt(room, goal.x, goal.z);
-    let acc = 0, found = null;
-    for (let i = 1; i < pts.length && !found; i++) { const a = pts[i - 1], b = pts[i], L = a.distanceTo(b), n = Math.max(1, Math.ceil(L / 0.3));
-      for (let s = 1; s <= n; s++) { const x = a.x + (b.x - a.x) * s / n, z = a.y + (b.y - a.y) * s / n, zz = zoneAt(room, x, z), ii = indoorsAt(room, x, z);
-        if (zz !== z0 || ii !== in0) { found = { d: acc + L * s / n, zone: zz, in: ii, x, z }; break; } }
-      acc += L; }
-    const m = (d) => `${Math.max(1, Math.round(d))} m`; o.door = found && found.d < total - 0.9 ? found : null;      // (the door on the way there, for the headset's sign)
+  constructor(g, ways) { this.g = g; this.ways = ways; this.goal = null; this.want = 0; this.route = null; this.s = 0; this.out = { ang: null, l1: '', dist: 0, door: null }; this.on = { s: 0, d: 0 }; this.p = { x: 0, z: 0 }; }
+  // way: which way the cupboard or fridge it's in faces (you stand in front of it)
+  update(dt, goal, near = 1.4, way = null) {
+    const g = this.g, room = g.room, p = g.player.head, o = this.out, Y = this.ways, vr = g.renderer.xr.isPresenting;
+    if (!goal) { o.ang = null; o.l1 = ''; o.dist = 0; o.door = o.shut = null; this.route = this.goal = null; return o; }
+    if (!Y.map) { const D = window.XM && window.XM.details; if (D && D.ready) Y.see(D.D); }
+    // somewhere new to go (or whoever it is has moved: looked at again twice a second)
+    this.want -= dt; const far = this.goal ? Math.hypot(goal.x - this.goal.x, goal.z - this.goal.z) : 1e9;
+    if (far > 1.5 || (far > 0.35 && this.want <= 0)) { this.want = 0.5; if (far > 1.5) this.route = null; this.goal = { x: goal.x, z: goal.z }; this.asked = Y.gen || 0; Y.to(goal, way); }
+    const known = Y.work(vr ? 1.8 : 3, p.x, p.z) && Y.gen !== this.asked; let R = this.route;
+    // still on it? (the way stays as it is while you walk along it: only what's behind you goes)
+    let on = false; if (R) { const a = Y.along(R, p.x, p.z, this.on); on = a.d < OFF; if (on && a.d > 0.25) { const q = Y.at(R, a.s, this.p); on = !Y.walled(p.x, p.z, q.x, q.z); } if (on) this.s = a.s; }
+    if (known && (!on || R.gen !== Y.gen)) { const N = Y.way(p.x, p.z); if (N) { this.changes = null; this.route = R = N; this.s = 0; on = true; } }
+    // (while it's being worked out: as it was, or a moment with nothing to say)
+    const end = R ? Math.hypot(goal.x - R.end.x, goal.z - R.end.z) : 0, total = o.dist = R ? Math.max(0, R.len - this.s) + Math.min(end, 1.6) : Math.hypot(goal.x - p.x, goal.z - p.z);
+    // which way: a step and a half along it, in your view (0 = straight ahead, + = right). Stood at the end of it: the thing itself
+    if (R && R.len - this.s > 0.5) { const q = Y.at(R, this.s + 1.3, this.p); _v.set(q.x - p.x, 0, q.z - p.z); } else _v.set(goal.x - p.x, 0, goal.z - p.z);
+    g.camera.getWorldQuaternion(_q); const fw = _u.set(0, 0, -1).applyQuaternion(_q), camYaw = Math.atan2(fw.x, -fw.z), wpYaw = Math.atan2(_v.x, -_v.z);
+    if (R || o.ang == null) o.ang = wrapA(wpYaw - camYaw);
+    if (total < near && (!R || R.len - this.s < 1.2)) { o.l1 = 'You\'re there!'; o.door = o.shut = null; return o; }
+    // the first change of room along the way: "Through the hall · 4 m", "Out the back door · 6 m" (looked up once for each way)
+    const z0 = zoneAt(room, p.x, p.z), in0 = indoorsAt(room, p.x, p.z), zg = zoneAt(room, goal.x, goal.z); let found = null;
+    if (R) { if (!this.changes) { const L = this.changes = []; let zz = null, ii = null; for (let s = 0; s <= R.len; s += 0.15) { const q = Y.at(R, s, this.p), a = zoneAt(room, q.x, q.z), b = indoorsAt(room, q.x, q.z); if (a !== zz || b !== ii) L.push({ s, zone: a, in: b, x: q.x, z: q.z }); zz = a; ii = b; } }
+      for (const c of this.changes) if (c.s > this.s && (c.zone !== z0 || c.in !== in0)) { found = c; found.d = c.s - this.s; break; } }
+    // a shut door on the way: that's what to do next (walk right up to it and it opens, like the room doors do)
+    if (!R) this.shut = null; else if ((this.look = (this.look || 0) - dt) <= 0) { this.look = 0.2; this.shut = Y.shutOn(R, Math.max(0, this.s - 0.1), 4); const h = this.shut; if (h && h.s - this.s < 0.7 && h.d.open && h.d.lowY !== false && !h.d.drag) h.d.open(); }
+    const m = (d) => `${Math.max(1, Math.round(d))} m`; o.shut = this.shut; if (this.shut) { o.door = this.shut; o.l1 = `Open the door · ${m(this.shut.s - this.s)}`; return o; }
+    o.door = found && found.d < total - 0.9 ? found : null;      // (the door on the way there, for the headset's sign)
     if (found) {
       let t;
       if (in0 && !found.in) t = /front|drive|road/.test(found.zone || '') ? 'Out the front door' : 'Out the back door';
@@ -749,8 +751,8 @@ class Gps {
       else t = (found.zone === zg ? 'Into ' : 'Through ') + zoneName(found.zone);
       o.l1 = `${t} · ${m(found.d)}`;
     } else {
-      const a = o.ang, seg = pts[1].distanceTo(pts[0]);
-      o.l1 = (Math.abs(a) < 0.45 ? 'Straight on' : Math.abs(a) > 2.5 ? 'Turn round' : a > 0 ? 'Turn right' : 'Turn left') + ` · ${m(pts.length > 2 ? seg : total)}`;
+      const a = o.ang; let turn = total; if (R) { const h = (s) => { const q = Y.at(R, s, this.p), x = q.x, z = q.z, r = Y.at(R, s + 0.3, this.p); return Math.atan2(r.x - x, r.z - z); }, h0 = h(this.s + 0.2); for (let s = this.s + 0.6; s < R.len - 0.3; s += 0.3) if (Math.abs(wrapA(h(s) - h0)) > 0.6) { turn = s - this.s; break; } }
+      o.l1 = (Math.abs(a) < 0.45 ? 'Straight on' : Math.abs(a) > 2.5 ? 'Turn round' : a > 0 ? 'Turn right' : 'Turn left') + ` · ${m(turn)}`;
     }
     return o;
   }
@@ -1188,13 +1190,15 @@ export class Hangry {
     this.hunger = { v: T.start, fed: 0 };      // (developer mode sets hunger.v)
     this.want = null; this.wantN = 0; this.supplyT = 0; this.dz = null; this.dzNext = T.dzFirst; this.bag = []; this.movesSeen = new Set(); this.dzLog = [];
     game.hud.objective('');
+    this.ways = new Ways(game.room);      // (the map the way there's worked out on: made a little at a time while the house is got ready)
+    (async () => { const Y = this.ways, map = () => { const D = window.XM && window.XM.game === game && window.XM.details; if (D && D.ready) Y.see(D.D); }; for (let n = 0; n < 4000 && !this.started && !this.ended && !(Y.made && Y.map && !Y.jobs.length); n++) { map(); if (Y.jobs.length) Y.work(3, 1e9, 1e9); await step(); await new Promise(r => setTimeout(r, Y.jobs.length ? 0 : 40)); } })().catch(() => {});
   }
   get t() { return this.clock; } set t(x) { this.clock = Math.max(0, x); }      // (developer mode's clock buttons)
   get H() { return this.g.life && this.g.life.habits; }
   get joan() { return this.g.who('joan'); }
   start() {
     if (this.started) return; this.started = true; const g = this.g;
-    this.ui = new NhUI(this); this.mk = new Markers(g); this.gps = new Gps(g); this.nan = new NanMood(this);
+    this.ui = new NhUI(this); this.mk = new Markers(g); this.gps = new Gps(g, this.ways); this.nan = new NanMood(this);
     const j = this.joan;
     if (j) { j.active = false; this.nan.sitDown(j);
       // you can't grab, slap, knock over or fling Nan in this game
@@ -1368,7 +1372,7 @@ export class Hangry {
     else { const it = this.nearestWanted(); if (it) { const pl = this.itemPlace(it); goal = _w.copy(it.pos); what = nice(this.want); this.tgtWhere = `${pl.room} · ${pl.text}`; tgtDoor = pl.door;
       if (tgtDoor) { const hd = tgtDoor.d.handle ? tgtDoor.d.handle() : tgtDoor.c; goal.set(hd.x + tgtDoor.out.x * 0.05, hd.y, hd.z + tgtDoor.out.z * 0.05); } } }
     this.mk.door(dt, tgtDoor && !this.dz && g.player.head.distanceTo(tgtDoor.c) < 3.2 ? tgtDoor : null);
-    const G = this.gps.update(dt, goal, near);
+    const G = this.gps.update(dt, goal, near, tgtDoor && kind === '' ? tgtDoor.out : null);
     let l1 = G.l1 || '', l2 = '';
     if (kind === 'nan') { l2 = `Give it to Nan · ${Math.round(G.dist)} m`; if (G.dist < 2.6) l1 = g.renderer.xr.isPresenting ? 'Hold it to her mouth, or throw it!' : '👆 Tap Nan or GIVE (or throw it!)'; }
     else if (kind === 'dz') l2 = `${what} · ${Math.max(1, Math.round(G.dist))} m`;
@@ -1393,11 +1397,11 @@ export class Hangry {
   }
   // what the headset's cards say
   vrCards(vr, dt, { st, j, kind, goal, G, dzt, wantedHeld, edible, tgtDoor, near }) {
-    const D = this._vr || (this._vr = {}), cap = (s) => s[0].toUpperCase() + s.slice(1), w = this.want; D.v = this.hunger.v; D.stage = st; D.nan = j; D.goal = goal; D.pts = goal ? this.gps.pts : null; D.door = goal ? G.door : null; D.beside = null; D.lift = 0.46; D.emoji = ''; D.where = ''; D.title = '';
+    const D = this._vr || (this._vr = {}), cap = (s) => s[0].toUpperCase() + s.slice(1), w = this.want; D.v = this.hunger.v; D.stage = st; D.nan = j; D.goal = goal; D.way = goal ? this.gps : null; D.door = goal ? G.door : null; D.beside = null; D.lift = 0.46; D.emoji = ''; D.where = ''; D.title = '';
     if (this.dz && !dzt) { const c = this.dz.c, id = this.dz.id, left = this.dz.task === 'listen' && this.dz.listenFor ? Math.max(0, Math.ceil(this.dz.listenFor - this.dz.listenT)) : 0; D.name = who(id); D.line = left ? `Hear them out: ${left}` : 'Wants a word'; D.pic = id === 'teddy' ? null : id; D.url = faceURL(id); D.emoji = id === 'teddy' ? '🐩' : ''; D.goal = null; D.beside = c ? c.headPos(this._bs || (this._bs = new THREE.Vector3())) : null; if (!D.beside) D.name = ''; D.title = `${who(id)} has stopped you`; return vr.hangry(dt, D); }
-    if (kind === 'dz') { const t = String(dzt.what).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').trim(); D.name = cap(t); D.pic = /^Michael/.test(t) ? 'michael' : /^Lisa/.test(t) ? 'lisa' : null; D.url = D.pic ? faceURL(D.pic) : ''; D.emoji = D.pic ? '' : /Teddy/.test(t) ? '🐩' : '🦯'; D.line = G.dist < near ? 'Here!' : 'This way'; D.lift = 0.6; }
-    else if (kind === 'nan') { D.name = 'Nan'; D.pic = 'joan'; D.url = faceURL('joan'); D.line = G.dist < 2.6 ? 'Hold it to her mouth' : 'This way'; D.lift = 0.02; if (!D.door && j) { D.beside = goal; } D.title = 'Give it to Nan'; }
-    else if (goal) { D.name = cap(nm(w)); D.pic = NO_PIC.has(w) ? null : 'food_' + w; D.url = `./assets/food/${w}.webp`; D.emoji = NO_PIC.has(w) ? EMOJI[w] || '' : ''; D.where = this.tgtWhere ? cap(this.tgtWhere.split(' · ')[0].toLowerCase()) : ''; D.line = edible && !wantedHeld ? 'Not that one!' : D.door ? 'This way' : tgtDoor && !tgtDoor.d.isOpen ? 'In here: open it' : G.dist < 1.5 ? 'Pick it up' : 'Over here'; }
+    if (kind === 'dz') { const t = String(dzt.what).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').trim(); D.name = cap(t); D.pic = /^Michael/.test(t) ? 'michael' : /^Lisa/.test(t) ? 'lisa' : null; D.url = D.pic ? faceURL(D.pic) : ''; D.emoji = D.pic ? '' : /Teddy/.test(t) ? '🐩' : '🦯'; D.line = G.shut ? 'Open this door' : G.dist < near ? 'Here!' : 'This way'; D.lift = 0.6; }
+    else if (kind === 'nan') { D.name = 'Nan'; D.pic = 'joan'; D.url = faceURL('joan'); D.line = G.shut ? 'Open this door' : G.dist < 2.6 ? 'Hold it to her mouth' : 'This way'; D.lift = 0.02; if (!D.door && j) { D.beside = goal; } D.title = 'Give it to Nan'; }
+    else if (goal) { D.name = cap(nm(w)); D.pic = NO_PIC.has(w) ? null : 'food_' + w; D.url = `./assets/food/${w}.webp`; D.emoji = NO_PIC.has(w) ? EMOJI[w] || '' : ''; D.where = this.tgtWhere ? cap(this.tgtWhere.split(' · ')[0].toLowerCase()) : ''; D.line = edible && !wantedHeld ? 'Not that one!' : G.shut ? 'Open this door' : D.door ? 'This way' : tgtDoor && !tgtDoor.d.isOpen ? 'In here: open it' : G.dist < 1.5 ? 'Pick it up' : 'Over here'; }
     else { D.name = ''; D.title = `Find ${aName(w)}`; D.where = 'Have a look round'; }
     if (this.said !== st && this.said != null && st > this.said && st >= 2) vr.say(st === 3 ? `Quick! Nan needs ${aName(w)} now` : "Nan's getting hangry", 3); this.said = st;
     vr.hangry(dt, D);
