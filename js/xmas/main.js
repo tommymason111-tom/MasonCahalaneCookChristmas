@@ -607,12 +607,34 @@ function gameOver(title, lines) {
 // WARM UP: every shader the house, the family, the food and the details will need is built now (in parallel where the
 // browser can), every picture is sent to the graphics chip, and one frame is drawn from where you'll start (the sun's
 // shadow shaders too), so nothing stops to build or upload on first sight once you're playing
+// (draws whatever's in the house and hasn't been drawn yet, a little at a time, everything in it whether it's in view or not.
+//  A little: by how much there is to send, so one big thing never brings five more with it)
+const drawnAside = new WeakSet(), sizeOf = (o) => { let n = 0; o.traverse(x => { const g = x.geometry; if (!g) return; if (g.index) n += g.index.array.byteLength; for (const k in g.attributes) { const A = g.attributes[k], a = A.array || (A.data && A.data.array); if (a) n += a.byteLength; } }); return n; };
+async function drawAside(draw, long, rest) {
+  try { const kids = scene.children.slice(), was = new Map(kids.map(o => [o, o.visible])), lit = (o) => { let l = false; o.traverse(x => { if (x.isLight) l = true; }); return l; };
+    const all = kids.filter(o => o.visible && !lit(o)), todo = all.filter(o => !drawnAside.has(o)), back = () => { for (const [o, v] of was) o.visible = v; scene.matrixWorldAutoUpdate = true; };
+    let t0 = performance.now(); scene.updateMatrixWorld();
+    while (todo.length) { const some = new Set(), culled = []; let n = 0; do { const o = todo.shift(); some.add(o); drawnAside.add(o); n += sizeOf(o); } while (todo.length && some.size < 6 && n < 1.2e6);
+      for (const o of all) o.visible = some.has(o); scene.matrixWorldAutoUpdate = false;
+      for (const o of some) o.traverse(x => { if (x.frustumCulled) { x.frustumCulled = false; culled.push(x); } });
+      try { draw(() => renderer.render(scene, camera)); } finally { for (const x of culled) x.frustumCulled = true; back(); }
+      if (performance.now() - t0 > long) { await rest(); if (W.dead) return; t0 = performance.now(); } } } catch (e) { console.warn('warm: batches', e); }
+}
+// (into a little picture of its own, of the headset's kind, never the headset's: that one's the hallway's)
+function asideTarget() { const t = new THREE.WebGLRenderTarget(64, 64); t.texture.colorSpace = THREE.SRGBColorSpace; t.isXRRenderTarget = true; return t; }
+const into = (aside, fn) => { const rt = renderer.getRenderTarget(), xr = renderer.xr.enabled; renderer.xr.enabled = false; renderer.setRenderTarget(aside); try { fn(); } finally { renderer.setRenderTarget(rt); renderer.xr.enabled = xr; } };
+// READY FOR YOU: with the hallway still up and everyone in, everything your first picture of the house needs is made and sent:
+// the family (their shapes, pictures and shadows), and your hands as they look in this house's light. So the first picture is
+// as quick as any other
+async function ready() {
+  if (!renderer.xr.isPresenting) return; PM('ready'); const aside = asideTarget();
+  try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready) { renderer.compile(ch.root, camera, scene); await step(); }
+    await drawAside((fn) => into(aside, fn), 8, step); } catch (e) { console.warn('ready', e); } finally { aside.dispose(); }
+}
 PM('warmup');
 await (async () => {
-  // (behind the headset's hallway: into a little picture of its own, of the headset's kind, never the headset's: that one's the hallway's)
-  const yieldF = first ? () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))) : () => step(), long = first ? 30 : 8, aside = first ? null : new THREE.WebGLRenderTarget(64, 64);
-  if (aside) { aside.texture.colorSpace = THREE.SRGBColorSpace; aside.isXRRenderTarget = true; }
-  const warmDraw = (fn) => { if (!aside) { fn(); return; } const rt = renderer.getRenderTarget(), xr = renderer.xr.enabled; renderer.xr.enabled = false; renderer.setRenderTarget(aside); try { fn(); } finally { renderer.setRenderTarget(rt); renderer.xr.enabled = xr; } };
+  const yieldF = first ? () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))) : () => step(), long = first ? 30 : 8, aside = first ? null : asideTarget();
+  const warmDraw = (fn) => (aside ? into(aside, fn) : fn());
   if (quality.postOn()) try { look.rich = await richMaterials(scene, renderer, { envTex: roomEnvTex(), yieldF }); } catch (e) { console.warn('warm: materials', e); }      // (before the shaders are built: they change them)
   try { settleMaterials(scene); } catch (e) { console.warn('warm: kinds', e); }      // (each kind of thing its own copy of a shared material: perf.js. Before the shaders are built)
   // (your VR hands aren't in the house until you're in the headset: their shader's built now, so entering VR builds nothing)
@@ -634,16 +656,7 @@ await (async () => {
   // (GET IN SOONER: the house drawn a batch at a time, behind the loading screen, everything in it whether it's in view or
   // not, so each batch's shapes go up to the graphics chip and every way of drawing it is ready (the sun's shadow too), a
   // frame for the loading screen between batches, instead of all of it at once in the first frame)
-  PM('warm-geo'); try {
-    const kids = scene.children.slice(), lit = new Set(kids.filter(o => { let l = false; o.traverse(x => { if (x.isLight) l = true; }); return l; })), was = new Map(kids.map(o => [o, o.visible]));
-    const plain = kids.filter(o => !lit.has(o) && o.visible); let t0 = performance.now();
-    for (let i = 0; i < plain.length; i += 6) { const batch = new Set(plain.slice(i, i + 6)), culled = [];
-      for (const o of plain) o.visible = batch.has(o);
-      for (const o of batch) o.traverse(x => { if (x.frustumCulled) { x.frustumCulled = false; culled.push(x); } });
-      warmDraw(() => renderer.render(scene, camera));
-      for (const x of culled) x.frustumCulled = true;
-      if (performance.now() - t0 > long) { for (const [o, v] of was) o.visible = v; await yieldF(); t0 = performance.now(); } }
-    for (const [o, v] of was) o.visible = v; } catch (e) { console.warn('warm: batches', e); }
+  PM('warm-geo'); await drawAside(warmDraw, long, yieldF);
   PM('warm-frame'); if (first) try { look.setEnabled(quality.postOn()); look.render(scene, camera); } catch (e) { console.warn('warm: frame', e); }
   if (aside) aside.dispose();
   lp(99); await yieldF();
@@ -861,7 +874,7 @@ async function dispose() {
   Character.ALL.clear(); Character.sayGate = null; Character.hearers = null; Gait.eye = null; FLOOR.at = null; window.__onSnd = null; look.rich = null;
   scene.onBeforeRender = () => {}; scene.clear(); stage.clear();
 }
-return { SEL, toast: (t, s) => hud.toast(t, s), scene, camera, player, frame, fit: fitCamera, startFlat, toVR, outOfVR, hold, peopleIn, inAt, setPaused, isPaused: () => paused, dispose, W };
+return { SEL, toast: (t, s) => hud.toast(t, s), scene, camera, player, frame, fit: fitCamera, startFlat, toVR, outOfVR, hold, peopleIn, ready, inAt, setPaused, isPaused: () => paused, dispose, W };
 }
 
 // ================================================================ THE PAGE AND THE HEADSET
@@ -887,7 +900,7 @@ async function switchTo(pick = {}, { fresh = false } = {}) {
       T.cleared = await clearChip(renderer, keep, step); renderer.renderLists.dispose(); } lap('clear');
     hall.at(0.05); APP.pick = to;
     const world = await buildWorld(to, { at: (k) => hall.at(k > 0.72 ? k : 0.05 + 0.67 * k), waited: true }); piccache.release(); lap('house');
-    await world.peopleIn; lap('people');
+    await world.peopleIn; await world.ready(); lap('people');
     APP.world = world; setPace(null);
     if (renderer.xr.isPresenting) world.toVR(); else showReady();
     hall.hide(); devPanel(); T.all = Math.round(performance.now() - t0); APP.times.push(T); return true;
@@ -905,7 +918,7 @@ async function enterVR() {
   const w = APP.world; if (APP.busy || !w) return; document.body.classList.add('in-vr', 'playing');
   if (w.W.waited) { w.toVR(); return; }
   APP.busy = true; const hall = hallNow(); hall.show(sayWait(APP.pick)); w.W.at = (k) => hall.at(k); w.inAt(); setPace(nextFrame, SLICE);
-  try { await nextFrame(); await w.peopleIn; w.W.waited = true; } finally { setPace(null); APP.busy = false; }
+  try { await nextFrame(); await w.peopleIn; await w.ready(); w.W.waited = true; } finally { setPace(null); APP.busy = false; }
   w.W.at = null; if (renderer.xr.isPresenting) w.toVR(); hall.hide();
 }
 // the headset off (or its own menu up): the game and the sound stop; back on: they carry on from there

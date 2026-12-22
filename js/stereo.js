@@ -6,6 +6,11 @@
 //  - plain things (matt, printed, name tags) are lit the same whichever eye looks at them, so just the view into the picture
 //    changes ("from the left eye's place, over to the right's, and through the right's lens")
 //  - shiny things (and the ones with their own shaders) also look at where the eye itself is, so they're given all of it
+//
+// AND NOTHING NEW EVER STOPS THE PICTURE. The first time something's drawn its shader has to be built, and everything waits: a
+// long time in a headset. So in a headset, a thing whose shader isn't ready is left out of the picture for the moment it takes
+// to build it off to the side (a few pictures, once), and the rest of the house carries on moving.
+//
 // Outside a headset, or if the headset gives anything but two eyes, three.js draws as it always has.
 import * as THREE from 'three';
 
@@ -43,9 +48,22 @@ export function bothEyesAtOnce(renderer) {
   for (const n of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced', 'drawRangeElements']) twice(gl, n);
   const md = gl.getExtension('WEBGL_multi_draw'); if (md) for (const n of ['multiDrawElementsWEBGL', 'multiDrawArraysWEBGL']) twice(md, n);
 
+  // (new things: noted as they're missed, built between pictures, a few thousandths of a second's worth at a time)
+  const waiting = new Map(), missed = []; let late = 0;
+  function isReady(m, o) {
+    const p = P.get(m).currentProgram; if (p && p.isReady()) { if (waiting.size) waiting.delete(m); return true; }
+    const w = waiting.get(m); if (!w) { waiting.set(m, { o, n: 0, begun: !!p }); late++; if (missed.length < 60) missed.push(`${m.type} ${o.name || (o.parent && o.parent.name) || o.type}`); return false; }
+    return ++w.n > 150;      // (something's wrong with it: the ordinary way, wait and all)
+  }
+  function buildNew(scene, camera) {
+    const t = performance.now(); for (const [m, w] of waiting) { if (w.begun) { if (w.n > 200) waiting.delete(m); w.n++; continue; } w.begun = true;
+      const o = Object.create(w.o); o.children = []; o.material = m; try { renderer.compile(o, camera, scene); } catch (e) { w.n = 1e3; } if (performance.now() - t > 4) break; }
+  }
+
   const draw = renderer.renderBufferDirect;
   renderer.renderBufferDirect = function (camera, scene, geometry, material, object, group) {
-    const m0 = mat, o0 = thing, ours = camera === me; mat = ours ? material : null; thing = object; const c = info.render.calls, t = info.render.triangles;
+    const ours = camera === me; if (ours && !isReady(material, object)) return;
+    const m0 = mat, o0 = thing; mat = ours ? material : null; thing = object; const c = info.render.calls, t = info.render.triangles;
     try { draw.call(renderer, camera, scene, geometry, material, object, group); } finally { mat = m0; thing = o0; }
     if (ours) { info.render.calls += info.render.calls - c; info.render.triangles += info.render.triangles - t; }      // (counted as what the chip really does)
   };
@@ -64,9 +82,10 @@ export function bothEyesAtOnce(renderer) {
   renderer.render = function (scene, camera) {
     if (!S.on || two || !renderer.xr.enabled || !renderer.xr.isPresenting || !scene.isScene) return render.call(renderer, scene, camera);
     // (begun once three.js has worked out where the eyes are and the picture's been got ready, and before it draws)
-    const before = scene.onBeforeRender; S.last = false;
+    const before = scene.onBeforeRender; S.last = false; if (waiting.size) buildNew(scene, camera);
     scene.onBeforeRender = function (r, s, cam, t) { before.call(this, r, s, cam, t); begin(cam); };
     try { render.call(renderer, scene, camera); } finally { scene.onBeforeRender = before; end(); }
   };
+  S.late = () => ({ sofar: late, waiting: waiting.size, missed: missed.splice(0) });      // (for the tests and the readout: what's been held back)
   return S;
 }
