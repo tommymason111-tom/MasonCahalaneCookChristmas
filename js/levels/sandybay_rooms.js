@@ -5,6 +5,7 @@
 // Vertex-coloured pieces go into the Kit (merged); the textured and the shiny ones (oak doors, curtain fabric, tiles,
 // mirrors, chrome) go into the level's Bag by key, one draw each for the whole house. Built at floor level (y = 0).
 import * as THREE from 'three';
+import { step } from '../pace.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { part, sph } from '../geo.js';
 import { bulb } from './sandybay_props.js';
@@ -172,15 +173,15 @@ export function slidingCupboard({ k }, xw, xf, z0, z1, h, wallCol, { open = fals
 // what's in the cupboard's open bay (the last third, by the front door): a shelf (hats, a scarf folded, Nan's leaflets,
 // the post), a chrome rail of coats on hangers (Nan's long black puffer, a red mac, a camel coat, a grey fleece), boots
 // and shoes on the floor, a bag hung on a hook, an umbrella leant in the corner. Returns the bay's z range
-export function cupboardOpenBay({ k, W, loose }, xw, xf, z0, z1, h, rnd) {
+export async function cupboardOpenBay({ k, W, loose }, xw, xf, z0, z1, h, rnd) {
   const LZ2 = (name, fn) => loose ? loose('soft', name, 1.2, fn) : fn();
   const d = Math.sign(xf - xw), bz = z0 + (z1 - z0) * 2 / 3, cx = (xw + xf) / 2 - d * 0.025, zm = (bz + z1) / 2;
   k.box(Math.abs(xf - xw) - 0.08, 0.02, z1 - bz - 0.04, cx, 1.78, zm, 0xe6e2da);                                                  // the shelf
   chromeCyl(W, 0.012, z1 - bz - 0.06, cx, 1.66, zm, [Math.PI / 2, 0, 0], 10);                                                    // the rail
-  [[0x16171a, 0.95], [0xa8121e, 0.8], [0xb8946a, 0.88], [0x7a7e82, 0.62], [0x2a3a5a, 0.85]].forEach(([col, L], i) => { const z = bz + 0.08 + i * (z1 - bz - 0.16) / 4;
+  for (const [i, [col, L]] of [[0x16171a, 0.95], [0xa8121e, 0.8], [0xb8946a, 0.88], [0x7a7e82, 0.62], [0x2a3a5a, 0.85]].entries()) { await step(); const z = bz + 0.08 + i * (z1 - bz - 0.16) / 4;
     LZ2(['Nan\'s black puffer coat', 'a red mac', 'a camel coat', 'a grey fleece', 'a navy coat'][i], () => { k.box(0.3, 0.012, 0.012, cx, 1.62, z, 0xc8ccd0, { rot: [0, 0, 0] }); k.parts.push(part(new THREE.TorusGeometry(0.02, 0.003, 4, 10, Math.PI), 0xc8ccd0, [cx, 1.645, z], [0, Math.PI / 2, 0]));
     k.parts.push(part(rbox(0.34, L, 0.07, 0.03), col, [cx + (rnd() - 0.5) * 0.02, 1.61 - L / 2, z], [(rnd() - 0.5) * 0.06, 0, (rnd() - 0.5) * 0.04]));
-    k.parts.push(part(rbox(0.1, L * 0.7, 0.06, 0.02), new THREE.Color(col).multiplyScalar(0.9).getHex(), [cx + d * 0.12, 1.58 - L * 0.35, z + 0.02], [0, 0, 0.05])); }); });  // (a sleeve)
+    k.parts.push(part(rbox(0.1, L * 0.7, 0.06, 0.02), new THREE.Color(col).multiplyScalar(0.9).getHex(), [cx + d * 0.12, 1.58 - L * 0.35, z + 0.02], [0, 0, 0.05])); }); } await step();  // (a sleeve)
   for (let i = 0; i < 2; i++) { const z = bz + 0.1 + i * 0.22; k.parts.push(part(sph(0.08, 10, 6), i ? 0x6a2a3a : 0xd8d0c0, [cx, 1.86, z], [0, 0, 0], [1, 0.6, 1])); k.cyl(0.11, 0.11, 0.01, cx, 1.8, z, i ? 0x6a2a3a : 0xd8d0c0, 14); }   // hats
   k.box(0.22, 0.05, 0.12, cx, 1.815, z1 - 0.32, 0x4a5a78); for (let i = 0; i < 5; i++) k.box(0.222, 0.052, 0.01, cx, 1.815, z1 - 0.37 + i * 0.025, i % 2 ? 0xd8dce6 : 0x2a3a5a);   // a striped scarf, folded
   for (let i = 0; i < 6; i++) k.box(0.15, 0.012, 0.11, cx + d * 0.05, 1.797 + i * 0.012, bz + 0.32, [0xf4f0e6, 0xc8102e, 0xe8e0d0, 0x1e5a2a][i % 4], { rot: [0, i * 0.15, 0] });   // the post
@@ -262,13 +263,13 @@ export function steelSwitch({ k }, axis, c, a, y, d, n = 1) {
 }
 // THE AIRING CUPBOARD (a shallow cupboard in the hall wall at x = xh facing -x, inside x0..x1, z0..z1): the hot-water
 // cylinder, its pipes, slatted pine shelves of folded towels, a warm light
-export function airingCupboard({ k, W }, x0, x1, z0, z1, rnd) {
+export async function airingCupboard({ k, W }, x0, x1, z0, z1, rnd) {
   const cx = (x0 + x1) / 2, cz = z0 + 0.32;
   k.cyl(0.22, 0.22, 1.0, cx, 0.55, cz, 0xf2f2ee, 24); k.parts.push(part(new THREE.SphereGeometry(0.22, 24, 8, 0, Math.PI * 2, 0, Math.PI / 2), 0xf2f2ee, [cx, 1.05, cz], [0, 0, 0], [1, 0.45, 1])); k.cyl(0.2, 0.2, 0.05, cx, 0.025, cz, 0x8a8e92, 20);
   k.label('CYLINDER: 60°C. NAN SAYS DON\'T TOUCH.', 0.16, 0.06, [cx - 0.221, 0.8, cz], [0, -Math.PI / 2, 0], { bg: '#ffffff', fg: '#1a3a8a', border: null, size: 30 });
   for (const [dz, y0] of [[-0.08, 0.3], [0.08, 0.5]]) { k.cyl(0.011, 0.011, 1.8 - y0, cx + 0.15, (1.8 + y0) / 2, cz + dz, 0xb8733a, 8); }
   k.cyl(0.011, 0.011, 0.3, cx, 1.22, cz, 0xb8733a, 8); k.cyl(0.08, 0.08, 0.26, cx + 0.12, 1.55, z1 - 0.2, 0xf4f4f0, 14);       // the expansion vessel
-  for (const y of [1.45, 1.8, 2.12]) { const n = Math.floor((z1 - z0) / 0.06);
+  for (const y of [1.45, 1.8, 2.12]) { await step(); const n = Math.floor((z1 - z0) / 0.06);
     for (let i = 0; i < n; i++) k.box(x1 - x0 - 0.02, 0.018, 0.04, cx, y, z0 + 0.03 + i * (z1 - z0 - 0.06) / (n - 1), 0xd9b98a);
     for (let s = 0; s < 3; s++) { const tz = z0 + 0.25 + s * 0.42; if (tz > z1 - 0.2) break; for (let j = 0; j < 3 + Math.floor(rnd() * 2); j++) k.parts.push(part(rbox(0.34, 0.06, 0.3, 0.025), [0xf4f2ec, 0x8e9297, 0xb3142a, 0x2f6d73, 0xe8d8c0][(s + j * 2 + Math.round(y * 3)) % 5], [cx - 0.02, y + 0.04 + j * 0.06, tz])); } }
   k.lamp(cx, 2.2, (z0 + z1) / 2, 0xffe0a8, 0.03, true);

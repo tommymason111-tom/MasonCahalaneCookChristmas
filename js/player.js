@@ -397,6 +397,7 @@ export class Player {
         o.position.copy(ht.p).multiplyScalar(_s.x).applyQuaternion(h.quat).add(h.pos);
         o.quaternion.copy(h.quat).multiply(ht.q);
       }
+      if (it.onPlace) it.onPlace(h, this);      // (a mop on the floor, a phone held up: it sits its own way. favours.js)
     }
     const f = this.flatHolder;
     if (this.flatMode && f && f.held && !f.held.dead && !f.held.filling) {      // (not while it's standing under the tap being filled)
@@ -406,6 +407,7 @@ export class Player {
       const ht = holdTransform(f.held.type, 'right'), o = f.held.obj;
       o.position.copy(ht.p).multiplyScalar(_s.x).applyQuaternion(_q).add(_v);
       o.quaternion.copy(_q).multiply(ht.q);
+      if (f.held.onPlace) { f.pos = (f.pos || new THREE.Vector3()).copy(_v); f.held.onPlace(f, this); }
     }
   }
 
@@ -499,6 +501,7 @@ export class Player {
     if (h.heldPart || h.remoteGrab) { this.releaseTommy(h); return; }
     const it = h.held;
     if (!it) return;
+    if (it.stick && !silent && !it.dead) return;      // (something you've been handed to help with: it stays in your hand till you're done. favours.js)
     h.held = null;
     if (it.heldBy !== h) return;
     it.heldBy = null;
@@ -592,6 +595,7 @@ export class Player {
   flatGrab(it) {
     if (this.noGrab) return;
     const f = this.flatHolder;
+    if (f.held && f.held.stick && !f.held.dead && it !== f.held) return;      // (busy helping someone: favours.js)
     if (f.held) this.flatDrop();
     if (it.heldBy && it.heldBy !== f) it.heldBy.held = null;
     it.heldBy = f; f.held = it; it.resting = false; it.vel.set(0, 0, 0);

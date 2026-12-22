@@ -40,8 +40,8 @@ export async function buildResort(k, scene, W, rnd) {
   // ================================================= roads, kerbs, paths
   flat('tarmac', RD.x0 - 8, RD.z0, RD.x1, RD.z1, 0.008, 4);                                    // Nan's street (Wave Road)
   flat('tarmac', 40.0, RD.z0 - 1.4, 46.6, RD.z1 + 1.5, 0.009, 4);                                             // the turning head by the sea wall
-  flat('tarmac', 5.21, RD.z1, 11.21, 70, 0.0085, 4);                                           // Seafarer Drive, off to the north
-  flat('tarmac', -31.5, L.PEBBLE.z0, 46, L.PEBBLE.z1, 0.008, 4); flat('tarmac', -31.5, 38.4, 46, 43.9, 0.008, 4);   // Pebble Road (behind the green verge), Clearwater Drive
+  flat('tarmac', 5.21, RD.z1, 11.21, 70, 0.0085, 4); await step();                                           // Seafarer Drive, off to the north
+  flat('tarmac', -31.5, L.PEBBLE.z0, 46, L.PEBBLE.z1, 0.008, 4); await step(); flat('tarmac', -31.5, 38.4, 46, 43.9, 0.008, 4);   // Pebble Road (behind the green verge), Clearwater Drive
   flat('tarmac', -38.0, -90, -31.5, 90, 0.0075, 4);                                            // Thorney Bay Road
   await step();
   // (the kerbs are listed here and built at the end, once every home's drive and path is known: each one stops at the
@@ -68,7 +68,7 @@ export async function buildResort(k, scene, W, rnd) {
   for (const z of [L.PEBBLE.z0 - 0.15, L.PEBBLE.z1, 38.25, 43.9]) kerb(-31.5, z, 46, z + 0.15);
   kerb(40, RD.z0 - 1.55, 46.6, RD.z0 - 1.4); kerb(40, RD.z1 + 1.5, 46.6, RD.z1 + 1.65);
   // the road markings: SLOW, 5 MPH, a give-way at Seafarer Drive, a speed table
-  for (const [x, t] of [[-20, 'SLOW'], [30, '5']]) k.label(t, t === '5' ? 1.2 : 2.6, 1.0, [x, 0.02, (RD.z0 + RD.z1) / 2 + 1.2], [-Math.PI / 2, 0, Math.PI / 2], { bg: '#3e3f41', fg: '#f4f4ee', border: null, size: 130 });
+  for (const [x, t] of [[-20, 'SLOW'], [30, '5']]) k.label(t, t === '5' ? 1.2 : 2.6, 1.0, [x, 0.02, (RD.z0 + RD.z1) / 2 + 1.2], [-Math.PI / 2, 0, Math.PI / 2], { bg: '#3e3f41', fg: '#f4f4ee', border: null, size: 130 }); await step();
   for (let x = 5.6; x < 10.9; x += 0.6) R(x, RD.z1 + 0.25, x + 0.35, RD.z1 + 0.4, 0.004, 0.016, 0xf4f4ee);
   await step();
   R(-8.0, RD.z0, -6.8, RD.z1, 0.07, 0.035, 0x56585a); for (let z = RD.z0 + 0.4; z < RD.z1; z += 0.9) R(-7.7, z, -7.1, z + 0.35, 0.005, 0.073, 0xf4f4ee);   // speed table
@@ -78,29 +78,29 @@ export async function buildResort(k, scene, W, rnd) {
     // the barrier: a post, the white arm with red bands across the way in, the control box
     k.box(0.35, 1.05, 0.35, gx, 0.52, RD.z1 + 0.4, 0xe8e8e4, { block: true }); k.box(0.3, 0.3, 0.25, gx, 1.15, RD.z1 + 0.4, 0xe8e8e4);
     for (let i = 0; i < 9; i++) k.box(0.1, 0.1, 0.6, gx, 0.98, RD.z1 + 0.05 - i * 0.6 - 0.3, i % 2 ? 0xc8102e : 0xf8f8f8);
-    k.box(0.6, 1.2, 0.5, gx - 0.6, 0.6, RD.z0 - 0.7, 0x4a4e55, { block: true }); k.box(0.3, 0.2, 0.05, gx - 0.6, 1.0, RD.z0 - 0.44, 0x2a8a4a);
+    k.box(0.6, 1.2, 0.5, gx - 0.6, 0.6, RD.z0 - 0.7, 0x4a4e55, { block: true }); k.box(0.3, 0.2, 0.05, gx - 0.6, 1.0, RD.z0 - 0.44, 0x2a8a4a); await step();
     // the SANDY BAY sign: a turquoise panel (white shell, the wordmark) between two white rendered piers, both faces
-    const sx = gx - 1.2, sz = RD.z1 + 3.6, logo = TX.logoTex({ sub: 'THORNEY BAY ROAD · CANVEY ISLAND' });
+    const sx = gx - 1.2, sz = RD.z1 + 3.6, logo = TX.logoTex({ sub: 'THORNEY BAY ROAD · CANVEY ISLAND' }); await step();
     R(sx - 0.35, sz - 1.9, sx + 0.35, sz - 1.4, 1.9, 0.95, 0xf2f1ec); R(sx - 0.35, sz + 1.4, sx + 0.35, sz + 1.9, 1.9, 0.95, 0xf2f1ec);
     for (const z of [sz - 1.65, sz + 1.65]) R(sx - 0.4, z - 0.3, sx + 0.4, z + 0.3, 0.06, 1.93, 0xe0ded8);
     R(sx - 0.12, sz - 1.4, sx + 0.12, sz + 1.4, 1.5, 1.05, TURQ); R(sx - 0.3, sz - 1.4, sx + 0.3, sz + 1.4, 0.3, 0.15, 0x8a8c88);
     for (const d of [-1, 1]) k.label('logo', 2.7, 1.45, [sx + d * 0.125, 1.08, sz], [0, d * Math.PI / 2, 0], { tex: logo });
     for (const d of [-1, 1]) for (let i = 0; i < 7; i++) k.box(0.3, 0.25, 0.3, sx + d * 0.0, 0.12, sz - 1.2 + i * 0.4, 0x3a6a2a);    // little box hedges at its feet
     // the fence line either side of the way in (dark railings on a low wall)
-    for (const [z0, z1] of [[B.z0, RD.z0 - 1.0], [RD.z1 + 1.0, sz - 2.0]]) { R(gx - 0.1, z0, gx + 0.1, z1, 0.4, 0.2, 0xe6e4de, { block: true }); R(gx - 0.03, z0, gx + 0.03, z1, 0.04, 1.3, BLACK, { block: true }); for (let z = z0; z < z1; z += 0.15) k.box(0.02, 0.9, 0.02, gx, 0.85, z, BLACK); }
+    for (const [z0, z1] of [[B.z0, RD.z0 - 1.0], [RD.z1 + 1.0, sz - 2.0]]) { R(gx - 0.1, z0, gx + 0.1, z1, 0.4, 0.2, 0xe6e4de, { block: true }); R(gx - 0.03, z0, gx + 0.03, z1, 0.04, 1.3, BLACK, { block: true }); for (let z = z0; z < z1; z += 0.15) { k.box(0.02, 0.9, 0.02, gx, 0.85, z, BLACK); await step(); } }
     k.blockers.push({ x0: gx - 0.2, x1: gx + 0.2, z0: RD.z0 - 1.0, z1: RD.z1 + 1.0, y1: 1.2 });       // (the barrier's down: nobody wanders out on to Thorney Bay Road)
     // a turquoise "Welcome" panel on the inside, and the park rules in slate grey
-    k.label('welcome', 1.6, 0.55, [gx + 0.9, 1.4, RD.z0 - 1.0], [0, Math.PI / 2, 0], { tex: TX.parkSignTex(['Welcome to Sandy Bay', 'RESIDENTS & GUESTS ONLY · 5 MPH · DOGS ON LEADS'], { bg: '#4a4e55' }) });
+    k.label('welcome', 1.6, 0.55, [gx + 0.9, 1.4, RD.z0 - 1.0], [0, Math.PI / 2, 0], { tex: TX.parkSignTex(['Welcome to Sandy Bay', 'RESIDENTS & GUESTS ONLY · 5 MPH · DOGS ON LEADS'], { bg: '#4a4e55' }) }); await step();
     for (const z of [RD.z0 - 1.25, RD.z0 - 0.75]) k.box(0.06, 1.15, 0.06, gx + 0.88, 0.58, z, BLACK);
-    k.label("SANDY BAY CHRISTMAS: 'NO VISITORS' PARKING AFTER 2PM. JOAN'S FAMILY, PARK AT THE CLUBHOUSE.", 1.1, 0.4, [gx + 0.9, 0.85, RD.z0 - 1.0], [0, Math.PI / 2, 0], { bg: '#ffffff', fg: '#4a4e55', border: '#5ec8c8', size: 36 });
+    k.label("SANDY BAY CHRISTMAS: 'NO VISITORS' PARKING AFTER 2PM. JOAN'S FAMILY, PARK AT THE CLUBHOUSE.", 1.1, 0.4, [gx + 0.9, 0.85, RD.z0 - 1.0], [0, Math.PI / 2, 0], { bg: '#ffffff', fg: '#4a4e55', border: '#5ec8c8', size: 36 }); await step();
   }
   await step();
   // ---- across the road: the Sales Office (no car wash at Sandy Bay: a little car park beside it)
   { const x0 = -25.5, x1 = -19.0, z0 = 16.4, z1 = 22.0, ev = 3.0;
     R(x0, z0, x1, z1, ev, ev / 2, 0xeeeeea, { block: true }); W.sbox(x1 - x0 + 0.02, ev - 0.4, z1 - z0 + 0.02, (x0 + x1) / 2, 0.4 + (ev - 0.4) / 2, (z0 + z1) / 2, 'sidG');
-    const b = new Bag(), r = roofGeo(W, 'roof', x0, x1, z0, z1, { eave: ev, slope: 0.42 }); roofTrim(b, r); k.parts.push(...b.trim);
-    k.box(4.0, 1.7, 0.05, -22.25, 1.45, z0 - 0.02, C.GLASS); for (let i = 0; i <= 4; i++) k.box(0.06, 1.8, 0.08, -24.25 + i, 1.45, z0 - 0.04, ANTH);
-    k.label('sales', 4.4, 0.55, [-22.25, 2.68, z0 - 0.08], [0, Math.PI, 0], { tex: TX.parkSignTex(['Sales Office', 'NEW HOMES FROM THE SONATA TO THE RESIDENCE · ASK INSIDE'], { bg: '#4a4e55' }) });
+    const b = new Bag(), r = roofGeo(W, 'roof', x0, x1, z0, z1, { eave: ev, slope: 0.42 }); await step(); roofTrim(b, r); k.parts.push(...b.trim);
+    k.box(4.0, 1.7, 0.05, -22.25, 1.45, z0 - 0.02, C.GLASS); for (let i = 0; i <= 4; i++) { k.box(0.06, 1.8, 0.08, -24.25 + i, 1.45, z0 - 0.04, ANTH); await step(); }
+    k.label('sales', 4.4, 0.55, [-22.25, 2.68, z0 - 0.08], [0, Math.PI, 0], { tex: TX.parkSignTex(['Sales Office', 'NEW HOMES FROM THE SONATA TO THE RESIDENCE · ASK INSIDE'], { bg: '#4a4e55' }) }); await step();
     const cx0 = -18.0, cx1 = -12.5, cz0 = 16.2, cz1 = 21.5;
     flat('paving', cx0, cz0, cx1, cz1, 0.012, 1); for (let i = 1; i < 4; i++) k.box(0.08, 0.006, 4.2, cx0 + i * (cx1 - cx0) / 4, 0.016, (cz0 + cz1) / 2 + 0.4, 0xf4f4f2);   // its parking bays
   }
@@ -112,14 +112,14 @@ export async function buildResort(k, scene, W, rnd) {
     R(X0, Z0, X1, Z1, ev, ev / 2, 0xf0eee8, { block: true });
     T('render', X0 - 0.02, Z0 - 0.02, X1 + 0.02, Z1 + 0.02, ev - 0.55, 0.55 + (ev - 0.55) / 2, 2);
     T('brick', X0 - 0.04, Z0 - 0.04, X1 + 0.04, Z1 + 0.04, 0.55, 0.275, 1);
-    const b = new Bag(), r = roofGeo(W, 'slate', X0, X1, Z0, Z1, { eave: ev, slope: 0.62, ov: 0.4, hipL: true, hipR: true }); roofTrim(b, r, { fascia: 0xf2f2ee, ridge: 0x3a3b3e }); k.parts.push(...b.trim);
+    const b = new Bag(), r = roofGeo(W, 'slate', X0, X1, Z0, Z1, { eave: ev, slope: 0.62, ov: 0.4, hipL: true, hipR: true }); roofTrim(b, r, { fascia: 0xf2f2ee, ridge: 0x3a3b3e }); await step(); k.parts.push(...b.trim);
     for (let x = X0 + 3; x < X1 - 2; x += 3.2) { const z = Z1 - 1.6, y = ev + (Z1 + 0.4 - z) * 0.0 + 1.0; void y;
       const g = new THREE.BoxGeometry(1.0, 0.03, 1.3); g.rotateX(Math.atan(0.62)); k.parts.push(part(g, 0x2a3440, [x, ev + 0.62 * 1.95 + 0.02, Z1 - 1.55])); }          // the skylights, flush in the slates
     for (let x = X0 + 1.5; x < X1 - 1; x += 2.6) { if (x > 31.0 && x < 38.0) continue; k.box(1.8, 1.7, 0.05, x, 1.65, Z1 + 0.03, C.GLASS); k.box(1.8, 0.8, 0.051, x, 2.1, Z1 + 0.03, C.GLASS2); for (const s of [-1, 0, 1]) k.box(0.06, 1.8, 0.08, x + s * 0.9, 1.65, Z1 + 0.05, ANTH); k.box(1.9, 0.07, 0.09, x, 2.52, Z1 + 0.05, ANTH); k.box(1.9, 0.07, 0.09, x, 0.78, Z1 + 0.05, ANTH); }
     // the front gable (projecting, mock-Tudor timbering in it), the entrance doors, the sign
     const gx0 = 31.4, gx1 = 37.6, gz = Z1 + 1.6, gm = (gx0 + gx1) / 2, rise = (gx1 - gx0) / 2 * 0.75;
     R(gx0, Z1, gx1, gz, ev, ev / 2, 0xf4f2ec, { block: true }); T('brick', gx0 - 0.03, Z1, gx1 + 0.03, gz + 0.03, 0.55, 0.275, 1);
-    porchRoof(W, gm, Z1 - 2.6, gz + 0.3, gx1 - gx0 + 0.3, ev, 0.75, { key: 'slate', sidKey: 'renderTri' });
+    porchRoof(W, gm, Z1 - 2.6, gz + 0.3, gx1 - gx0 + 0.3, ev, 0.75, { key: 'slate', sidKey: 'renderTri' }); await step();
     const tb = W.trim; k.parts.push(...tb.splice(0, tb.length));
     { const zf = gz + 0.33, y0 = ev, w = gx1 - gx0 + 0.3;          // black and white timbering on the gable face
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([gm - w / 2, y0, zf, gm + w / 2, y0, zf, gm, y0 + rise * 1.05, zf], 3)); g.computeVertexNormals(); k.parts.push(part(g, 0xfaf8f2));
@@ -130,14 +130,14 @@ export async function buildResort(k, scene, W, rnd) {
       // the doors, the timber band on the front of the gable
       k.box(2.2, 2.3, 0.05, gm, 1.15, gz + 0.03, C.GLASS); for (const s of [-1, 0, 1]) k.box(0.08, 2.3, 0.08, gm + s * 1.1, 1.15, gz + 0.05, ANTH); k.box(2.3, 0.08, 0.08, gm, 2.32, gz + 0.05, ANTH);
       for (const s of [-1, 1]) { k.box(1.0, 1.4, 0.05, gm + s * 2.15, 1.6, gz + 0.03, C.GLASS); k.box(1.1, 0.07, 0.08, gm + s * 2.15, 2.33, gz + 0.05, ANTH); k.box(1.1, 0.07, 0.08, gm + s * 2.15, 0.88, gz + 0.05, ANTH); }
-      k.box(gx1 - gx0, 0.2, 0.06, gm, 2.75, gz + 0.04, 0x1a1a1a); for (let x = gx0 + 0.3; x < gx1; x += 0.6) k.box(0.1, 0.36, 0.05, x, 2.95, gz + 0.04, 0x1a1a1a);
-      k.label('club', 3.8, 0.75, [gm, 3.9, zf + 0.09], [0, 0, 0], { tex: TX.logoTex({ w: 1024, h: 420, line: 'The Clubhouse' }) });
+      k.box(gx1 - gx0, 0.2, 0.06, gm, 2.75, gz + 0.04, 0x1a1a1a); for (let x = gx0 + 0.3; x < gx1; x += 0.6) { k.box(0.1, 0.36, 0.05, x, 2.95, gz + 0.04, 0x1a1a1a); await step(); }
+      k.label('club', 3.8, 0.75, [gm, 3.9, zf + 0.09], [0, 0, 0], { tex: TX.logoTex({ w: 1024, h: 420, line: 'The Clubhouse' }) }); await step();
       lightString(k, [[gm - w / 2 + 0.1, y0 + 0.05, zf + 0.1], [gm, y0 + rise * 1.05, zf + 0.1], [gm + w / 2 - 0.1, y0 + 0.05, zf + 0.1]], { spacing: 0.25, sag: 0, colors: WARM, halo: 0.07, wire: null });
     }
     lightString(k, [[r.xa + 0.3, r.ye - 0.15, r.zb + 0.1], [gx0 - 0.3, r.ye - 0.15, r.zb + 0.1]], { spacing: 0.35, sag: 0.1, colors: MULTI, halo: 0.07, wire: null });
     lightString(k, [[gx1 + 0.3, r.ye - 0.15, r.zb + 0.1], [r.xb - 0.3, r.ye - 0.15, r.zb + 0.1]], { spacing: 0.35, sag: 0.1, colors: MULTI, halo: 0.07, wire: null, offset: 2 });
     // the terrace in front of it (paving), the brick piers with planters and dark railings between
-    flat('slab', X0, Z1, X1, -6.4, 0.013, 1.2);
+    flat('slab', X0, Z1, X1, -6.4, 0.013, 1.2); await step();
     const piers = (x0, x1, z, gap = null, h = 1.0) => {
       for (let x = x0; x <= x1 + 0.01; x += 2.6) { if (gap && x > gap[0] && x < gap[1]) continue;
         T('brick', x - 0.22, z - 0.22, x + 0.22, z + 0.22, h, h / 2, 1); k.blockers.push({ x0: x - 0.22, x1: x + 0.22, z0: z - 0.22, z1: z + 0.22, y1: h + 0.4 });
@@ -145,8 +145,8 @@ export async function buildResort(k, scene, W, rnd) {
         for (let i = 0; i < 4; i++) k.parts.push(part(sph(0.04, 6, 4), [0xc8102e, 0xf4f4f4, 0xc8102e, 0xffd84a][i], [x + Math.cos(i * 1.6) * 0.14, h + 0.45, z + Math.sin(i * 1.6) * 0.14]));    // winter pansies / cyclamen
         const nx = x + 2.6; if (nx <= x1 + 0.01 && !(gap && nx > gap[0] && nx < gap[1])) { k.box(2.16, 0.04, 0.04, x + 1.3, 0.95, z, BLACK); k.box(2.16, 0.04, 0.04, x + 1.3, 0.15, z, BLACK); for (let t = 0.12; t < 2.1; t += 0.13) k.box(0.02, 0.8, 0.02, x + 0.22 + t, 0.55, z, BLACK); k.blockers.push({ x0: x, x1: nx, z0: z - 0.05, z1: z + 0.05, y1: 1.0 }); }
       } };
-    piers(X0 + 0.4, X1 - 0.4, -6.4, [32.0, 36.5]);
-    piers(CL.x0 + 0.4, CL.x1 - 0.4, CL.z1, [29.5, 32.0]);             // along the street (the gate gap at the near end)
+    piers(X0 + 0.4, X1 - 0.4, -6.4, [32.0, 36.5]); await step();
+    piers(CL.x0 + 0.4, CL.x1 - 0.4, CL.z1, [29.5, 32.0]); await step();             // along the street (the gate gap at the near end)
     // the side railings (Nan's right-hand neighbour on one side, the sea wall's path on the other), on a low hedge
     for (const x of [CL.x0, CL.x1]) { T('hedge', x - 0.3, CL.z0, x + 0.3, CL.z1 - 0.3, 0.9, 0.45, 1); k.blockers.push({ x0: x - 0.3, x1: x + 0.3, z0: CL.z0, z1: CL.z1 - 0.3, y1: 0.9 }); }
     // artificial turf all round the pool, the pool (white coping, turquoise water, steps, a chrome ladder)
@@ -158,8 +158,8 @@ export async function buildResort(k, scene, W, rnd) {
     k.box(P.x1 - P.x0, 0.012, 0.15, (P.x0 + P.x1) / 2, 0.026, (P.z0 + P.z1) / 2, 0x2a6a9a);          // a lane line on the bottom, seen through
     for (let i = 0; i < 3; i++) k.box(1.6, 0.02, 0.28, P.x0 + 1.2, 0.025, P.z0 + 0.3 + i * 0.3, 0x7ac8e8);
     for (const s of [-1, 1]) { k.box(0.04, 0.9, 0.04, P.x1 - 1.0 + s * 0.25, 0.45, P.z1 + 0.15, 0xd8dde0); k.box(0.04, 0.04, 0.3, P.x1 - 1.0 + s * 0.25, 0.9, P.z1 + 0.02, 0xd8dde0); }
-    k.blockers.push({ x0: P.x0 - 0.3, x1: P.x1 + 0.3, z0: P.z0 - 0.3, z1: P.z1 + 0.3, y1: 0.6 });
-    k.label('HEATED POOL · CLOSED FOR WINTER · OPENS MAY. (JOAN: NO, NOT EVEN FOR A DARE.)', 1.6, 0.4, [P.x0 - 0.9, 1.2, (P.z0 + P.z1) / 2], [0, -Math.PI / 2, 0], { bg: '#ffffff', fg: '#4a4e55', border: '#5ec8c8', size: 38 });
+    k.blockers.push({ x0: P.x0 - 0.3, x1: P.x1 + 0.3, z0: P.z0 - 0.3, z1: P.z1 + 0.3, y1: 0.6 }); await step();
+    k.label('HEATED POOL · CLOSED FOR WINTER · OPENS MAY. (JOAN: NO, NOT EVEN FOR A DARE.)', 1.6, 0.4, [P.x0 - 0.9, 1.2, (P.z0 + P.z1) / 2], [0, -Math.PI / 2, 0], { bg: '#ffffff', fg: '#4a4e55', border: '#5ec8c8', size: 38 }); await step();
     k.box(0.06, 1.3, 0.06, P.x0 - 0.88, 0.65, (P.z0 + P.z1) / 2 + 0.6, BLACK); k.box(0.06, 1.3, 0.06, P.x0 - 0.88, 0.65, (P.z0 + P.z1) / 2 - 0.6, BLACK);
     // rows of charcoal rattan sun loungers with grey cushions, closed parasols between
     const lounger = (x, z, ry) => { const c = Math.cos(ry), s = Math.sin(ry), at = (lx, lz) => [x + lx * c + lz * s, z - lx * s + lz * c];
@@ -169,10 +169,10 @@ export async function buildResort(k, scene, W, rnd) {
       const hx = Math.abs(c) * 0.36 + Math.abs(s) * 1.0, hz = Math.abs(s) * 0.36 + Math.abs(c) * 1.0; k.blockers.push({ x0: x - hx, x1: x + hx, z0: z - hz, z1: z + hz, y1: 0.7 }); };
     const parasol = (x, z, col) => { k.cyl(0.25, 0.3, 0.12, x, 0.06, z, 0x2a2a2a, 10); k.cyl(0.025, 0.025, 2.4, x, 1.2, z, 0x3a3a3a, 6); k.parts.push(part(new THREE.CylinderGeometry(0.11, 0.05, 1.4, 8), col, [x, 1.75, z])); k.cyl(0.02, 0.02, 0.15, x, 2.5, z, 0x3a3a3a, 5); k.blockers.push({ x0: x - 0.25, x1: x + 0.25, z0: z - 0.25, z1: z + 0.25, y1: 2.4 }); };
     for (let x = 29.4; x < 41; x += 1.5) lounger(x, 4.75, Math.PI);
-    for (let x = 29.4; x < 41; x += 1.5) lounger(x, -4.55, 0);
-    for (const x of [28.6, 32.1, 35.1, 38.1, 41.6]) { parasol(x, 4.75, x > 35 ? 0x23304a : 0x2c2d30); parasol(x + 0.1, -4.55, x > 35 ? 0x2c2d30 : 0x23304a); }
+    for (let x = 29.4; x < 41; x += 1.5) { lounger(x, -4.55, 0); await step(); }
+    for (const x of [28.6, 32.1, 35.1, 38.1, 41.6]) { parasol(x, 4.75, x > 35 ? 0x23304a : 0x2c2d30); await step(); parasol(x + 0.1, -4.55, x > 35 ? 0x2c2d30 : 0x23304a); }
     // a Christmas tree on the terrace, outdoor heaters, a bench or two
-    xmasTree(k, 28.9, -7.6, { h: 3.0, R: 1.0, rnd, outdoor: true });
+    await xmasTree(k, 28.9, -7.6, { h: 3.0, R: 1.0, rnd, outdoor: true }); await step();
     for (const x of [30.2, 39.4]) { k.cyl(0.25, 0.28, 0.08, x, 0.04, -7.3, 0x5a5c5e, 10); k.cyl(0.05, 0.05, 2.1, x, 1.05, -7.3, 0x5a5c5e, 6); k.cyl(0.45, 0.2, 0.25, x, 2.2, -7.3, 0x6a6c6e, 12); k.blockers.push({ x0: x - 0.3, x1: x + 0.3, z0: -7.6, z1: -7.0, y1: 2.3 }); }
   }
 
@@ -184,14 +184,14 @@ export async function buildResort(k, scene, W, rnd) {
     for (let z = -88; z < 90; z += 6) if (z < gz0 - 0.2 || z > gz1 + 0.2) k.box(0.01, H - 0.1, 0.02, X + T2 + 0.006, H / 2, z, 0xd8d8d4);   // the panel joints
     // the flood gate (open, swung back against the wall), the opening's steel frame
     k.box(0.15, H, 0.25, X + T2 / 2, H / 2, gz0 - 0.1, 0x7a8288); k.box(0.15, H, 0.25, X + T2 / 2, H / 2, gz1 + 0.1, 0x7a8288);
-    k.box(0.2, 2.2, 3.2, X - 0.15, 1.1, gz0 - 1.7, 0x6a747a, { block: true }); for (let i = 0; i < 4; i++) k.box(0.22, 0.08, 3.1, X - 0.15, 0.3 + i * 0.6, gz0 - 1.7, 0x58626a);
-    k.label('FLOOD GATE 7 · KEEP CLEAR · CANVEY SEA DEFENCES', 1.4, 0.3, [X - 0.26, 1.7, gz0 - 1.7], [0, -Math.PI / 2, 0], { bg: '#ffd84a', fg: '#111111', border: '#111111', size: 40 });
+    k.box(0.2, 2.2, 3.2, X - 0.15, 1.1, gz0 - 1.7, 0x6a747a, { block: true }); for (let i = 0; i < 4; i++) { k.box(0.22, 0.08, 3.1, X - 0.15, 0.3 + i * 0.6, gz0 - 1.7, 0x58626a); await step(); }
+    k.label('FLOOD GATE 7 · KEEP CLEAR · CANVEY SEA DEFENCES', 1.4, 0.3, [X - 0.26, 1.7, gz0 - 1.7], [0, -Math.PI / 2, 0], { bg: '#ffd84a', fg: '#111111', border: '#111111', size: 40 }); await step();
     // the promenade (pale paving) along the foot of the wall, benches, terracotta pots with clipped bay trees
     flat('slab', PX0, -90, PX1, 90, 0.012, 1.2); flat('slab', X - 1.5, gz0, PX0, gz1, 0.013, 1.2);
     for (let z = -60; z < 60; z += 7.5) {
       if (Math.abs(z - (gz0 + gz1) / 2) < 3) continue;
       const pot = (zz) => { k.cyl(0.32, 0.24, 0.55, PX0 + 0.45, 0.275, zz, 0xb5653a, 12); k.cyl(0.34, 0.34, 0.05, PX0 + 0.45, 0.55, zz, 0xc27245, 12); k.cyl(0.03, 0.03, 0.8, PX0 + 0.45, 0.9, zz, 0x5a4030, 5); windy({ sway: 0.03, flutter: 0.006, base: 0.9, h: 1.1 }, () => k.parts.push(part(new THREE.IcosahedronGeometry(0.42, 1), 0x2f5a26, [PX0 + 0.45, 1.55, zz]))); k.blockers.push({ x0: PX0 + 0.13, x1: PX0 + 0.77, z0: zz - 0.32, z1: zz + 0.32, y1: 1.9 }); };
-      pot(z - 1.4); pot(z + 1.4);
+      pot(z - 1.4); await step(); pot(z + 1.4);
       // a dark bench (anthracite frame, dark slats) between the pots, facing the sea
       const bz = z; for (const s of [-1, 1]) k.box(0.5, 0.45, 0.06, PX0 + 0.5, 0.23, bz + s * 0.8, 0x1e1f21);
       for (let i = 0; i < 4; i++) k.box(0.1, 0.03, 1.7, PX0 + 0.3 + i * 0.12, 0.46, bz, 0x2e2f31); for (let i = 0; i < 3; i++) k.box(0.03, 0.09, 1.7, PX0 + 0.18, 0.62 + i * 0.12, bz, 0x2e2f31, { rot: [0, 0, 0.15] });
@@ -222,7 +222,7 @@ export async function buildResort(k, scene, W, rnd) {
   // ================================================= outside the park: Thorney Bay Road's verges, trees, Canvey's houses
   { const tree = (x, z, s = 1) => { k.cyl(0.12 * s, 0.18 * s, 2.6 * s, x, 1.3 * s, z, 0x6a5a4a, 6); windy({ sway: 0.09 * s, flutter: 0.01, base: 0, h: 5 * s }, () => k.parts.push(part(new THREE.IcosahedronGeometry(1.5 * s, 1), [0x4a6a32, 0x557a3a, 0x3e5e2c][Math.abs(Math.round(x + z)) % 3], [x, 3.4 * s, z], [0, x, 0], [1, 1.15, 1]))); };
     const RDM = (RD.z0 + RD.z1) / 2;
-    for (let z = -60; z < 70; z += 7) { if (Math.abs(z - RDM) < 6) continue; tree(-40.5, z + (Math.abs(z) % 3), 0.9 + (Math.abs(z) % 5) * 0.08); }
+    for (let z = -60; z < 70; z += 7) { if (Math.abs(z - RDM) < 6) continue; await step(); tree(-40.5, z + (Math.abs(z) % 3), 0.9 + (Math.abs(z) % 5) * 0.08); }
     for (let z = -60; z < 70; z += 9) if (Math.abs(z - RDM) > 8) T('hedge', -29.6, z, -28.6, z + 8.6, 1.4, 0.7, 1);
     flat('tarmac', -46, RD.z0, -38.0, RD.z1, 0.008, 4);       // the road on into Canvey
     // a row of Canvey chalet bungalows across Thorney Bay Road (brick, tiled roofs)
@@ -237,9 +237,9 @@ export async function buildResort(k, scene, W, rnd) {
     const z = B.z1 - 0.25;
     for (const [x0, x1] of [[5.4, 7.6], [8.8, 11.0]]) { for (const x of [x0 + 0.1, x1 - 0.1]) for (const s of [-1, 1]) k.box(0.05, 1.05, 0.05, x, 0.5, z + s * 0.18, 0xf4f4f0, { rot: [s * 0.18, 0, 0] });
       for (const y of [0.85, 0.45]) for (let i = 0; i < 6; i++) k.box((x1 - x0) / 6, 0.18, 0.03, x0 + (i + 0.5) * (x1 - x0) / 6, y, z, (i + (y > 0.6 ? 0 : 1)) % 2 ? 0xc8102e : 0xf8f8f8); }
-    k.box(0.9, 0.45, 0.9, 8.2, 0.225, z + 0.1, 0x3a3c40); xmasTree(k, 8.2, z + 0.1, { h: 1.9, R: 0.55, rnd, y0: 0.45, outdoor: true });
+    k.box(0.9, 0.45, 0.9, 8.2, 0.225, z + 0.1, 0x3a3c40); await step(); await xmasTree(k, 8.2, z + 0.1, { h: 1.9, R: 0.55, rnd, y0: 0.45, outdoor: true }); await step();
     lightString(k, [[5.4, 0.95, z - 0.03], [11.0, 0.95, z - 0.03]], { spacing: 0.22, sag: 0.04, colors: MULTI, halo: 0.07, wire: null });
-    for (const x of [5.6, 7.4]) k.box(0.05, 1.45, 0.05, x, 0.72, z, 0x26282a); k.label('SEAFARER DRIVE CLOSED 2-5PM: SANDY BAY CAROL SINGERS (JOAN ON DESCANT)', 2.0, 0.32, [6.5, 1.3, z - 0.03], [0, Math.PI, 0], { bg: '#ffffff', fg: '#c8102e', border: '#2a5a3a', size: 40 });
+    for (const x of [5.6, 7.4]) k.box(0.05, 1.45, 0.05, x, 0.72, z, 0x26282a); k.label('SEAFARER DRIVE CLOSED 2-5PM: SANDY BAY CAROL SINGERS (JOAN ON DESCANT)', 2.0, 0.32, [6.5, 1.3, z - 0.03], [0, Math.PI, 0], { bg: '#ffffff', fg: '#c8102e', border: '#2a5a3a', size: 40 }); await step();
     // the promenade's ends: groups of terracotta pots with clipped bays
     for (const pz of [B.z0 + 0.4, B.z1 - 0.4]) for (let i = 0; i < 6; i++) { const px = L.SEA_X + L.SEA_T + 0.4 + i * 0.66; k.cyl(0.3, 0.22, 0.5, px, 0.25, pz, 0xb5653a, 12); k.parts.push(part(new THREE.IcosahedronGeometry(0.32, 1), 0x2f5a26, [px, 0.85, pz])); }
   }
@@ -255,7 +255,7 @@ export async function buildResort(k, scene, W, rnd) {
   await step();
   const street = (name, x, z, ry) => { for (const s of [-1, 1]) k.box(0.06, 0.9, 0.06, x + Math.cos(ry) * s * 0.55, 0.45, z - Math.sin(ry) * s * 0.55, 0x26282a); k.box(1.25, 0.32, 0.04, x, 0.9, z, 0xffffff, { rot: [0, ry, 0] });
     for (const d of [-1, 1]) k.label(name, 1.2, 0.3, [x + Math.sin(ry) * d * 0.025, 0.9, z + Math.cos(ry) * d * 0.025], [0, ry + (d < 0 ? Math.PI : 0), 0], { tex: TX.streetTex(name) }); };
-  street('Wave Road', -14.5, RD.z0 - 0.6, 0); street('Seafarer Drive', 12.2, RD.z1 + 0.9, 0); street('Wave Road', 4.4, RD.z1 + 0.9, 0);
+  street('Wave Road', -14.5, RD.z0 - 0.6, 0); await step(); street('Seafarer Drive', 12.2, RD.z1 + 0.9, 0); street('Wave Road', 4.4, RD.z1 + 0.9, 0); await step();
   street('Pebble Road', -9.6, L.PEBBLE.z1 + 0.5, 0);
 
   await step();

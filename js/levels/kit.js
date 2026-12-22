@@ -86,7 +86,7 @@ export class Kit {
   }
   // Textured boxes (walls, cladding, panelling, bulkheads...) that share a material are merged into one mesh per
   // 8m patch: the same look, far fewer draw calls, and patches out of view are still skipped.
-  mergeTexBoxes() {
+  async mergeTexBoxes() {
     const groups = new Map();
     for (const m of this.texMeshes || []) {
       if (m.parent !== this.scene || Array.isArray(m.material)) continue;
@@ -94,7 +94,7 @@ export class Kit {
       (groups.get(key) || groups.set(key, []).get(key)).push(m);
     }
     for (const list of groups.values()) {
-      if (list.length < 2) continue;
+      if (list.length < 2) continue; await step();
       const geos = list.map(m => m.geometry.clone().applyMatrix4(m.matrixWorld));
       const g = mergeGeometries(geos, false); if (!g) continue;
       geos.forEach(x => x.dispose());
@@ -295,7 +295,7 @@ export class Kit {
   }
   async finish({ sky = 0xffe6c4, ground = 0x5a3a22, hemiI = 1.6, sun = 0xffe0b0, sunI = 1.6, sunPos = [5, 9, 4], start, board, startFood, spotCount = 30, name, ambient = 0.55 } = {}) {
     this.flushInstances();
-    this.mergeTexBoxes();
+    await this.mergeTexBoxes();
     await step(); this.zfixed = await this.separateCoplanar(); await step();
     for (const r of this.boxRec || []) r.g = null;      // (only needed to fix the flicker above; kept the shapes alive)
     if (this.pools) this.pools.build(this.scene);

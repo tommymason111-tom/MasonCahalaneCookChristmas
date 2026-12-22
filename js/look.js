@@ -173,7 +173,7 @@ const _v2 = new THREE.Vector2();
 export async function richMaterials(scene, renderer, { envTex = null, yieldF = null, normals = true } = {}) {
   const out = { env: 0, normals: 0, ms: 0 }, t00 = performance.now();
   let env = null;
-  if (envTex) try { const pm = new THREE.PMREMGenerator(renderer); env = pm.fromEquirectangular(envTex).texture; pm.dispose(); } catch (e) { console.warn('look: env', e); }
+  if (envTex) try { const pm = new THREE.PMREMGenerator(renderer); env = pm.fromEquirectangular(envTex).texture; pm.dispose(); envTex.dispose(); } catch (e) { console.warn('look: env', e); }
   const mats = new Set(); scene.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.userData.loose) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m) mats.add(m); });
   const normalOf = new Map(); let t0 = performance.now();
   for (const m of mats) {

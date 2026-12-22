@@ -36,9 +36,9 @@ const _skyV = new THREE.Vector3();
 const SC = 1.1;          // (the whole place is built at the plan's size, then made a tenth bigger across the ground: see the end)
 const FAM = (n) => `./assets/family/${n}.glb`;
 
-export async function buildTewkesRoad(scene) {
+export async function buildTewkesRoad(scene, sel = {}) {
   // Fling the Family gets a long landing strip east over next door's back garden (the mode's picked before the level's built: menu.js keeps it)
-  const FLING = (() => { try { const m = JSON.parse(localStorage.getItem('xm_menu') || 'null'); if (m && m.mode) return m.mode === 'fling'; } catch (e) {} return new URLSearchParams(location.search).get('mode') === 'fling'; })();
+  const FLING = sel.mode ? sel.mode === 'fling' : (() => { try { const m = JSON.parse(localStorage.getItem('xm_menu') || 'null'); if (m && m.mode) return m.mode === 'fling'; } catch (e) {} return new URLSearchParams(location.search).get('mode') === 'fling'; })(); await step();
   const B = { x0: -13, x1: FLING ? 31 : 13.5, z0: -17, z1: 17 };
   const k = new Kit(scene, { ...B, y1: 9 });
   if (/[?&]audit=1/.test(location.search)) { const rec = window.__boxes = [], b0 = k.box.bind(k);
@@ -59,18 +59,18 @@ export async function buildTewkesRoad(scene) {
   const soft = (b) => { b.soft = true; return b; };
 
   // ---------------- materials and textures ----------------
-  const BRICK = brickTex(), FENCE = fenceTex();
+  const BRICK = brickTex(), FENCE = fenceTex(); await step();
   const WHITE = 0xf4f2ec, PAINT = 0xefe6d4, SKIRT = 0xf6f2e8, OAK = 0x6a4022, MAHOG = 0x5a2a1a, BRASS = 0xc9a24a;
-  const glassMat = new THREE.MeshBasicMaterial({ color: 0xcfe6ff, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide });
-  const laceMat = new THREE.MeshLambertMaterial({ map: TX.laceTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide });
+  const glassMat = new THREE.MeshBasicMaterial({ color: 0xcfe6ff, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide }); await step();
+  const laceMat = new THREE.MeshLambertMaterial({ map: TX.laceTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide }); await step();
   const frostMat = new THREE.MeshLambertMaterial({ map: TX.frostedGlassTex(), side: THREE.DoubleSide });
   await step();
   const darkGlass = new THREE.MeshLambertMaterial({ map: skyGlassTex(), color: 0xffffff });
-  const winMats = [0, 1, 2, 3, 4, 5].map(v => new THREE.MeshBasicMaterial({ map: TX.bungWindowTex(v), color: 0xd8d0c4 }));
+  const winMats = [0, 1, 2, 3, 4, 5].map(v => new THREE.MeshBasicMaterial({ map: TX.bungWindowTex(v), color: 0xd8d0c4 })); await step();
   const roofMat = new THREE.MeshLambertMaterial({ map: rep(TX.roofTileTex(0)), side: THREE.DoubleSide });
-  const roofMats = [1, 2, 3, 0].map(v => new THREE.MeshLambertMaterial({ map: rep(TX.roofTileTex(v)), side: THREE.DoubleSide }));
-  const ceilMat = new THREE.MeshLambertMaterial({ map: rep(TX.artexTex()), color: 0xf6f0e4, emissive: 0x4a4236 });
-  const brickMat = new THREE.MeshLambertMaterial({ map: rep(brickTex()), side: THREE.DoubleSide });
+  const roofMats = [1, 2, 3, 0].map(v => new THREE.MeshLambertMaterial({ map: rep(TX.roofTileTex(v)), side: THREE.DoubleSide })); await step();
+  const ceilMat = new THREE.MeshLambertMaterial({ map: rep(TX.artexTex()), color: 0xf6f0e4, emissive: 0x4a4236 }); await step();
+  const brickMat = new THREE.MeshLambertMaterial({ map: rep(brickTex()), side: THREE.DoubleSide }); await step();
   const wreathMat = new THREE.MeshLambertMaterial({ map: TX.wreathTex(), alphaTest: 0.5, side: THREE.DoubleSide });
 
   // ---- walls with holes, wallpaper, trim (holes: [s0, s1, y0, y1] along the wall)
@@ -192,7 +192,7 @@ export async function buildTewkesRoad(scene) {
   Object.assign(sky.material.uniforms.turbidity, { value: 3.2 }); sky.material.uniforms.rayleigh.value = 1.6;
   sky.material.uniforms.mieCoefficient.value = 0.004; sky.material.uniforms.mieDirectionalG.value = 0.85; sky.material.uniforms.sunPosition.value.copy(SUN_DIR);
   sky.material.fragmentShader = sky.material.fragmentShader.replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb *= 0.4;\n#include <tonemapping_fragment>');
-  skyRig.add(sky);
+  skyRig.add(sky); await step();
   const clouds = new THREE.Mesh(new THREE.SphereGeometry(34, 32, 16, 0, PI * 2, 0, PI * 0.52), new THREE.MeshBasicMaterial({ map: cloudTex(), side: THREE.BackSide, transparent: true, depthWrite: false, fog: false }));
   await step();
   clouds.renderOrder = -98; clouds.frustumCulled = false; skyRig.add(clouds);
@@ -230,7 +230,7 @@ export async function buildTewkesRoad(scene) {
   for (const st of k.seats) { if (!k.blockers.some(b => st.x > b.x0 && st.x < b.x1 && st.z > b.z0 && st.z < b.z1)) k.blockers.push({ x0: st.x - 0.22, x1: st.x + 0.22, z0: st.z - 0.22, z1: st.z + 0.22, y1: st.h + 0.4, soft: true }); }
   // small things never stop the player (they're soft: you slide past); the family still walk round them on the nav grid
   for (const b of k.blockers) { const w = b.x1 - b.x0, d = b.z1 - b.z0; if (!b.hard && Math.max(w, d) <= 0.8 && w * d <= 0.5 && (b.y1 ?? 0.5) < 1.9) b.soft = true; }
-  Q.build();
+  Q.build(); await step();
   // which room a point's in (the furniture is merged one room at a time; signs are only drawn from their own room or through its doorways)
   const RECTS = [['hall', XHW, ZH, XHE, ZF], ['bath', XHE, ZH, E, ZF], ['bed2', XB, ZB2, E, ZH], ['nan', XWC, ZN, E, ZB2], ['ens', XKE, ZN, XWC, ZWC], ['inner', XKE, ZWC, XWC, ZB2], ['inner', XKE, ZB2, XB, ZP],
     ['kitchen', XDK, ZN, XKE, ZS], ['util', W, ZDU, XDK, ZS], ['dining', W, ZDN, XDK, ZDU], ['groom', W, ZPN, XDK, ZDN], ['study', W, ZS, LW, ZST], ['living', LW, ZS, XB, ZLF]];
@@ -240,9 +240,9 @@ export async function buildTewkesRoad(scene) {
   const interiorMeshes = new Set();
   { const groups = new Map(), c = new THREE.Vector3();
     for (const g of k.parts) { g.computeBoundingBox(); g.boundingBox.getCenter(c); const r = roomAt(c.x, c.z, c.y), key = r || ('out' + Math.floor((c.x + 12) / 24) + ',' + Math.floor((c.z + 12) / 24));
-      (groups.get(key) || groups.set(key, []).get(key)).push(g); }
-    for (const [key, list0] of groups) { await step(); const list = windyMerge(scene, list0, key); if (!list.length) continue; const m = new THREE.Mesh(merge(list), vcLambert); m.name = 'tewkes ' + key; scene.add(m); if (!key.startsWith('out')) interiorMeshes.add(m); }      // (the plants on their own, in the wind: kit.js windyMerge)
-    k.parts = []; windyFlush(scene); }
+      (groups.get(key) || groups.set(key, []).get(key)).push(g); await step(); }
+    for (const [key, list0] of groups) { await step(); const list = windyMerge(scene, list0, key); await step(); if (!list.length) continue; const m = new THREE.Mesh(merge(list), vcLambert); await step(); m.name = 'tewkes ' + key; scene.add(m); if (!key.startsWith('out')) interiorMeshes.add(m); }      // (the plants on their own, in the wind: kit.js windyMerge)
+    k.parts = []; windyFlush(scene); await step(); }
   fl.build(scene);
   await step();
   const room = await k.finish({
