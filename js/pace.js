@@ -12,7 +12,9 @@ let next = null, slice = 12, t0 = 0;
 export function setPace(fn, ms = 12) { next = fn; slice = ms; t0 = performance.now(); }
 let off = false; export function callOff(on) { off = on; }
 const CALLED_OFF = () => { if (off) throw new Error('called off'); };
-export async function step() { CALLED_OFF(); if (!next || performance.now() - t0 < (typeof slice === 'function' ? slice() : slice)) return; await next(); CALLED_OFF(); t0 = performance.now(); }
+export async function step() { CALLED_OFF(); const t = performance.now(), S = self.__steps; if (S) S.push([t - seg, t, new Error().stack]);
+  if (!next || t - t0 < (typeof slice === 'function' ? slice() : slice)) { if (S) seg = performance.now(); return; } await next(); CALLED_OFF(); t0 = seg = performance.now(); }
+let seg = 0;      // (window.__steps = []: how long each piece was between one step() and the next, and where, for finding the long ones)
 
 let house = 0; const leaving = [];
 export const later = (fn, ms) => { const h = house; return setTimeout(() => { if (h === house) fn(); }, ms); };
