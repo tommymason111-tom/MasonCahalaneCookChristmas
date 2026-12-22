@@ -12,6 +12,7 @@
 // they are, so everything that drives the parts (the walk, the ragdoll, sitting, grips) drives them too. The skin's
 // weights are refined once when the person is skinned (refineSkin) and kept with the finished skin (ragdoll.js).
 import * as THREE from 'three';
+import { takeData, keepData } from './piccache.js';
 import { picOf } from './famtex.js';
 import { letGo } from './letgo.js';
 import { partsIn } from './legs.js';      // (legs and clothes marked in the model's own file: legs.js)
@@ -316,8 +317,11 @@ export function eyeShapes(r, E, ov) {
     out[key] = { c: [e.x + cxm, e.y + cym], hw, tilt, hu, hl, z: zs.length ? zs[zs.length >> 1] : e.z, cols: cc.map(c => new THREE.Color().setRGB(c[0] * 0.97, c[1] * 0.96, c[2] * 0.96, THREE.SRGBColorSpace)), why: sh.why, rk }; }
   return out;
 }
-// (worked out once for each person's picture, then kept: the next house has the same faces)
-const EYES = new WeakMap(), eyesOnce = (r, k, f) => { const m = r.mesh.material.map, e = EYES.get(m) || EYES.set(m, {}).get(m); return e[k] || (e[k] = f()); };
+// (worked out once for each person's picture, then kept: the next house has the same faces, and on the device for next time: piccache.js)
+const EYES = new WeakMap(), icy = (v) => (v == null || typeof v !== 'object' ? v : v.isVector3 ? { $3: [v.x, v.y, v.z] } : v.isVector2 ? { $2: [v.x, v.y] } : v.isColor ? { $c: [v.r, v.g, v.b] } : Array.isArray(v) ? v.map(icy) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, icy(x)]))),
+  warm = (v) => (v == null || typeof v !== 'object' ? v : v.$3 ? new THREE.Vector3(+v.$3[0], +v.$3[1], +v.$3[2]) : v.$2 ? new THREE.Vector2(+v.$2[0], +v.$2[1]) : v.$c ? new THREE.Color().setRGB(+v.$c[0], +v.$c[1], +v.$c[2], THREE.LinearSRGBColorSpace) : Array.isArray(v) ? v.map(warm) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, warm(x)])));
+const eyesOnce = (r, k, f) => { const m = r.mesh.material.map, grp = r.finKey && 'eyes|' + r.finKey.split('|')[1], key = r.finKey && 'eyes|' + r.finKey; let e = EYES.get(m); if (!e) EYES.set(m, e = (key && warm(takeData(key))) || {});
+  if (e[k]) return e[k]; const v = e[k] = f(); if (v && key && e.at && e.shape) keepData(key, grp, icy(e)); return v; };
 function lidsFor(r) {
   const o = { v: 0, eyes: undefined, tries: 0,
     set(b) { const P = r.paint; if (!P || !P.uBlink) return;
