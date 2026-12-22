@@ -43,6 +43,7 @@ class Hand {
     this.palm = new THREE.Vector3();         // swat point (world)
     this.vel = new THREE.Vector3();
     this.speed = 0;
+    this.fast = new THREE.Vector3(); this.fastT = -10;      // (the quickest it's just been: what a throw goes by)
     this.tracked = false;
     this.offPos = new THREE.Vector3();
     this.offQuat = new THREE.Quaternion();
@@ -361,6 +362,8 @@ export class Player {
     const oldest = h.hist[h.hi];
     const span = t - oldest.t;
     if (span > 0.005 && span < 0.5) { h.vel.subVectors(h.palm, oldest.p).multiplyScalar(1 / span); h.speed = h.vel.length(); }
+    // (and the quickest it's been going this last tenth of a second: what a throw goes by. You let go a touch after your hand's at its fastest)
+    const e2 = h.hist[(h.hi + HIST - 3) % HIST], s2 = t - e2.t; if (s2 > 0.004 && s2 < 0.2) { _v.subVectors(h.palm, e2.p).multiplyScalar(1 / s2); if (t - h.fastT > 0.1 || _v.lengthSq() > h.fast.lengthSq()) { h.fast.copy(_v); h.fastT = t; } }
 
     // fingers follow the trigger / grip
     if (h.ctrlHand && !h.isHand) h.ctrlHand.fromGamepad(h.source.gamepad, this.handPose && this.handPose[h.handedness] ? this.handPose[h.handedness] : h.held && !h.isHand ? foodPose(h.held.type) : h.heldPart || h.door ? POSES.fist : h.extra ? (h.extraPose || h.extraCurl || 0.7) : 0);
@@ -453,6 +456,13 @@ export class Player {
     who.grabbed(part);
   }
 
+  // how fast something leaves your hand in the headset. Put down gently, it goes just as your hand was going; thrown, it goes further than
+  // that, and the lighter it is the further (a sweet or a mince pie flies across the room; a bottle or a chair doesn't)
+  throwVel(h, mass, out) {
+    const s = h.fast.length(); if (s < 1 || h.fast.dot(h.vel) < 0) return out.copy(h.vel); const u = Math.min(1, (s - 1) / 1.4), k = THREE.MathUtils.clamp(2.25 - (mass || 0.2) * 1.5, TUNING.throwBoost, 2.2);
+    out.copy(h.vel).lerp(h.fast, u).multiplyScalar(1 + (k - 1) * u); const l = out.length(); return l > 15 ? out.multiplyScalar(15 / l) : out;
+  }
+
   releaseTommy(h) {
     if (h.remoteGrab) { const g = h.remoteGrab; h.remoteGrab = null; this.remoteGrab && this.remoteGrab(h, g.who, g.part, 'end'); return; }
     if (!h.heldPart) return;
@@ -476,7 +486,7 @@ export class Player {
     if (it.heldBy !== h) return;
     it.heldBy = null;
     if (it.dead) return;
-    it.vel.copy(h.vel).multiplyScalar(TUNING.throwBoost);
+    this.throwVel(h, it.def.mass, it.vel);
     const sp = it.vel.length();
     it.spin.set((Math.random() - 0.5), (Math.random() - 0.5), (Math.random() - 0.5)).multiplyScalar(sp * 6);
     it.thrownByPlayer = sp > 1.2;
@@ -752,7 +762,7 @@ export class Player {
   // After the rig jumps (snap turn, growth, teleport) hands would look like they
   // moved at warp speed — forget their recent history so nothing gets flung or slapped.
   resetHandHistory() {
-    for (const h of this.hands) { for (const e of h.hist) e.t = -10; h.vel.set(0, 0, 0); h.speed = 0; }
+    for (const h of this.hands) { for (const e of h.hist) e.t = -10; h.vel.set(0, 0, 0); h.speed = 0; h.fast.set(0, 0, 0); h.fastT = -10; }
   }
 
   // Turn Ronnie round to face someone (an attacker): a quick eased turn of the whole view, in VR or on a phone
