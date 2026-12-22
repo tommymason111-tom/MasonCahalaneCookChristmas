@@ -84,9 +84,9 @@ export class Pointer {
   hide() { this.root.visible = false; this.was = null; this.down.left = this.down.right = true; this.poses = {}; }      // (a trigger that's already pulled when it comes back doesn't count)
   // what's that hand pointing at? (in: where it lands)
   ray(X, things, out) {
-    let best = -1, bd = 9; for (let i = 0; i < things.length; i++) { const t = things[i]; if (t.off || !t.o.visible) continue; _m.copy(t.o.matrixWorld).invert(); _o.setFromMatrixPosition(X.ctrl.matrixWorld).applyMatrix4(_m); _d.set(0, 0, -1).transformDirection(X.ctrl.matrixWorld); _b.setFromMatrixPosition(X.ctrl.matrixWorld).add(_d).applyMatrix4(_m); _d.subVectors(_b, _o);
-      if (Math.abs(_d.z) < 1e-4) continue; const k = -_o.z / _d.z; if (k < 0.02 || k > bd || k > 6) continue; const x = _o.x + _d.x * k, y = _o.y + _d.y * k, slack = (i === this.last ? 0.022 : 0.010) + 0;      // (a bit to spare round each: nobody's hand is that steady)
-      if (Math.abs(x) > t.w / 2 + slack || Math.abs(y) > t.h / 2 + slack) continue; bd = k; best = i; out.set(THREE.MathUtils.clamp(x, -t.w / 2, t.w / 2), THREE.MathUtils.clamp(y, -t.h / 2, t.h / 2), 0.004).applyMatrix4(t.o.matrixWorld); }
+    let best = -1, bd = 99; for (let i = 0; i < things.length; i++) { const t = things[i]; if (t.off || !t.o.visible) continue; _m.copy(t.o.matrixWorld).invert(); _o.setFromMatrixPosition(X.ctrl.matrixWorld).applyMatrix4(_m); _d.set(0, 0, -1).transformDirection(X.ctrl.matrixWorld); _b.setFromMatrixPosition(X.ctrl.matrixWorld).add(_d).applyMatrix4(_m); _d.subVectors(_b, _o);
+      if (Math.abs(_d.z) < 1e-4) continue; const k = -_o.z / _d.z; if (k < 0.02 || k > 6) continue; const x = _o.x + _d.x * k, y = _o.y + _d.y * k, slack = (i === this.last ? 0.022 : 0.010) * Math.max(1, k * 0.9),      // (a bit to spare round each: nobody's hand is that steady, and it matters more the further off it is)
+      over = Math.max(Math.abs(x) - t.w / 2, Math.abs(y) - t.h / 2, 0), s = k + over * 6 - (i === this.last ? 0.04 : 0); if (over > slack || s > bd) continue; bd = s; best = i; out.set(THREE.MathUtils.clamp(x, -t.w / 2, t.w / 2), THREE.MathUtils.clamp(y, -t.h / 2, t.h / 2), 0.004).applyMatrix4(t.o.matrixWorld); }
     return best;
   }
   // each picture: which one's pointed at (-1: none), and it's pressed if a trigger's just been pulled
@@ -95,7 +95,7 @@ export class Pointer {
     for (const s of ['left', 'right']) { const c = X[s], gp = c && !c.data.hand && c.data.gamepad; if (!gp) { X[s] = null; this.down[s] = true; continue; } const b = gp.buttons, dn = !!((b[0] && b[0].pressed) || (b[4] && b[4].pressed)); if (dn && !this.down[s]) { this.side = s; pressed = true; } this.down[s] = dn; }
     if (!X[this.side]) this.side = this.side === 'right' ? 'left' : 'right'; const me = X[this.side]; this.poses = me ? { [this.side]: POSE.point, [this.side === 'right' ? 'left' : 'right']: POSE.rest } : {};
     if (!me || !me.grip.visible) { this.root.visible = false; this.last = -1; return { hot: -1, pressed: null }; }
-    const i = this.ray(me, things, this.at), from = fingerTip(this.side, _a) || _a.setFromMatrixPosition(me.ctrl.matrixWorld), to = i >= 0 ? _c.copy(this.at) : _c.setFromMatrixPosition(me.ctrl.matrixWorld).add(_d.set(0, 0, -1).transformDirection(me.ctrl.matrixWorld).multiplyScalar(1.3));
+    const i = this.ray(me, things, this.at), from = fingerTip(this.side, _a) || _a.setFromMatrixPosition(me.ctrl.matrixWorld), to = i >= 0 ? _c.copy(this.at) : _c.setFromMatrixPosition(me.ctrl.matrixWorld).add(_d.set(0, 0, -1).transformDirection(me.ctrl.matrixWorld).multiplyScalar(this.reach || 1.3));
     _b.subVectors(to, from); const L = _b.length(); this.root.visible = L > 0.01; if (L > 0.01) { this.beam.position.copy(from).addScaledVector(_b, 0.5); this.beam.quaternion.setFromUnitVectors(UP, _b.multiplyScalar(1 / L)); this.beam.scale.set(1, L, 1); this.beam.material.opacity = i >= 0 ? 1 : 0.55; }
     this.dot.visible = i >= 0; if (i >= 0) { this.dot.position.copy(this.at); this.dot.scale.setScalar(THREE.MathUtils.clamp(0.036 * L, 0.024, 0.07)); }
     const now = i >= 0 ? things[i] : null; if (now && now !== this.was) buzz(me, 0.25, 18); this.was = now; this.last = i;

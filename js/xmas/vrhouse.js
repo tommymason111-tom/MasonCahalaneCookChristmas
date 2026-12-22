@@ -12,7 +12,11 @@ import { FAMILY } from './family.js';
 import { art, IMG, picture, plain, nameOf, sheet, quiet, Panel, Pointer, comfortPanel } from './vrparts.js';
 import { controllerOf, handsIdle } from '../player.js';
 
-const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _u = new THREE.Vector3(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4(), _c = new THREE.Color(), SOFT = '#6d4d3e', clamp = THREE.MathUtils.clamp;
+const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _u = new THREE.Vector3(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4(), _c = new THREE.Color(), _box = new THREE.Box3(), SOFT = '#6d4d3e', clamp = THREE.MathUtils.clamp;
+// where a line from (x, z), going (X, Z), first meets a box seen from above: 0.. 1 of the way along (2: it doesn't. Stood in it: that one doesn't count)
+function cross(x, z, X, Z, b) { let a = 0, c = 1; for (const [p, d, lo, hi] of [[x, X, b.x0, b.x1], [z, Z, b.z0, b.z1]]) { if (Math.abs(d) < 1e-6) { if (p < lo || p > hi) return 2; continue; } let q = (lo - p) / d, w = (hi - p) / d; if (q > w) { const t = q; q = w; w = t; } if (q > a) a = q; if (w < c) c = w; if (a > c) return 2; } return a > 0 ? a : 2; }
+// (how far off the cards are, when there's room: two metres, where they're easy on the eyes and you can see all of one without moving your head)
+const AWAY = 2;
 const again = (t, w, h, px, draw) => { const c = t.image, g = c.getContext('2d'), k = px / 1000; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.scale(k, k); draw(g, w * 1000, h * 1000); t.needsUpdate = true; };
 // Nan's face: happy, peckish, hangry (never nasty)
 function smiley(g, x, y, r, v) { const f = g.createRadialGradient(x - r * 0.3, y - r * 0.35, r * 0.1, x, y, r); f.addColorStop(0, '#ffe9a0'); f.addColorStop(1, v > 0.6 ? '#f0913a' : '#f4bf3a'); g.fillStyle = f; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.strokeStyle = g.fillStyle = '#5a2f12'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(x + s * r * 0.34, y - r * 0.14, r * 0.1, r * 0.15, 0, 0, 7); g.fill(); } g.lineWidth = r * 0.12; g.lineCap = 'round'; g.beginPath(); if (v < 0.33) g.arc(x, y + r * 0.08, r * 0.46, 0.35, Math.PI - 0.35); else if (v < 0.62) { g.moveTo(x - r * 0.3, y + r * 0.42); g.lineTo(x + r * 0.3, y + r * 0.40); } else g.arc(x, y + r * 0.72, r * 0.36, Math.PI + 0.5, -0.5); g.stroke(); }
@@ -50,7 +54,7 @@ export class HouseUi {
     this.board = new Panel({ w: 0.84, h: 1.02, buttons: btns([['Play again', 'again', V.RED, () => { shut(); A.again(); }], ['Next player', 'next', '#1f6a4a', () => { shut(); A.next(); }], ['Change game', 'cards', '#2a3f7a', () => { shut(); A.change(); }]], 40, 440, 760, 171.3, 16), draw: (g, W) => this.printBoard(g, W) });
     await A.rest();
     const E = this.easel = new THREE.Group(); E.rotation.order = 'YXZ'; E.visible = false; { const l = [], oak = 0xa97a48, h = 1.02, y0 = 1.40, top = y0 + h / 2 + 0.16; for (const q of [-1, 1]) { const x0 = q * 0.44, x1 = q * 0.12, len = Math.hypot(top, x0 - x1); box(l, 0.04, len, 0.028, (x0 + x1) / 2, top / 2, 0, oak, [0, 0, Math.atan2(x0 - x1, top)]); } box(l, 0.34, 0.05, 0.03, 0, top - 0.06, 0.004, oak); box(l, 0.90, 0.035, 0.085, 0, y0 - h / 2 - 0.018, 0.03, 0x986c3e); box(l, 0.035, top * 1.02, 0.028, 0, top / 2, -0.30, oak, [0.30, 0, 0]);
-      const wood = merged(l, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.65 })); E.add(quiet(wood)); this.board.root.position.set(0, y0, 0.03); E.add(this.board.root); E.rotation.x = -0.07; }
+      const wood = merged(l, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.65 })); E.add(quiet(this.wood = wood)); this.board.root.position.set(0, y0, 0.03); E.add(this.board.root); E.rotation.x = -0.07; }
     R.add(this.pause.root, this.comf.root, E);
     await A.rest();
     // ---- a word about what's just happened
@@ -75,15 +79,31 @@ export class HouseUi {
   warm() { this.root.updateMatrixWorld(true); }
 
   // ---------------- the cards ----------------
-  // a spot in front of you with nothing in the way: how far, up to `far`
-  gap(eye, dx, dz, far) { const B = this.W.room.blockers || [], fy = this.floor(eye); for (let d = 0.35; d <= far; d += 0.05) { const x = eye.x + dx * d, z = eye.z + dz * d; for (const b of B) { if (b.soft || (b.y1 != null && b.y1 < fy + 1.3) || (b.y0 != null && b.y0 > fy + 1.5)) continue; if (x > b.x0 - 0.02 && x < b.x1 + 0.02 && z > b.z0 - 0.02 && z < b.z1 + 0.02) return Math.max(0.35, d - 0.08); } } return far; }
+  // how far it's clear that way (dx, dz) before a wall, a cupboard or a shut door, up to `far`: for something `half` wide each side at `far`, all
+  // of it seen from where you are, so nothing it's stood in front of cuts into it, and nothing's between you and it
+  gap(eye, dx, dz, far, half = 0) {
+    const S = this.solids(), lo = eye.y - 0.5, hi = eye.y + 0.36; let best = far; const n = half ? 2 : 0;
+    for (let k = -n; k <= n; k++) { const o = n ? half * k / n : 0, X = dx * far - dz * o, Z = dz * far + dx * o;      // (to that much of its edge)
+      for (const b of S) { if (b.y1 < lo || b.y0 > hi) continue; const t = cross(eye.x, eye.z, X, Z, b); if (t * far < best) best = t * far; } }
+    return best < far ? Math.max(0.25, best - 0.07) : far;
+  }
+  // (everything that's solid: the walls and furniture, once for each house, and the doors, wherever they've been left)
+  solids() {
+    const R = this.W.room, now = performance.now(); let L = this.solid; if (this.solidAt !== R) { this.solidAt = R; L = this.solid = []; this.doorN = 0; this.doorT = 0;
+      for (const b of R.blockers || []) if (!b.soft) L.push({ x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, y0: b.y0 == null ? -9 : b.y0, y1: b.y1 == null ? 9 : b.y1 }); for (const c of R.colliders || []) L.push({ x0: c.min.x, x1: c.max.x, z0: c.min.z, z1: c.max.z, y0: c.min.y, y1: c.max.y }); this.fixed = L.length; }
+    if (now > this.doorT) { this.doorT = now + 500; let n = this.fixed; for (const d of R.doors || []) { const o = d && (d.group || d.pivot); if (!o || !(d.box && d.box.isBox3) && !d.w) continue; if (d.box && d.box.isBox3) _box.copy(d.box); else { _box.min.set(0, 0, -0.03); _box.max.set(d.w, d.h || 2, 0.03); } if (_box.max.y - _box.min.y < 1.2) continue; o.updateWorldMatrix(true, false); _box.applyMatrix4(o.matrixWorld);
+        const q = L[n] || (L[n] = {}); n++; q.x0 = _box.min.x; q.x1 = _box.max.x; q.z0 = _box.min.z; q.z1 = _box.max.z; q.y0 = _box.min.y; q.y1 = _box.max.y; } L.length = n; }
+    return L; }
+  // which way to put a card: the way you're looking if there's room, or else a little to one side. (More than `side` round costs a lot: it's to come up where you can see it.) { a: how far round, g: how far off }
+  way(eye, far, half, list, side = 9) { const f = Math.atan2(_u.x, _u.z); let b = null; for (const a of list) { const g = this.gap(eye, Math.sin(f + a), Math.cos(f + a), far, half), s = g - Math.max(0, 0.9 - g) * 1.5 - Math.abs(a) * 1.1 - Math.max(0, Math.abs(a) - side) * 3; if (!b || s > b.s + 0.05) b = { a, g, s, x: Math.sin(f + a), z: Math.cos(f + a) }; } return b; }
   floor(p) { const f = this.W.room.floorAt; return f ? f(p.x, p.z) || 0 : 0; }
   eye(out) { const c = this.W.camera; c.getWorldPosition(out); c.getWorldQuaternion(_q); _u.set(0, 0, -1).applyQuaternion(_q); if (Math.hypot(_u.x, _u.z) < 0.25) _u.set(0, _u.y > 0 ? -1 : 1, 0).applyQuaternion(_q); _u.y = 0; _u.normalize(); return out; }
   show(P) {
-    if (!this.made || !this.W) return false; const from = this.open; if (from && from !== P) from.root.visible = false; this.open = P; P.root.visible = true; P.marks(); P.point(-1, 0); this.pt.was = null; this.t = 0;
-    if (P === this.board) { this.easel.visible = true; const e = this.eye(_v), f0 = Math.atan2(_u.x, _u.z); let pick = null; for (const a of [-0.28, 0.28, 0, -0.7, 0.7, -1.2, 1.2, -1.8, 1.8, 2.6]) { const y = f0 - a, g = this.gap(e, Math.sin(y), Math.cos(y), 1.75); if (!pick || g > pick.g + 0.15) pick = { y, g }; if (g > 1.6) break; } const d = clamp(pick.g - 0.42, 0.85, 1.27), x = e.x + Math.sin(pick.y) * d, z = e.z + Math.cos(pick.y) * d; this.easel.position.set(x, this.floor({ x, z }), z); this.easel.rotation.y = Math.atan2(e.x - x, e.z - z); }
+    if (!this.made || !this.W) return false; const from = this.open; if (from && from !== P) from.root.visible = false; this.open = P; this.doorT = 0; P.root.visible = true; P.marks(); P.point(-1, 0); this.pt.was = null; this.t = 0;
+    if (P === this.board) { const E = this.easel, e = this.eye(_v), w = this.way(e, AWAY + 0.35, 0.62, [-0.28, 0.28, 0, -0.55, 0.55, -0.8, 0.8], 0.6), room = w.g - 0.35, d = room > 0.75 ? Math.min(room, AWAY) : Math.max(0.4, w.g), x = e.x + w.x * d, z = e.z + w.z * d, k = room > 0.75 ? clamp(d / 1.6, 0.8, 1) : d / 1.8; E.visible = true; this.wood.visible = room > 0.75;
+      E.position.set(x, room > 0.75 ? this.floor({ x, z }) : e.y - (0.1 + P.root.position.y) * k, z); E.rotation.y = Math.atan2(e.x - x, e.z - z); E.scale.setScalar(k); this.pt.reach = d; }      // (nose to a wall: there's no room to stand the easel, so it's only the board)
     else if (from === this.pause || from === this.comf) { P.root.position.copy(from.root.position); P.root.quaternion.copy(from.root.quaternion); P.root.scale.copy(from.root.scale); }      // (one in place of the other)
-    else { const e = this.eye(_v), d = this.gap(e, _u.x, _u.z, 1.05), k = d / 1.05; P.root.position.set(e.x + _u.x * d, e.y - 0.10 * k, e.z + _u.z * d); P.root.scale.setScalar(k); P.root.up.set(0, 1, 0); P.root.lookAt(e.x, e.y, e.z); }
+    else { const e = this.eye(_v), w = this.way(e, AWAY, 0.45, [0, 0.2, -0.2, 0.4, -0.4, 0.6, -0.6, 0.85, -0.85, 1.05, -1.05], 0.42), d = Math.max(0.4, w.g), k = d / AWAY; P.root.position.set(e.x + w.x * d, e.y - 0.12 * k, e.z + w.z * d); P.root.scale.setScalar(k); P.root.up.set(0, 1, 0); P.root.lookAt(e.x, e.y, e.z); this.pt.reach = d; }      // (closer to, it's smaller, so it always looks the same size)
     this.root.updateMatrixWorld(true); return true;
   }
   shut() { if (this.open) this.open.root.visible = false; this.open = null; if (!this.made) return; this.easel.visible = false; this.pt.hide(); const p = this.W && this.W.player; if (p) { p.handPose = null; this.offT = 0.25; } }      // (the trigger that pressed the button doesn't pick anything up as well)
@@ -100,7 +120,7 @@ export class HouseUi {
   tick(dt) {
     const N = this.note; if (N.t > 0) { N.t -= dt; const k = clamp(Math.min(N.t / 0.3, (N.all - N.t) / 0.2), 0, 1); N.m.material.opacity = k; if (N.t <= 0) N.m.visible = false; }
     if (N.t <= 0 && this.notes.length && !this.open) { const [s, secs] = this.notes.shift(); N.t = N.all = secs; again(N.tex, N.w, N.h, 1200, (g, W, H) => { V.paper(g, W, H, { r: 20, inset: 5 }); g.fillStyle = V.INK; lines(g, s, W / 2, H * 0.52, W - 56, H - 22, 42); }); N.m.visible = true; N.m.material.opacity = 0; N.fresh = true; }
-    if (N.m.visible) { const e = this.eye(_v), d = Math.min(1.05, this.gap(e, _u.x, _u.z, 1.05)); _w.set(e.x + _u.x * d, e.y - 0.40 * d, e.z + _u.z * d); if (N.fresh || N.m.position.distanceTo(_w) > 1.5) { N.fresh = false; N.m.position.copy(_w); } else N.m.position.lerp(_w, Math.min(1, dt * 3)); N.m.scale.setScalar(d / 1.05); N.m.up.set(0, 1, 0); N.m.lookAt(e.x, e.y, e.z); }
+    if (N.m.visible) { const e = this.eye(_v), d = this.gap(e, _u.x, _u.z, 1.6, 0.33); _w.set(e.x + _u.x * d, e.y - 0.34 * d, e.z + _u.z * d); if (N.fresh || N.m.position.distanceTo(_w) > 1.5) { N.fresh = false; N.m.position.copy(_w); } else N.m.position.lerp(_w, Math.min(1, dt * 3)); N.m.scale.setScalar(d / 1.6); N.m.up.set(0, 1, 0); N.m.lookAt(e.x, e.y, e.z); }
   }
   wristTick() {
     const T = this.tag, L = controllerOf('left'), on = L && !L.data.hand && L.grip.visible; if (!on) { T.m.visible = false; return; } if (this.wrist.parent !== L.grip) L.grip.add(this.wrist);
@@ -150,17 +170,20 @@ class NanCards {
   update(dt, D, ui) {
     this.root.visible = true; this.t += dt; const e = ui.eye(_v), ex = e.x, ey = e.y, ez = e.z;
     // over her head: how she's doing
-    const j = D.nan, M = this.meter; M.visible = !!j; if (j) { const h = j.headPos(_w), up = j.bubble && j.bubble.visible ? 0.84 : 0.40; this.up = this.up == null ? up : this.up + (up - this.up) * Math.min(1, dt * 7); const d = Math.hypot(h.x - ex, h.z - ez), k = clamp(d / 2.6, 0.55, 1.7); M.position.set(h.x, h.y + this.up + (k - 1) * 0.10, h.z); M.scale.setScalar(k * (D.stage >= 2 ? 1 + 0.025 * Math.sin(this.t * 7) : 1)); M.up.set(0, 1, 0); M.lookAt(ex, ey, ez); this.faces.forEach((f, i) => { f.visible = i === D.stage; });
+    const j = D.nan, M = this.meter; M.visible = !!j; if (j) { const h = j.headPos(_w), up = j.bubble && j.bubble.visible ? 0.84 : 0.40; this.up = this.up == null ? up : this.up + (up - this.up) * Math.min(1, dt * 7); const d = Math.hypot(h.x - ex, h.z - ez), k = clamp(d / 3, 0.42, 1.55); M.position.set(h.x, h.y + this.up + (k - 1) * 0.10, h.z); M.scale.setScalar(k * (D.stage >= 2 ? 1 + 0.025 * Math.sin(this.t * 7) : 1)); M.up.set(0, 1, 0); M.lookAt(ex, ey, ez); this.faces.forEach((f, i) => { f.visible = i === D.stage; });
       const v = Math.round(D.v * 100); if (v !== this.v) { this.v = v; again(this.btex, this.bw, this.bh, 900, (g, W, H) => bar(g, 1, 1, W - 2, H - 2, clamp(v / 100, 0.02, 1))); } }
     // the lights: counted back from where they go, so each stays put as you walk (the ones you've passed go out)
     const G = D.way, R = D.goal && G && G.route, has = !!R; this.trail.visible = has; if (has && (R !== this.R || Math.abs(G.s - this.rs) > 0.1)) { this.R = R; this.rs = G.s; this.lay(R, G.s, G.ways); }
     if (has) { const c = this.halo.geometry.attributes.color, A = c.array, run = this.t * 5; for (let i = 0; i < this.n; i++) { const q = (i + run) % 9, k = 0.62 + 0.5 * Math.max(0, 1 - q / 2.2); A[i * 3] = this.col[i * 3] * k; A[i * 3 + 1] = this.col[i * 3 + 1] * k; A[i * 3 + 2] = this.col[i * 3 + 2] * k; } c.needsUpdate = true; }
     // the sign: at the next door on the way, over the thing itself once it's in the same room, or beside whoever's stopped you
     const S = this.sign, on = !!D.name && !!(D.goal || D.beside); if (on) {
-      if (D.beside) { const rx = ez - D.beside.z, rz = D.beside.x - ex, l = Math.hypot(rx, rz) || 1, o = 0.5 + clamp(l - 1.3, 0, 2) * 0.12; _w.set(D.beside.x + rx / l * o, D.beside.y + 0.06, D.beside.z + rz / l * o); } else if (D.door) _w.set(D.door.x, ui.floor(D.door) + 1.52, D.door.z); else _w.set(D.goal.x, Math.max(D.goal.y + (D.lift || 0.46), ui.floor(D.goal) + 1.02), D.goal.z);
+      if (D.beside) { const rx = ez - D.beside.z, rz = D.beside.x - ex, l = Math.hypot(rx, rz) || 1, o = 0.5 + clamp(l - 1.3, 0, 2) * 0.12; _w.set(D.beside.x + rx / l * o, D.beside.y + 0.06, D.beside.z + rz / l * o); } else if (D.door) _w.set(D.door.x, ui.floor(D.door) + 1.52, D.door.z); else { _w.set(D.goal.x, Math.max(D.goal.y + (D.lift || 0.46), ui.floor(D.goal) + 1.02), D.goal.z);
+        // (under a wall cupboard or a shelf: it hangs out in front of it, toward you, so it's never half in a cupboard)
+        const rx = ex - _w.x, rz = ez - _w.z, l = Math.hypot(rx, rz) || 1; if ((this.outT = (this.outT || 0) - dt) <= 0) { this.outT = 0.2; const S = ui.solids(), q = clamp(l / 2.6, 0.55, 1), hw = 0.24 * q, hh = 0.21 * q, clear = (o) => { const x = _w.x + rx / l * o, z = _w.z + rz / l * o, y = _w.y + 0.06; for (const b of S) if (x > b.x0 - hw && x < b.x1 + hw && z > b.z0 - hw && z < b.z1 + hw && y > b.y0 - hh && y < b.y1 + hh && b.y0 > D.goal.y) return false; return true; }; this.out = 0; for (const o of [0, 0.18, 0.32, 0.46, 0.6]) { if (o > l - 0.5) break; this.out = o; if (clear(o)) break; } }
+        _w.x += rx / l * this.out; _w.z += rz / l * this.out; }
       const jump = this.sat.distanceTo(_w) > 0.6; if (jump && this.pop > 0.02) this.pop = Math.max(0, this.pop - dt * 7); else { if (jump) this.sat.copy(_w); else this.sat.lerp(_w, Math.min(1, dt * 6)); this.pop = Math.min(1, this.pop + dt * 4); }
       const img = D.pic ? picture(D.pic, D.url, () => { this.skey = ''; }) : null, key = `${D.name}|${D.line}|${img ? 1 : 0}`; if (key !== this.skey && (!jump || this.pop < 0.03)) { this.skey = key; again(this.stex, this.sw, this.sh, 1000, (g, W, H) => { V.paper(g, W, H, { r: 10 }); if (img) { const k = Math.min(230 / img.width, 200 / img.height); g.drawImage(img, W / 2 - img.width * k / 2, 122 - img.height * k / 2, img.width * k, img.height * k); } else if (D.emoji) { g.font = '150px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(D.emoji, W / 2, 126); } g.fillStyle = V.RED; V.fit(g, D.name, W / 2, 262, W - 44, 66, V.TITLE, 700); g.fillStyle = SOFT; V.fit(g, D.line, W / 2, 338, W - 50, 44, V.TEXT, 600); }); }
-      const d = Math.hypot(this.sat.x - ex, this.sat.z - ez), k = (D.beside ? clamp(d / 1.65, 0.78, 1.7) : clamp(d / 2.6, 0.55, 1.5)) * (this.pop * this.pop * (3 - 2 * this.pop)); S.visible = k > 0.02 && d > 0.45; S.position.copy(this.sat); S.position.y += Math.sin(this.t * 2) * 0.012 + (D.beside || D.door ? 0 : Math.max(0, k - 1) * 0.2 + 0.06);      // (bigger further off, but it grows upwards: what's under it is never covered)
+      const d = Math.hypot(this.sat.x - ex, this.sat.z - ez), k = (D.beside ? clamp(d / 1.65, 0.78, 1.7) : clamp(d / 2.6, 0.55, 1.5)) * (D.door ? clamp((d - 0.55) / 0.75, 0, 1) : 1) * (this.pop * this.pop * (3 - 2 * this.pop)); S.visible = k > 0.02 && d > 0.45; S.position.copy(this.sat); S.position.y += Math.sin(this.t * 2) * 0.012 + (D.beside || D.door ? 0 : Math.max(0, k - 1) * 0.2 + 0.06);      // (bigger further off, but it grows upwards: what's under it is never covered)
       S.scale.setScalar(Math.max(0.001, k)); S.up.set(0, 1, 0); S.lookAt(ex, ey, ez);
     } else { S.visible = false; this.pop = 0; }
     return { v: D.v, st: D.stage, what: D.title || D.name || '', where: D.where || D.line || '' };
