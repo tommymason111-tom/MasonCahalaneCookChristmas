@@ -296,7 +296,7 @@ export class Kit {
   async finish({ sky = 0xffe6c4, ground = 0x5a3a22, hemiI = 1.6, sun = 0xffe0b0, sunI = 1.6, sunPos = [5, 9, 4], start, board, startFood, spotCount = 30, name, ambient = 0.55 } = {}) {
     this.flushInstances();
     this.mergeTexBoxes();
-    this.zfixed = this.separateCoplanar(); await step();
+    await step(); this.zfixed = this.separateCoplanar(); await step();
     for (const r of this.boxRec || []) r.g = null;      // (only needed to fix the flicker above; kept the shapes alive)
     if (this.pools) this.pools.build(this.scene);
     if (this.halos) this.halos.build(this.scene);

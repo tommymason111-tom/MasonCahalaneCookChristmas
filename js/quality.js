@@ -502,6 +502,8 @@ function makeShadowGeo(rag) {
   } catch (e) { console.warn('quality: shadow copy', e); }
   return true;
 }
+// (behind the headset's hallway: everyone's made there and then, one at a time, rather than one a picture once you're in the house)
+export async function readyShadows(rest) { if (SIMP && R && R.room && R.room.shadows) for (const rag of [...RAGS]) if (rag.mesh && makeShadowGeo(rag)) await rest(); }
 export const shadowStats = () => ({ skips: SHADOW_SKIPS, draws: SHADOW_DRAWS, house: SHADOW_HOUSE, still: SH.still.length, moving: SH.moving.length, swaps: SHADOW_SWAPS, copies: [...RAGS].filter(r => r.qlod && r.qlod.shadow).length });
 // ULTRA indoors (no sun): a soft contact shadow on the floor under everyone, all of them in one draw
 let BLOB = null; const BLOB_N = 32;

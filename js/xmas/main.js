@@ -84,7 +84,10 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.xr.enabled = true;
 renderer.xr.setReferenceSpaceType('local-floor');
-renderer.xr.setFoveation(1); sortByShader(renderer); const stereo = bothEyesAtOnce(renderer);
+renderer.xr.setFoveation(1); sortByShader(renderer);
+// (asking the chip whether each shader has a mistake in it makes everything wait for the answer: only in developer mode, where someone would read it)
+try { renderer.debug.checkShaderErrors = sessionStorage.getItem('xm_dev') === '1'; } catch (e) { renderer.debug.checkShaderErrors = false; }
+const stereo = bothEyesAtOnce(renderer);
 document.getElementById('app').appendChild(renderer.domElement);
 // THE GRAPHICS CHIP CAN BE TAKEN AWAY (a phone that's short of memory, or that's had the game in the background a while):
 // the picture goes black for good. On a phone or headset the same game is started again with the same picks (the pictures the
@@ -637,6 +640,7 @@ const into = (aside, fn) => { const rt = renderer.getRenderTarget(), xr = render
 async function ready() {
   if (!renderer.xr.isPresenting) return; PM('ready'); const aside = asideTarget();
   try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready) { renderer.compile(ch.root, camera, scene); await step(); }
+    await quality.readyShadows(step);
     await drawAside((fn) => into(aside, fn), 6, restChip); } catch (e) { console.warn('ready', e); } finally { aside.dispose(); }
 }
 PM('warmup');

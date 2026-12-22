@@ -155,7 +155,7 @@ export async function buildRooms(C, H) {
   loose('object', "Nan's remote", 0.15, () => k.box(0.05, 0.015, 0.16, ST.x - 0.12, 0.603, ST.z - 0.06, 0x222222, { rot: [0, 0.5, 0] })); k.spawns.push(new THREE.Vector3(ST.x - 0.06, 0.66, ST.z - 0.1));      // (the remote beside the tin, not under it)
   // the tree in the corner by the front window (fairy lights, presents under it)
   const TREE = { x: -4.42, z: -0.98 };      // (in the corner, clear of the sofa, the wicker chair and the blind)
-  christmasTree(k, fl, TREE.x, TREE.z, { h: 1.85, r: 0.4, base: 0.28 });
+  await christmasTree(k, fl, TREE.x, TREE.z, { h: 1.85, r: 0.4, base: 0.28 });
   await step();
   // NAN'S CHOCOLATE DECORATIONS: foil-wrapped chocolate Santas, snowmen, bells, stars and coins on little gold loops, all over the
   // tree, lots in purple foil (she always has them). Some you can take off the tree

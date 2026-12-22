@@ -1293,7 +1293,7 @@ export async function buildSandyBay(scene, sel = {}) {
   await step();
   // the outdoor furniture of the whole resort merged in big 30 m tiles (a handful of draws for the street, the club,
   // the sea wall...); the home's own pieces stay in the Kit's finer patches. (Coplanar faces are pulled apart first.)
-  { k.zfixed0 = k.separateCoplanar(); await step(); const tiles = new Map(), keep = [], c = new THREE.Vector3();
+  { await step(); k.zfixed0 = k.separateCoplanar(); await step(); const tiles = new Map(), keep = [], c = new THREE.Vector3();
     for (const g of k.parts) { g.computeBoundingBox(); g.boundingBox.getCenter(c);
       if (c.x > HX0 - 1.5 && c.x < DECK.x1 + 1 && c.z > DECK.zb - 1.5 && c.z < FRONTZ + 0.6) { keep.push(g); continue; }
       const key = Math.floor(c.x / 30) + ',' + Math.floor(c.z / 30); (tiles.get(key) || tiles.set(key, []).get(key)).push(g); }

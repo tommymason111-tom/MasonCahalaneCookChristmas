@@ -2,7 +2,7 @@
 // instanced draw for every bulb, twinkling), a proper real-looking Christmas tree, paper chains, presents, cars,
 // lamp posts, garden gnomes, a light-up reindeer.
 import * as THREE from 'three';
-import { onLeave } from '../pace.js';
+import { onLeave, step } from '../pace.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { part, WIND_TAG } from '../geo.js';
 
@@ -74,7 +74,7 @@ function linkBox(k, p, dir, len, w, t, col, roll = 0) {
 
 // ---- a real-looking Christmas tree (a Nordmann fir): trunk, tiers of drooping branches thick with needles, baubles,
 // tinsel spirals, a string of fairy lights round and round, a gold star on top, presents underneath, in a red pot
-export function christmasTree(k, fl, x, z, { h = 2.15, r = 0.72, base = 0.32 } = {}) {
+export async function christmasTree(k, fl, x, z, { h = 2.15, r = 0.72, base = 0.32 } = {}) {
   const GREENS = [0x1e3a24, 0x24452a, 0x2a5030, 0x1a3420, 0x2e5634, 0x203e26];
   // the pot (a red bucket wrapped in gold foil)
   k.cyl(0.24, 0.19, base, x, base / 2, z, 0xb01e24, 16); k.cyl(0.25, 0.25, 0.04, x, base - 0.01, z, 0xd4af37, 16);
@@ -85,9 +85,10 @@ export function christmasTree(k, fl, x, z, { h = 2.15, r = 0.72, base = 0.32 } =
   // little side sprigs, in mixed dark and blue-greens (lighter at the tips: this year's growth)
   const tiers = 11;
   // (the branches, tinsel and baubles shiver when someone brushes past: wind.js, the tree's own nudge)
-  const wt0 = WIND_TAG.cur; WIND_TAG.cur = { tree: true, indoor: true, sway: 0.006, flutter: 0.0025, base: y0, h: top - y0 };
+  const wt0 = WIND_TAG.cur, wt = WIND_TAG.cur = { tree: true, indoor: true, sway: 0.006, flutter: 0.0025, base: y0, h: top - y0 };
+  const rest = async () => { WIND_TAG.cur = wt0; await step(); WIND_TAG.cur = wt; };      // (a tier at a time: it's a lot of needles)
   for (let t = 0; t < tiers; t++) {
-    const f = t / (tiers - 1), y = y0 + (top - 0.22 - y0) * f, R = r * (1 - f * 0.9) + 0.05, n = Math.max(5, Math.round(11 - f * 5));
+    await rest(); const f = t / (tiers - 1), y = y0 + (top - 0.22 - y0) * f, R = r * (1 - f * 0.9) + 0.05, n = Math.max(5, Math.round(11 - f * 5));
     for (let i = 0; i < n; i++) {
       const a = i / n * Math.PI * 2 + t * 0.9 + rnd() * 0.3, len = R * (0.85 + rnd() * 0.25), droop = 0.18 + rnd() * 0.12;
       const p0 = new THREE.Vector3(x, y, z), p1 = new THREE.Vector3(x + Math.cos(a) * len, y - len * droop, z + Math.sin(a) * len);
@@ -118,7 +119,7 @@ export function christmasTree(k, fl, x, z, { h = 2.15, r = 0.72, base = 0.32 } =
   // tinsel: three loose spirals (gold, silver, red), fluffy
   for (const [col, ph] of [[0xe8c040, 0], [0xd8dce4, 2.1], [0xc62828, 4.2]]) {
     let prev = null; const N = 40;
-    for (let i = 0; i <= N; i++) { const u = i / N, y = y0 + 0.08 + u * (top - y0 - 0.45), a = ph + u * Math.PI * 2 * 3.2, p = skin(y, a, 0.035);
+    for (let i = 0; i <= N; i++) { if (i % 14 === 0) await rest(); const u = i / N, y = y0 + 0.08 + u * (top - y0 - 0.45), a = ph + u * Math.PI * 2 * 3.2, p = skin(y, a, 0.035);
       if (prev) tinsel(k, prev.toArray(), p.toArray(), col, { sag: 0.01, r: 0.035 });
       prev = p; }
   }
