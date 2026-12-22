@@ -1165,13 +1165,14 @@ export async function buildSandyBay(scene, sel = {}) {
       // back to the partition side and tied with a thick rope; the shoes and the sherpa jacket by the partition; Nan's
       // shopping trolley in the corner (her coat over it, her leaflets in it); a black bristle mat inside the door
       const CB = { xw: XBA + DW, xf: XBA + DW + 0.45, z0: ZBA + DW, z1: ZI1 - 0.55 };
-      RM.slidingCupboard(X, CB.xw, CB.xf, CB.z0, CB.z1, IH, PAINT.hall, { open: true });
+      RM.slidingCupboard(X, CB.xw, CB.xf, CB.z0, CB.z1, IH, PAINT.hall, { open: true }); await step();
       // (its front door slid OPEN by the front door: coats on the rail, scarves and hats on the shelf, shoes and boots on
       // the floor, a bag, an umbrella; Nan's leaflets on the shelf and a bundle of post SORTED BY MICHAEL)
       { const bay = RM.cupboardOpenBay(X, CB.xw, CB.xf, CB.z0, CB.z1, IH, rnd), sx = (CB.xw + CB.xf) / 2;
         note('SORTED BY MICHAEL (ALL THE SAME POSTCODE)', 0.2, 0.08, CB.xf - 0.01, 1.83, bay.z0 + 0.32, Math.PI / 2, '#ffffff', '#c8102e', 30);
         note('LEAFLETS: 200 TO DO. (BINGO FIRST.)', 0.16, 0.08, CB.xf - 0.01, 1.83, bay.z1 - 0.18, Math.PI / 2, '#fff3c0', '#c8102e', 34, '#c8102e');
         k.spawns.push(new THREE.Vector3(sx, 1.8, bay.z0 + 0.3)); }
+      await step();
       RM.trolley(X, CB.xw + 0.2, ZI1 - 0.2, -Math.PI / 2); k.blockers.push({ x0: CB.xw, x1: CB.xw + 0.4, z0: ZI1 - 0.38, z1: ZI1, y1: 1.0 });
       RM.shoesByDoor(X, XK - DW - 0.45, ZI1 - 0.88, rnd);
       RM.curtainPole(X, 'x', ZI1 - 0.09, XBA + DW + 0.02, XK - DW - 0.02, 2.2);
@@ -1283,21 +1284,21 @@ export async function buildSandyBay(scene, sel = {}) {
   { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(glassPos, 3)); g.computeVertexNormals();
     const m = new THREE.Mesh(g, GLASSMAT); m.renderOrder = 2; scene.add(m); }
   k.parts.push(...W.trim); W.trim = [];
-  const mats = buildMats();
+  await step(); const mats = await buildMats();
   for (const [m, key] of loosePend) if (mats[key]) m.material = mats[key];
-  for (const [key] of W.lists) { const g = W.merged(key); if (!g) continue; const mat = mats[key]; if (!mat) { console.warn('sandybay: no material for', key); continue; } const m = new THREE.Mesh(g, mat); m.userData.bag = key; scene.add(m);
+  for (const [key] of W.lists) { await step(); const g = W.merged(key); if (!g) continue; const mat = mats[key]; if (!mat) { console.warn('sandybay: no material for', key); continue; } const m = new THREE.Mesh(g, mat); m.userData.bag = key; scene.add(m);
     if (key === 'hedge' || key === 'laurel') windMesh(m, 'height', { y0: 0.25, y1: key === 'laurel' ? 1.9 : 1.2, sway: 0.016, flutter: 0.005 }); }      // (the hedges stir in the wind from the ground up: wind.js)
-  placeHomes(scene, resort.homes, { siding: { white: mats.sidW, band: mats.sidB, grey: mats.sidG }, roof: mats.roof, trim: vcLambert });
+  await step(); placeHomes(scene, resort.homes, { siding: { white: mats.sidW, band: mats.sidB, grey: mats.sidG }, roof: mats.roof, trim: vcLambert });
   buildBulbs(k, scene);
   await step();
   // the outdoor furniture of the whole resort merged in big 30 m tiles (a handful of draws for the street, the club,
   // the sea wall...); the home's own pieces stay in the Kit's finer patches. (Coplanar faces are pulled apart first.)
-  { k.zfixed0 = k.separateCoplanar(); const tiles = new Map(), keep = [], c = new THREE.Vector3();
+  { k.zfixed0 = k.separateCoplanar(); await step(); const tiles = new Map(), keep = [], c = new THREE.Vector3();
     for (const g of k.parts) { g.computeBoundingBox(); g.boundingBox.getCenter(c);
       if (c.x > HX0 - 1.5 && c.x < DECK.x1 + 1 && c.z > DECK.zb - 1.5 && c.z < FRONTZ + 0.6) { keep.push(g); continue; }
       const key = Math.floor(c.x / 30) + ',' + Math.floor(c.z / 30); (tiles.get(key) || tiles.set(key, []).get(key)).push(g); }
     k.parts = keep; const kept = new Set(keep); k.boxRec = (k.boxRec || []).filter(r => !r.g || r.g.isMesh || kept.has(r.g));
-    for (const list of tiles.values()) { const m = new THREE.Mesh(merge(list), vcLambert); m.userData.tile = true; scene.add(m); } }
+    for (const list of tiles.values()) { await step(); const m = new THREE.Mesh(merge(list), vcLambert); m.userData.tile = true; scene.add(m); } }
   // only walls and the big furniture stop the player: anything small (chairs, stools, side tables, lamps, plants, pots,
   // presents, bins, posts, decorations) is SOFT, so you slide past it instead of snagging (the family still walk round
   // it all on the nav grid). Balustrades and the deck's edges are always hard.
@@ -1465,32 +1466,41 @@ export async function buildSandyBay(scene, sel = {}) {
 }
 
 // every textured surface's material (the bag's keys)
-function buildMats() {
+async function buildMats() {
   const lam = (map, o = {}) => new THREE.MeshLambertMaterial({ map, ...o });
   const render = lam(TX.renderTex()), env = TX.roomEnvTex();
-  const M = {
+  const M = {}, more = async (o) => { Object.assign(M, o); await step(); };      // (a few at a time)
+  await more({
     sidB: lam(TX.sidingTex({ band: 0.9 })), sidW: lam(TX.sidingTex({ band: 0 })), sidG: lam(TX.sidingTex({ band: 0, base: '#c9cccc' })),
     sid: lam(TX.sidingTex({ band: 0.9 })),
     roof: lam(TX.roofTileTex(), { side: THREE.DoubleSide }), slate: lam(TX.slateTex(), { side: THREE.DoubleSide }),
+  }); await more({
     lawn: lam(TX.lawnTex()), turf: lam(TX.lawnTex([87, 184, 74], false)), hedge: lam(TX.hedgeTex()),
     paving: lam(TX.pavingTex()), slab: lam(TX.slabTex()), tarmac: lam(TX.tarmacTex()), coping: lam(TX.slabTex([244, 243, 238])),
+  }); await more({
     render, renderTri: render, brick: lam(TX.brickTex()), skirt: lam(TX.skirtTex()),
     pool: lam(TX.poolTex(), { emissive: 0x0a3a55 }), sand: lam(TX.sandTex()), deck: lam(TX.deckTex()),
+  }); await more({
     carpet: lam(TX.carpetTex()), vinyl: lam(TX.vinylTex()), slat: lam(TX.slatTex()), tng: lam(TX.tngTex(), { emissive: 0x4a4644 }),
     marbleK: lam(TX.marbleTex({ cols: 1, rows: 2 })), marbleB: lam(TX.marbleTex({ base: '#e6dccb', vein: 'rgba(150,130,105,', cols: 2, rows: 4 })),
+  }); await more({
     rugL: lam(TX.carpetTex([150, 146, 140])),
     // the inside, from the family's photos: the floors, the bathroom's tiles, the oak doors, the curtain fabric; mirrors
     // and chrome (a soft reflection of a room: no extra render)
     carpetG: lam(TX.carpetTex([148, 147, 145])), kwood: new THREE.MeshPhongMaterial({ map: TX.kitchenWoodTex(false), shininess: 14, specular: 0x1c1c1c }), ktop: new THREE.MeshPhongMaterial({ map: TX.kitchenWoodTex(true), shininess: 30, specular: 0x262626 }),
+  }); await more({
     metro: new THREE.MeshPhongMaterial({ map: TX.metroTex(), shininess: 90, specular: 0x5a5a5a }), polka: lam(TX.polkaTex()), floral: lam(TX.floralTex()), satin: new THREE.MeshPhongMaterial({ map: TX.satinTex(), shininess: 70, specular: 0x6a6a6a }), cord: lam(TX.corduroyTex()),
+  }); await more({
     waveW: new THREE.MeshPhongMaterial({ map: TX.waveWallTex(), shininess: 50, specular: 0x4a4a48 }), rugS: lam(TX.stripeRugTex()),
     renderN: lam(TX.renderTex([214, 219, 224])), brickD: lam(TX.brickTex([66, 66, 70])), laurel: lam(TX.laurelTex()),
+  }); await more({
     herring: lam(TX.herringTex()), plank: lam(TX.plankTex()), bfloor: lam(TX.stoneVinylTex()),
     tileL: new THREE.MeshPhongMaterial({ map: TX.stoneTileTex(false), shininess: 60, specular: 0x2a2a2a }), tileD: new THREE.MeshPhongMaterial({ map: TX.stoneTileTex(true), shininess: 60, specular: 0x2a2a2a }),
+  }); await more({
     oakDoor: new THREE.MeshPhongMaterial({ map: TX.oakDoorTex(), shininess: 18, specular: 0x1a1a1a }), curtain: lam(TX.curtainTex(), { side: THREE.DoubleSide }),
     mirror: new THREE.MeshPhongMaterial({ color: 0xc8d2d6, envMap: env, combine: THREE.MixOperation, reflectivity: 0.9, shininess: 120, specular: 0x666666 }),
     chrome: new THREE.MeshPhongMaterial({ color: 0xc4c8cc, envMap: env, combine: THREE.MixOperation, reflectivity: 0.62, shininess: 110, specular: 0xffffff }),
-  };
+  });
   // (HIGH / ULTRA: the marble and the worktops catch a soft reflection of the room: look.js richMaterials)
   for (const [key, k] of [['marbleK', 0.14], ['marbleB', 0.12], ['ktop', 0.1]]) if (M[key]) M[key].userData.gloss = k;
   M.lawn.map.userData.grass = true;      // (real grass, not the artificial lawn: tufts grow on it on HIGH / ULTRA, outdoor.js grassTufts)

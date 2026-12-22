@@ -80,12 +80,13 @@ function build(st, shirt) {
   g.deleteAttribute('orig'); return g;
 }
 
+const MADE = {};      // (each look's shape, made once and kept for the next house)
 export class Belly {
   constructor() {
     this.group = new THREE.Group();
     const skinMat = new THREE.MeshLambertMaterial({ vertexColors: true }), teeMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
     this.skin = new THREE.Mesh(new THREE.BufferGeometry(), skinMat); this.tee = new THREE.Mesh(new THREE.BufferGeometry(), teeMat);
-    this.group.add(this.skin, this.tee); this.cache = {}; this.stage = -1; this.setStage(0);
+    this.group.add(this.skin, this.tee); this.cache = MADE; this.stage = -1; this.setStage(0);
   }
   setStage(st) {
     st = Math.max(0, Math.min(5, st)); if (st === this.stage) return; this.stage = st;

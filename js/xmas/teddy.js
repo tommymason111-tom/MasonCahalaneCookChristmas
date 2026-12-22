@@ -64,7 +64,8 @@ function vnoise(x, y, z) {
   return l(l(l(c(0, 0, 0), c(1, 0, 0), u), l(c(0, 1, 0), c(1, 1, 0), u), v), l(l(c(0, 0, 1), c(1, 0, 1), u), l(c(0, 1, 1), c(1, 1, 1), u), v), w);
 }
 
-function buildTeddy() {
+let coat = null;      // (his shape, made once: he's the same dog in the next house)
+function teddyShape() {
   const parts = [], col = new THREE.Color(), base = new THREE.Color();
   const tag = (g, bone, colorFn) => {
     for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
@@ -147,6 +148,10 @@ function buildTeddy() {
 
   const geo = mergeGeometries(parts, false);
   for (const g of parts) g.dispose();
+  return geo;
+}
+function buildTeddy() {
+  const geo = coat || (coat = teddyShape());
   // the skeleton, in the bind pose
   const bones = {}, list = [];
   for (const n of BONE_NAMES) { const b = new THREE.Bone(); b.name = n; const [x, y, z, p] = J[n]; if (p) { const [px, py, pz] = J[p]; b.position.set(x - px, y - py, z - pz); bones[p].add(b); } else b.position.set(x, y, z); bones[n] = b; list.push(b); }

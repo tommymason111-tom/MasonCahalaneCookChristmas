@@ -617,7 +617,8 @@ await (async () => {
   try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready && !ch.root.parent) { const v = ch.root.visible; ch.root.visible = true; renderer.compile(ch.root, camera, scene); ch.root.visible = v; } } catch (e) { console.warn('warm: hands', e); }
   try { player.rig.updateMatrixWorld(true);
     // (a piece of the scene at a time, with the scene's own lights, so the loading screen keeps moving between shaders)
-    let t0 = performance.now(); for (const o of scene.children.slice()) { let lit = false; o.traverse(x => { if (x.isLight) lit = true; }); if (lit) continue;      /* (anything with a light in it: done with the whole scene below) */ renderer.compile(o, camera, scene); if (performance.now() - t0 > long) { await yieldF(); t0 = performance.now(); } }
+    const bits = (o) => { let lit = false; o.traverse(x => { if (x.isLight) lit = true; }); return lit ? o.children.flatMap(bits) : [o]; };      // (anything with a light in it: the pieces it's made of)
+    let t0 = performance.now(); for (const o of bits(scene)) { renderer.compile(o, camera, scene); if (performance.now() - t0 > long) { await yieldF(); t0 = performance.now(); } }
     await Promise.race([renderer.compileAsync(scene, camera), new Promise(r => setTimeout(r, 12000))]); } catch (e) { console.warn('warm: compile', e); }
   lp(98); PM('warm-tex');
   try { const texs = new Set(), KEYS = ['map', 'normalMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap', 'roughnessMap', 'metalnessMap', 'specularMap', 'lightMap', 'envMap', 'matcap', 'gradientMap', 'displacementMap'];

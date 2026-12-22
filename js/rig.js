@@ -315,15 +315,17 @@ export function eyeShapes(r, E, ov) {
     out[key] = { c: [e.x + cxm, e.y + cym], hw, tilt, hu, hl, z: zs.length ? zs[zs.length >> 1] : e.z, cols: cc.map(c => new THREE.Color().setRGB(c[0] * 0.97, c[1] * 0.96, c[2] * 0.96, THREE.SRGBColorSpace)), why: sh.why, rk }; }
   return out;
 }
+// (worked out once for each person's picture, then kept: the next house has the same faces)
+const EYES = new WeakMap(), eyesOnce = (r, k, f) => { const m = r.mesh.material.map, e = EYES.get(m) || EYES.set(m, {}).get(m); return e[k] || (e[k] = f()); };
 function lidsFor(r) {
   const o = { v: 0, eyes: undefined, tries: 0,
     set(b) { const P = r.paint; if (!P || !P.uBlink) return;
       if (this.eyes === undefined) { if (!(r.mesh && r.mesh.material && r.mesh.material.map && r.mesh.material.map.image) || this.tries++ > 3) { if (this.tries > 3) this.eyes = null; return; }
-        const H = r.eyeMarks && r.eyeMarks.L ? r.eyeMarks : null; try { this.eyes = H ? { L: new THREE.Vector3(...H.L), R: new THREE.Vector3(...H.R), col: null, size: new THREE.Vector2(...(H.size || [0.0155, 0.0085])) } : measureEyes(r); } catch (e) { console.warn('eyes', e); this.eyes = null; }
-        if (H && this.eyes) { const M = measureEyes(r); this.eyes.col = H.col ? new THREE.Color(H.col) : M ? M.col : new THREE.Color(0xc89a84); }
+        const H = r.eyeMarks && r.eyeMarks.L ? r.eyeMarks : null; try { this.eyes = H ? { L: new THREE.Vector3(...H.L), R: new THREE.Vector3(...H.R), col: null, size: new THREE.Vector2(...(H.size || [0.0155, 0.0085])) } : eyesOnce(r, 'at', () => measureEyes(r)); } catch (e) { console.warn('eyes', e); this.eyes = null; }
+        if (H && this.eyes) { const M = eyesOnce(r, 'at', () => measureEyes(r)); this.eyes.col = H.col ? new THREE.Color(H.col) : M ? M.col : new THREE.Color(0xc89a84); }
         if (this.eyes) { P.uEyeL.value.copy(this.eyes.L); P.uEyeR.value.copy(this.eyes.R); P.uEyeSz.value.copy(this.eyes.size); P.uLidCol.value.copy(this.eyes.col);
           // (the opening's own shape, and the lid's colours across it: eyeShapes; family.js modelBody.eyes.shape can adjust it)
-          let SH = null; try { SH = eyeShapes(r, this.eyes, r.eyeMarks && r.eyeMarks.shape); } catch (e) { console.warn('eye shape', e); } this.eyes.shape = SH;
+          let SH = null; try { SH = eyesOnce(r, 'shape', () => eyeShapes(r, this.eyes, r.eyeMarks && r.eyeMarks.shape)); } catch (e) { console.warn('eye shape', e); } this.eyes.shape = SH;
           ['L', 'R'].forEach((k, i) => { const e = this.eyes[k], s = (SH && SH[k]) || { c: [e.x, e.y], hw: 0.92 * this.eyes.size.x, tilt: 0, hu: 0.6 * this.eyes.size.y, hl: 0.45 * this.eyes.size.y, z: e.z, cols: null };
             const A = i ? P.uEyeA1 : P.uEyeA0, B = i ? P.uEyeB1 : P.uEyeB0; A.value.set(s.c[0], s.c[1], s.hw, s.tilt); B.value.set(s.hu, s.hl, s.z, 0);
             for (let j = 0; j < 3; j++) P.uLidCs.value[i * 3 + j].copy(s.cols ? s.cols[j] : this.eyes.col); }); } }

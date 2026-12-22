@@ -241,7 +241,7 @@ export async function buildTewkesRoad(scene) {
   { const groups = new Map(), c = new THREE.Vector3();
     for (const g of k.parts) { g.computeBoundingBox(); g.boundingBox.getCenter(c); const r = roomAt(c.x, c.z, c.y), key = r || ('out' + Math.floor((c.x + 12) / 24) + ',' + Math.floor((c.z + 12) / 24));
       (groups.get(key) || groups.set(key, []).get(key)).push(g); }
-    for (const [key, list0] of groups) { const list = windyMerge(scene, list0, key); if (!list.length) continue; const m = new THREE.Mesh(merge(list), vcLambert); m.name = 'tewkes ' + key; scene.add(m); if (!key.startsWith('out')) interiorMeshes.add(m); }      // (the plants on their own, in the wind: kit.js windyMerge)
+    for (const [key, list0] of groups) { await step(); const list = windyMerge(scene, list0, key); if (!list.length) continue; const m = new THREE.Mesh(merge(list), vcLambert); m.name = 'tewkes ' + key; scene.add(m); if (!key.startsWith('out')) interiorMeshes.add(m); }      // (the plants on their own, in the wind: kit.js windyMerge)
     k.parts = []; windyFlush(scene); }
   fl.build(scene);
   await step();
