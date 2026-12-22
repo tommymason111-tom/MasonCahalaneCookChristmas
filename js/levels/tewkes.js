@@ -36,9 +36,9 @@ const _skyV = new THREE.Vector3();
 const SC = 1.1;          // (the whole place is built at the plan's size, then made a tenth bigger across the ground: see the end)
 const FAM = (n) => `./assets/family/${n}.glb`;
 
-export async function buildTewkesRoad(scene) {
+export async function buildTewkesRoad(scene, sel = {}) {
   // Fling the Family gets a long landing strip east over next door's back garden (the mode's picked before the level's built: menu.js keeps it)
-  const FLING = (() => { try { const m = JSON.parse(localStorage.getItem('xm_menu') || 'null'); if (m && m.mode) return m.mode === 'fling'; } catch (e) {} return new URLSearchParams(location.search).get('mode') === 'fling'; })();
+  const FLING = sel.mode ? sel.mode === 'fling' : (() => { try { const m = JSON.parse(localStorage.getItem('xm_menu') || 'null'); if (m && m.mode) return m.mode === 'fling'; } catch (e) {} return new URLSearchParams(location.search).get('mode') === 'fling'; })();
   const B = { x0: -13, x1: FLING ? 31 : 13.5, z0: -17, z1: 17 };
   const k = new Kit(scene, { ...B, y1: 9 });
   if (/[?&]audit=1/.test(location.search)) { const rec = window.__boxes = [], b0 = k.box.bind(k);

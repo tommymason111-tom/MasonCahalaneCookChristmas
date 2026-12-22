@@ -537,11 +537,22 @@ function drawWhat() {
 }
 // picking a card: move the glow onto it (no redraw, so nothing deals in again) and give it a pop
 function pick(list, b) { list.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); restart(b, 'pop'); blip(); dispatchEvent(new Event('xm-pick')); }
+let gone = false, picked = null;      // (there's a game behind the menu: it's told what you've picked, instead of the page starting up)
 function go() {
   try { localStorage.setItem('xm_menu', JSON.stringify(sel)); } catch (e) {}
-  document.querySelectorAll('#loadscreen .ls-house').forEach(h => { h.hidden = h.dataset.place !== sel.place; });      // (the house you're going to)
-  $('#menu').hidden = true; $('#loadscreen').hidden = false; tips(); resolve({ ...sel });      // (straight to loading)
+  if (picked) { const f = picked; picked = null; $('#menu').hidden = true; f({ ...sel }); return; }
+  if (gone) return; gone = true;      // (a second tap, once you're on your way)
+  loading(); resolve({ ...sel });      // (straight to loading)
 }
+function loading() {
+  lpTarget = lpShow = 0;
+  document.querySelectorAll('#loadscreen .ls-house').forEach(h => { h.hidden = h.dataset.place !== sel.place; });      // (the house you're going to)
+  $('#menu').hidden = true; $('#loadscreen').hidden = false; tips();
+}
+// THE MENU OVER A GAME (the MENU button on a phone or computer: main.js): what to play, at once, no page load. fn: told what's picked
+window.xmasOpen = (p, fn) => { Object.assign(sel, p); picked = fn; $('#menu').hidden = false; drawWhat(); show('what'); };
+window.xmasShut = () => { picked = null; $('#menu').hidden = true; };
+window.xmasLoading = loading;      // (another house: the loading screen, from the start)
 
 $('#who-list').addEventListener('click', (e) => { const b = e.target.closest('.pc'); if (!b) return; sel.me = b.dataset.id; if (sel.me === 'joan' && sel.mode === 'hangry') sel.mode = 'roam'; pick($('#who-list'), b); hero(true); });
 $('#where-list').addEventListener('click', (e) => { const b = e.target.closest('.bc'); if (!b) return; sel.place = b.dataset.id; pick($('#where-list'), b); });

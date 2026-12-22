@@ -53,6 +53,10 @@ Every update bumps the version (like Ronnie Simulator).
 
 - `index.html`: the page, menus, HUD styles, touch-control styles.
 - `js/xmas/menu.js`: the front end (and the version, update notes, settings cog and developer-mode code). `?go=1&me=tommy&place=sandybay&mode=roam` skips straight in (modes: hangry, fling, roam).
+  On a phone or computer MENU doesn't load the page: `toMenu()` in `main.js` stops the game where it is and puts what-to-play over it (`window.xmasOpen`).
+  The same house and person starts again in place (`picked()`, `playHere()`); Nan's Hangry and Free Roam share a house, Fling the Family has its own.
+  Anything else is built in place on a computer (`switchTo()`) and by loading the page on a phone (`SMALL_DEVICE`): in place, the old and new house
+  overlap in memory for a moment, and iPhones close a page for that.
 - `js/xmas/main.js`: builds the house, the family, food, touch/VR controls, eating, hits, the loop. `window.XM` is the
   debug object (`XM.sim(dt)`, `XM.cast`, `XM.player`, `XM.room`, `XM.mode`, `XM.THREE`).
 - `js/xmas/games.js`: `NanHunger` (Nan's hangry meter, used by every mode), Feed Nan (`hangry`), Fling the Family (`fling`).
