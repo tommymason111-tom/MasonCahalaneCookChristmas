@@ -4,10 +4,10 @@
 import './ledger.js';      // (first: it lists whatever goes on the graphics chip, so a house can be cleared away completely)
 import * as THREE from 'three';
 import { TUNING } from '../config.js';
-import { ItemManager } from '../foods.js';
+import { ItemManager, foodSize } from '../foods.js';
 import { Character } from '../character.js';
 import { Crumbs, Words, Tint } from '../fx.js';
-import { asideTick } from '../paintaside.js';
+import { readyAside, asideTick } from '../paintaside.js';
 import { Player, xrThings, makeHands } from '../player.js';
 import { initAudio, sfx, setListener, setAmbience, setMuted, audioCtx, sleepAudio } from '../audio.js';
 import { createPhysics } from '../physics.js';
@@ -24,7 +24,7 @@ import { buildTewkesRoad } from '../levels/tewkes.js';
 import { FAMILY, FAMILY_IDS, TEAMS, HIT_BY } from './family.js';
 import { addChristmasFood, XMAS_SPREAD, SWEETS } from './xfood.js';
 import { Fling, Carry } from './games.js';
-import { Hangry, cleanSpawns, rescueFood, guardSpawns } from './feednan.js';      // (Nan's Hangry, and the food-spot checks every game uses)
+import { Hangry, cleanSpawns, rescueFood, guardSpawns, fitsSpot, stand } from './feednan.js';      // (Nan's Hangry, and the food-spot checks every game uses)
 import { Hud } from './hud.js';
 import { Carols } from './carols.js';
 import { Teddy } from './teddy.js';
@@ -43,6 +43,8 @@ import * as blackbox from './blackbox.js';      // (where it had got to, if it e
 import { step, setPace, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
 import { sweep as clearChip, partsOf, onChip } from './ledger.js';
 import { Comfort } from './vrcomfort.js';
+import { Solid } from './solid.js';      // (is there anything in the way of your hand?)
+import { Reach } from './reach.js';      // (the headset: what each hand's pointing at or touching, lit up; doors by their handles)
 import { HouseUi } from './vrhouse.js';      // (the headset's cards inside a house: paused, the board at the end, over Nan's head, on your wrist)
 import { Waiting, standAt } from './vrwait.js';      // (the headset: Nan's hallway round you while a house is got ready)
 import * as piccache from '../piccache.js';      // (FASTER LOADING: the slow-to-paint pictures (floors, the family photos) kept on the device)
@@ -140,7 +142,9 @@ function tick() {
   if (APP.mending) return;      // (the graphics have been taken away: nothing in the house can be drawn till it's been made again)
   if (APP.world) { if (APP.ui && renderer.xr.isPresenting) try { APP.ui.update(); } catch (e) { console.error('headset cards', e); } APP.world.frame(); }
 }
-const loopOn = () => { looping = true; renderer.setAnimationLoop(() => { const m = APP.meter; if (m) m.begin(); try { tick(); } catch (e) { console.error('frame', e); } if (m) m.end(); }); };
+// (in the headset three.js calls this for the headset's own pictures, and, if it was started once you were already in there, as it is from
+// the title, for the page's as well: the hallway and the whole house were moved on and drawn twice for every picture. Only the headset's count)
+const loopOn = () => { looping = true; renderer.setAnimationLoop((t, f) => { if (!f && renderer.xr.isPresenting) { if (APP.away) wake(); return; } const m = APP.meter; if (m) m.begin(); try { tick(); } catch (e) { console.error('frame', e); } if (m) m.end(); }); };
 
 // ================================================================ A HOUSE, and everything in it
 // SEL: who you are, which house, what to play. W: { first } (the first one, built behind the page's loading screen; the others are
@@ -193,17 +197,21 @@ player.room = room;
 
 // every food spot checked first: on a floor or a top you can reach, never under Sandy Bay's raised floor or inside anything (feednan.js)
 lp(61); await breath();
-PM('spawns'); await cleanSpawns(room); const spawnGuard = { items, room, loose: null }; guardSpawns(spawnGuard);      // (no food spawned in or on anything else, respawns included: feednan.js)
+PM('spawns'); await cleanSpawns(room, SEL.place); const spawnGuard = { items, room, loose: null }; guardSpawns(spawnGuard);      // (no food spawned in or on anything else, respawns included: feednan.js)
 // the Christmas spread: food on every table and counter (again on an in-place restart)
 function* foodBits() {      // (a few at a time while the house is got ready, all at once when you start again)
   const spots = (room.spawns || []).slice().sort(() => Math.random() - 0.5); let i = 0;
-  for (const s of spots) { items.spawn(XMAS_SPREAD[i++ % XMAS_SPREAD.length], s); if (!(i % 3)) yield; }
-  items.minFood = Math.min(60, spots.length); items.respawnDelay = 6;
+  if (spots.length && spots[0].room) {      // (the measured places: the biggest things first, each somewhere it fits)
+    const kinds = spots.map((_, k) => XMAS_SPREAD[k % XMAS_SPREAD.length]).sort((a, b) => foodSize(b).wide - foodSize(a).wide);
+    for (const t of kinds) { const k = spots.findIndex(s => fitsSpot(t, s)); if (k >= 0) items.spawn(t, spots.splice(k, 1)[0]); if (!(++i % 3)) yield; }
+    for (const s of spots.splice(0)) { items.spawn('mincepie', s); yield; } i = 0; }
+  else for (const s of spots) { items.spawn(XMAS_SPREAD[i++ % XMAS_SPREAD.length], s); if (!(i % 3)) yield; }
+  items.minFood = Math.min(60, (room.spawns || []).length); items.respawnDelay = 6;
   // particular foods and drinks at particular spots (Sandy Bay: the drinks in the fridge in the shed)
   for (const f of room.fixedSpawns || []) { items.spawn(f.id, f.pos); if (!(++i % 3)) yield; }
   // Nan's chocolate tin
   // Nan's tin: just her Quality Street, two of them with room round each (nothing else piled on or round it)
-  if (room.stash) for (let i = 0; i < 2; i++) items.spawn('qstreet', new THREE.Vector3(room.stash.x + (i - 0.5) * 0.09, room.stash.y + 0.03, room.stash.z));
+  if (room.stash) { spawnGuard.__nhNoGuard = true; for (let i = 0; i < 2; i++) { const it = items.spawn('qstreet', new THREE.Vector3(room.stash.x + (i - 0.5) * 0.09, room.stash.y + 0.03, room.stash.z)); it.obj.rotation.y = Math.PI / 2 + (i - 0.5) * 0.12; it.up = true; if (room.tinTop) stand(it, { x: it.pos.x, z: it.pos.z, top: room.tinTop }); } spawnGuard.__nhNoGuard = false; }      // (side by side)
 }
 function spreadFood() { for (const _ of foodBits()); }
 for (const _ of foodBits()) await step();
@@ -304,9 +312,9 @@ if (loose) {
 }
 const carrier = SEL.mode === 'fling' ? null : new Carry(game);      // (Free Roam, Feed Nan: GRAB someone, like in Fling)
 game.carrier = carrier;
-player.grabExtra = (h) => !!(loose && SEL.mode !== 'fling' && loose.grabVR(h)); player.releaseExtra = (h) => loose && loose.releaseVR(h);
+player.releaseExtra = (h) => loose && loose.releaseVR(h);
 game.life = life;
-window.XM = { stereo, loadTimes: () => window.__xmLoadTimes(), pics: piccache.stats, look, THREE, game, mode, cast, player, room, scene, renderer, camera, items, teddy, sim: (dt) => { wake(); frame(dt); }, app: APP_API };
+window.XM = { stereo, get solid() { return solid; }, loadTimes: () => window.__xmLoadTimes(), pics: piccache.stats, look, THREE, game, mode, cast, player, room, scene, renderer, camera, items, teddy, sim: (dt) => { wake(); frame(dt); }, app: APP_API };
 let details = null;      // (the little details: built once everyone's here, a few milliseconds a frame while you play: bringIn() below)
 
 // Michael has a sit down now and then (Free Roam, Feed Nan): a free seat in the lounge (not Nan's), his stick leant on it
@@ -497,22 +505,14 @@ function doorBetween(a, b) { if (!room.doors || !room.doors.length) return false
 // ...or a wall, a unit, a bit of furniture: the line from your eye (or hand) to it is tested against the level (sweep.js), except
 // the box it's in or on (a wardrobe, a cupboard, a table: there, its door decides)
 const _rs = {}, _rb = new THREE.Vector3();
-function lineBlocked(a, b) { if (doorBetween(a, b)) return true; const d = a.distanceTo(b); if (d < 0.05) return false; _rb.copy(b).addScaledVector(_rs.dir || (_rs.dir = new THREE.Vector3()).subVectors(a, b).normalize(), 0.04); return sweep(room, a, _rb, 0, _rs, false, b); }
+function lineBlocked(a, b) { if (doorBetween(a, b)) return true; const d = a.distanceTo(b); if (d < 0.05) return false; _rb.copy(b).addScaledVector((_rs.dir || (_rs.dir = new THREE.Vector3())).subVectors(a, b).normalize(), 0.04); return sweep(room, a, _rb, 0, _rs, false, b); }
 const _ro = new THREE.Vector3(), RO = [[0, 0.04, 0], [0.03, 0, 0], [-0.03, 0, 0], [0, 0, 0.03], [0, 0, -0.03]];
 function reachable(a, b) { if (!lineBlocked(a, b)) return true; for (const o of RO) if (!lineBlocked(a, _ro.set(b.x + o[0], b.y + o[1], b.z + o[2]))) return true; return false; }      // (no allocation: it runs every frame for GRAB's light)
-// ...and, when you actually go to take it, nothing you can SEE in the way either: a ray against the house's own meshes (a
-// wardrobe's sliding panel, a cupboard front, a wall) from your eye (or hand) to it. Only on a grab, never every frame.
-const _mr = new THREE.Raycaster(), _md = new THREE.Vector3();
-const isProp = (o) => { for (let q = o; q; q = q.parent) { if (q.userData && (q.userData.loose || q.userData.item || q.userData.live) || q.isSkinnedMesh || q === player.rig) return true; } return false; };
-function seenBlocked(a, b) {
-  const d = a.distanceTo(b); if (d < 0.12) return false;
-  _mr.set(a, _md.subVectors(b, a).normalize()); _mr.near = 0; _mr.far = d - 0.1; _mr.camera = camera;
-  const foodObjs = new Set(items.items.map(i => i.obj));      // (other food in the way doesn't count)
-  for (const h of _mr.intersectObjects(scene.children, true)) { const o = h.object; if (!o.isMesh || o.isInstancedMesh || (o.isBatchedMesh && o.name !== 'mover-batch')) continue;      // (the batched doors and drawer fronts count; the batched little props don't)
-    let vis = true, food = false; for (let q = o; q; q = q.parent) { if (q.visible === false) { vis = false; break; } if (foodObjs.has(q)) food = true; } if (!vis || food || (o.name !== 'mover-batch' && isProp(o))) continue;
-    const m = o.material; if (m && (m.opacity < 0.04 || m.visible === false)) continue; return true; }      // (glass counts: you can see through a fridge door but not reach through it)
-  return false;
-}
+// ...and nothing you can SEE in the way either (the side of a fridge, a shelf, a wall), from your eye (or hand) to it. The house's
+// own still shapes, sorted into boxes a little at a time once you're in (solid.js); its doors are asked where they are now, above
+const isProp = (o) => o.isSkinnedMesh || o === player.rig || !!(o.userData && (o.userData.loose || o.userData.item || o.userData.live)) || /^windy|^door-batch$|^loose-batch$|^mover-batch$/.test(o.name) || DOORS.has(o) || (o.parent === scene && items.items.some(i => i.obj === o));
+const _md = new THREE.Vector3(), DOORS = new Set((room.doors || []).map(d => d.group)), solid = new Solid(scene, isProp);
+const seenBlocked = (a, b) => { const d = a.distanceTo(b); return d >= 0.12 && solid.hits(a, b, d - 0.1); };
 // (a thing has size: if you can see any part of it (its middle, top, bottom or sides: a coat hanging in an open bay, under the
 // shelf above it), you can take it)
 player.canGrabNow = (a, p, box = null) => { if (!reachable(a, p)) return false;
@@ -522,6 +522,11 @@ player.canGrabNow = (a, p, box = null) => { if (!reachable(a, p)) return false;
   for (const f of from) for (const o of [[0, 0, 0], [0, -1, 0], [0, 1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]]) if (!seenBlocked(f, _md.set(c.x + o[0] * hs.x, c.y + o[1] * hs.y, c.z + o[2] * hs.z).clone())) return true;
   return false; };
 player.canReach = (p) => reachable(player.head, p);
+// a door's handle, for a hand in the headset: not through a wall or another shut door
+function handleBlocked(a, b, own) { const d = a.distanceTo(b); _dr.origin.copy(a); _dr.direction.subVectors(b, a).normalize();
+  for (const dr of room.doors) { if (dr === own || !(dr.rayHit(_dr) < d - 0.1)) continue; _dr.at(dr.rayHit(_dr), _dpt); _dbox.setFromObject(dr.group).expandByScalar(0.02); if (_dbox.containsPoint(_dpt)) return true; }
+  if (d < 0.25) return false; _rb.copy(b).addScaledVector(_dr.direction, -0.12); return sweep(room, a, _rb, 0, _rs, true, b); }
+new Reach(game, { mode: () => mode, fling: SEL.mode === 'fling', doorBlocked: handleBlocked });
 // VR: a hand reaching for something: not through a wall (head to hand), and nothing between the hand and the thing
 player.canReachVR = (h, p) => !lineBlocked(player.head, h.pos) && reachable(h.pos, p);
 // GRAB (phone / computer, outside Fling): whatever's in reach in front of you: food or a loose prop
@@ -551,7 +556,7 @@ function grabOrThrow() {
   if ((r.it || r.e) && !player.canGrabNow(player.head, r.it ? r.it.pos : loose.centreOf(r.e, new THREE.Vector3()), r.it ? null : new THREE.Box3().setFromObject(r.e.mesh))) { touch.hint("Can't reach it from here"); return; }
   if (r.c) { player.flatDrop(); carrier.grab(r.c); } else if (r.e) loose.grab(r.e); else player.flatGrab(r.it);
 }
-let runSpeed = 0; const _lastHead = new THREE.Vector3();
+const tapHands = []; let runSpeed = 0; const _lastHead = new THREE.Vector3();
 function updateTouchUI() {
   const held = player.flatHolder?.held, eat = document.getElementById('btn-eat');
   if (!eat) return;
@@ -605,7 +610,7 @@ function replay() { if (!mode || mode.dispose) { try { restartInPlace(); return;
 // (Nan's Hangry and Free Roam have the same house; Fling the Family has its own garden)
 const plays = (p) => p.me === ME && p.place === SEL.place && (p.mode === SEL.mode || (p.mode !== 'fling' && SEL.mode !== 'fling'));
 function playHere(m) { SEL.mode = game.modeId = m; replay(); if (player.flatMode) touch.show(true); else startFlat(); }
-function setPaused(on) { paused = on; document.body.classList.toggle('paused', on); hud.pause(on, { where: () => ({ hangry: "🍫 Nan's Hangry", fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode] + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, headBob: (v) => { if (v != null) { player.headBob = !!v; try { localStorage.setItem('xm_headbob', v ? '1' : '0'); } catch (e) {} } return player.headBob !== false; }, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
+function setPaused(on) { paused = on; if (on && player.reach) player.reach.hide(); document.body.classList.toggle('paused', on); hud.pause(on, { where: () => ({ hangry: "🍫 Nan's Hangry", fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode] + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, headBob: (v) => { if (v != null) { player.headBob = !!v; try { localStorage.setItem('xm_headbob', v ? '1' : '0'); } catch (e) {} } return player.headBob !== false; }, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
 function restartInPlace() {
   const t0 = performance.now();
   const xr = renderer.xr.isPresenting; if (mode) mode.dispose(); if (paused) setPaused(false);
@@ -667,6 +672,13 @@ async function drawAside(draw, long, rest) {      // (long: how long at a time, 
       try { draw(() => renderer.render(scene, camera)); } finally { for (const x of culled) x.frustumCulled = true; back(); }
       if (performance.now() - t0 > long()) { await rest(); if (W.dead) return; t0 = performance.now(); } } } catch (e) { console.warn('warm: batches', e); }
 }
+// (your hands, drawn once in this house's light, with their shadow, and the ring, line and glow that show what they're pointing at. They're the ones you've got in the hallway: lent for the one drawing, and given straight back)
+function handsSeen(draw) {
+  const L = Object.values(player.ctrlHands || {}).filter(h => h && h.ready).map(h => [h.root, h.root.parent, h.root.visible]); if (!L.length) return;
+  const lit = (o) => { let l = false; o.traverse(x => { if (x.isLight) l = true; }); return l; }, mine = player.reach ? player.reach.made.filter(o => o.parent === scene).map(o => [o, o.visible]) : [], off = scene.children.filter(o => o.visible && !lit(o)), culled = [], cast2 = [];
+  try { for (const o of off) o.visible = false; for (const [o] of mine) o.visible = true; for (const [r] of L) { scene.add(r); r.visible = true; r.traverse(x => { if (x.frustumCulled) { x.frustumCulled = false; culled.push(x); } if (x.isSkinnedMesh && !x.castShadow) { x.castShadow = true; cast2.push(x); } }); } draw(() => renderer.render(scene, camera)); }
+  finally { for (const x of culled) x.frustumCulled = true; for (const x of cast2) x.castShadow = false; for (const [r, p, v] of L) { r.visible = v; if (p) p.add(r); else scene.remove(r); } for (const [o, v] of mine) o.visible = v; for (const o of off) o.visible = true; }
+}
 // (into a little picture of its own, of the headset's kind, never the headset's: that one's the hallway's)
 function asideTarget() { const t = new THREE.WebGLRenderTarget(64, 64); t.texture.colorSpace = THREE.SRGBColorSpace; t.isXRRenderTarget = true; return t; }
 const into = (aside, fn) => { const rt = renderer.getRenderTarget(), xr = renderer.xr.enabled; renderer.xr.enabled = false; renderer.setRenderTarget(aside); try { fn(); } finally { renderer.setRenderTarget(rt); renderer.xr.enabled = xr; } };
@@ -681,13 +693,28 @@ const into = (aside, fn) => { const rt = renderer.getRenderTarget(), xr = render
 // (after the first house the browser knows the game by heart: half as long does)
 const REHEARSE = APP.rehearsed ? 12 : 26, FLOP = APP.rehearsed ? 7 : 14, rehCam = camera.clone(false); XM.rehearsed = [];
 async function rehearse(aside) {
+  const D = details && details.D, face = () => !!(D && D.mirrors && D.mirrors.some(go => go())), FL = Math.min(FLOP, REHEARSE), U = APP.ui && APP.ui.made && APP.ui.W ? APP.ui : null;      // (face: one side of what the oven and the telly reflect, in place of a look round. They used to be drawn over your first two seconds in here)
   const say = Character.sayGate, lock = player.menuLock, were = []; Character.sayGate = () => false; player.menuLock = true;
   try { for (let k = 0; k < REHEARSE && !W.dead; k++) { const t0 = performance.now();
-    if (k === FLOP) for (const c of cast) if (c.state === 'idle' && !c.seated && c.rag.mode === 'anim') { were.push([c, c.rag.root.x, c.rag.root.z, c.rag.yaw, c.hits]); c.grabbed(); }
-    frame(1 / 72); rehCam.position.set(room.start.x, player.floorY + 1.6, room.start.z); rehCam.rotation.set(-0.1, room.start.yaw + k * Math.PI / 4, 0, 'YXZ'); into(aside, () => renderer.render(scene, rehCam));
+    if (k === FLOP) for (const c of cast) if ((c.state === 'idle' || c.state === 'enter') && !c.seated && c.rag.mode === 'anim' && c.active !== false) { were.push([c, c.rag.root.x, c.rag.root.z, c.rag.yaw, c.hits, c.state, c.stateT]); c.grabbed(); }      // ('enter': just come in, about to say hello. Everybody is, the first time)
+    frame(1 / 72); rehCam.position.set(room.start.x, player.floorY + 1.6, room.start.z); rehCam.rotation.set(-0.1, room.start.yaw + k * Math.PI / 4, 0, 'YXZ'); if (!k) stereo.ahead(scene, rehCam); if (U) for (let i = 0; i < 4; i++) U.gap(rehCam.position, Math.sin(k + i), Math.cos(k + i), 1.05); if (k >= FL || !face()) into(aside, () => stereo.through(scene, rehCam));
     XM.rehearsed.push(+(performance.now() - t0).toFixed(1)); if (W.at) W.at(0.96 + 0.04 * (k + 1) / REHEARSE); await nextFrame(); } }
-  finally { Character.sayGate = say; player.menuLock = lock; if (!W.dead) for (const [c, x, z, yaw, hits] of were) { c.grabbedBy = 0; c.hits = hits; c.pendingLine = null; onFeet(c, x, z, yaw); } }
+  catch (e) { console.warn('rehearse', e); }
+  finally { Character.sayGate = say; player.menuLock = lock; if (!W.dead) for (const [c, x, z, yaw, hits, st, t] of were) { c.grabbedBy = 0; c.hits = hits; c.pendingLine = null; onFeet(c, x, z, yaw); c.state = st; c.stateT = t; } }
+  while (!W.dead && face()) await nextFrame();
+  // (every door's handle found now, not one a picture as you walk in: reach.js)
+  const R = player.reach; if (R) { R.ready(); for (let t = performance.now(); R.todo.length && !W.dead;) { R.ready(); if (performance.now() - t > 5) { await nextFrame(); t = performance.now(); } } }
 }
+// THE GAME ITSELF, OPENED BEHIND THE HALLWAY TOO: what Nan wants picked and put out, its signs and its lights painted, or everybody lined up on
+// the lawn. All that used to land on your very first picture of the house. What's said and what pops up as it starts is kept back, and comes out
+// once you're stood there, one a picture (openTick). Its clock only runs while you're playing
+let opening = null;
+function openAhead() {
+  if (!mode || !mode.start || mode.started || wantStart || (SEL.mode === 'hangry' ? pending.has('joan') : pending.size)) return;
+  const kept = [], hold = (o, k) => { const own = Object.prototype.hasOwnProperty.call(o, k), was = o[k]; o[k] = (...a) => { kept.push(() => o[k](...a)); return true; }; return () => { if (own) o[k] = was; else delete o[k]; }; };
+  const back = [hold(hud, 'toast'), hold(game, 'sfx'), ...cast.map(c => hold(c, 'say'))]; game.vr = APP.ui || null; try { startMode(); } finally { for (const f of back) f(); } opening = kept;
+}
+function openTick() { const f = opening.shift(); if (!opening.length) opening = null; if (f) try { f(); } catch (e) { console.warn('opening', e); } }
 async function ready() {
   if (!renderer.xr.isPresenting) return; PM('ready'); const aside = asideTarget();
   try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready) { renderer.compile(ch.root, camera, scene); await step(); }
@@ -695,8 +722,8 @@ async function ready() {
     // (which walls hide what's worked out here, before the door opens: occlude.js)
     if (stereo && stereo.hide !== false) { const w = scene.userData.walls || (scene.userData.walls = new Walls()); while (!w.done && !W.dead) { w.work(scene, Math.min(4, SLICE())); await step(); } } PM('walls');
     await quality.readyShadows(step);
-    await drawAside((fn) => into(aside, fn), () => 10, restChip); PM('sent'); if (W.at) W.at(0.96);
-    await rehearse(aside); APP.rehearsed = true; PM('rehearsed'); } catch (e) { console.warn('ready', e); } finally { aside.dispose(); }
+    await drawAside((fn) => into(aside, fn), () => 10, restChip); handsSeen((fn) => into(aside, fn)); PM('sent'); if (W.at) W.at(0.96);
+    if (SEL.mode === 'hangry') openAhead(); readyAside(); await rehearse(aside); if (SEL.mode !== 'hangry') openAhead(); APP.rehearsed = true; PM('rehearsed'); } catch (e) { console.warn('ready', e); } finally { aside.dispose(); if (!renderer.xr.isPresenting) game.vr = null; }
 }
 // (the headset's cards: in the house before its shaders are built, so theirs are too)
 if (await Promise.race([APP.canVR(), sleep(1500)])) cardsNow();      // (painted a card at a time, behind the menus)
@@ -779,6 +806,7 @@ function frame(simDt) {
   if (xr && vrFirst) { vrFirst = false; PM('vr-frame'); }
   if (xr) comfortTick(simDt == null ? Math.min(0.05, dt) : dt);
   if (xr && W.place) W.place();      // (just come in: stood on the start spot, facing the right way)
+  else if (opening && !(paused || held) && !waiting()) openTick();
   look.setEnabled(quality.postOn());
   // (paused: nothing moves. In a headset you can still look round and see your hands: the picture always follows your head)
   if ((paused || held) && simDt == null) { look.render(scene, camera); return; }
@@ -797,6 +825,7 @@ function frame(simDt) {
   if (player.flatMode) updateZoom(dt);
   player.update(dt, G.time); player.updateFace(dt);
   if (!(mode && mode.noEat)) for (const h of player.flatMode ? [player.flatHolder] : player.hands) { const it = h && h.held; if (!it || it.dead) continue; if (mouthGap(it) < TUNING.mouthRadius) bite(it, h); }
+  if (!solid.done && XM.allIn) solid.tick(xr ? 0.7 : 2);      // (sorting the house's shapes, for reaching: solid.js)
   rescueFood(game, dt);      // (anything that's ended up where you can't get to it goes back on a proper spot)
   items.update(dt);
   hits(); if (xr) slaps();
@@ -818,7 +847,8 @@ function frame(simDt) {
       if (d < 0.55 && d > 1e-3) { const p = (0.55 - d) / 2 / d; a.root.x -= dx * p; a.root.z -= dz * p; b.root.x += dx * p; b.root.z += dz * p; } }
   }
   if (teddy) { teddy.update(dt); if (xr) teddy.vrPet(player.hands); }
-  if (xr && room.doorHands) room.doorHands(player.hands);      // (grab a door's handle to swing it)
+  // (the little details you can press with a hand right at them. The doors are reach.js's: a handle that's lit up)
+  if (xr && room.doorHands) { tapHands.length = 0; for (const h of player.hands) { h._doorWas = true; if (h.door || h.extra || h.heldPart) h._detWas = true; else tapHands.push(h); } room.doorHands(tapHands); }
   // (Michael's sit-downs are life.js's now, with everyone else's: michaelSits no longer runs)
   if (mode && !G.over) mode.update(dt);
   placeTags();
@@ -940,7 +970,7 @@ function toVR() {
   if (player.flatMode) { player.flatDrop(); player.flatMode = false; if (player.flatGrip) player.flatGrip.visible = false; touch.show(false); }
   if (paused) setPaused(false); hold(false); hud.show(true); player.takeHands(); vrFirst = true;
   APP.comfort.wear(camera); hud.vr = game.vr = APP.ui || null;
-  W.place = () => { W.place = null; const at = been || { x: room.start.x, z: room.start.z, yaw: room.start.yaw }; been = null; putAt(at); W.stood = true; clock.getDelta(); startMode(); };
+  W.place = () => { W.place = null; const at = been || { x: room.start.x, z: room.start.z, yaw: room.start.yaw }; been = null; putAt(at); W.stood = true; clock.getDelta(); if (opening && mode && mode.toStart) mode.toStart(true); startMode(); };      // (opening: it was started behind the hallway, before you were stood anywhere)
 }
 // (your real head, wherever it is over your own floor, put at a spot in the house, facing a way, at a stood-up height)
 function putAt(at) {
@@ -975,11 +1005,11 @@ async function dispose() {
   tidy('hands', () => { if (carrier && carrier.who) carrier.drop(); if (loose && loose.held) loose.drop(); });
   tidy('game', () => mode && mode.dispose && mode.dispose());
   tidy('people', () => { for (const c of cast.splice(0)) tidy(c.id, () => c.dispose()); });
-  tidy('comfort', () => { if (APP.comfort.on === camera) APP.comfort.takeOff(); }); tidy('loose', () => loose && loose.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());
+  tidy('comfort', () => { if (APP.comfort.on === camera) APP.comfort.takeOff(); }); tidy('loose', () => loose && loose.dispose()); tidy('reach', () => player.reach && player.reach.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());
   tidy('physics', () => { const w = physics.world; for (const c of w.constraints.slice()) w.removeConstraint(c); for (const b of w.bodies.slice()) w.removeBody(b); });
   quality.detach(); nextHouse();
   Character.ALL.clear(); Character.sayGate = null; Character.hearers = null; Gait.eye = null; FLOOR.at = null; window.__onSnd = null; look.rich = null;
-  scene.onBeforeRender = () => {}; scene.clear(); stage.clear();
+  scene.onBeforeRender = () => {}; scene.clear(); tidy('stage', () => stage.clear());
 }
 return { replay, plays, playHere, takeMeBack, recentred, heightAgain, SEL, toast: (t, s) => hud.toast(t, s), scene, camera, player, frame, fit: fitCamera, startFlat, toVR, outOfVR, hold, peopleIn, ready, inAt, setPaused, isPaused: () => paused, dispose, W };
 }
