@@ -651,12 +651,25 @@ const into = (aside, fn) => { const rt = renderer.getRenderTarget(), xr = render
 // READY FOR YOU: with the hallway still up and everyone in, everything your first picture of the house needs is made and sent:
 // the family (their shapes, pictures and shadows), and your hands as they look in this house's light. So the first picture is
 // as quick as any other
+// REHEARSED: the first time the browser runs any piece of the game it's slow at it (it only makes fast code of what it's seen run a few
+// dozen times), so the first pictures used to take two or three times as long as the rest. So the house is lived in for a moment first,
+// unseen, behind the hallway: everyone moving, the doors, the physics, the lot, looked at from the start spot all the way round
+const REHEARSE = 24, rehCam = camera.clone(false); XM.rehearsed = [];
+async function rehearse(aside) {
+  const say = Character.sayGate, lock = player.menuLock;
+  for (let k = 0; k < REHEARSE && !W.dead; k++) { const t0 = performance.now();
+    Character.sayGate = () => false; player.menuLock = true;
+    try { frame(1 / 72); rehCam.position.set(room.start.x, player.floorY + 1.6, room.start.z); rehCam.rotation.set(-0.1, room.start.yaw + k * Math.PI / 4, 0, 'YXZ'); into(aside, () => renderer.render(scene, rehCam)); }
+    finally { Character.sayGate = say; player.menuLock = lock; }
+    XM.rehearsed.push(+(performance.now() - t0).toFixed(1)); await nextFrame(); }
+}
 async function ready() {
   if (!renderer.xr.isPresenting) return; PM('ready'); const aside = asideTarget();
   try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready) { renderer.compile(ch.root, camera, scene); await step(); }
-    await bringing; await getOn(() => true, SLICE);
+    await bringing; await getOn(() => true, SLICE); PM('left-done');
     await quality.readyShadows(step);
-    await drawAside((fn) => into(aside, fn), () => 6, restChip); } catch (e) { console.warn('ready', e); } finally { aside.dispose(); }
+    await drawAside((fn) => into(aside, fn), () => 6, restChip); PM('sent');
+    await rehearse(aside); PM('rehearsed'); } catch (e) { console.warn('ready', e); } finally { aside.dispose(); }
 }
 PM('warmup');
 await (async () => {

@@ -22,17 +22,20 @@ export const lerp = (a, b, t) => a + (b - a) * t;
 export const TAU = Math.PI * 2;
 
 // =============================================================================================================== SurfaceMap
+const KEPT = ['floor', 'top', 'above', 'col', 'wall', 'bed', 'vStart', 'vList', 'vTri', 'vSee'];
 const CAPH = 1.85;             // (the highest surface counted above the floor: head height. Shelves above it don't hide worktops)
 export class SurfaceMap {
-  constructor(room, rect, cell = 0.05) {
+  constructor(room, rect, cell = 0.05, floor = null) {      // (floor: the ground's height in each cell, if it's been kept)
     this.room = room; this.cell = cell;
     this.x0 = rect.x0; this.z0 = rect.z0; this.nx = Math.ceil((rect.x1 - rect.x0) / cell); this.nz = Math.ceil((rect.z1 - rect.z0) / cell);
     const n = this.nx * this.nz;
-    this.top = new Float32Array(n).fill(-9); this.above = new Float32Array(n).fill(99); this.col = new Uint32Array(n); this.floor = new Float32Array(n);
+    this.top = new Float32Array(n).fill(-9); this.above = new Float32Array(n).fill(99); this.col = new Uint32Array(n); this.floor = floor && floor.length === n ? floor : new Float32Array(n);
     this.wall = new Uint8Array(n); this.used = new Uint8Array(n);      // used: 1 = taken (a loose prop, a food spot, a seat, a detail already put down)
-    const fa = room.floorAt;
-    for (let j = 0; j < this.nz; j++) for (let i = 0; i < this.nx; i++) { const x = this.x0 + (i + 0.5) * cell, z = this.z0 + (j + 0.5) * cell; this.floor[j * this.nx + i] = fa ? (fa(x, z) || 0) : 0; }
+    const fa = room.floorAt; if (this.floor !== floor) for (let j = 0; j < this.nz; j++) for (let i = 0; i < this.nx; i++) { const x = this.x0 + (i + 0.5) * cell, z = this.z0 + (j + 0.5) * cell; this.floor[j * this.nx + i] = fa ? (fa(x, z) || 0) : 0; }
   }
+  // (what drawing the level in worked out, to keep, and put back: the same house always comes out the same: details.js)
+  toKeep() { const o = {}; for (const k of KEPT) o[k] = this[k]; return o; }
+  putBack(o) { const n = this.nx * this.nz; for (const k of ['top', 'above', 'col', 'wall', 'bed']) if (!o[k] || o[k].length !== n) return false; for (const k of KEPT) this[k] = o[k]; this.prof = { kept: true }; return true; }
   idx(x, z) { const i = Math.floor((x - this.x0) / this.cell), j = Math.floor((z - this.z0) / this.cell); return i < 0 || j < 0 || i >= this.nx || j >= this.nz ? -1 : j * this.nx + i; }
   // draw every triangle of these meshes in (two passes: the tops, then the room above them)
   build(meshes) { for (const _ of this.steps(meshes)) {} }
@@ -197,13 +200,21 @@ export class SurfaceMap {
   }
 }
 
+// a fingerprint of these meshes, the big ones the house and its street are made of (not a door that might be open): where they are, their shapes (a few points of each), their colours and whether they're see-through
+export function printOf(meshes) {
+  let n = 0, h = 0x811c9dc5, h2 = 7; const F = new Float32Array(1), I = new Int32Array(F.buffer), num = (x) => { F[0] = Math.round(x * 2000) / 2000 + 0; h = Math.imul(h ^ I[0], 0x01000193); h2 = Math.imul(h2 + I[0], 0x9E3779B1) ^ (h2 >>> 13); };
+  for (const m of meshes) { const g = m.geometry, p = g.attributes.position, mt = m.material; if (!p || p.count < 1500) continue; n++; m.updateWorldMatrix(true, false); const e = m.matrixWorld.elements; for (let i = 0; i < 16; i++) num(e[i]);
+    num(p.count); num(g.index ? g.index.count : -1); num(g.attributes.color ? 1 : 0); num(mt.color ? mt.color.getHex() / 2000 : -1); num(mt.transparent || mt.alphaTest > 0 || (mt.opacity ?? 1) < 0.99 ? 1 : 0);
+    const st = Math.max(1, Math.floor(p.count / 24)); for (let i = 0; i < p.count; i += st) { num(p.getX(i)); num(p.getY(i)); num(p.getZ(i)); if (g.attributes.color) num(g.attributes.color.getX(i)); } }
+  return n + '.' + (h >>> 0).toString(36) + '.' + (h2 >>> 0).toString(36); }
+
 // the meshes that make up the level itself (not people, food, loose props, glows, the sky, the player)
 export function levelMeshes(scene, skip) {
   const out = [];
   scene.traverse(o => {
     if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || o.geometry.isInstancedBufferGeometry) return;
     const m = o.material; if (!m || Array.isArray(m) || m.isShaderMaterial || m.isSpriteMaterial || (m.transparent && m.opacity < 0.15) || m.blending === THREE.AdditiveBlending) return;
-    for (let p = o; p; p = p.parent) { if (skip.has(p) || !p.visible || (p.userData && (p.userData.loose || p.userData.live))) return; }
+    for (let p = o; p; p = p.parent) { if (skip.has(p) || !p.visible || (p.userData && (p.userData.loose || p.userData.live || p.userData.withEye || p.userData.swims))) return; }      // (withEye: the sky)
     const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); if (g.boundingSphere.radius > 120) return;
     out.push(o);
   });
