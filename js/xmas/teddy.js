@@ -522,8 +522,11 @@ export class Teddy {
     B.earR.quaternion.setFromEuler(_e.set(flop - sw, 0, -0.08 - Math.abs(P[3]) * 0.6));
     const tg = Math.max(0.001, P[10]); B.tongue.scale.set(tg, tg, tg); B.tongue.position.z = J.tongue[2] - J.head[2] + (idle === 'move' ? 0.005 * Math.sin(t * 12) : 0);
     for (let i = 0; i < 4; i++) { const L = LEGS[i]; B[L.u].quaternion.setFromAxisAngle(_X, LA[i * 2]); B[L.l].quaternion.setFromAxisAngle(_X, LA[i * 2 + 1]); }
-    // where he stands
-    this.root.position.set(this.x, floorAt(this.x, this.z), this.z); this.root.rotation.y = this.yaw;
+    // where he stands (all four paws on top of it: the edge of a rug under the front ones or the back ones counts; down a step he
+    // drops, not all in one picture)
+    const f0 = floorAt(this.x, this.z), hx = Math.sin(this.yaw) * 0.16, hz = Math.cos(this.yaw) * 0.16; let fy = f0; for (const k of [1, -1]) { const f = floorAt(this.x + hx * k, this.z + hz * k); if (f > fy && f < f0 + 0.05) fy = f; }
+    const was = this.root.position; if (!snap && was.y > fy && Math.hypot(was.x - this.x, was.z - this.z) < 0.5) fy = Math.max(fy, was.y - dt * 1.6);
+    this.root.position.set(this.x, fy, this.z); this.root.rotation.y = this.yaw;
   }
 
   // ---------------- you and him ----------------

@@ -190,7 +190,7 @@ export class Gait {
     for (const f of this.feet) {
       const n = this.neutral(f, r.root.x, r.root.z, r.yaw, _rk);
       f.px = f.tx = f.ax = n.x; f.pz = f.tz = f.az = n.z; f.pyaw = f.tyaw = f.fyaw = n.yaw;
-      f.py = f.ty = f.ay = this.floorAt(n.x, n.z) + 0.02 + this.leg[0].ank.y; f.stance = true; f.pitch = 0; f.w = 0;
+      f.py = f.ty = f.ay = this.floorAt(n.x, n.z) + FLOOR.up + this.leg[0].ank.y; f.stance = true; f.pitch = 0; f.w = 0;
     }
     this.lx = r.root.x; this.lz = r.root.z; this.lastYaw = r.yaw;
     // (only the feet are put back under them: how fast they were going, and so how the arms and trunk move, carries on
@@ -304,7 +304,7 @@ export class Gait {
   swingPoint(ft, i, w, out) {
     const r = this.r, P = r.pose, root = r.root, sx = this._s[0], leg = this.leg[i], yaw = r.yaw, sn = Math.sin(yaw), cs = Math.cos(yaw);
     _H.copy(leg.hip).sub(this.pelA).applyQuaternion(P.pelvis).add(this.pelA);
-    const sz = r.shiftZ || 0, sw = r.swayX || 0, by = 0.02 + r.bob + r.rootFloor();
+    const sz = r.shiftZ || 0, sw = r.swayX || 0, by = FLOOR.up + r.bob + r.rootFloor();
     const hx = sn * sz + cs * sw + _H.x * cs + _H.z * sn, hz = cs * sz - sn * sw - _H.x * sn + _H.z * cs;
     // which way it swings: the way they're going (or towards where it'll land, stepping on the spot)
     let dx = sn, dz = cs; const v = this.vb;
@@ -332,7 +332,7 @@ export class Gait {
     const fwdShare = mix3(0.5, 0.38, 0.32, this.run, this.spr), reach = this.leg[0].L1 + this.leg[0].L2;
     const ahead = this.vb > 0.07 ? tr + Math.min(Tst * fwdShare, 0.42 * reach / Math.max(0.1, this.vb)) : 0;
     const n = this.neutral(ft, r.root.x + this.vx * ahead, r.root.z + this.vz * ahead, yawT, _rk);
-    ft.tx = n.x; ft.tz = n.z; ft.tyaw = n.yaw; ft.ty = this.floorAt(n.x, n.z) + 0.02 + this.leg[0].ank.y;
+    ft.tx = n.x; ft.tz = n.z; ft.tyaw = n.yaw; ft.ty = this.floorAt(n.x, n.z) + FLOOR.up + this.leg[0].ank.y;
   }
 
   // the ankle of a planted foot, rolled to `pitch` round its heel (toes up) or its ball (heel up)
@@ -483,7 +483,9 @@ export class Gait {
         ft.ax = _P.x + ft.o0x * (1 - s) + o1x * s + out * cy_ * sx;
         ft.az = _P.z + ft.o0z * (1 - s) + o1z * s - out * sy_ * sx;
         // (never through the floor: at least a little clearance mid-swing)
-        ft.ay = Math.max(_P.y + ft.o0y * (1 - s) + o1y * s, ft.y0 + (y1 - ft.y0) * s + 0.035 * kH * Math.sin(Math.PI * w));
+        // (up a step it's lifted first and then put forward, down one it's put out first and then lowered: not through the edge of it)
+        const up = y1 - ft.y0, hy = Math.abs(up) < 0.05 ? s : minJerk(up > 0 ? Math.min(1, w / 0.55) : Math.max(0, (w - 0.45) / 0.55));
+        ft.ay = Math.max(_P.y + ft.o0y * (1 - s) + o1y * s, ft.y0 + up * hy + 0.035 * kH * Math.sin(Math.PI * w));
         ft.fyaw = ft.pyaw + wrap(ft.tyaw - ft.pyaw) * s;
       }
     }
@@ -493,7 +495,7 @@ export class Gait {
     const r = this.r, P = r.pose, root = r.root, [sx] = this._s || this.scales();
     const yaw = r.yaw, sn = Math.sin(yaw), cs = Math.cos(yaw), sz = r.shiftZ || 0, sw = r.swayX || 0;
     const bx = root.x + sn * sz + cs * sw, bz = root.z + cs * sz - sn * sw;
-    let by = 0.02 + r.bob + r.rootFloor();
+    let by = FLOOR.up + r.bob + r.rootFloor();
     // hips and ankles in the body's own frame
     for (let pass = 0; pass < 2; pass++) {
       let drop = 0;
@@ -587,7 +589,7 @@ export function netFeet(r) {
     const b = part.body, q = b.quaternion; _qs.set(q.x, q.y, q.z, q.w);
     _v.copy(fa.ankle).sub(part.def.center).applyQuaternion(_qs);
     const ay = b.position.y + _v.y, fl = FLOOR.at ? FLOOR.at(b.position.x + _v.x, b.position.z + _v.z) : 0;
-    const down = 1 - sstep(0.04, 0.12, ay - (fl + 0.02 + fa.ankle.y));
+    const down = 1 - sstep(0.04, 0.12, ay - (fl + FLOOR.up + fa.ankle.y));
     _v.copy(_Z).applyQuaternion(_qs); const yaw = Math.atan2(_v.x, _v.z);
     _qf.setFromAxisAngle(_Y, yaw); _qf.premultiply(_q.copy(_qs).invert());          // (flat, pointing where the shin does)
     fp.q.copy(_qi.identity()).slerp(_qf, down);

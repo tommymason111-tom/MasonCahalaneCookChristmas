@@ -61,3 +61,18 @@ export function sweep(room, p0, p1, r, out, wallsOnly = false, inside = null) {
   (out.n || (out.n = new THREE.Vector3())).set(0, 0, 0).setComponent(bAxis, bSign);
   return true;
 }
+
+// ...and against the floor, whatever height it is there (at(x, z)): from p0 to p1 with its lowest point h under its middle, tried
+// every 10 cm of the way so a fast throw can't skip over any of it. -> 0: clear of it all the way; 1: it lands (out.p: up on top of
+// the floor there); 2: it hits the side of a step up (out.p: where it was just before; out.n: the way that side faces). A thing whose
+// middle was under the floor already (let go of with your hand down through it) isn't stopped by a side: it comes up on top
+const RISE = 0.03;
+export function sweepFloor(at, p0, p1, h, out) {
+  const dx = p1.x - p0.x, dy = p1.y - p0.y, dz = p1.z - p0.z, n = Math.max(1, Math.min(12, Math.ceil(Math.sqrt(dx * dx + dy * dy + dz * dz) / 0.1))), P = out.p || (out.p = new THREE.Vector3()), W = out.n || (out.n = new THREE.Vector3());
+  let x = p0.x, y = p0.y, z = p0.z, f0 = at(x, z); const was = y >= f0 - 0.005;
+  for (let k = 1; k <= n; k++) { const t = k / n, X = p0.x + dx * t, Y = p0.y + dy * t, Z = p0.z + dz * t, f = at(X, Z);
+    if (Y - h >= f) { x = X; y = Y; z = Z; f0 = f; continue; }
+    if (was && f - f0 > RISE && y - h < f - RISE) { const bx = at(X, z) - f0 > RISE, bz = at(x, Z) - f0 > RISE; W.set(bx || !bz ? -Math.sign(dx) : 0, 0, bz || !bx ? -Math.sign(dz) : 0); if (W.lengthSq() < 0.5) W.set(0, 1, 0); W.normalize(); P.set(x, Math.max(Y, f0 + h), z); out.f = f0; return 2; }
+    P.set(X, f + h, Z); out.f = f; W.set(0, 1, 0); return 1; }
+  return 0;
+}

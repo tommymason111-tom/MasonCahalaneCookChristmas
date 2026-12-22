@@ -13,6 +13,7 @@
 //  - each frame (clothStep, from rig.js) its points follow the hips and legs, lag and swing, and are kept off the legs.
 // The skirt's top row lies just over the scan's dress at the hips, moving exactly as it does, so the join can't be seen.
 import * as THREE from 'three';
+import { FLOOR } from './ragdoll.js';      // (how high the floor is: onFloor)
 
 const TAU = Math.PI * 2;
 const sstep = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -405,6 +406,11 @@ export function clothMeshes(r, mesh) {
 // the point above and from its neighbours round, pushed off the legs (never nearer a leg than it hangs off it standing,
 // up to the leg's own thickness) and never far from its target. The top rows are where the scan's dress under them is.
 const H3 = (x, y, z) => Math.sqrt(x * x + y * y + z * z);
+// CLOTH LIES ON THE FLOOR, never down through it: whichever of these n points (x, y, z, ...) are under the floor at that spot (a step
+// they're hanging over, the floor they're lying on) are put on top of it, `up` over it. (Looked up only for what's low enough to be near one)
+export function onFloor(A, n, x, z, up) {
+  const F = FLOOR.at; if (!F) return; const near = F(x, z) + 0.5 + up; for (let o = 0; o < n * 3; o += 3) if (A[o + 1] < near) { const f = F(A[o], A[o + 2]) + up; if (A[o + 1] < f) A[o + 1] = f; }
+}
 const _q = new THREE.Quaternion(), _v = new THREE.Vector3(), _w = new THREE.Vector3();
 export function clothStep(rig, dt, seen) {
   const r = rig.r, O = r.clothObj, S = r.cloth.skirt, st = O.st, NC = S.NC, NC1 = NC + 1, NV = S.row.length, NR = S.NR, kH = rig.spec.kH;
@@ -416,6 +422,7 @@ export function clothStep(rig, dt, seen) {
   for (let m = 0; m < NV; m++) { const px = p[m * 3], py = p[m * 3 + 1], pz = p[m * 3 + 2]; let tx = 0, ty = 0, tz = 0;
     for (let q = m * 4; q < m * 4 + 4; q++) { const o = st.wm[q]; if (o < 0) continue; const k = st.ww[q]; tx += k * (M[o] * px + M[o + 1] * py + M[o + 2] * pz + M[o + 3]); ty += k * (M[o + 4] * px + M[o + 5] * py + M[o + 6] * pz + M[o + 7]); tz += k * (M[o + 8] * px + M[o + 9] * py + M[o + 10] * pz + M[o + 11]); }
     T[m * 3] = tx; T[m * 3 + 1] = ty; T[m * 3 + 2] = tz; }
+  onFloor(T, NV, P[0].x, P[0].z, 0.006);
   const caps = r.cloth.caps, CP = st.cap, CE = r.cloth.cen; for (let R = 0; R < st.cw.length; R++) { const px = CE.p[R * 3], py = CE.p[R * 3 + 1], pz = CE.p[R * 3 + 2]; let tx = 0, ty = 0, tz = 0;
     for (let q = R * 4; q < R * 4 + 4; q++) { const o = st.cm[q]; if (o < 0) continue; const k = CE.sw[q]; tx += k * (M[o] * px + M[o + 1] * py + M[o + 2] * pz + M[o + 3]); ty += k * (M[o + 4] * px + M[o + 5] * py + M[o + 6] * pz + M[o + 7]); tz += k * (M[o + 8] * px + M[o + 9] * py + M[o + 10] * pz + M[o + 11]); }
     st.cw[R].set(tx, ty, tz); }
@@ -511,6 +518,7 @@ export function clothStep(rig, dt, seen) {
     PT.set(T);
   }
   for (let ci = 0; ci < nc; ci++) { const q = ci * 12, b = ci * 6; C0[b] = CA[q]; C0[b + 1] = CA[q + 1]; C0[b + 2] = CA[q + 2]; C0[b + 3] = CA[q] + CA[q + 3]; C0[b + 4] = CA[q + 1] + CA[q + 4]; C0[b + 5] = CA[q + 2] + CA[q + 5]; } st.ca0ok = true;
+  onFloor(X, NV, P[0].x, P[0].z, 0.006);
   // (the closed rows' last column is their first)
   for (let j = 0; j <= S.n1; j++) { const a = j * NC1, b = a + NC; X[b * 3] = X[a * 3]; X[b * 3 + 1] = X[a * 3 + 1]; X[b * 3 + 2] = X[a * 3 + 2]; }
   // into the hips' bone's own space (the drawing carries it back out): pos = rest + (S Q)^-1 (x - P)

@@ -19,7 +19,7 @@ export class Solid {
     while (work.length) { const o = work.pop(); if (!o.visible || (o !== this.scene && this.skip(o))) continue; for (const c of o.children) work.push(c); if (++n % 60 === 0) yield;
       if (!o.isMesh || o.isInstancedMesh || o.isBatchedMesh || o.isSkinnedMesh || !o.geometry || !o.geometry.attributes.position) continue;
       const m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m || m.visible === false || (m.transparent && (m.opacity < 0.04 || m.blending === THREE.AdditiveBlending || (m.isMeshBasicMaterial && m.opacity < 0.35)))) continue;
-      const g = o.geometry; if (!g.boundingBox) yield* boxOf(g); o.updateWorldMatrix(true, false); _box.copy(g.boundingBox).applyMatrix4(o.matrixWorld); if (_box.max.y < LOW || _box.min.y > TOP || _box.isEmpty() || _box.max.x - _box.min.x > 90) continue;      // (not the sky)
+      const g = o.geometry; if (!g.boundingBox) yield* boxOf(g); o.updateWorldMatrix(true, false); _box.copy(g.boundingBox).applyMatrix4(o.matrixWorld); if (_box.max.y < LOW || _box.min.y > TOP || _box.isEmpty() || (_box.max.x - _box.min.x > 90 && _box.max.y - _box.min.y > 1)) continue;      // (not the sky; the lawn and the road are flat)
       all.union(_box); list.push({ g, e: o.matrixWorld.clone().elements, side: m.side ?? 0, flip: o.matrixWorld.determinant() < 0 }); }
     const x0 = this.x0 = Math.max(-45, all.min.x) - 0.01, z0 = this.z0 = Math.max(-45, all.min.z) - 0.01, nx = this.nx = Math.max(1, Math.ceil((Math.min(45, all.max.x) - x0 + 0.02) / CELL)), nz = this.nz = Math.max(1, Math.ceil((Math.min(45, all.max.z) - z0 + 0.02) / CELL)), ny = this.ny = Math.ceil((TOP - LOW) / CELL);
     if (!Number.isFinite(nx * nz) || list.length === 0) { this.nx = this.nz = 0; return; }
@@ -52,5 +52,15 @@ export class Solid {
         const rx = qy * ez - qz * ey, ry = qz * ex - qx * ez, rz = qx * ey - qy * ex, w = (dx * rx + dy * ry + dz * rz) * inv; if (w < 0 || u + w > 1) continue; const d = (fx * rx + fy * ry + fz * rz) * inv; if (d >= 0 && d <= far) return true; }
       if (tx < ty && tx < tz) { t = tx; tx += ax; i += si; } else if (ty < tz) { t = ty; ty += ay; j += sj; } else { t = tz; tz += az; k += sk; } }
     return false;
+  }
+  // every still face that's flat and looking up, over x0..x1, z0..z1 and between those heights: f(its three corners). For the floor (floortop.js)
+  flats(x0, z0, x1, z1, y0, y1, f) {
+    const { nx, ny, nz, cx, cz, head, next, tri, V, side, seen } = this, U = 1 / this.Q, mark = ++this.mark, ci = (v, n) => Math.min(n - 1, Math.max(0, v));
+    if (x1 < this.x0 || z1 < this.z0 || x0 > this.x0 + nx * CELL || z0 > this.z0 + nz * CELL) return;
+    for (let j = ci(Math.floor((y0 - LOW) / CELL), ny), je = ci(Math.floor((y1 - LOW) / CELL), ny); j <= je; j++) for (let k = ci(Math.floor((z0 - this.z0) / CELL), nz), ke = ci(Math.floor((z1 - this.z0) / CELL), nz); k <= ke; k++) for (let i = ci(Math.floor((x0 - this.x0) / CELL), nx), ie = ci(Math.floor((x1 - this.x0) / CELL), nx); i <= ie; i++)
+      for (let q = head[i + nx * (k + nz * j)]; q >= 0; q = next[q >> 14][q & 16383]) { const T = tri[q >> 14][q & 16383]; if (seen[T] === mark) continue; seen[T] = mark; const o = T * 9, ay = V[o + 1] * U, by = V[o + 4] * U, cy = V[o + 7] * U;
+        if ((ay < y0 && by < y0 && cy < y0) || (ay > y1 && by > y1 && cy > y1)) continue; const ax = V[o] * U + cx, az = V[o + 2] * U + cz, bx = V[o + 3] * U + cx, bz = V[o + 5] * U + cz, ex = V[o + 6] * U + cx, ez = V[o + 8] * U + cz;
+        const px = bx - ax, py = by - ay, pz = bz - az, rx = ex - ax, ry = cy - ay, rz = ez - az, X = py * rz - pz * ry, Y = pz * rx - px * rz, Z = px * ry - py * rx, s = side[T]; if ((s === 0 ? Math.abs(Y) : Y * s) < 0.9 * Math.sqrt(X * X + Y * Y + Z * Z) || Y === 0) continue;
+        f(ax, ay, az, bx, by, bz, ex, cy, ez); }
   }
 }
