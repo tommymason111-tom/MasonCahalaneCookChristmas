@@ -10,7 +10,7 @@ import { Crumbs, Words, Tint } from '../fx.js';
 import { readyAside, asideTick } from '../paintaside.js';
 import { Player, xrThings, makeHands } from '../player.js';
 import { initAudio, sfx, setListener, setAmbience, setMuted, audioCtx, sleepAudio } from '../audio.js';
-import { createPhysics } from '../physics.js';
+import { createPhysics, forget } from '../physics.js';
 import { setupTouch } from '../touch.js';
 import { fetchModel, forgetModels, FLOOR, Ragdoll } from '../ragdoll.js';
 import { SQUAD, SquadMember } from '../squad.js';
@@ -1011,7 +1011,7 @@ async function dispose() {
   tidy('game', () => mode && mode.dispose && mode.dispose());
   tidy('people', () => { for (const c of cast.splice(0)) tidy(c.id, () => c.dispose()); });
   tidy('comfort', () => { if (APP.comfort.on === camera) APP.comfort.takeOff(); }); tidy('loose', () => loose && loose.dispose()); tidy('reach', () => player.reach && player.reach.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());
-  tidy('physics', () => { const w = physics.world; for (const c of w.constraints.slice()) w.removeConstraint(c); for (const b of w.bodies.slice()) w.removeBody(b); });
+  tidy('physics', () => { const w = physics.world; for (const c of w.constraints.slice()) w.removeConstraint(c); for (const b of w.bodies.slice()) w.removeBody(b); forget(w); });
   quality.detach(); nextHouse();
   Character.ALL.clear(); Character.sayGate = null; Character.hearers = null; Gait.eye = null; FLOOR.at = null; window.__onSnd = null; look.rich = null;
   scene.onBeforeRender = () => {}; scene.clear(); tidy('stage', () => stage.clear());
