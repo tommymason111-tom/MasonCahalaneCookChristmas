@@ -3,7 +3,7 @@
 // thing's lit up, and pressing the trigger (or the grip) takes exactly that: what's lit is what you get, never something
 // else that happened to be nearer your hand.
 //   food and loose things: a ring round it and a line to it
-//   a handle: painted bright green, with a soft green glow. Your hand's drawn to it a little when it's close, holds on to it
+//   a handle: tinted a soft green, with just a hint of light round it. Your hand's drawn to it a little when it's close, holds on to it
 //   while you press, and rides round with it. A press opens (or shuts) it; pull and it follows your hand
 // The levels' doors (levels/sandybay_garden.js, levels/tewkes_open.js) are all driven the same way: how far open, 0 to 1. Where
 // a door's handle REALLY is (many only know the middle of the door) is found from its own mesh, a door a picture.
@@ -13,7 +13,7 @@ import { foodSize } from '../foods.js';
 const V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion();
 const _o = V(), _d = V(), _w = V(), _c = V(), _l = V(), _ld = V(), _h = V(), _u = V(), _s = V(), _e = V(), _q = Q(), _q1 = Q(), _m = new THREE.Matrix4(), _m2 = new THREE.Matrix4(), _b = new THREE.Box3(), _hit = V(), _ray = new THREE.Ray();
 const X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0);
-const GREEN = 0x27ff7e, never = () => {};
+const GREEN = 0x56d98c, never = () => {};
 
 // ---------------------------------------------------------------- the doors: how far open, and their handles
 const isOpener = (d) => !!d.q1 || !!d.slide, isUnit = (d) => isOpener(d) || d.travel != null, isLid = (d) => !!d.pivot;
@@ -89,7 +89,7 @@ export class Reach {
   constructor(g, o = {}) {
     this.g = g; this.o = o; this.p = g.player; this.t = 0; this.doors = []; this.todo = null; this.made = [];
     // the handle's paint and its glow (one each for the two hands), and a line and a ring for things
-    this.paint = new THREE.MeshBasicMaterial({ color: GREEN, transparent: true, opacity: 0.95, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6, fog: false });
+    this.paint = new THREE.MeshBasicMaterial({ color: GREEN, transparent: true, opacity: 0.5, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6, fog: false });
     const cv = document.createElement('canvas'); cv.width = cv.height = 64; const x = cv.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.3, 'rgba(255,255,255,0.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
     const tex = this.tex = new THREE.CanvasTexture(cv), line = this.lineMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8, depthTest: false }), ringG = this.ringG = new THREE.RingGeometry(0.052, 0.066, 28);
     const own = (o3, order) => { o3.renderOrder = order; o3.frustumCulled = false; o3.visible = false; o3.raycast = never; o3.userData.live = o3.userData.reach = true; g.scene.add(o3); this.made.push(o3); return o3; };
@@ -186,13 +186,13 @@ export class Reach {
       const free = !off && h.tracked && !h.held && !h.heldPart && !h.remoteGrab && !h.extra && !h.door;
       if (free) this.find(h); else { A.k = A.x = A.H = null; }
       this.show(h, S, A, dt); this.lock(h, A, dt); });
-    this.paint.opacity = 0.8 + 0.2 * this.pulse;
+    this.paint.opacity = (0.44 + 0.1 * this.pulse) * (p.hands.some(h => h.door) ? 0.5 : 1);
     for (const D of this.doors) for (const H of D.handles) if (H.mesh.visible !== H.lit > 0) H.mesh.visible = H.lit > 0;
   }
   show(h, S, A, dt) {
     const H = h.door ? h.door.H : A.k === 'door' ? A.H : null; if (H !== S.H && H && !h.door) h.pulse(A.near ? 0.35 : 0.15, 18);
-    S.H = H; if (H) { H.lit = 1; this.where(H.D); S.glow.position.copy(H.w); S.glow.scale.setScalar(0.17 + Math.min(0.3, H.len) * 0.55 + 0.02 * this.pulse); }
-    S.a = (S.a || 0) + ((H ? 1 : 0) - (S.a || 0)) * Math.min(1, dt * 12); S.glow.visible = S.a > 0.02; S.glow.material.opacity = 0.55 * S.a;
+    S.H = H; if (H) { H.lit = 1; this.where(H.D); S.glow.position.copy(H.w); S.glow.scale.setScalar(0.12 + Math.min(0.3, H.len) * 0.5); }
+    S.a = (S.a || 0) + ((H ? 1 : 0) - (S.a || 0)) * Math.min(1, dt * 12); S.glow.visible = S.a > 0.02; S.glow.material.opacity = (h.door ? 0.05 : 0.14) * S.a;      // (and all but gone once your hand's on it)
     const thing = !h.door && (A.k === 'item' || A.k === 'loose'), far = A.k && !h.door && !A.near; S.line.visible = !!far; S.ring.visible = thing;
     if (!thing && !far) return; const at = A.at; if (A.k === 'item') middle(A.x, at); else if (A.k === 'loose') at.copy(A.x._cw); else at.copy(A.H.w);
     h.ctrl.getWorldPosition(_o); if (far) { const q = S.line.geometry.attributes.position; q.setXYZ(0, _o.x, _o.y, _o.z); q.setXYZ(1, at.x, at.y, at.z); q.needsUpdate = true; }
@@ -201,7 +201,7 @@ export class Reach {
   // the hand's drawn to a handle it's close to, and holds on to it while you press
   lock(h, A, dt) {
     const c = h.ctrlHand; if (!c || !h.grip) return; let k = 0; const H = h.door ? h.door.H : A.k === 'door' && A.near ? A.H : null;
-    if (H) { _u.subVectors(H.w, h.pos); const d = _u.length(); if (h.door) k = d < 0.6 ? 1 : 0; else k = Math.max(0, 1 - d / 0.24) * 0.7 + (d < 0.24 ? 0.15 : 0); }
+    if (H) { _u.subVectors(H.w, h.pos); const d = _u.length(); if (h.door) k = d < 0.6 ? 1 : 0; else k = Math.max(0, 1 - d / 0.2) * 0.5; }
     if (k > 0) { h.grip.getWorldQuaternion(_q); _u.multiplyScalar(k).applyQuaternion(_q.invert()); } else _u.set(0, 0, 0);
     if (k > 0 || c.root.position.lengthSq() > 1e-8) { c.root.position.lerp(_u, Math.min(1, dt * (h.door ? 22 : 14))); if (!k && c.root.position.lengthSq() < 1e-6) c.root.position.set(0, 0, 0); }
   }

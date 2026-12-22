@@ -9,9 +9,10 @@
 import * as THREE from 'three';
 
 export const FEEL = {
-  gentle: { name: 'Gentle', speed: 0.7, run: 1.35 },
-  middle: { name: 'Middle', speed: 0.85, run: 1.7 },
-  quick: { name: 'Quick', speed: 1, run: 2.1 },
+  // (speed: times player.js's 2.6 metres a second. run: times that again, with the left stick clicked. The owner found the first ones slow: 0.7, 0.85 and 1)
+  gentle: { name: 'Gentle', speed: 1.1, run: 1.6 },
+  middle: { name: 'Middle', speed: 1.3, run: 1.65 },
+  quick: { name: 'Quick', speed: 1.5, run: 1.7 },
 };
 const TALL = 1.5, SAT = 1.28, UP = 1.42, MOST = 0.75, FAR = 2;      // metres (eye heights: what you're lifted to, sat below this, stood above this, the most it'll lift), metres
 
