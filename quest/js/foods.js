@@ -1,7 +1,7 @@
 // Food & veg: low-poly merged meshes + a tiny custom physics engine
 // (sphere vs. room/furniture boxes). No physics library needed.
 import * as THREE from 'three';
-import { sweep } from './sweep.js';
+import { sweep, sweepFloor } from './sweep.js';
 const _sw = {};
 import { FOODS, TUNING, pickJunk } from './config.js';
 import { part, merge, vcLambert, cyl, sph, box } from './geo.js';
@@ -156,6 +156,7 @@ function sausageRollGeo() {
 }
 // more food shapes added by the game (the Christmas food: js/xmas/xfood.js)
 export const EXTRA_GEO = {};
+export const EXTRA_MESH = {};      // (...and the ones with a picture on them, a mesh each time)
 // far-away versions of the newer fast food (the detailed ones are in foodmodels.js)
 const lowNew = {
   nuggets: () => merge([part(box(0.09, 0.05, 0.06), 0xd32f2f, [0, -0.025, 0]), part(sph(0.03, 8, 6), 0xd9902e, [0, 0.004, 0], [0, 0, 0], [1.4, 0.5, 0.9])]),
@@ -416,6 +417,7 @@ function chairGeo(v) {
 const geoCache = {};
 function meshFor(type, v = 0) {
   if (type === 'can') return canMeshes();
+  if (EXTRA_MESH[type]) return EXTRA_MESH[type](v);
   if (type === 'magazine' || type === 'lidlbag') { const g = new THREE.Group(); for (const [geo, mat] of (type === 'magazine' ? magazineParts(v) : bagParts())) g.add(new THREE.Mesh(geo, mat)); return g; }
   if (type === 'bat') return batMesh();
   if (type === 'spirit') return new THREE.Mesh(spiritGeo(v), vcLambert);
@@ -510,7 +512,7 @@ const HALO_MAT = (() => { const c = document.createElement('canvas'); c.width = 
   m.customProgramCacheKey = () => 'halo-billboard';
   return m; })();
 export const foodGlow = (t) => { HALO_MAT.opacity = 0.34 + Math.sin(t * 2.6) * 0.12; };
-const _bc = new THREE.Vector3(), _bp = new THREE.Vector3();
+const _sf = {}, _bc = new THREE.Vector3(), _bp = new THREE.Vector3();
 const HALO_MAX = 2048, _hm = new THREE.Matrix4(), _hp = new THREE.Vector3(), _hq = new THREE.Quaternion(), _hs = new THREE.Vector3();
 function haloLayer(scene) {
   const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), HALO_MAT, HALO_MAX);
@@ -537,7 +539,7 @@ export class Item {
   // piece is used again somewhere else
   setSize(k) {
     if (k === this.sizeK) return; const m = this.obj.children[0], b = bigFor(this.def);
-    if (m) m.scale.setScalar(b * k); this.radius = this.def.radius * b * k; if (this.halo) this.halo.size = this.radius * 7; this.sizeK = k;
+    if (m) m.scale.setScalar(b * k); this.radius = this.def.radius * b * k; if (this.halo) this.halo.size = this.radius * 7; this.sizeK = k; this.reach = 0;
   }
   reset() {
     this.bitesLeft = this.def.bites;
@@ -560,9 +562,9 @@ export class Item {
     this.obj.scale.setScalar(0.01);
     this.vel.set(0, 0, 0); this.spin.set(0, 0, 0);
     this.obj.visible = true;
-    this.up = false; this.upY = null; const c = this.obj.children[0]; if (c) c.position.y = 0;
+    this.up = false; this.upY = null; this._k = null; this.reach = 0; const c = this.obj.children[0]; if (c) c.position.y = 0;
   }
-  setVariant(v) { if (this.variant === v) return; this.variant = v; const s = this.obj.scale.x; this.obj.clear(); this.obj.add(sizedMesh(this.type, v)); this.obj.scale.setScalar(s); if (this.sizeK !== 1) { const k = this.sizeK; this.sizeK = 1; this.setSize(k); } }
+  setVariant(v) { if (this.variant === v) return; this.variant = v; this.reach = 0; const s = this.obj.scale.x; this.obj.clear(); this.obj.add(sizedMesh(this.type, v)); this.obj.scale.setScalar(s); if (this.sizeK !== 1) { const k = this.sizeK; this.sizeK = 1; this.setSize(k); } }
   get pos() { return this.obj.position; }
   get eatFraction() { return this.bitesLeft / this.def.bites; }
 }
@@ -576,6 +578,7 @@ export class ItemManager {
     this.respawnQueue = [];
     this.onLand = null;        // callback(item, speed)
     this.halos = haloLayer(scene);
+    this.floor = (x, z) => (room.floorUnder ? room.floorUnder(x, z) : room.floorAt ? room.floorAt(x, z) || 0 : 0);      // (the floor as it's drawn: floortop.js)
     this.batches = new Map();      // food shape -> { im (one instanced draw for every bit of food with that shape), n }
   }
   // EVERY BIT OF FOOD WITH THE SAME SHAPE IN ONE DRAW: it was a draw each (~120 in the pub, ~160 in Lidl, each costing
@@ -694,6 +697,21 @@ export class ItemManager {
   }
 
   update(dt) { this.update1(dt); this.updateHalos(); }
+  // NOTHING'S EVER LEFT IN THE FLOOR: the last word on where everything is, once a picture, after everybody's had their go at moving it
+  // (put down by somebody, out of Teddy's mouth, just made, let go of with your hand under the floor). Whatever has moved, turned or
+  // grown since it was last looked at: if its own lowest point is under the floor you see, it comes up on top and stops falling. At
+  // rest the bit it's been lifted is remembered, so it goes back down as it tips upright. Never what's in a hand
+  keepUp() {
+    const sc = this.scene, fresh = this.floorSeen !== this.room.floorSeen; this.floorSeen = this.room.floorSeen;
+    for (const it of this.items) { const o = it.obj, p = o.position, q = o.quaternion, c = o.children[0], K = it._k || (it._k = { x: NaN, y: 0, z: 0, a: 0, b: 0, c: 0, s: 0, up: 0 });
+      if (it.heldBy) { K.x = NaN; K.up = 0; continue; }
+      const cy = c ? c.position.y : 0; if (!fresh && p.x === K.x && p.y === K.y && p.z === K.z && q.x === K.a && q.z === K.b && cy === K.c && o.scale.y === K.s) continue;
+      if (it.dead || o.parent !== sc || !o.visible || (it.netMirror && !it.ownedHere) || it.remoteOwner) continue;
+      const y = p.y = it.resting && p.y === K.y ? p.y - K.up : p.y, f = this.floor(p.x, p.z); let up = 0; if (!it.reach) it.reach = outer(it).reach * (it.sizeK || 1) * 1.2 + it.radius;      // (y: where it'd be if it hadn't been lifted)
+      if (y - it.reach < f + 0.04) { up = Math.max(0, sunk(it, this.floor)); if (up < 0.0003) up = it.empty && it.resting && y < f + it.radius + 0.002 ? Math.min(0, f - y - lowest(it)) : 0;      // (an empty lies on its side, on the floor)
+        if (up > 0 && !it.resting && it.vel.y < 0) it.vel.y = 0; }
+      p.y = y + up; K.up = it.resting ? up : 0; K.x = p.x; K.y = p.y; K.z = p.z; K.a = q.x; K.b = q.z; K.c = cy; K.s = o.scale.y; }
+  }
   update1(dt) {
     if (this.clientMode) { for (const it of this.items) { it.age += dt; if (it.spawnScale < 1) { it.spawnScale = Math.min(1, it.spawnScale + dt * 4); } if (it.obj.scale.x < 0.05 && !it.heldBy) it.obj.scale.setScalar(Math.max(0.05, it.spawnScale) * (0.55 + 0.45 * it.eatFraction)); if (it.netMirror && !it.heldBy) it.prev.copy(it.pos); else if (!it.netMirror) {} } this.items.filter(it => !it.netMirror && !it.heldBy).forEach(() => {}); }
     // big places never run dry: top up with random junk food every so often
@@ -755,14 +773,20 @@ export class ItemManager {
       const r = it.radius;
       let hit = false, impact = 0;
       // room shell
-      if (it.pos.y < r) { const vy = -it.vel.y; impact = Math.max(impact, vy); it.pos.y = r; it.vel.y = vy > 0.5 ? vy * fe.bounce : 0; groundRub(it, fe, vy, dt); hit = true; }
+      // (the floor you see (floortop.js), under its own lowest point (a bottle on its end, a baguette on its side), whatever height it is
+      //  there: Nan's new home stands 65 cm up, and with only the ground at 0 to land on everything fell straight through its floor)
+      let onTop = false; if (!it.reach) it.reach = outer(it).reach * (it.sizeK || 1) * 1.2 + r; const oy = Math.max(this.floor(it.pos.x, it.pos.z), this.floor(it.prev.x, it.prev.z));
+      if (it.pos.y - it.reach < oy + 0.04) { const H = Math.max(r, -lowest(it)), how = sweepFloor(this.floor, it.prev, it.pos, H, _sf); let land = how === 1;
+        if (how) it.pos.copy(_sf.p); if (how === 2) { const vn = it.vel.dot(_sf.n); if (vn < 0) { impact = Math.max(impact, -vn); it.vel.addScaledVector(_sf.n, -vn * (1 + fe.bounce)).multiplyScalar(0.6); } hit = true; }
+        const s = sunk(it, this.floor); if (s > 0) { it.pos.y += s; land = true; }      // (one end of it on a rug, or a mat)
+        if (land) { const vy = -it.vel.y; impact = Math.max(impact, vy); it.vel.y = vy > 0.5 ? vy * fe.bounce : 0; groundRub(it, fe, vy, dt); hit = true; onTop = true; it.landY = this.floor(it.pos.x, it.pos.z) + r; } }
       if (it.pos.y > b.y1 - r) { it.pos.y = b.y1 - r; it.vel.y = -Math.abs(it.vel.y) * 0.3; }
       if (it.pos.x < b.x0 + r) { impact = Math.max(impact, -it.vel.x); it.pos.x = b.x0 + r; it.vel.x = Math.abs(it.vel.x) * 0.35; }
       if (it.pos.x > b.x1 - r) { impact = Math.max(impact, it.vel.x); it.pos.x = b.x1 - r; it.vel.x = -Math.abs(it.vel.x) * 0.35; }
       if (it.pos.z < b.z0 + r) { impact = Math.max(impact, -it.vel.z); it.pos.z = b.z0 + r; it.vel.z = Math.abs(it.vel.z) * 0.35; }
       if (it.pos.z > b.z1 - r) { impact = Math.max(impact, it.vel.z); it.pos.z = b.z1 - r; it.vel.z = -Math.abs(it.vel.z) * 0.35; }
       // furniture
-      let onTop = it.pos.y <= r + 0.001;
+      const onFloor = onTop;
       for (const c of this.room.colliders) {
         _c.copy(it.pos).clamp(c.min, c.max);
         _v.subVectors(it.pos, _c);
@@ -780,7 +804,7 @@ export class ItemManager {
       if (onTop) {
         if (fe.roll) { const rr = Math.max(0.02, r); it.spin.set(it.vel.z / rr, it.spin.y * 0.9, -it.vel.x / rr); }      // (fruit rolls the way it's going)
         else it.spin.multiplyScalar(0.9);
-        if (it.vel.lengthSq() < 0.02) { it.resting = true; it.vel.set(0, 0, 0); settle(it); }
+        if (it.vel.lengthSq() < 0.02) { it.resting = true; it.vel.set(0, 0, 0); if (onFloor && it.landY < it.pos.y) it.pos.y = it.landY; settle(it); }
       }
     }
   }
@@ -826,16 +850,47 @@ function groundRub(it, fe, vy, dt) {
 // furthest it reaches from its middle, whichever way it's turned)
 const SIZES = new Map(), _sv = new THREE.Vector3();
 export function foodSize(type) {
-  let z = SIZES.get(type); if (z) return z; const c = sizedMesh(type, 0), m = c.isLOD ? c.levels[0].object : c, p = m.geometry.attributes.position; c.updateMatrixWorld(true); let low = 1e9, high = -1e9, w = 0;
-  for (let i = 0; i < p.count; i++) { _sv.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); if (_sv.y < low) low = _sv.y; if (_sv.y > high) high = _sv.y; const d = _sv.x * _sv.x + _sv.z * _sv.z; if (d > w) w = d; }
+  let z = SIZES.get(type); if (z) return z; let low = 1e9, high = -1e9, w = 0;
+  corners(sizedMesh(type, 0), (v) => { if (v.y < low) low = v.y; if (v.y > high) high = v.y; const d = v.x * v.x + v.z * v.z; if (d > w) w = d; });
   SIZES.set(type, z = { low, high, h: high - low, wide: Math.sqrt(w) }); return z;
+}
+// every corner of a food's shape, as it's drawn close up (some are made of several pieces: a magazine, a bag)
+function corners(c, f) {
+  c.updateMatrixWorld(true); const top = c.isLOD ? c.levels[0].object : c;
+  top.traverse(m => { const p = m.isMesh && m.geometry && m.geometry.attributes.position; if (!p || (m.material && m.material.blending === THREE.AdditiveBlending)) return; for (let i = 0; i < p.count; i++) f(_sv.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld)); });
+}
+// ITS REAL SHAPE, for the floor: the corners of it furthest out, 80 ways round (worked out once for each kind), as x, y, z, ...
+const OUTER = new Map(), WAYS = 74;
+function outer(it) {
+  const key = it.type + '|' + (it.variant || 0); let S = OUTER.get(key); if (S) return S;
+  const D = []; for (let i = 0; i < WAYS; i++) { const y = 1 - 2 * (i + 0.5) / WAYS, r = Math.sqrt(1 - y * y), a = i * 2.39996; D.push(Math.cos(a) * r, y, Math.sin(a) * r); }
+  for (const [x, y, z] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) D.push(x, y, z);
+  const n = D.length / 3, best = new Float32Array(n).fill(-1e9), P = new Float32Array(n * 3); let reach = 0;
+  try { corners(sizedMesh(it.type, it.variant || 0), (v) => { const l = v.length(); if (l > reach) reach = l; for (let d = 0; d < n; d++) { const s = v.x * D[d * 3] + v.y * D[d * 3 + 1] + v.z * D[d * 3 + 2]; if (s > best[d]) { best[d] = s; P[d * 3] = v.x; P[d * 3 + 1] = v.y; P[d * 3 + 2] = v.z; } } }); } catch (e) {}
+  const seen = new Set(), Q = []; for (let d = 0; d < n; d++) { const k = P[d * 3] + ',' + P[d * 3 + 1] + ',' + P[d * 3 + 2]; if (!seen.has(k)) { seen.add(k); Q.push(P[d * 3], P[d * 3 + 1], P[d * 3 + 2]); } }
+  OUTER.set(key, S = { p: new Float32Array(Q), reach: reach || it.radius }); return S;
+}
+// how far its deepest corner is down in the floor (minus, or 0: none of it is). Each corner against the floor right under it; but a
+// floor well over the one under its middle is the side of a step, not something it's sunk in
+function sunk(it, floor) {
+  const o = it.obj, q = o.quaternion, k = it.sizeK || 1, P = outer(it).p, c = o.children[0], cy = c ? c.position.y : 0, p = o.position, sx = o.scale.x, sy = o.scale.y, sz = o.scale.z, f0 = floor(p.x, p.z), cap = f0 + 0.035;
+  const x = q.x, y = q.y, z = q.z, w = q.w, a0 = 1 - 2 * (y * y + z * z), a1 = 2 * (x * y - z * w), a2 = 2 * (x * z + y * w), b0 = 2 * (x * y + z * w), b1 = 1 - 2 * (x * x + z * z), b2 = 2 * (y * z - x * w), c0 = 2 * (x * z - y * w), c1 = 2 * (y * z + x * w), c2 = 1 - 2 * (x * x + y * y); let d = -1;
+  for (let i = 0; i < P.length; i += 3) { const X = P[i] * k * sx, Y = (P[i + 1] * k + cy) * sy, Z = P[i + 2] * k * sz, h = p.y + b0 * X + b1 * Y + b2 * Z; if (cap - h <= d || h >= cap) continue;
+    const f = floor(p.x + a0 * X + a1 * Y + a2 * Z, p.z + c0 * X + c1 * Y + c2 * Z), e = (f > cap ? f0 : f) - h; if (e > d) d = e; }
+  return d;
+}
+// how far the lowest bit of it is from its middle, the way it's turned now (minus: below)
+function lowest(it) {
+  const o = it.obj, q = o.quaternion, k = it.sizeK || 1, P = outer(it).p, c = o.children[0], a = 2 * (q.x * q.y + q.z * q.w) * o.scale.x * k, b = (1 - 2 * (q.x * q.x + q.z * q.z)) * o.scale.y, d = 2 * (q.y * q.z - q.x * q.w) * o.scale.z * k, bk = b * k; let lo = 1e9;
+  for (let i = 0; i < P.length; i += 3) { const y = a * P[i] + bk * P[i + 1] + d * P[i + 2]; if (y < lo) lo = y; }
+  return lo + (c ? b * c.position.y : 0);
 }
 // Everything's moved about as a ball, but nothing's ball shaped: a bottle stood on its ball was sunk to its middle in the
 // table, a box of chocolates hung in the air. At rest, its own bottom sits on what it's on (it.up: put down or landed; off again
 // the moment it's picked up or carried)
 function standOn(it, dt) {
   const c = it.obj.children[0]; if (!c) return; let to = 0, now = !!it.heldBy;
-  if (it.up) { if (it.heldBy) it.up = false; else if (it.resting) { if (it.upY === null) it.upY = it.pos.y; else if (Math.abs(it.pos.y - it.upY) > 0.02) { it.up = false; now = true; } } }
+  if (it.up) { if (it.heldBy) it.up = false; else if (it.resting) { const y = it.pos.y - (it._k && it._k.y === it.pos.y ? it._k.up : 0); if (it.upY === null) it.upY = y; else if (Math.abs(y - it.upY) > 0.02) { it.up = false; now = true; } } }      // (y: not counting what the floor's lifted it: keepUp)
   if (it.up) { to = -it.radius / (0.55 + 0.45 * it.eatFraction) - foodSize(it.type).low * (it.sizeK || 1); now = !it.settleTo; }
   if (c.position.y !== to) c.position.y = now || Math.abs(to - c.position.y) < 0.001 ? to : c.position.y + (to - c.position.y) * Math.min(1, dt * 16);
 }

@@ -43,6 +43,7 @@ import * as blackbox from './blackbox.js';      // (where it had got to, if it e
 import { step, setPace, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
 import { sweep as clearChip, partsOf, onChip } from './ledger.js';
 import { Comfort } from './vrcomfort.js';
+import { floorTop } from './floortop.js';      // (the floor as it's drawn: its planks, carpet and rugs)
 import { Solid } from './solid.js';      // (is there anything in the way of your hand?)
 import { Reach } from './reach.js';      // (the headset: what each hand's pointing at or touching, lit up; doors by their handles)
 import { HouseUi } from './vrhouse.js';      // (the headset's cards inside a house: paused, the board at the end, over Nan's head, on your wrist)
@@ -348,7 +349,7 @@ XM.michaelSits = sitter;
 
 // ---------------- eating ----------------
 const SNACK_WORDS = { mincepie: ['MINCE PIE!', 'FESTIVE!'], pigblanket: ['PIGGY!', 'BLANKET!'], roastie: ['CRUNCH!', 'ROASTIE!'], turkeyleg: ['GOBBLE!', 'TURKEY!'], pudding: ['PUD!', 'BRANDY!'],
-  qstreet: ['THE PURPLE ONE!', 'QUALITY!'], celebration: ['CELEBRATE!', 'MINI!'], selectbox: ['SELECTION!', 'ALL OF IT!'], sprout: ['SPROUT?!', 'WHY?!'], choc: ['CHOC!'], sausageroll: ['ROLL!'] };
+  qstreet: ['THE PURPLE ONE!', 'QUALITY!'], celebration: ['CELEBRATE!', 'MINI!'], selectbox: ['HEROES!', 'ALL OF IT!'], sprout: ['SPROUT?!', 'WHY?!'], choc: ['CHOC!'], sausageroll: ['ROLL!'] };
 let lastBite = -1;
 function mouthGap(it) {
   it.obj.updateMatrixWorld(true); _a.setFromMatrixPosition(it.obj.matrixWorld);
@@ -518,6 +519,8 @@ function reachable(a, b) { if (!lineBlocked(a, b)) return true; for (const o of 
 // own still shapes, sorted into boxes a little at a time once you're in (solid.js); its doors are asked where they are now, above
 const isProp = (o) => o.isSkinnedMesh || o === player.rig || !!(o.userData && (o.userData.loose || o.userData.item || o.userData.live)) || /^windy|^door-batch$|^loose-batch$|^mover-batch$/.test(o.name) || DOORS.has(o) || (o.parent === scene && items.items.some(i => i.obj === o));
 const _md = new THREE.Vector3(), DOORS = new Set((room.doors || []).map(d => d.group)), solid = new Solid(scene, isProp);
+// THE FLOOR YOU SEE (floortop.js): what everybody stands, lies and drops things on. (room.floorAt is the boards under it: a centimetre or two lower)
+const floor = floorTop(room, solid); room.floorTop = floor.top; room.floorUnder = floor.under; room.floorSeen = false; FLOOR.at = floor.top; FLOOR.up = 0.003; crumbs.floor = floor.under;
 const seenBlocked = (a, b) => { const d = a.distanceTo(b); return d >= 0.12 && solid.hits(a, b, d - 0.1); };
 // (a thing has size: if you can see any part of it (its middle, top, bottom or sides: a coat hanging in an open bay, under the
 // shelf above it), you can take it)
@@ -834,7 +837,7 @@ function frame(simDt) {
   if (player.flatMode) updateZoom(dt);
   player.update(dt, G.time); player.updateFace(dt);
   if (!(mode && mode.noEat)) for (const h of player.flatMode ? [player.flatHolder] : player.hands) { const it = h && h.held; if (!it || it.dead) continue; if (mouthGap(it) < TUNING.mouthRadius) bite(it, h); }
-  if (!solid.done && XM.allIn) solid.tick(xr ? 0.7 : 2);      // (sorting the house's shapes, for reaching: solid.js)
+  if (!room.floorSeen && XM.allIn) room.floorSeen = solid.tick(xr ? 0.7 : 2);      // (sorting the house's shapes, for reaching: solid.js)
   rescueFood(game, dt);      // (anything that's ended up where you can't get to it goes back on a proper spot)
   items.update(dt);
   hits(); if (xr) slaps();
@@ -866,6 +869,7 @@ function frame(simDt) {
   windTick(dt);
   if (details) details.update(dt);
   if (detKnown) stageDetails();
+  items.keepUp(); if (loose) loose.keepUp();      // (last of all: nothing's left in the floor)
   setListener(player.head, player.fwd, _b.set(0, 1, 0).applyQuaternion(camera.getWorldQuaternion(_q)));
   if (player.flatMode && (++uiTick % 3 === 0 || simDt != null)) updateTouchUI();      // (the buttons' labels and states: ten-odd times a second is plenty)
   hud.update(dt, mode);
@@ -1017,7 +1021,7 @@ async function dispose() {
   tidy('comfort', () => { if (APP.comfort.on === camera) APP.comfort.takeOff(); }); tidy('loose', () => loose && loose.dispose()); tidy('reach', () => player.reach && player.reach.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());
   tidy('physics', () => { const w = physics.world; for (const c of w.constraints.slice()) w.removeConstraint(c); for (const b of w.bodies.slice()) w.removeBody(b); forget(w); });
   quality.detach(); nextHouse();
-  Character.ALL.clear(); Character.sayGate = null; Character.hearers = null; Gait.eye = null; FLOOR.at = null; window.__onSnd = null; look.rich = null;
+  Character.ALL.clear(); Character.sayGate = null; Character.hearers = null; Gait.eye = null; FLOOR.at = null; FLOOR.up = 0.02; window.__onSnd = null; look.rich = null;
   scene.onBeforeRender = () => {}; scene.clear(); tidy('stage', () => stage.clear());
 }
 return { replay, plays, playHere, testHere, takeMeBack, recentred, heightAgain, SEL, toast: (t, s) => hud.toast(t, s), scene, camera, player, frame, fit: fitCamera, startFlat, toVR, outOfVR, hold, peopleIn, ready, inAt, setPaused, isPaused: () => paused, dispose, W };

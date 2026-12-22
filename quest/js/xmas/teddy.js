@@ -462,7 +462,7 @@ export class Teddy {
       case 'eat': T[4] = 0.7; T[5] = 0.6 + Math.abs(Math.sin(t * 10)) * 0.18; T[6] = Math.sin(t * 5) * 0.08; T[8] = 0.3; break;
       case 'sit': hindSit = 1; T[4] = -0.05; T[5] = 0.2 + Math.sin(t * 0.7) * 0.05; T[6] = Math.sin(t * 0.4) * 0.5; T[7] = Math.sin(t * 0.31) * 0.15; T[8] = -0.1; break;
       case 'beg': hindSit = 1; T[4] = -0.25; T[5] = -0.25 + Math.sin(t * 2.2) * 0.05; T[7] = Math.sin(t * 1.4) * 0.22; T[8] = 0; T[10] = 1; break;
-      case 'lie': lie = 1; T[0] = 0.13; T[4] = 0.15; T[5] = -0.05; T[6] = Math.sin(t * 0.2) * 0.4; T[8] = -0.6; break;
+      case 'lie': lie = 1; T[0] = 0.148; T[4] = 0.15; T[5] = -0.05; T[6] = Math.sin(t * 0.2) * 0.4; T[8] = -0.6; break;
       case 'up': frontUp = 1; T[4] = 0.55; T[5] = 0.25; T[7] = Math.sin(t * 2) * 0.1; T[10] = 1; break;
       case 'wiggle': T[3] = Math.sin(t * 14) * 0.18; T[6] = Math.sin(t * 14 + 1) * 0.25; T[4] = -0.15; T[5] = -0.1; T[10] = 1; T[8] = 0.4; break;
       default: T[5] = Math.sin(t * 0.6) * 0.12; T[6] = Math.sin(t * 0.37) * 0.45 + Math.sin(t * 2.9) * 0.05; T[4] = Math.sin(t * 0.23) * 0.1; break;
@@ -491,7 +491,7 @@ export class Teddy {
       else {
         // where the paw goes (in the dog's own frame): stood, under the hip; walking, along its stride
         let fz = hz0, fy = 0.025, lift = 0;
-        if (!L.front && (hindSit || frontUp)) fz = hz0 + (hindSit ? 0.085 : 0.03);
+        if (!L.front && (hindSit || frontUp)) { fz = hz0 + (hindSit ? 0.085 : 0.03); if (frontUp) fy += 0.012; }      // (up on his toes: the pads on the floor, not in it)
         else if (L.front && hindSit) fz = hipZ + 0.008 + (idle === 'beg' && i === 0 && Math.sin(t * 1.6) > 0.55 ? 0.05 : 0), lift = idle === 'beg' && i === 0 && Math.sin(t * 1.6) > 0.55 ? 0.07 : 0;
         if (mw > 0.001 && !hindSit && !frontUp) {
           const off = L.w + (L.t - L.w) * trot, p = (this.ph + off) % 1;
@@ -522,8 +522,11 @@ export class Teddy {
     B.earR.quaternion.setFromEuler(_e.set(flop - sw, 0, -0.08 - Math.abs(P[3]) * 0.6));
     const tg = Math.max(0.001, P[10]); B.tongue.scale.set(tg, tg, tg); B.tongue.position.z = J.tongue[2] - J.head[2] + (idle === 'move' ? 0.005 * Math.sin(t * 12) : 0);
     for (let i = 0; i < 4; i++) { const L = LEGS[i]; B[L.u].quaternion.setFromAxisAngle(_X, LA[i * 2]); B[L.l].quaternion.setFromAxisAngle(_X, LA[i * 2 + 1]); }
-    // where he stands
-    this.root.position.set(this.x, floorAt(this.x, this.z), this.z); this.root.rotation.y = this.yaw;
+    // where he stands (all four paws on top of it: the edge of a rug under the front ones or the back ones counts; down a step he
+    // drops, not all in one picture)
+    const f0 = floorAt(this.x, this.z), hx = Math.sin(this.yaw) * 0.16, hz = Math.cos(this.yaw) * 0.16; let fy = f0; for (const k of [1, -1]) { const f = floorAt(this.x + hx * k, this.z + hz * k); if (f > fy && f < f0 + 0.05) fy = f; }
+    const was = this.root.position; if (!snap && was.y > fy && Math.hypot(was.x - this.x, was.z - this.z) < 0.5) fy = Math.max(fy, was.y - dt * 1.6);
+    this.root.position.set(this.x, fy, this.z); this.root.rotation.y = this.yaw;
   }
 
   // ---------------- you and him ----------------
