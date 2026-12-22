@@ -499,7 +499,12 @@ const sel = { me: q.get('me') || saved.me || 'tommy', place: q.get('place') || s
 if (!FAMILY[sel.me]) sel.me = 'tommy';
 if (!PLACES.some(p => p.id === sel.place)) sel.place = 'sandybay';
 if (!MODES.some(m => m.id === sel.mode)) sel.mode = 'hangry';
-if (sel.me === 'joan' && sel.mode === 'hangry') sel.mode = 'roam';
+// THE TEST ROOM (testroom.js): there on the test page, and on any device where the developer code's been typed in right. Nowhere else, so the
+// family never see it. The headset's hallway asks this (vrmenu.js)
+const DEV_OK = 'xm_dev_ok', DEV_LOCK = 'xm_dev_locked';
+window.xmasTest = () => { if (TEST) return true; try { return localStorage.getItem(DEV_OK) === '1' && localStorage.getItem(DEV_LOCK) !== '1'; } catch (e) { return false; } };
+sel.test = q.get('test') === '1' && !!q.get('go') && window.xmasTest(); if (sel.test) sel.mode = 'hangry';      // (the test room's page loaded again)
+if (sel.me === 'joan' && sel.mode === 'hangry' && !sel.test) sel.mode = 'roam';
 
 let resolve; window.xmasMenu = new Promise(r => { resolve = r; });
 window.xmasSel = sel;      // (what's picked so far: main.js gets a headset's house going while you're still choosing, and hears of a change by 'xm-pick')
@@ -545,7 +550,7 @@ function drawWhat() {
 function pick(list, b) { list.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); restart(b, 'pop'); blip(); dispatchEvent(new Event('xm-pick')); }
 let gone = false, picked = null;      // (there's a game behind the menu: it's told what you've picked, instead of the page starting up)
 function go() {
-  try { localStorage.setItem('xm_menu', JSON.stringify(sel)); } catch (e) {}
+  if (!sel.test) try { localStorage.setItem('xm_menu', JSON.stringify({ me: sel.me, place: sel.place, mode: sel.mode })); } catch (e) {}      // (the test room isn't remembered: next time it's what you last really played)
   if (picked) { const f = picked; picked = null; $('#menu').hidden = true; f({ ...sel }); return; }
   if (gone) return; gone = true;      // (a second tap, once you're on your way)
   loading(); resolve({ ...sel });      // (straight to loading)
@@ -556,7 +561,7 @@ function loading() {
   $('#menu').hidden = true; $('#loadscreen').hidden = false; tips();
 }
 // THE MENU OVER A GAME (the MENU button on a phone or computer: main.js): what to play, at once, no page load. fn: told what's picked
-window.xmasOpen = (p, fn) => { Object.assign(sel, p); picked = fn; $('#menu').hidden = false; drawWhat(); show('what'); };
+window.xmasOpen = (p, fn) => { Object.assign(sel, p, { test: false }); picked = fn; $('#menu').hidden = false; drawWhat(); show('what'); };
 window.xmasShut = () => { picked = null; $('#menu').hidden = true; };
 window.xmasLoading = loading;      // (another house: the loading screen, from the start)
 
@@ -568,7 +573,7 @@ $('#who-next').addEventListener('click', () => { drawWhere(); show('where'); });
 $('#where-back').addEventListener('click', () => { drawWho(); show('who'); });
 $('#where-next').addEventListener('click', () => { drawWhat(); show('what'); });
 $('#what-back').addEventListener('click', () => { drawWhere(); show('where'); });
-$('#what-next').addEventListener('click', go);
+$('#what-next').addEventListener('click', () => { sel.test = false; go(); });
 // (a headset: its button's there from the start, and comes on once the hallway's ready behind it: main.js)
 if (/OculusBrowser|Quest/i.test(navigator.userAgent) && navigator.xr) { const b = $('#title-vr'); b.disabled = true; b.textContent = 'ONE MOMENT…'; b.hidden = false; }
 window.xmasGo = (p) => { Object.assign(sel, p); go(); };      // (picked on the cards in the headset: vrmenu.js)
@@ -604,12 +609,12 @@ $('#cog').addEventListener('click', () => openSet(true));
 for (const id of ['#set-x', '#set-close']) $(id).addEventListener('click', () => openSet(false));
 $('#settings').addEventListener('click', (e) => { if (e.target.id === 'settings') openSet(false); });      // (a tap outside the box closes it)
 // developer mode is behind a code. Get it wrong once and it's locked on this device for good (like Ronnie Simulator)
-{ const LOCK = 'xm_dev_locked', locked = () => { try { return localStorage.getItem(LOCK) === '1'; } catch (e) { return false; } };
+{ const LOCK = DEV_LOCK, locked = () => { try { return localStorage.getItem(LOCK) === '1'; } catch (e) { return false; } };
   const showLocked = () => { const b = $('#set-dev'); b.classList.add('locked'); b.disabled = true; b.textContent = '🔒 DEVELOPER MODE LOCKED'; $('#dev-code').hidden = true; };
   if (locked()) showLocked();
   $('#set-dev').addEventListener('click', () => { if (locked()) return showLocked(); $('#dev-code').hidden = false; $('#dev-msg').textContent = ''; const i = $('#dev-pin'); i.value = ''; setTimeout(() => i.focus(), 50); });
   const tryCode = () => { if (locked()) return showLocked(); const v = $('#dev-pin').value.trim(); if (!v) return;
-    if (v.toUpperCase() === 'SPROUT') { $('#dev-code').hidden = true; $('#dev-maps').hidden = false; $('#dev-msg').textContent = ''; blip(); try { $('#dev-pin').blur(); setTimeout(() => $('#dev-maps').scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); } catch (e) {} return; }
+    if (v.toUpperCase() === 'SPROUT') { $('#dev-code').hidden = true; $('#dev-maps').hidden = false; $('#dev-msg').textContent = ''; blip(); try { localStorage.setItem(DEV_OK, '1'); } catch (e) {} try { $('#dev-pin').blur(); setTimeout(() => $('#dev-maps').scrollIntoView({ behavior: 'smooth', block: 'center' }), 60); } catch (e) {} return; }
     try { localStorage.setItem(LOCK, '1'); } catch (e) {} showLocked(); $('#dev-msg').textContent = 'WRONG CODE. DEVELOPER MODE IS NOW LOCKED.'; };
   // ...then which house to test in (as whoever you last picked; Free Roam)
   $('#dev-maps').innerHTML = '<div class="dv-maps-h">&gt;_ CHOOSE A HOUSE</div>' + [['sandybay', '🏡', 'SANDY BAY'], ['tewkes', '🏠', 'TEWKES ROAD']].map(([id, ic, nm]) => `<button data-map="${id}"><b>${ic}</b>${nm}</button>`).join('');

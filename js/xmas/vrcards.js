@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 
 export const PX = 1400;
-export const INK = '#3b1a16', RED = '#a8182a', GREEN = '#1f5a3c', GOLD = '#c9973a', CREAM = '#fbf4e6';
+export const INK = '#3b1a16', RED = '#a8182a', GREEN = '#1f5a3c', GOLD = '#c9973a', PLUM = '#4f3a86', CREAM = '#fbf4e6';
 export const TITLE = '"Mountains of Christmas", Georgia, serif', TEXT = 'Fredoka, "Trebuchet MS", sans-serif';
 let _s = 11; const R = () => (_s = (_s * 16807) % 2147483647) / 2147483647;
 
@@ -40,6 +40,8 @@ export const ICON = {      // little drawings for buttons: 20 mm square, centred
   home(g) { g.beginPath(); g.moveTo(-10, 0); g.lineTo(0, -9); g.lineTo(10, 0); g.lineTo(7, 0); g.lineTo(7, 9); g.lineTo(-7, 9); g.lineTo(-7, 0); g.fill(); },
   back(g) { g.beginPath(); g.moveTo(-9, 0); g.lineTo(0, -8); g.lineTo(0, -3); g.lineTo(9, -3); g.lineTo(9, 3); g.lineTo(0, 3); g.lineTo(0, 8); g.fill(); },
   pin(g) { g.beginPath(); g.arc(0, -3, 6.6, 0, 7); g.moveTo(-5.6, 0); g.lineTo(0, 10); g.lineTo(5.6, 0); g.fill(); g.save(); g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(0, -3, 2.4, 0, 7); g.fill(); g.restore(); },
+  on(g) { g.save(); g.scale(-1, 1); ICON.back(g); g.restore(); },
+  board(g) { g.save(); rr(g, -7.5, -8, 15, 18, 2); g.fill(); g.globalCompositeOperation = 'destination-out'; rr(g, -4.6, -4.4, 9.2, 11.4, 1); g.fill(); g.restore(); rr(g, -3.6, -10, 7.2, 4.4, 1.4); g.fill(); g.lineWidth = 2; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(-2.6, 1.6); g.lineTo(-0.6, 3.8); g.lineTo(2.9, -1); g.stroke(); },
   cards(g) { g.save(); g.rotate(-0.16); rr(g, -10, -7, 11, 15, 1.6); g.fill(); g.restore(); g.save(); g.rotate(0.14); g.globalAlpha *= 0.75; rr(g, 0, -8, 11, 15, 1.6); g.fill(); g.restore(); },
 };
 export function icon(g, name, x, y, s, c) { const o = document.createElement('canvas'); o.width = o.height = 128; const q = o.getContext('2d'); q.translate(64, 64); q.scale(5, 5); q.fillStyle = q.strokeStyle = c; ICON[name](q); g.drawImage(o, x - s * 0.64, y - s * 0.64, s * 1.28, s * 1.28); }

@@ -4,6 +4,7 @@
 //   - Nan's Hangry: how she's doing on a card over her head, fairy lights on the floor all the way to the food, and a sign
 //   - what's just happened, on a card low in front of you for a moment
 //   - on your left wrist, when you look at it: what you're doing, and which button does what
+//   - in the test room: its board (testroom.js), and a button for it on Y's card
 // One set for as long as the page is open: whichever house you're in borrows it (join), so nothing's made again
 import * as THREE from 'three';
 import * as V from './vrcards.js';
@@ -31,20 +32,27 @@ const BOARD = 'xm_vr_board';
 export function best(key, me, s, t, low) { let B = {}; try { B = JSON.parse(localStorage.getItem(BOARD) || '{}') || {}; } catch (e) {} const L = Array.isArray(B[key]) ? B[key] : (B[key] = []), mine = L.find(r => r.me === me);
   if (s != null && (!mine || (low ? s < mine.s : s > mine.s))) { if (mine) Object.assign(mine, { s, t }); else L.push({ me, s, t }); L.sort((a, b) => (low ? a.s - b.s : b.s - a.s)); try { localStorage.setItem(BOARD, JSON.stringify(B)); } catch (e) {} } return L.map((r, i) => ({ ...r, n: i + 1 })); }
 
+const btns = (list, x, y, w, h, gap) => list.map(([name, icon, color, fn], i) => ({ x, y: y + i * (h + gap), w, h, it: { name, icon, color }, fn }));
 export class HouseUi {
   // A: { comfort, music(on?), resume(), next(), change(), back(), again(), height() }
   constructor(renderer, A) {
-    this.r = renderer; this.A = A; this.root = new THREE.Group(); this.root.name = 'headset cards'; this.wrist = new THREE.Group(); this.parts = [this.root, this.wrist]; this.W = null; this.open = null; this.made = false; this.y = true; this.notes = []; this.last = performance.now(); this.task = ''; this.H = null;
+    this.r = renderer; this.A = A; this.root = new THREE.Group(); this.root.name = 'headset cards'; this.wrist = new THREE.Group(); this.parts = [this.root, this.wrist]; this.W = null; this.open = null; this.made = false; this.test = null; this.y = true; this.notes = []; this.last = performance.now(); this.task = ''; this.H = null;
     this.here = art().then(() => this.make()).catch(e => console.warn('headset cards', e));
   }
+  // Y's card. extra: one more button on it, under Resume
+  paused(extra) {
+    const A = this.A, shut = () => this.shut(), L = [['Resume', 'play', V.RED, () => this.resume()], ['Next player', 'next', '#1f6a4a', () => { shut(); A.next(); }], ['Change game', 'cards', '#2a3f7a', () => { shut(); A.change(); }], ['Comfort', 'chair', '#7a2a5a', () => this.show(this.comf)], ['Take me back', 'back', '#8a5a1a', () => { this.resume(); A.back(); }]]; if (extra) L.splice(1, 0, extra);
+    return new Panel({ w: 0.78, h: 0.98 + (L.length - 5) * 0.116, buttons: btns(L, 40, 164, 700, extra ? 137.7 : 143.6, extra ? 14 : 16), draw: (g, W) => { V.holly(g, 150, 88, 1.9, -0.4); V.holly(g, W - 150, 88, 1.9, 0.4); g.fillStyle = V.RED; V.fit(g, 'Paused', W / 2, 84, 380, 104, V.TITLE, 700); } });
+  }
+  // THE TEST ROOM'S BOARD (testroom.js): it goes with the house, so it's let go of when you leave (off)
+  wear(B) { this.off(); this.test = B; this.usual = this.pause; this.pause = this.paused(['Test board', 'board', V.PLUM, () => this.show(B)]); this.root.add(B.root, this.pause.root); this.warm(); }
+  off() { if (!this.test) return; this.test.dispose(); this.pause.dispose(); this.pause = this.usual; this.test = this.usual = null; }
   // (a bit at a time: it's done while somebody's choosing, or while a house is built round them)
   async make() {
     const R = this.root, A = this.A, shut = () => this.shut();
     this.pt = new Pointer(); R.add(this.pt.root);
     // ---- paused
-    const btns = (list, x, y, w, h, gap) => list.map(([name, icon, color, fn], i) => ({ x, y: y + i * (h + gap), w, h, it: { name, icon, color }, fn }));
-    this.pause = new Panel({ w: 0.78, h: 0.98, buttons: btns([['Resume', 'play', V.RED, () => this.resume()], ['Next player', 'next', '#1f6a4a', () => { shut(); A.next(); }], ['Change game', 'cards', '#2a3f7a', () => { shut(); A.change(); }], ['Comfort', 'chair', '#7a2a5a', () => this.show(this.comf)], ['Take me back', 'back', '#8a5a1a', () => { this.resume(); A.back(); }]], 40, 164, 700, 143.6, 16),
-      draw: (g, W) => { V.holly(g, 150, 88, 1.9, -0.4); V.holly(g, W - 150, 88, 1.9, 0.4); g.fillStyle = V.RED; V.fit(g, 'Paused', W / 2, 84, 380, 104, V.TITLE, 700); } });
+    this.pause = this.paused();
     await A.rest();
     this.comf = comfortPanel({ comfort: A.comfort, music: A.music, height: () => { A.height(); this.again = 0.3; }, done: () => this.show(this.pause) });
     await A.rest();
@@ -73,7 +81,7 @@ export class HouseUi {
   // world: { scene, camera, player, room, game, setPaused, isPaused, hopTo }
   join(world) { this.W = world; world.scene.add(this.root); this.hideAll(); if (this.made) this.warm(); }
   hideAll() { this.shut(); this.notes = []; if (!this.made) return; this.note.m.visible = false; this.note.t = 0; this.nan.hide(); this.hop.hide(); this.tag.m.visible = false; this.task = ''; }
-  leave() { this.hideAll(); if (this.W) this.W.player.handsOff = false; this.later = 0; this.soon = false; this.root.removeFromParent(); this.wrist.removeFromParent(); this.W = null; }
+  leave() { this.hideAll(); if (this.W) this.W.player.handsOff = false; this.later = 0; this.soon = false; this.off(); this.root.removeFromParent(); this.wrist.removeFromParent(); this.W = null; }
   // (built off to the side with the rest of the house, so the first press of Y is as quick as the last)
   warm() { this.root.updateMatrixWorld(true); }
 
@@ -101,8 +109,8 @@ export class HouseUi {
     if (!this.made || !this.W) return false; const from = this.open; if (from && from !== P) from.root.visible = false; this.open = P; this.doorT = 0; P.root.visible = true; P.marks(); P.point(-1, 0); this.pt.was = null; this.t = 0;
     if (P === this.board) { const E = this.easel, e = this.eye(_v), w = this.way(e, AWAY + 0.35, 0.62, [-0.28, 0.28, 0, -0.55, 0.55, -0.8, 0.8], 0.6), room = w.g - 0.35, d = room > 0.75 ? Math.min(room, AWAY) : Math.max(0.4, w.g), x = e.x + w.x * d, z = e.z + w.z * d, k = room > 0.75 ? clamp(d / 1.6, 0.8, 1) : d / 1.8; E.visible = true; this.wood.visible = room > 0.75;
       E.position.set(x, room > 0.75 ? this.floor({ x, z }) : e.y - (0.1 + P.root.position.y) * k, z); E.rotation.y = Math.atan2(e.x - x, e.z - z); E.scale.setScalar(k); this.pt.reach = d; }      // (nose to a wall: there's no room to stand the easel, so it's only the board)
-    else if (from === this.pause || from === this.comf) { P.root.position.copy(from.root.position); P.root.quaternion.copy(from.root.quaternion); P.root.scale.copy(from.root.scale); }      // (one in place of the other)
-    else { const e = this.eye(_v), w = this.way(e, AWAY, 0.45, [0, 0.2, -0.2, 0.4, -0.4, 0.6, -0.6, 0.85, -0.85, 1.05, -1.05], 0.42), d = Math.max(0.4, w.g), k = d / AWAY; P.root.position.set(e.x + w.x * d, e.y - 0.12 * k, e.z + w.z * d); P.root.scale.setScalar(k); P.root.up.set(0, 1, 0); P.root.lookAt(e.x, e.y, e.z); this.pt.reach = d; }      // (closer to, it's smaller, so it always looks the same size)
+    else if (from && from !== P && from !== this.board) { P.root.position.copy(from.root.position); P.root.quaternion.copy(from.root.quaternion); P.root.scale.copy(from.root.scale); }      // (one in place of the other)
+    else { const e = this.eye(_v), w = this.way(e, AWAY, P.w / 2 + 0.06, [0, 0.2, -0.2, 0.4, -0.4, 0.6, -0.6, 0.85, -0.85, 1.05, -1.05], 0.42), d = Math.max(0.4, w.g), k = d / AWAY; P.root.position.set(e.x + w.x * d, e.y - 0.12 * k, e.z + w.z * d); P.root.scale.setScalar(k); P.root.up.set(0, 1, 0); P.root.lookAt(e.x, e.y, e.z); this.pt.reach = d; }      // (closer to, it's smaller, so it always looks the same size)
     this.root.updateMatrixWorld(true); return true;
   }
   shut() { if (this.open) this.open.root.visible = false; this.open = null; if (!this.made) return; this.easel.visible = false; this.pt.hide(); const p = this.W && this.W.player; if (p) { p.handPose = null; this.offT = 0.25; } }      // (the trigger that pressed the button doesn't pick anything up as well)
@@ -134,13 +142,13 @@ export class HouseUi {
   update() {
     const t = performance.now(), dt = Math.min(0.1, (t - this.last) / 1000); this.last = t; const w = this.W; if (!this.made || !w) return; const p = w.player;
     // Y: the menu, and away again
-    const L = controllerOf('left'), gp = L && !L.data.hand && L.data.gamepad, y = !!(gp && gp.buttons[5] && gp.buttons[5].pressed); if (y && !this.y) { if (this.open === this.pause || this.open === this.comf) this.resume(); else if (!this.open) this.pauseNow(); } this.y = y;
+    const L = controllerOf('left'), gp = L && !L.data.hand && L.data.gamepad, y = !!(gp && gp.buttons[5] && gp.buttons[5].pressed); if (y && !this.y) { if (this.open && this.open !== this.board) this.resume(); else if (!this.open) this.pauseNow(); } this.y = y;
     if (this.soon && !w.placing()) { this.soon = false; if (!this.open && !(this.later > 0)) this.pauseNow(); }      // (the headset's just gone back on)
     if (this.again > 0 && (this.again -= dt) <= 0 && this.open) { const P = this.open; this.open = null; this.show(P); }      // (they're a different height now: the card comes with them)
     if (this.later > 0 && (this.later -= dt) <= 0 && !this.open) this.show(this.board);
     if (this.offT > 0 && (this.offT -= dt) <= 0 && !this.open) p.handsOff = false;
     const P = this.open; if (P) { this.t += dt; const r = this.pt.update(P.things); P.point(r.hot, dt); p.handsOff = true; p.handPose = this.pt.poses; if (w.isPaused()) handsIdle(this.pt.poses); if (r.pressed && this.t > 0.2) r.pressed.fn(); }
-    this.tick(dt); this.wristTick();
+    this.tick(dt); this.wristTick(); if (this.test) this.test.tick(dt, w);
     const C = this.A.comfort; if (C.hop && !P && !w.isPaused()) this.hop.update(this, dt); else this.hop.hide(); p.noWalk = !!C.hop;
     if (w.isPaused()) return; if (!this.fed) this.H = null, this.nan.hide(); this.fed = false;
   }

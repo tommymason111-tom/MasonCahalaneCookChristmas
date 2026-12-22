@@ -44,6 +44,7 @@ export const HANGRY_TUNING = {
   rampSecs: 180,
   dzRate: 0.7,           // while you're lending someone a hand, it rises this much slower (they hand you her treat when you're done)
   perDz: 0,              // (every distraction adding to the rate for good: off, it snowballed)
+  dzOften: 1,            // HOW OFTEN PEOPLE ASK: over all the timings below. 2: twice as often, 0.5: half as often, 0: never. (The test room tries others out: testroom.js. The one that's liked goes here)
   dropWanted: 0.18,      // what she asked for knocks this much off
   dropGift: 0.12,        // ...or this much, when somebody you helped found it for you (there's a lot more helping now: it'd be over in two minutes)
   wrongUp: 0.08,         // anything else puts it UP this much
@@ -70,14 +71,14 @@ const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const mmss = (s) => { s = Math.max(0, Math.floor(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 
 // ---------------------------------------------------------------- what she wants, and what to call it
-const WANTS = { qstreet: 1, celebration: 1, mincepie: 1, choc: 1, baileys: 1, selectbox: 0.8, pigblanket: 0.8, roastie: 0.7, pudding: 0.7, prosecco: 0.8, sausageroll: 0.6, turkeyleg: 0.5, sherry: 0.6,
+export const WANTS = { qstreet: 1, celebration: 1, mincepie: 1, choc: 1, baileys: 1, selectbox: 0.8, pigblanket: 0.8, roastie: 0.7, pudding: 0.7, prosecco: 0.8, sausageroll: 0.6, turkeyleg: 0.5, sherry: 0.6,
   cokezero: 0.7, j20: 0.7, lemonade: 0.7 };      // (the last three: from the drinks fridge outside, in the shed or the garden room)
 export const EMOJI = { qstreet: '🍬', celebration: '🍫', mincepie: '🥧', choc: '🍫', baileys: '🥛', selectbox: '🎁', sherry: '🍷', pigblanket: '🌭', roastie: '🥔', pudding: '🍮', prosecco: '🥂',
   sausageroll: '🥐', turkeyleg: '🍗', cokezero: '🥤', j20: '🧃', lemonade: '🍋', beer: '🍺', beercan: '🍺', sprout: '🥬', cracker: '🎉' };
 const NAME = { qstreet: 'Quality Street', celebration: 'Celebrations', mincepie: 'mince pie', choc: 'chocolate bar', baileys: 'Baileys', selectbox: 'selection box', pigblanket: 'pig in blanket',
   roastie: 'roast potato', pudding: 'Christmas pudding', prosecco: 'glass of Prosecco', sausageroll: 'sausage roll', turkeyleg: 'turkey leg', sherry: 'sherry', cokezero: 'Coke Zero',
   j20: 'J2O', lemonade: 'lemonade', beer: 'bottle of lager', beercan: 'can of lager', sprout: 'sprout', cracker: 'cracker' };
-const NO_PIC = new Set(['baileys', 'prosecco', 'sherry', 'beer', 'beercan', 'sprout', 'cracker']);      // (no picture of their own in assets/food, for the headset's sign: tools/foodpics.mjs)
+export const NO_PIC = new Set(['baileys', 'prosecco', 'sherry', 'beer', 'beercan', 'sprout', 'cracker']);      // (no picture of their own in assets/food, for the headset's sign: tools/foodpics.mjs)
 export const nm = (t) => NAME[t] || ((FOODS[t] && FOODS[t].label) || t).toLowerCase();
 export const aName = (t) => { const n = nm(t); if (/^(Quality Street|Celebrations|lemonade|sherry)$/.test(n)) return 'some ' + n; return (/^[aeiou]/i.test(n) ? 'an ' : 'a ') + n; };
 const nice = (t) => `${EMOJI[t] || '🍫'} ${nm(t)[0].toUpperCase()}${nm(t).slice(1)}`;
@@ -704,7 +705,7 @@ class NanMood {
     if (j.down || j.rag.mode !== 'anim') return;
     // her lines: crosser and crosser
     const st = stageOf(v);
-    if ((this.lineT -= dt) <= 0 && j.speakT <= 0) { this.lineT = [14, 11, 9, 7][st] + rnd(0, 4); const w = this.M.want; j.say(pick(NAN_LINES[st]).replace('{wa}', w ? aName(w) : 'a chocolate').replace('{w}', w ? nm(w) : 'chocolate'), 3); }
+    if (!this.M.mum && (this.lineT -= dt) <= 0 && j.speakT <= 0) { this.lineT = [14, 11, 9, 7][st] + rnd(0, 4); const w = this.M.want; j.say(pick(NAN_LINES[st]).replace('{wa}', w ? aName(w) : 'a chocolate').replace('{w}', w ? nm(w) : 'chocolate'), 3); }
     if (!H || j.habit) return;
     if ((this.nextT -= dt) > 0) return;
     // her moves, all from her seat
@@ -719,7 +720,7 @@ class NanMood {
 export class Hangry {
   constructor(game) {
     this.g = game; this.tapReach = 1.5; this.noEat = true; this.clock = 0; this.fed = 0; this.wrong = 0; this.dzCount = 0; this.dzDone = 0; this.melt = 0;
-    this.hunger = { v: T.start, fed: 0 };      // (developer mode sets hunger.v)
+    this.age = 0; this.dzAsk = null; this.told = false; this.hunger = { v: T.start, fed: 0 };      // (developer mode sets hunger.v)
     this.glow = game.__nanGlow || (game.__nanGlow = new NanGlow(game.scene)); this.wants = []; this.wantsT = 0; this.kit = new FavourKit(game);      // (what they're drawn with: got ready with the house)
     this.want = null; this.wantN = 0; this.supplyT = 0; this.dz = null; this.dzNext = T.dzFirst; this.dzWait = this.dzLook = 0; this.dzId = null; this.going = new THREE.Vector2(); this.was = this.gift = null; this.movesSeen = new Set(); this.dzLog = [];
     game.hud.objective('');
@@ -739,7 +740,7 @@ export class Hangry {
       this.castWas = g.player.cast; this.castNow(); }
     this.gateWas = Character.sayGate; Character.sayGate = (c) => this.sayGate(c) && (!this.gateWas || this.gateWas(c));
     if (g.items.halos) g.items.halos.visible = false;      // (food glows a little in the other games: in this one only what she wants does)
-    this.pickWant(true);
+    this.pickWant(true); if (g.test) return;      // (the test room: there's nothing you've got to do)
     g.hud.toast(g.vr ? "Nan's hangry! Follow the lights to what she wants, then hold it to her mouth." : "🍫 Nan's HANGRY! Bring her what she wants (the GPS shows the way) and fill her right up to win.", 6);
   }
   // who you can pick up: not Nan, nor whoever you're lending a hand
@@ -761,7 +762,7 @@ export class Hangry {
     let tot = 0; for (const [, w] of cand) tot += w; let x = Math.random() * tot, w = cand.length ? cand[0][0] : 'qstreet'; for (const [t, ww] of cand) { if ((x -= ww) <= 0) { w = t; break; } }
     this.want = w; this.wantN++; this.putOut(w);
     const it = this.wantItem, pl = it ? this.itemPlace(it) : null, where = pl ? `${pl.room} · ${pl.text}` : null;
-    this.wantWhere = where;
+    this.wantWhere = where; this.told = false; if (this.mum) return;
     const say = () => { if (this.ended) return; const j = this.joan; if (j) j.say(pick([`Ooh, I could just go ${aName(w)} now, darling.`, `Is there ${aName(w)} going, sweetheart?`, `You know what I fancy? ${aName(w)[0].toUpperCase() + aName(w).slice(1)}.`]), 4);
       const q = this.wantItem ? this.itemPlace(this.wantItem) : pl;
       this.ui.showWant(EMOJI[w] || '🍫', `Nan wants ${aName(w)}!`, q ? `<b>${esc(q.room)}</b> · ${esc(q.text)}` : 'Have a look round the house', 5.5, true); this.g.sfx('notify', null, 0.6); };
@@ -787,7 +788,7 @@ export class Hangry {
   }
   // the one put out for her (or, if that's gone, the nearest of the same thing lying about)
   nearestWanted() {
-    const it0 = this.wantItem; if (it0 && !it0.dead && !it0.heldBy && it0.type === this.want) return it0;
+    if (this.mum) return null; const it0 = this.wantItem; if (it0 && !it0.dead && !it0.heldBy && it0.type === this.want) return it0;
     const p = this.g.player.head; let best = null, bd = Infinity; for (const it of this.g.items.items) { if (it.dead || it.heldBy || it.nhIn || it.type !== this.want || !itemReachable(this.g.room, it) || !sensibleSpot(this.g.room, it.pos)) continue; const d = it.pos.distanceToSquared(p); if (d < bd) { bd = d; best = it; } } return best;
   }
   // there's always one: if hers has gone (eaten by Teddy, knocked somewhere silly) and nobody's holding one, another's put out
@@ -821,7 +822,7 @@ export class Hangry {
   letGo(it) { const p = this.g.player; if (p.flatHolder && p.flatHolder.held === it) { p.flatDrop ? p.flatDrop() : (p.flatHolder.held = null); } for (const h of p.hands) if (h.held === it) { if (p.release) p.release(h, true); else h.held = null; } }
   feed(it, how = 'give') {
     const g = this.g, j = this.joan, h = this.hunger; if (!j || !this.edible(it) || this.ended || g.G.over) return false;
-    if (it.nhNo && it.nhNo > this.clock) return true;
+    if (it.nhNo && it.nhNo > this.age) return true;
     const head = j.headPos(new THREE.Vector3()), wanted = it.type === this.want;
     if (wanted) {
       this.letGo(it); for (const hh of g.player.hands) if (hh.held === it) hh.held = null; if (g.player.flatHolder && g.player.flatHolder.held === it) g.player.flatHolder.held = null;
@@ -836,7 +837,7 @@ export class Hangry {
     }
     // the wrong thing: crosser, and she gives it back
     h.v = Math.min(1, h.v + T.wrongUp); this.wrong++;
-    this.letGo(it); it.nhNo = this.clock + 2.5; it.thrownByPlayer = false; it.resting = false; it.heldBy = null;
+    this.letGo(it); it.nhNo = this.age + 2.5; it.thrownByPlayer = false; it.resting = false; it.heldBy = null;
     const pp = g.player.head; _v.set(pp.x - head.x, 0, pp.z - head.z).normalize(); it.pos.copy(head).addScaledVector(_v, 0.35).add({ x: 0, y: -0.25, z: 0 }); it.vel.set(_v.x * 1.6, 2.2, _v.z * 1.6);
     g.sfx('ph_wrong', head, 0.9); g.sfx('grunt', head, 0.4);
     g.words.show('WRONG!', head.clone().add({ x: 0, y: 0.35, z: 0 }), '#ff3b3b', 0.2, 1.3);
@@ -883,10 +884,45 @@ export class Hangry {
   }
   dzEnded(d) { if (this.dz === d) { this.dz = null; if (d.ok) this.dzDone++; } this.dzNext = this.dzInterval(); }
   dzInterval() { const k = Math.min(1, this.clock / T.dzRampSecs); return T.dzEvery0 + (T.dzEvery1 - T.dzEvery0) * k + rnd(-2, 2); }
+  // HOW OFTEN THEY ASK, just now: T.dzOften, or in the test room whatever's being tried there (0: nobody asks by themselves)
+  get often() { const g = this.g; return g.test ? g.test.often : T.dzOften; }
+  // (the wait for the next one goes by that many times quicker: put on here, once, over whatever the timings are)
+  askTick(dt) {
+    const k = this.often; if (!this.dz && k !== 1) { if (k > 0) { if (this.dzNext > 0) this.dzNext -= dt * (k - 1); } else this.dzNext = Math.max(this.dzNext, 1) + dt; }
+    const q = this.dzAsk; if (!q || this.dz) return; this.dzNext = Math.max(this.dzNext, 1); q.t += dt; if ((q.look -= dt) > 0) return; q.look = 0.1; this.dzWait = q.t;      // (no room right in front of you: a moment later anywhere round you will do, as in the game)
+    if (this.dzStart(q.id)) this.dzAsk = null; else if (q.t > 5) { this.dzAsk = null; const s = `${who(q.id)} can't get to you just here. Try where there's more room`; if (this.g.vr) this.g.vr.say(s, 4); else this.g.hud.toast(s, 4); }
+  }
+  // ONE IN PARTICULAR ASKS, NOW (the test room, and the developer panel on a phone or computer). The same one again: started over
+  ask(id) {
+    const g = this.g, p = g.player; if (!this.started || this.ended || !FAVOURS.includes(id)) return false; if (this.dz) { const d = this.dz; d.cleanup(); if (this.dz === d) this.dz = null; }
+    if (g.carrier && g.carrier.who) g.carrier.drop(); for (const h of p.hands) { if (h.heldPart) p.releaseTommy(h); h.fvM = 3; }      // (the trigger that pressed the button doesn't take it off them as well: favours.js presses)
+    for (let it; (it = this.holdingWanted());) { this.letGo(it); it.heldBy = null; g.items.remove(it); }      // (with Nan's treat in your hand they'd wait for you: it's put down first, and another's out for her)
+    if (id !== 'joan' && id !== 'teddy') { const c = g.who(id); if (c && (c.down || c.rag.mode !== 'anim')) { if (g.life) g.life.release(c); c.rag.setMode('anim', 0); c.state = 'idle'; c.stateT = 0; } }
+    this.dzAsk = { id, t: 0, look: 0 }; this.told = false; return true;
+  }
+  // (the test room: Nan keeps what she's after to herself, no gold and no signs, till you've said what it's to be)
+  get mum() { return !!this.g.test && !this.told; }
+  // SHE WANTS THIS, NOW (the test room). fridge: it's put away with everything else in there, and the door shut: 'near', the nearest; 'full', the drinks fridge (the one with most in)
+  nanWants(w, fridge = false) {
+    if (!this.started || this.ended || !WANTS[w]) return null; if (this.dz) { const d = this.dz; d.cleanup(); if (this.dz === d) this.dz = null; } this.dzAsk = null;
+    const g = this.g; for (let it; (it = this.holdingWanted());) { this.letGo(it); it.heldBy = null; g.items.remove(it); } this.want = w; this.wantN++; this.told = true;
+    const it = (fridge && this.inFridge(w, fridge)) || this.putOut(w); if (!it) return null;
+    const q = this.itemPlace(it), j = this.joan; if (j) j.say(`I could just go ${aName(w)} now, darling.`, 4); this.ui.showWant(EMOJI[w] || '🍫', `Nan wants ${aName(w)}!`, `<b>${esc(q.room)}</b> · ${esc(q.text)}`, 5.5, true); g.sfx('notify', null, 0.6); return q;
+  }
+  // into a fridge: on one of its own spots (whatever's there makes way), the door shut
+  inFridge(w, which) {
+    const g = this.g, room = g.room, items = g.items, me = g.player.head, C = this.cont || (this.cont = new Containers(room)), L = []; for (const f of room.fixedSpawns || []) { const e = C.at(f.pos); if (!e || e.kind !== 'fridge') continue; let q = L.find(q => q.e === e); if (!q) L.push(q = { e, F: [], d: 1e9 }); q.F.push(f); q.d = Math.min(q.d, Math.hypot(f.pos.x - me.x, f.pos.z - me.z)); }
+    if (!L.length) return null; const full = L.reduce((a, b) => (b.F.length > a.F.length ? b : a)), rest = L.length > 1 ? L.filter(q => q !== full) : L, Q = which === 'full' ? full : rest.reduce((a, b) => (b.d < a.d ? b : a)), near = Q.e, own = Q.F.filter(f => f.id === w), at = pick(own.length ? own : Q.F);
+    for (const o of items.items.slice()) if (!o.dead && !o.heldBy && !o.def.hidden && o.pos.distanceTo(at.pos) < 0.11) { items.remove(o); items.queueRespawn(o.type, 20); }
+    keepSpawn = true; let it; try { it = items.spawn(w, at.pos.clone()); } finally { keepSpawn = false; } if (!it) return null; this.wantItem = it;
+    for (const o of items.items.slice()) if (o !== it && !o.dead && !o.heldBy && !o.def.hidden && touching(it, o)) { items.remove(o); items.queueRespawn(o.type, 20); }
+    near.d.close(); return it;
+  }
   // ------------------------------------------------ every frame
   update(dt) {
     if (!this.started || this.ended) return;
-    const g = this.g, h = this.hunger; this.clock += dt;
+    const g = this.g, h = this.hunger; this.age += dt; if (g.test) h.v = T.start; else this.clock += dt;      // (the test room: her hunger and the clock stand still, so it never ends)
+    this.askTick(dt);
     // the meter: up, faster as the afternoon goes on, slower while you're lending someone a hand
     if (this.clock > T.graceStart) { const k = Math.min(1, (this.clock - T.graceStart) / T.rampSecs), rate = (1 / T.secsToFill0 + (1 / T.secsToFill1 - 1 / T.secsToFill0) * k) * (1 + T.perDz * this.dzCount) * (this.dz ? T.dzRate : 1);
       h.v = Math.min(1, h.v + rate * dt); }
@@ -919,10 +955,11 @@ export class Hangry {
     if (kind === 'nan') { l2 = `Give it to Nan · ${Math.round(G.dist)} m`; if (G.dist < 2.6) l1 = g.renderer.xr.isPresenting ? 'Hold it to her mouth, or throw it!' : '👆 Tap Nan or GIVE (or throw it!)'; }
     else if (kind === 'dz') { l1 = goal && G.dist > 3 && G.l1 ? G.l1 : dz.id === 'teddy' ? 'Teddy wants to play!' : dz.phase === 'offer' ? `${who(dz.id)} needs a hand` : dz.phase === 'thank' ? `${who(dz.who())} says ta!` : `Helping ${who(dz.id)}`; l2 = goal && G.dist > 3 ? `${what} · ${Math.round(G.dist)} m` : dw.line; }
     else if (goal) { l2 = `${what} · ${this.tgtWhere || ''}`; if (edible && !wantedHeld) l1 = `That's not it! She wants ${aName(this.want)}`; else if (G.dist < 1.4) l1 = g.renderer.xr.isPresenting ? '✊ Grab it!' : tgtDoor && !tgtDoor.d.isOpen ? '👆 Tap it to open it' : '👆 Tap it to pick it up'; }
+    else if (this.mum) { l1 = 'Test room'; l2 = 'Nobody wants anything'; }
     else { l1 = 'Have a look round'; l2 = `Nan wants ${aName(this.want)}`; }
     let l3, l3c = '';
     if (dz) { l3 = wantedHeld ? `${esc(who(dz.id))} can wait: feed Nan!` : `Then: ${esc(aName(this.want))} for Nan`; l3c = 'on'; }
-    else { const s = Math.max(0, Math.ceil(this.dzNext)); l3 = wantedHeld ? '' : `🙋 Someone needs a hand in <b>${mmss(s)}</b>`; l3c = s <= 5 ? 'soon' : ''; }
+    else { const k = this.often, s = Math.max(0, Math.ceil(this.dzNext / (k || 1))); l3 = wantedHeld || !k ? '' : `🙋 Someone needs a hand in <b>${mmss(s)}</b>`; l3c = s <= 5 ? 'soon' : ''; }
     if (!goal) G.ang = null;
     this.ui.meter(h.v, st, this.clock, h.v >= 1);
     this.ui.gps(G.ang, l1, l2, l3, kind, l3c);
@@ -930,7 +967,7 @@ export class Hangry {
     // (in the headset the page isn't there: a card over Nan's head, fairy lights on the floor and a sign (vrhouse.js))
     const vr = g.renderer.xr.isPresenting && g.vr; if (vr) this.vrCards(vr, dt, { st, j, kind, goal, G, dz, dw, dzt, wantedHeld, edible, tgtDoor, near });
     const tgtItem = !dz && !wantedHeld ? this.nearestWanted() : null;
-    this.mk.update(dt, { tgt: tgtItem ? tgtItem.pos : null, holdingEdible: edible, holdingWanted: wantedHeld, nan: j, want: this.want, v: h.v, showBubble: !dz || dz.id !== 'joan' });
+    this.mk.update(dt, { tgt: tgtItem ? tgtItem.pos : null, holdingEdible: edible, holdingWanted: wantedHeld, nan: j, want: this.want, v: h.v, showBubble: (!dz || dz.id !== 'joan') && !this.mum });
     // win, or the meltdown
     if (h.v <= 0.001) return this.end(true);
     if (h.v >= 1) { this.melt += dt; if (this.melt <= dt + 1e-6) { g.sfx('warn', null, 0.8); j && j.say("Oh, I've gone all wobbly, darling. Quick!", 6); g.hud.toast(`🚨 NAN'S AT MELTDOWN! Get her ${aName(this.want)} in ${T.meltdown} seconds!`, 4); } }
@@ -943,7 +980,7 @@ export class Hangry {
   // door it's behind. Whoever's stopped you, it's still there to see. Not once you've got it: then it's Nan you're looking for
   shine(dt, got, G, kind) {
     const g = this.g, L = this.wants, main = got ? null : this.nearestWanted(), eye = g.player.head; let door = null;
-    if ((this.wantsT -= dt) <= 0 || this.wantsOf !== this.want) { this.wantsT = 0.3; this.wantsOf = this.want; L.length = 0; for (const it of g.items.items) if (it.type === this.want && !it.dead && !it.heldBy && it !== main && L.length < 11 && itemReachable(g.room, it)) L.push(it); }
+    if (this.mum) { L.length = 0; this.wantsOf = null; } else if ((this.wantsT -= dt) <= 0 || this.wantsOf !== this.want) { this.wantsT = 0.3; this.wantsOf = this.want; L.length = 0; for (const it of g.items.items) if (it.type === this.want && !it.dead && !it.heldBy && it !== main && L.length < 11 && itemReachable(g.room, it)) L.push(it); }
     let n = 0; for (let i = 0; i < L.length; i++) { const it = L[i]; if (it.dead || it.heldBy || it === main || it.type !== this.want) continue; L[n++] = it; } L.length = n; const all = this.shown || (this.shown = []); all.length = 0; if (!got) { if (main) all.push(main); for (const it of L) all.push(it); }
     for (const it of all) { const e = this.itemPlace(it).door; it.nhShelf = !!e; it.nhShut = !!e && !e.d.isOpen; if (it === main) door = e; }
     if ((this.wallT = (this.wallT || 0) - dt) <= 0) { this.wallT = 0.25; for (const it of all) it.nhWall = this.ways.walled(eye.x, eye.z, it.pos.x, it.pos.z); }
@@ -963,12 +1000,13 @@ export class Hangry {
       D.line = G.shut && far ? 'Open this door' : dw.line; D.lift = dz.id === 'teddy' ? 1.05 : 0.5; D.title = dw.line; if (!far) { D.way = null; D.door = null; if (c) { D.goal = null; D.beside = c.headPos(this._bs || (this._bs = new THREE.Vector3())); } } else if (c && !D.door) D.beside = c.headPos(this._bs || (this._bs = new THREE.Vector3())); }
     else if (kind === 'nan') { D.name = 'Nan'; D.pic = 'joan'; D.url = faceURL('joan'); D.line = G.shut ? 'Open this door' : G.dist < 2.6 ? 'Hold it to her mouth' : 'This way'; D.lift = 0.02; if (!D.door && j) { D.beside = goal; } D.title = 'Give it to Nan'; }
     else if (goal) { D.name = cap(nm(w)); D.pic = NO_PIC.has(w) ? null : 'food_' + w; D.url = `./assets/food/${w}.webp`; D.emoji = NO_PIC.has(w) ? EMOJI[w] || '' : ''; D.where = this.tgtWhere ? cap(this.tgtWhere.split(' · ')[0].toLowerCase()) : ''; D.line = edible && !wantedHeld ? 'Not that one!' : G.shut ? 'Open this door' : D.door ? 'This way' : tgtDoor && !tgtDoor.d.isOpen ? 'In here: open it' : G.dist < 1.5 ? 'Pick it up' : 'Over here'; }
+    else if (this.mum) { D.name = ''; D.title = 'Test room'; D.where = 'Y: the test board'; }
     else { D.name = ''; D.title = `Find ${aName(w)}`; D.where = 'Have a look round'; }
     if (this.said !== st && this.said != null && st > this.said && st >= 2) vr.say(st === 3 ? `Quick! Nan needs ${aName(w)} now` : "Nan's getting hangry", 3); this.said = st;
     vr.hangry(dt, D);
   }
   end(won) {
-    if (this.ended) return; const g = this.g, j = this.joan, time = this.clock; this.endedAt = time;
+    if (this.ended || this.g.test) return; const g = this.g, j = this.joan, time = this.clock; this.endedAt = time;
     if (this.dz) { const d = this.dz; this.dz = null; d.cleanup(); }
     this.ended = true; this.ui.gps(null, '', '', '', ''); this.ui.action(null); this.ui.banner(null);
     let best = null; const key = 'xm_nh_best_' + (g.room.placeId || 'house');
