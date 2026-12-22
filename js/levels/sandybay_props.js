@@ -145,6 +145,7 @@ export async function xmasTree(k, x, z, { h = 2.05, R = 0.68, rnd = Math.random,
   // (the branches, tinsel and baubles shiver when someone brushes past: wind.js, the tree's own nudge. Indoors, so the
   // breeze only reaches it through an open door)
   const wt0 = WIND_TAG.cur; WIND_TAG.cur = { tree: true, indoor: !outdoor, sway: 0.006, flutter: 0.0025, base: y0 + 0.4, h };
+  const surf = (f, a, out = 1) => { const r = R * (1 - f * 0.88) * 0.92 * out; return [x + Math.cos(a) * r, y0 + 0.42 + f * (h - 0.62) - 0.02, z + Math.sin(a) * r]; };
   try { for (let t = 0; t < tiers; t++) { await step();
     const f = t / (tiers - 1), yb = y0 + 0.42 + f * (h - 0.62), r = R * (1 - f * 0.88), th = 0.42 - f * 0.12;
     const g = new THREE.ConeGeometry(r, th, 16, 2, true), p = g.attributes.position;
@@ -158,7 +159,7 @@ export async function xmasTree(k, x, z, { h = 2.05, R = 0.68, rnd = Math.random,
   k.blockers.push({ x0: x - R * 0.8, x1: x + R * 0.8, z0: z - R * 0.8, z1: z + R * 0.8, y1: h });
   // baubles, tinsel, lights, the star
   const BAUB = [0xc8102e, 0xd4af37, 0xc0c8d0, 0x1e4ea8, 0xc8102e, 0x8a1aa0];
-  await step(); const surf = (f, a, out = 1) => { const r = R * (1 - f * 0.88) * 0.92 * out; return [x + Math.cos(a) * r, y0 + 0.42 + f * (h - 0.62) - 0.02, z + Math.sin(a) * r]; };
+  await step();
   for (let i = 0; i < 34; i++) { const f = rnd() * 0.85, a = rnd() * Math.PI * 2, [bx, by, bz] = surf(f, a), br = 0.035 + rnd() * 0.02; k.parts.push(part(sph(br, 8, 6), BAUB[i % BAUB.length], [bx, by, bz])); k.parts.push(part(cyl(0.008, 0.008, 0.015, 5), 0xd4af37, [bx, by + br, bz])); }
   await step(); for (let s = 0; s < 2; s++) for (let i = 0; i < 60; i++) {                                         // two spirals of gold tinsel
     const f = i / 60 * 0.9, a = f * 14 + s * Math.PI, [tx, ty, tz] = surf(f, a, 1.02);
