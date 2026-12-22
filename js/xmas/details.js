@@ -10,7 +10,8 @@
 // which and why). Things that never move are merged into a few meshes (by material, in 8 m patches); printed things share
 // one atlas texture; the moving ones are their own small meshes and only update while you're near enough to see them.
 import * as THREE from 'three';
-import { SurfaceMap, levelMeshes, Atlas, Statics, Taps, Builder, rng } from './details_core.js';
+import { getData, keepData, ver } from '../piccache.js';
+import { SurfaceMap, levelMeshes, printOf, Atlas, Statics, Taps, Builder, rng } from './details_core.js';
 import { Puffs } from './details_fx.js';
 import { snd, loop, westminster, westminsterQ, carriageChime, churchBells, tvBabble } from './details_sound.js';
 import { build25 } from './details_25.js';
@@ -54,10 +55,16 @@ export function initDetails(game) {
   for (const l of room.loose || []) skip.add(l.mesh);
   // everything from here is done a little at a time, a few milliseconds a frame, once the game's running (so loading's no
   // slower): the surface map first, then each detail in turn (XM.details.finish() does the lot at once, for the tests)
-  const jobs = D.jobs = [];
+  const jobs = D.jobs = [], finds = {}, WAIT = {}; let more = false;
+  D.kept = (name, make) => { if (!(name in finds)) { finds[name] = make(); more = true; } return finds[name]; };
   jobs.push(function* () {
-    const meshes = levelMeshes(scene, skip);
-    D.map = new SurfaceMap(room, R, 0.05); yield* D.map.steps(meshes);
+    // (the map, and what's found by looking over the whole of it, are kept on the device for next time, by exactly how the level is,
+    //  and by the files that work them out: they're nearly half the work, and come out the same every time)
+    const meshes = levelMeshes(scene, skip), key = 'fin|map ' + D.place + '|' + printOf(meshes) + '|' + ver('js/xmas/details_core.js', 'js/xmas/details_find.js', `js/levels/${D.place}.js`); yield 1;
+    let got; getData(key).then(r => { got = r || null; }, () => { got = null; }); while (got === undefined && !D.now) yield WAIT;
+    D.map = new SurfaceMap(room, R, 0.05, got && got.map && got.map.floor); yield 1;
+    const back = !!(got && got.map && D.map.putBack(got.map)); if (back) Object.assign(finds, got.finds); else { yield* D.map.steps(meshes); more = true; }
+    D.keepMap = () => { if (more) keepData(key, 'fin|map ' + D.place, { map: D.map.toKeep(), finds }); more = false; };
     const bb = new THREE.Box3();
     for (const l of room.loose || []) { bb.setFromObject(l.mesh); bb.expandByScalar(0.03); D.map.markBox(bb, true); }      // (the pickups: nothing's put in, on or under them)
     for (const s of [...(room.spawns || []), ...((room.fixedSpawns || []).map(f => f.pos))]) if (s) D.map.mark(s.x, s.z, 0.2, 0.2);
@@ -68,30 +75,30 @@ export function initDetails(game) {
       for (let z = Math.min(q.z0, q.z1); z <= Math.max(q.z0, q.z1) + 0.025; z += D.map.cell) for (let x = Math.min(q.x0, q.x1); x <= Math.max(q.x0, q.x1) + 0.025; x += D.map.cell) { const i = D.map.idx(x, z); if (i >= 0) D.map.used[i] = 2; } }
     for (const s of game.seats ? game.seats.list : (room.seats || [])) D.map.mark(s.x, s.z, 0.95, 0.95);      // (the seat and the arms either side)
     for (const d of room.doors || []) { if (!d.group) continue; d.group.updateWorldMatrix(true, false); const h = new THREE.Vector3().setFromMatrixPosition(d.group.matrixWorld); if ((d.h || 1) > 1.6) { const r = (d.w || 0.8) * 2.1; D.map.mark(h.x, h.z, r, r); } else { const r = (d.w || 0.5) * 1.3; D.map.cells(h.x, h.z, r, r, 0, (i) => { if (D.map.isFloor(i)) D.map.used[i] = 1; }); } }      // (a room door's swing; a cupboard's only on the floor in front of it)
-    yield 1; yield* D.map.bedSteps(); yield 1;
+    yield 1; if (!back) yield* D.map.bedSteps(); yield 1;
     if (room.dogBed) D.map.mark(room.dogBed.x, room.dogBed.z, 0.9, 0.9);
     D.mapMs = performance.now() - t0;
     // the details: each module queues its own (one that fails doesn't stop the rest)
     const run = (id, name, fn) => { if (OWNER_OFF.has(id)) return; jobs.push(() => { const t1 = performance.now(); D.lastPos = null; D.cur = id; try { const r = fn(); if (D.lastPos) D.where[id] = D.lastPos; D.note(id, name, r === true || r === undefined, typeof r === 'string' ? r : 'could not be placed'); } catch (e) { console.warn('detail ' + id, e); D.note(id, name, false, e.message); } D.times[id] = Math.round(performance.now() - t1); }); };
     D.times = {}; D.where = {};
     for (const [name, fn] of MODULES) { yield 1; try { fn(D, run); } catch (e) { console.warn('details ' + name, e); D.skipped.push(name + ': ' + e.message); } }
-    jobs.push(function* () { yield* D.statics.steps(); D.atlas.finish(); D.buildMs = performance.now() - t0; D.done = true; });
+    jobs.push(function* () { yield* D.statics.steps(); D.atlas.finish(); D.keepMap(); D.buildMs = performance.now() - t0; D.done = true; });
   });
   D.atlas = new Atlas(2048); D.statics = new Statics(scene, D.atlas); D.taps = new Taps(room);
   D.puffs = new Puffs(scene, 520, false); D.motes = new Puffs(scene, 160, true);
   D.wind = { x: 0.35, z: -0.15 };
-  let cur = null;
+  let cur = null, most = 0;
   D.workMs = 0;
   const work = (budget) => { const st = performance.now(), end = st + budget; try { return work2(end); } finally { D.workMs += performance.now() - st; } };
   const work2 = (end) => {
     while (performance.now() < end) {
-      if (!cur) { const j = jobs.shift(); if (!j) return false; const r = j(); cur = r && typeof r.next === 'function' ? r : null; continue; }
-      const { done } = cur.next(); if (done) cur = null; }
+      most = Math.max(most, jobs.length); if (!cur) { const j = jobs.shift(); if (!j) return false; const r = j(); cur = r && typeof r.next === 'function' ? r : null; continue; }
+      const { done, value } = cur.next(); if (done) cur = null; else if (value === WAIT) return true; }      // (waiting for something to be read: nothing more to do in this slice)
     return true; };
   let chk = 0;
   const api = {
-    D, get skipped() { return D.skipped; }, get placed() { return D.placed; }, get ready() { return !!D.done; },
-    finish() { while (work(1e6)) {} },
+    D, get skipped() { return D.skipped; }, get placed() { return D.placed; }, get ready() { return !!D.done; }, get done() { return D.done ? 1 : most ? 1 - jobs.length / most : 0; },
+    finish() { D.now = true; while (work(1e6)) {} },
     // built on the loading screen (main.js): a slice of work, then a frame for the loading screen, until it's all done.
     // progress(k) is told how far through it is (0..1, by the jobs left)
     async buildAsync(slice = 28, pause = () => new Promise(r => setTimeout(r, 0)), progress = null) {

@@ -3,6 +3,7 @@
 // for things that need real joints and contacts.
 import * as CANNON from 'cannon-es';
 import { ROOM } from './config.js';
+import { quicker } from './physfast.js';      // (the same sums, with none of the ones that can't matter)
 
 // Collision groups. Each character gets its own bit (so different characters
 // collide with each other, but a character's own limbs don't jam together).
@@ -26,6 +27,7 @@ export function createPhysics(room) {
   world.defaultContactMaterial.restitution = 0.05;
   world.defaultContactMaterial.contactEquationStiffness = 1e7;
   world.defaultContactMaterial.contactEquationRelaxation = 4;
+  quicker(world);
 
   const addStatic = (shape, x, y, z, quat = null, lazy = false) => {
     const b = new CANNON.Body({ mass: 0, type: CANNON.Body.STATIC, collisionFilterGroup: GROUP.STATIC, collisionFilterMask: GROUP.RAGDOLL | GROUP.CHARS });

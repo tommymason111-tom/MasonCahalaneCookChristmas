@@ -912,6 +912,7 @@ export class Ragdoll {
     // are), and simply put back the next time. Anything those steps make that can't be kept as plain numbers: it's not kept,
     // and done afresh each time as before
     const FK = SK.key ? 'fin|' + SK.key + '|' + ver('js/ragdoll.js', 'js/xmas/family.js', 'js/xmas/fingermarks.js', 'js/squad.js', 'js/quality.js', 'js/rig.js', 'js/segment.js', 'js/skirt.js', 'js/famtex.js', 'js/legs.js') + (NO_RIG ? '|norig' : '') + (this.shoulderOf ? '|' + ver('js/shoulders.js', 'js/xmas/shoulders/' + this.shoulderOf + '.js') + (NO_SHOULDERS ? 'off' : '') : '') : null, FIN = FK ? await getData(FK) : null;
+    this.finKey = FK;      // (which finished skin this is: what's worked out about their hands later is kept by it too, xmas/habits.js)
     let sk = null;
     if (FIN) try { geo = finGeo(FIN); for (const k in FIN.state) this[k] = thaw(FIN.state[k]); sk = { skinIndex: FIN.si, skinWeight: FIN.sw }; this.finCached = true; } catch (e) { sk = null; }
     if (!sk) {
