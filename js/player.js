@@ -152,6 +152,8 @@ export class Player {
   // dir: horizontal direction you get pushed in. lie: seconds on the floor.
   knockDown(dir, lie = 2.0) {
     if (this.knock || this.throwAnim) return;
+    // (in the headset your view's never tipped over: it goes dark a moment, and you're stuck where you are till you're "up")
+    if (this.comfort && this.renderer.xr.isPresenting) { this.comfort.blink(null, { out: 0.1, hold: 0.45, back: 0.5 }); this.fx.frozen = Math.max(this.fx.frozen || 0, 0.8 + lie * 0.5); return; }
     this.rig.updateMatrixWorld(true);
     this.camera.getWorldPosition(_v);
     const d = new THREE.Vector3(dir.x, 0, dir.z);
@@ -303,7 +305,7 @@ export class Player {
     const xr = this.renderer.xr.isPresenting;
     // how far down: on a screen your eye is at 1.6 m, so down to the seat plus a sitting eye height. In a headset your
     // real head height counts (if you've really sat down, it barely moves; stood up, you go down to the seat)
-    const eyeLocal = xr ? this.camera.position.y * this.scale : (this.eyeH ?? 1.6);
+    const eyeLocal = xr ? this.camera.position.y * this.scale + (this.comfort ? this.comfort.lift : 0) : (this.eyeH ?? 1.6);
     const drop = Math.max(0, eyeLocal - (seat.h + (xr ? 0.74 : SIT_EYE)));
     this.seat = seat;
     this.seatAnim = { t: 0, dur: 0.5, x0: _v.x, z0: _v.z, x1: seat.x, z1: seat.z, y0: this.sitY || 0, y1: drop };
@@ -519,10 +521,11 @@ export class Player {
     }
     if (this.seat && (Math.abs(mx) > 0.5 || Math.abs(mz) > 0.5)) this.standUp();
     if (this.seat || this.seatAnim) { mx = 0; mz = 0; }
+    const F = this.comfort && this.comfort.F; this.went = 0;      // (how you like to walk in the headset: xmas/vrcomfort.js)
     if (Math.abs(mx) > 0.15 || Math.abs(mz) > 0.15) {
       _v.set(this.fwd.x, 0, this.fwd.z).normalize();
       _v2.crossVectors(_v, UP);       // right
-      const sp = TUNING.moveSpeed * dt * mul * (this.speedMul || 1) * (this.puSpeed || 1) * (this.sprint ? 2.1 : 1) * (this.ghost ? 1.25 : 1);
+      const sp = TUNING.moveSpeed * dt * mul * (this.speedMul || 1) * (this.puSpeed || 1) * (this.sprint ? (F ? F.run : 2.1) : 1) * (this.ghost ? 1.25 : 1) * (F ? F.speed : 1); this.went = Math.min(1, Math.hypot(mx, mz));
       this.rig.position.addScaledVector(_v, -mz * sp).addScaledVector(_v2, mx * sp);
     }
     if (this.snapReady && Math.abs(turn) > 0.7) {
@@ -775,7 +778,11 @@ export class Player {
   }
 
   // Turn Ronnie round to face someone (an attacker): a quick eased turn of the whole view, in VR or on a phone
-  faceToward(x, z, dur = 0.45) { this.faceGoal = { x, z, t: 0, dur }; }
+  faceToward(x, z, dur = 0.45) {
+    if (!(this.comfort && this.renderer.xr.isPresenting)) { this.faceGoal = { x, z, t: 0, dur }; return; }
+    const off = () => { let d = Math.atan2(-(x - this.head.x), -(z - this.head.z)) - Math.atan2(-this.fwd.x, -this.fwd.z); return Math.atan2(Math.sin(d), Math.cos(d)); };      // (in the headset: turned while it's dark, and only if they're well out of view)
+    if (Math.abs(off()) > 0.7) this.comfort.blink(() => this.rotateAroundHead(off()));
+  }
   updateFace(dt) {
     const f = this.faceGoal; if (!f) return;
     f.t += dt;

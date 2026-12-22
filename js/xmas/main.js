@@ -40,6 +40,7 @@ import * as famtex from '../famtex.js';      // (phones and headsets: the family
 import * as blackbox from './blackbox.js';      // (where it had got to, if it ever closes by itself)
 import { step, setPace, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
 import { sweep as clearChip, partsOf, onChip } from './ledger.js';
+import { Comfort } from './vrcomfort.js';
 import { Waiting, standAt } from './vrwait.js';      // (the headset: Nan's hallway round you while a house is got ready)
 import * as piccache from '../piccache.js';      // (FASTER LOADING: the slow-to-paint pictures (floors, the family photos) kept on the device)
 
@@ -79,7 +80,7 @@ await breathe();
 
 // ---------------- the page: one renderer, one loop, one headset session ----------------
 // (a house is made by buildWorld() below, and can be cleared away and another made without the page loading again: switchTo())
-const APP_API = { switchTo: (p) => switchTo(p), get busy() { return APP.busy; }, get waiting() { return waiting(); }, get hall() { return APP.wait; }, get pick() { return APP.pick; }, times: () => APP.times, pause: (on) => APP.world && APP.world.setPaused(on), onChip, setPiece: (f) => hallNow().setPiece(f), readout: (on) => readout(on) };
+const APP_API = { switchTo: (p) => switchTo(p), get busy() { return APP.busy; }, get waiting() { return waiting(); }, get hall() { return APP.wait; }, get pick() { return APP.pick; }, times: () => APP.times, pause: (on) => APP.world && APP.world.setPaused(on), onChip, setPiece: (f) => hallNow().setPiece(f), readout: (on) => readout(on), takeMeBack: () => APP.world && APP.world.takeMeBack(), get comfort() { return APP.comfort; } };
 const APP = { pick: allowed(PICK), world: null, busy: false, session: null, wait: null, touch: null, cb: {}, away: false, lost: false, times: [] };
 const renderer = new THREE.WebGLRenderer({ antialias: quality.antialias(), powerPreference: 'high-performance' });
 renderer.setPixelRatio(quality.pixelRatio());
@@ -172,6 +173,7 @@ player.rig.rotation.y = room.start.yaw;
 // Jimmy 1.88 -> 1.77), standing on the floor where you start (a raised floor counts)
 const EYE = ((FAMILY[ME] && ((FAMILY[ME].modelBody && FAMILY[ME].modelBody.h) || FAMILY[ME].h)) || 1.68) - 0.11;
 player.eyeH = EYE; player.head.set(room.start.x, (room.floorAt ? room.floorAt(room.start.x, room.start.z) || 0 : 0) + EYE, room.start.z);
+player.comfort = comfortNow();      // (the headset: how you walk, sat down or stood up, nothing swinging your view: vrcomfort.js)
 try { player.headBob = localStorage.getItem('xm_headbob') !== '0'; } catch (e) {}      // (HEAD BOB, in the pause menu: on unless turned off)
 { const f0 = room.floorAt ? room.floorAt(room.start.x, room.start.z) || 0 : 0; player.rig.position.y = f0; player.floorY = f0; }
 const items = new ItemManager(scene, room);
@@ -595,7 +597,8 @@ function restartInPlace() {
   // you: back at the door, nothing in your hands
   player.flatDrop && player.flatDrop(); if (carrier && carrier.who) carrier.drop(); if (loose && loose.held) loose.drop(); if (player.seated) player.standUp();
   player.knock = null; player.throwAnim = null; player.clearEffects && player.clearEffects();
-  { const f0 = room.floorAt ? room.floorAt(room.start.x, room.start.z) || 0 : 0; player.rig.position.set(room.start.x, f0, room.start.z); player.floorY = f0; } player.rig.rotation.set(0, room.start.yaw, 0); player.flatYaw = 0; player.flatPitch = -0.22; player.sitY = 0;
+  { const f0 = room.floorAt ? room.floorAt(room.start.x, room.start.z) || 0 : 0; player.rig.position.set(room.start.x, f0, room.start.z); player.floorY = f0; } player.rig.rotation.set(0, room.start.yaw, 0); player.flatYaw = 0; player.flatPitch = -0.22; player.sitY = 0; player.seat = player.seatAnim = null;
+  if (renderer.xr.isPresenting) { player.sprint = false; W.place = () => { W.place = null; putAt({ x: room.start.x, z: room.start.z, yaw: room.start.yaw }); }; }      // (in the headset: at the next picture)
   // the food: all put out fresh
   for (const it of items.items.slice()) if (!it.heldBy) items.remove(it); items.respawnQueue.length = 0; spreadFood();
   // everyone: on their feet, back about the house
@@ -729,6 +732,7 @@ function frame(simDt) {
   carols.update();
   const xr = renderer.xr.isPresenting;
   if (xr && vrFirst) { vrFirst = false; PM('vr-frame'); }
+  if (xr) comfortTick(simDt == null ? Math.min(0.05, dt) : dt);
   if (xr && W.place) W.place();      // (just come in: stood on the start spot, facing the right way)
   look.setEnabled(quality.postOn());
   // (paused: nothing moves. In a headset you can still look round and see your hands: the picture always follows your head)
@@ -877,12 +881,27 @@ let been = null, vrFirst = false;
 function toVR() {
   if (player.flatMode) { player.flatDrop(); player.flatMode = false; if (player.flatGrip) player.flatGrip.visible = false; touch.show(false); }
   if (paused) setPaused(false); hold(false); hud.show(true); player.takeHands(); vrFirst = true;
-  W.place = () => { W.place = null; const at = been || { x: room.start.x, z: room.start.z, yaw: room.start.yaw }; been = null;
-    const f0 = room.floorAt ? room.floorAt(at.x, at.z) || 0 : 0; standAt(renderer, player.rig, at.x, f0 - (player.sitY || 0), at.z, at.yaw); player.floorY = f0;
-    const c = renderer.xr.getCamera(); camera.position.copy(c.position); camera.quaternion.copy(c.quaternion); player.rig.updateMatrixWorld(true); camera.getWorldPosition(player.head); _lastHead.copy(player.head);
-    player.resetHandHistory && player.resetHandHistory(); clock.getDelta(); startMode(); };
+  APP.comfort.wear(camera);
+  W.place = () => { W.place = null; const at = been || { x: room.start.x, z: room.start.z, yaw: room.start.yaw }; been = null; putAt(at); W.stood = true; clock.getDelta(); startMode(); };
 }
-function outOfVR() { if (mode && mode.started) been = { x: player.head.x, z: player.head.z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }; hold(false); }
+// (your real head, wherever it is over your own floor, put at a spot in the house, facing a way, at a stood-up height)
+function putAt(at) {
+  const f0 = room.floorAt ? room.floorAt(at.x, at.z) || 0 : 0, c = renderer.xr.getCamera(); APP.comfort.measure(c.position.y);
+  standAt(renderer, player.rig, at.x, f0 - (player.sitY || 0) + APP.comfort.lift, at.z, at.yaw); player.floorY = f0;
+  camera.position.copy(c.position); camera.quaternion.copy(c.quaternion); player.rig.updateMatrixWorld(true); camera.getWorldPosition(player.head); camera.getWorldDirection(player.fwd); _lastHead.copy(player.head);
+  player.resetHandHistory && player.resetHandHistory();
+}
+// TAKE ME BACK: stuck, or lost? Back to where you came in (or the throwing line), out of any seat, while it's dark for a moment
+function takeMeBack() {
+  APP.comfort.blink(() => { const s = player.seat; if (s || player.sitY) { player.seat = player.seatAnim = null; player.sitY = 0; if (s && player.onStand) player.onStand(s); }
+    player.sprint = false; if (!renderer.xr.isPresenting) return; putAt({ x: room.start.x, z: room.start.z, yaw: room.start.yaw }); if (mode && mode.toStart) mode.toStart(true); });
+}
+// (the headset's own "recentre" button moved the middle of your room: you stay just where you were in the house)
+function recentred() { if (!W.place && W.stood) { const at = { x: player.head.x, z: player.head.z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }; W.place = () => { W.place = null; putAt(at); }; } }
+// (sat or stood, changed in the menu, or someone else has the headset on: measured again)
+function heightAgain() { if (!renderer.xr.isPresenting) return; APP.comfort.blink(() => { const was = APP.comfort.lift; player.rig.position.y += APP.comfort.measure(renderer.xr.getCamera().position.y) - was; player.resetHandHistory(); }); }
+function comfortTick(dt) { const C = APP.comfort; C.update(dt, paused || held ? 0 : player.went || 0); if (!paused && !held && !W.place && C.stood(renderer.xr.getCamera().position.y, dt)) heightAgain(); }
+function outOfVR() { player.rig.position.y -= APP.comfort.lift; APP.comfort.lift = 0; APP.comfort.takeOff(); if (W.stood && !W.place) been = { x: player.head.x, z: player.head.z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }; hold(false); }
 // the headset's come off for a moment (or its own menu's up): everything stops just as it is, and carries on when it's back
 let held = false;
 function hold(on) { if (held === on) return; held = on; if (!on) { clock.getDelta(); player.syncHands(); } }
@@ -897,13 +916,13 @@ async function dispose() {
   tidy('hands', () => { if (carrier && carrier.who) carrier.drop(); if (loose && loose.held) loose.drop(); });
   tidy('game', () => mode && mode.dispose && mode.dispose());
   tidy('people', () => { for (const c of cast.splice(0)) tidy(c.id, () => c.dispose()); });
-  tidy('loose', () => loose && loose.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());
+  tidy('comfort', () => { if (APP.comfort.on === camera) APP.comfort.takeOff(); }); tidy('loose', () => loose && loose.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());
   tidy('physics', () => { const w = physics.world; for (const c of w.constraints.slice()) w.removeConstraint(c); for (const b of w.bodies.slice()) w.removeBody(b); });
   quality.detach(); nextHouse();
   Character.ALL.clear(); Character.sayGate = null; Character.hearers = null; Gait.eye = null; FLOOR.at = null; window.__onSnd = null; look.rich = null;
   scene.onBeforeRender = () => {}; scene.clear(); stage.clear();
 }
-return { SEL, toast: (t, s) => hud.toast(t, s), scene, camera, player, frame, fit: fitCamera, startFlat, toVR, outOfVR, hold, peopleIn, ready, inAt, setPaused, isPaused: () => paused, dispose, W };
+return { takeMeBack, recentred, heightAgain, SEL, toast: (t, s) => hud.toast(t, s), scene, camera, player, frame, fit: fitCamera, startFlat, toVR, outOfVR, hold, peopleIn, ready, inAt, setPaused, isPaused: () => paused, dispose, W };
 }
 
 // ================================================================ THE PAGE AND THE HEADSET
@@ -936,13 +955,14 @@ async function switchTo(pick = {}, { fresh = false } = {}) {
 // (everything the old house had on the graphics chip: all but the hallway, your hands, the page's own things and the family's pictures)
 async function clearHouse(hall) {
   const keep = new Set(); if (hall) { partsOf(hall.scene, keep); keep.add(hall.env); keep.add(hall.env.texture); }
-  for (const o of xrThings()) partsOf(o, keep); partsOf(look.quad, keep); for (const m of Object.values(look.m)) partsOf(m, keep);
+  for (const o of xrThings()) partsOf(o, keep); if (APP.comfort) for (const o of APP.comfort.parts) partsOf(o, keep); partsOf(look.quad, keep); for (const m of Object.values(look.m)) partsOf(m, keep);
   const rt = renderer.getRenderTarget(); if (rt) { keep.add(rt); for (const t of [rt.texture, rt.depthTexture]) if (t) keep.add(t); }
   for (const id of FAMILY_IDS) { const g = await Promise.race([fetchModel(FAMILY[id].model).catch(() => null), sleep(0).then(() => null)]); for (const t of g ? [g.__skin && g.__skin.map, g.__skin && g.__skin.alphaMap, g.__normal] : []) if (t) keep.add(t); }
   const n = await clearChip(renderer, keep, step); renderer.renderLists.dispose(); return n;
 }
 const sayWait = (p) => (p.place === 'tewkes' ? "Off to Nan's old house…" : 'Off to Sandy Bay…');
-const hallNow = () => APP.wait || (APP.wait = new Waiting(renderer));
+const hallNow = () => APP.wait || (APP.wait = new Waiting(renderer, comfortNow()));
+function comfortNow() { return APP.comfort || (APP.comfort = new Comfort(renderer)); }
 const showReady = () => { document.getElementById('ready-screen').hidden = false; };
 
 // ---------------- VR ----------------
@@ -968,6 +988,7 @@ async function startSession() {
   // each one a fifth less time, and whenever one's late it's shown twice: 45 a second)
   try { const hz = session.supportedFrameRates; if (session.updateTargetFrameRate && hz && [...hz].includes(72)) session.updateTargetFrameRate(72).catch(() => {}); } catch (e) {}
 }
+renderer.xr.addEventListener('sessionstart', () => { try { renderer.xr.getReferenceSpace().addEventListener('reset', () => { if (APP.wait && APP.wait.on) APP.wait.place = true; if (APP.world) APP.world.recentred(); }); } catch (e) {} });
 (async () => {
   if (!('xr' in navigator)) return;
   const ok = await navigator.xr.isSessionSupported('immersive-vr').catch(() => false);

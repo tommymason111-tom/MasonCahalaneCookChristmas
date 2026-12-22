@@ -28,8 +28,8 @@ function plainCard(hall, group) {
 }
 
 export class Waiting {
-  constructor(renderer) {
-    this.r = renderer; const pm = new THREE.PMREMGenerator(renderer), sky = roomEnvTex(); this.env = pm.fromEquirectangular(sky); pm.dispose(); sky.dispose();
+  constructor(renderer, comfort = null) {
+    this.r = renderer; this.comfort = comfort; const pm = new THREE.PMREMGenerator(renderer), sky = roomEnvTex(); this.env = pm.fromEquirectangular(sky); pm.dispose(); sky.dispose();
     this.hall = new Hall({ env: this.env.texture }); this.scene = this.hall.scene;
     this.rig = new THREE.Group(); this.cam = new THREE.PerspectiveCamera(70, 1, 0.05, 120); this.cam.position.y = 1.6; this.rig.add(this.cam); this.scene.add(this.rig); this.rig.position.set(YOU.x, 0, YOU.z);
     this.group = new THREE.Group(); this.group.position.set(YOU.x, 0, YOU.z); this.scene.add(this.group);
@@ -43,7 +43,7 @@ export class Waiting {
   at(k) { this.k = Math.max(this.k, Math.min(1, k)); }
   frame() {
     const t = performance.now(), dt = Math.min(0.1, (t - this.last) / 1000); this.last = t; const xr = this.r.xr.isPresenting;
-    if (this.place && xr) { this.place = false; standAt(this.r, this.rig, YOU.x, 0, YOU.z, 0); }
+    const C = this.comfort; if (this.place && xr) { this.place = false; if (C) C.wear(this.cam); standAt(this.r, this.rig, YOU.x, C ? C.measure(this.r.xr.getCamera().position.y) : 0, YOU.z, 0); } if (C && xr) C.update(dt, 0);
     if (!xr) { const a = innerWidth / innerHeight; if (this.cam.aspect !== a) { this.cam.aspect = a; this.cam.updateProjectionMatrix(); } }
     this.hall.update(dt); this.piece.update(dt, this.k, this.words); handsIdle(); this.r.render(this.scene, this.cam);
   }

@@ -173,7 +173,7 @@ export class Fling {
     // everyone straight into the queue beside the run-up (no waiting for them to walk out): in the order they'll go
     this.queue = g.cast.slice().sort(() => Math.random() - 0.5);
     this.queue.forEach((c, i) => this.lineUp(c, i));
-    this.toStart(); this.next();
+    this.toStart(true); this.next();
     g.hud.toast('🚀 GRAB whoever\'s up, SPRINT down the run-up and THROW at the white line! (In VR: grip, run, swing and let go.)', 6);
   }
   // (FASTER LOADING, main.js: the family come in one at a time once you're playing. Whoever arrives joins the back of the queue,
@@ -190,8 +190,9 @@ export class Fling {
     }
   }
   // you: back to the back of the run-up, facing down the lane
-  toStart() {
-    const p = this.g.player, l = this.lane, xr = this.g.renderer.xr.isPresenting;
+  toStart(now) {
+    const p = this.g.player, l = this.lane, xr = this.g.renderer.xr.isPresenting; if (!l) return;
+    if (xr && !now && p.comfort) { p.comfort.blink(() => this.toStart(true)); return; }      // (in the headset: while it's dark for a moment, never dragged down the lawn)
     if (p.seated) p.standUp();
     p.rig.updateMatrixWorld(true); p.camera.getWorldPosition(_v);
     p.rig.position.x += l.origin.x - _v.x; p.rig.position.z += l.origin.z - _v.z;
