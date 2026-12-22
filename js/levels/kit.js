@@ -105,11 +105,11 @@ export class Kit {
   }
   // Two boxes with a face in exactly the same place flicker ("z-fighting": the GPU can't tell which is in front).
   // Find every such pair (same plane, facing the same way, overlapping) and pull the later box's face in by 1.5mm.
-  separateCoplanar() {
+  async separateCoplanar() {
     const L = this.boxRec || [], E = 1e-4, EPS = 0.0015, key = (v) => Math.round(v / E);
     let n = 0;
     for (let a = 0; a < 3; a++) for (const side of ['min', 'max']) {
-      const buckets = new Map();
+      await step(); const buckets = new Map();
       L.forEach((b, i) => { const k = key(b[side][a]); (buckets.get(k) || buckets.set(k, []).get(k)).push(i); });
       for (const ids of buckets.values()) {
         if (ids.length < 2) continue;
@@ -296,17 +296,17 @@ export class Kit {
   async finish({ sky = 0xffe6c4, ground = 0x5a3a22, hemiI = 1.6, sun = 0xffe0b0, sunI = 1.6, sunPos = [5, 9, 4], start, board, startFood, spotCount = 30, name, ambient = 0.55 } = {}) {
     this.flushInstances();
     this.mergeTexBoxes();
-    await step(); this.zfixed = this.separateCoplanar(); await step();
+    await step(); this.zfixed = await this.separateCoplanar(); await step();
     for (const r of this.boxRec || []) r.g = null;      // (only needed to fix the flicker above; kept the shapes alive)
     if (this.pools) this.pools.build(this.scene);
     if (this.halos) this.halos.build(this.scene);
     // merge the furniture in 12m patches (not one mesh for the whole level), so patches out of view aren't drawn
     const cells = new Map(), c = new THREE.Vector3();
-    for (const p of this.parts) { p.computeBoundingBox(); p.boundingBox.getCenter(c); const w = this.splitX != null && c.x < this.splitX, cs = w ? 6 : 12, key = (w ? 'W' : '') + Math.floor(c.x / cs) + ',' + Math.floor(c.z / cs); (cells.get(key) || cells.set(key, []).get(key)).push(p); }
+    let pn = 0; for (const p of this.parts) { if (++pn % 1500 === 0) await step(); p.computeBoundingBox(); p.boundingBox.getCenter(c); const w = this.splitX != null && c.x < this.splitX, cs = w ? 6 : 12, key = (w ? 'W' : '') + Math.floor(c.x / cs) + ',' + Math.floor(c.z / cs); (cells.get(key) || cells.set(key, []).get(key)).push(p); }
     // (bits of plant: merged on their own, with the wind's material and shadow: windyMerge below)
     for (const [key, list] of cells) { cells.set(key, windyMerge(this.scene, list, key)); await step(); }
     for (const list of cells.values()) if (list.length) { this.scene.add(new THREE.Mesh(merge(list), vcLambert)); await step(); }
-    windyFlush(this.scene);
+    await step(); windyFlush(this.scene); await step();
     this.parts = []; cells.clear();      // (merged: the separate pieces would otherwise sit in memory for the whole game)
     const hemi = new THREE.HemisphereLight(sky, ground, hemiI);
     this.scene.add(hemi);

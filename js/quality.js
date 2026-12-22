@@ -484,15 +484,19 @@ function wrapShadows(renderer, scene) {
     } finally { for (const m of _sm) m.geometry = m.userData.rag.qlod.base; }
   };
 }
+const SHADES = new Map();
 // a person's shadow copy: their model with about a third of the triangles (the same points: nothing extra on the chip but an index)
 function makeShadowGeo(rag) {
   const q = rag.qlod; if (!q || q.shadow !== undefined || !SIMP || !q.base.index) return false;
   q.shadow = null;
-  try { const geo = q.base, P = geo.attributes.position, n = P.count, pos = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) { pos[i * 3] = P.getX(i); pos[i * 3 + 1] = P.getY(i); pos[i * 3 + 2] = P.getZ(i); }
-    const src = geo.index.array, idx = src instanceof Uint32Array ? src : new Uint32Array(src), want = Math.max(3, Math.round(idx.length / 3 * 0.33) * 3);
-    const [out] = SIMP.simplify(idx, pos, 3, want, 0.01);
-    if (out.length > idx.length * 0.7) return true;      // (couldn't get it much lighter without changing its outline: the full model it is)
+  try { const geo = q.base, P = geo.attributes.position, n = P.count, len = geo.index.count;
+    // (worked out once for each person's shape: the next house has the same people in it. kept on the device too, like the lighter copies above)
+    const grp = 'shade|' + shapeFp(geo), key = grp + '|' + ver('js/quality.js'); let out = SHADES.get(key) || takeData(key);
+    if (!out) { const pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { pos[i * 3] = P.getX(i); pos[i * 3 + 1] = P.getY(i); pos[i * 3 + 2] = P.getZ(i); }
+      const src = geo.index.array, idx = src instanceof Uint32Array ? src : new Uint32Array(src), want = Math.max(3, Math.round(len / 3 * 0.33) * 3);
+      [out] = SIMP.simplify(idx, pos, 3, want, 0.01); keepData(key, grp, out); }
+    SHADES.set(key, out);
+    if (out.length > len * 0.7) return true;      // (couldn't get it much lighter without changing its outline: the full model it is)
     const g = new THREE.BufferGeometry();
     for (const name of Object.keys(geo.attributes)) g.setAttribute(name, geo.attributes[name]);
     for (const name of Object.keys(geo.morphAttributes)) g.morphAttributes[name] = geo.morphAttributes[name];

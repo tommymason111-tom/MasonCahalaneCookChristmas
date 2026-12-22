@@ -71,5 +71,6 @@ export function keepData(key, group, data) { if (!OFF) put(key, group, { data, g
 export async function getData(key) { try { const db = await open(); if (!db) return null;
   return await new Promise((res) => { try { const rq = db.transaction(STORE, 'readonly').objectStore(STORE).get(key); rq.onsuccess = () => res(rq.result ? rq.result.data || null : null); rq.onerror = () => res(null); } catch (e) { res(null); } });
 } catch (e) { return null; } }
-// pictures unpacked but never asked for this time (another house's, an old one): let go of their memory once loading's done
-export function release() { for (const b of mem.values()) try { b.close && b.close(); } catch (e) {} mem.clear(); }
+// pictures unpacked but never asked for this time (another house's, an old one): let go of their memory once loading's done.
+// (the plain data stays: it's small, and it's the family's shapes, who only come in once the house is up)
+export function release() { for (const [k, b] of [...mem]) if (b.close) { try { b.close(); } catch (e) {} mem.delete(k); } }
