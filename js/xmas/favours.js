@@ -100,16 +100,22 @@ export class FavourKit {
 
 // ---------------------------------------------------------------- what they say
 const SAY = {
-  karen: { ask: ["Someone's walked mud in, and I've only just done that floor! Here, grab the mop.", "Look at these footprints! It's not even my house. Take the mop, love."], ok: ['Look at that. Spotless! Thank you.', 'Lovely. See? You could eat your dinner off that.'] },
-  sophie: { ask: ["Take my picture? It's for the girls' group chat!", 'Quick, get one of me by the decorations! The girls need to see this.'], ok: ['Obsessed. Going straight on the group chat.', 'Oh my God, love it. You should do this for a living.'] },
-  paul: { ask: ["Hold the end of these lights, will you? Two quid, these were. Walk back till they're tight.", 'Grab the other end of these. I can fix them. Walk back a bit.'], ok: ['Would you look at that. Two quid! Told you.', 'Good as new. Why would you ever buy new ones?'] },
-  charli: { ask: ['Pull a cracker with me! I literally never win.', "Come on, pull this with me. I'm on a losing streak."], ok: ['I literally never win. Fine. Here.', 'Okay, that joke was so bad.'] },
-  jimmy: { ask: ["I'm stuck on this boss! Quick, you have a go.", 'The kids at school can\'t beat this one. Can you?'], ok: ['GG! The kids at school will never believe it.', 'You did it! Absolute legend.'] },
-  tommy: { ask: ["Nan's phone's full of pop-ups again. You have a go, I've done it nine times today!", "Helpdesk's closed for Christmas. Swat these, will you?"], ok: ['Ticket closed. Nice work.', 'Legend. Same time tomorrow?'] },
-  michael: { ask: ["Psst. I've still got a few cards to deliver. Do us a favour? Don't tell Nan.", "I'm meant to be retired. Pop these round for me, will you?"], ok: ['First class service, that.', 'Never lost one yet.'] },
-  lisa: { ask: ["Teddy's run off! Take his lead and bring my baby back!", "Where's Teddy gone? Here's his lead, can you fetch him for me?"], ok: ["Oh, my baby! Thank you! Come to Mummy.", "There he is! Who's a naughty boy?"] },
-  joan: { ask: ["I've gone and lost the telly remote, darling. Can you find it for me?", "Have you seen the remote, my love? It was here a minute ago."], ok: ['Oh, you ARE clever. Thank you, darling.', "There it is! You're an angel, sweetheart."] },
+  karen: { ask: ["Someone's walked mud in, and I've only just done that floor! Here, grab the mop.", "Look at these footprints! It's not even my house. Take the mop, love.", "I only sat down for five minutes! Who's had their boots on? Here, mop.", 'Boots off at the door, I said. Give us a hand with this floor?'], ok: ['Look at that. Spotless! Thank you.', 'Lovely. See? You could eat your dinner off that.'] },
+  sophie: { ask: ["Take my picture? It's for the girls' group chat!", 'Quick, get one of me by the decorations! The girls need to see this.', "This outfit can't go to waste. Take my picture?", "One for the girls! And get my good side."], ok: ['Obsessed. Going straight on the group chat.', 'Oh my God, love it. You should do this for a living.'] },
+  paul: { ask: ["Hold the end of these lights, will you? Two quid, these were. Walk back till they're tight.", 'Grab the other end of these. I can fix them. Walk back a bit.', "Nobody's buying new lights while I'm here. Grab that end!", "Bloke at work was chucking these out. Hold that end, will you?"], ok: ['Would you look at that. Two quid! Told you.', 'Good as new. Why would you ever buy new ones?'] },
+  charli: { ask: ['Pull a cracker with me! I literally never win.', "Come on, pull this with me. I'm on a losing streak.", "I've been all round the world and never won a cracker. Pull this!", 'Quick, cracker! Loser wears the hat.'], ok: ['I literally never win. Fine. Here.', 'Okay, that joke was so bad.'] },
+  jimmy: { ask: ["I'm stuck on this boss! Quick, you have a go.", 'The kids at school can\'t beat this one. Can you?', 'My thumbs have gone! Take over, quick!', "One of the kids got past this at lunchtime. I can't. Help!"], ok: ['GG! The kids at school will never believe it.', 'You did it! Absolute legend.'] },
+  tommy: { ask: ["Nan's phone's full of pop-ups again. You have a go, I've done it nine times today!", "Helpdesk's closed for Christmas. Swat these, will you?", "She's said yes to everything again, bless her. Give us a hand?", "I've turned it off and on again. Your go."], ok: ['Ticket closed. Nice work.', 'Legend. Same time tomorrow?'] },
+  michael: { ask: ["Psst. I've still got a few cards to deliver. Do us a favour? Don't tell Nan.", "I'm meant to be retired. Pop these round for me, will you?", 'Last post! Hand these out for me?', 'Once a postie, always a postie. Drop these off for me?'], ok: ['First class service, that.', 'Never lost one yet.'] },
+  lisa: { ask: ["Teddy's run off! Take his lead and bring my baby back!", "Where's Teddy gone? Here's his lead, can you fetch him for me?", "My baby's done a runner! Here, take his lead.", "Teddy's gone off without his mummy. Bring him back for me?"], ok: ["Oh, my baby! Thank you! Come to Mummy.", "There he is! Who's a naughty boy?"] },
+  joan: { ask: [], ok: ['Oh, you ARE clever. Thank you, darling.', "There it is! You're an angel, sweetheart."] },
 };
+// what Nan's put down somewhere. ask, and what to call it
+const LOST = [
+  { item: 'fvremote', icon: '📺', it: 'the remote', how: "She's lost the telly remote", ask: ["I've gone and lost the telly remote, darling. Can you find it for me?", 'Have you seen the remote, my love? It was here a minute ago.'] },
+  { item: 'fvphone', icon: '📱', it: 'her phone', how: "She's put her phone down somewhere", ask: ["I've put my phone down somewhere, darling. Can you find it for me?", "My phone's gone walkies, sweetheart. Have you seen it?"] },
+  { item: 'fvcards', icon: '✉️', it: 'her cards', how: "She's put her Christmas cards down somewhere", ask: ['I had the Christmas cards a minute ago, my love. Can you find them?', "I've gone and put my cards down somewhere, darling. Have a look for me?"] },
+];
 const CARD_SAY = ['Ooh, a card! Is he STILL doing his round?', 'For me? Aw, lovely handwriting.', "A card! Don't worry, I won't tell Nan he's been working.", 'Ooh, thank you! Door to door, that\'s service.'];
 const NEVER = ["Never mind, I'll sort it.", "Don't worry, you're busy. I'll do it.", 'No worries, you look after Nan!'];
 
@@ -118,8 +124,8 @@ const TASK = {
   // KAREN: the prints are on the real floor; the mop goes where you point it, and you rub
   karen: { item: 'fvmop', ask: 'Take the mop', near: 7, btn: '🧽 SCRUB!',
     offer(f, it, G) { it.pos.set(G.x, floorY(f.g.room, G.x, G.z) + 0.02, G.z); it.obj.rotation.set(0, f.c.rag.yaw + 0.3, 0); },
-    start(f) { const g = f.g, room = g.room, me = f.p.head, k = f.c.rag.root, S = f.prints = []; f.F = null; const mx = (me.x + k.x) / 2, mz = (me.z + k.z) / 2, fl = f.floor();
-      for (const gap of [0.5, 0.36, 0.26]) for (let n = 0; n < 70 && S.length < 5; n++) { const a = Math.random() * 6.283, d = rnd(0.2, 1.25), x = mx + Math.sin(a) * d, z = mz + Math.cos(a) * d; if (!f.stand(x, z) || Math.abs(floorY(room, x, z) - fl) > 0.03 || Math.hypot(x - k.x, z - k.z) < 0.34 || S.some(q => Math.hypot(q.x - x, q.z - z) < gap)) continue;
+    start(f) { const g = f.g, room = g.room, me = f.p.head, k = f.c.rag.root, S = f.prints = []; f.F = null; const mx = (me.x + k.x) / 2, mz = (me.z + k.z) / 2, fl = f.floor(), many = pick([3, 4, 5]);
+      for (const gap of [0.5, 0.36, 0.26]) for (let n = 0; n < 70 && S.length < many; n++) { const a = Math.random() * 6.283, d = rnd(0.2, 1.25), x = mx + Math.sin(a) * d, z = mz + Math.cos(a) * d; if (!f.stand(x, z) || Math.abs(floorY(room, x, z) - fl) > 0.03 || Math.hypot(x - k.x, z - k.z) < 0.34 || S.some(q => Math.hypot(q.x - x, q.z - z) < gap)) continue;
         const m = f.kit.prints[S.length]; m.position.set(x, fl + 0.007, z); m.rotation.set(0, Math.random() * 6.283, 0); m.material.opacity = 1; m.scale.setScalar(1); m.visible = true; S.push({ x, z, m, rub: 0 }); }
       if (!S.length) f.win(); else f.g.sfx('splat', S[0].m.position, 0.5); },
     // (the pole runs from the floor, where the controller (or the middle of the screen) points, up through your hand)
@@ -172,19 +178,19 @@ const TASK = {
 
   // JIMMY: mash the triggers and the boss goes down
   jimmy: { item: 'fvpad', ask: 'Take his game', btn: '👊 HIT IT!', away: true,
-    start(f) { f.kit.on(f.kit.padM, f.it, 0.0086); f.hp = 12; f.hitT = 0; f.scrT = 0; TASK.jimmy.screen(f); f.c.say(pick(['Mash it! MASH IT!', 'Keep hitting him!']), 5); },
+    start(f) { f.kit.on(f.kit.padM, f.it, 0.0086); f.boss = pick(['👹', '🐉', '🤖', '👾', '🦖']); f.hp = f.full = pick([9, 11, 13]); f.hitT = 0; f.scrT = 0; TASK.jimmy.screen(f); f.c.say(pick(['Mash it! MASH IT!', 'Keep hitting him!']), 5); },
     place: (f, h, p) => f.up(h, p, 0.42, 0.075),
     screen(f) { f.kit.pad.draw((g, w, h) => { const hit = f.hitT > 0, t = f.t; g.fillStyle = hit ? '#5a1030' : '#141a3a'; g.fillRect(0, 0, w, h); g.fillStyle = '#26305e'; for (let i = 0; i < 6; i++) g.fillRect(i * 60 - (t * 30 % 60), 150, 44, 70); g.fillStyle = '#3a4a8a'; g.fillRect(0, 186, w, 40);
-      g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `${hit ? 92 : 100}px serif`; g.fillText('👹', 222 + (hit ? 10 : 0), 118 + Math.sin(t * 5) * 6); g.font = '58px serif'; g.fillText(f.hp <= 0 ? '🏆' : '🤺', 84 + (hit ? 34 : 0), 150); if (hit) { g.font = '60px serif'; g.fillText('💥', 172, 116); }
-      g.fillStyle = '#000'; g.fillRect(20, 16, w - 40, 26); g.fillStyle = f.hp > 6 ? '#ff4a4a' : '#ffb020'; g.fillRect(24, 20, (w - 48) * clamp(f.hp / 12, 0, 1), 18); if (f.hp <= 0) { g.fillStyle = '#ffe14a'; fit(g, 'YOU WIN!', w / 2, 70, w - 40, 54); } }); },
-    update(f, dt) { if (f.hp > 0) f.hp = Math.min(12, f.hp + dt * 0.3); f.hitT -= dt; if ((f.scrT -= dt) <= 0) { f.scrT = 0.1; TASK.jimmy.screen(f); } if (f.hp <= 0 && (f.wonT -= dt) <= 0) f.win(); },
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `${hit ? 92 : 100}px serif`; g.fillText(f.boss, 222 + (hit ? 10 : 0), 118 + Math.sin(t * 5) * 6); g.font = '58px serif'; g.fillText(f.hp <= 0 ? '🏆' : '🤺', 84 + (hit ? 34 : 0), 150); if (hit) { g.font = '60px serif'; g.fillText('💥', 172, 116); }
+      g.fillStyle = '#000'; g.fillRect(20, 16, w - 40, 26); g.fillStyle = f.hp > f.full / 2 ? '#ff4a4a' : '#ffb020'; g.fillRect(24, 20, (w - 48) * clamp(f.hp / f.full, 0, 1), 18); if (f.hp <= 0) { g.fillStyle = '#ffe14a'; fit(g, 'YOU WIN!', w / 2, 70, w - 40, 54); } }); },
+    update(f, dt) { if (f.hp > 0) f.hp = Math.min(f.full, f.hp + dt * 0.3); f.hitT -= dt; if ((f.scrT -= dt) <= 0) { f.scrT = 0.1; TASK.jimmy.screen(f); } if (f.hp <= 0 && (f.wonT -= dt) <= 0) f.win(); },
     press(f) { if (f.hp <= 0) return; f.hp -= 1; f.hitT = 0.12; f.scrT = 0; f.g.sfx(f.hp > 0 ? pick(['punch', 'bonk']) : 'ko', null, 0.45); f.pulse(0.8, 40); if (f.hp <= 0) { f.wonT = 0.9; f.g.sfx('powerup', null, 0.7); f.hold('nh_cheer'); } },
     tap(f) { TASK.jimmy.press(f); return true; },
     line: (f) => f.hp <= 0 ? 'You did it!' : 'Mash it: beat the boss!', how: (f) => (f.vr ? 'Squeeze the triggers, fast' : 'Tap, tap, tap!') },
 
   // TOMMY: Nan's phone, and its pop-ups come out at you
   tommy: { item: 'fvphone', ask: "Take Nan's phone", btn: '👋 SWAT IT!', away: true,
-    start(f) { const K = f.kit; K.on(K.phoneM, f.it, 0.0062); const up = !f.vr && f.p.camera.aspect < 0.8; f.yaw0 = f.look(); f.ads = K.ads.map((m, i) => { const c = up ? i % 2 : i % 3, r = up ? Math.floor(i / 2) : Math.floor(i / 3); return { m, az: up ? (c - 0.5) * 0.3 : (c - 1) * 0.42 + rnd(-0.05, 0.05), el: up ? 0.2 - r * 0.22 : 0.08 - r * 0.34, r: (up ? 0.66 : 0.72) + (i % 2) * 0.05, s: up ? 0.66 : 1, k: 0, on: true, w: -i * 0.12 }; }); TASK.tommy.screen(f); f.g.sfx('notify', null, 0.7); },
+    start(f) { const K = f.kit; K.on(K.phoneM, f.it, 0.0062); const up = !f.vr && f.p.camera.aspect < 0.8; f.yaw0 = f.look(); f.ads = K.ads.slice().sort(() => Math.random() - 0.5).slice(0, pick([4, 5, 6])).map((m, i) => { const c = up ? i % 2 : i % 3, r = up ? Math.floor(i / 2) : Math.floor(i / 3); return { m, az: up ? (c - 0.5) * 0.3 : (c - 1) * 0.42 + rnd(-0.05, 0.05), el: up ? 0.2 - r * 0.22 : 0.08 - r * 0.34, r: (up ? 0.66 : 0.72) + (i % 2) * 0.05, s: up ? 0.66 : 1, k: 0, on: true, w: -i * 0.12 }; }); TASK.tommy.screen(f); f.g.sfx('notify', null, 0.7); },
     screen(f) { const n = f.ads.filter(a => a.on).length; f.left = n; f.kit.phone.draw((g, w, h) => { g.fillStyle = n ? '#3a1030' : '#0f5a34'; g.fillRect(0, 0, w, h); g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = '64px serif'; g.fillText(n ? '😵' : '😊', w / 2, 110); g.fillStyle = '#fff'; fit(g, n ? `${n} POP-UP${n > 1 ? 'S' : ''}` : 'ALL GONE', w / 2, 200, w - 20, 30); }); },
     place: (f, h, p) => f.up(h, p, 0.42, 0.13, 0.08),
     pos(f, a, out) { const y = f.yaw0 + a.az, c = Math.cos(a.el), e = f.eye(_e); return out.set(e.x + Math.sin(y) * c * a.r, e.y + Math.sin(a.el) * a.r - (f.vr ? 0.06 : 0) + Math.sin(f.t * 1.7 + a.az * 9) * 0.012, e.z + Math.cos(y) * c * a.r); },
@@ -201,7 +207,7 @@ const TASK = {
   // MICHAEL: two cards to hand to whoever's nearest
   michael: { item: 'fvcards', ask: 'Take the cards', btn: '✉️ HAND IT OVER', max: 100, roam: true,
     can(M) { return TASK.michael.people(M).length >= 1; },
-    people(M) { const g = M.g, p = g.player.head; return g.cast.filter(c => c.id !== 'michael' && c.id !== 'joan' && !c.down && c.rag.mode === 'anim' && c.rag.mesh && reachableNear(g.room, c.rag.root.x, c.rag.root.z, 0.9)).sort((a, b) => a.rag.root.distanceTo(p) - b.rag.root.distanceTo(p)).slice(0, 2).reverse(); },
+    people(M) { const g = M.g, p = g.player.head; return g.cast.filter(c => c.id !== 'michael' && c.id !== 'joan' && !c.down && c.rag.mode === 'anim' && c.rag.mesh && reachableNear(g.room, c.rag.root.x, c.rag.root.z, 0.9)).sort((a, b) => a.rag.root.distanceTo(p) - b.rag.root.distanceTo(p)).slice(0, pick([1, 2])).reverse(); },
     start(f) { f.to = TASK.michael.people(f.M); f.i = 0; if (!f.to.length) return f.win(); f.kit.on(f.kit.nameM, f.it, 0.0025); TASK.michael.write(f); },
     write(f) { const n = who(f.to[f.i].id); f.kit.name.draw((g, w, h) => { g.fillStyle = '#fbf6ea'; g.fillRect(0, 0, w, h); g.fillStyle = '#c02a30'; g.fillRect(w - 62, 14, 46, 54); g.fillStyle = '#fff'; g.font = '34px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🎄', w - 39, 42); g.fillStyle = '#20264a'; let px = 74; do { g.font = `italic 700 ${px}px Georgia, serif`; } while (g.measureText(n).width > w - 50 && (px -= 3) > 20); g.fillText(n, w / 2, h * 0.62); }); },
     place: (f, h, p) => f.card(h, p),
@@ -231,7 +237,7 @@ const TASK = {
   // TEDDY: he drops his ball at your feet. You know what to do
   teddy: { self: true, emoji: '🐩', max: 60, bonus: 0.05, loose: true, btn: null,
     can(M) { return !!M.g.teddy && !M.g.teddy.carriedBy; },
-    start(f) { const td = f.g.teddy, p = f.p.head, s = f.clearSpot(1.5, f.M.dzWait > 1.2); if (!s) return false; f.M.puff(td.pos.clone().setY(td.pos.y + 0.25)); td.carriedBy = null; td.x = s.x; td.z = s.z; td.path = null; td.speed = 0; td.yaw = Math.atan2(p.x - s.x, p.z - s.z); td.setMode('nhPlay'); td.face = td.faceV.set(p.x, p.z); f.M.puff(new V3(s.x, floorY(f.g.room, s.x, s.z) + 0.25, s.z)); f.it = f.make('fvball', td.pos); f.stage = 'show'; f.stT = 0; f.throws = 0; f.g.sfx('ph_poof', td.pos, 0.7); f.g.sfx('bark', td.pos, 0.7); return true; },
+    start(f) { const td = f.g.teddy, p = f.p.head, s = f.clearSpot(1.5, f.wide()); if (!s) return false; f.M.puff(td.pos.clone().setY(td.pos.y + 0.25)); td.carriedBy = null; td.x = s.x; td.z = s.z; td.path = null; td.speed = 0; td.yaw = Math.atan2(p.x - s.x, p.z - s.z); td.setMode('nhPlay'); td.face = td.faceV.set(p.x, p.z); f.M.puff(new V3(s.x, floorY(f.g.room, s.x, s.z) + 0.25, s.z)); f.it = f.make('fvball', td.pos); f.stage = 'show'; f.stT = 0; f.throws = 0; f.want = pick([1, 2]); f.g.sfx('ph_poof', td.pos, 0.7); f.g.sfx('bark', td.pos, 0.7); return true; },
     update(f, dt) { const td = f.g.teddy, it = f.it, p = f.p.head, g = f.g; f.stT += dt; if (td.mode !== 'nhPlay') { td.carriedBy = null; td.setMode('nhPlay'); } const go = (s) => { f.stage = s; f.stT = 0; }, held = !!it.heldBy; td.happyT = Math.max(td.happyT || 0, 0.5);
       const mouth = () => { td.mouthPos(_a); it.heldBy = null; it.resting = true; it.vel.set(0, 0, 0); it.pos.copy(_a); it.prev.copy(_a); };
       if (f.stage === 'wait' || f.stage === 'fetch') f.pickUp(it); if (held && f.stage !== 'held') go('held');
@@ -240,7 +246,7 @@ const TASK = {
       else if (f.stage === 'bring') { mouth(); const y = f.look(), w = f.vr ? 0.75 : 1.15, x = p.x + Math.sin(y) * w, z = p.z + Math.cos(y) * w, s = f.stand(x, z) ? { x, z } : { x: p.x, z: p.z }; const d = Math.hypot(td.x - s.x, td.z - s.z), dp = Math.hypot(td.x - p.x, td.z - p.z); if (d > 0.3 && dp > 0.6) td.goTo(s.x, s.z, 2, 0.22); else td.stop(); if (d <= 0.32 || dp <= 0.62 || f.stT > 6) toss(); }
       else if (f.stage === 'wait') { td.stop(); td.face = td.faceV.set(p.x, p.z); if (Math.random() < dt * 0.25) g.sfx('bark', td.pos, 0.35); if (f.stT > 3 && (it.pos.distanceTo(p) > 3.4 || f.stT > 14)) go('fetch'); }
       else if (f.stage === 'held') { td.face = td.faceV.set(p.x, p.z); if (Math.random() < dt * 0.5) g.sfx('bark', td.pos, 0.4); if (!held) { if (it.vel.length() > 1.4) { f.throws++; g.sfx('bark', td.pos, 0.6); td.face = null; go('fetch'); } else go('wait'); } }
-      else if (f.stage === 'fetch') { const d = Math.hypot(td.x - it.pos.x, td.z - it.pos.z); td.goTo(it.pos.x, it.pos.z, 3.4, 0.2); if ((d < 0.42 && it.pos.y - floorY(g.room, it.pos.x, it.pos.z) < 0.4 && f.stT > 0.3) || f.stT > 5) { g.sfx('munch', td.pos, 0.4); mouth(); td.headPos(_b); _b.y += 0.14; td.heart(_b); if (f.throws >= 2) { f.stage = 'done'; f.win(); } else go('bring'); } }
+      else if (f.stage === 'fetch') { const d = Math.hypot(td.x - it.pos.x, td.z - it.pos.z); td.goTo(it.pos.x, it.pos.z, 3.4, 0.2); if ((d < 0.42 && it.pos.y - floorY(g.room, it.pos.x, it.pos.z) < 0.4 && f.stT > 0.3) || f.stT > 5) { g.sfx('munch', td.pos, 0.4); mouth(); td.headPos(_b); _b.y += 0.14; td.heart(_b); if (f.throws >= f.want) { f.stage = 'done'; f.win(); } else go('bring'); } }
       else mouth(); },
     press(f) { if (f.stage === 'wait' && f.p.flatMode) f.take(f.p.flatHolder); },
     tap(f, ray) { if (f.stage === 'wait' && ray.distanceSqToPoint(f.it.pos) < 0.05) { f.take(f.p.flatHolder); return true; } return false; },
@@ -248,21 +254,21 @@ const TASK = {
     target(f) { const td = f.g.teddy; if (f.stage === 'wait') return { x: f.it.pos.x, y: f.it.pos.y + 0.05, z: f.it.pos.z, what: '🐩 His ball', near: 1.6 }; return { x: td.x, y: floorY(f.g.room, td.x, td.z) + 0.3, z: td.z, what: '🐩 Teddy', near: 2.5 }; },
     end(f) { const td = f.g.teddy; if (td && td.mode === 'nhPlay') { td.setMode('follow'); td.happyT = 3; } },
     btnFor: (f) => f.stage === 'wait' ? '🎾 PICK UP THE BALL' : f.stage === 'held' ? '🎾 THROW IT!' : null,
-    line: (f) => f.stage === 'wait' ? 'Pick up his ball' : f.stage === 'held' ? 'Throw it!' : f.stage === 'fetch' ? 'Go on, Teddy!' : "He's brought his ball", how: (f) => f.throws ? 'Once more!' : (f.vr ? 'Point at the ball and pull the trigger' : 'Throw it for him') },
+    line: (f) => f.stage === 'wait' ? 'Pick up his ball' : f.stage === 'held' ? 'Throw it!' : f.stage === 'fetch' ? 'Go on, Teddy!' : "He's brought his ball", how: (f) => f.throws && f.throws < f.want ? 'Once more!' : (f.vr ? 'Point at the ball and pull the trigger' : 'Throw it for him') },
 
   // NAN: the remote's somewhere near her
-  joan: { self: true, max: 80, bonus: 0.06, roam: true, btn: '📺 GIVE IT TO NAN',
+  joan: { self: true, max: 80, bonus: 0.06, roam: true, btn: '🤲 GIVE IT TO NAN',
     // (up out of her seat and right in front of you to ask; back to it once she's got it)
-    start(f) { if (!f.arrive()) return false; const g = f.g, r = f.c.rag.root, room = g.room, me = f.p.head; let L = (room.spawns || []).filter(q => { const d = Math.hypot(q.x - r.x, q.z - r.z); return d > 1.2 && d < 7.5 && (!room.indoors || room.indoors(q.x, q.z) || !room.indoors(r.x, r.z)) && q.y - floorY(room, q.x, q.z) < 1.2 && sensibleSpot(room, q) && Math.abs(floorY(room, q.x, q.z) - floorY(room, r.x, r.z)) < 0.3 && !g.items.items.some(o => !o.dead && o.pos.distanceTo(q) < 0.2) && Math.hypot(q.x - me.x, q.z - me.z) > 1; }); const near = L.filter(q => Math.hypot(q.x - r.x, q.z - r.z) < 4.5); if (near.length) L = near;
+    start(f) { if (!f.arrive()) return false; const lost = f.lost = pick(LOST), g = f.g, r = f.c.rag.root, room = g.room, me = f.p.head; let L = (room.spawns || []).filter(q => { const d = Math.hypot(q.x - r.x, q.z - r.z); return d > 1.2 && d < 7.5 && (!room.indoors || room.indoors(q.x, q.z) || !room.indoors(r.x, r.z)) && q.y - floorY(room, q.x, q.z) < 1.2 && sensibleSpot(room, q) && Math.abs(floorY(room, q.x, q.z) - floorY(room, r.x, r.z)) < 0.3 && !g.items.items.some(o => !o.dead && o.pos.distanceTo(q) < 0.2) && Math.hypot(q.x - me.x, q.z - me.z) > 1; }); const near = L.filter(q => Math.hypot(q.x - r.x, q.z - r.z) < 4.5); if (near.length) L = near;
       // (somewhere clear, that it stays put on; or else on the floor near her)
-      const fine = (it) => it && !it.dead && Math.hypot(it.pos.x - r.x, it.pos.z - r.z) < 8; let it = null; for (const q of L.sort(() => Math.random() - 0.5).slice(0, 6)) { it = f.make('fvremote', q.clone(), false); if (fine(it)) break; if (!it.dead) g.items.remove(it); it = null; }
-      for (let i = 0; i < 60 && !it && room.nav; i++) { const a = Math.random() * 6.283, d = rnd(1.5, 4), x = r.x + Math.sin(a) * d, z = r.z + Math.cos(a) * d, k = room.nav.idx(x, z); if (k >= 0 && room.nav.free[k] && reachableNear(room, x, z, 0.3)) it = f.make('fvremote', new V3(x, floorY(room, x, z) + 0.05, z)); } if (!it) { f.M.nan.back(); return false; }
-      f.it = it; f.stage = 'find'; return true; },
+      const fine = (it) => it && !it.dead && Math.hypot(it.pos.x - r.x, it.pos.z - r.z) < 8; let it = null; for (const q of L.sort(() => Math.random() - 0.5).slice(0, 6)) { it = f.make(lost.item, q.clone(), false); if (fine(it)) break; if (!it.dead) g.items.remove(it); it = null; }
+      for (let i = 0; i < 60 && !it && room.nav; i++) { const a = Math.random() * 6.283, d = rnd(1.5, 4), x = r.x + Math.sin(a) * d, z = r.z + Math.cos(a) * d, k = room.nav.idx(x, z); if (k >= 0 && room.nav.free[k] && reachableNear(room, x, z, 0.3)) it = f.make(lost.item, new V3(x, floorY(room, x, z) + 0.05, z)); } if (!it) { f.M.nan.back(); return false; }
+      if (lost.item !== 'fvremote') it.obj.rotation.set(-Math.PI / 2, 0, rnd(0, 6.283)); f.it = it; f.stage = 'find'; return true; },
     update(f, dt) { const it = f.it; if (f.stage === 'find') f.pickUp(it); const h = f.holder(); if (f.stage === 'find' && h) { f.stage = 'bring'; it.stick = true; f.hold('fv_offer'); } if (f.stage === 'bring') { if (!h) { f.stage = 'find'; it.stick = false; return; } f.near = f.dist(f.c) < 2.6; if (f.vr && (h.pos.distanceTo(f.hand(f.c, _a)) < 0.32 || h.pos.distanceTo(f.c.headPos(_b)) < 0.5)) f.win(); } },
     press(f) { if (f.stage === 'bring' && f.near) f.win(); },
     give(f, c) { if (c === f.c && f.stage === 'bring') { if (f.near) f.win(); else f.hint('Get closer to Nan!'); return true; } return false; },
-    target(f) { if (f.stage === 'bring') { const r = f.c.rag.root; return { x: r.x, y: f.c.headPos(_a).y, z: r.z, what: '👵 Nan', near: 2.4, c: f.c }; } return { x: f.it.pos.x, y: f.it.pos.y, z: f.it.pos.z, what: '📺 The remote', near: 1.4 }; },
-    btnOn: (f) => f.stage === 'bring' && f.near, line: (f) => f.stage === 'bring' ? (f.near ? 'Hand it to Nan' : 'Take it to Nan') : 'Find the remote', how: () => "She's lost the telly remote" },
+    target(f) { if (f.stage === 'bring') { const r = f.c.rag.root; return { x: r.x, y: f.c.headPos(_a).y, z: r.z, what: '👵 Nan', near: 2.4, c: f.c }; } return { x: f.it.pos.x, y: f.it.pos.y, z: f.it.pos.z, what: `${f.lost.icon} ${f.lost.it[0].toUpperCase()}${f.lost.it.slice(1)}`, near: 1.4 }; },
+    btnOn: (f) => f.stage === 'bring' && f.near, line: (f) => f.stage === 'bring' ? (f.near ? 'Hand it to Nan' : 'Take it to Nan') : `Find ${f.lost.it}`, how: (f) => f.lost.how },
 };
 export const FAVOURS = Object.keys(TASK);
 
@@ -285,9 +291,11 @@ export class Favour {
   half() { if (this.vr) return 0.6; const c = this.p.camera; return clamp(Math.atan(Math.tan(c.fov * Math.PI / 360) * c.aspect) * 0.72, 0.18, 0.6); }
   // a clear bit of floor right in front of you, about `want` metres off: the nearest there is to the middle of your view. Never in a wall, the furniture or
   // something on the floor, never behind a door, never where somebody's sat; whoever's stood there can be asked to move (not: the ones who can't).
-  // wide: anywhere round you will do
-  spot(want, wide = false, not = null) {
-    const g = this.g, W = this.M.ways, h = this.p.head, y0 = this.look(), fl = this.floor(), lim = wide ? 3.14 : this.half(), go = this.M.going, td = this.id !== 'teddy' && this.id !== 'lisa' ? g.teddy : null, A = W.made ? W.about(h.x, h.z, 2.4) : null; let best = null, bs = 1e9;
+  // wide: this far round to the side will do too (radians)
+  // (nose to a wall: after a second or so, just off to the side; nowhere there either, and only then, anywhere round you)
+  wide() { const w = this.M.dzWait; return this.phase ? 1.35 : w > 3 ? 3.14 : w > 1.2 ? 1.35 : 0; }
+  spot(want, wide = 0, not = null) {
+    const g = this.g, W = this.M.ways, h = this.p.head, y0 = this.look(), fl = this.floor(), lim = Math.max(this.half(), wide), go = this.M.going, td = this.id !== 'teddy' && this.id !== 'lisa' ? g.teddy : null, A = W.made ? W.about(h.x, h.z, 2.4) : null; let best = null, bs = 1e9;
     const ox = h.x + go.x, oz = h.z + go.y;      // (you're walking: a step or so further on)
     for (let i = 0; i < 80; i++) { const a = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * 0.08; if (Math.abs(a) > lim) break; const sa = Math.sin(y0 + a), ca = Math.cos(y0 + a);
       for (let n = 0; n < 23; n++) { const d = want + (n % 2 ? 1 : -1) * Math.ceil(n / 2) * 0.1; if (d < 0.8 || d > 2) continue; let s = Math.abs(a) * 1.5 + Math.abs(d - want) * 0.5 + Math.max(0, 1.1 - d) * 3 + Math.max(0, d - 1.5) * 0.9; if (s >= bs) continue;
@@ -318,14 +326,14 @@ export class Favour {
   // ---- they turn up
   begin() {
     const T = this.T, g = this.g, c = this.c; this.kit.hide(); for (const o of g.cast) o._fvAside = 0;
-    if (T.self) { if (T.start(this) === false) { this.drop(); return false; } this.go('do'); if (c) c.say(pick(SAY[this.id].ask), 5); g.sfx('notify', null, 0.6); return true; }
+    if (T.self) { if (T.start(this) === false) { this.drop(); return false; } this.go('do'); if (c) c.say(pick(this.lost ? this.lost.ask : SAY[this.id].ask), 5); g.sfx('notify', null, 0.6); return true; }
     if (!this.arrive()) return false;
     this.it = this.make(T.item, this.hand(c, new V3())); c.say(pick(SAY[this.id].ask), 5); this.go('offer'); return true;
   }
   go(ph) { this.phase = ph; this.pT = 0; this.farT = 0; }
   // right in front of you, facing you, that very moment. (No room there: not yet; it's tried again a moment later, and before long anywhere round you will do)
   arrive() {
-    const g = this.g, c = this.c, H = this.M.H, s = this.clearSpot(this.vr ? 1.25 : 1.4, !!this.phase || this.M.dzWait > 1.2); if (!s) return false;
+    const g = this.g, c = this.c, H = this.M.H, s = this.clearSpot(this.vr ? 1.25 : 1.4, this.wide()); if (!s) return false;
     const from = c.headPos(new V3()); if (H) H.stop(c); if (g.life) g.life.release(c); if (c.rag.mode !== 'anim') c.rag.setMode('anim', 0); if (c.id === 'joan') this.M.nan.up = true;
     c.seated = false; c.glide = null; c.state = 'idle'; c.stateT = 0; c.path = c.chase = c.walkGoal = null; c.active = false; c.stoopK = 0;
     const yaw = Math.atan2(this.p.head.x - s.x, this.p.head.z - s.z); c.rag.placeAt(s.x, s.z, yaw); c.faceYaw = yaw; const to = new V3(s.x, floorY(g.room, s.x, s.z) + 0.5, s.z);
@@ -385,7 +393,7 @@ export class Favour {
     if (this.phase === 'offer') {
       if (this.it.heldBy) this.taken(); else { this.inHand(this.it, c); this.reach(this.it, c); if (this.it.heldBy) this.taken();
         // walked off? they come after you, twice at the most, and never while you're on your way to Nan with her treat
-        else if (this.dist(c) > (this.vr ? 3.6 : 4.5) && !wantedHeld) { if ((this.farT += dt) > 0.8 && this.moves < 2) { this.farT = 0; this.moves++; this.arrive(); } } else this.farT = 0;
+        else if (this.dist(c) > (this.vr ? 3.6 : 4.5) && !wantedHeld) { if ((this.farT += dt) > 0.8 && this.moves < 2) { if (this.arrive()) { this.farT = 0; this.moves++; } else this.farT = 0.5; } else if (this.farT > 3) { this.never(pick(NEVER)); return; } } else this.farT = 0;
         if (this.phase === 'offer' && this.pT > 32) { this.never(pick(NEVER)); return; } }
     } else if (this.phase === 'do') {
       if (T.item && !this.holder()) { if ((this.lostT += dt) > 0.3) { this.lostT = 0; this.kit.hide(); this.it.stick = false; this.it.onPlace = null; if (this.dist(c) > 3.5 && !this.arrive()) { this.never(''); return; } this.hold('fv_offer'); this.go('offer'); return; } }      // (it's got out of your hand somehow: they hold it out again)
