@@ -235,7 +235,7 @@ const TASK = {
     btnOn: (f) => f.stage === 'find' && f.dT < 1.9, line: (f) => f.stage === 'back' ? 'Take him to Lisa' : f.dT < 1.9 ? 'Clip his lead on' : 'Find Teddy', how: (f) => f.stage === 'back' ? 'Lead him back to Lisa' : f.vr ? 'Hold the lead to his collar' : 'Clip his lead on' },
 
   // TEDDY: he drops his ball at your feet. You know what to do
-  teddy: { self: true, emoji: '🐩', max: 60, bonus: 0.05, loose: true, btn: null,
+  teddy: { self: true, emoji: '🐩', max: 30, bonus: 0.05, loose: true, btn: null,
     can(M) { return !!M.g.teddy && !M.g.teddy.carriedBy; },
     start(f) { const td = f.g.teddy, p = f.p.head, s = f.clearSpot(1.5, f.wide()); if (!s) return false; f.M.puff(td.pos.clone().setY(td.pos.y + 0.25)); td.carriedBy = null; td.x = s.x; td.z = s.z; td.path = null; td.speed = 0; td.yaw = Math.atan2(p.x - s.x, p.z - s.z); td.setMode('nhPlay'); td.face = td.faceV.set(p.x, p.z); f.M.puff(new V3(s.x, floorY(f.g.room, s.x, s.z) + 0.25, s.z)); f.it = f.make('fvball', td.pos); f.stage = 'show'; f.stT = 0; f.throws = 0; f.want = pick([1, 2]); f.g.sfx('ph_poof', td.pos, 0.7); f.g.sfx('bark', td.pos, 0.7); return true; },
     update(f, dt) { const td = f.g.teddy, it = f.it, p = f.p.head, g = f.g; f.stT += dt; if (td.mode !== 'nhPlay') { td.carriedBy = null; td.setMode('nhPlay'); } const go = (s) => { f.stage = s; f.stT = 0; }, held = !!it.heldBy; td.happyT = Math.max(td.happyT || 0, 0.5);
@@ -257,7 +257,7 @@ const TASK = {
     line: (f) => f.stage === 'wait' ? 'Pick up his ball' : f.stage === 'held' ? 'Throw it!' : f.stage === 'fetch' ? 'Go on, Teddy!' : "He's brought his ball", how: (f) => f.throws && f.throws < f.want ? 'Once more!' : (f.vr ? 'Point at the ball and pull the trigger' : 'Throw it for him') },
 
   // NAN: the remote's somewhere near her
-  joan: { self: true, max: 80, bonus: 0.06, roam: true, btn: '🤲 GIVE IT TO NAN',
+  joan: { self: true, max: 45, bonus: 0.06, roam: true, btn: '🤲 GIVE IT TO NAN',
     // (up out of her seat and right in front of you to ask; back to it once she's got it)
     start(f) { if (!f.arrive()) return false; const lost = f.lost = pick(LOST), g = f.g, r = f.c.rag.root, room = g.room, me = f.p.head; let L = (room.spawns || []).filter(q => { const d = Math.hypot(q.x - r.x, q.z - r.z); return d > 1.2 && d < 7.5 && (!room.indoors || room.indoors(q.x, q.z) || !room.indoors(r.x, r.z)) && q.y - floorY(room, q.x, q.z) < 1.2 && sensibleSpot(room, q) && Math.abs(floorY(room, q.x, q.z) - floorY(room, r.x, r.z)) < 0.3 && !g.items.items.some(o => !o.dead && o.pos.distanceTo(q) < 0.2) && Math.hypot(q.x - me.x, q.z - me.z) > 1; }); const near = L.filter(q => Math.hypot(q.x - r.x, q.z - r.z) < 4.5); if (near.length) L = near;
       // (somewhere clear, that it stays put on; or else on the floor near her)
@@ -402,7 +402,7 @@ export class Favour {
     } else if (this.phase === 'do') {
       if (T.item && !this.holder()) { if ((this.lostT += dt) > 0.3) { this.lostT = 0; this.kit.hide(); this.it.stick = false; this.it.onPlace = null; if (this.dist(c) > 3.5 && !this.arrive()) { this.never(''); return; } this.hold('fv_offer'); this.go('offer'); return; } }      // (it's got out of your hand somehow: they hold it out again)
       else { this.lostT = 0; if (pr && this.pT > 0.35 && T.press && !T.self) T.press(this, pr); else if (pr && T.self && this.id === 'joan') T.press(this, pr); if (this.phase === 'do') T.update(this, dt); if (this.phase === 'do' && T.draw) T.draw(this); }
-      if (this.phase === 'do' && ((T.near && this.dist(c) > T.near) || this.pT > (T.max || 60))) { this.never(pick(NEVER)); return; }
+      if (this.phase === 'do' && ((T.near && this.dist(c) > T.near) || this.pT > (T.max || 60) + (this.holder() ? 30 : 0))) { this.never(pick(NEVER)); return; }
     } else if (this.phase === 'thank') {
       const tr = this.treat, G = this.giver; if (this.id === 'teddy' && this.it) { const it = this.it; this.g.teddy.mouthPos(it.pos); it.resting = true; it.vel.set(0, 0, 0); it.prev.copy(it.pos); }
       if (!tr) { if (this.pT > 1.7) this.cleanup(); return; }
