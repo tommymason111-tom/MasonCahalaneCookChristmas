@@ -167,6 +167,13 @@ export class Fling {
     flat(0.05, TW + 0.04, mat({ color: 0x9a9a9a }), 0.025, -(W / 2 + 0.2), 0.013);
     g.scene.add(grp);
   }
+  // (played again where it is, no loading: main.js restartInPlace)
+  dispose() {
+    const g = this.g; this.started = false; this.timers = null; this.flying = this.cur = this.vrHeld = null; this.carrier.dispose();
+    for (const o of [this.paint, ...this.signs]) if (o) { o.removeFromParent(); o.traverse(x => { if (!x.isMesh) return; x.geometry.dispose(); for (const m of [x.material].flat()) { if (m.map) m.map.dispose(); m.dispose(); } }); }
+    this.paint = null; this.signs = []; for (const c of this.queue || []) { c.stayPut = false; c.spot = null; c.popAt = 0; }
+    g.hud.meter(null); g.hud.board([]); g.touch && g.touch.setGrab('GRAB', false);
+  }
   start() {
     this.started = true; this.layout(); this.buildMarkings();
     const l = this.lane, g = this.g;
@@ -353,6 +360,7 @@ export class Fling {
 // lets go with a velocity. (In VR you grab people with your own hands: player.js)
 export class Carry {
   constructor(game) { this.g = game; this.k = null; this.body = null; }
+  dispose() { if (this.k) this.drop(); if (this.carryBody) { this.g.physics.world.removeBody(this.carryBody); this.carryBody = null; } }
   get who() { return this.k ? this.k.c : null; }
   grab(c) {
     const g = this.g, part = c.rag.parts.chest || c.rag.list[0];

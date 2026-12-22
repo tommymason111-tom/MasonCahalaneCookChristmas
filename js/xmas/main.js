@@ -108,7 +108,7 @@ if (SMALL_DEVICE) {
 }
 // THE TEST READOUT (readout.js): only fetched if it's asked for (?stats=1, or developer mode's STATS)
 async function readout(on) { if (!on === !APP.meter) return APP.meter; if (!on) { APP.meter.stop(); APP.meter = null; return null; } const m = await import('./readout.js'); return APP.meter || (APP.meter = m.startReadout(renderer, APP_API)); }
-if (/[?&]stats=/.test(location.search) || (() => { try { return sessionStorage.getItem('xm_stats') === '1'; } catch (e) { return false; } })()) import('./readout.js').then(m => readout(m.wanted())).catch(e => console.warn('readout', e));
+if (/[?&]stats=/.test(location.search) || /\/quest\//.test(location.pathname) || (() => { try { return sessionStorage.getItem('xm_stats') === '1'; } catch (e) { return false; } })()) import('./readout.js').then(m => readout(m.wanted())).catch(e => console.warn('readout', e));
 let againNow = () => {};      // (main.js's own way back, if the headset's can't be: chipLost() below)
 if (SMALL_DEVICE) { let gone = false; const again = () => { if (!gone || leaving || document.hidden || APP.mending) return; gone = false; let l = []; try { l = JSON.parse(sessionStorage.getItem('xm_lost') || '[]').filter(t => Date.now() - t < 3e5); l.push(Date.now()); sessionStorage.setItem('xm_lost', JSON.stringify(l)); } catch (e) {}
     location.replace(location.pathname + (l.length > 2 ? '' : `?go=1&me=${encodeURIComponent(APP.pick.me)}&place=${encodeURIComponent(APP.pick.place)}&mode=${encodeURIComponent(APP.pick.mode)}`)); };
@@ -587,18 +587,19 @@ fitCamera();
 // ---------------- pause & the end ----------------
 let paused = false;
 // RESTART / PLAY AGAIN: straight back into the same game (same person, house and game; developer mode kept, it's in this
-// tab's sessionStorage). (Nan's Hangry restarts where it is, no reload: the house, the family and the models are all still
-// here. In the headset the others are put back as they were behind the hallway, so you never leave it: switchTo())
-function replay() { if (SEL.mode === 'hangry' && mode && mode.dispose) { try { restartInPlace(); return; } catch (e) { console.warn('restart', e); } } if (renderer.xr.isPresenting) { switchTo({}); return; } location.href = addressOf(SEL); }
+// tab's sessionStorage). It restarts where it is, no reload: the house, the family and the models are all still here. (If that
+// goes wrong: in the headset it's all put back behind the hallway, so you never leave it (switchTo()); on a screen, the page loads again)
+function replay() { if (!mode || mode.dispose) { try { restartInPlace(); return; } catch (e) { console.warn('restart', e); } } if (renderer.xr.isPresenting) { switchTo({}); return; } location.href = addressOf(SEL); }
 function setPaused(on) { paused = on; document.body.classList.toggle('paused', on); hud.pause(on, { where: () => ({ hangry: "🍫 Nan's Hangry", fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode] + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, headBob: (v) => { if (v != null) { player.headBob = !!v; try { localStorage.setItem('xm_headbob', v ? '1' : '0'); } catch (e) {} } return player.headBob !== false; }, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
 function restartInPlace() {
   const t0 = performance.now();
-  mode.dispose(); if (paused) setPaused(false); document.getElementById('hud-result').hidden = true;
+  const xr = renderer.xr.isPresenting; if (mode) mode.dispose(); if (paused) setPaused(false);
+  if (xr) for (const h of player.hands) { if (h.heldPart) player.releaseTommy(h); if (h.held) player.release(h, true); } document.getElementById('hud-result').hidden = true;
   // you: back at the door, nothing in your hands
   player.flatDrop && player.flatDrop(); if (carrier && carrier.who) carrier.drop(); if (loose && loose.held) loose.drop(); if (player.seated) player.standUp();
   player.knock = null; player.throwAnim = null; player.clearEffects && player.clearEffects();
   { const f0 = room.floorAt ? room.floorAt(room.start.x, room.start.z) || 0 : 0; player.rig.position.set(room.start.x, f0, room.start.z); player.floorY = f0; } player.rig.rotation.set(0, room.start.yaw, 0); player.flatYaw = 0; player.flatPitch = -0.22; player.sitY = 0; player.seat = player.seatAnim = null;
-  if (renderer.xr.isPresenting) { player.sprint = false; W.place = () => { W.place = null; putAt({ x: room.start.x, z: room.start.z, yaw: room.start.yaw }); }; }      // (in the headset: at the next picture)
+  player.sprint = false; if (xr) W.place = () => { W.place = null; putAt({ x: room.start.x, z: room.start.z, yaw: room.start.yaw }); if (mode && mode.toStart) mode.toStart(true); };      // (in the headset: at the next picture)
   // the food: all put out fresh
   for (const it of items.items.slice()) if (!it.heldBy) items.remove(it); items.respawnQueue.length = 0; spreadFood();
   // everyone: on their feet, back about the house
@@ -610,7 +611,7 @@ function restartInPlace() {
     if (c.stick && c.stick.mode !== 'hand') { c.stick.mode = 'hand'; c.stick.tipSet = false; } });
   if (teddy) { teddy.carriedBy = null; const l = who('lisa'); teddy.place(l ? l.rag.root.x + 0.6 : room.start.x, l ? l.rag.root.z + 0.4 : room.start.z - 1); teddy.setMode('follow'); }
   G.over = false; clock.getDelta();
-  mode = new Hangry(game); window.XM.mode = mode; hud.setMode(SEL.mode); mode.start();
+  mode = SEL.mode === 'hangry' ? new Hangry(game) : SEL.mode === 'fling' ? new Fling(game) : null; window.XM.mode = mode; hud.setMode(SEL.mode); if (mode) mode.start();
   window.__restartMs = performance.now() - t0;
 }
 function gameOver(title, lines) {

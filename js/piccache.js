@@ -9,7 +9,8 @@
 //   keep(key, group, canvas)    keep a freshly painted one (group: what it is, without the fingerprint, so the old one goes)
 //   takeData / keepData         the same for plain data (typed arrays: a lighter copy of someone's shape, quality.js)
 //   getData(key)                a big one read on its own when it's wanted (keys 'fin|...': a person's finished skin, ragdoll.js)
-const DB = 'xm-pics', STORE = 'pics', DBV = 1;
+const DB = 'xm-pics' + (typeof location !== 'undefined' && /\/quest\//.test(location.pathname) ? '-test' : ''),      // (the test page (tools/questpage.sh) keeps its own: the real game's are never swapped for a test's)
+   STORE = 'pics', DBV = 1;
 const OFF = (() => { try { return /[?&]nopiccache/.test(location.search); } catch (e) { return false; } })();
 const IMPORTS = (() => { try { return JSON.parse(document.querySelector('script[type="importmap"]').textContent).imports || {}; } catch (e) { return {}; } })();
 // a short fingerprint of the files a picture is made by ('js/levels/sandybay_tex.js', ...): their stamp.py ?v= hashes
