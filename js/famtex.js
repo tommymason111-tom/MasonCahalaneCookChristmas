@@ -27,6 +27,7 @@ function usable() {
   } catch (e) {}
   return can;
 }
+export const canAstc = () => usable();      // (things.js: the same for the things you pick up)
 const idOf = (url) => { const m = /assets\/family\/([a-z]+)\.glb$/.exec(url); return m && m[1]; };
 const SETS = new Map();      // url -> { id, map, nrm, pic (a file), hi (a promise of the big levels, still packed), hiIn, full }
 export const ready = (url) => !!idOf(url) && usable();

@@ -4,12 +4,13 @@
 // A cupboard left open swings itself shut after a while (so nobody's left walking into an open door all evening).
 //   cabDoor(scene, o)   a side-hinged leaf (o: name, hinge [x, y, z], along [ax, az] (hinge -> the far edge), out [ox, oz]
 //                       (the way it opens), w, h, t, col, panel, knob)
-//   SlideDrawer         a drawer: its front at `at` (the middle of the front's face), sliding out along `out`
+//   SlideDrawer         a drawer: its front at `at` (the middle of the front's face), sliding out along `out` (look: 'bare': no front, only the box: a remade front goes on)
 //   LidHinge            a lid hinged along its back edge (the toolbox)
 import * as THREE from 'three';
 import { onLeave } from '../pace.js';
 import { SwingDoor } from './sandybay_garden.js';
 import { part, merge, vcLambert } from '../geo.js';
+import { has as hasThing, size as sizeOf, parts as thingParts } from '../things.js';
 
 const _r = new THREE.Ray(), _m = new THREE.Matrix4(), _v = new THREE.Vector3(), _b = new THREE.Box3();
 const AUTO = 25;      // (seconds an untouched cupboard stays open)
@@ -52,9 +53,9 @@ export class SlideDrawer {
     this.name = name; this.w = w; this.h = h; this.d = d; this.travel = travel ?? d * 0.75; this.drag = null; this.t = 0; this.target = 0; this.openT = 0;
     this.x0 = at[0]; this.y0 = at[1]; this.z0 = at[2]; this.ox = out[0]; this.oz = out[1];
     const parts = [], add = (g, c, p, r = [0, 0, 0]) => parts.push(part(g, c, p, r));
-    add(new THREE.BoxGeometry(w - 0.006, h - 0.006, 0.02), col, [0, 0, -0.01]);
+    if (look !== 'bare') add(new THREE.BoxGeometry(w - 0.006, h - 0.006, 0.02), col, [0, 0, -0.01]);
     if (look === 'shaker') add(new THREE.BoxGeometry(w - 0.09, h - 0.07, 0.004), panel, [0, 0, 0.001]);
-    add(new THREE.CylinderGeometry(0.012, 0.012, 0.04, 8), knob, [0, h > 0.3 ? h / 2 - 0.08 : 0, 0.02], [Math.PI / 2, 0, 0]); add(new THREE.SphereGeometry(0.02, 8, 6), knob, [0, h > 0.3 ? h / 2 - 0.08 : 0, 0.042]);
+    if (look !== 'bare') { add(new THREE.CylinderGeometry(0.012, 0.012, 0.04, 8), knob, [0, h > 0.3 ? h / 2 - 0.08 : 0, 0.02], [Math.PI / 2, 0, 0]); add(new THREE.SphereGeometry(0.02, 8, 6), knob, [0, h > 0.3 ? h / 2 - 0.08 : 0, 0.042]); }
     // the box: a floor, two sides, a back (the top's open), pale inside
     const bh = Math.max(0.06, h - 0.05), by = -h / 2 + 0.02 + bh / 2, IN = 0xf4ecd8;
     add(new THREE.BoxGeometry(w - 0.05, 0.012, d - 0.03), IN, [0, -h / 2 + 0.026, -0.02 - (d - 0.03) / 2]);
@@ -169,12 +170,20 @@ export function hollow(k, axis, fb, dir, a0, a1, y0, y1, depth, { col = 0xf8f8f4
   for (const y of shelves) S(a0 + 0.018, a1 - 0.018, 0.016, depth - 0.03, y - 0.009, y + 0.009, inside);
   if (block) { const za = fb, zb = fb + dir * depth; k.blockers.push(axis === 'x' ? { x0: a0, x1: a1, z0: Math.min(za, zb), z1: Math.max(za, zb), y1: y1, hard: y1 > 1.6 } : { x0: Math.min(za, zb), x1: Math.max(za, zb), z0: a0, z1: a1, y1: y1, hard: y1 > 1.6 }); }
 }
+// a remade door (js/things.js) on a cabDoor: the old leaf comes out of the group that swings and the model goes in, stretched to its size. The model's hinged
+// on its left; a leaf hinged on its right wears it turned over (one shape for each hand, so they're still all drawn together: loose.js batchMovers)
+const TURNED = new WeakMap();
+const turned = (g0) => { let g = TURNED.get(g0); if (!g) { g = g0.clone(); g.scale(1, 1, -1); const i = g.index.array; for (let j = 0; j < i.length; j += 3) { const t = i[j]; i[j] = i[j + 1]; i[j + 1] = t; } TURNED.set(g0, g); } return g; };
+function wear(d, id) {
+  if (!hasThing(id)) return; const s = sizeOf(id); for (const c of [...d.group.children]) { d.group.remove(c); c.geometry.dispose(); }
+  for (const [g0, m] of thingParts(id)) { const o = new THREE.Mesh(d.fz < 0 ? turned(g0) : g0, m); o.position.x = d.w / 2; o.scale.set((d.w - 0.004) / s[0], d.h / s[1], 1); o.castShadow = o.receiveShadow = true; d.group.add(o); }
+}
 // a row of hinged doors across a front (the plane f, facing dir), n leaves in pairs (left one hinged left, right one right)
-export function doorRow(scene, list, axis, f, dir, a0, a1, y0, y1, { n = null, col = 0xf8f8f4, panel = 0xeeeeea, knob = 0xe8f4ff, look = 'panel', name = 'a cupboard', t = 0.02 } = {}) {
+export function doorRow(scene, list, axis, f, dir, a0, a1, y0, y1, { n = null, col = 0xf8f8f4, panel = 0xeeeeea, knob = 0xe8f4ff, look = 'panel', name = 'a cupboard', t = 0.02, model = null } = {}) {
   const w = a1 - a0; n = n || Math.max(1, Math.round(w / 0.5)); const dw = w / n, o = axis === 'x' ? [0, dir] : [dir, 0], made = [];
   for (let i = 0; i < n; i++) { const a = a0 + dw * (i + 0.5), left = i % 2 === 0, edge = left ? a - dw / 2 + 0.002 : a + dw / 2 - 0.002, along = axis === 'x' ? [left ? 1 : -1, 0] : [0, left ? 1 : -1];
     const d = cabDoor(scene, { name, hinge: axis === 'x' ? [edge, y0 + 0.004, f + dir * (t / 2 + 0.002)] : [f + dir * (t / 2 + 0.002), y0 + 0.004, edge], along, out: o, w: dw - 0.006, h: y1 - y0 - 0.008, t, col, panel, knob, look });
-    list.push(d); made.push(d); }
+    if (model) wear(d, model); list.push(d); made.push(d); }
   return made;
 }
 

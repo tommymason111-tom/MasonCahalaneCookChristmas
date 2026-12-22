@@ -37,7 +37,7 @@ Local test: `python3 -m http.server 8000` in this folder, then open `http://loca
 |---|---|
 | 🍫 Nan's Hangry | Nan's Hangry-o-Meter runs across the top of the screen. She says what she wants (Quality Street, a Baileys, a J2O from the outside fridge...), a pop-up says where it is and the GPS takes you there. Give it to her or throw it (she catches it); the wrong thing makes her crosser. Fill her right up to win (the clock is your score); max her out and she has to have a sit down. Every 15-30 s one of the family stops you: Nan's phone, Teddy's run off, Michael's stick, Teddy bowls you over, Karen's floor, Paul's telly, Charli's photos, Sophie's selfie, Jimmy's level. No eating, no grabbing Nan. (`js/xmas/feednan.js`) |
 | 🚀 Fling the Family | Out in the garden. Everyone's lined up beside a long-jump run-up. GRAB whoever's up, SPRINT down the run-up and THROW at the white line: the faster your run-up the further they go, plus a bit for letting go right at the line (a foot over it is a NO THROW: one more go). A measuring tape runs down the lawn and a sign goes in the grass where each person lands, with their name and the distance. Furthest fling wins. In VR: grip, run, swing and let go. |
-| 🎁 Free Roam | No timer. Eat everything, pull crackers (a BANG and a terrible joke), sit on any sofa or chair, pick people up and carry them about, pick up the odds and ends (and have a proper look at the photos), annoy Michael. |
+| 🎁 Free Roam | No timer. Eat everything, pull crackers (a BANG and a terrible joke), sit on any sofa or chair, pick people up and carry them about, pick up the odds and ends (and have a proper look at the photos), drive the three family cars, annoy Michael. |
 
 ## The family
 
@@ -74,6 +74,21 @@ and Lisa, Michael, Sophie, Jimmy and Joan from textured scans (cut down to 55k t
 auto-rig, or Mixamo) and exported as a GLB with its skeleton. A rigged model keeps its own skin weights in the game,
 so elbows, knees and shoulders bend cleanly. Upload them to `assets/incoming/` with the person's name.
 
+## The things in the houses
+
+The food, drinks, presents, ornaments, clothes, tools and furniture are modelled in Blender by code (`tools/things/`), each drawn
+from scratch to match a photo of the real thing (the photos themselves aren't in the game). Each one is shaped in full detail, then
+that detail is baked into a picture on a light shape, so it looks detailed and runs smoothly. `tools/things/run.sh <file>.py <id>`
+makes one, `pack.py` packs them all into `assets/things/` (one set for both houses and one for each: `sets.json`), and
+`js/things.js` loads them. `js/xmas/remade.js` says which thing in the game wears which model, and `js/levels/stand.js` puts the
+furniture in place. If a model can't be loaded the game draws the simple one it had before.
+
+## The cars
+
+Nan's Captur, Karen's EcoSport and Jimmy's Juke are parked outside both houses and can be driven in Free Roam (`js/xmas/drive.js`):
+walk up to one and press DRIVE (headset: A or X by the door). Forward to go, back to stop and reverse, sideways to steer, and the
+same button gets you out. The car stops for people.
+
 ## Code map
 
 ```
@@ -81,6 +96,7 @@ index.html            the page: menus, HUD, touch controls (styles)
 js/xmas/              this game: menu, main loop, family, Feed Nan + Fling, HUD, Christmas food, carols
 js/levels/            the houses (sandybay.js, tewkes.js) and the level kit
 js/*.js               Ronnie Simulator's engine (only the parts this game uses): ragdolls, gait, characters, player, hands, food, physics, audio, quality
+assets/things/        the things in the houses, packed;  tools/things/: how they're made
 assets/family/        the family's 3D models;  assets/hands/: hand models (WebXR Input Profiles, MIT)
 assets/family/astc/   the same models with ready-made pictures for phones and headsets (tools/maketex.mjs makes them)
 tools/                model maker, model and level viewers

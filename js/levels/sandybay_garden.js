@@ -7,6 +7,8 @@
 //   room.doorTap(ray, maxDist)   -> true if a door was hit (nearer than maxDist) and toggled
 //   room.doorHands(hands)        each frame in VR: player.hands ({ pos: world Vector3, sq, sel }); grab a handle to swing a door
 //   room.fixedSpawns     [{ id, pos }]: particular foods / drinks at particular spots (the fridge's drinks)
+import { size as sizeOf, build as buildThing } from '../things.js';
+import { has, stand, instead } from './stand.js';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { part, merge, vcLambert, sph } from '../geo.js';
@@ -124,11 +126,13 @@ export function wireDoors(room, doors) {
 // the hinge side), closed along +z, opening out toward +x (the garden)
 export function shedDoor(scene, name, x, z, w, y0) {
   const DOORC = 0x575c62, TRIM = 0x1a1b1d;
-  return new SwingDoor(scene, { name, hinge: [x + 0.03, y0, z], w, h: 1.78, t: 0.045, closed: -Math.PI / 2, open: -Math.PI / 2 + 1.85, handle: [w - 0.1, 1.0, 0.06],
+  const door = new SwingDoor(scene, { name, hinge: [x + 0.03, y0, z], w, h: 1.78, t: 0.045, closed: -Math.PI / 2, open: -Math.PI / 2 + 1.85, handle: [w - 0.1, 1.0, 0.06],
     build: (add) => { add(new THREE.BoxGeometry(w, 1.78, 0.045), DOORC, [w / 2, 0.89, 0]);
       for (let i = 1; i < 6; i++) add(new THREE.BoxGeometry(0.006, 1.7, 0.048), 0x4c5156, [i * w / 6, 0.89, 0]);
       for (const y of [0.4, 1.4]) add(new THREE.BoxGeometry(0.34, 0.04, 0.052), TRIM, [0.17, y, 0]);
       for (const s of [-1, 1]) { add(new THREE.BoxGeometry(0.14, 0.05, 0.03), 0x9a9ea2, [w - 0.1, 1.0, s * 0.04]); add(new THREE.BoxGeometry(0.04, 0.04, 0.04), 0x2a2c2e, [w - 0.1, 0.92, s * 0.03]); } } });
+  const m = buildThing('shed-door'); if (m) { const o = door.group.children[0]; door.group.remove(o); o.geometry.dispose(); m.scale.x = w / 0.8; m.rotation.y = Math.PI; m.traverse(q => { if (q.isMesh) { q.castShadow = q.receiveShadow = true; } }); door.group.add(m); }      // (the remade one: boarded, tee hinges, a bolt and padlock)
+  return door;
 }
 // THE DRINKS FRIDGE: an under-counter fridge (black, a glass door, lit inside), three wire shelves full of cans and
 // bottles: Coke Zero, J2O, lemonade, lager. Faces +x (out of the shed's door), its back at xb, centred on z. Returns the
@@ -163,12 +167,14 @@ export function statue(k, kind, x, z, ry, n = 0) {
   const c = STONE[n % STONE.length], c2 = STONE[(n + 2) % STONE.length], cs = Math.cos(ry), sn = Math.sin(ry), at = (lx, lz) => [x + lx * cs + lz * sn, z - lx * sn + lz * cs];
   const P = (g, col, lx, y, lz, rot = [0, 0, 0], scl = [1, 1, 1]) => { const [px, pz] = at(lx, lz); k.parts.push(part(g, col, [px, y, pz], [rot[0], ry + rot[1], rot[2]], scl)); };
   const plinth = (w, h, d) => { P(new THREE.BoxGeometry(w, h, d), c2, 0, h / 2, 0); P(new THREE.BoxGeometry(w + 0.06, 0.04, d + 0.06), c2, 0, h + 0.02, 0); return h + 0.04; };
+  if (kind !== 'gnome' && stand(k, 'statue-' + kind, x, 0, z, ry, { k: 0.95 + (n % 4) * 0.025, out: true })) return { lion: 0.45, cherub: 0.2, buddha: 0.4, heron: 0.2, meerkat: 0.26, eagle: 0.35, planter: 0.25, fountain: 0.65 }[kind] || 0.2;      // (tools/things/garden.py)
   switch (kind) {
     case 'lion': { const y = plinth(0.42, 0.5, 0.8);
       P(sph(0.2, 10, 8), c, 0, y + 0.18, -0.05, [0, 0, 0], [0.9, 0.8, 1.8]); P(sph(0.22, 10, 8), c, 0, y + 0.33, 0.24, [0, 0, 0], [1, 1.05, 0.8]); P(sph(0.13, 10, 8), c, 0, y + 0.34, 0.33);
       P(sph(0.06, 8, 6), c2, 0, y + 0.3, 0.44, [0, 0, 0], [1.2, 0.8, 1]); for (const s of [-1, 1]) { P(new THREE.BoxGeometry(0.08, 0.1, 0.24), c, s * 0.1, y + 0.05, 0.3); P(sph(0.03, 6, 4), c2, s * 0.05, y + 0.38, 0.43); }
       P(new THREE.CylinderGeometry(0.025, 0.02, 0.4, 6), c, 0.14, y + 0.08, -0.3, [1.3, 0, 0.3]); return 0.45; }
-    case 'gnome': { P(new THREE.CylinderGeometry(0.09, 0.12, 0.26, 10), c, 0, 0.13, 0); P(sph(0.07, 10, 8), c, 0, 0.32, 0); P(new THREE.ConeGeometry(0.075, 0.2, 10), c2, 0, 0.47, -0.01, [-0.15, 0, 0]);
+    case 'gnome': { if (has('gnome')) { stand(k, 'gnome', x, 0, z, ry, { k: 0.55 / sizeOf('gnome')[1] * (0.86 + (n % 4) * 0.09), out: true }); return 0.16; }
+      P(new THREE.CylinderGeometry(0.09, 0.12, 0.26, 10), c, 0, 0.13, 0); P(sph(0.07, 10, 8), c, 0, 0.32, 0); P(new THREE.ConeGeometry(0.075, 0.2, 10), c2, 0, 0.47, -0.01, [-0.15, 0, 0]);
       P(new THREE.ConeGeometry(0.06, 0.12, 8), c2, 0, 0.25, 0.05, [Math.PI + 0.3, 0, 0]); P(sph(0.02, 6, 4), c2, 0, 0.33, 0.07);
       if (n % 3 === 0) P(new THREE.CylinderGeometry(0.006, 0.006, 0.5, 4), c2, 0.08, 0.35, 0.12, [0.9, 0, 0]);                       // (one's fishing)
       if (n % 3 === 1) { P(new THREE.BoxGeometry(0.16, 0.08, 0.22), c2, 0, 0.08, 0.2); P(new THREE.CylinderGeometry(0.05, 0.05, 0.03, 10), c2, 0, 0.05, 0.33, [0, 0, Math.PI / 2]); }   // (one's got a wheelbarrow)

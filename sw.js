@@ -29,7 +29,7 @@ self.addEventListener('fetch', (e) => {
     }
     if (rel.startsWith('assets/') && !req.headers.has('range')) {
       e.respondWith((async () => {
-        await manP; const h = MAN && MAN[rel]; if (!h) return fetch(req);
+        await manP; const v = u.searchParams.get('v'), h = v || (MAN && MAN[rel]); if (!h) return fetch(req);      // (?v=: the very file it wants, whatever the list says)
         const c = await caches.open(ASSETS), key = new URL(scope.pathname + rel + '?h=' + h, scope).href;
         const hit = await c.match(key); if (hit) return hit;
         const res = await fetch(req);

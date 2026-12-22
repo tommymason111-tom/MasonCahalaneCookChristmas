@@ -506,6 +506,7 @@ export class Player {
       const ab = !!(gp.buttons[4] && gp.buttons[4].pressed), k = 'abHeld' + h.handedness;      // A (right) / X (left): sit down in the seat you're by, or stand up
       if (ab && !this[k]) { this.onSitButton && this.onSitButton(); h.pulse && h.pulse(0.4, 50); } this[k] = ab;
     }
+    if (this.drive) { this.drive.stick(mx, mz); this.snapReady = false; return; }      // (driving: xmas/drive.js)
     if (this.seat && (Math.abs(mx) > 0.5 || Math.abs(mz) > 0.5)) this.standUp(); if (this.noWalk) mx = mz = 0;      // (noWalk: hopping from spot to spot instead: xmas/vrhouse.js)
     if (this.seat || this.seatAnim) { mx = 0; mz = 0; }
     const F = this.comfort && this.comfort.F;      // (how you like to walk in the headset: xmas/vrcomfort.js)
@@ -648,7 +649,7 @@ export class Player {
       this.shakeA *= Math.exp(-dt * 9); } else this.shakeA = 0;
     if (this.zoomLean > 0.001) { const f = new THREE.Vector3(0, 0, -1).applyEuler(this.camera.rotation); this.camera.position.addScaledVector(f, this.zoomLean); }
     const mx = this.flatMove.x, mz = this.flatMove.z, moving = Math.abs(mx) > 0.05 || Math.abs(mz) > 0.05;
-    if (this.seat && Math.hypot(mx, mz) > 0.35) this.standUp();      // (walk off: up out of the seat)
+    if (this.seat && !this.drive && Math.hypot(mx, mz) > 0.35) this.standUp();      // (walk off: up out of the seat)
     if (this.jumpY > 0) { this.jumpV -= 9.8 * dt; this.jumpY += this.jumpV * dt; if (this.jumpY <= 0) { this.jumpY = 0; this.jumpV = 0; this.landK = 1; this.onLand && this.onLand(); } this.camera.position.y += this.jumpY; }
     if (this.landK > 0.002) { this.landK *= Math.exp(-dt * 7); if (this.headBob !== false) this.camera.position.y -= 0.045 * this.landK * Math.min(1, (1 - this.landK) * 6 + 0.3); } else this.landK = 0;      // (landing: the knees give, the view dips and settles)
     if (this.windup) { this.windup.t += dt; if (this.windup.t >= 0.1) this.releaseThrow(this.windup.power); }

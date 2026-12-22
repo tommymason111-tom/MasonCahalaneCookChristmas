@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { part, sph, cyl } from '../geo.js';
+import { has, stand, instead, LAMP_SHADE } from './stand.js';
 
 export const OAK = 0xb98a4e, OAKD = 0x9a7040, CHAR = 0x3a3d42, STONE = 0x8e8f8c, CHROME = 0xd2d6da, BLK = 0x1a1b1d, WHITE = 0xf7f7f5;
 const rbox = (w, h, d, r = 0.04) => new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001));
@@ -213,6 +214,8 @@ export function sideTable(k, x, z, { r = 0.26, h = 0.56 } = {}) {
 }
 // a table lamp: ceramic base, oatmeal drum shade, a glow
 export function tableLamp(k, x, y, z, { base = 0x5a6a70, shade = 0xe8dfcf } = {}) {
+  if (has(['lamp-base', 'lamp-shade'])) { const o = { x, y: y + 0.478, z, kind: 'table', y0: y, bulb: { x, y: y + 0.335, z }, shadeR: 0.12 }; (k.lampA = k.lampA || []).push(o); (k.anchorPts = k.anchorPts || []).push(o);
+    stand(k, 'lamp-base', x, y, z, 0.3); stand(k, 'lamp-shade', x, y + LAMP_SHADE, z, 0.3); k.lamp(x, y + 0.36, z, 0xffe2b0, 0.05); return; }
   { const o = { x, y: y + 0.53, z, kind: 'table', y0: y, bulb: { x, y: y + 0.38, z }, shadeR: 0.15 }; (k.lampA = k.lampA || []).push(o); (k.anchorPts = k.anchorPts || []).push(o); }      // (room.anchors.lamps: y = the shade's top)
   k.parts.push(part(sph(0.09, 12, 8), base, [x, y + 0.118, z], [0, 0, 0], [1, 1.2, 1])); k.cyl(0.01, 0.01, 0.18, x, y + 0.28, z, CHROME, 5);
   k.parts.push(part(new THREE.CylinderGeometry(0.15, 0.17, 0.2, 18, 1, true), shade, [x, y + 0.43, z]));                     // the shade (open top and bottom: the bulb's glow shows)
@@ -367,8 +370,10 @@ export function bath(k, axis, c, a0, a1, d, { ledge = 0, width = 0.75 } = {}) {
 // a grey gloss vanity unit + basin, an LED mirror above (axis/c/d as above; a = centre)
 export function vanity(k, axis, c, a, d, { w = 0.7 } = {}) {
   const B = (ww, h, t, aa, y, off, col, opts) => axis === 'x' ? k.box(ww, h, t, aa, y, c + d * off, col, opts) : k.box(t, h, ww, c + d * off, y, aa, col, opts);
+  instead(k, 'basin-top', axis === 'x' ? [a, 0.785, c + d * 0.226, d > 0 ? 0 : Math.PI, { k: [(w + 0.02) / 0.62, 1, 0.957] }] : [c + d * 0.226, 0.785, a, d * Math.PI / 2, { k: [(w + 0.02) / 0.62, 1, 0.957] }], () => {
   B(w, 0.5, 0.42, a, 0.55, 0.21, 0x8a8e92, { block: true }); B(w + 0.02, 0.06, 0.45, a, 0.83, 0.225, 0xf8f8f6, { collide: true }); B(w * 0.6, 0.02, 0.28, a, 0.86, 0.24, 0xe6eef0);
-  B(0.03, 0.14, 0.03, a, 0.93, 0.07, CHROME); B(0.03, 0.03, 0.12, a, 0.99, 0.12, CHROME);
+  B(0.03, 0.14, 0.03, a, 0.93, 0.07, CHROME); B(0.03, 0.03, 0.12, a, 0.99, 0.12, CHROME); });
+  if (has('basin-top')) { B(w, 0.49, 0.02, a, 0.545, 0.41, 0x8a8e92); B(w, 0.02, 0.4, a, 0.31, 0.2, 0x8a8e92); for (const s of [-1, 1]) B(0.02, 0.49, 0.4, a + s * (w / 2 - 0.01), 0.545, 0.2, 0x8a8e92); }      // (hollow, for the bowl to sink into)
   B(w - 0.06, 0.7, 0.02, a, 1.5, 0.012, 0xb8c6cc); B(w - 0.02, 0.74, 0.012, a, 1.5, 0.006, 0xfaf6ea); k.lamp(axis === 'x' ? a : c + d * 0.03, 1.5, axis === 'x' ? c + d * 0.03 : a, 0xfff6e0, 0.0, false);
 }
 // a close-coupled toilet against a wall: the pan, the cistern with its lid and a chrome flush button, a soft-close seat

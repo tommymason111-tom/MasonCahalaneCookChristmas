@@ -6,6 +6,7 @@ const _sw = {}, _t = new THREE.Vector3();
 import { FOODS, TUNING, pickJunk } from './config.js';
 import { part, merge, vcLambert, cyl, sph, box } from './geo.js';
 import { sameFor } from './perf.js';
+import { isThing } from './things.js';      // (the ones modelled from photos)
 import { canLabelTex } from './textures.js';
 import { batMesh } from './pingpong.js';
 import { HI } from './foodmodels.js';
@@ -494,7 +495,7 @@ export function warmFood() {
 export const HI_NEAR = 3.2;      // (metres: closer than this you see the detailed fast food)
 const sizedMesh = (type, v) => {
   let m = meshFor(type, v);
-  if (HI[type]) { const lod = new THREE.LOD(); lod.addLevel(new THREE.Mesh(hiCache[type] || (hiCache[type] = solidOnly(HI[type](), type)), vcLambert), 0); lod.addLevel(m, HI_NEAR); m = lod; }
+  if (HI[type] && !EXTRA_MESH[type]) { const lod = new THREE.LOD(); lod.addLevel(new THREE.Mesh(hiCache[type] || (hiCache[type] = solidOnly(HI[type](), type)), vcLambert), 0); lod.addLevel(m, HI_NEAR); m = lod; }
   else if (type === 'pint') { const lod = new THREE.LOD(); lod.addLevel(new THREE.Mesh(pintGeo(), vcLambert), 0); lod.addLevel(m, HI_NEAR); m = lod; }      // (the detailed pint close up: pint.js)
   const k = bigFor(FOODS[type]); if (k !== 1) m.scale.multiplyScalar(k); return m; };
 // THE GLOW round food you can pick up: one soft warm halo per item, gently pulsing. All of them are drawn together, as
@@ -598,17 +599,17 @@ export class ItemManager {
         if (c.isLOD) { c.autoUpdate = false; const lv = c.levels; c.getWorldPosition(_bp); const d = _bp.distanceTo(cam) / zoom; let pick = lv[0].object;
           for (const l of lv) { if (d >= l.distance) pick = l.object; } for (const l of lv) l.object.visible = false; m = pick; }
         else if (c.isMesh && !c.isInstancedMesh) m = c;
+        if (m && m.geometry && isThing(m.material)) { m.updateWorldMatrix(true, false); this.inBatch(m); for (const g of m.children) if (g.isMesh && isThing(g.material) && g.visible) { g.updateMatrixWorld(); this.inBatch(g); } continue; }      // (one modelled from a photo, its glass on it: the same, by its own material)
         if (!m || m.material !== vcLambert || !m.geometry) { if (c.isLOD && m) m.visible = true; continue; }      // (any other kind of material: drawn as it was)
-        m.layers.set(31); m.updateWorldMatrix(true, false);      // (not drawn itself: moved to a layer no camera draws. It used to be hidden, which the check above then took for 'hidden for a moment', so a plain-shaped food (no near/far versions: the pudding, the selection box...) vanished for good after the first picture, on the table and in your hand)
-        let b = B.get(m.geometry); if (!b) B.set(m.geometry, b = { im: null, n: 0, cap: 0 });
-        if (b.n >= b.cap) this.growBatch(b, m.geometry, Math.max(8, b.cap * 2));
-        b.im.setMatrixAt(b.n++, m.matrixWorld);
+        m.updateWorldMatrix(true, false); this.inBatch(m);      // (not drawn itself: moved to a layer no camera draws. It used to be hidden, which the check above then took for 'hidden for a moment', so a plain-shaped food (no near/far versions: the pudding, the selection box...) vanished for good after the first picture, on the table and in your hand)
       }
     }
     for (const b of B.values()) { if (!b.im) continue; b.im.count = b.n; b.im.visible = b.n > 0; if (b.n) b.im.instanceMatrix.needsUpdate = true; }
   }
+  inBatch(m) { m.layers.set(31); const B = this.batches; let b = B.get(m.geometry); if (!b) B.set(m.geometry, b = { im: null, n: 0, cap: 0, mat: m.material, order: m.renderOrder });
+    if (b.n >= b.cap) this.growBatch(b, m.geometry, Math.max(8, b.cap * 2)); b.im.setMatrixAt(b.n++, m.matrixWorld); }
   growBatch(b, geo, cap) {
-    const im = new THREE.InstancedMesh(geo, vcLambert, cap); im.material = sameFor(vcLambert, im); im.frustumCulled = false; im.raycast = () => {}; im.name = 'food batch'; im.count = 0;
+    const im = new THREE.InstancedMesh(geo, b.mat, cap); im.material = sameFor(b.mat, im); im.renderOrder = b.order || 0; im.frustumCulled = false; im.raycast = () => {}; im.name = 'food batch'; im.count = 0;
     im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     if (b.im) { im.instanceMatrix.array.set(b.im.instanceMatrix.array.subarray(0, b.n * 16)); this.scene.remove(b.im); b.im.dispose(); }
     b.im = im; b.cap = cap; this.scene.add(im);
@@ -626,6 +627,7 @@ export class ItemManager {
 
   spawn(type, pos, vel = null, v = null) {
     if (this.drinksOnly && FOODS[type] && !FOODS[type].drink && !FOODS[type].prop) type = 'beer';      // (Run the Pub: anything that would turn up is a drink)
+    if (v == null && FOODS[type] && FOODS[type].kinds > 1) v = Math.floor(Math.random() * FOODS[type].kinds);      // (Celebrations: any of the seven)
     const pool = this.pool[type] || (this.pool[type] = []);
     const it = pool.pop() || new Item(type, v ?? 0);
     if (v !== null && v !== undefined) it.setVariant(v);
@@ -860,6 +862,7 @@ function groundRub(it, fe, vy, dt) {
 // how big a kind of food really is, stood up as it's put down: low and high (its shape above and below its middle) and wide (the
 // furthest it reaches from its middle, whichever way it's turned)
 const SIZES = new Map(), _sv = new THREE.Vector3();
+export function forgetSizes() { SIZES.clear(); OUTER.clear(); }      // (their shapes have changed: remade.js)
 export function foodSize(type) {
   let z = SIZES.get(type); if (z) return z; let low = 1e9, high = -1e9, w = 0;
   corners(sizedMesh(type, 0), (v) => { if (v.y < low) low = v.y; if (v.y > high) high = v.y; const d = v.x * v.x + v.z * v.z; if (d > w) w = d; });

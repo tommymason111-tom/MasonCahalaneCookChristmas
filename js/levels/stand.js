@@ -1,0 +1,52 @@
+// THE REMADE THINGS THAT ARE PART OF A ROOM (js/things.js): the sofas, the tree, the fire, the reindeer, the mower... Stood where the old shapes
+// were, all of one material merged in 6 m patches, so a patch costs one draw however much is in it.
+//
+//   stand(k, id, x, y, z, ry, how)       one put there (the middle of its bottom at x, y, z; its front turned from +Z by ry): false if it hasn't come.
+//                                        how: { k: bigger, or [across, up, deep]; turn: [x, y, z]; out: true (it's outdoors: it throws a shadow) }
+//   instead(k, id, at, old)              old() runs as it always did; if the model's here, what old() DREW is thrown away and at ([x, y, z, ry, how], or a
+//                                        list of them) is stood in its place. What it's solid by, its seats, where food appears, its lights and glow all stay.
+//                                        No model: the old shapes. id may be a list (one for each at): all of them, or none
+//   standAll(room, scene)                once the level's built (main.js): draws them
+import * as THREE from 'three';
+import * as things from '../things.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+
+export const has = (id) => [].concat(id).every(i => things.has(i));
+export function stand(k, id, x, y, z, ry = 0, how = null) { if (!things.has(id)) return false; (k.stood || (k.stood = [])).push({ id, x, y, z, ry, ...how }); return true; }
+export function instead(k, id, at, old) {
+  if (!has(id)) return old();
+  const p0 = k.parts.length, r0 = (k.boxRec || []).length, c0 = k.scene.children.length, W = k.bag, w0 = W ? new Map([...W.lists].map(([key, l]) => [key, l.length])) : null, g0 = k.panes ? k.panes.length : 0, ids = [].concat(id);
+  const done = (got) => { for (const g of k.parts.splice(p0)) g.dispose(); if (k.boxRec) k.boxRec.length = r0; if (k.panes) k.panes.length = g0;
+    for (const o of k.scene.children.slice(c0)) { if (o.isLight || o.userData.stays) continue; k.scene.remove(o); }
+    if (W) for (const [key, l] of W.lists) for (const g of l.splice(w0.get(key) || 0)) g.dispose && g.dispose();
+    if (at) { const L = Array.isArray(at[0]) ? at : [at]; L.forEach((a, i) => stand(k, ids[Math.min(i, ids.length - 1)], ...a)); } return got; };
+  const r = old(); return r && r.then ? r.then(done) : done(r);
+}
+// a wrapped present w x h x d: whichever of the six is nearest its shape, stretched to it (never more than a little)
+const PRES = [1, 2, 3, 4, 5, 6].map(i => 'present-' + i);
+export function standPresent(k, i, x, y, z, w, h, d, ry = 0) {
+  const L = PRES.filter(p => things.has(p)); if (L.length < 3) return false; let best = null, bd = 1e9;
+  L.forEach((p, j) => { const s = things.size(p), flip = (s[0] >= s[2]) !== (w >= d), a = flip ? s[2] : s[0], b = flip ? s[0] : s[2], q = [Math.log(w / a), Math.log(h / s[1]), Math.log(d / b)], m = (q[0] + q[1] + q[2]) / 3, off = q.reduce((n, v) => n + Math.abs(v - m), 0) + ((i + j) % L.length) * 0.06; if (off < bd) { bd = off; best = { p, flip, k: q.map(v => Math.exp(THREE.MathUtils.clamp(v, m - 0.22, m + 0.22))) }; } });
+  return stand(k, best.p, x, y, z, ry + (best.flip ? Math.PI / 2 : 0), { k: best.flip ? [best.k[2], best.k[1], best.k[0]] : best.k });
+}
+// THE FAMILY'S CARS (xmas/drive.js puts them there, and you can drive them): park(k, id, x, z, ry, old): old() if the model hasn't come. What one's solid
+// by: a row of boxes along it (the low one is what things can be put down on)
+export function carBlocks(C, x, z, ry) {
+  const s = Math.sin(ry), c = Math.cos(ry), as = Math.abs(s), ac = Math.abs(c), straight = Math.min(as, ac) < 0.05, n = straight ? 1 : 4, L = C.L / n, out = [];
+  for (let i = 0; i < n; i++) { const q = (i + 0.5) * L - C.L / 2, hx = as * L / 2 + ac * C.W / 2, hz = ac * L / 2 + as * C.W / 2, bx = x + s * q, bz = z + c * q, b = { x0: bx - hx, x1: bx + hx, z0: bz - hz, z1: bz + hz, y1: 1.65, hard: true, car: true };
+    b.col = { min: new THREE.Vector3(b.x0 + 0.08, 0, b.z0 + 0.08), max: new THREE.Vector3(b.x1 - 0.08, C.H - 0.04, b.z1 - 0.08) }; out.push(b); }
+  return out;
+}
+export function park(k, id, C, x, z, ry, old) { if (!things.has(id)) return old ? old() : false; const S = k.sc || 1, blocks = carBlocks({ ...C, L: C.L / S, W: C.W / S }, x, z, ry); for (const b of blocks) { k.blockers.push(b); k.colliders.push(b.col); } (k.cars || (k.cars = [])).push({ id, x, z, ry, blocks }); return true; }
+const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _p = new THREE.Vector3(), _t = new THREE.Matrix4();
+export function matrixOf(s, SC = 1, m = _m) { const k = s.k === undefined ? 1 : s.k; _q.setFromEuler(_e.set(0, s.ry, 0)); m.compose(_p.set(s.x * SC, s.y, s.z * SC), _q, Array.isArray(k) ? _s.set(...k) : _s.set(k, k, k)); if (s.turn) m.multiply(_t.makeRotationFromEuler(_e.set(...s.turn))); return m; }
+export function standAll(room, scene) {
+  const SC = room.scale || 1, P = new Map(), out = [];
+  for (const s of room.stood || []) { const L = things.parts(s.id); if (!L) continue; matrixOf(s, SC); const key = Math.floor(s.x * SC / 6) + ',' + Math.floor(s.z * SC / 6) + (s.out ? ':out' : '');
+    for (const [g, mat] of L) { const q = g.clone().applyMatrix4(_m); q.userData = {}; const kk = key + ':' + mat.uuid, e = P.get(kk) || P.set(kk, { mat, list: [], out: !!s.out }).get(kk); e.list.push(q); } }
+  for (const { mat, list, out: o } of P.values()) { const g = list.length > 1 ? mergeGeometries(list, false) : list[0]; if (list.length > 1) for (const q of list) q.dispose(); if (!g) { console.warn('stand: could not merge'); continue; }
+    g.computeBoundingBox(); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.name = 'stood'; m.userData.stood = true; if (mat.transparent) m.renderOrder = 3; m.receiveShadow = !mat.transparent; m.castShadow = o && !mat.transparent; m.updateMatrixWorld(true); scene.add(m); out.push(m); }
+  return out;
+}
+// (where a moving bit goes on the thing it belongs to: across, up and forward of the middle of its bottom)
+export const TOASTER_LEVER = [0.139, 0.145, 0], TOASTER_DOWN = 0.072, LAMP_SHADE = 0.262;      // (the lever, up; how high it is down; how high a table lamp's shade sits on its base)

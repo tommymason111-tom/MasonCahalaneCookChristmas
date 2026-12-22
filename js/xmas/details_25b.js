@@ -12,6 +12,7 @@
 //  24  a funny doormat at each door
 //  25  reflections in the oven glass and the TV screen (tap the TV to switch it off and see the room in it)
 import * as THREE from 'three';
+import * as things from '../things.js';
 import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import { clamp, smooth, TAU, rng, ownTex, quadGeo } from './details_core.js';
 import { looseBy, worldPos, frontDoor, ledges, skyline, wallsAround, inZone, coffeeTable, anchorsOf } from './details_find.js';
@@ -229,11 +230,12 @@ function windChimes(D) {
   // the chime: a wooden top, six silver tubes of different lengths on cords, a striker and a wind sail
   const top = new THREE.Group(); top.position.set(spot.x, spot.y, spot.z); D.scene.add(top);
   const one = (list) => { const b = D.builder(); for (const [g, c, p, r = [0, 0, 0]] of list) b.geo(g, c, p, r); return b.mesh(D.atlas); };
-  top.add(one([[new THREE.CylinderGeometry(0.0015, 0.0015, 0.12, 3), 0x3a3a3a, [0, -0.06, 0]], [new THREE.CylinderGeometry(0.075, 0.075, 0.018, 18), 0x8a5a32, [0, -0.13, 0]]]));
-  const tubes = []; for (let i = 0; i < 6; i++) { const a = i / 6 * TAU, L = 0.22 + i * 0.045, piv = new THREE.Group(); piv.position.set(Math.cos(a) * 0.055, -0.14, Math.sin(a) * 0.055); top.add(piv);
-    piv.add(one([[new THREE.CylinderGeometry(0.001, 0.001, 0.05, 3), 0x3a3a3a, [0, -0.025, 0]], [new THREE.CylinderGeometry(0.008, 0.008, L, 10), 0xc8ccd0, [0, -0.05 - L / 2, 0]]])); tubes.push({ piv, a, ph: Math.random() * 6, vx: 0, vz: 0, rx: 0, rz: 0 }); }
+  const real = ['chime-top', 'chime-tube', 'chime-striker', 'chime-sail'].every(id => things.has(id)), n = real ? 5 : 6;
+  top.add(real ? things.build('chime-top') : one([[new THREE.CylinderGeometry(0.0015, 0.0015, 0.12, 3), 0x3a3a3a, [0, -0.06, 0]], [new THREE.CylinderGeometry(0.075, 0.075, 0.018, 18), 0x8a5a32, [0, -0.13, 0]]]));
+  const tubes = []; for (let i = 0; i < n; i++) { const a = i / n * TAU, L = real ? 0.352 * [0.9, 0.85, 0.94, 0.8, 1][i] : 0.22 + i * 0.045, piv = new THREE.Group(); piv.position.set(Math.cos(a) * 0.055, -0.14, Math.sin(a) * 0.055); top.add(piv);
+    if (real) { const t = things.build('chime-tube'); t.rotation.y = Math.PI / 2 - a; t.scale.y = L / 0.352; piv.add(t); } else piv.add(one([[new THREE.CylinderGeometry(0.001, 0.001, 0.05, 3), 0x3a3a3a, [0, -0.025, 0]], [new THREE.CylinderGeometry(0.008, 0.008, L, 10), 0xc8ccd0, [0, -0.05 - L / 2, 0]]])); tubes.push({ piv, a, ph: Math.random() * 6, vx: 0, vz: 0, rx: 0, rz: 0 }); }
   const strk = new THREE.Group(); strk.position.y = -0.14; top.add(strk);
-  strk.add(one([[new THREE.CylinderGeometry(0.001, 0.001, 0.2, 3), 0x3a3a3a, [0, -0.1, 0]], [new THREE.CylinderGeometry(0.035, 0.035, 0.01, 14), 0x8a5a32, [0, -0.2, 0]], [new THREE.CylinderGeometry(0.001, 0.001, 0.09, 3), 0x3a3a3a, [0, -0.25, 0]], [new THREE.BoxGeometry(0.07, 0.11, 0.004), 0x8a5a32, [0, -0.35, 0]]]));
+  if (real) { const c = things.build('chime-striker'); c.position.y = -0.211; strk.add(c, things.build('chime-sail')); } else strk.add(one([[new THREE.CylinderGeometry(0.001, 0.001, 0.2, 3), 0x3a3a3a, [0, -0.1, 0]], [new THREE.CylinderGeometry(0.035, 0.035, 0.01, 14), 0x8a5a32, [0, -0.2, 0]], [new THREE.CylinderGeometry(0.001, 0.001, 0.09, 3), 0x3a3a3a, [0, -0.25, 0]], [new THREE.BoxGeometry(0.07, 0.11, 0.004), 0x8a5a32, [0, -0.35, 0]]]));
   top.traverse(o => { o.userData.details = true; });
   let gust = 0, gT = 3, sx = 0, sz = 0, svx = 0, svz = 0, cool = 0;
   D.tick((dt) => {

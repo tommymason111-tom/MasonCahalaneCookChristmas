@@ -2,6 +2,8 @@
 // mesh), Christmas lights (low-poly instanced bulbs + glow halos), the Christmas tree, presents, gnomes, the
 // light-up reindeer, lamp posts, benches, the postbox, and the canvas textures
 // (cladding, frosty grass, decking, tarmac, the fake flames, the calendar, the HANGRY-O-METER...).
+import { has, stand } from './stand.js';
+import { size as sizeOf } from '../things.js';
 import * as THREE from 'three';
 import { step } from '../pace.js';
 import { part, sph, cyl, WIND_TAG } from '../geo.js';
@@ -129,7 +131,8 @@ export function parkHome(k, roofs, cladTex, o) {
   wreath(k, dx, 1.75, fz + front * 0.07, front);
   return { r, dx, fz };
 }
-export function wreath(k, x, y, z, dir, R = 0.17) {
+export function wreath(k, x, y, z, dir, R = 0.17, near = false) {      // (near: one of ours, that you walk up to: the remade one)
+  if (near && has('wreath')) { const s = sizeOf('wreath'), q = (R + 0.055) * 2 / s[0]; return stand(k, 'wreath', x, y - s[1] * q / 2, z + dir * s[2] * q / 2, dir > 0 ? 0 : Math.PI, { k: q, out: true }); }
   for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; k.parts.push(part(new THREE.IcosahedronGeometry(0.055, 0), i % 2 ? 0x1e5a2a : 0x2a6a32, [x + Math.cos(a) * R, y + Math.sin(a) * R, z + dir * 0.02])); }
   for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + 0.3; k.parts.push(part(sph(0.018, 5, 4), 0xd01818, [x + Math.cos(a) * R, y + Math.sin(a) * R, z + dir * 0.06])); }
   k.box(0.12, 0.08, 0.03, x, y - R, z + dir * 0.06, 0xc8102e);                                   // the bow
@@ -208,7 +211,8 @@ export function gnome(k, x, z, ry = 0, hat = 0xc8102e, coat = 0x1e4ea8, s = 1) {
 }
 export function solarLight(k, x, z) { k.cyl(0.012, 0.012, 0.3, x, 0.15, z, 0x2a2a2a, 5); k.cyl(0.05, 0.04, 0.06, x, 0.33, z, 0x2a2a2a, 8); k.cyl(0.05, 0.05, 0.012, x, 0.365, z, 0x1a2a4a, 8); bulb(k, x, 0.31, z, 0xfff2d0, 0.028, 0.18); }
 // the light-up reindeer: a white wire frame strung with warm white bulbs, head down grazing
-export function reindeer(k, x, z, ry = 0, s = 1, y0 = 0) {
+export function reindeer(k, x, z, ry = 0, s = 1, y0 = 0, near = false) {
+  if (near && has('reindeer')) { const q = 1.25 * s / sizeOf('reindeer')[1]; stand(k, 'reindeer', x, y0, z, ry + Math.PI / 2, { k: q, out: true }); k.halo(x, y0 + 0.6 * s, z, 1.3 * s, 0xffe8b8); k.blockers.push({ x0: x - 0.6 * s, x1: x + 0.6 * s, z0: z - 0.6 * s, z1: z + 0.6 * s, y1: 1.2, soft: true }); return; }      // (the old one's nose was along +X)
   if (globalThis.__SB_AUDIT) globalThis.__SB_INST = (globalThis.__SB_INST || 0) + 1;      // (the overlap audit: one instance)
   const c = Math.cos(ry), sn = Math.sin(ry), W = (lx, y, lz) => [x + (lx * c + lz * sn) * s, y0 + y * s, z + (-lx * sn + lz * c) * s];
   const seg = (a, b, col = 0xf4f4f0, r = 0.012) => { const A = W(...a), B = W(...b), d = new THREE.Vector3(B[0] - A[0], B[1] - A[1], B[2] - A[2]); const L = d.length(); const g = new THREE.CylinderGeometry(r, r, L, 4); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())); g.translate((A[0] + B[0]) / 2, (A[1] + B[1]) / 2, (A[2] + B[2]) / 2); k.parts.push(part(g, col)); };

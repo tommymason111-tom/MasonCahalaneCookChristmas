@@ -26,6 +26,15 @@ import { buildMore3 } from './details_more3.js';
 // suitcase M39, Paul's toolbox M40, the airer M69, the biscuit-tin sewing kit M70), the doorbell visitors (M62), the car going by
 // and the traffic hum (M77, M78)
 const OWNER_OFF = new Set(['R21', 'M90', 'M91', 'M97', 'M84', 'M83', 'M73', 'M88', 'M10', 'M19', 'M20', 'M31', 'M39', 'M40', 'M69', 'M70', 'M62', 'M77', 'M78']);
+// ...and some have a place of their own, kept clear for them: [x, height (null: the floor), z, turn, width, depth]
+const HOMES = {
+  sandybay: { M46: [3.1, 1.58, -4.6, 0, 0.34, 0.24], M13: [3.6, 1.58, -3.72, Math.PI / 2, 0.44, 0.32], M53: [7.0, null, -4.28, 0.3, 0.46, 0.46], M66: [-6.98, 1.135, 1.3, 0, 0.54, 0.4], M67: [-6.4, 1.135, 1.3, 0, 0.4, 0.3],
+    M43: [2.1, 1.73, 2.63, Math.PI, 0.44, 0.16], M6: [2.57, 1.73, 2.65, Math.PI, 0.44, 0.2], M22: [3.02, 1.73, 2.64, Math.PI, 0.36, 0.2], M15: [5.3, null, -4.62, 0, 0.46, 0.4], M37: [3.54, 1.58, -2.09, 0, 0.36, 0.3], M32: [5.62, 1.3, 2.65, Math.PI, 0.3, 0.2], M3: [8.06, 1.3, 2.65, Math.PI, 0.3, 0.2],
+    M1: [-0.42, 1.58, -3.9, Math.PI / 2, 0.32, 0.24], M38: [-4.6, 1.504, 2.42, Math.PI, 0.24, 0.2], M16: [1.37, 1.58, -4.72, 0, 0.34, 0.2] },
+  tewkes: { M53: [-6.88, 0.74, -16.62, 0, 0.44, 0.44], M66: [-6.23, 0.74, -16.57, 0, 0.52, 0.38], M67: [-7.45, 0.74, -16.55, 0, 0.38, 0.28], M13: [-1.88, 0.92, -7.86, Math.PI / 2, 0.44, 0.32], M63: [-3.77, 0.92, -9.22, 0, 0.22, 0.22], M15: [-4.85, null, -17.05, 0, 0.46, 0.4], M22: [-7.92, 0.92, -7.4, Math.PI, 0.36, 0.26], M16: [-7.9, 0.92, -7.72, Math.PI, 0.34, 0.2], M1: [-5.79, 0.74, -16.55, 0, 0.32, 0.24], M37: [-7.42, 0.92, -7.59, Math.PI, 0.36, 0.28] },
+};
+// the big things pick their places first (a game board, the toaster, a lamp), before the small ones that fit in anywhere
+const BIG = ['M66', 'M53', 'M46', 'M13', 'M42', 'M67', 'M22', 'M43', 'M63', 'M36', 'M14', 'M16', 'M58', 'M38'];
 const MODULES = [['25', build25], ['25b', build25b], ['more1', buildMore1], ['more2', buildMore2], ['more3', buildMore3]];
 export const LATER = { more1: buildMore1, more2: buildMore2, more3: buildMore3 };
 
@@ -36,7 +45,7 @@ export function initDetails(game) {
   const D = {
     THREE, game, room, scene, player, place: room.placeId || 'sandybay', S: room.scale || 1, t: 0,
     snd, loop, westminster, westminsterQ, carriageChime, churchBells, tvBabble, rng,
-    skipped: [], placed: [], list: [], ups: [], culls: [], cam: new THREE.Vector3(), camDir: new THREE.Vector3(),
+    homes: { ...HOMES[room.placeId || 'sandybay'] }, skipped: [], placed: [], list: [], ups: [], culls: [], cam: new THREE.Vector3(), camDir: new THREE.Vector3(),
     note(id, name, ok, why) { (ok ? this.placed : this.skipped).push(ok ? id + ' ' + name : id + ' ' + name + ': ' + why); },
     // a function to run every frame while the camera's within r of pos (or always, with no pos)
     tick(fn, pos = null, r = 12) { const u = { fn, pos, r, on: !pos, id: this.cur }; this.ups.push(u); return u; },
@@ -70,6 +79,7 @@ export function initDetails(game) {
     for (const s of [...(room.foodMarks || []), ...(room.spawns || []), ...((room.fixedSpawns || []).map(f => f.pos))]) if (s) D.map.mark(s.x, s.z, 0.2, 0.2);
     for (const it of (game.items && game.items.items) || []) if (it.pos) { const r = Math.max(0.08, (it.radius || 0.06) + 0.03); D.map.markBox(new THREE.Box3(new THREE.Vector3(it.pos.x - r, 0, it.pos.z - r), new THREE.Vector3(it.pos.x + r, 0, it.pos.z + r)), true); }      // (the food, likewise)
     if (room.stash) D.map.mark(room.stash.x, room.stash.z, 0.4, 0.4);
+    for (const [, [x, , z, ry, w, d]] of Object.entries(D.homes)) D.map.mark(x, z, w, d, ry);      // (kept for what lives there)
     // the level's keep-clear boxes (a fly screen, a doorway, inside the fridges): nothing on the floor there, nothing hung there
     for (const b of (room.anchors && room.anchors.noDetail) || []) { const q = b.min && b.max ? { x0: b.min.x, x1: b.max.x, z0: b.min.z, z1: b.max.z } : b; if (!isFinite(q.x0) || !isFinite(q.x1)) continue;
       for (let z = Math.min(q.z0, q.z1); z <= Math.max(q.z0, q.z1) + 0.025; z += D.map.cell) for (let x = Math.min(q.x0, q.x1); x <= Math.max(q.x0, q.x1) + 0.025; x += D.map.cell) { const i = D.map.idx(x, z); if (i >= 0) D.map.used[i] = 2; } }
@@ -79,9 +89,10 @@ export function initDetails(game) {
     if (room.dogBed) D.map.mark(room.dogBed.x, room.dogBed.z, 0.9, 0.9);
     D.mapMs = performance.now() - t0;
     // the details: each module queues its own (one that fails doesn't stop the rest)
-    const run = (id, name, fn) => { if (OWNER_OFF.has(id)) return; jobs.push(() => { const t1 = performance.now(); D.lastPos = null; D.cur = id; try { const r = fn(); if (D.lastPos) D.where[id] = D.lastPos; D.note(id, name, r === true || r === undefined, typeof r === 'string' ? r : 'could not be placed'); } catch (e) { console.warn('detail ' + id, e); D.note(id, name, false, e.message); } D.times[id] = Math.round(performance.now() - t1); }); };
+    const run = (id, name, fn) => { if (OWNER_OFF.has(id)) return; const J = () => { const t1 = performance.now(); D.lastPos = null; D.cur = id; try { const r = fn(); if (D.lastPos) D.where[id] = D.lastPos; D.note(id, name, r === true || r === undefined, typeof r === 'string' ? r : 'could not be placed'); } catch (e) { console.warn('detail ' + id, e); D.note(id, name, false, e.message); } D.times[id] = Math.round(performance.now() - t1); }; J.big = 1 + BIG.indexOf(id) || 99; jobs.push(J); };
     D.times = {}; D.where = {};
     for (const [name, fn] of MODULES) { yield 1; try { fn(D, run); } catch (e) { console.warn('details ' + name, e); D.skipped.push(name + ': ' + e.message); } }
+    jobs.sort((a, b) => (a.big || 99) - (b.big || 99));      // (sort keeps the rest in the order they were)
     jobs.push(function* () { yield* D.statics.steps(); D.atlas.finish(); D.keepMap(); D.buildMs = performance.now() - t0; D.done = true; });
   });
   D.atlas = new Atlas(2048); D.statics = new Statics(scene, D.atlas); D.taps = new Taps(room);

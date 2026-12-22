@@ -16,6 +16,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 menu = open(os.path.join(ROOT, 'js/xmas/menu.js')).read()
 v = re.search(r"GAME_VERSION = '([^']+)'", menu).group(1)
 
+# (the packs of things, by their fingerprints: js/things.js asks for each by its own, so shapes and pictures of two versions can never be mixed)
+def fp(rel):
+    return hashlib.sha1(open(os.path.join(ROOT, rel), 'rb').read()).hexdigest()[:10]
+T = os.path.join(ROOT, 'assets/things')
+if os.path.isdir(T):
+    open(os.path.join(ROOT, 'js/thingpacks.js'), 'w').write('// (written by tools/stamp.py: the fingerprint of each file in assets/things/)\nexport default ' + json.dumps({f: fp('assets/things/' + f) for f in sorted(os.listdir(T))}) + ';\n')
+
 mods = sorted(os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, '/')
               for d, _, fs in os.walk(os.path.join(ROOT, 'js')) for f in fs if f.endswith('.js'))
 imports = {
@@ -24,8 +31,6 @@ imports = {
     'cannon-es': 'https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js',
     'meshoptimizer/simplifier': 'https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_simplifier.module.js',
 }
-def fp(rel):
-    return hashlib.sha1(open(os.path.join(ROOT, rel), 'rb').read()).hexdigest()[:10]
 for m in mods:
     imports['./' + m] = './' + m + '?v=' + fp(m)
 

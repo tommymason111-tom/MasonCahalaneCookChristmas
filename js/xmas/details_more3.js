@@ -9,6 +9,7 @@
 //  M95 a dog barking a few gardens away   M96 the wind in the hedges   M97 Jimmy's paper aeroplane stuck in the hedge   M98 a new football on the grass (kick it)
 //  M99 solar fairy lights along the fence   M100 a frosty spider's web on the fence, beaded with ice
 import * as THREE from 'three';
+import * as things from '../things.js';
 import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import { TAU, rng, clamp, smooth, ownTex } from './details_core.js';
 import { ledges, skyline, wallsAround, worldPos, inZone, looseBy, anchorsOf } from './details_find.js';
@@ -163,8 +164,8 @@ export function buildMore3(D, run) {
     b.cyl(0.2, 0.2, 0.01, 0, 0.665, 0, 0xdcecf6, 20); for (let i = 0; i < 5; i++) b.box(0.18, 0.002, 0.002, 0, 0.671, -0.04 + i * 0.02, 0xffffff, [0, i * 0.6, 0]);      // the ice, cracked
     put(D, b, s.x, s.y, s.z, s.ry); D.taps.add({ pos: new THREE.Vector3(s.x, s.y + 0.67, s.z), r: 0.2, onTap: () => { D.snd('tinkle', new THREE.Vector3(s.x, s.y + 0.67, s.z), 0.5); toast(D, '🧊 Frozen solid. The birds will have to wait for Nan\'s kettle.', 3); } }); return true; });
   run('M89', 'muddy wellies by the back door', () => { const kz = room.zones.kitchen; if (!kz) return 'no kitchen'; let s = null;
-    for (const [x, z] of [[kz.x0 + 1, kz.z0 - 0.6], [(kz.x0 + kz.x1) / 2, kz.z0 - 0.6], [kz.x0 - 0.6, (kz.z0 + kz.z1) / 2]]) { s = M.place(x, z, 0.36, 0.3, 0.4, { rad: 1.2, inside: (xx, zz) => !room.indoors(xx, zz) && !(lawn && xx > lawn.x0 && xx < lawn.x1 && zz > lawn.z0 && zz < lawn.z1), tol: 0.01 }); if (s) break; }
-    if (!s) return 'no step at the back door'; const b = D.builder(); for (const x of [-0.08, 0.09]) { b.cyl(0.05, 0.055, 0.32, x, 0.16, 0, 0x1e4a2a, 12); b.geo(new THREE.CapsuleGeometry(0.05, 0.12, 4, 8), 0x1e4a2a, [x, 0.04, 0.06], [Math.PI / 2, 0, 0], [1, 1, 0.8]); b.box(0.11, 0.02, 0.27, x, 0.01, 0.04, 0x3a2a1a); for (let i = 0; i < 5; i++) b.sph(0.02, x + (Math.random() - 0.5) * 0.08, 0.04 + Math.random() * 0.1, 0.06 + Math.random() * 0.06, 0x5a3a1a, [1, 0.5, 1]); }
+    for (const [x, z] of [[kz.x0 + 1, kz.z0 - 0.6], [(kz.x0 + kz.x1) / 2, kz.z0 - 0.6], [kz.x0 - 0.6, (kz.z0 + kz.z1) / 2]]) { s = M.place(x, z, ...(things.has('wellies') ? [things.size('wellies')[0], things.size('wellies')[2]] : [0.36, 0.3]), 0.4, { rad: 1.2, inside: (xx, zz) => !room.indoors(xx, zz) && !(lawn && xx > lawn.x0 && xx < lawn.x1 && zz > lawn.z0 && zz < lawn.z1), tol: 0.01 }); if (s) break; }
+    if (!s) return 'no step at the back door'; const b = D.builder(); if (!b.thing('wellies')) for (const x of [-0.08, 0.09]) { b.cyl(0.05, 0.055, 0.32, x, 0.16, 0, 0x1e4a2a, 12); b.geo(new THREE.CapsuleGeometry(0.05, 0.12, 4, 8), 0x1e4a2a, [x, 0.04, 0.06], [Math.PI / 2, 0, 0], [1, 1, 0.8]); b.box(0.11, 0.02, 0.27, x, 0.01, 0.04, 0x3a2a1a); for (let i = 0; i < 5; i++) b.sph(0.02, x + (Math.random() - 0.5) * 0.08, 0.04 + Math.random() * 0.1, 0.06 + Math.random() * 0.06, 0x5a3a1a, [1, 0.5, 1]); }
     put(D, b, s.x, s.y, s.z, s.ry); return true; });
   run('M90', 'a garden gnome in a Santa hat', () => { const s = ground(0.25, 0.25, 0.5, { inside: nearHedge }); if (!s) return 'no room'; const b = D.builder();
     b.cyl(0.07, 0.08, 0.14, 0, 0.07, 0, 0x2a5ac8, 10); b.cyl(0.05, 0.07, 0.08, 0, 0.18, 0, 0x2a8a3a, 10); b.sph(0.045, 0, 0.255, 0, 0xf1c3a5); b.geo(new THREE.ConeGeometry(0.05, 0.08, 10), 0xffffff, [0, 0.225, 0.03], [0.4, 0, 0]); b.geo(new THREE.ConeGeometry(0.05, 0.13, 10), 0xc8102e, [0, 0.33, -0.01], [-0.3, 0, 0]); b.geo(new THREE.TorusGeometry(0.045, 0.012, 6, 12), 0xffffff, [0, 0.285, 0], [Math.PI / 2, 0, 0]); b.sph(0.016, 0, 0.39, -0.04, 0xffffff); b.sph(0.01, 0, 0.26, 0.045, 0xe08a8a);
@@ -196,7 +197,7 @@ export function buildMore3(D, run) {
     put(D, b, x, f.y + 0.02, z, Math.random() * TAU); return true; });
   run('M98', 'a new football on the grass (kick it)', () => { if (!gz) return 'no garden'; const s = ground(0.25, 0.25, 0.3); if (!s) return 'no room';
     const tex = ownTex(128, 64, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#111'; for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) { const x = i * 22 + (j % 2) * 11, y = j * 22 + 10; g.beginPath(); for (let k = 0; k < 5; k++) { const a = k / 5 * TAU; g.lineTo(x + Math.cos(a) * 6, y + Math.sin(a) * 6); } g.fill(); } });
-    const ball = new THREE.Mesh(new THREE.SphereGeometry(0.11, 18, 12), new THREE.MeshLambertMaterial({ map: tex })); ball.position.set(s.x, s.y + 0.11, s.z); ball.userData.details = true; D.scene.add(ball);
+    const ball = things.one('football', { mid: true }) || new THREE.Mesh(new THREE.SphereGeometry(0.11, 18, 12), new THREE.MeshLambertMaterial({ map: tex })); ball.position.set(s.x, s.y + 0.11, s.z); ball.userData.details = true; D.scene.add(ball);
     const bow = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.01, 5, 10), new THREE.MeshLambertMaterial({ color: 0xc8102e })); bow.position.set(0, 0.11, 0); ball.add(bow);
     const v = new THREE.Vector3(); D.tick((dt) => { const ps = [D.player.head, ...(D.game.cast || []).map(c => c.rag.root)]; for (const p of ps) { const dx = ball.position.x - p.x, dz = ball.position.z - p.z, d = Math.hypot(dx, dz); if (d < 0.35 && d > 1e-3 && v.length() < 1) { v.set(dx / d * 3, 1.2, dz / d * 3); D.snd('thud', ball.position, 0.4); } }
       if (v.lengthSq() < 1e-4) return; v.y -= 9.8 * dt; ball.position.addScaledVector(v, dt); const i = M.idx(ball.position.x, ball.position.z); const gy = i >= 0 ? M.top[i] : 0;

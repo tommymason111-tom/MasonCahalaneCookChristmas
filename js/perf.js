@@ -86,7 +86,8 @@ const isCanvas = (im) => (typeof HTMLCanvasElement !== 'undefined' && im instanc
 const OTHER_MAPS = ['normalMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap', 'lightMap', 'specularMap', 'envMap'];
 const matKey = (m) => [m.type, m.transparent, m.opacity, m.side, m.depthWrite, m.depthTest, m.alphaTest, m.color && m.color.getHex(), m.emissive && m.emissive.getHex(), m.polygonOffset, m.polygonOffsetFactor, m.polygonOffsetUnits, m.toneMapped, m.fog, m.blending, m.map.colorSpace].join('|');
 export async function atlasSigns(scene, { page = 2048, pad = 8, cell = 24 } = {}) {
-  const cands = scene.children.filter(o => {
+  // (a level built inside a group of its own (Tewkes Road, a tenth wider than drawn) marks it userData.still: its signs too)
+  const cands = [scene, ...scene.children.filter(o => o.userData.still)].flatMap(h => h.children).filter(o => {
     if (!o.isMesh || o.isInstancedMesh || !o.userData.sign || o.userData.live || o.userData.sign === 'photo' || !o.visible || o.children.length) return false;
     const m = o.material, t = m && m.map, g = o.geometry;
     if (Array.isArray(m) || !t || !t.image || !isCanvas(t.image) || !g.attributes.uv || g.attributes.position.count > 64 || g.groups.length > 1) return false;
@@ -138,7 +139,7 @@ export async function atlasSigns(scene, { page = 2048, pad = 8, cell = 24 } = {}
       const mesh = new THREE.Mesh(merged, mat); mesh.name = 'signs'; mesh.renderOrder = members[0].renderOrder; mesh.receiveShadow = members.some(o => o.receiveShadow); mesh.castShadow = members.some(o => o.castShadow);
       mesh.matrixAutoUpdate = false; mesh.updateMatrix(); scene.add(mesh); draws++; await step();
       let at = 0; for (const o of members) { const n = o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count;
-        const t = o.material.map; o.userData.packed = { mesh, start: at, count: n }; at += n;
+        const t = o.material.map; o.userData.packed = { mesh, start: at, count: n, on: o.parent }; at += n;
         o.removeFromParent(); packed++;
         // (if anything draws on this sign's picture again, it comes back out as its own sign: see unpackSign)
         (t.__packedSigns || (t.__packedSigns = [])).push(o); t.__onRedraw = () => { for (const s of t.__packedSigns.splice(0)) unpackSign(scene, s); };
@@ -153,7 +154,7 @@ export async function atlasSigns(scene, { page = 2048, pad = 8, cell = 24 } = {}
 export function unpackSign(scene, o) {
   const pk = o.userData.packed; if (!pk) return; o.userData.packed = null;
   const pos = pk.mesh.geometry.attributes.position; if (pos.array) { for (let i = pk.start; i < pk.start + pk.count; i++) pos.setXYZ(i, 0, -1000, 0); pos.needsUpdate = true; }
-  scene.add(o);
+  (pk.on || scene).add(o);
 }
 
 // FURNITURE NEAR A SPOT: the level's blocking boxes (room.blockers: thousands in the pub) sorted into 2m squares, so
