@@ -92,6 +92,7 @@ Every update bumps the version (like Ronnie Simulator).
   `tools/shoulders.py` (its notes say how) and put into the skin once, as they're skinned. **After changing a model's shoulders or
   sleeves, or anyone's `sh` / `el` marks in family.js, run `tools/shoulders.mjs` then `tools/shoulders.py`**, then `tools/stamp.py`
   (with the wrong marks the file is left out and the console says so). `?shoulders=0` shows them without it.
+  `handRoom` there also measures how far out each forearm hangs so the hands rest beside the hips (`rag.handOut`, used by character.js and gait.js).
 - Views: `tools/scanview.html?m=<id>` (a model front-on with a grid), `tools/levelview.html?place=<id>&cam=x,y,z&look=x,y,z`.
 
 ## Rules from the owner

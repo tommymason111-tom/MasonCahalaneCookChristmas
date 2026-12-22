@@ -339,8 +339,9 @@ export class Character {
     // NO TWINS (solid posing): each arm drifts on its own slow sway, and each person has one arm a touch further forward
     // and one elbow a touch more bent (motion.js asym), so the two sides are never a mirror image
     const sw2 = M ? -0.6 * sway + Math.sin(rt * 0.57 + ph + 1.9) * 0.02 : -sway, fw = A ? A.fwd : 0, eb = A ? A.elb : 0;
-    r.aim('uArmL', 0.1 + shift * 0.02, -1, 0.02 + sway + fw); r.aim('lArmL', 0.05, -1, 0.16 + sway * 0.6 + fw + eb);
-    r.aim('uArmR', -0.1 + shift * 0.02, -1, 0.02 + sw2 - fw); r.aim('lArmR', -0.05, -1, 0.16 + sw2 * 0.6 - fw - eb);
+    const hoL = r.handOut ? r.handOut.L : 0, hoR = r.handOut ? r.handOut.R : 0;      // (the hands just off the hips: shoulders.js handRoom)
+    r.aim('uArmL', 0.1 + shift * 0.02, -1, 0.02 + sway + fw); r.aim('lArmL', 0.05 + hoL, -1, 0.16 + sway * 0.6 + fw + eb);
+    r.aim('uArmR', -0.1 + shift * 0.02, -1, 0.02 + sw2 - fw); r.aim('lArmR', -0.05 - hoR, -1, 0.16 + sw2 * 0.6 - fw - eb);
     // CONTRAPPOSTO: the weight on one leg: the hips drop on the free side and sit over the standing foot (gait.js), the
     // shoulders tilt the other way (~3 deg), the chest turns a touch toward the free leg, and the head tilts back toward
     // level (an S through the body, not a stack of blocks)

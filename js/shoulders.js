@@ -92,6 +92,20 @@ function finer(geo, sk, ok, L) {
   for (const A of at) geo.setAttribute(A.name, new THREE.BufferAttribute(A.all(), A.n, A.norm)); geo.setIndex(Array.from(I)); return { ...sk, skinIndex: SI.all(), skinWeight: SW.all() };
 }
 
+// ROOM FOR THE HANDS: hanging from where the shoulders really are, straight-down arms would put the hands inside wide hips or a
+// full skirt. How far out each forearm hangs (character.js setIdlePose, gait.js), so the hand rests just off the body instead
+function handRoom(r, geo, sk, spec) {
+  const P = geo.attributes.position, n = P.count, k = spec.kH, SI = sk.skinIndex, SW = sk.skinWeight, D = r.defs, B0 = D.length, ex = r.extraBones || [], out = {};
+  const armB = new Set(); D.forEach((d, i) => { if (/Arm/.test(d.name)) armB.add(i); }); ex.forEach((e, i) => { if (/Arm/.test(e.name || '')) armB.add(B0 + i); }); spec.names.forEach((nm, i) => { if (/Arm|shoulder|clavicle|forearm|wrist|elbow/i.test(nm)) armB.add(i); });
+  for (const s of ['L', 'R']) {
+    const u = D.find(d => d.name === 'uArm' + s), l = D.find(d => d.name === 'lArm' + s), sg = u.a.x < 0 ? -1 : 1, LU = u.a.distanceTo(u.b), LL = l.a.distanceTo(l.b), hand = LL * 0.8, y1 = u.a.y - LU * 0.99 - LL * 0.62, y0 = y1 - LL * 0.36, z = u.a.z + 0.02 * LU + 0.16 * LL, bins = new Float32Array(8);
+    for (let i = 0; i < n; i++) { const y = P.getY(i); if (y < y0 || y > y1 || Math.abs(P.getZ(i) - z) > 0.06 * k) continue; const x = P.getX(i) * sg; if (x <= 0) continue; let a = 0; for (let j = 0; j < 4; j++) if (armB.has(SI[i * 4 + j])) a += SW[i * 4 + j]; if (a > 0.3) continue;
+      const b = Math.min(7, Math.floor((y - y0) / (y1 - y0) * 8)); if (x > bins[b]) bins[b] = x; }
+    const w = bins.reduce((x, y) => x + y, 0) / 8, need = w + 0.024 * k - (Math.abs(u.a.x) + 0.1 * LU + 0.05 * hand);
+    out[s] = +Math.max(0, Math.min(0.3, need / hand)).toFixed(4); }
+  return out;
+}
+
 // D: a person's own grids. Changes geo's points and the light on them, returns their weights (pace: a breather between the steps)
 export async function naturalShoulders(r, geo, sk, D, pace) {
   const spec = rigSpec(r); if (!spec || !D || !D.L) return sk;
@@ -131,6 +145,7 @@ export async function naturalShoulders(r, geo, sk, D, pace) {
       const mx = nx * (1 - t) + t * rx, my = ny * (1 - t) + t * ry, mz = nz * (1 - t) + t * rz, l2 = Math.hypot(mx, my, mz) || 1; N[q] = mx / l2; N[q + 1] = my / l2; N[q + 2] = mz / l2;
     }
   }
+  try { r.handOut = handRoom(r, geo, { skinIndex: SI, skinWeight: SW }, spec); } catch (e) { r.handOut = null; }
   geo.setAttribute('position', new THREE.BufferAttribute(P, 3)); if (N) geo.setAttribute('normal', new THREE.BufferAttribute(N, 3)); geo.boundingBox = geo.boundingSphere = null;
   return { ...sk, skinIndex: SI, skinWeight: SW };
 }

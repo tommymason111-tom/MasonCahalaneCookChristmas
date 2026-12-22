@@ -418,7 +418,8 @@ export class Gait {
       this.armDir(sx * sb, -cb * Math.cos(ts), cb * Math.sin(ts), st, ct, sl, cl);
       const u0 = _v.x, u1 = _v.y, u2 = _v.z;
       const ang = ts + el, cross = 0.18 * run * Math.max(0, fw) * mw;
-      this.armDir(sx * (sb * 0.6 - cross), -cb * Math.cos(ang), cb * Math.sin(ang), st, ct, sl, cl);
+      const ho = r.handOut ? r.handOut[S] * 0.8 * (1 - 0.7 * run) : 0;      // (the hands off the hips: shoulders.js handRoom)
+      this.armDir(sx * (sb * 0.6 - cross + ho), -cb * Math.cos(ang), cb * Math.sin(ang), st, ct, sl, cl);
       if (W > 0.999) { r.aim('uArm' + S, u0, u1, u2); r.aim('lArm' + S, _v.x, _v.y, _v.z); }
       else { _q2.copy(P['uArm' + S]); r.aim('uArm' + S, u0, u1, u2); P['uArm' + S].copy(_q2.slerp(P['uArm' + S], W)); _q2.copy(P['lArm' + S]); r.aim('lArm' + S, _v.x, _v.y, _v.z); P['lArm' + S].copy(_q2.slerp(P['lArm' + S], W)); }
     }
