@@ -608,7 +608,8 @@ class Markers {
     const h = e.d.handle ? e.d.handle() : e.c; this.dGlow.position.copy(h); this.dGlow.scale.setScalar(0.18 + 0.08 * k); this.dGlow.material.opacity = 0.8 * k;
     this.dTag.position.set(e.c.x + e.out.x * 0.1, b.max.y + 0.12, e.c.z + e.out.z * 0.1); this.dTag.visible = !open;
   }
-  dispose() { this.g.scene.remove(this.root); }
+  // (the lot goes with it: a new set's made every time the game starts again. The glow and the puff are shared, and so is a sprite's own shape)
+  dispose() { this.g.scene.remove(this.root); this.root.traverse(o => { if (o.isMesh || o.isLineSegments) o.geometry.dispose(); const m = o.material; if (m) { if (m.map && m.map !== GLOW && m.map !== PUFF) m.map.dispose(); m.dispose(); } }); }
 }
 
 // ---------------------------------------------------------------- the GPS: the way there, turn by turn, only ever where you can walk (ways.js)
