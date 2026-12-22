@@ -88,6 +88,11 @@ await breathe();
 const APP_API = { switchTo: (p) => switchTo(p), get busy() { return APP.busy; }, get waiting() { return waiting(); }, get hall() { return APP.wait; }, get pick() { return APP.pick; }, times: () => APP.times, pause: (on) => APP.world && APP.world.setPaused(on), onChip, setPiece: (f) => hallNow().setPiece(f), readout: (on) => readout(on), takeMeBack: () => APP.world && APP.world.takeMeBack(), again: () => APP.world && !APP.busy && APP.world.replay(), get comfort() { return APP.comfort; }, get ui() { return APP.ui; }, renderer: () => renderer, get world() { return APP.world; }, menu: (screen) => vrChoose(screen) };
 const APP = { pick: allowed(PICK), world: null, busy: false, session: null, wait: null, touch: null, cb: {}, away: false, lost: false, times: [] };
 const renderer = new THREE.WebGLRenderer({ antialias: quality.antialias(), powerPreference: 'high-performance' });
+// (three's own compileAsync never answers if something it's waiting on is cleared away meanwhile, or the graphics are lost: whoever was arriving, or the
+// hallway, would wait for ever. This one leaves those out, and never waits longer than 20 seconds)
+renderer.compileAsync = (what, cam, into = null) => { const ms = renderer.compile(what, cam, into), P = renderer.properties, t0 = performance.now(); return new Promise(done => {
+  const look = () => { for (const m of ms) { const p = P.has(m) ? P.get(m).currentProgram : null; if (!p || p.isReady()) ms.delete(m); } if (!ms.size || performance.now() - t0 > 20000) done(what); else setTimeout(look, 10); };
+  if (renderer.extensions.get('KHR_parallel_shader_compile')) look(); else setTimeout(look, 10); }); };
 renderer.setPixelRatio(quality.pixelRatio());
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;

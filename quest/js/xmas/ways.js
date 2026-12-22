@@ -20,7 +20,10 @@ const NO = 0, OK = 1, TIGHT = 2, MESS = 3, KIND = 3, WALL = 4, REACH = 8, THING 
 export const STEP = 0.3;      // (between the lights)
 const DI = [1, -1, 0, 0, 1, 1, -1, -1], DJ = [0, 0, 1, -1, 1, -1, 1, -1], W = [0, 10, 15, 130];
 const COST = []; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) for (let d = 0; d < 2; d++) COST.push(Math.round((W[a] + W[b]) / 2 * (d ? 1.414 : 1)));
-const _a = new THREE.Vector3(), _c = new THREE.Vector3(), clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
+const _a = new THREE.Vector3(), _c = new THREE.Vector3(), _b = new THREE.Box3(), clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
+
+// where a line from (x, z), going (X, Z), first meets a box seen from above: 0.. 1 of the way along (2: it doesn't. Stood in it: that one doesn't count)
+export function cross(x, z, X, Z, b) { let a = 0, c = 1; for (let i = 0; i < 2; i++) { const p = i ? z : x, d = i ? Z : X, lo = i ? b.z0 : b.x0, hi = i ? b.z1 : b.x1; if (Math.abs(d) < 1e-6) { if (p < lo || p > hi) return 2; continue; } let q = (lo - p) / d, w = (hi - p) / d; if (q > w) { const t = q; q = w; w = t; } if (q > a) a = q; if (w < c) c = w; if (a > c) return 2; } return a > 0 ? a : 2; }
 
 export class Ways {
   constructor(room) {
@@ -97,6 +100,16 @@ export class Ways {
   me(x, z) { const k = this.near(x, z); return k >= 0 ? k : this.near(x, z, REACH, 40, true); }
   // is there a wall between here and there? (not: what the thing itself is in)
   walled(ax, az, bx, bz, own = null) { const l = Math.hypot(bx - ax, bz - az), n = Math.ceil(l / 0.05); for (let s = 0; s <= n; s++) { const t = n ? s / n : 0, x = ax + (bx - ax) * t, z = az + (bz - az) * t, k = this.idx(x, z); if (k < 0) return true; if (!(this.K[k] & WALL)) continue; if (own && own.some(b => x > b.x0 - 0.06 && x < b.x1 + 0.06 && z > b.z0 - 0.06 && z < b.z1 + 0.06)) continue; return true; } return false; }
+  // what might be between you and somebody, up to `far` from (x, z): { tall: walls, tall cupboards, doors wherever they've been left; low: worktops, tables }
+  about(x, z, far) {
+    const L = this.solidB || (this.solidB = (() => { const doors = new Set((this.room.doors || []).map(d => d && d.blk).filter(Boolean)), out = []; for (const b of this.room.blockers || []) { if (b.soft || b.pocket || b.door || doors.has(b) || !(b.x1 > b.x0 - 1) || b.x0 < -9000) continue; const fl = this.floor((b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2), top = (b.y1 ?? 1) - fl; if (top < 0.35 || (b.y0 || 0) - fl > 1.5) continue; out.push({ x0: b.x0, x1: b.x1, z0: b.z0, z1: b.z1, tall: top > 1.2 }); } return out; })());
+    const A = { tall: [], low: [] }; for (const b of L) if (b.x0 < x + far && b.x1 > x - far && b.z0 < z + far && b.z1 > z - far) A[b.tall ? 'tall' : 'low'].push(b);
+    for (const d of this.big()) { const b = d.box && d.box.isBox3 ? _b.copy(d.box) : d.w ? (_b.min.set(0, 0, -0.03), _b.max.set(d.w, d.h, 0.03), _b) : null; if (!b) continue; d.group.updateWorldMatrix(true, false); b.applyMatrix4(d.group.matrixWorld); if (b.min.x < x + far && b.max.x > x - far && b.min.z < z + far && b.max.z > z - far) A.tall.push({ x0: b.min.x, x1: b.max.x, z0: b.min.z, z1: b.max.z }); }
+    return A; }
+  // could you see somebody stood at (X, Z) from (x, z)? 2: all of them. 1: over something low. 0: no, not properly
+  sees(A, x, z, X, Z) { const l = Math.hypot(X - x, Z - z) || 1, ox = -(Z - z) / l * 0.17, oz = (X - x) / l * 0.17; for (const b of A.tall) for (let k = -1; k <= 1; k++) if (cross(x, z, X + ox * k - x, Z + oz * k - z, b) < 1) return 0; for (const b of A.low) if (cross(x, z, X - x, Z - z, b) < 1) return 1; return 2; }
+  // can somebody stand there? 0: no (a wall, furniture, something on the floor, nowhere you can get to); 1: it's a bit close to something; 2: yes
+  free(x, z) { const k = this.idx(x, z), v = k < 0 ? 0 : this.K[k], q = v & KIND; return !(v & REACH) || q === NO || q === MESS ? 0 : q === TIGHT ? 1 : 2; }
   // where you'd stand to reach it. out: the way its cupboard or fridge faces
   stand(g, out) {
     const { nx, nz, K } = this, own = (this.room.blockers || []).filter(b => !b.soft && g.x > b.x0 && g.x < b.x1 && g.z > b.z0 && g.z < b.z1), gf = this.floor(g.x, g.z), ci = Math.floor((g.x - this.x0) / C), cj = Math.floor((g.z - this.z0) / C); let best = -1, bs = Infinity;

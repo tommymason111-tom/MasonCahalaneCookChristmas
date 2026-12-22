@@ -10,11 +10,10 @@ import * as V from './vrcards.js';
 import { box, merged, fairy } from './vrhall.js';
 import { FAMILY } from './family.js';
 import { art, IMG, picture, plain, nameOf, sheet, quiet, Panel, Pointer, comfortPanel } from './vrparts.js';
+import { cross } from './ways.js';
 import { controllerOf, handsIdle } from '../player.js';
 
 const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _u = new THREE.Vector3(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4(), _c = new THREE.Color(), _box = new THREE.Box3(), SOFT = '#6d4d3e', clamp = THREE.MathUtils.clamp;
-// where a line from (x, z), going (X, Z), first meets a box seen from above: 0.. 1 of the way along (2: it doesn't. Stood in it: that one doesn't count)
-function cross(x, z, X, Z, b) { let a = 0, c = 1; for (const [p, d, lo, hi] of [[x, X, b.x0, b.x1], [z, Z, b.z0, b.z1]]) { if (Math.abs(d) < 1e-6) { if (p < lo || p > hi) return 2; continue; } let q = (lo - p) / d, w = (hi - p) / d; if (q > w) { const t = q; q = w; w = t; } if (q > a) a = q; if (w < c) c = w; if (a > c) return 2; } return a > 0 ? a : 2; }
 // (how far off the cards are, when there's room: two metres, where they're easy on the eyes and you can see all of one without moving your head)
 const AWAY = 2;
 const again = (t, w, h, px, draw) => { const c = t.image, g = c.getContext('2d'), k = px / 1000; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.scale(k, k); draw(g, w * 1000, h * 1000); t.needsUpdate = true; };
