@@ -36,7 +36,7 @@ import { picOf } from './famtex.js';
 import { SMALL_DEVICE } from './letgo.js';
 import { Rig, refineSkin, underlayMesh } from './rig.js';      // (THE FINE RIG: the bones between the parts, rig.js)
 import { clothMeshes, pixels as clothPixels } from './skirt.js';      // (a long dress rebuilt as cloth: skirt.js)
-import { partsIn, legWeights, shortsWeights, underMarks, UNDER, CLOTH } from './legs.js';      // (legs and clothes marked in the model's own file: legs.js)
+import { partsIn, legWeights, shortsWeights, underMarks, UNDER, OVER, CLOTH } from './legs.js';      // (legs and clothes marked in the model's own file: legs.js)
 import { texSampler, hemSplit, handCut, handWeights, armSeparate } from './segment.js';      // (body parts told apart by the scan's shape and picture: segment.js)
 const NO_SHOULDERS = typeof location !== 'undefined' && /[?&]shoulders=0\b/.test(location.search);      // (?shoulders=0: without shoulders.js, to compare, and for tools/shoulders.py to measure from)
 const NO_RIG = typeof location !== 'undefined' && /[?&]rig=0\b/.test(location.search);      // (?rig=0: without it, to compare)
@@ -566,7 +566,7 @@ export class Ragdoll {
         // (a leg up inside the clothes is drawn behind them: legs.js underMarks)
         .replace('#include <common>', '#include <common>\nattribute vec4 aUnder;')
         .replace('#include <project_vertex>', `#include <project_vertex>
-        if (aUnder.x > 0.0) { vec4 uv4 = mvPosition; uv4.xyz += normalize(mvPosition.xyz) * (aUnder.x * ${UNDER.toFixed(3)}); gl_Position = projectionMatrix * uv4; }`);
+        if (aUnder.x + aUnder.y > 0.0) { vec4 uv4 = mvPosition; uv4.xyz += normalize(mvPosition.xyz) * (aUnder.x * ${UNDER.toFixed(3)} - aUnder.y * ${OVER.toFixed(3)}); gl_Position = projectionMatrix * uv4; }`);
       sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vBindY; varying vec3 vBindP; uniform float uOrange, uHair, uHairY, uCoat, uBlink; uniform vec3 uHairCol, uCoatCol, uEyeL, uEyeR, uLidCol; uniform vec2 uCoatY, uEyeSz; uniform vec4 uEyeA0, uEyeA1, uEyeB0, uEyeB1; uniform vec3 uLidCs[6]; varying vec3 vLidN;')
         .replace('#include <map_fragment>', `#include <map_fragment>
         // A BLINK: the upper lid comes down over the painted eye (nothing when open). The lid follows the eye's own opening
