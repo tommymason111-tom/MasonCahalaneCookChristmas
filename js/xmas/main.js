@@ -605,14 +605,19 @@ function restartInPlace() {
   // everyone: on their feet, back about the house
   seatClaims.clear(); const sp = (inside.length >= 4 ? inside : spots0).slice().sort(() => Math.random() - 0.5);
   cast.forEach((c, i) => { const s = sp[i % Math.max(1, sp.length)] || { x: room.start.x + i * 0.6, y: room.start.z - 2 };
-    if (life) { life.habits.stop(c); life.release(c); } if (c.rag.mode !== 'anim') c.rag.setMode('anim', 0);
-    c.state = 'idle'; c.stateT = 0; c.seated = false; c.glide = null; c.path = null; c.chase = null; c.faceYaw = null; c.active = true; c.life = { k: 'none', until: 0 }; c.nextMove = 1 + Math.random() * 4; c.stoopK = 0;
-    c.rag.placeAt(s.x, s.y, Math.random() * 6);
-    if (c.stick && c.stick.mode !== 'hand') { c.stick.mode = 'hand'; c.stick.tipSet = false; } });
+    onFeet(c, s.x, s.y, Math.random() * 6);
+  });
   if (teddy) { teddy.carriedBy = null; const l = who('lisa'); teddy.place(l ? l.rag.root.x + 0.6 : room.start.x, l ? l.rag.root.z + 0.4 : room.start.z - 1); teddy.setMode('follow'); }
   G.over = false; clock.getDelta();
   mode = SEL.mode === 'hangry' ? new Hangry(game) : SEL.mode === 'fling' ? new Fling(game) : null; window.XM.mode = mode; hud.setMode(SEL.mode); if (mode) mode.start();
   window.__restartMs = performance.now() - t0;
+}
+// (whatever they were up to, they're stood here, nothing on their mind)
+function onFeet(c, x, z, yaw) {
+  if (life) { life.habits.stop(c); life.release(c); } if (c.rag.mode !== 'anim') c.rag.setMode('anim', 0);
+  c.state = 'idle'; c.stateT = 0; c.seated = false; c.glide = null; c.path = null; c.chase = null; c.faceYaw = null; c.active = true; c.life = { k: 'none', until: 0 }; c.nextMove = 1 + Math.random() * 4; c.stoopK = 0;
+  c.rag.placeAt(x, z, yaw);
+  if (c.stick && c.stick.mode !== 'hand') { c.stick.mode = 'hand'; c.stick.tipSet = false; }
 }
 function gameOver(title, lines) {
   if (G.over) return; G.over = true;
@@ -653,15 +658,17 @@ const into = (aside, fn) => { const rt = renderer.getRenderTarget(), xr = render
 // as quick as any other
 // REHEARSED: the first time the browser runs any piece of the game it's slow at it (it only makes fast code of what it's seen run a few
 // dozen times), so the first pictures used to take two or three times as long as the rest. So the house is lived in for a moment first,
-// unseen, behind the hallway: everyone moving, the doors, the physics, the lot, looked at from the start spot all the way round
-const REHEARSE = 24, rehCam = camera.clone(false); XM.rehearsed = [];
+// unseen, behind the hallway: everyone moving, the doors, the physics, the lot, looked at from the start spot all the way round. Then
+// everyone goes all floppy for a few pictures, as they do when you grab one of them, so that isn't slow the first time either; and
+// they're stood back where they were
+const REHEARSE = 26, FLOP = 14, rehCam = camera.clone(false); XM.rehearsed = [];
 async function rehearse(aside) {
-  const say = Character.sayGate, lock = player.menuLock;
-  for (let k = 0; k < REHEARSE && !W.dead; k++) { const t0 = performance.now();
-    Character.sayGate = () => false; player.menuLock = true;
-    try { frame(1 / 72); rehCam.position.set(room.start.x, player.floorY + 1.6, room.start.z); rehCam.rotation.set(-0.1, room.start.yaw + k * Math.PI / 4, 0, 'YXZ'); into(aside, () => renderer.render(scene, rehCam)); }
-    finally { Character.sayGate = say; player.menuLock = lock; }
-    XM.rehearsed.push(+(performance.now() - t0).toFixed(1)); await nextFrame(); }
+  const say = Character.sayGate, lock = player.menuLock, were = []; Character.sayGate = () => false; player.menuLock = true;
+  try { for (let k = 0; k < REHEARSE && !W.dead; k++) { const t0 = performance.now();
+    if (k === FLOP) for (const c of cast) if (c.state === 'idle' && !c.seated && c.rag.mode === 'anim') { were.push([c, c.rag.root.x, c.rag.root.z, c.rag.yaw, c.hits]); c.grabbed(); }
+    frame(1 / 72); rehCam.position.set(room.start.x, player.floorY + 1.6, room.start.z); rehCam.rotation.set(-0.1, room.start.yaw + k * Math.PI / 4, 0, 'YXZ'); into(aside, () => renderer.render(scene, rehCam));
+    XM.rehearsed.push(+(performance.now() - t0).toFixed(1)); await nextFrame(); } }
+  finally { Character.sayGate = say; player.menuLock = lock; if (!W.dead) for (const [c, x, z, yaw, hits] of were) { c.grabbedBy = 0; c.hits = hits; c.pendingLine = null; onFeet(c, x, z, yaw); } }
 }
 async function ready() {
   if (!renderer.xr.isPresenting) return; PM('ready'); const aside = asideTarget();

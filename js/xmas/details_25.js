@@ -406,7 +406,7 @@ function fridges(D) {
   let n = 0; const fr = (D.room.doors || []).filter(d => /fridge/i.test(d.name || ''));
       // (no painted contents: the fridge's own things show; just its light)
   for (const d of fr) {
-    const grp = d.group; if (!grp || !grp.parent) continue; grp.updateWorldMatrix(true, false);
+    const grp = d.group; if (!grp || !grp.parent || !Number.isFinite(d.closed) || !Number.isFinite(d.openA)) continue; grp.updateWorldMatrix(true, false);      // (Sandy Bay's fridge is another kind of door, already lit inside)
     const par = grp.parent.matrixWorld, H = grp.position.clone(), w = d.w || 0.6, h = d.h || 1.2;
     const at = (ang, u, v) => new THREE.Vector3(u * Math.cos(ang), v, -u * Math.sin(ang)).add(H).applyMatrix4(par);
     const h0 = at(d.closed, 0, 0), e0 = at(d.closed, w, 0), e1 = at(d.openA, w, 0), top = at(d.closed, 0, h);
