@@ -44,52 +44,53 @@ export async function buildStreet(C, H) {
   const pole = (x, z) => { k.cyl(0.11, 0.14, 8.0, x, 4.0, z, 0x5a4a3a, 8, { block: true }); k.box(1.1, 0.1, 0.1, x, 7.4, z, 0x4a3a2a); for (const dx of [-0.45, -0.15, 0.15, 0.45]) k.cyl(0.03, 0.03, 0.08, x + dx, 7.48, z, 0x8a8a8a, 6); for (let i = 0; i < 6; i++) k.box(0.14, 0.02, 0.04, x, 0.6 + i * 0.3, z + 0.12, 0x6a6a6a); return new THREE.Vector3(x, 7.5, z); };
   const wire = (a, b, sag = 0.5) => { const n = 10; for (let i = 0; i < n; i++) { const t0 = i / n, t1 = (i + 1) / n, P = (t) => new THREE.Vector3().lerpVectors(a, b, t).add(new THREE.Vector3(0, -sag * 4 * t * (1 - t), 0)); stick(k, P(t0), P(t1), 0.008, 0.008, 0x1a1a1a, 3); } };
   const poles = [-56, -32, -7.4, 17, 41].map(x => pole(x, ZPAVE + 0.35));
-  for (let i = 0; i < poles.length - 1; i++) { wire(poles[i], poles[i + 1], 0.6); wire(poles[i].clone().add(new THREE.Vector3(0.3, -0.05, 0)), poles[i + 1].clone().add(new THREE.Vector3(0.3, -0.05, 0)), 0.65); await step(); }
+  for (let i = 0; i < poles.length - 1; i++) { await step(); wire(poles[i], poles[i + 1], 0.6); wire(poles[i].clone().add(new THREE.Vector3(0.3, -0.05, 0)), poles[i + 1].clone().add(new THREE.Vector3(0.3, -0.05, 0)), 0.65); await step(); }
   wire(poles[2], new THREE.Vector3(-1.5, 3.4, -0.2), 0.45); wire(poles[2], new THREE.Vector3(-11.0, 3.2, 0.0), 0.4); wire(poles[3], new THREE.Vector3(12.5, 3.2, 0.2), 0.4); wire(poles[2], new THREE.Vector3(-4.0, 3.2, FRONT2 + 0.1), 0.6); wire(poles[3], new THREE.Vector3(14.0, 3.2, FRONT2 + 0.1), 0.6);
   await step();
   lampPost(k, 4.2, ZPAVE2 + 0.4, PI); lampPost(k, -24, ZPAVE + 0.4, 0); lampPost(k, 28, ZPAVE + 0.4, 0); lampPost(k, -40, ZPAVE2 + 0.4, PI);
 
   // ======================================================== THE NEAR NEIGHBOURS (detailed): brick bungalows with rendered front gables
-  const neighbour = (x0, x1, zf, dir, { v = 0, chimney = false, gable = 'right', door = 'left', render = true, win = 0xf4f2ec, lights = null, drive = 'left', D = 9.6, car: carCol = null } = {}) => {
+  const neighbour = async (x0, x1, zf, dir, { v = 0, chimney = false, gable = 'right', door = 'left', render = true, win = 0xf4f2ec, lights = null, drive = 'left', D = 9.6, car: carCol = null } = {}) => {
     const Wd = x1 - x0, zb = zf - dir * D, zc = (zf + zb) / 2, cx = (x0 + x1) / 2, F = (o) => zf + dir * o, ry = dir > 0 ? 0 : PI;
     k.texBox(Wd, 2.5, D, cx, 1.25, zc, BRICK, { tile: 0.6, collide: true, block: true });
     // the roof: hipped, with a front gable over one half (rendered white, white bargeboards)
     const zlo = Math.min(zf, zb) - 0.35, zhi = Math.max(zf, zb) + 0.35, roofMat = C.mats.roofMats[v % C.mats.roofMats.length];
     const main = hipRoof(Q, k, roofMat, { x0: x0 - 0.35, x1: x1 + 0.35, z0: zlo, z1: zhi, y: 2.5, p: 0.55 + (v % 3) * 0.04, axis: 'x' });
-    if (gable) { const gx0 = gable === 'right' ? cx + 0.2 : x0, gx1 = gable === 'right' ? x1 : cx - 0.2, gw = gx1 - gx0 + 0.6, depth = 4.5, ga = gx0 - 0.3, gb = gx1 + 0.3, gz0 = dir > 0 ? zf - depth : zf - 0.3, gz1 = dir > 0 ? zf + 0.3 : zf + depth;
+    await step(); if (gable) { const gx0 = gable === 'right' ? cx + 0.2 : x0, gx1 = gable === 'right' ? x1 : cx - 0.2, gw = gx1 - gx0 + 0.6, depth = 4.5, ga = gx0 - 0.3, gb = gx1 + 0.3, gz0 = dir > 0 ? zf - depth : zf - 0.3, gz1 = dir > 0 ? zf + 0.3 : zf + depth;
       const R2 = hipRoof(Q, k, roofMat, { x0: ga, x1: gb, z0: gz0, z1: gz1, y: 2.5, p: 0.6, axis: 'z', ends: dir > 0 ? { z1: 'open' } : { z0: 'open' }, edges: dir > 0 ? { x0: true, x1: true, z0: false, z1: false } : { x0: true, x1: true, z0: false, z1: false } });
       const tan = (R2.top - 2.5) / (gw / 2), sh = new THREE.Shape([new THREE.Vector2(gx0, 2.5 + 0.3 * tan), new THREE.Vector2(gx1, 2.5 + 0.3 * tan), new THREE.Vector2((gx0 + gx1) / 2, R2.top - 0.03)]);
       if (render) { const g = new THREE.ShapeGeometry(sh); const uv = g.attributes.uv, p = g.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / 1.2, p.getY(i) / 1.2); g.translate(0, 0, F(0.01)); Q.geo(rendMat, g); k.box(gx1 - gx0, 1.7, 0.02, (gx0 + gx1) / 2, 2.5 - 0.85 + 0.15, F(0.012), 0xf2f0ea); }
       const len = Math.hypot(gw / 2, R2.top - 2.5), ang = Math.atan2(R2.top - 2.5, gw / 2); for (const s of [-1, 1]) k.box(len, 0.18, 0.04, (gx0 + gx1) / 2 - s * gw / 4, (2.5 + R2.top) / 2 - 0.06, F(0.32), 0xf4f2ec, { rot: [0, 0, s * ang] }); }
     if (chimney) { const chx = x0 + Wd * 0.3, chz = zc, ch = main.top + 0.8; k.texBox(0.55, ch - 2.0, 0.9, chx, 2.0 + (ch - 2.0) / 2, chz, BRICK, { tile: 0.6 }); k.box(0.65, 0.08, 1.0, chx, ch + 0.04, chz, 0x8a8478); k.cyl(0.09, 0.11, 0.3, chx, ch + 0.22, chz, 0xb86a3a, 8); }
+    await step();
     // a TV aerial, the windows (white or anthracite), the door with a little canopy, the drive and a bit of front garden
     { const ax = x0 + Wd * 0.65, ay = main.top; k.cyl(0.015, 0.015, 1.5, ax, ay + 0.6, zc, 0x9a9a9a, 6); for (let i = 0; i < 6; i++) k.box(0.012, 0.012, 0.5 - i * 0.05, ax + 0.05 + i * 0.07, ay + 1.25, zc, 0x9a9a9a); }
     const gw0 = gable === 'right' ? cx + 0.8 : x0 + 0.8, gw1 = gable === 'right' ? x1 - 0.8 : cx - 0.8, ow0 = gable === 'right' ? x0 + 0.8 : cx + 0.8;
     C.appliedWin('x', zf, dir, (gw0 + gw1) / 2, 1.45, gw1 - gw0, 1.2, C.mats.winMats[v % 6], { bars: 2, frame: win, lights: lights ? lights[0] : null, nets: true });
-    C.appliedWin('x', zf, dir, ow0 + 0.8, 1.5, 1.4, 1.1, C.mats.darkGlass, { bars: 1, frame: win });
+    await step(); C.appliedWin('x', zf, dir, ow0 + 0.8, 1.5, 1.4, 1.1, C.mats.darkGlass, { bars: 1, frame: win });
     const dx = door === 'left' ? x0 + Wd * 0.45 : x0 + Wd * 0.55; k.box(0.95, 2.05, 0.05, dx, 1.03, F(0.03), [0xf4f4f0, 0x3a3d42, 0x6a1a24, 0x1e4a32][v % 4]); Q.add(C.mats.wreathMat, 0.34, 0.34, dx, 1.5, F(0.06), ry);
     k.box(1.3, 0.08, 0.8, dx, 2.3, F(0.4), 0x5a3a2a); k.box(1.1, 0.12, 0.5, dx, 0.06, F(0.3), 0xb8b0a4);
-    if (lights) C.icicles(x0 - 0.3, x1 + 0.3, F(0.42), lights[1] ? lights[1][0] : 0xf4f8ff, Math.round(Wd * 4), 2.38);
+    await step(); if (lights) C.icicles(x0 - 0.3, x1 + 0.3, F(0.42), lights[1] ? lights[1][0] : 0xf4f8ff, Math.round(Wd * 4), 2.38);
     const fz0 = Math.min(zf, F(dir > 0 ? ZPAVE - zf : -(FRONT2 - ZPAVE2))), fz1 = Math.max(zf, F(dir > 0 ? ZPAVE - zf : -(FRONT2 - ZPAVE2)));
     polyFloor([[[x0 - 0.9, fz0], [x1 + 0.9, fz0], [x1 + 0.9, fz1], [x0 - 0.9, fz1]]], TX.blockPaveTex(), 0.0044, 1.6);
-    const lx0 = drive === 'left' ? cx : x0 - 0.6, lx1 = drive === 'left' ? x1 + 0.6 : cx; polyFloor([[[lx0, fz0 + 0.3], [lx1, fz0 + 0.3], [lx1, fz1 - 0.3], [lx0, fz1 - 0.3]]], TX.grassTex(), 0.011, 1.6);      // (well clear of the paving under it: no flicker from across the road)
+    await step(); const lx0 = drive === 'left' ? cx : x0 - 0.6, lx1 = drive === 'left' ? x1 + 0.6 : cx; polyFloor([[[lx0, fz0 + 0.3], [lx1, fz0 + 0.3], [lx1, fz1 - 0.3], [lx0, fz1 - 0.3]]], TX.grassTex(), 0.011, 1.6);      // (well clear of the paving under it: no flicker from across the road)
     for (let i = 0; i < 4; i++) { const bx = lx0 + 0.6 + i * (lx1 - lx0 - 1.2) / 3, bz = (fz0 + fz1) / 2 + (i % 2 - 0.5) * 1.2, r = 0.35 + (i % 3) * 0.12; { const col = [0x2a5a24, 0x3a6a2a, 0x8a1a1a, 0xd8609a][(i + v) % 4]; if (LEAFY_HI) leafBush(k, bx, r * 0.9, bz, r * 1.05, { base: 0, h: r * 1.9, cols: [col, new THREE.Color(col).multiplyScalar(1.15).getHex(), new THREE.Color(col).multiplyScalar(0.85).getHex()] }); else windy({ sway: 0.025, flutter: 0.006, base: 0, h: r * 1.9 }, () => k.parts.push(part(new THREE.IcosahedronGeometry(r, 1), col, [bx, r * 0.9, bz]))); } k.blockers.push({ x0: bx - r, x1: bx + r, z0: bz - r, z1: bz + r, y1: r * 2 }); }
-    if (carCol != null) car(k, drive === 'left' ? x0 + 1.6 : x1 - 1.6, (fz0 + fz1) / 2 + dir * 0.3, dir > 0 ? PI : 0, carCol, { kind: 'hatch', frost: false });
+    await step(); if (carCol != null) car(k, drive === 'left' ? x0 + 1.6 : x1 - 1.6, (fz0 + fz1) / 2 + dir * 0.3, dir > 0 ? PI : 0, carCol, { kind: 'hatch', frost: false });
     return main; };
   await step();
   const L1 = [[0xff3030, 0x30ff50, 0x3080ff, 0xffd030], [0xfff6e0]], L2 = [[0x80c8ff], [0xffffff]], L4 = [[0xffd030], [0xfff6e0]];
   // our side: next door both ways, one more each way
-  neighbour(-18.6, -9.6, -0.6, 1, { v: 1, chimney: true, gable: 'right', door: 'left', lights: L1, drive: 'right', car: 0x8a1a1a }); await step();
-  neighbour(9.8, 18.8, 0.2, 1, { v: 2, gable: 'left', door: 'right', win: 0x3a3d42, lights: L2, drive: 'left' }); await step();
-  neighbour(-34.6, -25.4, -0.3, 1, { v: 3, gable: 'left', lights: L4 });
+  await neighbour(-18.6, -9.6, -0.6, 1, { v: 1, chimney: true, gable: 'right', door: 'left', lights: L1, drive: 'right', car: 0x8a1a1a }); await step();
+  await neighbour(9.8, 18.8, 0.2, 1, { v: 2, gable: 'left', door: 'right', win: 0x3a3d42, lights: L2, drive: 'left' }); await step();
+  await neighbour(-34.6, -25.4, -0.3, 1, { v: 3, gable: 'left', lights: L4 });
   await step();
-  neighbour(25.2, 34.4, 0.0, 1, { v: 4, chimney: true, gable: 'right', lights: L1, car: 0x1e3a6a }); await step();
+  await neighbour(25.2, 34.4, 0.0, 1, { v: 4, chimney: true, gable: 'right', lights: L1, car: 0x1e3a6a }); await step();
   // the fences between the front gardens (brown, close-boarded, low at the front)
   for (const x of [-9.0, -24.6, 9.2, 24.6]) { k.texBox(0.05, 1.2, 6.0, x, 0.6, 3.0, TX.closeBoardTex(), { tile: 0.8, block: true }); }
   // across the road (their fronts face us)
   const ACROSS = [[-37.5, -28.5, 'left', 0, false], [-21.5, -12.5, 'right', 1, true], [-6.5, 2.5, 'left', 2, false], [9.0, 18.0, 'right', 3, true], [24.5, 33.5, 'left', 4, false]];
   await step();
-  for (const [x0, x1, gable, i, ch] of ACROSS) neighbour(x0, x1, FRONT2, -1, { v: i + 2, chimney: ch, gable, door: i % 2 ? 'left' : 'right', win: i % 2 ? 0x3a3d42 : 0xf4f2ec, lights: [L1, L2, L4][i % 3], drive: i % 2 ? 'left' : 'right', car: i % 2 ? [0xf4f4f0, 0x2a2a2a][i % 2] : null }); await step();
+  for (const [x0, x1, gable, i, ch] of ACROSS) await neighbour(x0, x1, FRONT2, -1, { v: i + 2, chimney: ch, gable, door: i % 2 ? 'left' : 'right', win: i % 2 ? 0x3a3d42 : 0xf4f2ec, lights: [L1, L2, L4][i % 3], drive: i % 2 ? 'left' : 'right', car: i % 2 ? [0xf4f4f0, 0x2a2a2a][i % 2] : null }); await step();
   car(k, -10.0, ZROAD + 1.1, PI / 2, 0xc8c8cc, { kind: 'hatch', frost: false }); await step(); car(k, 21.0, ZROAD2 - 1.1, -PI / 2, 0x3a5a8a, { kind: 'saloon', frost: false });
 
   // ======================================================== THE REST OF THE ROAD (cheap: instanced bungalows into the fog), the backs behind the garden

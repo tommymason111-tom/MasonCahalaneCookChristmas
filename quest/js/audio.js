@@ -27,9 +27,11 @@ let _pv = 1;                   // this sound's own little pitch wobble (the same
 
 // back from the background on an iPhone: its audio is 'suspended' or 'interrupted' and stays silent until something
 // resumes it, and a resume only works from a tap. So: try as soon as the page is back, and again on the next touch
-let wakeHooked = false;
+let wakeHooked = false, asleep = false;
+// (the menu's up over the game: nothing's heard till you're back in it, whatever's tapped)
+export function sleepAudio(on) { asleep = on; try { if (ctx) on ? ctx.suspend() : ctx.resume(); } catch (e) {} }
 function hookWake() { if (wakeHooked) return; wakeHooked = true;
-  const wake = () => { try { if (ctx && ctx.state !== 'running' && ctx.state !== 'closed') ctx.resume(); } catch (e) {} };
+  const wake = () => { try { if (ctx && !asleep && ctx.state !== 'running' && ctx.state !== 'closed') ctx.resume(); } catch (e) {} };
   document.addEventListener('visibilitychange', () => { if (!document.hidden) wake(); });
   for (const ev of ['pointerdown', 'touchend', 'keydown']) window.addEventListener(ev, wake, { capture: true, passive: true }); }
 // everything muffled (0 none .. 1 as if underwater): near death in Search & Destroy, your ears ringing

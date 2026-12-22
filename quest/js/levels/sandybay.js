@@ -335,8 +335,8 @@ export async function buildSandyBay(scene, sel = {}) {
   };
   await step();
   extWall('x', HZ1, HX0, HX1, 1, WIN.front, frontPaint, [XW, XBA, XK, P1]); await step();
-  extWall('x', HZ0, HX0, HX1, -1, WIN.back, backPaint, [XW, XC0, XC1, P1]);
-  extWall('z', HX0, HZ0 + WT, HZ1 - WT, -1, [], (z) => z < ZM ? PAINT.red : PAINT.yel, [ZM]);
+  extWall('x', HZ0, HX0, HX1, -1, WIN.back, backPaint, [XW, XC0, XC1, P1]); await step();
+  extWall('z', HX0, HZ0 + WT, HZ1 - WT, -1, [], (z) => z < ZM ? PAINT.red : PAINT.yel, [ZM]); await step();
   extWall('z', HX1, HZ0 + WT, HZ1 - WT, 1, WIN.end, () => PAINT.lounge); await step();
   // glazing
   glaze('x', HZ1, ...WF.yel, Y(0.9), Y(2.05), 1, { panes: 3 });                                      // the yellow bedroom
@@ -458,7 +458,7 @@ export async function buildSandyBay(scene, sel = {}) {
     // on the deck: a charcoal rattan sofa (covered for winter) and its table on the end strip, pots with clipped bay
     // balls by the front door, a lit reindeer
     // a GREY CORNER SOFA in the deck's front corner (along the front glass and back along the end), its grey table
-    deckSofa = KR2.cornerSofa({ k, loose }, x1 - 0.1, z1 - 0.1, FL, { la: 2.3, lb: 1.7 }); await step();
+    deckSofa = await KR2.cornerSofa({ k, loose }, x1 - 0.1, z1 - 0.1, FL, { la: 2.3, lb: 1.7 }); await step();
     note('SANDY BAY SOCIAL: SUMMER BBQS AT JOAN\'S (BRING YOUR OWN CHAIR)', 0.5, 0.22, deckSofa.tx, FL + deckSofa.th + 0.004, deckSofa.tz, [-Math.PI / 2, 0, 0], '#5ec8c8', '#ffffff', 34); await step();
     for (const [x, z] of [[FD.x0 - 0.42, HZ1 + 0.36], [FD.x1 + 0.45, HZ1 + 0.36]]) loose('furniture', 'a bay tree in a pot', 10, () => { k.cyl(0.24, 0.2, 0.5, x, FL + 0.25, z, 0x3a3c40, 12); k.cyl(0.02, 0.02, 0.5, x, FL + 0.75, z, 0x5a4030, 5); k.parts.push(part(new THREE.IcosahedronGeometry(0.3, 1), 0x2f5a26, [x, FL + 1.15, z])); k.blockers.push({ x0: x - 0.24, x1: x + 0.24, z0: z - 0.24, z1: z + 0.24, y1: FL + 1.4 });
       bulb(k, x + 0.12, FL + 1.2, z + 0.22, 0xffd890, 0.015, 0.05); bulb(k, x - 0.15, FL + 1.05, z + 0.18, 0xffd890, 0.015, 0.05); });
@@ -774,10 +774,10 @@ export async function buildSandyBay(scene, sel = {}) {
     // front (one footrest up), the grey high-back chair in the front corner, the black folding chair by the tree
     const take = (n0) => { for (let i = n0; i < k.seats.length; i++) quizSeats.push({ ...k.seats[i] }); };
     const KWS = { x: P1 + 0.06 + 0.48, z: TVZ - 0.55, len: 2.4 };
-    let n0 = k.seats.length; KR2.reclinerSofa(X, { x: KWS.x, z: KWS.z, len: KWS.len, ry: -Math.PI / 2, seats: 3 }); await step(); take(n0);
+    let n0 = k.seats.length; await KR2.reclinerSofa(X, { x: KWS.x, z: KWS.z, len: KWS.len, ry: -Math.PI / 2, seats: 3 }); await step(); take(n0);
     const WL = { a: [5.4, 5.95], b: [7.8, 8.35] };                                          // the two tall narrow windows on the front wall
     const LS = { x: (WL.a[1] + WL.b[0]) / 2, z: ZI1 - 0.475 - 0.1, len: 2.3 };
-    n0 = k.seats.length; KR2.reclinerSofa(X, { x: LS.x, z: LS.z, len: LS.len, ry: 0, seats: 3, footUp: [2] }); await step(); take(n0);
+    n0 = k.seats.length; await KR2.reclinerSofa(X, { x: LS.x, z: LS.z, len: LS.len, ry: 0, seats: 3, footUp: [2] }); await step(); take(n0);
     await step();
     { const cx = WL.a[0] - 0.2, cz = ZI1 - 0.95; n0 = k.seats.length; loose('furniture', 'a dining chair', 6, () => KR2.greyChair(X, cx, cz, Math.atan2(XI1 - cx, TVZ - cz))); await step(); take(n0); }
     // her side table at the sofa's end, with THE TIN
@@ -822,7 +822,7 @@ export async function buildSandyBay(scene, sel = {}) {
     // THE TREE by the French doors: tall and slim, warm white lights, red poinsettias, silver and red baubles, red ribbons,
     // a big red-and-gold bow on top, presents under it; the TAKE YOUR PICK board in the back corner, the folding chair
     TREE = { x: XI1 - 0.58, z: ZI0 + 0.66 };      // (in the back right-hand corner as you come in from the kitchen, by the tall window)
-    { const TH = 2.45, TR = 0.46; xmasTree(k, TREE.x, TREE.z, { h: TH, R: TR, rnd }); await step();
+    { const TH = 2.45, TR = 0.46; await xmasTree(k, TREE.x, TREE.z, { h: TH, R: TR, rnd }); await step();
       const surf = (f, a, o = 1) => { const y = 0.42 + f * (TH - 0.62), r = TR * (1 - f * 0.88) * o; return [TREE.x + Math.cos(a) * r, y, TREE.z + Math.sin(a) * r]; };
       for (let i = 0; i < 26; i++) { const f = 0.05 + (i / 26) * 0.8, a = i * 2.39, [px, py, pz] = surf(f, a, 1.02);
         for (let p2 = 0; p2 < 6; p2++) { const g = new THREE.SphereGeometry(0.03, 6, 4); g.scale(1.6, 0.35, 0.7); g.translate(0.035, 0, 0); g.rotateY(p2 * Math.PI / 3); k.parts.push(part(g, p2 % 2 ? 0xc8102e : 0xb00e22, [px, py, pz], [Math.sin(a) * 0.6, 0, -Math.cos(a) * 0.6])); }
@@ -1155,7 +1155,7 @@ export async function buildSandyBay(scene, sel = {}) {
       RM.radiatorTRV(X, ZE + DW, (XW + XS) / 2 - 0.1, 0.6, 1);
       RM.steelSwitch(X, 'x', ZE + DW, XS - DW - 0.22, 1.2, 1, 1); RM.steelSwitch(X, 'z', XS - DW, AC.z1 + 0.16, 1.2, -1, 2); await step();
       RM.mirrorConsole(X, XW + DW, (D.red.z1 + D.yel.z0) / 2, 1, rnd); await step();
-      RM.airingCupboard(X, XS + DW, XA - DW, ZE + DW, ZM - DW, rnd); await step();
+      await RM.airingCupboard(X, XS + DW, XA - DW, ZE + DW, ZM - DW, rnd); await step();
       { const w = AC.z1 - AC.z0 - 0.04, hx = XS - DW - 0.022, hz = AC.z1 - 0.02;      // (shut; tap it to look inside)
         F.architrave(k, 'z', XS, AC.z0, AC.z1, 2.05, 0.1);
         opener('the airing cupboard', [hx, 0, hz], { axis: 'y', angle: 1.55 }, () => RM.oakDoor(X, hx, hz, -Math.PI / 2, w)); await step(); }
@@ -1168,7 +1168,7 @@ export async function buildSandyBay(scene, sel = {}) {
       RM.slidingCupboard(X, CB.xw, CB.xf, CB.z0, CB.z1, IH, PAINT.hall, { open: true }); await step();
       // (its front door slid OPEN by the front door: coats on the rail, scarves and hats on the shelf, shoes and boots on
       // the floor, a bag, an umbrella; Nan's leaflets on the shelf and a bundle of post SORTED BY MICHAEL)
-      { const bay = RM.cupboardOpenBay(X, CB.xw, CB.xf, CB.z0, CB.z1, IH, rnd), sx = (CB.xw + CB.xf) / 2; await step();
+      { const bay = await RM.cupboardOpenBay(X, CB.xw, CB.xf, CB.z0, CB.z1, IH, rnd), sx = (CB.xw + CB.xf) / 2; await step();
         note('SORTED BY MICHAEL (ALL THE SAME POSTCODE)', 0.2, 0.08, CB.xf - 0.01, 1.83, bay.z0 + 0.32, Math.PI / 2, '#ffffff', '#c8102e', 30); await step();
         note('LEAFLETS: 200 TO DO. (BINGO FIRST.)', 0.16, 0.08, CB.xf - 0.01, 1.83, bay.z1 - 0.18, Math.PI / 2, '#fff3c0', '#c8102e', 34, '#c8102e');
         k.spawns.push(new THREE.Vector3(sx, 1.8, bay.z0 + 0.3)); }
@@ -1288,7 +1288,7 @@ export async function buildSandyBay(scene, sel = {}) {
   for (const [m, key] of loosePend) if (mats[key]) m.material = mats[key];
   for (const [key] of W.lists) { await step(); const g = W.merged(key); await step(); if (!g) continue; const mat = mats[key]; if (!mat) { console.warn('sandybay: no material for', key); continue; } const m = new THREE.Mesh(g, mat); m.userData.bag = key; scene.add(m);
     if (key === 'hedge' || key === 'laurel') windMesh(m, 'height', { y0: 0.25, y1: key === 'laurel' ? 1.9 : 1.2, sway: 0.016, flutter: 0.005 }); }      // (the hedges stir in the wind from the ground up: wind.js)
-  await step(); placeHomes(scene, resort.homes, { siding: { white: mats.sidW, band: mats.sidB, grey: mats.sidG }, roof: mats.roof, trim: vcLambert }); await step();
+  await step(); await placeHomes(scene, resort.homes, { siding: { white: mats.sidW, band: mats.sidB, grey: mats.sidG }, roof: mats.roof, trim: vcLambert }); await step();
   buildBulbs(k, scene);
   await step();
   // the outdoor furniture of the whole resort merged in big 30 m tiles (a handful of draws for the street, the club,

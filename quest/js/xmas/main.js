@@ -8,7 +8,7 @@ import { ItemManager } from '../foods.js';
 import { Character } from '../character.js';
 import { Crumbs, Words, Tint } from '../fx.js';
 import { Player, xrThings, makeHands } from '../player.js';
-import { initAudio, sfx, setListener, setAmbience, setMuted, audioCtx } from '../audio.js';
+import { initAudio, sfx, setListener, setAmbience, setMuted, audioCtx, sleepAudio } from '../audio.js';
 import { createPhysics } from '../physics.js';
 import { setupTouch } from '../touch.js';
 import { fetchModel, forgetModels, FLOOR, Ragdoll } from '../ragdoll.js';
@@ -135,6 +135,7 @@ const wake = () => { if (frameWaiters.length) { const w = frameWaiters.splice(0)
 function tick() {
   wake();
   if (waiting()) { carols.update(); APP.wait.frame(); return; }
+  if (APP.menu) return;      // (the menu's up over the game: it waits, not moved on or drawn)
   if (APP.mending) return;      // (the graphics have been taken away: nothing in the house can be drawn till it's been made again)
   if (APP.world) { if (APP.ui && renderer.xr.isPresenting) try { APP.ui.update(); } catch (e) { console.error('headset cards', e); } APP.world.frame(); }
 }
@@ -599,6 +600,10 @@ let paused = false;
 // tab's sessionStorage). It restarts where it is, no reload: the house, the family and the models are all still here. (If that
 // goes wrong: in the headset it's all put back behind the hallway, so you never leave it (switchTo()); on a screen, the page loads again)
 function replay() { if (!mode || mode.dispose) { try { restartInPlace(); return; } catch (e) { console.warn('restart', e); } } if (renderer.xr.isPresenting) { switchTo({}); return; } location.href = addressOf(SEL); }
+// BACK IN FROM THE MENU, no page load: the same person in the same house, the same game again, or the other one it's laid out for
+// (Nan's Hangry and Free Roam have the same house; Fling the Family has its own garden)
+const plays = (p) => p.me === ME && p.place === SEL.place && (p.mode === SEL.mode || (p.mode !== 'fling' && SEL.mode !== 'fling'));
+function playHere(m) { SEL.mode = game.modeId = m; replay(); if (player.flatMode) touch.show(true); else startFlat(); }
 function setPaused(on) { paused = on; document.body.classList.toggle('paused', on); hud.pause(on, { where: () => ({ hangry: "🍫 Nan's Hangry", fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode] + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, headBob: (v) => { if (v != null) { player.headBob = !!v; try { localStorage.setItem('xm_headbob', v ? '1' : '0'); } catch (e) {} } return player.headBob !== false; }, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
 function restartInPlace() {
   const t0 = performance.now();
@@ -618,7 +623,8 @@ function restartInPlace() {
   });
   if (teddy) { teddy.carriedBy = null; const l = who('lisa'); teddy.place(l ? l.rag.root.x + 0.6 : room.start.x, l ? l.rag.root.z + 0.4 : room.start.z - 1); teddy.setMode('follow'); }
   G.over = false; clock.getDelta();
-  mode = SEL.mode === 'hangry' ? new Hangry(game) : SEL.mode === 'fling' ? new Fling(game) : null; window.XM.mode = mode; hud.setMode(SEL.mode); if (mode) mode.start();
+  mode = SEL.mode === 'hangry' ? new Hangry(game) : SEL.mode === 'fling' ? new Fling(game) : null; window.XM.mode = mode; hud.setMode(SEL.mode); if (!mode) hud.objective(''); wantStart = false; startMode();      // (as soon as whoever it needs is in)
+  if (detKnown) for (const o of scene.children) detKnown.add(o);      // (all of this goes straight in: the shaders are the ones it had before)
   window.__restartMs = performance.now() - t0;
 }
 // (whatever they were up to, they're stood here, nothing on their mind)
@@ -845,16 +851,18 @@ function freeSpot() { const list = (SEL.mode === 'fling' ? spots0 : inside.lengt
   spotsGiven.push(s); if (spotsGiven.length > 12) spotsGiven.shift(); return s; }
 const spotsGiven = [];
 const stage = new THREE.Scene();
+// (something taken out of the house while it waits off to the side is taken from there too: it doesn't come back in on its own)
+{ const out = scene.remove; scene.remove = function (...os) { for (const o of os) if (o && o.parent === stage) stage.remove(o); return out.apply(this, os); }; }
 // (the details, while they're being built: whatever a slice of building adds to the house waits off to the side, out of
 // sight, while its shaders are built (compileAsync), then goes in: so nothing new stops a frame to build its shaders)
 let detKnown = null, detHeld = [], detBusy = false;
 function stageDetails() {
   for (const o of scene.children) if (!detKnown.has(o)) { detKnown.add(o); settleMaterials(o); if (!o.isLight && !o.isCamera && !(o.userData && o.userData.live)) detHeld.push(o); }
-  if (detHeld.length && !detBusy) { detBusy = true; const batch = detHeld.splice(0, waiting() ? detHeld.length : 1);      // (one thing at a time: a browser that can't build shaders on its own threads waits for each in turn, a short stop each)
+  if (detHeld.length && !detBusy) { detBusy = true; const batch = detHeld.splice(0, waiting() ? detHeld.length : 1).filter(o => o.parent === scene);      // (one thing at a time: a browser that can't build shaders on its own threads waits for each in turn, a short stop each)
     for (const o of batch) { scene.remove(o); stage.add(o); }
     const vis = batch.map(o => o.visible); for (const o of batch) o.visible = true;
     const p = renderer.compileAsync(stage, camera, scene); batch.forEach((o, i) => { o.visible = vis[i]; });      // (the shaders are listed straight away: then they're left to build)
-    p.catch(() => {}).then(() => { for (const o of batch) { if (o.parent === stage) { stage.remove(o); scene.add(o); } } detBusy = false; }); }
+    Promise.race([p, sleep(8000)]).catch(() => {}).then(() => { for (const o of batch) { if (o.parent === stage) { stage.remove(o); scene.add(o); } } detBusy = false; }); }
   if (details && details.ready && !detHeld.length && !detBusy) detKnown = null;
 }
 // WHAT'S LEFT (the little details, and everyone's grip on the things they might hold): got on with while you're still choosing, on the
@@ -972,13 +980,29 @@ async function dispose() {
   Character.ALL.clear(); Character.sayGate = null; Character.hearers = null; Gait.eye = null; FLOOR.at = null; window.__onSnd = null; look.rich = null;
   scene.onBeforeRender = () => {}; scene.clear(); stage.clear();
 }
-return { replay, takeMeBack, recentred, heightAgain, SEL, toast: (t, s) => hud.toast(t, s), scene, camera, player, frame, fit: fitCamera, startFlat, toVR, outOfVR, hold, peopleIn, ready, inAt, setPaused, isPaused: () => paused, dispose, W };
+return { replay, plays, playHere, takeMeBack, recentred, heightAgain, SEL, toast: (t, s) => hud.toast(t, s), scene, camera, player, frame, fit: fitCamera, startFlat, toVR, outOfVR, hold, peopleIn, ready, inAt, setPaused, isPaused: () => paused, dispose, W };
 }
 
 // ================================================================ THE PAGE AND THE HEADSET
 const addressOf = (p) => location.pathname + `?go=1&me=${encodeURIComponent(p.me)}&place=${encodeURIComponent(p.place)}&mode=${encodeURIComponent(p.mode)}`;
-// (on a screen the menu's a page of its own. In the headset it's the cards in the hallway: nobody's put out of VR to choose)
-function toMenu() { if (APP.vrMenu && renderer.xr.isPresenting) { APP.vrMenu(); return; } try { sessionStorage.removeItem('xm_dev'); sessionStorage.setItem('xm_at', '1'); } catch (e) {} location.href = location.pathname + '?at=what'; }      // (what-to-play, just this once: menu.js)
+// (in the headset it's the cards in the hallway: nobody's put out of VR to choose. On a screen what-to-play comes up over the game,
+// at once: the game waits behind it, stopped and quiet. Out of developer mode, it's the page loaded again)
+function toMenu() {
+  if (APP.vrMenu && renderer.xr.isPresenting) { APP.vrMenu(); return; }
+  const w = APP.world; let dev = false; try { dev = sessionStorage.getItem('xm_dev') === '1'; } catch (e) {}
+  if (w && !APP.busy && !dev && window.xmasOpen) { if (APP.menu) return; APP.menu = true; blackbox.step('menu'); w.hold(true); sleepAudio(true); if (APP.touch) { APP.touch.busy(true); APP.touch.busy(false); APP.touch.show(false); } document.body.classList.remove('playing'); window.xmasOpen(APP.pick, picked); return; }
+  try { sessionStorage.removeItem('xm_dev'); sessionStorage.setItem('xm_at', '1'); } catch (e) {} location.href = location.pathname + '?at=what'; }      // (what-to-play, just this once: menu.js)
+// LET'S GO, with a game already there: the same house and person starts again where it is, straight away. Another house, or somebody
+// else: on a computer this one's cleared away and that one's made, behind the loading screen (switchTo)
+function shutMenu() { if (!APP.menu) return; APP.menu = false; window.xmasShut(); sleepAudio(false); if (APP.world) APP.world.hold(false); }
+function picked(p) {
+  const w = APP.world; p = allowed(p); APP.menu = false; document.getElementById('ready-screen').hidden = true;
+  if (w && w.plays(p)) { sleepAudio(false); w.hold(false); APP.pick = p; blackbox.begin([p.me, p.place, p.mode].join(' ')); blackbox.step('playing'); document.body.classList.add('playing'); w.playHere(p.mode); return; }
+  if (SMALL_DEVICE) { window.xmasLoading(); location.href = addressOf(p); return; }      // (a phone: by loading the page. Measured, the next house goes up before the browser has given all of the last one's memory back: about 300 to 500 MB more at the worst moment than from a fresh page, and iPhones close a page for that)
+  switchTo(p);
+}
+// (a screen's loading screen, in place of the headset's hallway)
+const PAGE = { on: false, show() { document.body.classList.remove('flat', 'playing'); window.xmasLoading(); window.__ls('family'); }, wait() {}, at() {}, hide() { window.__ls('go'); sleepAudio(false); } };
 // one set of touch controls for the page: whichever house you're in answers them
 function useTouch(cb) { Object.assign(APP.cb, cb, { canvas: renderer.domElement }); return APP.touch || (APP.touch = setupTouch(APP.cb)); }
 
@@ -990,12 +1014,12 @@ async function switchTo(pick = {}, { fresh = false } = {}) {
   const to = allowed({ ...APP.pick, ...pick }), t0 = performance.now(), T = { ...to }, lap = (k) => { const t = performance.now(); T[k] = Math.round(t - lap.t); lap.t = t; }; lap.t = t0;
   try {
     blackbox.begin([to.me, to.place, to.mode].join(' ')); PM('switch');
-    const hall = hallNow(); if (!hall.on) hall.show(sayWait(to)); else hall.wait(sayWait(to)); setPace(calm, SLICE); await nextFrame(); await nextFrame();      // (it's on screen before anything's touched)
+    const page = !renderer.xr.isPresenting && !waiting(), hall = page ? PAGE : hallNow(); if (!hall.on) hall.show(sayWait(to)); else hall.wait(sayWait(to)); setPace(page ? null : calm, SLICE); await nextFrame(); await nextFrame();      // (it's on screen before anything's touched)
     const old = APP.world; APP.world = null; if (old) await old.dispose(); lap('out');
-    if (!fresh) T.cleared = await clearHouse(hall); lap('clear');
+    if (!fresh) T.cleared = await clearHouse(APP.wait); if (page) { window.__ls('house'); await sleep(0); } lap('clear');
     hall.at(0.05); APP.pick = to;
-    const world = await buildWorld(to, { at: (k) => hall.at(k > 0.72 ? k : 0.05 + 0.67 * k), waited: true }); piccache.release(); lap('house');
-    await world.peopleIn; await world.ready(); lap('people');
+    const world = await buildWorld(to, page ? { first: true, again: true } : { at: (k) => hall.at(k > 0.72 ? k : 0.05 + 0.67 * k), waited: true }); piccache.release(); lap('house');      // (on a screen: just as the first one's built)
+    if (!page) { await world.peopleIn; await world.ready(); } lap('people');      // (on a screen they come in once you're in, as ever)
     APP.world = world; setPace(null);
     if (renderer.xr.isPresenting) world.toVR(); else showReady();
     hall.hide(); devPanel(); T.all = Math.round(performance.now() - t0); APP.times.push(T); return true;
@@ -1034,14 +1058,14 @@ const showReady = () => { document.getElementById('ready-screen').hidden = false
 const vrBtn = document.getElementById('enter-vr');
 // in: straight into the house if everyone's there, or the hallway till they are
 async function enterVR() {
-  const w = APP.world; if (APP.busy) return; document.body.classList.add('in-vr', 'playing'); if (!w) { vrStart(); return; }
+  shutMenu(); const w = APP.world; if (APP.busy) return; document.body.classList.add('in-vr', 'playing'); if (!w) { vrStart(); return; }
   if (w.W.waited) { w.toVR(); return; }
   APP.busy = true; const hall = hallNow(); if (!hall.on) hall.show(sayWait()); w.W.at = (k) => hall.at(k); w.inAt(); setPace(calm, SLICE);
   try { await nextFrame(); await w.peopleIn; await w.ready(); w.W.waited = true; } finally { setPace(null); APP.busy = false; }
   w.W.at = null; if (renderer.xr.isPresenting) w.toVR(); hall.hide();
 }
 // the headset off (or its own menu up): the game and the sound stop; back on: they carry on from there
-function away(on, off) { if (off) APP.off = true; if (APP.away === on) return; APP.away = on; const a = audioCtx(); try { a && (on ? a.suspend() : a.resume()); } catch (e) {} if (APP.world) APP.world.hold(on);
+function away(on, off) { if (off) APP.off = true; if (APP.away === on) return; APP.away = on; const a = audioCtx(); try { a && (on ? a.suspend() : APP.menu || a.resume()); } catch (e) {} if (APP.world) APP.world.hold(on || !!APP.menu);
   // (it's been right off somebody's head: they're put back just where they were, facing the same way, with the card up to carry on)
   if (!on && APP.off) { APP.off = false; if (waiting()) APP.wait.place = true; else if (APP.world && APP.session) { APP.world.recentred(); if (APP.ui) APP.ui.soon = true; } } }
 async function startSession() {
