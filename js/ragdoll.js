@@ -111,7 +111,7 @@ export function fetchModel(url) {
 // fingerprint of its points), the person's body options (family.js) and this file's own fingerprint (the ?v= the page
 // loads it with), so any change to the model, the marks or this code skins it afresh. Nothing is ever kept in a private
 // window or where storage is blocked: it just skins as before.
-const SKIN_DB = 'xm-skins', SKIN_STORE = 'skins', SKIN_V = 1;
+const SKIN_DB = 'xm-skins' + (typeof location !== 'undefined' && /\/quest\//.test(location.pathname) ? '-test' : ''), SKIN_STORE = 'skins', SKIN_V = 1;
 const skinCache = (() => {
   let dbP = null;
   const open = () => dbP || (dbP = new Promise((res) => { try { if (!self.indexedDB || /[?&]noskincache/.test(location.search)) return res(null); const rq = indexedDB.open(SKIN_DB, SKIN_V);

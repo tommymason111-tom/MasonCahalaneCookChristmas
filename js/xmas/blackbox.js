@@ -3,7 +3,8 @@
 //   step(name)    where loading has got to (main.js); playing: how long for
 //   last()        the last time it closed by itself, in words, or null (shown under the settings cog, with a COPY button)
 //   careful()     it's happened twice on this version lately: the family's biggest pictures are left out (famtex.js), so it runs
-const RUN = 'xm_run', LOG = 'xm_closed', DAY = 864e5;
+const T = /\/quest\//.test(location.pathname) ? '_test' : '';      // (the Quest test page keeps its own: a crash there is never the real game's)
+const RUN = 'xm_run' + T, LOG = 'xm_closed' + T, DAY = 864e5;
 const rd = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, wr = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
 const BUILD = () => window.GAME_BUILD || '?';
 let run = null;

@@ -13,7 +13,7 @@ import { last as lastClosed } from './blackbox.js';
 
 const KEPT = 'xm_report', $ = (id) => document.getElementById(id), now = () => performance.now();
 const rd = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, wr = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
-export const wanted = () => { try { const q = new URLSearchParams(location.search).get('stats'); if (q != null) sessionStorage.setItem('xm_stats', q === '0' ? '0' : '1'); return sessionStorage.getItem('xm_stats') === '1'; } catch (e) { return false; } };
+export const wanted = () => { try { const q = new URLSearchParams(location.search).get('stats'); if (q != null) sessionStorage.setItem('xm_stats', q === '0' ? '0' : '1'); const v = sessionStorage.getItem('xm_stats'); return v === '1' || (v == null && /\/quest\//.test(location.pathname)); } catch (e) { return false; } };
 
 const s1 = (ms) => (ms / 1000).toFixed(1) + ' s', mins = (ms) => { const s = Math.round(ms / 1000); return s < 60 ? s + 's' : Math.floor(s / 60) + 'm ' + (s % 60) + 's'; };
 const PLACES = { sandybay: 'Sandy Bay', tewkes: 'Tewkes Road' }, GAMES = { hangry: "Nan's Hangry", fling: 'Fling the Family', roam: 'Free Roam' };
