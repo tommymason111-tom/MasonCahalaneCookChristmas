@@ -389,14 +389,15 @@ export class Favour {
   never(say) { if (this.phase === 'over' || this.ended) return; if (say && this.c) this.c.say(say, 5); this.cleanup(); }
   drop() { const it = this.it, p = this.p; if (!it) return; this.it = null; for (const o of this.kit.all) if (o.parent === it.obj) { this.kit.root.add(o); o.visible = false; } for (const h of p.hands) if (h.held === it) h.held = null; if (p.flatHolder && p.flatHolder.held === it) { p.flatHolder.held = null; p.lowerHand && p.lowerHand(); } it.stick = false; it.onPlace = null; it.heldBy = null; it.obj.up.set(0, 1, 0); if (!it.dead) this.g.items.remove(it); }
   cleanup() {
-    if (this.ended) return; this.ended = true; const M = this.M, ui = M.ui, T = this.T, tr = this.treat; if (!this.ok && T.end) T.end(this); this.phase = 'over'; if (this.away) this.away = this.p.handAway = false; if (ui) { ui.action(null); ui.banner(null); }
+    if (this.ended) return; this.ended = true; this.g.offered = this.g.offeredBy = null; const M = this.M, ui = M.ui, T = this.T, tr = this.treat; if (!this.ok && T.end) T.end(this); this.phase = 'over'; if (this.away) this.away = this.p.handAway = false; if (ui) { ui.action(null); ui.banner(null); }
     this.drop(); this.kit.hide(); if (tr) { this.treat = null; tr.nhIn = null; if (!tr.dead && !tr.heldBy) { this.g.items.remove(tr); if (!M.ended) M.putOut(M.want); } }
     const cl = this.claimed; this.claimed = null; if (cl) this.free(cl); if (this.c) this.free(this.c); M.dzEnded(this); M.castNow();
   }
 
   // ---- what to look at: a gold arrow over it, and one at the edge of your view if they're not in it
   arrows(dt) {
-    const k = this.kit, it = this.phase === 'offer' ? this.it : this.phase === 'thank' ? this.treat : this.id === 'teddy' && this.phase === 'do' && this.stage === 'wait' ? this.it : this.id === 'joan' && this.phase === 'do' && this.stage === 'find' ? this.it : null, on = !!it && !it.heldBy, e = this.eye(_e);
+    const k = this.kit, it = this.phase === 'offer' ? this.it : this.phase === 'thank' ? this.treat : this.id === 'teddy' && this.phase === 'do' && this.stage === 'wait' ? this.it : this.id === 'joan' && this.phase === 'do' && this.stage === 'find' ? this.it : null, on = !!it && !it.heldBy, e = this.eye(_e); this.g.offered = on ? it : null; this.g.offeredBy = on ? (this.phase === 'offer' ? this.c : this.phase === 'thank' ? this.giver : null) : null;      // (reach.js: pointing at it, or at whoever's holding it out, gets it)
+   
     k.mark.visible = on; if (on) { if (it === this.it && this.T.offer && this.c) this.hand(this.c, _a); else _a.copy(it.pos); const d = _a.distanceTo(e), s = clamp(0.55 + d * 0.22, 0.5, 1.4); k.mark.position.set(_a.x, _a.y + 0.16 * s + 0.05 + Math.abs(Math.sin(this.t * 4)) * 0.035, _a.z); k.mark.scale.setScalar(s * 0.75); k.mark.rotation.set(0, Math.atan2(e.x - _a.x, e.z - _a.z), -Math.PI / 2, 'YXZ'); }
     const w = this.phase === 'do' ? (this.id === 'karen' || this.id === 'tommy' || this.id === 'jimmy' || this.T.roam || this.T.self ? null : this.c) : this.phase === 'offer' ? this.c : this.phase === 'thank' && this.treat ? this.giver : null; let side = 0;
     if (w && !this.wantedHeld) { const r = w.rag.root, a = wrap(this.look() - Math.atan2(r.x - e.x, r.z - e.z)), cam = this.p.camera, half = this.vr ? 0.7 : Math.atan(Math.tan(cam.fov * Math.PI / 360) * cam.aspect) * 0.95; if (Math.abs(a) > half) side = a > 0 ? 1 : -1; }
