@@ -70,7 +70,7 @@ Every update bumps the version (like Ronnie Simulator).
   `drinks`, `lawn`, `gardenStart`, `start`, `indoors()`.
 - Engine (from Ronnie Simulator): `ragdoll.js` (models skinned onto 11 bodies; `rigMap` maps a rigged model's bones by name),
   `character.js`, `squad.js` (SquadMember: the family are registered into SQUAD), `gait.js`, `player.js`, `touch.js`,
-  `hands.js`, `foods.js`, `physics.js`, `audio.js` (all sound is synthesised), `quality.js`, `perf.js`.
+  `hands.js`, `foods.js`, `physics.js` (`physfast.js`: cannon-es's own sums, without the ones that can't matter), `audio.js` (all sound is synthesised), `quality.js`, `perf.js`.
 
 ## Models
 
