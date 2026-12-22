@@ -15,6 +15,7 @@ import { gripFor, shapeOf, wrapGrip, frameQ, POSES } from './grips.js';      // 
 import { Item, FOOD_BIG } from '../foods.js';
 import { FOODS } from '../config.js';
 import { THUMB_ROLL } from '../ragdoll.js';
+import { onLeave } from '../pace.js';
 
 const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _u = new THREE.Vector3(), _X = new THREE.Vector3(1, 0, 0), _Z = new THREE.Vector3(0, 0, 1), _Y = new THREE.Vector3(0, 1, 0);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -523,6 +524,7 @@ function* fitGen(r, n, m, G) {
 }
 // the fits, worked out in the background: what someone's about to hold first, then everything they might
 const FITQ = []; let fitCur = null, pumpT = -1;
+onLeave(() => { FITQ.length = 0; fitCur = null; pumpT = -1; });
 function fitFor(r, n, m, G, urgent) {
   const fs = G.fits || (G.fits = {}); if (fs[n] !== undefined) return fs[n];
   const qd = G.queued || (G.queued = {}); if (!qd[n]) { qd[n] = true; const j = { r, n, m, G }; if (urgent) FITQ.unshift(j); else FITQ.push(j); }

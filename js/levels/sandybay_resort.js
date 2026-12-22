@@ -6,6 +6,7 @@
 // HEATED POOL, the white SEA WALL with the promenade, the stepped revetment, the beach and the estuary, lamp posts,
 // street names, and row after row of neighbours' park homes (instanced).
 import * as THREE from 'three';
+import { step } from '../pace.js';
 import { part, sph, cyl, windy } from '../geo.js';
 import { bulb, lightString, MULTI, WARM, xmasTree, reindeer, shade } from './sandybay_props.js';
 import { waterMaterial } from './outdoor.js';
@@ -28,19 +29,21 @@ export const L = {
 };
 const WHITE = 0xf5f5f3, ANTH = 0x2b2d30, BLACK = 0x1c1d1f, TURQ = 0x5ec8c8, SLATE = 0x4a4e55;
 
-export function buildResort(k, scene, W, rnd) {
+export async function buildResort(k, scene, W, rnd) {
   const R = (x0, z0, x1, z1, h, y, color, opts) => k.box(Math.abs(x1 - x0), h, Math.abs(z1 - z0), (x0 + x1) / 2, y ?? h / 2, (z0 + z1) / 2, color, opts);
   const T = (key, x0, z0, x1, z1, h, y, tile) => W.tbox(key, x1 - x0, h, z1 - z0, (x0 + x1) / 2, y, (z0 + z1) / 2, tile);
   const flat = (key, x0, z0, x1, z1, y = 0.006, tile = 1) => T(key, x0, z0, x1, z1, 0.012, y, tile);
   const B = L.BOUNDS, RD = L.ROAD;
   const homes = [];
 
+  await step();
   // ================================================= roads, kerbs, paths
   flat('tarmac', RD.x0 - 8, RD.z0, RD.x1, RD.z1, 0.008, 4);                                    // Nan's street (Wave Road)
   flat('tarmac', 40.0, RD.z0 - 1.4, 46.6, RD.z1 + 1.5, 0.009, 4);                                             // the turning head by the sea wall
   flat('tarmac', 5.21, RD.z1, 11.21, 70, 0.0085, 4);                                           // Seafarer Drive, off to the north
   flat('tarmac', -31.5, L.PEBBLE.z0, 46, L.PEBBLE.z1, 0.008, 4); flat('tarmac', -31.5, 38.4, 46, 43.9, 0.008, 4);   // Pebble Road (behind the green verge), Clearwater Drive
   flat('tarmac', -38.0, -90, -31.5, 90, 0.0075, 4);                                            // Thorney Bay Road
+  await step();
   // (the kerbs are listed here and built at the end, once every home's drive and path is known: each one stops at the
   // kerb, never on the road, and the kerb is dropped across it)
   const kerbs = [], drops = [], kerb = (x0, z0, x1, z1) => kerbs.push([x0, z0, x1, z1]);
@@ -53,18 +56,21 @@ export function buildResort(k, scene, W, rnd) {
       if ((r[p0] + r[p1]) / 2 < (rd.a0 + rd.a1) / 2) r[p1] = rd.a0; else r[p0] = rd.a1;
       drops.push({ ax: rd.ax, at: (r[p0] + r[p1]) / 2 < rd.a0 ? rd.a0 : rd.a1, s0: Math.max(r[q0], rd.b0), s1: Math.min(r[q1], rd.b1) }); }
     return r.x1 - r.x0 < 0.05 || r.z1 - r.z0 < 0.05 ? null : r; };
+  await step();
   const flatK = (key, x0, z0, x1, z1, y, tile) => { const r = toKerb(x0, z0, x1, z1); if (r) flat(key, r.x0, r.z0, r.x1, r.z1, y, tile); };
   // Nan's side of Wave Road, with the kerb dropped across her drive (low in the middle, ramping up at each end)
   { const D = L.DROP; kerb(RD.x0 - 8, RD.z0 - 0.15, D.x0 - 0.3, RD.z0); kerb(D.x1 + 0.3, RD.z0 - 0.15, 40, RD.z0);
     R(D.x0, RD.z0 - 0.15, D.x1, RD.z0, 0.03, 0.015, C.KERB);
     for (const [a, b] of [[D.x0 - 0.3, D.x0], [D.x1, D.x1 + 0.3]]) R(a, RD.z0 - 0.15, b, RD.z0, 0.065, 0.0325, C.KERB); }
   kerb(RD.x0 - 8, RD.z1, 5.21, RD.z1 + 0.15); kerb(11.21, RD.z1, 40, RD.z1 + 0.15);
+  await step();
   kerb(5.06, RD.z1, 5.21, 70); kerb(11.21, RD.z1, 11.36, 70);
   for (const z of [L.PEBBLE.z0 - 0.15, L.PEBBLE.z1, 38.25, 43.9]) kerb(-31.5, z, 46, z + 0.15);
   kerb(40, RD.z0 - 1.55, 46.6, RD.z0 - 1.4); kerb(40, RD.z1 + 1.5, 46.6, RD.z1 + 1.65);
   // the road markings: SLOW, 5 MPH, a give-way at Seafarer Drive, a speed table
   for (const [x, t] of [[-20, 'SLOW'], [30, '5']]) k.label(t, t === '5' ? 1.2 : 2.6, 1.0, [x, 0.02, (RD.z0 + RD.z1) / 2 + 1.2], [-Math.PI / 2, 0, Math.PI / 2], { bg: '#3e3f41', fg: '#f4f4ee', border: null, size: 130 });
   for (let x = 5.6; x < 10.9; x += 0.6) R(x, RD.z1 + 0.25, x + 0.35, RD.z1 + 0.4, 0.004, 0.016, 0xf4f4ee);
+  await step();
   R(-8.0, RD.z0, -6.8, RD.z1, 0.07, 0.035, 0x56585a); for (let z = RD.z0 + 0.4; z < RD.z1; z += 0.9) R(-7.7, z, -7.1, z + 0.35, 0.005, 0.073, 0xf4f4ee);   // speed table
 
   // ================================================= the entrance (Thorney Bay Road end)
@@ -88,6 +94,7 @@ export function buildResort(k, scene, W, rnd) {
     for (const z of [RD.z0 - 1.25, RD.z0 - 0.75]) k.box(0.06, 1.15, 0.06, gx + 0.88, 0.58, z, BLACK);
     k.label("SANDY BAY CHRISTMAS: 'NO VISITORS' PARKING AFTER 2PM. JOAN'S FAMILY, PARK AT THE CLUBHOUSE.", 1.1, 0.4, [gx + 0.9, 0.85, RD.z0 - 1.0], [0, Math.PI / 2, 0], { bg: '#ffffff', fg: '#4a4e55', border: '#5ec8c8', size: 36 });
   }
+  await step();
   // ---- across the road: the Sales Office (no car wash at Sandy Bay: a little car park beside it)
   { const x0 = -25.5, x1 = -19.0, z0 = 16.4, z1 = 22.0, ev = 3.0;
     R(x0, z0, x1, z1, ev, ev / 2, 0xeeeeea, { block: true }); W.sbox(x1 - x0 + 0.02, ev - 0.4, z1 - z0 + 0.02, (x0 + x1) / 2, 0.4 + (ev - 0.4) / 2, (z0 + z1) / 2, 'sidG');
@@ -98,6 +105,7 @@ export function buildResort(k, scene, W, rnd) {
     flat('paving', cx0, cz0, cx1, cz1, 0.012, 1); for (let i = 1; i < 4; i++) k.box(0.08, 0.006, 4.2, cx0 + i * (cx1 - cx0) / 4, 0.016, (cz0 + cz1) / 2 + 0.4, 0xf4f4f2);   // its parking bays
   }
 
+  await step();
   // ================================================= the CLUBHOUSE and its heated pool
   { const CL = L.CLUB, P = L.POOL, X0 = 27.8, X1 = 46.0, Z0 = -17.5, Z1 = -8.6, ev = 3.2, BRK = 0xa8573a;
     // the building: render over a brick plinth, big anthracite windows, a slate roof with flush skylights
@@ -168,6 +176,7 @@ export function buildResort(k, scene, W, rnd) {
     for (const x of [30.2, 39.4]) { k.cyl(0.25, 0.28, 0.08, x, 0.04, -7.3, 0x5a5c5e, 10); k.cyl(0.05, 0.05, 2.1, x, 1.05, -7.3, 0x5a5c5e, 6); k.cyl(0.45, 0.2, 0.25, x, 2.2, -7.3, 0x6a6c6e, 12); k.blockers.push({ x0: x - 0.3, x1: x + 0.3, z0: -7.6, z1: -7.0, y1: 2.3 }); }
   }
 
+  await step();
   // ================================================= the SEA WALL, the promenade, the beach and the estuary
   { const X = L.SEA_X, T2 = L.SEA_T, H = 2.8, gz0 = RD.z0 + 1.2, gz1 = RD.z1 - 1.1, PX0 = X + T2, PX1 = PX0 + L.PROM;
     for (const [z0, z1] of [[-90, gz0], [gz1, 90]]) { T('render', X, z0, X + T2, z1, H, H / 2, 2); k.blockers.push({ x0: X, x1: X + T2, z0: Math.max(z0, B.z0 - 1), z1: Math.min(z1, B.z1 + 1), y1: H }); }
@@ -209,6 +218,7 @@ export function buildResort(k, scene, W, rnd) {
     R(110, -95, 113, 95, 0.8, 1.2, 0x8a94a0);
   }
 
+  await step();
   // ================================================= outside the park: Thorney Bay Road's verges, trees, Canvey's houses
   { const tree = (x, z, s = 1) => { k.cyl(0.12 * s, 0.18 * s, 2.6 * s, x, 1.3 * s, z, 0x6a5a4a, 6); windy({ sway: 0.09 * s, flutter: 0.01, base: 0, h: 5 * s }, () => k.parts.push(part(new THREE.IcosahedronGeometry(1.5 * s, 1), [0x4a6a32, 0x557a3a, 0x3e5e2c][Math.abs(Math.round(x + z)) % 3], [x, 3.4 * s, z], [0, x, 0], [1, 1.15, 1]))); };
     const RDM = (RD.z0 + RD.z1) / 2;
@@ -221,6 +231,7 @@ export function buildResort(k, scene, W, rnd) {
       for (const dz of [1.6, 5.2]) k.box(0.06, 1.1, 1.3, x1 + 0.02, 1.5, z + dz, 0x34424e); k.box(0.06, 2.0, 0.9, x1 + 0.02, 1.0, z + 3.4, [0x8a1a1e, 0x1e2a44, 0x2a5a3a][i % 3]); }
   }
 
+  await step();
   // ================================================= the edges of the walkable bit (festive, not fences)
   { // Seafarer Drive closed for the carol singers: red and white barrier boards on A-frames, a sign
     const z = B.z1 - 0.25;
@@ -233,6 +244,7 @@ export function buildResort(k, scene, W, rnd) {
     for (const pz of [B.z0 + 0.4, B.z1 - 0.4]) for (let i = 0; i < 6; i++) { const px = L.SEA_X + L.SEA_T + 0.4 + i * 0.66; k.cyl(0.3, 0.22, 0.5, px, 0.25, pz, 0xb5653a, 12); k.parts.push(part(new THREE.IcosahedronGeometry(0.32, 1), 0x2f5a26, [px, 0.85, pz])); }
   }
 
+  await step();
   // ================================================= lamp posts, bollard lights, street names
   const lampPost = (x, z, face) => { k.cyl(0.06, 0.08, 4.6, x, 2.3, z, 0x26282a, 8); k.box(0.12, 0.08, 0.55, x, 4.6, z + face * 0.22, 0x26282a); k.box(0.1, 0.02, 0.32, x, 4.555, z + face * 0.32, 0xfff4d8); k.cyl(0.14, 0.16, 0.3, x, 0.15, z, 0x26282a, 8); k.blockers.push({ x0: x - 0.12, x1: x + 0.12, z0: z - 0.12, z1: z + 0.12, y1: 4.6 }); };
   for (let x = -22; x < 44; x += 13) { lampPost(x, RD.z0 - 0.55, 1); }
@@ -240,11 +252,13 @@ export function buildResort(k, scene, W, rnd) {
   for (let x = -15.5; x < 44; x += 13) { if (x > 4.5 && x < 12) continue; lampPost(x, RD.z1 + 0.55, -1); }
   const bollard = (x, z) => { k.cyl(0.08, 0.08, 0.8, x, 0.4, z, 0x26282a, 8); k.cyl(0.081, 0.081, 0.1, x, 0.68, z, 0xfff0cc, 8); k.blockers.push({ x0: x - 0.1, x1: x + 0.1, z0: z - 0.1, z1: z + 0.1, y1: 0.8 }); };
   for (let z = -6; z < 6; z += 3.0) bollard(L.SEA_X - 1.2, z);
+  await step();
   const street = (name, x, z, ry) => { for (const s of [-1, 1]) k.box(0.06, 0.9, 0.06, x + Math.cos(ry) * s * 0.55, 0.45, z - Math.sin(ry) * s * 0.55, 0x26282a); k.box(1.25, 0.32, 0.04, x, 0.9, z, 0xffffff, { rot: [0, ry, 0] });
     for (const d of [-1, 1]) k.label(name, 1.2, 0.3, [x + Math.sin(ry) * d * 0.025, 0.9, z + Math.cos(ry) * d * 0.025], [0, ry + (d < 0 ? Math.PI : 0), 0], { tex: TX.streetTex(name) }); };
   street('Wave Road', -14.5, RD.z0 - 0.6, 0); street('Seafarer Drive', 12.2, RD.z1 + 0.9, 0); street('Wave Road', 4.4, RD.z1 + 0.9, 0);
   street('Pebble Road', -9.6, L.PEBBLE.z1 + 0.5, 0);
 
+  await step();
   // ================================================= the neighbours' homes (rows of them, instanced)
   const row = (z, ry, x0, x1, pattern, opts = {}) => { let x = x0, i = 0;
     for (;;) { const m = pattern[i % pattern.length], Lm = MODELS[m].L; if (x + Lm > x1) break;
@@ -252,11 +266,13 @@ export function buildResort(k, scene, W, rnd) {
   // across the road (fronts facing Nan's street)
   homes.push({ model: 'sofia', x: -1.65, z: L.N1Z, ry: Math.PI, lights: true, near: true, noDrive: true, num: 21 }, { model: 'majestic', x: 18.83, z: L.N1Z, ry: Math.PI, lights: true, near: true, num: 20 }, { model: 'sonata', x: 38.5, z: L.N1Z, ry: Math.PI, lights: true, near: true, num: 19 });
   row(31.35, 0, -29, 46, ['sonata', 'majestic', 'sofia', 'residence'], { lights: 0.5 });           // their back-to-back neighbours (fronts on Clearwater Drive)
+  await step();
   row(50.95, Math.PI, -29, 46, ['majestic', 'sonata', 'residence', 'sofia'], { lights: 0.4 });
   // Nan's own row on Wave Road: a neighbour each side (no drive: the left one's would run into the fence by the gate, the
   // right one's into Nan's side path); you can't walk through them
   homes.push({ model: 'sonataN', x: L.NEXT.x, z: 0, ry: 0, lights: true, near: true, noDrive: true, solid: true, num: 6 },
     { model: 'sonataN', x: L.NEXT.xp, z: -0.5, ry: Math.PI / 2, lights: true, near: true, noDrive: true, noPath: true, solid: true, num: 8 });      // (Nan's No. 7, between them)
+  await step();
   // behind the left-hand neighbour, back to back with it: a home fronting Pebble Road (behind Nan herself, only the hedge)
   homes.push({ model: 'sonataN', x: L.NEXT.x, z: -13.6, ry: Math.PI, lights: true, near: true, noDrive: true, solid: true });
   row(L.PEBBLE.z0 - 4.0 - 3.05, 0, -29, 46, ['sonata', 'sofia', 'majestic', 'residence'], { lights: 0.6 });   // across Pebble Road, facing it
@@ -290,6 +306,7 @@ export function buildResort(k, scene, W, rnd) {
       for (const r of [DK.front, DK.side]) { const a = homePoint(h, r.x0, 0, r.z0), b = homePoint(h, r.x1, 0, r.z1); k.colliders.push({ min: new THREE.Vector3(Math.min(a[0], b[0]), 0, Math.min(a[2], b[2])), max: new THREE.Vector3(Math.max(a[0], b[0]), FL, Math.max(a[2], b[2])) }); }
       decks.push({ h, DK }); }
   });
+  await step();
   // the kerbs, dropped (low in the middle, ramped up each end) wherever a drive or a path meets one
   for (const [x0, z0, x1, z1] of kerbs) { const alongX = x1 - x0 >= z1 - z0, A0 = alongX ? x0 : z0, A1 = alongX ? x1 : z1, c0 = alongX ? z0 : x0, c1 = alongX ? z1 : x1;
     const cut = drops.filter(d => (d.ax === 'z') === alongX && d.at >= c0 - 0.01 && d.at <= c1 + 0.01 && d.s1 > A0 && d.s0 < A1).map(d => [Math.max(A0, d.s0 - 0.3), Math.min(A1, d.s1 + 0.3)]).sort((p, q) => p[0] - q[0]);

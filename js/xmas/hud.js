@@ -31,6 +31,7 @@ export class Hud {
     this.muted = false;
   }
   show(on) { this.root.classList.toggle('on', on); }
+  dispose() { clearTimeout(this._tt); this.root.remove(); document.body.classList.remove('hangry-on', 'paused', 'ui-fling'); }
   setMode(mode) { $('#hud-hangry').hidden = mode !== 'hangry'; document.body.classList.toggle('hangry-on', mode === 'hangry'); $('#hud-board').hidden = true; }
   objective(t) { const o = $('#hud-obj'); if (o.textContent !== t) o.textContent = t; }
   hangry(v, want) { $('#hangry-fill').style.width = Math.round(Math.max(0, Math.min(1, v)) * 100) + '%';

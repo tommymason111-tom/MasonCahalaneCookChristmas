@@ -131,6 +131,8 @@ function updateLods(camPos) {
     if (i !== q.cur) { q.cur = i; rag.mesh.geometry = q.levels[i].geo; }
   }
 }
+// leaving a house (main.js): nobody in it is anybody's any more
+export function detach() { for (const rag of RAGS) { const q = rag.qlod; if (q) for (const g of [q.base, q.sub, q.shadow, ...q.dec.values()]) if (g) g.userData.keep = false; } RAGS.clear(); relevel = []; SHADOW_SIG = NaN; if (BLOB) { BLOB.removeFromParent(); BLOB = null; } R = null; W.last = 0; W.list.length = 0; W.sum = 0; }
 // a tier change mid-game: each person's levels remade, one person at a time (a lighter model takes a few ms to make)
 let relevel = [];
 function queueRelevel() { relevel = [...RAGS]; }

@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { part, windy, WIND_TAG } from '../geo.js';
 import { quality } from '../quality.js';
 import { makeWindy } from '../wind.js';
+import { onLeave } from '../pace.js';
 
 // ---- the sky: a big sphere that follows the camera, drawn behind everything
 const SKY_VS = `varying vec3 vDir; void main() { vDir = normalize(position); vec4 p = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * p; gl_Position.z = gl_Position.w * 0.99999; }`;
@@ -325,6 +326,7 @@ export function terrace(k, scene, { ox, oz, ry = 0, n = 5, w = 5.0, D = 7.5, eav
   k.blockers.push({ x0: c.x - hx, x1: c.x + hx, z0: c.z - hz, z1: c.z + hz, y1: eave });
 }
 const texMats = new Map();
+onLeave(() => { waters.length = 0; texMats.clear(); seed = 1; });      // (another house: this one's water and roofs go, and the same house comes out just the same next time)
 function texMatOf(t) { if (!texMats.has(t.uuid)) { t.wrapS = t.wrapT = THREE.RepeatWrapping; texMats.set(t.uuid, new THREE.MeshLambertMaterial({ map: t, side: THREE.DoubleSide })); } return texMats.get(t.uuid); }
 let ROOF = null;
 function roofTex() {

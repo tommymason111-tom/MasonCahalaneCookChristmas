@@ -9,6 +9,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { canvasTex, signTex, signFits, fitText, FONT } from '../textures.js';
 import { NavGrid } from '../nav.js';
 import { GlowBatch } from './glow.js';
+import { onLeave, step } from '../pace.js';
 
 // THE WIND (wind.js): out of a patch's parts, the bits of plant (made inside geo.js windy(...)) are merged on their own,
 // each vertex weighted by its height in its own plant, with the wind's material and its shadow; outdoor plants, indoor
@@ -17,6 +18,7 @@ const WIND_MATS = {};
 // (on the Quest (MEDIUM / LOW) the plants of the whole level are drawn in one go per kind (windyFlush), so the wind adds no
 // draws there; on HIGH / ULTRA each patch keeps its own, so the leafier plants out of view aren't drawn)
 const WIND_POOL = new Map(), PER_PATCH = ['ultra', 'high'].includes(quality.buildTier);
+onLeave(() => WIND_POOL.clear());
 export function windyFlush(scene) { for (const [kind, ps] of WIND_POOL) addWindy(scene, kind, ps, 'all'); WIND_POOL.clear(); }
 function addWindy(scene, kind, ps, key) { const opts = { indoor: kind === 'indoor', tree: kind === 'tree' };
   const mat = WIND_MATS[kind] || (WIND_MATS[kind] = makeWindy(vcLambert.clone(), 'attr', opts)), dm = WIND_MATS[kind + 'D'] || (WIND_MATS[kind + 'D'] = windDepth('attr', opts));
@@ -291,10 +293,10 @@ export class Kit {
     this.box(t, h, b.z1 - b.z0, b.x0 + t / 2, h / 2, (b.z0 + b.z1) / 2, color);
     this.box(t, h, b.z1 - b.z0, b.x1 - t / 2, h / 2, (b.z0 + b.z1) / 2, color);
   }
-  finish({ sky = 0xffe6c4, ground = 0x5a3a22, hemiI = 1.6, sun = 0xffe0b0, sunI = 1.6, sunPos = [5, 9, 4], start, board, startFood, spotCount = 30, name, ambient = 0.55 } = {}) {
+  async finish({ sky = 0xffe6c4, ground = 0x5a3a22, hemiI = 1.6, sun = 0xffe0b0, sunI = 1.6, sunPos = [5, 9, 4], start, board, startFood, spotCount = 30, name, ambient = 0.55 } = {}) {
     this.flushInstances();
     this.mergeTexBoxes();
-    this.zfixed = this.separateCoplanar();
+    this.zfixed = this.separateCoplanar(); await step();
     for (const r of this.boxRec || []) r.g = null;      // (only needed to fix the flicker above; kept the shapes alive)
     if (this.pools) this.pools.build(this.scene);
     if (this.halos) this.halos.build(this.scene);
@@ -302,8 +304,8 @@ export class Kit {
     const cells = new Map(), c = new THREE.Vector3();
     for (const p of this.parts) { p.computeBoundingBox(); p.boundingBox.getCenter(c); const w = this.splitX != null && c.x < this.splitX, cs = w ? 6 : 12, key = (w ? 'W' : '') + Math.floor(c.x / cs) + ',' + Math.floor(c.z / cs); (cells.get(key) || cells.set(key, []).get(key)).push(p); }
     // (bits of plant: merged on their own, with the wind's material and shadow: windyMerge below)
-    for (const [key, list] of cells) cells.set(key, windyMerge(this.scene, list, key));
-    for (const list of cells.values()) if (list.length) this.scene.add(new THREE.Mesh(merge(list), vcLambert));
+    for (const [key, list] of cells) { cells.set(key, windyMerge(this.scene, list, key)); await step(); }
+    for (const list of cells.values()) if (list.length) { this.scene.add(new THREE.Mesh(merge(list), vcLambert)); await step(); }
     windyFlush(this.scene);
     this.parts = []; cells.clear();      // (merged: the separate pieces would otherwise sit in memory for the whole game)
     const hemi = new THREE.HemisphereLight(sky, ground, hemiI);

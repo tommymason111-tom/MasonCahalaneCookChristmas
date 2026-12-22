@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { letGo } from './letgo.js';
 import { ver, drawKept, keep } from './piccache.js';
 import { quality } from './quality.js';
+import { onLeave } from './pace.js';
 // (FASTER LOADING, perf agent: each photo, once taken, is kept on the device (piccache.js) and simply drawn back the next
 // time, so the photo shoot (and loading your own model just for it) only happens the first time. The key is everything a
 // photo depends on: who's in it, the backdrop, the caption, the pose, its size, the quality tier, and the fingerprints of
@@ -86,6 +87,7 @@ export async function paintPhotos(renderer, slots, opts = {}) {
   const floorWas = FLOOR.at; FLOOR.at = null;
   try {
     for (const s of slots) {
+      if (opts.stop && opts.stop()) break;      // (you've left this house: the rest are taken next time)
       const [pgrp, pkey] = photoKey(s);
       if (drawKept(pkey, s.canvas)) { s.tex.needsUpdate = true; if (s.onPaint) s.onPaint(s); continue; }      // (taken last time: no photo shoot)
       if (keptOnly) { left.push(s); continue; }
@@ -295,6 +297,7 @@ export function grandadPhotoTex({ w = 250, h = 320 } = {}) {
 // PORTRAITS FROM A MODEL (Grandad's): his model, head and shoulders, softly lit against a warm studio backdrop, rendered
 // once with the game's renderer, then printed into the frame's canvas over the painted stand-in
 const PORTRAITS = [];
+onLeave(() => { PORTRAITS.length = 0; });
 async function paintPortraits(renderer, keptOnly = false) {
   if (!PORTRAITS.length) return; const left = [];
   const [{ GLTFLoader }, { MeshoptDecoder }] = await Promise.all([import('three/addons/loaders/GLTFLoader.js'), import('three/addons/libs/meshopt_decoder.module.js')]);

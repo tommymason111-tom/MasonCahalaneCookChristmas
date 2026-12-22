@@ -2,10 +2,12 @@
 // instanced draw for every bulb, twinkling), a proper real-looking Christmas tree, paper chains, presents, cars,
 // lamp posts, garden gnomes, a light-up reindeer.
 import * as THREE from 'three';
+import { onLeave } from '../pace.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { part, WIND_TAG } from '../geo.js';
 
 let seed = 777; export const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+onLeave(() => { seed = 777; });      // (the same house comes out just the same every time)
 const shade = (c, k) => new THREE.Color(c).multiplyScalar(k).getHex();
 
 // ---- flat panes sharing a material, merged into one mesh per material (glass, nets, roofs, gables...)

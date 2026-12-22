@@ -21,7 +21,9 @@ const mem = new Map();      // key -> ImageBitmap, unpacked and waiting to be dr
 const groups = new Map();   // group -> the key kept for it
 export const stats = { hits: 0, kept: 0, loadMs: 0, n: 0 };
 let pre = null;
-export function preload({ skip = [] } = {}) {
+// (again: another house in the same page (the headset): its pictures read in too, and the same house's again)
+export function preload({ skip = [], again = false } = {}) {
+  if (again) pre = null;
   return pre || (pre = (async () => { const t0 = performance.now();
     try { const db = await open(); if (!db) return;
       // (the keys first: big records read on their own when they're wanted (a finished skin: getData) are left where they are)

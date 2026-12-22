@@ -7,9 +7,11 @@
 // share a material sit together: that box becomes two draws. The triangles themselves don't change at all.
 import * as THREE from 'three';
 import { letGoAfterUpload } from './letgo.js';
+import { step, onLeave } from './pace.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const regrouped = new Map();      // geometry uuid + which material each part uses -> the rearranged copy (shared)
+onLeave(() => regrouped.clear());
 export function mergeMaterialGroups(root) {
   let saved = 0;
   root.traverse(o => {
@@ -83,7 +85,7 @@ export class SpriteLayer {
 const isCanvas = (im) => (typeof HTMLCanvasElement !== 'undefined' && im instanceof HTMLCanvasElement) || (typeof OffscreenCanvas !== 'undefined' && im instanceof OffscreenCanvas);
 const OTHER_MAPS = ['normalMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap', 'lightMap', 'specularMap', 'envMap'];
 const matKey = (m) => [m.type, m.transparent, m.opacity, m.side, m.depthWrite, m.depthTest, m.alphaTest, m.color && m.color.getHex(), m.emissive && m.emissive.getHex(), m.polygonOffset, m.polygonOffsetFactor, m.polygonOffsetUnits, m.toneMapped, m.fog, m.blending, m.map.colorSpace].join('|');
-export function atlasSigns(scene, { page = 2048, pad = 8, cell = 24 } = {}) {
+export async function atlasSigns(scene, { page = 2048, pad = 8, cell = 24 } = {}) {
   const cands = scene.children.filter(o => {
     if (!o.isMesh || o.isInstancedMesh || !o.userData.sign || o.userData.live || o.userData.sign === 'photo' || !o.visible || o.children.length) return false;
     const m = o.material, t = m && m.map, g = o.geometry;
@@ -113,10 +115,10 @@ export function atlasSigns(scene, { page = 2048, pad = 8, cell = 24 } = {}) {
       const H = Math.min(page, s.y + s.rowH + pad), cv = document.createElement('canvas'); cv.width = page; cv.height = H; const g = cv.getContext('2d');
       for (const t of s.items) { const r = where.get(t);
         g.drawImage(t.image, r.x - pad, r.y - pad, r.w + pad * 2, r.h + pad * 2);      // (the picture stretched a little underneath: its edges carry on into the gap, so nothing bleeds in from next door)
-        g.drawImage(t.image, r.x, r.y, r.w, r.h); }
+        g.drawImage(t.image, r.x, r.y, r.w, r.h); await step(); }
       const tex = new THREE.CanvasTexture(cv); const t0 = s.items[0];
       tex.colorSpace = t0.colorSpace; tex.anisotropy = Math.max(...s.items.map(t => t.anisotropy || 1)); tex.magFilter = t0.magFilter; tex.minFilter = t0.minFilter; tex.generateMipmaps = t0.generateMipmaps;
-      letGoAfterUpload(tex); s.tex = tex; s.H = H; pages++;
+      letGoAfterUpload(tex); s.tex = tex; s.H = H; pages++; await step();
     }
     // each sheet's signs, part of the map by part of the map, as one shape
     const byCell = new Map();
@@ -134,7 +136,7 @@ export function atlasSigns(scene, { page = 2048, pad = 8, cell = 24 } = {}) {
       merged.userData.keepCPU = true;      // (kept: a sign that's drawn on again is taken back out of it)
       const mat = members[0].material.clone(); mat.map = sheet.tex;
       const mesh = new THREE.Mesh(merged, mat); mesh.name = 'signs'; mesh.renderOrder = members[0].renderOrder; mesh.receiveShadow = members.some(o => o.receiveShadow); mesh.castShadow = members.some(o => o.castShadow);
-      mesh.matrixAutoUpdate = false; mesh.updateMatrix(); scene.add(mesh); draws++;
+      mesh.matrixAutoUpdate = false; mesh.updateMatrix(); scene.add(mesh); draws++; await step();
       let at = 0; for (const o of members) { const n = o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count;
         const t = o.material.map; o.userData.packed = { mesh, start: at, count: n }; at += n;
         o.removeFromParent(); packed++;

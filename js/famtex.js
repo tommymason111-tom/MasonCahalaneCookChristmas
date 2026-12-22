@@ -80,8 +80,10 @@ async function sharpen(S, renderer) {
 }
 export async function settle(url, renderer) { const S = SETS.get(url); if (!S || S.full) return; if (S.hiIn) await sharpen(S, renderer); }
 let going = null;
+// (the graphics chip was taken away and given back: what was sent straight to it is gone, so everyone's read again)
+export function forget() { for (const S of SETS.values()) for (const t of [S.map, S.nrm]) if (t) t.dispose(); SETS.clear(); going = queue = null; small.length = 0; }
 export function sharpenAll(renderer, urls, pace, load) {
-  return going || (going = (async () => { for (const u of urls) { try { await load(u); } catch (e) { continue; } const S = SETS.get(u); if (!S) continue; try { await S.hi; } catch (e) { continue; } if (pace) await pace(); await sharpen(S, renderer); } })());
+  return (going = (going || Promise.resolve()).then(async () => { for (const u of urls) { try { await load(u); } catch (e) { continue; } const S = SETS.get(u); if (!S) continue; try { await S.hi; } catch (e) { continue; } if (S.full) continue; if (pace) await pace(); await sharpen(S, renderer); } }));
 }
 
 // ---- the full-size pictures, from the model's own file: read one at a time, each let go of before the next

@@ -13,6 +13,7 @@
 //  12  Nan's mantel clock chiming the quarters and the hour (Tewkes), the carriage clock at Sandy Bay
 //  13  chocolate wrappers piling up next to Nan
 import * as THREE from 'three';
+import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import { quadGeo, clamp, smooth, TAU, rng, ownTex } from './details_core.js';
 import { steamer } from './details_fx.js';
 import { looseBy, worldPos, coffeeTable, sinkTap, windowPanes, inZone, wallsAround, tableTop } from './details_find.js';
@@ -189,7 +190,7 @@ function treeLights(D) {
     const led = new THREE.Mesh(new THREE.SphereGeometry(0.004, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff2020 })); led.position.set(0.03, 0.033, -0.02); box.add(led);
     D.tick((dt) => { ledT += dt; led.material.color.setHex(MODES[mode] === 'OFF' ? 0x300808 : (Math.sin(ledT * 6) > -0.2 ? 0xff2020 : 0x601010)); }, box.position, 8);
     const btn = new THREE.Vector3(cx, cy + 0.04, cz);
-    D.taps.add({ pos: btn, r: 0.14, reach: 3, onTap: () => { mode = (mode + 1) % MODES.length; dirty = true; D.snd('click', btn, 0.7); box.children[0].position.y = -0.003; setTimeout(() => { box.children[0].position.y = 0; }, 140); toast(D, '🎄 Tree lights: ' + MODES[mode] + (MODES[mode] === 'OFF' ? ' (Nan won\'t like that)' : ''), 2.5); } });
+    D.taps.add({ pos: btn, r: 0.14, reach: 3, onTap: () => { mode = (mode + 1) % MODES.length; dirty = true; D.snd('click', btn, 0.7); box.children[0].position.y = -0.003; later(() => { box.children[0].position.y = 0; }, 140); toast(D, '🎄 Tree lights: ' + MODES[mode] + (MODES[mode] === 'OFF' ? ' (Nan won\'t like that)' : ''), 2.5); } });
   }
   return true;
 }

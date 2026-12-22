@@ -57,6 +57,25 @@ class Hand {
   }
 }
 
+// THE CONTROLLERS (and their hand models) belong to the headset, not to one house: they're listened to once, and whoever's
+// playing at the moment (`to`) is told. A new house's player is told straight away about controllers already switched on
+const XRIN = [], HANDS = {}; let lent = false;      // (lent: the hallway has them)
+function xrInput(renderer, i) {
+  if (XRIN[i]) return XRIN[i];
+  const X = XRIN[i] = { ctrl: renderer.xr.getController(i), grip: renderer.xr.getControllerGrip(i), hand: renderer.xr.getHand(i), data: null, to: null };
+  const hmf = new XRHandModelFactory(); hmf.setPath('./assets/hands/');
+  const tracked = X.tracked = hmf.createHandModel(X.hand, 'mesh'); X.hand.add(tracked); skinTrackedHand(tracked);
+  X.ctrl.addEventListener('connected', (e) => { X.data = e.data; X.to && X.to.on(e.data); });
+  X.ctrl.addEventListener('disconnected', () => { X.data = null; X.to && X.to.off(); });
+  for (const [ev, k, d] of [['selectstart', 'sel', 1], ['selectend', 'sel', 0], ['squeezestart', 'sq', 1], ['squeezeend', 'sq', 0]]) X.ctrl.addEventListener(ev, () => X.to && (d ? X.to.down(k) : X.to.up(k)));
+  return X;
+}
+function handModel(side) { let ch = HANDS[side]; if (!ch) { ch = HANDS[side] = new ControllerHand(side); ch.load().catch(e => { console.warn('hand model', e); delete HANDS[side]; }); } return ch; }
+// (while there's no house round you, main.js's hallway shows them: the same hands, following the controllers)
+export function handsIn(rig) { lent = true; for (const X of XRIN) { rig.add(X.ctrl, X.grip, X.hand); X.to = null; } }
+export function handsIdle() { for (const X of XRIN) { const d = X.data; if (!d || d.hand) continue; const ch = handModel(d.handedness === 'left' ? 'left' : 'right'); if (ch.root.parent !== X.grip) X.grip.add(ch.root); ch.root.visible = X.grip.visible; if (ch.ready) ch.fromGamepad(d.gamepad, 0); } }
+export const xrThings = () => [...XRIN.flatMap(X => [X.ctrl, X.grip, X.hand]), ...Object.values(HANDS).map(h => h.root)];
+
 export class Player {
   constructor(renderer, scene, camera) {
     this.renderer = renderer;
@@ -78,36 +97,35 @@ export class Player {
     this.tommy = null;     // set by game (for grabbing his ragdoll)
     this.physics = null;
 
-    const hmf = new XRHandModelFactory();
-    hmf.setPath('./assets/hands/');
-    this.ctrlHands = {};
-    // both controller hand models load now, before the headset goes on, so they're there the moment you arrive
-    for (const side of ['left', 'right']) { const ch = this.ctrlHands[side] = new ControllerHand(side); ch.load().catch(e => console.warn('hand model', e)); }
+    // both controller hand models load now, before the headset goes on, so they're there the moment you arrive (once: every house uses the same two)
+    this.ctrlHands = { left: handModel('left'), right: handModel('right') };
     this.hands.forEach((h, i) => {
-      const ctrl = renderer.xr.getController(i);
-      const grip = renderer.xr.getControllerGrip(i);
-      const hand = renderer.xr.getHand(i);
-      h.ctrl = ctrl; h.grip = grip; h.hand = hand;
-      const tracked = hmf.createHandModel(hand, 'mesh');
-      hand.add(tracked);
-      skinTrackedHand(tracked);
-      this.rig.add(ctrl, grip, hand);
-      ctrl.addEventListener('connected', (e) => {
-        h.source = e.data; h.isHand = !!e.data.hand; h.handedness = e.data.handedness || h.handedness;
-        h.sel = h.sq = false;
-        if (!h.isHand) this.attachControllerHand(h);
-      });
-      ctrl.addEventListener('disconnected', () => { this.release(h, true); h.source = null; h.tracked = false; });
-      const down = (k) => () => { const was = h.grabbing; h[k] = true; if (!was) this.grab(h); };
-      const up = (k) => () => { h[k] = false; if (!h.grabbing) this.release(h); };
-      ctrl.addEventListener('selectstart', down('sel'));
-      ctrl.addEventListener('selectend', up('sel'));
-      ctrl.addEventListener('squeezestart', down('sq'));
-      ctrl.addEventListener('squeezeend', up('sq'));
+      const X = xrInput(renderer, i);
+      h.ctrl = X.ctrl; h.grip = X.grip; h.hand = X.hand;
+      h.wire = {
+        on: (d) => { h.source = d; h.isHand = !!d.hand; h.handedness = d.handedness || h.handedness;
+          h.sel = h.sq = false;
+          if (!h.isHand) this.attachControllerHand(h); },
+        off: () => { this.release(h, true); h.source = null; h.tracked = false; },
+        down: (k) => { const was = h.grabbing; h[k] = true; if (!was) this.grab(h); },
+        up: (k) => { h[k] = false; if (!h.grabbing) this.release(h); },
+      };
     });
 
     this.buildWrist();
     this.buildBelly();
+    if (!lent) this.takeHands();
+  }
+
+  // the controllers and hands are in this house now (after the hallway had them)
+  takeHands() { lent = false; this.hands.forEach((h, i) => { const X = XRIN[i]; this.rig.add(X.ctrl, X.grip, X.hand); X.to = h.wire; h.sel = h.sq = false; if (X.data) { if (h.source !== X.data) h.wire.on(X.data); } else h.source = null; }); }
+  // (the headset's back on: buttons let go of while it was off never said so)
+  syncHands() { for (const h of this.hands) { const b = h.source && h.source.gamepad && h.source.gamepad.buttons; if (!b) continue; const was = h.grabbing; h.sel = !!(b[0] && b[0].pressed); h.sq = !!(b[1] && b[1].pressed); if (was && !h.grabbing) this.release(h); } }
+  // leaving this house: the controllers and hand models are the headset's (they stay); everything else goes with the scene
+  dispose() {
+    for (const X of XRIN) if (this.hands.some(h => h.wire === X.to)) X.to = null;
+    for (const h of this.hands) { h.held = h.heldPart = h.extra = null; h.source = null; }
+    this.wrist && this.wrist.removeFromParent(); this.rig.remove(...xrThings()); this.rig.removeFromParent(); this.camera.removeFromParent();
   }
 
   handByHandedness(side) { return this.hands.find(h => h.source && h.handedness === side) || null; }
@@ -115,8 +133,7 @@ export class Player {
   // A hand model wrapped around the (invisible) controller.
   attachControllerHand(h) {
     const side = h.handedness === 'left' ? 'left' : 'right';
-    let ch = this.ctrlHands[side];
-    if (!ch) { ch = this.ctrlHands[side] = new ControllerHand(side); ch.load().catch(e => console.warn('hand model', e)); }
+    const ch = this.ctrlHands[side] = handModel(side);
     if (h.ctrlHand && h.ctrlHand !== ch) h.ctrlHand.root.visible = false;
     h.grip.add(ch.root);
     h.ctrlHand = ch;

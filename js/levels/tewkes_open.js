@@ -7,6 +7,7 @@
 //   SlideDrawer         a drawer: its front at `at` (the middle of the front's face), sliding out along `out`
 //   LidHinge            a lid hinged along its back edge (the toolbox)
 import * as THREE from 'three';
+import { onLeave } from '../pace.js';
 import { SwingDoor } from './sandybay_garden.js';
 import { part, merge, vcLambert } from '../geo.js';
 
@@ -109,6 +110,7 @@ export class LidHinge {
 
 // ---------------------------------------------------------------- what's inside (a few deterministic "random" picks)
 let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+onLeave(() => { seed = 7; });      // (the same house comes out just the same every time)
 // stock a shelf: x across (a0..a1) along the run, at height y, from the back (zb) to the front (zf) of the shelf, in world
 // coordinates. axis: 'x' (a run along x: the shelf's depth is along z) or 'z'. kind: 'pans' | 'crockery' | 'food' | 'glass' | 'towels' | 'tins'
 export function stock(k, axis, a0, a1, y, zb, zf, kind) {

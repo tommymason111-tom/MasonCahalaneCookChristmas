@@ -1,6 +1,7 @@
 // Nan's hunger (NanHunger: the old background meter; Nan's Hangry itself is feednan.js) and FLING THE FAMILY
 // (line everyone up in the garden, grab them, run up and launch them down the lawn from the line; the furthest fling wins).
 import * as THREE from 'three';
+import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import * as CANNON from 'cannon-es';
 import { FOODS } from '../config.js';
 import { FAMILY, TEAMS } from './family.js';
@@ -65,7 +66,7 @@ export class NanHunger {
   }
   pickWant() {
     const old = this.want; let n = 0; do { this.want = WANTS[Math.floor(Math.random() * WANTS.length)]; } while (this.want === old && ++n < 8);
-    const j = this.joan; if (j) setTimeout(() => j.say([`Ooh, I could just go a ${label(this.want).toLowerCase()} now, darling.`, `Is there a ${label(this.want).toLowerCase()} going, sweetheart?`, `You know what I fancy? A ${label(this.want).toLowerCase()}.`][Math.floor(Math.random() * 3)], 3), 2600);
+    const j = this.joan; if (j) later(() => j.say([`Ooh, I could just go a ${label(this.want).toLowerCase()} now, darling.`, `Is there a ${label(this.want).toLowerCase()} going, sweetheart?`, `You know what I fancy? A ${label(this.want).toLowerCase()}.`][Math.floor(Math.random() * 3)], 3), 2600);
   }
   // sweets thrown to Nan: she catches them
   onHitWith(c, it) { if (!this.on || c.id !== 'joan' || !this.edible(it)) return false; return this.feed(it); }

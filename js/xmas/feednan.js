@@ -22,6 +22,7 @@
 // Also here: cleanSpawns(room) (every food spot checked: on a floor or a top you can reach, never under Sandy Bay's
 // raised floor or inside anything) and rescueFood(game) (anything that ends up somewhere you can't get to is put back).
 import * as THREE from 'three';
+import { later, step } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import { FOODS } from '../config.js';
 import { FAMILY } from './family.js';
 import { SWEETS } from './xfood.js';
@@ -235,10 +236,10 @@ export function checkSpot(room, p, r = 0.04, why = null) {
   return null;
 }
 // every food spot in the house checked once: kept, nudged to clear space on the same top, or dropped
-export function cleanSpawns(room) {
+export async function cleanSpawns(room) {
   const sp = room.spawns; if (!sp || !sp.length || room.__nhClean) return { kept: sp ? sp.length : 0, moved: 0, dropped: 0 };
   let moved = 0, dropped = 0; const out = [], log = [];
-  for (const p of sp) { if (room.stash && Math.hypot(room.stash.x - p.x, room.stash.z - p.z) < 0.4) { dropped++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), "Nan's tin: Quality Street only"]); continue; }
+  for (const p of sp) { await step(); if (room.stash && Math.hypot(room.stash.x - p.x, room.stash.z - p.z) < 0.4) { dropped++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), "Nan's tin: Quality Street only"]); continue; }
     if (inKeepClear(room, p, 0.03)) { dropped++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), 'keep-clear box']); continue; }
     if (!sensibleSpot(room, p)) { dropped++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), 'not a food place', zoneAt(room, p.x, p.z)]); continue; }
     const why = {}, q = checkSpot(room, p, 0.04, why); if (!q) { dropped++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), why.r, zoneAt(room, p.x, p.z)]); continue; } if (q !== p) { moved++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), 'moved:' + why.r]); p.copy(q); } out.push(p); }
@@ -629,7 +630,7 @@ class NhUI {
   // the pop-up under the GPS: what Nan wants and where it is
   showWant(emoji, title, where, secs = 5, html = false) {
     const w = this.el.want; w.innerHTML = `<div class="em">${emoji}</div><div><b>${esc(title)}</b><span>${html ? where : esc(where)}</span></div>`; this.place(w); void w.offsetWidth; w.classList.add('on');
-    clearTimeout(this.wantT); this.wantT = setTimeout(() => w.classList.remove('on'), secs * 1000);
+    clearTimeout(this.wantT); this.wantT = later(() => w.classList.remove('on'), secs * 1000);
   }
   place(el) { const r = this.el.gps.getBoundingClientRect(); el.style.top = Math.round(r.bottom + 8) + 'px'; }
   banner(html) { const b = this.el.dzb; if (!html) { if (!b.hidden) b.hidden = true; this.cache.dzb = null; return; } if (this.cache.dzb !== html) { this.cache.dzb = html; b.innerHTML = html; } b.hidden = false; this.place(b); }
@@ -941,9 +942,9 @@ const TASKS = {
       const kind = dz.phoneKind = pick(PHONE), nan = dz.g.who('joan'), sayer = dz.id === 'joan' ? dz.c : nan; dz.taskLine = PHONE_LINE[kind]; dz.icon = PHONE_ICON[kind];
       const body = dz.card(`<div class="ph"><div class="sc"><div class="nt"></div><div class="sb"><span>12:41</span><span>📶 🔋</span></div><div class="ap"></div></div></div>`, `📱 ${PHONE_TASK[kind]}`);
       const sc = body.querySelector('.sc'), ap = body.querySelector('.ap'); dz.sayer = sayer;
-      const ok = () => { dz.g.sfx('unlock', null, 0.6); setTimeout(() => dz.finish(true), 500); };
+      const ok = () => { dz.g.sfx('unlock', null, 0.6); later(() => dz.finish(true), 500); };
       const no = (t) => { dz.shake(); if (sayer && t) sayer.say(t, 4); };
-      if (sayer && sayer !== dz.c) setTimeout(() => sayer.say(PHONE_NAN[kind], 4), 900); else if (sayer) setTimeout(() => sayer.say(PHONE_NAN[kind], 5), 2200);
+      if (sayer && sayer !== dz.c) later(() => sayer.say(PHONE_NAN[kind], 4), 900); else if (sayer) later(() => sayer.say(PHONE_NAN[kind], 5), 2200);
       switch (kind) {
         case 'mute': ap.innerHTML = `<h4>📞 Karen calling…</h4><p>Nan can't hear a thing!</p><button class="big">🔇</button><p style="margin-top:12px">tap the speaker</p>`;
           ap.querySelector('.big').onclick = (e) => { e.currentTarget.textContent = '🔊'; ok(); }; break;
@@ -1253,7 +1254,7 @@ export class Hangry {
     const say = () => { if (this.ended) return; const j = this.joan; if (j) j.say(pick([`Ooh, I could just go ${aName(w)} now, darling.`, `Is there ${aName(w)} going, sweetheart?`, `You know what I fancy? ${aName(w)[0].toUpperCase() + aName(w).slice(1)}.`]), 4);
       const q = this.wantItem ? this.itemPlace(this.wantItem) : pl;
       this.ui.showWant(EMOJI[w] || '🍫', `Nan wants ${aName(w)}!`, q ? `<b>${esc(q.room)}</b> · ${esc(q.text)}` : 'Have a look round the house', 5.5, true); this.g.sfx('notify', null, 0.6); };
-    if (first) say(); else setTimeout(say, 1800);
+    if (first) say(); else later(say, 1800);
   }
   // put one out: a spot that's far enough from the last two (another room, or 4 m+), clear of everything
   putOut(w) {

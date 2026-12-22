@@ -20,6 +20,7 @@
 // He follows the level's nav grid round the furniture and is pushed out of it (room.blockers); he never blocks you:
 // he steps out of your way. You can't hit him or throw him: a tap on him (or a VR hand on him) is a pet.
 import * as THREE from 'three';
+import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { FLOOR } from '../ragdoll.js';
 import { nearBlockers } from '../perf.js';
@@ -311,7 +312,7 @@ export class Teddy {
           if (!this.meLisa) { l.faceYaw = Math.atan2(this.x - O.x, this.z - O.z); l.lookOverride = 0;
             const want = this.kissK < 1.9 ? 1 : 0; l.stoopK = (l.stoopK || 0) + (want - (l.stoopK || 0)) * Math.min(1, dt * 4); }
           if (!this.kissed && this.kissK > 0.85) { this.kissed = true; this.headPos(_w); _w.y += 0.12; this.heart(_w); g.sfx('kiss', _w, 0.8); this.happyT = 3;
-            if (this.searchFound) { this.searchFound = false; this.lisaSay('teddyFound', 4); setTimeout(() => this.lisaSay('teddyKiss', 4), 2600); } else this.lisaSay('teddyKiss', 4); this.lineCool = 0; }
+            if (this.searchFound) { this.searchFound = false; this.lisaSay('teddyFound', 4); later(() => this.lisaSay('teddyKiss', 4), 2600); } else this.lisaSay('teddyKiss', 4); this.lineCool = 0; }
           if (this.kissK > 1.9) this.idle = 'wiggle';
           if (this.kissK > 2.8) { this.freeLisa(); this.setMode('follow'); }
         }
@@ -533,8 +534,8 @@ export class Teddy {
     if (this.petCool > 0) return false;
     this.petCool = 1.4; this.petT = 1.5; this.happyT = 3; this.stillT = 0;
     this.headPos(_w); _w.y += 0.12; this.heart(_w);
-    this.g.sfx('aww', _w, 0.35); setTimeout(() => this.g.sfx('bark', this.pos, 0.18), 350);
-    if (!this.petLine || this.t - this.petLine > 14) { this.petLine = this.t; setTimeout(() => this.lisaSay('teddyPet', 3), 700); }
+    this.g.sfx('aww', _w, 0.35); later(() => this.g.sfx('bark', this.pos, 0.18), 350);
+    if (!this.petLine || this.t - this.petLine > 14) { this.petLine = this.t; later(() => this.lisaSay('teddyPet', 3), 700); }
     return true;
   }
   heart(at) { const h = this.hearts.find(s => s.userData.t > 1.3) || this.hearts[0]; h.position.copy(at); h.userData.t = 0; h.userData.x = at.x; h.userData.y = at.y; h.userData.z = at.z; h.visible = true; }

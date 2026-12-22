@@ -2,9 +2,11 @@
 // pebbledash, lino, the gas fire, the Hangry-O-Meter, a Quality Street "sewing kit" tin, neighbours' windows with
 // a Christmas tree in them... all drawn at load time, no image files.
 import * as THREE from 'three';
+import { onLeave } from '../pace.js';
 import { canvasTex } from '../textures.js';
 
 let _seed = 12345;
+onLeave(() => { _seed = 12345; });      // (the same house comes out just the same every time)
 const rnd = () => (_seed = (_seed * 16807) % 2147483647) / 2147483647;
 const once = (f) => { let t = null; return () => t || (t = f()); };
 const grassy = (t) => { t.userData.grass = true; return t; };      // (real grass: tufts grow on it on HIGH / ULTRA, outdoor.js grassTufts)

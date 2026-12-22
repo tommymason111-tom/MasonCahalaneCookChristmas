@@ -142,9 +142,10 @@ export function startDev(XM) {
   // ---- the stats readout: frame rate, draw calls, triangles, where you're standing
   const stats = document.createElement('div'); stats.id = 'dev-stats'; stats.style.display = 'none'; document.body.appendChild(stats);
   let n = 0, t0 = performance.now(), fps = 0;
-  const tick = () => { n++; const t = performance.now(); if (t - t0 >= 500) { fps = Math.round(n * 1000 / (t - t0)); n = 0; t0 = t;
+  let gone = false; const tick = () => { if (gone) return; n++; const t = performance.now(); if (t - t0 >= 500) { fps = Math.round(n * 1000 / (t - t0)); n = 0; t0 = t;
       if (T.stats) { const r = XM.renderer.info.render, p = player.rig.position; stats.textContent = `FPS   ${fps}\nDRAWS ${r.calls}\nTRIS  ${(r.triangles / 1000).toFixed(0)}k\nTIER  ${(quality.quality.tier || '').toUpperCase()}\nXZ    ${p.x.toFixed(1)}, ${p.z.toFixed(1)}`; } }
     requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
   say('>_ DEVELOPER MODE: tap DEV at the bottom');
+  return () => { gone = true; for (const e of [st, btn, panel, badge, stats]) e.remove(); };      // (another house in the same page: main.js makes the panel again for it)
 }

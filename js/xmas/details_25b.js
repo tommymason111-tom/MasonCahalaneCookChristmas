@@ -12,6 +12,7 @@
 //  24  a funny doormat at each door
 //  25  reflections in the oven glass and the TV screen (tap the TV to switch it off and see the room in it)
 import * as THREE from 'three';
+import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import { clamp, smooth, TAU, rng, ownTex, quadGeo } from './details_core.js';
 import { looseBy, worldPos, frontDoor, ledges, skyline, wallsAround, inZone, coffeeTable, anchorsOf } from './details_find.js';
 import { floorY, put, obj, toast, who, print, textCard, pick, aimMix, blobGlow } from './details_25.js';
@@ -195,9 +196,9 @@ function letterbox(D) {
   };
   let next = 25 + Math.random() * 40;
   const P = new THREE.Vector3(fd.x, fd.y + 0.8, fd.z);
-  D.post = () => { D.snd('letterbox', P, 0.9); setTimeout(() => { mail(); D.snd('paperFall', P, 0.5); }, 120);
-    const m = who(D, 'michael'); if (m && m.distToPlayer < 14 && Math.random() < 0.6) setTimeout(() => m.say(pick(['POST! ...Oh. It\'s Christmas Day. It\'s a leaflet.', 'Forty years I did that round. Never on Christmas Day.', 'That letterbox wants a new spring. I can tell from here.', 'Leaflet. Second class, I\'d say.']), 3), 1200);
-    const n = who(D, 'joan'); if (n && Math.random() < 0.3) setTimeout(() => n.say('Ooh, is that for me? I do the leaflets round here, you know.', 3), 2600); };
+  D.post = () => { D.snd('letterbox', P, 0.9); later(() => { mail(); D.snd('paperFall', P, 0.5); }, 120);
+    const m = who(D, 'michael'); if (m && m.distToPlayer < 14 && Math.random() < 0.6) later(() => m.say(pick(['POST! ...Oh. It\'s Christmas Day. It\'s a leaflet.', 'Forty years I did that round. Never on Christmas Day.', 'That letterbox wants a new spring. I can tell from here.', 'Leaflet. Second class, I\'d say.']), 3), 1200);
+    const n = who(D, 'joan'); if (n && Math.random() < 0.3) later(() => n.say('Ooh, is that for me? I do the leaflets round here, you know.', 3), 2600); };
   D.tick((dt) => {
     if ((next -= dt) < 0) { next = 120 + Math.random() * 150; D.post(); }
     for (const f of pile) { if (f.t >= 1) continue; f.t = Math.min(1, f.t + dt / 1.1); const k = f.t, e = k * k;

@@ -23,6 +23,7 @@ export class Loose {
     vg.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:5;opacity:0;transition:opacity .25s;background:radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 38%, rgba(6,8,20,0.55) 75%, rgba(4,6,16,0.85) 100%)';
     document.body.appendChild(vg);
   }
+  dispose() { this.vignette.remove(); }
   // (re)read room.loose: a level can add to it later
   refresh() {
     const src = this.g.room.loose; if (!Array.isArray(src) || src.length === this.n) return; this.n = src.length;

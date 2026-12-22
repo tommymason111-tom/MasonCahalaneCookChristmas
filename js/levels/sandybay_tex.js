@@ -3,9 +3,11 @@
 // composite decking, greige carpet, light-oak vinyl planks, charcoal slatted panelling, white tongue-and-groove,
 // marble-effect tiles, artificial turf and lawn, block paving, tarmac, the white sea wall, sand, the Sandy Bay sign.
 import * as THREE from 'three';
+import { onLeave } from '../pace.js';
 import { canvasTex, FONT } from '../textures.js';
 
 let _s = 12345;
+onLeave(() => { _s = 12345; });      // (the same house comes out just the same every time)
 const R = () => (_s = (_s * 16807) % 2147483647) / 2147483647;
 const seed = (n) => { _s = n; };
 const rgb = (c, k = 1, a = 1) => { const v = new THREE.Color(c); return `rgba(${Math.round(v.r * 255 * k)},${Math.round(v.g * 255 * k)},${Math.round(v.b * 255 * k)},${a})`; };
