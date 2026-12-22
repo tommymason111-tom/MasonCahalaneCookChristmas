@@ -815,7 +815,8 @@ export class ItemManager {
       // you'd believe in. On something drawn: it lies there. If not, down it goes
       if (it.resting) it.stuckT = 0; else if (!it.stuckP || it.stuckP.distanceToSquared(it.pos) > 0.0025) { (it.stuckP || (it.stuckP = new THREE.Vector3())).copy(it.pos); it.stuckT = 0; }
       else if ((it.stuckT = (it.stuckT || 0) + dt) > 0.7 && !it.def.dart) { it.stuckT = 0; const s = this.room.drawnOn ? this.room.drawnOn(it.pos.x, it.pos.z, it.pos.y, r + 0.06) : null;
-        if (s > -1e8 && s != null) { it.resting = true; it.vel.set(0, 0, 0); it.spin.set(0, 0, 0); settle(it); } else { it.free = true; it.top = null; } }
+        const on = s != null && s > -1e8, P = it.pos;
+        if (on && P.y - s < r + 0.012) { it.resting = true; it.vel.set(0, 0, 0); it.spin.set(0, 0, 0); settle(it); } else { it.free = true; it.vel.set(0, 0, 0); it.top = on ? { b: { x0: P.x - 0.3, x1: P.x + 0.3, z0: P.z - 0.3, z1: P.z + 0.3, y1: s }, y: s } : null; } }      // (and all the way down on to it, not left a few centimetres up)
     }
   }
 }
