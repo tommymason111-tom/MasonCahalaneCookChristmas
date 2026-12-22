@@ -25,12 +25,11 @@ export const FONT = '"Arial Black", "Impact", "Helvetica Neue", Arial, sans-seri
 
 // Word-wrap text inside a box, shrinking the font until it fits.
 export function fitText(g, text, x, y, maxW, maxH, startSize, { color = '#111', font = FONT, lineGap = 1.12, align = 'center', minSize = 10 } = {}) {
-  let size = startSize, lines;
-  for (; size > minSize; size -= 2) {
-    g.font = `900 ${size}px ${font}`;
-    lines = wrap(g, text, maxW);
-    if (lines.length * size * lineGap <= maxH && lines.every(l => g.measureText(l).width <= maxW)) break;
-  }
+  // (the biggest that fits, going down in twos: found by halving, not by trying every one. Measuring in a size that's not been used yet is slow)
+  const n = Math.max(0, Math.ceil((startSize - minSize) / 2)), at = (i) => startSize - 2 * i; let size = at(n), lines = null, last = null;
+  const fits = (i) => { const s = at(i); g.font = `900 ${s}px ${font}`; const L = wrap(g, text, maxW); if (i === n - 1) last = L; return L.length * s * lineGap <= maxH && L.every(l => g.measureText(l).width <= maxW) ? L : null; };
+  let lo = 0, hi = n; while (lo < hi) { const m = (lo + hi) >> 1, L = fits(m); if (L) { hi = m; lines = L; } else lo = m + 1; }
+  if (lo < n) { size = at(lo); g.font = `900 ${size}px ${font}`; } else { lines = last; g.font = `900 ${at(n - 1)}px ${font}`; }
   g.fillStyle = color; g.textAlign = align; g.textBaseline = 'middle';
   const total = lines.length * size * lineGap;
   const ax = align === 'center' ? x + maxW / 2 : x;
@@ -41,8 +40,8 @@ export function fitText(g, text, x, y, maxW, maxH, startSize, { color = '#111', 
 const _mc = document.createElement('canvas').getContext('2d');
 export function signFits(text, w, h, size, minSize) {
   const padX = w * 0.06, padY = Math.min(h * 0.14, w * 0.06), maxW = w - padX * 2, maxH = h - padY * 2;
-  for (let s = size; s >= minSize; s -= 2) { _mc.font = `900 ${s}px ${FONT}`; const lines = wrap(_mc, text, maxW); if (lines.length * s * 1.12 <= maxH && lines.every(l => _mc.measureText(l).width <= maxW)) return true; }
-  return false;
+  if (size < minSize) return false; const s = size - 2 * Math.floor((size - minSize) / 2);      // (if it fits at any size it fits at the smallest: that's the only one to try)
+  _mc.font = `900 ${s}px ${FONT}`; const lines = wrap(_mc, text, maxW); return lines.length * s * 1.12 <= maxH && lines.every(l => _mc.measureText(l).width <= maxW);
 }
 
 function wrap(g, text, maxW) {
