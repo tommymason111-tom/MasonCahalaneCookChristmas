@@ -21,7 +21,7 @@ const ASKS = [['karen', 'Footprints to mop'], ['joan', "The telly remote's lost"
 const OFTEN = [['Nobody', 0], ['Less', 0.5], ['As now', 1], ['More', 2]];
 const PAGES = [['people', 'People'], ['food', 'Food'], ['wants', 'Nan wants'], ['tries', 'Try']];
 const W = 1000, H = 1040, X0 = 40, X1 = W - 40, Y0 = 292, SOFT = '#6d4d3e', cap = (s) => s[0].toUpperCase() + s.slice(1);
-const foods = () => { const all = Object.keys(FOODS).filter(k => !FOODS[k].hidden && !FOODS[k].prop && k !== 'poop' && k !== 'can'), ours = (k) => (WANTS[k] ? 0 : FOODS[k].xmas ? 1 : 2); return all.map((k, i) => [k, ours(k), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(a => a[0]); };      // (Nan's favourites first, then the rest of the Christmas food. Not the can: foodSize (foods.js) can't measure it, and Nan's Hangry stops)
+const foods = () => { const all = Object.keys(FOODS).filter(k => !FOODS[k].hidden && !FOODS[k].prop && k !== 'poop'), ours = (k) => (WANTS[k] ? 0 : FOODS[k].xmas ? 1 : 2); return all.map((k, i) => [k, ours(k), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(a => a[0]); };      // (Nan's favourites first, then the rest of the Christmas food. Not the can: foodSize (foods.js) can't measure it, and Nan's Hangry stops)
 
 // ---- how the buttons look
 const cream = (g, w, h) => { V.rr(g, 1.5, 1.5, w - 3, h - 3, 14); g.fillStyle = '#f3e6cd'; g.fill(); V.foil(g, () => V.rr(g, 3.5, 3.5, w - 7, h - 7, 12), w, h, 1.4); };

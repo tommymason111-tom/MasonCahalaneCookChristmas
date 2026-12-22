@@ -134,7 +134,7 @@ const TASK = {
       const seen = (x, z) => { if (Math.abs(floorY(room, x, z) - fl) > 0.03) return false; if (SO && SO.hits) { f.eye(_a); _b.set(x, fl + 0.05, z); return !SO.hits(_a, _b, _a.distanceTo(_b) - 0.03); } return W.made ? !!W.free(x, z) : f.stand(x, z); };
       for (const [gap, wide] of [[0.52, 0.85], [0.42, 1.1], [0.32, 1.6], [0.26, 3.14]]) for (let n = 0; n < 26 && S.length < many; n++) { const a = y0 + rnd(-wide, wide), d = rnd(0.5, most), x = me.x + Math.sin(a) * d, z = me.z + Math.cos(a) * d;
         if (Math.hypot(x - k.x, z - k.z) < 0.34 || S.some(q => Math.hypot(q.x - x, q.z - z) < gap) || !seen(x, z) || !seen(x + 0.09, z) || !seen(x - 0.09, z) || !seen(x, z + 0.09) || !seen(x, z - 0.09)) continue;
-        const m = f.kit.prints[S.length]; m.position.set(x, fl + 0.007, z); m.rotation.set(0, Math.random() * 6.283, 0); m.material.opacity = 1; m.scale.setScalar(1); m.visible = true; S.push({ x, z, m, rub: 0 }); }
+        const m = f.kit.prints[S.length]; m.position.set(x, floorY(room, x, z) + 0.007, z); m.rotation.set(0, Math.random() * 6.283, 0); m.material.opacity = 1; m.scale.setScalar(1); m.visible = true; S.push({ x, z, m, rub: 0 }); }
       f.left = S.length; return S.length; },
     // (you've walked off with the mop: they're laid again where you are)
     start(f) { const me = f.p.head, S = f.prints || [], reach = f.vr ? 1.5 : 1.95; if (S.length < 3 || S.some(q => Math.hypot(q.x - me.x, q.z - me.z) > reach)) TASK.karen.lay(f); for (const q of f.prints) q.m.visible = q.rub < 1; f.F = f.lastF = null; f.readyT = 0.5; if (!f.prints.length) { f.never(pick(NEVER)); return; } f.g.sfx('splat', f.prints[0].m.position, 0.5); },
