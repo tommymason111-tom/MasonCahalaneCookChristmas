@@ -30,7 +30,7 @@ class Times {
 // renderer: main.js's one. app: XM.app (what's being played, the changes of house). Gives { begin, end, stop, text }: begin and end
 // go round each picture in main.js's loop
 export function startReadout(renderer, app) {
-  const born = now(), parts = new Map(), slow = [], wrong = [], quit = [], info = renderer.info, auto = info.autoReset, tiers = [];
+  const born = now(), parts = new Map(), slow = [], wrong = [], quit = [], auto = renderer.info.autoReset, tiers = []; let info = renderer.info;
   let last = 0, t0 = 0, session = null, inAt = 0, inFor = 0, eye = '', asked = 0, first = null, most = 0, part = null, partKey = '', lateFor = 0, keptAt = 0;
   info.autoReset = false;      // (a picture can be drawn in several goes, the shadows and the family photos: they're all counted, and it's put back to nothing at the start of each)
   const heap = () => (performance.memory ? performance.memory.usedJSHeapSize / 1e6 : 0);
@@ -47,7 +47,8 @@ export function startReadout(renderer, app) {
     try { const l = renderer.xr.getBaseLayer(); eye = l ? `${l.textureWidth || l.framebufferWidth} x ${l.textureHeight || l.framebufferHeight}${l.textureArrayLength > 1 || l.textureWidth ? ' each eye' : ' both eyes'}` : ''; } catch (e) { eye = ''; }
   }
   function begin() {
-    const t = t0 = now(); info.reset(); const s = renderer.xr.isPresenting ? renderer.xr.getSession() : null; if (s !== session && s) into(s); if (!s) { last = 0; return; } if (s.frameRate) asked = Math.round(s.frameRate);
+    const t = t0 = now(); info = renderer.info; info.reset();      // (a new one if the graphics have been away and back)
+    const s = renderer.xr.isPresenting ? renderer.xr.getSession() : null; if (s !== session && s) into(s); if (!s) { last = 0; return; } if (s.frameRate) asked = Math.round(s.frameRate);
     const hall = app.waiting, p = app.pick, key = hall ? 'hall' : p.me + p.place + p.mode; if (key !== partKey) { partKey = key; part = parts.get(key); if (!part) parts.set(key, part = { name: hall ? "the hallway (waiting)" : nameOf(p), t: new Times(), work: new Times(), late: 0, stops: 0, draws: 0, drawsMost: 0, tris: 0 }); }
     if (tiers[tiers.length - 1] !== quality.tier) tiers.push(quality.tier);
     if (last) { const ms = t - last, due = 1000 / (asked || 72); part.t.add(ms); lateFor = ms > due * 1.5 ? lateFor + 1 : 0; if (ms > due * 1.5) part.late++; if (ms > 100) part.stops++;
@@ -116,7 +117,7 @@ export function startReadout(renderer, app) {
   let backT = 0; btn.addEventListener('click', async () => { const ok = await copy(); btn.textContent = ok ? 'Copied: paste it in a message' : 'Copy test report'; clearTimeout(backT); backT = setTimeout(() => { btn.textContent = 'Copy test report'; }, 4000); if (!ok) { box.value = full(); box.hidden = false; box.focus(); box.select(); } });
   box.addEventListener('blur', () => { box.hidden = true; });
   const bye = () => keep(); addEventListener('pagehide', bye);
-  function stop() { keep(); info.autoReset = auto; removeEventListener('error', onErr); removeEventListener('unhandledrejection', onRej); removeEventListener('pagehide', bye); renderer.domElement.removeEventListener('webglcontextlost', onLost); if (session) session.removeEventListener('visibilitychange', skip);
+  function stop() { keep(); renderer.info.autoReset = auto; removeEventListener('error', onErr); removeEventListener('unhandledrejection', onRej); removeEventListener('pagehide', bye); renderer.domElement.removeEventListener('webglcontextlost', onLost); if (session) session.removeEventListener('visibilitychange', skip);
     plate.removeFromParent(); plate.geometry.dispose(); mat.dispose(); tex.dispose(); for (const e of [st, btn, box]) e.remove(); }
   return { begin, end, stop, text, copy, plate };
 }

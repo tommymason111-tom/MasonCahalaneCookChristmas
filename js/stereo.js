@@ -16,7 +16,7 @@ import * as THREE from 'three';
 
 const _m = new THREE.Matrix4(), _w = new THREE.Matrix4(), _p = new THREE.Vector3();
 export function bothEyesAtOnce(renderer) {
-  const gl = renderer.getContext(), P = renderer.properties, st = renderer.state, info = renderer.info;
+  const gl = renderer.getContext(); let P, st, info;      // (three.js's own notes on everything it's put on the chip: gotIt() below)
   const me = new THREE.PerspectiveCamera(), S = { on: true, last: false, me };      // (me: the left eye's place, with a view wide enough for both, which is what decides what's in the picture)
   me.matrixAutoUpdate = me.matrixWorldAutoUpdate = false; me.viewport = new THREE.Vector4();
   const eye = [0, 1].map(() => ({ port: new THREE.Vector4(), proj: new THREE.Matrix4(), over: new THREE.Matrix4(), view: new THREE.Matrix4(), at: new THREE.Vector3(), shift: new THREE.Vector3() }));
@@ -46,10 +46,14 @@ export function bothEyesAtOnce(renderer) {
     f.__two = true; host[name] = f;
   }
   for (const n of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced', 'drawRangeElements']) twice(gl, n);
-  const md = gl.getExtension('WEBGL_multi_draw'); if (md) for (const n of ['multiDrawElementsWEBGL', 'multiDrawArraysWEBGL']) twice(md, n);
+  // (if the graphics are taken away and given back, three.js starts all its notes again, and the many-things-at-once call is a new
+  // one too: so they're looked up again whenever they've changed)
+  function gotIt() { if (P === renderer.properties) return; P = renderer.properties; st = renderer.state; info = renderer.info; waiting.clear();
+    const md = gl.getExtension('WEBGL_multi_draw'); if (md) for (const n of ['multiDrawElementsWEBGL', 'multiDrawArraysWEBGL']) twice(md, n); }
 
   // (new things: noted as they're missed, built between pictures, a few thousandths of a second's worth at a time)
   const waiting = new Map(), missed = []; let late = 0;
+  gotIt();
   function isReady(m, o) {
     const p = P.get(m).currentProgram; if (p && p.isReady()) { if (waiting.size) waiting.delete(m); return true; }
     const w = waiting.get(m); if (!w) { waiting.set(m, { o, n: 0, begun: !!p }); late++; if (missed.length < 60) missed.push(`${m.type} ${o.name || (o.parent && o.parent.name) || o.type}`); return false; }
@@ -81,6 +85,7 @@ export function bothEyesAtOnce(renderer) {
   const render = renderer.render;
   renderer.render = function (scene, camera) {
     if (!S.on || two || !renderer.xr.enabled || !renderer.xr.isPresenting || !scene.isScene) return render.call(renderer, scene, camera);
+    gotIt();
     // (begun once three.js has worked out where the eyes are and the picture's been got ready, and before it draws)
     const before = scene.onBeforeRender; S.last = false; if (waiting.size) buildNew(scene, camera);
     scene.onBeforeRender = function (r, s, cam, t) { before.call(this, r, s, cam, t); begin(cam); };
