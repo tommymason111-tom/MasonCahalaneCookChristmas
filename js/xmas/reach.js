@@ -8,6 +8,7 @@
 // The levels' doors (levels/sandybay_garden.js, levels/tewkes_open.js) are all driven the same way: how far open, 0 to 1. Where
 // a door's handle REALLY is (many only know the middle of the door) is found from its own mesh, a door a picture.
 import * as THREE from 'three';
+import { foodSize } from '../foods.js';
 
 const V = () => new THREE.Vector3(), Q = () => new THREE.Quaternion();
 const _o = V(), _d = V(), _w = V(), _c = V(), _l = V(), _ld = V(), _h = V(), _u = V(), _s = V(), _e = V(), _q = Q(), _q1 = Q(), _m = new THREE.Matrix4(), _m2 = new THREE.Matrix4(), _b = new THREE.Box3(), _hit = V(), _ray = new THREE.Ray();
@@ -81,6 +82,8 @@ function handlesOf(d) {
   return { root, box: all, handles: out };
 }
 
+// the middle of a bit of food as you see it (a bottle's is well above where it stands)
+const _im = new THREE.Vector3(), middle = (it, out) => { out.copy(it.pos); const c = it.obj.children[0], z = c && foodSize(it.type); if (z && it.up) out.y += (c.position.y + (z.low + z.high) / 2) * it.obj.scale.y; return out; };
 export class Reach {
   // g: main.js's game. o: { mode() -> the game being played, fling }
   constructor(g, o = {}) {
@@ -124,7 +127,7 @@ export class Reach {
     if (this.asked) return null; this.asked = true;      // (one a picture: it looks at the walls, the furniture and every door)
     const p = this.p; let ok = true;
     if (c.k === 'door') ok = !this.o.doorBlocked || !this.o.doorBlocked(p.head, c.H.w, c.x);
-    else { const at = c.k === 'item' ? c.x.pos : this.g.loose.centreOf(c.x, _e), box = c.k === 'item' ? null : _b.setFromObject(c.x.mesh);
+    else { const at = c.k === 'item' ? middle(c.x, _e) : this.g.loose.centreOf(c.x, _e), box = c.k === 'item' ? null : _b.setFromObject(c.x.mesh);
       ok = p.canReach ? p.canReach(at) : true;
       if (ok && c.near && p.canReachVR) ok = p.canReachVR(h, at);
       if (ok && p.canGrabNow) ok = p.canGrabNow(p.head, at, box) || (!c.near && p.canGrabNow(h.pos, at, box)); }
@@ -148,7 +151,7 @@ export class Reach {
     // food and drink
     for (const it of g.items.items) {
       if (it.dead || it.heldBy || it.empty || !it.obj.visible || it.def.gun) continue;
-      _w.subVectors(it.pos, _o); const al = _w.dot(_d), D2 = _w.lengthSq(), gap = it.pos.distanceTo(h.pos) - Math.min(0.12, it.radius * 0.8);
+      const at = middle(it, _im); _w.subVectors(at, _o); const al = _w.dot(_d), D2 = _w.lengthSq(), gap = Math.min(at.distanceTo(h.pos), it.pos.distanceTo(h.pos)) - Math.min(0.12, it.radius * 0.8);
       const offer = g.offered === it, w = offer || (want && want.wantsItem(it)); let c = 1e9, near = false;
       if (gap < 0.11) { c = Math.max(0, gap) / 0.11 * 0.6 + (al > Math.sqrt(D2) * 0.4 ? 0 : gap < 0.02 ? 0.3 : 0.9); near = true; }
       if (ptr && al > 0.2 && al < 7.5 && al < wall + 0.04) { const off = Math.sqrt(Math.max(0, D2 - al * al)), tol = (Math.max(0.075, it.radius * 1.2) + al * 0.03) * (w ? 1.7 : 1); if (off < tol) { const q = off / tol + al * 0.06 - 0.15; if (q < c) { c = q; if (!near) near = false; } } }
@@ -189,7 +192,7 @@ export class Reach {
     S.H = H; if (H) { H.lit = 1; this.where(H.D); S.glow.position.copy(H.w); S.glow.scale.setScalar(0.2 + Math.min(0.3, H.len) * 0.9 + 0.03 * this.pulse); }
     S.a = (S.a || 0) + ((H ? 1 : 0) - (S.a || 0)) * Math.min(1, dt * 12); S.glow.visible = S.a > 0.02; S.glow.material.opacity = 0.55 * S.a;
     const thing = !h.door && (A.k === 'item' || A.k === 'loose'), far = A.k && !h.door && !A.near; S.line.visible = !!far; S.ring.visible = thing;
-    if (!thing && !far) return; const at = A.at; if (A.k === 'item') at.copy(A.x.pos); else if (A.k === 'loose') at.copy(A.x._cw); else at.copy(A.H.w);
+    if (!thing && !far) return; const at = A.at; if (A.k === 'item') middle(A.x, at); else if (A.k === 'loose') at.copy(A.x._cw); else at.copy(A.H.w);
     h.ctrl.getWorldPosition(_o); if (far) { const q = S.line.geometry.attributes.position; q.setXYZ(0, _o.x, _o.y, _o.z); q.setXYZ(1, at.x, at.y, at.z); q.needsUpdate = true; }
     if (thing) { const mode = this.o.mode && this.o.mode(), w = A.k === 'item' && (this.g.offered === A.x || (mode && mode.wantsItem && mode.wantsItem(A.x))); S.ring.material.color.setHex(w ? 0xffc400 : 0xffffff); this.p.camera.getWorldPosition(_c); S.ring.position.copy(at); S.ring.lookAt(_c); S.ring.scale.setScalar(Math.max(0.8, Math.min(5, (A.k === 'item' ? A.x.radius : Math.min(A.x.size, 0.5) * 0.5) / 0.052 * 1.1))); }
   }

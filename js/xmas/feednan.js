@@ -23,6 +23,8 @@ import { later, step } from '../pace.js';      // (a timer that's forgotten if y
 import { Ways } from './ways.js';      // (the way to everything, only ever where you can walk)
 import { NanGlow } from './nanglow.js';      // (the gold light on what she wants)
 import { FOODS } from '../config.js';
+import { foodSize } from '../foods.js';
+import SPOTS from './foodspots.js';      // (every clear place for food, measured beforehand)
 import { FAMILY } from './family.js';
 import { SWEETS } from './xfood.js';
 import { HABITS } from './habits.js';
@@ -237,8 +239,9 @@ export function checkSpot(room, p, r = 0.04, why = null) {
   return null;
 }
 // every food spot in the house checked once: kept, nudged to clear space on the same top, or dropped
-export async function cleanSpawns(room) {
+export async function cleanSpawns(room, place = null) {
   const sp = room.spawns; if (!sp || !sp.length || room.__nhClean) return { kept: sp ? sp.length : 0, moved: 0, dropped: 0 };
+  const made = !/[?&]spots=raw/.test(location.search) && SPOTS[place]; if (made) { sp.length = 0; room.foodMarks = made.was.map(([x, z]) => ({ x, z })); room.tinTop = made.tin; (room.fixedSpawns || []).forEach((f, i) => { if (made.fixed.length === room.fixedSpawns.length && made.fixed[i] !== null) f.top = made.fixed[i]; }); for (const [x, y, z, a, b, c] of made.at) sp.push(Object.assign(new THREE.Vector3(x, y + 0.06, z), { top: y, room: [a, b, c] })); return room.__nhClean = { kept: sp.length, moved: 0, dropped: 0, log: [] }; }      // (measured beforehand: tools/foodspots.mjs)
   let moved = 0, dropped = 0; const out = [], log = [];
   for (const p of sp) { await step(); if (room.stash && Math.hypot(room.stash.x - p.x, room.stash.z - p.z) < 0.4) { dropped++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), "Nan's tin: Quality Street only"]); continue; }
     if (inKeepClear(room, p, 0.03)) { dropped++; log.push([+p.x.toFixed(2), +p.y.toFixed(2), +p.z.toFixed(2), 'keep-clear box']); continue; }
@@ -263,15 +266,34 @@ export function inKeepClear(room, p, r = 0) {
 }
 const nearFixedSpot = (room, p) => (room.fixedSpawns || []).some(f => f.pos.distanceTo(p) < 0.18);      // (a fridge's drinks settle a little)
 const atFixedSpot = (room, p) => (room.fixedSpawns || []).some(f => Math.abs(f.pos.x - p.x) < 0.03 && Math.abs(f.pos.z - p.z) < 0.03 && Math.abs(f.pos.y - p.y) < 0.06);
-export function spotBlocked(game, p, r, self = null, food = true) {
-  if (!game.__fixedOK && inKeepClear(game.room, p, r)) return 'keep-clear';
+export function spotBlocked(game, p, r, self = null, food = true, made = false) {      // (made: one of the measured places, already clear of the house and its little details)
+  if (!made && !game.__fixedOK && inKeepClear(game.room, p, r)) return 'keep-clear';
   if (food) for (const it of game.items.items) { if (it === self || it.dead || it.heldBy) continue; const d = r + it.radius + GAP; if (it.pos.distanceToSquared(p) < d * d) return 'food'; }
+  if (made) return null;
   // (a box under it counts too: dropped on to a remote or a chopping board, it'd land on it)
   const near = (b) => { _q3.copy(p); if (p.y > b.max.y && p.y - b.max.y < 0.35) _q3.y = b.max.y; return b.distanceToPoint(_q3) < r + GAP; };
   for (const e of (game.loose && game.loose.list) || game.room.loose || []) { if (e.heldBy || (game.loose && game.loose.held === e)) continue; const b = looseBox(e); if (b && !b.isEmpty() && near(b)) return 'prop'; }
   const D = globalThis.XM && globalThis.XM.details, st = D && (D.statics || (D.D && D.D.statics)), bx = st && st.boxes; if (bx) for (const b of bx) if (near(b)) return 'detail';
   return null;
 }
+// ---- the measured places (foodspots.js): room.spawns, each with its top (y) and .room, how far it's clear round it for
+// something low, taller and tall. What goes there has to fit: its real shape, not the ball it's moved about as
+const TALL = [0.09, 0.18, 0.27];
+export function fitsSpot(type, s) { const z = foodSize(type); for (let i = 0; i < 3; i++) if (z.h <= TALL[i] + 0.002) return s.room[i] >= z.wide; return false; }
+// is anything that moves in the way there now: other food, or something loose somebody's put down? (upright shapes: how wide, from where to where)
+const _lp = new THREE.Vector3(), _lq = new THREE.Quaternion(), CLEAR = 0.012;
+export function crowded(game, type, s, self = null, food = true) {
+  const z = foodSize(type), y0 = s.top, y1 = y0 + z.h;
+  if (food) for (const o of game.items.items) { if (o === self || o.dead || o.heldBy || o.def.hidden) continue; const w = foodSize(o.type), b = o.pos.y - o.radius; if (b > y1 || b + w.h < y0) continue; if (Math.hypot(o.pos.x - s.x, o.pos.z - s.z) < w.wide + z.wide + CLEAR) return o; }
+  for (const e of (game.loose && game.loose.list) || []) { if (e.heldBy || game.loose.held === e) continue; const b = looseBox(e); if (!b || b.min.y > y1 || b.max.y < y0 + 0.004 || b.min.x > s.x + 0.5 || b.max.x < s.x - 0.5 || b.min.z > s.z + 0.5 || b.max.z < s.z - 0.5) continue;
+    let d; const h = e.shape && e.shape.size; if (h) { game.loose.centreOf(e, _lp); _lq.copy(e.mesh.quaternion).invert(); _q3.set(s.x, Math.max(b.min.y, Math.min(b.max.y, (y0 + y1) / 2)), s.z).sub(_lp).applyQuaternion(_lq); d = Math.hypot(Math.max(0, Math.abs(_q3.x) - h.x / 2), Math.max(0, Math.abs(_q3.y) - h.y / 2), Math.max(0, Math.abs(_q3.z) - h.z / 2)); }
+    else d = Math.hypot(Math.max(b.min.x - s.x, 0, s.x - b.max.x), Math.max(b.min.z - s.z, 0, s.z - b.max.z)); if (d < z.wide + CLEAR) return e; }
+  return null;
+}
+// two bits of food, one inside the other?
+function touching(a, b) { const p = foodSize(a.type), q = foodSize(b.type), y = a.pos.y - a.radius, t = b.pos.y - b.radius; return y < t + q.h && t < y + p.h && Math.hypot(a.pos.x - b.pos.x, a.pos.z - b.pos.z) < p.wide + q.wide; }
+// stood on a measured place, at rest, straight away
+export function stand(it, s) { it.pos.set(s.x, s.top + it.radius, s.z); it.prev.copy(it.pos); it.vel.set(0, 0, 0); it.resting = true; it.up = true; it.upY = null; it.nhSpot = s; it.nhFromY = null; }
 export function guardSpawns(game) {
   const items = game.items, room = game.room; if (items.__nhGuard) return; items.__nhGuard = true;
   const orig = items.spawn.bind(items);
@@ -281,10 +303,15 @@ export function guardSpawns(game) {
   items.__nhFridgeSpots = fridgeSpots;
   items.__nhFridgeQ = [];
   items.queueRespawn = (type, delay = items.respawnDelay) => { if (fridgeIds.has(type)) items.__nhFridgeQ.push({ type, t: delay ?? 6 }); else origQ(type, delay); };
+  // a measured place this kind of thing fits, with nothing in the way: not right by a player if there's anywhere else
+  const place = (type, self) => { const L = room.spawns.filter(s => s.room && fitsSpot(type, s) && !crowded(game, type, s, self)); if (!L.length) return null; const av = items.avoid ? items.avoid() : [], far = L.filter(s => !av.some(a => Math.hypot(a.x - s.x, a.z - s.z) < 4)); return pick(far.length ? far : L); };
   items.spawn = (type, pos, vel = null, v = null) => {
-    const it = orig(type, pos, vel, v); if (vel || !it || game.__nhNoGuard) return it;
+    const it = orig(type, pos, vel, v); if (vel || !it || game.__nhNoGuard) return it; it.up = true;
+    if (pos.room) { const s = (keepSpawn || (fitsSpot(type, pos) && !crowded(game, type, pos, it))) ? pos : place(type, it); if (s) { stand(it, s); return it; }
+      items.remove(it); if (!it.def.hidden) items.queueRespawn(type, 12); return it; }      // (nowhere it fits just now: it waits, rather than landing on something)
     it.nhSpot = room.spawns && room.spawns.includes(pos) ? pos : null; it.nhFromY = it.pos.y;      // (where it was put: if it ends up well below that, the spot's no good: rescueFood)
-    const r = it.radius; game.__fixedOK = atFixedSpot(room, it.pos); const blocked = spotBlocked(game, it.pos, r, it); game.__fixedOK = false; if (!blocked) return it;
+    const fx = (room.fixedSpawns || []).find(f => f.top != null && f.pos.distanceToSquared(it.pos) < 1e-4); if (fx) { stand(it, { x: fx.pos.x, z: fx.pos.z, top: fx.top }); it.nhSpot = null; return it; }      // (in a fridge: stood on its shelf)
+    const r = it.radius; game.__fixedOK = atFixedSpot(room, it.pos); const at = game.__fixedOK, blocked = spotBlocked(game, it.pos, r, it); game.__fixedOK = false; if (!blocked || at) return it;
     const p0 = it.pos.clone(), top0 = restTop(room, p0.x, p0.y, p0.z);
     for (let d = 0.04; d <= 0.5; d += 0.04) for (let a = 0; a < 16; a++) {
       const x = p0.x + Math.cos((a + d * 7) / 16 * Math.PI * 2) * d, z = p0.z + Math.sin((a + d * 7) / 16 * Math.PI * 2) * d;
@@ -292,7 +319,8 @@ export function guardSpawns(game) {
       let edge = false; for (const [ox, oz] of [[r, 0], [-r, 0], [0, r], [0, -r]]) if (Math.abs(restTop(room, x + ox, p0.y, z + oz) - top0) > 0.02) { edge = true; break; } if (edge) continue;
       _bb.min.set(x, p0.y, z); if (insideAt(room, x, Math.max(p0.y, top0 + r), z, r) || spotBlocked(game, _bb.min, r, it)) continue;
       it.pos.set(x, p0.y, z); it.prev.copy(it.pos); return it; }
-    for (let k = 0; k < 16 && room.spawns && room.spawns.length; k++) { const s = items.freeSpawn(); if (!spotBlocked(game, s, r, it)) { it.pos.copy(s); it.prev.copy(s); return it; } }
+    const s = room.spawns && room.spawns.length && (room.spawns[0].room ? place(type, it) : null); if (s) { stand(it, s); return it; }
+    for (let k = 0; k < 16 && room.spawns && room.spawns.length && !room.spawns[0].room; k++) { const s = items.freeSpawn(); if (!spotBlocked(game, s, r, it)) { it.pos.copy(s); it.prev.copy(s); return it; } }
     // nowhere clear just now (every spot's taken): it waits and tries again later, rather than landing on something
     if (!keepSpawn) { items.remove(it); if (!it.def.hidden) items.queueRespawn(type, 12); }
     return it;
@@ -317,7 +345,7 @@ export function rescueFood(game, dt) {
   // fridge drinks waiting to come back: on a free spot of their own fridge
   const fq = game.items.__nhFridgeQ;
   if (fq && fq.length) for (let i = fq.length - 1; i >= 0; i--) { const q = fq[i]; if ((q.t -= dt) > 0) continue;
-    const spots = (game.items.__nhFridgeSpots || game.room.fixedSpawns || []).filter(f => f.id === q.type && !game.items.items.some(o => !o.dead && o.pos.distanceTo(f.pos) < 0.08));
+    const spots = (game.items.__nhFridgeSpots || game.room.fixedSpawns || []).filter(f => f.id === q.type && !game.items.items.some(o => !o.dead && !o.heldBy && Math.hypot(o.pos.x - f.pos.x, o.pos.z - f.pos.z) < 0.07 && Math.abs(o.pos.y - f.pos.y) < 0.16));
     if (!spots.length) { q.t = 3; continue; }      // (the fridge is full of them: it waits)
     fq.splice(i, 1); game.items.spawn(q.type, pick(spots).pos.clone()); }
   const s = game.__nhRescue || (game.__nhRescue = { t: 2 }); if ((s.t -= dt) > 0) return 0; s.t = 2;
@@ -742,17 +770,17 @@ export class Hangry {
   putOut(w) {
     const g = this.g, room = g.room, items = g.items, last = this.lastSpots || (this.lastSpots = []), r = (FOODS[w].radius || 0.04) * (FOODS[w].drink ? 1 : 1.6);
     const fixed = (room.fixedSpawns || []).filter(f => f.id === w && sensibleSpot(room, f.pos)).map(f => f.pos);
-    const tables = FOODS[w].drink && !/prosecco|baileys|sherry/.test(w) ? [] : (room.spawns || []).filter(q => sensibleSpot(room, q));
+    const tables = FOODS[w].drink && !/prosecco|baileys|sherry/.test(w) ? [] : (room.spawns || []).filter(q => q.room ? fitsSpot(w, q) : sensibleSpot(room, q));
     const pool = (fixed.length ? fixed : []).concat(tables), far = (q) => last.every(l => Math.hypot(l.x - q.x, l.z - q.z) > 0.5) && (!last.length || roomAt(room, q.x, q.z) !== last[last.length - 1].room || Math.hypot(q.x - last[last.length - 1].x, q.z - last[last.length - 1].z) > 4);
-    const clear = (q) => { g.__fixedOK = fixed.includes(q); const b = spotBlocked(g, q, r, null, false); g.__fixedOK = false; return !b; };      // (no prop or detail in the way: food there just makes way)
+    const clear = (q) => { if (q.room) return !crowded(g, w, q, null, false); g.__fixedOK = fixed.includes(q); const b = spotBlocked(g, q, r, null, false); g.__fixedOK = false; return !b; };      // (no prop or detail in the way: food there just makes way)
     let opts = pool.filter(q => far(q) && clear(q)); if (!opts.length) opts = pool.filter(far); if (!opts.length) opts = pool.filter(q => last.every(l => Math.hypot(l.x - q.x, l.z - q.z) > 0.5)); if (!opts.length) opts = pool;
     if (!opts.length) { this.wantItem = null; return null; }
     // a drink in its fridge if it lives in one (most of the time), else a table / worktop
-    const fr = opts.filter(q => fixed.includes(q)), at = (fr.length && (Math.random() < 0.75 || opts.length === fr.length) ? pick(fr) : pick(opts.filter(q => !fixed.includes(q)).length ? opts.filter(q => !fixed.includes(q)) : opts)).clone();
+    const fr = opts.filter(q => fixed.includes(q)), at = (fr.length && (Math.random() < 0.75 || opts.length === fr.length) ? pick(fr) : pick(opts.filter(q => !fixed.includes(q)).length ? opts.filter(q => !fixed.includes(q)) : opts)), z = foodSize(w);
     // clear the spot: whatever's sat right on it (the Christmas spread) makes way
-    for (const o of items.items.slice()) if (!o.dead && !o.heldBy && !o.def.hidden && o.pos.distanceTo(at) < Math.max(0.12, r + o.radius)) { items.remove(o); items.queueRespawn(o.type, 8); }
+    for (const o of items.items.slice()) if (!o.dead && !o.heldBy && !o.def.hidden && (at.room ? Math.hypot(o.pos.x - at.x, o.pos.z - at.z) < z.wide + foodSize(o.type).wide + 0.03 && Math.abs(o.pos.y - at.y) < 0.4 : o.pos.distanceTo(at) < 0.05)) { items.remove(o); items.queueRespawn(o.type, 8); }
     keepSpawn = true; let it; try { it = items.spawn(w, at); } finally { keepSpawn = false; } this.wantItem = it;
-    for (const o of items.items.slice()) if (o !== it && !o.dead && !o.heldBy && !o.def.hidden && o.pos.distanceTo(it.pos) < it.radius + o.radius + 0.025) { items.remove(o); items.queueRespawn(o.type, 8); }      // (hers has the spot: anything crowding it moves along)
+    for (const o of items.items.slice()) if (o !== it && !o.dead && !o.heldBy && !o.def.hidden && touching(it, o)) { items.remove(o); items.queueRespawn(o.type, 8); }      // (hers has the spot: anything crowding it moves along)
     last.push({ x: it.pos.x, z: it.pos.z, room: roomAt(room, it.pos.x, it.pos.z) }); if (last.length > 2) last.shift();
     return it;
   }
