@@ -8,6 +8,7 @@ import { Ragdoll, FLOOR } from './ragdoll.js';
 import { Gait, netFeet } from './gait.js';
 import { Motion, spring } from './motion.js';      // (the twelve principles' live layer: follow-through, anticipation, breathing, squash: motion.js)
 import { canvasTex, fitText, roundRect, blobTex } from './textures.js';
+import { paintBubble, paintAside } from './paintaside.js';
 import { Dialogue, BANKS } from './dialogue.js';
 import { sfx, babble } from './audio.js';
 import { voiceLine, cancelLine } from './voices.js';
@@ -199,30 +200,18 @@ export class Character {
   showLine(text, pri, dur = 0) {
     this.voicePending = false;
     this.drawBubble(text);
-    this.bubble.visible = true;
+    this.bubble.visible = !this.bubbleWait;
     this.speakT = Math.max(2.2 + text.length * 0.055, dur + 0.6);
     this.speakPri = pri;
     this.quietT = 0;
   }
 
   drawBubble(text) {
-    const g = this.bubbleCanvas.getContext('2d'), w = 1024, h = 512; g.setTransform(this.bubbleK || 1, 0, 0, this.bubbleK || 1, 0, 0);
-    g.clearRect(0, 0, w, h);
-    g.fillStyle = 'rgba(0,0,0,0.25)'; roundRect(g, 26, 26, w - 40, h - 130, 60); g.fill();
-    g.fillStyle = '#ffffff'; roundRect(g, 16, 16, w - 40, h - 130, 60); g.fill();
-    g.beginPath(); g.moveTo(w / 2 - 50, h - 116); g.lineTo(w / 2 + 30, h - 116); g.lineTo(w / 2 - 30, h - 20); g.closePath(); g.fill();
-    g.lineWidth = 10; g.strokeStyle = this.color;
-    roundRect(g, 16, 16, w - 40, h - 130, 60); g.stroke();
-    g.beginPath(); g.moveTo(w / 2 - 50, h - 112); g.lineTo(w / 2 - 30, h - 20); g.lineTo(w / 2 + 30, h - 112); g.stroke();
-    g.fillStyle = '#ffffff'; g.fillRect(w / 2 - 44, h - 125, 70, 14);
-    g.font = '900 34px Arial'; g.fillStyle = this.color; g.textAlign = 'left'; g.fillText(this.name.toUpperCase(), 60, 66);
-    const lp = lineParts(text);
-    if (!lp.has) fitText(g, text, 56, 84, w - 120, h - 230, 64, { color: '#111' });
-    else { fitText(g, lp.say || '…', 56, 84, w - 120, (h - 230) * 0.6, 60, { color: '#111' });      // (what they say, then what the narrator says they did, in italics)
-      let f = 40, lines; const wrapI = (t) => { const out = []; let cur = ''; for (const wd of t.split(' ')) { const n = cur ? cur + ' ' + wd : wd; if (g.measureText(n).width > w - 120 && cur) { out.push(cur); cur = wd; } else cur = n; } if (cur) out.push(cur); return out; };
-      do { g.font = `italic 700 ${f}px Arial`; lines = wrapI(lp.dir); f -= 2; } while (lines.length * (f + 6) > (h - 230) * 0.4 && f > 16);
-      g.fillStyle = '#555'; g.textAlign = 'center'; g.textBaseline = 'middle'; lines.forEach((l, i) => g.fillText(l, w / 2 - 4, 84 + (h - 230) * 0.6 + (i + 0.5) * (f + 6))); }
-    this.bubbleTex.needsUpdate = true;
+    const k = this.bubbleK || 1, d = { text: String(text), lp: lineParts(text), color: this.color, name: this.name.toUpperCase(), k }, c = this.bubbleCanvas;
+    const here = () => { paintBubble(c.getContext('2d'), d); this.bubbleTex.needsUpdate = true; this.bubbleWait = false; if (this.speakT > 0) this.bubble.visible = true; };
+    // (in a headset: painted to one side, and up the moment it's on the chip (paintaside.js))
+    this.bubbleWait = paintAside('bubble', d, c.width, c.height, this.bubbleTex, this, () => { this.bubbleWait = false; if (this.speakT > 0 && !this.disposed) this.bubble.visible = true; }, here);
+    if (!this.bubbleWait) here();
   }
 
   // ---------------- getting hit ----------------

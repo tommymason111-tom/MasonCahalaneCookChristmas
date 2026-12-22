@@ -7,6 +7,7 @@ import { TUNING } from '../config.js';
 import { ItemManager } from '../foods.js';
 import { Character } from '../character.js';
 import { Crumbs, Words, Tint } from '../fx.js';
+import { asideTick } from '../paintaside.js';
 import { Player, xrThings, makeHands } from '../player.js';
 import { initAudio, sfx, setListener, setAmbience, setMuted, audioCtx, sleepAudio } from '../audio.js';
 import { createPhysics } from '../physics.js';
@@ -799,7 +800,7 @@ function frame(simDt) {
   rescueFood(game, dt);      // (anything that's ended up where you can't get to it goes back on a proper spot)
   items.update(dt);
   hits(); if (xr) slaps();
-  physics.step(dt);
+  physics.step(dt, xr && player.hands.some(h => h.heldPart));      // (one step a picture, only while you've got hold of somebody: landing, lying about and flying are as they always were)
   keepInside();
   if (room.nav) room.nav.spent = 0;
   updateCast(dt);
@@ -821,7 +822,7 @@ function frame(simDt) {
   // (Michael's sit-downs are life.js's now, with everyone else's: michaelSits no longer runs)
   if (mode && !G.over) mode.update(dt);
   placeTags();
-  crumbs.update(dt); words.update(dt); tint.update(dt);
+  asideTick(renderer, xr); crumbs.update(dt); words.update(dt); tint.update(dt);
   room.update && room.update(dt);
   windTick(dt);
   if (details) details.update(dt);
@@ -1093,7 +1094,7 @@ renderer.xr.addEventListener('sessionstart', () => { try { renderer.xr.getRefere
   };
   vrBtn.addEventListener('click', press);
   // (a headset: from the title straight into the hallway, where the rest is chosen)
-  const tb = document.getElementById('title-vr'); if (AHEAD && tb) { tb.addEventListener('click', press); const up = () => { tb.textContent = 'PLAY IN VR'; tb.disabled = false; tb.hidden = false; }; if (APP.hallUp) up(); else { APP.onHall = up; hallReady(); setTimeout(up, 2500); } }
+  const tb = document.getElementById('title-vr'); if (AHEAD && tb) { tb.addEventListener('click', press); const up = () => { tb.textContent = 'PLAY IN VR'; tb.disabled = false; tb.hidden = false; }; if (APP.hallUp) up(); else { APP.onHall = up; hallReady(); setTimeout(up, 9000); } }      // (not before the hallway's really ready: gone into early, its first second was all stops and starts. After nine seconds, whatever)
   APP.xr = true;
 })();
 document.getElementById('play-flat').addEventListener('click', () => { document.getElementById('ready-screen').hidden = true; APP.world.startFlat(); });
