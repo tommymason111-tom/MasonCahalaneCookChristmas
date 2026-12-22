@@ -965,7 +965,7 @@ export class Ragdoll {
       if (this.rigid) sk = this.rigidify(geo, sk.skinIndex, sk.skinWeight);      // (modelBody.rigid: every part a separate solid piece)
       // (THE FINE RIG: each point's weights spread onto the rings round the joints, the twist bones and the helpers: rig.js)
       else if (this.fineRig !== false && !NO_RIG) { await pace(); try { sk = refineSkin(this, geo, sk); } catch (e) { console.warn('rig', e); this.fineRig = false; } }
-      if (marked) { underMarks(this, geo); geo.deleteAttribute('_part'); }
+      if (marked) { underMarks(this, geo); geo.deleteAttribute('_part'); geo.deleteAttribute('_bare'); }
       // (NATURAL SHOULDERS: the arms hang from sloping shoulders, not from a ball: shoulders.js)
       if (this.shoulderOf && this.fineRig !== false && !NO_RIG && !this.rigid && !NO_SHOULDERS) { await pace(); try { const D = (await import('./xmas/shoulders/' + this.shoulderOf + '.js')).default; sk = await naturalShoulders(this, geo, sk, D, pace); } catch (e) { console.warn('shoulders', e); } }
       if (FK) finPut(FK, url, geo, sk, this, before, guard0);
@@ -1146,7 +1146,9 @@ export class Ragdoll {
   // them, and hanging hair one even fade from the jaw to its ends. So the neck twists like a neck, a collar stays still, and
   // long hair swings and drapes in one piece instead of tearing where one strand went with the head and the next with the chest
   headShare(geo, skinIndex, skinWeight) {
-    const a = geo.attributes._headw; if (!a) return; const mk = partsIn(geo); geo.deleteAttribute('_headw'); if (mk) geo.setAttribute('_part', new THREE.BufferAttribute(mk, 1));      // (kept until everyone's skinned: legs.js)
+    const a = geo.attributes._headw; if (!a) return; const mk = partsIn(geo); geo.deleteAttribute('_headw'); if (mk) geo.setAttribute('_part', new THREE.BufferAttribute(mk, 1));
+    if (mk && a.itemSize > 3) { const br = new Uint8Array(a.count); let any = false; for (let i = 0; i < a.count; i++) if ((br[i] = Math.round(a.getW(i) * 255))) any = true; if (any) geo.setAttribute('_bare', new THREE.BufferAttribute(br, 1)); }      // (skin a slit shows: legs.js underMarks)
+         // (kept until everyone's skinned: legs.js)
     const hd = this.defs.findIndex(d => d.name === 'head'), ch = this.defs.findIndex(d => d.name === 'chest'); if (hd < 0 || ch < 0) return;
     for (let i = 0; i < a.count; i++) {
       const t = a.getX(i), o = i * 4;

@@ -64,16 +64,17 @@ export function shortsWeights(r, geo, SI, SW) {
 // the screen, only behind the cloth: ragdoll.js), so however the cloth hangs mid-step a knee or a thigh can't come through it.
 // (Shorts go with the thigh, so only a little, and only what's well inside: pushed as far as a dress's, the knee went behind
 // the shorts' own turned-in hem)
+// (_HEADW's fourth number: how bare a leg's skin is there, where a slit in the dress shows it)
 export const UNDER = 0.1;
 export function underMarks(r, geo) {
   const part = partsIn(geo); if (!part) return false;
   const P = geo.attributes.position, n = P.count, kH = r.height / 1.68, cell = 0.02 * kH, near = 3, low = new Map(), key = (a, b) => (a + 512) * 1024 + b + 512;
   for (let i = 0; i < n; i++) { if (part[i] !== CLOTH) continue; const y = P.getY(i); if (y > 0.62 * r.height) continue; const k = key(Math.round(P.getX(i) / cell), Math.round(P.getZ(i) / cell)), o = low.get(k); if (o === undefined || y < o) low.set(k, y); }
-  const A = new Uint8Array(n * 4);
+  const A = new Uint8Array(n * 4), bare = geo.attributes._bare ? geo.attributes._bare.array : null;      // (bare: how much of the way round here a slit shows: that skin's in plain sight, and stays where it is)
   for (let i = 0; i < n; i++) { if (part[i] !== LEG_L && part[i] !== LEG_R) continue; const a = Math.round(P.getX(i) / cell), b = Math.round(P.getZ(i) / cell);
     // (the hem over this point: the lowest cloth close round it, looking a little further out if there's none close by)
     let lo = Infinity; for (let R = near; R <= 9 && lo === Infinity; R += 3) for (let u = -R; u <= R; u++) for (let w = -R; w <= R; w++) { const q = low.get(key(a + u, b + w)); if (q !== undefined && q < lo) lo = q; }
-    if (lo === Infinity) continue; A[i * 4] = Math.round(r.skirt ? 255 * sstep(lo - 0.08 * kH, lo - 0.03 * kH, P.getY(i)) : 100 * sstep(lo + 0.002 * kH, lo + 0.03 * kH, P.getY(i))); }
+    if (lo === Infinity) continue; A[i * 4] = Math.round(r.skirt ? 255 * (bare ? 1 - bare[i] / 255 : 1) * sstep(lo - 0.08 * kH, lo - 0.03 * kH, P.getY(i)) : 100 * sstep(lo + 0.002 * kH, lo + 0.03 * kH, P.getY(i))); }
   geo.setAttribute('aUnder', new THREE.BufferAttribute(A, 4, true));
   return true;
 }
