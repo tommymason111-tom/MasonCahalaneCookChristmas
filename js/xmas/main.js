@@ -15,6 +15,7 @@ import { fetchModel, forgetModels, FLOOR, Ragdoll } from '../ragdoll.js';
 import { SQUAD, SquadMember } from '../squad.js';
 import { Gait } from '../gait.js';
 import { mergeMaterialGroups, atlasSigns, settleMaterials, sortByShader } from '../perf.js';
+import { bothEyesAtOnce } from '../stereo.js';
 import * as quality from '../quality.js';
 import { buildSandyBay } from '../levels/sandybay.js';
 import { buildTewkesRoad } from '../levels/tewkes.js';
@@ -83,7 +84,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.xr.enabled = true;
 renderer.xr.setReferenceSpaceType('local-floor');
-renderer.xr.setFoveation(1); sortByShader(renderer);
+renderer.xr.setFoveation(1); sortByShader(renderer); const stereo = bothEyesAtOnce(renderer);
 document.getElementById('app').appendChild(renderer.domElement);
 // THE GRAPHICS CHIP CAN BE TAKEN AWAY (a phone that's short of memory, or that's had the game in the background a while):
 // the picture goes black for good. On a phone or headset the same game is started again with the same picks (the pictures the
@@ -281,7 +282,7 @@ const carrier = SEL.mode === 'fling' ? null : new Carry(game);      // (Free Roa
 game.carrier = carrier;
 player.grabExtra = (h) => !!(loose && SEL.mode !== 'fling' && loose.grabVR(h)); player.releaseExtra = (h) => loose && loose.releaseVR(h);
 game.life = life;
-window.XM = { loadTimes: () => window.__xmLoadTimes(), pics: piccache.stats, look, THREE, game, mode, cast, player, room, scene, renderer, camera, items, teddy, sim: (dt) => { wake(); frame(dt); }, app: APP_API };
+window.XM = { stereo, loadTimes: () => window.__xmLoadTimes(), pics: piccache.stats, look, THREE, game, mode, cast, player, room, scene, renderer, camera, items, teddy, sim: (dt) => { wake(); frame(dt); }, app: APP_API };
 let details = null;      // (the little details: built once everyone's here, a few milliseconds a frame while you play: bringIn() below)
 
 // Michael has a sit down now and then (Free Roam, Feed Nan): a free seat in the lounge (not Nan's), his stick leant on it
