@@ -462,7 +462,7 @@ export class Teddy {
       case 'eat': T[4] = 0.7; T[5] = 0.6 + Math.abs(Math.sin(t * 10)) * 0.18; T[6] = Math.sin(t * 5) * 0.08; T[8] = 0.3; break;
       case 'sit': hindSit = 1; T[4] = -0.05; T[5] = 0.2 + Math.sin(t * 0.7) * 0.05; T[6] = Math.sin(t * 0.4) * 0.5; T[7] = Math.sin(t * 0.31) * 0.15; T[8] = -0.1; break;
       case 'beg': hindSit = 1; T[4] = -0.25; T[5] = -0.25 + Math.sin(t * 2.2) * 0.05; T[7] = Math.sin(t * 1.4) * 0.22; T[8] = 0; T[10] = 1; break;
-      case 'lie': lie = 1; T[0] = 0.13; T[4] = 0.15; T[5] = -0.05; T[6] = Math.sin(t * 0.2) * 0.4; T[8] = -0.6; break;
+      case 'lie': lie = 1; T[0] = 0.148; T[4] = 0.15; T[5] = -0.05; T[6] = Math.sin(t * 0.2) * 0.4; T[8] = -0.6; break;
       case 'up': frontUp = 1; T[4] = 0.55; T[5] = 0.25; T[7] = Math.sin(t * 2) * 0.1; T[10] = 1; break;
       case 'wiggle': T[3] = Math.sin(t * 14) * 0.18; T[6] = Math.sin(t * 14 + 1) * 0.25; T[4] = -0.15; T[5] = -0.1; T[10] = 1; T[8] = 0.4; break;
       default: T[5] = Math.sin(t * 0.6) * 0.12; T[6] = Math.sin(t * 0.37) * 0.45 + Math.sin(t * 2.9) * 0.05; T[4] = Math.sin(t * 0.23) * 0.1; break;
@@ -491,7 +491,7 @@ export class Teddy {
       else {
         // where the paw goes (in the dog's own frame): stood, under the hip; walking, along its stride
         let fz = hz0, fy = 0.025, lift = 0;
-        if (!L.front && (hindSit || frontUp)) fz = hz0 + (hindSit ? 0.085 : 0.03);
+        if (!L.front && (hindSit || frontUp)) { fz = hz0 + (hindSit ? 0.085 : 0.03); if (frontUp) fy += 0.012; }      // (up on his toes: the pads on the floor, not in it)
         else if (L.front && hindSit) fz = hipZ + 0.008 + (idle === 'beg' && i === 0 && Math.sin(t * 1.6) > 0.55 ? 0.05 : 0), lift = idle === 'beg' && i === 0 && Math.sin(t * 1.6) > 0.55 ? 0.07 : 0;
         if (mw > 0.001 && !hindSit && !frontUp) {
           const off = L.w + (L.t - L.w) * trot, p = (this.ph + off) % 1;
