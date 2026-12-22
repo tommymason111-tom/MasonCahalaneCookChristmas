@@ -35,7 +35,41 @@ export const MOUNT = {
 
 const GRIP_TILT = 1.3;          // radians
 const loader = new GLTFLoader();
-const _m = new THREE.Matrix4(), _m2 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _ax = new THREE.Vector3(), _d = new THREE.Vector3();
+const _m = new THREE.Matrix4(), _m2 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _ax = new THREE.Vector3();
+
+// The scanned hand stops in a ragged cut just past the wrist, and you look at your own hands from behind, straight into
+// it. So trim the hand to a clean ring and carry on with a short forearm, coloured from the skin at the ring, that fades
+// out along its length. The hand itself stays solid; only the forearm is see-through.
+const TRIM = 0.007, ARM = 0.10, ROUND = 40, RINGS = 14;
+function forearm(mesh, rest, knuckle) {
+  const geo = mesh.geometry, P = geo.attributes.position, UV = geo.attributes.uv, N = geo.attributes.normal, img = mesh.material.map?.image; if (!img || !UV) return null;
+  const wrist = rest.p, d = wrist.clone().sub(knuckle).normalize(), u = new THREE.Vector3(1, 0, 0).addScaledVector(d, -d.x).normalize(), w = new THREE.Vector3().crossVectors(d, u), v = new THREE.Vector3();
+  const t = new Float32Array(P.count); for (let i = 0; i < P.count; i++) t[i] = v.fromBufferAttribute(P, i).sub(wrist).dot(d);
+  const old = geo.index.array, keep = [], near = [];
+  for (let i = 0; i < old.length; i += 3) { const f = [old[i], old[i + 1], old[i + 2]], lo = Math.min(t[f[0]], t[f[1]], t[f[2]]); if (lo >= TRIM) continue; keep.push(...f); if (lo > TRIM - 0.03) near.push(f); }
+  for (const i of new Set(keep)) if (t[i] > TRIM) { v.fromBufferAttribute(P, i).addScaledVector(d, TRIM - t[i]); P.setXYZ(i, v.x, v.y, v.z); }
+  geo.setIndex(keep); P.needsUpdate = true;
+  // the ring: where a line from the middle of the arm meets the skin, all the way round
+  const cv = document.createElement('canvas'); cv.width = cv.height = 256; const g = cv.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0, 256, 256); const px = g.getImageData(0, 0, 256, 256).data;
+  const mid = new THREE.Vector3(); let n = 0; for (const f of near) for (const i of f) if (t[i] > -0.004) { mid.add(v.fromBufferAttribute(P, i)); n++; } mid.divideScalar(n || 1); mid.addScaledVector(d, TRIM - 0.0006 - mid.clone().sub(wrist).dot(d));
+  const ray = new THREE.Ray(mid), A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), hit = new THREE.Vector3(), bc = new THREE.Vector3(), ring = [];
+  for (let k = 0; k < ROUND; k++) {
+    const q = k / ROUND * Math.PI * 2, dir = u.clone().multiplyScalar(Math.cos(q)).addScaledVector(w, Math.sin(q)); ray.direction.copy(dir); let best = null;
+    for (const f of near) { A.fromBufferAttribute(P, f[0]); B.fromBufferAttribute(P, f[1]); C.fromBufferAttribute(P, f[2]); if (!ray.intersectTriangle(A, B, C, false, hit)) continue; const r = hit.distanceTo(mid); if (best && r <= best.r) continue;
+      THREE.Triangle.getBarycoord(hit, A, B, C, bc); const mix = (at, z) => [0, 1, 2].slice(0, z).map(c => at.getComponent(f[0], c) * bc.x + at.getComponent(f[1], c) * bc.y + at.getComponent(f[2], c) * bc.z), [x, y] = mix(UV, 2), o = (Math.min(255, Math.max(0, Math.floor(y * 256))) * 256 + Math.min(255, Math.max(0, Math.floor(x * 256)))) * 4;
+      best = { r, n: new THREE.Vector3(...mix(N, 3)).normalize(), c: new THREE.Color().setRGB(px[o] / 255, px[o + 1] / 255, px[o + 2] / 255, THREE.SRGBColorSpace) }; }
+    ring.push(best && { ...best, dir });
+  }
+  if (ring.some(r => !r)) return null;
+  const avg = new THREE.Color(0, 0, 0); let R = 0; for (const r of ring) { avg.r += r.c.r / ROUND; avg.g += r.c.g / ROUND; avg.b += r.c.b / ROUND; R += r.r / ROUND; }
+  const pos = [], nor = [], col = [], ix = [], S = THREE.MathUtils.smoothstep;
+  for (let j = 0; j < RINGS; j++) { const e = j / (RINGS - 1), far = S(e, 0, 0.8), alpha = 1 - S(e, 0.08, 0.96), wide = 1 + 0.2 * S(e, 0.05, 1);
+    for (const r of ring) { const c = r.c.clone().lerp(avg, S(e, 0, 0.45)), m = r.n.clone().lerp(r.dir, far).normalize(); v.copy(mid).addScaledVector(d, e * ARM - 0.0004).addScaledVector(r.dir, (r.r * (1 - far * 0.5) + R * far * 0.5) * wide); pos.push(v.x, v.y, v.z); nor.push(m.x, m.y, m.z); col.push(c.r, c.g, c.b, alpha); } }
+  for (let j = 0; j < RINGS - 1; j++) for (let k = 0; k < ROUND; k++) { const a = j * ROUND + k, b = j * ROUND + (k + 1) % ROUND; ix.push(a, b, a + ROUND, b, b + ROUND, a + ROUND); }
+  const G = new THREE.BufferGeometry(); G.setIndex(ix); G.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); G.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); G.setAttribute('color', new THREE.Float32BufferAttribute(col, 4));
+  const m = new THREE.Mesh(G, new THREE.MeshStandardMaterial({ color: SKIN.color, vertexColors: true, transparent: true, roughness: 0.7, metalness: 0, envMapIntensity: 0.6 })); m.frustumCulled = false;
+  const arm = new THREE.Group(); arm.name = 'forearm'; arm.add(m); arm.matrixAutoUpdate = false; arm.matrix.compose(rest.p, rest.q, new THREE.Vector3(1, 1, 1)).invert(); return arm;
+}
 
 export class ControllerHand {
   constructor(side) {
@@ -57,6 +91,8 @@ export class ControllerHand {
     for (const [n, b] of Object.entries(this.bones)) this.rest[n] = { p: b.position.clone(), q: b.quaternion.clone() };
     this.model = model;
     this.root.add(model);
+    model.traverse(o => { if (o.isSkinnedMesh) this.arm = forearm(o, this.rest.wrist, this.rest['middle-finger-phalanx-proximal'].p); });
+    if (this.arm) this.bones.wrist.add(this.arm);
     this.applyMount();
     this.ready = true;
     this.update();
@@ -117,9 +153,12 @@ export class ControllerHand {
   }
 }
 
-// Slightly warmer skin tone than the default grey hand, and cheap Lambert shading.
+// The hands' own painted skin (tools/makehands.py), tinted to whoever you're playing as.
+export const SKIN = { color: new THREE.Color(1, 1, 1) };
 function skinMaterial(old) {
-  return new THREE.MeshLambertMaterial({ color: 0xe0ac8a, map: old?.map || null });
+  if (!old?.map) return new THREE.MeshLambertMaterial({ color: 0xe0ac8a });
+  for (const t of [old.map, old.normalMap, old.roughnessMap]) if (t) t.anisotropy = 4;
+  return new THREE.MeshStandardMaterial({ color: SKIN.color, map: old.map, normalMap: old.normalMap, normalScale: new THREE.Vector2(0.9, 0.9), roughnessMap: old.roughnessMap, roughness: 1, metalness: 0, envMapIntensity: 0.6 });
 }
 
 // Same material for tracked hands (XRHandModelFactory), applied once its mesh loads.
