@@ -490,6 +490,7 @@ if (!MODES.some(m => m.id === sel.mode)) sel.mode = 'hangry';
 if (sel.me === 'joan' && sel.mode === 'hangry') sel.mode = 'roam';
 
 let resolve; window.xmasMenu = new Promise(r => { resolve = r; });
+window.xmasSel = sel;      // (what's picked so far: main.js gets a headset's house going while you're still choosing, and hears of a change by 'xm-pick')
 const screens = ['title', 'who', 'where', 'what'];
 // screen changes: the old one slips out (170ms), the new one slides in from the side you're heading, cards dealt in
 let cur = null, swapT = 0;
@@ -529,7 +530,7 @@ function drawWhat() {
     return card(m, m.id === sel.mode, off ? 'disabled' : '', i, off ? "You can't feed yourself, Nan. Well, you can. That's the problem." : m.desc); }).join('');
 }
 // picking a card: move the glow onto it (no redraw, so nothing deals in again) and give it a pop
-function pick(list, b) { list.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); restart(b, 'pop'); blip(); }
+function pick(list, b) { list.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); restart(b, 'pop'); blip(); dispatchEvent(new Event('xm-pick')); }
 function go() {
   try { localStorage.setItem('xm_menu', JSON.stringify(sel)); } catch (e) {}
   document.querySelectorAll('#loadscreen .ls-house').forEach(h => { h.hidden = h.dataset.place !== sel.place; });      // (the house you're going to)

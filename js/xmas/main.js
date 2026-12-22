@@ -38,7 +38,7 @@ import { hitWord, showHit } from './hitwords.js';      // (BOP! THWACK! WALLOP!:
 import { SMALL_DEVICE, letGo } from '../letgo.js';
 import * as famtex from '../famtex.js';      // (phones and headsets: the family's pictures ready-made for the graphics chip)
 import * as blackbox from './blackbox.js';      // (where it had got to, if it ever closes by itself)
-import { step, setPace, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
+import { step, setPace, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
 import { sweep as clearChip, partsOf, onChip } from './ledger.js';
 import { Waiting, standAt } from './vrwait.js';      // (the headset: Nan's hallway round you while a house is got ready)
 import * as piccache from '../piccache.js';      // (FASTER LOADING: the slow-to-paint pictures (floors, the family photos) kept on the device)
@@ -50,7 +50,12 @@ for (const id of FAMILY_IDS) { const f = FAMILY[id]; SQUAD[id] = { ...f, look: {
 // FASTER START: everyone's model starts downloading (and unpacking) while you're still on the menu, not after LET'S GO
 // (yours too: you're in the photos on the walls). fetchModel keeps each one, so nothing's fetched twice
 const PREFETCH = setTimeout(() => { for (const id of FAMILY_IDS) fetchModel(FAMILY[id].model).catch(() => {}); }, 250);      // (once the title's drawn)
-const PICK = await window.xmasMenu;      // { me, place, mode }
+// BUILT WHILE YOU CHOOSE (a headset): the house you'll most likely want (what's picked so far, starting with last time's) is
+// got ready behind the menu, a few thousandths of a second at a time, so it's there, or nearly, when you press LET'S GO. Pick
+// something else and it's called off and the right one's begun (chosen(), at the foot of this file). Phones and computers wait
+// for LET'S GO as they always have
+const AHEAD = /OculusBrowser|Quest/i.test(navigator.userAgent) && !!window.xmasSel;
+const PICK = await (AHEAD ? Promise.race([window.xmasMenu, new Promise(r => setTimeout(() => r({ ...window.xmasSel }), 300))]) : window.xmasMenu);      // { me, place, mode }
 clearTimeout(PREFETCH);
 const allowed = (p) => (p.me === 'joan' && p.mode === 'hangry' ? { ...p, mode: 'roam' } : p);      // (Nan can't feed herself. Well, she can. That's the problem.)
 blackbox.begin([PICK.me, PICK.place, PICK.mode].join(' '));
@@ -111,9 +116,9 @@ const look = new Look(renderer), carols = new Carols(); try { if (localStorage.g
 // Each picture: whoever's waiting for the next one is told (after it's drawn), then the house you're in is moved on and drawn,
 // or, in the headset, the hallway while a house is got ready behind it
 const frameWaiters = [];
-let stepAt = 0; const STEPS = [];      // (how long each step took between frames: XM.steps)
+let looping = false, stepAt = 0; const STEPS = [];      // (how long each step took between frames: XM.steps)
 const nextFrame = () => { if (stepAt) { STEPS.push(Math.round(performance.now() - stepAt)); if (STEPS.length > 400) STEPS.shift(); }
-  return new Promise(r => { let done = false; const go = () => { if (done) return; done = true; stepAt = performance.now(); r(); }; frameWaiters.push(go); setTimeout(go, 150); }); };      // (the next frame drawn: or a moment, if none are)
+  return new Promise(r => { let done = false; const go = () => { if (done) return; done = true; stepAt = performance.now(); r(); }; frameWaiters.push(go); if (!looping) requestAnimationFrame(() => setTimeout(go, 0)); setTimeout(go, 150); }); };      // (the next frame drawn: or a moment, if none are)
 // (with the hallway up there's nothing to keep smooth but the hallway: as much as fits in each picture's slice, not one step a picture)
 const waiting = () => !!(APP.wait && APP.wait.on), SLICE = 14, pause = () => (waiting() ? step() : nextFrame());
 Ragdoll.pace = pause;
@@ -125,19 +130,21 @@ function tick() {
   if (APP.mending) return;      // (the graphics have been taken away: nothing in the house can be drawn till it's been made again)
   if (APP.world) APP.world.frame();
 }
-const loopOn = () => renderer.setAnimationLoop(() => { try { tick(); } catch (e) { console.error('frame', e); } });
+const loopOn = () => { looping = true; renderer.setAnimationLoop(() => { try { tick(); } catch (e) { console.error('frame', e); } }); };
 
 // ================================================================ A HOUSE, and everything in it
 // SEL: who you are, which house, what to play. W: { first } (the first one, built behind the page's loading screen; the others are
 // built behind the headset's hallway). Gives back what the page needs to run it, and to clear it away (dispose)
-async function buildWorld(SEL, W) {
-const ME = SEL.me, first = W.first;
-const lp = (p) => (first ? window.__lp && window.__lp(p) : W.at && W.at(p / 100)), breath = () => (first ? breathe() : step());
+async function buildWorld(SEL, W) { try { return await makeWorld(SEL, W); } catch (e) { if (W.tidy) await W.tidy(); throw e; } }      // (called off, or gone wrong: as much of it as there is put away)
+async function makeWorld(SEL, W) {
+const ME = SEL.me, first = W.first; W.tidy = dispose;
+// (W.early: nobody's pressed LET'S GO yet, so there's no loading screen up to keep moving, only the menu: small slices)
+const lp = (p) => { W.p = p; if (!first) W.at && W.at(p / 100); else if (!W.early) window.__lp && window.__lp(p); }, breath = () => (first && !W.early ? breathe() : step());
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xb8c8e0);
 const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.05, 120);
 
-await (first ? PICS : piccache.preload({ skip: [otherHouse(SEL.place)], again: true }));
+await (first && !W.again ? PICS : piccache.preload({ skip: [otherHouse(SEL.place)], again: true }));
 PM('level');
 const BUILD = { sandybay: buildSandyBay, tewkes: buildTewkesRoad };
 const room = await (BUILD[SEL.place] || buildSandyBay)(scene, SEL);      // (the level knows the mode: Sandy Bay lays out a longer garden for Fling)
@@ -621,7 +628,7 @@ async function restChip() {
   if (was) { for (let i = 0; i < 20 && chip.clientWaitSync(was, 0, 0) === chip.TIMEOUT_EXPIRED; i++) await nextFrame(); chip.deleteSync(was); }
 }
 const drawnAside = new WeakSet(), sizeOf = (o) => { let n = 0; o.traverse(x => { const g = x.geometry; if (!g) return; if (g.index) n += g.index.array.byteLength; for (const k in g.attributes) { const A = g.attributes[k], a = A.array || (A.data && A.data.array); if (a) n += a.byteLength; } }); return n; };
-async function drawAside(draw, long, rest) {
+async function drawAside(draw, long, rest) {      // (long: how long at a time, asked again each time: it may change)
   try { const kids = scene.children.slice(), was = new Map(kids.map(o => [o, o.visible])), lit = (o) => { let l = false; o.traverse(x => { if (x.isLight) l = true; }); return l; };
     const all = kids.filter(o => o.visible && !lit(o)), todo = all.filter(o => !drawnAside.has(o)), back = () => { for (const [o, v] of was) o.visible = v; scene.matrixWorldAutoUpdate = true; };
     let t0 = performance.now(); scene.updateMatrixWorld();
@@ -629,7 +636,7 @@ async function drawAside(draw, long, rest) {
       for (const o of all) o.visible = some.has(o); scene.matrixWorldAutoUpdate = false;
       for (const o of some) o.traverse(x => { if (x.frustumCulled) { x.frustumCulled = false; culled.push(x); } });
       try { draw(() => renderer.render(scene, camera)); } finally { for (const x of culled) x.frustumCulled = true; back(); }
-      if (performance.now() - t0 > long) { await rest(); if (W.dead) return; t0 = performance.now(); } } } catch (e) { console.warn('warm: batches', e); }
+      if (performance.now() - t0 > long()) { await rest(); if (W.dead) return; t0 = performance.now(); } } } catch (e) { console.warn('warm: batches', e); }
 }
 // (into a little picture of its own, of the headset's kind, never the headset's: that one's the hallway's)
 function asideTarget() { const t = new THREE.WebGLRenderTarget(64, 64); t.texture.colorSpace = THREE.SRGBColorSpace; t.isXRRenderTarget = true; return t; }
@@ -641,11 +648,11 @@ async function ready() {
   if (!renderer.xr.isPresenting) return; PM('ready'); const aside = asideTarget();
   try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready) { renderer.compile(ch.root, camera, scene); await step(); }
     await quality.readyShadows(step);
-    await drawAside((fn) => into(aside, fn), 6, restChip); } catch (e) { console.warn('ready', e); } finally { aside.dispose(); }
+    await drawAside((fn) => into(aside, fn), () => 6, restChip); } catch (e) { console.warn('ready', e); } finally { aside.dispose(); }
 }
 PM('warmup');
 await (async () => {
-  const yieldF = first ? () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))) : restChip, long = first ? 30 : 6, aside = first ? null : asideTarget();
+  const yieldF = first ? async () => { await new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))); await step(); } : restChip, long = () => (W.early ? 8 : first ? 30 : 6), aside = first ? null : asideTarget();
   const warmDraw = (fn) => (aside ? into(aside, fn) : fn());
   if (quality.postOn()) try { look.rich = await richMaterials(scene, renderer, { envTex: roomEnvTex(), yieldF }); } catch (e) { console.warn('warm: materials', e); }      // (before the shaders are built: they change them)
   try { settleMaterials(scene); } catch (e) { console.warn('warm: kinds', e); }      // (each kind of thing its own copy of a shared material: perf.js. Before the shaders are built)
@@ -654,13 +661,13 @@ await (async () => {
   try { player.rig.updateMatrixWorld(true);
     // (a piece of the scene at a time, with the scene's own lights, so the loading screen keeps moving between shaders)
     const bits = (o) => { let lit = false; o.traverse(x => { if (x.isLight) lit = true; }); return lit ? o.children.flatMap(bits) : [o]; };      // (anything with a light in it: the pieces it's made of)
-    let t0 = performance.now(); for (const o of bits(scene)) { renderer.compile(o, camera, scene); if (performance.now() - t0 > long) { await yieldF(); t0 = performance.now(); } }
+    let t0 = performance.now(); for (const o of bits(scene)) { renderer.compile(o, camera, scene); if (performance.now() - t0 > long()) { await yieldF(); t0 = performance.now(); } }
     await Promise.race([renderer.compileAsync(scene, camera), new Promise(r => setTimeout(r, 12000))]); } catch (e) { console.warn('warm: compile', e); }
   lp(98); PM('warm-tex');
   try { const texs = new Set(), KEYS = ['map', 'normalMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap', 'roughnessMap', 'metalnessMap', 'specularMap', 'lightMap', 'envMap', 'matcap', 'gradientMap', 'displacementMap'];
     scene.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) { for (const k of KEYS) if (m[k] && m[k].isTexture) texs.add(m[k]); if (m.uniforms) for (const u in m.uniforms) { const v = m.uniforms[u] && m.uniforms[u].value; if (v && v.isTexture) texs.add(v); } } });
     if (scene.background && scene.background.isTexture) texs.add(scene.background);
-    let t0 = performance.now(); for (const t of texs) { if (t.isRenderTargetTexture || t.isVideoTexture) continue; try { renderer.initTexture(t); } catch (e) {} if (performance.now() - t0 > (first ? 24 : 8)) { await yieldF(); t0 = performance.now(); } }
+    let t0 = performance.now(); for (const t of texs) { if (t.isRenderTargetTexture || t.isVideoTexture) continue; try { renderer.initTexture(t); } catch (e) {} if (performance.now() - t0 > (first && !W.early ? 24 : 8)) { await yieldF(); t0 = performance.now(); } }
   } catch (e) { console.warn('warm: textures', e); }
   // (the reflections in the oven glass and the TV (details): their little cube maps taken now, every shader they need built)
   PM('warm-refl'); for (const f of game.afterWarm.splice(0)) try { warmDraw(f); } catch (e) { console.warn('warm: reflections', e); }
@@ -673,6 +680,7 @@ await (async () => {
   if (aside) aside.dispose();
   lp(99); await yieldF();
 })();
+if (W.dead) throw new Error('called off');
 const clock = new THREE.Clock();
 setAmbience('garden', () => player.head);
 const menuCam = new THREE.PerspectiveCamera(60, 1, 0.05, 120); let menuT = 0, menuSpot = 0;
@@ -811,7 +819,7 @@ async function arrive(id) {
   // (they react to whoever's hitting them: you)
   const hb = HIT_BY[id] && HIT_BY[id][ME]; if (hb && hb.length) { c.banks = { ...c.banks, hit: hb.concat(c.banks.hit || []).slice(0, hb.length + 1), slap: hb }; }
   const held = [c.prop, c.stick && c.stick.mesh].filter(Boolean); c.rag.group.visible = false; for (const o of held) o.visible = false;
-  for (let t = 0; !c.rag.mesh && t < 2400; t++) { if (W.dead) return; await nextFrame(); }      // (their model downloaded and skinned)
+  for (let t = 0; !c.rag.mesh && t < 2400; t++) { if (W.dead) { c.dispose(); return; } await nextFrame(); }      // (their model downloaded and skinned)
   shadowOn(c);
   try { await famtex.settle(FAMILY[id].model, renderer); } catch (e) {}      // (at full size straight away, if the big pictures are here)
   scene.remove(c.rag.group); stage.add(c.rag.group); c.rag.group.visible = true; settleMaterials(c.rag.group);
@@ -877,12 +885,13 @@ function hold(on) { if (held === on) return; held = on; if (!on) { clock.getDelt
 // ---------------- leaving: everything in this house put away ----------------
 // (the people, the physics, the game, the sounds, the timers and the screen's bits of it; what's on the graphics chip goes next, in switchTo)
 async function dispose() {
-  W.dead = true; W.at = W.place = null; wantStart = false;
-  await Promise.race([bringing, sleep(10000)]);
-  const tidy = (what, fn) => { try { fn(); } catch (e) { console.warn('leaving: ' + what, e); } };
+  // (called off half way through being built, some of these aren't there yet, which is a ReferenceError: nothing to put away)
+  const tidy = (what, fn) => { try { fn(); } catch (e) { if (!(e instanceof ReferenceError)) console.warn('leaving: ' + what, e); } };
+  W.dead = true; W.at = W.place = W.tidy = null; tidy('start', () => { wantStart = false; });
+  try { await Promise.race([bringing, sleep(10000)]); } catch (e) {}
   tidy('hands', () => { if (carrier && carrier.who) carrier.drop(); if (loose && loose.held) loose.drop(); });
   tidy('game', () => mode && mode.dispose && mode.dispose());
-  for (const c of cast.splice(0)) tidy(c.id, () => c.dispose());
+  tidy('people', () => { for (const c of cast.splice(0)) tidy(c.id, () => c.dispose()); });
   tidy('loose', () => loose && loose.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());
   tidy('physics', () => { const w = physics.world; for (const c of w.constraints.slice()) w.removeConstraint(c); for (const b of w.bodies.slice()) w.removeBody(b); });
   quality.detach(); nextHouse();
@@ -909,10 +918,7 @@ async function switchTo(pick = {}, { fresh = false } = {}) {
     blackbox.begin([to.me, to.place, to.mode].join(' ')); PM('switch');
     const hall = hallNow(); if (!hall.on) hall.show(sayWait(to)); setPace(nextFrame, SLICE); await nextFrame(); await nextFrame();      // (it's on screen before anything's touched)
     const old = APP.world; APP.world = null; if (old) await old.dispose(); lap('out');
-    if (!fresh) { const keep = partsOf(hall.scene); keep.add(hall.env); keep.add(hall.env.texture); for (const o of xrThings()) partsOf(o, keep); partsOf(look.quad, keep); for (const m of Object.values(look.m)) partsOf(m, keep);
-      const rt = renderer.getRenderTarget(); if (rt) { keep.add(rt); for (const t of [rt.texture, rt.depthTexture]) if (t) keep.add(t); }
-      for (const id of FAMILY_IDS) { const g = await Promise.race([fetchModel(FAMILY[id].model).catch(() => null), sleep(0).then(() => null)]); for (const t of g ? [g.__skin && g.__skin.map, g.__skin && g.__skin.alphaMap, g.__normal] : []) if (t) keep.add(t); }
-      T.cleared = await clearChip(renderer, keep, step); renderer.renderLists.dispose(); } lap('clear');
+    if (!fresh) T.cleared = await clearHouse(hall); lap('clear');
     hall.at(0.05); APP.pick = to;
     const world = await buildWorld(to, { at: (k) => hall.at(k > 0.72 ? k : 0.05 + 0.67 * k), waited: true }); piccache.release(); lap('house');
     await world.peopleIn; await world.ready(); lap('people');
@@ -921,6 +927,14 @@ async function switchTo(pick = {}, { fresh = false } = {}) {
     hall.hide(); devPanel(); T.all = Math.round(performance.now() - t0); APP.times.push(T); return true;
   } catch (e) { console.error('switch', e); setPace(null); location.href = addressOf(to); return false; }      // (it couldn't: the page is loaded again with the same picks, as on a phone)
   finally { APP.busy = false; }
+}
+// (everything the old house had on the graphics chip: all but the hallway, your hands, the page's own things and the family's pictures)
+async function clearHouse(hall) {
+  const keep = new Set(); if (hall) { partsOf(hall.scene, keep); keep.add(hall.env); keep.add(hall.env.texture); }
+  for (const o of xrThings()) partsOf(o, keep); partsOf(look.quad, keep); for (const m of Object.values(look.m)) partsOf(m, keep);
+  const rt = renderer.getRenderTarget(); if (rt) { keep.add(rt); for (const t of [rt.texture, rt.depthTexture]) if (t) keep.add(t); }
+  for (const id of FAMILY_IDS) { const g = await Promise.race([fetchModel(FAMILY[id].model).catch(() => null), sleep(0).then(() => null)]); for (const t of g ? [g.__skin && g.__skin.map, g.__skin && g.__skin.alphaMap, g.__normal] : []) if (t) keep.add(t); }
+  const n = await clearChip(renderer, keep, step); renderer.renderLists.dispose(); return n;
 }
 const sayWait = (p) => (p.place === 'tewkes' ? "Off to Nan's old house…" : 'Off to Sandy Bay…');
 const hallNow = () => APP.wait || (APP.wait = new Waiting(renderer));
@@ -982,7 +996,7 @@ addEventListener('resize', () => { if (renderer.xr.isPresenting) return; if (APP
 
 // ---------------- go ----------------
 // (in a function of its own: awaited here in the open, the page would hold on to the first house for good)
-await (async () => { APP.world = await buildWorld(APP.pick, { first: true }); })();
+await (async () => { APP.world = await (AHEAD ? chosen() : buildWorld(APP.pick, { first: true })); })();
 piccache.release();
 PM('ready');
 document.body.classList.add('ready');
@@ -991,6 +1005,26 @@ loopOn();
 // (a headset: the hallway's made ready while you're looking at the ready screen, so it's there the moment it's wanted)
 if (SMALL_DEVICE) (async () => { for (let i = 0; i < 20 && !APP.xr; i++) await sleep(50); if (!APP.xr) return; await nextFrame(); const h = hallNow(); try { await renderer.compileAsync(h.scene, h.cam); } catch (e) {}
   for (const t of partsOf(h.scene)) if (t.isTexture && !t.isRenderTargetTexture) { await nextFrame(); try { renderer.initTexture(t); } catch (e) {} } })();
+// (a headset: the house for what's picked so far, begun behind the menu, and begun again if that changes; then, once LET'S GO's
+// pressed, the rest of it as fast as it'll go. A change of mind stops it at its next step, and what there is of it is put away
+// just as a house is when you leave it)
+async function chosen() {
+  const same = (a, b) => a.me === b.me && a.place === b.place && a.mode === b.mode, frame = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
+  let went = null, stir = () => {}, failed = 0; const hear = () => stir(), news = () => new Promise(r => { stir = r; }), want = () => went || allowed({ ...window.xmasSel });
+  window.xmasMenu.then(p => { went = allowed(p); PM('go'); blackbox.begin([went.me, went.place, went.mode].join(' ')); stir(); }); addEventListener('xm-pick', hear); await sleep(0);
+  try { for (let again = false; ; again = true) {
+    const pick = APP.pick = want(), W = { first: true, early: !went, again }; let world = null, wrong = null;
+    const hurry = () => { if (went && W.early) { W.early = false; setPace(null); window.__lp && window.__lp(W.p || 0); } };
+    setPace(went ? null : frame, 8); const done = buildWorld(pick, W).then(w => { world = w; }, e => { wrong = e; });
+    while (same(want(), pick) && !(went && (world || wrong))) { const n = news(); hurry(); await (world || wrong ? n : Promise.race([done, n])); }
+    hurry(); if (world && same(want(), pick)) return world;
+    if (wrong && same(want(), pick) && ++failed > 1) throw wrong;      // (it went wrong by itself, twice: that's not a change of mind)
+    if (wrong) console.warn('built ahead', wrong);
+    W.dead = true; callOff(true); setPace(null); await done; callOff(false); if (world) await world.dispose();
+    setPace(went ? null : frame, 8); await clearHouse(null);
+    while (!went) { const was = want(); await Promise.race([sleep(350), news()]); if (same(was, want())) break; }      // (they've settled on it, not just passing through)
+  } } finally { setPace(null); removeEventListener('xm-pick', hear); }
+}
 // developer mode (settings cog -> DEVELOPER MODE -> the code -> a house): the test panel (devmode.js)
 function devPanel() { let dev = false; try { dev = sessionStorage.getItem('xm_dev') === '1' && localStorage.getItem('xm_dev_locked') !== '1'; } catch (e) {}
   if (dev) import('./devmode.js').then(m => { if (APP.dev) APP.dev(); APP.dev = m.startDev(window.XM); }).catch(e => console.warn('dev', e)); }
