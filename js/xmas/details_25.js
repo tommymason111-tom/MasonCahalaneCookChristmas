@@ -114,7 +114,7 @@ function treeLights(D) {
   const T = D.room.tree; if (!T) return 'no tree';
   const bulbs = [], halos = [], M4 = new THREE.Matrix4(), V = new THREE.Vector3();
   D.scene.traverse(o => {
-    if (o.isInstancedMesh && o.instanceColor && !o.userData.details) { o.updateWorldMatrix(true, false);
+    if (o.isInstancedMesh && o.instanceColor && !o.userData.details && !o.userData.lampBalls) { o.updateWorldMatrix(true, false);
       for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M4); V.setFromMatrixPosition(M4).applyMatrix4(o.matrixWorld);
         if (Math.hypot(V.x - T.x, V.z - T.z) < 1.0 && V.y < 3.6) { const c = new THREE.Color(); o.getColorAt(i, c); bulbs.push({ m: o, i, c, y: V.y, a: Math.atan2(V.z - T.z, V.x - T.x) }); } } }
     const g = o.geometry; if (o.isMesh && g && g.isInstancedBufferGeometry && g.attributes.iPos && g.attributes.iColor && o.material.uniforms && o.material.uniforms.uFlat && o.material.uniforms.uFlat.value === 0) { o.updateWorldMatrix(true, false);

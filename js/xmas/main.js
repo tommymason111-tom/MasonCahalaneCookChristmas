@@ -790,6 +790,7 @@ async function arrive(id) {
   shadowOn(c);
   try { await famtex.settle(FAMILY[id].model, renderer); } catch (e) {}      // (at full size straight away, if the big pictures are here)
   scene.remove(c.rag.group); stage.add(c.rag.group); c.rag.group.visible = true; settleMaterials(c.rag.group);
+  c.rag.group.traverse(o => { if (o.isBone && !o.children.length) o.visible = false; });      // (a bone's never drawn, and there are over a thousand of them between everyone: three.js needn't look through them for something to draw. They still move)
   try { await renderer.compileAsync(stage, camera, scene); } catch (e) {}
   stage.remove(c.rag.group); scene.add(c.rag.group);
   await pause(); if (W.dead) { c.dispose(); return; }

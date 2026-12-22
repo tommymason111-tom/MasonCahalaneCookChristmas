@@ -274,11 +274,11 @@ export class Kit {
   flushInstances() {
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), sc = new THREE.Vector3();
     const geo = new THREE.SphereGeometry(1, 12, 8);
-    for (const [color, list] of this.lamps || []) {
-      const im = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ color }), list.length);
-      list.forEach(([x, y, z, s], i) => im.setMatrixAt(i, m4.compose(v.set(x, y, z), q.identity(), sc.setScalar(s))));
-      im.instanceMatrix.needsUpdate = true; this.scene.add(im);
-    }
+    // (every lamp in the house in ONE draw, each its own colour: it was a draw for every colour there is, twice over in a headset)
+    const all = []; for (const [color, list] of this.lamps || []) for (const l of list) all.push([l, color]);
+    if (all.length) { const im = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ color: 0xffffff }), all.length), c = new THREE.Color();
+      all.forEach(([[x, y, z, s], color], i) => { im.setMatrixAt(i, m4.compose(v.set(x, y, z), q.identity(), sc.setScalar(s))); im.setColorAt(i, c.set(color)); });
+      im.instanceMatrix.needsUpdate = im.instanceColor.needsUpdate = true; im.userData.lampBalls = true; this.scene.add(im); }      // (lampBalls: a lamp, not a fairy light: the tree's lights and the lamp switches tell them apart by it)
     for (const { geo: g, mat, list } of (this.inst || new Map()).values()) {
       const im = new THREE.InstancedMesh(g, mat, list.length);
       list.forEach((m, i) => im.setMatrixAt(i, m));
