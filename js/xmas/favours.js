@@ -416,7 +416,7 @@ export class Favour {
     if (T.bonus) { h.v = Math.max(0.02, h.v - T.bonus); const j = M.joan; if (this.id === 'joan') j.say(pick(SAY.joan.ok), 5); else if (j) { this.giver = j; j.say(pick(["Ooh, look at him go! He's lovely.", 'Oh, bless him! That cheered me up.']), 5); } g.words.show('NAN\'S CHEERED UP!', (j || this.c).headPos(new V3()).add({ x: 0, y: 0.35, z: 0 }), '#ffd400', 0.16, 1.4); return; }
     if (this.giver === this.c) this.c.say(pick(SAY[this.id].ok), 5);
     for (const it of g.items.items) if (!it.dead && it.heldBy && it.type === M.want) return;      // (you've got one already)
-    let tr = M.wantItem; if (!tr || tr.dead || tr.heldBy || tr.type !== M.want) tr = M.putOut(M.want); if (!tr) return; this.treat = tr; const n = who(this.giver.id); tr.nhIn = { room: n.toUpperCase(), text: `is holding ${aName(M.want)} out for you`, door: null };
+    let tr = M.wantItem; if (!tr || tr.dead || tr.heldBy || tr.type !== M.want) tr = M.putOut(M.want); if (!tr) return; this.treat = M.gift = tr; const n = who(this.giver.id); tr.nhIn = { room: n.toUpperCase(), text: `is holding ${aName(M.want)} out for you`, door: null };
   }
   never(say) { if (this.phase === 'over' || this.ended) return; if (say && this.c) this.c.say(say, 5); this.cleanup(); }
   drop() { const it = this.it, p = this.p; if (!it) return; this.it = null; for (const o of this.kit.all) if (o.parent === it.obj) { this.kit.root.add(o); o.visible = false; } for (const h of p.hands) if (h.held === it) h.held = null; if (p.flatHolder && p.flatHolder.held === it) { p.flatHolder.held = null; p.lowerHand && p.lowerHand(); } it.stick = false; it.onPlace = null; it.heldBy = null; it.obj.up.set(0, 1, 0); if (!it.dead) this.g.items.remove(it); }

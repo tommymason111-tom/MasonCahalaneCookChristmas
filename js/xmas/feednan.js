@@ -42,9 +42,10 @@ export const HANGRY_TUNING = {
   secsToFill0: 240,      // at the start, an empty meter would fill in this many seconds...
   secsToFill1: 180,      // ...and after rampSecs, in this many
   rampSecs: 180,
-  dzRate: 0.55,          // while you're lending someone a hand, it rises this much slower (they hand you her treat when you're done)
+  dzRate: 0.7,           // while you're lending someone a hand, it rises this much slower (they hand you her treat when you're done)
   perDz: 0,              // (every distraction adding to the rate for good: off, it snowballed)
   dropWanted: 0.18,      // what she asked for knocks this much off
+  dropGift: 0.12,        // ...or this much, when somebody you helped found it for you (there's a lot more helping now: it'd be over in two minutes)
   wrongUp: 0.08,         // anything else puts it UP this much
   meltdown: 8,           // at full hangry: this many seconds to get her what she wants before she has to have a sit down
   minWanted: 1,          // (what she wants is put out fresh when she asks for it: feednan.js pickWant)
@@ -720,7 +721,7 @@ export class Hangry {
     this.g = game; this.tapReach = 1.5; this.noEat = true; this.clock = 0; this.fed = 0; this.wrong = 0; this.dzCount = 0; this.dzDone = 0; this.melt = 0;
     this.hunger = { v: T.start, fed: 0 };      // (developer mode sets hunger.v)
     this.glow = game.__nanGlow || (game.__nanGlow = new NanGlow(game.scene)); this.wants = []; this.wantsT = 0; this.kit = new FavourKit(game);      // (what they're drawn with: got ready with the house)
-    this.want = null; this.wantN = 0; this.supplyT = 0; this.dz = null; this.dzNext = T.dzFirst; this.dzWait = this.dzLook = 0; this.dzId = null; this.going = new THREE.Vector2(); this.was = null; this.movesSeen = new Set(); this.dzLog = [];
+    this.want = null; this.wantN = 0; this.supplyT = 0; this.dz = null; this.dzNext = T.dzFirst; this.dzWait = this.dzLook = 0; this.dzId = null; this.going = new THREE.Vector2(); this.was = this.gift = null; this.movesSeen = new Set(); this.dzLog = [];
     game.hud.objective('');
     this.ways = new Ways(game.room);      // (the map the way there's worked out on: made a little at a time while the house is got ready)
     (async () => { const Y = this.ways, map = () => { const D = window.XM && window.XM.game === game && window.XM.details; if (D && D.ready) Y.see(D.D); }; for (let n = 0; n < 4000 && !this.started && !this.ended && !(Y.made && Y.map && !Y.jobs.length); n++) { map(); if (Y.jobs.length) Y.work(3, 1e9, 1e9); await step(); await new Promise(r => setTimeout(r, Y.jobs.length ? 0 : 40)); } })().catch(() => {});
@@ -824,7 +825,7 @@ export class Hangry {
     const head = j.headPos(new THREE.Vector3()), wanted = it.type === this.want;
     if (wanted) {
       this.letGo(it); for (const hh of g.player.hands) if (hh.held === it) hh.held = null; if (g.player.flatHolder && g.player.flatHolder.held === it) g.player.flatHolder.held = null;
-      h.v = Math.max(0, h.v - T.dropWanted); this.fed++; h.fed = this.fed; this.melt = 0;
+      h.v = Math.max(0, h.v - (it === this.gift ? T.dropGift : T.dropWanted)); this.gift = null; this.fed++; h.fed = this.fed; this.melt = 0;
       g.items.remove(it); g.items.queueRespawn(it.type, 6);
       g.sfx('chomp', head, 1); g.sfx('ding', head, 0.8); g.crumbs.burst(head, ['#6a3a1a', '#d4a21a', '#ffffff'], 26, 1.4);
       g.words.show(how === 'throw' ? 'CAUGHT IT!' : 'JUST WHAT SHE WANTED!', head.clone().add({ x: 0, y: 0.35, z: 0 }), '#ffd400', 0.18, 1.4);
@@ -867,17 +868,17 @@ export class Hangry {
   sayGate(c) { const d = this.dz; return !d || d.ended || d.talks(c) || c.id === 'joan'; }
   // ------------------------------------------------ lending a hand (favours.js)
   puff(at) { const g = this.g; g.crumbs.burst(at, ['#ffffff', '#eef3ff', '#ffd27a', '#ffffff'], 34, 1.8); }
-  // who's next: anybody who hasn't had a go yet, and nobody twice till they all have (it carries on from one game to the next)
+  // who's next: anybody who hasn't had a go yet this time, and nobody twice till they all have; whoever came longest ago first, more or less
+  // (it remembers from one game to the next)
   dzPick(only) {
     const ids = FAVOURS.filter(id => Favour.can(this, id)); if (only) return ids.includes(only) ? only : null;
-    const seen = this.g.__dzSeen || (this.g.__dzSeen = new Set()); let L = ids.filter(id => !seen.has(id));
-    if (!L.length) { const last = [...seen].pop(); seen.clear(); L = ids.filter(id => id !== last); }
-    return L.length ? pick(L) : ids.length ? ids[0] : null;
+    const R = this.g.__dzLast || (this.g.__dzLast = []), fresh = ids.filter(id => !this.dzLog.includes(id)), L = (fresh.length ? fresh : ids).map(id => [R.indexOf(id), Math.random(), id]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+    return L.length ? pick(L.slice(0, 3))[2] : null;
   }
   dzStart(only = null) {
     if (this.dz || this.ended) return false; const id = only || (this.dzId && Favour.can(this, this.dzId) ? this.dzId : this.dzPick()); if (!id || (only && !this.dzPick(only))) return false;
     const d = new Favour(this, id); this.dz = d; if (!d.begin()) { this.dz = null; d.ended = true; this.dzId = only || this.dzWait > 4 ? null : id; this.castNow(); return false; }      // (no room in front of you just now: the same one, in a moment)
-    this.dzId = null; this.dzWait = 0; this.hush(); this.dzCount++; this.dzLog.push(id); { const seen = this.g.__dzSeen || (this.g.__dzSeen = new Set()); seen.delete(id); seen.add(id); }
+    this.dzId = null; this.dzWait = 0; this.hush(); this.dzCount++; this.dzLog.push(id); this.g.__dzLast = (this.g.__dzLast || []).filter(o => o !== id).concat(id);
     return true;
   }
   dzEnded(d) { if (this.dz === d) { this.dz = null; if (d.ok) this.dzDone++; } this.dzNext = this.dzInterval(); }
