@@ -844,9 +844,12 @@ const bringing = (async () => {
   famtex.sharpenAll(renderer, ORDER.map(id => FAMILY[id].model), pause, fetchModel);      // (and whoever's came later: as it comes in)
   for (const id of ORDER) { if (W.dead) return; PM('in-' + id); try { await arrive(id); } catch (e) { console.warn('arrive ' + id, e); pending.delete(id); } inAt(); }
   if (W.dead) return; if (wantStart) startMode();
+  // (the family photos still to take. Behind the headset's hallway, where nobody's looking, the family pose for them themselves;
+  //  otherwise they're in the room with you by now, so each is loaded a second time for the studio)
+  const photos = async (rags) => { if (!room.familyPhotos) return; PM('photos-late'); try { const { paintPhotos } = await import('../portraits.js'); await paintPhotos(renderer, photosLeft.splice(0), { pause, rags, stop: () => W.dead }); } catch (e) { console.warn('photos', e); } };
+  const posing = waiting(); if (posing) await photos(Object.fromEntries(cast.map(c => [FAMILY[c.id].model, c.rag])));
   allHere();
-  PM('photos-late');
-  if (room.familyPhotos) try { const { paintPhotos } = await import('../portraits.js'); await paintPhotos(renderer, photosLeft, { pause, stop: () => W.dead }); } catch (e) { console.warn('photos', e); }
+  if (!posing) await photos();
   if (W.dead) return;
   PM('details');
   detKnown = new Set(scene.children);

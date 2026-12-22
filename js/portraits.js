@@ -77,12 +77,13 @@ export async function paintPhotos(renderer, slots, opts = {}) {
     borrowed.set(r, { parent: r.group.parent, visible: r.group.visible, root: r.root.clone(), yaw: r.yaw, bob: r.bob, shiftZ: r.shiftZ, swayX: r.swayX, mode: r.mode, hp,
       pose: Object.fromEntries(Object.entries(r.pose).map(([k, q]) => [k, q.clone()])), constrain: r.constrain, legIK: r.legIK, fc: r.mesh ? r.mesh.frustumCulled : false });
     r.constrain = null; r.legIK = null;      // (no walls or planted feet in the studio)
-    if (r.mode !== 'anim') r.setMode('anim'); scene.add(r.group); r.group.visible = false; return r; };
+    if (r.mode !== 'anim') r.setMode('anim'); r.animate(0);      // (stood on the studio's floor, not the house's: otherwise what they're holding is put where their hands would've been there)
+    scene.add(r.group); r.group.visible = false; return r; };
   const giveBack = (r, b) => { for (const k in b.pose) r.pose[k].copy(b.pose[k]); for (const sd in b.hp) { const h = r.handPose['lArm' + sd]; h.curl = b.hp[sd].curl; h.mid = b.hp[sd].mid; }
     r.constrain = b.constrain; r.legIK = b.legIK; r.bob = b.bob; r.shiftZ = b.shiftZ; r.swayX = b.swayX; if (r.mesh) r.mesh.frustumCulled = b.fc;
     if (b.parent) b.parent.add(r.group); r.group.visible = b.visible; r.placeAt(b.root.x, b.root.z, b.yaw); r.sync(); };
   const rags = {}, getRag = (url) => rags[url] || (rags[url] = (async () => { if (lent[url] && lent[url].modelLoaded) return borrow(lent[url]);
-    const def = defOf(url); if (!def) return null; const r = new Ragdoll(scene, physics, def.modelBody); await r.loadModel(def.model); if (def.shoes) r.wearShoes(def.shoes); r.group.visible = false; return r; })().catch(() => null));
+    const def = defOf(url); if (!def) return null; const r = new Ragdoll(scene, physics, def.modelBody); await r.loadModel(def.model); if (def.shoes) r.wearShoes(def.shoes); r.animate(0); r.group.visible = false; return r; })().catch(() => null));
   try { await paintPortraits(renderer, keptOnly); } catch (e) { console.warn('portraits', e); }      // (Grandad's, from his model)
   const floorWas = FLOOR.at; FLOOR.at = null;
   try {
@@ -309,7 +310,7 @@ async function paintPortraits(renderer, keptOnly = false) {
     try {
       if (!models.has(job.url)) { const ld = new GLTFLoader(); ld.setMeshoptDecoder(MeshoptDecoder); models.set(job.url, ld.loadAsync(job.url)); }
       const gl = await models.get(job.url), model = gl.scene, scene = new THREE.Scene();
-      scene.add(new THREE.HemisphereLight(0xfff6ea, 0x6a5a4a, 1.6)); const key = new THREE.DirectionalLight(0xfff0dc, 2.2); key.position.set(-1.2, 1.8, 2.5); scene.add(key);
+      scene.add(new THREE.HemisphereLight(0xfff6ea, 0x6a5a4a, 1.6)); const front = new THREE.DirectionalLight(0xfff0dc, 2.2); front.position.set(-1.2, 1.8, 2.5); scene.add(front);      // (not 'key': that's what the finished picture's kept under)
       const fill = new THREE.DirectionalLight(0xe8eeff, 0.7); fill.position.set(1.5, 1.0, 2); scene.add(fill); const rim = new THREE.DirectionalLight(0xffffff, 0.9); rim.position.set(0.5, 2, -2); scene.add(rim);
       scene.add(model); model.updateMatrixWorld(true);
       const bb = new THREE.Box3().setFromObject(model), H = bb.max.y - bb.min.y, W = job.canvas.width, ph = job.ph, aspect = W / ph;

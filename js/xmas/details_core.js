@@ -42,7 +42,7 @@ export class SurfaceMap {
     // (the triangles go straight into growing typed arrays, a slice of points at a time: no giant plain arrays to collect)
     let tris = new Float32Array(9 << 15), cols = new Uint32Array(1 << 15), nt = 0; const C = new THREE.Color();
     const grow = () => { const t2 = new Float32Array(tris.length * 2); t2.set(tris); tris = t2; const c2 = new Uint32Array(cols.length * 2); c2.set(cols); cols = c2; };
-    const X1 = this.x0 + this.nx * this.cell, Z1 = this.z0 + this.nz * this.cell, SLICE = 24000;
+    const X1 = this.x0 + this.nx * this.cell, Z1 = this.z0 + this.nz * this.cell, SLICE = 6000;
     for (const m of meshes) {
       const g = m.geometry, pos = g.attributes.position; if (!pos) continue;
       m.updateWorldMatrix(true, false);
@@ -66,7 +66,7 @@ export class SurfaceMap {
         cols[nt++] = (col ? C.fromBufferAttribute(col, a).getHex() : mHex) | see;
       }
     }
-    const tA = performance.now(); this.tris = tris.subarray(0, nt * 9); this.tcol = cols.subarray(0, nt); const NT = nt, CH = 12000;
+    const tA = performance.now(); this.tris = tris.subarray(0, nt * 9); this.tcol = cols.subarray(0, nt); const NT = nt, CH = 1500;
     for (let a = 0; a < NT; a += CH) { this.pass(1, a, Math.min(NT, a + CH)); yield 1; }
     const tB = performance.now(); this._pc = []; this._pv = []; this._vt = []; this._vs = []; this._vn = 0; this._lc = -1; this._lt = -1;
     for (let a = 0; a < NT; a += CH) { this.pass(2, a, Math.min(NT, a + CH)); yield 1; }
@@ -218,8 +218,9 @@ export class Atlas {
     this.mat = new THREE.MeshLambertMaterial({ map: this.tex, side: THREE.DoubleSide, alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     this.glow = new THREE.MeshBasicMaterial({ map: this.tex, side: THREE.DoubleSide, alphaTest: 0.5, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   }
-  // everything's drawn: one last trip to the chip, then the page's copy goes (phones and headsets: letgo.js)
-  finish() { if (!SMALL_DEVICE) return; this.done = true; letGoAfterUpload(this.tex); this.tex.needsUpdate = true; }
+  // everything's drawn: off to the chip, the once (it's the whole sheet each time, a stop in the game: until now anything on it
+  // just isn't seen), then the page's copy goes (phones and headsets: letgo.js)
+  finish() { this.sent = true; if (SMALL_DEVICE) { this.done = true; letGoAfterUpload(this.tex); } this.tex.needsUpdate = true; }
   // a w x h pixel rectangle drawn by draw(g, w, h) (g already moved to its corner): its uv rect [u0, v0, u1, v1]
   rect(w, h, draw) {
     w = Math.ceil(w); h = Math.ceil(h); if (this.done) { console.warn('details: atlas finished with'); return [0, 0, 0.001, 0.001]; }
@@ -228,7 +229,7 @@ export class Atlas {
     const x = this.x, y = this.y, g = this.g;
     g.save(); g.translate(x, y); g.beginPath(); g.rect(0, 0, w, h); g.clip(); draw(g, w, h); g.restore();
     // (a copy of the edge pixels round it, so mipmaps don't bleed in the neighbours)
-    this.x += w + this.pad; this.rowH = Math.max(this.rowH, h); this.tex.needsUpdate = true;
+    this.x += w + this.pad; this.rowH = Math.max(this.rowH, h); if (this.sent) this.tex.needsUpdate = true;
     const S = this.size; return [(x + 0.5) / S, 1 - (y + h - 0.5) / S, (x + w - 0.5) / S, 1 - (y + 0.5) / S];
   }
 }
@@ -281,8 +282,10 @@ export class Statics {
     for (const [list, kind] of [[b.vc, 'vc'], [b.tx, 'tx'], [b.gl, 'gl']]) for (const g of list) { const k = kind + ':' + key(g); (this.cells.get(k) || this.cells.set(k, []).get(k)).push(g); }
     b.vc = []; b.tx = []; b.gl = [];
   }
-  build() {
-    for (const [k, list] of this.cells) {
+  build() { for (const _ of this.steps()) {} }
+  // (a kind at a time)
+  *steps() {
+    for (const [k, list] of this.cells) { yield 1;
       const kind = k.split(':')[0];
       const m = kind === 'vc' ? new THREE.Mesh(merge(list), vcLambert) : new THREE.Mesh(mergeGeometries(list.map(clean), false), kind === 'tx' ? this.atlas.mat : this.atlas.glow);
       m.receiveShadow = true; m.castShadow = false; m.name = 'details ' + k; m.userData.details = true; this.scene.add(m); this.meshes.push(m);

@@ -75,7 +75,7 @@ export function initDetails(game) {
     const run = (id, name, fn) => { if (OWNER_OFF.has(id)) return; jobs.push(() => { const t1 = performance.now(); D.lastPos = null; D.cur = id; try { const r = fn(); if (D.lastPos) D.where[id] = D.lastPos; D.note(id, name, r === true || r === undefined, typeof r === 'string' ? r : 'could not be placed'); } catch (e) { console.warn('detail ' + id, e); D.note(id, name, false, e.message); } D.times[id] = Math.round(performance.now() - t1); }); };
     D.times = {}; D.where = {};
     for (const [name, fn] of MODULES) { try { fn(D, run); } catch (e) { console.warn('details ' + name, e); D.skipped.push(name + ': ' + e.message); } }
-    jobs.push(() => { D.statics.build(); D.atlas.finish(); D.buildMs = performance.now() - t0; D.done = true; });
+    jobs.push(function* () { yield* D.statics.steps(); D.atlas.finish(); D.buildMs = performance.now() - t0; D.done = true; });
   });
   D.atlas = new Atlas(2048); D.statics = new Statics(scene, D.atlas); D.taps = new Taps(room);
   D.puffs = new Puffs(scene, 520, false); D.motes = new Puffs(scene, 160, true);
@@ -99,7 +99,7 @@ export function initDetails(game) {
       if (progress) try { progress(1); } catch (e) {} },
     workMs: () => D.workMs,
     update(dt) {
-      if (!D.done) { work(D.t < 1.5 ? 2 : 6); }
+      if (!D.done) { work(D.t < 1.5 ? 2 : game.renderer && game.renderer.xr.isPresenting ? 3 : 6); }      // (in a headset there's half the time for each picture)
       D.t += dt;
       const cam = room.camera || game.camera; if (cam) { cam.getWorldPosition(D.cam); cam.getWorldDirection(D.camDir); }
       if ((chk -= dt) <= 0) { chk = 0.25; for (const u of D.ups) if (u.pos) u.on = D.cam.distanceToSquared(u.pos) < u.r * u.r;

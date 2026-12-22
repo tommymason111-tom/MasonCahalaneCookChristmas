@@ -503,7 +503,9 @@ function makeShadowGeo(rag) {
   return true;
 }
 // (behind the headset's hallway: everyone's made there and then, one at a time, rather than one a picture once you're in the house)
-export async function readyShadows(rest) { if (SIMP && R && R.room && R.room.shadows) for (const rag of [...RAGS]) if (rag.mesh && makeShadowGeo(rag)) await rest(); }
+export async function readyShadows(rest) { if (SIMP && R && R.room && R.room.shadows) for (const rag of [...RAGS]) if (rag.mesh && inHouse(rag) && makeShadowGeo(rag)) await rest(); }
+// (not the copies of people stood in a studio for the family photos: they never cast one)
+const inHouse = (rag) => { let o = rag.group; while (o.parent) o = o.parent; return o === R.scene; };
 export const shadowStats = () => ({ skips: SHADOW_SKIPS, draws: SHADOW_DRAWS, house: SHADOW_HOUSE, still: SH.still.length, moving: SH.moving.length, swaps: SHADOW_SWAPS, copies: [...RAGS].filter(r => r.qlod && r.qlod.shadow).length });
 // ULTRA indoors (no sun): a soft contact shadow on the floor under everyone, all of them in one draw
 let BLOB = null; const BLOB_N = 32;
@@ -547,7 +549,7 @@ const WINDOW = 3, COOLDOWN = 10;
 export function frame(simDt, busy, cam) {
   if (!R) return;
   if (relevel.length) relevelStep();
-  else if (SIMP && R.room && R.room.shadows) for (const rag of RAGS) if (rag.mesh && makeShadowGeo(rag)) break;      // (one person's shadow copy a frame, until everyone has one)
+  else if (SIMP && R.room && R.room.shadows) for (const rag of RAGS) if (rag.mesh && inHouse(rag) && makeShadowGeo(rag)) break;      // (one person's shadow copy a frame, until everyone has one)
   const c = cam || R.camera; c.getWorldPosition(_cp);
   updateLods(_cp); updateCasters(_cp); updateBlobs();
   if (simDt != null) return;      // (a test stepping the game by hand: no real frames to time)
