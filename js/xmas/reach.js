@@ -126,7 +126,7 @@ export class Reach {
     const x = c.k === 'door' ? c.H : c.x, m = x._rc && x._rc.h === h && this.t - x._rc.t < (x._rc.ok ? 0.35 : 0.2) ? x._rc : null; if (m) return m.ok;
     if (this.asked) return null; this.asked = true;      // (one a picture: it looks at the walls, the furniture and every door)
     const p = this.p; let ok = true;
-    if (c.k === 'door') ok = !this.o.doorBlocked || !this.o.doorBlocked(p.head, c.H.w, c.x);
+    if (c.k === 'door') { const B = this.o.doorBlocked, D = c.H.D; ok = !B || !B(p.head, c.H.w, c.x) || !B(p.head, D.mid, c.x) || !B(h.pos, c.H.w, c.x) || !B(h.pos, D.mid, c.x); }      // (the handle or the door itself, from your eyes or your hand: a handle tucked under a worktop counts)
     else { const at = c.k === 'item' ? middle(c.x, _e) : this.g.loose.centreOf(c.x, _e), box = c.k === 'item' ? null : _b.setFromObject(c.x.mesh);
       ok = p.canReach ? p.canReach(at) : true;
       if (ok && c.near && p.canReachVR) ok = p.canReachVR(h, at);
@@ -154,7 +154,9 @@ export class Reach {
       const at = middle(it, _im); _w.subVectors(at, _o); const al = _w.dot(_d), D2 = _w.lengthSq(), gap = Math.min(at.distanceTo(h.pos), it.pos.distanceTo(h.pos)) - Math.min(0.12, it.radius * 0.8);
       const offer = g.offered === it, w = offer || (want && want.wantsItem(it)); let c = 1e9, near = false;
       if (gap < 0.11) { c = Math.max(0, gap) / 0.11 * 0.6 + (al > Math.sqrt(D2) * 0.4 ? 0 : gap < 0.02 ? 0.3 : 0.9); near = true; }
-      if (ptr && al > 0.2 && al < 7.5 && al < wall + 0.04) { const off = Math.sqrt(Math.max(0, D2 - al * al)), tol = (Math.max(0.075, it.radius * 1.2) + al * 0.03) * (w ? 1.7 : 1); if (off < tol) { const q = off / tol + al * 0.06 - 0.15; if (q < c) { c = q; if (!near) near = false; } } }
+      if (ptr && al > 0.2 && al < 7.5 && al < wall + 0.04) { const z = foodSize(it.type), k = it.obj.scale.y, tol = (Math.max(0.075, it.radius * 1.2) + al * 0.03) * (w ? 1.7 : 1), half = Math.max(0, z.h * k / 2 - z.wide * k * 0.7);      // (as it's stood: a bottle's tall, a pie's flat. How far the beam passes from it, all the way up)
+        let off = Math.sqrt(Math.max(0, D2 - al * al)); if (half > 0.01) { _u.copy(_o).addScaledVector(_d, al).sub(at); const y = Math.max(-half, Math.min(half, _u.y)); _u.y -= y; off = Math.min(off, _u.length()); }
+        const on = Math.max(0.025, z.wide * k * 0.75); if (off < tol + on) { const q = off < on ? al * 0.06 + off / on * 0.05 : 0.3 + al * 0.06 + (off - on) / tol * 0.5; if (q < c) c = q; } }
       if (c > 1e8) continue; if (w) c -= offer ? 0.7 : 0.35; if (it === was) c -= 0.12; this.put('item', it, null, c, gap, near); }
     // loose things (by their real shape: a spade is long and thin, not a ball a metre across)
     if (g.loose && !this.o.fling) for (const e of g.loose.list) {
@@ -164,7 +166,7 @@ export class Reach {
       const hx = e.shape.size.x / 2, hy = e.shape.size.y / 2, hz = e.shape.size.z / 2, cn = e.shape.centre; _m.copy(m.matrixWorld).invert();
       if (dh < R + 0.1) { _l.copy(h.pos).applyMatrix4(_m).multiply(e._ws).sub(cn); gap = Math.hypot(Math.max(0, Math.abs(_l.x) - hx), Math.max(0, Math.abs(_l.y) - hy), Math.max(0, Math.abs(_l.z) - hz)); if (gap < 0.08) { near = true; c = gap / 0.08 * 0.6 + 0.1 + (al > Math.sqrt(D2) * 0.4 ? 0 : 0.9); } }
       if (ray) { const k = 0.015 + al * 0.012; _l.copy(_o).applyMatrix4(_m).multiply(e._ws).sub(cn); _ld.copy(_o).add(_d).applyMatrix4(_m).multiply(e._ws).sub(cn).sub(_l); _ray.origin.copy(_l); _ray.direction.copy(_ld).normalize(); _b.min.set(-hx - k, -hy - k, -hz - k); _b.max.set(hx + k, hy + k, hz + k);
-        const hit = _b.containsPoint(_l) ? _hit.copy(_l) : _ray.intersectBox(_b, _hit); if (hit) { const t = hit.distanceTo(_l); if (t < 3.6 && t < wall + 0.02) { const q = 0.15 + t * 0.06 + Math.min(1, Math.sqrt(Math.max(0, off2)) / R) * 0.2 + Math.min(0.2, e.size * 0.3);      // (a satsuma before the bowl it's in)
+        const hit = _b.containsPoint(_l) ? _hit.copy(_l) : _ray.intersectBox(_b, _hit); if (hit) { const t = hit.distanceTo(_l); if (t < 3.6 && t < wall + 0.02) { const e2 = k * 0.2; _b.min.set(-hx - e2, -hy - e2, -hz - e2); _b.max.set(hx + e2, hy + e2, hz + e2); const on = _b.containsPoint(_l) || _ray.intersectsBox(_b), q = (on ? 0.02 : 0.3) + t * 0.06 + Math.min(1, Math.sqrt(Math.max(0, off2)) / R) * 0.1 + Math.min(0.16, e.size * 0.2);      // (on: the beam's really on it, not just by it. A satsuma before the bowl it's in)
           if (q < c) c = q; } } }
       if (c > 1e8) continue; if (e === was) c -= 0.12; this.put('loose', e, null, c, gap, near); }
     // the best one you can get at
@@ -189,7 +191,7 @@ export class Reach {
   }
   show(h, S, A, dt) {
     const H = h.door ? h.door.H : A.k === 'door' ? A.H : null; if (H !== S.H && H && !h.door) h.pulse(A.near ? 0.35 : 0.15, 18);
-    S.H = H; if (H) { H.lit = 1; this.where(H.D); S.glow.position.copy(H.w); S.glow.scale.setScalar(0.2 + Math.min(0.3, H.len) * 0.9 + 0.03 * this.pulse); }
+    S.H = H; if (H) { H.lit = 1; this.where(H.D); S.glow.position.copy(H.w); S.glow.scale.setScalar(0.17 + Math.min(0.3, H.len) * 0.55 + 0.02 * this.pulse); }
     S.a = (S.a || 0) + ((H ? 1 : 0) - (S.a || 0)) * Math.min(1, dt * 12); S.glow.visible = S.a > 0.02; S.glow.material.opacity = 0.55 * S.a;
     const thing = !h.door && (A.k === 'item' || A.k === 'loose'), far = A.k && !h.door && !A.near; S.line.visible = !!far; S.ring.visible = thing;
     if (!thing && !far) return; const at = A.at; if (A.k === 'item') middle(A.x, at); else if (A.k === 'loose') at.copy(A.x._cw); else at.copy(A.H.w);
