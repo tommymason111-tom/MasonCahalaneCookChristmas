@@ -666,7 +666,8 @@ const into = (aside, fn) => { const rt = renderer.getRenderTarget(), xr = render
 // unseen, behind the hallway: everyone moving, the doors, the physics, the lot, looked at from the start spot all the way round. Then
 // everyone goes all floppy for a few pictures, as they do when you grab one of them, so that isn't slow the first time either; and
 // they're stood back where they were
-const REHEARSE = 26, FLOP = 14, rehCam = camera.clone(false); XM.rehearsed = [];
+// (after the first house the browser knows the game by heart: half as long does)
+const REHEARSE = APP.rehearsed ? 12 : 26, FLOP = APP.rehearsed ? 7 : 14, rehCam = camera.clone(false); XM.rehearsed = [];
 async function rehearse(aside) {
   const say = Character.sayGate, lock = player.menuLock, were = []; Character.sayGate = () => false; player.menuLock = true;
   try { for (let k = 0; k < REHEARSE && !W.dead; k++) { const t0 = performance.now();
@@ -680,8 +681,8 @@ async function ready() {
   try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready) { renderer.compile(ch.root, camera, scene); await step(); }
     await bringing; await getOn(() => true, SLICE); PM('left-done');
     await quality.readyShadows(step);
-    await drawAside((fn) => into(aside, fn), () => 6, restChip); PM('sent'); if (W.at) W.at(0.96);
-    await rehearse(aside); PM('rehearsed'); } catch (e) { console.warn('ready', e); } finally { aside.dispose(); }
+    await drawAside((fn) => into(aside, fn), () => 10, restChip); PM('sent'); if (W.at) W.at(0.96);
+    await rehearse(aside); APP.rehearsed = true; PM('rehearsed'); } catch (e) { console.warn('ready', e); } finally { aside.dispose(); }
 }
 // (the headset's cards: in the house before its shaders are built, so theirs are too)
 if (await Promise.race([APP.canVR(), sleep(1500)])) cardsNow();      // (painted a card at a time, behind the menus)
