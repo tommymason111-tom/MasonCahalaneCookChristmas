@@ -125,8 +125,8 @@ export async function buildRooms(C, H) {
   const quizSeats = []; let m0 = seatMark();
   await step();
   const SOFA = 0x8a8278, SC = [0xc62828, 0xece4d4, 0x2e5a3a];
-  const RS = { x: iL(XB, IT, -1) - 0.46, z: -3.72, len: 2.2 }; suitePiece(k, RS.x, RS.z, -PI / 2, { len: RS.len, seats: 3, col: SOFA, scatter: [[-0.62, SC[0]], [0.62, SC[1]]], lace: false, valance: false }); await step();
-  const FS = { x: -2.85, z: sZ - 0.57, len: 2.1 }; suitePiece(k, FS.x, FS.z, PI, { len: FS.len, seats: 3, col: SOFA, scatter: [[-0.6, SC[2]], [0.6, SC[0]]], lace: false, valance: false }); await step();
+  const RS = { x: iL(XB, IT, -1) - 0.46, z: -3.72, len: 2.2 }; await suitePiece(k, RS.x, RS.z, -PI / 2, { len: RS.len, seats: 3, col: SOFA, scatter: [[-0.62, SC[0]], [0.62, SC[1]]], lace: false, valance: false }); await step();
+  const FS = { x: -2.85, z: sZ - 0.57, len: 2.1 }; await suitePiece(k, FS.x, FS.z, PI, { len: FS.len, seats: 3, col: SOFA, scatter: [[-0.6, SC[2]], [0.6, SC[0]]], lace: false, valance: false }); await step();
   quizSeats.push(...take(m0));
   await step();
   // the wicker chair (teal seat cushion), by the fire

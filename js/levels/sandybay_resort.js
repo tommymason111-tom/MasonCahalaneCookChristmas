@@ -172,7 +172,7 @@ export async function buildResort(k, scene, W, rnd) {
     for (let x = 29.4; x < 41; x += 1.5) { lounger(x, -4.55, 0); await step(); }
     for (const x of [28.6, 32.1, 35.1, 38.1, 41.6]) { parasol(x, 4.75, x > 35 ? 0x23304a : 0x2c2d30); await step(); parasol(x + 0.1, -4.55, x > 35 ? 0x2c2d30 : 0x23304a); }
     // a Christmas tree on the terrace, outdoor heaters, a bench or two
-    xmasTree(k, 28.9, -7.6, { h: 3.0, R: 1.0, rnd, outdoor: true }); await step();
+    await xmasTree(k, 28.9, -7.6, { h: 3.0, R: 1.0, rnd, outdoor: true }); await step();
     for (const x of [30.2, 39.4]) { k.cyl(0.25, 0.28, 0.08, x, 0.04, -7.3, 0x5a5c5e, 10); k.cyl(0.05, 0.05, 2.1, x, 1.05, -7.3, 0x5a5c5e, 6); k.cyl(0.45, 0.2, 0.25, x, 2.2, -7.3, 0x6a6c6e, 12); k.blockers.push({ x0: x - 0.3, x1: x + 0.3, z0: -7.6, z1: -7.0, y1: 2.3 }); }
   }
 
@@ -237,7 +237,7 @@ export async function buildResort(k, scene, W, rnd) {
     const z = B.z1 - 0.25;
     for (const [x0, x1] of [[5.4, 7.6], [8.8, 11.0]]) { for (const x of [x0 + 0.1, x1 - 0.1]) for (const s of [-1, 1]) k.box(0.05, 1.05, 0.05, x, 0.5, z + s * 0.18, 0xf4f4f0, { rot: [s * 0.18, 0, 0] });
       for (const y of [0.85, 0.45]) for (let i = 0; i < 6; i++) k.box((x1 - x0) / 6, 0.18, 0.03, x0 + (i + 0.5) * (x1 - x0) / 6, y, z, (i + (y > 0.6 ? 0 : 1)) % 2 ? 0xc8102e : 0xf8f8f8); }
-    k.box(0.9, 0.45, 0.9, 8.2, 0.225, z + 0.1, 0x3a3c40); await step(); xmasTree(k, 8.2, z + 0.1, { h: 1.9, R: 0.55, rnd, y0: 0.45, outdoor: true }); await step();
+    k.box(0.9, 0.45, 0.9, 8.2, 0.225, z + 0.1, 0x3a3c40); await step(); await xmasTree(k, 8.2, z + 0.1, { h: 1.9, R: 0.55, rnd, y0: 0.45, outdoor: true }); await step();
     lightString(k, [[5.4, 0.95, z - 0.03], [11.0, 0.95, z - 0.03]], { spacing: 0.22, sag: 0.04, colors: MULTI, halo: 0.07, wire: null });
     for (const x of [5.6, 7.4]) k.box(0.05, 1.45, 0.05, x, 0.72, z, 0x26282a); k.label('SEAFARER DRIVE CLOSED 2-5PM: SANDY BAY CAROL SINGERS (JOAN ON DESCANT)', 2.0, 0.32, [6.5, 1.3, z - 0.03], [0, Math.PI, 0], { bg: '#ffffff', fg: '#c8102e', border: '#2a5a3a', size: 40 }); await step();
     // the promenade's ends: groups of terracotta pots with clipped bays

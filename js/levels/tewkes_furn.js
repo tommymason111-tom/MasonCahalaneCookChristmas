@@ -5,6 +5,7 @@
 // Facing: f is the way a piece faces: its front looks along (sin f, cos f); local +z is the front, local +x its right
 // hand side seen from behind... (it's just a turn: at(lx, lz) = (x + lx cos f + lz sin f, z - lx sin f + lz cos f)).
 import * as THREE from 'three';
+import { step } from '../pace.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { part, sph } from '../geo.js';
 
@@ -37,7 +38,7 @@ export function frame(k, x, z, f) {
 // The seat deck is the top of the base (0.36); seat cushions lie ON it (0.36..0.5); the back cushions stand ON the deck
 // behind them, leaning back a touch into the back frame (but not through it); scatter cushions sit on the seat
 // cushions, leaning on the back cushions. Lace antimacassars over the back and the arms. Records one seat per cushion.
-export function suitePiece(k, x, z, f, { len = 2.0, seats = 3, col = 0x8a6a3a, depth = 0.9, scatter = [], lace = true, valance = true } = {}) {
+export async function suitePiece(k, x, z, f, { len = 2.0, seats = 3, col = 0x8a6a3a, depth = 0.9, scatter = [], lace = true, valance = true } = {}) {
   const F = frame(k, x, z, f), D = depth, arm = 0.2, inner = len - arm * 2, sw = inner / seats, dark = shade(col, 0.82), light = shade(col, 1.1);
   const DECK = 0.36, backZ0 = -D / 2, backT = 0.16;                 // the back frame: local z -D/2 .. -D/2 + 0.16
   // the base under the seat, the valance (a frill all round, just off the floor)
@@ -45,14 +46,14 @@ export function suitePiece(k, x, z, f, { len = 2.0, seats = 3, col = 0x8a6a3a, d
   if (valance) { F.b(len + 0.01, 0.16, 0.012, 0, 0.1, D / 2 - 0.01, shade(col, 0.92)); for (const sx of [-1, 1]) F.b(0.012, 0.16, D - 0.02, sx * (len / 2 + 0.002), 0.1, 0, shade(col, 0.92));
     for (let i = 0; i < Math.round(len / 0.07); i++) F.b(0.012, 0.15, 0.02, -len / 2 + 0.035 + i * 0.07, 0.1, D / 2 - 0.002, shade(col, 0.8)); }      // (its gathers)
   // the back frame and the arms
-  F.r(len, 0.9 - 0.08, backT, 0, 0.08 + (0.9 - 0.08) / 2, backZ0 + backT / 2, col, 0.05);
+  await step(); F.r(len, 0.9 - 0.08, backT, 0, 0.08 + (0.9 - 0.08) / 2, backZ0 + backT / 2, col, 0.05);
   for (const sx of [-1, 1]) { const ax = sx * (len / 2 - arm / 2);
     F.r(arm, 0.62 - 0.08, D, ax, 0.08 + (0.62 - 0.08) / 2, 0, col, 0.06);
     F.r(arm + 0.03, 0.09, D + 0.02, ax, 0.62, 0.01, light, 0.045);                                          // the rolled top of the arm
     if (lace) { F.b(arm - 0.01, 0.006, 0.3, ax, 0.668, D / 2 - 0.2, 0xece4d6); F.b(arm - 0.02, 0.12, 0.006, ax, 0.61, D / 2 + 0.013, 0xece4d6); } }
   // seat cushions ON the deck
   const zS0 = backZ0 + 0.38, zS1 = D / 2 - 0.01, zc = (zS0 + zS1) / 2, out = [];
-  for (let i = 0; i < seats; i++) { const lx = -inner / 2 + sw * (i + 0.5);
+  for (let i = 0; i < seats; i++) { await step(); const lx = -inner / 2 + sw * (i + 0.5);
     F.r(sw - 0.012, 0.14, zS1 - zS0, lx, DECK + 0.07, zc, light, 0.05);
     F.b(sw - 0.05, 0.01, 0.01, lx, DECK + 0.07, zS1 + 0.001, dark);                                             // the piping
     out.push(F.seat(lx, zS1 - 0.2, DECK + 0.17));                                               // (the hips well forward on the cushion, like Sandy Bay's: thighs along it, the shins down in front)

@@ -6,6 +6,7 @@
 // eyelet curtains and vertical blinds, the radiator with the airer over it, the telly in the corner, the heart on the door).
 // Built at floor level (y = 0). The textured / shiny parts go into the level's Bag by key (one draw each).
 import * as THREE from 'three';
+import { step } from '../pace.js';
 import { part, sph } from '../geo.js';
 import { metreUV } from './sandybay_estate.js';
 import { bulb, flameTex } from './sandybay_props.js';
@@ -321,7 +322,7 @@ export function heartSign({ k }, x, y, z, ry, tex) {
 // ---------------------------------------------------------------- the living room
 // a cream LEATHER RECLINER SOFA: chunky padded arms, plump pillow backs, a seat each; footrests up on the seats listed in
 // footUp. Faces its local -z (like the Kit's sofas); ry turns it. Records each seat (yaw = the way a sitter faces).
-export function reclinerSofa({ k }, { x, z, len, ry = 0, seats = 3, footUp = [], col = 0xd8ccb6 }) {
+export async function reclinerSofa({ k }, { x, z, len, ry = 0, seats = 3, footUp = [], col = 0xd8ccb6 }) {
   const c = Math.cos(ry), s = Math.sin(ry), at = (lx, lz) => [x + lx * c + lz * s, z - lx * s + lz * c], SEAM = new THREE.Color(col).multiplyScalar(0.86).getHex(), DK = new THREE.Color(col).multiplyScalar(0.93).getHex();
   const R = (w, h, d, lx, y, lz, cl, r = 0.05, rx = 0) => { const [px, pz] = at(lx, lz); k.parts.push(part(rbox(w, h, d, r, 3), cl, [px, y, pz], [0, ry, 0])); if (rx) { const g = k.parts.pop(); g.dispose(); const g2 = rbox(w, h, d, r, 3); g2.rotateX(rx); k.parts.push(part(g2, cl, [px, y, pz], [0, ry, 0])); } };
   const AW = 0.24, sw = (len - 2 * AW) / seats, D = 0.95;
@@ -329,7 +330,7 @@ export function reclinerSofa({ k }, { x, z, len, ry = 0, seats = 3, footUp = [],
   R(len, 0.72, 0.2, 0, 0.5, D / 2 - 0.1, DK, 0.06);                                                                      // the back frame
   for (const sd of [-1, 1]) { R(AW, 0.5, D, sd * (len / 2 - AW / 2), 0.33, 0, col, 0.07); R(AW + 0.04, 0.16, D + 0.02, sd * (len / 2 - AW / 2), 0.62, 0.0, col, 0.07); R(AW - 0.04, 0.12, 0.1, sd * (len / 2 - AW / 2), 0.6, -D / 2 - 0.01, SEAM, 0.05); }
   const out = [];
-  for (let i = 0; i < seats; i++) { const lx = -len / 2 + AW + sw * (i + 0.5);
+  for (let i = 0; i < seats; i++) { await step(); const lx = -len / 2 + AW + sw * (i + 0.5);
     R(sw - 0.01, 0.3, D - 0.2, lx, 0.25, -0.05, DK, 0.05);                                                               // the seat's body
     R(sw - 0.02, 0.16, D - 0.32, lx, 0.47, -0.06, col, 0.07);                                                              // the seat cushion
     R(sw - 0.03, 0.3, 0.2, lx, 0.68, 0.26, col, 0.09, -0.18); R(sw - 0.03, 0.26, 0.18, lx, 0.93, 0.3, col, 0.09, -0.22);        // the pillow back (two plump rolls)
@@ -502,19 +503,19 @@ export function boxDetail(k, x, y, zc, zf, w, h, d, label = 0xf4f4f2) {      // 
 // ---------------------------------------------------------------- outside
 // A GREY CORNER SOFA on a deck (its outer corner at (xc, zc): one side along -x from it, one along -z), plump grey
 // cushions, and a grey table in front of it. y0 = the deck's height. Seats recorded (h above the deck). Returns the table.
-export function cornerSofa({ k, loose }, xc, zc, y0, { la = 2.3, lb = 1.7, D = 0.8 } = {}) {
+export async function cornerSofa({ k, loose }, xc, zc, y0, { la = 2.3, lb = 1.7, D = 0.8 } = {}) {
   const FR = 0x67696d, CU = 0xb2b4b6, BK = 0xa2a4a6;
   const R = (w, h, d, x, y, z, col, r = 0.05) => k.parts.push(part(rbox(w, h, d, r, 3), col, [x, y0 + y, z]));
   // the long side (along the front, facing -z) and the short side (along the end, facing -x)
   R(la, 0.36, D, xc - la / 2, 0.2, zc - D / 2, FR); R(D, 0.36, lb - D, xc - D / 2, 0.2, zc - D - (lb - D) / 2, FR);
   R(la, 0.62, 0.16, xc - la / 2, 0.43, zc - 0.08, FR); R(0.16, 0.62, lb, xc - 0.08, 0.43, zc - lb / 2, FR);
   R(0.16, 0.5, D, xc - la + 0.08, 0.37, zc - D / 2, FR); R(D, 0.5, 0.16, xc - D / 2, 0.37, zc - lb + 0.08, FR);
-  const seats = [], nA = 3, nB = 1;
+  await step(); const seats = [], nA = 3, nB = 1;
   for (let i = 0; i < nA; i++) { const w = (la - 0.16 - D) / nA + (i === nA - 1 ? 0 : 0), x = xc - la + 0.16 + w * (i + 0.5); R(w - 0.02, 0.14, D - 0.2, x, 0.45, zc - D / 2 - 0.06, CU, 0.06); R(w - 0.04, 0.42, 0.16, x, 0.72, zc - 0.22, BK, 0.07); seats.push({ x, z: zc - D + 0.24, yaw: Math.PI, h: 0.5 }); }
-  R(D - 0.18, 0.14, D - 0.18, xc - D / 2 - 0.06, 0.45, zc - D / 2 - 0.06, CU, 0.06); R(0.4, 0.4, 0.14, xc - 0.3, 0.72, zc - 0.22, BK, 0.07); R(0.14, 0.4, 0.4, xc - 0.22, 0.72, zc - 0.3, BK, 0.07);
+  await step(); R(D - 0.18, 0.14, D - 0.18, xc - D / 2 - 0.06, 0.45, zc - D / 2 - 0.06, CU, 0.06); R(0.4, 0.4, 0.14, xc - 0.3, 0.72, zc - 0.22, BK, 0.07); R(0.14, 0.4, 0.4, xc - 0.22, 0.72, zc - 0.3, BK, 0.07);
   for (let i = 0; i < nB; i++) { const z = zc - D - (lb - D - 0.16) / 2; R(D - 0.2, 0.14, lb - D - 0.18, xc - D / 2 - 0.06, 0.45, z, CU, 0.06); R(0.16, 0.42, lb - D - 0.2, xc - 0.22, 0.72, z, BK, 0.07); seats.push({ x: xc - D + 0.24, z, yaw: -Math.PI / 2, h: 0.5 }); }
   for (const [x, z, c2, ry] of [[xc - 0.9, zc - 0.41, 0xc8102e, 0], [xc - 0.41, zc - 1.2, 0x2f6d73, Math.PI / 2]])      /* (each sat against its back, tipped back on to it: the long side's back is at +z, the short side's at +x) */ LZ(loose, 'soft', 'a cushion', 0.4, () => puffyCushion(k, x, y0 + 0.66, z, c2, 0.38, ry, 0.28));
-  k.seats.push(...seats);
+  await step(); k.seats.push(...seats);
   k.blockers.push({ x0: xc - la, x1: xc, z0: zc - D, z1: zc, y1: y0 + 0.8 }, { x0: xc - D, x1: xc, z0: zc - lb, z1: zc - D, y1: y0 + 0.8 });
   const tx = xc - D - 0.62, tz = zc - D - 0.5, th = 0.42;
   k.parts.push(part(rbox(0.8, 0.05, 0.7, 0.02), 0x5a5c60, [tx, y0 + th - 0.025, tz])); for (let i = 0; i < 7; i++) k.box(0.1, 0.006, 0.68, tx - 0.33 + i * 0.11, y0 + th + 0.002, tz, 0x6a6c70);
