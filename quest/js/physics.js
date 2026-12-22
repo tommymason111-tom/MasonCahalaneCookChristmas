@@ -11,6 +11,12 @@ export const GROUP = { STATIC: 1, RAGDOLL: 2, HAND: 4, CHARS: 0x7ff0, LLEG: 1 <<
 let nextChar = 0;
 export function characterGroup() { const g = 1 << (4 + (nextChar++ % 11)); return { group: g, mask: GROUP.STATIC | GROUP.HAND | (GROUP.CHARS & ~g) }; }
 
+// A house that's done with: cannon keeps a pile of old "these two are touching" notes to use again, shared by every world there'll ever be, and each
+// still names the last two bodies it was about: one was enough to keep a person, and so the whole of the last house, in memory till it was next used.
+export function forget(world) {
+  const np = world.narrowphase; for (const list of [np.contactPointPool, np.frictionEquationPool, world.contacts, world.frictionEquations]) for (const e of list) { e.bi = e.bj = null; e.si = e.sj = null; }
+  world.contacts.length = world.frictionEquations.length = 0; world.addBodyEvent.body = world.removeBodyEvent.body = null;
+}
 export function createPhysics(room) {
   const world = new CANNON.World({ gravity: new CANNON.Vec3(0, -9.81, 0) });
   world.broadphase = new CANNON.SAPBroadphase(world);
