@@ -855,7 +855,7 @@ export class Hangry {
   }
   dzStart(only = null) {
     if (this.dz || this.ended) return false; const id = this.dzPick(only); if (!id) return false;
-    const d = new Favour(this, id); this.dz = d; if (!d.begin()) { this.dz = null; d.ended = true; this.dzTry = (this.dzTry || 0) + 1; this.castNow(); return false; } this.dzTry = 0; this.hush(); this.dzCount++; this.lastDz = id; this.dzLog.push(id);
+    const d = new Favour(this, id); this.dz = d; if (!d.begin()) { this.dz = null; d.ended = true; this.dzTry = (this.dzTry || 0) + 1; if (!only && this.dzTry < 8) this.bag.unshift(id); this.castNow(); return false; } this.dzTry = 0; this.hush(); this.dzCount++; this.lastDz = id; this.dzLog.push(id);
     return true;
   }
   dzEnded(d) { if (this.dz === d) { this.dz = null; if (d.ok) this.dzDone++; } this.dzNext = this.dzInterval(); }
