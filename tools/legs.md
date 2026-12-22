@@ -29,4 +29,5 @@ of them (six sides, eight moments) is stretched over 1.5, 2 and 3 times its leng
 test that doesn't draw every frame has to say they're on screen (`shot.cjs` does), or the hems freeze and it measures nonsense.
 
 Over twice its length, share of what's visible, before -> after (22 December 2026): Tommy 3.1 -> 0.7 %, Charli 3.7 -> 1.2, Karen 1.8 -> 0.03,
-Paul 4.3 -> 0.9, Lisa 0.6 -> 0.6, Michael 3.1 -> 1.1, Nan 1.9 -> 0.03, Jimmy 3.5 -> 0.6, Sophie 4.8 -> 3.3 (her plain black skirt, where it doesn't show).
+Paul 4.3 -> 0.9, Lisa 0.6 -> 0.6, Michael 3.1 -> 1.1, Nan 1.9 -> 0.03, Jimmy 3.5 -> 0.6, Sophie 3.3 now (her plain black skirt,
+where it doesn't show; her old skirt was an object of its own and couldn't be measured the same way).
