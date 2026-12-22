@@ -300,6 +300,7 @@ export class Ragdoll {
     this.height = bodyOpts.h || 1.68;
     this.fitModel = !!bodyOpts.fit;
     this.splayed = !bodyOpts.wideStance && !!(bodyOpts.bind && bodyOpts.bind.ankX != null && Math.abs(bodyOpts.bind.ankX - bodyOpts.bind.hipX) > 0.02);      // (wideStance: stays stood as scanned, e.g. a long dress over the feet)      // (feet apart in the scan: gait.js stands them under the hips)
+    this.fingerMarks = bodyOpts.fingers || null;      // (where each finger is on this model: xmas/fingermarks.js)
     this.shoulderOf = bodyOpts.shoulders || null;      // (whose shoulders: shoulders.js)
     this.softShoulders = !!bodyOpts.softShoulders; this.shoulderBand = bodyOpts.shoulderBand || null;
     this.neckR = bodyOpts.neckR || 0;
@@ -908,7 +909,7 @@ export class Ragdoll {
     // anyone's skinned makes it afresh), with what those steps work out about the person (where their hands, feet and fingers
     // are), and simply put back the next time. Anything those steps make that can't be kept as plain numbers: it's not kept,
     // and done afresh each time as before
-    const FK = SK.key ? 'fin|' + SK.key + '|' + ver('js/ragdoll.js', 'js/xmas/family.js', 'js/squad.js', 'js/quality.js', 'js/rig.js', 'js/segment.js', 'js/skirt.js', 'js/famtex.js', 'js/legs.js') + (NO_RIG ? '|norig' : '') + (this.shoulderOf ? '|' + ver('js/shoulders.js', 'js/xmas/shoulders/' + this.shoulderOf + '.js') + (NO_SHOULDERS ? 'off' : '') : '') : null, FIN = FK ? await getData(FK) : null;
+    const FK = SK.key ? 'fin|' + SK.key + '|' + ver('js/ragdoll.js', 'js/xmas/family.js', 'js/xmas/fingermarks.js', 'js/squad.js', 'js/quality.js', 'js/rig.js', 'js/segment.js', 'js/skirt.js', 'js/famtex.js', 'js/legs.js') + (NO_RIG ? '|norig' : '') + (this.shoulderOf ? '|' + ver('js/shoulders.js', 'js/xmas/shoulders/' + this.shoulderOf + '.js') + (NO_SHOULDERS ? 'off' : '') : '') : null, FIN = FK ? await getData(FK) : null;
     let sk = null;
     if (FIN) try { geo = finGeo(FIN); for (const k in FIN.state) this[k] = thaw(FIN.state[k]); sk = { skinIndex: FIN.si, skinWeight: FIN.sw }; this.finCached = true; } catch (e) { sk = null; }
     if (!sk) {
@@ -1604,7 +1605,7 @@ export class Ragdoll {
     // THE HAND RE-CUT FROM ITS SHAPE (segment.js): where the scan's fingers and thumb are apart, each finger on its own three
     // bones along its own line and the thumb on three of its own; the even split below is for hands that can't be cut
     const knuckle0 = hc.clone().addScaledVector(along, knA).addScaledVector(palm, 0.006 * kH);
-    let cut = null; try { cut = handCut(geo, list, { knuckle: knuckle0, along, width, palm }, kH); } catch (e) { console.warn('hand cut', e); }
+    let cut = null; try { cut = handCut(geo, list, { knuckle: knuckle0, along, width, palm }, kH, this.fingerMarks && this.fingerMarks[name]); } catch (e) { console.warn('hand cut', e); }
     if (cut) {
       const B = { hand: hb, index: [restB, restB + 2, restB + 4], middle: [midB, midB + 2, midB + 4], ring: [restB + 6, restB + 7, restB + 8], pinky: [restB + 9, restB + 10, restB + 11], thumb: cut.thumb ? [restB + 12, restB + 13, restB + 14] : null };
       handWeights(geo, list, cut, { knuckle: knuckle0, along, width, palm }, kH, B, skinIndex, skinWeight, this.thumbEase && this.thumbEase[name]);

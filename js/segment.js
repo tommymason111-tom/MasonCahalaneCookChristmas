@@ -126,8 +126,10 @@ export function hemSplit(r, geo, si, sw, tex) {
 // its root down by the wrist, the joint at the web and the one between.
 // Returns null for a hand whose fingers can't be told apart (joined by skin all the way along, or pressed against
 // something in the scan): those keep the even split.
-export function handCut(geo, list, ax, kH) {
-  const pos = geo.attributes.position, idx = geo.index && geo.index.array; if (!idx || list.length < 200) return null;
+// (marks: where each finger is on this very hand, xmas/fingermarks.js: used as they are)
+export function handCut(geo, list, ax, kH, marks) {
+  const pos = geo.attributes.position, idx = geo.index && geo.index.array; if (marks) return cutFrom(markedFingers(pos, list, ax, kH, marks), list.length, ax, true);
+  if (!idx || list.length < 200) return null;
   // (worked on the hand laid flat: its skin drawn onto the palm's plane at a millimetre a pixel, so the gaps between the fingers
   //  are gaps in the picture whatever the scan's mesh is like inside them; front and back of a finger land on the same pixels)
   const v = new THREE.Vector3(), n = list.length, tq = new Float32Array(n), uq = new Float32Array(n), inL = new Map();
@@ -186,16 +188,29 @@ export function handCut(geo, list, ax, kH) {
     const dir = tip.clone().sub(base), len = dir.length(); if (len < 0.015 * kH) continue; dir.normalize();
     F.push({ mem, base, tip, dir, len, u: base.clone().sub(ax.knuckle).dot(ax.width), t: base.clone().sub(ax.knuckle).dot(ax.along), cos: dir.dot(ax.along), saddle: p.saddle });
   }
+  return cutFrom(F, n, ax, false, kH);
+}
+
+// each point of the hand to the finger whose line it's nearest to, past that finger's base
+function markedFingers(pos, list, ax, kH, marks) {
+  const v = new THREE.Vector3(), F = marks.f.map(m => { const base = new THREE.Vector3(m[0], m[1], m[2]), tip = new THREE.Vector3(m[3], m[4], m[5]), dir = tip.clone().sub(base), len = dir.length(); dir.normalize();
+    return { mem: [], base, tip, dir, len, u: base.clone().sub(ax.knuckle).dot(ax.width), t: base.clone().sub(ax.knuckle).dot(ax.along), cos: dir.dot(ax.along) }; });
+  for (let q = 0; q < list.length; q++) { let best = 1e9, on = -1; for (let k = 0; k < 5; k++) { const f = F[k]; v.fromBufferAttribute(pos, list[q]).sub(f.base); const s = v.dot(f.dir); if (s < -0.001 * kH) continue; const r = Math.sqrt(Math.max(0, v.lengthSq() - s * s)); if (r < marks.r * (k === 4 ? 1.2 : 1) && r < best) { best = r; on = k; } } if (on >= 0) F[on].mem.push(q); }
+  return F;
+}
+
+// the fingers and the thumb told apart, and their joints
+function cutFrom(F, n, ax, marked, kH) {
   if (F.length < 4) return null;
   // (the forearm's cut end, or a scrap by it: a piece pointing back up the arm)
-  for (let k = F.length - 1; k >= 0; k--) if (F[k].cos < -0.7) F.splice(k, 1);      // (no thumb points straight back up the arm)
+  if (!marked) for (let k = F.length - 1; k >= 0; k--) if (F[k].cos < -0.7) F.splice(k, 1);      // (no thumb points straight back up the arm)
   if (F.length < 4) return null;
   // the thumb: the piece whose web is furthest down the hand, well below the fingers' webs or leaving the hand well round from them
-  const byT = F.slice().sort((a, b) => a.t - b.t); let th = byT[0];
-  if (F.length < 5 || !(th.t < byT[1].t - 0.02 * kH || th.cos < 0.5)) th = null;
+  const byT = F.slice().sort((a, b) => a.t - b.t); let th = marked ? F[4] : byT[0];
+  if (marked) ; else if (F.length < 5 || !(th.t < byT[1].t - 0.02 * kH || th.cos < 0.5)) th = null;
   // (the fingers in order from the index: across the hand, from the end nearer the thumb's tip, or from +width without a thumb)
-  const fing = F.filter(f => f !== th).sort((a, b) => b.u - a.u);
-  if (th && fing.length === 4 && fing[3].base.distanceTo(th.tip) < fing[0].base.distanceTo(th.tip)) fing.reverse();
+  const fing = marked ? F.slice(0, 4) : F.filter(f => f !== th).sort((a, b) => b.u - a.u);
+  if (!marked && th && fing.length === 4 && fing[3].base.distanceTo(th.tip) < fing[0].base.distanceTo(th.tip)) fing.reverse();
   if (fing.length !== 4) return null;
   const names = ['index', 'middle', 'ring', 'pinky'], out = { label: new Int8Array(n).fill(-1), fingers: {}, thumb: null };
   fing.forEach((f, k) => {
