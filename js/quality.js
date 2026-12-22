@@ -419,7 +419,8 @@ function updateCasters(camPos) {
 //    texel) it's the same shadow, for a fraction of the work: nine 55k-triangle people were the biggest part of it
 //  - the house itself hardly ever moves, so its part of the shadow is drawn once and kept: each picture that's copied in and
 //    only what's moving (the people, Teddy, a chair in your hand, a door) is drawn on top, by the same depth test: the very
-//    same shadow, without drawing the whole house again because the dog wagged his tail
+//    same shadow, without drawing the whole house again because the dog wagged his tail. (Up to MEDIUM's size of shadow map, a
+//    headset's: copying a bigger one every picture costs a phone or computer more than drawing the house in it again)
 let SHADOW_SIG = NaN, SHADOW_SKIPS = 0, SHADOW_DRAWS = 0, SHADOW_SWAPS = 0, SHADOW_HOUSE = 0;
 const _sm = [], STILL = 45;      // (a thing's part of the house again once it's been still for this many pictures)
 const SH = { still: [], moving: [], kept: null, sig: NaN, was: new WeakMap(), n: 0 }, NONE = [];
@@ -433,6 +434,16 @@ function whereIs(o) {
   if (o.isInstancedMesh) h += o.instanceMatrix.version * 7.7 + o.count * 0.53;
   if (o.isBatchedMesh) h += (o._matricesTexture ? o._matricesTexture.version : 0) * 7.7 + (o._visibilityChanged ? ++SH.n : 0);
   return h;
+}
+const KEEP_UP_TO = 1024;
+// (a bigger map: just whether anything at all has moved)
+function shadowSig(scene) {
+  let h = 0, n = 0;
+  scene.traverseVisible((o) => { if (!o.castShadow || !(o.isMesh || o.isPoints || o.isLine)) return; n++; const e = o.matrixWorld.elements;
+    h += e[0] * 1.3 + e[1] * 1.7 + e[2] * 2.3 + e[5] * 2.9 + e[9] * 3.1 + e[12] * 3.7 + e[13] * 4.1 + e[14] * 4.7 + n * 1e-3;
+    if (o.isSkinnedMesh && o.skeleton) { const b = o.skeleton.bones; for (let i = 0; i < b.length; i++) { const m = b[i].matrixWorld.elements; h += m[0] * 0.7 + m[4] * 1.1 + m[9] * 1.9 + m[12] * 2.3 + m[13] * 2.7 + m[14] * 3.3; } }
+    if (o.morphTargetInfluences) for (const v of o.morphTargetInfluences) h += v * 5.3; });
+  return h + n * 1e6;
 }
 // everything that casts a shadow, sorted into what's still and what's moving. Gives back a number for each lot
 function sortCasters(scene, light) {
@@ -458,21 +469,25 @@ function copySurface(renderer, from, to) {
   st.setScissorTest(false); st.bindFramebuffer(gl.READ_FRAMEBUFFER, P.get(from).__webglFramebuffer); st.bindFramebuffer(gl.DRAW_FRAMEBUFFER, P.get(to).__webglFramebuffer);
   gl.blitFramebuffer(0, 0, from.width, from.height, 0, 0, to.width, to.height, gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT, gl.NEAREST); st.bindFramebuffer(gl.READ_FRAMEBUFFER, null);
 }
+// the lighter copies stand in just for this drawing (the frame's own drawing has already taken the full models)
+function lighter() { _sm.length = 0;
+  for (const rag of RAGS) { const m = rag.mesh, q = rag.qlod; if (m && q && q.shadow && m.geometry === q.base && m.castShadow) { _sm.push(m); m.geometry = q.shadow; } }
+  SHADOW_SWAPS += _sm.length; }
+function fuller() { for (const m of _sm) m.geometry = m.userData.rag.qlod.base; }
 function wrapShadows(renderer, scene) {
   const sm = renderer && renderer.shadowMap; if (!sm || sm.__xmWrapped) return; sm.__xmWrapped = true;
   const base = sm.render;
   sm.render = function (lights, sc, cam) {
     if (!sm.enabled || !lights || !lights.length) return base.call(this, lights, sc, cam);
     if (SH.off || lights.length > 1 || !lights[0].isDirectionalLight || !lights[0].shadow) return base.call(this, lights, sc, cam);      // (only ever the sun here)
-    const sun = lights[0], P = renderer.properties, [hs, hm] = sortCasters(sc, sun), map = sun.shadow.map, K = SH.kept;
+    const sun = lights[0], P = renderer.properties, map = sun.shadow.map, K = SH.kept;
+    if (sun.shadow.mapSize.x > KEEP_UP_TO) { const sig = shadowSig(sc); if (map && sig === SHADOW_SIG) { SHADOW_SKIPS++; return; } SHADOW_SIG = sig; SHADOW_DRAWS++; if (K) { K.dispose(); SH.kept = null; SH.sig = NaN; }
+      lighter(); try { return base.call(this, lights, sc, cam); } finally { fuller(); } }
+    const [hs, hm] = sortCasters(sc, sun);
     const ready = map && K && K.width === map.width && K.height === map.height && P.get(K).__webglFramebuffer && P.get(map).__webglFramebuffer, sig = hs + hm * 1.618;
     if (ready && hs === SH.sig && sig === SHADOW_SIG) { SHADOW_SKIPS++; return; }
     SHADOW_SIG = sig; SHADOW_DRAWS++;
-    // the lighter copies stand in just for this drawing (the frame's own drawing has already taken the full models)
-    _sm.length = 0;
-    for (const rag of RAGS) { const m = rag.mesh, q = rag.qlod; if (m && q && q.shadow && m.geometry === q.base && m.castShadow) { _sm.push(m); m.geometry = q.shadow; } }
-    SHADOW_SWAPS += _sm.length;
-    try {
+    lighter(); try {
       if (!ready || hs !== SH.sig) {      // (the first time, or something in the house has moved: the house's part again)
         SHADOW_HOUSE++; drawCasters(this, base, lights, cam, renderer, SH.still, false); const m = sun.shadow.map;
         if (!SH.kept || SH.kept.width !== m.width || SH.kept.height !== m.height) { if (SH.kept) SH.kept.dispose(); SH.kept = new THREE.WebGLRenderTarget(m.width, m.height, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); }
@@ -481,7 +496,7 @@ function wrapShadows(renderer, scene) {
       } else copySurface(renderer, K, map);
       if (SH.moving.length) drawCasters(this, base, lights, cam, renderer, SH.moving, true);
       else renderer.setRenderTarget(renderer.getRenderTarget(), renderer.getActiveCubeFace(), renderer.getActiveMipmapLevel());
-    } finally { for (const m of _sm) m.geometry = m.userData.rag.qlod.base; }
+    } finally { fuller(); }
   };
 }
 const SHADES = new Map();
