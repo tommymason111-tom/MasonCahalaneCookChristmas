@@ -85,7 +85,7 @@ export function bothEyesAtOnce(renderer) {
   const end = () => { if (two) { two.cameras = eyes; two = eyes = null; } mat = walls = here = null; };
   const render = renderer.render;
   renderer.render = function (scene, camera) {
-    if (!S.on || two || !renderer.xr.enabled || !renderer.xr.isPresenting || !scene.isScene) return render.call(renderer, scene, camera);
+    if (!S.on || two || !scene.isScene || (camera !== pair && (!renderer.xr.enabled || !renderer.xr.isPresenting))) return render.call(renderer, scene, camera);
     gotIt();
     // (begun once three.js has worked out where the eyes are and the picture's been got ready, and before it draws)
     const before = scene.onBeforeRender; S.last = false; if (waiting.size) buildNew(scene, camera);
@@ -93,6 +93,17 @@ export function bothEyesAtOnce(renderer) {
     scene.onBeforeRender = function (r, s, cam, t) { before.call(this, r, s, cam, t); begin(cam); };
     try { render.call(renderer, scene, camera); } finally { scene.onBeforeRender = before; end(); }
   };
+  // (a picture for both eyes that nobody sees, into the little one off to the side (64 x 64), so the browser's as quick at drawing the
+  //  house for the headset as it'll ever be by the time the door opens)
+  let pair = null;
+  S.through = (scene, cam) => { if (!pair) { pair = new THREE.ArrayCamera([0, 1].map(k => { const c = new THREE.PerspectiveCamera(); c.matrixAutoUpdate = c.matrixWorldAutoUpdate = false; c.viewport = new THREE.Vector4(k * 32, 0, 32, 64); return c; })); pair.matrixAutoUpdate = pair.matrixWorldAutoUpdate = false; }
+    cam.updateMatrixWorld(); [pair, ...pair.cameras].forEach((c, k) => { c.near = cam.near; c.far = cam.far; c.layers.mask = cam.layers.mask; c.projectionMatrix.copy(cam.projectionMatrix); c.projectionMatrixInverse.copy(cam.projectionMatrixInverse); c.matrixWorld.copy(cam.matrixWorld); if (k) c.matrixWorld.multiply(_m.makeTranslation(k === 1 ? -0.032 : 0.032, 0, 0)); c.matrix.copy(c.matrixWorld); c.matrix.decompose(c.position, c.quaternion, c.scale); c.matrixWorldInverse.copy(c.matrixWorld).invert(); });
+    renderer.render(scene, pair); };
+  // (which walls hide what, looked at from a spot before anybody's stood there: main.js, rehearse. The first picture from anywhere has the
+  //  size of everything in the house to work out, and it's all new to the browser: so that's done by the time you're in)
+  S.ahead = (scene, cam) => { const w = scene.userData.walls; if (S.hide === false || !w || !w.done || !w.on || two) return; cam.updateMatrixWorld();
+    for (const e of eye) { e.proj.copy(cam.projectionMatrix); e.view.copy(cam.matrixWorldInverse); e.at.setFromMatrixPosition(cam.matrixWorld); } w.begin(eye, cam.near, scene);
+    scene.traverseVisible(o => { const m = o.material; if (!m || !o.geometry) return; if (Array.isArray(m)) for (const x of m) w.hides(o, x); else w.hides(o, m); }); };
   S.late = () => ({ sofar: late, waiting: waiting.size, missed: missed.splice(0) });      // (for the tests and the readout: what's been held back)
   return S;
 }
