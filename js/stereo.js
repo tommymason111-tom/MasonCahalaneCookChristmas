@@ -23,7 +23,7 @@ export function bothEyesAtOnce(renderer) {
   let two = null, eyes = null, same = true, cur = 0, mat = null, thing = null;
 
   // is this one that looks at where the eye is?
-  const shiny = (m) => m.isMeshPhongMaterial || m.isMeshStandardMaterial || m.isShaderMaterial || m.isMeshMatcapMaterial || m.isMeshToonMaterial || !!m.envMap;
+  const shiny = (m) => m.isMeshPhongMaterial || m.isMeshStandardMaterial || m.isShaderMaterial || m.isMeshMatcapMaterial || m.isMeshToonMaterial || !!m.envMap || !!m.userData.eyeOwn;      // (eyeOwn: matt, but its shader moves points along the way the eye's looking: the family, legs.js underMarks)
   // (the sky goes along with whichever eye's looking, so it's never any nearer: userData.withEye)
   const withEye = (o) => o.userData.withEye || (o.parent && o.parent.userData.withEye);
   function look(k, U, own) {

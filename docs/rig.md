@@ -74,6 +74,8 @@ Kinds `swing` and `twist`. Each takes part of the turn about the limb's own line
 
 ### Fingers and thumbs
 
+(Since 2.48.40 the family's fingers are marked by hand-checked data, `js/xmas/fingermarks.js`, and what follows is only for a model without marks. Sophie's skirt is part of her model again, on the hem chains, not the cloth of `js/skirt.js`: see `tools/legs.md`.)
+
 The hands are re-cut from each scan's own shape (`js/segment.js` `handCut`). The hand is laid flat on the palm's plane at a millimetre a pixel and measured outward from the middle of the palm. Each finger and the thumb stays a piece of its own back down to the web where it meets the next (a merge tree), so the cut follows the real gaps between the fingers. Each finger gets its own line, its knuckle (a quarter of its length back into the hand from the web) and two further joints (at 47% and 76% from the knuckle to the tip). The thumb's three joints are its root by the wrist, the joint at the web and the one between.
 
 On a re-cut hand, ragdoll.js's bones per hand are (in `extraBones` order after `handL/R`):
@@ -217,3 +219,4 @@ Sophie (family.js `cloth: {}`) wears a tight black floor-length dress with a sli
 
 - **Coat tails, cardigan hems and sleeve cuffs:** not attempted. In these scans the cloth is one surface with the body or the sleeve. A chain would first need the cloth cut free and the body under it filled in, as was done for Charli's arms (`armSeparate`).
 - **Hair:** not attempted. Charli's long hair lies against the back of her dress and is joined to it in the scan. Freeing it needs the hair cut away and the back under it rebuilt, because the scan never saw that part.
+- After refineSkin, `naturalShoulders` (js/shoulders.js) gives the skin round each shoulder its own weights on the chest, clavicle, shoulder1..3 and uArmRoll, a slightly different resting place, and light to match, from a grid worked out by tools/shoulders.py. So `geo.attributes.position` there is no longer exactly the scan's. Hair and anything else that goes with the head is left alone.
