@@ -1,8 +1,8 @@
 // Food & veg: low-poly merged meshes + a tiny custom physics engine
 // (sphere vs. room/furniture boxes). No physics library needed.
 import * as THREE from 'three';
-import { sweep, sweepFloor } from './sweep.js';
-const _sw = {};
+import { sweep, sweepFloor, ontoTop, over } from './sweep.js';
+const _sw = {}, _t = new THREE.Vector3();
 import { FOODS, TUNING, pickJunk } from './config.js';
 import { part, merge, vcLambert, cyl, sph, box } from './geo.js';
 import { sameFor } from './perf.js';
@@ -742,9 +742,10 @@ export class ItemManager {
         if (Math.abs(it.settleTo[0] - r.x) + Math.abs(it.settleTo[1] - r.z) < 0.002) { r.x = it.settleTo[0]; r.z = it.settleTo[1]; it.settleTo = null; it.netSent = false; } } }      // (multiplayer: send where it ended up)
       if (it.spawnScale < 1) { it.spawnScale = Math.min(1, it.spawnScale + dt * 4); it.obj.scale.setScalar(easeOutBack(it.spawnScale) * (0.55 + 0.45 * it.eatFraction)); }
       else if (it.obj.scale.x < 0.05 && !it.heldBy) it.obj.scale.setScalar(0.55 + 0.45 * it.eatFraction);      // (put out full-size straight away, e.g. the glasses behind the bar: they were left tiny, so invisible)
-      if (it.heldBy) { it.resting = false; it.restTime = 0; continue; }
+      if (it.heldBy) { it.resting = false; it.restTime = 0; it.top = null; it.free = false; it.stuckT = 0; continue; }
       if ((it.netMirror && !it.ownedHere) || it.remoteOwner) continue;      // (multiplayer: whoever owns it moves it: the host, or whoever grabbed it last)
       if (it.resting) {
+        if (it.top && it.top.guess && this.room.floorSeen) { it.resting = false; it.top = null; it.vel.set(0, 0, 0); continue; }      // (it came down before the house's shapes were known: looked at again now they are)
         it.restTime += dt;
         if ((it.def.veg || it.empty || it.temp) && it.restTime > 6 && !it.shelf) this.remove(it);
         continue;
@@ -756,7 +757,10 @@ export class ItemManager {
       if (it.vel.lengthSq() > 18 * 18) it.vel.setLength(18);      // (nothing leaves a hand faster than this)
       it.pos.addScaledVector(it.vel, dt);
       // never through a wall: the whole move is tested, and a hit bounces off the face it met (sweep.js)
-      if (!it.def.dart && sweep(this.room, it.prev, it.pos, it.radius * 0.9, _sw)) { it.pos.copy(_sw.p); const vn = it.vel.dot(_sw.n); if (vn < 0) it.vel.addScaledVector(_sw.n, -vn * (1 + (it.feel.bounce || 0.25))).multiplyScalar(0.6); }
+      // (what it comes down on up there is what's drawn, not the box: ontoTop. it.free: it had got stuck on nothing, so it drops to the floor)
+      if (it.top && !over(it.top, it.pos, it.radius + 0.1)) it.top = null;
+      if (!it.def.dart && !it.free && sweep(this.room, it.prev, it.pos, it.radius * 0.9, _sw, false, null, it.top && it.top.b)) { it.pos.copy(_sw.p); if (_sw.n.y > 0.7 && _sw.b.wall) it.top = ontoTop(this.room, _sw, it.vel, it.radius); else { const vn = it.vel.dot(_sw.n); if (vn < 0) it.vel.addScaledVector(_sw.n, -vn * (1 + (it.feel.bounce || 0.25))).multiplyScalar(0.6); } }
+      const top = it.top && it.top.y > -1e8 ? it.top : null, floor = top ? (x, z) => { const f = this.floor(x, z); if (!over(top, _t.set(x, 0, z), 0.02)) return f; const s = this.room.drawnOn ? this.room.drawnOn(x, z, top.y + 0.04, 0.3) : null; return Math.max(f, s == null ? top.y : s); } : this.floor;
       if (it.def.dart) {           // darts fly point first, and can stick in the board
         if (it.vel.lengthSq() > 1) it.obj.quaternion.setFromUnitVectors(_c.set(0, 0, -1), _v.copy(it.vel).normalize());
         if (this.room.dartboard && this.room.dartboard.hitTest(it)) continue;
@@ -775,11 +779,11 @@ export class ItemManager {
       // room shell
       // (the floor you see (floortop.js), under its own lowest point (a bottle on its end, a baguette on its side), whatever height it is
       //  there: Nan's new home stands 65 cm up, and with only the ground at 0 to land on everything fell straight through its floor)
-      let onTop = false; if (!it.reach) it.reach = outer(it).reach * (it.sizeK || 1) * 1.2 + r; const oy = Math.max(this.floor(it.pos.x, it.pos.z), this.floor(it.prev.x, it.prev.z));
-      if (it.pos.y - it.reach < oy + 0.04) { const H = Math.max(r, -lowest(it)), how = sweepFloor(this.floor, it.prev, it.pos, H, _sf); let land = how === 1;
+      let onTop = false; if (!it.reach) it.reach = outer(it).reach * (it.sizeK || 1) * 1.2 + r; const oy = Math.max(floor(it.pos.x, it.pos.z), floor(it.prev.x, it.prev.z));
+      if (it.pos.y - it.reach < oy + 0.04) { const H = Math.max(r, -lowest(it)), how = sweepFloor(floor, it.prev, it.pos, H, _sf); let land = how === 1;
         if (how) it.pos.copy(_sf.p); if (how === 2) { const vn = it.vel.dot(_sf.n); if (vn < 0) { impact = Math.max(impact, -vn); it.vel.addScaledVector(_sf.n, -vn * (1 + fe.bounce)).multiplyScalar(0.6); } hit = true; }
-        const s = sunk(it, this.floor); if (s > 0) { it.pos.y += s; land = true; }      // (one end of it on a rug, or a mat)
-        if (land) { const vy = -it.vel.y; impact = Math.max(impact, vy); it.vel.y = vy > 0.5 ? vy * fe.bounce : 0; groundRub(it, fe, vy, dt); hit = true; onTop = true; it.landY = this.floor(it.pos.x, it.pos.z) + r; } }
+        const s = sunk(it, floor); if (s > 0) { it.pos.y += s; land = true; }      // (one end of it on a rug, or a mat)
+        if (land) { const vy = -it.vel.y; impact = Math.max(impact, vy); it.vel.y = vy > 0.5 ? vy * fe.bounce : 0; groundRub(it, fe, vy, dt); hit = true; onTop = true; it.landY = floor(it.pos.x, it.pos.z) + r; it.free = false; } }
       if (it.pos.y > b.y1 - r) { it.pos.y = b.y1 - r; it.vel.y = -Math.abs(it.vel.y) * 0.3; }
       if (it.pos.x < b.x0 + r) { impact = Math.max(impact, -it.vel.x); it.pos.x = b.x0 + r; it.vel.x = Math.abs(it.vel.x) * 0.35; }
       if (it.pos.x > b.x1 - r) { impact = Math.max(impact, it.vel.x); it.pos.x = b.x1 - r; it.vel.x = -Math.abs(it.vel.x) * 0.35; }
@@ -787,7 +791,7 @@ export class ItemManager {
       if (it.pos.z > b.z1 - r) { impact = Math.max(impact, it.vel.z); it.pos.z = b.z1 - r; it.vel.z = -Math.abs(it.vel.z) * 0.35; }
       // furniture
       const onFloor = onTop;
-      for (const c of this.room.colliders) {
+      if (!it.free) for (const c of this.room.colliders) {
         _c.copy(it.pos).clamp(c.min, c.max);
         _v.subVectors(it.pos, _c);
         const d2 = _v.lengthSq();
@@ -804,8 +808,15 @@ export class ItemManager {
       if (onTop) {
         if (fe.roll) { const rr = Math.max(0.02, r); it.spin.set(it.vel.z / rr, it.spin.y * 0.9, -it.vel.x / rr); }      // (fruit rolls the way it's going)
         else it.spin.multiplyScalar(0.9);
-        if (it.vel.lengthSq() < 0.02) { it.resting = true; it.vel.set(0, 0, 0); if (onFloor && it.landY < it.pos.y) it.pos.y = it.landY; settle(it); }
+        if (it.vel.lengthSq() < 0.02 && !onFloor && it.pos.y - oy > 2 && this.room.drawnOn && this.room.drawnOn(it.pos.x, it.pos.z, it.pos.y, r + 0.06) === -Infinity) it.free = true;      // (up on the top of the house's walls and ceilings, which nobody's drawn)
+        else if (it.vel.lengthSq() < 0.02) { it.resting = true; it.vel.set(0, 0, 0); if (onFloor && it.landY < it.pos.y) it.pos.y = it.landY; settle(it); }
       }
+      // whatever it is that's holding it up: a thing that hasn't gone 5 cm in most of a second without coming to rest isn't on anything
+      // you'd believe in. On something drawn: it lies there. If not, down it goes
+      if (it.resting) it.stuckT = 0; else if (!it.stuckP || it.stuckP.distanceToSquared(it.pos) > 0.0025) { (it.stuckP || (it.stuckP = new THREE.Vector3())).copy(it.pos); it.stuckT = 0; }
+      else if ((it.stuckT = (it.stuckT || 0) + dt) > 0.7 && !it.def.dart) { it.stuckT = 0; const s = this.room.drawnOn ? this.room.drawnOn(it.pos.x, it.pos.z, it.pos.y, r + 0.06) : null;
+        const on = s != null && s > -1e8, P = it.pos;
+        if (on && P.y - s < r + 0.012) { it.resting = true; it.vel.set(0, 0, 0); it.spin.set(0, 0, 0); settle(it); } else { it.free = true; it.vel.set(0, 0, 0); it.top = on ? { b: { x0: P.x - 0.3, x1: P.x + 0.3, z0: P.z - 0.3, z1: P.z + 0.3, y1: s }, y: s } : null; } }      // (and all the way down on to it, not left a few centimetres up)
     }
   }
 }

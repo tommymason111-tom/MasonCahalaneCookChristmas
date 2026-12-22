@@ -396,7 +396,7 @@ export class Player {
         o.quaternion.copy(h.quat).multiply(h.offQuat);
       } else {            // controller: it sits in the fist, fingers closed round it
         h.grip.matrixWorld.decompose(h.pos, h.quat, _s);
-        const ht = holdTransform(it.type, h.handedness === 'left' ? 'left' : 'right');
+        const ht = holdTransform(it.type, h.handedness === 'left' ? 'left' : 'right', true);
         o.position.copy(ht.p).multiplyScalar(_s.x).applyQuaternion(h.quat).add(h.pos);
         o.quaternion.copy(h.quat).multiply(ht.q);
       }

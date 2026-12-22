@@ -5,7 +5,7 @@
 // of its own (gravity, the floor, the tops of furniture, bouncing off walls) until it settles again.
 // A picture can be looked at close up: LOOK brings it up in front of you, drag to turn it, LOOK again to lower it.
 import * as THREE from 'three';
-import { sweep, sweepFloor } from '../sweep.js';
+import { sweep, sweepFloor, ontoTop, over } from '../sweep.js';
 import { gripFor, shapeOf, frameQ, solidBox } from './grips.js';
 import { hitWord, showHit } from './hitwords.js';
 const AXV = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)], ZP = new THREE.Vector3(0, 0, 1), YP = new THREE.Vector3(0, 1, 0);
@@ -203,9 +203,11 @@ export class Loose {
   }
   // the ground under a falling prop: the floor you see (floortop.js), or the top of whatever furniture it's over
   groundAt(x, z, y) {
-    const r = this.g.room; let gy = this.floor(x, z);
-    for (const b of r.blockers || []) if (x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1 && b.y1 != null && b.y1 < y + 0.05 && b.y1 > gy && b.y1 < 2.2) gy = b.y1;
-    return gy;
+    const r = this.g.room, f = this.floor(x, z); let gy = f, on = false;
+    for (const b of r.blockers || []) if (x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1 && b.y1 != null && b.y1 > f + 0.03) { on = true; if (b.y1 < y + 0.05 && b.y1 > gy && b.y1 < 2.2) gy = b.y1; }
+    if (!on) for (const c of r.colliders || []) if (x > c.min.x && x < c.max.x && z > c.min.z && z < c.max.z && c.max.y > f + 0.03) { on = true; break; }
+    // (on the furniture: what's drawn there, not the rough box round it, which stood well clear of some of it, so things lay on thin air)
+    const s = on && r.drawnOn ? r.drawnOn(x, z, y + 0.05, Math.max(0.1, y + 0.05 - f)) : null; this.guess = on && s == null; return s == null ? gy : Math.max(f, s);
   }
   // the floor under it all: under its middle, or its sides where a rug or a mat there is a little higher
   floorBy(e, x, z) { const F = this.floor, f = F(x, z), w = Math.min(0.3, 0.45 * e.size); let m = f; for (let k = 0; k < 4; k++) { const v = F(x + (k === 0 ? w : k === 1 ? -w : 0), z + (k === 2 ? w : k === 3 ? -w : 0)); if (v > m && v < f + 0.035) m = v; } return m; }
@@ -214,7 +216,7 @@ export class Loose {
   // once the floor you see is known (solid.js has been through the house): anything stood on the bare boards, so sunk up to a couple
   // of centimetres into the carpet or the rug that's drawn over them, comes up on top of it. Where nobody's touched it yet, its copy in the batch too
   keepUp() {
-    const r = this.g.room; if (this.seen === r.floorSeen || !r.floorSeen) return; this.seen = r.floorSeen;
+    const r = this.g.room; if (this.seen === r.floorSeen || !r.floorSeen) return; this.seen = r.floorSeen; for (const e of this.list) if (e.guess) { e.guess = false; if (e !== this.held && !e.heldBy && !e.vel) { e.vel = new THREE.Vector3(); this.flying.add(e); } }
     for (const e of this.list) { if (e === this.held || e.heldBy || this.flying.has(e) || !e.halfY) continue; this.centreOf(e, _v); const lo = _v.y - e.halfY, up = this.floorBy(e, _v.x, _v.z) - lo; if (up < 0.002 || up > 0.032) continue;
       const P = e.mesh.parent; if (P && P !== this.g.scene) { P.updateWorldMatrix(true, false); _w.set(0, up, 0).applyQuaternion(P.getWorldQuaternion(_q).invert()).divide(P.getWorldScale(_a)); e.mesh.position.add(_w); if (e.homePose) e.homePose.pos.add(_w); } else { e.mesh.position.y += up; if (e.homePose) e.homePose.pos.y += up; }
       e.mesh.updateMatrixWorld(true); e.home && (e.home.y += up); for (const p of e.parts || []) p.bm.setMatrixAt(p.id, p.o.matrixWorld); }
@@ -256,9 +258,11 @@ export class Loose {
       const c = this.centreOf(f, _fc);
       f.vel.y -= 9.8 * dt; if (f.vel.lengthSq() > 16 * 16) f.vel.setLength(16);
       // the whole move is tested against the walls and furniture (sweep.js): a hit bounces off, damped; never through
-      const c0 = _fc0.copy(c); _fs.copy(c); c.addScaledVector(f.vel, dt);
-      for (let k = 0; k < 3 && sweep(g.room, c0, c, Math.min(0.12, f.size * 0.35), _sw, true); k++) { const vn = f.vel.dot(_sw.n); if (vn < 0) f.vel.addScaledVector(_sw.n, -vn * (f.kind === 'soft' ? 1.1 : 1.35)).multiplyScalar(0.55);
+      const c0 = _fc0.copy(c); _fs.copy(c); c.addScaledVector(f.vel, dt); if (f.top && !over(f.top, c, 0.1)) f.top = null;
+      for (let k = 0; k < 3 && sweep(g.room, c0, c, Math.min(0.12, f.size * 0.35), _sw, true, null, f.top && f.top.b); k++) { if (_sw.n.y > 0.7 && _sw.b.wall) { f.top = ontoTop(g.room, _sw, f.vel, f.halfY || 0.1); continue; } const vn = f.vel.dot(_sw.n); if (vn < 0) f.vel.addScaledVector(_sw.n, -vn * (f.kind === 'soft' ? 1.1 : 1.35)).multiplyScalar(0.55);
         const rest = 1 - _sw.t; c0.copy(_sw.p); c.copy(_sw.p).addScaledVector(f.vel, dt * rest); if (!f.thud) { g.sfx('thud', c0, 0.35); f.thud = true; } }
+      // (the garden's edge: nothing goes off the end of the world)
+      const B = g.room.bounds, m = 0.15; if (B) { if (c.x < B.x0 + m) { c.x = B.x0 + m; f.vel.x = Math.abs(f.vel.x) * 0.35; } if (c.x > B.x1 - m) { c.x = B.x1 - m; f.vel.x = -Math.abs(f.vel.x) * 0.35; } if (c.z < B.z0 + m) { c.z = B.z0 + m; f.vel.z = Math.abs(f.vel.z) * 0.35; } if (c.z > B.z1 - m) { c.z = B.z1 - m; f.vel.z = -Math.abs(f.vel.z) * 0.35; } }
       // it hits someone: a flinch and a word for something light, knocked flat by something heavy or fast (character.js hitBy)
       const spd = f.vel.length();
       if (spd > 2.2) for (const who of g.cast) { if (f.hit && f.hit.has(who)) continue; const part = who.partAt(c, Math.min(0.3, f.size * 0.5) + 0.04); if (!part) continue;
@@ -273,13 +277,13 @@ export class Loose {
       //  the floor, it comes up on top)
       const hy = this.below(f, q), how = sweepFloor(this.floor, _fs, c, hy, _sf);
       if (how) { c.copy(_sf.p); if (how === 2) { const vn = f.vel.dot(_sf.n); if (vn < 0) f.vel.addScaledVector(_sf.n, -vn * 1.35).multiplyScalar(0.55); } }
-      const gy = Math.max(this.groundAt(c.x, c.z, c.y - hy), how === 1 ? this.floorBy(f, c.x, c.z) : -1e9);
+      const gy = Math.max(this.groundAt(c.x, c.z, Math.max(c.y, _fs.y) - hy), how === 1 ? this.floorBy(f, c.x, c.z) : -1e9);
       if (how === 1 || c.y - hy <= gy) {
         c.y = gy + hy; const soft = f.kind === 'soft';
         if (Math.abs(f.vel.y) > 1.6 && !soft) { f.vel.y = -f.vel.y * 0.25; f.vel.x *= 0.5; f.vel.z *= 0.5; if (!f.thud) { g.sfx('thud', c, 0.4); f.thud = true; } }
         else { // settled: back the way up it was, turned to where it ended up
           _e.setFromQuaternion(q, 'YXZ'); const yaw = _e.y; _e.setFromQuaternion(f.restQ, 'YXZ');
-          q.setFromEuler(_e.set(_e.x, yaw, _e.z, 'YXZ')); f.vel = null; f.spin = null; f.thud = false; this.flying.delete(f);
+          q.setFromEuler(_e.set(_e.x, yaw, _e.z, 'YXZ')); f.vel = null; f.spin = null; f.thud = false; f.top = null; f.guess = this.guess; this.flying.delete(f);
           f.mesh.quaternion.copy(q); f.mesh.updateMatrixWorld(true); solidBox(f.mesh, _b); f.halfY = (_b.max.y - _b.min.y) / 2; c.y = gy + f.halfY; f.hit = null;
           this.place(f, c, q); this.onSettle && this.onSettle(f, yaw - (f.homeYaw || 0)); continue; }
       }

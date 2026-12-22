@@ -1037,11 +1037,10 @@ export async function buildSandyBay(scene, sel = {}) {
       note("TOMMY: NO 'SYNERGY' AT THE DINNER TABLE", 0.34, 0.12, fx, 1.05, fzm + 0.24, R2, '#ffe6f0', '#6a1a4a', 30);
       note('PAUL: YOU CAN ARGUE WITH THE GRAVY AFTER DINNER. NOT BEFORE.', 0.36, 0.15, fx, 0.8, fzm + 0.244, R2, '#e8ffe0', '#1a5a1a', 30);
       note('CHARLI: YES, YOU LITERALLY SAID THAT', 0.34, 0.12, fx, 0.55, fzm + 0.24, R2, '#fff', '#8a1aa0', 30);
-      for (const [dz, y, c] of [[0.35, 1.75, 0xc8102e], [-0.35, 1.5, 0x1e88e5], [0.35, 1.2, 0xffd84a], [-0.35, 0.95, 0x4caf50], [0.35, 0.7, 0xff7a00]]) k.box(0.02, 0.05, 0.05, fx + 0.005, y, fzm + dz, c);
-      for (const [dz, y, c] of [[0.35, 1.75, 0xc8102e], [0.15, 1.5, 0x1e88e5], [0.35, 1.2, 0xffd84a], [0.15, 0.95, 0x4caf50], [0.35, 0.7, 0xff7a00]]) k.box(0.02, 0.05, 0.05, fx + 0.005, y, fzm + dz, c);
       k.box(0.008, 0.11, 0.16, fx + 0.002, 0.42, fzm + 0.24, 0x7aa0c8); }));
     await step();
     FRIDGE = { x: fx + 0.35, z: fzm };
+    // (no loose magnets on this door: some were over the freezer's half, and hung in the air when this one opened)
     // (its front: the two doors' faces, facing +x; magnets put on it should ride on the doors: doors[0] the freezer's, doors[1] the fridge's)
     AN.fridgeFront = aP({ x: LX + FD2 + 0.03, cx: LX + FD2 + 0.03, cy: FH / 2, cz: fzm, z0: fz0, z1: fz1, y0: 0.08, y1: FH - 0.04, w: fz1 - fz0, h: FH - 0.12, nx: 1, nz: 0, ux: 0, uz: 1, doors: frD.filter(Boolean).map(d => d.group) });
     F.downlight(k, (XC0 + XC1) / 2, IH, LAR.z1 + 0.6); F.downlight(k, (XC0 + XC1) / 2, IH, FRZ0 + 0.45);

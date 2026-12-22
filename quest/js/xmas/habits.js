@@ -614,7 +614,7 @@ export class Habits {
     const h = c.habit; if (!h) return;
     const r = c.rag, u = (t - h.t0) / h.dur;
     // walking off, knocked over, grabbed, flung, a game taking them: it's over (a cuddle puts Teddy down first)
-    if (u >= 1 || c.down || r.mode !== 'anim' || (c.state !== 'idle' && c.state !== 'enter') || (c.gait && c.gait.nf > 0)) { this.stop(c); return; }
+    if (u >= 1 || c.down || r.mode !== 'anim' || (c.state !== 'idle' && c.state !== 'enter') || (c.gait && c.gait.nf > 0 && !h.d.hand)) { this.stop(c); return; }      // (d.hand: a hand held out to you, which stays out)
     const ramp = h.dur >= 1.6 ? 0.55 : 0.45, e0 = Math.max(0, Math.min(1, u * h.dur / ramp, (1 - u) * h.dur / ramp)), e = c.motion ? smA(0, 1, e0) : e0; BD = h.dur;      // (eased in and out over ~0.45 s: with the live layer, an S-curve with a wind-up and a settle)
     if (c.speakT > 0 && !h.keep) { /* talking: their hands go with the talking (talkPose runs after this) */ }
     h.d.pose(c, r, u, c.motion ? e : Math.max(0, e), t, h, this);

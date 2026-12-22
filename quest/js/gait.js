@@ -247,7 +247,7 @@ export class Gait {
       // NEAR FALLS: every so often (walking or stood) a big stumble: the body pitches over to one side, the arms windmill,
       // a staggered catch-step or two, and he's back. He never goes over on his own
       this.nfT = (this.nfT ?? 8 + Math.random() * 10) - dt;
-      const holding = c.habit && (c.habit.prop || c.habit.d.prop || c.habit.d.prop2);      // (never with something in his hand: a cuppa, a chocolate. It waits till he's put it down)
+      const holding = c.habit && (c.habit.prop || c.habit.d.prop || c.habit.d.prop2 || c.habit.d.hand);      // (never with something in his hand: a cuppa, a chocolate. It waits till he's put it down)
       if (this.nfT <= 0 && holding) this.nfT = 2 + Math.random() * 4;      // (and not the moment it's down either)
       if (this.nfT <= 0 && !this.nf && !holding && r.mode === 'anim' && !c.seated && !c.down && c.state !== 'act') { this.nfT = 12 + Math.random() * 16; this.nf = 1e-3; this.nfSide = Math.random() < 0.5 ? -1 : 1; this.lurchV = (this.lurchV || 0) + this.nfSide * 13 * Math.min(1, wob); c.onNearFall && c.onNearFall(); }
       if (this.nf > 0) { this.nf += dt; if (this.nf >= 1.6 || c.seated || c.down || r.mode !== 'anim') this.nf = 0;
