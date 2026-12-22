@@ -42,17 +42,20 @@ export function glow(order = 9001, over = true) {
 export function fitGlow(m, w, h, z = 0.002, e = 0.032) { const k = w + ' ' + h + ' ' + e; m.position.set(0, 0, z); if (m.userData.k === k) return; m.userData.k = k; const p = m.geometry.attributes.position, c = e * 2.24, X = [-w / 2 - e, -w / 2 - e + c, w / 2 + e - c, w / 2 + e], Y = [h / 2 + e, h / 2 + e - c, -h / 2 - e + c, -h / 2 - e]; for (let i = 0; i < 16; i++) p.setXYZ(i, X[i & 3], Y[i >> 2], 0); p.needsUpdate = true; }
 
 // A CARD WITH BUTTONS ON. draw(g, W, H): what's printed on the card itself (in millimetres). buttons: [{ x, y, w, h (mm from its top
-// left), it: { name, icon, color, sub }, fn, isOn? }]: with isOn it's one of a few to choose from, and shows whether it's the one
+// left), it: { name, icon, color, sub }, fn, isOn?, paint?(g, W, H, on) }]: with isOn it's one of a few to choose from, and shows whether it's the one
 export class Panel {
   constructor({ w, h, draw, buttons, order = 9000, px = V.PX }) {
     this.root = new THREE.Group(); this.w = w; this.h = h; this.draw = draw; this.px = px; this.order = order; this.root.visible = false; this.hot = -1;
     this.tex = V.paint(w, h, (g, W, H) => this.print(g, W, H), px); this.card = sheet(this.tex, w, h, { order }); this.root.add(this.card);
     this.glow = glow(order + 1); this.root.add(this.glow);
-    this.things = buttons.map((b) => { const bw = b.w / 1000, bh = b.h / 1000, o = new THREE.Group(); o.position.set((b.x + b.w / 2) / 1000 - w / 2, h / 2 - (b.y + b.h / 2) / 1000, 0.004);
-      const face = (on) => { const m = sheet(V.paint(bw, bh, (g, W, H) => (b.isOn ? choice(g, W, H, b.it, on) : V.BOX.button(g, 0, 0, W, H, b.it, false)), px), bw, bh, { order: order + 2, r: Math.min(bh * 0.22, 0.012) }); o.add(m); return m; };
-      const no = face(false), yes = b.isOn ? face(true) : null; this.root.add(o); return { o, w: bw, h: bh, fn: b.fn, isOn: b.isOn, no, yes, pop: 0 }; });
-    this.root.traverse(quiet); this.marks();
+    this.things = buttons.map((b) => this.button(b)); this.root.traverse(quiet); this.marks();
   }
+  button(b) { const w = this.w, h = this.h, px = this.px, order = this.order, bw = b.w / 1000, bh = b.h / 1000, o = new THREE.Group(); o.position.set((b.x + b.w / 2) / 1000 - w / 2, h / 2 - (b.y + b.h / 2) / 1000, 0.004);
+      const face = (on) => { const m = sheet(V.paint(bw, bh, (g, W, H) => (b.paint ? b.paint(g, W, H, on) : b.isOn ? choice(g, W, H, b.it, on) : V.BOX.button(g, 0, 0, W, H, b.it, false)), px), bw, bh, { order: order + 2, r: Math.min(bh * 0.22, 0.012) }); o.add(m); return m; };
+      const no = face(false), yes = b.isOn ? face(true) : null; this.root.add(o); return { o, w: bw, h: bh, fn: b.fn, isOn: b.isOn, no, yes, pop: 0 };
+  }
+  // (one that isn't kept for good: its pictures and shapes let go of. The gold glow's picture is everybody's)
+  dispose() { this.root.removeFromParent(); this.root.traverse(o => { if (o.geometry) o.geometry.dispose(); const m = o.material; if (m) { if (m.map && m.map !== GL) m.map.dispose(); m.dispose(); } }); this.things = []; }
   print(g, W, H) { V.paper(g, W, H, { r: 12, inset: 10 }); this.draw(g, W, H); }
   repaint() { const c = this.tex.image, g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.scale(this.px / 1000, this.px / 1000); this.print(g, this.w * 1000, this.h * 1000); this.tex.needsUpdate = true; }
   marks() { for (const t of this.things) if (t.isOn) { const y = !!t.isOn(); t.yes.visible = y; t.no.visible = !y; } }

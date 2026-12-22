@@ -64,7 +64,7 @@ const PREFETCH = setTimeout(() => { for (const id of FAMILY_IDS) fetchModel(FAMI
 const AHEAD = /OculusBrowser|Quest/i.test(navigator.userAgent) && !!window.xmasSel;
 const PICK = await (AHEAD ? Promise.race([window.xmasMenu, new Promise(r => setTimeout(() => r({ ...window.xmasSel }), 60))]) : window.xmasMenu);      // { me, place, mode }
 clearTimeout(PREFETCH);
-const allowed = (p) => (p.me === 'joan' && p.mode === 'hangry' ? { ...p, mode: 'roam' } : p);      // (Nan can't feed herself. Well, she can. That's the problem.)
+const allowed = (p) => (p.me === 'joan' && p.mode === 'hangry' ? (p.test ? { ...p, me: 'tommy' } : { ...p, mode: 'roam' }) : p);      // (Nan can't feed herself. Well, she can. That's the problem. In the test room she's one of the people you're testing: you're Tommy)
 blackbox.begin([PICK.me, PICK.place, PICK.mode].join(' '));
 // LOADING TIMES: each step's start is marked (performance.mark 'xm:<step>'), so XM.loadTimes() says where the time went
 const PM = (n) => { try { performance.mark('xm:' + n); } catch (e) {} blackbox.step(n); };
@@ -123,7 +123,7 @@ if (/[?&]stats=/.test(location.search) || /\/quest\//.test(location.pathname) ||
 window.__app = APP_API;      // (for the tests: the page's own controls, whether there's a house yet or not)
 let againNow = () => {};      // (main.js's own way back, if the headset's can't be: chipLost() below)
 if (SMALL_DEVICE) { let gone = false; const again = () => { if (!gone || leaving || document.hidden || APP.mending) return; gone = false; let l = []; try { l = JSON.parse(sessionStorage.getItem('xm_lost') || '[]').filter(t => Date.now() - t < 3e5); l.push(Date.now()); sessionStorage.setItem('xm_lost', JSON.stringify(l)); } catch (e) {}
-    location.replace(location.pathname + (l.length > 2 ? '' : `?go=1&me=${encodeURIComponent(APP.pick.me)}&place=${encodeURIComponent(APP.pick.place)}&mode=${encodeURIComponent(APP.pick.mode)}`)); };
+    location.replace(location.pathname + (l.length > 2 ? '' : `?go=1&me=${encodeURIComponent(APP.pick.me)}&place=${encodeURIComponent(APP.pick.place)}&mode=${encodeURIComponent(APP.pick.mode)}${APP.pick.test ? '&test=1' : ''}`)); };
   againNow = () => { gone = true; again(); };
   renderer.domElement.addEventListener('webglcontextlost', () => { if (leaving) return; blackbox.step('graphics lost'); if (renderer.xr.isPresenting) { chipLost(); return; } gone = true; setTimeout(again, 600); }); document.addEventListener('visibilitychange', () => setTimeout(again, 300)); }
 const look = new Look(renderer), carols = new Carols(); try { if (localStorage.getItem('xm_music') === '0') carols.toggle(false); } catch (e) {}
@@ -271,7 +271,8 @@ const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _q = new THREE.Quatern
 const hud = new Hud({ me: ME, mode: SEL.mode, place: SEL.place, onPause: () => setPaused(!paused) });
 const G = { time: 0, over: false };
 const ctx = { head: player.head, fwd: player.fwd, player, items };
-const game = { touch: null, scene, camera, renderer, room, player, items, cast, who, words, crumbs, tint, hud, sfx, me: ME, modeId: SEL.mode, G, physics,
+const TRY = { often: 0 };      // (what's being tried out in the test room (testroom.js). often: how often people ask, over T.dzOften's timings; 0 nobody does by themselves. It goes with the house)
+const game = { get test() { return SEL.test ? TRY : null; }, touch: null, scene, camera, renderer, room, player, items, cast, who, words, crumbs, tint, hud, sfx, me: ME, modeId: SEL.mode, G, physics,
   say: (id, bank, pri) => { const c = who(id); return c ? c.say(bank, pri) : false; },
   over: (title, lines, info) => gameOver(title, lines, info), afterWarm: [], get jokes() { return CRACKER_JOKES; }, grabOrThrow: () => grabOrThrow() };
 // ---------------- seats: every seat in the house (sofas, chairs, stools, the deck sofa), and who's in them ----------------
@@ -617,8 +618,10 @@ function replay() { if (!mode || mode.dispose) { try { restartInPlace(); return;
 // BACK IN FROM THE MENU, no page load: the same person in the same house, the same game again, or the other one it's laid out for
 // (Nan's Hangry and Free Roam have the same house; Fling the Family has its own garden)
 const plays = (p) => p.me === ME && p.place === SEL.place && (p.mode === SEL.mode || (p.mode !== 'fling' && SEL.mode !== 'fling'));
-function playHere(m) { SEL.mode = game.modeId = m; replay(); if (player.flatMode) touch.show(true); else startFlat(); }
-function setPaused(on) { paused = on; if (on && player.reach) player.reach.hide(); document.body.classList.toggle('paused', on); hud.pause(on, { where: () => ({ hangry: "🍫 Nan's Hangry", fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode] + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, headBob: (v) => { if (v != null) { player.headBob = !!v; try { localStorage.setItem('xm_headbob', v ? '1' : '0'); } catch (e) {} } return player.headBob !== false; }, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
+function playHere(m) { SEL.test = false; SEL.mode = game.modeId = m; replay(); if (player.flatMode) touch.show(true); else startFlat(); }
+// (developer mode on a phone or computer: the test room's Nan's Hangry, begun where you're stood. Already in Nan's Hangry: that one does)
+function testHere() { if (SEL.mode === 'hangry') return true; if (SEL.mode === 'fling' || ME === 'joan') return false; if (mode && mode.dispose) mode.dispose(); SEL.test = true; SEL.mode = game.modeId = 'hangry'; mode = window.XM.mode = new Hangry(game); hud.setMode('hangry'); wantStart = false; startMode(); return true; }
+function setPaused(on) { paused = on; if (on && player.reach) player.reach.hide(); document.body.classList.toggle('paused', on); hud.pause(on, { where: () => (SEL.test ? '🧪 Test room' : ({ hangry: "🍫 Nan's Hangry", fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode]) + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, headBob: (v) => { if (v != null) { player.headBob = !!v; try { localStorage.setItem('xm_headbob', v ? '1' : '0'); } catch (e) {} } return player.headBob !== false; }, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
 function restartInPlace() {
   const t0 = performance.now();
   const xr = renderer.xr.isPresenting; if (mode) mode.dispose(); if (paused) setPaused(false);
@@ -729,13 +732,14 @@ async function ready() {
     await bringing; await getOn(() => true, SLICE); PM('left-done');
     // (which walls hide what's worked out here, before the door opens: occlude.js)
     if (stereo && stereo.hide !== false) { const w = scene.userData.walls || (scene.userData.walls = new Walls()); while (!w.done && !W.dead) { w.work(scene, Math.min(4, SLICE())); await step(); } } PM('walls');
+    if (SEL.test && APP.ui && APP.ui.made && APP.ui.W) try { const { TestRoom } = await import('./testroom.js'); if (!W.dead) await TestRoom.make(APP.ui, game); } catch (e) { console.warn('test room', e); }      // (its board: in with the rest, so it's drawn ahead too)
     await quality.readyShadows(step);
     await drawAside((fn) => into(aside, fn), () => 10, restChip); handsSeen((fn) => into(aside, fn)); PM('sent'); if (W.at) W.at(0.96);
     if (SEL.mode === 'hangry') openAhead(); readyAside(); await rehearse(aside); if (SEL.mode !== 'hangry') openAhead(); APP.rehearsed = true; PM('rehearsed'); } catch (e) { console.warn('ready', e); } finally { aside.dispose(); if (!renderer.xr.isPresenting) game.vr = null; }
 }
 // (the headset's cards: in the house before its shaders are built, so theirs are too)
 if (await Promise.race([APP.canVR(), sleep(1500)])) cardsNow();      // (painted a card at a time, behind the menus)
-if (APP.ui) { await Promise.race([APP.ui.here, sleep(4000)]); APP.ui.join({ scene, camera, player, room, setPaused, isPaused: () => paused, placing: () => !!W.place || held, hopTo: (x, z) => putAt({ x, z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }) }); }
+if (APP.ui) { await Promise.race([APP.ui.here, sleep(4000)]); APP.ui.join({ scene, camera, player, room, setPaused, isPaused: () => paused, replay: () => replay(), placing: () => !!W.place || held, hopTo: (x, z) => putAt({ x, z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }) }); }
 PM('warmup');
 await (async () => {
   let aside = null; const yieldF = async () => { if (hid()) return restChip(); await nextFrame(); await step(); }, long = () => (hid() ? (W.early ? 4 : 6) : W.early ? 8 : 30);
@@ -1020,11 +1024,11 @@ async function dispose() {
   Character.ALL.clear(); Character.sayGate = null; Character.hearers = null; Gait.eye = null; FLOOR.at = null; FLOOR.up = 0.02; window.__onSnd = null; look.rich = null;
   scene.onBeforeRender = () => {}; scene.clear(); tidy('stage', () => stage.clear());
 }
-return { replay, plays, playHere, takeMeBack, recentred, heightAgain, SEL, toast: (t, s) => hud.toast(t, s), scene, camera, player, frame, fit: fitCamera, startFlat, toVR, outOfVR, hold, peopleIn, ready, inAt, setPaused, isPaused: () => paused, dispose, W };
+return { replay, plays, playHere, testHere, takeMeBack, recentred, heightAgain, SEL, toast: (t, s) => hud.toast(t, s), scene, camera, player, frame, fit: fitCamera, startFlat, toVR, outOfVR, hold, peopleIn, ready, inAt, setPaused, isPaused: () => paused, dispose, W };
 }
 
 // ================================================================ THE PAGE AND THE HEADSET
-const addressOf = (p) => location.pathname + `?go=1&me=${encodeURIComponent(p.me)}&place=${encodeURIComponent(p.place)}&mode=${encodeURIComponent(p.mode)}`;
+const addressOf = (p) => location.pathname + `?go=1&me=${encodeURIComponent(p.me)}&place=${encodeURIComponent(p.place)}&mode=${encodeURIComponent(p.mode)}${p.test ? '&test=1' : ''}`;
 // (in the headset it's the cards in the hallway: nobody's put out of VR to choose. On a screen what-to-play comes up over the game,
 // at once: the game waits behind it, stopped and quiet. Out of developer mode, it's the page loaded again)
 function toMenu() {
@@ -1037,7 +1041,7 @@ function toMenu() {
 function shutMenu() { if (!APP.menu) return; APP.menu = false; window.xmasShut(); sleepAudio(false); if (APP.world) APP.world.hold(false); }
 function picked(p) {
   const w = APP.world; p = allowed(p); APP.menu = false; document.getElementById('ready-screen').hidden = true;
-  if (w && w.plays(p)) { sleepAudio(false); w.hold(false); APP.pick = p; blackbox.begin([p.me, p.place, p.mode].join(' ')); blackbox.step('playing'); document.body.classList.add('playing'); w.playHere(p.mode); return; }
+  if (w && w.plays(p) && !p.test) { sleepAudio(false); w.hold(false); APP.pick = p; blackbox.begin([p.me, p.place, p.mode].join(' ')); blackbox.step('playing'); document.body.classList.add('playing'); w.playHere(p.mode); return; }
   if (SMALL_DEVICE) { window.xmasLoading(); location.href = addressOf(p); return; }      // (a phone: by loading the page. Measured, the next house goes up before the browser has given all of the last one's memory back: about 300 to 500 MB more at the worst moment than from a fresh page, and iPhones close a page for that)
   switchTo(p);
 }
@@ -1082,7 +1086,7 @@ const hallNow = () => APP.wait || (APP.wait = new Waiting(renderer, comfortNow()
 function vrChoose(screen = 'house') {
   const w = APP.world; if (!w || APP.busy || !renderer.xr.isPresenting || waiting()) return; const was = { ...APP.pick }; w.outOfVR(); if (screen === 'who') APP.comfort.newPerson();
   hallNow().choose(screen, { pick: was, next: screen === 'who', back: () => { APP.wait.hide(); w.toVR(); },
-    done: (p) => { p = allowed(p); if (p.me !== was.me || p.place !== was.place || p.mode !== was.mode) { switchTo(p); return; } APP.wait.hide(); w.toVR(); w.replay(); } });      // (the very same again: it's all still there)
+    done: (p) => { p = allowed(p); if (p.me !== was.me || p.place !== was.place || p.mode !== was.mode || !p.test !== !was.test) { switchTo(p); return; } APP.wait.hide(); w.toVR(); w.replay(); } });      // (the very same again: it's all still there)
 }
 // (straight in from the title: the first house is being built behind the cards, for what's picked so far)
 function vrStart() {
@@ -1184,7 +1188,7 @@ async function chosen() {
     const hurry = () => { if (went && W.early) { W.early = false; if (waiting()) inHall(); else { setPace(null); window.__lp && window.__lp(W.p || 0); } } };
     if (went && waiting()) inHall(); else setPace(went ? null : frame, bit); const done = buildWorld(pick, W).then(w => { world = w; }, e => { wrong = e; });
     while (same(want(), pick) && !(went && (world || wrong))) { const n = news(); hurry(); await (world || wrong ? n : Promise.race([done, n])); }
-    hurry(); if (world && same(want(), pick)) return world;
+    hurry(); if (world && same(want(), pick)) { pick.test = !!want().test; return world; }      // (the test room's the same house as Nan's Hangry: whichever it's for)
     if (wrong && same(want(), pick) && ++failed > 1) throw wrong;      // (it went wrong by itself, twice: that's not a change of mind)
     if (wrong) console.warn('built ahead', wrong);
     W.dead = true; callOff(true); setPace(null); await done; callOff(false); if (world) await world.dispose();

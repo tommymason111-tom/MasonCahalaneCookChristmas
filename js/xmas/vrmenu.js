@@ -2,6 +2,8 @@
 // trigger. Start (how to play, play, comfort), who are you, which house, what shall we play; then a string of light bulbs that
 // comes on, and the living-room door opening, while the house is got ready. Nobody has to take the headset off for any of it.
 //   menus.open('start' | 'who' | 'house' | 'what', { pick, done(pick), back(), next })     next: only who's playing is asked
+// THE TEST ROOM's card (testroom.js) is a small one under the others, on the first screen and on what-to-play: only on the test page, or where
+// the developer code's been typed in (window.xmasTest: menu.js). It asks which house, and you're in: pick.test
 // Each picture painted once and kept. The next screens are painted a card at a time while you're looking at this one
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -52,9 +54,13 @@ class Screen {
     for (const [y, list] of rows) { const P = [new THREE.Vector3(-1.72, y + 0.13, -0.62)]; for (const [o, w, h] of list) for (const k of [-0.5, -0.36, 0.36, 0.5]) P.push(at(o, k * w * 0.99, (h ? h / 2 : 0) - 0.016 - (Math.abs(k) > 0.4 ? 0.003 : 0), 0.0075)); P.push(new THREE.Vector3(1.72, y + 0.13, -0.62)); const pg = PEG || (pegs([]), PEG); root.add(new THREE.Mesh(V.ribbonGeo(P, 0.024, new THREE.Vector3(0, 1, 0), 220), pg.r)); }
     { const im = pegs(peg), m = new THREE.Matrix4(); for (let i = 0; i < peg.length; i++) { im.getMatrixAt(i, m); im.setMatrixAt(i, m.premultiply(inv)); } root.add(im); }
     // back, underneath
-    const bw = 0.34, bh = 0.108, by = items.length > 5 ? 0.98 : items[0].kind === 'big' ? 0 : 1.07; if (by) { const [o, c] = hang(V.paint(bw, bh, (g, W, H) => V.BOX.button(g, 0, 0, W, H, { name: 'Back', icon: 'back', color: '#8a5a1a' }, false)), bw, bh, 0, by, R - 0.06, 0.2); this.back = { o: c, w: bw, h: bh, back: true, card: { o, c, w: bw, h: bh, pop: 0, seed: 0, still: true } }; this.things.push(this.back); }
+    const by = items.length > 5 ? 0.98 : items[0].kind === 'big' ? 0 : 1.07; if (by) this.small({ name: 'Back', icon: 'back', color: '#8a5a1a' }, 0.34, 0.108, 0, by, { back: true });
   }
-  show(me) { this.finish(); this.root.visible = true; this.t = 0; this.hot = -1; for (const K of this.cards) { const no = K.no && me === 'joan'; K.off = !!no; K.face.map = K.face.emissiveMap = no ? K.no : K.cool; } for (const t of this.things) t.off = !!(t.card && t.card.off); }
+  // a small one, off the ribbons
+  small(art, w, h, a, y, t) { const o = new THREE.Group(), c = V.cardMesh(V.paint(w, h, (g, W, H) => V.BOX.button(g, 0, 0, W, H, art, false)), w, h, { glow: 0.2 }); this.root.add(o); o.add(c); place(o, a, y, R - 0.06); const T = { o: c, w, h, card: { o, c, w, h, pop: 0, seed: 0, still: true }, ...t }; this.things.push(T); return T; }
+  // (the test room's: looked at each time the screen comes up, as the code may only just have been typed in)
+  tests(me) { const s = this.id === 'start', on = (s || (this.id === 'what' && me !== 'joan')) && !!window.xmasTest && window.xmasTest(); if (on && !this.test) this.test = s ? this.small({ name: 'Test room', sub: 'Try things out', icon: 'board', color: V.PLUM }, 0.46, 0.132, 0, 1.06, { it: { id: 'test' } }) : this.small({ name: 'Test room', icon: 'board', color: V.PLUM }, 0.40, 0.108, 0.34, 1.07, { it: { id: 'test' } }); if (this.test) { this.test.card.off = !on; this.test.card.o.visible = on; } }
+  show(me) { this.finish(); this.tests(me); this.root.visible = true; this.t = 0; this.hot = -1; for (const K of this.cards) { const no = K.no && me === 'joan'; K.off = !!no; K.face.map = K.face.emissiveMap = no ? K.no : K.cool; } for (const t of this.things) t.off = !!(t.card && t.card.off); }
   hide() { this.root.visible = false; }
   // (they swing on their pegs for a moment when they come out, and the one you're pointing at comes forward)
   update(dt, hot) {
@@ -72,12 +78,12 @@ export class Menus {
     this.scr = {}; this.cur = null; this.o = {}; this.pick = {}; this.made = false; this.want = null;
     art().then(() => { this.made = true; for (const id of ['start', 'who', 'house', 'what']) this.scr[id] = new Screen(id, root); this.gold = glow(0, false); root.add(this.gold); this.how = null; if (this.want) { const w = this.want; this.want = null; this.go(w); } });
   }
-  open(id, o = {}) { this.o = o; this.pick = { ...o.pick }; this.on = true; this.trail = []; this.wait.ready = false; this.go(id); }
+  open(id, o = {}) { this.o = o; this.pick = { ...o.pick }; this.on = true; this.trail = []; this.testing = false; this.wait.ready = false; this.go(id); }
   close() { this.on = false; this.want = null; this.leave(); this.pt.hide(); this.poses = {}; }
   leave() { if (this.cur && this.scr[this.cur]) this.scr[this.cur].hide(); if (this.how) this.how.root.visible = false; if (this.comf) this.comf.root.visible = false; if (this.gold) this.gold.visible = false; this.cur = null; }
   go(id, back = false) {
     if (!this.made) { this.want = id; return; }      // (the lettering's still on its way: a moment)
-    if (this.cur && !back) this.trail.push(this.cur); this.leave(); this.cur = id; this.pt.was = null; this.t = 0;
+    if (this.cur && !back) this.trail.push(this.cur); this.leave(); this.cur = id; if (id === 'start') this.testing = false; this.pt.was = null; this.t = 0;
     if (id === 'how') { this.how = this.how || new HowTo(this.root); this.how.start(); } else if (id === 'comfort') { if (!this.comf) { this.comf = comfortPanel({ comfort: this.A.comfort, music: this.A.music, height: () => this.A.put(true), done: () => this.back() }); this.comf.root.position.set(0, 1.5, -1.3); this.root.add(this.comf.root); } this.comf.root.visible = true; this.comf.marks(); }
     else this.scr[id].show(this.pick.me);
   }
@@ -85,12 +91,14 @@ export class Menus {
   // one's been picked
   took(it) {
     const id = this.cur, P = this.pick; if (this.A.tell) this.A.tell(it.id);
+    if (it.id === 'test') { if (id !== 'start') return this.toTest(); this.testing = true; this.said({ mode: 'hangry', test: true }); this.go('house'); return; }      // (as whoever was last picked: only which house is asked)
     if (id === 'start') { this.go({ help: 'how', comfort: 'comfort', play: 'who' }[it.id]); return; }
-    if (id === 'who') { P.me = it.id; this.A.put(false); if (this.o.next && !(P.me === 'joan' && P.mode === 'hangry')) { this.finish(); return; } this.said(); this.go(this.o.next ? 'what' : 'house'); return; }
-    if (id === 'house') { P.place = it.id; this.said(); this.go('what'); return; }
-    P.mode = it.id; this.finish();
+    if (id === 'who') { P.me = it.id; this.A.put(false); if (this.o.next && !(P.me === 'joan' && P.mode === 'hangry')) { this.finish(); return; } this.said({ test: false }); this.go(this.o.next ? 'what' : 'house'); return; }
+    if (id === 'house') { P.place = it.id; if (this.testing) return this.toTest(); this.said({ test: false }); this.go('what'); return; }
+    P.mode = it.id; P.test = false; this.finish();
   }
-  said() { const P = this.pick; if (this.o.sofar) this.o.sofar({ ...P }); }
+  toTest() { this.pick.mode = 'hangry'; this.pick.test = true; this.finish(); }
+  said(o) { const P = this.pick; if (this.o.sofar) this.o.sofar({ ...P, ...o }); }
   finish() { const f = this.o.done, P = { ...this.pick }; this.close(); f && f(P); }
   get painted() { return this.made && ['start', 'who', 'house', 'what'].every(id => this.scr[id].done); }
   // the next screens, painted while there's nothing else to do: a card's worth each picture
