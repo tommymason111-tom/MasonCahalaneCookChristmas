@@ -698,6 +698,8 @@ async function rehearse(aside) {
   catch (e) { console.warn('rehearse', e); }
   finally { Character.sayGate = say; player.menuLock = lock; if (!W.dead) for (const [c, x, z, yaw, hits, st, t] of were) { c.grabbedBy = 0; c.hits = hits; c.pendingLine = null; onFeet(c, x, z, yaw); c.state = st; c.stateT = t; } }
   while (!W.dead && face()) await nextFrame();
+  // (every door's handle found now, not one a picture as you walk in: reach.js)
+  const R = player.reach; if (R) { R.ready(); for (let t = performance.now(); R.todo.length && !W.dead;) { R.ready(); if (performance.now() - t > 5) { await nextFrame(); t = performance.now(); } } }
 }
 // THE GAME ITSELF, OPENED BEHIND THE HALLWAY TOO: what Nan wants picked and put out, its signs and its lights painted, or everybody lined up on
 // the lawn. All that used to land on your very first picture of the house. What's said and what pops up as it starts is kept back, and comes out
