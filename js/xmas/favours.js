@@ -124,23 +124,31 @@ const TASK = {
   // KAREN: the prints are on the real floor; the mop goes where you point it, and you rub
   karen: { item: 'fvmop', ask: 'Take the mop', near: 7, btn: '🧽 SCRUB!',
     offer(f, it, G) { it.pos.set(G.x, floorY(f.g.room, G.x, G.z) + 0.02, G.z); it.obj.rotation.set(0, f.c.rag.yaw + 0.3, 0); },
-    // (every one within the mop's reach from where you're stood)
-    start(f) { const g = f.g, room = g.room, me = f.p.head, k = f.c.rag.root, S = f.prints = []; f.F = null; const mx = (me.x + k.x) / 2, mz = (me.z + k.z) / 2, fl = f.floor(), many = pick([3, 4, 5]);
-      for (const gap of [0.5, 0.36, 0.26]) for (let n = 0; n < 70 && S.length < many; n++) { const a = Math.random() * 6.283, d = rnd(0.2, 1.25), x = mx + Math.sin(a) * d, z = mz + Math.cos(a) * d; if (Math.hypot(x - me.x, z - me.z) > (f.vr ? 1.4 : 1.9) || !f.stand(x, z) || Math.abs(floorY(room, x, z) - fl) > 0.03 || Math.hypot(x - k.x, z - k.z) < 0.34 || S.some(q => Math.hypot(q.x - x, q.z - z) < gap)) continue;
+    by(f, q) { const p = f.it.pos; return Math.hypot(q.x - p.x, q.y - clamp(q.y, p.y + 0.12, p.y + 1.22), q.z - p.z); },      // (how far a hand is from the pole: take it anywhere along it)
+    come(f) { TASK.karen.lay(f); },
+    // every one on floor you can see, within the mop's reach from where you're stood, and well apart: where you'll see them, first of all. (They're there as
+    // she turns up, so it's plain what the mop's for.) A few places tried, not the lot: it's all done in one picture
+    lay(f) { const g = f.g, room = g.room, me = f.p.head, k = f.c.rag.root, W = f.M.ways, SO = globalThis.XM && globalThis.XM.solid, S = f.prints = [], fl = f.floor(), y0 = f.look(), most = f.vr ? 1.35 : 1.8, many = 5; f.F = null; f.lx = me.x; f.lz = me.z; for (const m of f.kit.prints) m.visible = false;
+      const seen = (x, z) => { if (Math.abs(floorY(room, x, z) - fl) > 0.03) return false; if (SO && SO.hits) { f.eye(_a); _b.set(x, fl + 0.05, z); return !SO.hits(_a, _b, _a.distanceTo(_b) - 0.03); } return W.made ? !!W.free(x, z) : f.stand(x, z); };
+      for (const [gap, wide] of [[0.52, 0.85], [0.42, 1.1], [0.32, 1.6], [0.26, 3.14]]) for (let n = 0; n < 26 && S.length < many; n++) { const a = y0 + rnd(-wide, wide), d = rnd(0.5, most), x = me.x + Math.sin(a) * d, z = me.z + Math.cos(a) * d;
+        if (Math.hypot(x - k.x, z - k.z) < 0.34 || S.some(q => Math.hypot(q.x - x, q.z - z) < gap) || !seen(x, z) || !seen(x + 0.09, z) || !seen(x - 0.09, z) || !seen(x, z + 0.09) || !seen(x, z - 0.09)) continue;
         const m = f.kit.prints[S.length]; m.position.set(x, fl + 0.007, z); m.rotation.set(0, Math.random() * 6.283, 0); m.material.opacity = 1; m.scale.setScalar(1); m.visible = true; S.push({ x, z, m, rub: 0 }); }
-      if (!S.length) f.win(); else f.g.sfx('splat', S[0].m.position, 0.5); },
+      f.left = S.length; return S.length; },
+    // (you've walked off with the mop: they're laid again where you are)
+    start(f) { const me = f.p.head, S = f.prints || [], reach = f.vr ? 1.5 : 1.95; if (S.length < 3 || S.some(q => Math.hypot(q.x - me.x, q.z - me.z) > reach)) TASK.karen.lay(f); for (const q of f.prints) q.m.visible = q.rub < 1; f.F = f.lastF = null; f.readyT = 0.5; if (!f.prints.length) { f.never(pick(NEVER)); return; } f.g.sfx('splat', f.prints[0].m.position, 0.5); },
     // (the pole runs from the floor, where the controller (or the middle of the screen) points, up through your hand)
     place(f, h, p) { const o = f.it.obj, fl = f.floor(), H = _e.copy(h.pos), flatm = p.flatMode; let ox, oy, oz; if (flatm) { p.camera.getWorldPosition(_a); p.camera.getWorldDirection(_b); } else { h.ctrl.getWorldPosition(_a); _b.set(0, 0, -1).applyQuaternion(h.ctrl.getWorldQuaternion(_q)); } ox = _a.x; oy = _a.y; oz = _a.z;
       let d = _b.y < -0.05 ? (fl - oy) / _b.y * Math.hypot(_b.x, _b.z) : 9; d = clamp(d, flatm ? 0.75 : 0.22, flatm ? 1.9 : 1.25); const l = Math.hypot(_b.x, _b.z) || 1; _c.set(ox + _b.x / l * d, fl + 0.004, oz + _b.z / l * d);
       if (f.aimT > 0 && f.aim) { const w = Math.sin(f.t * 26) * 0.09; _c.set(f.aim.x + _b.z / l * w, fl + 0.004, f.aim.z - _b.x / l * w); }
       if (!f.F) f.F = _c.clone(); else f.F.lerp(_c, flatm ? 0.35 : 0.6); o.position.copy(f.F); _d.subVectors(H, f.F); const L = _d.length() || 1; o.quaternion.setFromUnitVectors(Y, _d.divideScalar(L)); if (f.it.spawnScale >= 1) o.scale.set(1, clamp(L / 1.12, 0.8, 1.5), 1); },
-    update(f, dt) { f.aimT = Math.max(0, (f.aimT || 0) - dt); if (!f.F) return; const mv = f.lastF ? Math.min(0.12, f.F.distanceTo(f.lastF)) : 0; (f.lastF || (f.lastF = new V3())).copy(f.F); let left = 0;
-      for (const q of f.prints) { if (q.rub >= 1) continue; if (Math.hypot(q.x - f.F.x, q.z - f.F.z) < 0.23 && mv > 0.002) { q.rub += mv / 0.55; q.m.material.opacity = clamp(1.05 - q.rub, 0, 1); if ((f.wipeT = (f.wipeT || 0) - dt) <= 0) { f.wipeT = 0.22; f.g.sfx('mop', f.F, 0.5); f.pulse(0.25, 30); } } if (q.rub >= 1) { q.m.visible = false; f.g.sfx('ding', f.F, 0.35); f.pulse(0.7, 60); } else left++; }
-      f.left = left; if (!left) f.win(); },
+    update(f, dt) { f.aimT = Math.max(0, (f.aimT || 0) - dt); if (!f.F) return; const mv = f.lastF ? Math.min(0.12, f.F.distanceTo(f.lastF)) : 0; (f.lastF || (f.lastF = new V3())).copy(f.F); let left = 0; f.readyT -= dt;      // (the mop swinging into your hand isn't mopping)
+      for (const q of f.prints) { if (q.rub >= 1) continue; if (f.readyT <= 0 && Math.hypot(q.x - f.F.x, q.z - f.F.z) < 0.23 && mv > 0.002) { q.rub += Math.min(mv / 1.15, dt / 0.75);      // (rubbed, back and forth: however fast you swing it, one swipe's only the start of it)
+        q.m.material.opacity = clamp(1.05 - q.rub, 0, 1); if ((f.wipeT = (f.wipeT || 0) - dt) <= 0) { f.wipeT = 0.22; f.g.sfx('mop', f.F, 0.5); f.pulse(0.25, 30); } } if (q.rub >= 1) { q.m.visible = false; f.g.sfx('ding', f.F, 0.35); f.pulse(0.7, 60); } else left++; }
+      f.left = left; if (!left && f.prints.length) f.win(); },
     scrub(f, q) { f.aim = q; f.aimT = 0.45; q.rub += 0.18; f.g.sfx('mop', null, 0.4); },
     press(f) { if (!f.p.flatMode) return; let b = null, bd = 9; for (const q of f.prints) if (q.rub < 1) { const d = Math.hypot(q.x - f.p.head.x, q.z - f.p.head.z); if (d < bd) { bd = d; b = q; } } if (b && bd < 2.4) TASK.karen.scrub(f, b); },
     tap(f, ray) { if (ray.direction.y > -0.02) return true; const t = (f.floor() - ray.origin.y) / ray.direction.y; ray.at(t, _a); for (const q of f.prints) if (q.rub < 1 && Math.hypot(q.x - _a.x, q.z - _a.z) < 0.34) { TASK.karen.scrub(f, q); break; } return true; },
-    line: (f) => `Scrub the footprints: ${f.left || (f.prints || []).length} to go`, how: (f) => (f.vr ? 'Point the mop at a footprint and rub' : 'Rub over the footprints, or tap them') },
+    line: (f) => `Scrub the footprints: ${f.left || (f.prints || []).length} to go`, how: (f) => (f.vr ? 'Point the mop at one and rub back and forth' : 'Rub over the footprints, or tap them') },
 
   // SOPHIE: you see her through the phone; the corners go green when she's in the picture
   sophie: { item: 'fvcam', ask: 'Take her phone', near: 7, btn: '📸 SNAP!', away: true,
@@ -209,7 +217,7 @@ const TASK = {
   michael: { item: 'fvcards', ask: 'Take the cards', btn: '✉️ HAND IT OVER', max: 100, roam: true,
     can(M) { return TASK.michael.people(M).length >= 1; },
     people(M) { const g = M.g, p = g.player.head; return g.cast.filter(c => c.id !== 'michael' && c.id !== 'joan' && !c.down && c.rag.mode === 'anim' && c.rag.mesh && reachableNear(g.room, c.rag.root.x, c.rag.root.z, 0.9)).sort((a, b) => a.rag.root.distanceTo(p) - b.rag.root.distanceTo(p)).slice(0, pick([1, 2])).reverse(); },
-    start(f) { f.to = TASK.michael.people(f.M); f.i = 0; if (!f.to.length) return f.win(); f.kit.on(f.kit.nameM, f.it, 0.0025); TASK.michael.write(f); },
+    start(f) { f.to = TASK.michael.people(f.M); f.i = 0; if (!f.to.length) return f.never(pick(NEVER)); f.kit.on(f.kit.nameM, f.it, 0.0025); TASK.michael.write(f); },
     write(f) { const n = who(f.to[f.i].id); f.kit.name.draw((g, w, h) => { g.fillStyle = '#fbf6ea'; g.fillRect(0, 0, w, h); g.fillStyle = '#c02a30'; g.fillRect(w - 62, 14, 46, 54); g.fillStyle = '#fff'; g.font = '34px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🎄', w - 39, 42); g.fillStyle = '#20264a'; let px = 74; do { g.font = `italic 700 ${px}px Georgia, serif`; } while (g.measureText(n).width > w - 50 && (px -= 3) > 20); g.fillText(n, w / 2, h * 0.62); }); },
     place: (f, h, p) => f.card(h, p),
     update(f, dt) { const c = f.to[f.i]; if (!c) return; const d = f.dist(c); if (c.down) { f.next = 0; TASK.michael.done(f, c, false); return; } if (d < 3.4) f.claim(c); if (f.claimed === c) f.faceMe(c, 'fv_offer'); f.near = d < 2; if (f.vr && f.claimed === c) { const h = f.holder(); if (h && (h.pos.distanceTo(f.hand(c, _a)) < 0.3 || h.pos.distanceTo(c.pos) < 0.45)) TASK.michael.done(f, c, true); } },
@@ -236,7 +244,7 @@ const TASK = {
     btnOn: (f) => f.stage === 'find' && f.dT < 1.9, line: (f) => f.stage === 'back' ? 'Take him to Lisa' : f.dT < 1.9 ? 'Clip his lead on' : 'Find Teddy', how: (f) => f.stage === 'back' ? 'Lead him back to Lisa' : f.vr ? 'Hold the lead to his collar' : 'Clip his lead on' },
 
   // TEDDY: he drops his ball at your feet. You know what to do
-  teddy: { self: true, emoji: '🐩', max: 30, bonus: 0.05, loose: true, btn: null,
+  teddy: { self: true, emoji: '🐩', max: 30, bonus: 0.035, loose: true, btn: null,
     can(M) { return !!M.g.teddy && !M.g.teddy.carriedBy; },
     start(f) { const td = f.g.teddy, p = f.p.head, s = f.clearSpot(1.5, f.wide()); if (!s) return false; f.M.puff(td.pos.clone().setY(td.pos.y + 0.25)); td.carriedBy = null; td.x = s.x; td.z = s.z; td.path = null; td.speed = 0; td.yaw = Math.atan2(p.x - s.x, p.z - s.z); td.setMode('nhPlay'); td.face = td.faceV.set(p.x, p.z); f.M.puff(new V3(s.x, floorY(f.g.room, s.x, s.z) + 0.25, s.z)); f.it = f.make('fvball', td.pos); f.stage = 'show'; f.stT = 0; f.throws = 0; f.want = pick([1, 2]); f.g.sfx('ph_poof', td.pos, 0.7); f.g.sfx('bark', td.pos, 0.7); return true; },
     update(f, dt) { const td = f.g.teddy, it = f.it, p = f.p.head, g = f.g; f.stT += dt; if (td.mode !== 'nhPlay') { td.carriedBy = null; td.setMode('nhPlay'); } const go = (s) => { f.stage = s; f.stT = 0; }, held = !!it.heldBy; td.happyT = Math.max(td.happyT || 0, 0.5);
@@ -258,7 +266,7 @@ const TASK = {
     line: (f) => f.stage === 'wait' ? 'Pick up his ball' : f.stage === 'held' ? 'Throw it!' : f.stage === 'fetch' ? 'Go on, Teddy!' : "He's brought his ball", how: (f) => f.throws && f.throws < f.want ? 'Once more!' : (f.vr ? 'Point at the ball and pull the trigger' : 'Throw it for him') },
 
   // NAN: the remote's somewhere near her
-  joan: { self: true, max: 45, bonus: 0.06, roam: true, btn: '🤲 GIVE IT TO NAN',
+  joan: { self: true, max: 45, bonus: 0.04, roam: true, btn: '🤲 GIVE IT TO NAN',
     // (up out of her seat and right in front of you to ask; back to it once she's got it)
     start(f) { if (!f.arrive()) return false; const lost = f.lost = pick(LOST), g = f.g, r = f.c.rag.root, room = g.room, me = f.p.head; let L = (room.spawns || []).filter(q => { const d = Math.hypot(q.x - r.x, q.z - r.z); return d > 1.2 && d < 7.5 && (!room.indoors || room.indoors(q.x, q.z) || !room.indoors(r.x, r.z)) && q.y - floorY(room, q.x, q.z) < 1.2 && sensibleSpot(room, q) && Math.abs(floorY(room, q.x, q.z) - floorY(room, r.x, r.z)) < 0.3 && !g.items.items.some(o => !o.dead && o.pos.distanceTo(q) < 0.2) && Math.hypot(q.x - me.x, q.z - me.z) > 1; }); const near = L.filter(q => Math.hypot(q.x - r.x, q.z - r.z) < 4.5); if (near.length) L = near;
       // (somewhere clear, that it stays put on; or else on the floor near her)
@@ -333,7 +341,7 @@ export class Favour {
     const T = this.T, g = this.g, c = this.c; this.kit.hide(); for (const o of g.cast) o._fvAside = 0;
     if (T.self) { if (T.start(this) === false) { this.drop(); return false; } this.go('do'); if (c) c.say(pick(this.lost ? this.lost.ask : SAY[this.id].ask), 5); g.sfx('notify', null, 0.6); return true; }
     if (!this.arrive()) return false;
-    this.it = this.make(T.item, this.hand(c, new V3())); c.say(pick(SAY[this.id].ask), 5); this.go('offer'); return true;
+    this.it = this.make(T.item, this.hand(c, new V3())); c.say(pick(SAY[this.id].ask), 5); this.go('offer'); if (T.come) T.come(this); return true;
   }
   go(ph) { this.phase = ph; this.pT = 0; this.farT = 0; }
   // right in front of you, facing you, that very moment. (No room there: not yet; it's tried again a moment later, and before long anywhere round you will do)
@@ -368,7 +376,7 @@ export class Favour {
   // (in the headset: a hand on it, or a trigger pulled pointing at it or at them)
   reach(it, c) {
     if (!this.vr || it.heldBy) return; this.hand(c, _d);
-    for (const h of this.p.hands) { if (!h.tracked || h.held || h.heldPart || h.extra) continue; if (h.pos.distanceTo(_d) < 0.15 || h.pos.distanceTo(it.pos) < 0.13) { this.take(h, it); return; }
+    for (const h of this.p.hands) { if (!h.tracked || h.held || h.heldPart || h.extra) continue; if (h.pos.distanceTo(_d) < 0.15 || h.pos.distanceTo(it.pos) < 0.13 || (it === this.it && this.T.by && this.T.by(this, h.pos) < 0.13)) { this.take(h, it); return; }
       if (!h.fvNew) continue; h.ctrl.getWorldPosition(_a); _b.set(0, 0, -1).applyQuaternion(h.ctrl.getWorldQuaternion(_q)); for (const q of [_d, c.pos, c.headPos(_e)]) { _c.subVectors(q, _a); const al = _c.dot(_b); if (al > 0 && al < 5 && Math.sqrt(Math.max(0, _c.lengthSq() - al * al)) < 0.24 + al * 0.05) { this.take(h, it); return; } } }
   }
   // (in the headset: something lying about: a hand on it, or pointed at, not fussy, and the trigger or grip pulled)
@@ -391,15 +399,16 @@ export class Favour {
   tap(c) { if (this.phase === 'offer' && c === this.c) return this.take(this.p.flatHolder) || true; if (this.phase === 'thank' && c === this.giver && this.treat) return this.take(this.p.flatHolder, this.treat) || true; return this.phase === 'do' && this.T.give ? this.T.give(this, c) : false; }
 
   // ---- every frame
-  update(dt, wantedHeld) {
-    this.t += dt; this.pT += dt; const T = this.T, c = this.c, p = this.p, k = this.kit; this.wantedHeld = wantedHeld; const pr = this.presses();
+  // (wantedHeld: you've got Nan's food in your hand. nanNow: and it's her the signs are about)
+  update(dt, wantedHeld, nanNow = wantedHeld) {
+    this.t += dt; this.pT += dt; const T = this.T, c = this.c, p = this.p, k = this.kit; this.wantedHeld = nanNow; const pr = this.presses();
     if (c) { if (c.down || c.rag.mode !== 'anim') { this.never(''); return; } if (this.phase !== 'over') this.faceMe(c, this.pose); }
     if (T.away && this.phase === 'do' && p.flatMode) this.away = p.handAway = true;      // (the hand on the screen's down out of the way, under it)
     if (this.phase === 'offer') {
       if (this.it.heldBy) this.taken(); else { this.inHand(this.it, c); this.reach(this.it, c); if (this.it.heldBy) this.taken();
-        // walked off? they come after you, twice at the most, and never while you're on your way to Nan with her treat
-        else if (this.dist(c) > (this.vr ? 3.6 : 4.5) && !wantedHeld) { if ((this.farT += dt) > 0.8 && this.moves < 2) { if (this.arrive()) { this.farT = 0; this.moves++; } else this.farT = 0.5; } else if (this.farT > 3) { this.never(pick(NEVER)); return; } } else this.farT = 0;
-        if (this.phase === 'offer' && this.pT > 32) { this.never(pick(NEVER)); return; } }
+        // walked off? they come after you, twice at the most. On your way to Nan with her treat: they leave you to it
+        else if (this.dist(c) > (this.vr ? 3.6 : 4.5)) { if (wantedHeld) { if ((this.farT += dt) > 3) { this.never(pick(NEVER)); return; } } else if ((this.farT += dt) > 0.8 && this.moves < 2) { if (this.arrive()) { if (T.come) T.come(this); this.farT = 0; this.moves++; } else this.farT = 0.5; } else if (this.farT > 3) { this.never(pick(NEVER)); return; } } else this.farT = 0;
+        if (this.phase === 'offer' && this.pT > 22) { this.never(pick(NEVER)); return; } }
     } else if (this.phase === 'do') {
       if (T.item && !this.holder()) { if ((this.lostT += dt) > 0.3) { this.lostT = 0; this.kit.hide(); this.it.stick = false; this.it.onPlace = null; if (this.dist(c) > 3.5 && !this.arrive()) { this.never(''); return; } this.hold('fv_offer'); this.go('offer'); return; } }      // (it's got out of your hand somehow: they hold it out again)
       else { this.lostT = 0; if (pr && this.pT > 0.35 && T.press && !T.self) T.press(this, pr); else if (pr && T.self && this.id === 'joan') T.press(this, pr); if (this.phase === 'do') T.update(this, dt); if (this.phase === 'do' && T.draw) T.draw(this); }

@@ -151,7 +151,7 @@ export class Loose {
     best.mesh.getWorldPosition(_w); best.originOff = _w.sub(this.centreOf(best, _v)).applyQuaternion(_q.copy(best.mesh.quaternion).invert()).clone();
     h.pulse && h.pulse(0.4, 30); return true;
   }
-  releaseVR(h) { const e = h.extra; if (!e) return; h.extra = null; h.extraCurl = null; h.extraPose = null; e.heldBy = null; this.held = e; this.drop(h.vel.clone().multiplyScalar(1.3)); }
+  releaseVR(h) { const e = h.extra; if (!e) return; h.extra = null; h.extraCurl = null; h.extraPose = null; e.heldBy = null; this.held = e; this.drop(this.g.player.throwVel(h, e.mass || 0.3, new THREE.Vector3())); }
   // a keepsake put back exactly where it stood (no flight, no bounce)
   putBack() {
     const e = this.held; if (!e) return; this.held = null; this.setLook(false); const p = this.g.player; p.extraCurl = null; p.extraPose = null; p.holdSize = 0; p.handAway = false; p.twoHands = null;
