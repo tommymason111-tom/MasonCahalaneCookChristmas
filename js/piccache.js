@@ -44,6 +44,8 @@ function openPack(P) { let p = packs.get(P.f); if (p) return p;
 // (started early: the family's, one after another, while there's nothing else to wait for)
 export async function fetchReady(who = null) { if (NOPACKS) return; const kept = await keysP; for (const P of READY.packs) if (P.who && (!who || who.includes(P.who)) && !P.keys.every(h => kept.has(h))) try { await openPack(P); } catch (e) {} }
 let keysIn; const keysP = new Promise(r => { keysIn = r; });      // (what's kept already, by short key)
+// (the headset's hallway has Nan's hall floor whichever house it is, and wants it first of all)
+const HALL = /\|hall /; let hallIn; export const hallPics = new Promise(r => { hallIn = r; });
 // (again: another house in the same page (the headset): its pictures read in too, and the same house's again)
 export function preload({ skip = [], again = false } = {}) {
   if (again) pre = null;
@@ -55,19 +57,19 @@ export function preload({ skip = [], again = false } = {}) {
       const have = new Set(keys.map(k => short(String(k)))); keysIn(have); const packed = fromPacks(have, skip, again);
       const st = db.transaction(STORE, 'readonly').objectStore(STORE);
       const recs = await Promise.all(keys.filter(k => !String(k).startsWith('fin|')).map(k => new Promise((res) => { try { const rq = st.get(k); rq.onsuccess = () => res([k, rq.result]); rq.onerror = () => res([k, null]); } catch (e) { res([k, null]); } })));
-      await Promise.all(recs.map(async ([key, v]) => { if (!v || !(v.blob || v.data)) return; if (v.group) groups.set(v.group, key); if (skip.some(x => String(key).includes(x))) return;
+      await Promise.all(recs.map(async ([key, v]) => { if (!v || !(v.blob || v.data)) return; if (v.group) groups.set(v.group, key); if (skip.some(x => String(key).includes(x)) && !HALL.test(key)) return;
         if (v.data) { mem.set(key, v.data); stats.n++; return; }
         try { mem.set(key, await createImageBitmap(v.blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); stats.n++; } catch (e) {} }));
       for (const k of keys) if (String(k).startsWith('fin|')) { const g = String(k).split('|').slice(0, 2).join('|'); groups.set(g, k); }
-      await packed;
-    } catch (e) { keysIn(new Set()); }
+      if ([...keys].some(k => HALL.test(k))) hallIn(); await packed;
+    } catch (e) { keysIn(new Set()); } hallIn();
     stats.loadMs = Math.round(performance.now() - t0); })());
 }
 // this house's ready-made pictures and small things, if any of them aren't kept here yet. (If they're slow to come, the house isn't
 // held up for them: it's painted here, as it always was)
 async function fromPacks(have, skip, again) { if (NOPACKS) return;
   const want = READY.packs.filter(P => P.house && !skip.includes(P.house) && !P.keys.every(h => have.has(h))); if (!want.length) return;
-  const all = Promise.all(want.map(async (P) => { const m = await openPack(P); await Promise.all([...m].map(async ([key, q]) => { if (have.has(short(key)) || mem.has(key)) return; const r = q.open(); if (r.data) { mem.set(key, r.data); stats.n++; } else try { mem.set(key, await createImageBitmap(r.blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); stats.n++; } catch (e) {} put(key, q.group, { ...r, group: q.group, t: Date.now() }); })); packs.delete(P.f); }));
+  const all = Promise.all(want.map(async (P) => { const m = await openPack(P); await Promise.all([...m].map(async ([key, q]) => { if (have.has(short(key)) || mem.has(key)) return; const r = q.open(); if (r.data) { mem.set(key, r.data); stats.n++; } else try { mem.set(key, await createImageBitmap(r.blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); stats.n++; } catch (e) {} put(key, q.group, { ...r, group: q.group, t: Date.now() }); })); if (P.house === 'hall') hallIn(); packs.delete(P.f); }));
   await Promise.race([all.catch(() => {}), new Promise(r => setTimeout(r, 6000))]); }
 // (a picture stays unpacked after it's drawn: the same one can be asked for twice (one carpet in two rooms); release() lets them all go)
 export function take(key) { const b = mem.get(key); if (!b || !b.close) return null; stats.hits++; return b; }
