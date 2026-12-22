@@ -72,8 +72,12 @@ function xrInput(renderer, i) {
 }
 function handModel(side) { let ch = HANDS[side]; if (!ch) { ch = HANDS[side] = new ControllerHand(side); ch.load().catch(e => { console.warn('hand model', e); delete HANDS[side]; }); } return ch; }
 // (while there's no house round you, main.js's hallway shows them: the same hands, following the controllers)
-export function handsIn(rig) { lent = true; for (const X of XRIN) { rig.add(X.ctrl, X.grip, X.hand); X.to = null; } }
-export function handsIdle() { for (const X of XRIN) { const d = X.data; if (!d || d.hand) continue; const ch = handModel(d.handedness === 'left' ? 'left' : 'right'); if (ch.root.parent !== X.grip) X.grip.add(ch.root); ch.root.visible = X.grip.visible; if (ch.ready) ch.fromGamepad(d.gamepad, 0); } }
+// (made before the headset's session starts: a controller says it's there once, at the start of it, and somebody has to be listening)
+export function makeHands(r) { for (const i of [0, 1]) { xrInput(r, i); handModel(i ? 'right' : 'left'); } }
+export function handsIn(rig, r) { lent = true; makeHands(r); for (const X of XRIN) { rig.add(X.ctrl, X.grip, X.hand); X.to = null; } }
+export function handsIdle(poses = {}) { for (const X of XRIN) { const d = X.data; if (!d || d.hand) continue; const ch = handModel(d.handedness === 'left' ? 'left' : 'right'); if (ch.root.parent !== X.grip) X.grip.add(ch.root); ch.root.visible = X.grip.visible; if (ch.ready) ch.fromGamepad(d.gamepad, poses[d.handedness] || 0); } }
+// (where a hand's pointing finger ends, in the world: false if the hand's not there yet)
+export function fingerTip(side, out) { const h = HANDS[side], b = h && h.ready && h.root.visible && h.root.parent && h.bones['index-finger-tip']; return b ? b.getWorldPosition(out) : false; }
 // (which controller's in which hand: { ctrl, grip, data } or null)
 export const controllerOf = (side) => XRIN.find(X => X.data && X.data.handedness === side) || null;
 export const xrThings = () => [...XRIN.flatMap(X => [X.ctrl, X.grip, X.hand]), ...Object.values(HANDS).map(h => h.root)];
@@ -109,7 +113,7 @@ export class Player {
           h.sel = h.sq = false;
           if (!h.isHand) this.attachControllerHand(h); },
         off: () => { this.release(h, true); h.source = null; h.tracked = false; },
-        down: (k) => { const was = h.grabbing; h[k] = true; if (!was) this.grab(h); },
+        down: (k) => { if (this.handsOff) return; const was = h.grabbing; h[k] = true; if (!was) this.grab(h); },      // (handsOff: they're pointing at a card, not picking things up)
         up: (k) => { h[k] = false; if (!h.grabbing) this.release(h); },
       };
     });
@@ -359,7 +363,7 @@ export class Player {
     if (span > 0.005 && span < 0.5) { h.vel.subVectors(h.palm, oldest.p).multiplyScalar(1 / span); h.speed = h.vel.length(); }
 
     // fingers follow the trigger / grip
-    if (h.ctrlHand && !h.isHand) h.ctrlHand.fromGamepad(h.source.gamepad, h.held && !h.isHand ? foodPose(h.held.type) : h.heldPart ? POSES.fist : h.extra ? (h.extraPose || h.extraCurl || 0.7) : 0);
+    if (h.ctrlHand && !h.isHand) h.ctrlHand.fromGamepad(h.source.gamepad, this.handPose && this.handPose[h.handedness] ? this.handPose[h.handedness] : h.held && !h.isHand ? foodPose(h.held.type) : h.heldPart ? POSES.fist : h.extra ? (h.extraPose || h.extraCurl || 0.7) : 0);
 
     // physics hand follows the palm (with its velocity, so it imparts momentum)
     if (h.body) {
@@ -519,7 +523,7 @@ export class Player {
       const ab = !!(gp.buttons[4] && gp.buttons[4].pressed), k = 'abHeld' + h.handedness;      // A (right) / X (left): sit down in the seat you're by, or stand up
       if (ab && !this[k]) { this.onSitButton && this.onSitButton(); h.pulse && h.pulse(0.4, 50); } this[k] = ab;
     }
-    if (this.seat && (Math.abs(mx) > 0.5 || Math.abs(mz) > 0.5)) this.standUp();
+    if (this.seat && (Math.abs(mx) > 0.5 || Math.abs(mz) > 0.5)) this.standUp(); if (this.noWalk) mx = mz = 0;      // (noWalk: hopping from spot to spot instead: xmas/vrhouse.js)
     if (this.seat || this.seatAnim) { mx = 0; mz = 0; }
     const F = this.comfort && this.comfort.F;      // (how you like to walk in the headset: xmas/vrcomfort.js)
     if (Math.abs(mx) > 0.15 || Math.abs(mz) > 0.15) {
@@ -530,7 +534,7 @@ export class Player {
     }
     if (this.snapReady && Math.abs(turn) > 0.7) {
       this.snapReady = false;
-      this.rotateAroundHead(-Math.sign(turn) * THREE.MathUtils.degToRad(TUNING.snapTurnDeg));
+      this.rotateAroundHead(-Math.sign(turn) * THREE.MathUtils.degToRad((this.comfort && this.comfort.turn) || TUNING.snapTurnDeg));
     } else if (Math.abs(turn) < 0.3) this.snapReady = true;
     this.clampHead();
   }

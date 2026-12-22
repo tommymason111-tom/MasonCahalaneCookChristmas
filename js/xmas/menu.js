@@ -550,6 +550,7 @@ $('#where-back').addEventListener('click', () => { drawWho(); show('who'); });
 $('#where-next').addEventListener('click', () => { drawWhat(); show('what'); });
 $('#what-back').addEventListener('click', () => { drawWhere(); show('where'); });
 $('#what-next').addEventListener('click', go);
+window.xmasGo = (p) => { Object.assign(sel, p); go(); };      // (picked on the cards in the headset: vrmenu.js)
 
 // the loading screen: its steps and the candy-cane bar (main.js ticks them off), a new tip every few seconds
 const TIPS = ['Tip: hold a sweet and tap Nan to give it to her. She WILL get hangry.', 'Tip: pull a cracker with EAT. The jokes do not get better.',

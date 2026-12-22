@@ -74,6 +74,7 @@ const EMOJI = { qstreet: '🍬', celebration: '🍫', mincepie: '🥧', choc: '�
 const NAME = { qstreet: 'Quality Street', celebration: 'Celebrations', mincepie: 'mince pie', choc: 'chocolate bar', baileys: 'Baileys', selectbox: 'selection box', pigblanket: 'pig in blanket',
   roastie: 'roast potato', pudding: 'Christmas pudding', prosecco: 'glass of Prosecco', sausageroll: 'sausage roll', turkeyleg: 'turkey leg', sherry: 'sherry', cokezero: 'Coke Zero',
   j20: 'J2O', lemonade: 'lemonade', beer: 'bottle of lager', beercan: 'can of lager', sprout: 'sprout', cracker: 'cracker' };
+const NO_PIC = new Set(['baileys', 'prosecco', 'sherry', 'beer', 'beercan', 'sprout', 'cracker']);      // (no picture of their own in assets/food, for the headset's sign: tools/foodpics.mjs)
 const nm = (t) => NAME[t] || ((FOODS[t] && FOODS[t].label) || t).toLowerCase();
 const aName = (t) => { const n = nm(t); if (/^(Quality Street|Celebrations|lemonade|sherry)$/.test(n)) return 'some ' + n; return (/^[aeiou]/i.test(n) ? 'an ' : 'a ') + n; };
 const nice = (t) => `${EMOJI[t] || '🍫'} ${nm(t)[0].toUpperCase()}${nm(t).slice(1)}`;
@@ -638,36 +639,6 @@ class NhUI {
   dispose() { clearTimeout(this.wantT); this.root.remove(); document.body.classList.remove('nh-on', 'nh-modal'); }
 }
 
-// in the headset the page isn't there: the meter, the GPS and the countdown on a little panel low in your view
-class VrPanel {
-  constructor(g) {
-    this.g = g; const cv = this.cv = document.createElement('canvas'); cv.width = 512; cv.height = 200; this.ctx = cv.getContext('2d');
-    this.tex = new THREE.CanvasTexture(cv); this.tex.colorSpace = THREE.SRGBColorSpace;
-    this.sp = new THREE.Mesh(new THREE.PlaneGeometry(0.52, 0.203), new THREE.MeshBasicMaterial({ map: this.tex, transparent: true, depthTest: false, depthWrite: false, fog: false }));
-    this.sp.renderOrder = 40; this.sp.visible = false; this.sp.frustumCulled = false; g.scene.add(this.sp); this.t = 0; this.key = ''; this.init = false;
-  }
-  update(dt, on, v, stage, l1, l2, l3, ang) {
-    this.sp.visible = on; if (!on) { this.init = false; return; }
-    // a metre in front of your eyes, a little below, turned to face you; it follows your head round lazily (no jitter)
-    const c = this.g.camera; c.getWorldPosition(_v); c.getWorldQuaternion(_q);      // (your own camera: the headset's one only knows where you are in your real room, not in the house)
-    const f = _u.set(0, 0, -1).applyQuaternion(_q); f.y = 0; if (f.lengthSq() < 1e-4) f.set(0, 0, -1); f.normalize();
-    _w.set(_v.x + f.x * 0.9, _v.y - 0.32, _v.z + f.z * 0.9);
-    if (!this.init) { this.sp.position.copy(_w); this.init = true; } else this.sp.position.lerp(_w, Math.min(1, dt * 3));
-    this.sp.lookAt(_v.x, _v.y, _v.z); this.t -= dt; if (this.t > 0) return; this.t = 0.25;
-    const key = [Math.round(v * 50), stage, l1, l2, l3, Math.round((ang || 0) * 8)].join('|'); if (key === this.key) return; this.key = key;
-    const g = this.ctx, W = 512; g.clearRect(0, 0, W, 200);
-    g.fillStyle = 'rgba(10,18,44,0.88)'; g.beginPath(); g.roundRect(4, 4, W - 8, 192, 26); g.fill();
-    g.fillStyle = 'rgba(255,255,255,0.15)'; g.beginPath(); g.roundRect(20, 18, W - 40, 30, 15); g.fill();
-    g.fillStyle = `hsl(${Math.round(125 * (1 - v))},85%,50%)`; g.beginPath(); g.roundRect(20, 18, Math.max(30, (W - 40) * clamp(v, 0, 1)), 30, 15); g.fill();
-    g.font = '900 20px Arial'; g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(`${STAGES[stage].face} NAN: ${STAGES[stage].name}`, 32, 34);
-    if (ang != null) { g.save(); g.translate(56, 110); g.rotate(ang); g.fillStyle = '#3a7bff'; g.beginPath(); g.arc(0, 0, 34, 0, 7); g.fill(); g.fillStyle = '#fff'; g.beginPath(); g.moveTo(0, -24); g.lineTo(18, 18); g.lineTo(0, 9); g.lineTo(-18, 18); g.closePath(); g.fill(); g.restore(); }
-    g.textBaseline = 'alphabetic'; g.fillStyle = '#fff'; g.font = '900 23px Arial'; g.fillText(l1, 104, 102, W - 120); g.fillStyle = '#ffd27a'; g.font = '800 19px Arial'; g.fillText(l2, 104, 132, W - 120);
-    g.fillStyle = '#d8e4ff'; g.font = '800 19px Arial'; g.fillText(l3.replace(/<[^>]+>/g, ''), 24, 180, W - 48);
-    this.tex.needsUpdate = true;
-  }
-  dispose() { this.g.scene.remove(this.sp); this.tex.dispose(); }
-}
-
 // ---------------------------------------------------------------- in the world: a gold arrow over what she wants, a ring round Nan
 function canvasTex(w, h, draw) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; draw(cv.getContext('2d'), w, h); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t; }
 let GLOW = null;
@@ -710,14 +681,14 @@ class Markers {
   }
   update(dt, { tgt, holdingEdible, holdingWanted, nan, want, v, showBubble }) {
     const p = this.g.player; this.t += dt;
-    this.arrow.visible = !!tgt;
+    this.arrow.visible = !!tgt && !(this.g.renderer.xr.isPresenting && this.g.vr);      // (the headset has a sign instead: vrhouse.js)
     if (tgt) { const bob = Math.sin(this.t * 4) * 0.04; this.arrow.position.set(tgt.x, tgt.y + 0.1 + bob, tgt.z); this.arrow.rotation.y += dt * 2;
-      const d = _v.set(tgt.x, tgt.y, tgt.z).distanceTo(p.head); this.arrow.scale.setScalar(clamp(0.7 + d * 0.12, 0.8, 2)); this.beam.visible = d > 1.5; this.tag.visible = d < 6; }
+      const d = _v.set(tgt.x, tgt.y, tgt.z).distanceTo(p.head); this.arrow.scale.setScalar(clamp(0.7 + d * 0.12, 0.8, 2)); this.beam.visible = d > 1.5; this.tag.visible = d < 6 && !this.g.renderer.xr.isPresenting; if (this.g.renderer.xr.isPresenting) this.beam.visible = false; }
     this.nan.visible = !!(holdingEdible && nan);
     if (nan) { const hp = nan.headPos(_w);
       if (this.nan.visible) { const rt = nan.rag.root, fy = floorY(this.g.room, rt.x, rt.z); this.nan.position.set(rt.x, 0, rt.z); this.ring.position.y = fy + 0.02; this.ring.scale.setScalar(1 + 0.08 * Math.sin(this.t * 5));
-        this.ring.material.color.set(holdingWanted ? 0xffc83a : 0xffffff); this.nanTag.position.y = hp.y + 0.62; this.nanTag.visible = hp.distanceTo(p.head) > 1.0; }
-      this.bubble.visible = !!(showBubble && want); if (this.bubble.visible) { this.setBubble(want); this.bubble.position.set(hp.x + 0.18, hp.y + 0.42 + Math.sin(this.t * 2) * 0.02, hp.z); }
+        this.ring.material.color.set(holdingWanted ? 0xffc83a : 0xffffff); this.nanTag.position.y = hp.y + 0.62; this.nanTag.visible = hp.distanceTo(p.head) > 1.0 && !this.g.renderer.xr.isPresenting; }
+      this.bubble.visible = !!(showBubble && want) && !this.g.renderer.xr.isPresenting; if (this.bubble.visible) { this.setBubble(want); this.bubble.position.set(hp.x + 0.18, hp.y + 0.42 + Math.sin(this.t * 2) * 0.02, hp.z); }
       const cross = v >= 0.62, k = v >= 0.86 ? 1.8 : 1;
       for (let i = 0; i < this.steam.length; i++) { const s = this.steam[i], u = s.userData; u.t = (u.t + dt * 0.9 * k) % 1; s.visible = cross;
         if (!cross) continue; const side = i % 2 ? 1 : -1, yaw = nan.rag.yaw, cx = Math.cos(yaw), sx = Math.sin(yaw);
@@ -746,7 +717,7 @@ class Gps {
   constructor(g) { this.g = g; this.t = 0; this.path = null; this.goal = new THREE.Vector3(1e9, 0, 1e9); this.out = { ang: null, l1: '', dist: 0 }; }
   update(dt, goal, near = 1.4) {
     const g = this.g, room = g.room, nav = room.nav, p = g.player.head, o = this.out;
-    if (!goal) { o.ang = null; o.l1 = ''; o.dist = 0; this.path = null; return o; }
+    if (!goal) { o.ang = null; o.l1 = ''; o.dist = 0; o.door = null; this.path = null; return o; }
     this.t -= dt;
     const moved = Math.hypot(goal.x - this.goal.x, goal.z - this.goal.z) > 0.5;
     // (the route's worked out again when the goal moves, or every 0.4 s once you've walked half a metre: standing still, it stays)
@@ -762,15 +733,15 @@ class Gps {
     const nx = pts[1].x, nz = pts[1].y; _v.set(nx - p.x, 0, nz - p.z); if (_v.lengthSq() < 1e-6) _v.set(goal.x - p.x, 0, goal.z - p.z);
     g.camera.getWorldQuaternion(_q); const fw = _u.set(0, 0, -1).applyQuaternion(_q); const camYaw = Math.atan2(fw.x, -fw.z), wpYaw = Math.atan2(_v.x, -_v.z);
     o.ang = wrapA(wpYaw - camYaw);
-    if (total < near) { o.l1 = 'You\'re there!'; return o; }
+    if (total < near) { o.l1 = 'You\'re there!'; o.door = null; return o; }
     // the first change of room along the way: "Through the hall · 4 m", "Out the back door · 6 m"
     const z0 = zoneAt(room, p.x, p.z), in0 = indoorsAt(room, p.x, p.z), zg = zoneAt(room, goal.x, goal.z);
     let acc = 0, found = null;
     for (let i = 1; i < pts.length && !found; i++) { const a = pts[i - 1], b = pts[i], L = a.distanceTo(b), n = Math.max(1, Math.ceil(L / 0.3));
       for (let s = 1; s <= n; s++) { const x = a.x + (b.x - a.x) * s / n, z = a.y + (b.y - a.y) * s / n, zz = zoneAt(room, x, z), ii = indoorsAt(room, x, z);
-        if (zz !== z0 || ii !== in0) { found = { d: acc + L * s / n, zone: zz, in: ii }; break; } }
+        if (zz !== z0 || ii !== in0) { found = { d: acc + L * s / n, zone: zz, in: ii, x, z }; break; } }
       acc += L; }
-    const m = (d) => `${Math.max(1, Math.round(d))} m`;
+    const m = (d) => `${Math.max(1, Math.round(d))} m`; o.door = found && found.d < total - 0.9 ? found : null;      // (the door on the way there, for the headset's sign)
     if (found) {
       let t;
       if (in0 && !found.in) t = /front|drive|road/.test(found.zone || '') ? 'Out the front door' : 'Out the back door';
@@ -1223,7 +1194,7 @@ export class Hangry {
   get joan() { return this.g.who('joan'); }
   start() {
     if (this.started) return; this.started = true; const g = this.g;
-    this.ui = new NhUI(this); this.vrp = new VrPanel(g); this.mk = new Markers(g); this.gps = new Gps(g); this.nan = new NanMood(this);
+    this.ui = new NhUI(this); this.mk = new Markers(g); this.gps = new Gps(g); this.nan = new NanMood(this);
     const j = this.joan;
     if (j) { j.active = false; this.nan.sitDown(j);
       // you can't grab, slap, knock over or fling Nan in this game
@@ -1231,7 +1202,7 @@ export class Hangry {
       this.castWas = g.player.cast; g.player.cast = g.cast.filter(c => c !== j); }
     this.gateWas = Character.sayGate; Character.sayGate = (c) => this.sayGate(c) && (!this.gateWas || this.gateWas(c));
     this.pickWant(true);
-    g.hud.toast("🍫 Nan's HANGRY! Bring her what she wants (the GPS shows the way) and fill her right up to win.", 6);
+    g.hud.toast(g.vr ? "Nan's hangry! Follow the lights to what she wants, then hold it to her mouth." : "🍫 Nan's HANGRY! Bring her what she wants (the GPS shows the way) and fill her right up to win.", 6);
   }
   dispose() {
     const g = this.g; this.ended = true;
@@ -1239,7 +1210,7 @@ export class Hangry {
     const j = this.joan; if (j && this.nanWas) { j.slap = this.nanWas.slap; j.hitBy = this.nanWas.hitBy; this.nanWas = null; }
     if (this.castWas) { g.player.cast = this.castWas; this.castWas = null; }
     if (this.gateWas !== undefined) { Character.sayGate = this.gateWas || null; this.gateWas = undefined; }
-    this.ui && this.ui.dispose(); this.vrp && this.vrp.dispose(); this.mk && this.mk.dispose();
+    this.ui && this.ui.dispose(); this.mk && this.mk.dispose();
     if (j) { j.habitT = rnd(4, 9); j.waveCool = 0; }
   }
   // what she's after next, and it's put out FRESH for her, somewhere completely different from the last two: another
@@ -1410,7 +1381,8 @@ export class Hangry {
     if (!goal) G.ang = null;
     this.ui.meter(h.v, st, this.clock, h.v >= 1);
     this.ui.gps(G.ang, l1, l2, l3, kind, l3c);
-    this.vrp.update(dt, g.renderer.xr.isPresenting, h.v, st, l1, l2, l3, G.ang);
+    // (in the headset the page isn't there: a card over Nan's head, fairy lights on the floor and a sign (vrhouse.js))
+    const vr = g.renderer.xr.isPresenting && g.vr; if (vr) this.vrCards(vr, dt, { st, j, kind, goal, G, dzt, wantedHeld, edible, tgtDoor, near });
     const tgtItem = !dz0(this) && !wantedHeld ? this.nearestWanted() : null;
     this.mk.update(dt, { tgt: tgtItem ? tgtItem.pos : null, holdingEdible: edible, holdingWanted: wantedHeld, nan: j, want: this.want, v: h.v, showBubble: !this.dz || this.dz.id !== 'joan' });
     // win, or the meltdown
@@ -1418,6 +1390,17 @@ export class Hangry {
     if (h.v >= 1) { this.melt += dt; if (this.melt <= dt + 1e-6) { g.sfx('warn', null, 0.8); j && j.say("Oh, I've gone all wobbly, darling. Quick!", 6); g.hud.toast(`🚨 NAN'S AT MELTDOWN! Get her ${aName(this.want)} in ${T.meltdown} seconds!`, 4); } }
     else this.melt = 0;
     if (this.melt >= T.meltdown) this.end(false);
+  }
+  // what the headset's cards say
+  vrCards(vr, dt, { st, j, kind, goal, G, dzt, wantedHeld, edible, tgtDoor, near }) {
+    const D = this._vr || (this._vr = {}), cap = (s) => s[0].toUpperCase() + s.slice(1), w = this.want; D.v = this.hunger.v; D.stage = st; D.nan = j; D.goal = goal; D.pts = goal ? this.gps.pts : null; D.door = goal ? G.door : null; D.beside = null; D.lift = 0.46; D.emoji = ''; D.where = ''; D.title = '';
+    if (this.dz && !dzt) { const c = this.dz.c, id = this.dz.id, left = this.dz.task === 'listen' && this.dz.listenFor ? Math.max(0, Math.ceil(this.dz.listenFor - this.dz.listenT)) : 0; D.name = who(id); D.line = left ? `Hear them out: ${left}` : 'Wants a word'; D.pic = id === 'teddy' ? null : id; D.url = faceURL(id); D.emoji = id === 'teddy' ? '🐩' : ''; D.goal = null; D.beside = c ? c.headPos(this._bs || (this._bs = new THREE.Vector3())) : null; if (!D.beside) D.name = ''; D.title = `${who(id)} has stopped you`; return vr.hangry(dt, D); }
+    if (kind === 'dz') { const t = String(dzt.what).replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu, '').trim(); D.name = cap(t); D.pic = /^Michael/.test(t) ? 'michael' : /^Lisa/.test(t) ? 'lisa' : null; D.url = D.pic ? faceURL(D.pic) : ''; D.emoji = D.pic ? '' : /Teddy/.test(t) ? '🐩' : '🦯'; D.line = G.dist < near ? 'Here!' : 'This way'; D.lift = 0.6; }
+    else if (kind === 'nan') { D.name = 'Nan'; D.pic = 'joan'; D.url = faceURL('joan'); D.line = G.dist < 2.6 ? 'Hold it to her mouth' : 'This way'; D.lift = 0.02; if (!D.door && j) { D.beside = goal; } D.title = 'Give it to Nan'; }
+    else if (goal) { D.name = cap(nm(w)); D.pic = NO_PIC.has(w) ? null : 'food_' + w; D.url = `./assets/food/${w}.webp`; D.emoji = NO_PIC.has(w) ? EMOJI[w] || '' : ''; D.where = this.tgtWhere ? cap(this.tgtWhere.split(' · ')[0]) : ''; D.line = edible && !wantedHeld ? 'Not that one!' : D.door ? 'This way' : tgtDoor && !tgtDoor.d.isOpen ? 'In here: open it' : G.dist < 1.5 ? 'Pick it up' : 'Over here'; }
+    else { D.name = ''; D.title = `Find ${aName(w)}`; D.where = 'Have a look round'; }
+    if (this.said !== st && this.said != null && st > this.said && st >= 2) vr.say(st === 3 ? `Quick! Nan needs ${aName(w)} now` : "Nan's getting hangry", 3); this.said = st;
+    vr.hangry(dt, D);
   }
   end(won) {
     if (this.ended) return; const g = this.g, j = this.joan, time = this.clock; this.endedAt = time;
@@ -1431,7 +1414,8 @@ export class Hangry {
       won ? `You filled Nan right up in ${mmss(time)}${newBest ? ' · a new best! 🏅' : best != null ? ` (best ${mmss(best)})` : ''}` : `Nan lasted ${mmss(time)} before she had to have a sit down.`,
       `Treats delivered: ${this.fed}${this.wrong ? ` · wrong ones: ${this.wrong}` : ''}`,
       `Distractions: ${this.dzDone} sorted of ${this.dzCount}`,
-      won ? 'Nan: "Ooh, you ARE good to me."' : 'Nan: "Never mind, darling. Pass me the Quality Street."']);
+      won ? 'Nan: "Ooh, you ARE good to me."' : 'Nan: "Never mind, darling. Pass me the Quality Street."'],
+      { key: 'hangry', title: won ? "Nan's full up!" : 'Nan got too hangry', s: won ? time : null, t: mmss(time), low: true, line: won ? '' : `She lasted ${mmss(time)}. Have another go!`, more: [`${this.fed} treat${this.fed === 1 ? '' : 's'} for Nan`, newBest ? 'Best time yet!' : `${this.dzDone} chat${this.dzDone === 1 ? '' : 's'} got through`] });
   }
 }
 const dz0 = (M) => !!(M.dz && M.dz.phase !== 'intro' && M.dz.target());

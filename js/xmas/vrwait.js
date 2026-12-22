@@ -1,12 +1,12 @@
-// THE WAIT, IN THE HEADSET: Nan's hallway (vrhall.js) round you while a house is got ready behind it, so there's always
-// something steady to stand in: never a black view, never a frozen one. It's a scene of its own with its own camera, drawn by
-// main.js's one loop. What shows how far it's got is a separate piece that plugs in (setPiece): the plain card below until
-// one's chosen.
-//   a piece: (hall, group) => { update(dt, k, words), dispose() }: put what you like in `group` (you stand at 0, 0, 0 looking
-//   down -z, the living-room door 3.3 m ahead); k is how far it's got, 0 to 1
+// NAN'S HALLWAY, IN THE HEADSET (vrhall.js): round you while you choose (the menus: vrmenu.js) and while a house is got ready
+// behind it, so there's always something steady to stand in: never a black view, never a frozen one. It's a scene of its own
+// with its own camera, drawn by main.js's one loop. What shows how far it's got is a separate piece that plugs in (setPiece):
+// the string of bulbs, unless something else is.
+//   a piece: (hall, group) => { show(on), update(dt, k, words), dispose() }: put what you like in `group` (you stand at 0, 0, 0
+//   looking down -z, the living-room door 3.3 m ahead); k is how far it's got, 0 to 1
 import * as THREE from 'three';
 import { Hall, HALL } from './vrhall.js';
-import { canvasTex } from '../textures.js';
+import { Menus, bulbs } from './vrmenu.js';
 import { roomEnvTex } from '../levels/sandybay_tex.js';
 import { handsIn, handsIdle } from '../player.js';
 
@@ -18,34 +18,32 @@ export function standAt(renderer, rig, x, y, z, yaw) {
   rig.rotation.set(0, turn, 0); rig.position.set(x - p.x, y, z - p.z); rig.updateMatrixWorld(true);
 }
 
-function plainCard(hall, group) {
-  let shown = -1, said = null, cv = null; const t = canvasTex(768, 256, (g) => { cv = g.canvas; });
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(0.96, 0.32), new THREE.MeshBasicMaterial({ map: t, transparent: true })); m.position.set(0, 1.5, -1.5); group.add(m);
-  return { update(dt, k, words) { const n = Math.round(k * 50); if (n === shown && words === said) return; shown = n; said = words; const g = cv.getContext('2d');
-    g.clearRect(0, 0, 768, 256); g.fillStyle = '#fbf6ea'; g.beginPath(); g.roundRect(6, 6, 756, 244, 26); g.fill(); g.fillStyle = '#8e1a26'; g.textAlign = 'center'; g.textBaseline = 'middle'; let s = 54; do g.font = `700 ${s}px Georgia, serif`; while (g.measureText(words).width > 690 && (s -= 2) > 20); g.fillText(words, 384, 92);
-    g.fillStyle = '#e4dac6'; g.beginPath(); g.roundRect(84, 160, 600, 34, 17); g.fill(); g.fillStyle = '#1f6a4a'; g.beginPath(); g.roundRect(84, 160, Math.max(34, 600 * k), 34, 17); g.fill(); t.needsUpdate = true; },
-    dispose() { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); t.dispose(); } };
-}
-
 export class Waiting {
-  constructor(renderer, comfort = null) {
+  constructor(renderer, comfort = null, A = {}) {
     this.r = renderer; this.comfort = comfort; const pm = new THREE.PMREMGenerator(renderer), sky = roomEnvTex(); this.env = pm.fromEquirectangular(sky); pm.dispose(); sky.dispose();
     this.hall = new Hall({ env: this.env.texture }); this.scene = this.hall.scene;
     this.rig = new THREE.Group(); this.cam = new THREE.PerspectiveCamera(70, 1, 0.05, 120); this.cam.position.y = 1.6; this.rig.add(this.cam); this.scene.add(this.rig); this.rig.position.set(YOU.x, 0, YOU.z);
     this.group = new THREE.Group(); this.group.position.set(YOU.x, 0, YOU.z); this.scene.add(this.group);
-    this.on = false; this.k = 0; this.words = ''; this.setPiece(plainCard);
+    this.on = false; this.k = 0; this.words = ''; this.setPiece(bulbs);
+    this.menus = new Menus(this, { ...A, comfort, put: (blink) => { if (blink && comfort) comfort.blink(() => { this.place = true; }); else if (this.r.xr.isPresenting) this.stand(); } });
   }
   setPiece(make) { if (this.piece) this.piece.dispose(); this.piece = make(this.hall, this.group); }
   // (you're stood in it, facing the living-room door, from the next picture on)
-  show(words) { this.k = 0; this.words = words; this.on = true; this.place = true; handsIn(this.rig); this.last = performance.now(); }
-  hide() { this.on = false; }
+  show(words) { this.wait(words); this.on = true; this.place = true; handsIn(this.rig, this.r); this.last = performance.now(); }
+  hide() { this.menus.close(); this.on = false; }
+  // the menus (vrmenu.js), or the bulbs while a house is got ready
+  choose(screen, o) { if (!this.on) this.show(''); this.menus.open(screen, o); }
+  wait(words) { this.menus.close(); this.k = 0; this.words = words; }
+  get choosing() { return this.on && this.menus.on; }
+  // stood at your own height (or lifted to one, if you're sat down), and the cards brought up or down to suit
+  stand() { const y = this.r.xr.getCamera().position.y, up = this.comfort ? this.comfort.measure(y) : 0; this.rig.position.y = up; this.group.position.y = THREE.MathUtils.clamp(y + up - 1.6, -0.22, 0.2); }
   // how far it's got: it only ever goes up
   at(k) { this.k = Math.max(this.k, Math.min(1, k)); }
   frame() {
     const t = performance.now(), dt = Math.min(0.1, (t - this.last) / 1000); this.last = t; const xr = this.r.xr.isPresenting;
-    const C = this.comfort; if (this.place && xr) { this.place = false; if (C) C.wear(this.cam); standAt(this.r, this.rig, YOU.x, C ? C.measure(this.r.xr.getCamera().position.y) : 0, YOU.z, 0); } if (C && xr) C.update(dt, 0);
+    const C = this.comfort, M = this.menus; if (this.place && xr) { this.place = false; if (C) C.wear(this.cam); this.stand(); standAt(this.r, this.rig, YOU.x, this.rig.position.y, YOU.z, 0); } if (C && xr) C.update(dt, 0);
     if (!xr) { const a = innerWidth / innerHeight; if (this.cam.aspect !== a) { this.cam.aspect = a; this.cam.updateProjectionMatrix(); } }
-    this.hall.update(dt); this.piece.update(dt, this.k, this.words); handsIdle(); this.r.render(this.scene, this.cam);
+    this.hall.update(dt); if (this.piece.show) this.piece.show(!M.on); if (!M.on) this.piece.update(dt, this.k, this.words); M.update(dt); handsIdle(M.poses); this.r.render(this.scene, this.cam);
   }
   dispose() { this.piece.dispose(); this.env.dispose(); }
 }

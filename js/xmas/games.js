@@ -181,7 +181,7 @@ export class Fling {
     this.queue = g.cast.slice().sort(() => Math.random() - 0.5);
     this.queue.forEach((c, i) => this.lineUp(c, i));
     this.toStart(true); this.next();
-    g.hud.toast('🚀 GRAB whoever\'s up, SPRINT down the run-up and THROW at the white line! (In VR: grip, run, swing and let go.)', 6);
+    g.hud.toast(g.vr ? "Grab whoever's up with the side button, run at the white line, swing and let go!" : '🚀 GRAB whoever\'s up, SPRINT down the run-up and THROW at the white line! (In VR: grip, run, swing and let go.)', 6);
   }
   // (FASTER LOADING, main.js: the family come in one at a time once you're playing. Whoever arrives joins the back of the queue,
   // and if everyone here's been flung, the next one up is whoever arrives next)
@@ -288,7 +288,7 @@ export class Fling {
     const gap = -this.along(p.head);
     const holding = !!(this.carry || this.vrHeld); g.hud.meter(holding ? Math.min(1, this.speed / 5) : null, gap > -0.12 && gap < 1.2);      // (the speed bar: a real bar under the objective)
     if (holding) g.hud.objective(`🚀 ${(this.carry || { c: this.vrHeld }).c.name} · ${gap > 0.12 ? `line in ${gap.toFixed(1)} m` : gap > -0.12 ? 'THROW NOW!' : 'OVER THE LINE!'}`);
-    else if (c && !this.flying) g.hud.objective(`FLING THE FAMILY · ${c.name} is up · ${xr ? 'grab them with the grip' : 'GRAB them'} (${this.thrown.size + 1} of ${this.queue.length})`);
+    else if (c && !this.flying) g.hud.objective(`FLING THE FAMILY · ${c.name} is up · ${xr ? 'squeeze the side button to grab them' : 'GRAB them'} (${this.thrown.size + 1} of ${this.queue.length})`);
     if (!xr) g.touch && g.touch.setGrab(this.carry ? 'THROW' : 'GRAB', !!this.carry && (this.speed > 3.6 || (gap < 1.2 && gap > -0.12)));
     // in the air: when they've come to rest, measure from the line and plant their sign
     if (this.flying) {
@@ -351,7 +351,7 @@ export class Fling {
   }
   finish() {
     const r = this.results.slice().sort((a, b) => b.d - a.d), tot = r.reduce((s, x) => s + x.d, 0), fouls = r.filter(x => x.foul).length;
-    this.g.over('FLING THE FAMILY 🚀', [`Furthest fling: ${r[0] ? r[0].name + ' — ' + r[0].d.toFixed(1) + ' m' : '—'}`, ...r.slice(1, 4).map(x => `${x.name}: ${x.foul ? 'no throw' : x.d.toFixed(1) + ' m'}`), `Total: ${tot.toFixed(1)} m${fouls ? ` · ${fouls} no throw${fouls > 1 ? 's' : ''}` : ''}`, 'Nan: "You\'ll be clearing that lawn up."']);
+    this.g.over('FLING THE FAMILY 🚀', [`Furthest fling: ${r[0] ? r[0].name + ' — ' + r[0].d.toFixed(1) + ' m' : '—'}`, ...r.slice(1, 4).map(x => `${x.name}: ${x.foul ? 'no throw' : x.d.toFixed(1) + ' m'}`), `Total: ${tot.toFixed(1)} m${fouls ? ` · ${fouls} no throw${fouls > 1 ? 's' : ''}` : ''}`, 'Nan: "You\'ll be clearing that lawn up."'], { key: 'fling', title: r[0] && !r[0].foul ? 'What a fling!' : 'Oh dear!', s: r[0] && !r[0].foul ? r[0].d : null, t: r[0] ? r[0].d.toFixed(1) + ' m' : '', low: false, line: r[0] && !r[0].foul ? `${r[0].name} went ${r[0].d.toFixed(1)} metres` : 'No throws counted', more: [`Total ${tot.toFixed(1)} metres`] });
   }
 }
 
