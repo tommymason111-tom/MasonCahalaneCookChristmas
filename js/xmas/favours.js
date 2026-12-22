@@ -48,7 +48,12 @@ addHoldSpecs({ fvmop: { axis: [0, 1, 0], up: [0, 0, 1], at: [0, 1.0, 0], r: 0.01
   fvlights: { axis: [0, 0, 1], up: [0, 1, 0], at: [0, -0.02, 0], r: 0.014 }, fvball: { r: 0.033 }, fvremote: { rest: [0, -0.009, 0.03], fwd: [0, 0, -1] }, fvlead: { axis: [1, 0, 0], up: [0, 1, 0], at: [0, 0.045, 0], r: 0.008 } });
 
 // ---------------------------------------------------------------- how they stand: holding it out to you, and Sophie's poses
-HABITS.fv_offer = { dur: 60, sit: true, keep: true, hand: true, pose(c, r, u, e, t) { const b = Math.sin(t * 2.4) * 0.03; aimMix(r, 'uArmR', -0.12, -0.52, 0.72, e); aimMix(r, 'lArmR', 0.12, 0.2 + b, 1, e); aimMix(r, 'uArmL', 0.16, -1, 0.1, e * 0.7); aimMix(r, 'lArmL', 0.06, -0.9, 0.34, e * 0.7); c.headExtra = { yaw: 0, pitch: 0.04, roll: 0.08 * e }; } };
+// (somebody with a walking stick in their right hand holds out their left: the stick keeps hold of the right arm whatever the pose says, so
+//  Michael's hand used to stay down by his side with the cards in it. Should he put the stick down or pick it up half way, they swap over smoothly)
+const stickHand = (c) => !!(c.stick && c.stick.mode === 'hand'), leftOut = (c) => (c.habit && c.habit.kind === 'fv_offer' && c.habit.left != null ? c.habit.left > 0.5 : stickHand(c));
+HABITS.fv_offer = { dur: 60, sit: true, keep: true, hand: true, pose(c, r, u, e, t, h) { const b = Math.sin(t * 2.4) * 0.03, w = stickHand(c) ? 1 : 0, dt = Math.min(0.1, Math.max(0, t - (h.at ?? t))); h.at = t; h.left = h.left == null ? w : Math.abs(w - h.left) < 0.01 ? w : h.left + (w - h.left) * Math.min(1, dt * 7); const L = h.left, R = 1 - L;
+  aimMix(r, 'uArmR', -0.16, -1, 0.1, e * 0.7 * L); aimMix(r, 'lArmR', -0.06, -0.9, 0.34, e * 0.7 * L); aimMix(r, 'uArmL', 0.16, -1, 0.1, e * 0.7 * R); aimMix(r, 'lArmL', 0.06, -0.9, 0.34, e * 0.7 * R);
+  aimMix(r, 'uArmR', -0.12, -0.52, 0.72, e * R); aimMix(r, 'lArmR', 0.12, 0.2 + b, 1, e * R); aimMix(r, 'uArmL', 0.12, -0.52, 0.72, e * L); aimMix(r, 'lArmL', -0.12, 0.2 + b, 1, e * L); c.headExtra = { yaw: 0, pitch: 0.04, roll: 0.08 * e * (R - L) }; } };
 const POSE = [
   (c, r, e, t) => { aimMix(r, 'uArmR', -0.62, -0.62, -0.12, e); aimMix(r, 'lArmR', 0.55, -0.35, 0.25, e); aimMix(r, 'uArmL', 0.5, 0.25, 0.4, e); aimMix(r, 'lArmL', -0.25, 1, 0.3, e); c.headExtra = { yaw: 0.12 * e, pitch: -0.04, roll: -0.16 * e }; },      // a hand on her hip, the other up by her hair
   (c, r, e, t) => { const j = Math.sin(t * 5) * 0.05; aimMix(r, 'uArmL', 0.75, 0.62 + j, 0.2, e); aimMix(r, 'lArmL', 0.45, 0.9, 0.2, e); aimMix(r, 'uArmR', -0.75, 0.62 - j, 0.2, e); aimMix(r, 'lArmR', -0.45, 0.9, 0.2, e); c.headExtra = { yaw: 0, pitch: -0.12 * e, roll: 0.1 * e }; },      // both arms up
@@ -296,7 +301,7 @@ export class Favour {
   eye(out) { return this.vr ? out.copy(this.p.head) : this.p.camera.getWorldPosition(out); }
   look() { const f = this.p.fwd; return Math.atan2(f.x, f.z); }
   dist(c) { const r = c.rag.root, h = this.p.head; return Math.hypot(r.x - h.x, r.z - h.z); }
-  hand(c, out) { return c.rag.grip('lArmR', out); }
+  hand(c, out) { return c.rag.grip(leftOut(c) ? 'lArmL' : 'lArmR', out); }
   holder() { const h = this.it && this.it.heldBy; if (h && !h.pos) h.pos = this.it.pos.clone(); return h || null; }      // (your hand that's got it)
   gap() { const h = this.holder(); return h ? h.pos.distanceTo(this.hand(this.c, _a)) : 0; }
   stand(x, z) { const nav = this.g.room.nav, h = this.p.head; if (!nav) return true; const k = nav.idx(x, z); return k >= 0 && !!nav.free[k] && nav.clear(_2a.set(h.x, h.z), _2b.set(x, z)); }
