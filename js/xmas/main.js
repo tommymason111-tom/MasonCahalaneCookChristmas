@@ -140,7 +140,9 @@ function tick() {
   if (APP.mending) return;      // (the graphics have been taken away: nothing in the house can be drawn till it's been made again)
   if (APP.world) { if (APP.ui && renderer.xr.isPresenting) try { APP.ui.update(); } catch (e) { console.error('headset cards', e); } APP.world.frame(); }
 }
-const loopOn = () => { looping = true; renderer.setAnimationLoop(() => { const m = APP.meter; if (m) m.begin(); try { tick(); } catch (e) { console.error('frame', e); } if (m) m.end(); }); };
+// (in the headset three.js calls this for the headset's own pictures, and, if it was started once you were already in there, as it is from
+// the title, for the page's as well: the hallway and the whole house were moved on and drawn twice for every picture. Only the headset's count)
+const loopOn = () => { looping = true; renderer.setAnimationLoop((t, f) => { if (!f && renderer.xr.isPresenting) { if (APP.away) wake(); return; } const m = APP.meter; if (m) m.begin(); try { tick(); } catch (e) { console.error('frame', e); } if (m) m.end(); }); };
 
 // ================================================================ A HOUSE, and everything in it
 // SEL: who you are, which house, what to play. W: { first } (the first one, built behind the page's loading screen; the others are
