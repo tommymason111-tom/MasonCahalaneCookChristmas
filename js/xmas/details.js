@@ -80,17 +80,17 @@ export function initDetails(game) {
   D.atlas = new Atlas(2048); D.statics = new Statics(scene, D.atlas); D.taps = new Taps(room);
   D.puffs = new Puffs(scene, 520, false); D.motes = new Puffs(scene, 160, true);
   D.wind = { x: 0.35, z: -0.15 };
-  let cur = null;
+  let cur = null, most = 0;
   D.workMs = 0;
   const work = (budget) => { const st = performance.now(), end = st + budget; try { return work2(end); } finally { D.workMs += performance.now() - st; } };
   const work2 = (end) => {
     while (performance.now() < end) {
-      if (!cur) { const j = jobs.shift(); if (!j) return false; const r = j(); cur = r && typeof r.next === 'function' ? r : null; continue; }
+      most = Math.max(most, jobs.length); if (!cur) { const j = jobs.shift(); if (!j) return false; const r = j(); cur = r && typeof r.next === 'function' ? r : null; continue; }
       const { done } = cur.next(); if (done) cur = null; }
     return true; };
   let chk = 0;
   const api = {
-    D, get skipped() { return D.skipped; }, get placed() { return D.placed; }, get ready() { return !!D.done; },
+    D, get skipped() { return D.skipped; }, get placed() { return D.placed; }, get ready() { return !!D.done; }, get done() { return D.done ? 1 : most ? 1 - jobs.length / most : 0; },
     finish() { while (work(1e6)) {} },
     // built on the loading screen (main.js): a slice of work, then a frame for the loading screen, until it's all done.
     // progress(k) is told how far through it is (0..1, by the jobs left)

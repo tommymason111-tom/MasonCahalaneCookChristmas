@@ -637,7 +637,7 @@ async function restChip() {
 const drawnAside = new WeakSet(), sizeOf = (o) => { let n = 0; o.traverse(x => { const g = x.geometry; if (!g) return; if (g.index) n += g.index.array.byteLength; for (const k in g.attributes) { const A = g.attributes[k], a = A.array || (A.data && A.data.array); if (a) n += a.byteLength; } }); return n; };
 async function drawAside(draw, long, rest) {      // (long: how long at a time, asked again each time: it may change)
   try { const kids = scene.children.slice(), was = new Map(kids.map(o => [o, o.visible])), lit = (o) => { let l = false; o.traverse(x => { if (x.isLight) l = true; }); return l; };
-    const all = kids.filter(o => o.visible && !lit(o)), todo = all.filter(o => !drawnAside.has(o)), back = () => { for (const [o, v] of was) o.visible = v; scene.matrixWorldAutoUpdate = true; };
+    const all = kids.filter(o => (o.visible || o.userData.drawAhead) && !lit(o)), todo = all.filter(o => !drawnAside.has(o)), back = () => { for (const [o, v] of was) o.visible = v; scene.matrixWorldAutoUpdate = true; };
     let t0 = performance.now(); scene.updateMatrixWorld();
     while (todo.length) { const some = new Set(), culled = []; let n = 0; do { const o = todo.shift(); some.add(o); drawnAside.add(o); n += sizeOf(o); } while (todo.length && some.size < 6 && n < 1.2e6);
       for (const o of all) o.visible = some.has(o); scene.matrixWorldAutoUpdate = false;
@@ -654,6 +654,7 @@ const into = (aside, fn) => { const rt = renderer.getRenderTarget(), xr = render
 async function ready() {
   if (!renderer.xr.isPresenting) return; PM('ready'); const aside = asideTarget();
   try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready) { renderer.compile(ch.root, camera, scene); await step(); }
+    await bringing; await getOn(() => true, SLICE);
     await quality.readyShadows(step);
     await drawAside((fn) => into(aside, fn), () => 6, restChip); } catch (e) { console.warn('ready', e); } finally { aside.dispose(); }
 }
@@ -813,12 +814,20 @@ const stage = new THREE.Scene();
 let detKnown = null, detHeld = [], detBusy = false;
 function stageDetails() {
   for (const o of scene.children) if (!detKnown.has(o)) { detKnown.add(o); settleMaterials(o); if (!o.isLight && !o.isCamera && !(o.userData && o.userData.live)) detHeld.push(o); }
-  if (detHeld.length && !detBusy) { detBusy = true; const batch = detHeld.splice(0, 1);      // (one thing at a time: a browser that can't build shaders on its own threads waits for each in turn, a short stop each)
+  if (detHeld.length && !detBusy) { detBusy = true; const batch = detHeld.splice(0, waiting() ? detHeld.length : 1);      // (one thing at a time: a browser that can't build shaders on its own threads waits for each in turn, a short stop each)
     for (const o of batch) { scene.remove(o); stage.add(o); }
     const vis = batch.map(o => o.visible); for (const o of batch) o.visible = true;
     const p = renderer.compileAsync(stage, camera, scene); batch.forEach((o, i) => { o.visible = vis[i]; });      // (the shaders are listed straight away: then they're left to build)
     p.catch(() => {}).then(() => { for (const o of batch) { if (o.parent === stage) { stage.remove(o); scene.add(o); } } detBusy = false; }); }
   if (details && details.ready && !detHeld.length && !detBusy) detKnown = null;
+}
+// WHAT'S LEFT (the little details, and everyone's grip on the things they might hold): got on with while you're still choosing, on the
+// ready screen and behind the headset's hallway, so none of it's left to do in the first moments you're stood in the house
+async function getOn(on, ms) {
+  for (;;) { if (W.dead || !on()) return; let more = false;
+    if (details && !details.ready) { details.build(ms); more = true; } else if (life && life.habits && life.habits.fitSome(ms)) more = true;
+    if (detKnown) { stageDetails(); more = true; } if (!more) return;
+    if (W.at && details && waiting()) W.at(Math.min(0.99, 0.9 + 0.1 * details.done)); await (waiting() ? step() : nextFrame()); }
 }
 async function arrive(id) {
   const s0 = freeSpot();
@@ -853,7 +862,7 @@ function startMode() {
 }
 XM.pending = pending; game.pending = pending; XM.steps = STEPS;
 let allHere; const peopleIn = new Promise(r => { allHere = r; });
-const inAt = () => { if (W.at) W.at(first ? 1 - pending.size / ORDER.length : 0.72 + 0.28 * (1 - pending.size / ORDER.length)); };
+const inAt = () => { if (W.at) W.at(first ? 0.9 * (1 - pending.size / ORDER.length) : 0.72 + 0.18 * (1 - pending.size / ORDER.length)); };
 const bringing = (async () => {
   await pause();
   PM('family');
@@ -872,7 +881,8 @@ const bringing = (async () => {
   try { details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); }      // (then built a few milliseconds a frame: details.update)
   PM('all-in'); XM.allIn = true; blackbox.step('playing');
   // (still on the menu, on a headset: the little details are got on with too, so there's none of that left to do once you're in)
-  while (W.early && !W.dead && details && detKnown) { details.build(6); stageDetails(); await nextFrame(); }
+  // (and on a headset's ready screen)
+  await getOn(() => (W.early || APP.xr) && !player.flatMode && !waiting(), 6);
 })().finally(allHere);
 
 // ---------------- in and out of the headset ----------------
