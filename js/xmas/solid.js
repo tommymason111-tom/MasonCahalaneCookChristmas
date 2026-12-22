@@ -7,6 +7,8 @@
 import * as THREE from 'three';
 
 const CELL = 0.5, TOP = 4.5, LOW = -0.6, _box = new THREE.Box3(), _m = new THREE.Matrix4();
+// how big a shape is, a few hundred corners at a time (three's own way does it in one go: 10 ms and more for a whole wall of the house)
+function* boxOf(g) { const p = g.attributes.position, b = new THREE.Box3(), v = new THREE.Vector3(); for (let i = 0; i < p.count; i++) { b.expandByPoint(v.fromBufferAttribute(p, i)); if (i % 400 === 399) yield; } g.boundingBox = b; }
 export class Solid {
   // skip(object) -> true for what doesn't count
   constructor(scene, skip) { this.scene = scene; this.skip = skip; this.done = false; this.job = this.build(); this.t = 0; this.mark = 0; }
@@ -17,7 +19,7 @@ export class Solid {
     while (work.length) { const o = work.pop(); if (!o.visible || (o !== this.scene && this.skip(o))) continue; for (const c of o.children) work.push(c); if (++n % 60 === 0) yield;
       if (!o.isMesh || o.isInstancedMesh || o.isBatchedMesh || o.isSkinnedMesh || !o.geometry || !o.geometry.attributes.position) continue;
       const m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m || m.visible === false || (m.transparent && (m.opacity < 0.04 || m.blending === THREE.AdditiveBlending || (m.isMeshBasicMaterial && m.opacity < 0.35)))) continue;
-      const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); o.updateWorldMatrix(true, false); _box.copy(g.boundingBox).applyMatrix4(o.matrixWorld); if (_box.max.y < LOW || _box.min.y > TOP || _box.isEmpty() || _box.max.x - _box.min.x > 90) continue;      // (not the sky)
+      const g = o.geometry; if (!g.boundingBox) yield* boxOf(g); o.updateWorldMatrix(true, false); _box.copy(g.boundingBox).applyMatrix4(o.matrixWorld); if (_box.max.y < LOW || _box.min.y > TOP || _box.isEmpty() || _box.max.x - _box.min.x > 90) continue;      // (not the sky)
       all.union(_box); list.push({ g, e: o.matrixWorld.clone().elements, side: m.side ?? 0, flip: o.matrixWorld.determinant() < 0 }); }
     const x0 = this.x0 = Math.max(-45, all.min.x) - 0.01, z0 = this.z0 = Math.max(-45, all.min.z) - 0.01, nx = this.nx = Math.max(1, Math.ceil((Math.min(45, all.max.x) - x0 + 0.02) / CELL)), nz = this.nz = Math.max(1, Math.ceil((Math.min(45, all.max.z) - z0 + 0.02) / CELL)), ny = this.ny = Math.ceil((TOP - LOW) / CELL);
     if (!Number.isFinite(nx * nz) || list.length === 0) { this.nx = this.nz = 0; return; }
