@@ -979,7 +979,7 @@ async function dispose() {
   tidy('physics', () => { const w = physics.world; for (const c of w.constraints.slice()) w.removeConstraint(c); for (const b of w.bodies.slice()) w.removeBody(b); });
   quality.detach(); nextHouse();
   Character.ALL.clear(); Character.sayGate = null; Character.hearers = null; Gait.eye = null; FLOOR.at = null; window.__onSnd = null; look.rich = null;
-  scene.onBeforeRender = () => {}; scene.clear(); stage.clear();
+  scene.onBeforeRender = () => {}; scene.clear(); tidy('stage', () => stage.clear());
 }
 return { replay, plays, playHere, takeMeBack, recentred, heightAgain, SEL, toast: (t, s) => hud.toast(t, s), scene, camera, player, frame, fit: fitCamera, startFlat, toVR, outOfVR, hold, peopleIn, ready, inAt, setPaused, isPaused: () => paused, dispose, W };
 }
