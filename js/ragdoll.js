@@ -54,11 +54,11 @@ const thaw = (v) => { if (v == null || typeof v !== 'object') return v; if (Arra
 const finGuard = (r) => { try { return JSON.stringify([r.defs.map(d => [d.name, d.a, d.b, d.r, d.parent]), Object.keys(r.parts)]); } catch (e) { return Math.random(); } };
 const finGeo = (F) => { const g = new THREE.BufferGeometry(); for (const a of F.attrs) g.setAttribute(a.name, new THREE.BufferAttribute(a.array, a.itemSize, a.normalized));
   if (F.index) g.setIndex(new THREE.BufferAttribute(F.index, 1)); for (const gr of F.groups || []) g.addGroup(gr.start, gr.count, gr.materialIndex); return g; };
-function finPut(key, url, geo, sk, r, before, guard0) { try {
+function finPut(key, url, geo, sk, r, before, guard0, pre) { try {
   if (finGuard(r) !== guard0 || (geo.morphAttributes && Object.keys(geo.morphAttributes).length)) return;
   const state = {}; for (const [k, v] of Object.entries(r)) { if (before.has(k) && before.get(k) === v) continue; if (k === '_lum' || k === '_lumPic' || k === '_webTex' || k === '_clothTex') continue; state[k] = freeze(v); }
   keepData(key, 'fin|' + url, { attrs: Object.entries(geo.attributes).map(([name, a]) => ({ name, array: a.array.slice(), itemSize: a.itemSize, normalized: a.normalized })),
-    index: geo.index ? geo.index.array.slice() : null, groups: geo.groups.map(g => ({ ...g })), si: sk.skinIndex.slice(), sw: sk.skinWeight.slice(), state });
+    index: geo.index ? geo.index.array.slice() : null, groups: geo.groups.map(g => ({ ...g })), pre, si: sk.skinIndex.slice(), sw: sk.skinWeight.slice(), state });
 } catch (e) {} }
 
 // THE SKIN'S OWN LOWEST POINTS (so a body lying on the floor lies ON it): for each part, the points of its skin furthest out
@@ -120,18 +120,21 @@ const skinCache = (() => {
   const hs = (a) => { if (!a) return ''; let h = 7; for (let i = 0; i < a.count; i += 7) h = (Math.imul(h, 31) + Math.round(a.getX(i) * 255) + (a.itemSize > 2 ? Math.round(a.getZ(i) * 255) * 257 : 0)) | 0; return ':' + h; };      // (how the head's turn is shared, see headShare)
   const fp = (src) => { const p = src.geometry.attributes.position, n = p.count; let h = n | 0; const step = Math.max(1, Math.floor(n / 512)); for (let i = 0; i < n; i += step) h = (Math.imul(h, 31) + Math.round(p.getX(i) * 1e4) + Math.round(p.getY(i) * 1e4) * 7 + Math.round(p.getZ(i) * 1e4) * 13) | 0; return n + ':' + h + ':' + (src.geometry.index ? src.geometry.index.count : 0) + hs(src.geometry.attributes._headw); };
   return {
+    // (the key straight away; read(): what's kept under it, or null)
     async get(rag, url, src) {
-      const out = { key: null, hit: null };
-      try { if (!rag._optsKey) return out; out.key = [url, fp(src), import.meta.url.split('?')[1] || '', skinCaps().skin, rag._optsKey].join('|');
-        const db = await open(); if (!db) { out.key = null; return out; }
+      const out = { key: null, hit: null, read: () => this.read(out) };
+      try { if (!rag._optsKey) return out; out.key = [url, fp(src), import.meta.url.split('?')[1] || '', skinCaps().skin, rag._optsKey].join('|'); } catch (e) { out.key = null; }
+      return out;
+    },
+    async read(out) { if (!out.key) return null;
+      try { const db = await open(); if (!db) return null;
         const rec = await new Promise((res) => { try { const rq = tx(db, 'readonly').get(out.key); rq.onsuccess = () => res(rq.result || null); rq.onerror = () => res(null); } catch (e) { res(null); } });
-        if (!rec || !rec.attrs) return out;
+        if (!rec || !rec.attrs) return null;
         const geo = new THREE.BufferGeometry();
         for (const a of rec.attrs) geo.setAttribute(a.name, new THREE.BufferAttribute(a.array, a.itemSize, a.normalized));
         if (rec.index) geo.setIndex(new THREE.BufferAttribute(rec.index, 1));
-        out.hit = { geo, si: rec.si, sw: rec.sw, rigged: rec.rigged, cutTris: rec.cutTris ? Array.from(rec.cutTris) : rec.cutTris, cutTriangles: rec.cutTriangles };
-      } catch (e) { out.hit = null; }
-      return out;
+        return { geo, si: rec.si, sw: rec.sw, rigged: rec.rigged, cutTris: rec.cutTris ? Array.from(rec.cutTris) : rec.cutTris, cutTriangles: rec.cutTriangles };
+      } catch (e) { return null; }
     },
     put(SK, geo, si, sw, rag) {
       if (!SK.key) return;
@@ -478,7 +481,10 @@ export class Ragdoll {
     src.updateWorldMatrix(true, false);
     // SKIN CACHE: everything up to the smoothed skin weights is kept on the device after the first time (skinCache below),
     // so the next load only does the light finishing steps
-    const SK = await skinCache.get(this, url, src), hit = SK.hit;
+    // (THE FINISHED SKIN FIRST, further down: if that's kept, or came ready-made with the game (piccache.js), nothing else is needed)
+    const SK = await skinCache.get(this, url, src), FK = SK.key ? 'fin|' + SK.key + '|' + ver('js/ragdoll.js', 'js/xmas/family.js', 'js/xmas/fingermarks.js', 'js/squad.js', 'js/quality.js', 'js/rig.js', 'js/segment.js', 'js/skirt.js', 'js/famtex.js', 'js/legs.js') + (NO_RIG ? '|norig' : '') + (this.shoulderOf ? '|' + ver('js/shoulders.js', 'js/xmas/shoulders/' + this.shoulderOf + '.js') + (NO_SHOULDERS ? 'off' : '') : '') : null, FIN = FK ? await getData(FK) : null;
+    if (!FIN) SK.hit = await SK.read();
+    const hit = FIN ? { ...FIN.pre, geo: finGeo(FIN), si: FIN.si, sw: FIN.sw } : SK.hit;
     let geo;
     if (hit) geo = hit.geo; else {
     const quantN = src.geometry.attributes.normal && !(src.geometry.attributes.normal.array instanceof Float32Array);      // (squashed into 8 bits: too rough for the smoothing up close)
@@ -543,7 +549,7 @@ export class Ragdoll {
     mat.map && (mat.map.anisotropy = 4);
     // emote paint: dye the hair (dark texels on the top of the head), turn the skin orange, put a navy coat on (clothes
     // between the knees and the neck), all from the model's own texture. Heights are bind-pose fractions of the model.
-    geo.computeBoundingBox(); const bb = geo.boundingBox, hgt = bb.max.y - bb.min.y;
+    geo.computeBoundingBox(); const bb = hit && hit.bb ? hit.bb : { min: { y: geo.boundingBox.min.y }, max: { y: geo.boundingBox.max.y } }, hgt = bb.max.y - bb.min.y;
     const paint = this.paint = { uOrange: { value: 0 }, uHair: { value: 0 }, uHairCol: { value: new THREE.Color(0x39ff14) }, uCoat: { value: 0 }, uCoatCol: { value: new THREE.Color(0x14213d) },
       uHairY: { value: bb.max.y - hgt * 0.065 }, uCoatY: { value: new THREE.Vector2(bb.min.y + hgt * 0.3, bb.min.y + hgt * 0.84) },
       uBlink: { value: 0 }, uEyeL: { value: new THREE.Vector3() }, uEyeR: { value: new THREE.Vector3() }, uEyeSz: { value: new THREE.Vector2(0.015, 0.008) }, uLidCol: { value: new THREE.Color() },
@@ -620,7 +626,7 @@ export class Ragdoll {
 
     // ---- automatic skinning: weight each vertex by closeness to each bone segment ----
     let skinIndex, skinWeight;
-    if (hit) { skinIndex = hit.si; skinWeight = hit.sw; this.rigged = hit.rigged; this._cutTris = hit.cutTris; this.cutTriangles = hit.cutTriangles; } else {
+    if (hit) { skinIndex = hit.si; skinWeight = hit.sw; this.rigged = hit.rigged; this._cutTris = hit.cutTris && Array.from(hit.cutTris); this.cutTriangles = hit.cutTriangles; } else {
     const pos = geo.attributes.position, n = pos.count;
     skinIndex = new Uint16Array(n * 4); skinWeight = new Float32Array(n * 4);
     const ds = new Float32Array(this.defs.length);
@@ -911,10 +917,9 @@ export class Ragdoll {
     // anyone's skinned makes it afresh), with what those steps work out about the person (where their hands, feet and fingers
     // are), and simply put back the next time. Anything those steps make that can't be kept as plain numbers: it's not kept,
     // and done afresh each time as before
-    const FK = SK.key ? 'fin|' + SK.key + '|' + ver('js/ragdoll.js', 'js/xmas/family.js', 'js/xmas/fingermarks.js', 'js/squad.js', 'js/quality.js', 'js/rig.js', 'js/segment.js', 'js/skirt.js', 'js/famtex.js', 'js/legs.js') + (NO_RIG ? '|norig' : '') + (this.shoulderOf ? '|' + ver('js/shoulders.js', 'js/xmas/shoulders/' + this.shoulderOf + '.js') + (NO_SHOULDERS ? 'off' : '') : '') : null, FIN = FK ? await getData(FK) : null;
     this.finKey = FK;      // (which finished skin this is: what's worked out about their hands later is kept by it too, xmas/habits.js)
     let sk = null;
-    if (FIN) try { geo = finGeo(FIN); for (const k in FIN.state) this[k] = thaw(FIN.state[k]); sk = { skinIndex: FIN.si, skinWeight: FIN.sw }; this.finCached = true; } catch (e) { sk = null; }
+    if (FIN) try { for (const k in FIN.state) this[k] = thaw(FIN.state[k]); sk = { skinIndex: FIN.si, skinWeight: FIN.sw }; this.finCached = true; } catch (e) { sk = null; }
     if (!sk) {
       const before = new Map(Object.entries(this)), guard0 = finGuard(this);
       // (a phone or headset doesn't keep the full-size pictures: a dress that's cut as cloth reads them from the model's own file, the first time only)
@@ -972,7 +977,7 @@ export class Ragdoll {
       if (marked) { underMarks(this, geo); geo.deleteAttribute('_part'); geo.deleteAttribute('_bare'); }
       // (NATURAL SHOULDERS: the arms hang from sloping shoulders, not from a ball: shoulders.js)
       if (this.shoulderOf && this.fineRig !== false && !NO_RIG && !this.rigid && !NO_SHOULDERS) { await pace(); try { const D = (await import('./xmas/shoulders/' + this.shoulderOf + '.js')).default; sk = await naturalShoulders(this, geo, sk, D, pace); } catch (e) { console.warn('shoulders', e); } }
-      if (FK) finPut(FK, url, geo, sk, this, before, guard0);
+      if (FK) finPut(FK, url, geo, sk, this, before, guard0, { rigged: this.rigged, cutTris: this._cutTris ? Int32Array.from(this._cutTris) : this._cutTris, cutTriangles: this.cutTriangles, bb });
     }
     geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(sk.skinIndex, 4));
     geo.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sk.skinWeight, 4));
@@ -1961,6 +1966,8 @@ export class Ragdoll {
     let r = 0; for (const p of this.list) r = Math.max(r, S.center.distanceTo(p.body.position));
     S.radius = r + 0.5 * (this.height / 1.68) * (1 + Math.max(0, this.fat || 0));
     if (!Number.isFinite(S.radius) || !Number.isFinite(S.center.x)) { S.center.set(0, 0, 0); S.radius = 1e6; }      // (never hidden by a bad number)
+    // (and the box they fit in, hands, hair, clothes and all, stood on the floor: what's wholly behind a wall isn't drawn in a headset: occlude.js)
+    { const B = S.box || (S.box = new THREE.Box3()), m = 0.42 * (this.height / 1.68) * (1 + Math.max(0, this.fat || 0)), fl = FLOOR.at ? FLOOR.at(S.center.x, S.center.z) || 0 : 0; B.min.set(x0 - m, y0 - m, z0 - m); B.max.set(x1 + m, y1 + m, z1 + m); if (B.min.y < fl && y0 > fl - 0.1) B.min.y = fl + 0.001; if (S.radius > 1e5) B.makeEmpty(); }
     if (!this._skin || this._skinN !== this.group.children.length) { this._skinN = this.group.children.length; this._skin = []; this.group.traverse(o => { if (o.isSkinnedMesh) this._skin.push(o); }); }
     for (const m of this._skin) { m.boundingSphere = S; m.frustumCulled = true; }
   }

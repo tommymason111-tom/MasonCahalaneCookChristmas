@@ -16,6 +16,7 @@ import { SQUAD, SquadMember } from '../squad.js';
 import { Gait } from '../gait.js';
 import { mergeMaterialGroups, atlasSigns, settleMaterials, sortByShader } from '../perf.js';
 import { bothEyesAtOnce } from '../stereo.js';
+import { Walls } from '../occlude.js';
 import * as quality from '../quality.js';
 import { buildSandyBay } from '../levels/sandybay.js';
 import { buildTewkesRoad } from '../levels/tewkes.js';
@@ -125,8 +126,9 @@ const frameWaiters = [];
 let looping = false, stepAt = 0; const STEPS = [];      // (how long each step took between frames: XM.steps)
 const nextFrame = () => { if (stepAt) { STEPS.push(Math.round(performance.now() - stepAt)); if (STEPS.length > 400) STEPS.shift(); }
   return new Promise(r => { let done = false; const go = () => { if (done) return; done = true; stepAt = performance.now(); r(); }; frameWaiters.push(go); if (!looping) requestAnimationFrame(() => setTimeout(go, 0)); setTimeout(go, 150); }); };      // (the next frame drawn: or a moment, if none are)
-// (with the hallway up there's nothing to keep smooth but the hallway: as much as fits in each picture's slice, not one step a picture)
-const waiting = () => !!(APP.wait && APP.wait.on), SLICE = 14, pause = () => (waiting() ? step() : nextFrame());
+const calm = async () => { do await nextFrame(); while (APP.wait && APP.wait.on && renderer.xr.isPresenting && APP.wait.rest((APP.session && APP.session.frameRate) || 72)); };      // (and while you're choosing in the hallway, it leaves it alone when it needs it: vrwait.js)
+// (with the hallway up there's nothing to keep smooth but the hallway: as much as fits between two pictures of it, not one step a picture)
+const waiting = () => !!(APP.wait && APP.wait.on), SLICE = () => (waiting() && renderer.xr.isPresenting ? APP.wait.spare((APP.session && APP.session.frameRate) || 72) : 14), pause = () => (waiting() ? step() : nextFrame());
 Ragdoll.pace = pause;
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 const wake = () => { if (frameWaiters.length) { const w = frameWaiters.splice(0); setTimeout(() => { for (const f of w) f(); }, 0); } };      // (the bringing-in's steps: one a frame, just after it)
@@ -192,17 +194,18 @@ player.room = room;
 lp(61); await breath();
 PM('spawns'); await cleanSpawns(room); const spawnGuard = { items, room, loose: null }; guardSpawns(spawnGuard);      // (no food spawned in or on anything else, respawns included: feednan.js)
 // the Christmas spread: food on every table and counter (again on an in-place restart)
-function spreadFood() {
+function* foodBits() {      // (a few at a time while the house is got ready, all at once when you start again)
   const spots = (room.spawns || []).slice().sort(() => Math.random() - 0.5); let i = 0;
-  for (const s of spots) items.spawn(XMAS_SPREAD[i++ % XMAS_SPREAD.length], s);
+  for (const s of spots) { items.spawn(XMAS_SPREAD[i++ % XMAS_SPREAD.length], s); if (!(i % 3)) yield; }
   items.minFood = Math.min(60, spots.length); items.respawnDelay = 6;
   // particular foods and drinks at particular spots (Sandy Bay: the drinks in the fridge in the shed)
-  for (const f of room.fixedSpawns || []) items.spawn(f.id, f.pos);
+  for (const f of room.fixedSpawns || []) { items.spawn(f.id, f.pos); if (!(++i % 3)) yield; }
   // Nan's chocolate tin
   // Nan's tin: just her Quality Street, two of them with room round each (nothing else piled on or round it)
   if (room.stash) for (let i = 0; i < 2; i++) items.spawn('qstreet', new THREE.Vector3(room.stash.x + (i - 0.5) * 0.09, room.stash.y + 0.03, room.stash.z));
 }
-spreadFood();
+function spreadFood() { for (const _ of foodBits()); }
+for (const _ of foodBits()) await step();
 
 // ---------------- the family ----------------
 const cast = []; player.cast = cast;
@@ -255,7 +258,7 @@ const G = { time: 0, over: false };
 const ctx = { head: player.head, fwd: player.fwd, player, items };
 const game = { touch: null, scene, camera, renderer, room, player, items, cast, who, words, crumbs, tint, hud, sfx, me: ME, modeId: SEL.mode, G, physics,
   say: (id, bank, pri) => { const c = who(id); return c ? c.say(bank, pri) : false; },
-  over: (title, lines, info) => gameOver(title, lines, info), afterWarm: [] };
+  over: (title, lines, info) => gameOver(title, lines, info), afterWarm: [], get jokes() { return CRACKER_JOKES; }, grabOrThrow: () => grabOrThrow() };
 // ---------------- seats: every seat in the house (sofas, chairs, stools, the deck sofa), and who's in them ----------------
 // claim(seat, who) / release(who) / taken(seat, who): Nan's seat in Feed Nan, Michael's sit-downs and yours all go through
 // here, and the family's own sit-downs (life.js) see yours in its seat list too, so nobody sits on anybody
@@ -420,6 +423,7 @@ const touch = useTouch({
     ndc.set((x / window.innerWidth) * 2 - 1, -(y / window.innerHeight) * 2 + 1);
     raycaster.setFromCamera(ndc, camera);
     const ray = raycaster.ray, reach = 3;
+    if (mode && mode.onTapRay && mode.onTapRay(ray)) return;      // (Nan's Hangry, lending someone a hand: favours.js)
     let best = null, bd = Infinity;
     for (const it of items.items) { if (it.heldBy || it.dead) continue;
       const along = _a.subVectors(it.pos, ray.origin).dot(ray.direction);
@@ -537,6 +541,7 @@ function aimTarget() {
 }
 function grabOrThrow() {
   if (G.over) return;
+  if (mode && mode.onThrow && mode.onThrow()) return;      // (the mop's a scrub, the phone's a snap: favours.js)
   if (carrier && carrier.who) { camera.getWorldDirection(_b); _b.y = 0; _b.normalize(); const v = 3 + Math.min(5, runSpeed) * 1.1; const c = carrier.launch(_b.x, _b.z, v, 3.2);
     if (c) { sfx('throw', c.pos, 1); words.show(runSpeed > 3.5 ? 'MEGA THROW!' : 'THROW!', c.pos.clone().add({ x: 0, y: 1, z: 0 }), '#ff5a36', 0.24, 1.1); } return; }
   if (loose && loose.throw()) return;
@@ -685,6 +690,8 @@ async function ready() {
   if (!renderer.xr.isPresenting) return; PM('ready'); const aside = asideTarget();
   try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready) { renderer.compile(ch.root, camera, scene); await step(); }
     await bringing; await getOn(() => true, SLICE); PM('left-done');
+    // (which walls hide what's worked out here, before the door opens: occlude.js)
+    if (stereo && stereo.hide !== false) { const w = scene.userData.walls || (scene.userData.walls = new Walls()); while (!w.done && !W.dead) { w.work(scene, Math.min(4, SLICE())); await step(); } } PM('walls');
     await quality.readyShadows(step);
     await drawAside((fn) => into(aside, fn), () => 10, restChip); PM('sent'); if (W.at) W.at(0.96);
     await rehearse(aside); APP.rehearsed = true; PM('rehearsed'); } catch (e) { console.warn('ready', e); } finally { aside.dispose(); }
@@ -859,7 +866,7 @@ function stageDetails() {
 // ready screen and behind the headset's hallway, so none of it's left to do in the first moments you're stood in the house
 async function getOn(on, ms) {
   for (;;) { if (W.dead || !on()) return; let more = false;
-    if (details && !details.ready) { details.build(ms); more = true; } else if (life && life.habits && life.habits.fitSome(ms)) more = true;
+    if (details && !details.ready) { details.build(typeof ms === 'function' ? ms() : ms); more = true; } else if (life && life.habits && life.habits.fitSome(typeof ms === 'function' ? ms() : ms)) more = true;
     if (detKnown) { stageDetails(); more = true; } if (!more) return;
     if (W.at && details && waiting()) W.at(Math.min(0.95, 0.85 + 0.1 * details.done)); await (waiting() ? step() : nextFrame()); }
 }
@@ -1004,7 +1011,7 @@ async function switchTo(pick = {}, { fresh = false } = {}) {
   const to = allowed({ ...APP.pick, ...pick }), t0 = performance.now(), T = { ...to }, lap = (k) => { const t = performance.now(); T[k] = Math.round(t - lap.t); lap.t = t; }; lap.t = t0;
   try {
     blackbox.begin([to.me, to.place, to.mode].join(' ')); PM('switch');
-    const page = !renderer.xr.isPresenting && !waiting(), hall = page ? PAGE : hallNow(); if (!hall.on) hall.show(sayWait(to)); else hall.wait(sayWait(to)); setPace(page ? null : nextFrame, SLICE); await nextFrame(); await nextFrame();      // (it's on screen before anything's touched)
+    const page = !renderer.xr.isPresenting && !waiting(), hall = page ? PAGE : hallNow(); if (!hall.on) hall.show(sayWait(to)); else hall.wait(sayWait(to)); setPace(page ? null : calm, SLICE); await nextFrame(); await nextFrame();      // (it's on screen before anything's touched)
     const old = APP.world; APP.world = null; if (old) await old.dispose(); lap('out');
     if (!fresh) T.cleared = await clearHouse(APP.wait); if (page) { window.__ls('house'); await sleep(0); } lap('clear');
     hall.at(0.05); APP.pick = to;
@@ -1050,7 +1057,7 @@ const vrBtn = document.getElementById('enter-vr');
 async function enterVR() {
   shutMenu(); const w = APP.world; if (APP.busy) return; document.body.classList.add('in-vr', 'playing'); if (!w) { vrStart(); return; }
   if (w.W.waited) { w.toVR(); return; }
-  APP.busy = true; const hall = hallNow(); if (!hall.on) hall.show(sayWait()); w.W.at = (k) => hall.at(k); w.inAt(); setPace(nextFrame, SLICE);
+  APP.busy = true; const hall = hallNow(); if (!hall.on) hall.show(sayWait()); w.W.at = (k) => hall.at(k); w.inAt(); setPace(calm, SLICE);
   try { await nextFrame(); await w.peopleIn; await w.ready(); w.W.waited = true; } finally { setPace(null); APP.busy = false; }
   w.W.at = null; if (renderer.xr.isPresenting) w.toVR(); hall.hide();
 }
@@ -1117,20 +1124,20 @@ if (!looping) loopOn();
 if (renderer.xr.isPresenting && waiting()) { document.getElementById('ready-screen').hidden = true; enterVR().catch(e => console.warn('VR', e)); }
 // (a headset: the hallway's made ready while you're looking at the ready screen, so it's there the moment it's wanted)
 if (SMALL_DEVICE) hallReady();
-async function hallReady() { for (let i = 0; i < 40 && !APP.xr; i++) await sleep(50); if (!APP.xr) return; if (APP.hallIs) return APP.hallIs; return (APP.hallIs = (async () => { PM('hall'); await nextFrame(); const h = hallNow(), M = h.menus, all = () => partsOf(h.scene), sent = new Set(), send = async (ms) => { let t0 = 0; for (const t of all()) if (t.isTexture && !t.isRenderTargetTexture && !sent.has(t)) { sent.add(t); if (performance.now() - t0 > ms) { await nextFrame(); t0 = performance.now(); } try { renderer.initTexture(t); } catch (e) {} } };      // (a few at a time)
+async function hallReady() { for (let i = 0; i < 40 && !APP.xr; i++) await sleep(50); if (!APP.xr) return; if (APP.hallIs) return APP.hallIs; return (APP.hallIs = (async () => { PM('hall'); await Promise.race([piccache.hallPics, sleep(3000)]); await nextFrame(); const h = hallNow(), M = h.menus, all = () => partsOf(h.scene), sent = new Set(), send = async (ms) => { let t0 = 0; for (const t of all()) if (t.isTexture && !t.isRenderTargetTexture && !sent.has(t)) { sent.add(t); if (performance.now() - t0 > ms) { await nextFrame(); t0 = performance.now(); } try { renderer.initTexture(t); } catch (e) {} } };      // (a few at a time)
   PM('hall-made'); try { await renderer.compileAsync(h.scene, h.cam); } catch (e) {} PM('hall-shaders'); await send(24); PM('hall-up'); APP.hallUp = true; if (APP.onHall) APP.onHall();
   while (APP.wait === h && !h.on && !M.painted) { await nextFrame(); if (!h.on) M.ahead(); } if (APP.wait === h && !h.on) { try { await renderer.compileAsync(h.scene, h.cam); } catch (e) {} await send(4); } })()); }
 // (a headset: the house for what's picked so far, begun behind the menu, and begun again if that changes; then, once LET'S GO's
 // pressed, the rest of it as fast as it'll go. A change of mind stops it at its next step, and what there is of it is put away
 // just as a house is when you leave it)
 async function chosen() {
-  const same = (a, b) => a.me === b.me && a.place === b.place && a.mode === b.mode, frame = nextFrame, bit = () => (waiting() ? 5 : 8);      // (with the hallway up round somebody, less at a time)
+  const same = (a, b) => a.me === b.me && a.place === b.place && a.mode === b.mode, frame = nextFrame, bit = () => (waiting() ? SLICE() : 8);      // (with the hallway up round somebody, less at a time)
   let went = null, stir = () => {}, failed = 0; const hear = () => stir(), news = () => new Promise(r => { stir = r; }), want = () => went || allowed({ ...window.xmasSel });
   window.xmasMenu.then(p => { went = allowed(p); PM('go'); blackbox.begin([went.me, went.place, went.mode].join(' ')); stir(); }); addEventListener('xm-pick', hear); await sleep(0);
   if (!went && !APP.hallUp) await Promise.race([hallReady(), sleep(1500), news()]);      // (the hallway first: PLAY IN VR is there sooner, and the house has all the time you spend choosing)
   try { for (let again = false; ; again = true) {
     const pick = APP.pick = want(), W = { first: true, early: !went, again }; let world = null, wrong = null;
-    const inHall = () => { const h = APP.wait; W.hall = true; W.at = (k) => { h.at(k); window.__lp && window.__lp(100 * k); }; W.at(W.far ? W.far() : (W.p || 0) / 200); setPace(nextFrame, SLICE); };      // (they've gone in from the title: the bulbs come on as it's built)
+    const inHall = () => { const h = APP.wait; W.hall = true; W.at = (k) => { h.at(k); window.__lp && window.__lp(100 * k); }; W.at(W.far ? W.far() : (W.p || 0) / 200); setPace(calm, SLICE); };      // (they've gone in from the title: the bulbs come on as it's built)
     const hurry = () => { if (went && W.early) { W.early = false; if (waiting()) inHall(); else { setPace(null); window.__lp && window.__lp(W.p || 0); } } };
     if (went && waiting()) inHall(); else setPace(went ? null : frame, bit); const done = buildWorld(pick, W).then(w => { world = w; }, e => { wrong = e; });
     while (same(want(), pick) && !(went && (world || wrong))) { const n = news(); hurry(); await (world || wrong ? n : Promise.race([done, n])); }

@@ -351,7 +351,7 @@ export function herringTex() {
       d[q] = Math.min(255, (122 + warm * 10) * k); d[q + 1] = Math.min(255, (116 + warm * 6) * k); d[q + 2] = Math.min(255, (108 + warm * 2) * k); d[q + 3] = 255;
     }
     g.putImageData(img, 0, 0);
-  }, { cache: { id: 'herring', file: 'js/levels/sandybay_tex.js' } }));
+  }, { cache: { id: 'hall herring', file: 'js/levels/sandybay_tex.js' } }));
 }
 // LIGHT GREY-BEIGE OAK wide-plank laminate (the kitchen-diner, the living room, the front-door entry): 2.4 m square,
 // boards 0.2 m x 1.2 m staggered, long soft grain, knots, a hairline bevel

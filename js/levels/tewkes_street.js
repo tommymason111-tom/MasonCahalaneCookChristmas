@@ -24,7 +24,7 @@ export async function buildStreet(C, H) {
   await step();
   // ======================================================== THE ROAD, THE PAVEMENTS, THE KERBS
   polyFloor([[[-90, ZPAVE], [90, ZPAVE], [90, ZROAD], [-90, ZROAD]], [[-90, ZROAD2], [90, ZROAD2], [90, ZPAVE2], [-90, ZPAVE2]], [[-49.5, -40], [-47.5, -40], [-47.5, ZPAVE], [-49.5, ZPAVE]], [[-41.5, -40], [-39.5, -40], [-39.5, ZPAVE], [-41.5, ZPAVE]],
-    [[44.5, ZPAVE2], [46.5, ZPAVE2], [46.5, 60], [44.5, 60]], [[52.5, ZPAVE2], [54.5, ZPAVE2], [54.5, 60], [52.5, 60]]], TX.driveTex(), 0.003, 2.2);
+    [[44.5, ZPAVE2], [46.5, ZPAVE2], [46.5, 60], [44.5, 60]], [[52.5, ZPAVE2], [54.5, ZPAVE2], [54.5, 60], [52.5, 60]]], TX.driveTex(), 0.003, 2.2); await step();
   polyFloor([[[-90, ZROAD], [90, ZROAD], [90, ZROAD2], [-90, ZROAD2]], [[-47.5, -40], [-41.5, -40], [-41.5, ZROAD], [-47.5, ZROAD]], [[46.5, ZROAD2], [52.5, ZROAD2], [52.5, 60], [46.5, 60]]], TX.tarmacTex(), 0.0025, 2.0);
   // kerbs (dropped at the drives), the gullies, a give-way at each junction
   const drops = [[0.2, 5.4], [-14.0, -11.0], [12.0, 15.0], [-30.0, -27.2], [28.0, 30.8]];
@@ -37,14 +37,14 @@ export async function buildStreet(C, H) {
   // (nobody wanders into the neighbours' gardens or the houses across the road: the edge of the pavement is as far as anyone goes)
   k.blockers.push({ x0: -14, x1: 14, z0: ZPAVE2 + 0.1, z1: 17.5, y1: 1, hard: true }, { x0: -14, x1: XPW, z0: -18, z1: ZPAVE - 0.05, y1: 2, hard: true }, ...(C.fling ? [{ x0: XPE, x1: 32, z0: -18, z1: FLANE.z0, y1: 2, hard: true }, { x0: XPE, x1: 32, z0: FLANE.z1, z1: ZPAVE - 0.05, y1: 2, hard: true }, { x0: FLANE.x1, x1: 32, z0: -18, z1: ZPAVE, y1: 2, hard: true }] : [{ x0: XPE, x1: 14, z0: -18, z1: ZPAVE - 0.05, y1: 2, hard: true }]));      // (Fling: a strip open over next door's back garden)
   // the street sign at the end of the drive
-  { const sign = TX.streetSignTex('TEWKES ROAD', 'CANVEY ISLAND · SS8'); for (const [x, z, ry] of [[-6.8, ZPAVE + 0.2, 0], [9.0, ZPAVE2 + 0.25, PI]]) { for (const dx of [-0.55, 0.55]) k.box(0.06, 1.0, 0.06, x + dx, 0.5, z, 0x2a2a2a); k.box(1.25, 0.32, 0.04, x, 1.0, z, 0x2a2a2a); k.label('TEWKES ROAD', 1.2, 0.28, [x, 1.0, z + (ry ? -0.025 : 0.025)], [0, ry, 0], { tex: sign }); } }
+  { const sign = TX.streetSignTex('TEWKES ROAD', 'CANVEY ISLAND · SS8'); await step(); for (const [x, z, ry] of [[-6.8, ZPAVE + 0.2, 0], [9.0, ZPAVE2 + 0.25, PI]]) { for (const dx of [-0.55, 0.55]) k.box(0.06, 1.0, 0.06, x + dx, 0.5, z, 0x2a2a2a); k.box(1.25, 0.32, 0.04, x, 1.0, z, 0x2a2a2a); k.label('TEWKES ROAD', 1.2, 0.28, [x, 1.0, z + (ry ? -0.025 : 0.025)], [0, ry, 0], { tex: sign }); } }
 
   await step();
   // ======================================================== TELEGRAPH POLES AND WIRES, STREET LAMPS
   const pole = (x, z) => { k.cyl(0.11, 0.14, 8.0, x, 4.0, z, 0x5a4a3a, 8, { block: true }); k.box(1.1, 0.1, 0.1, x, 7.4, z, 0x4a3a2a); for (const dx of [-0.45, -0.15, 0.15, 0.45]) k.cyl(0.03, 0.03, 0.08, x + dx, 7.48, z, 0x8a8a8a, 6); for (let i = 0; i < 6; i++) k.box(0.14, 0.02, 0.04, x, 0.6 + i * 0.3, z + 0.12, 0x6a6a6a); return new THREE.Vector3(x, 7.5, z); };
   const wire = (a, b, sag = 0.5) => { const n = 10; for (let i = 0; i < n; i++) { const t0 = i / n, t1 = (i + 1) / n, P = (t) => new THREE.Vector3().lerpVectors(a, b, t).add(new THREE.Vector3(0, -sag * 4 * t * (1 - t), 0)); stick(k, P(t0), P(t1), 0.008, 0.008, 0x1a1a1a, 3); } };
   const poles = [-56, -32, -7.4, 17, 41].map(x => pole(x, ZPAVE + 0.35));
-  for (let i = 0; i < poles.length - 1; i++) { wire(poles[i], poles[i + 1], 0.6); wire(poles[i].clone().add(new THREE.Vector3(0.3, -0.05, 0)), poles[i + 1].clone().add(new THREE.Vector3(0.3, -0.05, 0)), 0.65); }
+  for (let i = 0; i < poles.length - 1; i++) { wire(poles[i], poles[i + 1], 0.6); wire(poles[i].clone().add(new THREE.Vector3(0.3, -0.05, 0)), poles[i + 1].clone().add(new THREE.Vector3(0.3, -0.05, 0)), 0.65); await step(); }
   wire(poles[2], new THREE.Vector3(-1.5, 3.4, -0.2), 0.45); wire(poles[2], new THREE.Vector3(-11.0, 3.2, 0.0), 0.4); wire(poles[3], new THREE.Vector3(12.5, 3.2, 0.2), 0.4); wire(poles[2], new THREE.Vector3(-4.0, 3.2, FRONT2 + 0.1), 0.6); wire(poles[3], new THREE.Vector3(14.0, 3.2, FRONT2 + 0.1), 0.6);
   await step();
   lampPost(k, 4.2, ZPAVE2 + 0.4, PI); lampPost(k, -24, ZPAVE + 0.4, 0); lampPost(k, 28, ZPAVE + 0.4, 0); lampPost(k, -40, ZPAVE2 + 0.4, PI);
@@ -79,18 +79,18 @@ export async function buildStreet(C, H) {
   await step();
   const L1 = [[0xff3030, 0x30ff50, 0x3080ff, 0xffd030], [0xfff6e0]], L2 = [[0x80c8ff], [0xffffff]], L4 = [[0xffd030], [0xfff6e0]];
   // our side: next door both ways, one more each way
-  neighbour(-18.6, -9.6, -0.6, 1, { v: 1, chimney: true, gable: 'right', door: 'left', lights: L1, drive: 'right', car: 0x8a1a1a });
-  neighbour(9.8, 18.8, 0.2, 1, { v: 2, gable: 'left', door: 'right', win: 0x3a3d42, lights: L2, drive: 'left' });
+  neighbour(-18.6, -9.6, -0.6, 1, { v: 1, chimney: true, gable: 'right', door: 'left', lights: L1, drive: 'right', car: 0x8a1a1a }); await step();
+  neighbour(9.8, 18.8, 0.2, 1, { v: 2, gable: 'left', door: 'right', win: 0x3a3d42, lights: L2, drive: 'left' }); await step();
   neighbour(-34.6, -25.4, -0.3, 1, { v: 3, gable: 'left', lights: L4 });
   await step();
-  neighbour(25.2, 34.4, 0.0, 1, { v: 4, chimney: true, gable: 'right', lights: L1, car: 0x1e3a6a });
+  neighbour(25.2, 34.4, 0.0, 1, { v: 4, chimney: true, gable: 'right', lights: L1, car: 0x1e3a6a }); await step();
   // the fences between the front gardens (brown, close-boarded, low at the front)
   for (const x of [-9.0, -24.6, 9.2, 24.6]) { k.texBox(0.05, 1.2, 6.0, x, 0.6, 3.0, TX.closeBoardTex(), { tile: 0.8, block: true }); }
   // across the road (their fronts face us)
   const ACROSS = [[-37.5, -28.5, 'left', 0, false], [-21.5, -12.5, 'right', 1, true], [-6.5, 2.5, 'left', 2, false], [9.0, 18.0, 'right', 3, true], [24.5, 33.5, 'left', 4, false]];
   await step();
-  for (const [x0, x1, gable, i, ch] of ACROSS) neighbour(x0, x1, FRONT2, -1, { v: i + 2, chimney: ch, gable, door: i % 2 ? 'left' : 'right', win: i % 2 ? 0x3a3d42 : 0xf4f2ec, lights: [L1, L2, L4][i % 3], drive: i % 2 ? 'left' : 'right', car: i % 2 ? [0xf4f4f0, 0x2a2a2a][i % 2] : null });
-  car(k, -10.0, ZROAD + 1.1, PI / 2, 0xc8c8cc, { kind: 'hatch', frost: false }); car(k, 21.0, ZROAD2 - 1.1, -PI / 2, 0x3a5a8a, { kind: 'saloon', frost: false });
+  for (const [x0, x1, gable, i, ch] of ACROSS) neighbour(x0, x1, FRONT2, -1, { v: i + 2, chimney: ch, gable, door: i % 2 ? 'left' : 'right', win: i % 2 ? 0x3a3d42 : 0xf4f2ec, lights: [L1, L2, L4][i % 3], drive: i % 2 ? 'left' : 'right', car: i % 2 ? [0xf4f4f0, 0x2a2a2a][i % 2] : null }); await step();
+  car(k, -10.0, ZROAD + 1.1, PI / 2, 0xc8c8cc, { kind: 'hatch', frost: false }); await step(); car(k, 21.0, ZROAD2 - 1.1, -PI / 2, 0x3a5a8a, { kind: 'saloon', frost: false });
 
   // ======================================================== THE REST OF THE ROAD (cheap: instanced bungalows into the fog), the backs behind the garden
   { const bodies = [], roofs = [], wins = [];
@@ -101,7 +101,7 @@ export async function buildStreet(C, H) {
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3();
     const bm = new THREE.MeshLambertMaterial({ map: (() => { const t = TX.renderTex(); return t; })(), color: 0xb86a4a }); const bg = new THREE.BoxGeometry(1, 1, 1); bg.translate(0, 0.5, 0);
     const bi = new THREE.InstancedMesh(bg, new THREE.MeshLambertMaterial({ color: 0x9a5a42 }), bodies.length); bodies.forEach(([x, , z, w, h, d], i) => bi.setMatrixAt(i, m4.compose(v.set(x, 0, z), q, s.set(w, h, d)))); bm;
-    const rg = new THREE.CylinderGeometry(0.5, 0.5, 1, 4, 1); rg.rotateY(PI / 4); rg.scale(1, 1, 1); const pos = rg.attributes.position; for (let i = 0; i < pos.count; i++) { if (pos.getY(i) > 0) { pos.setX(i, pos.getX(i) * 0.35); pos.setZ(i, pos.getZ(i) * 0.02); } } rg.translate(0, 0.5, 0); rg.computeVertexNormals();
+    const rg = new THREE.CylinderGeometry(0.5, 0.5, 1, 4, 1); rg.rotateY(PI / 4); rg.scale(1, 1, 1); const pos = rg.attributes.position; for (let i = 0; i < pos.count; i++) { if (pos.getY(i) > 0) { pos.setX(i, pos.getX(i) * 0.35); pos.setZ(i, pos.getZ(i) * 0.02); } } rg.translate(0, 0.5, 0); rg.computeVertexNormals(); await step();
     const ri = new THREE.InstancedMesh(rg, new THREE.MeshLambertMaterial({ color: 0x6a4434 }), roofs.length); roofs.forEach(([x, y, z, w, h, d], i) => ri.setMatrixAt(i, m4.compose(v.set(x, y, z), q, s.set(w * 1.41, h, d * 1.41))));
     const wg = new THREE.PlaneGeometry(1.4, 1.1); const wi = new THREE.InstancedMesh(wg, C.mats.winMats[1], wins.length); wins.forEach(([x, y, z, dir], i) => wi.setMatrixAt(i, m4.compose(v.set(x, y, z), q.setFromEuler(new THREE.Euler(0, dir > 0 ? 0 : PI, 0)), s.set(1, 1, 1))));
     for (const m of [bi, ri, wi]) { m.instanceMatrix.needsUpdate = true; m.userData.keep = true; m.castShadow = false; C.scene.add(m); } }

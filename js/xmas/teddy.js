@@ -20,6 +20,7 @@
 // He follows the level's nav grid round the furniture and is pushed out of it (room.blockers); he never blocks you:
 // he steps out of your way. You can't hit him or throw him: a tap on him (or a VR hand on him) is a pet.
 import * as THREE from 'three';
+import { ver, takeGeo, keepGeo } from '../piccache.js';
 import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { FLOOR } from '../ragdoll.js';
@@ -151,7 +152,7 @@ function teddyShape() {
   return geo;
 }
 function buildTeddy() {
-  const geo = coat || (coat = teddyShape());
+  const key = 'geo|teddy|' + ver('js/xmas/teddy.js'), geo = coat || (coat = takeGeo(key, THREE)) || (coat = teddyShape()); if (!coat.kept) { coat.kept = true; keepGeo(key, 'geo|teddy', coat); }      // (kept on the device: piccache.js)
   // the skeleton, in the bind pose
   const bones = {}, list = [];
   for (const n of BONE_NAMES) { const b = new THREE.Bone(); b.name = n; const [x, y, z, p] = J[n]; if (p) { const [px, py, pz] = J[p]; b.position.set(x - px, y - py, z - pz); bones[p].add(b); } else b.position.set(x, y, z); bones[n] = b; list.push(b); }
