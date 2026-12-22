@@ -104,7 +104,7 @@
     "./js/xmas/life.js": "./js/xmas/life.js?v=2cd04779a3",
     "./js/xmas/loose.js": "./js/xmas/loose.js?v=013cff0dfe",
     "./js/xmas/main.js": "./js/xmas/main.js?v=15af78dba1",
-    "./js/xmas/menu.js": "./js/xmas/menu.js?v=2d4efe7d60",
+    "./js/xmas/menu.js": "./js/xmas/menu.js?v=1fb68bca13",
     "./js/xmas/procbinds.js": "./js/xmas/procbinds.js?v=3e0a659b5b",
     "./js/xmas/shoulders/charli.js": "./js/xmas/shoulders/charli.js?v=316596c77f",
     "./js/xmas/shoulders/jimmy.js": "./js/xmas/shoulders/jimmy.js?v=4bc7075e72",
@@ -149,7 +149,7 @@
   <script>
     // Always run the newest version: if this page is an old cached copy, reload it once (the import map loads every
     // script with the version on it, so old and new files can never get mixed up on a phone). Like Ronnie Simulator.
-    window.GAME_BUILD = '2.48.39';
+    window.GAME_BUILD = '2.48.40';
     (() => { try { fetch('./version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
       if (!j || !j.v || j.v === window.GAME_BUILD) return; const k = 'xm_reload_' + j.v; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1');
       const u = new URL(location.href); u.searchParams.set('v', j.v); location.replace(u.toString()); }).catch(() => {}); } catch (e) {} })();
@@ -874,7 +874,7 @@
       <div class="nav"><button class="big green" id="play-flat">▶ Play on this screen</button><button class="big" id="enter-vr" hidden>🥽 Play in VR</button></div>
       <div class="howto"><div><b>📱 Phone</b>Joystick to walk, drag to look. Tap food to pick it up, tap people to nudge them.</div><div><b>⌨️ Computer</b>WASD to walk, drag to look. E to eat, F to throw, Shift to sprint.</div></div></div></section>
   </div>
-  <script type="module" src="./js/xmas/menu.js?v=2d4efe7d60"></script>
+  <script type="module" src="./js/xmas/menu.js?v=1fb68bca13"></script>
   <script type="module" src="./js/xmas/main.js?v=15af78dba1"></script>
 </body>
 </html>

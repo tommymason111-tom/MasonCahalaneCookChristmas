@@ -87,6 +87,8 @@ Every update bumps the version (like Ronnie Simulator).
   the game had got to, if it closed by itself: a report under the settings cog).
 - A rigged model (Mixamo, Meshy/Tripo auto-rig, Character Creator) dropped in keeps its own weights. It still needs its
   `bind` joints in family.js (shoulder, elbow, fingertip, hips, knees, neck, top of head, in metres on the model).
+- **Legs and clothes** (`js/legs.js`, `tools/legs.md`): everyone's clothes and legs but Jimmy's are separate pieces inside their `.glb`, marked in
+  its `_HEADW` attribute. **Fingers** (`js/xmas/fingermarks.js`): where each finger is on each hand; make them again if a hand or the arm marks change.
 - **Shoulders** (`js/shoulders.js`, `js/xmas/shoulders/<id>.js`): the scans stood with their arms out, so arms hanging down used to
   bunch the shoulder into a ball and make everyone look stocky. How each person's shoulders bend is worked out off the device by
   `tools/shoulders.py` (its notes say how) and put into the skin once, as they're skinned. **After changing a model's shoulders or
