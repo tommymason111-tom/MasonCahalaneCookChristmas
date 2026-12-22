@@ -113,7 +113,8 @@ const skinCache = (() => {
   const open = () => dbP || (dbP = new Promise((res) => { try { if (!self.indexedDB || /[?&]noskincache/.test(location.search)) return res(null); const rq = indexedDB.open(SKIN_DB, SKIN_V);
     rq.onupgradeneeded = () => { try { rq.result.createObjectStore(SKIN_STORE); } catch (e) {} }; rq.onsuccess = () => res(rq.result); rq.onerror = () => res(null); rq.onblocked = () => res(null); } catch (e) { res(null); } }));
   const tx = (db, mode) => db.transaction(SKIN_STORE, mode).objectStore(SKIN_STORE);
-  const fp = (src) => { const p = src.geometry.attributes.position, n = p.count; let h = n | 0; const step = Math.max(1, Math.floor(n / 512)); for (let i = 0; i < n; i += step) h = (Math.imul(h, 31) + Math.round(p.getX(i) * 1e4) + Math.round(p.getY(i) * 1e4) * 7 + Math.round(p.getZ(i) * 1e4) * 13) | 0; return n + ':' + h + ':' + (src.geometry.index ? src.geometry.index.count : 0); };
+  const hs = (a) => { if (!a) return ''; let h = 7; for (let i = 0; i < a.count; i += 7) h = (Math.imul(h, 31) + Math.round(a.getX(i) * 255)) | 0; return ':' + h; };      // (how the head's turn is shared, see headShare)
+  const fp = (src) => { const p = src.geometry.attributes.position, n = p.count; let h = n | 0; const step = Math.max(1, Math.floor(n / 512)); for (let i = 0; i < n; i += step) h = (Math.imul(h, 31) + Math.round(p.getX(i) * 1e4) + Math.round(p.getY(i) * 1e4) * 7 + Math.round(p.getZ(i) * 1e4) * 13) | 0; return n + ':' + h + ':' + (src.geometry.index ? src.geometry.index.count : 0) + hs(src.geometry.attributes._headw); };
   return {
     async get(rag, url, src) {
       const out = { key: null, hit: null };
@@ -475,14 +476,16 @@ export class Ragdoll {
     if (hit) geo = hit.geo; else {
     const quantN = src.geometry.attributes.normal && !(src.geometry.attributes.normal.array instanceof Float32Array);      // (squashed into 8 bits: too rough for the smoothing up close)
     geo = toFloat(src.geometry.clone());
-    if (quantN) { const { mergeVertices } = await import('three/addons/utils/BufferGeometryUtils.js'); const keep = geo.attributes.uv; geo.deleteAttribute('normal');
+    if (quantN) { const { mergeVertices } = await import('three/addons/utils/BufferGeometryUtils.js'); const keep = geo.attributes.uv, qn = geo.attributes.normal, hw = geo.attributes._headw; geo.deleteAttribute('normal'); if (hw) geo.deleteAttribute('_headw');
       // smooth normals across the texture seams (welded by position for the sums, then copied back to every vertex)
       const welded = mergeVertices(geo.clone().deleteAttribute('uv'), 1e-5); welded.computeVertexNormals();
       const map = new Map(), wp = welded.attributes.position, wn = welded.attributes.normal, key = (x, y, z) => Math.round(x * 1e5) + ',' + Math.round(y * 1e5) + ',' + Math.round(z * 1e5);
       for (let i = 0; i < wp.count; i++) map.set(key(wp.getX(i), wp.getY(i), wp.getZ(i)), i);
       const gp = geo.attributes.position, N = new Float32Array(gp.count * 3);
       for (let i = 0; i < gp.count; i++) { const j = map.get(key(gp.getX(i), gp.getY(i), gp.getZ(i))); if (j != null) { N[i * 3] = wn.getX(j); N[i * 3 + 1] = wn.getY(j); N[i * 3 + 2] = wn.getZ(j); } else N[i * 3 + 1] = 1; }
-      geo.setAttribute('normal', new THREE.BufferAttribute(N, 3)); if (keep) geo.setAttribute('uv', keep); }
+      // (but where the light over the join of the neck was set in the model's own file (_headw's second number), that's kept)
+      if (hw && hw.itemSize > 1) for (let i = 0; i < gp.count; i++) if (hw.getY(i) > 0.5) { N[i * 3] = qn.getX(i); N[i * 3 + 1] = qn.getY(i); N[i * 3 + 2] = qn.getZ(i); }
+      geo.setAttribute('normal', new THREE.BufferAttribute(N, 3)); if (keep) geo.setAttribute('uv', keep); if (hw) geo.setAttribute('_headw', hw); }
     geo.applyMatrix4(src.matrixWorld);
     // a model made at any size (the family scans are 1 unit tall): stood on the floor, centred, scaled to the person's height
     // (centred on the torso, not the whole box: arms held out in front would pull the middle forward)
@@ -904,6 +907,7 @@ export class Ragdoll {
       if (this._clothTex && this._clothTex.small) try { Object.assign(this._clothTex, await famtex.fullPics(url, clothPixels)); } catch (e) { console.warn('cloth pictures', e); this._clothTex = null; }
       await pace();
       this.solidifyPieces(geo, skinIndex, skinWeight);
+      this.headShare(geo, skinIndex, skinWeight);
       await pace();
       this.measureHands(geo, skinIndex, skinWeight);
       await pace();
@@ -1122,6 +1126,24 @@ export class Ragdoll {
   // chest, the hips, or a thigh): the body stays whole and the limb just moves away from it.
   // Copies of the same point (where the texture has a seam) must move together, or the skin splits open along the
   // seam when a limb moves: every copy gets the same (averaged) bone weights.
+  // HOW MUCH OF THE HEAD'S TURN EACH POINT FOLLOWS, worked out beforehand for everyone (tools/headshare.py) and kept in the
+  // model's file (_HEADW): the face and the skull all of it, collars and clothes none, the skin of the neck easing between
+  // them, and hanging hair one even fade from the jaw to its ends. So the neck twists like a neck, a collar stays still, and
+  // long hair swings and drapes in one piece instead of tearing where one strand went with the head and the next with the chest
+  headShare(geo, skinIndex, skinWeight) {
+    const a = geo.attributes._headw; if (!a) return; geo.deleteAttribute('_headw');
+    const hd = this.defs.findIndex(d => d.name === 'head'), ch = this.defs.findIndex(d => d.name === 'chest'); if (hd < 0 || ch < 0) return;
+    for (let i = 0; i < a.count; i++) {
+      const t = a.getX(i), o = i * 4;
+      if (t > 0.002) { skinIndex[o] = t >= 0.5 ? hd : ch; skinWeight[o] = Math.max(t, 1 - t); skinIndex[o + 1] = t >= 0.5 ? ch : hd; skinWeight[o + 1] = Math.min(t, 1 - t); for (let j = 2; j < 4; j++) { skinIndex[o + j] = 0; skinWeight[o + j] = 0; } continue; }
+      // (nothing of the head's: any share it was given goes to the chest)
+      let w = 0; for (let j = 0; j < 4; j++) if (skinIndex[o + j] === hd) { w += skinWeight[o + j]; skinWeight[o + j] = 0; skinIndex[o + j] = 0; }
+      if (w > 0) { let k = -1; for (let j = 0; j < 4; j++) if (skinIndex[o + j] === ch && skinWeight[o + j] > 0) k = j; if (k < 0) for (let j = 0; j < 4 && k < 0; j++) if (skinWeight[o + j] === 0) k = j; if (k < 0) k = 3; skinIndex[o + k] = ch; skinWeight[o + k] += w; }
+      // (heaviest first, as everything after expects)
+      for (let j = 1; j < 4; j++) for (let q = j; q > 0 && skinWeight[o + q] > skinWeight[o + q - 1]; q--) { const x = skinWeight[o + q], y = skinIndex[o + q]; skinWeight[o + q] = skinWeight[o + q - 1]; skinIndex[o + q] = skinIndex[o + q - 1]; skinWeight[o + q - 1] = x; skinIndex[o + q - 1] = y; }
+    }
+    this.headShared = true;
+  }
   weldWeights(geo, skinIndex, skinWeight) {
     const pos = geo.attributes.position, n = pos.count, groups = new Map();
     for (let i = 0; i < n; i++) { const key = `${Math.round(pos.getX(i) * 4000)},${Math.round(pos.getY(i) * 4000)},${Math.round(pos.getZ(i) * 4000)}`; const g = groups.get(key); if (g) g.push(i); else groups.set(key, [i]); }
