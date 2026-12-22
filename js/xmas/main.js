@@ -609,6 +609,14 @@ function gameOver(title, lines) {
 // shadow shaders too), so nothing stops to build or upload on first sight once you're playing
 // (draws whatever's in the house and hasn't been drawn yet, a little at a time, everything in it whether it's in view or not.
 //  A little: by how much there is to send, so one big thing never brings five more with it)
+// (behind the headset's hallway: a rest, and no more sent until the graphics chip's done with the last lot. It works on behind
+//  the page's back, and pictures and shapes handed over faster than it takes them all come due at once: a stop in the hallway)
+let sentMark = null; const chip = renderer.getContext();
+async function restChip() {
+  if (!waiting()) return step();
+  const was = sentMark; sentMark = chip.fenceSync(chip.SYNC_GPU_COMMANDS_COMPLETE, 0); chip.flush(); await nextFrame();
+  if (was) { for (let i = 0; i < 20 && chip.clientWaitSync(was, 0, 0) === chip.TIMEOUT_EXPIRED; i++) await nextFrame(); chip.deleteSync(was); }
+}
 const drawnAside = new WeakSet(), sizeOf = (o) => { let n = 0; o.traverse(x => { const g = x.geometry; if (!g) return; if (g.index) n += g.index.array.byteLength; for (const k in g.attributes) { const A = g.attributes[k], a = A.array || (A.data && A.data.array); if (a) n += a.byteLength; } }); return n; };
 async function drawAside(draw, long, rest) {
   try { const kids = scene.children.slice(), was = new Map(kids.map(o => [o, o.visible])), lit = (o) => { let l = false; o.traverse(x => { if (x.isLight) l = true; }); return l; };
@@ -629,11 +637,11 @@ const into = (aside, fn) => { const rt = renderer.getRenderTarget(), xr = render
 async function ready() {
   if (!renderer.xr.isPresenting) return; PM('ready'); const aside = asideTarget();
   try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready) { renderer.compile(ch.root, camera, scene); await step(); }
-    await drawAside((fn) => into(aside, fn), 8, step); } catch (e) { console.warn('ready', e); } finally { aside.dispose(); }
+    await drawAside((fn) => into(aside, fn), 6, restChip); } catch (e) { console.warn('ready', e); } finally { aside.dispose(); }
 }
 PM('warmup');
 await (async () => {
-  const yieldF = first ? () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))) : () => step(), long = first ? 30 : 8, aside = first ? null : asideTarget();
+  const yieldF = first ? () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0))) : restChip, long = first ? 30 : 6, aside = first ? null : asideTarget();
   const warmDraw = (fn) => (aside ? into(aside, fn) : fn());
   if (quality.postOn()) try { look.rich = await richMaterials(scene, renderer, { envTex: roomEnvTex(), yieldF }); } catch (e) { console.warn('warm: materials', e); }      // (before the shaders are built: they change them)
   try { settleMaterials(scene); } catch (e) { console.warn('warm: kinds', e); }      // (each kind of thing its own copy of a shared material: perf.js. Before the shaders are built)
