@@ -4,7 +4,7 @@
 // So in a headset another part of the processor paints them (the very same painting), and they go up to the chip a strip a picture. A
 // bubble's up a few hundredths of a second after it's asked for. Phones, computers, and anywhere that can't do this: as they always were.
 import * as THREE from 'three';
-import { fitText, wrap, roundRect, FONT } from './textures.js';
+import { fitText, roundRect, FONT } from './textures.js';
 
 // a speech bubble: d = { text, lp: lineParts(text), color, name, k (its size: 1 = 1024 x 512) }
 export function paintBubble(g, d) {
@@ -59,6 +59,21 @@ function painter() {
   } catch (e) { dead = true; worker = null; }
   return worker;
 }
+// (textures.js's own line-wrapping, word for word, for fitText to use over there: it isn't given out by that file, and touching that file
+// puts every ready-made picture (assets/ready/) out of date)
+function wrap(g, text, maxW) {
+  const out = [];
+  for (const para of text.split('\n')) {
+    let line = '';
+    for (const word of para.split(' ')) {
+      const test = line ? line + ' ' + word : word;
+      if (g.measureText(test).width > maxW && line) { out.push(line); line = word; }
+      else line = test;
+    }
+    out.push(line);
+  }
+  return out;
+}
 function giveUp(more) { dead = true; on = false; const L = [...asked.values()]; if (more) L.push(more); asked.clear(); for (const j of L) j.fail(); }
 
 // paint kind ('bubble' | 'word') from d, w x h, into the texture tex; then done(). false = can't here: paint it the ordinary way.
@@ -72,7 +87,8 @@ export function dropAside(key) { for (const [id, j] of asked) if (j.key === key)
 // each picture: the next strip of whatever's painted goes up
 export function asideTick(renderer, inHeadset) {
   on = inHeadset && !dead; if (asked.size) for (const j of asked.values()) if (++j.t > WAIT) { giveUp(); break; }
-  const j = up[0]; if (!j) return; const p = renderer.properties, gl = renderer.getContext();
+  const j = up[0]; if (!j) return; if (j.key && j.key.disposed) { up.shift(); return; }      // (they've gone since)
+  const p = renderer.properties, gl = renderer.getContext();
   if (!p.get(j.tex).__webglTexture) { const s = j.tex.source, r = s.dataReady; s.dataReady = false; renderer.initTexture(j.tex); s.dataReady = r; return; }      // (its place on the chip made this picture, with nothing in it yet, and filled in from the next)
   const rows = Math.min(ROWS, j.h - j.y, Math.max(1, Math.floor(ROWS * 1024 / j.w))), r = j.w * 4; renderer.state.bindTexture(gl.TEXTURE_2D, p.get(j.tex).__webglTexture);
   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);

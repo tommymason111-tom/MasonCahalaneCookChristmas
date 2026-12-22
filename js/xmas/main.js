@@ -787,7 +787,7 @@ function frame(simDt) {
   rescueFood(game, dt);      // (anything that's ended up where you can't get to it goes back on a proper spot)
   items.update(dt);
   hits(); if (xr) slaps();
-  physics.step(dt, xr);
+  physics.step(dt);
   keepInside();
   if (room.nav) room.nav.spent = 0;
   updateCast(dt);
