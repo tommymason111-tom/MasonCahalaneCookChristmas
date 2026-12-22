@@ -1961,6 +1961,8 @@ export class Ragdoll {
     let r = 0; for (const p of this.list) r = Math.max(r, S.center.distanceTo(p.body.position));
     S.radius = r + 0.5 * (this.height / 1.68) * (1 + Math.max(0, this.fat || 0));
     if (!Number.isFinite(S.radius) || !Number.isFinite(S.center.x)) { S.center.set(0, 0, 0); S.radius = 1e6; }      // (never hidden by a bad number)
+    // (and the box they fit in, hands, hair, clothes and all, stood on the floor: what's wholly behind a wall isn't drawn in a headset: occlude.js)
+    { const B = S.box || (S.box = new THREE.Box3()), m = 0.42 * (this.height / 1.68) * (1 + Math.max(0, this.fat || 0)), fl = FLOOR.at ? FLOOR.at(S.center.x, S.center.z) || 0 : 0; B.min.set(x0 - m, y0 - m, z0 - m); B.max.set(x1 + m, y1 + m, z1 + m); if (B.min.y < fl && y0 > fl - 0.1) B.min.y = fl + 0.001; if (S.radius > 1e5) B.makeEmpty(); }
     if (!this._skin || this._skinN !== this.group.children.length) { this._skinN = this.group.children.length; this._skin = []; this.group.traverse(o => { if (o.isSkinnedMesh) this._skin.push(o); }); }
     for (const m of this._skin) { m.boundingSphere = S; m.frustumCulled = true; }
   }
