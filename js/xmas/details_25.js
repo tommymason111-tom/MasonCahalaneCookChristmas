@@ -230,6 +230,7 @@ function crumbsKaren(D) {
     const k = who(D, 'karen'), life = D.game.life; if (!k || !life) return;
     const live = piles.filter(p => p.n > 0);
     if (!job) { if ((cool -= dt) > 0 || !live.length || !life.ready(k)) return;
+      if (k.seated) { life.release(k); k.nextMove = 6; cool = 2.5; return; }      // (up out of her seat first: she used to walk off still marked as sat down, and then took no notice of you, or a card held out to her)
       const p = live.sort((a, b) => Math.hypot(a.x - k.rag.root.x, a.z - k.rag.root.z) - Math.hypot(b.x - k.rag.root.x, b.z - k.rag.root.z))[0];
       if (Math.hypot(p.x - k.rag.root.x, p.z - k.rag.root.z) > 12) return;
       // stand beside it (on the floor, where she can get to)
@@ -237,6 +238,7 @@ function crumbsKaren(D) {
       job = { p, t: 0, phase: 'go', tx, tz }; k.life = { k: 'tidy', until: (life.t || 0) + 40 }; k.nextMove = 40; k.goTo(tx, tz, 0.95);
       if (Math.random() < 0.7) k.say(pick(['Crumbs! Honestly. Plates, people.', 'Who\'s been eating over my clean floor?', 'Don\'t mind me. I\'ll just do it.', 'Every year. EVERY year.', 'I clean for a living, you know. I don\'t get Christmas off.']), 3);
       return; }
+    if (!k.active && k.rag.mode === 'anim' && !k.down) { pan.visible = brush.visible = false; job = null; cool = 20; return; }      // (somebody wants her, a card or a game: the sweeping can wait)
     const p = job.p; job.t += dt;
     if (job.phase === 'go') { if (job.t > 25 || k.down) { job = null; cool = 30; k.life = { k: 'none' }; return; }
       if (k.state === 'idle' && Math.hypot(job.tx - k.rag.root.x, job.tz - k.rag.root.z) < 0.6) { k.faceYaw = Math.atan2(p.x - k.rag.root.x, p.z - k.rag.root.z); const H = life.habits; H.stop(k);
