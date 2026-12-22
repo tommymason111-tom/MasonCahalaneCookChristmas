@@ -649,7 +649,7 @@ class VrPanel {
   update(dt, on, v, stage, l1, l2, l3, ang) {
     this.sp.visible = on; if (!on) { this.init = false; return; }
     // a metre in front of your eyes, a little below, turned to face you; it follows your head round lazily (no jitter)
-    const xc = this.g.renderer.xr.getCamera(); xc.getWorldPosition(_v); xc.getWorldQuaternion(_q);
+    const c = this.g.camera; c.getWorldPosition(_v); c.getWorldQuaternion(_q);      // (your own camera: the headset's one only knows where you are in your real room, not in the house)
     const f = _u.set(0, 0, -1).applyQuaternion(_q); f.y = 0; if (f.lengthSq() < 1e-4) f.set(0, 0, -1); f.normalize();
     _w.set(_v.x + f.x * 0.9, _v.y - 0.32, _v.z + f.z * 0.9);
     if (!this.init) { this.sp.position.copy(_w); this.init = true; } else this.sp.position.lerp(_w, Math.min(1, dt * 3));

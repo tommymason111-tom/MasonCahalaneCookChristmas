@@ -756,8 +756,9 @@ function frame(simDt) {
 // and the little details. A game that needs someone (Nan, in Feed Nan) starts its clock once they're here
 const _fr = new THREE.Frustum(), _pm = new THREE.Matrix4(), _sph = new THREE.Sphere(), _cp = new THREE.Vector3();
 const viewCam = () => renderer.xr.isPresenting ? renderer.xr.getCamera() : player.flatMode ? camera : menuCam;
-function unseen(x, z) { if (waiting()) return true; const cam = viewCam(); cam.updateMatrixWorld(); _pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); _fr.setFromProjectionMatrix(_pm);
-  const y = room.floorAt ? room.floorAt(x, z) || 0 : 0; _sph.center.set(x, y + 0.9, z); _sph.radius = 1.1; cam.getWorldPosition(_cp);
+function unseen(x, z) { if (waiting()) return true; const cam = viewCam(); if (!renderer.xr.isPresenting) cam.updateMatrixWorld();      // (in a headset it's where it was for the last picture. Asked to work itself out again, it forgets where in the house you are)
+  _pm.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); _fr.setFromProjectionMatrix(_pm);
+  const y = room.floorAt ? room.floorAt(x, z) || 0 : 0; _sph.center.set(x, y + 0.9, z); _sph.radius = 1.1; _cp.setFromMatrixPosition(cam.matrixWorld);
   const d = Math.hypot(_cp.x - x, _cp.z - z); return d > 14 || (d > 2.5 && !_fr.intersectsSphere(_sph)); }
 function freeSpot() { const list = (SEL.mode === 'fling' ? spots0 : inside.length >= 4 ? inside : spots0).slice().sort(() => Math.random() - 0.5);
   // (clear of everyone already in, and of the spots just given to the people still on their way in: two never arrive in one spot)

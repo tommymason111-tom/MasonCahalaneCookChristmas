@@ -9,7 +9,7 @@
 // Outside a headset, or if the headset gives anything but two eyes, three.js draws as it always has.
 import * as THREE from 'three';
 
-const _m = new THREE.Matrix4(), _p = new THREE.Vector3(), _q = new THREE.Vector3(), _n = new THREE.Vector4();
+const _m = new THREE.Matrix4(), _w = new THREE.Matrix4(), _p = new THREE.Vector3();
 export function bothEyesAtOnce(renderer) {
   const gl = renderer.getContext(), P = renderer.properties, st = renderer.state, info = renderer.info;
   const me = new THREE.PerspectiveCamera(), S = { on: true, last: false, me };      // (me: the left eye's place, with a view wide enough for both, which is what decides what's in the picture)
@@ -19,11 +19,14 @@ export function bothEyesAtOnce(renderer) {
 
   // is this one that looks at where the eye is?
   const shiny = (m) => m.isMeshPhongMaterial || m.isMeshStandardMaterial || m.isShaderMaterial || m.isMeshMatcapMaterial || m.isMeshToonMaterial || !!m.envMap;
+  // (the sky goes along with whichever eye's looking, so it's never any nearer: userData.withEye)
+  const withEye = (o) => o.userData.withEye || (o.parent && o.parent.userData.withEye);
   function look(k, U, own) {
     const e = eye[k]; st.viewport(e.port); const pr = U.projectionMatrix;
     if (!own) { if (pr) pr.setValue(gl, e.over); return; }
     if (pr) pr.setValue(gl, e.proj); if (U.viewMatrix) U.viewMatrix.setValue(gl, e.view); if (U.cameraPosition) U.cameraPosition.setValue(gl, e.at);
-    if (U.modelViewMatrix) U.modelViewMatrix.setValue(gl, _m.multiplyMatrices(e.view, thing.matrixWorld));
+    const w = thing.matrixWorld, far = k && withEye(thing) ? _w.makeTranslation(e.at.x - eye[0].at.x, e.at.y - eye[0].at.y, e.at.z - eye[0].at.z).multiply(w) : w;
+    if (U.modelViewMatrix) U.modelViewMatrix.setValue(gl, _m.multiplyMatrices(e.view, far)); if (withEye(thing) && U.modelMatrix) U.modelMatrix.setValue(gl, far);
     const pl = U.pointLights, at = pl && pl.map && (P.get(mat).uniforms.pointLights || {}).value; if (at) for (let i = 0; i < at.length; i++) { const u = pl.map[i] && pl.map[i].map.position; if (u) u.setValue(gl, _p.copy(at[i].position).add(e.shift)); }
   }
   // the chip's own drawing calls: once for whichever eye it's already looking through, then over to the other
@@ -31,7 +34,7 @@ export function bothEyesAtOnce(renderer) {
     const real = host[name]; if (!real || real.__two) return;
     const f = function (a, b, c, d, e, g, h, i) {
       if (!mat) return real.call(this, a, b, c, d, e, g, h, i);
-      const U = P.get(mat).currentProgram.getUniforms().map, own = same && shiny(mat);
+      const U = P.get(mat).currentProgram.getUniforms().map, own = same && (shiny(mat) || !!withEye(thing));
       look(cur, U, own); real.call(this, a, b, c, d, e, g, h, i); cur = 1 - cur;
       look(cur, U, own); real.call(this, a, b, c, d, e, g, h, i);
     };

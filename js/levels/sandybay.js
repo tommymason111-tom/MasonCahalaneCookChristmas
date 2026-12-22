@@ -243,7 +243,7 @@ export async function buildSandyBay(scene, sel = {}) {
   await step();
   // ======================================================== SKY (a low winter sun), the ground
   const SUN_DIR = new THREE.Vector3(-6, 4.2, 9).normalize();
-  const skyRig = new THREE.Group(); scene.add(skyRig);
+  const skyRig = new THREE.Group(); skyRig.userData.withEye = true; scene.add(skyRig);      // (centred on whichever eye's looking: stereo.js)
   // a big winter sky: a soft gradient (blue overhead, a pale estuary haze at the horizon), the low sun's glow
   const sky = new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.ShaderMaterial({
     uniforms: { uZen: { value: new THREE.Color(0x6f9fd8) }, uMid: { value: new THREE.Color(0xa9c4e4) }, uHor: { value: new THREE.Color(0xdfe5ec) }, uLow: { value: new THREE.Color(0xc9d3dc) }, uSun: { value: SUN_DIR.clone() } },

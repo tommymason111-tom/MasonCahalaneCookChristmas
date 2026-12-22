@@ -43,7 +43,7 @@ export function skyDome(scene, sunDir = [-0.4, 0.55, 0.7]) {
   m.frustumCulled = false; m.renderOrder = 1000; m.matrixAutoUpdate = false;   // drawn after the solid things, so only the sky you can actually see is worked out
   const v = new THREE.Vector3();
   m.onBeforeRender = (r, sc, cam) => { v.setFromMatrixPosition(cam.matrixWorld); m.position.copy(v); m.updateMatrix(); m.updateMatrixWorld(true); };
-  m.userData.keep = true; scene.add(m);
+  m.userData.keep = m.userData.withEye = true; scene.add(m);
   return { mesh: m, update(t) { mat.uniforms.uTime.value = t; } };
 }
 

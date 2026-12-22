@@ -72,7 +72,7 @@ export class Character {
       // (sized for how far away it is; lifted by main.js's notification referee if something's in the way: userData.lift)
       bub.userData.place = (camPos) => { const hd = bub.userData.head, k = Math.min(1, Math.max(0.35, hd.distanceTo(camPos) * 0.46));
         bub.scale.set(1.2 * k, 0.6 * k, 1); bub.position.set(hd.x, hd.y + 0.12 + 0.43 * k + (bub.userData.lift || 0), hd.z); if (bub.userData.side) bub.position.add(bub.userData.side); bub.updateMatrixWorld(); };
-      bub.onBeforeRender = (r, sc, cam) => { cam.getWorldPosition(cp); bub.userData.place(cp); }; }
+      bub.onBeforeRender = (r, sc, cam) => { cp.setFromMatrixPosition(cam.matrixWorld); bub.userData.place(cp); }; }      // (read, never asked for: in a headset, asking puts that eye back in the middle of the house, and everything after the bubble was drawn from there)
     this.bubble.visible = false;
     scene.add(this.bubble);
 
