@@ -21,6 +21,7 @@
 import * as THREE from 'three';
 import { later, step } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import { Ways } from './ways.js';      // (the way to everything, only ever where you can walk)
+import { NanGlow } from './nanglow.js';      // (the gold light on what she wants)
 import { FOODS } from '../config.js';
 import { FAMILY } from './family.js';
 import { SWEETS } from './xfood.js';
@@ -559,8 +560,6 @@ class Markers {
     const sh = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.16, 16), gold(0.95, false)); sh.position.y = 0.27;
     const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false })); halo.scale.setScalar(0.42); halo.position.y = 0.04; halo.material.opacity = 0.7;
     for (const m of [hd, sh, halo]) { m.renderOrder = 30; arrow.add(m); }
-    this.beam = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.11, 2.2, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0xffd060, transparent: true, opacity: 0.22, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, fog: false }));
-    this.beam.position.y = 1.1; this.beam.renderOrder = 13; arrow.add(this.beam);
     this.tag = labelSprite('NAN WANTS THIS', { h: 0.1, depthTest: false }); this.tag.position.y = 0.52; this.tag.renderOrder = 31; arrow.add(this.tag);
     root.add(arrow); arrow.visible = false;
     const ring = this.ring = new THREE.Mesh(new THREE.RingGeometry(0.42, 0.5, 48), gold(0.85)); ring.rotation.x = -Math.PI / 2; ring.renderOrder = 12;
@@ -581,8 +580,8 @@ class Markers {
   update(dt, { tgt, holdingEdible, holdingWanted, nan, want, v, showBubble }) {
     const p = this.g.player; this.t += dt;
     this.arrow.visible = !!tgt && !(this.g.renderer.xr.isPresenting && this.g.vr);      // (the headset has a sign instead: vrhouse.js)
-    if (tgt) { const bob = Math.sin(this.t * 4) * 0.04; this.arrow.position.set(tgt.x, tgt.y + 0.1 + bob, tgt.z); this.arrow.rotation.y += dt * 2;
-      const d = _v.set(tgt.x, tgt.y, tgt.z).distanceTo(p.head); this.arrow.scale.setScalar(clamp(0.7 + d * 0.12, 0.8, 2)); this.beam.visible = d > 1.5; this.tag.visible = d < 6 && !this.g.renderer.xr.isPresenting; if (this.g.renderer.xr.isPresenting) this.beam.visible = false; }
+    if (tgt) { const bob = Math.sin(this.t * 4) * 0.04; this.arrow.position.set(tgt.x, tgt.y + 0.15 + bob, tgt.z); this.arrow.rotation.y += dt * 2;
+      const d = _v.set(tgt.x, tgt.y, tgt.z).distanceTo(p.head); this.arrow.scale.setScalar(clamp(0.7 + d * 0.12, 0.8, 2)); this.tag.visible = d < 6; }
     this.nan.visible = !!(holdingEdible && nan);
     if (nan) { const hp = nan.headPos(_w);
       if (this.nan.visible) { const rt = nan.rag.root, fy = floorY(this.g.room, rt.x, rt.z); this.nan.position.set(rt.x, 0, rt.z); this.ring.position.y = fy + 0.02; this.ring.scale.setScalar(1 + 0.08 * Math.sin(this.t * 5));
@@ -594,19 +593,10 @@ class Markers {
         s.position.set(hp.x + cx * side * (0.1 + u.t * 0.12), hp.y + 0.04 + u.t * 0.35, hp.z - sx * side * (0.1 + u.t * 0.12)); s.scale.setScalar(0.05 + u.t * 0.14); s.material.opacity = 0.75 * Math.sin(u.t * Math.PI); }
     } else { this.bubble.visible = false; for (const s of this.steam) s.visible = false; }
   }
-  // the cupboard / drawer / fridge door to open: a glowing gold outline round it, pulsing, and a glow on its handle
-  door(dt, e) {
-    if (!this.dOut) { this.dOut = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1, 1, 1)), new THREE.LineBasicMaterial({ color: 0xffd040, transparent: true, depthTest: false, fog: false }));
-      this.dOut.renderOrder = 33; this.dGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false })); this.dGlow.renderOrder = 33;
-      this.dTag = labelSprite('OPEN ME!', { h: 0.08, depthTest: false }); this.dTag.renderOrder = 34;
-      this.dFill = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial({ color: 0xffc83a, transparent: true, opacity: 0.2, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false })); this.dFill.renderOrder = 32;
-      this.root.add(this.dOut, this.dFill, this.dGlow, this.dTag); }
-    const on = !!e; this.dOut.visible = this.dFill.visible = this.dGlow.visible = this.dTag.visible = on; if (!on) return;
-    const b = e.box, k = 0.6 + 0.4 * Math.sin(this.t * 6); b.getCenter(this.dOut.position); b.getSize(this.dOut.scale).addScalar(0.03);
-    this.dOut.material.opacity = k; const open = e.d.isOpen; this.dOut.material.color.set(open ? 0x7dff9a : 0xffd040);
-    this.dFill.position.copy(this.dOut.position); this.dFill.scale.copy(this.dOut.scale); this.dFill.material.opacity = (open ? 0.08 : 0.22) * k; this.dFill.material.color.set(open ? 0x7dff9a : 0xffc83a);
-    const h = e.d.handle ? e.d.handle() : e.c; this.dGlow.position.copy(h); this.dGlow.scale.setScalar(0.18 + 0.08 * k); this.dGlow.material.opacity = 0.8 * k;
-    this.dTag.position.set(e.c.x + e.out.x * 0.1, b.max.y + 0.12, e.c.z + e.out.z * 0.1); this.dTag.visible = !open;
+  // over the cupboard / drawer / fridge door to open, on a screen (the door itself shines: nanglow.js. In the headset the sign says so)
+  door(e) {
+    if (!this.dTag) { this.dTag = labelSprite('OPEN ME!', { h: 0.08, depthTest: false }); this.dTag.renderOrder = 34; this.root.add(this.dTag); }
+    this.dTag.visible = !!e && !e.d.isOpen && !this.g.renderer.xr.isPresenting; if (this.dTag.visible) this.dTag.position.set(e.c.x + e.out.x * 0.1, e.box.max.y + 0.12, e.c.z + e.out.z * 0.1);
   }
   // (the lot goes with it: a new set's made every time the game starts again. The glow and the puff are shared, and so is a sprite's own shape)
   dispose() { this.g.scene.remove(this.root); this.root.traverse(o => { if (o.isMesh || o.isLineSegments) o.geometry.dispose(); const m = o.material; if (m) { if (m.map && m.map !== GLOW && m.map !== PUFF) m.map.dispose(); m.dispose(); } }); }
@@ -700,7 +690,7 @@ export class Hangry {
   constructor(game) {
     this.g = game; this.tapReach = 1.5; this.noEat = true; this.clock = 0; this.fed = 0; this.wrong = 0; this.dzCount = 0; this.dzDone = 0; this.melt = 0;
     this.hunger = { v: T.start, fed: 0 };      // (developer mode sets hunger.v)
-    this.kit = new FavourKit(game);      // (what they're drawn with: got ready with the house)
+    this.glow = game.__nanGlow || (game.__nanGlow = new NanGlow(game.scene)); this.wants = []; this.wantsT = 0; this.kit = new FavourKit(game);      // (what they're drawn with: got ready with the house)
     this.want = null; this.wantN = 0; this.supplyT = 0; this.dz = null; this.dzNext = T.dzFirst; this.bag = []; this.movesSeen = new Set(); this.dzLog = [];
     game.hud.objective('');
     this.ways = new Ways(game.room);      // (the map the way there's worked out on: made a little at a time while the house is got ready)
@@ -718,6 +708,7 @@ export class Hangry {
       this.nanWas = { slap: j.slap, hitBy: j.hitBy }; j.slap = () => null; j.hitBy = () => null;
       this.castWas = g.player.cast; this.castNow(); }
     this.gateWas = Character.sayGate; Character.sayGate = (c) => this.sayGate(c) && (!this.gateWas || this.gateWas(c));
+    if (g.items.halos) g.items.halos.visible = false;      // (food glows a little in the other games: in this one only what she wants does)
     this.pickWant(true);
     g.hud.toast(g.vr ? "Nan's hangry! Follow the lights to what she wants, then hold it to her mouth." : "🍫 Nan's HANGRY! Bring her what she wants (the GPS shows the way) and fill her right up to win.", 6);
   }
@@ -729,7 +720,7 @@ export class Hangry {
     const j = this.joan; if (j && this.nanWas) { j.slap = this.nanWas.slap; j.hitBy = this.nanWas.hitBy; this.nanWas = null; }
     if (this.castWas) { g.player.cast = this.castWas; this.castWas = null; }
     if (this.gateWas !== undefined) { Character.sayGate = this.gateWas || null; this.gateWas = undefined; }
-    this.ui && this.ui.dispose(); this.mk && this.mk.dispose();
+    this.ui && this.ui.dispose(); this.mk && this.mk.dispose(); this.glow.rest(); if (g.items.halos) g.items.halos.visible = true; g.offered = g.offeredBy = null;
     if (j) { j.habitT = rnd(4, 9); j.waveCool = 0; }
   }
   // what she's after next, and it's put out FRESH for her, somewhere completely different from the last two: another
@@ -886,13 +877,14 @@ export class Hangry {
     else if (dz && !wantedHeld) { kind = 'dz'; }
     else if (wantedHeld && j) { j.headPos(_w); goal = _w; what = '👵 Nan'; kind = 'nan'; near = 2.4; }
     else { const it = this.nearestWanted(); if (it) { const pl = this.itemPlace(it); goal = _w.copy(it.pos); what = nice(this.want); this.tgtWhere = `${pl.room} · ${pl.text}`; tgtDoor = pl.door;
-      if (tgtDoor) { const hd = tgtDoor.d.handle ? tgtDoor.d.handle() : tgtDoor.c; goal.set(hd.x + tgtDoor.out.x * 0.05, hd.y, hd.z + tgtDoor.out.z * 0.05); } } }
-    this.mk.door(dt, tgtDoor && !this.dz && g.player.head.distanceTo(tgtDoor.c) < 3.2 ? tgtDoor : null);
+      if (tgtDoor && !tgtDoor.d.isOpen) { const hd = tgtDoor.d.handle ? tgtDoor.d.handle() : tgtDoor.c; goal.set(hd.x + tgtDoor.out.x * 0.05, hd.y, hd.z + tgtDoor.out.z * 0.05); } } }
+    this.mk.door(tgtDoor && !this.dz && g.player.head.distanceTo(tgtDoor.c) < 3.2 ? tgtDoor : null);
     const G = this.gps.update(dt, goal, near, tgtDoor && kind === '' ? tgtDoor.out : null);
+    this.shine(dt, wantedHeld, G, kind);
     let l1 = G.l1 || '', l2 = '';
     if (kind === 'nan') { l2 = `Give it to Nan · ${Math.round(G.dist)} m`; if (G.dist < 2.6) l1 = g.renderer.xr.isPresenting ? 'Hold it to her mouth, or throw it!' : '👆 Tap Nan or GIVE (or throw it!)'; }
     else if (kind === 'dz') { l1 = goal && G.dist > 3 && G.l1 ? G.l1 : dz.id === 'teddy' ? 'Teddy wants to play!' : dz.phase === 'offer' ? `${who(dz.id)} needs a hand` : dz.phase === 'thank' ? `${who(dz.who())} says ta!` : `Helping ${who(dz.id)}`; l2 = goal && G.dist > 3 ? `${what} · ${Math.round(G.dist)} m` : dw.line; }
-    else if (goal) { l2 = `${what} · ${this.tgtWhere || ''}`; if (edible && !wantedHeld) l1 = `That's not it! She wants ${aName(this.want)}`; else if (G.dist < 1.4) l1 = g.renderer.xr.isPresenting ? '✊ Grab it!' : '👆 Tap it to pick it up'; }
+    else if (goal) { l2 = `${what} · ${this.tgtWhere || ''}`; if (edible && !wantedHeld) l1 = `That's not it! She wants ${aName(this.want)}`; else if (G.dist < 1.4) l1 = g.renderer.xr.isPresenting ? '✊ Grab it!' : tgtDoor && !tgtDoor.d.isOpen ? '👆 Tap it to open it' : '👆 Tap it to pick it up'; }
     else { l1 = 'Have a look round'; l2 = `Nan wants ${aName(this.want)}`; }
     let l3, l3c = '';
     if (dz) { l3 = wantedHeld ? `${esc(who(dz.id))} can wait: feed Nan!` : `Then: ${esc(aName(this.want))} for Nan`; l3c = 'on'; }
@@ -910,6 +902,24 @@ export class Hangry {
     if (h.v >= 1) { this.melt += dt; if (this.melt <= dt + 1e-6) { g.sfx('warn', null, 0.8); j && j.say("Oh, I've gone all wobbly, darling. Quick!", 6); g.hud.toast(`🚨 NAN'S AT MELTDOWN! Get her ${aName(this.want)} in ${T.meltdown} seconds!`, 4); } }
     else this.melt = 0;
     if (this.melt >= T.meltdown) this.end(false);
+  }
+  // is this one what she wants now? (reach.js: pointing's kinder to it)
+  wantsItem(it) { return !!it && it.type === this.want && !it.dead && this.started && !this.ended; }
+  // what she wants shines, and nothing else does (nanglow.js): all of it that's lying about, the one the lights go to most of all, and the
+  // door it's behind. Whoever's stopped you, it's still there to see. Not once you've got it: then it's Nan you're looking for
+  shine(dt, got, G, kind) {
+    const g = this.g, L = this.wants, main = got ? null : this.nearestWanted(), eye = g.player.head; let door = null;
+    if ((this.wantsT -= dt) <= 0 || this.wantsOf !== this.want) { this.wantsT = 0.3; this.wantsOf = this.want; L.length = 0; for (const it of g.items.items) if (it.type === this.want && !it.dead && !it.heldBy && it !== main && L.length < 11 && itemReachable(g.room, it)) L.push(it); }
+    let n = 0; for (let i = 0; i < L.length; i++) { const it = L[i]; if (it.dead || it.heldBy || it === main || it.type !== this.want) continue; L[n++] = it; } L.length = n; const all = this.shown || (this.shown = []); all.length = 0; if (!got) { if (main) all.push(main); for (const it of L) all.push(it); }
+    for (const it of all) { const e = this.itemPlace(it).door; it.nhShelf = !!e; it.nhShut = !!e && !e.d.isOpen; if (it === main) door = e; }
+    if ((this.wallT = (this.wallT || 0) - dt) <= 0) { this.wallT = 0.25; for (const it of all) it.nhWall = this.ways.walled(eye.x, eye.z, it.pos.x, it.pos.z); }
+    this.glow.update(dt, all, main, eye, 2); this.glow.atDoor(dt, got ? null : (kind === '' && G.shut && this.bigDoor(G.shut.d)) || door, eye);
+  }
+  // a door you go through (the shed's), as the glow likes them: its front, which way it faces, and whether it's open
+  bigDoor(d) {
+    const M = this.bigs || (this.bigs = new Map()); let e = M.get(d); if (e !== undefined) return e; const box = new THREE.Box3(); if (d.box && d.box.isBox3) box.copy(d.box); else if (d.w) { box.min.set(0, 0, -0.03); box.max.set(d.w, d.h || 2, 0.03); }
+    if (box.isEmpty()) { M.set(d, null); return null; } d.group.updateWorldMatrix(true, false); box.applyMatrix4(d.group.matrixWorld); const c = box.getCenter(new THREE.Vector3()), ax = box.max.x - box.min.x < box.max.z - box.min.z;
+    M.set(d, e = { d, box, c, out: { x: ax ? 1 : 0, z: ax ? 0 : 1 }, both: true, open: () => !this.ways.closed(d) }); return e;
   }
   // what the headset's cards say
   vrCards(vr, dt, { st, j, kind, goal, G, dz, dw, dzt, wantedHeld, edible, tgtDoor, near }) {
