@@ -235,13 +235,7 @@ export function buildMore1(D, run) {
         const b = D.builder(); mag(b, t, bg, fg); const m = b.mesh(D.atlas); best.updateWorldMatrix(true, false); m.position.copy(best.worldToLocal(wp.clone())); const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), ry); best.getWorldQuaternion(_q0); m.quaternion.copy(_q0.invert().multiply(q)); best.add(m); n++; });
       D.taps.add({ pos: new THREE.Vector3(FF.x + FF.nx * 0.03, FF.y0 + FF.h * 0.6, FF.cz), r: 0.3, onTap: () => toast(D, '🧲 Charli\'s magnets. One from everywhere. "I\'ve been more places than you lot."', 3) });
       D.lastPos = [FF.x, FF.y0 + FF.h * 0.6, FF.cz]; return n ? true : 'no fridge doors'; }
-    const f = D.room.kitchen && D.room.kitchen.fridge, k = A.kitchen; if (!f || !k) return 'no fridge';
-    const fy = floorY(D, f.x, f.z); let face = null;
-    for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const h = D.map.wallRay(f.x + dx * 1.2, fy + 1.3, f.z + dz * 1.2, -dx, -dz, 1.3); if (h && Math.hypot(h.x - f.x, h.z - f.z) < 0.7 && D.room.indoors(h.x + h.nx * 0.3, h.z + h.nz * 0.3)) { face = h; break; } }
-    if (!face) return 'no fridge door face';
-    const ry = Math.atan2(face.nx, face.nz), tx = Math.cos(ry), tz = -Math.sin(ry), b = D.builder(); let n = 0;
-    M.forEach(([t, bg, fg], i) => { const u = (i % 4 - 1.5) * 0.11, y = fy + 1.15 + Math.floor(i / 4) * 0.12; const px = face.x + tx * u, pz = face.z + tz * u; const h = D.map.wallRay(px + face.nx * 0.2, y, pz + face.nz * 0.2, -face.nx, -face.nz, 0.4); if (!h || Math.abs(h.d - 0.2) > 0.01) return; mag(b, t, bg, fg); b.out(px, y, pz, ry); D.statics.add(b); n++; });
-    return n ? true : 'the fridge front is covered'; });
+    return 'no fridge doors to stick them to'; });      // (only ever on a door that carries them round with it: on the old house's, they stayed hanging in the air when it opened)
   run('M29', "Tommy and Tasha's photo", () => { const s = spot(D, side, 0.16, 0.06, 0.22, { lo: 0.5, hi: 1.3 }); if (!s) return 'no room';
     const pic = print(D, 160, 120, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#9ad0f0'); gr.addColorStop(0.6, '#f0e0b0'); gr.addColorStop(1, '#e8c890'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
       for (const [x, c, hc] of [[62, '#2a4a8a', '#4a2a1a'], [98, '#c83a5a', '#c89a5a']]) { g.fillStyle = c; g.fillRect(x - 12, 58, 24, 40); g.fillStyle = '#f1c3a5'; g.beginPath(); g.arc(x, 46, 11, 0, TAU); g.fill(); g.fillStyle = hc; g.beginPath(); g.arc(x, 41, 11, Math.PI, 0); g.fill(); }

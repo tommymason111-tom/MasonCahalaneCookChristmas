@@ -23,5 +23,10 @@ export function floorTop(room, solid, usual = { in: 0.009, out: 0.006 }) {
     if (!solid.done) return room.indoors && room.indoors(x, z) ? usual.in : usual.out;
     const i = Math.floor(x / TILE), j = Math.floor(z / TILE), key = (i + 4096) * 8192 + j + 4096; let T = last; if (key !== kT) { T = tiles.get(key); if (!T) tiles.set(key, T = make(i, j)); kT = key; last = T; }
     const v = T[off + Math.min(N - 1, ((x - i * TILE) / C) | 0) + N * Math.min(N - 1, ((z - j * TILE) / C) | 0)]; return v === NONE ? 0 : v * STEP - LOWER; };
-  return { top: (x, z) => (at(x, z) || 0) + thick(x, z, 0), under: (x, z) => (at(x, z) || 0) + thick(x, z, N * N), get ready() { return solid.done; }, tiles };
+  // the highest flat thing drawn at x, z, no higher than y and no more than `deep` under it: a table, a shelf, a roof, the floor itself.
+  // -Infinity: nothing there. null: not known yet (solid.js is still going round the house)
+  const on = (x, z, y, deep = 6) => { if (!solid.done || !solid.nx) return null; let best = -Infinity;
+    solid.flats(x - 0.005, z - 0.005, x + 0.005, z + 0.005, y - deep, y, (ax, ay, az, bx, by, bz, cx, cy, cz) => { const d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (d > -1e-9 && d < 1e-9) return; const px = x - cx, pz = z - cz, u = ((bz - cz) * px + (cx - bx) * pz) / d, w = ((cz - az) * px + (ax - cx) * pz) / d; if (u < -0.001 || w < -0.001 || u + w > 1.001) return; const h = u * ay + w * by + (1 - u - w) * cy; if (h <= y && h >= y - deep && h > best) best = h; });
+    return best; };
+  return { on, top: (x, z) => (at(x, z) || 0) + thick(x, z, 0), under: (x, z) => (at(x, z) || 0) + thick(x, z, N * N), get ready() { return solid.done; }, tiles };
 }

@@ -11,27 +11,27 @@ let stamp = 0;
 
 function build(room) {
   const boxes = [], grid = new Map();
-  const add = (x0, y0, z0, x1, y1, z1) => {
+  const add = (x0, y0, z0, x1, y1, z1, wall = false) => {
     if (!(x1 > x0 && z1 > z0 && y1 > y0)) return;
-    const b = { x0, y0, z0, x1, y1, z1, tall: y1 - y0 > 1.2, s: 0 }; boxes.push(b);
+    const b = { x0, y0, z0, x1, y1, z1, tall: y1 - y0 > 1.2, wall, s: 0 }; boxes.push(b);
     for (let i = Math.floor(x0 / CELL); i <= Math.floor(x1 / CELL); i++) for (let j = Math.floor(z0 / CELL); j <= Math.floor(z1 / CELL); j++) { const k = i * 4096 + j; let l = grid.get(k); if (!l) grid.set(k, l = []); l.push(b); }
   };
   for (const c of room.colliders || []) if (c && c.min && c.max) add(c.min.x, c.min.y, c.min.z, c.max.x, c.max.y, c.max.z);
   for (const b of room.blockers || []) if (b && !b.soft && !b.door && (b.y1 ?? 0) >= 1.5) add(      // (not an open door's keep-clear space: the door itself is what's solid)
-   b.x0, (b.y0 ?? 0) - 0.5, b.z0, b.x1, b.y1, b.z1);
+   b.x0, (b.y0 ?? 0) - 0.5, b.z0, b.x1, b.y1, b.z1, true);
   return { boxes, grid, n: (room.colliders || []).length + (room.blockers || []).length, m: still(room) };
 }
 
 // how many of them are really in it (a cupboard opening adds a keep-clear space that isn't: no need to sort the whole house again for that)
 function still(room) { let m = (room.colliders || []).length; for (const b of room.blockers || []) if (b && !b.door) m++; return m; }
-export function sweep(room, p0, p1, r, out, wallsOnly = false, inside = null) {
+export function sweep(room, p0, p1, r, out, wallsOnly = false, inside = null, not = null) {
   let S = room.__sweep; const n = (room.colliders || []).length + (room.blockers || []).length;
   if (S && S.n !== n && S.m === still(room)) S.n = n;
   if (!S || S.n !== n) S = room.__sweep = build(room);
   const dx = p1.x - p0.x, dy = p1.y - p0.y, dz = p1.z - p0.z;
   if (dx * dx + dy * dy + dz * dz < 1e-10) return false;
   const s = ++stamp;
-  let best = 2, bAxis = -1, bSign = 0;
+  let best = 2, bAxis = -1, bSign = 0, bBox = null;
   const i0 = Math.floor((Math.min(p0.x, p1.x) - r) / CELL), i1 = Math.floor((Math.max(p0.x, p1.x) + r) / CELL);
   const j0 = Math.floor((Math.min(p0.z, p1.z) - r) / CELL), j1 = Math.floor((Math.max(p0.z, p1.z) + r) / CELL);
   if ((i1 - i0 + 1) * (j1 - j0 + 1) > 400) return false;      // (a teleport, not a throw)
@@ -39,7 +39,7 @@ export function sweep(room, p0, p1, r, out, wallsOnly = false, inside = null) {
   for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) {
     const l = S.grid.get(i * 4096 + j); if (!l) continue;
     for (const b of l) {
-      if (b.s === s) continue; b.s = s; if (wallsOnly && !b.tall) continue;
+      if (b.s === s) continue; b.s = s; if (b === not || (wallsOnly && !b.tall)) continue;
       if (inside && inside.x > b.x0 - 0.06 && inside.x < b.x1 + 0.06 && inside.y > b.y0 - 0.06 && inside.y < b.y1 + 0.06 && inside.z > b.z0 - 0.06 && inside.z < b.z1 + 0.06) continue;      // (the box the thing's in or on: a cupboard, a shelf, a table: its door decides, not its sides)
       const lo = [b.x0 - r, b.y0 - r, b.z0 - r], hi = [b.x1 + r, b.y1 + r, b.z1 + r];
       let tmin = 0, tmax = 1, axis = -1, sign = 0, miss = false;
@@ -52,15 +52,28 @@ export function sweep(room, p0, p1, r, out, wallsOnly = false, inside = null) {
         if (tmin > tmax) { miss = true; break; }
       }
       if (miss || axis < 0) continue;      // (no touch, or it started inside: the push-out code deals with that)
-      if (tmin < best) { best = tmin; bAxis = axis; bSign = sign; }
+      if (tmin < best) { best = tmin; bAxis = axis; bSign = sign; bBox = b; }
     }
   }
   if (bAxis < 0) return false;
   const len = Math.sqrt(dx * dx + dy * dy + dz * dz), t = Math.max(0, best - 0.002 / len);
-  out.t = t; (out.p || (out.p = new THREE.Vector3())).set(p0.x + dx * t, p0.y + dy * t, p0.z + dz * t);
+  out.t = t; out.b = bBox; (out.p || (out.p = new THREE.Vector3())).set(p0.x + dx * t, p0.y + dy * t, p0.z + dz * t);
   (out.n || (out.n = new THREE.Vector3())).set(0, 0, 0).setComponent(bAxis, bSign);
   return true;
 }
+
+// ON TOP OF A WALL. The boxes that stop you walking through a wall, a hedge or a wardrobe are only roughly the shape of it, and most of
+// them stand well above it. A thing thrown up there used to sit on the box, spinning in mid-air, for good. So what it comes down on is
+// what's drawn there (room.drawnOn: floortop.js): the top of the wardrobe, the shed roof. Nothing drawn: it isn't there to land on, and
+// it slips off the nearest side and carries on down. -> { b: that box, y: the height of what's drawn (-Infinity: nothing) }
+const EDGE = 0.8;
+export function ontoTop(room, out, vel, r) {
+  const b = out.b, p = out.p, s = room.drawnOn ? room.drawnOn(p.x, p.z, p.y, r + 0.45) : p.y - r; if (s == null) return { b, y: b.y1, guess: true }; if (s > -1e8) return { b, y: s };
+  const w = p.x - b.x0, e = b.x1 - p.x, n = p.z - b.z0, u = b.z1 - p.z, m = Math.min(w, e, n, u); if (m < EDGE) { const v = 1.2; if (m === w) vel.x = Math.min(vel.x, -v); else if (m === e) vel.x = Math.max(vel.x, v); else if (m === n) vel.z = Math.min(vel.z, -v); else vel.z = Math.max(vel.z, v); }
+  return { b, y: -Infinity };
+}
+// (still over it, or past its side?)
+export const over = (t, p, r) => p.x > t.b.x0 - r && p.x < t.b.x1 + r && p.z > t.b.z0 - r && p.z < t.b.z1 + r;
 
 // ...and against the floor, whatever height it is there (at(x, z)): from p0 to p1 with its lowest point h under its middle, tried
 // every 10 cm of the way so a fast throw can't skip over any of it. -> 0: clear of it all the way; 1: it lands (out.p: up on top of

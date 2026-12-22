@@ -81,17 +81,24 @@ const cache = {};
 export function holdSpec(type) { return SPEC[type] || null; }
 export function addHoldSpecs(map) { Object.assign(SPEC, map); for (const k in cache) delete cache[k]; }
 const _a = new THREE.Vector3(), _u = new THREE.Vector3(), _w = new THREE.Vector3(), _m1 = new THREE.Matrix4(), _m2 = new THREE.Matrix4(), _q = new THREE.Quaternion();
-export function holdTransform(type, side = 'right') {
-  const key = type + side;
+// (level: in a headset. Hold a controller out in front of you and the top of your fist leans 45 degrees away from you, so what sits on it
+//  is leant back by as much, about the spot it sits on: a mince pie or a tub is flat when your hand's how you'd hold it, and from there it
+//  goes exactly the way your hand goes)
+const LEAN = Math.PI / 4;
+export function holdTransform(type, side = 'right', level = false) {
+  const key = type + side + (level ? '^' : '');
   if (cache[key]) return cache[key];
   const s = SPEC[type] || { r: 0.03 };
   if (s.rest) {
     // grip "up" is -Z (thumb side), "forward" is -Y (the way the knuckles face)
-    const up = new THREE.Vector3(0, 1, 0), fwd = new THREE.Vector3().fromArray(s.fwd), sd = new THREE.Vector3().crossVectors(fwd, up);
+    // (up x fwd, up, fwd: that way round, or it's a mirror image and not a turn at all: the turn came out half strength, so whatever
+    //  sat on your hand was squashed, a different way for every tilt, and barely turned with it)
+    const up = new THREE.Vector3(0, 1, 0), fwd = new THREE.Vector3().fromArray(s.fwd), sd = new THREE.Vector3().crossVectors(up, fwd);
     _m1.makeBasis(sd, up, fwd);                                   // item frame
-    _m2.makeBasis(new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, -1, 0));   // (fwd x up, up, fwd) in grip space
-    const q = new THREE.Quaternion().setFromRotationMatrix(_m2).multiply(new THREE.Quaternion().setFromRotationMatrix(_m1).invert());
+    _m2.makeBasis(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0, -1), new THREE.Vector3(0, -1, 0));   // the same three in grip space
+    const q = new THREE.Quaternion().setFromRotationMatrix(_m2).multiply(new THREE.Quaternion().setFromRotationMatrix(_m1).invert()).normalize();
     if (s.tilt) q.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), s.tilt));   // tip droops down a bit
+    if (level) q.premultiply(_q.setFromAxisAngle(_a.set(1, 0, 0), LEAN));
     const p = new THREE.Vector3(...REST_AT).sub(new THREE.Vector3().fromArray(s.rest).applyQuaternion(q));
     if (side === 'left') { p.x = -p.x; q.set(q.x, -q.y, -q.z, q.w); }
     return (cache[key] = { p, q, curl: 0.85 });

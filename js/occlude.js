@@ -68,6 +68,8 @@ const NONE = new Float32Array(0), _m = new THREE.Matrix4(), eA = new Float64Arra
 // it doesn't flicker on its door (polygonOffset), can both show at the very edge of the wall they're on. And a shader of its own may move it: a leaf in the wind
 const room = (m, own) => own ? 0.15 : m.polygonOffset ? 0.06 : 0.012;
 const shown = (o) => { for (; o; o = o.parent) { if (!o.visible) return false; if (o.isScene) return true; } return false; };
+// (told whenever an attribute's really sent to the chip, as well as whoever was being told already)
+const onSent = (a, f) => { const was = a.onUploadCallback; a.onUploadCallback = function () { was.call(this); f(); }; };
 export class Walls {
   constructor() { this.walls = []; this.srcs = []; this.near = []; this.job = null; this.done = false; this.at = new THREE.Vector3(1e9, 0, 0); this.n = 0; this.on = true; this.ready = false; this.hid = 0; this.asked = 0; this.boxes = new WeakMap(); this.sent = new WeakMap(); this.inst = null; this.instN = 0; this.nw = 0.1;
     this.eye = [0, 1].map(() => ({ m: new Float64Array(16), at: [0, 0, 0], far: new Float32Array(N * N) })); }
@@ -128,13 +130,16 @@ export class Walls {
   }
   // THE SAME THING LOTS OF TIMES IN ONE DRAW (plates, sweets, baubles, balloons). Most say they've moved every picture when they haven't, and
   // were sent to the chip again each time: they're compared with what was last sent first. And each copy has its own box, so the lot's left
-  // out if every one of them's behind a wall or out of view (they were drawn wherever you looked)
+  // out if every one of them's behind a wall or out of view (they were drawn wherever you looked).
+  // (what's on the chip is whatever was sent last, and that isn't always from here: a picture drawn the ordinary way in between (a phone's
+  //  camera, the game on a screen before you put the headset on) sends its own. So it's noted each time anything's really sent, by whoever.
+  //  Going by our own count alone, the next moves were taken for old news and never sent: food you threw stayed hanging in the air)
   copies(scene) {
     if (!this.inst || ++this.instN > 90) { this.instN = 0; const L = this.inst = []; scene.traverse(o => { if (o.isInstancedMesh) L.push(o); }); }
-    for (const o of this.inst) { const a = o.instanceMatrix, n = o.count * 16; let r = this.sent.get(o); if (!r) { this.sent.set(o, r = { v: a.version, d: a.array.slice(0, Math.min(n, 4096)), n, boxes: null, c: null, cv: 0 }); continue; }
+    for (const o of this.inst) { const a = o.instanceMatrix, n = o.count * 16; let r = this.sent.get(o); if (!r) { this.sent.set(o, r = { v: a.version, at: a.version, d: a.array.slice(0, Math.min(n, 4096)), n, boxes: null, c: null, cv: 0, cat: 0 }); onSent(a, () => { r.at = a.version; if (a.version !== r.v) r.n = -1; }); continue; }
       if (r.v !== a.version || r.n !== n) { const A = a.array, d = r.d; let same = r.n === n && n <= d.length; for (let i = 0; same && i < n; i++) if (A[i] !== d[i]) same = false;
-        if (same) a.version = r.v; else { r.v = a.version; r.n = n; r.boxes = null; if (n <= 4096) { if (d.length < n) r.d = A.slice(0, n); else for (let i = 0; i < n; i++) d[i] = A[i]; } else r.d = NONE; } }
-      const c = o.instanceColor; if (c) { const m = o.count * c.itemSize; if (!r.c || r.cn !== m) { r.c = m <= 1024 ? c.array.slice(0, m) : NONE; r.cn = m; r.cv = c.version; } else if (c.version !== r.cv) { const A = c.array, d = r.c; let same = m <= d.length; for (let i = 0; same && i < m; i++) if (A[i] !== d[i]) same = false; if (same) c.version = r.cv; else { r.cv = c.version; for (let i = 0; i < m && i < d.length; i++) d[i] = A[i]; } } } }
+        if (same) a.version = r.at; else { r.v = a.version; r.n = n; r.boxes = null; if (n <= 4096) { if (d.length < n) r.d = A.slice(0, n); else for (let i = 0; i < n; i++) d[i] = A[i]; } else r.d = NONE; } }
+      const c = o.instanceColor; if (c) { const m = o.count * c.itemSize; if (!r.c || r.cn !== m) { r.c = m <= 1024 ? c.array.slice(0, m) : NONE; if (r.of !== c) { r.of = c; r.cat = c.version; onSent(c, () => { r.cat = c.version; if (c.version !== r.cv) r.cn = -1; }); } r.cn = m; r.cv = c.version; } else if (c.version !== r.cv) { const A = c.array, d = r.c; let same = m <= d.length; for (let i = 0; same && i < m; i++) if (A[i] !== d[i]) same = false; if (same) c.version = r.cat; else { r.cv = c.version; for (let i = 0; i < m && i < d.length; i++) d[i] = A[i]; } } } }
   }
   hidesCopies(o, own) {
     const n = o.count, r = this.sent.get(o); if (!n) return true; if (!r || n > 64 || !(o.instanceMatrix.array)) return false; const e = o.matrixWorld.elements;
