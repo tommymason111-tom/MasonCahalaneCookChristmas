@@ -574,7 +574,7 @@ export function frame(simDt, busy, cam) {
   if (simDt != null) return;      // (a test stepping the game by hand: no real frames to time)
   const t = now(), dt = W.last ? (t - W.last) / 1000 : 0; W.last = t;
   if (S.choice !== 'auto' || busy || document.hidden) { W.list.length = 0; W.sum = 0; W.grace = Math.max(W.grace || 0, 2); return; }
-  if (S.grace > 0) { S.grace -= Math.min(dt, 0.25); return; }       // (the first seconds of play)
+  if (S.grace > 0) { S.grace -= Math.min(dt, 0.25) * (R.renderer && R.renderer.xr.isPresenting ? 0.4 : 1); return; }       // (the first seconds of play: 20 in a headset, so a slow start's never taken for how it runs)
   if (W.grace > 0) { W.grace -= Math.min(dt, 0.25); return; }       // (and just after anything that isn't play)
   if (W.cool > 0) W.cool -= Math.min(dt, 0.25);
   if (!dt || dt > 0.25) return;                                        // (a hitch: loading something, a tab switch)
