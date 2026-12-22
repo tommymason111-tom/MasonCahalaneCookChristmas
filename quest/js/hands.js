@@ -142,11 +142,11 @@ export class ControllerHand {
     if (holding && typeof holding === 'object') { for (const f in this.curl) this.curl[f] += ((holding[f] ?? 0.6) - this.curl[f]) * k; this.update(); return; }      // (a pose per grip: grips.js POSES)
     const tgt = {
       // holding: fingers close exactly round the item (holding = that curl), no further
-      index: holding ? holding : 0.12 + 0.88 * trig,
-      middle: holding ? holding : 0.3 + 0.7 * grip,
-      ring: holding ? holding : 0.32 + 0.68 * grip,
-      pinky: holding ? holding : 0.34 + 0.66 * grip,
-      thumb: (touch(3) || touch(4) || touch(5) || holding) ? 0.75 : 0.25,
+      index: holding ? holding : 0.28 + 0.72 * trig,
+      middle: holding ? holding : 0.38 + 0.62 * grip,
+      ring: holding ? holding : 0.42 + 0.58 * grip,
+      pinky: holding ? holding : 0.45 + 0.55 * grip,
+      thumb: (touch(3) || touch(4) || touch(5) || holding) ? 0.75 : 0.32,
     };
     for (const f in tgt) this.curl[f] += (tgt[f] - this.curl[f]) * k;
     this.update();

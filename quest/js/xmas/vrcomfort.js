@@ -21,7 +21,7 @@ const frag = 'uniform float uK; void main() { gl_FragColor = vec4(0.012, 0.010, 
 function shade() {
   const g = new THREE.SphereGeometry(FAR, 24, 12);
   const m = new THREE.Mesh(g, new THREE.ShaderMaterial({ vertexShader: vert, fragmentShader: frag, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false, uniforms: { uK: { value: 0 } } }));
-  m.frustumCulled = false; m.renderOrder = 9001; m.visible = false; m.castShadow = m.receiveShadow = false; m.name = 'comfort'; return m;
+  m.frustumCulled = false; m.renderOrder = 9500; m.visible = false; m.castShadow = m.receiveShadow = false; m.name = 'comfort'; return m;
 }
 
 export class Comfort {
@@ -29,12 +29,16 @@ export class Comfort {
     this.r = renderer; this.feel = 'gentle'; this.lift = 0; this.sit = null;      // (sit: null works it out, true / false: they've said)
     this.dark = 0; this.todo = null; this.stoodT = 0; this.on = null;
     this.fade = shade(); this.parts = [this.fade];      // (the headset's for good, like your hands: main.js clearHouse keeps them)
-    try { const f = localStorage.getItem('xm_vr_feel'); if (FEEL[f]) this.feel = f; } catch (e) {}
+    this.hop = false; this.turn = 30;      // (hop: from spot to spot instead of walking. turn: how far one flick of the right stick takes you)
+    try { const f = localStorage.getItem('xm_vr_feel'); if (FEEL[f]) this.feel = f; this.hop = localStorage.getItem('xm_vr_hop') === '1'; if (localStorage.getItem('xm_vr_turn') === '45') this.turn = 45; } catch (e) {}
   }
   get F() { return FEEL[this.feel]; }
   setFeel(f) { if (!FEEL[f]) return; this.feel = f; try { localStorage.setItem('xm_vr_feel', f); } catch (e) {} }
   // SOMEONE NEW'S PUTTING IT ON: the gentlest again, and their own height
-  newPerson() { this.setFeel('gentle'); this.sit = null; }
+  newPerson() { this.setFeel('gentle'); this.setHop(false); this.setTurn(30); this.sit = null; }
+  setHop(on) { this.hop = !!on; try { localStorage.setItem('xm_vr_hop', on ? '1' : '0'); } catch (e) {} }
+  setTurn(d) { this.turn = d; try { localStorage.setItem('xm_vr_turn', String(d)); } catch (e) {} }
+  get sat() { return this.sit ?? this.sitting; }
 
   // it goes round the eyes of whoever's playing (each house has its own camera), or the hallway's
   wear(camera) {

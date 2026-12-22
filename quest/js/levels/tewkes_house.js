@@ -85,7 +85,7 @@ export async function buildHouse(C) {
   ext('z', E, ZN + WT / 2, ZF - WT / 2, false, [WH(WIN.bed2)]);
   await step();
   // brick quoins up the front corners and pillars (they show through the render), the plinth's brick-on-edge course
-  for (const [x, z] of [[XHW - WT / 2, ZF], [E + WT / 2, ZF], [LW - WT / 2, ZLF], [W - WT / 2, ZST], [LW + WT / 2, ZST]]) for (let i = 0; i < 9; i++) { const y = PL + 0.04 + i * 0.19, w = i % 2 ? 0.34 : 0.24;
+  for (const [x, z] of [[XHW - WT / 2, ZF], [E + WT / 2, ZF], [LW - WT / 2, ZLF], [W - WT / 2, ZST]]) for (let i = 0; i < 9; i++) { const y = PL + 0.04 + i * 0.19, w = i % 2 ? 0.34 : 0.24;
     k.texBox(w, 0.17, 0.016, x + (x > 0 ? -w / 2 : w / 2), y + 0.085, z + WT / 2 + 0.008, BRICK, { tile: 0.6 }); }
   for (const [x0, x1, z] of [[XHW - WT / 2, D.front.a0 - 0.05, ZF], [D.front.a1 + 0.05, E + WT / 2, ZF], [LW - WT / 2, XHW, ZLF], [W - WT / 2, LW + WT / 2, ZST]]) k.box(x1 - x0, 0.05, 0.05, (x0 + x1) / 2, PL + 0.02, z + WT / 2 + 0.02, 0x7a3a2a);
   // interior walls
