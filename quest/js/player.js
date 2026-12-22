@@ -521,11 +521,11 @@ export class Player {
     }
     if (this.seat && (Math.abs(mx) > 0.5 || Math.abs(mz) > 0.5)) this.standUp();
     if (this.seat || this.seatAnim) { mx = 0; mz = 0; }
-    const F = this.comfort && this.comfort.F; this.went = 0;      // (how you like to walk in the headset: xmas/vrcomfort.js)
+    const F = this.comfort && this.comfort.F;      // (how you like to walk in the headset: xmas/vrcomfort.js)
     if (Math.abs(mx) > 0.15 || Math.abs(mz) > 0.15) {
       _v.set(this.fwd.x, 0, this.fwd.z).normalize();
       _v2.crossVectors(_v, UP);       // right
-      const sp = TUNING.moveSpeed * dt * mul * (this.speedMul || 1) * (this.puSpeed || 1) * (this.sprint ? (F ? F.run : 2.1) : 1) * (this.ghost ? 1.25 : 1) * (F ? F.speed : 1); this.went = Math.min(1, Math.hypot(mx, mz));
+      const sp = TUNING.moveSpeed * dt * mul * (this.speedMul || 1) * (this.puSpeed || 1) * (this.sprint ? (F ? F.run : 2.1) : 1) * (this.ghost ? 1.25 : 1) * (F ? F.speed : 1);
       this.rig.position.addScaledVector(_v, -mz * sp).addScaledVector(_v2, mx * sp);
     }
     if (this.snapReady && Math.abs(turn) > 0.7) {
