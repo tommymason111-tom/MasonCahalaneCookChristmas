@@ -143,15 +143,11 @@ export class Loose {
   setLook(on) { this.looking = !!on && this.isPicture(this.held); this.vignette.style.opacity = this.looking ? '1' : '0'; if (!this.looking) this.lookYaw = this.lookPitch = 0; return this.looking; }
   toggleLook() { return this.setLook(!this.looking); }
   turn(dx, dy) { this.lookYaw += dx * 2.2; this.lookPitch = THREE.MathUtils.clamp(this.lookPitch + dy * 2.2, -1.2, 1.2); }
-  // VR: the grip picks up a prop in reach of that hand; letting go throws it with the hand's swing
-  grabVR(h) {
-    let best = null, bd = 0.14;
-    for (const e of this.list) { if (e.heldBy || e === this.held) continue; this.centreOf(e, _v); const d = _v.distanceTo(h.pos) - e.size * 0.45; if (d < bd) { bd = d; best = e; } }
-    if (!best) return false;
-    if ((this.g.player.canReachVR && !this.g.player.canReachVR(h, this.centreOf(best, new THREE.Vector3()))) || (this.g.player.canGrabNow && !this.g.player.canGrabNow(this.g.player.head, h.pos))) return false;      // (not through a wall or a shut door)
+  // VR: into that hand (which one: reach.js); letting go throws it with the hand's swing
+  takeVR(h, best) {
     this.take(best); best.heldBy = h; h.extra = best; h.extraCurl = best.grip.two ? 0.6 : best.grip.curl; h.extraPose = best.grip.pose || null; best.snap = { t: 0, p: best.mesh.position.clone(), q: best.mesh.quaternion.clone() };
     best.vrOffQ = _q.copy(h.quat).invert().multiply(best.mesh.getWorldQuaternion(_q2)).clone();
-    best.vrOffP = this.centreOf(best, new THREE.Vector3()).sub(h.pos).applyQuaternion(_q.copy(h.quat).invert()).multiplyScalar(0.3);
+    best.vrOffP = this.centreOf(best, new THREE.Vector3()).sub(h.pos).applyQuaternion(_q.copy(h.quat).invert()).multiplyScalar(0.3); if (best.vrOffP.length() > 0.35) best.vrOffP.setLength(0.35);      // (from across the room: it comes to your hand)
     best.mesh.getWorldPosition(_w); best.originOff = _w.sub(this.centreOf(best, _v)).applyQuaternion(_q.copy(best.mesh.quaternion).invert()).clone();
     h.pulse && h.pulse(0.4, 30); return true;
   }
