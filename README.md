@@ -59,7 +59,7 @@ Their lines, heights and models are in `js/xmas/family.js`. Change anything to m
 
 | | |
 |---|---|
-| **Quest (controllers)** | Grip: grab food, things or people. Let go mid-swing: throw. Bring food to your mouth to eat. Swing into someone: slap. Left stick: walk (click it to sprint). Right stick: turn. A / X: sit down in the seat you're by (move to stand up). |
+| **Quest (controllers)** | Grip: grab food, things or people. Let go mid-swing: throw. Bring food to your mouth to eat. Swing into someone: slap. Left stick: walk (click it to sprint). Right stick: turn. A / X: sit down in the seat you're by (move to stand up). **Y: the menu** (next player, change game, comfort, take me back). Point the gold beam and pull the trigger to choose from a card. Look at your left wrist for what Nan wants. |
 | **Quest (hands)** | Pinch to grab, the rest as above. |
 | **Phone / tablet** | Joystick: walk. Drag: look. Tap food or a thing: pick it up. GRAB (lights up when you aim at someone or something in reach; turns into THROW while you're holding something). EAT / PULL / DRINK / GIVE only when you're holding something to eat. SPRINT. 🔍 ZOOM (or pinch); holding a photo it's LOOK. SIT by a seat. Tap a person: nudge them (in Feed Nan, with food in your hand: give it to Nan). Fling the Family has just GRAB / THROW, JUMP and SPRINT. |
 | **Computer** | WASD / arrows, drag to look, click to pick up, E to eat, F to grab / throw, Shift to sprint, Z or the mouse wheel to zoom, C to sit. Fling: Q to grab / throw, Space to jump. |

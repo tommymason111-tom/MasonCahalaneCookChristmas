@@ -96,7 +96,7 @@
     "./js/xmas/details_sound.js": "./js/xmas/details_sound.js?v=61afff0494",
     "./js/xmas/devmode.js": "./js/xmas/devmode.js?v=18c35872fc",
     "./js/xmas/family.js": "./js/xmas/family.js?v=c4ff3e1e7c",
-    "./js/xmas/feednan.js": "./js/xmas/feednan.js?v=d31d75c441",
+    "./js/xmas/feednan.js": "./js/xmas/feednan.js?v=32b8f7508e",
     "./js/xmas/fingermarks.js": "./js/xmas/fingermarks.js?v=e0518f32c1",
     "./js/xmas/games.js": "./js/xmas/games.js?v=94f13c8b42",
     "./js/xmas/grips.js": "./js/xmas/grips.js?v=a94524e986",
@@ -106,8 +106,8 @@
     "./js/xmas/ledger.js": "./js/xmas/ledger.js?v=1349f3b11d",
     "./js/xmas/life.js": "./js/xmas/life.js?v=2cd04779a3",
     "./js/xmas/loose.js": "./js/xmas/loose.js?v=677f4cb4a0",
-    "./js/xmas/main.js": "./js/xmas/main.js?v=9e50768784",
-    "./js/xmas/menu.js": "./js/xmas/menu.js?v=2aac418ffb",
+    "./js/xmas/main.js": "./js/xmas/main.js?v=1bcbcaee9d",
+    "./js/xmas/menu.js": "./js/xmas/menu.js?v=26c2b15599",
     "./js/xmas/procbinds.js": "./js/xmas/procbinds.js?v=3e0a659b5b",
     "./js/xmas/readout.js": "./js/xmas/readout.js?v=eda16195b8",
     "./js/xmas/shoulders/charli.js": "./js/xmas/shoulders/charli.js?v=316596c77f",
@@ -124,9 +124,9 @@
     "./js/xmas/vrcards.js": "./js/xmas/vrcards.js?v=9edbaa3642",
     "./js/xmas/vrcomfort.js": "./js/xmas/vrcomfort.js?v=979e72abaf",
     "./js/xmas/vrhall.js": "./js/xmas/vrhall.js?v=d866209f3d",
-    "./js/xmas/vrhouse.js": "./js/xmas/vrhouse.js?v=0bf98d867e",
-    "./js/xmas/vrmenu.js": "./js/xmas/vrmenu.js?v=8bdf80c911",
-    "./js/xmas/vrparts.js": "./js/xmas/vrparts.js?v=cda34ba115",
+    "./js/xmas/vrhouse.js": "./js/xmas/vrhouse.js?v=217e253cd5",
+    "./js/xmas/vrmenu.js": "./js/xmas/vrmenu.js?v=403204c844",
+    "./js/xmas/vrparts.js": "./js/xmas/vrparts.js?v=a38a0f996d",
     "./js/xmas/vrwait.js": "./js/xmas/vrwait.js?v=506411c000",
     "./js/xmas/xfood.js": "./js/xmas/xfood.js?v=641e8d4188"
   }
@@ -160,7 +160,7 @@
   <script>
     // Always run the newest version: if this page is an old cached copy, reload it once (the import map loads every
     // script with the version on it, so old and new files can never get mixed up on a phone). Like Ronnie Simulator.
-    window.GAME_BUILD = '2.49.1';
+    window.GAME_BUILD = '2.50.0';
     (() => { try { fetch('./version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
       if (!j || !j.v || j.v === window.GAME_BUILD) return; const k = 'xm_reload_' + j.v; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1');
       const u = new URL(location.href); u.searchParams.set('v', j.v); location.replace(u.toString()); }).catch(() => {}); } catch (e) {} })();
@@ -298,7 +298,7 @@
     .big.green:active { box-shadow: 0 4px 12px rgba(31,170,100,0.4), 0 1px 0 #0e5c35, inset 0 1px 0 rgba(255,255,255,0.45); }
     .big.back, .nav .back { background: rgba(255,255,255,0.12); box-shadow: inset 0 0 0 1px var(--line), 0 6px 18px rgba(0,0,0,0.3); color: #fff; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
     .big.bounce { animation: btnbounce 0.42s cubic-bezier(.2,1.7,.4,1); } @keyframes btnbounce { 0% { transform: scale(0.94); } 50% { transform: scale(1.06); } 100% { transform: scale(1); } }
-    #btn-play, #title-vr { width: 100%; min-height: 66px; font-size: 26px; letter-spacing: 0.06em; } #title-vr { margin-bottom: 12px; } #title-vr:not([hidden]) + #btn-play { min-height: 52px; font-size: 19px; }
+    #btn-play, #title-vr { width: 100%; min-height: 66px; font-size: 26px; letter-spacing: 0.06em; } #title-vr { margin-bottom: 12px; } #title-vr:disabled { opacity: 0.55; } #title-vr:not([hidden]) + #btn-play { min-height: 52px; font-size: 19px; }
     #btn-play .gift { display: inline-block; animation: giftwiggle 2.6s ease-in-out infinite; } @keyframes giftwiggle { 0%, 80%, 100% { transform: rotate(0); } 85% { transform: rotate(-14deg) scale(1.1); } 90% { transform: rotate(12deg) scale(1.1); } 95% { transform: rotate(-6deg); } }
     .tag { color: var(--muted); font-size: 13px; line-height: 1.45; margin-top: 14px; }
     /* the bottom bar on the picking screens: always on screen (sticks to the bottom as the list scrolls) */
@@ -886,7 +886,7 @@
       <div class="nav"><button class="big green" id="play-flat">▶ Play on this screen</button><button class="big" id="enter-vr" hidden>🥽 Play in VR</button></div>
       <div class="howto"><div><b>📱 Phone</b>Joystick to walk, drag to look. Tap food to pick it up, tap people to nudge them.</div><div><b>⌨️ Computer</b>WASD to walk, drag to look. E to eat, F to throw, Shift to sprint.</div></div></div></section>
   </div>
-  <script type="module" src="./js/xmas/menu.js?v=2aac418ffb"></script>
-  <script type="module" src="./js/xmas/main.js?v=9e50768784"></script>
+  <script type="module" src="./js/xmas/menu.js?v=26c2b15599"></script>
+  <script type="module" src="./js/xmas/main.js?v=1bcbcaee9d"></script>
 </body>
 </html>

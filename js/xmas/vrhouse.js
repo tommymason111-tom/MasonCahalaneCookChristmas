@@ -34,25 +34,31 @@ export class HouseUi {
     this.r = renderer; this.A = A; this.root = new THREE.Group(); this.root.name = 'headset cards'; this.wrist = new THREE.Group(); this.parts = [this.root, this.wrist]; this.W = null; this.open = null; this.made = false; this.y = true; this.notes = []; this.last = performance.now(); this.task = ''; this.H = null;
     this.here = art().then(() => this.make()).catch(e => console.warn('headset cards', e));
   }
-  make() {
+  // (a bit at a time: it's done while somebody's choosing, or while a house is built round them)
+  async make() {
     const R = this.root, A = this.A, shut = () => this.shut();
     this.pt = new Pointer(); R.add(this.pt.root);
     // ---- paused
     const btns = (list, x, y, w, h, gap) => list.map(([name, icon, color, fn], i) => ({ x, y: y + i * (h + gap), w, h, it: { name, icon, color }, fn }));
     this.pause = new Panel({ w: 0.78, h: 0.98, buttons: btns([['Resume', 'play', V.RED, () => this.resume()], ['Next player', 'next', '#1f6a4a', () => { shut(); A.next(); }], ['Change game', 'cards', '#2a3f7a', () => { shut(); A.change(); }], ['Comfort', 'chair', '#7a2a5a', () => this.show(this.comf)], ['Take me back', 'back', '#8a5a1a', () => { this.resume(); A.back(); }]], 40, 164, 700, 143.6, 16),
       draw: (g, W) => { V.holly(g, 150, 88, 1.9, -0.4); V.holly(g, W - 150, 88, 1.9, 0.4); g.fillStyle = V.RED; V.fit(g, 'Paused', W / 2, 84, 380, 104, V.TITLE, 700); } });
+    await A.rest();
     this.comf = comfortPanel({ comfort: A.comfort, music: A.music, height: () => { A.height(); this.again = 0.3; }, done: () => this.show(this.pause) });
+    await A.rest();
     // ---- the end: a board on an easel
     this.res = { title: '', rows: [], line: '' };
     this.board = new Panel({ w: 0.84, h: 1.02, buttons: btns([['Play again', 'again', V.RED, () => { shut(); A.again(); }], ['Next player', 'next', '#1f6a4a', () => { shut(); A.next(); }], ['Change game', 'cards', '#2a3f7a', () => { shut(); A.change(); }]], 40, 440, 760, 171.3, 16), draw: (g, W) => this.printBoard(g, W) });
+    await A.rest();
     const E = this.easel = new THREE.Group(); E.rotation.order = 'YXZ'; E.visible = false; { const l = [], oak = 0xa97a48, h = 1.02, y0 = 1.40, top = y0 + h / 2 + 0.16; for (const q of [-1, 1]) { const x0 = q * 0.44, x1 = q * 0.12, len = Math.hypot(top, x0 - x1); box(l, 0.04, len, 0.028, (x0 + x1) / 2, top / 2, 0, oak, [0, 0, Math.atan2(x0 - x1, top)]); } box(l, 0.34, 0.05, 0.03, 0, top - 0.06, 0.004, oak); box(l, 0.90, 0.035, 0.085, 0, y0 - h / 2 - 0.018, 0.03, 0x986c3e); box(l, 0.035, top * 1.02, 0.028, 0, top / 2, -0.30, oak, [0.30, 0, 0]);
       const wood = merged(l, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.65 })); E.add(quiet(wood)); this.board.root.position.set(0, y0, 0.03); E.add(this.board.root); E.rotation.x = -0.07; }
     R.add(this.pause.root, this.comf.root, E);
+    await A.rest();
     // ---- a word about what's just happened
     this.note = { w: 0.62, h: 0.115, t: 0 }; this.note.tex = V.paint(this.note.w, this.note.h, () => {}, 1200); this.note.m = sheet(this.note.tex, this.note.w, this.note.h, { r: 0.02, order: 8990 }); this.note.m.visible = false; this.note.m.frustumCulled = false; R.add(this.note.m);
     // ---- your left wrist
     this.tag = { w: 0.132, h: 0.106, key: '' }; this.tag.tex = V.paint(this.tag.w, this.tag.h, () => {}, 3000); this.tag.m = sheet(this.tag.tex, this.tag.w, this.tag.h, { r: 0.006, order: 20, over: false }); this.tag.m.position.set(0, 0.052, 0.1); this.tag.m.rotation.set(-Math.PI / 2 + 0.55, 0, 0); this.tag.m.visible = false; this.wrist.add(this.tag.m);
-    this.nan = new NanCards(R); this.hop = new Hop(R); this.made = true;
+    await A.rest();
+    this.nan = new NanCards(R); await A.rest(); this.hop = new Hop(R); this.made = true;
     if (this.W) this.warm();
   }
   printBoard(g, W) { const Q = this.res; g.fillStyle = V.RED; V.fit(g, Q.title, W / 2, 88, W - 110, 104, V.TITLE, 700); let y = 162; const line = (s) => { g.fillStyle = 'rgba(120,80,40,0.10)'; V.rr(g, 40, y, W - 80, 80, 12); g.fill(); g.fillStyle = V.INK; V.fit(g, s, W / 2, y + 42, W - 130, 40, V.TEXT, 600); y += 88; };
@@ -90,7 +96,7 @@ export class HouseUi {
   // ---------------- the little things ----------------
   say(text, secs = 3) { const s = plain(text).replace(/\bJoan\b/g, 'Nan'); if (!s || !this.made) return; const n = this.notes; if (n.length && n[n.length - 1][0] === s) return; n.push([s, clamp(secs, 2, 6)]); while (n.length > 2) n.shift(); }
   // what you're doing now, for your wrist (and said once, when it changes)
-  doing(text) { if (!this.made) return; const s = plain(text).replace(/\s*·\s*/g, ' · '); if (s === this.task) return; this.task = s; const k = s.replace(/[\d.]+/g, ''); if (k === this.taskK) return; this.taskK = k; if (s && !/ in [\d.]+ m$/.test(s) && !(this.H && this.open)) { this.notes = []; this.note.t = Math.min(this.note.t, 0.01); this.say(s.replace(/^FLING THE FAMILY · /, '').replace(/ \(\d+ of \d+\)$/, ''), 3); } }
+  doing(text) { if (!this.made) return; const s = plain(text).replace(/\bJoan\b/g, 'Nan').replace(/\s*·\s*/g, ' · ').replace(/^FLING THE FAMILY · /, '').replace(/ \((\d+) of (\d+)\)$/, ' · $1 of $2'); if (s === this.task) return; this.task = s; const k = s.replace(/[\d.]+/g, ''); if (k === this.taskK) return; this.taskK = k; if (s && !/ in [\d.]+ m$/.test(s) && !(this.H && this.open)) { this.notes = []; this.note.t = Math.min(this.note.t, 0.01); this.say(s.replace(/ · \d+ of \d+$/, ''), 3); } }
   tick(dt) {
     const N = this.note; if (N.t > 0) { N.t -= dt; const k = clamp(Math.min(N.t / 0.3, (N.all - N.t) / 0.2), 0, 1); N.m.material.opacity = k; if (N.t <= 0) N.m.visible = false; }
     if (N.t <= 0 && this.notes.length && !this.open) { const [s, secs] = this.notes.shift(); N.t = N.all = secs; again(N.tex, N.w, N.h, 1200, (g, W, H) => { V.paper(g, W, H, { r: 20, inset: 5 }); g.fillStyle = V.INK; lines(g, s, W / 2, H * 0.52, W - 56, H - 22, 42); }); N.m.visible = true; N.m.material.opacity = 0; N.fresh = true; }

@@ -57,6 +57,12 @@ Every update bumps the version (like Ronnie Simulator).
   debug object (`XM.sim(dt)`, `XM.cast`, `XM.player`, `XM.room`, `XM.mode`, `XM.THREE`).
 - `js/xmas/games.js`: `NanHunger` (Nan's hangry meter, used by every mode), Feed Nan (`hangry`), Fling the Family (`fling`).
 - `js/xmas/hud.js`: objective line, hangry meter, toasts, pause, results (phone/computer).
+- The headset's own menus (nothing in VR uses the web page): `js/xmas/vrwait.js` (Nan's hallway: where you choose, and wait while a
+  house is built), `vrmenu.js` (the cards on the ribbons: start, who, house, what to play; how to play; the bulbs round the door),
+  `vrhouse.js` (inside a house: pause, results and the family board, comfort, notes, the wrist card, Nan's meter, the lights
+  on the floor and the sign, the hop), `vrparts.js` (the cards, buttons, glow, gold pointer), `vrcards.js` (paper, holly, fonts), `vrhall.js` (the hallway), `vrcomfort.js` (walking
+  speed, turning, sitting, the blink), `readout.js` (the test readout on the right wrist). Changing house, game or player
+  never leaves VR or loads the page again: `switchTo()` in `main.js`. Anything held for one house must be let go in `clearHouse()`.
 - `js/xmas/carols.js`: the synthesised carol music box.
 - `js/xmas/xfood.js`: the Christmas food and drink (added to `config.js` FOODS and `foods.js` EXTRA_GEO).
 - `js/levels/sandybay.js` (Nan's new house) and `js/levels/tewkes.js` (Nan's old house): built with `js/levels/kit.js`.

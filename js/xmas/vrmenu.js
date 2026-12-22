@@ -38,9 +38,9 @@ class Screen {
   *make() {
     const D = SCREENS[this.id], items = D.items(), root = this.root, peg = [], rows = [];
     const hang = (tex, w, h, a, y, r, glowK) => { const o = new THREE.Group(), c = V.cardMesh(tex, w, h, { glow: glowK }); root.add(o); o.add(c); place(o, a, y, r); return [o, c]; };
-    const bn = (w, h, y, pegged) => { const [o, c] = hang(bannerArt(D.t, w, h), w, h, 0, y, R, 0.16); if (pegged) { for (const k of [-0.4, 0.4]) peg.push([o, k * w, h / 2 - 0.004]); rows.push([y + h / 2, [[o, w, h]]]); } return c; };
+    const bn = (w, h, y, pegged) => { const [o, c] = hang(bannerArt(D.t, w, h), w, h, 0, y, R, 0.46); if (pegged) { for (const k of [-0.4, 0.4]) peg.push([o, k * w, h / 2 - 0.004]); rows.push([y + h / 2, [[o, w, h]]]); } return c; };
     const row = function* (list, y, w, h, gap) { const n = list.length, st = (w + gap) / R, mine = []; for (let i = 0; i < n; i++) { const it = list[i], a = (i - (n - 1) / 2) * st, s = it.hero ? 1.16 : 1, W = w * s, H = h * s, sw = Math.sin(i * 2.3 + y * 5) * 0.022;
-        const [o, c] = hang(cardArt(it, W, H, false), W, H, a, y - 0.012 * Math.cos(a * 3) - H / 2 + 0.018, R, 0.16); o.rotateZ(sw);
+        const [o, c] = hang(cardArt(it, W, H, false), W, H, a, y - 0.012 * Math.cos(a * 3) - H / 2 + 0.018, R, 0.42); o.rotateZ(sw);
         c.position.y = -H / 2; o.translateY(H / 2); const K = { o, c, w: W, h: H, it, pop: 0, face: c.card.material[0], cool: c.card.material[0].map, warm: null, seed: i * 1.7 + y }; const T = { o: c, w: W, h: H, it, card: K }; this.cards.push(K); this.things.push(T); mine.push([o, W, 0]);
         for (const k of W > 0.4 ? [-0.36, 0.36] : [0]) peg.push([o, k * W, -0.004]); yield;
         if (it.kind === 'person') { K.warm = cardArt(it, W, H, true); yield; } if (it.notNan) { K.no = cardArt(it, W, H, false, it.notNan); yield; } } rows.push([y, mine]); }.bind(this);
@@ -107,14 +107,14 @@ export class Menus {
 // ---------------- how to play: five pictures, four seconds each, or as soon as you've had a go ----------------
 class HowTo {
   constructor(root) {
-    const G = this.root = new THREE.Group(); root.add(G); const w = 1.0, h = 0.74; this.maps = HOWTO.map((_, i) => [false, true].map(d => (d && !HOWTO[i].did ? null : V.paint(w, h, (g, W, H) => howCard(g, W, H, i, { done: d }), 1100))));
-    this.c = V.cardMesh(this.maps[0][0], w, h, { glow: 0.2 }); this.c.position.set(0, 1.62, -1.40); this.c.lookAt(0, 1.62, 0); G.add(this.c); this.things = [];
+    const G = this.root = new THREE.Group(); root.add(G); const w = 1.0, h = 0.74; this.w = w; this.h = h; this.map = V.paint(w, h, (g, W, H) => howCard(g, W, H, 0), 1100);      // (one sheet, printed again for each: five of them, and their ticks, would be 40 MB on the graphics chip)
+    this.c = V.cardMesh(this.map, w, h, { glow: 0.5 }); this.c.position.set(0, 1.62, -1.40); this.c.lookAt(0, 1.62, 0); G.add(this.c); this.things = [];
     const btn = (name, icon, color, x, o) => { const bw = 0.40, bh = 0.115, c = V.cardMesh(V.paint(bw, bh, (g, W, H) => V.BOX.button(g, 0, 0, W, H, { name, icon, color }, false)), bw, bh, { glow: 0.2 }); c.position.set(x, 1.10, -1.36); c.lookAt(x * 0.4, EYE, 0); G.add(c); const gl = glow(0, false); fitGlow(gl, bw, bh, -0.012, 0.03); c.add(gl); this.things.push({ o: c, w: bw, h: bh, gl, ...o }); };
     btn('Back', 'back', '#8a5a1a', -0.23, { skip: true }); btn('Next', 'play', V.RED, 0.23, {});
   }
   start() { this.root.visible = true; this.i = -1; this.next(); }
   next() { if (++this.i >= HOWTO.length) return; this.t = 0; this.did = 0; this.set(0); }
-  set(d) { const m = this.maps[this.i][d]; if (m) this.c.card.material[0].map = this.c.card.material[0].emissiveMap = m; }
+  set(d) { const g = this.map.image.getContext('2d'); g.clearRect(0, 0, this.w * 1000, this.h * 1000); howCard(g, this.w * 1000, this.h * 1000, this.i, { done: !!d }); this.map.needsUpdate = true; }
   update(dt, hot) { this.things.forEach((t, k) => { t.gl.visible = k === hot; }); if (this.i >= HOWTO.length) return true; this.t += dt; const S = HOWTO[this.i], L = controllerOf('left'), Rr = controllerOf('right'), none = { axes: [], buttons: [] };
     if (!this.did && this.t > 0.6 && S.did && S.did(L && L.data.gamepad || none, Rr && Rr.data.gamepad || none)) { this.did = this.t; this.set(1); for (const X of [L, Rr]) if (X) try { X.data.gamepad.hapticActuators[0].pulse(0.6, 60); } catch (e) {} }
     if (this.did ? this.t - this.did > 1.1 : this.t > 4.4) this.next(); return this.i >= HOWTO.length; }
@@ -134,7 +134,7 @@ export function bulbs(hall, group) {
   const dz = hall.door.position.z - group.position.z, back = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 3.4), warm); back.position.set(0, 1.05, dz + 0.004); const fl = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 2.6), warm); fl.rotation.x = -Math.PI / 2; fl.position.set(0.05, 0.02, dz + 0.8); G.add(back, fl);
   const lamp = new THREE.PointLight(0xffc870, 0, 4, 1.8); lamp.position.set(-0.25, 1.2, dz + 0.35); group.add(lamp);      // (always there, dark or not: a light coming and going would mean every shader in the hall built again)
   // what's happening, and beside it how to play, a picture at a time
-  const bw = 0.96, bh = 0.30, words = V.paint(bw, bh, () => {}), board = V.cardMesh(words, bw, bh, { glow: 0.3 }); G.add(board); place(board, 0, 1.93); let said = null, inked = false;
+  const bw = 0.96, bh = 0.30, words = V.paint(bw, bh, () => {}), board = V.cardMesh(words, bw, bh, { glow: 0.5 }); G.add(board); place(board, 0, 1.93); let said = null, inked = false;
   const print = (big) => { const cv = words.image, g = cv.getContext('2d'), k = V.PX / 1000; g.setTransform(k, 0, 0, k, 0, 0); const W = bw * 1000, H = bh * 1000; g.clearRect(0, 0, W, H); V.paper(g, W, H, { r: 12 }); g.fillStyle = V.RED; V.fit(g, big, W / 2, H * 0.36, W - 100, H * 0.34, V.TITLE, 700); g.fillStyle = '#6d4d3e'; V.fit(g, 'The door opens when the lights are all on', W / 2, H * 0.72, W - 120, H * 0.19, V.TEXT, 600); words.needsUpdate = true; };
   let tips = null, tip = 0, tipT = 0, n = -1, door = 0, on = true; const tw = 0.62, th = 0.46;
   art().then(() => { inked = true; said = null; });
@@ -144,7 +144,7 @@ export function bulbs(hall, group) {
     pic() { const T = tips[tip] || (tips[tip] = V.paint(tw, th, (g, W, H) => howCard(g, W, H, tip, { dots: false }), 1200)); const M = this.tip.card.material[0]; M.map = M.emissiveMap = T; },
     update(dt, k, big) {
       if (big !== said) { said = big; print(big || ''); }
-      if (inked && !this.tip) { makeTips(); this.tip = V.cardMesh(tips[tip] = V.paint(tw, th, (g, W, H) => howCard(g, W, H, tip, { dots: false }), 1200), tw, th, { glow: 0.3 }); G.add(this.tip); place(this.tip, 0.66, 1.42, 1.36); }
+      if (inked && !this.tip) { makeTips(); this.tip = V.cardMesh(tips[tip] = V.paint(tw, th, (g, W, H) => howCard(g, W, H, tip, { dots: false }), 1200), tw, th, { glow: 0.5 }); G.add(this.tip); place(this.tip, 0.66, 1.42, 1.36); }
       if (this.tip && (tipT += dt) > 4.5) { tipT = 0; tip = (tip + 1) % HOWTO.length; this.pic(); }
       const q = Math.round(N * k); if (q !== n) { n = q; at.forEach((p, i) => { const y = i < q; m.makeScale(1.25, 1.25, 1.25).setPosition(p.x, p.y - 0.018, p.z); lit.setMatrixAt(i, y ? m : m.clone().makeScale(0, 0, 0)); dull.setMatrixAt(i, y ? m.clone().makeScale(0, 0, 0) : m); hp.setY(i, y ? p.y - 0.045 : -50); }); lit.instanceMatrix.needsUpdate = dull.instanceMatrix.needsUpdate = hp.needsUpdate = true; }
       door += (k - door) * Math.min(1, dt * 3); hall.setDoor(0.06 + 0.62 * door); warm.opacity = 0.18 + 0.72 * door; lamp.intensity = 0.4 + 2.6 * door;
