@@ -24,7 +24,7 @@ export class Waiting {
     this.hall = new Hall({ env: this.env.texture }); this.scene = this.hall.scene;
     this.rig = new THREE.Group(); this.cam = new THREE.PerspectiveCamera(70, 1, 0.05, 120); this.cam.position.y = 1.6; this.rig.add(this.cam); this.scene.add(this.rig); this.rig.position.set(YOU.x, 0, YOU.z);
     this.group = new THREE.Group(); this.group.position.set(YOU.x, 0, YOU.z); this.scene.add(this.group);
-    this.on = false; this.k = 0; this.words = ''; this.own = 4; this.flick = false; this.setPiece(bulbs);
+    this.on = false; this.k = 0; this.words = ''; this.own = 4; this.flick = false; this.quiet = this.gap = 0; this.setPiece(bulbs);
     this.menus = new Menus(this, { ...A, comfort, put: (blink) => { if (blink && comfort) comfort.blink(() => { this.place = true; }); else if (this.r.xr.isPresenting) this.stand(); } });
   }
   setPiece(make) { if (this.piece) this.piece.dispose(); this.piece = make(this.hall, this.group); }
@@ -46,10 +46,12 @@ export class Waiting {
   // how long there is between two pictures for getting a house ready, once the hallway's own drawing and a bit in hand are taken off:
   // less than that and nothing's ever held up by it
   spare(hz = 72) { return THREE.MathUtils.clamp(1000 / hz - this.own - 3, 2.5, 9); }
+  // while you're choosing: nothing's got ready at all for the first moment you're stood in here, nor in the picture after a late one
+  rest(hz = 72) { if (!this.choosing) return false; if (performance.now() < this.quiet) return true; if (this.gap > 1500 / hz && !this.rested) { this.rested = true; return true; } this.rested = false; return false; }
   // how far it's got: it only ever goes up
   at(k) { this.k = Math.max(this.k, Math.min(1, k)); }
   frame() {
-    const t = performance.now(), dt = Math.min(0.1, (t - this.last) / 1000); this.last = t; const xr = this.r.xr.isPresenting;
+    const t = performance.now(), dt = Math.min(0.1, (t - this.last) / 1000), xr = this.r.xr.isPresenting; this.gap = t - this.last; this.last = t; if (xr && !this.inXR) this.quiet = t + 1100; this.inXR = xr;
     const C = this.comfort, M = this.menus; if (this.place && xr) { this.place = false; if (C) C.wear(this.cam); this.stand(); standAt(this.r, this.rig, YOU.x, this.rig.position.y, YOU.z, 0); } else if (xr) this.sticks(); if (C && xr) C.update(dt, 0);
     if (!xr) { const a = innerWidth / innerHeight; if (this.cam.aspect !== a) { this.cam.aspect = a; this.cam.updateProjectionMatrix(); } }
     this.hall.update(dt); if (this.piece.show) this.piece.show(!M.on); if (!M.on) this.piece.update(dt, this.k, this.words); M.update(dt); handsIdle(M.poses); this.r.render(this.scene, this.cam); this.own += (Math.min(12, performance.now() - t) - this.own) * 0.05;

@@ -293,7 +293,7 @@ export function guardSpawns(game) {
       it.pos.set(x, p0.y, z); it.prev.copy(it.pos); return it; }
     for (let k = 0; k < 16 && room.spawns && room.spawns.length; k++) { const s = items.freeSpawn(); if (!spotBlocked(game, s, r, it)) { it.pos.copy(s); it.prev.copy(s); return it; } }
     // nowhere clear just now (every spot's taken): it waits and tries again later, rather than landing on something
-    if (!keepSpawn) { items.remove(it); items.queueRespawn(type, 12); }
+    if (!keepSpawn) { items.remove(it); if (!it.def.hidden) items.queueRespawn(type, 12); }
     return it;
   };
 }
@@ -480,7 +480,7 @@ body.nh-on #hud-toast { top: max(250px, calc(env(safe-area-inset-top) + 240px)) 
   background: rgba(150,20,50,0.9); border: 1.5px solid rgba(255,255,255,0.45); font: 800 13px/1.3 var(--fh); box-shadow: 0 6px 18px rgba(0,0,0,0.4); }
 #nh-dzb b { display: block; font: 900 17px/1.15 var(--fh); } #nh-dzb small { display: block; margin-top: 2px; font: 700 12.5px/1.25 var(--fb); opacity: 0.85; }
 #nh-dzb img { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff; object-fit: cover; background: #ffd27a; }
-#nh-act { position: absolute; left: 50%; bottom: max(196px, calc(env(safe-area-inset-bottom) + 186px)); transform: translateX(-50%); pointer-events: auto; padding: 14px 22px; border-radius: 999px; border: 3px solid #fff;
+#nh-act { position: absolute; left: 50%; bottom: max(250px, calc(env(safe-area-inset-bottom) + 240px)); transform: translateX(-50%); pointer-events: auto; padding: 14px 22px; border-radius: 999px; border: 3px solid #fff;
   background: linear-gradient(180deg, #ff6b8a, #d42a52); color: #fff; font: 900 17px var(--fh); letter-spacing: 0.02em; box-shadow: 0 8px 22px rgba(0,0,0,0.45), 0 0 22px rgba(255,90,130,0.6); animation: nhpulse 0.9s ease-in-out infinite; white-space: nowrap; }
 @keyframes nhpulse { 50% { transform: translateX(-50%) scale(1.07); } }
 @keyframes nhup { from { transform: translateY(0) scale(0.6); opacity: 1; } to { transform: translateY(-120px) scale(1.2); opacity: 0; } }
@@ -757,9 +757,9 @@ export class Hangry {
     // a drink in its fridge if it lives in one (most of the time), else a table / worktop
     const fr = opts.filter(q => fixed.includes(q)), at = (fr.length && (Math.random() < 0.75 || opts.length === fr.length) ? pick(fr) : pick(opts.filter(q => !fixed.includes(q)).length ? opts.filter(q => !fixed.includes(q)) : opts)).clone();
     // clear the spot: whatever's sat right on it (the Christmas spread) makes way
-    for (const o of items.items.slice()) if (!o.dead && !o.heldBy && o.pos.distanceTo(at) < Math.max(0.12, r + o.radius)) { items.remove(o); items.queueRespawn(o.type, 8); }
+    for (const o of items.items.slice()) if (!o.dead && !o.heldBy && !o.def.hidden && o.pos.distanceTo(at) < Math.max(0.12, r + o.radius)) { items.remove(o); items.queueRespawn(o.type, 8); }
     keepSpawn = true; let it; try { it = items.spawn(w, at); } finally { keepSpawn = false; } this.wantItem = it;
-    for (const o of items.items.slice()) if (o !== it && !o.dead && !o.heldBy && o.pos.distanceTo(it.pos) < it.radius + o.radius + 0.025) { items.remove(o); items.queueRespawn(o.type, 8); }      // (hers has the spot: anything crowding it moves along)
+    for (const o of items.items.slice()) if (o !== it && !o.dead && !o.heldBy && !o.def.hidden && o.pos.distanceTo(it.pos) < it.radius + o.radius + 0.025) { items.remove(o); items.queueRespawn(o.type, 8); }      // (hers has the spot: anything crowding it moves along)
     last.push({ x: it.pos.x, z: it.pos.z, room: roomAt(room, it.pos.x, it.pos.z) }); if (last.length > 2) last.shift();
     return it;
   }
