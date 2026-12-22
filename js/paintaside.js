@@ -83,6 +83,8 @@ export function paintAside(kind, d, w, h, tex, key, done, fail) {
   for (const [id, j] of asked) if (j.key === key) asked.delete(id); for (let i = up.length - 1; i >= 0; i--) if (up[i].key === key) up.splice(i, 1);
   const id = ++n; asked.set(id, { id, key, tex, w, h, done, fail, t: 0, px: null, y: 0 }); worker.postMessage({ id, kind, d, w, h }); return true;
 }
+// (the painter got in before anybody's said anything: starting it takes a moment)
+export function readyAside() { painter(); }
 export function dropAside(key) { for (const [id, j] of asked) if (j.key === key) asked.delete(id); for (let i = up.length - 1; i >= 0; i--) if (up[i].key === key) up.splice(i, 1); }
 // each picture: the next strip of whatever's painted goes up
 export function asideTick(renderer, inHeadset) {
