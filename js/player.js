@@ -409,10 +409,11 @@ export class Player {
     let best = null, bs = 1e9;
     for (const it of this.items.items) {
       if (it.dead || it.heldBy || it.empty || !it.obj.visible || it.def.gun) continue;
-      if (this.canReach && !this.canReach(it.pos)) continue;      // (not through a closed door)
       _pw.subVectors(it.pos, _pv); const along = _pw.dot(_pd); if (along < 0.35 || along > 7) continue;
       const off = Math.sqrt(Math.max(0, _pw.lengthSq() - along * along)), tol = Math.max(0.09, it.radius * 1.3) + along * 0.025;
-      if (off > tol) continue; const score = off / tol + along * 0.05; if (score < bs) { bs = score; best = it; }
+      if (off > tol) continue; const score = off / tol + along * 0.05; if (score >= bs) continue;
+      if (this.canReach && !this.canReach(it.pos)) continue;      // (not through a closed door. Asked last, only of what you're really pointing at: it looks at every door in the house)
+      bs = score; best = it;
     }
     return best;
   }

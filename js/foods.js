@@ -5,6 +5,7 @@ import { sweep } from './sweep.js';
 const _sw = {};
 import { FOODS, TUNING, pickJunk } from './config.js';
 import { part, merge, vcLambert, cyl, sph, box } from './geo.js';
+import { sameFor } from './perf.js';
 import { canLabelTex } from './textures.js';
 import { batMesh } from './pingpong.js';
 import { HI } from './foodmodels.js';
@@ -603,7 +604,7 @@ export class ItemManager {
     for (const b of B.values()) { if (!b.im) continue; b.im.count = b.n; b.im.visible = b.n > 0; if (b.n) b.im.instanceMatrix.needsUpdate = true; }
   }
   growBatch(b, geo, cap) {
-    const im = new THREE.InstancedMesh(geo, vcLambert, cap); im.frustumCulled = false; im.raycast = () => {}; im.name = 'food batch'; im.count = 0;
+    const im = new THREE.InstancedMesh(geo, vcLambert, cap); im.material = sameFor(vcLambert, im); im.frustumCulled = false; im.raycast = () => {}; im.name = 'food batch'; im.count = 0;
     im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     if (b.im) { im.instanceMatrix.array.set(b.im.instanceMatrix.array.subarray(0, b.n * 16)); this.scene.remove(b.im); b.im.dispose(); }
     b.im = im; b.cap = cap; this.scene.add(im);

@@ -175,3 +175,36 @@ export function nearBlockers(room, x, z) {
   const out = g.out; out.length = 0; if (l) for (const i of l) out.push(B[i]);
   return out;
 }
+
+// ONE KIND OF THING PER MATERIAL, FOR THE SAME PICTURE. three.js keeps one shader per material: when the same material is on a
+// plain mesh, then an instanced one, then a batched one (the house's vertex-coloured material is on all three), it works out
+// which shader it wants again at every change, and sends every light to it again: dozens of times a picture, twice over in a
+// headset. So each kind gets its own copy of the material (the same shader and colours: nothing new is built or kept on the
+// chip). And a see-through material with two sides is normally drawn twice over, back then front, being worked out from
+// scratch each time: a pane of glass is flat, so once is the very same picture.
+//   settleMaterials(root)     go through these things (once they're made; again for anything added later)
+//   sameFor(material, mesh)   the copy of a material for this kind of thing
+const kindsOf = new WeakMap(), copies = new WeakSet();
+const kindOf = (o, m) => { const g = o.geometry, A = (g && g.attributes) || {}, M = (g && g.morphAttributes) || {};
+  return (o.isInstancedMesh ? (o.instanceColor ? 'ic' : 'i') : o.isBatchedMesh ? (o._colorsTexture ? 'bc' : 'b') : o.isSkinnedMesh ? 's' : '') + (m.vertexColors && A.color && A.color.itemSize === 4 ? 'a' : '') + (A.tangent && m.normalMap ? 't' : '') + (M.position || M.normal || M.color ? 'm' + (M.position || M.normal || M.color).length : ''); };
+export function sameFor(m, o) {
+  if (!m || copies.has(m) || !(m.isMeshLambertMaterial || m.isMeshPhongMaterial || m.isMeshBasicMaterial || m.isMeshStandardMaterial)) return m;
+  const k = kindOf(o, m); let K = kindsOf.get(m); if (!K) kindsOf.set(m, K = new Map());
+  let c = K.get(k); if (c) return c;
+  if (!K.size && !m.vertexColors || k === '') c = m;      // (the first kind keeps the material itself, and so does a plain mesh, always)
+  else { const u = m.userData; m.userData = {}; c = m.clone(); m.userData = c.userData = u; for (const f of ['onBeforeCompile', 'customProgramCacheKey']) if (Object.prototype.hasOwnProperty.call(m, f)) c[f] = m[f]; copies.add(c); }
+  K.set(k, c); return c;
+}
+export function settleMaterials(root) {
+  const plain = [], rest = [];
+  root.traverse(o => { if (!o.material || !(o.isMesh || o.isLine || o.isPoints)) return; (o.isInstancedMesh || o.isBatchedMesh || o.isSkinnedMesh ? rest : plain).push(o); });
+  for (const o of plain.concat(rest)) {
+    o.material = Array.isArray(o.material) ? o.material.map(m => sameFor(m, o)) : sameFor(o.material, o);
+    for (const m of [].concat(o.material)) if (m && m.transparent && m.side === THREE.DoubleSide) m.forceSinglePass = true; }
+}
+// ...and the solid things are drawn shader by shader (they were in the order their materials were made, so the shader kept
+// changing back and forth). They hide each other by depth, so the order can't be seen
+export function sortByShader(renderer) {
+  const rank = (m) => { const p = renderer.properties.get(m).currentProgram; if (!p) return 0; Object.defineProperty(m, '__shader', { value: p.id, writable: true, enumerable: false, configurable: true }); return p.id; };
+  renderer.setOpaqueSort((a, b) => a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || (a.material.__shader ?? rank(a.material)) - (b.material.__shader ?? rank(b.material)) || a.material.id - b.material.id || a.z - b.z || a.id - b.id);
+}

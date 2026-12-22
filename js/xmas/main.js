@@ -14,7 +14,7 @@ import { setupTouch } from '../touch.js';
 import { fetchModel, forgetModels, FLOOR, Ragdoll } from '../ragdoll.js';
 import { SQUAD, SquadMember } from '../squad.js';
 import { Gait } from '../gait.js';
-import { mergeMaterialGroups, atlasSigns } from '../perf.js';
+import { mergeMaterialGroups, atlasSigns, settleMaterials, sortByShader } from '../perf.js';
 import * as quality from '../quality.js';
 import { buildSandyBay } from '../levels/sandybay.js';
 import { buildTewkesRoad } from '../levels/tewkes.js';
@@ -83,7 +83,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.xr.enabled = true;
 renderer.xr.setReferenceSpaceType('local-floor');
-renderer.xr.setFoveation(1);
+renderer.xr.setFoveation(1); sortByShader(renderer);
 document.getElementById('app').appendChild(renderer.domElement);
 // THE GRAPHICS CHIP CAN BE TAKEN AWAY (a phone that's short of memory, or that's had the game in the background a while):
 // the picture goes black for good. On a phone or headset the same game is started again with the same picks (the pictures the
@@ -613,6 +613,7 @@ await (async () => {
   if (aside) { aside.texture.colorSpace = THREE.SRGBColorSpace; aside.isXRRenderTarget = true; }
   const warmDraw = (fn) => { if (!aside) { fn(); return; } const rt = renderer.getRenderTarget(), xr = renderer.xr.enabled; renderer.xr.enabled = false; renderer.setRenderTarget(aside); try { fn(); } finally { renderer.setRenderTarget(rt); renderer.xr.enabled = xr; } };
   if (quality.postOn()) try { look.rich = await richMaterials(scene, renderer, { envTex: roomEnvTex(), yieldF }); } catch (e) { console.warn('warm: materials', e); }      // (before the shaders are built: they change them)
+  try { settleMaterials(scene); } catch (e) { console.warn('warm: kinds', e); }      // (each kind of thing its own copy of a shared material: perf.js. Before the shaders are built)
   // (your VR hands aren't in the house until you're in the headset: their shader's built now, so entering VR builds nothing)
   try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready && !ch.root.parent) { const v = ch.root.visible; ch.root.visible = true; renderer.compile(ch.root, camera, scene); ch.root.visible = v; } } catch (e) { console.warn('warm: hands', e); }
   try { player.rig.updateMatrixWorld(true);
@@ -768,7 +769,7 @@ const stage = new THREE.Scene();
 // sight, while its shaders are built (compileAsync), then goes in: so nothing new stops a frame to build its shaders)
 let detKnown = null, detHeld = [], detBusy = false;
 function stageDetails() {
-  for (const o of scene.children) if (!detKnown.has(o)) { detKnown.add(o); if (!o.isLight && !o.isCamera && !(o.userData && o.userData.live)) detHeld.push(o); }
+  for (const o of scene.children) if (!detKnown.has(o)) { detKnown.add(o); settleMaterials(o); if (!o.isLight && !o.isCamera && !(o.userData && o.userData.live)) detHeld.push(o); }
   if (detHeld.length && !detBusy) { detBusy = true; const batch = detHeld.splice(0, 1);      // (one thing at a time: a browser that can't build shaders on its own threads waits for each in turn, a short stop each)
     for (const o of batch) { scene.remove(o); stage.add(o); }
     const vis = batch.map(o => o.visible); for (const o of batch) o.visible = true;
@@ -786,7 +787,7 @@ async function arrive(id) {
   for (let t = 0; !c.rag.mesh && t < 2400; t++) { if (W.dead) return; await nextFrame(); }      // (their model downloaded and skinned)
   shadowOn(c);
   try { await famtex.settle(FAMILY[id].model, renderer); } catch (e) {}      // (at full size straight away, if the big pictures are here)
-  scene.remove(c.rag.group); stage.add(c.rag.group); c.rag.group.visible = true;
+  scene.remove(c.rag.group); stage.add(c.rag.group); c.rag.group.visible = true; settleMaterials(c.rag.group);
   try { await renderer.compileAsync(stage, camera, scene); } catch (e) {}
   stage.remove(c.rag.group); scene.add(c.rag.group);
   await pause(); if (W.dead) { c.dispose(); return; }
