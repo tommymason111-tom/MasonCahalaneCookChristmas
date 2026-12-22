@@ -560,6 +560,7 @@ export class Item {
     this.obj.scale.setScalar(0.01);
     this.vel.set(0, 0, 0); this.spin.set(0, 0, 0);
     this.obj.visible = true;
+    this.up = false; this.upY = null; const c = this.obj.children[0]; if (c) c.position.y = 0;
   }
   setVariant(v) { if (this.variant === v) return; this.variant = v; const s = this.obj.scale.x; this.obj.clear(); this.obj.add(sizedMesh(this.type, v)); this.obj.scale.setScalar(s); if (this.sizeK !== 1) { const k = this.sizeK; this.sizeK = 1; this.setSize(k); } }
   get pos() { return this.obj.position; }
@@ -718,6 +719,7 @@ export class ItemManager {
       const it = this.items[i];
       it.age += dt; if (!it.feel) it.feel = feelFor(it.type, it.def);
       if (it.sqA) squashStep(it, dt);
+      standOn(it, dt);
       if (it.settleTo) { if (it.heldBy || !it.resting) it.settleTo = null; else { const r = it.obj.rotation, k = Math.min(1, dt * 16); r.x += (it.settleTo[0] - r.x) * k; r.z += (it.settleTo[1] - r.z) * k;
         if (Math.abs(it.settleTo[0] - r.x) + Math.abs(it.settleTo[1] - r.z) < 0.002) { r.x = it.settleTo[0]; r.z = it.settleTo[1]; it.settleTo = null; it.netSent = false; } } }      // (multiplayer: send where it ended up)
       if (it.spawnScale < 1) { it.spawnScale = Math.min(1, it.spawnScale + dt * 4); it.obj.scale.setScalar(easeOutBack(it.spawnScale) * (0.55 + 0.45 * it.eatFraction)); }
@@ -820,6 +822,23 @@ function squashStep(it, dt) {
 function groundRub(it, fe, vy, dt) {
   const k = vy > 0.5 ? fe.keep : Math.exp(-fe.slide * dt); it.vel.x *= k; it.vel.z *= k;
 }
+// how big a kind of food really is, stood up as it's put down: low and high (its shape above and below its middle) and wide (the
+// furthest it reaches from its middle, whichever way it's turned)
+const SIZES = new Map(), _sv = new THREE.Vector3();
+export function foodSize(type) {
+  let z = SIZES.get(type); if (z) return z; const c = sizedMesh(type, 0), m = c.isLOD ? c.levels[0].object : c, p = m.geometry.attributes.position; c.updateMatrixWorld(true); let low = 1e9, high = -1e9, w = 0;
+  for (let i = 0; i < p.count; i++) { _sv.fromBufferAttribute(p, i).applyMatrix4(m.matrixWorld); if (_sv.y < low) low = _sv.y; if (_sv.y > high) high = _sv.y; const d = _sv.x * _sv.x + _sv.z * _sv.z; if (d > w) w = d; }
+  SIZES.set(type, z = { low, high, h: high - low, wide: Math.sqrt(w) }); return z;
+}
+// Everything's moved about as a ball, but nothing's ball shaped: a bottle stood on its ball was sunk to its middle in the
+// table, a box of chocolates hung in the air. At rest, its own bottom sits on what it's on (it.up: put down or landed; off again
+// the moment it's picked up or carried)
+function standOn(it, dt) {
+  const c = it.obj.children[0]; if (!c) return; let to = 0, now = !!it.heldBy;
+  if (it.up) { if (it.heldBy) it.up = false; else if (it.resting) { if (it.upY === null) it.upY = it.pos.y; else if (Math.abs(it.pos.y - it.upY) > 0.02) { it.up = false; now = true; } } }
+  if (it.up) { to = -it.radius / (0.55 + 0.45 * it.eatFraction) - foodSize(it.type).low * (it.sizeK || 1); now = !it.settleTo; }
+  if (c.position.y !== to) c.position.y = now || Math.abs(to - c.position.y) < 0.001 ? to : c.position.y + (to - c.position.y) * Math.min(1, dt * 16);
+}
 const TAU = Math.PI * 2, nearAngle = (cur, to) => to + TAU * Math.round((cur - to) / TAU);
 
 // Lay things down nicely when they come to rest.
@@ -831,6 +850,7 @@ function settle(it) {
   else if (it.def.flat) { r.x = 0; r.z = 0; }
   else { r.x = 0; r.z = 0; }
   // (it tips over onto its resting side in a moment rather than snapping there)
+  it.up = !it.empty; it.upY = null;
   const tx = r.x, tz = r.z; r.x = it._rx; r.z = it._rz; it.settleTo = [nearAngle(it._rx, tx), nearAngle(it._rz, tz)];
 }
 

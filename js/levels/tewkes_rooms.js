@@ -140,7 +140,8 @@ export async function buildRooms(C, H) {
   { const cx = -2.85, cz = -2.95; out.coffee = { x0: cx - 0.5, x1: cx + 0.5, z0: cz - 0.28, z1: cz + 0.28, y: 0.435 }; R(cx - 0.5, cz - 0.28, cx + 0.5, cz + 0.28, 0.03, 0.42, OAKL, { collide: true }); for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) R(cx + sx * 0.46 - 0.025, cz + sz * 0.24 - 0.025, cx + sx * 0.46 + 0.025, cz + sz * 0.24 + 0.025, 0.4, 0.2, 0x8a6a42); R(cx - 0.46, cz - 0.24, cx + 0.46, cz + 0.24, 0.02, 0.12, OAKL);
     k.blockers.push({ x0: cx - 0.5, x1: cx + 0.5, z0: cz - 0.28, z1: cz + 0.28, y1: 0.44, soft: true }); await step();
     loose('object', "the fruit bowl", 0.6, () => k.cyl(0.14, 0.09, 0.06, cx + 0.32, 0.465, cz, 0xf4f0e6, 18)); await step();      // (the bowl, and each satsuma on its own)
-    for (let i = 0; i < 8; i++) { loose('object', 'a satsuma', 0.1, () => { k.parts.push(part(sph(0.032, 8, 6), 0xff8a1a, [cx + 0.32 + Math.cos(i * 2.4) * 0.06, 0.505 + (i % 3) * 0.012, cz + Math.sin(i * 2.4) * 0.06])); k.parts.push(part(sph(0.006, 5, 4), 0x3a6a2a, [cx + 0.32 + Math.cos(i * 2.4) * 0.06, 0.537 + (i % 3) * 0.012, cz + Math.sin(i * 2.4) * 0.06])); }); await step(); }
+    for (let i = 0; i < 8; i++) { const a = i < 6 ? i * Math.PI / 3 : Math.PI / 6, d = i < 6 ? 0.074 : i === 6 ? 0 : 0.043, sx = cx + 0.32 + Math.cos(a) * d, sy = 0.506 + (i === 7 ? 0.049 : 0), sz = cz + Math.sin(a) * d;      // (six round one, and one on top: touching, never in each other)
+      loose('object', 'a satsuma', 0.1, () => { k.parts.push(part(sph(0.032, 8, 6), 0xff8a1a, [sx, sy, sz])); k.parts.push(part(sph(0.006, 5, 4), 0x3a6a2a, [sx, sy + 0.032, sz])); }); await step(); }
     loose('object', "the Radio Times", 0.3, () => { k.box(0.21, 0.01, 0.28, cx - 0.33, 0.44, cz + 0.02, 0xc62828, { rot: [0, 0.2, 0] }); k.label('RADIO TIMES — CHRISTMAS DOUBLE ISSUE (CIRCLED IN BIRO: EVERYTHING)', 0.19, 0.26, [cx - 0.33, 0.447, cz + 0.02], [-PI / 2, 0, 0.2], { bg: '#c62828', fg: '#fff', border: null, size: 44 }); });
     k.spawns.push(new THREE.Vector3(cx + 0.2, 0.52, cz), new THREE.Vector3(cx - 0.3, 0.5, cz - 0.1)); }
   await step();
@@ -663,12 +664,12 @@ export async function buildRooms(C, H) {
       const shelves = [0.09, 0.37, 0.61]; for (const sy of shelves) { R(XB + 0.036, Z0 + 0.036, XF - 0.04, Z1 - 0.036, 0.008, sy, 0xc8dce4); k.box(0.012, 0.02, Z1 - Z0 - 0.07, XF - 0.046, sy, zc, 0xb8c4c8); k.colliders.push({ min: new THREE.Vector3(XB + 0.04, sy - 0.006, Z0 + 0.03), max: new THREE.Vector3(XF - 0.04, sy + 0.006, Z1 - 0.03) }); } await step();
       const CAN = [0x141416, 0xc62828, 0xe8d020, 0x1e3a6a, 0x2e7d32, 0xf4f4f4, 0x7a1a4a], BOT = [0x2a5a2a, 0x6a3a1a, 0xe8e0c8, 0xd8a020];
       const can = (x, y, z, c) => { k.cyl(0.033, 0.033, 0.115, x, y + 0.06, z, c, 12); k.cyl(0.028, 0.033, 0.01, x, y + 0.122, z, 0xc8ccd0, 12); k.box(0.002, 0.03, 0.05, x + 0.033, y + 0.06, z, 0xf4f4f4); };
-      shelves.forEach((sy, r) => { for (let i = 0; i < 5; i++) for (const [dd, n] of [[0.42, 0], [0.3, 1], ...(r === 2 ? [[0.16, 2]] : [])]) { const z = Z0 + 0.09 + i * 0.105, x = XB + dd;
+      shelves.forEach((sy, r) => { for (let i = 0; i < 5; i++) for (const [dd, n] of r === 2 ? [[0.42, 0], [0.3, 1], [0.16, 2]] : [[0.3, 1], [0.16, 0]]) { const z = Z0 + 0.09 + i * 0.105, x = XB + dd;
         if (r === 2) { const c = BOT[(i + n) % 4]; k.cyl(0.03, 0.03, 0.11, x, sy + 0.06, z, c, 10); k.cyl(0.011, 0.028, 0.045, x, sy + 0.137, z, c, 8); k.cyl(0.012, 0.012, 0.014, x, sy + 0.166, z, 0xd8c060, 8); k.box(0.002, 0.045, 0.04, x + 0.03, sy + 0.06, z, 0xfff4dc); }
         else can(x, sy + 0.004, z, CAN[(i * 3 + r * 2 + n) % 7]); } }); await step();
       out.drinksAt = { x: XF + 0.12, y: 0.9, z: zc }; out.drinksBox = { x0: XB, x1: XF + 0.05, z0: Z0, z1: Z1, y0: 0, y1: H };
-      const kinds = ['cokezero', 'j20', 'lemonade', 'beercan']; out.fixedSpawns = out.fixedSpawns || [];
-      for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) out.fixedSpawns.push({ id: kinds[(i + r) % 4], pos: new THREE.Vector3(XF - 0.13, shelves[r] + 0.08, Z0 + 0.11 + i * 0.125) });
+      const kinds = [['cokezero', 'lemonade', 'lemonade', 'beercan'], ['j20', 'beercan', 'cokezero', 'j20']]; out.fixedSpawns = out.fixedSpawns || [];
+      for (let r = 0; r < 2; r++) for (let i = 0; i < 4; i++) out.fixedSpawns.push({ id: kinds[r][i], pos: new THREE.Vector3(XF - 0.13, shelves[r] + 0.08, Z0 + 0.11 + i * 0.125) });
       k.lamp(XB + 0.3, H - 0.07, zc, 0xe8f4ff, 0.05, false); k.light(XF - 0.2, 0.55, zc, 0xd8ecff, 0.7, 1.4);
       const w = 0.58; out.doors = out.doors || [];
       out.doors.push(new SwingDoor(C.scene, { name: 'the drinks fridge', hinge: [XF + 0.016, 0.04, Z1 - 0.01], w, h: H - 0.06, t: 0.03, closed: PI / 2, open: PI / 2 - 1.6, handle: [w - 0.04, H / 2, 0.04], glass: { w: w - 0.08, h: H - 0.18, x: w / 2, y: (H - 0.06) / 2 },

@@ -4,7 +4,7 @@
 import './ledger.js';      // (first: it lists whatever goes on the graphics chip, so a house can be cleared away completely)
 import * as THREE from 'three';
 import { TUNING } from '../config.js';
-import { ItemManager } from '../foods.js';
+import { ItemManager, foodSize } from '../foods.js';
 import { Character } from '../character.js';
 import { Crumbs, Words, Tint } from '../fx.js';
 import { readyAside, asideTick } from '../paintaside.js';
@@ -24,7 +24,7 @@ import { buildTewkesRoad } from '../levels/tewkes.js';
 import { FAMILY, FAMILY_IDS, TEAMS, HIT_BY } from './family.js';
 import { addChristmasFood, XMAS_SPREAD, SWEETS } from './xfood.js';
 import { Fling, Carry } from './games.js';
-import { Hangry, cleanSpawns, rescueFood, guardSpawns } from './feednan.js';      // (Nan's Hangry, and the food-spot checks every game uses)
+import { Hangry, cleanSpawns, rescueFood, guardSpawns, fitsSpot, stand } from './feednan.js';      // (Nan's Hangry, and the food-spot checks every game uses)
 import { Hud } from './hud.js';
 import { Carols } from './carols.js';
 import { Teddy } from './teddy.js';
@@ -197,17 +197,21 @@ player.room = room;
 
 // every food spot checked first: on a floor or a top you can reach, never under Sandy Bay's raised floor or inside anything (feednan.js)
 lp(61); await breath();
-PM('spawns'); await cleanSpawns(room); const spawnGuard = { items, room, loose: null }; guardSpawns(spawnGuard);      // (no food spawned in or on anything else, respawns included: feednan.js)
+PM('spawns'); await cleanSpawns(room, SEL.place); const spawnGuard = { items, room, loose: null }; guardSpawns(spawnGuard);      // (no food spawned in or on anything else, respawns included: feednan.js)
 // the Christmas spread: food on every table and counter (again on an in-place restart)
 function* foodBits() {      // (a few at a time while the house is got ready, all at once when you start again)
   const spots = (room.spawns || []).slice().sort(() => Math.random() - 0.5); let i = 0;
-  for (const s of spots) { items.spawn(XMAS_SPREAD[i++ % XMAS_SPREAD.length], s); if (!(i % 3)) yield; }
-  items.minFood = Math.min(60, spots.length); items.respawnDelay = 6;
+  if (spots.length && spots[0].room) {      // (the measured places: the biggest things first, each somewhere it fits)
+    const kinds = spots.map((_, k) => XMAS_SPREAD[k % XMAS_SPREAD.length]).sort((a, b) => foodSize(b).wide - foodSize(a).wide);
+    for (const t of kinds) { const k = spots.findIndex(s => fitsSpot(t, s)); if (k >= 0) items.spawn(t, spots.splice(k, 1)[0]); if (!(++i % 3)) yield; }
+    for (const s of spots.splice(0)) { items.spawn('mincepie', s); yield; } i = 0; }
+  else for (const s of spots) { items.spawn(XMAS_SPREAD[i++ % XMAS_SPREAD.length], s); if (!(i % 3)) yield; }
+  items.minFood = Math.min(60, (room.spawns || []).length); items.respawnDelay = 6;
   // particular foods and drinks at particular spots (Sandy Bay: the drinks in the fridge in the shed)
   for (const f of room.fixedSpawns || []) { items.spawn(f.id, f.pos); if (!(++i % 3)) yield; }
   // Nan's chocolate tin
   // Nan's tin: just her Quality Street, two of them with room round each (nothing else piled on or round it)
-  if (room.stash) for (let i = 0; i < 2; i++) items.spawn('qstreet', new THREE.Vector3(room.stash.x + (i - 0.5) * 0.09, room.stash.y + 0.03, room.stash.z));
+  if (room.stash) { spawnGuard.__nhNoGuard = true; for (let i = 0; i < 2; i++) { const it = items.spawn('qstreet', new THREE.Vector3(room.stash.x + (i - 0.5) * 0.09, room.stash.y + 0.03, room.stash.z)); it.obj.rotation.y = Math.PI / 2 + (i - 0.5) * 0.12; it.up = true; if (room.tinTop) stand(it, { x: it.pos.x, z: it.pos.z, top: room.tinTop }); } spawnGuard.__nhNoGuard = false; }      // (side by side)
 }
 function spreadFood() { for (const _ of foodBits()); }
 for (const _ of foodBits()) await step();
