@@ -27,6 +27,7 @@ export function toFloat(geo) { for (const k of Object.keys(geo.attributes)) { co
     const n = a.count, sz = a.itemSize, out = new Float32Array(n * sz); for (let i = 0; i < n; i++) { out[i * sz] = a.getX(i); if (sz > 1) out[i * sz + 1] = a.getY(i); if (sz > 2) out[i * sz + 2] = a.getZ(i); if (sz > 3) out[i * sz + 3] = a.getW(i); }
     geo.setAttribute(k, new THREE.BufferAttribute(out, sz)); }
   return geo; }
+import { naturalShoulders } from './shoulders.js';
 import { characterGroup, GROUP } from './physics.js';
 import { skinCaps, charGeo, charMat, shellGeo, quality } from './quality.js';      // (QUALITY TIERS: quality.js)
 import { getData, keepData, ver } from './piccache.js';
@@ -37,6 +38,7 @@ import { Rig, refineSkin, underlayMesh } from './rig.js';      // (THE FINE RIG:
 import { clothMeshes, pixels as clothPixels } from './skirt.js';      // (a long dress rebuilt as cloth: skirt.js)
 import { partsIn, legWeights, shortsWeights, underMarks, UNDER, CLOTH } from './legs.js';      // (legs and clothes marked in the model's own file: legs.js)
 import { texSampler, hemSplit, handCut, handWeights, armSeparate } from './segment.js';      // (body parts told apart by the scan's shape and picture: segment.js)
+const NO_SHOULDERS = typeof location !== 'undefined' && /[?&]shoulders=0\b/.test(location.search);      // (?shoulders=0: without shoulders.js, to compare, and for tools/shoulders.py to measure from)
 const NO_RIG = typeof location !== 'undefined' && /[?&]rig=0\b/.test(location.search);      // (?rig=0: without it, to compare)
 // FASTER LOADING: Ragdoll.pace (main.js sets it) is awaited between the big steps of skinning someone, so a person
 // skinned while you're already playing takes a frame's slice at a time instead of one long stop
@@ -298,6 +300,7 @@ export class Ragdoll {
     this.height = bodyOpts.h || 1.68;
     this.fitModel = !!bodyOpts.fit;
     this.splayed = !bodyOpts.wideStance && !!(bodyOpts.bind && bodyOpts.bind.ankX != null && Math.abs(bodyOpts.bind.ankX - bodyOpts.bind.hipX) > 0.02);      // (wideStance: stays stood as scanned, e.g. a long dress over the feet)      // (feet apart in the scan: gait.js stands them under the hips)
+    this.shoulderOf = bodyOpts.shoulders || null;      // (whose shoulders: shoulders.js)
     this.softShoulders = !!bodyOpts.softShoulders; this.shoulderBand = bodyOpts.shoulderBand || null;
     this.neckR = bodyOpts.neckR || 0;
     this.ankleH = bodyOpts.ankleH || 0;      // (how high the ankle is off the floor, a share of the usual height: heels stand it higher)
@@ -905,7 +908,7 @@ export class Ragdoll {
     // anyone's skinned makes it afresh), with what those steps work out about the person (where their hands, feet and fingers
     // are), and simply put back the next time. Anything those steps make that can't be kept as plain numbers: it's not kept,
     // and done afresh each time as before
-    const FK = SK.key ? 'fin|' + SK.key + '|' + ver('js/ragdoll.js', 'js/xmas/family.js', 'js/squad.js', 'js/quality.js', 'js/rig.js', 'js/segment.js', 'js/skirt.js', 'js/famtex.js', 'js/legs.js') + (NO_RIG ? '|norig' : '') : null, FIN = FK ? await getData(FK) : null;
+    const FK = SK.key ? 'fin|' + SK.key + '|' + ver('js/ragdoll.js', 'js/xmas/family.js', 'js/squad.js', 'js/quality.js', 'js/rig.js', 'js/segment.js', 'js/skirt.js', 'js/famtex.js', 'js/legs.js') + (NO_RIG ? '|norig' : '') + (this.shoulderOf ? '|' + ver('js/shoulders.js', 'js/xmas/shoulders/' + this.shoulderOf + '.js') + (NO_SHOULDERS ? 'off' : '') : '') : null, FIN = FK ? await getData(FK) : null;
     let sk = null;
     if (FIN) try { geo = finGeo(FIN); for (const k in FIN.state) this[k] = thaw(FIN.state[k]); sk = { skinIndex: FIN.si, skinWeight: FIN.sw }; this.finCached = true; } catch (e) { sk = null; }
     if (!sk) {
@@ -963,6 +966,8 @@ export class Ragdoll {
       // (THE FINE RIG: each point's weights spread onto the rings round the joints, the twist bones and the helpers: rig.js)
       else if (this.fineRig !== false && !NO_RIG) { await pace(); try { sk = refineSkin(this, geo, sk); } catch (e) { console.warn('rig', e); this.fineRig = false; } }
       if (marked) { underMarks(this, geo); geo.deleteAttribute('_part'); }
+      // (NATURAL SHOULDERS: the arms hang from sloping shoulders, not from a ball: shoulders.js)
+      if (this.shoulderOf && this.fineRig !== false && !NO_RIG && !this.rigid && !NO_SHOULDERS) { await pace(); try { const D = (await import('./xmas/shoulders/' + this.shoulderOf + '.js')).default; sk = await naturalShoulders(this, geo, sk, D, pace); } catch (e) { console.warn('shoulders', e); } }
       if (FK) finPut(FK, url, geo, sk, this, before, guard0);
     }
     geo.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(sk.skinIndex, 4));
