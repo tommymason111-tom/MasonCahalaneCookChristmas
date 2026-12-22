@@ -32,9 +32,9 @@ export class NanGlow {
       vec3 d1 = mi * normal, d2 = mi * (transformed - uC); d1 /= max(length(d1), 1e-5); d2 /= max(length(d2), 1e-5); vec3 d3 = d1 * 0.5 + d2 * 0.62; float w = clamp(-mvPosition.z * ${per}, ${least}, ${most}) * (0.4 + 0.6 * vK) * step(0.02, vK);
       vP = vec2(abs(dot(d1, normalize(mvPosition.xyz))), 0.0); mvPosition.xyz += d3 / max(length(d3), 0.3) * w; gl_Position = projectionMatrix * mvPosition;`;
     // the line
-    const rim = mat({ side: THREE.BackSide }, 'rim', '', BIGGER('0.0036', '0.0026', '0.018'), '', 'diffuseColor.rgb = mix(vec3(0.80, 0.42, 0.03), mix(vec3(1.0, 0.60, 0.05), vec3(1.0, 0.72, 0.16), uBeat), vK);');
+    const rim = mat({ side: THREE.BackSide }, 'rim', '', BIGGER('0.0052', '0.0032', '0.03'), '', 'diffuseColor.rgb = mix(vec3(0.80, 0.42, 0.03), mix(vec3(1.0, 0.60, 0.05), vec3(1.0, 0.72, 0.16), uBeat), vK);');
     // the soft edge outside it: gone by its own outer edge
-    const soft = mat({ side: THREE.BackSide, transparent: true }, 'soft', '', BIGGER('0.0105', '0.009', '0.05'), '', 'diffuseColor = vec4(vec3(1.0, 0.66, 0.12), (0.06 + 0.40 * smoothstep(0.05, 0.75, vP.x)) * (0.8 + 0.2 * uBeat) * vK);');
+    const soft = mat({ side: THREE.BackSide, transparent: true }, 'soft', '', BIGGER('0.0135', '0.009', '0.075'), '', 'diffuseColor = vec4(vec3(1.0, 0.66, 0.12), (0.06 + 0.40 * smoothstep(0.05, 0.75, vP.x)) * (0.8 + 0.2 * uBeat) * vK);');
     // its own edges, just lit
     const lit = mat({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }, 'lit', 'varying vec3 vN2; varying vec3 vV2;', `${STRENGTH} mat3 mi = mat3(modelViewMatrix) * mat3(instanceMatrix);
       #include <project_vertex>

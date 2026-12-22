@@ -113,8 +113,8 @@
     "./js/xmas/life.js": "./js/xmas/life.js?v=2cd04779a3",
     "./js/xmas/loose.js": "./js/xmas/loose.js?v=d770e8a68c",
     "./js/xmas/main.js": "./js/xmas/main.js?v=675d479d66",
-    "./js/xmas/menu.js": "./js/xmas/menu.js?v=98a96252c9",
-    "./js/xmas/nanglow.js": "./js/xmas/nanglow.js?v=cce8c17db3",
+    "./js/xmas/menu.js": "./js/xmas/menu.js?v=5d01e058ff",
+    "./js/xmas/nanglow.js": "./js/xmas/nanglow.js?v=ad07a6f51a",
     "./js/xmas/procbinds.js": "./js/xmas/procbinds.js?v=3e0a659b5b",
     "./js/xmas/reach.js": "./js/xmas/reach.js?v=4577d5f2ff",
     "./js/xmas/readout.js": "./js/xmas/readout.js?v=eda16195b8",
@@ -170,7 +170,7 @@
   <script>
     // Always run the newest version: if this page is an old cached copy, reload it once (the import map loads every
     // script with the version on it, so old and new files can never get mixed up on a phone). Like Ronnie Simulator.
-    window.GAME_BUILD = '2.55.1';
+    window.GAME_BUILD = '2.56.0';
     (() => { try { fetch('./version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
       if (!j || !j.v || j.v === window.GAME_BUILD) return; const k = 'xm_reload_' + j.v; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1');
       const u = new URL(location.href); u.searchParams.set('v', j.v); location.replace(u.toString()); }).catch(() => {}); } catch (e) {} })();
@@ -896,7 +896,7 @@
       <div class="nav"><button class="big green" id="play-flat">▶ Play on this screen</button><button class="big" id="enter-vr" hidden>🥽 Play in VR</button></div>
       <div class="howto"><div><b>📱 Phone</b>Joystick to walk, drag to look. Tap food to pick it up, tap people to nudge them.</div><div><b>⌨️ Computer</b>WASD to walk, drag to look. E to eat, F to throw, Shift to sprint.</div></div></div></section>
   </div>
-  <script type="module" src="./js/xmas/menu.js?v=98a96252c9"></script>
+  <script type="module" src="./js/xmas/menu.js?v=5d01e058ff"></script>
   <script type="module" src="./js/xmas/main.js?v=675d479d66"></script>
 </body>
 </html>
