@@ -77,7 +77,7 @@ export const WANTS = { qstreet: 1, celebration: 1, mincepie: 1, choc: 1, baileys
   cokezero: 0.7, j20: 0.7, lemonade: 0.7 };      // (the last three: from the drinks fridge outside, in the shed or the garden room)
 export const EMOJI = { qstreet: '🍬', celebration: '🍫', mincepie: '🥧', choc: '🍫', baileys: '🥛', selectbox: '🎁', sherry: '🍷', pigblanket: '🌭', roastie: '🥔', pudding: '🍮', prosecco: '🥂',
   sausageroll: '🥐', turkeyleg: '🍗', cokezero: '🥤', j20: '🧃', lemonade: '🍋', beer: '🍺', beercan: '🍺', sprout: '🥬', cracker: '🎉' };
-const NAME = { qstreet: 'Quality Street', celebration: 'Celebrations', mincepie: 'mince pie', choc: 'chocolate bar', baileys: 'Baileys', selectbox: 'selection box', pigblanket: 'pig in blanket',
+const NAME = { qstreet: 'Quality Street', celebration: 'Celebrations', mincepie: 'mince pie', choc: 'chocolate bar', baileys: 'Baileys', selectbox: 'tub of Heroes', pigblanket: 'pig in blanket',
   roastie: 'roast potato', pudding: 'Christmas pudding', prosecco: 'glass of Prosecco', sausageroll: 'sausage roll', turkeyleg: 'turkey leg', sherry: 'sherry', cokezero: 'Coke Zero',
   j20: 'J2O', lemonade: 'lemonade', beer: 'bottle of lager', beercan: 'can of lager', sprout: 'sprout', cracker: 'cracker' };
 export const NO_PIC = new Set(['baileys', 'prosecco', 'sherry', 'beer', 'beercan', 'sprout', 'cracker']);      // (no picture of their own in assets/food, for the headset's sign: tools/foodpics.mjs)

@@ -156,6 +156,7 @@ function sausageRollGeo() {
 }
 // more food shapes added by the game (the Christmas food: js/xmas/xfood.js)
 export const EXTRA_GEO = {};
+export const EXTRA_MESH = {};      // (...and the ones with a picture on them, a mesh each time)
 // far-away versions of the newer fast food (the detailed ones are in foodmodels.js)
 const lowNew = {
   nuggets: () => merge([part(box(0.09, 0.05, 0.06), 0xd32f2f, [0, -0.025, 0]), part(sph(0.03, 8, 6), 0xd9902e, [0, 0.004, 0], [0, 0, 0], [1.4, 0.5, 0.9])]),
@@ -416,6 +417,7 @@ function chairGeo(v) {
 const geoCache = {};
 function meshFor(type, v = 0) {
   if (type === 'can') return canMeshes();
+  if (EXTRA_MESH[type]) return EXTRA_MESH[type](v);
   if (type === 'magazine' || type === 'lidlbag') { const g = new THREE.Group(); for (const [geo, mat] of (type === 'magazine' ? magazineParts(v) : bagParts())) g.add(new THREE.Mesh(geo, mat)); return g; }
   if (type === 'bat') return batMesh();
   if (type === 'spirit') return new THREE.Mesh(spiritGeo(v), vcLambert);

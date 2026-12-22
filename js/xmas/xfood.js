@@ -2,8 +2,9 @@
 // Built the same way as the rest of the food: shaped pieces with their colours painted on the vertices.
 import * as THREE from 'three';
 import { FOODS } from '../config.js';
-import { EXTRA_GEO } from '../foods.js';
+import { EXTRA_GEO, EXTRA_MESH } from '../foods.js';
 import { part, merge, cyl, sph, box } from '../geo.js';
+import { tubMesh } from './herotub.js';      // (the selection box: a tub of Heroes)
 
 const lathe = (pts, seg = 24) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), seg);
 let SEED = 7; const rnd = () => { SEED = (SEED * 16807) % 2147483647; return (SEED - 1) / 2147483646; };
@@ -16,7 +17,7 @@ export const XFOODS = {
   pudding:    { label: 'Christmas pudding', chonk: 18, bites: 3, radius: 0.06, mass: 0.4, xmas: true },
   qstreet:    { label: 'Quality Street', chonk: 6, bites: 1, radius: 0.025, mass: 0.02, xmas: true, sweet: true },
   celebration:{ label: 'Celebrations', chonk: 6, bites: 1, radius: 0.025, mass: 0.02, xmas: true, sweet: true },
-  selectbox:  { label: 'Selection box', chonk: 20, bites: 4, radius: 0.08, mass: 0.3, xmas: true, sweet: true },
+  selectbox:  { label: 'Tub of Heroes', chonk: 20, bites: 4, radius: 0.08, mass: 0.3, xmas: true, sweet: true },
   cracker:    { label: 'Christmas cracker', chonk: 0, bites: 1, radius: 0.04, mass: 0.05, prop: true, cracker: true },
   prosecco:   { label: 'Glass of Prosecco', chonk: 8, bites: 1, radius: 0.035, mass: 0.2, drink: true, booze: true },
   baileys:    { label: 'Baileys', chonk: 12, bites: 1, radius: 0.035, mass: 0.2, drink: true, booze: true },
@@ -83,12 +84,6 @@ const GEO = {
     p.push(part(box(0.022, 0.0165, 0.0205), 0xf2d24a));      // the logo band
     return merge(p);
   },
-  selectbox() {
-    const p = [part(box(0.16, 0.025, 0.11), 0xc81e2a), part(box(0.162, 0.004, 0.112), 0xf2f2f2, [0, 0.013, 0])];
-    for (let i = 0; i < 6; i++) p.push(part(box(0.04, 0.012, 0.03), [0x5a2a8a, 0x1a1a1a, 0xd4a21a, 0x1e8a3a, 0xe07a1a, 0x1e5ac8][i], [-0.05 + (i % 3) * 0.05, 0.02, -0.025 + Math.floor(i / 3) * 0.05]));
-    p.push(part(box(0.06, 0.002, 0.03), 0x2a6a2a, [0.04, 0.0135, 0.035]));
-    return merge(p);
-  },
   cracker() {
     const col = [0xc81e2a, 0x1e7a3a, 0xd4a21a, 0x1e5ac8][Math.floor(rnd() * 4)], p = [part(cyl(0.017, 0.017, 0.12, 14), col, [0, 0, 0], [0, 0, Math.PI / 2])];
     for (const s of [-1, 1]) { p.push(part(cyl(0.012, 0.017, 0.018, 14), 0xf2d24a, [s * 0.068, 0, 0], [0, 0, Math.PI / 2]), part(cyl(0.017, 0.011, 0.03, 14), col, [s * 0.092, 0, 0], [0, 0, Math.PI / 2])); }
@@ -137,4 +132,5 @@ export function addChristmasFood() {
   if (done) return; done = true;
   Object.assign(FOODS, XFOODS);
   for (const [k, fn] of Object.entries(GEO)) EXTRA_GEO[k] = fn;
+  EXTRA_MESH.selectbox = tubMesh;
 }

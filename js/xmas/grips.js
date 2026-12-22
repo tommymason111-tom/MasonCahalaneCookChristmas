@@ -21,7 +21,7 @@ addHoldSpecs({
   pudding:    { rest: [0, -0.06, 0], fwd: nZ },              // sat on the flat of the hand, holly up
   qstreet:    { rest: [0, -0.012, 0], fwd: X },              // pinched, twists either side
   celebration:{ rest: [0, -0.012, 0], fwd: X },
-  selectbox:  { rest: [0, -0.02, 0.04], fwd: nZ },           // the box flat on the hand, by its near edge
+  selectbox:  { rest: [0, -0.0444, 0.05], fwd: nZ },         // a tub of Heroes, sat on the flat of the hand, the name towards you
   cracker:    { axis: X, up: Y, at: [0.04, 0, 0], r: 0.017 },// round one end, ready to pull
   prosecco:   { axis: nY, up: Z, at: [0, -0.03, 0], r: 0.008 },   // by the stem
   baileys:    { axis: nY, up: Z, at: [0, 0, 0], r: 0.034 },
