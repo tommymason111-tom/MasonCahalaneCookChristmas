@@ -165,7 +165,7 @@ export class Fling {
     tapeM.geometry.rotateY(0);
     // a little zero end-cap where the tape starts at the line
     flat(0.05, TW + 0.04, mat({ color: 0x9a9a9a }), 0.025, -(W / 2 + 0.2), 0.013);
-    g.scene.add(grp);
+    grp.userData.live = true; g.scene.add(grp);
   }
   // (played again where it is, no loading: main.js restartInPlace)
   dispose() {
@@ -338,7 +338,7 @@ export class Fling {
     board.position.y = 0.6; board.castShadow = true; grp.add(board);
     const dot = new THREE.Mesh(new THREE.CircleGeometry(0.09, 20), new THREE.MeshBasicMaterial({ color: col })); dot.rotation.x = -Math.PI / 2; dot.position.y = 0.015; grp.add(dot);
     grp.position.set(at.x, y, at.z); grp.rotation.y = Math.atan2(-l.dir.x, -l.dir.z);      // (the face looks back towards the run-up)
-    grp.scale.setScalar(0.01); grp.userData.grow = 0; g.scene.add(grp); this.signs.push(grp);
+    grp.scale.setScalar(0.01); grp.userData.grow = 0; grp.userData.live = true; g.scene.add(grp); this.signs.push(grp);
     g.sfx('thud', at, 0.6);
   }
   onTapPerson(c) {
