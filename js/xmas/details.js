@@ -68,13 +68,13 @@ export function initDetails(game) {
       for (let z = Math.min(q.z0, q.z1); z <= Math.max(q.z0, q.z1) + 0.025; z += D.map.cell) for (let x = Math.min(q.x0, q.x1); x <= Math.max(q.x0, q.x1) + 0.025; x += D.map.cell) { const i = D.map.idx(x, z); if (i >= 0) D.map.used[i] = 2; } }
     for (const s of game.seats ? game.seats.list : (room.seats || [])) D.map.mark(s.x, s.z, 0.95, 0.95);      // (the seat and the arms either side)
     for (const d of room.doors || []) { if (!d.group) continue; d.group.updateWorldMatrix(true, false); const h = new THREE.Vector3().setFromMatrixPosition(d.group.matrixWorld); if ((d.h || 1) > 1.6) { const r = (d.w || 0.8) * 2.1; D.map.mark(h.x, h.z, r, r); } else { const r = (d.w || 0.5) * 1.3; D.map.cells(h.x, h.z, r, r, 0, (i) => { if (D.map.isFloor(i)) D.map.used[i] = 1; }); } }      // (a room door's swing; a cupboard's only on the floor in front of it)
-    yield 1; D.map.findBeds();
+    yield 1; yield* D.map.bedSteps(); yield 1;
     if (room.dogBed) D.map.mark(room.dogBed.x, room.dogBed.z, 0.9, 0.9);
     D.mapMs = performance.now() - t0;
     // the details: each module queues its own (one that fails doesn't stop the rest)
     const run = (id, name, fn) => { if (OWNER_OFF.has(id)) return; jobs.push(() => { const t1 = performance.now(); D.lastPos = null; D.cur = id; try { const r = fn(); if (D.lastPos) D.where[id] = D.lastPos; D.note(id, name, r === true || r === undefined, typeof r === 'string' ? r : 'could not be placed'); } catch (e) { console.warn('detail ' + id, e); D.note(id, name, false, e.message); } D.times[id] = Math.round(performance.now() - t1); }); };
     D.times = {}; D.where = {};
-    for (const [name, fn] of MODULES) { try { fn(D, run); } catch (e) { console.warn('details ' + name, e); D.skipped.push(name + ': ' + e.message); } }
+    for (const [name, fn] of MODULES) { yield 1; try { fn(D, run); } catch (e) { console.warn('details ' + name, e); D.skipped.push(name + ': ' + e.message); } }
     jobs.push(function* () { yield* D.statics.steps(); D.atlas.finish(); D.buildMs = performance.now() - t0; D.done = true; });
   });
   D.atlas = new Atlas(2048); D.statics = new Statics(scene, D.atlas); D.taps = new Taps(room);
@@ -97,9 +97,9 @@ export function initDetails(game) {
     async buildAsync(slice = 28, pause = () => new Promise(r => setTimeout(r, 0)), progress = null) {
       let most = 1; while (work(slice)) { most = Math.max(most, jobs.length); if (progress) try { progress(1 - jobs.length / most); } catch (e) {} await pause(); }
       if (progress) try { progress(1); } catch (e) {} },
-    workMs: () => D.workMs,
+    workMs: () => D.workMs, build: (ms) => !D.done && work(ms),      // (a slice of building and nothing else: before you're in the house: main.js)
     update(dt) {
-      if (!D.done) { work(D.t < 1.5 ? 2 : game.renderer && game.renderer.xr.isPresenting ? 3 : 6); }      // (in a headset there's half the time for each picture)
+      const xr = game.renderer && game.renderer.xr.isPresenting; if (!D.done && !(xr && D.t < 0.5)) { work(D.t < 1.5 ? 2 : xr ? 3 : 6); }      // (in a headset there's half the time for each picture, and the very first ones have enough to do)
       D.t += dt;
       const cam = room.camera || game.camera; if (cam) { cam.getWorldPosition(D.cam); cam.getWorldDirection(D.camDir); }
       if ((chk -= dt) <= 0) { chk = 0.25; for (const u of D.ups) if (u.pos) u.on = D.cam.distanceToSquared(u.pos) < u.r * u.r;

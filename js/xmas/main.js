@@ -79,7 +79,7 @@ await breathe();
 
 // ---------------- the page: one renderer, one loop, one headset session ----------------
 // (a house is made by buildWorld() below, and can be cleared away and another made without the page loading again: switchTo())
-const APP_API = { switchTo: (p) => switchTo(p), get busy() { return APP.busy; }, get waiting() { return waiting(); }, get hall() { return APP.wait; }, get pick() { return APP.pick; }, times: () => APP.times, pause: (on) => APP.world && APP.world.setPaused(on), onChip, setPiece: (f) => hallNow().setPiece(f) };
+const APP_API = { switchTo: (p) => switchTo(p), get busy() { return APP.busy; }, get waiting() { return waiting(); }, get hall() { return APP.wait; }, get pick() { return APP.pick; }, times: () => APP.times, pause: (on) => APP.world && APP.world.setPaused(on), onChip, setPiece: (f) => hallNow().setPiece(f), readout: (on) => readout(on) };
 const APP = { pick: allowed(PICK), world: null, busy: false, session: null, wait: null, touch: null, cb: {}, away: false, lost: false, times: [] };
 const renderer = new THREE.WebGLRenderer({ antialias: quality.antialias(), powerPreference: 'high-performance' });
 renderer.setPixelRatio(quality.pixelRatio());
@@ -105,6 +105,9 @@ if (SMALL_DEVICE) {
   addEventListener('pagehide', () => { leaving = true; try { renderer.setAnimationLoop(null); renderer.dispose(); renderer.forceContextLoss(); letGo(renderer.domElement); } catch (e) {} });
   addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 }
+// THE TEST READOUT (readout.js): only fetched if it's asked for (?stats=1, or developer mode's STATS)
+async function readout(on) { if (!on === !APP.meter) return APP.meter; if (!on) { APP.meter.stop(); APP.meter = null; return null; } const m = await import('./readout.js'); return APP.meter || (APP.meter = m.startReadout(renderer, APP_API)); }
+if (/[?&]stats=/.test(location.search) || (() => { try { return sessionStorage.getItem('xm_stats') === '1'; } catch (e) { return false; } })()) import('./readout.js').then(m => readout(m.wanted())).catch(e => console.warn('readout', e));
 let againNow = () => {};      // (main.js's own way back, if the headset's can't be: chipLost() below)
 if (SMALL_DEVICE) { let gone = false; const again = () => { if (!gone || leaving || document.hidden || APP.mending) return; gone = false; let l = []; try { l = JSON.parse(sessionStorage.getItem('xm_lost') || '[]').filter(t => Date.now() - t < 3e5); l.push(Date.now()); sessionStorage.setItem('xm_lost', JSON.stringify(l)); } catch (e) {}
     location.replace(location.pathname + (l.length > 2 ? '' : `?go=1&me=${encodeURIComponent(APP.pick.me)}&place=${encodeURIComponent(APP.pick.place)}&mode=${encodeURIComponent(APP.pick.mode)}`)); };
@@ -130,7 +133,7 @@ function tick() {
   if (APP.mending) return;      // (the graphics have been taken away: nothing in the house can be drawn till it's been made again)
   if (APP.world) APP.world.frame();
 }
-const loopOn = () => { looping = true; renderer.setAnimationLoop(() => { try { tick(); } catch (e) { console.error('frame', e); } }); };
+const loopOn = () => { looping = true; renderer.setAnimationLoop(() => { const m = APP.meter; if (m) m.begin(); try { tick(); } catch (e) { console.error('frame', e); } if (m) m.end(); }); };
 
 // ================================================================ A HOUSE, and everything in it
 // SEL: who you are, which house, what to play. W: { first } (the first one, built behind the page's loading screen; the others are
@@ -863,6 +866,8 @@ const bringing = (async () => {
   detKnown = new Set(scene.children);
   try { details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); }      // (then built a few milliseconds a frame: details.update)
   PM('all-in'); XM.allIn = true; blackbox.step('playing');
+  // (still on the menu, on a headset: the little details are got on with too, so there's none of that left to do once you're in)
+  while (W.early && !W.dead && details && detKnown) { details.build(6); stageDetails(); await nextFrame(); }
 })().finally(allHere);
 
 // ---------------- in and out of the headset ----------------
@@ -959,6 +964,9 @@ async function startSession() {
   session.addEventListener('end', () => { if (APP.session === session) APP.session = null; away(false); document.body.classList.remove('in-vr'); if (APP.world) APP.world.outOfVR(); if (!leaving) showReady();
     setTimeout(() => { if (renderer.xr.isPresenting) return; renderer.setPixelRatio(quality.pixelRatio()); if (APP.world) APP.world.fit(); renderer.setSize(innerWidth, innerHeight); }, 0); });      // (the screen's own size and sharpness again)
   await renderer.xr.setSession(session); PM('vr-session');
+  // (72 pictures a second is what the game's made to keep up with, and has to be asked for: a headset may start at 90, which leaves
+  // each one a fifth less time, and whenever one's late it's shown twice: 45 a second)
+  try { const hz = session.supportedFrameRates; if (session.updateTargetFrameRate && hz && [...hz].includes(72)) session.updateTargetFrameRate(72).catch(() => {}); } catch (e) {}
 }
 (async () => {
   if (!('xr' in navigator)) return;

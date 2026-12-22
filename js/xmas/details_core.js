@@ -42,7 +42,7 @@ export class SurfaceMap {
     // (the triangles go straight into growing typed arrays, a slice of points at a time: no giant plain arrays to collect)
     let tris = new Float32Array(9 << 15), cols = new Uint32Array(1 << 15), nt = 0; const C = new THREE.Color();
     const grow = () => { const t2 = new Float32Array(tris.length * 2); t2.set(tris); tris = t2; const c2 = new Uint32Array(cols.length * 2); c2.set(cols); cols = c2; };
-    const X1 = this.x0 + this.nx * this.cell, Z1 = this.z0 + this.nz * this.cell, SLICE = 6000;
+    const X1 = this.x0 + this.nx * this.cell, Z1 = this.z0 + this.nz * this.cell, SLICE = 2000;
     for (const m of meshes) {
       const g = m.geometry, pos = g.attributes.position; if (!pos) continue;
       m.updateWorldMatrix(true, false);
@@ -66,11 +66,11 @@ export class SurfaceMap {
         cols[nt++] = (col ? C.fromBufferAttribute(col, a).getHex() : mHex) | see;
       }
     }
-    const tA = performance.now(); this.tris = tris.subarray(0, nt * 9); this.tcol = cols.subarray(0, nt); const NT = nt, CH = 1500;
+    const tA = performance.now(); this.tris = tris.subarray(0, nt * 9); this.tcol = cols.subarray(0, nt); const NT = nt, CH = 200;      // (a few: one of them can be a whole floor)
     for (let a = 0; a < NT; a += CH) { this.pass(1, a, Math.min(NT, a + CH)); yield 1; }
     const tB = performance.now(); this._pc = []; this._pv = []; this._vt = []; this._vs = []; this._vn = 0; this._lc = -1; this._lt = -1;
     for (let a = 0; a < NT; a += CH) { this.pass(2, a, Math.min(NT, a + CH)); yield 1; }
-    this.index(); this.prof = { collect: tA - t00, p1: tB - tA, p2: performance.now() - tB, tris: NT, meshes: meshes.length };
+    yield 1; this.index(); this.prof = { collect: tA - t00, p1: tB - tA, p2: performance.now() - tB, tris: NT, meshes: meshes.length };
     this.tris = null;
   }
   pass(k, t0, t1) {
@@ -186,9 +186,10 @@ export class SurfaceMap {
   }
   isFloor(i) { return Math.abs(this.top[i] - this.floor[i]) < 0.02; }
   // beds (and big sofa seats): connected surfaces 30 to 72 cm up, bigger than 1.1 square metres, indoors
-  findBeds() {
+  findBeds() { for (const _ of this.bedSteps()) {} }
+  *bedSteps() {
     const n = this.top.length, bed = new Uint8Array(n), seen = new Uint8Array(n), nx = this.nx, cs = this.cell;
-    for (let i0 = 0; i0 < n; i0++) { if (seen[i0]) continue; const h0 = this.top[i0] - this.floor[i0]; if (h0 < 0.3 || h0 > 0.72 || this.wall[i0]) { seen[i0] = 1; continue; }
+    for (let i0 = 0; i0 < n; i0++) { if (i0 % 20000 === 19999) yield 1; if (seen[i0]) continue; const h0 = this.top[i0] - this.floor[i0]; if (h0 < 0.3 || h0 > 0.72 || this.wall[i0]) { seen[i0] = 1; continue; }
       const st = [i0], cells = []; seen[i0] = 1; const y = this.top[i0];
       while (st.length) { const c = st.pop(); cells.push(c); const i = c % nx, j = (c / nx) | 0; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const ii = i + a, jj = j + b; if (ii < 0 || jj < 0 || ii >= nx || jj >= this.nz) continue; const k = jj * nx + ii; if (seen[k] || this.wall[k] || Math.abs(this.top[k] - y) > 0.06) continue; seen[k] = 1; st.push(k); } }
       if (cells.length * cs * cs > 1.1) { const c = cells[0]; const x = this.x0 + (c % nx + 0.5) * cs, z = this.z0 + (((c / nx) | 0) + 0.5) * cs; if (!this.room.indoors || this.room.indoors(x, z)) for (const k of cells) bed[k] = 1; } }
@@ -215,6 +216,7 @@ export class Atlas {
     this.size = size; this.cv = document.createElement('canvas'); this.cv.width = this.cv.height = size; this.g = this.cv.getContext('2d');
     this.x = 0; this.y = 0; this.rowH = 0; this.pad = 6;
     this.tex = new THREE.CanvasTexture(this.cv); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 4;
+    this.tex.version = 0;      // (not sent till finish(): CanvasTexture asks for it straight away, with next to nothing drawn on it yet)
     this.mat = new THREE.MeshLambertMaterial({ map: this.tex, side: THREE.DoubleSide, alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     this.glow = new THREE.MeshBasicMaterial({ map: this.tex, side: THREE.DoubleSide, alphaTest: 0.5, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   }

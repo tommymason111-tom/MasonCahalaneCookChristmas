@@ -74,6 +74,8 @@ function handModel(side) { let ch = HANDS[side]; if (!ch) { ch = HANDS[side] = n
 // (while there's no house round you, main.js's hallway shows them: the same hands, following the controllers)
 export function handsIn(rig) { lent = true; for (const X of XRIN) { rig.add(X.ctrl, X.grip, X.hand); X.to = null; } }
 export function handsIdle() { for (const X of XRIN) { const d = X.data; if (!d || d.hand) continue; const ch = handModel(d.handedness === 'left' ? 'left' : 'right'); if (ch.root.parent !== X.grip) X.grip.add(ch.root); ch.root.visible = X.grip.visible; if (ch.ready) ch.fromGamepad(d.gamepad, 0); } }
+// (which controller's in which hand: { ctrl, grip, data } or null)
+export const controllerOf = (side) => XRIN.find(X => X.data && X.data.handedness === side) || null;
 export const xrThings = () => [...XRIN.flatMap(X => [X.ctrl, X.grip, X.hand]), ...Object.values(HANDS).map(h => h.root)];
 
 export class Player {

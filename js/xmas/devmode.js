@@ -5,7 +5,8 @@
 //   👪 FAMILY  pick anyone: bring them to you, make them say something (any of their own lines), fling them, line
 //              everyone up in front of you
 //   🍗 FOOD    any food or drink in the game straight into your hand (or in front of you in VR)
-//   🛠️ TOOLS   walk through walls, walking speed, slow motion, a stats readout (frame rate, draw calls, triangles),
+//   🛠️ TOOLS   walk through walls, walking speed, slow motion, a stats readout (frame rate, draw calls, triangles; in the
+//              headset it's on your left wrist, with a report to copy),
 //              the quality tier, carols on/off
 //   🔊 SOUNDS  every sound effect by name, with a search box
 //   🎮 GAMES   start Feed Nan or Fling the Family here (developer mode stays on), switch house or who you are; in
@@ -128,7 +129,7 @@ export function startDev(XM) {
     if (d.food) { const f = front(0.6), it = items.spawn(d.food, { x: f.x, y: player.head.y - 0.2, z: f.z });
       if (it && player.flatMode && player.flatGrab) player.flatGrab(it); say('🍗 ' + (FOODS[d.food].label || d.food)); return; }
     if (d.tool) { const k = d.tool, v = d.v === 'true' ? true : d.v === 'false' ? false : +d.v; T[k] = v;
-      if (k === 'ghost') player.ghost = v; if (k === 'speed') player.speedMul = v; if (k === 'slow') window.__timeScale = v; if (k === 'stats') stats.style.display = v ? 'block' : 'none';
+      if (k === 'ghost') player.ghost = v; if (k === 'speed') player.speedMul = v; if (k === 'slow') window.__timeScale = v; if (k === 'stats') { stats.style.display = v ? 'block' : 'none'; if (XM.app) XM.app.readout(v); }      // (and on your wrist in the headset, with a report to copy: readout.js)
       draw(); return; }
     if (d.q) { const r = quality.setChoice(d.q); say('✨ Quality: ' + d.q.toUpperCase() + (r && r.nextGame ? ' (characters change next game)' : '')); draw(); return; }
     if (d.snd) { sfx(d.snd, null, 1); return; }
