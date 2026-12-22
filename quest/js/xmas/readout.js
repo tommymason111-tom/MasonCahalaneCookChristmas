@@ -2,6 +2,8 @@
 // in that tab, ?stats=0 turns it off), or developer mode -> TOOLS -> STATS. While it's on:
 //   in the headset    a small panel on the back of your left wrist: the frame rate, the slowest picture of the last few seconds,
 //                     draws, triangles and memory. Touch its COPY REPORT bar with your right hand
+//                     and beside it four plain buttons (point at one with your right controller and pull the trigger): play again,
+//                     the other house, the next game, the next person
 //   on the page       a COPY TEST REPORT button on the menus and the ready screen (not while you're playing)
 // The report's plain words: how steady each house and game was, the slowest pictures and what was going on, how long the loading
 // took, memory, and anything that went wrong. The last one's kept on the device every few seconds, so if the game's thrown out
@@ -9,6 +11,7 @@
 import * as THREE from 'three';
 import { quality } from '../quality.js';
 import { controllerOf } from '../player.js';
+import { FAMILY } from './family.js';
 import { last as lastClosed } from './blackbox.js';
 
 const KEPT = 'xm_report', $ = (id) => document.getElementById(id), now = () => performance.now();
@@ -59,7 +62,7 @@ export function startReadout(renderer, app) {
   function end() {
     if (!session || !part) return; const w = lastWork = now() - t0, r = info.render; lastDraws = r.calls; part.work.add(w); part.draws += r.calls; part.drawsMost = Math.max(part.drawsMost, r.calls); part.tris = Math.max(part.tris, r.triangles);
     if (t0 - shownAt > 500) show(t0); if (t0 - keptAt > 10000) { keptAt = t0; most = Math.max(most, heap()); keep(); }
-    touch(t0);
+    touch(t0); point();
   }
 
   // ---------------- on your wrist ----------------
@@ -79,6 +82,18 @@ export function startReadout(renderer, app) {
   function touch(t) { const R = plate.parent && controllerOf('right'); if (!R || !R.grip.visible) return; _b.copy(BAR).applyMatrix4(plate.matrixWorld); let d = 9;
     for (const z of [0, -0.05, -0.1]) d = Math.min(d, _h.copy(_q.set(0, 0, z)).applyMatrix4(R.grip.matrixWorld).distanceTo(_b));
     if (d > 0.1) pressed = false; else if (d < 0.055 && !pressed) { pressed = true; try { const a = R.data.gamepad.hapticActuators[0]; a && a.pulse(0.7, 60); } catch (e) {} copy().then(ok => { said = ok ? 'COPIED' : 'KEPT: COPY IT ON THE PAGE'; saidTill = now() + 4000; }); } }
+
+  // the four buttons beside it, for trying a change of house, game or player without taking the headset off
+  const PADS = [['PLAY AGAIN', () => app.again()], ['OTHER HOUSE', () => app.switchTo({ place: app.pick.place === 'tewkes' ? 'sandybay' : 'tewkes' })],
+    ['NEXT GAME', () => { const M = app.pick.me === 'joan' ? ['fling', 'roam'] : ['hangry', 'fling', 'roam']; app.switchTo({ mode: M[(M.indexOf(app.pick.mode) + 1) % M.length] }); }],
+    ['NEXT PERSON', () => { const P = Object.keys(FAMILY); app.switchTo({ me: P[(P.indexOf(app.pick.me) + 1) % P.length] }); }]];
+  const PW = 0.15, PH = 0.066, pc = document.createElement('canvas'); pc.width = 450; pc.height = 198; const pg = pc.getContext('2d'), ptex = new THREE.CanvasTexture(pc); ptex.colorSpace = THREE.SRGBColorSpace; ptex.generateMipmaps = false; ptex.minFilter = THREE.LinearFilter;
+  const pad = new THREE.Mesh(new THREE.PlaneGeometry(PW, PH), new THREE.MeshBasicMaterial({ map: ptex, toneMapped: false })); pad.position.set(0.064 + 0.005 + PW / 2, 0.011, 0);      // (beside it, clear of your arm)
+  pad.name = 'test-buttons'; pad.userData.live = true; pad.castShadow = pad.receiveShadow = false; plate.add(pad);
+  let over = -1, pulled = true, drawn = null; const _o = new THREE.Vector3(), _d = new THREE.Vector3(), _m = new THREE.Matrix4();
+  function point() { const R = plate.parent && controllerOf('right'), can = !!R && !app.busy && !app.waiting; pad.visible = can; let at = -1; if (can) { _m.copy(pad.matrixWorld).invert(); _o.setFromMatrixPosition(R.ctrl.matrixWorld).applyMatrix4(_m); _d.set(0, 0, -1).transformDirection(R.ctrl.matrixWorld).transformDirection(_m); const k = -_o.z / _d.z, x = _o.x + _d.x * k, y = _o.y + _d.y * k; if (k > 0 && k < 0.8 && Math.abs(x) < PW / 2 && Math.abs(y) < PH / 2) at = (y > 0 ? 0 : 2) + (x > 0 ? 1 : 0); }
+    if (at !== drawn) { drawn = at; pg.fillStyle = '#fbf6ea'; pg.fillRect(0, 0, 450, 198); pg.textAlign = 'center'; pg.textBaseline = 'middle'; pg.font = '700 27px Arial, sans-serif'; PADS.forEach(([t], i) => { const x = (i & 1) * 225, y = (i >> 1) * 99; pg.fillStyle = i === at ? '#ffd27a' : '#1f3f6a'; pg.fillRect(x + 5, y + 5, 215, 89); pg.fillStyle = i === at ? '#1a1a1a' : '#fff'; pg.fillText(t, x + 112, y + 51); }); ptex.needsUpdate = true; }
+    const gp = can && R.data.gamepad, down = !!(gp && gp.buttons[0] && gp.buttons[0].pressed); if (down && !pulled && at >= 0) { try { const a = gp.hapticActuators[0]; a && a.pulse(0.7, 60); } catch (e) {} PADS[at][1](); } pulled = down || !can; }
 
   // ---------------- the report ----------------
   function loads() { const m = performance.getEntriesByType('mark').filter(e => e.name.startsWith('xm:')).map(e => [e.name.slice(3), e.startTime]), at = (n, from = 0) => { const e = m.find(x => x[0] === n && x[1] >= from); return e ? e[1] : null; };
@@ -118,6 +133,6 @@ export function startReadout(renderer, app) {
   box.addEventListener('blur', () => { box.hidden = true; });
   const bye = () => keep(); addEventListener('pagehide', bye);
   function stop() { keep(); renderer.info.autoReset = auto; removeEventListener('error', onErr); removeEventListener('unhandledrejection', onRej); removeEventListener('pagehide', bye); renderer.domElement.removeEventListener('webglcontextlost', onLost); if (session) session.removeEventListener('visibilitychange', skip);
-    plate.removeFromParent(); plate.geometry.dispose(); mat.dispose(); tex.dispose(); for (const e of [st, btn, box]) e.remove(); }
+    plate.removeFromParent(); plate.geometry.dispose(); mat.dispose(); tex.dispose(); pad.geometry.dispose(); pad.material.dispose(); ptex.dispose(); for (const e of [st, btn, box]) e.remove(); }
   return { begin, end, stop, text, copy, plate };
 }
