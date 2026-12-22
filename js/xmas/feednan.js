@@ -345,7 +345,7 @@ export function rescueFood(game, dt) {
   // fridge drinks waiting to come back: on a free spot of their own fridge
   const fq = game.items.__nhFridgeQ;
   if (fq && fq.length) for (let i = fq.length - 1; i >= 0; i--) { const q = fq[i]; if ((q.t -= dt) > 0) continue;
-    const spots = (game.items.__nhFridgeSpots || game.room.fixedSpawns || []).filter(f => f.id === q.type && !game.items.items.some(o => !o.dead && o.pos.distanceTo(f.pos) < 0.08));
+    const spots = (game.items.__nhFridgeSpots || game.room.fixedSpawns || []).filter(f => f.id === q.type && !game.items.items.some(o => !o.dead && !o.heldBy && Math.hypot(o.pos.x - f.pos.x, o.pos.z - f.pos.z) < 0.07 && Math.abs(o.pos.y - f.pos.y) < 0.16));
     if (!spots.length) { q.t = 3; continue; }      // (the fridge is full of them: it waits)
     fq.splice(i, 1); game.items.spawn(q.type, pick(spots).pos.clone()); }
   const s = game.__nhRescue || (game.__nhRescue = { t: 2 }); if ((s.t -= dt) > 0) return 0; s.t = 2;
