@@ -1383,7 +1383,7 @@ export async function buildSandyBay(scene, sel = {}) {
     for (const d of roomDoors) { if (d.target !== 1 || d.openFor < 1.5) continue; _db.setFromObject(d.group).getCenter(_dc); const cx = _dc.x, cz = _dc.z;      // (where the shut leaf is: its handle point isn't in the room's frame for these)
       if ((X.cast || []).some(c => { const r = c.rag && c.rag.root; return r && !c.down && (r.x - cx) ** 2 + (r.z - cz) ** 2 < 1.0; })) { d.close(); continue; }
       const p = X.player && X.player.rig && X.player.rig.position; if (p && (p.x - cx) ** 2 + (p.z - cz) ** 2 < 0.3) d.close(); } };
-  room.park = bay; room.places = bay.places; room.outer = bay.outer; room.sharpen = (r, o) => bay.sharpen(r, o);      // (you can go anywhere in the park; the family stay near home, inside room.bounds)
+  room.park = bay; room.places = bay.places; room.outer = bay.outer; room.sharpen = (r, o) => bay.sharpen(r, { ...o, indoors: room.indoors });      // (you can go anywhere in the park; the family stay near home, inside room.bounds)
   room.update = (dt) => { baseUpdate(dt); doorsFor(dt); { const X = globalThis.XM; if (X && X.player && X.player.camera) bay.update(dt, X.player.camera); } const t = room.t || 0; updateOutdoor(t); if (flame) { flame.scale.y = 1 + Math.sin(t * 9) * 0.05 + Math.sin(t * 23) * 0.03; flame.position.y = flameY + (flame.scale.y - 1) * 0.2; } };
   // ---- what the game needs to know
   room.zones = {

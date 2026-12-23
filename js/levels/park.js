@@ -18,7 +18,7 @@ import * as PM from './park_mat.js';
 import { HOMES, COLOURS, homeById, startHomes, loadHomes, homesMesh, putHome, glassMesh } from './park_homes.js';
 import { BUILDS, startBuilds, loadBuilds, buildMesh, forgetBuilds } from './park_builds.js';
 import * as things from '../things.js'; import { windWeights } from '../wind.js';
-import { step, onLeave } from '../pace.js';
+import { step, onLeave } from '../pace.js'; import { PHONE } from '../quality.js';
 import { waterMaterial } from './outdoor.js';
 import MAP from './parkmap.js';
 
@@ -72,11 +72,11 @@ const WHITE = [1, 1, 1];
 
 // ---------------------------------------------------------------- a lot of one thing, drawn together
 class Many {      // (things: the shape's shared, each has its own place, size and colour)
-  constructor(root, geo, mat) { this.root = root; this.geo = geo; this.mat = mat; this.list = []; this.room = 0; this.m = null; }
-  show() { const n = this.list.length; if (n > this.room) { this.room = Math.ceil(n * 1.5) + 8; if (this.m) { this.m.removeFromParent(); this.m.dispose(); } const m = this.m = new THREE.InstancedMesh(this.geo, this.mat, this.room); m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(this.room * 3), 3); m.name = 'park: ' + (this.geo.userData.thing || 'thing'); m.userData.live = true; m.userData.park = true; m.raycast = () => {}; m.receiveShadow = true; m.matrixAutoUpdate = false; m.frustumCulled = false; this.root.add(m); }
-    const m = this.m; if (!m) return; m.visible = n > 0; m.count = n; if (!n) return; const A = m.instanceMatrix.array, C = m.instanceColor.array; let o = 0, q = 0;
-    for (const t of this.list) { A[o] = t.c; A[o + 1] = 0; A[o + 2] = -t.s; A[o + 3] = 0; A[o + 4] = 0; A[o + 5] = t.k; A[o + 6] = 0; A[o + 7] = 0; A[o + 8] = t.s; A[o + 9] = 0; A[o + 10] = t.c; A[o + 11] = 0; A[o + 12] = t.x; A[o + 13] = 0; A[o + 14] = t.z; A[o + 15] = 1; o += 16; C[q++] = t.col[0]; C[q++] = t.col[1]; C[q++] = t.col[2]; }
-    for (const [a, l] of [[m.instanceMatrix, n * 16], [m.instanceColor, n * 3]]) { a.clearUpdateRanges(); a.addUpdateRange(0, l); a.needsUpdate = true; } }
+  constructor(root, geo, mat, tinted = true) { this.root = root; this.geo = geo; this.mat = mat; this.tinted = tinted; this.list = []; this.room = 0; this.m = null; }
+  show() { const n = this.list.length; if (n > this.room) { this.room = Math.ceil(n * 1.5) + 8; if (this.m) { this.m.removeFromParent(); this.m.dispose(); } const m = this.m = new THREE.InstancedMesh(this.geo, this.mat, this.room); if (this.tinted) m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(this.room * 3), 3); m.name = 'park: ' + (this.geo.userData.thing || 'thing'); m.userData.live = true; m.userData.park = true; m.raycast = () => {}; m.receiveShadow = true; m.matrixAutoUpdate = false; m.frustumCulled = false; this.root.add(m); }
+    const m = this.m; if (!m) return; m.visible = n > 0; m.count = n; if (!n) return; const A = m.instanceMatrix.array, C = this.tinted ? m.instanceColor.array : null; let o = 0, q = 0;
+    for (const t of this.list) { A[o] = t.c; A[o + 1] = 0; A[o + 2] = -t.s; A[o + 3] = 0; A[o + 4] = 0; A[o + 5] = t.k; A[o + 6] = 0; A[o + 7] = 0; A[o + 8] = t.s; A[o + 9] = 0; A[o + 10] = t.c; A[o + 11] = 0; A[o + 12] = t.x; A[o + 13] = t.y || 0; A[o + 14] = t.z; A[o + 15] = 1; o += 16; if (C) { C[q++] = t.col[0]; C[q++] = t.col[1]; C[q++] = t.col[2]; } }
+    for (const [a, l] of C ? [[m.instanceMatrix, n * 16], [m.instanceColor, n * 3]] : [[m.instanceMatrix, n * 16]]) { a.clearUpdateRanges(); a.addUpdateRange(0, l); a.needsUpdate = true; } }
   dispose() { if (this.m) { this.m.removeFromParent(); this.m.dispose(); } }
 }
 class Row {      // (homes: park_homes.js makes the drawing)
@@ -85,6 +85,17 @@ class Row {      // (homes: park_homes.js makes the drawing)
     const m = this.m; if (!m) return; m.visible = n > 0; if (!n) { m.count = 0; return; } this.list.forEach((h, i) => putHome(m, i, h.m, h.c, h.pick)); m.userData.done(n); }
   dispose() { if (this.m) { this.m.removeFromParent(); this.m.dispose(); } }
 }
+
+// ---------------------------------------------------------------- Christmas lights along the front of about half the homes: a metre at a time, four bulbs to a metre
+const LIT = (id) => (id * 37 + 11) % 100 < 52, BULBS = [[0xff3a30, 0x35d05a, 0x3a7bff, 0xffc23a], [0xffd9a0, 0xffe6bd, 0xffd9a0, 0xffe6bd]];
+function string(kind, far) {
+  const P = [], N = [], C = [], I = [], col = new THREE.Color(), n = far ? 2 : 4, rr = far ? 0.062 : 0.034, D = [[1, 0, 0], [0, 0, 1], [-1, 0, 0], [0, 0, -1]];
+  for (let i = 0; i < n; i++) { const x = -0.5 + (i + 0.5) / n, y = -0.05 - 0.04 * Math.sin((i + 0.5) / n * Math.PI), b = P.length / 3; col.set(BULBS[kind][far ? i * 2 + (i & 1) : i]); for (const [dx, dy, dz] of [[0, 1.0, 0], ...D, [0, -1.9, 0]]) { P.push(x + dx * rr, y + dy * rr, dz * rr); const l = Math.hypot(dx, dy, dz); N.push(dx / l, dy / l, dz / l); C.push(col.r, col.g, col.b); } for (let q = 0; q < 4; q++) { const a = b + 1 + q, c = b + 1 + (q + 1) % 4; I.push(b, c, a, b + 5, a, c); } }
+  if (!far) { const m = 4, b = P.length / 3; col.set(0x20302a); for (let i = 0; i <= m; i++) { const x = -0.5 + i / m, y = -0.04 * Math.sin(i / m * Math.PI) - 0.012; for (const [dy, dz] of [[0.003, 0], [-0.003, 0.003]]) { P.push(x, y + dy, dz); N.push(0, 0.5, 0.85); C.push(col.r, col.g, col.b); } if (i) { const a = b + i * 2; I.push(a - 2, a - 1, a, a, a - 1, a + 1); } } }
+  const g = new THREE.BufferGeometry(), v = P.length / 3; g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(v * 2), 2)); g.setAttribute('lay', new THREE.BufferAttribute(new Float32Array(v).fill(PM.LAYERS.plain.index), 1)); g.setAttribute('part', new THREE.BufferAttribute(new Float32Array(v).fill(7), 1)); g.setIndex(I); g.userData.thing = 'lights'; return g;
+}
+// where a home's gutter runs along its front: [from, to, how high, how far out]
+function eaves(d) { if (d.eaves) return d.eaves; const g = d.near; if (!g) return null; const p = g.attributes.position, a = g.attributes.part; let y0 = 9; for (let i = 0; i < p.count; i++) if (a.getX(i) === 2 && p.getZ(i) > 0) y0 = Math.min(y0, p.getY(i)); let z = 0; const H = []; for (let i = 0; i < p.count; i++) if (a.getX(i) === 2 && p.getY(i) < y0 + 0.08 && p.getZ(i) > 0) { H.push([p.getX(i), p.getZ(i)]); } const zs = H.map(h => h[1]).sort((q, w) => q - w); z = zs.length ? Math.min(d.size[1] / 2 + 0.75, zs[zs.length >> 1]) : d.size[1] / 2 + 0.4; const x = d.size[0] / 2 - 0.15; return (d.eaves = [-x, x, y0 - 0.05, z + 0.07]); }
 
 // ---------------------------------------------------------------- the names of the streets, and the numbers on the homes: one sheet
 function lettering() {
@@ -123,7 +134,7 @@ export class Park {
   async near(x, z, far) { await Promise.all(this.want(x, z, far).map(([, i, j]) => this.fetch(i, j))); while (this.ready.length) { this.put(...this.ready.shift()); await step(); } }
 
   update(dt, cam) {
-    if (this.dead) return; this.t += dt; PM.water.set(this.t * 0.02, this.t * 0.013); cam.getWorldPosition(_w); cam.getWorldDirection(_d); const x = _w.x, z = _w.z;
+    if (this.dead) return; this.t += dt; PM.water.set(this.t * 0.02, this.t * 0.013); cam.getWorldPosition(_w); cam.getWorldDirection(_d); const x = _w.x, z = _w.z; if (this.waiting) this.waiting(x, z);
     if (this.ready.length) this.put(...this.ready.shift());
     if (!HOMES[0].near && !(this.again > this.t)) { this.again = this.t + 6; loadHomes().then(() => { this.dirty = true; }, () => {}); }      // (they didn't come the first time: the network)
     if (!(this.next > this.t)) { this.next = this.t + 0.25; if (!(this.wait > this.t)) { let n = this.coming.size; for (const [, i, j] of this.want(x, z, SEE + 6)) { if (n >= 4) break; if (!this.sq.has(K(i, j)) && !this.coming.has(K(i, j))) { this.fetch(i, j); n++; } } }
@@ -138,6 +149,7 @@ export class Park {
     const C = 0.3, seen = (dx, dz, r) => all || dx * fx + dz * fz > C * Math.hypot(dx, dz) - r * 1.1 - 1.5;
     for (const s of this.sq.values()) { const sx = s.x - x, sz = s.z - z; if (Math.hypot(Math.max(0, Math.abs(sx) - HALF), Math.max(0, Math.abs(sz) - HALF)) > SEE + 16 || !seen(sx, sz, 46)) continue;
       for (const h of s.homes) { const dx = h.x - x, dz = h.z - z, d = Math.hypot(dx, dz) - h.r; if (d > SEE || !seen(dx, dz, h.r + 1)) continue; const v = h.lv; h.lv = d < 20 + (v === 0 ? LAG : 0) ? 0 : d < 52 + (v <= 1 ? LAG : 0) ? 1 : 2; ST.homes++;
+        if (d < 62 && LIT(h.id)) this.lights(h, d);
         this.row(h.d, h.lv).list.push(h); if (h.lv === 0 && h.d.glass) this.row(h.d, 3).list.push(h); if (d < 22 && h.num !== '?' && plates.length < 24) plates.push(h); }
       for (const t of s.things) { const dx = t.x - x, dz = t.z - z, q = dx * dx + dz * dz, F = t.F || (t.F = FAR[t.id.replace(/-\d+$/, '')] || [30, SEE]); if (q > F[1] * F[1] || !seen(dx, dz, 3)) continue; const lim = F[0] + (t.far ? 0 : LAG); t.far = q > lim * lim; const L = this.lot(t.id, t.far); if (L) { ST.things++; for (const m of L) m.list.push(t); } } }
     for (const r of this.rows.values()) r.show(); for (const m of this.many.values()) m.show(); this.number(plates);
@@ -145,6 +157,9 @@ export class Park {
   }
   // the clubhouse, the pool, the reception and the rest: fetched once you're in (they're a good way off from Nan's), a bit at a time
   async buildings() { if (this.built) return; await loadBuilds(); const L = []; for (const b of BUILDS) { await step(); if (this.dead) return; const m = ['near', 'far'].map(l => { const m = buildMesh(b, l); m.visible = false; m.traverse(o => { o.userData.live = true; o.userData.park = true; o.raycast = () => {}; }); this.root.add(m); return m; }); L.push({ x: b.x, z: b.z, r: b.r, lv: 1, m }); } this.built = L; this.dirty = true; }
+  // its Christmas lights: a metre of them at a time along the gutter
+  lights(h, d) { const E = eaves(h.d); if (!E) return; if (!h.lit) { const L = [], c = Math.cos(h.ry), s = Math.sin(h.ry), n = Math.round(E[1] - E[0]), k = (E[1] - E[0]) / n; for (let i = 0; i < n; i++) { const lx = E[0] + (i + 0.5) * k; L.push({ x: h.x + lx * c + E[3] * s, z: h.z - lx * s + E[3] * c, y: E[2], c, s, k: 1 }); } h.lit = L; }
+    const q = 'lights' + (h.id & 1) + (d > 24 ? 'f' : ''); let m = this.many.get(q); if (!m) { const g = string(h.id & 1, d > 24); this.own.push(g); this.many.set(q, m = new Many(this.root, g, PM.material(), false)); } for (const t of h.lit) m.list.push(t); }
   row(d, lv) { const k = d.id + lv; let r = this.rows.get(k); if (!r) this.rows.set(k, r = new Row(this.root, lv === 3 ? (n) => glassMesh(d, n) : (n) => { const l = ['near', 'mid', 'far'][lv]; return d[l] ? homesMesh(d, l, n) : null; })); return r; }
   lot(id, far) { const k = id + (far ? '-far' : ''); let L = this.lots && this.lots.get(k); if (L !== undefined) return L; const n = far && things.has(k) ? k : id, P = things.parts(n); if (!this.lots) this.lots = new Map(); L = null; const sw = !far && SWAY[id.replace(/-\d+$/, '')]; if (P) L = P.map(([g, m], i) => { const q = n + ':' + i; if (sw && !m.transparent && !this.many.has(q)) { const h = things.size(n)[1]; g = windWeights(g.clone(), { sway: sw.by, flutter: sw.leaves, base: sw.from, h: Math.max(0.05, h - sw.from) }); this.own.push(g); m = things.swaying(m); } let M = this.many.get(q); if (!M) { this.many.set(q, M = new Many(this.root, g, m)); } return M; }); this.lots.set(k, L); return L; }
   number(L) { const k = L.map(h => h.id).join(); if (k === this.plated) return; this.plated = k; const q = new Quads(); for (const h of L) { const uv = this.let.num[+h.num], p = h.d.plate; if (!uv || !p) continue; _w.set(p.x, p.y, p.z + 0.006).applyMatrix4(h.m); q.add(_w.x, _w.y, _w.z, h.ry, 0.2, 0.145, uv); } this.plates.geometry.dispose(); this.plates.geometry = q.geo(); this.plates.visible = q.i.length > 0; }
@@ -178,7 +193,8 @@ export class Park {
       for (const p of s.posts) turned(p.x, p.z, 0, -p.r, p.r, -p.r, p.r, 1.2, { hard: true }); }
     return out; }
   // (its pictures: the finest ones, once everything's up)
-  async sharpen(renderer, o) { await PM.sharpen(renderer, o); if (this.dead) return; const p = o && o.pace; if (p) await p(); startBuilds(); await this.buildings().catch(e => console.warn('park buildings', e)); }
+  // (a phone waits for the full-size ones till you're out of doors: through the windows they'd look no different, and it's the first minute in that it has least room to spare)
+  async sharpen(renderer, o) { if (PHONE && o && o.indoors) { const out = new Promise(r => { this.waiting = (x, z) => { if (!o.indoors(x, z)) { this.waiting = null; r(); } }; }), a = o.after; o = { ...o, after: Promise.all([a, out]) }; } await PM.sharpen(renderer, o); if (this.dead) return; const p = o && o.pace; if (p) await p(); startBuilds(); await this.buildings().catch(e => console.warn('park buildings', e)); }
   // places to be put down at (the dev panel)
   get places() { return PLACES; }
   homesNear(x, z, r) { const L = []; for (const s of this.sq.values()) for (const h of s.homes) if (Math.hypot(h.x - x, h.z - z) < r) L.push(h); return L; }
