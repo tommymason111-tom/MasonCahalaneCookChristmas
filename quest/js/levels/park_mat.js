@@ -65,9 +65,9 @@ const PICTURE = `
   vec3 pkQ0 = dFdx( - vViewPosition ), pkQ1 = dFdy( - vViewPosition ); vec2 pkS0 = dFdx( pkUv ), pkS1 = dFdy( pkUv );
   if ( ! pkGlass ) {
     float w = vWhat.z - 4.0 * pkMany; vec3 c = vTint;
-    // (a big stretch of grass or road: it wanders a little lighter and darker, and its picture's pulled about so the repeats don't line up; not what's painted on the road)
+    // (a big stretch of grass or road: it wanders a little lighter and darker, and its picture's pulled about so the repeats don't line up; not block paving, whose courses are straight, nor what's painted on the road)
     if ( w > 0.02 ) { vec2 q = vPk.zw; float a = sin( q.x * 0.21 + sin( q.y * 0.17 ) * 2.1 ) * sin( q.y * 0.26 + sin( q.x * 0.13 ) * 1.7 ), b = sin( q.x * 0.93 + q.y * 0.41 + a * 2.2 ) * sin( q.y * 0.81 - q.x * 0.33 );
-      if ( vWhat.x < ${num(LAYERS.paint.index - 0.5)} || vWhat.x > ${num(LAYERS.paint.index + 0.5)} ) pkUv += vec2( a, b ) * 0.22; c *= 1.0 + ( a * 0.62 + b * 0.38 ) * w * vec3( 0.2, 0.145, 0.13 ); }
+      if ( vWhat.x < ${num(LAYERS.paving.index - 0.5)} ) pkUv += vec2( a, b ) * 0.22; c *= 1.0 + ( a * 0.62 + b * 0.38 ) * w * vec3( 0.2, 0.145, 0.13 ); }
     diffuseColor.rgb = c * texture( tC, vec3( pkUv, vWhat.x ) ).rgb;
   } else diffuseColor.rgb = vec3( 1.0 );`;
 const BUMPS = `
@@ -102,7 +102,7 @@ export function material() {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VERT).replace('#include <fog_vertex>', '#include <fog_vertex>\n' + VERT_MAIN);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + FRAG).replace('#include <map_fragment>', PICTURE).replace('#include <normal_fragment_maps>', BUMPS)
       .replace('#include <lights_fragment_begin>', LIGHTS).replace('#include <envmap_fragment>', SHINE); };
-  m.customProgramCacheKey = () => 'park-2'; return m;
+  m.customProgramCacheKey = () => 'park-3'; return m;
 }
 // the glass round a deck: nearly clear, a touch green at its edges, the sky in it at a slant (a shape with position, normal; one drawing for each design, only near you)
 export function glass() {

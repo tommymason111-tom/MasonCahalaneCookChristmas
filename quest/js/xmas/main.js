@@ -206,6 +206,7 @@ player.items = items;
 const physics = createPhysics(room);
 player.setPhysics(physics);
 player.room = room;
+if (room.far) { camera.far = room.far; camera.updateProjectionMatrix(); }      // (Sandy Bay's seen right across)
 
 // every food spot checked first: on a floor or a top you can reach, never under Sandy Bay's raised floor or inside anything (feednan.js)
 lp(61); await breath();
@@ -441,9 +442,10 @@ const touch = useTouch({
     zoom.goal = how === 'in' ? Math.min(ZOOM_MAX, zoom.goal * 1.25) : how === 'out' ? Math.max(1, zoom.goal / 1.25) : zoom.goal > 1.05 ? 1 : ZOOM_MAX; if (zoom.goal < 1.04) zoom.goal = 1; return zoom.goal > 1.05; },
   onSprint: () => { player.sprint = !player.sprint; return player.sprint; },
   onTap: (x, y) => {
-    if (!player.flatMode || G.over || (driving && driving.driving)) return;
+    if (!player.flatMode || G.over) return;
     ndc.set((x / window.innerWidth) * 2 - 1, -(y / window.innerHeight) * 2 + 1);
     raycaster.setFromCamera(ndc, camera);
+    if (driving && driving.driving) { driving.nav.tap(raycaster.ray); return; }      // (sat in a car: its sat nav)
     const ray = raycaster.ray, reach = 3;
     if (mode && mode.onTapRay && mode.onTapRay(ray)) return;      // (Nan's Hangry, lending someone a hand: favours.js)
     let best = null, bd = Infinity;
@@ -788,7 +790,7 @@ await (async () => {
 if (W.dead) throw new Error('called off');
 const clock = new THREE.Clock();
 setAmbience('garden', () => player.head);
-const menuCam = new THREE.PerspectiveCamera(60, 1, 0.05, 120); let menuT = 0, menuSpot = 0;
+const menuCam = new THREE.PerspectiveCamera(60, 1, 0.05, room.far || 120); let menuT = 0, menuSpot = 0;
 // people flung or thrown never go through a wall (or a fence): each body part's move this step is tested against the level's
 // tall boxes (sweep.js), and one that would cross is put back at the wall and bounced off it
 const _sw = {}, _p0 = new THREE.Vector3(), _p1 = new THREE.Vector3();

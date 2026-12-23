@@ -56,5 +56,7 @@ function many(geo, mat, room, coloured) {
   const m = new THREE.InstancedMesh(g, mat, room); m.count = 0; m.userData.homes = true; m.userData.done = (n = m.count) => { m.count = n; m.instanceMatrix.needsUpdate = true; if (coloured) g.attributes.home.needsUpdate = g.attributes.pick.needsUpdate = true; if (n) { m.computeBoundingSphere(); m.computeBoundingBox(); } return m; }; return m;
 }
 export function homesMesh(d, level, room = 1) { const m = many(d[level], material(), room, true); m.name = `park: ${d.id} ${level}`; m.receiveShadow = level !== 'far'; return m; }
+// (anything else that comes in colours: up to four of its own to each one, as a home has: 0xrrggbb numbers)
+export function dyedMesh(geo, room) { const m = many(geo, material(), room, true); m.receiveShadow = true; return m; }
 export function glassMesh(d, room = 1) { if (!d.glass) return null; const m = many(d.glass, glass(), room, false); m.name = `park: ${d.id} glass`; m.renderOrder = 3; m.userData.glass = true; return m; }
 export function putHome(m, i, matrix, c, pick = 0) { m.setMatrixAt(i, matrix); const h = m.geometry.attributes.home; if (h) { h.setXYZW(i, colour(c.walls), colour(c.roof), colour(c.trim), colour(c.door)); m.geometry.attributes.pick.setX(i, pick); } if (i >= m.count) m.count = i + 1; }

@@ -15,7 +15,7 @@ onLeave(() => regrouped.clear());
 export function mergeMaterialGroups(root) {
   let saved = 0;
   root.traverse(o => {
-    if (!(o.isMesh || o.isInstancedMesh) || o.isSkinnedMesh || !Array.isArray(o.material)) return;
+    if (!(o.isMesh || o.isInstancedMesh) || o.isSkinnedMesh || !Array.isArray(o.material) || o.userData.park) return;
     const g = o.geometry; if (!g || !g.groups || g.groups.length < 2 || (g.morphAttributes && Object.keys(g.morphAttributes).length)) return;
     const mats = o.material, uniq = [], slot = new Map();
     for (const gr of g.groups) { const m = mats[gr.materialIndex]; if (!m) return; if (!slot.has(m)) { slot.set(m, uniq.length); uniq.push(m); } }

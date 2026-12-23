@@ -271,6 +271,7 @@ export async function buildSandyBay(scene, sel = {}) {
   skyRig.add(sky);
   const clouds = new THREE.Mesh(new THREE.SphereGeometry(34, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.52), new THREE.MeshBasicMaterial({ map: cloudTex(), side: THREE.BackSide, transparent: true, depthWrite: false, fog: false })); await step();
   clouds.renderOrder = -98; clouds.frustumCulled = false; skyRig.add(clouds);
+  clouds.material.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  gl_Position.z = gl_Position.w * 0.99998;'); };      // (behind everything, however far off: they're see-through, so they're drawn after it)
   sky.onBeforeRender = (r, sc, cam) => { _skyV.setFromMatrixPosition(cam.matrixWorld); if (skyRig.position.distanceToSquared(_skyV) > 1e-6) { skyRig.position.copy(_skyV); skyRig.updateMatrixWorld(true); } };
   // the ground: neat vivid lawn all over her plot (past it, it's the park's own: park.js)
   const groundPiece = (x0, z0, x1, z1) => { const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0); g.rotateX(-Math.PI / 2); g.translate((x0 + x1) / 2, 0, (z0 + z1) / 2); W.geo('lawn', metreUV2(g, 2)); };
@@ -1361,7 +1362,7 @@ export async function buildSandyBay(scene, sel = {}) {
     for (let i = 0; i < n; i++) { const za = ZI0 + i * dz, zb = za + dz, y0 = Y(Math.min(ceilAt(za), ceilAt(zb)));
       k.colliders.push({ min: new V(XC1, y0, za), max: new V(XI1, Y(VAULT) + 0.3, zb) }); } }
   dressSigns(k); await step();      // (the notices' pins and tape, the signs' boards)
-  const room = await k.finish({
+  const room = await k.finish({ far: 1100,
     name: 'Sandy Bay',
     sky: 0xd8e4f0, ground: 0x6a8a5a, hemiI: 1.45, sun: 0xffdcb0, sunI: 2.4, sunPos: [-6, 4.2, 9], ambient: 0.42,
     start: { x: (FD.x0 + FD.x1) / 2, z: HZ1 + 0.75, yaw: 0 },      // on the decking outside the front door, facing in (the corridor, the kitchen beyond)
@@ -1393,7 +1394,7 @@ export async function buildSandyBay(scene, sel = {}) {
   await step();
   sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3;
   scene.traverse(o => { if (o.isMesh && o !== sky && o !== clouds) { const bigFlat = o.userData.bag && /^(lawn|tarmac|paving|slab|turf|sand|pool|coping|carpet|vinyl|tng|marble|rugL|herring|plank|bfloor|rugS)/.test(o.userData.bag); o.castShadow = !o.material.transparent && !o.isInstancedMesh && !bigFlat; o.receiveShadow = true; } });
-  scene.fog = new THREE.Fog(0xd6dee8, 45, 118);
+  scene.fog = new THREE.Fog(0xd6dee8, 110, 900);      // (a clear day: you can see right over the park; only the last of it goes into the haze)
   { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: sunGlowTex(), color: 0xfff0d8, transparent: true, depthWrite: false, fog: false }));
     sp.position.copy(SUN_DIR).multiplyScalar(28); sp.scale.setScalar(9); sp.renderOrder = -97; sp.frustumCulled = false; skyRig.add(sp);
     room.skyRefs = { sky, sunSprite: sp, clouds }; }
