@@ -17,6 +17,7 @@ import * as THREE from 'three';
 import { canAstc } from '../famtex.js';
 import { careful } from './blackbox.js';
 import { SMALL_DEVICE } from '../letgo.js';
+import { fetch } from '../line.js';      // (each in its turn)
 
 const TAU = Math.PI * 2, { sin, cos, abs, min, max, hypot, atan2, exp, sqrt, acos, random } = Math;
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x, mix = (a, b, k) => a + (b - a) * k;

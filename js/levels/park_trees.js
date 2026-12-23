@@ -15,6 +15,7 @@
 // The shapes, the leaves and the far pictures are made by tools/park/trees_*.py, .mjs and .cjs (assets/park/trees.tex, trees.web).
 import * as THREE from 'three';
 import { SUN, LIGHTS as SUNLIT, shade } from './outsun.js';
+import { fetch } from '../line.js';      // (each in its turn)
 import { canAstc } from '../famtex.js';
 import { PHONE, antialias } from '../quality.js';
 import { WIND } from '../wind.js';

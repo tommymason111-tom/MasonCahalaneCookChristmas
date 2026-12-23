@@ -11,6 +11,7 @@
 //   shade                the long shadows: how high up the shade comes over every spot of the park, worked out beforehand with the map (tools/parkmap/shade.py).
 //                        shade.pars / shade.dot go in a material's own code; shade.uniforms with its others; shade.load() fetches it
 import * as THREE from 'three';
+import { fetch } from '../line.js';      // (each in its turn)
 
 export const SUN = new THREE.Vector3(0.56, 0.41, -0.80).normalize();      // (south-east over the estuary, a bit over a quarter of the way up)
 const v3 = (a) => `vec3( ${a.map(v => v.toFixed(4)).join(', ')} )`, f = (v) => v.toFixed(4);

@@ -21,6 +21,7 @@ const _dp = new THREE.Vector3(), _dv1 = new THREE.Vector3(), _dv2 = new THREE.Ve
 const pivotM = (p, q) => _hm3.makeTranslation(p.x, p.y, p.z).multiply(_pmR.makeRotationFromQuaternion(q)).multiply(_pmT.makeTranslation(-p.x, -p.y, -p.z));
 import * as CANNON from 'cannon-es';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { fetch } from './line.js';      // (each in its turn)
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 // (the family scans are shipped compressed: meshopt, quantized ints. Every attribute is turned back into plain floats before the skinning works on it)
 export function toFloat(geo) { for (const k of Object.keys(geo.attributes)) { const a = geo.attributes[k]; if (a.array instanceof Float32Array && !a.normalized && !a.isInterleavedBufferAttribute) continue;
@@ -93,7 +94,7 @@ const MODELS = new Map();
 export const FLOOR = { at: null, up: 0.02 };
 const loadGLB = async (url) => { let err;
   for (let i = 0; i < 4; i++) {
-    try { const ld = new GLTFLoader(); ld.setMeshoptDecoder(MeshoptDecoder); const g = await ld.loadAsync(url); g.parser = null; return g; }      // (the loader keeps the whole download and its pieces too: only the model's needed)
+    try { const ld = new GLTFLoader(); ld.setMeshoptDecoder(MeshoptDecoder); const r = await fetch(url); if (!r.ok) throw new Error(url + ' ' + r.status); const g = await ld.parseAsync(await r.arrayBuffer(), url.replace(/[^/]*$/, '')); g.parser = null; return g; }      // (the loader keeps the whole download and its pieces too: only the model's needed)
     catch (e) { err = e; await new Promise(r => setTimeout(r, 600 * (i + 1))); }
   }
   throw err; };

@@ -32,6 +32,7 @@ import { Gate, gateSolids } from './park_gate.js';
 import { ParkGates, parkGatesSolids, gatesLamp } from './park_gate2.js';
 import { ParkLamps } from './park_lamps.js';
 import { ParkTrees, startTrees } from './park_trees.js';
+import { fetch } from '../line.js';      // (each in its turn)
 
 const CELL = MAP.cell, HALF = CELL / 2, GR = MAP.gr, NG = Math.round(CELL / GR) + 1, SEE = 100, LAG = 3, UP = CELL + 1;
 const K = (i, j) => (i + 500) * 1000 + j + 500, ALL = new Set(MAP.all.map(k => K(...k.split(',').map(Number))));
