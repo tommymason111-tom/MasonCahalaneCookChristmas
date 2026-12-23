@@ -71,8 +71,8 @@ const corner = (D, r) => (x, z) => {
   return (wx(1) || wx(-1)) && (wz(1) || wz(-1)); };
 const hugging = (D, r = 0.32) => (x, z) => { for (let a = 0; a < TAU; a += 0.6) { const i = D.map.idx(x + Math.cos(a) * r, z + Math.sin(a) * r); if (i >= 0 && !D.map.isFloor(i)) return true; } return false; };
 
+grandadPhoto();      // (asked for as soon as this file's here: it has to have come by the time its frame's drawn, or the frame just says 'Grandad')
 export function buildMore1(D, run) {
-  grandadPhoto();      // (asked for now, there by the time its frame's drawn)
   const A = anchors(D);
   const P = (id, name, list, w, d, h, o, model) => run(id, name, () => { const s = spot(D, list, w, d, h, o); if (!s) return 'no clear surface for it'; const b = D.builder(); const r = model(b, s); if (r && r.obj) { obj(D, b, s.x, s.y, s.z, s.ry); } else put(D, b, s.x, s.y, s.z, s.ry); if (r && r.after) r.after(s); return true; });
   const lounge = [A.ct, A.lounge && [...A.lounge, 2.4]], side = [A.lounge && [...A.lounge, 2.6], A.ct, A.kc];
