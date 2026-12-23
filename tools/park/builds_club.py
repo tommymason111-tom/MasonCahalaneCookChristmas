@@ -5,7 +5,7 @@ import clubspec as cs
 CLEAR = 10      # (glass you can see through, near: a shape of its own; from far off it's dark, like any window)
 ZC, CO = cs.ZC, cs.ORIGIN; PO = (48.48, -.71)      # (the middle of the pool)
 RAW = dict(paving='968e85', lawn='65873b', hedge='3b5c24', timber='886e55', tiles='ababab', brick='cecdcc', deck='c4c4c4', kerb='c3bdb2'); tone = lambda lay, h, k=1.0: tuple(min(4, a * k / b) for a, b in zip(lin(h), lin(RAW[lay])))      # (the tint that makes a surface this colour, on the whole)
-more = lambda c, k: tuple(min(4, v * k) for v in c); WOOD, DOORW, PALEW = lin('4f3d36'), lin('553832'), lin('8b766a'); SKYB = lin('3fb0e6'); SKYW = (.12, .5, .6); CREAMW = lin('f0dfc0'); SLT = tone('tiles', '868a8e'); CAPS = lin('d6cbb4'); REDB = tone('brick', 'ad705a'); PAVE = tone('paving', 'd09970'); MAT = lin('52b457'); BENCHW, BENCHT = lin('b9783f'), tone('deck', '927c6b'); WHT = lin('eceeed')
+more = lambda c, k: tuple(min(4, v * k) for v in c); WOOD, DOORW, PALEW = lin('4f3d36'), lin('553832'), lin('8b766a'); SKYB = lin('3fb0e6'); SKYW = (.12, .5, .6); CREAMW = lin('f0dfc0'); SLT = tone('tiles', '8e8b88'); CAPS = lin('d6cbb4'); REDB = tone('brick', 'ad705a'); PAVE = tone('paving', 'c18f6f'); MAT = lin('52b457'); BENCHW, BENCHT = lin('b9783f'), tone('deck', '7f6957'); WHT = lin('eceeed')
 Ef = lambda S, x, zs: Face(S, v3(x, 0, zs), v3(0, 0, -1)); Wf = lambda S, x, zn: Face(S, v3(x, 0, zn), v3(0, 0, 1)); Sf = lambda S, z, xw: Face(S, v3(xw, 0, z), v3(1, 0, 0)); Nf = lambda S, z, xe: Face(S, v3(xe, 0, z), v3(-1, 0, 0))      # (faces that look east, west, south, north, and where each starts)
 _bar = bar
 def bar(S, a, b, r, lay='plain', *q, **k):      # (a stick of wood: its grain runs along it)
@@ -121,7 +121,7 @@ def cafe(b, x, z, ry=0.0, chairs=4):
         for s in (-1, 1): bar(S, F.p(s * .25, 0, -.26), F.p(s * .25, .64, -.22), .012, 'plain', FR, n=4); bar(S, F.p(s * .25, 0, .3), F.p(s * .25, .64, .2), .012, 'plain', FR, n=4); bar(S, F.p(s * .25, .64, -.24), F.p(s * .25, .64, .26), .015, 'plain', FR, n=4); bar(S, F.p(s * .24, .42, .22), F.p(s * .24, .94, .325), .012, 'plain', FR, n=4)
 def sunbed(b, x, z, ry, up=.55):
     """a black woven lounger with a grey cushion, its back up a bit. Its foot points along +z turned by ry"""
-    S = b.S; F = Face(S, v3(x, 0, z), v3(math.cos(ry), 0, -math.sin(ry))); W_, C_ = lin('54595a'), lin('75857d'); P = F.p; b.solid(x, z, .7, 2.0, .75, ry); f0 = -.28; L = .78; a = up; tip = (.36 + math.sin(a) * L, f0 - math.cos(a) * L)
+    S = b.S; F = Face(S, v3(x, 0, z), v3(math.cos(ry), 0, -math.sin(ry))); W_, C_ = lin('54595a'), lin('67776f'); P = F.p; b.solid(x, z, .7, 2.0, .75, ry); f0 = -.28; L = .78; a = up; tip = (.36 + math.sin(a) * L, f0 - math.cos(a) * L)
     F.box(-.34, .34, .2 if not S.far else .05, .34, f0 - .02, 1.0, 'deck' if not S.far else 'plain', W_, faces='flrt'); F.box(-.3, .3, .34, .43, f0, .97, 'render', C_, faces='flrt' if not S.far else 'flrt')
     for u0, u1, k0, k1, t in ((-.34, .34, -.03, .0, W_), (-.3, .3, 0, .085, C_)):
         n = (math.cos(a), math.sin(a)); g = lambda s, k: ((.36 if s == 0 else tip[0]) + n[0] * k, (f0 if s == 0 else tip[1]) + n[1] * k); q = lambda u, s, k: P(u, *g(s, k)); nn = nrm(UP * n[0] + F.n * n[1]); S.poly([q(u0, 0, k1), q(u1, 0, k1), q(u1, 1, k1), q(u0, 1, k1)], 'render', [(0, 0), (.4, 0), (.4, .5), (0, .5)], t, n=nn)
@@ -367,7 +367,7 @@ def pool(far):
     from shapely.geometry import Polygon, LineString
     HX, HZ = 7.2, 12.32; b = Build('pool', far, [], CO, RY); S = b.S; WL, DP = -.1, 1.3; X, Z = PO; hole = [(X - HX, Z + HZ), (X + HX, Z + HZ), (X + HX, Z - HZ), (X - HX, Z - HZ)]; ST = tone('kerb', 'fbf9f4', 1.15); k, o = .5, .045
     TURF = Polygon(MATTING).difference(Polygon([(X - HX - k, Z + HZ + k), (X + HX + k, Z + HZ + k), (X + HX + k, Z - HZ - k), (X - HX - k, Z - HZ - k)]))
-    TM = (.155, .425, .1); [S.flat(list(q.exterior.coords)[:-1], .012, 'render', TM) for q in constrained_delaunay_triangles(Polygon(MATTING).buffer(.09, join_style=2).difference(Polygon([(X - HX - k, Z + HZ + k), (X + HX + k, Z + HZ + k), (X + HX + k, Z - HZ - k), (X - HX - k, Z - HZ - k)]))).geoms]
+    TM = (.17, .41, .078); [S.flat(list(q.exterior.coords)[:-1], .012, 'render', TM) for q in constrained_delaunay_triangles(Polygon(MATTING).buffer(.09, join_style=2).difference(Polygon([(X - HX - k, Z + HZ + k), (X + HX + k, Z + HZ + k), (X + HX + k, Z - HZ - k), (X - HX - k, Z - HZ - k)]))).geoms]
     if not far:
         for i, u in enumerate(np.arange(24, 62.5, 2.0)):      # (the joins)
             for g in getattr(TURF.intersection(LineString([(u, -40), (u, 40)])), 'geoms', [TURF.intersection(LineString([(u, -40), (u, 40)]))]):
