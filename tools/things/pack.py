@@ -9,11 +9,15 @@ import numpy as np
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); WORK = os.environ.get('THINGS_WORK') or os.path.join(HERE, 'work'); OUT = os.path.normpath(os.path.join(HERE, '../../assets/things'))
 SETS = json.load(open(os.path.join(HERE, 'sets.json')))      # (which things go in which file; anything that's in neither house's list goes in 'both')
+for f in sorted(os.listdir(HERE)):      # (and each lot's own list beside it: sets_<lot>.json)
+    if f.startswith('sets_') and f.endswith('.json'):
+        for k, l in json.load(open(os.path.join(HERE, f))).items(): SETS[k] = SETS.get(k, []) + [i for i in l if i not in SETS.get(k, [])]
+QUICK = os.environ.get('QUICK')      # (QUICK=1: only the computers' pictures, in a hurry, to have a look in the game: never commit those)
 
 
 def pack_squares(items):
     """squares (their sizes powers of two and halves between) into the smallest page they fit (2048 across, or 4096 if there are a lot): biggest first, each on a grid of its own size"""
-    for W, H in [(2048, h) for h in (256, 512, 1024, 1536, 2048, 3072)] + [(4096, h) for h in (2048, 2560, 3072, 4096)]:
+    for W, H in [(2048, h) for h in (256, 512, 1024, 1536, 2048, 3072)] + [(4096, h) for h in (2048, 2560, 3072, 3584, 4096, 4608, 5120)]:
         u = 64; G = np.zeros((H // u, W // u), bool); at = {}
         for i, s in sorted(items, key=lambda t: (-t[1], t[0])):
             n = s // u if s % u == 0 else s // u + 1; st = max(1, {6: 2, 3: 1}.get(n, n)); done = False
@@ -51,8 +55,12 @@ def main():
             x, y = at[i]; s = M[i]['tex']; C.paste(Image.open(os.path.join(src, i + '_c.png')), (x, y)); N.paste(Image.open(os.path.join(src, i + '_n.png')), (x, y)); v = D[i]['v']; uv = (np.clip(v[:, 6:8], 0, 1) * s + (x, y)) / (W, H)
             things[i] = dict(size=M[i]['size'], s=shape(v, D[i]['i'], uv)); 
             if 'gv' in D[i]: things[i]['g'] = shape(D[i]['gv'], D[i]['gi'], col=True)
-        new = os.path.join(WORK, 'new-' + S); os.makedirs(new, exist_ok=True)      # (made to one side, and all swapped in together: the shapes never go with another pack's pictures)
-        n1 = write(os.path.join(new, S + '.geo.tex'), dict(w=W, h=H, things=things), blobs); C.save(os.path.join(new, S + '_c.webp'), quality=94, method=6); N.save(os.path.join(new, S + '_n.webp'), quality=95, method=6); C.save(os.path.join(WORK, S + '_c.png')); N.save(os.path.join(WORK, S + '_n.png'))
+        new = os.path.join(WORK, 'new-' + S + ('-%d' % os.getpid() if QUICK else '')); os.makedirs(new, exist_ok=True)      # (made to one side, and all swapped in together: the shapes never go with another pack's pictures)
+        n1 = write(os.path.join(new, S + '.geo.tex'), dict(w=W, h=H, things=things), blobs); C.save(os.path.join(new, S + '_c.webp'), quality=94, method=0 if QUICK else 6); N.save(os.path.join(new, S + '_n.webp'), quality=95, method=0 if QUICK else 6)
+        if QUICK:
+            for f in ('.geo.tex', '_c.webp', '_n.webp'): shutil.move(os.path.join(new, S + f), os.path.join(OUT, S + f))
+            print(S, len(L), 'things', f'{W}x{H}', 'QUICK: computers only', flush=True); continue
+        C.save(os.path.join(WORK, S + '_c.png')); N.save(os.path.join(WORK, S + '_n.png'))
         r = subprocess.run([os.environ.get('ASTC', sys.executable), os.path.join(HERE, 'astc.py'), os.path.join(WORK, S), os.path.join(new, S), str(1024 * (512 if S == 'cars' else 1024))], capture_output=True, text=True)
         if r.returncode: print(S, 'FAILED, left as it was: no phone pictures:', r.stderr[-300:], flush=True); continue
         for f in ('.geo.tex', '.lo.tex', '.hi.tex', '_c.webp', '_n.webp'): shutil.move(os.path.join(new, S + f), os.path.join(OUT, S + f))
