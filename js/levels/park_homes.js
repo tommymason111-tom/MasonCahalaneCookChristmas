@@ -28,18 +28,18 @@ export const homeById = Object.fromEntries(HOMES.map(d => [d.id, d]));
 
 // (walls, roof, windows and gutters' trim, front door. As they come from the makers: whites and creams mostly, then the greens and greys)
 export const COLOURS = [      // (as they are in the photo from the air: nearly all white, their roofs a warm grey-brown, frames white or dark grey)
-  { name: 'white', walls: 0xf7f8f9, roof: 0x9a877a, trim: 0xf6f6f3, door: 0x2b2e32 },
-  { name: 'white and anthracite', walls: 0xf3f4f5, roof: 0x8d7c71, trim: 0x33373b, door: 0x33373b },
-  { name: 'cream and anthracite', walls: 0xf1ebdd, roof: 0xa39084, trim: 0x33373b, door: 0x33373b },
-  { name: 'white, white door', walls: 0xf7f8f9, roof: 0x7f7069, trim: 0xf6f6f3, door: 0xf0efe9 },
-  { name: 'pale grey and anthracite', walls: 0xe0e3e5, roof: 0x6f6662, trim: 0x33373b, door: 0x33373b },
-  { name: 'ivory', walls: 0xf4f0e6, roof: 0x958379, trim: 0xf6f6f3, door: 0x6b3a2a },
-  { name: 'white, blue door', walls: 0xf7f8f9, roof: 0x897970, trim: 0xf6f6f3, door: 0x2f4a66 },
-  { name: 'white, brown roof', walls: 0xf3f4f5, roof: 0xa39084, trim: 0xf6f6f3, door: 0x33373b },
-  { name: 'dove', walls: 0xd6d9da, roof: 0x8d7c71, trim: 0xf6f6f3, door: 0x34414a },
-  { name: 'white, red door', walls: 0xf7f8f9, roof: 0x9a877a, trim: 0xf6f6f3, door: 0x7a2326 },
-  { name: 'white, grey door', walls: 0xf3f4f5, roof: 0x958379, trim: 0xf6f6f3, door: 0x6b7075 },
-  { name: 'white, dark roof', walls: 0xf7f8f9, roof: 0x6f6662, trim: 0x33373b, door: 0x33373b },
+  { name: 'white', walls: 0xf7f8f9, roof: 0xbbaca3, trim: 0xf6f6f3, door: 0x2b2e32 },
+  { name: 'white and anthracite', walls: 0xf3f4f5, roof: 0xab9e96, trim: 0x33373b, door: 0x33373b },
+  { name: 'cream and anthracite', walls: 0xf1ebdd, roof: 0xc7b8af, trim: 0x33373b, door: 0x33373b },
+  { name: 'white, white door', walls: 0xf7f8f9, roof: 0x9b908a, trim: 0xf6f6f3, door: 0xf0efe9 },
+  { name: 'pale grey and anthracite', walls: 0xe0e3e5, roof: 0x89827f, trim: 0x33373b, door: 0x33373b },
+  { name: 'ivory', walls: 0xf4f0e6, roof: 0xb5a8a0, trim: 0xf6f6f3, door: 0x6b3a2a },
+  { name: 'white, blue door', walls: 0xf7f8f9, roof: 0xa79b94, trim: 0xf6f6f3, door: 0x2f4a66 },
+  { name: 'white, brown roof', walls: 0xf3f4f5, roof: 0xc7b8af, trim: 0xf6f6f3, door: 0x33373b },
+  { name: 'dove', walls: 0xd6d9da, roof: 0xab9e96, trim: 0xf6f6f3, door: 0x34414a },
+  { name: 'white, red door', walls: 0xf7f8f9, roof: 0xbbaca3, trim: 0xf6f6f3, door: 0x7a2326 },
+  { name: 'white, grey door', walls: 0xf3f4f5, roof: 0xb5a8a0, trim: 0xf6f6f3, door: 0x6b7075 },
+  { name: 'white, dark roof', walls: 0xf7f8f9, roof: 0x89827f, trim: 0x33373b, door: 0x33373b },
 ];
 
 let fetched = null, IN = null;

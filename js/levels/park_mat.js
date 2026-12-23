@@ -61,7 +61,7 @@ const FRAG = `
 uniform mediump sampler2DArray tC, tN; uniform mediump sampler2D tW; varying vec4 vPk; varying vec3 vTint; flat varying vec3 vWhat; varying vec3 vWear; flat varying float vWorn;
 // the sky over the park as the windows and anything shiny show it: the same colours as the real one, some cloud, and the homes and hedges over the road
 vec3 pkSky( vec3 r ) { float y = r.y; vec3 c = mix( vec3( 0.737, 0.783, 0.838 ), vec3( 0.397, 0.552, 0.776 ), smoothstep( 0.0, 0.2, y ) ); c = mix( c, vec3( 0.159, 0.347, 0.686 ), smoothstep( 0.15, 0.85, y ) );
-  float k = sin( r.x * 5.3 + sin( r.z * 4.1 + r.y * 6.0 ) * 1.6 ) * sin( r.z * 6.1 + r.y * 9.0 + sin( r.x * 3.2 ) * 1.3 ); return mix( c, vec3( 0.95 ), smoothstep( 0.05, 0.75, k ) * 0.7 * smoothstep( 0.02, 0.25, y ) ); }
+  float k = sin( r.x * 5.3 + sin( r.z * 4.1 + r.y * 6.0 ) * 1.6 ) * sin( r.z * 6.1 + r.y * 9.0 + sin( r.x * 3.2 ) * 1.3 ); return 1.6 * mix( c, vec3( 0.95 ), smoothstep( 0.05, 0.75, k ) * 0.7 * smoothstep( 0.02, 0.25, y ) ); }
 vec3 pkStreet( vec3 r ) { float a = r.x / ( abs( r.x ) + abs( r.z ) + 1e-4 ) * 3.0, f = abs( fract( a ) - 0.5 ) * 2.0, h = mix( 0.035, 0.15, smoothstep( 0.16, 0.42, f ) ), e = 0.012; vec3 c = pkSky( r );
   vec3 g = mix( vec3( 0.42, 0.42, 0.4 ), vec3( 0.075, 0.08, 0.09 ), smoothstep( 0.082, 0.09, r.y ) ); g = mix( vec3( 0.06, 0.12, 0.035 ), g, smoothstep( 0.02, 0.03, r.y ) ); g = mix( vec3( 0.12, 0.125, 0.12 ), g, smoothstep( - 0.12, - 0.1, r.y ) );
   return mix( g, c, smoothstep( h - e, h + e, r.y ) ); }`;
