@@ -39,6 +39,7 @@ def main():
     os.makedirs(OUT, exist_ok=True); src = os.path.join(WORK, 'out'); ids = sorted(f[:-4] for f in os.listdir(src) if f.endswith('.npz')); where = {i: s for s, l in SETS.items() for i in l}; total = 0
     for S in [s for s in os.environ.get('ONLY', 'both sandybay tewkes cars').split()]:
         L = [i for i in ids if where.get(i, 'both') == S and i not in SETS.get('skip', [])]
+        L = [i for i in L if 'v' in np.load(os.path.join(src, i + '.npz')).files]      # (a shared picture, like the plants' leaves, has no shape of its own)
         if not L: continue
         D = {i: np.load(os.path.join(src, i + '.npz')) for i in L}; M = {i: json.loads(str(D[i]['meta'])) for i in L}
         own = lambda i: M[i].get('pic') or i; P2 = lambda i: M[i].get('pic2'); PX = {}      # (whose picture each wears: its own; or one that several share, like all the plants' sheet of leaves ('pic'); or its own and a shared one ('pic2': more of it, v2 and i2))

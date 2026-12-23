@@ -37,28 +37,28 @@
     "./js/levels/park_homes.js": "./js/levels/park_homes.js?v=0ece981cad",
     "./js/levels/park_mat.js": "./js/levels/park_mat.js?v=f6a0ed7155",
     "./js/levels/parkmap.js": "./js/levels/parkmap.js?v=bb04c72da4",
-    "./js/levels/sandybay.js": "./js/levels/sandybay.js?v=08baea311f",
+    "./js/levels/sandybay.js": "./js/levels/sandybay.js?v=08380661be",
     "./js/levels/sandybay_cars.js": "./js/levels/sandybay_cars.js?v=beca222fb3",
     "./js/levels/sandybay_estate.js": "./js/levels/sandybay_estate.js?v=445bb6534e",
     "./js/levels/sandybay_furn.js": "./js/levels/sandybay_furn.js?v=d417a0691b",
     "./js/levels/sandybay_garden.js": "./js/levels/sandybay_garden.js?v=b1ea386d84",
     "./js/levels/sandybay_props.js": "./js/levels/sandybay_props.js?v=a0dc5772e1",
     "./js/levels/sandybay_resort.js": "./js/levels/sandybay_resort.js?v=e8a7b8e132",
-    "./js/levels/sandybay_rooms.js": "./js/levels/sandybay_rooms.js?v=7d34fdc191",
-    "./js/levels/sandybay_rooms2.js": "./js/levels/sandybay_rooms2.js?v=cf8f7f5254",
-    "./js/levels/sandybay_shelf.js": "./js/levels/sandybay_shelf.js?v=8b98474e00",
+    "./js/levels/sandybay_rooms.js": "./js/levels/sandybay_rooms.js?v=1a48fc9857",
+    "./js/levels/sandybay_rooms2.js": "./js/levels/sandybay_rooms2.js?v=679a286fb6",
+    "./js/levels/sandybay_shelf.js": "./js/levels/sandybay_shelf.js?v=22372cd6a9",
     "./js/levels/sandybay_tex.js": "./js/levels/sandybay_tex.js?v=76d83420c6",
     "./js/levels/stand.js": "./js/levels/stand.js?v=55448e3438",
-    "./js/levels/tewkes.js": "./js/levels/tewkes.js?v=49f3dafec9",
+    "./js/levels/tewkes.js": "./js/levels/tewkes.js?v=312f975993",
     "./js/levels/tewkes_bung.js": "./js/levels/tewkes_bung.js?v=5fb218cdbc",
     "./js/levels/tewkes_furn.js": "./js/levels/tewkes_furn.js?v=994b0dc919",
     "./js/levels/tewkes_garden.js": "./js/levels/tewkes_garden.js?v=b25abf5f7e",
     "./js/levels/tewkes_house.js": "./js/levels/tewkes_house.js?v=da0c349578",
-    "./js/levels/tewkes_larder.js": "./js/levels/tewkes_larder.js?v=aa33cafba0",
+    "./js/levels/tewkes_larder.js": "./js/levels/tewkes_larder.js?v=57e09d26aa",
     "./js/levels/tewkes_open.js": "./js/levels/tewkes_open.js?v=1dce546c5c",
     "./js/levels/tewkes_plan.js": "./js/levels/tewkes_plan.js?v=881f81f6e4",
     "./js/levels/tewkes_props.js": "./js/levels/tewkes_props.js?v=b4422c5f34",
-    "./js/levels/tewkes_rooms.js": "./js/levels/tewkes_rooms.js?v=719c662e3f",
+    "./js/levels/tewkes_rooms.js": "./js/levels/tewkes_rooms.js?v=8d2212459e",
     "./js/levels/tewkes_street.js": "./js/levels/tewkes_street.js?v=09b3f1f840",
     "./js/levels/tewkes_tex.js": "./js/levels/tewkes_tex.js?v=a2e65d8938",
     "./js/levels/wearing.js": "./js/levels/wearing.js?v=08d97d8abb",
@@ -131,7 +131,7 @@
     "./js/xmas/life.js": "./js/xmas/life.js?v=6df3555bd3",
     "./js/xmas/loose.js": "./js/xmas/loose.js?v=5b70567e20",
     "./js/xmas/main.js": "./js/xmas/main.js?v=5d6788cb56",
-    "./js/xmas/menu.js": "./js/xmas/menu.js?v=4746d9e394",
+    "./js/xmas/menu.js": "./js/xmas/menu.js?v=3394c89f92",
     "./js/xmas/nanglow.js": "./js/xmas/nanglow.js?v=ad07a6f51a",
     "./js/xmas/procbinds.js": "./js/xmas/procbinds.js?v=3e0a659b5b",
     "./js/xmas/reach.js": "./js/xmas/reach.js?v=4577d5f2ff",
@@ -190,7 +190,7 @@
   <script>
     // Always run the newest version: if this page is an old cached copy, reload it once (the import map loads every
     // script with the version on it, so old and new files can never get mixed up on a phone). Like Ronnie Simulator.
-    window.GAME_BUILD = '2.61.0';
+    window.GAME_BUILD = '2.62.0';
     (() => { try { fetch('./version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
       if (!j || !j.v || j.v === window.GAME_BUILD) return; const k = 'xm_reload_' + j.v; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1');
       const u = new URL(location.href); u.searchParams.set('v', j.v); location.replace(u.toString()); }).catch(() => {}); } catch (e) {} })();
@@ -917,7 +917,7 @@
       <div class="nav"><button class="big green" id="play-flat">▶ Play on this screen</button><button class="big" id="enter-vr" hidden>🥽 Play in VR</button></div>
       <div class="howto"><div><b>📱 Phone</b>Joystick to walk, drag to look. Tap food to pick it up, tap people to nudge them.</div><div><b>⌨️ Computer</b>WASD to walk, drag to look. E to eat, F to throw, Shift to sprint.</div></div></div></section>
   </div>
-  <script type="module" src="./js/xmas/menu.js?v=4746d9e394"></script>
+  <script type="module" src="./js/xmas/menu.js?v=3394c89f92"></script>
   <script type="module" src="./js/xmas/main.js?v=5d6788cb56"></script>
 </body>
 </html>

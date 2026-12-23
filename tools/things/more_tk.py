@@ -78,12 +78,18 @@ def carton(name, w, h, d, front, side, at=(0, 0, 0), yaw=0, top=None, tip=0):
     a, b = w / 2, d / 2; f2 = [front, side, top or side] + ([side])
     V = [(-a, -b, 0), (a, -b, 0), (a, b, 0), (-a, b, 0), (-a, -b, h), (a, -b, h), (a, b, h), (-a, b, h)]; F = [(0, 1, 5, 4), (1, 2, 6, 5), (3, 0, 4, 7), (4, 5, 6, 7)]; q = [(0, 0), (1, 0), (1, 1), (0, 1)]
     o = same(mesh(name, V, F, f2[:3], None, q * 4)); o.data.polygons.foreach_set('material_index', [0, 1, 1, 2]); return put([o], at, yaw, tip)
+def _round(U, span, e, hw, hd):
+    """round a box with rounded corners (hw x hd half across and deep), U 0..1 going `span` of the way round with its middle at the front: evenly by length, so a label isn't stretched"""
+    q = np.logspace(-9, math.log10(math.pi / 4), 400); t = np.unique(np.concatenate([c + k * q for c in (-math.pi, -math.pi / 2, 0, math.pi / 2, math.pi) for k in (-1, 1)])); t = t[(t >= -span / 2) & (t <= span / 2)]
+    X = np.sign(np.sin(t)) * np.abs(np.sin(t)) ** e; Y = -np.sign(np.cos(t)) * np.abs(np.cos(t)) ** e; d = np.r_[0, np.cumsum(np.hypot(np.diff(X * hw), np.diff(Y * hd)))]; d /= d[-1]
+    return np.interp(U, d, X), np.interp(U, d, Y)
+
 def bag(name, w, h, d, front, side, at=(0, 0, 0), yaw=0, top=0.35, slump=0.004, seed=1):
     """a paper bag of flour or sugar, or a soft packet: full at the bottom, folded in at the top"""
     def fn(U, V):
-        a = (U - 0.5) * 1.5 * math.pi; e = 0.36; cx, cy = np.sign(np.sin(a)) * np.abs(np.sin(a)) ** e, -np.sign(np.cos(a)) * np.abs(np.cos(a)) ** e; k = np.interp(V, [0, 0.06, 0.6, 0.82, 1], [0.95, 1.0, 1.0, 0.9, top]); x, y, z = cx * w / 2 * np.interp(V, [0, 0.8, 1], [1, 1, 0.94]), cy * d / 2 * k, V * h
-        P = np.stack([x, y, z], -1).reshape(-1, 3); n = noise(P, 0.05, seed, 3).reshape(U.shape) * slump; return x + n * 0.3, y - n * np.sign(np.cos(a)), z
-    o = grid(name, fn, 60, 40, [front], lo=(8, 4), smooth=70); return put([o], at, yaw)
+        cx, cy = _round(U, 1.5 * math.pi, 0.36, w / 2, d / 2); k = np.interp(V, [0, 0.06, 0.6, 0.82, 1], [0.95, 1.0, 1.0, 0.9, top]); x, y, z = cx * w / 2 * np.interp(V, [0, 0.8, 1], [1, 1, 0.94]), cy * d / 2 * k, V * h
+        P = np.stack([x, y, z], -1).reshape(-1, 3); n = noise(P, 0.05, seed, 3).reshape(U.shape) * slump; return x + n * 0.3, y + n * np.sign(cy), z
+    o = grid(name, fn, 60, 40, [front], lo=(10, 4), smooth=70); return put([o], at, yaw)
 def cap(name, r, h, m, at, lo=8): b = min(0.0015, h / 4); return turn(name, [(r - b * 0.4, 0), (r, b * 0.5), (r * 0.985, h - b), (r * 0.985 - b, h), (0, h)], m, 48, lo, 360, at, loprof=[(r, 0), (r * 0.98, h), (0, h)])
 
 
@@ -186,7 +192,7 @@ def pudding():
     P = mat('pud', make=pud); b = ball('pud', 0.08, P, (0, 0, 0.066), (1, 1, 0.80), sub=5, lo=2); puff(b, lambda p, n: noise(p, 0.02, 2) * 0.0016); low(b, shade(lathe('pudl', [(0.050, 0.010), (0.074, 0.036), (0.0805, 0.066), (0.069, 0.100), (0.040, 0.122), (0, 0.130)], P, 18, None), 180))
     ICE = mat('ice', make=lambda n: dict(col=n.ramp(n.noise(0.02, 2), [(0.3, '#f3ece0'), (0.7, '#fffdf8')]), gloss=0.7))
     def ice(U, V):
-        a = U * TAU; run = 0.62 + 0.20 * np.sin(a * 3 + 0.6) + 0.13 * np.sin(a * 7 + 2) + 0.08 * np.sin(a * 4 + 1); t = V * run * 1.32; r = 0.0815 + 0.0035 * (1 - V ** 6) + 0.002 * (V > 0.75) * np.sin((V - 0.75) * 4 * math.pi); return np.sin(a) * np.sin(t) * r, -np.cos(a) * np.sin(t) * r, 0.066 + np.cos(t) * r * 0.80
+        a = -U * TAU; run = 0.62 + 0.20 * np.sin(a * 3 + 0.6) + 0.13 * np.sin(a * 7 + 2) + 0.08 * np.sin(a * 4 + 1); t = V * run * 1.32; r = 0.0815 + 0.0035 * (1 - V ** 6) + 0.002 * (V > 0.75) * np.sin((V - 0.75) * 4 * math.pi); return np.sin(a) * np.sin(t) * r, -np.cos(a) * np.sin(t) * r, 0.066 + np.cos(t) * r * 0.80
     grid('ice', ice, 120, 24, ICE, lo=(24, 4), wrap=True); q = LOW['ice']; setpts(q, (pts(q) - (0, 0, 0.066)) * 1.025 + (0, 0, 0.066))
     LF = mat('holly', make=lambda n: dict(col=n.ramp(n.noise(0.006, 3), [(0.3, '#124a1c'), (0.7, '#2f7a34')]), gloss=0.75)); RD = mat('berry', '#c4121a', 0.8)
     for sg in (-1, 1):
@@ -308,7 +314,7 @@ def packets():
     pic, R = sheet('tk_packets', C); L = lambda i, c, **k: lab('l%d' % i, pic, R[i], c, texel=k.pop('t', 1.25), **k)
     g = '#b3141c'; BR = mat('lid', '#5a1a10', 0.5); turn('bisto', [(0.0, 0), (0.0415, 0), (0.042, 0.003), (0.042, 0.128)], L(0, g, u=(0.27, 0.73), v=(0.02, 0.98), gloss=0.5), 60, 9, 250, (-0.178, -0.052, 0), -6, loprof=[(0.042, 0), (0.042, 0.128)]); cap('bl', 0.0435, 0.017, BR, (-0.178, -0.052, 0.128), 10)
     carton('paxo', 0.092, 0.128, 0.05, L(1, '#f3c21a'), ply('s1', '#c8202c'), (-0.079, -0.070, 0), 5, ply('t1', '#f3c21a'))
-    bag('pasta', 0.115, 0.205, 0.07, L(2, '#dba63c', u=(0.17, 0.83), gloss=0.75), None, (-0.105, 0.045, 0), -5, top=0.12, slump=0.010, seed=2); bag('rice', 0.10, 0.185, 0.065, L(3, '#f07d12', u=(0.17, 0.83), gloss=0.7), None, (0.022, 0.040, 0), 4, top=0.12, slump=0.007, seed=5)
+    bag('pasta', 0.115, 0.205, 0.07, L(2, '#dba63c', u=(0.22, 0.78), gloss=0.75), None, (-0.105, 0.045, 0), -5, top=0.12, slump=0.010, seed=2); bag('rice', 0.10, 0.185, 0.065, L(3, '#f07d12', u=(0.22, 0.78), gloss=0.7), None, (0.022, 0.040, 0), 4, top=0.12, slump=0.007, seed=5)
     carton('oxo', 0.092, 0.052, 0.055, L(4, '#c5161d'), ply('s4', '#c5161d'), (0.024, -0.070, 0), -7); carton('oxo2', 0.092, 0.052, 0.055, L(4, '#c5161d'), ply('s4', '#c5161d'), (0.018, -0.066, 0.0525), 9)
     carton('birds', 0.080, 0.125, 0.052, L(5, '#d5201f'), ply('s5', '#1f4f9a'), (0.122, -0.060, 0), 3, ply('t5', '#1f4f9a'))
     for z in (0, 0.0515): carton('jac%.2f' % z, 0.17, 0.05, 0.05, L(6, '#f0761a'), ply('s6', '#d8640f'), (0.145, 0.040, z), 2 if z else -3)
@@ -325,7 +331,7 @@ def baking():
          (340, 260, rect(0, 0, 340, 260, '#d92a1e') + rect(0, 74, 340, 116, '#ffd52e') + T('BAKING', 170, 58, 54, '#fff', 'Oswald') + T('POWDER', 170, 156, 72, '#c4161e', 'Archivo Black') + T("Dr. O", 170, 240, 44, '#fff', 'Playfair Display')),
          (380, 300, rect(0, 0, 380, 300, '#1f6b3a') + '<ellipse cx="190" cy="150" rx="150" ry="116" fill="none" stroke="#e3bf5a" stroke-width="12"/>' + T('GOLDEN', 190, 134, 68, '#f0d27a', 'Playfair Display', 800) + T('SYRUP', 190, 206, 72, '#f0d27a', 'Playfair Display', 800) + T('LYLE’S', 190, 72, 34, '#f0d27a', 'Oswald'))]
     pic, R = sheet('tk_baking', C); L = lambda i, c, **k: lab('l%d' % i, pic, R[i], c, texel=k.pop('t', 1.2), **k)
-    bag('plain', 0.108, 0.182, 0.078, L(0, '#f4ede0', u=(0.17, 0.83), v=(0, 0.93), gloss=0.15), None, (-0.166, 0.030, 0), 5, top=0.30, seed=3); bag('selfr', 0.108, 0.178, 0.078, L(1, '#f4ede0', u=(0.17, 0.83), v=(0, 0.93), gloss=0.15), None, (-0.050, 0.036, 0), -4, top=0.30, seed=7); bag('sugar', 0.092, 0.150, 0.068, L(2, '#e9eef2', u=(0.17, 0.83), v=(0, 0.93), gloss=0.2), None, (0.056, 0.026, 0), 6, top=0.30, seed=11)
+    bag('plain', 0.108, 0.182, 0.078, L(0, '#f4ede0', u=(0.22, 0.78), v=(0, 0.93), gloss=0.15), None, (-0.166, 0.030, 0), 5, top=0.30, seed=3); bag('selfr', 0.108, 0.178, 0.078, L(1, '#f4ede0', u=(0.22, 0.78), v=(0, 0.93), gloss=0.15), None, (-0.050, 0.036, 0), -4, top=0.30, seed=7); bag('sugar', 0.092, 0.150, 0.068, L(2, '#e9eef2', u=(0.22, 0.78), v=(0, 0.93), gloss=0.2), None, (0.056, 0.026, 0), 6, top=0.30, seed=11)
     turn('cocoa', [(0.039, 0), (0.039, 0.112)], L(3, '#4a1c5e', u=(0.27, 0.73), gloss=0.55), 60, 9, 250, (0.166, 0.030, 0), -8); cap('cl', 0.0405, 0.014, mat('cocl', '#5b2a70', 0.55), (0.166, 0.030, 0.112), 10)
     turn('bp', [(0.029, 0), (0.029, 0.072)], L(4, '#d92a1e', u=(0.25, 0.75), gloss=0.5), 48, 8, 250, (-0.112, -0.062, 0), 7); cap('bpl', 0.030, 0.012, mat('bpl', '#f4f1ea', 0.5), (-0.112, -0.062, 0.072), 9)
     tin('syrup', L(5, '#1f6b3a', u=(0.25, 0.75), v=(0.05, 0.95), gloss=0.6, metal=False), (-0.022, -0.066, 0), 0.040, 0.088, -5, pull=False); G = mat('gold', '#d9b45a', 0.8, True); cyl('syl', 0.031, 0.031, 0.004, G, (-0.022, -0.066, 0.087), lo=9)
@@ -661,7 +667,7 @@ def rolls():
     M2 = lab('mt', pic, R[4], '#b3202a', gloss=0.4, texel=1.4); s2 = ply('ms', '#5a3a2a'); o = same(mesh('mtx', [(-0.036, -0.024, 0), (0.036, -0.024, 0), (0.036, 0.024, 0), (-0.036, 0.024, 0), (-0.036, -0.024, 0.02), (0.036, -0.024, 0.02), (0.036, 0.024, 0.02), (-0.036, 0.024, 0.02)], [(4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (3, 0, 4, 7)], [M2, s2], None, [(0, 0), (1, 0), (1, 1), (0, 1)] * 4)); o.data.polygons.foreach_set('material_index', [0, 1, 1, 1]); put([o], (0.055, -0.110, 0.003), -18)
     ball('str', 0.036, mat('string', make=lambda n: (lambda w: dict(col=n.mix('#8a6a3a', '#dcc08a', w), gloss=0.05, bump=n.bump(w, 0.002)))(n.map(n.wave(0.0048, 'X', 4), 0.2, 0.8))), (0.150, -0.085, 0.037), lo=2); tube('sre', [(0.165, -0.118, 0.02), (0.140, -0.150, 0.005), (0.095, -0.155, 0.005), (0.080, -0.170, 0.005)], 0.0013, mat('se', '#dcc08a', 0.1), 6, 3, 5, 3)
 
-@thing('tk-teatowels', set='tewkes', tex=256, tris=360, view=(0, 45))
+@thing('tk-teatowels', set='tewkes', tex=192, tris=360, view=(0, 45))
 def teatowels():
     """the tea-towel drawer: Canvey Island on top of one pile, blue checks, red stripes; the oven gloves folded by them"""
     C = [(520, 400, rect(0, 0, 520, 400, '#fbf7ec') + rect(14, 14, 492, 372, 'none', 0, 'stroke="#c4202a" stroke-width="10"') + T('CANVEY ISLAND', 260, 96, 68, '#1f4f9a', 'Lobster') + '<circle cx="420" cy="170" r="34" fill="#f0b82a"/><path d="M40 262 q40 -18 75 0 t75 0 t75 0 t75 0 t75 0 t70 0 V320 H40Z" fill="#3a8fc4"/><path d="M150 250 h130 l-24 34 h-86Z M210 246 v-96 l58 92Z M202 246 v-80 l-44 80Z" fill="#c4202a"/>' + T('Wish you were here', 260, 366, 40, '#c4202a', 'Dancing Script')),
@@ -725,7 +731,7 @@ def ovenin():
     for s in (-1, 1): tube('hn%d' % s, [(s * 0.205, -0.045, h), (s * 0.232, -0.040, h + 0.008), (s * 0.232, 0.040, h + 0.008), (s * 0.205, 0.045, h)], 0.0042, M, 12, 4, 6, 3)
     PO = mat('pot', make=lambda n: (lambda g: dict(col=n.ramp(g, [(0.28, '#a8601c'), (0.5, '#dc9c40'), (0.75, '#f2cc7c')]), gloss=0.45, bump=n.bump(g, 0.002)))(n.noise(0.012, 5, 0.7))); r = random.Random(9)
     for i, (x, y) in enumerate([(-0.160, -0.125), (-0.110, -0.135), (-0.165, -0.070), (0.158, -0.128), (0.108, -0.138), (0.166, -0.072), (-0.162, 0.115), (0.160, 0.118), (-0.105, 0.140), (0.106, 0.142), (0.0, -0.140)]):
-        o = ball('po%d' % i, r.uniform(0.024, 0.029), PO, sub=4, lo=1); warp(o, lambda P: P * (1 + noise(P, 0.03, i, 2)[:, None] * 0.12)); place(o, rot=(r.uniform(0, 90), r.uniform(0, 90), r.uniform(0, 180)), scale=(1.15, 0.95, 0.85)); place(o, (x, y, 0.034))
+        o = ball('po%d' % i, r.uniform(0.024, 0.029), PO, sub=4, lo=1); warp(o, lambda P: P * (1 + noise(P, 0.03, i, 2)[:, None] * 0.12)); place(o, rot=(r.uniform(0, 90), r.uniform(0, 90), r.uniform(0, 180)), scale=(1.15, 0.95, 0.85)); place(o, (max(-0.148, min(0.148, x)), max(-0.120, min(0.120, y)), 0.036))
     GR = mat('herb', '#3f6a2a', 0.2); [onto(ball('hb%d' % i, 0.0035, GR, (r.uniform(-0.16, 0.16), -0.14 + r.uniform(-0.01, 0.01), 0.055), (1.6, 0.6, 0.4), sub=2)) for i in range(5)]
 @thing('tk-ovenrack', set='tewkes', tex=64, tris=90, view=(0, 25))
 def ovenrack():
@@ -742,7 +748,7 @@ def micropud():
     turn('bw', [(0.040, 0.004), (0.044, 0.006), (0.075, 0.046), (0.078, 0.052), (0.075, 0.053), (0.070, 0.047), (0.03, 0.012), (0, 0.011)], B2, 72, 14, 360, loprof=[(0.042, 0.004), (0.077, 0.049), (0.074, 0.052), (0.035, 0.014), (0, 0.012)])
     def pud(n): v = n.voronoi(0.009, out='Color'); r, _, _ = n.xyz(v); d = n.voronoi(0.009); cur = n.mul(n.map(d, 0.36, 0.2), n.math('GREATER_THAN', r, 0.45)); g = n.noise(0.004, 4, 0.7); return dict(col=n.mix(n.ramp(g, [(0.3, '#2c1206'), (0.7, '#5d2f12')]), n.ramp(r, [(0.5, '#1a0804'), (0.9, '#8a4a1a')]), cur), gloss=0.5, bump=n.bump(g, 0.001))
     b = ball('pd', 0.054, mat('pud', make=pud), (0, 0, 0.050), (1, 1, 0.80), sub=5, lo=2); CU = mat('cus', make=lambda n: dict(col=n.ramp(n.noise(0.02, 2), [(0.3, '#f0bf3a'), (0.7, '#f9d76a')]), gloss=0.85))
-    def cus(U, V): a = U * TAU; run = 0.75 + 0.2 * np.sin(a * 3 + 1) + 0.12 * np.sin(a * 5 + 2); t = V * run * 1.25; r = 0.0555 + 0.0025 * (1 - V ** 6); return np.sin(a) * np.sin(t) * r, -np.cos(a) * np.sin(t) * r, 0.050 + np.cos(t) * r * 0.80
+    def cus(U, V): a = -U * TAU; run = 0.75 + 0.2 * np.sin(a * 3 + 1) + 0.12 * np.sin(a * 5 + 2); t = V * run * 1.25; r = 0.0555 + 0.0025 * (1 - V ** 6); return np.sin(a) * np.sin(t) * r, -np.cos(a) * np.sin(t) * r, 0.050 + np.cos(t) * r * 0.80
     grid('cus', cus, 96, 20, CU, lo=(14, 3), wrap=True); disc('pool', 0.066, CU, 0.034, lo=14)
 
 @thing('tk-fr-milk', set='tewkes', tex=192, tris=700, view=(0, 12))
@@ -751,9 +757,9 @@ def frmilk():
     C = [(360, 300, rect(0, 0, 360, 300, '#ffffff') + rect(0, 0, 360, 124, '#1c8a44') + T('MILK', 180, 106, 116, '#fff', 'Archivo Black') + T('SEMI', 180, 206, 84, '#1c8a44', 'Archivo Black') + '<path d="M0 262 q60 -30 120 0 t120 0 t120 0 V300 H0Z" fill="#8ac45a"/>'),
          (320, 560, rect(0, 0, 320, 560, '#f58a1c') + '<circle cx="160" cy="330" r="124" fill="#ffb02a"/><circle cx="160" cy="330" r="108" fill="#ffd87a"/>' + ''.join(f'<path d="M160 330 L{160 + 98 * math.cos(a):.0f} {330 + 98 * math.sin(a):.0f} A98 98 0 0 1 {160 + 98 * math.cos(a + .62):.0f} {330 + 98 * math.sin(a + .62):.0f}Z" fill="#f9941e"/>' for a in np.arange(0, 6.2, 0.785)) + T('ORANGE', 160, 100, 88, '#fff', 'Archivo Black', x2='textLength="290" lengthAdjust="spacingAndGlyphs"') + T('JUICE', 160, 178, 78, '#fff', 'Archivo Black') + T('with bits', 160, 512, 58, '#fff', 'Pacifico')),
          (300, 220, rect(0, 0, 300, 220, '#f7f2e2') + rect(0, 0, 300, 60, '#a8202a') + T('DOUBLE', 150, 46, 48, '#fff', 'Oswald') + T('CREAM', 150, 148, 78, '#a8202a', 'Playfair Display', 800))]
-    pic, R = sheet('tk_frm', C); MK = lab('mk', pic, R[0], '#f6f8f6', (0.20, 0.80), (0.10, 0.56), 0.5, 2.2)
-    def jug(U, V): a = -math.pi * 0.72 + U * math.pi * 1.44; e = 0.30; cx, cy = np.sign(np.sin(a)) * np.abs(np.sin(a)) ** e, -np.sign(np.cos(a)) * np.abs(np.cos(a)) ** e; k = np.interp(V, [0, 0.03, 0.62, 0.74, 0.88, 0.95, 1], [0.92, 1, 1, 0.90, 0.48, 0.36, 0.36]); return cx * 0.047 * k, cy * 0.047 * k, V * 0.232
-    grid('jug', jug, 70, 60, MK, lo=(7, 6)); place(bpy.data.objects['jug'], (-0.170, 0.012, 0), (0, 0, -6)); cap('jc', 0.0195, 0.018, mat('jc', '#1c8a44', 0.5), (-0.170, 0.012, 0.230), 9)
+    pic, R = sheet('tk_frm', C); MK = lab('mk', pic, R[0], '#f6f8f6', (0.255, 0.745), (0.10, 0.56), 0.5, 2.0)
+    def jug(U, V): cx, cy = _round(U, 1.44 * math.pi, 0.30, 0.047, 0.047); k = np.interp(V, [0, 0.03, 0.62, 0.74, 0.88, 0.95, 1], [0.92, 1, 1, 0.90, 0.48, 0.36, 0.36]); return cx * 0.047 * k, cy * 0.047 * k, V * 0.232
+    grid('jug', jug, 70, 60, MK, lo=(9, 6)); place(bpy.data.objects['jug'], (-0.170, 0.012, 0), (0, 0, -6)); cap('jc', 0.0195, 0.018, mat('jc', '#1c8a44', 0.5), (-0.170, 0.012, 0.230), 9)
     tube('jh', [(-0.128, 0.020, 0.185), (-0.118, 0.022, 0.165), (-0.118, 0.022, 0.110), (-0.124, 0.020, 0.095)], 0.0075, mat('jhm', '#f6f8f6', 0.5), 12, 5, 5, 3)
     OJ = lab('oj', pic, R[1], '#f58a1c', gloss=0.55, texel=1.25); OS = ply('os', '#e8780f', 0.5); L = carton('oj', 0.078, 0.195, 0.076, OJ, OS); V = [(-0.039, -0.038, 0.195), (0.039, -0.038, 0.195), (0.039, 0.038, 0.195), (-0.039, 0.038, 0.195), (-0.039, 0, 0.225), (0.039, 0, 0.225), (-0.039, 0, 0.240), (0.039, 0, 0.240)]; L.append(same(mesh('gab', V, [(0, 1, 5, 4), (2, 3, 4, 5), (1, 2, 5), (3, 0, 4), (4, 5, 7, 6)], ply('gt', '#f4f4ee', 0.5), None))); L.append(cap('ojc', 0.013, 0.014, mat('ojc', '#1c8a44', 0.5), (0, -0.021, 0.204))); place(L[-1], (0, 0.021, -0.204)); place(L[-1], rot=(38, 0, 0)); place(L[-1], (0, -0.021, 0.209)); put(L, (-0.055, 0.020, 0), 7)
     PU = mat('pulp', make=lambda n: (lambda g: dict(col=n.ramp(g, [(0.3, '#a89678'), (0.7, '#cdbd9e')]), gloss=0.05, bump=n.bump(g, 0.0012)))(n.noise(0.0025, 3))); EG = mat('egg', make=lambda n: dict(col=n.ramp(n.noise(0.02, 3), [(0.3, '#d59a68'), (0.7, '#eab98a')]), gloss=0.3))
@@ -802,6 +808,37 @@ def frham():
     grid('crimp', crimp, 170, 10, F, lo=(20, 1), wrap=True)
     HM = mat('ham', make=lambda n: (lambda x, y, z: dict(col=n.mix(n.ramp(n.noise(0.012, 4), [(0.3, '#d8787a'), (0.7, '#eda0a0')]), '#b8641c', n.math('GREATER_THAN', z, 0.10)), gloss=0.6))(*n.xyz())); s = ball('hamc', 0.050, HM, (0.066, -0.052, 0.060), (0.85, 0.75, 0.80), sub=4, lo=2)
 
+@thing('tk-fr-door', set='tewkes', tex=192, tris=700, view=(0, 8))
+def frdoor():
+    """in the fridge door, one row a hand deep: mayonnaise, brown pickle, cranberry sauce, horseradish, pickled onions, mint jelly"""
+    C = [(300, 230, rect(0, 0, 300, 230, '#fdfbf2') + rect(0, 0, 300, 66, '#1f4f9a') + T("HELLMANN'S", 150, 50, 46, '#fff', 'Oswald') + T('MAYO', 150, 166, 96, '#1f4f9a', 'Archivo Black')),
+         (300, 230, rect(0, 0, 300, 230, '#5a2a12') + rect(10, 10, 280, 210, 'none', 8, 'stroke="#e8c04a" stroke-width="8"') + T('BRANSTON', 150, 92, 58, '#ffe9a8', 'Oswald') + T('PICKLE', 150, 172, 74, '#fff', 'Archivo Black')),
+         (300, 230, rect(0, 0, 300, 230, '#fff') + T('Cranberry', 150, 100, 70, '#b3141c', 'Lobster') + T('SAUCE', 150, 180, 76, '#b3141c', 'Oswald')),
+         (300, 230, rect(0, 0, 300, 230, '#f3f0dc') + T('HORSE', 150, 100, 80, '#2f5a24', 'Archivo Black') + T('RADISH', 150, 180, 74, '#2f5a24', 'Archivo Black')),
+         (300, 230, rect(0, 0, 300, 230, '#f6d022') + T('PICKLED', 150, 92, 72, '#5a2a12', 'Oswald') + T('ONIONS', 150, 178, 80, '#5a2a12', 'Archivo Black')),
+         (300, 300, rect(0, 0, 300, 300, '#f6e8b0') + T('Snowball', 150, 120, 78, '#c4202a', 'Lobster') + T('ADVOCAAT', 150, 210, 58, '#8a5a10', 'Oswald'))]
+    pic, R = sheet('tk_frd', C); L = lambda i, c, v, gl=0.9: lab('l%d' % i, pic, R[i], c, (0.20, 0.80), v, 0.45, 1.3, under=gl); jar = lambda r, h: [(r * 0.93, 0), (r, 0.004), (r, h * 0.86), (r * 0.84, h)]
+    def onions(n): v = n.voronoi(0.020); return dict(col=n.mix('#7a4a1c', '#e6d6a4', n.map(v, 0.55, 0.3)), gloss=0.9)
+    BL, GD, RD, GN, W = mat('blc', '#1f4f9a', 0.55), mat('gc', '#c9a13a', 0.75, True), mat('rc', '#b3141c', 0.55), mat('gn', '#2f5a24', 0.55), mat('wc', '#f4f3ee', 0.5)
+    bottle('may', jar(0.034, 0.118), L(0, '#f7f1d8', (0.12, 0.74), 0.7), (-0.205, 0, 0), 5, BL, 0.0325, 0.016, 10); bottle('pic', jar(0.032, 0.100), L(1, '#2f1608', (0.14, 0.78)), (-0.128, 0.002, 0), -6, GD, 0.030, 0.013, 10)
+    bottle('adv', [(0.030, 0), (0.033, 0.004), (0.033, 0.125), (0.028, 0.150), (0.014, 0.176), (0.013, 0.205)], L(5, '#f0c23a', (0.10, 0.52), 0.85), (-0.046, 0, 0), 4, RD, 0.0155, 0.026, 10); bottle('cra', jar(0.029, 0.086), L(2, '#8a0d1c', (0.14, 0.80)), (0.030, 0, 0), -4, RD, 0.0275, 0.012, 10)
+    bottle('hor', jar(0.027, 0.080), L(3, '#efe8d0', (0.14, 0.80), 0.7), (0.100, 0.002, 0), 8, GN, 0.0255, 0.012, 9); LO = L(4, '#7a4a1c', (0.42, 0.84)); bottle('oni', jar(0.034, 0.132), LO, (0.180, 0, 0), -5, GD, 0.0325, 0.014, 10); onto(turn('onv', [(0.0342, 0.006), (0.0342, 0.052)], mat('onm', make=onions), 48, 10, 250, (0.180, 0, 0), -5)); ground()
+
+@thing('tk-fr-doorb', set='tewkes', tex=192, tris=600, view=(0, 8))
+def frdoorb():
+    """the shelf below: a pint of blue top, orange squash, lemonade, and three little Babychams for the ladies"""
+    C = [(300, 260, rect(0, 0, 300, 260, '#fff') + rect(0, 0, 300, 110, '#1f5fae') + T('MILK', 150, 90, 96, '#fff', 'Archivo Black') + T('1 PINT', 150, 206, 76, '#1f5fae', 'Oswald')),
+         (300, 300, rect(0, 0, 300, 300, '#1c7a3a') + '<circle cx="150" cy="214" r="66" fill="#f58a1c"/><circle cx="150" cy="214" r="50" fill="#ffc04a"/>' + T('ORANGE', 150, 82, 76, '#fff', 'Oswald') + T('SQUASH', 150, 138, 56, '#ffe04a', 'Oswald')),
+         (300, 260, rect(0, 0, 300, 260, '#e8f4d8') + rect(0, 0, 300, 24, '#2f8a3a') + rect(0, 236, 300, 24, '#2f8a3a') + T('R.WHITES', 150, 104, 64, '#2f8a3a', 'Oswald') + T('LEMONADE', 150, 184, 62, '#c8a010', 'Oswald')),
+         (300, 220, rect(0, 0, 300, 220, '#f6fbff') + T('Babycham', 150, 130, 72, '#1f6fc4', 'Lobster') + rect(0, 0, 300, 22, '#7ab8e8') + rect(0, 198, 300, 22, '#7ab8e8'))]
+    pic, R = sheet('tk_frb', C); L = lambda i, c, v, gl=0.9: lab('l%d' % i, pic, R[i], c, (0.20, 0.80), v, 0.45, 1.3, under=gl)
+    bottle('mlk', [(0.030, 0), (0.033, 0.004), (0.033, 0.100), (0.027, 0.130), (0.017, 0.150), (0.0165, 0.156)], L(0, '#f7f8f6', (0.08, 0.56), 0.6), (-0.190, 0, 0), 5, mat('mc', '#1f5fae', 0.5), 0.0185, 0.014, 10)
+    bottle('sq', [(0.030, 0), (0.034, 0.004), (0.034, 0.140), (0.028, 0.176), (0.014, 0.204), (0.0135, 0.224)], L(1, '#f08a1c', (0.10, 0.54), 0.8), (-0.106, 0, 0), -6, mat('sc', '#1c7a3a', 0.5), 0.016, 0.018, 10)
+    bottle('lem', [(0.030, 0), (0.033, 0.004), (0.033, 0.150), (0.026, 0.190), (0.0135, 0.216), (0.013, 0.236)], L(2, '#cfe4d4', (0.22, 0.56), 0.93), (-0.022, 0, 0), 4, mat('lc', '#f0c81a', 0.5), 0.0155, 0.018, 10)
+    BC, FO = L(3, '#2f7a4a', (0.14, 0.50), 0.93), mat('fo', '#5aa0dc', 0.75, True)
+    for i, x in enumerate((0.058, 0.116, 0.176)): bottle('bb%d' % i, [(0.020, 0), (0.0235, 0.004), (0.0235, 0.066), (0.019, 0.090), (0.011, 0.112), (0.0105, 0.134)], BC, (x, 0.002, 0), (6, -9, 3)[i], FO, 0.0125, 0.026, 9)
+    ground()
+
 @thing('tk-salad', set='tewkes', tex=192, tris=640, view=(0, 20))
 def salad():
     """the salad drawer's veg: carrots with their tops, sprouts, a lettuce, an onion, a cucumber"""
@@ -824,7 +861,7 @@ def strip():
     L = 0.66; W = mat('white', '#f4f4f0', 0.5, texel=0.6)
     def cov(n): u, v, _ = n.xyz(n.uv()); r = n.math('ABSOLUTE', n.math('SUBTRACT', n.math('FRACT', n.mul(v, 14)), 0.5)); g = n.map(n.math('ABSOLUTE', n.math('SUBTRACT', v, 0.5)), 0.0, 0.5, 1, 0); return dict(col=n.mix('#d8dee2', '#ffffff', n.add(n.mul(g, 0.8), n.mul(r, 0.4))), gloss=0.6, bump=n.bump(r, 0.0012))
     C = mat('cover', make=cov); box('tray', (L - 0.004, 0.110, 0.014), W, (0, 0, -0.007), r=0.003, lo=0)
-    def fn(U, V): a = (V - 0.5) * math.pi; return (U - 0.5) * (L - 0.044), np.sin(a) * 0.056, -0.012 - np.cos(a) ** 0.7 * 0.044
+    def fn(U, V): a = (0.5 - V) * math.pi; return (U - 0.5) * (L - 0.044), np.sin(a) * 0.056, -0.012 - np.cos(a) ** 0.7 * 0.044
     grid('cover', fn, 30, 60, C, lo=(1, 7), smooth=70)
     for s in (-1, 1): q = [(math.sin(t) * 0.058, -0.012 - max(0, math.cos(t)) ** 0.7 * 0.047) for t in np.linspace(-math.pi / 2, math.pi / 2, 9)] + [(0.058, 0.0), (-0.058, 0.0)]; o = slab('cap%d' % s, q[::-1], 0.024, W, bevel=0.002, lo=0); place(o, rot=(0, 0, 90)); place(o, (s * (L / 2 - 0.012), 0, 0))
 
