@@ -26,8 +26,9 @@ Every update bumps the version (like Ronnie Simulator).
 
 - Settings cog → DEVELOPER MODE. The code is `SPROUT` (not case-sensitive). A wrong code locks it on that device
   (`localStorage xm_dev_locked`). Then pick a house: it starts Free Roam with `sessionStorage xm_dev` set.
-- The panel (`js/xmas/devmode.js`, the >_ DEV button): PLACES (the house's zones), FAMILY (bring, say a line, fling,
-  line up), FOOD (any food into your hand), TOOLS (walk through walls, speed, slow motion (`window.__timeScale`), stats,
+- The panel (`js/xmas/devmode.js`, the >_ DEV button): PLACES (the house's zones), PEOPLE (pick somebody: the two
+  things they ask for a hand with, bring, say a line, fling; and line everybody up. The headset's board, `testroom.js`, has the same:
+  both read `js/xmas/devpeople.js`), FOOD (any food into your hand), TOOLS (walk through walls, speed, slow motion (`window.__timeScale`), stats,
   quality), SOUNDS, GAMES (start any mode / house / character with dev kept on; Feed Nan's hunger and clock).
 
 ## The family (real people: keep the jokes affectionate)
@@ -69,6 +70,7 @@ Every update bumps the version (like Ronnie Simulator).
   blocker and the route goes round it. `Gps` in `feednan.js` uses it; `vrhouse.js` draws the lights. (`js/nav.js` is the family's own.)
 - `js/xmas/favours.js` (how somebody stops you in Nan's Hangry, and everyone's first job for you), `favours2.js` (their second) and `favprops.js` (what they
   hand you). Every job has to work by hand in the headset, by tapping the thing itself on a phone, and with the one button.
+  Michael's handshake is `favshake.js`; `favhands.js` puts somebody's hands exactly somewhere (his in yours, Jimmy's on his game).
 - `js/xmas/carols.js`: the synthesised carol music box.
 - `js/xmas/xfood.js`: the Christmas food and drink (added to `config.js` FOODS and `foods.js` EXTRA_GEO).
 - `js/levels/sandybay.js` (Nan's new house) and `js/levels/tewkes.js` (Nan's old house): built with `js/levels/kit.js`.
