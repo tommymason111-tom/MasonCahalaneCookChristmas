@@ -4,12 +4,13 @@
 //
 //   GETTING IN    stood by one: the SIT button says DRIVE (C on a keyboard, A or X in a headset); or tap it, or point at it and press the trigger
 //   DRIVING       the walking stick: forward to go, back to stop and reverse, sideways to steer. The horn: HORN, E, or a trigger. DRIVE's button gets you out
-//   YOU CAN'T     hit anyone (it stops, and beeps), knock anything over, or go off the road. It's park speed
+//   YOU CAN'T     hit anyone (it stops, and beeps), knock anything over, or go off the road. Flat out is 30 miles an hour; it slows itself for a bend, and for the end of the road
 // What a car's solid by (its blockers, colliders, the physics' box, the family's walking map) goes with it: taken away as you set off, put down where you leave it.
 import * as THREE from 'three';
 import * as things from '../things.js';
 import { fxBus } from '../audio.js';
 import { carBlocks } from '../levels/stand.js';
+import { topOf } from '../levels/carshape.js';
 
 // (metres, in the car's own frame: its front to +z, up y, the driver's side -x. From carspec.py)
 export const CARS = {
@@ -17,7 +18,7 @@ export const CARS = {
   ecosport: { who: 'Karen', own: "KAREN'S CAR", L: 4.017, W: 1.765, H: 1.66, front: 1.160, rear: -1.359, track: 0.76, r: 0.327, eye: [-0.355, 1.315, -0.24], steer: [-0.355, 0.985, 0.225], tilt: 26, bonnet: 1.05, dash: { at: [-0.4355, 0.9584, 0.5117], w: 0.03, tip: -0.349 }, hands: { r: 0.0535, tip: -0.349, mph: [-0.4355, 0.977, 0.520], rpm: [-0.2745, 0.977, 0.520] } },
   juke: { who: 'Jimmy', own: "JIMMY'S CAR", L: 4.210, W: 1.800, H: 1.595, front: 1.275, rear: -1.361, track: 0.78, r: 0.343, eye: [-0.365, 1.280, -0.22], steer: [-0.365, 0.960, 0.255], tilt: 24, bonnet: 1.05, dash: { at: [-0.4535, 0.9573, 0.5202], w: 0.026, tip: -0.349 }, hands: { r: 0.0465, tip: -0.349, deg: 132, mph: [-0.4535, 0.973, 0.5275], rpm: [-0.2765, 0.973, 0.5275] } },
 };
-const FAST = 5.6, BACK = 2.2, PULL = 2.6, STOP = 7, EASE = 1.6, MPH = 2.237, INSIDE = 9;      // metres a second forwards and backwards; how it picks up, brakes, rolls to a stop; how close before its inside's drawn
+const FAST = 13.4, BACK = 3.6, PULL = 4.4, STOP = 9, EASE = 2.6, GRIP = 5.2, MPH = 2.237, INSIDE = 9;      // metres a second forwards and backwards; how it picks up, brakes, rolls to a stop; how hard it can corner; how close before its inside's drawn
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1), _b = new THREE.Box3(), _hit = new THREE.Vector3(), _ray = new THREE.Ray(), _inv = new THREE.Matrix4(), UP = new THREE.Vector3(0, 1, 0);
 const clamp = THREE.MathUtils.clamp, turnTo = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
@@ -101,6 +102,9 @@ export class Driving {
     for (const [ax, az] of [[c, -s], [s, c], [K, -S], [S, K]]) { const r = hw * Math.abs(c * ax - s * az) + hl * Math.abs(s * ax + c * az) + HW * Math.abs(K * ax - S * az) + HL * Math.abs(S * ax + K * az) - Math.abs(dx * ax + dz * az); if (r <= 0) return 0; if (r < least) least = r; }
     return least;
   }
+  // how fast it can be going and still stop short of whatever's in its way, the way it's turning
+  clear(car) { const v = car.v, L = v * v / 15 + 0.8, C = car.C, b = C.front - C.rear, n = Math.min(8, Math.ceil(L / 1.4)), f = Math.sign(v) * L / n, was = this.into(car, car.x, car.z, car.ry) + 0.12; let x = car.x + Math.sin(car.ry) * C.rear, z = car.z + Math.cos(car.ry) * C.rear, a = car.ry;
+    for (let i = 1; i <= n; i++) { x += Math.sin(a) * f; z += Math.cos(a) * f; a -= f / b * Math.tan(car.st); if (this.into(car, x - Math.sin(a) * C.rear, z - Math.cos(a) * C.rear, a) > was) return Math.max(1.4, Math.sqrt(15 * Math.max(0, L / n * (i - 1) - 0.2))); } return 99; }
   // somebody in front of it (or behind, going backwards)? how far off they are
   someone(car, back) { const C = car.C, s = Math.sin(car.ry), c = Math.cos(car.ry); let best = null; const look = (x, z, who) => { const dx = x - car.x, dz = z - car.z, lx = dx * c - dz * s, lz = (dx * s + dz * c) * (back ? -1 : 1); if (Math.abs(lx) > C.W / 2 + 0.45 || lz < 0) return; const d = lz - C.L / 2 - 0.3; if (!best || d < best.d) best = { d, who }; };
     for (const p of this.g.cast) { const r = p.rag && p.rag.root; if (r && p.active !== false) look(r.x, r.z, p.name); } const T = this.g.teddy; if (T && T.root) look(T.root.position.x, T.root.position.z, 'Teddy'); return best; }
@@ -137,8 +141,10 @@ export class Driving {
     if (!this.g.player.flatMode || window.__nofade) { fn(); return; } let d = this.dark; if (!d) { d = this.dark = document.createElement('div'); d.style.cssText = 'position:fixed;inset:0;background:#05060a;opacity:0;pointer-events:none;z-index:4;transition:opacity .14s linear'; document.body.appendChild(d); } d.style.opacity = '1'; setTimeout(() => { try { fn(); } finally { setTimeout(() => { d.style.opacity = '0'; }, 60); } }, 150); }
 
   // ---------------------------------------------------------------- what it's solid by
-  take(car) { const R = this.g.room, P = this.g.physics; for (const b of car.blocks || []) { let i = R.blockers.indexOf(b); if (i >= 0) R.blockers.splice(i, 1); P && P.removeBox && P.removeBox(b.x0, b.x1, b.z0, b.z1); if (b.col) { const c = b.col; i = R.colliders.indexOf(c); if (i >= 0) R.colliders.splice(i, 1); P && P.removeBox && P.removeBox(c.min.x, c.max.x, c.min.z, c.max.z); } } const o = car.blocks || []; car.blocks = []; this.walls = null; this.map(o); this.drop(car, o); }
-  leave(car) { car.rpm = 0; car.point(0, 0); const R = this.g.room, P = this.g.physics; car.blocks = carBlocks(car.C, car.x, car.z, car.ry); for (const b of car.blocks) { R.blockers.push(b); if (b.col) R.colliders.push(b.col); P && P.addBox && P.addBox(b.x0, b.x1, b.z0, b.z1, b.y1); } this.walls = null; this.map(car.blocks); }
+  take(car) { const R = this.g.room, P = this.g.physics, o = car.blocks || [], out = (L, b) => { const i = L.indexOf(b); if (i >= 0) L.splice(i, 1); }; for (const b of o) out(R.blockers, b); for (const c of o.cols || []) { out(R.colliders, c); P && P.removeBox && P.removeBox(c.min.x, c.max.x, c.min.z, c.max.z); } car.blocks = []; this.walls = null; this.map(o); this.drop(car, o); }
+  leave(car) { car.rpm = 0; car.point(0, 0); const R = this.g.room, P = this.g.physics; car.blocks = carBlocks(car.C, car.x, car.z, car.ry, car.id); R.blockers.push(...car.blocks); for (const c of car.blocks.cols) { R.colliders.push(c); P && P.addBox && P.addBox(c.min.x, c.max.x, c.min.z, c.max.z, c.max.y); } this.walls = null; this.map(car.blocks); }
+  // what's drawn at a spot (room.drawnOn, floortop.js: only what never moves), and now the top of a car if there's one stood there
+  over(on) { return (x, z, y, deep = 6) => { let s = on(x, z, y, deep); for (const c of this.cars) { const dx = x - c.x, dz = z - c.z; if (c === this.now || dx * dx + dz * dz > 5.5) continue; const n = Math.sin(c.ry), k = Math.cos(c.ry), h = topOf(c.id, dx * k - dz * n, dx * n + dz * k); if (h <= y && h >= y - deep && !(s >= h)) s = h; } return s; }; }
   // the family's walking map, where a car was or is now
   map(list) { const N = this.g.room.nav, B = this.g.room.blockers || []; this.g.room.__bgrid = this.g.room.__sweep = null; if (!N || !N.free || !list.length) return; const pad = 0.28, b = this.g.room.bounds;
     const x0 = Math.min(...list.map(q => q.x0)) - 0.6, x1 = Math.max(...list.map(q => q.x1)) + 0.6, z0 = Math.min(...list.map(q => q.z0)) - 0.6, z1 = Math.max(...list.map(q => q.z1)) + 0.6, near = B.filter(q => q.x1 > x0 - 1 && q.x0 < x1 + 1 && q.z1 > z0 - 1 && q.z0 < z1 + 1);
@@ -169,16 +175,18 @@ export class Driving {
     const want = y > 0 ? y * FAST : y * BACK, slow = this.brake || (Math.sign(want) !== Math.sign(me.v) && Math.abs(me.v) > 0.05 && Math.abs(want) > 0.05); let rate = slow ? STOP : Math.abs(want) > Math.abs(me.v) ? PULL : EASE + (Math.abs(want) < 0.05 ? 0.8 : 0); if (Math.abs(want) < 0.05 && !this.brake) rate = 2.2;
     me.v += clamp((slow ? 0 : want) - me.v, -rate * dt, rate * dt); if (Math.abs(me.v) < 0.02 && Math.abs(want) < 0.05) me.v = 0;
     // (tight at a crawl, so you can turn round in the road; gentle once you're moving)
-    const most = THREE.MathUtils.lerp(0.93, 0.4, clamp(Math.abs(me.v) / FAST, 0, 1)), st0 = me.st; me.st += clamp(x * most - me.st, -1.9 * dt, 1.9 * dt); void st0;
+    const most = Math.min(0.93, Math.atan(GRIP * (C.front - C.rear) / Math.max(1, me.v * me.v))), st0 = me.st; me.st += clamp(x * most - me.st, -1.9 * dt, 1.9 * dt); void st0;
     // people first
     const who = Math.abs(me.v) > 0.01 || Math.abs(want) > 0.05 ? this.someone(me, me.v < 0 || (me.v === 0 && want < 0)) : null; if (who) { const can = Math.sqrt(Math.max(0, 2 * 5.5 * (who.d - 0.35))); if (Math.abs(me.v) > can) { me.v = Math.sign(me.v) * can; if (can < 0.05 && this.t - this.saidT > 4) { this.saidT = this.t; this.snd.beep(3); this.say(`✋ Mind ${who.who}!`); } } }
+    // (and what's coming: along the way it's turning, as far as it'd take to stop. A hedge or a kerb there and it's already slowing, so it eases up to things instead of banging into them)
+    if (Math.abs(me.v) > 1.5) { const can = this.clear(me); if (Math.abs(me.v) > can) me.v = Math.sign(me.v) * Math.max(can, Math.abs(me.v) - 11 * dt); }
     if (me.v) { const f = me.v * dt, b = C.front - C.rear, back = -C.rear, s = Math.sin(me.ry), k = Math.cos(me.ry), rx = me.x - s * back + s * f, rz = me.z - k * back + k * f, ry = me.ry - f / b * Math.tan(me.st), nx = rx + Math.sin(ry) * back, nz = rz + Math.cos(ry) * back, was = this.into(me, me.x, me.z, me.ry), now = this.into(me, nx, nz, ry);
       let ok = now < 0.02 || now < was - 1e-5, gx = nx, gz = nz, gr = ry;
       // (brushed the kerb, a hedge or another car at an angle: it's eased along it, turning away, not stopped dead. Only nose on does it stop)
       if (!ok) { let best = Math.max(0.02, was - 1e-5); for (let j = 1; j <= 6 && !ok; j++) for (const sg of [1, -1]) for (const out of [0, 0.02]) { const a = ry + sg * j * Math.min(0.02, 0.012 + Math.abs(f) * 0.12), ax = rx + Math.sin(a) * back - Math.cos(a) * out * sg * -1, az = rz + Math.cos(a) * back + Math.sin(a) * out * sg * -1, d = this.into(me, ax, az, a); if (d < best) { best = d; ok = true; gx = ax; gz = az; gr = a; } } if (ok) me.v *= Math.exp(-1.6 * dt); }
       if (ok) { me.x = gx; me.z = gz; me.ry = turnTo(gr); me.spin += f / C.r; this.stuck = 0; } else { if (Math.abs(me.v) > 0.7) { this.bump(Math.abs(me.v)); } me.v = 0; this.stuck = (this.stuck || 0) + dt; if (this.stuck > 1.6 && Math.abs(want) > 0.5 && this.t - this.saidT > 6) { this.saidT = this.t; this.say(want > 0 ? 'Pull the stick back to reverse' : 'Push the stick forward'); } }
       // the end of the road: round you go
-      for (const e of this.ends) { const q = me[e.ax]; if ((e.dir > 0 ? q > e.at : q < e.at) && !this.busy && Math.sign(me.dir(_v)[e.ax]) === e.dir) { this.busy = true; me.v = 0; this.fade(() => { this.busy = false; if (this.now !== me) return; me.ry = turnTo(me.ry + Math.PI); if (e.ax === 'x') { me.ry = e.dir > 0 ? -Math.PI / 2 : Math.PI / 2; me.z = e.dir > 0 ? e.far : e.near; } me[e.ax] = e.at - e.dir * 0.5; me.st = 0; me.set(); this.place(xr); this.say('End of the road! Turned you round'); }); } }
+      for (const e of this.ends) { const q = me[e.ax]; if ((e.dir > 0 ? q > e.at : q < e.at) && !this.busy && Math.sign(me.dir(_v)[e.ax]) === e.dir) { this.busy = true; this.fade(() => { this.busy = false; if (this.now !== me) return; me.v = 0; me.ry = turnTo(me.ry + Math.PI); if (e.ax === 'x') { me.ry = e.dir > 0 ? -Math.PI / 2 : Math.PI / 2; me.z = e.dir > 0 ? e.far : e.near; } me[e.ax] = e.at - e.dir * 0.5; me.st = 0; me.set(); this.place(xr); this.say('End of the road! Turned you round'); }); } }
     }
     me.roll += (clamp(me.v * me.v * Math.tan(me.st) * 0.006, -0.03, 0.03) - me.roll) * Math.min(1, dt * 5); if (!xr) me.body.rotation.z = -me.roll; else me.body.rotation.z = 0;
     me.set(); if (me.rim) me.rim.rotation.z = me.st * 2.6; me.speedo(Math.round(Math.abs(me.v) * MPH)); { const k = Math.min(1, Math.abs(me.v) / FAST), r = 850 + (k > 0.02 ? 900 + 1900 * ((k * 2.6) % 1) : 0) + 700 * Math.min(1, Math.abs(y)); me.rpm = (me.rpm || 850) + (r - (me.rpm || 850)) * Math.min(1, dt * 7); me.point(Math.abs(me.v) * MPH, me.rpm); } this.place(xr); this.snd.set(me.v, Math.max(0, Math.abs(y)));

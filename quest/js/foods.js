@@ -570,6 +570,7 @@ export class Item {
   get eatFraction() { return this.bitesLeft / this.def.bites; }
 }
 
+const SIDES = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 export class ItemManager {
   constructor(scene, room) {
     this.scene = scene;
@@ -613,6 +614,15 @@ export class ItemManager {
     im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
     if (b.im) { im.instanceMatrix.array.set(b.im.instanceMatrix.array.subarray(0, b.n * 16)); this.scene.remove(b.im); b.im.dispose(); }
     b.im = im; b.cap = cap; this.scene.add(im);
+  }
+  // WHAT'S UNDER IT, AS IT'S DRAWN: a sofa, a chair, a bed, a bin's lid. They've no box for food to land on (or one that's only roughly their shape),
+  // so it used to go down through them to the floor. The highest flat thing between where it was and its lowest point, if there's enough of it to
+  // lie on (two sides of it at least: not a leaf, or a wire). Looked at again every step on the way down
+  seat(it) {
+    if (it.top && !it.top.own) return; if (it.vel.y > 0.2) { it.top = null; return; } if (!it.reach) it.reach = outer(it).reach * (it.sizeK || 1) * 1.2 + it.radius;
+    const R = this.room, P = it.pos, y = it.prev.y, s = R.drawnOn(P.x, P.z, y, Math.max(0, y - P.y) + it.reach + 0.05), q = Math.max(0.03, it.radius * 0.6); it.top = null;
+    if (s == null || !(s > this.floor(P.x, P.z) + 0.04)) return; let n = 0; for (const [a, b] of SIDES) if (R.drawnOn(P.x + a * q, P.z + b * q, s + 0.03, 0.09) > -1e8) n++;
+    if (n > 1) it.top = { own: true, b: { x0: P.x - 0.3, x1: P.x + 0.3, z0: P.z - 0.3, z1: P.z + 0.3, y1: s }, y: s };
   }
   // every glowing item's halo, where it is right now (hidden while it's held, finished, or not in the world)
   updateHalos() {
@@ -762,6 +772,7 @@ export class ItemManager {
       // (what it comes down on up there is what's drawn, not the box: ontoTop. it.free: it had got stuck on nothing, so it drops to the floor)
       if (it.top && !over(it.top, it.pos, it.radius + 0.1)) it.top = null;
       if (!it.def.dart && !it.free && sweep(this.room, it.prev, it.pos, it.radius * 0.9, _sw, false, null, it.top && it.top.b)) { it.pos.copy(_sw.p); if (_sw.n.y > 0.7 && _sw.b.wall) it.top = ontoTop(this.room, _sw, it.vel, it.radius); else { const vn = it.vel.dot(_sw.n); if (vn < 0) it.vel.addScaledVector(_sw.n, -vn * (1 + (it.feel.bounce || 0.25))).multiplyScalar(0.6); } }
+      if (!it.def.dart && this.room.drawnOn) this.seat(it);
       const top = it.top && it.top.y > -1e8 ? it.top : null, floor = top ? (x, z) => { const f = this.floor(x, z); if (!over(top, _t.set(x, 0, z), 0.02)) return f; const s = this.room.drawnOn ? this.room.drawnOn(x, z, top.y + 0.04, 0.3) : null; return Math.max(f, s == null ? top.y : s); } : this.floor;
       if (it.def.dart) {           // darts fly point first, and can stick in the board
         if (it.vel.lengthSq() > 1) it.obj.quaternion.setFromUnitVectors(_c.set(0, 0, -1), _v.copy(it.vel).normalize());
@@ -793,11 +804,13 @@ export class ItemManager {
       if (it.pos.z > b.z1 - r) { impact = Math.max(impact, it.vel.z); it.pos.z = b.z1 - r; it.vel.z = -Math.abs(it.vel.z) * 0.35; }
       // furniture
       const onFloor = onTop;
+      let above = null;      // (over a car: what's drawn there is what it lands on (seat), not the corners of the boxes that stand for it)
       if (!it.free) for (const c of this.room.colliders) {
         _c.copy(it.pos).clamp(c.min, c.max);
         _v.subVectors(it.pos, _c);
         const d2 = _v.lengthSq();
         if (d2 >= r * r) continue;
+        if (c.car && this.room.drawnOn) { if (above === null) above = this.room.drawnOn(it.pos.x, it.pos.z, it.pos.y, 1) > 0.5; if (above) continue; }
         const d = Math.sqrt(d2);
         if (d < 1e-5) { _v.set(0, 1, 0); } else _v.multiplyScalar(1 / d);
         it.pos.addScaledVector(_v, r - d);

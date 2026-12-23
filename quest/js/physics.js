@@ -71,6 +71,7 @@ export function createPhysics(room) {
 
   // furniture: solid blocks + the surfaces food can sit on
   for (const b of room.blockers) {
+    if (b.car) continue;      // (a car's real shape is in the colliders)
     const h = b.y1 ?? 0.5;
     addStatic(new CANNON.Box(new CANNON.Vec3((b.x1 - b.x0) / 2, h / 2, (b.z1 - b.z0) / 2)), (b.x0 + b.x1) / 2, h / 2, (b.z0 + b.z1) / 2, null, true);
   }

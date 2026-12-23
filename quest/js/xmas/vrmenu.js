@@ -19,7 +19,7 @@ const ORDER = ['tommy', 'charli', 'joan', 'karen', 'paul', 'lisa', 'michael', 's
 const SCREENS = {
   start: { t: ["Christmas Day at Nan's", 'Point at a card and squeeze the trigger'], items: () => [{ id: 'help', kind: 'big', icon: 'help', name: 'How to play', sub: 'A 20 second look', color: V.GREEN }, { id: 'play', kind: 'big', icon: 'play', name: 'Play', sub: 'Come on in', hero: 1 }, { id: 'comfort', kind: 'big', icon: 'chair', name: 'Comfort', sub: 'Sit, turn, walk', color: '#2a3f7a' }] },
   who: { t: ['Who are you?'], items: () => ORDER.map(id => ({ id, kind: 'person', name: nameOf(id), sub: SUB[id], color: FAMILY[id].color, img: IMG[id] })) },
-  house: { t: ['Which house?'], items: () => [{ id: 'sandybay', kind: 'photo', name: "Nan's new house", sub: 'Sandy Bay', img: IMG.sandybay }, { id: 'tewkes', kind: 'photo', name: "Nan's old house", sub: '10 Tewkes Road', img: IMG.tewkes }] },
+  house: { t: ['Which house?'], items: () => [{ id: 'sandybay', kind: 'photo', name: 'Sandy Bay', sub: '', img: IMG.sandybay }, { id: 'tewkes', kind: 'photo', name: 'Tewkes Road', sub: '', img: IMG.tewkes }] },
   what: { t: ['What shall we play?'], items: () => [{ id: 'hangry', kind: 'photo', name: "Nan's Hangry", sub: 'Find her food, fill her up', img: IMG.hangry, notNan: "Nan can't feed herself" }, { id: 'fling', kind: 'photo', name: 'Fling the Family', sub: 'Furthest fling wins', img: IMG.fling }, { id: 'roam', kind: 'photo', name: 'Free Roam', sub: 'No timer, go wild', img: IMG.roam }] },
 };
 const R = 1.42, EYE = 1.6;      // (how far away the cards hang, and the height they're turned to face)

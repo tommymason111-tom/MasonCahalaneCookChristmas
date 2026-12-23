@@ -17,7 +17,7 @@ function build(room) {
     for (let i = Math.floor(x0 / CELL); i <= Math.floor(x1 / CELL); i++) for (let j = Math.floor(z0 / CELL); j <= Math.floor(z1 / CELL); j++) { const k = i * 4096 + j; let l = grid.get(k); if (!l) grid.set(k, l = []); l.push(b); }
   };
   for (const c of room.colliders || []) if (c && c.min && c.max) add(c.min.x, c.min.y, c.min.z, c.max.x, c.max.y, c.max.z);
-  for (const b of room.blockers || []) if (b && !b.soft && !b.door && (b.y1 ?? 0) >= 1.5) add(      // (not an open door's keep-clear space: the door itself is what's solid)
+  for (const b of room.blockers || []) if (b && !b.soft && !b.door && !b.car && (b.y1 ?? 0) >= 1.5) add(      // (not an open door's keep-clear space: the door itself is what's solid; nor a car's: its own shape is in the colliders)
    b.x0, (b.y0 ?? 0) - 0.5, b.z0, b.x1, b.y1, b.z1, true);
   return { boxes, grid, n: (room.colliders || []).length + (room.blockers || []).length, m: still(room) };
 }

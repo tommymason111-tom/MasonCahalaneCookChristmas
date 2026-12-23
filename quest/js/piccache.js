@@ -47,14 +47,15 @@ let keysIn; const keysP = new Promise(r => { keysIn = r; });      // (what's kep
 // (the headset's hallway has Nan's hall floor whichever house it is, and wants it first of all)
 const HALL = /\|hall /; let hallIn; export const hallPics = new Promise(r => { hallIn = r; });
 // (again: another house in the same page (the headset): its pictures read in too, and the same house's again)
-export function preload({ skip = [], again = false } = {}) {
+//   tier: whose family photos to fetch, of the ready-made ones (they're taken at each device's own quality)
+export function preload({ skip = [], again = false, tier = null } = {}) {
   if (again) pre = null;
   return pre || (pre = (async () => { const t0 = performance.now();
-    try { const db = await open(); if (!db) { keysIn(new Set()); await fromPacks(new Set(), skip, again); return; }
+    try { const db = await open(); if (!db) { keysIn(new Set()); await fromPacks(new Set(), skip, tier); return; }
       // (the keys first: big records read on their own when they're wanted (a finished skin: getData) are left where they are)
       const keys = await new Promise((res) => { try { const out = [], rq = db.transaction(STORE, 'readonly').objectStore(STORE).openKeyCursor();
         rq.onsuccess = () => { const c = rq.result; if (!c) return res(out); out.push(c.key); c.continue(); }; rq.onerror = () => res(out); } catch (e) { res([]); } });
-      const have = new Set(keys.map(k => short(String(k)))); keysIn(have); const packed = fromPacks(have, skip, again);
+      const have = new Set(keys.map(k => short(String(k)))); keysIn(have); const packed = fromPacks(have, skip, tier);
       const st = db.transaction(STORE, 'readonly').objectStore(STORE);
       const recs = await Promise.all(keys.filter(k => !String(k).startsWith('fin|')).map(k => new Promise((res) => { try { const rq = st.get(k); rq.onsuccess = () => res([k, rq.result]); rq.onerror = () => res([k, null]); } catch (e) { res([k, null]); } })));
       await Promise.all(recs.map(async ([key, v]) => { if (!v || !(v.blob || v.data)) return; if (v.group) groups.set(v.group, key); if (skip.some(x => String(key).includes(x)) && !HALL.test(key)) return;
@@ -67,8 +68,8 @@ export function preload({ skip = [], again = false } = {}) {
 }
 // this house's ready-made pictures and small things, if any of them aren't kept here yet. (If they're slow to come, the house isn't
 // held up for them: it's painted here, as it always was)
-async function fromPacks(have, skip, again) { if (NOPACKS) return;
-  const want = READY.packs.filter(P => P.house && !skip.includes(P.house) && !P.keys.every(h => have.has(h))); if (!want.length) return;
+async function fromPacks(have, skip, tier) { if (NOPACKS) return;
+  const want = READY.packs.filter(P => P.house && !skip.some(x => x.includes('/' + P.house)) && (!P.tier || P.tier === tier) && !P.keys.every(h => have.has(h))); if (!want.length) return;
   const all = Promise.all(want.map(async (P) => { const m = await openPack(P); await Promise.all([...m].map(async ([key, q]) => { if (have.has(short(key)) || mem.has(key)) return; const r = q.open(); if (r.data) { mem.set(key, r.data); stats.n++; } else try { mem.set(key, await createImageBitmap(r.blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' })); stats.n++; } catch (e) {} put(key, q.group, { ...r, group: q.group, t: Date.now() }); })); if (P.house === 'hall') hallIn(); packs.delete(P.f); }));
   await Promise.race([all.catch(() => {}), new Promise(r => setTimeout(r, 6000))]); }
 // (a picture stays unpacked after it's drawn: the same one can be asked for twice (one carpet in two rooms); release() lets them all go)

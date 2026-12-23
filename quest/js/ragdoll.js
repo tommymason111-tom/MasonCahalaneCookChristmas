@@ -127,10 +127,11 @@ const skinCache = (() => {
   const hs = (a) => { if (!a) return ''; let h = 7; for (let i = 0; i < a.count; i += 7) h = (Math.imul(h, 31) + Math.round(a.getX(i) * 255) + (a.itemSize > 2 ? Math.round(a.getZ(i) * 255) * 257 : 0)) | 0; return ':' + h; };      // (how the head's turn is shared, see headShare)
   const fp = (src) => { const p = src.geometry.attributes.position, n = p.count; let h = n | 0; const step = Math.max(1, Math.floor(n / 512)); for (let i = 0; i < n; i += step) h = (Math.imul(h, 31) + Math.round(p.getX(i) * 1e4) + Math.round(p.getY(i) * 1e4) * 7 + Math.round(p.getZ(i) * 1e4) * 13) | 0; return n + ':' + h + ':' + (src.geometry.index ? src.geometry.index.count : 0) + hs(src.geometry.attributes._headw); };
   return {
-    // (the key straight away; read(): what's kept under it, or null)
+    // (the key straight away; read(): what's kept under it, or null. A phone and a headset have the same ready-made pictures (famtex.js), so everyone's
+    //  body comes out the same on either, and the ready-made ones do for both. By how big the picture is otherwise)
     async get(rag, url, src) {
       const out = { key: null, hit: null, read: () => this.read(out) };
-      try { if (!rag._optsKey) return out; out.key = [url, fp(src), import.meta.url.split('?')[1] || '', skinCaps().skin, rag._optsKey].join('|'); } catch (e) { out.key = null; }
+      try { if (!rag._optsKey) return out; out.key = [url, fp(src), import.meta.url.split('?')[1] || '', famtex.canAstc() ? 'packed' : skinCaps().skin, rag._optsKey].join('|'); } catch (e) { out.key = null; }
       return out;
     },
     async read(out) { if (!out.key) return null;
