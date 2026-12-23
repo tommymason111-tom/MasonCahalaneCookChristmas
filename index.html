@@ -39,7 +39,7 @@
     "./js/levels/outsun.js": "./js/levels/outsun.js?v=c93d9597ba",
     "./js/levels/park.js": "./js/levels/park.js?v=80bb49a490",
     "./js/levels/park_bits.js": "./js/levels/park_bits.js?v=7c2a5258b6",
-    "./js/levels/park_builds.js": "./js/levels/park_builds.js?v=9d85da4f4d",
+    "./js/levels/park_builds.js": "./js/levels/park_builds.js?v=b0ba200d9f",
     "./js/levels/park_gate.js": "./js/levels/park_gate.js?v=35badd1a25",
     "./js/levels/park_gate2.js": "./js/levels/park_gate2.js?v=b03dedd668",
     "./js/levels/park_homes.js": "./js/levels/park_homes.js?v=ae6245de76",
@@ -178,10 +178,10 @@
     "./js/xmas/hitwords.js": "./js/xmas/hitwords.js?v=dfd8c981d2",
     "./js/xmas/hud.js": "./js/xmas/hud.js?v=9293050b3d",
     "./js/xmas/ledger.js": "./js/xmas/ledger.js?v=1349f3b11d",
-    "./js/xmas/life.js": "./js/xmas/life.js?v=1700ec44fe",
+    "./js/xmas/life.js": "./js/xmas/life.js?v=adacdff966",
     "./js/xmas/loose.js": "./js/xmas/loose.js?v=b8e96bc13e",
     "./js/xmas/main.js": "./js/xmas/main.js?v=555d021c95",
-    "./js/xmas/menu.js": "./js/xmas/menu.js?v=448f00521e",
+    "./js/xmas/menu.js": "./js/xmas/menu.js?v=763ebfeb3c",
     "./js/xmas/moves.js": "./js/xmas/moves.js?v=dfe66d0fec",
     "./js/xmas/nanglow.js": "./js/xmas/nanglow.js?v=ad07a6f51a",
     "./js/xmas/procbinds.js": "./js/xmas/procbinds.js?v=3e0a659b5b",
@@ -221,7 +221,7 @@
 }
   </script>
   <!-- scripts -->
-  <link rel="modulepreload" href="./js/xmas/menu.js?v=448f00521e">
+  <link rel="modulepreload" href="./js/xmas/menu.js?v=763ebfeb3c">
   <link rel="modulepreload" href="./js/xmas/family.js?v=889f37852e">
   <link rel="modulepreload" href="./js/xmas/blackbox.js?v=096afc7996">
   <link rel="modulepreload" href="./js/xmas/fingermarks.js?v=e0518f32c1">
@@ -255,7 +255,7 @@
   <link rel="modulepreload" href="./js/xmas/carols.js?v=06b64f939a">
   <link rel="modulepreload" href="./js/xmas/teddy.js?v=02b95e264b">
   <link rel="modulepreload" href="./js/xmas/teddybody.js?v=5a114159ba">
-  <link rel="modulepreload" href="./js/xmas/life.js?v=1700ec44fe">
+  <link rel="modulepreload" href="./js/xmas/life.js?v=adacdff966">
   <link rel="modulepreload" href="./js/xmas/loose.js?v=b8e96bc13e">
   <link rel="modulepreload" href="./js/sweep.js?v=10f39059b6">
   <link rel="modulepreload" href="./js/wind.js?v=25099ad943">
@@ -329,7 +329,7 @@
   <link rel="modulepreload" href="./js/levels/outsun.js?v=c93d9597ba">
   <link rel="modulepreload" href="./js/levels/clubin.js?v=435a088844">
   <link rel="modulepreload" href="./js/levels/park_homes.js?v=ae6245de76">
-  <link rel="modulepreload" href="./js/levels/park_builds.js?v=9d85da4f4d">
+  <link rel="modulepreload" href="./js/levels/park_builds.js?v=b0ba200d9f">
   <link rel="modulepreload" href="./js/levels/bay.js?v=d24ff1c31f">
   <link rel="modulepreload" href="./js/levels/park_bits.js?v=7c2a5258b6">
   <link rel="modulepreload" href="./js/levels/parkmap.js?v=2f1d50f57c">
@@ -427,6 +427,13 @@
     (() => { try { fetch('./version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
       if (!j || !j.v || j.v === window.GAME_BUILD) return; const k = 'xm_reload_' + j.v; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1');
       const u = new URL(location.href); u.searchParams.set('v', j.v); location.replace(u.toString()); }).catch(() => {}); } catch (e) {} })();
+    // ONE OF THE GAME'S SCRIPTS NEVER CAME (the wifi dropping for a moment, or the browser letting go of one, which it does now and then): a page
+    // never asks for a script twice, so it'd sit on the title for good with nothing working. It's loaded again instead, as soon as the internet's
+    // answering, and six times in a row at the most (a bit longer each time)
+    (() => { let bad = false; const K = 'xm_again', n = () => { try { return +sessionStorage.getItem(K) || 0; } catch (e) { return 9; } };
+      const again = (ms) => setTimeout(() => fetch('./version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => { if (!r.ok) throw r.status; sessionStorage.setItem(K, n() + 1); location.reload(); }).catch(() => again(2000)), ms);
+      window.addEventListener('error', (e) => { const t = e.target; if (bad || !t || t.tagName !== 'SCRIPT' || !t.src) return; bad = true; if (n() < 6) again(200 * 2 ** n()); }, true);
+      window.addEventListener('load', () => { if (!bad) try { sessionStorage.removeItem(K); } catch (e) {} }); })();
     // the scripts kept on the device for good, so opening it again is quick (sw.js: online only, not for the tests)
     try { performance.setResourceTimingBufferSize(1500); } catch (e) {}      // (every file this visit fetched is remembered, so sw.js can be asked to keep them: js/line.js)
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw=1/.test(location.search))) window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
@@ -1192,7 +1199,7 @@
       <div class="nav"><button class="big green" id="play-flat">▶ Play on this screen</button><button class="big" id="enter-vr" hidden>🥽 Play in VR</button></div>
       <div class="howto"><div class="on-ph"><b>📱 How to play</b>Left thumb on the joystick to walk. Drag anywhere else to look round. Tap food to pick it up, and people to give them a nudge.</div><div class="on-pc"><b>⌨️ How to play</b>W A S D or the arrows to walk, drag with the mouse to look round. Click things to pick them up, F to throw, E to eat, C to sit, Shift to run.</div></div></div></section>
   </div>
-  <script type="module" src="./js/xmas/menu.js?v=448f00521e"></script>
+  <script type="module" src="./js/xmas/menu.js?v=763ebfeb3c"></script>
   <script type="module" src="./js/xmas/main.js?v=555d021c95"></script>
 </body>
 </html>
