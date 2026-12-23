@@ -119,9 +119,11 @@ def trousers(i, x0, L, m, yaw=0.0, seed=1, hang='#2a2a2c'):
     P(net(f'gb{i}', lambda a, b: np.stack([b * 0.017, a * 0.153, 0 * a + T0 - L * 0.98], 1), [-1, 1], [-1, 1], m, 2, front=(0, 0, -1)))
     for s in (-1, 1): P(onto(tube(f'cr{i}{s}', [(-0.0165, s * 0.07, T0 - 0.03), (-0.0205, s * 0.075, T0 - L * 0.55), (-0.0175, s * 0.08, T0 - L + 0.004)], 0.0016, m, 6, 3)))
 
+SPREAD, CLOSE = (-1.2, 0.30), (-0.548, 0.137)
 @thing('sc-robe', set='sandybay', tex=384, tris=3200, cage=0.017, view=(62, 6), **O)
 def sc_robe():
-    X = lambda i: -0.548 + i * 0.137; rib = lambda c: knit('rib' + c, c, 0.005, axis='y')
+    X = lambda i: SPREAD[0] + i * SPREAD[1]      # (made well apart, so the light gets between them, and hung close together afterwards: close_up below)
+    rib = lambda c: knit('rib' + c, c, 0.005, axis='y')
     garment(0, X(0), 0.60, knit('red', '#b3142a', 0.011, axis='y'), yaw=4, seed=1, cuff=rib('#8f0f20'), neck=rib('#8f0f20'), buttons=('#d8b45a', 5, 0.0075), srx=0.019)                                   # a red cardigan, gold buttons
     garment(1, X(1), 0.84, ditsy('blouse', '#efe3d2', ['#c8506a', '#6d86b0', '#d98a4a'], 0.050, 0.30, '#8aa37a'), yaw=-3, seed=2, flare=1.12, collar=cotton('bcl', '#f3e9db', '#e8dccb'), fold=0.012, sleeve=0.40)  # a cream tunic with little flowers
     garment(2, X(2), 1.10, weave('denimdress', lambda n, x, y, z: n.mix(n.mix('#5a6a8a', '#475775', n.noise(0.004, 3, at=n.scale(n.obj(), (1, 1, 0.12)))), '#f2efe6', n.map(n.voronoi(0.034, rand=0.0), 0.17, 0.21, 1, 0))), hw=0.175, yaw=2, seed=3, flare=1.22, waist=0.86, sleeve=0.20, belt=leather('belt', '#5b3a22', '#744c2c'), fold=0.016)   # a blue spotted dress and its belt
@@ -380,15 +382,15 @@ def sc_drawer_c():
 
 # ------------------------------------------------------------------ BOTH BEDROOMS: the radiators, the little telly, the tie-backs, the switches and sockets, the doors' levers
 @thing('sc-radiator', set='sandybay', tex=192, tris=330, cage=0.006, view=(30, 24), **O)
-def sc_radiator(): rad(1.0, 0.17, 30)
+def sc_radiator(): rad(1.0, 0.17, 20)
 @thing('sc-radiator-s', set='sandybay', tex=128, tris=330, cage=0.006, view=(30, 24), **O)
-def sc_radiator_s(): rad(0.6, 0.13, 18)
+def sc_radiator_s(): rad(0.6, 0.13, 12)
 def rad(W, Z0, P, H=0.50):
     """a double panel radiator, W x 0.5: the wall at y = 0, the floor at z = 0 (its underside at Z0); its thermostat on the right, its pipes to the floor"""
     w = white('enamel', '#f4f4f1', 0.6)
-    def flute(x, z): t = np.abs(((x / W + 0.5) * P) % 1 - 0.5) * 2; e = np.minimum(z - 0.028, H - 0.028 - z); k = np.clip(e / 0.02, 0, 1); k = k * k * (3 - 2 * k); s = np.clip((0.62 - t) / 0.22, 0, 1); s = s * s * (3 - 2 * s); ed = np.clip((W / 2 - 0.022 - np.abs(x)) / 0.004, 0, 1); return s * k * ed
-    f = grid('face', lambda U, V: ((U - 0.5) * (W - 0.004), -0.094 - 0.0075 * flute((U - 0.5) * W, V * H), Z0 + 0.002 + V * (H - 0.004)), 480, 60, w, None, 60); onto(f)
-    b = box('body', (W, 0.062, H), w, (0, -0.063, Z0 + H / 2), r=0.006, seg=4, lo=1); g = mat('dark', '#6d6e6c', 0.1)
+    def flute(x, z): t = np.abs(((x / W + 0.5) * P) % 1 - 0.5) * 2; e = np.minimum(z - 0.028, H - 0.028 - z); k = np.clip(e / 0.026, 0, 1); k = k * k * (3 - 2 * k); s = np.clip((0.68 - t) / 0.34, 0, 1); s = s * s * (3 - 2 * s); ed = np.clip((W / 2 - 0.022 - np.abs(x)) / 0.004, 0, 1); return s * k * ed
+    f = grid('face', lambda U, V: ((U - 0.5) * (W - 0.004), -0.0950 - 0.0075 * flute((U - 0.5) * W, V * H), Z0 + 0.002 + V * (H - 0.004)), 480, 60, w, None, 60); onto(f)
+    b = box('body', (W, 0.062, H), w, (0, -0.063, Z0 + H / 2), r=0.006, seg=4, lo=1); less(LOW[b.name], lambda c: c.y > -0.034 or c.z < Z0 + 0.003, 0.12); g = mat('dark', '#6d6e6c', 0.1)
     # the grille along the top, the panels at its ends
     ng = round(W * 46); [onto(box('gr%d' % i, (0.0115, 0.040, 0.002), g, (-W / 2 + 0.04 + i * (W - 0.08) / (ng - 1), -0.063, Z0 + H + 0.0002))) for i in range(ng)]
     for s in (-1, 1): onto(box('se%d' % s, (0.002, 0.054, H - 0.03), w, (s * (W / 2 + 0.0006), -0.063, Z0 + H / 2), r=0.0008, seg=2)); onto(*[box('sv%d%d' % (s, j), (0.0014, 0.034, 0.005), g, (s * (W / 2 + 0.0014), -0.063, Z0 + 0.10 + j * 0.03)) for j in range(11)])
@@ -443,9 +445,9 @@ def _mk(nm, P, r, m, side, closed): return _tube(nm, [Vector(p) for p in P], [r]
 def rocker(nm, x, z, m, up=True, w=0.024, h=0.048):
     """a rocker switch, one end pressed in"""
     o = box(nm, (w, 0.006, h), m, (0, 0, 0), r=0.0016, seg=3, lo=0); place(o, (x, -0.0105, z), (3.4 if up else -3.4, 0, 0)); onto(o); onto(box(nm + 'g', (w + 0.0022, 0.0012, h + 0.0022), mat('gap', '#3a3a3a', 0.05), (x, -0.0080, z), r=0.0004, seg=1)); return o
-@thing('sc-socket', set='sandybay', tex=96, tris=48, cage=0.004, view=(18, 14), **O)
+@thing('sc-socket', set='sandybay', tex=96, tris=48, cage=0.0075, view=(18, 14), **O)
 def sc_socket(): sock(white('pvc', '#f6f6f3', 0.6), white('pvc', '#f6f6f3', 0.6), white('capw', '#ebebe7', 0.5))
-@thing('sc-socket-steel', set='sandybay', tex=96, tris=48, cage=0.004, view=(18, 14), **O)
+@thing('sc-socket-steel', set='sandybay', tex=96, tris=48, cage=0.0075, view=(18, 14), **O)
 def sc_socket_steel(): st = brushed(); sock(st, black('ins', '#1b1b1d', 0.5), st)
 def sock(w, w2, cap):
     """a white double socket, its switches off: the wall at y = 0, z = 0 its middle"""
@@ -455,7 +457,7 @@ def sock(w, w2, cap):
         for dx, dz, ww, hh in ((0, 0.0035, 0.0062, 0.0094), (-0.0112, -0.0185, 0.0076, 0.0052), (0.0112, -0.0185, 0.0076, 0.0052)): onto(box('h%d%d' % (s, dx * 1e4), (ww, 0.0016, hh), dk, (x + dx, -0.0097, dz), r=0.0004, seg=1))
         rocker('rk%d' % s, x + s * 0.0145, 0.0285, w2, False, 0.0145, 0.0185); onto(box('rr%d' % s, (0.0085, 0.0008, 0.0022), mat('redm', '#c8302a', 0.4), (x + s * 0.0145, -0.0138, 0.0338), (3, 0, 0)))
     for s in (-1, 1): screw('sc%d' % s, (s * 0.0605 * 0 + s * 0.0665, -0.0088, 0.0), 0.0032, 'y', cap)
-@thing('sc-switch', set='sandybay', tex=64, tris=48, cage=0.004, view=(18, 14), **O)
+@thing('sc-switch', set='sandybay', tex=64, tris=48, cage=0.0075, view=(18, 14), **O)
 def sc_switch():
     w = white('pvc', '#f6f6f3', 0.6); box('pl', (0.086, 0.0090, 0.086), w, (0, -0.0045, 0), r=0.0032, seg=4, lo=1); rocker('rk', 0, 0, w, True)
     for s in (-1, 1): screw('sc%d' % s, (s * 0.0302, -0.0088, 0), 0.0032, 'y', white('capw', '#ebebe7', 0.5))
@@ -467,9 +469,9 @@ def steel_plate(n):
     for s in (-1, 1): screw('sc%d' % s, (s * (W / 2 - 0.0085), -0.0068, 0), 0.0032, 'y', st)
     for q in bpy.data.objects:      # (a thinner plate: its rockers come forward less)
         if q.name.startswith(('rk',)): q.data.transform(Matrix.Translation((0, 0.0018, 0)))
-@thing('sc-steel1', set='sandybay', tex=64, tris=48, cage=0.004, view=(18, 14), **O)
+@thing('sc-steel1', set='sandybay', tex=64, tris=48, cage=0.0075, view=(18, 14), **O)
 def sc_steel1(): steel_plate(1)
-@thing('sc-steel2', set='sandybay', tex=64, tris=48, cage=0.004, view=(18, 14), **O)
+@thing('sc-steel2', set='sandybay', tex=64, tris=48, cage=0.0075, view=(18, 14), **O)
 def sc_steel2(): steel_plate(2)
 
 @thing('sc-lever', set='sandybay', tex=96, tris=190, cage=0.004, view=(26, 16), **O)
@@ -544,11 +546,11 @@ def plate(m, dk):
     """a lever on its long backplate, its keyhole under it: z = 0 the lever's height"""
     box('bp', (0.034, 0.010, 0.222), m, (0, -0.005, -0.061), r=0.0045, seg=4, lo=1); onto(torus('rs', 0.0128, 0.0010, dk, (0, -0.0102, 0), (90, 0, 0), 40, 6))
     tube('lv', [(0, -0.008, 0), (0, -0.034, 0), (-0.004, -0.047, 0), (-0.018, -0.0535, 0), (-0.062, -0.0545, 0.001), (-0.108, -0.0530, 0.0005), (-0.122, -0.0480, 0)], [0.0100, 0.0095, 0.0098, 0.0098, 0.0092, 0.0086, 0.0066], m, 20, 6, 6, 1)
-    c = chrome(); onto(cyl('ky', 0.0086, 0.0086, 0.0040, c, (0, -0.0095, -0.108), (90, 0, 0), 36, None, 0.0008)); onto(box('kb', (0.0094, 0.0036, 0.018), c, (0, -0.0095, -0.120), r=0.0040, seg=3)); onto(box('ks', (0.0016, 0.0012, 0.0080), mat('slot', '#0c0c0d', 0.05), (0, -0.0136, -0.108)))
+    c = chrome(); onto(cyl('ky', 0.0086, 0.0086, 0.0040, c, (0, -0.0095, -0.108), (90, 0, 0), 36, None, 0.0008)); onto(box('kb', (0.0094, 0.0036, 0.018), c, (0, -0.0095, -0.120), r=0.0040, seg=3)); onto(box('ks', (0.0026, 0.0014, 0.0100), mat('slot', '#0c0c0d', 0.05), (0, -0.0136, -0.110)))
     for z in (0.034, -0.156): screw('ps%d' % (z * 1e3), (0, -0.0100, z), 0.0036, 'y', m)
-@thing('sc-plate', set='sandybay', tex=96, tris=170, cage=0.004, view=(26, 14), **O)
+@thing('sc-plate', set='sandybay', tex=96, tris=170, cage=0.0065, view=(26, 14), **O)
 def sc_plate(): plate(mat('satinc', '#c9cdd0', 0.68, True), mat('groove', '#55585b', 0.3))
-@thing('sc-plate-w', set='sandybay', tex=96, tris=170, cage=0.004, view=(26, 14), **O)
+@thing('sc-plate-w', set='sandybay', tex=96, tris=170, cage=0.0065, view=(26, 14), **O)
 def sc_plate_w(): plate(white('pvc', '#f5f5f2', 0.6), mat('gr2', '#b9b9b4', 0.2))
 @thing('sc-letterbox', set='sandybay', tex=96, tris=70, cage=0.004, view=(18, 14), **O)
 def sc_letterbox():
@@ -741,4 +743,11 @@ def sc_linen_b():
     for i, (m, w, d, h, k, r) in enumerate(((tart, 0.300, 0.325, 0.080, 3, -1), (ditsy('sheet', '#f4f2ec', ['#c8708a', '#7a93c0', '#d9a050'], 0.030, 0.30, '#9db58c'), 0.285, 0.310, 0.050, 5, 2), (stripes('pcs', '#f1eee6', '#9cb4c8', 0.024, 'x', 0.35), 0.280, 0.300, 0.034, 4, -2), (cotton('pcw', '#fbfaf6', '#ece9e0'), 0.275, 0.300, 0.030, 4, 1))): folded('t%d' % i, w, d, h, k, m, (0, 0, z), r, i + 21, 1, 0.003); z += h - 0.002
 
 
-if __name__ == '__main__': make()
+def close_up():
+    """the wardrobe's clothes, pushed together along their rail"""
+    import json; p = os.path.join(base.WORK, 'out', 'sc-robe.npz'); D = dict(np.load(p)); v = D['v']
+    if np.ptp(v[:, 0]) < 1.5: return      # (already are)
+    i = np.clip(np.round((v[:, 0] - SPREAD[0]) / SPREAD[1]), 0, 8); v[:, 0] += CLOSE[0] - SPREAD[0] + i * (CLOSE[1] - SPREAD[1]); M = json.loads(str(D['meta'])); M['size'][0] = round(float(np.ptp(v[:, 0])), 4); D['meta'] = np.array(json.dumps(M)); np.savez_compressed(p, **D); print('sc-robe pushed together:', M['size'])
+if __name__ == '__main__':
+    make()
+    if 'sc-robe' in sys.argv and '-q' not in sys.argv: close_up()

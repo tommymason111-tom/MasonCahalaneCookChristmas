@@ -415,11 +415,12 @@ def finish(T, quick=False):
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=math.radians(T.get('unwrap', 62)), island_margin=0.0, area_weight=0.6, correct_aspect=False, scale_to_bounds=False); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale()
     tx = [float(m.get('texel', 1)) if m else 1.0 for m in me.materials]
     if len(set(tx)) > 1: bpy.ops.object.mode_set(mode='OBJECT'); _boost(me, tx); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT')
+    # (fitted by their boxes: following every outline took nine tenths of the time and filled hardly any more of the picture)
     # (packed wearing nothing: Blender squashes the lot to suit the shape of whatever label the first face wears)
     bpy.ops.object.mode_set(mode='OBJECT'); own = list(me.materials); plain = bpy.data.materials.new('_plain')
     for i in range(len(own)): me.materials[i] = plain
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT')
-    bpy.ops.uv.pack_islands(rotate=True, margin=2.5 / T['tex'], margin_method='FRACTION', shape_method='CONCAVE' if len(me.polygons) < 6000 else 'AABB'); bpy.ops.object.mode_set(mode='OBJECT')
+    bpy.ops.uv.pack_islands(rotate=True, margin=2.5 / T['tex'], margin_method='FRACTION', shape_method='AABB'); bpy.ops.object.mode_set(mode='OBJECT')
     for i, q in enumerate(own): me.materials[i] = q
     # baked
     sz = T['tex']; img = {}; cage = T['cage'] or big * 0.02; halves = []
@@ -492,6 +493,7 @@ def _fill(a, alpha):
 def view(T, L, HI, halves, solid, glass, px, big, size, enc, nn):
     """view/<id>.png: the photo, the detailed model, and the game's model from the front and behind (Blender's idea of it: near enough what the game shows)"""
     from PIL import Image
+    if L and not os.environ.get('HI') and not os.environ.get('STUDIO'): return _snap(T, enc, nn)
     s = bpy.context.scene; W = 360; s.render.resolution_x = s.render.resolution_y = W; s.cycles.samples = int(os.environ.get('VIEW', '5')); s.render.film_transparent = False; s.render.image_settings.file_format = 'PNG'; s.cycles.max_bounces = 4 if not glass else 7; s.cycles.transparent_max_bounces = 8
     try: s.cycles.use_denoising = True; s.cycles.denoiser = 'OPENIMAGEDENOISE'
     except Exception: pass
@@ -502,6 +504,30 @@ def view(T, L, HI, halves, solid, glass, px, big, size, enc, nn):
     F = None; shots = []; az, el = T['view']; todo = (('hi', az), ('hi', az + 180))
     if L: F, todo = _final(L, enc, nn), (('hi', az), ('lo', az), ('lo', az + 180)) if os.environ.get('HI') else (('lo', az), ('lo', az + 180))      # (HI=1: the detailed one beside it as well: slow)
     _shots(T, s, W, F, todo, el, solid, glass, fo, co, mid, rad)
+def _snap(T, enc, nn, W=420):
+    """the same picture in a moment, drawn straight from the file the game gets: front and back (STUDIO=1 for the slow one with soft shadows)"""
+    from PIL import Image
+    D = np.load(os.path.join(WORK, 'out', T['id'] + '.npz')); az, el = T['view']; pic = Image.new('RGB', (W * 3, W), 'white'); rf = os.path.join(REF, T['ref'] + '.png'); H, Q = enc.shape[:2]; sun = np.array([-0.45, 0.75, 0.55]); sun = sun / np.linalg.norm(sun)
+    if os.path.exists(rf): q = Image.open(rf).convert('RGB'); q.thumbnail((W, W)); pic.paste(q, ((W - q.width) // 2, (W - q.height) // 2))
+    P = np.concatenate([D[k][:, :3] for k in ('v', 'gv') if k in D]); mid = (P.min(0) + P.max(0)) / 2; rad = float(np.linalg.norm(P.max(0) - P.min(0))) / 2 or 1; N2 = W * 2
+    for n, a in enumerate((az, az + 180)):
+        a, e = math.radians(a), math.radians(el); f = np.array([math.sin(a) * math.cos(e), math.sin(e), math.cos(a) * math.cos(e)]); rt = np.cross([0, 1, 0], f); rt = rt / np.linalg.norm(rt); up = np.cross(f, rt); im = np.full((N2, N2, 3), 0.80, 'f4'); im *= np.linspace(1.12, 0.9, N2)[:, None, None]; z = np.full((N2, N2), -1e9, 'f4')
+        for k, gl in (('v', False), ('gv', True)):
+            if k not in D: continue
+            V = D[k]; I = D['i' if k == 'v' else 'gi'].reshape(-1, 3); q = (V[:, :3] - mid) / rad; X = np.stack([(q @ rt * 0.47 + 0.5) * N2, (0.5 - q @ up * 0.47) * N2, q @ f], 1); nv = V[:, 3:6]
+            for t in (I if not gl else I[np.argsort((q @ f)[I].mean(1))]):
+                A = X[t]; ar = (A[1, 0] - A[0, 0]) * (A[2, 1] - A[0, 1]) - (A[2, 0] - A[0, 0]) * (A[1, 1] - A[0, 1])
+                if ar >= -1e-9 and not gl or abs(ar) < 1e-9: continue
+                x0, y0 = np.maximum(np.floor(A[:, :2].min(0)).astype(int), 0); x1, y1 = np.minimum(np.ceil(A[:, :2].max(0)).astype(int) + 1, N2)
+                if x1 <= x0 or y1 <= y0: continue
+                gx, gy = np.arange(x0, x1) + 0.5, (np.arange(y0, y1) + 0.5)[:, None]; b1 = ((gx - A[0, 0]) * (A[2, 1] - A[0, 1]) - (A[2, 0] - A[0, 0]) * (gy - A[0, 1])) / ar; b2 = ((A[1, 0] - A[0, 0]) * (gy - A[0, 1]) - (gx - A[0, 0]) * (A[1, 1] - A[0, 1])) / ar; b0 = 1 - b1 - b2; d = b0 * A[0, 2] + b1 * A[1, 2] + b2 * A[2, 2]; m = (b0 >= -1e-4) & (b1 >= -1e-4) & (b2 >= -1e-4) & (d > z[y0:y1, x0:x1])
+                if not m.any(): continue
+                B = np.stack([b0[m], b1[m], b2[m]], 1); nr = B @ nv[t]; nr /= np.maximum(np.linalg.norm(nr, axis=1, keepdims=True), 1e-6); h = sun + f; h = h / np.linalg.norm(h)
+                if gl: c = V[t[0], 6:10]; w = min(0.9, float(c[3])); sp = np.clip(np.abs(nr @ h), 0, 1) ** 60; im[y0:y1, x0:x1][m] = im[y0:y1, x0:x1][m] * (1 - w) + (c[:3] ** (1 / 2.2)) * w + sp[:, None] * 0.7; continue
+                uv = np.clip(B @ V[t][:, 6:8], 0, 0.9999); r, c = (uv[:, 1] * H).astype(int), (uv[:, 0] * Q).astype(int); g = nn[r, c, 2]; met = g > 0.5; ro = np.clip(1 - (g - met * 0.55) * 2, 0.05, 1); bp = nn[r, c, :2] * 2 - 1; nr = nr + (rt * bp[:, :1] - up * bp[:, 1:2]) * 0.8; nr /= np.linalg.norm(nr, axis=1, keepdims=True); li = 0.50 + 0.16 * nr[:, 1] + 0.62 * np.clip(nr @ sun, 0, 1); sp = np.clip(nr @ h, 0, 1) ** (4 + 160 * (1 - ro) ** 2) * (1 - ro) * (0.9 + met)
+                z[y0:y1, x0:x1][m] = d[m]; im[y0:y1, x0:x1][m] = np.clip(enc[r, c] * np.clip(li, 0, 1.25)[:, None] ** (1 / 1.6), 0, 1) + sp[:, None] * 0.6
+        pic.paste(Image.fromarray((np.clip(im, 0, 1) * 255).astype('u1')).resize((W, W), Image.BOX), (W * (n + 1), 0))
+    pic.save(os.path.join(WORK, 'view', T['id'] + '.png'))
 def _final(L, enc, nn):
     m = bpy.data.materials.new('_final'); m.use_nodes = True; n = N(m); b = n.k['Principled BSDF']; ims = {}
     for k, a, cs in (('c', enc, 'sRGB'), ('g', nn[..., 2:3].repeat(3, 2), 'Non-Color'), ('n', np.stack([nn[..., 0], 1 - nn[..., 1], np.sqrt(np.clip(1 - (nn[..., 0] * 2 - 1) ** 2 - (nn[..., 1] * 2 - 1) ** 2, 0, 1)) * 0.5 + 0.5], -1), 'Non-Color')):
