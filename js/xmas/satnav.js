@@ -92,7 +92,7 @@ export class SatNav {
   // fingers up at it: the pointing finger's put out as the hand gets near, and the tip going in through the front of a button presses it (a hand that comes at it from the side or behind, off the wheel, doesn't)
   fingers(p) {
     let hot = -1; p.handPose = this.poses; _inv.copy(this.m.matrixWorld).invert();
-    for (const h of p.hands) { const side = h.handedness; if (side !== 'left' && side !== 'right') continue; const A = this.arm[side] || (this.arm[side] = { near: false, ready: false }); if (!fingerTip(side, _v)) { A.near = A.ready = false; this.poses[side] = null; continue; }
+    for (const h of p.hands) { const side = h.handedness; if (side !== 'left' && side !== 'right') continue; const A = this.arm[side] || (this.arm[side] = { near: false, ready: false }); if ((this.D.wheel && this.D.wheel.holds(h)) || !fingerTip(side, _v)) { A.near = A.ready = false; this.poses[side] = null; continue; }
       _v.applyMatrix4(_inv); const { x, y, z } = _v, S = this.S; A.near = Math.abs(x) < S.w / 2 + 0.05 && Math.abs(y) < S.h / 2 + 0.05 && z > -0.05 && z < 0.17; this.poses[side] = A.near ? FINGER : null;
       if (!A.near) { A.ready = false; if (this.aim(h)) { const i = this.button(_v.x, _v.y, 0.006); if (i >= 0) hot = i; } continue; }
       const i = this.button(x, y, 0.004); if (i >= 0 && z < 0.06) hot = i; if (z > 0.012) A.ready = true; else if (A.ready && z < 0.004) { A.ready = false; if (i >= 0) this.press(i, h); } }
