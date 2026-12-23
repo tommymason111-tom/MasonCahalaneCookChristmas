@@ -234,7 +234,7 @@ def slab(h, pts, y, t=.042, tint=(250, 212, 172), edge=None, gloss=.55, dots=60,
 BT = 1.08                                  # how high the bars are
 def counters(h):
     """the front counter: oak on blue boarding from pier to pier, open underneath, with posts; and the little one in the corner"""
-    h.group = 'bar'; oak = (314, 254, 204); cladding(h, .98, 1.565, 3.45, 4.3); cladding(h, 3.985, 4.62, 3.45, 4.3); y = BT - .042
+    h.group = 'bar'; oak = (330, 236, 172); cladding(h, .98, 1.565, 3.45, 4.3); cladding(h, 3.985, 4.62, 3.45, 4.3); y = BT - .042
     slab(h, [(.93, 3.34), (1.93, 3.34), (2.02, 3.44), (2.02, 4.5), (.93, 4.5)], BT, tint=oak, lay='wood'); slab(h, [(2.022, 3.44), (3.94, 3.44), (3.94, 4.46), (2.022, 4.46)], BT, tint=oak, lay='wood'); slab(h, [(3.942, 3.44), (4.03, 3.34), (4.76, 3.34), (4.98, 3.52), (4.98, 4.5), (3.942, 4.5)], BT, tint=oak, lay='wood')
     for u in (1.06, 1.49, 4.08, 4.54): bracket(h, u, 3.45, 0, .1)
     for u, s in ((1.565, 1), (3.985, -1), (.98, -1), (4.62, 1)): bracket(h, u, 3.56, s * math.pi / 2, .22); bracket(h, u, 4.18, s * math.pi / 2, .22)
