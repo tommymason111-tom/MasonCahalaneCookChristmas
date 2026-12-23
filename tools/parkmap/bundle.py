@@ -14,6 +14,7 @@ for name, L in (('near', near), ('rest', rest)):
     for k, b in L.items(): idx[k] = [at, len(b)]; at += len(b)
     h = json.dumps(idx, separators=(',', ':')).encode(); b = struct.pack('<I', len(h)) + h + b''.join(L.values()); open(os.path.join(OUT, name + '.sqs'), 'wb').write(b); files[name] = hashlib.sha256(b).hexdigest()[:8]; print(name, len(L), 'squares', round(len(b) / 1024), 'KB')
 b = open(os.path.join(D, 'far.bin'), 'rb').read(); open(os.path.join(OUT, 'far.sqs'), 'wb').write(b); files['far'] = hashlib.sha256(b).hexdigest()[:8]; print('far', round(len(b) / 1024), 'KB')
+if os.path.exists(os.path.join(D, 'shade.bin')): b = open(os.path.join(D, 'shade.bin'), 'rb').read(); open(os.path.join(OUT, 'shade.bin'), 'wb').write(b); print('shade', round(len(b) / 1024), 'KB')      # (the long shadows: shade.py)
 layers = [l if isinstance(l, str) else l.get('name', l.get('n')) if isinstance(l, dict) else l[0] for l in json.load(open(os.path.join(ROOT, 'tools', 'park', 'layers.json')))] if os.path.exists(os.path.join(ROOT, 'tools', 'park', 'layers.json')) else None
 have = sorted(P['squares']); M = {k: v for k, v in P.items() if k != 'squares'}; M['files'] = files; M['near'] = sorted(near); M['all'] = have; M['layers'] = P.get('layers') or layers
 open(os.path.join(ROOT, 'js', 'levels', 'parkmap.js'), 'w').write('// (written by tools/parkmap/bundle.py: which squares of Sandy Bay there are, its streams and sea, the steps over the wall, its street names)\nexport default ' + json.dumps(M, separators=(',', ':')) + ';\n')
