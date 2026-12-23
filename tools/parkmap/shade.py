@@ -13,7 +13,11 @@ def sun():
 def shapes(name, key, level):
     b = gzip.decompress(open(os.path.join(ROOT, 'assets', 'park', name + '.tex'), 'rb').read()); n = struct.unpack('<I', b[:4])[0]; H = json.loads(b[4:4 + n]); at = 4 + n; out = {}
     for k, v in H[key].items():
-        r = v.get(level) or v['near']; P = np.frombuffer(b, np.uint16, r['n'] * 3, at + r['p']).reshape(-1, 3) / 65535.0 * r['d'] + r['lo']; I = np.frombuffer(b, np.uint16, r['t'] * 3, at + r['i']).reshape(-1, 3); out[k] = (P, I)
+        r = v.get(level) or v['near']
+        def big(o, n, w):      # (the buildings' lists are packed a column at a time, each number how far it is from the one before, all the high bytes first: park_builds.js, list())
+            if name != 'builds': return np.frombuffer(b, np.uint16, n * w, at + o).reshape(-1, w)
+            q = np.frombuffer(b, np.uint8, n * w * 2, at + o).astype(np.int64); return (np.cumsum((q[:n * w] * 256 + q[n * w:]).reshape(w, n), 1) & 65535).T
+        out[k] = (big(r['p'], r['n'], 3) / 65535.0 * r['d'] + r['lo'], big(r['i'], r['t'] * 3, 1).reshape(-1, 3))
     return out
 def tops(P, I, c=0.2):      # the shape looked down on: how high it is, every 20 cm
     lo = P.min(0) - 2 * c; hi = P.max(0) + 2 * c; w, d = int((hi[0] - lo[0]) / c) + 1, int((hi[2] - lo[2]) / c) + 1; H = np.full((d, w), -9.0, np.float32)

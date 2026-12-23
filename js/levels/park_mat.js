@@ -25,7 +25,9 @@ export const LAYERS = Object.fromEntries(TABLE.map((t, index) => [t[0], { index,
 export const water = new THREE.Vector2();
 export const colour = (hex) => (typeof hex === 'number' ? hex : new THREE.Color(hex).getHex()) + 0;
 
-const N = TABLE.length, BASE = './assets/park/', U = { tC: { value: null }, tN: { value: null }, uWater: { value: water }, uSharp: { value: 0 } };
+const N = TABLE.length, BASE = './assets/park/', U = { tC: { value: null }, tN: { value: null }, uWater: { value: water }, uSharp: { value: 0 }, tW: { value: null } };
+// how each has weathered (wear.webp, made by tools/park/wear.py): 1 mown grass, 2 rough grass, 3 sand and earth, 4 tarmac, 5 paving, 6 boards, 7 walls, 8 roofs; 0 not at all
+const WORN = { lawn: 1, rough: 2, sand: 3, mud: 3, gravel: 3, tarmac: 4, paint: 4, paving: 5, slabs: 5, kerb: 5, deck: 6, timber: 7, lap: 7, render: 7, brick: 7, stone: 7, tiles: 8, pantile: 8 }, WORNF = 'wear.webp', WORNV = /*<wear>*/'7d94d91f'/*</wear>*/;
 const num = (v) => (+v).toFixed(3), arr = (l) => `float[${l.length}]( ${l.map(num).join(', ')} )`;
 let MAT = null, GLASS = null, LOADING = null, fetched = null, lo = null, hi = null, gen = 0, state = 'none';
 
@@ -36,8 +38,8 @@ attribute vec3 color; attribute float lay, part; uniform vec2 uWater;
   attribute vec4 home; attribute float pick;
   vec3 pkColour( float f ) { vec3 c = vec3( floor( f / 65536.0 ), mod( floor( f / 256.0 ), 256.0 ), mod( f, 256.0 ) ) / 255.0; return c * ( c * ( c * 0.305306011 + 0.682171111 ) + 0.012522878 ); }
 #endif
-varying vec4 vPk; varying vec3 vTint; flat varying vec3 vWhat;
-const float PK_BUMP[${N}] = ${arr(TABLE.map(t => t[2]))}; const float PK_WANDER[${N}] = ${arr(TABLE.map(t => t[3]))};
+varying vec4 vPk; varying vec3 vTint; flat varying vec3 vWhat; varying vec3 vWear; flat varying float vWorn;
+const float PK_WORN[${N}] = ${arr(TABLE.map(t => WORN[t[0]] || 0))}; const float PK_METRES[${N}] = ${arr(TABLE.map(t => t[1]))}; const float PK_BUMP[${N}] = ${arr(TABLE.map(t => t[2]))}; const float PK_WANDER[${N}] = ${arr(TABLE.map(t => t[3]))};
 float pkHash( float a, float b ) { return fract( sin( a * 12.9898 + b * 78.233 ) * 43758.5453 ); }`;
 // (glass: color = how wide and tall the window is (in fours of metres) and its number in the home: 0..63 a window, 64..127 one to the floor, 128..191 obscure, 192.. the glass in a front door, 254 a dark one with the street in it, 255 nothing hung in it at all)
 const VERT_MAIN = `
@@ -48,14 +50,15 @@ const VERT_MAIN = `
   #else
     float pkI = 1.0;
   #endif
-  pkW = modelMatrix * pkW; vPk = vec4( uv, pkW.xz ); vWhat = vec3( float( pkL ), float( pkP ), PK_WANDER[ pkL ] + 4.0 * floor( PK_BUMP[ pkL ] * 10.0 + 0.5 ) );
+  pkW = modelMatrix * pkW; vPk = vec4( uv, pkW.xz ); vWhat = vec3( float( pkL ), float( pkP ), PK_WANDER[ pkL ] + 4.0 * floor( PK_BUMP[ pkL ] * 10.0 + 0.5 ) ); vWorn = PK_WORN[ pkL ];
+  { float s = PK_WORN[ pkL ], off = s < 5.5 ? 0.0 : floor( pkI * 7.0 ) * 1.37 + float( pkP ) * 0.61; vWear = vec3( s < 5.5 ? pkW.xz : uv * PK_METRES[ pkL ] + vec2( off, 0.0 ), pkW.y ); }
   if ( pkL == ${LAYERS.water ? LAYERS.water.index : 99} ) vPk.xy += uWater;
   if ( pkP == 8 ) { vTint = color * 4.0; vWhat.y = - 1.0; }      // (a colour lighter than its picture: kept in fours; its picture drawn softer, and dry)
   if ( pkP == 5 ) { float s = floor( color.b * 255.0 + 0.5 ), kind = floor( s / 64.0 ), n = mod( s, 64.0 ), a = pkHash( n, pkI ), b = pkHash( 7.0, pkI );
     float d = kind < 0.5 ? floor( 8.0 * fract( b + step( 0.6, a ) * a ) ) : kind < 1.5 ? 8.0 + step( 0.5, b ) : kind + 8.0;
     vTint = vec3( color.rg * 4.0, floor( 8.0 * pkHash( n + 3.0, pkI ) ) + 0.25 ); vWhat = vec3( d, s > 253.5 ? 5.75 : 5.0 + step( 0.5, kind ) * 0.25 + step( 1.5, kind ) * 0.25, s > 253.5 && s < 254.5 ? - 1.0 : a ); }`;
 const FRAG = `
-uniform mediump sampler2DArray tC, tN; varying vec4 vPk; varying vec3 vTint; flat varying vec3 vWhat;
+uniform mediump sampler2DArray tC, tN; uniform mediump sampler2D tW; varying vec4 vPk; varying vec3 vTint; flat varying vec3 vWhat; varying vec3 vWear; flat varying float vWorn;
 // the sky over the park as the windows and anything shiny show it: the same colours as the real one, some cloud, and the homes and hedges over the road
 vec3 pkSky( vec3 r ) { float y = r.y; vec3 c = mix( vec3( 0.737, 0.783, 0.838 ), vec3( 0.397, 0.552, 0.776 ), smoothstep( 0.0, 0.2, y ) ); c = mix( c, vec3( 0.159, 0.347, 0.686 ), smoothstep( 0.15, 0.85, y ) );
   float k = sin( r.x * 5.3 + sin( r.z * 4.1 + r.y * 6.0 ) * 1.6 ) * sin( r.z * 6.1 + r.y * 9.0 + sin( r.x * 3.2 ) * 1.3 ); return mix( c, vec3( 0.95 ), smoothstep( 0.05, 0.75, k ) * 0.7 * smoothstep( 0.02, 0.25, y ) ); }
@@ -70,8 +73,19 @@ const PICTURE = `
     // (a big stretch of grass or road: it wanders a little lighter and darker, and its picture's pulled about so the repeats don't line up; not block paving, whose courses are straight, nor what's painted on the road)
     if ( w > 0.02 ) { vec2 q = vPk.zw; float a = sin( q.x * 0.21 + sin( q.y * 0.17 ) * 2.1 ) * sin( q.y * 0.26 + sin( q.x * 0.13 ) * 1.7 ), b = sin( q.x * 0.93 + q.y * 0.41 + a * 2.2 ) * sin( q.y * 0.81 - q.x * 0.33 );
       if ( vWhat.x < ${num(LAYERS.paving.index - 0.5)} ) pkUv += vec2( a, b ) * 0.22; c *= 1.0 + ( a * 0.62 + b * 0.38 ) * w * vec3( 0.2, 0.145, 0.13 ); }
-    vec3 pic = texture( tC, vec3( pkUv, vWhat.x ) ).rgb; if ( pkKind < - 0.5 ) pic = mix( textureLod( tC, vec3( pkUv, vWhat.x ), 9.0 ).rgb, pic, 0.6 );
+    vec3 pic = texture( tC, vec3( pkUv, vWhat.x ) ).rgb; if ( pkKind < - 0.5 && vWorn > 2.5 ) pic = mix( textureLod( tC, vec3( pkUv, vWhat.x ), 9.0 ).rgb, pic, 0.6 );
     diffuseColor.rgb = c * pic;
+    // the weather it's had: looked up big and small. Ground: lying as the map lies (the tufts are lit from where the sun really is). Walls and roofs: up and down them
+    { bool up = vWorn > 5.5; vec4 A = texture( tW, up ? vWear.xy * vec2( 0.11, 0.028 ) : vWear.xy * 0.0217 ), B = texture( tW, up ? vWear.xy * 0.17 + 0.31 : vWear.xy * 0.173 + 0.37 ); vec3 k = vec3( 1.0 ); float dry = smoothstep( 0.25, 0.8, A.r * 0.7 + B.r * 0.3 );
+      if ( vWorn < 0.5 ) {}
+      else if ( vWorn < 2.5 ) { float r = vWorn < 1.5 ? 0.55 : 1.0; k = mix( vec3( 0.80, 0.93, 0.74 ), vec3( 1.22, 1.07, 0.96 ), dry ); k = mix( vec3( 1.0 ), k, 0.55 + 0.45 * r ) * max( 0.12, 1.0 + r * ( ( B.g - 0.5 ) * 2.6 + ( A.g - 0.5 ) * 2.1 ) ); }
+      else if ( vWorn < 3.5 ) k = vec3( 0.84 + 0.32 * A.r ) * ( 0.8 + 0.4 * B.g );
+      else if ( vWorn < 4.5 ) k = vec3( 1.07, 1.0, 0.90 ) * ( 0.80 + 0.42 * dry ) * ( 0.90 + 0.2 * B.r ) * ( 1.0 - 0.36 * A.a ) * ( 1.0 - 0.42 * B.a ) * ( 1.0 - 0.28 * smoothstep( 0.86, 0.97, B.r ) );
+      else if ( vWorn < 5.5 ) k = mix( vec3( 0.74, 0.76, 0.66 ), vec3( 1.10, 1.08, 1.05 ), dry ) * ( 0.92 + 0.16 * B.r ) * ( 1.0 - 0.3 * B.a );
+      else if ( vWorn < 6.5 ) k = vec3( 0.82 + 0.34 * B.r );
+      else if ( vWorn < 7.5 ) { float foot = 1.0 - smoothstep( 0.1, 1.5, vWear.z + B.r * 0.5 ); k = vec3( 1.08 ) - vec3( 0.13, 0.12, 0.10 ) * smoothstep( 0.45, 1.0, A.b ) - vec3( 0.07, 0.06, 0.06 ) * B.r - vec3( 0.26, 0.24, 0.30 ) * foot * ( 0.35 + 0.65 * B.r ); k *= 1.0 - 0.06 * B.a; }
+      else { k = vec3( 0.76 + 0.56 * A.b ) * ( 0.84 + 0.32 * B.r ); k = mix( k, k * vec3( 1.10, 1.06, 0.74 ), smoothstep( 0.6, 0.95, B.r ) * 0.7 ); }
+      diffuseColor.rgb *= k; }
   } else diffuseColor.rgb = vec3( 1.0 );`;
 const BUMPS = `
   { float fade = pkBump * ( 1.0 - smoothstep( 14.0, 42.0, pkFar ) );
@@ -105,7 +119,7 @@ export function material() {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VERT).replace('#include <fog_vertex>', '#include <fog_vertex>\n' + VERT_MAIN);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + shade.pars + FRAG).replace('#include <map_fragment>', PICTURE).replace('#include <normal_fragment_maps>', BUMPS)
       .replace('#include <lights_fragment_begin>', LIGHTS).replace('#include <envmap_fragment>', SHINE); };
-  m.customProgramCacheKey = () => 'park-6'; return m;
+  m.customProgramCacheKey = () => 'park-7'; return m;
 }
 // the glass round a deck: nearly clear, a touch green at its edges, the sky in it at a slant (a shape with position, normal; one drawing for each design, only near you)
 export function glass() {
@@ -122,9 +136,9 @@ export const sunny = (sh, stride = 3.4) => shade.put(sh, stride);
 const dress = (t, srgb, mips) => { t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = mips ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter; t.anisotropy = 8; t.userData.keep = true; t.needsUpdate = true; return t; };
 function plainOnes() {      // (one dot a layer: each in its own plain colour)
   const c = new Uint8Array(Math.max(1, N) * 4), n = new Uint8Array(Math.max(1, BUMPY) * 4); TABLE.forEach((t, i) => { const h = t[4]; c.set([h >> 16, h >> 8 & 255, h & 255, 255], i * 4); }); for (let i = 0; i < n.length; i += 4) n.set([128, 128, 0, 255], i);
-  U.tC.value = dress(new THREE.DataArrayTexture(c, 1, 1, Math.max(1, N)), true); U.tN.value = dress(new THREE.DataArrayTexture(n, 1, 1, Math.max(1, BUMPY)), false);
+  U.tC.value = dress(new THREE.DataArrayTexture(c, 1, 1, Math.max(1, N)), true); U.tN.value = dress(new THREE.DataArrayTexture(n, 1, 1, Math.max(1, BUMPY)), false); if (!U.tW.value) U.tW.value = dress(new THREE.DataTexture(new Uint8Array([128, 128, 100, 0]), 1, 1), false);
 }
-const get = async (f) => { const u = BASE + f + '?v=' + (FILES[f] || 0); let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return await r.arrayBuffer(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 500 * (i + 1))); } } throw err; };
+const get = async (f) => { const u = BASE + f + '?v=' + (f === WORNF ? WORNV : FILES[f] || 0); let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return await r.arrayBuffer(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 500 * (i + 1))); } } throw err; };
 async function open(buf, zipped) { if (zipped) buf = await new Response(new Response(buf).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); const n = new DataView(buf).getUint32(0, true); return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; }
 const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format, 8: THREE.RGBA_ASTC_8x8_Format };
 const small = () => canAstc();
@@ -133,15 +147,17 @@ const picture = (F, r) => createImageBitmap(new Blob([new Uint8Array(F.buf, F.at
 
 export function start() { if (fetched) return; const a = small(); fetched = a ? [get('park.lo.tex')] : [get('park.lo.web')]; if (!careful() && !PHONE) fetched[1] = get(a ? 'park.hi.tex' : 'park.hi.web'); for (const p of fetched) p.catch(() => {}); }
 export function load() {
-  return LOADING || (LOADING = (async () => { const g = gen; try { if (!N) throw new Error('no pictures yet'); start(); const a = small(), F = await open(await fetched[0], a); if (g !== gen) return; const T = {};
+  return LOADING || (LOADING = (async () => { const g = gen; try { if (!N) throw new Error('no pictures yet'); start(); const wo = worn(), a = small(), F = await open(await fetched[0], a); if (g !== gen) return; const T = {};
     for (const [k, srgb] of [['c', true], ['n', false]]) { const L = F.list[k], d = L.depth;
       if (a) { const lv = levels(F, k); T[k] = dress(new THREE.CompressedArrayTexture(lv, lv[0].width, lv[0].height, d, FORMAT[L.block]), srgb, true); }
       else { const s = L.size, px = new Uint8Array(s * s * 4 * d), cv = document.createElement('canvas'); cv.width = cv.height = s; const x = cv.getContext('2d', { willReadFrequently: true, colorSpace: 'srgb' });
         for (let i = 0; i < d; i++) { const b = await picture(F, L.pics[i]); x.clearRect(0, 0, s, s); x.drawImage(b, 0, 0); b.close(); px.set(x.getImageData(0, 0, s, s).data, i * s * s * 4); }
         T[k] = new THREE.DataArrayTexture(px, s, s, d); T[k].generateMipmaps = true; dress(T[k], srgb, true); } }
-    if (g !== gen) return; const old = [U.tC.value, U.tN.value]; U.tC.value = T.c; U.tN.value = T.n; lo = a ? F : true; state = 'lo'; for (const t of old) if (t) t.dispose(); }
+    if (g !== gen) return; const old = [U.tC.value, U.tN.value]; U.tC.value = T.c; U.tN.value = T.n; lo = a ? F : true; state = 'lo'; for (const t of old) if (t) t.dispose(); await wo; }
   catch (e) { console.warn('park pictures', e); state = 'plain'; if (g === gen) LOADING = null; } })());
 }
+// (its own small picture, the same for everything: it comes when it comes, and the park's fine without it)
+async function worn() { const g = gen; try { const b = await createImageBitmap(new Blob([await get(WORNF)], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); if (g !== gen) { b.close(); return; } const t = dress(new THREE.Texture(b), false, true); t.flipY = false; t.anisotropy = 4; t.onUpdate = () => { b.close(); t.onUpdate = null; }; const o = U.tW.value; U.tW.value = t; if (o) o.dispose(); } catch (e) { console.warn('park, the weathering', e); } }
 const rest = () => new Promise(r => setTimeout(r));
 //   after: (a phone) a promise to wait for first; pace: something to wait for before each goes to the graphics chip
 export async function sharpen(renderer, { after = null, pace = rest } = {}) {
@@ -159,5 +175,5 @@ export async function sharpen(renderer, { after = null, pace = rest } = {}) {
     const old = [U.tC.value, U.tN.value]; U.tC.value = T.c; U.tN.value = T.n; U.uSharp.value = 1; hi = T; lo = null; state = 'hi'; for (const t of old) t.dispose(); }
   catch (e) { console.warn('park pictures, full size', e); if (state === 'sharpening') state = 'lo'; }
 }
-export function forget() { gen++; for (const t of [U.tC.value, U.tN.value]) if (t) t.dispose(); lo = hi = null; LOADING = fetched = null; state = 'none'; plainOnes(); }
+export function forget() { gen++; for (const t of [U.tC.value, U.tN.value, U.tW.value]) if (t) t.dispose(); U.tW.value = null; lo = hi = null; LOADING = fetched = null; state = 'none'; plainOnes(); }
 export const how = () => state;      // (for the tests: 'plain', 'lo' or 'hi')

@@ -7,7 +7,7 @@ function shoreTex() {
   let s = 77; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, W = 4096, H = 64, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
   const wave = (x, a, b, d) => Math.sin(x * 0.0041 + a) * 0.5 + Math.sin(x * 0.0113 + b) * 0.3 + Math.sin(x * 0.031 + d) * 0.2, edge = Math.PI * 2 / W;
   const taper = (x) => Math.min(1, x / 420, (W - x) / 420), ridge = (x, k) => H - 6 - (k * (15 + 5 * wave(x, 1 + k * 5, 2.2, k * 3))) * (0.25 + 0.75 * taper(x));
-  const FIELDS = ['#cbb9a4', '#d6c4ae', '#c4bc9c', '#aeb798', '#d8c9b6', '#bfab92', '#a3ae90', '#cfb99e', '#bfc3a6'], HEDGE = ['#7f8f92', '#88968f', '#748589'];
+  const FIELDS = ['#c9b49c', '#d9c4aa', '#bdb48e', '#a0ab86', '#dccbb4', '#b89f84', '#94a27e', '#ceb394', '#b3b996'], HEDGE = ['#5f7078', '#6b7a76', '#566870'];
   // back to front: each rise its own patchwork of fields, with hedges and trees along the top of it and between them
   for (const k of [2.1, 1.65, 1.2, 0.78, 0.4]) {
     for (let x = 0; x < W;) { const w = 24 + rnd() * 120, y0 = ridge(x, k), y1 = ridge(x + w, k); g.fillStyle = FIELDS[Math.floor(rnd() * FIELDS.length)]; g.beginPath(); g.moveTo(x, y0); g.lineTo(x + w + 1, y1); g.lineTo(x + w + 1, H); g.lineTo(x, H); g.fill();
@@ -16,7 +16,7 @@ function shoreTex() {
   }
   g.fillStyle = '#8b979a'; for (let x = 0; x < W; x++) g.fillRect(x, H - 5.4 - 0.7 * rnd(), 1, 2.4); g.fillStyle = '#a9b3b6'; g.fillRect(0, H - 3, W, 3);      // (their own sea wall, and the mud below it)
   for (let i = 0; i < 26; i++) { const x = rnd() * W, w = 3 + rnd() * 7; g.fillStyle = rnd() < 0.5 ? '#dfe0dc' : '#a8a39f'; g.fillRect(x, H - 9 - rnd() * 8, w, 2 + rnd() * 2); }      // (a farm here and there)
-  g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(206,216,228,0.16)'; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(140,140,165,0.14)'; g.fillRect(0, 0, W, H);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 export function farShore(scene, sea) {
