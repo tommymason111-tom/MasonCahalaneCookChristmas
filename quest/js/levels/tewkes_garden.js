@@ -25,7 +25,7 @@ import { LidHinge } from './tewkes_open.js';
 import { stick, rnd, BULBS, backing } from './tewkes_props.js';
 import { part, sph, merge, vcLambert, windy, WIND_TAG } from '../geo.js';
 import { LEAFY_HI } from './outdoor.js';
-import { DECKH, W, XDK, E, ZPN, ZDN, ZN, ZST, ZLF, ZF, XHW, LW, XPE, XPW, ZPAVE, ZROAD, ZROAD2, LAWN, POND, BBQ, WOOD, STRIP, MSHED, GATEZ, STEPS, FLANE } from './tewkes_plan.js';
+import { DECKH, W, XDK, E, ZPN, ZDN, ZN, ZST, ZLF, ZF, XHW, LW, XPE, XPW, ZPAVE, ZROAD, ZROAD2, ZPAVE2, LAWN, POND, BBQ, WOOD, STRIP, MSHED, GATEZ, STEPS, FLANE } from './tewkes_plan.js';
 
 const CHROME_ = () => 0xd4d8dc;
 const PINE = 0xa0582a, PINED = 0x7a4020, BLACK = 0x161618, CONC = 0xa8a49c;
@@ -336,7 +336,7 @@ export async function buildGarden(C, H) {
   // Nan's car: a silver little hatchback (taller and shorter than Sandy Bay's Micra), nose to the house, on the drive
   // (the remade ones, which you can drive: hers nose to the road so it can get away, Karen's and Jimmy's at the kerb outside)
   if (!C.fling && has(['captur', 'captur-in', 'ecosport', 'ecosport-in', 'juke', 'juke-in'])) { const RZ = ZROAD + 1.06; k.sc = 1.1; park(k, 'captur', FAMCARS.captur, 4.55, 3.2, 0); park(k, 'ecosport', FAMCARS.ecosport, -4.2, RZ, PI / 2); park(k, 'juke', FAMCARS.juke, 9.4, RZ, PI / 2);
-    k.roads = [{ x0: XHW + 0.05, x1: XPE - 1.45, z0: 0.4, z1: ZROAD + 1 }, { x0: -86, x1: 86, z0: ZROAD - 0.02, z1: ZROAD2 + 0.02 }]; k.ends = [{ ax: 'x', dir: -1, at: -80, near: ZROAD + 1.4, far: ZROAD2 - 1.4 }, { ax: 'x', dir: 1, at: 80, near: ZROAD + 1.4, far: ZROAD2 - 1.4 }];
+    k.roads = [{ x0: XHW + 0.05, x1: XPE - 1.45, z0: 0.4, z1: ZROAD + 1 }, { x0: -86, x1: 86, z0: ZROAD - 0.02, z1: ZROAD2 + 0.02 }, ...[[ZPAVE + 0.05, ZROAD], [ZROAD2, ZPAVE2 - 0.05]].map(([z0, z1]) => ({ x0: -86, x1: 86, z0, z1, pave: true }))]; k.ends = [{ ax: 'x', dir: -1, at: -80, near: ZROAD + 1.4, far: ZROAD2 - 1.4 }, { ax: 'x', dir: 1, at: 80, near: ZROAD + 1.4, far: ZROAD2 - 1.4 }];
     { const sx = XPE - 1.0; instead(k, 'out-sign-car', set(sx, 0, 4.6), () => { backing(k, 0.5, 0.12, [sx, 0.75, 4.6], [0, 0, 0], 0xf4f0e6, 0.02, 0.02); k.box(0.04, 0.7, 0.04, sx, 0.35, 4.57, 0x6a4a2a); }); k.label("NAN'S LITTLE GREY CAR. 30 MPH, ALWAYS. EVEN ON THE A130.", 0.5, 0.12, [sx, 0.75, 4.6], [0, 0, 0], { bg: '#fffaf0', fg: '#222', border: null, size: 44 }); await step(); } }
   else { const n0 = C.scene.children.length, cx = 4.55, cz = 3.4; nissan(C.scene, k, cx, cz, PI, { color: 0xb8bcc2, plate: 'NAN 1' }); await step();
     const M = new THREE.Matrix4().makeTranslation(cx, 0, cz).multiply(new THREE.Matrix4().makeScale(1.03, 1.12, 0.92)).multiply(new THREE.Matrix4().makeTranslation(-cx, 0, -cz));

@@ -108,7 +108,7 @@ export class Pointer {
 
 // ---------------- how to play, in pictures ----------------
 // one controller, seen from above. side: which hand's; lit: 'stick' | 'grip' | 'y' | 'trigger'
-function pad(g, x, y, s, side, lit) {
+export function pad(g, x, y, s, side, lit) {
   const f = side === 'left' ? 1 : -1; g.save(); g.translate(x, y); g.scale(s * f, s); const on = (k) => lit === k, hot = '#f2a71b';
   const body = (path, c1, c2) => { const q = g.createLinearGradient(-60, -60, 60, 120); q.addColorStop(0, c1); q.addColorStop(1, c2); g.fillStyle = q; path(); g.fill(); g.strokeStyle = 'rgba(70,50,40,0.45)'; g.lineWidth = 1.6; g.stroke(); };
   const halo = (path) => { g.save(); g.shadowColor = 'rgba(255,170,20,1)'; g.shadowBlur = 40; g.fillStyle = hot; path(); g.fill(); g.fill(); g.restore(); g.strokeStyle = '#8f5a0c'; g.lineWidth = 2; path(); g.stroke(); };
@@ -122,7 +122,7 @@ function pad(g, x, y, s, side, lit) {
   const bt = (bx, by, k, name) => { const p = () => { g.beginPath(); g.arc(bx, by, 11, 0, 7); }; if (on(k)) halo(p); else body(p, '#5a5654', '#3a3736'); g.save(); g.translate(bx, by); g.scale(f, 1); g.fillStyle = on(k) ? '#4a2a06' : '#e8e2de'; g.font = `600 13px ${V.TEXT}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(name, 0, 1); g.restore(); };
   bt(26, 12, 'x', side === 'left' ? 'X' : 'A'); bt(20, -17, 'y', side === 'left' ? 'Y' : 'B'); g.restore();
 }
-function arrows(g, x, y, r, list, c = V.RED, k = 1.6) { g.fillStyle = c; r /= k * 0.8; for (const a of list) { g.save(); g.translate(x, y); g.rotate(a); g.scale(k * 0.8, k * 0.8); g.beginPath(); g.moveTo(0, -r - 22); g.lineTo(17, -r); g.lineTo(7, -r); g.lineTo(7, -r + 13); g.lineTo(-7, -r + 13); g.lineTo(-7, -r); g.lineTo(-17, -r); g.closePath(); g.fill(); g.restore(); } }
+export function arrows(g, x, y, r, list, c = V.RED, k = 1.6) { g.fillStyle = c; r /= k * 0.8; for (const a of list) { g.save(); g.translate(x, y); g.rotate(a); g.scale(k * 0.8, k * 0.8); g.beginPath(); g.moveTo(0, -r - 22); g.lineTo(17, -r); g.lineTo(7, -r); g.lineTo(7, -r + 13); g.lineTo(-7, -r + 13); g.lineTo(-7, -r); g.lineTo(-17, -r); g.closePath(); g.fill(); g.restore(); } }
 function pie(g, x, y, s) { g.save(); g.translate(x, y); g.scale(s, s); g.fillStyle = '#b9742e'; g.beginPath(); g.moveTo(-36, 0); g.lineTo(-26, 26); g.lineTo(26, 26); g.lineTo(36, 0); g.closePath(); g.fill(); g.strokeStyle = 'rgba(90,50,16,0.5)'; g.lineWidth = 2; for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(i * 13, 3); g.lineTo(i * 10, 25); g.stroke(); }
   const f = g.createLinearGradient(0, -16, 0, 8); f.addColorStop(0, '#f6d398'); f.addColorStop(1, '#d99a4c'); g.fillStyle = f; g.beginPath(); g.ellipse(0, -2, 39, 13, 0, 0, 7); g.fill(); g.strokeStyle = '#b9742e'; g.stroke(); g.fillStyle = '#c98a3c'; g.beginPath(); for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283 - 1.57, q = i % 2 ? 7 : 16; g.lineTo(Math.cos(a) * q, -3 + Math.sin(a) * q * 0.42); } g.closePath(); g.fill(); g.restore(); }
 function head(g, x, y, r, img, col) { g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = col; g.fill(); g.clip(); if (img) g.drawImage(img, x - r, y - r * 0.92, r * 2, r * 2); g.restore(); V.foil(g, () => { g.beginPath(); g.arc(x, y, r, 0, 7); }, r * 2, r * 2, 3); }
