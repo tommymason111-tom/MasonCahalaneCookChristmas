@@ -291,6 +291,46 @@ def together(ids, out='_op'):
         elif pl is not None and os.path.exists(os.path.join(WORK, 'out', i + '.npz')): write_npz(i, T, pl, True)
         m = json.loads(str(np.load(os.path.join(WORK, 'out', i + '.npz'))['meta'])); print(i, m['tris'], 'triangles', m['size'], flush=True); rows.append(np.concatenate([paintit(i, a, e, z) for a, e, z in ((25, 12, 1), (150, 8, 1), (250, 35, 1), (25, 4, 0.22))], 1))
     Image.fromarray(np.concatenate(rows, 0)).save(os.path.join(WORK, 'view', out + '.png'))
+def peek(ids, hi=False, W=340):
+    """`more_op.py peek id id`: the light shapes with their plain colours (guessed), no baking and no turn to wait for; `peek+`: the detailed ones"""
+    from PIL import Image
+    rows = []
+    for i in ids:
+        T = THINGS[i]; bpy.ops.wm.read_factory_settings(use_empty=True); LOW.clear(); random.seed(i); T['fn'](); pl = T.pop('plant', None); Q = []; lows = {q.name for q in LOW.values() if not isinstance(q, str)}; n = 0
+        for o in list(bpy.context.scene.collection.objects):
+            if o.type != 'MESH' or o.name in lows: continue
+            lo = LOW.get(o.name); q = o if hi or lo in ('same', None) else None if lo == 'none' else lo
+            if q is None: continue
+            me = q.data; me.calc_loop_triangles(); m = np.array(q.matrix_world); P = np.array([v.co[:] for v in me.vertices]) @ m[:3, :3].T + m[:3, 3]; F = np.array([x.vertices[:] for x in me.loop_triangles]).reshape(-1, 3); mi = [x.material_index for x in me.loop_triangles]; n += len(F); C = []
+            for s in me.materials: nd = s.node_tree.nodes.get('ALBEDO') if s else None; C.append(guess(nd.inputs[0]) if nd else (0.5, 0.5, 0.5))
+            A, B, D = P[F[:, 0]], P[F[:, 1]], P[F[:, 2]]; N = np.cross(B - A, D - A); N /= np.maximum(1e-12, np.linalg.norm(N, axis=1, keepdims=True)); V = np.zeros((len(F) * 3, 9)); V[:, :3] = P[F.ravel()]; V[:, 3:6] = np.repeat(N, 3, 0); V[:, 6:9] = np.repeat(np.array([C[min(k, len(C) - 1)] if C else (0.5, 0.5, 0.5) for k in mi]), 3, 0); Q.append(V)
+        V = np.concatenate(Q); V = np.c_[V[:, [0, 2]], -V[:, 1], V[:, [3, 5]], -V[:, 4], V[:, 6:]]; L = [(V, np.arange(len(V)), None)]
+        if pl is not None: P, K, U, I = pl.done(); L.append((np.c_[P[:, [0, 2]], -P[:, 1], K[:, [0, 2]], -K[:, 1], U], I.ravel(), np.asarray(Image.open(os.path.join(WORK, 'out', SHEET + '_c.png')).convert('RGB'), 'f4') / 255)); n += len(I)
+        A = np.concatenate([q[0][:, :3] for q in L]); lo, hi_ = A.min(0), A.max(0); mid = (lo + hi_) / 2
+        for q in L: q[0][:, :3] -= (mid[0], mid[1], mid[2])
+        print(i, n, 'triangles', (hi_ - lo).round(3)); rows.append(np.concatenate([draw3(L, hi_ - lo, a, e, W) for a, e in ((30, 15), (0, 4), (150, 25), (75, 8))], 1))
+    Image.fromarray(np.concatenate(rows, 0)).save(os.path.join(WORK, 'view', '_op.png'))
+def guess(s, k=0):
+    """about what colour a socket is: the first plain colour that feeds it"""
+    if not s.is_linked: v = s.default_value; return tuple(v)[:3] if hasattr(v, '__len__') else (v,) * 3
+    n = s.links[0].from_node
+    if n.type == 'VALTORGB': return tuple(np.mean([e.color[:3] for e in n.color_ramp.elements], 0))
+    if n.type == 'MIX' and k < 12: return guess(n.inputs[6], k + 1)
+    return (0.5, 0.5, 0.5)
+def draw3(L, sz, az, el, W):
+    im = np.tile(np.array((0.62, 0.70, 0.80)), (W, W, 1)); zb = np.full((W, W), 1e9); a, e = math.radians(az), math.radians(el); f = -np.array((math.sin(a) * math.cos(e), math.sin(e), math.cos(a) * math.cos(e))); r = np.cross(f, (0, 1, 0)); r /= np.linalg.norm(r); u = np.cross(r, f); k = W * 0.90 / max(np.abs(r) @ sz, np.abs(u) @ sz); sun = np.array((0.35, 0.72, 0.53)); sun /= np.linalg.norm(sun)
+    for V, I, X in L:
+        P = V[:, :3]; sx, sy, sd = W / 2 + P @ r * k, W / 2 - P @ u * k, P @ f; h = X.shape[0] if X is not None else 0
+        for t in I.reshape(-1, 3).astype(int):
+            x, y = sx[t], sy[t]; x0, x1, y0, y1 = max(0, int(x.min())), min(W - 1, int(x.max()) + 1), max(0, int(y.min())), min(W - 1, int(y.max()) + 1); ar = (x[1] - x[0]) * (y[2] - y[0]) - (x[2] - x[0]) * (y[1] - y[0])
+            if x1 < x0 or y1 < y0 or abs(ar) < 1e-6: continue
+            gx, gy = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5); b1 = ((gx - x[0]) * (y[2] - y[0]) - (x[2] - x[0]) * (gy - y[0])) / ar; b2 = ((x[1] - x[0]) * (gy - y[0]) - (gx - x[0]) * (y[1] - y[0])) / ar; b0 = 1 - b1 - b2; d = b0 * sd[t[0]] + b1 * sd[t[1]] + b2 * sd[t[2]]; ok = (b0 >= -0.001) & (b1 >= -0.001) & (b2 >= -0.001) & (d < zb[y0:y1 + 1, x0:x1 + 1])
+            if not ok.any(): continue
+            fn = np.cross(P[t[1]] - P[t[0]], P[t[2]] - P[t[0]]); back = fn @ f > 0; B = np.stack((b0[ok], b1[ok], b2[ok]), 1)
+            if X is None: n = V[t[0], 3:6] * (-1 if back else 1); c = np.tile(V[t[0], 6:9], (len(B), 1)) if not back else np.tile((0.8, 0.1, 0.6), (len(B), 1)); n = np.tile(n, (len(B), 1))
+            else: uv = B @ V[t, 6:8]; n = B @ V[t, 3:6]; n /= np.maximum(1e-9, np.linalg.norm(n, axis=1, keepdims=True)); n = n * (-1 if back else 1); c = X[np.clip((uv[:, 1] * h).astype(int), 0, h - 1), np.clip((uv[:, 0] * h).astype(int), 0, h - 1)] ** 2.2
+            q = im[y0:y1 + 1, x0:x1 + 1]; q[ok] = np.clip(c * (0.45 + 0.25 * n[:, 1] + 1.0 * np.maximum(0, n @ sun))[:, None], 0, 1) ** (1 / 2.2); zb[y0:y1 + 1, x0:x1 + 1][ok] = d[ok]
+    return (np.clip(im, 0, 1) * 255).astype('u1')
 def paintit(i, az, el, zoom, W=340):
     from PIL import Image
     D = np.load(os.path.join(WORK, 'out', i + '.npz')); m = json.loads(str(D['meta'])); tex = lambda q: np.asarray(Image.open(os.path.join(WORK, 'out', q + '_c.png')).convert('RGB'), 'f4') / 255; L = [(D['v'], D['i'], tex(m.get('pic') or i))] + ([(D['v2'], D['i2'], tex(m['pic2']))] if 'v2' in D else []); im = np.tile(np.array((0.62, 0.70, 0.80)), (W, W, 1)); zb = np.full((W, W), 1e9); a, e = math.radians(az), math.radians(el); f = -np.array((math.sin(a) * math.cos(e), math.sin(e), math.cos(a) * math.cos(e))); r = np.cross(f, (0, 1, 0)); r /= np.linalg.norm(r); u = np.cross(r, f); sz = np.array(m['size']); k = W * 0.86 / max(sz[1] + 0.2 * sz[0], math.hypot(sz[0], sz[2])) * zoom; sun = np.array((0.45, 0.72, 0.53)); sun /= np.linalg.norm(sun)
@@ -581,11 +621,11 @@ def hose():      # a hose reel on the wall (its middle 0.42 up), a tap to its le
     g = paint('grn', '#1f5a2c', 0.45, '#2a2a20', 0.35); ho = mat('hose', make=lambda n: dict(col=n.mix('#3f8f3c', '#5fae4e', n.map(n.noise(0.05, 3), 0.4, 0.7)), gloss=0.45)); yl = mat('ylw', '#e6b421', 0.45); k = mat('blkp', '#1c1d1f', 0.4); br = mat('brass', make=lambda n: dict(col=n.mix('#c79a45', '#7a5a28', n.map(n.noise(0.008, 4), 0.45, 0.75)), gloss=0.6, metal=True)); st = steel('galv', '#a8adb0', 0.5)
     C = (0, 0.42); at = lambda o, y=0: place(o, (0, y, C[1]), (90, 0, 0))
     box('back', (0.075, 0.018, 0.30), g, (0, -0.009, C[1]), r=0.005, lo=0); box('neck', (0.050, 0.030, 0.050), g, (0, -0.030, C[1]), r=0.004, lo=0)
-    at(light(lathe('rear', [(0, 0.044), (0.172, 0.044), (0.176, 0.050), (0.172, 0.056), (0, 0.056)], g, 72, None), lathe('rear_lo', [(0.030, 0.044), (0.175, 0.046), (0.175, 0.055)], g, 18, None))); at(light(lathe('drum', [(0.070, 0.05), (0.070, 0.165)], k, 48, None), lathe('drum_lo', [(0.070, 0.15), (0.070, 0.165)], k, 8, None)))
+    at(light(lathe('rear', [(0, 0.044), (0.172, 0.044), (0.176, 0.050), (0.172, 0.056), (0, 0.056)], g, 72, None), lathe('rear_lo', [(0.030, 0.044), (0.175, 0.046), (0.175, 0.055), (0.165, 0.056)], g, 18, None))); at(light(lathe('drum', [(0.070, 0.05), (0.070, 0.165)], k, 48, None), lathe('drum_lo', [(0.070, 0.158), (0.070, 0.165), (0.040, 0.1655)], k, 8, None)))
     for j in range(5):      # the coils, side by side, a few turns on top
         for r in ((0.152,) if j in (0, 4) else (0.152, 0.158)): onto(place(torus('coil', r, 0.0105, ho, seg=96, side=12), (0.001 * (j % 2), -0.068 - j * 0.020, C[1] + 0.001 * (j % 3)), (90, 0, 0)))
-    at(light(lathe('coilb', [(0.090, 0.058), (0.150, 0.058), (0.150, 0.158), (0.090, 0.160)], ho, 72, None), lathe('coil_lo', [(0.168, 0.056), (0.169, 0.158), (0.095, 0.162)], ho, 18, None)))
-    at(light(lathe('rimb', [(0.170, 0.166), (0.178, 0.166), (0.180, 0.172), (0.176, 0.178), (0.168, 0.176)], g, 72, None), lathe('rimb_lo', [(0.160, 0.163), (0.179, 0.167), (0.177, 0.177), (0.163, 0.177)], g, 18, None)))
+    at(light(lathe('coilb', [(0.090, 0.058), (0.150, 0.058), (0.150, 0.158), (0.090, 0.160)], ho, 72, None), lathe('coil_lo', [(0.168, 0.056), (0.169, 0.158), (0.040, 0.161)], ho, 18, None)))
+    at(light(lathe('rimb', [(0.170, 0.166), (0.178, 0.166), (0.180, 0.172), (0.176, 0.178), (0.168, 0.176)], g, 72, None), lathe('rimb_lo', [(0.160, 0.163), (0.179, 0.167), (0.177, 0.177), (0.163, 0.177), (0.160, 0.163)], g, 18, None)))
     for i in range(5): a = i * TAU / 5 + 0.3; o = box('sp%d' % i, (0.135, 0.008, 0.024), g, (0.103, 0, 0), r=0.002, lo=0); place(o, (0, 0, 0), (0, math.degrees(a), 0)); place(o, (0, -0.171, C[1]))
     at(light(lathe('hub', [(0.046, 0.160), (0.046, 0.180), (0.036, 0.190), (0, 0.192)], g, 40, None), lathe('hub_lo', [(0.046, 0.163), (0.046, 0.181), (0, 0.192)], g, 8, None)))
     p = np.array((0.105 * math.cos(1.2), -0.180, C[1] + 0.105 * math.sin(1.2))); rod('hand', tuple(p), tuple(p + (0, -0.062, 0)), 0.012, yl, 0.015, lo=6)
@@ -611,18 +651,18 @@ def ironwork(name, R=None, z=None):
 @thing('op-bistro', set='sandybay', tex=192, tris=420, cage=0.008, view=(28, 24), origin=(0, 0, 0))
 def bistro():      # a round black iron table for two, 60 cm across, 73.5 cm up, a punched top on three curling legs
     m = ironwork('iron'); t = ironwork('ironT', 0.29, 0.735); P = [(0, 0.727), (0.292, 0.727), (0.298, 0.716), (0.303, 0.716), (0.306, 0.726), (0.302, 0.735), (0.290, 0.735), (0, 0.735)]
-    light(lathe('top', P, t, 96, None), lathe('top_lo', [(0, 0.727), (0.292, 0.722), (0.305, 0.720), (0.303, 0.735), (0, 0.735)], t, 24, None))
+    light(lathe('top', P, t, 96, None), lathe('top_lo', [(0, 0.727), (0.292, 0.722), (0.305, 0.720), (0.303, 0.735), (0, 0.735)], t, 20, None))
     for i in range(3):
-        a = i * TAU / 3 + 0.4; c, s = math.cos(a), math.sin(a); tube('leg%d' % i, [(c * r, s * r, z) for r, z in ((0.170, 0.722), (0.120, 0.60), (0.045, 0.44), (0.050, 0.30), (0.130, 0.14), (0.235, 0.012))], 0.0105, m, 14, 5, 8, 2); place(cyl('foot%d' % i, 0.020, 0.017, 0.012, m, seg=24, lo=6), (c * 0.235, s * 0.235, 0)); b = [(c * r - s * q, s * r + c * q, z) for r, q, z in ((0.205, 0, 0.052), (0.150, 0.012, 0.035), (0.118, 0, 0.062), (0.140, -0.006, 0.095))]
+        a = i * TAU / 3 + 0.4; c, s = math.cos(a), math.sin(a); tube('leg%d' % i, [(c * r, s * r, z) for r, z in ((0.170, 0.722), (0.120, 0.60), (0.045, 0.44), (0.050, 0.30), (0.130, 0.14), (0.235, 0.012))], 0.0105, m, 14, 4, 8, 1); place(cyl('foot%d' % i, 0.020, 0.017, 0.012, m, seg=24, lo=6), (c * 0.235, s * 0.235, 0)); b = [(c * r - s * q, s * r + c * q, z) for r, q, z in ((0.205, 0, 0.052), (0.150, 0.012, 0.035), (0.118, 0, 0.062), (0.140, -0.006, 0.095))]
         tube('curl%d' % i, b, 0.006, m, 10, 3, 8, 1)
-    torus('ring', 0.066, 0.008, m, (0, 0, 0.44), seg=48, side=12, lo=(9, 4)); torus('ring2', 0.150, 0.007, m, (0, 0, 0.115), seg=64, side=10, lo=(12, 3)); torus('ring3', 0.172, 0.007, m, (0, 0, 0.716), seg=64, side=10, lo=(12, 3))
+    torus('ring', 0.066, 0.008, m, (0, 0, 0.44), seg=48, side=12, lo=(8, 3)); torus('ring2', 0.150, 0.007, m, (0, 0, 0.115), seg=64, side=10, lo=(12, 3))
 @thing('op-bistro-chair', set='sandybay', tex=192, tris=480, cage=0.006, view=(32, 16), origin=(0, 0, 0))
 def bistrochair():      # its iron chair: a hoop back with a heart in it, a punched seat with a tie-on tartan pad; the seat's 47 cm up
     m = ironwork('iron'); r = 0.0105; H = [(-0.150, 0.150, 0.46), (-0.168, 0.168, 0.62), (-0.150, 0.186, 0.78), (-0.080, 0.196, 0.872), (0, 0.199, 0.895), (0.080, 0.196, 0.872), (0.150, 0.186, 0.78), (0.168, 0.168, 0.62), (0.150, 0.150, 0.46)]; tube('hoop', H, r, m, 14, 5, 8, 1)
     for s in (-1, 1):
         rod('bl%d' % s, (s * 0.150, 0.150, 0.47), (s * 0.172, 0.185, 0.006), r, m, lo=5); rod('fl%d' % s, (s * 0.135, -0.130, 0.455), (s * 0.165, -0.170, 0.006), r, m, lo=5); [place(cyl('ft', 0.015, 0.013, 0.012, mat('rub', '#111112', 0.2), seg=20, lo=5), (s * a, b, 0)) for a, b in ((0.172, 0.185), (0.165, -0.170))]
         rod('st%d' % s, (s * 0.150, -0.150, 0.235), (s * 0.161, 0.168, 0.235), 0.0065, m, lo=4)
-        tube('heart%d' % s, [(0, 0.160, 0.530), (s * 0.055, 0.168, 0.610), (s * 0.082, 0.176, 0.690), (s * 0.055, 0.182, 0.745), (s * 0.012, 0.180, 0.715), (s * 0.018, 0.177, 0.680)], 0.0062, m, 10, 4, 8, 2); tube('scr%d' % s, [(s * 0.158, 0.176, 0.70), (s * 0.110, 0.178, 0.715), (s * 0.083, 0.178, 0.700)], 0.0055, m, 10, 3, 6, 1)
+        tube('heart%d' % s, [(0, 0.160, 0.530), (s * 0.055, 0.168, 0.610), (s * 0.082, 0.176, 0.690), (s * 0.055, 0.182, 0.745), (s * 0.012, 0.180, 0.715), (s * 0.018, 0.177, 0.680)], 0.0062, m, 10, 3, 8, 1); tube('scr%d' % s, [(s * 0.158, 0.176, 0.70), (s * 0.110, 0.178, 0.715), (s * 0.083, 0.178, 0.700)], 0.0055, m, 10, 3, 6, 1)
     rod('stem', (0, 0.185, 0.72), (0, 0.199, 0.892), 0.0062, m, lo=4); rod('stem2', (0, 0.156, 0.47), (0, 0.161, 0.535), 0.0062, m, lo=4)
     P = [(0, 0.452), (0.186, 0.452), (0.194, 0.444), (0.198, 0.450), (0.196, 0.460), (0.186, 0.462), (0, 0.462)]; light(lathe('seat', P, m, 72, None), lathe('seat_lo', [(0, 0.452), (0.196, 0.446), (0.196, 0.461), (0, 0.462)], m, 16, None)); torus('sr', 0.140, 0.007, m, (0, 0, 0.440), seg=48, side=8, lo=(10, 3))
     def tart(n):      # (red, a dark green and a cream line)
@@ -683,13 +723,13 @@ def gate():      # the garden gate: grey-stained boards on a ledged and braced b
 def gatepost():      # 10 cm square, 1.15 m, a sloped cap; ivy starting up it
     t = timber('gp', '#4c4e52', '#63666a', '#7a7d81', 'Z', 0.12, grey=0.35); box('post', (0.100, 0.100, 1.09), t, (0, 0, 0.545), r=0.004, lo=0); box('capb', (0.136, 0.136, 0.022), t, (0, 0, 1.101), r=0.003, lo=0); same(mesh('cap', [(-.066, -.066, 1.112), (.066, -.066, 1.112), (.066, .066, 1.112), (-.066, .066, 1.112), (0, 0, 1.152)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], t))
     p = Plant(41); g = p.g
-    for a, z, l in ((0.3, 0.0, 0.26), (0.9, 0.10, 0.26), (0.1, 0.24, 0.24), (1.8, 0.02, 0.24), (0.6, 0.40, 0.20), (1.5, 0.22, 0.20), (2.4, 0.0, 0.2)): s = math.sin(a) > 0.55 and a > 1.2; o = np.array((1.0, 0, 0)) if s else np.array((0, -1.0, 0)); q = o * 0.052 + (np.array((0, 0.03 * math.cos(a * 5), z)) if s else np.array((0.03 * math.cos(a * 5), 0, z))); p.spray('ivy', q, (0.25 * math.cos(a * 7) * (0 if s else 1), 0.25 * math.cos(a * 7) * (1 if s else 0), 1), o + (0, 0, 0.3), l, l * 0.8, o * 0.8 + (0, 0, 0.4), droop=0.05)
+    for a, z, l in ((0.3, 0.0, 0.26), (0.9, 0.10, 0.26), (0.1, 0.24, 0.24), (1.8, 0.02, 0.24), (0.6, 0.40, 0.20), (1.5, 0.22, 0.20), (2.4, 0.0, 0.2)): s = math.sin(a) > 0.55 and a > 1.2; o = np.array((1.0, 0, 0)) if s else np.array((0, -1.0, 0)); q = o * 0.060 + (np.array((0, 0.03 * math.cos(a * 5), z)) if s else np.array((0.03 * math.cos(a * 5), 0, z))); p.spray('ivy', q, (0.25 * math.cos(a * 7) * (0 if s else 1), 0.25 * math.cos(a * 7) * (1 if s else 0), 1) + o * 0.10, o, l, l * 0.8, o * 0.8 + (0, 0, 0.4), droop=0.05)
     plant('op-gatepost', p)
 @thing('op-santapost', set='sandybay', tex=128, tris=110, cage=0.006, view=(20, 8), origin=(0, 0, 0))
 def santapost():      # SANTA PLEASE STOP HERE's board and post: a striped stick, a board 84 x 44 (its middle 1.05 up, its face at y = -0.028: the game writes on it), snow along its top
-    st = mat('candy', make=lambda n: (lambda x, y, z: (lambda s: dict(col=n.mix('#f4f1ea', '#c3141c', s), gloss=0.5))(n.map(n.math('SINE', n.add(n.mul(z, 42), n.math('ARCTAN2', y, x))), -0.1, 0.1)))(*n.xyz())); light(cyl('post', 0.026, 0.026, 1.24, st, (0, 0.004, 0), seg=32), lathe('post_lo', [(0.026, 0), (0.026, 1.24), (0, 1.24)], st, 7, None)); place(bpy.data.objects['post_lo'], (0, 0.004, 0)); ball('knob', 0.040, mat('gold', '#d9a32c', 0.7, True), (0, 0.004, 1.295), sub=4, lo=1)
+    st = mat('candy', make=lambda n: (lambda x, y, z: (lambda s: dict(col=n.mix('#f4f1ea', '#c3141c', s), gloss=0.5))(n.map(n.math('SINE', n.add(n.mul(z, 42), n.math('ARCTAN2', y, x))), -0.1, 0.1)))(*n.xyz())); light(cyl('post', 0.026, 0.026, 1.24, st, (0, 0.004, 0), seg=32), place(lathe('post_lo', [(0.026, 0), (0.026, 1.24), (0, 1.24)], st, 7, None), (0, 0.004, 0))); ball('knob', 0.040, mat('gold', '#d9a32c', 0.7, True), (0, 0.004, 1.295), sub=4, lo=1)
     w = timber('brd', '#8d1a1e', '#a92328', '#bb3a3a', 'X', 0.3); box('board', (0.840, 0.020, 0.440), w, (0, -0.017, 1.05), r=0.005, lo=0); sn = mat('snow', make=lambda n: dict(col=n.mix('#ffffff', '#c9d8ea', n.map(ao(n, 0.03), 0.3, 0.9, 1, 0)), gloss=0.25, bump=n.bump(n.noise(0.006, 4), 0.0015)))
-    f = lambda U, V: (lambda a: ((U - 0.5) * 0.85, -0.017 + np.cos(a) * 0.024, 1.268 + np.sin(a) * (0.022 + 0.010 * np.sin(U * 17) + 0.006 * np.sin(U * 41)) * np.clip(np.minimum(U, 1 - U) * 14, 0.15, 1) - np.maximum(0, -np.sin(a)) * 0))(V * (math.pi + 1.4) - 0.7); grid('snow', f, 120, 20, sn, lo=(10, 4), smooth=180)
+    f = lambda U, V: (lambda a: ((U - 0.5) * 0.85, -0.017 + np.cos(a) * 0.024, 1.268 + np.sin(a) * (0.022 + 0.010 * np.sin(U * 17) + 0.006 * np.sin(U * 41)) * np.clip(np.minimum(U, 1 - U) * 14, 0.15, 1) - np.maximum(0, -np.sin(a)) * 0))((1 - V) * (math.pi + 1.4) - 0.7); grid('snow', f, 120, 20, sn, lo=(10, 4), smooth=180)
     for x in (-1, 1): [onto(ball('scr', 0.007, mat('gold', '#d9a32c', 0.7, True), (x * 0.395, -0.028, z), (1, 0.4, 1), sub=2)) for z in (0.86, 1.22)]
 @thing('op-stake', set='sandybay', tex=64, tris=30, cage=0.004, view=(20, 10), origin=(0, 0, 0))
 def stake():      # a little board on a stake: 64 x 18 cm, its middle 1.0 up, its face at y = -0.024 (the game writes on it)
@@ -720,7 +760,7 @@ def baytree():      # a clipped bay on a stem in a ribbed charcoal pot, a red bo
     onto(torus('band', 0.026, 0.012, rb, (0, 0, z), seg=32, side=8)); 
     for s in (-1, 1): ribbon('loop%d' % s, [(0, -0.030, z), (s * 0.045, -0.050, z + 0.050), (s * 0.115, -0.045, z + 0.045), (s * 0.110, -0.030, z - 0.010), (s * 0.030, -0.034, z - 0.012), (0, -0.032, z)], 0.046, rb, up=(0, 0.35, 1), n=8, lon=1, thick=0.002); ribbon('tail%d' % s, [(0, -0.034, z), (s * 0.030, -0.046, z - 0.080), (s * 0.055, -0.040, z - 0.170), (s * 0.070, -0.052, z - 0.250)], 0.044, rb, up=(1, 0, 0.15 * s), n=8, lon=1, thick=0.002)
     ball('knot', 0.022, rb, (0, -0.042, z), (1.1, 0.8, 1), sub=3, lo=1); p = Plant(21); p.tube([(0, 0, 0.45), (0.006, 0.004, 0.70), (0, 0, 0.98)], (0.024, 0.021, 0.020), side=6); leafball(p, (0, 0, 1.15), 0.292, 58, L=0.13)
-    for i in range(5): a = i * 1.257 + 0.2; p.spray('ivy', (math.cos(a) * 0.205, math.sin(a) * 0.205, 0.475), (math.cos(a) * 0.8, math.sin(a) * 0.8, 0.3), (0, 0, 1), 0.17, 0.13, (math.cos(a) * 0.5, math.sin(a) * 0.5, 0.8), droop=0.55)
+    for i in range(5): a = i * 1.257 + 0.2; p.spray('ivy', (math.cos(a) * 0.235, math.sin(a) * 0.235, 0.510), (math.cos(a) * 0.42, math.sin(a) * 0.42, -1), (math.cos(a), math.sin(a), 0.4), 0.19 + 0.05 * math.sin(i * 2.1), 0.13, (math.cos(a) * 0.7, math.sin(a) * 0.7, 0.5), droop=0.05)
     plant('op-baytree', p)
 @thing('op-rose', set='sandybay', tex=128, tris=420, cage=0.006, view=(24, 8), origin=(0, 0, 0))
 def rose():      # a standard rose in a grey pot, still in flower at Christmas: cream and white; 1.42 m
@@ -752,4 +792,4 @@ def palm2():      # an older one, forked, two heads and a young shoot at its foo
     swords(p, (0.17, -0.10, 0.06), 10, 0.46, 0.045, 9, 0, 0.8); plant('op-palm-2', p)
 
 
-if __name__ == '__main__': together(sys.argv[2:]) if sys.argv[1:2] == ['asm'] else make()
+if __name__ == '__main__': together(sys.argv[2:]) if sys.argv[1:2] == ['asm'] else peek(sys.argv[2:], sys.argv[1] == 'peek+') if sys.argv[1:2] in (['peek'], ['peek+']) else make()
