@@ -8,12 +8,12 @@ import numpy as np, astc_encoder as A
 from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.normpath(os.path.join(HERE, '../../assets/park')); JS = os.path.normpath(os.path.join(HERE, '../../js/levels/park_trees.js')); Q = float(os.environ.get('ASTC_Q', 80))
 lin = lambda s: np.where(s <= .04045, s / 12.92, ((s + .055) / 1.055) ** 2.4); gam = lambda l: np.where(l <= .0031308, l * 12.92, 1.055 * np.maximum(l, 1e-9) ** (1 / 2.4) - .055)
-half = lambda p: (p[0::2, 0::2] + p[1::2, 0::2] + p[0::2, 1::2] + p[1::2, 1::2]) / 4
+def half(p): p = p[:p.shape[0] // 2 * 2, :p.shape[1] // 2 * 2]; return (p[0::2, 0::2] + p[1::2, 0::2] + p[0::2, 1::2] + p[1::2, 1::2]) / 4
 def spread(p, n=7):      # (what's see-through takes the colour next to it) p: colour already times how solid it is, and how solid
     lv = [p]
     while min(lv[-1].shape[:2]) > 1 and len(lv) < n: lv.append(half(lv[-1]))
     f = lv[-1]
-    for q in lv[-2::-1]: u = np.repeat(np.repeat(f, 2, 0), 2, 1)[:q.shape[0], :q.shape[1]]; k = np.maximum(u[..., 3:], 1e-5); f = q + u / k * np.clip(1 - q[..., 3:], 0, 1) * (u[..., 3:] > 1e-5)
+    for q in lv[-2::-1]: u = np.repeat(np.repeat(f, 2, 0), 2, 1); u = np.pad(u, ((0, max(0, q.shape[0] - u.shape[0])), (0, max(0, q.shape[1] - u.shape[1])), (0, 0)), mode='edge')[:q.shape[0], :q.shape[1]]; k = np.maximum(u[..., 3:], 1e-5); f = q + u / k * np.clip(1 - q[..., 3:], 0, 1) * (u[..., 3:] > 1e-5)
     return f[..., :3] / np.maximum(f[..., 3:], 1e-4)
 def sizes(p, srgb, cells, low=4):      # p: linear colour times alpha, alpha. cells: where to keep the amount of leaf, each on its own: [x, y, w, h]
     want = [(p[y:y + h, x:x + w, 3] > .5).mean() for x, y, w, h in cells]; out = []; f = 1
@@ -29,11 +29,12 @@ def sizes(p, srgb, cells, low=4):      # p: linear colour times alpha, alpha. ce
 def enc(px, b, srgb): h, w = px.shape[:2]; cx = A.ASTCContext(A.ASTCConfig(A.ASTCProfile.LDR_SRGB if srgb else A.ASTCProfile.LDR, b, b, 1, Q)); return cx.compress(A.ASTCImage(A.ASTCType.U8, w, h, 1, px.tobytes()), A.ASTCSwizzle.from_str('RGBA'))
 def webp(px, q): f = io.BytesIO(); Image.fromarray(px, 'RGBA').save(f, 'WEBP', quality=q, alpha_quality=90, method=6, exact=True); return f.getvalue()
 
-leaf = np.asarray(Image.open(sys.argv[1]).convert('RGBA')).astype('f4') / 255; leaf = np.dstack([lin(leaf[..., :3]) * leaf[..., 3:], leaf[..., 3]]); raw = lambda n: np.frombuffer(open(f'{sys.argv[2]}.{n}.raw', 'rb').read(), 'u1').reshape(8192, 4096, 4).astype('f4') / 255
-c = raw('c'); a = c[..., 3:]; c = np.dstack([lin(c[..., :3]) * a, a]); n = raw('n'); n = np.dstack([n[..., :3] * a, a]); c, n = half(half(c)), half(half(n)); SC = [(256 * i, y, 256, h) for y, h in [(0, 512)] + [(512 + 256 * k, 256) for k in range(6)] for i in range(4)]
-SL = [(512 * i, 512 * j, 512, 512) for j in (0, 1) for i in range(4) if (i, j) not in ((2, 1), (3, 1))] + [(1024, 512, 256, 512), (1280, 512, 256, 512), (1536, 512, 512, 512)] + [(256 * i, 1024 + 256 * j, 256, 256) for i in range(8) for j in (0, 1)]
+FI = json.load(open(sys.argv[2] + '.json')); FS = FI['size']
+leaf = np.asarray(Image.open(sys.argv[1]).convert('RGBA')).astype('f4') / 255; leaf = np.dstack([lin(leaf[..., :3]) * leaf[..., 3:], leaf[..., 3]]); raw = lambda n: np.frombuffer(open(f'{sys.argv[2]}.{n}.raw', 'rb').read(), 'u1').reshape(FS[1] * 4, FS[0] * 4, 4).astype('f4') / 255
+c = raw('c'); a = c[..., 3:]; c = np.dstack([lin(c[..., :3]) * a, a]); n = raw('n'); n = np.dstack([n[..., :3] * a, a]); c, n = half(half(c)), half(half(n)); SC = [(x + w * i, y, w, h) for x, y, w, h in FI['pics'] for i in range(4)]
+SL = [(512 * i, 512 * j, 512, 512) for j in (0, 1) for i in range(4) if (i, j) not in ((2, 1), (3, 1))] + [(1024, 512, 256, 512), (1280, 512, 256, 512), (1536, 512, 512, 512)] + [(256 * i, 1024 + 256 * j, 256, 256) for i in range(7) for j in (0, 1)] + [(0, 1536, 256, 512), (256, 1536, 256, 512)] + [(512 * i, 1536, 512, 512) for i in (1, 2, 3)]
 nn = sizes(n, False, SC); nn = [np.dstack([(lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-4))(q[..., :3] / 127.5 - 1) * 127.5 + 127.5, q[..., 3]]).clip(0, 255).astype('u1') for q in nn]
-MAPS = dict(leaf=(sizes(leaf, True, SL), True, 5, 86), c=(sizes(c, True, SC), True, 5, 88), n=(nn, False, 6, 86)); shapes = open(sys.argv[3], 'rb').read(); info = {}
+MAPS = dict(leaf=(sizes(leaf, True, SL), True, 6, 86), c=(sizes(c, True, SC), True, 6, 88), n=(nn, False, 6, 86)); shapes = open(sys.argv[3], 'rb').read(); info = {}
 for name, zipped in (('trees.tex', True), ('trees.web', False)):
     head = dict(shapes=[0, len(shapes)]); body = [shapes]; at = len(shapes)
     for k, (lv, srgb, block, q) in MAPS.items():
