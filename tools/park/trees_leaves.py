@@ -91,11 +91,11 @@ def clump(K, seed, px=256, small=0.40, dense=0):
         S.leaf(x * n, y * n, a, L * rnd.uniform(0.7, 1.2), K, rnd, min(1, max(0, lit)), rnd.uniform(0.6, 1.0))
     return S.done(px, px)
 # the weeping willow's: strands hanging from the top
-def strands(K, seed, w=256, h=512, many=11):
-    rnd = np.random.default_rng(seed); S = Sheet(w, h); W, H = w * SS, h * SS; L = K['l'] * H
+def strands(K, seed, w=256, h=512, many=11, small=1.0):      # (small: a wider piece of the curtain on the one card, for seeing from further off)
+    rnd = np.random.default_rng(seed); S = Sheet(w, h); W, H = w * SS, h * SS; L = K['l'] * H * small
     for i in range(many):
-        x = W * (0.12 + 0.76 * (i + rnd.uniform(0.2, 0.8)) / many); ln = H * rnd.uniform(0.66, 0.985); P = curve(rnd, x, H * 0.004, math.pi / 2, ln, 14, 0.05); back = i % 3 == 0; S.twig(P, W * 0.006, W * 0.003, (138, 116, 40)); tone = 0.12 if back else 0.55
-        for x, y, a, l in leafy(S, rnd, P, L, K, tone, L * 0.24, 0.42): S.leaf(x, y, a, l * (1.05 - 0.35 * (y / H) ** 3), K, rnd, tone + 0.3 * (y / H), rnd.uniform(0.7, 1.2))
+        x = W * (0.12 + 0.76 * (i + rnd.uniform(0.2, 0.8)) / many); ln = H * rnd.uniform(0.66, 0.985); P = curve(rnd, x, H * 0.004, math.pi / 2, ln, 14, 0.05); back = i % 3 == 0; S.twig(P, W * 0.006 * small, W * 0.003 * small, (138, 116, 40)); tone = 0.12 if back else 0.55
+        for x, y, a, l in leafy(S, rnd, P, L, K, tone, L * 0.24, 0.42): S.leaf(x, y, a, (l if small == 1 else l * 1.25) * (1.05 - 0.35 * (y / H) ** 3), K, rnd, tone + 0.3 * (y / H), rnd.uniform(0.7, 1.2))
     return S.done(w, h)
 # reeds: thin straw stems, long narrow blades arching off them, green at the foot, and at the top of each a feathery plume that nods over
 def reeds(seed, w=256, h=512, many=5):
@@ -151,12 +151,12 @@ if __name__ == '__main__':
         c, a = ca; h, w = a.shape; A[y:y + h, x:x + w, :3] = bleed(c, a); A[y:y + h, x:x + w, 3] = a * 255
     at = dict(poplar=(0, 0), willow=(512, 0), ash=(1024, 0), birch=(1536, 0), gold=(0, 512), sage=(512, 512))
     for i, (k, (x, y)) in enumerate(at.items()): put(x, y, spray(LEAF[k], 20 + i, wide=dict(poplar=0.46, birch=0.46).get(k, 0.50), arms=dict(birch=14, sage=18, poplar=16).get(k, 15), twig=(96, 70, 52) if k == 'birch' else (74, 60, 40)))
-    put(1024, 512, strands(LEAF['weep'], 31)); put(1280, 512, strands(LEAF['weep'], 32, many=9))
+    put(1024, 512, strands(LEAF['weep'], 31)); put(1280, 512, strands(LEAF['weep'], 32, many=9)); put(1792, 1024, strands(LEAF['weep'], 33, many=20, small=0.5))
     for i, (c, k) in enumerate([((112, 98, 82), 'x'), ((226, 222, 212), 'birch'), ((104, 92, 70), 'x'), ((124, 92, 68), 'x')]): put(1536 + 128 * i, 512, bark(50 + i, c, k))
     for i, k in enumerate(KINDS):
         for j in (0, 1): put(256 * i, 1024 + 256 * j, clump(LEAF[k], 70 + i * 2 + j))
     put(0, 1536, reeds(91)); put(256, 1536, reeds(97, many=4)); put(512, 1536, clump(LEAF['box'], 100, 512, 0.74, 2600)); put(1024, 1536, spray(LEAF['lush'], 101, wide=0.52, arms=15)); put(1536, 1536, spray(LEAF['red'], 102, wide=0.5, arms=16))
     lin = lambda v: np.where(v <= 0.04045, v / 12.92, ((v + 0.055) / 1.055) ** 2.4); gam = lambda v: np.where(v <= 0.0031308, v * 12.92, 1.055 * np.maximum(v, 1e-9) ** (1 / 2.4) - 0.055)
     def dye(k, x, y, w, h): A[y:y + h, x:x + w, :3] = gam(np.clip(lin(np.clip(A[y:y + h, x:x + w, :3], 0, 255) / 255) * np.array(DYE[k], 'f4'), 0, 1)) * 255
-    [dye(k, x, y, 512, 512) for k, (x, y) in at.items()]; [dye(k, 256 * i, 1024, 256, 512) for i, k in enumerate(KINDS)]; dye('weep', 1024, 512, 512, 512); dye('reed', 0, 1536, 512, 512); [dye(k, 512 + 512 * i, 1536, 512, 512) for i, k in enumerate(('box', 'lush', 'red'))]
+    [dye(k, x, y, 512, 512) for k, (x, y) in at.items()]; [dye(k, 256 * i, 1024, 256, 512) for i, k in enumerate(KINDS)]; dye('weep', 1024, 512, 512, 512); dye('weep', 1792, 1024, 256, 512); dye('reed', 0, 1536, 512, 512); [dye(k, 512 + 512 * i, 1536, 512, 512) for i, k in enumerate(('box', 'lush', 'red'))]
     Image.fromarray(np.clip(A + 0.5, 0, 255).astype('u1')).save(sys.argv[1]); print('leaves', sys.argv[1], 'covered', [round(float((A[y:y + 512, x:x + 512, 3] > 127).mean()), 2) for x, y in list(at.values()) + [(1024, 512)]], [round(float((A[1024:1280, 256 * i:256 * i + 256, 3] > 127).mean()), 2) for i in range(7)])
