@@ -441,7 +441,7 @@ for ln, hh, dd, gate in rows:
                     while t < Lh - 2: HT.append(a + (b - a) * t / Lh); t += rg.uniform(7, 19)
 rb = random.Random(41); GA = np.array([GATE['x'], GATE['z']]); slab_ = lambda d, g=GATE, r=bound.WING + 1.4: Polygon([np.array([g['x'], g['z']]) + g['u'] * a * (g['w'] / 2 + r) + g['n'] * b * d for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]); gateland = slab_(9).union(slab_(7, GATE2, 4.6)); BUSH = []; nb = 0
 open_ = unary_union([L['road'].buffer(0.75), L['drive'].buffer(0.6), L['path'].buffer(0.5), L['cars'].buffer(0.6), L['track'].buffer(1.1), ramp.buffer(1.1), streams.buffer(0.9), slab_(0.6), slab_(1.2, GATE2, 4.6)] + [f.buffer(0.7) for f in feet])
-low_ = lambda p: (0.66 + 0.34 * min(1, max(0, (wall.distance(Point(p)) - 100) / 40))) * (lambda v: 0.46 if 3 < v[0] < 24 and -44 < v[1] < -1 else 1.0)(_g2(p))      # (low enough along the sea's side of the park to see over, to the hill and the wall)
+low_ = lambda p: 0.66 + 0.34 * min(1, max(0, (wall.distance(Point(p)) - 100) / 40))      # (low enough along the sea's side of the park to see over, to the hill and the wall)
 for e in EDGES:
     for g in [q for q in getattr(e.difference(open_), 'geoms', [e.difference(open_)]) if q.geom_type == 'LineString' and q.length > 1.2]:
         for a, b in zip(g.coords, g.coords[1:]):
@@ -472,9 +472,8 @@ def put(id, x, z, ry=0.0, s=1.0, t=0, r=0.0): things.append((id, x, z, ry, s, t)
 [put('op-shrub-%d' % b[4], b[0], b[1], b[2], b[3], rb.randrange(256)) for b in BUSH]; lawnish = unary_union([L['lawn'], L['rough'], L['meadow'], L['future'], L['poolside'], L['reeds']]); solid = unary_union([p for h in H for p in h['solid']] + Q['builds'] + Q['whites'] + [NP]); GSOL = unary_union(GD['solids'] + [hedged]); keepoff = unary_union([GD['taken'].buffer(0.1), L['track'], hedged, L['gravel'], L['slab'], L['bed'], L['drive'], L['path'], L['road'], L['cars'], streams, wallp.buffer(5), L['pool'], L['wallpath'], gateland]); prepare(lawnish); solidT = dress.Tiles(solid); keepT = dress.Tiles(keepoff)
 clear = lambda x, z, r: lawnish.contains(Point(x, z)) and solidT.far(Point(x, z), r) and keepT.far(Point(x, z), r)
 carsolid = []; takenT = dress.Tiles(GD['taken']); carland = dress.Tiles(L['drive'].union(L['lawn']).buffer(0.2))
-INSIDE = ((7.1, -54.3, 0, 16), (7.1, -59.8, math.pi, 33), (7.1, -73.5, 0, 54), (-7.2, -47.2, math.pi / 2, 38))      # (cars on the drives you see through the real entrance: two white ones on the right, as in its photo)
-_in2 = lambda a, b, r, t: (GATE2['x'] + a * math.cos(GATE2['ry']) + b * math.sin(GATE2['ry']), GATE2['z'] - a * math.sin(GATE2['ry']) + b * math.cos(GATE2['ry']), GATE2['ry'] + r, t)      # (seen from outside the entrance: across to the right, out from it)
-for x, z, r, t in club.CARS + [_in2(*q) for q in INSIDE]: put('car', x, z, r, 1.0, t); carsolid.append(affinity.rotate(affinity.translate(box(-0.95, -2.15, 0.95, 2.15), x, z), -math.degrees(r), origin=(x, z)))      # (in the car park by the clubhouse)
+INSIDE = [(-92.2, 141.3, 0.0, 16), (-92.15, 135.5, math.pi, 33), (-92.4, 120.2, 0.0, 54)]      # (cars on the drives you see through the real entrance: two white ones on the right, as in its photo)
+for x, z, r, t in club.CARS + INSIDE: put('car', x, z, r, 1.0, t); carsolid.append(affinity.rotate(affinity.translate(box(-0.95, -2.15, 0.95, 2.15), x, z), -math.degrees(r), origin=(x, z)))      # (in the car park by the clubhouse)
 for h in H:      # a car on some drives; shrubs along the home's far end and its back; a planter
     r = random.Random(h['i'] * 7 + 1); s = h['ds']; nn = 1 if h['dw'] > 5.2 and r.random() < 0.3 else 0
     if h['dw'] >= 2.7 and r.random() < 0.62:
@@ -537,11 +536,11 @@ for q in _c:      # (copses out in the fields, brambles under them)
         p = p + np.array([rnd.uniform(-2, 2), rnd.uniform(-2, 2)]); (clear(p[0], p[1], 0.8) and rnd.random() < 0.6 and put('op-shrub-%d' % rnd.choice((1, 3)), p[0], p[1], rnd.uniform(0, 6.28), rnd.uniform(1.0, 1.9), rnd.randrange(256)))
 for p in HT:
     if roadT.far(Point(p), 4): tree(p[0], p[1], rnd.random() < 0.5, rnd.randrange(256))
-mead_ = L['meadow']; prepare(mead_); verge = lambda x, z: (lambda v: 4 < v[0] < 20 and -42 < v[1] < 0)(_g2((x, z)))      # (kept low just inside the real entrance, so you see the homes from the gates)
+mead_ = L['meadow']; prepare(mead_)
 for _ in range(12000):      # thickets, brambles and tall grass out in the rough: most of it where there's somebody to see it
     x, z = rnd.uniform(bx[0], bx[2]), rnd.uniform(bx[1], bx[3]); w_ = math.sin(x * 0.047 + 2) + math.sin(z * 0.041) + math.sin((x - z) * 0.023)
     if w_ < rnd.random() * 1.9 or not country.contains(Point(x, z)): continue
-    if rnd.random() < 0.22: (clear(x, z, 0.9) and not verge(x, z) and put('op-shrub-%d' % rnd.choice((1, 3, 3)), x, z, rnd.uniform(0, 6.28), rnd.uniform(1.2, 2.2), rnd.randrange(256)))
+    if rnd.random() < 0.22: (clear(x, z, 0.9) and put('op-shrub-%d' % rnd.choice((1, 3, 3)), x, z, rnd.uniform(0, 6.28), rnd.uniform(1.2, 2.2), rnd.randrange(256)))
     elif mead_.contains(Point(x, z)) and clear(x, z, 0.4): put('op-grass', x, z, rnd.uniform(0, 6.28), rnd.uniform(0.7, 1.2), rnd.randrange(256))
 # the dike (from the photo of it): between the two roads it's a thicket of willow, over the water and all; open golden grass everywhere else along it, with a clump here and there
 _off = L['road'].buffer(2.4).union(unary_union(feet).buffer(4)); nw = 0
