@@ -25,6 +25,7 @@ import { buildTewkesRoad } from '../levels/tewkes.js';
 import { FAMILY, FAMILY_IDS, TEAMS, HIT_BY } from './family.js';
 import { addChristmasFood, XMAS_SPREAD, SWEETS } from './xfood.js';
 import { Fling, Carry } from './games.js';
+import { shapesAhead } from './favprops.js';
 import { Hangry, cleanSpawns, rescueFood, guardSpawns, fitsSpot, stand } from './feednan.js';      // (Nan's Hangry, and the food-spot checks every game uses)
 import { Hud } from './hud.js';
 import { Carols } from './carols.js';
@@ -316,6 +317,7 @@ const seats = {
 };
 game.seats = seats;
 let mode = null;
+if (SEL.mode === 'hangry') { await shapesAhead(step); }      // (what they hand you: made one at a time, before it's all put together)
 if (SEL.mode === 'hangry') mode = new Hangry(game);
 else if (SEL.mode === 'fling') mode = new Fling(game);
 hud.setMode(SEL.mode);
