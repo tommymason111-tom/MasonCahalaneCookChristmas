@@ -74,6 +74,9 @@ function handModel(side) { let ch = HANDS[side]; if (!ch) { ch = HANDS[side] = n
 // (while there's no house round you, main.js's hallway shows them: the same hands, following the controllers)
 // (made before the headset's session starts: a controller says it's there once, at the start of it, and somebody has to be listening)
 export function makeHands(r) { for (const i of [0, 1]) { xrInput(r, i); handModel(i ? 'right' : 'left'); } }
+// (both hand models, once they're there: the hallway's drawn with them in it before anybody's in the headset)
+export async function handsHere() { for (let i = 0; i < 200; i++) { const L = ['left', 'right'].map(handModel); if (L.every(h => h.ready)) return L; await new Promise(r => setTimeout(r, 20)); } return []; }
+export const handsReady = () => Object.values(HANDS).filter(h => h && h.ready);
 export function handsIn(rig, r) { lent = true; makeHands(r); for (const X of XRIN) { rig.add(X.ctrl, X.grip, X.hand); X.to = null; } }
 export function handsIdle(poses = {}) { for (const X of XRIN) { const d = X.data; if (!d || d.hand) continue; const ch = handModel(d.handedness === 'left' ? 'left' : 'right'); if (ch.root.parent !== X.grip) X.grip.add(ch.root); ch.root.visible = X.grip.visible; if (ch.ready) ch.fromGamepad(d.gamepad, poses[d.handedness] || 0); } }
 // (where a hand's pointing finger ends, in the world: false if the hand's not there yet)

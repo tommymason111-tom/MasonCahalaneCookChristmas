@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import { Hall, HALL } from './vrhall.js';
 import { Menus, bulbs } from './vrmenu.js';
 import { roomEnvTex } from '../levels/sandybay_tex.js';
-import { handsIn, handsIdle, controllerOf } from '../player.js';
+import { handsIn, handsIdle, handsReady, controllerOf } from '../player.js';
 
 const YOU = { x: 0, z: 0.6 }, _f = new THREE.Vector3(), _p = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
 // put you (your real head, wherever you're stood in your own room) at a spot, facing a way. Only inside a headset frame
@@ -24,16 +24,27 @@ export class Waiting {
     this.hall = new Hall({ env: this.env.texture }); this.scene = this.hall.scene;
     this.rig = new THREE.Group(); this.cam = new THREE.PerspectiveCamera(70, 1, 0.05, 120); this.cam.position.y = 1.6; this.rig.add(this.cam); this.scene.add(this.rig); this.rig.position.set(YOU.x, 0, YOU.z);
     this.group = new THREE.Group(); this.group.position.set(YOU.x, 0, YOU.z); this.scene.add(this.group);
-    this.on = false; this.k = 0; this.words = ''; this.own = 4; this.flick = false; this.quiet = this.gap = 0; this.setPiece(bulbs);
+    this.on = false; this.k = 0; this.words = ''; this.own = 4; this.flick = false; this.quiet = this.gap = 0; this.undress = null; this.setPiece(bulbs);
     this.menus = new Menus(this, { ...A, comfort, put: (blink) => { if (blink && comfort) comfort.blink(() => { this.place = true; }); else if (this.r.xr.isPresenting) this.stand(); } });
   }
   setPiece(make) { if (this.piece) this.piece.dispose(); this.piece = make(this.hall, this.group); }
   // (you're stood in it, facing the living-room door, from the next picture on)
-  show(words) { this.wait(words); this.on = true; this.place = true; handsIn(this.rig, this.r); this.last = performance.now(); }
+  show(words) { if (this.undress) this.undress(); this.wait(words); this.on = true; this.place = true; handsIn(this.rig, this.r); this.last = performance.now(); }
   hide() { this.menus.close(); this.on = false; }
   // the menus (vrmenu.js), or the bulbs while a house is got ready
   choose(screen, o) { if (!this.on) this.show(''); this.menus.open(screen, o); }
   wait(words) { this.menus.close(); this.k = 0; this.words = words; }
+  // DRESSED AS YOU'LL FIND IT, before anybody's in the headset, so it can be drawn once unseen (main.js, hallReady): your hands in it, what they point with, and
+  // every screen that's painted. Gives back what puts it all away again
+  dress() {
+    const M = this.menus, was = [], on = (o) => { if (o) { was.push([o, o.visible]); o.visible = true; } }, lent = handsReady().filter(h => !h.root.parent), all = [];
+    for (const h of lent) { this.group.add(h.root); on(h.root); h.root.position.set(0, 1.2, -0.6); } for (const id in M.scr) if (M.scr[id].done) on(M.scr[id].root); on(M.pt.root); M.pt.root.traverse(o => on(o)); on(M.gold); if (M.gold && !M.gold.parent) M.root.add(M.gold);
+    this.scene.traverse(o => { if (o.frustumCulled && o.isMesh) { o.frustumCulled = false; all.push(o); } });
+    // (put away once: by whoever dressed it, or by somebody coming in while it's still going on: show())
+    return this.undress = () => { if (!this.undress) return; this.undress = null; this.cam.rotation.set(0, 0, 0); for (const o of all) o.frustumCulled = true; for (const [o, v] of was) o.visible = v; for (const h of lent) { h.root.position.set(0, 0, 0); if (h.root.parent === this.group) this.group.remove(h.root); } };
+  }
+  // (k: which way to look. The hallway's own goings-on are run too, so they're quick by the time you're here)
+  glance(k) { this.hall.update(1 / 72); this.cam.rotation.set(0, k * Math.PI / 4, 0); this.scene.updateMatrixWorld(); }
   get choosing() { return this.on && this.menus.on; }
   // stood at your own height (or lifted to one, if you're sat down), and the cards brought up or down to suit
   stand() { const y = this.r.xr.getCamera().position.y, up = this.comfort ? this.comfort.measure(y) : 0; this.rig.position.y = up; this.group.position.y = THREE.MathUtils.clamp(y + up - 1.6, -0.22, 0.2); }
