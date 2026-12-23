@@ -515,6 +515,7 @@ body.nh-on #hud-toast { top: max(250px, calc(env(safe-area-inset-top) + 240px)) 
 #nh-dzb img { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff; object-fit: cover; background: #ffd27a; }
 #nh-act { position: absolute; left: 50%; bottom: max(250px, calc(env(safe-area-inset-bottom) + 240px)); transform: translateX(-50%); pointer-events: auto; padding: 14px 22px; border-radius: 999px; border: 3px solid #fff;
   background: linear-gradient(180deg, #ff6b8a, #d42a52); color: #fff; font: 900 17px var(--fh); letter-spacing: 0.02em; box-shadow: 0 8px 22px rgba(0,0,0,0.45), 0 0 22px rgba(255,90,130,0.6); animation: nhpulse 0.9s ease-in-out infinite; white-space: nowrap; }
+@media (min-aspect-ratio: 1/1) { #nh-act { bottom: max(26px, 9vh, calc(env(safe-area-inset-bottom) + 14px)); } } /* (on its side: at the bottom between your thumbs, not over what you're being asked to do) */
 @keyframes nhpulse { 50% { transform: translateX(-50%) scale(1.07); } }
 @keyframes nhup { from { transform: translateY(0) scale(0.6); opacity: 1; } to { transform: translateY(-120px) scale(1.2); opacity: 0; } }
 `;
