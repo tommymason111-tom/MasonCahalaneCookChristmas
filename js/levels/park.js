@@ -26,7 +26,8 @@ import { waterMaterial } from './outdoor.js';
 import { posy, tuft, mown, farTree, farCar, POSIES } from './park_bits.js';
 import MAP from './parkmap.js';
 import { Gate, gateSolids } from './park_gate.js';
-import { ParkGates, parkGatesSolids } from './park_gate2.js';
+import { ParkGates, parkGatesSolids, gatesLamp } from './park_gate2.js';
+import { ParkLamps } from './park_lamps.js';
 
 const CELL = MAP.cell, HALF = CELL / 2, GR = MAP.gr, NG = Math.round(CELL / GR) + 1, SEE = 100, LAG = 3, UP = CELL + 1;
 const K = (i, j) => (i + 500) * 1000 + j + 500, ALL = new Set(MAP.all.map(k => K(...k.split(',').map(Number))));
@@ -136,7 +137,7 @@ export class Park {
     this.scene = scene; this.sq = new Map(); this.coming = new Map(); this.ready = []; this.rows = new Map(); this.many = new Map(); this.t = 0; this.at = { x: 1e9, z: 1e9, a: 99, up: false }; this.dead = false; this.dirty = false; this.own = []; this.built = null; this.stats = { homes: 0, things: 0, looks: 0 };
     const R = this.root = new THREE.Group(); R.name = 'park'; R.userData.live = true; R.matrixAutoUpdate = false; scene.add(R);
     const [a, b, c, d] = [0, 1, 2, 3].map(i => [MAP.page[i * 2], MAP.page[i * 2 + 1]]), xs = [a, b, c, d].map(p => p[0]), zs = [a, b, c, d].map(p => p[1]); this.outer = { x0: Math.min(...xs) + MAP.limit, x1: Math.max(...xs) - MAP.limit, z0: Math.min(...zs) + MAP.limit, z1: Math.max(...zs) - MAP.limit };
-    this.water(); this.names(); this.gates = MAP.gate ? [new Gate(R, MAP.gate)] : []; if (MAP.gate2) this.gates.push(new ParkGates(R, MAP.gate2)); this.movers = [];      // (movers: the car being driven, drive.js: the gates open for it)
+    this.water(); this.names(); this.gates = MAP.gate ? [new Gate(R, MAP.gate)] : []; if (MAP.gate2) this.gates.push(new ParkGates(R, MAP.gate2)); if (MAP.lamps) this.gates.push(this.lamps = new ParkLamps(R, MAP.gate2 ? [...MAP.lamps, gatesLamp(MAP.gate2)] : MAP.lamps)); this.movers = [];      // (movers: the car being driven, drive.js: the gates open for it)
   }
   water() { const flat = (W, y, mat, name) => { const n = W.p.length / 2, p = new Float32Array(n * 3), g = new THREE.BufferGeometry(); for (let i = 0; i < n; i++) { p[i * 3] = W.p[i * 2]; p[i * 3 + 1] = y; p[i * 3 + 2] = W.p[i * 2 + 1]; }
       const I = W.i.slice(); for (let t = 0; t < I.length; t += 3) { const [a, b, c] = [I[t] * 2, I[t + 1] * 2, I[t + 2] * 2]; if ((W.p[b] - W.p[a]) * (W.p[c + 1] - W.p[a + 1]) - (W.p[b + 1] - W.p[a + 1]) * (W.p[c] - W.p[a]) > 0) { const q = I[t + 1]; I[t + 1] = I[t + 2]; I[t + 2] = q; } }
