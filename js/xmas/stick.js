@@ -12,6 +12,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { FLOOR } from '../ragdoll.js';
 import { nearBlockers } from '../perf.js';
+import { shoulderAt } from './handto.js';
 
 const R = 0.04;          // the crook's radius
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _d = new THREE.Vector3(), _e = new THREE.Vector3();
@@ -96,7 +97,9 @@ export class Stick {
     if (w < 1e-3) return; const c = this.c, r = c.rag, sg = sd === 'R' ? 1 : -1, un = sd === 'R' ? 'uArmR' : 'uArmL', ln = sd === 'R' ? 'lArmR' : 'lArmL';
     const P = r.parts, ua = P[un], la = P[ln];
     const L1 = ua.def.a.distanceTo(ua.def.b);
-    const S = this.partPoint(un, ua.def.a, _a); S.x += r.moveVel.x * dt; S.z += r.moveVel.z * dt;
+    // (the shoulder from the pose, not from where the physics has the arm: its body's carried on past its spot by its own speed each step, so an arm
+    //  swinging back read as a shoulder that had moved, the next frame it was put right, and his hand shook to and fro by inches all the time he walked)
+    const S = shoulderAt(r, sd, _a); S.x += r.moveVel.x * dt; S.z += r.moveVel.z * dt;
     const E = this.partPoint(ln, la.def.a, _b), H = r.grip(ln, _c), L2 = Math.max(0.15, E.distanceTo(H));
     // (the stick's length: his hand on the crook with the elbow a little bent, the way a stick's meant to be measured)
     if (!this.measured) { this.measured = true; const sy = ua.def.a.y; this.len = THREE.MathUtils.clamp(sy - Math.sqrt(Math.max(0.01, (0.93 * (L1 + L2)) ** 2 - 0.012)) - 0.01, 0.62, 1.0); this.setLen(this.len); }

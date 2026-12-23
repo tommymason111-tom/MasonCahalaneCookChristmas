@@ -130,8 +130,7 @@ export function startDev(XM) {
     if (d.fam) { const c = cast.find(x => x.id === who);
       if (d.fam === 'lineup') { cast.forEach((c2, i) => { const f = front(1.6 + 0.0), s = (i - (cast.length - 1) / 2) * 0.75, px = -player.fwd.z, pz = player.fwd.x; c2.rag.placeAt(f.x + px * s, f.z + pz * s, f.yaw); }); say('👪 Everyone lined up'); return; }
       if (d.fam === 'bird') { const L = game.life, p = cast.find(x => x.id === 'paul'), m = cast.find(x => x.id === 'michael'); if (!p || !m || !L || !L.bird) { say(p ? 'You\'re Michael: it takes the two of them' : 'You\'re Paul: it takes the two of them'); return; }
-        // (brought in front of you, side on, a couple of steps apart; anywhere there's no room for it, from where they are)
-        const f = front(2.3), px = -player.fwd.z, pz = player.fwd.x; if (!p.down && !m.down) { p.rag.placeAt(f.x - px * 0.95, f.z - pz * 0.95, Math.atan2(px, pz)); m.rag.placeAt(f.x + px * 0.95, f.z + pz * 0.95, Math.atan2(-px, -pz)); } say(L.bird.go(true) ? '🕊️ Off it goes' : 'No room for it here. Try somewhere clearer'); return; }
+        const f = front(2.2); say(L.bird.show(f.x, f.z, Math.atan2(-player.fwd.z, player.fwd.x)) ? '🕊️ Off it goes' : 'No room for it here. Try somewhere clearer'); return; }      // (brought in front of you, side on)
       if (!c) return;
       if (d.fam === 'bring') { const f = front(); c.rag.placeAt(f.x, f.z, f.yaw); say('🧲 ' + c.name); }
       if (d.fam === 'talk') { const banks = Object.keys(c.banks || {}); const bank = banks[Math.floor(Math.random() * banks.length)]; if (bank) c.say(bank, 5); }

@@ -1,7 +1,8 @@
 // PAUL AND MICHAEL DO THEIR HANDSHAKE: they walk up to each other, grab hands, turn them over with the thumbs still linked, and off it flutters like a
 // bird, up to the sky, letting go near the top (birdshake.js says when and how high; this puts their real hands there). The first time they come across
 // each other in a house, then every few minutes; not while either's busy (sat down, talking on the phone, in somebody's job, held, on the floor).
-//   life.bird.go(true)   does it now, wherever they are (developer panel). False if they can't: one of them's you, or they're not in this house
+//   life.bird.go(true)       does it now, wherever they are. False if they can't: one of them's you, or they're not in this house
+//   life.bird.show(x, z, an) brings them to about there first, stood along `an`, a step or two apart (the developer panel's button)
 // THE HANDS: there's one spot in the air between them (`at`) and one way the bird's leaning, and both hands are put there each from their own shoulder
 // (handto.js), so they can't miss each other. Seen from above, palms down, his hand's one wing and the other's hand is the other, the thumbs the body.
 import * as THREE from 'three';
@@ -34,19 +35,27 @@ export class BirdPair {
   // stood about with nothing on, near enough to notice each other?
   free(c) { const L = c.life && c.life.k; return c.active && !c.down && !c.seated && !c.glide && c.rag.mode === 'anim' && c.rag.mesh && (c.state === 'idle' || c.state === 'walk') && !c.emote && !(c.stoopK > 0.05) && !(c.gait && c.gait.nf > 0) && !c.birdPair
     && (!c.habit || !/^(fv_|nh_|hug|cuddle|teddy|helpNan|nanPhone)/.test(c.habit.kind)) && (!L || ['none', 'start', 'wander', 'chat', 'follow'].includes(L)) && !(c.stick && !['hand', 'parked'].includes(c.stick.mode)); }
-  go(now) {
+  go(now, at = null) {
     const a = this.a, b = this.b; if (!a || !b || a === b) return false; if (this.k) { if (!now) return false; this.stop(); }
     if (now) for (const c of [a, b]) { if (c.down || c.rag.mode !== 'anim' || !c.rag.mesh) return false; if (c.habit) this.life.habits.stop(c); if (c.life) this.life.release(c); c.glide = null; c.state = 'idle'; c.stateT = 0; c.path = c.chase = c.walkGoal = null; c.active = true; }
-    const s = this.spot(a, b); if (!s) return false;
+    const s = at || this.spot(a, b); if (!s) return false;
     for (const [c, x, z] of [[a, s.ax, s.az], [b, s.bx, s.bz]]) { if (c.habit) this.life.habits.stop(c); this.life.release(c); c.life = { k: 'bird', until: this.life.t + 30 }; c.nextMove = 30; c.birdPair = this; if (Math.hypot(c.rag.root.x - x, c.rag.root.z - z) > 0.45) c.goTo(x, z, 0.9); else if (c.state === 'walk') { c.state = 'idle'; c.stateT = 0; c.path = null; c.curSp = 0; } }
-    this.s = s; this.k = 'meet'; this.kt = 0; this.told = false; return true; }
-  // somewhere they both fit, facing: half way between them if there's room, else near there, whichever way round there's room for
-  spot(a, b) {
-    const p = a.rag.root, q = b.rag.root, nav = this.g.room.nav, F = this.g.room.floorAt ? (x, z) => this.g.room.floorAt(x, z) || 0 : () => 0, an0 = Math.atan2(q.x - p.x, q.z - p.z), h = APART / 2, ok = (x, z) => { if (!nav) return true; const k = nav.idx(x, z); return k >= 0 && !!nav.free[k]; };
-    for (let i = 0; i < 40; i++) { const f = i % 5, an = an0 + [0, 0.4, -0.4, 0.8, -0.8][f], R = 0.35 * Math.floor(i / 5), w = i * 2.4, x = (p.x + q.x) / 2 + Math.sin(w) * R, z = (p.z + q.z) / 2 + Math.cos(w) * R, sx = Math.sin(an), sz = Math.cos(an), s = { ax: x - sx * h, az: z - sz * h, bx: x + sx * h, bz: z + sz * h, an };
-      if (!ok(s.ax, s.az) || !ok(s.bx, s.bz) || !ok(x, z) || Math.abs(F(s.ax, s.az) - F(s.bx, s.bz)) > 0.015) continue; if (this.life.zones.length && !this.life.allowed(x, z) && this.life.allowed(p.x, p.z)) continue;
+    this.s = s; this.shifts = 0; a.birdGo = b.birdGo = false; this.k = 'meet'; this.kt = 0; this.told = false; return true; }
+  // somewhere they both fit, facing: at (cx, cz) if there's room, else near there, whichever way round there's room for
+  spot(a, b, cx = (a.rag.root.x + b.rag.root.x) / 2, cz = (a.rag.root.z + b.rag.root.z) / 2, an0 = Math.atan2(b.rag.root.x - a.rag.root.x, b.rag.root.z - a.rag.root.z), see = null) {
+    const p = a.rag.root, nav = this.g.room.nav, F = this.g.room.floorAt ? (x, z) => this.g.room.floorAt(x, z) || 0 : () => 0, P = this.g.player && this.g.player.head, h = APART / 2, ok = (x, z) => { if (!nav) return true; const k = nav.idx(x, z); return k >= 0 && !!nav.free[k]; };
+    for (let i = 0; i < 60; i++) { const f = i % 5, an = an0 + [0, 0.4, -0.4, 0.8, -0.8][f], R = 0.35 * Math.floor(i / 5), w = i * 2.4, x = cx + Math.sin(w) * R, z = cz + Math.cos(w) * R, sx = Math.sin(an), sz = Math.cos(an), s = { ax: x - sx * h, az: z - sz * h, bx: x + sx * h, bz: z + sz * h, an };
+      if (!ok(s.ax, s.az) || !ok(s.bx, s.bz) || !ok(x, z) || Math.abs(F(s.ax, s.az) - F(s.bx, s.bz)) > 0.015 || (see && nav && !nav.clear(see, { x, y: z }))) continue; if (!see && this.life.zones.length && !this.life.allowed(x, z) && this.life.allowed(p.x, p.z)) continue;
+      if (P && Math.min(Math.hypot(P.x - s.ax, P.z - s.az), Math.hypot(P.x - s.bx, P.z - s.bz)) < 0.85) continue;      // (not on top of you)
       if (this.g.cast.some(o => o !== a && o !== b && Math.min(Math.hypot(o.rag.root.x - s.ax, o.rag.root.z - s.az), Math.hypot(o.rag.root.x - s.bx, o.rag.root.z - s.bz)) < 0.55)) continue; return s; }
     return null; }
+  show(x, z, an) {
+    const a = this.a, b = this.b, P = this.g.player && this.g.player.head; if (!a || !b || a.down || b.down || a.rag.mode !== 'anim' || b.rag.mode !== 'anim') return false; if (this.k) this.stop();
+    const nav = this.g.room.nav, see = P && nav ? new THREE.Vector2(P.x, P.z) : null, s = this.spot(a, b, x, z, an, see) || this.spot(a, b, x, z, an, null); if (!s) return this.go(true);
+    // (as far back from there as there's floor for, up to a couple of steps, so you see them walk up to each other)
+    for (const [c, X, Z, g] of [[a, s.ax, s.az, -1], [b, s.bx, s.bz, 1]]) { let d = 0.9; const dx = Math.sin(s.an) * g, dz = Math.cos(s.an) * g; while (d > 0.05) { const px = X + dx * d, pz = Z + dz * d, k = nav ? nav.idx(px, pz) : 0; if ((!nav || (k >= 0 && nav.free[k] && nav.clear(_v2.set(X, Z), { x: px, y: pz }))) && !this.g.cast.some(o => o !== a && o !== b && Math.hypot(o.rag.root.x - px, o.rag.root.z - pz) < 0.5)) break; d -= 0.15; }
+      if (c.habit) this.life.habits.stop(c); this.life.release(c); c.seated = false; c.glide = null; c.state = 'idle'; c.path = null; c.rag.placeAt(X + dx * d, Z + dz * d, c === a ? s.an : s.an + Math.PI); }
+    return this.go(true, s); }
   update(dt) {
     this.t += dt; const a = this.a, b = this.b; if (a && a.rag.armLate === this.la) this.limp(a); if (b && b.rag.armLate === this.lb) this.limp(b); if (!a || !b) { if (this.k) this.stop(); return; }
     if (!this.k) { if (this.t < this.next || (this.look -= dt) > 0) return; this.look = 0.4; const p = a.rag.root, q = b.rag.root; if (Math.hypot(p.x - q.x, p.z - q.z) > 3.4 || !this.free(a) || !this.free(b)) return;
@@ -57,7 +66,8 @@ export class BirdPair {
       let there = 0; for (const [c, o, x, z] of [[a, b, s.ax, s.az], [b, a, s.bx, s.bz]]) { if (c.state !== 'idle') continue; const want = Math.atan2(o.rag.root.x - c.rag.root.x, o.rag.root.z - c.rag.root.z), yaw = c === a ? s.an : s.an + Math.PI; c.faceYaw = want; o.headPos(this.lk); c.lookAt = (c.birdLk || (c.birdLk = V())).copy(this.lk); c.lookUntil = this.life.t + 1; c.lookPri = 4;
         const d = Math.hypot(c.rag.root.x - x, c.rag.root.z - z); if (d > 0.6 && !c.glide) { if (this.kt > (c.birdTry || 0)) { c.birdTry = this.kt + 2; c.goTo(x, z, 0.9); } continue; }
         // (the last bit, once the other one's nearly here: a shuffle in to an arm's length)
-        if (o.state === 'idle' || Math.hypot(o.rag.root.x - c.rag.root.x, o.rag.root.z - c.rag.root.z) < 1.1) { const da = Math.abs(((yaw - c.rag.yaw) % 6.2832 + 9.4248) % 6.2832 - 3.1416); if (!c.glide && (d > 0.012 || da > 0.03)) c.glide = { x0: c.rag.root.x, z0: c.rag.root.z, x, z, y0: c.rag.yaw, yaw, t: 0, dur: 0.35 + d * 1.1 + da * 0.25 }; if (!c.glide) { c.faceYaw = yaw; there++; } if (c.stick) c.stick.swap(true); c.busyHands = true; } }
+        if (o.state === 'idle' || Math.hypot(o.rag.root.x - c.rag.root.x, o.rag.root.z - c.rag.root.z) < 1.1) { const da = Math.abs(((yaw - c.rag.yaw) % 6.2832 + 9.4248) % 6.2832 - 3.1416); if (!c.glide && c.birdGo && d > 0.03) { c.birdGo = false; if (this.shifts++ > 3) { this.stop(); return; } const ex = c.rag.root.x - x, ez = c.rag.root.z - z; s.ax += ex; s.bx += ex; s.az += ez; s.bz += ez; return; }      // (a chair or somebody keeps them out of that spot: both of them over by as much)
+          if (!c.glide && (d > 0.02 || da > 0.04)) c.birdGo = true, c.glide = { x0: c.rag.root.x, z0: c.rag.root.z, x, z, y0: c.rag.yaw, yaw, t: 0, dur: 0.35 + d * 1.1 + da * 0.25 }; if (!c.glide) { c.faceYaw = yaw; there++; } if (c.stick) c.stick.swap(true); c.busyHands = true; } }
       if (!this.told && this.kt > 0.3 && a.state === 'idle' && b.state === 'idle') { this.told = true; const c = Math.random() < 0.5 ? a : b; c.say(some(SAY[c.id]), 3); }
       if (there === 2 && (!b.stick || b.stick.swap(true)) && this.kt > 0.9) this.begin(); return; }
     // at it: where the bird is this frame, and is everyone still in on it
