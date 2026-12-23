@@ -336,23 +336,6 @@ def bigpudding():
 
 
 # ------------------------------------------------------------------ Tewkes Road: the turkey in the oven, the pudding going round in the microwave
-@thing('xm-turkey-tin', set=tewk, tex=256, tris=1500, view=(70, 26), cage=0.005)
-def turkeytin():
-    """in its roasting tin, half done, potatoes round it"""
-    bird(0.92, (0, 0, -0.004), light=0.5); T_ = mat('tin', make=lambda n: dict(col=n.ramp(n.noise(0.02, 5), [(0.3, '#3a3d42'), (0.6, '#5a5e64'), (0.75, '#2a1c12')]), gloss=0.6)); r = lambda s, k: [(math.copysign(abs(math.cos(a)) ** 0.28, math.cos(a)) * 0.178 * s, math.copysign(abs(math.sin(a)) ** 0.28, math.sin(a)) * 0.138 * s, k) for a in np.linspace(0, TAU, 24, endpoint=False)]
-    Rg = [r(0.93, 0.0), r(0.97, 0.040), r(1.0, 0.0420), r(1.0, 0.0445), r(0.955, 0.0430), r(0.915, 0.0035)]; V = [p for q in Rg for p in q]; F = [(j * 24 + i, j * 24 + (i + 1) % 24, (j + 1) * 24 + (i + 1) % 24, (j + 1) * 24 + i) for j in range(5) for i in range(24)]; same(mesh('tin', V, F, T_, 45)); same(mesh('fat', r(0.92, 0.007), [tuple(range(24))], mat('fat', make=lambda n: dict(col=n.ramp(n.noise(0.03, 4), [(0.3, '#5c3110'), (0.7, '#a8742c')]), gloss=0.85)), None)); g = random.Random(3); M = painted('spud')
-    for i, (x, y) in enumerate(((-0.140, -0.098), (-0.085, -0.112), (-0.025, -0.112), (0.050, -0.112), (0.108, -0.098), (0.142, -0.050), (0.146, 0.010), (0.138, 0.070), (0.095, 0.108), (0.030, 0.114), (-0.040, 0.112), (-0.100, 0.106), (-0.146, 0.062), (-0.150, -0.030))): lump('p%d' % i, (x, y, 0.024), (0.025, 0.0205, 0.0175), 600 + i, (g.uniform(-25, 25), g.uniform(-25, 25), g.uniform(0, 360)), 42, potato, 6, m=M)
-
-
-@thing('xm-pudbasin', set=tewk, tex=128, tris=330, view=(10, 30), cage=0.002)
-def pudbasin():
-    """a white basin with the little pudding in it"""
-    turn('basin', [(0, 0.002), (0.040, 0.002), (0.041, 0), (0.045, 0), (0.062, 0.050), (0.0635, 0.054), (0.0690, 0.0545), (0.0700, 0.0580), (0.0690, 0.0610), (0.0640, 0.0610), (0.0610, 0.0560), (0.0600, 0.050)], CHINA(), 120, 22, low=[(0.045, 0), (0.062, 0.052), (0.0695, 0.0545), (0.0690, 0.0610), (0.0635, 0.0610), (0.0600, 0.050)])
-    D = orb(180, 120, 'z').reshape(-1, 3); D[:, 2] = np.maximum(D[:, 2], -0.2); P = D * (0.0605, 0.0605, 0.028); e = spots(P, 0.010, 0.0032, 3, 0.7, 0.4, 0.75); cr = noise(P, 0.0034, 6, 4); c = tint(n01(P, 0.010, 14, 4) * 0.7 + cr * 0.35, [(0.0, '#43210c'), (0.4, '#74400f'), (0.7, '#96601c'), (1, '#b98238')]); c = mx(c, '#22120e', e * 0.85); c = mx(c, '#c98a33', spots(P, 0.007, 0.0014, 5, 0.5) * 0.8); o = rings('pud', (P + D * (cr * 0.0010 + e * 0.0008)[:, None]).reshape(121, 180, 3), painted(), tris=130); coat(o, c, 0.5); place(o, (0, 0, 0.053))
-
-
-
-# ------------------------------------------------------------------ what the family hold when they're pottering about (js/xmas/habits.js): Karen's duster and cushion, Paul's screwdriver and the radio he's mending, Nan's leaflets
 @thing('xm-cloth', set=both, tex=128, tris=150, view=(20, 34), cage=0.004)
 def cloth():
     m = mat('duster', make=lambda n: (lambda u, v: (lambda d, w: dict(col=n.mix(n.mix('#f3c21c', '#d99c0c', n.map(n.noise(0.012, 4), 0.35, 0.75)), '#c8202a', n.mul(d, n.map(w, 0.35, 0.6))), gloss=0.05, bump=n.bump(n.add(n.noise(0.0016, 3), n.mul(d, 0.8)), 0.0006)))(n.map(n.math('MINIMUM', n.math('MINIMUM', u, n.math('SUBTRACT', 1, u)), n.math('MINIMUM', v, n.math('SUBTRACT', 1, v))), 0.034, 0.024), n.math('SINE', n.mul(n.add(u, v), 260))))(*n.xyz(n.uv())[:2]))
