@@ -542,6 +542,8 @@ export class Character {
             // (held up by someone in the way, a doorway or a crowd: wait for them to move, up to ten seconds, instead of giving up
             //  a metre or two short. Over long runs with the whole family about, people stopped short of rooms this way)
             if (this.walkGoal && (this.walkWait || 0) < 10 && this.onFloor() && [...Character.ALL].some(o => o !== this && !o.down && o.rag.mesh && Math.hypot(o.pos.x - pos.x, o.pos.z - pos.z) < 1.2)) {
+              if (!(this.squeezeT > this.t)) this.squeezeT0 = this.t; this.squeezeT = this.t + 3;      // (and squeeze past them: squeeze(), below)
+              this.askWay();
               this.walkWait = (this.walkWait || 0) + (this.walkT - this.walkProbe.t); this.walkLimit = Math.max(this.walkLimit || 8, this.stateT + 4);
               this.walkProbe = { t: this.walkT, x: pos.x, z: pos.z, tries: this.walkProbe.tries }; if (this.walkGoal) { const g = this.walkGoal, after = this.afterWalk, sp0 = this.walkSpeed, w = this.walkWait, tr = this.walkProbe, lim = this.walkLimit, st = this.stateT; this.goTo(g.x, g.z, sp0, after); this.walkWait = w; this.walkProbe = tr; this.walkLimit = Math.max(this.walkLimit, lim - st); } break; }
             if (this.walkGoal && this.walkProbe.tries < 2) { const g = this.walkGoal, tries = this.walkProbe.tries + 1, after = this.afterWalk, sp0 = this.walkSpeed;
@@ -683,8 +685,33 @@ export class Character {
       sx += -dir.z * side * w; sz += dir.x * side * w; };
     for (const o of Character.ALL) { if (o === this || o.down || !o.rag.mesh) continue; const p = o.pos; consider(p.x, p.z, 1.1); }
     if (extra) consider(extra.x, extra.z, 1.0);
-    if (sx || sz) { dir.x -= sx * 0.9; dir.z -= sz * 0.9; const l = Math.hypot(dir.x, dir.z) || 1; dir.x /= l; dir.z /= l; }
+    if (this.squeezing()) { sx *= 0.25; sz *= 0.25; }      // (it's squeeze() that eases them over)
+    if (sx || sz) { dir.x += sx * 0.9; dir.z += sz * 0.9; const l = Math.hypot(dir.x, dir.z) || 1; dir.x /= l; dir.z /= l; }
     return dir;
+  }
+  // SQUEEZING PAST: somebody held up behind somebody else where there's only room for one (Nan's corridor: whoever stopped in
+  // it for a chat had the rest queueing for up to three quarters of a minute). For a few seconds they may go by shoulder to
+  // shoulder: each eases over to their own side of the way through, never into the wall. True while they're at it (so
+  // nobody's pushed back the way they came)
+  squeezing() { return this.state === 'walk' && this.squeezeT > this.t; }
+  squeeze(o, dt) {
+    const p = this.rag.root, q = o.rag.root, m = this.moveTarget, nav = this.room.nav; let ux = m.x - p.x, uz = m.y - p.z; const l = Math.hypot(ux, uz); if (l < 0.05) return; ux /= l; uz /= l;
+    const dx = q.x - p.x, dz = q.z - p.z, side = dx * uz - dz * ux, along = dx * ux + dz * uz, need = 0.42 - Math.abs(side); if (need <= 0 || along < -0.3) return;      // (clear of them already, or past)
+    if (need > 0.1 && along > 0 && along < 0.5 && this.t - this.squeezeT0 < 2.5) { const b = Math.min((0.5 - along) / 2, 1.2 * dt); p.x -= ux * b; p.z -= uz * b; if (!o.seated && !o.glide) { q.x += ux * b; q.z += uz * b; } }      // (not a step further till they're side by side)
+    const sg = side < 0 ? -1 : 1, rx = uz * sg, rz = -ux * sg, k = Math.min(need / 2, 0.6 * dt);      // (r: over to their side)
+    const room = (at, x, z) => { if (!nav) return true; const i = nav.idx(at.x + x * (k - 0.07), at.z + z * (k - 0.07)); return i >= 0 && !!nav.free[i]; };      // (a hand's breadth nearer the wall than anybody walks)
+    if (room(p, -rx, -rz)) { p.x -= rx * k; p.z -= rz * k; }
+    if (!o.seated && !o.glide && room(q, rx, rz)) { q.x += rx * k; q.z += rz * k; }
+  }
+  // (EXCUSE ME: anybody stood about in a narrow place that somebody's trying to get through goes and stands somewhere with
+  // more room: the far side of them if there is one, so nobody has to back up)
+  askWay() {
+    const nav = this.room.nav, p = this.pos; if (!nav || !nav.roomy) return;
+    for (const o of Character.ALL) { if (o === this || o.state !== 'idle' || o.down || o.seated || o.glide || o.stayPut || o.habit || o.birdPair || o.active === false || !o.rag.mesh || (o.wayT || 0) > o.t) continue;
+      const x = o.pos.x, z = o.pos.z; if (Math.hypot(x - p.x, z - p.z) > 1.6 || nav.roomy(x, z)) continue;
+      const taken = (a, b) => [...Character.ALL].some(c => c !== o && !c.down && c.rag.mesh && (Math.hypot(c.pos.x - a, c.pos.z - b) < 0.65 || c.state === 'walk' && c.walkGoal && Math.hypot(c.walkGoal.x - a, c.walkGoal.z - b) < 0.65)), ok = (a, b) => !taken(a, b);
+      const at = nav.roomNear(x, z, ok, (a, b) => Math.hypot(a - p.x, b - p.z) > 0.4) || nav.roomNear(x, z, ok, () => true); if (!at) continue;
+      o.wayT = o.t + 5; const back = o.nextMove; o.sideTrip(at.x, at.y, 0.85); o.nextMove = Math.max(back || 0, 3); if (Math.random() < 0.3 && !(o.speakT > 0) && o.say) o.say(['Oh, sorry!', 'Sorry, am I in the way?', 'Come through, come through.'][Math.floor(Math.random() * 3)], 2); }
   }
   // Appear right in front of someone (an attack starting): no walking over, so no time wasted and no getting stuck on the
   // furniture on the way. The spot is the nearest clear one in front of them (then off to the sides, then behind),

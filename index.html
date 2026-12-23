@@ -11,7 +11,7 @@
     "meshoptimizer/simplifier": "https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_simplifier.module.js",
     "./js/audio.js": "./js/audio.js?v=5713749acc",
     "./js/belly.js": "./js/belly.js?v=528c826542",
-    "./js/character.js": "./js/character.js?v=b92debbd90",
+    "./js/character.js": "./js/character.js?v=e938254efd",
     "./js/config.js": "./js/config.js?v=f396b558c5",
     "./js/dialogue.js": "./js/dialogue.js?v=29b4777376",
     "./js/famtex.js": "./js/famtex.js?v=ef7a7a8d2d",
@@ -80,7 +80,7 @@
     "./js/motion.js": "./js/motion.js?v=895c3b3ba1",
     "./js/narration.js": "./js/narration.js?v=fb4d5ed899",
     "./js/narrator.js": "./js/narrator.js?v=2b03e398c0",
-    "./js/nav.js": "./js/nav.js?v=81e93ca888",
+    "./js/nav.js": "./js/nav.js?v=e20e7dfd14",
     "./js/occlude.js": "./js/occlude.js?v=8f912be98f",
     "./js/pace.js": "./js/pace.js?v=7b1affe8d4",
     "./js/paintaside.js": "./js/paintaside.js?v=20825dc630",
@@ -178,10 +178,10 @@
     "./js/xmas/hitwords.js": "./js/xmas/hitwords.js?v=dfd8c981d2",
     "./js/xmas/hud.js": "./js/xmas/hud.js?v=9293050b3d",
     "./js/xmas/ledger.js": "./js/xmas/ledger.js?v=1349f3b11d",
-    "./js/xmas/life.js": "./js/xmas/life.js?v=adacdff966",
+    "./js/xmas/life.js": "./js/xmas/life.js?v=0a46274ad1",
     "./js/xmas/loose.js": "./js/xmas/loose.js?v=b8e96bc13e",
-    "./js/xmas/main.js": "./js/xmas/main.js?v=555d021c95",
-    "./js/xmas/menu.js": "./js/xmas/menu.js?v=f5f66b2c79",
+    "./js/xmas/main.js": "./js/xmas/main.js?v=bbaf771f38",
+    "./js/xmas/menu.js": "./js/xmas/menu.js?v=272caee2a1",
     "./js/xmas/moves.js": "./js/xmas/moves.js?v=dfe66d0fec",
     "./js/xmas/nanglow.js": "./js/xmas/nanglow.js?v=ad07a6f51a",
     "./js/xmas/procbinds.js": "./js/xmas/procbinds.js?v=3e0a659b5b",
@@ -221,16 +221,16 @@
 }
   </script>
   <!-- scripts -->
-  <link rel="modulepreload" href="./js/xmas/menu.js?v=f5f66b2c79">
+  <link rel="modulepreload" href="./js/xmas/menu.js?v=272caee2a1">
   <link rel="modulepreload" href="./js/xmas/family.js?v=889f37852e">
   <link rel="modulepreload" href="./js/xmas/blackbox.js?v=096afc7996">
   <link rel="modulepreload" href="./js/xmas/fingermarks.js?v=e0518f32c1">
-  <link rel="modulepreload" href="./js/xmas/main.js?v=555d021c95">
+  <link rel="modulepreload" href="./js/xmas/main.js?v=bbaf771f38">
   <link rel="modulepreload" href="./js/xmas/ledger.js?v=1349f3b11d">
   <link rel="modulepreload" crossorigin href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js">
   <link rel="modulepreload" href="./js/config.js?v=f396b558c5">
   <link rel="modulepreload" href="./js/foods.js?v=b0249a587b">
-  <link rel="modulepreload" href="./js/character.js?v=b92debbd90">
+  <link rel="modulepreload" href="./js/character.js?v=e938254efd">
   <link rel="modulepreload" href="./js/fx.js?v=f1058ba962">
   <link rel="modulepreload" href="./js/paintaside.js?v=20825dc630">
   <link rel="modulepreload" href="./js/player.js?v=135be24e3b">
@@ -255,7 +255,7 @@
   <link rel="modulepreload" href="./js/xmas/carols.js?v=06b64f939a">
   <link rel="modulepreload" href="./js/xmas/teddy.js?v=02b95e264b">
   <link rel="modulepreload" href="./js/xmas/teddybody.js?v=5a114159ba">
-  <link rel="modulepreload" href="./js/xmas/life.js?v=adacdff966">
+  <link rel="modulepreload" href="./js/xmas/life.js?v=0a46274ad1">
   <link rel="modulepreload" href="./js/xmas/loose.js?v=b8e96bc13e">
   <link rel="modulepreload" href="./js/sweep.js?v=10f39059b6">
   <link rel="modulepreload" href="./js/wind.js?v=25099ad943">
@@ -314,7 +314,7 @@
   <link rel="modulepreload" href="./js/levels/hang.js?v=598f84fe86">
   <link rel="modulepreload" href="./js/levels/kit.js?v=7e5a6be924">
   <link rel="modulepreload" href="./js/levels/glow.js?v=42eaa7c966">
-  <link rel="modulepreload" href="./js/nav.js?v=81e93ca888">
+  <link rel="modulepreload" href="./js/nav.js?v=e20e7dfd14">
   <link rel="modulepreload" href="./js/portraits.js?v=1510d9d343">
   <link rel="modulepreload" href="./js/levels/sandybay_props.js?v=a0dc5772e1">
   <link rel="modulepreload" href="./js/levels/sandybay_estate.js?v=69656c1728">
@@ -423,7 +423,7 @@
   <script>
     // Always run the newest version: if this page is an old cached copy, reload it once (the import map loads every
     // script with the version on it, so old and new files can never get mixed up on a phone). Like Ronnie Simulator.
-    window.GAME_BUILD = '2.73.0';
+    window.GAME_BUILD = '2.73.1';
     (() => { try { fetch('./version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
       if (!j || !j.v || j.v === window.GAME_BUILD) return; const k = 'xm_reload_' + j.v; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1');
       const u = new URL(location.href); u.searchParams.set('v', j.v); location.replace(u.toString()); }).catch(() => {}); } catch (e) {} })();
@@ -1199,7 +1199,7 @@
       <div class="nav"><button class="big green" id="play-flat">▶ Play on this screen</button><button class="big" id="enter-vr" hidden>🥽 Play in VR</button></div>
       <div class="howto"><div class="on-ph"><b>📱 How to play</b>Left thumb on the joystick to walk. Drag anywhere else to look round. Tap food to pick it up, and people to give them a nudge.</div><div class="on-pc"><b>⌨️ How to play</b>W A S D or the arrows to walk, drag with the mouse to look round. Click things to pick them up, F to throw, E to eat, C to sit, Shift to run.</div></div></div></section>
   </div>
-  <script type="module" src="./js/xmas/menu.js?v=f5f66b2c79"></script>
-  <script type="module" src="./js/xmas/main.js?v=555d021c95"></script>
+  <script type="module" src="./js/xmas/menu.js?v=272caee2a1"></script>
+  <script type="module" src="./js/xmas/main.js?v=bbaf771f38"></script>
 </body>
 </html>

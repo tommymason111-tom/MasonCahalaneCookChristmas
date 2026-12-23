@@ -133,6 +133,14 @@ export class NavGrid {
     for (const { c } of cand) { if (out.length >= n) break; if (out.every(o => o.distanceTo(c) >= gap)) out.push(c); }
     this._spread = { key, out }; return out;
   }
+  // room to stand about there without being in anybody's way? (Not in a doorway, a corridor or the gap between two worktops)
+  roomy(x, z) { const k = this.idx(x, z); if (k < 0) return false; const i = k % this.nx, j = Math.floor(k / this.nx); let n = 0;
+    for (let dj = -2; dj <= 2; dj++) for (let di = -2; di <= 2; di++) if (i + di >= 0 && i + di < this.nx && j + dj >= 0 && j + dj < this.nz && this.free[(j + dj) * this.nx + i + di]) n++; return n >= 17; }
+  // the nearest such place on foot from (x, z) that ok(x, z) likes, without going through a way(x, z) that says no
+  roomNear(x, z, ok, way) { const s = this.nearestFree(x, z); if (s < 0) return null; const seen = new Set([s]), q = [s], c = new THREE.Vector2();
+    for (let h = 0; h < q.length && h < 900; h++) { const k = q[h]; this.center(k, c); if (h && this.roomy(c.x, c.y) && ok(c.x, c.y)) return c.clone();
+      for (const d of [1, -1, this.nx, -this.nx]) { const m = k + d; if (m < 0 || m >= this.free.length || !this.free[m] || seen.has(m)) continue; this.center(m, c); if (!way(c.x, c.y)) continue; seen.add(m); q.push(m); } }
+    return null; }
   // spread-out hang-out spots with some elbow room
   sampleSpots(n, minGap = 2.2) {
     const out = [], cand = [];

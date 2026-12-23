@@ -114,7 +114,7 @@ export class Life {
     return true;
   }
   goChat(c) {
-    const p = c.rag.root, cand = this.g.cast.filter(o => o !== c && o.active && !o.down && o.rag.mode === 'anim' && Math.hypot(o.rag.root.x - p.x, o.rag.root.z - p.z) < 9 && (!o.life || ['chat', 'wander', 'none', 'start'].includes(o.life.k)) && !(o.life && o.life.k === 'sit'));
+    const rn = this.g.room.nav, p = c.rag.root, cand = this.g.cast.filter(o => o !== c && o.active && !o.down && o.rag.mode === 'anim' && Math.hypot(o.rag.root.x - p.x, o.rag.root.z - p.z) < 9 && (!o.life || ['chat', 'wander', 'none', 'start'].includes(o.life.k)) && !(o.life && o.life.k === 'sit') && (!rn || rn.roomy(o.rag.root.x, o.rag.root.z)));      // (never in a doorway or the gap by the worktop: nobody could get by)
     if (!cand.length) return false;
     const o = pick(cand), op = o.rag.root;
     const grp = o.life && o.life.k === 'chat' && o.life.grp ? o.life.grp : { id: Math.random(), members: [o] };
