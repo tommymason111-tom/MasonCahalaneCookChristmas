@@ -101,8 +101,9 @@ function windows() {      // ([0] dark behind, [1] seen through)
       ${clear ? 'outgoingLight = mir; diffuseColor.a = fr + 0.05;' : 'outgoingLight = mix( vec3( 0.022, 0.019, 0.017 ), mir, fr );'}`); };
   m.customProgramCacheKey = () => 'park-windows-' + i; return m;
 }
-const panes = []; let clear = false; const pane = (g, name) => { const m = new THREE.Mesh(g, windows()); m.name = name; if (clear) m.renderOrder = 2; panes.push(m); return m; };
-export function seeThrough(on) { clear = !!on; for (const m of panes) { m.material = windows(); m.renderOrder = clear ? 2 : 0; } }
+let panes = [], clear = false;   // (held loosely: a list that held them tightly kept every house you'd left in memory)
+ const pane = (g, name) => { const m = new THREE.Mesh(g, windows()); m.name = name; if (clear) m.renderOrder = 2; panes.push(new WeakRef(m)); return m; };
+export function seeThrough(on) { clear = !!on; panes = panes.filter(w => { const m = w.deref(); if (!m) return false; m.material = windows(); m.renderOrder = clear ? 2 : 0; return true; }); }
 const HOUSE = BUILDS.find(b => b.doors), _r = HOUSE ? [Math.cos(HOUSE.ry), Math.sin(HOUSE.ry)] : [1, 0], WIDE = 1.5;      // (WIDE: stood back against the little brick walls)
 export const DOORS = HOUSE ? HOUSE.doors.map(d => ({ x: HOUSE.x + d.x * _r[0] + d.z * _r[1], z: HOUSE.z - d.x * _r[1] + d.z * _r[0], ry: HOUSE.ry, s: d.s, open: 0, m: null, at: d })) : [];
 export function doors(at, dt) {
