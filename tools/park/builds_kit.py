@@ -246,8 +246,10 @@ def roof(S, parts, lay='tiles', tint=SLATE, gut=ANTH, fas=BOARD, soff=None, ridg
             c, d = np.array(inner[s]), np.array(inner[(s + 1) % n]); ka, kb = (c - a) @ t, (d - a) @ t
             for u0, u1 in iv: eaves(S, a + t * u0, a + t * u1, o, A.y, A.ov[s], (0 if A.tans[s - 1] is None else ka) if u0 < .01 else -A.ov[s], (0 if A.tans[(s + 1) % n] is None else kb - L) if u1 > L - .01 else A.ov[s], gut if gutters else None, fas, soff or fas, drop)
     return out
+ROWS = dict(edge=.8, thick=.028)      # (how dark the edge of each row of tiles is, and how thick)
 def slope(S, o, e, up, poly, lay, tint=WHITE, thick=.028, verge=(None, None)):
-    n = nrm(np.cross(e, up)); m = M[lay]; P = lambda a, b, d=0.0: o + e * a + up * b + n * d; uv = lambda a, b: (a / m, b / m)
+    thick = thick and ROWS['thick']
+    n = nrm(np.cross(e, up)); m = M[lay]; warm = ROWS.get('warm'); tint = tuple(min(4, v * q) for v, q in zip(tint, warm)) if warm and n @ ROWS['sun'] < .2 else tint; P = lambda a, b, d=0.0: o + e * a + up * b + n * d; uv = lambda a, b: (a / m, b / m)
     if S.far or not thick: S.poly([P(a, b, .012) for a, b in poly], lay, [uv(a, b) for a, b in poly], dim(tint, .72), OWN, n); return      # (as dark as the near one's rows of tiles look from here)
     bs = [b for _, b in poly]; lo, hi = min(bs), max(bs); cuts = sorted({lo, hi} | set(bs) | {TC * k for k in range(120) if lo + .02 < TC * k < hi - .02}); cuts = [c for i, c in enumerate(cuts) if i == 0 or c - cuts[i - 1] > 1e-3]
     def span(b):
@@ -259,7 +261,7 @@ def slope(S, o, e, up, poly, lay, tint=WHITE, thick=.028, verge=(None, None)):
     for b0, b1 in zip(cuts, cuts[1:]):
         k = math.floor((b0 + 1e-6) / TC); f = lambda b: thick * (1 - (b / TC - k)); l0, r0 = span(b0 + 1e-7); l1, r1 = span(b1 - 1e-7); d0, d1 = f(b0), max(0, f(b1)); pts = ([(l0, b0, d0), (r0, b0, d0)] if r0 - l0 > 1e-3 else [((l0 + r0) / 2, b0, d0)]) + ([(r1, b1, d1), (l1, b1, d1)] if r1 - l1 > 1e-3 else [((l1 + r1) / 2, b1, d1)])
         if len(pts) > 2: S.poly([P(*q) for q in pts], lay, [uv(q[0], q[1]) for q in pts], tint, OWN, n)
-        if (b0 / TC - k < .02 or b0 == lo) and r0 - l0 > 1e-3: z = -.02 if b0 < .01 else 0.0; S.poly([P(l0, b0, z), P(r0, b0, z), P(r0, b0, d0), P(l0, b0, d0)], lay, [uv(l0, b0 + .006), uv(r0, b0 + .006), uv(r0, b0 + .016), uv(l0, b0 + .016)], dim(tint, .8))
+        if (b0 / TC - k < .02 or b0 == lo) and r0 - l0 > 1e-3: z = -.02 if b0 < .01 else 0.0; S.poly([P(l0, b0, z), P(r0, b0, z), P(r0, b0, d0), P(l0, b0, d0)], lay, [uv(l0, b0 + .006), uv(r0, b0 + .006), uv(r0, b0 + .016), uv(l0, b0 + .016)], dim(tint, ROWS['edge']), OWN, n if ROWS.get('flat') else None)      # (flat: lit as the slope is, so a low sun doesn't pick each row out in white)
         for on, x0, x1, sg in ((verge[0], l0, l1, -1), (verge[1], r0, r1, 1)):
             if on is not None and abs(x0 - on) < 2e-3 and abs(x1 - on) < 2e-3: q = [P(x0, b0, -.02), P(x0, b0, d0), P(x1, b1, d1), P(x1, b1, -.02)]; S.poly(q if sg > 0 else q[::-1], lay, [uv(0, 0)] * 4, dim(tint, .62))
 def ridge(S, a, b, n1, n2, tint, r=.13, step=.6):
