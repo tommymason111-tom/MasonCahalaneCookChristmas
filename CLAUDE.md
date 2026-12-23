@@ -72,6 +72,13 @@ Every update bumps the version (like Ronnie Simulator).
 - `js/levels/sandybay.js` (Nan's new house) and `js/levels/tewkes.js` (Nan's old house): built with `js/levels/kit.js`.
   Each returns the room object plus `zones`, `quiz { host, seats, tv, stand }` (the lounge's seating: host = Nan's seat on the sofa, nearest her chocolate), `dinner`, `kitchen`, `stash`, `tree`,
   `drinks`, `lawn`, `gardenStart`, `start`, `indoors()`.
+- The whole of Sandy Bay round Nan's: `js/levels/park.js` (64 m squares streamed as you go, and one far view of everything past them),
+  `park_homes.js`, `park_builds.js` (the clubhouse and the rest), `park_bits.js` (flowers, grass, far-off trees and cars), `park_mat.js` (its one
+  material), `parkmap.js` and `parkroads.js` (written by tools). It's made from the plan by `tools/parkmap/` (`make.py`, then `bundle.py`; `roads.py`
+  for the sat navs' road map) into `assets/park/`.
+- `js/xmas/drive.js`: driving the three cars. `js/xmas/satnav.js`: their sat navs (Nan's house or the clubhouse).
+- `assets/ready/`: ready-made files that make loading quick. Run `node tools/ready.mjs <folder with three and cannon-es>` last, after any change to
+  js/ or assets/, then commit what it writes.
 - Engine (from Ronnie Simulator): `ragdoll.js` (models skinned onto 11 bodies; `rigMap` maps a rigged model's bones by name),
   `character.js`, `squad.js` (SquadMember: the family are registered into SQUAD), `gait.js`, `player.js`, `touch.js`,
   `hands.js`, `foods.js`, `physics.js` (`physfast.js`: cannon-es's own sums, without the ones that can't matter), `audio.js` (all sound is synthesised), `quality.js`, `perf.js`.
