@@ -190,6 +190,18 @@ def fartree():
         r = V(0.68, 0.52, 0.68) * P.r(0.85, 1.15); fn = lumps(300 + j, 6, 0.2); P.heart(e, r * 0.72, 'mass-tree', 0, 0.12, None, fn); P.around(e, r, 15, 'tree', 0.36, 0.21, (0, 3), 0.35, None, 0.3, fn=fn, droop=0.3)
     P.heart((0, 3.5, 0), (0.7, 0.7, 0.7), 'mass-tree', 0, 0.15); return P
 
+@plant('out-wreath')
+def wreath():
+    """for the neighbours' front doors: sprigs of spruce all one way round, red berries and a red bow. Its back's at nought, its middle too"""
+    P = Plant(220); R = 0.125; ring = [(math.cos(j * TAU / 10) * R, math.sin(j * TAU / 10) * R, 0.022) for j in range(11)]; P.stem(ring, 0.022, 'mass-spruce', 4)
+    for q, (w, z, L, n) in enumerate(((0.75, 0.012, 0.088, 15), (-0.75, 0.014, 0.078, 14), (0.05, 0.036, 0.080, 14))):
+        for j in range(n): a = (j + P.r(-0.2, 0.2)) / n * TAU + q * 0.2; o = V(math.cos(a), math.sin(a), 0); t = V(-math.sin(a), math.cos(a), 0); P.leaf(o * R + V(0, 0, z), t + o * w + V(0, 0, 0.30), L * P.r(0.9, 1.15), 0.050, 'spray-1' if P.r() < 0.6 else 'spray-0', out=o * w * 0.5 + V(0, 0.2, 1), up=(0, 0, 1), fold=0.3)
+    for a in (0.5, 1.4, 2.3, 3.4, 5.9): P.heart((math.cos(a) * R, math.sin(a) * R, 0.056), 0.0115, 'red', 0, 0.0)
+    b = V(0, -R, 0.060)
+    for s in (-1, 1):      # (the bow: two loops, two tails, the knot)
+        P.leaf(b, (s, 0.32, 0.25), 0.088, 0.058, 'photinia-2', out=(0, 0, 1), up=(0, 0.3, 1), wide=0.62); P.leaf(b - (0, 0, 0.006), (s, 0.05, 0.05), 0.080, 0.044, 'photinia-1', out=(0, 0, 1), up=(0, 0.3, 1), wide=0.62); P.leaf(b - (0, 0, 0.004), (s * 0.42, -1, 0), 0.105, 0.034, 'photinia-2', out=(0, 0, 1), up=(0, 0, 1), wide=0.75)
+    P.heart(b + (0, 0, 0.004), 0.013, 'photinia-3', 0, 0.0); return P
+
 
 if __name__ == '__main__':
     for i in (sys.argv[1:] or list(MADE)): MADE[i]().save(i)

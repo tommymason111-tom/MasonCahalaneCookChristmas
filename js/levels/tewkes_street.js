@@ -69,7 +69,7 @@ export async function buildStreet(C, H) {
     const gw0 = gable === 'right' ? cx + 0.8 : x0 + 0.8, gw1 = gable === 'right' ? x1 - 0.8 : cx - 0.8, ow0 = gable === 'right' ? x0 + 0.8 : cx + 0.8;
     C.appliedWin('x', zf, dir, (gw0 + gw1) / 2, 1.45, gw1 - gw0, 1.2, C.mats.winMats[v % 6], { bars: 2, frame: win, lights: lights ? lights[0] : null, nets: true });
     await step(); C.appliedWin('x', zf, dir, ow0 + 0.8, 1.5, 1.4, 1.1, C.mats.darkGlass, { bars: 1, frame: win });
-    const dx = door === 'left' ? x0 + Wd * 0.45 : x0 + Wd * 0.55, DM = 'out-ndoor-' + (v % 4); if (!stand(k, DM, dx, 0, zf, ry, { out: true })) k.box(0.95, 2.05, 0.05, dx, 1.03, F(0.03), [0xf4f4f0, 0x3a3d42, 0x6a1a24, 0x1e4a32][v % 4]); Q.add(C.mats.wreathMat, 0.34, 0.34, dx, 1.5, F(0.06), ry);
+    const dx = door === 'left' ? x0 + Wd * 0.45 : x0 + Wd * 0.55, DM = 'out-ndoor-' + (v % 4); if (!stand(k, DM, dx, 0, zf, ry, { out: true })) k.box(0.95, 2.05, 0.05, dx, 1.03, F(0.03), [0xf4f4f0, 0x3a3d42, 0x6a1a24, 0x1e4a32][v % 4]); if (!stand(k, 'out-wreath', dx, 1.5, F(0.048), ry, { out: true })) Q.add(C.mats.wreathMat, 0.34, 0.34, dx, 1.5, F(0.06), ry);
     if (!has(DM)) { k.box(1.3, 0.08, 0.8, dx, 2.3, F(0.4), 0x5a3a2a); k.box(1.1, 0.12, 0.5, dx, 0.06, F(0.3), 0xb8b0a4); }
     await step(); if (lights) C.icicles(x0 - 0.3, x1 + 0.3, F(0.42), lights[1] ? lights[1][0] : 0xf4f8ff, Math.round(Wd * 4), 2.38);
     const fz0 = Math.min(zf, F(dir > 0 ? ZPAVE - zf : -(FRONT2 - ZPAVE2))), fz1 = Math.max(zf, F(dir > 0 ? ZPAVE - zf : -(FRONT2 - ZPAVE2)));
