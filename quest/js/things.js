@@ -67,7 +67,9 @@ export function add(id, mesh, k = 1) { const g = mesh.geometry.clone(); g.comput
 export function swaying(mat) { for (const S of SETS.values()) if (S.mat === mat && !S.car) return S.blown || (S.blown = makeWindy(solid(S.c, S.n))); return mat; }
 // (the neighbours' cars: a car's paint, though they come in the house's set)
 export function painted(mat) { for (const S of SETS.values()) if (S.mat === mat) return S.paint || (S.paint = solid(S.c, S.n, true, true)); return mat; }
-export const isThing = (m0) => { const m = m0 && firstOf(m0); return !!m && (m === CLEAR || m === PANE || OWN.has(m) || [...SETS.values()].some(s => s.mat === m || s.blown === m || s.paint === m)); };
+// (and the same for ones merged into a street, each with its colour in its corners: stand.js, how: { paint })
+export function paintedIn(mat) { for (const S of SETS.values()) if (S.mat === mat) { if (!S.painted) { S.painted = solid(S.c, S.n, true, true); S.painted.vertexColors = true; } return S.painted; } return mat; }
+export const isThing = (m0) => { const m = m0 && firstOf(m0); return !!m && (m === CLEAR || m === PANE || OWN.has(m) || [...SETS.values()].some(s => s.mat === m || s.blown === m || s.paint === m || s.painted === m)); };
 
 // ---------------------------------------------------------------- fetching and unpacking
 const at = (f) => BASE + f + (PACKS[f] ? '?v=' + PACKS[f] : '');      // (each by its own fingerprint: the shapes never come with an older pack's pictures)
@@ -95,7 +97,7 @@ function open(name) {
 const names = (place) => ['both', ...(HAVE.includes('cars') ? ['cars'] : []), ...(place ? [place] : [])];
 export function start(place) { try { for (const n of names(place)) open(n); } catch (e) { console.warn('things', e); } }
 // (another house: the last one's own pictures and shapes are let go of)
-export async function load(place) { for (const [n, S] of SETS) if (n !== 'both' && n !== 'cars' && n !== place) { for (const [id, t] of T) if (t.set && t.set === S) T.delete(id); for (const [k, g] of MADE) if (g.set === S) { g.list.forEach(([q]) => q.dispose()); MADE.delete(k); } if (S.c) { S.c.dispose(); S.n.dispose(); S.mat.dispose(); if (S.blown) S.blown.dispose(); if (S.paint) S.paint.dispose(); } SETS.delete(n); }
+export async function load(place) { for (const [n, S] of SETS) if (n !== 'both' && n !== 'cars' && n !== place) { for (const [id, t] of T) if (t.set && t.set === S) T.delete(id); for (const [k, g] of MADE) if (g.set === S) { g.list.forEach(([q]) => q.dispose()); MADE.delete(k); } if (S.c) { S.c.dispose(); S.n.dispose(); S.mat.dispose(); if (S.blown) S.blown.dispose(); if (S.paint) S.paint.dispose(); if (S.painted) S.painted.dispose(); } SETS.delete(n); }
   await Promise.all(names(place).map(n => open(n).in.catch(() => {}))); }
 // (the graphics chip was taken away and given back: everything's read again)
 export function forget() { for (const S of SETS.values()) if (S.c) { S.c.dispose(); S.n.dispose(); } SETS.clear(); T.clear(); MADE.clear(); }

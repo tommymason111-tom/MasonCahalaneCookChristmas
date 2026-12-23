@@ -18,6 +18,7 @@ import { step } from '../pace.js';
 import { Kit, brickTex, windyMerge, windyFlush } from './kit.js';
 import { Sky } from 'three/addons/objects/Sky.js';
 import { part, sph, merge, vcLambert } from '../geo.js';
+import { mould } from './frame.js';
 import { photoSlot } from '../portraits.js';
 import * as TX from './tewkes_tex.js';
 import { surf, mat as surfMat, matFor, PAINTED, paintMark } from '../surfaces.js';      // (floors, walls and roofs close up: its name, how many metres one drawn picture covers, the drawn one if it hasn't come)
@@ -131,8 +132,9 @@ export async function buildTewkesRoad(scene, sel = {}) {
   function photo(axis, f, dir, a, y, w, h, who, bg, caption, frameCol = 0x2a1a10) {
     const sl = photoSlot(w > h ? 320 : 240, w > h ? 250 : 320, { who: who.map(FAM), bg, caption }); photos.push(sl);
     const ry = axis === 'x' ? (dir > 0 ? 0 : PI) : (dir > 0 ? PI / 2 : -PI / 2);
-    if (axis === 'x') { k.box(w + 0.08, h + 0.08, 0.025, a, y, f + dir * 0.0125, frameCol); k.box(w + 0.01, h + 0.01, 0.004, a, y, f + dir * 0.027, 0xf6f2e8); k.label('photo', w - 0.04, h - 0.04, [a, y, f + dir * 0.036], [0, ry, 0], { tex: sl.tex }); }
-    else { k.box(0.025, h + 0.08, w + 0.08, f + dir * 0.0125, y, a, frameCol); k.box(0.004, h + 0.01, w + 0.01, f + dir * 0.027, y, a, 0xf6f2e8); k.label('photo', w - 0.04, h - 0.04, [f + dir * 0.036, y, a], [0, ry, 0], { tex: sl.tex }); }
+    mould(k, axis, f, a, y, dir, { W: w + 0.08, H: h + 0.08, w: w - 0.04, h: h - 0.04, z: 0.036, col: frameCol });
+    if (axis === 'x') { k.label('photo', w - 0.04, h - 0.04, [a, y, f + dir * 0.036], [0, ry, 0], { tex: sl.tex }); }
+    else { k.label('photo', w - 0.04, h - 0.04, [f + dir * 0.036, y, a], [0, ry, 0], { tex: sl.tex }); }
   }
   // a standing photo frame on a surface
   function standPhoto(x, y, z, ry, w, h, who, bg, caption, frameCol = BRASS) { return loose('picture', 'photo: ' + caption, 0.4, () => standPhoto0(x, y, z, ry, w, h, who, bg, caption, frameCol)); }

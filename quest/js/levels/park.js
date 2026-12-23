@@ -23,7 +23,7 @@ import { BUILDS, startBuilds, loadBuilds, buildMesh, forgetBuilds } from './park
 import * as things from '../things.js'; import { windWeights } from '../wind.js';
 import { step, onLeave } from '../pace.js'; import { PHONE } from '../quality.js';
 import { waterMaterial } from './outdoor.js';
-import { posy, tuft, farTree, farCar, POSIES } from './park_bits.js';
+import { posy, tuft, mown, farTree, farCar, POSIES } from './park_bits.js';
 import MAP from './parkmap.js';
 
 const CELL = MAP.cell, HALF = CELL / 2, GR = MAP.gr, NG = Math.round(CELL / GR) + 1, SEE = 100, LAG = 3;
@@ -31,7 +31,7 @@ const K = (i, j) => (i + 500) * 1000 + j + 500, ALL = new Set(MAP.all.map(k => K
 const CARS = [0xf4f4f2, 0xf4f4f2, 0x8e9095, 0x8e9095, 0x6a6e73, 0x55595e, 0x2a2c30, 0x2a2c30, 0x1d2f52, 0x27467c, 0x7a1f22, 0x9a2a26, 0x3f5a48, 0x8fa3ab, 0xc9b99a, 0x5b3a2e];
 // how far off each kind's lighter shape takes over, and how far off it's drawn at all
 const FAR = { 'op-shrub': [26, 112], 'op-grass': [62, 62], 'op-bollard': [16, 100], 'op-planter': [16, 90], 'op-bench': [28, 95], 'op-bin': [28, 90], 'pc-reindeer': [30, 45], posy: [44, 44], 'op-baytree': [46, 46], 'statue-planter': [46, 46], 'op-rose': [40, 40], 'op-palm': [80, 80], 'op-bistro': [30, 30], 'op-bistro-chair': [30, 30] };
-const TREE = [42, 135], CAR = [30, 78], GROW = 6, TUFTS = 17;      // (trees and cars: near, then lighter, then lightest. GROW: the last few metres of how far off a thing's drawn, it comes up from nothing, so none of them pops in)
+const TREE = [42, 135], CAR = [30, 78], GROW = 6, TUFTS = 17, MOWN = 9;      // (trees and cars: near, then lighter, then lightest. GROW: the last few metres of how far off a thing's drawn, it comes up from nothing, so none of them pops in)
 
 // which of the plants move in the wind, and how much (close to: the ones far off stand still)
 const SWAY = { 'op-shrub': { by: 0.04, leaves: 0.007, from: 0 }, 'op-grass': { by: 0.10, leaves: 0.010, from: 0 }, 'op-tree': { by: 0.10, leaves: 0.012, from: 2 } };
@@ -158,7 +158,7 @@ export class Park {
     g.boundingBox = new THREE.Box3(new THREE.Vector3(-1500, -2, -1500), new THREE.Vector3(1500, 12, 1500)); g.boundingSphere = g.boundingBox.getBoundingSphere(new THREE.Sphere());
     const m = this.farM = new THREE.Mesh(g, [PM.material()]); m.name = 'park: the far view'; m.userData.live = true; m.userData.park = true; m.raycast = () => {}; m.matrixAutoUpdate = false; m.frustumCulled = false; m.renderOrder = 1; this.root.add(m); for (const k of this.sq.keys()) this.farOut(k, true);
     this.homes = H.homes.map(h => home(...h)); this.trees = H.trees.map(([x, z, k, n, tint]) => { const t = thing(n ? 'op-tree-2' : 'op-tree-1', x, z, (tint * 2.4) % 6.28, k, tint)[0], q = t.col; t.fk = n ? 0.63 : 1; t.lv = 1; t.dye = [new THREE.Color((n ? 0.62 : 0.55) * q[0], (n ? 0.66 : 0.82) * q[1], (n ? 0.56 : 0.42) * q[2]).getHex(), 0, 0, 0]; return t; }); this.cars = H.cars.map(([x, z, ry, tint]) => { const t = thing('car', x, z, ry, 1, tint)[0]; t.lv = 1; return t; });
-    this.dyed = { posy: new Dyed(this.root, posy(), true), tuft: new Dyed(this.root, tuft(), true), tree: new Dyed(this.root, farTree()), dot: new Dyed(this.root, farTree(true)), car: new Dyed(this.root, farCar()) }; this.dirty = true; }
+    this.dyed = { posy: new Dyed(this.root, posy(), true), tuft: new Dyed(this.root, tuft(), true), mown: new Dyed(this.root, mown(), true), tree: new Dyed(this.root, farTree()), dot: new Dyed(this.root, farTree(true)), car: new Dyed(this.root, farCar()) }; this.dirty = true; }
   farOut(k, out) { const c = this.farCells && this.farCells[k]; if (!c) return; c.out = out; const { a, n } = c, i = this.farM.geometry.index; if (out) i.array.fill(0, a, a + n); else i.array.set(this.farI.subarray(a, a + n), a); i.addUpdateRange(a, n); i.needsUpdate = true; }
 
   // (just the runs of it that are in front of you: three at the very most, the smallest gaps between them drawn too)
@@ -194,15 +194,17 @@ export class Park {
     if (this.homes) { homes(this.homes, 1e9); lods(this.trees, TREE, (t, d) => d > 250 ? D.dot : D.tree); lods(this.cars, CAR, () => D.car); }
     for (const s of this.sq.values()) { const sx = s.x - x, sz = s.z - z, near = Math.hypot(Math.max(0, Math.abs(sx) - HALF), Math.max(0, Math.abs(sz) - HALF)); s.fine(near < (s.close ? 48 : 42)); if (near > SEE + 16 || !seen(sx, sz, 46)) continue; if (!this.homes) homes(s.homes, SEE);
       for (const t of s.things) { if (this.homes && t.big) continue; const dx = t.x - x, dz = t.z - z, q = dx * dx + dz * dz, F = t.F || (t.F = FAR[t.id.replace(/-\d+$/, '')] || [30, SEE]); if (q > F[1] * F[1] || !seen(dx, dz, 3)) continue; t.g = Math.min(1, Math.max(0.02, (F[1] - Math.sqrt(q)) / GROW)); if (t.id === 'posy') { if (D) { ST.things++; D.posy.list.push(t); } continue; } const lim = F[0] + (t.far ? 0 : LAG); t.far = q > lim * lim; const L = this.lot(t.id, t.far); if (L) { ST.things++; for (const m of L) m.list.push(t); } } }
-    if (D) { this.grass(x, z, seen, D.tuft.list); for (const m of Object.values(D)) m.show(); }
+    if (D) { this.grass(x, z, seen, D.tuft.list, D.mown.list); for (const m of Object.values(D)) m.show(); }
     for (const r of this.rows.values()) r.show(); for (const m of this.many.values()) m.show(); this.number(plates);
     if (this.built) for (const b of this.built) { const dx = b.x - x, dz = b.z - z, d = Math.hypot(dx, dz) - b.r, on = seen(dx, dz, b.r + 1); b.lv = d < 38 + (b.lv === 0 ? LAG : 0) ? 0 : 1; b.m[0].visible = on && b.lv === 0; b.m[1].visible = on && b.lv === 1; }
   }
   // rough grass round your feet, out where it isn't mown: always the same blades in the same places
-  grass(x, z, seen, out) { const R = TUFTS, W = 0.72, B = this.blades || (this.blades = new Map()); if (B.size > 6000) B.clear(); const i0 = Math.floor((x - R) / W), i1 = Math.ceil((x + R) / W), j0 = Math.floor((z - R) / W), j1 = Math.ceil((z + R) / W);
-    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const key = (i + 5000) * 10000 + j + 5000; let t = B.get(key); if (t === undefined) { let h = Math.imul(i, 73856093) ^ Math.imul(j, 19349663); h = Math.imul(h ^ (h >>> 13), 1274126177); h = (h ^ (h >>> 16)) >>> 0; const px = (i + (h & 255) / 255) * W, pz = (j + (h >> 8 & 255) / 255) * W, a = Math.floor(px / CELL + 0.5), b = Math.floor(pz / CELL + 0.5), s = this.sq.get(K(a, b)); if (!s) continue; const kind = s.kind[Math.min(CELL - 1, Math.floor(pz - s.z + HALF)) * CELL + Math.min(CELL - 1, Math.floor(px - s.x + HALF))]; t = null;
-        if (kind === 3 || (kind === 1 && (h & 4096))) { const k = (kind === 3 ? 1.15 : 0.6) + (h >> 16 & 63) / 63 * (kind === 3 ? 1.15 : 0.6), r = (h >> 22) * 0.31, m = (h >> 4 & 127) / 127; t = { x: px, z: pz, s: Math.sin(r) * k, c: Math.cos(r) * k, k, g: 1, dye: [new THREE.Color(0.10 + 0.19 * m, 0.19 + 0.10 * m, 0.045 + 0.05 * m).getHex(), 0, 0, 0] }; } B.set(key, t); }
-      if (!t) continue; const dx = t.x - x, dz = t.z - z, d = Math.hypot(dx, dz); if (d > R || !seen(dx, dz, 1)) continue; t.g = Math.min(1, (R - d) / 5); out.push(t); } }
+  grass(x, z, seen, out, lawn) { const R = TUFTS, W = 0.72, B = this.blades || (this.blades = new Map()); if (B.size > 6000) B.clear(); const i0 = Math.floor((x - R) / W), i1 = Math.ceil((x + R) / W), j0 = Math.floor((z - R) / W), j1 = Math.ceil((z + R) / W);
+    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const key = (i + 5000) * 10000 + j + 5000; let t = B.get(key); if (t === undefined) { let h = Math.imul(i, 73856093) ^ Math.imul(j, 19349663); h = Math.imul(h ^ (h >>> 13), 1274126177); h = (h ^ (h >>> 16)) >>> 0; const px = (i + (h & 255) / 255) * W, pz = (j + (h >> 8 & 255) / 255) * W, a = Math.floor(px / CELL + 0.5), b = Math.floor(pz / CELL + 0.5), s = this.sq.get(K(a, b)); if (!s) continue; const at = (u, v) => s.kind[Math.max(0, Math.min(CELL - 1, Math.floor(v - s.z + HALF))) * CELL + Math.max(0, Math.min(CELL - 1, Math.floor(u - s.x + HALF)))], kind = at(px, pz); t = null;
+        const all = (r, f) => f(at(px - r, pz)) && f(at(px + r, pz)) && f(at(px, pz - r)) && f(at(px, pz + r));
+        if (kind === 2 && all(0.8, q => q === 2)) { const k = 0.8 + (h >> 16 & 63) / 63 * 0.45, r = (h >> 22) * 0.31, m = (h >> 4 & 127) / 127; t = { x: px, z: pz, s: Math.sin(r) * k, c: Math.cos(r) * k, k, g: 1, mown: true, dye: [new THREE.Color(0.075 + 0.05 * m, 0.165 + 0.05 * m, 0.018 + 0.014 * m).getHex(), 0, 0, 0] }; }
+        if ((kind === 3 || (kind === 1 && (h & 4096))) && all(0.7, q => q !== 0)) { const k = (kind === 3 ? 1.15 : 0.6) + (h >> 16 & 63) / 63 * (kind === 3 ? 1.15 : 0.6), r = (h >> 22) * 0.31, m = (h >> 4 & 127) / 127; t = { x: px, z: pz, s: Math.sin(r) * k, c: Math.cos(r) * k, k, g: 1, dye: [new THREE.Color(0.10 + 0.19 * m, 0.19 + 0.10 * m, 0.045 + 0.05 * m).getHex(), 0, 0, 0] }; } B.set(key, t); }
+      if (!t) continue; const dx = t.x - x, dz = t.z - z, d = Math.hypot(dx, dz); if (d > (t.mown ? MOWN : R) || !seen(dx, dz, 1)) continue; t.g = t.mown ? 1 : Math.min(1, (R - d) / 5); (t.mown ? lawn : out).push(t); } }
   // the clubhouse, the pool, the reception and the rest: fetched once you're in (they're a good way off from Nan's), a bit at a time
   async buildings() { if (this.built) return; await loadBuilds(); const L = []; for (const b of BUILDS) { await step(); if (this.dead) return; const m = ['near', 'far'].map(l => { const m = buildMesh(b, l); m.visible = false; m.traverse(o => { o.userData.live = true; o.userData.park = true; o.raycast = () => {}; }); this.root.add(m); return m; }); L.push({ x: b.x, z: b.z, r: b.r, lv: 1, m }); } this.built = L; this.dirty = true; }
   // its Christmas lights: a metre of them at a time along the gutter

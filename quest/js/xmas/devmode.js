@@ -18,8 +18,9 @@ import { FOODS } from '../config.js';
 import { FAMILY, FAMILY_IDS } from './family.js';
 import { SOUND_NAMES, sfx, initAudio } from '../audio.js';
 import * as quality from '../quality.js';
-import { FAVOURS } from './favours.js';
-const ASKS = { karen: '🧽 Karen: footprints', sophie: '📸 Sophie: her picture', paul: '💡 Paul: the lights', charli: '🎉 Charli: a cracker', jimmy: '🎮 Jimmy: the boss', tommy: '📱 Tommy: pop-ups', michael: '✉️ Michael: cards', lisa: '🐩 Lisa: Teddy\'s off', teddy: '🎾 Teddy: his ball', joan: '📺 Nan: the remote' };
+import { TASKS, whose } from './favours.js';
+const ASKS = { karen: '🧽 Karen: footprints', sophie: '📸 Sophie: her picture', paul: '💡 Paul: the lights', charli: '🎉 Charli: a cracker', jimmy: '🎮 Jimmy: the boss', tommy: '📱 Tommy: pop-ups', michael: '✉️ Michael: cards', lisa: '🐩 Lisa: Teddy\'s off', teddy: '🎾 Teddy: his ball', joan: '📺 Nan: the remote',
+  karen2: '🖼️ Karen: her picture', sophie2: '🍸 Sophie: a cocktail', paul2: '⛄ Paul: the snowman', charli2: '🛂 Charli: her passport', jimmy2: '👊 Jimmy: handshake', tommy2: '📡 Tommy: the aerial', michael2: '📮 Michael: the post', lisa2: '🎄 Lisa: the tinsel', teddy2: '🦴 Teddy: a biscuit', joan2: '🫖 Nan: her tea' };
 
 const PLACE_NAMES = { lounge: '🛋️ Lounge', kitchen: '🍳 Kitchen', dinner: '🍽️ Dining', hall: '🚪 Hall', study: "💻 Grandad's office", dining: '🍽️ Dining room', ensuite: '🚿 En-suite', gardenroom: '🌤️ Garden room', side: '🚲 Side garden', bed2: '🛏️ Spare room', bed: '🛏️ Nan\'s room', master: '🛏️ Nan\'s room',
   bath: '🛁 Bathroom', util: '🧺 Utility', utility: '🧺 Utility', deck: '🎄 Deck (front door)', garden: '🌳 Back garden', green: '🟩 The Green', front: '🏡 Front garden', road: '🛣️ Wave Road', pool: '🏊 Clubhouse pool',
@@ -87,7 +88,7 @@ export function startDev(XM) {
       return `<h5>WHO</h5><div class="dv-row">${cast.map(c => `<button class="dv-chip${c.id === who ? ' on' : ''}" data-who="${c.id}">${(FAMILY[c.id] && FAMILY[c.id].emoji) || '🙂'} ${c.name}</button>`).join('')}</div>
         <h5>DO</h5><div class="dv-grid"><button class="dv-act" data-fam="bring">🧲 Bring them here</button><button class="dv-act" data-fam="talk">💬 Say a line</button><button class="dv-act" data-fam="fling">🚀 Fling them</button><button class="dv-act" data-fam="lineup">👪 Line everyone up</button></div>`; },
     asks() {
-      return `<div class="dv-note">press one and they ask you for a hand, right now. Again: it starts over</div><div class="dv-grid">${FAVOURS.map(id => `<button class="dv-act" data-ask="${id}"${id === game.me ? ' disabled style="opacity:0.4"' : ''}>${id === game.me ? '🙂 ' + FAMILY[id].name + ': that\'s you' : ASKS[id] || id}</button>`).join('')}</div>`; },
+      return `<div class="dv-note">press one and they ask you for a hand, right now. Again: it starts over</div><div class="dv-grid">${TASKS.map(k => { const id = whose(k), me = id === game.me; return `<button class="dv-act" data-ask="${k}"${me ? ' disabled style="opacity:0.4"' : ''}>${me ? '🙂 ' + FAMILY[id].name + ': that\'s you' : ASKS[k] || k}</button>`; }).join('')}</div>`; },
     food() {
       const ids = Object.keys(FOODS).filter(k => !FOODS[k].hidden);
       const xmas = ids.filter(k => FOODS[k].xmas), rest = ids.filter(k => !FOODS[k].xmas);

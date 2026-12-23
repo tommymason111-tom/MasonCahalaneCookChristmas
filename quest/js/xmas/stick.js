@@ -9,6 +9,7 @@
 // The arm is posed with two-bone IK onto the crook before the body is drawn (arm(), from SquadMember.afterPose), and the
 // stick placed from where the hand really is after (place(), from afterUpdate). Nothing is allocated per frame.
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { FLOOR } from '../ragdoll.js';
 import { nearBlockers } from '../perf.js';
 
@@ -21,17 +22,20 @@ const floorAt = (x, z) => (FLOOR.at ? FLOOR.at(x, z) : 0);
 // the cane: origin at the top of the crook (where the palm goes), the shaft down local -Y (behind the crook, at z = -R),
 // the hook curling forward (+Z). The shaft is a unit cylinder scaled to the length each frame
 function makeStickMesh() {
-  const g = new THREE.Group();
-  const wood = new THREE.MeshLambertMaterial({ color: 0x3b2414 }), rubber = new THREE.MeshLambertMaterial({ color: 0x111111 }), band = new THREE.MeshLambertMaterial({ color: 0xb08d57 });
-  const crook = new THREE.Mesh(new THREE.TorusGeometry(R, 0.0115, 7, 14, Math.PI), wood);
-  crook.rotation.y = Math.PI / 2; crook.position.y = -R;                 // (a half ring in the YZ plane: from the shaft at z = -R, up over the top, down to z = +R)
-  const lip = new THREE.Mesh(new THREE.CylinderGeometry(0.0105, 0.0095, 0.04, 7), wood);
-  lip.position.set(0, -R - 0.02, R);
-  const collar = new THREE.Mesh(new THREE.CylinderGeometry(0.0128, 0.0128, 0.018, 8), band);
-  collar.position.set(0, -R - 0.012, -R);
-  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.0115, 0.0098, 1, 8), wood);
-  const tip = new THREE.Mesh(new THREE.CylinderGeometry(0.0135, 0.015, 0.04, 8), rubber);
-  g.add(crook, lip, collar, shaft, tip);
+  const g = new THREE.Group(), mat = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 46, specular: 0x3a3028 }), W = [0x3b2414, 0x4a2e1a, 0x2f1c0f, 0x553620], B = [0xc9a05a, 0x8a6830, 0xe6c585], K = [0x17181a, 0x232527];
+  // (turned and polished: the grain runs along it in streaks a shade apart, never the same way twice round)
+  const grain = (geo, along, k = 1) => { const p = geo.attributes.position, c = new Float32Array(p.count * 3), A = new THREE.Color(), Z = new THREE.Color(); for (let i = 0; i < p.count; i++) { const [a, l] = along(p.getX(i), p.getY(i), p.getZ(i)), t = 0.5 + 0.5 * Math.sin(a * 5 + Math.sin(l * 9 * k + a) * 1.7 + Math.sin(l * 31 * k) * 0.5); A.set(W[2]).lerp(Z.set(W[3]), t * t); c.set([A.r, A.g, A.b], i * 3); } geo.deleteAttribute('uv'); geo.setAttribute('color', new THREE.BufferAttribute(c, 3)); return geo.index ? geo.toNonIndexed() : geo; };
+  const lathe = (P, n) => new THREE.LatheGeometry(P.map(([r, y]) => new THREE.Vector2(r, y)), n), at = (geo, x, y, z) => { geo.translate(x, y, z); return geo; };
+  // the crook: a half ring in the YZ plane, from the shaft at z = -R, up over the top, down to z = +R, its end rounded off
+  const crook = at(new THREE.TorusGeometry(R, 0.0115, 12, 26, Math.PI).rotateY(Math.PI / 2), 0, -R, 0), lip = at(lathe([[0, -0.021], [0.0045, -0.0205], [0.0082, -0.018], [0.0098, -0.0135], [0.0108, 0], [0.0115, 0.02]], 14), 0, -R - 0.02, R);
+  // the brass collar: two beads and a plain band between, engraved lines round it
+  const collar = (geo) => { const p = geo.attributes.position, c = new Float32Array(p.count * 3), A = new THREE.Color(); for (let i = 0; i < p.count; i++) { const r = Math.hypot(p.getX(i), p.getZ(i)); A.set(r > 0.0139 ? B[2] : r < 0.0127 ? B[1] : B[0]); c.set([A.r, A.g, A.b], i * 3); } geo.deleteAttribute('uv'); geo.setAttribute('color', new THREE.BufferAttribute(c, 3)); return geo.index ? geo.toNonIndexed() : geo; };
+  const col = at(collar(lathe([[0.0112, -0.013], [0.0138, -0.0125], [0.0144, -0.0105], [0.0138, -0.0085], [0.0126, -0.008], [0.013, -0.0074], [0.013, -0.0025], [0.0125, -0.002], [0.013, -0.0015], [0.013, 0.0015], [0.0125, 0.002], [0.013, 0.0025], [0.013, 0.0074], [0.0126, 0.008], [0.0138, 0.0085], [0.0144, 0.0105], [0.0138, 0.0125], [0.0112, 0.013]], 18)), 0, -R - 0.012, -R);
+  const top = new THREE.Mesh(mergeGeometries([grain(crook, (x, y, z) => [Math.atan2(x, Math.hypot(y + R, z) - R), Math.atan2(y + R, z) * R * 2.5]), grain(lip, (x, y, z) => [Math.atan2(x, z - R), y]), col], false), mat);
+  const shaft = new THREE.Mesh(grain(new THREE.CylinderGeometry(0.0115, 0.0098, 1, 14, 24), (x, y, z) => [Math.atan2(x, z), y * 0.8]), mat);
+  // the rubber foot: a steel washer inside its rim, ridges round it, a wider ribbed sole
+  const foot = lathe([[0, -0.0205], [0.0125, -0.0205], [0.0152, -0.019], [0.0158, -0.015], [0.0148, -0.012], [0.0152, -0.010], [0.0143, -0.007], [0.0147, -0.005], [0.0139, -0.002], [0.0143, 0], [0.0135, 0.003], [0.0136, 0.017], [0.0125, 0.02], [0.0095, 0.02]], 18), fp = foot.attributes.position, fc = new Float32Array(fp.count * 3), C = new THREE.Color(); for (let i = 0; i < fp.count; i++) { C.set(K[Math.round(fp.getY(i) * 1000) % 2 ? 1 : 0]); fc.set([C.r, C.g, C.b], i * 3); } foot.deleteAttribute('uv'); foot.setAttribute('color', new THREE.BufferAttribute(fc, 3)); const tip = new THREE.Mesh(foot, mat);
+  g.add(top, shaft, tip);
   g.userData = { shaft, tip };
   for (const o of g.children) { o.castShadow = true; }
   return g;
