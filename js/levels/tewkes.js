@@ -441,6 +441,6 @@ function sunGlowTex() {
 function cloudTex() {
   const W = 512, H = 128, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
   let s = 99; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 70; i++) { const x = r() * W, y = H * (0.35 + r() * 0.55), w = 30 + r() * 90, h = 4 + r() * 10 * (y / H); const gr = g.createRadialGradient(x, y, 0, x, y, w); gr.addColorStop(0, `rgba(255,252,248,${0.25 + r() * 0.35})`); gr.addColorStop(1, 'rgba(255,252,248,0)'); g.fillStyle = gr; g.save(); g.translate(x, y); g.scale(1, h / w); g.beginPath(); g.arc(0, 0, w, 0, 7); g.fill(); g.restore(); }
+  for (let i = 0; i < 70; i++) { const x = r() * W, y = H * (0.35 + r() * 0.55), w = 30 + r() * 90, h = 4 + r() * 10 * (y / H); const gr = g.createRadialGradient(x, y, 0, x, y, w); gr.addColorStop(0, `rgba(255,252,248,${0.25 + r() * 0.35})`); gr.addColorStop(1, 'rgba(255,252,248,0)'); g.fillStyle = gr; for (const at of [x - W, x, x + W]) { g.save(); g.translate(at, y); g.scale(1, h / w); g.beginPath(); g.arc(0, 0, w, 0, 7); g.fill(); g.restore(); } }      // (the strip goes all the way round the sky: a cloud over its end carries on at the start)
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; return t;
 }
