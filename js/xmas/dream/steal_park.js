@@ -8,6 +8,11 @@ import { shade } from '../../levels/outsun.js';
 import { SUN } from '../../levels/outsun.js';
 const { HALF, GR, NG } = GRID, REACH = 6.3, PAD = 17, NEAR = 0.35;      // (REACH: as far off as it's written down; PAD: how many spots each way of it could be affected)
 const off = (T, x, z) => { const dx = x - T.x, dz = z - T.z, a = Math.abs(dx * T.c - dz * T.s) - 0.95, b = Math.abs(dx * T.s + dz * T.c) - 2.15; return Math.hypot(Math.max(0, a), Math.max(0, b)) + Math.min(0, Math.max(a, b)); };
+// how far each spot is from the car alone, done just as the map was (make.py: solid or not every quarter of a metre, then how far from the middles of those), so it can be told what's down to the car. (LEAN: the map's a quarter of a metre
+// out, across and down. If it's ever put right this notices)
+const FINE = 0.25, FAT = 0.1, LEAN = [0.25, 0]; function own(T, F, i0, j0, n) {
+  const inn = [], rim = [], sq = (x, z) => { const dx = x - T.x, dz = z - T.z; return Math.max(Math.abs(dx * T.c - dz * T.s) - 0.95, Math.abs(dx * T.s + dz * T.c) - 2.15) - FAT; }; const u = Math.round(T.x / FINE), v = Math.round(T.z / FINE); for (let j = v - 12; j <= v + 12; j++) for (let i = u - 12; i <= u + 12; i++) { const d = sq(i * FINE, j * FINE); if (d < 0) inn.push(i * FINE, j * FINE); else if (d < 0.36) rim.push(i * FINE, j * FINE); }
+  let best = null, bn = -1; for (const o of LEAN) { const C = new Float32Array(n * n); let hit = 0; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const x = (i0 + i) * GR + o, z = (j0 + j) * GR + o, solid = sq(x, z) < 0, P = solid ? rim : inn; let d = 99; for (let k = 0; k < P.length; k += 2) { const a = P[k] - x, b = P[k + 1] - z, e = a * a + b * b; if (e < d) d = e; } d = Math.sqrt(d); if (solid) d = -d; C[j * n + i] = d; if (d < 1.5 && Math.abs(F[j * n + i] - d) < 0.14) hit++; } if (hit > bn) { bn = hit; best = C; } } return best; }
 
 export class Gaps {
   constructor(g, D) { this.g = g; this.D = D; this.park = g.room.park; this.all = []; this.park.onSquare = (s) => { for (const T of this.all) { this.mark(T, [s], true); if (T.gone) this.lift(T, [s]); } }; }
@@ -25,11 +30,13 @@ export class Gaps {
   lift(T, squares) {
     const i0 = Math.round(T.x / GR) - PAD, j0 = Math.round(T.z / GR) - PAD, n = PAD * 2 + 1, L = squares.filter(s => Math.abs(s.x - T.x) < HALF + PAD * GR && Math.abs(s.z - T.z) < HALF + PAD * GR); if (!L.length) return;
     for (const which of ['walk', 'drive']) {
-      const F = new Float32Array(n * n).fill(NaN), mine = new Uint8Array(n * n), spots = []; const each = (fn) => { for (const s of L) { const u0 = Math.round((s.x - HALF) / GR), v0 = Math.round((s.z - HALF) / GR); for (let j = Math.max(j0, v0); j < Math.min(j0 + n, v0 + NG); j++) for (let i = Math.max(i0, u0); i < Math.min(i0 + n, u0 + NG); i++) fn(s[which], (j - v0) * NG + i - u0, (j - j0) * n + i - i0, i * GR, j * GR); } };
-      each((A, k, q, x, z) => { const f = A[k] * 0.05, d = off(T, x, z); F[q] = f; if (d < 0 || (d < REACH && Math.abs(f - d) < 0.16)) mine[q] = 1; });
-      for (let q = 0; q < n * n; q++) if (!mine[q] && F[q] === F[q]) { const i = q % n, j = (q / n) | 0; let edge = false; for (let b = -2; b <= 2 && !edge; b++) for (let a = -2; a <= 2; a++) { const u = i + a, v = j + b; if (u >= 0 && v >= 0 && u < n && v < n && mine[v * n + u]) { edge = true; break; } } if (edge) spots.push(i, j, F[q]); }
-      const New = new Map(); for (let q = 0; q < n * n; q++) if (mine[q]) { const i = q % n, j = (q / n) | 0; let d = REACH; for (let k = 0; k < spots.length; k += 3) { const e = spots[k + 2] + Math.hypot(spots[k] - i, spots[k + 1] - j) * GR; if (e < d) d = e; } New.set(q, Math.max(F[q], d)); }
-      each((A, k, q) => { const v = New.get(q); if (v === undefined) return; T.was.push([A, k, A[k]]); A[k] = Math.min(127, Math.round(v * 20)); });
+      const F = new Float32Array(n * n).fill(NaN), mine = new Uint8Array(n * n), spots = []; const each = (fn) => { for (const s of L) { const u0 = Math.round((s.x - HALF) / GR), v0 = Math.round((s.z - HALF) / GR); for (let j = Math.max(j0, v0); j < Math.min(j0 + n, v0 + NG); j++) for (let i = Math.max(i0, u0); i < Math.min(i0 + n, u0 + NG); i++) fn(s[which], (j - v0) * NG + i - u0, (j - j0) * n + i - i0); } };
+      each((A, k, q) => { F[q] = A[k] * 0.05; }); const C = own(T, F, i0, j0, n), out = F.slice();
+      // whose doing each spot is: the car's own, near enough, or something else's. Something solid that ran into the car is only as thick now as it's far from where the car was
+      for (let q = 0; q < n * n; q++) { const f = F[q], d = C[q]; if (f !== f) continue; if (d < 0 || (d < REACH && Math.abs(f - d) < 0.3) || (f < 0 && f > -0.36 && d < 0.27)) mine[q] = 1; else if (f < -d) out[q] = -d; }
+      for (let q = 0; q < n * n; q++) if (!mine[q] && F[q] === F[q]) { const i = q % n, j = (q / n) | 0; let edge = false; for (let b = -2; b <= 2 && !edge; b++) for (let a = -2; a <= 2; a++) { const u = i + a, v = j + b; if (u >= 0 && v >= 0 && u < n && v < n && mine[v * n + u]) { edge = true; break; } } if (edge) spots.push(i, j, out[q]); }
+      for (let q = 0; q < n * n; q++) if (mine[q]) { const i = q % n, j = (q / n) | 0; let d = REACH; for (let k = 0; k < spots.length; k += 3) { const e = spots[k + 2] + Math.hypot(spots[k] - i, spots[k + 1] - j) * GR; if (e < d) d = e; } out[q] = Math.max(F[q], d); }
+      each((A, k, q) => { if (out[q] === F[q]) return; T.was.push([A, k, A[k]]); A[k] = Math.min(127, Math.round(out[q] * 20)); });
     } }
   // the shade it threw (outsun.js: how high up the shade comes over every spot): down to the ground again, over as far as the sun would have thrown it
   sun(T, back = false) {

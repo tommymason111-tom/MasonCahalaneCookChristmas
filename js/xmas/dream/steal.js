@@ -13,13 +13,13 @@ import { sfx } from '../../audio.js';
 const V = () => new THREE.Vector3(), clamp = THREE.MathUtils.clamp, ONE = new THREE.Quaternion();
 // each of the four: how wide, long and high, where its handle is and the middle of its window (stolen.py says)
 const KIND = { 'pc-car-1': { W: 1.725, L: 3.98, H: 1.455, handle: [-0.878, 0.872, -0.115], win: [-0.7355, 1.146, 0.09] }, 'pc-car-2': { W: 1.8, L: 4.5, H: 1.44, handle: [-0.914, 0.85, 0.03], win: [-0.755, 1.125, 0.219] }, 'pc-car-3': { W: 1.86, L: 4.34, H: 1.625, handle: [-0.937, 0.965, -0.095], win: [-0.812, 1.267, 0.148] }, 'pc-car-4': { W: 1.63, L: 3.54, H: 1.495, handle: [-0.83, 0.872, 0.005], win: [-0.702, 1.162, 0.188] } };
-const REACH = 1.35, GRAB = 0.15, SLIP = 0.6, KNOCK = 0.9, CRACK = 1.3, BURST = 2.6, FAR = 32;      // (how near the handle you've got to be; how near your hand; when it slips off. How fast a hand has to be going to knock on the glass, crack it, and go through it. How far off one you've left is drawn with the parked ones again)
+const REACH = 1.35, GRAB = 0.15, SLIP = 0.6, KNOCK = 0.9, CRACK = 1.3, BURST = 2.6, FAR = 32, EASE = 0.24;      // (how near the handle you've got to be; how near your hand; when it slips off. How fast a hand has to be going to knock on the glass, crack it, and go through it. How far off one you've left is drawn with the parked ones again. How much it can brush by things getting off the drive)
 const _v = V(), _p = V(), _a = V(), _b = V(), _s = V(), _n = V(), _q = new THREE.Quaternion(), _g = new THREE.Quaternion(), _m = new THREE.Matrix4(), _w = new THREE.Matrix4(), _inv = new THREE.Matrix4(), _ray = new THREE.Ray(), _box = new THREE.Box3(), _e = new THREE.Euler(), UP = new THREE.Vector3(0, 1, 0);
 
 export class Steal {
   constructor(d) {
     this.d = d; this.D = d.o.driving; this.park = d.g.room.park; this.cars = []; this.near = null; this.word = null; this.t = 0; this.look = 0; this.by = 0; this.said = 0; this.saidT = -99; this.inn = null; this.gen = 0; this.dead = false; this.K = null; this.kit = null; this.M = {}; this.glove = null; this.poses = { left: null, right: null };
-    this.arms = { left: { side: 'left' }, right: { side: 'right' } }; for (const A of Object.values(this.arms)) { A.pos = V(); A.quat = new THREE.Quaternion(); A.k = 0; A.p0 = V(); A.was = V(); A.s = 9; A.T = null; A.cool = 0; A.hold = A.own = false; }
+    this.arms = { left: { side: 'left' }, right: { side: 'right' } }; for (const A of Object.values(this.arms)) { A.pos = V(); A.quat = new THREE.Quaternion(); A.k = 0; A.p0 = V(); A.runs = new Float32Array(16); A.n = 0; A.s = 9; A.T = null; A.cool = 0; A.hold = A.own = false; }
     this.key = (e) => { if (e.code === 'KeyV' && !e.repeat && this.inn && !this.d.g.player.menuLock && !document.body.classList.contains('paused')) this.box(); };
   }
   get p() { return this.d.g.player; }
@@ -108,17 +108,19 @@ export class Steal {
     const A = this.arms[h.handedness]; if (!A) return; if (!h.tracked || !h.source) { this.drop(A); A.T = null; return; } A.root = h.ctrlHand && h.ctrlHand.root; A.cool -= dt; if (A.hold) { this.haul(h, A, dt); return; }
     // the glass: a fist (or what's in it) going through where it is. How fast it's going is how fast it's going from your head: walking up to it doesn't count
     const c = T.car || T.spare; if (!c || c.broken || c.a > 0.15 || this.other(h)) { A.T = null; return; } const inv = _inv.copy(this.at(T)).invert(), q = _v.copy(h.held && h.held.pos ? h.held.pos : h.palm).applyMatrix4(inv), s = q.x - c.pane(q.y, q.z), hx = _a.copy(this.p.head).applyMatrix4(inv).x, r = h.held ? 0.05 : 0.045;
-    if (A.T === T && dt > 0) { const v = (s - A.s - (hx - A.hx)) / dt; A.v = Math.max(v, (A.v || 0) * 0.6); if (A.s < -r && s >= -r && A.cool <= 0 && v > KNOCK * 0.5 && c.onPane(q.y, q.z)) { A.cool = 0.22; const y = q.y, z = q.z, hard = A.v; if (hard > KNOCK) this.real(T, (k) => this.glass(k, y, z, hard, h)); } } else A.v = 0; A.T = T; A.s = s; A.hx = hx;
+    if (A.T === T && dt > 0) { const v = this.going(A, s - hx, dt); A.v = Math.max(v, (A.v || 0) * 0.6); if (A.s < -r && s >= -r && A.cool <= 0 && v > KNOCK * 0.5 && c.onPane(q.y, q.z)) { A.cool = 0.22; const y = q.y, z = q.z, hard = A.v; if (hard > KNOCK) this.real(T, (k) => this.glass(k, y, z, hard, h)); } } else { A.v = 0; A.n = 0; this.going(A, s - hx, dt); } A.T = T; A.s = s;
   }
+  // how fast a hand's going that way: over the last twentieth of a second, so one late picture's neither here nor there
+  going(A, x, dt) { const R = A.runs, i = A.n % 8; R[i * 2] = x; R[i * 2 + 1] = dt; A.n++; let t = 0; for (let k = 1, n = Math.min(A.n, 8); k < n; k++) { t += R[((i - k + 9) % 8) * 2 + 1]; if (t > 0.045 || k === n - 1) return (x - R[((i - k + 8) % 8) * 2]) / Math.max(t, 1e-3); } return 0; }
   other(h) { const g = this.d.guns; return !!(g && g.busy && g.busy(h)); }
   palm(h, out) { return h.isHand || !h.grip ? out.copy(h.palm) : fist(h, out); }
   grip(c, out) { return out.set(...c.M.I.handle).sub(c.door.position).applyMatrix4(c.door.matrixWorld); }
   press(h, k) {
     if (this.dead || !h || !this.xr || this.p.menuLock || this.d.phase === 'over') return false; const A = this.arms[h.handedness]; if (!A) return false; if (A.hold || A.own) return true; if (this.other(h)) return false; if (this.inn) return this.pressIn(h, k, A); const T = this.near; if (!T || this.D.now || h.held || h.heldPart || h.extra || h.door) return false;
-    const c = T.car, at = c ? this.grip(c, _p) : _p.set(...KIND[T.id].handle).applyMatrix4(T.m); if (this.palm(h, _v).distanceTo(at) > GRAB) return false; A.hold = true; A.key = k; A.T = T; A.a = null; A.got = 0; A.ready = true; h.pulse(0.45, 30); sfx('hit_plastic', at, 0.25); this.palm(h, _v).applyMatrix4(_inv.copy(this.at(T)).invert()); A.p0.copy(_v); A.was.copy(_v); this.real(T, () => {}); return true;
+    const c = T.car, at = c ? this.grip(c, _p) : _p.set(...KIND[T.id].handle).applyMatrix4(T.m); if (this.palm(h, _v).distanceTo(at) > GRAB) return false; A.hold = true; A.key = k; A.T = T; A.a = null; A.got = 0; A.ready = true; h.pulse(0.45, 30); sfx('hit_plastic', at, 0.25); this.palm(h, _v).applyMatrix4(_inv.copy(this.at(T)).invert()); A.p0.copy(_v); A.n = 0; this.real(T, () => {}); return true;
   }
   haul(h, A, dt) {
-    const T = A.T, c = T.car; if (!h[A.key]) { this.drop(A); return; } if (!c) return; this.palm(h, _v).applyMatrix4(_inv.copy(c.group.matrixWorld).invert()); const out = A.p0.x - _v.x, v = dt > 0 ? (A.was.x - _v.x) / dt : 0; A.was.copy(_v);
+    const T = A.T, c = T.car; if (!h[A.key]) { this.drop(A); return; } if (!c) return; this.palm(h, _v).applyMatrix4(_inv.copy(c.group.matrixWorld).invert()); const out = A.p0.x - _v.x, v = this.going(A, -_v.x, dt);
     if (c.locked) { // (it strains as you lean on it. A yank's as good as it's fast, and you've got to ease off before the next)
       c.pull(clamp(out * 0.16, 0, 0.05)); if (v > 0.85 && (A.ready || A.got)) { const k = clamp((v - 0.55) * 0.24, 0.06, 0.52); if (k > A.got) { const more = k - A.got; if (!A.got) { A.ready = false; A.got = k; this.yank(c, more, h); } else { A.got = k; c.give += more; if (c.give >= 1) this.forced(c, h); } } } else if (v < 0.2) { A.ready = true; A.got = 0; } if (c.locked) { if (out > SLIP || _v.distanceTo(A.p0) > SLIP + 0.1) { this.K.B.creak(h.palm, this.p.head, 0.3); this.drop(A); } return; } }
     // it's open: it goes where your hand does
@@ -144,10 +146,10 @@ export class Steal {
 
   // ---------------------------------------------------------------- sat in it
   sat(c) {
-    this.leave(); c.near(0); if (!c.driven) { c.driven = true; c.loot = true; c.sat = 0; this.K.gaps.open(c.T); c.drive((x, z) => this.park.ground(x, z)); c.slack = Math.min(0.6, this.D.into(c, c.x, c.z, c.ry) + 0.02); } else c.shut(); this.K.alarm.hush(c, 1.6); this.d.stolen(c); window.addEventListener('keydown', this.key); if (!this.xr) this.pill(); }
+    this.leave(); c.near(0); if (!c.driven) { c.driven = true; c.loot = true; c.sat = 0; this.K.gaps.open(c.T); c.drive((x, z) => this.park.ground(x, z)); c.slack = clamp(this.D.into(c, c.x, c.z, c.ry) + 0.05, EASE, 0.6); } else c.shut(); this.K.alarm.hush(c, 1.6); this.d.stolen(c); window.addEventListener('keydown', this.key); if (!this.xr) this.pill(); }
   unsat() { window.removeEventListener('keydown', this.key); if (this.dom) { this.dom.remove(); this.dom = null; } this.view = null; for (const A of Object.values(this.arms)) A.own = false; if (this.glint) this.glint.removeFromParent(); }
   inside(c, dt, lock) {
-    c.sat = (c.sat || 0) + dt; const g = this.d.guns, p = this.p; if (c.slack) { const s = c.slack; c.slack = 0; const n = this.D.into(c, c.x, c.z, c.ry); c.slack = n < 0.02 ? 0 : Math.min(s, n + 0.02); }      // (parked right up against a hedge or a deck: it can slide along it on the way out, never further in)
+    c.sat = (c.sat || 0) + dt; const g = this.d.guns, p = this.p; if (c.slack) { const s = c.slack, k = c.T.keep; c.slack = 0; const n = this.D.into(c, c.x, c.z, c.ry); c.slack = n < 0.02 && Math.hypot(c.x - k.x, c.z - k.z) > 9 ? 0 : clamp(n + 0.05, EASE, s); }      // (a drive's not much wider than a car, and the map of what's solid is only good to half a metre: it can squeeze by what it was parked against till it's out)
     if (!c.gun && c.loot && !c.asked && g && g.pistol && g.pistol.then) { c.asked = true; const gen = this.gen; g.pistol.then(() => { if (this.dead || gen !== this.gen || !c.loot || !this.cars.includes(c)) return; const m = g.model('pistol', true); if (!m) return; const o = c.gun = m; o.root.traverse(q => { q.castShadow = false; }); o.root.position.set(-0.03, 0.022, 0.005); o.root.quaternion.setFromRotationMatrix(_m.makeBasis(_a.set(0, -1, 0), _b.set(0, 0, 1), _n.set(-1, 0, 0))); o.root.visible = true; c.box.add(o.root); }).catch(() => {}); }
     if (c.lidTo > 0 && !c.loot && (c.shutT = (c.shutT ?? 2.2) - dt) <= 0) { c.lidTo = 0; c.shutT = undefined; sfx('hit_plastic', this.lidAt(c, _p), 0.35); }
     // a glint on it, till you've had what's in it

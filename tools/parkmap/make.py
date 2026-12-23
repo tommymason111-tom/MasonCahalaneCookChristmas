@@ -491,19 +491,20 @@ carsolid = []; takenT = dress.Tiles(GD['taken']); carland = dress.Tiles(L['drive
 # a car's clear of everything: people's decks and their railings, sheds, hedges, posts. There's room to stand by one of its front doors, and it can be driven straight out to the road (any of them can be: js/xmas/dream)
 carno = dress.Tiles(unary_union([p for h in H for p in h['solid']] + Q['builds'] + Q['whites'] + [GSOL] + [Point(p[0], p[1]).buffer(max(0.18, p[2]), quad_segs=2) for p in GD['posts']])); driveT = dress.Tiles(L['drive']); wayout = dress.Tiles(L['road'].union(L['cars']))
 def stood(x, z, ry, x0=-1.0, z0=-2.27, x1=1.0, z1=2.27): return affinity.rotate(affinity.translate(box(x0, z0, x1, z1), x, z), -math.degrees(ry), origin=(x, z))
+def inway(q, r=0.0): return carno.within(q, 0.0) or any(q.dwithin(c, r) for c in carsolid)
 def getsout(x, z, ry):
     for d in (1, -1):
         for k in range(1, 24):
             a, b = sorted((d * (1.27 + k), d * (2.27 + k)))
-            if carno.within(stood(x, z, ry, -0.97, a, 0.97, b), 0.0): break
+            if inway(stood(x, z, ry, -0.97, a, 0.97, b)): break
             if wayout.within(stood(x, z, ry, -0.6, a, 0.6, b), 0.0): return True
     return False
-def byside(x, z, ry, s): return not carno.within(stood(x, z, ry, *((-1.85, -0.9, -0.9, 0.9) if s < 0 else (0.9, -0.9, 1.85, 0.9))), 0.0)
+def byside(x, z, ry, s): return not inway(stood(x, z, ry, *((-1.85, -0.9, -0.9, 0.9) if s < 0 else (0.9, -0.9, 1.85, 0.9))))
 def parkit(x0, z0, ry, outs=(1, -1)):      # (where it was going to go if that's all right, else the nearest place on the drive that is; nowhere: None)
     c, s = math.cos(ry), math.sin(ry)
     for _, dx, dz in sorted((abs(dz) * 0.4 + abs(dx) * 0.44, dx, dz) for o in outs for dx in [i * 0.2 * o for i in range(-3 if len(outs) == 1 else 0, 14)] for dz in range(-16, 21)):
         x, z = x0 + dx * c + dz * 0.4 * s, z0 - dx * s + dz * 0.4 * c; q = stood(x, z, ry, -1.05, -2.3, 1.05, 2.3)
-        if takenT.within(q, 0.0) or carno.within(stood(x, z, ry), 0.0) or wayout.within(q, 0.0) or driveT.clip(stood(x, z, ry, -0.92, -2.1, 0.92, 2.1)).area < 6.95 or carland.clip(q).area < 0.995 * q.area: continue
+        if takenT.within(q, 0.0) or inway(stood(x, z, ry), 0.7) or wayout.within(q, 0.0) or driveT.clip(stood(x, z, ry, -0.92, -2.1, 0.92, 2.1)).area < 6.95 or carland.clip(q).area < 0.995 * q.area: continue
         if getsout(x, z, ry) and (byside(x, z, ry, -1) or byside(x, z, ry, 1)): return x, z
     return None
 INSIDE = [(*_w2(a, b), GATE2['ry'] + math.pi, t) for a, b, t in ((5.0, -28.6, 16), (4.75, -35.2, 54), (4.5, -42.0, 33))]      # (nose to tail on the paving on the right as you look in through the black gates, their backs to you: a white one, a dark one, a big white one, as in the photo)
