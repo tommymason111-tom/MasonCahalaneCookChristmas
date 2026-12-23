@@ -428,9 +428,9 @@ export async function buildSandyBay(scene, sel = {}) {
   // zb to the front); the decking stairs off its LEFT end (you come from the drive along the path in front of the
   // bedrooms and step up on to the deck from the side, then along to the front door); stairs off the back of the end
   // strip down to the back garden. The front edge, toward the road, is all balustrade.
-  { const { x0, x1, z1, zb, endX } = DECK, FH = FL - 0.04, FC = 0x4a4a4a;
+  { const { x0, x1, z1, zb, endX } = DECK, FH = FL - 0.04;
     T('deck', x0, HZ1, x1, z1, 0.04, FL - 0.02, 1); T('deck', endX, zb, x1, HZ1, 0.04, FL - 0.021, 1);
-    R(x0, z1, x1, z1 + 0.02, FH, FH / 2, FC); R(x1, zb, x1 + 0.02, z1, FH, FH / 2, FC); R(endX, zb - 0.02, x1, zb, FH, FH / 2, FC); R(x0 - 0.02, HZ1, x0, z1, FH, FH / 2, FC); R(endX - 0.02, zb, endX, HZ0, FH, FH / 2, FC);
+    for (const [a, b, c, d] of [[x0, z1, x1, z1 + 0.02], [x1, zb, x1 + 0.02, z1], [endX, zb - 0.02, x1, zb], [x0 - 0.02, HZ1, x0, z1], [endX - 0.02, zb, endX, HZ0]]) T('deck', a, b, c, d, FH, FH / 2, 1);      // (its skirt: the same boards, as on the steps)
     k.colliders.push({ min: new THREE.Vector3(x0, 0, HZ1), max: new THREE.Vector3(x1, FL, z1) }, { min: new THREE.Vector3(endX, 0, zb), max: new THREE.Vector3(x1, FL, HZ1) });
     // the balustrade: clear glass panels, slim black posts and a top rail; gaps for the two flights of stairs
     const runs = [['x', z1, x0, x1], ['z', x0, HZ1, DSTEP.z0], ['z', x0, DSTEP.z1, z1], ['z', x1, zb, z1], ['x', zb, endX, BDSTEP.x0], ['x', zb, BDSTEP.x1, x1], ['z', endX, zb, HZ0]];
@@ -643,7 +643,7 @@ export async function buildSandyBay(scene, sel = {}) {
       k.box(0.03, 0.03, 0.12, hx + 0.12, 0.3, hz - 0.12, 0x2a6a2a, { rot: [0, 0, 0.6] }); k.blockers.push({ x0: hx - 0.2, x1: hx + 0.25, z0: hz - 0.2, z1: hz, y1: 0.7 }); }); }
     // the bistro table and two chairs, a mug
     { const tx = x1 + 1.05, tz = HZ0 - 1.25, M = 0x2a2c2e; if (!stand(k, 'op-bistro', tx, 0, tz, 0.5, { out: true })) { k.cyl(0.3, 0.3, 0.025, tx, 0.72, tz, M, 22); k.cyl(0.29, 0.29, 0.004, tx, 0.734, tz, 0x3a3c3e, 22); k.cyl(0.025, 0.025, 0.7, tx, 0.36, tz, M, 8); k.cyl(0.22, 0.24, 0.02, tx, 0.01, tz, M, 16); }
-      k.cyl(0.04, 0.035, 0.09, tx + 0.08, 0.78, tz - 0.05, 0xf4f0e6, 12); k.cyl(0.034, 0.034, 0.004, tx + 0.08, 0.823, tz - 0.05, 0x6a4022, 12);
+      if (!stand(k, 'op-mug', tx + 0.08, 0.736, tz - 0.05, 0.7, { out: true })) { k.cyl(0.04, 0.035, 0.09, tx + 0.08, 0.78, tz - 0.05, 0xf4f0e6, 12); k.cyl(0.034, 0.034, 0.004, tx + 0.08, 0.823, tz - 0.05, 0x6a4022, 12); }
       k.blockers.push({ x0: tx - 0.3, x1: tx + 0.3, z0: tz - 0.3, z1: tz + 0.3, y1: 0.75 }); k.spawns.push(new THREE.Vector3(tx - 0.08, 0.8, tz + 0.05));
       for (const s2 of [-1, 1]) instead(k, 'op-bistro-chair', [tx + s2 * 0.5, 0, tz, s2 > 0 ? -Math.PI / 2 - 0.12 : Math.PI / 2 + 0.16, { out: true }], () => loose('furniture', 'a bistro chair', 3, () => { const cx = tx + s2 * 0.5, cz = tz, ry = s2 > 0 ? -Math.PI / 2 : Math.PI / 2; k.cyl(0.19, 0.19, 0.02, cx, 0.46, cz, M, 16); for (const [lx, lz] of [[-0.13, -0.13], [0.13, -0.13], [-0.13, 0.13], [0.13, 0.13]]) k.box(0.018, 0.46, 0.018, cx + lx, 0.23, cz + lz, M);
         k.box(0.02, 0.4, 0.34, cx + s2 * 0.17, 0.68, cz, M); for (let i = 0; i < 5; i++) k.box(0.022, 0.012, 0.32, cx + s2 * 0.17, 0.52 + i * 0.07, cz, 0x3a3c3e);

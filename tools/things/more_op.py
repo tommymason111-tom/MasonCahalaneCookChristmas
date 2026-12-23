@@ -357,10 +357,13 @@ def plant(id, pl): THINGS[id]['plant'] = pl
 
 
 # ------------------------------------------------------------------ the park's plants
+def skirt(p, keys, R, n, L, z=0.10):
+    """sprays round its foot, lying out over the ground, so its dark middle never shows underneath"""
+    for i in range(n): a = (i + 0.35 * math.sin(i * 5.1)) / n * TAU; c, s = math.cos(a), math.sin(a); l = L * (0.92 + 0.12 * math.sin(i * 2.7)); d = np.array((c, s, 0.10 + 0.12 * (i % 2))); p.spray(keys[i % len(keys)], np.array((c * R[0], s * R[1], z + 0.03 * (i % 3))), d, (-s * 0.12 + c * 0.25, c * 0.12 + s * 0.25, 1), l, l, (c * 0.7, s * 0.7, 0.7), droop=0.30)
 @thing('op-shrub-1', set='sandybay', tex=64, leafy=True, view=(20, 14))
 def shrub1():      # loose laurel, 90 cm
     p = Plant(3); g = p.g; B = [((0.02, 0.0, 0.44), (0.33, 0.31, 0.38)), ((-0.02, 0.02, 0.18), (0.38, 0.36, 0.26))]; p.lump(*ico(1, (0, 0, 0.36), (0.32, 0.31, 0.42), 0.25, 0.3, 4, 0.0), 'dark', 0.42)
-    crown(p, B, ['laurel1', 'laurel2'], 0.33, 60, 5, lift=0.75, lo=-0.60, mid=(0, 0, 0.2))
+    crown(p, B, ['laurel1', 'laurel2'], 0.33, 60, 5, lift=0.75, lo=-0.60, mid=(0, 0, 0.2)); skirt(p, ['laurel2', 'laurel1'], (0.20, 0.19), 9, 0.31)
     for i in range(6): a = i * 1.05 + 0.4; d = np.array((math.cos(a) * 0.35, math.sin(a) * 0.35, 1)); p.spray('laurel1' if i % 2 else 'laurel2', np.array((math.cos(a) * 0.13, math.sin(a) * 0.13, 0.57 + 0.06 * (i % 3))), d, (math.cos(a), math.sin(a), 0.5), 0.31, 0.28, (math.cos(a) * 0.4, math.sin(a) * 0.4, 0.9))
     plant('op-shrub-1', p)
 @thing('op-shrub-2', set='sandybay', tex=64, leafy=True, view=(20, 14))
@@ -382,8 +385,8 @@ def dome(p, c, r, h, seg, rings, n, seed, tip=0.115, wob=0.05, size=0.34):
         p.spray('boxtip', c + q * (0.95, 0.95, 0.955) - t * l * 0.3, t + nn * g.uniform(0.25, 0.6), nn, l, l, nn, droop=0.05, fold=0.10)
 @thing('op-shrub-3', set='sandybay', tex=64, leafy=True, view=(20, 16))
 def shrub3():      # gold-edged euonymus, low and wide, 52 cm
-    p = Plant(5); B = [((-0.12, 0.02, 0.18), (0.31, 0.32, 0.28)), ((0.20, -0.04, 0.15), (0.26, 0.29, 0.23))]; V, F = ico(1, (0.02, 0, 0.17), (0.42, 0.33, 0.25), 0.25, 0.3, 4, 0.0); p.lump(V, F, 'dark', 0.4)
-    crown(p, B, ['euon1', 'euon2'], 0.265, 66, 7, lift=0.7, lo=-0.50, mid=(0, 0, 0.05)); plant('op-shrub-3', p)
+    p = Plant(5); B = [((-0.12, 0.02, 0.18), (0.31, 0.32, 0.28)), ((0.20, -0.04, 0.15), (0.26, 0.29, 0.23))]; V, F = ico(1, (0.03, 0, 0.17), (0.36, 0.27, 0.24), 0.25, 0.3, 4, 0.0); p.lump(V, F, 'dark', 0.4)
+    crown(p, B, ['euon1', 'euon2'], 0.265, 66, 7, lift=0.7, lo=-0.50, mid=(0, 0, 0.05)); skirt(p, ['euon1', 'euon2'], (0.27, 0.19), 13, 0.27, 0.07); [p.spray('euon1', np.array((0.06 + 0.05 * q, s * 0.20, 0.13 + 0.05 * q)), (0.2 * q, s * 0.55, 0.85), (0, s, 0.45), 0.24, 0.24, (0, s * 0.8, 0.6)) for s in (-1, 1) for q in (0, 1)]; plant('op-shrub-3', p)
 @thing('op-tree-1', set='sandybay', tex=64, leafy=True, view=(20, 6))
 def tree1():      # a round-headed evergreen, 6.5 m
     p = Plant(6); lean = lambda z: np.array((0.10 * math.sin(z * 0.8), 0.05 * math.sin(z * 1.1 + 1), z)); p.tube([lean(z) for z in (0, 0.35, 1.2, 2.4, 3.6)], (0.21, 0.145, 0.12, 0.105, 0.07), side=7); fork = lean(1.9)
@@ -629,7 +632,7 @@ def hose():      # a hose reel on the wall (its middle 0.42 up), a tap to its le
     for i in range(5): a = i * TAU / 5 + 0.3; o = box('sp%d' % i, (0.135, 0.008, 0.024), g, (0.103, 0, 0), r=0.002, lo=0); place(o, (0, 0, 0), (0, math.degrees(a), 0)); place(o, (0, -0.171, C[1]))
     at(light(lathe('hub', [(0.046, 0.160), (0.046, 0.180), (0.036, 0.190), (0, 0.192)], g, 40, None), lathe('hub_lo', [(0.046, 0.163), (0.046, 0.181), (0, 0.192)], g, 8, None)))
     p = np.array((0.105 * math.cos(1.2), -0.180, C[1] + 0.105 * math.sin(1.2))); rod('hand', tuple(p), tuple(p + (0, -0.062, 0)), 0.012, yl, 0.015, lo=6)
-    tx, tz = -0.255, 0.70; box('tplate', (0.060, 0.008, 0.060), br, (tx, -0.004, tz), r=0.003, lo=0); bar('tap', [(tx, -0.004, tz), (tx, -0.085, tz), (tx, -0.095, tz - 0.055)], 0.0115, br, 0.02, lo=6, k=5); cyl('bonnet', 0.010, 0.0085, 0.040, br, (tx, -0.055, tz + 0.004), seg=24, lo=6); o = rod('lever', (tx - 0.032, -0.055, tz + 0.050), (tx + 0.032, -0.055, tz + 0.050), 0.0065, mat('red', '#b3261e', 0.5), lo=5)
+    tx, tz = -0.255, 0.60; box('tplate', (0.060, 0.008, 0.060), br, (tx, -0.004, tz), r=0.003, lo=0); bar('tap', [(tx, -0.004, tz), (tx, -0.085, tz), (tx, -0.095, tz - 0.055)], 0.0115, br, 0.02, lo=6, k=5); cyl('bonnet', 0.010, 0.0085, 0.040, br, (tx, -0.055, tz + 0.004), seg=24, lo=6); o = rod('lever', (tx - 0.032, -0.055, tz + 0.050), (tx + 0.032, -0.055, tz + 0.050), 0.0065, mat('red', '#b3261e', 0.5), lo=5)
     cyl('conn', 0.0165, 0.0150, 0.050, yl, (tx, -0.0965, tz - 0.105), seg=32, lo=7); onto(cyl('conn2', 0.0175, 0.0175, 0.012, k, (tx, -0.0965, tz - 0.075), seg=32))
     tube('feed', [(tx, -0.0965, tz - 0.10), (tx - 0.004, -0.100, tz - 0.20), (tx + 0.020, -0.105, 0.30), (tx + 0.105, -0.105, 0.17), (-0.045, -0.105, 0.20), (0.050, -0.100, 0.265)], 0.0105, ho, 14, 5, 8, 2)
     tube('tail', [(0.150, -0.125, 0.50), (0.176, -0.150, 0.42), (0.185, -0.155, 0.28), (0.190, -0.150, 0.20)], 0.0105, ho, 14, 5, 8, 2); q = (0.190, -0.150, 0.20); cyl('gc', 0.015, 0.015, 0.030, yl, (q[0], q[1], q[2] - 0.022), seg=24, lo=6)
@@ -1035,6 +1038,13 @@ def backsteps():      # up to the back door: 1.7 wide; a landing 60 cm deep (0.6
         for x in ((-0.283, 0.283) if i else (-0.283, 0.283)): onto(box('jt', (0.007, y0 - y1 + 0.002, 0.002), mat('jt', '#77736a', 0.03), (x, (y0 + y1) / 2, h + 0.0002)))
         if i: onto(box('grip', (2 * X, 0.030, 0.003), mat('grip', make=lambda n: dict(col='#4b4a47', gloss=0.05, bump=n.bump(n.noise(0.002, 2), 0.001))), (0, y1 + 0.045, h + 0.0004), r=0.0006))
     onto(box('grip', (2 * X, 0.030, 0.003), mat('grip', make=lambda n: dict(col='#4b4a47', gloss=0.05, bump=n.bump(n.noise(0.002, 2), 0.001))), (0, ys[1] - o + 0.045, FL + 0.0004), r=0.0006))
+
+@thing('op-mug', set='sandybay', tex=96, tris=150, cage=0.003, view=(40, 26), origin=(0, 0, 0))
+def mug():      # a mug of tea, left out on the garden table: holly round it, a teaspoon stood in it
+    pic = svg('op-mugband', 800, 260, '<rect width="800" height="260" fill="#f6f3ea"/><g>' + ''.join(f'<g transform="translate({x},130)"><path d="M-6 0c-14-10-10-22-24-24 4 10-4 14-14 12 6 10 0 18-8 20 14 2 14 14 26 10 10-3 16-8 20-18z" fill="#2c6b38"/><path d="M6 0c14-10 10-22 24-24-4 10 4 14 14 12-6 10 0 18 8 20-14 2-14 14-26 10-10-3-16-8-20-18z" fill="#357a42"/><circle cx="-6" cy="4" r="8" fill="#c1202a"/><circle cx="8" cy="3" r="8" fill="#d42c34"/><circle cx="1" cy="14" r="8" fill="#b01822"/></g>' for x in range(50, 800, 100)) + '<path d="M0 34h800M0 226h800" stroke="#c1202a" stroke-width="9"/></g>')
+    c = mat('china', make=lambda n: dict(col=n.img(pic)[0], gloss=0.75)); w = mat('white', '#f4f1e8', 0.75); tea = mat('tea', make=lambda n: dict(col=n.mix('#8a4f22', '#a9682f', n.map(n.noise(0.02, 2), 0.4, 0.6)), gloss=0.85))
+    light(lathe('mug', [(0.030, 0), (0.037, 0.004), (0.040, 0.012), (0.040, 0.084), (0.0405, 0.088), (0.0385, 0.090), (0.0365, 0.086), (0.036, 0.074)], c, 64, None), lathe('mug_lo', [(0.036, 0), (0.040, 0.010), (0.0405, 0.089), (0.0370, 0.088), (0.036, 0.074)], c, 12, None)); light(lathe('tea', [(0.0375, 0.0755), (0, 0.0755)], tea, 40, None), lathe('tea_lo', [(0.0375, 0.0755), (0, 0.0755)], tea, 12, None))
+    bar('hnd', [(0.037, 0, 0.072), (0.064, 0, 0.070), (0.066, 0, 0.034), (0.037, 0, 0.022)], 0.0055, w, lo=5, lk=2); sp = steel('spoon', '#cfd2d5', 0.75); bar('spn', [(-0.005, 0.012, 0.070), (-0.030, 0.026, 0.096), (-0.048, 0.036, 0.120)], 0.0022, sp, lo=3, lk=1)
 
 
 if __name__ == '__main__': together(sys.argv[2:]) if sys.argv[1:2] == ['asm'] else peek(sys.argv[2:], sys.argv[1] == 'peek+') if sys.argv[1:2] in (['peek'], ['peek+']) else make()
