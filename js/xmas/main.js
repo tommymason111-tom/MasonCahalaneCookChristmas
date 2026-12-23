@@ -969,7 +969,7 @@ async function arrive(id) {
   const held = [c.prop, c.stick && c.stick.mesh].filter(Boolean); c.rag.group.visible = false; for (const o of held) o.visible = false;
   for (let t = 0; !c.rag.mesh && t < 2400; t++) { if (W.dead) { c.dispose(); return; } await nextFrame(); }      // (their model downloaded and skinned)
   shadowOn(c);
-  try { await famtex.settle(FAMILY[id].model, renderer, pause); } catch (e) {}      // (at full size straight away, if the big pictures are here)
+  try { await Promise.race([famtex.settle(FAMILY[id].model, renderer, pause), sleep(1500)]); } catch (e) {}      // (at full size straight away, if the big pictures are here; but nobody's kept outside for it)
   scene.remove(c.rag.group); stage.add(c.rag.group); c.rag.group.visible = true; settleMaterials(c.rag.group);
   c.rag.group.traverse(o => { if (o.isBone && !o.children.length) o.visible = false; });      // (a bone's never drawn, and there are over a thousand of them between everyone: three.js needn't look through them for something to draw. They still move)
   try { await renderer.compileAsync(stage, camera, scene); } catch (e) {}

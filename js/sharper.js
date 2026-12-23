@@ -29,7 +29,7 @@ export async function sharper(renderer, t, hi, lo, { block, pace = null, fade = 
 
 // AND UNZIPPED OUT OF THE WAY: unzip(blob) gives back its bytes (an ArrayBuffer), as new Response(stream).arrayBuffer() would. On the page the biggest
 // (43 MB) held up a picture for over a tenth of a second; a worker does it instead and hands the memory over as it is, with no copy made. It's let go of
-// once there's been nothing for it to do for a bit. (No workers to be had, or one that's gone wrong: done here, as it always was)
+// once there's been nothing for it to do for a bit. (No workers to be had, or one that's gone wrong or gone quiet: done here, as it always was)
 const here = (blob) => new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 const WORK = "onmessage = async (e) => { const [n, b] = e.data; try { const a = await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); postMessage([n, a], [a]); } catch (x) { postMessage([n, null]); } }";
 let W = null, count = 0, idle = 0; const asked = new Map();
@@ -38,5 +38,5 @@ export async function unzip(blob) {
   try { return await new Promise((done, no) => {
     clearTimeout(idle); if (!W) { const u = URL.createObjectURL(new Blob([WORK], { type: 'text/javascript' })); W = new Worker(u); setTimeout(() => URL.revokeObjectURL(u), 5000); W.onerror = letGo;
       W.onmessage = (e) => { const [n, a] = e.data, q = asked.get(n); asked.delete(n); if (!asked.size) { clearTimeout(idle); idle = setTimeout(letGo, 3000); } if (q) a ? q[0](a) : q[1](); }; }
-    asked.set(++count, [done, no]); W.postMessage([count, blob]); }); } catch (e) { return here(blob); }
+    const n = ++count, late = setTimeout(() => asked.has(n) && letGo(), 8000); asked.set(n, [(a) => { clearTimeout(late); done(a); }, () => { clearTimeout(late); no(); }]); W.postMessage([n, blob]); }); } catch (e) { return here(blob); }
 }
