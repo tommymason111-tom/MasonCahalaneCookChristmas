@@ -11,6 +11,7 @@
 import * as THREE from 'three';
 import { canAstc } from './famtex.js';
 import { careful } from './xmas/blackbox.js';
+import { firstOf } from './perf.js';
 import PACKS from './thingpacks.js';
 
 const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format }, BASE = './assets/things/', HAVE = ['both', 'sandybay', 'tewkes', 'cars'];      // (HAVE: which files there are)
@@ -58,7 +59,7 @@ function clear(car = false) { if (car ? PANE : CLEAR) return car ? PANE : CLEAR;
 const OWN = new Set();
 // (one the game draws for itself: the Heroes tub. k: how much bigger it's stood about the house)
 export function add(id, mesh, k = 1) { const g = mesh.geometry.clone(); g.computeBoundingBox(); const b = g.boundingBox; g.translate(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2); g.scale(k, k, k); g.computeBoundingBox(); g.computeBoundingSphere(); const s = g.boundingBox.getSize(new THREE.Vector3()); OWN.add(mesh.material); T.set(id, { set: null, raw: [[g, mesh.material]], r: { size: s.toArray() } }); }
-export const isThing = (m) => !!m && (m === CLEAR || m === PANE || OWN.has(m) || [...SETS.values()].some(s => s.mat === m));
+export const isThing = (m0) => { const m = m0 && firstOf(m0); return !!m && (m === CLEAR || m === PANE || OWN.has(m) || [...SETS.values()].some(s => s.mat === m)); };
 
 // ---------------------------------------------------------------- fetching and unpacking
 const at = (f) => BASE + f + (PACKS[f] ? '?v=' + PACKS[f] : '');      // (each by its own fingerprint: the shapes never come with an older pack's pictures)

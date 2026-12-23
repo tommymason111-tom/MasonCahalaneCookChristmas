@@ -48,7 +48,8 @@ class Car {
   }
   set() { const G = this.group; G.position.set(this.x, 0, this.z); G.rotation.y = this.ry; G.updateMatrixWorld(true); this.turnWheels(); }
   turnWheels() { const W = this.wheels, C = this.C; if (!W) return; let i = 0; for (const [z, k] of [[C.front, 1], [C.rear, 0]]) for (const s of [-1, 1]) { _q.setFromEuler(_e.set(0, (s > 0 ? Math.PI : 0) + (k ? -this.st : 0), 0, 'YXZ')); _q.multiply(new THREE.Quaternion().setFromAxisAngle(_v.set(1, 0, 0), s > 0 ? -this.spin : this.spin)); W.setMatrixAt(i++, _m.compose(_p.set(s * C.track, C.r, z), _q, _s)); } W.instanceMatrix.needsUpdate = true; }
-  near(d) { const on = d < INSIDE; if (this.in && this.in.visible !== on) { this.in.visible = on; if (this.steerG) this.steerG.visible = on; if (this.dial && this.dial.m) this.dial.m.visible = on; if (this.handG) this.handG.visible = on; } }
+  near(d) { const on = d < INSIDE; if (this.in && this.in.visible !== on) { this.in.visible = on; if (this.steerG) this.steerG.visible = on; }
+    const by = on && d < 5; if (this.by === by) return; this.by = by; if (this.dial && this.dial.m) this.dial.m.visible = by; if (this.handG) this.handG.visible = by; }      // (the hands on its clocks are a millimetre wide: from right by it)
   dir(out = _v) { return out.set(Math.sin(this.ry), 0, Math.cos(this.ry)); }
   local(x, y, z, out) { const s = Math.sin(this.ry), c = Math.cos(this.ry); return out.set(this.x + x * c + z * s, y, this.z - x * s + z * c); }
   point(mph, rpm) { if (!this.hands) return; const D = this.C.hands.deg || 128, at = (h, k) => { h.rotation.z = -THREE.MathUtils.degToRad(-D + 2 * D * Math.min(1, Math.max(0, k))); }; at(this.hands.mph, mph / 140); at(this.hands.rpm, rpm / 7000); }

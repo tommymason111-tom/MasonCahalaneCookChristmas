@@ -313,7 +313,7 @@ export class Statics {
     }
     this.cells.clear();
     // (the modelled ones: a patch of the plot at a time, so what's behind you isn't drawn)
-    const P = new Map(); for (const g of this.th || []) { g.computeBoundingBox(); const c = g.boundingBox.getCenter(_p), k = Math.floor(c.x / 6) + ',' + Math.floor(c.z / 6); (P.get(k) || P.set(k, []).get(k)).push(g); } this.th = [];
+    const P = new Map(); for (const g of this.th || []) { g.computeBoundingBox(); const c = g.boundingBox.getCenter(_p), k = Math.floor(c.x / 12) + ',' + Math.floor(c.z / 12); (P.get(k) || P.set(k, []).get(k)).push(g); } this.th = [];
     for (const L of P.values()) for (const [mat, l] of byMat(L)) { yield 1; const m = thingMesh(l, mat); m.name = 'details things'; m.userData.details = true; this.scene.add(m); this.meshes.push(m); }
   }
 }

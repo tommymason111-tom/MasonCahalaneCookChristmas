@@ -55,7 +55,7 @@ const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Eule
 export function matrixOf(s, SC = 1, m = _m) { const k = s.k === undefined ? 1 : s.k; _q.setFromEuler(_e.set(0, s.ry, 0)); m.compose(_p.set(s.x * SC, s.y, s.z * SC), _q, Array.isArray(k) ? _s.set(...k) : _s.set(k, k, k)); if (s.turn) m.multiply(_t.makeRotationFromEuler(_e.set(...s.turn))); return m; }
 export function standAll(room, scene) {
   const SC = room.scale || 1, P = new Map(), out = [];
-  for (const s of room.stood || []) { const L = things.parts(s.id); if (!L) continue; matrixOf(s, SC); const key = Math.floor(s.x * SC / 6) + ',' + Math.floor(s.z * SC / 6) + (s.out ? ':out' : '');
+  for (const s of room.stood || []) { const L = things.parts(s.id); if (!L) continue; matrixOf(s, SC); const key = Math.floor(s.x * SC / 12) + ',' + Math.floor(s.z * SC / 12) + (s.out ? ':out' : '');
     for (const [g, mat] of L) { const q = g.clone().applyMatrix4(_m); q.userData = {}; const kk = key + ':' + mat.uuid, e = P.get(kk) || P.set(kk, { mat, list: [], out: !!s.out }).get(kk); e.list.push(q); } }
   for (const { mat, list, out: o } of P.values()) { const g = list.length > 1 ? mergeGeometries(list, false) : list[0]; if (list.length > 1) for (const q of list) q.dispose(); if (!g) { console.warn('stand: could not merge'); continue; }
     g.computeBoundingBox(); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.name = 'stood'; m.userData.stood = true; if (mat.transparent) m.renderOrder = 3; m.receiveShadow = !mat.transparent; m.castShadow = o && !mat.transparent; m.updateMatrixWorld(true); scene.add(m); out.push(m); }

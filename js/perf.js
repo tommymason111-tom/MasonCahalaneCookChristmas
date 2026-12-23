@@ -185,15 +185,17 @@ export function nearBlockers(room, x, z) {
 // scratch each time: a pane of glass is flat, so once is the very same picture.
 //   settleMaterials(root)     go through these things (once they're made; again for anything added later)
 //   sameFor(material, mesh)   the copy of a material for this kind of thing
-const kindsOf = new WeakMap(), copies = new WeakSet();
+const kindsOf = new WeakMap(), copies = new WeakMap();      // (copies: a copy -> the one it's a copy of)
 const kindOf = (o, m) => { const g = o.geometry, A = (g && g.attributes) || {}, M = (g && g.morphAttributes) || {};
   return (o.isInstancedMesh ? (o.instanceColor ? 'ic' : 'i') : o.isBatchedMesh ? (o._colorsTexture ? 'bc' : 'b') : o.isSkinnedMesh ? 's' : '') + (m.vertexColors && A.color && A.color.itemSize === 4 ? 'a' : '') + (A.tangent && m.normalMap ? 't' : '') + (M.position || M.normal || M.color ? 'm' + (M.position || M.normal || M.color).length : ''); };
+export const firstOf = (m) => copies.get(m) || m;
 export function sameFor(m, o) {
-  if (!m || copies.has(m) || !(m.isMeshLambertMaterial || m.isMeshPhongMaterial || m.isMeshBasicMaterial || m.isMeshStandardMaterial)) return m;
+  if (m && copies.has(m)) m = copies.get(m);
+  if (!m || !(m.isMeshLambertMaterial || m.isMeshPhongMaterial || m.isMeshBasicMaterial || m.isMeshStandardMaterial)) return m;
   const k = kindOf(o, m); let K = kindsOf.get(m); if (!K) kindsOf.set(m, K = new Map());
   let c = K.get(k); if (c) return c;
   if (!K.size && !m.vertexColors || k === '') c = m;      // (the first kind keeps the material itself, and so does a plain mesh, always)
-  else { const u = m.userData; m.userData = {}; c = m.clone(); m.userData = c.userData = u; for (const f of ['onBeforeCompile', 'customProgramCacheKey']) if (Object.prototype.hasOwnProperty.call(m, f)) c[f] = m[f]; copies.add(c); }
+  else { const u = m.userData; m.userData = {}; c = m.clone(); m.userData = c.userData = u; for (const f of ['onBeforeCompile', 'customProgramCacheKey']) if (Object.prototype.hasOwnProperty.call(m, f)) c[f] = m[f]; copies.set(c, m); }
   K.set(k, c); return c;
 }
 export function settleMaterials(root) {
