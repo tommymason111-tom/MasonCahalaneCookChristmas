@@ -13,6 +13,7 @@
 import * as THREE from 'three';
 import { gripFor, shapeOf, wrapGrip, frameQ, POSES } from './grips.js';      // (the same grips as the player's own hands)
 import { Item, FOOD_BIG } from '../foods.js';
+import * as things from '../things.js';
 import { FOODS } from '../config.js';
 import { THUMB_ROLL } from '../ragdoll.js';
 import { onLeave } from '../pace.js';
@@ -68,9 +69,17 @@ function makeProp(kind) {
     case 'cushion': { const o = add(new THREE.BoxGeometry(0.34, 0.11, 0.34), mat(0x2f6d73)); o.scale.set(1, 1, 1); g.userData.squash = o; } break;
     case 'roastie': add(new THREE.DodecahedronGeometry(0.025, 0), mat(0xd9a441)); break;
   }
-  for (const o of g.children) o.castShadow = false;
+  wear(g, kind); for (const o of g.children) o.castShadow = false;
   g.visible = false;
   return g;
+}
+// (the remade models for them, where they've come: sat just where the plain shape was, the same size, so every hand's still right. A screen still lights up, over its own picture)
+const WEAR = { mug: ['mug', {}, [0.012, 0.004, 0]], phone: ['phone-silver', { k: 0.92 }], flute: ['prosecco', { k: 0.8 }, [0, 0.015, 0]], choc: ['qstreet', { k: 1.4 }], roastie: ['roastie', { k: 0.8 }], handheld: ['switch', { k: 0.74 }], cloth: ['xm-cloth', {}], screwdriver: ['xm-screwdriver', {}, [0, 0.055, 0]], gadget: ['xm-gadget', {}], leaflets: ['xm-leaflets', {}], cushion: ['xm-cushion', {}] };
+const LIT = { phone: [0.067, 0.143, 0.0059], handheld: [0.114, 0.065, 0.0079] };
+function wear(g, kind) {
+  const w = WEAR[kind], o = w && things.one(w[0], { ...w[1], mid: true }); if (!o) return; const sc = g.userData.screen;
+  for (const c of g.children.slice()) { g.remove(c); c.geometry.dispose(); } o.position.set(...(w[2] || [0, 0, 0])); g.add(o); if (g.userData.squash) g.userData.squash = o;
+  if (sc) { const [a, b, z] = LIT[kind]; sc.geometry = new THREE.PlaneGeometry(a, b); sc.position.set(0, 0, z); Object.assign(sc.material, { transparent: true, opacity: 0.35, depthWrite: false }); g.add(sc); }
 }
 
 // ---- the habits ----

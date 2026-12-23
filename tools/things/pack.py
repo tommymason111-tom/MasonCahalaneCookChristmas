@@ -41,7 +41,11 @@ def main():
         L = [i for i in ids if where.get(i, 'both') == S and i not in SETS.get('skip', [])]
         if not L: continue
         D = {i: np.load(os.path.join(src, i + '.npz')) for i in L}; M = {i: json.loads(str(D[i]['meta'])) for i in L}
-        W, H, at = pack_squares([(i, M[i]['tex']) for i in L]); C = Image.new('RGB', (W, H), (128, 128, 128)); N = Image.new('RGB', (W, H), (128, 128, 40)); blobs, o, things = [], 0, {}
+        own = lambda i: M[i].get('pic') or i; P2 = lambda i: M[i].get('pic2'); PX = {}      # (whose picture each wears: its own; or one that several share, like all the plants' sheet of leaves ('pic'); or its own and a shared one ('pic2': more of it, v2 and i2))
+        for i in L:
+            for p in (own(i), P2(i)):
+                if p and p not in PX: PX[p] = M[p]['tex'] if p in M else Image.open(os.path.join(src, p + '_c.png')).size[0]
+        W, H, at = pack_squares(list(PX.items())); C = Image.new('RGB', (W, H), (128, 128, 128)); N = Image.new('RGB', (W, H), (128, 128, 40)); blobs, o, things = [], 0, {}
         def put(a):
             nonlocal o
             b = a.tobytes(); b += b'\0' * ((4 - len(b) % 4) % 4); blobs.append(b); o += len(b); return o - len(b)
@@ -51,9 +55,12 @@ def main():
             if col: r['c'] = put(np.round(np.clip(v[:, 6:10], 0, 1) * 255).astype('u1'))
             else: r['u'] = put(np.round(np.clip(uv, 0, 1) * 65535).astype('<u2'))
             return r
+        for p, (x, y) in at.items(): C.paste(Image.open(os.path.join(src, p + '_c.png')), (x, y)); N.paste(Image.open(os.path.join(src, p + '_n.png')), (x, y))
+        on = lambda v, p: (np.clip(v[:, 6:8], 0, 1) * PX[p] + at[p]) / (W, H)
         for i in L:
-            x, y = at[i]; s = M[i]['tex']; C.paste(Image.open(os.path.join(src, i + '_c.png')), (x, y)); N.paste(Image.open(os.path.join(src, i + '_n.png')), (x, y)); v = D[i]['v']; uv = (np.clip(v[:, 6:8], 0, 1) * s + (x, y)) / (W, H)
-            things[i] = dict(size=M[i]['size'], s=shape(v, D[i]['i'], uv)); 
+            v, ii = D[i]['v'], D[i]['i']; uv = on(v, own(i))
+            if P2(i): ii = np.concatenate([ii.astype('u4'), D[i]['i2'].astype('u4') + len(v)]); uv = np.concatenate([uv, on(D[i]['v2'], P2(i))]); v = np.concatenate([v[:, :8], D[i]['v2']])
+            things[i] = dict(size=M[i]['size'], s=shape(v, ii, uv)); 
             if 'gv' in D[i]: things[i]['g'] = shape(D[i]['gv'], D[i]['gi'], col=True)
         new = os.path.join(WORK, 'new-' + S + ('-%d' % os.getpid() if QUICK else '')); os.makedirs(new, exist_ok=True)      # (made to one side, and all swapped in together: the shapes never go with another pack's pictures)
         n1 = write(os.path.join(new, S + '.geo.tex'), dict(w=W, h=H, things=things), blobs); C.save(os.path.join(new, S + '_c.webp'), quality=94, method=0 if QUICK else 6); N.save(os.path.join(new, S + '_n.webp'), quality=95, method=0 if QUICK else 6)

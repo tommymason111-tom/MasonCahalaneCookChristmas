@@ -17,12 +17,12 @@ import * as THREE from 'three';
 import { step } from '../pace.js';
 import { Kit, brickTex, windyMerge, windyFlush } from './kit.js';
 import { Sky } from 'three/addons/objects/Sky.js';
-import { fenceTex } from './furniture.js';
 import { part, sph, merge, vcLambert } from '../geo.js';
 import { photoSlot } from '../portraits.js';
 import * as TX from './tewkes_tex.js';
+import { surf, mat as surfMat, matFor } from '../surfaces.js';      // (floors, walls and roofs close up: its name, how many metres one drawn picture covers, the drawn one if it hasn't come)
 import * as BGU from 'three/addons/utils/BufferGeometryUtils.js';
-import { Quads, FairyLights } from './tewkes_props.js';
+import { Quads, FairyLights, photoFrame, photoStrut } from './tewkes_props.js';
 import { NavGrid } from '../nav.js';
 import { FLANE, CEIL, EAVE, DECKH, W, LW, XU, XDK, XKE, XHW, XB, XWC, XHE, E, ZPN, ZDN, ZN, ZDU, ZWC, ZS, ZB2, ZP, ZST, ZH, ZLF, ZF, D, WIN, LAWN, STEPS, XPE, XPW } from './tewkes_plan.js';
 import { buildHouse } from './tewkes_house.js';
@@ -30,6 +30,8 @@ import { buildRooms } from './tewkes_rooms.js';
 import { buildGarden } from './tewkes_garden.js';
 import { buildStreet } from './tewkes_street.js';
 import { wireDoors } from './sandybay_garden.js';
+import { has } from './stand.js';
+import { dressSigns } from './hang.js';
 import { CabDoor, SlideDrawer, LidHinge } from './tewkes_open.js';
 
 const _skyV = new THREE.Vector3();
@@ -40,7 +42,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
   // Fling the Family gets a long landing strip east over next door's back garden (the mode's picked before the level's built: menu.js keeps it)
   const FLING = sel.mode ? sel.mode === 'fling' : (() => { try { const m = JSON.parse(localStorage.getItem('xm_menu') || 'null'); if (m && m.mode) return m.mode === 'fling'; } catch (e) {} return new URLSearchParams(location.search).get('mode') === 'fling'; })(); await step();
   const B = { x0: -13, x1: FLING ? 31 : 13.5, z0: -17, z1: 17 };
-  const k = new Kit(scene, { ...B, y1: 9 });
+  const k = new Kit(scene, { ...B, y1: 9 }); k.big = SC;      // (hang.js: how much bigger it's made at the end)
   if (/[?&]audit=1/.test(location.search)) { const rec = window.__boxes = [], b0 = k.box.bind(k);
     k.box = (w, h, d, x, y, z, color, opts = {}) => { const st = (new Error().stack || '').split('\n').slice(2).find(l => /tewkes_(rooms|garden|house|street|furn)\.js/.test(l)) || ''; if (Math.min(w, h, d) > 0.015 && !(opts && opts.rot && (opts.rot[0] || opts.rot[2]))) { const ry = opts && opts.rot ? opts.rot[1] : 0, c = Math.abs(Math.cos(ry)), s2 = Math.abs(Math.sin(ry)), hx = (c * w + s2 * d) / 2, hz = (s2 * w + c * d) / 2; rec.push({ x0: x - hx, x1: x + hx, y0: y - h / 2, y1: y + h / 2, z0: z - hz, z1: z + hz, site: st.trim().replace(/^at /, '').replace(/https?:\/\/[^/]+\//, '').replace(/\?v=[^:]*/, '') }); } const r = b0(w, h, d, x, y, z, color, opts); return r; }; }
   const Q = new Quads(scene), fl = new FairyLights(k), photos = [];
@@ -59,7 +61,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
   const soft = (b) => { b.soft = true; return b; };
 
   // ---------------- materials and textures ----------------
-  const BRICK = brickTex(), FENCE = fenceTex(); await step();
+  const BRICK = surf('brick', 0.6, brickTex); await step();
   const WHITE = 0xf4f2ec, PAINT = 0xefe6d4, SKIRT = 0xf6f2e8, OAK = 0x6a4022, MAHOG = 0x5a2a1a, BRASS = 0xc9a24a;
   const glassMat = new THREE.MeshBasicMaterial({ color: 0xcfe6ff, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide }); await step();
   const laceMat = new THREE.MeshLambertMaterial({ map: TX.laceTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide }); await step();
@@ -67,10 +69,9 @@ export async function buildTewkesRoad(scene, sel = {}) {
   await step();
   const darkGlass = new THREE.MeshLambertMaterial({ map: skyGlassTex(), color: 0xffffff });
   const winMats = [0, 1, 2, 3, 4, 5].map(v => new THREE.MeshBasicMaterial({ map: TX.bungWindowTex(v), color: 0xd8d0c4 })); await step();
-  const roofMat = new THREE.MeshLambertMaterial({ map: rep(TX.roofTileTex(0)), side: THREE.DoubleSide });
-  const roofMats = [1, 2, 3, 0].map(v => new THREE.MeshLambertMaterial({ map: rep(TX.roofTileTex(v)), side: THREE.DoubleSide })); await step();
-  const ceilMat = new THREE.MeshLambertMaterial({ map: rep(TX.artexTex()), color: 0xf6f0e4, emissive: 0x4a4236 }); await step();
-  const brickMat = new THREE.MeshLambertMaterial({ map: rep(brickTex()), side: THREE.DoubleSide }); await step();
+  const roofOf = (v) => matFor('rooft', 2.6, () => new THREE.MeshLambertMaterial({ map: rep(TX.roofTileTex(v)), side: THREE.DoubleSide }), { side: THREE.DoubleSide }, ['#764d3b', '#844533', '#5a4337', '#5f5c5a'][v]), roofMat = roofOf(0);
+  const roofMats = [roofOf(1), roofOf(2), roofOf(3), roofMat]; await step();
+  const brickMat = matFor('brick', 0.6, () => new THREE.MeshLambertMaterial({ map: rep(brickTex()), side: THREE.DoubleSide }), { side: THREE.DoubleSide }); await step();
   const wreathMat = new THREE.MeshLambertMaterial({ map: TX.wreathTex(), alphaTest: 0.5, side: THREE.DoubleSide });
 
   // ---- walls with holes, wallpaper, trim (holes: [s0, s1, y0, y1] along the wall)
@@ -88,7 +89,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
     for (const [s0, s1, b0, b1] of rects(a0, a1, y0, y1, holes)) {
       const len = s1 - s0, mid = (s0 + s1) / 2, hh = b1 - b0, my = (b0 + b1) / 2;
       const w = axis === 'x' ? len : t, d = axis === 'x' ? t : len, x = axis === 'x' ? mid : c, z = axis === 'x' ? c : mid, bl = block && b0 < 0.5;
-      if (tex) k.texBox(w, hh, d, x, my, z, tex, { tile: tex === BRICK ? 0.6 : tile, collide: true, block: bl }); else k.box(w, hh, d, x, my, z, color, { collide: true, block: bl });
+      if (tex) k.texBox(w, hh, d, x, my, z, tex, { tile: tex === BRICK ? 0.6 : tile, collide: true, block: bl }); else k.box(w, hh, d, x, my, z, color, { collide: true, block: bl, paint: true });
     }
     if (block && y0 < 0.5) for (const [s0, s1, h0] of holes) if (h0 > 0.3 && s1 > a0 && s0 < a1) k.blockers.push(axis === 'x' ? { x0: s0, x1: s1, z0: c - t / 2, z1: c + t / 2, y1: 2.4 } : { x0: c - t / 2, x1: c + t / 2, z0: s0, z1: s1, y1: 2.4 });
     // (a wall's always solid to you, however short a piece of it is: never 'soft' like a chair. upTo: a low course with more wall
@@ -100,7 +101,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
     for (const [s0, s1, b0, b1] of rects(a0, a1, y0, y1, holes)) {
       const len = s1 - s0, mid = (s0 + s1) / 2, hh = b1 - b0, my = (b0 + b1) / 2;
       const w = axis === 'x' ? len : T0, d = axis === 'x' ? T0 : len, x = axis === 'x' ? mid : c, z = axis === 'x' ? c : mid;
-      if (typeof look === 'number') k.box(w, hh, d, x, my, z, look); else k.texBox(w, hh, d, x, my, z, look, { tile });
+      if (typeof look === 'number') k.box(w, hh, d, x, my, z, look, { paint: true }); else k.texBox(w, hh, d, x, my, z, look, { tile });
     }
   }
   function trim(axis, f, a0, a1, dir, holes = [], { dado = 0, rail = 0, ceil = CEIL, cove = true } = {}) {
@@ -123,7 +124,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
   function wsign(axis, f, dir, a, y, w, h, text, opts = {}) {
     const o = opts.off ?? 0.012, board = opts.board;
     const pos = axis === 'x' ? [a, y, f + dir * o] : [f + dir * o, y, a], ry = axis === 'x' ? (dir > 0 ? 0 : PI) : (dir > 0 ? PI / 2 : -PI / 2);
-    if (board != null) axis === 'x' ? k.box(w + 0.05, h + 0.05, 0.015, a, y, f + dir * 0.0075, board) : k.box(0.015, h + 0.05, w + 0.05, f + dir * 0.0075, y, a, board);
+    if (board != null && !has('xd-sign-oak')) axis === 'x' ? k.box(w + 0.05, h + 0.05, 0.015, a, y, f + dir * 0.0075, board) : k.box(0.015, h + 0.05, w + 0.05, f + dir * 0.0075, y, a, board);
     return k.label(text, w, h, board != null ? (axis === 'x' ? [a, y, f + dir * 0.017] : [f + dir * 0.017, y, a]) : pos, [0, ry, opts.tilt || 0], opts);
   }
   // a framed family photo on a wall (painted from their own 3D scans once those load)
@@ -138,9 +139,9 @@ export async function buildTewkesRoad(scene, sel = {}) {
   function standPhoto0(x, y, z, ry, w, h, who, bg, caption, frameCol = BRASS) {
     const sl = photoSlot(w > h ? 320 : 240, w > h ? 250 : 320, { who: who.map(FAM), bg, caption }); photos.push(sl);
     const fx = Math.sin(ry), fz = Math.cos(ry);
-    k.box(w + 0.03, h + 0.03, 0.015, x - fx * 0.004, y + h / 2 + 0.015, z - fz * 0.004, frameCol, { rot: [-0.12, ry, 0] });
+    photoFrame(k, [x, y + h / 2 + 0.015, z], ry, w, h, frameCol);
     k.label('photo', w, h, [x + fx * 0.012, y + h / 2 + 0.015, z + fz * 0.012], [-0.12, ry, 0], { tex: sl.tex });
-    { const g = new THREE.BoxGeometry(0.02, h * 0.7, 0.012); g.rotateX(0.35); k.parts.push(part(g, frameCol, [x - fx * 0.06, y + h * 0.33, z - fz * 0.06], [0, ry, 0])); }   // the strut at the back
+    photoStrut(k, [x - fx * 0.06, y + h * 0.33, z - fz * 0.06], ry, h);   // the strut at the back
   }
   // a window in a hole: glazing, a white uPVC frame (a top opener), sill, nets on the room side
   function glaze(axis, c, s0, s1, y0, y1, { frame: fc = WHITE, nets = 0, netSide = 1, bars = 1, sill = true, t = 0.25, mat = glassMat } = {}) {
@@ -174,11 +175,12 @@ export async function buildTewkesRoad(scene, sel = {}) {
     if (lights) { const [x, yy, z] = P(0.05), ax = axis === 'x'; fl.string(ax ? [x - w / 2 - 0.05, yy + h / 2 + 0.06, z] : [x, yy + h / 2 + 0.06, z - w / 2 - 0.05], ax ? [x + w / 2 + 0.05, yy + h / 2 + 0.06, z] : [x, yy + h / 2 + 0.06, z + w / 2 + 0.05], Math.round(w * 6), { sag: 0.06, colors: lights, halo: true }); }
   }
   // flat polygon floors with UVs in metres (several polygons, one mesh)
+  const FLOORS = new Map(), LIFT = { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 };      // (every floor of the same stuff wears the same material)
   function polyFloor(polys, tex, y, tile) {
     const geos = polys.map(pts => { const sh = new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z))); const g = new THREE.ShapeGeometry(sh); g.rotateX(-PI / 2);
       const p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / tile, p.getZ(i) / tile); g.translate(0, y, 0); return g; });
-    const t = tex.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    const m = new THREE.Mesh(mergeG(geos), new THREE.MeshLambertMaterial({ map: t, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 })); scene.add(m); return m;
+    let mt = FLOORS.get(tex.uuid); if (!mt) { let t = tex; if (!t.isSurf) { t = tex.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; } FLOORS.set(tex.uuid, mt = surfMat(t, LIFT)); }
+    const m = new THREE.Mesh(mergeG(geos), mt); scene.add(m); return m;
   }
   function mergeG(list) { const g = list.length === 1 ? list[0] : BGU.mergeGeometries(list.map(x => x.index ? x.toNonIndexed() : x), false); g.computeBoundingSphere(); return g; }
   // icicle lights along a gutter
@@ -197,7 +199,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
   await step();
   clouds.renderOrder = -98; clouds.frustumCulled = false; skyRig.add(clouds);
   sky.onBeforeRender = (r, sc, cam) => { _skyV.setFromMatrixPosition(cam.matrixWorld); if (skyRig.position.distanceToSquared(_skyV) > 1e-6) { skyRig.position.copy(_skyV); skyRig.updateMatrixWorld(true); } };
-  const ground = k.floor(-70, -70, 70, 70, TX.frostGrassTex(), -0.004, 2.2);
+  const ground = k.floor(-70, -70, 70, 70, surf('frost', 2.2, TX.frostGrassTex), -0.004, 2.2);
 
   // LOOSE THINGS (room.loose): small props built as their own mesh (not merged into the room), so they can be picked up. build() runs
   // the usual code; whatever it makes (parts, labels, meshes) becomes one mesh centred on itself, its labels and meshes children of it
@@ -216,7 +218,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
   await step();
   // ======================================================== THE HOUSE, ROOM BY ROOM, THE GARDENS, THE STREET
   const C = { fling: FLING, k, Q, fl, scene, photos, R, PI, LAMPC, faceRy, yawTo, soft, wall, skin, trim, arch, wsign, photo, standPhoto, glaze, drapes, appliedWin, polyFloor, icicles, loose, shade: TX_shade,
-    mats: { glassMat, laceMat, frostMat, darkGlass, winMats, roofMat, roofMats, brickMat, wreathMat, BRICK, FENCE },
+    mats: { glassMat, laceMat, frostMat, darkGlass, winMats, roofMat, roofMats, brickMat, wreathMat, BRICK },
     late: [] };      // (C.late: blockers added once the walking map's made, like the garden room doors': they keep your eye off something hung on a wall (blinds, curtains), the family's routes left as they were)
   const H = await buildHouse(C);
   const RM = await buildRooms(C, H);
@@ -245,6 +247,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
     k.parts = []; windyFlush(scene); await step(); }
   fl.build(scene);
   await step();
+  dressSigns(k); await step();      // (the notices' pins and tape, the signs' boards)
   const room = await k.finish({
     name: 'Tewkes Road',
     sky: 0xd8e4f4, ground: 0x7a8a6a, hemiI: 1.25, sun: 0xffd8a8, sunI: 2.4, sunPos: [SUN_DIR.x * 30, SUN_DIR.y * 30, SUN_DIR.z * 30], ambient: 0.42,

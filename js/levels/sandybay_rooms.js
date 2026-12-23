@@ -254,6 +254,7 @@ export function mirrorConsole({ k, W }, xw, zc, dir, rnd) {
   k.box(0.008, 0.008, w, x + dir * d / 2, h, zc, SIL); k.box(0.008, 0.008, w, x + dir * d / 2, 0.004, zc, SIL);
   // the vase (ribbed), the anemones, the lavender, the fairy lights
   const vx = x - dir * 0.02, vz = zc + 0.06, vy = h;
+  instead(k, 'sb-hallvase', [vx, vy, vz, dir > 0 ? Math.PI / 2 : -Math.PI / 2], () => {
   { const g = new THREE.CylinderGeometry(0.055, 0.045, 0.19, 36, 4); const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const ax = p.getX(i), az = p.getZ(i), a = Math.atan2(az, ax), f = 1 + 0.07 * Math.abs(Math.sin(a * 9)); p.setX(i, ax * f); p.setZ(i, az * f); } g.computeVertexNormals(); k.parts.push(part(g, 0x3b3e44, [vx, vy + 0.095, vz])); }
   const flower = (fx, fy, fz, rx, rz) => { const rot = [rx, 0, rz];
     for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3, g = new THREE.SphereGeometry(0.026, 8, 6); g.scale(1, 0.18, 0.6); g.translate(0.026, 0, 0); g.rotateY(a); g.rotateX(0.08); k.parts.push(part(g, i % 2 ? 0xf7f5f0 : 0xeeebe4, [fx, fy, fz], rot)); }
@@ -262,7 +263,7 @@ export function mirrorConsole({ k, W }, xw, zc, dir, rnd) {
   for (let i = 0; i < 7; i++) { const a = i * 0.9 + rnd() * 0.4, r = 0.05 + rnd() * 0.07, fx = vx + Math.cos(a) * r, fz = vz + Math.sin(a) * r, fy = vy + 0.3 + rnd() * 0.13;
     stem(vx, vy + 0.18, vz, fx, fy, fz); flower(fx, fy, fz, Math.sin(a) * 0.5, -Math.cos(a) * 0.5); }
   for (let i = 0; i < 5; i++) { const a = i * 1.3 + 0.4, fx = vx + Math.cos(a) * 0.09, fz = vz + Math.sin(a) * 0.09, fy = vy + 0.34 + rnd() * 0.08; stem(vx, vy + 0.18, vz, fx, fy, fz, 0x6a7a5a);
-    for (let j = 0; j < 8; j++) k.parts.push(part(sph(0.006, 5, 4), j % 2 ? 0x7a62a8 : 0x8a72b8, [fx + (fx - vx) * j * 0.06, fy + j * 0.012, fz + (fz - vz) * j * 0.06])); }
+    for (let j = 0; j < 8; j++) k.parts.push(part(sph(0.006, 5, 4), j % 2 ? 0x7a62a8 : 0x8a72b8, [fx + (fx - vx) * j * 0.06, fy + j * 0.012, fz + (fz - vz) * j * 0.06])); } });
   for (let i = 0; i < 22; i++) { const a = i * 1.7, r = 0.04 + rnd() * 0.1; bulb(k, vx + Math.cos(a) * r, vy + 0.2 + rnd() * 0.28, vz + Math.sin(a) * r, 0xffd890, 0.005, 0.035); }
   for (let i = 0; i < 6; i++) bulb(k, x + (rnd() - 0.5) * 0.25, h + 0.008, zc - 0.12 + rnd() * 0.06, 0xffd890, 0.005, 0.03);
   k.spawns.push(new THREE.Vector3(x, h + 0.06, zc - 0.14));

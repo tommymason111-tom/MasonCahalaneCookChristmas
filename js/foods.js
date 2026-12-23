@@ -744,7 +744,7 @@ export class ItemManager {
       if (r.t <= 0 && this.clientMode) { this.respawnQueue.splice(i, 1); continue; }
       if (r.t <= 0) { this.respawnQueue.splice(i, 1); this.spawn(r.type, this.freeSpawn()); this.onSpawn && this.onSpawn(r.type); }
     }
-    const b = this.room.bounds, g = TUNING.gravity;
+    const b = this.room.outer ? { ...this.room.outer, y1: this.room.bounds.y1 } : this.room.bounds, PK = this.room.park, g = TUNING.gravity;
     for (let i = this.items.length - 1; i >= 0; i--) {
       const it = this.items[i];
       it.age += dt; if (!it.feel) it.feel = feelFor(it.type, it.def);
@@ -767,7 +767,7 @@ export class ItemManager {
       it.vel.y += g * dt;
       const fe = it.feel; if (fe.drag && !it.def.dart) it.vel.multiplyScalar(Math.exp(-fe.drag * dt));      // (air: a magazine flutters down, a can doesn't notice)
       if (it.vel.lengthSq() > 18 * 18) it.vel.setLength(18);      // (nothing leaves a hand faster than this)
-      it.pos.addScaledVector(it.vel, dt);
+      it.pos.addScaledVector(it.vel, dt); if (PK) PK.bounce(it.pos, it.vel, it.radius);
       // never through a wall: the whole move is tested, and a hit bounces off the face it met (sweep.js)
       // (what it comes down on up there is what's drawn, not the box: ontoTop. it.free: it had got stuck on nothing, so it drops to the floor)
       if (it.top && !over(it.top, it.pos, it.radius + 0.1)) it.top = null;

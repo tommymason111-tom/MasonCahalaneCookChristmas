@@ -7,6 +7,7 @@
 //   parts(id, how)       its shapes and materials: [[shape, material], ...] (the solid part, then its glass if it has any), standing with the middle
 //                        of its bottom at nought, facing +Z. how: { k: bigger, turn: [x, y, z] (radians), mid: true (nought at its middle), at: [x, y, z] }
 //   build(id, how)       the same as a group of meshes
+//   swaying(material)    the same material, moving in the wind (wind.js: the shape has to carry aWind)
 //   sharpen(renderer)    phones and headsets: the full-size pictures, once they're here
 import * as THREE from 'three';
 import { canAstc } from './famtex.js';
@@ -14,6 +15,7 @@ import { PHONE } from './quality.js';
 import { careful } from './xmas/blackbox.js';
 import { firstOf } from './perf.js';
 import PACKS from './thingpacks.js';
+import { makeWindy } from './wind.js';
 
 const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format }, BASE = './assets/things/', HAVE = ['both', 'sandybay', 'tewkes', 'cars'];      // (HAVE: which files there are)
 const SETS = new Map(), T = new Map(), MADE = new Map();      // (a file's name -> its pictures and material; a thing -> its shape; a shape turned or sized some way)
@@ -60,7 +62,9 @@ function clear(car = false) { if (car ? PANE : CLEAR) return car ? PANE : CLEAR;
 const OWN = new Set();
 // (one the game draws for itself: the Heroes tub. k: how much bigger it's stood about the house)
 export function add(id, mesh, k = 1) { const g = mesh.geometry.clone(); g.computeBoundingBox(); const b = g.boundingBox; g.translate(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2); g.scale(k, k, k); g.computeBoundingBox(); g.computeBoundingSphere(); const s = g.boundingBox.getSize(new THREE.Vector3()); OWN.add(mesh.material); T.set(id, { set: null, raw: [[g, mesh.material]], r: { size: s.toArray() } }); }
-export const isThing = (m0) => { const m = m0 && firstOf(m0); return !!m && (m === CLEAR || m === PANE || OWN.has(m) || [...SETS.values()].some(s => s.mat === m)); };
+// (the plants: one more material for a house that has any, however many there are)
+export function swaying(mat) { for (const S of SETS.values()) if (S.mat === mat && !S.car) return S.blown || (S.blown = makeWindy(solid(S.c, S.n))); return mat; }
+export const isThing = (m0) => { const m = m0 && firstOf(m0); return !!m && (m === CLEAR || m === PANE || OWN.has(m) || [...SETS.values()].some(s => s.mat === m || s.blown === m)); };
 
 // ---------------------------------------------------------------- fetching and unpacking
 const at = (f) => BASE + f + (PACKS[f] ? '?v=' + PACKS[f] : '');      // (each by its own fingerprint: the shapes never come with an older pack's pictures)
@@ -88,7 +92,7 @@ function open(name) {
 const names = (place) => ['both', ...(HAVE.includes('cars') ? ['cars'] : []), ...(place ? [place] : [])];
 export function start(place) { try { for (const n of names(place)) open(n); } catch (e) { console.warn('things', e); } }
 // (another house: the last one's own pictures and shapes are let go of)
-export async function load(place) { for (const [n, S] of SETS) if (n !== 'both' && n !== 'cars' && n !== place) { for (const [id, t] of T) if (t.set && t.set === S) T.delete(id); for (const [k, g] of MADE) if (g.set === S) { g.list.forEach(([q]) => q.dispose()); MADE.delete(k); } if (S.c) { S.c.dispose(); S.n.dispose(); S.mat.dispose(); } SETS.delete(n); }
+export async function load(place) { for (const [n, S] of SETS) if (n !== 'both' && n !== 'cars' && n !== place) { for (const [id, t] of T) if (t.set && t.set === S) T.delete(id); for (const [k, g] of MADE) if (g.set === S) { g.list.forEach(([q]) => q.dispose()); MADE.delete(k); } if (S.c) { S.c.dispose(); S.n.dispose(); S.mat.dispose(); if (S.blown) S.blown.dispose(); } SETS.delete(n); }
   await Promise.all(names(place).map(n => open(n).in.catch(() => {}))); }
 // (the graphics chip was taken away and given back: everything's read again)
 export function forget() { for (const S of SETS.values()) if (S.c) { S.c.dispose(); S.n.dispose(); } SETS.clear(); T.clear(); MADE.clear(); }

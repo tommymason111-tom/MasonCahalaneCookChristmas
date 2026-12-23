@@ -144,7 +144,7 @@ export function grassTufts(scene, room, { per = 6, max = 9000, R = 22 } = {}) {
   if (!spots.length) return null;
   // one tuft: five thin blades, leaning out a little, darker at the root
   // (coloured like the grass they grow from: each grass picture's average colour, a little darker at the root, lighter at the tip)
-  const avg = new Map(), avgOf = (t) => { if (avg.has(t.image)) return avg.get(t.image); const c = document.createElement('canvas'); c.width = c.height = 1; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(t.image, 0, 0, 1, 1); const d = g.getImageData(0, 0, 1, 1).data;
+  const avg = new Map(), avgOf = (t) => { if (t.userData.mean) return new THREE.Color().fromArray(t.userData.mean); if (avg.has(t.image)) return avg.get(t.image); const c = document.createElement('canvas'); c.width = c.height = 1; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(t.image, 0, 0, 1, 1); const d = g.getImageData(0, 0, 1, 1).data;
     const col = new THREE.Color().setRGB(d[0] / 255, d[1] / 255, d[2] / 255, THREE.SRGBColorSpace); avg.set(t.image, col); return col; };
   const P = [], C = [], A = [], col = new THREE.Color(), base = new THREE.Color(0.55, 0.55, 0.55), tip = new THREE.Color(1.25, 1.3, 1.15);
   for (let j = 0; j < 5; j++) { const a = j / 5 * Math.PI * 2 + rnd(), h = 0.05 + rnd() * 0.06, w = 0.006 + rnd() * 0.004, lx = Math.cos(a) * 0.03, lz = Math.sin(a) * 0.03, sx = -Math.sin(a) * w, sz = Math.cos(a) * w;
