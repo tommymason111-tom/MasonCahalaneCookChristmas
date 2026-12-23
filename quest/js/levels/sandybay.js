@@ -53,6 +53,7 @@ const MODELS_L = (h) => MODELS[h.model].L;
 import { nissan } from './nissan.js';
 import { L, car, metreUV2 } from './sandybay_resort.js';
 import { openPark } from './park.js';
+import { cloudsOn } from './park_mat.js';
 import * as F from './sandybay_furn.js';
 import * as RM from './sandybay_rooms.js';
 import * as KR2 from './sandybay_rooms2.js';
@@ -257,11 +258,11 @@ export async function buildSandyBay(scene, sel = {}) {
   const skyRig = new THREE.Group(); skyRig.userData.withEye = true; scene.add(skyRig);      // (centred on whichever eye's looking: stereo.js)
   // a big winter sky: a soft gradient (blue overhead, a pale estuary haze at the horizon), the low sun's glow
   const sky = new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.ShaderMaterial({
-    uniforms: { uZen: { value: new THREE.Color(0.24, 0.52, 1.08) }, uMid: { value: new THREE.Color(0.86, 1.18, 1.62) }, uHor: { value: new THREE.Color(1.75, 1.88, 2.05) }, uLow: { value: new THREE.Color(1.5, 1.62, 1.76) }, uSun: { value: SUN_DIR.clone() } },
+    uniforms: { uZen: { value: new THREE.Color(0.026, 0.138, 0.6) }, uMid: { value: new THREE.Color(0.02, 0.24, 1.1) }, uHor: { value: new THREE.Color(0.62, 1.05, 1.95) }, uLow: { value: new THREE.Color(0.6, 0.98, 1.7) }, uSun: { value: SUN_DIR.clone() } },
     vertexShader: 'varying vec3 vDir; void main() { vDir = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p; gl_Position.z = p.w * 0.99999; }',
     fragmentShader: `uniform vec3 uZen, uMid, uHor, uLow, uSun; varying vec3 vDir;
       void main() { vec3 d = normalize(vDir); float h = d.y;
-        vec3 col = h > 0.0 ? mix(mix(uHor, uMid, smoothstep(0.0, 0.18, h)), uZen, smoothstep(0.15, 0.85, h)) : mix(uHor, uLow, smoothstep(0.0, 0.1, -h));
+        vec3 col = h > 0.0 ? mix(mix(uHor, uMid, smoothstep(-0.02, 0.24, h)), uZen, smoothstep(0.12, 0.8, h)) : mix(uHor, uLow, smoothstep(0.0, 0.1, -h));
         float s = max(dot(d, normalize(uSun)), 0.0); col += vec3(1.0, 0.92, 0.78) * (pow(s, 900.0) * 4.0 + pow(s, 40.0) * 0.25 + pow(s, 6.0) * 0.1);
         gl_FragColor = vec4(col, 1.0);
         #include <tonemapping_fragment>
@@ -271,8 +272,9 @@ export async function buildSandyBay(scene, sel = {}) {
   await step();
   sky.renderOrder = -100; sky.frustumCulled = false;
   skyRig.add(sky);
-  const clouds = new THREE.Mesh(new THREE.SphereGeometry(34, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.52), new THREE.MeshBasicMaterial({ map: cloudTex(), color: new THREE.Color(2.5, 2.5, 2.55), side: THREE.BackSide, transparent: true, depthWrite: false, fog: false })); await step();
-  clouds.renderOrder = -98; clouds.frustumCulled = false; skyRig.add(clouds);
+  const noClouds = new THREE.DataTexture(new Uint8Array(4), 1, 1); noClouds.colorSpace = THREE.SRGBColorSpace; noClouds.needsUpdate = true;      // (a clear sky till they're here)
+  const clouds = new THREE.Mesh(new THREE.SphereGeometry(34, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.52), new THREE.MeshBasicMaterial({ map: noClouds, color: new THREE.Color(2.5, 2.5, 2.55), side: THREE.BackSide, transparent: true, depthWrite: false, fog: false })); await step();
+  clouds.renderOrder = -98; clouds.frustumCulled = false; skyRig.add(clouds); cloudsOn(clouds);
   clouds.material.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  gl_Position.z = gl_Position.w * 0.99998;'); };      // (behind everything, however far off: they're see-through, so they're drawn after it)
   sky.onBeforeRender = (r, sc, cam) => { _skyV.setFromMatrixPosition(cam.matrixWorld); if (skyRig.position.distanceToSquared(_skyV) > 1e-6) { skyRig.position.copy(_skyV); skyRig.updateMatrixWorld(true); } };
   // the ground: neat vivid lawn all over her plot (past it, it's the park's own: park.js)
@@ -1560,19 +1562,3 @@ function sunGlowTex() {
   return canvasTex(256, 256, (g, w) => { const gr = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); gr.addColorStop(0, 'rgba(255,250,235,1)'); gr.addColorStop(0.12, 'rgba(255,240,210,1)'); gr.addColorStop(0.3, 'rgba(255,220,170,0.45)'); gr.addColorStop(1, 'rgba(255,220,170,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, w); });
 }
 // big skies: broad stratocumulus over the estuary
-function cloudTex() {
-  const W = 1024, H = 256, N = 48, M = 12;
-  const grid = (n, m, seed) => { const a = new Float32Array(n * m); let x = seed; for (let i = 0; i < a.length; i++) { x = (x * 16807) % 2147483647; a[i] = x / 2147483647; } return a; };
-  const oct = [[N, M, 11, 1], [N * 2, M * 2, 23, 0.5], [N * 4, M * 4, 37, 0.25], [N * 8, M * 8, 51, 0.125]].map(([n, m, s, a]) => ({ n, m, a, g: grid(n, m + 1, s) }));
-  const val = (o, u, v) => { const x = u * o.n, y = v * o.m, x0 = Math.floor(x), y0 = Math.floor(y), fx = x - x0, fy = y - y0, sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
-    const g = o.g, n = o.n, at = (i, j) => g[(j % (o.m + 1)) * n + ((i % n) + n) % n];
-    return (at(x0, y0) * (1 - sx) + at(x0 + 1, y0) * sx) * (1 - sy) + (at(x0, y0 + 1) * (1 - sx) + at(x0 + 1, y0 + 1) * sx) * sy; };
-  return canvasTex(W, H, (g) => {
-    const img = g.createImageData(W, H), d = img.data;
-    for (let j = 0; j < H; j++) { const v = j / H, band = Math.min(1, v / 0.3) * Math.min(1, (1 - v) / 0.2);
-      for (let i = 0; i < W; i++) { const u = i / W; let n = 0; for (const o of oct) n += val(o, u, v * 0.9) * o.a; n /= 1.875;
-        const c = Math.max(0, Math.min(1, (n - 0.54) / 0.18)) * band, sh = 0.8 + 0.2 * Math.min(1, (n - 0.45) * 3);
-        const q = (j * W + i) * 4; d[q] = 252 * sh; d[q + 1] = 249 * sh; d[q + 2] = 247 * sh; d[q + 3] = 255 * Math.pow(c, 0.8) * 0.8; } }
-    g.putImageData(img, 0, 0);
-  }, { mips: true, cache: { id: 'clouds', file: 'js/levels/sandybay.js' } });      // (kept on the device after the first time: piccache.js)
-}

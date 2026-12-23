@@ -20,14 +20,14 @@ import { PHONE } from '../quality.js';
 import { careful } from '../xmas/blackbox.js';
 
 // (written by tools/park/pack.py: each layer's name, metres, bump, wander (how much a big stretch of it changes from place to place), its plain colour; how many have bumps; the files' fingerprints)
-/*<pack>*/const TABLE = [["plain", 1, 0, 0, 16777215], ["lawn", 3, 1, 1.0, 6653755], ["rough", 3, 1, 1.2, 8291401], ["sand", 3, 1, 0.5, 13811346], ["mud", 3, 1, 0.7, 6837824], ["gravel", 1.5, 1, 0.4, 7827040], ["tarmac", 2.5, 1, 0.55, 5526616], ["paving", 2.4, 1, 0.3, 9866885], ["slabs", 2.4, 1, 0, 12760995], ["kerb", 1.83, 1, 0, 12828082], ["paint", 2.5, 1, 0.55, 8288884], ["hedge", 1.5, 1.2, 0, 3890212], ["water", 4, 1, 0, 7243914], ["timber", 1.8, 1, 0, 8941141], ["lap", 1.8, 1, 0, 15987699], ["render", 1.6, 1, 0, 16185078], ["brick", 1.8, 1, 0, 13553100], ["stone", 1.8, 1, 0, 13092807], ["tiles", 2.4, 1, 0, 14408667], ["pantile", 2.4, 1, 0, 14408667], ["deck", 1.8, 1, 0, 14474460], ["upvc", 1, 1, 0, 16316664], ["roomsA", 1, 0, 0, 12761256], ["roomsB", 1, 0, 0, 14539735], ["dressA", 1, 0, 0, 12958895], ["dressB", 1, 0, 0, 10852740], ["dressC", 1, 0, 0, 9210756]], BUMPY = 22, FILES = {"park.lo.tex": "b366d095", "park.lo.web": "1552b715", "park.hi.tex": "8e30cd56", "park.hi.web": "89628283"};/*</pack>*/
+/*<pack>*/const TABLE = [["plain", 1, 0, 0, 16777215], ["lawn", 3, 1, 1.0, 6653755], ["rough", 3, 1, 1.2, 8291401], ["sand", 3, 1, 0.5, 13811346], ["mud", 3, 1, 0.7, 6837824], ["gravel", 1.5, 1, 0.4, 7827040], ["tarmac", 2.5, 1, 0.55, 5526616], ["paving", 2.4, 1, 0.3, 9866885], ["slabs", 2.4, 1, 0, 12760995], ["kerb", 1.83, 1, 0, 12828082], ["paint", 2.5, 1, 0.55, 8288884], ["hedge", 1.5, 1.2, 0, 3890212], ["water", 4, 1, 0, 7243914], ["timber", 1.8, 1, 0, 8941141], ["lap", 1.8, 1, 0, 15987699], ["render", 1.6, 1, 0, 16185078], ["brick", 1.8, 1, 0, 13553100], ["stone", 1.8, 1, 0, 13092807], ["tiles", 2.4, 1, 0, 14408667], ["pantile", 2.4, 1, 0, 14408667], ["deck", 1.8, 1, 0, 14474460], ["upvc", 1, 1, 0, 16316664], ["roomsA", 1, 0, 0, 12761256], ["roomsB", 1, 0, 0, 14539735], ["dressA", 1, 0, 0, 12958895], ["dressB", 1, 0, 0, 10852740], ["dressC", 1, 0, 0, 9210756]], BUMPY = 22, FILES = {"park.lo.tex": "2613db30", "park.lo.web": "696272c8", "park.hi.tex": "8f3e08c3", "park.hi.web": "feb3205b"};/*</pack>*/
 export const LAYERS = Object.fromEntries(TABLE.map((t, index) => [t[0], { index, metres: t[1] }]));
 export const water = new THREE.Vector2();
 export const colour = (hex) => (typeof hex === 'number' ? hex : new THREE.Color(hex).getHex()) + 0;
 
 const N = TABLE.length, BASE = './assets/park/', U = { tC: { value: null }, tN: { value: null }, uWater: { value: water }, uSharp: { value: 0 }, tW: { value: null } };
 // how each has weathered (wear.webp, made by tools/park/wear.py): 1 mown grass, 2 rough grass, 3 sand and earth, 4 tarmac, 5 paving, 6 boards, 7 walls, 8 roofs; 0 not at all
-const WORN = { lawn: 1, rough: 2, sand: 3, mud: 3, gravel: 3, tarmac: 4, paint: 4, paving: 5, slabs: 5, kerb: 5, deck: 6, timber: 7, lap: 7, render: 7, brick: 7, stone: 7, tiles: 8, pantile: 8 }, WORNF = 'wear.webp', WORNV = /*<wear>*/'7d94d91f'/*</wear>*/;
+const WORN = { lawn: 1, rough: 2, sand: 3, mud: 3, gravel: 3, tarmac: 4, paint: 4, paving: 5, slabs: 5, kerb: 5, deck: 6, timber: 7, lap: 7, render: 7, brick: 7, stone: 7, tiles: 8, pantile: 8 }, WORNF = 'wear.webp', WORNV = /*<wear>*/'7d94d91f'/*</wear>*/, SKYF = 'clouds.webp', SKYV = /*<clouds>*/'e6b68b41'/*</clouds>*/;
 const num = (v) => (+v).toFixed(3), arr = (l) => `float[${l.length}]( ${l.map(num).join(', ')} )`;
 let MAT = null, GLASS = null, LOADING = null, fetched = null, lo = null, hi = null, gen = 0, state = 'none';
 
@@ -138,7 +138,7 @@ function plainOnes() {      // (one dot a layer: each in its own plain colour)
   const c = new Uint8Array(Math.max(1, N) * 4), n = new Uint8Array(Math.max(1, BUMPY) * 4); TABLE.forEach((t, i) => { const h = t[4]; c.set([h >> 16, h >> 8 & 255, h & 255, 255], i * 4); }); for (let i = 0; i < n.length; i += 4) n.set([128, 128, 0, 255], i);
   U.tC.value = dress(new THREE.DataArrayTexture(c, 1, 1, Math.max(1, N)), true); U.tN.value = dress(new THREE.DataArrayTexture(n, 1, 1, Math.max(1, BUMPY)), false); if (!U.tW.value) U.tW.value = dress(new THREE.DataTexture(new Uint8Array([128, 128, 100, 0]), 1, 1), false);
 }
-const get = async (f) => { const u = BASE + f + '?v=' + (f === WORNF ? WORNV : FILES[f] || 0); let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return await r.arrayBuffer(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 500 * (i + 1))); } } throw err; };
+const get = async (f) => { const u = BASE + f + '?v=' + (f === WORNF ? WORNV : f === SKYF ? SKYV : FILES[f] || 0); let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return await r.arrayBuffer(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 500 * (i + 1))); } } throw err; };
 async function open(buf, zipped) { if (zipped) buf = await new Response(new Response(buf).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); const n = new DataView(buf).getUint32(0, true); return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; }
 const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format, 8: THREE.RGBA_ASTC_8x8_Format };
 const small = () => canAstc();
@@ -158,6 +158,11 @@ export function load() {
 }
 // (its own small picture, the same for everything: it comes when it comes, and the park's fine without it)
 async function worn() { const g = gen; try { const b = await createImageBitmap(new Blob([await get(WORNF)], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }); if (g !== gen) { b.close(); return; } const t = dress(new THREE.Texture(b), false, true); t.flipY = false; t.anisotropy = 4; t.onUpdate = () => { b.close(); t.onUpdate = null; }; const o = U.tW.value; U.tW.value = t; if (o) o.dispose(); } catch (e) { console.warn('park, the weathering', e); } }
+// the clouds (clouds.webp, made by tools/park/sky.py) for a dome that's up already: they come when they come
+export async function cloudsOn(mesh) {
+  let gone = false; mesh.geometry.addEventListener('dispose', () => { gone = true; });
+  try { const b = await createImageBitmap(new Blob([await get(SKYF)], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none', imageOrientation: 'flipY' }); if (gone) { b.close(); return; } const t = new THREE.Texture(b), o = mesh.material.map; t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; t.anisotropy = 2; t.needsUpdate = true; t.onUpdate = () => { b.close(); t.onUpdate = null; }; mesh.material.map = t; if (o) o.dispose(); } catch (e) { console.warn('park, the clouds', e); }
+}
 const rest = () => new Promise(r => setTimeout(r));
 //   after: (a phone) a promise to wait for first; pace: something to wait for before each goes to the graphics chip
 export async function sharpen(renderer, { after = null, pace = rest } = {}) {

@@ -1044,12 +1044,12 @@ export const audioCtx = () => ctx;
 export function decodeClip(ab) { return ctx ? new Promise((res, rej) => ctx.decodeAudioData(ab, res, rej)) : Promise.resolve(null); }
 // starts it now; returns how long it lasts (seconds)
 // (bus: 'voices', or 'narrator' for the game's own voice, which has its own slider)
-export function playBuffer(buf, pos = null, vol = 1, key = null, bus = 'voices') {
+export function playBuffer(buf, pos = null, vol = 1, key = null, bus = 'voices', rate = 1) {      // (bus: false = the sound effects' own; rate: a little higher or lower)
   if (!ctx || !buf) return 0; if (hush && pos) return buf.duration; if (key) stopVoice(key);
-  const src = ctx.createBufferSource(); src.buffer = buf; const g = out(pos, 1.6 * vol, bus); src.connect(g); src.start();
+  const src = ctx.createBufferSource(); src.buffer = buf; if (rate !== 1) src.playbackRate.value = rate; const g = out(pos, 1.6 * vol, bus); src.connect(g); src.start();
   if (key) { VPLAY.set(key, src); src._g = g; src._v = 1.6 * vol; }
   src.onended = () => { try { src.disconnect(); g.disconnect(); if (g._p) g._p.disconnect(); } catch (e) {} if (key && VPLAY.get(key) === src) VPLAY.delete(key); };
-  return buf.duration;
+  return buf.duration / rate;
 }
 // a line playing turned right down for a few seconds (the narrator, while someone in the game says something)
 export function duckVoice(key, secs) { const s = VPLAY.get(key); if (!s || !s._g || !ctx) return; const t = ctx.currentTime, g = s._g.gain; g.cancelScheduledValues(t); g.setTargetAtTime(s._v * 0.2, t, 0.06); g.setTargetAtTime(s._v, t + Math.max(0.2, secs), 0.25); }
