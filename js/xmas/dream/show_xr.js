@@ -27,7 +27,7 @@ export class Worn {
 
   start() { this.key = ''; this.bright = 4; this.k = 0; this.fresh = true; this.asked = this.made; }
   // the stars on your wrist too, and what the buttons do while there's a gun in your hand
-  wrist(S) { const u = this.ui; if (!u) return; const T = this.tag || (this.tag = { key: '', top: (g, w) => { strip(g, w, 26, this.show_.S); return 28; }, keys: null }), G = this.d.guns || {}; u.mine = T; const n = G.have ? G.have.length : 0, h = Math.round(S.health * 10), car = !!(this.d.o.driving && this.d.o.driving.driving); if (T.s === S.stars && T.h === h && T.g === G.holding && T.n === n && T.car === car) return; T.car = car; T.s = S.stars; T.h = h; T.g = G.holding; T.n = n; T.key = `${S.stars} ${h} ${G.holding || ''} ${n} `;
+  wrist(S) { const u = this.ui; if (!u) return; const T = this.tag || (this.tag = { key: '', top: (g, w) => { g.save(); g.translate(8, 5); strip(g, w - 12, 22, this.show_.S); g.restore(); return 29; }, keys: null }), G = this.d.guns || {}; u.mine = T; const n = G.have ? G.have.length : 0, h = Math.round(S.health * 10), car = !!(this.d.o.driving && this.d.o.driving.driving); if (T.s === S.stars && T.h === h && T.g === G.holding && T.n === n && T.car === car) return; T.car = car; T.s = S.stars; T.h = h; T.g = G.holding; T.n = n; T.key = `${S.stars} ${h} ${G.holding || ''} ${n} `;
     T.keys = G.holding ? [['Right trigger', 'fire'], ...(n > 1 ? [['Right stick up', 'swap guns']] : []), ['B', 'put it away'], ['Left stick', car ? 'drive' : 'walk'], ...(car ? [['A or X', 'get out']] : []), ['Y', 'menu']] : null; }
   update(dt, S) { if (!this.made) { if (!this.asked) { this.asked = true; this.ready(); } return; }      // (it began on a screen, and the headset's gone on since)
     // red
