@@ -354,9 +354,6 @@ export const MOVES = {
     const w = inn(T, 5.4, 0, 0.55, 0.65), l = inn(T, 5.4, 0.08, 0.55, 0.65), a = sm(1.7, 2.2, T), b = 0.05 * Math.sin((T - 0.8) * 9) * hold(T, 0.9, 1.4, 0.2, 0.2), b2 = 0.05 * Math.sin((T - 2.3) * 9) * hold(T, 2.4, 2.9, 0.2, 0.2), sh = hold(T, 3.4, 4.3, 0.3, 0.4), s = Math.sin(T * 14) * sh, sd = c.stick && c.stick.mode === 'hand' ? 'L' : 'R';
     arm(r, sd, 0.42, -0.9 + 0.35 * a, 0.45, 0.2, -0.5 + 0.62 * a + b + b2 + 0.5 * sh, 0.8 - 0.1 * sh, w, l); palm(r, sd, 0, -1 + sh, sh, clamp(l, 0, 1)); wrist(r, sd, -0.35 * (1 - a) - 0.1, 0.32 * s); flat(c, h, sd, 0.05 + 0.08 * sh, 0.2); chestTurn(r, _X, 0.16 * (1 - a) * w - 0.06 * a * w + 0.015 * Math.sin(T * 21) * hold(T, 3.6, 4.4, 0.2, 0.3)); chestTurn(r, _Z, -G[sd] * 0.07 * (1 - a) * w);
     head(c, h, G[sd] * 0.3 * (1 - a) * w, (0.22 * (1 - a) - 0.05 * a) * w, 0.05 * a * w); h.talk = T > 0.5 && T < 3.3 && Math.sin(T * 5.3) > -0.6; }),
-  easeBack: mv(4.2, { who: ['paul'], line: 'back', lineP: 0.35, lineAt: 0.42 }, (c, r, T, h, k) => {      // a hand in the small of his back, and a lean over it
-    const H = r.height, sd = 'L', g = G[sd], w = hold(T, 0.7, 3.2, 0.6, 0.6), ln = hold(T, 1.3, 2.5, 0.55, 0.6), y = H * 0.625, ru = 0.012 * Math.sin(T * 7) * hold(T, 2.6, 3.1, 0.3, 0.2) * k; touch(c, sd, w, 'chest', 'palm').at(g * 0.05 * k, y + ru, back(r, y) - 0.003).al(-g * 0.55, -0.8, 0.1).th(g * 0.75, -0.55, 0.15).po(g * 0.75, 0.2, -0.75); flat(c, h, sd, 0.12, 0.1);
-    chestTurn(r, _X, -0.2 * ln + 0.05 * w); hips(r, 0, 0, 0.03 * k * ln, 0.008 * ln); head(c, h, 0, -0.18 * ln + 0.05 * w, 0.04 * Math.sin(T * 2) * w); h.ooh = ln; }),
 
   // ---- TOMMY ----
   bigStretch: mv(5, { who: ['tommy', 'jimmy'], up: true }, (c, r, T, h, k) => {      // hands together, right up, over one way and the other, then let go and shaken out
@@ -387,7 +384,7 @@ function aimAt(c, h, H) { const L = inFront(c, H, 5, 0.9), t = L.length ? pick(L
 
 // ================= who does which, how often, and with whom =================
 export const MOVES_OF = {      // (a weight each, against the everyday habits')
-  karen: { dustHands: 1.8, dustCheck: 2, survey: 1.5, lint: 1.3, patHair: 0.5, foldArms: 0.7 }, paul: { priceUp: 2, sizeUp: 1.7, hitch: 1.1, thumbUp: 1.3, foldArms: 0.8, easeBack: 0.4 },
+  karen: { dustHands: 1.8, dustCheck: 2, survey: 1.5, lint: 1.3, patHair: 0.5, foldArms: 0.7 }, paul: { priceUp: 2, sizeUp: 1.7, hitch: 1.1, thumbUp: 1.3, foldArms: 0.8 },
   jimmy: { airPad: 2, ceiling: 1.4, floss: 1.2, headCount: 1.5, neckRoll: 1.1, foldArms: 0.4, bigStretch: 0.5, fullUp: 0.4 }, joan: { clasp: 2, patHair: 1.3, conduct: 1.5, blowKiss: 1.1, patArm: 3, offerChoc: 3 },
   sophie: { hairFlick: 1.8, nails: 1.4, shimmy: 1.5, voiceNote: 1.5, whisper: 3.5, blowKiss: 0.6 }, charli: { photo: 2, patDown: 1.4, takeOff: 1.4, lookOut: 1.3, whisper: 3.5, shimmy: 0.6, hairFlick: 0.6 },
   lisa: { whereMichael: 2.2, smoothDress: 1.5, foldArms: 1.3, callTeddy: 1.6, till: 1.2, thumbUp: 0.6, patArm: 1.2, blowKiss: 0.4 }, michael: { whistle: 2.2, watch: 1.4, capTip: 1.5, bigDog: 1.6, fullUp: 0.8 },

@@ -193,7 +193,6 @@ const MORE = {
     price: ['How much?! For a MUG?', 'Three ninety-nine. I could get you four for that.', 'Ah. Still got the sticker on. I\'d have knocked them down.', 'Made in Stoke. That\'s quality, that. Fifty pence, car boot.'],
     measure: ['Yep. That\'d fit in the van.', 'About that. Give or take. Mostly give.', 'I don\'t need a tape measure. I\'ve got these.'],
     wall: ['Hollow. Plasterboard. Thought so.', 'That\'s a stud, that is. You could hang a telly off that.', 'Hear that? You don\'t get walls like that any more.', 'Solid. Lovely. Whoever put that up knew what he was doing.'],
-    back: ['Ooh. That\'ll be the ladders.', 'Thirty years up poles, that is.'],
     chatter: ["Slow down, Joan! You're like a whippet!", "Joan overtook me on the A13 last week. In the Fiesta. Waved as she went past.", "Karen, this jumper was four quid. FOUR. In the sale. Feel the quality.", "I never pay full price. Full price is for people who don't know what they're doing.", 'Joan, have you tried turning it off and on again? ...The telly, Joan, not the oven.',
       "I'm BT, Joan. I know broadband. Your router's in a drawer. It needs air. It needs to BREATHE.", "Thirty-odd years at BT. I've seen every cable in Essex. Some of them twice.", "The BT van's outside if anyone needs a ladder. I'm not supposed to. I'm off.",
       "Charli, two-for-one on suitcases. I've bought you one. And one for me. I'm not going anywhere.", "Buy one get one free, Karen. I've got eleven of them now.", "Max used to bark at the BT van. Every morning. My own van.",
