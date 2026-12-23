@@ -17,7 +17,7 @@ CELL = 64; GR = 0.5; NG = int(CELL / GR) + 1; EDGE = 140; WIDE = 760      # (EDG
 _l = os.path.join(ROOT, 'tools', 'park', 'layers.json'); LAY = {}
 for i, l in enumerate(json.load(open(_l)) if os.path.exists(_l) else json.load(open(os.path.join(HERE, 'layers.json')))): LAY[l['n']] = (i, l['m'])
 LNAMES = list(LAY)      # (and any plain colour, as it's asked for: 'c:rrggbb'; or one of these another shade: 't:tarmac:r:g:b')
-USES = {'sand': 'sand', 'future': 'rough', 'reeds': 'rough', 'road': 'tarmac', 'drive': 'paving', 'cars': 't:tarmac:1.95:1.95:1.88', 'lawn': 'lawn', 'poolside': 'c:4d9f4a', 'terrace': 'c:c0957a', 'rough': 'lawn', 'path': 'slabs', 'wallpath': 'slabs', 'gravel': 'gravel', 'slab': 'slabs', 'bed': 'mud', 'base': 'slabs', 'meadow': 'rough', 'track': 'mud'}
+USES = {'sand': 'sand', 'future': 'rough', 'reeds': 'rough', 'road': 'tarmac', 'drive': 'paving', 'cars': 't:tarmac:2.9:2.85:2.65', 'lawn': 'lawn', 'poolside': 'c:4d9f4a', 'terrace': 'c:c0957a', 'rough': 'lawn', 'path': 'slabs', 'wallpath': 'slabs', 'gravel': 'gravel', 'slab': 'slabs', 'bed': 'mud', 'base': 'slabs', 'meadow': 'rough', 'track': 'mud'}
 TINT = {'future': 0.9, 'reeds': 0.78, 'rough': 0.93, 'cars': 1.0, 'gravel': 1.12, 'slab': 0.95, 'bed': 0.72, 'base': 0.86, 'meadow': 1.0, 'track': 1.05}
 USES.update(lie.LOOK); TINT['reeds'] = 0.92
 rnd = random.Random(7)
@@ -551,6 +551,7 @@ for g in polys(streams):
         if rnd.random() < keep_ and clear(x, z, 0.5) and not entry((x, z)) and not club.KEEP.contains(Point(x, z)): put('pk-willow' if rnd.random() < 0.9 else 'pk-gold', x, z, rnd.uniform(0, 6.28), rnd.uniform(0.85, 1.35) if mid_ else rnd.uniform(0.5, 0.95), rnd.randrange(256), 0.3); tpos.append((x, z)); nw += 1
 say(nw, 'willows along the dike')
 for x, z, s, t_ in ((-133.8, 74.8, 1.7, 90), (-151.9, 72.4, 0.6, 230)): put('pk-gold', x, z, 1.0, s, t_, 0.3); tpos.append((x, z))
+for k_, x, z, r_, s, t_ in getattr(club, 'TREES', ()): put(k_, x, z, r_, s, t_, 0.25 if k_ in ('pk-gold', 'pk-sage') else 0.35); tpos.append((x, z))      # (round the pool and the clubhouse: where they stand in the photos)
 strips = unary_union([p for p in Q['plots'] if not any(p.contains(Point(h['x'], h['z'])) for h in homes)] + [L['reeds']]).difference(streams.buffer(20)); prepare(strips); bx = strips.bounds
 for _ in range(5000):
     x, z = rnd.uniform(bx[0], bx[2]), rnd.uniform(bx[1], bx[3])

@@ -48,7 +48,7 @@ def townhouse(F, x, z, ry, r, row):      # two storeys, seen from a way off: bri
             for y in (0.9, 3.3): pane(a * w, y, 1.9, 1.25, 'c:33424f', 1)
         pane(0, 0.05, 0.95, 2.05, r.choice(('c:22313f', 'c:6b1f22', 'c:e9e7e0', 'c:2d4a38')), 1)
 
-LAYERS = [('drive', 'paving', 1.0, -0.03, 0.25), ('cars', 't:tarmac:1.95:1.95:1.88', 1.0, -0.02, 0.25), ('wallpath', 'slabs', 1.0, -0.02, 0.2), ('road', 'tarmac', 1.0, 0.0, 0.18)]
+LAYERS = [('drive', 'paving', 1.0, -0.03, 0.25), ('cars', 't:tarmac:2.9:2.85:2.65', 1.0, -0.02, 0.25), ('wallpath', 'slabs', 1.0, -0.02, 0.2), ('road', 'tarmac', 1.0, 0.0, 0.18)]
 GREEN = [('rough', LOOK['rough'], 0.93), ('meadow', LOOK['meadow'], 1.0), ('track', 'mud', 1.05), ('future', LOOK['future'], 0.9), ('reeds', LOOK['reeds'], 0.92), ('lawn', LOOK['lawn'], 1.0), ('poolside', 'c:4d9f4a', 1.0), ('terrace', 'c:c0957a', 1.0), ('base', 'slabs', 0.86)]
 def write(path, LF, lay, cells, CELL, page, wallF, WT, WH, fall, built, homes, trees, cars, feet, ALLF, sea, extra, land):
     F = Far(lay); r = random.Random(11); idx = {}; soft = unary_union([LF[k] for k in ('lawn', 'gravel', 'slab', 'bed', 'path') if k in LF]); G = {k: LF[k] for k in LF}; G['lawn'] = soft
