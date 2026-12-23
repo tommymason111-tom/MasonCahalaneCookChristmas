@@ -248,8 +248,11 @@ export class Park {
       if (f !== null) for (const b of this.last.s.boxes) { if (p.y - r >= b.y1 || (b.door && b.door.open > 0.3)) continue; const dx = p.x - b.x, dz = p.z - b.z; if (dx * dx + dz * dz > (b.r + r) ** 2) continue; const lx = dx * b.c - dz * b.s, lz = dx * b.s + dz * b.c, ex = b.w / 2 + r - Math.abs(lx), ez = b.d / 2 + r - Math.abs(lz); if (ex <= 0 || ez <= 0) continue;      // (benches, walls, railings: off their sides, or onto their tops)
         if (p.y > b.y1 - 0.05 && v.y <= 0) { p.y = b.y1 + r; v.y = Math.abs(v.y) * 0.3; v.x *= 0.9; v.z *= 0.9; hit = true; continue; }
         const a = ex < ez, g = Math.sign((a ? lx : lz) || 1), nx = a ? b.c * g : b.s * g, nz = a ? -b.s * g : b.c * g, e = a ? ex : ez, n = v.x * nx + v.z * nz; p.x += nx * e; p.z += nz * e; if (n < 0) { v.x -= nx * n * 1.4; v.z -= nz * n * 1.4; hit = true; } } } return hit; }
+  // things land on the clubhouse's tables and bars too (it goes round room.drawnOn), and there are its chairs to sit on
+  over(on) { let f = null; return (x, z, y, deep) => this.club && this.club.near ? (f || (f = this.club.over(on)))(x, z, y, deep) : on(x, z, y, deep); }
+  seats() { return this.club ? this.club.seats() : []; }
   // how high you're stood: the ground, or the steps from the top of the bank, through the sea wall and down to the sand
-  height(x, z) {
+  height(x, z) { if (this.club && this.club.near && this.club.inside(x, z)) return this.club.top(x, z, 0.1);      // (the clubhouse's floor)
     for (const [sx, sz, nx, nz] of MAP.steps) { const dx = x - sx, dz = z - sz, b = -(dx * nx + dz * nz), a = Math.abs(dx * -nz + dz * nx), S = MAP.stepsize; if (a > S.w + 0.02 || b < -S.top || b > S.top + S.n * S.tread) continue; return Math.max(b < S.top ? S.h : S.h - (S.h / S.n) * (Math.floor((b - S.top) / S.tread) + 1), this.ground(x, z)); }
     return this.ground(x, z); }
   ground(x, z) { const s = this.sq.get(K(Math.floor(x / CELL + 0.5), Math.floor(z / CELL + 0.5))); return s && s.up ? s.high(x, z) : 0; }

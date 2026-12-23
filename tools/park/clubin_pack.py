@@ -26,7 +26,7 @@ def fill(M, L, on):      # (a corner tucked right inside something else comes ou
 def shapes(Z):
     out, blobs, o = {}, [], 0; at = None; lv = {}
     for far in (False, True):
-        h, M = C.heap(far); at = at or C.shelve(h.rects); uv, on = C.settle(M, at); L = fill(M, Z['far' if far else 'near'].astype('f8').copy(), on); lt = np.zeros((len(L), 4), 'u1'); lt[:, :3] = root(L, C.HDR); q = np.clip(np.round(uv[on] * 65535), 0, 65535).astype('u2'); lt[on] = np.stack([q[:, 0] & 255, q[:, 0] >> 8, q[:, 1] & 255, q[:, 1] >> 8], 1); G = {}; g0 = np.where(M['G'] == 'top', 'bar', M['G'])
+        h, M = C.heap(far); at = at or C.shelve(h.rects); uv, on = C.settle(M, at); C.LIT = C.LIT if far else [dict(M, LM=uv)]; L = raised(M, fill(M, Z['far' if far else 'near'].astype('f8').copy(), on)); lt = np.zeros((len(L), 4), 'u1'); lt[:, :3] = root(L, C.HDR); q = np.clip(np.round(uv[on] * 65535), 0, 65535).astype('u2'); lt[on] = np.stack([q[:, 0] & 255, q[:, 0] >> 8, q[:, 1] & 255, q[:, 1] >> 8], 1); G = {}; g0 = np.where(M['G'] == 'top', 'bar', M['G'])
         for g in GROUPS:
             I = M['I'][g0 == g]
             if not len(I): continue
@@ -37,7 +37,7 @@ def shapes(Z):
             for k, b in (('p', pq), ('u', uq), ('k', nq), ('c', c), ('w', w), ('l', lt[ids]), ('i', I.astype('u2'))): b = pad(b.tobytes()); r[k] = o; blobs.append(b); o += len(b)
             G[g] = r
         lv['far' if far else 'near'] = G; print('far' if far else 'near', {g: r['t'] for g, r in G.items()}, 'triangles', sum(r['t'] for r in G.values()))
-        if not far: solids = h.solids
+        if not far: solids = h.solids; C.SEATS = h.seats
     hd = head(lv); return squash(struct.pack('<I', len(hd)) + hd + b''.join(blobs)), solids
 PRESS = '''import sys, numpy as np, astc_encoder as E
 Z = np.load(sys.argv[1]); out = []
@@ -50,8 +50,16 @@ def press(jobs, blobs):
     for j, b in enumerate(blobs):
         blobs[j] = d[at:at + len(b)]; at += len(b)
     assert at == len(d), (at, len(d)); os.remove(f); os.remove(f + '.out')
+def lifted(M, L, y=2.24, x=7.0, k=.5):
+    """the ceiling, its joists and the long beam: the photo's bright enough up there that the gaps between the joists hardly show, so what's in shade is brought up towards what's lit"""
+    from PIL import ImageDraw
+    H, W = L.shape[:2]; m = Image.new('L', (W, H)); d = ImageDraw.Draw(m); I = M['I']; q = I[(M['LM'][I][:, :, 0] >= 0).all(1) & (M['P'][I][:, :, 1] > y - .1).all(1) & (M['P'][I][:, :, 0] > x).all(1)]
+    for t in M['LM'][q] * [W, H]: d.polygon([tuple(p) for p in t], fill=255, outline=255)
+    m = np.asarray(m) > 0; b = L.max(2); ref = np.quantile(b[m], .8); f = np.where(m & (b < ref), (np.maximum(b, .02) / ref) ** (k - 1), 1); print('lifted', int(m.sum()), 'dots of light up to', round(float(ref), 2)); return L * f[..., None]
+def raised(M, L, y=2.24, x=7.0, k=.5):      # (the same for the corners that carry their own)
+    m = (M['P'][:, 1] > y) & (M['P'][:, 0] > x) & (M['LM'][:, 0] < 0); b = L.max(1); ref = np.quantile(b[m], .7); return L * np.where(m & (b < ref), (np.maximum(b, .02) / ref) ** (k - 1), 1)[:, None]
 def pack():
-    Z = np.load(os.path.join(C.WORK, 'clubin_light.npz')); Z = {k: Z[k] for k in Z.files}; w = {**C.MIX, **json.loads(os.environ.get('MIX', '{}'))}; v = sum(Z['v_' + k] * w[k] / (C.MIX[k] if k not in ('sun', 'bounce') else 1) for k in w); Z['lm'] = sum(Z['p_' + k] * w[k] / (C.MIX[k] if k not in ('sun', 'bounce') else 1) for k in w); Z['near'], Z['far'] = v[:int(Z['n'])], v[int(Z['n']):]; files = {}; files['clubin.tex'], solids = shapes(Z)
+    Z = np.load(os.path.join(C.WORK, 'clubin_light.npz')); Z = {k: Z[k] for k in Z.files}; w = {**C.MIX, **json.loads(os.environ.get('MIX', '{}'))}; v = sum(Z['v_' + k] * w[k] / (C.MIX[k] if k not in ('sun', 'bounce') else 1) for k in w); Z['lm'] = sum(Z['p_' + k] * w[k] / (C.MIX[k] if k not in ('sun', 'bounce') else 1) for k in w); Z['near'], Z['far'] = v[:int(Z['n'])], v[int(Z['n']):]; files = {}; files['clubin.tex'], solids = shapes(Z); Z['lm'] = lifted(C.LIT[0], Z['lm'])
     art = np.stack([np.asarray(C.PICS[n].convert('RGB'))[::-1] for n in A.LAYERS]); S = art.shape[1]; lm = root(Z['lm'], C.HDR); env = root(Z['env'], C.ENV); jobs = []
     def enc(a, B, srgb, Q): h, w = a.shape[:2]; jobs.append((np.dstack([a, np.full((h, w), 255, 'u1')]), B, srgb, Q)); return b'\0' * (-(-w // B) * -(-h // B) * 16)
     def stack(imgs, B, srgb, mips, Q=float(os.environ.get('ASTC_Q', 80))):
@@ -70,5 +78,5 @@ def pack():
     H = dict(wear=pics(art, format='WEBP', quality=90, method=6), light=pics([lm], format='WEBP', quality=94, method=6), round=pics(env, format='WEBP', quality=90, method=6)); hd = head(H); files['clubin.pics.web'] = struct.pack('<I', len(hd)) + hd + b''.join(blobs); os.makedirs(C.OUT, exist_ok=True)
     for f, b in files.items(): open(os.path.join(C.OUT, f), 'wb').write(b); print(f, len(b) // 1024, 'KB')
     F = {f: hashlib.sha1(b).hexdigest()[:8] for f, b in files.items()}; eyes = [[round(P.X0 - w, 3), y, round(P.Z0 - u, 3)] for u, y, w in C.EYES]
-    if os.path.exists(C.JS): s = open(C.JS).read(); s = re.sub(r'(/\*<pack>\*/).*?(/\*</pack>\*/)', lambda m: m[1] + 'const FILES = %s, HDR = %s, ENV = %s, EYES = %s,\n  SOLIDS = %s;' % (json.dumps(F), C.HDR, C.ENV, json.dumps(eyes), json.dumps(solids, separators=(',', ':'))) + m[2], s, flags=re.S); open(C.JS, 'w').write(s)
+    if os.path.exists(C.JS): s = open(C.JS).read(); s = re.sub(r'(/\*<pack>\*/).*?(/\*</pack>\*/)', lambda m: m[1] + 'const FILES = %s, HDR = %s, ENV = %s, EYES = %s,\n  SOLIDS = %s,\n  SEATS = %s;' % (json.dumps(F), C.HDR, C.ENV, json.dumps(eyes), json.dumps(solids, separators=(',', ':')), json.dumps(C.SEATS, separators=(',', ':'))) + m[2], s, flags=re.S); open(C.JS, 'w').write(s)
 if __name__ == '__main__': pack()

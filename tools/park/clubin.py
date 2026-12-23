@@ -12,7 +12,7 @@ import clubin_art as A, clubspec as CS
 PICS = A.art()
 import clubin_kit as K, clubin_parts as P
 LM = 1024; HDR, ENV = 12.0, 10.0      # (the light picture's size; how bright its brightest is, and the all-round pictures': kept as square roots)
-MIX = dict(day=1.0, up=1.0, lamps=1.0, bar=1.0, sun=1.0, bounce=.5)      # (how much of each kind of light: each is worked out on its own, so they can be balanced against the photos without doing it all again)
+MIX = dict(day=1.0, up=1.0, lamps=1.0, bar=1.0, sun=.5, bounce=.5)      # (how much of each kind of light: each is worked out on its own, so they can be balanced against the photos without doing it all again)
 EYES = [(1.4, 1.3, .6), (6.0, 1.45, 5.0)]      # (the two places it's seen all round from: over the tables, over the bar: u, y, w)
 
 def heap(far):
@@ -63,10 +63,10 @@ def bake(quick):
     from mathutils import Vector
     def aim(o, d): o.rotation_euler = Vector(d).to_track_quat('-Z', 'Y').to_euler()
     day = (1.0, .975, .945); X = CS.ROOM['x1'] + .16
-    for q in CS.WINDOWS: aim(light('AREA', (X, -q['z'], (q['sill'] + q['head']) / 2), 44 * q['w'] / 1.7, day, shape='RECTANGLE', size=q['w'] - .1, size_y=q['head'] - q['sill'] - .08), (-1, 0, -.12))
+    for q in CS.WINDOWS: aim(light('AREA', (X, -q['z'], (q['sill'] + q['head']) / 2), 44 * q['w'] / 1.7 * (1 if q['z'] < 2 else .62), day, shape='RECTANGLE', size=q['w'] - .1, size_y=q['head'] - q['sill'] - .08), (-1, 0, -.12))
     aim(light('AREA', (CS.DOOR['x'], -CS.DOOR['z'], 1.1), 48, day, shape='RECTANGLE', size=1.8, size_y=2.0), (-1, 0, 0))
     kin[0] = 'up'      # (what the white walls and the floor by the windows throw up at the ceiling)
-    for u, l in ((4.4, 8.4), (-6.4, 13)): o = light('AREA', pf(u, 1.2, .9), 12.5 * l, (1, .97, .93), shape='RECTANGLE', size=3.6, size_y=l); aim(o, (0, 0, 1))
+    for u, l in ((4.4, 8.4), (-6.4, 13)): o = light('AREA', pf(u, 1.2, .9), (12.5 if u > 0 else 6.5) * l, (1, .97, .93), shape='RECTANGLE', size=3.6, size_y=l); aim(o, (0, 0, 1))
     kin[0] = 'sun'
     # the sun: low, in through the front from the far end, in stripes. Where it falls is drawn on the tops of the tables as the photo has it (u, w), and what
     # shades the rest is a card well up its way; the floor's stripes are the same ones, further along
@@ -89,7 +89,7 @@ def bake(quick):
     for k in ('visible_camera', 'visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_shadow'): setattr(gob, k, k == 'visible_shadow')
     for l in [o for o in s.objects if o.type == 'LIGHT']:
         col = bpy.data.collections.new('blocks'); [col.objects.link(o) for o in (objs['flats'], objs['stuff'], *([gob] if l == sun else [objs['shell'], objs['shellv']]))]; l.light_linking.blocker_collection = col
-    o = light('SPOT', pf(1.62, 1.35, -.05), 260, (1, .9, .72), spot_size=math.radians(30), spot_blend=.35, shadow_soft_size=.04); aim(o, (-(1.02 + .05), 1.53 - 1.62, .5 - 1.35))      # (a patch of it past the table's edge, on the nearest cushion)
+    o = light('SPOT', pf(1.62, 1.35, -.05), 2400, (1, .9, .72), spot_size=math.radians(30), spot_blend=.35, shadow_soft_size=.04); aim(o, (-(1.02 + .05), 1.53 - 1.62, .5 - 1.35))      # (a patch of it past the table's edge, on the nearest cushion)
     kin[0] = 'lamps'; warm = (1, .76, .48); pt = lambda u, y, w, e, r=.035, c=warm: light('POINT', pf(u, y, w), e, c, shadow_soft_size=r)
     for u in (2.27, 3.70): pt(u, P.SOFFIT - .31, 3.88, 7)
     for u, w, y, du, dw in ((P.UN, 3.35, 2.12, -1, 0), (P.UN, .4, 2.12, -1, 0), (3.2, P.W3, 2.18, 0, -1), (.75, P.W3, 2.18, 0, -1), (P.U3, 6.28, 2.03, 1, 0), (P.U3, 7.76, 2.03, 1, 0), (-4.2, P.BEAM, 2.0, 0, -1), (-7.4, P.BEAM, 2.0, 0, -1), (-10.6, P.BEAM, 2.0, 0, -1), (P.Z0 - P.ZB, 2.6, 2.0, 1, 0), (P.Z0 - P.ZB, .2, 2.0, 1, 0)): pt(u + du * .175, y - .04, w + dw * .175, 5.5, .04)
@@ -104,7 +104,7 @@ def bake(quick):
     for a, b, e in ((4.43, 5.197, 7), (5.29, 6.083, 7), (6.782, 7.342, 4)): o = light('AREA', pf((a + b) / 2, 2.03, 8.09), e, (.86, .97, 1), shape='RECTANGLE', size=b - a - .1, size_y=.1); aim(o, (-.0, 0, -1)); o.rotation_euler[2] = math.pi / 2
     for a, b in ((4.43, 5.197), (5.29, 6.083), (6.782, 7.342)):
         for y in (1.78, 1.42): o = light('AREA', pf((a + b) / 2, y, 8.12), 1.6, (.86, .97, 1), shape='RECTANGLE', size=b - a - .1, size_y=.06); aim(o, (0, 0, -1)); o.rotation_euler[2] = math.pi / 2
-    for u in (4.55, 5.35, 6.2, 7.1): o = light('AREA', pf(u, 2.24, 8.12), 1.1, (.94, .98, 1), shape='RECTANGLE', size=.3, size_y=.1); aim(o, (0, 0, 1)); o.rotation_euler[2] += math.pi / 2      # (the strip on top of the shelving, on to the ceiling)
+    for u in (4.55, 5.35, 6.2, 7.1): o = light('AREA', pf(u, 2.24, 8.12), 1.1, (.94, .98, 1), shape='RECTANGLE', size=.3, size_y=.1); o.data.energy *= .55; aim(o, (0, 0, 1)); o.rotation_euler[2] += math.pi / 2      # (the strip on top of the shelving, on to the ceiling)
     pt(3.985, 1.32, 7.5, .5, .1, (.3, .55, 1)); pt(-.14, 2.05, 8.15, 2.5, .05, (.9, .95, 1)); pt(-.14, 1.68, 8.15, 2, .05, (.9, .95, 1))
     w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.9, .95, 1, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 0.0
     # ---- the light at each corner: a tiny flat dot there, nudged off its corner and out of whatever it's touching, each with one dot of a picture to itself
@@ -112,7 +112,7 @@ def bake(quick):
         V, N, I = m['P'], m['N'], m['I']; cen = V[I].mean(1); acc = np.zeros_like(V); cnt = np.zeros(len(V))
         for k in range(3): np.add.at(acc, I[:, k], cen); np.add.at(cnt, I[:, k], 1)
         t = acc / np.maximum(1, cnt)[:, None] - V; l = np.linalg.norm(t, axis=1); return V + t / np.maximum(1e-9, l)[:, None] * np.minimum(.014, l * .3)[:, None] + N * .0035, N
-    (p1, n1), (p2, n2) = dots(M), dots(F); D, DN = np.r_[p1, p2], np.r_[n1, n2]; n = len(D); WID = 512; HEI = math.ceil(n / WID); u = np.cross(DN, np.where(np.abs(DN[:, 1:2]) < .9, [[0, 1., 0]], [[1., 0, 0]])); u /= np.linalg.norm(u, axis=1, keepdims=True); v = np.cross(DN, u); tri = np.stack([D + (u * math.cos(a) + v * math.sin(a)) * .0012 for a in (0, 2.0944, 4.18879)], 1).reshape(-1, 3); px = np.stack([np.arange(n) % WID + .5, np.arange(n) // WID + .5], 1); tu = np.stack([px + [[math.cos(a) * 1.2, math.sin(a) * 1.2]] for a in (0, 2.0944, 4.18879)], 1).reshape(-1, 2) / [WID, HEI]
+    (p1, n1), (p2, n2) = dots(M), dots(F); up = np.unique(M['I'][under]); p1[up, 1] = 2 * P.BT - p1[up, 1]; n1[up, 1] *= -1;D, DN = np.r_[p1, p2], np.r_[n1, n2]; n = len(D); WID = 512; HEI = math.ceil(n / WID); u = np.cross(DN, np.where(np.abs(DN[:, 1:2]) < .9, [[0, 1., 0]], [[1., 0, 0]])); u /= np.linalg.norm(u, axis=1, keepdims=True); v = np.cross(DN, u); tri = np.stack([D + (u * math.cos(a) + v * math.sin(a)) * .0012 for a in (0, 2.0944, 4.18879)], 1).reshape(-1, 3); px = np.stack([np.arange(n) % WID + .5, np.arange(n) // WID + .5], 1); tu = np.stack([px + [[math.cos(a) * 1.2, math.sin(a) * 1.2]] for a in (0, 2.0944, 4.18879)], 1).reshape(-1, 2) / [WID, HEI]
     dot = mesh('dots', Vb(tri), np.arange(3 * n).reshape(-1, 3), np.ones((3 * n, 3)) * .5, tu)
     for k in ('visible_camera', 'visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_shadow'): setattr(dot, k, False)
     c.max_bounces = 6; c.diffuse_bounces = 5; c.sample_clamp_indirect = 3; c.caustics_reflective = c.caustics_refractive = False; s.render.bake.use_pass_color = False; s.render.bake.margin = 3
@@ -149,7 +149,7 @@ def bake(quick):
     except Exception: cam.cycles.panorama_type = 'EQUIRECTANGULAR'
     co = bpy.data.objects.new('c', cam); s.collection.objects.link(co); s.camera = co; co.rotation_euler = (math.pi / 2, 0, 0); s.render.resolution_x, s.render.resolution_y = 512, 256; c.samples = 24 if quick else 160; c.use_denoising = True; s.view_settings.view_transform = 'Raw' if 'Raw' in [q.identifier for q in s.view_settings.bl_rna.properties['view_transform'].enum_items] else 'Standard'; s.render.image_settings.file_format = 'OPEN_EXR'; s.render.image_settings.color_depth = '32'
     for i, e in enumerate(EYES):
-        co.location = pf(*e); s.render.filepath = os.path.join(WORK, f'env{i}.exr'); t = time.time(); bpy.ops.render.render(write_still=True); im = bpy.data.images.load(s.render.filepath); a_ = np.empty(512 * 256 * 4, 'f4'); im.colorspace_settings.name = 'Non-Color'; im.pixels.foreach_get(a_); env.append(a_.reshape(256, 512, 4)[..., :3]); print('all round', i, round(time.time() - t, 1), 's', flush=True)
+        g.inputs[1].default_value = (5.5, 16)[i]; co.location = pf(*e); s.render.filepath = os.path.join(WORK, f'env{i}.exr'); t = time.time(); bpy.ops.render.render(write_still=True); im = bpy.data.images.load(s.render.filepath); a_ = np.empty(512 * 256 * 4, 'f4'); im.colorspace_settings.name = 'Non-Color'; im.pixels.foreach_get(a_); env.append(a_.reshape(256, 512, 4)[..., :3]); print('all round', i, round(time.time() - t, 1), 's', flush=True)
     np.savez(F0, env=np.array(env), n=NV, **out); print('light done in', round(time.time() - T0), 's')
 
 if __name__ == '__main__':

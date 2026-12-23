@@ -11,7 +11,7 @@ v3 = lambda *a: np.array(a, 'f8'); nrm = lambda v: v / max(1e-12, np.linalg.norm
 def turn(ry=0, rx=0, rz=0):
     c, s = math.cos(ry), math.sin(ry); Y = np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]]); c, s = math.cos(rx), math.sin(rx); X = np.array([[1, 0, 0], [0, c, -s], [0, s, c]]); c, s = math.cos(rz), math.sin(rz); return Y @ X @ np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
 class Heap:
-    def __init__(s): s.B = []; s.R = [(np.eye(3), np.zeros(3))]; s.far = False; s.group = 'room'; s.rects = []; s.wear('plaster', (255, 255, 255)); s.solids = []; s.tops = []
+    def __init__(s): s.B = []; s.R = [(np.eye(3), np.zeros(3))]; s.far = False; s.group = 'room'; s.rects = []; s.wear('plaster', (255, 255, 255)); s.solids = []; s.seats = []; s.tops = []
     # ---- how what's added next looks: its picture, its colour (as you'd see it), how shiny, what kind; m: how many metres one repeat of the picture covers
     def wear(s, lay, tint=(255, 255, 255), gloss=.0, kind=PLAIN, m=1.0): s.st = (LAY[lay], lin(tint), gloss, kind, m, lay); return s
     def at(s, x=0, y=0, z=0, ry=0, rx=0, rz=0, k=1.0):
@@ -122,6 +122,7 @@ class Heap:
                 if q.is_empty or q.geom_type != 'Polygon' or q.area < 1e-6: continue
                 X = np.array(q.exterior.coords)[:-1]; V = [o + du * x + dv * y for x, y in X]; c = X.mean(0); t = math.atan(slope) if slope else math.pi / 2; ca, sa = math.cos(t), math.sin(t); s.add(V, [n] * len(V), [((x * ca + y * sa) / m + j * .31, (-x * sa + y * ca) / m) for x, y in X], [(0, i, i + 1) for i in range(1, len(V) - 1)])
     def ball(s, r, n=10, m=7, y=0.0, sy=1.0): s.lathe([(max(1e-5, r * math.sin(t)), y - r * sy * math.cos(t)) for t in np.linspace(0, math.pi, m)], n)
+    def seat(s, h, back=0.0): R, t = s.R[-1]; p = R @ v3(0, 0, back) + t; f = R @ v3(0, 0, 1); s.seats.append([round(float(v), 3) for v in (p[0], p[2], math.atan2(f[0], f[2]), h)])      # (somewhere to sit, where it's stood now, facing its own +z: in the building's frame)
     def solid(s, x, z, w, d, y1, ry=0.0, y0=0.0): R, t = s.R[-1]; p = R @ v3(x, 0, z) + t; s.solids.append([round(float(v), 3) for v in (p[0], p[2], w, d, (ry + math.atan2(R[0, 2], R[0, 0])) % math.pi, y1, y0)])      # (something you can't walk through, and things land on: in the building's frame)
 def smooth(pts, n=4):
     p = [np.asarray(q, 'f8') for q in pts]; p = [2 * p[0] - p[1]] + p + [2 * p[-1] - p[-2]]; out = []

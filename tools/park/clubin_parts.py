@@ -9,7 +9,7 @@ import clubspec as CS
 X0, Z0, FLOOR = 11.65, -.76, CS.ROOM['floor']; X1, ZA, ZB = CS.ROOM['x1'], CS.ROOM['z0'], CS.ROOM['z1']
 W3, U3, UN = 8.35, -1.4, Z0 - ZA                         # the wall behind the bar, the wall at its far end (the bingo photo's television), the wall with the big one
 JOIST, CEIL, BEAM, SOFFIT, LOW = 2.55 + FLOOR, 2.70 + FLOOR, 3.70, 2.20, 2.44
-WALL, WHITE, BLUE, BRASS, CHROME, DARK, NAVY, TAN = (243, 236, 226), (248, 246, 242), (58, 162, 220), (178, 142, 84), (196, 198, 200), (92, 52, 24), (46, 68, 122), (255, 146, 76)
+WALL, WHITE, BLUE, BRASS, CHROME, DARK, NAVY, TAN = (243, 236, 226), (248, 246, 242), (58, 162, 220), (178, 142, 84), (196, 198, 200), (112, 66, 24), (44, 66, 122), (255, 146, 76)
 rg = np.random.default_rng(7)
 
 # ---------------------------------------------------------------- furniture
@@ -22,9 +22,9 @@ def chair(h, cushion=True, k=0):
         h.box(-.24, .835, -.3, .24, .9, -.265); h.wear('plaster', (58, 46, 36), .3); h.bar((-.2, .83, -.265), (.2, .47, -.21), .028, .006, (0, 0, 1)); h.bar((.2, .83, -.265), (-.2, .47, -.21), .028, .006, (0, 0, 1))
         if cushion: h.wear('cloth', NAVY, 0, m=.2); h.box(-.19, .46, -.17, .19, .515, .19)
         return
-    for s in (-1, 1): h.tube(smooth([(s * .205, 0, -.265), (s * .2, .24, -.215), (s * .203, .47, -.2), (s * .213, .68, -.225), (s * .222, .865, -.275)], 2), .0165, n)      # (each back leg goes up and is the back's post)
-    a = np.linspace(-1, 1, 9); h.sweep([(q * .25, .868, -.262 - .05 * (1 - q * q)) for q in a], [(x * .5, y) for x, y in rounded(.05, .072, .012, 1)], k=[.8, .97, 1, 1, 1, 1, 1, .97, .8])
-    h.pad(.43, .43, .034, .438, 14, .55); 
+    for s in (-1, 1): h.tube(smooth([(s * .205, 0, -.265), (s * .2, .24, -.215), (s * .203, .47, -.2), (s * .211, .68, -.238), (s * .214, .858, -.293), (s * .2145, .876, -.297)], 2), .0165, n, k=[1] * 9 + [.96, .6])      # (each back leg goes up and is the back's post)
+    a = np.r_[-1, -.985, -.93, np.linspace(-.8, .8, 7), .93, .985, 1]; h.sweep([(q * .25, .868, -.262 - .05 * (1 - q * q)) for q in a], [(x * .5, y) for x, y in rounded(.05, .072, .012, 1)], k=[.45, .72, .95] + [1] * 7 + [.95, .72, .45])
+    h.pad(.43, .43, .034, .438, 14, .55)
     for s in (-1, 1): h.tube([(s * .175, .44, .165), (s * .182, .2, .178), (s * .185, 0, .185)], .0165, n, k=[1, .95, .8])
     h.wear('wood', DARK, .42, m=.5)      # (the bent hoops that brace the legs, front, back and sides)
     for q in range(4):
@@ -47,7 +47,7 @@ def stool(h):
     for q in ((.35, .7, .95, 1) if not far else (1,)): G.append([ring(.7 + (rim(f) - .7) * q, f, 0 if q < 1 else .006) for f in ph])
     G.append([(lambda p: (p[0], p[1] + .005, p[2]))(ring(rim(f), f, .02)) for f in ph])
     for q in ((.95, .7, .35) if not far else (.6,)): G.append([ring(.735 + (rim(f) - .735) * q, f, .036 + .004 * (q < .9)) for f in ph])
-    G.append([(lambda p: (p[0], .747, p[2]))(ring(.74, f, .06)) for f in ph]); G.append([(math.sin(f) * .1, .757, math.cos(f) * .09) for f in ph]); G.append([(0, .76, 0)] * (n + 1)); A = np.array(G); m = A[4 if not far else 4]; arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(m[:, [0, 2]], axis=0), axis=1))]; k = len(G) - 3; h.grid(G, uv=np.dstack([np.where(np.arange(len(G))[:, None] >= k, A[..., 0], arc[None]), np.where(np.arange(len(G))[:, None] >= k, A[..., 2], A[..., 1])]) / .5 + .13 * int(h.R[-1][1][2] * 7)); h.grid([[(p[0] * k, .652, p[2] * k) for p in G[0]] for k in (1, .01)], face=(0, -1, 0))
+    G.append([(lambda p: (p[0], .747, p[2]))(ring(.74, f, .06)) for f in ph]); G.append([(math.sin(f) * .1, .757, math.cos(f) * .09) for f in ph]); G.append([(0, .76, 0)] * (n + 1)); A = np.array(G); m = A[4 if not far else 4]; arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(m[:, [0, 2]], axis=0), axis=1))]; k = len(G) - 3; T = np.dstack([np.where(np.arange(len(G))[:, None] >= k, A[..., 0], arc[None]), np.where(np.arange(len(G))[:, None] >= k, A[..., 2], A[..., 1])]) / .5 + .13 * int(h.R[-1][1][2] * 7); b = 9 if not far else 6; h.grid(G[:b], uv=T[:b]); h.wear('leather', (150, 92, 58), .34, m=.5); h.grid(G[b - 1:], uv=T[b - 1:]); h.wear('leather', TAN, .3, m=.5); h.grid([[(p[0] * k, .652, p[2] * k) for p in G[0]] for k in (1, .01)], face=(0, -1, 0))
     h.wear('plaster', (30, 30, 34), .3)
     for sx in (-1, 1):
         for sz in (-1, 1): a, b = v3(sx * .155, .66, sz * .145), v3(sx * .212, 0, sz * .205); h.wear('plaster', (30, 31, 36), .3); m = a + (b - a) * .86; h.tube([a, m], .0135, 4 if far else 6, k=[1.1, .82], caps=False); h.wear('plaster', (214, 168, 84), .7, METAL); h.tube([m, b], .0112, 4 if far else 6, k=[1, .75])
@@ -56,9 +56,9 @@ def stool(h):
         for i in range(4): h.tube([c[i], c[(i + 1) % 4]], .0072, 6, caps=False)
 def table(h, side=.72):
     """a square bistro table: a mottled olive top, like old metal, let into a dark wooden frame that stands a little proud of it; a black cast-iron foot"""
-    s, e, y, t = side / 2, .017, .75, .044; h.wear('leather', (122, 110, 82), .8, m=1.1)
+    s, e, y, t = side / 2, .017, .75, .044; h.wear('leather', (103, 92, 69), .86, m=1.1)
     h.sheet((-s + e, y - .0006, s - e), (1, 0, 0), (0, 0, -1), side - 2 * e, side - 2 * e, 26 if h.far else 90)
-    h.wear('wood', (86, 56, 36), .62, m=.6)
+    h.wear('wood', (70, 45, 29), .62, m=.6)
     for i in range(4):
         with h.at(ry=i * math.pi / 2): p = [(-t, 0), (-.012, 0), (-.003, .0035), (0, .012), (0, e), (-.0016, e + .005)]; n = [(0, 1), (.25, 1), (.75, .75), (1, .2), (1, 0), (-.3, 1)]; h.add([(x * (s - d), y + a, s - d) for a, d in p for x in (-1, 1)], [(0, b, a) for b, a in n for _ in (0, 1)], [((x * s) / .6, q * .02 + i * .27) for q in range(6) for x in (-1, 1)], [v for q in range(5) for k in [q * 2] for v in ((k, k + 1, k + 3), (k, k + 3, k + 2))])
     h.wear('wood', (60, 46, 34), .1); h.quad((-s, y - t, -s), (s, y - t, -s), (s, y - t, s), (-s, y - t, s), n=(0, -1, 0)); h.wear('plaster', (26, 26, 28), .42)
@@ -69,7 +69,7 @@ def table(h, side=.72):
 def highchair(h):
     """two orange-brown wooden high chairs, one sat in the other"""
     for i in (0, 1):
-        y = i * .19; c = ((214, 104, 40), (226, 124, 56))[i]; h.wear('wood', c, .4, m=.4)
+        y = i * .15; c = ((322, 156, 52), (340, 172, 64))[i]; h.wear('wood', c, .4, m=.4)
         with h.at(0, y, i * .012):
             for sx in (-1, 1):
                 for sz in (-1, 1): h.bar((sx * .245, 0 if not i else .1, sz * .235), (sx * .165, .80, sz * .16), .036, .024, (sx, 0, 0), .003)
@@ -77,7 +77,7 @@ def highchair(h):
                     if i and q < .3: continue
                     k = q / .8; x, z = .245 - .08 * k, .235 - .075 * k; h.bar((sx * x, q, -z), (sx * x, q, z), .016, t, (0, 1, 0), .003); h.bar((-x, q - .02, sx * z), (x, q - .02, sx * z), .016, t, (0, 1, 0), .003)
             h.box(-.18, .5, -.165, .18, .515, .15); 
-            if i: h.wear('wood', (238, 176, 108), .35, m=.4); h.sweep([(0, .6, -.185), (0, .82, -.195), (0, .885, -.197)], [(-.12, -.008), (.12, -.008), (.12, .008), (-.12, .008)], up=(0, 0, 1), k=[1, .9, .55]); h.wear('plaster', (24, 24, 26), .1); h.tube(smooth([(.1, .52, .05), (.16, .47, .15), (.17, .36, .2)], 2), .006, 4)
+            if i: h.wear('wood', (300, 214, 130), .35, m=.4); h.sweep([(0, .6, -.185), (0, .79, -.195), (0, .86, -.197)], [(-.12, -.008), (.12, -.008), (.12, .008), (-.12, .008)], up=(0, 0, 1), k=[1, .9, .55]); h.wear('plaster', (24, 24, 26), .1); h.tube(smooth([(.1, .52, .05), (.16, .47, .15), (.17, .36, .2)], 2), .006, 4)
 def leaf(h, l, w, droop, tint):
     """one leaf from nought, growing along +z, folded a little down its middle"""
     c = [(0, 0, 0), (w * .8, l * .3), (w, l * .55), (w * .6, l * .82), (0, l)]; h.wear('plaster', tint, .4); G = []
@@ -95,7 +95,7 @@ def spider(h):
     for i in range(30 if not h.far else 10):
         a = r.random() * 6.28; l = .16 + r.random() * .16; w = .006; up = .1 + r.random() * .13; h.wear('plaster', [(112, 150, 70), (150, 178, 104), (84, 124, 56)][i % 3], .3); G = [[(math.sin(a) * l * t + s * w * math.cos(a) * (1 - t * .8), .12 + up * math.sin(t * 2.6) * 1.2 - .1 * t * t, math.cos(a) * l * t - s * w * math.sin(a) * (1 - t * .8)) for s in (-1, 1)] for t in (0, .25, .5, .75, 1)]; h.grid(G, both=True)
 def fan(h):
-    h.wear('plaster', (244, 243, 240), .4); s = [(.105 * math.copysign(abs(math.sin(a)) ** .8, math.sin(a)), .14 + .135 * math.cos(a)) for a in np.linspace(0, 2 * math.pi, 17)[:-1]]; h.sweep([(0, 0, -.05), (0, 0, -.035), (0, 0, .035), (0, 0, .05)], [(x, y - .14) for x, y in s], k=[.86, 1, 1, .88]) if 0 else None
+    h.wear('plaster', (244, 243, 240), .4); s = [(.099 * (1 - .13 * math.cos(a)) * math.copysign(abs(math.sin(a)) ** .72, math.sin(a)), .14 + .137 * math.copysign(abs(math.cos(a)) ** (.8 if math.cos(a) > 0 else .5), math.cos(a))) for a in np.linspace(0, 2 * math.pi, 21)[:-1]]; h.sweep([(0, 0, -.05), (0, 0, -.035), (0, 0, .035), (0, 0, .05)], [(x, y - .14) for x, y in s], k=[.86, 1, 1, .88]) if 0 else None
     with h.at(0, .15, 0): h.sweep([(0, 0, -.055), (0, 0, -.04), (0, 0, .04), (0, 0, .055)], [(x, y - .14) for x, y in s], k=[.86, 1, 1, .88])
     h.box(-.09, 0, -.06, .09, .022, .06, .006); l = h.st
     with h.at(0, .07, .0562): h.label('grille', .14, .165)
@@ -118,7 +118,7 @@ def walllamp(h):
     with h.at(0, .035, .175, k=.62): h.lathe([(.171, -.1), (.17, -.095), (.13, -.079), (.085, -.066), (.05, -.05), (.046, -.02), (.03, 0), (.01, .012), (.001, .013)], 16); h.lathe([(.001, -.062), (.085, -.07), (.171, -.1)][::-1], 16); h.wear('plaster', (255, 212, 146), .36, LAMP); h.lathe([(.001, -.2), (.03, -.186), (.048, -.13), (.048, -.07)], 12)
 BOT = dict(clear=(140, 152, 156), green=(28, 104, 46), dark=(20, 22, 22), brown=(66, 32, 14), red=(122, 18, 26), blue=(28, 40, 74), amber=(196, 104, 26), lime=(112, 128, 36), pink=(196, 96, 112), yellow=(220, 180, 60))
 def bottle(h, c, k=1.0, lab=0, fat=1.0, cap=(30, 30, 32)):
-    r = .037 * fat; h.wear('plaster', BOT[c], .75); n = 6 if h.far else 9
+    r = .037 * fat; h.wear('plaster', tuple(q * .84 for q in BOT[c]), .75); n = 6 if h.far else 9
     with h.at(k=k):
         h.lathe([(r * .9, 0), (r, .008), (r, .17), (r * .82, .195), (.0145, .225), (.0135, .272)], n); h.wear('plaster', cap, .3); h.lathe([(.0155, .268), (.0155, .3), (.001, .3)], n)
         if lab is not None and not h.far:
@@ -158,7 +158,7 @@ def room(h):
     # overhead: white boards, white joists front to back, close together
     n = 4 if far else 9; xs = np.linspace(xp, X1, n + 1); step = .4525; js = [Z0 - 3.98 + step * k for k in range(-13, 40)]; js = [z for z in js if ZA + .05 < z < ZB - .05]
     S.wear('plaster', WHITE, .04, m=2.2); zz = [ZA] + [(a + b) / 2 for a, b in zip(js, js[1:])] + [ZB]
-    S.grid([[(x, CEIL, z) for x in xs] for z in (zz if far else sorted(zz + js))], face=(0, -1, 0))
+    S.grid([[(x, CEIL, z) for x in xs] for z in zz], face=(0, -1, 0))
     for z in js:
         for dz in ((-.036, .036)): S.grid([[(x, y, z + dz) for x in xs] for y in (JOIST, CEIL)], face=(0, 0, dz))
         S.grid([[(x, JOIST, z + d) for x in xs] for d in (-.036, .036)], face=(0, -1, 0))
@@ -255,7 +255,7 @@ def bar(h):
     h.box(BL + .05, FLOOR, -5.55, BR - .05, FLOOR + .13, -5.6, .006, 'x'); h.box(BL + .05, y - .06, -5.555, BR - .05, y, -5.6, .005, 'x'); h.box(BL + .04, FLOOR, -5.56, BL + .08, FLOOR + .13, -7.3, .005, 'z')
     for u in np.arange(BL + .05, BR, .9155): h.box(u - .035, FLOOR, -5.552, u + .035, y, -5.6, .005, 'y')
     h.wear('plaster', (34, 34, 38), .2); h.box(BL + .1, FLOOR, -5.94, BR - .08, y, -5.95); h.wear('plaster', (52, 54, 58), .3); h.box(2.62, .62, -5.95, BR - .1, .65, -6.12) if not h.far else None      # (its back, and the shelf the staff keep the glasses on)
-    slab(h, [(BL, E0), (BR, E0), (BR, E1), (BL + .62, E1), (BL + .62, 7.35), (BL, 7.35)], BT, .045, tint=polished, edge=(196, 122, 82), gloss=.96, dots=70, group='top')
+    slab(h, [(BL, E0), (BR, E0), (BR, E1), (BL + .62, E1), (BL + .62, 7.35), (BL, 7.35)], BT, .045, tint=polished, edge=(158, 98, 62), gloss=.88, dots=70, group='top')
     h.solid((BL + BR) / 2, -(5.55 + E1) / 2, BR - BL, E1 - 5.5, BT); h.solid(BL + .31, -6.67, .62, 1.38, BT)
     h.wear('plaster', (226, 188, 122), .84, METAL); n = 8 if h.far else 14; rw = E0 - .054; ry = BT - .044; h.tube([(BL + .02 + i * (BR - BL - .04) / 6, ry, -rw) for i in range(7)], .0245, n)      # (the brass rail along its edge, and its collars)
     for u in np.arange(6.15 - .86 * 4, BR, .86):
@@ -273,7 +273,7 @@ def badge(h, name, r, lit=(255, 255, 255), rim=(170, 150, 120), back=(40, 44, 22
 def fontA(h):
     """the brass T of beer taps in the bingo photo: a stout column, a level bar, big lit badges, tall chrome handles"""
     y = .306; C = 7.15; n = 10 if h.far else 20; h.wear('plaster', (190, 158, 92), .88, METAL)
-    with h.at(C - .92, 0, -5.945): h.lathe([(.032, 0), (.032, y - .06), (.034, y - .055), (.034, y - .045), (.032, y - .04), (.034, y)], n); h.wear('plaster', (22, 22, 24), .3); h.lathe([(.046, 0), (.046, .006), (.036, .014)], n)
+    with h.at(C - .92, 0, -5.945): h.wear('plaster', (330, 300, 236), .84, METAL); h.lathe([(.032, 0), (.032, y - .06), (.034, y - .055), (.034, y - .045), (.032, y - .04), (.034, y)], n); h.wear('plaster', (22, 22, 24), .3); h.lathe([(.046, 0), (.046, .006), (.036, .014)], n)
     with h.at(C - .3, 0, -5.945): h.wear('plaster', (190, 158, 92), .88, METAL); h.lathe([(.032, 0), (.032, y)], n); h.wear('plaster', (22, 22, 24), .3); h.lathe([(.046, 0), (.046, .006), (.036, .014)], n)
     h.wear('plaster', (150, 124, 76), .85, METAL); h.tube([(C - 1.085, y, -5.945), (C - .6, y, -5.945), (C - .06, y, -5.945)], .032, n)
     for i, nm in enumerate(('coors', 'yellow', 'cream', 'cider', 'coors', 'red', 'cream')):
@@ -322,7 +322,7 @@ def mirrored(h):
     with h.at(6.30, BT, -5.97, ry=1.0): h.sweep([(0, .055, -.004), (0, .055, .004)], rounded(.07, .11, .016, 3), up=(0, 1, 0))
 def backbar(h):
     """behind the bar: blue shelving lit from above, bottles, wine racks, the till, the coffee machine, the televisions"""
-    h.group = 'back'; w = 8.0; D = .28; back = -(w + D); BLUE2 = (30, 108, 172); T = 2.16; far = h.far; h.wear('plaster', BLUE2, .3, m=.8)
+    h.group = 'back'; w = 8.0; D = .28; back = -(w + D); BLUE2 = (32, 124, 200); T = 2.16; far = h.far; h.wear('plaster', BLUE2, .3, m=.8)
     posts = [(3.71, 3.93), (4.348, 4.43), (5.197, 5.29), (6.083, 6.243), (6.724, 6.782), (7.342, 7.435)]; CT = 1.035
     for a, b in posts: h.box(a, CT, -w, b, T, back, .004, 'y', seg=1)
     h.box(3.70, T - .11, -w + .02, 7.45, T, back, .005, 'x'); h.box(3.66, T, -w + .045, 7.49, T + .03, back, .006, 'x'); h.box(3.73, CT, back, 7.42, T, back - .02)
@@ -411,7 +411,7 @@ def walls_bits(h):
         with h.at(u, SOFFIT + .012, -3.88): pendant(h)
     if not far:      # little spotlights: in the beam's underside, and one in every third gap between the joists
         for u, w, y in [(3.0, 3.84, SOFFIT + .008), (5.58, 3.82, SOFFIT + .008), (7.62, 3.83, SOFFIT + .008)]:
-            with h.at(u, y, -w): h.wear('plaster', (180, 176, 168), .6, METAL); h.lathe([(.03, -.004), (.043, -.005), (.045, 0)], 16); h.wear('plaster', (255, 232, 196), .8, GLOW); h.lathe([(.0001, -.002), (.03, -.002)][::-1], 14)
+            with h.at(u, y, -w): h.wear('plaster', (180, 176, 168), .6, METAL); h.lathe([(.03, -.004), (.043, -.005), (.045, 0)], 16); h.wear('plaster', (255, 232, 196), .8, GLOW); h.lathe([(.0001, -.003), (.03, -.003)], 14); h.lathe([(.0001, -.003), (.03, -.003)][::-1], 14)
         for i, (u, w) in enumerate([(a, 2.44) for a in (1.55, 2.9, 4.24, 5.90, 7.16, 8.45)] + [(a, .2) for a in (1.0, 3.0, 5.0, 7.0)] + [(-4 - k * 1.8, q) for k in range(5) for q in (2.44, .2)]):
             with h.at(u, JOIST + .03, -w, ry=.6, rx=.35): h.wear('plaster', (240, 238, 234), .3); h.lathe([(.034, 0), (.036, .06), (.02, .075), (.001, .076)], 12); h.wear('plaster', (255, 236, 206), .9, GLOW); h.lathe([(.0001, .004), (.031, .004)][::-1], 12)
         for u, w in ((5.2, 5.9), (6.45, 6.6), (6.7, 6.8), (2.2, 6.4), (.3, 5.2), (.3, 6.6), (-.9, 5.6), (-.9, 7.1)):
@@ -462,7 +462,7 @@ def furniture(h):
     n = [0]
     def sit(u, w, ry, g, cushion=True):
         h.group = g
-        with h.at(u, FLOOR, -w, ry=ry + (((n[0] * 53) % 11) - 5) * .012): chair(h, cushion, n[0])
+        with h.at(u, FLOOR, -w, ry=ry + (((n[0] * 53) % 11) - 5) * .012): chair(h, cushion, n[0]); h.seat(.5)
         n[0] += 1; h.solid(u, -w, .44, .44, .47); h.solid(u - .24 * math.sin(ry), -w - .24 * math.cos(ry), .48 if abs(math.cos(ry)) > .5 else .08, .08 if abs(math.cos(ry)) > .5 else .48, .9)
     def tab(u, w, g):
         h.group = g
@@ -470,14 +470,17 @@ def furniture(h):
         h.solid(u, -w, .72, .72, .75 + FLOOR, y0=.7); h.solid(u, -w, .16, .16, .7)
     E, F = math.pi / 2, -math.pi / 2; pairs = [(1.075, .985, 'north'), (3.22, .95, 'north'), (4.93, 1.0, 'north'), (6.85, 1.0, 'north')]
     for u, w, g in pairs: tab(u, w, g); tab(u, w + .722, g)
-    for u, w, r in ((.67, 1.35, E), (1.52, 1.62, F), (1.585, 1.04, -1.36), (2.66, 1.65, 1.92), (2.745, 1.15, 1.96), (3.46, 1.55, -1.32), (3.5, .98, F), (4.45, 1.68, 1.66), (4.42, 1.05, E), (5.4, 1.9, -1.4), (5.36, 1.08, F), (6.3, 1.75, E), (6.32, 1.05, E), (7.4, 1.75, F), (7.42, 1.05, F), (7.73, 4.76, E), (7.73, 4.28, E)): sit(u, w, r, 'north', w < 4)
-    tab(8.1, 4.55, 'north'); tab(8.1, 5.272, 'north')
+    for u, w, r in ((.67, 1.35, E), (1.52, 1.62, F), (1.585, 1.04, -1.36), (2.66, 1.65, 1.92), (2.745, 1.15, 1.96), (3.46, 1.55, -1.32), (3.5, .98, F), (4.45, 1.68, 1.66), (4.42, 1.05, E), (5.4, 1.9, -1.4), (5.36, 1.08, F), (6.3, 1.75, E), (6.32, 1.05, E), (7.4, 1.75, F), (7.42, 1.05, F)): sit(u, w, r, 'north')
+    with h.at(k=.89):
+        for u, w in ((7.6, 4.82), (7.72, 4.38), (7.6, 5.42)): sit(u / .89, w / .89, E, 'north', False)
+    
+    with h.at(k=.89): tab(8.1 / .89, 5.2 / .89, 'north'); tab(8.1 / .89, 5.9 / .89, 'north')
     for k in range(5):
         u = -4.95 - k * 1.86; tab(u, 1.07, 'south'); tab(u, 1.792, 'south')
         for w in (1.09, 1.74): sit(u - .56 - .04 * (k % 2), w, E, 'south'); sit(u + .57, w + .02 * k, F, 'south')
-    for u, w in ((2.08, 3.71), (2.84, 3.71), (3.60, 3.71), (2.45, 5.03), (3.40, 5.05), (4.16, 5.03), (4.93, 5.06), (5.68, 5.03), (6.42, 5.05)):
+    for u, w in ((2.08, 3.71), (2.84, 3.71), (3.60, 3.71), (2.45, 5.2), (3.42, 4.98), (4.55, 5.17), (5.2, 5.16)):
         h.group = 'bar'
-        with h.at(u, FLOOR, -w, ry=math.pi + .1 * math.sin(u * 7)): stool(h)
+        with h.at(u, FLOOR, -w, ry=math.pi + .1 * math.sin(u * 7)): stool(h); h.seat(.75)
         h.solid(u, -w, .44, .44, .75); h.solid(u, -w + .25, .4, .08, 1.06)
     h.group = 'north'
     with h.at(4.12, FLOOR, -2.98, ry=.32): highchair(h)
