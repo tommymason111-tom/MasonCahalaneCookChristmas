@@ -608,6 +608,11 @@ export class Habits {
     if (d.line && !d.lineAt && Math.random() < (d.lineP ?? 0.5)) sayB(c, d.line);
     return true;
   }
+  // (developer mode: each of their waves, then each of their own moves, one a press. What it was)
+  show(c) {
+    if (c.habit) this.stop(c); if (c.life && this.g.life) this.g.life.release(c); c.life = { k: 'none' }; c.seated = false; c.glide = null; c.path = null; c.state = 'idle'; c.nextMove = 10; c.habitT = 10;
+    const W = ['small', 'big', 'two', 'fingers', 'lift'], L = [...W.map(w => ['wave', w]), ...Object.keys(MOVES_OF[c.id] || {}).filter(k => !HABITS[k].pair).map(k => [k])]; for (let n = 0; n < L.length; n++) { const [k, sub] = L[c.showN = ((c.showN ?? -1) + 1) % L.length]; if (this.start(c, k, sub ? { sub } : {})) return sub ? 'wave (' + sub + ')' : k.replace(/[A-Z]/g, m => ' ' + m.toLowerCase()); }
+    return 'nothing'; }
   stop(c) { const h = c.habit; if (!h) return; c.habit = null; h.d.end && h.d.end(c, h, this); c.headExtra = null; for (const k in c.props) c.props[k].visible = false; c.habitT = rnd(6, 14); }
   // every frame, for each person (from life.js): time to do something?
   tick(c, dt) {

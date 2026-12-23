@@ -86,7 +86,7 @@ export function startDev(XM) {
       return `<div class="dv-note">jump straight there</div><div class="dv-grid">${places().map(([k, n]) => `<button class="dv-act" data-place="${k}">${n}</button>`).join('')}</div>`; },
     family() {
       return `<h5>WHO</h5><div class="dv-row">${cast.map(c => `<button class="dv-chip${c.id === who ? ' on' : ''}" data-who="${c.id}">${(FAMILY[c.id] && FAMILY[c.id].emoji) || '🙂'} ${c.name}</button>`).join('')}</div>
-        <h5>DO</h5><div class="dv-grid"><button class="dv-act" data-fam="bring">🧲 Bring them here</button><button class="dv-act" data-fam="talk">💬 Say a line</button><button class="dv-act" data-fam="fling">🚀 Fling them</button><button class="dv-act" data-fam="lineup">👪 Line everyone up</button><button class="dv-act" data-fam="bird">🕊️ Paul and Michael's handshake</button></div>`; },
+        <h5>DO</h5><div class="dv-grid"><button class="dv-act" data-fam="bring">🧲 Bring them here</button><button class="dv-act" data-fam="talk">💬 Say a line</button><button class="dv-act" data-fam="fling">🚀 Fling them</button><button class="dv-act" data-fam="lineup">👪 Line everyone up</button><button class="dv-act" data-fam="bird">🕊️ Paul and Michael's handshake</button><button class="dv-act" data-fam="move">🎭 Their next move</button></div>`; },
     asks() {
       return `<div class="dv-note">press one and they ask you for a hand, right now. Again: it starts over</div><div class="dv-grid">${TASKS.map(k => { const id = whose(k), me = id === game.me; return `<button class="dv-act" data-ask="${k}"${me ? ' disabled style="opacity:0.4"' : ''}>${me ? '🙂 ' + FAMILY[id].name + ': that\'s you' : ASKS[k] || k}</button>`; }).join('')}</div>`; },
     food() {
@@ -133,6 +133,7 @@ export function startDev(XM) {
         const f = front(2.2); say(L.bird.show(f.x, f.z, Math.atan2(-player.fwd.z, player.fwd.x)) ? '🕊️ Off it goes' : 'No room for it here. Try somewhere clearer'); return; }      // (brought in front of you, side on)
       if (!c) return;
       if (d.fam === 'bring') { const f = front(); c.rag.placeAt(f.x, f.z, f.yaw); say('🧲 ' + c.name); }
+      if (d.fam === 'move') { const f = front(2.2); c.rag.placeAt(f.x, f.z, f.yaw); say('🎭 ' + c.name + ': ' + (game.life ? game.life.habits.show(c) : 'nothing') + '. Again for the next one'); }
       if (d.fam === 'talk') { const banks = Object.keys(c.banks || {}); const bank = banks[Math.floor(Math.random() * banks.length)]; if (bank) c.say(bank, 5); }
       if (d.fam === 'fling') { c.knockOut('launched'); const f = player.fwd; for (const pt of c.rag.list) pt.body.velocity.set(f.x * 9, 6, f.z * 9); sfx('punch', c.pos, 1); }
       return; }

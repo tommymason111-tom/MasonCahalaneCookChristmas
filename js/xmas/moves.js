@@ -88,6 +88,7 @@ function partAt(r, part, P, Q) {
 // (Rag.animate, right after the legs: both hands, the one being leant on first)
 function late(c, dt) {
   const r = c.rag, M = c.mv; if (r.mode !== 'anim' || c.down) { r.armLate = null; M.L.w = M.R.w = 0; return; } let live = false;
+  if (c.t - (M.t ?? c.t) > 0.3) M.L.w = M.R.w = 0; M.t = c.t;      // (been knocked flat since: nothing to let go of on the way up)
   for (let i = 0; i < 2; i++) { const sd = i ? (M.first === 'L' ? 'R' : 'L') : M.first, S = M[sd], T = S.T; if (r.frameNo - S.f > 1) { S.k = Math.max(0, S.k - dt * 2.6); if (!S.k) S.w = 0; } else S.k = 1;      // (called away half way through: let go of over a third of a second)
     if (S.w <= 0.0005) { T.near = false; if (r.frameNo - S.f <= 1) live = true; continue; } live = true; T.w = S.k < 1 ? S.w * S.k * S.k * (3 - 2 * S.k) : S.w;
     if (S.part) { const o = partAt(r, S.part, _P0, _Q0); T.at.copy(S.at0).sub(o).applyQuaternion(_Q0).add(_P0); T.along.copy(S.al0).applyQuaternion(_Q0); T.thumb.copy(S.th0).applyQuaternion(_Q0); T.pole.copy(S.po0).applyQuaternion(_Q0); }
