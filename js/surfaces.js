@@ -12,6 +12,7 @@
 //   sharpen(renderer)                     phones and headsets: the full-size pictures, once they're here
 import * as THREE from 'three';
 import { canAstc } from './famtex.js';
+import { unzip } from './sharper.js';
 import { PHONE } from './quality.js';
 import { careful } from './xmas/blackbox.js';
 import { vcLambert } from './geo.js';
@@ -80,7 +81,7 @@ function dress(m, L, stripe) { const name = L.name, h = HOW[name] || { sort: 'ma
 const at = (f) => BASE + f + (PACKS[f] ? '?v=' + PACKS[f] : '');
 const get = async (u) => { let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 500 * (i + 1))); } } throw err; };
 const list = (buf) => { const n = new DataView(buf).getUint32(0, true); return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; };
-const unpack = async (blob) => list(await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+const unpack = async (blob, big = false) => list(await (big ? unzip(blob) : new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()));
 const setUp = (t, srgb) => { t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 8; t.userData.keep = true; t.needsUpdate = true; return t; };
 const levels = (F, name, k) => { const q = F.list[name] && F.list[name][k]; return q && q.l ? q.l.map(([width, height, o, l]) => ({ width, height, data: new Uint8Array(F.buf, F.at + o, l) })) : []; };
 function open(name) {
@@ -99,7 +100,7 @@ export function start(place) { if (OFF) return; try { for (const n of names(plac
 const drop = (S) => { for (const [, , t] of S.pics) t.dispose(); for (const [n, r] of T) if (r.set === S) T.delete(n); SETS.delete(S.name); };
 export async function load(place) { if (OFF) return; const want = names(place); for (const [n, S] of SETS) if (!want.includes(n)) drop(S); LOOKS.clear(); await Promise.all(want.map(n => open(n).in.catch(() => {}))); }
 export function forget() { for (const S of [...SETS.values()]) drop(S); LOOKS.clear(); }
-export async function sharpen(renderer, { after = null, pace = null } = {}) { if (PHONE && after) await after; for (const S of [...SETS.values()]) { if (!S.hi || S.sharp) continue; S.sharp = true; try { let F = await unpack(await (S.hi === 'later' ? get(at(S.name + '.hi.tex')) : S.hi)); S.hi = null;
+export async function sharpen(renderer, { after = null, pace = null } = {}) { if (PHONE && after) await after; for (const S of [...SETS.values()]) { if (!S.hi || S.sharp) continue; S.sharp = true; try { let F = await unpack(await (S.hi === 'later' ? get(at(S.name + '.hi.tex')) : S.hi), true); S.hi = null;
   for (const [n, k, t] of S.pics) { if (SETS.get(S.name) !== S) break; const hi = levels(F, n, k); if (!hi.length) continue; if (pace) await pace(); t.dispose(); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = hi.concat(levels(S.lo, n, k)); t.needsUpdate = true; renderer.initTexture(t); t.mipmaps = []; } S.lo = F = null; } catch (e) { console.warn('surfaces', S.name, e); } } }
 
 // ---------------------------------------------------------------- wearing them
