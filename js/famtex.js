@@ -56,7 +56,7 @@ function hiFor(S) { const start = queue || (queue = Promise.resolve().then(async
 
 export async function openSet(url, loadShape) {
   const S = { id: idOf(url), url }, base = astcOf(url) + S.id;
-  const lo = get(base + '.lo.tex'), shape = loadShape(base + '.glb'); small.push(lo, shape); shape.catch(() => {}); lo.catch(() => {});
+  const lo = get(base + '.lo.tex'), shape = loadShape(base + '.glb'); small.push(lo, shape); S.got = [lo, shape]; shape.catch(() => {}); lo.catch(() => {});
   S.hi = careful() ? Promise.reject(new Error('careful')) : hiFor(S); S.hi.catch(() => {});      // (the game's closed by itself twice lately: blackbox.js. Everyone at 1024 then: it runs)
   const F = await unpack(await lo), g = await shape;
   S.lo = F; S.map = texture(F, 'map'); S.nrm = texture(F, 'nrm'); S.pic = new Blob([F.at(...F.list.pic)], { type: 'image/webp' });
@@ -85,7 +85,7 @@ async function sharpen(S, renderer) {
 export async function settle(url, renderer) { const S = SETS.get(url); if (!S || S.full) return; if (S.hiIn) await sharpen(S, renderer); }
 let going = null;
 // (the graphics chip was taken away and given back: what was sent straight to it is gone, so everyone's read again)
-export const forgetOne = (url) => { const S = SETS.get(url); if (S) for (const t of [S.map, S.nrm]) if (t) t.dispose(); SETS.delete(url); };      // (the dream: its people's, when it's put away)
+export const forgetOne = (url) => { const S = SETS.get(url); if (S) for (const t of [S.map, S.nrm]) if (t) t.dispose(); if (S && S.got) for (const p of S.got) { const i = small.indexOf(p); if (i >= 0) small.splice(i, 1); } SETS.delete(url); };      // (the dream: its people's, when it's put away: out of the queue as well, or their files are never let go of)
 export function forget() { for (const S of SETS.values()) for (const t of [S.map, S.nrm]) if (t) t.dispose(); SETS.clear(); going = queue = null; small.length = 0; }
 export function sharpenAll(renderer, urls, pace, load) {
   return (going = (going || Promise.resolve()).then(async () => { for (const u of urls) { try { await load(u); } catch (e) { continue; } const S = SETS.get(u); if (!S) continue; try { await S.hi; } catch (e) { continue; } if (S.full) continue; if (pace) await pace(); await sharpen(S, renderer); } }));
