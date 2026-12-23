@@ -57,11 +57,11 @@ def gravel():
 def tarmac():
     d, i, p = cells(120000); e = d[..., 1] - d[..., 0]; t = each(i[..., 0], 0, 1); up = sm(0, 3.5, e) * (.4 + .6 * t); c = ramp(t, [(0, '35363a'), (.6, '4a4b4f'), (.9, '66666a'), (1, '8f8c86')]) * (.62 + .38 * sm(0, 3, e))[..., None]; c = mix(c, col('303135'), .35 + .12 * np.clip(noise(3, 40, 1), -1, 1)); return level(np.clip(c * 1.02, 0, 1)), blur(up, .8) * .0035, .2 + .18 * up
 def paving():      # (herringbone: 200 x 100 blocks, greys and buffs)
-    w = S / 24; X, Y = np.floor(xx / w).astype(int), np.floor(yy / w).astype(int); k = (X - Y) % 4; lx, ly = xx / w - X, yy / w - Y; gap, rnd = 5.0, 7.0
-    ox = np.where(k == 1, X - 1, X) % 24; oy = np.where(k == 3, Y - 1, Y) % 24; i = oy * 24 + ox + 576 * (k > 1); u = np.where(k == 1, lx + 1, lx); v = np.where(k == 3, ly + 1, ly)      # (which block, and where in it)
+    w = S / 24; X, Y = np.floor(xx / w).astype(int), np.floor(yy / w).astype(int); k = (X - Y) % 4; lx, ly = xx / w - X, yy / w - Y; gap, rnd = 4.0, 6.0
+    ox = np.where(k == 1, X - 1, X) % 24; oy = np.where(k == 2, Y - 1, Y) % 24; i = oy * 24 + ox + 576 * (k > 1); u = np.where(k == 1, lx + 1, lx); v = np.where(k == 2, ly + 1, ly)      # (which block, and where in it)
     W_, H_ = np.where(k < 2, 2, 1) * w, np.where(k < 2, 1, 2) * w; dx = np.minimum(u * w, W_ - u * w) - gap / 2; dy = np.minimum(v * w, H_ - v * w) - gap / 2; d = np.where((dx > rnd) | (dy > rnd), np.minimum(dx, dy), rnd - np.hypot(np.maximum(rnd - dx, 0), np.maximum(rnd - dy, 0))).astype('f4')
     pal = np.array([col(c) for c in ('a39c92', '958f87', 'b0a698', '8a8681', 'a89a86', '9b9690', 'b3ab9f', '87817a')]); c = pal[R.integers(0, len(pal), 1152)][i] * each(i, .9, 1.08)[..., None]; bl = noise(4, 50, .9); c = mix(c, col('7f776c'), np.clip(bl * .16 + .06, 0, .4)); c = c * (1 + .06 * noise(150, 1024, .2))[..., None]
-    pit = sm(1.9, 2.7, noise(120, 700, .3)); c = mix(c, c * .72, pit * .6); c = mix(c, col('5d564c'), sm(2.5, -2, d) * .85); h = sm(-2, 9, d) * .005 + each(i, 0, .0006) - pit * .0004 + noise(200, 900, .3) * .0002; return level(cavity(c, h, 9, .06)), h, .06 * sm(0, 6, d)
+    pit = sm(1.9, 2.7, noise(120, 700, .3)); c = mix(c, c * .72, pit * .6); c = mix(c, col('d9d3c8'), sm(1.7, 2.6, noise(260, 900, .1)) * .5); c = mix(c, col('5d564c'), sm(2.5, -2, d) * .85); h = sm(-2, 9, d) * .0036 + each(i, 0, .0006) - pit * .0004 + noise(200, 900, .3) * .0002; return level(cavity(c, h, 9, .06)), h, .06 * sm(0, 6, d)
 def slabs():
     w = S / 4; d, i, lx, ly = bricks(w, w, 0, 11, .4, 5); riv = noise(3, 60, 1.4); hh = sm(-2, 10, d) * .008 + riv * .0009 * sm(0, 14, d) + noise(200, 900, .3) * .0002; c = ramp(.5 + .16 * noise(4, 200, .9), [(0, '9c9384'), (.5, 'b9ae9b'), (1, 'd0c7b6')]) * each(i, .93, 1.06)[..., None] * (1 + .04 * noise(200, 1024, .1))[..., None]; c = mix(c, col('6f685b'), sm(2, -2, d) * .85); return level(cavity(c, hh, 9, .07)), hh, .1 * sm(0, 6, d)
 def kerb():

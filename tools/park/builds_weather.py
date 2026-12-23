@@ -54,7 +54,7 @@ def painted(pale=None, k=1.0, runs=()):      # (paint on render: faded in patche
         return mix_(c, mix_(MUD, MOSS, vn(a.u * .8, 0, 3)), k * math.exp(-h / .22) * (.25 + .55 * vn(a.u * 1.6, 0, 9))) if a.y0 < 1 else mix_(c, mul_(c, .55), k * .6 * math.exp(-h / .16))
     return fn
 def boards(a, c):      # (stained timber: silvering where the weather gets at it, darker under the eaves and at the foot)
-    w = fb(a.u * .8, a.y * 1.7, 41); c = mul_(c, .74 + .6 * w); g = sum(c) / 3; c = mix_(c, (g * 1.35, g * 1.3, g * 1.25), .4 * step_(.5, .85, fb(a.u * .4, a.y * 3, 47))); return mul_(c, 1 - .35 * math.exp(-(a.y - a.y0) / .18)) if a.y0 < .5 else c
+    w = fb(a.u * .8, a.y * 1.7, 41); c = mul_(c, .62 + .56 * w); g = sum(c) / 3; c = mix_(c, (g * 1.35, g * 1.3, g * 1.25), .4 * step_(.5, .85, fb(a.u * .4, a.y * 3, 47))); return mul_(c, 1 - .35 * math.exp(-(a.y - a.y0) / .18)) if a.y0 < .5 else c
 def slates(a, c):      # (lichen in pale rounds, streaks down the slope, a green edge by the gutter)
     f = fb(a.u * .55, a.y * .9, 53); s = vn(a.u * 2.2, a.y * .15, 59); c = mul_(c, .72 + .42 * f + .24 * s); c = mix_(c, mul_(c, (1.55, 1.5, 1.2)), .6 * step_(.56, .78, fb(a.u * 1.1 + 5, a.y * 1.4, 61))); return mix_(c, mul_(c, (.62, .78, .5)), .5 * math.exp(-(a.y - a.y0) / .3))
 def bricks(a, c):      # (damp and green at the foot, white salts, soot under the coping)
@@ -69,7 +69,7 @@ def matting(way, wet, edge, x0):      # (artificial grass: rolls two metres wide
         k = math.floor((a.x - x0) / 2 + .25); c = mul_(c, (.96 if k % 2 else 1.04) * (.94 + .12 * _h(k, 0, 91)) * (.8 + .4 * fb(a.x * .27, a.z * .27, 93)) * (.93 + .14 * vn(a.x * 1.7, a.z * .5, 95))); w = way(a.x, a.z) * (.5 + .5 * vn(a.x * .9, a.z * .9, 97)); c = mix_(c, mul_(c, (1.6, 1.12, 1.45)), .7 * w); q = _Pt(a.x, a.z)
         c = mix_(c, mul_(c, .62), .8 * math.exp(-wet.distance(q) / .45) * step_(.35, .7, vn(a.x * .8, a.z * .8, 99))); return mix_(c, mul_(c, (.8, .6, .5)), .7 * math.exp(-edge.distance(q) / .35) * (.35 + .65 * vn(a.x * .9, a.z * .9, 101)))
     return fn
-def stones(a, c): return mul_(c, (.8 + .3 * fb(a.x * .9, a.z * .9, 103)) * (1 - .3 * step_(.6, .8, vn(a.x * .55, a.z * .55, 105))))
+def stones(a, c): return mul_(c, (.88 + .24 * fb(a.x * .9, a.z * .9, 103)) * (1 - .3 * step_(.6, .8, vn(a.x * .55, a.z * .55, 105))))
 def afar(a, c):      # (the pool from far off: bars of light across it, deeper blue at the far side and the deep end)
     b = step_(.55, .85, vn(a.z * .62 + a.x * .05 + 3, 0, 107)) * (.55 + .45 * vn(a.x * .3, a.z * .5, 109)); c = mul_(c, .86 + .28 * fb(a.x * .35, a.z * .35, 111)); return mix_(c, (1.5, 2.6, 2.9), .55 * b)
 def flakes(F, u0, u1, y0, y1, n, seed, inside=lin('b3ab9d')):      # (paint come away: the bare render showing, a shadow along its top edge)
