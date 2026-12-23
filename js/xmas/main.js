@@ -535,7 +535,7 @@ function reachable(a, b) { if (!lineBlocked(a, b)) return true; for (const o of 
 // ...and nothing you can SEE in the way either (the side of a fridge, a shelf, a wall), from your eye (or hand) to it. The house's
 // own still shapes, sorted into boxes a little at a time once you're in (solid.js); its doors are asked where they are now, above
 const isProp = (o) => o.isSkinnedMesh || o === player.rig || !!(o.userData && (o.userData.loose || o.userData.item || o.userData.live)) || /^windy|^door-batch$|^loose-batch$|^mover-batch$/.test(o.name) || DOORS.has(o) || (o.parent === scene && items.items.some(i => i.obj === o));
-const _md = new THREE.Vector3(), DOORS = new Set((room.doors || []).map(d => d.group)), solid = new Solid(scene, isProp);
+const _md = new THREE.Vector3(), DOORS = new Set((room.doors || []).map(d => d.group)), solid = game.solid = new Solid(scene, isProp);
 // THE FLOOR YOU SEE (floortop.js): what everybody stands, lies and drops things on. (room.floorAt is the boards under it: a centimetre or two lower)
 const floor = floorTop(room, solid); room.floorTop = floor.top; room.floorUnder = floor.under; { const on = room.park ? room.park.over(floor.on) : floor.on; room.drawnOn = driving ? driving.over(on) : on; } room.floorSeen = false; FLOOR.at = floor.top; FLOOR.up = 0.003; crumbs.floor = floor.under;
 const seenBlocked = (a, b) => { const d = a.distanceTo(b); return d >= 0.12 && solid.hits(a, b, d - 0.1); };

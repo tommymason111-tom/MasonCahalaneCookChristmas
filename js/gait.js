@@ -141,7 +141,7 @@ export class Gait {
     this.thud = 0; this.thudV = 0; this.meas = 0; this.mvT = 0; this.lean = 0; this.bank = 0; this.dropS = 0;
     this.feet = [makeFoot(1), makeFoot(-1)];
     this.wq = [new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion()];
-    this.written = false; this.curlF = -1;
+    this.written = false; this.curlF = -1; this.footUp = [0, 0]; this.fUp = [0, 0]; this.footF = -9;      // (a foot tapping, up on their toes, back on their heels: a move's say (xmas/moves.js), radians, heels up +, toes up -)
     this.gk = undefined; this.geom();
   }
   // the leg's measurements, from the body's bind pose (and its feet, once the model's loaded)
@@ -282,7 +282,7 @@ export class Gait {
       // NEAR FALLS: every so often (walking or stood) a big stumble: the body pitches over to one side, the arms windmill,
       // a staggered catch-step or two, and he's back. He never goes over on his own
       this.nfT = (this.nfT ?? 8 + Math.random() * 10) - dt;
-      const holding = c.habit && (c.habit.prop || c.habit.d.prop || c.habit.d.prop2 || c.habit.d.hand);      // (never with something in his hand: a cuppa, a chocolate. It waits till he's put it down)
+      const holding = c.habit && (c.habit.prop || c.habit.d.prop || c.habit.d.prop2 || c.habit.d.hand || c.habit.d.mv);      // (never with something in his hand: a cuppa, a chocolate. It waits till he's put it down. Nor half way through a wave, or a look at his watch: they'd be cut off short)
       if (this.nfT <= 0 && holding) this.nfT = 2 + Math.random() * 4;      // (and not the moment it's down either)
       if (this.nfT <= 0 && !this.nf && !holding && r.mode === 'anim' && !c.seated && !c.down && c.state !== 'act') { this.nfT = 12 + Math.random() * 16; this.nf = 1e-3; this.nfSide = Math.random() < 0.5 ? -1 : 1; this.lurchV = (this.lurchV || 0) + this.nfSide * 13 * Math.min(1, wob); c.onNearFall && c.onNearFall(); }
       if (this.nf > 0) { this.nf += dt; if (this.nf >= 1.6 || c.seated || c.down || r.mode !== 'anim') this.nf = 0;
@@ -307,6 +307,7 @@ export class Gait {
     this.f = f;
     if (this.need) this.ph = frac(this.ph + f * dt);
     this.idleW += ((vb < 0.07 && !anySwing ? 1 : 0) - this.idleW) * (dt > 0 ? 1 - Math.exp(-dt / 0.2) : 0);
+    { const on = r.frameNo - this.footF <= 2 ? 1 - clamp(c.dress || 0, 0, 1) : 0, kf = dt > 0 ? 1 - Math.exp(-dt * 24) : 0; for (let i = 0; i < 2; i++) { const v = this.fUp[i] + (this.footUp[i] * on - this.fUp[i]) * kf; this.fUp[i] = Math.abs(v) < 1e-4 ? 0 : v; } }
     // leaning into a speed-up, back out of a slow-down; banking into a turn (v·ω/g)
     this.accL += (clamp(Math.atan(this.acc / 9.81) * 0.7, -0.2, 0.3) - this.accL) * (dt > 0 ? 1 - Math.exp(-dt / 0.15) : 0);
     this.bank = clamp(vb * this.yawRate / 9.81 * 0.8, -0.32, 0.32) * this.moveW;
@@ -534,6 +535,7 @@ export class Gait {
       if (ft.stance) {
         const u = clamp(ft.ph / Math.max(0.05, this.duty), 0, 1);
         let pitch = ev3(ST_PITCH, u, this.run, this.spr) * (1 - this.idleW) * Math.min(1, this.moveW * 2 + 0.3) * (1 - 0.6 * clamp(this.c.heels || 0, 0, 1)) * (1 - clamp(this.c.dress || 0, 0, 1));      // (in heels: the foot rolls much less, heel to toe; in a long dress, not at all)
+        if (this.fUp[i]) pitch += this.fUp[i] * this.idleW;
         if (!leg.foot) pitch = clamp(ft.rigid, -0.5, 0.6);        // (no ankle in this body: the whole foot rolls as the shin tips)
         this.rocker(ft, leg, ft.px, ft.py, ft.pz, ft.pyaw, pitch, _rk);
         // (THE HEEL COMES UP when the leg behind runs out: as far as it takes for it to reach, so the hips ride on over the ball of the foot and aren't pulled down to it)

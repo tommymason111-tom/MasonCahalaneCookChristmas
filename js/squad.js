@@ -681,7 +681,7 @@ export class SquadMember extends Character {
   capArms() {
     const r = this.rag;
     for (const sd of ['L', 'R']) { const n = 'uArm' + sd, d = _cv.copy(r.parts[n].def.dir).applyQuaternion(r.pose[n]); if (d.y <= -0.1) continue;
-      if (this.habit && this.habit.kind === 'point' && d.y < 0.3) continue;      // (a point is held about level, which they can do: capped, it went up by the face)
+      if (this.habit && ((this.habit.kind === 'point' && d.y < 0.3) || this.habit.d.up || this.habit.d.mv)) continue;      // (a point is held about level, which they can do: capped, it went up by the face)
       // (the forearm's share eased in as it comes up, not switched on at a line: that popped the hand)
       const g = sd === 'L' ? 1 : -1, k = Math.min(1, (d.y + 0.1) / 0.25), ln = 'lArm' + sd, fy = _cv2.copy(r.parts[ln].def.dir).applyQuaternion(r.pose[ln]).y, up = Math.min(1, Math.max(0, (fy + 0.35) / 0.3)), ku = k * up * up * (3 - 2 * up);
       _cq.copy(r.pose[n]); r.aim(n, g * 0.22, -0.9, 0.38); r.pose[n].copy(_cq.slerp(r.pose[n], k));

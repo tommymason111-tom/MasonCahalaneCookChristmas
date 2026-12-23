@@ -3,7 +3,7 @@
 // body puts it this frame, the hand goes where it's told, turned how it's told, and the elbow bends whichever way's left. It's the very last thing done
 // to the pose before the body moves (Rag.animate, after the legs: `r.armLate`), after the springs and the breathing, or they'd pull it off again.
 //   handTo(c, 'R', T)   T: { at, on, along, thumb, pole, w }   at: where (world). on: which bit of the hand goes there ('web': between the thumb and the
-//                       finger, 'palm': the flat of it, 'tips': the fingertips). along: which way the fingers point; thumb: which way the thumb side
+//                       finger, 'palm': the flat of it, 'tips': the fingertips, 'knuckles': the front of a fist). along: which way the fingers point; thumb: which way the thumb side
 //                       faces (world directions; roughly square to each other). pole: which way the elbow points (world). w: 0 their own pose .. 1 all there }
 //                       returns how far short it fell, in metres (0: it's there)
 import * as THREE from 'three';
@@ -15,6 +15,7 @@ const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
 function spotOf(r, n, on) {
   const K = r._handSpots || (r._handSpots = {}), k = n + on; if (K[k]) return K[k]; const ax = r.handAxes[n], kH = r.height / 1.68, o = v3();
   if (on === 'web') { if (ax.thumb && ax.f && ax.f.index) o.copy(ax.thumb.c).lerp(ax.f.index.k, 0.55).addScaledVector(ax.width, 0.012 * kH); else o.copy(ax.wrist).lerp(ax.knuckle, 0.7).addScaledVector(ax.width, 0.035 * kH); }
+  else if (on === 'knuckles') o.copy(ax.knuckle).addScaledVector(ax.along, 0.034 * kH).addScaledVector(ax.palm, -0.004 * kH);      // (a fist's flat front)
   else if (on === 'tips') o.copy(ax.knuckle).addScaledVector(ax.along, 0.08 * kH);
   else o.copy(ax.wrist).lerp(ax.knuckle, 0.75).addScaledVector(ax.palm, 0.018 * kH);
   return (K[k] = o); }
