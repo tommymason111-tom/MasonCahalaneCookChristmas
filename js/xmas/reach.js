@@ -2,7 +2,7 @@
 // at or touching: something to eat or drink, a loose thing about the house, or the handle of a door, drawer or cupboard. That
 // thing's lit up, and pressing the trigger (or the grip) takes exactly that: what's lit is what you get, never something
 // else that happened to be nearer your hand.
-//   food and loose things: a ring round it and a line to it
+//   food and loose things: a ring round it and a line to it. Teddy, the same, with a door's green glow: a press gets his attention (teddyfetch.js)
 //   a handle: tinted a soft green, with just a hint of light round it. Your hand's drawn to it a little when it's close, holds on to it
 //   while you press, and rides round with it. A press opens (or shuts) it; pull and it follows your hand
 // The levels' doors (levels/sandybay_garden.js, levels/tewkes_open.js) are all driven the same way: how far open, 0 to 1. Where
@@ -127,15 +127,17 @@ export class Reach {
     if (this.asked) return null; this.asked = true;      // (one a picture: it looks at the walls, the furniture and every door)
     const p = this.p; let ok = true;
     if (c.k === 'door') { const B = this.o.doorBlocked, D = c.H.D; ok = !B || !B(p.head, c.H.w, c.x) || !B(p.head, D.mid, c.x) || !B(h.pos, c.H.w, c.x) || !B(h.pos, D.mid, c.x); }      // (the handle or the door itself, from your eyes or your hand: a handle tucked under a worktop counts)
+    else if (c.k === 'teddy') ok = p.canReach ? p.canReach(c.x.headPos(_e)) || p.canReach(c.x.body.at('sp2', 0, 0.3, 0, _e)) : true;
     else { const at = c.k === 'item' ? middle(c.x, _e) : this.g.loose.centreOf(c.x, _e), box = c.k === 'item' ? null : _b.setFromObject(c.x.mesh);
       ok = p.canReach ? p.canReach(at) : true;
       if (ok && c.near && p.canReachVR) ok = p.canReachVR(h, at);
       if (ok && p.canGrabNow) ok = p.canGrabNow(p.head, at, box) || (!c.near && p.canGrabNow(h.pos, at, box)); }
     x._rc = x._rc || {}; x._rc.h = h; x._rc.t = this.t; x._rc.ok = ok; return ok;
   }
-  put(k, x, H, c, d, near) { const T = this.top; const n = T.length - 1; if (c >= T[n].c) return; let i = n; const e = T[n]; while (i > 0 && T[i - 1].c > c) { T[i] = T[i - 1]; i--; } T[i] = e; e.k = k; e.x = x; e.H = H; e.c = c; e.d = d; e.near = near; }
+  put(k, x, H, c, d, near) { if (!near && x && x === this.mouthful) return; const T = this.top; const n = T.length - 1; if (c >= T[n].c) return; let i = n; const e = T[n]; while (i > 0 && T[i - 1].c > c) { T[i] = T[i - 1]; i--; } T[i] = e; e.k = k; e.x = x; e.H = H; e.c = c; e.d = d; e.near = near; }
   // what this hand's pointing at, or touching
   find(h) {
+    const ty = this.g.teddy; this.mouthful = ty && ty.play.F.mouth.x;      // (what Teddy's carrying: take it from him by hand, but it isn't pointed at)
     const g = this.g, p = this.p, T = this.top, A = h.aim; for (const e of T) { e.k = null; e.c = 1e9; }
     const ptr = !h.isHand && h.ctrl; if (ptr) { h.ctrl.getWorldPosition(_o); _d.set(0, 0, -1).applyQuaternion(h.ctrl.getWorldQuaternion(_q)); } else { _o.copy(h.pos); _d.copy(p.fwd); }
     const mode = this.o.mode && this.o.mode(), want = mode && mode.wantsItem ? mode : null, was = A.x, wasH = A.H;
@@ -169,6 +171,8 @@ export class Reach {
         const hit = _b.containsPoint(_l) ? _hit.copy(_l) : _ray.intersectBox(_b, _hit); if (hit) { const t = hit.distanceTo(_l); if (t < 3.6 && t < wall + 0.02) { const e2 = k * 0.2; _b.min.set(-hx - e2, -hy - e2, -hz - e2); _b.max.set(hx + e2, hy + e2, hz + e2); const on = _b.containsPoint(_l) || _ray.intersectsBox(_b), q = (on ? 0.02 : 0.3) + t * 0.06 + Math.min(1, Math.sqrt(Math.max(0, off2)) / R) * 0.1 + Math.min(0.16, e.size * 0.2);      // (on: the beam's really on it, not just by it. A satsuma before the bowl it's in)
           if (q < c) c = q; } } }
       if (c > 1e8) continue; if (e === was) c -= 0.12; this.put('loose', e, null, c, gap, near); }
+    // Teddy (from across the room as well: he comes to you)
+    const td = ptr && !h.teddy ? g.teddy : null; if (td && td.play.free && !(td.play.F.on && td.play.F.w.x)) { const dx = td.x - _o.x, dz = td.z - _o.z; if (dx * dx + dz * dz < 81) { _ray.origin.copy(_o); _ray.direction.copy(_d); const d = td.rayHit(_ray); if (d < 9 && d < wall + 0.15) this.put('teddy', td, null, 0.08 + d * 0.06 + (td.play.F.on ? 0.4 : 0) - (was === td ? 0.12 : 0), d, false); } }      // (while he's watching, whatever's by him comes first)
     // the best one you can get at
     for (const e of T) { if (!e.k) break; const ok = this.ok(h, e); if (ok === false) continue; if (ok === null) { if (e.x !== was) return; } A.k = e.k; A.x = e.x; A.H = e.H; A.d = e.d; A.near = e.near || e.d < 0.24; return; }
     A.k = A.x = A.H = null;
@@ -192,11 +196,13 @@ export class Reach {
   show(h, S, A, dt) {
     const H = h.door ? h.door.H : A.k === 'door' ? A.H : null; if (H !== S.H && H && !h.door) h.pulse(A.near ? 0.35 : 0.15, 18);
     S.H = H; if (H) { H.lit = 1; this.where(H.D); S.glow.position.copy(H.w); S.glow.scale.setScalar(0.12 + Math.min(0.3, H.len) * 0.5); }
-    S.a = (S.a || 0) + ((H ? 1 : 0) - (S.a || 0)) * Math.min(1, dt * 12); S.glow.visible = S.a > 0.02; S.glow.material.opacity = (h.door ? 0.05 : 0.14) * S.a;      // (and all but gone once your hand's on it)
-    const thing = !h.door && (A.k === 'item' || A.k === 'loose'), far = A.k && !h.door && !A.near; S.line.visible = !!far; S.ring.visible = thing;
-    if (!thing && !far) return; const at = A.at; if (A.k === 'item') middle(A.x, at); else if (A.k === 'loose') at.copy(A.x._cw); else at.copy(A.H.w);
+    const ted = A.k === 'teddy' && !h.door; if (ted) { if (!S.ted) h.pulse(0.15, 18); A.x.body.at('chest', 0, 0.28, 0.04, S.glow.position); S.glow.scale.setScalar(0.62); } S.ted = ted;
+    S.a = (S.a || 0) + ((H || ted ? 1 : 0) - (S.a || 0)) * Math.min(1, dt * 12); S.glow.visible = S.a > 0.02; S.glow.material.opacity = (h.door ? 0.05 : 0.14) * S.a;      // (and all but gone once your hand's on it)
+    let thing = !h.door && (A.k === 'item' || A.k === 'loose' || ted), far = A.k && !h.door && !A.near; S.line.visible = !!far; S.ring.visible = thing = thing && !(ted && A.x.play.F.on);      // (once he's watching: only the line and the glow, so he can be seen)
+   
+    if (!thing && !far) return; const at = A.at; if (A.k === 'item') middle(A.x, at); else if (A.k === 'loose') at.copy(A.x._cw); else if (ted) at.copy(S.glow.position); else at.copy(A.H.w);
     h.ctrl.getWorldPosition(_o); if (far) { const q = S.line.geometry.attributes.position; q.setXYZ(0, _o.x, _o.y, _o.z); q.setXYZ(1, at.x, at.y, at.z); q.needsUpdate = true; }
-    if (thing) { const mode = this.o.mode && this.o.mode(), w = A.k === 'item' && (this.g.offered === A.x || (mode && mode.wantsItem && mode.wantsItem(A.x))); S.ring.material.color.setHex(w ? 0xffc400 : 0xffffff); this.p.camera.getWorldPosition(_c); S.ring.position.copy(at); S.ring.lookAt(_c); S.ring.scale.setScalar(Math.max(0.8, Math.min(5, (A.k === 'item' ? A.x.radius : Math.min(A.x.size, 0.5) * 0.5) / 0.052 * 1.1))); }
+    if (thing) { const mode = this.o.mode && this.o.mode(), w = A.k === 'item' && (this.g.offered === A.x || (mode && mode.wantsItem && mode.wantsItem(A.x))); S.ring.material.color.setHex(w ? 0xffc400 : 0xffffff); this.p.camera.getWorldPosition(_c); S.ring.position.copy(at); S.ring.lookAt(_c); S.ring.scale.setScalar(ted ? 4.1 : Math.max(0.8, Math.min(5, (A.k === 'item' ? A.x.radius : Math.min(A.x.size, 0.5) * 0.5) / 0.052 * 1.1))); }
   }
   // the hand's drawn to a handle it's close to, and holds on to it while you press
   lock(h, A, dt) {
@@ -212,7 +218,7 @@ export class Reach {
     // somebody your hand's right on (in Fling, always; anywhere else, unless something further off is lit up)
     const wanted = A.k === 'item' && (this.g.offered === A.x || (this.o.mode && this.o.mode() && this.o.mode().wantsItem && this.o.mode().wantsItem(A.x)));
     if (!A.k || this.o.fling || (h.sq && !h.sel && !A.near && !wanted)) { p.grabTommy(h); if (h.heldPart || h.heldWho || h.remoteGrab || h.joint) return true; }
-    if (!A.k) return false;
+    if (!A.k) return false; if (A.k === 'teddy') return true;      // (teddyplay.js hands(): a press, or a squeeze and hold)
     if (A.k === 'item') { const it = A.x; if (it.dead || it.heldBy) return false; p.takeItem(h, it, A.d > 0.11); }
     else if (A.k === 'loose') { if (A.x.heldBy) return false; this.g.loose.takeVR(h, A.x); }
     else this.take(h, A.x, A.H, A.near);

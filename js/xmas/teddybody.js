@@ -27,7 +27,7 @@ const bump = (u, a = 0.2, b = 0.8) => ss(0, a, u) * (1 - ss(b, 1, u));      // u
 
 // ---------------------------------------------------------------------------------------------------- fetching him
 const BASE = './assets/teddy/', FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format };
-/*<files>*/const FILES = {"teddy.bin": "5ebfa0c8b0", "teddy.hi.tex": "c04d1a4767", "teddy.lo.tex": "038ec610c5", "teddy.webp": "889b476299", "teddy_n.webp": "a9bbb4eaa8"};/*</files>*/      // (filled in by tools/teddy/pack.py: each file's fingerprint, so a changed one's fetched afresh)
+/*<files>*/const FILES = {"teddy.bin": "863a8ceb3a", "teddy.hi.tex": "c2c57a0986", "teddy.lo.tex": "67ada41b9c", "teddy.webp": "a069080d8d", "teddy_n.webp": "8649279790"};/*</files>*/      // (filled in by tools/teddy/pack.py: each file's fingerprint, so a changed one's fetched afresh)
 const get = async (f) => { let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(BASE + f + (FILES[f] ? '?v=' + FILES[f] : '')); if (!r.ok) throw new Error(f + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 600 * (i + 1))); } } throw err; };
 const open = async (blob) => { const buf = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), n = new DataView(buf).getUint32(0, true); return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; };
 let fetched = null, IN = null, KIT = null, hiP = null;
@@ -110,6 +110,7 @@ const POSES = {
   bow: { hy: 0.012, hz: -0.02, hp: 0.44, sp: -0.10, nk: -0.10, hd: -0.12, tl: 1.55, ep: 0.8, f: [0.014, 0.135, -0.95], h: [0.012, -0.018, 0.10] },
   roll: { hy: -0.243, hp: -0.13, hr: 2.86, sp: 0.04, sr: 0.10, nk: 0.42, hd: 0.16, ny: 0.20, tl: 0.15, tg: 0.35, jaw: 0.20, lid: 0.35, fr: { free: [0.026, -0.058, 0.060], paw: 1.05 }, hi: { free: [0.050, -0.076, 0.055], paw: -0.3 } },
   held: { hy: -0.02, hp: -0.62, sp: 0.30, nk: -0.10, hd: 0.0, tl: -0.10, fr: { free: [0.0, -0.080, 0.052], paw: 1.6 }, hi: { free: [0.014, -0.100, 0.075], paw: 0.35 } },
+  situp: { hy: -0.170, hz: -0.030, hp: -1.20, sp: -0.04, nk: -0.20, hd: -0.10, tl: 1.25, br: 0.7, ep: 0.6, h: [0.026, 0.100, -1.22], fr: { free: [-0.006, -0.110, 0.050], paw: 2.4 } },      // (sat up on his haunches, both front paws up: please?)
   land: { hy: -0.055, hp: 0.10, sp: 0.04, nk: 0.05, tl: 0.7, f: [0.006, 0.006, 0], h: [0.006, 0.02, 0] },      // (put down: his legs give a little)
 };
 const v3 = () => new THREE.Vector3();
@@ -163,7 +164,7 @@ export class Body {
   step(dt, s) {
     this.t += dt; const snap = this.snap || !this.ready; if (!this.ready) { this.root.position.set(s.x, s.y, s.z); this.root.rotation.y = this.yaw = s.yaw; return; }
     if (dt > 0.05 && !snap) dt = 0.05; this.root.position.set(s.x, s.y, s.z); this.root.rotation.y = this.yaw = s.yaw; const w = this.want, T = this.T, O = this.O, P = this.P, t = this.t; this.lean = s.lean || 0;
-    T.fill(0); O.fill(0); this.speed += (s.speed - this.speed) * (snap ? 1 : 1 - exp(-dt * 14)); const sp = this.speed, mv = s.held ? 0 : ss(0.03, 0.16, s.speed); this.mv = mv;
+    T.fill(0); O.fill(0); this.speed += (abs(s.speed) - this.speed) * (snap ? 1 : 1 - exp(-dt * 14)); const sp = this.speed, mv = s.held ? 0 : ss(0.03, 0.16, abs(s.speed)); this.mv = mv;
     const name = s.held ? 'held' : mv > 0.5 ? 'move' : POSES[w.pose] ? w.pose : 'stand', D = POSES[name]; if (name !== this.name) { this.was = this.name; this.name = name; this.nameT = 0; } this.nameT += dt;
     for (const k in D) { const i = C[k]; if (i !== undefined) T[i] = D[k]; } if (name === 'curl' && this.side < 0) for (const k of FLIP) T[C[k]] = -T[C[k]]; this.pose = D;
     // ---- standing and lying about: never quite still
@@ -297,6 +298,15 @@ const ACTS = {
   chew: { dur: 1.6, moving: true, do(b, u, a, T, O) { const k = bump(u, 0.1, 0.85), q = sin(b.t * 19); O[C.jaw] += k * (0.10 + 0.10 * q); O[C.hd] += k * 0.025 * q; T[C.ep] += 0.3 * k; } },
   nip: { dur: 0.5, moving: true, do(b, u, a, T, O) { O[C.jaw] += 0.36 * sin(Math.PI * min(1, u * 1.1)); } },      // (takes something, ever so gently)
   paw: { dur: 3.2, do(b, u, a, T) { const k = bump(u, 0.12, 0.88), s = a.side || 1, i = s > 0 ? 0 : 1; b.lift(i, k, a.five ? [0.004, -0.008, 0.110] : [0.004, -0.076, 0.094], a.five ? 0.45 : 0.30, a.at); T[C.hr] -= 0.10 * s * k; T[C.sr] -= 0.06 * s * k; T[C.hx] -= 0.012 * s * k; T[C.nk] -= (a.five ? 0.12 : 0) * k; T[C.ep] += 0.5 * k; T[C.br] += 0.5 * k; } },
+  // ---- playing, waiting for you to throw it (teddyfetch.js)
+  // a pretend growl: his head down, and a good shake of nothing at all
+  growl: { dur: 1.55, do(b, u, a, T, O) { const k = bump(u, 0.12, 0.86), m = bump(clamp((u - 0.28) / 0.55, 0, 1), 0.2, 0.8), q = b.t * TAU * 4.2; T[C.nk] += 0.30 * k; T[C.hd] += 0.04 * k; T[C.br] -= 0.7 * k; T[C.ep] -= 0.45 * k; O[C.jaw] += k * (0.13 + 0.035 * sin(b.t * 51)); O[C.hr2] += 0.30 * m * sin(q); O[C.ny] += 0.34 * m * sin(q - 0.7); O[C.sr] += 0.10 * m * sin(q - 1.5); O[C.hw] += 0.05 * m * sin(q - 2.2); T[C.hy] -= 0.010 * k; T[C.tl] += 0.4 * k; } },
+  // his whole back end going
+  wiggle: { dur: 2.0, do(b, u, a, T, O) { const k = bump(u, 0.12, 0.88), q = b.t * TAU * 2.7; O[C.hw] += 0.17 * k * sin(q); O[C.sw] -= 0.19 * k * sin(q); O[C.hx] += 0.013 * k * sin(q); O[C.hr] += 0.07 * k * sin(q - 0.5); T[C.tl] += 0.5 * k; } },
+  // three little jumps on the spot
+  hop: { dur: 1.5, do(b, u, a, T, O) { const p = (u * 3) % 1, air = clamp((p - 0.24) / 0.60, 0, 1), h = 0.105 * 4 * air * (1 - air), c = sin(Math.PI * clamp(p / 0.24, 0, 1)) + 0.8 * sin(Math.PI * clamp((p - 0.84) / 0.16, 0, 1)); O[C.hy] += h - 0.030 * c; O[C.hp] -= 0.20 * sin(Math.PI * air) * (1 - air * 0.8); O[C.ep] += 0.8 * (air > 0 && air < 1 ? 0.5 - air : 0); O[C.nk] -= 0.10 * sin(Math.PI * air); T[C.tl] += 0.4; for (let i = 0; i < 4; i++) { const F = b.F[i], q = max(0, h - (i < 2 ? 0 : 0.018)); F.lift += q; F.roll += 0.5 * min(1, q * 14); } } },
+  // got hold of something heavy, and going backwards with it: head low, haunches down, a heave every so often
+  tug: { dur: 1e9, moving: true, do(b, u, a, T, O) { const k = min(1, a.t / 0.3, (a.dur - a.t) / 0.25), q = b.t * TAU * 1.35, h = Math.pow(max(0, sin(q)), 2); T[C.nk] += 0.62 * k; T[C.hd] -= 0.10 * k; T[C.jaw] += 0.24 * k; T[C.hy] -= 0.022 * k; T[C.hz] -= 0.016 * k; T[C.hp] -= 0.07 * k; T[C.br] -= 0.4 * k; O[C.hz] -= 0.018 * h * k; O[C.nk] -= 0.10 * h * k; O[C.ny] += 0.10 * sin(q * 0.5) * k; T[C.tl] += 0.45 * k; } },
   // (found the spot: a back leg that goes all by itself)
   kick: { dur: 1.5, do(b, u, a, T, O) { const k = bump(u, 0.12, 0.8), s = a.side || 1, i = s > 0 ? 2 : 3, q = sin(b.t * TAU * 6.4), r = b.name === 'roll'; if (r) b.lift(i, k, [0.050, -0.080 + 0.020 * q, 0.052 + 0.030 * q], -0.3); else if (b.name !== 'held' && b.name !== 'lie') b.lift(i, k, [0.040, (b.name === 'sit' ? -0.030 : -0.120) + 0.014 * q, 0.070 + 0.022 * q], 0.5); O[C.hy] += 0.0014 * q * k; T[C.sw] += (r ? 0.16 : 0.10) * s * k; T[C.ny] += 0.12 * s * k; } },
   scratch: { dur: 2.9, do(b, u, a, T, O) { const k = bump(u, 0.18, 0.84), s = a.side || (a.side = random() < 0.5 ? 1 : -1), i = s > 0 ? 2 : 3, q = sin(b.t * TAU * 6.2); b.lift(i, k, [0.052, 0.012 + 0.010 * q * k, 0.148 + 0.016 * q * k], 0.55); T[C.hr] -= 0.24 * s * k; T[C.sw] += 0.42 * s * k; T[C.ny] += 0.45 * s * k; T[C.hr2] += 0.55 * s * k; T[C.nk] += 0.38 * k; T[C.hd] += 0.30 * k; T[C.lid] = max(T[C.lid], 0.7 * k); O[C.hr2] += 0.03 * q * k; O[C.hy] += 0.0018 * q * k; } },

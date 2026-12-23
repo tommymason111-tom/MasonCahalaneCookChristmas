@@ -62,5 +62,5 @@ g = lambda p: [round(float(a), 5) for a in game(p)]; H['bones'] = [[b[0], b[1], 
 js = json.dumps(H, separators=(',', ':')).encode(); js += b' ' * (-(4 + len(js)) % 4); z = gzip.compress(struct.pack('<I', len(js)) + js + b''.join(D), 9, mtime=0); open(OUT + '/teddy.bin', 'wb').write(z); print('shape: %d / %d / %d points, %s triangles, %.0f KB to download, %.0f KB open' % (*cnt[::-1], H['tris'], len(z) / 1e3, at / 1e3))
 # each file's fingerprint, into the script that fetches them
 import hashlib, re
-JS = os.path.join(HERE, '..', '..', 'js', 'xmas', 'teddybody.js'); s = open(JS).read(); f = {n: hashlib.sha256(open(os.path.join(OUT, n), 'rb').read()).hexdigest()[:10] for n in sorted(os.listdir(OUT))}
+JS = os.path.join(HERE, '..', '..', 'js', 'xmas', 'teddybody.js'); s = open(JS).read(); f = {n: hashlib.sha1(open(os.path.join(OUT, n), 'rb').read()).hexdigest()[:10] for n in sorted(os.listdir(OUT))}
 s, k = re.subn(r'/\*<files>\*/.*?/\*</files>\*/', lambda m: '/*<files>*/const FILES = %s;/*</files>*/' % json.dumps(f), s); assert k == 1; open(JS, 'w').write(s); print('fingerprints', f)
