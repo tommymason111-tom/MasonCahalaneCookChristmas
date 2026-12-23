@@ -541,7 +541,7 @@ export class Character {
           if (moved < 0.12) {
             // (held up by someone in the way, a doorway or a crowd: wait for them to move, up to ten seconds, instead of giving up
             //  a metre or two short. Over long runs with the whole family about, people stopped short of rooms this way)
-            if (this.walkGoal && (this.walkWait || 0) < 10 && [...Character.ALL].some(o => o !== this && !o.down && o.rag.mesh && Math.hypot(o.pos.x - pos.x, o.pos.z - pos.z) < 1.2)) {
+            if (this.walkGoal && (this.walkWait || 0) < 10 && this.onFloor() && [...Character.ALL].some(o => o !== this && !o.down && o.rag.mesh && Math.hypot(o.pos.x - pos.x, o.pos.z - pos.z) < 1.2)) {
               this.walkWait = (this.walkWait || 0) + (this.walkT - this.walkProbe.t); this.walkLimit = Math.max(this.walkLimit || 8, this.stateT + 4);
               this.walkProbe = { t: this.walkT, x: pos.x, z: pos.z, tries: this.walkProbe.tries }; if (this.walkGoal) { const g = this.walkGoal, after = this.afterWalk, sp0 = this.walkSpeed, w = this.walkWait, tr = this.walkProbe, lim = this.walkLimit, st = this.stateT; this.goTo(g.x, g.z, sp0, after); this.walkWait = w; this.walkProbe = tr; this.walkLimit = Math.max(this.walkLimit, lim - st); } break; }
             if (this.walkGoal && this.walkProbe.tries < 2) { const g = this.walkGoal, tries = this.walkProbe.tries + 1, after = this.afterWalk, sp0 = this.walkSpeed;
@@ -836,11 +836,12 @@ export class Character {
     this.keepTrip = true; this.goTo(u.x, u.z, u.sp, u.after); this.keepTrip = false;
     return true;
   }
+  onFloor() { const nav = this.room.nav, p = this.rag.root, k = nav ? nav.idx(p.x, p.z) : -1; return !nav || (k >= 0 && !!nav.free[k]); }      // (wedged in behind something, it's not somebody in the way that's holding them up)
   // (given up walking, and stood where nobody can: knocked or thrown in behind something, the route starting from the far side
   // of a thin wall, so every walk went at that wall for good. They slip across to the nearest clear floor, then carry on)
   slipOut() {
-    const nav = this.room.nav, p = this.rag.root; if (!nav || this.state !== 'idle' || this.glide || this.seated || this.stayPut) return; const k = nav.idx(p.x, p.z); if (k >= 0 && nav.free[k]) return;
-    const n = nav.nearestFree(p.x, p.z); if (n < 0) return; const c = nav.center(n), d = Math.hypot(c.x - p.x, c.y - p.z), y = this.rag.yaw; if (d < 0.05 || d > 1.5) return;
+    const nav = this.room.nav, p = this.rag.root; if (!nav || this.state !== 'idle' || this.glide || this.seated || this.stayPut) return; if (this.onFloor()) return;
+    const n = nav.nearestFree(p.x, p.z); if (n < 0) return; const c = nav.center(n), d = Math.hypot(c.x - p.x, c.y - p.z), y = this.rag.yaw; if (d < 0.05 || d > 4) return;      // (a couple of metres, from the corner behind a bed)
     this.glide = { x0: p.x, z0: p.z, x: c.x, z: c.y, y0: y, yaw: y, t: 0, dur: Math.max(0.35, d * 0.9) };
   }
   goTo(x, z, speed = 0.9, after = null) {
