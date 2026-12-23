@@ -49,6 +49,7 @@ const VERT_MAIN = `
   #endif
   pkW = modelMatrix * pkW; vPk = vec4( uv, pkW.xz ); vWhat = vec3( float( pkL ), float( pkP ), PK_WANDER[ pkL ] + 4.0 * floor( PK_BUMP[ pkL ] * 10.0 + 0.5 ) );
   if ( pkL == ${LAYERS.water ? LAYERS.water.index : 99} ) vPk.xy += uWater;
+  if ( pkP == 8 ) { vTint = color * 4.0; vWhat.y = 0.0; }      // (a colour lighter than its picture: kept in fours)
   if ( pkP == 5 ) { float s = floor( color.b * 255.0 + 0.5 ), kind = floor( s / 64.0 ), n = mod( s, 64.0 ), a = pkHash( n, pkI ), b = pkHash( 7.0, pkI );
     float d = kind < 0.5 ? floor( 8.0 * fract( b + step( 0.6, a ) * a ) ) : kind < 1.5 ? 8.0 + step( 0.5, b ) : kind + 8.0;
     vTint = vec3( color.rg * 4.0, floor( 8.0 * pkHash( n + 3.0, pkI ) ) + 0.25 ); vWhat = vec3( d, s > 254.5 ? 5.75 : 5.0 + step( 0.5, kind ) * 0.25 + step( 1.5, kind ) * 0.25, a ); }`;

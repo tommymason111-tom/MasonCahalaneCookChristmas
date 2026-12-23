@@ -10,14 +10,14 @@ from shapely.ops import unary_union, linemerge, nearest_points, substring
 from shapely import affinity, make_valid, set_precision, STRtree, prepare, points, distance
 import mapbox_earcut as earcut
 from lay import layout, polys, SHIFT, LONG, DEEP, NAN, S
-import bound, land as lie      # (land: which side of the sea wall the park's on)
+import club, bound, land as lie      # (land: which side of the sea wall the park's on)
 import dress
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..', '..')
 CELL = 64; GR = 0.5; NG = int(CELL / GR) + 1; EDGE = 140; WIDE = 760      # (EDGE: how far the squares go on past the map's own edge; WIDE: how far the land beyond them does, out to the horizon)
 _l = os.path.join(ROOT, 'tools', 'park', 'layers.json'); LAY = {}
 for i, l in enumerate(json.load(open(_l)) if os.path.exists(_l) else json.load(open(os.path.join(HERE, 'layers.json')))): LAY[l['n']] = (i, l['m'])
 LNAMES = list(LAY)      # (and any plain colour, as it's asked for: 'c:rrggbb')
-USES = {'sand': 'sand', 'future': 'rough', 'reeds': 'rough', 'road': 'tarmac', 'drive': 'paving', 'cars': 'tarmac', 'lawn': 'lawn', 'poolside': 'lawn', 'rough': 'lawn', 'path': 'slabs', 'wallpath': 'slabs', 'gravel': 'gravel', 'slab': 'slabs', 'bed': 'mud', 'base': 'slabs', 'meadow': 'rough', 'track': 'mud'}
+USES = {'sand': 'sand', 'future': 'rough', 'reeds': 'rough', 'road': 'tarmac', 'drive': 'paving', 'cars': 'tarmac', 'lawn': 'lawn', 'poolside': 'c:4d9f4a', 'terrace': 'c:c0957a', 'rough': 'lawn', 'path': 'slabs', 'wallpath': 'slabs', 'gravel': 'gravel', 'slab': 'slabs', 'bed': 'mud', 'base': 'slabs', 'meadow': 'rough', 'track': 'mud'}
 TINT = {'future': 0.9, 'reeds': 0.78, 'rough': 0.93, 'cars': 1.08, 'gravel': 1.12, 'slab': 0.95, 'bed': 0.72, 'base': 0.86, 'meadow': 1.0, 'track': 1.05}
 rnd = random.Random(7)
 Q = layout(sys.argv[1], sys.argv[2]); OUT = sys.argv[3]; L = Q['L']; F = Q['F']; page = Q['page']; homes = Q['homes']; T0 = __import__('time').time()
@@ -52,6 +52,7 @@ R1 = rounded(R1, 3.2); R1 = R1.buffer(-1.9, quad_segs=9).buffer(1.9, quad_segs=9
 for k in L:
     if k != 'road': L[k] = L[k].difference(L['road'])
 for g in polys(back): k = max(('lawn', 'rough', 'cars', 'drive', 'reeds', 'future', 'water'), key=lambda k: g.buffer(0.06).intersection(L[k]).area) ; L[k] = L[k].union(g)
+club.place(L, Q)      # (the clubhouse, its terrace and the pool: as they are in the photos)
 grown = []; ways = [(math.sin(h['ry']), math.cos(h['ry'])) for h in homes]; hp = STRtree([Point(h['x'], h['z']) for h in homes]); keep = unary_union([affinity.translate(affinity.rotate(box(-h['L'] / 2 - 0.2, -DEEP / 2 - 0.2, h['L'] / 2 + 0.2, DEEP / 2 + 0.2), -math.degrees(h['ry']), origin=(0, 0)), h['x'], h['z']) for h in homes]); turf = L['lawn'].union(L['rough'])
 for g in polys(L['drive']):
     f = np.array(ways[hp.nearest(g.centroid)])
@@ -123,7 +124,7 @@ L['path'] = unary_union([p for p in paths if not p.is_empty]).intersection(grass
 for k in L:
     if k != 'path': L[k] = L[k].difference(L['path'])
 # ---- the gardens (dress.py)
-GD = dress.gardens(H, L, DES, NP, L['road']); say('gardens:', GD['count'])
+GD = dress.gardens(H, L, DES, NP, L['road']); GD['taken'] = unary_union([GD['taken'], club.KEEP]); say('gardens:', GD['count'])
 for k in ('gravel', 'slab', 'bed'):
     g = GD['beds' if k == 'bed' else k]; g = g.intersection(L['lawn'].union(L['rough'])); L[k] = g; [L.__setitem__(q, L[q].difference(g)) for q in ('lawn', 'rough', 'gravel', 'slab') if q in L and q != k]
 # ---- out in the rough: tall grass in big soft patches, and the paths feet have worn: to the steps over the sea wall, and round the fields
@@ -459,6 +460,7 @@ def put(id, x, z, ry=0.0, s=1.0, t=0, r=0.0): things.append((id, x, z, ry, s, t)
 [put('op-shrub-%d' % b[4], b[0], b[1], b[2], b[3], rb.randrange(256)) for b in BUSH]; lawnish = unary_union([L['lawn'], L['rough'], L['meadow'], L['future'], L['poolside'], L['reeds']]); solid = unary_union([p for h in H for p in h['solid']] + Q['builds'] + Q['whites'] + [NP]); GSOL = unary_union(GD['solids'] + [hedged]); keepoff = unary_union([GD['taken'].buffer(0.1), L['track'], hedged, L['gravel'], L['slab'], L['bed'], L['drive'], L['path'], L['road'], L['cars'], streams, wallp.buffer(5), L['pool'], L['wallpath'], gateland]); prepare(lawnish); solidT = dress.Tiles(solid); keepT = dress.Tiles(keepoff)
 clear = lambda x, z, r: lawnish.contains(Point(x, z)) and solidT.far(Point(x, z), r) and keepT.far(Point(x, z), r)
 carsolid = []; takenT = dress.Tiles(GD['taken']); carland = dress.Tiles(L['drive'].union(L['lawn']).buffer(0.2))
+for x, z, r, t in club.CARS: put('car', x, z, r, 1.0, t); carsolid.append(affinity.rotate(affinity.translate(box(-0.95, -2.15, 0.95, 2.15), x, z), -math.degrees(r), origin=(x, z)))      # (in the car park by the clubhouse)
 for h in H:      # a car on some drives; shrubs along the home's far end and its back; a planter
     r = random.Random(h['i'] * 7 + 1); s = h['ds']; nn = 1 if h['dw'] > 5.2 and r.random() < 0.3 else 0
     if h['dw'] >= 2.7 and r.random() < 0.62:
@@ -492,6 +494,7 @@ say('..the maps own trees')
 PXT = [(1081,728,13,0),(1139,723,12,0),(1169,721,12,0),(1207,722,10,0),(1229,722,11,0),(1328,727,13,1),(1343,727,12,1),(1290,770,10,1),(1427,686,12,0),(1440,692,8,0),(1422,640,7,0),(1517,656,17,0),(1515,684,17,0),(1558,636,16,1),(1557,660,15,1),(1552,682,15,1),(1484,727,15,1),(1514,728,15,0),(1509,769,9,0),(1643,681,14,1),(1675,670,19,0),(1711,671,18,0),(1758,660,24,0),(1642,739,20,0),(1684,737,20,0),(1726,744,18,0),(1762,741,15,1),(1443,794,11,1),(1441,858,18,0),(1349,926,15,1),(1551,918,19,0),(1576,931,18,0),(1594,989,16,0),(1554,1188,19,0),(1521,1212,18,0),(1319,1255,21,0),(1331,1290,21,0),(1356,1318,14,1),(1356,1336,13,1)]
 k = 741.12 / 1904; tpos = []
 def tree(x, z, big, t):
+    if club.KEEP.contains(Point(x, z)): return
     if any((x - a) ** 2 + (z - b) ** 2 < 3.4 ** 2 for a, b in tpos): return
     tpos.append((x, z)); put('op-tree-1' if big else 'op-tree-2', x, z, rnd.uniform(0, 6.28), rnd.uniform(0.85, 1.25), t, 0.3)
 for px, py, r, light in PXT:
@@ -589,7 +592,7 @@ def field(solidmask): return (edt(~solidmask) - edt(solidmask)) * FN
 stepway = [Polygon([p + np.array([-n[1], n[0]]) * a + n * b for a, b in ((-SW, -5), (SW, -5), (SW, 5), (-SW, 5))]) for p, n in steps]; stepside = [LineString([p + np.array([-n[1], n[0]]) * (sd * (SW + 0.12)) + n * -4.6, p + np.array([-n[1], n[0]]) * (sd * (SW + 0.12)) + n * 4.6]).buffer(0.14, cap_style='flat') for p, n in steps for sd in (1, -1)]
 bridges = L['road'].buffer(0.01); wetsea = sea.difference(L['sand'].buffer(5)); limit = page.buffer(-14)
 walls = unary_union([wallp.difference(unary_union(stepway)), *stepside, apron.difference(unary_union(stepway)), *pipes])
-m = raster([p for h in H for p in h['solid']] + Q['builds'] + Q['whites'] + carsolid + polys(GSOL)) | raster([streams]) | raster([wetsea]) | raster([walls]) | raster([L['pool']]) | ~raster([limit]); walk = field(m); say('to walk')
+OUR = [b for b in Q['builds'] + Q['whites'] if b not in Q['driveclub']]; m = raster([p for h in H for p in h['solid']] + OUR + Q['solidclub'] + carsolid + polys(GSOL)) | raster([streams]) | raster([wetsea]) | raster([walls]) | raster([L['pool']]) | ~raster([limit]); walk = field(m); say('to walk')
 m = raster([p.buffer(0.05) for h in H for p in h['solid']] + Q['builds'] + Q['whites'] + carsolid + polys(GSOL) + [streams.buffer(0.35), wetsea, wallF.buffer(1.0, cap_style='flat'), apron, *pipes, L['pool'], box(NAN[0], NAN[1], NAN[2], 7.3)] + [Point(p[0], p[1]).buffer(max(0.18, p[2]), quad_segs=4) for p in posts]) | ~raster([limit]) | raster([L['sand']]); drive = field(m); say('to drive')
 # ================================================================ written out
 os.makedirs(OUT, exist_ok=True)
@@ -634,7 +637,7 @@ open(os.path.join(OUT, 'park.json'), 'w').write(json.dumps(park, separators=(','
 say(len(index), 'squares,', round(total / 1024), 'KB,', tv, 'points,', ti, 'triangles (%d only close to, %d only from afar); park.json' % (tn, tf), round(os.path.getsize(os.path.join(OUT, 'park.json')) / 1024), 'KB; biggest', max((len(meshes[k].i) // 3, k) for k in meshes))
 if len(sys.argv) > 4:
     k = 1.6; im = Image.new('RGB', (int(page.bounds[2] - page.bounds[0]) + 40, int(page.bounds[3] - page.bounds[1]) + 40), (90, 90, 90)); im = im.resize((int(im.width * k), int(im.height * k))); d = ImageDraw.Draw(im); T = lambda c: [((x - page.bounds[0] + 20) * k, (z - page.bounds[1] + 20) * k) for x, z in c]
-    COL = dict(sand=(240, 220, 150), water=(130, 180, 210), future=(170, 180, 90), reeds=(100, 160, 120), road=(110, 110, 115), drive=(180, 175, 170), cars=(140, 140, 145), lawn=(110, 160, 60), poolside=(20, 140, 70), pool=(60, 180, 230), building=(170, 110, 80), rough=(130, 160, 80), gravel=(150, 150, 150), slab=(205, 200, 190), bed=(110, 80, 60), meadow=(160, 165, 90), track=(150, 120, 80), path=(230, 225, 210), wallpath=(215, 210, 200))
+    COL = dict(sand=(240, 220, 150), water=(130, 180, 210), future=(170, 180, 90), reeds=(100, 160, 120), road=(110, 110, 115), drive=(180, 175, 170), cars=(140, 140, 145), lawn=(110, 160, 60), poolside=(20, 140, 70), terrace=(190, 150, 120), pool=(60, 180, 230), building=(170, 110, 80), rough=(130, 160, 80), gravel=(150, 150, 150), slab=(205, 200, 190), bed=(110, 80, 60), meadow=(160, 165, 90), track=(150, 120, 80), path=(230, 225, 210), wallpath=(215, 210, 200))
     for n, g in L.items():
         mk = Image.new('L', im.size, 0); md = ImageDraw.Draw(mk)
         for p in polys(g):
