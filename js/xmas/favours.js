@@ -491,7 +491,7 @@ export class Favour {
   words() {
     const T = this.T, w = this.M.want; if (this.phase === 'offer') return { line: T.ask, how: this.vr ? 'Reach out for it, or point and pull the trigger' : 'Tap it, or the button', btn: `✋ ${T.ask.toUpperCase()}` };
     if (this.phase === 'thank') return this.treat ? { line: `${nm(w)[0].toUpperCase() + nm(w).slice(1)}, for Nan!`, how: 'Take it and give it to Nan', btn: `✋ TAKE THE ${nm(w).toUpperCase()}` } : { line: this.T.bonus ? "Nan's cheered up!" : 'Thank you!', how: '', btn: null };
-    return { line: T.line(this), how: T.how(this), btn: this.doneT != null ? null : T.btnFor ? T.btnFor(this) : T.btnOn ? (T.btnOn(this) ? T.btn : null) : T.btn };
+    return { line: T.line(this), how: this.doneT != null ? '' : T.how(this), btn: this.doneT != null ? null : T.btnFor ? T.btnFor(this) : T.btnOn ? (T.btnOn(this) ? T.btn : null) : T.btn };
   }
   who() { return this.phase === 'thank' && this.treat && this.giver ? this.giver.id : this.id; }
 }
