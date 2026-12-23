@@ -162,6 +162,9 @@ export function WIND(u, out, turns = 3) { const a = u * turns * TAU, R = 0.151 *
 export const BUTTON = [[-0.077, -0.024], [0.077, -0.024], [-0.077, -0.133], [0.077, -0.133]];
 const GEO = {};
 export const shape = (id) => GEO[id] || (GEO[id] = SHAPE[id]());
+// (the ones that are drawn for them rather than picked up (favours2.js), ahead of time and one after another: rest() lets the headset's hallway have its
+// next picture, but only once there's a good slice done, or it's all stopping and starting)
+export async function shapesAhead(rest) { let t = performance.now(); for (const id in SHAPE) if (!GEO[id] && (id === 'fvpost' || !id.startsWith('fv'))) { shape(id); if (performance.now() - t > 14) { await rest(); t = performance.now(); } } }
 export const mesh = (id) => { const m = new THREE.Mesh(shape(id), MAT); m.name = 'favour ' + id; return m; };
 
 // ---------------------------------------------------------------- the ones that go in your hand: real items

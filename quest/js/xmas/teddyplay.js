@@ -84,7 +84,7 @@ export class Play {
   }
 
   // ---------------- his ball ----------------
-  fetchBall() { const g = this.g, td = this.td; if (this.ball || !FOODS.fvball) return; let it = null; g.__nhNoGuard = true; try { it = g.items.spawn('fvball', td.mouthPos(_a)); } catch (e) { return; } finally { g.__nhNoGuard = false; } it.temp = false; it.stick = false; it.onPlace = null; it.resting = true; this.ball = it; this.mouthful = true; this.inMouth(); }
+  fetchBall() { const g = this.g, td = this.td; if (this.ball || !FOODS.fvball) return; let it = null; g.items.__nhNoGuard = true; try { it = g.items.spawn('fvball', td.mouthPos(_a)); } catch (e) { return; } finally { g.items.__nhNoGuard = false; } it.temp = false; it.stick = false; it.onPlace = null; it.resting = true; this.ball = it; this.mouthful = true; this.inMouth(); }
   inMouth() { const it = this.ball; if (!it || it.dead) { this.ball = null; this.mouthful = false; return; } if (it.heldBy) { this.mouthful = false; return; } this.td.mouthPos(it.pos); it.prev.copy(it.pos); it.vel.set(0, 0, 0); it.resting = true; it.obj.position.copy(it.pos); }
   // (out it comes: rolled to your feet, or just dropped)
   spit(toYou) { if (!this.mouthful) return; this.mouthful = false; const it = this.ball, td = this.td; if (!it || it.dead || it.heldBy) return; const p = this.g.player.head; it.resting = false; it.vel.set(toYou ? (p.x - td.x) * 0.35 : 0, 0.2, toYou ? (p.z - td.z) * 0.35 : 0); it.spin.set(3, 0, 2); this.rollT = toYou ? 2 : 0; if (toYou) { this.g.sfx('bounce', td.pos, 0.4); this.g.sfx('bark', td.pos, 0.4); this.tell('ball', this.g.player.flatMode ? "That's Teddy's ball: pick it up and throw it for him!" : "That's Teddy's ball: pick it up and throw it for him!", 5); } }
