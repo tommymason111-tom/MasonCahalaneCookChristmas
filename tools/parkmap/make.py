@@ -17,7 +17,7 @@ CELL = 64; GR = 0.5; NG = int(CELL / GR) + 1; EDGE = 140; WIDE = 760      # (EDG
 _l = os.path.join(ROOT, 'tools', 'park', 'layers.json'); LAY = {}
 for i, l in enumerate(json.load(open(_l)) if os.path.exists(_l) else json.load(open(os.path.join(HERE, 'layers.json')))): LAY[l['n']] = (i, l['m'])
 LNAMES = list(LAY)      # (and any plain colour, as it's asked for: 'c:rrggbb'; or one of these another shade: 't:tarmac:r:g:b')
-USES = {'sand': 'sand', 'future': 'rough', 'reeds': 'rough', 'road': 'tarmac', 'drive': 'paving', 'cars': 't:tarmac:1.95:1.95:1.88', 'lawn': 'lawn', 'poolside': 'c:4d9f4a', 'terrace': 'c:c0957a', 'rough': 'lawn', 'path': 'slabs', 'wallpath': 'slabs', 'gravel': 'gravel', 'slab': 'slabs', 'bed': 'mud', 'base': 'slabs', 'meadow': 'rough', 'track': 'mud'}
+USES = {'sand': 'sand', 'future': 'rough', 'reeds': 'rough', 'road': 'tarmac', 'drive': 'paving', 'cars': 't:tarmac:1.9:1.88:1.95', 'lawn': 'lawn', 'poolside': 'c:4d9f4a', 'terrace': 'c:c0957a', 'rough': 'lawn', 'path': 'slabs', 'wallpath': 'slabs', 'gravel': 'gravel', 'slab': 'slabs', 'bed': 'mud', 'base': 'slabs', 'meadow': 'rough', 'track': 'mud'}
 TINT = {'future': 0.9, 'reeds': 0.78, 'rough': 0.93, 'cars': 1.0, 'gravel': 1.12, 'slab': 0.95, 'bed': 0.72, 'base': 0.86, 'meadow': 1.0, 'track': 1.05}
 USES.update(lie.LOOK); TINT['reeds'] = 0.92
 rnd = random.Random(7)
@@ -677,7 +677,7 @@ park = dict(cell=CELL, gr=GR, squares=index, streams=wtri(wetF.buffer(0.75).simp
 # ================================================================ the far view (far.py)
 import far, shade as _sh
 def fallF(x, z): p = points(x, z); a = distance(p, wallFp); b = distance(p, seaF); return -1.15 * a / (a + b + 1e-6)
-wallFp = wallF.buffer(WT / 2, cap_style='flat', join_style='mitre'); fz = far.write(os.path.join(OUT, 'far.bin'), LF, lay, [k for k in allk if meshes[k].v], CELL, page, wallF, WT, WH, fallF, KIT.far, [[rr(h['x']), rr(h['z']), rr(h['ry'], 4), h['des'], h['key'], h['num'], h['col'], h['ds'], h['i']] for h in H], [(t[1], t[2], t[4], _sh.KINDS.index(_sh.AS.get(t[0], t[0])), t[5] & 255, round(float(G.y(t[1], t[2])), 2)) for t in things if t[0].startswith(('op-tree', 'pk-'))], [[rr(t[1]), rr(t[2]), rr(t[3]), t[5]] for t in things if t[0] == 'car'], feet, ALLF, seaF, lambda F: None, GF)
+wallFp = wallF.buffer(WT / 2, cap_style='flat', join_style='mitre'); fz = far.write(os.path.join(OUT, 'far.bin'), LF, lay, [k for k in allk if meshes[k].v], CELL, page, wallF, WT, WH, fallF, KIT.far, [[rr(h['x']), rr(h['z']), rr(h['ry'], 4), h['des'], h['key'], h['num'], h['col'], h['ds'], h['i']] for h in H], [(t[1], t[2], t[4], _sh.KINDS.index(_sh.AS.get(t[0], t[0])), t[5] & 255, round(float(G.y(t[1], t[2])), 2)) for t in things if t[0].startswith(('op-tree', 'pk-', 'op-grass', 'op-shrub'))], [[rr(t[1]), rr(t[2]), rr(t[3]), t[5]] for t in things if t[0] == 'car'], feet, ALLF, seaF, lambda F: None, GF)
 say('the far view: %d KB, %d points, %d triangles (%d past the squares), %d houses beyond, %d trees' % (round(fz[0] / 1024), *fz[1:]))
 open(os.path.join(OUT, 'park.json'), 'w').write(json.dumps(park, separators=(',', ':')))
 # ================================================================ the long shadows (shade.py): what throws one is kept by, so they can be done again on their own

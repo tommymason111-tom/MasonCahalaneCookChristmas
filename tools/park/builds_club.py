@@ -5,7 +5,7 @@ import clubspec as cs
 CLEAR = 10      # (glass you can see through, near: a shape of its own; from far off it's dark, like any window)
 ZC, CO = cs.ZC, cs.ORIGIN; PO = (48.48, -.71)      # (the middle of the pool)
 RAW = dict(paving='968e85', lawn='65873b', hedge='3b5c24', timber='886e55', tiles='ababab', brick='cecdcc', deck='c4c4c4', kerb='c3bdb2'); tone = lambda lay, h, k=1.0: tuple(min(4, a * k / b) for a, b in zip(lin(h), lin(RAW[lay])))      # (the tint that makes a surface this colour, on the whole)
-more = lambda c, k: tuple(min(4, v * k) for v in c); WOOD, DOORW, PALEW = lin('4f3d36'), lin('553832'), lin('8b766a'); SKYB = lin('3fb0e6'); SKYW = (.2, .74, 1.3); CREAMW = lin('f0dfc0'); SLT = tone('tiles', '77736e'); CAPS = lin('d6cbb4'); REDB = tone('brick', '9e5f4a'); PAVE = tone('paving', 'c2977a'); MAT = lin('52b457'); BENCHW, BENCHT = lin('9a5c33'), tone('deck', '7b5c4d'); WHT = lin('eceeed')
+more = lambda c, k: tuple(min(4, v * k) for v in c); WOOD, DOORW, PALEW = lin('4f3d36'), lin('553832'), lin('8b766a'); SKYB = lin('3fb0e6'); SKYW = (.45, 1.85, 2.6); CREAMW = lin('f0dfc0'); SLT = tone('tiles', '8f8a83'); CAPS = lin('d6cbb4'); REDB = tone('brick', '9e5f4a'); PAVE = tone('paving', 'd6b097'); MAT = lin('52b457'); BENCHW, BENCHT = lin('9a5c33'), tone('deck', '7b5c4d'); WHT = lin('eceeed')
 Ef = lambda S, x, zs: Face(S, v3(x, 0, zs), v3(0, 0, -1)); Wf = lambda S, x, zn: Face(S, v3(x, 0, zn), v3(0, 0, 1)); Sf = lambda S, z, xw: Face(S, v3(xw, 0, z), v3(1, 0, 0)); Nf = lambda S, z, xe: Face(S, v3(xe, 0, z), v3(-1, 0, 0))      # (faces that look east, west, south, north, and where each starts)
 _bar = bar
 def bar(S, a, b, r, lay='plain', *q, **k):      # (a stick of wood: its grain runs along it)
@@ -120,8 +120,8 @@ def cafe(b, x, z, ry=0.0, chairs=4):
         F.quad(-.23, .23, .42, .43, -.24, 'render', SL, d1=.22, n=UP); F.quad(-.23, .23, .42, .43, -.24, 'render', dim(SL, .6), d1=.22, n=-UP); q = [F.p(-.23, .42, .22), F.p(.23, .42, .22), F.p(.23, .92, .32), F.p(-.23, .92, .32)]; S.poly(q, 'render', [(0, 0), (.3, 0), (.3, .3), (0, .3)], SL, n=F.n); S.poly(q[::-1], 'render', [(0, 0), (.3, 0), (.3, .3), (0, .3)], dim(SL, .85), n=-F.n)
         for s in (-1, 1): bar(S, F.p(s * .25, 0, -.26), F.p(s * .25, .64, -.22), .012, 'plain', FR, n=4); bar(S, F.p(s * .25, 0, .3), F.p(s * .25, .64, .2), .012, 'plain', FR, n=4); bar(S, F.p(s * .25, .64, -.24), F.p(s * .25, .64, .26), .015, 'plain', FR, n=4); bar(S, F.p(s * .24, .42, .22), F.p(s * .24, .94, .325), .012, 'plain', FR, n=4)
 def sunbed(b, x, z, ry, up=.55):
-    """a black woven lounger with a pale grey cushion, its back up a bit. Its foot points along +z turned by ry"""
-    S = b.S; F = Face(S, v3(x, 0, z), v3(math.cos(ry), 0, -math.sin(ry))); W_, C_ = lin('232324'), lin('b2b6b7'); P = F.p; b.solid(x, z, .7, 2.0, .75, ry); f0 = -.28; L = .78; a = up; tip = (.36 + math.sin(a) * L, f0 - math.cos(a) * L)
+    """a black woven lounger with a grey cushion, its back up a bit. Its foot points along +z turned by ry"""
+    S = b.S; F = Face(S, v3(x, 0, z), v3(math.cos(ry), 0, -math.sin(ry))); W_, C_ = lin('232324'), lin('596166'); P = F.p; b.solid(x, z, .7, 2.0, .75, ry); f0 = -.28; L = .78; a = up; tip = (.36 + math.sin(a) * L, f0 - math.cos(a) * L)
     F.box(-.34, .34, .2 if not S.far else .05, .34, f0 - .02, 1.0, 'deck' if not S.far else 'plain', W_, faces='flrt'); F.box(-.3, .3, .34, .43, f0, .97, 'render', C_, faces='flrt' if not S.far else 'flrt')
     for u0, u1, k0, k1, t in ((-.34, .34, -.03, .0, W_), (-.3, .3, 0, .085, C_)):
         n = (math.cos(a), math.sin(a)); g = lambda s, k: ((.36 if s == 0 else tip[0]) + n[0] * k, (f0 if s == 0 else tip[1]) + n[1] * k); q = lambda u, s, k: P(u, *g(s, k)); nn = nrm(UP * n[0] + F.n * n[1]); S.poly([q(u0, 0, k1), q(u1, 0, k1), q(u1, 1, k1), q(u0, 1, k1)], 'render', [(0, 0), (.4, 0), (.4, .5), (0, .5)], t, n=nn)
@@ -216,22 +216,32 @@ def clubhouse(far):
     top = lambda x: min(cs.RIDGE[1], cs.RIDGE[1] + (x - X0) * -t) - .02
     for K, uu in ((Sf(S, zs, RB), 1), (Nf(S, zn, cs.FRONT), -1)):
         D = cs.FRONT - RB; o = [(0, 0), (D, 0), (D, E + .05), (X0 - RB, 4.86), (0, 4.95)] if uu > 0 else [(0, 0), (D, 0), (D, 4.95), (cs.FRONT - X0, 4.86), (0, E + .05)]; K.shape(o, 0, 'lap', dim(WOOD, .95))
-    Tb = lin('e6e8e8'); K = Wf(S, RB, zn - .02); D = zs - zn + .04; K.quad(0, D, 3.0, 4.98, 0, 'render', SKYW); H = Ef(S, X0 + .03, zs + .06); H.box(0, D + .08, 4.86, 5.06, -.3, 0, 'render', lin('b4b6b9'), faces='flrkt'); [H.box(i * 1.6 - .006, i * 1.6 + .006, 4.86, 5.062, 0, .003, 'plain', lin('8a8d92'), faces='f') for i in range(1, 15)] if not far else None
-    def felt(x0, x1, z0, z1, y, tint, edge=.16, fc=lin('4a4038'), over=.12):
-        rg = np.random.default_rng(int(abs(x0 * 7 + z0 * 3) * 10)); a0, a1, c0, c1 = x0 - over, x1, z0 - over, z1 + over; nx, nz = max(2, round((a1 - a0) / (.8 if far else .34))), max(3, round((c1 - c0) / (1.8 if far else .85))); base, worn, stain = (np.array(c) for c in tint)
-        ph = rg.uniform(0, 6, nx + 1); age = rg.uniform(0, 1, nx + 1); P0, P1 = rg.uniform(0, 6, 2)      # (it weathers in long streaks, sheet by sheet)
-        def col(i, j): x, z = a0 + (a1 - a0) * i / nx, c0 + (c1 - c0) * j / nz; slow = math.sin(x * .42 + P0) * math.sin(z * .5 + P1 + x * .2); w = min(1, max(0, -.05 + .75 * age[i] * (.6 + .4 * math.sin(z * .7 + ph[i])) + .5 * slow + rg.uniform(-.07, .07))); d = min(1, max(0, .9 * age[nx - i] * math.sin(z * .45 + ph[nx - i]) - .35 * slow)); q = base * (1 - w) + worn * w; return tuple(q * (1 - d * .7) + stain * d * .7)
-        C = [[col(i, j) for j in range(nz + 1)] for i in range(nx + 1)]; X_ = lambda i: a0 + (a1 - a0) * i / nx; Z_ = lambda j: c0 + (c1 - c0) * j / nz
-        for i in range(nx):
-            for j in range(nz): u, v, p, q = X_(i), X_(i + 1), Z_(j), Z_(j + 1); S.poly([v3(u, y, q), v3(v, y, q), v3(v, y, p), v3(u, y, p)], 'render', [(u / 1.6, q / 1.6), (v / 1.6, q / 1.6), (v / 1.6, p / 1.6), (u / 1.6, p / 1.6)], tuple(base), n=UP, tints=[C[i][j + 1], C[i + 1][j + 1], C[i + 1][j], C[i][j]])
-        if not far and (c1 - c0) * (a1 - a0) > 20:
-            for _ in range(int((a1 - a0) * (c1 - c0) / 26) + 1): w, d = rg.uniform(.5, 1.4), rg.uniform(.4, 1.0); u, p = rg.uniform(a0 + .4, a1 - w - .4), rg.uniform(c0 + .4, c1 - d - .4); S.poly([v3(u, y + .009, p + d), v3(u + w, y + .009, p + d), v3(u + w, y + .009, p), v3(u, y + .009, p)], 'render', [(0, 0), (w / 1.6, 0), (w / 1.6, d / 1.6), (0, d / 1.6)], tuple(base * rg.uniform(.45, .7)), n=UP)      # (patches)
-            for _ in range(int((a1 - a0) * (c1 - c0) / 30) + 1):      # (tide marks)
-                q = v3(rg.uniform(a0 + 1, a1 - 1), y + .011, rg.uniform(c0 + 1, c1 - 1)); R1, R2 = rg.uniform(.35, .9), rg.uniform(.3, .7); e = lambda a, k: q + v3(math.cos(a) * R1 * k * (1 + .14 * math.sin(3 * a + R1 * 9)), 0, math.sin(a) * R2 * k * (1 + .12 * math.sin(2 * a + R2 * 7))); [S.poly([e(a, .9), e(a, 1.0), e(g, 1.0), e(g, .9)][::-1], 'plain', [(0, 0)] * 4, tuple(worn * 1.0), n=UP) for a, g in ((i * math.pi / 7, (i + 1) * math.pi / 7) for i in range(14))]; S.poly([e(-i * math.pi / 7, .9) for i in range(14)], 'plain', [(0, 0)] * 14, tuple(base * .62), n=UP)
+    Tb = lin('e6e8e8'); K = Wf(S, RB, zn - .02); D = zs - zn + .04; K.quad(0, D, 3.0, 4.98, 0, 'render', (.44, 3.0, 3.9)); H = Ef(S, X0 + .03, zs + .06); H.box(0, D + .08, 4.86, 5.06, -.3, 0, 'render', lin('b4b6b9'), faces='flrkt'); [H.box(i * 1.6 - .006, i * 1.6 + .006, 4.86, 5.062, 0, .003, 'plain', lin('8a8d92'), faces='f') for i in range(1, 15)] if not far else None
+    def felt(x0, x1, z0, z1, y, tint, edge=.16, fc=lin('4a4038'), over=.12, down=False):
+        sd = int(abs(x0 * 7 + z0 * 3) * 10); rg = np.random.default_rng(sd); a0, a1, c0, c1 = x0 - over, x1, z0 - over, z1 + over; base, worn, stain = (tuple(c) for c in tint); big = (c1 - c0) * (a1 - a0) > 20
+        def T(x, z, k):      # (each sheet its own age; long pale streaks where it's been walked on and dried out, brown where the water's stood; black dirt along every edge)
+            q = mul_(base, .9 + .16 * _h(k, 1, sd)); u, v = (z, x) if down else (x, z); s = vn(u * 2.4 + 3, v * .17, sd) * .62 + vn(u * 5.1, v * .3, sd + 6) * .38; q = mix_(q, worn, .9 * step_(.5, .86, s) * (.45 + .55 * vn(v * .45, u * .8, sd + 2))); q = mul_(q, 1 - .5 * step_(.55, .9, vn(u * 3.3 + 11, v * .2, sd + 7)))
+            q = mix_(q, stain, .75 * step_(.52, .76, fb(x * .24 + 9, z * .3, sd + 3))); q = mul_(q, .9 + .2 * vn(x * 1.1, z * 1.9, sd + 4)); e = min(x - a0, z - c0, c1 - z, a1 - x); return mix_(q, (.018, .017, .018), .88 * math.exp(-max(0, e) / .16)) if big else q
+        ns = max(1, round(c1 - c0)); nx = max(2, round((a1 - a0) / ((1.5 if far else .8) if down else (.6 if far else .36)))); m = (2 if far else 3) if down else 1
+        for k in range(ns):
+            zz = [c0 + (c1 - c0) * (k + h / m) / ns for h in range(m + 1)]; xx = [a0 + (a1 - a0) * i / nx for i in range(nx + 1)]; o = len(S.P)
+            for x in xx:
+                for z in zz: S.P.append(v3(x, y, z)); S.N.append(UP); S.UV.append((z / 1.6, x / 1.6) if down else (x / 1.6, z / 1.6)); S.C.append(T(x, z, k)); S.L.append(LAY['render']); S.K.append(OWN)
+            for i in range(nx):
+                for h in range(m): a, b_ = o + i * (m + 1) + h, o + (i + 1) * (m + 1) + h; S.I += [(a, a + 1, b_ + 1), (a, b_ + 1, b_)] if (i + h) % 2 else [(a, a + 1, b_), (a + 1, b_ + 1, b_)]
+            S.F.append((o, len(S.P) - o, 2))
+            if k and not far: xs_ = xx[::2] + ([xx[-1]] if len(xx) % 2 == 0 else []); [S.poly([v3(p, y + .006, zz[0] + .035), v3(q, y + .006, zz[0] + .035), v3(q, y + .006, zz[0]), v3(p, y + .006, zz[0])], 'plain', [(0, 0)] * 4, base, n=UP, tints=[mul_(T(v, zz[0], k), .5) for v in (p, q, q, p)]) for p, q in zip(xs_, xs_[1:])]      # (the lap over the next one)
+        if big:
+            sheet_ = lambda z: min(ns - 1, max(0, int((z - c0) / (c1 - c0) * ns)))
+            for _ in range(int((a1 - a0) * (c1 - c0) / 55) + 1):      # (squares of newer felt torched over the leaks)
+                w, d = rg.uniform(.6, 1.7), rg.uniform(.45, 1.1); u, p = rg.uniform(a0 + .4, a1 - w - .4), rg.uniform(c0 + .4, c1 - d - .4); q = mul_(base, rg.uniform(.7, .95)); S.poly([v3(u, y + .009, p + d), v3(u + w, y + .009, p + d), v3(u + w, y + .009, p), v3(u, y + .009, p)], 'render', [(0, 0), (w / 1.6, 0), (w / 1.6, d / 1.6), (0, d / 1.6)], q, n=UP, tints=[mul_(q, rg.uniform(.85, 1.2)) for _ in range(4)])
+            for h in range(6 if down else 0):      # (where the water stands: a pale tide mark, darker inside)
+                n = 9 if far else 16; c = (rg.uniform(a0 + 1, a1 - 1), rg.uniform(c0 + .8, c1 - .8)); R1, R2, f1, f2 = rg.uniform(.45, 1.5), rg.uniform(.3, .75), rg.uniform(0, 6), rg.uniform(0, 6); e = lambda i, k: (lambda a: (min(a1 - .05, max(a0 + .1, c[0] + math.cos(a) * R1 * k * (1 + .16 * math.sin(3 * a + f1)))), min(c1 - .1, max(c0 + .1, c[1] + math.sin(a) * R2 * k * (1 + .14 * math.sin(2 * a + f2))))))(-i * 2 * math.pi / n); here = T(*c, sheet_(c[1])); rim = mix_(here, worn, .6); inn = mul_(here, .8); kk = [(1.25, None), (1.0, rim), (.8, inn)]; col = lambda q, t: T(*q, sheet_(q[1])) if t is None else tuple(t)
+                for (k0, t0), (k1, t1) in zip(kk, kk[1:]):
+                    for i in range(n): qs = [e(i, k0), e(i + 1, k0), e(i + 1, k1), e(i, k1)]; S.poly([v3(q[0], y + .011, q[1]) for q in qs], 'render', [(q[0] / 1.6, q[1] / 1.6) for q in qs], base, n=UP, tints=[col(qs[0], t0), col(qs[1], t0), col(qs[2], t1), col(qs[3], t1)], noao=True)
+                S.poly([v3(e(i, .8)[0], y + .011, e(i, .8)[1]) for i in range(n)], 'render', [(e(i, .8)[0] / 1.6, e(i, .8)[1] / 1.6) for i in range(n)], inn, n=UP, noao=True)
         for K, D in ((Wf(S, x0 - over, z0 - over), z1 - z0 + 2 * over), (Sf(S, z1 + over, x0 - over), x1 - x0 + over), (Nf(S, z0 - over, x1), x1 - x0 + over)): K.box(0, D, y - edge, y + .03, -.03, 0, 'upvc', fc, faces='fb' if not far else 'f'); (S.poly([K.p(0, y - edge + .02, -over), K.p(D, y - edge + .02, -over), K.p(D, y - edge + .02, 0), K.p(0, y - edge + .02, 0)], 'upvc', [(0, 0)] * 4, dim(fc, .7), n=-UP) if not far else None)
-        n = int((x1 - x0) / 1.0); tint = tuple(tint[0])      # (the laps in the felt)
-        if not far: [S.poly([v3(x0 + i, y + .006, z1 + over), v3(x0 + i + .05, y + .006, z1 + over), v3(x0 + i + .05, y + .006, z0 - over), v3(x0 + i, y + .006, z0 - over)], 'plain', [(0, 0)] * 4, dim(tint, .72), n=UP) for i in range(1, n)]
-    BR = (lin('7d675d'), lin('a8968c'), lin('7e5344')); felt(4.75, RB, zn, zs, 3.28, (lin('7f7269'), lin('a1958b'), lin('61524a')), .2, lin('2e2622')); felt(XB, 4.75, zn, zs, 3.08, BR, .18, lin('2e2622'), over=.25); felt(XW, XB - .25, -7.6, 2.0, 2.94, (lin('5f6472'), lin('c3c9d6'), lin('57463f')), .22, lin('1f1b1a'), .34); felt(-2.3, 8.9, -14.5, zn - .22, 2.8, (lin('b0afb8'), lin('dcdde4'), lin('8b8487')), .2, lin('332e2b')); felt(-2.3, XB - .13, zn - .1, -8.06, 2.79, BR, .18, lin('2e2622'), 0)
+    BR = (lin('7b665b'), lin('c0b0a8'), lin('71503f')); felt(4.75, RB, zn, zs, 3.28, (lin('74635a'), lin('b3a59c'), lin('5a483f')), .2, lin('2e2622')); felt(XB, 4.75, zn, zs, 3.08, BR, .18, lin('2e2622'), over=.25); felt(XW, XB - .25, -7.6, 2.0, 2.94, (lin('50658f'), lin('b3c4e2'), lin('544a4d')), .22, lin('1a1716'), .34, True); felt(-2.3, 8.9, -14.5, zn - .22, 2.8, (lin('b0afb8'), lin('dcdde4'), lin('8b8487')), .2, lin('332e2b'), down=True); felt(-2.3, XB - .13, zn - .1, -8.06, 2.79, BR, .18, lin('2e2622'), 0)
     if not far:      # (a lead strip up the foot of each step, soil pipes through the felt, a cable strung over it all)
         [S.poly([v3(x, y + .012, zs + .1), v3(x + .16, y + .012, zs + .1), v3(x + .16, y + .012, zn - .1), v3(x, y + .012, zn - .1)], 'plain', [(0, 0)] * 4, lin('5b5a5c'), n=UP) for x, y in ((RB - .17, 3.28), (4.58, 3.08))]
         for x, y, z in ((1.6, 3.08, 7.5), (2.4, 3.08, -6.5), (6.1, 3.28, 9.6), (-5.2, 2.94, -5.8), (-12.6, 2.94, -.4), (3.2, 2.8, -12.4)): bar(S, v3(x, y, z), v3(x, y + .34, z), .055, 'plain', lin('3a3a3c'), n=7); lathe(S, v3(x, y + .34, z), [(.075, 0), (.075, .04), (0, .07)], 'plain', lin('3a3a3c'), n=7); lathe(S, v3(x, y, z), [(.16, .008), (.06, .05)], 'plain', lin('54555a'), n=7)
@@ -248,6 +258,7 @@ def clubhouse(far):
         if far: [S.poly([c + K.n * g + (K.U * math.cos(a) + UP * math.sin(a)) * r * f for a in np.arange(8) * math.pi / 4], 'plain', [(0, 0)] * 8, lin(t), n=K.n) for g, f, t in ((.01, 1.08, 'a9aaa8'), (.03, .9, '3c3e41'), (.05, .3, '8a8c8c'))]; return
         A = [i * math.pi / 6 for i in range(12)]; S.poly([c + K.n * .004 + (K.U * math.cos(a) + UP * math.sin(a)) * r for a in A], 'plain', [(0, 0)] * 12, lin('3c3e41'), n=K.n); [bar(S, c + K.n * .012 - (K.U * math.cos(a) + UP * math.sin(a)) * r, c + K.n * .012 + (K.U * math.cos(a) + UP * math.sin(a)) * r, .008, 'plain', lin('c9cac8'), n=3) for a in (0, .785, 1.57, 2.356)]; K.box(u + w * .3, u + w * .46, y + .1, y + h - .1, .42, .425, 'plain', lin('c6c8c6'), faces='f'); [K.box(u + s * w * .38 - .02, u + s * w * .38 + .02, y - .05, y, 0, .4, 'plain', GREY, faces='flrb') for s in (-1, 1)]
     zu = lambda z: z - (zn - .02)
+    KP = K
     for z, w in ((3.25, 1.05), (4.8, 1.2), (6.95, 1.1)): unit(K, zu(z), 3.36, w, .84)
     K.box(zu(-.1) - .5, zu(-.1) + .5, 3.28, 4.8, 0, .3, 'lap', lin('49342c'), faces='flrt'); unit(bw, 2.0, 1.95, .95, .78)
     WG = lin('bcae9c'); n_ = 5 if far else 10; bar(S, v3(-1.6, 3.35, -9.4), v3(-2.4, 3.3, -5.6), .17, 'plain', WG, METAL, n_, True); bar(S, v3(-1.6, 3.35, -9.4), v3(-1.6, 2.7, -9.75), .17, 'plain', WG, METAL, n_); bar(S, v3(-2.4, 3.0, -5.6), v3(-2.4, 3.55, -5.6), .2, 'plain', WG, METAL, n_, True); SV = lin('b6babf'); bar(S, v3(-9.0, 2.94, -1.6), v3(-9.0, 3.45, -1.6), .32, 'plain', SV, METAL, n_); bar(S, v3(-9.0, 3.45, -1.6), v3(-9.0, 3.85, -1.6), .5, 'plain', SV, METAL, n_, True, r1=.42); Z = Wf(S, -15.7, -4.1); Z.box(0, 1.5, 2.96, 3.7, -.5, .2, 'upvc', lin('c9c9ca'), faces='flrkt'); Z.box(.7, 1.35, 3.05, 3.6, .2, .205 if not far else .24, 'plain', lin('4c4a48'), faces='f'); bar(S, v3(-8.6, 3.05, -1.5), v3(-1.4, 3.05, -1.5), .07, 'plain', lin('b9a591'), n=4 if far else 6); Q_ = [v3(-1.4, 3.14, -1.5), v3(.6, 3.12, -2.9), v3(2.2, 3.12, -4.6), v3(4.7, 3.14, -2.6), v3(4.8, 3.33, -2.6), v3(RB, 3.33, -.6)]; [bar(S, a_, b_, .02, 'plain', lin('2a2624'), n=3) for a_, b_ in zip(Q_, Q_[1:])]
@@ -255,6 +266,10 @@ def clubhouse(far):
     for z in (ZC + 8.35, ZC + 4.25, ZC - 4.25, ZC - 8.35): hang(S, main_, 0, (zs + .22) - z, 3.35, .98, 1.2, lin('4a4340'), lin('c3cfd9'))
     # ---- a few small lights along the gutter, and no more: it's Christmas, but it's their front
     if not far: y = E - .16; [lights(S, [(cs.EAVE[0] + .16, y, z0), (cs.EAVE[0] + .16, y, z1)], step=.5, size=.02, sag=.03) for z0, z1 in ((zs, ZC + 2.4), (ZC - 2.4, zn))]
+    zp = lambda z: z; dr = [(z, 3.4, .7, .3) for z in (3.25, 4.8, 6.95)] + [(4.0, 1.95, 1.5, .34), (7.6, 2.6, 1.2, .2), (3.45, 1.2, .8, .25), (4.95, 1.2, .8, .25)]
+    flakes(bw, .1, wd - .1, 0, 1.5, 34, 5); flakes(s_, .1, RB - XB - .1, 0, 1.6, 18, 6); flakes(KP, .3, zs - zn - .3, 3.3, 4.8, 22, 7)
+    BLUE = painted(runs=dr); CRM = painted(MUD, .45)
+    weather(S, {'render': dict(near=(.36, .55), far=(1.3, 1.1), fn=lambda a, c: a.y1 > 2.9 and BLUE(a, c) or (CRM(a, c) if a.y1 < 1 else c), least=.4), 'lap': dict(near=(1.1, .8), far=(3, 1.5), fn=boards, least=.9), 'timber': dict(near=(.9, .8), far=(2, 1.4), fn=boards), 'tiles': dict(near=(.9, 1.1), far=(1.8, 1.8), fn=slates), 'brick': dict(near=(.4, .3), far=(3, 3), fn=bricks, least=.3)})
     # ---- what's solid: its walls (the room itself is open), and all that's shut off behind
     r = cs.ROOM; w = cs.T
     for x0, x1, z0, z1 in ((r['x0'], cs.FRONT, zn, r['z0']), (r['x0'], cs.FRONT, r['z1'], zs), (r['x1'], cs.FRONT, r['z0'], ZC - 1.87), (r['x1'], cs.FRONT, ZC + 1.87, r['z1']), (cs.FRONT, cs.GABLE, ZC - HW, ZC - 1.87), (cs.FRONT, cs.GABLE, ZC + 1.87, ZC + HW), (cs.PORCH['x1'], cs.GABLE, ZC - HW, ZC - .94), (cs.PORCH['x1'], cs.GABLE, ZC + .94, ZC + HW), (r['x0'] - .3, r['x0'], r['z0'], r['z1'])): b.solid((x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0, 3.0)
@@ -274,8 +289,9 @@ def shift(b, x, z):
 WALLP = [18.6, 12.7, 6.9, 2.5, -.1, -5.0, -9.6]      # (the wall by the pool, and its piers: the way through to the pool is between the fourth and the fifth, opposite the doors)
 def poolwall(b, p, q, post=True, h=.45, top=1.55): lowwall(b, p, q, h); L = math.hypot(q[0] - p[0], q[1] - p[1]); e = .23 / L; m = lambda t: (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t); arches(b, m(e), m(1 - e), h, top)
 def terrace(far):
+    from shapely.geometry import Polygon
     b = Build('terrace', far, [], CO, RY); S = b.S; N0 = -16.7
-    ground(S, TERRACE, .012, 'paving', PAVE)
+    TR_ = Polygon(TERRACE); [S.flat(list(q.exterior.coords)[:-1], .012, 'paving', PAVE) for q in constrained_delaunay_triangles(TR_).geoms]
     for z0, z1 in zip(WALLP, WALLP[1:]):
         if (z0, z1) != (2.5, -.1): poolwall(b, (WX, z0), (WX, z1), h=.6, top=1.72)
     for z in WALLP: bpier(b, WX, z, 2.16, .45, True)
@@ -308,6 +324,7 @@ def terrace(far):
     c = v3(22.55, 0, 18.9); K = lin('2c3330'); bar(S, c, c + UP * 3.95, .05, 'plain', K, n=8 if not far else 4); b.solid(c[0], c[2], .14, .14, 4)
     if not far: lathe(S, c, [(.1, 0), (.1, .5), (.06, .56)], 'plain', K, n=8); lathe(S, c, [(.05, 3.9), (.2, 4.0), (.26, 4.22), (.3, 4.24), (.3, 4.28), (.06, 4.42), (0, 4.46)], 'plain', K, n=8); lathe(S, c, [(.2, 4.01), (.25, 4.2)], 'plain', lin('e6e0cc'), GLOW, 8)
     else: bar(S, c + UP * 3.9, c + UP * 4.4, .24, 'plain', K, n=5, caps=True)
+    weather(S, {'paving': dict(near=(.9, .9), far=(3, 3), fn=paved(ways([[(17.6, 22), (18.2, 13), (18.3, 0), (18.3, -12), (15.8, -18)], [(14.4, 1.8), (18.3, 1.6), (24, 1.2)]], 1.1), (('x', 13.4), ('x', WX), ('z', -16.5))), least=.05), 'brick': dict(near=(.75, .3), far=(4, 2), fn=bricks, least=.25)})
     return shift(b, 18.4, 1.0)
 
 # ---------------------------------------------------------------- leaves
@@ -349,12 +366,12 @@ def bares(far):
 def pool(far):
     from shapely.geometry import Polygon, LineString
     HX, HZ = 7.2, 12.32; b = Build('pool', far, [], CO, RY); S = b.S; WL, DP = -.1, 1.3; X, Z = PO; hole = [(X - HX, Z + HZ), (X + HX, Z + HZ), (X + HX, Z - HZ), (X - HX, Z - HZ)]; ST = tone('kerb', 'ebe6da'); k, o = .5, .045
-    ground(S, list(Polygon(MATTING).buffer(.09, join_style=2).exterior.coords)[:-1], .012, 'render', MAT, hole=Polygon([(X - HX - k, Z + HZ + k), (X + HX + k, Z + HZ + k), (X + HX + k, Z - HZ - k), (X - HX - k, Z - HZ - k)]))
     TURF = Polygon(MATTING).difference(Polygon([(X - HX - k, Z + HZ + k), (X + HX + k, Z + HZ + k), (X + HX + k, Z - HZ - k), (X - HX - k, Z - HZ - k)]))
+    TM = lin('80cf72'); [S.flat(list(q.exterior.coords)[:-1], .012, 'render', TM) for q in constrained_delaunay_triangles(Polygon(MATTING).buffer(.09, join_style=2).difference(Polygon([(X - HX - k, Z + HZ + k), (X + HX + k, Z + HZ + k), (X + HX + k, Z - HZ - k), (X - HX - k, Z - HZ - k)]))).geoms]
     if not far:
-        for i, u in enumerate(np.arange(WX, 62.5, 2.0)):      # (the joins)
+        for i, u in enumerate(np.arange(24, 62.5, 2.0)):      # (the joins)
             for g in getattr(TURF.intersection(LineString([(u, -40), (u, 40)])), 'geoms', [TURF.intersection(LineString([(u, -40), (u, 40)]))]):
-                if g.length > .5: (x0, z0), (x1, z1) = g.coords[0], g.coords[-1]; S.poly([v3(u - .012, .016, max(z0, z1)), v3(u + .012, .016, max(z0, z1)), v3(u + .012, .016, min(z0, z1)), v3(u - .012, .016, min(z0, z1))], 'plain', [(0, 0)] * 4, dim(MAT, .96), n=UP)
+                if g.length > .5: (x0, z0), (x1, z1) = g.coords[0], g.coords[-1]; S.poly([v3(u - .012, .016, max(z0, z1)), v3(u + .012, .016, max(z0, z1)), v3(u + .012, .016, min(z0, z1)), v3(u - .012, .016, min(z0, z1))], 'plain', [(0, 0)] * 4, dim(TM, .6), n=UP)
     for i in range(4):
         p, q = hole[i], hole[(i + 1) % 4]; F = Face(S, v3(p[0], 0, p[1]), v3(q[0] - p[0], 0, q[1] - p[1])); L = math.hypot(q[0] - p[0], q[1] - p[1]); P = F.p; m = M['kerb']
         S.poly([P(-k, o, k), P(L + k, o, k), P(L, o, 0), P(0, o, 0)], 'kerb', [(-k / m, 0), ((L + k) / m, 0), (L / m, k / m), (0, k / m)], ST, n=UP); S.poly([P(-k, 0, k), P(L + k, 0, k), P(L + k, o, k), P(-k, o, k)], 'kerb', [(0, 0), (L / m, 0), (L / m, .03), (0, .03)], dim(ST, .85)); nj = round(L / .5); [S.poly([P(L * j / nj - .005, o + .002, k), P(L * j / nj + .005, o + .002, k), P(L * j / nj + .005, o + .002, 0), P(L * j / nj - .005, o + .002, 0)], 'plain', [(0, 0)] * 4, lin('a9a69e'), n=UP) for j in range(0 if not far else 9999, nj + 1)]; I = Face(S, P(L, 0, 0), -F.U)
@@ -363,14 +380,14 @@ def pool(far):
         for j in range(n): u0, u1 = L * j / n, L * (j + 1) / n; f = 1.27 / 1.6; S.poly([I.p(u0, -DP, 0), I.p(u1, -DP, 0), I.p(u1, -.03, 0), I.p(u0, -.03, 0)], 'plain', [(a0, b0), (a1, b0), (a1, b0 + (b1 - b0) * f), (a0, b0 + (b1 - b0) * f)], WHITE, SIGN, n=I.n, tints=[sh(-DP), sh(-DP), sh(0), sh(0)], noao=True)
         for j in range(round(L / 5)): u = L * (j + .5) / round(L / 5); F.box(u - .18, u + .18, o - .01, o + .004, .06, .2, 'plain', lin('3b3e42'), faces='ft')      # (the drains along the edge)
     if not far:
-        nx, nz = 9, 15; a0, b0, a1, b1 = SHEET['tile']; t = [(.22, .72, 1.0)] * 4; XX = np.linspace(X - HX, X + HX, nx + 1); ZZ = np.linspace(Z - HZ, Z + HZ, nz + 1)
+        nx, nz = 9, 15; a0, b0, a1, b1 = SHEET['tile']; t = [(.12, .78, 1.0)] * 4; XX = np.linspace(X - HX, X + HX, nx + 1); ZZ = np.linspace(Z - HZ, Z + HZ, nz + 1)
         for i in range(nx):
             for j in range(nz): S.poly([v3(XX[i], -DP, ZZ[j + 1]), v3(XX[i + 1], -DP, ZZ[j + 1]), v3(XX[i + 1], -DP, ZZ[j]), v3(XX[i], -DP, ZZ[j])], 'plain', [(a0, b0), (a1, b0), (a1, b1), (a0, b1)], WHITE, SIGN, n=UP, tints=t, noao=True)
         for i in range(4): F = Face(S, v3(X - HX, 0, Z - HZ), (1, 0, 0)); y = -.32 - i * .245; F.box(0, 3.2, -DP, y, 0, .34 * (i + 1), 'render', tuple(v * (1 + y * .25) for v in (.3, .62, .86)), faces='frt')
         [S.poly([v3(x - .13, -DP + .004, Z + HZ - 1.4), v3(x + .13, -DP + .004, Z + HZ - 1.4), v3(x + .13, -DP + .004, Z - HZ + 1.6), v3(x - .13, -DP + .004, Z - HZ + 1.6)], 'plain', [(0, 0)] * 4, lin('1f5fa8'), n=UP, noao=True) for x in (X - 3.6, X, X + 3.6)]
         for x, g in ((X - HX - k + .1, 1), (X + HX + k - .1, -1)):
             for z in (Z - 9, Z - 3, Z + 3, Z + 9): S.poly([v3(x + dx, o + .003, z + dz) for dx, dz in ((-.0, .16), (.3 * g, .16), (.3 * g, -.16), (-.0, -.16))][::g], 'plain', [(0, 0)] * 4, lin('2f6fb4'), n=UP); S.poly([v3(x + dx, o + .005, z + dz) for dx, dz in ((.08 * g, .05), (.22 * g, .05), (.22 * g, -.05), (.08 * g, -.05))][::g], 'plain', [(0, 0)] * 4, WHT, n=UP)
-    else: S.poly([v3(x, WL, z) for x, z in hole], 'plain', [(0, 0)] * 4, lin('5fc0ee'), OWN, n=UP, noao=True)
+    else: S.poly([v3(x, WL, z) for x, z in hole], 'plain', [(0, 0)] * 4, (.36, 1.62, 2.4), OWN, n=UP, noao=True); [S.poly([v3(*q) for q in w], 'plain', [(0, 0)] * 4, lin(t), n=UP, noao=True) for w, t in (([(X + HX - .42, WL + .03, Z + HZ), (X + HX, WL + .03, Z + HZ), (X + HX, WL + .03, Z - HZ), (X + HX - .42, WL + .03, Z - HZ)], '2f74c4'), ([(X - HX, WL + .03, Z - HZ + .5), (X + HX, WL + .03, Z - HZ + .5), (X + HX, WL + .03, Z - HZ), (X - HX, WL + .03, Z - HZ)], '2f74c4'))]
     b.water = dict(y=WL, x=HX, z=HZ); CH = lin('dfe4e6'); T3 = 3 if far else 6
     def ladder(x, z, n):
         n = v3(*n); s = np.cross(UP, n)
@@ -386,14 +403,14 @@ def pool(far):
     for i, (x, z) in enumerate(((35.1, 7.7), (35.1, 3.2), (35.1, -5.3), (35.1, -9.8))): brolly(b, x, z, WP, 2.5, True, 20 + i)
     brolly(b, 39.0, 15.6, WP, 2.7, True, 31); picnic(b, 36.7, 15.7, .15, base=False); litter_(b, 26.0, 16.9)
     # the south side: the eight-sided shed, two small ones, the pool's blue cover on its roller, and a brick wall along behind
-    OG, OR = lin('6b9da4'), lin('5a4c45'); c = v3(33.75, 0, 20.05); R = 2.0; E = 2.25; A = [(i + .5) * math.pi / 4 for i in range(9)]; e = lambda a, r, y: c + v3(math.cos(a) * r, y, math.sin(a) * r)
+    OG, OR = lin('8dbcbb'), lin('75665c'); c = v3(33.75, 0, 20.05); R = 2.0; E = 2.25; A = [(i + .5) * math.pi / 4 for i in range(9)]; e = lambda a, r, y: c + v3(math.cos(a) * r, y, math.sin(a) * r)
     for i in range(8):
         a, a1 = A[i], A[i + 1]; p, q = e(a, R, 0), e(a1, R, 0); F = Face(S, q, p - q); L = np.linalg.norm(p - q); F.box(0, L, 0, E, -.02, 0, 'lap', OG, faces='f'); nn = nrm(v3(math.cos((a + a1) / 2) * 1.05, 2.0, math.sin((a + a1) / 2) * 1.05)); m = M['tiles']; W = 2.3; S.poly([e(a1, W, E - .1), e(a, W, E - .1), e(0, 0, 3.12)], 'render', [(0, 0), (W * .765 / m, 0), (W * .383 / m, 2.4 / m)], dim(OR, 1 + .08 * (i % 3)), n=nn); bar(S, e(a, W, E - .08), e(0, 0, 3.14), .03, 'plain', lin('8d837a') if i in (1, 6) else dim(OR, .8), n=3)
         if not far: S.poly([e(a, W, E - .16), e(a1, W, E - .16), e(a1, W, E - .1), e(a, W, E - .1)], 'plain', [(0, 0)] * 4, lin('4a3d35'), n=nrm(nn * v3(1, 0, 1))); S.poly([e(a, W, E - .16), e(a1, W, E - .16), e(a1, R - .05, E - .02), e(a, R - .05, E - .02)], 'plain', [(0, 0)] * 4, lin('3f342d'), n=-UP); bar(S, e(a, W, E - .08), e(0, 0, 3.15), .03, 'plain', lin('54463d'), n=4); F.box(-.05, .05, 0, E - .06, -.01, .03, 'lap', dim(OG, .85), faces='flr')
         if i == 6 and not far: soliddoor(F, L / 2, .85, 1.95, dim(OG, .8), rev=0, hole=False, wt=OG, kick=False); F.box(.3, L - .3, 2.0, 2.06, 0, .02, 'plain', dim(OG, .6), faces='ft')
     if not far: ball(S, e(0, 0, 3.17), .07, lin('8a7f76'), n=0)
     [bar(S, e(A[i], R + .03, .04), e(A[i + 1], R + .03, .04), .035, 'plain', lin('d2d5d0'), n=4) for i in range(8)]
-    b.solid(c[0], c[2], 3.7, 3.7, 2.6); TE = lin('46666b'); GR_ = lin('aeb0b2')
+    b.solid(c[0], c[2], 3.7, 3.7, 2.6); TE = lin('5f858b'); GR_ = lin('aeb0b2')
     p = [(37.15, 21.9), (39.35, 21.9), (39.35, 19.75), (37.15, 19.75)]; [Face(S, v3(a[0], 0, a[1]), v3(q[0] - a[0], 0, q[1] - a[1])).box(0, math.hypot(q[0] - a[0], q[1] - a[1]), 0, 1.92, -.02, 0, 'lap', TE, faces='f') for a, q in zip(p, p[1:] + p[:1])]
     for F in (Sf(S, 21.9, 37.15), Nf(S, 19.75, 39.35)): F.shape([(0, 1.92), (2.2, 1.92), (1.1, 2.36)], 0, 'lap', TE); (F.box(.55, 1.65, .06, 1.8, 0, .025, 'lap', dim(TE, .85), faces='flrt'), F.box(1.09, 1.11, .06, 1.8, .025, .03, 'plain', dim(TE, .4), faces='f')) if not far and F.n[2] < 0 else None
     for s in (-1, 1): q = [v3(38.25, 2.42, 22.1), v3(38.25, 2.42, 19.55), v3(38.25 + s * 1.28, 1.9, 19.55), v3(38.25 + s * 1.28, 1.9, 22.1)]; S.poly(q, 'lap', [(0, 0), (0, 1.4), (.77, 1.4), (.77, 0)], GR_, n=nrm(v3(s * .4, 1, 0))); S.poly([w - UP * .05 for w in q], 'plain', [(0, 0)] * 4, dim(GR_, .5), n=nrm(v3(-s * .4, -1, 0))); (bar(S, q[3] + UP * -.02, q[0] + UP * -.02, .035, 'plain', WHT, n=4), bar(S, q[2] + UP * -.02, q[1] + UP * -.02, .035, 'plain', WHT, n=4)) if not far else None
@@ -429,15 +446,19 @@ def pool(far):
     poolwall(b, (WX, 18.6), (25.6, 19.55), top=1.45); G0 = v3(25.75, 0, 19.6)
     for g, d in ((v3(28.6, 0, 20.75), v3(-.62, 0, -.95)),): d = nrm(d); q = g + d * 1.55; [bar(S, p_, p_ + UP * 1.5, .03, 'plain', BLACK, n=4, caps=True) for p_ in (g, q, G0)]; rail(b, [(g[0], g[2]), (q[0], q[2])], 1.35, y=.05, gap=.12, post=3)
     # the pale slab in the far corner, a grey box on the grass by it, black railings up beside
-    S.flat(SLAB, .02, 'render', lin('dad9d3')); rail(b, [(49.0, -19.85), (49.0, -29.5)], 1.1, gap=.16); K = Sf(S, -18.7, 53.8); K.box(0, 1.6, 0, .75, -.35, .35, 'lap', lin('c4c6c4'), faces='flrk'); K.box(-.05, 1.65, .75, .82, -.4, .4, 'upvc', lin('e3e4e1'), faces='flrkt'); b.solid(54.6, -18.7, 1.7, .8, .8)
+    SB = Polygon(SLAB); IN = list(SB.buffer(-.55, join_style=2).exterior.coords)[:-1]; sb = list(SB.exterior.coords)[:-1]; sb = sb if len(sb) == len(IN) else IN      # (the paddling pool: a stone edge, and its pale cover strapped down over it)
+    for p, q in zip(sb, sb[1:] + sb[:1]): e_ = (q[0] - p[0], q[1] - p[1]); F = Face(S, v3(p[0], 0, p[1]), v3(e_[0], 0, e_[1])); F = F if F.n @ v3((p[0] + q[0]) / 2 - SB.centroid.x, 0, (p[1] + q[1]) / 2 - SB.centroid.y) > 0 else Face(S, v3(q[0], 0, q[1]), v3(-e_[0], 0, -e_[1])); F.box(0, math.hypot(*e_), 0, .16, -.5, 0, 'kerb', ST, faces='ft')
+    S.flat(IN, .2, 'render', lin('c9e2ee')); (lambda G: [S.flat([(x - .03, z0), (x + .03, z0), (x + .03, z1), (x - .03, z1)], .206, 'plain', lin('6f98b4')) for x in np.arange(SB.bounds[0] + 1.6, SB.bounds[2] - 1, 1.5) for w in [G.intersection(LineString([(x, -60), (x, 0)]))] if w.length > 1 for z0, z1 in [sorted((w.coords[0][1], w.coords[-1][1]))]])(Polygon(IN)) if not far else None; rail(b, [(49.0, -19.85), (49.0, -29.5)], 1.1, gap=.16); K = Sf(S, -18.7, 53.8); K.box(0, 1.6, 0, .75, -.35, .35, 'lap', lin('c4c6c4'), faces='flrk'); K.box(-.05, 1.65, .75, .82, -.4, .4, 'upvc', lin('e3e4e1'), faces='flrkt'); b.solid(54.6, -18.7, 1.7, .8, .8)
     rail(b, [(51.2, -31.2), (60.6, -29.8)], 1.1, gap=.16)
+    RIM = Polygon([(X - HX - k, Z + HZ + k), (X + HX + k, Z + HZ + k), (X + HX + k, Z - HZ - k), (X - HX - k, Z - HZ - k)]); g_ = 1.15; wy = ways([[(24.4, .3), (28.6, 1.3), (39.6, 1.3)], [(34.7, 12), (34.7, -14)], [(27, 19.3), (31, 17), (39, 15)], list(RIM.buffer(g_, join_style=2).exterior.coords)], .6)
+    GRS = matting(wy, RIM, Polygon(MATTING).exterior, 24); weather(S, {'render': dict(near=(1, 1), far=(2, 2), fn=lambda a, c: GRS(a, c) if a.y < .05 else stones(a, c), least=.02, only=lambda P, A: P[:, 1].max() < .05 or A > 20), 'kerb': dict(near=(.8, .3), far=(3, 1), fn=stones, least=.5), 'brick': dict(near=(.75, .3), far=(4, 2), fn=bricks, least=.25), 'lap': dict(near=(.6, .6), far=(2, 2), fn=boards, least=.8), 'plain': dict(near=(9, 9), far=(1.3, .7), fn=afar, least=100)})
     b.S.P = [p_ - v3(X, 0, Z) for p_ in b.S.P]; b.o = cs.world(X, Z); return b
 def litter_(b, x, z):
     S = b.S; T_ = lin('d8c9a2'); F = Sf(S, z, x - .24); F.box(0, .48, 0, 1.0, -.24, .24, 'plain', T_, faces='flrkt'); b.solid(x, z, .5, .5, 1.0)
     if not S.far: [Face(S, v3(x, 0, z) + o * .24 - np.cross(UP, o) * .24, np.cross(UP, o)).box(.07, .41, .72, .88, 0, .004, 'plain', (.02, .02, .02), faces='f') for o in (v3(1, 0, 0), v3(-1, 0, 0), v3(0, 0, 1), v3(0, 0, -1))]
 # ================================================================ the pool house by the cars: blue like the clubhouse's back, a dark pyramid of a roof, and its lower wings behind
 def changing(far):
-    C_ = SKYB; RT = tone('tiles', '574b46'); DW = lin('33291f'); P0_ = [(36.0, -23.4), (42.2, -23.4), (42.2, -29.6), (36.0, -29.6)]; b = Build('changing', far, P0_, CO, RY, base=('render', dim(C_, .8), .3), tint=C_, top=2.5); S = b.S; s, e, n, w = b.F; kw = dict(wt=C_, sill=None)
+    C_ = (.5, 2.3, 3.3); RT = tone('tiles', '574b46'); DW = lin('33291f'); P0_ = [(36.0, -23.4), (42.2, -23.4), (42.2, -29.6), (36.0, -29.6)]; b = Build('changing', far, P0_, CO, RY, base=('render', dim(C_, .8), .3), tint=C_, top=2.5); S = b.S; s, e, n, w = b.F; kw = dict(wt=C_, sill=None)
     window(s, 3.6, 2.2, .55, 2.0, (1, 1), (), 5, DW, rev=.08, **kw); window(w, 1.9, 1.2, 1.0, 2.0, (1, 1), (), 5, DW, **kw); soliddoor(w, 4.6, .95, 2.05, DW, wt=C_, wl='render'); b.walls()
     t = (4.6 - 2.5) / 3.1; A = Part(P0_, [t, t, t, t], 2.5, [.42, .42, .42, .42]); B2 = Part([(41.8, -26.6), (46.9, -26.6), (46.9, -33.2), (41.8, -33.2)], [(4.1 - 2.45) / 3.6, None, (4.1 - 2.45) / 3.6, False], 2.45, [.5, .25, .3, 0]); C2 = Part([(42.4, -32.8), (47.6, -32.8), (47.6, -43.6), (42.4, -43.6)], [None, .78, None, .78], 2.5, [.3, .35, .3, .35]); BD = lin('3a2f2a')
     [roof(S, [q], 'tiles', RT, lin('2b2624'), BD, drop=.16, ridge_tint=dim(RT, 1.25)) for q in (A, B2, C2)]; [gablewall(S, C2, k, 2.4, 'render', C_) for k in (0, 2)]; gablewall(S, B2, 1, 2.35, 'render', C_)
@@ -445,11 +466,11 @@ def changing(far):
     for a, q in zip(P_, P_[1:] + P_[:1]): F = Face(S, v3(a[0], 0, a[1]), v3(q[0] - a[0], 0, q[1] - a[1])); L = math.hypot(q[0] - a[0], q[1] - a[1]); [window(F, L * u, 1.2, 1.0, 2.0, (1, 1), (), 5, DW, **kw) for u in (.3, .7)] if L > 6 else None; wall(F, 0, L, 0, 2.5, F.holes, 'render', C_)
     f = Sf(S, -28.0, 42.2); glassdoors(f, 2.35, 3.6, 2.2, 3, wt=C_, kind=5, wreaths=False, tint=DW); wall(f, 0, 4.7, 0, 2.5, f.holes, 'render', C_); g = Ef(S, 46.9, -28.0); wall(g, 0, 4.8, 0, 2.5, (), 'render', C_); g = Wf(S, 42.4, -32.8); wall(g, 0, 3.2, 0, 2.5, (), 'render', C_)
     for x in (44.6, 46.75): bar(S, v3(x, 0, -26.5), v3(x, 2.4, -26.5), .06, 'lap', BD, n=4); b.solid(x, -26.5, .14, .14, 2.4)
-    S.flat([(42.2, -28), (46.9, -28), (46.9, -26.1), (42.2, -26.1)], .03, 'slabs'); [b.solid(x, z, w_, d, 2.6) for x, z, w_, d in ((39.1, -26.5, 6.2, 6.2), (44.55, -30.4, 4.7, 4.8), (45.0, -38.2, 5.2, 10.8))]; return shift(b, 42, -32)
+    S.flat([(42.2, -28), (46.9, -28), (46.9, -26.1), (42.2, -26.1)], .03, 'slabs'); [b.solid(x, z, w_, d, 2.6) for x, z, w_, d in ((39.1, -26.5, 6.2, 6.2), (44.55, -30.4, 4.7, 4.8), (45.0, -38.2, 5.2, 10.8))]; weather(S, {'render': dict(near=(.45, .55), far=(1.5, 1.3), fn=painted(), least=.4), 'tiles': dict(near=(1.1, 1.2), far=(1.8, 1.8), fn=slates)}); return shift(b, 42, -32)
 # ================================================================ the hall behind it: low and dark, brown boards and a slate roof, its gable end to the terrace
 def annexe(far):
     P = rect(5.22, 10.88); E = 2.55; t = (4.35 - 2.55) / 5.62; b = Build('annexe', far, P, (-269.38, 106.21), RY, base=('brick', REDB, .45), lay='lap', tint=WOOD, top=E - .12); S = b.S; s, e, n, w = b.F; kw = dict(tint=DOORW, wt=WOOD, wl='lap')
     [window(e, u, 1.9, .95, 2.1, (1, 1), (), 4, sill=None, **kw) for u in (2.2, 5.0, 13.2, 16.0, 18.9)]; glassdoors(e, 9.0, 2.2, 2.12, 2, kind=4, wreaths=False, **kw); [window(w, u, 1.6, 1.1, 2.1, (1, 1), (), 4, sill=None, **kw) for u in (3, 8, 13, 18)]; soliddoor(n, 3.0, 1.7, 2.1, DOORW, 2, wt=WOOD, wl='lap'); window(n, 7.3, 1.6, 1.1, 2.1, (1, 1), (), 4, sill=None, **kw); window(s, 5.2, 2.4, 1.0, 2.1, (1, 1), (), 4, sill=None, **kw); b.walls()
     R = Part(P, [None, t, None, t], E, [.35, .4, .35, .4]); roof(S, [R], 'tiles', SLT, lin('2e2a29'), dim(WOOD, .75), dim(WOOD, .55), drop=.14, ridge_tint=dim(SLT, .9)); [gablewall(S, R, k, E - .12, 'lap', dim(WOOD, .9)) for k in (0, 2)]
     [(post(F, u, .16, .45, E - .12, 0, .05), None) for F, L in ((e, e.L), (w, w.L), (n, n.L), (s, s.L)) for u in np.linspace(.08, L - .08, round(L / 2.75) + 1) if not any(h[0] - .1 < u < h[1] + .1 for h in F.holes)] if not far else None
-    [pipe(F, u, E, .4, gut=lin('2e2a29')) for F, u in ((e, .3), (e, 21.4), (w, .3), (w, 21.4))]; margin(b); return b
+    [pipe(F, u, E, .4, gut=lin('2e2a29')) for F, u in ((e, .3), (e, 21.4), (w, .3), (w, 21.4))]; weather(S, {'lap': dict(near=(1.4, 1), far=(3, 1.5), fn=boards, least=1.2), 'tiles': dict(near=(1.4, 1.4), far=(2, 2), fn=slates), 'brick': dict(near=(.8, .3), far=(4, 2), fn=bricks, least=.3)}); margin(b); return b

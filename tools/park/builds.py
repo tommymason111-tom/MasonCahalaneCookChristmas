@@ -12,7 +12,7 @@ rect = lambda x, z: [(-x, z), (x, z), (x, -z), (-x, -z)]      # (its walls: 0 so
 CREAM = lin('efe6d2'); BUFF = lin('c0a478'); PAN = lin('96583f'); LAV = lin('8f7bb0')
 
 # ================================================================ the clubhouse, its terrace, its hall, the pool and what's round it: from the family's photos
-sys.path.insert(0, HERE); exec(open(os.path.join(HERE, 'builds_club.py')).read())
+sys.path.insert(0, HERE); exec(open(os.path.join(HERE, 'builds_weather.py')).read()); exec(open(os.path.join(HERE, 'builds_club.py')).read())
 
 # ================================================================ the sales office: a show home, boarded, dark windows
 def sales(far):
@@ -138,9 +138,9 @@ def shade(S, tree, reach=2.6):
             s += 1 - o
         memo[k] = s / len(D); return memo[k]
     for b, n, no in S.F:
-        if no: continue
+        if no and no != 2: continue      # (2: small squares, each corner looked at even from far off)
         P = np.array(S.P[b:b + n]); c = P.mean(0); N_ = [np.asarray(S.N[b + i]) for i in range(n)]
-        if S.far: w = np.random.default_rng(b).dirichlet(np.ones(n) * 1.5, 6); out[b:b + n] = np.mean([see(np.dot(q, P) + N_[0] * .06, N_[0]) for q in w]); continue
+        if S.far and no != 2: w = np.random.default_rng(b).dirichlet(np.ones(n) * 1.5, 6); out[b:b + n] = np.mean([see(np.dot(q, P) + N_[0] * .06, N_[0]) for q in w]); continue
         for i in range(n): t = c - P[i]; l = np.linalg.norm(t); out[b + i] = see(P[i] + t / (l + 1e-9) * min(.02, l * .15) + N_[i] * .014, N_[i])
     return np.clip(.34 + .74 * out ** .8, 0, 1)
 
