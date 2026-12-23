@@ -183,7 +183,7 @@ export class Kit {
       const W = Math.max(512, Math.min(1024, Math.round(w * 420 / 64) * 64)), size = (opts.size || 64) * W / 512, minPx = Math.max(12, W / w * 0.035);   // ~420px a metre; letters at least 3.5cm tall
       const px = (hh) => Math.max(64, Math.min(2048, Math.round(W * hh / w / 16) * 16));
       const h0 = h; if (!opts.title) for (let i = 0; i < 4 && h < h0 * 1.3 && !signFits(text, W, px(h), size, minPx); i++) h = Math.min(h0 * 1.3, h * 1.1);   // a little taller if it helps
-      tex = signTex(text, { w: W, h: px(h), bg: opts.bg, fg: opts.fg, border: opts.border === undefined ? '#c0392b' : opts.border, size, title: opts.title, minSize: 6 });                       // ...then smaller letters: never cut off
+      tex = signTex(text, { w: W, h: px(h), bg: opts.bg, fg: opts.fg, border: opts.border === undefined ? '#c0392b' : opts.border, size, title: opts.title, minSize: 6, paper: !opts.glow && w >= 0.14, tape: !opts.glow && opts.border !== undefined && w >= 0.2 && Math.abs(rot[0]) < 0.5 ? Math.min(W * 0.05, W / w * 0.022) : 0 });                       // ...then smaller letters: never cut off
     }
     const key = w + 'x' + h;
     if (!this.geoCache.has(key)) this.geoCache.set(key, new THREE.PlaneGeometry(w, h));
