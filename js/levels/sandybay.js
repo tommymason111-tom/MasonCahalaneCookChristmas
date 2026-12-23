@@ -1021,6 +1021,7 @@ export async function buildSandyBay(scene, sel = {}) {
       k.box(FD2 - 0.03, 0.04, fz1 - fz0, LX + (FD2 - 0.03) / 2, 0.02, fzm, BLK); k.box(FD2 - 0.03, 0.04, fz1 - fz0, LX + (FD2 - 0.03) / 2, FH - 0.02, fzm, BLK);
       for (const z of [fz0 + 0.02, fz1 - 0.02]) k.box(FD2 - 0.03, FH, 0.04, LX + (FD2 - 0.03) / 2, FH / 2, z, BLK);
       k.box(0.02, FH, fz1 - fz0, xb, FH / 2, fzm, IN); k.box(FD2 - 0.05, FH - 0.08, 0.03, LX + (FD2 - 0.05) / 2 + 0.02, FH / 2, fz0 + 0.36, IN);    // the back, the divider
+      k.box(0.012, FH - 0.08, 0.03, LX + FD2 - 0.039, FH / 2, fzm, BLK);      // (the upright the two doors shut on: no light down the join)
       k.box(0.006, FH - 0.1, 0.32, xb + 0.012, FH / 2, (fz0 + 0.36 + fz1) / 2, IN); k.box(0.006, FH - 0.1, 0.3, xb + 0.012, FH / 2, (fz0 + fz0 + 0.36) / 2, 0xe2eaf0);
       const RACK = has('sb-doorrack'), SD = RACK ? 0.505 : FD2 - 0.1;      // (the shelves stop short of the racks in the doors)
       for (const y of [0.45, 0.85, 1.25]) { k.box(SD, 0.008, 0.48, LX + SD / 2 + 0.03, y, (fz0 + 0.38 + fz1) / 2, 0xdfe9ee); k.box(SD, 0.008, 0.3, LX + SD / 2 + 0.03, y + 0.05, fz0 + 0.19, 0xdfe9ee); if (RACK) { k.box(0.008, 0.016, 0.48, LX + SD + 0.03, y, (fz0 + 0.38 + fz1) / 2, 0xb4c4cc); k.box(0.008, 0.016, 0.3, LX + SD + 0.03, y + 0.05, fz0 + 0.19, 0xb4c4cc); } }
