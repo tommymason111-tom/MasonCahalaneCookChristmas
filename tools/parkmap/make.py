@@ -17,7 +17,7 @@ CELL = 64; GR = 0.5; NG = int(CELL / GR) + 1; EDGE = 140; WIDE = 760      # (EDG
 _l = os.path.join(ROOT, 'tools', 'park', 'layers.json'); LAY = {}
 for i, l in enumerate(json.load(open(_l)) if os.path.exists(_l) else json.load(open(os.path.join(HERE, 'layers.json')))): LAY[l['n']] = (i, l['m'])
 LNAMES = list(LAY)      # (and any plain colour, as it's asked for: 'c:rrggbb'; or one of these another shade: 't:tarmac:r:g:b')
-USES = {'sand': 'sand', 'future': 'rough', 'reeds': 'rough', 'road': 't:tarmac:1.36:1.5:1.47', 'drive': 'paving', 'cars': 't:tarmac:1.6:1.68:1.67', 'lawn': 'lawn', 'poolside': 'c:4d9f4a', 'terrace': 'c:c0957a', 'rough': 'lawn', 'path': 'slabs', 'wallpath': 'slabs', 'gravel': 'gravel', 'slab': 'slabs', 'bed': 'mud', 'base': 'slabs', 'meadow': 'rough', 'track': 'mud'}
+USES = {'sand': 'sand', 'future': 'rough', 'reeds': 'rough', 'road': 't:tarmac:1.36:1.63:1.6', 'drive': 'paving', 'cars': 't:tarmac:1.6:1.68:1.67', 'lawn': 'lawn', 'poolside': 'c:4d9f4a', 'terrace': 'c:c0957a', 'rough': 'lawn', 'path': 'slabs', 'wallpath': 'slabs', 'gravel': 'gravel', 'slab': 'slabs', 'bed': 'mud', 'base': 'slabs', 'meadow': 'rough', 'track': 'mud'}
 TINT = {'future': 0.9, 'reeds': 0.78, 'rough': 0.93, 'cars': 1.0, 'gravel': 1.12, 'slab': 0.95, 'bed': 0.72, 'base': 0.86, 'meadow': 1.0, 'track': 1.05}
 USES.update(lie.LOOK); TINT['reeds'] = 0.92
 rnd = random.Random(7)
