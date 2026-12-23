@@ -216,3 +216,16 @@ export function reindeer(k, fl, x, z, ry, s = 1) {
   const n = W(0.7, 1.1, 0); fl.add(n.x, n.y, n.z, 0xff2020, 0.03, true);           // Rudolph's nose
   k.blockers.push({ x0: x - 0.5 * s, x1: x + 0.5 * s, z0: z - 0.5 * s, z1: z + 0.5 * s, y1: 1.5 * s });
 }
+
+// A STANDING PHOTO'S FRAME, round a picture w x h whose middle's at `at`, leaning back as it stands (ry: which way it faces): mitred mouldings, a brighter bead
+// inside them, its velvet back held in with clips. And the strut behind it
+export function photoFrame(k, at, ry, w, h, col) {
+  const PI = Math.PI, rot = [-0.12, ry, 0], put = (g, c) => k.parts.push(part(g, c, at, rot)), box = (gw, gh, gd, x, y, z, c) => { const g = new THREE.BoxGeometry(gw, gh, gd); g.translate(x, y, z); put(g, c); };
+  const lt = new THREE.Color(col).lerp(new THREE.Color(0xffffff), 0.3).getHex(), dk = new THREE.Color(col).multiplyScalar(0.72).getHex(), RING = [[0, -0.010], [0, 0.017], [0.005, 0.021], [0.011, 0.019], [0.017, 0.0135]];      // (a moulding's section: how far in from the outside, how far forward)
+  const bar = (L, x, y, rz) => { const v = [], M = L / 2; for (let i = 0; i < RING.length - 1; i++) { const [a, b] = RING[i], [c, d] = RING[i + 1], A = [-M + a, a, b], B = [M - a, a, b], C = [M - c, c, d], D = [-M + c, c, d]; v.push(...A, ...B, ...C, ...A, ...C, ...D); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(v, 3)); g.computeVertexNormals(); g.rotateZ(rz); g.translate(x, y, 0); put(g, col); };
+  const W = w + 0.026, H = h + 0.026; bar(W, 0, -H / 2, 0); bar(W, 0, H / 2, PI); bar(H, W / 2, 0, PI / 2); bar(H, -W / 2, 0, -PI / 2);
+  for (const s of [-1, 1]) { box(w - 0.004, 0.003, 0.004, 0, s * (h / 2 - 0.0025), 0.0125, lt); box(0.003, h - 0.004, 0.004, s * (w / 2 - 0.0025), 0, 0.0125, lt); box(0.022, 0.008, 0.003, s * w * 0.28, h / 2 - 0.006, -0.0125, 0xc8b070); }
+  box(W - 0.004, H - 0.004, 0.006, 0, 0, -0.008, 0x2a2622); box(0.016, 0.012, 0.004, 0, h * 0.16, -0.013, dk);
+}
+export function photoStrut(k, at, ry, h) { const V = (x, y) => new THREE.Vector2(x, y), g = new THREE.ExtrudeGeometry(new THREE.Shape([V(-0.022, 0), V(0.022, 0), V(0.009, h * 0.7), V(-0.009, h * 0.7)]), { depth: 0.004, bevelEnabled: false }); g.translate(0, -h * 0.35, -0.002); g.rotateX(0.35); k.parts.push(part(g, 0x2a2622, at, [0, ry, 0])); }
