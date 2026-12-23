@@ -189,7 +189,10 @@ export async function buildHouse(C) {
       const blk = { x0: Math.min(hx, hx + (closed ? -w : w)), x1: Math.max(hx, hx + (closed ? -w : w)), z0: z - 0.05, z1: z + 0.05, y1: 2.0, hard: true }; (out.doorBlocks = out.doorBlocks || []).push(blk);      // (added after the walking map's made: the family can go through when it's open)
       out.doors.push(new HeavyDoor(C.scene, { name, hinge: [hx, 0.02, z], w, h: 2.0, t: 0.06, closed, open: PI / 2, speed: 7, blocker: blk, handle: [w - 0.08, 1.05, 0.05], glass: { w: w - 0.16, h: 1.72, x: w / 2, y: 1.04 },
         build: (add) => { add(new THREE.BoxGeometry(w, 0.1, 0.06), WHITE, [w / 2, 0.05, 0]); add(new THREE.BoxGeometry(w, 0.1, 0.06), WHITE, [w / 2, 1.95, 0]); add(new THREE.BoxGeometry(0.08, 2.0, 0.06), WHITE, [0.04, 1.0, 0]); add(new THREE.BoxGeometry(0.08, 2.0, 0.06), WHITE, [w - 0.04, 1.0, 0]);
-          for (const sd of [-1, 1]) add(new THREE.BoxGeometry(0.03, 0.2, 0.03), CHROME, [w - 0.08, 1.05, sd * 0.045]); } })); } }
+          for (const sd of [-1, 1]) {      // (a pull handle each side: a round bar on two stand-offs, on its plate)
+            add(new THREE.BoxGeometry(0.036, 0.26, 0.004), 0xb8bcc2, [w - 0.05, 1.05, sd * 0.032]); { const g = new THREE.CylinderGeometry(0.0095, 0.0095, 0.2, 10); add(g, CHROME, [w - 0.05, 1.05, sd * 0.062]); }
+            for (const dy of [-0.1, 0.1]) { add(new THREE.SphereGeometry(0.0125, 10, 6), CHROME, [w - 0.05, 1.05 + dy, sd * 0.062]); const g = new THREE.CylinderGeometry(0.007, 0.010, 0.03, 8); g.rotateX(sd * PI / 2); add(g, CHROME, [w - 0.05, 1.05 + dy * 0.8, sd * 0.047]); }
+            { const g = new THREE.CylinderGeometry(0.006, 0.006, 0.003, 10); g.rotateX(PI / 2); add(g, 0x202024, [w - 0.05, 0.895, sd * 0.0345]); } } } })); } }
   await step();
   // the back doorway: the black mesh fly screen across it (two halves that meet in the middle, no collider)
   {     // (the back door itself is off: just the black magnetic fly screen in the doorway, which you walk straight through)
