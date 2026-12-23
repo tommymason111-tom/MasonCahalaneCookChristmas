@@ -99,10 +99,10 @@ def rooft():      # interlocking roof tiles, nine courses to 2.6 m, frosted and 
 
 def herringbone(s, U, N):      # blocks 2U x U laid in a 90-degree herringbone -> which block (0..N*N/2), along it, across it, metres from its edge
     X, Y = s.x / U, s.y / U; i, j = np.floor(X), np.floor(Y); m = np.mod(i - j, 4); hor = (m == 0) | (m == 1); x0 = np.where(hor, i - m, i); y0 = np.where(hor, j, j - (3 - m)); L = np.where(hor, X - x0, Y - y0) * U; A = np.where(hor, Y - y0, X - x0) * U; id = (np.mod(y0, N) * N + np.mod(x0, N)).astype(int); return id, L - U, A - U / 2, np.minimum(np.minimum(L, 2 * U - L), np.minimum(A, U - A)), hor
-def blocks(s, id, X, Y, d, n, C, shares, seed, J=0.0022, cham=0.006, rough=1.0):      # concrete block paving: chamfered edges, coarse sandy faces, kiln-dried sand in the joints
+def blocks(s, id, X, Y, d, n, C, shares, seed, J=0.0022, cham=0.006, rough=1.0, stain=1.0):      # concrete block paving: chamfered edges, coarse sandy faces, kiln-dried sand in the joints
     q = lambda k, a=-1, b=1: pick(seed + k, n, id, a, b); r = np.random.default_rng(seed + 50).random(n); c0 = np.array([rgb(c) for c in C], F)[np.searchsorted(np.cumsum(shares)[:-1], r)][id]; t = stone(s, id, n, 0.16, seed + 51); f, g = s.grain(0.0032), s.grain(0.0062)
     d = d + 0.0006 * s.noise(0.015, slope=1.3); face = step(J - 0.0006, J + 0.0008, d); e = sat((d - J) / cham); st, dk = step(1.5, 2.5, g), step(1.4, 2.4, -g)
-    c = c0 * (1 + 0.07 * q(0) + 0.06 * t['big'] + 0.05 * t['mid'] + rough * (0.06 * f + 0.14 * st - 0.17 * dk) + 0.05 * (1 - e))[..., None]; jo = rgb((118, 100, 84)) * (0.80 + 0.10 * f + 0.10 * s.noise(0.06))[..., None]; moss = step(0.9, 2.2, s.noise(0.09, slope=1.3)); jo = lay(jo, rgb((74, 84, 48)), moss * 0.55); c = lay(jo, c, face)
+    c = c0 * (1 + 0.07 * q(0) + stain * (0.06 * t['big'] + 0.05 * t['mid']) + rough * (0.06 * f + 0.14 * st - 0.17 * dk) + 0.05 * (1 - e))[..., None]; jo = rgb((118, 100, 84)) * (0.80 + 0.10 * f + 0.10 * s.noise(0.06))[..., None]; moss = step(0.9, 2.2, s.noise(0.09, slope=1.3)); jo = lay(jo, rgb((74, 84, 48)), moss * 0.55); c = lay(jo, c, face)
     h = -0.0036 * (1 - face) - 0.0024 * (1 - e) + rough * face * (f * 0.00012 + g * 0.00016 - dk * 0.0004) + (q(1) * X + q(2) * Y) * 0.008 + q(3) * 0.0006 + (1 - face) * f * 0.0002; return c.astype(F), h.astype(F), face
 @surface
 def pave():      # the drive and the paths: red block paving, 200 x 100 mm, herringbone

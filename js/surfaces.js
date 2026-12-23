@@ -6,8 +6,7 @@
 //   start(place) / load(place)            fetch and unpack both houses' and this one's
 //   surf(name, per, old, dye)             one of them, for anywhere that takes a picture: per = how many metres one drawn picture covered
 //                                         there; old() draws it the old way; dye = the colour it should be on average (carpets: one pile, many colours)
-//   mat(what, opts)                       the material for it (or a plain one for a drawn picture). opts can have band: [colour's times, metres up] (siding
-//                                         that's darker at the bottom) and stripe: [how much, metres] (a mown lawn)
+//   mat(what, opts)                       the material for it (or a plain one for a drawn picture). opts can have stripe: [how much, metres] (a mown lawn)
 //   matFor(name, per, old, opts, dye)     the two together: old() is a whole material
 //   PAINTED()                             what painted walls wear: the room's coloured shapes, with a roller's stipple on the ones marked `paint` (kit.js)
 //   sharpen(renderer)                     phones and headsets: the full-size pictures, once they're here
@@ -33,9 +32,9 @@ const HOW = {
   marble: { sort: 'in', shine: 1, big: 0.02, rows: 4, cols: 2, each: 0.05 }, metro: { sort: 'in', shine: 1, big: 0.012, rows: 4, cols: 2, bond: 0.5, each: 0.03 }, wave: { sort: 'in', shine: 1.2, big: 0.02 },
   tng: { sort: 'in', shine: 0.7, big: 0.015, rows: 10, each: 0.025, boards: 1 }, oak: { sort: 'in', shine: 1, big: 0.05 }, kwood: { sort: 'in', shine: 0.8, big: 0.05 }, ktop: { sort: 'in', shine: 1, big: 0.04 }, rug: { sort: 'matte', fuzz: 0.3, big: 0.05 },
   // Nan's plot
-  siding: { sort: 'out', shine: 1, big: 0.012, rows: 8, each: 0.02, boards: 1 }, roof: { sort: 'matte', big: 0.05, rows: 4, cols: 3, each: 0.10 }, brickd: { sort: 'matte', big: 0.05, rows: 12, cols: 4, bond: 0.5, each: 0.16 }, cdeck: { sort: 'out', shine: 1, big: 0.03, rows: 7, each: 0.10, boards: 1 },
-  pslab: { sort: 'matte', big: 0.05, rows: 2, cols: 2, each: 0.05 }, turf: { sort: 'matte', fuzz: 0.22, big: 0.09 }, laurel: { sort: 'out', shine: 1, big: 0.10 }, hedge: { sort: 'matte', fuzz: 0.1, big: 0.12 },
-  lawn: { sort: 'matte', fuzz: 0.22, big: 0.12 }, paving: { sort: 'matte', big: 0.06, rows: 10, cols: 5, bond: 0.5, each: 0.09 }, tarmac: { sort: 'matte', fuzz: 0.25, big: 0.09 }, render: { sort: 'matte', big: 0.03 },
+  roof: { sort: 'matte', big: 0.05, rows: 4, cols: 3, each: 0.10 }, brickd: { sort: 'matte', big: 0.05, rows: 12, cols: 4, bond: 0.5, each: 0.16 }, cdeck: { sort: 'out', shine: 1, big: 0.03, rows: 7, each: 0.10, boards: 1 },
+  pslab: { sort: 'matte', big: 0.05, rows: 2, cols: 2, each: 0.05 }, turf: { sort: 'matte', fuzz: 0.22, big: 0.06 }, laurel: { sort: 'out', shine: 1, big: 0.10 }, hedge: { sort: 'matte', fuzz: 0.1, big: 0.12 },
+  lawn: { sort: 'matte', fuzz: 0.22, big: 0.07 }, paving: { sort: 'matte', big: 0.06, rows: 10, cols: 5, bond: 0.5, each: 0.09 }, tarmac: { sort: 'matte', fuzz: 0.25, big: 0.09 }, render: { sort: 'matte', big: 0.03 },
   // Tewkes Road, indoors then out
   slate: { sort: 'in', shine: 0.8, big: 0.04, rows: 2, cols: 2, each: 0.10 }, metrok: { sort: 'in', shine: 1, big: 0.012, rows: 16, cols: 4, bond: 0.5, each: 0.03 }, trav: { sort: 'in', shine: 0.9, big: 0.02, rows: 4, cols: 4, each: 0.05 }, travf: { sort: 'in', shine: 0.9, big: 0.03, rows: 2, cols: 2, each: 0.05 },
   mosaic: { sort: 'in', shine: 1.2, rows: 2, cols: 16, each: 0.14 }, mosaice: { sort: 'in', shine: 1.2, rows: 2, cols: 16, each: 0.14 }, gloss: { sort: 'in', shine: 1, big: 0.01, rows: 2, cols: 2, each: 0.015 }, check: { sort: 'in', shine: 0.9, big: 0.03, rows: 4, cols: 4, each: 0.05 },
@@ -66,14 +65,14 @@ const OUT = LIT + `
   { vec3 e = mix( vec3( 0.25, 0.25, 0.24 ), mix( vec3( 1.45, 1.45, 1.45 ), vec3( 0.75, 0.9, 1.15 ), smoothstep( 0.05, 0.75, suR.y ) ), smoothstep( - 0.05 - suS, 0.12 + suS, suR.y ) );
     outgoingLight = outgoingLight * ( 1.0 - 0.3 * suF * suG ) + e * suLit * suC.x * ( 0.045 + 0.55 * suF * suG ) * suG * suG; }`;
 const MATTE = 'outgoingLight *= 1.0 + suC.y * pow( 1.0 - saturate( dot( nonPerturbedNormal, geometryViewDir ) ), 3.0 );';
-const EXTRA = { out: 'if ( vMapUv.y * suA.y < suD.w ) diffuseColor.rgb *= suD.rgb;', matte: 'diffuseColor.rgb *= 1.0 + suC.z * clamp( 9.0 * sin( vMapUv.x * suA.x * suC.w ), -1.0, 1.0 );' };
+const STRIPES = 'diffuseColor.rgb *= 1.0 + suC.z * clamp( 9.0 * sin( vMapUv.x * suA.x * suC.w ), -1.0, 1.0 );';
 const PARTS = { in: IN, out: OUT, matte: MATTE };
-function dress(m, L, band, stripe) { const name = L.name, h = HOW[name] || { sort: 'matte' }, S = T.get(name), p = S.m;
-  const A = new THREE.Vector4(p[0], p[1], h.big || 0, h.each || 0), B = new THREE.Vector4(h.boards ? 0 : h.cols || 0, h.rows || 0, h.bond || 0, h.boards ? 1 : 0), C = new THREE.Vector4(h.shine || 0, h.fuzz || 0, stripe ? stripe[0] : 0, stripe ? Math.PI / stripe[1] : 0),
-    D = new THREE.Vector4(1, 1, 1, -1e6), K = L.k; if (band) D.set(band[0].r, band[0].g, band[0].b, band[1]); m.userData.solid = true; m.userData.surf = name; m.userData.noRelief = true;      // (solid: it's where it says it is, so it hides what's behind it: occlude.js)
-  m.onBeforeCompile = (sh) => { sh.uniforms.suA = { value: A }; sh.uniforms.suB = { value: B }; sh.uniforms.suC = { value: C }; sh.uniforms.suD = { value: D }; sh.uniforms.suK = { value: K };
+function dress(m, L, stripe) { const name = L.name, h = HOW[name] || { sort: 'matte' }, S = T.get(name), p = S.m;
+  const A = new THREE.Vector4(p[0], p[1], h.big || 0, h.each || 0), B = new THREE.Vector4(h.boards ? 0 : h.cols || 0, h.rows || 0, h.bond || 0, h.boards ? 1 : 0), C = new THREE.Vector4(h.shine || 0, h.fuzz || 0, stripe ? stripe[0] : 0, stripe ? Math.PI / stripe[1] : 0), K = L.k;
+  m.userData.solid = true; m.userData.surf = name; m.userData.noRelief = true;      // (solid: it's where it says it is, so it hides what's behind it: occlude.js)
+  m.onBeforeCompile = (sh) => { sh.uniforms.suA = { value: A }; sh.uniforms.suB = { value: B }; sh.uniforms.suC = { value: C }; sh.uniforms.suK = { value: K };
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n  uniform vec2 suK;').replace('#include <uv_vertex>', '#include <uv_vertex>\n  vMapUv *= suK; vNormalMapUv = vMapUv;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + (h.sort === 'out' ? 'uniform vec4 suD;' : '') + DRIFT).replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb *= suTone( vMapUv );\n  ' + (EXTRA[h.sort] || '')).replace('#include <normal_fragment_maps>', NORMAL).replace('#include <envmap_fragment>', PARTS[h.sort]); };
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + DRIFT).replace('#include <map_fragment>', '#include <map_fragment>\n  diffuseColor.rgb *= suTone( vMapUv );\n  ' + (h.sort === 'matte' ? STRIPES : '')).replace('#include <normal_fragment_maps>', NORMAL).replace('#include <envmap_fragment>', PARTS[h.sort]); };
   m.customProgramCacheKey = () => 'surf-' + h.sort; return m; }
 
 // ---------------------------------------------------------------- fetching and unpacking (as js/things.js does)
@@ -109,7 +108,7 @@ export function surf(name, per, old, dye = null) { const S = T.get(name); if (!S
   const p = Array.isArray(per) ? per : [per, per], tint = dye != null ? lin(dye) : null; if (tint) { tint.r /= S.k[0]; tint.g /= S.k[1]; tint.b /= S.k[2]; }
   L = { isSurf: true, uuid: THREE.MathUtils.generateUUID(), name, tint, k: new THREE.Vector2(p[0] / S.m[0], p[1] / S.m[1]), userData: {} };      // (k: how many pictures to one of what the shape's laid out in)
   LOOKS.set(key, L); return L; }
-export function mat(what, { band = null, stripe = null, ...opts } = {}) { if (!what.isSurf) return new THREE.MeshLambertMaterial({ map: what, ...opts }); const S = T.get(what.name), m = new THREE.MeshLambertMaterial({ map: S.c, normalMap: S.n, ...opts }); if (what.tint) m.color.multiply(what.tint); return dress(m, what, band, stripe); }
+export function mat(what, { stripe = null, ...opts } = {}) { if (!what.isSurf) return new THREE.MeshLambertMaterial({ map: what, ...opts }); const S = T.get(what.name), m = new THREE.MeshLambertMaterial({ map: S.c, normalMap: S.n, ...opts }); if (what.tint) m.color.multiply(what.tint); return dress(m, what, stripe); }
 export function matFor(name, per, old, opts = {}, dye = null) { const L = surf(name, per, () => null, dye); return L ? mat(L, opts) : old(); }
 
 // PAINTED WALLS are coloured shapes with no picture, merged with everything else in their part of the house. The ones marked `paint` have their

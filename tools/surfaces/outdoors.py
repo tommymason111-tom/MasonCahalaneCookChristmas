@@ -14,12 +14,6 @@ def tarmac():      # stones in black bitumen, worn grey on top.
     return s.out(c, st * (0.0009 + dome * 0.0011) * (0.35 + 0.8 * z) + f * 0.00008, 0.05, k=0.75, mean=OLD('sb_tarmac'))
 
 @surface
-def siding():      # Nan's boards: 150 mm, each leaning out over the one below, a faint wood grain pressed into them; in no colour of its own (white, grey, two-tone)
-    s = Sheet(2.4, 1.2, 1024, 512, seed=511); P = 0.15; r = np.floor(s.y / P).astype(int) % 8; Y = s.y - np.floor(s.y / P) * P; q = lambda k: pick(512 + k, 8, r); g1, g2, g3 = s.grain(0.22, 0.0042, 1.2), s.grain(0.10, 0.010, 1.2), s.noise(0.7, 0.03, 1.7); under = np.exp(-Y / 0.007); lip = P - Y; jx = np.array([0.42, -9, 1.31, -9, 2.05, -9, 0.92, -9], F)[r]; jt = np.exp(-((s.x - jx) / 0.0016) ** 2)
-    k = (1 + 0.014 * q(0) + 0.013 * g1 + 0.011 * g2 + 0.012 * g3) * (1 - 0.10 * np.exp(-Y / 0.030)) * (1 - 0.36 * under) * (1 + 0.05 * step(0.045, 0.012, lip)) * (1 - 0.22 * (1 - step(0.0008, 0.0030, lip))) * (1 - 0.22 * jt); c = rgb((206, 206, 206)) * k[..., None]
-    return s.out(c, 0.0105 * Y / P + 0.0015 * step(0.008, 0.0, lip) * -1 + g1 * 0.00011 + g2 * 0.00013 - 0.0006 * jt - 0.004 * (1 - step(0, 0.004, Y)), 0.22 - 0.1 * under, k=0.65, mean=NEUTRAL)
-
-@surface
 def roof():      # charcoal concrete tiles: four courses of three to the metre, in line, a roll down each
     s = Sheet(1.0, 1.0, 512, seed=521); RH, TW = 0.25, 1 / 3; r, b = np.floor(s.y / RH), np.floor(s.x / TW); X, Y = s.x - b * TW, s.y - r * RH; id = ((r % 4) * 3 + b % 3).astype(int); q = lambda k: pick(522 + k, 12, id); f, g, m = s.grain(0.0052), s.grain(0.011), s.noise(0.14, slope=1.6); t = X / TW; nose = RH - Y
     roll = np.exp(-((t - 0.665) / 0.055) ** 2); chan = np.exp(-((t - 0.755) / 0.012) ** 2); side = np.minimum(X, TW - X); sd = 1 - step(0.0015, 0.005, side); under = np.exp(-Y / 0.022); tail = step(0.0, 0.010, nose)
@@ -40,22 +34,22 @@ def cdeck():      # composite decking: dark grey boards, seven to the metre, rib
 
 @surface
 def paving():      # pale grey concrete blocks, 200 x 100 mm, stretcher bond: Nan's drive and paths
-    s = Sheet(1.0, 1.0, 1024, seed=551); id, X, Y, d = tiles(s, 0.2, 0.1, 5, 10); c, h, face = blocks(s, id, X, Y, d, 50, [(187, 185, 179), (178, 176, 170), (194, 192, 186)], (0.45, 0.3, 0.25), 552, J=0.0026, rough=0.8); jo = rgb((140, 138, 132)) * (0.92 + 0.10 * s.grain(0.003) + 0.08 * s.noise(0.05))[..., None]; c = lay(jo, c, face); return s.out(c, h, 0.04 * face, k=0.8, mean=OLD('sb_paving'))
+    s = Sheet(1.0, 1.0, 1024, seed=551); id, X, Y, d = tiles(s, 0.2, 0.1, 5, 10); c, h, face = blocks(s, id, X, Y, d, 50, [(187, 185, 179), (178, 176, 170), (194, 192, 186)], (0.45, 0.3, 0.25), 552, J=0.0031, rough=0.8, stain=0.4); jo = rgb((112, 110, 104)) * (0.92 + 0.10 * s.grain(0.003) + 0.08 * s.noise(0.05))[..., None]; c = lay(jo, c, face); return s.out(c, h, 0.04 * face, k=0.8, mean=OLD('sb_paving'))
 
 @surface
 def pslab():      # pale concrete slabs, 600 mm
     s = Sheet(1.2, 1.2, 1024, seed=561); id, X, Y, d = tiles(s, 0.6, 0.6, 2, 2, 0); t = stone(s, id, 4, 0.3, 562); f, g = s.grain(0.0034), s.grain(0.0085); face = step(0.0026, 0.0042, d + 0.0005 * s.noise(0.03, slope=1.3)); e = sat((d - 0.0034) / 0.006); pit = step(1.9, 2.7, g + 0.2 * f); ag = step(1.7, 2.6, -f)
-    c = rgb((214, 210, 200)) * (1 + 0.03 * t['tone'] + 0.03 * t['big'] + 0.025 * t['mid'] + 0.028 * f + 0.02 * g - 0.14 * pit + 0.06 * ag - 0.05 * (1 - e))[..., None]; c = lay(rgb((140, 136, 124)) * (1 + 0.10 * f + 0.10 * s.noise(0.05))[..., None], c, face)
+    c = rgb((214, 210, 200)) * (1 + 0.03 * t['tone'] + 0.016 * t['big'] + 0.016 * t['mid'] + 0.028 * f + 0.02 * g - 0.14 * pit + 0.06 * ag - 0.05 * (1 - e))[..., None]; c = lay(rgb((140, 136, 124)) * (1 + 0.10 * f + 0.10 * s.noise(0.05))[..., None], c, face)
     return s.out(c, -0.0032 * (1 - face) - 0.0016 * (1 - e) + face * (f * 0.00014 + g * 0.00012 + t['mid'] * 0.00022 - pit * 0.0006) + (t['tx'] * X + t['ty'] * Y) * 0.0025, 0.06 * face, k=0.8, mean=OLD('sb_slab'))
 
 # ---------------------------------------------------------------- grass and hedges
 @surface
 def turf():      # Nan's garden: the bright green artificial lawn, blade by blade over its curly thatch
-    s = Sheet(1.2, 1.2, 1024, seed=571); lie = s.noise(0.35, slope=2.0); B = blades(s, 135000, (0.014, 0.026), (0.0017, 0.0026), (0.4, 0.85), 572); c, h = grassy(s, B, ['#5cbd4e', '#4ca842', '#72cf60', '#3f9a3a', '#a8b468'], (0.36, 0.26, 0.20, 0.12, 0.06), '#3f5a2c', var=0.11, tip=0.36, big=0.05); c = c * (1 + 0.035 * lie)[..., None]
+    s = Sheet(1.2, 1.2, 1024, seed=571); lie = s.noise(0.35, slope=2.0); B = blades(s, 135000, (0.014, 0.026), (0.0017, 0.0026), (0.4, 0.85), 572); c, h = grassy(s, B, ['#5cbd4e', '#4ca842', '#72cf60', '#3f9a3a', '#a8b468'], (0.36, 0.26, 0.20, 0.12, 0.06), '#3f5a2c', var=0.11, tip=0.36, big=0.02); c = c * (1 + 0.018 * lie)[..., None]
     return s.out(c, h * 0.0068, 0.03, k=0.5, mean=OLD('sb_turf'))
 @surface
 def lawn():      # under it all: mown grass, a little clover, a few dry blades (the mower's stripes are laid on in the game)
-    s = Sheet(1.2, 1.2, 1024, seed=581); B = blades(s, 115000, (0.016, 0.034), (0.0018, 0.0031), (0.4, 0.9), 582); c, h = grassy(s, B, ['#5fa83a', '#4c9230', '#78bc4c', '#8fb858', '#b0ac66'], (0.36, 0.28, 0.20, 0.11, 0.05), '#4a4428', var=0.13, big=0.07); pa = s.noise(0.26, slope=1.5); c = c * (1 + step(0.6, 2.2, pa)[..., None] * np.array([0.16, 0.0, 0.0], F) - step(0.7, 2.2, -pa)[..., None] * np.array([0.12, 0.04, 0.02], F))
+    s = Sheet(1.2, 1.2, 1024, seed=581); B = blades(s, 115000, (0.016, 0.034), (0.0018, 0.0031), (0.4, 0.9), 582); c, h = grassy(s, B, ['#5fa83a', '#4c9230', '#78bc4c', '#8fb858', '#b0ac66'], (0.36, 0.28, 0.20, 0.11, 0.05), '#4a4428', var=0.13, big=0.03); pa = s.noise(0.26, slope=1.5); c = c * (1 + step(0.6, 2.2, pa)[..., None] * np.array([0.09, 0.0, 0.0], F) - step(0.7, 2.2, -pa)[..., None] * np.array([0.07, 0.03, 0.02], F))
     r = np.random.default_rng(583); q = s.points(330); keep = pa[(q[:, 1] / s.h * s.H).astype(int) % s.H, (q[:, 0] / s.w * s.W).astype(int) % s.W] < -0.5; q = q[keep]; d, i = s.near(q, 1 + 1); j = i[..., 0]; a = np.arctan2(s.y - q[j, 1], s.x - q[j, 0]) + r.uniform(0, 6, len(q))[j]; rad = 0.0075 * (0.45 + 0.55 * np.abs(np.cos(a * 1.5)) ** 0.6); m = step(rad, rad * 0.88, d[..., 0]) * (d[..., 0] < 0.02); wm = np.exp(-((d[..., 0] - 0.0036) / 0.0009) ** 2)
     c = lay(c, rgb((74, 140, 58)) * (1 + 0.25 * wm - 0.35 * np.exp(-(np.cos(a * 1.5) / 0.10) ** 2))[..., None], m * 0.85); h = np.where(m > 0.5, 0.72, h); return s.out(c, s.blur(h, 0.0003) * 0.0085, 0.03, k=0.46, mean=OLD('sb_lawn'))
 
