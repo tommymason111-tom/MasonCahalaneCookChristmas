@@ -508,10 +508,11 @@ say('..the maps own trees')
 # the map's own trees: each clump a few trees together
 PXT = [(1081,728,13,0),(1139,723,12,0),(1169,721,12,0),(1207,722,10,0),(1229,722,11,0),(1328,727,13,1),(1343,727,12,1),(1290,770,10,1),(1427,686,12,0),(1440,692,8,0),(1422,640,7,0),(1517,656,17,0),(1515,684,17,0),(1558,636,16,1),(1557,660,15,1),(1552,682,15,1),(1484,727,15,1),(1514,728,15,0),(1509,769,9,0),(1643,681,14,1),(1675,670,19,0),(1711,671,18,0),(1758,660,24,0),(1642,739,20,0),(1684,737,20,0),(1726,744,18,0),(1762,741,15,1),(1443,794,11,1),(1441,858,18,0),(1349,926,15,1),(1551,918,19,0),(1576,931,18,0),(1594,989,16,0),(1554,1188,19,0),(1521,1212,18,0),(1319,1255,21,0),(1331,1290,21,0),(1356,1318,14,1),(1356,1336,13,1)]
 k = 741.12 / 1904; tpos = []
+_open = wallF.buffer(70).union(L['pool'].buffer(60)); prepare(_open)      # (no trees by the sea wall or in front of the pool: the photo looks right over the park to the water)
 def tree(x, z, big, t):
-    if club.KEEP.contains(Point(x, z)): return
+    if club.KEEP.contains(Point(x, z)) or _open.contains(Point(x, z)): return
     if entry((x, z)) or any((x - a) ** 2 + (z - b) ** 2 < 3.4 ** 2 for a, b in tpos): return
-    tpos.append((x, z)); put('op-tree-1' if big else 'op-tree-2', x, z, rnd.uniform(0, 6.28), rnd.uniform(0.85, 1.25), t, 0.3)
+    tpos.append((x, z)); put('op-tree-1' if big else 'op-tree-2', x, z, rnd.uniform(0, 6.28), rnd.uniform(0.45, 0.85), t, 0.3)      # (3 to 6 m: they come up to about the roofs)
 for px, py, r, light in PXT:
     c = F(np.array([px * k, py * k])); R = r * k * S
     for a in range(max(1, int(R / 1.6))):
@@ -543,12 +544,14 @@ for _ in range(12000):      # thickets, brambles and tall grass out in the rough
 # the dike (from the photo of it): between the two roads it's a thicket of willow, over the water and all; open golden grass everywhere else along it, with a clump here and there
 _off = L['road'].buffer(2.4).union(unary_union(feet).buffer(4)); nw = 0
 for g in polys(streams):
-    mid_ = -100 < g.bounds[0] < -90; land_ = g.buffer(6.2 if mid_ else 5).difference(_off); prepare(land_); bx_ = land_.bounds; got = []
+    mid_ = -100 < g.bounds[0] < -90; zm_ = (g.bounds[1] + g.bounds[3]) / 2; land_ = g.buffer(6.2 if mid_ else 5).difference(_off); prepare(land_); bx_ = land_.bounds; got = []
     for _ in range(int(land_.area * 2.5)):
         x, z = rnd.uniform(bx_[0], bx_[2]), rnd.uniform(bx_[1], bx_[3]); keep_ = min(1.0, max(0.3, 1.25 - max(0, x - 30) / 150)) if mid_ else 0.16
-        if not land_.contains(Point(x, z)) or any((x - a) ** 2 + (z - b) ** 2 < (4.1 if mid_ else 6.5) ** 2 for a, b in got): continue
+        if mid_: _q = g.intersection(LineString([(x, bx_[1] - 5), (x, bx_[3] + 5)])); zm_ = _q.centroid.y if not _q.is_empty else zm_
+        if mid_ and z > zm_ + 0.8: keep_ *= 0.12      # (the photo: it's all along the one bank; the other's open golden grass with the odd bush)
+        if not land_.contains(Point(x, z)) or any((x - a) ** 2 + (z - b) ** 2 < (3.0 if mid_ else 6.5) ** 2 for a, b in got): continue
         got.append((x, z))
-        if rnd.random() < keep_ and clear(x, z, 0.5) and not entry((x, z)) and not club.KEEP.contains(Point(x, z)): put('pk-willow' if rnd.random() < 0.9 else 'pk-gold', x, z, rnd.uniform(0, 6.28), rnd.uniform(0.85, 1.35) if mid_ else rnd.uniform(0.5, 0.95), rnd.randrange(256), 0.3); tpos.append((x, z)); nw += 1
+        if rnd.random() < keep_ and clear(x, z, 0.5) and not entry((x, z)) and not club.KEEP.contains(Point(x, z)): put('pk-willow' if rnd.random() < 0.9 else 'pk-gold', x, z, rnd.uniform(0, 6.28), rnd.uniform(0.55, 1.25) if mid_ else rnd.uniform(0.4, 0.8), rnd.randrange(256), 0.3); tpos.append((x, z)); nw += 1
 say(nw, 'willows along the dike')
 for x, z, s, t_ in ((-133.8, 74.8, 1.7, 90), (-151.9, 72.4, 0.6, 230)): put('pk-gold', x, z, 1.0, s, t_, 0.3); tpos.append((x, z))
 for k_, x, z, r_, s, t_ in getattr(club, 'TREES', ()): put(k_, x, z, r_, s, t_, 0.25 if k_ in ('pk-gold', 'pk-sage') else 0.35); tpos.append((x, z))      # (round the pool and the clubhouse: where they stand in the photos)
