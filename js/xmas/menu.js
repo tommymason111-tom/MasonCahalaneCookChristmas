@@ -493,7 +493,7 @@ const ART = {
 };
 
 const PLACES = [
-  { id: 'sandybay', ico: '🏡', name: 'Sandy Bay', sub: '', desc: 'Nan\'s park home at Sandy Bay, where half the over-60s of Essex are her best friends. Lounge, kitchen-diner, the garden with her garages and her silver Micra, the green out the back, and the neighbours\' lights.' },
+  { id: 'sandybay', ico: '🏡', name: 'Sandy Bay', sub: '', desc: 'Nan\'s park home at Sandy Bay, where half the over-60s of Essex are her best friends. Lounge, kitchen-diner, the garden with her sheds, the cars on the drive, the green out the back, and the neighbours\' lights.' },
   { id: 'tewkes', ico: '🏠', name: 'Tewkes Road', sub: '', desc: "Number 10, room for room from the family's own floor plan: the living room with the wall fire and the photo collage, Nan's red rose bedroom, Grandad's office, Nan's sewing in the utility, the conservatory with the quartz table, the deck with the drinks fridge and Grandad's gate, the koi pond, and the height marks on the kitchen door frame." },
 ];
 const MODES = [

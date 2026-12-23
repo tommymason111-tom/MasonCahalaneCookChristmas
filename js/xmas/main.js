@@ -271,7 +271,7 @@ Character.hearers = () => [player.head];
 
 // ---------------- effects ----------------
 const crumbs = new Crumbs(scene);
-const words = new Words(scene); words.camera = camera;
+const words = new Words(scene); words.camera = camera; words.under = () => hud.under();
 const tint = new Tint(camera);
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _q = new THREE.Quaternion();
 

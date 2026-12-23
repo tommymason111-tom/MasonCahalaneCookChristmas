@@ -91,7 +91,7 @@ export class Reach {
     // the handle's paint and its glow (one each for the two hands), and a line and a ring for things
     this.paint = new THREE.MeshBasicMaterial({ color: GREEN, transparent: true, opacity: 0.5, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -6, fog: false });
     const cv = document.createElement('canvas'); cv.width = cv.height = 64; const x = cv.getContext('2d'), gr = x.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,0.95)'); gr.addColorStop(0.3, 'rgba(255,255,255,0.5)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64);
-    const tex = this.tex = new THREE.CanvasTexture(cv), line = this.lineMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8, depthTest: false }), ringG = this.ringG = new THREE.RingGeometry(0.052, 0.066, 28);
+    const tex = this.tex = new THREE.CanvasTexture(cv), line = this.lineMat = new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.8, depthTest: false }), ringG = this.ringG = new THREE.RingGeometry(0.0565, 0.0635, 40);
     const own = (o3, order) => { o3.renderOrder = order; o3.frustumCulled = false; o3.visible = false; o3.raycast = never; o3.userData.live = o3.userData.reach = true; g.scene.add(o3); this.made.push(o3); return o3; };
     this.sides = [0, 1].map(() => ({
       glow: own(new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, color: GREEN, transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false })), 31),
