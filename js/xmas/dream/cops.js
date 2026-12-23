@@ -7,13 +7,13 @@
 //   YOUR CAR    knocks theirs about and theirs yours; whoever's on foot goes over its bonnet
 //   PUT AWAY    stop(): every one of them out of sight, out of the physics, and quiet. dispose(): gone
 import * as THREE from 'three';
-import { Kit, CopCar, PC } from './cops_car.js';
+import { Kit, CopCar, Way, PC } from './cops_car.js';
 import { Cop } from './cops_foot.js';
 import { noise } from './cops_sound.js';
 import { folk } from './folk.js';
 
 const CARS = [0, 1, 2, 2, 3, 3], TOP = 16.5, clamp = THREE.MathUtils.clamp, KIND = ['wail', 'neenaw', 'yelp'];
-const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _n = new THREE.Vector3(), _at = { x: 0, z: 0 }, _l = { x: 0, z: 0 };
+const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _n = new THREE.Vector3(), _at = { x: 0, z: 0 }, _l = { x: 0, z: 0 }, _d = { x: 0, z: 0 };
 const slice = () => new Promise(r => (typeof requestAnimationFrame === 'function' ? setTimeout(r, 0) : r()));
 
 export class Cops {
@@ -39,13 +39,19 @@ export class Cops {
   fences() { const B = this.d.g.room.blockers || []; if (this._fn !== B.length) { this._fn = B.length; this._f = B.filter(b => !b.soft && !b.door && !b.pocket && !b.park && (b.y1 ?? 1) > 0.25 && x0ok(b)); } return this._f; }
   inside(x, z) { const R = this.d.g.room; if (R.indoors && this.homely(x, z) && R.indoors(x, z)) return true; const C = this.park.club; return !!(C && C.inside && C.inside(x, z, 0)); }
   // somewhere a person can be stood
-  free(x, z) { const f = this.park.clear(x, z); if (f < 0.24 && f > -9) return false; if (this.homely(x, z)) { if (this.inside(x, z)) return false; for (const b of this.fences()) if (x > b.x0 - 0.25 && x < b.x1 + 0.25 && z > b.z0 - 0.25 && z < b.z1 + 0.25) return false; } else if (this.inside(x, z)) return false; for (const o of this.cars) if (o.on && this.under(o, x, z, 0.3)) return false; return true; }
+  free(x, z) { const f = this.park.clear(x, z); if (f < 0.24 && f > -9) return false; if (this.homely(x, z)) { if (this.inside(x, z)) return false; for (const b of this.fences()) if (x > b.x0 - 0.25 && x < b.x1 + 0.25 && z > b.z0 - 0.25 && z < b.z1 + 0.25) return false; } else if (this.inside(x, z)) return false; for (const o of this.cars) if (o.on) { if (this.under(o, x, z, 0.3)) return false; _d.x = x; _d.z = z; if (this.doors(o, _d, 0.24)) return false; } return true; }
   under(o, x, z, r) { const dx = x - o.x, dz = z - o.z; if (dx * dx + dz * dz > 9) return false; const s = Math.sin(o.ry), c = Math.cos(o.ry); return Math.abs(dx * c - dz * s) < o.C.W / 2 + r && Math.abs(dx * s + dz * c) < o.C.L / 2 + r; }
   // keep somebody out of it all
   push(p, r) { this.park.push(p, r); if (this.homely(p.x, p.z)) for (const b of this.fences()) { if (p.x <= b.x0 - r || p.x >= b.x1 + r || p.z <= b.z0 - r || p.z >= b.z1 + r) continue; const a = p.x - b.x0 + r, c = b.x1 + r - p.x, d = p.z - b.z0 + r, e = b.z1 + r - p.z, m = Math.min(a, c, d, e); if (m === a) p.x = b.x0 - r; else if (m === c) p.x = b.x1 + r; else if (m === d) p.z = b.z0 - r; else p.z = b.z1 + r; }
     for (const o of this.cars) if (o.on) this.around(o, p, r); for (const o of this.driving.cars) if (o !== this.driving.now) this.around(o, p, r); }
-  around(o, p, r) { if (!this.under(o, p.x, p.z, r)) return false; const s = Math.sin(o.ry), c = Math.cos(o.ry), dx = p.x - o.x, dz = p.z - o.z, lx = dx * c - dz * s, lz = dx * s + dz * c, a = o.C.W / 2 + r - Math.abs(lx), b = o.C.L / 2 + r - Math.abs(lz); if (a < b) { const k = a * Math.sign(lx || 1); p.x += c * k; p.z -= s * k; } else { const k = b * Math.sign(lz || 1); p.x += s * k; p.z += c * k; } return true; }
+  // (their open doors: a line from the hinge to its edge)
+  doors(o, p, r) { if (!o.doorsAt || !(o.doorsAt[0] > 0.3 || o.doorsAt[1] > 0.3)) return false; const S = Math.sin(o.ry), C = Math.cos(o.ry); let dx = p.x - o.x, dz = p.z - o.z; if (dx * dx + dz * dz > 7) return false; let lx = dx * C - dz * S, lz = dx * S + dz * C, hit = false; for (const i of [0, 1]) { if (!(o.doorsAt[i] > 0.3)) continue; const s = i ? 1 : -1, a = 1.12 * o.doorsAt[i], hx = s * PC.hinge[0], hz = PC.hinge[1], ux = s * Math.sin(a), uz = -Math.cos(a), t = clamp((lx - hx) * ux + (lz - hz) * uz, 0, 1.08), ex = lx - hx - ux * t, ez = lz - hz - uz * t, q = Math.hypot(ex, ez); if (q >= r || q < 1e-4) continue; lx += ex / q * (r - q); lz += ez / q * (r - q); hit = true; } if (hit) { p.x = o.x + lx * C + lz * S; p.z = o.z - lx * S + lz * C; } return hit; }
+  around(o, p, r) { const ajar = this.doors(o, p, r); if (!this.under(o, p.x, p.z, r)) return ajar; const s = Math.sin(o.ry), c = Math.cos(o.ry), dx = p.x - o.x, dz = p.z - o.z, lx = dx * c - dz * s, lz = dx * s + dz * c, a = o.C.W / 2 + r - Math.abs(lx), b = o.C.L / 2 + r - Math.abs(lz); if (a < b) { const k = a * Math.sign(lx || 1); p.x += c * k; p.z -= s * k; } else { const k = b * Math.sign(lz || 1); p.x += s * k; p.z += c * k; } return true; }
   bounce(p, v, r) { this.park.bounce(p, v, r); }
+  // (somebody falling, against the cars: off their sides, or onto the top of them and off it)
+  carsNear(x, z, out) { out.length = 0; for (const L of [this.cars, this.driving.cars]) for (const o of L) if ((L !== this.cars || o.on) && (o.x - x) ** 2 + (o.z - z) ** 2 < 14) out.push(o); return out; }
+  knock(L, p, v, r) { for (const o of L) { const s = Math.sin(o.ry), c = Math.cos(o.ry), dx = p.x - o.x, dz = p.z - o.z, lx = dx * c - dz * s, lz = dx * s + dz * c, a = o.C.W / 2 - 0.06 + r - Math.abs(lx), b = o.C.L / 2 - 0.06 + r - Math.abs(lz); if (a <= 0 || b <= 0) continue; const y = p.y - (o.y || 0), top = lz > 0.8 ? 1.0 : 1.55; if (y > top + r) continue; if (y > top - 0.3 && v.y < 0.5) { p.y = (o.y || 0) + top + r; if (v.y < 0) v.y *= -0.2; v.x += (Math.sign(lx || 1) * c) * 0.12; v.z -= (Math.sign(lx || 1) * s) * 0.12; continue; }
+      let nx, nz, k; if (a < b) { k = a; nx = Math.sign(lx || 1) * c; nz = -Math.sign(lx || 1) * s; } else { k = b; nx = Math.sign(lz || 1) * s; nz = Math.sign(lz || 1) * c; } k = Math.min(k, 0.12); p.x += nx * k; p.z += nz * k; const n = v.x * nx + v.z * nz; if (n < 0.6) { v.x += nx * (0.6 - n); v.z += nz * (0.6 - n); } } }
   // is there a clear sight from one spot to another: no homes between (over the hedges and the cars you can see)
   sees(x0, z0, x1, z1) { if (this.inside(x0, z0) !== this.inside(x1, z1)) return false; const dx = x1 - x0, dz = z1 - z0, L = Math.hypot(dx, dz), n = Math.ceil(L / 0.8), P = this.park, near = this.homely(x0, z0) || this.homely(x1, z1) || this.homely((x0 + x1) / 2, (z0 + z1) / 2); for (let i = 1; i < n; i++) { const x = x0 + dx * i / n, z = z0 + dz * i / n, f = P.clear(x, z); if (f < -0.95 && f > -9) return false; if (near && this.inside(x, z)) return false; } return true; }
   // can a car go straight across there?
@@ -55,13 +61,16 @@ export class Cops {
     if (!this.you.car) see(this.you.x, this.you.z, 3.4); for (const o of this.cops) if (o.up || o.mode === 'down' && !o.gone) see(o.pos.x, o.pos.z, 0.7); if (this.homely(car.x, car.z)) for (const p of g.cast) if (p.rag && p.active !== false) see(p.rag.root.x, p.rag.root.z, 1); return v; }
 
   // ---------------------------------------------------------------- sending them
-  // a bit of road you can't see, about `far` metres off
-  spawn(far, out) { const y = this.you, f = this.d.g.player.fwd, E = this.map.edges; let best = 1e9; for (let i = 0; i < 90; i++) { const e = E[Math.floor(Math.random() * E.length)]; if (e.len < 6) continue; const s = Math.random() * e.len; this.map.point(e, s, _v); const x = _v.x, z = _v.z, dx = x - y.x, dz = z - y.z, d = Math.hypot(dx, dz); if (d < 45 || d > 150) continue; const ahead = (dx * f.x + dz * f.z) / (d * (Math.hypot(f.x, f.z) || 1)); let cost = Math.abs(d - far) + Math.random() * 14; if (cost > best) continue; if (this.cars.some(o => o.on && Math.hypot(o.x - x, o.z - z) < 14)) continue; if (ahead > 0.1 && this.sees(y.x, y.z, x, z)) cost += 160; else if (y.car && y.v > 4) cost -= 24 * (dx * y.vx + dz * y.vz) / (d * Math.hypot(y.vx, y.vz) || 1);      // (somewhere up ahead of you, for choice)
-      if (cost > best) continue;
-      this.map.point(e, Math.min(e.len, s + 1), _w); this.map.point(e, Math.max(0, s - 1), _v); let a = Math.atan2(_w.x - _v.x, _w.z - _v.z); if (Math.sin(a) * dx + Math.cos(a) * dz > 0) a += Math.PI; if (this.cars[0].into(x, z, a) > 0.05) continue; best = cost; out.x = x; out.z = z; out.a = a; } return best < 150; }
-  send() { const car = this.cars.find(c => !c.on), crew = this.cops.filter(c => !c.on); if (!car || crew.length < 2 || !this.spawn(this.sent ? 88 : 60, this.sp || (this.sp = { x: 0, z: 0, a: 0 }))) return false; const p = this.sp; car.put(p.x, p.z, p.a, 9); for (let s = 0; s < 2; s++) { crew[s].sitIn(car, s); car.crew.push(crew[s]); } car.role = this.cars.filter(c => c.on && c !== car).length; car.role = [0, 1, 2].find(r => !this.cars.some(c => c.on && c !== car && c.role === r)) ?? 0; this.sent++; return true; }
+  // a bit of road you can't see, about `far` metres off as you'd drive it, facing the way it'll set out. A few pictures' work: true once there's a good one in this.sp
+  spawn(far) { const y = this.you, f = this.d.g.player.fwd, E = this.map.edges, S = this.sp || (this.sp = { x: 0, z: 0, a: 0, n: 0, best: 1e9 }), W = this.wy || (this.wy = new Way()); if (!S.n) S.best = 1e9; S.n++; let best = 1e9, bx = 0, bz = 0, ba = 0;
+    for (let i = 0; i < 26; i++) { const e = E[Math.floor(Math.random() * E.length)]; if (e.len < 8) continue; const s = 2 + Math.random() * (e.len - 4); this.map.point(e, s, _v); let x = _v.x, z = _v.z; const dx = x - y.x, dz = z - y.z, d = Math.hypot(dx, dz); if (d < 45 || d > 150) continue; const ahead = (dx * f.x + dz * f.z) / (d * (Math.hypot(f.x, f.z) || 1)); let cost = Math.abs(d - far * 0.72) + Math.random() * 20; if (cost > best) continue; if (this.cars.some(o => o.on && Math.hypot(o.x - x, o.z - z) < 14)) continue; if (ahead > 0.1 && this.sees(y.x, y.z, x, z)) cost += 160; if (cost > best) continue; this.map.point(e, s + 1, _w); const a = Math.atan2(_w.x - x, _w.z - z); if (this.cars[0].into(x, z, a) > 0.02) continue; best = cost; bx = x; bz = z; ba = a; }
+    if (best < 1e9) for (const a of [ba, ba + Math.PI]) { if (!W.plan(this.map, bx, bz, a, y.x, y.z)) continue; let cost = Math.abs(W.len - far) + (best > 150 ? 160 : 0), q = Math.min(3, W.n - 1); const to = Math.atan2(W.x[q] - bx, W.z[q] - bz) - a; if (Math.cos(to) < 0.3) cost += 60; if (y.car && y.v > 4) cost -= 24 * ((bx - y.x) * y.vx + (bz - y.z) * y.vz) / (Math.hypot(bx - y.x, bz - y.z) * Math.hypot(y.vx, y.vz) || 1);      // (somewhere up ahead of you, for choice)
+      if (cost < S.best) { S.best = cost; S.x = bx; S.z = bz; S.a = a; } }
+    if (S.n < 7) return false; S.n = 0; return S.best < 150; }
+  // (true: sent. null: still looking for where from)
+  send() { const car = this.cars.find(c => !c.on), crew = this.cops.filter(c => !c.on); if (!car || crew.length < 2) return false; if (!this.spawn(this.sent ? 105 : 78)) return this.sp.n ? null : false; const p = this.sp; car.put(p.x, p.z, p.a, 9); for (let s = 0; s < 2; s++) { crew[s].sitIn(car, s); car.crew.push(crew[s]); } car.role = [0, 1, 2].find(r => !this.cars.some(c => c.on && c !== car && c.role === r)) ?? 0; this.sent++; return true; }
   // the same car and whoever's in it, somewhere nearer (it's got itself lost, a long way behind, out of sight)
-  again(car) { const crew = car.crew.slice(); if (!this.spawn(95, this.sp || (this.sp = { x: 0, z: 0, a: 0 }))) return; const hp = car.hp; car.put(this.sp.x, this.sp.z, this.sp.a, 8); car.hp = hp; for (const c of crew) { car.crew.push(c); c.sitIn(car, c.seat); } }
+  again(car) { if (!this.spawn(110)) return false; const crew = car.crew.slice(), hp = car.hp; car.put(this.sp.x, this.sp.z, this.sp.a, 8); car.hp = hp; for (const c of crew) { car.crew.push(c); c.sitIn(car, c.seat); } return true; }
   hidden(x, z) { const y = this.you, f = this.d.g.player.fwd, dx = x - y.x, dz = z - y.z, d = Math.hypot(dx, dz) || 1; return d > 140 || (dx * f.x + dz * f.z) / d < 0.25 || !this.sees(y.x, y.z, x, z); }
 
   // ---------------------------------------------------------------- each picture
@@ -69,7 +78,7 @@ export class Cops {
     // (for a moment after they've lost sight of you they can guess)
     if (this.seen > 0 && this.seen < 2.5) { this.last.x = y.x; this.last.z = y.z; }
     // more of them?
-    const goers = this.cars.filter(c => c.on && c.mode === 'drive' && (c.crew.length || c.waiting > 0)).length, want = CARS[clamp(Math.round(d.stars || 1), 1, 5)]; if (this.live && goers < want && (this.sendT -= dt) <= 0) this.sendT = this.send() ? Math.max(4, 9.5 - (d.stars || 1)) : 1;
+    const goers = this.cars.filter(c => c.on && c.mode === 'drive' && (c.crew.length || c.waiting > 0)).length, want = CARS[clamp(Math.round(d.stars || 1), 1, 5)]; if (this.live && goers < want && (this.sendT -= dt) <= 0) { const q = this.send(); this.sendT = q ? Math.max(4, 9.5 - (d.stars || 1)) : q === null ? 0 : 1; }
     for (const c of this.cars) if (c.on) this.command(c, dt);
     this.clash(dt); for (const c of this.cars) if (c.on) { if (c.ail(dt, this.fx)) this.spill(c); c.draw(dt, d.g.player.head); c.snd.set(dt, c.siren && c.mode === 'drive' && !this.lost ? (Math.hypot(c.x - y.x, c.z - y.z) < 22 && c.v > 4 ? 'yelp' : KIND[c.i]) : null, c.v, c.pos.x, c.pos.y, c.pos.z, d.g.player.head, c.mode === 'drive' && (c.crew.length || c.waiting > 0) ? (c.v < 0.5 && c.parked > 6 ? 0.45 : 1) : 0); }
     for (const c of this.cops) if (c.on) { c.update(dt); this.stray(c, dt); } this.over(dt); this.keepOff();
@@ -82,7 +91,7 @@ export class Cops {
     if (c.mode !== 'drive' || !c.crew.length && !c.waiting) { c.drive(dt, null); c.siren = false; c.goneT += dt; const long = c.mode === 'dead' ? c.deadT > 9 : c.goneT > 12; if (long && (this.hidden(c.x, c.z) || c.goneT > 34)) { if (this.fx && this.fx.puff && !this.hidden(c.x, c.z)) for (let i = 0; i < 5; i++) this.fx.puff(_v.set(c.x + (Math.random() - 0.5) * 3, c.y + 0.7, c.z + (Math.random() - 0.5) * 3), 1.1); for (const o of this.cops) if (o.car === c) o.car = null; c.off(); } return; }
     c.goneT = 0; if (out || !inn.length) { c.parked += dt; c.drive(dt, null); if (c.leaving) { c.leaveT += dt; if (inn.length && c.leaveT > 6) { for (const o of c.crew.slice()) if (o.mode === 'foot') { c.crew.splice(c.crew.indexOf(o), 1); o.car = null; o.job = 'chase'; } if (c.crew.length === 1 && inn[0].seat) { inn[0].seat = 0; c.doorsTo[1] = 0; } } } else if (still && c.parked > 0.5) for (const o of inn) o.getOut(); return; }
     c.leaving = false; c.leaveT = 0;
-    if (d > 135 || c.jams > 3 && this.hidden(c.x, c.z)) { c.farT = (c.farT || 0) + dt; if (c.farT > 2.5 && this.hidden(c.x, c.z)) { c.farT = 0; this.again(c); return; } } else c.farT = 0;
+    if (d > 135 || c.jams > 3 && this.hidden(c.x, c.z) || c.jams > 7 && d > 45) { c.farT = (c.farT || 0) + dt; if (c.farT > 2.5 && (this.hidden(c.x, c.z) || c.jams > 7)) { if (this.again(c)) { c.farT = 0; return; } } } else c.farT = 0;
     if (this.lost) { this.search(c, G, dt); c.drive(dt, G); return; }
     // pulled up near you, or as near as it'll go: out they get
     const slow = this.slowT > (y.car ? 1.6 : 0.3), nearly = d < 15 || c.jams > 1 && d < 40; c.nearT = slow && d < 30 ? c.nearT + dt : 0; if (slow && still && nearly && (c.sees || d < 9) || c.nearT > 4.5 || c.jams > 4 && d < 60) { c.parked += dt; if (c.parked > 0.35 && still) { for (const o of inn) o.getOut(); } c.drive(dt, null); return; } c.parked = 0; c.siren = true;

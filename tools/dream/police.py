@@ -31,6 +31,8 @@ def art(car, B, o):
         if b - a < .02: continue
         q = lambda v, z: S_(v, z); L = np.linspace(a, b, 5); lo, hi = ((zm, z1) if i % 2 else (z0, zm)); d.poly([q(v, lo) for v in L] + [q(v, hi) for v in L[::-1]], BLUE, .55)
     for z in (z0, z1): d.line([S_(v, z) for v in np.linspace(-1.93, 1.98, 30)], .010, WHITE, .6, smooth=False)
+    # .. their top edge kept a couple of centimetres below where the wing rolls over into the bonnet (two pictures meet there), sweeping up to the door
+    E = [(-2.02, .914), (-1.90, .918), (-1.75, .918), (-1.62, .908), (-1.50, .899), (-1.40, .906), (-1.20, .930), (-1.05, .950), (-.96, .976), (-.88, 1.012), (-.80, 1.045), (-.74, 1.06)]; U_ = np.linspace(-2.02, -.74, 60); Z_ = np.interp(U_, *np.array(E).T); Z_ = np.convolve(np.pad(Z_, 3, 'edge'), np.ones(7) / 7, 'valid'); d.poly([S_(v, z) for v, z in zip(U_, Z_)] + [S_(-.74, 1.12), S_(-2.02, 1.12)], PAINT, PG)
     # shut lines
     for q in (o['door_r'],): d.gap(q)
     G = [(st(a), b) for a, b in DOOR]
