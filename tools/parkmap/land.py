@@ -14,7 +14,7 @@ from lay import polys
 DEEP_, BANK = 1.75, 3.9      # (the dike: how deep, how wide its banks)
 CREST, HILL, PATH = 2.3, 12.0, 2.75      # (the bank by the sea wall: how high, how far its foot is from the wall, how wide it is along the top)
 # how the grass looks, from the family's photos: lawns a warm yellowy green, the rough and the dike's banks golden ('t:' a picture, and how much more red, green and blue)
-LOOK = {'lawn': 't:lawn:1.38:1.08:0.8', 'rough': 't:lawn:2.0:1.34:0.84', 'meadow': 't:rough:1.6:1.15:0.8', 'future': 't:rough:1.5:1.15:0.85', 'reeds': 't:rough:2.1:1.24:0.76'}
+LOOK = {'lawn': 't:lawn:1.7:1.2:0.95', 'rough': 't:lawn:2.0:1.34:0.84', 'meadow': 't:rough:1.6:1.15:0.8', 'future': 't:rough:1.5:1.15:0.85', 'reeds': 't:rough:2.1:1.24:0.76'}
 WATER = -1.42; LIP = -0.42      # (the water; the top of the wall round a pipe)
 
 class Land:

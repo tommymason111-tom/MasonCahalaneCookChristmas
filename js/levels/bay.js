@@ -16,7 +16,7 @@ function shoreTex() {
   }
   g.fillStyle = '#8b979a'; for (let x = 0; x < W; x++) g.fillRect(x, H - 5.4 - 0.7 * rnd(), 1, 2.4); g.fillStyle = '#a9b3b6'; g.fillRect(0, H - 3, W, 3);      // (their own sea wall, and the mud below it)
   for (let i = 0; i < 26; i++) { const x = rnd() * W, w = 3 + rnd() * 7; g.fillStyle = rnd() < 0.5 ? '#dfe0dc' : '#a8a39f'; g.fillRect(x, H - 9 - rnd() * 8, w, 2 + rnd() * 2); }      // (a farm here and there)
-  g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(140,140,165,0.14)'; g.fillRect(0, 0, W, H);
+  g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(238,226,234,0.36)'; g.fillRect(0, 0, W, H);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 export function farShore(scene, sea) {
