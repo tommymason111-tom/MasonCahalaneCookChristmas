@@ -32,9 +32,8 @@ export class Cop {
   plane(on) { if (on === this.inWorld) return; this.inWorld = on; const w = this.A.d.g.physics.world; if (on) w.addBody(this.floor); else w.removeBody(this.floor); }
 
   // ---------------------------------------------------------------- each picture
-  update(dt) { this.t += dt; const c = this.c; c.t = (c.t || 0) + dt; if (this.mode === 'car') this.ride(dt); else if (this.mode === 'out' || this.mode === 'in') this.climb(dt); else if (this.mode === 'foot') this.foot(dt); else if (this.mode === 'down') this.lie(dt); if (this.mode === 'off') return; this.extras(dt); }
-  // (the shadow under them, the bubble over them)
-  extras(dt) { const c = this.c, r = c.rag, p = r.parts.pelvis.body.position, h = r.parts.head.body.position, y = this.A.ground(p.x, p.z); this.pos.set(p.x, y, p.z); if (c.fx) c.fx.position.set(p.x, y, p.z); if (c.bubble) { c.bubble.position.set(h.x, h.y + 0.55, h.z); if (c.bubble.userData.head) c.bubble.userData.head.set(h.x, h.y, h.z); } c.tick(dt); }
+  update(dt) { this.t += dt; if (this.mode === 'car') this.ride(dt); else if (this.mode === 'out' || this.mode === 'in') this.climb(dt); else if (this.mode === 'foot') this.foot(dt); else if (this.mode === 'down') this.lie(dt); if (this.mode === 'off') return; this.extras(dt); }
+  extras(dt) { const p = this.c.rag.parts.pelvis.body.position; if (this.mode !== 'car') this.pos.set(p.x, this.A.ground(p.x, p.z), p.z); this.c.tick(dt); }
   say(kind) { return !this.down || kind === 'down' ? this.c.say(kind) : false; }
 
   // ---- sat in the car
@@ -54,8 +53,8 @@ export class Cop {
     if ((this.seeT -= dt) <= 0) { this.seeT = 0.18 + Math.random() * 0.12; this.sees = d < 46 && A.sees(p.x, p.z, you.x, you.z); if (this.sees) A.spotted(this, d); }
     let gx = p.x, gz = p.z, sp = 0, aim = false; const car = this.car, live = A.live;
     // back to the car, if you've driven off (and it's a goer)
-    if (car && car.on && car.mode === 'drive' && this.job !== 'back' && (you.car ? d > 24 && you.v > 4 : false) && Math.hypot(car.x - p.x, car.z - p.z) < 40) { this.job = 'back'; this.jobT = 14; }
-    if (this.job === 'back') { if (!car || !car.on || car.mode !== 'drive' || this.jobT <= 0 || (!you.car && d < 16 && this.sees)) { this.job = 'chase'; } else { car.spot((this.seat ? 1 : -1) * 1.42, -0.05, _to); gx = _to.x; gz = _to.z; sp = RUN; if (Math.hypot(gx - p.x, gz - p.z) < 0.55 && Math.abs(car.v) < 0.6) { this.getIn(); return; } } }
+    if (car && car.on && car.mode === 'drive' && this.job !== 'back' && (you.car ? d > 24 && you.v > 4 : false) && Math.hypot(car.x - p.x, car.z - p.z) < 40) { this.job = 'back'; this.jobT = 14; if (!car.leaving) { car.leaving = true; car.leaveT = 0; } }
+    if (this.job === 'back') { if (!car || !car.on || car.mode !== 'drive' || this.jobT <= 0 || (!you.car && d < 16 && this.sees)) { this.job = 'chase'; if (car) car.leaving = false; } else { car.spot((this.seat ? 1 : -1) * 1.42, -0.05, _to); gx = _to.x; gz = _to.z; sp = RUN; if (Math.hypot(gx - p.x, gz - p.z) < 0.55 && Math.abs(car.v) < 0.6) { this.getIn(); return; } } }
     if (this.job === 'chase') { if (A.lost || !this.sees && this.sight > 1.2) { const at = A.lost ? this.hunt() : A.last; gx = at.x; gz = at.z; sp = A.lost ? 1.9 : RUN * 0.92; if (Math.hypot(gx - p.x, gz - p.z) < 1.6) sp = 0; } else { const want = this.reach || (this.reach = 7 + Math.random() * 5); if (d > want + (this.closing ? 0 : 3)) { this.closing = true; gx = you.x; gz = you.z; sp = d > want + 8 ? RUN : RUN * 0.72; } else { this.closing = false; if (d < 3.2) { gx = p.x - dx; gz = p.z - dz; sp = 1.6; } } if (this.sees && live && this.waitT <= 0 && d < 30 && A.mayShoot(this)) { this.job = 'shoot'; this.aimT = 0.55 + Math.random() * 0.4; this.shots = 2 + Math.floor(Math.random() * 3); if (Math.random() < 0.6) this.say('shoot'); } else if (this.sees && live && Math.random() < dt * 0.12) this.say('chase'); } }
     else if (this.job === 'shoot') { aim = true; if (!this.sees && this.sight > 0.5 || !live || A.lost) { this.rest(); } else if ((this.aimT -= dt) <= 0) { this.fire(d); this.aimT = 0.42 + Math.random() * 0.3; if (--this.shots <= 0) this.rest(); } if (d > 15 && this.shots > 0) { gx = you.x; gz = you.z; sp = 1.5; } }
     else if (this.job === 'cover') { gx = this.cx; gz = this.cz; const q = Math.hypot(gx - p.x, gz - p.z); this.arrived = this.arrived || q < 0.45; sp = this.arrived ? 0 : RUN * 0.8; aim = this.arrived && this.sees; if (this.jobT <= 0) { this.job = 'chase'; this.waitT = Math.min(this.waitT, 0.2); } }
@@ -77,7 +76,7 @@ export class Cop {
 
   // a shot: mostly wide of you, the more so the further off you are and the faster you're going, and their first couple always
   fire(d) { const A = this.A, you = A.you, from = this.muzzle(_v), at = you.at; this.fired++; let p = clamp(0.34 - d * 0.011, 0.06, 0.34); if (you.car) p *= you.v > 6 ? 0.25 : you.v > 2 ? 0.45 : 0.75; else if (you.v > 1.3) p *= 0.55; if (this.fired <= 2) p = 0; const hit = Math.random() < p, to = _w.copy(at); if (hit) { to.x += (Math.random() - 0.5) * 0.2; to.y -= 0.1 + Math.random() * 0.3; to.z += (Math.random() - 0.5) * 0.2; } else { const a = Math.random() * 6.28, q = 0.55 + Math.random() * (0.5 + d * 0.05), nx = (at.z - from.z) / (d || 1), nz = -(at.x - from.x) / (d || 1); to.x += nx * Math.cos(a) * q; to.z += nz * Math.cos(a) * q; to.y += Math.abs(Math.sin(a)) * q * 0.8; to.sub(from).multiplyScalar(1 + 14 / Math.max(3, d)).add(from); }
-    A.shoot(from, to); if (hit) A.d.hurt(0.045, from.clone()); }
+    A.shoot(from, to); if (this.c.recoil) this.c.recoil(1); if (hit) A.d.hurt(0.045, from.clone()); }
   muzzle(out) { const g = this.gun; if (g && g.muzzle) { g.root.updateWorldMatrix(true, true); return g.muzzle.getWorldPosition(out); } this.c.rag.tip('lArmR', out); return out; }
 
   // ---------------------------------------------------------------- hit
