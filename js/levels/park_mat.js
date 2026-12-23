@@ -14,6 +14,7 @@
 // in), part (0 its own tint, 1 the home's walls, 2 its roof, 3 its windows and trim, 4 its door, 5 window glass, 6 metal, 7 glowing). A lot of homes
 // (InstancedMesh) also has, for each home: home (four colours: walls, roof, trim, door) and pick (any number: what's in its windows).
 import * as THREE from 'three';
+import { LIGHTS, shade } from './outsun.js';
 import { canAstc } from '../famtex.js';
 import { PHONE } from '../quality.js';
 import { careful } from '../xmas/blackbox.js';
@@ -49,6 +50,7 @@ const VERT_MAIN = `
   #endif
   pkW = modelMatrix * pkW; vPk = vec4( uv, pkW.xz ); vWhat = vec3( float( pkL ), float( pkP ), PK_WANDER[ pkL ] + 4.0 * floor( PK_BUMP[ pkL ] * 10.0 + 0.5 ) );
   if ( pkL == ${LAYERS.water ? LAYERS.water.index : 99} ) vPk.xy += uWater;
+  if ( pkP == 8 ) { vTint = color * 4.0; vWhat.y = 0.0; }      // (a colour lighter than its picture: kept in fours)
   if ( pkP == 5 ) { float s = floor( color.b * 255.0 + 0.5 ), kind = floor( s / 64.0 ), n = mod( s, 64.0 ), a = pkHash( n, pkI ), b = pkHash( 7.0, pkI );
     float d = kind < 0.5 ? floor( 8.0 * fract( b + step( 0.6, a ) * a ) ) : kind < 1.5 ? 8.0 + step( 0.5, b ) : kind + 8.0;
     vTint = vec3( color.rg * 4.0, floor( 8.0 * pkHash( n + 3.0, pkI ) ) + 0.25 ); vWhat = vec3( d, s > 254.5 ? 5.75 : 5.0 + step( 0.5, kind ) * 0.25 + step( 1.5, kind ) * 0.25, a ); }`;
@@ -92,25 +94,27 @@ const SHINE = `
   } else if ( pkKind > 6.5 ) outgoingLight = diffuseColor.rgb;
   else if ( pkKind > 5.8 ) { vec3 r = reflect( pkV, normal ); r = normalize( ( vec4( r, 0.0 ) * viewMatrix ).xyz ); vec3 l = outgoingLight / max( diffuseColor.rgb, vec3( 0.004 ) ); outgoingLight = outgoingLight * 0.25 + diffuseColor.rgb * mix( vec3( 0.2, 0.2, 0.19 ), pkSky( r ), smoothstep( - 0.25, 0.2, r.y ) ) * min( vec3( 1.0 ), 0.35 + l * 0.5 ); }
   else if ( pkGloss > 0.03 ) { vec3 r = reflect( pkV, normal ); r = normalize( ( vec4( r, 0.0 ) * viewMatrix ).xyz ); float f = 0.035 + 0.75 * pow( 1.0 - saturate( - dot( pkV, normal ) ), 5.0 ); outgoingLight = mix( outgoingLight, pkSky( r ) * smoothstep( - 0.2, 0.15, r.y ), f * pkGloss * pkGloss ); }`;
-// (the pools of lamplight indoors never reach the park: left out, so no pixel of road pays for them)
-const LIGHTS = THREE.ShaderChunk.lights_fragment_begin.replace(/#if \( NUM_POINT_LIGHTS > 0 \)[\s\S]*?#pragma unroll_loop_end\s*#endif/, '');
+
 
 export function material() {
   if (MAT) return MAT; if (!U.tC.value) plainOnes();
   const m = MAT = new THREE.MeshLambertMaterial(); m.name = 'park'; m.userData.eyeOwn = true; m.userData.solid = true; m.userData.keep = true;      // (eyeOwn: its windows are looked into from each eye's own place: stereo.js)
-  m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U);
+  m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U, shade.uniforms);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VERT).replace('#include <fog_vertex>', '#include <fog_vertex>\n' + VERT_MAIN);
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + FRAG).replace('#include <map_fragment>', PICTURE).replace('#include <normal_fragment_maps>', BUMPS)
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + shade.pars + FRAG).replace('#include <map_fragment>', PICTURE).replace('#include <normal_fragment_maps>', BUMPS)
       .replace('#include <lights_fragment_begin>', LIGHTS).replace('#include <envmap_fragment>', SHINE); };
-  m.customProgramCacheKey = () => 'park-3'; return m;
+  m.customProgramCacheKey = () => 'park-4'; return m;
 }
 // the glass round a deck: nearly clear, a touch green at its edges, the sky in it at a slant (a shape with position, normal; one drawing for each design, only near you)
 export function glass() {
   if (GLASS) return GLASS; const m = GLASS = new THREE.MeshLambertMaterial({ color: 0xb8d6d2, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true }); m.name = 'park: glass'; m.userData.eyeOwn = true; m.userData.keep = true;
   m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + FRAG.replace(/^uniform.*$/m, '')).replace('#include <lights_fragment_begin>', LIGHTS).replace('#include <envmap_fragment>', `
     vec3 pkV = normalize( - vViewPosition ), r = reflect( pkV, normal ); r = normalize( ( vec4( r, 0.0 ) * viewMatrix ).xyz ); float f = 0.07 + 0.8 * pow( 1.0 - abs( dot( pkV, normal ) ), 5.0 ); outgoingLight = mix( outgoingLight, pkStreet( r ), f / ( f + diffuseColor.a ) ); diffuseColor.a = min( 1.0, diffuseColor.a + f );`); };
-  m.customProgramCacheKey = () => 'park-glass-1'; return m;
+  m.customProgramCacheKey = () => 'park-glass-2'; return m;
 }
+
+// (the trees' own material, the lanterns': the same sun and the same long shadows)
+export const sunny = (sh, stride = 3.4) => shade.put(sh, stride);
 
 // ---------------------------------------------------------------- the pictures
 const dress = (t, srgb, mips) => { t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = mips ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter; t.anisotropy = 8; t.userData.keep = true; t.needsUpdate = true; return t; };

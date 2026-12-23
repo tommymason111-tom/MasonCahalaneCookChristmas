@@ -2,6 +2,7 @@
 #   far.bin  gzip of: u32 how long its list is; the list (JSON); then x, y, z (int16: 5 cm, 1 cm, 5 cm), normal (int8 x 3), layer and shade (u8 x 2), the triangles (u32)
 #   the list: { v, i, cells: { "i,j": [first, how many] } (left out while that square's in), out: [first, how many] (always there), homes, trees, cars }
 import json, math, gzip, struct, random
+from land import LOOK
 import numpy as np
 import mapbox_earcut as earcut
 from shapely.geometry import Polygon, LineString, Point, box
@@ -48,11 +49,11 @@ def townhouse(F, x, z, ry, r, row):      # two storeys, seen from a way off: bri
         pane(0, 0.05, 0.95, 2.05, r.choice(('c:22313f', 'c:6b1f22', 'c:e9e7e0', 'c:2d4a38')), 1)
 
 LAYERS = [('drive', 'paving', 1.0, -0.03, 0.25), ('cars', 'tarmac', 1.08, -0.02, 0.25), ('wallpath', 'slabs', 1.0, -0.02, 0.2), ('road', 'tarmac', 1.0, 0.0, 0.18)]
-GREEN = [('rough', 'lawn', 0.93), ('meadow', 'rough', 1.0), ('track', 'mud', 1.05), ('future', 'rough', 0.9), ('reeds', 'rough', 0.78), ('lawn', 'lawn', 1.0), ('poolside', 'lawn', 1.0), ('base', 'slabs', 0.86)]
+GREEN = [('rough', LOOK['rough'], 0.93), ('meadow', LOOK['meadow'], 1.0), ('track', 'mud', 1.05), ('future', LOOK['future'], 0.9), ('reeds', LOOK['reeds'], 0.92), ('lawn', LOOK['lawn'], 1.0), ('poolside', 'c:4d9f4a', 1.0), ('base', 'slabs', 0.86)]
 def write(path, LF, lay, cells, CELL, page, wallF, WT, WH, fall, built, homes, trees, cars, feet, ALLF, sea, extra, land):
     F = Far(lay); r = random.Random(11); idx = {}; soft = unary_union([LF[k] for k in ('lawn', 'gravel', 'slab', 'bed', 'path') if k in LF]); G = {k: LF[k] for k in LF}; G['lawn'] = soft
     lift = {'rough': -0.06, 'meadow': -0.05, 'track': -0.05, 'future': -0.05, 'reeds': -0.05, 'lawn': -0.045, 'poolside': -0.04, 'base': 0.03}; water = LF['water'].simplify(0.3)
-    base = unary_union([LF[k] for k in LF if k not in ('water', 'sand')]).buffer(0.02).difference(water.buffer(-0.02)); S = {'rough': base.simplify(0.4)}
+    base = unary_union([LF[k] for k in LF if k not in ('water', 'sand')]).buffer(0.02).difference(water.buffer(-0.02)); S = {'rough': base.simplify(0.4).difference(unary_union([LF[k] for k in ('pool', 'poolside', 'terrace') if k in LF]).buffer(0.3))}      # (nothing across the pool)
     for k, n, t in GREEN[1:]: S[k] = G[k].buffer(0.25).buffer(-0.25).simplify(0.35) if k in G else Polygon()
     for k, n, t, y, e in LAYERS: S[k] = G[k].buffer(0.12).buffer(-0.12).simplify(e)
     sand = LF['sand'].simplify(0.3); wl = wallF.simplify(0.4); wb = wallF.buffer(0.25, cap_style='flat')
@@ -96,13 +97,13 @@ def write(path, LF, lay, cells, CELL, page, wallF, WT, WH, fall, built, homes, t
                 townhouse(F, c[0], c[1], ry + r.uniform(-0.03, 0.03), r, row); n += 1
         for _ in range(170):
             c = p + u * r.uniform(-300, L + 300) + m * (r.random() ** 1.5 * 480 + 19)
-            if dry.contains(Point(c)): T.append((c[0], c[1], r.uniform(0.9, 1.6), 0 if r.random() < 0.7 else 1, r.randrange(256)))
+            if dry.contains(Point(c)): T.append((c[0], c[1], r.uniform(0.9, 1.6), 0 if r.random() < 0.7 else 1, r.randrange(256), 0))
         s = -200.0
         while s < L + 200:
             c = p + u * (s + 12) + m * 23
             if dry.contains(Point(c)) and dry.contains(Point(c + u * 12)) and dry.contains(Point(c - u * 12)): F.box(c[0], c[1], ry, 24, 0.12, 0, 1.75, 'timber', 0.85, 'timber', 0.9)
             s += 24
     extra(F); out = [a, len(F.i) - a]; rr = lambda v, k=2: round(float(v), k)
-    head = dict(v=len(F.v), i=len(F.i), cells=idx, out=out, homes=homes, trees=[[rr(x, 1), rr(z, 1), rr(k), t, c] for x, z, k, t, c in trees + T], cars=cars); H0 = json.dumps(head, separators=(',', ':')).encode(); H0 += b' ' * (-(len(H0) + 4) % 4); pad4 = lambda b: b + b'\0' * (-len(b) % 4)
+    head = dict(v=len(F.v), i=len(F.i), cells=idx, out=out, homes=homes, trees=[[rr(x, 1), rr(z, 1), rr(k), t, c] + ([y] if y else []) for x, z, k, t, c, y in trees + T], cars=cars); H0 = json.dumps(head, separators=(',', ':')).encode(); H0 += b' ' * (-(len(H0) + 4) % 4); pad4 = lambda b: b + b'\0' * (-len(b) % 4)
     V = np.array(F.v, np.int32); assert np.abs(V[:, [0, 2]]).max() < 32767, np.abs(V[:, [0, 2]]).max(); raw = struct.pack('<I', len(H0)) + H0 + pad4(V[:, :3].astype(np.int16).tobytes()) + pad4(V[:, 3:6].astype(np.int8).tobytes()) + pad4(V[:, 6:8].astype(np.uint8).tobytes()) + np.array(F.i, np.uint32).tobytes(); z = gzip.compress(raw, 9, mtime=0); open(path, 'wb').write(z)
     return len(z), len(F.v), len(F.i) // 3, out[1] // 3, n, len(trees) + len(T)
