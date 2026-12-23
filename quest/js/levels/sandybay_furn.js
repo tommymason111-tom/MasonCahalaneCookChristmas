@@ -454,4 +454,8 @@ export function framed(k, axis, c, a, y, w, h, d, tex, { frameCol = 0x1e1f21, mo
   else { k.label('art', w - 0.08, h - 0.08, [c + d * 0.035, y, a], [0, d > 0 ? Math.PI / 2 : -Math.PI / 2, 0], { tex }); }
 }
 // a low LED downlight in a ceiling (a bright disc)
-export function downlight(k, x, y, z) { k.cyl(0.05, 0.05, 0.01, x, y - 0.005, z, 0xe8e8e4, 12); k.lamp(x, y - 0.012, z, 0xfff6e6, 0.035, false); }
+// (a rolled white rim standing a few millimetres proud of the ceiling, sloping in to the lamp set back in the middle of it)
+let RIM = null;
+export function downlight(k, x, y, z) {
+  if (!RIM) { RIM = new THREE.LatheGeometry([[0.0475, -0.001], [0.0465, -0.0052], [0.044, -0.0066], [0.0405, -0.006], [0.0375, -0.0035], [0.034, -0.0012]].map(p => new THREE.Vector2(...p)), 20); }
+  k.parts.push(part(RIM.clone(), 0xecebe6, [x, y, z])); k.cyl(0.0345, 0.0345, 0.001, x, y - 0.001, z, 0xd8d4ca, 20); k.lamp(x, y - 0.0022, z, 0xfff6e6, 0.026, false); }

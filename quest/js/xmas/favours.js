@@ -186,7 +186,7 @@ const TASK = {
       if (f.snaps === 1) { f.hold('fv_pose', { n: 1 + Math.floor(Math.random() * 2) }); f.c.say(pick(['One more!', 'Hold on, different pose!']), 5); } else { f.showT = 2.4; const k = f.kit; k.snap(f.it); k.on(k.shotM, f.it, 0.005); k.corners.visible = false; } },
     tap(f) { TASK.sophie.press(f); return true; },
     end(f) { f.kit.unload(); },
-    line: (f) => f.snaps > 1 ? 'Lovely one!' : f.framed ? 'Got her! Take it' : f.snaps ? 'One more: get her in it' : 'Get her in the picture', how: (f) => f.snaps > 1 ? 'Look, that\'s the one you took' : (f.vr ? 'Hold it up to her, then pull the trigger' : 'Point it at her, then SNAP') },
+    line: (f) => f.snaps > 1 ? 'Lovely one!' : f.framed ? 'Got her! Take it' : f.snaps ? 'One more: get her in it' : 'Get her in the picture', how: (f) => f.snaps > 1 ? 'Look, that\'s the one you took' : f.framed && !f.vr ? 'Tap SNAP' : (f.vr ? 'Hold it up to her, then pull the trigger' : 'Point it at her, then SNAP') },
 
   // PAUL: his end, your end; walk back till it's tight and they light up
   paul: { item: 'fvlights', keeps: true, ask: 'Take the end', near: 7, btn: '💪 PULL!',
@@ -198,7 +198,7 @@ const TASK = {
       f.kit.bulbs.instanceMatrix.needsUpdate = true; f.kit.bulbs.instanceColor.needsUpdate = true; f.kit.bulbs.visible = true; f.kit.ribbon(f.kit.wire, P0, 0.006, f.eye(_e)); },
     press(f) { if (f.done) return; f.tug += 0.13; f.g.sfx('ratchet', null, 0.4); f.pulse(0.5, 40); },
     tap(f) { TASK.paul.press(f); return true; },
-    line: (f) => f.done ? 'They work!' : f.k > 0.75 ? 'Nearly: bit more!' : 'Walk back, pull it tight', how: () => 'Walk backwards till the lights come on' },
+    line: (f) => f.done ? 'They work!' : f.k > 0.75 ? 'Nearly: bit more!' : 'Walk back, pull it tight', how: (f) => f.done ? '' : 'Walk backwards till the lights come on' },
 
   // CHARLI: she's got one end, you've got the other
   charli: { item: 'cracker', keeps: true, ask: 'Take the other end', near: 4, btn: '💥 PULL!',
@@ -222,7 +222,7 @@ const TASK = {
     update(f, dt) { if (f.hp > 0) f.hp = Math.min(f.full, f.hp + dt * 0.3); f.hitT -= dt; if ((f.scrT -= dt) <= 0) { f.scrT = 0.1; TASK.jimmy.screen(f); } if (f.hp <= 0 && (f.wonT -= dt) <= 0) f.win(); },
     press(f) { if (f.hp <= 0) return; f.hp -= 1; f.hitT = 0.12; f.scrT = 0; f.g.sfx(f.hp > 0 ? pick(['punch', 'bonk']) : 'ko', null, 0.45); f.pulse(0.8, 40); if (f.hp <= 0) { f.wonT = 0.9; f.g.sfx('powerup', null, 0.7); f.hold('nh_cheer'); } },
     tap(f) { TASK.jimmy.press(f); return true; },
-    line: (f) => f.hp <= 0 ? 'You did it!' : 'Mash it: beat the boss!', how: (f) => (f.vr ? 'Squeeze the triggers, fast' : 'Tap, tap, tap!') },
+    line: (f) => f.hp <= 0 ? 'You did it!' : 'Mash it: beat the boss!', how: (f) => f.hp <= 0 ? '' : (f.vr ? 'Squeeze the triggers, fast' : 'Tap, tap, tap!') },
 
   // TOMMY: Nan's phone, and its pop-ups come out at you
   tommy: { item: 'fvphone', free: true, ask: "Take Nan's phone", btn: '👋 SWAT IT!', away: true,
@@ -259,7 +259,7 @@ const TASK = {
     tap(f, ray) { if (f.stage === 'find' && f.g.teddy.rayHit(ray) < 3) { TASK.lisa.press(f); return true; } return false; },
     target(f) { const td = f.g.teddy; if (f.stage === 'find') return { x: td.x, y: floorY(f.g.room, td.x, td.z) + 0.3, z: td.z, what: '🐩 Teddy', near: 1.6 }; const r = f.c.rag.root; return { x: r.x, y: f.c.headPos(_a).y, z: r.z, what: '🛒 Lisa', near: 1.9, c: f.c }; },
     end(f) { const td = f.g.teddy; if (td && td.mode === 'nhRun') { td.setMode('follow'); if (f.ok) td.happyT = 4; } },
-    btnOn: (f) => f.stage === 'find' && f.dT < 1.9, line: (f) => f.stage === 'back' ? 'Take him to Lisa' : f.dT < 1.9 ? 'Clip his lead on' : 'Find Teddy', how: (f) => f.stage === 'back' ? 'Lead him back to Lisa' : f.vr ? 'Hold the lead to his collar' : 'Clip his lead on' },
+    btnOn: (f) => f.stage === 'find' && f.dT < 1.9, line: (f) => f.stage === 'back' ? 'Take him to Lisa' : f.dT < 1.9 ? 'Clip his lead on' : 'Find Teddy', how: (f) => f.stage === 'back' ? 'Lead him back to Lisa' : f.vr ? 'Hold the lead to his collar' : f.dT < 1.9 ? 'Tap him, or the button' : 'Follow the arrow to him' },
 
   // TEDDY: he drops his ball at your feet. You know what to do
   teddy: { self: true, emoji: '🐩', max: 30, bonus: 0.035, loose: true, btn: null, mouth: true, mark: (f) => f.stage === 'wait' || f.stage === 'show',
@@ -281,7 +281,7 @@ const TASK = {
     target(f) { const td = f.g.teddy; if (f.stage === 'wait') return { x: f.it.pos.x, y: f.it.pos.y + 0.05, z: f.it.pos.z, what: '🐩 His ball', near: 1.6 }; return { x: td.x, y: floorY(f.g.room, td.x, td.z) + 0.3, z: td.z, what: '🐩 Teddy', near: 2.5 }; },
     end(f) { const td = f.g.teddy; if (td && td.mode === 'nhPlay') { td.setMode('follow'); td.happyT = 3; } },
     btnFor: (f) => f.stage === 'wait' ? '🎾 PICK UP THE BALL' : f.stage === 'held' ? '🎾 THROW IT!' : null,
-    line: (f) => f.stage === 'wait' ? 'Pick up his ball' : f.stage === 'held' ? 'Throw it!' : f.stage === 'fetch' ? 'Go on, Teddy!' : "He's brought his ball", how: (f) => f.throws && f.throws < f.want ? 'Once more!' : (f.vr ? 'Point at the ball and pull the trigger' : 'Throw it for him') },
+    line: (f) => f.stage === 'wait' ? 'Pick up his ball' : f.stage === 'held' ? 'Throw it!' : f.stage === 'fetch' ? 'Go on, Teddy!' : "He's brought his ball", how: (f) => f.stage === 'fetch' ? '' : f.throws && f.throws < f.want ? 'Once more!' : f.vr ? 'Point at the ball and pull the trigger' : f.stage === 'wait' ? 'Tap it, or the button' : 'Throw it for him' },
 
   // NAN: the remote's somewhere near her
   joan: { self: true, trig: true, mark: (f) => f.stage === 'find', max: 45, bonus: 0.04, roam: true, btn: '🤲 GIVE IT TO NAN',
@@ -412,7 +412,7 @@ export class Favour {
     const T = this.T, f = this.p.flatHolder; if (this.phase === 'offer') return this.take(f); if (this.phase === 'thank') return this.treat ? this.take(f, this.treat) : false;
     if (this.phase !== 'do') return false; if (T.throwing && T.throwing(this)) { this.g.grabOrThrow(); return true; } T.press && T.press(this, null); return true;
   }
-  onThrow() { if (this.phase === 'do' && (this.T.loose || !this.holder())) return false; if (this.phase !== 'do' && this.p.flatHolder && this.p.flatHolder.held) return false; return this.act() !== false; }
+  onThrow() { if (this.phase === 'do' && (this.T.loose || (!this.holder() && !this.words().btn))) return false; if (this.phase !== 'do' && this.p.flatHolder && this.p.flatHolder.held) return false; return this.act() !== false; }
   tapRay(ray) {
     if (this.phase === 'offer' || this.phase === 'thank') { const it = this.phase === 'offer' ? this.it : this.treat, c = this.phase === 'offer' ? this.c : this.giver; if (!it || it.heldBy) return false; for (const [q, r] of [[this.hand(c, _d), 0.16], [c.pos, 0.26], [c.headPos(_e), 0.2]]) { _c.subVectors(q, ray.origin); if (_c.dot(ray.direction) > 0 && _c.length() < 4.5 && ray.distanceSqToPoint(q) < r * r) { this.take(this.p.flatHolder, it); return true; } } return false; }
     return this.phase === 'do' && this.T.tap ? !!this.T.tap(this, ray) : false;

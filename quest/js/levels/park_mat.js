@@ -15,6 +15,7 @@
 // (InstancedMesh) also has, for each home: home (four colours: walls, roof, trim, door) and pick (any number: what's in its windows).
 import * as THREE from 'three';
 import { LIGHTS, shade } from './outsun.js';
+import { fetch } from '../line.js';      // (each in its turn)
 import { canAstc } from '../famtex.js';
 import { PHONE } from '../quality.js';
 import { careful } from '../xmas/blackbox.js';
