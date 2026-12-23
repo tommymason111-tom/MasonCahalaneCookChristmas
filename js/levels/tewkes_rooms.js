@@ -304,7 +304,8 @@ export async function buildRooms(C, H) {
     for (let i = 0; i < 6; i++) k.cyl(0.03, 0.028, 0.06, inX0 + 0.1 + (i % 3) * 0.065, SH[0] + 0.03 + Math.floor(i / 3) * 0.06, fz1 - 0.12, [0xf4f0e8, 0xf0c8d8, 0xf4f0e8][i % 3], 10); });
     const fridgeSpawns = [['prosecco', SH[2], fzc + 0.12], ['baileys', SH[1], fz0 + 0.12], ['pudding', SH[3], fz0 + 0.12], ['beer', SH[0], fzc + 0.15], ['pigblanket', SH[3], fz1 - 0.14]].map(([id, y, z]) => ({ id, pos: new THREE.Vector3(inX1 - 0.12, y + 0.08, z) }));
     // the door
-    const door = new SwingDoor(C.scene, { name: 'the fridge', hinge: [fR + 0.012, FB - 0.02, fz1 - 0.004], w: 0.6, h: FT - FB + 0.06, t: 0.022, closed: PI / 2, open: PI / 2 - 1.75, handle: [0.54, 1.1, 0.06],
+    const door = new SwingDoor(C.scene, { name: 'the fridge', hinge: [fR + 0.012, FB - 0.02, fz1 - 0.004], w: 0.6, h: FT - FB + 0.06, t: 0.022, closed: PI / 2, open: PI / 2 - 1.4, handle: [0.54, 1.1, 0.06],      // (as far as its knobs touching the wall: any further and it went through it, with the height chart showing in the door)
+     
       build: (add) => { const w = 0.6, h = FT - FB + 0.06; add(new THREE.BoxGeometry(w, h, 0.022), CREAMU, [w / 2, h / 2, 0]); for (let j = 1; j < 9; j++) add(new THREE.BoxGeometry(0.004, h - 0.3, 0.003), 0xd8d0b6, [0.04 + j * 0.06, h / 2 - 0.05, 0.012]);
         add(new THREE.BoxGeometry(w - 0.08, 0.04, 0.006), 0xe4dcc2, [w / 2, h - 0.2, 0.013]); add(new THREE.BoxGeometry(w - 0.1, 0.04, 0.006), 0xe4dcc2, [w / 2, 0.1, 0.013]);
         { const sh = new THREE.Shape(); sh.moveTo(0.05, 0); sh.lineTo(0.05, 0.06); sh.quadraticCurveTo(w / 2, 0.16, w - 0.05, 0.06); sh.lineTo(w - 0.05, 0); sh.quadraticCurveTo(w / 2, 0.1, 0.05, 0); const g = new THREE.ExtrudeGeometry(sh, { depth: 0.006, bevelEnabled: false }); add(g, 0xe4dcc2, [0, h - 0.4, 0.011]); }
