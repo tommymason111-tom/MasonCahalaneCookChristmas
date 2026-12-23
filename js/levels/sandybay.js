@@ -569,7 +569,7 @@ export async function buildSandyBay(scene, sel = {}) {
       k.box(0.06, 1.86, 0.05, x1 + 0.03, 0.08 + 0.93, dz - dw / 2, TRIM); k.box(0.06, 1.86, 0.05, x1 + 0.03, 0.08 + 0.93, dz + dw / 2, TRIM); k.box(0.06, 0.05, dw + 0.1, x1 + 0.03, 0.08 + 1.84, dz, TRIM);
       k.box(0.05, 0.62, 0.5, x1 + 0.02, 0.08 + 1.35, wz, TRIM); k.box(0.055, 0.52, 0.4, x1 + 0.022, 0.08 + 1.35, wz, 0x7f97a8); k.box(0.06, 0.03, 0.4, x1 + 0.03, 0.08 + 1.35, wz, TRIM);
       k.box(0.1, 0.03, 0.56, x1 + 0.06, 0.08 + 1.03, wz, TRIM); });
-      if (M) { const lx = (x0 + x1) / 2, ly = 0.08 + eh + 0.37; stand(k, 'op-batten', lx, ly, zm, 0); k.lamp(lx, ly - 0.105, zm, 0xfff0d0, 0.012, false); for (const s of [-0.18, 0, 0.18]) k.halo(lx + s, ly - 0.12, zm, 0.34, 0xfff0d0); } else k.lamp((x0 + x1) / 2, 0.08 + eh - 0.06, zm, 0xfff0d0, 0.04, true);
+      if (M) { const lx = (x0 + x1) / 2, ly = 0.08 + eh + 0.37; stand(k, 'op-batten', lx, ly, zm, 0); k.lamp(lx, ly - 0.105, zm, 0xfff0d0, 0.012, false); for (const s of [-0.22, -0.11, 0, 0.11, 0.22]) k.halo(lx + s, ly - 0.12, zm, 0.26, 0xfff0d0); } else k.lamp((x0 + x1) / 2, 0.08 + eh - 0.06, zm, 0xfff0d0, 0.04, true);
       const door = GD.shedDoor(scene, txt.split(':')[0].toLowerCase(), x1, dz - dw / 2 + 0.01, dw - 0.02, 0.08); doors.push(door); void DOORC;
       { const lb = k.label(txt, 0.6, 0.2, [x1 + 0.058, 0.08 + 1.35, dz], [0, Math.PI / 2, 0], { bg: '#fffbe8', fg: '#222', border: null, size: 30 }); door.group.attach(lb); }
       if (wr && has('wreath')) { const s = sizeOf('wreath'), q = 0.33 / s[0]; stand(k, 'wreath', x1 + 0.05 + s[2] * q / 2, 0.08 + 1.98 - 0.165, wz, Math.PI / 2, { k: q, out: true }); } else if (wr) wreath(k, x1 + 0.03, 0.08 + 1.98, wz, 1, 0.11);
