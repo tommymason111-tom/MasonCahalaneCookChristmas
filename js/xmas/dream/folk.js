@@ -124,7 +124,7 @@ export const folk = {
     this.sharpen(g, url, gone);
   },
   // (their pictures at full size: on to the chip one at a time as they come, without anybody waiting for it)
-  async sharpen(g, url, gone) { for (const P of PEOPLE) { const S = famtex.setOf(url(P)); if (!S) continue; try { await S.hi; } catch (e) { continue; } await pace(); if (gone()) return; await famtex.settle(url(P), g.renderer); } },
+  async sharpen(g, url, gone) { for (const P of PEOPLE) { const S = famtex.setOf(url(P)); if (!S) continue; try { await S.hi; } catch (e) { continue; } await pace(); if (gone()) return; await famtex.settle(url(P), g.renderer, pace); } },
   // its shape, shared by everybody who's the same person, with the lighter copies out of its file; and its two looks: solid, and going (thinned out dot by dot: nothing to sort)
   async dress(c, url) {
     const m = c.rag.mesh, id = c.P.id; let far = this.shapes.get(id);
