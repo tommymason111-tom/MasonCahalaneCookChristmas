@@ -130,7 +130,7 @@ export function startDev(XM) {
     if (d.who != null) { who = d.who || null; draw(); panel.querySelector('.dv-body').scrollTop = 0; return; }
     if (d.fam) {
       if (d.fam === 'lineup') { cast.forEach((c2, i) => { const f = front(1.6 + 0.0), s = (i - (cast.length - 1) / 2) * 0.75, px = -player.fwd.z, pz = player.fwd.x; c2.rag.placeAt(f.x + px * s, f.z + pz * s, f.yaw); }); say('👪 Everyone lined up'); return; }
-      const n = doTo(game, who, d.fam); if (n && d.fam !== 'talk') say((d.fam === 'bring' ? '🧲 ' : '🚀 ') + n); return; }
+      const n = doTo(game, who, d.fam); if (n && d.fam !== 'talk') say((DOES.find(D => D.k === d.fam) || {}).icon + ' ' + n + (d.fam === 'move' ? '. Again for the next one' : '')); return; }
     if (d.ask) { const w = XM.app && XM.app.world; if (!w || !w.testHere()) { say(game.me === 'joan' ? 'Nobody asks Nan. Play as somebody else' : 'Not in Fling the Family. Start Free Roam or Nan\'s Hangry'); return; }
       const m = window.XM.mode, go = (n) => { if (window.XM.mode !== m) return; if (m.ask(d.ask)) return; if (n < 40) setTimeout(() => go(n + 1), 150); else say('Not just yet. Try again in a moment'); }; panel.classList.remove('on'); go(0); return; }
     if (d.food) { const f = front(0.6), it = items.spawn(d.food, { x: f.x, y: player.head.y - 0.2, z: f.z });

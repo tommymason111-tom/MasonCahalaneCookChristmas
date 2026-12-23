@@ -338,8 +338,9 @@ const sitter = { t: 30 + Math.random() * 25, seat: null, sat: 0, for: 30 };
 function michaelSits(dt) {
   const m = who('michael'); if (!m || SEL.mode === 'fling' || !room.quiz || !room.quiz.seats) return;
   if (m.down) { if (sitter.seat) { sitter.seat = null; seats.release('michael'); m.seated = false; m.active = true; m.faceYaw = null; sitter.t = 40; } return; }
+  if (m.birdPair && sitter.seat) { sitter.seat = null; seats.release('michael'); sitter.t = 40; }      // (up for the handshake with Paul: birdpair.js)
   if (!sitter.seat) {
-    if ((sitter.t -= dt) > 0 || m.state !== 'idle' || !m.active || m.seated) return;
+    if ((sitter.t -= dt) > 0 || m.state !== 'idle' || !m.active || m.seated || m.birdPair) return;
     const h = room.quiz.host, free = room.quiz.seats.filter(s => !(h && Math.hypot(s.x - h.x, s.z - h.z) < 0.2) && !seats.taken(s, 'michael'));
     if (!free.length) { sitter.t = 15; return; }
     sitter.seat = free[Math.floor(Math.random() * free.length)]; seats.claim(sitter.seat, 'michael'); sitter.sat = 0; sitter.go = 0; sitter.for = 25 + Math.random() * 20; m.active = false; return;
@@ -535,7 +536,7 @@ function reachable(a, b) { if (!lineBlocked(a, b)) return true; for (const o of 
 // ...and nothing you can SEE in the way either (the side of a fridge, a shelf, a wall), from your eye (or hand) to it. The house's
 // own still shapes, sorted into boxes a little at a time once you're in (solid.js); its doors are asked where they are now, above
 const isProp = (o) => o.isSkinnedMesh || o === player.rig || !!(o.userData && (o.userData.loose || o.userData.item || o.userData.live)) || /^windy|^door-batch$|^loose-batch$|^mover-batch$/.test(o.name) || DOORS.has(o) || (o.parent === scene && items.items.some(i => i.obj === o));
-const _md = new THREE.Vector3(), DOORS = new Set((room.doors || []).map(d => d.group)), solid = new Solid(scene, isProp);
+const _md = new THREE.Vector3(), DOORS = new Set((room.doors || []).map(d => d.group)), solid = game.solid = new Solid(scene, isProp);
 // THE FLOOR YOU SEE (floortop.js): what everybody stands, lies and drops things on. (room.floorAt is the boards under it: a centimetre or two lower)
 const floor = floorTop(room, solid); room.floorTop = floor.top; room.floorUnder = floor.under; { const on = room.park ? room.park.over(floor.on) : floor.on; room.drawnOn = driving ? driving.over(on) : on; } room.floorSeen = false; FLOOR.at = floor.top; FLOOR.up = 0.003; crumbs.floor = floor.under;
 const seenBlocked = (a, b) => { const d = a.distanceTo(b); return d >= 0.12 && solid.hits(a, b, d - 0.1); };
@@ -671,7 +672,7 @@ function onFeet(c, x, z, yaw) {
   if (life) { life.habits.stop(c); life.release(c); } if (c.rag.mode !== 'anim') c.rag.setMode('anim', 0);
   c.state = 'idle'; c.stateT = 0; c.seated = false; c.glide = null; c.path = null; c.chase = null; c.faceYaw = null; c.active = true; c.life = { k: 'none', until: 0 }; c.nextMove = 1 + Math.random() * 4; c.stoopK = 0;
   c.rag.placeAt(x, z, yaw);
-  if (c.stick && c.stick.mode !== 'hand') { c.stick.mode = 'hand'; c.stick.tipSet = false; }
+  if (c.stick) { c.stick.sw = c.stick.swTo = 0; if (c.stick.mode !== 'hand') { c.stick.mode = 'hand'; c.stick.tipSet = false; } }
 }
 function gameOver(title, lines, info) {
   if (G.over) return; G.over = true;

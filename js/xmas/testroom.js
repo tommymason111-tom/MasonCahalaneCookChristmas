@@ -62,12 +62,12 @@ export class TestRoom extends Panel {
   // ---------------- PEOPLE
   people() { const w = (X1 - X0 - 14) / 2, h = 107, me = this.g.me; this.add('people', "Pick somebody, and see what they'll do", PEOPLE.map((id, i) => ({ x: X0 + (i % 2) * (w + 14), y: Y0 + Math.floor(i / 2) * (h + 12), w, h, off: id === me, paint: (g, w, h) => person(g, w, h, id, '', id === me), fn: () => this.show(id) }))); }
   // whoever was picked: one page, painted again for each of them
-  who() { this.id = PEOPLE.find(id => id !== this.g.me); const w2 = (X1 - X0 - 14) / 2, w3 = (X1 - X0 - 2 * 12) / 3, job = (i) => jobsOf(this.id)[i] || { icon: '', name: '' };
+  who() { this.id = PEOPLE.find(id => id !== this.g.me); const w2 = (X1 - X0 - 14) / 2, job = (i) => jobsOf(this.id)[i] || { icon: '', name: '' };
     const L = [{ x: X0, y: Y0, w: X1 - X0, h: 112, off: true, paint: (g, w, h) => person(g, w, h, this.id, 'What do you want them to do?', false, true), fn: () => {} }];
     for (const i of [0, 1]) L.push({ x: X0 + i * (w2 + 14), y: Y0 + 124, w: w2, h: 176, paint: (g, w, h) => deed(g, w, h, job(i).icon, job(i).name), fn: () => this.ask(job(i).key) });
-    DOES.forEach((D, i) => L.push({ x: X0 + i * (w3 + 12), y: Y0 + 314, w: w3, h: 116, paint: (g, w, h) => deed(g, w, h, D.icon, doesName(D, this.id), !D.can(this.g, this.id)), fn: () => this.does(D) }));
-    L.push({ x: X0, y: Y0 + 446, w: X1 - X0, h: 104, it: { name: 'Back to everybody', icon: 'back', color: '#2a3f7a' }, fn: () => this.go('people') }); this.add('who', 'It starts as soon as you press it', L); }
-  show(id) { this.id = id; const L = this.pages.who.L; L.slice(0, 6).forEach((t, i) => this.again(t, (g, w, h) => t.paint(g, w, h))); DOES.forEach((D, i) => { L[3 + i].off = !D.can(this.g, id); }); this.go('who'); }
+    DOES.forEach((D, i) => L.push({ x: X0 + (i % 2) * (w2 + 14), y: Y0 + 312 + (i >> 1) * 98, w: w2, h: 88, paint: (g, w, h) => deed(g, w, h, D.icon, doesName(D, this.id), !D.can(this.g, this.id)), fn: () => this.does(D) }));
+    L.push({ x: X0, y: Y0 + 508, w: X1 - X0, h: 88, it: { name: 'Back to everybody', icon: 'back', color: '#2a3f7a' }, fn: () => this.go('people') }); this.add('who', 'It starts as soon as you press it', L); }
+  show(id) { this.id = id; const L = this.pages.who.L; L.slice(0, 3 + DOES.length).forEach((t, i) => this.again(t, (g, w, h) => t.paint(g, w, h))); DOES.forEach((D, i) => { L[3 + i].off = !D.can(this.g, id); }); this.go('who'); }
   // (one button's picture, drawn over)
   again(t, paint) { const m = t.no.material.map, c = m.image, g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.scale(this.px / 1000, this.px / 1000); paint(g, t.w * 1000, t.h * 1000); m.needsUpdate = true; }
   does(D) { const id = this.id; this.ui.resume(); this.empty(); if (!doTo(this.g, id, D.k)) this.tell('Not just now', 2.5); }

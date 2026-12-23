@@ -18,8 +18,9 @@ import { FOODS } from '../config.js';
 import { THUMB_ROLL } from '../ragdoll.js';
 import { onLeave } from '../pace.js';
 import { keepData, takeData, ver } from '../piccache.js';
+import { MOVES, MOVES_OF, pairing, joinPair, turnAt } from './moves.js';      // (the waves, and everyone's own moves)
 
-const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _u = new THREE.Vector3(), _X = new THREE.Vector3(1, 0, 0), _Z = new THREE.Vector3(0, 0, 1), _Y = new THREE.Vector3(0, 1, 0);
+const _s2 = new THREE.Vector2(), _s3 = new THREE.Vector2(), _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _u = new THREE.Vector3(), _X = new THREE.Vector3(1, 0, 0), _Z = new THREE.Vector3(0, 0, 1), _Y = new THREE.Vector3(0, 1, 0);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 // ANTICIPATION, SLOW IN / OUT AND FOLLOW-THROUGH in one curve (docs/animation-principles.md): an S-curve with a small
 // counter-movement before it goes (~12% of the way, the other way, in the first fifth) and a little overshoot it settles back from (~5%).
@@ -30,6 +31,7 @@ const smA = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a)))
 let BD = 3;      // (the habit being posed: how long it lasts, s)
 const band = (u, a, b, f = 0.08) => { f = Math.max(f, 0.34 / BD); return smA(a - f, a, u) * (1 - smA(b, b + f, u)); };      // 0..1 over [a, b] of the habit, eased at both ends (with the wind-up and the settle). (Never quicker than ~a third of a second: a share of a short habit (Nan's quick stretch) threw both arms overhead in a sixth of a second)
 export const _smA = smA;      // (for the tests)
+export { smA, band, aimMix, chestTurn, sayB };      // (moves.js)
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 // aim a limb, mixed with where it was by e (0 = leave it, 1 = all the habit's)
@@ -58,6 +60,9 @@ function makeProp(kind) {
   switch (kind) {
     case 'mug': add(new THREE.CylinderGeometry(0.04, 0.036, 0.095, 12), mat(0xc0392b)); add(new THREE.CylinderGeometry(0.035, 0.035, 0.005, 12), mat(0x5a3418), 0, 0.044, 0);
       { const h = add(new THREE.TorusGeometry(0.025, 0.007, 6, 10, Math.PI), mat(0xc0392b), 0.04, 0, 0); h.rotation.z = -Math.PI / 2; } break;
+    case 'mugE': {      // (an empty one, to look at the bottom of: a price on it)
+      add(new THREE.LatheGeometry([[0, -0.0475], [0.034, -0.0475], [0.037, -0.044], [0.04, 0.0475], [0.036, 0.0475], [0.0335, -0.04], [0, -0.04]].map(p => new THREE.Vector2(p[0], p[1])), 18), mat(0x2f7d5b, { side: THREE.DoubleSide })); { const h = add(new THREE.TorusGeometry(0.025, 0.0065, 6, 12, Math.PI), mat(0x2f7d5b, { side: THREE.DoubleSide }), 0.038, 0, 0); h.rotation.z = -Math.PI / 2; }
+      { const s = add(new THREE.CylinderGeometry(0.017, 0.017, 0.0008, 16), mat(0xfff2a8), 0, -0.0481, 0); s.name = 'price'; } break; }
     case 'phone': add(new THREE.BoxGeometry(0.072, 0.145, 0.009), mat(0x15171c)); g.userData.screen = add(new THREE.PlaneGeometry(0.064, 0.132), new THREE.MeshBasicMaterial({ color: 0x5aa0e8 }), 0, 0, 0.0047); break;
     case 'flute': add(new THREE.CylinderGeometry(0.022, 0.012, 0.11, 10), mat(0xf2d27a, { transparent: true, opacity: 0.85 }), 0, 0.05, 0); add(new THREE.CylinderGeometry(0.003, 0.003, 0.07, 6), mat(0xdfe8ec), 0, -0.04, 0); add(new THREE.CylinderGeometry(0.025, 0.025, 0.004, 10), mat(0xdfe8ec), 0, -0.075, 0); break;
     case 'cloth': add(new THREE.BoxGeometry(0.17, 0.012, 0.13), mat(0xf1c40f)); break;
@@ -100,7 +105,6 @@ export const HABITS = {
   duckBack: { dur: 1.1, sit: true, start(c) { if (c.motion) c.motion.kick(0.3); }, pose(c, r, u, e) { const k = Math.sin(Math.PI * Math.min(1, u * 1.3)) * e * (c.motion ? c.motion.T.ex : 1); aimMix(r, 'uArmL', 0.35, 0.1, 0.9, k); aimMix(r, 'lArmL', -0.3, 0.9, 0.2, k); aimMix(r, 'uArmR', -0.35, 0.1, 0.9, k); aimMix(r, 'lArmR', 0.3, 0.9, 0.2, k); chestTurn(r, _X, -0.2 * k); } },
   startle: { dur: 1.3, sit: true, start(c) { if (c.motion) c.motion.kick(0.45); },      // (the shoulders hunch, the body draws in: a squash, volume kept)
     pose(c, r, u, e) { const k = Math.exp(-4 * u) * Math.min(1, u * 12) * e * (c.motion ? c.motion.T.ex : 1);      /* (EXAGGERATION: a touch bigger for the livelier ones) */ aimMix(r, 'uArmL', 0.45, -0.5, 0.35, k); aimMix(r, 'lArmL', 0.2, 0.3, 0.6, k); aimMix(r, 'uArmR', -0.45, -0.5, 0.35, k); aimMix(r, 'lArmR', -0.2, 0.3, 0.6, k); chestTurn(r, _X, -0.12 * k); r.bob = (r.bob || 0) + 0.02 * k; } },
-  wave: { dur: 2.2, sit: true, pose(c, r, u, e, t) { aimMix(r, 'uArmR', -0.9, 0.45, 0.2, e); aimMix(r, 'lArmR', -0.25 + Math.sin(t * 9) * 0.45, 1, 0.1, e); c.headExtra = { yaw: 0, pitch: -0.05 * e }; } },
   point: { dur: 2.4, pose(c, r, u, e, t, h) { const k = band(u, 0.1, 0.85), s = h.side; aimMix(r, 'uArmR', -0.35 + s * 0.3, 0.1, 1, e * k); aimMix(r, 'lArmR', -0.3 + s * 0.3, 0.1, 1, e * k); c.headExtra = { yaw: s * 0.35 * e * k, pitch: -0.05 }; },
     start(c, h) { h.side = Math.random() < 0.5 ? -1 : 1; } },
   clap: { dur: 2.2, sit: true, pose(c, r, u, e, t) { const k = band(u, 0.1, 0.85), cl = (Math.sin(t * 15) * 0.5 + 0.5) * 0.3;
@@ -175,6 +179,7 @@ function phonePose(c, r, u, e, t) { const k = band(u, 0.06, 0.93), th = Math.sin
   aimMix(r, 'uArmR', -0.2, -1, 0.3, e * k); aimMix(r, 'lArmR', -0.1, 0.25 + th, 1, e * k); aimMix(r, 'uArmL', 0.25, -1, 0.35, e * k); aimMix(r, 'lArmL', -0.2, 0.25, 1, e * k);
   c.headExtra = { yaw: 0, pitch: 0.38 * e * k }; }
 const sayB = (c, b, pri = 2) => { if (c.banks && c.banks[b] && c.banks[b].length) c.say(b, pri); };
+Object.assign(HABITS, MOVES);
 const wrapA = (a) => { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; };
 // who does what (as well as the everyday ones), and how often (a weight)
 const EVERYDAY = { sip: 2, laugh: 0.6, yawn: 0.5, stretch: 0.5, scratch: 0.5, point: 0.6, clap: 0.3 };
@@ -204,7 +209,7 @@ function cuddleEnd(c, h, H) { const td = H.g.teddy; c.stoopK = 0; if (td && td.c
 // ragdoll.js splitFingers). palm: the way the palm faces, in the body's own frame (in: toward the body's middle).
 const GRIPS = {
   phone: { palm: [0.25, 0.8, -0.55], curl: 0.22 }, leaflets: { palm: [-0.25, 0.8, -0.55], curl: 0.2 }, handheld: { palm: [0.35, 0.75, -0.5], curl: 0.25, both: true },
-  mug: { palm: ['in', 0, 0.15], curl: 0.42 }, flute: { palm: ['in', 0.35, 0.1], curl: 0.62 }, choc: { palm: ['in', 0.55, -0.3], curl: 0.35 },
+  mug: { palm: ['in', 0, 0.15], curl: 0.42 }, mugE: { palm: ['in', 0, 0.15], curl: 0.42 }, flute: { palm: ['in', 0.35, 0.1], curl: 0.62 }, choc: { palm: ['in', 0.55, -0.3], curl: 0.35 },
   screwdriver: { palm: ['in', 0.2, 0], curl: 0.55 }, gadget: { palm: ['in', 0.7, -0.2], curl: 0.3 }, roastie: { palm: [0, 0.85, 0.3], curl: 0.15 },
   cloth: { palm: [0, -1, 0.1], curl: 0.08 }, cushion: { palm: ['in', 0, 0], curl: 0.15, both: true },
 };
@@ -231,7 +236,7 @@ export function npcGripFor(mesh, kind) {
       const th = kind === 'phone' ? 0.0045 : 0.009; g = { p: V(0.004 - th, -0.03, 0.038), q: frameQ(V(0, 0, 1), V(-1, 0, 0), V(0, 1, 0), V(0, -1, 0)) }; up = V(0, 0, 1); face = 'eyes'; pose = { index: 0.22, middle: 0.22, ring: 0.26, pinky: 0.3 }; method = 'rest';
     } else if (kind === 'flute') fist(V(0, -1, 0), V(0, 0, 1), V(0, -0.045, 0), 0.003, POSES.stem);      // the fist round the stem, the bowl above the hand
     else if (kind === 'screwdriver') { fist(V(0, -1, 0), V(0, 0, 1), V(0, 0, 0), 0.013, POSES.handle); face = null; }      // round the handle, the blade out past the thumb
-    else if (kind === 'mug') fist(V(0, -1, 0), V(0, 0, -1), V(0, 0, 0), 0.038, POSES.wrap);      // round the mug, the handle away from the palm
+    else if (kind === 'mug' || kind === 'mugE') fist(V(0, -1, 0), V(0, 0, -1), V(0, 0, 0), 0.038, POSES.wrap);      // round the mug, the handle away from the palm
     else if (kind === 'choc') { fist(V(1, 0, 0), V(0, 1, 0), V(0, 0, 0), 0.0125, POSES.handle); capv = 0.75; tries = [0.012, 0.02, 0.004]; }      // in the fingers (out past the knuckles, so they close round it gently, not right up like a claw), the wrapper's twists out either side
     else if (kind === 'gadget') { g = { p: V(0.004 - 0.025, -0.03, 0.038), q: frameQ(V(0, 1, 0), V(0, -1, 0), V(0, 0, 1), V(-1, 0, 0)) }; up = V(0, 0, 1); pose = { index: 0.6, middle: 0.6, ring: 0.6, pinky: 0.6 }; method = 'rest'; capv = 0.98; }      // Paul's gadget in his palm like a remote, face up to work on, the fingers and thumb up its sides (a 7 by 5 cm box is too thick for a fist round it: his fingers stopped on its face)
     else if (kind === 'roastie') { g = { p: V(-0.025, -0.03, 0.038), q: new THREE.Quaternion() }; pose = POSES.flat; method = 'rest'; face = null; }      // (for Teddy: offered on the flat of the hand)
@@ -277,7 +282,7 @@ function gripArm(r, n, g, e, tilt = 0) {
     _p.copy(ax.palm).applyQuaternion(pose); _t.copy(ax.along).applyQuaternion(pose); _c3.copy(ax.width).applyQuaternion(pose); gripBasis(n, _p, _t, _c3);
     mirror(n, g.gp, g.gq, _mp, _mq); _gu.copy(g.up).applyQuaternion(_mq); { const Ft = g.fits && g.fits[n]; if (Ft && Ft.tilt) _gu.applyAxisAngle(_X, -Ft.tilt); }      // (held on the diagonal: the wrist turns that much more to keep it upright)
     _go.set(0, 0, 0).addScaledVector(_gx, _gu.x).addScaledVector(_gy, _gu.y).addScaledVector(_gz, _gu.z);
-    _t.set(0, 1, 0); if (g.face === 'eyes') _t.set(0, 0.85, -0.55); else if (tilt > 0.001) _t.set(0, Math.cos(tilt), -Math.sin(tilt));      // (a sip: the wrist turns the top towards the mouth, so the mug turns with the hand round it, not through the fingers)
+    _t.set(0, 1, 0); if (g.face === 'eyes') _t.set(0, 0.85, -0.55); else if (tilt > 0.001 || tilt < -0.001) _t.set(0, Math.cos(tilt), -Math.sin(tilt));      // (a sip: the wrist turns the top towards the mouth, so the mug turns with the hand round it, not through the fingers)
     _go.addScaledVector(_ax, -_go.dot(_ax)); _t.addScaledVector(_ax, -_t.dot(_ax));
     if (_go.lengthSq() > 1e-6 && _t.lengthSq() > 1e-6) { _go.normalize(); _t.normalize(); const a = Math.atan2(_c3.crossVectors(_go, _t).dot(_ax), _go.dot(_t)); pose.premultiply(_q2.setFromAxisAngle(_ax, a * e)); }
   } else if (!g.gq) {
@@ -603,22 +608,43 @@ export class Habits {
     if (d.line && !d.lineAt && Math.random() < (d.lineP ?? 0.5)) sayB(c, d.line);
     return true;
   }
+  // (developer mode: each of their waves, then each of their own moves, one a press. What it was)
+  show(c) {
+    if (c.habit) this.stop(c); if (c.life && this.g.life) this.g.life.release(c); c.life = { k: 'none' }; c.seated = false; c.glide = null; c.path = null; c.state = 'idle'; c.nextMove = 10; c.habitT = 10;
+    const W = ['small', 'big', 'two', 'fingers', 'lift'], L = [...W.map(w => ['wave', w]), ...Object.keys(MOVES_OF[c.id] || {}).filter(k => !HABITS[k].pair).map(k => [k])]; for (let n = 0; n < L.length; n++) { const [k, sub] = L[c.showN = ((c.showN ?? -1) + 1) % L.length]; if (this.start(c, k, sub ? { sub } : {})) return sub ? 'wave (' + sub + ')' : k.replace(/[A-Z]/g, m => ' ' + m.toLowerCase()); }
+    return 'nothing'; }
   stop(c) { const h = c.habit; if (!h) return; c.habit = null; h.d.end && h.d.end(c, h, this); c.headExtra = null; for (const k in c.props) c.props[k].visible = false; c.habitT = rnd(6, 14); }
   // every frame, for each person (from life.js): time to do something?
   tick(c, dt) {
     if (c.habit) return;
+    if (c.mvNext && joinPair(c, null, this)) return;
     if (!this.free(c)) return;
     if (c.life && c.life.k === 'sit' && !c.seated) return;      // (on the way to a seat they've been given: nothing gets in the way of sitting down)
-    // a wave when you come over (from a way off), now and then
-    const far = c.distToPlayer > 4.5; if (far) c.wasFar = true;
-    if (c.wasFar && c.distToPlayer < 2.6 && !(c.waveCool > c.t)) { c.wasFar = false; c.waveCool = c.t + rnd(30, 60); if (Math.random() < 0.6 && this.start(c, 'wave')) return; }
+    // a wave when you come over (from a way off), now and then: some of them not till you're close to, some from across the room (moves.js: a bigger one). Not through a wall, or with their back to you
+    if (c.distToPlayer > 4.8) c.wasFar = true;
+    if (c.wasFar && c.distToPlayer < (c.waveAt || (c.waveAt = rnd(2.3, 4.4))) && !(c.waveCool > c.t) && this.sees(c, this.g.player && this.g.player.head)) { c.wasFar = false; c.waveAt = 0; c.waveCool = c.t + rnd(30, 60); if (Math.random() < 0.65 && this.start(c, 'wave')) return; }
+    if (c.waveTo) { const o = c.waveTo; if (c.t > c.waveToT) { c.waveTo = null; if (c.t < c.waveToT + 1.5 && !o.down && this.start(c, 'wave', { to: o })) return; } }
     if ((c.habitT -= dt) > 0) return;
     c.habitT = rnd(5, 12);
     const own = OWN[c.id] || {}, pool = [];
     for (const k in EVERYDAY) pool.push([k, EVERYDAY[k]]); for (const k in own) pool.push([k, own[k] * 2]);
+    // (their own moves: only while there's no more than one other going on near them, so it's never the whole room at it at once)
+    c.mvO = null; if (this.busyNear(c) < 2) { const m = MOVES_OF[c.id]; pairing(c, this); for (const k in m) if (k !== c.mvLast) pool.push([k, m[k]]); }
     let tot = 0; const ok = pool.filter(([k]) => { const d = HABITS[k]; return d && (c.seated ? d.sit : d.stand !== false) && (!d.need || d.need(c, this)); }); for (const [, w] of ok) tot += w;
-    let x = Math.random() * tot; for (const [k, w] of ok) { if ((x -= w) <= 0) { this.start(c, k); return; } }
+    let x = Math.random() * tot; for (const [k, w] of ok) { if ((x -= w) <= 0) { if (HABITS[k].mv) { c.mvLast = k; if (HABITS[k].pair && c.mvO) { joinPair(c, k, this); return; } } this.start(c, k); return; } }
   }
+  // how many of the others round about are in the middle of something of their own
+  busyNear(c) { let n = 0; for (const o of this.g.cast) if (o !== c && o.habit && (o.habit.d.mv || o.habit.kind === 'wave') && Math.hypot(o.rag.root.x - c.rag.root.x, o.rag.root.z - c.rag.root.z) < 7) n++; return n; }
+  sees(c, p) { if (!p) return false; const r = c.rag.root; if (Math.abs(turnAt(c, p.x, p.z)) > 1.9) return false; const nav = this.g.room.nav; return !nav || !nav.clear || nav.clear(_s2.set(r.x, r.z), _s3.set(p.x, p.z)); }
+  // AND TO EACH OTHER: two who haven't been near each other for a bit, one of them coming over: a wave, and one back. (A look at every two of them a couple of times a second: when each pair were last about together)
+  greet(dt) {
+    if ((this.grT = (this.grT || 0) - dt) > 0) return; this.grT = 0.45; const C = this.g.cast, n = C.length, L = this.met && this.met.length === n * n ? this.met : (this.met = new Float64Array(n * n).fill(this.now)); this.now = (this.now || 0) + 0.45; let done = false;
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const a = C[i], b = C[j]; if (!a.rag.mesh || !b.rag.mesh) continue; const p = a.rag.root, q = b.rag.root, dx = p.x - q.x, dz = p.z - q.z; if (dx * dx + dz * dz > 20) continue; const ago = this.now - L[i * n + j];
+      if (ago < 40 || done || dx * dx + dz * dz < 2) { L[i * n + j] = this.now; continue; }
+      // (whoever's stood still does it first; the one who's walking gets theirs in when they've stopped, if that's soon)
+      const s = this.free(a) && !a.habit && !a.waveTo ? a : this.free(b) && !b.habit && !b.waveTo ? b : null, o = s === a ? b : a; if (!s || o.down || !this.sees(s, o.rag.root)) continue; L[i * n + j] = this.now; done = true;
+      if (Math.random() < 0.55 && this.busyNear(s) < 2 && this.start(s, 'wave', { to: o })) { s.waveCool = Math.max(s.waveCool || 0, s.t + 8); if (Math.random() < 0.8) { o.waveTo = s; o.waveToT = o.t + rnd(0.5, 0.9); } s.headPos(_w); o.lookAt = (o.mvLk || (o.mvLk = new THREE.Vector3())).copy(_w); o.lookUntil = this.now2() + 1.6; o.lookPri = 3; } } }
+  now2() { const l = this.g.life; return l ? l.t : 0; }
   pose(c, t) {
     const h = c.habit; if (!h) return;
     const r = c.rag, u = (t - h.t0) / h.dur;
@@ -629,7 +655,7 @@ export class Habits {
     h.d.pose(c, r, u, c.motion ? e : Math.max(0, e), t, h, this);
     // (the older scans (Karen, Charli, Tommy, Paul) can't take an arm right up over the head: the elbow's kept down, the forearm
     // still up, for a wave or a stretch or a glass raised)
-    if (OLD_SCANS.has(c.id) && h.kind !== 'point') { const dt = Math.min(0.1, Math.max(0, t - (c._oldT ?? t))), ko = c._oldK || (c._oldK = [0, 0, 0, 0]), kr = 1 - Math.exp(-dt * 9); c._oldT = t;
+    if (OLD_SCANS.has(c.id) && h.kind !== 'point' && !h.d.up && !h.d.mv) { const dt = Math.min(0.1, Math.max(0, t - (c._oldT ?? t))), ko = c._oldK || (c._oldK = [0, 0, 0, 0]), kr = 1 - Math.exp(-dt * 9); c._oldT = t;
       for (let i = 0; i < 2; i++) { const sd = i ? 'R' : 'L';      // (a point is held about level, which they can do)
         const n = 'uArm' + sd, d = _ax.copy(r.parts[n].def.dir).applyQuaternion(r.pose[n]), g = i ? -1 : 1, ln = 'lArm' + sd, f = _p.copy(r.parts[ln].def.dir).applyQuaternion(r.pose[ln]);
         const k0 = Math.min(1, Math.max(0, (d.y + 0.1) / 0.25)), up = Math.min(1, Math.max(0, (f.y + 0.35) / 0.3)), kt = k0 * k0 * (3 - 2 * k0), kut = kt * up * up * (3 - 2 * up);
@@ -640,7 +666,7 @@ export class Habits {
         if (ku > 0.001) { _q.copy(r.pose[ln]); r.aim(ln, g * 0.12, 0.85, 0.5); r.pose[ln].copy(_q.slerp(r.pose[ln], ku)); } } }
     // the hands round what they're holding
     const d = h.d, ee = Math.max(0, e) * (u > 0.04 && u < 0.96 && !h.hide ? 1 : 0), pk = h.prop || d.prop;
-    if (pk) { const m = this.prop(c, pk), G = npcGripFor(m, pk); if (G.method && !d.two) fitFor(r, 'lArmR', m, G, true); gripArm(r, 'lArmR', G, ee, (pk === 'mug' || pk === 'flute' || h.drink) && c.habit && c.habit.tilt ? c.habit.tilt * 1.15 : 0); if (d.two || G.both) gripArm(r, 'lArmL', G, ee); }
+    if (pk) { const m = this.prop(c, pk), G = npcGripFor(m, pk); if (G.method && !d.two) fitFor(r, 'lArmR', m, G, true); gripArm(r, 'lArmR', G, ee, (pk === 'mug' || pk === 'mugE' || pk === 'flute' || h.drink) && c.habit && c.habit.tilt ? c.habit.tilt * 1.15 : 0); if (d.two || G.both) gripArm(r, 'lArmL', G, ee); }
     if (d.prop2) { const m = this.prop(c, d.prop2), G = npcGripFor(m, d.prop2); if (G.method) fitFor(r, 'lArmL', m, G, true); gripArm(r, 'lArmL', G, ee); }
     if (h.d.line && h.d.lineAt && !h.said && u > h.d.lineAt) { h.said = true; if (Math.random() < (h.d.lineP ?? 0.5)) sayB(c, h.d.line); }
   }
@@ -668,7 +694,7 @@ export class Habits {
     // the hand's own frame, as it is now: palm (out of the palm), along (to the fingertips), width (across)
     const q = r.partQuat(a1, _q2), P = _p.copy(ax ? ax.palm : _Y).applyQuaternion(q).normalize(), A = _t.copy(ax ? ax.along : _Y).applyQuaternion(q).normalize(), Wd = _c3.crossVectors(P, A).normalize();
     switch (kind) {
-      case 'mug': case 'flute': {      // a mug stood in the curl of the fingers, its side against the palm; a flute pinched by its stem, the bowl above the hand
+      case 'mug': case 'mugE': case 'flute': {      // a mug stood in the curl of the fingers, its side against the palm; a flute pinched by its stem, the bowl above the hand
         const rad = kind === 'mug' ? 0.04 : 0.004; _u.copy(P); _u.y = 0; if (_u.lengthSq() < 1e-4) _u.set(Math.sin(yaw), 0, Math.cos(yaw)); _u.normalize();
         m.position.addScaledVector(_u, rad + (kind === 'mug' ? 0.012 : 0.008) * s); m.position.y += (kind === 'mug' ? 0.01 : 0.035) * s; m.rotation.set(0, Math.atan2(-_u.x, -_u.z) + (kind === 'mug' ? -Math.PI / 2 : 0), 0);
         // sipping: tipped up to the lips with the wrist (the rim toward the mouth)

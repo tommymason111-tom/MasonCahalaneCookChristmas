@@ -246,7 +246,7 @@ export class Motion {
       const fp = spring(this.faP[i], 1.3 * ap, wF * this.armW[i], 0.35, dt);
       const ay = spring(this.arY[i], clamp(-0.012 * aY * ov, -0.25, 0.25), wa, 0.3, dt);      // (turning: the arms trail, then swing past)
       const ar = spring(this.arR[i], clamp(-0.03 * aL * ov, -0.2, 0.2), wa, 0.32, dt);        // (the pull out of a turn: both arms swing to the outside)
-      if (sat || busy || (stickR && i === 1)) continue;
+      if (sat || busy || (stickR && i === (c.stick.sw > 0.5 ? 0 : 1))) continue;
       if (Math.abs(ap) + Math.abs(fp) + Math.abs(ay) + Math.abs(ar) < 1e-4) continue;
       // (a hanging arm's forward swing is a turn about the body's left-right axis at the shoulder; - about +X takes it forward)
       _q.setFromAxisAngle(_X, -ap); _q2.setFromAxisAngle(_Y, ay); _q.premultiply(_q2); _q2.setFromAxisAngle(_Z, ar); _q.premultiply(_q2);
@@ -329,9 +329,9 @@ export class Motion {
       const o = this.fOff[n], R = n === 'lArmR', base = hp.curl || 0, free = 1 - clamp(base, 0, 1);
       const dr = 0.03 * Math.sin(t * 0.37 + o.index * 300), dr2 = 0.03 * Math.sin(t * 0.29 + o.ring * 300);
       // the relaxed hand (the cascade fades as the hand closes into a fist)
-      W.index = base + free * (0.1 + o.index + dr); W.mid = base + free * (0.14 + o.mid);
-      W.ring = base + free * (0.19 + o.ring + dr2); W.pinky = base + free * (0.25 + o.pinky + dr2);
-      W.thumb = Math.min(0.6, 0.75 * base) + free * (0.16 + o.thumb);
+      W.index = base + free * (0.17 + o.index + dr); W.mid = base + free * (0.23 + o.mid);
+      W.ring = base + free * (0.28 + o.ring + dr2); W.pinky = base + free * (0.33 + o.pinky + dr2);
+      W.thumb = Math.min(0.6, 0.75 * base) + free * (0.2 + o.thumb);
       // gestures
       let g = 0, gs = null;
       if (k === 'point' && R) { gs = G_POINT; g = hwS; }
@@ -370,6 +370,7 @@ export class Motion {
     const hg = c.id === 'joan' && typeof window !== 'undefined' && window.XM && window.XM.mode && window.XM.mode.hunger;
     if (hg) { if (this.fedN >= 0 && hg.fed > this.fedN) { this.chew(2.6); this.happyT = 3; } this.fedN = hg.fed | 0; }
     if (k === 'choc' && u > 0.64 && u < 0.98) this.chew(0.4);
+    if (h && h.chew) this.chew(0.4);
     if (k === 'nibble' && h.bite) { this.chew(1.4); this.happyT = Math.max(this.happyT, 2); }      // (a bite of what she's been given)
     this.chewT = Math.max(0, this.chewT - dt); this.happyT = Math.max(0, this.happyT - dt); this.jawT += dt;
     const ph = this.jawT;
@@ -381,12 +382,15 @@ export class Motion {
     else if (k === 'laugh') { jaw = 0.2 + 0.07 * Math.sin(ph * 23); smile = 1; shr += 0.03 + 0.025 * Math.sin(ph * 23); }
     else if (this.chewT > 0) { jaw = 0.17 * (0.5 - 0.5 * Math.cos(ph * Math.PI * 2 * 1.6)); smile = 0.25; }
     else if (k === 'sip' || (k === 'nibble' && h.drink)) { jaw = 0.06 * (k === 'sip' ? (u > 0.38 && u < 0.56 ? 1 : 0) : h.tilt > 0.4 ? 1 : 0); }
-    else if (c.speakT > 0.25) {      // (syllables ~4.4 a second, each opening 0.15-0.3 (stressed ones wider), closing between; a short pause between phrases)
+    else if (h && h.whistle) { jaw = 0.05 + 0.02 * Math.sin(ph * 31); smile = 0; }      // (moves.js: lips pursed for a tune, a breath blown out, an ooh)
+    else if (h && (h.puff > 0.05 || h.ooh > 0.05)) { jaw = 0.16 * Math.max(h.puff || 0, h.ooh || 0); smile = 0.05; shr += 0.05 * (h.ooh || 0); }
+    else if (c.speakT > 0.25 || (h && h.talk)) {      // (syllables ~4.4 a second, each opening 0.15-0.3 (stressed ones wider), closing between; a short pause between phrases)
       const syl = 0.5 + 0.5 * Math.sin(ph * Math.PI * 2 * 4.4 + 0.8 * Math.sin(ph * 6.9)), acc = 0.5 + 0.5 * Math.sin(ph * 3.1 + 1.3 * Math.sin(ph * 1.7));
       const phrase = Math.sin(ph * 2.7 + this.bph) > -0.55 ? 1 : 0;
       jaw = syl * (0.15 + 0.15 * acc) * phrase; smile = 0.3;
     }
     if (k === 'wave' || k === 'cheers' || k === 'clap' || k === 'selfie' || k === 'hug' || k === 'cuddle' || this.happyT > 0) smile = Math.max(smile, 0.7);
+    if (h && h.d.smile) smile = Math.max(smile, h.d.smile * Math.min(1, u * 6, (1 - u) * 6));
     if (k === 'sigh') { smile = 0; shr -= 0.06 * Math.sin(Math.PI * clamp((u - 0.4) / 0.55, 0, 1)); }
     // (Nan's face with her hunger, kindly: a warm smile while she's content, just a little one when she's peckish, none once
     //  she's hangry till she's had something, and her shoulders a touch up and tight with it; her happy moves smile)
@@ -412,7 +416,8 @@ export class Motion {
 // arrives gently. rate: the old smoothing rate (1/s); the spring's natural frequency is set so it arrives in about the same
 // time (w = 2.1 x rate: 63% of the way in the same ~1/rate). Legs on planted feet (gait.js) are left alone ----
 const PARTS = ['pelvis', 'chest', 'uArmL', 'lArmL', 'uArmR', 'lArmR', 'uLegL', 'lLegL', 'uLegR', 'lLegR'];
-export function springPose(c, dt, rate, holdBob = false) {
+// (walk: only the chest and arms are eased; the hips are the walk's own to the millimetre, or the feet couldn't reach where they're planted)
+export function springPose(c, dt, rate, holdBob = false, walk = false) {
   const r = c.rag, M = c._spr || (c._spr = { q: {}, v: {}, bob: S(), sh: S(), init: false });
   if (!M.init) { M.init = true; M.bob[0] = r.bob; M.sh[0] = r.shiftZ || 0; }
   const w = 2.1 * rate * (c.motion ? Math.sqrt(c.motion.fk) : 1);
@@ -422,8 +427,10 @@ export function springPose(c, dt, rate, holdBob = false) {
     if (!q) { M.q[n] = p.clone(); M.v[n] = new THREE.Vector3(); continue; }
     if (c.gait && c.gait.owns(n) && (q.angleTo(p) < 0.15 || r.frameNo - (c.gait.resetAt ?? -99) > 12)) {      // (a leg on planted feet is the gait's: eased here, a quick step or a turn on the spot dragged the planted foot round with it. Only just after the feet are put back under them (sat down, got up) is the leg eased over)
     q.copy(p); M.v[n].set(0, 0, 0); continue; }
+    if (walk && n === 'pelvis') { q.copy(p); M.v[n].set(0, 0, 0); continue; }
     const k = aw && n.endsWith('ArmL') ? aw[0] : aw && n.endsWith('ArmR') ? aw[1] : 1;
     qspring(q, M.v[n], p, w * k, dt); p.copy(q); }
+  if (walk) { M.bob[0] = r.bob; M.bob[1] = 0; M.sh[0] = r.shiftZ || 0; M.sh[1] = 0; return; }
   r.bob = spring(M.bob, holdBob ? M.bob[0] : r.bob, w * 0.9, 1, dt);
   r.shiftZ = spring(M.sh, r.shiftZ || 0, w * 0.9, 1, dt);
 }

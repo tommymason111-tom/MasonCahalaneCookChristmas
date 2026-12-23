@@ -408,6 +408,9 @@ const SOUNDS = {
     const lp = filt(d, 'lowpass', 2600, 1.5);
     for (const [dt, len] of [[0, 0.12], [0.18, 0.12], [0.36, 0.55]]) for (const f of [415, 523, 622]) { const o = tone(lp, t + dt, 'sawtooth', f, f * 0.995, len, 0.09, 0.008); wobble(o, t + dt, len + 0.05, 30, 3); }
   },
+  whistleTune(d, t) {      // somebody whistling to themselves, breathy and not quite in tune: a line of Deck the Halls (trad.), or of Good King Wenceslas (trad.)
+    const N = Math.random() < 0.5 ? [[7, 3], [5, 1], [4, 2], [2, 2], [0, 2], [2, 2], [4, 2], [0, 2], [2, 1], [4, 1], [5, 1], [2, 1], [4, 3], [2, 1], [0, 2]] : [[0, 2], [0, 2], [0, 2], [2, 2], [0, 2], [0, 2], [-5, 4], [-3, 2], [-5, 2], [-3, 2], [-1, 2], [0, 4]]; let x = t + 0.02; const b = 0.15, f0 = 1175;
+    for (const [n, l] of N) { const f = f0 * Math.pow(2, n / 12), o = tone(d, x, 'sine', f * 0.985, f, l * b * 0.96, 0.2, 0.03); wobble(o, x, l * b, 5.5, f * 0.006); noise(d, x, l * b * 0.7, 'bandpass', f, 9, 0.05, 0.02); x += l * b; } },
   whistle_ref(d, t) {  // a referee's pea whistle: a short peep and a long trilling blast
     for (const [dt, len] of [[0, 0.12], [0.2, 0.55]]) { const o = tone(d, t + dt, 'sine', 2950, 2900, len, 0.22, 0.01); wobble(o, t + dt, len + 0.05, 28, 140); noise(d, t + dt, len, 'bandpass', 3000, 3, 0.12, 0.01); }
   },
@@ -789,7 +792,7 @@ export function renderSound(name, { seconds = 4, rate = 22050, pitch = 1 } = {})
   try { SOUNDS[name](m, 0.005); } finally { ctx = was.ctx; noiseBuf = was.noiseBuf; pitchScale = was.pitchScale; _endT = was._endT; _pv = 1; }
   return oc.startRendering();
 }
-const NOVARY = new Set(['fanfare', 'sadviolin', 'trumpet', 'siu', 'jackpot', 'crewmate', 'anthem', 'combo', 'stageup', 'countdown', 'go', 'gamestart', 'award', 'victory', 'oneeighty', 'join', 'leave', 'ready', 'game_on', 'point', 'point_lose', 'cherry', 'keypad', 'jb_c', 'jb_d', 'jb_e', 'jb_g', 'jb_end']);
+const NOVARY = new Set(['whistleTune', 'fanfare', 'sadviolin', 'trumpet', 'siu', 'jackpot', 'crewmate', 'anthem', 'combo', 'stageup', 'countdown', 'go', 'gamestart', 'award', 'victory', 'oneeighty', 'join', 'leave', 'ready', 'game_on', 'point', 'point_lose', 'cherry', 'keypad', 'jb_c', 'jb_d', 'jb_e', 'jb_g', 'jb_end']);
 
 // Tommy "speaks" in a smooth little babble while his speech bubble is up.
 export function babble(pos, syllables = 8, pitch = 1) {

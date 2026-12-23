@@ -1,5 +1,5 @@
 // DEVELOPER MODE: THE PEOPLE. Pick somebody, and here's what they can be made to do: the two things they ask you for a hand with (plain names), come here, say
-// something, be flung. The headset's test board (testroom.js) and the panel on a phone or a computer (devmode.js) both read it from here, so they always match
+// something, show you their next wave or move, be flung. The headset's test board (testroom.js) and the panel on a phone or a computer (devmode.js) both read it from here, so they always match
 import { TASKS, whose } from './favours.js';
 import { nameOf } from './vrparts.js';
 import { sfx } from '../audio.js';
@@ -17,6 +17,7 @@ const them = (g, id) => g.cast.find(c => c.id === id), nansGame = (id) => { cons
 export const DOES = [
   { k: 'bring', icon: '🧲', name: 'Bring here', can: (g, id) => (id === 'teddy' ? !!g.teddy : !!them(g, id) && !nansGame(id)) },
   { k: 'talk', icon: '💬', name: (id) => (id === 'teddy' ? 'Bark' : 'Say something'), can: (g, id) => (id === 'teddy' ? !!g.teddy : !!them(g, id)) },
+  { k: 'move', icon: '🎭', name: 'Next move', can: (g, id) => id !== 'teddy' && !!them(g, id) && !nansGame(id) && !!(g.life && g.life.habits) },
   { k: 'fling', icon: '🚀', name: 'Fling', can: (g, id) => id !== 'teddy' && !!them(g, id) && !nansGame(id) }];
 export const doesName = (d, id) => (typeof d.name === 'function' ? d.name(id) : d.name);
 
@@ -27,6 +28,10 @@ export function doTo(g, id, what) {
   const D = DOES.find(d => d.k === what); if (!D || !D.can(g, id)) return null; const n = nameOf(id), c = them(g, id);
   if (id === 'teddy') { const t = g.teddy; if (what === 'bring') { const s = inFront(g, 0.9); t.place(s.x, s.z); t.yaw = s.yaw; t.setMode('follow'); } g.sfx('bark', t.pos, 0.6); return n; }
   if (what === 'bring') { const s = inFront(g); if (g.onFeet) g.onFeet(c, s.x, s.z, s.yaw); else c.rag.placeAt(s.x, s.z, s.yaw); c.faceYaw = s.yaw; c.nextMove = 6; return n; }
+  // (their waves and their own moves, one a press. Paul's and Michael's start with the one they do together: their bird)
+  if (what === 'move') { const B = g.life.bird, two = (id === 'paul' || id === 'michael') && them(g, 'paul') && them(g, 'michael') && B, far = inFront(g, 2.2), k = c.devN = (c.devN ?? -1) + 1;
+    if (two && k % 8 === 0) { const f = g.player.fwd; if (B.show(far.x, far.z, Math.atan2(-f.z, f.x))) return 'Paul and Michael\'s handshake'; }
+    if (g.onFeet) g.onFeet(c, far.x, far.z, far.yaw); else c.rag.placeAt(far.x, far.z, far.yaw); c.faceYaw = far.yaw; return n + ': ' + g.life.habits.show(c); }
   if (what === 'talk') { const B = Object.keys(c.banks || {}), b = B[Math.floor(Math.random() * B.length)]; if (b) c.say(b, 5); return n; }
   c.knockOut('launched'); const f = g.player.fwd; for (const pt of c.rag.list) pt.body.velocity.set(f.x * 9, 6, f.z * 9); sfx('punch', c.pos, 1); return n;
 }
