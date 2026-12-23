@@ -5,7 +5,7 @@ import clubspec as cs
 CLEAR = 10      # (glass you can see through, near: a shape of its own; from far off it's dark, like any window)
 ZC, CO = cs.ZC, cs.ORIGIN; PO = (48.48, -.71)      # (the middle of the pool)
 RAW = dict(paving='968e85', lawn='65873b', hedge='3b5c24', timber='886e55', tiles='ababab', brick='cecdcc', deck='c4c4c4', kerb='c3bdb2'); tone = lambda lay, h, k=1.0: tuple(min(4, a * k / b) for a, b in zip(lin(h), lin(RAW[lay])))      # (the tint that makes a surface this colour, on the whole)
-more = lambda c, k: tuple(min(4, v * k) for v in c); WOOD, DOORW, PALEW = lin('716a66'), lin('7e5a4b'), lin('a39083'); SKYB = lin('3fb0e6'); SKYW = (.12, .5, .6); CREAMW = lin('f0dfc0'); SLT = tone('tiles', '72695f'); CAPS = lin('d8c19c'); REDB = tone('brick', 'b87a5c'); PAVE = tone('paving', 'b49374'); MAT = lin('55bd62'); BENCHW, BENCHT = lin('b47844'), lin('8c7562'); WHT = lin('eceeed')
+more = lambda c, k: tuple(min(4, v * k) for v in c); WOOD, DOORW, PALEW = lin('716a66'), lin('7e5a4b'), lin('a39083'); SKYB = lin('3fb0e6'); SKYW = (.12, .5, .6); CREAMW = lin('f0dfc0'); SLT = tone('tiles', '6e6969'); CAPS = lin('d8c19c'); REDB = tone('brick', 'b87a5c'); PAVE = tone('paving', 'b49374'); MAT = lin('55bd62'); BENCHW, BENCHT = lin('b47844'), lin('8c7562'); WHT = lin('eceeed')
 Ef = lambda S, x, zs: Face(S, v3(x, 0, zs), v3(0, 0, -1)); Wf = lambda S, x, zn: Face(S, v3(x, 0, zn), v3(0, 0, 1)); Sf = lambda S, z, xw: Face(S, v3(xw, 0, z), v3(1, 0, 0)); Nf = lambda S, z, xe: Face(S, v3(xe, 0, z), v3(-1, 0, 0))      # (faces that look east, west, south, north, and where each starts)
 _bar = bar
 def bar(S, a, b, r, lay='plain', *q, **k):      # (a stick of wood: its grain runs along it)
@@ -197,7 +197,7 @@ def clubhouse(far):
     # ---- the roof: one long slope up to the foot of the old tall wall, and the entrance's gable run back into it
     t = -(cs.RIDGE[1] - E) / (cs.RIDGE[0] - cs.EAVE[0]); X0, X1, zs, zn = cs.RIDGE[0], cs.FRONT, cs.SIDE[1], cs.SIDE[0]; DK = dim(WOOD, .55)
     main_ = Part([(X0, zs), (X1, zs), (X1, zn), (X0, zn)], [None, t, None, False], E, [.22, cs.EAVE[0] - X1, .22, 0]); HW, OV = PW, .17; tg = .92; yo = 4.47 - tg * (HW + OV); pg = Part([(X0 + .5, ZC + HW), (cs.GABLE, ZC + HW), (cs.GABLE, ZC - HW), (X0 + .5, ZC - HW)], [tg, None, tg, False], yo, [OV, .3, OV, 0])
-    S.soft = ('tiles', 'brick'); ROWS.update(edge=.66, thick=.012, flat=True, warm=(3.6, 2.4, 1.4), sun=SUNB); roof(S, [main_, pg], tint=SLT, gut=lin('2e2a29'), fas=dim(WOOD, .75), soff=DK, drop=.13, ridge_tint=dim(SLT, .9)); ROWS.update(edge=.8, thick=.028, flat=False, warm=None)      # (its tiles lie flatter than the homes', a thin dark line at each row)
+    S.soft = ('tiles', 'brick'); ROWS.update(edge=.66, thick=.012, flat=True, warm=(5.4, 5.0, 3.9), sun=SUNB); roof(S, [main_, pg], tint=SLT, gut=lin('2e2a29'), fas=dim(WOOD, .75), soff=DK, drop=.13, ridge_tint=dim(SLT, .9)); ROWS.update(edge=.8, thick=.028, flat=False, warm=None)      # (its tiles lie flatter than the homes', a thin dark line at each row)
     # the gable's wall: a glazed triangle in three over the doors, boards, a light, a camera at its peak
     F = Ef(S, cs.GABLE, ZC + HW); W = 2 * HW; hy = lambda u: yo + tg * (min(u, W - u) + OV); GL = lin('b9b4ab'); gd = .02
     F.shape([(0, 2.14), (W, 2.14), (W, hy(0) - .06), (HW, hy(HW) - .06), (0, hy(0) - .06)], 0, 'lap', WOOD, vy=2.14)
