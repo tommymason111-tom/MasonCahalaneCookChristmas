@@ -39,7 +39,7 @@ class Far:
             for g in (1, -1): s.tri((P(-a, g * b * 0.98, h), P(a, g * b * 0.98, h), P(0, g * b * 0.98, top)), (g * k, 0, g * c), s.lay(gable)[0], gt)
 
 def townhouse(F, x, z, ry, r, row):      # two storeys, seen from a way off: brick or render, a tiled roof, windows and a door on each long side, a chimney
-    w, d, h, t = r.uniform(7.5, 11), r.uniform(6.8, 8), r.uniform(4.9, 5.3), r.uniform(2.3, 3.0); body, bt = r.choice((('brick', 0.62), ('brick', 0.8), ('c:9a5b43', 1), ('c:8a5140', 1), ('render', 0.95), ('render', 0.85), ('c:d9cfb8', 1))); rf = r.choice(('c:5b3d33', 'c:6b4438', 'c:4a4b4e', 'c:55423b')); c, k = math.cos(ry), math.sin(ry)
+    w, d, h, t = r.uniform(7.5, 11), r.uniform(6.8, 8), r.uniform(4.9, 5.3), r.uniform(2.3, 3.0); body, bt = r.choice((('brick', 0.55), ('c:8f6a58', 1), ('c:7f5e50', 1), ('c:a58a74', 1), ('render', 0.95), ('render', 0.85), ('c:d9cfb8', 1))); rf = r.choice(('c:5b3d33', 'c:6b4438', 'c:4a4b4e', 'c:55423b')); c, k = math.cos(ry), math.sin(ry)
     F.box(x, z, ry, w, d, 0, h, body, bt, body, bt, 0.85); F.roof(x, z, ry + math.pi / 2, d + 0.7, w + 0.4, h - 0.12, h + t, rf, r.uniform(0.9, 1.1), body, bt); row > 2 or F.box(x + (w * 0.32) * c, z - (w * 0.32) * k, ry, 0.9, 0.55, h + t * 0.4, h + t + 0.9, 'c:7a4a3a', 1, 'c:3a3432', 1, 1)
     for g in ((1, -1) if row < 2 else ()):
         n = (g * k, 0, g * c); P = lambda a, y: (x + a * c + g * (d / 2 + 0.04) * k, y, z - a * k + g * (d / 2 + 0.04) * c)
@@ -53,7 +53,7 @@ GREEN = [('rough', LOOK['rough'], 0.93), ('meadow', LOOK['meadow'], 1.0), ('trac
 def write(path, LF, lay, cells, CELL, page, wallF, WT, WH, fall, built, homes, trees, cars, feet, ALLF, sea, extra, land):
     F = Far(lay); r = random.Random(11); idx = {}; soft = unary_union([LF[k] for k in ('lawn', 'gravel', 'slab', 'bed', 'path') if k in LF]); G = {k: LF[k] for k in LF}; G['lawn'] = soft
     lift = {'rough': -0.06, 'meadow': -0.05, 'track': -0.05, 'future': -0.05, 'reeds': -0.05, 'lawn': -0.045, 'poolside': -0.04, 'terrace': -0.04, 'base': 0.03}; water = LF['water'].simplify(0.3)
-    base = unary_union([LF[k] for k in LF if k not in ('water', 'sand')]).buffer(0.02).difference(water.buffer(-0.02)); S = {'rough': base.simplify(0.4).difference(unary_union([LF[k] for k in ('pool', 'poolside', 'terrace') if k in LF]).buffer(0.3))}      # (nothing across the pool)
+    base = unary_union([LF[k] for k in LF if k not in ('water', 'sand')]).buffer(0.02).difference(water.buffer(-0.02)); deck = unary_union([LF[k] for k in ('pool', 'poolside', 'terrace') if k in LF]); S = {'rough': base.simplify(0.4).difference(deck.buffer(-0.5)).difference(LF['pool'].buffer(0.3) if 'pool' in LF else Polygon())}      # (nothing across the pool; but it goes a little way in under the deck's edge, or there's a white line of nothing at all round it)
     for k, n, t in GREEN[1:]: S[k] = G[k].buffer(0.25).buffer(-0.25).simplify(0.35) if k in G else Polygon()
     for k, n, t, y, e in LAYERS: S[k] = G[k].buffer(0.12).buffer(-0.12).simplify(e)
     sand = LF['sand'].simplify(0.3); wl = wallF.simplify(0.4); wb = wallF.buffer(0.25, cap_style='flat')
@@ -95,9 +95,11 @@ def write(path, LF, lay, cells, CELL, page, wallF, WT, WH, fall, built, homes, t
                 c = p + u * s + m * (off + r.uniform(-0.8, 0.8)); g = Point(c).buffer(6.5)
                 if not dry.contains(g): continue
                 townhouse(F, c[0], c[1], ry + r.uniform(-0.03, 0.03), r, row); n += 1
-        for _ in range(170):
-            c = p + u * r.uniform(-300, L + 300) + m * (r.random() ** 1.5 * 480 + 19)
-            if dry.contains(Point(c)): T.append((c[0], c[1], r.uniform(0.9, 1.6), 0 if r.random() < 0.7 else 1, r.randrange(256), 0))
+        for _ in range(170):      # (in twos and threes, tall ones among them: from the pool there's hardly a roof out there without a tree over it)
+            c0 = p + u * r.uniform(-300, L + 300) + m * (r.random() ** 1.5 * 480 + 19)
+            for _ in range(r.choice((1, 2, 3, 4))):
+                c = c0 + np.array([r.gauss(0, 9), r.gauss(0, 9)])
+                if dry.contains(Point(c)): T.append((c[0], c[1], r.uniform(1.0, 2.2), r.choice((0, 0, 0, 1, 1, 3)), r.randrange(256), 0))
         s = -200.0
         while s < L + 200:
             c = p + u * (s + 12) + m * 23
