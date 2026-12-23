@@ -147,7 +147,7 @@ export async function buildHouse(C) {
   for (const [x0, z0, x1, z1] of [[XDK, ZN, XKE, ZS], [W, ZDU, XDK, ZS], [W, ZS, LW, ZST], [LW, ZS, XB, ZLF], [XKE, ZN, E, ZH], [XHW, ZH, E, ZF], [W, ZPN, XDK, ZDN]])
     { Q.add(ceilMat, x1 - x0, z1 - z0, (x0 + x1) / 2, CEIL, (z0 + z1) / 2, 0, PI / 2); k.colliders.push({ min: new THREE.Vector3(x0, CEIL, z0), max: new THREE.Vector3(x1, CEIL + 0.3, z1) }); }      // (solid: nobody's flung up through it into the loft)
   await step();
-  if (!stand(k, 'tl-loft-hatch', 0.05, CEIL, -1.2)) { const lz = -1.2; k.box(0.7, 0.02, 0.6, 0.05, CEIL - 0.01, lz, WHITE); k.box(0.62, 0.012, 0.52, 0.05, CEIL - 0.025, lz, 0xfbfaf6); k.cyl(0.012, 0.012, 0.03, 0.3, CEIL - 0.04, lz, 0x9a9a9a, 6); }
+  if (!stand(k, 'tl-loft-hatch', 0.05, CEIL, -1.8)) { const lz = -1.8; k.box(0.7, 0.02, 0.6, 0.05, CEIL - 0.01, lz, WHITE); k.box(0.62, 0.012, 0.52, 0.05, CEIL - 0.025, lz, 0xfbfaf6); k.cyl(0.012, 0.012, 0.03, 0.3, CEIL - 0.04, lz, 0x9a9a9a, 6); }
 
   // ======================================================== THE DOORS
   // an open door leaf: hinge at (hx, hz), the leaf running out along (dx, dz), w wide: the moulded face on both sides, chrome levers
