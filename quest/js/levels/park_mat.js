@@ -177,19 +177,21 @@ export async function cloudsOn(mesh) {
 const rest = () => new Promise(r => setTimeout(r));
 //   after: (a phone) a promise to wait for first; pace: something to wait for before each goes to the graphics chip
 export async function sharpen(renderer, { after = null, pace = rest } = {}) {
-  const g = gen; await load(); if (state !== 'lo' || careful()) return; state = 'sharpening'; const a = small();
-  try { if (PHONE && after) await after; if (!fetched[1]) fetched[1] = get(a ? 'park.hi.tex' : 'park.hi.web'); const F = await open(await fetched[1], a, true); fetched = [null, null]; if (g !== gen) return; const gl = renderer.getContext(), P = renderer.properties, st = renderer.state, T = {};
+  const g = gen; await load(); if (g !== gen || state !== 'lo' || careful()) return; state = 'sharpening'; const a = small(), made = [];
+  try { if (PHONE && after) await after; if (g !== gen || !fetched) return; if (!fetched[1]) fetched[1] = get(a ? 'park.hi.tex' : 'park.hi.web'); const F = await open(await fetched[1], a, true); if (g !== gen) return; fetched = [null, null];      // (in that order: you may have left, and `fetched` be the next house's)
+    const gl = renderer.getContext(), P = renderer.properties, st = renderer.state, T = {};
     for (const [k, srgb] of [['c', true], ['n', false]]) { const L = F.list[k], d = L.depth; let t, lv = null;
       if (a) { lv = levels(F, k).concat(levels(lo, k)); t = new THREE.CompressedArrayTexture(lv, lv[0].width, lv[0].height, d, FORMAT[L.block]); } else { t = new THREE.DataArrayTexture(null, L.size, L.size, d); t.generateMipmaps = true; }
-      await pace(); dress(t, srgb, true); t.source.dataReady = false; renderer.initTexture(t); T[k] = t;      // (its place on the chip first, empty; then a layer at a time)
+      await pace(); if (g !== gen) return; made.push(t); dress(t, srgb, true); t.source.dataReady = false; renderer.initTexture(t); T[k] = t;      // (its place on the chip first, empty; then a layer at a time)
       const on = () => { st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D_ARRAY, P.get(t).__webglTexture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); };
       const ext = a ? gl.getExtension('WEBGL_compressed_texture_astc') : null, fmt = a ? ext[`COMPRESSED_${srgb ? 'SRGB8_ALPHA8' : 'RGBA'}_ASTC_${L.block}x${L.block}_KHR`] : 0;
-      for (let i = 0; i < d; i++) { const b = a ? null : await picture(F, L.pics[i]); await pace(); if (g !== gen) return; on();
+      for (let i = 0; i < d; i++) { const b = a ? null : await picture(F, L.pics[i]); await pace(); if (g !== gen) { if (b) b.close(); return; } on();
         if (a) lv.forEach((m, j) => { const n = m.data.length / d; gl.compressedTexSubImage3D(gl.TEXTURE_2D_ARRAY, j, 0, 0, i, m.width, m.height, 1, fmt, m.data.subarray(i * n, (i + 1) * n)); });
         else { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, L.size, L.size, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); b.close(); } }
-      if (!a) { await pace(); on(); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); } if (a) t.mipmaps = [lv[0]].map(({ width, height }) => ({ width, height, data: null })); st.unbindTexture(); }
-    const old = [U.tC.value, U.tN.value]; U.tC.value = T.c; U.tN.value = T.n; U.uSharp.value = 1; hi = T; lo = null; state = 'hi'; for (const t of old) t.dispose(); }
-  catch (e) { console.warn('park pictures, full size', e); if (state === 'sharpening') state = 'lo'; }
+      if (!a) { await pace(); if (g !== gen) return; on(); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); } if (a) t.mipmaps = [lv[0]].map(({ width, height }) => ({ width, height, data: null })); st.unbindTexture(); }
+    const old = [U.tC.value, U.tN.value]; U.tC.value = T.c; U.tN.value = T.n; U.uSharp.value = 1; hi = T; lo = null; state = 'hi'; made.length = 0; for (const t of old) t.dispose(); }
+  catch (e) { console.warn('park pictures, full size', e); if (g === gen && state === 'sharpening') state = 'lo'; }
+  finally { for (const t of made) t.dispose(); }      // (left half way through: what there was of them goes too)
 }
 export function forget() { gen++; for (const t of [U.tC.value, U.tN.value, U.tW.value]) if (t) t.dispose(); U.tW.value = null; lo = hi = null; LOADING = fetched = null; state = 'none'; plainOnes(); }
 export const how = () => state;      // (for the tests: 'plain', 'lo' or 'hi')
