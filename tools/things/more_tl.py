@@ -11,7 +11,7 @@ rg = np.random.default_rng(7)
 def step(x, a, b): t = np.clip((np.asarray(x, 'f8') - a) / (b - a), 0, 1); return t * t * (3 - 2 * t)
 def light(o, q):
     """q (a plain, light shape) is what the game gets of o"""
-    base._drop(o); LOW.pop(q.name, None); LOW[o.name] = q; return o
+    base._drop(o); base._drop(q); LOW.pop(q.name, None); LOW[o.name] = q; return o
 def _del(q, dirs, lim, where=None):
     b = bmesh.new(); b.from_mesh(q.data); b.normal_update(); D = [Vector(d).normalized() for d in dirs]; dead = [f for f in b.faces if any(f.normal.dot(d) > lim for d in D) and (where is None or where(f.calc_center_median()))]
     if dead and len(dead) < len(b.faces): bmesh.ops.delete(b, geom=dead, context='FACES')
@@ -368,7 +368,7 @@ def wine_table():
     prof = [(0, 0.140), (0.021, 0.140), (0.026, 0.152), (0.026, 0.178), (0.019, 0.186), (0.022, 0.196), (0.016, 0.206), (0.024, 0.250), (0.0275, 0.290), (0.024, 0.330), (0.014, 0.372), (0.0185, 0.384), (0.014, 0.396), (0.0125, 0.480), (0.016, 0.520), (0.021, 0.532), (0.016, 0.545), (0.036, 0.560), (0.040, 0.572), (0, 0.572)]
     pot('col', prof, m2, seg=48, lo=9, plo=[1, 3, 4, 8, 10, 13, 15, 16, 18]); box('blk', (0.13, 0.13, 0.014), m, (0, 0, 0.565), r=0.003, lo=0)
     for i in range(3):
-        a = math.radians(i * 120 + 90); c, s = math.cos(a), math.sin(a); P = [(0.016, 0.166), (0.052, 0.170), (0.090, 0.140), (0.118, 0.080), (0.150, 0.028), (0.185, 0.012)]
+        a = math.radians(i * 120 + 83); c, s = math.cos(a), math.sin(a); P = [(0.016, 0.166), (0.052, 0.170), (0.090, 0.140), (0.118, 0.080), (0.150, 0.028), (0.185, 0.012)]
         tube('leg%d' % i, [(c * r, s * r, z) for r, z in P], [0.0150, 0.0165, 0.0145, 0.0115, 0.0105, 0.0125], m2, side=16, lo=5, n=8, lon=1, flat=0.95); place(light(ball('pad%d' % i, 0.018, m2, scale=(1.35, 0.9, 0.55), sub=3), ball('pad%dl' % i, 0.018, m2, scale=(1.35, 0.9, 0.55), sub=1, lo=1)), (c * 0.192, s * 0.192, 0.010), (0, 0, math.degrees(a)))
 
 @thing('tl-thermostat', tex=96, tris=60, cage=0.003, view=(-20, 8), **O)
@@ -379,7 +379,7 @@ def thermostat():
     onto(box('bez', (0.062, 0.0015, 0.040), g, (0, -0.0243, 0.024), r=0.0006)); onto(box('lcd', (0.055, 0.0015, 0.033), lcd, (0, -0.0252, 0.024)))
     for i, x in enumerate((-0.020, 0.020)): onto(box('b%d' % i, (0.026, 0.003, 0.013), g, (x, -0.0245, -0.022), r=0.0012)); onto(place(slab('t%d' % i, [(-0.004, -0.0025), (0.004, -0.0025), (0, 0.0035)], 0.001, plain('dk', '#4a4a4a')), (x, -0.0264, -0.022), (0, 180 * (1 - i), 0)))
     onto(ball('led', 0.0018, red, (0.030, -0.0243, -0.040), sub=2))
-@thing('tl-switch', tex=64, tris=40, cage=0.003, view=(-20, 8), ao=0.6, **O)
+@thing('tl-switch', tex=96, tris=40, cage=0.007, view=(-20, 8), ao=0.6, **O)
 def light_switch():
     w = plain('white', '#f5f5f1', 0.5, wear=0.015); g = plain('gap', '#b8b8b2', 0.2); br = chrome()
     unseen(box('plate', (0.086, 0.009, 0.086), w, (0, -0.0045, 0), r=0.0035, seg=4, lo=1), BACK); onto(box('gap', (0.0275, 0.001, 0.0445), g, (0, -0.0090, 0))); warp(onto(box('rock', (0.024, 0.006, 0.041), w, (0, -0.0095, 0), r=0.001)), lambda P: np.stack([P[:, 0], P[:, 1] - 0.0022 * P[:, 2] / 0.02 * (P[:, 1] < -0.0095), P[:, 2]], 1))
@@ -549,6 +549,21 @@ def hung_mix():
     garment(0, X[0], cloth('suit', '#2a3a5a', 0.0016, 0.0003, 0.08, 0.10), 0.76, 0.215, 0.023, 0.56, seed=11); garment(1, X[1], chk, 0.70, 0.205, 0.016, 0.54, seed=12); garment(2, X[2], cloth('gt', '#5a5c62', 0.0016, 0.0003, 0.05, 0.1), 0.62, 0.17, 0.020, None, flare=0, seed=13, trousers=True); garment(3, X[3], cloth('ws', '#f4f2ec', 0.0014, 0.0002, 0.1, 0.04), 0.72, 0.205, 0.016, 0.55, seed=14, cuff=cloth('wsc', '#e2e0da', 0.0014, 0.0002))
     garment(4, X[4], knit('bg', '#2e5a36', 0.007), 0.62, 0.21, 0.021, 0.52, seed=15, cuff=cloth('bgc', '#244a2c', 0.002, 0.0006)); garment(5, X[5], tweed('tw', '#8a6a42', '#3a3426'), 0.74, 0.215, 0.024, 0.55, seed=16); garment(6, X[6], cloth('dn', '#6a8ab8', 0.0022, 0.0004, 0.05, 0.16), 0.70, 0.205, 0.017, 0.54, seed=17, cuff=cloth('dnc', '#54729e', 0.002, 0.0004)); garment(7, X[7], cloth('oc', '#3a3a3a', 0.003, 0.0007, 0.04, 0.2), 1.02, 0.22, 0.026, 0.58, seed=18)
 
+def shoe_lo(name, x, side, L, W, wid, hgt, lift, top, heel, m, sole, lin):
+    """what the game gets of a shoe: rings round it from the toe to the heel (sole's edge, side, shoulder, middle), the opening sunk where the foot goes in"""
+    T = [0.0, 0.05, 0.17, top - 0.05, top + 0.02, 0.72, 0.93, 1.0]; V, F, I = [], [], []
+    for t in T:
+        w, h, z, y = float(wid(t)), float(hgt(t)), float(lift(t)), -L / 2 + t * L; inn = top < t < 0.97; c = 0.008 * math.sin(t * 3.0) - 0.004; e = 0.7 if t in (0.0, 1.0) else 1
+        r = [(-w * 1.05, z - 0.003), (-w * 1.03, z + h * 0.35), (-w * 0.70, z + h * (0.97 if inn else 0.80)), (-w * 0.55, z + 0.014) if inn else (-w * 0.30, z + h * 0.97), (w * 0.55, z + 0.014) if inn else (w * 0.30, z + h * 0.97), (w * 0.70, z + h * (0.97 if inn else 0.80)), (w * 1.03, z + h * 0.35), (w * 1.05, z - 0.003)]
+        V += [(x + side * (a + c), y, b) for a, b in r]
+    n = 8
+    for i in range(len(T) - 1):
+        for j in range(n - 1): q = (i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j); F.append(q if side > 0 else q[::-1]); I.append(0)
+    k = (len(T) - 1) * n; a, b = tuple(range(n))[::-1], tuple(range(k, k + n)); F += [a, b] if side > 0 else [a[::-1], b[::-1]]; I += [0, 0]
+    if heel:
+        yc, hh = -L / 2 + 0.88 * L, float(lift(0.88)); s = len(V); w = W * 0.22; V += [(x + a * w, yc + b * w, hh) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))] + [(x + a * w * 0.6, yc + 0.01 + b * w * 0.6, 0) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+        for i in range(4): j = (i + 1) % 4; F.append((s + i, s + 4 + i, s + 4 + j, s + j)); I.append(0)
+    q = mesh(name + '_lo', V, F, m, 60); b = bmesh.new(); b.from_mesh(q.data); bmesh.ops.recalc_face_normals(b, faces=b.faces); b.to_mesh(q.data); b.free(); return q
 def shoe(name, x, side, L, W, m, sole, heel=0.0, H=0.075, top=0.55, toe=0.026, shaft=0.0, lace=None, lining=None, ank=0.0, n=70, tris=54, trim=None):
     """one shoe pointing at you: L long, W wide. heel: how high its heel is; top: how far back the opening starts (0..1); shaft: how much higher it goes up the ankle"""
     lin = lining or plain('lining', '#d8c4a4', 0.1); lift = lambda t: heel * step(t, 0.30, 0.85)      # (t: 0 at the toe, 1 at the heel)
@@ -560,7 +575,7 @@ def shoe(name, x, side, L, W, m, sole, heel=0.0, H=0.075, top=0.55, toe=0.026, s
         out = [up, so, line]
         if heel: hl = np.maximum(np.maximum(np.abs(X) - W * (0.13 + 0.10 * P[:, 2] / heel), np.abs(t - 0.88 - 0.03 * (1 - P[:, 2] / heel)) * L - W * (0.13 + 0.12 * P[:, 2] / heel)), np.maximum(P[:, 2] - lift(t), -P[:, 2])); out[1] = np.minimum(so, hl)
         return out
-    o = sdf(name, fn, (x - W * 0.75, -L / 2 - 0.02, -0.002), (x + W * 0.75, L / 2 + 0.02, H + shaft + heel + 0.012), [m, sole, lin], n, k=0.002); thin(o, tris, DOWN, lim=0.7)
+    o = sdf(name, fn, (x - W * 0.75, -L / 2 - 0.02, -0.002), (x + W * 0.75, L / 2 + 0.02, H + shaft + heel + 0.012), [m, sole, lin], n, k=0.002); light(o, shoe_lo(name, x, side, L, W, wid, hgt, lift, top, heel, m, sole, lin))
     if lace:
         for i in range(4): t = 0.30 + i * 0.075; onto(tube('%sl%d' % (name, i), [(x - W * 0.20, -L / 2 + t * L, float(hgt(t)) - 0.004 + float(lift(t))), (x, -L / 2 + t * L - 0.003, float(hgt(t)) + 0.0025 + float(lift(t))), (x + W * 0.20, -L / 2 + t * L, float(hgt(t)) - 0.004 + float(lift(t)))], 0.0022, lace, side=8, n=4))
     if trim: trim(name, x, side, lambda t: float(hgt(t)) + float(lift(t)), lambda t: -L / 2 + t * L)
