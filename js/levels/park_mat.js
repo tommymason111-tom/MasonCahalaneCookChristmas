@@ -1,0 +1,157 @@
+// WHAT THE WHOLE PARK WEARS: one material for every home, road, lawn and kerb at Sandy Bay (assets/park/, made by tools/park/), so a
+// piece of the park is one drawing, and all the homes of one design are one drawing. Its pictures are two stacks of layers (WebGL2
+// texture arrays): the colours, and the bumps (red, green) with the shine (blue). A shape says at each corner which layer it wears.
+//
+//   start() / load()      fetch the pictures (small ones first); load()'s promise is done when the park can be shown
+//   sharpen(renderer)     the full-size ones, put on the chip a layer at a time ({ pace }: something to wait for before each)
+//   material()            the material (always the same one; plain colours till the pictures are here, or if they can't come)
+//   glass()               deck glass (see-through, drawn on its own)
+//   LAYERS                { name: { index, metres } }: metres = how much ground one repeat of the picture covers
+//   colour(hex)           a home's colour packed in one number, for the 'home' attribute
+//   water                 a Vector2: how far the water's moved, in repeats
+//   forget()              the graphics chip was taken away and given back: read everything again
+// A shape needs: position, normal, uv (repeats of the layer; v up the picture), lay (the layer's number), color (a tint, linear, multiplied
+// in), part (0 its own tint, 1 the home's walls, 2 its roof, 3 its windows and trim, 4 its door, 5 window glass, 6 metal, 7 glowing). A lot of homes
+// (InstancedMesh) also has, for each home: home (four colours: walls, roof, trim, door) and pick (any number: what's in its windows).
+import * as THREE from 'three';
+import { canAstc } from '../famtex.js';
+import { PHONE } from '../quality.js';
+import { careful } from '../xmas/blackbox.js';
+
+// (written by tools/park/pack.py: each layer's name, metres, bump, wander (how much a big stretch of it changes from place to place), its plain colour; how many have bumps; the files' fingerprints)
+/*<pack>*/const TABLE = [["plain", 1, 0, 0, 16777215], ["lawn", 3, 1, 1.0, 6653755], ["rough", 3, 1, 1.2, 8291401], ["sand", 3, 1, 0.5, 13811346], ["mud", 3, 1, 0.7, 6837824], ["gravel", 1.5, 1, 0.4, 7827040], ["tarmac", 2.5, 1, 0.55, 3881790], ["paving", 2.4, 1, 0, 7821387], ["slabs", 2.4, 1, 0, 11971736], ["kerb", 1.83, 1, 0, 11512737], ["paint", 1.5, 1, 0, 15132128], ["hedge", 1.5, 1.2, 0, 3098908], ["water", 4, 1, 0, 7243914], ["timber", 1.8, 1, 0, 9399886], ["lap", 1.8, 1, 0, 15987699], ["render", 1.6, 1, 0, 16185078], ["brick", 1.8, 1, 0, 13553100], ["stone", 1.8, 1, 0, 13092807], ["tiles", 2.4, 1, 0, 14408667], ["pantile", 2.4, 1, 0, 14408667], ["deck", 1.8, 1, 0, 14474460], ["upvc", 1, 1, 0, 16316664], ["roomsA", 1, 0, 0, 12761256], ["roomsB", 1, 0, 0, 14539735], ["dressA", 1, 0, 0, 12958895], ["dressB", 1, 0, 0, 10852740], ["dressC", 1, 0, 0, 9210756]], BUMPY = 22, FILES = {"park.lo.tex": "e6f78b94", "park.lo.web": "4403d3c7", "park.hi.tex": "c101cf2c", "park.hi.web": "e9e8c3f9"};/*</pack>*/
+export const LAYERS = Object.fromEntries(TABLE.map((t, index) => [t[0], { index, metres: t[1] }]));
+export const water = new THREE.Vector2();
+export const colour = (hex) => (typeof hex === 'number' ? hex : new THREE.Color(hex).getHex()) + 0;
+
+const N = TABLE.length, BASE = './assets/park/', U = { tC: { value: null }, tN: { value: null }, uWater: { value: water }, uSharp: { value: 0 } };
+const num = (v) => (+v).toFixed(3), arr = (l) => `float[${l.length}]( ${l.map(num).join(', ')} )`;
+let MAT = null, GLASS = null, LOADING = null, fetched = null, lo = null, hi = null, gen = 0, state = 'none';
+
+// ---------------------------------------------------------------- how it's drawn
+const VERT = `
+attribute vec3 color; attribute float lay, part; uniform vec2 uWater;
+#ifdef USE_INSTANCING
+  attribute vec4 home; attribute float pick;
+  vec3 pkColour( float f ) { vec3 c = vec3( floor( f / 65536.0 ), mod( floor( f / 256.0 ), 256.0 ), mod( f, 256.0 ) ) / 255.0; return c * ( c * ( c * 0.305306011 + 0.682171111 ) + 0.012522878 ); }
+#endif
+varying vec4 vPk; varying vec3 vTint; flat varying vec3 vWhat;
+const float PK_BUMP[${N}] = ${arr(TABLE.map(t => t[2]))}; const float PK_WANDER[${N}] = ${arr(TABLE.map(t => t[3]))};
+float pkHash( float a, float b ) { return fract( sin( a * 12.9898 + b * 78.233 ) * 43758.5453 ); }`;
+// (glass: color = how wide and tall the window is (in fours of metres) and its number in the home: 0..63 a window, 64..127 one to the floor, 128..191 obscure, 192.. the glass in a front door, 255 nothing hung in it at all)
+const VERT_MAIN = `
+  int pkP = int( part + 0.5 ), pkL = int( lay + 0.5 ); vTint = color; vec4 pkW = vec4( position, 1.0 );
+  #ifdef USE_INSTANCING
+    pkW = instanceMatrix * pkW; float pkI = pick;
+    if ( pkP > 0 && pkP < 5 ) vTint *= pkColour( pkP == 1 ? home.x : pkP == 2 ? home.y : pkP == 3 ? home.z : home.w );
+  #else
+    float pkI = 1.0;
+  #endif
+  pkW = modelMatrix * pkW; vPk = vec4( uv, pkW.xz ); vWhat = vec3( float( pkL ), float( pkP ), PK_WANDER[ pkL ] + 4.0 * floor( PK_BUMP[ pkL ] * 10.0 + 0.5 ) );
+  if ( pkL == ${LAYERS.water ? LAYERS.water.index : 99} ) vPk.xy += uWater;
+  if ( pkP == 5 ) { float s = floor( color.b * 255.0 + 0.5 ), kind = floor( s / 64.0 ), n = mod( s, 64.0 ), a = pkHash( n, pkI ), b = pkHash( 7.0, pkI );
+    float d = kind < 0.5 ? floor( 8.0 * fract( b + step( 0.6, a ) * a ) ) : kind < 1.5 ? 8.0 + step( 0.5, b ) : kind + 8.0;
+    vTint = vec3( color.rg * 4.0, floor( 8.0 * pkHash( n + 3.0, pkI ) ) + 0.25 ); vWhat = vec3( d, s > 254.5 ? 5.75 : 5.0 + step( 0.5, kind ) * 0.25 + step( 1.5, kind ) * 0.25, a ); }`;
+const FRAG = `
+uniform mediump sampler2DArray tC, tN; varying vec4 vPk; varying vec3 vTint; flat varying vec3 vWhat;
+// the sky over the park as the windows and anything shiny show it: the same colours as the real one, some cloud, and the homes and hedges over the road
+vec3 pkSky( vec3 r ) { float y = r.y; vec3 c = mix( vec3( 0.737, 0.783, 0.838 ), vec3( 0.397, 0.552, 0.776 ), smoothstep( 0.0, 0.2, y ) ); c = mix( c, vec3( 0.159, 0.347, 0.686 ), smoothstep( 0.15, 0.85, y ) );
+  float k = sin( r.x * 5.3 + sin( r.z * 4.1 + r.y * 6.0 ) * 1.6 ) * sin( r.z * 6.1 + r.y * 9.0 + sin( r.x * 3.2 ) * 1.3 ); return mix( c, vec3( 0.95 ), smoothstep( 0.05, 0.75, k ) * 0.7 * smoothstep( 0.02, 0.25, y ) ); }
+vec3 pkStreet( vec3 r ) { float a = r.x / ( abs( r.x ) + abs( r.z ) + 1e-4 ) * 3.0, f = abs( fract( a ) - 0.5 ) * 2.0, h = mix( 0.035, 0.15, smoothstep( 0.16, 0.42, f ) ), e = 0.012; vec3 c = pkSky( r );
+  vec3 g = mix( vec3( 0.42, 0.42, 0.4 ), vec3( 0.075, 0.08, 0.09 ), smoothstep( 0.082, 0.09, r.y ) ); g = mix( vec3( 0.06, 0.12, 0.035 ), g, smoothstep( 0.02, 0.03, r.y ) ); g = mix( vec3( 0.12, 0.125, 0.12 ), g, smoothstep( - 0.12, - 0.1, r.y ) );
+  return mix( g, c, smoothstep( h - e, h + e, r.y ) ); }`;
+const PICTURE = `
+  float pkFar = length( vViewPosition ), pkKind = vWhat.y, pkMany = floor( vWhat.z * 0.25 + 0.001 ), pkBump = pkMany * 0.1, pkGloss = 0.0; bool pkGlass = pkKind > 4.5 && pkKind < 5.8; vec2 pkUv = vPk.xy; vec3 pkNm = vec3( 0.0 );
+  vec3 pkQ0 = dFdx( - vViewPosition ), pkQ1 = dFdy( - vViewPosition ); vec2 pkS0 = dFdx( pkUv ), pkS1 = dFdy( pkUv );
+  if ( ! pkGlass ) {
+    float w = vWhat.z - 4.0 * pkMany; vec3 c = vTint;
+    // (a big stretch of grass or road: it wanders a little lighter and darker, and its picture's pulled about so the repeats don't line up)
+    if ( w > 0.02 ) { vec2 q = vPk.zw; float a = sin( q.x * 0.21 + sin( q.y * 0.17 ) * 2.1 ) * sin( q.y * 0.26 + sin( q.x * 0.13 ) * 1.7 ), b = sin( q.x * 0.93 + q.y * 0.41 + a * 2.2 ) * sin( q.y * 0.81 - q.x * 0.33 );
+      pkUv += vec2( a, b ) * 0.22; c *= 1.0 + ( a * 0.62 + b * 0.38 ) * w * vec3( 0.2, 0.145, 0.13 ); }
+    diffuseColor.rgb = c * texture( tC, vec3( pkUv, vWhat.x ) ).rgb;
+  } else diffuseColor.rgb = vec3( 1.0 );`;
+const BUMPS = `
+  { float fade = pkBump * ( 1.0 - smoothstep( 14.0, 42.0, pkFar ) );
+    if ( ! pkGlass && vWhat.x < ${num(BUMPY - 0.5)} && fade > 0.004 ) { vec2 u = pkUv; pkNm = texture( tN, vec3( u, vWhat.x ) ).xyz; pkGloss = min( 1.0, pkNm.z / 0.45 ) * fade; vec2 b = ( pkNm.xy * 2.0 - 1.0 ) * fade;
+      vec3 p1 = cross( pkQ1, normal ), p0 = cross( normal, pkQ0 ), T = p1 * pkS0.x + p0 * pkS1.x, B = p1 * pkS0.y + p0 * pkS1.y; float m = max( dot( T, T ), dot( B, B ) );
+      normal = normalize( normal * sqrt( max( 0.05, 1.0 - dot( b, b ) ) ) + ( T * b.x + B * b.y ) * ( m > 0.0 ? inversesqrt( m ) : 0.0 ) ); } }`;
+// a window: whatever hangs in it, just behind the glass; behind that a room, a box looked into from where you are (so it's really behind); and over it all the street
+const SHINE = `
+  vec3 pkV = normalize( - vViewPosition );
+  if ( pkGlass ) {
+    vec3 T = normalize( cross( viewMatrix[ 1 ].xyz, normal ) ), B = cross( normal, T ); vec3 d = vec3( dot( pkV, T ), dot( pkV, B ), max( 0.04, - dot( pkV, normal ) ) );
+    float bare = step( 5.65, pkKind ), full = step( 5.1, pkKind ) * ( 1.0 - bare ), blind = step( 5.4, pkKind ) * ( 1.0 - bare ); vec2 p = ( pkUv - 0.5 ) * vTint.xy; vec2 at = clamp( pkUv + d.xy / d.z * 0.05 / vTint.xy, 0.004, 0.996 );
+    float dn = floor( vWhat.x + 0.5 ), cell = mod( dn, 4.0 ); vec4 dress = texture( tC, vec3( ( vec2( mod( cell, 2.0 ), floor( cell * 0.5 ) ) + at ) * 0.5, ${LAYERS.dressA ? LAYERS.dressA.index : 0}.0 + floor( dn * 0.25 ) ) ); dress.a *= 1.0 - bare;
+    vec3 room = vec3( 0.0 );
+    if ( blind < 0.5 ) { vec3 o = vec3( p.x + ( vWhat.z - 0.5 ) * 0.9, p.y + vTint.y * 0.5 + mix( 1.0, 0.02, full ), 0.0 ), t3 = vec3( ( ( d.x > 0.0 ? 1.8 : - 1.8 ) - o.x ) / d.x, ( ( d.y > 0.0 ? 2.3 : 0.0 ) - o.y ) / d.y, 3.4 / d.z ); vec3 h = o + d * min( t3.x, min( t3.y, t3.z ) );
+      float s = 6.8 / ( 6.8 + h.z ), rn = mod( floor( vTint.z ), 4.0 ), x = h.x * s / 3.6; vec2 q = clamp( vec2( ( vTint.z > 3.5 ? - x : x ) + 0.5, ( h.y - 1.15 ) * s / 2.3 + 0.5 ), 0.003, 0.997 ); room = texture( tC, vec3( q.x, ( mod( rn, 2.0 ) + q.y ) * 0.5, ${LAYERS.roomsA ? LAYERS.roomsA.index : 0}.0 + floor( rn * 0.5 ) ) ).rgb; }
+    vec3 lit = outgoingLight; vec3 inside = mix( room * 0.55, dress.rgb * ( lit * 0.62 + 0.12 ), dress.a ) * vec3( 0.9, 0.93, 0.91 );
+    vec2 lean = ( fract( pkUv * 1.0 ) - 0.5 ) * 0.035 + ( vec2( fract( vWhat.z * 7.0 ), fract( vWhat.z * 13.0 ) ) - 0.5 ) * 0.03; vec3 n = normalize( normal + T * lean.x + B * lean.y );
+    vec3 r = reflect( pkV, n ); r = normalize( ( vec4( r, 0.0 ) * viewMatrix ).xyz ); float f = 0.13 + 0.87 * pow( 1.0 - saturate( - dot( pkV, normal ) ), 5.0 );
+    outgoingLight = mix( inside, pkStreet( r ), f );
+  } else if ( pkKind > 6.5 ) outgoingLight = diffuseColor.rgb;
+  else if ( pkKind > 5.8 ) { vec3 r = reflect( pkV, normal ); r = normalize( ( vec4( r, 0.0 ) * viewMatrix ).xyz ); vec3 l = outgoingLight / max( diffuseColor.rgb, vec3( 0.004 ) ); outgoingLight = outgoingLight * 0.25 + diffuseColor.rgb * mix( vec3( 0.2, 0.2, 0.19 ), pkSky( r ), smoothstep( - 0.25, 0.2, r.y ) ) * min( vec3( 1.0 ), 0.35 + l * 0.5 ); }
+  else if ( pkGloss > 0.03 ) { vec3 r = reflect( pkV, normal ); r = normalize( ( vec4( r, 0.0 ) * viewMatrix ).xyz ); float f = 0.035 + 0.75 * pow( 1.0 - saturate( - dot( pkV, normal ) ), 5.0 ); outgoingLight = mix( outgoingLight, pkSky( r ) * smoothstep( - 0.2, 0.15, r.y ), f * pkGloss * pkGloss ); }`;
+// (the pools of lamplight indoors never reach the park: left out, so no pixel of road pays for them)
+const LIGHTS = THREE.ShaderChunk.lights_fragment_begin.replace(/#if \( NUM_POINT_LIGHTS > 0 \)[\s\S]*?#pragma unroll_loop_end\s*#endif/, '');
+
+export function material() {
+  if (MAT) return MAT; if (!U.tC.value) plainOnes();
+  const m = MAT = new THREE.MeshLambertMaterial(); m.name = 'park'; m.userData.eyeOwn = true; m.userData.solid = true; m.userData.keep = true;      // (eyeOwn: its windows are looked into from each eye's own place: stereo.js)
+  m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U);
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VERT).replace('#include <fog_vertex>', '#include <fog_vertex>\n' + VERT_MAIN);
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + FRAG).replace('#include <map_fragment>', PICTURE).replace('#include <normal_fragment_maps>', BUMPS)
+      .replace('#include <lights_fragment_begin>', LIGHTS).replace('#include <envmap_fragment>', SHINE); };
+  m.customProgramCacheKey = () => 'park-1'; return m;
+}
+// the glass round a deck: nearly clear, a touch green at its edges, the sky in it at a slant (a shape with position, normal; one drawing for each design, only near you)
+export function glass() {
+  if (GLASS) return GLASS; const m = GLASS = new THREE.MeshLambertMaterial({ color: 0xb8d6d2, transparent: true, opacity: 0.16, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true }); m.name = 'park: glass'; m.userData.eyeOwn = true; m.userData.keep = true;
+  m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + FRAG.replace(/^uniform.*$/m, '')).replace('#include <lights_fragment_begin>', LIGHTS).replace('#include <envmap_fragment>', `
+    vec3 pkV = normalize( - vViewPosition ), r = reflect( pkV, normal ); r = normalize( ( vec4( r, 0.0 ) * viewMatrix ).xyz ); float f = 0.07 + 0.8 * pow( 1.0 - abs( dot( pkV, normal ) ), 5.0 ); outgoingLight = mix( outgoingLight, pkStreet( r ), f / ( f + diffuseColor.a ) ); diffuseColor.a = min( 1.0, diffuseColor.a + f );`); };
+  m.customProgramCacheKey = () => 'park-glass-1'; return m;
+}
+
+// ---------------------------------------------------------------- the pictures
+const dress = (t, srgb, mips) => { t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = mips ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter; t.anisotropy = 8; t.userData.keep = true; t.needsUpdate = true; return t; };
+function plainOnes() {      // (one dot a layer: each in its own plain colour)
+  const c = new Uint8Array(Math.max(1, N) * 4), n = new Uint8Array(Math.max(1, BUMPY) * 4); TABLE.forEach((t, i) => { const h = t[4]; c.set([h >> 16, h >> 8 & 255, h & 255, 255], i * 4); }); for (let i = 0; i < n.length; i += 4) n.set([128, 128, 0, 255], i);
+  U.tC.value = dress(new THREE.DataArrayTexture(c, 1, 1, Math.max(1, N)), true); U.tN.value = dress(new THREE.DataArrayTexture(n, 1, 1, Math.max(1, BUMPY)), false);
+}
+const get = async (f) => { const u = BASE + f + '?v=' + (FILES[f] || 0); let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return await r.arrayBuffer(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 500 * (i + 1))); } } throw err; };
+async function open(buf, zipped) { if (zipped) buf = await new Response(new Response(buf).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); const n = new DataView(buf).getUint32(0, true); return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; }
+const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format, 8: THREE.RGBA_ASTC_8x8_Format };
+const small = () => canAstc();
+const levels = (F, k) => F.list[k].levels.map(([width, height, o, l]) => ({ width, height, data: new Uint8Array(F.buf, F.at + o, l) }));
+const picture = (F, r) => createImageBitmap(new Blob([new Uint8Array(F.buf, F.at + r[0], r[1])], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+
+export function start() { if (fetched) return; const a = small(); fetched = a ? [get('park.lo.tex')] : [get('park.lo.web')]; if (!careful() && !PHONE) fetched[1] = get(a ? 'park.hi.tex' : 'park.hi.web'); for (const p of fetched) p.catch(() => {}); }
+export function load() {
+  return LOADING || (LOADING = (async () => { const g = gen; try { if (!N) throw new Error('no pictures yet'); start(); const a = small(), F = await open(await fetched[0], a); if (g !== gen) return; const T = {};
+    for (const [k, srgb] of [['c', true], ['n', false]]) { const L = F.list[k], d = L.depth;
+      if (a) { const lv = levels(F, k); T[k] = dress(new THREE.CompressedArrayTexture(lv, lv[0].width, lv[0].height, d, FORMAT[L.block]), srgb, true); }
+      else { const s = L.size, px = new Uint8Array(s * s * 4 * d), cv = document.createElement('canvas'); cv.width = cv.height = s; const x = cv.getContext('2d', { willReadFrequently: true, colorSpace: 'srgb' });
+        for (let i = 0; i < d; i++) { const b = await picture(F, L.pics[i]); x.clearRect(0, 0, s, s); x.drawImage(b, 0, 0); b.close(); px.set(x.getImageData(0, 0, s, s).data, i * s * s * 4); }
+        T[k] = new THREE.DataArrayTexture(px, s, s, d); T[k].generateMipmaps = true; dress(T[k], srgb, true); } }
+    if (g !== gen) return; const old = [U.tC.value, U.tN.value]; U.tC.value = T.c; U.tN.value = T.n; lo = a ? F : true; state = 'lo'; for (const t of old) if (t) t.dispose(); }
+  catch (e) { console.warn('park pictures', e); state = 'plain'; if (g === gen) LOADING = null; } })());
+}
+const rest = () => new Promise(r => setTimeout(r));
+//   after: (a phone) a promise to wait for first; pace: something to wait for before each goes to the graphics chip
+export async function sharpen(renderer, { after = null, pace = rest } = {}) {
+  const g = gen; await load(); if (state !== 'lo' || careful()) return; state = 'sharpening'; const a = small();
+  try { if (PHONE && after) await after; if (!fetched[1]) fetched[1] = get(a ? 'park.hi.tex' : 'park.hi.web'); const F = await open(await fetched[1], a); fetched = [null, null]; if (g !== gen) return; const gl = renderer.getContext(), P = renderer.properties, st = renderer.state, T = {};
+    for (const [k, srgb] of [['c', true], ['n', false]]) { const L = F.list[k], d = L.depth; let t, lv = null;
+      if (a) { lv = levels(F, k).concat(levels(lo, k)); t = new THREE.CompressedArrayTexture(lv, lv[0].width, lv[0].height, d, FORMAT[L.block]); } else { t = new THREE.DataArrayTexture(null, L.size, L.size, d); t.generateMipmaps = true; }
+      await pace(); dress(t, srgb, true); t.source.dataReady = false; renderer.initTexture(t); T[k] = t;      // (its place on the chip first, empty; then a layer at a time)
+      const on = () => { st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D_ARRAY, P.get(t).__webglTexture); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); };
+      const ext = a ? gl.getExtension('WEBGL_compressed_texture_astc') : null, fmt = a ? ext[`COMPRESSED_${srgb ? 'SRGB8_ALPHA8' : 'RGBA'}_ASTC_${L.block}x${L.block}_KHR`] : 0;
+      for (let i = 0; i < d; i++) { const b = a ? null : await picture(F, L.pics[i]); await pace(); if (g !== gen) return; on();
+        if (a) lv.forEach((m, j) => { const n = m.data.length / d; gl.compressedTexSubImage3D(gl.TEXTURE_2D_ARRAY, j, 0, 0, i, m.width, m.height, 1, fmt, m.data.subarray(i * n, (i + 1) * n)); });
+        else { gl.texSubImage3D(gl.TEXTURE_2D_ARRAY, 0, 0, 0, i, L.size, L.size, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); b.close(); } }
+      if (!a) { await pace(); on(); gl.generateMipmap(gl.TEXTURE_2D_ARRAY); } if (a) t.mipmaps = [lv[0]].map(({ width, height }) => ({ width, height, data: null })); st.unbindTexture(); }
+    const old = [U.tC.value, U.tN.value]; U.tC.value = T.c; U.tN.value = T.n; U.uSharp.value = 1; hi = T; lo = null; state = 'hi'; for (const t of old) t.dispose(); }
+  catch (e) { console.warn('park pictures, full size', e); if (state === 'sharpening') state = 'lo'; }
+}
+export function forget() { gen++; for (const t of [U.tC.value, U.tN.value]) if (t) t.dispose(); lo = hi = null; LOADING = fetched = null; state = 'none'; plainOnes(); }
+export const how = () => state;      // (for the tests: 'plain', 'lo' or 'hi')
