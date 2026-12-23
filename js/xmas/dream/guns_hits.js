@@ -4,7 +4,7 @@
 //   aim(o, d, max, wide)  the police as well, and helped: one of them anywhere within so wide of where it's pointed counts. The same answer, with who
 import * as THREE from 'three';
 import { sweep } from '../../sweep.js';
-const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _a = V(), _b = V(), _n = V(), _u = V(), _w = V(), _t = V(), _ray = new THREE.Ray(), CELL = 64, UP = V(0, 1, 0);
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _a = V(), _b = V(), _n = V(), _t = V(), _ray = new THREE.Ray(), CELL = 64, UP = V(0, 1, 0);
 const answer = () => ({ d: 0, point: V(), normal: V(0, 1, 0), what: '', who: null, dir: V(), helped: false });
 export class Hits {
   constructor(d) { this.d = d; this.room = d.g.room; this.park = this.room.park; this.H = answer(); this.A = answer(); this.sw = {}; const B = this.room.bounds || { x0: -20, x1: 28, z0: -22, z1: 16 }; this.N = { x0: B.x0 - 1, x1: B.x1 + 1, z0: B.z0 - 1, z1: B.z1 + 1 }; }
@@ -26,7 +26,7 @@ export class Hits {
     // the family's cars, and Nan's own house, fences and hedges
     const D = this.d.o.driving; if (D && D.cars) for (const c of D.cars) { if (c === D.now) continue; _ray.origin.copy(o); _ray.direction.copy(d); const h = c.rayHit(_ray); if (h < best) { best = h; what = c.stolen ? 'car' : 'nans'; _n.copy(d).negate(); } }
     const N = this.N; let t0 = 0, t1 = best; for (const [a, lo, hi] of [[0, N.x0, N.x1], [1, N.z0, N.z1]]) { const p = a ? o.z : o.x, v = a ? d.z : d.x; if (Math.abs(v) < 1e-7) { if (p < lo || p > hi) t1 = -1; continue; } let u = (lo - p) / v, w = (hi - p) / v; if (u > w) { const q = u; u = w; w = q; } t0 = Math.max(t0, u); t1 = Math.min(t1, w); }
-    for (let t = t0; t < t1; t += 12) { const e = Math.min(t1, t + 12); _a.copy(o).addScaledVector(d, t); _b.copy(o).addScaledVector(d, e); if (Math.min(_a.y, _b.y) > 6) continue; if (sweep(this.room, _a, _b, 0.01, this.sw)) { const h = t + (e - t) * this.sw.t; if (h < best) { best = h; what = 'nans'; if (this.sw.n) _n.copy(this.sw.n); } break; } }
+    for (let t = t0; t < t1; t += 12) { const e = Math.min(t1, t + 12); _a.copy(o).addScaledVector(d, t); _b.copy(o).addScaledVector(d, e); if (Math.min(_a.y, _b.y) > 6) continue; if (sweep(this.room, _a, _b, 0.01, this.sw)) { const h = t + (e - t) * this.sw.t; if (h < best) { best = h; what = this.nans(_a.lerp(_b, this.sw.t)) ? 'nans' : 'wall'; if (this.sw.n) _n.copy(this.sw.n); } break; } }
     out.d = best; out.what = what; out.who = null; out.helped = false; out.dir.copy(d); out.point.copy(o).addScaledVector(d, best); if (what === 'ground') out.normal.copy(UP); else out.normal.copy(_n); return out; }
   // one turned box: how far along (Infinity: not), and _t the way that side of it faces. From inside it, it's not there
   box(b, o, d, best) { const dx = o.x - b.x, dz = o.z - b.z, k = -(dx * d.x + dz * d.z); { const h2 = d.x * d.x + d.z * d.z, t = h2 > 1e-6 ? Math.max(0, k / h2) : 0, ex = dx + d.x * t, ez = dz + d.z * t; if (ex * ex + ez * ez > b.r * b.r) return Infinity; }
@@ -36,13 +36,12 @@ export class Hits {
 
   // the police along it, as far as the first wall. wide: how far off (in radians) still counts as pointed at them
   aim(o, d, max = 160, wide = 0) {
-    const A = this.cast(o, d, max, this.A), C = this.d.cops; if (!C || !C.rayHit) return A; _ray.origin.copy(o); _ray.direction.copy(d); let h = C.rayHit(_ray, A.d); if (h) return this.took(A, h, d, false); if (!wide) return A;
-    _u.crossVectors(d, UP); if (_u.lengthSq() < 1e-4) _u.set(1, 0, 0); _u.normalize(); _w.crossVectors(_u, d);
-    for (const [k, n] of RINGS) { let bd = Infinity, bx = 0; for (let i = 0; i < n; i++) { const a = (i + k) / n * Math.PI * 2, t = Math.tan(wide * k); _ray.direction.copy(d).addScaledVector(_u, Math.cos(a) * t).addScaledVector(_w, Math.sin(a) * t).normalize(); h = C.rayHit(_ray, Math.min(max, 90)); if (h && h.d < bd) { bd = h.d; bx = i; } }
-      if (bd < Infinity) { const a = (bx + k) / n * Math.PI * 2, t = Math.tan(wide * k); _b.copy(d).addScaledVector(_u, Math.cos(a) * t).addScaledVector(_w, Math.sin(a) * t).normalize(); const D = V2.copy(_b), W = this.cast(o, D, bd); if (W.d < bd - 0.35) continue; _ray.origin.copy(o); _ray.direction.copy(D); h = C.rayHit(_ray, bd + 0.5); if (h) return this.took(A, h, D, true); } }
-    return A; }
+    const A = this.cast(o, d, max, this.A), C = this.d.cops; if (!C || !C.rayHit) return A; _ray.origin.copy(o); _ray.direction.copy(d); let h = C.rayHit(_ray, A.d); if (h) { this.took(A, h, d, false); if (!wide || !C.cars || !C.cars.includes(h.who)) return A; } else if (!wide) return A; const hit = !!h; let bd = 0;      // (near enough to one of them: it goes to them, if there's nothing in the way. One of them stood by their car comes before the car)
+    let best = null, bk = wide; for (const list of [C.cops, C.cars]) if (list && !(hit && list === C.cars)) for (const c of list) { if (!c.on || c.mode === 'car' || c.mode === 'dead' || c.gone > 0) continue; const car = list === C.cars; if (car) _t.set(c.x, (c.y || c.pos.y) + 0.75, c.z); else if (c.chest) c.chest(_t); else continue; _t.sub(o); const l = _t.length(); if (l > 95 || l < 0.4) continue; _t.divideScalar(l); const cs = _t.dot(d); if (cs < 0.9) continue; const off = Math.max(0, Math.acos(Math.min(1, cs)) - (car ? 1.0 : 0.16) / l) + (car ? 0.012 : 0) + (c.up === false ? 0.02 : 0); if (off < bk) { bk = off; best = c; V2.copy(_t); bd = l; } }
+    if (!best || (hit && best.up === false)) return A; const W = this.cast(o, V2, bd); if (W.d < bd - 0.9) return A; _ray.origin.copy(o); _ray.direction.copy(V2); h = C.rayHit(_ray, bd + 1.5); return h && !(hit && h.who !== best) ? this.took(A, h, V2, true) : A; }
   took(A, h, d, helped) { A.d = h.d; A.point.copy(h.point); if (h.normal) A.normal.copy(h.normal); else A.normal.copy(d).negate(); A.who = h.who; A.what = 'who'; A.dir.copy(d); A.helped = helped; return A; }
   // in Nan's plot: things there are hers
-  nans(p) { const N = this.N; return p.x > N.x0 && p.x < N.x1 && p.z > N.z0 && p.z < N.z1; }
+  nans(p) { return p.x > HERS.x0 && p.x < HERS.x1 && p.z > HERS.z0 && p.z < HERS.z1; }
 }
-const RINGS = [[0.3, 6], [0.62, 8], [1, 10]], V2 = V(), CAR = { x: 0, z: 0, c: 1, s: 0, w: 0.9, d: 2.1, y0: 0.15, y1: 1.45, r: 2.3 };
+const HERS = { x0: -14.7, x1: 13.8, z0: -14.0, z1: 7.4 };      // (Nan's: her drive to the side path, and the back hedge to the kerb. levels/sandybay.js)
+const V2 = V(), CAR = { x: 0, z: 0, c: 1, s: 0, w: 0.9, d: 2.1, y0: 0.15, y1: 1.45, r: 2.3 };
