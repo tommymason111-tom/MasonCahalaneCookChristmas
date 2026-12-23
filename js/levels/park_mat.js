@@ -66,7 +66,7 @@ vec3 pkStreet( vec3 r ) { float a = r.x / ( abs( r.x ) + abs( r.z ) + 1e-4 ) * 3
   vec3 g = mix( vec3( 0.42, 0.42, 0.4 ), vec3( 0.075, 0.08, 0.09 ), smoothstep( 0.082, 0.09, r.y ) ); g = mix( vec3( 0.06, 0.12, 0.035 ), g, smoothstep( 0.02, 0.03, r.y ) ); g = mix( vec3( 0.12, 0.125, 0.12 ), g, smoothstep( - 0.12, - 0.1, r.y ) );
   return mix( g, c, smoothstep( h - e, h + e, r.y ) ); }`;
 const PICTURE = `
-  float pkFar = length( vViewPosition ), pkKind = vWhat.y, pkMany = floor( vWhat.z * 0.25 + 0.001 ), pkBump = pkMany * 0.1, pkGloss = 0.0; bool pkGlass = pkKind > 4.5 && pkKind < 5.8; vec2 pkUv = vPk.xy; vec3 pkNm = vec3( 0.0 );
+  float pkFar = length( vViewPosition ), pkKind = vWhat.y, pkMany = floor( vWhat.z * 0.25 + 0.001 ), pkBump = pkMany * 0.1, pkGloss = 0.0; bool pkGlass = pkKind > 4.5 && pkKind < 5.8; bool pkPave = pkKind < - 0.5 && abs( vWhat.x - ${num(LAYERS.paving.index)} ) < 0.5; vec2 pkUv = vPk.xy; vec3 pkNm = vec3( 0.0 );
   vec3 pkQ0 = dFdx( - vViewPosition ), pkQ1 = dFdy( - vViewPosition ); vec2 pkS0 = dFdx( pkUv ), pkS1 = dFdy( pkUv );
   if ( ! pkGlass ) {
     float w = vWhat.z - 4.0 * pkMany; vec3 c = vTint;
@@ -74,6 +74,7 @@ const PICTURE = `
     if ( w > 0.02 ) { vec2 q = vPk.zw; float a = sin( q.x * 0.21 + sin( q.y * 0.17 ) * 2.1 ) * sin( q.y * 0.26 + sin( q.x * 0.13 ) * 1.7 ), b = sin( q.x * 0.93 + q.y * 0.41 + a * 2.2 ) * sin( q.y * 0.81 - q.x * 0.33 );
       if ( vWhat.x < ${num(LAYERS.paving.index - 0.5)} ) pkUv += vec2( a, b ) * 0.22; c *= 1.0 + ( a * 0.62 + b * 0.38 ) * w * vec3( 0.2, 0.145, 0.13 ); }
     vec3 pic = texture( tC, vec3( pkUv, vWhat.x ) ).rgb; if ( pkKind < - 0.5 && vWorn > 2.5 ) pic = mix( textureLod( tC, vec3( pkUv, vWhat.x ), 9.0 ).rgb, pic, 0.6 );
+    if ( pkPave ) { vec3 q = textureLod( tC, vec3( pkUv, vWhat.x ), 9.0 ).rgb; float j = 1.0 - smoothstep( 0.6, 0.67, dot( pic, vec3( 1.0 ) ) / dot( q, vec3( 1.0 ) ) ); pic = mix( clamp( pic, q * mix( 0.86, 0.76, smoothstep( 3.0, 9.0, pkFar ) ), q * 1.16 ), q * vec3( 0.42, 0.48, 0.43 ), j ); if ( pkFar < 5.0 ) { vec2 s = floor( pkUv * 460.0 ); pic *= 1.0 + 0.34 * step( 0.93, fract( sin( dot( s, vec2( 12.9898, 78.233 ) ) ) * 43758.5453 ) ) * ( 1.0 - smoothstep( 2.5, 5.0, pkFar ) ); } }      // (the clubhouse's block paving: thin joints, and close to, the pale grit in it)
     diffuseColor.rgb = c * pic;
     // the weather it's had: looked up big and small. Ground: lying as the map lies (the tufts are lit from where the sun really is). Walls and roofs: up and down them
     { bool up = vWorn > 5.5; vec4 A = texture( tW, up ? vWear.xy * vec2( 0.11, 0.028 ) : vWear.xy * 0.0217 ), B = texture( tW, up ? vWear.xy * 0.17 + 0.31 : vWear.xy * 0.173 + 0.37 ); vec3 k = vec3( 1.0 ); float dry = smoothstep( 0.25, 0.8, A.r * 0.7 + B.r * 0.3 );
@@ -88,7 +89,7 @@ const PICTURE = `
       diffuseColor.rgb *= k; }
   } else diffuseColor.rgb = vec3( 1.0 );`;
 const BUMPS = `
-  { float fade = pkBump * ( 1.0 - smoothstep( 14.0, 42.0, pkFar ) );
+  { float fade = pkBump * ( 1.0 - smoothstep( 14.0, 42.0, pkFar ) ) * ( pkPave ? 0.35 : 1.0 );
     if ( ! pkGlass && vWhat.x < ${num(BUMPY - 0.5)} && fade > 0.004 ) { vec2 u = pkUv; pkNm = texture( tN, vec3( u, vWhat.x ) ).xyz; pkGloss = pkKind < - 0.5 ? 0.0 : min( 1.0, pkNm.z / 0.45 ) * fade; vec2 b = ( pkNm.xy * 2.0 - 1.0 ) * fade;
       vec3 p1 = cross( pkQ1, normal ), p0 = cross( normal, pkQ0 ), T = p1 * pkS0.x + p0 * pkS1.x, B = p1 * pkS0.y + p0 * pkS1.y; float m = max( dot( T, T ), dot( B, B ) );
       normal = normalize( normal * sqrt( max( 0.05, 1.0 - dot( b, b ) ) ) + ( T * b.x + B * b.y ) * ( m > 0.0 ? inversesqrt( m ) : 0.0 ) ); } }`;
