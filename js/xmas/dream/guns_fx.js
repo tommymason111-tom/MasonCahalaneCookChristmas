@@ -16,7 +16,7 @@ function atlas() {
   cell(5, (r) => { g.fillStyle = '#fff'; g.beginPath(); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 - Math.PI / 2, q = (i % 2 ? 0.44 : 0.95) * r; g.lineTo(Math.cos(a) * q, Math.sin(a) * q); } g.closePath(); g.fill(); });
   cell(6, (r) => { soft(r * 0.92, [[0, 0.55], [0.3, 0.42], [0.6, 0.12], [1, 0]]); g.fillStyle = 'rgba(255,255,255,1)'; g.beginPath(); for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2, q = r * (0.24 + R() * 0.12); g.lineTo(Math.cos(a) * q, Math.sin(a) * q); } g.closePath(); g.fill(); g.strokeStyle = 'rgba(255,255,255,.75)'; g.lineWidth = 2.4; for (let i = 0; i < 6; i++) { let a = R() * 7, x = 0, y = 0; g.beginPath(); g.moveTo(0, 0); for (let k = 0; k < 4; k++) { x += Math.cos(a) * r * 0.17; y += Math.sin(a) * r * 0.17; a += (R() - 0.5) * 1.1; g.lineTo(x, y); } g.stroke(); } });
   cell(7, (r) => { soft(r * 0.95, [[0, 1], [0.5, 1], [0.7, 0.5], [1, 0]]); });
-  const t = ATLAS = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 2; return t;
+  const t = ATLAS = new THREE.CanvasTexture(c); t.flipY = false; t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 2; return t;
 }
 const VERT = `
   attribute vec4 iPos; attribute vec4 iDir; attribute vec4 iCol; attribute vec4 iHow;      // where + how big | the way it lies + how long | its colour | which picture, how far round, how much it adds light, how it's turned (0 facing you, 1 along its way, 2 flat)
@@ -61,11 +61,12 @@ export class Fx {
   // one that stays till it's let go of (free): the glow round a gun that's lying about, the dot where you're pointing
   hold(cell, p, s) { const q = this.one(cell, p, s, Infinity); q.keep = q.still = true; return q; }
   free(q) { if (q) q.on = q.keep = false; return null; }
-  col(q, r, g, b, a = 1) { q.r = r; q.g = g; q.b = b; q.a = a; return q; }
-  to(q, r, g, b) { q.r2 = r; q.g2 = g; q.b2 = b; return q; }
+  col(q, r, g, b, a = 1) { q.r = r * r; q.g = g * g; q.b = b * b; q.a = a; return q; }      // (as you'd see them: squared is near enough what the graphics chip wants)
+  to(q, r, g, b) { q.r2 = r * r; q.g2 = g * g; q.b2 = b * b; return q; }
 
   // ---------------------------------------------------------------- what everybody can ask for
-  flash(p, dir, size = 0.16, r = 1, g = 0.60, b = 0.16) { const c = this.one(1, p, size * 1.5, 0.075); this.col(c, r, g * 0.85, b * 0.8, 0.75); c.add = 0.75; _v.copy(p).addScaledVector(dir, size * 0.30); const k = this.one(0, _v, size * rnd(1.05, 0.8), 0.055); this.col(k, r, g + (1 - g) * 0.35, b + (1 - b) * 0.12, 1); k.add = 0.35; k.pull = 0.01; _v.addScaledVector(dir, -size * 0.18); const s = this.one(1, _v, size * 0.42, 0.055); this.col(s, r * 0.5 + 0.5, g * 0.4 + 0.6, b * 0.5 + 0.5, 1); s.add = 0.6; s.pull = 0.02; k.v.copy(this.carry); c.v.copy(this.carry); s.v.copy(this.carry); }
+  // (a glow, a ragged orange star, a smaller hotter one in the middle of it)
+  flash(p, dir, size = 0.16, r = 1, g = 0.58, b = 0.10) { const c = this.one(1, p, size * 1.9, 0.075); this.col(c, r, g * 0.9, b, 0.8); c.add = 0.9; _v.copy(p).addScaledVector(dir, size * 0.25); const k = this.one(0, _v, size * rnd(1.35, 1.05), 0.055); this.col(k, r, g, b, 1); k.add = 0.45; k.pull = 0.01; const s = this.one(0, _v, size * 0.72, 0.055); this.col(s, r * 0.4 + 0.6, g * 0.4 + 0.58, b * 0.5 + 0.38, 1); s.add = 0.6; s.pull = 0.02; k.v.copy(this.carry); c.v.copy(this.carry); s.v.copy(this.carry); }
   streak(from, to, { w = 0.02, r = 1, g = 0.86, b = 0.5, a = 0.9, speed = 260 } = {}) { const L = _v.subVectors(to, from).length(); if (L < 0.8) return; const k = this.one(4, from, w, Math.max(0.035, L / speed)); _v.divideScalar(L); k.how = 1; k.d.copy(_v); k.len = Math.min(L * 0.55, 7); k.v.copy(_v).multiplyScalar(Math.max(0, L - k.len) / k.life); this.col(k, r, g, b, a); k.add = 1; k.still = true; }
   puff(p, size = 0.2, r = 0.72, g = 0.70, b = 0.66, n = 2) { for (let i = 0; i < n; i++) { const k = this.one(2, p, size * rnd(0.9, 0.5), rnd(0.7, 0.42)); k.v.set(rnd(1, -1), rnd(1.2, 0.2), rnd(1, -1)).multiplyScalar(size * 1.4); k.grow = size * 2.2; k.drag = 3; this.col(k, r, g, b, 0.62); k.spin = rnd(1, -1); } }
   smoke(p, size = 0.6, dark = 0.5, life = 1.6) { const k = this.one(2, p, size * rnd(1, 0.7), life * rnd(1.2, 0.8)); k.v.set(rnd(0.3, -0.3), rnd(0.9, 0.5), rnd(0.3, -0.3)); k.grow = size * 0.9; k.drag = 0.8; this.col(k, dark, dark, dark * 1.02, 0.5); k.spin = rnd(0.6, -0.6); return k; }

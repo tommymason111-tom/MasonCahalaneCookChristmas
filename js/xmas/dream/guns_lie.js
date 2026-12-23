@@ -27,7 +27,7 @@ export class Lying {
   // its exact spot: on a bench if there's one by, or on the nearest clear bit of ground
   settle(q) { const P = this.d.g.room.park; if (P.field('walk', q.x, q.z) === null) return false;      // (not fetched yet)
     let b = null, bd = 13; for (const s of P.sq.values()) if (Math.abs(s.x - q.x) < 50 && Math.abs(s.z - q.z) < 50) for (const t of s.things) if (/^op-bench/.test(t.id)) { const d = Math.hypot(t.x - q.x, t.z - q.z); if (d < bd && !this.hers(t.x, t.z) && !this.L.some(o => o !== q && Math.hypot(o.x - t.x, o.z - t.z) < 2)) { bd = d; b = t; } }
-    if (b) { q.x = b.x; q.z = b.z; q.y = (b.y || 0) + P.ground(b.x, b.z) + 0.98; q.set = true; return true; }
+    if (b) { q.x = b.x; q.z = b.z; q.y = (b.y || 0) + 0.98; q.set = true; return true; }
     if (P.clear(q.x, q.z) < 0.6) { let ok = false; for (let r = 1; r < 14 && !ok; r += 0.8) for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283 + r, x = q.x + Math.cos(a) * r, z = q.z + Math.sin(a) * r; if (P.clear(x, z) > 0.7 && !this.hers(x, z)) { q.x = x; q.z = z; ok = true; break; } } if (!ok) return false; }
     q.y = P.height(q.x, q.z) + 0.92; q.set = true; return true; }
   // the one that's pointed at, within reach (six metres; from a car, a bit more)

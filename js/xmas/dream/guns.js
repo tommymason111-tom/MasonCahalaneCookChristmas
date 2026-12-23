@@ -24,7 +24,7 @@ const RULES = {
   shotgun: { every: 0.80, held: 0.80, power: 0.25, up: 0.20, back: 0.060, shake: 0.34, buzz: [1, 95], flash: 0.21, at: [0.140, -0.165, -0.30], zoom: 1.4 },
   ak: { every: 0.105, held: 0.105, power: 0.45, up: 0.045, back: 0.024, shake: 0.10, buzz: [0.6, 40], flash: 0.15, at: [0.135, -0.170, -0.29], zoom: 1.7 },
   rpg: { every: 1.45, held: 1.45, power: 2, up: 0.10, back: 0.070, shake: 0.40, buzz: [1, 160], flash: 0.26, at: [0.185, -0.190, -0.36], zoom: 1.4 },
-  minigun: { every: 0.055, held: 0.055, power: 0.35, up: 0.016, back: 0.010, shake: 0.09, buzz: [0.55, 30], flash: 0.15, at: [0.170, -0.235, -0.24], zoom: 1.3 },
+  minigun: { every: 0.055, held: 0.055, power: 0.35, up: 0.016, back: 0.010, shake: 0.09, buzz: [0.55, 30], flash: 0.15, at: [0.190, -0.260, -0.30], zoom: 1.3 },
   raygun: { every: 0.42, held: 0.42, power: 1, up: 0.13, back: 0.022, shake: 0.12, buzz: [0.7, 90], flash: 0.16, one: true, at: [0.135, -0.165, -0.40], zoom: 1.4 },
 };
 const NEAR = 0.17, LET = 0.30, RANGE = 170;      // (how near its place on a long gun your left hand helps from, and how far off it lets go again)
@@ -144,7 +144,8 @@ export class Guns {
       this.left = !!LOOK.HOLD[G.id].left; this.two = this.left ? 1 : 0; this.ads += ((this.aiming ? 1 : 0) - this.ads) * Math.min(1, dt * 11); const tall = c.aspect < 1, A = R.at, S = G.spec, z = A[2] - (tall ? 0.05 : 0), hw = -z * Math.tan(c.fov * Math.PI / 360) * c.aspect;
       // where it's held: down on the right, further in on a narrow screen; aiming, up in the middle with its sights under the cross
       const x = Math.min(A[0], Math.max(0.055, hw * 0.62)), y = A[1] * (tall ? 0.80 : 1), mv = Math.min(1, (this.driving ? 0 : Math.hypot(this.d.vel.x, this.d.vel.z)) / 3); this.step = (this.step || 0) + dt * (5 + 4 * mv) * (mv > 0.05 ? 1 : 0); this.lean += ((p.lagY || 0) - this.lean) * Math.min(1, dt * 12); this.tipY += ((p.lagP || 0) - this.tipY) * Math.min(1, dt * 12); const soft = 1 - this.ads * 0.8;
-      _a.set(x + (Math.sin(this.step) * 0.010 * mv + this.lean * 0.006) * soft, y + (Math.sin(this.t * 1.9) * 0.0022 + Math.abs(Math.cos(this.step)) * 0.010 * mv - this.tipY * 0.005) * soft, z); _b.set(0, -(S.sight.y + (G.id === 'shotgun' ? 0.034 : 0.012)), S.sight.z > 0.0 ? -0.30 - S.sight.z : -0.30 - S.sight.z * 0.2); _a.lerp(_b, ease(this.ads));
+      _a.set(x + (Math.sin(this.step) * 0.010 * mv + this.lean * 0.006) * soft, y + (Math.sin(this.t * 1.9) * 0.0022 + Math.abs(Math.cos(this.step)) * 0.010 * mv - this.tipY * 0.005) * soft, z); _b.set(0, -(S.sight.y + (G.id === 'shotgun' ? 0.034 : 0.012)), S.sight.z > 0.0 ? -0.30 - S.sight.z : -0.30 - S.sight.z * 0.2); if (G.id === 'rpg') _b.set(0.085, -0.155, -0.36);      // (on your shoulder: beside your eye, not in front of it)
+      _a.lerp(_b, ease(this.ads));
       const o = 1 - ease(this.draw); _a.y -= 0.24 * o; // (pointed at whatever's in the middle, a way off)
       _c.set(0, 0, -14).sub(_a); _c.y -= S.bore * 0.001; _c.normalize(); _m.lookAt(ZERO, _c, UP); _q.setFromRotationMatrix(_m); root.quaternion.copy(_q).multiply(_q2.setFromAxisAngle(X, K.y * (1 - 0.45 * this.ads) - 0.7 * o + this.tipY * 0.03 * soft)).multiply(_q2.setFromAxisAngle(UP, K.x + this.lean * 0.045 * soft)); root.position.copy(_a).add(_c.set(0, 0, K.z).applyQuaternion(_q)); root.scale.setScalar(1);
       if (this.fly < 1) { const k = ease(this.fly); c.updateWorldMatrix(true, false); root.position.lerpVectors(c.worldToLocal(_e.copy(this.from.p)), root.position, k); }
