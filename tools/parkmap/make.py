@@ -16,9 +16,9 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..
 CELL = 64; GR = 0.5; NG = int(CELL / GR) + 1; EDGE = 140; WIDE = 760      # (EDGE: how far the squares go on past the map's own edge; WIDE: how far the land beyond them does, out to the horizon)
 _l = os.path.join(ROOT, 'tools', 'park', 'layers.json'); LAY = {}
 for i, l in enumerate(json.load(open(_l)) if os.path.exists(_l) else json.load(open(os.path.join(HERE, 'layers.json')))): LAY[l['n']] = (i, l['m'])
-LNAMES = list(LAY)      # (and any plain colour, as it's asked for: 'c:rrggbb')
-USES = {'sand': 'sand', 'future': 'rough', 'reeds': 'rough', 'road': 'tarmac', 'drive': 'paving', 'cars': 'tarmac', 'lawn': 'lawn', 'poolside': 'c:4d9f4a', 'terrace': 'c:c0957a', 'rough': 'lawn', 'path': 'slabs', 'wallpath': 'slabs', 'gravel': 'gravel', 'slab': 'slabs', 'bed': 'mud', 'base': 'slabs', 'meadow': 'rough', 'track': 'mud'}
-TINT = {'future': 0.9, 'reeds': 0.78, 'rough': 0.93, 'cars': 1.9, 'gravel': 1.12, 'slab': 0.95, 'bed': 0.72, 'base': 0.86, 'meadow': 1.0, 'track': 1.05}
+LNAMES = list(LAY)      # (and any plain colour, as it's asked for: 'c:rrggbb'; or a paler one of these: 'b:tarmac:2.3')
+USES = {'sand': 'sand', 'future': 'rough', 'reeds': 'rough', 'road': 'tarmac', 'drive': 'paving', 'cars': 'b:tarmac:2.3', 'lawn': 'lawn', 'poolside': 'c:4d9f4a', 'terrace': 'c:c0957a', 'rough': 'lawn', 'path': 'slabs', 'wallpath': 'slabs', 'gravel': 'gravel', 'slab': 'slabs', 'bed': 'mud', 'base': 'slabs', 'meadow': 'rough', 'track': 'mud'}
+TINT = {'future': 0.9, 'reeds': 0.78, 'rough': 0.93, 'cars': 1.0, 'gravel': 1.12, 'slab': 0.95, 'bed': 0.72, 'base': 0.86, 'meadow': 1.0, 'track': 1.05}
 rnd = random.Random(7)
 Q = layout(sys.argv[1], sys.argv[2]); OUT = sys.argv[3]; L = Q['L']; F = Q['F']; page = Q['page']; homes = Q['homes']; T0 = __import__('time').time()
 L['sand'] = L['sand'].buffer(-0.4).buffer(0.4)
@@ -175,7 +175,7 @@ for M_ in (L, LF):
         if k not in ('wallpath', 'water', 'sand'): M_[k] = M_[k].difference(ramp if k == 'road' else ramp.union(streamsF))
     M_['wallpath'] = M_['wallpath'].union(ramp); M_['reeds'] = M_['reeds'].union(rim.difference(M_['wallpath']) if M_ is LF else rim.difference(M_['wallpath']).intersection(NEARBY))
 streams = wetF.intersection(NEARBY); L['water'] = unary_union([g for g in polys(L['water']) if g.distance(wall) < 8] + [streams]); _b = ALL.bounds; _c = [(math.floor(_b[0] / CELL + 0.5) - 0.5) * CELL, (math.floor(_b[1] / CELL + 0.5) - 0.5) * CELL, (math.floor(_b[2] / CELL + 0.5) + 0.5) * CELL, (math.floor(_b[3] / CELL + 0.5) + 0.5) * CELL]
-flatland = lambda M_: unary_union([M_[k] for k in ('road', 'drive', 'cars', 'path', 'gravel', 'slab', 'bed', 'pool', 'poolside') if k in M_] + feet + Q['builds'] + Q['whites'] + [NP.buffer(1)])
+flatland = lambda M_: unary_union([M_[k] for k in ('road', 'drive', 'cars', 'path', 'gravel', 'slab', 'bed', 'pool', 'poolside', 'terrace') if k in M_] + feet + Q['builds'] + Q['whites'] + [NP.buffer(1)])
 G = lie.Land(_c, 0.25); G.make(streams, flatland(L), wall, land, hedge_, HEADS); say(len(HEADS), 'pipes under the roads and the wall; the ground goes from', round(float(G.h.min()), 2), 'to', round(float(G.h.max()), 2))
 GF = lie.Land([math.floor((v + d) / 64) * 64 for v, d in zip(LF['rough'].bounds, (0, 0, 64, 64))], 1.0); GF.make(wetF, flatland(LF), wallF, land, hedge_); zones = unary_union([hedge_, streams.buffer(lie.BANK + 0.6), wall.buffer(land * lie.HILL, single_sided=True, join_style='mitre').buffer(0.01)]); say('the lie of the land')
 def fall(x, z):
@@ -224,8 +224,8 @@ class Mesh:
                 f = (V[b] - V[a])[0] * (V[d] - V[a])[1] - (V[b] - V[a])[1] * (V[d] - V[a])[0]; s.tri(J[a], J[d], J[b]) if f > 0 else s.tri(J[a], J[b], J[d])
 def lay(n):
     if n not in LAY:
-        if not n.startswith('c:'): return LAY['plain']
-        LAY[n] = (len(LNAMES), 1); LNAMES.append(n)
+        if n[:2] not in ('c:', 'b:'): return LAY['plain']
+        LAY[n] = (len(LNAMES), 1 if n[0] == 'c' else LAY[n.split(':')[1]][1]); LNAMES.append(n)
     return LAY[n]
 x0, y0, x1, y1 = ALL.bounds; I0, I1, J0, J1 = (math.floor(x0 / CELL + 0.5), math.floor(x1 / CELL + 0.5), math.floor(y0 / CELL + 0.5), math.floor(y1 / CELL + 0.5)); meshes = {}
 def at(x, z):

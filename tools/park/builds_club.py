@@ -5,7 +5,7 @@ import clubspec as cs
 CLEAR = 10      # (glass you can see through, near: a shape of its own; from far off it's dark, like any window)
 ZC, CO = cs.ZC, cs.ORIGIN; PO = (48.48, -.71)      # (the middle of the pool)
 RAW = dict(paving='968e85', lawn='65873b', hedge='3b5c24', timber='886e55', tiles='ababab', brick='cecdcc', deck='c4c4c4', kerb='c3bdb2'); tone = lambda lay, h, k=1.0: tuple(min(4, a * k / b) for a, b in zip(lin(h), lin(RAW[lay])))      # (the tint that makes a surface this colour, on the whole)
-WOOD, DOORW, PALEW = lin('66524a'), lin('5f3f39'), lin('8b766a'); SKYB = lin('4fb2ee'); more = lambda c, k: tuple(min(4, v * k) for v in c); CREAMW = more(lin('ffe2b4'), 2.1); SLT = tone('tiles', '8f8883', 1.9); CAPS = more(lin('ddd0b8'), 1.25); REDB = more(lin('b87258'), 1.5); PAVE = tone('paving', 'd2a27f', 1.45); MAT = more(lin('62bd60'), 1.3); FELT, FELTG = lin('84706a'), lin('6d7d9c'); BENCHW, BENCHT = more(lin('b06a38'), 1.25), tone('deck', '977465'); WHT = lin('eceeed')
+WOOD, DOORW, PALEW = lin('66524a'), lin('5f3f39'), lin('8b766a'); SKYB = lin('4fb2ee'); more = lambda c, k: tuple(min(4, v * k) for v in c); CREAMW = more(lin('ffe2b4'), 2.1); SLT = tone('tiles', '8c8a83', 1.5); CAPS = more(lin('ddd0b8'), 1.25); REDB = more(lin('b57662'), 1.5); PAVE = tone('paving', 'd0a68a', 1.6); MAT = more(lin('62bd60'), 1.3); FELT, FELTG = lin('84706a'), lin('6d7d9c'); BENCHW, BENCHT = more(lin('a8653a'), 1.15), tone('deck', '866557'); WHT = lin('eceeed')
 Ef = lambda S, x, zs: Face(S, v3(x, 0, zs), v3(0, 0, -1)); Wf = lambda S, x, zn: Face(S, v3(x, 0, zn), v3(0, 0, 1)); Sf = lambda S, z, xw: Face(S, v3(xw, 0, z), v3(1, 0, 0)); Nf = lambda S, z, xe: Face(S, v3(xe, 0, z), v3(-1, 0, 0))      # (faces that look east, west, south, north, and where each starts)
 _bar = bar
 def bar(S, a, b, r, lay='plain', *q, **k):      # (a stick of wood: its grain runs along it)
@@ -275,7 +275,7 @@ def terrace(far):
     # the south end: a brick pier with a wide stone top either side of the way in, a trough of pansies, grasses in pots
     for x0, x1, zc in ((17.55, 18.75, 15.45), (20.0, 21.4, 15.25)):
         F = Sf(S, zc, x0); w = x1 - x0; F.box(.05, w - .05, 0, .55, -.38, .38, 'brick', REDB, faces='flrk'); F.box(0, w, .55, .62, -.45, .45, 'render', CAPS, faces='flrkt' if far else 'flrktb'); b.solid((x0 + x1) / 2, zc, w, .85, .62); lamp(b, *((17.95, .62, 15.5) if x0 < 19 else (20.24, .62, 15.02)), .92)
-    trough(b, 20.08, 14.2, 1.25, math.pi / 2, 3); grasspot(b, 20.0, 13.35, .42, k=1.0, seed=1); grasspot(b, 18.42, 14.5, .16, k=1.15, seed=2)
+    trough(b, 20.17, 14.3, 1.15, math.pi / 2, 3, .32); grasspot(b, 20.12, 13.5, .4, k=.8, seed=1); grasspot(b, 18.2, 14.62, .06, k=1.0, seed=2)
     if not far: [strappy(S, v3(x, .42, z), k, i + 40) for i, (x, z, k) in enumerate(((22.65, 3.25, 1.0), (22.7, 4.35, .9)))]; [F.box(-.2, .2, 0, .42, -.2, .2, 'plain', lin('5a5e63'), faces='flrkt') for F in (Sf(S, 3.25, 22.65), Sf(S, 4.35, 22.7))]
     else: [ball(S, (22.68, .75, z), .42, tone('hedge', '7d9440'), lay='hedge', n=0) for z in (3.25, 4.35)]
     # the dog's bowl by the door
@@ -297,7 +297,7 @@ def terrace(far):
     c = v3(22.55, 0, 18.9); K = lin('2c3330'); bar(S, c, c + UP * 3.95, .05, 'plain', K, n=8 if not far else 4); b.solid(c[0], c[2], .14, .14, 4)
     if not far: lathe(S, c, [(.1, 0), (.1, .5), (.06, .56)], 'plain', K, n=8); lathe(S, c, [(.05, 3.9), (.2, 4.0), (.26, 4.22), (.3, 4.24), (.3, 4.28), (.06, 4.42), (0, 4.46)], 'plain', K, n=8); lathe(S, c, [(.2, 4.01), (.25, 4.2)], 'plain', lin('e6e0cc'), GLOW, 8)
     else: bar(S, c + UP * 3.9, c + UP * 4.4, .24, 'plain', K, n=5, caps=True)
-    leafy(b, 21.6, 18.0, 1.35, 2.75, tint=tone('hedge', '4f6a30'), seed=5, n=130, solid=.9)
+    soft(b, 21.6, 18.0, 1.35, 2.75, lin('4a6530'), 5, 260, size=.3); b.solid(21.6, 18.0, .9, .9, 2.7)
     return shift(b, 18.4, 1.0)
 
 # ---------------------------------------------------------------- leaves
@@ -309,7 +309,7 @@ def lump(S, c, rx, h, tint, seed, n, m, y0=0.0, fat=.42, rough=.14, dark=.55, la
     for i in range(m):
         for j in range(n):
             k = (j + 1) % n; a, b_, d, e = P[i][j], P[i][k], P[i + 1][k], P[i + 1][j]; q = 2 * math.pi * rx / n / 1.1; v = h / m / 1.1; tr = ([a, b_, e], [b_, d, e]) if i % 2 == 0 else ([a, d, e], [a, b_, d]); U = {id(a): (j * q, i * v), id(b_): ((j + 1) * q, i * v), id(d): ((j + 1) * q, (i + 1) * v), id(e): (j * q, (i + 1) * v)}
-            for t in tr: N = [nn(p, (p[1] - y0) / h) for p in t]; S.poly(t, lay, [U[id(p)] for p in t], tint, normals=N, tints=[sh((p[1] - y0) / h) for p in t])
+            for t in tr: N = [nn(p, (p[1] - y0) / h) for p in t]; S.poly(t, lay, [U[id(p)] for p in t], tint, normals=N, noao=True, tints=[sh((p[1] - y0) / h) for p in t])
     return lambda a, t: rx * prof(t)
 def sprays(S, c, wide, h, y0, tint, seed, n, size, up=.7, out=.3, lo=.04):
     """sprigs all over it, each a leafy kite, so its edge is ragged"""
@@ -326,18 +326,18 @@ def tuft(S, p, d, s, L, w, tint, k, nn, lay='hedge', back=False):
 def poplar(b, x, z, h, r, seed, fat=.5, kind=0):
     """a Lombardy poplar: a flame of leaves off a bare foot, its boughs all going up, its top in a few points"""
     S = b.S; rg = np.random.default_rng(seed); tint = tone('hedge', ('62803c', '4f6b33', '6c8a40')[kind], .95); lo = .035; bar(S, v3(x, 0, z), v3(x, h * .3, z), .1 + r * .06, 'timber', (.35, .33, .3), n=5, r1=.06); b.solid(x, z, min(1.0, r * .8), min(1.0, r * .8), h)
-    g = lump(S, (x, 0, z), r * .84, h * (.95 - lo), dim(tint, .62), seed, 7 if S.far else 9, 6 if S.far else 10, h * lo, fat, .16, .45); n = int((h * r * 3.6 + 34) if S.far else h * r * 17); size = (1.05 if S.far else .62) * (.75 + r * .2)
+    g = lump(S, (x, 0, z), r * .84, h * (.95 - lo), dim(tint, .62), seed, 7 if S.far else 9, 6 if S.far else 10, h * lo, fat, .16, .45); n = int((h * r * 4.6 + 34) if S.far else h * r * 18); size = (1.05 if S.far else .62) * (.75 + r * .2)
     for i in range(n):
-        t = min(1, ((i + rg.random()) / n) ** .9); a = i * 2.39996 + rg.uniform(-.4, .4); o = v3(math.cos(a), 0, math.sin(a)); w = g(a, t) * rg.uniform(.92, 1.12); p = v3(x, 0, z) + o * w + UP * (h * lo + h * (.93 - lo) * t); d = nrm(o * rg.uniform(.05, .4) + UP); s_ = nrm(np.cross(d, o + v3(*rg.uniform(-.35, .35, 3)))); L = size * rg.uniform(.7, 1.35); sun = .62 + .5 * t; tuft(S, p, d, s_, L, L * rg.uniform(.22, .34), dim(tint, sun * rg.uniform(.75, 1.25)), rg.random(), nrm(o + UP * .45))
+        t = min(1, ((i + rg.random()) / n) ** .9); a = i * 2.39996 + rg.uniform(-.4, .4); o = v3(math.cos(a), 0, math.sin(a)); w = g(a, t) * rg.uniform(.92, 1.12); p = v3(x, 0, z) + o * w + UP * (h * lo + h * (.93 - lo) * t); d = nrm(o * rg.uniform(.05, .4) + UP); s_ = nrm(np.cross(d, o + v3(*rg.uniform(-.35, .35, 3)))); L = size * rg.uniform(.7, 1.35); sun = .62 + .5 * t; tuft(S, p, d, s_, L, L * rg.uniform(.17, .27), dim(tint, sun * rg.uniform(.86, 1.14)), rg.random(), nrm(o + UP * .45))
 def willow(b, x, z, h, r, seed, tint):
     """a weeping willow: a rounded crown, and its long yellow hair hanging down all over it"""
-    S = b.S; rg = np.random.default_rng(seed); c = v3(x, 0, z); bar(S, c, c + UP * h * .55, .3, 'timber', (.42, .4, .38), n=6, r1=.2); b.solid(x, z, .7, .7, h); K = [(0, 0, 1.0, .62)] + [(math.cos(a) * .48, math.sin(a) * .48, rg.uniform(.78, .95), rg.uniform(.42, .54)) for a in np.arange(5) * 2 * math.pi / 5 + rg.random()]
-    for i, (dx, dz, t, q) in enumerate(K): lump(S, (x + dx * r, 0, z + dz * r), q * r * .9, h * t * .55, dim(tint, .55), seed + i, 7 if S.far else 9, 4 if S.far else 5, h * t * .4, .6, .14, .5, lay='lawn')
-    m = int(r * (62 if S.far else 120))
-    for i in range(m):      # (each a bough's worth of hair, from the crown of one of its domes over and down)
-        dx, dz, t, q = K[i % 6]; a = rg.uniform(0, 6.283); k = math.sqrt(rg.random()); o = v3(math.cos(a), 0, math.sin(a)); p = c + v3(dx, 0, dz) * r + o * q * r * (.25 + .8 * k); out = nrm(p - c + o * .3 - UP * (p - c)[1] + 1e-6); y1 = h * t * (1 - .34 * k ** 2.2) * rg.uniform(.96, 1.03); L = h * rg.uniform(.16, .3) if k < .6 else h * rg.uniform(.28, .62); y0 = max(.35, y1 - L); L = y1 - y0; w = rg.uniform(.1, .2) * (1.5 if S.far else .75); s_ = v3(-o[2], 0, o[0]); lean = o * (.55 if k < .6 else .3) * rg.uniform(.6, 1.2); T_ = dim(tint, rg.uniform(.62, 1.3) * (.72 + .36 * y1 / h)); u0 = rg.random(); nn = nrm(o + UP * (.9 if k < .6 else .35))
-        P = [p + UP * y1 - s_ * w * .2, p + UP * y1 + s_ * w * .2, p + lean + UP * (y1 - L * .45) + s_ * w, p + lean * 1.1 + UP * y0 + s_ * rg.uniform(-.2, .2), p + lean + UP * (y1 - L * .45) - s_ * w]; f = nrm(np.cross(P[1] - P[0], P[3] - P[0])); uv = [(u0, L), (u0 + w, L), (u0 + w, L * .5), (u0 + w / 2, 0), (u0, L * .5)]
-        for sg in (1,) if S.far else (1, -1): (S.poly(P, 'lawn', uv, T_, normals=[nn] * 5, n=f, noao=True) if (f @ nn > 0) == (sg > 0) else S.poly(P[::-1], 'lawn', uv[::-1], T_ if sg > 0 else dim(T_, .7), normals=[nn] * 5, n=-f, noao=True))
+    S = b.S; rg = np.random.default_rng(seed); c = v3(x, 0, z); bar(S, c, c + UP * h * .55, .3, 'timber', (.42, .4, .38), n=6, r1=.2); b.solid(x, z, .7, .7, h); K = [(0, 0, 1.0, .62)] + [(math.cos(a) * .48, math.sin(a) * .48, rg.uniform(.8, .95), rg.uniform(.42, .54)) for a in np.arange(5) * 2 * math.pi / 5 + rg.random()]
+    for i, (dx, dz, t, q) in enumerate(K): lump(S, (x + dx * r, 0, z + dz * r), q * r * .88, h * t * .52, dim(tint, .62), seed + i, 8 if S.far else 10, 4 if S.far else 6, h * t * .44, .55, .07, .55, lay='plain')
+    m = int(r * (70 if S.far else 130))
+    for i in range(m):      # (each a bough's worth of hair: out over the top of one of its domes, and down)
+        dx, dz, t, q = K[i % 6]; a = rg.uniform(0, 6.283); k = math.sqrt(rg.random()); o = v3(math.cos(a), 0, math.sin(a)); top = h * t * (.97 - .3 * k ** 2.4); p = c + v3(dx, 0, dz) * r + o * q * r * (.16 + .72 * k); out = nrm(p - c + o * .5 + v3(1e-6, 0, 0)); w = rg.uniform(.1, .19) * (1.4 if S.far else .72); s_ = v3(-o[2], 0, o[0]); L = h * (rg.uniform(.14, .24) if k < .55 else rg.uniform(.26, .56)); y0 = max(.35, top - L); L = top - y0; e = o * q * r * (.3 if k < .55 else .2) * rg.uniform(.8, 1.2); T_ = dim(tint, rg.uniform(.74, 1.2) * (.7 + .4 * top / h)); nn = nrm(o + UP * (1.2 if k < .55 else .4))
+        P = [p + UP * (top - .02 * h), p + e * .75 + UP * (top - L * .22) + s_ * w, p + e + UP * (top - L * .55) + s_ * w, p + e * 1.05 + UP * y0, p + e + UP * (top - L * .55) - s_ * w, p + e * .75 + UP * (top - L * .22) - s_ * w]; f = nrm(np.cross(P[2] - P[4], P[3] - P[0])); f = f if f @ (o + UP * .3) > 0 else -f; go = np.cross(P[1] - P[0], P[3] - P[0]) @ f > 0
+        for sg in (1,) if S.far else (1, -1): S.poly(P if go == (sg > 0) else P[::-1], 'plain', [(0, 0)] * 6, T_ if sg > 0 else dim(T_, .7), normals=[nn] * 6, n=f * sg, noao=True)
 def baretree(b, x, z, h, r, seed, tint=(.5, .46, .42)):
     """a big tree with its leaves off: boughs that fork and fork again into a haze of twigs"""
     S = b.S; rg = np.random.default_rng(seed); c = v3(x, 0, z); b.solid(x, z, .7, .7, h); deep = 4 if S.far else 5
@@ -349,17 +349,21 @@ def baretree(b, x, z, h, r, seed, tint=(.5, .46, .42)):
         n = (4, 3, 3, 2, 2)[k]
         for i in range(n): a = i * 2 * math.pi / n + rg.uniform(-.6, .6) + k; s_ = nrm(np.cross(d, v3(.3, .1, .9))); t_ = np.cross(d, s_); e = nrm(d * rg.uniform(.75, 1.15) + (s_ * math.cos(a) + t_ * math.sin(a)) * rg.uniform(.45, .85) * (r / h * 1.9) + UP * .12); grow(p + d * L * rg.uniform(.72, 1.0) if i else q, e, L * rg.uniform(.66, .86), w * .52, k + 1)
     grow(c, nrm(v3(rg.uniform(-.05, .05), 1, rg.uniform(-.05, .05))), h * .27, .16 + h * .007, 0)
+def soft(b, x, z, r, h, col, seed, n, lo=.03, fat=.5, size=.5, tall=.8):
+    """a round shrub or a leafy tree in one plain colour: a dark lump with leafy sprigs all over"""
+    S = b.S; rg = np.random.default_rng(seed); g = lump(S, (x, 0, z), r * .86, h * (.94 - lo), dim(col, .55), seed, 7 if S.far else 10, 5 if S.far else 8, h * lo, fat, .12, .5, lay='plain'); n = n // 3 if S.far else n; size *= 1.7 if S.far else 1
+    for i in range(n): t = min(1, ((i + rg.random()) / n) ** .85); a = i * 2.39996 + rg.uniform(-.4, .4); o = v3(math.cos(a), 0, math.sin(a)); w = g(a, t) * rg.uniform(.92, 1.14); p = v3(x, 0, z) + o * w + UP * (h * lo + h * (.94 - lo) * t); d = nrm(o * rg.uniform(.2, .9) + UP * tall + v3(*rg.uniform(-.3, .3, 3))); s_ = nrm(np.cross(d, o + v3(*rg.uniform(-.4, .4, 3)))); L = size * rg.uniform(.7, 1.3); tuft(S, p, d, s_, L, L * rg.uniform(.2, .32), dim(col, (.62 + .5 * t) * rg.uniform(.8, 1.2)), 0, nrm(o + UP * .5), 'plain')
 def twiggy(b, x, z, r, h, tints, seed, n):
     """a thin shrub you can see through: whippy stems with small leaves along them"""
     S = b.S; rg = np.random.default_rng(seed); c = v3(x, 0, z)
     if S.far: return
     for i in range(9):
         a = i * 2.4 + rg.uniform(-.3, .3); o = v3(math.cos(a), 0, math.sin(a)); m = r * rg.uniform(.3, 1); H = h * rg.uniform(.72, 1.05); P = [c + o * m * t ** 1.4 + UP * H * t for t in (0, .3, .6, 1)]; [_bar(S, p, q, .006, 'plain', lin('4c3e32'), n=3, r1=.004) for p, q in zip(P, P[1:])]
-        for j in range(n): t = rg.uniform(.1, 1); p = c + o * m * t ** 1.4 + UP * H * t; d = nrm(v3(*rg.uniform(-1, 1, 3)) + UP * .3); s_ = nrm(np.cross(d, v3(*rg.uniform(-1, 1, 3)))); L = rg.uniform(.05, .085); tuft(S, p + d * rg.uniform(.02, .16), d, s_, L, L * .42, dim(tints[int(rg.integers(len(tints)))], rg.uniform(.75, 1.2)), 0, nrm(d * .3 + UP), 'plain', True)
+        for j in range(n): t = rg.uniform(.1, 1); p = c + o * m * t ** 1.4 + UP * H * t; d = nrm(v3(*rg.uniform(-1, 1, 3)) + UP * .3); s_ = nrm(np.cross(d, v3(*rg.uniform(-1, 1, 3)))); L = rg.uniform(.055, .1); tuft(S, p + d * rg.uniform(.02, .16), d, s_, L, L * .42, dim(tints[int(rg.integers(len(tints)))], rg.uniform(.75, 1.2)), 0, nrm(d * .3 + UP), 'plain', True)
 def poplars(far):
     b = Build('poplars', far, [], CO, RY); S = b.S
     for i, (x, z, h, r, fat, k) in enumerate(((65.5, -18.0, 16.4, 2.75, .55, 0), (64.7, -15.7, 12.6, 1.7, .55, 1), (64.8, -13.5, 6.7, 1.05, .45, 1), (64.3, -10.0, 6.6, 1.1, .45, 0), (64.2, -6.2, 8.9, .95, .5, 0), (63.0, -4.3, 9.0, 1.15, .5, 1), (63.4, -2.5, 13.2, 2.35, .62, 2), (63.5, -.4, 11.6, 2.1, .58, 0), (63.9, 1.3, 8.4, 1.15, .5, 1), (63.6, 4.3, 10.9, 2.35, .52, 0))): poplar(b, x, z, h, r, i + 3, fat, k)
-    twiggy(b, 62.35, -8.35, .62, 3.4, [lin(q) for q in ('b9c232', '9dae2e', 'd3d25a', '7d9430')], 61, 62); twiggy(b, 62.4, -6.05, .55, 3.0, [lin(q) for q in ('5b3020', '6f3a22', '4a3a1e', '8a5a24')], 62, 24)      # (the two shrubs you look between to the pool)
+    twiggy(b, 62.55, -8.05, .55, 3.4, [lin(q) for q in ('b9c232', '9dae2e', 'd3d25a', '7d9430')], 61, 105); twiggy(b, 62.85, -6.5, .4, 3.0, [lin(q) for q in ('5b3020', '6f3a22', '4a3a1e', '8a5a24')], 62, 34)      # (the two shrubs you look between to the pool)
     # the wire fence down the far side of the grass, its thin posts
     q = [(76.8, -20.0), (76.4, -10.0), (76.1, -6.1), (75.4, .5), (74.4, 6.9), (73.4, 15.0), (73.2, 22.5)]; G = lin('3b3f3d')
     for (x0, z0), (x1, z1) in zip(q, q[1:]):
@@ -369,11 +373,11 @@ def poplars(far):
     if not far: A = [i * math.pi / 7 for i in range(15)]; [F.shape([(.4 + math.cos(a) * .2, 1.52 + math.sin(a) * .2), (.4 + math.cos(a) * .33, 1.52 + math.sin(a) * .33), (.4 + math.cos(e) * .33, 1.52 + math.sin(e) * .33), (.4 + math.cos(e) * .2, 1.52 + math.sin(e) * .2)], .03, 'plain', lin('e4572a') if i % 4 else WHT) for i, (a, e) in enumerate(zip(A, A[1:]))]
     return shift(b, 65.5, -2)
 def willows(far):
-    b = Build('willows', far, [], CO, RY); [willow(b, *q, i + 2, tone('lawn', t, 1.35)) for i, (*q, t) in enumerate(((-2.4, 19.8, 11.8, 5.3, 'd8b540'), (-7.2, 29.5, 11.2, 5.4, 'c4a548'), (-4.5, 40.5, 11.4, 5.2, 'a8a048')))]; return shift(b, -4.5, 29)
+    b = Build('willows', far, [], CO, RY); [willow(b, *q, i + 2, more(lin(t), 1.1)) for i, (*q, t) in enumerate(((-2.4, 19.8, 11.8, 5.3, 'd9b64a'), (-7.2, 29.5, 11.2, 5.4, 'c2a24c'), (-4.5, 40.5, 11.4, 5.2, 'a8a048')))]; return shift(b, -4.5, 29)
 def bares(far):
-    b = Build('bares', far, [], CO, RY); baretree(b, -9.0, -21.0, 15.8, 6.4, 5); baretree(b, -.5, -20.8, 11.5, 4.6, 8); leafy(b, -14.8, -12.6, 3.0, 8.0, tone('hedge', 'aeb096', 1.1), 12, 420, .8, fat=.5); leafy(b, 7.2, -18.6, 1.5, 7.4, tone('hedge', '465a30'), 13, 200, .8, fat=.5); return shift(b, -4, -17.5)
+    b = Build('bares', far, [], CO, RY); baretree(b, -9.0, -21.0, 15.8, 6.4, 5); baretree(b, -.5, -20.8, 11.5, 4.6, 8); soft(b, -14.8, -12.6, 3.0, 8.0, lin('b3b49e'), 12, 520, size=.55); b.solid(-14.8, -12.6, .8, .8, 8); soft(b, 7.2, -18.6, 1.5, 7.4, lin('3a4a2a'), 13, 220); b.solid(7.2, -18.6, .8, .8, 7); return shift(b, -4, -17.5)
 def northtrees(far):      # (behind the little white building: a big green willow and a round bush)
-    b = Build('northtrees', far, [], CO, RY); willow(b, 42.0, -53.0, 14.6, 9.0, 21, tone('lawn', '93a63c', 1.25)); leafy(b, 16.5, -55.5, 3.2, 4.4, tone('hedge', '5f7f36', 1.1), 70, 260, 1.2); return shift(b, 38, -53)
+    b = Build('northtrees', far, [], CO, RY); willow(b, 42.0, -53.0, 14.6, 9.0, 21, more(lin('8fa53e'), 1.1)); soft(b, 16.5, -55.5, 3.2, 4.4, lin('55752f'), 70, 300, size=.6); b.solid(16.5, -55.5, 1.2, 1.2, 4); return shift(b, 38, -53)
 
 # ================================================================ the pool in its green matting
 def pool(far):
@@ -408,7 +412,7 @@ def pool(far):
     for i, (x, z) in enumerate(((35.1, 7.7), (35.1, 3.2), (35.1, -5.3), (35.1, -9.8))): brolly(b, x, z, WP, 1.3, 2.5, .42, seed=20 + i)
     brolly(b, 39.0, 15.6, BP, 1.75, 2.85, .5, n=8, seed=31); picnic(b, 36.7, 15.7, .15, base=False); litter_(b, 26.0, 16.9)
     # the south side: the eight-sided shed, two small ones, the pool's blue cover on its roller, and a brick wall along behind
-    OG, OR = lin('86a5a3'), tone('tiles', '65564c'); c = v3(33.75, 0, 20.05); R = 2.0; E = 2.25; A = [(i + .5) * math.pi / 4 for i in range(9)]; e = lambda a, r, y: c + v3(math.cos(a) * r, y, math.sin(a) * r)
+    OG, OR = more(lin('6fa3a9'), 1.25), tone('tiles', '65564c'); c = v3(33.75, 0, 20.05); R = 2.0; E = 2.25; A = [(i + .5) * math.pi / 4 for i in range(9)]; e = lambda a, r, y: c + v3(math.cos(a) * r, y, math.sin(a) * r)
     for i in range(8):
         a, a1 = A[i], A[i + 1]; p, q = e(a, R, 0), e(a1, R, 0); F = Face(S, q, p - q); L = np.linalg.norm(p - q); F.box(0, L, 0, E, -.02, 0, 'lap', OG, faces='f'); nn = nrm(v3(math.cos((a + a1) / 2) * 1.05, 2.0, math.sin((a + a1) / 2) * 1.05)); m = M['tiles']; W = 2.3; S.poly([e(a1, W, E - .1), e(a, W, E - .1), e(0, 0, 3.12)], 'tiles', [(0, 0), (W * .765 / m, 0), (W * .383 / m, 2.4 / m)], OR, n=nn)
         if not far: S.poly([e(a, W, E - .16), e(a1, W, E - .16), e(a1, W, E - .1), e(a, W, E - .1)], 'plain', [(0, 0)] * 4, lin('4a3d35'), n=nrm(nn * v3(1, 0, 1))); S.poly([e(a, W, E - .16), e(a1, W, E - .16), e(a1, R - .05, E - .02), e(a, R - .05, E - .02)], 'plain', [(0, 0)] * 4, lin('3f342d'), n=-UP); bar(S, e(a, W, E - .08), e(0, 0, 3.15), .03, 'plain', lin('54463d'), n=4); F.box(-.05, .05, 0, E - .06, -.01, .03, 'lap', dim(OG, .85), faces='flr')
