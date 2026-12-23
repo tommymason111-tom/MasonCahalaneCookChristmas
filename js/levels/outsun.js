@@ -46,14 +46,17 @@ export const LIGHTS = lit.replace(/#if \( NUM_POINT_LIGHTS > 0 \)[\s\S]*?#pragma
 // ---------------------------------------------------------------- the long shadows
 const none = new THREE.DataTexture(new Uint8Array([0]), 1, 1, THREE.RedFormat); none.needsUpdate = true; none.userData.keep = true;
 const U = { osField: { value: none }, osAt: { value: new THREE.Vector4(0, 0, 1, 1) }, osHigh: { value: new THREE.Vector2(-2, 0) } }; let loading = null;
+const pars = (r) => `
+#define OS_SHADE
+uniform sampler2D osField; uniform vec4 osAt; uniform vec2 osHigh;
+float osShade( vec3 p ) { vec3 q = p + ${v3([SUN.x * r, SUN.y * r, SUN.z * r])}; float h = texture2D( osField, ( q.xz - osAt.xy ) * osAt.zw ).r * osHigh.y + osHigh.x; return 1.0 - smoothstep( - 0.12, 0.3, h - q.y ); }
+`;
 export const shade = {
   uniforms: U,
   // (looked up a stride towards the sun from the spot itself, so a wall the sun's on isn't caught in the shade of its own home)
-  pars: `
-#define OS_SHADE
-uniform sampler2D osField; uniform vec4 osAt; uniform vec2 osHigh;
-float osShade( vec3 p ) { vec3 q = p + ${v3([SUN.x * 0.75, SUN.y * 0.75, SUN.z * 0.75])}; float h = texture2D( osField, ( q.xz - osAt.xy ) * osAt.zw ).r * osHigh.y + osHigh.x; return 1.0 - smoothstep( - 0.12, 0.3, h - q.y ); }
-`,
+  pars: pars(0.75),
+  // for a material of its own that already has these lights in it (stride: how far off it's looked up, in metres: a tree's further than its own leaves)
+  put(sh, stride = 0.75) { Object.assign(sh.uniforms, U); sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + pars(stride)); },
   // S: where it covers and how it's written down (shade.py, in the map's own notes)
   load(S) { return loading || (loading = (async () => { try { if (!S) return; let r; for (let i = 0; i < 4 && !(r && r.ok); i++) { r = await fetch('./assets/park/shade.bin?v=' + S.v); if (!r.ok) await new Promise(w => setTimeout(w, 500 * (i + 1))); }
     const a = new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); if (a.length !== S.nx * S.nz) throw new Error('shade ' + a.length);

@@ -24,8 +24,9 @@ def tops(P, I, c=0.2):      # the shape looked down on: how high it is, every 20
         if m.any(): s = H[j0:j1, i0:i1]; h = a * A[0, 1] + b * A[1, 1] + k * A[2, 1]; m = m[:s.shape[0], :s.shape[1]]; h = h[:s.shape[0], :s.shape[1]]; s[m] = np.maximum(s[m], h[m])
     return lo[0], lo[2], c, H
 # how trees stand: (how wide for its height, how round its top is: 2 a ball, more is squarer)
-TREES = {'op-tree-1': (6.4, 2.35, 2.2), 'op-tree-2': (4.3, 1.35, 2.2), 'pk-poplar': (10, 1.5, 3.2), 'pk-willow': (5.5, 2.7, 2.2), 'pk-weep': (8, 3.4, 2.4), 'pk-ash': (6.6, 2.6, 2.2), 'pk-birch': (5, 1.4, 2.2), 'pk-gold': (2.2, 1.3, 2.2), 'pk-sage': (3.5, 2.2, 2.2), 'op-shrub-1': (1.0, 0.75, 2.2), 'op-shrub-2': (1.0, 0.75, 2.2), 'op-shrub-3': (1.1, 0.85, 2.2)}
-KINDS = ['op-tree-1', 'op-tree-2', 'pk-poplar', 'pk-willow', 'pk-weep', 'pk-ash', 'pk-birch', 'pk-gold', 'pk-sage']      # (the trees, as the far view numbers them: park.js has the same list)
+TREES = {'op-tree-1': (7, 2.6, 2.2), 'op-tree-2': (5.8, 1.4, 2.2), 'pk-poplar': (10, 1.5, 3.2), 'pk-willow': (5.4, 2.6, 2.2), 'pk-weep': (8, 3.8, 2.4), 'pk-ash': (7, 2.6, 2.2), 'pk-birch': (5.8, 1.4, 2.2), 'pk-gold': (2.2, 1.2, 2.2), 'pk-sage': (3.9, 2.2, 2.2), 'op-shrub-1': (1.0, 0.75, 2.2), 'op-shrub-2': (1.0, 0.75, 2.2), 'op-shrub-3': (1.1, 0.85, 2.2)}
+KINDS = ['pk-ash', 'pk-birch', 'pk-poplar', 'pk-willow', 'pk-weep', 'pk-gold', 'pk-sage']      # (the trees, as the far view numbers them: park.js has the same list)
+AS = {'op-tree-1': 'pk-ash', 'op-tree-2': 'pk-birch'}
 def write(path, K):
     """K: ground(x, z) -> heights; homes [(design, x, z, ry, y)]; builds [(id, x, z, ry)]; trees [(id, x, z, size)]; blocks [(polygon rings, height)]"""
     S = sun(); w, d = int(W / CELL), int(D / CELL); xs, zs = X0 + (np.arange(w) + 0.5) * CELL, Z0 + (np.arange(d) + 0.5) * CELL; H = np.empty((d, w), np.float32)

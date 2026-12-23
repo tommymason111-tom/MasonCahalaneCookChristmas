@@ -113,6 +113,9 @@ export function glass() {
   m.customProgramCacheKey = () => 'park-glass-2'; return m;
 }
 
+// (the trees' own material, the lanterns': the same sun and the same long shadows)
+export const sunny = (sh, stride = 3.4) => shade.put(sh, stride);
+
 // ---------------------------------------------------------------- the pictures
 const dress = (t, srgb, mips) => { t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = mips ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter; t.anisotropy = 8; t.userData.keep = true; t.needsUpdate = true; return t; };
 function plainOnes() {      // (one dot a layer: each in its own plain colour)
