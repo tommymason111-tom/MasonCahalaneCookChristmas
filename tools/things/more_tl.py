@@ -194,10 +194,10 @@ def moulding(name, W, H, prof, m, y=0.0, lo=None, at=(0, 0, 0), smooth=30):
             for j in range(4): a, b = i * 4 + j, i * 4 + (j + 1) % 4; F.append((a, b, b + 4, a + 4)); U += [(0, i / n), (1, i / n), (1, (i + 1) / n), (0, (i + 1) / n)]
         return mesh(nm, V, F, m, smooth, U)
     o = make(prof, name); return place(light(o, make([prof[i] for i in lo], name + '_l')) if lo else same(o), at)
-def ridged(name, w, h, m, z0, y, n, out=0.011):
+def ridged(name, w, h, m, z0, y, n, out=0.009):
     """a radiator's pressed front: n upright ridges, as the game gets them"""
     p = w / n; X = [(-w / 2, 0)]
-    for i in range(n): a = -w / 2 + i * p; X += [(a + p * 0.20, 0), (a + p * 0.36, out), (a + p * 0.64, out), (a + p * 0.80, 0)]
+    for i in range(n): a = -w / 2 + i * p; X += [(a + p * 0.13, 0), (a + p * 0.39, out), (a + p * 0.61, out), (a + p * 0.87, 0)]
     X.append((w / 2, 0)); V, F, U = [], [], []
     for x, d in X: V += [(x, y - d, z0), (x, y - d, z0 + h)]
     for i in range(len(X) - 1): a = i * 2; F.append((a, a + 2, a + 3, a + 1)); U += [(0, 0)] * 4
@@ -261,7 +261,7 @@ def mirror_gilt():
 @thing('tl-hall-mat', tex=192, tris=60, cage=0.008, view=(0, 40), ao=0.5, **O)
 def hall_mat():
     W, D = 0.99, 0.605; art = svg('wipe', 1980, 1210, '<rect width="1980" height="1210" fill="#5a4a32"/><rect x="70" y="70" width="1840" height="1070" rx="6" fill="none" stroke="#d8c8a0" stroke-width="16"/><rect x="110" y="110" width="1760" height="990" fill="none" stroke="#3e3220" stroke-width="12"/>'
-        '<g font-family="Archivo Black" font-size="300" fill="#d8c8a0" text-anchor="middle"><text x="990" y="570" textLength="1380">WIPE YOUR</text><text x="990" y="900" textLength="700">FEET</text></g>')
+        '<g font-family="Archivo Black" font-size="236" letter-spacing="16" fill="#d8c8a0" text-anchor="middle"><text x="990" y="560">WIPE YOUR</text><text x="990" y="880">FEET</text></g>')
     m = mat('coir', make=lambda n: (lambda c, a: dict(col=n.mix(c, n.mix(c, '#1c140a', 0.7), n.map(a, 0.55, 0.30)), gloss=0.03, bump=n.bump(a, 0.0022)))(n.img(art)[0], n.noise(0.0035, 4, 0.8)), texel=1.3); rub = plain('rubber', '#1c1a18', 0.25)
     unseen(box('pile', (W - 0.03, D - 0.03, 0.013), m, (0, 0, 0.0085), r=0.003, lo=0), DOWN); unseen(box('edge', (W, D, 0.006), rub, (0, 0, 0.003), r=0.002, lo=0), DOWN)
 
