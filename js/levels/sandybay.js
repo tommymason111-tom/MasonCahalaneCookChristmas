@@ -475,6 +475,7 @@ export async function buildSandyBay(scene, sel = {}) {
     note('SANDY BAY SOCIAL: SUMMER BBQS AT JOAN\'S (BRING YOUR OWN CHAIR)', 0.5, 0.22, deckSofa.tx, FL + deckSofa.th + 0.004, deckSofa.tz, [-Math.PI / 2, 0, 0], '#5ec8c8', '#ffffff', 34); await step();
     for (const [x, z] of [[FD.x0 - 0.42, HZ1 + 0.36], [FD.x1 + 0.45, HZ1 + 0.36]]) instead(k, 'op-baytree', [x, FL, z, x < FDX ? 0.25 : -0.3, { out: true, sway: { by: 0.012, leaves: 0.005, from: 0.85 } }], () => loose('furniture', 'a bay tree in a pot', 10, () => { k.cyl(0.24, 0.2, 0.5, x, FL + 0.25, z, 0x3a3c40, 12); k.cyl(0.02, 0.02, 0.5, x, FL + 0.75, z, 0x5a4030, 5); k.parts.push(part(new THREE.IcosahedronGeometry(0.3, 1), 0x2f5a26, [x, FL + 1.15, z])); k.blockers.push({ x0: x - 0.24, x1: x + 0.24, z0: z - 0.24, z1: z + 0.24, y1: FL + 1.4 });
       bulb(k, x + 0.12, FL + 1.2, z + 0.22, 0xffd890, 0.015, 0.05); bulb(k, x - 0.15, FL + 1.05, z + 0.18, 0xffd890, 0.015, 0.05); }));
+    if (stand(k, 'op-planter', 2.9, FL, HZ1 + 0.32, 0, { out: true, sway: { by: 0.01, leaves: 0.005, from: 0.40 } })) k.blockers.push({ x0: 2.36, x1: 3.44, z0: HZ1, z1: HZ1 + 0.62, y1: FL + 0.5 });      // (a trough of winter flowers under the window)
     reindeer(k, DSTEP.x0 - 0.15, DSTEP.z1 + 1.15, 0.6, 0.8, 0, true);      // (by the decking stairs, on the lawn: clear of the corner sofa)
   }
 
@@ -635,7 +636,7 @@ export async function buildSandyBay(scene, sel = {}) {
       const L2 = Math.hypot(z1 - land - zb, FL - yb); if (!H) k.box(0.05, 0.04, L2, x, (FL + yb) / 2 + 1.0, (z1 - land + zb) / 2, 0x1a1b1d, { rot: [-Math.atan2(FL - yb, z1 - land - zb), 0, 0] });
       k.blockers.push({ x0: x - 0.04, x1: x + 0.04, z0: BSTEP.z0, z1: z1 - 0.1, y1: FL + 1.0, hard: true }); }
     // the hose reel and the tap, on the wall to the right of the steps
-    { const hx = x0 - 0.45, hz = HZ0 - 0.015; instead(k, 'op-hose', [hx, 0, HZ0 - 0.004, Math.PI, { out: true }], () => { k.box(0.06, 0.06, 0.04, hx + 0.2, 0.62, hz - 0.02, 0x8a8e92); k.cyl(0.02, 0.02, 0.06, hx + 0.2, 0.58, hz - 0.05, 0xb08a3a, 8); k.box(0.06, 0.012, 0.012, hx + 0.2, 0.66, hz - 0.06, 0x1a1a1a);
+    { const hx = x0 - (has('op-hose') ? 1.2 : 0.45), hz = HZ0 - 0.015; instead(k, 'op-hose', [hx, 0, HZ0 - 0.004, Math.PI, { out: true }], () => { k.box(0.06, 0.06, 0.04, hx + 0.2, 0.62, hz - 0.02, 0x8a8e92); k.cyl(0.02, 0.02, 0.06, hx + 0.2, 0.58, hz - 0.05, 0xb08a3a, 8); k.box(0.06, 0.012, 0.012, hx + 0.2, 0.66, hz - 0.06, 0x1a1a1a);
       k.box(0.05, 0.3, 0.08, hx, 0.42, hz - 0.04, 0x2a6a2a); k.parts.push(part(new THREE.CylinderGeometry(0.17, 0.17, 0.1, 18).rotateX(Math.PI / 2), 0x2a6a2a, [hx, 0.42, hz - 0.12]));
       k.parts.push(part(new THREE.TorusGeometry(0.14, 0.022, 6, 22).rotateX(0), 0x3a8a3a, [hx, 0.42, hz - 0.12])); k.parts.push(part(new THREE.TorusGeometry(0.11, 0.022, 6, 20), 0x3a8a3a, [hx, 0.42, hz - 0.12]));
       k.box(0.03, 0.03, 0.12, hx + 0.12, 0.3, hz - 0.12, 0x2a6a2a, { rot: [0, 0, 0.6] }); k.blockers.push({ x0: hx - 0.2, x1: hx + 0.25, z0: hz - 0.2, z1: hz, y1: 0.7 }); }); }
