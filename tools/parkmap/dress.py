@@ -60,7 +60,7 @@ def square(drive, turf, homes, keep, road):
 
 SHRUBS = ('op-shrub-1', 'op-shrub-2', 'op-shrub-3')
 class Kit:      # pieces built into the ground's own drawing (K.near) and, plainly, into the far one (K.far)
-    def __init__(k, at, lay): k.at = at; k.lay = lay; k.far = []; k.shadow = []
+    def __init__(k, at, lay, ground=None): k.at = at; k.lay = lay; k.far = []; k.shadow = []; k.y = ground or (lambda x, z: 0.0)
     def plain(k, x, z, ry, w, d, y0, y1, name, tint, top, tt): k.box(x, z, ry, w, d, y0, y1, name, tint, top, tt)
     def box(k, x, z, ry, w, d, y0, y1, name, tint=1.0, top=None, toptint=None, foot=0.72, taper=0.0, far=False, thin=False):
         c, s = math.cos(ry), math.sin(ry); M = k.at(x, z); ln, m = k.lay(name); tn, tm = k.lay(top or name); P = lambda a, b: (x + a * c + b * s, z - a * s + b * c); w2, d2 = w / 2, d / 2; t = taper; tt = toptint or tint * 1.08
@@ -89,28 +89,28 @@ class Kit:      # pieces built into the ground's own drawing (K.near) and, plain
         for a, b in zip(R, R[1:]):
             for i in range(n): M.tri(a[i], b[i], a[i + 1]); M.tri(a[i + 1], b[i], b[i + 1])
         k.disc(x, z, r * 0.8, h - 0.05, 'mud', 0.7, n)
-    def hedge(k, a, b, h, d, r, tint=1.0, name='hedge', step=1.1):      # (clipped, but it's a hedge: it bulges)
+    def hedge(k, a, b, h, d, r, tint=1.0, name='hedge', step=1.1, rough=1.0):      # (clipped, but it's a hedge: it bulges)
         a, b = np.array(a, float), np.array(b, float); L = np.linalg.norm(b - a)
         if L < 0.3: return
         u = (b - a) / L; w = np.array([-u[1], u[0]]); n = max(1, round(L / step)); M = k.at(*((a + b) / 2)); ln, m = k.lay(name); S = []
         for i in range(n + 1):
-            p = a + u * L * i / n; e = 0.86 if i in (0, n) else 1; D = d * e * r.uniform(0.92, 1.08); H = h * r.uniform(0.96, 1.05) * (0.96 if i in (0, n) else 1); o = r.uniform(-0.03, 0.03)
+            p = a + u * L * i / n; e = 0.86 if i in (0, n) else 1; D = d * e * (1 + r.uniform(-0.08, 0.08) * rough); H = h * (1 + r.uniform(-0.04, 0.05) * rough) * (0.96 if i in (0, n) else 1); o = r.uniform(-0.03, 0.03)
             S.append((p, [(-D * 0.46 + o, 0.0, 0.42), (-D * 0.52 + o, H * 0.5, 0.92), (-D * 0.40 + o, H * 0.93, 1.12), (0 + o, H, 1.2), (D * 0.40 + o, H * 0.93, 1.12), (D * 0.52 + o, H * 0.5, 0.92), (D * 0.46 + o, 0.0, 0.42)]))
         NN = [(-1, -0.05), (-0.98, 0.2), (-0.6, 0.8), (0, 1), (0.6, 0.8), (0.98, 0.2), (1, -0.05)]; V = []
         for i, (p, q) in enumerate(S):
             v = 0; row = []
             for j, (o, y, c) in enumerate(q):
                 if j: v += math.hypot(o - q[j - 1][0], y - q[j - 1][1])
-                g = p + w * o; row.append(M.vert(g[0], y, g[1], w[0] * NN[j][0], NN[j][1], w[1] * NN[j][0], L * i / n, v, ln, tint * c * r.uniform(0.94, 1.06)))
+                g = p + w * o; row.append(M.vert(g[0], y + float(k.y(g[0], g[1])), g[1], w[0] * NN[j][0], NN[j][1], w[1] * NN[j][0], L * i / n, v, ln, tint * c * r.uniform(0.94, 1.06)))
             V.append(row)
         def face(A, B, C):
             pa, pb, pc = (np.array(M.v[q][:3], float) * (0.01, 0.002, 0.01) for q in (A, B, C)); nn = sum(np.array(M.v[q][3:6], float) for q in (A, B, C)); M.tri(A, B, C) if np.cross(pb - pa, pc - pa) @ nn >= 0 else M.tri(A, C, B)
         for r0, r1 in zip(V, V[1:]):
             for j in range(6): face(r0[j], r1[j], r1[j + 1]); face(r0[j], r1[j + 1], r0[j + 1])
         for (p, q), row, sg in ((S[0], V[0], -1), (S[-1], V[-1], 1)):      # (its ends)
-            c = M.vert(p[0] + u[0] * sg * d * 0.12, h * 0.5, p[1] + u[1] * sg * d * 0.12, u[0] * sg, 0.1, u[1] * sg, 0.3, h * 0.5, ln, tint); E = [M.vert(p[0] + w[0] * o, y, p[1] + w[1] * o, u[0] * sg, 0.15, u[1] * sg, 0.3 + o, y, ln, tint * c_) for o, y, c_ in q]
+            gy = float(k.y(p[0], p[1])); c = M.vert(p[0] + u[0] * sg * d * 0.12, gy + h * 0.5, p[1] + u[1] * sg * d * 0.12, u[0] * sg, 0.1, u[1] * sg, 0.3, h * 0.5, ln, tint); E = [M.vert(p[0] + w[0] * o, y + gy, p[1] + w[1] * o, u[0] * sg, 0.15, u[1] * sg, 0.3 + o, y, ln, tint * c_) for o, y, c_ in q]
             for j in range(6): face(c, E[j], E[j + 1])
-        mid = (a + b) / 2; k.far.append((mid[0], mid[1], math.atan2(-u[1], u[0]), L, d, 0, h, name, tint * 0.9, name, tint * 1.15))
+        mid = (a + b) / 2; gm = float(k.y(mid[0], mid[1])); k.far.append((mid[0], mid[1], math.atan2(-u[1], u[0]), L, d, min(0, gm), gm + h, name, tint * 0.9, name, tint * 1.15))
     def fence(k, a, b, kind, r):
         a, b = np.array(a, float), np.array(b, float); L = np.linalg.norm(b - a)
         if L < 0.6: return

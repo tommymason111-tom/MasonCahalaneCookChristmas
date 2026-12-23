@@ -1,5 +1,5 @@
 # SANDY BAY'S ROADS FOR THE CARS' SAT NAVS: the middle line of every road, as a network (junctions, and the bends between them), and each road's name.
-#   python roads.py m.json bbox.html ../../js/levels/parkroads.js [check.png]      (after make.py: the names are off the signs in js/levels/parkmap.js)
+#   python roads.py m.json bbox.html ../../js/levels/parkroads.js [check.png]      (before make.py, which puts the roads' signs up by it; the names are in names.py)
 # Taken from the same plan as the park itself (lay.py), so a line's always down the middle of the road you're on. (js/xmas/satnav.js reads it.)
 import sys, os, re, math, json
 import numpy as np
@@ -86,7 +86,7 @@ for _ in range(3):
                 for i, k in u: E[i][2][0 if k == 0 else -1] = tuple(m)
 for e in E: e[2] = list(LineString(e[2]).simplify(0.4).coords)
 # ---- names: the plan's own words, given to the road they're written on, then carried straight on through junctions
-NAMES = json.loads(re.search(r'"?signs"?:(\[\[.*?\]\])', open(os.path.join(os.path.dirname(sys.argv[3]), 'parkmap.js')).read()).group(1))
+from names import NAMES
 lines = [LineString(e[2]) for e in E]; name = {}; votes = defaultdict(lambda: defaultdict(float))
 def heading(i, node, away=True):
     P = E[i][2] if E[i][0] == node else E[i][2][::-1]; s = LineString(P); q = np.array(s.interpolate(min(14, s.length)).coords[0]) - np.array(s.interpolate(min(2, s.length * 0.2)).coords[0]); return q / (np.linalg.norm(q) + 1e-9)

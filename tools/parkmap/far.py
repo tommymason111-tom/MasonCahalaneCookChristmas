@@ -6,7 +6,7 @@ import numpy as np
 import mapbox_earcut as earcut
 from shapely.geometry import Polygon, LineString, Point, box
 from shapely.ops import unary_union
-from shapely import STRtree, prepare, affinity
+from shapely import STRtree, prepare, affinity, make_valid
 from lay import polys
 
 class Far:
@@ -19,11 +19,11 @@ class Far:
         (p, q, r), n, l, c = P; f = np.cross(np.subtract(q, p), np.subtract(r, p)) @ np.array(n); c = c if isinstance(c, (list, tuple)) else (c, c, c); V = [s.vert(*a, n, l, k) for a, k in zip((p, q, r), c)]
         if len(set(V)) == 3: s.i += V if f >= 0 else [V[0], V[2], V[1]]
     def quad(s, P, n, l, c): c = c if isinstance(c, (list, tuple)) else (c,) * 4; s.tri((P[0], P[1], P[2]), n, l, c[:3]); s.tri((P[0], P[2], P[3]), n, l, (c[0], c[2], c[3]))
-    def flat(s, g, name, tint, y, height=None):
+    def flat(s, g, name, tint, y, height=None, face=None):
         l = s.lay(name)[0]
-        for p in polys(g):
-            if p.area < 0.6: continue
-            rings = [np.array(r.coords)[:-1] for r in (p.exterior, *p.interiors)]; V = np.concatenate(rings).astype(np.float64); T = earcut.triangulate_float64(V, np.cumsum([len(r) for r in rings]).astype(np.uint32)); h = height(V[:, 0], V[:, 1]) + y if height else np.full(len(V), y); J = [s.vert(V[k, 0], h[k], V[k, 1], (0, 1, 0), l, tint) for k in range(len(V))]
+        for p in (g if isinstance(g, list) else polys(g)):
+            if p.area < (0.05 if face else 0.6): continue
+            rings = [np.array(r.coords)[:-1] for r in (p.exterior, *p.interiors)]; V = np.concatenate(rings).astype(np.float64); T = earcut.triangulate_float64(V, np.cumsum([len(r) for r in rings]).astype(np.uint32)); h = height(V[:, 0], V[:, 1]) + y if height else np.full(len(V), y); N = face(V[:, 0], V[:, 1]) if face else None; J = [s.vert(V[k, 0], h[k], V[k, 1], N[k] if face else (0, 1, 0), l, tint) for k in range(len(V))]
             for a, b, d in T.reshape(-1, 3):
                 f = (V[b] - V[a])[0] * (V[d] - V[a])[1] - (V[b] - V[a])[1] * (V[d] - V[a])[0]
                 if len({J[a], J[b], J[d]}) == 3: s.i += [J[a], J[d], J[b]] if f > 0 else [J[a], J[b], J[d]]
@@ -49,7 +49,7 @@ def townhouse(F, x, z, ry, r, row):      # two storeys, seen from a way off: bri
 
 LAYERS = [('drive', 'paving', 1.0, -0.03, 0.25), ('cars', 'tarmac', 1.08, -0.02, 0.25), ('wallpath', 'slabs', 1.0, -0.02, 0.2), ('road', 'tarmac', 1.0, 0.0, 0.18)]
 GREEN = [('rough', 'lawn', 0.93), ('meadow', 'rough', 1.0), ('track', 'mud', 1.05), ('future', 'rough', 0.9), ('reeds', 'rough', 0.78), ('lawn', 'lawn', 1.0), ('poolside', 'lawn', 1.0), ('base', 'slabs', 0.86)]
-def write(path, LF, lay, cells, CELL, page, wallF, WT, WH, fall, built, homes, trees, cars, feet, ALLF, sea, extra):
+def write(path, LF, lay, cells, CELL, page, wallF, WT, WH, fall, built, homes, trees, cars, feet, ALLF, sea, extra, land):
     F = Far(lay); r = random.Random(11); idx = {}; soft = unary_union([LF[k] for k in ('lawn', 'gravel', 'slab', 'bed', 'path') if k in LF]); G = {k: LF[k] for k in LF}; G['lawn'] = soft
     lift = {'rough': -0.06, 'meadow': -0.05, 'track': -0.05, 'future': -0.05, 'reeds': -0.05, 'lawn': -0.045, 'poolside': -0.04, 'base': 0.03}; water = LF['water'].simplify(0.3)
     base = unary_union([LF[k] for k in LF if k not in ('water', 'sand')]).buffer(0.02).difference(water.buffer(-0.02)); S = {'rough': base.simplify(0.4)}
@@ -58,13 +58,16 @@ def write(path, LF, lay, cells, CELL, page, wallF, WT, WH, fall, built, homes, t
     sand = LF['sand'].simplify(0.3); wl = wallF.simplify(0.4); wb = wallF.buffer(0.25, cap_style='flat')
     byc = {}
     for q in built: x, z = (q[1], q[2]) if q[0] == 'roof' else (q[0], q[1]); byc.setdefault((math.floor(x / CELL + 0.5), math.floor(z / CELL + 0.5)), []).append(q)
+    S = {k: make_valid(g).buffer(0) for k, g in S.items()}; over = unary_union([S[k] for k, *_ in GREEN[1:] + LAYERS])
     def piece(area):
-        for k, n, t in GREEN:
-            g = S[k].intersection(area)
-            if not g.is_empty: F.flat(g, n, t, lift[k])
-        for k, n, t, y, e in LAYERS:
-            g = S[k].intersection(area)
-            if not g.is_empty: F.flat(g, n, t, y)
+        b = area.bounds; B, Z = land.cells(*(4 * math.floor(v / 4) for v in b[:2]), *(4 * math.ceil(v / 4) for v in b[2:]), 4.0)      # (where it goes up or down: land.py)
+        def lay_(g, n, t, y, bottom=False):
+            if g.is_empty: return
+            if Z is None: F.flat(g, n, t, y); return
+            F.flat(g.difference(Z), n, t, y); q = g.intersection(Z); q = q.difference(over) if bottom else q
+            if not q.is_empty: F.flat(land.drape(q, B), n, t, y, land.y, land.n)
+        for k, n, t in GREEN: lay_(S[k].intersection(area), n, t, lift[k], k == 'rough')
+        for k, n, t, y, e in LAYERS: lay_(S[k].intersection(area), n, t, y)
         g = sand.intersection(area)
         if not g.is_empty:
             for a, b in ((0, 6), (6, 18), (18, 40), (40, 90), (90, 260)):
