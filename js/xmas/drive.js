@@ -81,7 +81,7 @@ export class Driving {
   // g: main.js's game. o: { allowed() -> true or why not, hint(text), fade(fn) (the headset's), onChange() }
   constructor(g, o = {}) {
     this.g = g; this.o = o; this.cars = []; this.now = null; this.snd = new Noise(); this.inp = { x: 0, y: 0 }; this.t = 0; this.saidT = 0; this.dead = false; const room = g.room, SC = room.scale || 1;
-    this.roads = (room.roads || []).map(r => ({ x0: r.x0 * SC, x1: r.x1 * SC, z0: r.z0 * SC, z1: r.z1 * SC })); this.ends = (room.ends || []).map(e => ({ ...e, at: e.at * SC, near: e.near * SC, far: e.far * SC }));
+    this.roads = (room.roads || []).map(r => ({ x0: r.x0 * SC, x1: r.x1 * SC, z0: r.z0 * SC, z1: r.z1 * SC, pave: r.pave })); this.ends = (room.ends || []).map(e => ({ ...e, at: e.at * SC, near: e.near * SC, far: e.far * SC }));
     for (const c of room.cars || []) if (things.has(c.id)) { const q = new Car(c.id, { ...c, x: c.x * SC, z: c.z * SC, blocks: c.blocks }, g.scene); if (room.park && room.floorAt) q.floor = (x, z) => room.park.ground(x, z); this.cars.push(q); }
     this.walls = null; this.nav = new SatNav(this);
   }

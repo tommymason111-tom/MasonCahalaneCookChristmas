@@ -53,7 +53,7 @@ class Roads {
 }
 // Nan's old house: the one road there, and her drive on to it
 function streetOf(roads) {
-  const R = [...roads].sort((a, b) => (b.x1 - b.x0) - (a.x1 - a.x0))[0]; if (!R) return null; const D = roads.find(r => r !== R), z = (R.z0 + R.z1) / 2, x = D ? (D.x0 + D.x1) / 2 : 0, r = (v) => +v.toFixed(2);
+  roads = roads.filter(r => !r.pave); const R = [...roads].sort((a, b) => (b.x1 - b.x0) - (a.x1 - a.x0))[0]; if (!R) return null; const D = roads.find(r => r !== R), z = (R.z0 + R.z1) / 2, x = D ? (D.x0 + D.x1) / 2 : 0, r = (v) => +v.toFixed(2);
   return { names: ['Tewkes Road'], nodes: [[r(R.x0), r(z)], [r(x), r(z)], [r(R.x1), r(z)], ...(D ? [[r(x), r(Math.min(D.z0, D.z1) + 1)]] : [])], edges: [[0, 1, 0, R.z1 - R.z0, []], [1, 2, 0, R.z1 - R.z0, []], ...(D ? [[1, 3, -1, 5.2, []]] : [])], homes: [], to: { x, z } };
 }
 

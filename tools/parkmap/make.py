@@ -552,28 +552,42 @@ for a, b, nm, wide, mid_ in RD['edges']:
     P = [tuple(RD['nodes'][a])] + [tuple(mid_[k:k + 2]) for k in range(0, len(mid_), 2)] + [tuple(RD['nodes'][b])]
     for g in (a, b): deg_[g] = deg_.get(g, 0) + 1
     if nm >= 0: by_.setdefault(nm, []).append((a, b, P, wide))
-roadB = L['road'].boundary; inmap = page.buffer(-16)
+roadB = L['road'].boundary; inmap = page.buffer(-16); wayT = dress.Tiles(L['cars'].union(L['drive'].buffer(-0.75)))
 for nm, Es in sorted(by_.items()):
-    n_ = {}
+    n_ = {}; Es = [e for e in Es if e[3] < 20] or Es      # (one that's that wide is a bit of car park)
     for a, b, P, w in Es: n_[a] = n_.get(a, 0) + 1; n_[b] = n_.get(b, 0) + 1
     for a, b, P, w in Es:
         for g, Pg in ((a, P), (b, P[::-1])):
             if n_[g] != 1: continue
-            ln = LineString(Pg); dead = deg_[g] == 1; best = None; lab = RD['names'][nm]; hw = min(1.5, 0.5 + len(lab) * 0.075) / 2
-            for s_ in np.arange(2.0 if dead else w * 0.4, min(ln.length * 0.6, 70), 0.5):
-                p = np.array(ln.interpolate(s_).coords[0]); q = np.array(ln.interpolate(s_ + 0.5).coords[0]); u = (q - p) / (np.linalg.norm(q - p) + 1e-9)
-                if not inmap.contains(Point(p)): continue
-                for sg in (1, -1):      # (sg 1: the left as you turn in to it)
-                    v = np.array([u[1], -u[0]]) * sg; ray = LineString([p, p + v * (w * 0.5 + 6)]).intersection(roadB)
-                    if ray.is_empty: continue
-                    k_ = min((np.array(c) for r in (getattr(ray, 'geoms', [ray])) for c in r.coords), key=lambda c: np.linalg.norm(c - p)); o = np.linalg.norm(k_ - p)
-                    if o > w * 0.5 + 3.2: continue
-                    f = -u + (-v) * 0.45 if not dead else -v; f = f / np.linalg.norm(f); t = np.array([f[1], -f[0]]); c = k_ + v * (0.55 + hw * abs(float(t @ v))); foot = LineString([c - t * (hw + 0.05), c + t * (hw + 0.05)]).buffer(0.12)
-                    if abs(float(G.y(c[0], c[1]))) > 0.03 or not lawnish.contains(foot) or not solidT.far(Point(c), hw + 0.5) or not signT.far(Point(c), hw * 0.9) or roadT.within(foot, 0.0) or any(math.hypot(c[0] - l[0], c[1] - l[1]) < hw + 0.5 for l in low) or any(math.hypot(c[0] - l[1], c[1] - l[2]) < 1.8 for l in signs): continue
-                    cost = s_ + (0 if sg == 1 else 1.5) + abs(o - w / 2) * 0.5
-                    if best is None or cost < best[0]: best = (cost, c, f, hw, s_)
-                if best and s_ > best[0] + 4: break
-            if best: signs.append([lab, round(float(best[1][0]), 2), round(float(best[1][1]), 2), round(math.atan2(best[2][0], best[2][1]), 3)]); posts.append((best[1][0], best[1][1], 0.3))
+            line_, at_, done_ = list(Pg), (b if g == a else a), {(a, b)}      # (and on round into the next bit of it, if this one's too tight for a sign)
+            while len(line_) and LineString(line_).length < 60:
+                nx = next(((a2, b2, P2) for a2, b2, P2, w2 in Es if (a2, b2) not in done_ and at_ in (a2, b2)), None)
+                if nx is None: break
+                a2, b2, P2 = nx; done_.add((a2, b2)); line_ += (P2 if a2 == at_ else P2[::-1])[1:]; at_ = b2 if a2 == at_ else a2
+            ln = LineString(line_); dead = deg_[g] == 1; best = None; lab = RD['names'][nm]; hw = min(1.5, 0.5 + len(lab) * 0.075) / 2
+            s0_ = next((v for v in np.arange(2.0 if dead else w * 0.4, ln.length, 0.5) if inmap.contains(ln.interpolate(v))), None)
+            if s0_ is None: say(lab, 'has an end off the edge of the map', Pg[0]); continue
+            for give in range(3):      # (where there's no lawn by the kerb: further back from it, on a slope, closer in to a hedge or a wall; failing that, at the very edge of some paving)
+                for s_ in np.arange(s0_, max(s0_ + 6, min(ln.length * 0.6, s0_ + 70)) if give else min(ln.length * 0.6, s0_ + 70), 0.5):
+                    if s_ + 0.5 > ln.length: break
+                    p = np.array(ln.interpolate(s_).coords[0]); q = np.array(ln.interpolate(s_ + 0.5).coords[0]); u = (q - p) / (np.linalg.norm(q - p) + 1e-9)
+                    if not inmap.contains(Point(p)): continue
+                    for sg in (1, -1):      # (sg 1: the left as you turn in to it)
+                        v = np.array([u[1], -u[0]]) * sg; ray = LineString([p, p + v * (w * 0.5 + 6 + give * 4)]).intersection(roadB)
+                        if ray.is_empty: continue
+                        k_ = min((np.array(c) for r in (getattr(ray, 'geoms', [ray])) for c in r.coords), key=lambda c: np.linalg.norm(c - p)); o = np.linalg.norm(k_ - p)
+                        if o > w * 0.5 + (3.2, 6.5, 9)[give]: continue
+                        f = -u + (-v) * 0.45 if not dead else -v; f = f / np.linalg.norm(f); t = np.array([f[1], -f[0]])
+                        for back in ((0,), (0, 0.5, 1.1, 1.8), (-0.15, 0, 0.6, 1.2, 1.8, 2.6))[give]:
+                            c = k_ + v * (0.55 + back + hw * abs(float(t @ v))); foot = LineString([c - t * (hw + 0.05), c + t * (hw + 0.05)]).buffer(0.12)
+                            if roadT.within(foot, 0.0) or not solidT.far(Point(c), hw + (0.5, 0.2, 0.05)[give]) or any(math.hypot(c[0] - l[0], c[1] - l[1]) < hw + (0.5, 0.25, 0.1)[give] for l in low) or any(math.hypot(c[0] - l[1], c[1] - l[2]) < 1.8 for l in signs): continue
+                            if give < 2 and (not lawnish.contains(foot) or not signT.far(Point(c), hw * (0.9, 0.3)[give])) or give == 0 and abs(float(G.y(c[0], c[1]))) > 0.03: continue
+                            if give == 2 and (streamT.within(foot, 0.3) or not wayT.far(Point(c), hw * 0.5)): continue
+                            cost = s_ + (0 if sg == 1 else 1.5) + abs(o - w / 2) * 0.5 + back
+                            if best is None or cost < best[0]: best = (cost, c, f, hw, s_)
+                    if best and s_ > best[0] + 4: break
+                if best: break
+            if best: signs.append([lab, round(float(best[1][0]), 2), round(float(best[1][1]), 2), round(math.atan2(best[2][0], best[2][1]), 3)] + ([round(float(G.y(best[1][0], best[1][1])), 2)] if abs(float(G.y(best[1][0], best[1][1]))) > 0.02 else [])); posts.append((best[1][0], best[1][1], 0.3))
             else: say('no room for', lab, Pg[0])
 say(len(things), 'things:', {k: sum(t[0] == k for t in things) for k in sorted({t[0] for t in things})}, len(signs), 'street names')
 # ================================================================ how far from anything solid; how far inside the road

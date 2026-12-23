@@ -49,6 +49,7 @@ export async function buildStreet(C, H) {
   for (let i = 0; i < poles.length - 1; i++) { await step(); wire(poles[i], poles[i + 1], 0.6); wire(poles[i].clone().add(new THREE.Vector3(0.3, -0.05, 0)), poles[i + 1].clone().add(new THREE.Vector3(0.3, -0.05, 0)), 0.65); await step(); }
   wire(poles[2], new THREE.Vector3(-1.5, 3.4, -0.2), 0.45); wire(poles[2], new THREE.Vector3(-11.0, 3.2, 0.0), 0.4); wire(poles[3], new THREE.Vector3(12.5, 3.2, 0.2), 0.4); wire(poles[2], new THREE.Vector3(-4.0, 3.2, FRONT2 + 0.1), 0.6); wire(poles[3], new THREE.Vector3(14.0, 3.2, FRONT2 + 0.1), 0.6);
   await step();
+  for (const [x, z] of [...poles.map(p => [p.x, p.z]), [4.2, ZPAVE2 + 0.4], [-24, ZPAVE + 0.4], [28, ZPAVE + 0.4], [-40, ZPAVE2 + 0.4]]) k.blockers.push({ x0: x - 0.15, x1: x + 0.15, z0: z - 0.15, z1: z + 0.15, y1: 3 }); for (const [x, z] of [[-6.8, ZPAVE + 0.2], [9.0, ZPAVE2 + 0.25]]) k.blockers.push({ x0: x - 0.65, x1: x + 0.65, z0: z - 0.06, z1: z + 0.06, y1: 1.1 });      // (solid: the cars can come up on the pavement)
   lampPost(k, 4.2, ZPAVE2 + 0.4, PI); lampPost(k, -24, ZPAVE + 0.4, 0); lampPost(k, 28, ZPAVE + 0.4, 0); lampPost(k, -40, ZPAVE2 + 0.4, PI);
 
   // ======================================================== THE NEAR NEIGHBOURS (detailed): brick bungalows with rendered front gables
