@@ -45,11 +45,11 @@ const GREY = THREE.ShaderChunk.lights_pars_begin.replace('vec3 irradiance = mix(
 function solid(map, nrm, car = false, dyed = false) {
   const m = new THREE.MeshLambertMaterial({ map, normalMap: nrm, side: THREE.DoubleSide }); m.name = 'things';
   m.onBeforeCompile = (sh) => { if (car) sh.fragmentShader = sh.fragmentShader.replace('#include <lights_pars_begin>', GREY).replace('#include <map_fragment>', '#include <map_fragment>\n  if ( ! gl_FrontFacing ) diffuseColor.rgb = vec3( 0.012 );');      // (the inner side of its bodywork: black, not paint)
-    if (dyed) sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', 'diffuseColor.rgb *= mix( vColor, vec3( 1.0 ), step( 0.5, texture2D( normalMap, vNormalMapUv ).z ) );');      // (one car in many colours: its paint takes the colour, not its glass, lamps, plates and wheels)
+    if (dyed) sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', 'diffuseColor.rgb *= mix( vColor, vec3( 1.0 ), smoothstep( 0.46, 0.7, texture2D( normalMap, vNormalMapUv ).z ) );');      // (one car in many colours: its paint takes the colour, not its glass, lamps, plates and wheels. Its chrome's edges are soft: cut off sharp they were like a saw's from close to)
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + (car ? SKY : ROOM))
     .replace('#include <normal_fragment_maps>', 'vec3 thN = texture2D( normalMap, vNormalMapUv ).xyz, mapN = vec3( thN.xy * 2.0 - 1.0, 0.0 ); mapN.z = sqrt( max( 0.0, 1.0 - dot( mapN.xy, mapN.xy ) ) ); normal = normalize( tbn * mapN );')
     .replace('#include <envmap_fragment>', (car ? SMOOTH : '') + (car ? LIT.replaceAll('normal,', 'thS,') : LIT) + `
-  float thM = step( 0.5, thN.z ), thG = saturate( ( thN.z - 0.55 * thM ) / 0.45 ); vec3 thE = ${car ? 'thSky' : 'thRoom'}( thR, thG ) * thLit;
+  float thM = ${dyed ? 'smoothstep( 0.46, 0.7, thN.z )' : 'step( 0.5, thN.z )'}, thG = saturate( ( thN.z - 0.55 * thM ) / 0.45 ); vec3 thE = ${car ? 'thSky' : 'thRoom'}( thR, thG ) * thLit;
   outgoingLight = mix( outgoingLight * ( 1.0 - 0.3 * thF * thG ) + thE * ( ${car ? '0.055' : '0.045'} + 0.6 * thF * thG ) * thG * thG, diffuseColor.rgb * thE * 1.12 + thE * 0.35 * thF, thM );`); };
   if (car) m.shadowSide = THREE.BackSide;      // (no ripples of its own shadow on its smooth sides)
   m.customProgramCacheKey = () => dyed ? 'thing-dyed' : car ? 'thing-car' : 'thing'; return m;
