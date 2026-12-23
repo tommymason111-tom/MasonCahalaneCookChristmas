@@ -25,6 +25,9 @@ export function hollowed(k, x0, x1, z0, z1, base) {
   for (let i = C.length - 1; i >= 0; i--) { const { min: m, max: M } = C[i]; if (!(cx > m.x && cx < M.x && cz > m.z && cz < M.z && M.y > base && M.y < 0.8)) continue; C.splice(i, 1);
     box(m.x, x0, m.y, M.y, m.z, M.z); box(x1, M.x, m.y, M.y, m.z, M.z); box(x0, x1, m.y, M.y, m.z, z0); box(x0, x1, m.y, M.y, z1, M.z); box(x0, x1, m.y, base, z0, z1); }
 }
+// what's stood in a wardrobe (from the from'th thing stood on, by its name), drawn only while one of its doors is open at all: hanging clothes, edge on, are
+// thinner than a dot of the picture from across the room, and specks of them showed through the shut doors. (And nothing's drawn that can't be seen)
+export function behindDoors(k, from, ids, doors) { for (const s of (k.stood || []).slice(from)) if (ids.test(s.id)) s.doors = doors; return doors; }
 // a dish of one food: n round the edge (r out), a few in the middle and on top. false if it hasn't come
 export function heap(k, id, x, y, z, r, n, top = 3) {
   if (!things.has(id)) return false; const S = k.sc || 1, h = things.size(id)[1], put = (d, a, up, tilt) => stand(k, id, x + Math.cos(a) * d / S, y + up, z + Math.sin(a) * d / S, a * 2.3 + 0.7, { turn: [tilt, 0, tilt * 0.6] });
@@ -68,11 +71,11 @@ function fitTo(g, [w, h, W, H]) { const p = g.attributes.position, f = (v, a, A)
 const PER_PATCH = ['ultra', 'high'].includes(quality.buildTier); let DEPTH = null;
 const blow = (g, s) => { const w = s.sway === true ? {} : s.sway, k = Array.isArray(s.k) ? s.k[1] : s.k || 1, h = things.size(s.id)[1] * k, from = w.from || 0; return windWeights(g, { sway: w.by ?? Math.min(0.08, 0.018 + h * 0.024), flutter: w.leaves ?? 0.007, base: s.y + from, h: Math.max(0.05, h - from) }); };
 export function standAll(room, scene) {
-  const SC = room.scale || 1, P = new Map(), out = [];
-  for (const s of room.stood || []) { const L = things.parts(s.id); if (!L) continue; matrixOf(s, SC); const key = Math.floor(s.x * SC / 12) + ',' + Math.floor(s.z * SC / 12) + (s.out ? ':out' : '');
-    for (const [g, mat0] of L) { const windy = s.sway && !mat0.transparent, mat = windy ? things.swaying(mat0) : mat0, q = g.clone(); if (s.fit) fitTo(q, s.fit); if (s.stretch) q.scale(s.stretch, s.r || 1, s.r || 1); q.applyMatrix4(_m); q.userData = {}; if (windy) blow(q, s); const kk = (windy && !PER_PATCH ? 'all' : key) + ':' + mat.uuid, e = P.get(kk) || P.set(kk, { mat, list: [], out: !!s.out, windy }).get(kk); e.list.push(q); } }
-  for (const { mat, list, out: o, windy } of P.values()) { const g = list.length > 1 ? mergeGeometries(list, false) : list[0]; if (list.length > 1) for (const q of list) q.dispose(); if (!g) { console.warn('stand: could not merge'); continue; }
-    g.computeBoundingBox(); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.name = windy ? 'windy stood' : 'stood'; m.userData.stood = true; if (windy) { m.userData.windy = 'plant'; m.customDepthMaterial = DEPTH || (DEPTH = windDepth('attr', {})); } if (mat.transparent) m.renderOrder = 3; m.receiveShadow = !mat.transparent; m.castShadow = o && !mat.transparent; m.updateMatrixWorld(true); scene.add(m); out.push(m); }
+  const SC = room.scale || 1, P = new Map(), out = [], shut = new Map();
+  for (const s of room.stood || []) { const L = things.parts(s.id); if (!L) continue; matrixOf(s, SC); const key = Math.floor(s.x * SC / 12) + ',' + Math.floor(s.z * SC / 12) + (s.out ? ':out' : '') + (s.doors ? ':in' + (shut.has(s.doors) || shut.set(s.doors, shut.size), shut.get(s.doors)) : '');
+    for (const [g, mat0] of L) { const windy = s.sway && !mat0.transparent, mat = windy ? things.swaying(mat0) : mat0, q = g.clone(); if (s.fit) fitTo(q, s.fit); if (s.stretch) q.scale(s.stretch, s.r || 1, s.r || 1); q.applyMatrix4(_m); q.userData = {}; if (windy) blow(q, s); const kk = (windy && !PER_PATCH ? 'all' : key) + ':' + mat.uuid, e = P.get(kk) || P.set(kk, { mat, list: [], out: !!s.out, windy, doors: s.doors }).get(kk); e.list.push(q); } }
+  for (const { mat, list, out: o, windy, doors } of P.values()) { const g = list.length > 1 ? mergeGeometries(list, false) : list[0]; if (list.length > 1) for (const q of list) q.dispose(); if (!g) { console.warn('stand: could not merge'); continue; }
+    g.computeBoundingBox(); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.name = windy ? 'windy stood' : 'stood'; m.userData.stood = true; if (windy) { m.userData.windy = 'plant'; m.customDepthMaterial = DEPTH || (DEPTH = windDepth('attr', {})); } if (mat.transparent) m.renderOrder = 3; m.receiveShadow = !mat.transparent; m.castShadow = o && !mat.transparent; m.updateMatrixWorld(true); if (doors) { let on = true; m.userData.live = true; Object.defineProperty(m, 'visible', { get: () => on && doors.some(d => Math.abs(d.angle - d.closed) > 0.004), set: (v) => { on = v; } }); } scene.add(m); out.push(m); }
   return out;
 }
 // (where a moving bit goes on the thing it belongs to: across, up and forward of the middle of its bottom)
