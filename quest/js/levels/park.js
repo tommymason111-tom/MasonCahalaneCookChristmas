@@ -26,7 +26,7 @@ const CELL = MAP.cell, HALF = CELL / 2, GR = MAP.gr, NG = Math.round(CELL / GR) 
 const K = (i, j) => (i + 500) * 1000 + j + 500, ALL = new Set(MAP.all.map(k => K(...k.split(',').map(Number))));
 const CARS = [0xf4f4f2, 0xf4f4f2, 0x8e9095, 0x8e9095, 0x6a6e73, 0x55595e, 0x2a2c30, 0x2a2c30, 0x1d2f52, 0x27467c, 0x7a1f22, 0x9a2a26, 0x3f5a48, 0x8fa3ab, 0xc9b99a, 0x5b3a2e];
 // how far off each kind's lighter shape takes over, and how far off it's drawn at all
-const FAR = { 'op-shrub': [26, 95], 'op-grass': [60, 60], 'op-lamp': [36, SEE], 'op-tree': [42, SEE], 'op-bench': [28, 85], 'op-bin': [28, 80], 'pc-car': [30, SEE], 'pc-reindeer': [30, 45] };
+const FAR = { 'op-shrub': [26, 95], 'op-grass': [60, 60], 'op-bollard': [16, 90], 'op-planter': [16, 80], 'op-tree': [42, SEE], 'op-bench': [28, 85], 'op-bin': [28, 80], 'pc-car': [30, SEE], 'pc-reindeer': [30, 45] };
 
 // which of the plants move in the wind, and how much (close to: the ones far off stand still)
 const SWAY = { 'op-shrub': { by: 0.04, leaves: 0.007, from: 0 }, 'op-grass': { by: 0.10, leaves: 0.010, from: 0 }, 'op-tree': { by: 0.10, leaves: 0.012, from: 2 } };

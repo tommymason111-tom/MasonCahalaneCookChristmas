@@ -19,7 +19,7 @@ import { PHONE } from '../quality.js';
 import { careful } from '../xmas/blackbox.js';
 
 // (written by tools/park/pack.py: each layer's name, metres, bump, wander (how much a big stretch of it changes from place to place), its plain colour; how many have bumps; the files' fingerprints)
-/*<pack>*/const TABLE = [["plain", 1, 0, 0, 16777215], ["lawn", 3, 1, 1.0, 6653755], ["rough", 3, 1, 1.2, 8291401], ["sand", 3, 1, 0.5, 13811346], ["mud", 3, 1, 0.7, 6837824], ["gravel", 1.5, 1, 0.4, 7827040], ["tarmac", 2.5, 1, 0.55, 5000272], ["paving", 2.4, 1, 0, 8218462], ["slabs", 2.4, 1, 0, 12760995], ["kerb", 1.83, 1, 0, 12828082], ["paint", 1.5, 1, 0, 15132128], ["hedge", 1.5, 1.2, 0, 3890212], ["water", 4, 1, 0, 7243914], ["timber", 1.8, 1, 0, 8941141], ["lap", 1.8, 1, 0, 15987699], ["render", 1.6, 1, 0, 16185078], ["brick", 1.8, 1, 0, 13553100], ["stone", 1.8, 1, 0, 13092807], ["tiles", 2.4, 1, 0, 14408667], ["pantile", 2.4, 1, 0, 14408667], ["deck", 1.8, 1, 0, 14474460], ["upvc", 1, 1, 0, 16316664], ["roomsA", 1, 0, 0, 12761256], ["roomsB", 1, 0, 0, 14539735], ["dressA", 1, 0, 0, 12958895], ["dressB", 1, 0, 0, 10852740], ["dressC", 1, 0, 0, 9210756]], BUMPY = 22, FILES = {"park.lo.tex": "dd7c3679", "park.lo.web": "d0c7c8a1", "park.hi.tex": "31d7cc48", "park.hi.web": "61bd5691"};/*</pack>*/
+/*<pack>*/const TABLE = [["plain", 1, 0, 0, 16777215], ["lawn", 3, 1, 1.0, 6653755], ["rough", 3, 1, 1.2, 8291401], ["sand", 3, 1, 0.5, 13811346], ["mud", 3, 1, 0.7, 6837824], ["gravel", 1.5, 1, 0.4, 7827040], ["tarmac", 2.5, 1, 0.55, 5526616], ["paving", 2.4, 1, 0.3, 9866885], ["slabs", 2.4, 1, 0, 12760995], ["kerb", 1.83, 1, 0, 12828082], ["paint", 2.5, 1, 0.55, 8288884], ["hedge", 1.5, 1.2, 0, 3890212], ["water", 4, 1, 0, 7243914], ["timber", 1.8, 1, 0, 8941141], ["lap", 1.8, 1, 0, 15987699], ["render", 1.6, 1, 0, 16185078], ["brick", 1.8, 1, 0, 13553100], ["stone", 1.8, 1, 0, 13092807], ["tiles", 2.4, 1, 0, 14408667], ["pantile", 2.4, 1, 0, 14408667], ["deck", 1.8, 1, 0, 14474460], ["upvc", 1, 1, 0, 16316664], ["roomsA", 1, 0, 0, 12761256], ["roomsB", 1, 0, 0, 14539735], ["dressA", 1, 0, 0, 12958895], ["dressB", 1, 0, 0, 10852740], ["dressC", 1, 0, 0, 9210756]], BUMPY = 22, FILES = {"park.lo.tex": "78c1a262", "park.lo.web": "69c99302", "park.hi.tex": "51f91a10", "park.hi.web": "8eb8d3a9"};/*</pack>*/
 export const LAYERS = Object.fromEntries(TABLE.map((t, index) => [t[0], { index, metres: t[1] }]));
 export const water = new THREE.Vector2();
 export const colour = (hex) => (typeof hex === 'number' ? hex : new THREE.Color(hex).getHex()) + 0;
@@ -65,9 +65,9 @@ const PICTURE = `
   vec3 pkQ0 = dFdx( - vViewPosition ), pkQ1 = dFdy( - vViewPosition ); vec2 pkS0 = dFdx( pkUv ), pkS1 = dFdy( pkUv );
   if ( ! pkGlass ) {
     float w = vWhat.z - 4.0 * pkMany; vec3 c = vTint;
-    // (a big stretch of grass or road: it wanders a little lighter and darker, and its picture's pulled about so the repeats don't line up)
+    // (a big stretch of grass or road: it wanders a little lighter and darker, and its picture's pulled about so the repeats don't line up; not what's painted on the road)
     if ( w > 0.02 ) { vec2 q = vPk.zw; float a = sin( q.x * 0.21 + sin( q.y * 0.17 ) * 2.1 ) * sin( q.y * 0.26 + sin( q.x * 0.13 ) * 1.7 ), b = sin( q.x * 0.93 + q.y * 0.41 + a * 2.2 ) * sin( q.y * 0.81 - q.x * 0.33 );
-      pkUv += vec2( a, b ) * 0.22; c *= 1.0 + ( a * 0.62 + b * 0.38 ) * w * vec3( 0.2, 0.145, 0.13 ); }
+      if ( vWhat.x < ${num(LAYERS.paint.index - 0.5)} || vWhat.x > ${num(LAYERS.paint.index + 0.5)} ) pkUv += vec2( a, b ) * 0.22; c *= 1.0 + ( a * 0.62 + b * 0.38 ) * w * vec3( 0.2, 0.145, 0.13 ); }
     diffuseColor.rgb = c * texture( tC, vec3( pkUv, vWhat.x ) ).rgb;
   } else diffuseColor.rgb = vec3( 1.0 );`;
 const BUMPS = `
@@ -102,7 +102,7 @@ export function material() {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VERT).replace('#include <fog_vertex>', '#include <fog_vertex>\n' + VERT_MAIN);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + FRAG).replace('#include <map_fragment>', PICTURE).replace('#include <normal_fragment_maps>', BUMPS)
       .replace('#include <lights_fragment_begin>', LIGHTS).replace('#include <envmap_fragment>', SHINE); };
-  m.customProgramCacheKey = () => 'park-1'; return m;
+  m.customProgramCacheKey = () => 'park-2'; return m;
 }
 // the glass round a deck: nearly clear, a touch green at its edges, the sky in it at a slant (a shape with position, normal; one drawing for each design, only near you)
 export function glass() {
