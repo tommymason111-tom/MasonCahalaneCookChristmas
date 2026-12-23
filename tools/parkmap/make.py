@@ -491,7 +491,8 @@ for h in H:      # a car on some drives; shrubs along the home's far end and its
         w = min(h['dw'], 3.2); x, z = h['at'](s * (h['L'] / 2 + w / 2 + 0.1), r.uniform(-0.6, 1.8)); fl = r.choice((0, math.pi)); cb = affinity.rotate(affinity.translate(box(-1.05, -2.3, 1.05, 2.3), x, z), -math.degrees(h['ry']), origin=(x, z))
         if takenT.within(cb, 0.0): x, z = h['at'](s * (h['L'] / 2 + w / 2 + 0.1), 2.9); cb = affinity.rotate(affinity.translate(box(-1.05, -2.3, 1.05, 2.3), x, z), -math.degrees(h['ry']), origin=(x, z))
         if takenT.within(cb, 0.0) or not carland.clip(cb).area > 0.995 * cb.area: continue
-        put('car', x, z, h['ry'] + fl, 1.0, r.randrange(1 << 12)); carsolid.append(affinity.rotate(affinity.translate(box(-0.95, -2.15, 0.95, 2.15), x, z), -math.degrees(h['ry']), origin=(x, z)))
+        ct = r.randrange(1 << 12); put('car', x, z, h['ry'] + fl, 1.0, ct & ~15 | 10 if math.hypot(x + 184.61, z - 80.2) < 1 else ct);      # (the one past the pool is dark red, in the photo)
+        carsolid.append(affinity.rotate(affinity.translate(box(-0.95, -2.15, 0.95, 2.15), x, z), -math.degrees(h['ry']), origin=(x, z)))
     e = -s
     for t in (-2.6, -0.2, 2.3):
         if r.random() < 0.7:

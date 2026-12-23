@@ -17,5 +17,5 @@ CARS = [(33.1, -21.2, -1.45, 0x129), (17.3, -20.2, 1.62, 0x116), (17.0, -23.4, 1
 TREES = [('pk-poplar', 65.2, -19.4, 1.69, 120), ('pk-poplar', 64.6, -17.2, 1.5, 80),      # (the big pair at the left end, one mass 7.6 m across; then each one along the row as it was measured from the photo)
          ('pk-poplar', 66.9, -15.2, .5, 80), ('pk-poplar', 64.6, -13.7, .65, 120), ('pk-poplar', 64.2, -10.0, .59, 160), ('pk-poplar', 66.7, -7.9, .92, 60), ('pk-poplar', 63.6, -5.3, .56, 200),
          ('pk-poplar', 63.8, -3.4, 1.31, 120), ('pk-poplar', 64.4, -1.3, 1.12, 60), ('pk-poplar', 63.6, 1.1, .55, 90), ('pk-poplar', 63.9, 4.1, 1.09, 150),
-         ('pk-weep', -3.2, 19.0, 1.36, 170), ('pk-weep', -7.2, 29.5, 1.38, 110), ('pk-weep', -4.5, 40.5, 1.4, 80), ('pk-weep', 36.6, -62.7, 1.56, 60), ('pk-weep', 47.3, -63.0, 1.84, 130),
+         ('pk-weep', -3.2, 19.0, 1.27, 230), ('pk-weep', -7.2, 29.5, 1.31, 214), ('pk-weep', -4.5, 40.5, 1.33, 245), ('pk-weep', 37.2, -62.7, 1.45, 60), ('pk-weep', 46.7, -63.0, 1.77, 130),      # (three golden ones by the clubhouse: a shade over 200 is gold, park_trees.js; and two green ones that make one wide mound behind the pool house)
          ('pk-sage', -25.0, -11.3, 1.9, 255), ('pk-birch', 5.6, -19.2, .8, 60), ('pk-willow', 21.6, 18.0, .5, 60), ('pk-willow', 15.4, -55.9, 1.35, 110)]
