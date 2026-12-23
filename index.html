@@ -195,6 +195,7 @@
   }
 }
   </script>
+  <!-- scripts --><!-- /scripts -->
   <script>
     // no zooming on a phone: iPhones ignore user-scalable=no, so a quick second tap (or a pinch) zoomed the page.
     // A second tap within 350ms has its zoom cancelled, and if it was on a button the button is still pressed.
@@ -228,6 +229,7 @@
       if (!j || !j.v || j.v === window.GAME_BUILD) return; const k = 'xm_reload_' + j.v; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1');
       const u = new URL(location.href); u.searchParams.set('v', j.v); location.replace(u.toString()); }).catch(() => {}); } catch (e) {} })();
     // the scripts kept on the device for good, so opening it again is quick (sw.js: online only, not for the tests)
+    try { performance.setResourceTimingBufferSize(1500); } catch (e) {}      // (every file this visit fetched is remembered, so sw.js can be asked to keep them: js/line.js)
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || /[?&]sw=1/.test(location.search))) window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
   </script>
   <style>

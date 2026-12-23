@@ -20,6 +20,7 @@ import { bothEyesAtOnce } from '../stereo.js';
 import { Walls } from '../occlude.js';
 import * as quality from '../quality.js';
 import { buildSandyBay } from '../levels/sandybay.js';
+import { startPark } from '../levels/park.js';
 import { buildTewkesRoad } from '../levels/tewkes.js';
 import { FAMILY, FAMILY_IDS, TEAMS, HIT_BY } from './family.js';
 import { addChristmasFood, XMAS_SPREAD, SWEETS } from './xfood.js';
@@ -54,6 +55,7 @@ import { Solid } from './solid.js';      // (is there anything in the way of you
 import { Reach } from './reach.js';      // (the headset: what each hand's pointing at or touching, lit up; doors by their handles)
 import { HouseUi } from './vrhouse.js';      // (the headset's cards inside a house: paused, the board at the end, over Nan's head, on your wrist)
 import { Waiting, standAt } from './vrwait.js';      // (the headset: Nan's hallway round you while a house is got ready)
+import * as line from '../line.js';      // (what's fetched first, and what waits)
 import * as piccache from '../piccache.js';      // (FASTER LOADING: the slow-to-paint pictures (floors, the family photos) kept on the device)
 
 addChristmasFood();
@@ -68,8 +70,12 @@ const PREFETCH = setTimeout(() => { for (const id of FAMILY_IDS) fetchModel(FAMI
 // something else and it's called off and the right one's begun (chosen(), at the foot of this file). Phones and computers wait
 // for LET'S GO as they always have
 const AHEAD = /OculusBrowser|Quest/i.test(navigator.userAgent) && !!window.xmasSel;
+// (a phone or a computer: the house you'll most likely want, or the one you've just picked, put on the device while you choose. Nothing's unpacked or held
+// in the page till LET'S GO, so it's no more memory than before)
+const soon = () => { if (!document.getElementById('menu').hidden) line.keepSoon(piccache.doorFiles(window.xmasSel.place, quality.PHONE)).catch(() => {}); };
+if (!AHEAD && window.xmasSel) { setTimeout(soon, 600); addEventListener('xm-pick', soon); }
 const PICK = await (AHEAD ? Promise.race([window.xmasMenu, new Promise(r => setTimeout(() => r({ ...window.xmasSel }), 60))]) : window.xmasMenu);      // { me, place, mode }
-clearTimeout(PREFETCH);
+clearTimeout(PREFETCH); if (!AHEAD) { removeEventListener('xm-pick', soon); line.hurry(true); }      // (they've pressed LET'S GO: the full-size pictures wait till everybody's in)
 const allowed = (p) => (p.me === 'joan' && p.mode === 'hangry' ? (p.test ? { ...p, me: 'tommy' } : { ...p, mode: 'roam' }) : p);      // (Nan can't feed herself. Well, she can. That's the problem. In the test room she's one of the people you're testing: you're Tommy)
 blackbox.begin([PICK.me, PICK.place, PICK.mode].join(' '));
 // LOADING TIMES: each step's start is marked (performance.mark 'xm:<step>'), so XM.loadTimes() says where the time went
@@ -80,6 +86,14 @@ PM('menu-done');
 const otherHouse = (place) => (place === 'tewkes' ? 'js/levels/sandybay_tex.js' : 'js/levels/tewkes_tex.js');
 const PHOTOS = quality.PHONE ? 'phone' : quality.quality.buildTier;      // (which of the ready-made family photos: as in portraits.js)
 const PICS = piccache.preload({ skip: [otherHouse(PICK.place)], tier: PHOTOS }); things.start(PICK.place); surfaces.start(PICK.place);
+// (everything else it takes to be stood in the house with everybody there, asked for now: line.js puts it in order. So it comes down while you're choosing,
+// not a bit at a time as each piece of building gets to it)
+const comeIn = (p) => FAMILY_IDS.filter(id => id !== p.me).sort((a, b) => inOrder(a, p.mode) - inOrder(b, p.mode)), inOrder = (id, mode) => (mode === 'hangry' && id === 'joan' ? -10 : 0) + (id === 'lisa' ? -5 : 0) + (id === 'joan' ? -4 : 0);      // (who comes in first)
+const askAhead = (p) => { try { if (p.place === 'sandybay') startPark(); piccache.fetchReady(comeIn(p), p.place, quality.PHONE).catch(() => {}); } catch (e) { console.warn('ahead', e); } };
+askAhead(PICK);
+// (they're in, with everybody there: now the full-size pictures, then what this visit fetched kept for the next one, then what the other house needs at its
+//  door, put away on the device in case. Not on a phone: it may be out and about)
+const allDown = () => { line.hurry(false); line.keepAll().catch(() => {}); if (!quality.PHONE) line.keepAhead(piccache.doorFiles(APP.pick.place === 'tewkes' ? 'sandybay' : 'tewkes', false)); };
 const lp = (p) => window.__lp && window.__lp(p);
 const breathe = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 0))));      // (let the loading screen draw before the next long step)
 window.__ls && window.__ls('family');
@@ -164,7 +178,7 @@ const loopOn = () => { looping = true; renderer.setAnimationLoop((t, f) => { if 
 // built behind the headset's hallway). Gives back what the page needs to run it, and to clear it away (dispose)
 async function buildWorld(SEL, W) { try { return await makeWorld(SEL, W); } catch (e) { if (W.tidy) await W.tidy(); throw e; } }      // (called off, or gone wrong: as much of it as there is put away)
 async function makeWorld(SEL, W) {
-const ME = SEL.me, first = W.first; W.tidy = dispose;
+const ME = SEL.me, first = W.first; W.tidy = dispose; askAhead(SEL);
 // (W.early: nobody's pressed LET'S GO yet, so there's no loading screen up to keep moving, only the menu: small slices)
 // (hid: it's going on behind the headset's hallway, as every house but the first is, and the first too if they went in from the title)
 const hid = () => !first || waiting();
@@ -177,7 +191,7 @@ await Promise.all([first && !W.again ? PICS : piccache.preload({ skip: [otherHou
 PM('level');
 const BUILD = { sandybay: buildSandyBay, tewkes: buildTewkesRoad };
 const room = await (BUILD[SEL.place] || buildSandyBay)(scene, SEL);      // (the level knows the mode: Sandy Bay lays out a longer garden for Fling)
-room.placeId = SEL.place; try { dressHouse(room, SEL.place); standAll(room, scene); } catch (e) { console.warn('things', e); }
+room.placeId = SEL.place; try { await dressHouse(room, SEL.place); await standAll(room, scene); } catch (e) { console.warn('things', e); }
 for (const e of room.loose || []) if (e && e.mesh) e.mesh.traverse(o => { o.userData.live = true; });      // (things you can pick up keep their own pictures: not put in the sign atlas, which would leave them on the wall)
 lp(58); await breath();      // (the loading screen gets a frame between the big steps)
 PM('atlas'); await atlasSigns(scene); mergeMaterialGroups(scene); await step();
@@ -239,9 +253,7 @@ lp(66); await breath();      // (the house is built)
 // GET IN SOONER: you're let into the house as soon as it's built and you're in it. The family come in once you're there, one
 // at a time (whoever the game needs first: Nan in Feed Nan, Lisa (and Teddy) next), each skinned a little each frame and
 // stood somewhere you're not looking: bringIn() below, after the loading screen
-const CAST_IDS = FAMILY_IDS.filter(id => id !== ME);
-const ORDER = CAST_IDS.slice().sort((x, y) => rank(x) - rank(y));
-function rank(id) { return (SEL.mode === 'hangry' && id === 'joan' ? -10 : 0) + (id === 'lisa' ? -5 : 0) + (id === 'joan' ? -4 : 0); }
+const ORDER = comeIn({ me: ME, mode: SEL.mode });
 const pending = new Set(ORDER);      // (not here yet)
 // everyone casts a shadow in the sun at both houses (Tewkes already did; Sandy Bay too now, on HIGH / ULTRA: the Quest keeps
 // its budget there). Where it's on in the Quest, quality.js only lets those near you cast one
@@ -761,7 +773,7 @@ async function ready() {
     if (SEL.test && APP.ui && APP.ui.made && APP.ui.W) try { const { TestRoom } = await import('./testroom.js'); if (!W.dead) await TestRoom.make(APP.ui, game); } catch (e) { console.warn('test room', e); }      // (its board: in with the rest, so it's drawn ahead too)
     await quality.readyShadows(step);
     await drawAside((fn) => into(aside, fn), () => 10, restChip); handsSeen((fn) => into(aside, fn)); PM('sent'); if (W.at) W.at(0.96);
-    if (SEL.mode === 'hangry') openAhead(); readyAside(); await rehearse(aside); if (SEL.mode !== 'hangry') openAhead(); APP.rehearsed = true; PM('rehearsed'); } catch (e) { console.warn('ready', e); } finally { aside.dispose(); if (!renderer.xr.isPresenting) game.vr = null; }
+    if (SEL.mode === 'hangry') openAhead(); readyAside(); await rehearse(aside); if (SEL.mode !== 'hangry') openAhead(); APP.rehearsed = true; PM('rehearsed'); } catch (e) { console.warn('ready', e); } finally { aside.dispose(); allDown(); if (!renderer.xr.isPresenting) game.vr = null; }
 }
 // (the headset's cards: in the house before its shaders are built, so theirs are too)
 if (await Promise.race([APP.canVR(), sleep(1500)])) cardsNow();      // (painted a card at a time, behind the menus)
@@ -998,7 +1010,7 @@ const bringing = (async () => {
   PM('details');
   detKnown = new Set(scene.children);
   try { details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); }      // (then built a few milliseconds a frame: details.update)
-  PM('all-in'); XM.allIn = true; wakeDream(); blackbox.step('playing');
+  PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); wakeDream(); blackbox.step('playing');
   // (still on the menu, on a headset: the little details are got on with too, so there's none of that left to do once you're in)
   // (and on a headset's ready screen)
   await getOn(() => (W.early || APP.xr) && !player.flatMode && !waiting(), 6);
@@ -1086,7 +1098,7 @@ async function switchTo(pick = {}, { fresh = false } = {}) {
   if (APP.busy) return false; APP.busy = true;
   const to = allowed({ ...APP.pick, ...pick }), t0 = performance.now(), T = { ...to }, lap = (k) => { const t = performance.now(); T[k] = Math.round(t - lap.t); lap.t = t; }; lap.t = t0;
   try {
-    blackbox.begin([to.me, to.place, to.mode].join(' ')); PM('switch');
+    blackbox.begin([to.me, to.place, to.mode].join(' ')); PM('switch'); line.hurry(true);
     const page = !renderer.xr.isPresenting && !waiting(), hall = page ? PAGE : hallNow(); if (!hall.on) hall.show(sayWait(to)); else hall.wait(sayWait(to)); setPace(page ? null : calm, SLICE); await nextFrame(); await nextFrame();      // (it's on screen before anything's touched)
     const old = APP.world; APP.world = null; if (old) await old.dispose(); lap('out');
     if (!fresh) T.cleared = await clearHouse(APP.wait); if (page) { window.__ls('house'); await sleep(0); } lap('clear');
@@ -1210,7 +1222,7 @@ async function hallReady() { for (let i = 0; i < 40 && !APP.xr; i++) await sleep
 async function chosen() {
   const same = (a, b) => a.me === b.me && a.place === b.place && a.mode === b.mode, frame = nextFrame, bit = () => (waiting() ? SLICE() : 8);      // (with the hallway up round somebody, less at a time)
   let went = null, stir = () => {}, failed = 0; const hear = () => stir(), news = () => new Promise(r => { stir = r; }), want = () => went || allowed({ ...window.xmasSel });
-  window.xmasMenu.then(p => { went = allowed(p); PM('go'); blackbox.begin([went.me, went.place, went.mode].join(' ')); stir(); }); addEventListener('xm-pick', hear); await sleep(0);
+  window.xmasMenu.then(p => { went = allowed(p); PM('go'); line.hurry(true); blackbox.begin([went.me, went.place, went.mode].join(' ')); stir(); }); addEventListener('xm-pick', hear); await sleep(0);
   if (!went && !APP.hallUp) await Promise.race([hallReady(), sleep(1500), news()]);      // (the hallway first: PLAY IN VR is there sooner, and the house has all the time you spend choosing)
   try { for (let again = false; ; again = true) {
     const pick = APP.pick = want(), W = { first: true, early: !went, again }; let world = null, wrong = null;

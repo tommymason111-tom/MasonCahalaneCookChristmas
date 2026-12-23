@@ -10,6 +10,7 @@
 //   glassMesh(d, room)               the see-through glass round its deck, or null: put the same way
 import * as THREE from 'three';
 import { LAYERS, material, glass, colour } from './park_mat.js';
+import { fetch } from '../line.js';      // (each in its turn)
 
 /*<homes>*/const FILE = "c8997b30", LIST = [
   {"id":"blue1","key":"blue","size":[17.1,7.93],"solids":[{"x0":-8.55,"x1":8.55,"z0":-3.965,"z1":3.965,"y0":0.0,"y1":3.07},{"x0":-0.35,"x1":-0.25,"z0":3.965,"z1":6.015,"y0":0.0,"y1":1.6},{"x0":1.25,"x1":1.35,"z0":3.965,"z1":6.015,"y0":0.0,"y1":1.6},{"x0":-0.35,"x1":1.35,"z0":3.965,"z1":5.215,"y0":0.0,"y1":0.65,"floor":true},{"x0":-0.35,"x1":1.35,"z0":5.215,"z1":6.055,"y0":0.0,"y1":0.65,"steps":"+z"},{"x0":0.35,"x1":1.65,"z0":-5.765,"z1":-3.965,"y0":0.0,"y1":1.6},{"x0":-3.35,"x1":-1.85,"z0":-4.785,"z1":-4.005,"y0":0.0,"y1":1.2}],"path":{"x":0.5,"z":6.105},"door":{"x":0.5,"y":0.65,"z":3.965},"plate":{"x":1.43,"y":2.0,"z":3.985},"reach":{"x0":-9.024,"x1":9.024,"z0":-5.827,"z1":6.127,"y1":4.747},"triangles":{"near":4995,"mid":719,"far":127}},
