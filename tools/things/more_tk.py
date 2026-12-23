@@ -192,7 +192,7 @@ def pudding():
     P = mat('pud', make=pud); b = ball('pud', 0.08, P, (0, 0, 0.066), (1, 1, 0.80), sub=5, lo=2); puff(b, lambda p, n: noise(p, 0.02, 2) * 0.0016); low(b, shade(lathe('pudl', [(0.050, 0.010), (0.074, 0.036), (0.0805, 0.066), (0.069, 0.100), (0.040, 0.122), (0, 0.130)], P, 18, None), 180))
     ICE = mat('ice', make=lambda n: dict(col=n.ramp(n.noise(0.02, 2), [(0.3, '#f3ece0'), (0.7, '#fffdf8')]), gloss=0.7))
     def ice(U, V):
-        a = U * TAU; run = 0.62 + 0.20 * np.sin(a * 3 + 0.6) + 0.13 * np.sin(a * 7 + 2) + 0.08 * np.sin(a * 4 + 1); t = V * run * 1.32; r = 0.0815 + 0.0035 * (1 - V ** 6) + 0.002 * (V > 0.75) * np.sin((V - 0.75) * 4 * math.pi); return np.sin(a) * np.sin(t) * r, -np.cos(a) * np.sin(t) * r, 0.066 + np.cos(t) * r * 0.80
+        a = -U * TAU; run = 0.62 + 0.20 * np.sin(a * 3 + 0.6) + 0.13 * np.sin(a * 7 + 2) + 0.08 * np.sin(a * 4 + 1); t = V * run * 1.32; r = 0.0815 + 0.0035 * (1 - V ** 6) + 0.002 * (V > 0.75) * np.sin((V - 0.75) * 4 * math.pi); return np.sin(a) * np.sin(t) * r, -np.cos(a) * np.sin(t) * r, 0.066 + np.cos(t) * r * 0.80
     grid('ice', ice, 120, 24, ICE, lo=(24, 4), wrap=True); q = LOW['ice']; setpts(q, (pts(q) - (0, 0, 0.066)) * 1.025 + (0, 0, 0.066))
     LF = mat('holly', make=lambda n: dict(col=n.ramp(n.noise(0.006, 3), [(0.3, '#124a1c'), (0.7, '#2f7a34')]), gloss=0.75)); RD = mat('berry', '#c4121a', 0.8)
     for sg in (-1, 1):
@@ -667,7 +667,7 @@ def rolls():
     M2 = lab('mt', pic, R[4], '#b3202a', gloss=0.4, texel=1.4); s2 = ply('ms', '#5a3a2a'); o = same(mesh('mtx', [(-0.036, -0.024, 0), (0.036, -0.024, 0), (0.036, 0.024, 0), (-0.036, 0.024, 0), (-0.036, -0.024, 0.02), (0.036, -0.024, 0.02), (0.036, 0.024, 0.02), (-0.036, 0.024, 0.02)], [(4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (3, 0, 4, 7)], [M2, s2], None, [(0, 0), (1, 0), (1, 1), (0, 1)] * 4)); o.data.polygons.foreach_set('material_index', [0, 1, 1, 1]); put([o], (0.055, -0.110, 0.003), -18)
     ball('str', 0.036, mat('string', make=lambda n: (lambda w: dict(col=n.mix('#8a6a3a', '#dcc08a', w), gloss=0.05, bump=n.bump(w, 0.002)))(n.map(n.wave(0.0048, 'X', 4), 0.2, 0.8))), (0.150, -0.085, 0.037), lo=2); tube('sre', [(0.165, -0.118, 0.02), (0.140, -0.150, 0.005), (0.095, -0.155, 0.005), (0.080, -0.170, 0.005)], 0.0013, mat('se', '#dcc08a', 0.1), 6, 3, 5, 3)
 
-@thing('tk-teatowels', set='tewkes', tex=256, tris=360, view=(0, 45))
+@thing('tk-teatowels', set='tewkes', tex=192, tris=360, view=(0, 45))
 def teatowels():
     """the tea-towel drawer: Canvey Island on top of one pile, blue checks, red stripes; the oven gloves folded by them"""
     C = [(520, 400, rect(0, 0, 520, 400, '#fbf7ec') + rect(14, 14, 492, 372, 'none', 0, 'stroke="#c4202a" stroke-width="10"') + T('CANVEY ISLAND', 260, 96, 68, '#1f4f9a', 'Lobster') + '<circle cx="420" cy="170" r="34" fill="#f0b82a"/><path d="M40 262 q40 -18 75 0 t75 0 t75 0 t75 0 t75 0 t70 0 V320 H40Z" fill="#3a8fc4"/><path d="M150 250 h130 l-24 34 h-86Z M210 246 v-96 l58 92Z M202 246 v-80 l-44 80Z" fill="#c4202a"/>' + T('Wish you were here', 260, 366, 40, '#c4202a', 'Dancing Script')),
@@ -807,6 +807,37 @@ def frham():
     def crimp(U, V): a = -U * TAU; w = np.sin(a * 17) * 0.004 + np.sin(a * 29 + 1) * 0.003; k = 0.90 + V * 0.42; return np.sin(a) * 0.105 * 1.08 * k, -np.cos(a) * 0.105 * 0.88 * k, 0.028 - V * 0.010 + w * V * 1.5 - 0.006 * np.sin(V * 3.1)
     grid('crimp', crimp, 170, 10, F, lo=(20, 1), wrap=True)
     HM = mat('ham', make=lambda n: (lambda x, y, z: dict(col=n.mix(n.ramp(n.noise(0.012, 4), [(0.3, '#d8787a'), (0.7, '#eda0a0')]), '#b8641c', n.math('GREATER_THAN', z, 0.10)), gloss=0.6))(*n.xyz())); s = ball('hamc', 0.050, HM, (0.066, -0.052, 0.060), (0.85, 0.75, 0.80), sub=4, lo=2)
+
+@thing('tk-fr-door', set='tewkes', tex=192, tris=700, view=(0, 8))
+def frdoor():
+    """in the fridge door, one row a hand deep: mayonnaise, brown pickle, cranberry sauce, horseradish, pickled onions, mint jelly"""
+    C = [(300, 230, rect(0, 0, 300, 230, '#fdfbf2') + rect(0, 0, 300, 66, '#1f4f9a') + T("HELLMANN'S", 150, 50, 46, '#fff', 'Oswald') + T('MAYO', 150, 166, 96, '#1f4f9a', 'Archivo Black')),
+         (300, 230, rect(0, 0, 300, 230, '#5a2a12') + rect(10, 10, 280, 210, 'none', 8, 'stroke="#e8c04a" stroke-width="8"') + T('BRANSTON', 150, 92, 58, '#ffe9a8', 'Oswald') + T('PICKLE', 150, 172, 74, '#fff', 'Archivo Black')),
+         (300, 230, rect(0, 0, 300, 230, '#fff') + T('Cranberry', 150, 100, 70, '#b3141c', 'Lobster') + T('SAUCE', 150, 180, 76, '#b3141c', 'Oswald')),
+         (300, 230, rect(0, 0, 300, 230, '#f3f0dc') + T('HORSE', 150, 100, 80, '#2f5a24', 'Archivo Black') + T('RADISH', 150, 180, 74, '#2f5a24', 'Archivo Black')),
+         (300, 230, rect(0, 0, 300, 230, '#f6d022') + T('PICKLED', 150, 92, 72, '#5a2a12', 'Oswald') + T('ONIONS', 150, 178, 80, '#5a2a12', 'Archivo Black')),
+         (300, 300, rect(0, 0, 300, 300, '#f6e8b0') + T('Snowball', 150, 120, 78, '#c4202a', 'Lobster') + T('ADVOCAAT', 150, 210, 58, '#8a5a10', 'Oswald'))]
+    pic, R = sheet('tk_frd', C); L = lambda i, c, v, gl=0.9: lab('l%d' % i, pic, R[i], c, (0.20, 0.80), v, 0.45, 1.3, under=gl); jar = lambda r, h: [(r * 0.93, 0), (r, 0.004), (r, h * 0.86), (r * 0.84, h)]
+    def onions(n): v = n.voronoi(0.020); return dict(col=n.mix('#7a4a1c', '#e6d6a4', n.map(v, 0.55, 0.3)), gloss=0.9)
+    BL, GD, RD, GN, W = mat('blc', '#1f4f9a', 0.55), mat('gc', '#c9a13a', 0.75, True), mat('rc', '#b3141c', 0.55), mat('gn', '#2f5a24', 0.55), mat('wc', '#f4f3ee', 0.5)
+    bottle('may', jar(0.034, 0.118), L(0, '#f7f1d8', (0.12, 0.74), 0.7), (-0.205, 0, 0), 5, BL, 0.0325, 0.016, 10); bottle('pic', jar(0.032, 0.100), L(1, '#2f1608', (0.14, 0.78)), (-0.128, 0.002, 0), -6, GD, 0.030, 0.013, 10)
+    bottle('adv', [(0.030, 0), (0.033, 0.004), (0.033, 0.125), (0.028, 0.150), (0.014, 0.176), (0.013, 0.205)], L(5, '#f0c23a', (0.10, 0.52), 0.85), (-0.046, 0, 0), 4, RD, 0.0155, 0.026, 10); bottle('cra', jar(0.029, 0.086), L(2, '#8a0d1c', (0.14, 0.80)), (0.030, 0, 0), -4, RD, 0.0275, 0.012, 10)
+    bottle('hor', jar(0.027, 0.080), L(3, '#efe8d0', (0.14, 0.80), 0.7), (0.100, 0.002, 0), 8, GN, 0.0255, 0.012, 9); LO = L(4, '#7a4a1c', (0.42, 0.84)); bottle('oni', jar(0.034, 0.132), LO, (0.180, 0, 0), -5, GD, 0.0325, 0.014, 10); onto(turn('onv', [(0.0342, 0.006), (0.0342, 0.052)], mat('onm', make=onions), 48, 10, 250, (0.180, 0, 0), -5)); ground()
+
+@thing('tk-fr-doorb', set='tewkes', tex=192, tris=600, view=(0, 8))
+def frdoorb():
+    """the shelf below: a pint of blue top, orange squash, lemonade, and three little Babychams for the ladies"""
+    C = [(300, 260, rect(0, 0, 300, 260, '#fff') + rect(0, 0, 300, 110, '#1f5fae') + T('MILK', 150, 90, 96, '#fff', 'Archivo Black') + T('1 PINT', 150, 206, 76, '#1f5fae', 'Oswald')),
+         (300, 300, rect(0, 0, 300, 300, '#1c7a3a') + '<circle cx="150" cy="214" r="66" fill="#f58a1c"/><circle cx="150" cy="214" r="50" fill="#ffc04a"/>' + T('ORANGE', 150, 82, 76, '#fff', 'Oswald') + T('SQUASH', 150, 138, 56, '#ffe04a', 'Oswald')),
+         (300, 260, rect(0, 0, 300, 260, '#e8f4d8') + rect(0, 0, 300, 24, '#2f8a3a') + rect(0, 236, 300, 24, '#2f8a3a') + T('R.WHITES', 150, 104, 64, '#2f8a3a', 'Oswald') + T('LEMONADE', 150, 184, 62, '#c8a010', 'Oswald')),
+         (300, 220, rect(0, 0, 300, 220, '#f6fbff') + T('Babycham', 150, 130, 72, '#1f6fc4', 'Lobster') + rect(0, 0, 300, 22, '#7ab8e8') + rect(0, 198, 300, 22, '#7ab8e8'))]
+    pic, R = sheet('tk_frb', C); L = lambda i, c, v, gl=0.9: lab('l%d' % i, pic, R[i], c, (0.20, 0.80), v, 0.45, 1.3, under=gl)
+    bottle('mlk', [(0.030, 0), (0.033, 0.004), (0.033, 0.100), (0.027, 0.130), (0.017, 0.150), (0.0165, 0.156)], L(0, '#f7f8f6', (0.08, 0.56), 0.6), (-0.190, 0, 0), 5, mat('mc', '#1f5fae', 0.5), 0.0185, 0.014, 10)
+    bottle('sq', [(0.030, 0), (0.034, 0.004), (0.034, 0.140), (0.028, 0.176), (0.014, 0.204), (0.0135, 0.224)], L(1, '#f08a1c', (0.10, 0.54), 0.8), (-0.106, 0, 0), -6, mat('sc', '#1c7a3a', 0.5), 0.016, 0.018, 10)
+    bottle('lem', [(0.030, 0), (0.033, 0.004), (0.033, 0.150), (0.026, 0.190), (0.0135, 0.216), (0.013, 0.236)], L(2, '#cfe4d4', (0.22, 0.56), 0.93), (-0.022, 0, 0), 4, mat('lc', '#f0c81a', 0.5), 0.0155, 0.018, 10)
+    BC, FO = L(3, '#2f7a4a', (0.14, 0.50), 0.93), mat('fo', '#5aa0dc', 0.75, True)
+    for i, x in enumerate((0.058, 0.116, 0.176)): bottle('bb%d' % i, [(0.020, 0), (0.0235, 0.004), (0.0235, 0.066), (0.019, 0.090), (0.011, 0.112), (0.0105, 0.134)], BC, (x, 0.002, 0), (6, -9, 3)[i], FO, 0.0125, 0.026, 9)
+    ground()
 
 @thing('tk-salad', set='tewkes', tex=192, tris=640, view=(0, 20))
 def salad():
