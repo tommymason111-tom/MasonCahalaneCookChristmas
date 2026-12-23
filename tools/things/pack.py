@@ -41,7 +41,7 @@ def main():
         L = [i for i in ids if where.get(i, 'both') == S and i not in SETS.get('skip', [])]
         if not L: continue
         D = {i: np.load(os.path.join(src, i + '.npz')) for i in L}; M = {i: json.loads(str(D[i]['meta'])) for i in L}
-        W, H, at = pack_squares([(i, M[i]['tex']) for i in L]); C = Image.new('RGB', (W, H), (128, 128, 128)); N = Image.new('RGB', (W, H), (128, 128, 40)); blobs, o, things = [], 0, {}
+        pic = {i: M[i].get('pic') or i for i in L}; W, H, at = pack_squares(sorted({(pic[i], M[i]['tex']) for i in L})); C = Image.new('RGB', (W, H), (128, 128, 128)); N = Image.new('RGB', (W, H), (128, 128, 40)); blobs, o, things, done = [], 0, {}, set()
         def put(a):
             nonlocal o
             b = a.tobytes(); b += b'\0' * ((4 - len(b) % 4) % 4); blobs.append(b); o += len(b); return o - len(b)
@@ -52,7 +52,9 @@ def main():
             else: r['u'] = put(np.round(np.clip(uv, 0, 1) * 65535).astype('<u2'))
             return r
         for i in L:
-            x, y = at[i]; s = M[i]['tex']; C.paste(Image.open(os.path.join(src, i + '_c.png')), (x, y)); N.paste(Image.open(os.path.join(src, i + '_n.png')), (x, y)); v = D[i]['v']; uv = (np.clip(v[:, 6:8], 0, 1) * s + (x, y)) / (W, H)
+            x, y = at[pic[i]]; s = M[i]['tex']; v = D[i]['v'];      # (pic: whose picture it wears: the plants all share a sheet of leaves (leaves.py))
+            if pic[i] not in done: done.add(pic[i]); C.paste(Image.open(os.path.join(src, pic[i] + '_c.png')), (x, y)); N.paste(Image.open(os.path.join(src, pic[i] + '_n.png')), (x, y))
+            uv = (np.clip(v[:, 6:8], 0, 1) * s + (x, y)) / (W, H)
             things[i] = dict(size=M[i]['size'], s=shape(v, D[i]['i'], uv)); 
             if 'gv' in D[i]: things[i]['g'] = shape(D[i]['gv'], D[i]['gi'], col=True)
         new = os.path.join(WORK, 'new-' + S + ('-%d' % os.getpid() if QUICK else '')); os.makedirs(new, exist_ok=True)      # (made to one side, and all swapped in together: the shapes never go with another pack's pictures)
