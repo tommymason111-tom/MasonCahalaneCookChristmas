@@ -35,7 +35,7 @@ function sign(text, w, h, px = 512) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, fog: false, toneMapped: false })); m.renderOrder = 8; return m;
 }
 
-class Car {
+export class Car {
   constructor(id, at, scene, xr) {
     const C = this.C = CARS[id], D = this.D = at; this.id = id; this.x = at.x; this.z = at.z; this.ry = at.ry; this.home = { x: at.x, z: at.z, ry: at.ry }; this.v = 0; this.st = 0; this.roll = 0; this.blocks = at.blocks; void D;
     const G = this.group = new THREE.Group(); G.name = 'car ' + id; G.userData.live = true; const body = this.body = new THREE.Group(); G.add(body);
@@ -140,7 +140,7 @@ export class Driving {
       car.v = 0; this.now = null; p.drive = null; p.seat = null; p.seatAnim = null; p.sitY = 0; const yaw = car.ry + Math.PI, fl = this.g.room.floorAt ? this.g.room.floorAt(at.x, at.z) || 0 : 0;
       if (p.flatMode) { p.flatYaw = turnTo(yaw - this.was.yaw); p.flatPitch = -0.1; if (p.flatGrip) p.flatGrip.visible = true; } p.rig.rotation.set(0, this.g.renderer.xr.isPresenting ? p.rig.rotation.y : this.was.yaw, 0); p.rig.position.y = this.was.y + fl; p.floorY = fl; p.handsOff = false;
       p.rig.updateMatrixWorld(true); p.camera.getWorldPosition(_v); p.rig.position.x += at.x - _v.x; p.rig.position.z += at.z - _v.z; p.rig.updateMatrixWorld(true); p.resetHandHistory && p.resetHandHistory();
-      this.nav.out(); this.turbo.out(); this.wheel.out(); this.leave(car); this.snd.stop(); this.door(); this.o.onChange && this.o.onChange(false); if (far) this.say('Parked back at Nan\'s'); });
+      this.nav.out(); this.turbo.out(); this.wheel.out(); this.leave(car); this.snd.stop(); this.door(); this.o.onChange && this.o.onChange(false); if (far) this.say(car.stolen ? 'Put back where it was' : 'Parked back at Nan\'s'); });
   }
   // out this instant, whatever it's doing (the game's started again, you're being put somewhere else): home: the cars go back where they live, too
   quit(home = false) { const c = this.now, p = this.g.player, at = c ? this.beside(c) : null; if (c) { c.v = 0; this.now = null; this.brake = this.busy = false; p.drive = null; p.seat = null; p.seatAnim = null; p.sitY = 0; p.handsOff = false; p.rig.position.y = this.was.y + (p.floorY || 0); if (p.flatMode) { p.rig.rotation.set(0, this.was.yaw, 0); if (p.flatGrip) p.flatGrip.visible = true; } p.rig.updateMatrixWorld(true); p.resetHandHistory && p.resetHandHistory(); this.nav.out(); this.turbo.out(); this.wheel.out(); this.leave(c); this.snd.stop(); this.o.onChange && this.o.onChange(false); }
