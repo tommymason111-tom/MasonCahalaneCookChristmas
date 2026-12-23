@@ -405,6 +405,9 @@ export async function buildSandyBay(scene, sel = {}) {
   // wall lanterns (anthracite, warm): either side of the front door, by the back door, by the French doors
   const lantern = (x, y, z, nx, nz) => { if (!stand(k, 'op-lantern', x, y, z, Math.atan2(nx, nz), { out: true })) { k.box(0.13, 0.22, 0.13, x + nx * 0.08, y, z + nz * 0.08, 0x1e1f21); k.box(0.09, 0.14, 0.09, x + nx * 0.085, y - 0.01, z + nz * 0.085, 0xffe0a0); } k.lamp(x + nx * 0.09, y - 0.01, z + nz * 0.09, 0xffe2a8, 0.0, true); };
   lantern(FD.x0 - 0.2, Y(1.9), HZ1, 0, 1); lantern(FD.x1 + 0.2, Y(1.9), HZ1, 0, 1); lantern(BKD.x1 + 0.2, Y(1.9), HZ0, 0, -1); await step(); lantern(HX1, Y(1.9), FRD.z0 - (FRD.z1 - FRD.z0) / 2 - 0.25, 1, 0); lantern(HX1 - 0.38, Y(1.9), HZ1, 0, 1);   // (the French doors' lanterns clear of the leaves folded back against the wall: one past the left leaf, one round the corner)
+  // (small things on the walls: the electric meter's box, the air bricks in the grey band, the boiler's flue)
+  if (has(['op-meterbox', 'op-vent', 'op-flue'])) { const o = { out: true }; stand(k, 'op-meterbox', HX0 - 0.004, 1.35, HZ1 - 0.75, -Math.PI / 2, o); stand(k, 'op-flue', 3.45, Y(1.95), HZ0 - 0.004, Math.PI, o);
+    for (const x of [-8.1, -6.0]) stand(k, 'op-vent', x, 0.42, HZ1 + 0.004, 0, o); for (const x of [-6.4, -4.0, 3.6, 5.6, 7.1]) stand(k, 'op-vent', x, 0.42, HZ0 - 0.004, Math.PI, o); stand(k, 'op-vent', HX0 - 0.004, 0.42, ZC, -Math.PI / 2, o); }
   // the Christmas wreath by the front door, the house number
   wreath(k, FD.x1 + 0.9, Y(1.72), HZ1 + 0.01, 1, 0.17, true); await step();
   if (stand(k, 'op-plaque', FD.x0 - 0.62, Y(1.54), HZ1 + 0.012, 0, { out: true })) { stand(k, 'op-letterbox', FD.x1 + 0.9, Y(1.14), HZ1 + 0.004, 0, { out: true }); stand(k, 'op-doorbell', FD.x0 - 0.15, Y(1.18), HZ1 + 0.004, 0, { out: true }); }      // (the slate with the 7 and her name; the letterbox under the wreath; the bell)
@@ -534,6 +537,7 @@ export async function buildSandyBay(scene, sel = {}) {
     instead(k, 'op-gatepost', [[PLOT.gate0 + 0.05, 0, gz, 0.0, { out: true }], [PLOT.gate1 - 0.05, 0, gz, Math.PI, { out: true }]], () => { for (const x of [PLOT.gate0 + 0.05, PLOT.gate1 - 0.05]) k.box(0.1, 1.15, 0.1, x, 0.575, gz, 0x4a4c50, { block: true }); });
     if (!stand(k, 'op-gate', PLOT.gate1 - 0.13, 0.04, gz - 0.07, Math.PI / 2 - 0.06, { out: true })) { for (let i = 0; i < 7; i++) k.box(0.13, 0.95, 0.03, PLOT.gate1 - 0.12, 0.55, gz - 0.12 - i * 0.15, 0x6a6c70);
     for (const y of [0.25, 0.85]) k.box(0.05, 0.07, 1.05, PLOT.gate1 - 0.1, y, gz - 0.6, 0x55575b); }
+    stand(k, 'op-robin', PLOT.gate0 + 0.05, 1.152, gz, Math.PI + 0.5, { k: 1.1, out: true });      // (a robin's come to see what's going on)
     k.blockers.push({ x0: PLOT.gate1 - 0.16, x1: PLOT.gate1 - 0.06, z0: gz - 1.15, z1: gz - 0.05, y1: 1.0 }); }
   await step();
   // THE SHEDS: two modern grey composite garden sheds side by side, their doors and windows on the garden side (+x),

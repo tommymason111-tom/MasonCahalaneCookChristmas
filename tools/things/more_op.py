@@ -1003,5 +1003,19 @@ def toolrail():      # a batten with pegs on the wall for the spade, the rake an
 def batten():      # the shed's strip light: 60 cm, hung from the ridge by two short wires; its top at z 0
     m = mat('case', '#e9e9e4', 0.4); box('cs', (0.60, 0.050, 0.026), m, (0, 0, -0.093), r=0.006, lo=0); g = mat('glow', '#fff6de', 0.3); box('gl', (0.56, 0.040, 0.026), g, (0, 0, -0.114), r=0.010, seg=3, lo=0); [box('wi', (0.003, 0.003, 0.080), mat('wir', '#b9bcbe', 0.5), (s * 0.22, 0, -0.040), r=0.0008, lo=0) for s in (-1, 1)]
 
+@thing('op-robin', set='sandybay', tex=128, tris=200, cage=0.004, view=(30, 8), origin=(0, 0, 0))
+def robin():      # a robin, 13 cm from beak to tail, stood on whatever's at z 0; it faces the front, its head turned a little
+    def coat(n):
+        x, y, z = n.xyz(); f = n.noise(0.0035, 3, 0.7, at=n.scale(n.obj(), (1, 0.4, 1))); e = n.mul(n.add(n.noise(0.012, 3), -0.5), 0.022); yy, zz = n.add(y, e), n.add(z, e); br = n.ramp(f, [(0.3, '#5d4a34'), (0.55, '#77603f'), (0.75, '#8d7550')]); wh = n.mix('#e9e3d4', '#cfc6b2', f); rd = n.ramp(f, [(0.3, '#c2481a'), (0.55, '#dd6424'), (0.75, '#ef8038')])
+        front = n.map(n.add(n.mul(yy, -1), n.mul(zz, -0.10)), 0.004, 0.011); low = n.map(zz, 0.046, 0.053, 1, 0); c = n.mix(n.mix(br, wh, n.mul(low, n.map(yy, 0.012, 0.022, 1, 0))), rd, n.mul(front, n.map(zz, 0.050, 0.056))); return dict(col=c, gloss=0.08, bump=n.bump(f, 0.0008))
+    m = mat('coat', make=coat); dk = mat('dk', '#1a1512', 0.75); lg = mat('lg', '#5a3a2a', 0.3); wg = mat('wg', make=lambda n: (lambda f: dict(col=n.ramp(f, [(0.3, '#3f3224'), (0.5, '#665236'), (0.8, '#8a7350')]), gloss=0.1, bump=n.bump(f, 0.0006)))(n.wave(0.004, 'Z', 0.6)))
+    sm = lambda a, b, k: -np.log(np.exp(-a / k) + np.exp(-b / k)) * k; el = lambda P, c, r: (np.sqrt((((P - np.array(c)) / np.array(r)) ** 2).sum(-1)) - 1) * min(r)
+    fn = lambda P: sm(el(P, (0, 0.004, 0.052), (0.029, 0.036, 0.030)), el(P, (0.002, -0.014, 0.086), (0.0205, 0.0215, 0.0195)), 0.007)
+    sdf('body', fn, (-0.05, -0.06, 0.0), (0.05, 0.06, 0.125), m, res=70, tris=110)
+    light(place(lathe('beak', [(0.0042, 0), (0.0025, 0.007), (0.0002, 0.013)], dk, 16, None), (0.003, -0.034, 0.087), (92, 0, 5)), place(lathe('beak_lo', [(0.0045, 0), (0.0002, 0.013)], dk, 4, None), (0.003, -0.034, 0.087), (92, 0, 5)))
+    [onto(ball('eye', 0.0033, dk, (0.002 + s * 0.0165, -0.0225, 0.0925), sub=3)) for s in (-1, 1)]
+    box('tail', (0.017, 0.052, 0.004), wg, (0, 0.058, 0.055), (22, 0, 0), r=0.0015, lo=0, taper=(0.8, 1))
+    for s in (-1, 1): light(place(ball('wing', 1.0, wg, (0, 0, 0), sub=4), (s * 0.0265, 0.016, 0.055), (24, 0, s * -7), (0.006, 0.034, 0.017)), place(ball('wing_lo', 1.0, wg, (0, 0, 0), sub=1), (s * 0.0265, 0.016, 0.055), (24, 0, s * -7), (0.006, 0.034, 0.017))); rod('leg%d' % s, (s * 0.010, 0.0, 0.028), (s * 0.012, -0.004, 0.001), 0.0014, lg, lo=3); [onto(rod('toe', (s * 0.012, -0.004, 0.0012), (s * 0.012 + q * 0.007, -0.014, 0.0008), 0.0009, lg)) for q in (-1, 0, 1)]
+
 
 if __name__ == '__main__': together(sys.argv[2:]) if sys.argv[1:2] == ['asm'] else peek(sys.argv[2:], sys.argv[1] == 'peek+') if sys.argv[1:2] in (['peek'], ['peek+']) else make()

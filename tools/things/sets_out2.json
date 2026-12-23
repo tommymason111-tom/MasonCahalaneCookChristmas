@@ -56,7 +56,8 @@
   "op-shelf-deco",
   "op-deckchairs",
   "op-toolrail",
-  "op-batten"
+  "op-batten",
+  "op-robin"
  ],
  "skip": [
   "op-leaves",
