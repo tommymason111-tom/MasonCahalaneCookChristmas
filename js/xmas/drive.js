@@ -4,8 +4,9 @@
 //
 //   GETTING IN    stood by one: the SIT button says DRIVE (C on a keyboard, A or X in a headset); or tap it, or point at it and press the trigger
 //   DRIVING       the walking stick: forward to go, back to stop and reverse, sideways to steer. The horn: HORN, E, or a trigger. DRIVE's button gets you out
+//   MANUAL        (a headset only) hold the wheel to steer, the triggers to go and go back: wheel.js, with the switch in the car that changes it, and the card that says how
 //   THE SAT NAV   on the dashboard (satnav.js): the way to Nan's house, or to the clubhouse. Touch it, tap it or click it
-//   YOU CAN'T     hit anyone (it stops, and beeps), knock anything over, or go off the road. Flat out is 30 miles an hour; it slows itself for a bend, and for the end of the road
+//   YOU CAN'T     hit anyone (it stops, and beeps), or knock anything over. Off the road's fine, over the grass, down the dike's banks and up the hill to the sea wall (slower than on the tarmac, and it tips with the ground): only what's really solid stops it. Flat out is 30 miles an hour; it slows itself for a bend, and for the end of the road
 // What a car's solid by (its blockers, colliders, the physics' box, the family's walking map) goes with it: taken away as you set off, put down where you leave it.
 import * as THREE from 'three';
 import * as things from '../things.js';
@@ -13,6 +14,7 @@ import { fxBus } from '../audio.js';
 import { carBlocks } from '../levels/stand.js';
 import { topOf } from '../levels/carshape.js';
 import { SatNav } from './satnav.js';
+import { Wheel } from './wheel.js';
 
 // (metres, in the car's own frame: its front to +z, up y, the driver's side -x. From carspec.py)
 export const CARS = {
@@ -20,7 +22,7 @@ export const CARS = {
   ecosport: { who: 'Karen', own: "KAREN'S CAR", L: 4.017, W: 1.765, H: 1.66, front: 1.160, rear: -1.359, track: 0.76, r: 0.327, eye: [-0.355, 1.315, -0.24], steer: [-0.355, 0.985, 0.225], tilt: 26, bonnet: 1.05, dash: { at: [-0.4355, 0.9584, 0.5117], w: 0.03, tip: -0.349 }, hands: { r: 0.0535, tip: -0.349, mph: [-0.4355, 0.977, 0.520], rpm: [-0.2745, 0.977, 0.520] } },
   juke: { who: 'Jimmy', own: "JIMMY'S CAR", L: 4.210, W: 1.800, H: 1.595, front: 1.275, rear: -1.361, track: 0.78, r: 0.343, eye: [-0.365, 1.280, -0.22], steer: [-0.365, 0.960, 0.255], tilt: 24, bonnet: 1.05, dash: { at: [-0.4535, 0.9573, 0.5202], w: 0.026, tip: -0.349 }, hands: { r: 0.0465, tip: -0.349, deg: 132, mph: [-0.4535, 0.973, 0.5275], rpm: [-0.2765, 0.973, 0.5275] } },
 };
-const FAST = 13.4, BACK = 3.6, PULL = 4.4, STOP = 9, EASE = 2.6, GRIP = 5.2, MPH = 2.237, INSIDE = 9;      // metres a second forwards and backwards; how it picks up, brakes, rolls to a stop; how hard it can corner; how close before its inside's drawn
+const FAST = 13.4, GRASS = 8.5, BACK = 3.6, PULL = 4.4, STOP = 9, EASE = 2.6, GRIP = 5.2, MPH = 2.237, INSIDE = 9;      // metres a second forwards and backwards; how it picks up, brakes, rolls to a stop; how hard it can corner; how close before its inside's drawn
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _s = new THREE.Vector3(1, 1, 1), _b = new THREE.Box3(), _hit = new THREE.Vector3(), _ray = new THREE.Ray(), _inv = new THREE.Matrix4(), UP = new THREE.Vector3(0, 1, 0);
 const clamp = THREE.MathUtils.clamp, turnTo = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
@@ -49,7 +51,12 @@ class Car {
       for (const n of ['mph', 'rpm']) { const p = new THREE.Group(), h = new THREE.Mesh(g, m), hub = new THREE.Mesh(c, k); p.position.set(...H[n]); p.rotation.set(H.tip, Math.PI, 0, 'YXZ'); h.position.z = 0.002; hub.position.z = 0.0026; p.add(h, hub); this.handG.add(p); this.hands[n] = h; } body.add(this.handG); this.point(0, 0); }
     scene.add(G); this.set(); this.near(1e9);
   }
-  set() { const G = this.group; G.position.set(this.x, 0, this.z); G.rotation.y = this.ry; G.updateMatrixWorld(true); this.turnWheels(); }
+  // (stood on the ground at its four wheels: up on the hill, nose down the bank. floor: how high the ground is, Driving gives it one)
+  set(dt = 0) { const G = this.group, C = this.C, s = Math.sin(this.ry), c = Math.cos(this.ry); let y = 0, tip = 0, lean = 0;
+    if (this.floor) { const h = (lx, lz) => this.floor(this.x + lx * c + lz * s, this.z - lx * s + lz * c), a = h(-C.track, C.front), b = h(C.track, C.front), d = h(-C.track, C.rear), e = h(C.track, C.rear); y = (a + b + d + e) / 4; tip = -Math.atan2((a + b - d - e) / 2, C.front - C.rear); lean = Math.atan2((b + e - a - d) / 2, 2 * C.track); y += Math.tan(tip) * (C.front + C.rear) / 2; }
+    if (this.calm) { tip *= 0.55; lean *= 0.55; } const k = dt ? 1 - Math.exp(-12 * dt) : 1;      // (calm: with somebody in it in a headset it tips about half as far: they're sat level, so the wheel would swing away from their hands)
+    this.y = (this.y || 0) + (y - (this.y || 0)) * (dt ? 1 - Math.exp(-22 * dt) : 1); this.tip = (this.tip || 0) + (tip - (this.tip || 0)) * k; this.lean = (this.lean || 0) + (lean - (this.lean || 0)) * k;
+    G.position.set(this.x, this.y, this.z); G.rotation.set(this.tip, this.ry, this.lean, 'YXZ'); G.updateMatrixWorld(true); this.turnWheels(); }
   turnWheels() { const W = this.wheels, C = this.C; if (!W) return; let i = 0; for (const [z, k] of [[C.front, 1], [C.rear, 0]]) for (const s of [-1, 1]) { _q.setFromEuler(_e.set(0, (s > 0 ? Math.PI : 0) + (k ? -this.st : 0), 0, 'YXZ')); _q.multiply(new THREE.Quaternion().setFromAxisAngle(_v.set(1, 0, 0), s > 0 ? -this.spin : this.spin)); W.setMatrixAt(i++, _m.compose(_p.set(s * C.track, C.r, z), _q, _s)); } W.instanceMatrix.needsUpdate = true; }
   near(d) { const on = d < INSIDE; if (this.in && this.in.visible !== on) { this.in.visible = on; if (this.steerG) this.steerG.visible = on; }
     const by = on && d < 5; if (this.by === by) return; this.by = by; if (this.dial && this.dial.m) this.dial.m.visible = by; if (this.handG) this.handG.visible = by; if (this.unit) this.unit.visible = by; }      // (the hands on its clocks are a millimetre wide: from right by it)
@@ -66,7 +73,7 @@ class Noise {
   start() { const B = fxBus(); if (!B || this.on) return; const { ctx, out } = B, o1 = ctx.createOscillator(), o2 = ctx.createOscillator(), f = ctx.createBiquadFilter(), g = ctx.createGain(), n = ctx.createBufferSource(), nf = ctx.createBiquadFilter(), ng = ctx.createGain();
     o1.type = 'sawtooth'; o2.type = 'triangle'; o1.frequency.value = 38; o2.frequency.value = 76; f.type = 'lowpass'; f.frequency.value = 220; f.Q.value = 1.2; g.gain.value = 0; o1.connect(f); o2.connect(f); f.connect(g); g.connect(out); n.buffer = B.noise; n.loop = true; nf.type = 'bandpass'; nf.frequency.value = 260; nf.Q.value = 0.6; ng.gain.value = 0; n.connect(nf); nf.connect(ng); ng.connect(out); o1.start(); o2.start(); n.start();
     g.gain.setTargetAtTime(0.09, ctx.currentTime, 0.12); this.on = { ctx, o1, o2, f, g, n, ng }; }
-  set(v, throttle) { const A = this.on; if (!A) return; const t = A.ctx.currentTime, k = Math.min(1, Math.abs(v) / FAST), gear = (k * 2.6) % 1, hz = 36 + 30 * k + 26 * gear * (k > 0.02 ? 1 : 0) + 10 * throttle; A.o1.frequency.setTargetAtTime(hz, t, 0.09); A.o2.frequency.setTargetAtTime(hz * 2, t, 0.09); A.f.frequency.setTargetAtTime(200 + 420 * k + 240 * throttle, t, 0.1); for (const [g, a] of [[A.g.gain, 0.075 + 0.05 * throttle], [A.ng.gain, 0.11 * k]]) { g.cancelScheduledValues(t); g.setTargetAtTime(a, t, 0.1); g.setTargetAtTime(0, t + 0.4, 0.12); } }      // (nothing said for a moment, as when it's paused: it dies away)
+  set(v, throttle, soft = false) { const A = this.on; if (!A) return; const t = A.ctx.currentTime, k = Math.min(1, Math.abs(v) / FAST), gear = (k * 2.6) % 1, hz = 36 + 30 * k + 26 * gear * (k > 0.02 ? 1 : 0) + 10 * throttle; A.o1.frequency.setTargetAtTime(hz, t, 0.09); A.o2.frequency.setTargetAtTime(hz * 2, t, 0.09); A.f.frequency.setTargetAtTime(200 + 420 * k + 240 * throttle, t, 0.1); for (const [g, a] of [[A.g.gain, 0.075 + 0.05 * throttle], [A.ng.gain, (soft ? 0.3 : 0.11) * k]]) { g.cancelScheduledValues(t); g.setTargetAtTime(a, t, 0.1); g.setTargetAtTime(0, t + 0.4, 0.12); } }      // (nothing said for a moment, as when it's paused: it dies away)
   stop() { const A = this.on; if (!A) return; this.on = null; const t = A.ctx.currentTime; A.g.gain.setTargetAtTime(0, t, 0.12); A.ng.gain.setTargetAtTime(0, t, 0.1); for (const o of [A.o1, A.o2, A.n]) try { o.stop(t + 0.8); } catch (e) {} }
   horn(id, long = 0.38) { const B = fxBus(); if (!B) return; const { ctx, out } = B, t = ctx.currentTime, k = { captur: [440, 554], ecosport: [370, 466], juke: [494, 622] }[id] || [440, 554], g = ctx.createGain(), f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 2400; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.13, t + 0.015); g.gain.setValueAtTime(0.13, t + long); g.gain.linearRampToValueAtTime(0, t + long + 0.05); f.connect(g); g.connect(out);
     for (const h of k) { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = h; o.connect(f); o.start(t); o.stop(t + long + 0.1); } }
@@ -77,9 +84,9 @@ export class Driving {
   // g: main.js's game. o: { allowed() -> true or why not, hint(text), fade(fn) (the headset's), onChange() }
   constructor(g, o = {}) {
     this.g = g; this.o = o; this.cars = []; this.now = null; this.snd = new Noise(); this.inp = { x: 0, y: 0 }; this.t = 0; this.saidT = 0; this.dead = false; const room = g.room, SC = room.scale || 1;
-    this.roads = (room.roads || []).map(r => ({ x0: r.x0 * SC, x1: r.x1 * SC, z0: r.z0 * SC, z1: r.z1 * SC })); this.ends = (room.ends || []).map(e => ({ ...e, at: e.at * SC, near: e.near * SC, far: e.far * SC }));
-    for (const c of room.cars || []) if (things.has(c.id)) this.cars.push(new Car(c.id, { ...c, x: c.x * SC, z: c.z * SC, blocks: c.blocks }, g.scene));
-    this.walls = null; this.nav = new SatNav(this);
+    this.roads = (room.roads || []).map(r => ({ x0: r.x0 * SC, x1: r.x1 * SC, z0: r.z0 * SC, z1: r.z1 * SC, pave: r.pave })); this.ends = (room.ends || []).map(e => ({ ...e, at: e.at * SC, near: e.near * SC, far: e.far * SC }));
+    for (const c of room.cars || []) if (things.has(c.id)) { const q = new Car(c.id, { ...c, x: c.x * SC, z: c.z * SC, blocks: c.blocks }, g.scene); if (room.park && room.floorAt) q.floor = (x, z) => room.park.ground(x, z); this.cars.push(q); }
+    this.walls = null; this.nav = new SatNav(this); this.wheel = new Wheel(this);
   }
   get driving() { return !!this.now; }
   // the one you're stood by (its nearest side), if there is one
@@ -118,7 +125,7 @@ export class Driving {
     this.fade(() => { this.busy = false; if (this.dead) return; this.now = car; car.v = 0; car.near(0); car.sign.visible = false; this.take(car);
       p.seatAnim = null; p.seat = { car: true, x: car.x, z: car.z, yaw: car.ry, h: 0.66 }; p.drive = this; this.was = { y: p.rig.position.y - (p.floorY || 0), yaw: p.rig.rotation.y };
       p.rig.updateMatrixWorld(true); this.place(xr, true); this.nav.into(car); this.snd.start(); this.door(); this.o.onChange && this.o.onChange(true);
-      if (!this.told) { this.told = true; this.say(xr ? 'Left stick: forward to go, back to stop, sideways to steer. Trigger: horn. A or X: get out' : 'Forward to go, back to stop, sideways to steer'); } else this.say('🚗 ' + car.C.own); });
+      if (xr) this.wheel.into(car); else if (!this.told) { this.told = true; this.say('Forward to go, back to stop, sideways to steer'); } else this.say('🚗 ' + car.C.own); });
   }
   getOut() {
     const car = this.now; if (!car || this.busy) return; if (Math.abs(car.v) > 0.6) { this.brake = true; return; }      // (it stops first)
@@ -126,12 +133,12 @@ export class Driving {
     this.fade(() => { this.busy = false; if (this.now !== car) return; let far = false;
       let at = this.beside(car); if (!at) { far = true; car.x = car.home.x; car.z = car.home.z; car.ry = car.home.ry; car.st = 0; car.set(); at = this.beside(car) || { x: clamp(car.x, B.x0 + 0.5, B.x1 - 0.5), z: clamp(car.z, B.z0 + 0.5, B.z1 - 0.5) }; }      // (too far from home to walk back: the car's put back where it lives, and you with it)
       car.v = 0; this.now = null; p.drive = null; p.seat = null; p.seatAnim = null; p.sitY = 0; const yaw = car.ry + Math.PI, fl = this.g.room.floorAt ? this.g.room.floorAt(at.x, at.z) || 0 : 0;
-      if (p.flatMode) { p.flatYaw = turnTo(yaw - this.was.yaw); p.flatPitch = -0.1; if (p.flatGrip) p.flatGrip.visible = true; } p.rig.rotation.y = this.g.renderer.xr.isPresenting ? p.rig.rotation.y : this.was.yaw; p.rig.position.y = this.was.y + fl; p.floorY = fl; p.handsOff = false;
+      if (p.flatMode) { p.flatYaw = turnTo(yaw - this.was.yaw); p.flatPitch = -0.1; if (p.flatGrip) p.flatGrip.visible = true; } p.rig.rotation.set(0, this.g.renderer.xr.isPresenting ? p.rig.rotation.y : this.was.yaw, 0); p.rig.position.y = this.was.y + fl; p.floorY = fl; p.handsOff = false;
       p.rig.updateMatrixWorld(true); p.camera.getWorldPosition(_v); p.rig.position.x += at.x - _v.x; p.rig.position.z += at.z - _v.z; p.rig.updateMatrixWorld(true); p.resetHandHistory && p.resetHandHistory();
-      this.nav.out(); this.leave(car); this.snd.stop(); this.door(); this.o.onChange && this.o.onChange(false); if (far) this.say('Parked back at Nan\'s'); });
+      this.nav.out(); this.wheel.out(); this.leave(car); this.snd.stop(); this.door(); this.o.onChange && this.o.onChange(false); if (far) this.say('Parked back at Nan\'s'); });
   }
   // out this instant, whatever it's doing (the game's started again, you're being put somewhere else): home: the cars go back where they live, too
-  quit(home = false) { const c = this.now, p = this.g.player, at = c ? this.beside(c) : null; if (c) { c.v = 0; this.now = null; this.brake = this.busy = false; p.drive = null; p.seat = null; p.seatAnim = null; p.sitY = 0; p.handsOff = false; p.rig.position.y = this.was.y + (p.floorY || 0); if (p.flatMode) { p.rig.rotation.y = this.was.yaw; if (p.flatGrip) p.flatGrip.visible = true; } p.rig.updateMatrixWorld(true); p.resetHandHistory && p.resetHandHistory(); this.nav.out(); this.leave(c); this.snd.stop(); this.o.onChange && this.o.onChange(false); }
+  quit(home = false) { const c = this.now, p = this.g.player, at = c ? this.beside(c) : null; if (c) { c.v = 0; this.now = null; this.brake = this.busy = false; p.drive = null; p.seat = null; p.seatAnim = null; p.sitY = 0; p.handsOff = false; p.rig.position.y = this.was.y + (p.floorY || 0); if (p.flatMode) { p.rig.rotation.set(0, this.was.yaw, 0); if (p.flatGrip) p.flatGrip.visible = true; } p.rig.updateMatrixWorld(true); p.resetHandHistory && p.resetHandHistory(); this.nav.out(); this.wheel.out(); this.leave(c); this.snd.stop(); this.o.onChange && this.o.onChange(false); }
     if (home) this.nav.reset();
     if (home) for (const o of this.cars) { const H = o.home; if (Math.hypot(o.x - H.x, o.z - H.z) < 0.02 && Math.abs(turnTo(o.ry - H.ry)) < 0.01) continue; this.take(o); o.x = H.x; o.z = H.z; o.ry = H.ry; o.st = 0; o.set(); this.leave(o); }
     return at ? { x: at.x, z: at.z, yaw: c.ry + Math.PI } : null; }      // (where to stand, if you were in one)
@@ -145,9 +152,9 @@ export class Driving {
 
   // ---------------------------------------------------------------- what it's solid by
   take(car) { const R = this.g.room, P = this.g.physics, o = car.blocks || [], out = (L, b) => { const i = L.indexOf(b); if (i >= 0) L.splice(i, 1); }; for (const b of o) out(R.blockers, b); for (const c of o.cols || []) { out(R.colliders, c); P && P.removeBox && P.removeBox(c.min.x, c.max.x, c.min.z, c.max.z); } car.blocks = []; this.walls = null; this.map(o); this.drop(car, o); }
-  leave(car) { car.rpm = 0; car.point(0, 0); const R = this.g.room, P = this.g.physics; car.blocks = carBlocks(car.C, car.x, car.z, car.ry, car.id); R.blockers.push(...car.blocks); for (const c of car.blocks.cols) { R.colliders.push(c); P && P.addBox && P.addBox(c.min.x, c.max.x, c.min.z, c.max.z, c.max.y); } this.walls = null; this.map(car.blocks); }
+  leave(car) { car.calm = false; car.set(); car.rpm = 0; car.point(0, 0); const R = this.g.room, P = this.g.physics, up = car.y || 0; car.blocks = carBlocks(car.C, car.x, car.z, car.ry, car.id); if (Math.abs(up) > 0.02) { for (const b of car.blocks) if (b.y1 != null) b.y1 += up; for (const c of car.blocks.cols) { c.min.y += up; c.max.y += up; } } { const K = R.park; if (K) { K.under = null; K.movers.length = 0; K.dirty = true; } } R.blockers.push(...car.blocks); for (const c of car.blocks.cols) { R.colliders.push(c); P && P.addBox && c.max.y > 0.05 && P.addBox(c.min.x, c.max.x, c.min.z, c.max.z, c.max.y); } this.walls = null; this.map(car.blocks); }
   // what's drawn at a spot (room.drawnOn, floortop.js: only what never moves), and now the top of a car if there's one stood there
-  over(on) { return (x, z, y, deep = 6) => { let s = on(x, z, y, deep); for (const c of this.cars) { const dx = x - c.x, dz = z - c.z; if (c === this.now || dx * dx + dz * dz > 5.5) continue; const n = Math.sin(c.ry), k = Math.cos(c.ry), h = topOf(c.id, dx * k - dz * n, dx * n + dz * k); if (h <= y && h >= y - deep && !(s >= h)) s = h; } return s; }; }
+  over(on) { return (x, z, y, deep = 6) => { let s = on(x, z, y, deep); for (const c of this.cars) { const dx = x - c.x, dz = z - c.z; if (c === this.now || dx * dx + dz * dz > 5.5) continue; const n = Math.sin(c.ry), k = Math.cos(c.ry), h = topOf(c.id, dx * k - dz * n, dx * n + dz * k) + (c.y || 0); if (h <= y && h >= y - deep && !(s >= h)) s = h; } return s; }; }
   // the family's walking map, where a car was or is now
   map(list) { const N = this.g.room.nav, B = this.g.room.blockers || []; this.g.room.__bgrid = this.g.room.__sweep = null; if (!N || !N.free || !list.length) return; const pad = 0.28, b = this.g.room.bounds;
     const x0 = Math.min(...list.map(q => q.x0)) - 0.6, x1 = Math.max(...list.map(q => q.x1)) + 0.6, z0 = Math.min(...list.map(q => q.z0)) - 0.6, z1 = Math.max(...list.map(q => q.z1)) + 0.6, near = B.filter(q => q.x1 > x0 - 1 && q.x0 < x1 + 1 && q.z1 > z0 - 1 && q.z0 < z1 + 1);
@@ -161,24 +168,25 @@ export class Driving {
   stick(x, y) { this.inp.x = x; this.inp.y = y; }
   horn() { const c = this.now; if (!c || this.t - (this.hornT || -9) < 0.25) return; this.hornT = this.t; this.snd.horn(c.id); for (const h of this.g.player.hands) h.pulse && h.pulse(0.3, 60); this.o.onHorn && this.o.onHorn(c); }
   place(xr, first = false) {
-    const c = this.now, p = this.g.player, R = p.rig; c.local(...c.C.eye, _w); p.seat.x = c.x; p.seat.z = c.z; p.seat.yaw = c.ry;
-    if (!xr) { R.rotation.y = c.ry + Math.PI; R.position.set(_w.x, _w.y - (p.eyeH ?? 1.6), _w.z); if (first) { p.flatYaw = 0; p.flatPitch = p.camera.aspect < 1 ? -0.2 : -0.1; } if (p.flatGrip) p.flatGrip.visible = false; R.updateMatrixWorld(true); return; }
+    const c = this.now, p = this.g.player, R = p.rig; _w.set(...c.C.eye).applyMatrix4(c.group.matrixWorld); p.seat.x = c.x; p.seat.z = c.z; p.seat.yaw = c.ry;
+    if (!xr) { R.rotation.set(-c.tip || 0, c.ry + Math.PI, -c.lean || 0, 'YXZ'); R.position.copy(_w).sub(_v.set(0, p.eyeH ?? 1.6, 0).applyQuaternion(R.quaternion)); if (first) { p.flatYaw = 0; p.flatPitch = p.camera.aspect < 1 ? -0.2 : -0.1; } if (p.flatGrip) p.flatGrip.visible = false; R.updateMatrixWorld(true); return; }
     // in the headset your head's put at the driver's once, as you get in, and after that you and your room ride along with the car: lean, look round, it's all yours
-    if (first) { p.camera.getWorldDirection(_v); const have = Math.atan2(_v.x, _v.z); p.rotateAroundHead(turnTo(c.ry - have)); R.updateMatrixWorld(true); p.camera.getWorldPosition(_v); R.position.add(_p.subVectors(_w, _v)); R.updateMatrixWorld(true); c.group.updateMatrixWorld(true); this.ride = new THREE.Matrix4().copy(c.group.matrixWorld).invert().multiply(R.matrixWorld); return; }
-    _m.multiplyMatrices(c.group.matrixWorld, this.ride); _m.decompose(R.position, _q, _v); R.rotation.set(0, _e.setFromQuaternion(_q, 'YXZ').y, 0); R.updateMatrixWorld(true);
+    if (first) { p.camera.getWorldDirection(_v); const have = Math.atan2(_v.x, _v.z); p.rotateAroundHead(turnTo(c.ry - have)); R.updateMatrixWorld(true); p.camera.getWorldPosition(_v); R.position.add(_p.subVectors(_w, _v)); R.updateMatrixWorld(true); c.group.updateMatrixWorld(true); this.ride = { yaw: R.rotation.y - c.ry, at: _p.set(...(c.C.steer || c.C.eye)).applyMatrix4(c.group.matrixWorld).sub(R.position).applyAxisAngle(_v.set(0, 1, 0), -c.ry).clone() }; return; }
+    // (you stay level, whatever the car's stood on, and it's the steering wheel you're hung from: so that keeps its place under your hands as the car tips round it)
+    R.rotation.set(0, c.ry + this.ride.yaw, 0); R.position.set(...(c.C.steer || c.C.eye)).applyMatrix4(c.group.matrixWorld).sub(_v.copy(this.ride.at).applyAxisAngle(_p.set(0, 1, 0), c.ry)); R.updateMatrixWorld(true);
   }
   update(dt) {
     if (this.dead) return; this.t += dt; const g = this.g, p = g.player, xr = g.renderer.xr.isPresenting, me = this.now, h = p.head;
     for (const c of this.cars) if (c !== me) c.near(Math.hypot(c.x - h.x, c.z - h.z));
     if (!me) { this.ask(xr); return; }
-    const C = me.C, lock = p.menuLock || p.stunned || this.busy; let x = 0, y = 0;
-    if (xr) { x = this.inp.x; y = -this.inp.y; p.handsOff = true; for (const q of p.hands) { const b = q.source && q.source.gamepad && q.source.gamepad.buttons, on = !!(b && b[0] && b[0].pressed); if (on && !q._horn && !lock && !this.nav.trigger(q)) this.horn(); q._horn = on; } } else { x = p.flatMove.x; y = -p.flatMove.z; } this.inp.x = this.inp.y = 0;
-    if (lock || this.brake) { x = 0; y = 0; } const shape = (v, d) => Math.sign(v) * Math.pow(clamp((Math.abs(v) - d) / (1 - d), 0, 1), 1.35); x = shape(x, 0.14); y = shape(y, 0.12);
+    const C = me.C, lock = p.menuLock || p.stunned || this.busy; let x = 0, y = 0; const man = xr ? this.wheel.read(dt, lock) : null;      // (man: the wheel and the triggers, if that's how they're driving)
+    if (xr) { x = this.inp.x; y = -this.inp.y; p.handsOff = true; for (const q of p.hands) { const b = q.source && q.source.gamepad && q.source.gamepad.buttons, on = !!(b && b[0] && b[0].pressed); if (on && !q._horn && !lock && !this.wheel.takes(q) && !this.nav.trigger(q)) this.horn(); q._horn = on; } } else { x = p.flatMove.x; y = -p.flatMove.z; } this.inp.x = this.inp.y = 0;
+    if (man) { x = man.x; y = man.y; } if (lock || this.brake) { x = 0; y = 0; } const shape = (v, d) => Math.sign(v) * Math.pow(clamp((Math.abs(v) - d) / (1 - d), 0, 1), 1.35); if (!man) { x = shape(x, 0.14); y = shape(y, 0.12); }
     // go, stop, back
-    const want = y > 0 ? y * FAST : y * BACK, slow = this.brake || (Math.sign(want) !== Math.sign(me.v) && Math.abs(me.v) > 0.05 && Math.abs(want) > 0.05); let rate = slow ? STOP : Math.abs(want) > Math.abs(me.v) ? PULL : EASE + (Math.abs(want) < 0.05 ? 0.8 : 0); if (Math.abs(want) < 0.05 && !this.brake) rate = 2.2;
+    const P = this.g.room.park, soft = this.soft = !!(P && P.grassy(me.x, me.z)), want = y > 0 ? y * (soft ? GRASS : FAST) : y * BACK, slow = this.brake || (Math.sign(want) !== Math.sign(me.v) && Math.abs(me.v) > 0.05 && Math.abs(want) > 0.05); let rate = slow ? STOP : Math.abs(want) > Math.abs(me.v) ? PULL * (soft ? 0.75 : 1) : EASE + (Math.abs(want) < 0.05 ? 0.8 : 0); if (Math.abs(want) < 0.05 && !this.brake) rate = 2.2;
     me.v += clamp((slow ? 0 : want) - me.v, -rate * dt, rate * dt); if (Math.abs(me.v) < 0.02 && Math.abs(want) < 0.05) me.v = 0;
     // (tight at a crawl, so you can turn round in the road; gentle once you're moving)
-    const most = Math.min(0.93, Math.atan(GRIP * (C.front - C.rear) / Math.max(1, me.v * me.v))), st0 = me.st; me.st += clamp(x * most - me.st, -1.9 * dt, 1.9 * dt); void st0;
+    const most = Math.min(0.93, Math.atan(GRIP * (C.front - C.rear) / Math.max(1, me.v * me.v))), st0 = me.st; { const q = (man ? 6 : 1.9) * dt; me.st += clamp(x * most - me.st, -q, q); } void st0;
     // people first
     const who = Math.abs(me.v) > 0.01 || Math.abs(want) > 0.05 ? this.someone(me, me.v < 0 || (me.v === 0 && want < 0)) : null; if (who) { const can = Math.sqrt(Math.max(0, 2 * 5.5 * (who.d - 0.35))); if (Math.abs(me.v) > can) { me.v = Math.sign(me.v) * can; if (can < 0.05 && this.t - this.saidT > 4) { this.saidT = this.t; this.snd.beep(3); this.say(`✋ Mind ${who.who}!`); } } }
     // (and what's coming: along the way it's turning, as far as it'd take to stop. A hedge or a kerb there and it's already slowing, so it eases up to things instead of banging into them)
@@ -187,12 +195,14 @@ export class Driving {
       let ok = now < 0.02 || now < was - 1e-5, gx = nx, gz = nz, gr = ry;
       // (brushed the kerb, a hedge or another car at an angle: it's eased along it, turning away, not stopped dead. Only nose on does it stop)
       if (!ok) { let best = Math.max(0.02, was - 1e-5); for (let j = 1; j <= 6 && !ok; j++) for (const sg of [1, -1]) for (const out of [0, 0.02]) { const a = ry + sg * j * Math.min(0.02, 0.012 + Math.abs(f) * 0.12), ax = rx + Math.sin(a) * back - Math.cos(a) * out * sg * -1, az = rz + Math.cos(a) * back + Math.sin(a) * out * sg * -1, d = this.into(me, ax, az, a); if (d < best) { best = d; ok = true; gx = ax; gz = az; gr = a; } } if (ok) me.v *= Math.exp(-1.6 * dt); }
-      if (ok) { me.x = gx; me.z = gz; me.ry = turnTo(gr); me.spin += f / C.r; this.stuck = 0; } else { if (Math.abs(me.v) > 0.7) { this.bump(Math.abs(me.v)); } me.v = 0; this.stuck = (this.stuck || 0) + dt; if (this.stuck > 1.6 && Math.abs(want) > 0.5 && this.t - this.saidT > 6) { this.saidT = this.t; this.say(want > 0 ? 'Pull the stick back to reverse' : 'Push the stick forward'); } }
+      if (ok) { me.x = gx; me.z = gz; me.ry = turnTo(gr); me.spin += f / C.r; this.stuck = 0; } else { if (Math.abs(me.v) > 0.7) { this.bump(Math.abs(me.v)); } me.v = 0; this.stuck = (this.stuck || 0) + dt; if (this.stuck > 1.6 && Math.abs(want) > 0.5 && this.t - this.saidT > 6) { this.saidT = this.t; this.say(this.wheel.stuck(want > 0, man)); } }
       // the end of the road: round you go
       for (const e of this.ends) { const q = me[e.ax]; if ((e.dir > 0 ? q > e.at : q < e.at) && !this.busy && Math.sign(me.dir(_v)[e.ax]) === e.dir) { this.busy = true; this.fade(() => { this.busy = false; if (this.now !== me) return; me.v = 0; me.ry = turnTo(me.ry + Math.PI); if (e.ax === 'x') { me.ry = e.dir > 0 ? -Math.PI / 2 : Math.PI / 2; me.z = e.dir > 0 ? e.far : e.near; } me[e.ax] = e.at - e.dir * 0.5; me.st = 0; me.set(); this.place(xr); this.say('End of the road! Turned you round'); }); } }
     }
     me.roll += (clamp(me.v * me.v * Math.tan(me.st) * 0.006, -0.03, 0.03) - me.roll) * Math.min(1, dt * 5); if (!xr) me.body.rotation.z = -me.roll; else me.body.rotation.z = 0;
-    me.set(); if (me.rim) me.rim.rotation.z = me.st * 2.6; me.speedo(Math.round(Math.abs(me.v) * MPH)); { const k = Math.min(1, Math.abs(me.v) / FAST), r = 850 + (k > 0.02 ? 900 + 1900 * ((k * 2.6) % 1) : 0) + 700 * Math.min(1, Math.abs(y)); me.rpm = (me.rpm || 850) + (r - (me.rpm || 850)) * Math.min(1, dt * 7); me.point(Math.abs(me.v) * MPH, me.rpm); } this.place(xr); this.nav.update(dt, xr, lock); this.snd.set(me.v, Math.max(0, Math.abs(y)));
+    if (P) { const U = P.under || (P.under = {}); U.x = me.x; U.z = me.z; U.s = Math.sin(me.ry); U.c = Math.cos(me.ry); U.w = C.W / 2 + 0.25; U.l = C.L / 2 + 0.15; (P.movers[0] || (P.movers[0] = {})).x = me.x; P.movers[0].z = me.z; }
+    if (!xr && soft && me.v) me.body.position.y = Math.sin(this.t * 23) * Math.sin(this.t * 9.1) * 0.011 * Math.min(1, Math.abs(me.v) / 5); else me.body.position.y = 0;      // (jogged about a bit over the grass. Never in the headset)
+    me.calm = xr; me.set(dt); if (me.rim) me.rim.rotation.z = this.wheel.rim(me, dt); me.speedo(Math.round(Math.abs(me.v) * MPH)); { const k = Math.min(1, Math.abs(me.v) / FAST), r = 850 + (k > 0.02 ? 900 + 1900 * ((k * 2.6) % 1) : 0) + 700 * Math.min(1, Math.abs(y)); me.rpm = (me.rpm || 850) + (r - (me.rpm || 850)) * Math.min(1, dt * 7); me.point(Math.abs(me.v) * MPH, me.rpm); } this.place(xr); this.nav.update(dt, xr, lock); this.wheel.update(dt, lock); this.snd.set(me.v, Math.max(0, Math.abs(y)), soft);
     if (this.brake && Math.abs(me.v) < 0.1) this.getOut();
   }
   bump(v) { const B = fxBus(); if (B) { const { ctx, out, noise } = B, t = ctx.currentTime, n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); n.buffer = noise; f.type = 'lowpass'; f.frequency.value = 200; g.gain.setValueAtTime(Math.min(0.7, v * 0.25), t); g.gain.exponentialRampToValueAtTime(0.002, t + 0.2); n.connect(f); f.connect(g); g.connect(out); n.start(t); n.stop(t + 0.25); } const p = this.g.player; p.shake && p.shake(0.35); for (const h of p.hands) h.pulse && h.pulse(0.5, 80); }
@@ -201,5 +211,5 @@ export class Driving {
     if (!c || this.busy) { if (xr) for (const h of this.g.player.hands) h._in = true; return; }
     { const s = Math.sin(c.ry), k = Math.cos(c.ry), h = this.g.player.head, lx = (h.x - c.x) * k - (h.z - c.z) * s, side = lx > 0 ? 1 : -1; c.sign.position.x = side * (c.C.W / 2 + 0.12); c.sign.rotation.y = side * Math.PI / 2; }
     for (const h of this.g.player.hands) { const b = h.source && h.source.gamepad && h.source.gamepad.buttons, on = !!(b && b[0] && b[0].pressed), was = h._in; h._in = on; if (!on || was || h.held || h.heldPart || h.door || h.extra || !h.ctrl) continue; h.ctrl.getWorldPosition(_p); _ray.origin.copy(_p); _ray.direction.set(0, 0, -1).applyQuaternion(h.ctrl.getWorldQuaternion(_q)); if (c.rayHit(_ray.clone()) < 2.5) { this.getIn(c); return; } } }
-  dispose() { try { this.quit(); } catch (e) {} this.dead = true; this.snd.stop(); this.nav.dispose(); for (const c of this.cars) c.dispose(); this.cars.length = 0; if (this.dark) this.dark.remove(); }
+  dispose() { try { this.quit(); } catch (e) {} this.dead = true; this.snd.stop(); this.nav.dispose(); this.wheel.dispose(); for (const c of this.cars) c.dispose(); this.cars.length = 0; if (this.dark) this.dark.remove(); }
 }

@@ -155,7 +155,7 @@ wall = LineString(Q['lines'][3][0]).simplify(0.2); u0 = np.array(wall.coords[0])
 wallF = LineString([tuple(np.array(wall.coords[0]) + u0 * WIDE)] + list(wall.coords) + [tuple(np.array(wall.coords[-1]) + u1 * WIDE)])
 wall = LineString([tuple(np.array(wall.coords[0]) + u0 * EDGE)] + list(wall.coords) + [tuple(np.array(wall.coords[-1]) + u1 * EDGE)]); inner = LineString(Q['lines'][4][0])
 WT, WH = 0.5, lie.CREST + 0.95; wallp = wall.buffer(WT / 2, cap_style='flat', join_style='mitre'); land = 1 if wall.parallel_offset(3, 'left').distance(Point(0, 0)) < wall.parallel_offset(3, 'right').distance(Point(0, 0)) else -1
-way = wall.buffer(land * lie.PATH, single_sided=True, join_style='mitre').buffer(0); L['wallpath'] = way.difference(wallp).intersection(ALL).difference(L['road']).difference(L['water']); LF['wallpath'] = wallF.buffer(land * lie.PATH, single_sided=True, join_style='mitre').buffer(0).intersection(ALLF).difference(LF['road']).difference(LF['water'])
+way = wall.buffer(land * lie.PATH, single_sided=True, join_style='mitre').buffer(0).buffer(1.2).buffer(-1.2); L['wallpath'] = way.union(wallp).intersection(ALL).difference(L['road']).difference(L['water']); LF['wallpath'] = wallF.buffer(land * lie.PATH, single_sided=True, join_style='mitre').buffer(0).intersection(ALLF).difference(LF['road']).difference(LF['water'])
 for k in L:
     if k != 'wallpath': L[k] = L[k].difference(L['wallpath'])
 steps = []
@@ -166,7 +166,7 @@ say('sea wall', round(wall.length), 'm; steps at', [s[0].round(0).tolist() for s
 # ---- heights: the beach goes down from the foot of the wall to the water
 sea = max(polys(L['water']), key=lambda g: g.area); seaF = max(polys(LF['water']), key=lambda g: g.area); streams = unary_union([g for g in polys(L['water']) if g is not sea]); beach = L['sand']
 # ---- the hedge round the community and its gates (bound.py); the dike, and the grass bank up to the sea wall with a path up it to each of the steps (land.py)
-EDGES, GATE = bound.line(L, H, page); hedge_ = unary_union([g.buffer(0.95) for g in EDGES]); ramp = []
+EDGES, GATE, GATE2 = bound.line(L, H, page); hedge_ = unary_union([g.buffer(0.95) for g in EDGES]); ramp = []
 for p, n in steps:
     q = LineString([tuple(p + n * 0.26), tuple(p + n * 13)]).difference(unary_union([L[k] for k in ('road', 'drive', 'cars', 'path')] + feet).buffer(0.5)); q = min(getattr(q, 'geoms', [q]), key=lambda g: g.distance(Point(p))); ramp.append(q.buffer(0.95, cap_style='flat'))
 ramp = unary_union(ramp); _sea = [g for g in polys(LF['water']) if g.distance(wallF) < 8]; streamsF = lie.joined([g for g in polys(LF['water']) if g.distance(wallF) >= 8], LF['road'], wallF); wetF, HEADS = lie.dike(streamsF, LF['road'], wallF); rim = streamsF.difference(wetF); LF['water'] = unary_union(_sea + [wetF])
@@ -196,7 +196,7 @@ for r in [x for g in polys(hard) for x in (g.exterior, *g.interiors)]:
     runs = [x for x in runs if x[0]]
     for x in runs: kerbs.append((ln, side, x[0], x[1], x[2]))
 say(len(kerbs), 'runs of kerb,', round(sum(k[4] - k[3] for k in kerbs)), 'm')
-if os.environ.get('MAP_ONLY'): import pickle; pickle.dump(dict(G=G, GF=GF, wet=wetF, heads=HEADS, edges=EDGES, gate=GATE, steps=steps, wall=wall, L=L, H=[{k: h[k] for k in ('x', 'z', 'ry', 'L', 'ds', 'dw', 'des', 'key', 'i', 'foot', 'solid')} for h in H], kerbs=kerbs, page=page), open(os.environ['MAP_ONLY'], 'wb')); sys.exit()
+if os.environ.get('MAP_ONLY'): import pickle; pickle.dump(dict(G=G, GF=GF, wet=wetF, heads=HEADS, edges=EDGES, gate=GATE, gate2=GATE2, steps=steps, wall=wall, L=L, H=[{k: h[k] for k in ('x', 'z', 'ry', 'L', 'ds', 'dw', 'des', 'key', 'i', 'foot', 'solid')} for h in H], kerbs=kerbs, page=page), open(os.environ['MAP_ONLY'], 'wb')); sys.exit()
 # ================================================================ the triangles, a square at a time
 PART = 'c'      # (which of a square's three lists: c always drawn; n: only close to; f: only from a way off, a plainer one of the same)
 class Mesh:
@@ -232,13 +232,14 @@ def at(x, z):
     k = (math.floor(x / CELL + 0.5), math.floor(z / CELL + 0.5))      # (the square's middle is at k * 64: Nan's home is in the middle of 0,0)
     if k not in meshes: meshes[k] = Mesh(k[0] * CELL, k[1] * CELL)
     return meshes[k]
-layers = {k: polys(g) for k, g in L.items() if k in USES}; trees = {k: STRtree(v) for k, v in layers.items() if v}
+seaside = wall.buffer(-land * 60, single_sided=True, join_style='mitre').buffer(0).union(L['sand']); layers = {k: polys(g) for k, g in L.items() if k in USES}; trees = {k: STRtree(v) for k, v in layers.items() if v}
 stream_banks = 0
 for i in range(I0, I1 + 1):
     for j in range(J0, J1 + 1):
         cell = box((i - 0.5) * CELL, (j - 0.5) * CELL, (i + 0.5) * CELL, (j + 0.5) * CELL); near = [feet[t] for t in ftree.query(cell.buffer(2))]; fu = unary_union(near) if near else None; b1 = fu.buffer(0.3, join_style='mitre') if near else None; b2 = fu.buffer(1.1, join_style='mitre') if near else None; hole = unary_union([f.buffer(-0.3, join_style='mitre') for f in near]) if near else None
         shade = (lambda V, fu=fu: 1 - 0.52 * np.clip(1 - distance(points(V[:, 0], V[:, 1]), fu) / 1.1, 0, 1) ** 1.7) if near else (lambda V: np.ones(len(V)))
         CB, CZ = G.cells((i - 0.5) * CELL, (j - 0.5) * CELL, (i + 0.5) * CELL, (j + 0.5) * CELL); dim = lambda V, shade=shade: shade(V) * (1 - 0.34 * np.clip(-G.y(V[:, 0], V[:, 1]) / lie.DEEP_, 0, 1) ** 1.5)
+        if CZ is not None: B_, Y_ = G.under(CZ, *cell.bounds); B_ = [q for b in B_ for q in polys(b.difference(seaside))] if cell.intersects(seaside) else B_; ln, m = lay(USES['meadow']); at(i * CELL, j * CELL).flat(B_, ln, m, 0, 0.8, shade, Y_, lambda x, z: np.tile([0.0, 1.0, 0.0], (len(x), 1)))
         for k in trees:
             parts = [layers[k][t] for t in trees[k].query(cell)]
             if not parts: continue
@@ -310,12 +311,14 @@ for g in polys(road.buffer(-MID - RD).buffer(RD, quad_segs=5)):      # (its corn
             if s1 - s0 < 0.01 or by.query(c.buffer(1.15), predicate='intersects').size == 0: continue
             w0, w1 = w0 * side, w1 * side; h = PW / 2; q = [p0 + w0 * h, p1 + w1 * h, p1 - w1 * h, p0 - w0 * h]; M = at(*((p0 + p1) / 2)); u0 = s0 - round(s0 / pm) * pm
             M.quad([(v[0], PY, v[1]) for v in q], (0, 1, 0), [(u0, 0), (u0 + s1 - s0, 0), (u0 + s1 - s0, PW), (u0, PW)], pl, 1); nl += 1
+_g2 = lambda q: (np.asarray(q) - (GATE2['x'], GATE2['z'])) @ np.array([[math.cos(GATE2['ry']), math.sin(GATE2['ry'])], [-math.sin(GATE2['ry']), math.cos(GATE2['ry'])]])      # (as the real entrance sees it: across to its right, out from it)
+entry = lambda q: (lambda v: abs(v[0]) < 10.5 and -7 < v[1] < 10)(_g2(q))      # (that much is all from its photo: park_gate2.js)
 fives = []; FA, FB = 1.2, 0.9      # (half its length along the road, half across)
 for ln, side, kind, a, b in sorted(kerbs, key=lambda k: k[3] - k[4]):
     s = a + 2
     while s < b - 2:
         p = np.array(ln.interpolate(s).coords[0]); A, B = (np.array(ln.interpolate(min(ln.length, max(0, s + d))).coords[0]) for d in (-1.6, 1.6)); u = (B - A) / (np.linalg.norm(B - A) + 1e-9); w = np.array([-u[1], u[0]]) * side; s += 2
-        if np.linalg.norm(B - A) < 3.15: continue
+        if np.linalg.norm(B - A) < 3.15 or entry(p): continue
         c = p - w * 1.72; box_ = Polygon([c + u * FA + w * FB, c - u * FA + w * FB, c - u * FA - w * FB, c + u * FA - w * FB])
         if not road.contains(box_.buffer(0.1)) or not road.contains(Point(p - w * 4.2)) or any(np.linalg.norm(c - g) < 34 for g in fives): continue
         t = u if np.array([u[1], -u[0]]) @ w > 0 else -u; o = np.array([t[1], -t[0]]); fives.append(c); M = at(*c)      # (t: the way you'd be driving with this kerb on your left; o: to your left)
@@ -358,7 +361,7 @@ for p, n in steps:
             y = TOP - k * RISE; b0, b1 = top + k * TREAD, top + (k + 1) * TREAD; q = [X(-SW, sg * b0), X(SW, sg * b0), X(SW, sg * b1), X(-SW, sg * b1)]; yy = y - RISE
             M.quad([(q[0][0], yy, q[0][1]), (q[1][0], yy, q[1][1]), (q[2][0], yy, q[2][1]), (q[3][0], yy, q[3][1])], (0, 1, 0), [(0, 0), (2 * SW, 0), (2 * SW, TREAD), (0, TREAD)], sl, [0.8, 0.8, 1.1, 1.1])
             M.quad([(q[0][0], yy, q[0][1]), (q[1][0], yy, q[1][1]), (q[1][0], y, q[1][1]), (q[0][0], y, q[0][1])], (n[0] * sg, 0, n[1] * sg), [(0, 0), (2 * SW, 0), (2 * SW, RISE), (0, RISE)], sl, 0.85)
-    q = [X(-SW, -top), X(SW, -top), X(SW, top), X(-SW, top)]; M.quad([(a[0], TOP, a[1]) for a in q], (0, 1, 0), [(0, 0), (2 * SW, 0), (2 * SW, 2 * top), (0, 2 * top)], sl, 1.05)
+    q = [X(-SW, -top), X(SW, -top), X(SW, top), X(-SW, top)]; M.quad([(a[0], TOP + 0.012, a[1]) for a in q], (0, 1, 0), [(0, 0), (2 * SW, 0), (2 * SW, 2 * top), (0, 2 * top)], sl, 1.05)
     for sd in (1, -1):      # the side walls, sloping with the steps, standing a hand's rail higher
         for sg in (-1,):
             pr = [(-0.45, TOP + 0.95), (top, TOP + 0.95), (top + run, 0.95), (top + run + 0.25, 0.95)]
@@ -428,15 +431,16 @@ for ln, hh, dd, gate in rows:
                 if gate < 2:
                     t = rg.uniform(3, 12)
                     while t < Lh - 2: HT.append(a + (b - a) * t / Lh); t += rg.uniform(7, 19)
-rb = random.Random(41); GA = np.array([GATE['x'], GATE['z']]); slab_ = lambda d: Polygon([GA + GATE['u'] * a * (GATE['w'] / 2 + bound.WING + 1.4) + GATE['n'] * b * d for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]); gateland = slab_(9); BUSH = []; nb = 0
-open_ = unary_union([L['road'].buffer(0.75), L['drive'].buffer(0.6), L['path'].buffer(0.5), L['cars'].buffer(0.6), L['track'].buffer(0.35), ramp.buffer(0.35), streams.buffer(0.9), slab_(0.6)] + [f.buffer(0.7) for f in feet])
+rb = random.Random(41); GA = np.array([GATE['x'], GATE['z']]); slab_ = lambda d, g=GATE, r=bound.WING + 1.4: Polygon([np.array([g['x'], g['z']]) + g['u'] * a * (g['w'] / 2 + r) + g['n'] * b * d for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]); gateland = slab_(9).union(slab_(7, GATE2, 4.6)); BUSH = []; nb = 0
+open_ = unary_union([L['road'].buffer(0.75), L['drive'].buffer(0.6), L['path'].buffer(0.5), L['cars'].buffer(0.6), L['track'].buffer(1.1), ramp.buffer(1.1), streams.buffer(0.9), slab_(0.6), slab_(1.2, GATE2, 4.6)] + [f.buffer(0.7) for f in feet])
+low_ = lambda p: 0.66 + 0.34 * min(1, max(0, (wall.distance(Point(p)) - 100) / 40))      # (low enough along the sea's side of the park to see over, to the hill and the wall)
 for e in EDGES:
     for g in [q for q in getattr(e.difference(open_), 'geoms', [e.difference(open_)]) if q.geom_type == 'LineString' and q.length > 1.2]:
         for a, b in zip(g.coords, g.coords[1:]):
             a, b = np.array(a), np.array(b); Lh = np.linalg.norm(b - a); m = max(1, math.ceil(Lh / 9)); u = (b - a) / (Lh + 1e-9); w = np.array([-u[1], u[0]])
-            for t in range(m): KIT.hedge(a + (b - a) * t / m, a + (b - a) * (t + 1) / m, rb.uniform(1.75, 1.95), 1.25, rb, rb.uniform(0.78, 1.0), step=0.9, rough=1.7)
+            for t in range(m): KIT.hedge(a + (b - a) * t / m, a + (b - a) * (t + 1) / m, rb.uniform(1.75, 1.95) * low_(a + (b - a) * (t + 0.5) / m), 1.25, rb, rb.uniform(0.78, 1.0), step=0.9, rough=1.7)
             t = rb.uniform(0.2, 0.8)
-            while t < Lh - 0.2: BUSH.append((*(a + u * t + w * rb.choice((-1, 1)) * rb.uniform(0.12, 0.42)), rb.uniform(0, 6.28), rb.uniform(1.55, 2.25), rb.randint(1, 3))); t += rb.uniform(1.1, 2.0)
+            while t < Lh - 0.2: BUSH.append((*(a + u * t + w * rb.choice((-1, 1)) * rb.uniform(0.12, 0.42)), rb.uniform(0, 6.28), rb.uniform(1.55, 2.25) * low_(a + u * t), rb.randint(1, 3))); t += rb.uniform(1.1, 2.0)
             hedged.append(LineString([a, b]).buffer(0.62, cap_style='flat')); nb += Lh
 say(round(nb), 'm of hedge round the community,', len(BUSH), 'bushes in it')
 hedged = unary_union(hedged); bases_ = []; bases = []; fu = L['future'].buffer(-6)
@@ -477,12 +481,15 @@ for t in GD['things']: put(t[0] + ('+' if len(t) > 6 else ''), *t[1:6])
 posts += GD['posts']
 say('..low lights down the ')
 # low lights down the roads, on the grass just back from the kerb; a planter by some of the homes' decks
-low = []; inpark = unary_union([h['foot'] for h in homes if 'foot' in h]).buffer(45); prepare(inpark); hardby = unary_union([L['drive'], L['path'], L['cars']]); hardT = dress.Tiles(hardby); roadT = dress.Tiles(L['road']); streamT = dress.Tiles(streams); signT = dress.Tiles(unary_union([L['drive'], L['path'], L['road'], L['cars'], streams, wallp.buffer(5), L['pool'], L['wallpath']]))
+low = []; lamps = []; inpark = unary_union([h['foot'] for h in homes if 'foot' in h]).buffer(45); prepare(inpark); hardby = unary_union([L['drive'], L['path'], L['cars']]); hardT = dress.Tiles(hardby); roadT = dress.Tiles(L['road']); streamT = dress.Tiles(streams); signT = dress.Tiles(unary_union([L['drive'], L['path'], L['road'], L['cars'], streams, wallp.buffer(5), L['pool'], L['wallpath']]))
 for ln, side, kind, a, b in sorted([k for k in kerbs if k[2] == 2], key=lambda k: k[3] - k[4]):
     s = a + 0.8
     while s < b - 0.6:
         p = np.array(ln.interpolate(s).coords[0]); q = np.array(ln.interpolate(min(ln.length, s + 0.05)).coords[0]); u = (q - p) / (np.linalg.norm(q - p) + 1e-9); w = np.array([-u[1], u[0]]) * side; g = p + w * 0.42
-        if inpark.contains(Point(g)) and all((g[0] - l[0]) ** 2 + (g[1] - l[1]) ** 2 > 15 ** 2 for l in low) and solidT.far(Point(g), 0.7) and roadT.far(Point(g), 0.3) and hardT.far(Point(g), 0.35): low.append(g); put('op-bollard', g[0], g[1], math.atan2(-w[0], -w[1]), 1, 0, 0.12); s += 15
+        if inpark.contains(Point(g)) and not entry(g) and all((g[0] - l[0]) ** 2 + (g[1] - l[1]) ** 2 > 15 ** 2 for l in low) and solidT.far(Point(g), 0.7) and roadT.far(Point(g), 0.3) and hardT.far(Point(g), 0.35): 
+            low.append(g); s += 15
+            if all((g[0] - l[0]) ** 2 + (g[1] - l[1]) ** 2 > 42 ** 2 for l in lamps): lamps.append((g[0], g[1], math.atan2(-w[0], -w[1]))); posts.append((g[0], g[1], 0.14))      # (every so often it's a tall lantern: park_lamps.js)
+            else: put('op-bollard', g[0], g[1], math.atan2(-w[0], -w[1]), 1, 0, 0.12)
         else: s += 0.8
 for h in H:
     r = random.Random(h['i'] * 13 + 5)
@@ -495,13 +502,15 @@ PXT = [(1081,728,13,0),(1139,723,12,0),(1169,721,12,0),(1207,722,10,0),(1229,722
 k = 741.12 / 1904; tpos = []
 def tree(x, z, big, t):
     if club.KEEP.contains(Point(x, z)): return
-    if any((x - a) ** 2 + (z - b) ** 2 < 3.4 ** 2 for a, b in tpos): return
+    if entry((x, z)) or any((x - a) ** 2 + (z - b) ** 2 < 3.4 ** 2 for a, b in tpos): return
     tpos.append((x, z)); put('op-tree-1' if big else 'op-tree-2', x, z, rnd.uniform(0, 6.28), rnd.uniform(0.85, 1.25), t, 0.3)
 for px, py, r, light in PXT:
     c = F(np.array([px * k, py * k])); R = r * k * S
     for a in range(max(1, int(R / 1.6))):
         q = c + (np.array([math.cos(a * 2.4), math.sin(a * 2.4)]) * R * 0.72 * math.sqrt(a / max(1, R / 1.6)))
         if clear(q[0], q[1], 0.7): tree(q[0], q[1], not light or a % 3 == 0, 200 if light else 60)
+_c2, _s2 = math.cos(GATE2['ry']), math.sin(GATE2['ry']); _by = sorted(((GATE2['x'] + a * _c2 + b * _s2, GATE2['z'] - a * _s2 + b * _c2) for a in np.arange(6, 12, 0.4) for b in np.arange(1.5, 7.5, 0.4)), key=lambda q: (q[0] - GATE2['x'] - 7.8 * _c2 - 4 * _s2) ** 2 + (q[1] - GATE2['z'] + 7.8 * _s2 - 4 * _c2) ** 2); _by = next((q for q in _by if clear(q[0], q[1], 0.6)), None)
+if _by: tpos.append(_by); put('op-tree-1', _by[0], _by[1], 1.0, 1.2, 60, 0.3); say('the tree by the entrance', np.round(_g2(_by), 1))      # (hanging over from the right as you come up to the real entrance)
 say('..trees and thickets o')
 # trees and thickets out past the homes, thicker away from the roads; a few small ones down the grass strips and by the water
 country = L['rough'].union(L['meadow']).difference(unary_union(feet).buffer(12)).difference(L['road'].buffer(3.5)).difference(zones.buffer(0.8)).difference(L['sand'].buffer(12)); prepare(country); bx = page.buffer(60).bounds
@@ -553,28 +562,42 @@ for a, b, nm, wide, mid_ in RD['edges']:
     P = [tuple(RD['nodes'][a])] + [tuple(mid_[k:k + 2]) for k in range(0, len(mid_), 2)] + [tuple(RD['nodes'][b])]
     for g in (a, b): deg_[g] = deg_.get(g, 0) + 1
     if nm >= 0: by_.setdefault(nm, []).append((a, b, P, wide))
-roadB = L['road'].boundary; inmap = page.buffer(-16)
+roadB = L['road'].boundary; inmap = page.buffer(-16); wayT = dress.Tiles(L['cars'].union(L['drive'].buffer(-0.75)))
 for nm, Es in sorted(by_.items()):
-    n_ = {}
+    n_ = {}; Es = [e for e in Es if e[3] < 20] or Es      # (one that's that wide is a bit of car park)
     for a, b, P, w in Es: n_[a] = n_.get(a, 0) + 1; n_[b] = n_.get(b, 0) + 1
     for a, b, P, w in Es:
         for g, Pg in ((a, P), (b, P[::-1])):
             if n_[g] != 1: continue
-            ln = LineString(Pg); dead = deg_[g] == 1; best = None; lab = RD['names'][nm]; hw = min(1.5, 0.5 + len(lab) * 0.075) / 2
-            for s_ in np.arange(2.0 if dead else w * 0.4, min(ln.length * 0.6, 70), 0.5):
-                p = np.array(ln.interpolate(s_).coords[0]); q = np.array(ln.interpolate(s_ + 0.5).coords[0]); u = (q - p) / (np.linalg.norm(q - p) + 1e-9)
-                if not inmap.contains(Point(p)): continue
-                for sg in (1, -1):      # (sg 1: the left as you turn in to it)
-                    v = np.array([u[1], -u[0]]) * sg; ray = LineString([p, p + v * (w * 0.5 + 6)]).intersection(roadB)
-                    if ray.is_empty: continue
-                    k_ = min((np.array(c) for r in (getattr(ray, 'geoms', [ray])) for c in r.coords), key=lambda c: np.linalg.norm(c - p)); o = np.linalg.norm(k_ - p)
-                    if o > w * 0.5 + 3.2: continue
-                    f = -u + (-v) * 0.45 if not dead else -v; f = f / np.linalg.norm(f); t = np.array([f[1], -f[0]]); c = k_ + v * (0.55 + hw * abs(float(t @ v))); foot = LineString([c - t * (hw + 0.05), c + t * (hw + 0.05)]).buffer(0.12)
-                    if not lawnish.contains(foot) or not solidT.far(Point(c), hw + 0.5) or not signT.far(Point(c), hw * 0.9) or roadT.within(foot, 0.0) or any(math.hypot(c[0] - l[0], c[1] - l[1]) < hw + 0.5 for l in low) or any(math.hypot(c[0] - l[1], c[1] - l[2]) < 1.8 for l in signs): continue
-                    cost = s_ + (0 if sg == 1 else 1.5) + abs(o - w / 2) * 0.5
-                    if best is None or cost < best[0]: best = (cost, c, f, hw, s_)
-                if best and s_ > best[0] + 4: break
-            if best: signs.append([lab, round(float(best[1][0]), 2), round(float(best[1][1]), 2), round(math.atan2(best[2][0], best[2][1]), 3)]); posts.append((best[1][0], best[1][1], 0.3))
+            line_, at_, done_ = list(Pg), (b if g == a else a), {(a, b)}      # (and on round into the next bit of it, if this one's too tight for a sign)
+            while len(line_) and LineString(line_).length < 60:
+                nx = next(((a2, b2, P2) for a2, b2, P2, w2 in Es if (a2, b2) not in done_ and at_ in (a2, b2)), None)
+                if nx is None: break
+                a2, b2, P2 = nx; done_.add((a2, b2)); line_ += (P2 if a2 == at_ else P2[::-1])[1:]; at_ = b2 if a2 == at_ else a2
+            ln = LineString(line_); dead = deg_[g] == 1; best = None; lab = RD['names'][nm]; hw = min(1.5, 0.5 + len(lab) * 0.075) / 2
+            s0_ = next((v for v in np.arange(2.0 if dead else w * 0.4, ln.length, 0.5) if inmap.contains(ln.interpolate(v))), None)
+            if s0_ is None: say(lab, 'has an end off the edge of the map', Pg[0]); continue
+            for give in range(3):      # (where there's no lawn by the kerb: further back from it, on a slope, closer in to a hedge or a wall; failing that, at the very edge of some paving)
+                for s_ in np.arange(s0_, max(s0_ + 6, min(ln.length * 0.6, s0_ + 70)) if give else min(ln.length * 0.6, s0_ + 70), 0.5):
+                    if s_ + 0.5 > ln.length: break
+                    p = np.array(ln.interpolate(s_).coords[0]); q = np.array(ln.interpolate(s_ + 0.5).coords[0]); u = (q - p) / (np.linalg.norm(q - p) + 1e-9)
+                    if not inmap.contains(Point(p)): continue
+                    for sg in (1, -1):      # (sg 1: the left as you turn in to it)
+                        v = np.array([u[1], -u[0]]) * sg; ray = LineString([p, p + v * (w * 0.5 + 6 + give * 4)]).intersection(roadB)
+                        if ray.is_empty: continue
+                        k_ = min((np.array(c) for r in (getattr(ray, 'geoms', [ray])) for c in r.coords), key=lambda c: np.linalg.norm(c - p)); o = np.linalg.norm(k_ - p)
+                        if o > w * 0.5 + (3.2, 6.5, 9)[give]: continue
+                        f = -u + (-v) * 0.45 if not dead else -v; f = f / np.linalg.norm(f); t = np.array([f[1], -f[0]])
+                        for back in ((0,), (0, 0.5, 1.1, 1.8), (-0.15, 0, 0.6, 1.2, 1.8, 2.6))[give]:
+                            c = k_ + v * (0.55 + back + hw * abs(float(t @ v))); foot = LineString([c - t * (hw + 0.05), c + t * (hw + 0.05)]).buffer(0.12)
+                            if roadT.within(foot, 0.0) or not solidT.far(Point(c), hw + (0.5, 0.2, 0.05)[give]) or any(math.hypot(c[0] - l[0], c[1] - l[1]) < hw + (0.5, 0.25, 0.1)[give] for l in low) or any(math.hypot(c[0] - l[1], c[1] - l[2]) < 1.8 for l in signs): continue
+                            if give < 2 and (not lawnish.contains(foot) or not signT.far(Point(c), hw * (0.9, 0.3)[give])) or give == 0 and abs(float(G.y(c[0], c[1]))) > 0.03: continue
+                            if give == 2 and (streamT.within(foot, 0.3) or not wayT.far(Point(c), hw * 0.5)): continue
+                            cost = s_ + (0 if sg == 1 else 1.5) + abs(o - w / 2) * 0.5 + back
+                            if best is None or cost < best[0]: best = (cost, c, f, hw, s_)
+                    if best and s_ > best[0] + 4: break
+                if best: break
+            if best: signs.append([lab, round(float(best[1][0]), 2), round(float(best[1][1]), 2), round(math.atan2(best[2][0], best[2][1]), 3)] + ([round(float(G.y(best[1][0], best[1][1])), 2)] if abs(float(G.y(best[1][0], best[1][1]))) > 0.02 else [])); posts.append((best[1][0], best[1][1], 0.3))
             else: say('no room for', lab, Pg[0])
 say(len(things), 'things:', {k: sum(t[0] == k for t in things) for k in sorted({t[0] for t in things})}, len(signs), 'street names')
 # ================================================================ how far from anything solid; how far inside the road
@@ -627,11 +650,11 @@ def wtri(g):
     for p in polys(g):
         rings = [np.array(r.coords)[:-1] for r in (p.exterior, *p.interiors)]; V = np.concatenate(rings); t = earcut.triangulate_float64(V, np.cumsum([len(r) for r in rings]).astype(np.uint32)); b = len(P); P += V.round(2).tolist(); T += (t + b).tolist()
     return dict(p=[v for q in P for v in q], i=T)
-park = dict(cell=CELL, gr=GR, squares=index, streams=wtri(wetF.buffer(0.75).simplify(0.15)), sea=wtri(seaF.union(LF['sand'].buffer(6).intersection(seaF.buffer(8))).simplify(0.4)), steps=STEP, stepsize=dict(w=SW, h=TOP, n=NS, tread=TREAD, top=0.55), gate={**{k: rr(GATE[k], 3) for k in ('x', 'z', 'ry', 'w')}, 'y': 0, 'wing': bound.WING}, signs=signs, builds=[[rr(v) for c in p.simplify(0.2).exterior.coords for v in c] for p in Q['builds'] + Q['whites']], pool=[rr(v) for c in L['pool'].exterior.coords for v in c] if L['pool'].geom_type == 'Polygon' else [], poolside=[rr(v) for c in polys(L['poolside'])[0].simplify(0.1).exterior.coords for v in c], page=[rr(v) for c in C4 for v in c], limit=14, layers=LNAMES)
+park = dict(cell=CELL, gr=GR, squares=index, streams=wtri(wetF.buffer(0.75).simplify(0.15)), sea=wtri(seaF.union(LF['sand'].buffer(6).intersection(seaF.buffer(8))).simplify(0.4)), steps=STEP, stepsize=dict(w=SW, h=TOP, n=NS, tread=TREAD, top=0.55), gate={**{k: rr(GATE[k], 3) for k in ('x', 'z', 'ry', 'w')}, 'y': 0, 'wing': bound.WING}, gate2={**{k: rr(GATE2[k], 3) for k in ('x', 'z', 'ry', 'w')}, 'y': 0}, lamps=[[rr(l[0]), rr(l[1]), rr(l[2], 3), rr(float(G.y(l[0], l[1])))] for l in lamps], signs=signs, builds=[[rr(v) for c in p.simplify(0.2).exterior.coords for v in c] for p in Q['builds'] + Q['whites']], pool=[rr(v) for c in L['pool'].exterior.coords for v in c] if L['pool'].geom_type == 'Polygon' else [], poolside=[rr(v) for c in polys(L['poolside'])[0].simplify(0.1).exterior.coords for v in c], page=[rr(v) for c in C4 for v in c], limit=14, layers=LNAMES)
 # ================================================================ the far view (far.py)
 import far
 def fallF(x, z): p = points(x, z); a = distance(p, wallFp); b = distance(p, seaF); return -1.15 * a / (a + b + 1e-6)
-wallFp = wallF.buffer(WT / 2, cap_style='flat', join_style='mitre'); fz = far.write(os.path.join(OUT, 'far.bin'), LF, lay, [k for k in allk if meshes[k].v], CELL, page, wallF, WT, WH, fallF, KIT.far, [[rr(h['x']), rr(h['z']), rr(h['ry'], 4), h['des'], h['key'], h['num'], h['col'], h['ds'], h['i']] for h in H], [(t[1], t[2], t[4], 0 if t[0] == 'op-tree-1' else 1, t[5] & 255) for t in things if t[0].startswith('op-tree')], [[rr(t[1]), rr(t[2]), rr(t[3]), t[5]] for t in things if t[0] == 'car'], feet, ALLF, seaF, lambda F: None, GF)
+wallFp = wallF.buffer(WT / 2, cap_style='flat', join_style='mitre'); fz = far.write(os.path.join(OUT, 'far.bin'), LF, lay, [k for k in allk if meshes[k].v], CELL, page, wallF, WT, WH, fallF, KIT.far, [[rr(h['x']), rr(h['z']), rr(h['ry'], 4), h['des'], h['key'], h['num'], h['col'], h['ds'], h['i']] for h in H], [(t[1], t[2], t[4], 0 if t[0] == 'op-tree-1' else 1, t[5] & 255, round(float(G.y(t[1], t[2])), 2)) for t in things if t[0].startswith('op-tree')], [[rr(t[1]), rr(t[2]), rr(t[3]), t[5]] for t in things if t[0] == 'car'], feet, ALLF, seaF, lambda F: None, GF)
 say('the far view: %d KB, %d points, %d triangles (%d past the squares), %d houses beyond, %d trees' % (round(fz[0] / 1024), *fz[1:]))
 open(os.path.join(OUT, 'park.json'), 'w').write(json.dumps(park, separators=(',', ':')))
 say(len(index), 'squares,', round(total / 1024), 'KB,', tv, 'points,', ti, 'triangles (%d only close to, %d only from afar); park.json' % (tn, tf), round(os.path.getsize(os.path.join(OUT, 'park.json')) / 1024), 'KB; biggest', max((len(meshes[k].i) // 3, k) for k in meshes))

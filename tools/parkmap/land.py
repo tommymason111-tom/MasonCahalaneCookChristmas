@@ -6,7 +6,7 @@ import math
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy.ndimage import distance_transform_edt as edt, gaussian_filter
-from shapely import box as boxes, set_precision, intersection, is_empty, get_coordinates
+from shapely import intersects, box as boxes, set_precision, intersection, is_empty, get_coordinates
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union, nearest_points
 from lay import polys
@@ -56,6 +56,10 @@ class Land:
                 for b in range(m): out.append((X + a * e, Z + b * e, X + (a + 1) * e, Z + (b + 1) * e))
         if not out: return None, None
         o = np.array(out); B = boxes(o[:, 0], o[:, 1], o[:, 2], o[:, 3]); return B, unary_union(B)
+    def under(s, CZ, x0, z0, x1, z1, size=2.0):      # a plain sheet a little below all of it: where two pieces of it meet at a slope there's a hair's breadth between them here and there, and you'd see the sky through it. (squares, how high it is at a spot)
+        Z = CZ.buffer(0.3, join_style='mitre'); X, Y = np.meshgrid(np.arange(x0, x1, size), np.arange(z0, z1, size)); B = boxes(X.ravel(), Y.ravel(), X.ravel() + size, Y.ravel() + size); B = [b for b, k in zip(B, intersects(B, Z)) if k]
+        def y(x, z): return np.min([s.y(np.asarray(x) + a, np.asarray(z) + b) for a in np.arange(-size, size + 0.1, 0.5) for b in np.arange(-size, size + 0.1, 0.5)], 0) - 0.05
+        return B, y
     def drape(s, g, B):      # g cut up by the squares B: the pieces of it
         g = set_precision(g, 0.01); q = intersection(B, g); return [p for x in q[~is_empty(q)] for p in polys(set_precision(x, 0.01)) if p.area > 0.0008]
 
