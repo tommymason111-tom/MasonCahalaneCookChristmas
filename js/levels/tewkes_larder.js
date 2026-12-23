@@ -12,20 +12,21 @@ import { size as sizeOf, parts as thingParts } from '../things.js';
 import { stock } from './tewkes_open.js';
 import { part, merge, vcLambert } from '../geo.js';
 
-const PI = Math.PI;
+const PI = Math.PI, SC = 1.1;      // (the level's built 1.1 across and deep afterwards: tewkes.js. The things aren't: their sizes are real ones)
 export function fill(k, axis, a0, a1, y, zb, zf, ids, kind, { front = 0.05, high = 9 } = {}) {
   if (!has(ids)) return stock(k, axis, a0, a1, y, zb, zf, kind);
-  const S = k.sc || 1, L = (a1 - a0) * S, D = Math.abs(zf - zb) * S, dir = zf > zb ? 1 : -1, ry = axis === 'x' ? (dir > 0 ? 0 : PI) : dir * PI / 2, take = []; let w = 0;
-  for (const id of ids) { const s = sizeOf(id); if (s[1] > high || s[2] > D || w + s[0] + 0.03 * (take.length + 1) > L) continue; take.push([id, s]); w += s[0]; }
+  const S = SC, L = (a1 - a0) * S, D = Math.abs(zf - zb) * S, dir = zf > zb ? 1 : -1, ry = axis === 'x' ? (dir > 0 ? 0 : PI) : dir * PI / 2, take = []; let w = 0;
+  for (const id of ids) { const s = sizeOf(id); if (s[1] > high || s[2] > D || w + s[0] + 0.03 * (take.length + 1) > L) continue; take.push([id, s, 1]); w += s[0]; }
+  if (!take.length) { const s = sizeOf(ids[0]), q = (L - 0.012) / s[0]; if (q > 0.88 && s[1] < high && s[2] * q < D) { take.push([ids[0], [s[0] * q, s[1] * q, s[2] * q], q]); w = s[0] * q; } }      // (a narrow one: a shade smaller)
   const gap = Math.min(0.16, (L - w) / (take.length + 1)), spare = (L - w - gap * (take.length - 1)) / 2; let a = spare;
-  for (const [id, s] of take) { const d = Math.min(D - s[2] / 2 - 0.008, Math.max(s[2] / 2 + 0.005, D - front - s[2] / 2)), c = zb + dir * d / S, m = a0 + (a + s[0] / 2) / S; a += s[0] + gap;
-    axis === 'x' ? stand(k, id, m, y, c, ry) : stand(k, id, c, y, m, ry); }
+  for (const [id, s, q] of take) { const d = Math.min(D - s[2] / 2 - 0.008, Math.max(s[2] / 2 + 0.005, D - front - s[2] / 2)), c = zb + dir * d / S, m = a0 + (a + s[0] / 2) / S; a += s[0] + gap;
+    axis === 'x' ? stand(k, id, m, y, c, ry, { k: q }) : stand(k, id, c, y, m, ry, { k: q }); }
 }
 
 // (the level's built 1.1 across and deep afterwards: things aren't, so in a group that moves with it they're made that much smaller first)
-export function wearThing(group, id, at, { ry = 0, k = 1, S = 1.1 } = {}) { const c = Math.abs(Math.cos(ry)) > 0.5;
-  for (const [g, m] of thingParts(id)) { const o = new THREE.Mesh(g, m); o.position.set(...at); o.rotation.y = ry; o.scale.set(k / S, k, k / S); o.receiveShadow = !m.transparent; if (m.transparent) o.renderOrder = 3; group.add(o); } return c; }
-export function inDrawer(d, id) { const s = sizeOf(id), W = (d.w - 0.068) * 1.1, D = (d.d - 0.037) * 1.1, k = Math.min(1, W / s[0], D / s[2]); wearThing(d.group, id, [0, -d.h / 2 + 0.0325, -0.023 - (s[2] * k + (s[2] > 0.5 ? 0 : 0.02)) / 2.2], { k }); }
+export function wearThing(group, id, at, { ry = 0, k = 1, S = SC } = {}) {
+  for (const [g, m] of thingParts(id)) { const o = new THREE.Mesh(g, m); o.position.set(...at); o.rotation.y = ry; o.scale.set(k / S, k, k / S); o.receiveShadow = !m.transparent; if (m.transparent) o.renderOrder = 3; group.add(o); } }
+export function inDrawer(d, id) { const s = sizeOf(id), W = (d.w - 0.068) * SC, D = (d.d - 0.037) * SC, k = Math.min(1, W / s[0], D / s[2]); wearThing(d.group, id, [0, -d.h / 2 + 0.0325, -0.023 - (s[2] * k + (s[2] > 0.5 ? 0 : 0.02)) / 2.2], { k }); }
 
 // a worktop w x h x d (its middle at x, y, z) with an oval hole in it (its middle at hx, hz, rx across and rz deep), of the same stone as the rest: a flat top with
 // the hole, and its four edges. What's solid goes round the hole; the sink's bottom at `base`
