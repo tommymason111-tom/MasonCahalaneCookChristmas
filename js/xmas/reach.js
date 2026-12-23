@@ -184,7 +184,7 @@ export class Reach {
     p.hands.forEach((h, i) => { const A = h.aim, S = this.sides[i]; if (!A) return;
       if (h.door) this.holding(h, dt, off);
       const free = !off && h.tracked && !h.held && !h.heldPart && !h.remoteGrab && !h.extra && !h.door;
-      if (free) this.find(h); else { A.k = A.x = A.H = null; }
+      if (free) { this.find(h); if (h.teddy && !A.near) A.k = A.x = A.H = null; } else { A.k = A.x = A.H = null; }      // (your hand's on Teddy: only what's right by it, nothing across the room)
       this.show(h, S, A, dt); this.lock(h, A, dt); });
     this.paint.opacity = (0.44 + 0.1 * this.pulse) * (p.hands.some(h => h.door) ? 0.5 : 1);
     for (const D of this.doors) for (const H of D.handles) if (H.mesh.visible !== H.lit > 0) H.mesh.visible = H.lit > 0;

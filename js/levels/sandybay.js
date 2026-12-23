@@ -257,7 +257,7 @@ export async function buildSandyBay(scene, sel = {}) {
   const skyRig = new THREE.Group(); skyRig.userData.withEye = true; scene.add(skyRig);      // (centred on whichever eye's looking: stereo.js)
   // a big winter sky: a soft gradient (blue overhead, a pale estuary haze at the horizon), the low sun's glow
   const sky = new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.ShaderMaterial({
-    uniforms: { uZen: { value: new THREE.Color(0.21, 0.42, 0.86) }, uMid: { value: new THREE.Color(0.62, 0.84, 1.20) }, uHor: { value: new THREE.Color(1.12, 1.24, 1.36) }, uLow: { value: new THREE.Color(1.0, 1.1, 1.2) }, uSun: { value: SUN_DIR.clone() } },
+    uniforms: { uZen: { value: new THREE.Color(0.24, 0.52, 1.08) }, uMid: { value: new THREE.Color(0.86, 1.18, 1.62) }, uHor: { value: new THREE.Color(1.75, 1.88, 2.05) }, uLow: { value: new THREE.Color(1.5, 1.62, 1.76) }, uSun: { value: SUN_DIR.clone() } },
     vertexShader: 'varying vec3 vDir; void main() { vDir = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p; gl_Position.z = p.w * 0.99999; }',
     fragmentShader: `uniform vec3 uZen, uMid, uHor, uLow, uSun; varying vec3 vDir;
       void main() { vec3 d = normalize(vDir); float h = d.y;
@@ -271,7 +271,7 @@ export async function buildSandyBay(scene, sel = {}) {
   await step();
   sky.renderOrder = -100; sky.frustumCulled = false;
   skyRig.add(sky);
-  const clouds = new THREE.Mesh(new THREE.SphereGeometry(34, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.52), new THREE.MeshBasicMaterial({ map: cloudTex(), side: THREE.BackSide, transparent: true, depthWrite: false, fog: false })); await step();
+  const clouds = new THREE.Mesh(new THREE.SphereGeometry(34, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.52), new THREE.MeshBasicMaterial({ map: cloudTex(), color: new THREE.Color(2.5, 2.5, 2.55), side: THREE.BackSide, transparent: true, depthWrite: false, fog: false })); await step();
   clouds.renderOrder = -98; clouds.frustumCulled = false; skyRig.add(clouds);
   clouds.material.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  gl_Position.z = gl_Position.w * 0.99998;'); };      // (behind everything, however far off: they're see-through, so they're drawn after it)
   sky.onBeforeRender = (r, sc, cam) => { _skyV.setFromMatrixPosition(cam.matrixWorld); if (skyRig.position.distanceToSquared(_skyV) > 1e-6) { skyRig.position.copy(_skyV); skyRig.updateMatrixWorld(true); } };

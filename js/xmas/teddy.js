@@ -1,16 +1,7 @@
-// TEDDY: the Cahalanes' toy poodle (Lisa's baby). In both houses, in every mode.
+// TEDDY: the Cahalanes' poodle (Lisa's baby). In both houses, in every mode.
 //
-// THE DOG: made here, no assets. A white curly coat of clustered lumpy balls (each one pushed in and out by a little
-// 3D noise, and darker in its dips, so it reads as curls), a pom-pom topknot, long fluffy ears, fluffy legs with pom-pom
-// "bracelets" at the paws, a pom-pom tail, a smooth clipped muzzle, dark eyes and nose, and a red Christmas collar with
-// a green bow and a little gold bell. ~38 cm at the shoulder. ONE skinned mesh (one draw call, ~6k triangles), each
-// ball fixed to one of 16 bones: body, neck, head, ears, tongue, tail and two bones a leg.
-//
-// HOW HE MOVES: a 4-leg gait on one phase: a lateral walk (left hind, left fore, right hind, right fore, a quarter of a
-// stride apart) blending into a trot (diagonal pairs together) as he speeds up; each paw's stride matched to how fast he
-// really goes, lifted in the swing; the legs solved with two-bone IK (front "elbows" back, hind knees forward). Stood
-// about he sniffs, wags, sits and lies down; he sits up and begs, stands up on his back legs for a kiss, and wiggles
-// when you make a fuss of him.
+// What he looks like and how he moves is teddybody.js (Tommy's own model of him); how you play with him is teddyplay.js. This is what he
+// thinks, where he goes, and which pose goes with it.
 //
 // WHAT HE DOES (think()): follows Lisa about (just behind her, to one side); now and then wanders off round the house
 // or out into the garden to sniff about (Lisa: "Where's Teddy? TEDDY!", and she goes looking; finding him she gives him
@@ -20,13 +11,14 @@
 // He follows the level's nav grid round the furniture and is pushed out of it (room.blockers); he never blocks you:
 // he steps out of your way. You can't hit him or throw him: a tap on him (or a VR hand on him) is a pet.
 import * as THREE from 'three';
-import { ver, takeGeo, keepGeo } from '../piccache.js';
 import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
-import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { FLOOR } from '../ragdoll.js';
 import { nearBlockers } from '../perf.js';
 import { FOODS } from '../config.js';
 import { blobTex } from '../textures.js';
+import { Body, startTeddy } from './teddybody.js';
+import { Play } from './teddyplay.js';
+startTeddy();      // (on his way as soon as the page is)
 
 const TAU = Math.PI * 2;
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
@@ -36,134 +28,6 @@ const floorAt = (x, z) => (FLOOR.at ? FLOOR.at(x, z) : 0);
 const rnd = (a, b) => a + Math.random() * (b - a);
 // what a dog mustn't have (chocolate, and anything with raisins in), and what isn't food at all
 const NOT_FOR_DOGS = new Set(['qstreet', 'celebration', 'choc', 'selectbox', 'mincepie', 'pudding']);
-
-// ---------------------------------------------------------------------------
-// The model
-// ---------------------------------------------------------------------------
-// bones: where each joint is (metres, Teddy facing +z, paws on y = 0), and its parent
-const J = {
-  body: [0, 0.30, 0, null], neck: [0, 0.35, 0.12, 'body'], head: [0, 0.45, 0.17, 'neck'],
-  earL: [0.052, 0.478, 0.16, 'head'], earR: [-0.052, 0.478, 0.16, 'head'], tongue: [0, 0.428, 0.27, 'head'],
-  tail: [0, 0.335, -0.155, 'body'],
-  uFL: [0.05, 0.27, 0.115, 'body'], lFL: [0.05, 0.15, 0.115, 'uFL'], uFR: [-0.05, 0.27, 0.115, 'body'], lFR: [-0.05, 0.15, 0.115, 'uFR'],
-  uHL: [0.052, 0.27, -0.115, 'body'], lHL: [0.052, 0.15, -0.115, 'uHL'], uHR: [-0.052, 0.27, -0.115, 'body'], lHR: [-0.052, 0.15, -0.115, 'uHR'],
-};
-const BONE_NAMES = Object.keys(J);
-const L1 = 0.12, L2 = 0.125;        // thigh / shin (hip 0.27 -> knee 0.15 -> paw 0.025)
-const LEGS = [      // name, front?, side (+1 left), phase offset walking / trotting
-  { u: 'uFL', l: 'lFL', front: true, side: 1, w: 0.25, t: 0.5 }, { u: 'uFR', l: 'lFR', front: true, side: -1, w: 0.75, t: 1.0 },
-  { u: 'uHL', l: 'lHL', front: false, side: 1, w: 0.0, t: 0.0 }, { u: 'uHR', l: 'lHR', front: false, side: -1, w: 0.5, t: 0.5 },
-];
-
-// a little smooth 3D noise (for the curls)
-function hash3(x, y, z) { let h = (x * 374761393 + y * 668265263 + z * 1274126177) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967295; }
-function vnoise(x, y, z) {
-  const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), xf = x - xi, yf = y - yi, zf = z - zi;
-  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf), w = zf * zf * (3 - 2 * zf);
-  const l = (a, b, t) => a + (b - a) * t;
-  const c = (i, j, k) => hash3(xi + i, yi + j, zi + k);
-  return l(l(l(c(0, 0, 0), c(1, 0, 0), u), l(c(0, 1, 0), c(1, 1, 0), u), v), l(l(c(0, 0, 1), c(1, 0, 1), u), l(c(0, 1, 1), c(1, 1, 1), u), v), w);
-}
-
-let coat = null;      // (his shape, made once: he's the same dog in the next house)
-function teddyShape() {
-  const parts = [], col = new THREE.Color(), base = new THREE.Color();
-  const tag = (g, bone, colorFn) => {
-    for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
-    const n = g.attributes.position.count, ci = new Float32Array(n * 3), si = new Uint16Array(n * 4), sw = new Float32Array(n * 4), bi = BONE_NAMES.indexOf(bone);
-    for (let i = 0; i < n; i++) { colorFn(i, col); ci[i * 3] = col.r; ci[i * 3 + 1] = col.g; ci[i * 3 + 2] = col.b; si[i * 4] = bi; sw[i * 4] = 1; }
-    g.setAttribute('color', new THREE.BufferAttribute(ci, 3)); g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4));
-    parts.push(g);
-  };
-  const FUR = 0xf3efe7;
-  // a curl: a lumpy ball, pushed in and out by the noise, darker in the dips
-  // (`out`: which way is outward from whatever it's part of: its inner side is in the shade of the rest of the coat)
-  const lump = (x, y, z, r, bone, hex = FUR, out = null) => {
-    let g = new THREE.IcosahedronGeometry(r, 1); g.deleteAttribute('normal'); g.deleteAttribute('uv'); g = mergeVertices(g);
-    const p = g.attributes.position, nz = new Float32Array(p.count), tint = 0.92 + Math.random() * 0.16, warm = (Math.random() - 0.5) * 0.06;
-    for (let i = 0; i < p.count; i++) { const px = p.getX(i), py = p.getY(i), pz = p.getZ(i), wx = px + x, wy = py + y, wz = pz + z;
-      const n1 = vnoise(wx * 90, wy * 90, wz * 90), n2 = vnoise(wx * 210 + 7, wy * 210 + 3, wz * 210 + 11), n = 0.6 * n1 + 0.4 * n2;
-      const k = 1 + 0.22 * (n - 0.5); p.setXYZ(i, px * k + x, py * k + y, pz * k + z);
-      const ao = out ? clamp(0.55 + 0.55 * (px * out.x + py * out.y + pz * out.z) / r, 0.35, 1) : 1;
-      nz[i] = (0.7 + 0.45 * n) * (0.55 + 0.45 * ao); }
-    g.computeVertexNormals();
-    base.setHex(hex);
-    tag(g, bone, (i, c) => { const s = nz[i] * tint; c.setRGB(Math.min(1, base.r * s * (1 + warm)), Math.min(1, base.g * s), Math.min(1, base.b * s * (1 - warm))); });
-  };
-  const OUT = new THREE.Vector3();
-  const ball = (x, y, z, r, bone, hex, sx = 1, sy = 1, sz = 1, seg = 10) => {
-    const g = new THREE.SphereGeometry(r, seg, Math.max(6, seg * 0.7 | 0)); g.scale(sx, sy, sz); g.translate(x, y, z);
-    base.setHex(hex); tag(g, bone, (i, c) => c.copy(base));
-  };
-  // a cluster: n curls over a ball of radius R round (x, y, z), on one bone, plus a core so there are no gaps
-  const cluster = (x, y, z, R, n, r, bone, hex = FUR, keep = null) => {
-    ball(x, y, z, R * 0.95, bone, new THREE.Color(hex).multiplyScalar(0.72).getHex(), 1, 1, 1, 8);
-    for (let i = 0; i < n; i++) { const yy = 1 - 2 * (i + 0.5) / n, rr = Math.sqrt(1 - yy * yy), a = i * 2.39996 + 0.5;
-      const px = x + Math.cos(a) * rr * R, py = y + yy * R, pz = z + Math.sin(a) * rr * R;
-      if (keep && !keep(px, py, pz)) continue;
-      lump(px, py, pz, r * rnd(0.85, 1.15), bone, hex, OUT.set(px - x, py - y, pz - z).normalize()); }
-  };
-  // ---- body: a fluffy barrel ----
-  ball(0, 0.30, 0, 1, 'body', 0xd9d3c7, 0.072, 0.072, 0.15, 12);
-  for (let i = 0; i < 64; i++) { const yy = 1 - 2 * (i + 0.5) / 64, rr = Math.sqrt(1 - yy * yy), a = i * 2.39996;
-    const px = Math.cos(a) * rr * 0.07, py = 0.30 + Math.sin(a) * rr * 0.072, pz = yy * 0.155;
-    lump(px, py, pz, rnd(0.03, 0.036), 'body', FUR, OUT.set(px / 0.07, (py - 0.30) / 0.072, pz / 0.155).normalize()); }
-  // ---- neck, and the collar on it ----
-  for (let i = 0; i < 5; i++) { const t = i / 4; lump(Math.sin(i * 2.1) * 0.012, 0.345 + t * 0.085, 0.115 + t * 0.05, 0.036, 'neck'); }
-  { const c = new THREE.Vector3(0, 0.385, 0.14), n = new THREE.Vector3(0, 0.085, 0.05).normalize(), q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), n);
-    const ring = new THREE.TorusGeometry(0.047, 0.0085, 6, 22); ring.applyQuaternion(q); ring.translate(c.x, c.y, c.z); base.setHex(0xc4121f); tag(ring, 'neck', (i, cc) => cc.copy(base));
-    const fd = new THREE.Vector3(0, -n.z, n.y).multiplyScalar(-1);      // (forward and down off the collar: where the bell hangs)
-    if (fd.z < 0) fd.multiplyScalar(-1);
-    const fp = c.clone().addScaledVector(fd, 0.052);
-    ball(fp.x, fp.y - 0.012, fp.z + 0.004, 0.0115, 'neck', 0xf2c14e, 1, 1, 1, 10);                 // the bell
-    ball(fp.x, fp.y - 0.02, fp.z + 0.012, 0.003, 'neck', 0x3a2a10, 1, 1, 1, 6);                    // (its slot)
-    ball(fp.x + 0.015, fp.y + 0.004, fp.z + 0.003, 0.012, 'neck', 0x1d7a3a, 1, 0.65, 0.45, 8);     // the bow
-    ball(fp.x - 0.015, fp.y + 0.004, fp.z + 0.003, 0.012, 'neck', 0x1d7a3a, 1, 0.65, 0.45, 8);
-    ball(fp.x, fp.y + 0.004, fp.z + 0.006, 0.0055, 'neck', 0x15602c, 1, 1, 1, 6); }
-  // ---- head: the skull (curls round the back and sides, the face clipped), topknot, muzzle, eyes, nose ----
-  const face = (x, y, z) => !(z > 0.205 && y < 0.478);
-  cluster(0, 0.458, 0.178, 0.04, 16, 0.028, 'head', FUR, face);
-  ball(0, 0.456, 0.19, 0.046, 'head', 0xf1ece3, 1, 0.95, 1, 12);                                   // (the clipped face)
-  cluster(0, 0.515, 0.172, 0.042, 14, 0.03, 'head', 0xf6f3ed);                                     // the topknot pom-pom
-  ball(0, 0.438, 0.25, 0.025, 'head', 0xf4f0e9, 1, 0.9, 1.65, 12);                                 // the muzzle
-  ball(0, 0.442, 0.289, 0.0125, 'head', 0x14100e, 1.15, 0.9, 1, 10);                               // the nose
-  ball(0, 0.426, 0.26, 0.012, 'head', 0x5a2e2a, 1.3, 0.35, 1.4, 8);                               // (the mouth line)
-  for (const s of [1, -1]) {
-    ball(s * 0.023, 0.462, 0.232, 0.0095, 'head', 0x0c0806, 1, 1, 0.8, 10);                        // the eyes
-    ball(s * 0.0205, 0.4655, 0.2395, 0.0026, 'head', 0xffffff, 1, 1, 1, 6);                         // (a glint)
-    ball(s * 0.024, 0.471, 0.228, 0.008, 'head', 0xd6cfc2, 1.6, 0.5, 0.8, 8);                       // (a brow)
-  }
-  ball(0, 0.428, 0.28, 0.011, 'tongue', 0xe86a7d, 1.1, 0.35, 1.9, 8);                              // the tongue (out when he's happy)
-  // ---- ears: long and fluffy, hanging from the sides of the head ----
-  for (const [s, bone] of [[1, 'earL'], [-1, 'earR']]) for (let i = 0; i < 8; i++) { const t = i / 7;
-    lump(s * (0.06 + 0.012 * Math.sin(t * 3) + (i % 2) * 0.008), 0.47 - t * 0.11, 0.16 - t * 0.012 + ((i % 3) - 1) * 0.008, 0.026 - t * 0.003, bone, 0xe8e2d7); }
-  // ---- legs: fluffy thighs, slimmer shins, a pom-pom round each paw ----
-  for (const L of LEGS) { const [x, , z] = J[L.u];
-    for (let i = 0; i < 4; i++) lump(x + (i % 2 ? 0.006 : -0.004) * Math.sign(x), 0.258 - i * 0.033, z + (i % 2 ? 0.006 : -0.005), 0.028, L.u);
-    for (let i = 0; i < 2; i++) lump(x, 0.13 - i * 0.035, z, 0.021, L.l);
-    cluster(x, 0.042, z + 0.008, 0.021, 8, 0.019, L.l, 0xf2eee6);
-    ball(x, 0.012, z + 0.018, 0.016, L.l, 0x2c211c, 1, 0.5, 1.2, 8); }      // (the paw pads, under the pom-pom)
-  // ---- tail: a short stalk and a pom-pom ----
-  { const g = new THREE.CylinderGeometry(0.009, 0.012, 0.075, 6); g.rotateX(-0.45); g.translate(0, 0.37, -0.172); base.setHex(0xe6e0d4); tag(g, 'tail', (i, c) => c.copy(base)); }
-  cluster(0, 0.425, -0.195, 0.026, 10, 0.025, 'tail', 0xf6f3ed);
-
-  const geo = mergeGeometries(parts, false);
-  for (const g of parts) g.dispose();
-  return geo;
-}
-function buildTeddy() {
-  const key = 'geo|teddy|' + ver('js/xmas/teddy.js'), geo = coat || (coat = takeGeo(key, THREE)) || (coat = teddyShape()); if (!coat.kept) { coat.kept = true; keepGeo(key, 'geo|teddy', coat); }      // (kept on the device: piccache.js)
-  // the skeleton, in the bind pose
-  const bones = {}, list = [];
-  for (const n of BONE_NAMES) { const b = new THREE.Bone(); b.name = n; const [x, y, z, p] = J[n]; if (p) { const [px, py, pz] = J[p]; b.position.set(x - px, y - py, z - pz); bones[p].add(b); } else b.position.set(x, y, z); bones[n] = b; list.push(b); }
-  const mat = new THREE.MeshLambertMaterial({ vertexColors: true });
-  const mesh = new THREE.SkinnedMesh(geo, mat);
-  mesh.add(bones.body); mesh.updateMatrixWorld(true);
-  mesh.bind(new THREE.Skeleton(list));
-  mesh.frustumCulled = false;      // (small, always near Lisa; its bounds would need the skinned pose)
-  mesh.castShadow = true;
-  return { mesh, bones };
-}
 
 // a heart that pops up (a petting, a kiss)
 let heartTex = null;
@@ -181,24 +45,19 @@ function makeHeartTex() {
 // Teddy
 // ---------------------------------------------------------------------------
 const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _u = new THREE.Vector3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _e = new THREE.Euler(), _m = new THREE.Matrix4();
-const _X = new THREE.Vector3(1, 0, 0), _Y = new THREE.Vector3(0, 1, 0), _Z = new THREE.Vector3(0, 0, 1);
-// the pose, as numbers eased toward their targets each frame
-const PN = ['bodyY', 'bodyZ', 'pitch', 'roll', 'neck', 'headP', 'headY', 'headR', 'tailUp', 'wag', 'tongue', 'ear'];
-const LEGN = 8;      // (two angles a leg)
-
 export class Teddy {
   constructor(g) {
     this.g = g; const { scene, room } = g; this.room = room; this.scene = scene;
-    const { mesh, bones } = buildTeddy(); this.mesh = mesh; this.bones = bones;
-    this.root = new THREE.Group(); this.root.add(mesh); scene.add(this.root);
-    const blob = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), new THREE.MeshBasicMaterial({ map: blobTex(), transparent: true, depthWrite: false, opacity: 0.75 }));
-    blob.rotation.x = -Math.PI / 2; blob.position.y = 0.006; blob.scale.set(0.8, 1.15, 1); this.root.add(blob);
+    const body = this.body = new Body(); this.root = body.root; scene.add(this.root);
+    const blob = this.blob = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), new THREE.MeshBasicMaterial({ map: blobTex(), transparent: true, depthWrite: false, opacity: 0.75 }));
+    blob.rotation.x = -Math.PI / 2; blob.position.y = 0.006; blob.scale.set(0.8, 1.3, 1); this.root.add(blob);
     // hearts
     heartTex = heartTex || makeHeartTex();
     this.hearts = []; for (let i = 0; i < 4; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: heartTex, transparent: true, depthWrite: false, depthTest: false })); s.renderOrder = 13; s.visible = false; s.userData.t = 9; scene.add(s); this.hearts.push(s); }
     // where he is, which way he's facing, how fast he's going
     this.x = 0; this.z = 0; this.yaw = 0; this.vx = 0; this.vz = 0; this.speed = 0; this.ph = 0; this.t = Math.random() * 10;
-    this.P = new Float32Array(PN.length); this.T = new Float32Array(PN.length); this.LA = new Float32Array(LEGN); this.LT = new Float32Array(LEGN);
+    this.at = { x: 0, y: 0, z: 0, yaw: 0, speed: 0, lean: 0, held: false, eye: null, floor: (x, z) => clamp(floorAt(x, z), this.at.y - 0.17, this.at.y + 0.17) };      // (what his body's told: where he is, and what's under each paw)
+    this.look = new THREE.Vector3(); this.lookT = 0; this.lookAt = null; this.actT = rnd(4, 9); this.lieT = 0; this.wagPh = 0;
     this.mode = 'follow'; this.modeT = 0; this.idle = 'stand'; this.idleT = 3; this.stillT = 0;
     this.goal = null; this.goalV = new THREE.Vector2(); this.path = null; this.pathGoal = new THREE.Vector2(1e9, 1e9); this.repathT = 0; this.wantSpeed = 0; this.arriveR = 0.3;
     this.face = null; this.faceV = new THREE.Vector2();
@@ -209,6 +68,9 @@ export class Teddy {
     this.spots = room.nav ? room.nav.sampleSpots(70, 1.6) : (room.tommySpots || []).slice();
     const lisa = this.lisa(); const p0 = lisa ? this.ownerPos(_v) : _v.set(room.start.x, 0, room.start.z);
     this.place(p0.x + 0.6, p0.z + 0.4);
+    // (his mouth goes with his bark, whoever it was that made him bark)
+    const say = g.sfx; g.sfx = (n, at, v) => { if (at && (n === 'bark' || n === 'munch') && Math.abs(at.x - this.x) < 0.6 && Math.abs(at.z - this.z) < 0.6) { if (n === 'bark') body.act('bark', { again: true }); else if (body.name !== 'eat') body.act('chew', { dur: 0.6, again: true }); } return say(n, at, v); };
+    this.play = new Play(this);
     this.pose(0, true);
   }
   // Lisa (or you, if you're Lisa)
@@ -222,11 +84,12 @@ export class Teddy {
   }
   get pos() { return _u.set(this.x, floorAt(this.x, this.z), this.z); }
   // his head (world), for hearts, petting, eating
-  headPos(out) { this.bones.head.updateWorldMatrix(true, false); return out.set(0, 0.02, 0.05).applyMatrix4(this.bones.head.matrixWorld); }
-  mouthPos(out) { this.bones.head.updateWorldMatrix(true, false); return out.set(0, -0.022, 0.12).applyMatrix4(this.bones.head.matrixWorld); }
+  headPos(out) { return this.body.at('head', 0, 0.425, 0.245, out); }
+  mouthPos(out) { this.mouthT = this.t; return this.body.at('head', 0, 0.338, 0.352, out); }      // (asked for every picture while he's got something in it: he holds it a bit open)
 
   // ---------------- what he's up to ----------------
-  setMode(m) { this.mode = m; this.modeT = 0; this.goal = null; this.face = null; this.path = null; this.pathGoal.set(1e9, 1e9); }
+  floorAt(x, z) { return floorAt(x, z); }
+  setMode(m) { if (m !== 'play' && this.play && this.mode === 'play') { this.mode = m; this.play.stop(); } else if (this.play && m === 'nhPlay') this.play.lose(); this.mode = m; this.modeT = 0; this.goal = null; this.face = null; this.path = null; this.pathGoal.set(1e9, 1e9); }
   goTo(x, z, speed, arrive = 0.3) { if (!this.goal) this.goal = this.goalV; this.goal.set(x, z); this.wantSpeed = speed; this.arriveR = arrive; }
   stop() { this.goal = null; this.wantSpeed = 0; }
   distTo(x, z) { return Math.hypot(x - this.x, z - this.z); }
@@ -303,7 +166,7 @@ export class Teddy {
       case 'begYou': {   // you've got food: sat at your feet, looking up at you
         const ph = g.player.head, held = this.heldFood(), d = this.distTo(ph.x, ph.z);
         if (!held || held.dead || d > 4 || this.modeT > 20) { this.setMode('follow'); break; }
-        if (d > 0.75) this.goTo(ph.x, ph.z, 1.0, 0.7); else { this.stop(); this.idle = 'beg'; this.face = this.faceV.set(ph.x, ph.z); }
+        const low = this.play.eyeing > 0 && this.play.roam && this.distTo(held.pos.x, held.pos.z) > 0.42; if (low) this.goTo(held.pos.x, held.pos.z, 0.7, 0.38); else if (d > 0.75) this.goTo(ph.x, ph.z, 1.0, 0.7); else { this.stop(); this.idle = 'beg'; this.face = this.faceV.set(ph.x, ph.z); }
         break; }
       case 'kiss': {
         if (!this.meLisa && (!l || l.down)) { this.freeLisa(); this.setMode('follow'); break; }
@@ -342,6 +205,7 @@ export class Teddy {
         }
         break; }
       case 'pet': break;
+      case 'play': this.play.think(dt); break;
     }
     // Lisa looking for him
     if (this.searching) { const s = this.searching; s.t += dt; s.walkT -= dt;
@@ -438,99 +302,42 @@ export class Teddy {
   }
 
   // ---------------- the pose ----------------
-  // targets for this frame (T, LT), then everything eased toward them (P, LA), then onto the bones
+  // which pose goes with what he's up to, what he's looking at and how he's feeling: his body does the rest
   pose(dt, snap = false) {
-    const T = this.T, sp = this.speed, mw = sstep(0.03, 0.18, sp), t = this.t;
-    this.happyT -= dt; this.petT -= dt;
-    const happy = this.happyT > 0 || this.petT > 0;
-    let idle = this.goal && sp > 0.05 ? 'move' : this.petT > 0 ? 'wiggle' : this.idle;
-    if (idle === 'move' || mw > 0.5) idle = 'move';
-    this.curPose = idle;
-    // defaults: stood
-    T[0] = 0.30; T[1] = 0; T[2] = 0; T[3] = 0; T[4] = 0; T[5] = 0; T[6] = 0; T[7] = 0; T[8] = 0.2; T[10] = happy ? 1 : 0; T[11] = 0;
-    let legs = 'ik', hindSit = 0, frontUp = 0, lie = 0;
-    // ---- the gait: one phase; walk (lateral sequence) blending into a trot (diagonal pairs) ----
-    const trot = sstep(0.75, 1.25, sp), f = sp < 0.02 ? 0 : clamp(1.4 + 1.3 * sp, 1.4, 3.6);
-    this.ph = (this.ph + f * dt) % 1;
-    const duty = 0.64 - 0.16 * trot, stride = f > 0 ? sp / f : 0;
-    switch (idle) {
-      case 'move':
-        T[0] = 0.30 + (0.005 * Math.cos(TAU * 2 * this.ph) - 0.004) * mw; T[2] = 0.025 * Math.sin(TAU * 2 * this.ph) * trot * mw;
-        T[4] = -0.1 + (this.mode === 'wander' && !this.atSpot && sp < 1 ? 0.55 : 0); T[5] = 0.05 + 0.04 * Math.sin(TAU * 2 * this.ph) + (this.mode === 'wander' && sp < 1 ? 0.35 : 0);
-        T[8] = 0.35; break;
-      case 'sniff': T[4] = 0.65; T[5] = 0.55 + Math.sin(t * 9) * 0.06; T[6] = Math.sin(t * 1.3) * 0.35 + Math.sin(t * 7) * 0.05; T[8] = 0.25; break;
-      case 'eat': T[4] = 0.7; T[5] = 0.6 + Math.abs(Math.sin(t * 10)) * 0.18; T[6] = Math.sin(t * 5) * 0.08; T[8] = 0.3; break;
-      case 'sit': hindSit = 1; T[4] = -0.05; T[5] = 0.2 + Math.sin(t * 0.7) * 0.05; T[6] = Math.sin(t * 0.4) * 0.5; T[7] = Math.sin(t * 0.31) * 0.15; T[8] = -0.1; break;
-      case 'beg': hindSit = 1; T[4] = -0.25; T[5] = -0.25 + Math.sin(t * 2.2) * 0.05; T[7] = Math.sin(t * 1.4) * 0.22; T[8] = 0; T[10] = 1; break;
-      case 'lie': lie = 1; T[0] = 0.148; T[4] = 0.15; T[5] = -0.05; T[6] = Math.sin(t * 0.2) * 0.4; T[8] = -0.6; break;
-      case 'up': frontUp = 1; T[4] = 0.55; T[5] = 0.25; T[7] = Math.sin(t * 2) * 0.1; T[10] = 1; break;
-      case 'wiggle': T[3] = Math.sin(t * 14) * 0.18; T[6] = Math.sin(t * 14 + 1) * 0.25; T[4] = -0.15; T[5] = -0.1; T[10] = 1; T[8] = 0.4; break;
-      default: T[5] = Math.sin(t * 0.6) * 0.12; T[6] = Math.sin(t * 0.37) * 0.45 + Math.sin(t * 2.9) * 0.05; T[4] = Math.sin(t * 0.23) * 0.1; break;
-    }
-    // the body: sat (hips down, chest up), lying (all of him down), stood up on his back legs (for a kiss)
-    if (hindSit) { T[0] = 0.19; T[1] = -0.035; T[2] = -0.55; T[4] += 0.35; T[5] += 0.25; }
-    if (frontUp) { T[0] = 0.33; T[1] = -0.03; T[2] = -1.05; }
+    const B = this.body, W = B.want, sp = this.speed, t = this.t, held = !!this.carriedBy || this.play.holding;
+    this.happyT -= dt; this.petT -= dt; const happy = this.happyT > 0 || this.petT > 0;
+    let idle = this.goal && sp > 0.05 ? 'move' : this.petT > 0 && this.idle !== 'sit' && this.idle !== 'lie' ? 'wiggle' : this.idle; if (sp > 0.12) idle = 'move';
+    // (lying down turns into flat out, then curled up asleep, if nobody disturbs him; getting up again he has a stretch or a shake)
+    this.lieT = idle === 'lie' ? this.lieT + dt : 0; if (idle !== 'lie' && this.curPose === 'lie' && !held) { this.up = this.lieWas > 8 ? 1 : 0; } this.lieWas = this.lieT || this.lieWas;
+    if (this.up && idle === 'stand' && sp < 0.05) { this.up = 0; B.act(Math.random() < 0.6 ? 'stretch' : 'shake'); }
+    this.curPose = idle; const P = this.play.pose; W.pose = P || (idle === 'wiggle' || idle === 'move' ? 'stand' : idle === 'lie' ? (this.lieT > 16 ? 'curl' : this.lieT > 7 ? 'rest' : 'lie') : idle);
     // the tail: up and wagging, faster when he's happy
-    this.wagK += ((happy ? 1 : idle === 'lie' ? 0.15 : idle === 'move' ? 0.45 : 0.35) - this.wagK) * Math.min(1, dt * 3);
-    this.wagPh = (this.wagPh || 0) + dt * (4 + this.wagK * 9);
-    T[9] = Math.sin(this.wagPh * TAU * 0.5) * (0.25 + 0.6 * this.wagK);
-    T[8] += 0.25 * this.wagK;
-    // ease toward it (the gait's quick, the rest smooth)
-    const P = this.P, kk = snap ? 1 : 1 - Math.exp(-dt * (idle === 'move' ? 10 : 5));
-    for (let i = 0; i < PN.length; i++) P[i] += (T[i] - P[i]) * (i === 9 || i === 3 ? 1 : kk);
+    this.wagK += ((happy ? 1 : idle === 'lie' ? 0.1 : idle === 'move' ? 0.42 : idle === 'beg' || idle === 'up' ? 0.7 : 0.3) - this.wagK) * Math.min(1, dt * 3); W.happy = clamp(this.wagK, 0, 1); W.wag = null;
+    // his mouth: open a bit round whatever's in it; tongue out when he's been running about, or he's pleased
+    const full = this.t - (this.mouthT ?? -9) < 0.12 && this.mode !== 'food' && this.mode !== 'follow' || this.play.mouthful; this.puff = clamp((this.puff || 0) + dt * (sp > 1.4 ? 0.3 : sp > 0.7 ? 0.05 : -0.12), 0, 1);
+    W.mouth = full ? 0.32 : 0; W.pant = full || idle === 'sniff' || idle === 'eat' || W.pose === 'curl' || W.pose === 'rest' ? 0 : clamp(Math.max(this.puff * 1.6 - 0.25, happy ? 0.7 : 0, idle === 'beg' ? 0.35 : 0), 0, 1);
+    W.ears = idle === 'beg' || idle === 'up' ? 0.5 : happy ? -0.1 : 0; W.sniff = this.mode === 'wander' && sp < 1 && idle === 'move' ? 0.5 : 0; W.lids = this.play.lids; W.lean = this.play.lean; W.leanY = this.play.leanY;
+    this.lookAbout(dt, idle); this.fidget(dt, idle, held, happy);
     // where he stands: halfway between what's under his front paws and what's under his back ones, tipped to match (over a kerb or up a step his
-    // front end goes first, and each paw's on its own bit of floor: above). A bigger drop than he could stand across isn't a step
-    const f0 = floorAt(this.x, this.z), hx = Math.sin(this.yaw) * 0.16, hz = Math.cos(this.yaw) * 0.16, near = (f) => Math.abs(f - f0) < 0.2 ? f : f0, ff = near(floorAt(this.x + hx, this.z + hz)), fb = near(floorAt(this.x - hx, this.z - hz)); let fy = (ff + fb) / 2 - Math.abs(ff - fb) * 0.2;      // (a little lower across a step, so the back ones reach)
-    const lean = lie || hindSit || frontUp ? 0 : -Math.atan2(ff - fb, 0.34); if (lie || hindSit || frontUp) fy = Math.max(f0, ff, fb); this.slope = snap ? lean : (this.slope || 0) + (lean - (this.slope || 0)) * (1 - Math.exp(-dt * 12));
+    // front end goes first, and each paw's on its own bit of floor). A bigger drop than he could stand across isn't a step
+    const A = this.at, f0 = floorAt(this.x, this.z), hx = Math.sin(this.yaw) * 0.17, hz = Math.cos(this.yaw) * 0.17, near = (f) => Math.abs(f - f0) < 0.2 ? f : f0, ff = near(floorAt(this.x + hx, this.z + hz)), fb = near(floorAt(this.x - hx, this.z - hz)); let fy = (ff + fb) / 2 - Math.abs(ff - fb) * 0.2;      // (a little lower across a step, so the back ones reach)
+    const flat = idle !== 'move' && idle !== 'stand' && idle !== 'wiggle' && idle !== 'sniff' && idle !== 'eat' || !!P, lean = flat ? 0 : -Math.atan2(ff - fb, 0.34); if (flat) fy = Math.max(f0, ff, fb); this.slope = snap ? lean : (this.slope || 0) + (lean - (this.slope || 0)) * (1 - Math.exp(-dt * 12));
     const was = this.root.position; if (!snap && was.y > fy && Math.hypot(was.x - this.x, was.z - this.z) < 0.5) fy = clamp(fy, was.y - dt * 1.6, was.y + dt * 2.2);
-    const standY = fy;
-    // ---- the legs ----
-    const B = this.bones, by = P[0], bz = P[1], pitch = P[2] + (this.slope || 0), cp = Math.cos(pitch), spn = Math.sin(pitch);
-    const LT = this.LT;
-    for (let i = 0; i < 4; i++) {
-      const L = LEGS[i], hj = J[L.u], hy0 = hj[1], hz0 = hj[2], ly = hy0 - J.body[1], lz = hz0 - J.body[2];
-      // the hip, where the body has it (pitched about the body's middle)
-      const hipY = by + ly * cp - lz * spn, hipZ = bz + ly * spn + lz * cp;
-      let a1, a2;
-      if (L.front && frontUp) { a1 = -0.75 + Math.sin(t * 3 + i) * 0.08; a2 = 1.5; }       // (paws up, a little bend)
-      else if (lie) { if (L.front) { a1 = -1.45; a2 = 0.2; } else { a1 = -1.35; a2 = 2.5; } }      // (front legs out in front, back legs tucked)
-      else {
-        // where the paw goes (in the dog's own frame): stood, under the hip; walking, along its stride
-        let fz = hz0, fy = 0.025, lift = 0;
-        if (!L.front && (hindSit || frontUp)) { fz = hz0 + (hindSit ? 0.085 : 0.03); if (frontUp) fy += 0.012; }      // (up on his toes: the pads on the floor, not in it)
-        else if (L.front && hindSit) fz = hipZ + 0.008 + (idle === 'beg' && i === 0 && Math.sin(t * 1.6) > 0.55 ? 0.05 : 0), lift = idle === 'beg' && i === 0 && Math.sin(t * 1.6) > 0.55 ? 0.07 : 0;
-        if (mw > 0.001 && !hindSit && !frontUp) {
-          const off = L.w + (L.t - L.w) * trot, p = (this.ph + off) % 1;
-          let rel, up = 0;
-          if (p < duty) rel = 0.5 - p / duty; else { const w = (p - duty) / (1 - duty), e = w * w * w * (10 - 15 * w + 6 * w * w); rel = -0.5 + e; up = Math.sin(w * Math.PI) * (L.front ? 0.05 : 0.04) * (0.7 + 0.5 * trot); }
-          fz += rel * stride * duty * mw; lift += up * mw;
-        }
-        fy += lift;
-        // (on a step, or half on a rug: each paw on what's under it, not all four on one flat floor)
-        { const s = Math.sin(this.yaw), c = Math.cos(this.yaw), lx = J[L.l][0], F = this.pawY || (this.pawY = [0, 0, 0, 0]), to = clamp(floorAt(this.x + lx * c + fz * s, this.z - lx * s + fz * c) - standY, -0.17, 0.17); F[i] = snap ? to : F[i] + (to - F[i]) * (1 - Math.exp(-dt * 45)); fy += F[i]; }
-        // into the body's frame (unpitch), from the hip
-        const dy = fy - hipY, dz = fz - hipZ, ly2 = dy * cp + dz * spn, lz2 = -dy * spn + dz * cp;
-        let d = Math.hypot(ly2, lz2); d = clamp(d, 0.06, L1 + L2 - 0.002);
-        const th = Math.atan2(-lz2, -ly2), cosA = clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1), A = Math.acos(cosA);
-        const cosB = clamp((L1 * L1 + L2 * L2 - d * d) / (2 * L1 * L2), -1, 1), Bk = Math.PI - Math.acos(cosB);
-        if (L.front) { a1 = th + A; a2 = -Bk; } else { a1 = th - A; a2 = Bk; }
-      }
-      LT[i * 2] = a1; LT[i * 2 + 1] = a2;
-    }
-    const LA = this.LA, kl = snap ? 1 : 1 - Math.exp(-dt * (idle === 'move' ? 40 : 7));
-    for (let i = 0; i < LEGN; i++) LA[i] += (LT[i] - LA[i]) * kl;
-    // ---- onto the bones ----
-    B.body.position.set(0, P[0], P[1]);
-    B.body.quaternion.setFromEuler(_e.set(pitch, 0, P[3], 'YXZ'));
-    B.neck.quaternion.setFromEuler(_e.set(P[4] * 0.5 - (this.slope || 0) * 0.8, P[6] * 0.35, 0, 'YXZ'));
-    B.head.quaternion.setFromEuler(_e.set(P[4] * 0.5 + P[5], P[6] * 0.65, P[7], 'YXZ'));
-    B.tail.quaternion.setFromEuler(_e.set(P[8], 0, P[9], 'XYZ'));
-    const flop = clamp(-P[4] - P[5] - P[2], -0.9, 0.9) * 0.45, sw = idle === 'move' ? Math.sin(TAU * 2 * this.ph) * 0.12 * mw : 0;
-    B.earL.quaternion.setFromEuler(_e.set(flop + sw, 0, 0.08 + Math.abs(P[3]) * 0.6));
-    B.earR.quaternion.setFromEuler(_e.set(flop - sw, 0, -0.08 - Math.abs(P[3]) * 0.6));
-    const tg = Math.max(0.001, P[10]); B.tongue.scale.set(tg, tg, tg); B.tongue.position.z = J.tongue[2] - J.head[2] + (idle === 'move' ? 0.005 * Math.sin(t * 12) : 0);
-    for (let i = 0; i < 4; i++) { const L = LEGS[i]; B[L.u].quaternion.setFromAxisAngle(_X, LA[i * 2]); B[L.l].quaternion.setFromAxisAngle(_X, LA[i * 2 + 1]); }
-    this.root.position.set(this.x, standY, this.z); this.root.rotation.y = this.yaw;
+    A.x = this.x; A.y = fy; A.z = this.z; A.yaw = this.yaw; A.speed = sp; A.lean = this.slope; A.held = held; A.eye = this.g.player.head; if (snap) B.snap = true; if (this.play.holding) this.play.where(A); else if (held) A.y = this.inArms; this.blob.visible = !held; B.step(dt, A);
+  }
+  // who or what he's got his eye on: whoever's got the food, you when you're close, Lisa, or nobody in particular
+  lookAbout(dt, idle) {
+    const W = this.body.want, L = this.look, ph = this.g.player.head; if (this.play.look) { W.look = this.play.look; W.lookK = 1; return; }
+    if ((this.lookT -= dt) <= 0) { this.lookT = rnd(1.6, 4.5); const d = Math.hypot(ph.x - this.x, ph.z - this.z), l = this.lisa(), r = Math.random(); this.eyes = d < 2.4 && r < 0.62 ? 'you' : l && !l.down && r < 0.85 && Math.hypot(l.rag.root.x - this.x, l.rag.root.z - this.z) < 3.5 ? 'lisa' : null; }
+    let e = this.eyes; if (this.face && this.distTo(ph.x, ph.z) < 3 && Math.hypot(this.face.x - ph.x, this.face.y - ph.z) < 0.4) e = 'you'; if (this.mode === 'kiss' && !this.meLisa) e = 'lisa'; if (this.petT > 0) e = 'you'; if (idle === 'move' && this.mode !== 'nhRun') e = null;
+    if (e === 'you') { const h = this.heldFood(); if (h && !h.dead && h.obj && (this.mode === 'begYou' || this.mode === 'nhPlay')) L.copy(h.pos); else L.copy(ph); } else if (e === 'lisa') { const l = this.lisa(); if (l && !l.down) l.headPos(L); else e = null; } W.look = e ? L : null; W.lookK = e === 'lisa' ? 0.8 : 1;
+  }
+  // the little things dogs do when nothing's going on
+  fidget(dt, idle, held, happy) {
+    if (idle === 'move' || held || this.play.busy || this.mode === 'nhPlay' || this.mode === 'nhRun' || this.mode === 'kiss' || this.mode === 'food') { this.actT = Math.max(this.actT, 1.5); return; } if ((this.actT -= dt) > 0) return;
+    this.actT = rnd(5, 13); const B = this.body, r = Math.random(), you = this.eyes === 'you', p = B.want.pose;
+    if (p === 'curl' || p === 'rest') return; if (p === 'lie') { B.act(r < 0.4 ? 'yawn' : r < 0.8 ? 'lick' : 'sneeze'); return; } if (p === 'sit') { B.act(you && r < 0.45 ? 'tilt' : r < 0.6 ? 'scratch' : r < 0.8 ? 'lick' : 'yawn'); return; }
+    if (p === 'beg') { B.act(r < 0.6 ? 'tilt' : 'lick'); return; } if (p === 'stand' && !happy) B.act(you && r < 0.4 ? 'tilt' : r < 0.6 ? 'shake' : r < 0.78 ? 'stretch' : r < 0.9 ? 'lick' : 'sneeze'); else if (p === 'sniff' && r < 0.3) B.act('sneeze');
   }
 
   // ---------------- you and him ----------------
@@ -538,8 +345,8 @@ export class Teddy {
   rayHit(ray) {
     let best = Infinity;
     const test = (c, r) => { const along = _w.subVectors(c, ray.origin).dot(ray.direction); if (along > 0 && along < best && ray.distanceSqToPoint(c) < r * r) best = along; };
-    test(_v.set(0, 0, 0).applyMatrix4(this.bones.body.matrixWorld), 0.17);
-    test(this.headPos(_v), 0.11);
+    test(this.body.at('sp2', 0, 0.29, -0.08, _v), 0.16); test(this.body.at('chest', 0, 0.27, 0.10, _v), 0.15);
+    test(this.headPos(_v), 0.13);
     return best;
   }
   // a pet: a heart, a happy wiggle, his tongue out, and Lisa's pleased
@@ -558,16 +365,11 @@ export class Teddy {
       const s = (k < 0.15 ? k / 0.15 * 1.2 : 1.2 - 0.2 * Math.min(1, (k - 0.15) * 4)) * 0.13; h.scale.set(s, s, 1);
       h.position.set(u.x + Math.sin(u.t * 5) * 0.02, u.y + k * 0.35, u.z); h.material.opacity = k > 0.7 ? (1 - k) / 0.3 : 1; }
   }
-  // a VR hand on him: a pet (a slow hand: a swipe is still a pet, never a slap)
-  vrPet(hands) {
-    if (this.petCool > 0) return;
-    this.bones.body.updateWorldMatrix(true, false);
-    const bp = _v.set(0, 0.06, 0).applyMatrix4(this.bones.body.matrixWorld), hp = this.headPos(_u);
-    for (const h of hands) { if (!h.tracked || h.held) continue; if (h.pos.distanceTo(bp) < 0.16 || h.pos.distanceTo(hp) < 0.12) { if (this.pet('vr')) h.pulse && h.pulse(0.35, 40); return; } }
-  }
+  // your hands on him, in the headset: teddyplay.js
+  vrPet(hands) { this.play.hands(hands); }
 
   update(dt) {
-    this.t += dt;
+    this.t += dt; this.play.update(dt); if (this.play.holding) { this.stop(); this.speed = 0; this.pose(dt); this.updateHearts(dt); return; }      // (in your arms)
     // picked up for a cuddle (Lisa: js/xmas/habits.js): held against her chest, facing her, legs tucked; no thinking or walking
     if (this.carriedBy) { const l = this.carriedBy, r = l.rag;
       if (l.down || r.mode !== 'anim') { this.carriedBy = null; this.setMode('follow'); }
@@ -575,8 +377,7 @@ export class Teddy {
         r.pos('chest', _w); _w.y -= 0.42 * r.height / 1.68; _w.x += s * 0.2; _w.z += c * 0.2;      // (in her arms, held low against her chest: her face over him)
         const fx = r.root.x + s * 0.45, fz = r.root.z + c * 0.45, fy = floorAt(fx, fz), k = this.carryK * this.carryK * (3 - 2 * this.carryK);
         this.x = fx + (_w.x + s * 0.1 - fx) * k; this.z = fz + (_w.z + c * 0.1 - fz) * k; this.yaw = r.yaw + Math.PI;
-        this.stop(); this.speed = 0; this.idle = 'sit'; this.pose(dt);
-        this.root.position.set(this.x, fy + (_w.y - fy) * k, this.z); this.root.rotation.y = this.yaw;
+        this.stop(); this.speed = 0; this.idle = 'sit'; this.inArms = fy + (_w.y - fy) * k; this.pose(dt);
         this.updateHearts(dt); return; } }
     this.think(dt);
     this.move(dt);
@@ -584,6 +385,7 @@ export class Teddy {
     if (this.mode === 'fetch' && this.fetchState === 'bring') this.carryStick();
     this.updateHearts(dt);
   }
+  dispose() { this.gone = true; this.play.dispose(); this.body.dispose(); this.blob.geometry.dispose(); this.blob.material.dispose(); for (const h of this.hearts) h.material.dispose(); }
   // Michael's stick in his mouth, sideways, held by the middle
   carryStick() {
     const mi = this.g.who('michael'), st = mi && mi.stick; if (!st || st.mode !== 'teddy') return;
