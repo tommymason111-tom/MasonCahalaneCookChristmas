@@ -210,8 +210,8 @@ def eaves(S, a, b, out, gut=BLACK, part=OWN, fas=TRIM, soffit=OV, ends=(1, 1)):
 def pipe(S, x, z, out, gut=BLACK, part=OWN, top=None):      # (a downpipe, swan-necked in under the eaves)
     r = .036; out = np.asarray(out, 'f8'); w = v3(x, 0, z) + out * .05; n = 6 if S.lod == 0 else 3
     if S.lod == 2: return
-    bar(S, w + UP * .06, w + UP * 2.5, r, 'plain', gut, part, n)
-    if S.lod == 0: bar(S, w + UP * 2.5, w + out * (OV - .02) + UP * 2.8, r, 'plain', gut, part, n); bar(S, w + UP * .14, w + UP * .02 + out * .09, r, 'plain', gut, part, n); [bar(S, w + UP * (y - .03), w + UP * (y + .03), r * 1.35, 'plain', gut, part, n) for y in (.7, 1.6, 2.45)]
+    bar(S, w + UP * .06, w + UP * (SOF - .3), r, 'plain', gut, part, n)
+    if S.lod == 0: bar(S, w + UP * (SOF - .3), w + out * (OV - .02) + UP * SOF, r, 'plain', gut, part, n); bar(S, w + UP * .14, w + UP * .02 + out * .09, r, 'plain', gut, part, n); [bar(S, w + UP * (y - .03), w + UP * (y + .03), r * 1.35, 'plain', gut, part, n) for y in (.7, 1.6, SOF - .35)]
 def verge(S, F, half, apex, u=0.0, ov=OV, drop=.2, fas=TRIM, d=None, finial=False, bottom=None):
     """the boards up a gable's two edges, and the boarding under its overhang. half: from the middle to the roof's edge, along the wall; apex: the top of the roof there"""
     d = ov if d is None else d; yb = bottom if bottom is not None else apex - half * TAN; k = (apex - yb) / half
