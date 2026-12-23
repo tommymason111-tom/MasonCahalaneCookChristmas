@@ -58,6 +58,8 @@ export function spot(D, list, w, d, h, o = {}) {
   for (const z of zs) { const s = spot(D, [[(z.x0 + z.x1) / 2, (z.z0 + z.z1) / 2, Math.max(z.x1 - z.x0, z.z1 - z.z0) / 2]], w, d, h, { ...o, anywhere: false, rad: undefined, inside: (x, zz) => x > z.x0 && x < z.x1 && zz > z.z0 && zz < z.z1 && (!o.inside || o.inside(x, zz)) }); if (s) return s; }
   return null;
 }
+// something with a front (a photo in a frame): turned right round if that way it'd be showing the room its back
+function toRoom(D, s) { const far = (r) => { const h = D.map.wallRay(s.x, s.y + 0.12, s.z, Math.sin(r), Math.cos(r), 4); return h ? h.d : 4; }; if (far(s.ry + Math.PI) > far(s.ry) + 0.05) s.ry += Math.PI; return s; }
 const nearWall = (D, r = 0.3) => (x, z) => { for (let a = 0; a < TAU; a += 0.8) { const i = D.map.idx(x + Math.cos(a) * r, z + Math.sin(a) * r); if (i >= 0 && D.map.wall[i]) return true; } return false; };
 // not on the dinner table (the food's put out there)
 const offTable = (D) => { const t = D.room.dinner && D.room.dinner.table; return (x, z) => !t || Math.abs(x - t.x) > t.w / 2 + 0.15 || Math.abs(z - t.z) > t.d / 2 + 0.15; };
@@ -245,7 +247,7 @@ export function buildMore1(D, run) {
       D.taps.add({ pos: new THREE.Vector3(FF.x + FF.nx * 0.03, FF.y0 + FF.h * 0.6, FF.cz), r: 0.3, onTap: () => toast(D, '🧲 Charli\'s magnets. One from everywhere. "I\'ve been more places than you lot."', 3) });
       D.lastPos = [FF.x, FF.y0 + FF.h * 0.6, FF.cz]; return n ? true : 'no fridge doors'; }
     return 'no fridge doors to stick them to'; });      // (only ever on a door that carries them round with it: on the old house's, they stayed hanging in the air when it opened)
-  run('M29', "Tommy and Tasha's photo", () => { const s = spot(D, side, 0.16, 0.06, 0.22, { lo: 0.5, hi: 1.3 }); if (!s) return 'no room';
+  run('M29', "Tommy and Tasha's photo", () => { const s = spot(D, side, 0.16, 0.06, 0.22, { lo: 0.5, hi: 1.3 }); if (!s) return 'no room'; toRoom(D, s);
     const pic = print(D, 160, 120, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#9ad0f0'); gr.addColorStop(0.6, '#f0e0b0'); gr.addColorStop(1, '#e8c890'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
       for (const [x, c, hc] of [[62, '#2a4a8a', '#4a2a1a'], [98, '#c83a5a', '#c89a5a']]) { g.fillStyle = c; g.fillRect(x - 12, 58, 24, 40); g.fillStyle = '#f1c3a5'; g.beginPath(); g.arc(x, 46, 11, 0, TAU); g.fill(); g.fillStyle = hc; g.beginPath(); g.arc(x, 41, 11, Math.PI, 0); g.fill(); }
       g.fillStyle = '#fff'; g.font = 'italic bold 13px Georgia'; g.textAlign = 'center'; g.fillText('Tommy & Tasha ♥', w / 2, h - 8); });
