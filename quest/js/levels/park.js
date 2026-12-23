@@ -189,7 +189,7 @@ export class Park {
     if (this.ready.length) this.put(...this.ready.shift());
     if (!HOMES[0].near && !(this.again > this.t)) { this.again = this.t + 6; loadHomes().then(() => { this.dirty = true; }, () => {}); }      // (they didn't come the first time: the network)
     if (!this.farM && this.farNext < this.t) { this.farNext = this.t + 8; this.distance().catch(() => {}); }
-    if (!(this.next > this.t)) { this.next = this.t + 0.25; if (!(this.wait > this.t)) { let n = this.coming.size; for (const [, i, j] of this.want(x, z, SEE + 6)) { if (n >= 4) break; if (!this.sq.has(K(i, j)) && !this.coming.has(K(i, j))) { this.fetch(i, j); n++; } } }
+    if (!(this.next > this.t)) { this.next = this.t + (this.ahead && (this.ahead.x || this.ahead.z) ? 0.1 : 0.25); if (!(this.wait > this.t)) { let n = this.coming.size; const A = this.ahead, fx = A ? A.x : 0, fz = A ? A.z : 0; for (const [, i, j] of this.want(x + fx, z + fz, SEE + 6)) { if (n >= (fx || fz ? 6 : 4)) break; if (!this.sq.has(K(i, j)) && !this.coming.has(K(i, j))) { this.fetch(i, j); n++; } } }
       for (const [k, s] of this.sq) if (!s.home && Math.max(Math.abs(x - s.x), Math.abs(z - s.z)) > SEE + HALF + 20) { s.dispose(); this.sq.delete(k); this.farOut(k, false); this.dirty = true; break; } }
     const a = Math.atan2(_d.x, _d.z), A = this.at, up = Math.abs(_d.y) > 0.62; let turn = Math.abs(a - A.a); if (turn > Math.PI) turn = 2 * Math.PI - turn;
     if (this.dirty || up !== A.up || (x - A.x) ** 2 + (z - A.z) ** 2 > 1 || (!up && turn > 0.12)) { A.x = x; A.z = z; A.a = a; A.up = up; this.dirty = false; this.look(x, z, _d.x, _d.z, up); }

@@ -21,10 +21,13 @@ const RIM = { captur: { R: 0.1645, flat: 0.138 }, ecosport: { R: 0.1695 }, juke:
 const SW = { w: 0.132, h: 0.094, bw: 0.122, bh: 0.041, y: 0.0225 };
 // a fist round the rim, in the hand model's own frame (worked out from its bones: the line the fingers close round, the middle of it, which way the knuckles point). The left one: the right's its mirror
 const FIST = { left: {}, right: {} }; { const a = new THREE.Vector3(0.105, -0.848, 0.52).normalize(), f = new THREE.Vector3(0, -0.522, -0.851); f.addScaledVector(a, -f.dot(a)).normalize(); for (const [k, m] of [['left', 1], ['right', -1]]) { const F = FIST[k], x = new THREE.Vector3(m, 1, 1); F.at = new THREE.Vector3(0.0096, -0.046, 0.0197).multiply(x); F.a = a.clone().multiply(x); F.f = f.clone().multiply(x); F.n = m > 0 ? new THREE.Vector3().crossVectors(F.a, F.f) : new THREE.Vector3().crossVectors(F.f, F.a); F.inv = new THREE.Matrix4().makeBasis(F.a, F.n, F.f).transpose(); } }
-const HOLD = { thumb: 0.45, index: 0.79, middle: 0.78, ring: 0.73, pinky: 0.64 }, WRIST = 0.557 /* (how far off the knuckles' line its forearm comes out) */, FINGER = { thumb: 0.8, index: 0, middle: 0.92, ring: 0.96, pinky: 0.96 };
+export const HOLD = { thumb: 0.45, index: 0.79, middle: 0.78, ring: 0.73, pinky: 0.64 }, WRIST = 0.557 /* (how far off the knuckles' line its forearm comes out) */, FINGER = { thumb: 0.8, index: 0, middle: 0.92, ring: 0.96, pinky: 0.96 };
 const _v = new THREE.Vector3(), _p = new THREE.Vector3(), _a = new THREE.Vector3(), _f = new THREE.Vector3(), _n = new THREE.Vector3(), _t = new THREE.Vector3(), _ac = new THREE.Vector3(), _z = new THREE.Vector3(0, 0, 1), _s = new THREE.Vector3(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4(), _w = new THREE.Matrix4(), _inv = new THREE.Matrix4(), _ray = new THREE.Ray(), ONE = new THREE.Quaternion();
 
-const padOf = (h) => (h.source && !h.isHand && h.source.gamepad && h.source.gamepad.buttons) || null, val = (b, i) => (b && b[i] ? Math.max(b[i].value || 0, b[i].pressed && !b[i].value ? 1 : 0) : 0);
+export const padOf = (h) => (h.source && !h.isHand && h.source.gamepad && h.source.gamepad.buttons) || null;
+export const val = (b, i) => (b && b[i] ? Math.max(b[i].value || 0, b[i].pressed && !b[i].value ? 1 : 0) : 0);
+// the middle of a hand's fist, in the world (and which way round it's made: turbo.js takes hold the same way)
+export function fist(h, out) { const F = FIST[h.handedness]; return out ? out.copy(F.at).applyMatrix4(h.grip.matrixWorld) : F; }
 // a spot on the rim, so far round it (the wheel's own frame, 0 on the driver's left), and which way the rim's going there
 function rimAt(R, a, out, along) { const at = (q, o) => { let x = Math.cos(q) * R.R, y = Math.sin(q) * R.R; if (R.flat) { const d = y + R.flat; y = -R.flat + 0.5 * (d + Math.sqrt(d * d + 0.000324)); } return o.set(x, y, 0); }; if (along) { at(a + 0.02, along); at(a - 0.02, out); along.sub(out).normalize(); } return at(a, out); }
 
@@ -35,9 +38,9 @@ export class Wheel {
     try { this.manual = localStorage.getItem(KEY) === 'manual'; } catch (e) { this.manual = false; }
   }
   arm(h) { return this.arms[h.handedness] || null; }
-  holds(h) { const A = this.arm(h); return !!(A && A.hold); }
+  holds(h) { const A = this.arm(h); return !!(A && A.hold) || this.D.turbo.holds(h); }      // (busy: with the wheel or the turbo lever)
   // what's on your wrist, while you're driving (vrhouse.js)
-  get keys() { return this.manual ? [['Squeeze the wheel', 'steer'], ['Right trigger', 'go'], ['Left trigger', 'brake, back'], ['Middle of wheel', 'horn'], ['A or X', 'get out'], ['Y', 'menu']] : [['Left stick forward', 'go'], ['Left stick back', 'stop, reverse'], ['Left stick sideways', 'steer'], ['Trigger', 'horn'], ['A or X', 'get out'], ['Y', 'menu']]; }
+  get keys() { return this.manual ? [['Squeeze the wheel', 'steer'], ['Right trigger', 'go'], ['Left trigger', 'brake, back'], ['Middle of wheel', 'horn'], ['Turbo lever', 'pull: 2x, 3x'], ['A or X', 'get out'], ['Y', 'menu']] : [['Left stick forward', 'go'], ['Left stick back', 'stop, reverse'], ['Left stick sideways', 'steer'], ['Trigger', 'horn'], ['Turbo lever', 'pull: 2x, 3x'], ['A or X', 'get out'], ['Y', 'menu']]; }
   // (nose up against something: how to get off it)
   stuck(ahead, man) { return man ? (ahead ? 'Pull the left trigger to go back' : 'Pull the right trigger to go forward') : ahead ? 'Pull the stick back to reverse' : 'Push the stick forward'; }
 
@@ -51,7 +54,7 @@ export class Wheel {
   out() { if (!this.car) return; this.letGo(true); this.car.rim.rotation.z = this.car.st * RATIO; this.car = null; this.sw.removeFromParent(); this.card.removeFromParent(); const p = this.D.g.player; if (p.handPose === this.poses) p.handPose = null; }
   dispose() { this.out(); if (!this.sw) return; for (const o of [this.sw, this.card]) o.traverse(q => { if (q.isMesh) { q.geometry.dispose(); if (q.material.map) q.material.map.dispose(); q.material.dispose(); } }); this.sw = this.card = null; }
   // the hands off the wheel and the feet off the pedals: a menu's up, the headset's come off, you're getting out. now: this instant (nothing's going to move for a bit)
-  letGo(now = false) { for (const h of this.D.g.player.hands) { const A = this.arm(h); if (A) A.root = h.ctrlHand && h.ctrlHand.root; } for (const A of Object.values(this.arms)) { this.drop(A); A.own = 'let'; A.pull = 0; if (now && A.k) { A.k = 0; this.home(A); } } this.stop = 0; }
+  letGo(now = false) { this.D.turbo.letGo(now); for (const h of this.D.g.player.hands) { const A = this.arm(h); if (A) A.root = h.ctrlHand && h.ctrlHand.root; } for (const A of Object.values(this.arms)) { this.drop(A); A.own = 'let'; A.pull = 0; if (now && A.k) { A.k = 0; this.home(A); } } this.stop = 0; }
   drop(A) { if (!A.hold) return; A.hold = false; const P = this.D.g.player.handPose; if (P && P[A.side] === A.pose) P[A.side] = null; this.again(); }
   home(A) { if (A.root) { A.root.position.set(0, 0, 0); A.root.quaternion.identity(); } }
   // (one's taken hold or let go: whoever's still holding carries on from how it is now)
@@ -63,7 +66,7 @@ export class Wheel {
     if (!this.manual) { this.grope(p); return null; }
     if (!lock) { this.hands(p, c); for (const h of p.hands) this.trigger(h, dt); }
     let n = 0, want = 0; for (const A of [T.left, T.right]) if (A.hold) { n++; want += A.at; }
-    if (n) { want /= n; if (Math.abs(want) > LOCK && !this.full) for (const h of p.hands) if (this.holds(h)) h.pulse(0.5, 25); this.full = Math.abs(want) > LOCK - (this.full ? 0.06 : 0); this.turn = clamp(want, -LOCK, LOCK); this.idle = 0; }      // (you feel it come up against the end)
+    if (n) { want /= n; if (Math.abs(want) > LOCK && !this.full) for (const h of p.hands) if (T[h.handedness] && T[h.handedness].hold) h.pulse(0.5, 25); this.full = Math.abs(want) > LOCK - (this.full ? 0.06 : 0); this.turn = clamp(want, -LOCK, LOCK); this.idle = 0; }      // (you feel it come up against the end)
     else { this.idle += dt; const k = clamp((this.idle - 0.22) / 0.4, 0, 1), r = (0.7 + 0.5 * Math.abs(c.v)) * k * dt; this.turn -= clamp(this.turn, -r, r); }      // (a moment first: long enough to take hold again further round)
     // the pedals. Left to stop: a moment stood still before it goes back, so stopping doesn't end up as reversing
     const go = T.right.pull || 0; let back = T.left.pull || 0; if (!back) this.stop = 0; else if (c.v > 0.25) this.stop = 0.4; else if (this.stop > 0 && c.v <= 0.02) { this.stop -= dt; back = 0; if (this.stop > 0) return { x: this.turn / LOCK, y: 0 }; }
@@ -78,7 +81,7 @@ export class Wheel {
   reach(h) { const c = this.car; _v.copy(FIST[h.handedness].at).applyMatrix4(h.grip.matrixWorld).applyMatrix4(_inv.copy(c.steerG.matrixWorld).invert()); const a = Math.atan2(_v.y, _v.x) - this.turn; rimAt(this.R, a, _p).applyAxisAngle(_z, this.turn); return _p.distanceTo(_v); }
   hands(p, c) {
     c.steerG.updateWorldMatrix(true, false); for (const h of p.hands) {
-      const A = this.arm(h), b = padOf(h); if (!A) continue; A.root = h.ctrlHand && h.ctrlHand.root; const sq = val(b, 1); if (!b || !h.tracked || sq < (A.hold ? 0.3 : 0.55)) { this.drop(A); continue; }
+      const A = this.arm(h), b = padOf(h); if (!A) continue; A.root = h.ctrlHand && h.ctrlHand.root; const sq = val(b, 1); if (!b || !h.tracked || sq < (A.hold ? 0.3 : 0.55) || this.D.turbo.holds(h)) { this.drop(A); continue; }
       const d = this.reach(h), a = Math.atan2(_v.y, _v.x);
       if (!A.hold) { if (d > NEAR) continue;      // (squeezed first and then brought to the rim does as well: that's how you'd work round it, hand over hand)
         A.hold = true; A.a = a; A.on = turnTo(a - this.turn); A.w = null; rimAt(this.R, A.on, _p, _t); _t.applyAxisAngle(_z, this.turn); _a.copy(FIST[A.side].a).transformDirection(h.grip.matrixWorld).transformDirection(_inv); A.flip = _a.dot(_t) * (A.side === 'left' ? -1 : 1) < -0.3 ? -1 : 1; h.pulse(0.45, 30); this.again(); continue; }      // (flip: hold of it from the inside, upside down from the usual)
@@ -88,14 +91,15 @@ export class Wheel {
   }
   // a trigger. Whose a pull is gets settled as it begins, and it's theirs till it's let go of: the sat nav's or the switch's if that's what it was pointed at (or a finger's up at it) and the hand's not on the wheel, else the car's
   trigger(h, dt) {
-    const A = this.arm(h), b = padOf(h), N = this.D.nav; if (!A) return; const v = h.tracked ? val(b, 0) : 0; A.pull = 0; if (v < 0.05) { A.own = ''; return; } if (A.own === 'let') return;
-    const near = !!(N.car && N.arm[A.side] && N.arm[A.side].near); if (!A.own) { A.own = A.hold ? 'car' : near || (N.car && N.aim(h)) ? 'nav' : this.point(h) >= 0 ? 'switch' : 'car'; A.did = false; A.t = 0; } A.t += dt;
+    const A = this.arm(h), b = padOf(h), N = this.D.nav; if (!A) return; const v = h.tracked ? val(b, 0) : 0; A.pull = 0; if (v < 0.05) { A.own = ''; return; } if (this.D.turbo.by(h) === 'trigger') A.own = 'let'; if (A.own === 'let') return;
+    const near = !!(N.car && N.arm[A.side] && N.arm[A.side].near); if (!A.own) { A.own = A.hold || this.D.turbo.holds(h) ? 'car' : near || (N.car && N.aim(h)) ? 'nav' : this.point(h) >= 0 ? 'switch' : this.D.turbo.point(h) ? 'turbo' : 'car'; A.did = false; A.t = 0; } A.t += dt;
     if (A.own === 'switch') { if (!A.did && b[0].pressed) { A.did = true; const i = this.point(h); if (i >= 0) this.set(i === 1, h, i); A.own = 'let'; } return; }
+    if (A.own === 'turbo') { if (b[0].pressed) { this.D.turbo.next(h); A.own = 'let'; } return; }
     if (A.own === 'nav') { if (!A.did && b[0].pressed) { A.did = true; const was = N.pressT; N.trigger(h); A.hit = N.pressT !== was; } if (A.did && !A.hit && !near && A.t > 0.5) { A.own = 'car'; A.t = 0; } return; }      // (pointed at the map, not at a button, and kept pulled: they're after going, not after the sat nav. It comes on gently)
     A.pull = Math.pow(clamp((v - 0.06) / 0.88, 0, 1), 1.2) * clamp(0.25 + A.t * 3, 0, 1);
   }
   // (drive.js, a trigger going down when it's the horn's as a rule: true if it isn't this time)
-  takes(h) { if (!this.car) return false; if (this.manual) return true; if (this.holds(h)) return true; const i = this.point(h); if (i < 0) return false; this.set(i === 1, h, i); return true; }
+  takes(h) { if (!this.car) return false; if (this.manual) return true; if (this.holds(h)) return true; const i = this.point(h); if (i < 0) return this.D.turbo.takes(h); this.set(i === 1, h, i); return true; }
 
   // how far round the wheel's drawn: just as far as the hands have it, or (automatic) as far as the road wheels say
   rim(car, dt) { if (car !== this.car) return car.st * RATIO; if (this.manual) return this.turn; this.off *= Math.exp(-6 * dt); if (Math.abs(this.off) < 0.002) this.off = 0; return this.turn = car.st * RATIO + this.off; }
@@ -125,7 +129,7 @@ export class Wheel {
   update(dt, lock) {
     const c = this.car, p = this.D.g.player, N = this.D.nav; if (!c) return; c.steerG.updateWorldMatrix(true, false); this.sw.updateWorldMatrix(true, false); const P = N.car ? N.poses : this.poses; if (!lock && !N.car) p.handPose = this.poses; let hot = -1;
     for (const h of p.hands) { const A = this.arm(h); if (!A) continue; A.root = h.ctrlHand && h.ctrlHand.root; this.seat(h, A, dt); if (lock) continue; if (!N.car) P[A.side] = null;
-      if (A.hold) { A.pose.index = HOLD.index - 0.16 * (1 - val(padOf(h), 0)); P[A.side] = A.pose; A.ready = A.in = false; continue; }
+      if (this.D.turbo.holds(h)) { A.ready = A.in = false; continue; } if (A.hold) { A.pose.index = HOLD.index - 0.16 * (1 - val(padOf(h), 0)); P[A.side] = A.pose; A.ready = A.in = false; continue; }
       // a finger up at the switch: out it comes, and in through the front of a button presses it
       if (!fingerTip(A.side, _v)) { A.ready = false; continue; } _p.copy(_v); _v.applyMatrix4(_m.copy(this.sw.matrixWorld).invert()); const { x, y, z } = _v; if (Math.abs(x) < SW.w / 2 + 0.035 && Math.abs(y) < SW.h / 2 + 0.035 && z > -0.04 && z < 0.12) { P[A.side] = FINGER; const i = this.button(x, y, 0.004); if (i >= 0 && z < 0.06) hot = i; if (z > 0.012) A.ready = true; else if (A.ready && z < 0.004) { A.ready = false; if (i >= 0 && this.t - this.downT > 0.3) { this.set(i === 1, h, i); continue; } } } else { A.ready = false; const i = this.point(h); if (i >= 0) hot = i; }
       // the middle of the wheel: the horn (manual, where the triggers are busy)
@@ -147,14 +151,14 @@ export class Wheel {
 }
 
 // ---------------------------------------------------------------- the pictures
-const CW = 0.42, CH = 0.292, SOFT = '#6d4d3e';
+const CW = 0.42, CH = 0.324, SOFT = '#6d4d3e';
 const redo = (t, w, h, px, draw) => { const c = t.image, g = c.getContext('2d'), k = px / 1000; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.scale(k, k); draw(g, w * 1000, h * 1000); t.needsUpdate = true; };
 // a steering wheel, and a stick
 function ring(g, x, y, r, c, lw = 0.24) { g.save(); g.translate(x, y); g.strokeStyle = g.fillStyle = c; g.lineWidth = r * lw; g.beginPath(); g.arc(0, 0, r * (1 - lw / 2), 0, 7); g.stroke(); g.lineWidth = r * 0.22; g.beginPath(); g.moveTo(-r * 0.85, 0); g.lineTo(r * 0.85, 0); g.moveTo(0, 0); g.lineTo(0, r * 0.85); g.stroke(); g.beginPath(); g.arc(0, 0, r * 0.32, 0, 7); g.fill(); g.restore(); }
 function stick(g, x, y, r, c) { g.save(); g.translate(x, y); g.fillStyle = g.strokeStyle = c; g.beginPath(); g.roundRect(-r * 0.8, r * 0.5, r * 1.6, r * 0.42, r * 0.16); g.fill(); g.lineWidth = r * 0.26; g.lineCap = 'round'; g.beginPath(); g.moveTo(0, r * 0.5); g.lineTo(r * 0.24, -r * 0.35); g.stroke(); g.beginPath(); g.arc(r * 0.3, -r * 0.5, r * 0.4, 0, 7); g.fill(); g.restore(); }
 // a mitten, holding on (side: -1 the left hand's)
 function mitten(g, x, y, s, side) { g.save(); g.translate(x, y); g.scale(s * -side, s); const f = g.createLinearGradient(-16, -18, 16, 22); f.addColorStop(0, '#d8344a'); f.addColorStop(1, '#8f1424'); g.fillStyle = f; g.strokeStyle = 'rgba(70,10,20,0.55)'; g.lineWidth = 1.4; g.beginPath(); g.roundRect(-17, -19, 31, 36, 13); g.fill(); g.stroke(); g.beginPath(); g.ellipse(9, -15, 7, 12, 0.7, 0, 7); g.fill(); g.stroke(); g.fillStyle = '#fff6e8'; g.strokeStyle = 'rgba(120,80,60,0.5)'; g.beginPath(); g.roundRect(-16, 14, 27, 11, 5); g.fill(); g.stroke(); g.restore(); }
-function page(g, W, H, big, small) { V.paper(g, W, H, { r: 14, inset: 7 }); g.fillStyle = V.RED; V.fit(g, big, W / 2, 37, W - 60, 40, V.TITLE, 700); g.fillStyle = SOFT; V.fit(g, small, W / 2, 66, W - 60, 17, V.TEXT, 600); g.strokeStyle = 'rgba(120,80,40,0.3)'; g.lineWidth = 1; g.beginPath(); g.moveTo(22, 240); g.lineTo(W - 22, 240); g.stroke(); g.fillStyle = V.INK; V.fit(g, 'Change it: the switch on your right', 24, 262, W * 0.6, 17, V.TEXT, 600, 'left'); g.fillStyle = V.RED; V.fit(g, 'A or X: get out', W - 24, 262, W * 0.32, 17, V.TEXT, 600, 'right'); }
+function page(g, W, H, big, small) { V.paper(g, W, H, { r: 14, inset: 7 }); g.fillStyle = V.RED; V.fit(g, big, W / 2, 37, W - 60, 40, V.TITLE, 700); g.fillStyle = SOFT; V.fit(g, small, W / 2, 66, W - 60, 17, V.TEXT, 600); g.strokeStyle = 'rgba(120,80,40,0.3)'; g.lineWidth = 1; g.beginPath(); g.moveTo(22, 240); g.lineTo(W - 22, 240); g.stroke(); g.fillStyle = V.INK; V.fit(g, 'Change it: the switch on your right', 24, 262, W * 0.6, 17, V.TEXT, 600, 'left'); g.fillStyle = V.RED; V.fit(g, 'A or X: get out', W - 24, 262, W * 0.32, 17, V.TEXT, 600, 'right'); g.fillStyle = V.INK; V.fit(g, 'Want to go faster?', 24, 291, W * 0.36, 17, V.TEXT, 600, 'left'); g.fillStyle = V.RED; V.fit(g, 'Pull back TURBO, on your left', W - 24, 291, W * 0.54, 17, V.TEXT, 700, 'right'); }
 function manualCard(g, W, H) {
   page(g, W, H, 'Manual', 'You steer with the wheel'); pad(g, 76, 117, 0.47, 'left', 'trigger'); pad(g, W - 76, 117, 0.47, 'right', 'trigger'); ring(g, W / 2, 134, 46, '#2c2f36', 0.2); mitten(g, W / 2 - 43, 131, 0.92, -1); mitten(g, W / 2 + 43, 131, 0.92, 1);
   for (const [x, a, b] of [[76, 'BRAKE, BACK', 'Left trigger'], [W / 2, 'STEER', 'Squeeze to hold it'], [W - 76, 'GO', 'Right trigger']]) { g.fillStyle = V.RED; V.fit(g, a, x, 205, 122, 23, V.TEXT, 600); g.fillStyle = V.INK; V.fit(g, b, x, 225, 134, 16, V.TEXT, 600); }
