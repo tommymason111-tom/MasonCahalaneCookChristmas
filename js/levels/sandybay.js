@@ -625,8 +625,9 @@ export async function buildSandyBay(scene, sel = {}) {
   // glass either side; the garden hose on its reel to the right of them (as you face the house), an outdoor tap; a little
   // round bistro table for two on the paving beside them, a mug on it
   { const { x0, x1, z1, land } = BSTEP;
+    instead(k, 'op-backsteps', [(x0 + x1) / 2, 0, z1, Math.PI, { out: true }], () => {
     R(x0, z1 - land, x1, z1, FL, FL / 2, C.STEP, { collide: true });
-    for (let i = 0; i < 3; i++) { const h = FL * (3 - i) / 4, za = z1 - land - 0.3 * i; R(x0, za - 0.3, x1, za, h, h / 2, C.STEP, { collide: true }); k.box(x1 - x0, 0.012, 0.03, (x0 + x1) / 2, h + 0.001, za - 0.29, 0xb8b6b0); }
+    for (let i = 0; i < 3; i++) { const h = FL * (3 - i) / 4, za = z1 - land - 0.3 * i; R(x0, za - 0.3, x1, za, h, h / 2, C.STEP, { collide: true }); k.box(x1 - x0, 0.012, 0.03, (x0 + x1) / 2, h + 0.001, za - 0.29, 0xb8b6b0); } });
     for (const x of [x0 + 0.03, x1 - 0.03]) { const zt = z1 - 0.15, zb = BSTEP.z0 + 0.05, yb = FL / 4;
       const H = k.handrail; if (H) { H.post(x, FL, zt, Math.PI / 2); H.post(x, FL, z1 - land, Math.PI / 2); H.post(x, yb, zb, Math.PI / 2); H.rail(x, FL + 0.99, z1 - land, x, FL + 0.99, zt + 0.02); H.rail(x, yb + 0.99, zb - 0.03, x, FL + 0.99, z1 - land); }
       else { k.box(0.045, 1.0, 0.045, x, FL + 0.5, zt, 0x1a1b1d); k.box(0.045, 1.0, 0.045, x, FL + 0.5, z1 - land, 0x1a1b1d); k.box(0.045, 1.0, 0.045, x, yb + 0.5, zb, 0x1a1b1d); }

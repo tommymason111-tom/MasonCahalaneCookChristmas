@@ -1016,5 +1016,25 @@ def robin():      # a robin, 13 cm from beak to tail, stood on whatever's at z 0
     box('tail', (0.017, 0.052, 0.004), wg, (0, 0.058, 0.055), (22, 0, 0), r=0.0015, lo=0, taper=(0.8, 1))
     for s in (-1, 1): light(place(ball('wing', 1.0, wg, (0, 0, 0), sub=4), (s * 0.0265, 0.016, 0.055), (24, 0, s * -7), (0.006, 0.034, 0.017)), place(ball('wing_lo', 1.0, wg, (0, 0, 0), sub=1), (s * 0.0265, 0.016, 0.055), (24, 0, s * -7), (0.006, 0.034, 0.017))); rod('leg%d' % s, (s * 0.010, 0.0, 0.028), (s * 0.012, -0.004, 0.001), 0.0014, lg, lo=3); [onto(rod('toe', (s * 0.012, -0.004, 0.0012), (s * 0.012 + q * 0.007, -0.014, 0.0008), 0.0009, lg)) for q in (-1, 0, 1)]
 
+@thing('op-backsteps', set='sandybay', tex=256, tris=120, cage=0.008, view=(28, 24), origin=(0, 0, 0))
+def backsteps():      # up to the back door: 1.7 wide; a landing 60 cm deep (0.65 up) and three treads of 30 cm, pale paving slabs on dark brick. The house wall's at y 0, they come out 1.5 m
+    slab_ = concrete('slb', '#b9b6ad', '#98958c', '#d0cdc4', 0.18); FL, X, o = 0.65, 0.85, 0.018; hs = [FL, FL * 0.75, FL * 0.5, FL * 0.25]; ys = [0, -0.60, -0.90, -1.20, -1.50]
+    def bricks(n):      # stretchers 21.5 x 6.5 with 1 cm of pale mortar, the size and colour of the band round the house
+        x, y, z = n.xyz(); u = n.add(x, y); row = n.math('FLOOR', n.math('DIVIDE', z, 0.0755)); a = n.math('FRACT', n.add(n.math('DIVIDE', u, 0.2255), n.mul(n.math('MODULO', row, 2), 0.5))); b = n.math('FRACT', n.math('DIVIDE', z, 0.0755)); k = n.mul(n.mul(n.map(a, 0.0, 0.045), n.map(a, 0.955, 1.0, 1, 0)), n.mul(n.map(b, 0.0, 0.13), n.map(b, 0.87, 1.0, 1, 0)))
+        cell = n.vec(n.math('FLOOR', n.add(n.math('DIVIDE', u, 0.2255), n.mul(n.math('MODULO', row, 2), 0.5))), row, 0.0); w = n.new('ShaderNodeTexWhiteNoise'); n.put(w.inputs[0], cell); f = n.noise(0.006, 4); c = n.mix(n.mix('#3b3836', '#5a5450', w.outputs[0]), '#6d5f58', n.mul(n.map(f, 0.5, 0.75), 0.5))
+        c = n.mix(n.mix('#b1aa9b', '#8f897b', f), c, k); c = n.mix(c, '#5d6440', n.mul(n.map(n.add(z, n.mul(n.noise(0.04, 4), 0.10)), 0.05, 0.11, 1, 0), 0.4)); return dict(col=n.mix(c, '#1c1a17', n.mul(n.map(ao(n, 0.03), 0.35, 0.95, 1, 0), 0.45)), gloss=0.08, bump=n.bump(n.add(n.mul(k, 0.7), n.mul(f, 0.3)), 0.004))
+    br = mat('brk', make=bricks)
+    P, F = [], []      # (the brickwork, one skin: a riser under each slab, the two sides stepping down)
+    def q(*c): F.append(tuple(range(len(P), len(P) + len(c)))); P.extend(c)
+    for h, y in zip(hs, ys[1:]): lo = max(0.0, h - FL * 0.25); q((-X, y, lo), (X, y, lo), (X, y, h - 0.03), (-X, y, h - 0.03))
+    for i, h in enumerate(hs): y0, y1 = ys[i], ys[i + 1]; q((X, y1, 0), (X, y0, 0), (X, y0, h - 0.03), (X, y1, h - 0.03)); q((-X, y0, 0), (-X, y1, 0), (-X, y1, h - 0.03), (-X, y0, h - 0.03))
+    m = mesh('bricks', P, F, br); light(m, mesh('bricks_lo', P, F, br))
+    for i, h in enumerate(hs):
+        y0, y1 = ys[i], ys[i + 1] - o
+        box('sl%d' % i, (2 * X + 2 * o, y0 - y1, 0.036), slab_, (0, (y0 + y1) / 2, h - 0.018), r=0.004, lo=0)
+        for x in ((-0.283, 0.283) if i else (-0.283, 0.283)): onto(box('jt', (0.007, y0 - y1 + 0.002, 0.002), mat('jt', '#77736a', 0.03), (x, (y0 + y1) / 2, h + 0.0002)))
+        if i: onto(box('grip', (2 * X, 0.030, 0.003), mat('grip', make=lambda n: dict(col='#4b4a47', gloss=0.05, bump=n.bump(n.noise(0.002, 2), 0.001))), (0, y1 + 0.045, h + 0.0004), r=0.0006))
+    onto(box('grip', (2 * X, 0.030, 0.003), mat('grip', make=lambda n: dict(col='#4b4a47', gloss=0.05, bump=n.bump(n.noise(0.002, 2), 0.001))), (0, ys[1] - o + 0.045, FL + 0.0004), r=0.0006))
+
 
 if __name__ == '__main__': together(sys.argv[2:]) if sys.argv[1:2] == ['asm'] else peek(sys.argv[2:], sys.argv[1] == 'peek+') if sys.argv[1:2] in (['peek'], ['peek+']) else make()
