@@ -20,7 +20,7 @@ import { Sky } from 'three/addons/objects/Sky.js';
 import { part, sph, merge, vcLambert } from '../geo.js';
 import { photoSlot } from '../portraits.js';
 import * as TX from './tewkes_tex.js';
-import { surf, mat as surfMat, matFor } from '../surfaces.js';      // (floors, walls and roofs close up: its name, how many metres one drawn picture covers, the drawn one if it hasn't come)
+import { surf, mat as surfMat, matFor, PAINTED, paintMark } from '../surfaces.js';      // (floors, walls and roofs close up: its name, how many metres one drawn picture covers, the drawn one if it hasn't come)
 import * as BGU from 'three/addons/utils/BufferGeometryUtils.js';
 import { Quads, FairyLights, photoFrame, photoStrut } from './tewkes_props.js';
 import { NavGrid } from '../nav.js';
@@ -243,7 +243,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
   { const groups = new Map(), c = new THREE.Vector3();
     for (const g of k.parts) { g.computeBoundingBox(); g.boundingBox.getCenter(c); const r = roomAt(c.x, c.z, c.y), key = r || ('out' + Math.floor((c.x + 12) / 24) + ',' + Math.floor((c.z + 12) / 24));
       (groups.get(key) || groups.set(key, []).get(key)).push(g); await step(); }
-    for (const [key, list0] of groups) { await step(); const list = windyMerge(scene, list0, key); await step(); if (!list.length) continue; const m = new THREE.Mesh(merge(list), vcLambert); await step(); m.name = 'tewkes ' + key; scene.add(m); if (!key.startsWith('out')) interiorMeshes.add(m); }      // (the plants on their own, in the wind: kit.js windyMerge)
+    for (const [key, list0] of groups) { await step(); const list = windyMerge(scene, list0, key); await step(); if (!list.length) continue; const walls = list.filter(g => g.userData.paint); walls.forEach(paintMark); const m = new THREE.Mesh(merge(list), walls.length ? PAINTED() : vcLambert); await step(); m.name = 'tewkes ' + key; scene.add(m); if (!key.startsWith('out')) interiorMeshes.add(m); }      // (the plants on their own, in the wind: kit.js windyMerge)
     k.parts = []; windyFlush(scene); await step(); }
   fl.build(scene);
   await step();
@@ -280,7 +280,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
   // the textured walls, roofs and fences: merged by material in 24m blocks (kit.js made 8m ones)
   { const groups = new Map(), c = new THREE.Vector3(), skip = new Set([sky, clouds, ground]);
     scene.updateMatrixWorld(true);
-    for (const o of [...scene.children]) { if (!o.isMesh || o.isInstancedMesh || skip.has(o) || o.userData.sign || o.userData.tv || o.userData.keep || interiorMeshes.has(o) || Array.isArray(o.material) || o.material === vcLambert || !o.geometry.attributes.uv || o.geometry.morphAttributes.position) continue;
+    for (const o of [...scene.children]) { if (!o.isMesh || o.isInstancedMesh || skip.has(o) || o.userData.sign || o.userData.tv || o.userData.keep || interiorMeshes.has(o) || Array.isArray(o.material) || o.material === vcLambert || o.material === PAINTED() || !o.geometry.attributes.uv || o.geometry.morphAttributes.position) continue;
       if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); c.copy(o.geometry.boundingBox.getCenter(new THREE.Vector3())).applyMatrix4(o.matrixWorld);
       const key = o.material.uuid + ':' + Math.floor((c.x + 12) / 24) + ',' + Math.floor((c.z + 12) / 24); (groups.get(key) || groups.set(key, []).get(key)).push(o); }
     for (const list of groups.values()) { if (list.length < 2) continue;
