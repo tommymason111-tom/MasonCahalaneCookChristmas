@@ -262,7 +262,7 @@ export class Loose {
       for (let k = 0; k < 3 && sweep(g.room, c0, c, Math.min(0.12, f.size * 0.35), _sw, true, null, f.top && f.top.b); k++) { if (_sw.n.y > 0.7 && _sw.b.wall) { f.top = ontoTop(g.room, _sw, f.vel, f.halfY || 0.1); continue; } const vn = f.vel.dot(_sw.n); if (vn < 0) f.vel.addScaledVector(_sw.n, -vn * (f.kind === 'soft' ? 1.1 : 1.35)).multiplyScalar(0.55);
         const rest = 1 - _sw.t; c0.copy(_sw.p); c.copy(_sw.p).addScaledVector(f.vel, dt * rest); if (!f.thud) { g.sfx('thud', c0, 0.35); f.thud = true; } }
       // (the garden's edge: nothing goes off the end of the world)
-      const B = g.room.bounds, m = 0.15; if (B) { if (c.x < B.x0 + m) { c.x = B.x0 + m; f.vel.x = Math.abs(f.vel.x) * 0.35; } if (c.x > B.x1 - m) { c.x = B.x1 - m; f.vel.x = -Math.abs(f.vel.x) * 0.35; } if (c.z < B.z0 + m) { c.z = B.z0 + m; f.vel.z = Math.abs(f.vel.z) * 0.35; } if (c.z > B.z1 - m) { c.z = B.z1 - m; f.vel.z = -Math.abs(f.vel.z) * 0.35; } }
+      const B = g.room.outer || g.room.bounds, m = 0.15; if (g.room.park) g.room.park.bounce(c, f.vel, m); if (B) { if (c.x < B.x0 + m) { c.x = B.x0 + m; f.vel.x = Math.abs(f.vel.x) * 0.35; } if (c.x > B.x1 - m) { c.x = B.x1 - m; f.vel.x = -Math.abs(f.vel.x) * 0.35; } if (c.z < B.z0 + m) { c.z = B.z0 + m; f.vel.z = Math.abs(f.vel.z) * 0.35; } if (c.z > B.z1 - m) { c.z = B.z1 - m; f.vel.z = -Math.abs(f.vel.z) * 0.35; } }
       // it hits someone: a flinch and a word for something light, knocked flat by something heavy or fast (character.js hitBy)
       const spd = f.vel.length();
       if (spd > 2.2) for (const who of g.cast) { if (f.hit && f.hit.has(who)) continue; const part = who.partAt(c, Math.min(0.3, f.size * 0.5) + 0.04); if (!part) continue;

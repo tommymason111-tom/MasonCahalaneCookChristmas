@@ -2,7 +2,9 @@
 // were, all of one material merged in 6 m patches, so a patch costs one draw however much is in it.
 //
 //   stand(k, id, x, y, z, ry, how)       one put there (the middle of its bottom at x, y, z; its front turned from +Z by ry): false if it hasn't come.
-//                                        how: { k: bigger, or [across, up, deep]; turn: [x, y, z]; out: true (it's outdoors: it throws a shadow) }
+//                                        how: { k: bigger, or [across, up, deep]; turn: [x, y, z]; out: true (it's outdoors: it throws a shadow);
+//                                               sway: true (a plant: it moves in the wind, more the higher up) or { by: how far its top goes (0.045 m), leaves: how much
+//                                               they shiver (0.007 m), from: what's below this height (m above its bottom) keeps still: a pot, a trunk } }
 //   instead(k, id, at, old)              old() runs as it always did; if the model's here, what old() DREW is thrown away and at ([x, y, z, ry, how], or a
 //                                        list of them) is stood in its place. What it's solid by, its seats, where food appears, its lights and glow all stay.
 //                                        No model: the old shapes. id may be a list (one for each at): all of them, or none
@@ -10,6 +12,8 @@
 import { stepsOf } from './carshape.js';
 import * as THREE from 'three';
 import * as things from '../things.js';
+import { windDepth, windWeights } from '../wind.js';
+import { quality } from '../quality.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export const has = (id) => [].concat(id).every(i => things.has(i));
@@ -56,12 +60,16 @@ export function carBlocks(C, x, z, ry, id, S = 1) {
 export function park(k, id, C, x, z, ry, old) { if (!things.has(id)) return old ? old() : false; const blocks = carBlocks(C, x, z, ry, id, k.sc || 1); k.blockers.push(...blocks); k.colliders.push(...blocks.cols); (k.cars || (k.cars = [])).push({ id, x, z, ry, blocks }); return true; }
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _p = new THREE.Vector3(), _t = new THREE.Matrix4();
 export function matrixOf(s, SC = 1, m = _m) { const k = s.k === undefined ? 1 : s.k; _q.setFromEuler(_e.set(0, s.ry, 0)); m.compose(_p.set(s.x * SC, s.y, s.z * SC), _q, Array.isArray(k) ? _s.set(...k) : _s.set(k, k, k)); if (s.turn) m.multiply(_t.makeRotationFromEuler(_e.set(...s.turn))); return m; }
+// (plants: each corner's share of the wind goes by its height in its own plant. As with the ones the level draws itself (kit.js), phones and headsets draw all
+// of a house's in one go; a fast computer by the patch, so what's out of sight isn't drawn. Their shadows sway with them)
+const PER_PATCH = ['ultra', 'high'].includes(quality.buildTier); let DEPTH = null;
+const blow = (g, s) => { const w = s.sway === true ? {} : s.sway, k = Array.isArray(s.k) ? s.k[1] : s.k || 1, h = things.size(s.id)[1] * k, from = w.from || 0; return windWeights(g, { sway: w.by ?? Math.min(0.08, 0.018 + h * 0.024), flutter: w.leaves ?? 0.007, base: s.y + from, h: Math.max(0.05, h - from) }); };
 export function standAll(room, scene) {
   const SC = room.scale || 1, P = new Map(), out = [];
   for (const s of room.stood || []) { const L = things.parts(s.id); if (!L) continue; matrixOf(s, SC); const key = Math.floor(s.x * SC / 12) + ',' + Math.floor(s.z * SC / 12) + (s.out ? ':out' : '');
-    for (const [g, mat] of L) { const q = g.clone().applyMatrix4(_m); q.userData = {}; const kk = key + ':' + mat.uuid, e = P.get(kk) || P.set(kk, { mat, list: [], out: !!s.out }).get(kk); e.list.push(q); } }
-  for (const { mat, list, out: o } of P.values()) { const g = list.length > 1 ? mergeGeometries(list, false) : list[0]; if (list.length > 1) for (const q of list) q.dispose(); if (!g) { console.warn('stand: could not merge'); continue; }
-    g.computeBoundingBox(); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.name = 'stood'; m.userData.stood = true; if (mat.transparent) m.renderOrder = 3; m.receiveShadow = !mat.transparent; m.castShadow = o && !mat.transparent; m.updateMatrixWorld(true); scene.add(m); out.push(m); }
+    for (const [g, mat0] of L) { const windy = s.sway && !mat0.transparent, mat = windy ? things.swaying(mat0) : mat0, q = g.clone().applyMatrix4(_m); q.userData = {}; if (windy) blow(q, s); const kk = (windy && !PER_PATCH ? 'all' : key) + ':' + mat.uuid, e = P.get(kk) || P.set(kk, { mat, list: [], out: !!s.out, windy }).get(kk); e.list.push(q); } }
+  for (const { mat, list, out: o, windy } of P.values()) { const g = list.length > 1 ? mergeGeometries(list, false) : list[0]; if (list.length > 1) for (const q of list) q.dispose(); if (!g) { console.warn('stand: could not merge'); continue; }
+    g.computeBoundingBox(); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.name = windy ? 'windy stood' : 'stood'; m.userData.stood = true; if (windy) { m.userData.windy = 'plant'; m.customDepthMaterial = DEPTH || (DEPTH = windDepth('attr', {})); } if (mat.transparent) m.renderOrder = 3; m.receiveShadow = !mat.transparent; m.castShadow = o && !mat.transparent; m.updateMatrixWorld(true); scene.add(m); out.push(m); }
   return out;
 }
 // (where a moving bit goes on the thing it belongs to: across, up and forward of the middle of its bottom)

@@ -970,7 +970,7 @@ W.far = () => { const f = 1 - pending.size / ORDER.length; return first && !W.ha
 const bringing = (async () => {
   await pause();
   PM('family');
-  const faces = famtex.sharpenAll(renderer, ORDER.map(id => FAMILY[id].model), pause, fetchModel); things.sharpen(renderer, { after: faces, pace: pause });      // (and whoever's came later: as it comes in)
+  const faces = famtex.sharpenAll(renderer, ORDER.map(id => FAMILY[id].model), pause, fetchModel); const fine = Promise.resolve(things.sharpen(renderer, { after: faces, pace: pause })).catch(() => {}); if (room.sharpen) room.sharpen(renderer, { after: fine, pace: pause });      // (and whoever's came later: as it comes in)
   for (const id of ORDER) { if (W.dead) return; PM('in-' + id); try { await arrive(id); } catch (e) { console.warn('arrive ' + id, e); pending.delete(id); } inAt(); }
   if (W.dead) return; if (wantStart) startMode();
   // (the family photos still to take. Behind the headset's hallway, where nobody's looking, the family pose for them themselves;

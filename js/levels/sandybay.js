@@ -45,10 +45,11 @@ import { windMesh } from '../wind.js';
 import { updateOutdoor, pottedPlant, leafBush, hedgeShell, LEAFY_HI } from './outdoor.js';
 import { rng, bulb, buildBulbs, lightString, MULTI, WARM, wreath, xmasTree, presents, reindeer, hangryTex, calendarTex, flameTex, blanketTex } from './sandybay_props.js';
 import * as TX from './sandybay_tex.js';
-import { FL, EAVE, PITCH, C, Bag, roofGeo, roofTrim, porchRoof, placeHomes, homePoint, deckFloorLocal, MODELS } from './sandybay_estate.js';
+import { FL, EAVE, PITCH, C, Bag, roofGeo, roofTrim, porchRoof } from './sandybay_estate.js';
 const MODELS_L = (h) => MODELS[h.model].L;
 import { nissan } from './nissan.js';
-import { L, buildResort, car, metreUV2 } from './sandybay_resort.js';
+import { L, car, metreUV2 } from './sandybay_resort.js';
+import { openPark } from './park.js';
 import * as F from './sandybay_furn.js';
 import * as RM from './sandybay_rooms.js';
 import * as KR2 from './sandybay_rooms2.js';
@@ -267,22 +268,21 @@ export async function buildSandyBay(scene, sel = {}) {
   const clouds = new THREE.Mesh(new THREE.SphereGeometry(34, 32, 16, 0, Math.PI * 2, 0, Math.PI * 0.52), new THREE.MeshBasicMaterial({ map: cloudTex(), side: THREE.BackSide, transparent: true, depthWrite: false, fog: false })); await step();
   clouds.renderOrder = -98; clouds.frustumCulled = false; skyRig.add(clouds);
   sky.onBeforeRender = (r, sc, cam) => { _skyV.setFromMatrixPosition(cam.matrixWorld); if (skyRig.position.distanceToSquared(_skyV) > 1e-6) { skyRig.position.copy(_skyV); skyRig.updateMatrixWorld(true); } };
-  // the ground: neat vivid lawn everywhere
+  // the ground: neat vivid lawn all over her plot (past it, it's the park's own: park.js)
   const groundPiece = (x0, z0, x1, z1) => { const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0); g.rotateX(-Math.PI / 2); g.translate((x0 + x1) / 2, 0, (z0 + z1) / 2); W.geo('lawn', metreUV2(g, 2)); };
-  groundPiece(-200, -200, 48, 200); await step();
+  groundPiece(PLOT.x0, L.HEDGE.z0, PLOT.x1, L.ROAD.z0); await step();
 
-  // ======================================================== the resort round about
-  const resort = await buildResort(k, scene, W, rnd);
+  // ======================================================== the whole of Sandy Bay round about, from its own map (park.js: a square at a time)
+  const bay = await openPark(scene, { x: 0, z: 0 }); await step();
+  k.blockers.push(...park.boxes(BD.x0, BD.z0, BD.x1, BD.z1)); await step();      // (the homes, cars and posts near enough for the family to walk into)
   // the neighbour OPPOSITE Nan: an obnoxious amount of grey garden statues (lions, gnomes, cherubs, a Buddha, herons,
   // meerkats, an eagle, planters on plinths, a fountain), all over the front garden and down the side
-  { const opp = resort.decks.find(d => Math.abs(d.h.x + 1.65) < 0.1 && Math.abs(d.h.z - L.N1Z) < 0.1), keep = [];
-    if (opp) { const { h, DK } = opp, box = (r, pad = 0.15) => { const a = homePoint(h, r.x0, 0, r.z0), b = homePoint(h, r.x1, 0, r.z1); return { x0: Math.min(a[0], b[0]) - pad, x1: Math.max(a[0], b[0]) + pad, z0: Math.min(a[2], b[2]) - pad, z1: Math.max(a[2], b[2]) + pad }; };
-      keep.push(box(DK.front), box(DK.side), box({ x0: Math.min(DK.a, DK.a - DK.ds * 2.2), x1: Math.max(DK.a, DK.a - DK.ds * 2.2), z0: 3.05 + 0.2, z1: 3.05 + 6.5 }, 0.2), box({ x0: Math.min(-DK.ds * (MODELS_L(h) / 2 + 3.3), -DK.ds * (MODELS_L(h) / 2 + 0.1)), x1: Math.max(-DK.ds * (MODELS_L(h) / 2 + 3.3), -DK.ds * (MODELS_L(h) / 2 + 0.1)), z0: -2.6, z1: 7.1 }, 0.2)); }      // (her deck, its steps and path, her drive)
-    for (let x = -15.5; x < 44; x += 13) { keep.push({ x0: x - 0.4, x1: x + 0.4, z0: 13.1, z1: 14.0 }); await step(); }      // (the street lamps along the verge)
-    GD.statueGarden(k, -10.0, 13.15, 6.4, 16.2, Math.PI, rnd, keep); await step();                                   // along the front of her deck and all over the garden
-    GD.statueGarden(k, -12.3, 13.15, -8.7, 21.6, Math.PI / 2 + 0.6, rnd, keep); await step();                       // and down the side
-    note('PLEASE DO NOT TOUCH THE STATUES. (THERE ARE 74. WE COUNT THEM.)', 0.6, 0.18, 3.2, 0.9, 13.12, Math.PI, '#ffffff', '#4a4e55', 34); await step();
-    k.box(0.05, 0.9, 0.05, 3.2, 0.45, 13.16, 0x4a4c50); }
+  { const opp = bay.homesNear(4, 20, 12).sort((p, q) => Math.hypot(p.x - 4, p.z - 20) - Math.hypot(q.x - 4, q.z - 20))[0];
+    if (opp) { const X = opp.d.size[0] / 2, W2 = opp.d.size[1] / 2, P = opp.d.path, at = (x, z) => { const v = new THREE.Vector3(x, 0, z).applyMatrix4(opp.m); return [v.x, v.z]; }, box = (x0, z0, x1, z1, pad) => { const p = at(x0, z0), q = at(x1, z1); return { x0: Math.min(p[0], q[0]) - pad, x1: Math.max(p[0], q[0]) + pad, z0: Math.min(p[1], q[1]) - pad, z1: Math.max(p[1], q[1]) + pad }; };
+      const keep = [...park.boxes(-30, 12, 40, 30).map(q => ({ x0: q.x0 - 0.12, x1: q.x1 + 0.12, z0: q.z0 - 0.12, z1: q.z1 + 0.12 })), box(P.x - 0.7, W2, P.x + 0.7, W2 + 12, 0.15), box(opp.end > 0 ? X : -X - 5, -W2 - 2, opp.end > 0 ? X + 5 : -X, W2 + 12, 0)]; await step();      // (her steps and path, her drive, the lamps)
+      const front = box(-X, W2, X, W2 + 9, 0), side = box(opp.end > 0 ? -X - 2.4 : X, -W2, opp.end > 0 ? -X : X + 2.4, W2, 0), face = opp.ry; front.z0 = Math.max(front.z0, L.ROAD.z1 + 0.35);
+      GD.statueGarden(k, front.x0, front.z0, front.x1, front.z1, face, rnd, keep); await step(); GD.statueGarden(k, side.x0, Math.max(side.z0, L.ROAD.z1 + 0.35), side.x1, side.z1, face + 0.6, rnd, keep); await step();
+      const nx = at(P.x - 1.6, 0)[0]; note('PLEASE DO NOT TOUCH THE STATUES. (THERE ARE 74. WE COUNT THEM.)', 0.6, 0.18, nx, 0.9, L.ROAD.z1 + 0.3, Math.PI, '#ffffff', '#4a4e55', 34); await step(); k.box(0.05, 0.9, 0.05, nx, 0.45, L.ROAD.z1 + 0.34, 0x4a4c50); } }
 
   // ======================================================== NAN'S HOME: the shell
   // an outside wall: a core (painted inside), lap siding outside above the skirting, grey brick-effect skirting below.
@@ -504,9 +504,9 @@ export async function buildSandyBay(scene, sel = {}) {
   // (parked straight, one behind the other down the drive, about 1.3 m between them: room to walk between and round each)
   // (the remade ones, which you can drive: Nan's has the drive to itself, nose out, so it can get away; Karen's and Jimmy's are at the kerb outside)
   if (!FLING && has(['captur', 'captur-in', 'ecosport', 'ecosport-in', 'juke', 'juke-in'])) { const RZ = L.ROAD.z0 + 1.06; park(k, 'captur', FAMCARS.captur, DRIVE.x0 + 1.9, 3.9, 0); park(k, 'ecosport', FAMCARS.ecosport, -3.7, RZ, Math.PI / 2); park(k, 'juke', FAMCARS.juke, 4.7, RZ, Math.PI / 2);
-    // where they can go: her drive, Wave Road (the barrier's down at one end), the turning head by the sea wall, and the mouth of Seafarer Drive (closed for the carol singers): somewhere to turn round at either end and the middle
+    // where they can go: her drive, and every road, drive and car park there is (bay.road)
     { const sx = DRIVE.x0 + 0.28; k.box(0.04, 0.95, 0.04, sx, 0.47, 5.3, 0x5a4030); note('NAN\'S CAR. (SHE WALKS EVERYWHERE. IT\'S FOR THE BIG SHOP.)', 0.6, 0.14, sx + 0.03, 1.0, 5.3, Math.PI / 2, '#ffffff', '#2b2d30', 34); }
-    k.roads = [{ x0: DRIVE.x0 + 0.5, x1: DRIVE.x1 - 0.05, z0: -7, z1: L.ROAD.z0 + 1 }, { x0: L.GATE_X + 0.25, x1: 46, z0: L.ROAD.z0 - 0.02, z1: L.ROAD.z1 + 0.02 }, { x0: 40, x1: 46.5, z0: L.ROAD.z0 - 1.35, z1: L.ROAD.z1 + 1.45 }, { x0: 5.25, x1: 11.17, z0: L.ROAD.z1 - 1, z1: 16.4 }]; }
+    k.roads = [{ x0: DRIVE.x0 + 0.5, x1: DRIVE.x1 - 0.05, z0: -7, z1: L.ROAD.z0 + 1 }]; }
   else { { const cx = DRIVE.x0 + 1.9; CARS.ecosport(k, cx, 4.9, 0, { plate: 'K4REN' }); await step(); nissan(scene, k, cx, -5.55, 0, { color: 0x1f4fa8, plate: 'J1MMY' }); await step(); }
   { const cx = DRIVE.x0 + 1.9, cz = -0.37; nissan(scene, k, cx, cz, 0, { color: 0x5d6168, plate: 'NAN 7' }); await step();
     note('NAN\'S CAR. (SHE WALKS EVERYWHERE. IT\'S FOR THE BIG SHOP.)', 0.6, 0.14, cx + 0.86, 1.0, cz - 0.4, Math.PI / 2, '#ffffff', '#2b2d30', 34); } }
@@ -519,9 +519,8 @@ export async function buildSandyBay(scene, sel = {}) {
   // left-hand corner by the drive, facing in toward the garden; hedges round it, the long back hedge with a little gate
   // at the side path (no home behind Nan: just the hedge, then the green)
   const hedge = (x0, z0, x1, z1, h = 1.1, key = 'hedge') => { T(key, x0, z0, x1, z1, h, h / 2, 1); k.blockers.push({ x0, x1, z0, z1, y1: h }); hedgeShell(k, x0, z0, x1, z1, h, key === 'laurel' ? { cols: [0x3e7a2a, 0x4a8a30, 0x56963a, 0x346c24, 0x60a040], r: 0.15 } : {}); };      // (HIGH / ULTRA: a leafy outline: outdoor.js)
-  hedge(PLOT.x0 + 0.4, L.HEDGE.z0, PLOT.gate0, L.HEDGE.z1, 1.6, 'laurel'); hedge(PLOT.gate1, L.HEDGE.z0, L.CLUB.x0 - 0.3, L.HEDGE.z1, 1.6, 'laurel');     // (tall glossy laurel along her garden)
-  hedge(L.BOUNDS.x0, L.HEDGE_NEXT.z0, PLOT.x0, L.HEDGE_NEXT.z1);                                                       // her left-hand neighbour's back hedge
-  hedge(PLOT.x0, L.PEBBLE.z1 + 0.15, PLOT.x0 + 0.4, L.ROAD.z0 - 0.6, 0.95); hedge(PLOT.x1 - 0.35, FLING ? SIDECUT : L.HEDGE.z1, PLOT.x1, -3.3, 1.9, 'laurel');     // down each side of her garden
+  hedge(PLOT.x0 + 0.4, L.HEDGE.z0, PLOT.gate0, L.HEDGE.z1, 1.6, 'laurel'); hedge(PLOT.gate1, L.HEDGE.z0, FLING ? XLAWN.x1 + 0.5 : PLOT.x1, L.HEDGE.z1, 1.6, 'laurel');     // (tall glossy laurel along her garden)
+  hedge(PLOT.x0, L.HEDGE.z0, PLOT.x0 + 0.4, L.ROAD.z0 - 0.6, 0.95); hedge(PLOT.x1 - 0.35, FLING ? SIDECUT : L.HEDGE.z1, PLOT.x1, -3.3, 1.9, 'laurel');     // down each side of her garden
   if (FLING) { T('turf', PLOT.x1 - 0.35, L.HEDGE.z1, XLAWN.x1, SIDECUT, 0.008, 0.004, 2);                              // the lawn on past the side hedge, behind next door
     R(PLOT.x1 - 0.35, L.HEDGE.z1, XLAWN.x1, L.HEDGE.z1 + 0.1, 0.05, 0.025, 0x8a8c8e); R(PLOT.x1 - 0.35, SIDECUT - 0.1, XLAWN.x1, SIDECUT, 0.05, 0.025, 0x8a8c8e);
     hedge(XLAWN.x1, L.HEDGE.z1, XLAWN.x1 + 0.5, SIDECUT, 1.6, 'laurel'); }                                          // (a laurel across its far end)
@@ -1300,7 +1299,7 @@ export async function buildSandyBay(scene, sel = {}) {
   for (const [m, key] of loosePend) if (mats[key]) m.material = mats[key];
   for (const [key] of W.lists) { await step(); const g = W.merged(key); await step(); if (!g) continue; const mat = mats[key]; if (!mat) { console.warn('sandybay: no material for', key); continue; } const m = new THREE.Mesh(g, mat); m.userData.bag = key; scene.add(m);
     if (key === 'hedge' || key === 'laurel') windMesh(m, 'height', { y0: 0.25, y1: key === 'laurel' ? 1.9 : 1.2, sway: 0.016, flutter: 0.005 }); }      // (the hedges stir in the wind from the ground up: wind.js)
-  await step(); await placeHomes(scene, resort.homes, { siding: { white: mats.sidW, band: mats.sidB, grey: mats.sidG }, roof: mats.roof, trim: vcLambert }); await step();
+  await step();
   buildBulbs(k, scene);
   await step();
   // the outdoor furniture of the whole resort merged in big 30 m tiles (a handful of draws for the street, the club,
@@ -1364,11 +1363,9 @@ export async function buildSandyBay(scene, sel = {}) {
   // raised floors: the home, the L of decking, the decking stairs, the deck's back stairs, the back door's steps
   const inHome = (x, z) => x > HX0 && x < HX1 && z > HZ0 && z < HZ1;
   const stepH = (d) => FL * (3 - Math.min(2, Math.floor(d / 0.3))) / 4;
-  const DECKS = resort.decks.map(d => { const { h, DK } = d, c = Math.cos(h.ry || 0), s2 = Math.sin(h.ry || 0), hx = MODELS_L(h) / 2 + 2.2; return { h, DK, c, s: s2, r: Math.hypot(hx, 3.05 + 2.4) }; });
-  const deckAt = (x, z) => { for (const d of DECKS) { const dx = x - d.h.x, dz = z - d.h.z; if (dx * dx + dz * dz > d.r * d.r) continue; const y = deckFloorLocal(d.DK, dx * d.c - dz * d.s, dx * d.s + dz * d.c); if (y != null) return y; } return null; };
   room.floorAt = (x, z) => {
     if (inHome(x, z)) return FL;
-    if (z > 8 && DECKS.length) { const y = deckAt(x, z); if (y != null) return y; }      // (the decks across the road)
+    if (x < PLOT.x0 || x > PLOT.x1 || z < L.HEDGE.z0 || z > L.ROAD.z0) return bay.height(x, z);      // (the rest of the park)
     if (z >= HZ1 && z < DECK.z1 && x > DECK.x0 && x < DECK.x1) return FL;
     if (x >= DECK.endX && x < DECK.x1 && z > DECK.zb && z < HZ1) return FL;
     if (z >= DSTEP.z0 && z < DSTEP.z1 && x > DSTEP.x0 && x <= DSTEP.x1) return stepH(DSTEP.x1 - x);
@@ -1386,7 +1383,8 @@ export async function buildSandyBay(scene, sel = {}) {
     for (const d of roomDoors) { if (d.target !== 1 || d.openFor < 1.5) continue; _db.setFromObject(d.group).getCenter(_dc); const cx = _dc.x, cz = _dc.z;      // (where the shut leaf is: its handle point isn't in the room's frame for these)
       if ((X.cast || []).some(c => { const r = c.rag && c.rag.root; return r && !c.down && (r.x - cx) ** 2 + (r.z - cz) ** 2 < 1.0; })) { d.close(); continue; }
       const p = X.player && X.player.rig && X.player.rig.position; if (p && (p.x - cx) ** 2 + (p.z - cz) ** 2 < 0.3) d.close(); } };
-  room.update = (dt) => { baseUpdate(dt); doorsFor(dt); const t = room.t || 0; updateOutdoor(t); if (flame) { flame.scale.y = 1 + Math.sin(t * 9) * 0.05 + Math.sin(t * 23) * 0.03; flame.position.y = flameY + (flame.scale.y - 1) * 0.2; } };
+  room.park = bay; room.outer = bay.outer; room.sharpen = bay.sharpen;      // (you can go anywhere in the park; the family stay near home, inside room.bounds)
+  room.update = (dt) => { baseUpdate(dt); doorsFor(dt); { const X = globalThis.XM; if (X && X.player && X.player.camera) bay.update(dt, X.player.camera); } const t = room.t || 0; updateOutdoor(t); if (flame) { flame.scale.y = 1 + Math.sin(t * 9) * 0.05 + Math.sin(t * 23) * 0.03; flame.position.y = flameY + (flame.scale.y - 1) * 0.2; } };
   // ---- what the game needs to know
   room.zones = {
     lounge: { x0: P1, x1: HX1, z0: HZ0, z1: HZ1 },
@@ -1405,14 +1403,13 @@ export async function buildSandyBay(scene, sel = {}) {
     drive: { x0: DRIVE.x0, x1: DRIVE.x1, z0: DRIVE.z0, z1: L.ROAD.z0 },
     green: { x0: GREEN.x0, x1: GREEN.x1, z0: GREEN.z0, z1: GREEN.z1 },
     front: { x0: DRIVE.x1, x1: PLOT.gate0, z0: DECK.z1, z1: L.ROAD.z0 },
-    road: { x0: BD.x0, x1: 46, z0: L.ROAD.z0, z1: L.ROAD.z1 },
-    pool: { x0: L.CLUB.x0, x1: L.CLUB.x1, z0: -6.4, z1: L.CLUB.z1 },
-    promenade: { x0: L.SEA_X + L.SEA_T, x1: BD.x1, z0: BD.z0, z1: BD.z1 },
+    road: { x0: BD.x0, x1: BD.x1, z0: L.ROAD.z0, z1: L.ROAD.z1 },
+    ...park.places,
   };
   await step();
   // (where the dev panel's PLACES drops you for a zone whose middle is no good: in a cupboard, a wall, a car, the pool)
   room.placeSpots = { lounge: { x: 6.45, z: 0.15 }, hall: { x: -2.7, z: -0.4 }, corridor: { x: 0.2, z: 1.4 }, ensuite: { x: -3.05, z: -3.55 }, redBedroom: { x: -6.6, z: -3.9 }, yellowBedroom: { x: -6.6, z: 2.1 }, bedrooms: { x: -4.95, z: 0.75 }, deck: { x: 5.0, z: 4.4 },
-    garden: { x: 0.4, z: -8.0 }, sheds: { x: -6.8, z: -10.5 }, drive: { x: -10.2, z: -3.0 }, pool: { x: 33.1, z: -4.0 } };
+    garden: { x: 0.4, z: -8.0 }, sheds: { x: -6.8, z: -10.5 }, drive: { x: -10.2, z: -3.0 } };
   for (const [k, sp] of Object.entries(room.placeSpots)) if (room.zones[k]) room.zones[k].spot = sp;      // (the dev panel's PLACES reads a zone's spot)
   room.floor = FL;
   const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
@@ -1452,8 +1449,8 @@ export async function buildSandyBay(scene, sel = {}) {
       eaves: [[p3(xa, ye, zb), p3(xb, ye, zb)], [p3(xa, ye, za), p3(xb, ye, za)], [p3(xa, ye, za), p3(xa, ye, zb)]], gutters: [[p3(xa, ye - 0.06, zb + 0.05), p3(xb, ye - 0.06, zb + 0.05)], [p3(xa, ye - 0.06, za - 0.05), p3(xb, ye - 0.06, za - 0.05)]],
       gable: [[p3(xb, ye, za), p3(xb, yr, zc)], [p3(xb, ye, zb), p3(xb, yr, zc)]] };
     // the neighbours' front gardens (Nan's own row, and the home behind): clear grass for a snowman or such
-    for (const h of resort.homes || []) { if (h.model !== 'sonataN') continue; const hx = MODELS[h.model].L / 2;
-      for (const lx of [-hx + 1.4, hx - 1.4]) { const [x, , z] = homePoint(h, lx, 0, 3.05 + 1.9); if (!k.blockers.some(b => !b.soft && x > b.x0 - 0.5 && x < b.x1 + 0.5 && z > b.z0 - 0.5 && z < b.z1 + 0.5)) AN.neighbourSpots.push({ x, y: room.floorAt ? room.floorAt(x, z) || 0 : 0, z, faceYaw: h.ry || 0 }); } } }
+    for (const h of bay.homesNear(0, 0, 40)) { if (h.z > L.ROAD.z1) continue; const X = h.d.size[0] / 2, v = new THREE.Vector3();
+      for (const lx of [-X + 1.4, X - 1.4]) { v.set(lx, 0, h.d.size[1] / 2 + 1.9).applyMatrix4(h.m); const { x, z } = v; if (x > BD.x0 && x < BD.x1 && z > BD.z0 && z < BD.z1 && bay.road(x, z) < -0.5 && !k.blockers.some(b => !b.soft && x > b.x0 - 0.5 && x < b.x1 + 0.5 && z > b.z0 - 0.5 && z < b.z1 + 0.5)) AN.neighbourSpots.push({ x, y: 0, z, faceYaw: h.ry }); } } }
   room.anchors = AN;
   await step();
   room.lawn = FLING ? XLAWN : LAWN;
