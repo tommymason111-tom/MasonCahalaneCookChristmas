@@ -111,9 +111,12 @@ export const MORE = {
       const good = Math.abs(f.roll) < (f.vr ? 0.06 : 0.045); if (good && !f.was) { f.g.sfx('tick', null, 0.5); f.pulse(0.5, 35); } f.was = good; f.level = good ? f.level + dt : Math.max(0, f.level - dt * 2); if (good) on(f); if (f.level < 0.75) return; f.level = 0; f.round++; f.g.sfx('ding', null, 0.5); f.pulse(0.8, 60);
       if (f.round < 2) { f.offTo = f.off - (Math.sign(f.off + f.turn) || 1) * rnd(0.3, 0.42) * (Math.random() < 0.3 ? -1 : 1); if (Math.abs(f.offTo - f.off) < 0.2) f.offTo = f.off + 0.35; f.g.sfx('hit_wood', null, 0.4); f.c.say(pick(["No! It's slipped! Other way!", 'Ooh, nearly. It moved! Again?']), 4); } else { f.hold('nh_cheer'); done(f, 0.9, 'STRAIGHT!'); } },
     nudge(f, s) { f.turnTo += s; on(f); f.g.sfx('ratchet', null, 0.25); f.pulse(0.3, 20); },
-    press(f) { if (f.doneT == null && easy(f)) MORE.karen2.nudge(f, -Math.sign(f.roll) * Math.min(Math.abs(f.roll), 0.15)); },
-    tap(f, ray) { if (f.doneT != null) return true; f.p.camera.getWorldQuaternion(_q); _a.copy(X).applyQuaternion(_q); const s = _b.copy(ray.direction).dot(_a) - _c.subVectors(f.it.pos, ray.origin).normalize().dot(_a); const w = s > 0 ? -1 : 1, r = Math.abs(f.roll); if (r < 0.03) return true; if (Math.abs(s) < 0.05) { MORE.karen2.nudge(f, -Math.sign(f.roll) * Math.min(r, 0.13)); return true; } MORE.karen2.nudge(f, w * (w === -Math.sign(f.roll) ? Math.min(r, 0.13) : 0.13)); return true; },      // (the side you tap goes down. Never past level, and a tap when it's there already leaves it be, so tapping away at it gets you there; the middle's as good as the button)
-    line: (f) => f.doneT != null ? 'Dead straight!' : f.round ? 'It slipped! Level it again' : 'Get it dead level', how: (f) => f.vr ? 'Turn your wrist till the bubble\'s in the middle' : 'Tap the side that\'s too high' },
+    // (a tap or the button turns it towards level: worked out from where it'll have got to, not where it is, as it takes a moment to turn. Counted from where
+    //  it is, quick taps added up and sent it past; and a tap on the side that's low tipped it further, till tapping away had it stood on its end)
+    level1(f, by) { const to = f.roll + f.turnTo - f.turn + f.offTo - f.off, r = Math.abs(to); if (r > 0.012) MORE.karen2.nudge(f, -Math.sign(to) * Math.min(r, by)); },
+    press(f) { if (f.doneT == null && easy(f)) MORE.karen2.level1(f, 0.15); },
+    tap(f) { if (f.doneT == null) MORE.karen2.level1(f, 0.13); return true; },
+    line: (f) => f.doneT != null ? 'Dead straight!' : f.round ? 'It slipped! Level it again' : 'Get it dead level', how: (f) => f.vr ? 'Turn your wrist till the bubble\'s in the middle' : 'Tap it, or the button, till the bubble\'s in the middle' },
 
   // SOPHIE: shake it, up and down, hard
   sophie2: { who: 'sophie', say: SAY2.sophie, item: 'fvshaker', ask: 'Take the shaker', near: 6, btn: '🍸 SHAKE!',
