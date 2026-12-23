@@ -93,6 +93,7 @@ export function pixelRatio(t = S.live) { const [lo, hi] = spec(t).pr, d = (typeo
 // the level for how far away it is (the same material: no new shader, ever).
 const RAGS = new Set(), TIMES = { sub: 0, dec: 0, detail: 0 };
 export function charGeo(rag, geo) {
+  if (rag.ownLevels) return geo;      // (the dream: the police come with their lighter copies already made: folk.js)
   const q = rag.qlod = { base: geo, sub: null, dec: new Map(), levels: null, cur: 0, tier: null };
   if (S.build === 'ultra') { const t0 = performance.now(); try { q.sub = subdividePN(geo); } catch (e) { console.warn('quality: smoothing', e); } TIMES.sub += performance.now() - t0; }
   setLevels(rag, S.live);

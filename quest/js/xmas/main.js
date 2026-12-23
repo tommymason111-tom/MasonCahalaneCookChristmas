@@ -534,7 +534,7 @@ player.onSitButton = () => toggleSit();
 const canDrive = () => SEL.mode !== 'roam' ? 'Not now: Nan\'s hungry!' : (carrier && carrier.who) || (mode && mode.busy) ? 'Hands full!' : true;
 let driving = null; if (room.cars && room.cars.length) try { driving = new Driving(game, { allowed: canDrive, hint: (t) => touch.hint(t), fade: (fn) => APP.comfort.blink(fn), empty: () => { if (loose && loose.held) loose.drop(); player.flatDrop && player.flatDrop(); }, shake: (on) => { for (const e of room.loose || []) if (e.mesh && !e.held && on(e.mesh.position)) loose && loose.wake && loose.wake(e); } }); } catch (e) { console.warn('cars', e); }
 // (a secret, at Sandy Bay: dream/dream.js)
-let dream = null; const wakeDream = () => { if (dream || W.dead || SEL.place !== 'sandybay' || SEL.mode === 'fling' || !driving || !room.park) return; import('./dream/dream.js').then(m => m.Dream.open(game, { driving, camera, renderer, hud, app: APP, touch, carols, loose, hint: (t) => touch.hint(t), hold: (on) => hold(on), restart: () => replay(), xr: () => renderer.xr.isPresenting })).then(d => { if (W.dead) return d.dispose(); dream = game.dream = d; player.claim = (h, k) => SEL.mode === 'roam' && d.press(h, k); }).catch(e => console.warn('dream', e)); };
+let dream = null; const wakeDream = () => { if (dream || W.dead || SEL.place !== 'sandybay' || SEL.mode === 'fling' || !driving || !room.park) return; import('./dream/dream.js').then(m => m.Dream.open(game, { driving, zoom, camera, renderer, hud, app: APP, touch, carols, loose, hint: (t) => touch.hint(t), hold: (on) => hold(on), restart: () => replay(), xr: () => renderer.xr.isPresenting })).then(d => { if (W.dead) return d.dispose(); dream = game.dream = d; player.claim = (h, k) => SEL.mode === 'roam' && d.press(h, k); }).catch(e => console.warn('dream', e)); };
 // a closed door (the fridge's, a shed's, a cupboard's) between you and something: you can't reach it till you open it
 const _dr = new THREE.Ray();
 const _dbox = new THREE.Box3(), _dpt = new THREE.Vector3();
@@ -616,7 +616,7 @@ function updateTouchUI() {
     touch.setZoomLabel(pic ? '🖼️ LOOK' : '🔍 ZOOM', pic ? '🖼️ LOWER' : '🔍 ZOOMED', pic ? !!loose.looking : zoom.goal > 1.05);
     if (lh) { document.getElementById('btn-throw')?.classList.remove('off'); if (!B.contains('ui-noeat')) B.add('ui-noeat'); if (B.contains('ui-nothrow')) B.remove('ui-nothrow'); touch.setSit(!!nearSeat(), player.seated); return; }
   }
-  if (SEL.mode !== 'fling') { const c = driving && !player.seated && canDrive() === true && driving.by(); touch.setSit(!!c || !!nearSeat(), player.seated, c ? 'DRIVE' : ''); }
+  if (SEL.mode !== 'fling') { const c = driving && !player.seated && canDrive() === true && driving.by(), s = !!nearSeat(), w = !c && !s && dream && dream.steal && dream.steal.word; touch.setSit(!!c || s || !!w, player.seated, c ? 'DRIVE' : w || ''); }      // (w: the dream)
   const give = held && mode && mode.canGive && mode.canGive(held);
   const label = !held ? 'EAT' : give ? 'GIVE' : held.def.cracker ? 'PULL' : held.def.drink ? 'DRINK' : held.def.prop ? '—' : 'EAT';
   if (eat.textContent !== label) eat.textContent = label;
@@ -852,7 +852,7 @@ function windTick(dt) {
   _tn.k = nk; updateWind(dt, { draught, nudge: tr ? _tn : null });
 }
 function frame(simDt) {
-  const dt = (simDt ?? Math.min(clock.getDelta(), 0.05)) * (window.__timeScale || 1);      // (developer mode's slow motion)
+  const dt = (simDt ?? Math.min(clock.getDelta(), 0.05)) * (window.__timeScale || 1) * (dream ? dream.slow : 1);      // (developer mode's slow motion; the dream's)
   carols.update();
   const xr = renderer.xr.isPresenting;
   if (xr && vrFirst) { vrFirst = false; PM('vr-frame'); }

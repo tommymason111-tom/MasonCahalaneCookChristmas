@@ -15,7 +15,7 @@ import { fxBus } from '../audio.js';
 import { fist, HOLD, padOf, val } from './wheel.js';
 
 // where the pod stands in each car (its own frame): the middle of its top, over the gear knob that's there (carsin.py)
-const AT = { captur: [0, 0.872, 0.214], ecosport: [-0.004, 0.902, 0.232], juke: [0, 0.89, 0.214] }, FOOT = 0.19;      // (FOOT: how far down it goes, into the middle of the car)
+export const AT = { captur: [0, 0.872, 0.214], ecosport: [-0.004, 0.902, 0.232], juke: [0, 0.89, 0.214] }, FOOT = 0.19;      // (FOOT: how far down it goes, into the middle of the car)
 const W = 0.112, L = 0.206, ROUND = 0.018, LEAN = 0.24, TIP = -0.3;      // its top; how far that's leant over to the driver, and tipped back
 const DEEP = 0.085, SWING = 0.4, GRIP = 0.121, TALL = 0.172, NEAR = 0.105, FAR = 0.3;      // the lever: how far under the top it turns, how far it goes either way (radians), the middle of the grip and the top of it over the plate; how near a hand has to be, and when it's gone
 const COL = ['#35d06a', '#ffb224', '#ff3b30'], clamp = THREE.MathUtils.clamp, angleOf = (n) => (2 - n) * SWING;
@@ -27,7 +27,7 @@ export class Turbo {
   holds(h) { const A = this.arm(h); return !!(A && A.hold); }
   by(h) { const A = this.arm(h); return A && A.hold ? A.how : ''; }      // ('grip' or 'trigger': what took hold of it)
 
-  into(car) { this.out(); this.car = car; if (!this.G) this.make(); const s = AT[car.id] || AT.captur; this.G.position.set(...s); this.G.rotation.set(TIP, 0, LEAN, 'ZXY'); car.body.add(this.G); this.n = 1; this.a = this.was = angleOf(1); this.lever.rotation.x = this.a; this.paint(); this.driven = 0; if (this.D.g.player.flatMode) this.strip(); }
+  into(car) { this.out(); this.car = car; if (!this.G) this.make(); const s = car.C.turbo || AT[car.id] || AT.captur; this.G.position.set(...s); this.G.rotation.set(TIP, 0, LEAN, 'ZXY'); car.body.add(this.G); this.n = 1; this.a = this.was = angleOf(1); this.lever.rotation.x = this.a; this.paint(); this.driven = 0; if (this.D.g.player.flatMode) this.strip(); }
   out() { if (!this.car) return; for (const h of this.D.g.player.hands) { const A = this.arm(h); if (A) A.root = h.ctrlHand && h.ctrlHand.root; } this.letGo(true); this.car = null; this.n = 1; this.G.removeFromParent(); if (this.dom) { this.dom.remove(); this.dom = null; } }
   dispose() { this.out(); if (!this.G) return; this.G.traverse(q => { if (q.isMesh) { q.geometry.dispose(); if (q.material.map) q.material.map.dispose(); q.material.dispose(); } }); this.G = null; }
   letGo(now) { for (const A of Object.values(this.arms)) { this.drop(A); if (now && A.k) { A.k = 0; this.home(A); } } }

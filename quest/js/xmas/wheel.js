@@ -17,7 +17,8 @@ import { fingerTip } from '../player.js';
 
 const KEY = 'xm_wheel', LOCK = 2.0, RATIO = 2.6, NEAR = 0.095, FAR = 0.25, clamp = THREE.MathUtils.clamp, turnTo = (a) => Math.atan2(Math.sin(a), Math.cos(a));      // (LOCK: as far as it goes round, either way: about what two hands can do without letting go)
 // each wheel's rim, about its hub (carsin.py): how big, and how far down its flat bottom is; and where its switch goes, in the car's own frame
-const RIM = { captur: { R: 0.1645, flat: 0.138 }, ecosport: { R: 0.1695 }, juke: { R: 0.1645, flat: 0.128 } }, SWITCH = { captur: [-0.654, 1.004, 0.390], ecosport: [-0.644, 1.012, 0.385], juke: [-0.654, 1.006, 0.390] };
+const RIM = { captur: { R: 0.1645, flat: 0.138 }, ecosport: { R: 0.1695 }, juke: { R: 0.1645, flat: 0.128 } };
+export const SWITCH = { captur: [-0.654, 1.004, 0.390], ecosport: [-0.644, 1.012, 0.385], juke: [-0.654, 1.006, 0.390] };
 const SW = { w: 0.132, h: 0.094, bw: 0.122, bh: 0.041, y: 0.0225 };
 // a fist round the rim, in the hand model's own frame (worked out from its bones: the line the fingers close round, the middle of it, which way the knuckles point). The left one: the right's its mirror
 const FIST = { left: {}, right: {} }; { const a = new THREE.Vector3(0.105, -0.848, 0.52).normalize(), f = new THREE.Vector3(0, -0.522, -0.851); f.addScaledVector(a, -f.dot(a)).normalize(); for (const [k, m] of [['left', 1], ['right', -1]]) { const F = FIST[k], x = new THREE.Vector3(m, 1, 1); F.at = new THREE.Vector3(0.0096, -0.046, 0.0197).multiply(x); F.a = a.clone().multiply(x); F.f = f.clone().multiply(x); F.n = m > 0 ? new THREE.Vector3().crossVectors(F.a, F.f) : new THREE.Vector3().crossVectors(F.f, F.a); F.inv = new THREE.Matrix4().makeBasis(F.a, F.n, F.f).transpose(); } }
@@ -46,9 +47,9 @@ export class Wheel {
 
   // ---------------------------------------------------------------- in and out of a car (a headset only)
   into(car) {
-    if (!car.steerG) return; this.out(); this.car = car; this.R = RIM[car.id] || RIM.captur; this.turn = car.rim.rotation.z; this.off = 0; this.idle = 9; for (const A of Object.values(this.arms)) A.own = 'let';      // (a trigger that's down already has to be let go of first)
+    if (!car.steerG) return; this.out(); this.car = car; this.R = RIM[car.C.like || car.id] || RIM.captur; this.turn = car.rim.rotation.z; this.off = 0; this.idle = 9; for (const A of Object.values(this.arms)) A.own = 'let';      // (a trigger that's down already has to be let go of first)
     for (const A of Object.values(this.arms)) (A.elbow = A.elbow || new THREE.Vector3()).set(car.C.eye[0] - car.C.steer[0] + (A.side === 'left' ? 0.22 : -0.22), car.C.eye[1] - car.C.steer[1] - 0.5, car.C.eye[2] - car.C.steer[2]).applyQuaternion(_q.copy(car.steerG.quaternion).invert());
-    if (!this.sw) this.make(); const e = car.C.eye, s = SWITCH[car.id] || SWITCH.captur; this.sw.position.set(...s); this.sw.quaternion.setFromRotationMatrix(_m.lookAt(_v.set(...e), _p.set(...s), THREE.Object3D.DEFAULT_UP)); car.body.add(this.sw); this.paint();
+    if (!this.sw) this.make(); const e = car.C.eye, s = car.C.switch || SWITCH[car.id] || SWITCH.captur; this.sw.position.set(...s); this.sw.quaternion.setFromRotationMatrix(_m.lookAt(_v.set(...e), _p.set(...s), THREE.Object3D.DEFAULT_UP)); car.body.add(this.sw); this.paint();
     this.card.position.set(e[0], e[1] - 0.015, e[2] + 0.57); this.card.rotation.set(0, Math.PI, 0); car.body.add(this.card); this.tell(this.told ? 9 : 14); this.told = true;
   }
   out() { if (!this.car) return; this.letGo(true); this.car.rim.rotation.z = this.car.st * RATIO; this.car = null; this.sw.removeFromParent(); this.card.removeFromParent(); const p = this.D.g.player; if (p.handPose === this.poses) p.handPose = null; }
@@ -81,7 +82,8 @@ export class Wheel {
   reach(h) { const c = this.car; _v.copy(FIST[h.handedness].at).applyMatrix4(h.grip.matrixWorld).applyMatrix4(_inv.copy(c.steerG.matrixWorld).invert()); const a = Math.atan2(_v.y, _v.x) - this.turn; rimAt(this.R, a, _p).applyAxisAngle(_z, this.turn); return _p.distanceTo(_v); }
   hands(p, c) {
     c.steerG.updateWorldMatrix(true, false); for (const h of p.hands) {
-      const A = this.arm(h), b = padOf(h); if (!A) continue; A.root = h.ctrlHand && h.ctrlHand.root; const sq = val(b, 1); if (!b || !h.tracked || sq < (A.hold ? 0.3 : 0.55) || this.D.turbo.holds(h)) { this.drop(A); continue; }
+      const A = this.arm(h), b = padOf(h); if (!A) continue; A.root = h.ctrlHand && h.ctrlHand.root; const sq = val(b, 1); if (this.D.g.dream && this.D.g.dream.busy(h)) { this.drop(A); continue; }      // (the dream: that hand's got a gun in it)
+      if (!b || !h.tracked || sq < (A.hold ? 0.3 : 0.55) || this.D.turbo.holds(h)) { this.drop(A); continue; }
       const d = this.reach(h), a = Math.atan2(_v.y, _v.x);
       if (!A.hold) { if (d > NEAR) continue;      // (squeezed first and then brought to the rim does as well: that's how you'd work round it, hand over hand)
         A.hold = true; A.a = a; A.on = turnTo(a - this.turn); A.w = null; rimAt(this.R, A.on, _p, _t); _t.applyAxisAngle(_z, this.turn); _a.copy(FIST[A.side].a).transformDirection(h.grip.matrixWorld).transformDirection(_inv); A.flip = _a.dot(_t) * (A.side === 'left' ? -1 : 1) < -0.3 ? -1 : 1; h.pulse(0.45, 30); this.again(); continue; }      // (flip: hold of it from the inside, upside down from the usual)
@@ -91,7 +93,7 @@ export class Wheel {
   }
   // a trigger. Whose a pull is gets settled as it begins, and it's theirs till it's let go of: the sat nav's or the switch's if that's what it was pointed at (or a finger's up at it) and the hand's not on the wheel, else the car's
   trigger(h, dt) {
-    const A = this.arm(h), b = padOf(h), N = this.D.nav; if (!A) return; const v = h.tracked ? val(b, 0) : 0; A.pull = 0; if (v < 0.05) { A.own = ''; return; } if (this.D.turbo.by(h) === 'trigger') A.own = 'let'; if (A.own === 'let') return;
+    const A = this.arm(h), b = padOf(h), N = this.D.nav; if (!A) return; const v = h.tracked && !(this.D.g.dream && this.D.g.dream.busy(h)) ? val(b, 0) : 0; A.pull = 0; if (v < 0.05) { A.own = ''; return; } if (this.D.turbo.by(h) === 'trigger') A.own = 'let'; if (A.own === 'let') return;
     const near = !!(N.car && N.arm[A.side] && N.arm[A.side].near); if (!A.own) { A.own = A.hold || this.D.turbo.holds(h) ? 'car' : near || (N.car && N.aim(h)) ? 'nav' : this.point(h) >= 0 ? 'switch' : this.D.turbo.point(h) ? 'turbo' : 'car'; A.did = false; A.t = 0; } A.t += dt;
     if (A.own === 'switch') { if (!A.did && b[0].pressed) { A.did = true; const i = this.point(h); if (i >= 0) this.set(i === 1, h, i); A.own = 'let'; } return; }
     if (A.own === 'turbo') { if (b[0].pressed) { this.D.turbo.next(h); A.own = 'let'; } return; }
