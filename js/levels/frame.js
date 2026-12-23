@@ -20,3 +20,13 @@ export function mould(k, axis, c, a, y, d, { W, H, w, h, z = 0.035, col = 0x1e1f
     for (const v of [a0, a1, b1, a0, b1, b0]) { const u = turn(v.clone()).add(at); pos[o] = u.x; pos[o + 1] = u.y; pos[o + 2] = u.z; nor[o] = N.x; nor[o + 1] = N.y; nor[o + 2] = N.z; clr[o] = t.r; clr[o + 1] = t.g; clr[o + 2] = t.b; o += 3; } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); g.setAttribute('color', new THREE.BufferAttribute(clr, 3)); k.parts.push(g);
 }
+// A MOULDED PANEL ON A DOOR w x h (arch: how far its top bows up in the middle), its middle at 0, 0, facing +z from z = 0: a bead round it, a hollow, and the raised middle.
+// As a list of [shape, how light], to go in with the door it's on
+export function panel(w, h, arch = 0) {
+  const O = [[w / 2, -h / 2]]; if (arch) for (let i = 0; i <= 10; i++) { const u = 1 - i / 5; O.push([u * w / 2, h / 2 - arch * u * u]); } else O.push([w / 2, h / 2], [-w / 2, h / 2]); O.push([-w / 2, -h / 2]);
+  const n = O.length, M = O.map((p, i) => { const a = O[(i + n - 1) % n], b = O[(i + 1) % n], e = (q, r) => { const x = r[0] - q[0], y = r[1] - q[1], l = Math.hypot(x, y); return [-y / l, x / l]; }, s = e(a, p), t = e(p, b), k = 1 + s[0] * t[0] + s[1] * t[1]; return [(s[0] + t[0]) / k, (s[1] + t[1]) / k]; });
+  const P = [[0, 0], [0.002, 0.0045, 0.97], [0.007, 0.007, 1.02], [0.012, 0.0055, 1], [0.019, 0.0012, 0.9], [0.029, 0.001, 0.86], [0.054, 0.0052, 0.97], [0.056, 0.006, 1]], at = (i, [d, z]) => [O[i][0] + M[i][0] * d, O[i][1] + M[i][1] * d, z], out = [];
+  const shape = (T, light) => { const g = new THREE.BufferGeometry(), a = new Float32Array(T.length * 9); T.forEach((t, i) => t.forEach((v, j) => a.set(v, i * 9 + j * 3))); g.setAttribute('position', new THREE.BufferAttribute(a, 3)); g.computeVertexNormals(); out.push([g, light]); };
+  for (let k = 1; k < P.length; k++) { const T = []; for (let i = 0; i < n; i++) { const j = (i + 1) % n, a = at(i, P[k - 1]), b = at(j, P[k - 1]), c = at(j, P[k]), d = at(i, P[k]); T.push([a, b, c], [a, c, d]); } shape(T, P[k][2]); }
+  const q = P[P.length - 1], F = []; for (let i = 0; i < n; i++) F.push([[0, 0, q[1]], at(i, q), at((i + 1) % n, q)]); shape(F, 1); return out;
+}
