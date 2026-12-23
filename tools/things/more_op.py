@@ -562,7 +562,7 @@ ST = lambda: steel('chrome', '#cfd3d6', 0.8)
 def lantern():      # an anthracite box lantern: a glazed cage on a wall plate, warm inside; 28 cm. Its middle's at z 0
     m = BLK(); W = 0.066; gl = mat('pane', make=lambda n: (lambda x, y, z: (lambda d: dict(col=n.ramp(d, [(0.0, '#fffdf2'), (0.35, '#ffe9b4'), (0.8, '#f0b860'), (1, '#b57a36')]), gloss=0.75))(n.math('SQRT', n.add(n.mul(n.mul(z, z), 120), n.mul(n.mul(n.math('ABSOLUTE', n.mul(x, n.add(y, 0.095))), 1), 60)))))(*n.xyz()), texel=1.3)
     box('plate', (0.088, 0.012, 0.250), m, (0, -0.006, 0), r=0.004, lo=0); box('arm', (0.030, 0.050, 0.016), m, (0, -0.034, 0.108), r=0.003, lo=0); box('arm2', (0.024, 0.040, 0.014), m, (0, -0.030, -0.100), r=0.003, lo=0)
-    c = -0.100; same(box('glass', (2 * W - 0.022, 2 * W - 0.022, 0.176), gl, (0, c, 0)))
+    c = -0.100; box('glass', (2 * W - 0.022, 2 * W - 0.022, 0.176), gl, (0, c, 0), r=0.001, lo=0)
     for sx in (-1, 1):
         for sy in (-1, 1): box('leg', (0.012, 0.012, 0.190), m, (sx * (W - 0.006), c + sy * (W - 0.006), 0), r=0.002, lo=0)
     box('foot', (2 * W + 0.010, 2 * W + 0.010, 0.014), m, (0, c, -0.098), r=0.003, lo=0); box('rim', (2 * W + 0.016, 2 * W + 0.016, 0.014), m, (0, c, 0.099), r=0.003, lo=0)
@@ -589,7 +589,7 @@ def letterbox():      # a post box on the wall: anthracite, a sloping lid, a ste
 @thing('op-doorbell', set='sandybay', tex=64, tris=50, cage=0.003, view=(28, 10), origin=(0, 0, 0))
 def doorbell():      # 6 x 13 cm: a brushed plate, a white push with a bell on it; its middle at z 0
     m = BLK(); box('body', (0.060, 0.022, 0.130), m, (0, -0.011, 0), r=0.006, lo=0); bell = svg('op-bell', 200, 200, '<path d="M100 40c-26 0-38 20-38 46v28l-14 20h104l-14-20V86c0-26-12-46-38-46zM84 146a16 16 0 0 0 32 0z" fill="#3a3f45"/>')
-    b = mat('push', make=lambda n: (lambda p, al: dict(col=n.mix('#f7f7f2', p, al), gloss=0.6))(*n.img(bell)), texel=1.6); onto(place(torus('ring', 0.0195, 0.0022, ST()), (0, -0.0222, -0.024), (90, 0, 0))); same(place(lathe('btn', [(0.0175, 0), (0.0165, 0.005), (0, 0.0062)], mat('pushside', '#f4f4ee', 0.6), 10, None), (0, -0.0215, -0.024), (90, 0, 0)))
+    b = mat('push', make=lambda n: (lambda p, al: dict(col=n.mix('#f7f7f2', p, al), gloss=0.6))(*n.img(bell)), texel=1.6); onto(place(torus('ring', 0.0195, 0.0022, ST()), (0, -0.0222, -0.024), (90, 0, 0))); pu = mat('pushside', '#f4f4ee', 0.6); place(light(lathe('btn', [(0.0175, 0), (0.0165, 0.005), (0, 0.0062)], pu, 40, None), lathe('btn_lo', [(0.0175, 0), (0.0165, 0.005), (0, 0.0062)], pu, 10, None)), (0, -0.0215, -0.024), (90, 0, 0))
     onto(grid('bell', lambda U, V: ((U - 0.5) * 0.026, U * 0 - 0.0286, -0.024 + (V - 0.5) * 0.026), 1, 1, b)); onto(box('led', (0.026, 0.002, 0.004), mat('led', '#bfe9ff', 0.6), (0, -0.0222, 0.036), r=0.0009))
 @thing('op-downpipe', set='sandybay', tex=128, tris=130, cage=0.01, view=(35, 6), origin=(0, 0, 0))
 def downpipe():      # out of the gutter (its bottom 2.76 up, 0.42 out from the wall), a swan neck back to the wall, down it, a shoe at the foot
@@ -604,7 +604,7 @@ def meterbox():      # the electric meter's white box on the wall, 42 x 60 cm, i
     onto(place(cyl('lock', 0.013, 0.013, 0.006, mat('lk', '#3a3a38', 0.4)), (-0.145, -0.076, 0), (90, 0, 0))); [onto(box('hinge', (0.012, 0.012, 0.050), w, (0.186, -0.066, z), r=0.004)) for z in (-0.19, 0.19)]
 @thing('op-vent', set='sandybay', tex=64, tris=30, cage=0.006, view=(25, -8), origin=(0, 0, 0))
 def vent():      # a louvred vent, 24 x 17 cm, its middle at z 0
-    m = BLK(); same(box('frame', (0.24, 0.012, 0.17), m, (0, -0.006, 0))); onto(box('hole', (0.206, 0.002, 0.136), mat('dk', '#070708', 0.1), (0, -0.0122, 0)))
+    m = BLK(); box('frame', (0.24, 0.012, 0.17), m, (0, -0.006, 0), r=0.002, lo=0); onto(box('hole', (0.206, 0.002, 0.136), mat('dk', '#070708', 0.1), (0, -0.0122, 0)))
     for i in range(6): onto(box('l%d' % i, (0.206, 0.003, 0.021), m, (0, -0.0165, -0.057 + i * 0.0228), (-38, 0, 0), r=0.001))
     for a, b, w, h in ((0, 0.077, 0.24, 0.016), (0, -0.077, 0.24, 0.016), (-0.111, 0, 0.018, 0.17), (0.111, 0, 0.018, 0.17)): box('f', (w, 0.012, h), m, (a, -0.018, b), lo=0)
 @thing('op-flue', set='sandybay', tex=64, tris=90, cage=0.006, view=(35, 14), origin=(0, 0, 0))
@@ -799,7 +799,7 @@ SHEDPIC = 'op-shedpic'; REG = {'clad': (0, 0, 0.40, 0.95, 1.05, 1.95), 'inside':
 @thing(SHEDPIC, set='skip', tex=512, tris=2, cage=0.05, ao=0.85, view=(0, 89), origin=(0, 0, 0))
 def shedpic():
     B = lambda nm, u0, v0, u1, v1, z0, z1, m, r=0.0015: onto(box(nm, (u1 - u0, v1 - v0, z1 - z0), m, ((u0 + u1) / 2 - 0.5, (v0 + v1) / 2 - 0.5, (z0 + z1) / 2), r=r, seg=3)); g = np.random.default_rng(3)
-    same(grid('ground', lambda U, V: (U - 0.5, V - 0.5, U * 0), 1, 1, mat('gap', '#101112', 0.05), lo=(1, 1)))
+    q = lambda nm: mesh(nm, [(-.5, -.5, 0), (.5, -.5, 0), (.5, .5, 0), (-.5, .5, 0)], [(0, 1, 2, 3)], mat('gap', '#101112', 0.05), 180); light(q('ground'), q('ground_lo'))
     def board(nm, a, b, c, along, wear, splash=False, gloss=0.16):
         def make(n):
             x, y, z = n.xyz(); k = (1, 0.05, 1) if along == 'Y' else (0.05, 1, 1); q = n.scale(n.obj(), k); r = n.new('ShaderNodeObjectInfo').outputs['Random']; g = n.noise(0.006, 5, 0.65, at=q, distort=0.5); f = n.noise(0.0016, 3, at=q); e = n.noise(0.05, 4); c0 = n.mix(n.ramp(n.add(n.mul(g, 0.6), n.mul(n.noise(0.03, 3, at=q), 0.4)), [(0.32, a), (0.5, b), (0.7, c)]), a, n.mul(r, 0.35)); o = n.map(ao(n, 0.010), 0.35, 0.95, 1, 0)
@@ -822,8 +822,8 @@ def shedpic():
     for j in range(rows + 1):
         for i in range(-1, cols + 1):
             u0 = 0.70 + (i + (j % 2) * 0.5) * W; a, b = max(0.70, u0 + 0.0011), min(1.0, u0 + W - 0.0011)
-            if b - a < 0.004: continue
-            z = 0.004 + g.uniform(0, 0.0012); o = box('sh', (b - a, H * 1.25, 0.0045), fe, (0, 0, 0), r=0.0008, seg=2); onto(place(o, ((a + b) / 2 - 0.5, min(0.34, (j + 0.36) * H) - 0.5 + 0.0, z + 0.0035), (4.0, 0, 0))) if (j + 0.36) * H + H * 0.62 < 0.352 or j < rows else None
+            if b - a < 0.004 or not ((j + 0.36) * H + H * 0.62 < 0.352 or j < rows): continue
+            z = 0.004 + g.uniform(0, 0.0012); o = box('sh', (b - a, H * 1.25, 0.0045), fe, (0, 0, 0), r=0.0008, seg=2); onto(place(o, ((a + b) / 2 - 0.5, min(0.34, (j + 0.36) * H) - 0.5 + 0.0, z + 0.0035), (4.0, 0, 0)))
     pic = svg('op-shedwin', 420, 540, '<defs><linearGradient id="s" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#c7d8e6"/><stop offset=".45" stop-color="#7f97a8"/><stop offset="1" stop-color="#3f4c55"/></linearGradient><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#f3ece0"/><rect width="12" height="24" fill="#b3242b" opacity=".55"/><rect width="24" height="12" fill="#b3242b" opacity=".55"/></pattern></defs><rect width="420" height="540" fill="#20262a"/><rect y="430" width="420" height="16" fill="#7a5a38"/><g><path d="M66 430l-9-62h64l-9 62z" fill="#b2623c"/><path d="M88 372c-34-22-38-58-22-86 8 24 18 30 22 48 2-30 12-52 34-60 4 34-6 70-30 98z" fill="#4f7d3c"/><path d="M172 430v-74h46v74z" fill="#c9d3d3" opacity=".75"/><rect x="170" y="344" width="50" height="14" rx="4" fill="#c23a33"/><path d="M176 428v-44h38v44z" fill="#8d7a52"/><path d="M268 430l-8-52h84l-8 52z" fill="#5c6f7d"/><path d="M344 392c34 2 34 26-6 26M262 386l-34-20" stroke="#5c6f7d" stroke-width="9" fill="none"/></g><path d="M0 0h150c-6 90-40 160-108 214-20 16-34 22-42 24z" fill="url(#g)"/><path d="M420 0H270c6 90 40 160 108 214 20 16 34 22 42 24z" fill="url(#g)"/><rect width="420" height="540" fill="url(#s)" opacity=".34"/><path d="M40 540L250 0h70L110 540zM170 540L380 0h22L192 540z" fill="#fff" opacity=".13"/>')
     onto(grid('pane', lambda U, V: (0.70 + U * 0.30 - 0.5, 0.34 + V * 0.38 - 0.5, U * 0 + 0.002), 1, 1, mat('pane', make=lambda n: dict(col=n.img(pic)[0], gloss=0.85)))); tr = board('tr', '#24262a', '#2f3236', '#3d4045', 'X', 0.08, gloss=0.25); try_ = board('trv', '#24262a', '#2f3236', '#3d4045', 'Y', 0.08, gloss=0.25)
     B('mv', 0.85 - 0.010, 0.34, 0.85 + 0.010, 0.72, 0, 0.014, try_, 0.002); B('mh', 0.70, 0.53 - 0.009, 1.0, 0.53 + 0.009, 0, 0.012, tr, 0.002)
@@ -997,10 +997,10 @@ def deckchairs():      # three deckchairs, folded flat, leant one behind another
         q = lambda U, V, k: ((U - 0.5) * 0.455, -0.0165 + np.sin(V * math.pi) * 0.012 + np.sin(U * math.pi) * np.sin(V * math.pi) * 0.010 + 0.0035 * np.sin(V * 21 + j) * np.sin(V * math.pi) * k, 0.082 + V * 1.066); fr = lambda k: lambda U, V: q(U, V, k); bk = lambda k: lambda U, V: (lambda x, y, z: (-x, y + 0.008, z))(*q(U, V, k)); L += [light(grid('cv%d' % j, fr(1), 24, 48, cv), grid('cv%d_lo' % j, fr(0), 2, 3, cv)), light(grid('cw%d' % j, bk(1), 24, 48, cv), grid('cw%d_lo' % j, bk(0), 2, 3, cv))]
         for o in L: place(o, (dx, -0.055 - 0.095 * j - 0.124, 0.002), (-tilt, 0, 0))
 @thing('op-toolrail', set='sandybay', tex=64, tris=80, cage=0.004, view=(28, 10), origin=(0, 0, 0))
-def toolrail():      # a batten with pegs on the wall for the spade, the rake and the fork: 72 cm, its middle at z 0
-    w = timber('rl', '#8a6840', '#a98556', '#c39d6b', 'X', 0.12); box('rail', (0.72, 0.022, 0.070), w, (0, -0.011, 0), r=0.004, lo=0); st = steel('hk', '#6f7376', 0.4)
-    for x in (-0.24, -0.16, -0.04, 0.04, 0.16, 0.24): light(place(cyl('pg', 0.007, 0.006, 0.075, st, seg=16, bevel=0.002), (x, -0.020, -0.005), (80, 0, 0)), place(lathe('pg_lo', [(0.007, 0), (0.0065, 0.075), (0, 0.076)], st, 5, None), (x, -0.020, -0.005), (80, 0, 0)))
-    [onto(ball('sc', 0.004, st, (s * 0.33, -0.0225, 0), (1, 0.4, 1), sub=2)) for s in (-1, 1)]
+def toolrail():      # a batten with pegs on the wall for the spade, the rake and the fork: 84 cm, its middle at z 0
+    w = timber('rl', '#8a6840', '#a98556', '#c39d6b', 'X', 0.12); box('rail', (0.84, 0.022, 0.070), w, (0, -0.011, 0), r=0.004, lo=0); st = steel('hk', '#6f7376', 0.4)
+    for x in (-0.36, -0.28, -0.16, -0.08, 0.28, 0.36): light(place(cyl('pg', 0.007, 0.006, 0.075, st, seg=16, bevel=0.002), (x, -0.020, -0.005), (80, 0, 0)), place(lathe('pg_lo', [(0.007, 0), (0.0065, 0.075), (0, 0.076)], st, 5, None), (x, -0.020, -0.005), (80, 0, 0)))
+    [onto(ball('sc', 0.004, st, (s * 0.40, -0.0225, 0), (1, 0.4, 1), sub=2)) for s in (-1, 1)]
 @thing('op-batten', set='sandybay', tex=64, tris=30, cage=0.004, view=(28, -20), origin=(0, 0, 0))
 def batten():      # the shed's strip light: 60 cm, hung from the ridge by two short wires; its top at z 0
     m = mat('case', '#e9e9e4', 0.4); box('cs', (0.60, 0.050, 0.026), m, (0, 0, -0.093), r=0.006, lo=0); g = mat('glow', '#fff6de', 0.3); box('gl', (0.56, 0.040, 0.026), g, (0, 0, -0.114), r=0.010, seg=3, lo=0); [box('wi', (0.003, 0.003, 0.080), mat('wir', '#b9bcbe', 0.5), (s * 0.22, 0, -0.040), r=0.0008, lo=0) for s in (-1, 1)]

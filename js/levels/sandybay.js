@@ -410,7 +410,7 @@ export async function buildSandyBay(scene, sel = {}) {
     for (const x of [-8.1, -6.0]) stand(k, 'op-vent', x, 0.42, HZ1 + 0.004, 0, o); for (const x of [-6.4, -4.0, 3.6, 5.6, 7.1]) stand(k, 'op-vent', x, 0.42, HZ0 - 0.004, Math.PI, o); stand(k, 'op-vent', HX0 - 0.004, 0.42, ZC, -Math.PI / 2, o); }
   // the Christmas wreath by the front door, the house number
   wreath(k, FD.x1 + 0.9, Y(1.72), HZ1 + 0.01, 1, 0.17, true); await step();
-  if (stand(k, 'op-plaque', FD.x0 - 0.62, Y(1.54), HZ1 + 0.012, 0, { out: true })) { stand(k, 'op-letterbox', FD.x1 + 0.9, Y(1.14), HZ1 + 0.004, 0, { out: true }); stand(k, 'op-doorbell', FD.x0 - 0.15, Y(1.18), HZ1 + 0.004, 0, { out: true }); }      // (the slate with the 7 and her name; the letterbox under the wreath; the bell)
+  if (stand(k, 'op-plaque', FD.x0 - 0.62, Y(1.66), HZ1 + 0.012, 0, { out: true })) { stand(k, 'op-letterbox', FD.x1 + 0.9, Y(1.14), HZ1 + 0.004, 0, { out: true }); stand(k, 'op-doorbell', FD.x0 - 0.15, Y(1.18), HZ1 + 0.004, 0, { out: true }); }      // (the slate with the 7 and her name; the letterbox under the wreath; the bell)
   else { k.label('7', 0.3, 0.16, [FD.x0 - 0.62, Y(1.62), HZ1 + 0.03], [0, 0, 0], { bg: '#2b2d30', fg: '#ffffff', border: null, size: 80 }); await step();
   k.label("JOAN'S", 0.5, 0.12, [FD.x0 - 0.62, Y(1.43), HZ1 + 0.03], [0, 0, 0], { bg: '#2b2d30', fg: '#6dcfcf', border: null, size: 60 }); }
   // the doormat on the deck outside the front door
@@ -569,7 +569,7 @@ export async function buildSandyBay(scene, sel = {}) {
       k.box(0.06, 1.86, 0.05, x1 + 0.03, 0.08 + 0.93, dz - dw / 2, TRIM); k.box(0.06, 1.86, 0.05, x1 + 0.03, 0.08 + 0.93, dz + dw / 2, TRIM); k.box(0.06, 0.05, dw + 0.1, x1 + 0.03, 0.08 + 1.84, dz, TRIM);
       k.box(0.05, 0.62, 0.5, x1 + 0.02, 0.08 + 1.35, wz, TRIM); k.box(0.055, 0.52, 0.4, x1 + 0.022, 0.08 + 1.35, wz, 0x7f97a8); k.box(0.06, 0.03, 0.4, x1 + 0.03, 0.08 + 1.35, wz, TRIM);
       k.box(0.1, 0.03, 0.56, x1 + 0.06, 0.08 + 1.03, wz, TRIM); });
-      if (M) stand(k, 'op-batten', (x0 + x1) / 2 + 0.1, 0.08 + eh + 0.37, zm, 0); k.lamp((x0 + x1) / 2, 0.08 + eh + (M ? 0.23 : -0.06), zm, 0xfff0d0, 0.04, true);
+      if (M) { const lx = (x0 + x1) / 2, ly = 0.08 + eh + 0.37; stand(k, 'op-batten', lx, ly, zm, 0); k.lamp(lx, ly - 0.105, zm, 0xfff0d0, 0.012, false); for (const s of [-0.18, 0, 0.18]) k.halo(lx + s, ly - 0.12, zm, 0.34, 0xfff0d0); } else k.lamp((x0 + x1) / 2, 0.08 + eh - 0.06, zm, 0xfff0d0, 0.04, true);
       const door = GD.shedDoor(scene, txt.split(':')[0].toLowerCase(), x1, dz - dw / 2 + 0.01, dw - 0.02, 0.08); doors.push(door); void DOORC;
       { const lb = k.label(txt, 0.6, 0.2, [x1 + 0.058, 0.08 + 1.35, dz], [0, Math.PI / 2, 0], { bg: '#fffbe8', fg: '#222', border: null, size: 30 }); door.group.attach(lb); }
       if (wr && has('wreath')) { const s = sizeOf('wreath'), q = 0.33 / s[0]; stand(k, 'wreath', x1 + 0.05 + s[2] * q / 2, 0.08 + 1.98 - 0.165, wz, Math.PI / 2, { k: q, out: true }); } else if (wr) wreath(k, x1 + 0.03, 0.08 + 1.98, wz, 1, 0.11);
@@ -590,7 +590,7 @@ export async function buildSandyBay(scene, sel = {}) {
       k.blockers.push({ x0: sa, x1: sb, z0: zf - sd, z1: zf, y1: 1.5 });
       // tools hung flat on the near wall: a spade, a rake, a broom (and in shed 2, the folded deckchairs leant there)
       const zn = z0 + 0.07;
-      if (kind === 'drinks') { for (const [x, h, col] of [[sx0 + 0.75, 1.2, 0x6a4a2a], [sx0 + 0.95, 1.3, 0x7a5a32], [sx0 + 1.15, 1.25, 0x5a3a20]]) loose('object', ['a spade', 'a rake', 'a garden fork'][Math.round((x - sx0 - 0.75) / 0.2)], 1.6, () => { k.box(0.03, h, 0.025, x, 0.15 + h / 2, zn, col); k.box(0.18, 0.2, 0.012, x, 0.18, zn + 0.01, 0x8a8e92); }); if (!stand(k, 'op-toolrail', sx0 + 0.95, 1.42, z0 + 0.05, 0)) k.box(0.6, 0.03, 0.03, sx0 + 0.95, 1.55, zn - 0.01, 0x2a2c2e); }
+      if (kind === 'drinks') { for (const [x, h, col] of [[sx0 + 0.75, 1.2, 0x6a4a2a], [sx0 + 0.95, 1.3, 0x7a5a32], [sx0 + 1.15, 1.25, 0x5a3a20]]) loose('object', ['a spade', 'a rake', 'a garden fork'][Math.round((x - sx0 - 0.75) / 0.2)], 1.6, () => { k.box(0.03, h, 0.025, x, 0.15 + h / 2, zn, col); k.box(0.18, 0.2, 0.012, x, 0.18, zn + 0.01, 0x8a8e92); }); if (!stand(k, 'op-toolrail', sx0 + 1.07, 1.0, z0 + 0.05, 0)) k.box(0.6, 0.03, 0.03, sx0 + 0.95, 1.55, zn - 0.01, 0x2a2c2e); }
       else instead(k, 'op-deckchairs', [sx0 + 1.0, 0.092, z0 + 0.052, 0], () => { for (let i = 0; i < 3; i++) loose('furniture', 'a deckchair', 3, () => KR2.foldedDeckchair(k, sx0 + 1.0, zn + 0.06 + i * 0.1, [0x2a5aa8, 0xc8102e, 0x2a8a4a][i], 0.06, 0.095)); });
       k.blockers.push({ x0: sx0 + 0.6, x1: sx0 + 1.3, z0, z1: z0 + 0.14, y1: 1.4 });
       // the mower (shed 1) or the bike (shed 2) under the far shelves' end by the door
