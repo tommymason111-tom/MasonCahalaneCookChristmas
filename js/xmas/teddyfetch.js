@@ -212,7 +212,7 @@ export class Fetch {
     else this.unhold(x, any(BROUGHT[x.id] || ['Good boy, Teddy!']));
   }
   unhold(c, line) { const M = this.mouth, w = this.g.physics.world; if (M.joint) { w.removeConstraint(M.joint); M.joint = null; } if (this.body && this.body.world) w.removeBody(this.body); c.grabbedBy = max(0, c.grabbedBy - 1); if (c.grabbedBy > 0 || c.state !== 'grabbed') return; c.state = 'ko'; c.stateT = 1.4; c.rag.setMode('ragdoll', 0); c.pendingLine = line; }
-  dispose() { if (this.mouth.x && this.mouth.k === 'person') { try { this.unhold(this.mouth.x, null); } catch (e) {} } this.mouth.x = null; this.on = false; if (this.body && this.body.world) this.g.physics.world.removeBody(this.body); if (this.mark) { this.mark.removeFromParent(); for (const o of this.mark.children) { if (o.geometry && o.isMesh) o.geometry.dispose(); if (o.material.map) o.material.map.dispose(); o.material.dispose(); } this.mark = null; } }
+  dispose() { if (this.mouth.x && this.mouth.k === 'person') { try { this.unhold(this.mouth.x, null); } catch (e) {} } this.mouth.x = this.go.x = this.w.x = this.door = this.toy = null; this.on = false; if (this.body && this.body.world) this.g.physics.world.removeBody(this.body); this.body = null; if (this.mark) { this.mark.removeFromParent(); for (const o of this.mark.children) { if (o.geometry && o.isMesh) o.geometry.dispose(); if (o.material.map) o.material.map.dispose(); o.material.dispose(); } this.mark = null; } }
 
   // ---------------- looked at (a phone or a computer): the same ring and glow as pointing at him in the headset ----------------
   marked(dt) {
