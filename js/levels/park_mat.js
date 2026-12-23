@@ -17,6 +17,7 @@ import * as THREE from 'three';
 import { LIGHTS, shade } from './outsun.js';
 import { fetch } from '../line.js';      // (each in its turn)
 import { canAstc } from '../famtex.js';
+import { unzip } from '../sharper.js';
 import { PHONE } from '../quality.js';
 import { careful } from '../xmas/blackbox.js';
 
@@ -139,8 +140,8 @@ function plainOnes() {      // (one dot a layer: each in its own plain colour)
   const c = new Uint8Array(Math.max(1, N) * 4), n = new Uint8Array(Math.max(1, BUMPY) * 4); TABLE.forEach((t, i) => { const h = t[4]; c.set([h >> 16, h >> 8 & 255, h & 255, 255], i * 4); }); for (let i = 0; i < n.length; i += 4) n.set([128, 128, 0, 255], i);
   U.tC.value = dress(new THREE.DataArrayTexture(c, 1, 1, Math.max(1, N)), true); U.tN.value = dress(new THREE.DataArrayTexture(n, 1, 1, Math.max(1, BUMPY)), false); if (!U.tW.value) U.tW.value = dress(new THREE.DataTexture(new Uint8Array([128, 128, 100, 0]), 1, 1), false);
 }
-const get = async (f) => { const u = BASE + f + '?v=' + (f === WORNF ? WORNV : f === SKYF ? SKYV : FILES[f] || 0); let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return await r.arrayBuffer(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 500 * (i + 1))); } } throw err; };
-async function open(buf, zipped) { if (zipped) buf = await new Response(new Response(buf).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); const n = new DataView(buf).getUint32(0, true); return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; }
+const get = async (f) => { const u = BASE + f + '?v=' + (f === WORNF ? WORNV : f === SKYF ? SKYV : FILES[f] || 0); let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return /\.hi\.tex$/.test(f) ? await r.blob() : await r.arrayBuffer(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 500 * (i + 1))); } } throw err; };
+async function open(buf, zipped, big = false) { if (zipped) buf = await (big ? unzip(buf) : new Response(new Response(buf).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); const n = new DataView(buf).getUint32(0, true); return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; }
 const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format, 8: THREE.RGBA_ASTC_8x8_Format };
 const small = () => canAstc();
 const levels = (F, k) => F.list[k].levels.map(([width, height, o, l]) => ({ width, height, data: new Uint8Array(F.buf, F.at + o, l) }));
@@ -168,7 +169,7 @@ const rest = () => new Promise(r => setTimeout(r));
 //   after: (a phone) a promise to wait for first; pace: something to wait for before each goes to the graphics chip
 export async function sharpen(renderer, { after = null, pace = rest } = {}) {
   const g = gen; await load(); if (state !== 'lo' || careful()) return; state = 'sharpening'; const a = small();
-  try { if (PHONE && after) await after; if (!fetched[1]) fetched[1] = get(a ? 'park.hi.tex' : 'park.hi.web'); const F = await open(await fetched[1], a); fetched = [null, null]; if (g !== gen) return; const gl = renderer.getContext(), P = renderer.properties, st = renderer.state, T = {};
+  try { if (PHONE && after) await after; if (!fetched[1]) fetched[1] = get(a ? 'park.hi.tex' : 'park.hi.web'); const F = await open(await fetched[1], a, true); fetched = [null, null]; if (g !== gen) return; const gl = renderer.getContext(), P = renderer.properties, st = renderer.state, T = {};
     for (const [k, srgb] of [['c', true], ['n', false]]) { const L = F.list[k], d = L.depth; let t, lv = null;
       if (a) { lv = levels(F, k).concat(levels(lo, k)); t = new THREE.CompressedArrayTexture(lv, lv[0].width, lv[0].height, d, FORMAT[L.block]); } else { t = new THREE.DataArrayTexture(null, L.size, L.size, d); t.generateMipmaps = true; }
       await pace(); dress(t, srgb, true); t.source.dataReady = false; renderer.initTexture(t); T[k] = t;      // (its place on the chip first, empty; then a layer at a time)

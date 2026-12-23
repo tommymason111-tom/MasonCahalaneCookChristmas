@@ -5,6 +5,7 @@
 // strip at a time, one strip a picture. Then how sharp the chip's allowed to go slides up over a quarter of a second: it blends from each level
 // to the next anyway, for anything getting nearer, so it costs nothing extra, then or afterwards.
 //
+//   await unzip(blob)      its bytes, unzipped off to one side (at the bottom)
 //   await sharper(renderer, t, hi, lo, { block, pace, fade, alive })
 //     t: the texture (CompressedTexture); hi, lo: its levels, biggest first ({ width, height, data }); block: how many dots across an ASTC block is
 //     pace: the wait for the next picture; fade: seconds (0: nobody's looking); alive(): is it still wanted? Says true if it got there
@@ -24,4 +25,18 @@ export async function sharper(renderer, t, hi, lo, { block, pace = null, fade = 
   if (!ok()) return false; sharp(fade && pace ? n : -1000); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_BASE_LEVEL, 0);
   if (fade && pace) for (const t0 = performance.now(); ;) { await rest(); if (!ok()) return false; const k = (performance.now() - t0) / 1000 / fade; if (k >= 1) { sharp(-1000); break; } sharp(n * (1 - k)); }
   return true;
+}
+
+// AND UNZIPPED OUT OF THE WAY: unzip(blob) gives back its bytes (an ArrayBuffer), as new Response(stream).arrayBuffer() would. On the page the biggest
+// (43 MB) held up a picture for over a tenth of a second; a worker does it instead and hands the memory over as it is, with no copy made. It's let go of
+// once there's been nothing for it to do for a bit. (No workers to be had, or one that's gone wrong: done here, as it always was)
+const here = (blob) => new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+const WORK = "onmessage = async (e) => { const [n, b] = e.data; try { const a = await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); postMessage([n, a], [a]); } catch (x) { postMessage([n, null]); } }";
+let W = null, count = 0, idle = 0; const asked = new Map();
+const letGo = () => { if (W) W.terminate(); W = null; for (const [, no] of asked.values()) no(); asked.clear(); };
+export async function unzip(blob) {
+  try { return await new Promise((done, no) => {
+    clearTimeout(idle); if (!W) { const u = URL.createObjectURL(new Blob([WORK], { type: 'text/javascript' })); W = new Worker(u); setTimeout(() => URL.revokeObjectURL(u), 5000); W.onerror = letGo;
+      W.onmessage = (e) => { const [n, a] = e.data, q = asked.get(n); asked.delete(n); if (!asked.size) { clearTimeout(idle); idle = setTimeout(letGo, 3000); } if (q) a ? q[0](a) : q[1](); }; }
+    asked.set(++count, [done, no]); W.postMessage([count, blob]); }); } catch (e) { return here(blob); }
 }

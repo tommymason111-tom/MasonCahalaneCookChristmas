@@ -17,7 +17,7 @@ import { SMALL_DEVICE } from './letgo.js';
 import { PHONE } from './quality.js';
 import { careful } from './xmas/blackbox.js';
 import { fetch, job, now } from './line.js';      // (each in its turn)
-import { sharper } from './sharper.js';
+import { sharper, unzip } from './sharper.js';
 
 const Q = (() => { try { return new URLSearchParams(location.search).get('tex'); } catch (e) { return null; } })();      // (?tex=webp / ?tex=astc: to compare)
 const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format };
@@ -37,8 +37,8 @@ export const ready = (url) => !!idOf(url) && usable();
 export const setOf = (url) => SETS.get(url) || null;
 
 const get = async (u, by = fetch) => { let err; for (let i = 0; i < 4; i++) { try { const r = await by(u); if (!r.ok) throw new Error(u + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 600 * (i + 1))); } } throw err; };
-async function unpack(blob) {
-  const buf = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), n = new DataView(buf).getUint32(0, true);
+async function unpack(blob, big = false) {
+  const buf = await (big ? unzip(blob) : new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), n = new DataView(buf).getUint32(0, true);
   return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), at: (o, l) => new Uint8Array(buf, 4 + n + o, l) };
 }
 const levels = (F, k) => F.list.maps[k].levels.map(([width, height, o, l]) => ({ width, height, data: F.at(o, l) }));
@@ -80,7 +80,7 @@ export const picOf = (t) => (t ? (t.userData && t.userData.astc ? t.userData.pic
 // ---- onto the chip
 async function sharpen(S, renderer, pace = null, fade = 0) {
   if (S.full || !S.hiIn) return false; S.full = true;
-  try { const F = await unpack(S.hiIn); S.hiIn = null;
+  try { const F = await unpack(S.hiIn, true); S.hiIn = null;
     for (const k of ['map', 'nrm']) { const t = S[k], hi = levels(F, k); if (!hi.length) continue; if (!await sharper(renderer, t, hi, levels(S.lo, k), { block: F.list.maps[k].block, pace, fade, alive: () => SETS.get(S.url) === S })) return false; }
     S.lo = null; return true;
   } catch (e) { console.warn('sharpen ' + S.id, e); S.full = 'no'; for (const k of ['map', 'nrm']) if (S.lo && !S[k].mipmaps.length) { const lv = levels(S.lo, k); S[k].dispose(); S[k].image = { width: lv[0].width, height: lv[0].height }; S[k].mipmaps = lv; S[k].needsUpdate = true; } return false; }
