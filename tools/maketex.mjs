@@ -1,5 +1,6 @@
 // READY-MADE PICTURES FOR PHONES AND HEADSETS (assets/family/astc/): run this whenever a model in assets/family/ changes.
-//   node tools/maketex.mjs [id ...]        (needs: pip install astc-encoder-py pillow numpy ; npm i meshoptimizer@0.22.0, or MESHOPT=<its folder>)
+//   node tools/maketex.mjs [id ...]        (DIR=assets/dream BLOCK=6 NRM=1024 PICQ=82: the dream's people)
+//         (needs: pip install astc-encoder-py pillow numpy ; npm i meshoptimizer@0.22.0, or MESHOPT=<its folder>)
 // A model's pictures are WebP inside its GLB: small to download, but unpacked they're 4096 x 3072 dots at 4 bytes each, twice
 // a person, on the page and again on the graphics chip: over a gigabyte for the family, and an iPhone closes the page. ASTC is
 // a picture format that phones' and headsets' graphics chips read as it is, never unpacked: the same 4096 picture in an
@@ -10,7 +11,7 @@
 //   astc/<id>.hi.tex  the same: the big levels (4096 and 2048), which follow a moment later (js/famtex.js)
 // The parts of a picture no triangle uses are blanked in its big levels (they're only filling), which halves the download.
 import fs from 'fs'; import path from 'path'; import os from 'os'; import { execFileSync } from 'child_process'; import { pathToFileURL, fileURLToPath } from 'url';
-const here = path.dirname(fileURLToPath(import.meta.url)), dir = path.join(here, '../assets/family'), out = path.join(dir, 'astc');
+const here = path.dirname(fileURLToPath(import.meta.url)), dir = path.join(here, '..', process.env.DIR || 'assets/family'), out = path.join(dir, 'astc');
 const { MeshoptDecoder } = await import(process.env.MESHOPT ? pathToFileURL(path.join(process.env.MESHOPT, 'meshopt_decoder.module.js')).href : 'meshoptimizer'); await MeshoptDecoder.ready;
 fs.mkdirSync(out, { recursive: true });
 const ids = process.argv.slice(2).length ? process.argv.slice(2) : fs.readdirSync(dir).filter(f => f.endsWith('.glb')).map(f => f.slice(0, -4)).sort();

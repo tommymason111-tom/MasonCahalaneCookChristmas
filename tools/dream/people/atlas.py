@@ -17,8 +17,16 @@ def flat(p, small=0.012):
         if not g.any(): break
         x, y = x[g], y[g]; o = np.lexsort((-ar[C[y]], x)); x, y = x[o], y[o]; u, i = np.unique(x, return_index=True); lab = lab.copy(); lab[u] = lab[y[i]]
     keep = lab[a] == lab[b]; C = connected_components(coo_matrix((np.ones(keep.sum()), (a[keep], b[keep])), (m, m)), False)[1]; ch = np.zeros((m, 3, 2)); X = p.P[p.F]
-    for c in np.unique(C):
-        f = np.nonzero(C == c)[0]; d = unit((n[f] * A[f][:, None]).sum(0)); d = d if (n[f] @ d > 0).mean() > 0.98 else DIRS[lab[f[0]]]; up = np.array([0, 1, 0.]) if abs(d[1]) < 0.8 else np.array([0, 0, 1.]); e1 = unit(np.cross(up, d)); e2 = np.cross(d, e1); u = np.stack([X[f] @ e1, X[f] @ e2], -1); g1, g2 = u[:, 1] - u[:, 0], u[:, 2] - u[:, 0]; B = np.abs(g1[:, 0] * g2[:, 1] - g1[:, 1] * g2[:, 0]).sum() / 2; ch[f] = u * min(1.35, np.sqrt(A[f].sum() / max(1e-9, B)))
+    top = C.max() + 1; queue = list(np.unique(C)); G_ = coo_matrix((np.ones(len(a) * 2), (np.r_[a, b], np.r_[b, a])), (m, m)).tocsr(); W3 = np.array([[1, 1, 1], [4, 1, 1], [1, 4, 1], [1, 1, 4], [3, 3, .1], [.1, 3, 3], [3, .1, 3]], float); W3 /= W3.sum(1, keepdims=True)
+    while queue:
+        c = queue.pop(0); f = np.nonzero(C == c)[0]; d = unit((n[f] * A[f][:, None]).sum(0)); d = d if (n[f] @ d > 0).mean() > 0.98 else DIRS[lab[f[0]]]; up = np.array([0, 1, 0.]) if abs(d[1]) < 0.8 else np.array([0, 0, 1.]); e1 = unit(np.cross(up, d)); e2 = np.cross(d, e1); u = np.stack([X[f] @ e1, X[f] @ e2], -1)
+        # (one bit of it in front of another, seen from there, the inside of a collar's far edge say: what's behind goes on its own, or the two would be painted on the same place)
+        S_ = np.einsum('qk,fkc->fqc', W3, u); z = np.einsum('qk,fk->fq', W3, X[f] @ d); lo = S_.reshape(-1, 2).min(0); g = np.maximum(1e-6, np.ptp(S_.reshape(-1, 2), 0).max() / 500); ij = ((S_ - lo) / g).astype(int); ky = ij[..., 0] * 1000 + ij[..., 1]; zt = np.full(1000 * 1000, -1e9); np.maximum.at(zt, ky.ravel(), z.ravel()); hid = (z < zt[ky] - 0.12).sum(1) >= 2
+        if hid.any() and not hid.all():
+            h = f[hid]; q_ = connected_components(G_[h][:, h], False)[1]; big = (np.bincount(q_, A[h]) > 0.02)[q_]; h, q_ = h[big], np.unique(q_[big], return_inverse=True)[1]; hid = np.isin(f, h)
+        if hid.any() and not hid.all():
+            C[h] = top + q_; queue += list(range(top, top + q_.max() + 1)); top += q_.max() + 1; f = f[~hid]; u = u[~hid]
+        g1, g2 = u[:, 1] - u[:, 0], u[:, 2] - u[:, 0]; B = np.abs(g1[:, 0] * g2[:, 1] - g1[:, 1] * g2[:, 0]).sum() / 2; ch[f] = u * min(1.35, np.sqrt(A[f].sum() / max(1e-9, B))) + [c * 40.0, 0]      # (each well away from the rest: bits that touch here are taken as one)
     return ch
 def layout(L, size, gap=3, grid=512):
     """each part's place on the picture: p.u (m, 3, 2) from 0 to 1: every bit set down as low as it'll go, biggest first, at the biggest size that all fit"""
@@ -63,13 +71,14 @@ def fill(u, size):
     """which triangle covers each dot, and where in it: (rows, cols, tri, bary)"""
     tri = np.full((size, size), -1, np.int32); bar = np.zeros((size, size, 3), 'f4'); X = u[:, :, 0] * size - 0.5; Y = (1 - u[:, :, 1]) * size - 0.5
     x0, x1, y0, y1 = np.ceil(X.min(1) - 0.02).astype(int), np.floor(X.max(1) + 0.02).astype(int), np.ceil(Y.min(1) - 0.02).astype(int), np.floor(Y.max(1) + 0.02).astype(int); D = (Y[:, 1] - Y[:, 2]) * (X[:, 0] - X[:, 2]) + (X[:, 2] - X[:, 1]) * (Y[:, 0] - Y[:, 2])
+    sure = np.zeros((size, size), bool); twice = 0
     for i in range(len(u)):
         if abs(D[i]) < 1e-9: continue
         a, b, c, d = max(0, x0[i]), min(size - 1, x1[i]), max(0, y0[i]), min(size - 1, y1[i])
         if b < a or d < c: continue
         gx = np.arange(a, b + 1)[None, :]; gy = np.arange(c, d + 1)[:, None]; w0 = ((Y[i, 1] - Y[i, 2]) * (gx - X[i, 2]) + (X[i, 2] - X[i, 1]) * (gy - Y[i, 2])) / D[i]; w1 = ((Y[i, 2] - Y[i, 0]) * (gx - X[i, 2]) + (X[i, 0] - X[i, 2]) * (gy - Y[i, 2])) / D[i]; w2 = 1 - w0 - w1; m = (w0 > -0.02) & (w1 > -0.02) & (w2 > -0.02)
-        if m.any(): r, q = np.nonzero(m); tri[r + c, q + a] = i; bar[r + c, q + a] = np.stack([w0[m], w1[m], w2[m]], 1)
-    return tri, bar
+        if m.any(): r, q = np.nonzero(m); t = (w0 > 0.02) & (w1 > 0.02) & (w2 > 0.02); z = sure[c:d + 1, a:b + 1]; twice += int((z & t).sum()); z |= t; tri[r + c, q + a] = i; bar[r + c, q + a] = np.stack([w0[m], w1[m], w2[m]], 1)
+    print('dots painted twice:', twice); return tri, bar
 class Dots:
     """every covered dot of the picture, and what's under it"""
     def __init__(s, L, size):

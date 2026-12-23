@@ -85,7 +85,7 @@ def skin(D, P):
     dn = np.linalg.norm((p - nose) / k, axis=1); ch = np.exp(-((x - 0.42) / 0.22) ** 2 - ((y + 0.42) / 0.24) ** 2) * face; red = o.get('red', 0.10) * (ch + 0.8 * np.exp(-(dn / 0.26) ** 2) + 0.35 * noise(p, 0.5, 3, 3) * head); c = c * (1 + red[:, None] * np.array([0.35, -0.55, -0.6]))
     c = c * (1 + 0.05 * noise(p, 0.12, 11, 3) + 0.035 * noise(p, 0.028, 12, 2))[:, None]
     # pores: a scatter of tiny pits, bigger on the nose and cheeks
-    big = 1 + 0.5 * np.exp(-(dn / 0.4) ** 2); s_, _ = spots(p, 0.0125 * o.get('pore', 1.0), 5); pit = step(s_, 0.5, 0.12) * big * head; h -= 0.0011 * pit; c = c * (1 - 0.055 * pit)[:, None]; h += 0.0013 * noise(p, 0.03, 13, 2) + 0.0010 * noise(p, 0.012, 14, 1)
+    big = 1 + 0.5 * np.exp(-(dn / 0.4) ** 2); s_, _ = spots(p, 0.0125 * o.get('pore', 1.0), 5); pit = step(s_, 0.5, 0.12) * big * head; h -= 0.0008 * pit; c = c * (1 - 0.055 * pit)[:, None]; h += 0.0005 * noise(p, 0.03, 13, 2) + 0.0004 * noise(p, 0.012, 14, 1)
     if o.get('freckles'):
         s_, w = spots(p, 0.055, 9); on = (w < 0.55) * step(s_, 0.34 * (0.5 + w), 0.12 * (0.5 + w)); area = (np.exp(-((x - 0.25) / 0.45) ** 2 - ((y + 0.25) / 0.36) ** 2) * face + 0.25 * ~head) * o['freckles']; c = c * (1 - np.clip(on * area, 0, 0.7)[:, None] * np.array([0.32, 0.52, 0.62]))
     if o.get('spots'): s_, w = spots(p, 0.30, 19); on = (w < 0.25) * step(s_, 0.10, 0.05); c = c * (1 - on * o['spots'] * head)[:, None]
@@ -98,7 +98,10 @@ def skin(D, P):
     if o.get('beard'):
         bm = P.beard(p); s_, w = spots(p, 0.0135, 31); on = step(s_, 0.50, 0.2) * (w < 0.85); a = np.clip(bm * o['beard'], 0, 1); c = mix(c, bh * 0.8 + 0.02, 0.62 * a * on); c = c * (1 - 0.16 * a)[:, None] + (0.10 * a)[:, None] * np.array([0.10, 0.12, 0.14]); h += 0.0015 * on * a
     # the hair's own roots at its edge, thinning out into the skin
-    hf = P.hairline(p); g = step(hf, -0.12, 0.10) * head; st = noise(np.stack([p[:, 0] / 0.012, p[:, 1] / 0.13, p[:, 2] / 0.012], 1), 1.0, 41, 2); c = mix(c, bh * 0.75, np.clip(g * 1.5 - 0.35 + 0.8 * st * g, 0, 1) * 0.85 * head)
+    hf = P.hairline(p); near = np.nonzero(head & (hf > -0.16))[0]
+    if len(near): H, _ = hairs(P, p[near]); sf = P.o['hair'].get('soft', 0.12); e = atedge(hf[near] + 0.07, H, sf + 0.05); e = step(hf[near] + .06 + .07 * noise(p[near], .020, 73, 2) + .04 * noise(p[near], .09, 74, 2), .0, sf) if P.o['hair'].get('crop') else e; q = np.zeros(len(p)); q[near] = e * step(hf[near], -0.16, 0.02) * (0.55 + 0.35 * H[0][1]); hc = mix(bh[None], np.asarray(P.o['hair'].get('greycol', (.40, .39, .375)))[None] * .8, P.o['hair'].get('grey', 0) * .8); c = mix(c, hc * 0.85, np.clip(q, 0, 0.85)); s_ = step(hf, 0.06, 0.16) * head; c = mix(c, tone[None] * 0.55, 0.6 * s_)
+    # (the project's painted heads have somebody else's cropped hair on them, dark down behind the ears: evened out to skin)
+    v = p - P.c; av = np.abs(np.degrees(np.arctan2(v[:, 0], v[:, 2]))); back_ = np.maximum(step(av, 66, 88), step(av, 40, 56) * step(y, -.02, .16)) * head * step(y, -1.55, -1.1); cm = step(hf, -0.75, -0.30) * step(hf, 0.16, 0.02) * back_; c = mix(c, tone[None] * (1 + red[:, None] * np.array([.3, -.4, -.4])) * (0.80 + 0.05 * noise(p, 0.12, 11, 3))[:, None], 0.85 * cm * (1 - q if len(near) else 1))
     # brows: the project's own painted ones, laid on in this person's hair colour
     if P.brow:
         a = P.browat(p); bc = np.asarray(P.o.get('browcol', bh), float); c = mix(c, bc * (1 + 0.5 * noise(p, 0.02, 43, 1))[:, None], np.clip(a * P.o.get('brows', 0.9), 0, 0.95)); h += 0.006 * a
@@ -119,12 +122,26 @@ def eye(D, P):
     c = mix(ir, white, step(q, 0.93, 1.09)); c = mix(c, np.array([0.004, 0.004, 0.005]), step(q, 0.42, 0.35))
     s1 = np.hypot(a + 0.13, b - 0.19); c = mix(c, np.array([0.95, 0.96, 1.0]), step(s1, 0.105, 0.06)); s2 = np.hypot(a - 0.15, b + 0.17); c = mix(c, np.array([0.55, 0.58, 0.62]), 0.35 * step(s2, 0.10, 0.03))      # (the window's shine: painted, there's no shine in the game's skin)
     lidy = P.lidover(D.p, sd); c = c * (1 - 0.62 * lidy)[:, None]; return c, np.zeros(len(c)), None
+def strands(c, y, rr, sl, size, seed, run=0.55):
+    """hairs (or locks of them) about size wide, side by side round the crown and running out from it: what each dot's one is like (-1 to 1, changing a little along it), where across it the dot is (1 its middle, 0 between two), and a number of its own (0 to 1)"""
+    w = np.arctan2(y, c) / (2 * np.pi) + 0.5; N = np.maximum(3, 2 * np.pi * np.maximum(0.03, rr) / size); l = np.log2(N / 3); l0 = np.floor(l); out = []; r = np.random.default_rng(seed).random(65536).astype('f4')
+    for q in (l0, l0 + 1): n = np.round(3 * 2 ** q); v = w * n; i = np.floor(v); J = lambda i: r[(((i % n) * 5531 + q * 271).astype(int)) % 65536] * 0.7 - 0.35; i = np.where(v < i + J(i), i - 1, np.where(v > i + 1 + J(i + 1), i + 1, i)); lo = i + J(i); u = np.clip((v - lo) / (i + 1 + J(i + 1) - lo), 0, 1); j = ((i % n) * 7919 + q * 1013).astype(int) % 65536; out.append((r[j] * 2 - 1, 1 - (2 * u - 1) ** 2, r[(j * 31 + 7) % 65536], nd.map_coordinates(lattice(seed + 500), [(r[j] * 64) % 64, (sl / run + r[j] * 40) % 64, (r[(j + 9) % 65536] * 64) % 64], order=1, mode='grid-wrap')))
+    k = step(l - l0, 0.35, 0.65); m = lambda i: out[0][i] * (1 - k) + out[1][i] * k; return np.clip(0.75 * m(0) + 0.45 * m(3), -1, 1), m(1), m(2)
+def hairs(P, p, D=None):
+    """the three sizes of them at these places: hairs, wisps, locks"""
+    if D is not None: q = {k: D.at[k] for k in ('cx', 'cy', 'rr', 'sl')}
+    else: v = unit(p - P.c); q = P.strand(v)
+    b = P.o['hair'].get('wave', 0.02); r = np.maximum(0.08, q['rr']); t = np.arctan2(q['cy'], q['cx']) + b / r * noise(np.stack([q['cx'] * 5, q['cy'] * 5, q['sl'] * 2.2], 1), 1.0, 61, 3); c, s = np.cos(t), np.sin(t); return [strands(c, s, q['rr'], q['sl'], z, e, u) for z, e, u in ((0.0115, 63, 0.9), (0.034, 65, 1.4), (0.115, 67, 2.2))], q['sl']
+def atedge(f, H, soft=0.12): return step(f, soft * (H[0][2] * 0.7 + H[1][2] * 0.3) - 0.03, soft * (H[0][2] * 0.7 + H[1][2] * 0.3) + 0.03)      # (each hair starts somewhere of its own: the edge of it is never a line)
 def hair(D, P):
-    o = P.o['hair']; col = np.asarray(o['col'], float); sa, sl, f = D.at['sa'], D.at['sl'], D.at['f']; k = P.k; w = sa + 0.012 * noise(np.stack([sa * 5, sl * 3, 0 * sa], 1), 1.0, 61, 2)
-    st = lambda size, run, seed, o_=2: noise(np.stack([w / size, sl / run + 40 * noise(np.stack([w / size, 0 * w, 0 * w], 1), 1.0, seed + 1, 1), 0.37 * w / size], 1), 1.0, seed, o_)      # (hairs: noise drawn out along them, each starting somewhere of its own)
-    fine = st(0.0105, 0.42, 63); mid_ = st(0.034, 0.55, 65); lock = st(0.11, 0.9, 67)
-    c = col[None] * np.clip(1 + 0.42 * fine + 0.38 * mid_ + 0.28 * lock, 0.15, 3)[:, None]
-    if o.get('grey'): c = mix(c, np.array([0.42, 0.41, 0.40]) * (1 + 0.3 * fine)[:, None], np.clip(o['grey'] * 1.6 - 0.8 + 0.9 * st(0.012, 2.0, 69, 1) + 0.5 * o['grey'], 0, 1))
-    if o.get('light') is not None: c = mix(c, np.asarray(o['light'], float) * (1 + 0.4 * fine)[:, None], np.clip(0.9 * lock + 0.5 * mid_ - 0.15, 0, 0.75))
-    # (at the edge the skin shows between the hairs)
-    e = step(f + 0.10 * fine + 0.05 * mid_, 0.0, 0.11); c = mix(np.asarray(P.o['skin']['tone'], float)[None] * (0.95 + 0.05 * mid_)[:, None], c, np.clip(e, 0, 1)); return np.clip(c, 0.002, 0.95), 0.0035 * fine + 0.010 * mid_, None
+    o = P.o['hair']; col = np.asarray(o['col'], float); H, sl = hairs(P, D.p, D); (a, pa, ha), (b, pb, hb), (l, pl, hl) = H; k = P.k; f = D.at['f']; tone = np.asarray(P.o['skin']['tone'], float)
+    base = np.repeat(col[None], len(f), 0); gr = o.get('groove', 1.0)      # (groove: how much the locks stand apart from each other)
+    if o.get('grey'):      # (gone grey hair by hair, the sides first)
+        side = step(np.abs(D.p[:, 0]) / k, 0.45, 0.8) * step((D.p[:, 1] - P.ey) / k, 0.75, 0.1); g = np.clip(o['grey'] + 0.35 * side + 0.30 * (hb - 0.5) + 0.22 * (ha - 0.5), 0, 1); base = mix(base, np.asarray(o.get('greycol', (.40, .39, .375)), float)[None], g)
+    if o.get('light') is not None: base = mix(base, np.asarray(o['light'], float)[None], np.clip(0.18 + 0.35 * (hl - .5) + 0.30 * (hb - .5) + 0.30 * (ha - .5), 0, 0.7))
+    c = base * np.clip(1 + 0.15 * a + 0.10 * b + 0.08 * l, 0.4, 1.7)[:, None] * (0.84 + 0.16 * pa)[:, None] * (1 - gr * 0.12 * (1 - np.sqrt(np.clip(pb, 0, 1))))[:, None] * (1 - gr * 0.14 * (1 - np.clip(pl * 2.5, 0, 1)))[:, None]
+    sh = np.exp(-((D.n[:, 1] - 0.50) / 0.20) ** 2) * o.get('shine', 0.28) * (0.6 + 0.4 * b) * pa; c = c * (1 + sh)[:, None] + 0.035 * sh[:, None]      # (the light along the top of it)
+    if o.get('crop'): c = col[None] * (1 + .30 * noise(D.p, .022, 71, 2) + .12 * noise(D.p, .10, 72, 2))[:, None]      # (cropped close: no strands to see, just the nap of it)
+    root = 1 - step(f, 0.0, 0.22); c = c * (1 - 0.28 * root)[:, None]; under = mix(tone[None] * 0.92, col[None] * 0.8, 0.30 + 0.35 * step(f, 0, 0.10)); e = atedge(f, H, o.get('soft', 0.12)); e = step(f + .07 * noise(D.p, .020, 73, 2) + .04 * noise(D.p, .09, 74, 2), .0, o.get('soft', .12)) if o.get('crop') else e; c = mix(under, c, e)
+    if o.get('crop'): return np.clip(c, 0.002, 0.95), 0.004 * noise(D.p, .022, 71, 2), None
+    return np.clip(c, 0.002, 0.95), 0.0016 * pa + gr * (0.0030 * np.sqrt(np.clip(pb, 0, 1)) + 0.0065 * np.sqrt(np.clip(pl, 0, 1))), None

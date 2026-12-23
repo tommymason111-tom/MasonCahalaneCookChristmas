@@ -86,11 +86,36 @@ def loops(F):
         while b in nx: L.append(b); b = nx.pop(b)
         out.append(L)
     return sorted(out, key=len, reverse=True)
+def plug(p, most):
+    """little holes (less than most round) filled in"""
+    q = p.copy(); n = len(q.P); P, F = [q.P], [q.F]
+    for l in loops(q.F):
+        l = np.array(l); Q = q.P[l]
+        if len(l) > 2 and np.linalg.norm(Q - np.roll(Q, 1, 0), axis=1).sum() < most: P.append(Q.mean(0)[None]); F.append(np.stack([np.roll(l, -1), l, np.full(len(l), n)], 1)); n += 1
+    q.P, q.F = np.concatenate(P), np.concatenate(F); q.uv = q.ch = q.N = None; q.at = {}; return q
+def quarter(p, near):
+    """every triangle touching the points in near cut into four (its neighbours in two or three, so nothing opens up): a smoother cut line, later"""
+    F = p.F; E = {}; P = list(p.P); hot = near[F].any(1); mid = lambda a, b: E.get((min(a, b), max(a, b)))
+    for t in F[hot].tolist():
+        for a, b in ((t[0], t[1]), (t[1], t[2]), (t[2], t[0])):
+            e = (min(a, b), max(a, b))
+            if e not in E: E[e] = len(P); P.append((p.P[a] + p.P[b]) / 2)
+    out = []
+    for a, b, c in F.tolist():
+        x, y, z = mid(a, b), mid(b, c), mid(c, a); n = sum(v is not None for v in (x, y, z))
+        if n == 0: out.append((a, b, c))
+        elif n == 3: out += [(a, x, z), (x, b, y), (z, y, c), (x, y, z)]
+        else:
+            for _ in range(3):      # (turned so its first side's the cut one, and with two, its last side's the whole one)
+                if x is not None and z is None: break
+                a, b, c, x, y, z = b, c, a, y, z, x
+            out += [(a, x, c), (x, b, c)] if y is None else [(a, x, c), (x, y, c), (x, b, y)]
+    q = p.copy(); q.P, q.F = np.array(P), np.array(out, int); q.uv = q.ch = q.N = None; q.at = {}; return q
 def hem(p, steps, only=None, mat=None):
     """an edge turned in all round where it stops: steps [(in along the surface, down into it), ..] in 10 cm. The edge's points are moved out by the first, then rows added"""
     N = normals(p.P, p.F, False); L = [l for l in loops(p.F) if len(l) > 5 and (only is None or only(p.P[l]))]; P, F = [p.P], [p.F]; n = len(p.P); at = {k: [v] for k, v in p.at.items()}; add = []
     for l in L:
-        l = np.array(l); Q = p.P[l]; t = unit(np.roll(Q, -1, 0) - np.roll(Q, 1, 0)); t = unit(sum(np.roll(t, j, 0) for j in (-2, -1, 0, 1, 2))); m = N[l]; o = unit(np.cross(t, m)); prev = l      # (o: outwards along the surface)
+        l = np.array(l); Q = p.P[l]; t = unit(np.roll(Q, -1, 0) - np.roll(Q, 1, 0)); t = unit(sum(np.roll(t, j, 0) for j in (-2, -1, 0, 1, 2))); m = unit(sum(np.roll(N[l], j, 0) for j in range(-4, 5))); o = unit(np.cross(t, m)); prev = l      # (o: outwards along the surface)
         for a, b in steps:
             P.append(Q + o * a - m * b); cur = np.arange(n, n + len(l)); n += len(l); i, j = np.arange(len(l)), np.roll(np.arange(len(l)), -1)
             add.append(np.stack([prev[j], prev[i], cur[i]], 1)); add.append(np.stack([prev[j], cur[i], cur[j]], 1)); prev = cur
@@ -108,6 +133,8 @@ def sheet(name, P, mat=None, **o):
     """a surface from a grid of points (r, c, 3)"""
     r, c = P.shape[:2]; i, j = np.meshgrid(np.arange(r - 1), np.arange(c - 1), indexing='ij'); q = (i * c + j).ravel(); F = np.concatenate([np.stack([q, q + 1, q + c + 1], 1), np.stack([q, q + c + 1, q + c], 1)])
     U = np.stack(np.meshgrid(np.linspace(0, 1, c), np.linspace(0, 1, r)), -1).reshape(-1, 2); return tidy(Part(name, P.reshape(-1, 3), F, U[F], None, mat, **o))
+def sheet_f(sh):
+    r, c = sh[:2]; i, j = np.meshgrid(np.arange(r - 1), np.arange(c - 1), indexing='ij'); q = (i * c + j).ravel(); return np.concatenate([np.stack([q, q + 1, q + c + 1], 1), np.stack([q, q + c + 1, q + c], 1)])
 def tube(name, L, r, side=6, mat=None, caps=True, **o):
     """a cable or a strap along points L, r thick (or a list)"""
     L = np.asarray(L, float); t = unit(np.gradient(L, axis=0)); r = np.broadcast_to(r, len(L)); u = np.array([0, 1, 0.]) if abs(t[0, 1]) < 0.9 else np.array([1, 0, 0.]); G = []
@@ -118,8 +145,8 @@ def box(name, w, h, d, r=0.05, seg=1, mat=None, taper=0.0, **o):
     """a box with rounded edges, standing on its back (z from 0 out to d), its middle at the origin. taper: how much narrower the front is"""
     pts, F = [], []; n = 0; hw, hh = w / 2, h / 2; ring = []
     a = [(k + i / seg) * np.pi / 2 for k in range(4) for i in range(seg + 1)]; cx = [1, -1, -1, 1]; cy = [1, 1, -1, -1]
-    def outline(e, z): return np.array([[cx[i // (seg + 1)] * (hw - r) + np.cos(t) * (r + e), cy[i // (seg + 1)] * (hh - r) + np.sin(t) * (r + e), z] for i, t in enumerate(a)])
-    R = [outline(0, 0.0), outline(-taper * 0.8, d - r)] + [outline(-taper - r * (1 - np.cos(t)), d - r + r * np.sin(t)) for t in [np.pi / 2 * (i + 1) / seg for i in range(seg)]]; m = len(a); P = np.concatenate(R + [[[0, 0, d]]])
+    def outline(e, z): q = max(r + e, 0.15 * r); b = r + (q - r - e); return np.array([[cx[i // (seg + 1)] * (hw - b) + np.cos(t) * q, cy[i // (seg + 1)] * (hh - b) + np.sin(t) * q, z] for i, t in enumerate(a)])      # (in past the corners' own roundness: they go in with it, small, never inside out)
+    R = [outline(0, 0.0), outline(-taper * 0.8, d - r)] + [outline(-taper - r * (1 - np.cos(t)), d - r + r * np.sin(t)) for t in [np.pi / 2 * (i + 1) / seg for i in range(seg)]] + [outline(-taper - r - min(w, h) * 0.05, d)]; m = len(a); P = np.concatenate(R + [[[0, 0, d]]])
     for i in range(len(R) - 1):
         q = np.arange(m) + i * m; k = np.roll(np.arange(m), -1) + i * m; F += [np.stack([q, k, k + m], 1), np.stack([q, k + m, q + m], 1)]
     q = np.arange(m) + (len(R) - 1) * m; k = np.roll(np.arange(m), -1) + (len(R) - 1) * m; F.append(np.stack([q, k, np.full(m, len(P) - 1)], 1)); F = np.concatenate(F)
