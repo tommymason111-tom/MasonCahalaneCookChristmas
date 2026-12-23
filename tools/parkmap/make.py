@@ -551,6 +551,7 @@ for g in polys(streams):
         if rnd.random() < keep_ and clear(x, z, 0.5) and not entry((x, z)) and not club.KEEP.contains(Point(x, z)): put('pk-willow' if rnd.random() < 0.9 else 'pk-gold', x, z, rnd.uniform(0, 6.28), rnd.uniform(0.85, 1.35) if mid_ else rnd.uniform(0.5, 0.95), rnd.randrange(256), 0.3); tpos.append((x, z)); nw += 1
 say(nw, 'willows along the dike')
 for x, z, s, t_ in ((-133.8, 74.8, 1.7, 90), (-151.9, 72.4, 0.6, 230)): put('pk-gold', x, z, 1.0, s, t_, 0.3); tpos.append((x, z))
+for k_, x, z, r_, s, t_ in getattr(club, 'TREES', ()): put(k_, x, z, r_, s, t_, 0.25 if k_ in ('pk-gold', 'pk-sage') else 0.35); tpos.append((x, z))      # (round the pool and the clubhouse: where they stand in the photos)
 strips = unary_union([p for p in Q['plots'] if not any(p.contains(Point(h['x'], h['z'])) for h in homes)] + [L['reeds']]).difference(streams.buffer(20)); prepare(strips); bx = strips.bounds
 for _ in range(5000):
     x, z = rnd.uniform(bx[0], bx[2]), rnd.uniform(bx[1], bx[3])
