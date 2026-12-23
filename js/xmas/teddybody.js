@@ -27,7 +27,7 @@ const bump = (u, a = 0.2, b = 0.8) => ss(0, a, u) * (1 - ss(b, 1, u));      // u
 
 // ---------------------------------------------------------------------------------------------------- fetching him
 const BASE = './assets/teddy/', FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format };
-/*<files>*/const FILES = {};/*</files>*/      // (filled in by tools/teddy/pack.py: each file's fingerprint, so a changed one's fetched afresh)
+/*<files>*/const FILES = {"teddy.bin": "936314c59d", "teddy.hi.tex": "c04d1a4767", "teddy.lo.tex": "038ec610c5", "teddy.webp": "889b476299", "teddy_n.webp": "a9bbb4eaa8"};/*</files>*/      // (filled in by tools/teddy/pack.py: each file's fingerprint, so a changed one's fetched afresh)
 const get = async (f) => { let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(BASE + f + (FILES[f] ? '?v=' + FILES[f] : '')); if (!r.ok) throw new Error(f + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 600 * (i + 1))); } } throw err; };
 const open = async (blob) => { const buf = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), n = new DataView(buf).getUint32(0, true); return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; };
 let fetched = null, IN = null, KIT = null, hiP = null;
@@ -103,13 +103,13 @@ const POSES = {
   beg: { hy: -0.178, hz: 0.010, hp: -0.76, sp: 0.10, nk: -0.34, hd: -0.26, tl: 1.2, br: 0.7, ep: 0.6, f: [0, 0.002, 0], h: [0.024, 0.112, -1.22] },
   lie: { hy: -0.190, hz: 0.0, hp: -0.06, sp: -0.02, nk: -0.02, hd: 0.06, tl: 0.10, f: [0.004, 0.135, -1.05], h: [0.020, 0.120, -1.30] },
   rest: { hy: -0.192, hz: 0.0, hp: -0.03, sp: 0.02, nk: 1.02, hd: 0.06, hz2: 0.012, tl: 0.02, lid: 0.55, f: [0.006, 0.140, -1.05], h: [0.024, 0.120, -1.30] },      // (flat out, chin on the floor)
-  curl: { hy: -0.196, hz: 0.02, hx: -0.03, hp: 0.04, hr: 0.14, sp: 0.02, sw: 1.12, sr: 0.0, nk: 1.30, hd: 0.40, ny: 1.35, hr2: -0.10, tl: 0.05, tw: 1.5, lid: 1, f: [-0.005, 0.050, -1.05], h: [0.02, 0.150, -1.30] },
+  curl: { hy: -0.194, hz: 0.02, hx: -0.03, hp: 0.04, hr: -0.06, sp: 0.02, sw: 1.30, sr: 0.0, nk: 1.50, hd: 0.50, ny: 1.35, hr2: -0.10, tl: 0.05, tw: -2.6, lid: 1, f: [-0.03, 0.03, -1.05, 0.20], h: [0, 0.100, -1.30, 0.13] },      // (nose to tail, round to his left; the fourth number's how far both paws go that way)
   sniff: { hp: 0.26, hy: -0.012, sp: 0.06, nk: 1.28, hd: 0.50, hz2: 0.016, tl: 0.75, f: [0.006, 0.050, -0.18], h: [0, 0, 0] },
   eat: { hp: 0.28, hy: -0.014, sp: 0.06, nk: 1.32, hd: 0.62, hz2: 0.016, tl: 0.8, f: [0.008, 0.052, -0.2], h: [0, 0, 0] },
   up: { hy: -0.022, hz: -0.050, hp: -0.98, sp: -0.10, nk: -0.36, hd: 0.02, tl: 0.95, br: 0.5, ep: 0.6, h: [0.010, 0.022, -0.10], fr: { free: [0.006, -0.118, 0.030], paw: 1.0 } },
   bow: { hy: 0.012, hz: -0.02, hp: 0.44, sp: -0.10, nk: -0.10, hd: -0.12, tl: 1.55, ep: 0.8, f: [0.014, 0.135, -0.95], h: [0.012, -0.018, 0.10] },
   roll: { hy: -0.243, hp: -0.13, hr: 2.86, sp: 0.04, sr: 0.10, nk: 0.42, hd: 0.16, ny: 0.20, tl: 0.15, tg: 0.35, jaw: 0.20, lid: 0.35, fr: { free: [0.026, -0.058, 0.060], paw: 1.05 }, hi: { free: [0.050, -0.076, 0.055], paw: -0.3 } },
-  held: { hy: -0.02, hp: -0.62, sp: 0.30, nk: -0.10, hd: 0.0, tl: -0.10, fr: { free: [0.006, -0.090, 0.075], paw: 1.0 }, hi: { free: [0.016, -0.090, 0.050], paw: 0.35 } },
+  held: { hy: -0.02, hp: -0.62, sp: 0.30, nk: -0.10, hd: 0.0, tl: -0.10, fr: { free: [0.0, -0.080, 0.052], paw: 1.6 }, hi: { free: [0.014, -0.100, 0.075], paw: 0.35 } },
   land: { hy: -0.055, hp: 0.10, sp: 0.04, nk: 0.05, tl: 0.7, f: [0.006, 0.006, 0], h: [0.006, 0.02, 0] },      // (put down: his legs give a little)
 };
 const v3 = () => new THREE.Vector3();
@@ -207,7 +207,7 @@ export class Body {
     const c = cos(s.yaw), n = sin(s.yaw), vx = n * s.speed, vz = c * s.speed; this.cy = c; this.sy = n;
     for (let i = 0; i < 4; i++) { const L = this.leg[i], F = this.F[i], D = this.pose, d = L.front ? D.f : D.h, fr = L.front ? D.fr : D.hi, off = mix(mix(GAIT.walk[i], GAIT.trot[i], g), GAIT.run[i], r);
       const free = this.override && this.override[i] ? 1 : fr ? 1 : 0; F.free += (free - F.free) * (this.snap ? 1 : 1 - exp(-dt * (free ? 11 : 9)));
-      let hx = L.con[0] + (d ? d[0] * L.s : 0), hz = L.con[2] + (d ? d[1] : 0), tx = s.x + hx * c + hz * n, tz = s.z - hx * n + hz * c; F.want = d && mv < 0.5 ? d[2] : 0; const h = F.hit; F.hit = 0;
+      let hx = L.con[0] + (d ? d[0] * L.s + (d[3] ? this.side < 0 ? -d[3] : d[3] : 0) : 0), hz = L.con[2] + (d ? d[1] : 0), tx = s.x + hx * c + hz * n, tz = s.z - hx * n + hz * c; F.want = d && mv < 0.5 ? d[2] : 0; const h = F.hit; F.hit = 0;
       if (this.snap || F.free > 0.6 || s.held) { F.x = tx; F.z = tz; F.y = s.held ? s.y : s.floor(tx, tz); F.u = -1; F.lift = 0; F.roll = 0; continue; }
       if (mv > 0) { const p = (this.ph + off) % 1;
         if (p < duty) { if (F.u >= 0) { F.u = -1; F.x = F.nx ?? tx; F.z = F.nz ?? tz; F.y = s.floor(F.x, F.z); F.hit = min(1, 0.3 + sp * 0.5); } F.lift = 0; F.roll = 0.62 * ss(0.62, 1, p / duty) * (0.6 + 0.5 * g); }
@@ -234,7 +234,7 @@ export class Body {
     const ch = hp + sp, over = abs(hr) > 1.3, nk = over ? g('nk') : g('nk') - ch, hd = over ? g('hd') : g('hd') - g('nk'), ny = g('ny'), tip = g('hr2'), out = g('hz2'), up = 1 - ss(0.9, 1.9, abs(hr)), lv = up * clamp(-(hr + sr) * 0.6, -0.5, 0.5); eul(0, nk * 0.5, ny * 0.28, lv * 0.3); this.hang(I.neck1); eul(0, nk * 0.5, ny * 0.30, lv * 0.3); this.hang(I.neck2, 0, 0, out); eul(0, hd, ny * 0.42, tip + lv * 0.4); this.hang(I.head);
     { const n = g('nz'); eul(0, -0.05 * n, 0.04 * n * sin(t * 31), 0); this.hang(I.nose, 0, 0.0016 * n, 0); }
     // jaw and tongue
-    const jaw = max(0, g('jaw')), tg = max(0, g('tg')); this.b(I.jaw, jaw, 0, 0); { const k = tg, o = min(k, 1), lick = this.lick || 0; eul(0, 0.02 - 0.10 * o + jaw * 0.10, 0, 0); this.hang(I.tongue1, 0, 0.0008 * o, 0.017 * o + 0.012 * lick); eul(0, 0.16 * o - lick * 0.35, this.lickY || 0, 0); this.hang(I.tongue2, 0, 0, 0.007 * o + 0.004 * lick); eul(0, 0.62 * o - lick * 1.1, 0, 0); this.hang(I.tongue3, 0, 0, 0.006 * o); this.lick = 0; }
+    const tg = max(0, g('tg')), ov = ss(0.02, 0.34, tg), jaw = max(0, g('jaw'), 0.20 * ov); this.b(I.jaw, jaw, 0, 0); { const k = tg, o = min(k, 1), lick = this.lick || 0; eul(0, 0.02 - 0.15 * ov + 0.05 * o + jaw * 0.10, 0, 0); this.hang(I.tongue1, 0, 0.0022 * ov - 0.0014 * o, 0.017 * o + 0.012 * lick); eul(0, 0.16 * o - lick * 0.35, this.lickY || 0, 0); this.hang(I.tongue2, 0, 0, 0.007 * o + 0.004 * lick); eul(0, 0.62 * o - lick * 1.1, 0, 0); this.hang(I.tongue3, 0, 0, 0.006 * o); this.lick = 0; }
     // eyes and lids
     const G = this.gz, lidK = clamp(max(this.blink, g('lid')), 0, 1), sq = w.happy * 0.10; for (const S of SIDES) { const L = this.kit.lid[S], [ax, ay, az] = L.axis, u = min(1, lidK + (1 - lidK) * sq * 0.5), l = min(1, lidK + (1 - lidK) * sq), push = 0.0007 * sin(Math.PI * min(1, u)) + 0.0004 * u, o = L.out;
       eul(0, G[1] , G[0], 0); this.hang(I['eye' + S]); axq(0, ax, ay, az, L.up * u - G[1] * -0.25 * (1 - u)); this.hang(I['lidu' + S], o[0] * push, o[1] * push, o[2] * push); axq(0, ax, ay, az, L.up * u * 0.5); this.hang(I['lidh' + S], o[0] * push * 0.7, o[1] * push * 0.7, o[2] * push * 0.7); axq(0, ax, ay, az, -L.low * l); this.hang(I['lidl' + S], o[0] * push * 0.7, o[1] * push * 0.7, o[2] * push * 0.7);
@@ -259,7 +259,8 @@ export class Body {
       if (F.wd) { V[0] = F.lx; V[1] = F.ly; V[2] = F.lz; } else { rot(QQ, up * 4, F.lx, F.ly, F.lz); V[0] += X[A]; V[1] += X[A + 1]; V[2] += X[A + 2]; } tx = mix(tx, V[0], v); ty = mix(ty, V[1], v); tz = mix(tz, V[2], v); }
     else { inv(QQ, up * 4, tx - X[A], ty - X[A + 1], tz - X[A + 2]); F.lx = V[0]; F.ly = V[1]; F.lz = V[2]; F.wd = false; }
     let dx = tx - X[A], dy = ty - X[A + 1], dz = tz - X[A + 2], d = hypot(dx, dy, dz) || 1e-4; const la = L.la, lb = L.lb, D2 = clamp(d, abs(la - lb) + 0.004, (la + lb) * 0.9985); dx /= d; dy /= d; dz /= d;
-    rot(QQ, up * 4, L.pole[0], L.pole[1], L.pole[2]); let px = V[0], py = V[1], pz = V[2]; if (L.front && s.held !== true) py += 0.25 * (1 - v); const e = px * dx + py * dy + pz * dz; px -= e * dx; py -= e * dy; pz -= e * dz; const l = 1 / (hypot(px, py, pz) || 1); px *= l; py *= l; pz *= l;
+    // (which way it bends: like a hinge across him, elbows behind the leg and knees in front of it whichever way the leg's reaching, so it can't flip over)
+    rot(QQ, up * 4, L.front ? 1 : -1, 0, 0); const hx = V[0], hy = V[1], hz = V[2], sp = L.pole[0] / (hypot(L.pole[1], L.pole[2]) || 1) * (L.front ? 1 : -1); let px = hy * dz - hz * dy + hx * sp, py = hz * dx - hx * dz + hy * sp, pz = hx * dy - hy * dx + hz * sp; const e = px * dx + py * dy + pz * dz; px -= e * dx; py -= e * dy; pz -= e * dz; const l = 1 / (hypot(px, py, pz) || 1); px *= l; py *= l; pz *= l;
     const ca = clamp((la * la + D2 * D2 - lb * lb) / (2 * la * D2), -1, 1), sa = sqrt(1 - ca * ca), ux = dx * ca + px * sa, uy = dy * ca + py * sa, uz = dz * ca + pz * sa; X[B] = X[A] + ux * la; X[B + 1] = X[A + 1] + uy * la; X[B + 2] = X[A + 2] + uz * la; X[K] = X[A] + dx * D2; X[K + 1] = X[A + 1] + dy * D2; X[K + 2] = X[A + 2] + dz * D2;
     const nx = dy * pz - dz * py, ny = dz * px - dx * pz, nz = dx * py - dy * px, r = L.rn || (L.rn = (() => { const ex = R[K] - R[A], ey = R[K + 1] - R[A + 1], ez = R[K + 2] - R[A + 2], p = L.pole; return [ey * p[2] - ez * p[1], ez * p[0] - ex * p[2], ex * p[1] - ey * p[0]]; })());
     basis(BA, R[B] - R[A], R[B + 1] - R[A + 1], R[B + 2] - R[A + 2], r[0], r[1], r[2]); basis(BB, ux, uy, uz, nx, ny, nz); between(QQ, L.a * 4); basis(BA, R[K] - R[B], R[K + 1] - R[B + 1], R[K + 2] - R[B + 2], r[0], r[1], r[2]); basis(BB, X[K] - X[B], X[K + 1] - X[B + 1], X[K + 2] - X[B + 2], nx, ny, nz); between(QQ, L.b * 4);
@@ -296,6 +297,8 @@ const ACTS = {
   chew: { dur: 1.6, moving: true, do(b, u, a, T, O) { const k = bump(u, 0.1, 0.85), q = sin(b.t * 19); O[C.jaw] += k * (0.10 + 0.10 * q); O[C.hd] += k * 0.025 * q; T[C.ep] += 0.3 * k; } },
   nip: { dur: 0.5, moving: true, do(b, u, a, T, O) { O[C.jaw] += 0.36 * sin(Math.PI * min(1, u * 1.1)); } },      // (takes something, ever so gently)
   paw: { dur: 3.2, do(b, u, a, T) { const k = bump(u, 0.12, 0.88), s = a.side || 1, i = s > 0 ? 0 : 1; b.lift(i, k, a.five ? [0.004, -0.008, 0.110] : [0.004, -0.076, 0.094], a.five ? 0.45 : 0.30, a.at); T[C.hr] -= 0.10 * s * k; T[C.sr] -= 0.06 * s * k; T[C.hx] -= 0.012 * s * k; T[C.nk] -= (a.five ? 0.12 : 0) * k; T[C.ep] += 0.5 * k; T[C.br] += 0.5 * k; } },
+  // (found the spot: a back leg that goes all by itself)
+  kick: { dur: 1.5, do(b, u, a, T, O) { const k = bump(u, 0.12, 0.8), s = a.side || 1, i = s > 0 ? 2 : 3, q = sin(b.t * TAU * 6.4), r = b.name === 'roll'; if (r) b.lift(i, k, [0.050, -0.080 + 0.020 * q, 0.052 + 0.030 * q], -0.3); else if (b.name !== 'held' && b.name !== 'lie') b.lift(i, k, [0.040, (b.name === 'sit' ? -0.030 : -0.120) + 0.014 * q, 0.070 + 0.022 * q], 0.5); O[C.hy] += 0.0014 * q * k; T[C.sw] += (r ? 0.16 : 0.10) * s * k; T[C.ny] += 0.12 * s * k; } },
   scratch: { dur: 2.9, do(b, u, a, T, O) { const k = bump(u, 0.18, 0.84), s = a.side || (a.side = random() < 0.5 ? 1 : -1), i = s > 0 ? 2 : 3, q = sin(b.t * TAU * 6.2); b.lift(i, k, [0.052, 0.012 + 0.010 * q * k, 0.148 + 0.016 * q * k], 0.55); T[C.hr] -= 0.24 * s * k; T[C.sw] += 0.42 * s * k; T[C.ny] += 0.45 * s * k; T[C.hr2] += 0.55 * s * k; T[C.nk] += 0.38 * k; T[C.hd] += 0.30 * k; T[C.lid] = max(T[C.lid], 0.7 * k); O[C.hr2] += 0.03 * q * k; O[C.hy] += 0.0018 * q * k; } },
 };
 // (an action that borrows a whole pose for a while: its numbers, this much of them)

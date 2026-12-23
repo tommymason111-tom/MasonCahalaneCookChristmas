@@ -88,7 +88,8 @@ export class Teddy {
   mouthPos(out) { this.mouthT = this.t; return this.body.at('head', 0, 0.338, 0.352, out); }      // (asked for every picture while he's got something in it: he holds it a bit open)
 
   // ---------------- what he's up to ----------------
-  setMode(m) { this.mode = m; this.modeT = 0; this.goal = null; this.face = null; this.path = null; this.pathGoal.set(1e9, 1e9); }
+  floorAt(x, z) { return floorAt(x, z); }
+  setMode(m) { if (m !== 'play' && this.play && this.mode === 'play') { this.mode = m; this.play.stop(); } else if (this.play && m === 'nhPlay') this.play.lose(); this.mode = m; this.modeT = 0; this.goal = null; this.face = null; this.path = null; this.pathGoal.set(1e9, 1e9); }
   goTo(x, z, speed, arrive = 0.3) { if (!this.goal) this.goal = this.goalV; this.goal.set(x, z); this.wantSpeed = speed; this.arriveR = arrive; }
   stop() { this.goal = null; this.wantSpeed = 0; }
   distTo(x, z) { return Math.hypot(x - this.x, z - this.z); }
@@ -165,7 +166,7 @@ export class Teddy {
       case 'begYou': {   // you've got food: sat at your feet, looking up at you
         const ph = g.player.head, held = this.heldFood(), d = this.distTo(ph.x, ph.z);
         if (!held || held.dead || d > 4 || this.modeT > 20) { this.setMode('follow'); break; }
-        if (d > 0.75) this.goTo(ph.x, ph.z, 1.0, 0.7); else { this.stop(); this.idle = 'beg'; this.face = this.faceV.set(ph.x, ph.z); }
+        const low = this.play.eyeing > 0 && this.play.roam && this.distTo(held.pos.x, held.pos.z) > 0.42; if (low) this.goTo(held.pos.x, held.pos.z, 0.7, 0.38); else if (d > 0.75) this.goTo(ph.x, ph.z, 1.0, 0.7); else { this.stop(); this.idle = 'beg'; this.face = this.faceV.set(ph.x, ph.z); }
         break; }
       case 'kiss': {
         if (!this.meLisa && (!l || l.down)) { this.freeLisa(); this.setMode('follow'); break; }
@@ -204,6 +205,7 @@ export class Teddy {
         }
         break; }
       case 'pet': break;
+      case 'play': this.play.think(dt); break;
     }
     // Lisa looking for him
     if (this.searching) { const s = this.searching; s.t += dt; s.walkT -= dt;
@@ -383,7 +385,7 @@ export class Teddy {
     if (this.mode === 'fetch' && this.fetchState === 'bring') this.carryStick();
     this.updateHearts(dt);
   }
-  dispose() { this.body.dispose(); this.blob.geometry.dispose(); this.blob.material.dispose(); for (const h of this.hearts) h.material.dispose(); }
+  dispose() { this.gone = true; this.play.dispose(); this.body.dispose(); this.blob.geometry.dispose(); this.blob.material.dispose(); for (const h of this.hearts) h.material.dispose(); }
   // Michael's stick in his mouth, sideways, held by the middle
   carryStick() {
     const mi = this.g.who('michael'), st = mi && mi.stick; if (!st || st.mode !== 'teddy') return;
