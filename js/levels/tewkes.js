@@ -30,6 +30,8 @@ import { buildRooms } from './tewkes_rooms.js';
 import { buildGarden } from './tewkes_garden.js';
 import { buildStreet } from './tewkes_street.js';
 import { wireDoors } from './sandybay_garden.js';
+import { has } from './stand.js';
+import { dressSigns } from './hang.js';
 import { CabDoor, SlideDrawer, LidHinge } from './tewkes_open.js';
 
 const _skyV = new THREE.Vector3();
@@ -40,7 +42,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
   // Fling the Family gets a long landing strip east over next door's back garden (the mode's picked before the level's built: menu.js keeps it)
   const FLING = sel.mode ? sel.mode === 'fling' : (() => { try { const m = JSON.parse(localStorage.getItem('xm_menu') || 'null'); if (m && m.mode) return m.mode === 'fling'; } catch (e) {} return new URLSearchParams(location.search).get('mode') === 'fling'; })(); await step();
   const B = { x0: -13, x1: FLING ? 31 : 13.5, z0: -17, z1: 17 };
-  const k = new Kit(scene, { ...B, y1: 9 });
+  const k = new Kit(scene, { ...B, y1: 9 }); k.big = SC;      // (hang.js: how much bigger it's made at the end)
   if (/[?&]audit=1/.test(location.search)) { const rec = window.__boxes = [], b0 = k.box.bind(k);
     k.box = (w, h, d, x, y, z, color, opts = {}) => { const st = (new Error().stack || '').split('\n').slice(2).find(l => /tewkes_(rooms|garden|house|street|furn)\.js/.test(l)) || ''; if (Math.min(w, h, d) > 0.015 && !(opts && opts.rot && (opts.rot[0] || opts.rot[2]))) { const ry = opts && opts.rot ? opts.rot[1] : 0, c = Math.abs(Math.cos(ry)), s2 = Math.abs(Math.sin(ry)), hx = (c * w + s2 * d) / 2, hz = (s2 * w + c * d) / 2; rec.push({ x0: x - hx, x1: x + hx, y0: y - h / 2, y1: y + h / 2, z0: z - hz, z1: z + hz, site: st.trim().replace(/^at /, '').replace(/https?:\/\/[^/]+\//, '').replace(/\?v=[^:]*/, '') }); } const r = b0(w, h, d, x, y, z, color, opts); return r; }; }
   const Q = new Quads(scene), fl = new FairyLights(k), photos = [];
@@ -122,7 +124,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
   function wsign(axis, f, dir, a, y, w, h, text, opts = {}) {
     const o = opts.off ?? 0.012, board = opts.board;
     const pos = axis === 'x' ? [a, y, f + dir * o] : [f + dir * o, y, a], ry = axis === 'x' ? (dir > 0 ? 0 : PI) : (dir > 0 ? PI / 2 : -PI / 2);
-    if (board != null) axis === 'x' ? k.box(w + 0.05, h + 0.05, 0.015, a, y, f + dir * 0.0075, board) : k.box(0.015, h + 0.05, w + 0.05, f + dir * 0.0075, y, a, board);
+    if (board != null && !has('xd-sign-oak')) axis === 'x' ? k.box(w + 0.05, h + 0.05, 0.015, a, y, f + dir * 0.0075, board) : k.box(0.015, h + 0.05, w + 0.05, f + dir * 0.0075, y, a, board);
     return k.label(text, w, h, board != null ? (axis === 'x' ? [a, y, f + dir * 0.017] : [f + dir * 0.017, y, a]) : pos, [0, ry, opts.tilt || 0], opts);
   }
   // a framed family photo on a wall (painted from their own 3D scans once those load)
@@ -245,6 +247,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
     k.parts = []; windyFlush(scene); await step(); }
   fl.build(scene);
   await step();
+  dressSigns(k); await step();      // (the notices' pins and tape, the signs' boards)
   const room = await k.finish({
     name: 'Tewkes Road',
     sky: 0xd8e4f4, ground: 0x7a8a6a, hemiI: 1.25, sun: 0xffd8a8, sunI: 2.4, sunPos: [SUN_DIR.x * 30, SUN_DIR.y * 30, SUN_DIR.z * 30], ambient: 0.42,

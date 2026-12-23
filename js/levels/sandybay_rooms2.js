@@ -7,6 +7,7 @@
 // Built at floor level (y = 0). The textured / shiny parts go into the level's Bag by key (one draw each).
 import { has, stand, instead, LAMP_SHADE } from './stand.js';
 import { dress } from './wearing.js';
+import { along } from './hang.js';
 import { size as sizeOf } from '../things.js';
 import { parts as thingParts } from '../things.js';
 import * as THREE from 'three';
@@ -405,9 +406,10 @@ export function wallFire({ k, glassQuad, scene, loose }, c, a, y0, d) {
     k.label('clock', 0.075, 0.075, [x + d * 0.036, top + 0.1, cz], [0, d > 0 ? Math.PI / 2 : -Math.PI / 2, 0], { tex: TX.clockTex() }); } });
   LZ(loose, 'object', 'a little snowman', 0.2, () => { { const sz = a + 0.28; k.parts.push(part(sph(0.04, 10, 8), 0xffffff, [x, top + 0.05, sz])); k.parts.push(part(sph(0.03, 10, 8), 0xffffff, [x, top + 0.11, sz])); k.cyl(0.03, 0.03, 0.01, x, top + 0.135, sz, 0x1a1a1a, 10); k.cyl(0.02, 0.02, 0.04, x, top + 0.16, sz, 0x1a1a1a, 10); k.box(0.012, 0.012, 0.03, x + d * 0.03, top + 0.11, sz, 0xff8a20); } });
   LZ(loose, 'object', 'a little Santa', 0.2, () => { { const sz = a - 0.3; k.parts.push(part(new THREE.ConeGeometry(0.045, 0.12, 10), 0xc8102e, [x, top + 0.07, sz])); k.parts.push(part(sph(0.028, 8, 6), 0xf2c8a8, [x, top + 0.14, sz])); k.parts.push(part(new THREE.ConeGeometry(0.03, 0.06, 8), 0xc8102e, [x, top + 0.18, sz])); k.parts.push(part(sph(0.012, 6, 4), 0xffffff, [x, top + 0.21, sz])); } });
-  for (let i = 0; i < 30; i++) k.parts.push(part(new THREE.IcosahedronGeometry(0.02, 0), i % 3 ? 0xc8102e : 0xe8303a, [x + d * (T / 2 - 0.01), top + 0.005 - Math.sin(i / 29 * Math.PI) * 0.04, a - W0 / 2 + i * W0 / 29]));
-  for (let i = 0; i < 8; i++) { const hz = a + W0 / 2 - 0.05 - i * 0.03; k.parts.push(part(new THREE.ShapeGeometry(new THREE.Shape([[0, 0], [0.02, 0.012], [0.04, 0], [0.06, 0.012], [0.04, 0.025], [0.02, 0.016]].map(([u, v]) => new THREE.Vector2(u, v)))), 0x1e5a2a, [x, top + 0.015, hz], [-Math.PI / 2 + 0.3, i, 0])); }
-  for (let i = 0; i < 5; i++) k.parts.push(part(sph(0.009, 6, 4), 0xc8102e, [x + (i % 2) * 0.01, top + 0.02, a + W0 / 2 - 0.08 - i * 0.02]));
+  if (!along(k, 'xd-tinsel-red', [x + d * (T / 2 - 0.004), top + 0.008, a - W0 / 2 + 0.03], [x + d * (T / 2 - 0.004), top + 0.008, a + W0 / 2 - 0.03], { sag: 0.035, len: 0.25, r: 0.8 })) for (let i = 0; i < 30; i++) k.parts.push(part(new THREE.IcosahedronGeometry(0.02, 0), i % 3 ? 0xc8102e : 0xe8303a, [x + d * (T / 2 - 0.01), top + 0.005 - Math.sin(i / 29 * Math.PI) * 0.04, a - W0 / 2 + i * W0 / 29]));
+  const holly = [[0.17, 0.3, 0.95], [0.27, 2.4, 0.8]].map(([u, ry, q]) => stand(k, 'xd-holly', x, top + 0.0005, a + W0 / 2 - u + 0.05, ry, { k: q }))[0];
+  if (!holly) for (let i = 0; i < 8; i++) { const hz = a + W0 / 2 - 0.05 - i * 0.03; k.parts.push(part(new THREE.ShapeGeometry(new THREE.Shape([[0, 0], [0.02, 0.012], [0.04, 0], [0.06, 0.012], [0.04, 0.025], [0.02, 0.016]].map(([u, v]) => new THREE.Vector2(u, v)))), 0x1e5a2a, [x, top + 0.015, hz], [-Math.PI / 2 + 0.3, i, 0])); }
+  if (!holly) for (let i = 0; i < 5; i++) k.parts.push(part(sph(0.009, 6, 4), 0xc8102e, [x + (i % 2) * 0.01, top + 0.02, a + W0 / 2 - 0.08 - i * 0.02]));
   k.blockers.push({ x0: Math.min(c, xf), x1: Math.max(c, xf), z0: a - W0 / 2, z1: a + W0 / 2, y1: top });
   return fl;
 }

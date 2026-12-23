@@ -125,18 +125,18 @@ function makeString(D, h, half, Y, k0) {
 // ================================================================ 15. THE NEIGHBOUR'S CAT
 function catModel(D) {
   // every rigid piece one vertex-coloured mesh (the body, the head, each leg, each bit of tail): 11 draws for the whole cat
-  const part = (list) => { const b = D.builder(); for (const [g, c, p, r = [0, 0, 0], sc = [1, 1, 1]] of list) b.geo(g, c, p, r, sc); const m = b.mesh(D.atlas); m.traverse(o => { o.userData.details = true; }); return m; };
+  const part = (list, id) => { const b = D.builder(); if (!b.thing('xd-cat-' + id)) for (const [g, c, p, r = [0, 0, 0], sc = [1, 1, 1]] of list) b.geo(g, c, p, r, sc); const m = b.mesh(D.atlas); m.traverse(o => { o.userData.details = true; }); return m; };
   const GIN = 0xd88a3a, DK = 0xa8601e, WH = 0xf6efe4;
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
   const bl = [[new THREE.SphereGeometry(0.1, 12, 8), GIN, [0, 0.2, 0], [0, 0, 0], [0.85, 0.8, 1.9]], [new THREE.SphereGeometry(0.05, 8, 6), WH, [0, 0.17, 0.13], [0, 0, 0], [1, 1, 1.2]]];
   for (let i = 0; i < 4; i++) bl.push([new THREE.TorusGeometry(0.083, 0.008, 4, 12, Math.PI), DK, [0, 0.2, -0.1 + i * 0.065], [0, Math.PI / 2, 0]]);      // tabby stripes
-  body.add(part(bl));
+  body.add(part(bl, 'body'));
   const head = new THREE.Group(); head.position.set(0, 0.29, 0.2); body.add(head);
   const hl = [[new THREE.SphereGeometry(0.065, 12, 10), GIN, [0, 0, 0], [0, 0, 0], [1.1, 0.95, 1]], [new THREE.SphereGeometry(0.03, 8, 6), WH, [0, -0.02, 0.05], [0, 0, 0], [1.3, 0.8, 0.8]], [new THREE.SphereGeometry(0.007, 6, 4), 0xe08a8a, [0, -0.008, 0.07]]];
   for (const s of [-1, 1]) { hl.push([new THREE.ConeGeometry(0.025, 0.05, 4), GIN, [s * 0.038, 0.06, -0.005], [0, 0, -s * 0.25]]); hl.push([new THREE.SphereGeometry(0.009, 6, 6), 0x3a8a3a, [s * 0.025, 0.012, 0.056]]); }
-  head.add(part(hl));
-  const legs = []; for (const [x, z] of [[-0.045, 0.12], [0.045, 0.12], [-0.045, -0.12], [0.045, -0.12]]) { const l = new THREE.Group(); l.position.set(x, 0.17, z); l.add(part([[new THREE.CylinderGeometry(0.018, 0.014, 0.17, 6), GIN, [0, -0.085, 0]], [new THREE.SphereGeometry(0.02, 6, 4), WH, [0, -0.168, 0.006], [0, 0, 0], [1, 0.6, 1.3]]])); body.add(l); legs.push(l); }
-  const tail = []; let par = body; for (let i = 0; i < 5; i++) { const t = new THREE.Group(); t.position.set(0, i ? 0.05 : 0.23, i ? 0 : -0.18); if (!i) t.rotation.x = -0.9; t.add(part([[new THREE.CylinderGeometry(0.014, 0.016, 0.055, 6), i % 2 ? DK : GIN, [0, 0.027, 0]]])); par.add(t); par = t; tail.push(t); }
+  head.add(part(hl, 'head'));
+  const legs = []; for (const [x, z] of [[-0.045, 0.12], [0.045, 0.12], [-0.045, -0.12], [0.045, -0.12]]) { const l = new THREE.Group(); l.position.set(x, 0.17, z); l.add(part([[new THREE.CylinderGeometry(0.018, 0.014, 0.17, 6), GIN, [0, -0.085, 0]], [new THREE.SphereGeometry(0.02, 6, 4), WH, [0, -0.168, 0.006], [0, 0, 0], [1, 0.6, 1.3]]], 'leg')); body.add(l); legs.push(l); }
+  const tail = []; let par = body; for (let i = 0; i < 5; i++) { const t = new THREE.Group(); t.position.set(0, i ? 0.05 : 0.23, i ? 0 : -0.18); if (!i) t.rotation.x = -0.9; t.add(part([[new THREE.CylinderGeometry(0.014, 0.016, 0.055, 6), i % 2 ? DK : GIN, [0, 0.027, 0]]], 'tail')); par.add(t); par = t; tail.push(t); }
   return { root, body, head, legs, tail };
 }
 function cat(D) {
@@ -254,6 +254,7 @@ function windChimes(D) {
 }
 
 // ================================================================ 18. BIRDS ON THE FENCE
+const _z = new THREE.Vector3(0, 0, 1);
 function birdGeos() {
   const body = new THREE.SphereGeometry(0.035, 10, 8); body.scale(0.9, 0.85, 1.35);
   const head = new THREE.SphereGeometry(0.022, 8, 6); head.translate(0, 0.028, 0.04);
@@ -262,7 +263,15 @@ function birdGeos() {
   const wing = new THREE.BoxGeometry(0.05, 0.004, 0.045); wing.translate(0.025, 0, 0);
   return { body: [body, head, beak, tail], wing };
 }
-export function flock(D, n, colours, scale = 1) {
+// kind: 'robin', 'sparrow'... : the modelled one (xd-<kind>, and its spread wing, seen only while it's flying: sat still they're folded on its body); real: how big it's drawn beside life
+export function flock(D, n, colours, scale = 1, kind = '', real = 1) {
+  const mb = kind && things.parts('xd-' + kind), mw = kind && things.parts('xd-' + kind + '-wing');
+  if (mb && mw) { const sz = things.size('xd-' + kind), B = new THREE.InstancedMesh(...mb[0], n), W = new THREE.InstancedMesh(...mw[0], n * 2), Z = new THREE.Matrix4().makeScale(0, 0, 0), S = new THREE.Vector3(real, real, real), S1 = new THREE.Vector3(1, 1, 1), w = new THREE.Matrix4(), q = new THREE.Quaternion(), at = sz[0] * 0.3;
+    for (const m of [B, W]) { m.frustumCulled = false; m.userData.details = true; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); D.scene.add(m); }
+    return { n, set(i, p, yaw, flap, vis = true, pitch = 0) { if (!vis) { B.setMatrixAt(i, Z); W.setMatrixAt(i * 2, Z); W.setMatrixAt(i * 2 + 1, Z); return; }
+        _q.setFromEuler(_e.set(pitch, yaw, 0, 'YXZ')); _m.compose(p, _q, S); B.setMatrixAt(i, _m);
+        for (const s of [0, 1]) { if (!flap) { W.setMatrixAt(i * 2 + s, Z); continue; } w.compose(_v.set(s ? -at : at, sz[1] * 0.12, 0), q.setFromAxisAngle(_z, s ? Math.PI - flap : flap), S1); W.setMatrixAt(i * 2 + s, w.premultiply(_m)); } },      // (the other side's wing is this one rolled over: its front still leads)
+      done() { B.instanceMatrix.needsUpdate = true; W.instanceMatrix.needsUpdate = true; } }; }
   const G = birdGeos(), cols = []; const geos = G.body.map((g, i) => { const c = new THREE.Color(colours[i] ?? colours[0]); const k = g.attributes.position.count, a = new Float32Array(k * 3); for (let j = 0; j < k; j++) c.toArray(a, j * 3); g = g.index ? g.toNonIndexed() : g; const kk = g.attributes.position.count, aa = new Float32Array(kk * 3); for (let j = 0; j < kk; j++) c.toArray(aa, j * 3); g.setAttribute('color', new THREE.BufferAttribute(aa, 3)); return g; });
   const body = mergeVC(geos), mat = new THREE.MeshLambertMaterial({ vertexColors: true }), wmat = new THREE.MeshLambertMaterial({ color: colours[4] ?? colours[0] });
   const B = new THREE.InstancedMesh(body, mat, n), WW = new THREE.InstancedMesh(G.wing, wmat, n * 2);      // (the body in one draw, both wings in another)
@@ -278,7 +287,7 @@ function mergeVC(list) { let n = 0; for (const g of list) n += g.attributes.posi
 export { mergeVC };
 function birds(D) {
   const runs = ledges(D, { minLen: 2 }); if (!runs.length) return 'no fence tops found';
-  const N = 5, F = flock(D, N, [0x7a6450, 0x5a4a3a, 0xe0a030, 0x4a3a2a, 0x6a5440]);
+  const N = 5, F = flock(D, N, [0x7a6450, 0x5a4a3a, 0xe0a030, 0x4a3a2a, 0x6a5440], 1, 'sparrow');
   const home = runs.slice(0, 3), B = [];
   for (let i = 0; i < N; i++) { const r = home[i % home.length], u = 0.15 + Math.random() * 0.7; const p = new THREE.Vector3(r.ax + (r.bx - r.ax) * u, r.y + 0.03, r.az + (r.bz - r.az) * u); B.push({ p, home: p.clone(), r, st: 'perch', t: Math.random() * 3, yaw: Math.random() * TAU, flap: 0, vel: new THREE.Vector3(), hop: 0 }); }
   const centre = new THREE.Vector3(home[0].ax, home[0].y, home[0].az);
@@ -322,6 +331,8 @@ function chimneys(D) {
 }
 
 // ================================================================ 20. CURTAINS IN THE BREEZE
+// how far open a door is, 0..1: one that swings by its angle, or one of Sandy Bay's by its t (0 shut, 1 open; the other way about for one built open: lowY false)
+const howOpen = (d) => { const u = Number.isFinite(d.angle) && Number.isFinite(d.closed) && Number.isFinite(d.openA) ? Math.abs(d.angle - d.closed) / Math.max(0.3, Math.abs(d.openA - d.closed)) : d.lowY === false ? 1 - d.t : d.t; return Number.isFinite(u) ? clamp(u, 0, 1) : 0; };
 function curtains(D) {
   const mats = new Set();
   D.scene.traverse(o => { if (!o.isMesh || o.userData.details) return; const m = o.material; if (!m || Array.isArray(m)) return; const bag = o.userData.bag || ''; if (/curtain|drape|lace|net/i.test(bag) || (m.map && m.map.userData && /curtain|lace|net/i.test(m.map.userData.kind || '')) || m.userData.curtain || m === (D.room.curtainMat)) mats.add(o); });
@@ -337,7 +348,7 @@ function curtains(D) {
     o.material.needsUpdate = true; }
   // the breeze: whichever outside door's open nearest you (and Tewkes's front door stands open)
   D.tick(() => { U.uT.value = D.t; let best = null, bd = 99, amp = 0;
-    for (const d of outside) { const open = clamp(Math.abs(d.angle - d.closed) / Math.max(0.3, Math.abs(d.openA - d.closed)), 0, 1); if (open < 0.1) continue; const p = worldPos(d.group, _v); const dd = p.distanceTo(D.cam); if (dd < bd) { bd = dd; best = p.clone(); amp = open; } }
+    for (const d of outside) { const open = howOpen(d); if (!(open >= 0.1)) continue; const p = worldPos(d.group, _v); const dd = p.distanceTo(D.cam); if (dd < bd) { bd = dd; best = p.clone(); amp = open; } }
     const fd = D.frontDoor; if (!best && fd && D.place === 'tewkes') { best = new THREE.Vector3(fd.x, 1, fd.z); amp = 0.6; }
     U.uAmp.value += ((best ? amp : 0) - U.uAmp.value) * 0.05; if (best) U.uDoor.value.copy(best); });
   return true;
@@ -423,10 +434,11 @@ function needles(D) {
 function doormats(D) {
   let n = 0; const M = D.map;
   const mat = (x, z, y, ry, text, w = 0.7, d = 0.42, existing = false) => {
-    const uv = print(D, 256, 154, (g, W, H) => { g.fillStyle = existing ? 'rgba(0,0,0,0)' : '#8a6a3e'; g.fillRect(0, 0, W, H); if (!existing) { for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${60 + Math.random() * 60},${40 + Math.random() * 40},20,0.35)`; g.fillRect(Math.random() * W, Math.random() * H, 2, 5); } g.strokeStyle = '#3a2a14'; g.lineWidth = 8; g.strokeRect(8, 8, W - 16, H - 16); }
+    const real = !existing && things.has('xd-doormat');      // (the coir mat's modelled: just its words are printed on it)
+    const uv = print(D, 256, 154, (g, W, H) => { g.fillStyle = existing ? 'rgba(0,0,0,0)' : '#8a6a3e'; if (real) g.clearRect(0, 0, W, H); else g.fillRect(0, 0, W, H); if (!existing && !real) { for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${60 + Math.random() * 60},${40 + Math.random() * 40},20,0.35)`; g.fillRect(Math.random() * W, Math.random() * H, 2, 5); } g.strokeStyle = '#3a2a14'; g.lineWidth = 8; g.strokeRect(8, 8, W - 16, H - 16); }
       g.fillStyle = '#2a1a0a'; g.textAlign = 'center'; g.textBaseline = 'middle'; const L = text.split('\n'); let s = 40; g.font = `900 ${s}px Arial Black, Arial`; while (L.some(l => g.measureText(l).width > W - 40) && s > 14) { s -= 2; g.font = `900 ${s}px Arial Black, Arial`; }
       L.forEach((l, i) => g.fillText(l, W / 2, H / 2 + (i - (L.length - 1) / 2) * s * 1.1)); });
-    const b = D.builder(); if (!existing) b.box(w, 0.014, d, 0, 0.007, 0, 0x8a6a3e); b.flat(uv, w * (existing ? 0.9 : 0.94), d * (existing ? 0.85 : 0.9), 0, existing ? 0.0015 : 0.0152, 0, 0); put(D, b, x, y, z, ry); n++;
+    const b = D.builder(); if (real) b.thing('xd-doormat', [0, 0, 0], [0, 0, 0], w / 0.7); else if (!existing) b.box(w, 0.014, d, 0, 0.007, 0, 0x8a6a3e); b.flat(uv, w * (existing ? 0.9 : 0.94), d * (existing ? 0.85 : 0.9), 0, existing ? 0.0015 : real ? 0.0182 : 0.0152, 0, 0); put(D, b, x, y, z, ry); n++;
   };
   // the front: a mat already there gets lettering on it; otherwise one's put down outside the door
   const fd = D.frontDoor || frontDoor(D);
