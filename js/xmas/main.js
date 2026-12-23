@@ -39,6 +39,7 @@ import { Driving } from './drive.js';      // (the family's cars, and driving th
 import { initDetails } from './details.js';      // (the little details: steam, the tree's lights, the clocks, the cat, the post... details.js)
 import { hitWord, showHit } from './hitwords.js';      // (BOP! THWACK! WALLOP!: a different word each time)
 import { SMALL_DEVICE, letGo } from '../letgo.js';
+import * as surfaces from '../surfaces.js';      // (the floors and walls, close up)
 import * as things from '../things.js';      // (the things you pick up, modelled from Tommy's photos)
 import { dressFood, dressHouse } from './remade.js';
 import { standAll } from '../levels/stand.js';
@@ -77,7 +78,7 @@ PM('menu-done');
 // (the pictures kept from last time (piccache.js) are read and unpacked while the models come in: the other house's left be)
 const otherHouse = (place) => (place === 'tewkes' ? 'js/levels/sandybay_tex.js' : 'js/levels/tewkes_tex.js');
 const PHOTOS = quality.PHONE ? 'phone' : quality.quality.buildTier;      // (which of the ready-made family photos: as in portraits.js)
-const PICS = piccache.preload({ skip: [otherHouse(PICK.place)], tier: PHOTOS }); things.start(PICK.place);
+const PICS = piccache.preload({ skip: [otherHouse(PICK.place)], tier: PHOTOS }); things.start(PICK.place); surfaces.start(PICK.place);
 const lp = (p) => window.__lp && window.__lp(p);
 const breathe = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 0))));      // (let the loading screen draw before the next long step)
 window.__ls && window.__ls('family');
@@ -171,7 +172,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xb8c8e0);
 const camera = new THREE.PerspectiveCamera(70, window.innerWidth / window.innerHeight, 0.05, 120);
 
-await Promise.all([first && !W.again ? PICS : piccache.preload({ skip: [otherHouse(SEL.place)], again: true, tier: PHOTOS }), things.load(SEL.place)]); dressFood();
+await Promise.all([first && !W.again ? PICS : piccache.preload({ skip: [otherHouse(SEL.place)], again: true, tier: PHOTOS }), things.load(SEL.place), surfaces.load(SEL.place)]); dressFood();
 PM('level');
 const BUILD = { sandybay: buildSandyBay, tewkes: buildTewkesRoad };
 const room = await (BUILD[SEL.place] || buildSandyBay)(scene, SEL);      // (the level knows the mode: Sandy Bay lays out a longer garden for Fling)
@@ -970,7 +971,7 @@ W.far = () => { const f = 1 - pending.size / ORDER.length; return first && !W.ha
 const bringing = (async () => {
   await pause();
   PM('family');
-  const faces = famtex.sharpenAll(renderer, ORDER.map(id => FAMILY[id].model), pause, fetchModel); const fine = Promise.resolve(things.sharpen(renderer, { after: faces, pace: pause })).catch(() => {}); if (room.sharpen) room.sharpen(renderer, { after: fine, pace: pause });      // (and whoever's came later: as it comes in)
+  const faces = famtex.sharpenAll(renderer, ORDER.map(id => FAMILY[id].model), pause, fetchModel); const shapes = Promise.resolve(things.sharpen(renderer, { after: faces, pace: pause })).catch(() => {}), fine = Promise.resolve(surfaces.sharpen(renderer, { after: shapes, pace: pause })).catch(() => {}); if (room.sharpen) room.sharpen(renderer, { after: fine, pace: pause });      // (and whoever's came later: as it comes in)
   for (const id of ORDER) { if (W.dead) return; PM('in-' + id); try { await arrive(id); } catch (e) { console.warn('arrive ' + id, e); pending.delete(id); } inAt(); }
   if (W.dead) return; if (wantStart) startMode();
   // (the family photos still to take. Behind the headset's hallway, where nobody's looking, the family pose for them themselves;
@@ -1086,7 +1087,7 @@ async function switchTo(pick = {}, { fresh = false } = {}) {
 }
 // (everything the old house had on the graphics chip: all but the hallway, your hands, the page's own things and the family's pictures)
 async function clearHouse(hall) {
-  things.forget();      // (read again from what's kept on the device)
+  things.forget(); surfaces.forget();      // (read again from what's kept on the device)
   const keep = new Set(); if (hall) { partsOf(hall.scene, keep); keep.add(hall.env); keep.add(hall.env.texture); }
   for (const o of xrThings()) partsOf(o, keep); if (APP.comfort) for (const o of APP.comfort.parts) partsOf(o, keep); if (APP.ui) for (const o of APP.ui.parts) partsOf(o, keep); partsOf(look.quad, keep); for (const m of Object.values(look.m)) partsOf(m, keep);
   const rt = renderer.getRenderTarget(); if (rt) { keep.add(rt); for (const t of [rt.texture, rt.depthTexture]) if (t) keep.add(t); }
@@ -1166,7 +1167,7 @@ async function chipLost() {
   try {
     if (!back || !APP.session || n > 3 || (!APP.world && !APP.busy)) throw new Error('not given back');
     for (let i = 0; APP.busy && i < 200; i++) await sleep(100);      // (a change of house was under way: let it finish, then do it again properly)
-    forgetModels(); things.forget(); if (APP.wait) { APP.wait.hide(); APP.wait = null; }
+    forgetModels(); things.forget(); surfaces.forget(); if (APP.wait) { APP.wait.hide(); APP.wait = null; }
     renderer.xr.isPresenting = false; await renderer.xr.setSession(APP.session);
     if (!await switchTo({}, { fresh: true })) throw new Error('could not'); APP.mending = false;
   } catch (e) { console.warn('graphics', e); APP.mending = false; againNow(); }

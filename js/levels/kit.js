@@ -10,6 +10,7 @@ import { canvasTex, signTex, signFits, fitText, FONT } from '../textures.js';
 import { NavGrid } from '../nav.js';
 import { GlowBatch } from './glow.js';
 import { onLeave, step } from '../pace.js';
+import { mat as surfMat, PAINTED, paintMark } from '../surfaces.js';
 
 // THE WIND (wind.js): out of a patch's parts, the bits of plant (made inside geo.js windy(...)) are merged on their own,
 // each vertex weighted by its height in its own plant, with the wind's material and its shadow; outdoor plants, indoor
@@ -42,9 +43,11 @@ export class Kit {
     this.seats = [];                 // every seat someone can sit on: { x, z, yaw (the way a sitter faces), h (seat top above the floor) }
     this.geoCache = new Map();
   }
-  // a coloured box; collide = food can sit on it, block = people/Ronnie can't walk through
-  box(w, h, d, x, y, z, color, { collide = false, block = false, rot = null } = {}) {
+  // a coloured box; collide = food can sit on it, block = people/Ronnie can't walk through. paint: a painted wall (surfaces.js gives it a roller's
+  // stipple); a level can name its walls' colours instead (this.paints)
+  box(w, h, d, x, y, z, color, { collide = false, block = false, rot = null, paint = false } = {}) {
     const g = part(box(w, h, d), color, [x, y, z], rot || [0, 0, 0]);
+    if (paint || (this.paints && this.paints.has(color) && h > 0.2 && Math.max(w, d) > 0.2 && Math.min(w, d) < 0.3)) g.userData.paint = true;
     this.parts.push(g);
     if (!rot || (!rot[0] && !rot[1] && !rot[2])) (this.boxRec = this.boxRec || []).push({ g, color, off: [0, 0, 0], min: [x - w / 2, y - h / 2, z - d / 2], max: [x + w / 2, y + h / 2, z + d / 2] });
     if (collide) this.colliders.push({ min: new THREE.Vector3(x - w / 2, y - h / 2, z - d / 2), max: new THREE.Vector3(x + w / 2, y + h / 2, z + d / 2) });
@@ -139,7 +142,7 @@ export class Kit {
   texBox(w, h, d, x, y, z, tex, { tile = 1, collide = false, block = false, color = 0xffffff } = {}) {
     const key = tex.uuid;
     this.texMats = this.texMats || new Map();
-    if (!this.texMats.has(key)) { tex.wrapS = tex.wrapT = THREE.RepeatWrapping; this.texMats.set(key, new THREE.MeshLambertMaterial({ map: tex, color })); }
+    if (!this.texMats.has(key)) { tex.wrapS = tex.wrapT = THREE.RepeatWrapping; this.texMats.set(key, surfMat(tex, { color })); }
     const g = new THREE.BoxGeometry(w, h, d);
     // scale UVs per face so the pattern keeps its real-world size
     const uv = g.attributes.uv, dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
@@ -158,9 +161,10 @@ export class Kit {
   }
   floor(x0, z0, x1, z1, tex, y = 0.002, repeat = 1) {
     const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0);
-    const t = tex.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set((x1 - x0) / repeat, (z1 - z0) / repeat);
+    let t = tex; if (tex.isSurf) { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * (x1 - x0) / repeat, uv.getY(i) * (z1 - z0) / repeat); }
+    else { t = tex.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set((x1 - x0) / repeat, (z1 - z0) / repeat); }
     this.floorN = (this.floorN || 0) + 1;
-    const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: t, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }));   // (overlapping floors sit at different heights; a big offset here drew floors over the bottoms of walls)
+    const m = new THREE.Mesh(g, surfMat(t, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }));   // (overlapping floors sit at different heights; a big offset here drew floors over the bottoms of walls)
     m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, y, (z0 + z1) / 2);
     this.scene.add(m);
     return m;
@@ -305,7 +309,7 @@ export class Kit {
     let pn = 0; for (const p of this.parts) { if (++pn % 1500 === 0) await step(); p.computeBoundingBox(); p.boundingBox.getCenter(c); const w = this.splitX != null && c.x < this.splitX, cs = w ? 6 : 12, key = (w ? 'W' : '') + Math.floor(c.x / cs) + ',' + Math.floor(c.z / cs); (cells.get(key) || cells.set(key, []).get(key)).push(p); }
     // (bits of plant: merged on their own, with the wind's material and shadow: windyMerge below)
     for (const [key, list] of cells) { cells.set(key, windyMerge(this.scene, list, key)); await step(); }
-    for (const list of cells.values()) if (list.length) { this.scene.add(new THREE.Mesh(merge(list), vcLambert)); await step(); }
+    for (const list of cells.values()) if (list.length) { const walls = list.filter(g => g.userData.paint); walls.forEach(paintMark); this.scene.add(new THREE.Mesh(merge(list), walls.length ? PAINTED() : vcLambert)); await step(); }      // (a patch with painted walls in it is still one draw)
     await step(); windyFlush(this.scene); await step();
     this.parts = []; cells.clear();      // (merged: the separate pieces would otherwise sit in memory for the whole game)
     const hemi = new THREE.HemisphereLight(sky, ground, hemiI);
