@@ -17,14 +17,15 @@ def weather(S, rules, big=.5):
     for b, n, no in S.F:
         ts = [t for k in starts[bisect.bisect_left(starts, b):bisect.bisect_left(starts, b + n)] for t in own[k]]; r = rules.get(NM[S.L[b]]); P = np.array(S.P[b:b + n]); N0 = np.asarray(S.N[b])
         ok = r and S.K[b] == OWN and n < 60 and all(np.allclose(q, N0) for q in S.N[b + 1:b + n])
-        if ok: e = np.cross(P[1:-1] - P[0], P[2:] - P[0]); A = np.linalg.norm(e.sum(0)) / 2; ok = A > r.get('least', big)
+        if ok: e = np.cross(P[1:-1] - P[0], P[2:] - P[0]); A = np.linalg.norm(e.sum(0)) / 2; ok = A > r.get('least', big) and ('only' not in r or r['only'](P, A))
         if ok: g = nrm(e.sum(0)); g = g if g @ N0 > 0 else -g; ok = abs(g @ (P - P[0]).T).max() < .004
         if not ok:
             o = len(Q.P); Q.P += S.P[b:b + n]; Q.N += S.N[b:b + n]; Q.UV += S.UV[b:b + n]; Q.C += S.C[b:b + n]; Q.L += S.L[b:b + n]; Q.K += S.K[b:b + n]; Q.I += [tuple(i - b + o for i in t) for t in ts]; Q.F.append((o, n, no)); continue
         up = abs(g[1]) > .9; U = nrm(v3(1, 0, 0) - g * g[0]) if up else nrm(np.cross(UP, g)); V = np.cross(g, U); V = -V if not up and V[1] < 0 else V; O = P[0]; xy = np.c_[(P - O) @ U, (P - O) @ V]; G = _Pg(xy); G = G if G.is_valid else G.buffer(0)
         M_, *_ = np.linalg.lstsq(np.c_[xy, np.ones(n)], np.array(S.UV[b:b + n], 'f8'), rcond=None); T_, *_ = np.linalg.lstsq(np.c_[xy, np.ones(n)], np.array(S.C[b:b + n], 'f8'), rcond=None)
         cu, cv = r['far' if S.far else 'near']; x0, y0, x1, y1 = G.bounds; hw = (O @ U, O @ V); cut = lambda a, e_, c, h: [a] + [q for q in np.arange(math.ceil((a + h) / c + .25) * c - h, e_ - .25 * c, c)] + [e_]; XS, YS = cut(x0, x1, cu, hw[0]), cut(y0, y1, cv, hw[1]); lo, hi = P[:, 1].min(), P[:, 1].max()
-        if not up and not S.far: YS = sorted(set(YS) | {y for y in (y0 + .14, y0 + .4, y1 - .3) if y0 < y < y1 and min(abs(y - q) for q in YS) > .09})
+        if not up and not S.far: YS = sorted(set(YS) | {y for y in (y0 + .14, y0 + .4, y1 - .42, y1 - .15) if y0 < y < y1 and min(abs(y - q) for q in YS) > .09})
+        elif not up and hi > 4.5: YS = sorted({*YS, y1 - .42, y1 - .15})
         o = len(Q.P); seen = {}; cnt = 0; fn = r['fn']
         def vert(x, y):
             k = (round(x, 3), round(y, 3))
@@ -47,7 +48,7 @@ MUD, MOSS, SALT = lin('4a4236'), lin('4c5a35'), lin('c9cdc8')
 def painted(pale=None, k=1.0, runs=()):      # (paint on render: faded in patches, dirty where the rain runs off the roof, splashed and green at the foot. runs: (u, y, how long, how wide) something that drips on it)
     def fn(a, c):
         m = max(c); pl = pale or mix_(c, (m, m, m), .35); f = fb(a.u * .33, a.y * .7, 11); c = mul_(c, 1 + k * .42 * (f - .5) + k * .16 * (vn(a.u * 1.9, a.y * .35, 5) - .5)); c = mix_(c, pl, k * .55 * step_(.52, .8, fb(a.u * .5, a.y * .45, 23)))
-        run = step_(.5, .92, vn(a.u * 2.7, 0, 31)) * math.exp(-(a.y1 - a.y) / (.35 + 1.3 * vn(a.u * 1.3, 0, 7))); c = mix_(c, mul_(c, (.42, .5, .5)), k * .75 * run); h = a.y - a.y0
+        run = step_(.5, .92, vn(a.u * 2.7, 0, 31)) * math.exp(-(a.y1 - a.y) / (.35 + 1.3 * vn(a.u * 1.3, 0, 7))); c = mix_(c, mul_(c, (.42, .5, .5)), k * .75 * run); h = a.y - a.y0; c = mul_(c, 1 - .6 * step_(4.5, 4.84, a.y)) if a.y1 > 4.5 else c      # (and the drip line under a coping)
         for u, y, L, w in runs:
             if y - L < a.y <= y + .02 and abs(a.u - u) < w: c = mix_(c, mul_(c, (.55, .5, .45)), .8 * (1 - (y - a.y) / L) * (1 - abs(a.u - u) / w) ** .5)
         return mix_(c, mix_(MUD, MOSS, vn(a.u * .8, 0, 3)), k * math.exp(-h / .22) * (.25 + .55 * vn(a.u * 1.6, 0, 9))) if a.y0 < 1 else mix_(c, mul_(c, .55), k * .6 * math.exp(-h / .16))
@@ -65,7 +66,7 @@ def paved(way, edges=()):      # (block paving: pale where everybody walks, dark
     return fn
 def matting(way, wet, edge, x0):      # (artificial grass: rolls two metres wide, one with its pile this way and the next that; trodden flat and dull where people walk, darker where it's splashed, dirt and leaves blown up against the walls)
     def fn(a, c):
-        k = math.floor((a.x - x0) / 2 + .25); c = mul_(c, (.93 if k % 2 else 1.06) * (.9 + .2 * _h(k, 0, 91)) * (.74 + .5 * fb(a.x * .27, a.z * .27, 93)) * (.93 + .14 * vn(a.x * 1.7, a.z * .5, 95))); w = way(a.x, a.z) * (.5 + .5 * vn(a.x * .9, a.z * .9, 97)); c = mix_(c, mul_(c, (1.6, 1.12, 1.45)), .7 * w); q = _Pt(a.x, a.z)
+        k = math.floor((a.x - x0) / 2 + .25); c = mul_(c, (.96 if k % 2 else 1.04) * (.94 + .12 * _h(k, 0, 91)) * (.8 + .4 * fb(a.x * .27, a.z * .27, 93)) * (.93 + .14 * vn(a.x * 1.7, a.z * .5, 95))); w = way(a.x, a.z) * (.5 + .5 * vn(a.x * .9, a.z * .9, 97)); c = mix_(c, mul_(c, (1.6, 1.12, 1.45)), .7 * w); q = _Pt(a.x, a.z)
         c = mix_(c, mul_(c, .62), .8 * math.exp(-wet.distance(q) / .45) * step_(.35, .7, vn(a.x * .8, a.z * .8, 99))); return mix_(c, mul_(c, (.8, .6, .5)), .7 * math.exp(-edge.distance(q) / .35) * (.35 + .65 * vn(a.x * .9, a.z * .9, 101)))
     return fn
 def stones(a, c): return mul_(c, (.8 + .3 * fb(a.x * .9, a.z * .9, 103)) * (1 - .3 * step_(.6, .8, vn(a.x * .55, a.z * .55, 105))))
