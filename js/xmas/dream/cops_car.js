@@ -20,7 +20,7 @@ const TRY = [0, 0.14, -0.14, 0.32, -0.32, 0.6, -0.6];
 // ---- what they're all made of, once
 export class Kit {
   async ready(renderer, pace) {
-    await things.more('police'); if (!things.has('police')) throw new Error('no police car'); await pace();
+    await things.extra('police'); if (!things.has('police')) throw new Error('no police car'); await pace();
     const P = (id, how) => things.parts(id, how), body = P('police'), a = P('police-door'), b = P('police-door-2'); await pace(); this.own = [];
     const keep = (g) => { this.own.push(g); g.userData.keep = true; return g; }, mat = body[0][1], pane = body[1][1];
     this.shut = keep(mergeGeometries([body[0][0], a[0][0], b[0][0]])); await pace(); this.shutGlass = keep(mergeGeometries([body[1][0], a[1][0], b[1][0]])); this.open = body; this.doors = [a, b]; this.far = P('police-far')[0][0]; this.wheel = P('police-wheel', { mid: true })[0][0]; this.mat = mat; this.pane = pane; await pace();
@@ -34,7 +34,7 @@ export class Kit {
     this.glowT = new THREE.CanvasTexture(c); this.glowT.colorSpace = THREE.SRGBColorSpace; this.glow = new THREE.SpriteMaterial({ map: this.glowT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false });
     if (renderer) things.sharpen(renderer, { pace }).catch(() => {});
   }
-  dispose() { for (const g of this.own || []) g.dispose(); for (const m of [this.soot, this.lit, this.glow]) if (m) m.dispose(); if (this.glowT) this.glowT.dispose(); this.own = null; }
+  dispose() { for (const g of this.own || []) g.dispose(); for (const m of [this.soot, this.lit, this.glow]) if (m) m.dispose(); if (this.glowT) this.glowT.dispose(); this.own = null; things.drop('police'); }
 }
 
 // ---- the way there by road: points a few metres apart, on the left of it

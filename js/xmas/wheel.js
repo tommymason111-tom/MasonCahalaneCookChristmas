@@ -81,7 +81,8 @@ export class Wheel {
   reach(h) { const c = this.car; _v.copy(FIST[h.handedness].at).applyMatrix4(h.grip.matrixWorld).applyMatrix4(_inv.copy(c.steerG.matrixWorld).invert()); const a = Math.atan2(_v.y, _v.x) - this.turn; rimAt(this.R, a, _p).applyAxisAngle(_z, this.turn); return _p.distanceTo(_v); }
   hands(p, c) {
     c.steerG.updateWorldMatrix(true, false); for (const h of p.hands) {
-      const A = this.arm(h), b = padOf(h); if (!A) continue; A.root = h.ctrlHand && h.ctrlHand.root; const sq = val(b, 1); if (!b || !h.tracked || sq < (A.hold ? 0.3 : 0.55) || this.D.turbo.holds(h)) { this.drop(A); continue; }
+      const A = this.arm(h), b = padOf(h); if (!A) continue; A.root = h.ctrlHand && h.ctrlHand.root; const sq = val(b, 1); if (this.D.g.dream && this.D.g.dream.busy(h)) { this.drop(A); continue; }      // (the dream: that hand's got a gun in it)
+      if (!b || !h.tracked || sq < (A.hold ? 0.3 : 0.55) || this.D.turbo.holds(h)) { this.drop(A); continue; }
       const d = this.reach(h), a = Math.atan2(_v.y, _v.x);
       if (!A.hold) { if (d > NEAR) continue;      // (squeezed first and then brought to the rim does as well: that's how you'd work round it, hand over hand)
         A.hold = true; A.a = a; A.on = turnTo(a - this.turn); A.w = null; rimAt(this.R, A.on, _p, _t); _t.applyAxisAngle(_z, this.turn); _a.copy(FIST[A.side].a).transformDirection(h.grip.matrixWorld).transformDirection(_inv); A.flip = _a.dot(_t) * (A.side === 'left' ? -1 : 1) < -0.3 ? -1 : 1; h.pulse(0.45, 30); this.again(); continue; }      // (flip: hold of it from the inside, upside down from the usual)
@@ -91,7 +92,7 @@ export class Wheel {
   }
   // a trigger. Whose a pull is gets settled as it begins, and it's theirs till it's let go of: the sat nav's or the switch's if that's what it was pointed at (or a finger's up at it) and the hand's not on the wheel, else the car's
   trigger(h, dt) {
-    const A = this.arm(h), b = padOf(h), N = this.D.nav; if (!A) return; const v = h.tracked ? val(b, 0) : 0; A.pull = 0; if (v < 0.05) { A.own = ''; return; } if (this.D.turbo.by(h) === 'trigger') A.own = 'let'; if (A.own === 'let') return;
+    const A = this.arm(h), b = padOf(h), N = this.D.nav; if (!A) return; const v = h.tracked && !(this.D.g.dream && this.D.g.dream.busy(h)) ? val(b, 0) : 0; A.pull = 0; if (v < 0.05) { A.own = ''; return; } if (this.D.turbo.by(h) === 'trigger') A.own = 'let'; if (A.own === 'let') return;
     const near = !!(N.car && N.arm[A.side] && N.arm[A.side].near); if (!A.own) { A.own = A.hold || this.D.turbo.holds(h) ? 'car' : near || (N.car && N.aim(h)) ? 'nav' : this.point(h) >= 0 ? 'switch' : this.D.turbo.point(h) ? 'turbo' : 'car'; A.did = false; A.t = 0; } A.t += dt;
     if (A.own === 'switch') { if (!A.did && b[0].pressed) { A.did = true; const i = this.point(h); if (i >= 0) this.set(i === 1, h, i); A.own = 'let'; } return; }
     if (A.own === 'turbo') { if (b[0].pressed) { this.D.turbo.next(h); A.own = 'let'; } return; }
