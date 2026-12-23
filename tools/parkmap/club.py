@@ -11,7 +11,7 @@ def place(L, Q):
     old = [b for b in Q['builds'] + Q['whites'] if any(b.buffer(.5).contains(Point(*cs.world(*p))) for p in ((0, 0), (57.3, -28.2), (39.5, -27), (32.5, 18.7)))]; gone = unary_union(old)
     house, back, white = at(cl.HOUSE), at(cl.BACK), at(cl.WHITE); Q['solidclub'] = [back, white]; Q['driveclub'] = [house, white]
     for k in ('builds', 'whites'): Q[k] = [b for b in Q[k] if b not in old]
-    Q['builds'] += [house, white]; pool = L['pool']; ter = at(cl.TERRACE).union(house); mat = at(cl.MATTING).difference(pool); spare = unary_union([gone, L['poolside']]); mine = unary_union([ter, mat, white])
+    Q['builds'] += [house, white]; pool = L['pool']; ter = at(cl.TERRACE).union(house); mat = at(cl.MATTING).difference(pool); spare = unary_union([gone, L['poolside'], KEEP]); mine = unary_union([ter, mat, white])
     for k in L:
         if k != 'pool': L[k] = L[k].difference(mine)
     L['building'] = L['building'].difference(gone).union(white); L['lawn'] = L['lawn'].union(spare.difference(unary_union([L[k] for k in L] + [mine]))); L['terrace'] = ter; L['poolside'] = mat

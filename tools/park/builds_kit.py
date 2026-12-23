@@ -85,8 +85,8 @@ def wall(F, u0, u1, y0, y1, holes, lay='render', tint=RENDER, rows=(), d=0.0):
         if s < u1 - 1e-4: segs.append((s, u1))
         for c0, c1 in segs: F.quad(c0, c1, a, b, d, lay, tint)
 def pane(F, u0, u1, y0, y1, d, kind=0, pts=None, no=None):
-    """window glass. kind 0: a window with something hung in it; 1: curtains drawn back, down to the floor; 2: obscure; 4: bare"""
-    S = F.S; w, h = u1 - u0, y1 - y0; n = S.panes if no is None else no; S.panes += no is None; s = 255 if kind == 4 else kind * 64 + n % 63; tint = (min(1, w / 4), min(1, h / 4), s / 255); pts = pts or [(u0, y0), (u1, y0), (u1, y1), (u0, y1)]; F.S.poly([F.p(u, y, d) for u, y in pts], 'plain', [((u - u0) / w, (y - y0) / h) for u, y in pts], tint, GLASS)
+    """window glass. kind 0: a window with something hung in it; 1: curtains drawn back, down to the floor; 2: obscure; 4: bare; 5: dark, the street in it"""
+    S = F.S; w, h = u1 - u0, y1 - y0; n = S.panes if no is None else no; S.panes += no is None; s = 255 if kind == 4 else 254 if kind == 5 else kind * 64 + n % 63; tint = (min(1, w / 4), min(1, h / 4), s / 255); pts = pts or [(u0, y0), (u1, y0), (u1, y1), (u0, y1)]; F.S.poly([F.p(u, y, d) for u, y in pts], 'plain', [((u - u0) / w, (y - y0) / h) for u, y in pts], tint, GLASS)
 def frame(F, us, ys, d0, d1, fw, tint, bars=.05, part=OWN, foot=None):
     """a frame round the outside (us[0]..us[-1], ys[0]..ys[-1]) with bars at the ones between; foot: how deep its bottom rail is"""
     a, b, y0, y1 = us[0], us[-1], ys[0], ys[-1]; E = lambda *q, **k: F.box(*q, d0, d1, 'upvc', tint, part, **k); ft = foot or fw; E(a, b, y1 - fw, y1, faces='fb'); E(a, b, y0, y0 + ft, faces='ft'); E(a, a + fw, y0 + ft, y1 - fw, faces='fr'); E(b - fw, b, y0 + ft, y1 - fw, faces='fl')

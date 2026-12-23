@@ -18,7 +18,7 @@ _l = os.path.join(ROOT, 'tools', 'park', 'layers.json'); LAY = {}
 for i, l in enumerate(json.load(open(_l)) if os.path.exists(_l) else json.load(open(os.path.join(HERE, 'layers.json')))): LAY[l['n']] = (i, l['m'])
 LNAMES = list(LAY)      # (and any plain colour, as it's asked for: 'c:rrggbb')
 USES = {'sand': 'sand', 'future': 'rough', 'reeds': 'rough', 'road': 'tarmac', 'drive': 'paving', 'cars': 'tarmac', 'lawn': 'lawn', 'poolside': 'c:4d9f4a', 'terrace': 'c:c0957a', 'rough': 'lawn', 'path': 'slabs', 'wallpath': 'slabs', 'gravel': 'gravel', 'slab': 'slabs', 'bed': 'mud', 'base': 'slabs', 'meadow': 'rough', 'track': 'mud'}
-TINT = {'future': 0.9, 'reeds': 0.78, 'rough': 0.93, 'cars': 1.08, 'gravel': 1.12, 'slab': 0.95, 'bed': 0.72, 'base': 0.86, 'meadow': 1.0, 'track': 1.05}
+TINT = {'future': 0.9, 'reeds': 0.78, 'rough': 0.93, 'cars': 1.9, 'gravel': 1.12, 'slab': 0.95, 'bed': 0.72, 'base': 0.86, 'meadow': 1.0, 'track': 1.05}
 rnd = random.Random(7)
 Q = layout(sys.argv[1], sys.argv[2]); OUT = sys.argv[3]; L = Q['L']; F = Q['F']; page = Q['page']; homes = Q['homes']; T0 = __import__('time').time()
 L['sand'] = L['sand'].buffer(-0.4).buffer(0.4)
@@ -652,4 +652,4 @@ if len(sys.argv) > 4:
         if c: x, y = T([(t[1], t[2])])[0]; r = 4 if 'tree' in t[0] else 2; d.ellipse((x - r, y - r, x + r, y + r), fill=c)
     d.line(T(wall.coords), fill=(255, 255, 255), width=2)
     for s in signs: x, y = T([(s[1], s[2])])[0]; d.rectangle((x - 3, y - 3, x + 3, y + 3), fill=(255, 0, 0))
-    im.save(sys.argv[4])
+    im.save(sys.argv[4]); print('check picture: metres at its corner', page.bounds[0] - 20, page.bounds[1] - 20, 'dots a metre', k)

@@ -38,7 +38,7 @@ attribute vec3 color; attribute float lay, part; uniform vec2 uWater;
 varying vec4 vPk; varying vec3 vTint; flat varying vec3 vWhat;
 const float PK_BUMP[${N}] = ${arr(TABLE.map(t => t[2]))}; const float PK_WANDER[${N}] = ${arr(TABLE.map(t => t[3]))};
 float pkHash( float a, float b ) { return fract( sin( a * 12.9898 + b * 78.233 ) * 43758.5453 ); }`;
-// (glass: color = how wide and tall the window is (in fours of metres) and its number in the home: 0..63 a window, 64..127 one to the floor, 128..191 obscure, 192.. the glass in a front door, 255 nothing hung in it at all)
+// (glass: color = how wide and tall the window is (in fours of metres) and its number in the home: 0..63 a window, 64..127 one to the floor, 128..191 obscure, 192.. the glass in a front door, 254 a dark one with the street in it, 255 nothing hung in it at all)
 const VERT_MAIN = `
   int pkP = int( part + 0.5 ), pkL = int( lay + 0.5 ); vTint = color; vec4 pkW = vec4( position, 1.0 );
   #ifdef USE_INSTANCING
@@ -49,10 +49,10 @@ const VERT_MAIN = `
   #endif
   pkW = modelMatrix * pkW; vPk = vec4( uv, pkW.xz ); vWhat = vec3( float( pkL ), float( pkP ), PK_WANDER[ pkL ] + 4.0 * floor( PK_BUMP[ pkL ] * 10.0 + 0.5 ) );
   if ( pkL == ${LAYERS.water ? LAYERS.water.index : 99} ) vPk.xy += uWater;
-  if ( pkP == 8 ) { vTint = color * 4.0; vWhat.y = 0.0; }      // (a colour lighter than its picture: kept in fours)
+  if ( pkP == 8 ) { vTint = color * 4.0; vWhat.y = - 1.0; }      // (a colour lighter than its picture: kept in fours; its picture drawn softer, and dry)
   if ( pkP == 5 ) { float s = floor( color.b * 255.0 + 0.5 ), kind = floor( s / 64.0 ), n = mod( s, 64.0 ), a = pkHash( n, pkI ), b = pkHash( 7.0, pkI );
     float d = kind < 0.5 ? floor( 8.0 * fract( b + step( 0.6, a ) * a ) ) : kind < 1.5 ? 8.0 + step( 0.5, b ) : kind + 8.0;
-    vTint = vec3( color.rg * 4.0, floor( 8.0 * pkHash( n + 3.0, pkI ) ) + 0.25 ); vWhat = vec3( d, s > 254.5 ? 5.75 : 5.0 + step( 0.5, kind ) * 0.25 + step( 1.5, kind ) * 0.25, a ); }`;
+    vTint = vec3( color.rg * 4.0, floor( 8.0 * pkHash( n + 3.0, pkI ) ) + 0.25 ); vWhat = vec3( d, s > 253.5 ? 5.75 : 5.0 + step( 0.5, kind ) * 0.25 + step( 1.5, kind ) * 0.25, s > 253.5 && s < 254.5 ? - 1.0 : a ); }`;
 const FRAG = `
 uniform mediump sampler2DArray tC, tN; varying vec4 vPk; varying vec3 vTint; flat varying vec3 vWhat;
 // the sky over the park as the windows and anything shiny show it: the same colours as the real one, some cloud, and the homes and hedges over the road
@@ -69,11 +69,12 @@ const PICTURE = `
     // (a big stretch of grass or road: it wanders a little lighter and darker, and its picture's pulled about so the repeats don't line up; not block paving, whose courses are straight, nor what's painted on the road)
     if ( w > 0.02 ) { vec2 q = vPk.zw; float a = sin( q.x * 0.21 + sin( q.y * 0.17 ) * 2.1 ) * sin( q.y * 0.26 + sin( q.x * 0.13 ) * 1.7 ), b = sin( q.x * 0.93 + q.y * 0.41 + a * 2.2 ) * sin( q.y * 0.81 - q.x * 0.33 );
       if ( vWhat.x < ${num(LAYERS.paving.index - 0.5)} ) pkUv += vec2( a, b ) * 0.22; c *= 1.0 + ( a * 0.62 + b * 0.38 ) * w * vec3( 0.2, 0.145, 0.13 ); }
-    diffuseColor.rgb = c * texture( tC, vec3( pkUv, vWhat.x ) ).rgb;
+    vec3 pic = texture( tC, vec3( pkUv, vWhat.x ) ).rgb; if ( pkKind < - 0.5 ) pic = mix( textureLod( tC, vec3( pkUv, vWhat.x ), 9.0 ).rgb, pic, 0.6 );
+    diffuseColor.rgb = c * pic;
   } else diffuseColor.rgb = vec3( 1.0 );`;
 const BUMPS = `
   { float fade = pkBump * ( 1.0 - smoothstep( 14.0, 42.0, pkFar ) );
-    if ( ! pkGlass && vWhat.x < ${num(BUMPY - 0.5)} && fade > 0.004 ) { vec2 u = pkUv; pkNm = texture( tN, vec3( u, vWhat.x ) ).xyz; pkGloss = min( 1.0, pkNm.z / 0.45 ) * fade; vec2 b = ( pkNm.xy * 2.0 - 1.0 ) * fade;
+    if ( ! pkGlass && vWhat.x < ${num(BUMPY - 0.5)} && fade > 0.004 ) { vec2 u = pkUv; pkNm = texture( tN, vec3( u, vWhat.x ) ).xyz; pkGloss = pkKind < - 0.5 ? 0.0 : min( 1.0, pkNm.z / 0.45 ) * fade; vec2 b = ( pkNm.xy * 2.0 - 1.0 ) * fade;
       vec3 p1 = cross( pkQ1, normal ), p0 = cross( normal, pkQ0 ), T = p1 * pkS0.x + p0 * pkS1.x, B = p1 * pkS0.y + p0 * pkS1.y; float m = max( dot( T, T ), dot( B, B ) );
       normal = normalize( normal * sqrt( max( 0.05, 1.0 - dot( b, b ) ) ) + ( T * b.x + B * b.y ) * ( m > 0.0 ? inversesqrt( m ) : 0.0 ) ); } }`;
 // a window: whatever hangs in it, just behind the glass; behind that a room, a box looked into from where you are (so it's really behind); and over it all the street
@@ -86,9 +87,10 @@ const SHINE = `
     vec3 room = vec3( 0.0 );
     if ( blind < 0.5 ) { vec3 o = vec3( p.x + ( vWhat.z - 0.5 ) * 0.9, p.y + vTint.y * 0.5 + mix( 1.0, 0.02, full ), 0.0 ), t3 = vec3( ( ( d.x > 0.0 ? 1.8 : - 1.8 ) - o.x ) / d.x, ( ( d.y > 0.0 ? 2.3 : 0.0 ) - o.y ) / d.y, 3.4 / d.z ); vec3 h = o + d * min( t3.x, min( t3.y, t3.z ) );
       float s = 6.8 / ( 6.8 + h.z ), rn = mod( floor( vTint.z ), 4.0 ), x = h.x * s / 3.6; vec2 q = clamp( vec2( ( vTint.z > 3.5 ? - x : x ) + 0.5, ( h.y - 1.15 ) * s / 2.3 + 0.5 ), 0.003, 0.997 ); room = texture( tC, vec3( q.x, ( mod( rn, 2.0 ) + q.y ) * 0.5, ${LAYERS.roomsA ? LAYERS.roomsA.index : 0}.0 + floor( rn * 0.5 ) ) ).rgb; }
+    float dark = step( vWhat.z, - 0.5 ); room = mix( room, vec3( 0.03, 0.028, 0.026 ), dark );
     vec3 lit = outgoingLight; vec3 inside = mix( room * 0.55, dress.rgb * ( lit * 0.62 + 0.12 ), dress.a ) * vec3( 0.9, 0.93, 0.91 );
     vec2 lean = ( fract( pkUv * 1.0 ) - 0.5 ) * 0.035 + ( vec2( fract( vWhat.z * 7.0 ), fract( vWhat.z * 13.0 ) ) - 0.5 ) * 0.03; vec3 n = normalize( normal + T * lean.x + B * lean.y );
-    vec3 r = reflect( pkV, n ); r = normalize( ( vec4( r, 0.0 ) * viewMatrix ).xyz ); float f = 0.13 + 0.87 * pow( 1.0 - saturate( - dot( pkV, normal ) ), 5.0 );
+    vec3 r = reflect( pkV, n ); r = normalize( ( vec4( r, 0.0 ) * viewMatrix ).xyz ); float f = 0.13 + 0.17 * dark + ( 0.87 - 0.17 * dark ) * pow( 1.0 - saturate( - dot( pkV, normal ) ), 5.0 );
     outgoingLight = mix( inside, pkStreet( r ), f );
   } else if ( pkKind > 6.5 ) outgoingLight = diffuseColor.rgb;
   else if ( pkKind > 5.8 ) { vec3 r = reflect( pkV, normal ); r = normalize( ( vec4( r, 0.0 ) * viewMatrix ).xyz ); vec3 l = outgoingLight / max( diffuseColor.rgb, vec3( 0.004 ) ); outgoingLight = outgoingLight * 0.25 + diffuseColor.rgb * mix( vec3( 0.2, 0.2, 0.19 ), pkSky( r ), smoothstep( - 0.25, 0.2, r.y ) ) * min( vec3( 1.0 ), 0.35 + l * 0.5 ); }
@@ -103,7 +105,7 @@ export function material() {
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VERT).replace('#include <fog_vertex>', '#include <fog_vertex>\n' + VERT_MAIN);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + FRAG).replace('#include <map_fragment>', PICTURE).replace('#include <normal_fragment_maps>', BUMPS)
       .replace('#include <lights_fragment_begin>', LIGHTS).replace('#include <envmap_fragment>', SHINE); };
-  m.customProgramCacheKey = () => 'park-3'; return m;
+  m.customProgramCacheKey = () => 'park-5'; return m;
 }
 // the glass round a deck: nearly clear, a touch green at its edges, the sky in it at a slant (a shape with position, normal; one drawing for each design, only near you)
 export function glass() {
