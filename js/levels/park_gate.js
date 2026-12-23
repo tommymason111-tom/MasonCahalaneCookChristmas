@@ -226,9 +226,10 @@ export class Gate {
     if (!this.leaves && d < MAKE) { if (!this.job) this.job = this.make(); const t = performance.now(); while (!this.job.next().done) if (performance.now() - t > 1.5) break; }
     if (d < 160 || this.open > 0) {
       const v = this.px === null ? 0 : Math.hypot(x - this.px, z - this.pz) / dt; this.speed += ((v < 60 ? v : 0) - this.speed) * Math.min(1, dt * 6);      // (faster than that you've been put here, not come here)
-      let on = this.off(x, z, this.P.h) < NIGH + Math.min(40, Math.max(0, this.speed - 3) * 3); if (!on && movers) for (const m of movers) if (this.off(m.x, m.z, this.P.h) < NIGH + 6) { on = true; break; }
+      let on = this.off(x, z, this.P.h) < NIGH + Math.min(130, Math.max(0, this.speed - 3) * 3.2); if (!on && movers) for (const m of movers) if (this.off(m.x, m.z, this.P.h) < NIGH + 6) { on = true; break; }
       this.hold = on ? 2.2 : this.hold - dt; const to = this.hold > 0 ? 1 : 0, q = to - this.open;
-      if (q || this.v) { const top = to ? 0.5 : 0.24, soft = to ? 0.75 : 0.22; if (Math.abs(q) > 0.98 && !this.v && d < 45) sfx('barrier', this.at, 0.5);
+      if (q || this.v) { const hurry = Math.max(1, Math.min(2.2, this.speed / 14)), top = to ? 0.5 * hurry : 0.24, soft = to ? 0.75 * hurry : 0.22;      // (hurry: a car in turbo)
+        if (Math.abs(q) > 0.98 && !this.v && d < 45) sfx('barrier', this.at, 0.5);
         const want = Math.sign(q) * Math.min(top, Math.sqrt(2 * soft * Math.abs(q))), most = soft * 1.6 * dt; this.v += Math.max(-most, Math.min(most, want - this.v)); const o = this.open + this.v * dt; if (Math.abs(to - o) < 0.002 || (to ? o >= 1 : o <= 0)) { this.open = to; this.v = 0; if (d < 45) sfx('clack', this.at, 0.35); } else this.open = Math.max(0, Math.min(1, o)); this.slide(); } }
     this.px = x; this.pz = z; this.look(d);
   }

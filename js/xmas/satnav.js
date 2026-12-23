@@ -18,7 +18,7 @@ const SCREENS = {
   ecosport: { at: [0.012, 1.083, 0.468], tilt: 12, yaw: 13, w: 0.15, h: 0.0938, off: 0.0006, px: [640, 400], unit: true },      // (its own screen's the size of a phone, up in a peak: Karen's stuck a proper sat nav in front of it)
   juke: { at: [0.0004, 1.0599, 0.511], tilt: 12, yaw: 5, w: 0.188, h: 0.1175, off: 0.0016, px: [640, 400] },
 };
-const PLACES = [{ name: "Nan's house", icon: 'home', emoji: '🏠', x: 0, z: 9.4, at: [0, 0] }, { name: 'Clubhouse', icon: 'club', emoji: '🍹', x: -250, z: 87, at: [-268, 72] }];
+const PLACES = [{ name: "Nan's house", icon: 'home', emoji: '🏠', x: 0, z: 9.4, at: [0, 0] }, { name: 'Clubhouse', icon: 'club', emoji: '🍹', x: -245, z: 46, at: [-268, 72] }];
 const FINGER = { thumb: 0.8, index: 0, middle: 0.92, ring: 0.96, pinky: 0.96 };
 const GROUND = { sand: '#f0e3b0', water: '#a5d3ea', cars: '#cfd3da', building: '#d9a98a' };
 const RATE = 0.22, PACE = 7.5, THERE = 9, LEFT = 32;      // seconds between redraws; metres a second it reckons on; how near is "arrived", and how far off before it sets off again
@@ -124,7 +124,7 @@ export class SatNav {
     // what it says
     const T = this.here ? null : R.turns.find(q => q.at > this.s - 2), left = Math.max(0, this.route.len - this.s), next = T ? R.turns[R.turns.indexOf(T) + 1] : null, d = T ? T.at - this.s : left, wrong = !this.here && (this.off < 7 || this.s < 1) && this.along < -0.6; N.turn = T; const n = M.nearest(c.x, c.z, Math.sin(c.ry), Math.cos(c.ry));
     N.icon = this.here ? 'flag' : wrong ? 'round' : T ? T.kind : 'on'; N.dist = this.here || wrong ? '' : far(d); N.does = this.here ? (this.been && this.driven ? "You've arrived" : 'You\'re here') : wrong ? 'Turn round' : T ? WORDS[T.kind] : left < 60 ? 'Nearly there' : 'Carry on'; N.road = this.here ? P.name : wrong ? 'when you can' : T ? (T.name >= 0 ? 'onto ' + M.names[T.name] : next && next.at - T.at < 14 && next.name >= 0 ? 'for ' + M.names[next.name] : 'at the junction') : (left < 60 ? '' : 'to ') + (P.name === 'Clubhouse' ? 'the clubhouse' : P.name);
-    N.then = !wrong && next && next.at - T.at < 35 ? next.kind : ''; N.left = this.here ? '' : left < 975 ? Math.max(10, Math.round(left / 10) * 10) + ' m' : (left / 1000).toFixed(1) + ' km'; N.time = this.here ? '' : Math.max(1, Math.round(left / PACE / 60 + 0.2)) + ' min'; N.on = n && n.d < n.e.hw + 3 && n.e.name >= 0 ? M.names[n.e.name] : '';
+    N.then = !wrong && next && next.at - T.at < 35 ? next.kind : ''; N.left = this.here ? '' : left < 975 ? Math.max(10, Math.round(left / 10) * 10) + ' m' : (left / 1000).toFixed(1) + ' km'; N.time = this.here ? '' : Math.max(1, Math.round(left / (PACE * this.D.turbo.n) / 60 + 0.2)) + ' min'; N.on = n && n.d < n.e.hw + 3 && n.e.name >= 0 ? M.names[n.e.name] : '';
     // (off across the grass: which way the nearest road is, not what to do on it)
     const G = this.D.g.room.park, lost = this.lost = !this.here && !!n && n.d > n.e.hw + 5 && !!G && G.grassy(c.x, c.z); if (lost) { M.point(n.e, n.s, _v); const dx = _v.x - c.x, dz = _v.z - c.z, on = dx * Math.sin(c.ry) + dz * Math.cos(c.ry), r = dz * Math.sin(c.ry) - dx * Math.cos(c.ry), b = Math.abs(Math.atan2(r, on)) / DEG; N.icon = b < 32 ? 'on' : b > 140 ? 'round' : r > 0 ? 'right' : 'left'; { const g = n.d - n.e.hw; N.dist = g < 8 ? '' : far(g); } N.does = 'Back to the road'; N.road = n.e.name >= 0 ? 'to ' + M.names[n.e.name] : ''; N.then = ''; }
     if (T && !T.rung && !wrong && !lost && d < Math.max(28, v * 3.6)) { T.rung = true; this.chime([[880, 0], [1175, 0.13]], 0.34); }      // (a soft ding before a turn)

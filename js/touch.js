@@ -143,6 +143,7 @@ export function setupTouch(cb) {
   window.addEventListener('keydown', (e) => {
     if (!root.classList.contains('on')) return;
     if (e.code === 'KeyE') cb.onEat();
+    else if (e.code === 'KeyT' && cb.onTurbo && !e.repeat) cb.onTurbo();
     else if (e.code === 'KeyC' && sit.classList.contains('show')) cb.onSit && cb.onSit();
     else if (e.code === 'KeyQ' && document.body.classList.contains('ui-fling')) cb.onGrab && cb.onGrab();
     else if (e.code === 'Space' && document.body.classList.contains('ui-fling')) { e.preventDefault(); cb.onJump && cb.onJump(); }
