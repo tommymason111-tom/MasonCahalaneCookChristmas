@@ -106,7 +106,7 @@ export class Driving {
       const a = hw * ac + hl * as + ex - Math.abs(dx); if (a <= 0) return 0; const q = hw * as + hl * ac + ez - Math.abs(dz); if (q <= 0) return 0; const u = hw + ex * ac + ez * as - Math.abs(dx * c - dz * s); if (u <= 0) return 0; const v = hl + ex * as + ez * ac - Math.abs(dx * s + dz * c); if (v <= 0) return 0; return Math.min(a, q, u, v); };
     for (const b of boxes) { const d = test(b); if (d > worst) worst = d; }
     for (const o of this.cars) if (o !== car && Math.hypot(o.x - x, o.z - z) < 5) { const d = this.touch(x, z, s, c, hw, hl, o); if (d > worst) worst = d; }
-    return worst;
+    return car.slack ? Math.max(0, worst - car.slack) : worst;      // (slack: stood that tight up against something when it was taken, and let ease out of it: (the dream))
   }
   // two cars, each turned its own way: how far into each other (0: clear)
   touch(x, z, s, c, hw, hl, o) {
@@ -127,7 +127,7 @@ export class Driving {
   getIn(car) {
     if (this.now || this.dead || this.busy) return; const why = this.o.allowed ? this.o.allowed() : true; if (why !== true) { this.say(why); return; }
     const p = this.g.player, xr = this.g.renderer.xr.isPresenting; this.busy = true; if (p.seated) p.standUp(); this.o.empty && this.o.empty();
-    this.fade(() => { this.busy = false; if (this.dead) return; this.now = car; car.v = 0; car.near(0); car.sign.visible = false; this.take(car);
+    this.fade(() => { this.busy = false; if (this.dead || !this.cars.includes(car)) return; this.now = car; car.v = 0; car.near(0); car.sign.visible = false; this.take(car);
       p.seatAnim = null; p.seat = { car: true, x: car.x, z: car.z, yaw: car.ry, h: 0.66 }; p.drive = this; this.was = { y: p.rig.position.y - (p.floorY || 0), yaw: p.rig.rotation.y };
       p.rig.updateMatrixWorld(true); this.place(xr, true); this.nav.into(car); this.turbo.into(car); this.snd.start(); this.door(); this.o.onChange && this.o.onChange(true);
       if (xr) this.wheel.into(car); else if (!this.told) { this.told = true; this.say('Forward to go, back to stop, sideways to steer'); } else this.say('🚗 ' + car.C.own); });

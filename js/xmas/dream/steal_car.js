@@ -19,7 +19,7 @@ async function get(n) {
   CARS[id] = { who: 'Somebody', own: "SOMEBODY'S CAR", like: I.base, L: I.L, W: I.W, H: I.H, front: I.front, rear: I.rear, track: I.track - (w.min.x + w.max.x) / 2, r: I.r, eye: I.eye, steer: I.steer, tilt: I.tilt, bonnet: I.bonnet, dash: B.dash && { ...B.dash, at: on(B.dash.at, 'dash') }, hands: B.hands && { ...B.hands, mph: on(B.hands.mph, 'mph'), rpm: on(B.hands.rpm, 'rpm') },
     screen: { ...SCREENS[I.base], at: on(SCREENS[I.base].at, 'screen') }, turbo: on(AT[I.base], 'turbo'), switch: on(SWITCH[I.base], 'switch') };
   shapeOf(id, I.top); all.body[1] = all.door[1] = all.wheel[1] = things.painted(all.body[1]); for (const k of ['in', 'steer', 'wheel']) things.put(id + '-' + k, ...all[k]);
-  const col = all.glass[0].attributes.color, was = Float32Array.from(col.array); return { n, id, I, all, fade(k) { for (let i = 3; i < was.length; i += 4) col.array[i] = was[i] + (0.985 - was[i]) * k; col.needsUpdate = true; } };      // (fade: 1, its windows are as black as the parked one's; 0, you can see in)
+  return { n, id, I, all };
 }
 export async function letGo() { const L = [...SHAPES.values()]; SHAPES.clear(); for (const p of L) try { const M = await p; delete CARS[M.id]; for (const k of ['in', 'steer', 'wheel']) things.take(M.id + '-' + k); for (const [g] of Object.values(M.all)) g.dispose(); } catch (e) {} }
 
@@ -28,8 +28,10 @@ export class Stolen extends Car {
   constructor(M, T, g) {
     super(M.id, { x: T.x, z: T.z, ry: T.ry, blocks: [] }, g.scene, true); this.stolen = true; this.M = M; this.T = T; this.g = g; this.locked = true; this.broken = false; this.cracks = 0; this.give = 0; this.a = this.av = 0; this.to = null; this.strain = 0; this.lidA = 0; this.lidTo = 0; this.dim = 1; const { I, all } = M, G = this.body;
     const paint = (k) => { const m = new THREE.InstancedMesh(all[k][0], all[k][1], 1); m.setMatrixAt(0, _m.identity()); m.setColorAt(0, _c.fromArray(T.col)); m.receiveShadow = true; m.name = 'stolen car: ' + k; m.computeBoundingSphere(); return m; }, plain = (k, glass) => { const m = new THREE.Mesh(...all[k]); if (glass) m.renderOrder = 3; else m.receiveShadow = true; m.name = 'stolen car: ' + k; return m; };
-    this.out = paint('body'); G.add(this.out); this.glass = plain('glass', true); G.add(this.glass); M.fade(1); for (let i = 0; i < 4; i++) this.wheels.setColorAt(i, _c.fromArray(T.col)); this.wheels.receiveShadow = true;
+    this.out = paint('body'); G.add(this.out); this.glass = plain('glass', true); G.add(this.glass);
+    for (let i = 0; i < 4; i++) this.wheels.setColorAt(i, _c.fromArray(T.col)); this.wheels.receiveShadow = true;
     const D = this.door = new THREE.Group(); D.position.set(...I.hinge); this.skin = paint('door'); this.card = plain('card'); this.win = plain('win', true); D.add(this.skin, this.card, this.win); G.add(D);
+    this.panes = [this.glass, this.win].map(o => { const s = o.geometry, g = o.geometry = new THREE.BufferGeometry(); for (const k in s.attributes) g.setAttribute(k, k === 'color' ? s.attributes[k].clone() : s.attributes[k]); g.setIndex(s.index); g.boundingBox = s.boundingBox; g.boundingSphere = s.boundingSphere; return [g, s.attributes.color.array]; }); this.fade(1);      // (how clear its windows are is its own)
     const L = this.lid = new THREE.Group(); L.position.set(...I.lid); L.add(plain('lid')); G.add(L); this.box = new THREE.Group(); this.box.position.set(...I.box); G.add(this.box); if (T.horns) this.horns();
     this.group.traverse(o => { o.castShadow = false; }); this.stand(); this.near(0);
   }
@@ -73,7 +75,9 @@ export class Stolen extends Car {
     this.strain *= Math.exp(-9 * dt); if (this.strain < 2e-4) this.strain = 0; const r = this.a + this.strain; if (r !== this.seen) { this.seen = r; this.door.rotation.y = r; } void was; return hit; }
   // the glove box
   glove(dt) { const d = this.lidTo - this.lidA; if (!d) return; this.lidA = Math.abs(d) < 0.004 ? this.lidTo : this.lidA + d * Math.min(1, dt * 9); this.lid.rotation.x = -this.lidA; }
-  clearing(dt) { if (this.dim <= 0) return; this.dim = Math.max(0, this.dim - dt * 1.1); this.M.fade(this.dim * this.dim); }
+  // its windows: as black as the parked one's to begin with (1), and in a moment you can see in (0)
+  fade(k) { for (const [g, w] of this.panes) { const c = g.attributes.color, a = c.array; for (let i = 3; i < w.length; i += 4) a[i] = w[i] + (0.985 - w[i]) * k; c.needsUpdate = true; } }
+  clearing(dt) { if (this.dim <= 0) return; this.dim = Math.max(0, this.dim - dt * 1.1); this.fade(this.dim * this.dim); }
 
   // ---------------------------------------------------------------- its indicators, all four going
   flash(on) { if (!this.lights) { if (!on) return; const P = [], U = [], X = []; for (const [x, y, z, a, b, c] of this.M.I.lamps) { const f = _v.set(a, b, c).normalize().clone(), r = new THREE.Vector3(0, 1, 0).cross(f).normalize(), u = f.clone().cross(r), k = P.length / 3, s = z > 0 ? 0.24 : 0.21; for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { P.push(x + r.x * i * s + u.x * j * s, y + r.y * i * s + u.y * j * s, z + r.z * i * s + u.z * j * s); U.push((i + 1) / 2, (j + 1) / 2); } X.push(k, k + 1, k + 2, k, k + 2, k + 3); }
@@ -81,7 +85,7 @@ export class Stolen extends Car {
     this.lights.visible = on; }
 
   dispose(nav) {
-    if (this.unit) { if (nav) { const i = nav.units.indexOf(this.unit); if (i >= 0) nav.units.splice(i, 1); } this.unit.traverse(q => { if (q.isMesh) { q.geometry.dispose(); q.material.dispose(); } }); } super.dispose(); this.out.dispose(); this.skin.dispose(); if (this.crack) { this.crack.geometry.dispose(); this.crack.material.map.dispose(); this.crack.material.dispose(); } if (this.teeth) this.teeth.geometry.dispose(); if (this.lights) this.lights.geometry.dispose(); }
+    if (this.unit) { if (nav) { const i = nav.units.indexOf(this.unit); if (i >= 0) nav.units.splice(i, 1); } this.unit.traverse(q => { if (q.isMesh) { q.geometry.dispose(); q.material.dispose(); } }); } super.dispose(); this.out.dispose(); this.skin.dispose(); for (const [g] of this.panes) g.dispose(); if (this.mine) for (const o of this.mine) o.geometry.dispose(); if (this.crack) { this.crack.geometry.dispose(); this.crack.material.map.dispose(); this.crack.material.dispose(); } if (this.teeth) this.teeth.geometry.dispose(); if (this.lights) this.lights.geometry.dispose(); }
 }
 const inside = (O, x, y) => { let on = false; for (let i = 0, j = O.length - 1; i < O.length; j = i++) { const [a, b] = O[i], [c, d] = O[j]; if ((b > y) !== (d > y) && x < (c - a) * (y - b) / (d - b) + a) on = !on; } return on; };
 // a soft round light, for the indicators and the hints
@@ -96,4 +100,5 @@ function web(g, W, H, x, y, more) {
   for (let r = 13; r < (more ? far : far * 0.55); r *= 1.33) for (let i = 0; i < n; i++) if (Math.random() < (more ? 0.9 : 0.72)) line([at(rays[i], r * rnd(0.9, 1.1)), at(rays[(i + 1) % n], r * rnd(0.9, 1.1))], 1.2, 0.8);
   const R = more ? 150 : 74; for (let i = 0; i < (more ? 900 : 420); i++) { const a = Math.random() * 6.283, d = R * Math.random() ** 0.8, u = x + Math.cos(a) * d, v = y + Math.sin(a) * d, b = Math.random() * 6.283, l = rnd(3, 11); line([[u, v], [u + Math.cos(b) * l, v + Math.sin(b) * l]], 0.9, 0.6 * (1 - d / R) + 0.1); }
   const f = g.createRadialGradient(x, y, 0, x, y, R * 0.8); f.addColorStop(0, 'rgba(240,252,250,0.55)'); f.addColorStop(1, 'rgba(240,252,250,0)'); g.fillStyle = f; g.fillRect(0, 0, W, H); if (more) { g.fillStyle = 'rgba(225,240,238,0.12)'; g.fillRect(0, 0, W, H); } }
-export { glowT };
+// (what's drawn with something new, for steal.js to have built off to the side before it's wanted)
+export const extras = () => [amber(), new THREE.MeshBasicMaterial({ map: amber().map, transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })];
