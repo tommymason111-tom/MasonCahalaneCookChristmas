@@ -537,7 +537,7 @@ export async function buildSandyBay(scene, sel = {}) {
   // the back garden: grass again (a big clear lawn), the washing line off to the right, TWO GARDEN SHEDS in the back
   // left-hand corner by the drive, facing in toward the garden; hedges round it, the long back hedge with a little gate
   // at the side path (no home behind Nan: just the hedge, then the green)
-  const hedge = (x0, z0, x1, z1, h = 1.1, key = 'hedge') => { T(key, x0, z0, x1, z1, h, h / 2, 1); k.blockers.push({ x0, x1, z0, z1, y1: h }); hedgeShell(k, x0, z0, x1, z1, h, key === 'laurel' ? { cols: [0x3e7a2a, 0x4a8a30, 0x56963a, 0x346c24, 0x60a040], r: 0.15 } : {}); };      // (HIGH / ULTRA: a leafy outline: outdoor.js)
+  const hedge = (x0, z0, x1, z1, h = 1.1, key = 'hedge') => { T(key, x0, z0, x1, z1, h, h / 2, 1); k.blockers.push({ x0, x1, z0, z1, y1: h }); hedgeShell(k, x0, z0, x1, z1, h, key === 'laurel' ? { cols: [0x3e7a2a, 0x4a8a30, 0x56963a, 0x346c24, 0x60a040], leaf: 0.1 } : {}); };      // (HIGH / ULTRA: a leafy outline: outdoor.js)
   hedge(PLOT.x0 + 0.4, L.HEDGE.z0, PLOT.gate0, L.HEDGE.z1, 1.6, 'laurel'); hedge(PLOT.gate1, L.HEDGE.z0, FLING ? XLAWN.x1 + 0.5 : PLOT.x1, L.HEDGE.z1, 1.6, 'laurel');     // (tall glossy laurel along her garden)
   hedge(PLOT.x0, L.HEDGE.z0, PLOT.x0 + 0.4, L.ROAD.z0 - 0.6, 0.95); hedge(PLOT.x1 - 0.35, FLING ? SIDECUT : L.HEDGE.z1, PLOT.x1, -3.3, 1.9, 'laurel');     // down each side of her garden
   if (FLING) { T('turf', PLOT.x1 - 0.35, L.HEDGE.z1, XLAWN.x1, SIDECUT, 0.008, 0.004, 2);                              // the lawn on past the side hedge, behind next door

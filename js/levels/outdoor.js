@@ -110,19 +110,32 @@ export function leafBush(k, x, y, z, r, { cols = GREENS, sy = 1, n = 0, base = n
       k.parts.push(part(g, shade(cols[Math.floor(rnd() * cols.length)], lit), [x + Math.cos(a) * s2 * rr, y + u * rr * sy, z + Math.sin(a) * s2 * rr])); }
   });
 }
-// A HEDGE'S LEAFY SKIN (HIGH / ULTRA): over a clipped hedge drawn as a textured box, a scatter of leaf clumps breaking up
-// its top edge and its faces, so it has a real, uneven outline against the sky; they stir in the wind with it
-export function hedgeShell(k, x0, z0, x1, z1, h, { cols = [0x3a6a2a, 0x467a30, 0x52863a, 0x30602a, 0x5a8e40], step = 0.32, r = 0.13, seedK = 1 } = {}) {
-  if (!LEAFY_HI) return;
+// A SPRIG: n pointed leaves, l long, fanning out from one spot the way it's facing (o), each folded down its middle and lit
+// from outside, so it's a tuft of real leaves
+const _o = new THREE.Vector3(), _d = new THREE.Vector3(), _w = new THREE.Vector3(), _f = new THREE.Vector3();
+function sprig(k, x, y, z, o, n, l, cols, lit) {
+  const P = new Float32Array(n * 36), N = new Float32Array(n * 36), shades = []; _o.set(...o).normalize(); let v = 0;
+  const put = (a, b, c, m) => { for (const q of [a, b, c]) { P[v] = q[0]; P[v + 1] = q[1]; P[v + 2] = q[2]; N[v] = m[0]; N[v + 1] = m[1]; N[v + 2] = m[2]; v += 3; } };
+  for (let i = 0; i < n; i++) { const L = l * (0.75 + rnd() * 0.5), W = L * (0.2 + rnd() * 0.06); _d.set(rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1).normalize().multiplyScalar(0.95).add(_o).normalize(); _w.set(rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1).cross(_d).normalize(); _f.crossVectors(_d, _w); if (_f.dot(_o) + _f.y * 0.6 < 0) _f.negate();
+    const at = (a, b, c) => [_d.x * a + _w.x * b + _f.x * c, _d.y * a + _w.y * b + _f.y * c, _d.z * a + _w.z * b + _f.z * c], A = at(0, 0, 0), T = at(L, 0, -L * 0.16), E = at(L * 0.45, W, L * 0.05), F = at(L * 0.45, -W, L * 0.05), nm = (g) => { const q = at(0, g, 1), m = Math.hypot(q[0] + _o.x * 0.5, q[1] + _o.y * 0.5 + 0.2, q[2] + _o.z * 0.5) || 1; return [(q[0] + _o.x * 0.5) / m, (q[1] + _o.y * 0.5 + 0.2) / m, (q[2] + _o.z * 0.5) / m]; }, n1 = nm(-0.35), n2 = nm(0.35);
+    put(A, E, T, n1); put(A, T, F, n2); put(A, T, E, n1); put(A, F, T, n2); shades.push(new THREE.Color(cols[Math.floor(rnd() * cols.length)]).multiplyScalar(lit * (0.78 + rnd() * 0.42))); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); const q = part(g, 0xffffff, [x, y, z]), C = q.attributes.color.array;
+  for (let i = 0; i < n; i++) for (let a = 0; a < 12; a++) { const b = (i * 12 + a) * 3; C[b] = shades[i].r; C[b + 1] = shades[i].g; C[b + 2] = shades[i].b; }
+  k.parts.push(q);
+}
+// A HEDGE'S LEAFY SKIN: over a clipped hedge drawn as a textured box, sprigs of leaves breaking up its top
+// edge and its faces, so it has a real, uneven, leafy outline against the sky; they stir in the wind with it.
+// (MEDIUM, the headset: its top edges only, a leaf or two fewer to a sprig)
+export function hedgeShell(k, x0, z0, x1, z1, h, { cols = [0x3a6a2a, 0x467a30, 0x52863a, 0x30602a, 0x5a8e40], step = LEAFY_HI ? 0.14 : 0.2, leaf = 0.075, seedK = 1 } = {}) {
+  if (!LEAFY_HI && quality.buildTier !== 'medium') return;
   seed = (Math.abs(Math.round(x0 * 131 + z0 * 71 + seedK * 7)) % 2147483646) + 1;
   const along = x1 - x0 >= z1 - z0, L = along ? x1 - x0 : z1 - z0, a0 = along ? x0 : z0, w0 = along ? z0 : x0, w1 = along ? z1 : x1;
-  const P = (a, y, w, rr, lit) => { const g = new THREE.IcosahedronGeometry(rr, 0); g.scale(1 + rnd() * 0.4, 0.7 + rnd() * 0.3, 1 + rnd() * 0.4); g.rotateY(rnd() * 6); g.rotateX((rnd() - 0.5) * 0.8);
-    k.parts.push(part(g, shade(cols[Math.floor(rnd() * cols.length)], lit * (0.85 + rnd() * 0.3)), along ? [a, y, w] : [w, y, a])); };
+  const P = (a, y, w, side, up, n, lit) => sprig(k, along ? a : w, y, along ? w : a, along ? [0, up, side] : [side, up, 0], n, leaf, cols, lit);
   windy({ sway: 0.018, flutter: 0.006, base: 0, h }, () => {
-    for (let a = a0 + step * 0.4; a < a0 + L - step * 0.2; a += step * (0.7 + rnd() * 0.5)) {
-      for (const w of [w0, w1]) P(a, h - 0.04 - rnd() * 0.06, w + (w === w0 ? 0.01 : -0.01), r * (0.8 + rnd() * 0.6), 1.12);      // (the top edges, sunlit)
-      if (rnd() < 0.7) P(a + (rnd() - 0.5) * step, h + 0.02, w0 + (w1 - w0) * (0.2 + rnd() * 0.6), r * (0.7 + rnd() * 0.5), 1.18);      // (tufts on top)
-      for (let y = 0.25 + rnd() * 0.2; y < h - 0.2; y += step * (1.1 + rnd() * 0.8)) for (const w of [w0, w1]) if (rnd() < 0.22) P(a + (rnd() - 0.5) * step * 0.8, y, w + (w === w0 ? -0.02 : 0.02), r * (0.6 + rnd() * 0.5), 0.92); }
+    for (let a = a0 + step * 0.4; a < a0 + L - step * 0.2; a += step * (0.75 + rnd() * 0.5)) {
+      for (const w of [w0, w1]) P(a, h - 0.02 - rnd() * 0.03, w, w === w0 ? -0.7 : 0.7, 0.9, LEAFY_HI ? 6 : 5, 0.9); if (!LEAFY_HI) continue;      // (the top edges, sunlit)
+      P(a + (rnd() - 0.5) * step, h - 0.01, w0 + (w1 - w0) * (0.15 + rnd() * 0.7), 0, 1, 4, 0.98);      // (and on top)
+      const w = rnd() < 0.5 ? w0 : w1; if (rnd() < 0.8) P(a, 0.2 + rnd() * (h - 0.4), w, w === w0 ? -1 : 1, 0.25, 4, 0.8); }      // (here and there down its faces)
   });
 }
 // GRASS (HIGH / ULTRA): little tufts of blades on the real grass round the house (not the artificial lawn), in one
