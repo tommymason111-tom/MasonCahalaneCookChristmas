@@ -85,11 +85,11 @@ export class Driving {
   tap(ray, reach) { if (this.now) return false; let best = null, bd = reach; for (const c of this.cars) { const d = c.rayHit(ray); if (d < bd) { bd = d; best = c; } } if (!best) return false; this.getIn(best); return true; }
 
   // what's in the way of a car: everything solid near a road that isn't one of ours (worked out once: nothing else out there moves)
-  solid() { if (this.walls) return this.walls; const near = (b) => this.roads.some(r => b.x1 > r.x0 - 1 && b.x0 < r.x1 + 1 && b.z1 > r.z0 - 1 && b.z0 < r.z1 + 1), mine = new Set(this.cars.flatMap(c => c.blocks || [])); return this.walls = (this.g.room.blockers || []).filter(b => !b.door && !b.pocket && !mine.has(b) && (b.y1 ?? 1) > 0.25 && b.x0 > -9000 && near(b)); }
+  solid() { if (this.walls) return this.walls; const near = (b) => this.roads.some(r => b.x1 > r.x0 - 1 && b.x0 < r.x1 + 1 && b.z1 > r.z0 - 1 && b.z0 < r.z1 + 1), mine = new Set(this.cars.flatMap(c => c.blocks || [])), P = this.g.room.park; return this.walls = (this.g.room.blockers || []).filter(b => !b.door && !b.pocket && !b.park && !mine.has(b) && (b.y1 ?? 1) > 0.25 && b.x0 > -9000 && (near(b) || (P && P.road((b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2) > -1 - Math.max(b.x1 - b.x0, b.z1 - b.z0) / 2))); }      // (the park's own homes, cars and posts are in its own map of where a car can go)
   // how far a car stood at (x, z) turned ry would be into something: 0 is clear
   into(car, x, z, ry) {
-    const C = car.C, s = Math.sin(ry), c = Math.cos(ry), hw = C.W / 2 + 0.03, hl = C.L / 2 + 0.03; let worst = 0;
-    for (const [lx, lz] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [-1, 0], [1, 0], [0, 1], [0, -1]]) { const px = x + lx * hw * c + lz * hl * s, pz = z - lx * hw * s + lz * hl * c; let out = Infinity; for (const r of this.roads) { const d = Math.max(r.x0 - px, px - r.x1, r.z0 - pz, pz - r.z1); if (d < out) out = d; if (out <= 0) break; } if (out > worst) worst = out; }
+    const C = car.C, s = Math.sin(ry), c = Math.cos(ry), hw = C.W / 2 + 0.03, hl = C.L / 2 + 0.03, P = this.g.room.park; let worst = 0;
+    for (const [lx, lz] of [[-1, -1], [1, -1], [-1, 1], [1, 1], [-1, 0], [1, 0], [0, 1], [0, -1]]) { const px = x + lx * hw * c + lz * hl * s, pz = z - lx * hw * s + lz * hl * c; let out = P ? -P.road(px, pz) : Infinity; if (out > 0) for (const r of this.roads) { const d = Math.max(r.x0 - px, px - r.x1, r.z0 - pz, pz - r.z1); if (d < out) out = d; if (out <= 0) break; } if (out > worst) worst = out; }
     const boxes = this.solid(), test = (b) => { const bx = (b.x0 + b.x1) / 2, bz = (b.z0 + b.z1) / 2, ex = (b.x1 - b.x0) / 2, ez = (b.z1 - b.z0) / 2, dx = bx - x, dz = bz - z, ac = Math.abs(c), as = Math.abs(s);
       const a = hw * ac + hl * as + ex - Math.abs(dx); if (a <= 0) return 0; const q = hw * as + hl * ac + ez - Math.abs(dz); if (q <= 0) return 0; const u = hw + ex * ac + ez * as - Math.abs(dx * c - dz * s); if (u <= 0) return 0; const v = hl + ex * as + ez * ac - Math.abs(dx * s + dz * c); if (v <= 0) return 0; return Math.min(a, q, u, v); };
     for (const b of boxes) { const d = test(b); if (d > worst) worst = d; }
@@ -120,7 +120,7 @@ export class Driving {
   }
   getOut() {
     const car = this.now; if (!car || this.busy) return; if (Math.abs(car.v) > 0.6) { this.brake = true; return; }      // (it stops first)
-    this.brake = false; this.busy = true; const p = this.g.player, B = this.g.room.bounds;
+    this.brake = false; this.busy = true; const p = this.g.player, B = this.g.room.outer || this.g.room.bounds;
     this.fade(() => { this.busy = false; if (this.now !== car) return; let far = false;
       let at = this.beside(car); if (!at) { far = true; car.x = car.home.x; car.z = car.home.z; car.ry = car.home.ry; car.st = 0; car.set(); at = this.beside(car) || { x: clamp(car.x, B.x0 + 0.5, B.x1 - 0.5), z: clamp(car.z, B.z0 + 0.5, B.z1 - 0.5) }; }      // (too far from home to walk back: the car's put back where it lives, and you with it)
       car.v = 0; this.now = null; p.drive = null; p.seat = null; p.seatAnim = null; p.sitY = 0; const yaw = car.ry + Math.PI, fl = this.g.room.floorAt ? this.g.room.floorAt(at.x, at.z) || 0 : 0;
@@ -133,7 +133,7 @@ export class Driving {
     if (home) for (const o of this.cars) { const H = o.home; if (Math.hypot(o.x - H.x, o.z - H.z) < 0.02 && Math.abs(turnTo(o.ry - H.ry)) < 0.01) continue; this.take(o); o.x = H.x; o.z = H.z; o.ry = H.ry; o.st = 0; o.set(); this.leave(o); }
     return at ? { x: at.x, z: at.z, yaw: c.ry + Math.PI } : null; }      // (where to stand, if you were in one)
   // somewhere to stand by it: your own door first
-  beside(car) { const B = this.g.room.bounds, C = car.C, ok = (x, z) => x > B.x0 + 0.4 && x < B.x1 - 0.4 && z > B.z0 + 0.4 && z < B.z1 - 0.4 && !(this.g.room.blockers || []).some(b => !b.soft && !b.door && (b.y1 ?? 1) > 0.25 && x > b.x0 - 0.24 && x < b.x1 + 0.24 && z > b.z0 - 0.24 && z < b.z1 + 0.24) && !this.cars.some(o => o !== car && Math.hypot(o.x - x, o.z - z) < 1.4);
+  beside(car) { const B = this.g.room.outer || this.g.room.bounds, P = this.g.room.park, C = car.C, ok = (x, z) => (!P || P.clear(x, z) > 0.25) && x > B.x0 + 0.4 && x < B.x1 - 0.4 && z > B.z0 + 0.4 && z < B.z1 - 0.4 && !(this.g.room.blockers || []).some(b => !b.soft && !b.door && (b.y1 ?? 1) > 0.25 && x > b.x0 - 0.24 && x < b.x1 + 0.24 && z > b.z0 - 0.24 && z < b.z1 + 0.24) && !this.cars.some(o => o !== car && Math.hypot(o.x - x, o.z - z) < 1.4);
     for (const [lx, lz] of [[-C.W / 2 - 0.55, -0.2], [C.W / 2 + 0.55, -0.2], [-C.W / 2 - 0.55, -1.2], [C.W / 2 + 0.55, -1.2], [0, -C.L / 2 - 0.6], [0, C.L / 2 + 0.6]]) { car.local(lx, 0, lz, _w); if (ok(_w.x, _w.z)) return { x: _w.x, z: _w.z }; } return null; }
   door() { const B = fxBus(); if (!B) return; const { ctx, out, noise } = B, t = ctx.currentTime, n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); n.buffer = noise; f.type = 'lowpass'; f.frequency.value = 340; g.gain.setValueAtTime(0.5, t); g.gain.exponentialRampToValueAtTime(0.002, t + 0.17); n.connect(f); f.connect(g); g.connect(out); n.start(t); n.stop(t + 0.2); }
   say(t) { const h = this.g.hud; if (h && h.toast) h.toast(t, 4); else this.o.hint && this.o.hint(t); }
