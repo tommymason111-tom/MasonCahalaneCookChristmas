@@ -1297,8 +1297,8 @@ export async function buildSandyBay(scene, sel = {}) {
   { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(glassPos, 3)); g.computeVertexNormals();
     const m = new THREE.Mesh(g, GLASSMAT); m.renderOrder = 2; scene.add(m); }
   k.parts.push(...W.trim); W.trim = [];
-  await step(); const mats = await buildMats();
-  for (const [m, key] of loosePend) if (mats[key]) m.material = mats[key];
+  await step(); const mats = buildMats();
+  for (const [m, key] of loosePend) if (mats[key]) { m.material = mats[key]; await step(); }
   for (const [key] of W.lists) { await step(); const g = W.merged(key); await step(); if (!g) continue; const mat = mats[key]; if (!mat) { console.warn('sandybay: no material for', key); continue; } const m = new THREE.Mesh(g, mat); m.userData.bag = key; scene.add(m);
     if (key === 'hedge' || key === 'laurel') windMesh(m, 'height', { y0: 0.25, y1: key === 'laurel' ? 1.9 : 1.2, sway: 0.016, flutter: 0.005 }); }      // (the hedges stir in the wind from the ground up: wind.js)
   await step(); await placeHomes(scene, resort.homes, { siding: { white: mats.sidW, band: mats.sidB, grey: mats.sidG }, roof: mats.roof, trim: vcLambert }); await step();
@@ -1478,47 +1478,34 @@ export async function buildSandyBay(scene, sel = {}) {
   }
 }
 
-// every textured surface's material (the bag's keys)
-async function buildMats() {
-  const lam = (map, o = {}) => new THREE.MeshLambertMaterial({ map, ...o });
-  const render = lam(TX.renderTex()), env = TX.roomEnvTex(); await step();
-  const M = {}, more = async (o) => { Object.assign(M, o); await step(); };      // (a few at a time)
-  // (S: the close-up one if it's come (surfaces.js), else the drawn one)
-  const S = (name, per, old, o = {}, dye = null) => matFor(name, per, old, o, dye), L = (name, per, tex, o = {}, dye = null) => S(name, per, () => lam(tex(), o), o, dye);
-  await more({
-    sidB: lam(TX.sidingTex({ band: 0.9 })), sidW: lam(TX.sidingTex({ band: 0 })), sidG: lam(TX.sidingTex({ band: 0, base: '#c9cccc' })),
-    sid: lam(TX.sidingTex({ band: 0.9 })),
-    roof: lam(TX.roofTileTex(), { side: THREE.DoubleSide }), slate: lam(TX.slateTex(), { side: THREE.DoubleSide }),
-  }); await more({
-    lawn: lam(TX.lawnTex()), turf: lam(TX.lawnTex([87, 184, 74], false)), hedge: lam(TX.hedgeTex()),
-    paving: lam(TX.pavingTex()), slab: lam(TX.slabTex()), tarmac: lam(TX.tarmacTex()), coping: lam(TX.slabTex([244, 243, 238])),
-  }); await more({
-    render, renderTri: render, brick: lam(TX.brickTex()), skirt: lam(TX.skirtTex()),
-    pool: lam(TX.poolTex(), { emissive: 0x0a3a55 }), sand: lam(TX.sandTex()), deck: lam(TX.deckTex()),
-  }); await more({
-    carpet: L('carpet', 0.5, () => TX.carpetTex(), {}, [184, 176, 164]), vinyl: lam(TX.vinylTex()), slat: lam(TX.slatTex()), tng: L('tng', 1, () => TX.tngTex(), { emissive: 0x4a4644 }),
-    marbleK: lam(TX.marbleTex({ cols: 1, rows: 2 })), marbleB: L('marble', 1, () => TX.marbleTex({ base: '#e6dccb', vein: 'rgba(150,130,105,', cols: 2, rows: 4 })),
-  }); await more({
-    rugL: lam(TX.carpetTex([150, 146, 140])),
+// every textured surface's material (the bag's keys), each made the first time it's asked for (so a picture nothing wears is never drawn)
+function buildMats() {
+  const lam = (map, o = {}) => new THREE.MeshLambertMaterial({ map, ...o }), D2 = { side: THREE.DoubleSide }; let env = null; const roomEnv = () => (env = env || TX.roomEnvTex());
+  // (S: the close-up one if it's come (surfaces.js: its name, how many metres one drawn picture covers), else the drawn one)
+  const S = (name, per, old, o = {}, dye = null) => matFor(name, per, old, o, dye), L = (name, per, tex, o = {}, dye = null) => { const { band, stripe, ...q } = o; return S(name, per, () => lam(tex(), q), o, dye); };
+  const phong = (map, shininess, specular) => new THREE.MeshPhongMaterial({ map, shininess, specular }), gloss = (m, k) => { if (!m.userData.surf) m.userData.gloss = k; return m; };      // (gloss: HIGH / ULTRA: the marble and the worktops catch a soft reflection of the room: look.js richMaterials)
+  const WHITE_ = new THREE.Color('#f1f1ee'), low = new THREE.Color('#bfc3c4'), band = [low.clone().setRGB(low.r / WHITE_.r, low.g / WHITE_.g, low.b / WHITE_.b), 0.9], SID = [2.0, 3.7];      // (the white siding, grey for its lowest 0.9 m)
+  const how = {
+    sidB: () => L('siding', SID, () => TX.sidingTex({ band: 0.9 }), { band }, '#e9e9e6'), sid: () => M.sidB, sidW: () => L('siding', SID, () => TX.sidingTex({ band: 0 }), {}, '#e9e9e6'), sidG: () => L('siding', SID, () => TX.sidingTex({ band: 0, base: '#c9cccc' }), {}, '#c3c6c6'),
+    roof: () => L('roof', 1, () => TX.roofTileTex(), D2), slate: () => lam(TX.slateTex(), D2),
+    lawn: () => { const m = L('lawn', 2, () => TX.lawnTex(), { stripe: [0.035, 1] }); m.map.userData.grass = true; return m; },      // (real grass, not the artificial lawn: tufts grow on it on HIGH / ULTRA, outdoor.js grassTufts)
+    turf: () => L('turf', 2, () => TX.lawnTex([87, 184, 74], false)), hedge: () => L('hedge', 1, () => TX.hedgeTex()), laurel: () => L('laurel', 1, () => TX.laurelTex()),
+    paving: () => L('paving', 1, () => TX.pavingTex()), slab: () => L('pslab', 1.2, () => TX.slabTex()), tarmac: () => L('tarmac', 4, () => TX.tarmacTex()), coping: () => L('pslab', 1.2, () => TX.slabTex([244, 243, 238]), {}, '#ecebe7'),
+    render: () => L('render', 2, () => TX.renderTex(), {}, '#f2f2ee'), renderTri: () => M.render, renderN: () => L('render', 2, () => TX.renderTex([214, 219, 224]), {}, '#d6dbe0'),
+    brick: () => lam(TX.brickTex()), brickD: () => L('brickd', 0.86, () => TX.brickTex([66, 66, 70])), skirt: () => lam(TX.skirtTex()), pool: () => lam(TX.poolTex(), { emissive: 0x0a3a55 }), sand: () => L('sand', 3, () => TX.sandTex()), deck: () => L('cdeck', 1, () => TX.deckTex()),
     // the inside, from the family's photos: the floors, the bathroom's tiles, the oak doors, the curtain fabric; mirrors
     // and chrome (a soft reflection of a room: no extra render)
-    carpetG: L('carpet', 0.5, () => TX.carpetTex([148, 147, 145]), {}, [148, 147, 145]), kwood: S('kwood', 1, () => new THREE.MeshPhongMaterial({ map: TX.kitchenWoodTex(false), shininess: 14, specular: 0x1c1c1c })), ktop: S('ktop', 1, () => new THREE.MeshPhongMaterial({ map: TX.kitchenWoodTex(true), shininess: 30, specular: 0x262626 })),
-  }); await more({
-    metro: S('metro', 0.4, () => new THREE.MeshPhongMaterial({ map: TX.metroTex(), shininess: 90, specular: 0x5a5a5a })), polka: lam(TX.polkaTex()), floral: lam(TX.floralTex()), satin: new THREE.MeshPhongMaterial({ map: TX.satinTex(), shininess: 70, specular: 0x6a6a6a }), cord: lam(TX.corduroyTex()),
-  }); await more({
-    waveW: S('wave', 1, () => new THREE.MeshPhongMaterial({ map: TX.waveWallTex(), shininess: 50, specular: 0x4a4a48 })), rugS: L('rug', 2, () => TX.stripeRugTex()),
-    renderN: lam(TX.renderTex([214, 219, 224])), brickD: lam(TX.brickTex([66, 66, 70])), laurel: lam(TX.laurelTex()),
-  }); await more({
-    herring: L('herring', TX.HERRING_M, () => TX.herringTex()), plank: L('plank', 2.4, () => TX.plankTex()), bfloor: L('bfloor', 1.5, () => TX.stoneVinylTex()),
-    tileL: S('tileL', 1.2, () => new THREE.MeshPhongMaterial({ map: TX.stoneTileTex(false), shininess: 60, specular: 0x2a2a2a })), tileD: S('tileD', 1.2, () => new THREE.MeshPhongMaterial({ map: TX.stoneTileTex(true), shininess: 60, specular: 0x2a2a2a })),
-  }); await more({
-    oakDoor: S('oak', 1, () => new THREE.MeshPhongMaterial({ map: TX.oakDoorTex(), shininess: 18, specular: 0x1a1a1a })), curtain: lam(TX.curtainTex(), { side: THREE.DoubleSide }),
-    mirror: new THREE.MeshPhongMaterial({ color: 0xc8d2d6, envMap: env, combine: THREE.MixOperation, reflectivity: 0.9, shininess: 120, specular: 0x666666 }),
-    chrome: new THREE.MeshPhongMaterial({ color: 0xc4c8cc, envMap: env, combine: THREE.MixOperation, reflectivity: 0.62, shininess: 110, specular: 0xffffff }),
-  });
-  // (HIGH / ULTRA: the marble and the worktops catch a soft reflection of the room: look.js richMaterials)
-  for (const [key, k] of [['marbleK', 0.14], ['marbleB', 0.12], ['ktop', 0.1]]) if (M[key] && !M[key].userData.surf) M[key].userData.gloss = k;
-  M.lawn.map.userData.grass = true;      // (real grass, not the artificial lawn: tufts grow on it on HIGH / ULTRA, outdoor.js grassTufts)
+    carpet: () => L('carpet', 0.5, () => TX.carpetTex(), {}, [184, 176, 164]), carpetG: () => L('carpet', 0.5, () => TX.carpetTex([148, 147, 145]), {}, [148, 147, 145]), rugL: () => lam(TX.carpetTex([150, 146, 140])), rugS: () => L('rug', 2, () => TX.stripeRugTex()),
+    vinyl: () => lam(TX.vinylTex()), slat: () => lam(TX.slatTex()), tng: () => L('tng', 1, () => TX.tngTex(), { emissive: 0x4a4644 }), waveW: () => S('wave', 1, () => phong(TX.waveWallTex(), 50, 0x4a4a48)),
+    marbleK: () => gloss(lam(TX.marbleTex({ cols: 1, rows: 2 })), 0.14), marbleB: () => gloss(L('marble', 1, () => TX.marbleTex({ base: '#e6dccb', vein: 'rgba(150,130,105,', cols: 2, rows: 4 })), 0.12),
+    kwood: () => S('kwood', 1, () => phong(TX.kitchenWoodTex(false), 14, 0x1c1c1c)), ktop: () => gloss(S('ktop', 1, () => phong(TX.kitchenWoodTex(true), 30, 0x262626)), 0.1), metro: () => S('metro', 0.4, () => phong(TX.metroTex(), 90, 0x5a5a5a)),
+    polka: () => lam(TX.polkaTex()), floral: () => lam(TX.floralTex()), satin: () => phong(TX.satinTex(), 70, 0x6a6a6a), cord: () => lam(TX.corduroyTex()), curtain: () => lam(TX.curtainTex(), D2),
+    herring: () => L('herring', TX.HERRING_M, () => TX.herringTex()), plank: () => L('plank', 2.4, () => TX.plankTex()), bfloor: () => L('bfloor', 1.5, () => TX.stoneVinylTex()),
+    tileL: () => S('tileL', 1.2, () => phong(TX.stoneTileTex(false), 60, 0x2a2a2a)), tileD: () => S('tileD', 1.2, () => phong(TX.stoneTileTex(true), 60, 0x2a2a2a)), oakDoor: () => S('oak', 1, () => phong(TX.oakDoorTex(), 18, 0x1a1a1a)),
+    mirror: () => new THREE.MeshPhongMaterial({ color: 0xc8d2d6, envMap: roomEnv(), combine: THREE.MixOperation, reflectivity: 0.9, shininess: 120, specular: 0x666666 }),
+    chrome: () => new THREE.MeshPhongMaterial({ color: 0xc4c8cc, envMap: roomEnv(), combine: THREE.MixOperation, reflectivity: 0.62, shininess: 110, specular: 0xffffff }),
+  };
+  const made = {}, M = {}; for (const key of Object.keys(how)) Object.defineProperty(M, key, { enumerable: true, get: () => made[key] || (made[key] = how[key]()) });
   return M;
 }
 
