@@ -821,7 +821,7 @@ export async function buildSandyBay(scene, sel = {}) {
       k.box(0.86, 0.96, 0.02, mx, 1.6, ZI0 + 0.01, 0xd8dcde); W.tbox('mirror', 0.82, 0.92, 0.004, mx, 1.6, ZI0 + 0.022, 1);
       for (const wv of [WB.liv, WB.liv2]) KR2.verticalBlind(X, 'x', HZ0 + 0.06, ...wv, 2.08, 1.03, 1); await step();
       KR2.verticalBlind(X, 'x', HZ0 + 0.06, ...WB.livT, 2.08, 0.05, 1);
-      RM.curtainPole(X, 'x', ZI0 + 0.09, WB.livT[0] - 0.3, WB.livT[1] + 0.06, 2.28, 1); await step();
+      RM.curtainPole(X, 'x', ZI0 + 0.09, WB.livT[0] - 0.3, WB.livT[1] + 0.06, 2.28); await step();
       RM.drawnCurtain(X, { axis: 'x', c: ZI0, nr: 1, aw: WB.livT[0] - 0.02, ua: -1, top: 2.25, tieY: 1.05, wTop: 0.24, wBot: 0.26 }); await step();
       /* (one curtain only, on the left: the tree's in the corner on the right) */ }
     await step();
@@ -855,15 +855,15 @@ export async function buildSandyBay(scene, sel = {}) {
     // (no bar: the drinks are in the fridge in the shed, room.drinks)
     // the curtains: grey eyelet curtains on chrome poles (ball finials), drawn back with thick rope tie-backs; white vertical
     // blinds (the French doors' drawn right back to the sides); the chrome tripod floor lamp in the front corner
-    for (const [w0, w1, aw, ua] of [[...WL.a, WL.a[0] - 0.02, -1], [...WL.b, WL.b[1] + 0.02, 1]]) { RM.curtainPole(X, 'x', ZI1 - 0.09, Math.min(w0, aw) - 0.3, Math.max(w1, aw) + 0.3, 2.28, -1); await step();
+    for (const [w0, w1, aw, ua] of [[...WL.a, WL.a[0] - 0.02, -1], [...WL.b, WL.b[1] + 0.02, 1]]) { RM.curtainPole(X, 'x', ZI1 - 0.09, Math.min(w0, aw) - 0.3, Math.max(w1, aw) + 0.3, 2.28); await step();
       RM.drawnCurtain(X, { axis: 'x', c: ZI1, nr: -1, aw, ua, top: 2.25, tieY: 1.05, wTop: 0.26, wBot: 0.3 }); await step(); KR2.verticalBlind(X, 'x', HZ1 - 0.06, w0, w1, 2.18, 0.62, -1); }
     await step();
-    RM.curtainPole(X, 'z', XI1 - 0.09, FRD.z0 - 0.32, FRD.z1 + 0.32, 2.28, -1); await step();
+    RM.curtainPole(X, 'z', XI1 - 0.09, FRD.z0 - 0.32, FRD.z1 + 0.32, 2.28); await step();
     RM.drawnCurtain(X, { axis: 'z', c: XI1, nr: -1, aw: FRD.z0 - 0.02, ua: -1, top: 2.25, tieY: 1.05, wTop: 0.24, wBot: 0.26 }); await step();
     RM.drawnCurtain(X, { axis: 'z', c: XI1, nr: -1, aw: FRD.z1 + 0.02, ua: 1, top: 2.25, tieY: 1.05, wTop: 0.24, wBot: 0.26 }); await step();
     KR2.verticalBlind(X, 'z', XI1, FRD.z0, FRD.z0 + 0.18, 2.2, 0.05, -1); KR2.verticalBlind(X, 'z', XI1, FRD.z1 - 0.18, FRD.z1, 2.2, 0.05, -1);
     // (the new tall window left of the TV: blinds drawn to the sides, the same grey curtains tied back)
-    RM.curtainPole(X, 'z', XI1 - 0.09, TVW.z0 - 0.3, TVW.z1 + 0.12, 2.28, -1);
+    RM.curtainPole(X, 'z', XI1 - 0.09, TVW.z0 - 0.3, TVW.z1 + 0.12, 2.28);
     await step();
     RM.drawnCurtain(X, { axis: 'z', c: XI1, nr: -1, aw: TVW.z0 - 0.02, ua: -1, top: 2.25, tieY: 1.05, wTop: 0.22, wBot: 0.24 }); await step();
     KR2.verticalBlind(X, 'z', XI1, TVW.z0, TVW.z0 + 0.16, 2.2, 0.05, -1); KR2.verticalBlind(X, 'z', XI1, TVW.z1 - 0.16, TVW.z1, 2.2, 0.05, -1);
@@ -916,7 +916,7 @@ export async function buildSandyBay(scene, sel = {}) {
     const WT2 = 0.93, RX = KR, LX = KL, LF = LX + 0.6, RF = RX - 0.6;
     const RUN = { z0: ZI0 + 0.6, z1: TOWZ.z0 }, RW = (RUN.z1 - RUN.z0) / 4, HOB = RUN.z0 + RW * 2.5;          // the hob run's four units; the hob over the third
     const PIL = { x0: BKD.x1 + 0.04, x1: BKD.x1 + 0.2 };                                                    // the boxed-in pillar right of the back door
-    const steelSock = (axis, c, a, y, d) => { if (stand(k, 'sb-socket-steel', ...(axis === 'x' ? [a, y - 0.043, c + d * 0.005] : [c + d * 0.005, y - 0.043, a]), axis === 'x' ? (d > 0 ? 0 : Math.PI) : d * Math.PI / 2)) return; const B = (w, h, t, aa, yy, off, col) => axis === 'x' ? k.box(w, h, t, aa, yy, c + d * off, col) : k.box(t, h, w, c + d * off, yy, aa, col);
+    const steelSock = (axis, c, a, y, d) => { const B = (w, h, t, aa, yy, off, col) => axis === 'x' ? k.box(w, h, t, aa, yy, c + d * off, col) : k.box(t, h, w, c + d * off, yy, aa, col);
       B(0.146, 0.086, 0.008, a, y, 0.004, 0x9a9b98); for (const u of [-0.036, 0.036]) { B(0.006, 0.012, 0.004, a + u, y + 0.016, 0.0085, 0x1a1a1a); B(0.01, 0.005, 0.004, a + u - 0.012, y - 0.008, 0.0085, 0x1a1a1a); B(0.01, 0.005, 0.004, a + u + 0.012, y - 0.008, 0.0085, 0x1a1a1a); B(0.012, 0.008, 0.005, a + u + 0.024, y + 0.028, 0.009, 0x2a2a2a); } };
     await step();
     // THE TALL HOUSING UNIT in the corner beside the back door (Nan's "larder"): a cupboard at the top, a tall door, an open
@@ -1141,7 +1141,7 @@ export async function buildSandyBay(scene, sel = {}) {
       // THE DINING END, from the photo: the telly on the wall beside the window (a little box on a glass shelf under it),
       // grey eyelet curtains drawn back with rope tie-backs, white vertical blinds, a white radiator under the window
       KR2.wallTV(X, 'x', ZI1, XK + DW + 0.26, 1.86, -1, { w: 0.44, h: 0.27, shelf: true });      // (clear of the gathered curtain)
-      RM.curtainPole(X, 'x', ZI1 - 0.09, WF.kit[0] - 0.34, WF.kit[1] + 0.32, 2.2, -1); await step();
+      RM.curtainPole(X, 'x', ZI1 - 0.09, WF.kit[0] - 0.34, WF.kit[1] + 0.32, 2.2); await step();
       RM.drawnCurtain(X, { axis: 'x', c: ZI1, nr: -1, aw: WF.kit[0] - 0.25, ua: 1, top: 2.17, tieY: 1.05, wTop: 0.26, wBot: 0.3 }); await step();      // (gathered clear of the telly)
       RM.drawnCurtain(X, { axis: 'x', c: ZI1, nr: -1, aw: WF.kit[1] + 0.3, ua: -1, top: 2.17, tieY: 1.05, wTop: 0.26, wBot: 0.3 }); await step();
       KR2.verticalBlind(X, 'x', HZ1 - 0.06, WF.kit[0], WF.kit[1], 2.03, 1.08, -1); await step();
@@ -1176,7 +1176,7 @@ export async function buildSandyBay(scene, sel = {}) {
       // THE INNER HALL, from the photo: at the end, a white radiator with its valve and a brushed steel switch; the little
       // MIRRORED TABLE between the two bedroom doors (anemones, lavender, fairy lights); the AIRING CUPBOARD opposite the
       // red bedroom's door, its oak door left ajar (the hot-water cylinder, towels on slatted shelves)
-      { const ra = (XW + XS) / 2 - 0.1; instead(k, 'sc-radiator', [ra, 0, ZE + DW, 0, { k: [0.6, 0.905, 1] }], () => RM.radiatorTRV(X, ZE + DW, ra, 0.6, 1)); }
+      RM.radiatorTRV(X, ZE + DW, (XW + XS) / 2 - 0.1, 0.6, 1);
       RM.steelSwitch(X, 'x', ZE + DW, XS - DW - 0.22, 1.2, 1, 1); RM.steelSwitch(X, 'z', XS - DW, AC.z1 + 0.16, 1.2, -1, 2); await step();
       RM.mirrorConsole(X, XW + DW, (D.red.z1 + D.yel.z0) / 2, 1, rnd); await step();
       await RM.airingCupboard(X, XS + DW, XA - DW, ZE + DW, ZM - DW, rnd); await step();
@@ -1199,7 +1199,7 @@ export async function buildSandyBay(scene, sel = {}) {
       await step();
       RM.trolley(X, CB.xw + 0.2, ZI1 - 0.2, -Math.PI / 2); await step(); k.blockers.push({ x0: CB.xw, x1: CB.xw + 0.4, z0: ZI1 - 0.38, z1: ZI1, y1: 1.0 });
       RM.shoesByDoor(X, XK - DW - 0.45, ZI1 - 0.88, rnd); await step();
-      RM.curtainPole(X, 'x', ZI1 - 0.09, XBA + DW + 0.02, XK - DW - 0.02, 2.2, -1); await step();
+      RM.curtainPole(X, 'x', ZI1 - 0.09, XBA + DW + 0.02, XK - DW - 0.02, 2.2); await step();
       RM.drawnCurtain(X, { axis: 'x', c: ZI1, nr: -1, aw: XK - DW, ua: -1, top: 2.17, tieY: 1.0 }); await step();
       { const mx = (FD.x0 + FD.x1) / 2, mz = ZI1 - 0.34; k.box(0.92, 0.012, 0.56, mx, 0.006, mz, 0x161718); k.box(0.86, 0.004, 0.5, mx, 0.013, mz, 0x2a2b2d); for (let i = 0; i < 24; i++) k.box(0.84, 0.002, 0.004, mx, 0.0155, mz - 0.24 + i * 0.021, 0x3a3b3d); }
       RM.steelSwitch(X, 'z', XK - DW, SL.z0 - 0.18, 1.2, -1, 2);
@@ -1252,7 +1252,7 @@ export async function buildSandyBay(scene, sel = {}) {
       KR2.mirrorSlides(X, XI0, XWF, ZI0, ZM - DW - 0.01, IH); await step();
       KR2.nanBed(X, bx, ZM - DW, -1, { w: 1.6, l: 2.0 }); await step();
       F.bedside(k, bx - 1.2, ZM - 0.3, Math.PI, { opener, loose, n: 0 }); await step(); F.bedside(k, bx + 1.2, ZM - 0.3, Math.PI, { opener, loose, n: 1 }); k.spawns.push(new THREE.Vector3(bx - 1.2, 0.62, ZM - 0.3), new THREE.Vector3(bx, 0.78, ZM - 1.4));
-      RM.curtainPole(X, 'x', ZI0 + 0.09, WB.red[0] - 0.28, WB.red[1] + 0.28, 2.2, 1); await step();
+      RM.curtainPole(X, 'x', ZI0 + 0.09, WB.red[0] - 0.28, WB.red[1] + 0.28, 2.2); await step();
       RM.drawnCurtain(X, { axis: 'x', c: ZI0, nr: 1, aw: WB.red[0] - 0.25, ua: 1, top: 2.17, tieY: 1.0, wTop: 0.27 }); await step();
       RM.drawnCurtain(X, { axis: 'x', c: ZI0, nr: 1, aw: WB.red[1] + 0.25, ua: -1, top: 2.17, tieY: 1.0, wTop: 0.27 }); await step();
       KR2.verticalBlind(X, 'x', HZ0 + 0.06, WB.red[0], WB.red[1], 2.03, 0.93, 1); await step();

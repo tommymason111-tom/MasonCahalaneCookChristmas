@@ -443,7 +443,7 @@ export function oakCoffeeTable({ k, W, loose }, x, z, w = 1.1, d = 0.6, h = 0.45
   LZ(loose, 'object', 'the other remote', 0.12, () => k.box(0.045, 0.02, 0.16, x + 0.4, y + 0.01, z + 0.18, 0x151516, { rot: [0, -0.2, 0] }));
   LZ(loose, 'object', 'a phone', 0.2, () => k.box(0.075, 0.008, 0.15, x + 0.42, y + 0.004, z - 0.02, 0x0c0c0c, { rot: [0, 0.5, 0] }));
   LZ(loose, 'object', 'a mosaic candle lamp', 0.5, () => { { const lx = x - 0.45, lz = z - 0.16; for (let i = 0; i < 40; i++) { const a = (i % 10) / 10 * Math.PI * 2, yy = y + 0.02 + Math.floor(i / 10) * 0.035; k.box(0.025, 0.03, 0.006, lx + Math.cos(a) * 0.055, yy, lz + Math.sin(a) * 0.055, [0xe8e0c8, 0xc8b890, 0xf4f0e0, 0xd8c8a0][i % 4], { rot: [0, -a + Math.PI / 2, 0] }); } k.lamp(lx, y + 0.08, lz, 0xffc870, 0.03, true); } });
-  [[x - 0.31, 0xc8102e, 0.24, 0.13, 0.31, 0.06], [x + 0.02, 0x1e5a2a, 0.25, 0.1, 0.27, -0.09], [x + 0.32, 0x5a1a8a, 0.21, 0.15, 0.24, 0.12]].forEach(([px, col, pw, ph, pd, ry], i) => { if (standPresent(k, i * 2 + 1, px, 0.136, z, pw, ph, pd, ry)) return; k.box(0.24, 0.12, 0.3, px, 0.2, z, col); k.box(0.245, 0.122, 0.03, px, 0.2, z, 0xd4af37); });
+  [[x - 0.31, 0xc8102e, 0.24, 0.13, 0.31, 0.06], [x + 0.012, 0x1e5a2a, 0.33, 0.15, 0.15, -0.07], [x + 0.32, 0x5a1a8a, 0.21, 0.15, 0.24, 0.12]].forEach(([px, col, pw, ph, pd, ry], i) => { if (standPresent(k, i * 2 + 1, px, 0.136, z, pw, ph, pd, ry)) return; k.box(0.24, 0.12, 0.3, px, 0.2, z, col); k.box(0.245, 0.122, 0.03, px, 0.2, z, 0xd4af37); });
 }
 // the gold-wrapped "TAKE YOUR PICK" board on an easel: 32 gold-wrapped tubes (8 x 4), a handwritten sign on top
 export function takeYourPick({ k }, x, z, ry) {

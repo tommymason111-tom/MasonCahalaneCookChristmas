@@ -146,10 +146,10 @@ def paperbag(art, sz, sd, col, seed=1):
     q = box('bag_l', (w, d, h), [A, Sd, K], (0, 0, h / 2), r=0.006, seg=1); light(b, q); warp(b, shape); puff(b, lambda P, N_: noise(P, 0.045, seed, 3) * 0.0022)
     faces(b, lambda n, c: 2 if abs(n.z) > 0.7 else 1 if abs(n.x) > 0.7 or n.y > 0.3 else 0); noback(b, 0.9)
     f = box('fold', (w * 0.94, d * 0.52, 0.006), K, (0, -d * 0.05, h + 0.002), (3, 0, 0), r=0.002, seg=2, lo=0); nobot(f); same(onto(box('stk', (w * 0.3, d * 0.26, 0.0006), fl('#f3efe4', 0.2), (0, -d * 0.18, h + 0.0062), (3, 0, 0))) and f)
-@thing('sb-flour', set='sandybay', tex=192, tris=60, ao=0.5)
+@thing('sb-flour', set='sandybay', tex=192, cage=0.012, tris=60, ao=0.5)
 def _():
     paperbag(front('c_flour', 600, 860, f"""<rect y="60" width="600" height="180" fill="#c3202a"/>{T(300, 184, 88, 'Playfair Display', 900, '#fff')("McDougalls")}{T(300, 370, 120, 'Archivo Black', 400, '#1b3f7c')('PLAIN')}{T(300, 500, 124, 'Archivo Black', 400, '#1b3f7c')('FLOUR')}<path d="M300 800 C296 720 296 650 300 570" stroke="#c89a2c" stroke-width="10" fill="none"/>{''.join(f'<ellipse cx="{300 + s * 30}" cy="{600 + i * 34}" rx="13" ry="28" fill="#e2b23c" transform="rotate({s * 28} {300 + s * 30} {600 + i * 34})"/>' for i in range(5) for s in (-1, 1))}{T(300, 846, 48, 'Oswald', 700, '#1b3f7c')('1.5kg')}""", '#f6f1e6'), (0.12, 0.08, 0.175), side('flour', '#f6f1e6', '#e6eefa'), '#efe9da')
-@thing('sb-sugar', set='sandybay', tex=192, tris=60, ao=0.5)
+@thing('sb-sugar', set='sandybay', tex=192, cage=0.012, tris=60, ao=0.5)
 def _():
     paperbag(front('c_sugar', 600, 860, f"""<rect y="40" width="600" height="230" fill="#0f5bab"/>{T(300, 185, 96, 'Playfair Display', 900, '#fff')('Tate &amp; Lyle')}{T(300, 385, 88, 'Oswald', 700, '#0f5bab')('GRANULATED')}{T(300, 530, 138, 'Archivo Black', 400, '#0f5bab')('SUGAR')}<path d="M150 760 L230 600 H370 L450 760Z" fill="#fff" stroke="#0f5bab" stroke-width="9"/><path d="M190 690 L236 610 H364 L410 690 Q300 650 190 690Z" fill="#cfe3f7"/>{T(300, 842, 56, 'Oswald', 700, '#0f5bab')('1kg')}""", '#fbfbf7'), (0.105, 0.07, 0.15), side('sugar', '#0f5bab'), '#f3f3ee', 4)
 @thing('sb-custard', set='sandybay', tex=128, tris=90, ao=0.5)
@@ -182,7 +182,7 @@ def _():      # (lying down along x: a tube of biscuits, its ends crimped)
         X = np.linspace(-l / 2, l / 2, k + 1); rr = r * np.clip(np.minimum((X + l / 2), (l / 2 - X)) / 0.004 + 0.86, 0, 1); V, F, U = [], [], []
         for x, q in zip(X, rr): V += [(x, math.sin(i / n * TAU) * q, r + math.cos(i / n * TAU) * q) for i in range(n)]
         for a in range(k):
-            for i in range(n): j = (i + 1) % n; F.append((a * n + j, a * n + i, (a + 1) * n + i, (a + 1) * n + j)); v0 = ((i / n + 0.67) % 1); v1 = v0 + 1 / n; U += [(a / k, v1), (a / k, v0), ((a + 1) / k, v0), ((a + 1) / k, v1)]
+            for i in range(n): j = (i + 1) % n; F.append((a * n + j, a * n + i, (a + 1) * n + i, (a + 1) * n + j)); v0 = ((i / n - 48 / 56) * 2 + 0.5) % 1; v1 = v0 + 2 / n; U += [(a / k, v1), (a / k, v0), ((a + 1) / k, v0), ((a + 1) / k, v1)]
         F += [tuple(range(n)), tuple(range(k * n, k * n + n))[::-1]]; U += [(0.01, 0.01)] * (2 * n); return mesh(nm, V, F, L, 50, U)
     o = tub(56, 60, 'dg'); q = tub(12, 1, 'dg_lo'); light(o, q); nobot(o)
     for q in (o, lows(o)): base._outward(q)
@@ -542,7 +542,7 @@ def _():      # (stainless, let into the worktop: its rim stands on it, the bowl
 def _():      # (matt black swan-neck mixer, its spout towards us)
     k = mat('mblk', make=lambda n: dict(col=n.mix('#1a1b1d', '#2a2b2e', n.map(n.noise(0.02, 3), 0.5, 0.8)), gloss=0.55)); st = steel('#8d9092', 0.6)
     nobot(turn('ft', [(0, 0), (0.0275, 0), (0.0285, 0.0015), (0.0285, 0.007), (0.027, 0.0085), (0.0215, 0.009), (0.021, 0.052), (0.02, 0.055), (0.0142, 0.056)], [(0.0285, 0), (0.0275, 0.008), (0.021, 0.01), (0.0205, 0.055), (0.0142, 0.056)], k, 56, 12))
-    arc = [(0, 0, 0.05), (0, 0, 0.2), (0, 0, 0.34)] + [(0, -0.09 + math.cos(t) * 0.09, 0.34 + math.sin(t) * 0.09) for t in np.linspace(0.35, math.pi, 8)] + [(0, -0.18, 0.3), (0, -0.18, 0.268)]; hi = _tube('neck', curve(arc, 6), [0.0135] * ((len(arc) - 1) * 6 + 1), k, 24); lo = _tube('neck_lo', [arc[0], arc[2]] + arc[4:12:2] + [arc[-1]], [0.0137] * 7, k, 8); light(hi, lo)
+    arc = [(0, 0, 0.05), (0, 0, 0.2), (0, 0, 0.34)] + [(0, -0.09 + math.cos(t) * 0.09, 0.34 + math.sin(t) * 0.09) for t in np.linspace(0.35, math.pi, 8)] + [(0, -0.18, 0.3), (0, -0.18, 0.268)]; hi = _tube('neck', curve(arc, 6), [0.0135] * ((len(arc) - 1) * 6 + 1), k, 24); lo = _tube('neck_lo', [arc[0], arc[2]] + arc[3:11] + [arc[-1]], [0.0137] * 11, k, 8); light(hi, lo)
     cyl('aer', 0.0155, 0.0155, 0.026, k, (0, -0.18, 0.256), seg=40, lo=10, bevel=0.0015); onto(cyl('ae2', 0.0115, 0.0115, 0.002, st, (0, -0.18, 0.2548), seg=30)); tube('lv0', [(0.014, 0, 0.034), (0.032, 0, 0.034)], 0.0125, k, 24, 8, 1, 1); tube('lv1', [(0.03, 0, 0.036), (0.05, -0.004, 0.066), (0.062, -0.01, 0.1)], [0.0062, 0.005, 0.0042], k, 14, 5, 6, 1)
 @thing('sb-emergency', set='sandybay', tex=128, tris=460, ao=0.7, view=(0, 10))
 def _():      # (three rows of wrapped sweets behind the glass, on little shelves; its front only is ever seen)
@@ -645,8 +645,6 @@ def gang(col, w, h, sock, ink, metal, rk):
         for x, z, a, c in ((0, 0.0085, 0.0052, 0.0115), (-0.0112, -0.013, 0.0098, 0.0052), (0.0112, -0.013, 0.0098, 0.0052)): onto(box(f'h{u}{x}{z}', (a, 0.0016, c), d, (u + x, -0.0058, h / 2 + z), r=0.0003, seg=1))
         r = box(f'r{u}', (0.0125, 0.0045, 0.0185), ins if metal else fl('#fbfbf9', 0.6), (u + (0.026 if u > 0 else -0.026) * (1 if len(sock) > 1 else 0.98), -0.0062, h - 0.0175), (7, 0, 0), r=0.0012, seg=2); onto(r); onto(box(f'rf{u}', (0.0095, 0.0006, 0.0022), fl('#d3202a', 0.4), (u + (0.026 if u > 0 else -0.026), -0.0082, h - 0.0108), (7, 0, 0)))
     for s in (-1, 1): onto(cyl(f'sc{s}', 0.0028, 0.0028, 0.0012, steel('#b9bdc0', 0.6), (s * (w / 2 - 0.0125) if len(sock) == 1 else s * 0.0302 * 0, -0.0052, h / 2 + (0 if len(sock) == 1 else s * 0.0)), (90, 0, 0), seg=20, bevel=0.0004))
-@thing('sb-socket-steel', set='sandybay', tex=96, tris=44, ao=0.5, view=(15, 10))
-def _(): gang('#a9acab', 0.146, 0.086, (-0.036, 0.036), '#111111', True, '#1b1c1e')
 @thing('sb-switch-brass', set='sandybay', tex=96, tris=44, ao=0.5, view=(15, 10))
 def _():      # (the kitchen's six-way plate: brushed brass, three rows of two rockers, a tiny label by each)
     p = mat('br', make=lambda n: dict(col=n.mix('#b99a55', '#8f733a', n.map(n.noise(0.0014, 3, at=n.scale(n.obj(), (0.08, 1, 1))), 0.4, 0.8, 0, 0.5)), gloss=0.65, metal=True)); b = box('pl', (0.146, 0.0105, 0.146), p, (0, 0, 0.073), r=0.003, seg=3, lo=1); cut(b, lambda n, c: n.y > 0.6)
