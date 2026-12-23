@@ -508,15 +508,18 @@ const HALO_MAT = (() => { const c = document.createElement('canvas'); c.width = 
   // (each square turned to face you, like a sprite: its centre placed by the instance, its size from the instance's scale)
   m.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <project_vertex>', `
     vec4 mvPosition = modelViewMatrix * instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);
-    mvPosition.xy += position.xy * length(instanceMatrix[0].xyz);
-    gl_Position = projectionMatrix * mvPosition;`); };
-  m.customProgramCacheKey = () => 'halo-billboard';
+    float haS = length(instanceMatrix[0].xyz); mvPosition.xy += position.xy * haS;
+    gl_Position = projectionMatrix * mvPosition;
+    vec3 haC = instanceMatrix[3].xyz, haW = haC + haS * (position.x * vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]) + position.y * vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1])), haR = cameraPosition - haW; float haY = haC.y - haS * 0.043;
+    if (haW.y < haY && cameraPosition.y > haY) { vec4 haP = projectionMatrix * viewMatrix * vec4(haW + haR * min((haY - haW.y) / haR.y, 0.5 * haS / length(haR)), 1.0); gl_Position.z = haP.z / haP.w * gl_Position.w; }`); };
+  // (looked down on, its lower half lies along what the food's on: the same glow in the same place, but the worktop doesn't cut it off in a straight line)
+  m.customProgramCacheKey = () => 'halo-billboard2';
   return m; })();
 export const foodGlow = (t) => { HALO_MAT.opacity = 0.34 + Math.sin(t * 2.6) * 0.12; };
 const _sf = {}, _bc = new THREE.Vector3(), _bp = new THREE.Vector3();
 const HALO_MAX = 2048, _hm = new THREE.Matrix4(), _hp = new THREE.Vector3(), _hq = new THREE.Quaternion(), _hs = new THREE.Vector3();
 function haloLayer(scene) {
-  const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), HALO_MAT, HALO_MAX);
+  const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1, 1, 2), HALO_MAT, HALO_MAX);
   im.count = 0; im.frustumCulled = false; im.renderOrder = 2; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); im.name = 'food halos'; im.raycast = () => {};      // (never in the way of a pointer)
   scene.add(im); return im;
 }
