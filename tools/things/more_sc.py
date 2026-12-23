@@ -10,6 +10,9 @@ OAKY = ('#cf9a4c', '#b98238', '#a06d2b', '#7a4f1c')                             
 
 # ------------------------------------------------------------------ what's shared
 def chrome(texel=1.0): return mat('chrome%d' % (texel * 10), make=lambda n: dict(col=n.mix('#c2c7cb', '#e4e8ea', n.noise(0.03, 2)), gloss=0.8, metal=True), texel=texel)
+def tone(c, k):
+    """a shade lighter or darker, as '#rrggbb' (three numbers would be taken for light, not for a colour on a screen, and come out washed out)"""
+    return '#%02x%02x%02x' % tuple(max(0, min(255, round(int(c.lstrip('#')[i:i + 2], 16) * k))) for i in (0, 2, 4))
 def white(name='white', col='#f2f2ef', gloss=0.5, texel=1.0): return mat(name, make=lambda n: dict(col=n.mix(col, tone(col, 0.94), n.map(n.noise(0.08, 3), 0.4, 0.75)), gloss=gloss), texel=texel)
 def black(name='blk', col='#1b1b1d', gloss=0.45, texel=1.0): return mat(name, make=lambda n: dict(col=n.mix(col, tone(col, 1.35), n.noise(0.02, 3)), gloss=gloss), texel=texel)
 def leather(name, a, b, gloss=0.4, texel=1.0):
@@ -68,6 +71,11 @@ def less(lo, far, k=0.55):
     for p in lo.data.polygons:
         if far(p.center): p.material_index = j
     return lo
+def outwards(o):
+    """a closed skin whose faces were made looking inwards (then it bakes dark, in patches): turned round"""
+    b = bmesh.new(); b.from_mesh(o.data); v = b.calc_volume(signed=True); b.free()
+    if v < 0: o.data.flip_normals()
+    return o
 def garment(i, x0, L, m, hw=0.185, ht=0.022, flare=1.0, sleeve=0.46, srx=0.016, sry=0.043, yaw=0.0, seed=1, hang='#c89c62', cuff=None, neck=None, collar=None, buttons=None, belt=None, fold=0.008, low=0.03, waist=1.0, drop=0.075, extra=None, sm_=None):
     P = lambda o: place(o, (x0, 0, 0), (0, 0, yaw)); T0 = -drop; ns = []
     top = lambda y: T0 - 0.062 * np.clip((np.abs(y) - 0.055) / (hw - 0.055), 0, 1.1) ** 1.15 - low * (1 - np.clip(np.abs(y) / 0.062, 0, 1) ** 2) * (np.abs(y) < 0.062)
@@ -79,11 +87,11 @@ def garment(i, x0, L, m, hw=0.185, ht=0.022, flare=1.0, sleeve=0.46, srx=0.016, 
             x = x + fold * 1.6 * N_(0, 0.10, 1) * np.clip(1.15 - V, 0, 1) + (fold * 0.35 * N_(np.sign(s) * 3, 0.034, 2) * np.clip(1.1 - V, 0, 1) if fine else 0)
             shut = V < 0.006; return np.where(shut, x * 0.08, x), np.where(shut, y * 0.97, y), np.where(shut, z + 0.012, z)
         return f
-    o = grid(f'g{i}', shell(True), 120, 150, m, None, 70, True); vv = [0, 0.012, 0.22, 0.44, 0.66, 0.82, 0.92, 1.0]
+    o = grid(f'g{i}', shell(True), 120, 150, m, None, 70, True); outwards(o); vv = [0, 0.012, 0.22, 0.44, 0.66, 0.82, 0.92, 1.0]
     U, V = np.meshgrid(np.linspace(0, 1, 13), vv); X, Y, Z = shell(False)(U, V); R = [[(X[j, k], Y[j, k], Z[j, k]) for k in range(12)] for j in range(len(vv))]; lo = loft(f'g{i}_lo', R, m, (False, False), 60); LOW[o.name] = less(lo, lambda c: c.y > -0.02); P(o)
     # the hanger: wood, its shoulders showing through the neck, a chrome hook over the rail
     hk = [(0, 0, -0.052 - drop + 0.075), (0, 0, -0.026)] + [(0, math.sin(a) * 0.0145 * -1, math.cos(a) * -0.0145) for a in np.radians([20, 60, 105, 150, 195, 240, 275])]; hk[0] = (0, 0, T0 - 0.004); P(tube(f'hk{i}', hk, 0.0017, chrome(0.5), 8, 3, 3, 1))
-    hm = mat('hang' + hang, make=lambda n: dict(col=n.mix(hang, tone(hang, 0.78), n.noise(0.02, 3, at=n.scale(n.obj(), (1, 0.12, 1)))), gloss=0.55)); P(tube(f'hg{i}', [(0, y, T0 - 0.010 - 0.055 * (abs(y) / hw) ** 1.3) for y in (-hw * 0.72, -hw * 0.4, 0, hw * 0.4, hw * 0.72)], [0.007, 0.009, 0.010, 0.009, 0.007], hm, 12, 4, 4, 1, flat=0.9))
+    hm = mat('hang' + hang, make=lambda n: dict(col=n.mix(hang, tone(hang, 0.78), n.noise(0.02, 3, at=n.scale(n.obj(), (1, 0.12, 1)))), gloss=0.55)); P(tube(f'hg{i}', [(0, y, T0 - 0.010 - 0.055 * (abs(y) / hw) ** 1.3) for y in (-hw * 0.72, -hw * 0.4, 0, hw * 0.4, hw * 0.72)], [0.0035, 0.0050, 0.0085, 0.0050, 0.0035], hm, 12, 4, 4, 1, flat=0.9))
     if sleeve:
         for s in (-1, 1):
             tip = (0, s * (hw - 0.020), T0 - 0.072); path = [tip, (0.002, s * (hw + 0.006), T0 - 0.115), (0.006, s * (hw + 0.013), T0 - 0.24 if sleeve > 0.3 else T0 - 0.15), (0.004 * s, s * (hw + 0.004), T0 - 0.06 - sleeve)]
@@ -137,7 +145,7 @@ def sc_robe():
 @thing('sc-jumpers', set='sandybay', tex=160, tris=420, cage=0.009, view=(28, 22), **O)
 def sc_jumpers():
     z = 0
-    for i, (m, w, d, h, rx, x, y) in enumerate(((knit('jb', '#d2bfab', 0.0052), 0.31, 0.27, 0.078, 2, -0.004, 0.0), (stripes('js', '#8f949a', '#e9e7e2', 0.03, 'x', 0.35), 0.30, 0.26, 0.066, -3, 0.006, 0.004), (knit('jm', '#bd98ab', 0.0048), 0.30, 0.265, 0.082, 1.5, -0.002, -0.004), (knit('jc', '#ece7de', 0.0085, deep=0.0024), 0.29, 0.25, 0.088, -2, 0.004, 0.006))):
+    for i, (m, w, d, h, rx, x, y) in enumerate(((knit('jb', '#d2bfab', 0.0125, deep=0.0030), 0.31, 0.27, 0.078, 2, -0.004, 0.0), (stripes('js', '#8f949a', '#e9e7e2', 0.03, 'x', 0.35), 0.30, 0.26, 0.066, -3, 0.006, 0.004), (knit('jm', '#bd98ab', 0.0120, deep=0.0028), 0.30, 0.265, 0.082, 1.5, -0.002, -0.004), (knit('jc', '#ece7de', 0.0165, deep=0.0040), 0.29, 0.25, 0.088, -2, 0.004, 0.006))):
         folded('j%d' % i, w, d, h, 3, m, (x, y, z), rx, seed=i + 3); z += h - 0.004
     # the top one's neck, ribbed, folded uppermost
     rb = knit('rib', '#e2dccf', 0.0042); o = tube('neck', [(math.cos(a) * 0.062 + 0.004, math.sin(a) * 0.026 - 0.082, z + 0.003 + 0.002 * math.sin(a * 2)) for a in np.linspace(0, TAU, 17)[:-1]], 0.0095, rb, 12, 4, 3, 1, True); lo = _tube('neck_lo', [Vector((math.cos(a) * 0.062 + 0.004, math.sin(a) * 0.026 - 0.082, z + 0.002)) for a in np.linspace(0, TAU, 11)[:-1]], [0.0085] * 10, rb, 4, True); LOW[o.name] = lo
@@ -146,18 +154,18 @@ def sc_jumpers():
 def sc_shoeboxes():
     """three of them, stacked; their ends (0.22 wide) to the front"""
     F = '<rect width="600" height="380" fill="%s"/>'
-    a = svg('sc_box1', 600, 380, F % '#e9e1d1' + '<rect x="60" y="70" width="480" height="240" rx="8" fill="#fbf8f0" stroke="#8a7a5c" stroke-width="5"/><text x="300" y="160" font-family="Playfair Display" font-weight="700" font-size="78" fill="#5b4a30" text-anchor="middle">Comfy Step</text><text x="300" y="222" font-family="Montserrat" font-weight="600" font-size="36" fill="#5b4a30" text-anchor="middle">LADIES 4 · WIDE FIT</text><text x="300" y="276" font-family="Montserrat" font-weight="500" font-size="30" fill="#8a7a5c" text-anchor="middle">court shoe, navy</text>')
-    b = svg('sc_box2', 600, 380, F % '#26262a' + '<text x="300" y="190" font-family="Anton" font-size="120" fill="#f4f4f2" text-anchor="middle" letter-spacing="6">STRIDE</text><rect x="110" y="225" width="380" height="8" fill="#d8b45a"/><text x="300" y="290" font-family="Montserrat" font-weight="600" font-size="38" fill="#d8b45a" text-anchor="middle">UK 4 · BLACK PATENT</text>')
-    c = svg('sc_box3', 600, 380, F % '#c4142c' + '<rect x="80" y="80" width="440" height="220" fill="#fffaf0" transform="rotate(-2 300 190)"/><text x="300" y="168" font-family="Kaushan Script" font-size="64" fill="#1a3a8a" text-anchor="middle" transform="rotate(-2 300 190)">Dancing shoes</text><text x="300" y="248" font-family="Kaushan Script" font-size="50" fill="#1a3a8a" text-anchor="middle" transform="rotate(-2 300 190)">(best ones!)</text>')
+    a = svg('sc_box1', 600, 380, F % '#e9e1d1' + '<rect x="60" y="70" width="480" height="240" rx="8" fill="#fbf8f0" stroke="#8a7a5c" stroke-width="5"/><text x="300" y="160" font-family="Playfair Display" font-weight="700" font-size="82" fill="#4a3a22" text-anchor="middle">Comfy Step</text><text x="300" y="262" font-family="Montserrat" font-weight="700" font-size="62" fill="#4a3a22" text-anchor="middle">LADIES 4</text>')
+    b = svg('sc_box2', 600, 380, F % '#26262a' + '<text x="300" y="190" font-family="Anton" font-size="170" fill="#f4f4f2" text-anchor="middle" letter-spacing="8">STRIDE</text><text x="300" y="300" font-family="Montserrat" font-weight="600" font-size="80" fill="#d8b45a" text-anchor="middle">UK 4</text>')
+    c = svg('sc_box3', 600, 380, F % '#c4142c' + '<rect x="80" y="80" width="440" height="220" fill="#fffaf0" transform="rotate(-2 300 190)"/><text x="300" y="168" font-family="Kaushan Script" font-weight="700" font-size="100" fill="#1a3a8a" text-anchor="middle" transform="rotate(-2 300 190)">Dancing</text><text x="300" y="268" font-family="Kaushan Script" font-weight="700" font-size="92" fill="#1a3a8a" text-anchor="middle" transform="rotate(-2 300 190)">shoes</text>')
     z = 0
     for i, (p, col, lid, yaw, x) in enumerate(((a, '#e8e0d0', '#d8d0c0', 1.5, 0.002), (b, '#2a2a2e', '#1a1a1e', -2.5, -0.004), (c, '#c8102e', '#a80a1e', 3, 0.004))):
         def card(n, col=col): return dict(col=n.mix(col, tone(col, 0.96), n.map(n.noise(0.15, 3), 0.35, 0.7)), gloss=0.35)
         k = mat('card%d' % i, make=card); l = mat('lid%d' % i, make=lambda n, lid=lid: dict(col=n.mix(lid, tone(lid, 0.96), n.map(n.noise(0.15, 3), 0.35, 0.7)), gloss=0.35))
         put = lambda o: place(o, (x, 0, z), (0, 0, yaw)); put(box('b%d' % i, (0.212, 0.312, 0.104), k, (0, 0, 0.052), r=0.0015, seg=2, lo=0)); put(box('l%d' % i, (0.221, 0.321, 0.040), l, (0, 0, 0.122), r=0.002, seg=2, lo=0))
-        q = grid('f%d' % i, lambda U, V: ((U - 0.5) * 0.150, 0 * U - 0.1566, 0.004 + V * 0.094), 2, 2, label('lab%d' % i, p), None); put(onto(q)); put(onto(tube('e%d' % i, [(-0.1105, -0.1605, 0.1025), (0.1105, -0.1605, 0.1025)], 0.0009, k, 6, 3, 1, 1))); z += 0.1425
-    unused = None
+        q = grid('f%d' % i, lambda U, V: ((U - 0.5) * 0.168, 0 * U - 0.1566, 0.0005 + V * 0.1005), 2, 2, label('lab%d' % i, p), None); put(onto(q)); put(onto(tube('e%d' % i, [(-0.1105, -0.1605, 0.1025), (0.1105, -0.1605, 0.1025)], 0.0009, k, 6, 3, 1, 1))); z += 0.1425
+    for o in [o for o in bpy.data.objects if o.name in LOW and not isinstance(LOW[o.name], str)]: less(LOW[o.name], lambda c: c.y > -0.10, 0.45)
 
-@thing('sc-hats', set='sandybay', tex=224, tris=1000, cage=0.007, view=(20, 24), **O)
+@thing('sc-hats', set='sandybay', tex=192, tris=1000, cage=0.007, view=(20, 24), **O)
 def sc_hats():
     """on the shelf over the coats: a straw sunhat, a burgundy felt hat, a striped scarf folded up. x along the shelf (left: the front door's end), y into the cupboard"""
     def straw(n): x, y, z = n.xyz(); r = n.math('SQRT', n.add(n.mul(x, x), n.mul(y, y))); a = n.math('ARCTAN2', x, y); w = n.mul(n.math('SINE', n.mul(n.add(r, n.mul(z, 1.0)), 900)), n.math('SINE', n.mul(a, 90))); return dict(col=n.ramp(n.add(n.mul(w, 0.25), n.mul(n.noise(0.01, 3), 0.9)), [(0.2, '#a98f5c'), (0.5, '#d9c594'), (0.8, '#f0e3bd')]), gloss=0.12, bump=n.bump(n.map(w, -1, 1), 0.0012))
@@ -188,20 +196,22 @@ def sc_post():
     y = [0.0]; g = random.Random(4)
     for i, col in enumerate(('#f4f0e6', '#c8102e', '#ece4d4', '#1e5a2a', '#f4f0e6', '#d9c79a', '#f4f0e6')):
         t = 0.0095; o = box('e%d' % i, (0.112, 0.150, t), mat('env' + col, col, 0.12), (g.uniform(-0.004, 0.004), g.uniform(-0.005, 0.005), y[0] + t / 2), (0, 0, g.uniform(-5, 5)), 0.003, 2, 0); place(o, (-0.03, -0.125, 0)); onto(o) if i not in (0, 3, 6) else None; y[0] += t
-    q = grid('top', lambda U, V: (-0.03 + (V - 0.5) * -0.108 * -1, -0.125 + (U - 0.5) * 0.146, 0 * U + y[0] + 0.0003), 2, 2, label('env', env, 0.12, 1.6), None); onto(q)
+    q = grid('top', lambda U, V: (-0.03 + (0.5 - V) * 0.108, -0.125 + (U - 0.5) * 0.146, 0 * U + y[0] + 0.0006), 2, 2, label('env', env, 0.12, 1.6), None); onto(q)
     place(q, (0, 0, 0)); bd = mat('band', '#c8102e', 0.3); onto(tube('band', [(-0.088, -0.12, 0.002), (-0.0885, -0.122, y[0] * 0.5), (-0.086, -0.123, y[0] + 0.0012), (-0.03, -0.124, y[0] + 0.0014), (0.026, -0.125, y[0] + 0.0012), (0.0285, -0.124, y[0] * 0.5), (0.028, -0.122, 0.002)], 0.0022, bd, 8, 3, 6, 1))
     P = svg('sc_pizza', 400, 600, '<rect width="400" height="600" fill="#ffd84a"/><rect y="0" width="400" height="130" fill="#c8102e"/><text x="200" y="92" font-family="Anton" font-size="82" fill="#fff" text-anchor="middle">PIZZA</text><circle cx="200" cy="300" r="135" fill="#d98a3a"/><circle cx="200" cy="300" r="118" fill="#f2c14e"/><g fill="#a8221c"><circle cx="150" cy="260" r="22"/><circle cx="240" cy="240" r="22"/><circle cx="262" cy="330" r="22"/><circle cx="180" cy="360" r="22"/><circle cx="205" cy="295" r="20"/></g><text x="200" y="545" font-family="Anton" font-size="92" fill="#1a3a8a" text-anchor="middle">2 for £10</text>')
     Q = svg('sc_bingo', 400, 600, '<rect width="400" height="600" fill="#6dcfcf"/><text x="200" y="140" font-family="Fredoka" font-weight="700" font-size="104" fill="#ffffff" stroke="#c8508a" stroke-width="6" text-anchor="middle">BINGO</text>' + ''.join(f'<circle cx="{x}" cy="{y_}" r="58" fill="{c}"/><circle cx="{x}" cy="{y_}" r="36" fill="#fff"/><text x="{x}" y="{y_ + 16}" font-family="Anton" font-size="46" fill="#222" text-anchor="middle">{t}</text>' for x, y_, c, t in ((110, 250, '#c8102e', '88'), (285, 270, '#ffd84a', '22'), (200, 400, '#1e88e5', '11'))) + '<text x="200" y="550" font-family="Montserrat" font-weight="700" font-size="44" fill="#1a3a4a" text-anchor="middle">Tuesdays, 2 pm</text>')
     for j, (pic, x, hh, col, r) in enumerate(((P, -0.148, 0.060, '#f5efd8', 3), (Q, -0.250, 0.042, '#eef6f4', -4))):
         def paper(n, col=col): z = n.xyz()[2]; return dict(col=n.mix(col, '#a7a08c', n.mul(n.map(n.noise(0.0016, 2, at=n.scale(n.obj(), (0.02, 0.02, 1))), 0.45, 0.65), 0.7)), gloss=0.2)
-        b = box('p%d' % j, (0.092, 0.140, hh), mat('ream%d' % j, make=paper), (0, 0, hh / 2)); place(b, (x, -0.115, 0), (0, 0, r)); t = grid('pt%d' % j, lambda U, V: ((U - 0.5) * 0.092, (V - 0.5) * 0.140, 0 * U + hh + 0.0004), 2, 2, label('leaf%d' % j, pic, 0.5, 1.6), None); place(t, (x, -0.115, 0), (0, 0, r)); onto(t); s = tube('st%d' % j, [(-0.0465, -0.008, 0.002), (-0.0468, -0.008, hh * 0.5), (-0.0465, -0.008, hh + 0.001), (0, -0.008, hh + 0.0014), (0.0465, -0.008, hh + 0.001), (0.0468, -0.008, hh * 0.5), (0.0465, -0.008, 0.002)], 0.0016, bd, 6, 3, 4, 1); place(s, (x, -0.115, 0), (0, 0, r)); onto(s)
+        b = box('p%d' % j, (0.092, 0.140, hh), mat('ream%d' % j, make=paper), (0, 0, hh / 2), r=0.0006, seg=1, lo=0); place(b, (x, -0.115, 0), (0, 0, r)); t = grid('pt%d' % j, lambda U, V: ((U - 0.5) * 0.092, (V - 0.5) * 0.140, 0 * U + hh + 0.0007), 2, 2, label('leaf%d' % j, pic, 0.5, 1.6), None); place(t, (x, -0.115, 0), (0, 0, r)); onto(t); s = tube('st%d' % j, [(-0.0465, -0.008, 0.002), (-0.0468, -0.008, hh * 0.5), (-0.0465, -0.008, hh + 0.001), (0, -0.008, hh + 0.0014), (0.0465, -0.008, hh + 0.001), (0.0468, -0.008, hh * 0.5), (0.0465, -0.008, 0.002)], 0.0016, bd, 6, 3, 4, 1); place(s, (x, -0.115, 0), (0, 0, r)); onto(s)
 
 def upper(P, tall=False):
     """a shoe's top half (its toe to -y), hollow"""
     P = np.stack([P[:, 0], P[:, 1], np.maximum(P[:, 2], 0.020)], 1)      # (its sides straight down to the sole)
     b = S.join(0.030, S.egg(P, (0, -0.062, 0.026), (0.0415, 0.060, 0.030)), S.egg(P, (0, -0.005, 0.034), (0.036, 0.070, 0.034)), S.egg(P, (0, 0.072, 0.040), (0.0335, 0.048, 0.044)))
     return b
-@thing('sc-boots', set='sandybay', tex=192, tris=760, cage=0.007, view=(28, 26), **O)
+def _up(o):
+    if o.data.polygons[0].normal.z < 0: o.data.flip_normals()
+@thing('sc-boots', set='sandybay', tex=176, tris=760, cage=0.007, view=(28, 26), **O)
 def sc_boots():
     """on the cupboard's floor: Nan's brown loafers and her long black boots, side by side, toes to the front"""
     br = leather('tan', '#3a2618', '#50341f', 0.55); bk = leather('bk', '#17171a', '#232328', 0.6); sole = mat('sole', '#1c1512', 0.25); ins = mat('ins', '#b59a78', 0.1); D = {}
@@ -209,10 +219,10 @@ def sc_boots():
     def sole_(nm, x, y, r, heel):
         for hi in (1,):
             R = [[(px, py, z) for px, py in ol(k)] for z, k in ((0.0, 0.985), (0.002, 1.0), (0.011, 1.0), (0.013, 0.985))]; o = loft(nm, [[(p[0], p[1], p[2] + (heel * float(step(p[1], -0.02, 0.05)))) for p in q] for q in R], sole); lo = loft(nm + '_lo', [[(p[0], p[1], p[2] + heel * float(step(p[1], -0.02, 0.05))) for p in q[::4]] for q in (R[0], R[3])], sole); LOW[o.name] = lo
-        h = box(nm + 'h', (0.060, 0.056, heel + 0.006), sole, (0, 0.086, (heel + 0.006) / 2), r=0.004, seg=3, lo=0); [place(q, (x, y, 0), (0, 0, r)) for q in (o, h)]
+        E8 = [(0.0255 * math.copysign(abs(math.sin(a)) ** 0.8, math.sin(a)), 0.084 - 0.0235 * math.copysign(abs(math.cos(a)) ** 0.8, math.cos(a))) for a in np.radians(np.arange(8) * 45 + 22.5)]; h = same(loft(nm + 'h', [[(px, py, 0.0) for px, py in E8], [(px * 1.06, 0.084 + (py - 0.084) * 1.06, heel + 0.006) for px, py in E8]], sole, (True, False))); [place(q, (x, y, 0), (0, 0, r)) for q in (o, h)]
     for i, (x, r) in enumerate(((0.128, 3), (0.222, -4))):      # (the loafers)
         def fn(P): z = P - (0, 0, 0.012 + 0.0); b = upper(z); hole = S.join(0.02, S.egg(z, (0, 0.045, 0.080), (0.024, 0.062, 0.042)), S.egg(z, (0, 0.085, 0.088), (0.022, 0.030, 0.046))); return np.maximum(S.cut(0.004, b, hole), 0.012 - P[:, 2])
-        o = sdf('lf%d' % i, fn, (-0.05, -0.13, 0.008), (0.05, 0.13, 0.09), br, 110, tris=170); place(o, (x, 0, 0.004), (0, 0, r)); sole_('ls%d' % i, x, 0, r, 0.010)
+        o = sdf('lf%d' % i, fn, (-0.05, -0.13, 0.008), (0.05, 0.13, 0.09), br, 110, tris=170); place(o, (x, 0, 0.004), (0, 0, r)); sole_('ls%d' % i, x, 0, r, 0.010); q = same(mesh('li%d' % i, [(0.0235 * math.sin(a), 0.052 - 0.056 * math.cos(a), 0.034) for a in np.radians(np.arange(8) * 45 + 22.5)], [tuple(range(8))], ins)); _up(q); place(q, (x, 0, 0.004), (0, 0, r))
         def on(px, py, up): zs = np.linspace(0.100, 0.012, 177); v = fn(np.stack([0 * zs + px, 0 * zs + py, zs], 1)); k = np.where(v < 0)[0]; return (px, py, (zs[k[0]] if len(k) else 0.030) + up)
         for nm, xy, rad, m, up in (('st', [(q_ * 0.036, -0.058 + 0.006 * abs(q_)) for q_ in np.linspace(-1, 1, 9)], 0.0062, br, 0.0008), ('bar', [(-0.014, -0.0585), (0, -0.0585), (0.014, -0.0585)], 0.0026, mat('gold', '#d9b25a', 0.8, True), 0.0075), ('ap', [(-0.031, -0.030), (-0.031, -0.060), (-0.026, -0.082), (-0.014, -0.097), (0, -0.101), (0.014, -0.097), (0.026, -0.082), (0.031, -0.060), (0.031, -0.030)], 0.0018, br, 0.0002)): q = tube(nm + str(i), [on(px, py, up) for px, py in xy], rad, m, 10, 4, 6, 1, flat=0.6); place(q, (x, 0, 0.004), (0, 0, r)); onto(q)
     for i, (x, r) in enumerate(((-0.085, 5), (0.018, -3))):      # (the boots)
@@ -297,17 +307,19 @@ def tray(w, d, h, m, x=0.0, y0=0.0, z0=0.0, t=0.012):
     for s in (-1, 1): board('ts%d' % s, (t, d, h), m, (x + s * (w / 2 - t / 2), y0 + d / 2, z0 + h / 2), 0.001, 0)
     board('tb', (w, t, h), m, (x, y0 + d - t / 2, z0 + h / 2), 0.001, 0)
 def sockball(nm, at, m, r=0.032, rot=0, seed=1, long=1.45, cuff=None):
-    """a pair of socks rolled into a ball, the cuff turned over"""
-    o = ball(nm, r, m, (0, 0, 0), (long, 1, 0.86), sub=5, lo=1); base._drop(o); l = lathe(nm + '_lo', [(0, -r), (r * 0.78, -r * 0.64), (r * 1.02, 0), (r * 0.78, r * 0.64), (0, r)], m, 7, None, 180); LOW.pop(l.name, None); place(l, scale=(long, 1, 0.88)); LOW[o.name] = l; puff(o, lambda P, N: noise(P, 0.022, seed, 2) * 0.0025); q = torus(nm + 'c', r * 0.72, r * 0.20, cuff or m, (r * long * 0.52, 0, 0.001), (0, 82, 6), 40, 10); q2 = tube(nm + 'f', [(-r * long * 0.75, -r * 0.55, r * 0.3), (-r * 0.2, -r * 0.86, r * 0.42), (r * long * 0.45, -r * 0.62, r * 0.30)], r * 0.10, m, 8, 3, 6, 1)
-    for k in (o, onto(q), onto(q2)): place(k, (at[0], at[1], at[2] + r * 0.86), (0, 0, rot))
+    """a pair of socks rolled into a ball, its ribbed cuff turned over the end"""
+    o = ball(nm, r, m, (0, 0, 0), (long, 1, 0.86), sub=5, lo=1); base._drop(o); l = lathe(nm + '_lo', [(0, -r), (r * 0.60, -r * 0.82), (r * 0.98, -r * 0.30), (r * 0.98, r * 0.30), (r * 0.66, r * 0.80), (0, r)], m, 9, None, 180); LOW.pop(l.name, None); place(l, rot=(0, 90, 0)); place(l, scale=(long, 1, 0.88)); LOW[o.name] = l
+    puff(o, lambda P, N: noise(P, 0.022, seed, 2) * 0.0022); c = cuff or m; E = [onto(torus(nm + 'c%d' % j, r * k, r * 0.15, c, (r * long * u, 0, 0.001), (0, 90, 0), 40, 10)) for j, (u, k) in enumerate(((0.30, 0.90), (0.48, 0.80), (0.64, 0.68)))]
+    f = tube(nm + 'f', [(r * long * math.cos(t) * 0.9 - 0.004, -r * math.sin(t) * 0.93 * 0.8, r * 0.86 * math.sin(t) * 0.62) for t in np.linspace(1.7, 3.0, 6)], r * 0.07, m, 8, 3, 6, 1)
+    for k in (o, *E, onto(f)): place(k, (at[0], at[1], at[2] + r * 0.86), (0, 0, rot))
 
 @thing('sc-chest-drawer', set='sandybay', tex=160, tris=560, cage=0.006, view=(24, 38), **O)
 def sc_chest_drawer():
     """the top drawer: y = 0 its hole's face, z = 0 the drawer's own middle; Nan's vests, tights, hankies and scarves in it"""
-    m = paintwood('grey', GREY); front('f', 0.750, 0.226, m, 0, 0.004, 0.020); bow('b', 0, -0.018, 0.020, 0.150, chrome(0.8)); wd = mat('birch', make=lambda n: dict(col=n.mix('#e6dcc6', '#d6c8ab', n.noise(0.02, 3, at=n.scale(n.obj(), (0.1, 1, 1)))), gloss=0.3)); tray(0.72, 0.36, 0.160, wd, 0, 0.004, -0.100); z = -0.087
+    m = paintwood('grey', GREY); front('f', 0.750, 0.226, m, 0, 0.004, 0.020); bow('b', 0, -0.018, 0.020, 0.150, chrome(0.8)); wd = mat('birch', make=lambda n: dict(col=n.mix('#e6dcc6', '#d6c8ab', n.noise(0.02, 3, at=n.scale(n.obj(), (0.1, 1, 1)))), gloss=0.3), texel=0.6); tray(0.72, 0.36, 0.160, wd, 0, 0.004, -0.100); z = -0.087
     ln = svg('sc_liner', 256, 256, '<rect width="256" height="256" fill="#f1e6e8"/>' + ''.join(f'<g transform="translate({x} {y}) rotate({r})"><circle r="9" fill="#d58aa0"/><circle r="4" fill="#f6dfa0"/><path d="M8 8 q14 2 18 14 q-14 0 -18 -14" fill="#9db58c"/></g>' for x, y, r in ((50, 60, 10), (180, 40, 80), (110, 140, 200), (210, 180, 300), (40, 210, 140)))); q = grid('ln', lambda U, V: ((U - 0.5) * 0.69, 0.016 + V * 0.34, 0 * U + z + 0.0006), 2, 2, mat('liner', make=lambda n: dict(col=n.img(ln, n.scale(n.uv(), (5, 2.5, 1)), 'REPEAT')[0], gloss=0.2)), None); onto(q)
     folded('v1', 0.17, 0.125, 0.040, 3, cotton('vest', '#f4f1f2', '#e2dee2'), (-0.250, 0.085, z), 2, 1); folded('v2', 0.16, 0.125, 0.034, 3, ditsy('hank', '#e4b7c8', ['#ffffff', '#c06a8c'], 0.02, 0.28), (-0.250, 0.245, z), -3, 2)
-    for i, (c, x, y, r) in enumerate((('#c87a9a', -0.095, 0.075, 80), ('#e8d8c8', -0.010, 0.080, 100), ('#8a8e92', -0.092, 0.180, 95), ('#2f2f34', -0.012, 0.190, 75), ('#b3142a', -0.092, 0.283, 90), ('#e8e4dc', -0.010, 0.290, 100))): sockball('s%d' % i, (x, y, z), knit('sk' + c, c, 0.004), 0.030, r, i + 3)
+    for i, (c, x, y, r) in enumerate((('#c87a9a', -0.095, 0.075, 80), ('#e8d8c8', -0.010, 0.080, 100), ('#8a8e92', -0.092, 0.180, 95), ('#2f2f34', -0.012, 0.190, 75), ('#b3142a', -0.092, 0.283, 90), ('#e8e4dc', -0.010, 0.290, 100))): sockball('s%d' % i, (x, y, z), knit('sk' + c, c, 0.0075, 1.7, 0.0030), 0.031, r, i + 3, 1.4, cotton('cu' + c, tone(c, 0.74), tone(c, 0.80), texel=1.7))
     folded('sc', 0.20, 0.13, 0.046, 4, ditsy('silk', '#b3142a', ['#f2d27a', '#f7efe8'], 0.026, 0.27, None, gloss=0.45), (0.205, 0.090, z), 4, 5); folded('sc2', 0.19, 0.13, 0.052, 3, knit('gr', '#8a8e92', 0.007), (0.208, 0.250, z), -3, 6)
 
 @thing('sc-dresser', set='sandybay', tex=192, tris=520, cage=0.004, view=(15, 14), **O)
@@ -343,7 +355,7 @@ def sc_bedside():
     for s in (-1, 1): board('sd%d' % s, (0.020, D, 0.474), wood('z', 8 + s, OAKY, 'x', 0.42), (s * (W / 2 - 0.010), 0, 0.292), 0.002, 0)
     board('bk', (W - 0.04, 0.010, 0.46), wood('z', 12, OAKY, 'y', k=0.7), (0, D / 2 - 0.008, 0.295), 0.001, 0); board('pl', (W - 0.02, D - 0.04, 0.056), black('pl', '#242426', 0.3), (0, 0.006, 0.028), 0.001, 0)
 def bdrawer(z_=0.0):
-    board('fr', (0.426, 0.020, 0.214), wood('x', 21, OAKY, 'y', 0.45), (0, 0.010, 0.107), 0.003, 1); knob_bar('hb', 0.121); tray(0.386, 0.325, 0.155, mat('ply', make=lambda n: dict(col=n.mix('#dfcba0', '#cdb486', n.noise(0.015, 3, at=n.scale(n.obj(), (1, 0.08, 1)))), gloss=0.3)), 0, 0.020, 0.008)
+    board('fr', (0.426, 0.020, 0.214), wood('x', 21, OAKY, 'y', 0.45), (0, 0.010, 0.107), 0.003, 1); knob_bar('hb', 0.121); tray(0.386, 0.325, 0.155, mat('ply', make=lambda n: dict(col=n.mix('#dfcba0', '#cdb486', n.noise(0.015, 3, at=n.scale(n.obj(), (1, 0.08, 1)))), gloss=0.3), texel=0.6), 0, 0.020, 0.008)
 def book(nm, w, h, t, cover, spine, at, rot, back='#7a2a2a'):
     q = [box(nm + 'p', (w - 0.006, h - 0.006, t - 0.004), mat('pages', make=lambda n: dict(col=n.mix('#f2ead6', '#cfc3a4', n.map(n.noise(0.0012, 2, at=n.scale(n.obj(), (0.02, 0.02, 1))), 0.4, 0.65)), gloss=0.05)), (0.001, 0, t / 2)), box(nm + 'b', (w, h, 0.0022), mat(nm + 'bk', back, 0.4), (0, 0, 0.0011)), box(nm + 's', (0.0022, h, t), label(nm + 'sp', spine, 0.45, 1.3) if spine else mat(nm + 'bk', back, 0.4), (-w / 2 + 0.0011, 0, t / 2)), box(nm + 'c', (w, h, 0.0022), label(nm + 'cv', cover, 0.5, 1.8), (0, 0, t - 0.0011))]
     for o in q: place(o, at, (0, 0, rot))
@@ -377,13 +389,13 @@ def sc_drawer_c():
     """a bedside's bottom drawer: socks, rolled in pairs"""
     bdrawer(); z = 0.021; K = [('#f1ece0', '#c8102e'), ('#4a4c52', None), ('#c8102e', '#ffffff'), ('#6a8ab0', '#f1ece0'), ('#2f3a5a', '#d8b45a'), ('#c79aae', None), ('#8a8f86', '#3c4038'), ('#e8d9b8', None)]
     for i, (a, b) in enumerate(K):
-        x, y = -0.132 + (i % 4) * 0.088, 0.105 + (i // 4) * 0.130; m = stripes('ss%d' % i, a, b, 0.014, 'x', 0.4, deep=0.0009) if b and i % 3 != 1 else knit('kn%d' % i, a, 0.0045); sockball('s%d' % i, (x, y, z), m, 0.035, 90 + (-1) ** i * 9, i + 1, 1.5, knit('kc%d' % i, b or a, 0.004))
+        x, y = -0.132 + (i % 4) * 0.088, 0.105 + (i // 4) * 0.130; m = stripes('ss%d' % i, a, b, 0.016, 'y', 0.4, deep=0.0009, texel=1.7) if b and i % 3 != 1 else knit('kn%d' % i, a, 0.0075, 1.7, 0.0030); sockball('s%d' % i, (x, y, z), m, 0.035, 90 + (-1) ** i * 9, i + 1, 1.4, cotton('kc%d' % i, b or tone(a, 0.74), None, texel=1.7))
 
 
 # ------------------------------------------------------------------ BOTH BEDROOMS: the radiators, the little telly, the tie-backs, the switches and sockets, the doors' levers
-@thing('sc-radiator', set='sandybay', tex=192, tris=330, cage=0.006, view=(30, 24), **O)
+@thing('sc-radiator', set='sandybay', tex=192, tris=330, cage=0.013, view=(30, 24), **O)
 def sc_radiator(): rad(1.0, 0.17, 20)
-@thing('sc-radiator-s', set='sandybay', tex=128, tris=330, cage=0.006, view=(30, 24), **O)
+@thing('sc-radiator-s', set='sandybay', tex=160, tris=330, cage=0.013, view=(30, 24), **O)
 def sc_radiator_s(): rad(0.6, 0.13, 12)
 def rad(W, Z0, P, H=0.50):
     """a double panel radiator, W x 0.5: the wall at y = 0, the floor at z = 0 (its underside at Z0); its thermostat on the right, its pipes to the floor"""
@@ -408,7 +420,7 @@ def sc_tv():
     """the little bedroom telly on its arm: the wall at y = 0, z = 0 its middle; 0.6 x 0.36, its screen 0.186 out"""
     bk = black('case', '#141517', 0.55); W, H, Y = 0.60, 0.36, -0.186; fr = black('bezel', '#0d0e10', 0.8)
     b = box('case', (W, 0.026, H), bk, (0, Y + 0.0145, 0), r=0.004, seg=3, lo=1); h = box('hump', (0.40, 0.024, 0.24), bk, (0, Y + 0.038, -0.03), r=0.008, seg=3, lo=1)
-    s = grid('scr', lambda U, V: ((U - 0.5) * (W - 0.022), 0 * U + Y + 0.0004, -H / 2 + 0.022 + V * (H - 0.033)), 2, 2, mat('screen', make=lambda n: (lambda u, v, _: dict(col=n.mix('#0a0c10', '#1d2530', n.map(n.add(n.mul(u, 0.7), n.mul(v, 0.9)), 0.55, 1.35)), gloss=0.95))(*n.xyz(n.uv()))), None); onto(s)
+    s = grid('scr', lambda U, V: ((U - 0.5) * (W - 0.022), 0 * U + Y + 0.0004, -H / 2 + 0.022 + V * (H - 0.033)), 2, 2, mat('screen', make=lambda n: (lambda u, v, _: dict(col=n.mix('#0b0d11', '#161c25', n.map(n.add(n.mul(u, 0.7), n.mul(v, 0.9)), 0.55, 1.35)), gloss=0.62))(*n.xyz(n.uv()))), None); onto(s)
     for i, (w, h_, x, z) in enumerate(((W - 0.004, 0.010, 0, H / 2 - 0.006), (W - 0.004, 0.020, 0, -H / 2 + 0.011), (0.010, H - 0.004, -W / 2 + 0.006, 0), (0.010, H - 0.004, W / 2 - 0.006, 0))): onto(box('bz%d' % i, (w, 0.004, h_), fr, (x, Y - 0.0004, z), r=0.0012, seg=2))
     onto(text('logo', 'BUSH', 0.013, 0.0004, mat('silv', '#c9cdd0', 0.8, True), (0, Y - 0.0028, -H / 2 + 0.011))); onto(ball('led', 0.0022, mat('ledr', '#ff3a28', 0.8), (0.27, Y - 0.0026, -H / 2 + 0.011), sub=2))
     for i in range(16): onto(box('vt%d' % i, (0.018, 0.0012, 0.003), mat('vent', '#050506', 0.05), (-0.17 + i * 0.0227, Y + 0.0508, 0.065)))
@@ -499,7 +511,7 @@ def sc_oakchest():
     board('core', (W - 0.046, D - 0.03, 0.770), black('dk', '#2a1c0e', 0.1), (0, 0.010, 0.437), 0.001, 0); board('pl', (W - 0.046, 0.018, 0.050), wood('x', 14, P, 'y', k=0.8), (0, Y + 0.030, 0.026), 0.001, 0)
     for i in range(3): z = 0.052 + 0.128 + i * 0.2585; board('fr%d' % i, (W - 0.054, 0.020, 0.250), wood('x', 20 + i, P, 'y', 0.42), (0, Y + 0.008, z), 0.0028, 1); knob_bar('h%d' % i, z + 0.060, Y - 0.002, 0.170)
 
-@thing('sc-ottoman', set='sandybay', tex=224, tris=620, cage=0.010, view=(28, 24), **O)
+@thing('sc-ottoman', set='sandybay', tex=224, tris=620, cage=0.021, view=(28, 24), **O)
 def sc_ottoman():
     """the buttoned ottoman at the foot of the bed: 1.32 x 0.47, 0.485 to its top, cream-gold weave, piped, on little dark feet"""
     m = cloth('weave', '#e3d09a', 1.0, 0.84, 1.10); top = cloth('weavet', '#ecdcab', 1.2, 0.86, 1.08); pp = cloth('pipe', '#c4ae74'); W, D = 1.32, 0.47
@@ -524,7 +536,7 @@ def sc_ottoman():
 @thing('sc-curtain', set='sandybay', tex=224, tris=900, cage=0.014, view=(24, 4), **O)
 def sc_curtain():
     """one yellow curtain of the pair, floor length, pinch-pleated on its rings: the wall at y = 0, the floor at z = 0, the pole at z = 2.27, y = -0.12; 0.5 wide"""
-    TOP = 2.232; ln = weave('linen', lambda n, x, y, z: (lambda a, b: n.mix(n.mix('#e8d9a4', '#f3e8c2', n.map(n.add(n.mul(a, 0.5), n.mul(b, 0.5)), 0.35, 0.65)), '#d2bd7c', n.map(z, 2.045, 2.052)))(n.noise(0.004, 3, at=n.scale(n.obj(), (1, 1, 0.08))), n.noise(0.004, 3, at=n.scale(n.obj(), (0.08, 0.08, 1)))), 0.08, 1.0, 0.0009); K = 6
+    TOP = 2.232; ln = weave('linen', lambda n, x, y, z: (lambda a, b: n.mix(n.mix('#e8d9a4', '#f3e8c2', n.map(n.add(n.mul(a, 0.5), n.mul(b, 0.5)), 0.35, 0.65)), '#e0cd92', n.map(z, 2.045, 2.052)))(n.noise(0.004, 3, at=n.scale(n.obj(), (1, 1, 0.08))), n.noise(0.004, 3, at=n.scale(n.obj(), (0.08, 0.08, 1)))), 0.08, 1.0, 0.0009); K = 6
     def f(U, V):
         z = 0.012 + V * (TOP - 0.012); v = np.clip((TOP - z) / TOP, 0, 1); ph = U * K * TAU; low = step(v, 0.04, 0.35); a = 0.030 + 0.016 * low; w = 0.21 + 0.040 * low; wander = 0.5 * np.sin(U * 9 + 1) * low
         s = np.sin(ph + wander); pinch = np.exp(-((v - 0.045) / 0.030) ** 2); y = -0.105 - a * s * (1 - 0.35 * pinch) - 0.010 * np.sin(ph * 2 + 0.6) * low; x = (U - 0.5) * 2 * w + 0.010 * np.cos(ph) * (0.4 + low)
@@ -573,9 +585,9 @@ def sc_rug():
         x, y, z = n.xyz(); ax = n.math('SUBTRACT', W, x); ay = n.math('SUBTRACT', D / 2, n.math('ABSOLUTE', y)); e = n.math('MINIMUM', ax, ay); rib = n.math('SINE', n.mul(y, TAU / 0.011)); tw = n.noise(0.02, 3); base_ = n.mix('#ecdfbd', '#f7efd8', n.map(n.add(n.mul(tw, 0.7), n.mul(n.map(rib, -1, 1), 0.3)), 0.35, 0.65)); band = lambda a, b: n.mul(n.map(e, a - 0.004, a + 0.004), n.map(e, b - 0.004, b + 0.004, 1, 0))
         dia = lambda s: n.add(n.math('ABSOLUTE', n.math('SUBTRACT', n.math('FRACT', n.math('DIVIDE', x, s)), 0.5)), n.math('ABSOLUTE', n.math('SUBTRACT', n.math('FRACT', n.math('DIVIDE', y, s)), 0.5))); d1 = dia(0.10); d2 = dia(0.40)
         c = n.mix(base_, '#e2c987', n.mul(n.map(n.math('ABSOLUTE', n.math('SUBTRACT', d2, 0.36)), 0.020, 0.035, 1, 0), n.map(e, 0.27, 0.28))); c = n.mix(c, '#d9b765', n.mul(n.map(d2, 0.10, 0.12, 1, 0), n.map(e, 0.27, 0.28))); c = n.mix(c, '#ffffff', band(0.05, 0.14)); c = n.mix(c, '#d9b765', n.mul(n.map(d1, 0.26, 0.30, 1, 0), band(0.05, 0.14))); c = n.mix(c, '#cfa94f', band(0.17, 0.185)); c = n.mix(c, '#cfa94f', band(0.205, 0.212)); return dict(col=c, gloss=0.04, bump=n.bump(n.add(n.mul(n.map(rib, -1, 1), 0.6), n.mul(n.noise(0.004, 3), 0.4)), 0.0016))
-    m = mat('rug', make=rg); o = grid('top', lambda U, V: (U * W, (V - 0.5) * D, 0.0085 + 0 * U - 0.004 * ((U > 0.9999) | (np.abs(V - 0.5) > 0.4999))), 40, 60, m, (2, 2)); LOW[o.name].data.transform(Matrix.Identity(4))
-    for s in (-1, 1): q = grid('ed%d' % s, lambda U, V, s=s: (U * W, 0 * U + s * D / 2, V * 0.0047), 2, 1, m, (1, 1)); _facing(q, (0, s, 0))
-    q = grid('ede', lambda U, V: (0 * U + W, (U - 0.5) * D, V * 0.0047), 2, 1, m, (1, 1)); _facing(q, (1, 0, 0)); fr = mat('fringe', make=lambda n: dict(col=n.mix('#d8cba6', '#f6eed8', n.map(n.noise(0.004, 3, at=n.scale(n.obj(), (0.15, 1, 1))), 0.3, 0.7)), gloss=0.03, bump=n.bump(n.noise(0.003, 2, at=n.scale(n.obj(), (0.1, 1, 1))), 0.0012)), texel=0.8); g = random.Random(3); N_ = 48
+    m = mat('rug', make=rg); o = grid('top', lambda U, V: (U * W, (V - 0.5) * D, 0.0085 + 0 * U), 40, 60, m, (2, 2)); LOW[o.name].data.transform(Matrix.Identity(4))
+    for s in (-1, 1): q = grid('ed%d' % s, lambda U, V, s=s: (U * W, 0 * U + s * D / 2, V * 0.0085), 2, 1, m, (1, 1)); _facing(q, (0, s, 0))
+    q = grid('ede', lambda U, V: (0 * U + W, (U - 0.5) * D, V * 0.0085), 2, 1, m, (1, 1)); _facing(q, (1, 0, 0)); fr = mat('fringe', make=lambda n: dict(col=n.mix('#d8cba6', '#f6eed8', n.map(n.noise(0.004, 3, at=n.scale(n.obj(), (0.15, 1, 1))), 0.3, 0.7)), gloss=0.03, bump=n.bump(n.noise(0.003, 2, at=n.scale(n.obj(), (0.1, 1, 1))), 0.0012)), texel=0.35); g = random.Random(3); N_ = 48
     for i in range(N_):
         y = (i + 0.5) / N_ * D - D / 2; j, L = g.uniform(-0.010, 0.010), g.uniform(0.042, 0.054); P = [(W - 0.002, y, 0.006), (W + 0.012, y, 0.0075), (W + 0.028, y + j * 0.5, 0.005), (W + L, y + j, 0.0025)]; hi = tube('fr%d' % i, P, [0.0050, 0.0062, 0.0085, 0.0105], fr, 8, 3, 2, 1, flat=0.4); base._drop(hi); a = 0.0055; b = 0.0115; LOW[hi.name] = mesh('fr%d_lo' % i, [(W - 0.002, y - a, 0.0075), (W - 0.002, y + a, 0.0075), (W + L, y + j + b, 0.0045), (W + L, y + j - b, 0.0045)], [(0, 3, 2, 1)], fr, 60)
 def _facing(o, k):
@@ -586,7 +598,7 @@ def _facing(o, k):
 
 
 # ------------------------------------------------------------------ THE BATHROOM
-@thing('sc-vanity', set='sandybay', tex=256, tris=620, cage=0.006, view=(20, 12), **O)
+@thing('sc-vanity', set='sandybay', tex=224, tris=620, cage=0.006, view=(20, 12), **O)
 def sc_vanity():
     """the white gloss unit under the basin, its doors off (they swing): the wall at y = 0, 0.6 wide, 0.45 deep, 0.82 high. In it: towels, a box of tissues; the bleach, the mouthwash, the bath salts; the basin's trap"""
     W, D, H = 0.60, 0.45, 0.82; g = white('gloss', '#f7f7f5', 0.8, 0.7); i_ = white('inside', '#efefec', 0.35, 0.8); B = lambda n_, s, p, m: board(n_, s, m, p, 0.001, 0)
@@ -599,7 +611,7 @@ def sc_vanity():
     # on the shelf (x = -: the window's side): three towels, a box of tissues
     z = 0.4475
     for i, (c, d_) in enumerate((('#efe9da', 2), ('#a8121e', -2), ('#2f6d73', 3))): folded('t%d' % i, 0.200, 0.155, 0.068, 3, terry('ty' + c, c, 1.0, 0.0020, 0.006), (-0.155 + i * 0.002, -0.205, z), d_, i + 2, 1, 0.003); z += 0.064
-    tb = svg('sc_tissue', 700, 300, '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1558b0"/><stop offset="1" stop-color="#4aa3ea"/></linearGradient></defs><rect width="700" height="300" fill="url(#g)"/><path d="M0 230 q180 -90 360 -20 t340 -40 V300 H0z" fill="#ffffff" opacity=".28"/><text x="350" y="150" font-family="Lobster" font-size="110" fill="#fff" text-anchor="middle">Kleenex</text><text x="350" y="205" font-family="Montserrat" font-weight="600" font-size="34" fill="#fff" text-anchor="middle">balsam · 3 ply</text>'); q = box('tis', (0.215, 0.115, 0.062), label('tisl', tb, 0.45, 1.3), (0, 0, 0.031), r=0.001, seg=1, lo=0); o = onto(ball('ti', 0.024, mat('tw', '#fbfbf9', 0.05), (0, 0, 0.068), (1.3, 0.35, 0.8), sub=4)); s2 = onto(ball('tih', 0.040, mat('tdk', '#17324f', 0.1), (0, 0, 0.0615), (1.4, 0.42, 0.03), sub=3)); [place(k, (0.150, -0.235, 0.4475), (0, 0, -5)) for k in (q, o, s2)]
+    tb = svg('sc_tissue', 700, 300, '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1558b0"/><stop offset="1" stop-color="#4aa3ea"/></linearGradient></defs><rect width="700" height="300" fill="url(#g)"/><path d="M0 230 q180 -90 360 -20 t340 -40 V300 H0z" fill="#ffffff" opacity=".28"/><text x="350" y="150" font-family="Lobster" font-size="170" fill="#fff" text-anchor="middle">Kleenex</text><text x="350" y="236" font-family="Montserrat" font-weight="700" font-size="58" fill="#fff" text-anchor="middle">balsam</text>'); q = box('tis', (0.215, 0.115, 0.062), label('tisl', tb, 0.45, 1.3), (0, 0, 0.031), r=0.001, seg=1, lo=0); o = onto(ball('ti', 0.024, mat('tw', '#fbfbf9', 0.05), (0, 0, 0.068), (1.3, 0.35, 0.8), sub=4)); s2 = onto(ball('tih', 0.040, mat('tdk', '#17324f', 0.1), (0, 0, 0.0615), (1.4, 0.42, 0.03), sub=3)); [place(k, (0.150, -0.235, 0.4475), (0, 0, -5)) for k in (q, o, s2)]
     # on its floor: bleach, mouthwash, bath salts
     z = 0.0765; bl = svg('sc_bleach', 700, 700, '<rect width="700" height="700" fill="#f6f6f4"/><rect x="130" y="110" width="440" height="430" rx="30" fill="#1b4fa8"/><text x="350" y="260" font-family="Archivo Black" font-size="86" fill="#fff" text-anchor="middle">Domestos</text><rect x="130" y="300" width="440" height="70" fill="#e0203a"/><text x="350" y="352" font-family="Montserrat" font-weight="700" font-size="48" fill="#fff" text-anchor="middle">THICK BLEACH</text><text x="350" y="450" font-family="Montserrat" font-weight="600" font-size="40" fill="#fff" text-anchor="middle">kills germs dead</text>')
     a = turned('bl', [(0.0, 0.0), (0.036, 0.0), (0.0385, 0.004), (0.0385, 0.105), (0.033, 0.130), (0.020, 0.150), (0.017, 0.160), (0.0, 0.160)], label('bll', bl, 0.55, 1.2), [(0.0385, 0.0), (0.0385, 0.108), (0.018, 0.153), (0.018, 0.16)], 12, squash=(1.0, 0.72)); c = lathe('blc', [(0.0, 0.159), (0.0195, 0.159), (0.0195, 0.186), (0.016, 0.200), (0.0, 0.200)], mat('bcap', '#c8102e', 0.55), 48, 8); [place(k, (0.105, -0.165, z), (0, 0, 8)) for k in (a, c)]
@@ -653,7 +665,7 @@ def sc_ladder():
         A, B2 = sh(0.006), sh(-0.002); bb = np.array(lb); hiP = lambda b: (A(np.full(len(b), s * 0.105), b), B2(np.full(len(b), s * 0.105), b)); p, q = hiP(bb); V = np.concatenate([p, q]); n = len(bb); F = [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)]; o = mesh('twe%d' % s, V, F, m, 60); _facing(o, (s, 0, 0)); same(o)
     for nm, b in (('ha', 0.0), ('hb', 1.0)): p = sh(0.006)(np.array([-0.105, 0.105]), np.full(2, b)); q = sh(-0.002)(np.array([-0.105, 0.105]), np.full(2, b)); o = mesh('tw' + nm, np.concatenate([p, q]), [(0, 1, 3, 2)], m, 60); _facing(o, (0, 0, -1)); same(o)
 
-@thing('sc-bathmat', set='sandybay', tex=192, tris=420, cage=0.012, view=(28, 32), **O)
+@thing('sc-bathmat', set='sandybay', tex=128, tris=420, cage=0.012, view=(28, 32), **O)
 def sc_bathmat():
     """the red fluffy mat hung over the bath's edge: z = 0 the rim's top, y = 0 the bath's outside face (the room toward -y); 0.5 wide"""
     def fl(n): a = n.noise(0.006, 4, 0.7, distort=1.4); b = n.voronoi(0.009); h = n.add(n.mul(a, 0.55), n.mul(n.map(b, 0, 0.8, 1, 0), 0.45)); return dict(col=n.ramp(h, [(0.25, '#5e0810'), (0.5, '#a51422'), (0.75, '#d02a3a')]), gloss=0.03, bump=n.bump(h, 0.006))
@@ -664,7 +676,7 @@ def sc_bathmat():
 
 
 # ------------------------------------------------------------------ THE EN-SUITE
-@thing('sc-ensvanity', set='sandybay', tex=192, tris=260, cage=0.005, view=(24, 14), **O)
+@thing('sc-ensvanity', set='sandybay', tex=160, tris=260, cage=0.005, view=(24, 14), **O)
 def sc_ensvanity():
     """the grey gloss unit hung under the basin (hollow, for the bowl), and the lit mirror over it (its glass is the game's own mirror, 0.54 x 0.70 at z = 1.5): the wall at y = 0, the floor at z = 0"""
     W, D = 0.60, 0.42; g = mat('greyg', make=lambda n: dict(col=n.mix('#83888c', '#777c80', n.map(n.noise(0.2, 2), 0.35, 0.65)), gloss=0.8)); B = lambda n_, s, p, m, lo=0: board(n_, s, m, p, 0.0015, lo)
@@ -675,7 +687,7 @@ def sc_ensvanity():
     c = chrome(0.7); fw, fh = 0.58, 0.74; lt = mat('led', make=lambda n: dict(col='#fffdf2', gloss=0.4)); b = box('mb', (fw, 0.014, fh), c, (0, -0.007, 1.5), r=0.002, seg=2, lo=0)
     for i, (w, h, x, z) in enumerate(((fw - 0.006, 0.020, 0, fh / 2 - 0.013), (fw - 0.006, 0.020, 0, -fh / 2 + 0.013), (0.020, fh - 0.006, -fw / 2 + 0.013, 0), (0.020, fh - 0.006, fw / 2 - 0.013, 0))): onto(box('lb%d' % i, (w, 0.002, h), lt, (x, -0.0148, 1.5 + z), r=0.0006, seg=1))
     onto(grid('gl', lambda U, V: ((U - 0.5) * 0.54, 0 * U - 0.0146, 1.5 + (V - 0.5) * 0.70), 2, 2, mat('glass', '#c6d0d4', 0.95, True, texel=0.4), None))
-@thing('sc-ensrail', set='sandybay', tex=192, tris=560, cage=0.006, view=(24, 6), **O)
+@thing('sc-ensrail', set='sandybay', tex=160, tris=560, cage=0.006, view=(24, 6), **O)
 def sc_ensrail():
     """the en-suite's towel rail (0.5 x 1.1, its foot at 0.45): a cream bath towel over the top, a little red one lower down. The wall at y = 0, the floor at z = 0"""
     c = chrome(0.7); W, Y0, H = 0.5, 0.45, 1.1
@@ -704,14 +716,14 @@ def sc_ensglass():
 
 
 # ------------------------------------------------------------------ THE CORRIDOR, THE AIRING CUPBOARD
-@thing('sc-mat', set='sandybay', tex=192, tris=44, cage=0.004, view=(24, 44), **O)
+@thing('sc-mat', set='sandybay', tex=160, tris=44, cage=0.009, view=(24, 44), **O)
 def sc_mat():
     """the black ribbed mat inside the front door: 0.92 x 0.56"""
     W, D = 0.92, 0.56; r = mat('rub', make=lambda n: dict(col=n.mix('#141517', '#1f2022', n.noise(0.03, 3)), gloss=0.35)); box('b', (W, D, 0.011), r, (0, 0, 0.0055), r=0.0045, seg=3, lo=1)
     def pile(n): a = n.noise(0.003, 4, 0.75); g = n.noise(0.09, 4); return dict(col=n.mix(n.ramp(a, [(0.3, '#1c1d20'), (0.6, '#3a3c40'), (0.8, '#5a5c60')]), '#8a7a62', n.mul(n.map(g, 0.56, 0.75), 0.28)), gloss=0.03, bump=n.bump(a, 0.0014))
-    p = mat('pile', make=pile); N_ = 23
-    for i in range(N_): onto(box('r%d' % i, (W - 0.07, 0.0145, 0.005), p, (0, (i - (N_ - 1) / 2) * 0.0212, 0.0125), r=0.0022, seg=3))
-@thing('sc-cylinder', set='sandybay', tex=192, tris=760, cage=0.007, view=(28, 12), **O)
+    p = mat('pile', make=pile); N_ = 15
+    for i in range(N_): onto(box('r%d' % i, (W - 0.07, 0.0215, 0.006), p, (0, (i - (N_ - 1) / 2) * 0.0325, 0.0122), r=0.0022, seg=3))
+@thing('sc-cylinder', set='sandybay', tex=160, tris=760, cage=0.007, view=(28, 12), **O)
 def sc_cylinder():
     """the hot-water cylinder in its white jacket, 0.44 across, its middle at x = y = 0, the floor at z = 0; its copper pipes up the back, its thermostat strapped on, the immersion heater's cap and lead on top; the white expansion vessel (hung beside it, x = +0.31, up at 1.24)"""
     jk = mat('foam', make=lambda n: dict(col=n.mix('#f5f5f1', '#dfdfd9', n.map(n.noise(0.08, 4), 0.35, 0.7)), gloss=0.3, bump=n.bump(n.add(n.mul(n.noise(0.03, 3), 0.7), n.mul(n.noise(0.008, 2), 0.3)), 0.004))); P = [(0.0, 0.05), (0.205, 0.05), (0.218, 0.062), (0.220, 0.10), (0.220, 1.02), (0.214, 1.062), (0.190, 1.105), (0.140, 1.136), (0.07, 1.149), (0.0, 1.150)]
@@ -744,10 +756,11 @@ def sc_linen_b():
 
 
 def close_up():
-    """the wardrobe's clothes, pushed together along their rail"""
-    import json; p = os.path.join(base.WORK, 'out', 'sc-robe.npz'); D = dict(np.load(p)); v = D['v']
-    if np.ptp(v[:, 0]) < 1.5: return      # (already are)
-    i = np.clip(np.round((v[:, 0] - SPREAD[0]) / SPREAD[1]), 0, 8); v[:, 0] += CLOSE[0] - SPREAD[0] + i * (CLOSE[1] - SPREAD[1]); M = json.loads(str(D['meta'])); M['size'][0] = round(float(np.ptp(v[:, 0])), 4); D['meta'] = np.array(json.dumps(M)); np.savez_compressed(p, **D); print('sc-robe pushed together:', M['size'])
+    """the wardrobe's clothes, pushed together along their rail, and no deeper than the wardrobe is (a sleeve came through its sliding door)"""
+    import json; p = os.path.join(base.WORK, 'out', 'sc-robe.npz'); D = dict(np.load(p)); v = D['v']; M = json.loads(str(D['meta']))
+    if np.ptp(v[:, 0]) > 1.5: i = np.clip(np.round((v[:, 0] - SPREAD[0]) / SPREAD[1]), 0, 8); v[:, 0] += CLOSE[0] - SPREAD[0] + i * (CLOSE[1] - SPREAD[1])
+    if np.ptp(v[:, 2]) > 0.37: v[:, 2] *= 0.352 / np.ptp(v[:, 2])
+    M['size'] = [round(float(np.ptp(v[:, k])), 5) for k in range(3)]; D['meta'] = np.array(json.dumps(M)); np.savez_compressed(p, **D); print('sc-robe pushed together:', M['size'])
 if __name__ == '__main__':
     make()
     if 'sc-robe' in sys.argv and '-q' not in sys.argv: close_up()
