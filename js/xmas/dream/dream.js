@@ -14,7 +14,7 @@ import * as THREE from 'three';
 const V = () => new THREE.Vector3();
 export class Dream {
   // g: main.js's game (g.player, g.cast, g.room, g.scene, g.physics, g.teddy). o: { driving, camera, renderer, hud, app, touch, carols, loose, hint(t), hold(on), restart(), xr() }
-  constructor(g, o) { this.g = g; this.o = o; this.phase = 'off'; this.t = 0; this.car = null; this.steal = this.guns = this.cops = this.show = null; this.isReady = false; this.loading = null; this.dead = false; this.health = 1; this.stars = 0; this.downed = 0; this.hurtT = 99; this.heat = 0; this.lost = false; this.seenT = null; this.slow = 1; this._at = V(); this._v = V(); this._was = null; }
+  constructor(g, o) { this.g = g; this.o = o; this.phase = 'off'; this.t = 0; this.car = null; this.steal = this.guns = this.cops = this.show = null; this.isReady = false; this.loading = null; this.dead = false; this.health = this.top = 1; this.stars = 0; this.downed = 0; this.hurtT = 99; this.heat = 0; this.lost = false; this.seenT = null; this.slow = 1; this._at = V(); this._v = V(); this._was = null; }
   static async open(g, o) { const d = new Dream(g, o), { Steal } = await import('./steal.js'); if (!d.dead) d.steal = new Steal(d); return d; }
   get on() { return this.phase === 'on'; }
   get player() { return this.g.player; }
@@ -27,9 +27,9 @@ export class Dream {
   load() { return this.loading || (this.loading = (async () => { const [a, b, c] = await Promise.all([import('./guns.js'), import('./cops.js'), import('./show.js')]); if (this.dead) return;
     this.guns = new a.Guns(this); this.cops = new b.Cops(this); this.show = new c.Show(this); await Promise.all([this.guns.ready(), this.cops.ready(), this.show.ready()]); this.isReady = !this.dead; })().catch(e => { this.loading = null; console.warn('dream', e); })); }
   // you've driven off
-  start() { if (this.phase === 'on' || !this.isReady) return; this.phase = 'on'; this.t = 0; this.health = 1; this.hurtT = 99; this.stars = 1; this.downed = 0; this.heat = 0; this.lost = false; this.seenT = null; this.slow = 1; for (const p of [this.show, this.guns, this.cops]) p.start(); }
+  start() { if (this.phase === 'on' || !this.isReady) return; this.phase = 'on'; this.t = 0; this.health = this.top = 1; this.hurtT = 99; this.stars = 1; this.downed = 0; this.heat = 0; this.lost = false; this.seenT = null; this.slow = 1; for (const p of [this.show, this.guns, this.cops]) p.start(); }
   // you've been shot (n: how much of you, 0 to 1; from: where from). It comes back if you're left alone
-  hurt(n, from = null) { if (!this.on) return; this.spotted(); this.health = Math.max(0, this.health - n); this.hurtT = 0; this.show.hurt(n, from); if (this.health <= 0) this.end(); }
+  hurt(n, from = null) { if (!this.on) return; this.spotted(); this.health = Math.max(0, this.health - n); this.top = Math.max(0, this.top - n * 0.5); this.hurtT = 0; this.show.hurt(n, from); if (this.health <= 0) this.end(); }
   end() { if (this.phase !== 'on') return; this.phase = 'over'; this.show.over(() => this.back()); }
   // GO BACK TO NAN'S: all of it put away, and the game begun again at her door
   back() { this.stop(); this.o.restart(); }
@@ -44,7 +44,8 @@ export class Dream {
   update(dt) { if (this.dead) return; const D = this.o.driving, now = D && D.now; this.t += dt; if (this.steal) this.steal.update(dt);
     if (this.phase === 'stolen' && now && now.stolen && Math.abs(now.v) > 1.2) this.start();      // (not ready yet: it begins as soon as it is)
     if (!this.show) return; const a = this.at; if (this._was && dt > 0) this._v.subVectors(a, this._was).divideScalar(dt); (this._was || (this._was = V())).copy(a);
-    if (this.phase === 'on') { this.hurtT += dt; if (this.hurtT > 5) this.health = Math.min(1, this.health + dt * 0.08); this.chase(dt); }
+    if (this.phase === 'on') { this.hurtT += dt; if (this.lost) this.top = Math.min(1, this.top + dt * 0.02); if (this.hurtT > 5) this.health = Math.max(this.health, Math.min(this.top, this.health + dt * 0.08));      // (top: half of every knock stays with you till you've lost them, so it's never a drive about for ever)
+      this.chase(dt); }
     if (this.phase === 'on' || this.phase === 'over') { this.guns.update(dt); this.cops.update(dt); this.show.update(dt / this.slow); }
     else if (this.phase === 'stolen' && this.guns.holding) this.guns.update(dt); }      // (the glove box's pistol, in your hand before you've driven off. And the ending's in slow motion, main.js goes by `slow` too: but the show runs at the ordinary speed)
 

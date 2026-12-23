@@ -29,6 +29,8 @@ export class Cops {
   get fx() { const G = this.d.guns; return G && G.fx; }
   get live() { return this.d.on; }      // (shooting, and sending more: not once you're down)
   mayShoot(c) { let n = 0; for (const o of this.cops) if (o !== c && o.mode === 'foot' && o.job === 'shoot') n++; return n < 3; }
+  // (how good they are goes up the longer it's gone on: cops_foot.js fire(). But it's never all over in the first minute: nearly done for that soon, and everything misses)
+  kind() { return this.d.t < 75 && this.d.health < 0.35; }
   shoot(a, b) { const G = this.d.guns; if (G && G.shot) G.shot(a, b, 'pistol', 0.8); }
   spotted(who, d) { this.seen = 0; this.last.x = this.you.x; this.last.z = this.you.z; if (this.d.spotted) this.d.spotted(); }
 
@@ -115,7 +117,7 @@ export class Cops {
       // (apart again: theirs gives the most; yours is only ever eased over, never into anything)
       const x = c.x + nx * least * 0.85, z = c.z + nz * least * 0.85, ok = c.into(x, z, c.ry) < Math.max(0.05, c.into(c.x, c.z, c.ry)); if (ok) { c.x = x; c.z = z; } { const q = Math.min(ok ? 0.03 : 0.10, least), mx = me.x - nx * q, mz = me.z - nz * q; if (D.into(me, mx, mz, me.ry) < 0.03) { me.x = mx; me.z = mz; } }
       const mvx = s * me.v, mvz = k * me.v, rel = (mvx - S * c.v - c.px) * nx + (mvz - K * c.v - c.pz) * nz; if (rel <= 0) continue; const J = rel * 0.62, px = me.x + nx * hl * 0.8, pz = me.z + nz * hl * 0.8, arm = (px - c.x) * nz - (pz - c.z) * nx; c.px += nx * J; c.pz += nz * J; c.pw += clamp(arm * J * -0.16, -2.2, 2.2); { const f = S * nx + K * nz; c.v += J * f * 0.5; c.px -= S * J * f * 0.5; c.pz -= K * J * f * 0.5; } const f = s * nx + k * nz; me.v -= rel * 0.36 * f; c.coolT = Math.max(c.coolT, 1.3 + Math.random() * 1.2);
-      if (rel > 1.6 && this.ramT <= 0) { this.ramT = 0.35; D.bump(rel * 0.35); _v.set(px, me.y + 0.7, pz); noise('crunch', _v, 0.35 + rel * 0.07); if (this.fx && this.fx.sparks) this.fx.sparks(_v, _n.set(-nx, 0.3, -nz)); if (rel > 7) c.hurt(Math.min(1.2, (rel - 6) * 0.14)); } } }
+      if (rel > 1.6 && this.ramT <= 0) { this.ramT = 0.35; D.bump(rel * 0.35); _v.set(px, me.y + 0.7, pz); noise('crunch', _v, 0.35 + rel * 0.07); if (this.fx && this.fx.sparks) this.fx.sparks(_v, _n.set(-nx, 0.3, -nz)); { const w = -(S * c.v * nx + K * c.v * nz); if (w > 2.5 && !this.kind()) this.d.hurt(Math.min(0.06, w * 0.008), c.pos.clone()); } if (rel > 7) c.hurt(Math.min(1.2, (rel - 6) * 0.14)); } } }
   // theirs against one another: eased apart, whatever knocked them together. The one that's being shoved by you shoves the next one along, so however many are round you, you can always push your way out
   jostle() { const D = this.driving, L = this.cars; for (let i = 0; i < 3; i++) for (let j = i + 1; j < 3; j++) { let c = L[i], o = L[j]; if (!c.on || !o.on || c.up > 0.8 || o.up > 0.8) continue; let dx = o.x - c.x, dz = o.z - c.z; if (dx * dx + dz * dz > 24) continue; const q = D.touch(c.x, c.z, Math.sin(c.ry), Math.cos(c.ry), HX, HZ, o); if (q < 0.03) continue; if (o.shove > c.shove) { const t = c; c = o; o = t; dx = -dx; dz = -dz; } const l = Math.hypot(dx, dz) || 1, m = Math.min(q, 0.12), a = c.shove, b = o.shove; c.shove = o.shove = 1;      // (only what's solid counts now, not each other)
       const go = (k, g) => { const x = k.x + dx / l * g, z = k.z + dz / l * g; if (k.into(x, z, k.ry) > Math.max(0.04, k.into(k.x, k.z, k.ry))) return false; k.x = x; k.z = z; return true; }; if (!go(o, m)) go(c, -m); else if (!(a > 0)) go(c, -m * 0.5); c.shove = a; o.shove = a > 0 ? Math.max(b, 0.2) : b; } }
