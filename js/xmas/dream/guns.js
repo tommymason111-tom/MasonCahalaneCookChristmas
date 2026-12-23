@@ -19,13 +19,13 @@ import { fist } from '../wheel.js';
 import { haptics } from '../../haptics.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = THREE.MathUtils.clamp, ease = (k) => 1 - Math.pow(1 - clamp(k, 0, 1), 3), rnd = (a = 1, b = 0) => b + Math.random() * (a - b), UP = V(0, 1, 0), X = V(1, 0, 0);
 const TAG = { teddy: true, gun: true };      // (what a hand with a gun in it is holding, as far as the rest of the game's concerned: teddy: loose.js leaves it be; gun: player.js doesn't let go of it when a button comes up)
-// every: the least time between shots; held: how often it goes off with the trigger held; power: how much of a policeman one of them is; up, back: how it kicks; at: where it sits in the picture on a screen (from your eye: right, up, ahead), tall: the same on a phone held upright, and how far it's turned in; aim, aimTall: aiming, if not just its sights under the cross (and how far its back end's dropped); zoom: aiming
+// every: the least time between shots; held: how often it goes off with the trigger held; power: how much of a policeman one of them is; up, back: how it kicks; at: where it sits in the picture on a screen (from your eye: right, up, ahead), tall: the same on a phone held upright (a fourth number: how far it's turned in); aim, aimTall: aiming, if not just its sights under the cross (and how far its back end's dropped); zoom: aiming
 export const RULES = {
   pistol: { every: 0.15, held: 0.27, power: 0.55, up: 0.17, back: 0.026, shake: 0.10, buzz: [0.55, 45], flash: 0.13, one: true, at: [0.135, -0.150, -0.43], zoom: 1.5 },
   shotgun: { every: 0.80, held: 0.80, power: 0.25, up: 0.20, back: 0.060, shake: 0.34, buzz: [1, 95], flash: 0.21, at: [0.140, -0.165, -0.30], zoom: 1.4 },
-  ak: { every: 0.105, held: 0.105, power: 0.45, up: 0.045, back: 0.024, shake: 0.10, buzz: [0.6, 40], flash: 0.15, at: [0.135, -0.170, -0.29], aimTall: [0, -0.225, -0.46, 0.17], zoom: 1.7 },
-  rpg: { every: 1.45, held: 1.45, power: 2, up: 0.10, back: 0.070, shake: 0.40, buzz: [1, 160], flash: 0.26, at: [0.185, -0.190, -0.36], aim: [0.085, -0.160, -0.37, 0.05], aimTall: [0.075, -0.185, -0.40, 0.09], zoom: 1.4 },
-  minigun: { every: 0.055, held: 0.055, power: 0.35, up: 0.016, back: 0.010, shake: 0.09, buzz: [0.55, 30], flash: 0.15, at: [0.190, -0.260, -0.30], tall: [0.115, -0.200, -0.44, 0.42], zoom: 1.3 },
+  ak: { every: 0.105, held: 0.105, power: 0.45, up: 0.045, back: 0.024, shake: 0.10, buzz: [0.6, 40], flash: 0.15, at: [0.135, -0.170, -0.29], aim: [0, -0.185, -0.42, 0.10], aimTall: [0, -0.225, -0.46, 0.17], zoom: 1.7 },
+  rpg: { every: 1.45, held: 1.45, power: 2, up: 0.10, back: 0.070, shake: 0.40, buzz: [1, 160], flash: 0.26, at: [0.185, -0.190, -0.36], aim: [0.085, -0.190, -0.42, 0.08], aimTall: [0.075, -0.185, -0.40, 0.09], zoom: 1.4 },
+  minigun: { every: 0.055, held: 0.055, power: 0.35, up: 0.016, back: 0.010, shake: 0.09, buzz: [0.55, 30], flash: 0.15, at: [0.220, -0.230, -0.42, 0.20], tall: [0.115, -0.200, -0.44, 0.42], zoom: 1.3 },
   raygun: { every: 0.42, held: 0.42, power: 1, up: 0.13, back: 0.022, shake: 0.12, buzz: [0.7, 90], flash: 0.16, one: true, at: [0.135, -0.165, -0.40], zoom: 1.4 },
 };
 const buzz = (p) => { if (haptics.on) try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };      // (a phone's own: Android's, that is)
@@ -149,7 +149,7 @@ export class Guns {
       _a.set(x + (Math.sin(this.step) * 0.010 * mv + this.lean * 0.006) * soft, y + (Math.sin(this.t * 1.9) * 0.0022 + Math.abs(Math.cos(this.step)) * 0.010 * mv - this.tipY * 0.005) * soft, z); _b.set(0, -(S.sight.y + (G.id === 'shotgun' ? 0.034 : 0.012)), S.sight.z > 0.0 ? -0.30 - S.sight.z : -0.30 - S.sight.z * 0.2); if (M) _b.set(M[0], M[1], M[2]);
       _a.lerp(_b, ease(this.ads));
       const o = 1 - ease(this.draw); _a.y -= 0.24 * o; // (pointed at whatever's in the middle, a way off)
-      _c.set(0, 0, -14).sub(_a); _c.y -= S.bore * 0.001; _c.normalize(); _m.lookAt(ZERO, _c, UP); _q.setFromRotationMatrix(_m); root.quaternion.copy(_q).multiply(_q2.setFromAxisAngle(X, K.y * (1 - 0.45 * this.ads) - 0.7 * o + this.tipY * 0.03 * soft + (M ? M[3] * ease(this.ads) : 0))).multiply(_q2.setFromAxisAngle(UP, K.x + this.lean * 0.045 * soft + (up ? up[3] * (1 - ease(this.ads)) : 0))); root.position.copy(_a).add(_c.set(0, 0, K.z).applyQuaternion(_q)); root.scale.setScalar(1);
+      _c.set(0, 0, -14).sub(_a); _c.y -= S.bore * 0.001; _c.normalize(); _m.lookAt(ZERO, _c, UP); _q.setFromRotationMatrix(_m); root.quaternion.copy(_q).multiply(_q2.setFromAxisAngle(X, K.y * (1 - 0.45 * this.ads) - 0.7 * o + this.tipY * 0.03 * soft + (M ? M[3] * ease(this.ads) : 0))).multiply(_q2.setFromAxisAngle(UP, K.x + this.lean * 0.045 * soft + (A[3] || 0) * (1 - ease(this.ads)))); root.position.copy(_a).add(_c.set(0, 0, K.z).applyQuaternion(_q)); root.scale.setScalar(1);
       if (this.fly < 1) { const k = ease(this.fly); c.updateWorldMatrix(true, false); root.position.lerpVectors(c.worldToLocal(_e.copy(this.from.p)), root.position, k); }
     }
     root.updateWorldMatrix(true, true);
