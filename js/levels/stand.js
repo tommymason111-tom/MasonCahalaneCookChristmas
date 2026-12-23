@@ -2,7 +2,7 @@
 // were, all of one material merged in 6 m patches, so a patch costs one draw however much is in it.
 //
 //   stand(k, id, x, y, z, ry, how)       one put there (the middle of its bottom at x, y, z; its front turned from +Z by ry): false if it hasn't come.
-//                                        how: { k: bigger, or [across, up, deep]; turn: [x, y, z]; out: true (it's outdoors: it throws a shadow) }
+//                                        how: { k: bigger, or [across, up, deep]; turn: [x, y, z]; out: true (it's outdoors: it throws a shadow); fit, stretch: hang.js }
 //   instead(k, id, at, old)              old() runs as it always did; if the model's here, what old() DREW is thrown away and at ([x, y, z, ry, how], or a
 //                                        list of them) is stood in its place. What it's solid by, its seats, where food appears, its lights and glow all stay.
 //                                        No model: the old shapes. id may be a list (one for each at): all of them, or none
@@ -56,10 +56,12 @@ export function carBlocks(C, x, z, ry, id, S = 1) {
 export function park(k, id, C, x, z, ry, old) { if (!things.has(id)) return old ? old() : false; const blocks = carBlocks(C, x, z, ry, id, k.sc || 1); k.blockers.push(...blocks); k.colliders.push(...blocks.cols); (k.cars || (k.cars = [])).push({ id, x, z, ry, blocks }); return true; }
 const _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _p = new THREE.Vector3(), _t = new THREE.Matrix4();
 export function matrixOf(s, SC = 1, m = _m) { const k = s.k === undefined ? 1 : s.k; _q.setFromEuler(_e.set(0, s.ry, 0)); m.compose(_p.set(s.x * SC, s.y, s.z * SC), _q, Array.isArray(k) ? _s.set(...k) : _s.set(k, k, k)); if (s.turn) m.multiply(_t.makeRotationFromEuler(_e.set(...s.turn))); return m; }
+// a frame made round an opening w x h, made to fit one W x H: its edge stays as thick as it is, only what's between is stretched (hang.js: the sign boards)
+function fitTo(g, [w, h, W, H]) { const p = g.attributes.position, f = (v, a, A) => Math.abs(v) <= a / 2 ? v * A / a : v + Math.sign(v) * (A - a) / 2; for (let i = 0; i < p.count; i++) p.setXY(i, f(p.getX(i), w, W), f(p.getY(i), h, H)); }
 export function standAll(room, scene) {
   const SC = room.scale || 1, P = new Map(), out = [];
   for (const s of room.stood || []) { const L = things.parts(s.id); if (!L) continue; matrixOf(s, SC); const key = Math.floor(s.x * SC / 12) + ',' + Math.floor(s.z * SC / 12) + (s.out ? ':out' : '');
-    for (const [g, mat] of L) { const q = g.clone().applyMatrix4(_m); q.userData = {}; const kk = key + ':' + mat.uuid, e = P.get(kk) || P.set(kk, { mat, list: [], out: !!s.out }).get(kk); e.list.push(q); } }
+    for (const [g, mat] of L) { const q = g.clone(); if (s.fit) fitTo(q, s.fit); if (s.stretch) q.scale(s.stretch, s.r || 1, s.r || 1); q.applyMatrix4(_m); q.userData = {}; const kk = key + ':' + mat.uuid, e = P.get(kk) || P.set(kk, { mat, list: [], out: !!s.out }).get(kk); e.list.push(q); } }
   for (const { mat, list, out: o } of P.values()) { const g = list.length > 1 ? mergeGeometries(list, false) : list[0]; if (list.length > 1) for (const q of list) q.dispose(); if (!g) { console.warn('stand: could not merge'); continue; }
     g.computeBoundingBox(); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.name = 'stood'; m.userData.stood = true; if (mat.transparent) m.renderOrder = 3; m.receiveShadow = !mat.transparent; m.castShadow = o && !mat.transparent; m.updateMatrixWorld(true); scene.add(m); out.push(m); }
   return out;

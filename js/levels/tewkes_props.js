@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { onLeave, step } from '../pace.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { part, WIND_TAG } from '../geo.js';
+import { along } from './hang.js';
 
 let seed = 777; export const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 onLeave(() => { seed = 777; });      // (the same house comes out just the same every time)
@@ -139,6 +140,7 @@ export function present(k, x, z, w, h, d, col, ribbon, ry = 0) {
 
 // tinsel: a fluffy rope of short glittery strips at every angle, along a (sagging) line
 export function tinsel(k, a, b, col, { sag = 0.05, r = 0.03 } = {}) {
+  const real = { 0xc62828: 'xd-tinsel-red', 0xd4af37: 'xd-tinsel-gold', 0xe8c040: 'xd-tinsel-gold' }[col]; if (real && along(k, real, a, b, { sag, len: 0.25, r: r / 0.03 })) return;
   const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), n = Math.round(A.distanceTo(B) / 0.018);
   for (let i = 0; i <= n; i++) { const t = i / n, p = new THREE.Vector3().lerpVectors(A, B, t); p.y -= sag * 4 * t * (1 - t);
     const g = new THREE.BoxGeometry(0.006, r * (0.8 + rnd() * 0.6), 0.012); g.rotateX(rnd() * 6.28); g.rotateZ(rnd() * 6.28); g.rotateY(rnd() * 6.28);
@@ -147,6 +149,7 @@ export function tinsel(k, a, b, col, { sag = 0.05, r = 0.03 } = {}) {
 
 // a paper chain hung between two points: links of alternating colours, each turned 90° to the last
 export function paperChain(k, a, b, { sag = 0.35, cols = [0xd32f2f, 0x2e7d32, 0xfbc02d, 0x1565c0, 0x8e24aa, 0xff7043], link = 0.055 } = {}) {
+  if (cols.length === 4 ? along(k, 'xd-chain-4', a, b, { sag, len: 0.22 }) : along(k, 'xd-chain-6', a, b, { sag, len: 0.33 })) return;
   const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), L = A.distanceTo(B), n = Math.round(L / link);
   const at = (t) => new THREE.Vector3().lerpVectors(A, B, t).add(new THREE.Vector3(0, -sag * 4 * t * (1 - t), 0));
   for (let i = 0; i < n; i++) { const t0 = i / n, t1 = (i + 1) / n, p0 = at(t0), p1 = at(t1), mid = p0.clone().add(p1).multiplyScalar(0.5), d = p1.clone().sub(p0);

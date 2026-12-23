@@ -30,6 +30,7 @@
 //   x 48           the white sea wall, a gate through to the promenade, the revetment, the beach, the estuary
 //   z -20.6..-26.2 Pebble Road; across it, a row of homes facing it
 import { has, stand, instead, park, heap } from './stand.js';
+import { along, dressSigns } from './hang.js';
 import { CARS as FAMCARS } from '../xmas/drive.js';
 import { size as sizeOf } from '../things.js';
 import * as THREE from 'three';
@@ -891,7 +892,7 @@ export async function buildSandyBay(scene, sel = {}) {
     cardString(k, [WB.liv[0], 2.24, ZI0 + 0.03], [WB.liv2[1], 2.24, ZI0 + 0.03], 'x', 1, rnd, 18); cardString(k, [P1 + 0.08, 2.2, KWS.z - KWS.len / 2 - 0.2], [P1 + 0.08, 2.2, D.kl.z0 - 0.15], 'z', 1, rnd, 18);
     lightString(k, [[XI1 - 0.14, 2.36, FRD.z0 - 0.3], [XI1 - 0.14, 2.36, FRD.z1 + 0.3]], { spacing: 0.12, sag: 0.1, colors: WARM, halo: 0.06, wire: null });
     await step();
-    for (let i = 0; i < 18; i++) k.parts.push(part(new THREE.IcosahedronGeometry(0.05, 0), i % 2 ? 0x1e5a2a : 0x2a6a32, [XI1 - 0.14, 2.41 - Math.sin(i / 17 * Math.PI) * 0.1, FRD.z0 - 0.3 + i * (FRD.z1 - FRD.z0 + 0.6) / 17]));
+    if (!along(k, 'xd-garland', [XI1 - 0.14, 2.41, FRD.z0 - 0.3], [XI1 - 0.14, 2.41, FRD.z1 + 0.3], { sag: 0.1, len: 0.3 })) for (let i = 0; i < 18; i++) k.parts.push(part(new THREE.IcosahedronGeometry(0.05, 0), i % 2 ? 0x1e5a2a : 0x2a6a32, [XI1 - 0.14, 2.41 - Math.sin(i / 17 * Math.PI) * 0.1, FRD.z0 - 0.3 + i * (FRD.z1 - FRD.z0 + 0.6) / 17]));
     note("JIMMY: THE WIFI IS FOR NAN'S IPAD, NOT YOUR 90GB GAME UPDATE.", 0.34, 0.13, P1 + 0.068, 1.42, D.kl.z0 - 0.4, Math.PI / 2, '#e8ffe0', '#1a5a1a', 30); await step();
     note('WIFI: SANDYBAY60PLUS. NO, NAN DOES NOT KNOW WHERE THE ROUTER IS.', 0.34, 0.14, P1 + 0.068, 1.78, D.kl.z0 - 0.4, Math.PI / 2, '#e0f0ff', '#1a3a8a', 30);
     F.socket(k, 'x', ZI1, P1 + 1.0, 0.3, -1); F.socket(k, 'x', ZI0, P1 + 1.2, 0.3, 1); RM.steelSwitch(X, 'z', P1 + 0.066, D.kl.z0 - 0.16, 1.2, 1, 2);
@@ -1116,8 +1117,8 @@ export async function buildSandyBay(scene, sel = {}) {
     { const xf = RX, hz = (TOWZ.z1 + D.kl.z0 - 0.07) / 2;
       k.parts.push(part(cyl(0.3, 0.3, 0.04, 28), 0x2b2d30, [xf - 0.02, 1.62, hz], [0, 0, Math.PI / 2])); { const m = new THREE.Mesh(new THREE.CircleGeometry(0.27, 32), new THREE.MeshLambertMaterial({ map: hangryTex() })); await step(); m.position.set(xf - 0.045, 1.62, hz); m.rotation.y = -Math.PI / 2; scene.add(m); }
       note('1:58. TWO MINUTES.', 0.3, 0.06, xf - 0.012, 2.02, hz, -Math.PI / 2, '#fffbe8', '#c8102e', 34);
-      const bx = BKD.x1 + 0.52, zf = ZI0; R(bx - 0.25, zf, bx + 0.25, zf + 0.02, 0.4, 1.55, 0x8a0a1a); R(bx - 0.25, zf, bx + 0.25, zf + 0.1, 0.04, 1.37, 0xc8102e); R(bx - 0.25, zf, bx + 0.25, zf + 0.1, 0.06, 1.72, 0xc8102e); for (const s of [-1, 1]) R(bx + s * 0.23 - 0.02, zf, bx + s * 0.23 + 0.02, zf + 0.1, 0.4, 1.55, 0xc8102e);
-      for (let i = 0; i < 18; i++) k.box(0.05, 0.03, 0.03, bx - 0.18 + (i % 6) * 0.07, 1.43 + Math.floor(i / 6) * 0.06, zf + 0.05, [0x8a1aa0, 0xffd84a, 0x2a8a4a, 0xc8102e, 0x1e88e5, 0xff7a00][i % 6], { rot: [0, 0, (i % 3 - 1) * 0.5] });
+      const bx = BKD.x1 + 0.52, zf = ZI0; const bg = stand(k, 'xd-break-sb', bx, 1.35, zf, 0); if (!bg) { R(bx - 0.25, zf, bx + 0.25, zf + 0.02, 0.4, 1.55, 0x8a0a1a); R(bx - 0.25, zf, bx + 0.25, zf + 0.1, 0.04, 1.37, 0xc8102e); R(bx - 0.25, zf, bx + 0.25, zf + 0.1, 0.06, 1.72, 0xc8102e); for (const s of [-1, 1]) R(bx + s * 0.23 - 0.02, zf, bx + s * 0.23 + 0.02, zf + 0.1, 0.4, 1.55, 0xc8102e);
+      for (let i = 0; i < 18; i++) k.box(0.05, 0.03, 0.03, bx - 0.18 + (i % 6) * 0.07, 1.43 + Math.floor(i / 6) * 0.06, zf + 0.05, [0x8a1aa0, 0xffd84a, 0x2a8a4a, 0xc8102e, 0x1e88e5, 0xff7a00][i % 6], { rot: [0, 0, (i % 3 - 1) * 0.5] }); }
       glassQuad([bx - 0.21, 1.37, zf + 0.095], [bx + 0.21, 1.37, zf + 0.095], [bx + 0.21, 1.62, zf + 0.095], [bx - 0.21, 1.62, zf + 0.095]);
       sign('IN CASE OF HANGRY NAN: BREAK GLASS', 0.46, 0.1, bx, 1.69, zf + 0.105, 0, { bg: '#c8102e', fg: '#ffffff', border: null, size: 40 }); await step();
       note('(QUALITY STREETS INSIDE. NOT THE COCONUT ONES.)', 0.42, 0.07, bx, 1.3, zf + 0.012, 0, '#ffffff', '#c8102e', 30);
@@ -1250,7 +1251,7 @@ export async function buildSandyBay(scene, sel = {}) {
       F.socket(k, 'x', ZM - DW, bx - 1.62, 0.3, -1); F.socket(k, 'x', ZM - DW, bx + 1.62, 0.3, -1); RM.steelSwitch(X, 'z', XW - DW, D.red.z1 + 0.17, 1.2, -1, 1);
       F.framed(k, 'x', ZM - DW, bx, 1.75, 1.0, 0.45, -1, TX.printTex(3)); await step();
       note("NAN'S ROOM. THE PRESENTS ARE NOT UNDER THE BED. (THEY ARE.)", 0.42, 0.16, PX(-4.2), 1.4, ZI0 + 0.012, 0, '#ffffff', '#8a1a1a', 30);
-      for (let i = 0; i < 3; i++) { const x = bx - 0.5 + i * 0.5; k.parts.push(part(sph(0.05, 8, 6), [0xc8102e, 0xd4af37, 0xc8102e][i], [x, 2.2 - (i % 2) * 0.05, ZM - DW - 0.06])); }
+      if (!stand(k, 'xd-baubles-wall', bx, 2.17, ZM - DW, Math.PI)) for (let i = 0; i < 3; i++) { const x = bx - 0.5 + i * 0.5; k.parts.push(part(sph(0.05, 8, 6), [0xc8102e, 0xd4af37, 0xc8102e][i], [x, 2.2 - (i % 2) * 0.05, ZM - DW - 0.06])); }
       /* (the little heart on its door handle: made with the door, below, so it swings with it) */
       for (const [axis, c, a0, a1, side] of [['x', ZI0, XWF, XW - DW, 1], ['x', ZM - DW, XWF, XW - DW, -1], ['z', XW - DW, ZI0, ZM - DW, -1]]) coving(axis, c, a0, a1, side);
       F.downlight(k, bx, IH, ZM - 2.4); }
@@ -1325,6 +1326,7 @@ export async function buildSandyBay(scene, sel = {}) {
     const n = 24, dz = (ZI1 - ZI0) / n;
     for (let i = 0; i < n; i++) { const za = ZI0 + i * dz, zb = za + dz, y0 = Y(Math.min(ceilAt(za), ceilAt(zb)));
       k.colliders.push({ min: new V(XC1, y0, za), max: new V(XI1, Y(VAULT) + 0.3, zb) }); } }
+  dressSigns(k); await step();      // (the notices' pins and tape, the signs' boards)
   const room = await k.finish({
     name: 'Sandy Bay',
     sky: 0xd8e4f0, ground: 0x6a8a5a, hemiI: 1.45, sun: 0xffdcb0, sunI: 2.4, sunPos: [-6, 4.2, 9], ambient: 0.42,
@@ -1522,7 +1524,9 @@ async function buildMats() {
 // Christmas cards hung on a ribbon along a wall: axis 'x' (along x at z) or 'z'; d = which way they face
 function cardString(k, a, b, axis, d, rnd, n) {
   const COL = [0xf4f0e6, 0xc8102e, 0x1e5a2a, 0x1e3a8a, 0xffffff, 0xd4af37, 0x8a1a2a];
-  if (!n) return;
+  if (!n) return; const CARDS = ['xd-cards-a', 'xd-cards-b'];
+  if (has(CARDS) && !rnd.old) { const old = () => cardString(k, a, b, axis, d, Object.assign(() => rnd(), { old: true }), n); instead(k, CARDS, null, old);      // (real cards, folded over the string with a peg: hang.js. The old ones still take their turns at rnd, so nothing after moves)
+    const flip = axis === 'x' ? (b[0] > a[0]) !== (d > 0) : (b[2] < a[2]) !== (d > 0); along(k, CARDS, flip ? b : a, flip ? a : b, { sag: 0, len: 0.99 }); return; }
   k.box(axis === 'x' ? Math.abs(b[0] - a[0]) : 0.006, 0.01, axis === 'z' ? Math.abs(b[2] - a[2]) : 0.006, (a[0] + b[0]) / 2, a[1], (a[2] + b[2]) / 2, 0xc8102e);
   for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, x = a[0] + (b[0] - a[0]) * t, z = a[2] + (b[2] - a[2]) * t, w = 0.1 + rnd() * 0.05, h = 0.13 + rnd() * 0.05, c = COL[i % COL.length], y = a[1] - h / 2 - 0.01;
     if (axis === 'x') { k.box(w, h, 0.004, x, y, z + d * 0.004, c, { rot: [0, 0, (rnd() - 0.5) * 0.15] }); k.box(w * 0.5, h * 0.4, 0.003, x, y, z + d * 0.007, [0xffffff, 0xc8102e, 0xd4af37, 0x2a8a4a][i % 4]); }
