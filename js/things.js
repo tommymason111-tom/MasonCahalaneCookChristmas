@@ -17,6 +17,7 @@ import { firstOf } from './perf.js';
 import PACKS from './thingpacks.js';
 import { makeWindy } from './wind.js';
 import { fetch } from './line.js';      // (each in its turn)
+import { sharper } from './sharper.js';
 
 const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format }, BASE = './assets/things/', HAVE = ['both', 'sandybay', 'tewkes', 'cars'];      // (HAVE: which files there are)
 const SETS = new Map(), T = new Map(), MADE = new Map();      // (a file's name -> its pictures and material; a thing -> its shape; a shape turned or sized some way)
@@ -104,7 +105,7 @@ export async function load(place) { for (const [n, S] of SETS) if (n !== 'both' 
 export function forget() { for (const S of SETS.values()) if (S.c) { S.c.dispose(); S.n.dispose(); } SETS.clear(); T.clear(); MADE.clear(); }
 //   after: (a phone) a promise to wait for first; pace: something to wait for before each goes to the graphics chip
 export async function sharpen(renderer, { after = null, pace = null } = {}) { if (PHONE && after) await after; for (const S of [...SETS.values()]) { if (!S.hi || S.sharp) continue; S.sharp = true; try { let F = await unpack(await (S.hi === 'later' ? get(at(S.name + '.hi.tex')) : S.hi)); S.hi = null; if (SETS.get(S.name) !== S) continue; if (pace) await pace();
-  for (const [k, t] of [['c', S.c], ['n', S.n]]) { const hi = levels(F, k); if (!hi.length) continue; t.dispose(); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = hi.concat(levels(S.lo, k)); t.needsUpdate = true; renderer.initTexture(t); t.mipmaps = []; } S.lo = F = null; } catch (e) { console.warn('things', S.name, e); } } }
+  for (const [k, t] of [['c', S.c], ['n', S.n]]) { const hi = levels(F, k); if (!hi.length) continue; if (!await sharper(renderer, t, hi, levels(S.lo, k), { block: F.list[k].block, pace, alive: () => SETS.get(S.name) === S })) break; } S.lo = F = null; } catch (e) { console.warn('things', S.name, e); } } }
 
 // ---------------------------------------------------------------- one of them
 export const has = (id) => T.has(id), size = (id) => { const t = T.get(id); return t ? t.r.size : null; };

@@ -10,13 +10,14 @@
 //   openSet(url)      its shape's address, and its pictures as three.js textures (the small levels first)
 //   openPic / picOf   the little picture the engine reads colours from (eyes, hair, dresses): open only while it's needed
 //   settle(url, r)    put the person's pictures on the chip now, at full size if the big levels are here yet
-//   sharpenAll(r)     the rest of the big levels, one person at a time, as they arrive
+//   sharpenAll(r)     the rest of the big levels, one person at a time, as they arrive: whoever's nearest you first (nearest: a sum for each of them, least first)
 //   fullPics(url)     the full-size pictures themselves, unpacked one after the other (only to cut a dress as cloth: skirt.js)
 import * as THREE from 'three';
 import { SMALL_DEVICE } from './letgo.js';
 import { PHONE } from './quality.js';
 import { careful } from './xmas/blackbox.js';
-import { fetch } from './line.js';      // (each in its turn)
+import { fetch, job, now } from './line.js';      // (each in its turn)
+import { sharper } from './sharper.js';
 
 const Q = (() => { try { return new URLSearchParams(location.search).get('tex'); } catch (e) { return null; } })();      // (?tex=webp / ?tex=astc: to compare)
 const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format };
@@ -35,7 +36,7 @@ const SETS = new Map();      // url -> { id, map, nrm, pic (a file), hi (a promi
 export const ready = (url) => !!idOf(url) && usable();
 export const setOf = (url) => SETS.get(url) || null;
 
-const get = async (u) => { let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 600 * (i + 1))); } } throw err; };
+const get = async (u, by = fetch) => { let err; for (let i = 0; i < 4; i++) { try { const r = await by(u); if (!r.ok) throw new Error(u + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 600 * (i + 1))); } } throw err; };
 async function unpack(blob) {
   const buf = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), n = new DataView(buf).getUint32(0, true);
   return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), at: (o, l) => new Uint8Array(buf, 4 + n + o, l) };
@@ -48,12 +49,13 @@ function texture(F, k) {
   t.onUpdate = () => { t.mipmaps = []; };      // (on the chip: the page's own copy goes)
   return t;
 }
-// the big levels download one after another, once everyone's shapes and small levels are in (so nobody's arrival waits for them)
-let queue = null; const small = [];
+// the big levels download one after another, once everyone's shapes and small levels are in (so nobody's arrival waits for them), and before the house's.
+// Whose is next is only settled as each one starts: whoever's in front of you by then
+let queue = null, who = () => 0; const small = [], due = [];
 // (a phone: not till this is done (everyone's in): their big pictures, their bodies and the house all arriving at once is more than it has room for)
 let go1; const hold = PHONE ? new Promise(r => { go1 = r; }) : null; export const go = () => { if (go1) go1(); };
 function hiFor(S) { const start = queue || (queue = Promise.resolve().then(async () => { let n = -1; while (n !== small.length) { n = small.length; await Promise.allSettled(small); await new Promise(r => setTimeout(r, 0)); } if (hold) await hold; }));
-  const p = start.then(() => get(`./assets/family/astc/${S.id}.hi.tex`)); queue = p.catch(() => {}); p.then(b => { S.hiIn = b; }, () => {}); return p; }
+  const p = new Promise((done, no) => { start.then(() => { due.push({ S, done, no }); return job(async () => { due.sort((a, b) => who(a.S.id) - who(b.S.id)); const d = due.shift(); if (d) await get(`./assets/family/astc/${d.S.id}.hi.tex`, now).then(d.done, d.no); }, 8.9); }); }); p.then(b => { S.hiIn = b; }, () => {}); return p; }
 
 export async function openSet(url, loadShape) {
   const S = { id: idOf(url), url }, base = './assets/family/astc/' + S.id;
@@ -76,19 +78,20 @@ export async function openPic(gltf) {
 export const picOf = (t) => (t ? (t.userData && t.userData.astc ? t.userData.pic || null : t.image && t.image.width && t.image.data === undefined ? t.image : null) : null);
 
 // ---- onto the chip
-async function sharpen(S, renderer) {
+async function sharpen(S, renderer, pace = null, fade = 0) {
   if (S.full || !S.hiIn) return false; S.full = true;
   try { const F = await unpack(S.hiIn); S.hiIn = null;
-    for (const k of ['map', 'nrm']) { const t = S[k], hi = levels(F, k); if (!hi.length) continue; t.dispose(); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = hi.concat(levels(S.lo, k)); t.needsUpdate = true; renderer.initTexture(t); }
+    for (const k of ['map', 'nrm']) { const t = S[k], hi = levels(F, k); if (!hi.length) continue; if (!await sharper(renderer, t, hi, levels(S.lo, k), { block: F.list.maps[k].block, pace, fade, alive: () => SETS.get(S.url) === S })) return false; }
     S.lo = null; return true;
   } catch (e) { console.warn('sharpen ' + S.id, e); S.full = 'no'; for (const k of ['map', 'nrm']) if (S.lo && !S[k].mipmaps.length) { const lv = levels(S.lo, k); S[k].dispose(); S[k].image = { width: lv[0].width, height: lv[0].height }; S[k].mipmaps = lv; S[k].needsUpdate = true; } return false; }
 }
-export async function settle(url, renderer) { const S = SETS.get(url); if (!S || S.full) return; if (S.hiIn) await sharpen(S, renderer); }
-let going = null;
+export async function settle(url, renderer, pace = null) { const S = SETS.get(url); if (!S || S.full) return; if (S.hiIn) await sharpen(S, renderer, pace); }
+let going = Promise.resolve();
 // (the graphics chip was taken away and given back: what was sent straight to it is gone, so everyone's read again)
-export function forget() { for (const S of SETS.values()) for (const t of [S.map, S.nrm]) if (t) t.dispose(); SETS.clear(); going = queue = null; small.length = 0; }
-export function sharpenAll(renderer, urls, pace, load) {
-  return (going = (going || Promise.resolve()).then(async () => { for (const u of urls) { try { await load(u); } catch (e) { continue; } const S = SETS.get(u); if (!S) continue; try { await S.hi; } catch (e) { continue; } if (S.full) continue; if (pace) await pace(); await sharpen(S, renderer); } }));
+export function forget() { for (const S of SETS.values()) for (const t of [S.map, S.nrm]) if (t) t.dispose(); SETS.clear(); queue = null; going = Promise.resolve(); small.length = due.length = 0; }
+export function sharpenAll(renderer, urls, pace, load, nearest = null) {
+  if (nearest) who = nearest;
+  return Promise.all(urls.map(async (u) => { try { await load(u); const S = SETS.get(u); if (!S) return; await S.hi; await (going = going.then(() => S.full || sharpen(S, renderer, pace, 0.25)).catch(() => {})); } catch (e) {} }));
 }
 
 // ---- the full-size pictures, from the model's own file: read one at a time, each let go of before the next

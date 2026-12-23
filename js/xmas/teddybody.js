@@ -15,6 +15,7 @@
 // by what the rest of him does. He's always breathing, and he blinks. One drawing for all of him.
 import * as THREE from 'three';
 import { canAstc } from '../famtex.js';
+import { sharper } from '../sharper.js';
 import { careful } from './blackbox.js';
 import { SMALL_DEVICE } from '../letgo.js';
 import { fetch } from '../line.js';      // (each in its turn)
@@ -44,9 +45,9 @@ export function loadTeddy() {
 export const teddyHere = () => !!KIT;
 // (the graphics chip was taken away and given back: he's fetched again by the next house)
 export function forgetTeddy() { if (KIT) { KIT.map.dispose(); KIT.nrm.dispose(); KIT.geo.dispose(); KIT.mat.dispose(); } KIT = IN = fetched = hiP = null; }
-export async function sharpenTeddy(renderer) {
+export async function sharpenTeddy(renderer, pace = null) {
   const K = KIT; if (!K || !K.lo || careful() || hiP) return; hiP = get('teddy.hi.tex');
-  try { const F = await open(await hiP); if (K !== KIT) return; for (const k of ['map', 'nrm']) { const t = K[k], hi = levels(F, k); if (!hi.length) continue; t.dispose(); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = hi.concat(levels(K.lo, k)); t.needsUpdate = true; renderer.initTexture(t); t.mipmaps = []; } K.lo = null; } catch (e) { hiP = null; console.warn('teddy: his big picture', e); }
+  try { const F = await open(await hiP); if (K !== KIT) return; for (const k of ['map', 'nrm']) { const t = K[k], hi = levels(F, k); if (!hi.length) continue; if (!await sharper(renderer, t, hi, levels(K.lo, k), { block: F.list.maps[k].block, pace, alive: () => K === KIT })) return; } K.lo = null; } catch (e) { hiP = null; console.warn('teddy: his big picture', e); }
 }
 // his shape. One list of points, and three lists of triangles one after another: near to (computers), near to (headsets and phones: a
 // third fewer points, the same fur), and further off. Which of them's drawn is only which stretch of the list, so there's nothing to swap
