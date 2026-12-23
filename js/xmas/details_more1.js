@@ -17,6 +17,7 @@
 //  M39 Charli's suitcase, covered in airline tags   M40 Paul's toolbox, a roll of string and the gaffer tape on top
 import * as THREE from 'three';
 import * as things from '../things.js';
+import { grandadPhoto } from '../portraits.js';
 import { TAU, rng, clamp } from './details_core.js';
 import { coffeeTable, looseBy, worldPos, frontDoor, sinkTap, wallsAround, inZone, patchAt } from './details_find.js';
 import { floorY, put, obj, toast, who, print, textCard, pick, drawLock, paperUV, turkeyModel } from './details_25.js';
@@ -69,6 +70,7 @@ const corner = (D, r) => (x, z) => {
 const hugging = (D, r = 0.32) => (x, z) => { for (let a = 0; a < TAU; a += 0.6) { const i = D.map.idx(x + Math.cos(a) * r, z + Math.sin(a) * r); if (i >= 0 && !D.map.isFloor(i)) return true; } return false; };
 
 export function buildMore1(D, run) {
+  grandadPhoto();      // (asked for now, there by the time its frame's drawn)
   const A = anchors(D);
   const P = (id, name, list, w, d, h, o, model) => run(id, name, () => { const s = spot(D, list, w, d, h, o); if (!s) return 'no clear surface for it'; const b = D.builder(); const r = model(b, s); if (r && r.obj) { obj(D, b, s.x, s.y, s.z, s.ry); } else put(D, b, s.x, s.y, s.z, s.ry); if (r && r.after) r.after(s); return true; });
   const lounge = [A.ct, A.lounge && [...A.lounge, 2.4]], side = [A.lounge && [...A.lounge, 2.6], A.ct, A.kc];
@@ -273,7 +275,8 @@ export function buildMore1(D, run) {
         b.box(0.07, 0.5, 0.012, 0.07, -0.25, 0.05, 0x8a1a2a); for (let i = 0; i < 6; i++) b.box(0.072, 0.012, 0.013, 0.07, -0.05 - i * 0.08, 0.05, 0x1a3a1a); b.box(0.07, 0.04, 0.012, 0.07, -0.52, 0.05, 0x8a1a2a); }
         put(D, b, w.x, Y, w.z, Math.atan2(w.nx, w.nz)); D.taps.add({ pos: new THREE.Vector3(w.x + w.nx * 0.1, Y - 0.1, w.z + w.nz * 0.1), r: 0.15, onTap: () => toast(D, '🧢 Grandad\'s cap and scarf. Still on his hook. Nan wouldn\'t have it any other way.', 4) }); return true; } } return 'no wall by the door'; }
     const s = spot(D, side, 0.17, 0.08, 0.24, { lo: 0.5, hi: 1.3 }); if (!s) return 'no room';
-    const pic = print(D, 128, 160, (g, w, h) => { g.fillStyle = '#d8ccb0'; g.fillRect(0, 0, w, h); g.fillStyle = '#5a4a3a'; g.fillRect(34, 70, 60, 80); g.fillStyle = '#e8c8a8'; g.beginPath(); g.arc(64, 52, 22, 0, TAU); g.fill(); g.fillStyle = '#8a8a8a'; g.beginPath(); g.arc(64, 42, 22, Math.PI, 0); g.fill(); g.fillStyle = '#3a2a1a'; g.font = 'italic 13px Georgia'; g.textAlign = 'center'; g.fillText('Grandad', 64, 152); });
+    const pic = print(D, 192, 248, (g, w, h) => { const im = grandadPhoto(); if (im) { const sw = im.naturalWidth * 0.74, sh = sw * h / w; g.imageSmoothingQuality = 'high'; g.drawImage(im, im.naturalWidth * 0.1, 0, sw, sh, 0, 0, w, h); return; }
+      g.fillStyle = '#e8dcc4'; g.fillRect(0, 0, w, h); g.fillStyle = '#3a2a1a'; g.font = 'italic 24px Georgia'; g.textAlign = 'center'; g.fillText('Grandad', w / 2, h / 2); });
     const b = D.builder(); b.box(0.15, 0.19, 0.014, 0, 0.1, 0, 0xc8a050, [-0.15, 0, 0]); b.print(pic, 0.12, 0.155, [0, 0.1, 0.0085], [-0.15, 0, 0]); b.box(0.012, 0.16, 0.01, 0, 0.08, -0.05, 0xc8a050, [0.5, 0, 0]);
     for (let i = 0; i < 3; i++) b.geo(new THREE.SphereGeometry(0.02, 6, 4), 0x2a6a2a, [0.06 + i * 0.012, 0.19, 0.012], [0, 0, i], [1.4, 0.5, 0.5]); for (let i = 0; i < 3; i++) b.sph(0.006, 0.065 + i * 0.008, 0.183, 0.02, 0xd01818);
     put(D, b, s.x, s.y, s.z, s.ry); D.taps.add({ pos: new THREE.Vector3(s.x, s.y + 0.1, s.z), r: 0.1, onTap: () => toast(D, '🖼️ Grandad, with a sprig of holly. Nan says Merry Christmas to him every year.', 4) }); return true; });

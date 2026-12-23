@@ -14,13 +14,14 @@
 //   the utility       worktops all round, wall cupboards, the washing machine and tumble dryer, Nan's sewing machine
 //   Grandad's office  Robert Cook's corner desk and PC, his chair, his books and files, the big bevelled mirror
 //   the dining room   the travertine marble table laid for nine, the glazed screen to the garden room (its drinks fridge, the big TV)
-import { has, stand, instead, standPresent, TOASTER_LEVER } from './stand.js';
+import { has, stand, instead, standPresent, heap, hollowed } from './stand.js';
 import { size as sizeOf, build as buildThing } from '../things.js';
 import { parts as thingParts } from '../things.js';
 import * as THREE from 'three';
 import { canvasTex } from '../textures.js';
 import { step } from '../pace.js';
 import * as TX from './tewkes_tex.js';
+import { fluffyMat } from './sandybay_tex.js';
 import { suitePiece, frame, drawers } from './tewkes_furn.js';
 import { christmasTree, present, tinsel, paperChain, rnd, stick, backing } from './tewkes_props.js';
 import { part, sph, merge, vcLambert } from '../geo.js';
@@ -70,7 +71,7 @@ export async function buildRooms(C, H) {
   // the mahogany sideboard: two cupboards, three drawers between, brass drop handles, a rope-edge top
   { const x0 = TVX - 0.72, x1 = TVX + 0.72, d = 0.46, Hs = 0.78, z0 = nZ, z1 = nZ + d;
     // (the remade one: the fixed part of it is one model; the doors' and the drawers' fronts, made at the size they come out, 1.1 across, go on to the groups that move)
-    const SBM = ['tw-sideboard', 'tw-sideboard-door', 'tw-sideboard-drawer'], MADE = has(SBM), front = (g, id, x, clear) => { if (clear) for (const c of [...g.children]) g.remove(c); for (const [geo, m] of thingParts(id)) { const o = new THREE.Mesh(geo, m); o.position.x = x; o.scale.set(1 / 1.1, 1, 1 / 1.1); g.add(o); } };
+    const SBM = ['tw-sideboard', 'tw-sideboard-door', 'tw-sideboard-drawer'], MADE = has(SBM), front = (g, id, x, clear, wide = 1) => { if (clear) for (const c of [...g.children]) g.remove(c); for (const [geo, m] of thingParts(id)) { const o = new THREE.Mesh(geo, m); o.position.x = x; o.scale.set(wide / 1.1, 1, 1 / 1.1); g.add(o); } };
     instead(k, SBM, [[TVX, 0, z0 + 0.245, 0]], () => { hollow(k, 'x', z0, 1, x0, x1, 0.06, Hs - 0.018, d, { col: MAHOG, inside: 0x5a2a1c, shelves: [0.42] }); R(x0 - 0.02, z0, x1 + 0.02, z1 + 0.03, 0.035, Hs, 0x2a120c, { collide: true }); });
     if (!MADE) for (const xx of [x0 + 0.47, x1 - 0.47]) R(xx - 0.009, z0, xx + 0.009, z1, Hs - 0.08, (Hs - 0.08) / 2 + 0.06, MAHOG);      // (the cupboards either side, the drawers between)
     stock(k, 'x', x0 + 0.03, x0 + 0.45, 0.432, z0 + 0.03, z1 - 0.04, 'crockery'); stock(k, 'x', x1 - 0.45, x1 - 0.03, 0.432, z0 + 0.03, z1 - 0.04, 'crockery'); stock(k, 'x', x0 + 0.03, x0 + 0.45, 0.078, z0 + 0.03, z1 - 0.04, 'linen'); stock(k, 'x', x1 - 0.45, x1 - 0.03, 0.078, z0 + 0.03, z1 - 0.04, 'tins');
@@ -78,10 +79,10 @@ export async function buildRooms(C, H) {
     if (!MADE) R(x0 + 0.04, z1 - 0.02, x1 - 0.04, z1 + 0.02, 0.06, 0.04, 0x2a120c);
     for (const [a, b] of [[x0 + 0.03, x0 + 0.46], [x1 - 0.46, x1 - 0.03]]) { const made = doorRow(C.scene, out.doors = out.doors || [], 'x', z1, 1, a, b, 0.1, Hs - 0.06, { n: 1, col: 0x4a2219, panel: 0x3e1c14, knob: BRASS, name: 'the sideboard' }); if (MADE) for (const q of made) front(q.group, 'tw-sideboard-door', 0.212, true); }
     const SB_FILL = [(add, b) => { for (let i = 0; i < 6; i++) add(new THREE.CylinderGeometry(0.012, 0.012, 0.24, 8), [0xc62828, 0xf4f0e6, 0xd4af37][i % 3], [-b.w * 0.35 + i * 0.05, b.y + 0.012, b.zc], [Math.PI / 2, 0, 0]); },      // candles
-      (add, b) => { for (let i = 0; i < 2; i++) add(new THREE.BoxGeometry(0.065, 0.02, 0.09), [0xc62828, 0x1e3a8a][i], [-0.15 + i * 0.1, b.y + 0.01, b.zc]); add(new THREE.BoxGeometry(0.3, 0.03, 0.22), 0xf4f0e6, [0.15, b.y + 0.015, b.zc]); },   // cards, the best napkins
-      (add, b) => { add(new THREE.BoxGeometry(0.34, 0.05, 0.24), 0x2a5a2a, [-0.15, b.y + 0.025, b.zc]); add(new THREE.BoxGeometry(0.3, 0.004, 0.2), 0xf4f0e6, [-0.15, b.y + 0.052, b.zc]); add(new THREE.BoxGeometry(0.2, 0.04, 0.2), 0xc62828, [0.2, b.y + 0.02, b.zc]); }];   // the board games
+      (add, b) => { for (let i = 0; i < 2; i++) add(new THREE.BoxGeometry(0.065, 0.02, 0.09), [0xc62828, 0x1e3a8a][i], [-0.15 + i * 0.1, b.y + 0.01, b.zc]); add(new THREE.BoxGeometry(0.18, 0.03, 0.2), 0xf4f0e6, [0.1, b.y + 0.015, b.zc]); },   // cards, the best napkins
+      (add, b) => { add(new THREE.BoxGeometry(0.23, 0.05, 0.24), 0x2a5a2a, [-0.078, b.y + 0.025, b.zc]); add(new THREE.BoxGeometry(0.2, 0.004, 0.2), 0xf4f0e6, [-0.078, b.y + 0.052, b.zc]); add(new THREE.BoxGeometry(0.13, 0.04, 0.2), 0xc62828, [0.12, b.y + 0.02, b.zc]); }];   // the board games
     if (!MADE) for (const [ya, yb] of [[0.078, 0.122], [0.278, 0.302], [0.458, 0.482], [0.638, Hs - 0.036]]) { R(x0 + 0.475, z1 - 0.02, x1 - 0.475, z1 + 0.004, yb - ya, (ya + yb) / 2, 0x4a2219); await step(); await step(); }      // (the rails round the drawers: shut, you see the drawer fronts, not into them)
-    for (let i = 0; i < 3; i++) { const y = 0.2 + i * 0.18; out.doors.push(new SlideDrawer(C.scene, { name: 'a sideboard drawer', at: [TVX, y, z1 + 0.02], out: [0, 1], w: x1 - x0 - 0.96, h: 0.16, d: 0.38, col: 0x4a2219, panel: 0x3e1c14, knob: BRASS, look: MADE ? 'bare' : 'plain', contents: SB_FILL[i] })); if (MADE) front(out.doors[out.doors.length - 1].group, 'tw-sideboard-drawer', 0); await step(); }
+    for (let i = 0; i < 3; i++) { const y = 0.2 + i * 0.18; out.doors.push(new SlideDrawer(C.scene, { name: 'a sideboard drawer', at: [TVX, y, z1 + 0.02], out: [0, 1], w: x1 - x0 - 0.96, h: 0.16, d: 0.38, col: 0x4a2219, panel: 0x3e1c14, knob: BRASS, look: MADE ? 'bare' : 'plain', contents: SB_FILL[i] })); if (MADE) front(out.doors[out.doors.length - 1].group, 'tw-sideboard-drawer', 0, false, 1.019); await step(); }
     if (!MADE) R(x0 + 0.02, z1 - 0.02, x1 - 0.02, z1 + 0.02, 0.06, 0.03, 0x2a120c);
     k.box(0.36, 0.05, 0.22, TVX, Hs + 0.05, nZ + 0.13, 0x151517); k.box(0.34, 0.012, 0.004, TVX, Hs + 0.06, nZ + 0.241, 0x2a2a30); for (let i = 0; i < 3; i++) k.box(0.014, 0.008, 0.004, TVX - 0.12 + i * 0.03, Hs + 0.04, nZ + 0.242, 0x3a3a40); for (let i = 0; i < 6; i++) k.box(0.2, 0.002, 0.006, TVX - 0.03, Hs + 0.0755, nZ + 0.06 + i * 0.025, 0x0a0a0c); k.lamp(TVX + 0.15, Hs + 0.05, nZ + 0.242, 0x40ff60, 0.006, false);        // the set-top box, behind the clock
     // the old dark-brown mantel clock (a Napoleon hat), centred under the TV: a cream face, black Roman numerals, a brass bezel, brass hands that keep the real time
@@ -125,7 +126,7 @@ export async function buildRooms(C, H) {
     const PH = [[['karen', 'lisa'], 'beach', 'Karen & Lisa'], [['joan'], 'studio', 'Nan'], [['tommy', 'charli'], 'xmas', 'Tommy & Charli'], [['sophie'], 'studio', 'Sophie'], [['jimmy'], 'studio', 'Jimmy'], [['paul', 'karen'], 'beach', 'Karen & Paul'], [['lisa', 'michael'], 'xmas', 'Lisa & Michael'], [['joan', 'karen', 'lisa'], 'studio', 'Nan & the girls'], [['tommy', 'charli', 'sophie', 'jimmy'], 'xmas', 'The grandkids']];
     PH.forEach(([who, bg, cap], i) => { const col = i % 3, row = Math.floor(i / 3), w = 0.3, h = 0.22; photo('z', BX + 0.004, 1, FZ - 0.33 + col * 0.33 + (row % 2) * 0.02, cy + 0.24 - row * 0.24, w, h, who, bg, cap, 0xf4f4f4); }); await step(); }
   await step();
-  wsign('z', BX, 1, FZ, 0.42, 0.5, 0.08, "NO, YOU CAN'T TURN THE FIRE UP. — NAN", { bg: '#fffaf0', fg: '#6a1a2a', border: null, size: 46 }); await step();
+  wsign('z', BX, 1, FZ, 0.235, 0.5, 0.08, "NO, YOU CAN'T TURN THE FIRE UP. — NAN", { bg: '#fffaf0', fg: '#6a1a2a', border: null, size: 46 }); await step();
   // stockings hung under the fire (on little hooks), one for everyone
   ['NAN', 'KAREN', 'LISA', 'PAUL', 'MICHAEL'].forEach((n, i) => { const z = FZ - 0.4 + i * 0.2, SK = 'stocking-' + (i % 4 + 1); if (has(SK)) { const s = sizeOf(SK), q = 0.32 / s[1]; stand(k, SK, BX + 0.012 + s[2] * q / 2, 0.64 - 0.32, z, PI / 2, { k: q }); return; } k.box(0.03, 0.26, 0.1, BX + 0.13, 0.48, z, [0xc62828, 0x2e7d32, 0xc62828, 0x1e5aa8, 0x2e7d32][i]); k.box(0.03, 0.06, 0.12, BX + 0.13, 0.61, z, 0xf4f4f0); k.box(0.03, 0.06, 0.08, BX + 0.13, 0.37, z + 0.04, [0xc62828, 0x2e7d32, 0xc62828, 0x1e5aa8, 0x2e7d32][i]); });
   // ---- the sofas (as the plan has them: one along the right, facing the fire; one under the front window), the wicker chair
@@ -331,8 +332,7 @@ export async function buildRooms(C, H) {
   k.label("KETTLE'S ALWAYS ON", 0.18, 0.05, [kE - 0.006, 1.2, kettle.z], [0, -PI / 2, 0], { bg: '#e8e8e8', fg: '#333', border: null, size: 44 });
   await step();
   for (let i = 0; i < 3; i++) loose('object', 'a mug', 0.3, () => k.cyl(0.04, 0.035, 0.09, kE - 0.2 + (i % 2) * 0.1, 0.965, -8.55 + Math.floor(i / 2) * 0.11, [0xf4f4f4, 0xc62828, 0x1e5aa8, 0xffd84a, 0x2e7d32, 0xf4f4f4][i], 10));
-  if (has(['toaster', 'toaster-lever'])) { const tx = kE - 0.3, tz = -8.15; stand(k, 'toaster', tx, 0.92, tz, -PI / 2); stand(k, 'toaster-lever', tx - TOASTER_LEVER[2], 0.92 + TOASTER_LEVER[1], tz + TOASTER_LEVER[0] / (k.sc || 1), -PI / 2); }
-  else { const tx = kE - 0.3, tz = -8.15; k.box(0.26, 0.15, 0.18, tx, 1.0, tz, 0xc8c8cc); k.box(0.27, 0.03, 0.19, tx, 0.935, tz, 0x2a2a2a);      // the toaster: two slots, the lever, the dial, the crumb tray
+  if (!has(['toaster', 'toaster-lever'])) { const tx = kE - 0.3, tz = -8.15; k.box(0.26, 0.15, 0.18, tx, 1.0, tz, 0xc8c8cc); k.box(0.27, 0.03, 0.19, tx, 0.935, tz, 0x2a2a2a);      // the toaster: two slots, the lever, the dial, the crumb tray
       for (const dz of [-0.04, 0.04]) k.box(0.2, 0.004, 0.025, tx, 1.077, tz + dz, 0x1a1a1a); k.box(0.02, 0.05, 0.03, tx + 0.14, 1.0, tz - 0.04, 0x1a1a1a); k.cyl(0.012, 0.012, 0.01, tx, 1.0, tz + 0.095, 0x1a1a1a, 10); k.box(0.12, 0.006, 0.04, tx + 0.02, 0.93, tz + 0.095, 0x2a2a2a); }
     { const bx = kE - 0.3, bz = -7.75, g = new THREE.CylinderGeometry(0.15, 0.15, 0.34, 18, 1, false, 0, PI); g.rotateZ(PI / 2); g.rotateY(PI / 2); k.box(0.3, 0.12, 0.34, bx, 0.98, bz, 0xc62828); k.parts.push(part(g, 0xc62828, [bx, 1.04, bz], [0, 0, 0], [1, 0.75, 1]));      // the red roll-top bread bin
       k.box(0.006, 0.02, 0.12, bx - 0.15, 1.1, bz, 0xd8d8dc); k.box(0.31, 0.012, 0.35, bx, 0.926, bz, 0x2a2a2a); } k.label('BREAD', 0.2, 0.06, [kE - 0.455, 0.99, -7.75], [0, -PI / 2, 0], { bg: '#c62828', fg: '#fff', border: null, size: 60 });
@@ -503,6 +503,7 @@ export async function buildRooms(C, H) {
     R(bx0 + 0.08, z0 + 0.08, x1 - 0.05, z1 - 0.55, 0.012, 0.565, 0xfafafa); R(bx0 + 0.12, z0 + 0.12, x1 - 0.09, z1 - 0.6, 0.008, 0.57, 0xdde8ee);
     for (let i = 0; i < 3; i++) { const za = z0 + 0.04 + i * (z1 - z0 - 0.08) / 3, zb = za + (z1 - z0 - 0.08) / 3 - 0.03; k.box(0.02, 0.4, zb - za, bx0 - 0.01, 0.25, (za + zb) / 2, OAK); k.box(0.006, 0.28, zb - za - 0.12, bx0 - 0.022, 0.25, (za + zb) / 2, 0xbc9a6a); k.cyl(0.018, 0.018, 0.03, bx0 - 0.03, 0.27, (za + zb) / 2, CHROME, 10); }
     for (const z of [z0 + 0.05, z1 - 0.05]) k.cyl(0.018, 0.018, 0.08, x1 - 0.12, 0.6, z === z0 + 0.05 ? z0 + 0.12 : z0 + 0.22, CHROME, 8); });
+    if (has('tk-bath')) hollowed(k, bx0 + 0.38 - 0.23, bx0 + 0.38 + 0.21, (z0 + z1) / 2 - 0.92, (z0 + z1) / 2 + 0.42, 0.145);
     // the striped frosted bath screen at the tap end
     { const sm = new THREE.MeshLambertMaterial({ map: stripeGlassTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide }), SCR = stand(k, 'tk-screen', bx0 + 0.04, 0.578, z0 + 0.42, -PI / 2, { k: [1.1, 1, 1.1] }); if (!SCR) Q.add(sm, 0.8, 1.45, bx0 + 0.04, 1.3, z0 + 0.42, PI / 2); C.late.push({ x0: bx0 + 0.01, x1: bx0 + 0.07, z0, z1: z0 + 0.84, y0: 0.57, y1: 2.03, hard: true, hung: true });      // (over the bath: your head stops at the glass)
       if (!SCR) k.box(0.02, 1.45, 0.02, bx0 + 0.04, 1.3, z0 + 0.02, CHROME); }
@@ -524,7 +525,7 @@ export async function buildRooms(C, H) {
       k.cyl(0.05, 0.04, 0.012, bxp + 0.15, top + 0.006, bz + 0.05, 0xf4f4f2, 12); { const g = new THREE.SphereGeometry(0.035, 10, 6); g.scale(1, 0.45, 0.7); k.parts.push(part(g, 0xf0c8d8, [bxp + 0.15, top + 0.025, bz + 0.05])); } k.cyl(0.025, 0.025, 0.1, bxp - 0.15, top + 0.05, bz + 0.05, 0x2a6ab8, 8); });
       Q.add(new THREE.MeshLambertMaterial({ map: TX.mirrorTex() }), 0.46, 0.6, bxp, 1.52, bz + 0.016, 0); k.box(0.5, 0.64, 0.02, bxp, 1.52, bz + 0.008, 0xd8dce0); k.box(0.44, 0.03, 0.1, bxp, 1.2, bz + 0.05, 0xf4f4f2);   // the mirror over it, a glass shelf
       k.blockers.push({ x0: bxp - 0.25, x1: bxp + 0.25, z0: bz, z1: bz + 0.3, y1: 0.9, soft: true }); k.colliders.push({ min: new THREE.Vector3(bxp - 0.22, top - 0.16, bz), max: new THREE.Vector3(bxp + 0.22, top, bz + 0.25) }); }
-    k.box(0.5, 0.012, 0.8, bx0 - 0.4, 0.012, -1.1, 0xe8dcc8);
+    fluffyMat(k, 0.5, 0.022, 0.8, bx0 - 0.4, 0.012, -1.1, 0xe8dcc8);
     { const g = new THREE.CylinderGeometry(0.012, 0.012, 0.5, 6); g.rotateZ(PI / 2); k.parts.push(part(g, CHROME, [1.45, 1.15, z1 - 0.05])); for (const dx of [-0.25, 0.25]) k.box(0.02, 0.02, 0.05, 1.45 + dx, 1.15, z1 - 0.025, CHROME); k.box(0.45, 0.5, 0.06, 1.45, 0.92, z1 - 0.06, 0xe8d8c0); }   // the towel rail on the front wall (not in the doorway)
     k.cyl(0.1, 0.12, 0.08, (x0 + x1) / 2, CEIL - 0.04, -1.2, 0xf8f8f4, 14); k.lamp((x0 + x1) / 2, CEIL - 0.09, -1.2, 0xfff6e8, 0.05); k.light((x0 + x1) / 2, 2.0, -1.2, 0xfff4e8, 2.0, 5);
     tinsel(k, [x0 + 0.1, 2.3, z0 + 0.04], [bx0 - 0.1, 2.3, z0 + 0.04], 0xe8c040, { sag: 0.1 }); await step();
@@ -628,16 +629,16 @@ export async function buildRooms(C, H) {
   dinnerSeats.push(...take(m0)); await step();
   { const CRACK = [0xc62828, 0x2e7d32, 0xd4af37, 0x1e5aa8, 0x8e24aa, 0xc0c0c8];
     dinnerSeats.forEach((s, i) => { const fx2 = Math.sin(s.yaw), fz2 = Math.cos(s.yaw), px = s.x + fx2 * 0.4, pz = s.z + fz2 * 0.4, rx = fz2, rz = -fx2;
-      k.cyl(0.12, 0.1, 0.012, px, TB.h + 0.006, pz, 0xfafaf6, 20); k.cyl(0.09, 0.09, 0.004, px, TB.h + 0.013, pz, 0xc62828, 18);
-      { const cc = [0xffd84a, 0xc62828, 0x2e7d32, 0x1e5aa8, 0xff7ab0][i % 5]; k.parts.push(part(new THREE.CylinderGeometry(0.065, 0.067, 0.035, 12, 1, true), cc, [px, TB.h + 0.035, pz])); }
-      { const g = new THREE.CylinderGeometry(0.02, 0.02, 0.22, 10); g.rotateZ(PI / 2); g.rotateY(-Math.atan2(rz, rx)); k.parts.push(part(g, CRACK[i % 6], [px + fx2 * 0.15, TB.h + 0.022, pz + fz2 * 0.15])); }
+      k.cyl(0.12, 0.1, 0.012, px, TB.h + 0.006, pz, 0xfafaf6, 32); k.cyl(0.09, 0.09, 0.004, px, TB.h + 0.013, pz, 0xc62828, 28);
+      { const cc = [0xffd84a, 0xc62828, 0x2e7d32, 0x1e5aa8, 0xff7ab0][i % 5]; k.parts.push(part(new THREE.CylinderGeometry(0.065, 0.067, 0.035, 24, 1, true), cc, [px, TB.h + 0.035, pz])); }
+      if (!stand(k, 'cracker', px + fx2 * 0.15, TB.h, pz + fz2 * 0.15, -Math.atan2(rz, rx))) { const g = new THREE.CylinderGeometry(0.02, 0.02, 0.22, 10); g.rotateZ(PI / 2); g.rotateY(-Math.atan2(rz, rx)); k.parts.push(part(g, CRACK[i % 6], [px + fx2 * 0.15, TB.h + 0.022, pz + fz2 * 0.15])); }
       for (const sd of [-1, 1]) k.box(0.015, 0.006, 0.18, px + rx * sd * 0.15, TB.h + 0.004, pz + rz * sd * 0.15, 0xc8c8cc, { rot: [0, s.yaw, 0] });
-      const gx = px + rx * 0.17 + fx2 * 0.1, gz = pz + rz * 0.17 + fz2 * 0.1; k.cyl(0.028, 0.028, 0.005, gx, TB.h + 0.003, gz, 0xdde8ee, 10); k.cyl(0.004, 0.004, 0.08, gx, TB.h + 0.045, gz, 0xdde8ee, 6); k.cyl(0.033, 0.022, 0.07, gx, TB.h + 0.12, gz, 0xdde8ee, 10); k.cyl(0.028, 0.02, 0.03, gx, TB.h + 0.1, gz, 0x8a1a2a, 10); }); await step();
+      const gx = px + rx * 0.17 + fx2 * 0.1, gz = pz + rz * 0.17 + fz2 * 0.1; k.cyl(0.028, 0.028, 0.005, gx, TB.h + 0.003, gz, 0xdde8ee, 24); k.cyl(0.004, 0.004, 0.08, gx, TB.h + 0.045, gz, 0xdde8ee, 10); k.cyl(0.033, 0.022, 0.07, gx, TB.h + 0.12, gz, 0xdde8ee, 24); k.cyl(0.0325, 0.0325, 0.002, gx, TB.h + 0.1548, gz, 0x8a1a2a, 24); }); await step();
     const y = TB.h, X = TB.x;   // down the middle: the turkey's waiting in the kitchen; sprouts, carrots, pigs in blankets, gravy, the candles, the crackers' hats
-    k.cyl(0.1, 0.08, 0.07, X, y + 0.035, TB.z - 0.55, 0xf4f0e6, 16); for (let i = 0; i < 14; i++) k.parts.push(part(sph(0.02, 6, 4), [0x4a7a2a, 0x5a8a34, 0x3a6a24][i % 3], [X + Math.cos(i * 2.1) * 0.05 * ((i % 4) / 3), y + 0.08, TB.z - 0.55 + Math.sin(i * 2.1) * 0.05 * ((i % 4) / 3)]));
-    k.box(0.18, 0.02, 0.28, X, y + 0.01, TB.z + 0.45, 0xf4f0e6); for (let i = 0; i < 8; i++) { const g = new THREE.CylinderGeometry(0.014, 0.014, 0.07, 8); g.rotateX(PI / 2); k.parts.push(part(g, 0xc87850, [X - 0.04 + (i % 2) * 0.08, y + 0.034, TB.z + 0.33 + Math.floor(i / 2) * 0.07])); }
-    k.cyl(0.08, 0.07, 0.05, X, y + 0.025, TB.z + 0.05, 0xf4f0e6, 16); for (let i = 0; i < 8; i++) k.box(0.012, 0.012, 0.07, X + Math.cos(i) * 0.04, y + 0.06, TB.z + 0.05 + Math.sin(i) * 0.03, 0xff7a1a, { rot: [0, i * 0.8, 0] });
-    { const g = new THREE.SphereGeometry(0.06, 12, 8); g.scale(1.6, 0.7, 0.9); k.parts.push(part(g, 0xf4f0e6, [X, y + 0.05, TB.z + 0.8])); backing(k, 0.13, 0.05, [X + 0.15, y + 0.035, TB.z + 0.8], [0, 0, 0], 0xfffbe8, 0.004, 0.006); k.box(0.14, 0.06, 0.004, X + 0.15, y + 0.03, TB.z + 0.785, 0xf0ead8, { rot: [-0.35, 0, 0] }); await step();
+    k.cyl(0.1, 0.08, 0.07, X, y + 0.035, TB.z - 0.55, 0xf4f0e6, 28); if (!heap(k, 'sprout', X, y + 0.07, TB.z - 0.55, 0.066, 7, 3)) for (let i = 0; i < 14; i++) k.parts.push(part(sph(0.02, 6, 4), [0x4a7a2a, 0x5a8a34, 0x3a6a24][i % 3], [X + Math.cos(i * 2.1) * 0.05 * ((i % 4) / 3), y + 0.08, TB.z - 0.55 + Math.sin(i * 2.1) * 0.05 * ((i % 4) / 3)]));
+    k.box(0.18, 0.02, 0.28, X, y + 0.01, TB.z + 0.45, 0xf4f0e6); for (let i = 0; i < 8; i++) { if (stand(k, 'pigblanket', X - 0.04 + (i % 2) * 0.08, y + 0.02, TB.z + 0.345 + Math.floor(i / 2) * 0.07, 0.25 + (i % 3) * 0.12)) continue; const g = new THREE.CylinderGeometry(0.014, 0.014, 0.07, 8); g.rotateX(PI / 2); k.parts.push(part(g, 0xc87850, [X - 0.04 + (i % 2) * 0.08, y + 0.034, TB.z + 0.33 + Math.floor(i / 2) * 0.07])); }
+    k.cyl(0.08, 0.07, 0.05, X, y + 0.025, TB.z + 0.05, 0xf4f0e6, 28); for (let i = 0; i < 12; i++) { const g = new THREE.CylinderGeometry(0.0085, 0.0045, 0.075, 9); g.rotateX(PI / 2); k.parts.push(part(g, [0xf07a1c, 0xe86a14, 0xf58a2c][i % 3], [X + Math.cos(i * 2.4) * 0.03, y + 0.058 + Math.floor(i / 5) * 0.012, TB.z + 0.05 + Math.sin(i * 2.4) * 0.03], [0, i * 0.8, 0])); }      // (carrots)
+    { const g = new THREE.SphereGeometry(0.06, 24, 16); g.scale(1.6, 0.7, 0.9); k.parts.push(part(g, 0xf4f0e6, [X, y + 0.05, TB.z + 0.8])); backing(k, 0.13, 0.05, [X + 0.15, y + 0.035, TB.z + 0.8], [0, 0, 0], 0xfffbe8, 0.004, 0.006); k.box(0.14, 0.06, 0.004, X + 0.15, y + 0.03, TB.z + 0.785, 0xf0ead8, { rot: [-0.35, 0, 0] }); await step();
       k.label("GRAVY (NAN'S. GRANULES. DON'T TELL)", 0.13, 0.05, [X + 0.15, y + 0.035, TB.z + 0.8], [0, 0, 0], { bg: '#fffbe8', fg: '#5a2a10', border: null, size: 44 }); await step(); }
     for (let i = 0; i < 12; i++) { const a = i / 12 * PI * 2; k.box(0.08, 0.01, 0.035, X + Math.cos(a) * 0.11, y + 0.015, TB.z - 0.22 + Math.sin(a) * 0.11, 0x1e4a22, { rot: [0, -a, 0.3] }); if (i % 3 === 0) k.parts.push(part(sph(0.012, 6, 4), 0xd01020, [X + Math.cos(a) * 0.1, y + 0.03, TB.z - 0.22 + Math.sin(a) * 0.1])); }
     for (let i = 0; i < 3; i++) { const a = i * 2.1, cx = X + Math.cos(a) * 0.045, cz = TB.z - 0.22 + Math.sin(a) * 0.045; k.cyl(0.018, 0.018, 0.16 + i * 0.03, cx, y + 0.08 + i * 0.015, cz, 0xb01020, 8); k.lamp(cx, y + 0.18 + i * 0.03, cz, LAMPC, 0.012); }

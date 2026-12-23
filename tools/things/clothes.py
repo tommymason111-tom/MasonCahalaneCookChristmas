@@ -531,11 +531,11 @@ def oval(name, path, w, m, detail, z, hi=(300, 24), lo=(24, 3), thick=0.004, clo
     P, K = pts(o), normals(o); U, V = [q.ravel() for q in np.meshgrid(np.linspace(0, 1, hi[0] + 1), np.linspace(0, 1, hi[1] + 1))]; h, c, g = detail(*P.T, U, V); setpts(o, P + K * np.asarray(h)[:, None]); paint(o, c, g); return o
 
 
-@thing('towel', tex=256, tris=900, cage=0.008, view=(-35, 24), **O)
+@thing('towel', tex=512, tris=900, cage=0.008, view=(-35, 24), **O)
 def towel():
     def det(x, y, z, s_, up, K):
         P = np.stack([x, y, z], 1); a = noise(P, 0.0042, 3, 3); b = noise(P, 0.03, 5, 2); hem = np.exp(-((np.abs(x) - 0.158) / 0.0016) ** 2); c = hx('#ededeb') + (a * 0.022 + b * 0.012)[:, None] - hem[:, None] * 0.06; return a * 0.0010 + b * 0.0012 - hem * 0.0012, np.clip(c, 0, 1), 0.03
-    m = mat('terry', make=painted(lambda n: n.bump(n.add(n.voronoi(0.0026), n.noise(0.0014, 4, 0.7)), 0.0018))); folded('towel', four(0.0172, 0.069, -0.13, 0.13, (0, 0.003, 0.002, 0.002)), 0.0172, lambda s_, y, z: 0.1665 - 0.004 * (z > 0.02) * (z < 0.05), m, det, 0.0017, 880, wob=0.0022, seed=4, r=0.0075)
+    m = mat('terry', make=painted(lambda n: n.bump(n.add(n.voronoi(0.0052), n.noise(0.0032, 3, 0.6)), 0.0016))); folded('towel', four(0.0172, 0.069, -0.13, 0.13, (0, 0.003, 0.002, 0.002)), 0.0172, lambda s_, y, z: 0.1665 - 0.004 * (z > 0.02) * (z < 0.05), m, det, 0.0017, 880, wob=0.0022, seed=4, r=0.0075)
 
 
 @thing('shirt', tex=256, tris=900, cage=0.006, view=(22, 34), **O)

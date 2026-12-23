@@ -29,7 +29,7 @@
 //   x 27 .. 46     the clubhouse (mock-Tudor gable) and its heated pool behind brick piers and railings
 //   x 48           the white sea wall, a gate through to the promenade, the revetment, the beach, the estuary
 //   z -20.6..-26.2 Pebble Road; across it, a row of homes facing it
-import { has, stand, instead, park } from './stand.js';
+import { has, stand, instead, park, heap } from './stand.js';
 import { CARS as FAMCARS } from '../xmas/drive.js';
 import { size as sizeOf } from '../things.js';
 import * as THREE from 'three';
@@ -282,7 +282,7 @@ export async function buildSandyBay(scene, sel = {}) {
     GD.statueGarden(k, -10.0, 13.15, 6.4, 16.2, Math.PI, rnd, keep); await step();                                   // along the front of her deck and all over the garden
     GD.statueGarden(k, -12.3, 13.15, -8.7, 21.6, Math.PI / 2 + 0.6, rnd, keep); await step();                       // and down the side
     note('PLEASE DO NOT TOUCH THE STATUES. (THERE ARE 74. WE COUNT THEM.)', 0.6, 0.18, 3.2, 0.9, 13.12, Math.PI, '#ffffff', '#4a4e55', 34); await step();
-    k.box(0.05, 0.9, 0.05, 3.2, 0.45, 13.14, 0x4a4c50); }
+    k.box(0.05, 0.9, 0.05, 3.2, 0.45, 13.16, 0x4a4c50); }
 
   // ======================================================== NAN'S HOME: the shell
   // an outside wall: a core (painted inside), lap siding outside above the skirting, grey brick-effect skirting below.
@@ -808,7 +808,7 @@ export async function buildSandyBay(scene, sel = {}) {
     { const x0 = WB.liv[1] - 0.1, x1 = WB.liv2[0] + 0.1, h = KR2.oakSideboard(X, ZI0, x0, x1, 1), z = ZI0 + 0.225, mx = (WB.liv[1] + WB.liv2[0]) / 2; await step();
       // MAX and ARCHIE, the family's dogs, remembered fondly: two framed photos stood on the sideboard
       // ...and GRANDAD between them: Robert Cook, Nan's husband, a kind portrait in a dark oak frame, remembered with love
-      [['max', x0 + 0.4, 0.14, 0.2, 0.256, 'Max (photo)'], ['grandad', x0 + 0.66, 0, 0.2, 0.256, 'Grandad (photo)'], ['archie', x0 + 0.92, -0.12, 0.2, 0.256, 'Archie (photo)']].forEach(([who, fx, ry, fw, fh, name]) => keepsake(loose('picture', name, 0.4, () => { const fz = z - 0.09, tilt = -0.16, fc = who === 'grandad' ? 0x3a2414 : 0x5a3a22;      /* (stood towards the back; the candle, the cards, the present and the vase in front, clear of them) */
+      [['max', x0 + 0.31, 0.14, 0.2, 0.256, 'Max (photo)'], ['grandad', x0 + 0.57, 0, 0.2, 0.256, 'Grandad (photo)'], ['archie', x0 + 0.83, -0.12, 0.2, 0.256, 'Archie (photo)']].forEach(([who, fx, ry, fw, fh, name]) => keepsake(loose('picture', name, 0.4, () => { const fz = z - 0.09, tilt = -0.16, fc = who === 'grandad' ? 0x3a2414 : 0x5a3a22;      /* (stood towards the back; the candle, the cards, the present and the vase in front, clear of them) */
         k.box(fw + 0.04, fh + 0.04, 0.02, fx, h + fh / 2 + 0.03, fz, fc, { rot: [tilt, ry, 0] }); k.box(0.02, 0.17, 0.012, fx - Math.sin(ry) * 0.06, h + 0.08, fz - Math.cos(ry) * 0.06, fc, { rot: [-0.45, ry, 0] });
         const c = Math.cos(ry), sn = Math.sin(ry), off = 0.0115; k.label(who, fw, fh, [fx + sn * off, h + fh / 2 + 0.03, fz + c * off], yxz(tilt, ry), { tex: who === 'grandad' ? grandadPhotoTex() : dogPhotoTex(who, { w: 250, h: 320 }) }); }))); await step();
       /* (no food spawns on the sideboard: nothing lands in front of the photos) */
@@ -990,7 +990,7 @@ export async function buildSandyBay(scene, sel = {}) {
     KR2.pansOnHob(X, RX - 0.31, HOB, WT2, 'z'); await step();
     steelSock('z', RX - 0.012, HOB - 0.62, 1.16, -1); await step(); steelSock('z', RX - 0.012, TOWZ.z0 - 0.3, 1.16, -1);
     sign("NAN'S KITCHEN: OPEN 24 HOURS (FOR TEA)", 0.9, 0.18, RX - 0.005, 2.55, (TOWZ.z0 + TOWZ.z1) / 2, -Math.PI / 2, { bg: '#2b2d30', fg: '#ffffff', border: '#6dcfcf', size: 40 }); await step();
-    note('GRAVY: KAREN. NO, LISA. NO, KAREN. (NAN IS DOING IT.)', 0.36, 0.13, RX - 0.012, 1.24, HOB + 0.66, -Math.PI / 2, '#fffbe8', '#5a2a14', 30);
+    note('GRAVY: KAREN. NO, LISA. NO, KAREN. (NAN IS DOING IT.)', 0.36, 0.13, RX - 0.012, 1.28, HOB + 0.66, -Math.PI / 2, '#fffbe8', '#5a2a14', 30);
     // LISA: the Asda bag for life on the worktop, and her note
     { const ax = LX + 0.3, az = FRZ0 - 1.1, y = TOPY; k.box(0.32, 0.36, 0.2, ax, y + 0.18, az, 0x5a9a2a); for (const s2 of [-1, 1]) k.box(0.02, 0.16, 0.02, ax + s2 * 0.06, y + 0.42, az, 0x4a8a22);
       k.label('ASDA', 0.24, 0.1, [ax + 0.162, y + 0.2, az], [0, Math.PI / 2, 0], { bg: '#5a9a2a', fg: '#ffffff', border: null, size: 70 });
@@ -1093,18 +1093,18 @@ export async function buildSandyBay(scene, sel = {}) {
       const all = [...chairs.map(s => [s, { x0: TX - TW / 2, x1: TX + TW / 2, z0: TZ - TD / 2, z1: TZ + TD / 2, y: TH }]), ...near.map(s => [s, { x0: IS.x - IS.w / 2, x1: IS.x + IS.w / 2, z0: IS.z - IS.d / 2, z1: IS.z + IS.d / 2, y: 0.93 }])];
       all.forEach(([s, B], n) => { const fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), TY = B.y, px = Math.max(B.x0 + 0.16, Math.min(B.x1 - 0.16, s.x + fx * 0.46)), pz = Math.max(B.z0 + 0.16, Math.min(B.z1 - 0.16, s.z + fz * 0.46));
         dinnerSeats.push({ x: s.x, z: s.z, yaw: s.yaw, h: s.h, name: NAMES[n] });
-        k.cyl(0.13, 0.12, 0.015, px, TY + 0.008, pz, 0x4a4e55, 16); k.cyl(0.11, 0.1, 0.012, px, TY + 0.018, pz, 0xffffff, 16); k.cyl(0.06, 0.06, 0.002, px, TY + 0.025, pz, 0xe8e0c8, 14);
-        k.parts.push(part(new THREE.CylinderGeometry(0.075, 0.075, 0.05, 10, 1, true), [0xffd84a, 0xc8102e, 0x2a8a4a, 0x1e88e5, 0xe86aa0][n % 5], [px, TY + 0.05, pz]));
+        k.cyl(0.13, 0.12, 0.015, px, TY + 0.008, pz, 0x4a4e55, 32); k.cyl(0.11, 0.1, 0.012, px, TY + 0.018, pz, 0xffffff, 32); k.cyl(0.06, 0.06, 0.002, px, TY + 0.025, pz, 0xe8e0c8, 24);
+        k.parts.push(part(new THREE.CylinderGeometry(0.075, 0.075, 0.05, 20, 1, true), [0xffd84a, 0xc8102e, 0x2a8a4a, 0x1e88e5, 0xe86aa0][n % 5], [px, TY + 0.05, pz]));
         const ry = Math.atan2(fx, fz), cx2 = Math.cos(ry), sx = Math.sin(ry);
-        k.box(0.04, 0.04, 0.2, px + cx2 * 0.15, TY + 0.02, pz - sx * 0.15, n % 2 ? 0xc8102e : 0x1e5a2a, { rot: [0, ry, 0] });
+        if (!stand(k, 'cracker', px + cx2 * 0.158, TY, pz - sx * 0.158, ry + Math.PI / 2)) k.box(0.04, 0.04, 0.2, px + cx2 * 0.15, TY + 0.02, pz - sx * 0.15, n % 2 ? 0xc8102e : 0x1e5a2a, { rot: [0, ry, 0] });
         k.box(0.015, 0.004, 0.15, px - cx2 * 0.14, TY + 0.004, pz + sx * 0.14, 0xc8ccd0, { rot: [0, ry, 0] }); k.box(0.015, 0.004, 0.15, px + cx2 * 0.15 + cx2 * 0.05, TY + 0.004, pz - sx * 0.2, 0xc8ccd0, { rot: [0, ry, 0] });
-        k.cyl(0.03, 0.025, 0.11, px + fx * 0.17 + cx2 * 0.13, TY + 0.055, pz + fz * 0.17 - sx * 0.13, 0xd8eef6, 8);
-        k.cyl(0.026, 0.022, 0.05, px + fx * 0.17 + cx2 * 0.13, TY + 0.03, pz + fz * 0.17 - sx * 0.13, n === 0 ? 0x6a3a1a : n % 3 ? 0xf0e0a0 : 0x8a1a2a, 8);
+        { const gx = px + fx * 0.17 + cx2 * 0.13, gz = pz + fz * 0.17 - sx * 0.13, W = n === 0 ? 0x6a3a1a : n % 3 ? 0xf0e0a0 : 0x8a1a2a;      // (a glass each, with something in it)
+          if (stand(k, 'glass', gx, TY, gz, n, { k: 0.8 })) k.cyl(0.031, 0.027, 0.045, gx, TY + 0.03, gz, W, 18); else { k.cyl(0.03, 0.025, 0.11, gx, TY + 0.055, gz, 0xd8eef6, 8); k.cyl(0.026, 0.022, 0.05, gx, TY + 0.03, gz, W, 8); } }
         k.label(NAMES[n] === 'JIMMY' ? 'JIMMY (THE STOOL: LEG ROOM)' : NAMES[n] === 'NAN' ? 'NAN (THE BOSS)' : NAMES[n], 0.16, 0.05, [px - fx * 0.13, TY + 0.035, pz - fz * 0.13], yxz(-0.5, ry + Math.PI), { bg: '#ffffff', fg: '#8a1a1a', border: '#d4af37', size: 40 }); }); await step();
       const y = TH + 0.004;
-      k.cyl(0.15, 0.12, 0.05, TX + 0.02, y + 0.025, TZ - 0.3, 0xf4f4f4, 16); for (let i = 0; i < 12; i++) k.parts.push(part(sph(0.03, 6, 4), 0xd89a3a, [TX + 0.02 + Math.cos(i * 2.4) * 0.08 * (i % 3 / 2 + 0.3), y + 0.07, TZ - 0.3 + Math.sin(i * 2.4) * 0.08 * (i % 3 / 2 + 0.3)], [0, 0, 0], [1.3, 0.9, 1]));
-      k.cyl(0.11, 0.09, 0.05, TX - 0.06, y + 0.025, TZ + 0.3, 0xf4f4f4, 14); for (let i = 0; i < 14; i++) k.parts.push(part(sph(0.022, 6, 4), 0x4a8a2a, [TX - 0.06 + Math.cos(i * 2.1) * 0.06 * ((i % 4) / 3), y + 0.06, TZ + 0.3 + Math.sin(i * 2.1) * 0.06 * ((i % 4) / 3)]));
-      k.parts.push(part(sph(0.07, 10, 6), 0xf4f4f4, [TX + 0.04, y + 0.05, TZ + 0.62], [0, 0, 0], [0.9, 0.7, 1.6])); k.cyl(0.07, 0.07, 0.005, TX + 0.04, y + 0.085, TZ + 0.62, 0x5a2a14, 10);
+      k.cyl(0.15, 0.12, 0.05, TX + 0.02, y + 0.025, TZ - 0.3, 0xf4f4f4, 32); if (!heap(k, 'roastie', TX + 0.02, y + 0.05, TZ - 0.3, 0.095, 7, 3)) for (let i = 0; i < 12; i++) k.parts.push(part(sph(0.03, 6, 4), 0xd89a3a, [TX + 0.02 + Math.cos(i * 2.4) * 0.08 * (i % 3 / 2 + 0.3), y + 0.07, TZ - 0.3 + Math.sin(i * 2.4) * 0.08 * (i % 3 / 2 + 0.3)], [0, 0, 0], [1.3, 0.9, 1]));
+      k.cyl(0.11, 0.09, 0.05, TX - 0.06, y + 0.025, TZ + 0.3, 0xf4f4f4, 28); if (!heap(k, 'sprout', TX - 0.06, y + 0.05, TZ + 0.3, 0.066, 7, 3)) for (let i = 0; i < 14; i++) k.parts.push(part(sph(0.022, 6, 4), 0x4a8a2a, [TX - 0.06 + Math.cos(i * 2.1) * 0.06 * ((i % 4) / 3), y + 0.06, TZ + 0.3 + Math.sin(i * 2.1) * 0.06 * ((i % 4) / 3)]));
+      k.parts.push(part(sph(0.07, 20, 14), 0xf4f4f4, [TX + 0.04, y + 0.05, TZ + 0.62], [0, 0, 0], [0.9, 0.7, 1.6])); k.cyl(0.07, 0.07, 0.005, TX + 0.04, y + 0.085, TZ + 0.62, 0x5a2a14, 24);
       for (const [x, z] of [[TX + 0.02, TZ - 0.3], [TX - 0.06, TZ + 0.3], [TX + 0.04, TZ + 0.62]]) k.spawns.push(new THREE.Vector3(x, TH + 0.1, z));
       note("NO ELBOWS ON THE TABLE. NO PHONES AT THE TABLE. (NAN'S RULES.)", 0.3, 0.1, TX, y + 0.002, TZ - TD / 2 + 0.1, [-Math.PI / 2, 0, 0], '#fffbe8', '#8a1a1a', 28);
       // a linear pendant over the table (along it)

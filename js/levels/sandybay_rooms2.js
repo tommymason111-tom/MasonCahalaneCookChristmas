@@ -481,7 +481,7 @@ export function oakSideboard({ k, W, loose, opener }, c, x0, x1, d, { h = 0.8, d
   const y = h;
   LZ(loose, 'object', 'a pillar candle', 0.6, () => { k.cyl(0.05, 0.05, 0.16, x0 + 0.13, y + 0.08, z, 0xf4ecd8, 16); bulb(k, x0 + 0.13, y + 0.175, z, 0xffb850, 0.01, 0.14); k.lamp(x0 + 0.13, y + 0.2, z, 0xffc070, 0.0, true); k.cyl(0.08, 0.08, 0.015, x0 + 0.13, y + 0.008, z, 0x1a1a1a, 14); });
   /* (no ginger jar: the sideboard's for the family's photos) */
-  LZ(loose, 'object', 'a vase of flowers', 0.8, () => { k.cyl(0.05, 0.035, 0.26, x1 - 0.1, y + 0.13, z + 0.1, 0xd8e6ea, 12); for (let i = 0; i < 4; i++) k.parts.push(part(sph(0.03, 6, 4), 0xc8102e, [x1 - 0.1 + (i - 1.5) * 0.03, y + 0.29 + (i % 2) * 0.03, z + 0.1])); });
+  LZ(loose, 'object', 'a vase of flowers', 0.8, () => { k.cyl(0.05, 0.035, 0.26, x1 - 0.12, y + 0.13, z - 0.04, 0xd8e6ea, 12); for (let i = 0; i < 4; i++) k.parts.push(part(sph(0.03, 6, 4), 0xc8102e, [x1 - 0.12 + (i - 1.5) * 0.03, y + 0.29 + (i % 2) * 0.03, z - 0.04])); });
   /* (no present on it either: nothing in front of the photos) */
   return y;
 }

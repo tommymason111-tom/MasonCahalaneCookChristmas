@@ -176,7 +176,7 @@ const TURNED = new WeakMap();
 const turned = (g0) => { let g = TURNED.get(g0); if (!g) { g = g0.clone(); g.scale(1, 1, -1); const i = g.index.array; for (let j = 0; j < i.length; j += 3) { const t = i[j]; i[j] = i[j + 1]; i[j + 1] = t; } TURNED.set(g0, g); } return g; };
 function wear(d, id) {
   if (!hasThing(id)) return; const s = sizeOf(id); for (const c of [...d.group.children]) { d.group.remove(c); c.geometry.dispose(); }
-  for (const [g0, m] of thingParts(id)) { const o = new THREE.Mesh(d.fz < 0 ? turned(g0) : g0, m); o.position.x = d.w / 2; o.scale.set((d.w - 0.004) / s[0], d.h / s[1], 1); o.castShadow = o.receiveShadow = true; d.group.add(o); }
+  for (const [g0, m] of thingParts(id)) { const o = new THREE.Mesh(d.fz < 0 ? turned(g0) : g0, m); o.position.x = d.w / 2 + 0.0015; o.scale.set((d.w + 0.003) / s[0], d.h / s[1], 1); o.castShadow = o.receiveShadow = true; d.group.add(o); }
 }
 // a row of hinged doors across a front (the plane f, facing dir), n leaves in pairs (left one hinged left, right one right)
 export function doorRow(scene, list, axis, f, dir, a0, a1, y0, y1, { n = null, col = 0xf8f8f4, panel = 0xeeeeea, knob = 0xe8f4ff, look = 'panel', name = 'a cupboard', t = 0.02, model = null } = {}) {

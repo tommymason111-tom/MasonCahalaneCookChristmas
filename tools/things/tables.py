@@ -216,7 +216,7 @@ def leaf(name, w, h, t, fr, seed, pal, field=0.0, texel=1.0, gloss=0.35, panel_a
     for i, sz in enumerate((-1, 1)): onto(box('rail%d' % i, (w - 2 * fr, t, fr), wood('x', seed + 2 + i, **kw), (0, 0, z0 + sz * (h - fr) / 2), r=0.0014, seg=2))
     iw, ih = w - 2 * fr, h - 2 * fr; R = lambda ins, y, c=0.0: [(x, y, z0 + z) for x, z in corner(iw - 2 * ins, ih - 2 * ins, 0, 0)]
     # the moulding round the inside of the frame, and the panel
-    bm = plain(pal, k, gloss); onto(loft('mould', [R(-0.0005, y0 + 0.0002), R(0.002, y0 - 0.0008), R(0.005, y0 + 0.0006), R(0.0075, y0 + 0.004), R(0.0085, y0 + rc), R(0.0085, y0 + rc + 0.004)], bm, (False, False), 50))
+    bm = plain(pal, k, gloss); mo = onto(loft('mould', [R(-0.0005, y0 + 0.0002), R(0.002, y0 - 0.0008), R(0.005, y0 + 0.0006), R(0.0075, y0 + 0.004), R(0.0085, y0 + rc), R(0.0085, y0 + rc + 0.004)], bm, (False, False), 50)); mo.data.flip_normals()      # (it's the inside of a frame: loft turns it the other way)
     pm = wood(panel_ax, seed + 6, **kw); f = 0.042
     if field: hi = [R(0.004, y0 + rc), R(0.010, y0 + rc), R(0.010 + f, y0 + rc - field + 0.0012), R(0.011 + f, y0 + rc - field - 0.0008), R(0.0125 + f, y0 + rc - field - 0.0014)]
     else: hi = [R(0.0, y0 + rc), R(0.012, y0 + rc)]
@@ -280,7 +280,6 @@ def tw_sideboard():
     S = 1.1; W, B, C, H = 1.44 * S, 0.2695, 0.2695 - 0.506, 0.7975; ym = (B + C) / 2; dp = B - C; M = dict(pal=MAHOG, gloss=0.62); TOP = 0.035
     # the top: a wide board, its edge moulded, a rope twist under it
     tw, td = W + 0.044, 0.539; prof = [(0.012, H - TOP), (0.012, H - TOP + 0.005), (0.004, H - TOP + 0.008), (0.0, H - TOP + 0.014), (0.0, H - 0.010), (0.003, H - 0.008), (0.0045, H - 0.004), (0.008, H - 0.0010), (0.013, H)]; pad('top', tw, td, prof, [(0.012, H - TOP), (0.011, H - TOP + 0.005), (0.0, H - TOP + 0.013), (0.0, H - 0.009), (0.0115, H)], 0.004, wood('x', 500, k=0.78, texel=1.35, ring=0.013, **M), (3, 0), (True, True))
-    onto(tube('string', [(x, y, H - 0.0002) for x, y in corner(tw - 0.075, td - 0.075, 0.004, 3)], 0.0011, mat('string', '#a8783e', 0.6), 8, 4, 1, 1, True))      # (a thin line of boxwood let into it)
     rm = wood('x', 505, k=0.95, **M); rope('ropef', 'x', W + 0.012, (0, C - 0.0265, H - TOP - 0.0045), 0.0068, 0.026, rm)
     for i, sx in enumerate((-1, 1)): rope('ropes%d' % i, 'y', dp + 0.018, (sx * (W / 2 + 0.0055), ym - 0.010, H - TOP - 0.0045), 0.0068, 0.026, wood('y', 506, k=0.95, **M))
     board('frieze', (W + 0.0, 0.020, 0.014), wood('x', 507, flat='y', k=0.85, **M), (0, C - 0.012, H - TOP - 0.007), 0.001, 0)

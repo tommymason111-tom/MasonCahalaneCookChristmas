@@ -13,6 +13,19 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export const has = (id) => [].concat(id).every(i => things.has(i));
 export function stand(k, id, x, y, z, ry = 0, how = null) { if (!things.has(id)) return false; (k.stood || (k.stood = [])).push({ id, x, y, z, ry, ...how }); return true; }
+// a hollow in something solid (a bath): what's thrown in lands on the bottom, not on thin air at the rim. The boxes food lands on that cover it are
+// cut into the rim round it and a base; people still walk round the whole of it. (x0..z1: the hollow; base: how high its bottom is)
+export function hollowed(k, x0, x1, z0, z1, base) {
+  const C = k.colliders, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, box = (a, b, c, d, e, f) => { if (b - a > 0.004 && d - c > 0.004 && f - e > 0.004) C.push({ min: new THREE.Vector3(a, c, e), max: new THREE.Vector3(b, d, f) }); };
+  for (let i = C.length - 1; i >= 0; i--) { const { min: m, max: M } = C[i]; if (!(cx > m.x && cx < M.x && cz > m.z && cz < M.z && M.y > base && M.y < 0.8)) continue; C.splice(i, 1);
+    box(m.x, x0, m.y, M.y, m.z, M.z); box(x1, M.x, m.y, M.y, m.z, M.z); box(x0, x1, m.y, M.y, m.z, z0); box(x0, x1, m.y, M.y, z1, M.z); box(x0, x1, m.y, base, z0, z1); }
+}
+// a dish of one food: n round the edge (r out), a few in the middle and on top. false if it hasn't come
+export function heap(k, id, x, y, z, r, n, top = 3) {
+  if (!things.has(id)) return false; const S = k.sc || 1, h = things.size(id)[1], put = (d, a, up, tilt) => stand(k, id, x + Math.cos(a) * d / S, y + up, z + Math.sin(a) * d / S, a * 2.3 + 0.7, { turn: [tilt, 0, tilt * 0.6] });
+  for (let i = 0; i < n; i++) put(r * (0.94 + (i % 3) * 0.05), i / n * Math.PI * 2 + (i % 2) * 0.1, 0, 0); put(0.004, 1, 0, 0);
+  for (let i = 0; i < top; i++) put(r * 0.46, i / top * Math.PI * 2 + 0.6, h * 0.72, (i % 2 ? 1 : -1) * 0.16); return true;
+}
 export function instead(k, id, at, old) {
   if (!has(id)) return old();
   const p0 = k.parts.length, r0 = (k.boxRec || []).length, c0 = k.scene.children.length, W = k.bag, w0 = W ? new Map([...W.lists].map(([key, l]) => [key, l.length])) : null, g0 = k.panes ? k.panes.length : 0, ids = [].concat(id);
