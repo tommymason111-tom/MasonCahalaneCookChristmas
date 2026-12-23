@@ -6,7 +6,7 @@
 // conservatory (the dining room) with its hipped polycarbonate roof, and the white-clad garden room with the awning.
 // All from the family's floor plan (tewkes_plan.js) and their photos.
 import { has, stand, instead } from './stand.js';
-import { size as sizeOf } from '../things.js';
+import { size as sizeOf, build as buildThing } from '../things.js';
 import * as THREE from 'three';
 import { step } from '../pace.js';
 import * as TX from './tewkes_tex.js';
@@ -268,33 +268,34 @@ export async function buildHouse(C) {
   out.roofTop = R1.top; out.R1 = R1;
   await step();
   // soffits/eaves under the gables' overhang, the TV aerial, white downpipes
-  { const cx = 1.6, cz = -6.5, top = R1.top; out.aerial = { x: cx, y: top + 1.3, z: cz }; k.cyl(0.02, 0.02, 1.6, cx, top + 0.6, cz, 0x9a9a9a, 6); for (let i = 0; i < 7; i++) k.box(0.012, 0.012, 0.55 - i * 0.05, cx + 0.05 + i * 0.07, top + 1.3, cz, 0x9a9a9a); k.box(0.5, 0.015, 0.015, cx + 0.25, top + 1.3, cz, 0x9a9a9a); }
-  for (const [x, z] of [[E + 0.17, ZN + 0.25], [E + 0.17, ZF - 0.3], [XHW - 0.18, ZLF + 0.15], [W - 0.17, ZST - 0.3], [-0.5, ZN - 0.17]]) { k.cyl(0.035, 0.035, EAVE - 0.15, x, (EAVE - 0.15) / 2, z, 0xf2f2f0, 8); k.box(0.12, 0.08, 0.12, x, 0.04, z, 0x6a6a6a); k.blockers.push({ x0: x - 0.06, x1: x + 0.06, z0: z - 0.06, z1: z + 0.06, y1: EAVE - 0.15, hard: true }); }      // (a downpipe's a post: solid)
+  { const cx = 1.6, cz = -6.5, top = R1.top; out.aerial = { x: cx, y: top + 1.3, z: cz }; if (!stand(k, 'out-aerial', cx, top - 0.2, cz, 0, { out: true })) { k.cyl(0.02, 0.02, 1.6, cx, top + 0.6, cz, 0x9a9a9a, 6); for (let i = 0; i < 7; i++) k.box(0.012, 0.012, 0.55 - i * 0.05, cx + 0.05 + i * 0.07, top + 1.3, cz, 0x9a9a9a); k.box(0.5, 0.015, 0.015, cx + 0.25, top + 1.3, cz, 0x9a9a9a); } }
+  for (const [x, z] of [[E + 0.17, ZN + 0.25], [E + 0.17, ZF - 0.3], [XHW - 0.18, ZLF + 0.15], [W - 0.17, ZST - 0.3], [-0.5, ZN - 0.17]]) { if (!stand(k, 'out-downpipe', x, 0, z, z < ZN ? Math.PI : x > 0 ? Math.PI / 2 : -Math.PI / 2, { out: true })) { k.cyl(0.035, 0.035, EAVE - 0.15, x, (EAVE - 0.15) / 2, z, 0xf2f2f0, 8); k.box(0.12, 0.08, 0.12, x, 0.04, z, 0x6a6a6a); } k.blockers.push({ x0: x - 0.06, x1: x + 0.06, z0: z - 0.06, z1: z + 0.06, y1: EAVE - 0.15, hard: true }); }      // (a downpipe's a post: solid)
 
   // ======================================================== THE PORCH (open, a little pitched roof, a sunburst gable on white posts)
   { const px0 = -0.85, px1 = 0.85, pz1 = 1.15, py = 2.3, ptop = 2.95, xm = 0;
-    for (const x of [px0 + 0.05, px1 - 0.05]) { k.box(0.1, py, 0.1, x, py / 2, pz1 - 0.05, WHITE, { collide: true }); k.box(0.16, 0.1, 0.16, x, 0.05, pz1 - 0.05, 0xd8d8d4); k.blockers.push({ x0: x - 0.07, x1: x + 0.07, z0: pz1 - 0.12, z1: pz1 + 0.02, y1: 2.3, hard: true }); }
-    k.box(px1 - px0, 0.14, 0.08, xm, py, pz1 - 0.05, WHITE); for (const x of [px0 + 0.05, px1 - 0.05]) k.box(0.08, 0.14, pz1, x, py, pz1 / 2, WHITE);
+    const timber = has('out-porch') ? (f) => instead(k, 'out-porch', null, f) : (f) => f(); if (has('out-porch')) stand(k, 'out-porch', xm, 0, 0, 0, { out: true });      // (tools/things/more_out.py: the posts, the beams, the ceiling, the bargeboards and the sunburst)
+    timber(() => { for (const x of [px0 + 0.05, px1 - 0.05]) { k.box(0.1, py, 0.1, x, py / 2, pz1 - 0.05, WHITE, { collide: true }); k.box(0.16, 0.1, 0.16, x, 0.05, pz1 - 0.05, 0xd8d8d4); k.blockers.push({ x0: x - 0.07, x1: x + 0.07, z0: pz1 - 0.12, z1: pz1 + 0.02, y1: 2.3, hard: true }); }
+    k.box(px1 - px0, 0.14, 0.08, xm, py, pz1 - 0.05, WHITE); for (const x of [px0 + 0.05, px1 - 0.05]) k.box(0.08, 0.14, pz1, x, py, pz1 / 2, WHITE); });
     const half = (px1 - px0) / 2 + 0.12, ang = Math.atan2(ptop - py, half), sl = Math.hypot(half, ptop - py);
     for (const s of [-1, 1]) { const g = new THREE.PlaneGeometry(sl, pz1 + 0.15); g.rotateX(-PI / 2); g.rotateZ(-s * ang); g.translate(xm + s * half / 2, (py + ptop) / 2 + 0.06, pz1 / 2 + 0.05);
-      const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * sl / 2.6, uv.getY(i) * (pz1 + 0.15) / 2.6); Q.geo(roofMat, g); k.box(sl + 0.04, 0.16, 0.03, xm + s * half / 2, (py + ptop) / 2 - 0.02, pz1 + 0.13, WHITE, { rot: [0, 0, -s * ang] }); }
+      const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * sl / 2.6, uv.getY(i) * (pz1 + 0.15) / 2.6); Q.geo(roofMat, g); timber(() => k.box(sl + 0.04, 0.16, 0.03, xm + s * half / 2, (py + ptop) / 2 - 0.02, pz1 + 0.13, WHITE, { rot: [0, 0, -s * ang] })); }
     k.box(0.12, 0.1, pz1 + 0.2, xm, ptop + 0.08, pz1 / 2, 0x6a3a2a);
     // the sunburst truss in the gable: a tie beam, a king post, rays fanning out from a half-moon at its foot
-    const by = py + 0.1; k.box(px1 - px0 + 0.1, 0.06, 0.05, xm, by, pz1 + 0.08, WHITE); k.box(0.05, ptop - by, 0.05, xm, (by + ptop) / 2, pz1 + 0.08, WHITE);
+    timber(() => { const by = py + 0.1; k.box(px1 - px0 + 0.1, 0.06, 0.05, xm, by, pz1 + 0.08, WHITE); k.box(0.05, ptop - by, 0.05, xm, (by + ptop) / 2, pz1 + 0.08, WHITE);
     for (let i = 1; i < 8; i++) { const a = PI * i / 8, L = (ptop - by) / (Math.sin(a) + Math.abs(Math.cos(a)) * (ptop - py) / half) * 0.88; stick(k, new THREE.Vector3(xm, by, pz1 + 0.08), new THREE.Vector3(xm + Math.cos(a) * L, by + Math.sin(a) * L, pz1 + 0.08), 0.012, 0.012, WHITE, 4); }
     { const g = new THREE.CylinderGeometry(0.13, 0.13, 0.05, 16, 1, false, 0, PI); g.rotateX(PI / 2); g.rotateZ(PI / 2); k.parts.push(part(g, WHITE, [xm, by + 0.02, pz1 + 0.08])); }
-    k.box(px1 - px0 - 0.1, 0.02, pz1 - 0.05, xm, py - 0.08, pz1 / 2, 0xf4f4f0);                 // the porch ceiling
+    k.box(px1 - px0 - 0.1, 0.02, pz1 - 0.05, xm, py - 0.08, pz1 / 2, 0xf4f4f0); });                // the porch ceiling
     // the front step: a slight step up (15 cm) of red quarry tiles with a blue-brick edge, the coir doormat on it, a hardwood sill in the doorway
     { const SH = 0.15, sw = px1 - px0 + 0.2, sd = pz1 + 0.3; k.texBox(sw, SH, sd, xm, SH / 2, sd / 2, tileTex('#8e3c2c', '#823628', '#5a2a20', 64), { tile: 0.6, collide: true });
       for (const [w, d, x, z] of [[sw + 0.04, 0.06, xm, sd + 0.01], [0.06, sd, xm - sw / 2 - 0.01, sd / 2], [0.06, sd, xm + sw / 2 + 0.01, sd / 2]]) k.box(w, SH + 0.005, d, x, (SH + 0.005) / 2, z, 0x3a3a44);
       if (!stand(k, 'doormat', xm, SH, 0.42, 0, { out: true })) { k.box(0.8, 0.018, 0.48, xm, SH + 0.009, 0.42, 0x9a7a4a); k.box(0.72, 0.004, 0.4, xm, SH + 0.019, 0.42, 0xb08e5a); for (let i = 0; i < 2; i++) k.box(0.7 - i * 0.14, 0.004, 0.02, xm, SH + 0.021, 0.3 + i * 0.24, 0x5a3a20); }
       k.box(D.front.a1 - D.front.a0, SH, WT + 0.02, xm, SH / 2, ZF, 0x8a5a32, { collide: true }); k.box(D.front.a1 - D.front.a0, 0.012, 0.03, xm, SH + 0.006, ZF - WT / 2 - 0.005, 0xb8b8b4);
       out.frontStep = { x0: xm - sw / 2 - 0.04, x1: xm + sw / 2 + 0.04, z0: ZF - WT / 2 - 0.01, z1: sd + 0.04, h: SH }; }
-    k.lamp(xm, py - 0.12, pz1 / 2, 0xffe6b8, 0.04); k.cyl(0.07, 0.05, 0.1, xm, py - 0.12, pz1 / 2, 0xf8f8f4, 10); }
+    k.lamp(xm, py - 0.12, pz1 / 2, 0xffe6b8, 0.04); if (!stand(k, 'out-porchlamp', xm, py - 0.088, pz1 / 2, 0, { out: true })) k.cyl(0.07, 0.05, 0.1, xm, py - 0.12, pz1 / 2, 0xf8f8f4, 10); }
   await step();
   // the front door's glass panel (tall, frosted, from outside: the door stands open), the letterbox, the number plate left off
   { const hx = D.front.a1 - 0.03, hz = iL(ZF, WT, -1) - 0.02; Q.add(frostMat, 0.2, 1.3, hx + 0.021, 1.15, hz - 0.44, PI / 2); Q.add(frostMat, 0.2, 1.3, hx - 0.021, 1.15, hz - 0.44, -PI / 2);
-    k.box(0.05, 0.05, 0.3, hx, 0.8, hz - 0.44, CHROME); k.box(0.06, 0.3, 0.02, hx, 1.05, hz - 0.8, CHROME); }
+    if (!stand(k, 'out-doorfurn', hx, 0, hz - 0.44, Math.PI / 2, { out: true })) { k.box(0.05, 0.05, 0.3, hx, 0.8, hz - 0.44, CHROME); k.box(0.06, 0.3, 0.02, hx, 1.05, hz - 0.8, CHROME); } }
 
   await step();
   // ======================================================== THE DINING ROOM: solid walls (white uPVC panelling outside, beige-peach in) with a strip of short HIGH windows on the left-hand side
@@ -350,7 +351,8 @@ export async function buildHouse(C) {
         build: (add) => { add(new THREE.BoxGeometry(w, hh, 0.07), 0xeceeee, [w / 2, hh / 2, 0]); for (let i = 1; i < Math.round(w / 0.12); i++) for (const sd of [-1, 1]) add(new THREE.BoxGeometry(0.006, hh - 0.02, 0.004), 0xc8ccce, [i * 0.12, hh / 2, sd * 0.036]);
           for (const y of [0.35, hh / 2, hh - 0.35]) for (const sd of [-1, 1]) add(new THREE.BoxGeometry(w - 0.06, 0.08, 0.012), 0xe2e6e6, [w / 2, y, sd * 0.04]);
           for (const sd of [-1, 1]) { add(new THREE.BoxGeometry(0.16, 0.035, 0.03), 0x2a2a2a, [w - 0.12, 1.05, sd * 0.05]); add(new THREE.BoxGeometry(0.03, 0.08, 0.03), 0x2a2a2a, [w - 0.06, 1.05, sd * 0.045]); }
-          for (const y of [0.4, hh - 0.4]) add(new THREE.BoxGeometry(0.3, 0.04, 0.08), 0x2a2a2a, [0.15, y, 0]); } })); await step();
+          for (const y of [0.4, hh - 0.4]) add(new THREE.BoxGeometry(0.3, 0.04, 0.08), 0x2a2a2a, [0.15, y, 0]); } }));
+      { const g = out.doors[out.doors.length - 1].group, m = buildThing('out-gate'); if (m) { const o = g.children[0]; g.remove(o); o.geometry.dispose(); m.scale.set(1 / 1.1, 1, 1 / 1.1); m.traverse(q => { if (q.isMesh) q.castShadow = q.receiveShadow = true; }); g.add(m); } } await step();      // (exactly his door, better made: tools/things/more_out.py)
       C.k.box(0.16, DECKH, w, XDK, DECKH / 2, (GD0 + GD1) / 2, 0xd8dcdc); C.k.box(0.16, 0.15, w + 0.14, XDK, H - 0.075, (GD0 + GD1) / 2, 0xeceeee);   // the sill (the deck's height) and the head over it
       { const gd = out.doors[out.doors.length - 1]; gd.target = gd.angle = gd.openA; gd.group.rotation.y = gd.angle; gd.sync(); }      // (it starts open, back against the fence)
       out.bigDoor = { hinge: [XDK + 0.075, GD0], w }; }

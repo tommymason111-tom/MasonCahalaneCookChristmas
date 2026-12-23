@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { onLeave, step } from '../pace.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { part, WIND_TAG } from '../geo.js';
+import { instead } from './stand.js';
 
 let seed = 777; export const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 onLeave(() => { seed = 777; });      // (the same house comes out just the same every time)
@@ -187,11 +188,10 @@ export function car(k, x, z, ry, col, { kind = 'hatch', frost = true } = {}) {
 
 // a street lamp: a grey column, a swan-neck arm, a lantern (on: it's getting dark by four)
 export function lampPost(k, x, z, ry) {
-  const c = Math.cos(ry), s = Math.sin(ry);
-  k.cyl(0.08, 0.1, 0.5, x, 0.25, z, 0x6a6e72, 10); k.cyl(0.055, 0.075, 5.2, x, 2.6, z, 0x7a7e82, 10, { block: true });
-  const ax = x + s * 0.7, az = z + c * 0.7;
+  const c = Math.cos(ry), s = Math.sin(ry), ax = x + s * 0.7, az = z + c * 0.7;
+  instead(k, 'out-lamppost', [x, 0, z, ry, { out: true }], () => { k.cyl(0.08, 0.1, 0.5, x, 0.25, z, 0x6a6e72, 10); k.cyl(0.055, 0.075, 5.2, x, 2.6, z, 0x7a7e82, 10, { block: true });
   stick(k, new THREE.Vector3(x, 5.1, z), new THREE.Vector3(ax, 5.35, az), 0.04, 0.035, 0x7a7e82, 6);
-  k.box(0.45, 0.1, 0.25, ax, 5.3, az, 0x5a5e62, { rot: [0, ry, 0] }); k.box(0.38, 0.05, 0.2, ax, 5.23, az, 0xfff2c8, { rot: [0, ry, 0] });
+  k.box(0.45, 0.1, 0.25, ax, 5.3, az, 0x5a5e62, { rot: [0, ry, 0] }); k.box(0.38, 0.05, 0.2, ax, 5.23, az, 0xfff2c8, { rot: [0, ry, 0] }); });
   k.lamp(ax, 5.2, az, 0xffe6b8, 0.06); k.pool(ax, 0.01, az, 2.6, 0xffc070);
 }
 

@@ -11,7 +11,7 @@ import * as TX from './tewkes_tex.js';
 import { hipRoof } from './tewkes_bung.js';
 import { stick, lampPost, car, BULBS } from './tewkes_props.js';
 import { part, sph, windy } from '../geo.js';
-import { stand } from './stand.js';
+import { has, stand, instead } from './stand.js';
 import { leafBush, LEAFY_HI } from './outdoor.js';
 import { ZPAVE, ZROAD, ZROAD2, ZPAVE2, XPW, XPE, FLANE } from './tewkes_plan.js';
 
@@ -32,17 +32,17 @@ export async function buildStreet(C, H) {
   await step();
   for (const [z, s] of [[ZROAD, 1], [ZROAD2, -1]]) { let a = -90; const cuts = s > 0 ? [[-47.5, -41.5], ...drops].sort((p, q) => p[0] - q[0]) : [[46.5, 52.5]];
     for (const [c0, c1] of cuts) { if (c0 > a) k.box(c0 - a, 0.12, 0.15, (a + c0) / 2, 0.06, z - s * 0.075, KERB); if (s > 0 && c1 - c0 < 5) k.box(c1 - c0, 0.04, 0.15, (c0 + c1) / 2, 0.02, z - s * 0.075, KERB); a = c1; } k.box(90 - a, 0.12, 0.15, (a + 90) / 2, 0.06, z - s * 0.075, KERB); }
-  for (const x of [-20, 6, 30]) k.box(0.5, 0.01, 0.3, x, 0.005, ZROAD + 0.25, 0x222222);
+  for (const x of [-20, 6, 30]) if (!stand(k, 'out-gully', x, 0.002, ZROAD + 0.25, 0, { out: true })) k.box(0.5, 0.01, 0.3, x, 0.005, ZROAD + 0.25, 0x222222);
   for (const [x, z, ry] of [[-44.5, ZROAD - 0.3, 0], [49.5, ZROAD2 + 0.3, 0]]) for (let i = 0; i < 6; i++) k.box(0.5, 0.006, 0.1, x - 2.5 + i, 0.006, z, 0xe8e8e0);
   await step();
   // (nobody wanders into the neighbours' gardens or the houses across the road: the edge of the pavement is as far as anyone goes)
   k.blockers.push({ x0: -14, x1: 14, z0: ZPAVE2 + 0.1, z1: 17.5, y1: 1, hard: true }, { x0: -14, x1: XPW, z0: -18, z1: ZPAVE - 0.05, y1: 2, hard: true }, ...(C.fling ? [{ x0: XPE, x1: 32, z0: -18, z1: FLANE.z0, y1: 2, hard: true }, { x0: XPE, x1: 32, z0: FLANE.z1, z1: ZPAVE - 0.05, y1: 2, hard: true }, { x0: FLANE.x1, x1: 32, z0: -18, z1: ZPAVE, y1: 2, hard: true }] : [{ x0: XPE, x1: 14, z0: -18, z1: ZPAVE - 0.05, y1: 2, hard: true }]));      // (Fling: a strip open over next door's back garden)
   // the street sign at the end of the drive
-  { const sign = TX.streetSignTex('TEWKES ROAD', 'CANVEY ISLAND · SS8'); await step(); for (const [x, z, ry] of [[-6.8, ZPAVE + 0.2, 0], [9.0, ZPAVE2 + 0.25, PI]]) { for (const dx of [-0.55, 0.55]) k.box(0.06, 1.0, 0.06, x + dx, 0.5, z, 0x2a2a2a); k.box(1.25, 0.32, 0.04, x, 1.0, z, 0x2a2a2a); k.label('TEWKES ROAD', 1.2, 0.28, [x, 1.0, z + (ry ? -0.025 : 0.025)], [0, ry, 0], { tex: sign }); } }
+  { const sign = TX.streetSignTex('TEWKES ROAD', 'CANVEY ISLAND · SS8'); await step(); for (const [x, z, ry] of [[-6.8, ZPAVE + 0.2, 0], [9.0, ZPAVE2 + 0.25, PI]]) { if (!stand(k, 'out-streetsign', x, 0, z, ry, { out: true })) { for (const dx of [-0.55, 0.55]) k.box(0.06, 1.0, 0.06, x + dx, 0.5, z, 0x2a2a2a); k.box(1.25, 0.32, 0.04, x, 1.0, z, 0x2a2a2a); } k.label('TEWKES ROAD', 1.2, 0.28, [x, 1.0, z + (ry ? -0.025 : 0.025)], [0, ry, 0], { tex: sign }); } }
 
   await step();
   // ======================================================== TELEGRAPH POLES AND WIRES, STREET LAMPS
-  const pole = (x, z) => { k.cyl(0.11, 0.14, 8.0, x, 4.0, z, 0x5a4a3a, 8, { block: true }); k.box(1.1, 0.1, 0.1, x, 7.4, z, 0x4a3a2a); for (const dx of [-0.45, -0.15, 0.15, 0.45]) k.cyl(0.03, 0.03, 0.08, x + dx, 7.48, z, 0x8a8a8a, 6); for (let i = 0; i < 6; i++) k.box(0.14, 0.02, 0.04, x, 0.6 + i * 0.3, z + 0.12, 0x6a6a6a); return new THREE.Vector3(x, 7.5, z); };
+  const pole = (x, z) => { instead(k, 'out-pole', [x, 0, z, 0, { out: true }], () => { k.cyl(0.11, 0.14, 8.0, x, 4.0, z, 0x5a4a3a, 8, { block: true }); k.box(1.1, 0.1, 0.1, x, 7.4, z, 0x4a3a2a); for (const dx of [-0.45, -0.15, 0.15, 0.45]) k.cyl(0.03, 0.03, 0.08, x + dx, 7.48, z, 0x8a8a8a, 6); for (let i = 0; i < 6; i++) k.box(0.14, 0.02, 0.04, x, 0.6 + i * 0.3, z + 0.12, 0x6a6a6a); }); return new THREE.Vector3(x, 7.5, z); };
   const wire = (a, b, sag = 0.5) => { const n = 10; for (let i = 0; i < n; i++) { const t0 = i / n, t1 = (i + 1) / n, P = (t) => new THREE.Vector3().lerpVectors(a, b, t).add(new THREE.Vector3(0, -sag * 4 * t * (1 - t), 0)); stick(k, P(t0), P(t1), 0.008, 0.008, 0x1a1a1a, 3); } };
   const poles = [-56, -32, -7.4, 17, 41].map(x => pole(x, ZPAVE + 0.35));
   for (let i = 0; i < poles.length - 1; i++) { await step(); wire(poles[i], poles[i + 1], 0.6); wire(poles[i].clone().add(new THREE.Vector3(0.3, -0.05, 0)), poles[i + 1].clone().add(new THREE.Vector3(0.3, -0.05, 0)), 0.65); await step(); }
@@ -56,21 +56,21 @@ export async function buildStreet(C, H) {
     k.texBox(Wd, 2.5, D, cx, 1.25, zc, BRICK, { tile: 0.6, collide: true, block: true });
     // the roof: hipped, with a front gable over one half (rendered white, white bargeboards)
     const zlo = Math.min(zf, zb) - 0.35, zhi = Math.max(zf, zb) + 0.35, roofMat = C.mats.roofMats[v % C.mats.roofMats.length];
-    const main = hipRoof(Q, k, roofMat, { x0: x0 - 0.35, x1: x1 + 0.35, z0: zlo, z1: zhi, y: 2.5, p: 0.55 + (v % 3) * 0.04, axis: 'x' });
+    const main = hipRoof(Q, k, roofMat, { x0: x0 - 0.35, x1: x1 + 0.35, z0: zlo, z1: zhi, y: 2.5, p: 0.55 + (v % 3) * 0.04, axis: 'x', gutter: 4 });
     await step(); if (gable) { const gx0 = gable === 'right' ? cx + 0.2 : x0, gx1 = gable === 'right' ? x1 : cx - 0.2, gw = gx1 - gx0 + 0.6, depth = 4.5, ga = gx0 - 0.3, gb = gx1 + 0.3, gz0 = dir > 0 ? zf - depth : zf - 0.3, gz1 = dir > 0 ? zf + 0.3 : zf + depth;
-      const R2 = hipRoof(Q, k, roofMat, { x0: ga, x1: gb, z0: gz0, z1: gz1, y: 2.5, p: 0.6, axis: 'z', ends: dir > 0 ? { z1: 'open' } : { z0: 'open' }, edges: dir > 0 ? { x0: true, x1: true, z0: false, z1: false } : { x0: true, x1: true, z0: false, z1: false } });
+      const R2 = hipRoof(Q, k, roofMat, { x0: ga, x1: gb, z0: gz0, z1: gz1, y: 2.5, p: 0.6, axis: 'z', gutter: 4, ends: dir > 0 ? { z1: 'open' } : { z0: 'open' }, edges: dir > 0 ? { x0: true, x1: true, z0: false, z1: false } : { x0: true, x1: true, z0: false, z1: false } });
       const tan = (R2.top - 2.5) / (gw / 2), sh = new THREE.Shape([new THREE.Vector2(gx0, 2.5 + 0.3 * tan), new THREE.Vector2(gx1, 2.5 + 0.3 * tan), new THREE.Vector2((gx0 + gx1) / 2, R2.top - 0.03)]);
       if (render) { const g = new THREE.ShapeGeometry(sh); const uv = g.attributes.uv, p = g.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, p.getX(i) / 1.2, p.getY(i) / 1.2); g.translate(0, 0, F(0.01)); Q.geo(rendMat, g); k.box(gx1 - gx0, 1.7, 0.02, (gx0 + gx1) / 2, 2.5 - 0.85 + 0.15, F(0.012), 0xf2f0ea); }
       const len = Math.hypot(gw / 2, R2.top - 2.5), ang = Math.atan2(R2.top - 2.5, gw / 2); for (const s of [-1, 1]) k.box(len, 0.18, 0.04, (gx0 + gx1) / 2 - s * gw / 4, (2.5 + R2.top) / 2 - 0.06, F(0.32), 0xf4f2ec, { rot: [0, 0, s * ang] }); }
-    if (chimney) { const chx = x0 + Wd * 0.3, chz = zc, ch = main.top + 0.8; k.texBox(0.55, ch - 2.0, 0.9, chx, 2.0 + (ch - 2.0) / 2, chz, BRICK, { tile: 0.6 }); k.box(0.65, 0.08, 1.0, chx, ch + 0.04, chz, 0x8a8478); k.cyl(0.09, 0.11, 0.3, chx, ch + 0.22, chz, 0xb86a3a, 8); }
+    if (chimney) { const chx = x0 + Wd * 0.3, chz = zc, ch = main.top + 0.8; k.texBox(0.55, ch - 2.0, 0.9, chx, 2.0 + (ch - 2.0) / 2, chz, BRICK, { tile: 0.6 }); if (!stand(k, 'out-chimpot', chx, ch, chz, 0, { out: true })) { k.box(0.65, 0.08, 1.0, chx, ch + 0.04, chz, 0x8a8478); k.cyl(0.09, 0.11, 0.3, chx, ch + 0.22, chz, 0xb86a3a, 8); } }
     await step();
     // a TV aerial, the windows (white or anthracite), the door with a little canopy, the drive and a bit of front garden
-    { const ax = x0 + Wd * 0.65, ay = main.top; k.cyl(0.015, 0.015, 1.5, ax, ay + 0.6, zc, 0x9a9a9a, 6); for (let i = 0; i < 6; i++) k.box(0.012, 0.012, 0.5 - i * 0.05, ax + 0.05 + i * 0.07, ay + 1.25, zc, 0x9a9a9a); }
+    { const ax = x0 + Wd * 0.65, ay = main.top; if (!stand(k, 'out-aerial', ax, ay - 0.2, zc, 0.3 * v, { out: true })) { k.cyl(0.015, 0.015, 1.5, ax, ay + 0.6, zc, 0x9a9a9a, 6); for (let i = 0; i < 6; i++) k.box(0.012, 0.012, 0.5 - i * 0.05, ax + 0.05 + i * 0.07, ay + 1.25, zc, 0x9a9a9a); } }
     const gw0 = gable === 'right' ? cx + 0.8 : x0 + 0.8, gw1 = gable === 'right' ? x1 - 0.8 : cx - 0.8, ow0 = gable === 'right' ? x0 + 0.8 : cx + 0.8;
     C.appliedWin('x', zf, dir, (gw0 + gw1) / 2, 1.45, gw1 - gw0, 1.2, C.mats.winMats[v % 6], { bars: 2, frame: win, lights: lights ? lights[0] : null, nets: true });
     await step(); C.appliedWin('x', zf, dir, ow0 + 0.8, 1.5, 1.4, 1.1, C.mats.darkGlass, { bars: 1, frame: win });
-    const dx = door === 'left' ? x0 + Wd * 0.45 : x0 + Wd * 0.55; k.box(0.95, 2.05, 0.05, dx, 1.03, F(0.03), [0xf4f4f0, 0x3a3d42, 0x6a1a24, 0x1e4a32][v % 4]); Q.add(C.mats.wreathMat, 0.34, 0.34, dx, 1.5, F(0.06), ry);
-    k.box(1.3, 0.08, 0.8, dx, 2.3, F(0.4), 0x5a3a2a); k.box(1.1, 0.12, 0.5, dx, 0.06, F(0.3), 0xb8b0a4);
+    const dx = door === 'left' ? x0 + Wd * 0.45 : x0 + Wd * 0.55, DM = 'out-ndoor-' + (v % 4); if (!stand(k, DM, dx, 0, zf, ry, { out: true })) k.box(0.95, 2.05, 0.05, dx, 1.03, F(0.03), [0xf4f4f0, 0x3a3d42, 0x6a1a24, 0x1e4a32][v % 4]); Q.add(C.mats.wreathMat, 0.34, 0.34, dx, 1.5, F(0.06), ry);
+    if (!has(DM)) { k.box(1.3, 0.08, 0.8, dx, 2.3, F(0.4), 0x5a3a2a); k.box(1.1, 0.12, 0.5, dx, 0.06, F(0.3), 0xb8b0a4); }
     await step(); if (lights) C.icicles(x0 - 0.3, x1 + 0.3, F(0.42), lights[1] ? lights[1][0] : 0xf4f8ff, Math.round(Wd * 4), 2.38);
     const fz0 = Math.min(zf, F(dir > 0 ? ZPAVE - zf : -(FRONT2 - ZPAVE2))), fz1 = Math.max(zf, F(dir > 0 ? ZPAVE - zf : -(FRONT2 - ZPAVE2)));
     polyFloor([[[x0 - 0.9, fz0], [x1 + 0.9, fz0], [x1 + 0.9, fz1], [x0 - 0.9, fz1]]], TX.blockPaveTex(), 0.0044, 1.6);
