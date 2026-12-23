@@ -32,12 +32,14 @@
     "./js/levels/kit.js": "./js/levels/kit.js?v=ebf07f6323",
     "./js/levels/nissan.js": "./js/levels/nissan.js?v=f8efde0f75",
     "./js/levels/outdoor.js": "./js/levels/outdoor.js?v=1dc5f15a1e",
-    "./js/levels/park.js": "./js/levels/park.js?v=23bfd50d4d",
+    "./js/levels/park.js": "./js/levels/park.js?v=a4940f0e76",
+    "./js/levels/park_bits.js": "./js/levels/park_bits.js?v=29762fe224",
     "./js/levels/park_builds.js": "./js/levels/park_builds.js?v=1557396c5d",
-    "./js/levels/park_homes.js": "./js/levels/park_homes.js?v=a5d4ee2f47",
-    "./js/levels/park_mat.js": "./js/levels/park_mat.js?v=444db81cdb",
-    "./js/levels/parkmap.js": "./js/levels/parkmap.js?v=4bdb281042",
-    "./js/levels/sandybay.js": "./js/levels/sandybay.js?v=fc1ccbfa1d",
+    "./js/levels/park_homes.js": "./js/levels/park_homes.js?v=5fc26306a2",
+    "./js/levels/park_mat.js": "./js/levels/park_mat.js?v=f9dc467e09",
+    "./js/levels/parkmap.js": "./js/levels/parkmap.js?v=a54648fc5a",
+    "./js/levels/parkroads.js": "./js/levels/parkroads.js?v=d032f745ab",
+    "./js/levels/sandybay.js": "./js/levels/sandybay.js?v=378ef09d70",
     "./js/levels/sandybay_cars.js": "./js/levels/sandybay_cars.js?v=beca222fb3",
     "./js/levels/sandybay_estate.js": "./js/levels/sandybay_estate.js?v=445bb6534e",
     "./js/levels/sandybay_furn.js": "./js/levels/sandybay_furn.js?v=d417a0691b",
@@ -71,7 +73,7 @@
     "./js/occlude.js": "./js/occlude.js?v=8f912be98f",
     "./js/pace.js": "./js/pace.js?v=7b1affe8d4",
     "./js/paintaside.js": "./js/paintaside.js?v=20825dc630",
-    "./js/perf.js": "./js/perf.js?v=da8f5075c6",
+    "./js/perf.js": "./js/perf.js?v=6f39f75b92",
     "./js/physfast.js": "./js/physfast.js?v=8dda62b1ec",
     "./js/physics.js": "./js/physics.js?v=4c3501b283",
     "./js/piccache.js": "./js/piccache.js?v=71c38ac2cf",
@@ -114,7 +116,7 @@
     "./js/xmas/details_more3.js": "./js/xmas/details_more3.js?v=afd5848ce4",
     "./js/xmas/details_sound.js": "./js/xmas/details_sound.js?v=61afff0494",
     "./js/xmas/devmode.js": "./js/xmas/devmode.js?v=d0b5f74502",
-    "./js/xmas/drive.js": "./js/xmas/drive.js?v=46be05b278",
+    "./js/xmas/drive.js": "./js/xmas/drive.js?v=577ba87277",
     "./js/xmas/family.js": "./js/xmas/family.js?v=c4ff3e1e7c",
     "./js/xmas/favours.js": "./js/xmas/favours.js?v=476fb1a7e4",
     "./js/xmas/feednan.js": "./js/xmas/feednan.js?v=b82d9b776c",
@@ -130,13 +132,14 @@
     "./js/xmas/ledger.js": "./js/xmas/ledger.js?v=1349f3b11d",
     "./js/xmas/life.js": "./js/xmas/life.js?v=6df3555bd3",
     "./js/xmas/loose.js": "./js/xmas/loose.js?v=5b70567e20",
-    "./js/xmas/main.js": "./js/xmas/main.js?v=5d6788cb56",
-    "./js/xmas/menu.js": "./js/xmas/menu.js?v=83b5eea685",
+    "./js/xmas/main.js": "./js/xmas/main.js?v=209be00d2a",
+    "./js/xmas/menu.js": "./js/xmas/menu.js?v=d8597e9fe1",
     "./js/xmas/nanglow.js": "./js/xmas/nanglow.js?v=ad07a6f51a",
     "./js/xmas/procbinds.js": "./js/xmas/procbinds.js?v=3e0a659b5b",
     "./js/xmas/reach.js": "./js/xmas/reach.js?v=4577d5f2ff",
     "./js/xmas/readout.js": "./js/xmas/readout.js?v=eda16195b8",
     "./js/xmas/remade.js": "./js/xmas/remade.js?v=f240fe0567",
+    "./js/xmas/satnav.js": "./js/xmas/satnav.js?v=6b57c1d414",
     "./js/xmas/shoulders/charli.js": "./js/xmas/shoulders/charli.js?v=316596c77f",
     "./js/xmas/shoulders/jimmy.js": "./js/xmas/shoulders/jimmy.js?v=4bc7075e72",
     "./js/xmas/shoulders/joan.js": "./js/xmas/shoulders/joan.js?v=e7afe311e0",
@@ -190,7 +193,7 @@
   <script>
     // Always run the newest version: if this page is an old cached copy, reload it once (the import map loads every
     // script with the version on it, so old and new files can never get mixed up on a phone). Like Ronnie Simulator.
-    window.GAME_BUILD = '2.63.0';
+    window.GAME_BUILD = '2.64.0';
     (() => { try { fetch('./version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(j => {
       if (!j || !j.v || j.v === window.GAME_BUILD) return; const k = 'xm_reload_' + j.v; if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1');
       const u = new URL(location.href); u.searchParams.set('v', j.v); location.replace(u.toString()); }).catch(() => {}); } catch (e) {} })();
@@ -917,7 +920,7 @@
       <div class="nav"><button class="big green" id="play-flat">▶ Play on this screen</button><button class="big" id="enter-vr" hidden>🥽 Play in VR</button></div>
       <div class="howto"><div><b>📱 Phone</b>Joystick to walk, drag to look. Tap food to pick it up, tap people to nudge them.</div><div><b>⌨️ Computer</b>WASD to walk, drag to look. E to eat, F to throw, Shift to sprint.</div></div></div></section>
   </div>
-  <script type="module" src="./js/xmas/menu.js?v=83b5eea685"></script>
-  <script type="module" src="./js/xmas/main.js?v=5d6788cb56"></script>
+  <script type="module" src="./js/xmas/menu.js?v=d8597e9fe1"></script>
+  <script type="module" src="./js/xmas/main.js?v=209be00d2a"></script>
 </body>
 </html>
