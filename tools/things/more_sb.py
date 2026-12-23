@@ -248,6 +248,16 @@ def _():      # (black non-stick, its handle out along +x)
     M = [1, 1, 1, 1, 1, 0, 0, 0, 0]; P = [(0, 0.001), (0.085, 0), (0.092, 0.002), (r - 0.002, 0.04), (r, 0.041), (r - 0.0004, 0.0425), (r - 0.004, 0.041), (0.09, 0.0065), (0.086, 0.004), (0, 0.0038)]
     turn('pan', P, [(0.09, 0), (r, 0.041), (r - 0.004, 0.0415), (0.088, 0.005), (0, 0.004)], [k, ex], 96, 22, M); st = steel(); tube('neck', [(r - 0.006, 0, 0.034), (r + 0.02, 0, 0.04), (r + 0.045, 0, 0.046)], [0.0085, 0.007, 0.0065], st, 16, 6, 4, 1, flat=0.6)
     H = tube('grip', [(r + 0.04, 0, 0.045), (r + 0.075, 0, 0.052), (r + 0.13, 0, 0.056), (r + 0.17, 0, 0.055)], [0.0095, 0.0125, 0.0115, 0.0095], ex, 24, 8, 6, 1, flat=0.62); onto(torus('eye', 0.0045, 0.0014, st, (r + 0.16, 0, 0.0615), seg=24, side=8))
+@thing('sb-saucepans', set='sandybay', tex=128, tris=360, ao=0.75, view=(-20, 26))
+def _():      # (three steel saucepans, one inside another, clean and empty, their black handles fanned out; the glass lid on the top one)
+    st = mat('spun', make=lambda n: dict(col=n.mix('#c6c9cb', '#a2a6a9', n.map(n.noise(0.012, 3, at=n.scale(n.obj(), (0.2, 0.2, 3))), 0.4, 0.7, 0, 0.7)), gloss=0.75, metal=True)); bk = fl('#1b1c1e', 0.45); gl = fl('#a9b9bd', 0.92); z0 = 0
+    for i, (r, h, z, a) in enumerate(((0.1, 0.098, 0.0, -38), (0.086, 0.09, 0.043, -4), (0.072, 0.082, 0.083, 30))):
+        turn(f'p{i}', curve([(0, 0.0), (r - 0.016, 0), (r - 0.005, 0.004), (r, 0.014)], 4) + [(r, h - 0.022), (r + 0.0008, h - 0.021), (r, h - 0.02), (r, h - 0.002), (r + 0.003, h), (r + 0.0015, h + 0.0012), (r - 0.002, h - 0.002), (r - 0.002, 0.03)], [(r - 0.013, 0), (r, 0.012), (r, h - 0.001), (r + 0.002, h + 0.001), (r - 0.002, h - 0.003), (r - 0.003, h - 0.045)], st, 80, 15)
+        for q in [bpy.data.objects[f'p{i}'], LOW[f'p{i}']]: q.data.transform(Matrix.Translation((0, 0, z)))
+        c, d = math.sin(math.radians(a)), -math.cos(math.radians(a)); P = lambda t, y: (c * t, d * t, z + y)
+        tube(f'h{i}', [P(r - 0.002, h - 0.018), P(r + 0.03, h - 0.013), P(r + 0.055, h - 0.006)], [0.0075, 0.006, 0.0065], st, 14, 5, 6, 1, flat=0.55); tube(f'g{i}', [P(r + 0.05, h - 0.008), P(r + 0.075, h - 0.003), P(r + 0.13, h + 0.003), P(r + 0.16, h + 0.001)], [0.0085, 0.0105, 0.0105, 0.0075], bk, 18, 6, 6, 1, flat=0.65); onto(torus(f'e{i}', 0.0042, 0.0014, st, P(r + 0.152, h + 0.0062), seg=24, side=8))
+    z = 0.083 + 0.082; turn('lid', [(0.0745, z + 0.001), (0.0755, z + 0.0035), (0.073, z + 0.0055)] + curve([(0.069, z + 0.006), (0.045, z + 0.0155), (0.02, z + 0.02), (0.012, z + 0.0205)], 4), [(0.0755, z + 0.001), (0.0735, z + 0.0055), (0.045, z + 0.0155), (0.011, z + 0.0205)], [st, gl], 72, 15, [0, 0, 0] + [1] * 12)
+    turn('kn', curve([(0.009, z + 0.02), (0.0075, z + 0.028), (0.015, z + 0.034), (0.0155, z + 0.04), (0.009, z + 0.0435), (0, z + 0.044)], 3), [(0.009, z + 0.02), (0.0075, z + 0.029), (0.0155, z + 0.037), (0, z + 0.044)], bk, 40, 8)
 @thing('sb-mixbowls', set='sandybay', tex=128, tris=330, ao=0.8, view=(20, 25))
 def _():      # (cane-coloured mixing bowls, one inside another, white within, the diamonds pressed round them; a wooden spoon in the top one)
     def cane(n):
