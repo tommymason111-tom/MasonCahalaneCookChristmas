@@ -555,6 +555,10 @@ farof('op-planter', bx(-0.5, 0.5, -0.21, 0.21, 0, 0.40, 'fblrt'), 0.03, farflowe
 
 
 
+def twin(o):
+    """light already, but next to things with a detailed model in the picture: baked along with them (same()'s edges get painted over by its neighbours')"""
+    q = base._dup(o, o.name + '_lo'); return light(o, q)
+
 # ================================================================== NAN'S OWN PLOT
 ST = lambda: steel('chrome', '#cfd3d6', 0.8)
 # (what hangs on a wall has the wall at y = 0 and comes out towards the front, -y)
@@ -567,7 +571,7 @@ def lantern():      # an anthracite box lantern: a glazed cage on a wall plate, 
         for sy in (-1, 1): box('leg', (0.012, 0.012, 0.190), m, (sx * (W - 0.006), c + sy * (W - 0.006), 0), r=0.002, lo=0)
     box('foot', (2 * W + 0.010, 2 * W + 0.010, 0.014), m, (0, c, -0.098), r=0.003, lo=0); box('rim', (2 * W + 0.016, 2 * W + 0.016, 0.014), m, (0, c, 0.099), r=0.003, lo=0)
     T = lambda nm, a, b, h, z: mesh(nm, [(x * a, c + y * a, z) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))] + [(x * b, c + y * b, z + h) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(i, (i + 1) % 4, 4 + (i + 1) % 4, 4 + i) for i in range(4)] + [(4, 5, 6, 7)], m)
-    same(T('hood', W + 0.007, 0.022, 0.034, 0.106)); same(T('knob', 0.013, 0.008, 0.016, 0.140))
+    twin(T('hood', W + 0.007, 0.022, 0.034, 0.106)); twin(T('knob', 0.013, 0.008, 0.016, 0.140))
     for sx in (0,): onto(box('bar', (0.005, 0.004, 0.17), m, (0, c - W + 0.009, 0), r=0.001), box('bar2', (0.10, 0.004, 0.005), m, (0, c - W + 0.009, 0.030), r=0.001))
 @thing('op-plaque', set='sandybay', tex=192, tris=40, cage=0.004, view=(18, 6), origin=(0, 0, 0))
 def plaque():      # the house number: a riven slate on four studs, 50 x 34 cm, its middle at z 0
@@ -575,14 +579,14 @@ def plaque():      # the house number: a riven slate on four studs, 50 x 34 cm, 
     def slate(n):
         p, al = n.img(lab); r = n.noise(0.05, 5, 0.6, at=n.scale(n.obj(), (0.5, 1, 1.5))); f = n.noise(0.006, 4); c = n.mix(n.ramp(r, [(0.3, '#26292d'), (0.55, '#33373c'), (0.75, '#41464b')]), '#1c1e21', n.map(f, 0.55, 0.75, 0, 0.5)); h = n.add(n.mul(r, 0.7), n.mul(f, 0.15)); return dict(col=n.mix(c, p, al), gloss=n.map(al, 0, 1, 0.28, 0.4), bump=n.bump(n.math('SUBTRACT', h, n.mul(al, 0.5)), 0.0016))
     edge = mat('edge', make=lambda n: dict(col=n.ramp(n.noise(0.008, 4, at=n.scale(n.obj(), (0.3, 1, 1))), [(0.3, '#1d2023'), (0.7, '#4a4f54')]), gloss=0.15, bump=n.bump(n.noise(0.006, 4), 0.002)))
-    box('slate', (0.50, 0.016, 0.34), edge, (0, -0.020, 0), r=0.002, lo=0); same(grid('face', lambda U, V: ((U - 0.5) * 0.496, U * 0 - 0.0284, (V - 0.5) * 0.336), 1, 1, mat('slate', make=slate, texel=1.5), lo=(1, 1)))
+    box('slate', (0.50, 0.016, 0.34), edge, (0, -0.020, 0), r=0.002, lo=0); twin(grid('face', lambda U, V: ((U - 0.5) * 0.496, U * 0 - 0.0284, (V - 0.5) * 0.336), 1, 1, mat('slate', make=slate, texel=1.5), lo=(1, 1)))
     for x in (-0.222, 0.222):
         for z in (-0.140, 0.140): place(light(lathe('stud', [(0, 0), (0.0105, 0), (0.0105, 0.003), (0.007, 0.006), (0, 0.0066)], ST(), 24, None), lathe('stud_lo', [(0.0105, 0), (0.0075, 0.005), (0, 0.0066)], ST(), 6, None)), (x, -0.0284, z), (90, 0, 0))
 @thing('op-letterbox', set='sandybay', tex=128, tris=90, cage=0.006, view=(28, 14), origin=(0, 0, 0))
 def letterbox():      # a post box on the wall: anthracite, a sloping lid, a steel envelope on it, a lock; 36 x 34 x 11 cm, its middle at z 0
     m = BLK(); st = ST(); W, D = 0.36, 0.110; P = lambda k, z, y0=0.0: [(-W / 2 * k, y0, z), (W / 2 * k, y0, z)]
     box('body', (W, D, 0.285), m, (0, -D / 2, -0.027), r=0.006, lo=0)
-    a = [(0, 0.170), (-0.004, 0.170), (-D - 0.014, 0.118), (-D - 0.014, 0.106), (0, 0.112)]; F = [(i, (i + 1) % 5, 5 + (i + 1) % 5, 5 + i) for i in range(5)] + [(4, 3, 2, 1, 0), (5, 6, 7, 8, 9)]; same(mesh('lid', [(-W / 2 - 0.007, y, z) for y, z in a] + [(W / 2 + 0.007, y, z) for y, z in a], F, m, 30))
+    a = [(0, 0.170), (-0.004, 0.170), (-D - 0.014, 0.118), (-D - 0.014, 0.106), (0, 0.112)]; F = [(i, (i + 1) % 5, 5 + (i + 1) % 5, 5 + i) for i in range(5)] + [(4, 3, 2, 1, 0), (5, 6, 7, 8, 9)]; twin(mesh('lid', [(-W / 2 - 0.007, y, z) for y, z in a] + [(W / 2 + 0.007, y, z) for y, z in a], F, m, 30))
     onto(box('gap', (W - 0.02, 0.004, 0.004), mat('dk', '#070708', 0.1), (0, -D, 0.080)), box('gap2', (W - 0.04, 0.004, 0.003), mat('dk', '#070708', 0.1), (0, -D, -0.115)))
     for p, q in (((-0.075, 0.052), (0.075, 0.052)), ((0.075, 0.052), (0.075, -0.048)), ((0.075, -0.048), (-0.075, -0.048)), ((-0.075, -0.048), (-0.075, 0.052)), ((-0.075, 0.052), (0, -0.010)), ((0, -0.010), (0.075, 0.052))): onto(rod('env', (p[0], -D - 0.0015, p[1]), (q[0], -D - 0.0015, q[1]), 0.0032, st))
     place(light(lathe('lock', [(0, 0), (0.0125, 0), (0.0125, 0.004), (0.010, 0.006), (0, 0.006)], st, 24, None), lathe('lock_lo', [(0.0125, 0), (0.011, 0.006), (0, 0.006)], st, 6, None)), (0, -D, -0.092), (90, 0, 0)); onto(box('key', (0.002, 0.003, 0.009), mat('dk', '#070708', 0.1), (0, -D - 0.006, -0.092)))
@@ -744,7 +748,7 @@ def greenframe():      # what The Green's sign (1.2 x 0.4, its middle 1.0 up) is
     for z in (0.792, 1.208): box('r%.1f' % z, (1.23, 0.070, 0.026), m, (0, 0, z), r=0.004, lo=0)
 @thing('op-steplight', set='sandybay', tex=64, tris=30, cage=0.004, view=(25, -8), origin=(0, 0, 0))
 def steplight():      # a little hooded light on the wall, shining down: its middle at z 0
-    m = BLK(); box('body', (0.140, 0.026, 0.072), m, (0, -0.013, 0), r=0.004, lo=0); box('hood', (0.140, 0.034, 0.018), m, (0, -0.043, 0.027), r=0.004, lo=0); same(box('lens', (0.112, 0.012, 0.030), mat('ln', make=lambda n: dict(col=n.ramp(n.xyz()[2], [(0.0, '#fffdf4'), (1, '#ffe9bd')]), gloss=0.5)), (0, -0.030, -0.004)))
+    m = BLK(); box('body', (0.140, 0.026, 0.072), m, (0, -0.013, 0), r=0.004, lo=0); box('hood', (0.140, 0.034, 0.018), m, (0, -0.043, 0.027), r=0.004, lo=0); twin(box('lens', (0.112, 0.012, 0.030), mat('ln', make=lambda n: dict(col=n.ramp(n.xyz()[2], [(0.0, '#fffdf4'), (1, '#ffe9bd')]), gloss=0.5)), (0, -0.030, -0.004)))
 
 # ---- pots, and what's in them
 def pot(name, P, m, seg=20, inner=None):
