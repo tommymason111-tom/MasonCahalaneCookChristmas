@@ -118,7 +118,7 @@ def lantern_top(S, p):      # (a lamp on a pier)
     bar(S, p, p + UP * .1, .05, 'plain', BLACK, n=6); bar(S, p + UP * .1, p + UP * .34, .09, 'plain', lin('ffe2b0'), GLOW, 4, r1=.12); bar(S, p + UP * .34, p + UP * .5, .16, 'plain', BLACK, n=4, r1=.02)
     for a in range(4): t = math.pi / 4 + a * math.pi / 2; q = lambda r: v3(math.cos(t), 0, math.sin(t)) * r; bar(S, p + UP * .1 + q(.125), p + UP * .34 + q(.17), .009, 'plain', BLACK, n=3)
 
-ALL = [clubhouse, terrace, annexe, changing, pool, poplars, willows, bares, northtrees, sales, workshop, reception, kiosk, entrance]
+ALL = [clubhouse, terrace, annexe, changing, pool, lawnside, bares, sales, workshop, reception, kiosk, entrance]
 
 # ---------------------------------------------------------------- how much sky each corner sees
 def light(S, K, C):      # (a piece lighter than its picture: its colour's kept in fours, and says so)

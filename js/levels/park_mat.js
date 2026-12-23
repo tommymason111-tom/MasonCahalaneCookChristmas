@@ -91,7 +91,7 @@ const SHINE = `
     vec3 lit = outgoingLight; vec3 inside = mix( room * 0.55, dress.rgb * ( lit * 0.62 + 0.12 ), dress.a ) * vec3( 0.9, 0.93, 0.91 );
     vec2 lean = ( fract( pkUv * 1.0 ) - 0.5 ) * 0.035 + ( vec2( fract( vWhat.z * 7.0 ), fract( vWhat.z * 13.0 ) ) - 0.5 ) * 0.03; vec3 n = normalize( normal + T * lean.x + B * lean.y );
     vec3 r = reflect( pkV, n ); r = normalize( ( vec4( r, 0.0 ) * viewMatrix ).xyz ); float f = 0.13 + 0.17 * dark + ( 0.87 - 0.17 * dark ) * pow( 1.0 - saturate( - dot( pkV, normal ) ), 5.0 );
-    outgoingLight = mix( inside, pkStreet( r ), f );
+    vec3 st = pkStreet( r ); st = mix( st, vec3( dot( st, vec3( 0.3, 0.55, 0.15 ) ) ) * vec3( 0.98, 0.95, 0.89 ), dark * 0.85 ); outgoingLight = mix( inside, st, f );
   } else if ( pkKind > 6.5 ) outgoingLight = diffuseColor.rgb;
   else if ( pkKind > 5.8 ) { vec3 r = reflect( pkV, normal ); r = normalize( ( vec4( r, 0.0 ) * viewMatrix ).xyz ); vec3 l = outgoingLight / max( diffuseColor.rgb, vec3( 0.004 ) ); outgoingLight = outgoingLight * 0.25 + diffuseColor.rgb * mix( vec3( 0.2, 0.2, 0.19 ), pkSky( r ), smoothstep( - 0.25, 0.2, r.y ) ) * min( vec3( 1.0 ), 0.35 + l * 0.5 ); }
   else if ( pkGloss > 0.03 ) { vec3 r = reflect( pkV, normal ); r = normalize( ( vec4( r, 0.0 ) * viewMatrix ).xyz ); float f = 0.035 + 0.75 * pow( 1.0 - saturate( - dot( pkV, normal ) ), 5.0 ); outgoingLight = mix( outgoingLight, pkSky( r ) * smoothstep( - 0.2, 0.15, r.y ), f * pkGloss * pkGloss ); }`;

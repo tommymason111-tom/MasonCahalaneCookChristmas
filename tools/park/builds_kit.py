@@ -303,14 +303,14 @@ def gablewall(S, A, s, y0, lay='render', tint=RENDER, holes=(), rows=()):
     F, pr = profile(A, s, A.ov[s]); n = len(A.P); a, b = np.array(A.P[s]), np.array(A.P[(s + 1) % n]); t = (b - a) / np.linalg.norm(b - a); c, d = np.array(A.W[s]), np.array(A.W[(s + 1) % n]); u0, u1 = (c - a) @ t, (d - a) @ t; f = lambda u: next(p[1] + (q[1] - p[1]) * (u - p[0]) / (q[0] - p[0]) for p, q in zip(pr, pr[1:]) if p[0] - 1e-6 <= u <= q[0] + 1e-6) - .03
     top = [(u0, f(u0))] + [(u, y - .03) for u, y in pr if u0 + 1e-3 < u < u1 - 1e-3] + [(u1, f(u1))]; G = Face(S, v3(c[0], 0, c[1]), v3(t[0], 0, t[1])); G.L = u1 - u0; top = [(u - u0, y) for u, y in top]; pts = [(0, y0), (G.L, y0)] + top[::-1]
     G.shape(pts, 0, lay, tint); return G, top
-def hang(S, A, i, c, up, w, h, tint=ANTH):
+def hang(S, A, i, c, up, w, h, tint=ANTH, glass=None):
     """a window flush in the slope i of the roof part A: c along it, up it"""
     p = A.planes[i]; e = v3(p['e'][0], 0, p['e'][1]); u = nrm(v3(-p['out'][0], p['t'], -p['out'][1])); o = v3(p['o'][0], A.y, p['o'][1]) + e * c + u * up; n = np.cross(e, u); w, h = w / 2, h / 2; P = lambda a, b, d: o + e * a + u * b + n * d; Q = lambda pts, t, part=OWN: S.poly(pts, 'plain', [(0, 0)] * len(pts), t, part); d = .06
-    if S.far: Q([P(-w, -h, .05), P(w, -h, .05), P(w, h, .05), P(-w, h, .05)], lin('7f93a8'), METAL); return
+    if S.far: Q([P(-w, -h, .05), P(w, -h, .05), P(w, h, .05), P(-w, h, .05)], glass or lin('7f93a8'), METAL); return
     for a, b, a1, b1 in ((-w, -h, w, -h), (w, -h, w, h), (w, h, -w, h), (-w, h, -w, -h)): Q([P(a, b, -.03), P(a1, b1, -.03), P(a1, b1, d), P(a, b, d)], tint)
     i = .06
     for a in ([(-w, -h), (w, -h), (w - i, -h + i), (-w + i, -h + i)], [(w, -h), (w, h), (w - i, h - i), (w - i, -h + i)], [(w, h), (-w, h), (-w + i, h - i), (w - i, h - i)], [(-w, h), (-w, -h), (-w + i, -h + i), (-w + i, h - i)]): Q([P(*k, d) for k in a], tint)
-    Q([P(-w + i, -h + i, d - .012), P(w - i, -h + i, d - .012), P(w - i, h - i, d - .012), P(-w + i, h - i, d - .012)], lin('6d8096'), METAL)
+    Q([P(-w + i, -h + i, d - .012), P(w - i, -h + i, d - .012), P(w - i, h - i, d - .012), P(-w + i, h - i, d - .012)], glass or lin('6d8096'), METAL)
 def pipe(F, u, y, ov, drop=.22, gut=ANTH, off=0.05, hopper=False):
     """a downpipe on the wall F at u from a gutter y high, swan-necked in under the eaves, a shoe at its foot"""
     S = F.S; r = .038
