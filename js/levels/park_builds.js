@@ -62,17 +62,17 @@ function shape(buf, at, r, now) {
 function signs() { if (!SIGN) { SIGN = new THREE.MeshLambertMaterial({ vertexColors: true, map: sheet.value }); SIGN.name = 'park: signs'; SIGN.onBeforeCompile = (sh) => sunny(sh, 0.75); SIGN.customProgramCacheKey = () => 'park-signs-2'; SIGN.userData.keep = true; SIGN.userData.solid = true; } return SIGN; }
 // the pool's water, near: you see the tiles through it, bent about and laced with light; the sky at a slant. It moves with the park's other water (PM.water)
 function ripples() {
-  if (WATER) return WATER; const m = WATER = new THREE.MeshLambertMaterial({ color: 0x08b0f4, emissive: 0x04749e, transparent: true, opacity: 0.68, depthWrite: false }); m.name = 'park: pool water'; m.userData.eyeOwn = true; m.userData.keep = true;
+  if (WATER) return WATER; const m = WATER = new THREE.MeshLambertMaterial({ color: 0x04b2f4, emissive: 0x027fb4, transparent: true, opacity: 0.74, depthWrite: false }); m.name = 'park: pool water'; m.userData.eyeOwn = true; m.userData.keep = true;
   m.onBeforeCompile = (sh) => { sunny(sh, 0.75); sh.uniforms.uWater = { value: water }; sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vAt;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvAt = position.xz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
       varying vec2 vAt; uniform vec2 uWater;
       vec2 wave( vec2 p ) { vec2 t = uWater * 24.0, g = vec2( 0.0 ); g += vec2( 0.8, 0.6 ) * cos( dot( p, vec2( 0.8, 0.6 ) ) * 3.1 + t.x + sin( p.y * 0.9 ) ); g += vec2( - 0.5, 0.87 ) * cos( dot( p, vec2( - 0.5, 0.87 ) ) * 4.3 - t.y * 1.3 + sin( p.x * 1.1 ) * 1.3 ); g += vec2( 0.95, - 0.3 ) * cos( dot( p, vec2( 0.95, - 0.3 ) ) * 6.7 + t.x * 1.7 + sin( p.y * 2.0 ) ) * 0.6; return g; }`)
       .replace('#include <normal_fragment_maps>', `vec2 gw = wave( vAt ) * 0.022 / ( 1.0 + length( vViewPosition ) * 0.05 ); normal = normalize( ( viewMatrix * vec4( - gw.x, 1.0, - gw.y, 0.0 ) ).xyz );`)
-      .replace('#include <envmap_fragment>', `vec3 pv = normalize( vViewPosition ); float fr = 0.03 + 0.9 * pow( 1.0 - saturate( dot( pv, normal ) ), 4.0 ); vec3 rr = ( vec4( reflect( - pv, normal ), 0.0 ) * viewMatrix ).xyz; vec3 sky = mix( vec3( 0.2, 0.47, 0.86 ), vec3( 0.09, 0.38, 0.8 ), smoothstep( 0.02, 0.6, rr.y ) );
+      .replace('#include <envmap_fragment>', `vec3 pv = normalize( vViewPosition ); float fr = 0.03 + 0.9 * pow( 1.0 - saturate( dot( pv, normal ) ), 4.0 ); vec3 rr = ( vec4( reflect( - pv, normal ), 0.0 ) * viewMatrix ).xyz; vec3 sky = mix( vec3( 0.13, 0.37, 0.82 ), vec3( 0.06, 0.32, 0.8 ), smoothstep( 0.02, 0.6, rr.y ) );
         vec2 q = vAt * 1.35 + uWater * 3.0, k = q + 0.35 * vec2( sin( q.y * 2.1 + uWater.x * 20.0 ), cos( q.x * 2.3 - uWater.y * 20.0 ) ); float lace = pow( 1.0 - abs( sin( k.x * 2.2 + sin( k.y * 1.7 ) ) * sin( k.y * 2.4 + cos( k.x * 1.9 ) ) ), 9.0 ) * exp( - length( vViewPosition ) * 0.13 );
         float bar = smoothstep( 0.5, 1.0, sin( vAt.y * 1.15 + vAt.x * 0.12 + sin( vAt.x * 0.4 + uWater.x * 9.0 ) * 0.5 + sin( vAt.y * 0.37 ) * 1.6 ) ) * ( 0.65 + 0.35 * sin( vAt.x * 1.7 + gw.x * 60.0 ) ), rim = smoothstep( 0.55, 0.0, min( 7.2 - abs( vAt.x ), 12.32 - abs( vAt.y ) ) );      // (the low sun in long bars across it; darker right up against the side)
         float al = fr + diffuseColor.a * ( 1.0 - fr ); outgoingLight = mix( outgoingLight, vec3( 0.03, 0.2, 0.42 ), rim * 0.55 ); outgoingLight = mix( outgoingLight * 0.9 + vec3( 0.55, 0.75, 0.8 ) * ( lace * 0.4 + bar * 0.09 ), sky, fr / al ); diffuseColor.a = min( 1.0, al + lace * 0.12 + bar * 0.1 + rim * 0.2 );`); };
-  m.customProgramCacheKey = () => 'park-pool-6'; return m;
+  m.customProgramCacheKey = () => 'park-pool-8'; return m;
 }
 // ---- glass: clear or dark; and the clubhouse's doors
 // (the windows on the terrace: what's in front of them, mirrored where it really is for your own eyes: the paving, two rows of picnic benches, the brick wall and its railings, the trees and the sky. Dark behind till there's an inside to see)
