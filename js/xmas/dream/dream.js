@@ -40,6 +40,7 @@ export class Dream {
     if (this.phase === 'stolen' && now && now.stolen && Math.abs(now.v) > 1.2) this.start();      // (not ready yet: it begins as soon as it is)
     if (!this.show) return; const a = this.at; if (this._was && dt > 0) this._v.subVectors(a, this._was).divideScalar(dt); (this._was || (this._was = V())).copy(a);
     if (this.phase === 'on') { this.hurtT += dt; if (this.hurtT > 5) this.health = Math.min(1, this.health + dt * 0.08); }
+    if (this.phase === 'stolen' && this.guns && this.guns.holding) this.guns.update(dt);      // (the pistol from the glove box, before you've driven off)
     if (this.phase === 'on' || this.phase === 'over') { this.guns.update(dt); this.cops.update(dt); this.show.update(dt); } }
 
   // ---- main.js asks these first: true means it was ours

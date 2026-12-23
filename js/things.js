@@ -96,8 +96,11 @@ function open(name) {
 }
 const names = (place) => ['both', ...(HAVE.includes('cars') ? ['cars'] : []), ...(place ? [place] : [])];
 export function start(place) { try { for (const n of names(place)) open(n); } catch (e) { console.warn('things', e); } }
+// (the dream: a file for one part of the game, fetched when that begins and let go of when it's over)
+export const extra = (name) => open(name).in;
+export function drop(n) { const S = SETS.get(n); if (!S) return; for (const [id, t] of T) if (t.set && t.set === S) T.delete(id); for (const [k, g] of MADE) if (g.set === S) { g.list.forEach(([q]) => q.dispose()); MADE.delete(k); } if (S.c) { S.c.dispose(); S.n.dispose(); S.mat.dispose(); if (S.blown) S.blown.dispose(); if (S.paint) S.paint.dispose(); if (S.painted) S.painted.dispose(); } SETS.delete(n); }
 // (another house: the last one's own pictures and shapes are let go of)
-export async function load(place) { for (const [n, S] of SETS) if (n !== 'both' && n !== 'cars' && n !== place) { for (const [id, t] of T) if (t.set && t.set === S) T.delete(id); for (const [k, g] of MADE) if (g.set === S) { g.list.forEach(([q]) => q.dispose()); MADE.delete(k); } if (S.c) { S.c.dispose(); S.n.dispose(); S.mat.dispose(); if (S.blown) S.blown.dispose(); if (S.paint) S.paint.dispose(); if (S.painted) S.painted.dispose(); } SETS.delete(n); }
+export async function load(place) { for (const n of [...SETS.keys()]) if (n !== 'both' && n !== 'cars' && n !== place) drop(n);
   await Promise.all(names(place).map(n => open(n).in.catch(() => {}))); }
 // (the graphics chip was taken away and given back: everything's read again)
 export function forget() { for (const S of SETS.values()) if (S.c) { S.c.dispose(); S.n.dispose(); } SETS.clear(); T.clear(); MADE.clear(); }
