@@ -86,6 +86,8 @@ const GROW = {
   // a red and orange one, its shoots up
   10(S, near, rnd) { const lobes = [{ c: [0, 0.48, 0], R: [0.4, 0.46, 0.4], much: 0.4 }]; for (let i = 0; i < 9; i++) { const a = i * 2.4 + rnd(), y = mix(0.26, 0.82, (i + rnd()) / 9), q = 0.33 * Math.sqrt(Math.max(0.05, 1 - Math.pow((y - 0.32) / 0.66, 2))) * mix(0.85, 1.15, rnd()), R = mix(0.17, 0.25, rnd()); lobes.push({ c: [Math.cos(a) * q, y, Math.sin(a) * q], R: [R, R * mix(1.0, 1.5, rnd()), R] }); } S.heart(lobes[0], 10, 7, 4, 0.95, 0.4); leaves(S, lobes, { c: [0, 0.34, 0], R: [0.62, 0.85, 0.62] }, 10, rnd, S.left(), { w: 0.31, h: 0.36, up: 0.85, out: 0.6, rough: 0.5, poke: 1.22 }, false); },
 };
+// (in a hollow the sky's light falls away gently, h to the first, and the sun's falls away much faster, by the second on top of that)
+export const HOLLOW = [0.55, 0.7];
 const DEEP = [1.5, 1.15, 0.9, 1.35, 1.2, 1.05, 1.5, 1.05, 1.2, 1.2, 1.1];      // (how dark each is in its hollows)
 export function grow(k, near) { const S = new Shape(k >= SMALL ? SMALLQ : near ? NEARQ : MIDQ); GROW[k](S, near, seeded(1000 + k * 77)); const n = S.n; for (let i = 3; i < n * 16; i += 4) S.P[i] = Math.pow(S.P[i], DEEP[k]); for (let q = n; q < S.max; q++) for (let i = 0; i < 16; i++) S.P[q * 16 + i] = S.P[i & 3]; return { P: S.P, Q: S.Q, quads: n }; }
 // what's packed in Q, unpacked (for the tool: park_trees.js does it on the chip)
