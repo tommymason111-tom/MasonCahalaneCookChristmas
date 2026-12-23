@@ -6,7 +6,7 @@
 // eyelet curtains and vertical blinds, the radiator with the airer over it, the telly in the corner, the heart on the door).
 // Built at floor level (y = 0). The textured / shiny parts go into the level's Bag by key (one draw each).
 import { has, stand, instead, LAMP_SHADE } from './stand.js';
-import { dress } from './wearing.js';
+import { dress, behind } from './wearing.js';
 import { along } from './hang.js';
 import { size as sizeOf } from '../things.js';
 import { parts as thingParts } from '../things.js';
@@ -297,16 +297,16 @@ export function wallTV({ k, glassQuad }, axis, c, a, y, d, { w = 0.72, h = 0.43,
 // FLOOR-TO-CEILING MIRRORED SLIDING WARDROBES across a wall along z (back at xw, front at xf), three mirror panels in slim
 // white/silver frames, a white top track (pelmet), a floor track
 export function mirrorSlides({ k, W, opener }, xw, xf, z0, z1, h) {
-  const d = Math.sign(xf - xw), m = (z0 + z1) / 2, len = z1 - z0, FR = 0xe4e6e8, b1 = z0 + len / 3, dep = Math.abs(xf - xw) - 0.04, cx = (xw + xf) / 2 - d * 0.02;
+  const d = Math.sign(xf - xw), m = (z0 + z1) / 2, len = z1 - z0, FR = 0xe4e6e8, b1 = z0 + len / 3, dep = Math.abs(xf - xw) - 0.04, cx = (xw + xf) / 2 - d * 0.02; let bay = null;
   if (opener) { k.box(dep, h, z1 - b1, cx, h / 2, (b1 + z1) / 2, 0xe8e6e2); k.blockers.push({ x0: Math.min(xw, xf), x1: Math.max(xw, xf), z0, z1, y1: h, hard: true });
     // the first bay hollow: a rail of Nan's clothes, a shelf of jumpers, shoe boxes
     const IN = 0xf2f0ec; k.box(0.02, h, b1 - z0, xw + d * 0.01, h / 2, (z0 + b1) / 2, IN); k.box(dep, 0.02, b1 - z0, cx, 0.03, (z0 + b1) / 2, IN); k.box(dep, h - 0.12, 0.02, cx, (h - 0.12) / 2, b1 - 0.01, IN); k.box(dep, 0.02, b1 - z0, cx, 1.85, (z0 + b1) / 2, IN);
     chromeCyl(W, 0.012, b1 - z0 - 0.06, cx, 1.72, (z0 + b1) / 2, [Math.PI / 2, 0, 0], 10);
     const RY = d * Math.PI / 2, ZM = (z0 + b1) / 2;      // (Nan's dresses, blouses and cardigans on their hangers; her jumpers folded; her shoe boxes)
-    instead(k, ['sc-robe', 'sc-jumpers', 'sc-shoeboxes'], [[cx, 1.72, ZM, RY], [cx, 1.86, ZM, RY], [cx, 0.04, z0 + 0.2, RY]], () => {
+    const inn = new THREE.Group(); inn.name = 'in the wardrobe'; inn.userData.live = true; bay = dress(inn, [['sc-robe', cx, 1.72, ZM, RY], ['sc-jumpers', cx, 1.86, ZM, RY], ['sc-shoeboxes', cx, 0.04, z0 + 0.2, RY]]) ? inn : null; if (bay) { for (const c of bay.children) c.userData.live = true; k.scene.add(bay); } else {
     for (let i = 0; i < 9; i++) { const z = z0 + 0.08 + i * (b1 - z0 - 0.16) / 8, L = 0.6 + (i % 3) * 0.25; k.parts.push(part(rbox(0.4, L, 0.06, 0.02), [0xb3142a, 0xe8d8c8, 0x5a6a8a, 0xc87a9a, 0x2a2a2e, 0xd8c098][i % 6], [cx, 1.68 - L / 2, z])); }
     for (let i = 0; i < 4; i++) k.box(0.34, 0.08, 0.3, cx, 1.9 + i * 0.085, (z0 + b1) / 2 + (i % 2 ? 0.1 : -0.1), [0xd8c8b8, 0x8a8e92, 0xc8a8b8, 0xf2f2ee][i]);
-    for (let i = 0; i < 3; i++) { k.box(0.32, 0.14, 0.22, cx, 0.11 + i * 0.145, z0 + 0.2, [0xe8e0d0, 0x2a2a2e, 0xc8102e][i]); k.box(0.326, 0.03, 0.226, cx, 0.165 + i * 0.145, z0 + 0.2, [0xd8d0c0, 0x1a1a1e, 0xa80a1e][i]); } });      // shoe boxes, their lids
+    for (let i = 0; i < 3; i++) { k.box(0.32, 0.14, 0.22, cx, 0.11 + i * 0.145, z0 + 0.2, [0xe8e0d0, 0x2a2a2e, 0xc8102e][i]); k.box(0.326, 0.03, 0.226, cx, 0.165 + i * 0.145, z0 + 0.2, [0xd8d0c0, 0x1a1a1e, 0xa80a1e][i]); } }      // shoe boxes, their lids
   } else k.box(dep, h, len, cx, h / 2, m, 0xe8e6e2, { block: true });
   k.box(0.07, 0.1, len, xf - d * 0.02, h - 0.05, m, 0xf6f6f4); k.box(0.07, 0.02, len, xf - d * 0.02, 0.01, m, 0xc8ccd0);
   const n = 3, pw = len / n + 0.03;
@@ -314,7 +314,7 @@ export function mirrorSlides({ k, W, opener }, xw, xf, z0, z1, h) {
     const panel = () => { W.tbox('mirror', 0.006, ph - 0.03, pw - 0.04, x + d * 0.003, 0.02 + ph / 2, zc, 1);
       for (const s of [-1, 1]) k.box(0.02, ph, 0.022, x + d * 0.002, 0.02 + ph / 2, zc + s * (pw / 2 - 0.011), FR);
       k.box(0.02, 0.022, pw, x + d * 0.002, ph + 0.01, zc, FR); k.box(0.02, 0.03, pw, x + d * 0.002, 0.035, zc, FR); };
-    if (opener && i === 0) opener('the wardrobe', [x, 0, zc], { slide: [0, 0, len / n] }, panel); else panel(); }
+    if (opener && i === 0) behind(opener('the wardrobe', [x, 0, zc], { slide: [0, 0, len / n] }, panel), bay); else panel(); }
 }
 // THE DIVAN: a grey velvety base on little castors, along z (head at zh against a wall, foot toward fd), the ditsy floral
 // duvet, the grey satin runner across the foot hanging over both sides, white floral pillows, dusty pink corduroy

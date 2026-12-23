@@ -20,3 +20,6 @@ export function dress(leaf, list, clear = true) {
   for (const [mat, l] of by) { const g = l.length > 1 ? mergeGeometries(l, false) : l[0]; if (!g) continue; if (l.length > 1) for (const q of l) q.dispose(); g.computeBoundingSphere(); const o = new THREE.Mesh(g, mat); if (mat.transparent) o.renderOrder = 3; group.add(o); }
   return true;
 }
+// WHAT'S BEHIND A DOOR, drawn only while it's open at all: hanging clothes, edge on, are thinner than a dot of the picture from across the room, and
+// specks of them showed through the shut door. (And nothing's drawn that can't be seen.) Nothing's asked while the door's still
+export function behind(door, group) { if (!door || !group) return; const sync = door.sync; group.visible = door.t > 0.001; door.sync = function () { sync.call(this); group.visible = this.t > 0.001; }; }
