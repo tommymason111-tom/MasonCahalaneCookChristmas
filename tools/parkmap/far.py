@@ -76,8 +76,9 @@ def write(path, LF, lay, cells, CELL, page, wallF, WT, WH, fall, built, homes, t
                 if not h.is_empty: F.flat(h, 'sand', 1.0, 0.0, fall)
         for ln in [g for g in getattr(wl.intersection(area), 'geoms', [wl.intersection(area)]) if g.geom_type == 'LineString' and g.length > 0.2]:
             for p, q in zip(ln.coords, ln.coords[1:]): L = math.dist(p, q); F.box((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, math.atan2(-(q[1] - p[1]), q[0] - p[0]), L, WT, -0.3, WH + 0.09, 'render', 1.0, 'kerb', 1.08)
+    LAP = 0.4
     for (i, j) in sorted(cells):
-        a = len(F.i); piece(box((i - 0.5) * CELL, (j - 0.5) * CELL, (i + 0.5) * CELL, (j + 0.5) * CELL))
+        a = len(F.i); piece(box((i - 0.5) * CELL - LAP, (j - 0.5) * CELL - LAP, (i + 0.5) * CELL + LAP, (j + 0.5) * CELL + LAP))      # (LAP: a bit under its neighbours, which stand 4 cm higher once they're in: no line of sky through the step)
         for q in byc.get((i, j), []):
             if q[0] == 'roof': _, x, z, ry, w, d, h, top, nm = q; F.roof(x, z, ry, w, d, h, top, nm)
             else: x, z, ry, w, d, y0, y1, nm, t, top, tt = q; F.box(x, z, ry, w, d, y0, y1, nm, t, top, tt)
