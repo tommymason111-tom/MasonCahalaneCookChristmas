@@ -28,11 +28,11 @@ def grain(seed, rows, wob, fine):
 def tiles():
     rg = np.random.default_rng(5); T = {}
     p = noise(rg, 5, 5, 5, .6); T['plaster'] = pic(np.dstack([246 + p * 2.2] * 3))
-    b, f, q = grain(11, 9, 26, 90); t = .5 + .17 * b + .1 * f; a = ramp(t, [(0, (112, 62, 24)), (.3, (168, 100, 44)), (.55, (201, 128, 62)), (.8, (222, 154, 84)), (1, (236, 178, 108))]); a *= (1 - .34 * np.clip(q, 0, 1))[..., None]
+    b, f, q = grain(11, 9, 26, 90); t = .5 + .17 * b + .1 * f; a = ramp(t, [(0, (112, 62, 24)), (.3, (168, 100, 44)), (.55, (201, 128, 62)), (.8, (222, 154, 84)), (1, (236, 178, 108))]); a *= (1 - .34 * np.clip(q, 0, 1))[..., None]; a *= (1 - .3 * np.clip(noise(rg, 9, 80, 1) - 1.3, 0, 1))[..., None]      # (and the oak's own dark flecks)
     for y in (0, 128, 256, 384): a[y:y + 2] *= .72; a[y:y + 128] *= 1 + .05 * math.sin(y * 2.3 + 1)      # (a top's made of staves glued side by side)
     T['oak'] = pic(a)
     b, f, q = grain(23, 12, 18, 110); t = .56 + .15 * b + .09 * f - .16 * q; T['wood'] = pic(ramp(t, [(0, (92, 84, 76)), (.5, (176, 168, 160)), (1, (250, 246, 240))]))
-    m = noise(rg, 6, 6, 4, .62); c = noise(rg, 60, 60, 2, .7); v = np.abs(noise(rg, 26, 26, 2, .6)); g = 206 + m * 15 + c * 6 - np.clip(.22 - v, 0, 1) * 95; T['leather'] = pic(np.dstack([g, g * .985, g * .965]))
+    m = noise(rg, 6, 6, 4, .62); c = noise(rg, 60, 60, 2, .7); v = np.abs(noise(rg, 26, 26, 2, .6)); g = 206 + m * 9 + c * 6 - np.clip(.2 - v, 0, 1) * 34; T['leather'] = pic(np.dstack([g, g * .985, g * .965]))
     y, x = np.mgrid[0:N, 0:N]; w = np.sin(x * math.pi / 4) * np.sin(y * math.pi / 4); s = noise(rg, 4, 4, 3); s2 = noise(rg, 90, 6, 1) + noise(rg, 6, 90, 1); g = 212 + w * 20 + s * 7 + s2 * 6; T['cloth'] = pic(np.dstack([g] * 3))
     b, f, q = grain(31, 10, 14, 100); a = np.zeros((N, N))      # the floor: dark boards, four across, each with its own end joint and its own shade
     for i in range(4):
@@ -129,12 +129,23 @@ def bingo():
     W('2:30', 812, 938, 838, 54, ORANGE, 4.2); W('pm', 944, 992, 835, 34, ORANGE, 3.6); W('-', 998, 1016, 832, 44, ORANGE, 4); W('4:30', 1022, 1126, 832, 54, ORANGE, 4.2); W('pm', 1128, 1174, 828, 34, ORANGE, 3.6)
     W('£', 832, 874, 897, 40, BLUE, 3.3); W('10', 890, 938, 892, 36, BLUE, 3.3); p.line([f(886, 901), f(942, 899)], LIME, 2.6); p.line([f(893, 907), f(938, 905)], LIME, 2.2); W('Per', 960, 1032, 891, 38, BLUE, 3.3); W('Book', 1062, 1178, 889, 41, BLUE, 3.4)
     return smudge(p.done(), 3, 3.5)
-def crown(p, x, y, s, c):
-    for i in range(-2, 3): p.line([(x + i * s * .16, y + s * .16), (x + i * s * .23, y - s * .2 + abs(i) * s * .05)], c, s * .05); p.blob(x + i * s * .23, y - s * .26 + abs(i) * s * .05, s * .05, s * .05, c)
-    for k in (.2, .29): p.line([(x - s * .34, y + s * k), (x, y + s * (k + .04)), (x + s * .34, y + s * k)], c, s * .05)
-    for q in ([(-.44, -.12), (-.34, .18)], [(.44, -.12), (.34, .18)], [(0, -.3), (0, -.46)], [(-.07, -.4), (.07, -.4)], [(-.2, .46), (.2, .46)]): p.line([(x + a * s, y + b * s) for a, b in q], c, s * .045)
+def crown(p, x, y, s, c):      # (two arches springing from a jewelled band, an orb and a cross where they meet)
+    q = lambda L, w=.045: p.line([(x + a * s, y + b * s) for a, b in L], c, s * w)
+    for g in (-1, 1): q([(g * .4, .2), (g * .5, -.02), (g * .43, -.2), (g * .26, -.3), (g * .1, -.3), (0, -.24)]); q([(g * .33, .14), (g * .37, -.02), (g * .3, -.14), (g * .16, -.2), (0, -.16)], .03); q([(g * .13, .02), (g * .23, .02)], .06); q([(g * .18, -.04), (g * .18, .1)], .05)
+    q([(0, -.24), (0, .1)], .05); q([(-.09, .02), (.09, .02)], .05); q([(-.4, .2), (0, .25), (.4, .2)]); q([(-.38, .29), (0, .34), (.38, .29)], .06); q([(-.36, .38), (0, .43), (.36, .38)]); p.blob(x, y - .32 * s, s * .055, s * .055, c); q([(0, -.36), (0, -.5)], .04); q([(-.06, -.44), (.06, -.44)], .04)
 def pimms():
-    p = Pic(510, 112, (206, 14, 40)); p.box(0, 0, 510, 4, (232, 60, 78)); p.box(0, 107, 510, 112, (150, 6, 26)); p.type("PIMM'S", 256, 57, 78, (252, 244, 240), 'Inter Display', 'SemiBold', wide=.8); crown(p, 46, 54, 56, (206, 150, 84)); crown(p, 464, 54, 56, (206, 150, 84)); return p.done()
+    p = Pic(510, 112, (206, 14, 40)); p.box(0, 0, 510, 3, (222, 50, 70)); p.box(0, 109, 510, 112, (160, 8, 30)); W = (250, 244, 242); w = 8.4; L = lambda *q: p.line(q, W, w)      # (its own tall thin lettering)
+    L((172, 31), (172, 90)); p.line(curve([(172, 31), (186, 30), (197, 38), (197, 52), (186, 61), (173, 62)], 0), W, w); L((210, 31), (210, 90))
+    for x in (222, 265): p.line([(x + 2, 90), (x + 9, 33), (x + 19, 72), (x + 30, 33), (x + 36, 90)], W, 7.6)
+    p.blob(307, 20, 6, 6.6, W); p.line([(310, 21), (308, 30), (301, 38)], W, 4.5); p.line(curve([(338, 41), (328, 31), (317, 38), (320, 52), (334, 63), (338, 77), (328, 89), (314, 83)], 0), W, w)
+    crown(p, 46, 55, 60, (206, 150, 84)); crown(p, 464, 55, 60, (206, 150, 84)); return p.done()
+def edge():
+    """the sawn edge of an oak bar, 38 cm of it by 4.5 cm: orange, thick with the oak's short black flecks leaning all one way, darker to the bottom"""
+    rg = np.random.default_rng(41); b, f, q = grain(43, 5, 6, 40); b, f = b[:60], f[:60]; a = ramp(.5 + .16 * b + .1 * f, [(0, (150, 74, 24)), (.5, (212, 122, 48)), (1, (244, 160, 78))]); p = Pic(512, 60, (0, 0, 0))
+    for i in range(150):
+        x = (i + rg.uniform(-.5, .5)) * 512 / 150; y = rg.uniform(2, 58); l = rg.uniform(7, 24) * (1.2 if y > 24 else .8); c = 14 * math.sin(x * math.pi / 128) + 8
+        for o in (-512, 0, 512): p.line([(x + o - c * l / 60, y - l / 2), (x + o + rg.uniform(-1, 1), y), (x + o + c * l / 60, y + l / 2)], (255, 255, 255), rg.uniform(1.4, 4.2))
+    k = np.asarray(p.done()).astype('f4')[..., :1] / 255; a = a * (1 - k * .8) + np.array([40, 18, 8]) * k * .8; y = np.linspace(0, 1, 60)[:, None, None]; return pic(a * (1.04 - .5 * np.clip(y - .42, 0, 1) / .58))
 def specials():
     p = Pic(246, 312, (38, 41, 46)); B2, G = (120, 200, 226), (92, 208, 110); p.write('SPECIALS', 62, 32, 21, B2, 2, gap=.16); p.line([(60, 38), (182, 36)], G, 2.2)
     for i, t in enumerate(('Spag bol', 'Pie & mash with liquor', 'Salmon & new potatoes', 'Teriyaki glazed Salmon', 'Chilli & rice', 'Breaded chicken burger', 'Vegan veg chilli & rice', 'Vegan coconut curry &', 'Cajun chicken & rice', 'Battered cod & chips')): s = 19.5; k = min(1, 226 / p.width(t, s, .1)); p.write(t, 8, 61 + i * 20.6, s * k, B2, 1.7, gap=.1, jit=.5, seed=i)
@@ -233,7 +244,7 @@ def art():
     layer('signA', [('bingo', 0, 0, bingo()), ('coors', 361, 1, badge('coors')), ('cider', 361, 153, badge('cider')), ('cream', 361, 305, badge('cream')), ('socket', 370, 458, socket())])
     layer('signB', [('specials', 1, 1, specials()), ('small0', 250, 1, small(0)), ('small1', 380, 1, small(1)), ('hexes', 250, 220, hexes()), ('call', 382, 220, callpoint()), ('coffee', 1, 316, coffee()), ('pimms', 1, 399, pimms())])
     layer('signC', [('flag%d' % k, 1 + k * 106, 1, flag(k)) for k in range(4)] + [('yellow', 1, 192, badge('yellow')), ('red', 153, 192, badge('red')), ('till', 305, 192, till())] + [('b_' + k, 1 + i * 64, 346, badge(k, 62)) for i, k in enumerate(('coors', 'cream', 'cider', 'amber', 'yellow', 'green', 'dark'))] + [('labels', 0, 412, labels())])
-    layer('signD', [('police', 1, 1, police()), ('exit', 153, 1, running()), ('paper', 153, 63, paperwork()), ('nosmoke', 275, 63, nosmoke()), ('grille', 387, 63, grille()), ('small2', 290, 220, small(2))])
+    layer('signD', [('police', 1, 1, police()), ('exit', 153, 1, running()), ('paper', 153, 63, paperwork()), ('nosmoke', 275, 63, nosmoke()), ('grille', 387, 63, grille()), ('small2', 290, 220, small(2)), ('edge', 0, 450, edge())])
     return T
 if __name__ == '__main__':
     import sys, os; T = art(); d = sys.argv[1]; os.makedirs(d, exist_ok=True); s = Image.new('RGB', (N * 4, N * 3))

@@ -108,19 +108,24 @@ class Heap:
         g = lambda c: math.copysign(abs(c) ** sq, c); G = []
         for r, v in ((.0, 1), (.45, .97), (.78, .8), (.95, .45), (1, 0), (.93, -.35), (.6, -.5)): G.append([(w / 2 * r * g(math.sin(t)), y + h * (.5 + .5 * v) - sag * (1 - r) ** 2, d / 2 * r * g(math.cos(t))) for t in np.linspace(0, 2 * math.pi, n + 1)])
         s.grid(G[::-1])
-    def boards(s, o, du, dv, w, h, pitch=.092, slope=0.0, rows=3, gap=.0032, dark=.42):
-        """painted boarding on a flat panel: upright, or sloping up to the right at slope (rise over run); thin dark lines between"""
-        from shapely.geometry import Polygon, box as sq
-        o, du, dv = np.asarray(o, 'f8'), np.asarray(du, 'f8'), np.asarray(dv, 'f8'); n = np.cross(du, dv); st = s.st; m = st[4]; s.st = (st[0], tuple(c * dark for c in st[1]), 0.0, *st[3:]); s.grid([[o - n * .004 + du * w * i + dv * h * j / rows for i in (0, 1)] for j in range(rows + 1)]); s.st = st
-        if not slope: pieces = [sq(i * pitch, 0, min(w, (i + 1) * pitch), h) for i in range(int(math.ceil(w / pitch - .05)))]
-        else: c = pitch * math.sqrt(1 + slope * slope); k0 = int(math.floor(-w * abs(slope) / c)) - 1; frame = sq(0, 0, w, h); pieces = [Polygon([(-1, k * c - slope), (w + 1, k * c + slope * (w + 1)), (w + 1, k * c + c + slope * (w + 1)), (-1, k * c + c - slope)]).intersection(frame) for k in range(k0, int((h + w * abs(slope)) / c) + 2)]
-        for j, p in enumerate(pieces):
-            p = p.buffer(-gap / 2, join_style=2)
-            if p.is_empty or p.area < 1e-5: continue
-            for r in range(rows):
-                q = p.intersection(sq(-1, h * r / rows, w + 1, h * (r + 1) / rows))
-                if q.is_empty or q.geom_type != 'Polygon' or q.area < 1e-6: continue
-                X = np.array(q.exterior.coords)[:-1]; V = [o + du * x + dv * y for x, y in X]; c = X.mean(0); t = math.atan(slope) if slope else math.pi / 2; ca, sa = math.cos(t), math.sin(t); s.add(V, [n] * len(V), [((x * ca + y * sa) / m + j * .31, (-x * sa + y * ca) / m) for x, y in X], [(0, i, i + 1) for i in range(1, len(V) - 1)])
+    def boards(s, o, du, dv, w, h, pitch=.092, slope=0.0, rows=3, gap=.0055, dark=.4, dots=24):
+        """painted boarding on a flat panel, upright, or sloping up to the right at slope (rise over run): one flat piece that carries its own light, a thin dark line where each board meets the next and a paler one along its edge"""
+        from shapely.geometry import LineString, box as sq
+        o, du, dv = np.asarray(o, 'f8'), np.asarray(du, 'f8'), np.asarray(dv, 'f8'); n = np.cross(du, dv); st = s.st; s.sheet(o, du, dv, w, h, dots); frame = sq(0, 0, w, h)
+        if not slope: L = [((i * pitch, 0), (i * pitch, h)) for i in range(1, int(math.ceil(w / pitch - .05)))]
+        else: c = pitch * math.sqrt(1 + slope * slope); L = [((-1, k * c - slope), (w + 1, k * c + slope * (w + 1))) for k in range(int(math.floor(-w * abs(slope) / c)), int((h + w * abs(slope)) / c) + 2)]
+        for a, b in L:
+            g = LineString([a, b]).intersection(frame)
+            if g.is_empty or g.length < .02: continue
+            a, b = (np.array(q) for q in g.coords); t = (b - a) / g.length; p = np.array([-t[1], t[0]]); p = p if p[0] <= 0 else -p
+            for k, x0, x1, z in ((dark, -gap / 2, gap / 2, .0012), (1.22, gap / 2, gap / 2 + .0035, .001)):
+                if k > 1 and s.far: continue
+                s.st = (st[0], tuple(v * k for v in st[1]), 0.0 if k < 1 else st[2], *st[3:]); s.grid([[o + du * q[0] + dv * q[1] + n * z for q in (a + (b - a) * i / rows + p * x0, a + (b - a) * i / rows + p * x1)] for i in range(rows + 1)], face=n)
+        s.st = st
+    def strip(s, f, w, h, dots, nx, ts, n):
+        """a big piece that's nearly flat (its edge wanders), carrying its own picture of the light: f(along, across), each 0 to 1, is where it is"""
+        k = len(s.rects); s.rects.append([w, h, dots]); m = s.st[4]; X = np.linspace(0, 1, nx + 1); P = [f(x, t) for t in ts for x in X]; q = nx + 1
+        s.add(P, [n] * len(P), [(x * w / m, t * h / m) for t in ts for x in X], [v for j in range(len(ts) - 1) for i in range(nx) for a in [j * q + i] for v in ((a, a + 1, a + q + 1), (a, a + q + 1, a + q))], lm=np.array([(k * 1000 + 100 + x * 100, t) for t in ts for x in X]))
     def ball(s, r, n=10, m=7, y=0.0, sy=1.0): s.lathe([(max(1e-5, r * math.sin(t)), y - r * sy * math.cos(t)) for t in np.linspace(0, math.pi, m)], n)
     def seat(s, h, back=0.0): R, t = s.R[-1]; p = R @ v3(0, 0, back) + t; f = R @ v3(0, 0, 1); s.seats.append([round(float(v), 3) for v in (p[0], p[2], math.atan2(f[0], f[2]), h)])      # (somewhere to sit, where it's stood now, facing its own +z: in the building's frame)
     def solid(s, x, z, w, d, y1, ry=0.0, y0=0.0): R, t = s.R[-1]; p = R @ v3(x, 0, z) + t; s.solids.append([round(float(v), 3) for v in (p[0], p[2], w, d, (ry + math.atan2(R[0, 2], R[0, 0])) % math.pi, y1, y0)])      # (something you can't walk through, and things land on: in the building's frame)

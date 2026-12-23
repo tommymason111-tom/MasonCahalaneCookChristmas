@@ -14,7 +14,7 @@
 // in), part (0 its own tint, 1 the home's walls, 2 its roof, 3 its windows and trim, 4 its door, 5 window glass, 6 metal, 7 glowing). A lot of homes
 // (InstancedMesh) also has, for each home: home (four colours: walls, roof, trim, door) and pick (any number: what's in its windows).
 import * as THREE from 'three';
-import { LIGHTS, shade } from './outsun.js';
+import { LIGHTS as SUNLIT, shade } from './outsun.js';
 import { fetch } from '../line.js';      // (each in its turn)
 import { canAstc } from '../famtex.js';
 import { unzip } from '../sharper.js';
@@ -30,6 +30,9 @@ export const colour = (hex) => (typeof hex === 'number' ? hex : new THREE.Color(
 const N = TABLE.length, BASE = './assets/park/', U = { tC: { value: null }, tN: { value: null }, uWater: { value: water }, uSharp: { value: 0 }, tW: { value: null } };
 // how each has weathered (wear.webp, made by tools/park/wear.py): 1 mown grass, 2 rough grass, 3 sand and earth, 4 tarmac, 5 paving, 6 boards, 7 walls, 8 roofs; 0 not at all
 const WORN = { lawn: 1, rough: 2, sand: 3, mud: 3, gravel: 3, tarmac: 4, paint: 4, paving: 5, slabs: 5, kerb: 5, deck: 6, timber: 7, lap: 7, render: 7, brick: 7, stone: 7, tiles: 8, pantile: 8 }, WORNF = 'wear.webp', WORNV = /*<wear>*/'7d94d91f'/*</wear>*/, SKYF = 'clouds.webp', SKYV = /*<clouds>*/'e6b68b41'/*</clouds>*/;
+// (the long shade on tarmac thins out a good way off, or a car park's all black shapes from the air; and in the long shade the sky gives less: a tree or a home that hides the sun hides a good half of the sky with it. Lying ground loses the most; a wall still sees the sky across the road, and the sunny ground)
+const LIGHTS = SUNLIT.replace('directLight.color *= osShade( osP );', 'osLit = osShade( osP ); if ( vWorn > 3.5 && vWorn < 4.5 ) osLit = mix( osLit, 1.0, 0.6 * smoothstep( 25.0, 80.0, length( vViewPosition ) ) ); directLight.color *= osLit;').replace('IncidentLight directLight;', 'float osLit = 1.0; IncidentLight directLight;')
+  .replace('getHemisphereLightIrradiance( hemisphereLights[ 1 ], geometryNormal )', 'getHemisphereLightIrradiance( hemisphereLights[ 1 ], geometryNormal ) * mix( mix( vec3( 1.35, 1.05, 0.82 ), vec3( 0.80, 0.47, 0.31 ), saturate( dot( geometryNormal, viewMatrix[ 1 ].xyz ) ) ), vec3( 1.0 ), osLit )');
 const num = (v) => (+v).toFixed(3), arr = (l) => `float[${l.length}]( ${l.map(num).join(', ')} )`;
 let MAT = null, GLASS = null, LOADING = null, fetched = null, lo = null, hi = null, gen = 0, state = 'none';
 
@@ -62,13 +65,13 @@ const VERT_MAIN = `
 const FRAG = `
 uniform mediump sampler2DArray tC, tN; uniform mediump sampler2D tW; varying vec4 vPk; varying vec3 vTint; flat varying vec3 vWhat; varying vec3 vWear; flat varying float vWorn;
 // the sky over the park as the windows and anything shiny show it: the same colours as the real one, some cloud, and the homes and hedges over the road
-vec3 pkSky( vec3 r ) { float y = r.y; vec3 c = mix( vec3( 0.737, 0.783, 0.838 ), vec3( 0.397, 0.552, 0.776 ), smoothstep( 0.0, 0.2, y ) ); c = mix( c, vec3( 0.159, 0.347, 0.686 ), smoothstep( 0.15, 0.85, y ) );
+vec3 pkSky( vec3 r ) { float y = r.y; vec3 c = mix( vec3( 0.86, 0.88, 0.9 ), vec3( 0.50, 0.65, 0.82 ), smoothstep( 0.0, 0.2, y ) ); c = mix( c, vec3( 0.25, 0.44, 0.74 ), smoothstep( 0.15, 0.85, y ) );
   float k = sin( r.x * 5.3 + sin( r.z * 4.1 + r.y * 6.0 ) * 1.6 ) * sin( r.z * 6.1 + r.y * 9.0 + sin( r.x * 3.2 ) * 1.3 ); return 1.6 * mix( c, vec3( 0.95 ), smoothstep( 0.05, 0.75, k ) * 0.7 * smoothstep( 0.02, 0.25, y ) ); }
 vec3 pkStreet( vec3 r ) { float a = r.x / ( abs( r.x ) + abs( r.z ) + 1e-4 ) * 3.0, f = abs( fract( a ) - 0.5 ) * 2.0, h = mix( 0.035, 0.15, smoothstep( 0.16, 0.42, f ) ), e = 0.012; vec3 c = pkSky( r );
   vec3 g = mix( vec3( 0.42, 0.42, 0.4 ), vec3( 0.075, 0.08, 0.09 ), smoothstep( 0.082, 0.09, r.y ) ); g = mix( vec3( 0.06, 0.12, 0.035 ), g, smoothstep( 0.02, 0.03, r.y ) ); g = mix( vec3( 0.12, 0.125, 0.12 ), g, smoothstep( - 0.12, - 0.1, r.y ) );
   return mix( g, c, smoothstep( h - e, h + e, r.y ) ); }`;
 const PICTURE = `
-  float pkFar = length( vViewPosition ), pkKind = vWhat.y, pkMany = floor( vWhat.z * 0.25 + 0.001 ), pkBump = pkMany * 0.1, pkGloss = 0.0; bool pkGlass = pkKind > 4.5 && pkKind < 5.8; vec2 pkUv = vPk.xy; vec3 pkNm = vec3( 0.0 );
+  float pkFar = length( vViewPosition ), pkKind = vWhat.y, pkMany = floor( vWhat.z * 0.25 + 0.001 ), pkBump = pkMany * 0.1, pkGloss = 0.0; bool pkGlass = pkKind > 4.5 && pkKind < 5.8; bool pkPave = pkKind < - 0.5 && abs( vWhat.x - ${num(LAYERS.paving.index)} ) < 0.5; vec2 pkUv = vPk.xy; vec3 pkNm = vec3( 0.0 );
   vec3 pkQ0 = dFdx( - vViewPosition ), pkQ1 = dFdy( - vViewPosition ); vec2 pkS0 = dFdx( pkUv ), pkS1 = dFdy( pkUv );
   if ( ! pkGlass ) {
     float w = vWhat.z - 4.0 * pkMany; vec3 c = vTint;
@@ -76,13 +79,14 @@ const PICTURE = `
     if ( w > 0.02 ) { vec2 q = vPk.zw; float a = sin( q.x * 0.21 + sin( q.y * 0.17 ) * 2.1 ) * sin( q.y * 0.26 + sin( q.x * 0.13 ) * 1.7 ), b = sin( q.x * 0.93 + q.y * 0.41 + a * 2.2 ) * sin( q.y * 0.81 - q.x * 0.33 );
       if ( vWhat.x < ${num(LAYERS.paving.index - 0.5)} ) pkUv += vec2( a, b ) * 0.22; c *= 1.0 + ( a * 0.62 + b * 0.38 ) * w * vec3( 0.2, 0.145, 0.13 ); }
     vec3 pic = texture( tC, vec3( pkUv, vWhat.x ) ).rgb; if ( pkKind < - 0.5 && vWorn > 2.5 ) pic = mix( textureLod( tC, vec3( pkUv, vWhat.x ), 9.0 ).rgb, pic, 0.6 );
+    if ( pkPave ) { vec3 q = textureLod( tC, vec3( pkUv, vWhat.x ), 9.0 ).rgb; float j = 1.0 - smoothstep( 0.6, 0.67, dot( pic, vec3( 1.0 ) ) / dot( q, vec3( 1.0 ) ) ); pic = mix( clamp( pic, q * mix( 0.86, 0.76, smoothstep( 3.0, 9.0, pkFar ) ), q * 1.16 ), q * vec3( 0.42, 0.48, 0.43 ), j ); if ( pkFar < 5.0 ) { vec2 s = floor( pkUv * 460.0 ); pic *= 1.0 + 0.34 * step( 0.93, fract( sin( dot( s, vec2( 12.9898, 78.233 ) ) ) * 43758.5453 ) ) * ( 1.0 - smoothstep( 2.5, 5.0, pkFar ) ); } }      // (the clubhouse's block paving: thin joints, and close to, the pale grit in it)
     diffuseColor.rgb = c * pic;
     // the weather it's had: looked up big and small. Ground: lying as the map lies (the tufts are lit from where the sun really is). Walls and roofs: up and down them
     { bool up = vWorn > 5.5; vec4 A = texture( tW, up ? vWear.xy * vec2( 0.11, 0.028 ) : vWear.xy * 0.0217 ), B = texture( tW, up ? vWear.xy * 0.17 + 0.31 : vWear.xy * 0.173 + 0.37 ); vec3 k = vec3( 1.0 ); float dry = smoothstep( 0.25, 0.8, A.r * 0.7 + B.r * 0.3 );
       if ( vWorn < 0.5 ) {}
-      else if ( vWorn < 2.5 ) { float r = vWorn < 1.5 ? 0.55 : 1.0; k = mix( vec3( 0.80, 0.93, 0.74 ), vec3( 1.22, 1.07, 0.96 ), dry ); k = mix( vec3( 1.0 ), k, 0.55 + 0.45 * r ) * max( 0.12, 1.0 + r * ( ( B.g - 0.5 ) * 2.6 + ( A.g - 0.5 ) * 2.1 ) ); }
+      else if ( vWorn < 2.5 ) { float r = vWorn < 1.5 ? 0.55 : 1.0; k = mix( vec3( 0.86, 0.98, 0.74 ), vec3( 1.24, 1.10, 0.92 ), dry ); k = mix( vec3( 1.0 ), k, 0.55 + 0.45 * r ) * ( vWorn < 1.5 ? vec3( 0.75, 1.13, 0.70 ) : vec3( 1.12 ) ) * max( 0.12, 1.0 + r * ( ( B.g - 0.5 ) * 2.4 + ( A.g - 0.5 ) * 1.3 ) ); }
       else if ( vWorn < 3.5 ) k = vec3( 0.84 + 0.32 * A.r ) * ( 0.8 + 0.4 * B.g );
-      else if ( vWorn < 4.5 ) k = vec3( 1.07, 1.0, 0.90 ) * ( 0.80 + 0.42 * dry ) * ( 0.90 + 0.2 * B.r ) * ( 1.0 - 0.36 * A.a ) * ( 1.0 - 0.42 * B.a ) * ( 1.0 - 0.28 * smoothstep( 0.86, 0.97, B.r ) );
+      else if ( vWorn < 4.5 ) k = ( vWhat.x > ${num(LAYERS.paint.index - 0.5)} ? vec3( 1.07, 1.0, 0.90 ) : vec3( 2.2, 1.90, 1.60 ) ) * ( 0.80 + 0.42 * dry ) * ( 0.90 + 0.2 * B.r ) * ( 1.0 - 0.36 * A.a ) * ( 1.0 - 0.42 * B.a ) * ( 1.0 - 0.28 * smoothstep( 0.86, 0.97, B.r ) );
       else if ( vWorn < 5.5 ) k = mix( vec3( 0.74, 0.76, 0.66 ), vec3( 1.10, 1.08, 1.05 ), dry ) * ( 0.92 + 0.16 * B.r ) * ( 1.0 - 0.3 * B.a );
       else if ( vWorn < 6.5 ) k = vec3( 0.82 + 0.34 * B.r );
       else if ( vWorn < 7.5 ) { float foot = 1.0 - smoothstep( 0.1, 1.5, vWear.z + B.r * 0.5 ); k = vec3( 1.08 ) - vec3( 0.13, 0.12, 0.10 ) * smoothstep( 0.45, 1.0, A.b ) - vec3( 0.07, 0.06, 0.06 ) * B.r - vec3( 0.26, 0.24, 0.30 ) * foot * ( 0.35 + 0.65 * B.r ); k *= 1.0 - 0.06 * B.a; }
@@ -90,7 +94,7 @@ const PICTURE = `
       diffuseColor.rgb *= k; }
   } else diffuseColor.rgb = vec3( 1.0 );`;
 const BUMPS = `
-  { float fade = pkBump * ( 1.0 - smoothstep( 14.0, 42.0, pkFar ) );
+  { float fade = pkBump * ( 1.0 - smoothstep( 14.0, 42.0, pkFar ) ) * ( pkPave ? 0.35 : 1.0 );
     if ( ! pkGlass && vWhat.x < ${num(BUMPY - 0.5)} && fade > 0.004 ) { vec2 u = pkUv; pkNm = texture( tN, vec3( u, vWhat.x ) ).xyz; pkGloss = pkKind < - 0.5 ? 0.0 : min( 1.0, pkNm.z / 0.45 ) * fade; vec2 b = ( pkNm.xy * 2.0 - 1.0 ) * fade;
       vec3 p1 = cross( pkQ1, normal ), p0 = cross( normal, pkQ0 ), T = p1 * pkS0.x + p0 * pkS1.x, B = p1 * pkS0.y + p0 * pkS1.y; float m = max( dot( T, T ), dot( B, B ) );
       normal = normalize( normal * sqrt( max( 0.05, 1.0 - dot( b, b ) ) ) + ( T * b.x + B * b.y ) * ( m > 0.0 ? inversesqrt( m ) : 0.0 ) ); } }`;
@@ -114,14 +118,19 @@ const SHINE = `
   else if ( pkGloss > 0.03 ) { vec3 r = reflect( pkV, normal ); r = normalize( ( vec4( r, 0.0 ) * viewMatrix ).xyz ); float f = 0.035 + 0.75 * pow( 1.0 - saturate( - dot( pkV, normal ) ), 5.0 ); vec3 sk = pkSky( r ); sk = mix( sk, vec3( dot( sk, vec3( 0.3, 0.5, 0.2 ) ) ) * vec3( 1.06, 1.0, 0.94 ) + 0.05, 0.75 - 0.5 * pkGloss ); outgoingLight = mix( outgoingLight, sk * smoothstep( - 0.2, 0.15, r.y ), f * pkGloss * pkGloss ); }`;      // (a dull shine smears the whole sky, clouds, haze and all, so it's paler than the blue it points at)
 
 
+// the air between you and what's far off: a little gone to pale haze at a hundred yards, a quarter by the sea wall, most of it over the water (in place of the plain fog, which only starts out at sea)
+export const haze = (k) => `
+#ifdef USE_FOG
+  gl_FragColor.rgb = mix( gl_FragColor.rgb, vec3( 0.880, 0.905, 0.930 ), 1.0 - exp( - vFogDepth * ${k} ) );
+#endif`, HAZE = haze('0.0006');
 export function material() {
   if (MAT) return MAT; if (!U.tC.value) plainOnes();
   const m = MAT = new THREE.MeshLambertMaterial(); m.name = 'park'; m.userData.eyeOwn = true; m.userData.solid = true; m.userData.keep = true;      // (eyeOwn: its windows are looked into from each eye's own place: stereo.js)
   m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U, shade.uniforms);
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VERT).replace('#include <fog_vertex>', '#include <fog_vertex>\n' + VERT_MAIN);
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + shade.pars + FRAG).replace('#include <map_fragment>', PICTURE).replace('#include <normal_fragment_maps>', BUMPS)
-      .replace('#include <lights_fragment_begin>', LIGHTS).replace('#include <envmap_fragment>', SHINE); };
-  m.customProgramCacheKey = () => 'park-8'; return m;
+      .replace('#include <lights_fragment_begin>', LIGHTS).replace('#include <envmap_fragment>', SHINE).replace('#include <fog_fragment>', HAZE); };
+  m.customProgramCacheKey = () => 'park-12'; return m;
 }
 // the glass round a deck: nearly clear, a touch green at its edges, the sky in it at a slant (a shape with position, normal; one drawing for each design, only near you)
 export function glass() {

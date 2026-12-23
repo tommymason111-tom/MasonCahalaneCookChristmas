@@ -258,7 +258,7 @@ export async function buildSandyBay(scene, sel = {}) {
   const skyRig = new THREE.Group(); skyRig.userData.withEye = true; scene.add(skyRig);      // (centred on whichever eye's looking: stereo.js)
   // a big winter sky: a soft gradient (blue overhead, a pale estuary haze at the horizon), the low sun's glow
   const sky = new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.ShaderMaterial({
-    uniforms: { uZen: { value: new THREE.Color(0.026, 0.138, 0.6) }, uMid: { value: new THREE.Color(0.02, 0.24, 1.1) }, uHor: { value: new THREE.Color(0.62, 1.05, 1.95) }, uLow: { value: new THREE.Color(0.6, 0.98, 1.7) }, uSun: { value: SUN_DIR.clone() } },
+    uniforms: { uZen: { value: new THREE.Color(0.07, 0.25, 0.8) }, uMid: { value: new THREE.Color(0.13, 0.46, 1.35) }, uHor: { value: new THREE.Color(1.45, 1.68, 2.1) }, uLow: { value: new THREE.Color(1.3, 1.5, 1.85) }, uSun: { value: SUN_DIR.clone() } },
     vertexShader: 'varying vec3 vDir; void main() { vDir = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p; gl_Position.z = p.w * 0.99999; }',
     fragmentShader: `uniform vec3 uZen, uMid, uHor, uLow, uSun; varying vec3 vDir;
       void main() { vec3 d = normalize(vDir); float h = d.y;
@@ -1527,8 +1527,8 @@ function buildMats() {
   const how = {
     sidB: () => lam(TX.sidingTex({ band: 0.9 })), sid: () => M.sidB, sidW: () => lam(TX.sidingTex({ band: 0 })), sidG: () => lam(TX.sidingTex({ band: 0, base: '#c9cccc' })),
     roof: () => L('roof', 1, () => TX.roofTileTex(), D2), slate: () => lam(TX.slateTex(), D2),
-    lawn: () => { const m = L('lawn', 2, () => TX.lawnTex(), { stripe: [0.045, 1] }); m.map.userData.grass = true; return m; },      // (real grass, not the artificial lawn: tufts grow on it on HIGH / ULTRA, outdoor.js grassTufts)
-    turf: () => L('turf', 2, () => TX.lawnTex([120, 142, 56], false), {}, 0x788e38), hedge: () => L('hedge', 1, () => TX.hedgeTex()), laurel: () => L('laurel', 1, () => TX.laurelTex()),
+    lawn: () => { const m = L('lawn', 2, () => TX.lawnTex([108, 160, 46]), { stripe: [0.045, 1] }, '#6ca02e'); m.map.userData.grass = true; return m; },      // (real grass, not the artificial lawn: tufts grow on it on HIGH / ULTRA, outdoor.js grassTufts)
+    turf: () => L('turf', 2, () => TX.lawnTex([108, 164, 46], false), {}, '#6ca42e'), hedge: () => L('hedge', 1, () => TX.hedgeTex()), laurel: () => L('laurel', 1, () => TX.laurelTex()),
     paving: () => L('paving', 1, () => TX.pavingTex()), slab: () => L('pslab', 1.2, () => TX.slabTex()), tarmac: () => lam(TX.tarmacTex()), coping: () => L('pslab', 1.2, () => TX.slabTex([244, 243, 238]), {}, '#ecebe7'),
     render: () => L('render', 2, () => TX.renderTex(), {}, '#f2f2ee'), renderTri: () => M.render, renderN: () => L('render', 2, () => TX.renderTex([214, 219, 224]), {}, '#d6dbe0'),
     brick: () => lam(TX.brickTex()), brickD: () => L('brickd', 0.86, () => TX.brickTex([66, 66, 70])), skirt: () => lam(TX.skirtTex()), pool: () => lam(TX.poolTex(), { emissive: 0x0a3a55 }), sand: () => lam(TX.sandTex()), deck: () => L('cdeck', 1, () => TX.deckTex()),

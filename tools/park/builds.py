@@ -123,7 +123,7 @@ ALL = [clubhouse, terrace, annexe, changing, pool, lawnside, bares, sales, works
 # ---------------------------------------------------------------- how much sky each corner sees
 def light(S, K, C):      # (a piece lighter than its picture: its colour's kept in fours, and says so)
     for b, n, no in S.F:
-        if K[b] == OWN and C[b:b + n].max() > 1.004: K[b:b + n] = BRIGHT; C[b:b + n] /= 4
+        if K[b] == OWN and (C[b:b + n].max() > 1.004 or T[S.L[b]]['n'] in getattr(S, 'soft', ())): K[b:b + n] = BRIGHT; C[b:b + n] /= 4      # (soft: pictures to be drawn that way whatever their colour)
 RN = 48; _u, _v = (np.arange(RN) + .5) / RN, (np.arange(RN) * .6180339887) % 1; RAYS = np.stack([np.sqrt(_u) * np.cos(2 * np.pi * _v), np.sqrt(_u) * np.sin(2 * np.pi * _v), np.sqrt(1 - _u)], 1)
 def shade(S, tree, reach=2.6):
     memo = {}; out = np.ones(len(S.P)); hard = tree.ray_cast
