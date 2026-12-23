@@ -441,9 +441,10 @@ const touch = useTouch({
     zoom.goal = how === 'in' ? Math.min(ZOOM_MAX, zoom.goal * 1.25) : how === 'out' ? Math.max(1, zoom.goal / 1.25) : zoom.goal > 1.05 ? 1 : ZOOM_MAX; if (zoom.goal < 1.04) zoom.goal = 1; return zoom.goal > 1.05; },
   onSprint: () => { player.sprint = !player.sprint; return player.sprint; },
   onTap: (x, y) => {
-    if (!player.flatMode || G.over || (driving && driving.driving)) return;
+    if (!player.flatMode || G.over) return;
     ndc.set((x / window.innerWidth) * 2 - 1, -(y / window.innerHeight) * 2 + 1);
     raycaster.setFromCamera(ndc, camera);
+    if (driving && driving.driving) { driving.nav.tap(raycaster.ray); return; }      // (sat in a car: its sat nav)
     const ray = raycaster.ray, reach = 3;
     if (mode && mode.onTapRay && mode.onTapRay(ray)) return;      // (Nan's Hangry, lending someone a hand: favours.js)
     let best = null, bd = Infinity;
