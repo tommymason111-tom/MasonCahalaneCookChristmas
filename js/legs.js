@@ -95,3 +95,18 @@ export function tuckLining(r, geo) {
   for (let i = 0; i < P.count; i++) { if (P.getY(i) < K.y || Math.abs(uv.getX(i) - K.uv[0]) > 0.001 || Math.abs(uv.getY(i) - K.uv[1]) > 0.001) continue; const x = P.getX(i), z = P.getZ(i), d = Math.hypot(x, z); if (d > K.r) { P.setX(i, x * K.r / d); P.setZ(i, z * K.r / d); } }
   P.needsUpdate = true;
 }
+// CREASES IRONED OUT (modelBody.iron: [[x, y, z, how far round], ...], metres on the model, stood as it was scanned): where the scan's front and back of a shirt met
+// in a jagged step, not a seam, the cloth there is eased flat between what's round it. Open edges (a collar, a cuff) stay where they are
+export function ironOut(r, geo) {
+  const L = r.iron, ix = geo.index; if (!L || !ix) return; const P = geo.attributes.position, N = geo.attributes.normal, I = ix.array, v = new THREE.Vector3(), a = new THREE.Vector3(), b = new THREE.Vector3(), f = new THREE.Vector3();
+  for (const [x, y, z, R] of L) {
+    // (the points in reach, those in the same place taken as one)
+    const at = new Map(), of = new Map(), Q = []; for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); const d = Math.hypot(v.x - x, v.y - y, v.z - z); if (d > R * 1.3) continue; const k = Math.round(v.x * 4000) + '_' + Math.round(v.y * 4000) + '_' + Math.round(v.z * 4000); let q = at.get(k); if (q === undefined) { at.set(k, q = Q.length); Q.push({ p: v.clone(), t: new THREE.Vector3(), n: new THREE.Vector3(), w: 1 - sstep(0.55 * R, R, d), nb: new Map(), is: [] }); } Q[q].is.push(i); of.set(i, q); }
+    const T = []; for (let t = 0; t < I.length; t += 3) { const q = of.get(I[t]), s = of.get(I[t + 1]), u = of.get(I[t + 2]); if (q === undefined || s === undefined || u === undefined || q === s || s === u || u === q) continue; T.push([q, s, u]); for (const [g, h] of [[q, s], [s, u], [u, q]]) { Q[g].nb.set(h, (Q[g].nb.get(h) || 0) + 1); Q[h].nb.set(g, (Q[h].nb.get(g) || 0) + 1); } }
+    for (const q of Q) for (const c of q.nb.values()) if (c === 1) { q.w = 0; break; }
+    for (let s = 0; s < 24; s++) { for (const q of Q) { if (!(q.w > 0)) continue; q.t.set(0, 0, 0); for (const h of q.nb.keys()) q.t.add(Q[h].p); q.t.divideScalar(q.nb.size); } for (const q of Q) if (q.w > 0) q.p.lerp(q.t, 0.6 * q.w); }
+    for (const [q, s, u] of T) { f.crossVectors(a.subVectors(Q[s].p, Q[q].p), b.subVectors(Q[u].p, Q[q].p)); Q[q].n.add(f); Q[s].n.add(f); Q[u].n.add(f); }
+    for (const q of Q) { if (!(q.w > 0)) continue; q.n.normalize(); for (const i of q.is) { P.setXYZ(i, q.p.x, q.p.y, q.p.z); if (N) { v.fromBufferAttribute(N, i).lerp(q.n, q.w).normalize(); N.setXYZ(i, v.x, v.y, v.z); } } }
+  }
+  P.needsUpdate = true; if (N) N.needsUpdate = true;
+}
