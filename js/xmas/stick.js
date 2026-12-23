@@ -75,7 +75,7 @@ export class Stick {
       if (ft.stance) { fx = ft.px; fz = ft.pz; } else { fx = ft.ax; fz = ft.az; lift = Math.max(0, Math.min(0.07, (ft.ay - ft.py) * 0.7)); }
       // (from the left foot across to the right of the right foot; the left foot's out at +x)
       const lx = (fx - r.root.x) * co - (fz - r.root.z) * s;       // (how far left of the middle the left foot is)
-      const side = sg * 0.27 * kH - lx, fwd = 0.07 * kH;
+      const side = sg * 0.295 * kH - lx, fwd = 0.07 * kH;
       out.set(fx + co * side + s * fwd, 0, fz - s * side + co * fwd);
     } else out.set(fx + sg * co * 0.27 * kH + s * 0.07 * kH, 0, fz - sg * s * 0.27 * kH + co * 0.07 * kH);
     out.y = floorAt(out.x, out.z) + lift;
@@ -107,6 +107,9 @@ export class Stick {
     // the crook straight above the tip (a touch forward of the shaft: the hook's in front)
     const G = this.grip.set(this.tip.x + s * R * 0.5, this.tip.y + this.len, this.tip.z + co * R * 0.5);
     if (this.tip.y > floorAt(this.tip.x, this.tip.z) + 0.005) G.y -= (this.tip.y - floorAt(this.tip.x, this.tip.z)) * 0.6;      // (lifting it: mostly the stick swinging, not the hand)
+    // (walking, the stick tips over its point as he goes past it: his hand stays near his side, ahead of the tip by the time it's behind him. Kept straight above it, his elbow
+    //  was winged right out behind his back)
+    { const f = (G.x - r.root.x) * s + (G.z - r.root.z) * co, go = Math.min(1, (c.gait && c.gait.moveW || 0) * 1.5), k = (0.04 * r.height / 1.68 - 0.58 * f) * go, l = this.len; G.x += s * k; G.z += co * k; G.y -= l - Math.sqrt(Math.max(0.2, l * l - k * k)); }
     // into his turned frame
     const vx = G.x - S.x, vy = G.y - S.y, vz = G.z - S.z;
     let lx = vx * co - vz * s, ly = vy, lz = vx * s + vz * co;
