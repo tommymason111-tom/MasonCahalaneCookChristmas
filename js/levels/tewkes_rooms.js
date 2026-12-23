@@ -381,7 +381,7 @@ export async function buildRooms(C, H) {
   k.label('PUDDING. NAN WILL SET FIRE TO IT. STAND BACK.', 0.26, 0.06, [kW + 0.46, 0.96, -7.9], [0, PI / 2, 0], { bg: '#fffbe8', fg: '#b71c1c', border: null, size: 44 }); await step();
   wsign('x', kN, 1, (D.back.a0 + D.back.a1) / 2, 2.2, 0.7, 0.12, 'JIMMY: MIND YOUR HEAD', { bg: '#ffd400', fg: '#111', border: '#111', size: 52 }); await step();
   // the HANGRY-O-METER and the break-glass box (on the wall by the living-room doorway)
-  k.label('hangry-o-meter', 0.5, 0.41, [kE - 0.014, 1.7, -6.6], [0, -PI / 2, 0], { tex: TX.hangryTex() }); await step(); k.box(0.012, 0.46, 0.56, kE - 0.004, 1.7, -6.6, 0x2a2a2a);
+  if (!stand(k, 'dt-hangry-tk', kE, 1.47, -6.6, -PI / 2)) { k.label('hangry-o-meter', 0.5, 0.41, [kE - 0.014, 1.7, -6.6], [0, -PI / 2, 0], { tex: TX.hangryTex() }); k.box(0.012, 0.46, 0.56, kE - 0.004, 1.7, -6.6, 0x2a2a2a); } await step();
   { const z = -7.15; instead(k, 'tk-breakglass', [kE - (sizeOf('tk-breakglass') || [0, 0, 0.08])[2] / 2.2, 1.37, z, -PI / 2], () => { k.box(0.06, 0.36, 0.3, kE - 0.03, 1.55, z, 0xc62828); k.box(0.004, 0.26, 0.22, kE - 0.062, 1.53, z, 0xbfe4ff); for (let i = 0; i < 6; i++) k.box(0.02, 0.03, 0.05, kE - 0.05, 1.45 + (i % 3) * 0.07, z - 0.05 + Math.floor(i / 3) * 0.08, [0xffd400, 0xff4a8a, 0x4ad8ff, 0x7aff4a, 0xff8a1a, 0x8e24aa][i], { rot: [0.5, 0, 0.3 * i] });
     k.label('IN CASE OF HANGRY NAN: BREAK GLASS (QUALITY STREET INSIDE)', 0.28, 0.08, [kE - 0.006, 1.8, z], [0, -PI / 2, 0], { bg: '#c62828', fg: '#fff', border: null, size: 46 }); }); }
   await step();

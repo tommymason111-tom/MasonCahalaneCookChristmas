@@ -313,13 +313,17 @@ export { THREE };
 // ======== the house as it really was (from the family's photos) ========
 const speck = (g, w, h, n, cols, r0 = 0.6, r1 = 1.6) => { for (let i = 0; i < n; i++) { g.fillStyle = cols[Math.floor(rnd() * cols.length)]; g.beginPath(); g.arc(rnd() * w, rnd() * h, r0 + rnd() * (r1 - r0), 0, 7); g.fill(); } };
 // a white moulded two-panel door: a tall panel with an ARCHED top over a short one (the face is 0.82 x 2.0 m)
-export const doorTex = once(() => canvasTex(164, 400, (g, w, h) => {
-  g.fillStyle = '#f6f5f0'; g.fillRect(0, 0, w, h);
-  for (let i = 0; i < 300; i++) { g.fillStyle = 'rgba(0,0,0,0.012)'; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 30, 1); }       // (a faint wood grain in the moulding)
-  const panel = (x, y, pw, ph, arch) => { const p = () => { g.beginPath(); if (arch) { g.moveTo(x, y + ph); g.lineTo(x, y + arch); g.quadraticCurveTo(x + pw / 2, y - arch * 0.7, x + pw, y + arch); g.lineTo(x + pw, y + ph); } else g.rect(x, y, pw, ph); g.closePath(); };
-    g.lineWidth = 7; g.strokeStyle = 'rgba(150,146,135,0.55)'; p(); g.stroke(); g.lineWidth = 3; g.strokeStyle = 'rgba(255,255,255,0.95)'; g.save(); g.translate(2, 2); p(); g.stroke(); g.restore();
-    g.fillStyle = 'rgba(225,222,212,0.35)'; p(); g.fill(); };
-  panel(24, 40, w - 48, 200, 26); panel(24, 268, w - 48, 104, 0);
+// (its mouldings worked out as they're really cut, a bead, a hollow down to the panel and the raised middle of it, and lit from above; 1 dot = 2.5 mm)
+export const doorTex = once(() => canvasTex(328, 800, (g, w, h) => {
+  const H = new Float32Array(w * h), sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const cut = (d) => d < -1 ? 0 : 1.9 * sm(-1, 1.2, d) * (1 - sm(2.4, 4.2, d)) - 5.4 * sm(2.8, 9, d) + 4.6 * sm(14.5, 26, d) + 0.5 * (sm(26, 26.8, d));      // (dots in from the panel's edge -> dots proud of the door)
+  const panel = (x0, y0, pw, ph, arch) => { const x1 = x0 + pw, y1 = y0 + ph; for (let y = Math.max(0, y0 - 4); y < Math.min(h, y1 + 4); y++) for (let x = x0 - 3; x < x1 + 3; x++) { let top = y - y0; if (arch) { const u = Math.min(1, Math.max(-1, (x - (x0 + x1) / 2) / (pw / 2))), k = arch * 1.7 / 2, sl = 2 * k * u / (pw / 2) * 1; top = (y - (y0 + arch * 0.15 + k * u * u)) / Math.sqrt(1 + sl * sl); }
+      const d = Math.min(x - x0, x1 - x, y1 - y, top); if (d > -2) H[y * w + x] = cut(d); } };
+  panel(48, 80, w - 96, 400, 52); panel(48, 536, w - 96, 208, 0);
+  const I = g.createImageData(w, h), A = I.data, L = new Float32Array(w); for (let x = 0; x < w; x++) L[x] = (rnd() - 0.5) * 1.6;      // (a faint wood grain in the moulding)
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const o = y * w + x, a = H[o], gx = (x < w - 1 ? H[o + 1] : a) - (x ? H[o - 1] : a), gy = (y < h - 1 ? H[o + w] : a) - (y ? H[o - w] : a), n = Math.sqrt(1 + (gx * gx + gy * gy) / 4), lit = (1 + gx * 0.16 + gy * -0.36) / n, deep = 1 + Math.min(0, a) * 0.012, k = Math.min(1.045, Math.max(0.62, (0.18 + 0.82 * lit) * deep)), q = o * 4, e = L[x] + (y & 7 ? 0 : (rnd() - 0.5));
+    A[q] = Math.min(255, 245 * k + e); A[q + 1] = Math.min(255, 244 * k + e); A[q + 2] = Math.min(255, 238 * k + e); A[q + 3] = 255; }
+  g.putImageData(I, 0, 0);
 }));
 // carpets: oatmeal (the living room, the bedrooms), grey (the spare room)
 export function carpetTex(base = '#cfc4b0', fleck = ['#bdb19c', '#ddd3c0', '#c6baa4', '#e4dccb']) {
