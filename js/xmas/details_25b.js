@@ -15,7 +15,7 @@ import * as THREE from 'three';
 import * as things from '../things.js';
 import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import { clamp, smooth, TAU, rng, ownTex, quadGeo } from './details_core.js';
-import { looseBy, worldPos, frontDoor, ledges, skyline, wallsAround, inZone, coffeeTable, anchorsOf } from './details_find.js';
+import { looseBy, worldPos, frontDoor, ledges, skyline, wallsAround, clearOfSigns, inZone, coffeeTable, anchorsOf } from './details_find.js';
 import { floorY, put, obj, toast, who, print, textCard, pick, aimMix, blobGlow } from './details_25.js';
 import { HABITS } from './habits.js';
 
@@ -73,7 +73,7 @@ function cardStrings(D) {
     let got = null;
     for (const w of walls) { const tx = -w.nz, tz = w.nx;
       for (const half of [0.95, 0.75, 0.6]) { for (const off of [0, 0.5, -0.5, 1, -1]) { const hx = w.x + tx * off, hz = w.z + tz * off, h = D.map.wallRay(hx + w.nx * 0.3, Y, hz + w.nz * 0.3, -w.nx, -w.nz, 0.8); if (!h) continue;
-        if (D.map.wallClear(h, half + 0.08, Y - 0.3, Y + 0.06, 0.1)) { got = { h, half }; break; } } if (got) break; }
+        if (D.map.wallClear(h, half + 0.08, Y - 0.3, Y + 0.06, 0.1) && clearOfSigns(D, h, half + 0.03, Y - 0.22, Y + 0.04)) { got = { h, half }; break; } } if (got) break; }
       if (got) break; }
     if (!got) continue;
     makeString(D, got.h, got.half, Y, made * 5); made++; break; }
@@ -311,6 +311,14 @@ function birds(D) {
   return true;
 }
 
+// (where a slim flue comes up through the roof of the four homes of the park nearest Nan's: just off the ridge, on the slope itself. park.js draws them many at a time, so they're not on the skyline)
+function onHomes(D, mid, nans) {
+  const park = D.room.park, out = []; if (!park || !park.homesNear) return out; const ray = new THREE.Raycaster(), a = new THREE.Vector3(), down = new THREE.Vector3(0, -1, 0), dist = (h) => Math.hypot(h.x - mid.x, h.z - mid.z);
+  for (const h of park.homesNear(mid.x, mid.z, 60).sort((p, q) => dist(p) - dist(q))) { if (out.length >= 4) break; const g = h.d.near; if (!g) continue; const o = new THREE.Mesh(g, FLAT || (FLAT = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })));
+    ray.set(a.set((h.id % 2 ? 0.22 : -0.26) * h.d.size[0], 9, h.id % 3 ? 0.9 : -0.9), down); const hit = ray.intersectObject(o, false)[0]; if (!hit || hit.point.y < 2.8 || hit.point.y > 6) continue; const p = hit.point.applyMatrix4(h.m); if (nans(p.x, p.z)) continue; out.push({ x: p.x, z: p.z, y: p.y }); }
+  return out;
+}
+let FLAT = null;
 // ================================================================ 19. CHIMNEY SMOKE (and the park homes' flues)
 function chimneys(D) {
   const B = D.room.bounds || { x0: -40, x1: 40, z0: -40, z1: 40 }, R = { x0: Math.max(B.x0, D.map.x0 - 30), x1: Math.min(B.x1, D.map.x0 + D.map.nx * D.map.cell + 30), z0: Math.max(B.z0, D.map.z0 - 30), z1: Math.min(B.z1, D.map.z0 + D.map.nz * D.map.cell + 30) };
@@ -320,7 +328,7 @@ function chimneys(D) {
   let pots = sky.stacks.filter(s => !nans(s.x, s.z)).sort((a, b) => Math.hypot(a.x - mid.x, a.z - mid.z) - Math.hypot(b.x - mid.x, b.z - mid.z)).slice(0, 4);      // (the four nearest: smoke's soft, but it's all overdraw)
   const flue = !pots.length;
   if (flue) {      // the park homes: a slim flue through the roof of a few of the neighbours' homes (a cowl on top, a wisp of boiler vapour)
-    const tops = []; for (let k = 0; k < 400 && tops.length < 4; k++) { const x = R.x0 + Math.random() * (R.x1 - R.x0), z = R.z0 + Math.random() * (R.z1 - R.z0), y = sky.at(x, z); if (y < 3.2 || y > 6 || nans(x, z) || Math.hypot(x - D.map.x0 - D.map.nx * D.map.cell / 2, z - D.map.z0 - D.map.nz * D.map.cell / 2) < 8) continue;
+    const tops = onHomes(D, mid, nans); for (let k = 0; k < 400 && tops.length < 4; k++) { const x = R.x0 + Math.random() * (R.x1 - R.x0), z = R.z0 + Math.random() * (R.z1 - R.z0), y = sky.at(x, z); if (y < 3.2 || y > 6 || nans(x, z) || Math.hypot(x - D.map.x0 - D.map.nx * D.map.cell / 2, z - D.map.z0 - D.map.nz * D.map.cell / 2) < 8) continue;
       let flat = true; for (const [dx, dz] of [[0.3, 0], [-0.3, 0], [0, 0.3], [0, -0.3]]) if (Math.abs(sky.at(x + dx, z + dz) - y) > 0.3 || sky.at(x + dx, z + dz) < 3) flat = false; if (!flat || tops.some(t => Math.hypot(t.x - x, t.z - z) < 6)) continue; tops.push({ x, z, y }); }
     const b = D.builder(); for (const t of tops) { b.cyl(0.05, 0.05, 0.62, t.x, t.y + 0.27, t.z, 0x8a8e92, 10); b.cyl(0.09, 0.07, 0.06, t.x, t.y + 0.6, t.z, 0x5a5e62, 10); b.cyl(0.04, 0.09, 0.05, t.x, t.y + 0.655, t.z, 0x5a5e62, 10); t.y += 0.62; } D.statics.add(b); pots = tops; }
   if (!pots.length) return 'no chimneys';

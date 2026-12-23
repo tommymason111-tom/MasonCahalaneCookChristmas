@@ -364,7 +364,7 @@ export async function buildRooms(C, H) {
   run('z', kE, -1, ez0, ez1, { dep: 0.6, drawers: [ez1 - 0.5, ez1], what: [['tk-pans', 'tk-roasters', 'tk-mixing', 'tk-casserole'], ['tk-cereal', 'tk-baking', 'tk-packets', 'tk-tins']], full: ['tk-teatowels', 'tk-rolls', 'tk-junk', 'tk-cutlery'] }); await step(); wallUnit('z', kE, -1, ez0, ez1 - 0.6, 1.45, 2.2, 0.32, [['tk-mugs', 'tk-glasses', 'tk-plates', 'tk-bowls', 'tk-teaset'], ['tk-packets', 'tk-canisters', 'tk-sauces', 'tk-tins']]); await step();
   const kettle = { x: kE - 0.3, y: 0.92, z: -8.9 }, counter = { x: kE - 0.32, y: 0.94, z: -7.7 };
   out.kettleMesh = loose('object', 'the kettle', 1.2, () => { k.cyl(0.08, 0.09, 0.2, kettle.x, kettle.y + 0.1, kettle.z, 0xe8e8e8, 14); k.box(0.03, 0.12, 0.1, kettle.x + 0.1, kettle.y + 0.12, kettle.z, 0xd8d8d8); k.cyl(0.015, 0.02, 0.06, kettle.x - 0.1, kettle.y + 0.16, kettle.z, 0xe8e8e8, 6); k.cyl(0.04, 0.05, 0.015, kettle.x, kettle.y + 0.208, kettle.z, 0xd8d8d8, 12); k.cyl(0.1, 0.1, 0.012, kettle.x, kettle.y + 0.006, kettle.z, 0x2a2a2a, 14); });      // (a kettle you can pick up, on its base)
-  k.label("KETTLE'S ALWAYS ON", 0.18, 0.05, [kE - 0.006, 1.2, kettle.z], [0, -PI / 2, 0], { bg: '#e8e8e8', fg: '#333', border: null, size: 44 });
+  k.label("KETTLE'S ALWAYS ON", 0.18, 0.05, [kE - 0.015, 1.2, kettle.z], [0, -PI / 2, 0], { bg: '#e8e8e8', fg: '#333', border: null, size: 44 });
   await step();
   for (let i = 0; i < 3; i++) loose('object', 'a mug', 0.3, () => k.cyl(0.04, 0.035, 0.09, kE - 0.2 + (i % 2) * 0.1, 0.965, -8.55 + Math.floor(i / 2) * 0.11, [0xf4f4f4, 0xc62828, 0x1e5aa8, 0xffd84a, 0x2e7d32, 0xf4f4f4][i], 10));
   if (!has(['toaster', 'toaster-lever'])) { const tx = kE - 0.3, tz = -8.15; k.box(0.26, 0.15, 0.18, tx, 1.0, tz, 0xc8c8cc); k.box(0.27, 0.03, 0.19, tx, 0.935, tz, 0x2a2a2a);      // the toaster: two slots, the lever, the dial, the crumb tray
@@ -372,7 +372,7 @@ export async function buildRooms(C, H) {
     instead(k, 'tk-breadbin', [kE - 0.3, 0.92, -7.75, -PI / 2], () => { const bx = kE - 0.3, bz = -7.75, g = new THREE.CylinderGeometry(0.15, 0.15, 0.34, 18, 1, false, 0, PI); g.rotateZ(PI / 2); g.rotateY(PI / 2); k.box(0.3, 0.12, 0.34, bx, 0.98, bz, 0xc62828); k.parts.push(part(g, 0xc62828, [bx, 1.04, bz], [0, 0, 0], [1, 0.75, 1]));      // the red roll-top bread bin
       k.box(0.006, 0.02, 0.12, bx - 0.15, 1.1, bz, 0xd8d8dc); k.box(0.31, 0.012, 0.35, bx, 0.926, bz, 0x2a2a2a); k.label('BREAD', 0.2, 0.06, [kE - 0.455, 0.99, -7.75], [0, -PI / 2, 0], { bg: '#c62828', fg: '#fff', border: null, size: 60 }); });
   await step();
-  k.label("LISA'S STAFF DISCOUNT APPLIES TO NOTHING HERE", 0.36, 0.14, [kE - 0.012, 1.25, -7.3], [0, -PI / 2, 0], { bg: '#2e8a3a', fg: '#fff', border: '#ffd84a', size: 48 }); await step();
+  k.label("LISA'S STAFF DISCOUNT APPLIES TO NOTHING HERE", 0.36, 0.14, [kE - 0.015, 1.25, -7.3], [0, -PI / 2, 0], { bg: '#2e8a3a', fg: '#fff', border: '#ffd84a', size: 48 }); await step();
   // the mince pies cooling, the pudding (Nan will set fire to it): the rest of the worktops left clear (for the food)
   instead(k, 'tk-mincepies', [kE - 0.3, 0.92, -9.15, 0], () => { k.box(0.36, 0.01, 0.26, kE - 0.3, 0.925, -9.15, 0xa0a0a8); for (let i = 0; i < 9; i++) k.cyl(0.035, 0.03, 0.025, kE - 0.42 + (i % 3) * 0.12, 0.943, -9.25 + Math.floor(i / 3) * 0.1, 0xd8a050, 10); });
   instead(k, 'tk-pudding', [kW + 0.3, 0.92, -7.9, PI / 2], () => { k.parts.push(part(sph(0.08, 12, 8), 0x4a2410, [kW + 0.3, 0.98, -7.9], [0, 0, 0], [1, 0.8, 1])); k.parts.push(part(sph(0.05, 10, 6), 0xf8f4ec, [kW + 0.3, 1.03, -7.9], [0, 0, 0], [1, 0.3, 1])); });
@@ -606,7 +606,7 @@ export async function buildRooms(C, H) {
       k.spawns.push(new THREE.Vector3(sx + 0.75, y + 0.06, sz)); }
     // folded clothes in piles on the right-hand worktop (done, ready to go back), an iron on its heel
     for (let p2 = 0; p2 < 3; p2++) for (let i = 0; i < 4 + p2; i++) loose('soft', ['a folded shirt', 'a pair of trousers', 'a folded jumper', 'a folded shirt', 'a pair of trousers', 'a cardigan'][(i + p2 * 2) % 6], 0.3, () => k.box(0.3, 0.035, 0.26, x1 - 0.3, 0.935 + i * 0.035, -7.9 + p2 * 0.42, [0xf4f4f0, 0x2a3a5a, 0xc62828, 0x6a8ab8, 0x3a3a3a, 0xe8d8b8][(i + p2 * 2) % 6], { rot: [0, (i % 2) * 0.08, 0] }));      // (each one its own)
-    k.label("DONE. COLLECT YOUR OWN. — NAN", 0.22, 0.06, [x1 - 0.006, 1.28, -7.9], [0, -PI / 2, 0], { bg: '#fffbe8', fg: '#c62828', border: null, size: 44 }); await step();
+    k.label("DONE. COLLECT YOUR OWN. — NAN", 0.22, 0.06, [x1 - 0.015, 1.28, -7.9], [0, -PI / 2, 0], { bg: '#fffbe8', fg: '#c62828', border: null, size: 44 }); await step();
     instead(k, 'iron', [x0 + 0.3, 0.921, -7.3, 1.9], () => { k.box(0.12, 0.13, 0.24, x0 + 0.3, 0.99, -7.3, 0x8a1a8a, { rot: [0, 0.4, 0] }); k.box(0.1, 0.012, 0.22, x0 + 0.3, 0.93, -7.3, 0xc0c0c8, { rot: [0, 0.4, 0] }); });
     if (!stand(k, 'tk-strip', (x0 + x1) / 2, CEIL - 0.002, (z0 + z1) / 2)) k.box(0.6, 0.05, 0.12, (x0 + x1) / 2, CEIL - 0.03, (z0 + z1) / 2, 0xf4f4f4); k.halo((x0 + x1) / 2, CEIL - 0.08, (z0 + z1) / 2, 0.6, 0xe8f0ff); k.light((x0 + x1) / 2, 2.0, (z0 + z1) / 2, 0xf4f4ff, 2.0, 5);
     for (const v of [[-4.8, 0.98, z1 - 0.3], [x1 - 0.3, 0.98, -7.0]]) k.spawns.push(new THREE.Vector3(...v)); }
