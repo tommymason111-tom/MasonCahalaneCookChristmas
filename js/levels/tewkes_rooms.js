@@ -157,7 +157,7 @@ export async function buildRooms(C, H) {
   const quizSeats = []; let m0 = seatMark();
   await step();
   const SOFA = 0x8a8278, SC = [0xc62828, 0xece4d4, 0x2e5a3a];
-  const RS = { x: iL(XB, IT, -1) - 0.46, z: -3.72, len: 2.2 }; await instead(k, 'tl-sofa', [RS.x, 0, RS.z, -PI / 2], () => suitePiece(k, RS.x, RS.z, -PI / 2, { len: RS.len, seats: 3, col: SOFA, scatter: [[-0.62, SC[0]], [0.62, SC[1]]], lace: false, valance: false })); await step();
+  const RS = { x: iL(XB, IT, -1) - 0.46, z: -3.6, len: 2.2 }; await instead(k, 'tl-sofa', [RS.x, 0, RS.z, -PI / 2], () => suitePiece(k, RS.x, RS.z, -PI / 2, { len: RS.len, seats: 3, col: SOFA, scatter: [[-0.62, SC[0]], [0.62, SC[1]]], lace: false, valance: false })); await step();
   const FS = { x: -2.85, z: sZ - 0.57, len: 2.1 }; await instead(k, 'tl-sofa', [FS.x, 0, FS.z, PI, { k: [0.955, 1, 1] }], () => suitePiece(k, FS.x, FS.z, PI, { len: FS.len, seats: 3, col: SOFA, scatter: [[-0.6, SC[2]], [0.6, SC[0]]], lace: false, valance: false })); await step();
   if (has('tl-sofa')) for (const [s, f, lx, id, a] of [[RS, -PI / 2, -0.62, 'red', 0.05], [RS, -PI / 2, 0.62, 'cream', -0.05], [FS, PI, -0.6, 'green', 0.05], [FS, PI, 0.6, 'red', -0.05]]) { const lz = 0.02; stand(k, 'tl-cushion-' + id, s.x + Math.cos(f) * lx + Math.sin(f) * lz, 0.7205, s.z - Math.sin(f) * lx + Math.cos(f) * lz, f, { turn: [-0.35, 0, a] }); }      // (their scatter cushions)
   quizSeats.push(...take(m0));
@@ -179,13 +179,13 @@ export async function buildRooms(C, H) {
     k.spawns.push(new THREE.Vector3(cx + 0.2, 0.52, cz), new THREE.Vector3(cx - 0.3, 0.5, cz - 0.1)); }
   await step();
   // NAN'S side table at the end of the right-hand sofa (her chocolate: the tin; Nan doesn't have an armchair, she has the end of the sofa nearest it)
-  const ST = { x: RS.x + 0.12, z: RS.z - RS.len / 2 - 0.26 };
-  instead(k, 'tl-wine-table', [ST.x, 0, ST.z], () => { k.cyl(0.19, 0.19, 0.03, ST.x, 0.58, ST.z, MAHOG, 18, { collide: true }); k.cyl(0.025, 0.035, 0.56, ST.x, 0.29, ST.z, MAHOG, 8); k.cyl(0.15, 0.17, 0.03, ST.x, 0.015, ST.z, MAHOG, 12); }); k.blockers.push({ x0: ST.x - 0.19, x1: ST.x + 0.19, z0: ST.z - 0.19, z1: ST.z + 0.19, y1: 0.6, soft: true });
+  const ST = { x: RS.x + 0.12, z: RS.z - RS.len / 2 - 0.207 };      // (between the sofa's arm and the little wall, not in either)
+  instead(k, 'tl-wine-table', [ST.x, 0, ST.z, 0, { k: [0.94, 1, 0.94] }], () => { k.cyl(0.19, 0.19, 0.03, ST.x, 0.58, ST.z, MAHOG, 18, { collide: true }); k.cyl(0.025, 0.035, 0.56, ST.x, 0.29, ST.z, MAHOG, 8); k.cyl(0.15, 0.17, 0.03, ST.x, 0.015, ST.z, MAHOG, 12); }); k.blockers.push({ x0: ST.x - 0.19, x1: ST.x + 0.19, z0: ST.z - 0.19, z1: ST.z + 0.19, y1: 0.6, soft: true });
   const stash = { x: ST.x - 0.02, y: 0.69, z: ST.z + 0.03 };
   if (!stand(k, 'heroes', stash.x + 0.03, 0.595, stash.z, 0.5, { k: 0.84 })) { const tin = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.09, 24, 1, true), new THREE.MeshLambertMaterial({ map: TX.tinTex() })); await step(); tin.position.set(stash.x, 0.64, stash.z); tin.rotation.y = -0.8; C.scene.add(tin);
     k.cyl(0.103, 0.103, 0.015, stash.x, 0.69, stash.z, 0x5a1a8a, 24); k.cyl(0.07, 0.07, 0.004, stash.x, 0.699, stash.z, 0xd4af37, 18); }
   await step();
-  k.label("NAN'S CHOCOLATE. NOT YOURS. NOT EVEN AT CHRISTMAS.", 0.12, 0.085, [ST.x + 0.05, 0.598, ST.z - 0.09], [-PI / 2, 0, 0.9], { bg: '#fffbe8', fg: '#1a3aa8', border: null, size: 48 }); await step();
+  k.label("NAN'S CHOCOLATE. NOT YOURS. NOT EVEN AT CHRISTMAS.", 0.12, 0.085, [ST.x + 0.05, 0.6, ST.z - 0.08], [-PI / 2, 0, 0.9], { bg: '#fffbe8', fg: '#1a3aa8', border: null, size: 48 }); await step();
   loose('object', "Nan's remote", 0.15, () => k.box(0.05, 0.015, 0.16, ST.x - 0.12, 0.603, ST.z - 0.06, 0x222222, { rot: [0, 0.5, 0] })); k.spawns.push(new THREE.Vector3(ST.x - 0.06, 0.66, ST.z - 0.1));      // (the remote beside the tin, not under it)
   // the tree in the corner by the front window (fairy lights, presents under it)
   const TREE = { x: -4.42, z: -0.98 };      // (in the corner, clear of the sofa, the wicker chair and the blind)
