@@ -19,7 +19,7 @@
 import * as THREE from 'three';
 import * as PM from './park_mat.js';
 import { HOMES, COLOURS, homeById, startHomes, loadHomes, homesMesh, putHome, glassMesh, dyedMesh } from './park_homes.js';
-import { BUILDS, startBuilds, loadBuilds, buildMesh, forgetBuilds } from './park_builds.js';
+import { BUILDS, DOORS, doors, startBuilds, loadBuilds, buildMesh, forgetBuilds } from './park_builds.js';
 import * as things from '../things.js'; import { windWeights } from '../wind.js';
 import { step, onLeave } from '../pace.js'; import { PHONE } from '../quality.js';
 import { waterMaterial } from './outdoor.js';
@@ -72,7 +72,7 @@ class Square {
   fine(on) { if (on === this.close) return; this.close = on; const [f, c, n] = this.n; if (on) this.mesh.geometry.setDrawRange(f, c + n); else this.mesh.geometry.setDrawRange(0, f + c); }
   dispose() { this.mesh.removeFromParent(); this.mesh.geometry.dispose(); }
 }
-const SOLIDS = [...BUILDS, ...(MAP.gate ? [{ solids: gateSolids(MAP.gate) }] : []), ...(MAP.gate2 ? [{ solids: parkGatesSolids(MAP.gate2) }] : [])].flatMap(b => b.solids.map(q => ({ ...q, c: Math.cos(q.ry), s: Math.sin(q.ry), r: Math.hypot(q.w, q.d) / 2 })));      // (rails, planters, bins, flagpoles, the gates' piers and railings: turned boxes)
+const box = (q) => ({ ...q, c: Math.cos(q.ry), s: Math.sin(q.ry), r: Math.hypot(q.w, q.d) / 2 }), SOLIDS = [...BUILDS, ...(MAP.gate ? [{ solids: gateSolids(MAP.gate) }] : []), ...(MAP.gate2 ? [{ solids: parkGatesSolids(MAP.gate2) }] : [])].flatMap(b => b.solids.map(box)).concat(DOORS.map(d => { const u = d.s * 0.4575; return { ...box({ x: d.x + Math.sin(d.ry) * u, z: d.z + Math.cos(d.ry) * u, w: 0.05, d: 0.915, ry: d.ry, y1: 2.1 }), door: d }; }));      // (rails, planters, bins, flagpoles, the gates' piers and railings, the clubhouse's doors: turned boxes)
 const PLACES = [['club', '🎄 The clubhouse', -250, 87], ['pool', '🏊 The pool', -236, 97], ['reception', '📮 The reception', -268, 175], ['sales', '🏡 The sales office', -164, 132], ['wayin', '🚧 The way in', -474, 99], ['water', '🦆 By the water', -60, 63], ['prom', '🌊 The sea wall', -17, -103], ['beach', '🏖️ The beach', -17, -119], ['pebble', '🛣️ Pebble Road', 6, -23.3]];
 const byKey = {}; for (const d of HOMES) (byKey[d.key] || (byKey[d.key] = [])).push(d);
 const design = (des, key, id) => homeById[des] || (byKey[key] || HOMES)[id % (byKey[key] || HOMES).length];
@@ -176,7 +176,7 @@ export class Park {
   async near(x, z, far) { await Promise.all(this.want(x, z, far).map(([, i, j]) => this.fetch(i, j))); while (this.ready.length) { this.put(...this.ready.shift()); await step(); } }
 
   update(dt, cam) {
-    if (this.dead) return; this.t += dt; PM.water.set(this.t * 0.02, this.t * 0.013); cam.getWorldPosition(_w); cam.getWorldDirection(_d); const x = _w.x, z = _w.z; if (this.waiting) this.waiting(x, z); for (const g of this.gates) g.update(dt, x, z, this.movers);
+    if (this.dead) return; this.t += dt; PM.water.set(this.t * 0.02, this.t * 0.013); cam.getWorldPosition(_w); cam.getWorldDirection(_d); const x = _w.x, z = _w.z; if (this.waiting) this.waiting(x, z); for (const g of this.gates) g.update(dt, x, z, this.movers); if (this.built) doors(_w, dt);
     if (this.ready.length) this.put(...this.ready.shift());
     if (!HOMES[0].near && !(this.again > this.t)) { this.again = this.t + 6; loadHomes().then(() => { this.dirty = true; }, () => {}); }      // (they didn't come the first time: the network)
     if (!this.farM && this.farNext < this.t) { this.farNext = this.t + 8; this.distance().catch(() => {}); }
@@ -228,13 +228,16 @@ export class Park {
     if (this.field('walk', at.x, at.z) === null) { const g = this.good; if (g && Math.hypot(at.x - g.x, at.z - g.z) < 3) { at.x = g.x; at.z = g.z; return true; } this.good = null; return moved; }      // (that square's not here yet: a moment)
     for (let n = 0; n < 5; n++) { const f = this.field('walk', at.x, at.z); if (f === null || f >= r) break; const g = this.slope('walk', at.x, at.z); if (!g) break; const q = Math.min(1.5, r - f + 0.004); at.x += g[0] * q; at.z += g[1] * q; moved = true; }
     const s = this.last && this.last.s; if (s) for (const p of s.posts) { const dx = at.x - p.x, dz = at.z - p.z, R = r + p.r, q = dx * dx + dz * dz; if (q < R * R && q > 1e-8) { const d = Math.sqrt(q); at.x = p.x + dx / d * R; at.z = p.z + dz / d * R; moved = true; } }
-    if (s) for (const b of s.boxes) { const dx = at.x - b.x, dz = at.z - b.z; if (dx * dx + dz * dz > (b.r + r) ** 2) continue; const lx = dx * b.c - dz * b.s, lz = dx * b.s + dz * b.c, hw = b.w / 2, hd = b.d / 2, nx = Math.min(hw, Math.max(-hw, lx)), nz = Math.min(hd, Math.max(-hd, lz)), ex = lx - nx, ez = lz - nz, d = Math.hypot(ex, ez); if (d >= r) continue;
+    if (s) for (const b of s.boxes) { if (b.door && b.door.open > 0.3) continue; const dx = at.x - b.x, dz = at.z - b.z; if (dx * dx + dz * dz > (b.r + r) ** 2) continue; const lx = dx * b.c - dz * b.s, lz = dx * b.s + dz * b.c, hw = b.w / 2, hd = b.d / 2, nx = Math.min(hw, Math.max(-hw, lx)), nz = Math.min(hd, Math.max(-hd, lz)), ex = lx - nx, ez = lz - nz, d = Math.hypot(ex, ez); if (d >= r) continue;
       let ux, uz; if (d > 1e-5) { ux = nx + ex / d * r; uz = nz + ez / d * r; } else if (hw - Math.abs(lx) < hd - Math.abs(lz)) { ux = Math.sign(lx || 1) * (hw + r); uz = lz; } else { ux = lx; uz = Math.sign(lz || 1) * (hd + r); } at.x = b.x + ux * b.c + uz * b.s; at.z = b.z - ux * b.s + uz * b.c; moved = true; }
     (this.good || (this.good = {})).x = at.x; this.good.z = at.z; return moved; }
   clear(x, z) { const f = this.field('walk', x, z); return f === null ? -9 : f; }
   road(x, z) { const B = this.outer, o = Math.max(B.x0 - x, x - B.x1, B.z0 - z, z - B.z1); if (o > 0) return -o; let f = this.field('drive', x, z); if (f === null) return -9; for (const b of this.last.s.boxes) { const dx = x - b.x, dz = z - b.z, d = Math.hypot(Math.max(0, Math.abs(dx * b.c - dz * b.s) - b.w / 2), Math.max(0, Math.abs(dx * b.s + dz * b.c) - b.d / 2)) - 0.35; if (d < f) f = d; } return f; }
   bounce(p, v, r) { const B = this.outer; let hit = false; for (const [a, lo, hi] of [['x', B.x0, B.x1], ['z', B.z0, B.z1]]) { if (p[a] < lo) { p[a] = lo; v[a] = Math.abs(v[a]) * 0.35; hit = true; } if (p[a] > hi) { p[a] = hi; v[a] = -Math.abs(v[a]) * 0.35; hit = true; } }
-    if (p.y < 3.3) { const f = this.field('walk', p.x, p.z); if (f !== null && f < r && f > -2.5) { const g = this.slope('walk', p.x, p.z); if (g) { p.x += g[0] * (r - f); p.z += g[1] * (r - f); const n = v.x * g[0] + v.z * g[1]; if (n < 0) { v.x -= g[0] * n * 1.4; v.z -= g[1] * n * 1.4; hit = true; } } } } return hit; }
+    if (p.y < 3.3) { const f = this.field('walk', p.x, p.z); if (f !== null && f < r && f > -2.5) { const g = this.slope('walk', p.x, p.z); if (g) { p.x += g[0] * (r - f); p.z += g[1] * (r - f); const n = v.x * g[0] + v.z * g[1]; if (n < 0) { v.x -= g[0] * n * 1.4; v.z -= g[1] * n * 1.4; hit = true; } } }
+      if (f !== null) for (const b of this.last.s.boxes) { if (p.y - r >= b.y1 || (b.door && b.door.open > 0.3)) continue; const dx = p.x - b.x, dz = p.z - b.z; if (dx * dx + dz * dz > (b.r + r) ** 2) continue; const lx = dx * b.c - dz * b.s, lz = dx * b.s + dz * b.c, ex = b.w / 2 + r - Math.abs(lx), ez = b.d / 2 + r - Math.abs(lz); if (ex <= 0 || ez <= 0) continue;      // (benches, walls, railings: off their sides, or onto their tops)
+        if (p.y > b.y1 - 0.05 && v.y <= 0) { p.y = b.y1 + r; v.y = Math.abs(v.y) * 0.3; v.x *= 0.9; v.z *= 0.9; hit = true; continue; }
+        const a = ex < ez, g = Math.sign((a ? lx : lz) || 1), nx = a ? b.c * g : b.s * g, nz = a ? -b.s * g : b.c * g, e = a ? ex : ez, n = v.x * nx + v.z * nz; p.x += nx * e; p.z += nz * e; if (n < 0) { v.x -= nx * n * 1.4; v.z -= nz * n * 1.4; hit = true; } } } return hit; }
   // how high you're stood: the ground, or the steps from the top of the bank, through the sea wall and down to the sand
   height(x, z) {
     for (const [sx, sz, nx, nz] of MAP.steps) { const dx = x - sx, dz = z - sz, b = -(dx * nx + dz * nz), a = Math.abs(dx * -nz + dz * nx), S = MAP.stepsize; if (a > S.w + 0.02 || b < -S.top || b > S.top + S.n * S.tread) continue; return Math.max(b < S.top ? S.h : S.h - (S.h / S.n) * (Math.floor((b - S.top) / S.tread) + 1), this.ground(x, z)); }
