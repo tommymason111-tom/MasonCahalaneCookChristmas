@@ -29,7 +29,7 @@ const LINES = {
   chase: ['Come back here!', 'I skipped breakfast for this!', 'Slow DOWN! It\'s ten miles an hour in here!', 'I\'m too old for running!', 'Mind the flower beds!', 'You\'ll wake the whole park!', 'My knees! My poor knees!'],
   shoot: ['Stop right there!', 'Hands where I can see them!', 'Hold still a second, would you?', 'Last warning! Well, second to last!'],
   hit: ['Ooh!', 'Oi! I only ironed this today!', 'That stings, that does!', 'Ow! Steady on!'],
-  down: ['Oof! Man down! It\'s me! I\'m the man!', 'I\'m alright. I\'ll just lie here a minute.', 'Tell my sandwich I love it.', 'Going for a little lie down, Control.'],
+  down: ['Oof! Officer down! It\'s me! I\'m the officer!', 'I\'m alright. I\'ll just lie here a minute.', 'Tell my sandwich I love it.', 'Going for a little lie down, Control.'],
   lost: ['Where\'d they go?', 'They were RIGHT here.', 'Lost them, Control. Shall we get chips?', 'Have you looked behind that hedge?', 'Not a peep. Kettle on?'],
 };
 let quietTill = 0, clock = 0;      // (only one of them at a time has something to say)
