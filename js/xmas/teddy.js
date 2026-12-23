@@ -478,8 +478,14 @@ export class Teddy {
     // ease toward it (the gait's quick, the rest smooth)
     const P = this.P, kk = snap ? 1 : 1 - Math.exp(-dt * (idle === 'move' ? 10 : 5));
     for (let i = 0; i < PN.length; i++) P[i] += (T[i] - P[i]) * (i === 9 || i === 3 ? 1 : kk);
+    // where he stands: halfway between what's under his front paws and what's under his back ones, tipped to match (over a kerb or up a step his
+    // front end goes first, and each paw's on its own bit of floor: above). A bigger drop than he could stand across isn't a step
+    const f0 = floorAt(this.x, this.z), hx = Math.sin(this.yaw) * 0.16, hz = Math.cos(this.yaw) * 0.16, near = (f) => Math.abs(f - f0) < 0.2 ? f : f0, ff = near(floorAt(this.x + hx, this.z + hz)), fb = near(floorAt(this.x - hx, this.z - hz)); let fy = (ff + fb) / 2 - Math.abs(ff - fb) * 0.2;      // (a little lower across a step, so the back ones reach)
+    const lean = lie || hindSit || frontUp ? 0 : -Math.atan2(ff - fb, 0.34); if (lie || hindSit || frontUp) fy = Math.max(f0, ff, fb); this.slope = snap ? lean : (this.slope || 0) + (lean - (this.slope || 0)) * (1 - Math.exp(-dt * 12));
+    const was = this.root.position; if (!snap && was.y > fy && Math.hypot(was.x - this.x, was.z - this.z) < 0.5) fy = clamp(fy, was.y - dt * 1.6, was.y + dt * 2.2);
+    const standY = fy;
     // ---- the legs ----
-    const B = this.bones, by = P[0], bz = P[1], pitch = P[2], cp = Math.cos(pitch), spn = Math.sin(pitch);
+    const B = this.bones, by = P[0], bz = P[1], pitch = P[2] + (this.slope || 0), cp = Math.cos(pitch), spn = Math.sin(pitch);
     const LT = this.LT;
     for (let i = 0; i < 4; i++) {
       const L = LEGS[i], hj = J[L.u], hy0 = hj[1], hz0 = hj[2], ly = hy0 - J.body[1], lz = hz0 - J.body[2];
@@ -500,6 +506,8 @@ export class Teddy {
           fz += rel * stride * duty * mw; lift += up * mw;
         }
         fy += lift;
+        // (on a step, or half on a rug: each paw on what's under it, not all four on one flat floor)
+        { const s = Math.sin(this.yaw), c = Math.cos(this.yaw), lx = J[L.l][0], F = this.pawY || (this.pawY = [0, 0, 0, 0]), to = clamp(floorAt(this.x + lx * c + fz * s, this.z - lx * s + fz * c) - standY, -0.17, 0.17); F[i] = snap ? to : F[i] + (to - F[i]) * (1 - Math.exp(-dt * 45)); fy += F[i]; }
         // into the body's frame (unpitch), from the hip
         const dy = fy - hipY, dz = fz - hipZ, ly2 = dy * cp + dz * spn, lz2 = -dy * spn + dz * cp;
         let d = Math.hypot(ly2, lz2); d = clamp(d, 0.06, L1 + L2 - 0.002);
@@ -513,8 +521,8 @@ export class Teddy {
     for (let i = 0; i < LEGN; i++) LA[i] += (LT[i] - LA[i]) * kl;
     // ---- onto the bones ----
     B.body.position.set(0, P[0], P[1]);
-    B.body.quaternion.setFromEuler(_e.set(P[2], 0, P[3], 'YXZ'));
-    B.neck.quaternion.setFromEuler(_e.set(P[4] * 0.5, P[6] * 0.35, 0, 'YXZ'));
+    B.body.quaternion.setFromEuler(_e.set(pitch, 0, P[3], 'YXZ'));
+    B.neck.quaternion.setFromEuler(_e.set(P[4] * 0.5 - (this.slope || 0) * 0.8, P[6] * 0.35, 0, 'YXZ'));
     B.head.quaternion.setFromEuler(_e.set(P[4] * 0.5 + P[5], P[6] * 0.65, P[7], 'YXZ'));
     B.tail.quaternion.setFromEuler(_e.set(P[8], 0, P[9], 'XYZ'));
     const flop = clamp(-P[4] - P[5] - P[2], -0.9, 0.9) * 0.45, sw = idle === 'move' ? Math.sin(TAU * 2 * this.ph) * 0.12 * mw : 0;
@@ -522,11 +530,7 @@ export class Teddy {
     B.earR.quaternion.setFromEuler(_e.set(flop - sw, 0, -0.08 - Math.abs(P[3]) * 0.6));
     const tg = Math.max(0.001, P[10]); B.tongue.scale.set(tg, tg, tg); B.tongue.position.z = J.tongue[2] - J.head[2] + (idle === 'move' ? 0.005 * Math.sin(t * 12) : 0);
     for (let i = 0; i < 4; i++) { const L = LEGS[i]; B[L.u].quaternion.setFromAxisAngle(_X, LA[i * 2]); B[L.l].quaternion.setFromAxisAngle(_X, LA[i * 2 + 1]); }
-    // where he stands (all four paws on top of it: the edge of a rug under the front ones or the back ones counts; down a step he
-    // drops, not all in one picture)
-    const f0 = floorAt(this.x, this.z), hx = Math.sin(this.yaw) * 0.16, hz = Math.cos(this.yaw) * 0.16; let fy = f0; for (const k of [1, -1]) { const f = floorAt(this.x + hx * k, this.z + hz * k); if (f > fy && f < f0 + 0.05) fy = f; }
-    const was = this.root.position; if (!snap && was.y > fy && Math.hypot(was.x - this.x, was.z - this.z) < 0.5) fy = Math.max(fy, was.y - dt * 1.6);
-    this.root.position.set(this.x, fy, this.z); this.root.rotation.y = this.yaw;
+    this.root.position.set(this.x, standY, this.z); this.root.rotation.y = this.yaw;
   }
 
   // ---------------- you and him ----------------
