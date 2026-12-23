@@ -103,6 +103,9 @@ def ico(sub):
 
 
 # ------------------------------------------------------------------ the sheet, modelled and baked (Blender)
+def note(out):
+    """how big the sheet is, for pack.py: it isn't a thing itself"""
+    np.savez_compressed(out + '.npz', meta=json.dumps(dict(id=SHEET, set='tewkes', tex=SIZE, size=[0, 0, 0], tris=0, glass=0)))
 def sheet(quick=False):
     import base as B
     from base import bpy, Vector, Matrix, mat, mesh, svg
@@ -203,7 +206,7 @@ def sheet(quick=False):
         bpy.ops.object.bake(type='EMIT' if kind in ('ALBEDO', 'GLOSS') else 'DIFFUSE' if kind == 'AO' else 'NORMAL', **(dict(pass_filter={'DIRECT', 'INDIRECT'}) if kind == 'AO' else dict(normal_space='TANGENT') if kind == 'NORMAL' else {}), **kw); px[kind] = np.array(im.pixels[:], 'f4').reshape(SIZE, SIZE, 4)[::-1]
     from PIL import Image
     col = px['ALBEDO'][..., :3] * (1 - (1 - np.clip(px['AO'][..., :1] * 1.05, 0, 1)) * 0.85); enc = np.where(col <= 0.0031308, col * 12.92, 1.055 * np.clip(col, 0, None) ** (1 / 2.4) - 0.055); nm = px['NORMAL']; nn = np.stack([nm[..., 0], 1 - nm[..., 1], np.clip(px['GLOSS'][..., 0], 0, 1)], -1); out = os.path.join(WORK, 'out', SHEET)
-    Image.fromarray((np.clip(enc, 0, 1) * 255 + 0.5).astype('u1')).save(out + '_c.png'); Image.fromarray((np.clip(nn, 0, 1) * 255 + 0.5).astype('u1')).save(out + '_n.png'); a, b = Image.open(out + '_c.png'), Image.open(out + '_n.png'); p = Image.new('RGB', (SIZE * 2, SIZE)); p.paste(a, (0, 0)); p.paste(b, (SIZE, 0)); p.save(os.path.join(WORK, 'view', SHEET + '.png')); print('sheet baked', flush=True)
+    Image.fromarray((np.clip(enc, 0, 1) * 255 + 0.5).astype('u1')).save(out + '_c.png'); Image.fromarray((np.clip(nn, 0, 1) * 255 + 0.5).astype('u1')).save(out + '_n.png'); note(out); a, b = Image.open(out + '_c.png'), Image.open(out + '_n.png'); p = Image.new('RGB', (SIZE * 2, SIZE)); p.paste(a, (0, 0)); p.paste(b, (SIZE, 0)); p.save(os.path.join(WORK, 'view', SHEET + '.png')); print('sheet baked', flush=True)
 
 
 if __name__ == '__main__' and 'sheet' in sys.argv: sheet()

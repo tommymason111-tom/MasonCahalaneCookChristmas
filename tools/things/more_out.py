@@ -154,6 +154,13 @@ def sub(o, q):
     if old is not None and not isinstance(old, str): LOW.pop(old.name, None); bpy.data.objects.remove(old)
     if not q.data.materials or q.data.materials[0] is None: q.data.materials.clear(); [q.data.materials.append(m) for m in o.data.materials[:1]]
     LOW.pop(q.name, None); LOW[o.name] = q; return o
+def nobacks(y=-0.012):
+    """the faces flat against the wall, that nobody ever sees, taken off, so they don't use up any of the picture"""
+    for o in [o for o in bpy.context.scene.collection.objects if o.type == 'MESH']:
+        if LOW.get(o.name) in (None, 'none') and o not in LOW.values(): continue
+        b = bmesh.new(); b.from_mesh(o.data); b.normal_update(); F = [f for f in b.faces if f.normal.y > 0.95 and f.calc_center_median().y > y]
+        if F and len(F) < len(b.faces): bmesh.ops.delete(b, geom=F, context='FACES'); b.to_mesh(o.data)
+        b.free()
 
 
 # ------------------------------------------------------------------ gates and doors
@@ -291,11 +298,11 @@ def radio():
     dial = svg('out-dial', 600, 420, '<rect width="600" height="420" rx="30" fill="#f2e6b8"/>' + ''.join(f'<rect x="{40 + i * 40}" y="120" width="5" height="{60 if i % 2 else 34}" fill="#5a3a1a"/>' for i in range(14)) + '<text x="300" y="80" text-anchor="middle" font-family="Oswald" font-size="58" fill="#7a1a1a">MW  LW</text><rect x="356" y="110" width="9" height="180" fill="#c62828"/><text x="300" y="350" text-anchor="middle" font-family="Playfair Display" font-size="76" fill="#3a2410">Rover</text>'); onto(slab('dial', [(0.040, 0.062), (0.098, 0.062), (0.098, 0.108), (0.040, 0.108)], 0.004, mat('dial', make=lambda n: dict(col=n.img(dial)[0], gloss=0.7), texel=2), (0, -0.0455, s0), bevel=0.001))
     for x in (0.052, 0.086): place(lathe(f'kn{x}', [(0.0125, 0), (0.0125, 0.010), (0.010, 0.013), (0, 0.013)], br, 32, 8), (x, -0.044, s0 + 0.036), (90, 0, 0))
     tube('strap', [(-0.085, 0, s0 + 0.128), (-0.078, 0, s0 + 0.152), (0, 0, s0 + 0.160), (0.078, 0, s0 + 0.152), (0.085, 0, s0 + 0.128)], 0.0075, mat('lea', '#2a1c12', 0.35), 12, 4, 6, 2, flat=0.35); rod('aer', (0.098, 0.030, s0 + 0.125), (0.040, 0.034, s0 + 0.44), 0.0024, steel('chr', '#cfd3d6', 0.8), 0.0012, lo=3); ball('atip', 0.0045, steel('chr', '#cfd3d6', 0.8), (0.040, 0.034, s0 + 0.442), lo=1)
-@thing('out-cookbox', set='tewkes', tex=192, tris=560, origin=(0, 0, 0), view=(20, 35), cage=0.012)
+@thing('out-cookbox', set='tewkes', tex=256, tris=560, origin=(0, 0, 0), view=(20, 35), cage=0.012)
 def cookbox():
     """Grandad's toolbox, its lid off (out-cookbox-lid goes on it): pressed red steel, R. COOK painted on by hand; in the tray his spanners, screwdrivers, a tape and a pencil"""
-    r = paint('redbox', '#b01e24', 0.6, '#3a1210', 0.4); W, D, H = 0.495, 0.242, 0.200; t = 0.006
-    for s in (-1, 1): box(f'f{s}', (W, t, H), r, (0, s * (D / 2 - t / 2), H / 2), r=0.002, lo=0); box(f'e{s}', (t, D - 2 * t, H), r, (s * (W / 2 - t / 2), 0, H / 2), r=0.001, lo=0); onto(box(f'be{s}', (W - 0.02, 0.004, 0.010), r, (0, s * (D / 2), 0.028), r=0.002)); onto(box(f'bt{s}', (W - 0.02, 0.004, 0.008), r, (0, s * (D / 2), H - 0.022), r=0.002))
+    r = paint('redbox', '#b01e24', 0.6, '#3a1210', 0.4); W, D, H = 0.495, 0.242, 0.200; t = 0.006; rf = paint('redfront', '#b01e24', 0.6, '#3a1210', 0.4); rf['texel'] = 1.9
+    for s in (-1, 1): box(f'f{s}', (W, t, H), rf if s < 0 else r, (0, s * (D / 2 - t / 2), H / 2), r=0.002, lo=0); box(f'e{s}', (t, D - 2 * t, H), r, (s * (W / 2 - t / 2), 0, H / 2), r=0.001, lo=0); onto(box(f'be{s}', (W - 0.02, 0.004, 0.010), r, (0, s * (D / 2), 0.028), r=0.002)); onto(box(f'bt{s}', (W - 0.02, 0.004, 0.008), r, (0, s * (D / 2), H - 0.022), r=0.002))
     box('base', (W - 0.01, D - 0.01, 0.006), r, (0, 0, 0.004)); box('tray', (W - 0.014, D - 0.014, 0.004), paint('redd', '#7e1519', 0.45), (0, 0, 0.138)); o = onto(text('rc', 'R. COOK', 0.058, 0.0006, mat('pw', '#f4ecd8', 0.5), (0, -D / 2 - 0.0004, 0.098), font=None)); 
     st = steel('spn', '#b4b9bd', 0.65); z = 0.145
     for i in range(5): y = -0.078 + i * 0.032; L = 0.21 - i * 0.022; x = -0.09; rod(f'sp{i}', (x - L / 2 + 0.01, y, z), (x + L / 2 - 0.01, y, z), 0.0055, st, lo=4, flat=0.5); torus(f'sr{i}', 0.0095 - i * 0.0008, 0.0035, st, (x - L / 2, y, z), lo=(7, 3)); tube(f'sj{i}', [(x + L / 2 + math.cos(q) * 0.010, y + math.sin(q) * 0.010, z) for q in [math.radians(a) for a in range(40, 330, 40)]], 0.0036, st, 8, 3, 2, 1)
@@ -386,12 +393,12 @@ def aerial():
     for y in (-0.12, 0.12): rod(f'gv{y}', (-0.17, y, 1.33), (-0.17, y, 1.67), 0.005, a, lo=3)
     tube('cab', [(0.028, 0, 1.465), (0.022, -0.012, 1.40), (0.019, -0.012, 0.9), (0.020, -0.012, 0.30), (0.05, -0.05, 0.02)], 0.0045, bk, 6, 3, 5, 1)
 def _ndoor(i, col, dark, style):
-    @thing(f'out-ndoor-{i}', set='tewkes', tex=128, tris=210, origin=(0, 0, 0), view=(24, 8), cage=0.02)
+    @thing(f'out-ndoor-{i}', set='tewkes', tex=192, tris=210, origin=(0, 0, 0), view=(24, 8), cage=0.02)
     def f():
         """a neighbour's front door: its frame, panels and glass, letterbox, handle and knocker, a canopy on two brackets, a step. (nought: the wall's face at its foot)"""
-        d = paint('door', col, 0.55, dark, 0.12); w = mat('fr', '#eeece5', 0.45); br = steel('brass', '#b8923e', 0.6); gl = mat('gl', make=lambda n: dict(col=n.mix('#e2c88e', '#a98c58', n.map(n.xyz()[2], 0.9, 1.9, 0.8, 0.0)), gloss=0.9)); Z0 = 0.12
+        d = paint('door', col, 0.55, dark, 0.12); d['texel'] = 1.9; w = mat('fr', '#eeece5', 0.45); br = steel('brass', '#b8923e', 0.6); gl = mat('gl', make=lambda n: dict(col=n.mix('#e2c88e', '#a98c58', n.map(n.xyz()[2], 0.9, 1.9, 0.8, 0.0)), gloss=0.9)); Z0 = 0.12
         box('leaf', (0.90, 0.030, 1.90), d, (0, -0.018, Z0 + 0.95), lo=0); [box(f'j{s}', (0.072, 0.050, 1.892), w, (s * 0.486, -0.025, Z0 + 0.946), r=0.004, lo=0) for s in (-1, 1)]; box('hd', (1.045, 0.052, 0.075), w, (0, -0.026, 2.05), r=0.004, lo=0); box('sl', (1.045, 0.075, 0.035), mat('sill', '#8a8d8f', 0.4), (0, -0.038, Z0 + 0.018), r=0.004, lo=0)
-        def panel(nm, x, z, pw, ph, m=None): onto(box(nm + 'o', (pw, 0.012, ph), d, (x, -0.033, z), r=0.005)); onto(box(nm + 'v', (pw - 0.035, 0.010, ph - 0.035), mat('gr', dark, 0.2), (x, -0.0358, z), r=0.002)); onto(box(nm + 'i', (pw - 0.050, 0.013, ph - 0.050), m or d, (x, -0.0365, z), r=0.004))
+        def panel(nm, x, z, pw, ph, m=None): onto(box(nm + 'o', (pw, 0.012, ph), d, (x, -0.033, z), r=0.005)); onto(box(nm + 'v', (pw - 0.030, 0.010, ph - 0.030), mat('gr', dark, 0.2), (x, -0.0358, z), r=0.002)); onto(box(nm + 'i', (pw - 0.062, 0.013, ph - 0.062), m or d, (x, -0.0365, z), r=0.004))
         if style == 0: [panel(f'p{x}{z}', x * 0.20, z, 0.32, h) for x in (-1, 1) for z, h in ((0.55, 0.62), (1.29, 0.52))]; [onto(slab(f'fan{j}', [(math.cos(a) * r, math.sin(a) * r) for a, r in ((t0, 0.09), (t0, 0.30), (t0 + 0.32, 0.31), (t0 + 0.64, 0.30), (t0 + 0.64, 0.09))], 0.012, gl, (0, -0.036, 1.62))) for j, t0 in enumerate([0.07 + q * 0.77 for q in range(4)])]
         elif style == 1: [panel(f'g{x}', x * 0.20, 1.33, 0.28, 0.98, gl) for x in (-1, 1)]; [panel(f'p{x}', x * 0.20, 0.48, 0.32, 0.46) for x in (-1, 1)]
         elif style == 2: [onto(box(f'b{j}', (0.110, 0.012, 1.84), d, (-0.387 + j * 0.129, -0.032, Z0 + 0.95), r=0.004)) for j in range(7)]; panel('g', 0, 1.62, 0.26, 0.42, gl)
@@ -400,7 +407,7 @@ def _ndoor(i, col, dark, style):
         # the canopy, its brackets, the step
         c = wood('can', '#6d4a33', '#523523', 'X', 0.25) if i % 2 else w; ft = mat('lead', make=lambda n: dict(col=n.mix('#6d7175', '#4b4e52', n.noise(0.06, 4)), gloss=0.3)); box('top', (1.47, 0.90, 0.030), ft, (0, -0.44, 2.275), (3.0, 0, 0), r=0.003, lo=0); box('ff', (1.45, 0.026, 0.115), c, (0, -0.874, 2.215), r=0.004, lo=0); [box(f'fs{q}', (0.026, 0.87, 0.115), c, (q * 0.712, -0.435, 2.22), r=0.004, lo=0) for q in (-1, 1)]; box('sf', (1.41, 0.86, 0.012), w, (0, -0.435, 2.175), lo=0)
         for q in (-1, 1): box(f'bv{q}', (0.05, 0.045, 0.44), c, (q * 0.62, -0.024, 1.95), r=0.004, lo=0); tube(f'bd{q}', [(q * 0.62, -0.03, 1.79), (q * 0.62, -0.22, 1.91), (q * 0.62, -0.42, 2.165)], 0.024, c, 8, 4, 5, 2)
-        box('step', (1.21, 0.58, 0.12), mat('conc', make=lambda n: dict(col=n.mix('#bcb5a8', '#94907f', n.map(n.noise(0.06, 4), 0.4, 0.75)), gloss=0.08, bump=n.bump(n.noise(0.004, 3), 0.0008))), (0, -0.29, 0.06), r=0.012, lo=0)
+        box('step', (1.21, 0.58, 0.12), mat('conc', make=lambda n: dict(col=n.mix('#bcb5a8', '#94907f', n.map(n.noise(0.06, 4), 0.4, 0.75)), gloss=0.08, bump=n.bump(n.noise(0.004, 3), 0.0008))), (0, -0.29, 0.06), r=0.012, lo=0); nobacks()
 for _i, (_c, _d, _s) in enumerate((('#f0efe9', '#8a887e', 1), ('#3d4147', '#17191b', 3), ('#701b26', '#2a0a0e', 0), ('#1f4d34', '#0a2014', 2))): _ndoor(_i, _c, _d, _s)
 @thing('out-chimpot', set='tewkes', tex=96, tris=190, origin=(0, 0, 0), view=(26, 14), cage=0.012)
 def chimpot():
@@ -441,7 +448,7 @@ def porch():
     L = HW / math.cos(math.radians(ang)) + 0.03; n = 9
     for s in (-1, 1):
         def edge(m_): return [(-L / 2 + L * i / (n * m_), -0.075 - (0.028 * abs(math.sin(math.pi * i / m_)) if m_ > 1 else 0)) for i in range(n * m_ + 1)]
-        hi, lo_ = edge(6), edge(2); o = slab(f'bg{s}', hi + [(L / 2, 0.085), (-L / 2, 0.085)], 0.030, w, bevel=0.0); q = slab(f'bg{s}L', lo_ + [(L / 2, 0.085), (-L / 2, 0.085)], 0.030, w); sub(o, q); [place(z_, (s * HW / 2, zf, (PY + PT) / 2 - 0.015), (0, s * ang, 0)) for z_ in (o, q)]
+        hi, lo_ = edge(6), edge(2); o = slab(f'bg{s}', hi + [(L / 2, 0.085), (-L / 2, 0.085)], 0.030, w, bevel=0.0); q = slab(f'bg{s}L', lo_ + [(L / 2, 0.085), (-L / 2, 0.085)], 0.030, w); sub(o, q); place(o, (s * HW / 2, zf, (PY + PT) / 2 - 0.015), (0, s * ang, 0))
     box('ap', (0.20, 0.036, 0.20), w, (0, zf, PT - 0.03), (0, 45, 0), r=0.004, lo=0); place(lathe('fin', [(0.030, 0), (0.030, 0.02), (0.014, 0.035), (0.030, 0.075), (0.026, 0.11), (0.006, 0.165), (0, 0.17)], w, 32, 8), (0, zf, PT + 0.07))
     # the sunburst
     by, y = PY + 0.10, -1.353; box('tie', (1.98, 0.050, 0.070), w, (0, y, by), r=0.005, lo=0); a = [math.pi * i / 10 for i in range(1, 10)]
@@ -520,7 +527,7 @@ def _wsign(id, w, h, z, col, edge, stakes, tilt=0.0, tex=96, holly=False):
     def f():
         """the board for one of the garden's little signs, on its stake (its words are the game's own). (nought: the middle of its words' face, on the ground)"""
         bd = paint('bd', col, 0.35, '#3a2a18', 0.4); eg_ = paint('eg', edge, 0.35, '#3a2a18', 0.4); st = wood('st', '#8a6a42', '#6a4c2c', 'Z', 0.2, wear=0.4); t = math.radians(tilt); o = box('bd', (w + 0.045, 0.018, h + 0.045), eg_, (0, 0.013, 0), r=0.005, lo=0); q = onto(box('in', (w + 0.012, 0.002, h + 0.012), bd, (0, 0.0035, 0), r=0.0008)); sc = screws('sc', [(sx * (w / 2 + 0.011), 0.0036, sz * (h / 2 + 0.011)) for sx in (-1, 1) for sz in (-1, 1)], 0.0035)
-        for a_ in [bpy.data.objects[n_] for n_ in list(bpy.data.objects.keys()) if n_ in ('bd', 'in') or n_.startswith('sc') or n_ == 'bd_lo']: place(a_, (0, 0, z), (-tilt, 0, 0))
+        for a_ in [bpy.data.objects[n_] for n_ in list(bpy.data.objects.keys()) if n_ in ('bd', 'in') or n_.startswith('sc') and not n_.endswith('_lo')]: place(a_, (0, 0, z), (-tilt, 0, 0))
         for i, x in enumerate(stakes): box(f'k{i}', (0.040, 0.030, z + h * 0.30), st, (x, 0.040 + (0.02 if tilt else 0), (z + h * 0.30) / 2), r=0.004, lo=0)
         if holly:
             g = mat('hol', make=lambda n: dict(col=n.mix('#1f5a2a', '#123a1a', n.noise(0.02, 3)), gloss=0.7)); r_ = mat('ber', '#c4141c', 0.85)

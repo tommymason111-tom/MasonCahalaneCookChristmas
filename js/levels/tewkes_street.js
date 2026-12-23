@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import { step } from '../pace.js';
 import * as TX from './tewkes_tex.js';
+import { surf, matFor } from '../surfaces.js';
 import { hipRoof } from './tewkes_bung.js';
 import { stick, lampPost, car, BULBS } from './tewkes_props.js';
 import { part, sph, windy } from '../geo.js';
@@ -19,14 +20,14 @@ const FRONT2 = 21.4;            // the fronts of the bungalows across the road
 
 export async function buildStreet(C, H) {
   const { k, Q, fl, PI, R, polyFloor } = C;
-  const BRICK = C.mats.BRICK, REND = TX.renderTex(), CONC = 0xb4b0a8, KERB = 0xa8a49c;
-  const rendMat = new THREE.MeshLambertMaterial({ map: (() => { const t = REND.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })(), side: THREE.DoubleSide });
+  const BRICK = C.mats.BRICK, REND = surf('render', 1.2, TX.renderTex, '#ecebe5'), CONC = 0xb4b0a8, KERB = 0xa8a49c;
+  const rendMat = matFor('render', 1.2, () => new THREE.MeshLambertMaterial({ map: (() => { const t = REND.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })(), side: THREE.DoubleSide }), { side: THREE.DoubleSide }, '#ecebe5');
 
   await step();
   // ======================================================== THE ROAD, THE PAVEMENTS, THE KERBS
   polyFloor([[[-90, ZPAVE], [90, ZPAVE], [90, ZROAD], [-90, ZROAD]], [[-90, ZROAD2], [90, ZROAD2], [90, ZPAVE2], [-90, ZPAVE2]], [[-49.5, -40], [-47.5, -40], [-47.5, ZPAVE], [-49.5, ZPAVE]], [[-41.5, -40], [-39.5, -40], [-39.5, ZPAVE], [-41.5, ZPAVE]],
-    [[44.5, ZPAVE2], [46.5, ZPAVE2], [46.5, 60], [44.5, 60]], [[52.5, ZPAVE2], [54.5, ZPAVE2], [54.5, 60], [52.5, 60]]], TX.driveTex(), 0.003, 2.2); await step();
-  polyFloor([[[-90, ZROAD], [90, ZROAD], [90, ZROAD2], [-90, ZROAD2]], [[-47.5, -40], [-41.5, -40], [-41.5, ZROAD], [-47.5, ZROAD]], [[46.5, ZROAD2], [52.5, ZROAD2], [52.5, 60], [46.5, 60]]], TX.tarmacTex(), 0.0025, 2.0);
+    [[44.5, ZPAVE2], [46.5, ZPAVE2], [46.5, 60], [44.5, 60]], [[52.5, ZPAVE2], [54.5, ZPAVE2], [54.5, 60], [52.5, 60]]], surf('drive', 2.2, TX.driveTex), 0.003, 2.2); await step();
+  polyFloor([[[-90, ZROAD], [90, ZROAD], [90, ZROAD2], [-90, ZROAD2]], [[-47.5, -40], [-41.5, -40], [-41.5, ZROAD], [-47.5, ZROAD]], [[46.5, ZROAD2], [52.5, ZROAD2], [52.5, 60], [46.5, 60]]], surf('tarmac', 2, TX.tarmacTex, '#3f4043'), 0.0025, 2.0);
   // kerbs (dropped at the drives), the gullies, a give-way at each junction
   const drops = [[0.2, 5.4], [-14.0, -11.0], [12.0, 15.0], [-30.0, -27.2], [28.0, 30.8]];
   await step();
@@ -73,8 +74,8 @@ export async function buildStreet(C, H) {
     if (!has(DM)) { k.box(1.3, 0.08, 0.8, dx, 2.3, F(0.4), 0x5a3a2a); k.box(1.1, 0.12, 0.5, dx, 0.06, F(0.3), 0xb8b0a4); }
     await step(); if (lights) C.icicles(x0 - 0.3, x1 + 0.3, F(0.42), lights[1] ? lights[1][0] : 0xf4f8ff, Math.round(Wd * 4), 2.38);
     const fz0 = Math.min(zf, F(dir > 0 ? ZPAVE - zf : -(FRONT2 - ZPAVE2))), fz1 = Math.max(zf, F(dir > 0 ? ZPAVE - zf : -(FRONT2 - ZPAVE2)));
-    polyFloor([[[x0 - 0.9, fz0], [x1 + 0.9, fz0], [x1 + 0.9, fz1], [x0 - 0.9, fz1]]], TX.blockPaveTex(), 0.0044, 1.6);
-    await step(); const lx0 = drive === 'left' ? cx : x0 - 0.6, lx1 = drive === 'left' ? x1 + 0.6 : cx; polyFloor([[[lx0, fz0 + 0.3], [lx1, fz0 + 0.3], [lx1, fz1 - 0.3], [lx0, fz1 - 0.3]]], TX.grassTex(), 0.011, 1.6);      // (well clear of the paving under it: no flicker from across the road)
+    polyFloor([[[x0 - 0.9, fz0], [x1 + 0.9, fz0], [x1 + 0.9, fz1], [x0 - 0.9, fz1]]], surf('pave', 1.6, TX.blockPaveTex), 0.0044, 1.6);
+    await step(); const lx0 = drive === 'left' ? cx : x0 - 0.6, lx1 = drive === 'left' ? x1 + 0.6 : cx; polyFloor([[[lx0, fz0 + 0.3], [lx1, fz0 + 0.3], [lx1, fz1 - 0.3], [lx0, fz1 - 0.3]]], surf('grass', 1.6, TX.grassTex), 0.011, 1.6);      // (well clear of the paving under it: no flicker from across the road)
     for (let i = 0; i < 4; i++) { const bx = lx0 + 0.6 + i * (lx1 - lx0 - 1.2) / 3, bz = (fz0 + fz1) / 2 + (i % 2 - 0.5) * 1.2, r = 0.35 + (i % 3) * 0.12; { const col = [0x2a5a24, 0x3a6a2a, 0x8a1a1a, 0xd8609a][(i + v) % 4], kind = ['out-far-box', 'out-far-green', 'out-far-red', 'out-far-pink'][(i + v) % 4]; if (stand(k, kind, bx, 0.01, bz, i * 1.7 + v, { out: true, k: r * 2.15, sway: { by: 0.025, leaves: 0.006 } })) {} else if (LEAFY_HI) leafBush(k, bx, r * 0.9, bz, r * 1.05, { base: 0, h: r * 1.9, cols: [col, new THREE.Color(col).multiplyScalar(1.15).getHex(), new THREE.Color(col).multiplyScalar(0.85).getHex()] }); else windy({ sway: 0.025, flutter: 0.006, base: 0, h: r * 1.9 }, () => k.parts.push(part(new THREE.IcosahedronGeometry(r, 1), col, [bx, r * 0.9, bz]))); } k.blockers.push({ x0: bx - r, x1: bx + r, z0: bz - r, z1: bz + r, y1: r * 2 }); }
     await step(); if (carCol != null) car(k, drive === 'left' ? x0 + 1.6 : x1 - 1.6, (fz0 + fz1) / 2 + dir * 0.3, dir > 0 ? PI : 0, carCol, { kind: 'hatch', frost: false });
     return main; };
@@ -87,7 +88,7 @@ export async function buildStreet(C, H) {
   await step();
   await neighbour(25.2, 34.4, 0.0, 1, { v: 4, chimney: true, gable: 'right', lights: L1, car: 0x1e3a6a }); await step();
   // the fences between the front gardens (brown, close-boarded, low at the front)
-  for (const x of [-9.0, -24.6, 9.2, 24.6]) { k.texBox(0.05, 1.2, 6.0, x, 0.6, 3.0, TX.closeBoardTex(), { tile: 0.8, block: true }); }
+  for (const x of [-9.0, -24.6, 9.2, 24.6]) { k.texBox(0.05, 1.2, 6.0, x, 0.6, 3.0, surf('board', 1.83, TX.closeBoardTex), { tile: 0.8, block: true }); }
   // across the road (their fronts face us)
   const ACROSS = [[-37.5, -28.5, 'left', 0, false], [-21.5, -12.5, 'right', 1, true], [-6.5, 2.5, 'left', 2, false], [9.0, 18.0, 'right', 3, true], [24.5, 33.5, 'left', 4, false]];
   await step();
@@ -101,8 +102,8 @@ export async function buildStreet(C, H) {
     for (let x = -60; x <= 60; x += 15.5) add(x, -30.5, -1, 9.0, 9.4);                          // the next road's backs, over the back fence
     for (let x = -60; x <= 60; x += 15.5) if (Math.abs(x) > 6) add(x + 4, FRONT2 + 22, 1, 9.0, 9.4);
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3();
-    const bm = new THREE.MeshLambertMaterial({ map: (() => { const t = TX.renderTex(); return t; })(), color: 0xb86a4a }); const bg = new THREE.BoxGeometry(1, 1, 1); bg.translate(0, 0.5, 0);
-    const bi = new THREE.InstancedMesh(bg, new THREE.MeshLambertMaterial({ color: 0x9a5a42 }), bodies.length); bodies.forEach(([x, , z, w, h, d], i) => bi.setMatrixAt(i, m4.compose(v.set(x, 0, z), q, s.set(w, h, d)))); bm;
+    const bg = new THREE.BoxGeometry(1, 1, 1); bg.translate(0, 0.5, 0);
+    const bi = new THREE.InstancedMesh(bg, new THREE.MeshLambertMaterial({ color: 0x9a5a42 }), bodies.length); bodies.forEach(([x, , z, w, h, d], i) => bi.setMatrixAt(i, m4.compose(v.set(x, 0, z), q, s.set(w, h, d))));
     const rg = new THREE.CylinderGeometry(0.5, 0.5, 1, 4, 1); rg.rotateY(PI / 4); rg.scale(1, 1, 1); const pos = rg.attributes.position; for (let i = 0; i < pos.count; i++) { if (pos.getY(i) > 0) { pos.setX(i, pos.getX(i) * 0.35); pos.setZ(i, pos.getZ(i) * 0.02); } } rg.translate(0, 0.5, 0); rg.computeVertexNormals(); await step();
     const ri = new THREE.InstancedMesh(rg, new THREE.MeshLambertMaterial({ color: 0x6a4434 }), roofs.length); roofs.forEach(([x, y, z, w, h, d], i) => ri.setMatrixAt(i, m4.compose(v.set(x, y, z), q, s.set(w * 1.41, h, d * 1.41))));
     const wg = new THREE.PlaneGeometry(1.4, 1.1); const wi = new THREE.InstancedMesh(wg, C.mats.winMats[1], wins.length); wins.forEach(([x, y, z, dir], i) => wi.setMatrixAt(i, m4.compose(v.set(x, y, z), q.setFromEuler(new THREE.Euler(0, dir > 0 ? 0 : PI, 0)), s.set(1, 1, 1))));
