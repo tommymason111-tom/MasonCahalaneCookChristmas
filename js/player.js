@@ -529,7 +529,7 @@ export class Player {
     this.rig.updateMatrixWorld(true);
     this.camera.getWorldPosition(_v);
     if (this.zoomLean > 0.001) { const f = new THREE.Vector3(0, 0, -1).applyQuaternion(this.camera.getWorldQuaternion(new THREE.Quaternion())); _v.addScaledVector(f, -this.zoomLean); }   // (ignore the darts lean-in)
-    const m = 0.2, B = this.room ? this.room.bounds : { x0: -ROOM.w / 2, x1: ROOM.w / 2, z0: -ROOM.d / 2, z1: ROOM.d / 2 };
+    const m = 0.2, B = this.room ? this.room.outer || this.room.bounds : { x0: -ROOM.w / 2, x1: ROOM.w / 2, z0: -ROOM.d / 2, z1: ROOM.d / 2 };
     let cx = THREE.MathUtils.clamp(_v.x, B.x0 + m, B.x1 - m), cz = THREE.MathUtils.clamp(_v.z, B.z0 + m, B.z1 - m);
     const r = 0.22, sx = cx, sz = cz;
     // (a ghost (Imposter, once you're dead) floats straight through walls and furniture, anywhere in the map)
@@ -545,6 +545,7 @@ export class Player {
     let far = false;
     if (this.room) { push(nearBlockers(this.room, sx, sz));      // (only the furniture near you: perf.js; the whole lot if you were ever pushed further than that covers)
       if (far) { cx = sx; cz = sz; push(this.room.blockers || []); } }
+    if (this.room && this.room.park) { const P = this.parkAt || (this.parkAt = { x: 0, z: 0 }); P.x = cx; P.z = cz; if (this.room.park.push(P, r)) { cx = P.x; cz = P.z; } }      // (out in the park: the homes, the wall, the water: levels/park.js)
     this.rig.position.x += cx - _v.x; this.rig.position.z += cz - _v.z;
     // raised floors (the Oysterfleet's top-left seating area): step up and down smoothly
     const fy = this.room?.floorAt ? this.room.floorAt(cx, cz) : 0, f0 = this.floorY || 0, f1 = Math.abs(fy - f0) < 0.005 ? fy : f0 + (fy - f0) * 0.25;

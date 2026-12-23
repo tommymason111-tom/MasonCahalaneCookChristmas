@@ -75,10 +75,11 @@ export function startDev(XM) {
     for (const [k, z] of Object.entries(Z)) if (z && Number.isFinite(z.x0)) out.push([k, PLACE_NAMES[k] || ('📍 ' + k), z.spot ? z.spot.x : (z.x0 + z.x1) / 2, z.spot ? z.spot.z : (z.z0 + z.z1) / 2]);      // (a zone's spot, if the house gives one: Tewkes does)
     if (room.start) out.unshift(['start', '🎬 Where you start', room.start.x, room.start.z]);
     if (room.gardenStart) out.push(['gstart', '🚀 Fling start', room.gardenStart.x, room.gardenStart.z]);
-    if (room.placeId === 'sandybay') out.push(['garage', '🚗 Sheds & Nan\'s car', Z.sheds ? (Z.sheds.x0 + Z.drive.x1) / 2 : -9.2, Z.sheds ? Z.sheds.z1 + 0.6 : -5.4], ['pebble', '🛣️ Pebble Road', 6, -23.3], ['sea', '🌊 The sea wall', 50.6, 0]);
+    if (room.placeId === 'sandybay') out.push(['garage', '🚗 Sheds & Nan\'s car', Z.sheds ? (Z.sheds.x0 + Z.drive.x1) / 2 : -9.2, Z.sheds ? Z.sheds.z1 + 0.6 : -5.4]);
+    for (const p of room.places || []) out.push(p);      // (out in the park)
     return out;
   };
-  const jump = (x, z) => { player.rig.position.x = x; player.rig.position.z = z; player.resetHandHistory && player.resetHandHistory(); };
+  const jump = async (x, z) => { if (room.park) await room.park.near(x, z, 60); player.rig.position.x = x; player.rig.position.z = z; player.resetHandHistory && player.resetHandHistory(); };
 
   const H = { places() {
       return `<div class="dv-note">jump straight there</div><div class="dv-grid">${places().map(([k, n]) => `<button class="dv-act" data-place="${k}">${n}</button>`).join('')}</div>`; },

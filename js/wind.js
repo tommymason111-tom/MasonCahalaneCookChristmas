@@ -75,7 +75,8 @@ export function windDepth(mode = 'attr', opts = {}) {
 }
 // a mesh made windy: its material (cloned, so others sharing it stay still) and its shadow
 export function windMesh(mesh, mode = 'attr', opts = {}) {
-  mesh.material = makeWindy(mesh.material.clone(), mode, opts);
+  const was = mesh.material, m = was.clone(); if (was.userData.surf) { m.onBeforeCompile = was.onBeforeCompile; m.customProgramCacheKey = was.customProgramCacheKey; }      // (a surface's own light: surfaces.js)
+  mesh.material = makeWindy(m, mode, opts);
   mesh.customDepthMaterial = windDepth(mode, opts);
   mesh.userData.windy = true;
   return mesh;

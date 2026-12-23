@@ -80,7 +80,10 @@
  "tewkes": [
   "xd-pegs",
   "xd-chain-6",
-  "xd-chain-4",
-  "xd-break-tw"
+  "xd-chain-4"
+ ],
+ "skip": [
+  "xd-break-tw",
+  "sb-emergency"
  ]
 }

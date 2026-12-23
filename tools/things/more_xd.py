@@ -600,8 +600,6 @@ def breakbox(w, h, d, ox, z0, z1, n, seed, pane=False):
     X = w / 2 + 0.013; st = mat('chain', '#b9bec4', 0.75, True); y = -d * 0.55; tube('hh', [(X, y, h * 0.24), (X, y, h * 0.62)], 0.0052, red, 16, 6, 3, 1); box('hd', (0.018, 0.052, 0.018), st, (X, y, h * 0.635), r=0.003, seg=3, lo=1); onto(*[box(f'cl{q}', (0.016, 0.004, 0.006), st, (X, y - 0.005, h * q)) for q in (0.32, 0.52)]); box('clip', (0.010, 0.012, 0.016), st, (w / 2 + 0.004, y, h * 0.42), r=0.002, seg=2, lo=1)
 @thing('xd-break-sb', set='sandybay', tex=192, tris=950, view=(18, 14), cage=0.0025, ao=0.6, origin=(0, 0, 0), **O)
 def break_sb(): breakbox(0.50, 0.40, 0.10, 0.212, 0.030, 0.272, 30, 4)
-@thing('xd-break-tw', set='tewkes', tex=192, tris=760, view=(18, 14), cage=0.0025, ao=0.6, origin=(0, 0, 0), **O)
-def break_tw(): breakbox(0.33, 0.36, 0.066, 0.128, 0.040, 0.320, 20, 9, True)
 
 
 # ------------------------------------------------------------------ the birds (the middle of the body at 0, their feet just under it), each with its wings folded; and one spread wing (the game puts one on each side when they fly)

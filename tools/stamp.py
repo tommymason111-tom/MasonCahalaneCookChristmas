@@ -23,6 +23,11 @@ T = os.path.join(ROOT, 'assets/things')
 if os.path.isdir(T):
     open(os.path.join(ROOT, 'js/thingpacks.js'), 'w').write('// (written by tools/stamp.py: the fingerprint of each file in assets/things/)\nexport default ' + json.dumps({f: fp('assets/things/' + f) for f in sorted(os.listdir(T))}) + ';\n')
 
+# (the same for the floors and walls: js/surfaces.js)
+U = os.path.join(ROOT, 'assets/surfaces')
+if os.path.isdir(U):
+    open(os.path.join(ROOT, 'js/surfpacks.js'), 'w').write('// (written by tools/stamp.py: the fingerprint of each file in assets/surfaces/)\nexport default ' + json.dumps({f: fp('assets/surfaces/' + f) for f in sorted(os.listdir(U))}) + ';\n')
+
 mods = sorted(os.path.relpath(os.path.join(d, f), ROOT).replace(os.sep, '/')
               for d, _, fs in os.walk(os.path.join(ROOT, 'js')) for f in fs if f.endswith('.js'))
 imports = {

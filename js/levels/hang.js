@@ -14,7 +14,7 @@ export function along(k, id, a, b, { sag = 0.05, len = 0, r = 1, at = null } = {
   let real = 0; for (let i = 0; i < 24; i++) { const p = P(i / 24), q = P((i + 1) / 24); real += Math.hypot((q.x - p.x) * S, q.y - p.y, (q.z - p.z) * S); }
   const n = Math.max(1, Math.round(real / L));
   for (let i = 0; i < n; i++) { const p = P(i / n), q = P((i + 1) / n), dx = (q.x - p.x) * S, dy = q.y - p.y, dz = (q.z - p.z) * S, d = Math.hypot(dx, dy, dz);
-    stand(k, ids[i % ids.length], (p.x + q.x) / 2, (p.y + q.y) / 2, (p.z + q.z) / 2, Math.atan2(-dz, dx), { stretch: d / L, r, turn: [0, 0, Math.asin(Math.max(-1, Math.min(1, dy / d)))] }); }
+    stand(k, ids[i % ids.length], (p.x + q.x) / 2, (p.y + q.y) / 2, (p.z + q.z) / 2, Math.atan2(-dz, dx), { hung: true, stretch: d / L, r, turn: [0, 0, Math.asin(Math.max(-1, Math.min(1, dy / d)))] }); }
   return true;
 }
 
