@@ -173,6 +173,15 @@ def split():
         if w.sum() < 12: continue
         a, b = (gv[w, 2], gv[w, 1]) if k < 3 else (gv[w, 0], gv[w, 1]); M_ = np.stack([a ** i * b ** j for i in range(4 if k < 3 else 3) for j in range(3 - (i > 1))], 1); f_ = M_ @ np.linalg.lstsq(M_, n[w], rcond=None)[0]; gv[w, 3:6] = f_ / np.linalg.norm(f_, axis=1, keepdims=True)
     B_, G_ = D['v'][D['i'].reshape(-1, 3)], gv[D['gi'].reshape(-1, 3)]; doors = []; uv = B_.reshape(-1, 8)[:, 6:8]; px = pic[np.clip((uv[:, 1] * m['tex']).astype(int), 0, m['tex'] - 1), np.clip((uv[:, 0] * m['tex']).astype(int), 0, m['tex'] - 1)]; W = uv[np.argmax(px.min(1) - 8 * (px.max(1) - px.min(1)))]      # (W: somewhere on its picture that's plain white)
+    # (what was left across its windows, a couple of centimetres behind the glass, where they were cut: away, so you see right in)
+    C = B_[:, :, :3].mean(1); f_ = np.cross(B_[:, 1, :3] - B_[:, 0, :3], B_[:, 2, :3] - B_[:, 0, :3]); f_ /= np.maximum(1e-12, np.linalg.norm(f_, axis=1, keepdims=True)); kill = np.zeros(len(B_), bool)
+    for g in G_[:, :, :3]:
+        k = np.cross(g[1] - g[0], g[2] - g[0]); l = np.linalg.norm(k)
+        if l < 1e-9: continue
+        k /= l; h = (C - g[0]) @ k; P = C - h[:, None] * k; ok = (np.abs(h) > .008) & (np.abs(h) < .030) & (np.abs(f_ @ k) > .8)
+        for i in range(3): ok &= (np.cross(g[(i + 1) % 3] - g[i], P - g[i]) @ k) > -1e-7
+        kill |= ok
+    print('left across its windows:', int(kill.sum())); B_ = B_[~kill]
     for sg in (-1, 1):
         B_, D_, cutS = cut(B_, sg); G_, H_, _ = cut(G_, sg); J = []
         # .. the edge of the door, and of the hole it leaves: a strip going in from the skin, all along the cut
