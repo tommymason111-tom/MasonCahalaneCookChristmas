@@ -31,9 +31,9 @@ export function buildMore2(D, run) {
   const hand = (fn) => (b, s) => fn(b, s);
 
   run('M41', 'a candle flickering (tap to blow it out)', () => { const s = spot(D, [A.table, ...side], 0.12, 0.12, 0.3, { lo: 0.4, hi: 1.3 }); if (!s) return 'no room';
-    const b = D.builder(); b.cyl(0.055, 0.06, 0.012, 0, 0.006, 0, 0xd4af37, 18); b.cyl(0.035, 0.035, 0.13, 0, 0.077, 0, 0xb01020, 16); b.cyl(0.034, 0.035, 0.006, 0, 0.142, 0, 0xc82030, 16); b.geo(new THREE.CylinderGeometry(0.0015, 0.0015, 0.012, 4), 0x1a1a1a, [0, 0.15, 0]);
+    const b = D.builder(); if (!b.thing('xd-candle')) { b.cyl(0.055, 0.06, 0.012, 0, 0.006, 0, 0xd4af37, 18); b.cyl(0.035, 0.035, 0.13, 0, 0.077, 0, 0xb01020, 16); b.cyl(0.034, 0.035, 0.006, 0, 0.142, 0, 0xc82030, 16); b.geo(new THREE.CylinderGeometry(0.0015, 0.0015, 0.012, 4), 0x1a1a1a, [0, 0.15, 0]);
     for (let i = 0; i < 10; i++) { const a = i / 10 * TAU; b.geo(new THREE.SphereGeometry(0.014, 6, 4), 0x1e5a2a, [Math.cos(a) * 0.045, 0.02, Math.sin(a) * 0.045], [0, -a, 0], [1.5, 0.45, 0.7]); if (i % 3 === 0) b.sph(0.006, Math.cos(a + 0.3) * 0.045, 0.026, Math.sin(a + 0.3) * 0.045, 0xd01818); }
-    for (let i = 0; i < 3; i++) b.geo(new THREE.SphereGeometry(0.006, 6, 4), 0xc82030, [0.033, 0.13 - i * 0.02, 0.005 * i], [0, 0, 0], [0.6, 1.6, 0.6]);      // drips of wax
+    for (let i = 0; i < 3; i++) b.geo(new THREE.SphereGeometry(0.006, 6, 4), 0xc82030, [0.033, 0.13 - i * 0.02, 0.005 * i], [0, 0, 0], [0.6, 1.6, 0.6]); }      // drips of wax
     const g = obj(D, b, s.x, s.y, s.z, s.ry), f = flame(); f.position.set(0, 0.17, 0); g.add(f); const halo = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.22), glowMat(0xffb060, 0.5)); halo.position.set(0, 0.17, 0); g.add(halo);
     let lit = true, off = 0; const top = new THREE.Vector3(s.x, s.y + 0.16, s.z);
     D.tick((dt) => { halo.quaternion.copy(D.game.camera.quaternion); if (lit) { const k = 1 + Math.sin(D.t * 13) * 0.08 + Math.sin(D.t * 29) * 0.05 + (Math.random() - 0.5) * 0.06; f.scale.set(0.014 * k, 0.032 * k * (1 + Math.sin(D.t * 7) * 0.06), 1); f.position.x = Math.sin(D.t * 5) * 0.0015; halo.material.opacity = 0.45 * k; }
@@ -119,7 +119,8 @@ export function buildMore2(D, run) {
     if (!list.length) return 'no branches to hang them on';
     const parts = [new THREE.SphereGeometry(0.03, 14, 10).translate(0, -0.06, 0), new THREE.CylinderGeometry(0.007, 0.007, 0.01, 6).translate(0, -0.028, 0), new THREE.CylinderGeometry(0.0007, 0.0007, 0.025, 3).translate(0, -0.0115, 0)].map(g => g.toNonIndexed());
     const geo = new THREE.BufferGeometry(); for (const k of ['position', 'normal']) { let n = 0; for (const g of parts) n += g.attributes[k].array.length; const A2 = new Float32Array(n); let o = 0; for (const g of parts) { A2.set(g.attributes[k].array, o); o += g.attributes[k].array.length; } geo.setAttribute(k, new THREE.BufferAttribute(A2, 3)); }
-    const im = new THREE.InstancedMesh(geo, new THREE.MeshPhongMaterial({ shininess: 120, specular: 0xffffff }), list.length); im.userData.details = true; im.frustumCulled = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); D.scene.add(im);
+    const real = things.parts('xd-bauble');      // (a pale bauble on its thread: each one's coloured as before)
+    const im = new THREE.InstancedMesh(real ? real[0][0] : geo, real ? real[0][1] : new THREE.MeshPhongMaterial({ shininess: 120, specular: 0xffffff }), list.length); im.userData.details = true; im.frustumCulled = false; im.instanceMatrix.setUsage(THREE.DynamicDrawUsage); D.scene.add(im);
     list.forEach((b, k) => im.setColorAt(k, new THREE.Color(b.col)));
     const o = new THREE.Object3D();
     D.tick((dt) => { const ps = [D.player.head, ...(D.game.cast || []).map(c => c.rag.root)]; const td = D.game.teddy; if (td) ps.push({ x: td.x, z: td.z });
@@ -134,7 +135,7 @@ export function buildMore2(D, run) {
     const remains = (joke) => { const p = D.player.head, f = D.player.fwd; if (!D.room.indoors(p.x, p.z)) return;      // (no litter left outside)
       const sp = D.map.place(p.x + f.x * 0.6, p.z + f.z * 0.6, 0.3, 0.16, 0.05, { rad: 0.9, ry: Math.random() * TAU }); if (!sp) return;
       const b = D.builder(), col = pick([0xc8102e, 0x1e5a2a, 0xd4af37, 0x1e3a8a]); if (!b.thing('cracker-pulled')) for (const s of [-1, 1]) { b.cyl(0.02, 0.02, 0.08, s * 0.1, 0.02, 0, col, 12, [0, 0, Math.PI / 2]); b.cyl(0.016, 0.022, 0.03, s * 0.045, 0.02, 0, col, 12, [0, 0, Math.PI / 2]); }
-      b.geo(new THREE.CylinderGeometry(0.06, 0.06, 0.004, 12), pick([0xf0d020, 0x2ab04a, 0xe8302a]), [0, 0.003, 0.05], [0, 0, 0], [1, 1, 0.6]);
+      { const h = Math.floor(Math.random() * 3); if (!b.thing('xd-hat-' + ['yellow', 'green', 'red'][h], [0, 0.0005, 0.035], [0, 0.2, 0], 0.72)) b.geo(new THREE.CylinderGeometry(0.06, 0.06, 0.004, 12), [0xf0d020, 0x2ab04a, 0xe8302a][h], [0, 0.003, 0.05], [0, 0, 0], [1, 1, 0.6]); }
       const uv = textCard(D, joke, { w: 256, h: 96, bg: '#fffef6', fg: '#202020', font: '20px Georgia' }); b.flat(uv, 0.1, 0.038, 0.02, 0.0015, -0.05, 0.2);
       put(D, b, sp.x, sp.y, sp.z, sp.ry); D.statics.build(); };
     return true; });
@@ -162,9 +163,9 @@ export function buildMore2(D, run) {
     put(D, b, s.x, s.y, s.z, s.ry);
     const pip = print(D, 384, 64, (g) => { g.fillStyle = '#fff'; g.fillRect(0, 0, 384, 64); g.fillStyle = '#111'; const L = [[[32, 32]], [[16, 16], [48, 48]], [[16, 16], [32, 32], [48, 48]], [[16, 16], [48, 16], [16, 48], [48, 48]], [[16, 16], [48, 16], [32, 32], [16, 48], [48, 48]], [[16, 16], [48, 16], [16, 32], [48, 32], [16, 48], [48, 48]]];
       L.forEach((p, i) => { g.strokeStyle = '#ccc'; g.strokeRect(i * 64 + 1, 1, 62, 62); for (const [x, y] of p) { g.beginPath(); g.arc(i * 64 + x, y, 6, 0, TAU); g.fill(); } }); });
-    const dg = new THREE.BoxGeometry(0.022, 0.022, 0.022), uv = dg.attributes.uv, faces = [0, 5, 1, 4, 2, 3];
+    const rd = things.parts('xd-die'), dg = new THREE.BoxGeometry(0.022, 0.022, 0.022), uv = dg.attributes.uv, faces = [0, 5, 1, 4, 2, 3];
     for (let f = 0; f < 6; f++) for (let k = 0; k < 4; k++) { const i = f * 4 + k, u = uv.getX(i), v = uv.getY(i); uv.setXY(i, pip[0] + (pip[2] - pip[0]) * (faces[f] + u) / 6, pip[1] + (pip[3] - pip[1]) * v); }
-    const die = new THREE.Mesh(dg, D.atlas.mat); die.position.set(s.x + 0.12, s.y + 0.0143, s.z + 0.12); die.userData.details = true; D.scene.add(die);
+    const die = rd ? new THREE.Mesh(...rd[0]) : new THREE.Mesh(dg, D.atlas.mat); die.position.set(s.x + 0.12, s.y + 0.0143, s.z + 0.12); die.userData.details = true; D.scene.add(die);
     let t = 0, v = new THREE.Vector3(); const rest = die.position.clone();
     D.tick((dt) => { if (t <= 0) return; t -= dt; v.y -= 9.8 * dt; die.position.addScaledVector(v, dt); if (die.position.y < rest.y) { die.position.y = rest.y; v.y *= -0.35; v.x *= 0.6; v.z *= 0.6; D.snd('dice', die.position, 0.3); } die.rotation.x += v.length() * dt * 30; die.rotation.z += v.length() * dt * 22;
       die.position.x = clamp(die.position.x, s.x - 0.17, s.x + 0.17); die.position.z = clamp(die.position.z, s.z - 0.17, s.z + 0.17);
@@ -215,7 +216,7 @@ export function buildMore2(D, run) {
   run('M62', 'the doorbell: a neighbour with a card', () => { const fd = A.fd; if (!fd) return 'no front door'; const P = new THREE.Vector3(fd.x + fd.inX * 1.5, fd.y + 2, fd.z + fd.inZ * 1.5); let next = 200 + Math.random() * 200;
     D.tick((dt) => { if ((next -= dt) < 0) { next = 300 + Math.random() * 300; D.snd('doorbell', P, 0.8); const who2 = pick(['Val from number 9', 'Maureen', 'Pat and Ron', 'Big Sue', 'the Johnsons']); later(() => { toast(D, '🔔 Ding dong! Just ' + who2 + ' dropping a card round. Merry Christmas!', 4); if (D.post) D.post(); const n = who(D, 'joan'); if (n) n.say(pick(['That\'ll be for me.', 'Ooh, who\'s that? Tell them to come in!', 'Everyone on the park knows I\'m in today.']), 3); }, 1500); } }); return true; });
   run('M63', 'the Christmas pudding (tap: light the brandy)', () => { const s = spot(D, [A.table, A.kc, A.island], 0.2, 0.2, 0.2, { anywhere: false, lo: 0.7, hi: 1.1 }); if (!s) return 'no room';
-    const b = D.builder(); b.cyl(0.1, 0.09, 0.012, 0, 0.006, 0, 0xf6f4ee, 40); if (!b.thing('pudding', [0, 0.012, 0], [0, 0, 0], 1.15)) { b.geo(new THREE.SphereGeometry(0.07, 16, 10, 0, TAU, 0, Math.PI / 2), 0x4a2210, [0, 0.012, 0], [0, 0, 0], [1, 1.05, 1]); const R = rng(6); for (let i = 0; i < 20; i++) { const a = R() * TAU, e = R() * 1.3; b.sph(0.005, Math.cos(a) * Math.cos(e) * 0.07, 0.012 + Math.sin(e) * 0.07, Math.sin(a) * Math.cos(e) * 0.07, 0x2a1008); }
+    const b = D.builder(); if (!b.thing('xd-xmas-plate')) b.cyl(0.1, 0.09, 0.012, 0, 0.006, 0, 0xf6f4ee, 40); if (!b.thing('pudding', [0, 0.012, 0], [0, 0, 0], 1.15)) { b.geo(new THREE.SphereGeometry(0.07, 16, 10, 0, TAU, 0, Math.PI / 2), 0x4a2210, [0, 0.012, 0], [0, 0, 0], [1, 1.05, 1]); const R = rng(6); for (let i = 0; i < 20; i++) { const a = R() * TAU, e = R() * 1.3; b.sph(0.005, Math.cos(a) * Math.cos(e) * 0.07, 0.012 + Math.sin(e) * 0.07, Math.sin(a) * Math.cos(e) * 0.07, 0x2a1008); }
     const cust = new THREE.SphereGeometry(0.072, 16, 6, 0, TAU, 0, 0.6); b.geo(cust, 0xfaf3dc, [0, 0.012, 0], [0, 0, 0], [1, 1.05, 1]); for (const k of [-1, 1]) b.geo(new THREE.SphereGeometry(0.02, 6, 4), 0x2a6a2a, [k * 0.015, 0.088, 0], [0, 0, k * 0.5], [1.4, 0.3, 0.6]); for (let i = 0; i < 3; i++) b.sph(0.006, -0.006 + i * 0.006, 0.09, 0.008, 0xd01818); }
     const g = obj(D, b, s.x, s.y, s.z, s.ry); const fl = []; for (let i = 0; i < 6; i++) { const f = flame(2.2); f.material = f.material.clone(); f.material.color.setHex(0x6080ff); const a = i / 6 * TAU; f.position.set(Math.cos(a) * 0.04, 0.07, Math.sin(a) * 0.04); f.visible = false; g.add(f); fl.push(f); }
     let t = 0; const P = new THREE.Vector3(s.x, s.y + 0.07, s.z);
@@ -258,9 +259,9 @@ export function buildMore2(D, run) {
     D.lastPos = [AL[0].x, AL[0].y, AL[0].z]; return n ? true : 'no lamps'; });
   run('M68', 'a Santa hat on the lamp', () => {
     const tl = AL.find(l => l.kind === 'table') || AL[0];
-    if (!lampTop && tl) { const b = D.builder(), y = 0; b.geo(new THREE.ConeGeometry(0.08, 0.17, 16), 0xc8102e, [0.02, y + 0.07, 0], [0, 0, -0.45]); b.geo(new THREE.TorusGeometry(0.075, 0.016, 8, 18), 0xffffff, [0, y, 0], [Math.PI / 2, 0, 0]); b.sph(0.022, 0.1, y + 0.12, 0, 0xffffff); put(D, b, tl.x, tl.y, tl.z, Math.random() * TAU); return true; }
+    if (!lampTop && tl) { const b = D.builder(), y = 0; if (b.thing('xd-santa-hat', [0, -0.012, 0])) { put(D, b, tl.x, tl.y, tl.z, Math.random() * TAU); return true; } b.geo(new THREE.ConeGeometry(0.08, 0.17, 16), 0xc8102e, [0.02, y + 0.07, 0], [0, 0, -0.45]); b.geo(new THREE.TorusGeometry(0.075, 0.016, 8, 18), 0xffffff, [0, y, 0], [Math.PI / 2, 0, 0]); b.sph(0.022, 0.1, y + 0.12, 0, 0xffffff); put(D, b, tl.x, tl.y, tl.z, Math.random() * TAU); return true; }
     if (!lampTop) return 'no lamp for it'; const g = lampTop.g, b = D.builder();
-    b.geo(new THREE.ConeGeometry(0.08, 0.17, 16), 0xc8102e, [0.02, lampTop.y + 0.07, 0], [0, 0, -0.45]); b.geo(new THREE.TorusGeometry(0.075, 0.016, 8, 18), 0xffffff, [0, lampTop.y + 0.0, 0], [Math.PI / 2, 0, 0]); b.sph(0.022, 0.1, lampTop.y + 0.12, 0, 0xffffff);
+    if (!b.thing('xd-santa-hat', [0, lampTop.y - 0.012, 0])) { b.geo(new THREE.ConeGeometry(0.08, 0.17, 16), 0xc8102e, [0.02, lampTop.y + 0.07, 0], [0, 0, -0.45]); b.geo(new THREE.TorusGeometry(0.075, 0.016, 8, 18), 0xffffff, [0, lampTop.y + 0.0, 0], [Math.PI / 2, 0, 0]); b.sph(0.022, 0.1, lampTop.y + 0.12, 0, 0xffffff); }
     g.add(b.mesh(D.atlas)); return true; });
   P2('M69', 'Christmas socks and a jumper drying on the airer', [A.util, A.spare, A.bed], 0.7, 0.5, 1.0, { floor: true }, (b) => {
     for (const s of [-1, 1]) { b.box(0.012, 0.9, 0.012, s * 0.32, 0.45, 0.2, 0xe8e8e8, [0.25, 0, 0]); b.box(0.012, 0.9, 0.012, s * 0.32, 0.45, -0.2, 0xe8e8e8, [-0.25, 0, 0]); }

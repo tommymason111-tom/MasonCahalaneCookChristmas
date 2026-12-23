@@ -42,16 +42,17 @@ const LIT = `
 const SMOOTH = 'vec3 thS = normalize( mix( nonPerturbedNormal, normal, thN.z > 0.5 ? 1.0 : 0.08 ) );';
 // (the cars: lit from under by the grey of the road and their own insides, not the green of the lawn)
 const GREY = THREE.ShaderChunk.lights_pars_begin.replace('vec3 irradiance = mix( hemiLight.groundColor,', 'vec3 irradiance = mix( vec3( dot( hemiLight.groundColor, vec3( 0.3, 0.5, 0.2 ) ) ),');
-function solid(map, nrm, car = false) {
+function solid(map, nrm, car = false, dyed = false) {
   const m = new THREE.MeshLambertMaterial({ map, normalMap: nrm, side: THREE.DoubleSide }); m.name = 'things';
   m.onBeforeCompile = (sh) => { if (car) sh.fragmentShader = sh.fragmentShader.replace('#include <lights_pars_begin>', GREY).replace('#include <map_fragment>', '#include <map_fragment>\n  if ( ! gl_FrontFacing ) diffuseColor.rgb = vec3( 0.012 );');      // (the inner side of its bodywork: black, not paint)
+    if (dyed) sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', 'diffuseColor.rgb *= mix( vColor, vec3( 1.0 ), step( 0.5, texture2D( normalMap, vNormalMapUv ).z ) );');      // (one car in many colours: its paint takes the colour, not its glass, lamps, plates and wheels)
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + (car ? SKY : ROOM))
     .replace('#include <normal_fragment_maps>', 'vec3 thN = texture2D( normalMap, vNormalMapUv ).xyz, mapN = vec3( thN.xy * 2.0 - 1.0, 0.0 ); mapN.z = sqrt( max( 0.0, 1.0 - dot( mapN.xy, mapN.xy ) ) ); normal = normalize( tbn * mapN );')
     .replace('#include <envmap_fragment>', (car ? SMOOTH : '') + (car ? LIT.replaceAll('normal,', 'thS,') : LIT) + `
   float thM = step( 0.5, thN.z ), thG = saturate( ( thN.z - 0.55 * thM ) / 0.45 ); vec3 thE = ${car ? 'thSky' : 'thRoom'}( thR, thG ) * thLit;
   outgoingLight = mix( outgoingLight * ( 1.0 - 0.3 * thF * thG ) + thE * ( ${car ? '0.055' : '0.045'} + 0.6 * thF * thG ) * thG * thG, diffuseColor.rgb * thE * 1.12 + thE * 0.35 * thF, thM );`); };
   if (car) m.shadowSide = THREE.BackSide;      // (no ripples of its own shadow on its smooth sides)
-  m.customProgramCacheKey = () => car ? 'thing-car' : 'thing'; return m;
+  m.customProgramCacheKey = () => dyed ? 'thing-dyed' : car ? 'thing-car' : 'thing'; return m;
 }
 let CLEAR = null, PANE = null;      // (PANE: a car's windows)
 function clear(car = false) { if (car ? PANE : CLEAR) return car ? PANE : CLEAR;
@@ -64,7 +65,9 @@ const OWN = new Set();
 export function add(id, mesh, k = 1) { const g = mesh.geometry.clone(); g.computeBoundingBox(); const b = g.boundingBox; g.translate(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2); g.scale(k, k, k); g.computeBoundingBox(); g.computeBoundingSphere(); const s = g.boundingBox.getSize(new THREE.Vector3()); OWN.add(mesh.material); T.set(id, { set: null, raw: [[g, mesh.material]], r: { size: s.toArray() } }); }
 // (the plants: one more material for a house that has any, however many there are)
 export function swaying(mat) { for (const S of SETS.values()) if (S.mat === mat && !S.car) return S.blown || (S.blown = makeWindy(solid(S.c, S.n))); return mat; }
-export const isThing = (m0) => { const m = m0 && firstOf(m0); return !!m && (m === CLEAR || m === PANE || OWN.has(m) || [...SETS.values()].some(s => s.mat === m || s.blown === m)); };
+// (the neighbours' cars: a car's paint, though they come in the house's set)
+export function painted(mat) { for (const S of SETS.values()) if (S.mat === mat) return S.paint || (S.paint = solid(S.c, S.n, true, true)); return mat; }
+export const isThing = (m0) => { const m = m0 && firstOf(m0); return !!m && (m === CLEAR || m === PANE || OWN.has(m) || [...SETS.values()].some(s => s.mat === m || s.blown === m || s.paint === m)); };
 
 // ---------------------------------------------------------------- fetching and unpacking
 const at = (f) => BASE + f + (PACKS[f] ? '?v=' + PACKS[f] : '');      // (each by its own fingerprint: the shapes never come with an older pack's pictures)
@@ -92,7 +95,7 @@ function open(name) {
 const names = (place) => ['both', ...(HAVE.includes('cars') ? ['cars'] : []), ...(place ? [place] : [])];
 export function start(place) { try { for (const n of names(place)) open(n); } catch (e) { console.warn('things', e); } }
 // (another house: the last one's own pictures and shapes are let go of)
-export async function load(place) { for (const [n, S] of SETS) if (n !== 'both' && n !== 'cars' && n !== place) { for (const [id, t] of T) if (t.set && t.set === S) T.delete(id); for (const [k, g] of MADE) if (g.set === S) { g.list.forEach(([q]) => q.dispose()); MADE.delete(k); } if (S.c) { S.c.dispose(); S.n.dispose(); S.mat.dispose(); if (S.blown) S.blown.dispose(); } SETS.delete(n); }
+export async function load(place) { for (const [n, S] of SETS) if (n !== 'both' && n !== 'cars' && n !== place) { for (const [id, t] of T) if (t.set && t.set === S) T.delete(id); for (const [k, g] of MADE) if (g.set === S) { g.list.forEach(([q]) => q.dispose()); MADE.delete(k); } if (S.c) { S.c.dispose(); S.n.dispose(); S.mat.dispose(); if (S.blown) S.blown.dispose(); if (S.paint) S.paint.dispose(); } SETS.delete(n); }
   await Promise.all(names(place).map(n => open(n).in.catch(() => {}))); }
 // (the graphics chip was taken away and given back: everything's read again)
 export function forget() { for (const S of SETS.values()) if (S.c) { S.c.dispose(); S.n.dispose(); } SETS.clear(); T.clear(); MADE.clear(); }

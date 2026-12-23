@@ -180,4 +180,12 @@ function findSkyline(D, R, cell) {
 
 // the walls round a point in a room at height y: [{ x, z, nx, nz, d }] in the four directions
 export function wallsAround(D, x, y, z, maxD = 5) { const out = []; for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const h = D.map.wallRay(x, y, z, dx, dz, maxD); if (h) out.push(h); } return out; }
+// is a stretch of wall (a hit, half its width, from y0 to y1) clear of the notices hung on the walls (flat on it, so the map doesn't know them), and is it a wall: not a door or a
+// cupboard's front, that'd swing away and leave what's hung on it in mid-air?
+export function clearOfSigns(D, h, half, y0, y1) {
+  const S = D.room.scale || 1, near = (x, z, along) => Math.abs((x - h.x) * h.nx + (z - h.z) * h.nz) < 0.12 && Math.abs((x - h.x) * -h.nz + (z - h.z) * h.nx) < half + along;
+  for (const n of D.room.notices || []) if (n.y + n.h / 2 > y0 && n.y - n.h / 2 < y1 && near(n.x * S, n.z * S, n.w / 2)) return false;
+  if (!D.swing) D.swing = (D.room.doors || []).filter(d => d.group).map(d => { d.group.updateWorldMatrix(true, true); return new THREE.Box3().setFromObject(d.group).expandByScalar(0.03); });
+  const p = new THREE.Vector3(h.x, (y0 + y1) / 2, h.z); return !D.swing.some(b => b.containsPoint(p));
+}
 export { zoneC };

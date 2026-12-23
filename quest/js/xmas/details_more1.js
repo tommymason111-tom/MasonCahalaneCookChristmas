@@ -19,7 +19,7 @@ import * as THREE from 'three';
 import * as things from '../things.js';
 import { grandadPhoto } from '../portraits.js';
 import { TAU, rng, clamp } from './details_core.js';
-import { coffeeTable, looseBy, worldPos, frontDoor, sinkTap, wallsAround, inZone, patchAt } from './details_find.js';
+import { coffeeTable, looseBy, worldPos, frontDoor, sinkTap, wallsAround, clearOfSigns, inZone, patchAt } from './details_find.js';
 import { floorY, put, obj, toast, who, print, textCard, pick, drawLock, paperUV, turkeyModel } from './details_25.js';
 
 const _v = new THREE.Vector3(), _q0 = new THREE.Quaternion();
@@ -58,6 +58,8 @@ export function spot(D, list, w, d, h, o = {}) {
   for (const z of zs) { const s = spot(D, [[(z.x0 + z.x1) / 2, (z.z0 + z.z1) / 2, Math.max(z.x1 - z.x0, z.z1 - z.z0) / 2]], w, d, h, { ...o, anywhere: false, rad: undefined, inside: (x, zz) => x > z.x0 && x < z.x1 && zz > z.z0 && zz < z.z1 && (!o.inside || o.inside(x, zz)) }); if (s) return s; }
   return null;
 }
+// something with a front (a photo in a frame): turned right round if that way it'd be showing the room its back
+function toRoom(D, s) { const far = (r) => { const h = D.map.wallRay(s.x, s.y + 0.12, s.z, Math.sin(r), Math.cos(r), 4); return h ? h.d : 4; }; if (far(s.ry + Math.PI) > far(s.ry) + 0.05) s.ry += Math.PI; return s; }
 const nearWall = (D, r = 0.3) => (x, z) => { for (let a = 0; a < TAU; a += 0.8) { const i = D.map.idx(x + Math.cos(a) * r, z + Math.sin(a) * r); if (i >= 0 && D.map.wall[i]) return true; } return false; };
 // not on the dinner table (the food's put out there)
 const offTable = (D) => { const t = D.room.dinner && D.room.dinner.table; return (x, z) => !t || Math.abs(x - t.x) > t.w / 2 + 0.15 || Math.abs(z - t.z) > t.d / 2 + 0.15; };
@@ -69,8 +71,8 @@ const corner = (D, r) => (x, z) => {
   return (wx(1) || wx(-1)) && (wz(1) || wz(-1)); };
 const hugging = (D, r = 0.32) => (x, z) => { for (let a = 0; a < TAU; a += 0.6) { const i = D.map.idx(x + Math.cos(a) * r, z + Math.sin(a) * r); if (i >= 0 && !D.map.isFloor(i)) return true; } return false; };
 
+grandadPhoto();      // (asked for as soon as this file's here: it has to have come by the time its frame's drawn, or the frame just says 'Grandad')
 export function buildMore1(D, run) {
-  grandadPhoto();      // (asked for now, there by the time its frame's drawn)
   const A = anchors(D);
   const P = (id, name, list, w, d, h, o, model) => run(id, name, () => { const s = spot(D, list, w, d, h, o); if (!s) return 'no clear surface for it'; const b = D.builder(); const r = model(b, s); if (r && r.obj) { obj(D, b, s.x, s.y, s.z, s.ry); } else put(D, b, s.x, s.y, s.z, s.ry); if (r && r.after) r.after(s); return true; });
   const lounge = [A.ct, A.lounge && [...A.lounge, 2.4]], side = [A.lounge && [...A.lounge, 2.6], A.ct, A.kc];
@@ -85,7 +87,7 @@ export function buildMore1(D, run) {
     b.box(0.3, 0.2, 0.004, 0, 0.11, -0.13, 0xc8102e, [-0.35, 0, 0]); b.print(art, 0.28, 0.18, [0, 0.11, -0.127], [-0.35, 0, 0]);      // the lid, propped open behind
   });
   if (D.place !== 'tewkes') P('M3', "today's paper, and Nan's biro", [A.ct, A.host, ...lounge], ...sz(['newspaper', 0.02], 0.21, 0.28, 0.02), { lo: 0.2, hi: 1.0 }, (b) => {
-    if (b.thing('newspaper')) { b.cyl(0.004, 0.004, 0.14, 0.03, (things.size('newspaper') || [0, 0.02])[1] + 0.003, 0.02, 0x1a3ac8, 6, [0, 0.5, Math.PI / 2]); return; }
+    if (b.thing('newspaper')) { if (!b.thing('xd-biro', [0.03, (things.size('newspaper') || [0, 0.02])[1] - 0.0005, 0.02], [0, 0.5, 0])) b.cyl(0.004, 0.004, 0.14, 0.03, (things.size('newspaper') || [0, 0.02])[1] + 0.003, 0.02, 0x1a3ac8, 6, [0, 0.5, Math.PI / 2]); return; }
     const pg = print(D, 192, 256, (g, w, h) => { g.fillStyle = '#fbfaf6'; g.fillRect(0, 0, w, h); g.fillStyle = '#c8102e'; g.fillRect(0, 0, w, 26); g.fillStyle = '#fff'; g.font = 'bold 16px Arial'; g.fillText('CHRISTMAS DAY  BBC ONE', 8, 18);
       const L = ['9.00 Carols from King\'s', '11.00 Film: Elf', '1.15 Top of the Pops', '3.00 The Christmas Message', '3.10 Film: Paddington', '4.45 Big Christmas Quiz', '6.00 Strictly Christmas', '7.30 Call the Midwife', '9.00 EastEnders', '10.00 Gavin & Stacey'];
       g.fillStyle = '#222'; g.font = '13px Arial'; L.forEach((l, i) => g.fillText(l, 10, 46 + i * 21)); g.strokeStyle = '#1a3ac8'; g.lineWidth = 2; for (const i of [1, 4, 6, 9]) { g.beginPath(); g.ellipse(80, 42 + i * 21, 78, 10, 0, 0, TAU); g.stroke(); } g.fillStyle = '#1a3ac8'; g.font = 'italic bold 13px cursive'; g.fillText('NAN\'S!! ★', 120, 172); });
@@ -119,6 +121,7 @@ export function buildMore1(D, run) {
     const t = textCard(D, 'AFTER EIGHT', { w: 128, h: 40, bg: '#1a3a2a', fg: '#d4af37', font: 'bold 22px Georgia' }); b.print(t, 0.12, 0.022, [0, 0.011, 0.0755], [0, 0, 0]);
   });
   P('M9', 'a Baileys glass with lipstick on the rim', [A.ct, ...side], 0.09, 0.09, 0.14, { lo: 0.3, hi: 1.2 }, (b) => {
+    if (b.thing('xd-baileys-glass')) return;
     const prof = [[0, 0], [0.032, 0.002], [0.034, 0.008], [0.006, 0.014], [0.005, 0.06], [0.03, 0.075], [0.038, 0.11], [0.037, 0.12]].map(([x, y]) => new THREE.Vector2(x, y));
     b.geo(new THREE.LatheGeometry(prof, 16), 0xe6eef2); b.geo(new THREE.CylinderGeometry(0.029, 0.016, 0.012, 14), 0xc8a07a, [0, 0.077, 0]);      // a last drop of Baileys
     b.geo(new THREE.TorusGeometry(0.037, 0.0022, 4, 10, 0.7), 0xc81a3a, [0, 0.119, 0], [Math.PI / 2, 0, 0.3]);      // the lipstick
@@ -153,7 +156,7 @@ export function buildMore1(D, run) {
     b.cyl(0.115, 0.115, 0.002, 0, 0.092, 0, 0xb87a3a, 22);      // gravy on the top one
     for (let i = 0; i < 5; i++) b.box(0.18, 0.003, 0.012, 0.02, 0.095 + i * 0.002, -0.02 + i * 0.01, 0xc8ccd0, [0, 0.2 + i * 0.3, 0]); }
     put(D, b, sp.x, sp.y, sp.z, sp.ry);
-    const tt = D.builder(), u = paperUV(D, 3); const g = new THREE.PlaneGeometry(0.25, 0.4); tt.box(0.25, 0.003, 0.18, 0, 0.0015, 0, 0xf4f0e6); tt.box(0.06, 0.003, 0.17, -0.06, 0.003, 0, 0xc8102e); tt.box(0.06, 0.003, 0.17, 0.06, 0.003, 0, 0xc8102e);
+    const tt = D.builder(); if (!tt.thing('xd-tea-towel')) tt.box(0.25, 0.003, 0.18, 0, 0.0015, 0, 0xf4f0e6), tt.box(0.06, 0.003, 0.17, -0.06, 0.003, 0, 0xc8102e), tt.box(0.06, 0.003, 0.17, 0.06, 0.003, 0, 0xc8102e);
     const t2 = D.map.place(s.cx - 0.85, s.cz, 0.25, 0.18, 0.02, { rad: 0.5, lo: s.top - 0.02, hi: s.top + 0.03, turns: true }); if (t2) put(D, tt, t2.x, t2.y, t2.z, t2.ry);
     return true; });
   P('M15', 'a black sack of wrapping paper, tucked in a corner', [A.kitchen && [...A.kitchen, 3], A.util, A.hall && [...A.hall, 2.5]], ...sz(['bin-bag'], 0.42, 0.42, 0.62), { floor: true, inside: corner(D, 0.34) }, (b) => {
@@ -171,13 +174,13 @@ export function buildMore1(D, run) {
     const cands = (D.room.doors || []).filter(d => d.group && (d.h || 1) < 1.2 && inZone(kz, worldPos(d.group, _v).x, _v.z, -0.1) && _v.y > A.kcY + 0.25);
     if (!cands.length) return 'no wall cupboards';
     const d = cands[0], hd = d.handle ? d.handle().clone() : worldPos(d.group, new THREE.Vector3());
-    const b = D.builder(); for (let i = 0; i < 4; i++) b.geo(new THREE.TorusGeometry(0.03 + i * 0.002, 0.0016, 4, 14), 0xc9b48a, [hd.x, hd.y - 0.01 + i * 0.006, hd.z], [Math.PI / 2 + 0.2, 0, i * 0.5]);
-    const note = textCard(D, 'DON\'T OPEN. HINGE. I\'LL DO IT BOXING DAY. — PAUL', { w: 192, h: 128, bg: '#fff7a8', fg: '#1a2a6a', hand: true, font: 'bold 24px x' }); b.print(note, 0.1, 0.066, [hd.x, hd.y - 0.07, hd.z], [0, Math.atan2(D.cam.x - hd.x, D.cam.z - hd.z), 0]);
+    const b = D.builder(), to = Math.atan2(D.cam.x - hd.x, D.cam.z - hd.z); if (!b.thing('xd-door-string', [hd.x, hd.y, hd.z], [0, Math.round(to / (Math.PI / 2)) * Math.PI / 2, 0])) for (let i = 0; i < 4; i++) b.geo(new THREE.TorusGeometry(0.03 + i * 0.002, 0.0016, 4, 14), 0xc9b48a, [hd.x, hd.y - 0.01 + i * 0.006, hd.z], [Math.PI / 2 + 0.2, 0, i * 0.5]);
+    const note = textCard(D, 'DON\'T OPEN. HINGE. I\'LL DO IT BOXING DAY. — PAUL', { w: 192, h: 128, bg: '#fff7a8', fg: '#1a2a6a', hand: true, font: 'bold 24px x' }); b.print(note, 0.1, 0.066, [hd.x, hd.y - 0.07, hd.z], [0, to, 0]);
     D.statics.add(b); D.taps.add({ pos: hd, r: 0.1, onTap: () => { toast(D, '🧵 Tied shut with garden string. "Don\'t open. Hinge." — Paul', 3); const p = who(D, 'paul'); if (p) p.say('Leave that! It\'s holding.', 3); } }); return true; });
   run('M18', "Paul's remote tied to the coffee table", () => { const ct = coffeeTable(D); if (!ct) return 'no coffee table'; const s = D.map.place(ct.cx, ct.cz, 0.055, 0.2, 0.03, { rad: 0.6, lo: ct.y - 0.02, hi: ct.y + 0.03, turns: true, tol: 0.015, margin: 0, inside: (x, z) => x > ct.x0 && x < ct.x1 && z > ct.z0 && z < ct.z1 }); if (!s) return 'the coffee table is full';
-    const b = D.builder(); b.box(0.05, 0.022, 0.19, 0, 0.011, 0, 0x1a1a1a); for (let i = 0; i < 12; i++) b.box(0.01, 0.003, 0.008, -0.013 + (i % 3) * 0.013, 0.0235, -0.06 + Math.floor(i / 3) * 0.022, i === 0 ? 0xc8102e : 0x6a6a6a);
+    const b = D.builder(); if (!b.thing('xd-remote')) { b.box(0.05, 0.022, 0.19, 0, 0.011, 0, 0x1a1a1a); for (let i = 0; i < 12; i++) b.box(0.01, 0.003, 0.008, -0.013 + (i % 3) * 0.013, 0.0235, -0.06 + Math.floor(i / 3) * 0.022, i === 0 ? 0xc8102e : 0x6a6a6a);
     b.box(0.052, 0.024, 0.03, 0, 0.012, 0.07, 0xb8b0a0); const lab = textCard(D, 'THE REMOTE. STAYS HERE.', { w: 128, h: 40, bg: '#b8b0a0', fg: '#222', font: 'bold 18px Arial' }); b.flat(lab, 0.05, 0.016, 0, 0.0245, 0.07, 0);      // gaffer tape round it
-    const pts = []; for (let i = 0; i <= 12; i++) { const u = i / 12; pts.push(new THREE.Vector3(Math.sin(u * 3) * 0.02, 0.003 + Math.sin(u * Math.PI) * 0.004, 0.09 + u * 0.12)); } b.geo(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.0016, 4), 0xc9b48a);
+    const pts = []; for (let i = 0; i <= 12; i++) { const u = i / 12; pts.push(new THREE.Vector3(Math.sin(u * 3) * 0.02, 0.003 + Math.sin(u * Math.PI) * 0.004, 0.09 + u * 0.12)); } b.geo(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.0016, 4), 0xc9b48a); }
     put(D, b, s.x, s.y, s.z, s.ry); return true; });
   P('M19', "Karen's labelled storage tubs", [A.spare, A.util, A.bed], 0.42, 0.32, 0.62, { floor: true, inside: nearWall(D, 0.3) }, (b) => {
     const L = ['XMAS LIGHTS (TESTED)', 'WRAPPING + TAPE', 'TUPPERWARE LIDS (NO BASES??)'];
@@ -191,7 +194,7 @@ export function buildMore1(D, run) {
   });
   run('M21', "Lisa's phone, Teddy on the wallpaper", () => { const s = spot(D, [A.host, ...side], 0.08, 0.16, 0.04, { lo: 0.3, hi: 1.2 }); if (!s) return 'no room';
     const tex = (() => { const t = new THREE.CanvasTexture(Object.assign(document.createElement('canvas'), { width: 128, height: 256 })); drawLock(t.image.getContext('2d'), 128, 256, 'Lisa', 'Karen: "is Teddy coming? bring his jumper x"', '#2a9a4a', true); t.colorSpace = THREE.SRGBColorSpace; return t; })();
-    const b = D.builder(); b.box(0.074, 0.009, 0.152, 0, 0.0045, 0, 0x2a9a4a); const g = obj(D, b, s.x, s.y, s.z, s.ry);
+    const b = D.builder(); if (!b.thing('xd-phone-green')) b.box(0.074, 0.009, 0.152, 0, 0.0045, 0, 0x2a9a4a); const g = obj(D, b, s.x, s.y, s.z, s.ry);
     const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.066, 0.14), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); scr.rotation.x = -Math.PI / 2; scr.position.y = 0.0095; scr.material.color.setScalar(0.08); g.add(scr);
     let lit = 0; D.taps.add({ pos: new THREE.Vector3(s.x, s.y + 0.01, s.z), r: 0.1, onTap: () => { lit = 6; toast(D, '📱 Lisa\'s phone: Teddy in his Christmas jumper. 47 photos of him today.', 3.5); } });
     D.tick((dt) => { lit = Math.max(0, lit - dt); scr.material.color.setScalar(0.08 + 0.92 * clamp(lit, 0, 1)); }, g.position, 8); return true; });
@@ -201,6 +204,7 @@ export function buildMore1(D, run) {
     return { after: (s) => D.taps.add({ pos: new THREE.Vector3(s.x, s.y + 0.03, s.z), r: 0.12, onTap: () => { toast(D, '✉️ Michael\'s sorted the post. By postcode. Then by size.', 3); const m = who(D, 'michael'); if (m) m.say('Don\'t mix them up. That\'s a system.', 3); } }) };
   });
   P('M23', "Sophie's brunch receipts", [A.spare, ...side], 0.18, 0.16, 0.03, { lo: 0.3, hi: 1.2 }, (b) => {
+    if (b.thing('xd-receipts')) return;
     const T = ['BOTTOMLESS BRUNCH ×4  £180.00  "worth it x"', 'AVO & EGGS £14.50 MIMOSA ×6 £54.00', 'SHOREDITCH · ESPRESSO MARTINI ×3 £39'];
     for (let i = 0; i < 3; i++) { const t = textCard(D, T[i], { w: 96, h: 192, bg: '#fbfbf6', fg: '#333', font: '15px Courier New', pad: 6 }); const g = new THREE.PlaneGeometry(0.06, 0.12, 4, 8), p = g.attributes.position; for (let k = 0; k < p.count; k++) p.setZ(k, Math.sin(p.getY(k) * 50 + i) * 0.004 + 0.004);
       b.print(t, 0.06, 0.12, [-0.05 + i * 0.05, 0.003 + i * 0.0015, 0], [-Math.PI / 2, i * 0.5 - 0.5, 0, 'YXZ']); }
@@ -222,8 +226,8 @@ export function buildMore1(D, run) {
     if (!s) return 'no floor by the door';
     const b = D.builder(), shoe = (x, z, L, col, sole, ry = 0) => { const W = L * 0.36; b.geo(new THREE.CapsuleGeometry(W / 2, L - W, 4, 10), col, [x, W * 0.4, z], [Math.PI / 2, 0, ry], [1, 1, 0.75]); b.box(W * 1.05, 0.012, L, x, 0.006, z, sole, [0, ry, 0]); b.geo(new THREE.SphereGeometry(W * 0.42, 8, 6), col, [x - Math.sin(ry) * L * 0.3, W * 0.75, z - Math.cos(ry) * L * 0.3], [0, 0, 0], [1, 0.8, 1.2]); };
     if (!b.thing('jimmy-trainers', [-0.165, 0, 0.01], [0, Math.PI, 0])) shoe(-0.22, 0, 0.335, 0xf4f4f4, 0x2a2a2a, 0.05), shoe(-0.11, 0.01, 0.335, 0xf4f4f4, 0x2a2a2a, -0.08);      // Jimmy's (UK 13: white, huge)
-    shoe(0.03, -0.04, 0.24, 0x1a1a1a, 0x111111, 0.1); shoe(0.11, -0.03, 0.24, 0x1a1a1a, 0x111111, 0.15);      // Michael's black shoes, polished
-    shoe(0.21, 0.05, 0.22, 0xc0306a, 0x111111, -0.2); shoe(0.27, 0.04, 0.22, 0xc0306a, 0x111111, -0.1);      // Sophie's boots
+    if (!b.thing('xd-shoes-michael', [0.063, 0, -0.03], [0, Math.PI - 0.06, 0])) shoe(0.03, -0.04, 0.24, 0x1a1a1a, 0x111111, 0.1), shoe(0.11, -0.03, 0.24, 0x1a1a1a, 0x111111, 0.15);      // Michael's black shoes, polished
+    if (!b.thing('xd-boots-sophie', [0.25, 0, 0.03], [0, Math.PI + 0.1, 0])) shoe(0.21, 0.05, 0.22, 0xc0306a, 0x111111, -0.2), shoe(0.27, 0.04, 0.22, 0xc0306a, 0x111111, -0.1);      // Sophie's boots
     put(D, b, s.x, s.y, s.z, s.ry);
     D.taps.add({ pos: new THREE.Vector3(s.x, s.y + 0.06, s.z), r: 0.2, onTap: () => toast(D, '👟 Jimmy\'s trainers. Size 13. Next to Michael\'s, they look like boats.', 3) }); return true; });
   run('M27', "Nan's fluffy slippers by her seat", () => { const h = D.room.quiz && D.room.quiz.host; if (!h) return 'no seat for Nan'; const fx = h.x + Math.sin(h.yaw) * 0.55, fz = h.z + Math.cos(h.yaw) * 0.55;
@@ -243,11 +247,11 @@ export function buildMore1(D, run) {
       D.taps.add({ pos: new THREE.Vector3(FF.x + FF.nx * 0.03, FF.y0 + FF.h * 0.6, FF.cz), r: 0.3, onTap: () => toast(D, '🧲 Charli\'s magnets. One from everywhere. "I\'ve been more places than you lot."', 3) });
       D.lastPos = [FF.x, FF.y0 + FF.h * 0.6, FF.cz]; return n ? true : 'no fridge doors'; }
     return 'no fridge doors to stick them to'; });      // (only ever on a door that carries them round with it: on the old house's, they stayed hanging in the air when it opened)
-  run('M29', "Tommy and Tasha's photo", () => { const s = spot(D, side, 0.16, 0.06, 0.22, { lo: 0.5, hi: 1.3 }); if (!s) return 'no room';
+  run('M29', "Tommy and Tasha's photo", () => { const s = spot(D, side, 0.16, 0.06, 0.22, { lo: 0.5, hi: 1.3 }); if (!s) return 'no room'; toRoom(D, s);
     const pic = print(D, 160, 120, (g, w, h) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#9ad0f0'); gr.addColorStop(0.6, '#f0e0b0'); gr.addColorStop(1, '#e8c890'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
       for (const [x, c, hc] of [[62, '#2a4a8a', '#4a2a1a'], [98, '#c83a5a', '#c89a5a']]) { g.fillStyle = c; g.fillRect(x - 12, 58, 24, 40); g.fillStyle = '#f1c3a5'; g.beginPath(); g.arc(x, 46, 11, 0, TAU); g.fill(); g.fillStyle = hc; g.beginPath(); g.arc(x, 41, 11, Math.PI, 0); g.fill(); }
       g.fillStyle = '#fff'; g.font = 'italic bold 13px Georgia'; g.textAlign = 'center'; g.fillText('Tommy & Tasha ♥', w / 2, h - 8); });
-    const b = D.builder(); b.box(0.15, 0.12, 0.012, 0, 0.065, 0, 0xc0c4c8, [-0.15, 0, 0]); b.print(pic, 0.13, 0.1, [0, 0.066, 0.0075], [-0.15, 0, 0]); b.box(0.012, 0.11, 0.01, 0, 0.055, -0.04, 0xc0c4c8, [0.5, 0, 0]);
+    const b = D.builder(); if (!b.thing('xd-frame-tasha')) { b.box(0.15, 0.12, 0.012, 0, 0.065, 0, 0xc0c4c8, [-0.15, 0, 0]); b.box(0.012, 0.11, 0.01, 0, 0.055, -0.04, 0xc0c4c8, [0.5, 0, 0]); } b.print(pic, 0.13, 0.1, [0, 0.066, 0.0075], [-0.15, 0, 0]);
     put(D, b, s.x, s.y, s.z, s.ry); D.taps.add({ pos: new THREE.Vector3(s.x, s.y + 0.07, s.z), r: 0.09, onTap: () => toast(D, '🖼️ Tommy and Tasha. Nan shows everyone at the clubhouse.', 3) }); return true; });
   P('M30', "Nan's bingo dabbers and her bingo book", [A.host, ...side], ...sz(['bingo'], 0.22, 0.18, 0.12), { lo: 0.3, hi: 1.2 }, (b) => {
     if (b.thing('bingo')) return;
@@ -268,8 +272,8 @@ export function buildMore1(D, run) {
   });
   run('M33', D.place === 'tewkes' ? "Grandad's flat cap and scarf, kept by the door" : "Grandad's photo with a sprig of holly", () => {
     if (D.place === 'tewkes') { const fd = A.fd; if (!fd) return 'no front door'; const Y = fd.y + 1.62;
-      for (const s of [1, -1]) { const hx = fd.x + fd.inX * 0.9 + fd.inZ * s * 0.2, hz = fd.z + fd.inZ * 0.9 - fd.inX * s * 0.2; for (const w of wallsAround(D, hx, Y, hz, 1.2)) { if (!D.map.wallClear(w, 0.15, Y - 0.6, Y + 0.08, 0.2)) continue;
-        const b = D.builder(); b.box(0.24, 0.05, 0.02, 0, 0, 0.01, 0x6a4a2a); for (const k of [-0.07, 0.07]) b.cyl(0.006, 0.006, 0.05, k, 0, 0.04, 0xd4af37, 6, [Math.PI / 2, 0, 0]);
+      for (const far of [0.9, 0.75, 1.05, 1.2, 1.35, 0.6, 1.5, 1.7, 1.9, 2.1, 2.3]) for (const s of [1, -1]) { const hx = fd.x + fd.inX * far + fd.inZ * s * 0.2, hz = fd.z + fd.inZ * far - fd.inX * s * 0.2; for (const w of wallsAround(D, hx, Y, hz, 1.2)) { if (!D.map.wallClear(w, 0.15, Y - 0.6, Y + 0.08, 0.2) || !clearOfSigns(D, w, 0.15, Y - 0.6, Y + 0.08)) continue;
+        const b = D.builder(); if (!b.thing('xd-pegs')) { b.box(0.24, 0.05, 0.02, 0, 0, 0.01, 0x6a4a2a); for (const k of [-0.07, 0.07]) b.cyl(0.006, 0.006, 0.05, k, 0, 0.04, 0xd4af37, 6, [Math.PI / 2, 0, 0]); }
         const fc = things.size('flat-cap'), sc = things.size('scarf'); if (fc && sc) { b.thing('flat-cap', [-0.075, -0.085, 0.045 + fc[1] / 2], [Math.PI / 2 - 0.35, 0, 0]); b.thing('scarf', [0.075, 0.012 - sc[1], 0.045]); }
         else { b.geo(new THREE.SphereGeometry(0.1, 14, 8, 0, TAU, 0, Math.PI / 2), 0x6a6050, [-0.07, -0.02, 0.09], [-0.25, 0, 0], [1, 0.5, 1.15]); b.box(0.12, 0.008, 0.06, -0.07, -0.03, 0.17, 0x5a5040, [-0.25, 0, 0]);      // his flat cap (tweed)
         b.box(0.07, 0.5, 0.012, 0.07, -0.25, 0.05, 0x8a1a2a); for (let i = 0; i < 6; i++) b.box(0.072, 0.012, 0.013, 0.07, -0.05 - i * 0.08, 0.05, 0x1a3a1a); b.box(0.07, 0.04, 0.012, 0.07, -0.52, 0.05, 0x8a1a2a); }
@@ -277,19 +281,20 @@ export function buildMore1(D, run) {
     const s = spot(D, side, 0.17, 0.08, 0.24, { lo: 0.5, hi: 1.3 }); if (!s) return 'no room';
     const pic = print(D, 192, 248, (g, w, h) => { const im = grandadPhoto(); if (im) { const sw = im.naturalWidth * 0.74, sh = sw * h / w; g.imageSmoothingQuality = 'high'; g.drawImage(im, im.naturalWidth * 0.1, 0, sw, sh, 0, 0, w, h); return; }
       g.fillStyle = '#e8dcc4'; g.fillRect(0, 0, w, h); g.fillStyle = '#3a2a1a'; g.font = 'italic 24px Georgia'; g.textAlign = 'center'; g.fillText('Grandad', w / 2, h / 2); });
-    const b = D.builder(); b.box(0.15, 0.19, 0.014, 0, 0.1, 0, 0xc8a050, [-0.15, 0, 0]); b.print(pic, 0.12, 0.155, [0, 0.1, 0.0085], [-0.15, 0, 0]); b.box(0.012, 0.16, 0.01, 0, 0.08, -0.05, 0xc8a050, [0.5, 0, 0]);
-    for (let i = 0; i < 3; i++) b.geo(new THREE.SphereGeometry(0.02, 6, 4), 0x2a6a2a, [0.06 + i * 0.012, 0.19, 0.012], [0, 0, i], [1.4, 0.5, 0.5]); for (let i = 0; i < 3; i++) b.sph(0.006, 0.065 + i * 0.008, 0.183, 0.02, 0xd01818);
+    const b = D.builder(); b.print(pic, 0.12, 0.155, [0, 0.1, 0.0085], [-0.15, 0, 0]); if (!b.thing('xd-frame-grandad')) { b.box(0.15, 0.19, 0.014, 0, 0.1, 0, 0xc8a050, [-0.15, 0, 0]); b.box(0.012, 0.16, 0.01, 0, 0.08, -0.05, 0xc8a050, [0.5, 0, 0]);
+    for (let i = 0; i < 3; i++) b.geo(new THREE.SphereGeometry(0.02, 6, 4), 0x2a6a2a, [0.06 + i * 0.012, 0.19, 0.012], [0, 0, i], [1.4, 0.5, 0.5]); for (let i = 0; i < 3; i++) b.sph(0.006, 0.065 + i * 0.008, 0.183, 0.02, 0xd01818); }
     put(D, b, s.x, s.y, s.z, s.ry); D.taps.add({ pos: new THREE.Vector3(s.x, s.y + 0.1, s.z), r: 0.1, onTap: () => toast(D, '🖼️ Grandad, with a sprig of holly. Nan says Merry Christmas to him every year.', 4) }); return true; });
-  run('M34', "Max's and Archie's old leads, hung up with care", () => { const z = A.kitchen || A.hall; if (!z) return 'no room'; const fy = floorY(D, z[0], z[1]), Y = fy + 1.5;
-    for (const w of wallsAround(D, z[0], Y, z[1], 4).sort((a, b) => b.d - a.d)) for (const off of [0.6, -0.6, 0.3, -0.3, 1, -1]) { const tx = -w.nz, tz = w.nx, h = D.map.wallRay(w.x + tx * off + w.nx * 0.3, Y, w.z + tz * off + w.nz * 0.3, -w.nx, -w.nz, 0.8); if (!h || !D.map.wallClear(h, 0.12, Y - 0.62, Y + 0.05, 0.12)) continue;
-      const b = D.builder(); b.box(0.2, 0.05, 0.018, 0, 0, 0.009, 0x8a5a32); for (const k of [-0.05, 0.05]) { b.cyl(0.005, 0.005, 0.04, k, 0, 0.036, 0x333333, 6, [Math.PI / 2, 0, 0]); }
+  run('M34', "Max's and Archie's old leads, hung up with care", () => { const Z = [A.kitchen, A.hall, A.lounge].filter(Boolean); if (!Z.length) return 'no room';
+    for (const z of Z) { const fy = floorY(D, z[0], z[1]), Y = fy + 1.5; for (const w of wallsAround(D, z[0], Y, z[1], 4).sort((a, b) => b.d - a.d)) for (const off of [0.6, -0.6, 0.3, -0.3, 1, -1, 0, 1.3, -1.3, 1.6, -1.6, 2, -2, 2.4, -2.4]) { const tx = -w.nz, tz = w.nx, h = D.map.wallRay(w.x + tx * off + w.nx * 0.3, Y, w.z + tz * off + w.nz * 0.3, -w.nx, -w.nz, 0.8); if (!h || !D.map.wallClear(h, 0.12, Y - 0.62, Y + 0.05, 0.12) || !clearOfSigns(D, h, 0.12, Y - 0.62, Y + 0.05)) continue;
+      const b = D.builder(); if (b.thing('xd-leads', [0, -0.5645, 0])) for (const [k, name] of [[-0.05, 'MAX'], [0.05, 'ARCHIE']]) b.print(textCard(D, name, { w: 96, h: 48, bg: null, fg: '#3a2a10', font: 'bold 30px Georgia', pad: 4 }), 0.038, 0.019, [k, -0.555, 0.0497]);
+      else { b.box(0.2, 0.05, 0.018, 0, 0, 0.009, 0x8a5a32); for (const k of [-0.05, 0.05]) { b.cyl(0.005, 0.005, 0.04, k, 0, 0.036, 0x333333, 6, [Math.PI / 2, 0, 0]); }
       for (const [k, col, name] of [[-0.05, 0xc8102e, 'MAX'], [0.05, 0x1e5ac8, 'ARCHIE']]) { const pts = [new THREE.Vector3(k, 0, 0.05), new THREE.Vector3(k - 0.03, -0.25, 0.05), new THREE.Vector3(k, -0.5, 0.05), new THREE.Vector3(k + 0.03, -0.25, 0.055), new THREE.Vector3(k, 0, 0.055)]; b.geo(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 30, 0.005, 4), col);
-        b.geo(new THREE.TorusGeometry(0.022, 0.004, 5, 12), 0xc0c4c8, [k, -0.52, 0.05]); const tg = textCard(D, name, { w: 96, h: 64, bg: '#d4af37', fg: '#3a2a10', font: 'bold 30px Georgia' }); b.box(0.034, 0.024, 0.003, k, -0.555, 0.05, 0xd4af37); b.print(tg, 0.032, 0.022, [k, -0.555, 0.052]); }
+        b.geo(new THREE.TorusGeometry(0.022, 0.004, 5, 12), 0xc0c4c8, [k, -0.52, 0.05]); const tg = textCard(D, name, { w: 96, h: 64, bg: '#d4af37', fg: '#3a2a10', font: 'bold 30px Georgia' }); b.box(0.034, 0.024, 0.003, k, -0.555, 0.05, 0xd4af37); b.print(tg, 0.032, 0.022, [k, -0.555, 0.052]); } }
       put(D, b, h.x, Y, h.z, Math.atan2(h.nx, h.nz)); D.map.mark(h.x, h.z, 0.25, 0.15, 0, 2);
-      D.taps.add({ pos: new THREE.Vector3(h.x + h.nx * 0.05, Y - 0.3, h.z + h.nz * 0.05), r: 0.15, onTap: () => toast(D, '🐾 Max\'s and Archie\'s leads. Kept, with love. Good boys, both of them.', 4) }); return true; }
+      D.taps.add({ pos: new THREE.Vector3(h.x + h.nx * 0.05, Y - 0.3, h.z + h.nz * 0.05), r: 0.15, onTap: () => toast(D, '🐾 Max\'s and Archie\'s leads. Kept, with love. Good boys, both of them.', 4) }); return true; } }
     return 'no clear wall'; });
   P('M35', "Teddy's water bowl and his squeaky Christmas pudding", [D.room.dogBed ? [D.room.dogBed.x, D.room.dogBed.z, 1.2] : null, A.kitchen && [...A.kitchen, 2]], ...sz(['dog-bowl', 0.1, 0], 0.34, 0.2, 0.08), { floor: true, inside: hugging(D) }, (b) => {
-    if (b.thing('dog-bowl', [-0.05, 0, 0])) { b.geo(new THREE.SphereGeometry(0.035, 16, 12), 0x5a2a10, [0.125, 0.03, 0.03], [0, 0, 0], [1, 0.9, 1]); b.geo(new THREE.SphereGeometry(0.036, 16, 8, 0, TAU, 0, 0.9), 0xffffff, [0.125, 0.03, 0.03]); b.geo(new THREE.SphereGeometry(0.008, 8, 6), 0xd01818, [0.125, 0.068, 0.03]); return bowlTap(D); }
+    if (b.thing('dog-bowl', [-0.05, 0, 0])) { if (b.thing('xd-squeaky-pud', [0.125, 0, 0.03], [0, -0.3, 0])) return bowlTap(D); b.geo(new THREE.SphereGeometry(0.035, 16, 12), 0x5a2a10, [0.125, 0.03, 0.03], [0, 0, 0], [1, 0.9, 1]); b.geo(new THREE.SphereGeometry(0.036, 16, 8, 0, TAU, 0, 0.9), 0xffffff, [0.125, 0.03, 0.03]); b.geo(new THREE.SphereGeometry(0.008, 8, 6), 0xd01818, [0.125, 0.068, 0.03]); return bowlTap(D); }
     b.cyl(0.08, 0.09, 0.05, -0.07, 0.025, 0, 0xc8102e, 18); b.cyl(0.068, 0.068, 0.003, -0.07, 0.042, 0, 0x9ac8e8, 18); const t = textCard(D, 'TEDDY', { w: 96, h: 32, bg: '#c8102e', fg: '#fff', font: 'bold 24px Arial' }); b.print(t, 0.06, 0.02, [-0.07, 0.025, 0.088]);
     b.geo(new THREE.SphereGeometry(0.035, 12, 8), 0x5a2a10, [0.1, 0.03, 0], [0, 0, 0], [1, 0.9, 1]); b.geo(new THREE.SphereGeometry(0.036, 12, 6, 0, TAU, 0, 0.9), 0xffffff, [0.1, 0.03, 0]); b.geo(new THREE.SphereGeometry(0.008, 6, 4), 0xd01818, [0.1, 0.068, 0]);
     return bowlTap(D);
@@ -309,7 +314,7 @@ export function buildMore1(D, run) {
   P('M38', "Jimmy's school lanyard and a card from the kids", [A.spare, ...side], 0.24, 0.2, 0.15, { lo: 0.3, hi: 1.2 }, (b) => {
     const ly = b.thing('lanyard', [-0.04, 0, 0.02]), pts = []; for (let i = 0; !ly && i <= 20; i++) { const a = i / 20 * TAU; pts.push(new THREE.Vector3(Math.cos(a) * 0.06 - 0.04, 0.003, Math.sin(a) * 0.08)); } if (!ly) b.geo(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 30, 0.004, 3), 0x1a3ac8, [0, 0, 0], [0, 0, 0], [1, 0.3, 1]);
     const id = ly ? null : textCard(D, 'MR CAHALANE · STAFF', { w: 128, h: 80, bg: '#ffffff', fg: '#1a3ac8', font: 'bold 18px Arial' }); if (id) b.box(0.055, 0.003, 0.085, -0.04, 0.003, 0.1, 0xffffff), b.flat(id, 0.05, 0.03, -0.04, 0.005, 0.11, 0);
-    const card = print(D, 128, 160, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#e83a2a'; g.font = 'bold 15px Comic Sans MS, cursive'; g.textAlign = 'center'; g.fillText('TO MR C', w / 2, 24); g.fillStyle = '#1a3ac8'; g.fillText('BEST TEACHER', w / 2, 46); g.fillText('EVER!!!', w / 2, 66); g.fillStyle = '#2a8a3a'; g.beginPath(); g.moveTo(64, 80); g.lineTo(94, 140); g.lineTo(34, 140); g.fill(); g.fillStyle = '#ffd400'; g.beginPath(); g.arc(64, 80, 6, 0, TAU); g.fill(); g.fillStyle = '#c84a8a'; g.font = '11px cursive'; g.fillText('from class 4 (we love Fortnite)', w / 2, 154); });
+    if (b.thing('xd-kids-card', [0.075, 0, 0.02], [0, 0.35, 0])) return; const card = print(D, 128, 160, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#e83a2a'; g.font = 'bold 15px Comic Sans MS, cursive'; g.textAlign = 'center'; g.fillText('TO MR C', w / 2, 24); g.fillStyle = '#1a3ac8'; g.fillText('BEST TEACHER', w / 2, 46); g.fillText('EVER!!!', w / 2, 66); g.fillStyle = '#2a8a3a'; g.beginPath(); g.moveTo(64, 80); g.lineTo(94, 140); g.lineTo(34, 140); g.fill(); g.fillStyle = '#ffd400'; g.beginPath(); g.arc(64, 80, 6, 0, TAU); g.fill(); g.fillStyle = '#c84a8a'; g.font = '11px cursive'; g.fillText('from class 4 (we love Fortnite)', w / 2, 154); });
     for (const s of [1, -1]) { b.box(0.08, 0.1, 0.002, 0.06 + s * 0.017, 0.05, 0, 0xffffff, [0, s * 0.6, 0]); } b.print(card, 0.075, 0.095, [0.075, 0.05, 0.026], [0, 0.6, 0]);
   });
   P('M39', "Charli's suitcase, covered in airline tags", [A.spare, A.bed, A.hall && [...A.hall, 2]], 0.46, 0.28, 0.72, { floor: true, inside: nearWall(D, 0.32) }, (b) => {
