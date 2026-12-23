@@ -9,7 +9,7 @@ import clubspec as CS
 X0, Z0, FLOOR = 11.65, -.76, CS.ROOM['floor']; X1, ZA, ZB = CS.ROOM['x1'], CS.ROOM['z0'], CS.ROOM['z1']
 W3, U3, UN = 8.35, -1.4, Z0 - ZA                         # the wall behind the bar, the wall at its far end (the bingo photo's television), the wall with the big one
 JOIST, CEIL, BEAM, SOFFIT, LOW = 2.55 + FLOOR, 2.70 + FLOOR, 3.70, 2.20, 2.44
-WALL, WHITE, BLUE, BRASS, CHROME, DARK, NAVY, TAN = (243, 236, 226), (248, 246, 242), (26, 178, 250), (178, 142, 84), (196, 198, 200), (112, 66, 24), (40, 52, 86), (255, 146, 76)
+WALL, WHITE, BLUE, BRASS, CHROME, DARK, NAVY, TAN = (243, 236, 226), (248, 246, 242), (50, 168, 244), (178, 142, 84), (196, 198, 200), (82, 49, 25), (27, 39, 68), (250, 140, 72)
 rg = np.random.default_rng(7)
 
 # ---------------------------------------------------------------- furniture
@@ -30,17 +30,17 @@ def chair(h, cushion=True, k=0):
     h.wear('wood', DARK, .42, m=.5)      # (the bent hoops that brace the legs, front, back and sides)
     for q in range(4):
         with h.at(ry=q * math.pi / 2): z = .172 if q != 2 else .2; h.tube(smooth([(-.176, .2, z), (-.15, .34, z - .005), (-.075, .418, z - .012), (.075, .418, z - .012), (.15, .34, z - .005), (.176, .2, z)], 2), .0105, 5, caps=False)
-    h.wear('plaster', (62, 50, 40), .34)
-    for s in (-1, 1): p = smooth([(s * .212, .842, -.276), (s * .1, .74, -.262 - s * .003), (0, .648, -.25 - s * .003), (-s * .1, .556, -.232 - s * .003), (-s * .2, .44, -.216)], 2); h.sweep(p, [(.0025, .0165), (-.0025, .0165), (-.0025, -.0165), (.0025, -.0165)], up=(s * .67, .74, 0), caps=False)
+    h.wear('plaster', (38, 31, 26), .42)
+    for s in (-1, 1): p = smooth([(s * .212, .842, -.276), (s * .1, .74, -.262 - s * .003), (0, .648, -.25 - s * .003), (-s * .1, .556, -.232 - s * .003), (-s * .2, .44, -.216)], 2); h.sweep(p, [(.0025, .019), (-.0025, .019), (-.0025, -.019), (.0025, -.019)], up=(s * .67, .74, 0), caps=False)
     if cushion:
         h.wear('cloth', NAVY, .0, m=.16)
-        with h.at(rz=((k * 37) % 7 - 3) * .006): h.pad(.405, .4, .062, .462, 16, .5, sag=.016)
+        with h.at(rz=((k * 37) % 7 - 3) * .006): h.pad(.42, .415, .084, .462, 18, .5, sag=.024)
         for s in (-1, 1):      # (tied round the posts, the ends hanging)
             x = s * .222; h.ball(.017, 6, 5, .455) if 0 else None
             for e, l in ((-.012, .15), (.014, .2)): h.sweep(smooth([(x - s * .02, .48, -.18), (x + s * .008, .465, -.2 + e), (x + s * .014, .43, -.205 + e * 1.6), (x + s * (.012 + e * .5), .44 - l, -.205 + e * 2.2)], 2), [(.0065, .002), (-.0065, .002), (-.0065, -.002), (.0065, -.002)], up=(0, .2, 1), caps=False)
 def stool(h):
     """a bar stool: one shell of tan leather, its back wide and nearly upright with rounded corners, its sides swept down to the front of the seat, on four black legs with gold tips and a gold rail; its front towards +z"""
-    far = h.far; n = 14 if far else 32; h.wear('leather', TAN, .3, m=.5); g = lambda c, e: math.copysign(abs(c) ** e, c); ph = [math.pi * g(t, .92) for t in np.linspace(-1, 1, n + 1)]; ez = lambda t: (lambda q: q * q * (3 - 2 * q))(min(1, max(0, t)))
+    far = h.far; n = 14 if far else 32; h.wear('leather', TAN, .5, m=.4); g = lambda c, e: math.copysign(abs(c) ** e, c); ph = [math.pi * g(t, .92) for t in np.linspace(-1, 1, n + 1)]; ez = lambda t: (lambda q: q * q * (3 - 2 * q))(min(1, max(0, t)))
     def rim(f): b = -math.cos(f); return .748 + .312 * ez((b - .02) / .66) ** 1.25
     def ring(y, f, inn):      # (how it's shaped across at each height)
         t = max(0, (y - .68) / .38); hw = .238 - .02 * t - inn; back = .205 + .055 * t - inn; fr = .222 - inn; return (hw * g(math.sin(f), .56), y, (-back if math.cos(f) < 0 else fr) * abs(g(math.cos(f), .56)))
@@ -48,7 +48,7 @@ def stool(h):
     for q in ((.35, .7, .95, 1) if not far else (1,)): G.append([ring(.7 + (rim(f) - .7) * q, f, 0 if q < 1 else .006) for f in ph])
     G.append([(lambda p: (p[0], p[1] + .005, p[2]))(ring(rim(f), f, .02)) for f in ph])
     for q in ((.95, .7, .35) if not far else (.6,)): G.append([ring(.735 + (rim(f) - .735) * q, f, .036 + .004 * (q < .9)) for f in ph])
-    G.append([(lambda p: (p[0], .747, p[2]))(ring(.74, f, .06)) for f in ph]); G.append([(math.sin(f) * .1, .757, math.cos(f) * .09) for f in ph]); G.append([(0, .76, 0)] * (n + 1)); A = np.array(G); m = A[4 if not far else 4]; arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(m[:, [0, 2]], axis=0), axis=1))]; k = len(G) - 3; T = np.dstack([np.where(np.arange(len(G))[:, None] >= k, A[..., 0], arc[None]), np.where(np.arange(len(G))[:, None] >= k, A[..., 2], A[..., 1])]) / .5 + .13 * int(h.R[-1][1][2] * 7); b = 9 if not far else 6; h.grid(G[:b], uv=T[:b]); h.wear('leather', (150, 92, 58), .34, m=.5); h.grid(G[b - 1:], uv=T[b - 1:]); h.wear('leather', TAN, .3, m=.5); h.grid([[(p[0] * k, .652, p[2] * k) for p in G[0]] for k in (1, .01)], face=(0, -1, 0))
+    G.append([(lambda p: (p[0], .747, p[2]))(ring(.74, f, .06)) for f in ph]); G.append([(math.sin(f) * .1, .757, math.cos(f) * .09) for f in ph]); G.append([(0, .76, 0)] * (n + 1)); A = np.array(G); m = A[4 if not far else 4]; arc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(m[:, [0, 2]], axis=0), axis=1))]; k = len(G) - 3; T = np.dstack([np.where(np.arange(len(G))[:, None] >= k, A[..., 0], arc[None]), np.where(np.arange(len(G))[:, None] >= k, A[..., 2], A[..., 1])]) / .5 + .13 * int(h.R[-1][1][2] * 7); b = 9 if not far else 6; h.grid(G[:b], uv=T[:b]); h.wear('leather', (100, 62, 42), .5, m=.4); h.grid(G[b - 1:], uv=T[b - 1:]); h.wear('leather', TAN, .3, m=.5); h.grid([[(p[0] * k, .652, p[2] * k) for p in G[0]] for k in (1, .01)], face=(0, -1, 0))
     h.wear('plaster', (30, 30, 34), .3)
     for sx in (-1, 1):
         for sz in (-1, 1): a, b = v3(sx * .155, .66, sz * .145), v3(sx * .212, 0, sz * .205); h.wear('plaster', (30, 31, 36), .3); m = a + (b - a) * .86; h.tube([a, m], .0135, 4 if far else 6, k=[1.1, .82], caps=False); h.wear('plaster', (214, 168, 84), .7, METAL); h.tube([m, b], .0112, 4 if far else 6, k=[1, .75])
@@ -57,9 +57,9 @@ def stool(h):
         for i in range(4): h.tube([c[i], c[(i + 1) % 4]], .0072, 6, caps=False)
 def table(h, side=.72):
     """a square bistro table: a mottled olive top, like old metal, let into a dark wooden frame that stands a little proud of it; a black cast-iron foot"""
-    s, e, y, t = side / 2, .017, .75, .044; h.wear('leather', (103, 92, 69), .86, m=1.1)
+    s, e, y, t = side / 2, .017, .75, .044; h.wear('leather', (97, 82, 60), .86, m=.7)
     h.sheet((-s + e, y - .0006, s - e), (1, 0, 0), (0, 0, -1), side - 2 * e, side - 2 * e, 26 if h.far else 90)
-    h.wear('wood', (70, 45, 29), .62, m=.6)
+    h.wear('wood', (60, 37, 23), .62, m=.6)
     for i in range(4):
         with h.at(ry=i * math.pi / 2): p = [(-t, 0), (-.012, 0), (-.003, .0035), (0, .012), (0, e), (-.0016, e + .005)]; n = [(0, 1), (.25, 1), (.75, .75), (1, .2), (1, 0), (-.3, 1)]; h.add([(x * (s - d), y + a, s - d) for a, d in p for x in (-1, 1)], [(0, b, a) for b, a in n for _ in (0, 1)], [((x * s) / .6, q * .02 + i * .27) for q in range(6) for x in (-1, 1)], [v for q in range(5) for k in [q * 2] for v in ((k, k + 1, k + 3), (k, k + 3, k + 2))])
     h.wear('wood', (60, 46, 34), .1); h.quad((-s, y - t, -s), (s, y - t, -s), (s, y - t, s), (-s, y - t, s), n=(0, -1, 0)); h.wear('plaster', (26, 26, 28), .42)
@@ -119,13 +119,13 @@ def walllamp(h):
     with h.at(0, .035, .175, k=.62): h.lathe([(.171, -.1), (.17, -.095), (.13, -.079), (.085, -.066), (.05, -.05), (.046, -.02), (.03, 0), (.01, .012), (.001, .013)], 16); h.lathe([(.001, -.062), (.085, -.07), (.171, -.1)][::-1], 16); h.wear('plaster', (255, 212, 146), .36, LAMP); h.lathe([(.001, -.2), (.03, -.186), (.048, -.13), (.048, -.07)], 12)
 BOT = dict(clear=(140, 152, 156), green=(28, 104, 46), dark=(20, 22, 22), brown=(66, 32, 14), red=(122, 18, 26), blue=(28, 40, 74), amber=(196, 104, 26), lime=(112, 128, 36), pink=(196, 96, 112), yellow=(220, 180, 60))
 def bottle(h, c, k=1.0, lab=0, fat=1.0, cap=(30, 30, 32)):
-    r = .037 * fat; h.wear('plaster', tuple(q * .84 for q in BOT[c]), .75); n = 6 if h.far else 9
+    r = .037 * fat; h.wear('plaster', tuple(q * .6 for q in BOT[c]), .75); n = 6 if h.far else 9
     with h.at(k=k):
         h.lathe([(r * .9, 0), (r, .008), (r, .17), (r * .82, .195), (.0145, .225), (.0135, .272)], n); h.wear('plaster', cap, .3); h.lathe([(.0155, .268), (.0155, .3), (.001, .3)], n)
         if lab is not None and not h.far:
             from clubin_art import REG
             from clubin_kit import LAYERS, lin
-            l, u0, v0, u1, v1 = REG['labels']; d = (u1 - u0) / 8; st = h.st; h.st = (l, lin((235, 235, 235)), 0, PLAIN, 1, LAYERS[l]); a = np.linspace(-1.0, 1.0, 5); V, N, T = [], [], []
+            l, u0, v0, u1, v1 = REG['labels']; d = (u1 - u0) / 8; st = h.st; h.st = (l, lin((172, 168, 160)), 0, PLAIN, 1, LAYERS[l]); a = np.linspace(-1.0, 1.0, 5); V, N, T = [], [], []
             for t in a: 
                 for y, v in ((.05, v0), (.135, v1)): V.append((math.sin(t) * (r + .0008), y, math.cos(t) * (r + .0008))); N.append((math.sin(t), 0, math.cos(t))); T.append((u0 + d * (lab % 8 + .02 + .96 * (t + 1) / 2), v))
             h.add(V, N, T, [q for i in range(4) for b in [i * 2] for q in ((b, b + 2, b + 3), (b, b + 3, b + 1))]); h.st = st
@@ -143,7 +143,7 @@ def chalk(h, name, w, y, stand=(196, 140, 84), tilt=-.1, deep=.036, sh=.026):
 # ---------------------------------------------------------------- the building's own insides (in the building's frame)
 def room(h):
     S, P = h, CS.PORCH; far = h.far; q = .55 if far else 1; xp = X0 - BEAM; xw = X0 - W3; zs = Z0 - U3; X2 = P['x1']; PC = 2.46
-    S.group = 'room'; S.wear('boards', (62, 40, 28), .42, m=1.0)
+    S.group = 'room'; S.wear('boards', (44, 28, 20), .46, m=1.0)
     for a, b in ((ZA, -4.0), (-4.0, 1.8), (1.8, 7.6), (7.6, ZB)): S.sheet((xp - .5, FLOOR, a), (0, 0, 1), (1, 0, 0), b - a, X1 - xp + .5, 46 * q)
     S.sheet((xw, FLOOR, ZA), (0, 0, 1), (1, 0, 0), zs - ZA, xp - .5 - xw, 22 * q); S.sheet((X1, FLOOR, P['z0']), (0, 0, 1), (1, 0, 0), P['z1'] - P['z0'], X2 - X1, 30 * q)
     S.wear('plaster', WALL, .05, m=2.2); H = CEIL - FLOOR
@@ -158,7 +158,7 @@ def room(h):
     S.wear('plaster', WHITE, .04, m=2.2); S.quad((X1, PC, P['z0']), (X2, PC, P['z0']), (X2, PC, P['z1']), (X1, PC, P['z1']), n=(0, -1, 0))
     # overhead: white boards, white joists front to back, close together
     n = 4 if far else 9; xs = np.linspace(xp, X1, n + 1); step = .4525; js = [Z0 - 3.98 + step * k for k in range(-13, 40)]; js = [z for z in js if ZA + .05 < z < ZB - .05]
-    S.wear('plaster', WHITE, .04, m=2.2); zz = [ZA] + [(a + b) / 2 for a, b in zip(js, js[1:])] + [ZB]
+    S.wear('plaster', (248, 239, 224), .04, m=2.2); zz = [ZA] + [(a + b) / 2 for a, b in zip(js, js[1:])] + [ZB]
     S.grid([[(x, CEIL, z) for x in xs] for z in zz], face=(0, -1, 0))
     for z in js:
         for dz in ((-.036, .036)): S.grid([[(x, y, z + dz) for x in xs] for y in (JOIST, CEIL)], face=(0, 0, dz))
@@ -168,12 +168,13 @@ def room(h):
         S.wear('plaster', WHITE, .2)
         for a, b in ((ZA, P['z0'] - .06), (P['z1'] + .06, ZB)): pass
         S.box(xw, FLOOR, ZA, X1, FLOOR + .1, ZA + .016, .004); S.box(xp, FLOOR, ZB - .016, X1, FLOOR + .1, ZB, .004); S.box(xp, FLOOR, zs, xp + .016, FLOOR + .1, ZB, .004); S.box(xw, FLOOR, zs - .016, xp, FLOOR + .1, zs, .004)
-def lump(u, s=0.0): return .012 * math.sin(u * 5.1 + s) + .009 * math.sin(u * 11.7 + 2 * s + 1) + .006 * math.sin(u * 23 + s * 3) + (.012 if (u * 1.7 + s) % 1 < .3 else 0)
+def lump(u, s=0.0): return .009 * math.sin(u * 2.3 + s) + .006 * math.sin(u * 5.3 + 2 * s + 1) + .003 * math.sin(u * 12.1 + s * 3)
 def overbar(h):
-    """the long lumpy beam over the bar, its piers, and the slatted ceiling behind it (the photo's frame)"""
-    h.group = 'bar'; h.wear('plaster', WALL, .05, m=1.6); step = .5 if h.far else .14; U = np.arange(U3, UN + step / 2, step); U[-1] = UN; T = CEIL + .02
-    pr = lambda u: [(T, -BEAM - .005), ((JOIST + SOFFIT) / 2 + .03, -BEAM + .012 + lump(u, 2) * .8), (SOFFIT + .055 + lump(u, 1) * .5, -BEAM + .01 + lump(u, 3) * .6), (SOFFIT + lump(u) * 1.1, -BEAM - .02), (SOFFIT + .012, -BEAM - .1), (SOFFIT + .01, -4.0), (SOFFIT + .004, -4.2), (SOFFIT + .03, -4.24), (LOW + .1, -4.24)]
-    P = np.array([[(u, y, z) for y, z in pr(u)] for u in U]); h.grid(np.transpose(P, (1, 0, 2)), face=(0, -.6, 1))
+    """the long beam over the bar, plastered by hand so its bottom edge wanders, its piers, and the slatted ceiling behind it (the photo's frame)"""
+    h.group = 'bar'; h.wear('plaster', WALL, .05, m=1.6); step = .5 if h.far else .14; U = np.arange(U3, UN + step / 2, step); U[-1] = UN; T = CEIL + .02; nx = 20 if h.far else 70; at = lambda s: U3 + (UN - U3) * s; yb = lambda u: SOFFIT + lump(u) * .9
+    h.strip(lambda s, t: (at(s), yb(at(s)) + (T - yb(at(s))) * t, -BEAM + .012 + lump(at(s), 2) * .5 * (1 - t) - .016 * t), UN - U3, T - SOFFIT, 26, nx, (0, .12, .5, 1), (0, 0, 1))      # (its front, then underneath: each with its own picture of the light, so the shade's as smooth as the plaster)
+    h.wear('plaster', tuple(v * k for v, k in zip(WALL, (.84, .82, .8))), .05, m=1.6); h.strip(lambda s, t: (at(s), yb(at(s)) + (SOFFIT + .008 - yb(at(s))) * min(1, t * 5), -BEAM + .012 + lump(at(s), 2) * .5 * (1 - t) - (.512) * t), UN - U3, .512, 26, nx, (0, .06, .2, 1), (0, -1, 0))
+    pr = [(SOFFIT + .008, -4.2), (SOFFIT + .03, -4.24), (LOW + .1, -4.24)]; h.grid([[(u, y, z) for u in U] for y, z in pr], face=(0, -.6, -1))
     for u0, u1 in ((1.23, 1.68), (4.32, 4.77), (8.49, UN)):      # (the piers)
         d = 30 if not h.far else 12; h.sheet((u0, FLOOR, -3.73), (1, 0, 0), (0, 1, 0), u1 - u0, SOFFIT - FLOOR + .02, d); h.sheet((u0, FLOOR, -4.22), (0, 0, 1), (0, 1, 0), .49, SOFFIT - FLOOR + .02, d); h.sheet((u1, FLOOR, -3.73), (0, 0, -1), (0, 1, 0), .49, SOFFIT - FLOOR + .02, d) if u1 < UN else None; h.sheet((u1, FLOOR, -4.22), (-1, 0, 0), (0, 1, 0), u1 - u0, SOFFIT - FLOOR + .02, d / 2)
         h.solid((u0 + u1) / 2, -3.975, u1 - u0, .49, SOFFIT)
@@ -214,8 +215,8 @@ def bracket(h, u, w, ry, l=.2, y=1.035):
         p = [(0, 0), (l, 0), (l, -.045), (l * .32, -.2), (0, -.2)]; t = .024
         for s in (-1, 1): h.add([(s * t, b, a) for a, b in p], [(s, 0, 0)] * 5, p, [(0, 1, 2), (0, 2, 3), (0, 3, 4)])
         for (a, b), (c, d) in zip(p[1:], p[2:]): h.quad((-t, b, a), (t, b, a), (t, d, c), (-t, d, c), n=(0, -(c - a) if c != a else 0, -(b - d)) if 0 else None)
-def slab(h, pts, y, t=.042, tint=(250, 212, 172), edge=None, gloss=.55, dots=60, along='x', group=None, lay='oak'):
-    """a counter's top: any outline (u, w), its edge rounded over, its grain along it"""
+def slab(h, pts, y, t=.042, tint=(250, 212, 172), edge=None, gloss=.55, dots=60, along='x', group=None, lay='oak', sawn=None):
+    """a counter's top: any outline (u, w), its edge rounded over, its grain along it. sawn: its edge in flecked oak, this colour"""
     from shapely.geometry import Polygon
     p = Polygon([(a, -b) for a, b in pts]); p = p if p.exterior.is_ccw else Polygon(list(p.exterior.coords)[::-1]); q = p.buffer(-.012, join_style=2); a = np.array(p.exterior.coords)[:-1]; b = np.array(q.exterior.coords)[:-1]; b = b if q.exterior.is_ccw else b[::-1]; k = int(np.argmin(np.linalg.norm(b - a[0], axis=1))); b = np.roll(b, -k, 0); n = len(a); st = ('oak', tint, gloss)
     # (the flat of it carries its own light: a sheet over its bounds, cut to the outline)
@@ -224,9 +225,10 @@ def slab(h, pts, y, t=.042, tint=(250, 212, 172), edge=None, gloss=.55, dots=60,
         if not q.contains(T.representative_point()): continue
         V = np.array(T.exterior.coords)[:3]; h.add([(x, y, z) for x, z in V], [(0, 1, 0)] * 3, [((x, -z) if along == 'x' else (-z, x)) for x, z in V / .62], [(0, 1, 2)], lm=np.array([(R * 1000 + 100 + (x - x0) / (x1 - x0) * 100, (z1 - z) / (z1 - z0)) for x, z in V]))
     h.group = g0; h.wear(lay, edge or tint, gloss * .8, m=.62)
+    if sawn: from clubin_art import REG; from clubin_kit import LAYERS, lin; l, _, v0, _, v1 = REG['edge']; h.st = (l, lin(sawn), gloss * .8, PLAIN, 1, LAYERS[l])
     for i in range(n):
         j = (i + 1) % n; d = np.r_[a[j] - a[i], 0]; L = np.linalg.norm(d); o = np.array([d[1], -d[0]]) / L; O = v3(o[0], 0, o[1]); A, B, C, D = [v3(v[0], 0, v[1]) for v in (a[i], a[j], b[j], b[i])]; pr = [(A, B, 0, O), (A, B, .018, O + (0, .15, 0)), ((A * .45 + D * .55), (B * .45 + C * .55), t * .86, O + (0, .9, 0)), (D, C, t, v3(0, 1, 0))]; pr = [(A, B, 0, O), (A, B, t - .014, O + (0, .12, 0)), (A * .62 + D * .38, B * .62 + C * .38, t - .0045, O * .75 + (0, .7, 0)), (D, C, t, O * .12 + (0, 1, 0))]; V, N, U = [], [], []
-        for e, f, yy, nn in pr: V += [e + (0, y - t + yy, 0), f + (0, y - t + yy, 0)]; N += [nn, nn]; U += [(i * .3, yy / .62 * 1.0), (i * .3 + L / .62, yy / .62)]
+        for e, f, yy, nn in pr: V += [e + (0, y - t + yy, 0), f + (0, y - t + yy, 0)]; N += [nn, nn]; U += [(i * .3, yy / .62 * 1.0), (i * .3 + L / .62, yy / .62)] if not sawn else [(i * .3, v0 + (v1 - v0) * min(1, yy / t)), (i * .3 + L / .4, v0 + (v1 - v0) * min(1, yy / t))]
         h.add(V, N, U, [t2 for r in range(3) for c in [r * 2] for t2 in ((c, c + 1, c + 3), (c, c + 3, c + 2))])
     h.wear('wood', (120, 84, 54), .1)
     for T in triangulate(p):
@@ -235,7 +237,7 @@ BT = 1.08                                  # how high the bars are
 def counters(h):
     """the front counter: oak on blue boarding from pier to pier, open underneath, with posts; and the little one in the corner"""
     h.group = 'bar'; oak = (330, 236, 172); cladding(h, .98, 1.565, 3.45, 4.3); cladding(h, 3.985, 4.62, 3.45, 4.3); y = BT - .042
-    slab(h, [(.93, 3.34), (1.93, 3.34), (2.02, 3.44), (2.02, 4.5), (.93, 4.5)], BT, tint=oak, lay='wood'); slab(h, [(2.022, 3.44), (3.94, 3.44), (3.94, 4.46), (2.022, 4.46)], BT, tint=oak, lay='wood'); slab(h, [(3.942, 3.44), (4.03, 3.34), (4.76, 3.34), (4.98, 3.52), (4.98, 4.5), (3.942, 4.5)], BT, tint=oak, lay='wood')
+    slab(h, [(.93, 3.34), (1.93, 3.34), (2.02, 3.44), (2.02, 4.5), (.93, 4.5)], BT, tint=oak, lay='wood', edge=(296, 212, 130)); slab(h, [(2.022, 3.44), (3.94, 3.44), (3.94, 4.46), (2.022, 4.46)], BT, tint=oak, lay='wood', edge=(296, 212, 130)); slab(h, [(3.942, 3.44), (4.03, 3.34), (4.76, 3.34), (4.98, 3.52), (4.98, 4.5), (3.942, 4.5)], BT, tint=oak, lay='wood', edge=(296, 212, 130))
     for u in (1.06, 1.49, 4.08, 4.54): bracket(h, u, 3.45, 0, .1)
     for u, s in ((1.565, 1), (3.985, -1), (.98, -1), (4.62, 1)): bracket(h, u, 3.56, s * math.pi / 2, .22); bracket(h, u, 4.18, s * math.pi / 2, .22)
     h.wear('plaster', BLUE, .26, m=.8)
@@ -245,18 +247,18 @@ def counters(h):
         h.box(u - .025, y - .06, -4.28, u + .025, y - .002, -3.66, .004)
     h.solid(2.95, -3.95, 4.05, 1.02, BT, y0=.98)
     h.wear('wood', (290, 196, 134), .4, m=.5); h.box(1.17, BT, -3.675, 1.76, BT + .038, -3.735, .005, 'x'); h.box(4.27, BT, -3.675, 4.83, BT + .03, -3.735, .005, 'x')      # (the oak upstands at the piers' feet)
-    cladding(h, 8.06, 8.44, 3.62, 4.12); slab(h, [(7.86, 3.44), (8.66, 3.44), (8.66, 4.22), (7.86, 4.22)], 1.07, tint=(196, 140, 108)); h.wear('oak', (176, 124, 96), .4, m=.5); h.box(8.0, 1.07, -3.68, 8.62, 1.105, -3.72, .004, 'x')
+    cladding(h, 8.06, 8.44, 3.62, 4.12); slab(h, [(7.86, 3.44), (8.66, 3.44), (8.66, 4.22), (7.86, 4.22)], 1.07, tint=(196, 140, 108), sawn=(236, 214, 190)); h.wear('oak', (176, 124, 96), .4, m=.5); h.box(8.0, 1.07, -3.68, 8.62, 1.105, -3.72, .004, 'x')
     for u, w, r in ((8.12, 3.62, 0), (8.38, 3.62, 0), (8.06, 3.74, -math.pi / 2), (8.06, 4.02, -math.pi / 2), (8.44, 3.74, math.pi / 2)): bracket(h, u, w, r, .17, 1.03)
 E0, E1, BL, BR = 5.40, 5.985, 2.0, 7.55     # the bar itself: its customers' edge, its staff's edge, its two ends
 def bar(h):
-    h.group = 'bar'; y = BT - .045; polished = (112, 74, 52); h.wear('plaster', (56, 176, 268), .26, m=.8)
+    h.group = 'bar'; y = BT - .045; polished = (96, 63, 45); h.wear('plaster', (56, 176, 268), .26, m=.8)
     with h.at(BL + .06, FLOOR, -5.58): h.boards((0, .13, 0), (1, 0, 0), (0, 1, 0), BR - BL - .12, y - FLOOR - .16, .1, 0, 4)
     with h.at(BL + .06, FLOOR, -7.3, ry=-math.pi / 2): h.boards((0, .13, 0), (1, 0, 0), (0, 1, 0), 1.72, y - FLOOR - .16, .1, 0, 3)
     with h.at(BR - .06, FLOOR, -5.58, ry=math.pi / 2): h.boards((0, .13, 0), (1, 0, 0), (0, 1, 0), .38, y - FLOOR - .16, .095, 0, 3)
     h.box(BL + .05, FLOOR, -5.55, BR - .05, FLOOR + .13, -5.6, .006, 'x'); h.box(BL + .05, y - .06, -5.555, BR - .05, y, -5.6, .005, 'x'); h.box(BL + .04, FLOOR, -5.56, BL + .08, FLOOR + .13, -7.3, .005, 'z')
     for u in np.arange(BL + .05, BR, .9155): h.box(u - .035, FLOOR, -5.552, u + .035, y, -5.6, .005, 'y')
     h.wear('plaster', (34, 34, 38), .2); h.box(BL + .1, FLOOR, -5.94, BR - .08, y, -5.95); h.wear('plaster', (52, 54, 58), .3); h.box(2.62, .62, -5.95, BR - .1, .65, -6.12) if not h.far else None      # (its back, and the shelf the staff keep the glasses on)
-    slab(h, [(BL, E0), (BR, E0), (BR, E1), (BL + .62, E1), (BL + .62, 7.35), (BL, 7.35)], BT, .045, tint=polished, edge=(158, 98, 62), gloss=.88, dots=70, group='top')
+    slab(h, [(BL, E0), (BR, E0), (BR, E1), (BL + .62, E1), (BL + .62, 7.35), (BL, 7.35)], BT, .045, tint=polished, sawn=(236, 214, 190), gloss=.88, dots=70, group='top')
     h.solid((BL + BR) / 2, -(5.55 + E1) / 2, BR - BL, E1 - 5.5, BT); h.solid(BL + .31, -6.67, .62, 1.38, BT)
     h.wear('leather', (222, 180, 114), .8, METAL, m=.45); n = 8 if h.far else 14; rw = E0 - .054; ry = BT - .044; h.tube([(BL + .02 + i * (BR - BL - .04) / 6, ry, -rw) for i in range(7)], .0245, n)      # (the brass rail along its edge, and its collars)
     for u in np.arange(6.15 - .86 * 4, BR, .86):
@@ -282,7 +284,7 @@ def fontA(h):
         with h.at(u, y + .004, -5.89): badge(h, nm, .0455, rim=(52, 54, 214) if blue else (206, 190, 150))
         if blue: h.wear('plaster', (70, 74, 255), .3, GLOW); h.lathe([(.0462, 0), (.0462, .001)], 4) if 0 else None
         if h.far: continue
-        h.wear('plaster', CHROME, .85, METAL); h.tube([(u, y + .02, -5.955), (u, y + .055, -5.965)], .011, 8); h.sweep([(u, y + .05, -5.965), (u + .003, y + .1, -5.968), (u + .008, y + .175, -5.975), (u + .009, y + .188, -5.976)], [(.0095, .005), (0, .007), (-.0095, .005), (-.0095, -.005), (0, -.007), (.0095, -.005)], up=(0, 0, 1), k=[.55, .8, 1.15, 1.0])      # (a tall flat handle, wider at its top)
+        h.wear('plaster', CHROME, .64, METAL); h.tube([(u, y + .02, -5.955), (u, y + .055, -5.965)], .011, 8); h.sweep([(u, y + .05, -5.965), (u + .003, y + .1, -5.968), (u + .008, y + .175, -5.975), (u + .009, y + .188, -5.976)], rounded(.019, .012, .0045, 2), up=(0, 0, 1), k=[.6, .82, 1.1, 1.0])      # (a tall flat handle, wider at its top)
         h.tube([(u, y, -5.96), (u, y - .012, -6.005)], .012, 8)
         with h.at(u, y - .115, -6.01): h.lathe([(.0075, 0), (.009, .002), (.0125, .07), (.0155, .074), (.0155, .1), (.01, .108)], 10)
 def fontB(h):
@@ -311,47 +313,48 @@ def onbars(h):
     with h.at(0, BT, 0): fontB(h)
     if h.far: return
     h.wear('plaster', (40, 40, 44), .2); h.box(4.2, BT, -5.82, 5.0, BT + .006, -5.92, .002); h.wear('cloth', (176, 30, 60), 0, m=.2); h.box(4.35, BT, -5.62, 4.62, BT + .006, -5.78, .002)
-def mirrored(h):
+def mirrored(h, lift=0.0):
     """what you see in the bar's polished top: made twice, the right way up and upside down under it (the top's see-through enough to show it)"""
     with h.at(0, BT, 0): fontA(h)
     with h.at(7.15 - .62, BT, -(E0 + .083), ry=1.084):
         h.wear('plaster', (196, 12, 36), .3); h.box(-.075, 0, -.021, .075, .0325, .021, .0015)
-        with h.at(0, .0005, .0216): h.label('pimms', .1495, .0318, gloss=.3)
+        with h.at(0, .0005, .0216 + lift): h.label('pimms', .1495, .0318, gloss=.3)
         h.wear('plaster', (20, 21, 24), .1); h.box(-.074, .03, -.0025, .074, .0325 + .21, .0015)if 0 else h.box(-.074, .028, -.0025, .074, .0325 + .21, .0012, .0004)
-        with h.at(0, .0325, .0016): h.label('bingo', .148, .21, gloss=.12)
+        with h.at(0, .0325, .0016 + lift): h.label('bingo', .148, .21, gloss=.12)
     h.wear('plaster', (24, 24, 27), .35)
     with h.at(6.30, BT, -5.97, ry=1.0): h.sweep([(0, .055, -.004), (0, .055, .004)], rounded(.07, .11, .016, 3), up=(0, 1, 0))
 def backbar(h):
     """behind the bar: blue shelving lit from above, bottles, wine racks, the till, the coffee machine, the televisions"""
-    h.group = 'back'; w = 8.0; D = .28; back = -(w + D); BLUE2 = (32, 124, 200); T = 2.16; far = h.far; h.wear('plaster', BLUE2, .3, m=.8)
+    h.group = 'back'; w = 8.0; D = .28; back = -(w + D); BLUE2 = (32, 124, 200); T, TT = 2.16, 2.42      # (TT: the first wine rack's a tall one, right up to the ceiling)
+    far = h.far; h.wear('plaster', BLUE2, .3, m=.8)
     posts = [(3.71, 3.93), (4.348, 4.43), (5.197, 5.29), (6.083, 6.243), (6.724, 6.782), (7.342, 7.435)]; CT = 1.035
-    for a, b in posts: h.box(a, CT, -w, b, T, back, .004, 'y', seg=1)
-    h.box(3.70, T - .11, -w + .02, 7.45, T, back, .005, 'x'); h.box(3.66, T, -w + .045, 7.49, T + .03, back, .006, 'x'); h.box(3.73, CT, back, 7.42, T, back - .02)
+    for a, b in posts: h.box(a, CT, -w, b, T if a > 4.4 else TT, back, .004, 'y', seg=1)
+    h.box(4.43, T - .11, -w + .02, 7.45, T, back, .005, 'x'); h.box(4.43, T, -w + .045, 7.49, T + .03, back, .006, 'x'); h.box(3.73, CT, back, 7.42, T, back - .02); st = h.st; h.wear('plaster', (112, 96, 82), .05); h.quad((4.44, T + .03, back + .03), (7.47, T + .03, back + .03), (7.47, 2.52, back + .03), (4.44, 2.52, back + .03), n=(0, 0, 1)); h.st = st; h.box(3.70, TT - .06, -w + .02, 4.44, TT, back, .005, 'x')
     for a, b in posts[1:4]: h.box((a + b) / 2 - .02, CT + .05, -w + .012, (a + b) / 2 + .02, T - .13, -w - .004, .005, 'y')
     # the wine racks: a blue board of round holes, a bottle's end in some
     for u0, rw in ((3.93, .418), (6.243, .481)):
-        r = .049; cs = [(u0 + rw / 2 - .112 + i * .112 + (j % 2) * .056, 1.475 + j * .099) for j in range(5) for i in range(3 - j % 2)]
+        r = .049; cs = [(u0 + rw / 2 - .112 + i * .112 + (j % 2) * .056, 1.475 + j * .099) for j in range(5 if u0 > 5 else 9) for i in range(3 - j % 2)]
         from shapely.geometry import Point, box as sq
         from shapely.ops import unary_union, triangulate
-        n = 6 if far else 12; f = sq(u0, CT, u0 + rw, T - .11).difference(unary_union([Point(x, y).buffer(r, n // 4 if n > 4 else 1) for x, y in cs])); h.wear('plaster', BLUE2, .3, m=.8)
+        n = 6 if far else 12; f = sq(u0, CT, u0 + rw, T - .11 if u0 > 5 else TT - .06).difference(unary_union([Point(x, y).buffer(r, n // 4 if n > 4 else 1) for x, y in cs])); h.wear('plaster', BLUE2, .3, m=.8); X0, Y0, X9, Y9 = f.bounds; k = len(h.rects); h.rects.append([X9 - X0, Y9 - Y0, 40])      # (it carries its own light: lit corner by corner, how it was cut into triangles showed)
         for q in triangulate(f, 0):
-            if f.contains(q.representative_point()): V = np.array(q.exterior.coords)[:3]; h.add([(x, y, -w - .004) for x, y in V], [(0, 0, 1)] * 3, V, [(0, 1, 2)])
+            if f.contains(q.representative_point()): V = np.array(q.exterior.coords)[:3]; h.add([(x, y, -w - .004) for x, y in V], [(0, 0, 1)] * 3, V, [(0, 1, 2)], lm=np.array([(k * 1000 + 100 + (x - X0) / (X9 - X0) * 100, (y - Y0) / (Y9 - Y0)) for x, y in V]))
         for i, (x, y) in enumerate(cs):
             with h.at(x, y, -w - .2, rx=math.pi / 2): h.wear('plaster', (26, 58, 92), .2); h.lathe([(r, .195), (r, .06)], n) if not far else None; h.wear('plaster', (8, 12, 18)); h.lathe([(r, .06), (.0001, .06)][::1], n); 
             if i % 3 == 0 and not far:
                 with h.at(x, y - .008, -w - .06, rx=math.pi / 2): h.wear('plaster', [(214, 170, 90), (150, 24, 30), (230, 226, 214)][i % 9 // 3], .6); h.lathe([(.015, -.08), (.016, 0), (.001, .001)], 8)
     # three bays of shelves: pale tiles behind, wooden shelves, a strip of light at the top of each
-    kinds = [['lime', 'blue', 'red', 'dark', 'green'], ['clear', 'dark', 'green', 'brown', 'dark', 'clear', 'green'], ['clear', 'clear', 'pink', 'clear', 'clear', 'clear', 'red'], None, ['clear', 'dark', 'green', 'green', 'clear', 'amber', 'amber', 'pink', 'brown'], ['dark', 'clear', 'clear', 'green', 'clear', 'clear', 'dark', 'clear']]
+    kinds = [['dark', 'blue', 'red', 'dark', 'green', 'dark', 'amber'], ['clear', 'dark', 'green', 'brown', 'dark', 'clear', 'green'], ['clear', 'clear', 'pink', 'clear', 'clear', 'clear', 'red'], None, ['clear', 'dark', 'green', 'green', 'clear', 'amber', 'amber', 'pink', 'brown'], ['dark', 'clear', 'clear', 'green', 'clear', 'clear', 'dark', 'clear']]
     for bay, (a, b) in enumerate(((4.43, 5.197), (5.29, 6.083), (6.782, 7.342))):
         lab = h.st; h.wear('plaster', (236, 240, 236), .3)
         for y0, y1 in ((CT, 1.43), (1.45, 1.79), (1.81, T - .11)):
             nx = max(1, round((b - a) / .2)); from clubin_art import REG
             from clubin_kit import LAYERS, lin
             l, u0, v0, u1, v1 = REG['hexes']
-            for i in range(nx): x = a + (b - a) * i / nx; x2 = a + (b - a) * (i + 1) / nx; h.st = (l, lin((232, 238, 232) if bay < 2 else (120, 160, 190)), .3, PLAIN, 1, LAYERS[l]); k = (y1 - y0) / .37; h.quad((x, y0, back + .012), (x2, y0, back + .012), (x2, y1, back + .012), (x, y1, back + .012), [(u0, v0), (u1, v0), (u1, v0 + (v1 - v0) * k), (u0, v0 + (v1 - v0) * k)])
+            for i in range(nx): x = a + (b - a) * i / nx; x2 = a + (b - a) * (i + 1) / nx; h.st = (l, lin((186, 194, 190) if bay < 2 else (92, 126, 152)), .3, PLAIN, 1, LAYERS[l]); k = (y1 - y0) / .37; h.quad((x, y0, back + .012), (x2, y0, back + .012), (x2, y1, back + .012), (x, y1, back + .012), [(u0, v0), (u1, v0), (u1, v0 + (v1 - v0) * k), (u0, v0 + (v1 - v0) * k)])
         h.wear('wood', (128, 76, 46), .3, m=.6)
         for y in ((1.44, 1.80) if bay < 2 else (1.234, 1.529, 1.824)): h.box(a, y - .012, -w - .02, b, y + .012, back, .003, 'x')
-        h.wear('plaster', (232, 246, 250), .42, GLOW); h.box(a + .03, T - .125, -w - .05, b - .03, T - .115, -w - .07)
+        h.wear('plaster', (190, 206, 212), .42, GLOW); h.box(a + .03, T - .125, -w - .05, b - .03, T - .115, -w - .07)
         if bay < 2:
             for s, y in enumerate((1.812, 1.452, CT + .002)):
                 L = kinds[bay * 3 + s]
@@ -390,7 +393,7 @@ def backbar(h):
             for i in range(14): h.wear('plaster', (236, 232, 226), .5); q = i % 7; j = i // 7; h.at; 
             for i in range(14):
                 with h.at(-.31 + (i % 7) * .1, .447, -.1 + (i // 7) * .11): h.wear('plaster', (236, 230, 222), .5); h.lathe([(.022, 0), (.036, .055), (.031, .055), (.018, .008), (.001, .008)], 10)
-    for u, ww, ry, wd, ht, y in ((3.52, 7.3, .3, .86, .40, 2.06), (5.96, 7.86, .62, .72, .42, 2.13)):      # the televisions hung over the bar
+    for u, ww, ry, wd, ht, y in ((3.31, 6.86, .419, .81, .376, 2.0), (5.96, 7.86, .62, .72, .42, 2.13)):      # the televisions hung over the bar
         with h.at(u, y + FLOOR, -ww, ry=-ry, rx=.1): tv(h, wd, ht); h.wear('plaster', (52, 46, 42), .1); h.tube([(0, 0, -.05), (0, .05, -.16), (0, LOW - y + .05, -.2)], .012, 6)
     # the dark glass shelves on the wall past the end of the bar, with their lights
     h.wear('plaster', (24, 25, 28), .5); 
@@ -491,7 +494,7 @@ def build(far=False):
     with h.at(X0, 0, Z0, ry=math.pi / 2): overbar(h); counters(h); bar(h); onbars(h); backbar(h); walls_bits(h); fridge(h); furniture(h); h.group = 'bar'; mirrored(h); 
     if not far:
         with h.at(X0, 0, Z0, ry=math.pi / 2):
-            h.group = 'under'; R, t = h.R[-1]; h.R.append((R @ np.diag([1, -1, 1]), t + R @ v3(0, 2 * BT, 0))); mirrored(h); fontB_under(h); h.R.pop()
+            h.group = 'under'; R, t = h.R[-1]; h.R.append((R @ np.diag([1, -1, 1]), t + R @ v3(0, 2 * BT, 0))); mirrored(h, .006); fontB_under(h); h.R.pop()      # (lifted: all that's in the polish is drawn at very nearly one depth, and half the writing used to vanish)
     return h
 def fontB_under(h):
     with h.at(0, BT, 0): fontB(h)
