@@ -1,0 +1,514 @@
+# Sandy Bay out of doors: Nan's own plot, and the park's plants and furniture.
+#
+# THE PLANTS all share one picture, 'op-leaves' (sprays of leaves, bark, grass, sword leaves and flowers, laid out on a sheet and baked from real little leaves).
+# A bush is a dark lump with a few dozen sprays stood round it: each spray four triangles cut to the shape of its three biggest leaves, folded along them, so its
+# edge against the sky is leaves. They're put together here straight from the sheet (leafy=True: nothing of their own to bake), and pack.py gives them all the
+# sheet's one place on the page (its 'pic'). A thing can be part its own picture and part the sheet's (a planter with flowers in it): 'v2', 'i2', 'pic2'.
+from base import *
+from base import _link, _dup, _join, _final, _shots, _scene, _apply
+import base
+
+
+# ------------------------------------------------------------------ helpers (as in garden.py)
+def ao(n, dist, samples=6):
+    """how open it is there, 0 (down in a crease) .. 1"""
+    k = n.new('ShaderNodeAmbientOcclusion', samples=samples); k.inputs['Distance'].default_value = dist; return k.outputs['AO']
+def up(n): return n.xyz(n.new('ShaderNodeNewGeometry').outputs['Normal'])[2]
+def light(o, q): base._drop(o); LOW.pop(q.name, None); LOW[o.name] = q; return o
+def rod(name, a, b, r, m, r1=None, lo=6, side=16, flat=None): return tube(name, [a, b], [r, r if r1 is None else r1], m, side, lo, 1, 1, flat=flat)
+def bent(P, r, k=4, closed=False):
+    """straight runs through the points P with each corner turned on a radius r (for tube(..., n=1, lon=1))"""
+    P = [Vector(p) for p in P]; out = []; n = len(P)
+    for i, p in enumerate(P):
+        if not closed and i in (0, n - 1): out.append(tuple(p)); continue
+        a, b = (P[i - 1] - p).normalized(), (P[(i + 1) % n] - p).normalized(); h = a.angle(b) / 2; d = r / math.tan(h); c = p + (a + b).normalized() * (r / math.sin(h)); s, e = p + a * d - c, p + b * d - c; w = s.angle(e)
+        for j in range(k + 1): t = j / k; out.append(tuple(c + (s * math.sin((1 - t) * w) + e * math.sin(t * w)) / math.sin(w)))
+    return out
+def bar(name, P, r, m, bend=0.0, lo=6, side=16, k=5, lk=1, closed=False, flat=None, caps=True):
+    """a rail: straight runs with bent corners; the light one keeps lk steps in each bend"""
+    A = bent(P, bend, k, closed) if bend else P; B = bent(P, bend, lk, closed) if bend else P
+    def mk(Q, s, nm): from_ = base._tube(nm, Q, [r] * len(Q), m, s, closed, flat, caps); return from_
+    return light(mk(A, side, name), mk(B, lo, name + '_lo'))
+def paint(name, col, gloss=0.6, dirt='#3a3630', wear=0.35, moss=0.0, size=1.0):
+    """painted metal or plastic that's been outside: a bit of dirt in its corners"""
+    def make(n):
+        z = n.noise(0.03 * size, 4); a = n.map(ao(n, 0.03 * size), 0.35, 0.95, 1, 0); c = n.mix(n.mix(col, dirt, n.mul(n.map(z, 0.45, 0.75), 0.22)), dirt, n.mul(a, wear))
+        if moss: c = n.mix(c, '#5c6a38', n.mul(n.mul(a, n.map(n.noise(0.05 * size, 4), 0.4, 0.6)), moss))
+        return dict(col=c, gloss=n.map(z, 0.35, 0.75, gloss, gloss * 0.7), bump=n.bump(n.noise(0.004, 2), 0.0001))
+    return mat(name, make=make)
+def steel(name, col='#b9bdc2', gloss=0.6): return mat(name, make=lambda n: dict(col=n.mix(col, '#6d6a64', n.map(n.noise(0.02, 4), 0.5, 0.8, 0, 0.35)), gloss=n.map(n.noise(0.01, 3), 0.3, 0.7, gloss, gloss * 0.65), metal=True))
+def concrete(name, a='#b3b0a8', b='#8d8a82', c='#cac7bf', moss=0.35, joint=None):
+    """cast concrete, weathered: blotches, little pits, green down in the corners"""
+    def make(n):
+        x, y, z = n.xyz(); b0 = n.noise(0.16, 5, 0.65); f = n.noise(0.012, 5, 0.7); s = n.voronoi(0.006); o = n.map(ao(n, 0.06, 8), 0.3, 0.9, 1, 0); q = n.ramp(n.add(n.mul(b0, 0.6), n.mul(f, 0.4)), [(0.3, b), (0.5, a), (0.72, c)])
+        q = n.mix(q, '#5f5d55', n.mul(o, 0.55)); q = n.mix(q, n.ramp(n.noise(0.01, 3), [(0.3, '#4f5c30'), (0.7, '#7a8750')]), n.mul(n.mul(n.map(o, 0.15, 0.7), n.map(n.noise(0.05, 4), 0.42, 0.6)), moss)); return dict(col=q, gloss=0.06, bump=n.bump(n.add(n.mul(f, 0.7), n.mul(n.map(s, 0, 0.25), 0.3)), 0.0022))
+    return mat(name, make=make)
+def timber(name, a, b, c, along='X', gloss=0.18, grain=0.012, grey=0.0):
+    """wood, its grain running along x, y or z"""
+    def make(n):
+        k = {'X': (0.06, 1, 1), 'Y': (1, 0.06, 1), 'Z': (1, 1, 0.06)}[along]; at = n.scale(n.obj(), k); g = n.noise(grain, 5, 0.65, at=at, distort=0.4); w = n.noise(0.09, 3, at=at); f = n.noise(0.0025, 3, at=n.scale(n.obj(), tuple(q * (0.4 if q < 1 else 1) for q in k))); o = n.map(ao(n, 0.02), 0.35, 0.95, 1, 0)
+        q = n.ramp(n.add(n.mul(g, 0.65), n.mul(w, 0.35)), [(0.32, a), (0.5, b), (0.7, c)]); q = n.mix(q, a, n.map(f, 0.58, 0.7, 0, 0.6))
+        if grey: q = n.mix(q, '#8d8880', n.mul(n.map(n.noise(0.12, 3), 0.35, 0.65), grey))
+        return dict(col=n.mix(q, '#1f1a14', n.mul(o, 0.6)), gloss=gloss, bump=n.bump(n.add(n.mul(g, 0.6), n.mul(f, 0.4)), 0.0012))
+    return mat(name, make=make)
+
+
+# ------------------------------------------------------------------ THE SHEET: 4 x 4 squares, each a quarter of a metre; a spray grows up its square from the middle of the bottom
+CELL = 0.25
+PLACES = {'laurel1': (0, 0), 'laurel2': (1, 0), 'holly1': (2, 0), 'holly2': (3, 0), 'olive1': (0, 1), 'olive2': (1, 1), 'euon1': (2, 1), 'euon2': (3, 1),
+          'box': (0, 2), 'dark': (1, 2), 'boxtip': (2, 2), 'bark': (3, 2), 'grass': (0, 3), 'sword': (1, 3), 'flowers': (2, 3), 'ivy': (3, 3)}
+def leafmat(name, a, b, c, rib, gloss=0.45, edge=None, ribw=0.05, veins=0.35, fade=0.45):
+    """a leaf: a (dark) b c (light) mottled, its rib and veins, darker down towards where it grows from (further inside the bush). edge=(colour, how far in)"""
+    def make(n):
+        u, v, _ = n.xyz(n.uv()); x, y, z = n.xyz(); e = n.math('ABSOLUTE', n.math('SUBTRACT', u, 0.5)); q = n.ramp(n.add(n.mul(n.noise(0.045, 3), 0.7), n.mul(n.noise(0.007, 3), 0.3)), [(0.33, a), (0.5, b), (0.68, c)])
+        if edge: q = n.mix(q, edge[0], n.map(n.add(e, n.mul(n.math('SUBTRACT', n.noise(0.009, 3), 0.5), 0.35)), 0.5 - edge[1] - 0.02, 0.5 - edge[1] + 0.02))
+        vn = n.math('SINE', n.mul(n.math('SUBTRACT', v, n.mul(e, 0.55)), TAU * 6)); q = n.mix(q, rib, n.mul(n.map(vn, 0.75, 1.0), veins)); q = n.mix(q, rib, n.map(e, ribw * 0.5, ribw, 0.85, 0)); t = n.math('FRACT', n.mul(n.add(y, 0.5), 4.0)); q = n.mix('#0c1408', q, n.map(t, 0.0, 0.62, fade, 1.0)); q = n.mix(q, '#ffffff', n.map(v, 0.6, 1.0, 0, 0.05))
+        return dict(col=q, gloss=gloss, bump=n.bump(n.map(e, 0.0, 0.10, 0, 1), 0.0012))
+    return mat(name, make=make)
+PROF = {'oval': lambda v: np.sin(np.clip(v, 0, 1) ** 0.85 * math.pi) ** 0.75, 'lance': lambda v: np.sin(np.clip(v, 0, 1) ** 0.8 * math.pi) ** 0.9, 'round': lambda v: np.sin(np.clip(v, 0, 1) * math.pi) ** 0.55,
+        'holly': lambda v: np.sin(np.clip(v, 0, 1) ** 0.9 * math.pi) ** 0.6 * (0.70 + 0.42 * np.abs(np.cos(v * math.pi * 3.5)) ** 2.2), 'ivy': lambda v: np.interp(v, [0, 0.10, 0.22, 0.38, 0.48, 0.60, 0.72, 0.88, 1], [0.5, 1.0, 0.95, 0.62, 0.66, 0.80, 0.42, 0.18, 0])}
+def leaf(at, ang, L, W, z, m, kind='oval', droop=0.0, fold=0.25, rnd=random):
+    """one leaf lying on the sheet, from `at` out along ang (degrees, 90 = up the square), z above it"""
+    c, s = math.cos(math.radians(ang)), math.sin(math.radians(ang)); pr = PROF[kind]; cv = rnd.uniform(-0.10, 0.10) * L; nv = 22 if kind in ('holly', 'ivy') else 10
+    def fn(U, V): a = (U - 0.5) * W * pr(V) + cv * V * V; b = V * L; h = z + np.abs(U - 0.5) * W * fold + math.sin(1) * L * 0.10 * np.sin(V * math.pi) - droop * L * V * V; return at[0] + c * b - s * a, at[1] + s * b + c * a, h
+    return heapup(fn, 6, nv, m)
+BIN = {}      # (thousands of little leaves: gathered up by what they're made of, then made into one mesh each)
+def heapup(fn, nu, nv, m, tri=None):
+    B = BIN.setdefault(m.name, dict(m=m, P=[], F=[], U=[], n=0))
+    if tri: P, F, U = tri, [tuple(range(len(tri)))], [(0, 0)] * len(tri)
+    else:
+        U0, V0 = np.meshgrid(np.linspace(0, 1, nu + 1), np.linspace(0, 1, nv + 1)); P = np.stack([np.broadcast_to(np.asarray(q, 'f8'), U0.shape) for q in fn(U0, V0)], -1).reshape(-1, 3).tolist(); q = [(j * (nu + 1) + i, j * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i + 1, (j + 1) * (nu + 1) + i) for j in range(nv) for i in range(nu)]; F = q; U = [(k % (nu + 1) / nu, k // (nu + 1) / nv) for f in q for k in f]
+    B['P'] += P; B['F'] += [tuple(i + B['n'] for i in f) for f in F]; B['U'] += U; B['n'] += len(P)
+def flush():
+    for k, B in BIN.items(): o = mesh('heap_' + k, B['P'], B['F'], B['m'], 180, B['U']); LOW[o.name] = 'none'
+    BIN.clear()
+TRIL = ((0.5, 0.0), (0.0, 0.52), (0.30, 0.60), (0.5, 1.0), (0.70, 0.60), (1.0, 0.52))      # (the four triangles' corners in a square: bottom, left tip, left notch, top, right notch, right tip)
+def cellat(k): c, r = PLACES[k]; return -0.5 + c * CELL, -0.5 + r * CELL
+def spray(k, mats, kind, L, W, seed, n=34, stem='#4b4a2a', berry=None, behind=(0,)):
+    """leaves up a twig and out along two side shoots, to fill the three-pointed shape the game's triangles cut out of the square"""
+    g = random.Random(seed); X, Y = cellat(k); at = lambda p: (X + p[0] * CELL, Y + p[1] * CELL); B = (0.5, 0.03); sm = mat('stem' + stem, stem, 0.2)
+    # (behind: a mass of leaves, darker)
+    for i in range(n):
+        p = (g.uniform(0.08, 0.92), g.uniform(0.02, 0.92)); 
+        if abs(p[0] - 0.5) > 0.5 * (1 - max(0, p[1] - 0.5) * 1.6): continue
+        leaf(at(p), 90 + (p[0] - 0.5) * -110 + g.uniform(-40, 40), L * g.uniform(0.7, 0.95), W * g.uniform(0.8, 1), 0.004 + g.random() * 0.004 + (0.004 * i / n), mats[g.choice(behind)], kind, rnd=g)
+    for tip, ln in (((0.02, 0.53), 1), ((0.98, 0.53), 1), ((0.5, 1.0), 1.15)):
+        a = math.degrees(math.atan2(tip[1] - B[1], tip[0] - B[0])); d = math.dist(tip, B) * CELL; q0 = at(B); c, s = math.cos(math.radians(a)), math.sin(math.radians(a)); st = d - L * 0.9; m = max(3, int(st / (L * 0.30))); tube('tw', [(*q0, 0.010), (q0[0] + c * st, q0[1] + s * st, 0.016)], [0.0022, 0.0012], sm, 6, lo=3)
+        for i in range(m):
+            t = (i + 0.6) / m; p = (q0[0] + c * st * t, q0[1] + s * st * t)
+            for sd in (-1, 1): leaf(p, a + sd * g.uniform(38, 62) * (1.05 - 0.35 * t), L * g.uniform(0.80, 1.0), W * g.uniform(0.88, 1.05), 0.012 + t * 0.012 + g.random() * 0.003, g.choice(mats[1:]), kind, rnd=g)
+        leaf((q0[0] + c * st, q0[1] + s * st), a + g.uniform(-5, 5), L * 0.98, W * 1.08, 0.027, mats[-1], kind, rnd=g)
+    if berry:
+        for bx, by in berry:
+            for i in range(7): p = at((bx + g.uniform(-0.055, 0.055), by + g.uniform(-0.05, 0.05))); ball('by', 0.0088, mat('berry', make=lambda n: dict(col=n.ramp(n.noise(0.01, 3), [(0.3, '#a80f12'), (0.7, '#d8231c')]), gloss=0.85)), (*p, 0.036 + g.random() * 0.006), sub=3)
+def carpet(k, mats, kind, L, W, seed, n, tilt=0.5):
+    """a square of leaves from edge to edge, seen from outside a clipped bush"""
+    g = random.Random(seed); X, Y = cellat(k)
+    for i in range(n): z = 0.004 + 0.022 * (i / n); leaf((X + g.uniform(-0.02, 1.0) * CELL, Y + g.uniform(-0.02, 1.0) * CELL), g.uniform(0, 360), L * g.uniform(0.75, 1.1), W * g.uniform(0.85, 1.1), z, mats[min(len(mats) - 1, int(i / n * len(mats) + g.uniform(-0.4, 0.4) if i else 0)) if i / n < 0.9 else -1], kind, rnd=g)
+
+
+@thing('op-leaves', set='skip', tex=768, tris=2, cage=0.09, ao=0.85, view=(0, 89), origin=(0, 0, 0))
+def op_leaves():
+    # (the light model: one flat square, so the picture's exactly the sheet)
+    bk = mat('back', make=lambda n: dict(col=n.ramp(n.noise(0.012, 4), [(0.35, '#101a0a'), (0.7, '#223414')]), gloss=0.05)); q = lambda nm: mesh(nm, [(-.5, -.5, 0), (.5, -.5, 0), (.5, .5, 0), (-.5, .5, 0)], [(0, 1, 2, 3)], bk, 180); light(q('ground'), q('ground_lo'))
+    lm = leafmat; oval = [lm('l0', '#1c3813', '#27491a', '#305620', '#4a6b30', 0.35), lm('l1', '#2c5a1c', '#3a6d25', '#4b8030', '#86a65c'), lm('l2', '#376a22', '#48802d', '#5d9439', '#97b469'), lm('l3', '#4b8230', '#62993c', '#7cac4c', '#a9c47a')]
+    spray('laurel1', oval, 'oval', 0.088, 0.040, 3); spray('laurel2', oval[:3] + [oval[2]], 'oval', 0.082, 0.036, 7)
+    hol = [lm('h0', '#122a12', '#1b3818', '#23441d', '#33512a', 0.5), lm('h1', '#1c4320', '#285427', '#33632d', '#5d8050', 0.7, ribw=0.035, veins=0.2), lm('h2', '#24502a', '#316230', '#3e7237', '#6b8f5a', 0.7, ribw=0.035, veins=0.2)]
+    spray('holly1', hol, 'holly', 0.080, 0.046, 11, berry=((0.42, 0.44), (0.60, 0.36))); spray('holly2', hol, 'holly', 0.076, 0.044, 12, berry=((0.5, 0.52),))
+    olv = [lm('o0', '#34422c', '#42523a', '#4e5f44', '#5d6d50', 0.2), lm('o1', '#5a6c48', '#6b7e56', '#7f9168', '#9cab84', 0.3, ribw=0.10, veins=0), lm('o2', '#718462', '#879a76', '#9fb08e', '#b4c2a2', 0.3, ribw=0.10, veins=0), lm('o3', '#667a4a', '#7c9058', '#93a56c', '#a9b98a', 0.3, ribw=0.10, veins=0)]
+    spray('olive1', olv, 'lance', 0.070, 0.0165, 21, n=70, stem='#6b6250'); spray('olive2', olv, 'lance', 0.064, 0.0150, 22, n=70, stem='#6b6250')
+    eu = [lm('e0', '#23421a', '#2e5320', '#3a6127', '#4a6b30', 0.3), lm('e1', '#33662a', '#427a30', '#50893a', '#7aa04e', 0.4, ('#e5d36a', 0.17), veins=0.1), lm('e2', '#3b7030', '#4a8437', '#5a9442', '#86ac58', 0.4, ('#eee08a', 0.22), veins=0.1), lm('e3', '#44802f', '#58933c', '#6fa64c', '#a9c06a', 0.4, ('#f0e6a0', 0.27), veins=0.1)]
+    spray('euon1', eu, 'oval', 0.056, 0.030, 31, n=150, behind=(0, 0, 1)); spray('euon2', eu, 'oval', 0.052, 0.029, 32, n=150, behind=(0, 0, 1))
+    bx = [lm('b0', '#17300f', '#213e15', '#2a4a1a', '#3c5a28', 0.3, fade=1), lm('b1', '#28501b', '#336022', '#3e6e2a', '#5a8440', 0.45, fade=1), lm('b2', '#34642280'[:7], '#427529', '#528634', '#74994f', 0.45, fade=1), lm('b3', '#4a802c', '#5f9438', '#76a648', '#90b262', 0.45, fade=1)]
+    carpet('box', bx, 'round', 0.021, 0.0125, 41, 1500)
+    dk = [lm('d0', '#0e1a09', '#14240d', '#1a2d11', '#22361a', 0.1, fade=1), lm('d1', '#162a10', '#1f3815', '#28451b', '#34502a', 0.2, fade=1)]; carpet('dark', dk + [dk[1]], 'oval', 0.060, 0.030, 42, 230)
+    bt = [lm('t0', '#1d3a14', '#28491a', '#315620', '#42602c', 0.3), lm('t1', '#37672480'[:7], '#46792c', '#568a36', '#7b9f56', 0.45), lm('t2', '#4f8630', '#65993c', '#7dab4c', '#97b868', 0.45)]; spray('boxtip', bt, 'round', 0.031, 0.019, 43, n=620, behind=(0, 1, 1, 1, 2))
+    # bark: the left half brown and ridged, the right half grey and smooth, ringed and spotted
+    X, Y = cellat('bark'); br = mat('barkb', make=lambda n: (lambda r, f: dict(col=n.mix(n.ramp(n.add(n.mul(r, 0.7), n.mul(f, 0.3)), [(0.3, '#2b2018'), (0.5, '#54412f'), (0.72, '#80684c')]), '#6d7348', n.map(n.noise(0.05, 4), 0.58, 0.72, 0, 0.5)), gloss=0.05, bump=n.bump(r, 0.006)))(n.noise(0.012, 5, 0.6, at=n.scale(n.obj(), (1, 0.16, 1)), distort=0.6), n.noise(0.004, 3)))
+    gr = mat('barkg', make=lambda n: (lambda b, f, s: dict(col=n.mix(n.ramp(n.add(n.mul(b, 0.6), n.mul(f, 0.4)), [(0.3, '#6c675b'), (0.5, '#8e8879'), (0.7, '#aaa493')]), '#4f4a3f', n.map(s, 0.6, 0.72, 0, 0.7)), gloss=0.08, bump=n.bump(f, 0.0015)))(n.noise(0.05, 4), n.noise(0.006, 4), n.noise(0.010, 3, at=n.scale(n.obj(), (0.25, 1, 1)))))
+    for i, m in enumerate((br, gr)): mesh('bk%d' % i, [(X + i * 0.125, Y, 0.03), (X + i * 0.125 + 0.125, Y, 0.03), (X + i * 0.125 + 0.125, Y + CELL, 0.03), (X + i * 0.125, Y + CELL, 0.03)], [(0, 1, 2, 3)], m, 180)
+    # grass: four blades' worth of strip (green, two going over, straw), then a feathery plume
+    X, Y = cellat('grass')
+    for i, (a, b, c) in enumerate((('#41691f', '#5f8a2e', '#86a848'), ('#5d7a2a', '#86974a', '#b3aa66'), ('#8a7c42', '#b09a5c', '#cdb77c'), ('#a38a55', '#c8b07a', '#e0cc9c'))):
+        m = mat('gb%d' % i, make=lambda n, a=a, b=b, c=c: (lambda u, v, z, f: dict(col=n.mix(n.ramp(n.add(n.mul(v, 0.7), n.mul(f, 0.3)), [(0.1, a), (0.5, b), (0.95, c)]), '#e6e0b8', n.map(n.math('ABSOLUTE', n.math('SUBTRACT', u, 0.5)), 0.03, 0.09, 0.45, 0)), gloss=0.25, bump=n.bump(n.wave(0.2, 'X', at=n.uv()), 0.001)))(*n.xyz(n.uv()), n.noise(0.004, 3, at=n.scale(n.obj(), (1, 0.05, 1))))); x0 = X + i * 0.034
+        mesh('gb%d' % i, [(x0, Y, 0.03), (x0 + 0.034, Y, 0.03), (x0 + 0.034, Y + CELL, 0.03), (x0, Y + CELL, 0.03)], [(0, 1, 2, 3)], m, 180, [(0, 0), (1, 0), (1, 1), (0, 1)])
+    pc = X + 0.193; g = random.Random(5); pb = mat('plumeb', make=lambda n: dict(col=n.ramp(n.noise(0.006, 3), [(0.3, '#a98f63'), (0.7, '#cbb588')]), gloss=0.05)); mesh('plb', [(X + 0.136, Y, 0.02), (X + 0.25, Y, 0.02), (X + 0.25, Y + CELL, 0.02), (X + 0.136, Y + CELL, 0.02)], [(0, 1, 2, 3)], pb, 180); hm = [mat('hair%d' % i, c, 0.12) for i, c in enumerate(('#b99c6c', '#d8c295', '#ecdcb6'))]
+    for i in range(620):
+        t = g.random() ** 0.8; y0 = Y + 0.004 + t * 0.215; sd = g.choice((-1, 1)); L = 0.055 * (0.55 + 0.6 * math.sin(min(1, t * 1.1) * math.pi) ** 0.6); a = math.radians(90 - sd * g.uniform(8, 42)); p = (pc + g.uniform(-0.006, 0.006), y0, 0.022 + g.random() * 0.012); e = (p[0] + math.cos(a) * L, p[1] + math.sin(a) * L, p[2] + 0.004); heapup(None, 0, 0, hm[min(2, int(g.random() * 3))], [(p[0] - 0.0013, p[1], p[2]), (p[0] + 0.0013, p[1], p[2]), e])
+    # sword leaves (a cordyline's): green, grey-green, and an old brown one
+    X, Y = cellat('sword')
+    for i, (a, b, c, w) in enumerate((('#2f5a26', '#47793a', '#6b9a52', 0.085), ('#4a6a3c', '#688a55', '#8ea878', 0.085), ('#6d5636', '#93784e', '#b89c6e', 0.080))):
+        m = mat('sw%d' % i, make=lambda n, a=a, b=b, c=c: (lambda u, v, z, f: dict(col=n.mix(n.mix(n.ramp(n.add(n.mul(v, 0.55), n.mul(f, 0.45)), [(0.12, a), (0.5, b), (0.9, c)]), '#1a2412', n.map(n.math('ABSOLUTE', n.math('SUBTRACT', u, 0.5)), 0.40, 0.5, 0, 0.5)), '#c2c98e', n.map(n.math('ABSOLUTE', n.math('SUBTRACT', u, 0.5)), 0.015, 0.06, 0.55, 0)), gloss=0.35, bump=n.bump(n.wave(0.10, 'X', at=n.uv()), 0.0015)))(*n.xyz(n.uv()), n.noise(0.006, 3, at=n.scale(n.obj(), (1, 0.04, 1))))); x0 = X + sum((0.085, 0.085, 0.080)[:i])
+        mesh('sw%d' % i, [(x0, Y, 0.03), (x0 + w, Y, 0.03), (x0 + w, Y + CELL, 0.03), (x0, Y + CELL, 0.03)], [(0, 1, 2, 3)], m, 180, [(0, 0), (1, 0), (1, 1), (0, 1)])
+    # flowers from above, 4 x 4 little squares: pansies in four colours, cyclamen, white heather, primroses, and leaves between
+    X, Y = cellat('flowers'); fg = mat('flg', make=lambda n: dict(col=n.ramp(n.noise(0.008, 4), [(0.35, '#1d3a16'), (0.7, '#3f6a2a')]), gloss=0.1)); mesh('flb', [(X, Y, 0.004), (X + CELL, Y, 0.004), (X + CELL, Y + CELL, 0.004), (X, Y + CELL, 0.004)], [(0, 1, 2, 3)], fg, 180); fl = lm('fl', '#2f5f22', '#43782e', '#5a8f3c', '#86a85c', 0.4, fade=1); g = random.Random(8); s4 = CELL / 4
+    def petal(cx, cy, a, L, W, z, m): c, s = math.cos(a), math.sin(a); fn = lambda U, V: (cx + c * V * L - s * (U - 0.5) * W * np.sin(np.clip(V * 0.80 + 0.12, 0, 1) * math.pi) ** 0.5, cy + s * V * L + c * (U - 0.5) * W * np.sin(np.clip(V * 0.80 + 0.12, 0, 1) * math.pi) ** 0.5, z + V * L * 0.12 + np.abs(U - 0.5) * L * 0.10); heapup(fn, 8, 9, m)
+    def pet(nm, a, b, blotch=None):
+        def make(n):
+            u, v, _ = n.xyz(n.uv()); q = n.mix(n.ramp(n.add(n.mul(v, 0.8), n.mul(n.noise(0.004, 3), 0.2)), [(0.15, a), (0.8, b)]), a, n.mul(n.map(n.math('SINE', n.mul(u, TAU * 5)), 0.4, 1.0), n.map(v, 0.3, 0.9, 0.35, 0)))
+            if blotch: q = n.mix(q, blotch, n.map(n.add(v, n.mul(n.math('SUBTRACT', n.noise(0.004, 2), 0.5), 0.3)), 0.42, 0.56, 1, 0))
+            return dict(col=q, gloss=0.15)
+        return mat(nm, make=make)
+    P4 = [(pet('pp', '#3c1a78', '#6a3fb0', '#160a2c'), pet('pp2', '#5a2f9c', '#8f66cc')), (pet('py', '#e8b400', '#ffd93a', '#3a1408'), pet('py2', '#f0c020', '#ffe468')), (pet('pw', '#e6e2ee', '#ffffff', '#3b1f70'), pet('pw2', '#ece9f2', '#ffffff')), (pet('pr', '#7a0f1c', '#b3202c', '#1c0508'), pet('pr2', '#9c1826', '#c83440'))]; eye = mat('eye', '#f2c21c', 0.3)
+    for r in range(4):
+        for c in range(4):
+            cx, cy = X + (c + 0.5) * s4, Y + (r + 0.5) * s4
+            if r < 2:      # (a pansy: two petals behind, two at the sides, a broad one below)
+                lo, hi = P4[c]; tw = g.uniform(-0.3, 0.3)
+                for i in range(5): leaf((cx, cy), g.uniform(0, 360), 0.034, 0.018, 0.005 + i * 0.0006, fl, 'round', rnd=g)
+                for a, L, W, z, m in ((62, 0.028, 0.030, 0.012, hi), (118, 0.028, 0.030, 0.013, hi), (14, 0.026, 0.028, 0.016, lo), (166, 0.026, 0.028, 0.017, lo), (270, 0.028, 0.038, 0.020, lo)): petal(cx, cy, math.radians(a) + tw, L, W, z, m)
+                ball('ey', 0.0030, eye, (cx, cy - 0.001, 0.025), sub=2)
+            elif r == 2:      # (cyclamen: a clump of swept-back petals; primroses)
+                if c < 2:
+                    m = pet('cy%d' % c, *(('#b0104e', '#e0427e') if c == 0 else ('#e8a0b8', '#fbe4ec')))
+                    for i in range(5): petal(cx + g.uniform(-.004, .004), cy - 0.018 + g.uniform(-.004, .004), math.radians(90 + (i - 2) * 24 + g.uniform(-6, 6)), 0.046, 0.017, 0.012 + 0.003 * (2 - abs(i - 2)), m)
+                    for i in range(4): leaf((cx, cy - 0.02), 200 + i * 45 + g.uniform(-15, 15), 0.024, 0.022, 0.008, fl, 'round', rnd=g)
+                else:
+                    m = pet('pm%d' % c, *(('#f2de6a', '#fff3a8') if c == 2 else ('#d8432a', '#f0705a')))
+                    for i in range(6): leaf((cx, cy), i * 60 + g.uniform(-12, 12), 0.036, 0.015, 0.005, fl, 'oval', rnd=g)
+                    for i in range(5): petal(cx, cy, i / 5 * TAU + 0.3, 0.024, 0.026, 0.012 + i * 0.0005, m)
+                    ball('ey', 0.0036, mat('eye2', '#d8a410', 0.3), (cx, cy, 0.018), (1, 1, 0.5), sub=2)
+            else:      # (heather: spikes of little bells, white, and pink; a leafy square; soil)
+                if c < 2:
+                    m = [mat('hb%d%d' % (c, i), q, 0.15) for i, q in enumerate((('#d8d6cc', '#f6f5ee') if c == 0 else ('#b0508a', '#d88ab4')))]
+                    for j in range(5):
+                        x0 = cx + (j - 2) * 0.011 + g.uniform(-.003, .003); an = math.radians(90 - (j - 2) * 7)
+                        for i in range(26): t = i / 26; ball('hb', 0.0028 * (1.1 - 0.5 * t), g.choice(m), (x0 + math.cos(an) * t * 0.05 + g.uniform(-.003, .003), cy - 0.028 + t * 0.054, 0.012 + g.random() * 0.006), sub=1)
+                elif c == 2:
+                    for i in range(46): leaf((cx + g.uniform(-.03, .03), cy + g.uniform(-.03, .03)), g.uniform(0, 360), 0.022, 0.012, 0.006 + i * 0.0003, fl, 'round', rnd=g)
+                else: mesh('soil', [(cx - s4 / 2, cy - s4 / 2, 0.015), (cx + s4 / 2, cy - s4 / 2, 0.015), (cx + s4 / 2, cy + s4 / 2, 0.015), (cx - s4 / 2, cy + s4 / 2, 0.015)], [(0, 1, 2, 3)], mat('soil', make=lambda n: (lambda f, q: dict(col=n.ramp(n.add(n.mul(f, 0.6), n.mul(q, 0.4)), [(0.3, '#17100b'), (0.6, '#3a2a1d'), (0.8, '#5d4733')]), gloss=0.04, bump=n.bump(f, 0.006)))(n.noise(0.006, 4), n.noise(0.02, 3))), 180)
+    # ivy: a trail growing up the square
+    X, Y = cellat('ivy'); iv = [lm('i0', '#1c3a1a', '#284a22', '#32572a', '#7a9468', 0.4, fade=1), lm('i1', '#2a5426', '#38682e', '#487a38', '#9ab488', 0.45, ribw=0.04, fade=1), lm('i2', '#37662e', '#4a7c38', '#5e8f46', '#b0c49a', 0.45, ribw=0.04, fade=1)]; g = random.Random(17)
+    for i in range(90): leaf((X + g.uniform(0.05, 0.95) * CELL, Y + g.uniform(-0.05, 0.95) * CELL), g.uniform(0, 360), 0.040, 0.034, 0.004 + i * 0.00005, iv[0], 'ivy', rnd=g)
+    for i in range(46): t = i / 46; leaf((X + (0.5 + g.uniform(-0.38, 0.38) * (1.05 - t * 0.6)) * CELL, Y + t * 0.86 * CELL), 90 + g.uniform(-75, 75), 0.044, 0.038, 0.014 + t * 0.012, g.choice(iv[1:]), 'ivy', rnd=g)
+    flush(); lows = {q.name for q in LOW.values() if not isinstance(q, str)}; onto(*[o for o in list(bpy.context.scene.collection.objects) if o.type == 'MESH' and o.name not in lows and o.name != 'ground'])      # (all of it baked on to the one flat square)
+
+
+# ------------------------------------------------------------------ PUTTING PLANTS TOGETHER FROM THE SHEET
+SHEET = 'op-leaves'
+def _fit():
+    """where a spot on the sheet (metres, -0.5 .. 0.5) is in its picture"""
+    D = np.load(os.path.join(WORK, 'out', SHEET + '.npz'))['v']; A = np.c_[D[:, 0], -D[:, 2], np.ones(len(D))]; return np.linalg.lstsq(A, D[:, 6:8], rcond=None)[0]
+class Plant:
+    """triangles that wear the sheet: built up a bit at a time, all in the thing's own metres (z up, front -y)"""
+    def __init__(s, seed=1): s.P, s.N, s.U, s.I = [], [], [], []; s.n = 0; s.g = np.random.default_rng(seed); s.fit = _fit()
+    def uv(s, k, q): X, Y = cellat(k); q = np.clip(np.asarray(q, 'f8'), 0.006, 0.994) if k != 'raw' else q; return np.c_[X + q[:, 0] * CELL, Y + q[:, 1] * CELL, np.ones(len(q))] @ s.fit
+    def add(s, P, N, k, q, F): P, N = np.asarray(P, 'f8'), np.asarray(N, 'f8'); N = N / np.maximum(np.linalg.norm(N, axis=1, keepdims=True), 1e-9); s.P.append(P); s.N.append(N); s.U.append(s.uv(k, q)); s.I.append(np.asarray(F) + s.n); s.n += len(P)
+    def tris(s): return sum(len(f) for f in s.I)
+    def spray(s, k, at, d, n, L, W=None, out=None, droop=0.16, fold=0.14, flip=False):
+        """a three-pointed spray of leaves from `at` along d, its face towards n; out: which way it's lit from (how the whole bush curves there)"""
+        d, n = np.asarray(d, 'f8'), np.asarray(n, 'f8'); d = d / np.linalg.norm(d); n = n - d * (n @ d); n = n / max(1e-9, np.linalg.norm(n)); r = np.cross(d, n); W = W or L * 0.95; q = np.array(TRIL); P = np.array([at + d * (v * L) + r * ((u - 0.5) * W) - n * (droop * L * v * v + fold * W * (abs(u - 0.5) * 2) ** 2) for u, v in q])
+        N = np.tile(n * 0.55 + (np.asarray(out) if out is not None else n) * 0.85, (6, 1)) + r * ((q[:, :1] - 0.5) * 0.5) + d * (q[:, 1:] - 0.4) * 0.35; q = q.copy()
+        if flip: q[:, 0] = 1 - q[:, 0]
+        s.add(P, N, k, q, [(0, 5, 4), (0, 4, 2), (4, 3, 2), (0, 2, 1)])
+    def lump(s, V, F, k, size=0.35, N=None, under=None, soft=0.0):
+        """a body covered in leaves: each face shows a random bit of square k (`under`: the ones that face down show that instead). size: how many metres a square covers. soft: its shine and shade as if it were rounder"""
+        V = np.asarray(V, 'f8'); K = np.zeros_like(V)
+        for f in F: q = np.cross(V[f[1]] - V[f[0]], V[f[2]] - V[f[0]]); K[list(f)] += q
+        K = K if N is None else np.asarray(N, 'f8')
+        for f in F:
+            A = V[list(f)]; x = A[1] - A[0]; lx = np.linalg.norm(x); x = x / max(lx, 1e-9); c = A[2] - A[0]; t = c @ x; h = np.linalg.norm(c - x * t); Q = np.array([(0, 0), (lx, 0), (t, h)]) / size; a = s.g.uniform(0, TAU); R = np.array([(math.cos(a), -math.sin(a)), (math.sin(a), math.cos(a))]); Q = Q @ R.T; Q -= Q.min(0); m = Q.max(); Q = Q / max(1, m / 0.98); m = Q.max(0); Q = Q + s.g.uniform(0, 1, 2) * (0.99 - m) + 0.005
+            fn = np.cross(A[1] - A[0], A[2] - A[0]); s.add(A, K[list(f)], under if under and fn[2] < -0.25 * np.linalg.norm(fn) else k, Q, [(0, 1, 2)])
+    def tube(s, P, R, k='bark', side=5, u=(0.0, 0.48), grow=0.5):
+        """a trunk or a branch through P, R thick; u: which strip of the bark square"""
+        P = [np.asarray(p, 'f8') for p in P]; n = len(P); V, N, Q = [], [], []; h = 0; ref = np.array((1.0, 0.13, 0.0))
+        for i, p in enumerate(P):
+            d = P[min(n - 1, i + 1)] - P[max(0, i - 1)]; d = d / np.linalg.norm(d); a = ref - d * (ref @ d); a = a / np.linalg.norm(a); b = np.cross(d, a); h += 0 if i == 0 else np.linalg.norm(p - P[i - 1]) / grow
+            for j in range(side + 1): t = j / side * TAU; w = a * math.cos(t) + b * math.sin(t); V.append(p + w * R[i]); N.append(w); m = h % 2; Q.append((u[0] + (u[1] - u[0]) * j / side, (m if m <= 1 else 2 - m) if False else (0.02 if i % 2 == 0 else 0.98)))
+        s.add(V, N, k, Q, [f for i in range(n - 1) for j in range(side) for a, b in ((i * (side + 1) + j, (i + 1) * (side + 1) + j),) for f in ((a, a + 1, b + 1), (a, b + 1, b))])
+    def strap(s, k, at, d, n, L, w, u=(0, 0.33), seg=3, bend=0.5, taper=(1, 1.1, 0.8, 0), out=None, tip=1.0, sag=(0, 0, -1), fold=0.0):
+        """a blade, a sword leaf: from `at` along d, bending down as it goes"""
+        d, n = np.asarray(d, 'f8'), np.asarray(n, 'f8'); d = d / np.linalg.norm(d); n = n - d * (n @ d); n = n / np.linalg.norm(n); r = np.cross(d, n); p = np.array(at, 'f8'); V, N, Q, F = [], [], [], []; sg = np.asarray(sag, 'f8')
+        for i in range(seg + 1):
+            t = i / seg; ww = w * float(np.interp(t, np.linspace(0, 1, len(taper)), taper)); nn = np.cross(r, d) * -1; nn = nn if nn @ n > 0 else -nn; lit = nn * 0.5 + (np.asarray(out) if out is not None else nn)
+            if i == seg and taper[-1] == 0: V.append(p.copy()); N.append(lit); Q.append(((u[0] + u[1]) / 2, tip))
+            else: V += [p - r * ww / 2, p + r * ww / 2]; N += [lit - r * 0.4, lit + r * 0.4]; Q += [(u[0], t * tip), (u[1], t * tip)]
+            if i: a = (i - 1) * 2; F += [(a, a + 1, 2 * i)] if i == seg and taper[-1] == 0 else [(a, a + 1, a + 3), (a, a + 3, a + 2)]
+            p = p + d * L / seg; d = d + sg * bend * (i + 1) / seg; d = d / np.linalg.norm(d)
+        s.add(V, N, k, Q, F)
+    def tile(s, k, c, ux, uy, q0, q1, out=None):
+        """a flat square bit of the sheet (q0..q1 of its square), its middle at c, ux and uy its half sides"""
+        c, ux, uy = (np.asarray(a, 'f8') for a in (c, ux, uy)); n = np.cross(ux, uy); n = n / np.linalg.norm(n); s.add([c - ux - uy, c + ux - uy, c + ux + uy, c - ux + uy], np.tile(n if out is None else np.asarray(out, 'f8'), (4, 1)), k, [(q0[0], q0[1]), (q1[0], q0[1]), (q1[0], q1[1]), (q0[0], q1[1])], [(0, 1, 2), (0, 2, 3)])
+    def done(s): P = np.concatenate(s.P); P[:, 2] = np.maximum(P[:, 2], 0.0); return P, np.concatenate(s.N), np.concatenate(s.U), np.concatenate(s.I)
+def ico(sub, c, r, wob=0.0, size=0.3, seed=1, floor=None):
+    """a lumpy ball: r = its three half sizes"""
+    b = bmesh.new(); bmesh.ops.create_icosphere(b, subdivisions=sub, radius=1); V = np.array([v.co[:] for v in b.verts]); F = [[v.index for v in f.verts] for f in b.faces]; b.free(); V = V * (1 + noise(V * np.asarray(r) + seed * 3.1, size, seed, 2)[:, None] * wob) * np.asarray(r) + np.asarray(c)
+    if floor is not None: V[:, 2] = np.maximum(V[:, 2], floor)
+    return V, F
+def spots(n, g, lo=-0.3, hi=1.0):
+    """n directions spread evenly over a ball, from lo to hi of its height"""
+    return [(lambda z, a: np.array((math.cos(a) * math.sqrt(max(0, 1 - z * z)), math.sin(a) * math.sqrt(max(0, 1 - z * z)), z)))(lo + (hi - lo) * (i + 0.5) / n + g.uniform(-0.03, 0.03), i * 2.39996 + g.uniform(-0.25, 0.25)) for i in range(n)]
+def crown(pl, balls, keys, L, n, seed, lift=0.55, lo=-0.55, inn=0.80, mid=None, spread=0.25):
+    """sprays all over a lot of lumps run together: balls = [(middle, half sizes)]. The ones that'd be inside another lump aren't put in"""
+    g = np.random.default_rng(seed); mid = np.asarray(mid) if mid is not None else np.mean([b[0] for b in balls], 0); A = [(lambda r: r[0] * r[1] + r[2] * (r[0] + r[1]) / 2)(b[1]) for b in balls]; L2 = []
+    def fill(over):
+        out = []
+        for (c, r), a in zip(balls, A):
+            c, r = np.asarray(c, 'f8'), np.asarray(r, 'f8')
+            for d in spots(max(4, int(round(n * over * a / sum(A)))), g, lo):
+                p = c + d * r
+                if any(np.linalg.norm((p - np.asarray(c2)) / np.asarray(r2)) < 0.93 for c2, r2 in balls if c2 is not c and not np.allclose(c2, c)): continue
+                out.append((c, r, d))
+        return out
+    over = 1.0
+    for _ in range(12):
+        L2 = fill(over)
+        if len(L2) >= n: break
+        over *= max(1.04, n / max(1, len(L2)))
+    g.shuffle(L2) if len(L2) > n else None
+    for c, r, d in L2[:n]:
+        nn = d / r; nn = nn / np.linalg.norm(nn); t = np.array((0, 0, 1.0)) - nn * nn[2]; t = t / max(1e-6, np.linalg.norm(t)) if np.linalg.norm(t) > 0.15 else np.array((math.cos(g.uniform(0, TAU)), math.sin(g.uniform(0, TAU)), 0)); sd = np.cross(nn, t); a = g.normal(0, 0.55); t = t * math.cos(a) + sd * math.sin(a); l = L * g.uniform(0.8, 1.2)
+        dd = nn * lift * g.uniform(0.7, 1.5) + t; dd = dd / np.linalg.norm(dd); face = nn + np.array((0, 0, 0.25)); out = c + d * r - mid; out = out / np.linalg.norm(out) * 0.6 + nn * 0.5 + (0, 0, 0.12)
+        low = np.clip((0.12 - (c + d * r)[2] / max(b[0][2] + b[1][2] for b in balls)) / 0.12, 0, 1); dd = dd * (1 - low) + (nn * (1, 1, 0) + (0, 0, 0.35)) * low; dd /= np.linalg.norm(dd)      # (the lowest ones reach out over the ground)
+        pl.spray(keys[int(g.integers(len(keys)))], c + d * r * inn - t * l * (0.35 - spread * 0.3), dd, face, l, l * g.uniform(0.85, 1.1), out, flip=g.random() < 0.5)
+
+def write_npz(id, T, pl, extra=None):
+    """the game's file for a plant: its shape, and whose picture it wears. (Its own picture's a dot: for a pack.py that doesn't know about 'pic')"""
+    from PIL import Image
+    P, K, U, I = pl.done(); W = np.c_[P[:, 0], P[:, 2], -P[:, 1], K[:, 0], K[:, 2], -K[:, 1], U]; Q = np.round(W * ([20000] * 3 + [60] * 3 + [4000] * 2)).astype('i8'); _, first, inv = np.unique(Q, axis=0, return_index=True, return_inverse=True); ordr = np.argsort(first); rk = np.empty_like(ordr); rk[ordr] = np.arange(len(ordr)); V, J = W[first[ordr]].astype('f4'), rk[inv.ravel()][I].astype('u4').ravel()
+    out = os.path.join(WORK, 'out', id)
+    if extra is None:
+        lo, hi = V[:, :3].min(0), V[:, :3].max(0); meta = dict(id=id, set=T['set'], tex=64, pic=SHEET, size=[round(float(x), 5) for x in hi - lo], tris=len(J) // 3, glass=0); np.savez_compressed(out + '.npz', meta=json.dumps(meta), v=V, i=J)
+        for s in 'cn': Image.open(os.path.join(WORK, 'out', f'{SHEET}_{s}.png')).resize((64, 64)).save(f'{out}_{s}.png')
+    else:
+        D = dict(np.load(out + '.npz')); meta = json.loads(str(D['meta'])); A = np.concatenate([D['v'][:, :3], V[:, :3]]); lo, hi = A.min(0), A.max(0); meta.update(pic2=SHEET, size=[round(float(x), 5) for x in hi - lo], tris=(len(D['i']) + len(J)) // 3); D.update(meta=json.dumps(meta), v2=V, i2=J); np.savez_compressed(out + '.npz', **D)
+    return meta, V, J
+def look(id, T):
+    """a picture of it from what's in its file"""
+    from PIL import Image
+    bpy.ops.wm.read_factory_settings(use_empty=True); s = _scene(); D = np.load(os.path.join(WORK, 'out', id + '.npz')); meta = json.loads(str(D['meta'])); pic = lambda i, c: np.asarray(Image.open(os.path.join(WORK, 'out', f'{i}_{c}.png')).convert('RGB').resize((768, 768)), 'f4') / 255; one = 'pic2' not in meta; a = meta.get('pic') or id
+    enc, nn = pic(a, 'c'), pic(a, 'n'); V, J = D['v'], D['i'].astype(int); U = V[:, 6:8].copy()
+    if not one: enc, nn = (np.concatenate([p, pic(meta['pic2'], c)], 1) for p, c in ((enc, 'c'), (nn, 'n'))); U[:, 0] /= 2; U2 = D['v2'][:, 6:8].copy(); U2[:, 0] = U2[:, 0] / 2 + 0.5; J = np.r_[J, D['i2'].astype(int) + len(V)]; V = np.concatenate([V, D['v2']]); U = np.concatenate([U, U2])
+    F = J.reshape(-1, 3); me = bpy.data.meshes.new('g'); me.from_pydata([(p[0], -p[2], p[1]) for p in V[:, :3].tolist()], [], F.tolist()); me.update(); l = me.uv_layers.new(name='bake'); l.data.foreach_set('uv', np.c_[U[J, 0], 1 - U[J, 1]].astype('f').ravel()); me.normals_split_custom_set([(k[0], -k[2], k[1]) for k in (V[J, 3:6] / np.maximum(1e-9, np.linalg.norm(V[J, 3:6], axis=1, keepdims=True))).tolist()]); o = bpy.data.objects.new('L', me); s.collection.objects.link(o)
+    size = np.array(meta['size'])[[0, 2, 1]]; base.view({**T, 'ref': T['ref'] + '_none'}, o, None, [], [], [], None, float(size.max()), size, enc, nn)
+def together(ids, out='_op'):
+    """the plants need no baking: `more_op.py asm id id` just puts them together (a second each, no turn to wait for) and draws them simply, near and from further off"""
+    from PIL import Image
+    rows = []
+    for i in ids:
+        T = THINGS[i]; bpy.ops.wm.read_factory_settings(use_empty=True); LOW.clear(); T['fn'](); pl = T.pop('plant', None)
+        if T.get('leafy'): write_npz(i, T, pl)
+        elif pl is not None and os.path.exists(os.path.join(WORK, 'out', i + '.npz')): write_npz(i, T, pl, True)
+        m = json.loads(str(np.load(os.path.join(WORK, 'out', i + '.npz'))['meta'])); print(i, m['tris'], 'triangles', m['size'], flush=True); rows.append(np.concatenate([paintit(i, a, e, z) for a, e, z in ((25, 12, 1), (150, 8, 1), (250, 35, 1), (25, 4, 0.22))], 1))
+    Image.fromarray(np.concatenate(rows, 0)).save(os.path.join(WORK, 'view', out + '.png'))
+def paintit(i, az, el, zoom, W=340):
+    from PIL import Image
+    D = np.load(os.path.join(WORK, 'out', i + '.npz')); m = json.loads(str(D['meta'])); tex = lambda q: np.asarray(Image.open(os.path.join(WORK, 'out', q + '_c.png')).convert('RGB'), 'f4') / 255; L = [(D['v'], D['i'], tex(m.get('pic') or i))] + ([(D['v2'], D['i2'], tex(m['pic2']))] if 'v2' in D else []); im = np.tile(np.array((0.62, 0.70, 0.80)), (W, W, 1)); zb = np.full((W, W), 1e9); a, e = math.radians(az), math.radians(el); f = -np.array((math.sin(a) * math.cos(e), math.sin(e), math.cos(a) * math.cos(e))); r = np.cross(f, (0, 1, 0)); r /= np.linalg.norm(r); u = np.cross(r, f); sz = np.array(m['size']); k = W * 0.86 / max(sz[1] + 0.2 * sz[0], math.hypot(sz[0], sz[2])) * zoom; sun = np.array((0.45, 0.72, 0.53)); sun /= np.linalg.norm(sun)
+    for V, I, X in L:
+        P = V[:, :3] - (0, sz[1] / 2, 0); sx, sy, sd = W / 2 + P @ r * k, W / 2 - P @ u * k, P @ f; N = V[:, 3:6]; h = X.shape[0]
+        for t in I.reshape(-1, 3).astype(int):
+            x, y = sx[t], sy[t]; x0, x1, y0, y1 = max(0, int(x.min())), min(W - 1, int(x.max()) + 1), max(0, int(y.min())), min(W - 1, int(y.max()) + 1); ar = (x[1] - x[0]) * (y[2] - y[0]) - (x[2] - x[0]) * (y[1] - y[0])
+            if x1 < x0 or y1 < y0 or abs(ar) < 1e-6: continue
+            gx, gy = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5); b1 = ((gx - x[0]) * (y[2] - y[0]) - (x[2] - x[0]) * (gy - y[0])) / ar; b2 = ((x[1] - x[0]) * (gy - y[0]) - (gx - x[0]) * (y[1] - y[0])) / ar; b0 = 1 - b1 - b2; d = b0 * sd[t[0]] + b1 * sd[t[1]] + b2 * sd[t[2]]; ok = (b0 >= 0) & (b1 >= 0) & (b2 >= 0) & (d < zb[y0:y1 + 1, x0:x1 + 1])
+            if not ok.any(): continue
+            B = np.stack((b0[ok], b1[ok], b2[ok]), 1); uv = B @ V[t, 6:8]; n = B @ N[t]; n /= np.maximum(1e-9, np.linalg.norm(n, axis=1, keepdims=True)); fn = np.cross(V[t[1], :3] - V[t[0], :3], V[t[2], :3] - V[t[0], :3]); n = n * (1 if fn @ f < 0 else -1); c = X[np.clip((uv[:, 1] * h).astype(int), 0, h - 1), np.clip((uv[:, 0] * h).astype(int), 0, h - 1)] ** 2.2; l = 0.55 + 0.30 * n[:, 1] + 1.0 * np.maximum(0, n @ sun); q = im[y0:y1 + 1, x0:x1 + 1]; q[ok] = np.clip(c * l[:, None], 0, 1) ** (1 / 2.2); zb[y0:y1 + 1, x0:x1 + 1][ok] = d[ok]
+    hit = zb < 1e8; print('   %-16s from %3d,%2d: covers %5.2f%%, colour' % (i, az, el, hit.mean() * 100), ((im[hit] ** 2.2).mean(0) ** (1 / 2.2) * 255).round().astype(int)); return (np.clip(im, 0, 1) * 255).astype('u1')
+_finish = base.finish
+def finish2(T, quick=False):
+    t0 = time.time(); pl = T.pop('plant', None)
+    if T.get('leafy'): meta, V, J = write_npz(T['id'], T, pl)
+    else:
+        _finish(T, quick)
+        if quick or pl is None: return
+        meta, V, J = write_npz(T['id'], T, pl, True)
+    look(T['id'], T); print(f"{T['id']:16s} {meta['tris']} tris, leaves from the sheet, {meta['size'][0] * 100:.0f} x {meta['size'][2] * 100:.0f} x {meta['size'][1] * 100:.0f} cm high; {time.time() - t0:.0f} s", flush=True)
+base.finish = finish2
+def plant(id, pl): THINGS[id]['plant'] = pl
+
+
+# ------------------------------------------------------------------ the park's plants
+@thing('op-shrub-1', set='sandybay', tex=64, leafy=True, view=(20, 14))
+def shrub1():      # loose laurel, 90 cm
+    p = Plant(3); g = p.g; B = [((0.02, 0.0, 0.44), (0.33, 0.31, 0.38)), ((-0.02, 0.02, 0.18), (0.38, 0.36, 0.26))]; p.lump(*ico(1, (0, 0, 0.36), (0.32, 0.31, 0.42), 0.25, 0.3, 4, 0.0), 'dark', 0.42)
+    crown(p, B, ['laurel1', 'laurel2'], 0.33, 60, 5, lift=0.75, lo=-0.60, mid=(0, 0, 0.2))
+    for i in range(6): a = i * 1.05 + 0.4; d = np.array((math.cos(a) * 0.35, math.sin(a) * 0.35, 1)); p.spray('laurel1' if i % 2 else 'laurel2', np.array((math.cos(a) * 0.13, math.sin(a) * 0.13, 0.57 + 0.06 * (i % 3))), d, (math.cos(a), math.sin(a), 0.5), 0.31, 0.28, (math.cos(a) * 0.4, math.sin(a) * 0.4, 0.9))
+    plant('op-shrub-1', p)
+@thing('op-shrub-2', set='sandybay', tex=64, leafy=True, view=(20, 14))
+def shrub2():      # a clipped box dome, 72 cm
+    p = Plant(4); dome(p, (0, 0, 0), 0.40, 0.70, 13, 6, 46, 6); plant('op-shrub-2', p)
+def dome(p, c, r, h, seg, rings, n, seed, tip=0.115, wob=0.05, size=0.34):
+    """clipped: a rounded body, close all over with little leaves, and sprigs just breaking its edge"""
+    c = np.asarray(c, 'f8'); V, F = [], []; pr = [(math.sin(math.radians(a)), 1 - (1 - math.cos(math.radians(a))) * 0.52) for a in np.linspace(0, 128, rings + 1)]; top = 1.0; bot = pr[-1][1]
+    for j, (rr, z) in enumerate(pr):
+        for i in range(1 if j == 0 else seg): a = (i + (j % 2) * 0.5) / seg * TAU; V.append((math.cos(a) * rr * r, math.sin(a) * rr * r, (z - bot) / (top - bot) * h))
+    V = np.array(V); k = V.copy(); V = V * (1 + noise(V + seed, 0.3, seed, 2)[:, None] * wob * np.array([[1, 1, 0.5]])); at = lambda j, i: 0 if j == 0 else 1 + (j - 1) * seg + i % seg
+    for i in range(seg): F.append((0, at(1, i), at(1, i + 1)))
+    for j in range(1, rings):
+        for i in range(seg): a, b, d, e = at(j, i), at(j, i + 1), at(j + 1, i), at(j + 1, i + 1); F += [(a, d, b), (b, d, e)] if j % 2 else [(a, d, e), (a, e, b)]
+    N = np.c_[k[:, :2] / r ** 2, (k[:, 2] - h * 0.42) / (h * 0.6) ** 2]; p.lump(V + c, F, 'box', size, N)
+    g = p.g
+    for d in spots(n, g, -0.55, 1):
+        q = np.array((d[0] * r, d[1] * r, h * 0.45 + d[2] * h * 0.55)); nn = np.array((d[0] / r, d[1] / r, d[2] / (h * 0.55))); nn /= np.linalg.norm(nn); t = np.array((0, 0, 1.0)) - nn * nn[2]; t = t / np.linalg.norm(t) if np.linalg.norm(t) > 0.2 else np.array((math.cos(d[0] * 40), math.sin(d[0] * 40), 0)); sd = np.cross(nn, t); a = g.normal(0, 0.8); t = t * math.cos(a) + sd * math.sin(a); l = tip * g.uniform(0.8, 1.25)
+        p.spray('boxtip', c + q * (0.95, 0.95, 0.955) - t * l * 0.3, t + nn * g.uniform(0.25, 0.6), nn, l, l, nn, droop=0.05, fold=0.10)
+@thing('op-shrub-3', set='sandybay', tex=64, leafy=True, view=(20, 16))
+def shrub3():      # gold-edged euonymus, low and wide, 52 cm
+    p = Plant(5); B = [((-0.12, 0.02, 0.18), (0.31, 0.32, 0.28)), ((0.20, -0.04, 0.15), (0.26, 0.29, 0.23))]; V, F = ico(1, (0.02, 0, 0.17), (0.42, 0.33, 0.25), 0.25, 0.3, 4, 0.0); p.lump(V, F, 'dark', 0.4)
+    crown(p, B, ['euon1', 'euon2'], 0.265, 66, 7, lift=0.7, lo=-0.50, mid=(0, 0, 0.05)); plant('op-shrub-3', p)
+@thing('op-tree-1', set='sandybay', tex=64, leafy=True, view=(20, 6))
+def tree1():      # a round-headed evergreen, 6.5 m
+    p = Plant(6); lean = lambda z: np.array((0.10 * math.sin(z * 0.8), 0.05 * math.sin(z * 1.1 + 1), z)); p.tube([lean(z) for z in (0, 0.35, 1.2, 2.4, 3.6)], (0.21, 0.145, 0.12, 0.105, 0.07), side=7); fork = lean(1.9)
+    for a, e, l in ((0.4, 1.0, 1.5), (2.5, 1.1, 1.5), (4.4, 0.9, 1.4)): d = np.array((math.cos(a) * math.cos(e), math.sin(a) * math.cos(e), math.sin(e))); p.tube([fork, fork + d * l * 0.5, fork + d * l + (0, 0, 0.2)], (0.075, 0.055, 0.03), side=4)
+    B = [((0.0, 0.05, 4.7), (1.55, 1.5, 1.6)), ((1.05, 0.25, 3.7), (1.15, 1.15, 0.95)), ((-1.0, 0.45, 3.85), (1.15, 1.1, 1.0)), ((-0.15, -1.05, 3.65), (1.2, 1.05, 0.95)), ((0.2, 0.0, 5.6), (0.95, 0.95, 0.85))]
+    for i, (c, r) in enumerate(B): p.lump(*ico(1, c, np.array(r) * 0.90, 0.22, 0.9, i + 2), 'box', 1.05, under='dark')
+    n = (1090 - p.tris()) // 4; crown(p, B, ['boxtip'], 0.78, n, 8, lift=0.6, lo=-0.8, mid=(0, 0, 3.6)); plant('op-tree-1', p)
+@thing('op-tree-2', set='sandybay', tex=64, leafy=True, view=(20, 6))
+def tree2():      # a silvery, airy one on three stems, 4.5 m
+    p = Plant(7); G = (0.52, 0.98); tops = []
+    for i, (a, o, h) in enumerate(((0.5, 0.55, 3.5), (2.7, 0.5, 3.1), (4.6, 0.45, 2.7))):
+        c, s = math.cos(a), math.sin(a); q = [np.array((c * (0.05 + o * t ** 1.4), s * (0.05 + o * t ** 1.4), h * t)) for t in (0, 0.28, 0.62, 1)]; p.tube(q, (0.062, 0.045, 0.034, 0.014), side=5, u=G); tops.append(q)
+    B = [((0.35, 0.2, 3.35), (0.75, 0.7, 1.05)), ((-0.45, 0.25, 2.85), (0.75, 0.7, 0.85)), ((0.0, -0.45, 2.5), (0.75, 0.7, 0.80)), ((0.7, -0.2, 2.3), (0.55, 0.55, 0.55)), ((-0.65, -0.35, 2.15), (0.5, 0.5, 0.5))]
+    for i, (c, r) in enumerate(B[:3]): p.lump(*ico(1, c, np.array(r) * 0.70, 0.3, 0.5, i + 2), 'olive1', 0.85, under='dark')
+    n = (1090 - p.tris()) // 4; crown(p, B, ['olive1', 'olive2'], 0.62, n, 9, lift=0.95, lo=-0.85, mid=(0, 0, 2.0), inn=0.70); plant('op-tree-2', p)
+@thing('op-grass', set='sandybay', tex=64, leafy=True, view=(20, 10))
+def grass():      # reeds: an ornamental grass gone gold for the winter, its plumes still up (there are thousands of them: every triangle counts)
+    p = Plant(8); g = p.g
+    for i in range(25):
+        a = i * 2.39996 + g.uniform(-0.2, 0.2); t = (i + 0.5) / 25; o = np.array((math.cos(a), math.sin(a), 0)); L = g.uniform(0.62, 1.0) * (1.05 - 0.3 * t); u0 = (0, 1, 1, 2, 2, 3)[int(g.integers(6))] * 0.136; p.strap('grass', o * 0.12 * t ** 0.5, o * (0.12 + 0.75 * t) + (0, 0, 1), o, L, 0.048, (u0 + 0.01, u0 + 0.126), 2, 0.75 + 0.5 * t, (0.8, 1.0, 0), out=o * 0.6 + (0, 0, 0.7))
+    for i in range(7):
+        a = i * 2.39996 + 0.7; o = np.array((math.cos(a), math.sin(a), 0)); t = (i + 0.5) / 7; d = o * (0.06 + 0.32 * t) + (0, 0, 1); d /= np.linalg.norm(d); at = o * 0.05; L = g.uniform(0.80, 1.0) - 0.14 * t; r = np.cross(d, o); r /= np.linalg.norm(r); e = at + d * L; w = 0.009; h = 0.36 * g.uniform(0.85, 1.15); q = e - d * 0.05; s = np.cross(r, d) * math.cos(i) + r * math.sin(i)
+        p.add([at - r * w, at + r * w, e], np.tile(o * 0.5 + (0, 0, 0.8), (3, 1)), 'grass', [(0.42, 0.1), (0.52, 0.1), (0.47, 0.9)], [(0, 1, 2)]); p.strap('grass', q, d, s, h, 0.085, (0.60, 0.945), 2, 0.35, (0.30, 1.0, 0), out=o * 0.5 + (0, 0, 0.8), tip=0.98, sag=o * 0.6 - (0, 0, 0.8))
+    plant('op-grass', p)
+
+# ---- THE FAR ONES (id-far): the same shape, size and colours in a tenth of the triangles, for more than about 35 m away
+def wrap(p, near, c, sub, k, size, q=0.86, zlo=0.0, shade=None, puff=1.0):
+    """a ball pulled in to fit round the near one's leaves (its shape exactly, seen from far off)"""
+    D = np.load(os.path.join(WORK, 'out', near + '.npz')); P = D['v'][:, :3][:, [0, 2, 1]] * (1, -1, 1); P = P[P[:, 2] > zlo]; c = np.asarray(c, 'f8'); R = P - c; L = np.linalg.norm(R, axis=1); U = R / L[:, None]; V, F = ico(sub, (0, 0, 0), (1, 1, 1)); V /= np.linalg.norm(V, axis=1, keepdims=True); W = []
+    for v in V: w = U @ v; m = w > (0.90 if sub else 0.82); m = m if m.sum() > 5 else w > np.sort(w)[-6]; W.append(np.quantile(L[m] * w[m], q))
+    p.lump(V * np.array(W)[:, None] * puff + c, F, k, size, under=shade); return P
+def far(id, near, fn): THINGS[id] = dict(fn=lambda: (lambda p: (fn(p), plant(id, p)))(Plant(5)), id=id, set='sandybay', tex=64, tris=100, ref=id, ao=0.8, cage=None, view=(20, 8), leafy=True)
+def ftree1(p):
+    p.tube([(0, 0, 0), (0.08, 0.05, 3.3)], (0.17, 0.10), side=4)
+    for a in (0.4, 2.5, 4.4): p.tube([(0.1, 0.02, 1.9), (0.1 + 0.95 * math.cos(a), 0.02 + 0.95 * math.sin(a), 3.2)], (0.06, 0.04), side=3)
+    wrap(p, 'op-tree-1', (0.0, 0, 4.4), 1, 'boxtip', 1.5, 0.90, 2.9); crown(p, [((0, 0, 4.5), (1.9, 1.7, 1.6))], ['boxtip'], 1.0, 4, 8, mid=(0, 0, 3.6), lo=0.0)
+far('op-tree-1-far', 'op-tree-1', ftree1)
+def ftree2(p):
+    for i, (a, o, h) in enumerate(((0.5, 0.45, 2.7), (2.7, 0.4, 2.4), (4.6, 0.3, 2.0))): p.tube([(0.05 * math.cos(a), 0.05 * math.sin(a), 0), (o * math.cos(a), o * math.sin(a), h)], (0.058, 0.036), side=3, u=(0.52, 0.98))
+    wrap(p, 'op-tree-2', (0.0, 0.0, 2.9), 1, 'olive1', 0.85, 0.80, 1.7); crown(p, [((0.05, 0, 2.9), (1.05, 0.95, 1.15))], ['olive1', 'olive2'], 0.7, 5, 9, mid=(0, 0, 2.0), lo=-0.5)
+far('op-tree-2-far', 'op-tree-2', ftree2)
+def fsh1(p): wrap(p, 'op-shrub-1', (0, 0, 0.42), 0, 'laurel2', 0.55, 0.88); crown(p, [((0, 0, 0.42), (0.34, 0.34, 0.42))], ['laurel1', 'laurel2'], 0.42, 5, 5, mid=(0, 0, 0.2), lo=-0.2)
+far('op-shrub-1-far', 'op-shrub-1', fsh1)
+far('op-shrub-2-far', 'op-shrub-2', lambda p: dome(p, (0, 0, 0), 0.41, 0.69, 8, 2, 0, 5, wob=0.0, size=0.34))
+def fsh3(p): wrap(p, 'op-shrub-3', (0, 0, 0.20), 0, 'euon1', 0.5, 0.88); crown(p, [((0, 0, 0.2), (0.42, 0.34, 0.27))], ['euon1', 'euon2'], 0.32, 4, 7, mid=(0, 0, 0.05), lo=-0.1)
+far('op-shrub-3-far', 'op-shrub-3', fsh3)
+
+
+# ------------------------------------------------------------------ the park's furniture
+BLK = lambda: paint('blackp', '#1d1f21', 0.5, '#6b675e', 0.22)
+@thing('op-lamp', set='sandybay', tex=192, tris=400, cage=0.02, view=(35, 8), origin=(0, 0, 0))
+def lamp():      # the park's black lamp column: a door in its base, a flat lamp head on a short arm (to the front)
+    m = BLK(); fine = paint('blackf', '#1d1f21', 0.5, '#6b675e', 0.22); fine['texel'] = 1.8; prof = [(0.150, 0), (0.150, 0.018), (0.098, 0.030), (0.092, 0.05), (0.092, 1.02), (0.086, 1.06), (0.062, 1.12), (0.058, 1.20), (0.044, 4.50), (0.044, 4.62)]
+    o = light(lathe('col', prof, [m, fine], 72, None, 35, [1, 1, 1, 1, 0, 0, 0, 0, 0]), lathe('col_lo', [prof[i] for i in (1, 2, 4, 6, 7, 9)], [m, fine], 10, None, 35, [1, 1, 0, 0, 0])); cyl('cap', 0.044, 0.030, 0.02, m, (0, 0, 4.62), seg=24, lo=10)
+    onto(box('door', (0.095, 0.012, 0.36), fine, (0, -0.088, 0.62), r=0.006)); onto(box('dgap', (0.105, 0.004, 0.37), mat('gap', '#050505', 0.1), (0, -0.0885, 0.62))); onto(ball('lock', 0.010, steel('st'), (0.030, -0.096, 0.62), (1, 0.5, 1), sub=3)); onto(box('plate', (0.05, 0.004, 0.032), mat('yl', '#d8b52a', 0.4, texel=1.8), (0, -0.092, 0.90), r=0.001)); onto(box('num', (0.062, 0.004, 0.05), mat('wt', '#e8e8e4', 0.4), (0, -0.064, 1.62), r=0.001)); [onto(torus('band%d' % i, 0.060 - i * 0.004, 0.004, steel('st'), (0, 0, z), seg=48, side=8)) for i, z in enumerate((1.50, 1.74))]
+    bar('arm', [(0, 0, 4.55), (0, -0.16, 4.585), (0, -0.30, 4.600)], 0.024, m, 0, lo=5); hp = [(-0.075, -0.30), (-0.115, -0.40), (-0.125, -0.62), (-0.110, -0.70), (0.110, -0.70), (0.125, -0.62), (0.115, -0.40), (0.075, -0.30)]
+    def head(nm, z0, z1, k, mm): n = len(hp); V = [(x, y, z0) for x, y in hp] + [(x * k, -0.5 + (y + 0.5) * k, z1) for x, y in hp]; return mesh(nm, V, [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))] + [((i + 1) % n, i, n + i, n + (i + 1) % n) for i in range(n)], mm, 35)
+    same(head('head', 4.575, 4.625, 0.90, m)); [onto(box('fin%d' % i, (0.13, 0.006, 0.012), m, (0, -0.42 - i * 0.022, 4.628))) for i in range(9)]
+    glow = mat('led', make=lambda n: (lambda x, y, z: dict(col=n.mix('#e9e4d2', '#fffdf2', n.map(n.voronoi(0.03, rand=0.0), 0.15, 0.4, 1, 0)), gloss=0.6))(*n.xyz()), texel=1.6); same(mesh('glass', [(-0.095, -0.665, 4.573), (0.095, -0.665, 4.573), (0.095, -0.40, 4.573), (-0.095, -0.40, 4.573)], [(3, 2, 1, 0)], glow, None))
+@thing('op-bench', set='sandybay', tex=192, tris=300, cage=0.012, view=(28, 16), origin=(0, 0, 0))
+def bench():      # slatted hardwood on two black iron ends, 1.6 m; the seat's top is 0.48 up
+    w = timber('slat', '#5b3d24', '#7f5836', '#a0784e', 'X', 0.2, grey=0.35); m = BLK()
+    for i, y in enumerate((-0.185, -0.065, 0.055)): box('seat%d' % i, (1.6, 0.108, 0.034), w, (0, y, 0.463 + 0.004 * (1 - i)), r=0.007, lo=0)
+    for i, (z, y) in enumerate(((0.60, 0.150), (0.73, 0.180), (0.86, 0.210))): box('back%d' % i, (1.6, 0.030, 0.095), w, (0, y, z), (-13, 0, 0), r=0.007, lo=0)
+    F = [(-0.25, 0), (-0.19, 0), (-0.165, 0.10), (-0.10, 0.36), (0.09, 0.36), (0.17, 0.10), (0.21, 0), (0.27, 0), (0.215, 0.20), (0.155, 0.44), (0.255, 0.91), (0.215, 0.92), (0.125, 0.52), (0.105, 0.445), (-0.165, 0.445), (-0.20, 0.64), (0.13, 0.655), (0.135, 0.695), (-0.255, 0.68), (-0.215, 0.42)]
+    for s in (-1, 1): o = slab('end%d' % s, F[::-1], 0.045, m, bevel=0.006, seg=3, lo=0); place(o, (0, 0, 0), (0, 0, 90)); place(o, (s * 0.70, 0, 0)); [onto(ball('bolt%d%d' % (s, i), 0.009, steel('st'), (s * 0.70, y, z), (1, 1, 0.5) if i < 3 else (1, 0.5, 1), sub=2)) for i, (y, z) in enumerate(((-0.185, 0.485), (-0.065, 0.481), (0.055, 0.477), (0.132, 0.60), (0.162, 0.73), (0.192, 0.86)))]
+@thing('op-bin', set='sandybay', tex=192, tris=260, cage=0.02, view=(28, 12), origin=(0, 0, 0))
+def bin():      # a black park litter bin with a domed hood, gold bands, LITTER on its front
+    m = BLK(); R = 0.245; b = m; prof = [(0.215, 0), (0.215, 0.045), (R, 0.055), (R, 0.660), (R + 0.010, 0.668), (R + 0.010, 0.690), (R - 0.006, 0.698), (R - 0.006, 0.895), (R + 0.008, 0.903), (R + 0.008, 0.925), (0.222, 0.975), (0.160, 1.020), (0.080, 1.043), (0, 1.050)]
+    lab = svg('op-litter2', 1024, 620, '<g fill="#e8c254" font-family="Playfair Display" font-weight="900" text-anchor="middle"><text x="512" y="400" font-size="262" textLength="900" lengthAdjust="spacingAndGlyphs">LITTER</text></g><g fill="none" stroke="#e8c254" stroke-width="22"><rect x="22" y="22" width="980" height="576" rx="60"/></g>')
+    def body(n):
+        x, y, z = n.xyz(); z0 = n.noise(0.03, 4); a = n.map(ao(n, 0.03), 0.35, 0.95, 1, 0); c = n.mix('#1d1f21', '#6b675e', n.add(n.mul(a, 0.22), n.mul(n.map(z0, 0.5, 0.8), 0.12)))
+        for s in (0.105, 0.625): c = n.mix(c, '#cfa63e', n.mul(n.map(z, s - 0.008, s - 0.007), n.map(z, s + 0.007, s + 0.008, 1, 0)))
+        slot = n.mul(n.mul(n.map(n.math('ABSOLUTE', x), 0.165, 0.168, 1, 0), n.map(z, 0.726, 0.729)), n.map(z, 0.868, 0.871, 1, 0)); return dict(col=n.mix(c, '#050505', slot), gloss=n.map(slot, 0, 1, 0.5, 0.02), bump=n.bump(n.math('SUBTRACT', 1.0, slot), 0.02))
+    q = mat('binb', make=body, texel=1.0); light(lathe('bin', prof, q, 96, None, 40), lathe('bin_lo', [prof[i] for i in (0, 2, 3, 5, 6, 7, 9, 11, 13)], q, 14, None, 40))
+    pl = mat('name', make=lambda n: (lambda p, al: dict(col=n.mix('#191b1c', p, al), gloss=0.5, bump=n.bump(al, 0.001)))(*n.img(lab)), texel=2.6); a = lambda U: (U - 0.5) * 1.35; grid('name', lambda U, V: (np.sin(a(U)) * (R + 0.004), -np.cos(a(U)) * (R + 0.004), 0.27 + V * 0.20), 40, 2, pl, lo=(4, 1), smooth=180)
+@thing('op-planter', set='sandybay', tex=192, tris=130, cage=0.015, view=(24, 22), origin=(0, 0, 0))
+def planter():      # a timber trough of pansies, cyclamen, heather and ivy, 100 x 42 cm
+    w = timber('tub', '#4a3422', '#6d4f34', '#8f6d49', 'X', 0.14, grey=0.4); X, Y, H = 0.5, 0.21, 0.40
+    for s in (-1, 1): slats('side%d' % s, (2 * X - 0.10, 0.028, 0.372), w, (0, s * (Y - 0.014), 0.216), 3); slats('endb%d' % s, (0.028, 2 * Y - 0.10, 0.372), w, (s * (X - 0.014), 0, 0.216), 3)
+    for sx in (-1, 1):
+        for sy in (-1, 1): o = box('post%d%d' % (sx, sy), (0.062, 0.062, H + 0.012), timber('tubz', '#4a3422', '#6d4f34', '#8f6d49', 'Z', 0.14, grey=0.4), (sx * (X - 0.031), sy * (Y - 0.031), (H + 0.012) / 2), r=0.006, lo=0)
+    p = Plant(11); g = p.g; p.tile('flowers', (0, 0, 0.365), (X - 0.02, 0, 0), (0, Y - 0.02, 0), (0.765, 0.765), (0.985, 0.985)); s4 = 0.25
+    def head(c, r, x, y, z, s, lean=0.0, cx=0.0, cy=0.0):      # (a flower's face, turned up and out from the middle of its clump)
+        o = np.array((x - cx, y - cy, 0.0)); o = o / max(0.02, np.linalg.norm(o)) * (0.45 + lean) + np.array((0, -0.25, 0.75)); n = o / np.linalg.norm(o); t = np.cross((0.05, 0.05, 1.0), n); t /= np.linalg.norm(t); b = np.cross(n, t); a = g.uniform(-0.25, 0.25) if r < 2 else 0; t, b = t * math.cos(a) + b * math.sin(a), b * math.cos(a) - t * math.sin(a)
+        p.tile('flowers', (x, y, z), t * s, b * s, (c * s4 + 0.014, r * s4 + 0.014), ((c + 1) * s4 - 0.014, (r + 1) * s4 - 0.014), out=n * 0.5 + (0, 0, 0.6))
+    def mound(x, y, r, h, tile=None, n=7, ry=1.0, k='box'):      # (a low heap of leaves; or heather, its spikes running up to the top)
+        A = [i / n * TAU + r * 90 for i in range(n)]; V = np.array([(x, y, 0.365 + h)] + [(x + math.cos(a) * r * g.uniform(0.88, 1.12), y + math.sin(a) * r * ry * g.uniform(0.88, 1.12), 0.368) for a in A]); N = [(0, -0.1, 1)] + [(math.cos(a) * 0.7, math.sin(a) * 0.7, 0.6) for a in A]
+        if tile is None: p.lump(V, [(0, 1 + i, 1 + (i + 1) % n) for i in range(n)], k, 0.24, N); return
+        for i in range(n):
+            j = (i + 1) % n; M = (V[1 + i] + V[1 + j]) / 2 * (1, 1, 0) + (0, 0, 0.365 + h * 0.62); m = M + (np.array((x, y, 0.365 + h * 0.62)) - M) * 0.10; u = g.uniform(0, 0.10); q = [(tile * s4 + 0.02 + u, 0.765), (tile * s4 + 0.12 + u, 0.765), (tile * s4 + 0.07 + u, 0.88), (tile * s4 + 0.07 + u, 0.985)]; mn = (np.array(N[1 + i]) + N[1 + j]) / 2 + (0, 0, 0.3)
+            p.add([V[1 + i], V[1 + j], m, V[0]], [N[1 + i], N[1 + j], mn, N[0]], 'flowers', q, [(0, 1, 2), (0, 2, 3), (1, 3, 2)])
+            if i % 2 == 0: a = A[i] + 0.4; o = np.array((math.cos(a), math.sin(a) * ry, 0)); c = np.array((x, y, 0.365 + h * 0.55)) + o * r * 0.45; t = np.array((-math.sin(a), math.cos(a), 0)) * 0.014; e = c + o * 0.03 + (0, 0, 0.085); p.add([c - t, c + t, e], np.tile(o * 0.4 + (0, 0, 0.8), (3, 1)), 'flowers', [(tile * s4 + 0.05, 0.77), (tile * s4 + 0.10, 0.77), (tile * s4 + 0.075, 0.985)], [(0, 1, 2)])
+    for x, k, c in ((-0.39, 'p', 0), (-0.20, 'h', 0), (0.0, 'c', 0), (0.20, 'h', 1), (0.39, 'p', 2)):
+        if k == 'p':
+            for y in (-0.095, 0.095): mound(x, y, 0.115, 0.055, n=6, ry=0.9); [head((c + i + (y > 0)) % 4, i % 2, x + dx, y + dy, 0.425 + dz, 0.036, 0, x, y) for i, (dx, dy, dz) in enumerate(((-0.055, -0.05, -0.016), (0.05, -0.055, -0.018), (0.0, 0.005, 0.012), (-0.05, 0.05, -0.012), (0.055, 0.045, -0.012)))]
+        elif k == 'c':
+            mound(x, 0.0, 0.13, 0.085, ry=1.25)
+            for i in range(6): a = i * 1.047 + 0.3; head(0 if i % 3 else 1, 2, x + math.cos(a) * 0.062, math.sin(a) * 0.085, 0.462 + (i % 2) * 0.022, 0.046, 0.5, x, 0)
+        else: mound(x, 0.0, 0.105, 0.155, c, 7, 1.55)
+    for x, l in ((-0.44, 0.20), (-0.27, 0.15), (-0.08, 0.22), (0.10, 0.16), (0.29, 0.21), (0.45, 0.17)): p.spray('ivy', np.array((x, -Y + 0.05, 0.405)), (g.uniform(-0.25, 0.25), -0.55, -0.10), (0, -0.25, 1), l * 1.15, 0.13, (0, -0.8, 0.6), droop=0.75, fold=0.05)
+    plant('op-planter', p)
+def slats(nm, size, m, at, n):
+    """n boards one above another: real gaps on the detailed one, one plain board on the light one"""
+    h = size[2] / n; L = [box(f'{nm}_{i}', (size[0], size[1], h - 0.006), m, (at[0], at[1], at[2] - size[2] / 2 + h * (i + 0.5)), r=0.005) for i in range(n)]; onto(*L); b = box(nm + '_gap', (size[0] - 0.01, size[1] - 0.012, size[2]), mat('gapw', '#0f0b08', 0.05), at); light(b, box(nm + '_lo', size, m, at)); return b
+@thing('op-solar', set='sandybay', tex=64, tris=90, cage=0.004, view=(25, 20), origin=(0, 0, 0))
+def solar():      # a path light: steel stake, frosted glass, a black cap with its little solar panel; 37 cm
+    st = steel('st', '#a9adb1', 0.6); bk = mat('blk', '#1b1c1e', 0.5); gl = mat('fro', make=lambda n: dict(col=n.ramp(n.xyz()[2], [(0.0, '#fff0c4'), (1, '#fffaf0')]), gloss=0.55, bump=n.bump(n.wave(0.02, 'X', at=n.vec(n.mul(n.uv(), 1.0), 0, 0)), 0.0004)))
+    light(cyl('stake', 0.0085, 0.0085, 0.262, st, (0, 0, 0), seg=20, lo=5), lathe('stake_lo', [(0.0095, 0), (0.0095, 0.262)], st, 5, None)); light(lathe('lens', [(0.018, 0.258), (0.030, 0.264), (0.036, 0.285), (0.040, 0.330)], gl, 32, None), lathe('lens_lo', [(0.020, 0.258), (0.034, 0.275), (0.040, 0.330)], gl, 8, None)); pv = mat('pv', make=lambda n: (lambda x, y: dict(col=n.mix('#16233f', '#8f9db4', n.math('MAXIMUM', n.map(n.math('ABSOLUTE', n.math('SUBTRACT', n.math('FRACT', n.mul(x, 70)), 0.5)), 0.45, 0.48), n.map(n.math('ABSOLUTE', n.math('SUBTRACT', n.math('FRACT', n.mul(y, 70)), 0.5)), 0.45, 0.48))), gloss=0.85))(*n.xyz()[:2]))
+    P = [(0.040, 0.326), (0.056, 0.328), (0.057, 0.340), (0.050, 0.352), (0, 0.362)]; light(lathe('cap', P, bk, 40, None), lathe('cap_lo', [P[i] for i in (0, 1, 2, 4)], bk, 8, None)); onto(box('pv', (0.050, 0.050, 0.006), pv, (0, 0, 0.358), r=0.001))
+@thing('op-steps', set='sandybay', tex=192, tris=210, cage=0.02, view=(30, 18), origin=(0, 0, 0))
+def steps():      # three slab steps, 65 cm up, 1.1 m wide; a white rail each side... the right-hand one as you go up
+    c = concrete('conc'); blk = concrete('blockw', '#9b978e', '#7b776f', '#b4b0a6', 0.5); W, D, R = 1.10, 0.28, 0.65 / 3; ya = 0.42
+    for i in range(3):
+        y0 = -ya + i * D; o = box('slab%d' % i, (W, D + 0.035, 0.05), c, (0, y0 + D / 2 - 0.0175, R * (i + 1) - 0.025), r=0.006, lo=0); q = box('rise%d' % i, (W - 0.05, (3 - i) * D - 0.002 * i, R - (0 if i else 0.05)), blk, (0, y0 + (3 - i) * D / 2 - 0.001 * i, R * (i + 1) - 0.05 - (R - (0 if i else 0.05)) / 2), r=0.004, lo=0)
+        onto(box('nose%d' % i, (W - 0.03, 0.040, 0.003), mat('strip', make=lambda n: dict(col=n.ramp(n.noise(0.002, 2), [(0.4, '#2c2b29'), (0.7, '#55524c')]), gloss=0.05)), (0, y0 + 0.012, R * (i + 1) + 0.0002)))
+    wt = paint('whitep', '#eceeee', 0.55, '#8b867a', 0.4); x = W / 2 - 0.055; bar('rail', [(x, -ya + 0.10, R), (x, -ya + 0.10, R + 0.92), (x, ya - 0.10, 0.65 + 0.92), (x, ya - 0.10, 0.65)], 0.021, wt, 0.10, lo=5, k=6, lk=1); bar('mid', [(x, -ya + 0.10, R + 0.46), (x, ya - 0.10, 0.65 + 0.46)], 0.014, wt, 0, lo=4)
+    for y, z in ((-ya + 0.10, R), (ya - 0.10, 0.65)): cyl('foot%.1f' % y, 0.052, 0.050, 0.010, wt, (x, y, z), seg=32, lo=6)
+@thing('op-bollard', set='sandybay', tex=128, tris=120, cage=0.012, view=(25, 14), origin=(0, 0, 0))
+def bollard():      # black, 80 cm, a ring of light under its cap
+    m = BLK(); gl = mat('lens', make=lambda n: (lambda z: dict(col=n.mix('#fff3d2', '#d8c9a0', n.map(n.math('SINE', n.mul(z, 520)), 0.2, 0.9)), gloss=0.6))(n.xyz()[2]), texel=1.4); P = [(0, 0), (0.115, 0), (0.115, 0.014), (0.108, 0.020), (0.080, 0.024), (0.080, 0.62), (0.075, 0.625), (0.073, 0.635), (0.073, 0.725), (0.075, 0.732), (0.084, 0.736), (0.084, 0.775), (0.070, 0.795), (0, 0.802)]
+    mt = [0] * 13; mt[7] = 1; o = light(lathe('bol', P, [m, gl], 64, None, 35, mt), lathe('bol_lo', [P[i] for i in (1, 3, 4, 5, 8, 10, 11, 13)], [m, gl], 9, None, 35, [0, 0, 0, 1, 0, 0, 0])); [onto(ball('bt%d' % i, 0.007, steel('st'), (math.cos(i * TAU / 4 + .8) * 0.095, math.sin(i * TAU / 4 + .8) * 0.095, 0.022), (1, 1, 0.6), sub=2)) for i in range(4)]
+@thing('op-sign', set='sandybay', tex=128, tris=80, cage=0.008, view=(22, 10), origin=(0, 0, 0))
+def sign():      # a street-name plate on two posts, blank: 0.9 x 0.2 m of it, its face at y = -0.036
+    pl = paint('plate', '#f2f2ee', 0.5, '#8d8a7e', 0.25); bk = mat('edge', '#1c1d1f', 0.4); m = BLK()
+    for x in (-0.33, 0.33): box('post', (0.06, 0.045, 0.80), m, (x, 0, 0.40), r=0.005, lo=0)
+    box('plate', (0.90, 0.012, 0.22), pl, (0, -0.030, 0.66), r=0.004, lo=0)
+    for a, b, w, h in ((0, 0.098, 0.88, 0.006), (0, -0.098, 0.88, 0.006), (-0.437, 0, 0.006, 0.2), (0.437, 0, 0.006, 0.2)): onto(box('bd', (w, 0.002, h), bk, (a, -0.0362, 0.66 + b)))
+    for x in (-0.33, 0.33):
+        for z in (0.60, 0.72): onto(ball('sc', 0.0055, steel('st'), (x, -0.0365, z), (1, 0.4, 1), sub=2))
+
+
+# ---- the furniture's far ones: a few plain faces, wearing a picture taken of the near one
+def everything(): lows = {q.name for q in LOW.values() if not isinstance(q, str)}; return [o for o in bpy.context.scene.collection.objects if o.type == 'MESH' and o.name not in lows]
+def quads(L):
+    """a light model from flat pieces: each a run of corners going anticlockwise as you look at it"""
+    V, F = [], []
+    for q in L: F.append(tuple(range(len(V), len(V) + len(q)))); V += q
+    return V, F
+def bx(x0, x1, y0, y1, z0, z1, sides='fblrtu'):
+    A = dict(f=[(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)], b=[(x1, y1, z0), (x0, y1, z0), (x0, y1, z1), (x1, y1, z1)], l=[(x0, y1, z0), (x0, y0, z0), (x0, y0, z1), (x0, y1, z1)], r=[(x1, y0, z0), (x1, y1, z0), (x1, y1, z1), (x1, y0, z1)], t=[(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], u=[(x0, y1, z0), (x1, y1, z0), (x1, y0, z0), (x0, y0, z0)]); return [A[s] for s in sides]
+def prism(n, rings, turn=0.5):
+    """n flat sides through the rings (radius, z)"""
+    at = lambda i, r, z: (math.cos((i + turn) / n * TAU) * r, math.sin((i + turn) / n * TAU) * r, z); L = []
+    for (r0, z0), (r1, z1) in zip(rings, rings[1:]): L += [[at(i, r0, z0), at(i + 1, r0, z0)] + ([at(i + 1, r1, z1), at(i, r1, z1)] if r1 > 0 else [(0, 0, z1)]) for i in range(n)]
+    return L
+def farof(near, L, cage=0.05, then=None, tex=64, origin=(0, 0, 0)):
+    id = near + '-far'
+    def fn():
+        THINGS[near]['fn'](); P = everything(); onto(*P); V, F = quads(L); q = mesh('farlo', V, F, None, 30); light(P[0], q)
+        if then: THINGS[near].pop('plant', None); then(id)
+    THINGS[id] = dict(fn=fn, id=id, set='sandybay', tex=tex, tris=60, ref=id, ao=0.8, cage=cage, view=THINGS[near]['view'], origin=origin)
+farof('op-lamp', prism(4, [(0.115, 0), (0.105, 1.08), (0.062, 1.12), (0.050, 4.62)]) + bx(-0.115, 0.115, -0.71, -0.02, 4.57, 4.63))
+farof('op-bench', bx(-0.8, 0.8, -0.24, 0.11, 0.445, 0.485) + [[(-0.8, 0.135, 0.54), (0.8, 0.135, 0.54), (0.8, 0.205, 0.915), (-0.8, 0.205, 0.915)], [(0.8, 0.155, 0.54), (-0.8, 0.155, 0.54), (-0.8, 0.235, 0.915), (0.8, 0.235, 0.915)]] + [[(s * 0.7 + d, y0, 0), (s * 0.7 - d, y0, 0), (s * 0.7 - d, y1, 0.45), (s * 0.7 + d, y1, 0.45)] for s in (-1, 1) for d in (0.03,) for y0, y1 in ((-0.22, -0.13), (0.24, 0.13))], 0.06)
+farof('op-bin', prism(7, [(0.25, 0), (0.262, 0.92), (0.0, 1.06)]), 0.05)
+farof('op-bollard', prism(5, [(0.088, 0), (0.088, 0.80)]) + [[(math.cos((i + .5) / 5 * TAU) * 0.088, math.sin((i + .5) / 5 * TAU) * 0.088, 0.80) for i in range(5)]], 0.04)
+farof('op-sign', bx(-0.45, 0.45, -0.037, -0.023, 0.55, 0.77, 'fb') + [q for x in (-0.33, 0.33) for q in bx(x - 0.03, x + 0.03, -0.0225, 0.0225, 0, 0.80, 'fb')], 0.012)
+farof('op-steps', [q for i in range(3) for q in bx(-0.55, 0.55, -0.44 + i * 0.28, 0.42, 0.2167 * i, 0.2167 * (i + 1), 'flrt' + ('b' if i == 0 else ''))] + [[(0.495, -0.33, 0.21), (0.495, -0.29, 0.21), (0.495, -0.29, 1.13), (0.495, -0.33, 1.13)], [(0.495, 0.30, 0.65), (0.495, 0.34, 0.65), (0.495, 0.34, 1.57), (0.495, 0.30, 1.57)], [(0.495, -0.33, 1.11), (0.495, 0.34, 1.54), (0.495, 0.34, 1.585), (0.495, -0.33, 1.155)]], 0.03)
+def farflowers(id):
+    p = Plant(12)
+    for x, q in ((-0.39, (0.02, 0.27, 0.23, 0.48)), (-0.20, (0.03, 0.77, 0.22, 0.98)), (0.0, (0.02, 0.52, 0.23, 0.73)), (0.20, (0.28, 0.77, 0.47, 0.98)), (0.39, (0.52, 0.27, 0.73, 0.48))):
+        t = (x, 0, 0.50); c = [(x - 0.10, -0.17, 0.38), (x + 0.10, -0.17, 0.38), (x + 0.10, 0.17, 0.38), (x - 0.10, 0.17, 0.38)]; u0, v0, u1, v1 = q
+        for i in range(4): a, b = c[i], c[(i + 1) % 4]; m = (np.array(a) + b) / 2 - (x, 0, 0); p.add([a, b, t], np.tile(m * 3 + (0, 0, 0.6), (3, 1)), 'flowers', [(u0, v0), (u1, v0), ((u0 + u1) / 2, v1)], [(0, 1, 2)])
+    THINGS[id]['plant'] = p
+farof('op-planter', bx(-0.5, 0.5, -0.21, 0.21, 0, 0.40, 'fblrt'), 0.03, farflowers)
+
+
+if __name__ == '__main__': together(sys.argv[2:]) if sys.argv[1:2] == ['asm'] else make()
