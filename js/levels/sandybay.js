@@ -274,12 +274,12 @@ export async function buildSandyBay(scene, sel = {}) {
 
   // ======================================================== the whole of Sandy Bay round about, from its own map (park.js: a square at a time)
   const bay = await openPark(scene, { x: 0, z: 0 }); await step();
-  k.blockers.push(...park.boxes(BD.x0, BD.z0, BD.x1, BD.z1)); await step();      // (the homes, cars and posts near enough for the family to walk into)
+  k.blockers.push(...bay.boxes(BD.x0, BD.z0, BD.x1, BD.z1)); await step();      // (the homes, cars and posts near enough for the family to walk into)
   // the neighbour OPPOSITE Nan: an obnoxious amount of grey garden statues (lions, gnomes, cherubs, a Buddha, herons,
   // meerkats, an eagle, planters on plinths, a fountain), all over the front garden and down the side
   { const opp = bay.homesNear(4, 20, 12).sort((p, q) => Math.hypot(p.x - 4, p.z - 20) - Math.hypot(q.x - 4, q.z - 20))[0];
     if (opp) { const X = opp.d.size[0] / 2, W2 = opp.d.size[1] / 2, P = opp.d.path, at = (x, z) => { const v = new THREE.Vector3(x, 0, z).applyMatrix4(opp.m); return [v.x, v.z]; }, box = (x0, z0, x1, z1, pad) => { const p = at(x0, z0), q = at(x1, z1); return { x0: Math.min(p[0], q[0]) - pad, x1: Math.max(p[0], q[0]) + pad, z0: Math.min(p[1], q[1]) - pad, z1: Math.max(p[1], q[1]) + pad }; };
-      const keep = [...park.boxes(-30, 12, 40, 30).map(q => ({ x0: q.x0 - 0.12, x1: q.x1 + 0.12, z0: q.z0 - 0.12, z1: q.z1 + 0.12 })), box(P.x - 0.7, W2, P.x + 0.7, W2 + 12, 0.15), box(opp.end > 0 ? X : -X - 5, -W2 - 2, opp.end > 0 ? X + 5 : -X, W2 + 12, 0)]; await step();      // (her steps and path, her drive, the lamps)
+      const keep = [...bay.boxes(-30, 12, 40, 30).map(q => ({ x0: q.x0 - 0.12, x1: q.x1 + 0.12, z0: q.z0 - 0.12, z1: q.z1 + 0.12 })), box(P.x - 0.7, W2, P.x + 0.7, W2 + 12, 0.15), box(opp.end > 0 ? X : -X - 5, -W2 - 2, opp.end > 0 ? X + 5 : -X, W2 + 12, 0)]; await step();      // (her steps and path, her drive, the lamps)
       const front = box(-X, W2, X, W2 + 9, 0), side = box(opp.end > 0 ? -X - 2.4 : X, -W2, opp.end > 0 ? -X : X + 2.4, W2, 0), face = opp.ry; front.z0 = Math.max(front.z0, L.ROAD.z1 + 0.35);
       GD.statueGarden(k, front.x0, front.z0, front.x1, front.z1, face, rnd, keep); await step(); GD.statueGarden(k, side.x0, Math.max(side.z0, L.ROAD.z1 + 0.35), side.x1, side.z1, face + 0.6, rnd, keep); await step();
       const nx = at(P.x - 1.6, 0)[0]; note('PLEASE DO NOT TOUCH THE STATUES. (THERE ARE 74. WE COUNT THEM.)', 0.6, 0.18, nx, 0.9, L.ROAD.z1 + 0.3, Math.PI, '#ffffff', '#4a4e55', 34); await step(); k.box(0.05, 0.9, 0.05, nx, 0.45, L.ROAD.z1 + 0.34, 0x4a4c50); } }
@@ -1383,7 +1383,7 @@ export async function buildSandyBay(scene, sel = {}) {
     for (const d of roomDoors) { if (d.target !== 1 || d.openFor < 1.5) continue; _db.setFromObject(d.group).getCenter(_dc); const cx = _dc.x, cz = _dc.z;      // (where the shut leaf is: its handle point isn't in the room's frame for these)
       if ((X.cast || []).some(c => { const r = c.rag && c.rag.root; return r && !c.down && (r.x - cx) ** 2 + (r.z - cz) ** 2 < 1.0; })) { d.close(); continue; }
       const p = X.player && X.player.rig && X.player.rig.position; if (p && (p.x - cx) ** 2 + (p.z - cz) ** 2 < 0.3) d.close(); } };
-  room.park = bay; room.outer = bay.outer; room.sharpen = bay.sharpen;      // (you can go anywhere in the park; the family stay near home, inside room.bounds)
+  room.park = bay; room.places = bay.places; room.outer = bay.outer; room.sharpen = (r, o) => bay.sharpen(r, o);      // (you can go anywhere in the park; the family stay near home, inside room.bounds)
   room.update = (dt) => { baseUpdate(dt); doorsFor(dt); { const X = globalThis.XM; if (X && X.player && X.player.camera) bay.update(dt, X.player.camera); } const t = room.t || 0; updateOutdoor(t); if (flame) { flame.scale.y = 1 + Math.sin(t * 9) * 0.05 + Math.sin(t * 23) * 0.03; flame.position.y = flameY + (flame.scale.y - 1) * 0.2; } };
   // ---- what the game needs to know
   room.zones = {
@@ -1404,7 +1404,6 @@ export async function buildSandyBay(scene, sel = {}) {
     green: { x0: GREEN.x0, x1: GREEN.x1, z0: GREEN.z0, z1: GREEN.z1 },
     front: { x0: DRIVE.x1, x1: PLOT.gate0, z0: DECK.z1, z1: L.ROAD.z0 },
     road: { x0: BD.x0, x1: BD.x1, z0: L.ROAD.z0, z1: L.ROAD.z1 },
-    ...park.places,
   };
   await step();
   // (where the dev panel's PLACES drops you for a zone whose middle is no good: in a cupboard, a wall, a car, the pool)

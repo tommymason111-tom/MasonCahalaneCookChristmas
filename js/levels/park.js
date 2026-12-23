@@ -61,6 +61,7 @@ class Square {
   dispose() { this.mesh.removeFromParent(); this.mesh.geometry.dispose(); }
 }
 const SOLIDS = BUILDS.flatMap(b => b.solids.map(q => ({ ...q, c: Math.cos(q.ry), s: Math.sin(q.ry), r: Math.hypot(q.w, q.d) / 2 })));      // (rails, planters, bins, flagpoles: turned boxes)
+const PLACES = [['club', '🎄 The clubhouse', -250, 87], ['pool', '🏊 The pool', -236, 97], ['reception', '📮 The reception', -268, 175], ['sales', '🏡 The sales office', -164, 132], ['wayin', '🚧 The way in', -474, 99], ['water', '🦆 By the water', -60, 63], ['prom', '🌊 The sea wall', -17, -103], ['beach', '🏖️ The beach', -17, -119], ['pebble', '🛣️ Pebble Road', 6, -23.3]];
 const byKey = {}; for (const d of HOMES) (byKey[d.key] || (byKey[d.key] = [])).push(d);
 const design = (des, key, id) => homeById[des] || (byKey[key] || HOMES)[id % (byKey[key] || HOMES).length];
 const _c = new THREE.Color();
@@ -178,8 +179,8 @@ export class Park {
     return out; }
   // (its pictures: the finest ones, once everything's up)
   async sharpen(renderer, o) { await PM.sharpen(renderer, o); if (this.dead) return; const p = o && o.pace; if (p) await p(); startBuilds(); await this.buildings().catch(e => console.warn('park buildings', e)); }
-  // places to be put down at (the dev panel): the pool, the beach, the clubhouse end, the way in
-  get places() { const O = {}, put = (k, x, z) => { O[k] = { x0: x - 2, x1: x + 2, z0: z - 2, z1: z + 2, spot: { x, z } }; }; for (const [k, p] of Object.entries(MAP.places || {})) put(k, p[0], p[1]); return O; }
+  // places to be put down at (the dev panel)
+  get places() { return PLACES; }
   homesNear(x, z, r) { const L = []; for (const s of this.sq.values()) for (const h of s.homes) if (Math.hypot(h.x - x, h.z - z) < r) L.push(h); return L; }
   dispose() { this.dead = true; for (const s of this.sq.values()) s.dispose(); this.sq.clear(); for (const r of this.rows.values()) r.dispose(); for (const m of this.many.values()) m.dispose(); for (const g of this.own) g.dispose(); for (const o of [...this.wet, this.nameM, this.postM, this.plates]) o.geometry.dispose(); for (const o of this.wet) o.material.dispose(); this.letMat.dispose(); this.let.t.dispose(); this.postMat.dispose(); this.postM.dispose(); this.root.removeFromParent(); }
 }
