@@ -637,14 +637,6 @@ def _():      # (the telly's box: glossy black, its clock and light on, slots al
 
 
 # ================================================================== ON THE WALLS: radiators, sockets, switches, door handles
-def gang(col, w, h, sock, ink, metal, rk):
-    """a socket plate: raised, screwed; each outlet's three slots, and its rocker with the red flash. The wall's at y = +0.005"""
-    p = mat('plate', make=lambda n: dict(col=n.mix(col, '#777a7c', n.map(n.noise(0.0012, 3, at=n.scale(n.obj(), (0.08, 1, 1))), 0.4, 0.8, 0, 0.3)) if metal else col, gloss=0.6 if metal else 0.55, metal=metal)); b = box('pl', (w, 0.0105, h), p, (0, 0, h / 2), r=0.003, seg=3, lo=1); cut(b, lambda n, c: n.y > 0.6); d = fl('#0c0c0d', 0.1); ins = fl(rk, 0.45)
-    for u in sock:
-        if metal: onto(box(f'i{u}', (0.046, 0.0012, 0.05), ins, (u, -0.0054, h / 2 - 0.006), r=0.0005, seg=1))
-        for x, z, a, c in ((0, 0.0085, 0.0052, 0.0115), (-0.0112, -0.013, 0.0098, 0.0052), (0.0112, -0.013, 0.0098, 0.0052)): onto(box(f'h{u}{x}{z}', (a, 0.0016, c), d, (u + x, -0.0058, h / 2 + z), r=0.0003, seg=1))
-        r = box(f'r{u}', (0.0125, 0.0045, 0.0185), ins if metal else fl('#fbfbf9', 0.6), (u + (0.026 if u > 0 else -0.026) * (1 if len(sock) > 1 else 0.98), -0.0062, h - 0.0175), (7, 0, 0), r=0.0012, seg=2); onto(r); onto(box(f'rf{u}', (0.0095, 0.0006, 0.0022), fl('#d3202a', 0.4), (u + (0.026 if u > 0 else -0.026), -0.0082, h - 0.0108), (7, 0, 0)))
-    for s in (-1, 1): onto(cyl(f'sc{s}', 0.0028, 0.0028, 0.0012, steel('#b9bdc0', 0.6), (s * (w / 2 - 0.0125) if len(sock) == 1 else s * 0.0302 * 0, -0.0052, h / 2 + (0 if len(sock) == 1 else s * 0.0)), (90, 0, 0), seg=20, bevel=0.0004))
 @thing('sb-switch-brass', set='sandybay', tex=96, tris=44, ao=0.5, view=(15, 10))
 def _():      # (the kitchen's six-way plate: brushed brass, three rows of two rockers, a tiny label by each)
     p = mat('br', make=lambda n: dict(col=n.mix('#b99a55', '#8f733a', n.map(n.noise(0.0014, 3, at=n.scale(n.obj(), (0.08, 1, 1))), 0.4, 0.8, 0, 0.5)), gloss=0.65, metal=True)); b = box('pl', (0.146, 0.0105, 0.146), p, (0, 0, 0.073), r=0.003, seg=3, lo=1); cut(b, lambda n, c: n.y > 0.6)
