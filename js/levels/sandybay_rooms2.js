@@ -560,8 +560,8 @@ export function boxDetail(k, x, y, zc, zf, w, h, d, label = 0xf4f4f2) {      // 
 // A GREY CORNER SOFA on a deck (its outer corner at (xc, zc): one side along -x from it, one along -z), plump grey
 // cushions, and a grey table in front of it. y0 = the deck's height. Seats recorded (h above the deck). Returns the table.
 export async function cornerSofa({ k, loose }, xc, zc, y0, { la = 2.3, lb = 1.7, D = 0.8 } = {}) {
-  const FR = 0x67696d, CU = 0xb2b4b6, BK = 0xa2a4a6;
-  const R = (w, h, d, x, y, z, col, r = 0.05) => k.parts.push(part(rbox(w, h, d, r, 3), col, [x, y0 + y, z]));
+  const FR = 0x67696d, CU = 0xb2b4b6, BK = 0xa2a4a6, M = la === 2.3 && lb === 1.7 && stand(k, 'op-cornersofa', xc, y0, zc, 0, { out: true });      // (the remade one: grey rattan, buttoned-down cushions. The two scatter cushions are still the ones you pick up)
+  const R = (w, h, d, x, y, z, col, r = 0.05) => M || k.parts.push(part(rbox(w, h, d, r, 3), col, [x, y0 + y, z]));
   // the long side (along the front, facing -z) and the short side (along the end, facing -x)
   R(la, 0.36, D, xc - la / 2, 0.2, zc - D / 2, FR); R(D, 0.36, lb - D, xc - D / 2, 0.2, zc - D - (lb - D) / 2, FR);
   R(la, 0.62, 0.16, xc - la / 2, 0.43, zc - 0.08, FR); R(0.16, 0.62, lb, xc - 0.08, 0.43, zc - lb / 2, FR);
@@ -574,8 +574,8 @@ export async function cornerSofa({ k, loose }, xc, zc, y0, { la = 2.3, lb = 1.7,
   await step(); k.seats.push(...seats);
   k.blockers.push({ x0: xc - la, x1: xc, z0: zc - D, z1: zc, y1: y0 + 0.8 }, { x0: xc - D, x1: xc, z0: zc - lb, z1: zc - D, y1: y0 + 0.8 });
   const tx = xc - D - 0.62, tz = zc - D - 0.5, th = 0.42;
-  k.parts.push(part(rbox(0.8, 0.05, 0.7, 0.02), 0x5a5c60, [tx, y0 + th - 0.025, tz])); for (let i = 0; i < 7; i++) k.box(0.1, 0.006, 0.68, tx - 0.33 + i * 0.11, y0 + th + 0.002, tz, 0x6a6c70);
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) k.box(0.05, th - 0.05, 0.05, tx + sx * 0.35, y0 + (th - 0.05) / 2, tz + sz * 0.3, 0x4a4c50);
+  if (!stand(k, 'op-decktable', tx, y0, tz, 0, { out: true })) { k.parts.push(part(rbox(0.8, 0.05, 0.7, 0.02), 0x5a5c60, [tx, y0 + th - 0.025, tz])); for (let i = 0; i < 7; i++) k.box(0.1, 0.006, 0.68, tx - 0.33 + i * 0.11, y0 + th + 0.002, tz, 0x6a6c70);
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) k.box(0.05, th - 0.05, 0.05, tx + sx * 0.35, y0 + (th - 0.05) / 2, tz + sz * 0.3, 0x4a4c50); }
   k.blockers.push({ x0: tx - 0.4, x1: tx + 0.4, z0: tz - 0.35, z1: tz + 0.35, y1: y0 + th }); k.colliders.push({ min: new THREE.Vector3(tx - 0.4, y0, tz - 0.35), max: new THREE.Vector3(tx + 0.4, y0 + th, tz + 0.35) });
   k.spawns.push(new THREE.Vector3(tx + 0.15, y0 + th + 0.08, tz));
   return { tx, tz, th, seats };
