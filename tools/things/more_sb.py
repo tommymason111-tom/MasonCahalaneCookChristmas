@@ -179,7 +179,7 @@ def _():      # (a jar of strawberry jam with a gingham lid)
 def _():      # (lying down along x: a tube of biscuits, its ends crimped)
     r, l = 0.034, 0.2; L = lab(svg('c_dig', 900, 480, f"""<rect width="900" height="480" fill="#c3161d"/><rect y="150" width="900" height="180" fill="#c3161d"/><path d="M30 130H870V350H30Z" fill="#d81f27"/>{T(330, 232, 92, 'Lobster', 400, '#fff')("McVitie's")}{T(330, 318, 82, 'Fredoka', 700, '#ffd23a')('Digestives')}<g transform="translate(730 240)"><circle r="92" fill="#d79a4c" stroke="#a8702a" stroke-width="8"/>{''.join(f'<circle cx="{math.cos(i * 1.05) * 58:.0f}" cy="{math.sin(i * 1.05) * 58:.0f}" r="6" fill="#8a5a20"/>' for i in range(6))}<circle r="7" fill="#8a5a20"/></g>"""), 0.5, 1.4, lambda n: n.bump(n.wave(0.0068, 'X'), 0.0007))
     def tub(n, k, nm):
-        X = np.linspace(-l / 2, l / 2, k + 1); rr = r * np.clip(np.minimum((X + l / 2), (l / 2 - X)) / 0.004 + 0.86, 0, 1); V, F, U = [], [], []
+        X = np.linspace(-l / 2, l / 2, k + 1); rr = r * np.clip(np.minimum((X + l / 2), (l / 2 - X)) / 0.004 + (0.86 if k > 1 else 1), 0, 1); V, F, U = [], [], []
         for x, q in zip(X, rr): V += [(x, math.sin(i / n * TAU) * q, r + math.cos(i / n * TAU) * q) for i in range(n)]
         for a in range(k):
             for i in range(n): j = (i + 1) % n; F.append((a * n + j, a * n + i, (a + 1) * n + i, (a + 1) * n + j)); v0 = ((i / n - 48 / 56) * 2 + 0.5) % 1; v1 = v0 + 2 / n; U += [(a / k, v1), (a / k, v0), ((a + 1) / k, v0), ((a + 1) / k, v1)]
@@ -319,7 +319,7 @@ def cutlery(kind, nm, l=0.2):
     sub(o, 2) if kind == 'spoon' else None; return warp(o, bend)
 @thing('sb-cutlery', set='sandybay', tex=256, tris=110, ao=0.75, cage=0.03, view=(0, 55))
 def _():      # (a grey plastic tray in five: forks, knives, spoons, and teaspoons beside the big ones across the back)
-    pl = fl('#8f959b', 0.35); fl_ = fl('#7f858b', 0.3); W_, D_, H = 0.42, 0.42, 0.05; t = 0.004; R = np.random.default_rng(5)
+    pl = fl('#8f959b', 0.35, texel=0.3); fl_ = fl('#7f858b', 0.3); W_, D_, H = 0.42, 0.42, 0.05; t = 0.004; R = np.random.default_rng(5)
     nobot(box('fr', (W_, t, H), pl, (0, -D_ / 2, H / 2), r=0.0015, seg=2, lo=0)); nobot(box('bk', (W_, t, H), pl, (0, D_ / 2, H / 2), r=0.0015, seg=2, lo=0)); [nobot(box(f's{s}', (t, D_, H), pl, (s * W_ / 2, 0, H / 2), r=0.0015, seg=2, lo=0)) for s in (-1, 1)]
     nobot(box('ac', (W_, t, H * 0.86), pl, (0, 0.09, H * 0.43), r=0.0015, seg=2, lo=0)); X = [-0.21, -0.105, 0, 0.105, 0.21]
     for i in (1, 2, 3): nobot(box(f'd{i}', (t, D_ / 2 + 0.09, H * 0.86), pl, (X[i], -D_ / 4 + 0.045, H * 0.43), r=0.0015, seg=2, lo=0))
@@ -329,6 +329,21 @@ def _():      # (a grey plastic tray in five: forks, knives, spoons, and teaspoo
     wd = fl('#c79558', 0.2, grain=(0.004, 0.0002)); a = cutlery('spoon', 'serv', 0.27); L.append(place(a, (-0.03, 0.135, 0.011), (0, 0, 96)))
     for q, (x, y, r) in enumerate(((0.02, 0.17, 83), (-0.02, 0.19, 95))): L.append(place(tube(f'w{q}', [(0, -0.14, 0.012), (0, 0.06, 0.012), (0, 0.13, 0.012)], [0.0055, 0.0055, 0.018], wd, 12, 6, 6, 1, flat=0.45), (x, y, 0.0), (0, 0, r)))
     p = mesh('lo', [(-W_ / 2, -D_ / 2, 0.012), (W_ / 2, -D_ / 2, 0.012), (W_ / 2, D_ / 2, 0.012), (-W_ / 2, D_ / 2, 0.012)], [(0, 1, 2, 3)], fl_, None); pile('all', L, p)
+@thing('sb-utensils', set='sandybay', tex=192, tris=170, ao=0.75, cage=0.035, view=(0, 55))
+def _():      # (the other top drawer: the foil, the cling film and the baking paper across the back, then the rolling pin, the whisk, the fish slice, the ladle and the tin opener)
+    W_, D_ = 0.42, 0.42; ln = mat('liner', make=lambda n: (lambda x, y, z: dict(col=n.mix('#5d6f7c', '#8296a3', n.mul(n.map(n.math('PINGPONG', n.mul(x, 50), 1.0), 0.88, 0.94, 0, 1), 0.7)), gloss=0.2))(*n.xyz())); wd = fl('#cf9d62', 0.25, grain=(0.004, 0.0002)); st = steel('#c9cccf', 0.75); bk = fl('#202124', 0.4); L = [box('base', (W_, D_, 0.003), ln, (0, 0, 0.0015))]
+    def roll(nm, y, col, art, ry): c = lab(svg('c_' + nm, 1000, 150, f'<rect width="1000" height="150" fill="{col}"/>' + art), 0.4, 1.3); e = fl(col, 0.35, texel=0.5); b = box(nm, (0.31, 0.046, 0.046), [c, e], (0, y, 0.0265), (0, 0, ry), r=0.0012, seg=2, lo=0); faces(b, lambda n, k: 1 if abs(n.x) > 0.7 or n.y > 0.7 else 0); cut(b, lambda n, k: n.z < -0.9)
+    roll('foil', 0.178, '#1f4fa3', T(420, 108, 104, 'Archivo Black', 400, '#fff')('BACOFOIL') + '<path d="M760 0H1000V150H700Z" fill="#c9d0d6"/>' + T(864, 96, 52, 'Oswald', 700, '#1f4fa3')('KITCHEN FOIL'), 0)
+    roll('cling', 0.121, '#2f8f4a', T(500, 108, 100, 'Fredoka', 700, '#fff')('Cling Film') + '<path d="M40 30H190V120H40Z" fill="#ffe14a"/>' + T(115, 96, 56, 'Oswald', 700, '#1c5a2c')('60m'), 1.2)
+    roll('paper', 0.064, '#b98a55', T(500, 106, 96, 'Oswald', 700, '#fff8ea')('BAKING PAPER'), -1)
+    o = turn('pin', [(0, -0.2), (0.008, -0.199), (0.0105, -0.19), (0.0085, -0.165), (0.007, -0.142), (0.0215, -0.139), (0.0225, -0.134), (0.0225, 0.134), (0.0215, 0.139), (0.007, 0.142), (0.0085, 0.165), (0.0105, 0.19), (0.008, 0.199), (0, 0.2)], [(0, -0.2), (0.0095, -0.19), (0.008, -0.14), (0.0225, -0.138), (0.0225, 0.138), (0.008, 0.14), (0.0095, 0.19), (0, 0.2)], wd, 40, 9); place(o, (0, 0.012, 0.0255), (0, 90, 2))
+    # (the whisk, the fish slice, the ladle, the tin opener: drawn on the drawer's bottom)
+    for i in range(5): w = (i - 2) / 2 * 0.03; L.append(_tube(f'wh{i}', curve([(0.055, -0.045, 0.012), (0.09, -0.045 + w * 0.8, 0.012 + 0.004 * (2 - abs(i - 2))), (0.14, -0.045 + w, 0.013 + 0.005 * (2 - abs(i - 2))), (0.183, -0.045 + w * 0.6, 0.012 + 0.003 * (2 - abs(i - 2))), (0.193, -0.045, 0.012)], 8), [0.0011] * 33, st, 8))
+    L += [_tube('whh', curve([(-0.11, -0.045, 0.011), (-0.06, -0.045, 0.011), (0.02, -0.045, 0.011), (0.057, -0.045, 0.012)], 6), [0.009] * 6 + [0.0095] * 6 + [0.0075] * 7, st, 18), torus('whr', 0.007, 0.0015, st, (-0.118, -0.045, 0.01), seg=30, side=8)]
+    f = slab('fs', [(0.07, -0.035), (0.165, -0.042), (0.165, 0.042), (0.07, 0.035)], 0.0016, bk, (0, -0.105, 0.0085), (-90, 0, 0), bevel=0.0005, holes=[[(0.085 + 0.0, q - 0.004), (0.15, q - 0.004), (0.15, q + 0.004), (0.085, q + 0.004)] for q in (-0.02, 0, 0.02)]); L += [f, _tube('fsh', curve([(-0.15, -0.105, 0.011), (-0.05, -0.105, 0.012), (0.03, -0.105, 0.013), (0.075, -0.105, 0.0095)], 6), [0.009] * 9 + [0.0065] * 10, bk, 16)]
+    q = lathe('ld', curve([(0, 0.0), (0.02, 0.002), (0.034, 0.012), (0.04, 0.026)], 5) + [(0.038, 0.026), (0.032, 0.013), (0.018, 0.004), (0, 0.003)], st, 48, None); L += [place(q, (0.135, -0.172, 0.006)), _tube('ldh', curve([(-0.15, -0.172, 0.01), (-0.02, -0.172, 0.01), (0.07, -0.172, 0.016), (0.1, -0.172, 0.031)], 6), [0.0055] * 19, st, 12)]
+    L += [box(f'to{j}', (0.012, 0.085, 0.009), fl('#c4202a', 0.45), (-0.178 + j * 0.022, -0.115, 0.01), (0, 0, (j * 2 - 1) * -5), r=0.004, seg=3) for j in (0, 1)] + [cyl('tow', 0.013, 0.013, 0.006, st, (-0.167, -0.058, 0.008), seg=36, bevel=0.001), box('tob', (0.03, 0.012, 0.005), st, (-0.167, -0.05, 0.018), (0, 0, 80), r=0.002, seg=2)]
+    p = mesh('lo', [(-W_ / 2, -D_ / 2, 0.01), (W_ / 2, -D_ / 2, 0.01), (W_ / 2, D_ / 2, 0.01), (-W_ / 2, D_ / 2, 0.01)], [(0, 1, 2, 3)], ln, None); pile('all', L, p)
 @thing('sb-teatowels', set='sandybay', tex=192, tris=180, ao=0.8, view=(10, 48))
 def _():      # (two piles: a red stripe, a green check, a printed robin... all ironed; an oven glove on the end)
     cl = lambda nm, f: mat(nm, make=lambda n: dict(col=f(n, *n.xyz()), gloss=0.05, bump=n.bump(n.add(n.mul(n.noise(0.02, 4), 0.6), n.mul(n.noise(0.0016, 2), 0.4)), 0.0005)), texel=1.2)
@@ -390,16 +405,16 @@ def _():      # (cheddar, brie, stilton, grapes and crackers on a wooden board)
     for i in range(5): place(cyl(f'k{i}', 0.0215, 0.0215, 0.0035, cr, seg=40, lo=12, bevel=0.0015), (-0.03 + i * 0.0155, -0.052 + i * 0.002, 0.019 + i * 0.0032), (0, -14, 10))
     gr = mat('grp', make=lambda n: dict(col=n.mix(n.ramp(n.noise(0.02, 3), [(0.35, '#7fa63a'), (0.65, '#a9c95a')]), '#d9e6b4', n.map(n.noise(0.01, 3), 0.55, 0.75, 0, 0.5)), gloss=0.85)); R = np.random.default_rng(6); C = [(-0.095 + (i % 5) * 0.0145 + (i // 5 % 2) * 0.007 + R.uniform(-1, 1) * 0.002, -0.066 + (i // 5 % 3) * 0.0135 + R.uniform(-1, 1) * 0.002, 0.024 + (i // 15) * 0.012) for i in range(24)]
     L = [ball(f'g{i}', 0.0085, gr, c, (1, 1, 1.1), sub=3) for i, c in enumerate(C)]; q = sdf('glo', lambda P: S.join(0.006, *[S.ball(P, c, 0.0085) for c in C]), (-0.115, -0.085, 0.012), (-0.015, -0.02, 0.055), gr, 26); d = q.modifiers.new('d', 'DECIMATE'); d.ratio = 130 / base._tris(q.data); bpy.context.view_layer.update(); base._apply(q); pile('grapes', L, q)
-@thing('sb-cream', set='sandybay', tex=64, tris=70, ao=0.4)
+@thing('sb-cream', set='sandybay', tex=128, tris=70, ao=0.4)
 def _():
-    r, h = 0.035, 0.115; L = lab(svg('c_cream', 880, 420, f"""<rect width="880" height="420" fill="#fdfcf6"/><path d="M0 300 Q220 210 440 290 T880 270 V420H0Z" fill="#2f62b0"/>{T(440, 130, 100, 'Playfair Display', 900, '#23508f')('Double')}{T(440, 236, 100, 'Playfair Display', 900, '#23508f')('Cream')}{T(440, 380, 52, 'Oswald', 700, '#fff')('300ml')}"""), 0.4); foil = steel('#8fb0dc', 0.6)
+    r, h = 0.035, 0.115; L = lab(svg('c_cream', 880, 420, f"""<rect width="880" height="420" fill="#fdfcf6"/><path d="M0 300 Q220 210 440 290 T880 270 V420H0Z" fill="#2f62b0"/>{T(440, 130, 92, 'Archivo Black', 400, '#23508f')('Double')}{T(440, 236, 92, 'Archivo Black', 400, '#23508f')('Cream')}{T(440, 380, 52, 'Oswald', 700, '#fff')('300ml')}"""), 0.4); foil = steel('#8fb0dc', 0.6)
     noback(turn('pot', [(0, 0), (r * 0.82, 0), (r * 0.84, 0.002), (r * 0.99, h - 0.006), (r * 1.06, h - 0.005), (r * 1.06, h - 0.001), (r, h), (0, h - 0.0005)], [(r * 0.84, 0), (r, h - 0.006), (r * 1.06, h - 0.004), (r * 1.05, h), (0, h)], [L, foil], 64, 12, [0, 0, 0, 0, 1, 1, 1]), 0.8)
-@thing('sb-butter', set='sandybay', tex=64, tris=30, ao=0.4)
+@thing('sb-butter', set='sandybay', tex=96, tris=30, ao=0.4)
 def _():
-    L = lab(svg('c_butter', 760, 460, f"""<rect width="760" height="460" fill="#c9d1d6"/><rect x="26" y="26" width="708" height="408" rx="60" fill="#dfe5e8"/>{T(380, 250, 180, 'Lobster', 400, '#1c7a3c')('Lurpak')}{T(380, 340, 70, 'Oswald', 700, '#1a3f7a')('SLIGHTLY SALTED')}"""), 0.4); s_ = fl('#e6eaec', 0.4); b = box('tb', (0.125, 0.085, 0.04), s_, (0, 0, 0.02), r=0.01, seg=4, taper=(1.05, 1.06)); nobot(b); q = box('ld', (0.135, 0.094, 0.011), [s_, L], (0, 0, 0.0445), r=0.004, seg=3); faces(q, lambda n, c: 1 if n.z > 0.7 else 0); nobot(q)
-@thing('sb-eggs', set='sandybay', tex=96, tris=90, ao=0.6, view=(20, 30))
+    L = lab(svg('c_butter', 760, 460, f"""<rect width="760" height="460" fill="#c9d1d6"/><rect x="26" y="26" width="708" height="408" rx="60" fill="#dfe5e8"/>{T(380, 236, 190, 'Lobster', 400, '#1c7a3c')('Lurpak')}{T(380, 356, 92, 'Oswald', 700, '#1a3f7a')('BUTTER')}"""), 0.4); s_ = fl('#e6eaec', 0.4); b = box('tb', (0.125, 0.085, 0.04), s_, (0, 0, 0.02), r=0.01, seg=4, taper=(1.05, 1.06)); nobot(b); q = box('ld', (0.135, 0.094, 0.011), [s_, L], (0, 0, 0.0445), r=0.004, seg=3); faces(q, lambda n, c: 1 if n.z > 0.7 else 0); nobot(q)
+@thing('sb-eggs', set='sandybay', tex=128, tris=90, ao=0.6, view=(20, 30))
 def _():      # (a grey-brown pulp box of six, its label on the lid)
-    pulp = mat('pulp', make=lambda n: dict(col=n.mix('#a89a84', '#8d806c', n.noise(0.006, 4)), gloss=0.03, bump=n.bump(n.noise(0.0025, 3), 0.0004))); L = lab(svg('c_eggs', 600, 300, f"""<rect width="600" height="300" fill="#f6e7b0"/>{T(300, 120, 96, 'Fredoka', 700, '#8a4a12')('6 LARGE')}{T(300, 220, 84, 'Fredoka', 700, '#c1521a')('FREE RANGE EGGS')}"""), 0.1, 1.5)
+    pulp = mat('pulp', make=lambda n: dict(col=n.mix('#a89a84', '#8d806c', n.noise(0.006, 4)), gloss=0.03, bump=n.bump(n.noise(0.0025, 3), 0.0004))); L = lab(svg('c_eggs', 600, 300, f"""<rect width="600" height="300" fill="#f6e7b0"/>{T(300, 140, 120, 'Archivo Black', 400, '#8a4a12')('EGGS')}{T(300, 250, 88, 'Oswald', 700, '#c1521a')('FREE RANGE')}"""), 0.1, 1.5)
     b = box('bt', (0.15, 0.1, 0.034), pulp, (0, 0, 0.017), r=0.008, seg=3, taper=(1.06, 1.08)); sub(b, 10); puff(b, lambda P, N_: 0.0035 * np.cos(P[:, 0] / 0.05 * TAU) * (np.abs(N_[:, 2]) < 0.5)); nobot(b); t = box('tp', (0.158, 0.107, 0.034), pulp, (0, 0, 0.0525), r=0.008, seg=3, taper=(0.9, 0.86)); sub(t, 10); puff(t, lambda P, N_: 0.0025 * np.cos(P[:, 0] / 0.05 * TAU) * (np.abs(N_[:, 2]) < 0.5)); nobot(t); onto(box('lb', (0.1, 0.055, 0.0006), L, (0, 0, 0.0698)))
 def veg(rnd, x0, x1, y0, y1, z, n=0):
     """a tumble of vegetables: tomatoes, peppers, carrots, sprouts, a cucumber, a lettuce"""
@@ -700,12 +715,12 @@ def _():      # (Nan's little round table: an oak top with a rolled edge, a blac
 
 @thing('sb-plantpot', set='sandybay', tex=192, tris=300, ao=0.7, view=(20, 32), origin=(0, 0, 0))
 def _():      # (the lounge fern's pot, as big as the old one: charcoal glaze, ribbed, a rolled rim, compost with bark on it, a saucer)
-    g = mat('glz', make=lambda n: (lambda x, y, z: dict(col=n.mix('#2a2c30', '#474b51', n.map(n.noise(0.03, 4), 0.35, 0.7)), gloss=0.62))(*n.xyz())); so = mat('soil', make=lambda n: dict(col=n.ramp(n.noise(0.012, 5, 0.7), [(0.3, '#1c120b'), (0.55, '#3a281a'), (0.8, '#5a4029')]), gloss=0.12, bump=n.bump(n.noise(0.01, 5, 0.7), 0.006))); h, r = 0.294, 0.141
+    g = mat('glz', make=lambda n: (lambda x, y, z: dict(col=n.mix('#2b2d31', '#3a3e44', n.map(n.noise(0.03, 4), 0.35, 0.7)), gloss=0.62))(*n.xyz())); so = mat('soil', make=lambda n: dict(col=n.ramp(n.noise(0.012, 5, 0.7), [(0.3, '#1c120b'), (0.55, '#3a281a'), (0.8, '#5a4029')]), gloss=0.12, bump=n.bump(n.noise(0.01, 5, 0.7), 0.006))); h, r = 0.294, 0.141
     P = [(0.09, 0.012), (0.106, 0.014)]
     for i in range(9): z = 0.05 + i * 0.0205; q = 0.106 + (r - 0.106) * z / h; P += [(q - 0.0012, z), (q + 0.0018, z + 0.0045), (q + 0.0018, z + 0.0125), (q - 0.0012, z + 0.017)]
     P += [(0.1385, 0.25), (0.147, 0.254), (0.15, 0.262), (0.15, 0.288), (0.1475, 0.296), (0.142, 0.298), (0.136, 0.295), (0.133, 0.286), (0.132, 0.25)]
     turn('pot', P, [(0.09, 0.012), (0.107, 0.014), (0.1385, 0.25), (0.15, 0.258), (0.15, 0.291), (0.141, 0.298), (0.133, 0.29), (0.132, 0.262)], g, 96, 22)
-    o = grid('soil', lambda u, v: (np.sin(u * TAU) * v * 0.134, -np.cos(u * TAU) * v * 0.134, 0.276 + 0.008 * (1 - v * v) + 0.003 * np.sin(u * 5 * TAU + v * 19) * v), 64, 16, so, lo=(16, 2), wrap=False); rn = random.Random(5)
+    o = grid('soil', lambda u, v: (-np.sin(u * TAU) * v * 0.134, -np.cos(u * TAU) * v * 0.134, 0.276 + 0.008 * (1 - v * v) + 0.003 * np.sin(u * 5 * TAU + v * 19) * v), 64, 16, so, lo=(16, 2), wrap=False); rn = random.Random(5)
     onto(*[box(f'bk{i}', (rn.uniform(0.012, 0.024), rn.uniform(0.006, 0.012), 0.005), fl(('#6b472a', '#83592f', '#52351f')[i % 3], 0.15, texel=0.6), (math.cos(i * 2.4) * 0.12 * math.sqrt((i + 0.5) / 34), math.sin(i * 2.4) * 0.12 * math.sqrt((i + 0.5) / 34), 0.2835), (rn.uniform(-20, 20), rn.uniform(-20, 20), rn.uniform(0, 180)), r=0.0015, seg=2) for i in range(34)])
     nobot(turn('sauc', [(0, 0), (0.125, 0), (0.15, 0.012), (0.155, 0.02), (0.152, 0.022), (0.144, 0.014), (0.118, 0.008), (0, 0.008)], [(0, 0), (0.125, 0), (0.155, 0.02), (0.15, 0.021), (0.12, 0.009), (0, 0.009)], g, 72, 22))
 
