@@ -13,7 +13,7 @@ import { sfx } from '../../audio.js';
 const V = () => new THREE.Vector3(), clamp = THREE.MathUtils.clamp, ONE = new THREE.Quaternion();
 // each of the four: how wide, long and high, where its handle is and the middle of its window (stolen.py says)
 const KIND = { 'pc-car-1': { W: 1.725, L: 3.98, H: 1.455, handle: [-0.878, 0.872, -0.115], win: [-0.7355, 1.146, 0.09] }, 'pc-car-2': { W: 1.8, L: 4.5, H: 1.44, handle: [-0.914, 0.85, 0.03], win: [-0.755, 1.125, 0.219] }, 'pc-car-3': { W: 1.86, L: 4.34, H: 1.625, handle: [-0.937, 0.965, -0.095], win: [-0.812, 1.267, 0.148] }, 'pc-car-4': { W: 1.63, L: 3.54, H: 1.495, handle: [-0.83, 0.872, 0.005], win: [-0.702, 1.162, 0.188] } };
-const REACH = 1.35, GRAB = 0.15, SLIP = 0.6, KNOCK = 0.9, CRACK = 1.3, BURST = 2.6, FAR = 32;      // (how near the handle you've got to be; how near your hand; when it slips off. How fast a hand has to be going to knock on the glass, crack it, and go through it. How far off one you've left is drawn with the parked ones again)
+const REACH = 1.35, GRAB = 0.15, SLIP = 0.6, KNOCK = 0.9, CRACK = 1.3, BURST = 2.6, FAR = 32, EASE = 0.24;      // (how near the handle you've got to be; how near your hand; when it slips off. How fast a hand has to be going to knock on the glass, crack it, and go through it. How far off one you've left is drawn with the parked ones again. How much it can brush by things getting off the drive)
 const _v = V(), _p = V(), _a = V(), _b = V(), _s = V(), _n = V(), _q = new THREE.Quaternion(), _g = new THREE.Quaternion(), _m = new THREE.Matrix4(), _w = new THREE.Matrix4(), _inv = new THREE.Matrix4(), _ray = new THREE.Ray(), _box = new THREE.Box3(), _e = new THREE.Euler(), UP = new THREE.Vector3(0, 1, 0);
 
 export class Steal {
@@ -144,10 +144,10 @@ export class Steal {
 
   // ---------------------------------------------------------------- sat in it
   sat(c) {
-    this.leave(); c.near(0); if (!c.driven) { c.driven = true; c.loot = true; c.sat = 0; this.K.gaps.open(c.T); c.drive((x, z) => this.park.ground(x, z)); c.slack = Math.min(0.6, this.D.into(c, c.x, c.z, c.ry) + 0.02); } else c.shut(); this.K.alarm.hush(c, 1.6); this.d.stolen(c); window.addEventListener('keydown', this.key); if (!this.xr) this.pill(); }
+    this.leave(); c.near(0); if (!c.driven) { c.driven = true; c.loot = true; c.sat = 0; this.K.gaps.open(c.T); c.drive((x, z) => this.park.ground(x, z)); c.slack = clamp(this.D.into(c, c.x, c.z, c.ry) + 0.05, EASE, 0.6); } else c.shut(); this.K.alarm.hush(c, 1.6); this.d.stolen(c); window.addEventListener('keydown', this.key); if (!this.xr) this.pill(); }
   unsat() { window.removeEventListener('keydown', this.key); if (this.dom) { this.dom.remove(); this.dom = null; } this.view = null; for (const A of Object.values(this.arms)) A.own = false; if (this.glint) this.glint.removeFromParent(); }
   inside(c, dt, lock) {
-    c.sat = (c.sat || 0) + dt; const g = this.d.guns, p = this.p; if (c.slack) { const s = c.slack; c.slack = 0; const n = this.D.into(c, c.x, c.z, c.ry); c.slack = n < 0.02 ? 0 : Math.min(s, n + 0.02); }      // (parked right up against a hedge or a deck: it can slide along it on the way out, never further in)
+    c.sat = (c.sat || 0) + dt; const g = this.d.guns, p = this.p; if (c.slack) { const s = c.slack, k = c.T.keep; c.slack = 0; const n = this.D.into(c, c.x, c.z, c.ry); c.slack = n < 0.02 && Math.hypot(c.x - k.x, c.z - k.z) > 9 ? 0 : clamp(n + 0.05, EASE, s); }      // (a drive's not much wider than a car, and the map of what's solid is only good to half a metre: it can squeeze by what it was parked against till it's out)
     if (!c.gun && c.loot && !c.asked && g && g.pistol && g.pistol.then) { c.asked = true; const gen = this.gen; g.pistol.then(() => { if (this.dead || gen !== this.gen || !c.loot || !this.cars.includes(c)) return; const m = g.model('pistol', true); if (!m) return; const o = c.gun = m; o.root.traverse(q => { q.castShadow = false; }); o.root.position.set(-0.03, 0.022, 0.005); o.root.quaternion.setFromRotationMatrix(_m.makeBasis(_a.set(0, -1, 0), _b.set(0, 0, 1), _n.set(-1, 0, 0))); o.root.visible = true; c.box.add(o.root); }).catch(() => {}); }
     if (c.lidTo > 0 && !c.loot && (c.shutT = (c.shutT ?? 2.2) - dt) <= 0) { c.lidTo = 0; c.shutT = undefined; sfx('hit_plastic', this.lidAt(c, _p), 0.35); }
     // a glint on it, till you've had what's in it
