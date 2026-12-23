@@ -318,7 +318,7 @@ export class Kit {
     const dl = new THREE.DirectionalLight(sun, sunI); dl.position.set(...sunPos); this.scene.add(dl);
     const lights = this.lights || [];
     const room = {
-      name, big: true, stood: this.stood || (this.stood = []), cars: this.cars || (this.cars = []), roads: this.roads || null, ends: this.ends || null,      // (the remade things that are part of the room: stand.js)
+      name, big: true, stood: this.stood || (this.stood = []), notices: this.notices || (this.notices = []), cars: this.cars || (this.cars = []), roads: this.roads || null, ends: this.ends || null,      // (the remade things that are part of the room: stand.js)
       colliders: this.colliders, blockers: this.blockers, spawns: this.spawns, bounds: this.bounds, seats: this.seats,
       hemi, sun: dl, start, board, startFood,
       update(dt) {          // flickering lights (fires, candles)

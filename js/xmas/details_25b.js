@@ -15,7 +15,7 @@ import * as THREE from 'three';
 import * as things from '../things.js';
 import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import { clamp, smooth, TAU, rng, ownTex, quadGeo } from './details_core.js';
-import { looseBy, worldPos, frontDoor, ledges, skyline, wallsAround, inZone, coffeeTable, anchorsOf } from './details_find.js';
+import { looseBy, worldPos, frontDoor, ledges, skyline, wallsAround, clearOfSigns, inZone, coffeeTable, anchorsOf } from './details_find.js';
 import { floorY, put, obj, toast, who, print, textCard, pick, aimMix, blobGlow } from './details_25.js';
 import { HABITS } from './habits.js';
 
@@ -73,7 +73,7 @@ function cardStrings(D) {
     let got = null;
     for (const w of walls) { const tx = -w.nz, tz = w.nx;
       for (const half of [0.95, 0.75, 0.6]) { for (const off of [0, 0.5, -0.5, 1, -1]) { const hx = w.x + tx * off, hz = w.z + tz * off, h = D.map.wallRay(hx + w.nx * 0.3, Y, hz + w.nz * 0.3, -w.nx, -w.nz, 0.8); if (!h) continue;
-        if (D.map.wallClear(h, half + 0.08, Y - 0.3, Y + 0.06, 0.1)) { got = { h, half }; break; } } if (got) break; }
+        if (D.map.wallClear(h, half + 0.08, Y - 0.3, Y + 0.06, 0.1) && clearOfSigns(D, h, half + 0.03, Y - 0.22, Y + 0.04)) { got = { h, half }; break; } } if (got) break; }
       if (got) break; }
     if (!got) continue;
     makeString(D, got.h, got.half, Y, made * 5); made++; break; }

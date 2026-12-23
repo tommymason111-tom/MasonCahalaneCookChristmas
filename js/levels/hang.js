@@ -30,8 +30,8 @@ const FACE = { oak: 0.012, white: 0.01, hung: 0.0095 }, EDGE = { oak: 0.0165, wh
 // a sheet of paper held at the top: its bottom edge lifting off the wall
 function paper(w, h) { const key = w + 'x' + h; if (!CURL.has(key)) { const g = new THREE.PlaneGeometry(w, h, 2, 5), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const v = 0.5 - p.getY(i) / h, u = p.getX(i) / w; p.setZ(i, 0.0095 * v * v * (0.75 + u * 0.5)); } g.computeVertexNormals(); CURL.set(key, g); } return CURL.get(key); }
 export function dressSigns(k) {
-  const S = k.big || 1; let n = 0;
-  for (const m of k.scene.children.slice()) { const text = m.userData && m.userData.sign; if (typeof text !== 'string' || !m.userData.size || Math.abs(m.rotation.x) > 0.01) continue;
+  const S = k.big || 1, N = k.notices || (k.notices = []); let n = 0;      // (k.notices: where every one of them is, for the details: they're all merged into one sheet later)
+  for (const m of k.scene.children.slice()) { const text = m.userData && m.userData.sign; if (typeof text !== 'string' || !m.userData.size || Math.abs(m.rotation.x) > 0.01) continue; N.push({ x: m.position.x, y: m.position.y, z: m.position.z, ry: m.rotation.y, w: m.userData.size[0] * S, h: m.userData.size[1] });
     const rule = HOW.find(([re]) => re.test(text)); if (!rule) continue; const how = rule[1], [w, h] = m.userData.size, ry = m.rotation.y, rz = m.rotation.z, W = w * S, X = Math.cos(ry), Z = -Math.sin(ry), nx = Math.sin(ry), nz = Math.cos(ry);
     // (across, up and out from its middle, in real metres; the level's x and z are made S bigger afterwards)
     const put = (id, u, v, o, more) => { const c = Math.cos(rz), s = Math.sin(rz), a = u * c - v * s, b = u * s + v * c; return stand(k, id, m.position.x + (a * X + o * nx) / S, m.position.y + b, m.position.z + (a * Z + o * nz) / S, ry, { ...more, turn: [0, 0, rz + ((more && more.lean) || 0)] }); };

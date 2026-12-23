@@ -19,7 +19,7 @@ import * as THREE from 'three';
 import * as things from '../things.js';
 import { grandadPhoto } from '../portraits.js';
 import { TAU, rng, clamp } from './details_core.js';
-import { coffeeTable, looseBy, worldPos, frontDoor, sinkTap, wallsAround, inZone, patchAt } from './details_find.js';
+import { coffeeTable, looseBy, worldPos, frontDoor, sinkTap, wallsAround, clearOfSigns, inZone, patchAt } from './details_find.js';
 import { floorY, put, obj, toast, who, print, textCard, pick, drawLock, paperUV, turkeyModel } from './details_25.js';
 
 const _v = new THREE.Vector3(), _q0 = new THREE.Quaternion();
@@ -272,7 +272,7 @@ export function buildMore1(D, run) {
   });
   run('M33', D.place === 'tewkes' ? "Grandad's flat cap and scarf, kept by the door" : "Grandad's photo with a sprig of holly", () => {
     if (D.place === 'tewkes') { const fd = A.fd; if (!fd) return 'no front door'; const Y = fd.y + 1.62;
-      for (const s of [1, -1]) { const hx = fd.x + fd.inX * 0.9 + fd.inZ * s * 0.2, hz = fd.z + fd.inZ * 0.9 - fd.inX * s * 0.2; for (const w of wallsAround(D, hx, Y, hz, 1.2)) { if (!D.map.wallClear(w, 0.15, Y - 0.6, Y + 0.08, 0.2)) continue;
+      for (const far of [0.9, 0.75, 1.05, 1.2, 1.35, 0.6, 1.5, 1.7, 1.9, 2.1, 2.3]) for (const s of [1, -1]) { const hx = fd.x + fd.inX * far + fd.inZ * s * 0.2, hz = fd.z + fd.inZ * far - fd.inX * s * 0.2; for (const w of wallsAround(D, hx, Y, hz, 1.2)) { if (!D.map.wallClear(w, 0.15, Y - 0.6, Y + 0.08, 0.2) || !clearOfSigns(D, w, 0.15, Y - 0.6, Y + 0.08)) continue;
         const b = D.builder(); if (!b.thing('xd-pegs')) { b.box(0.24, 0.05, 0.02, 0, 0, 0.01, 0x6a4a2a); for (const k of [-0.07, 0.07]) b.cyl(0.006, 0.006, 0.05, k, 0, 0.04, 0xd4af37, 6, [Math.PI / 2, 0, 0]); }
         const fc = things.size('flat-cap'), sc = things.size('scarf'); if (fc && sc) { b.thing('flat-cap', [-0.075, -0.085, 0.045 + fc[1] / 2], [Math.PI / 2 - 0.35, 0, 0]); b.thing('scarf', [0.075, 0.012 - sc[1], 0.045]); }
         else { b.geo(new THREE.SphereGeometry(0.1, 14, 8, 0, TAU, 0, Math.PI / 2), 0x6a6050, [-0.07, -0.02, 0.09], [-0.25, 0, 0], [1, 0.5, 1.15]); b.box(0.12, 0.008, 0.06, -0.07, -0.03, 0.17, 0x5a5040, [-0.25, 0, 0]);      // his flat cap (tweed)
@@ -284,14 +284,14 @@ export function buildMore1(D, run) {
     const b = D.builder(); b.print(pic, 0.12, 0.155, [0, 0.1, 0.0085], [-0.15, 0, 0]); if (!b.thing('xd-frame-grandad')) { b.box(0.15, 0.19, 0.014, 0, 0.1, 0, 0xc8a050, [-0.15, 0, 0]); b.box(0.012, 0.16, 0.01, 0, 0.08, -0.05, 0xc8a050, [0.5, 0, 0]);
     for (let i = 0; i < 3; i++) b.geo(new THREE.SphereGeometry(0.02, 6, 4), 0x2a6a2a, [0.06 + i * 0.012, 0.19, 0.012], [0, 0, i], [1.4, 0.5, 0.5]); for (let i = 0; i < 3; i++) b.sph(0.006, 0.065 + i * 0.008, 0.183, 0.02, 0xd01818); }
     put(D, b, s.x, s.y, s.z, s.ry); D.taps.add({ pos: new THREE.Vector3(s.x, s.y + 0.1, s.z), r: 0.1, onTap: () => toast(D, '🖼️ Grandad, with a sprig of holly. Nan says Merry Christmas to him every year.', 4) }); return true; });
-  run('M34', "Max's and Archie's old leads, hung up with care", () => { const z = A.kitchen || A.hall; if (!z) return 'no room'; const fy = floorY(D, z[0], z[1]), Y = fy + 1.5;
-    for (const w of wallsAround(D, z[0], Y, z[1], 4).sort((a, b) => b.d - a.d)) for (const off of [0.6, -0.6, 0.3, -0.3, 1, -1]) { const tx = -w.nz, tz = w.nx, h = D.map.wallRay(w.x + tx * off + w.nx * 0.3, Y, w.z + tz * off + w.nz * 0.3, -w.nx, -w.nz, 0.8); if (!h || !D.map.wallClear(h, 0.12, Y - 0.62, Y + 0.05, 0.12)) continue;
+  run('M34', "Max's and Archie's old leads, hung up with care", () => { const Z = [A.kitchen, A.hall, A.lounge].filter(Boolean); if (!Z.length) return 'no room';
+    for (const z of Z) { const fy = floorY(D, z[0], z[1]), Y = fy + 1.5; for (const w of wallsAround(D, z[0], Y, z[1], 4).sort((a, b) => b.d - a.d)) for (const off of [0.6, -0.6, 0.3, -0.3, 1, -1, 0, 1.3, -1.3, 1.6, -1.6, 2, -2, 2.4, -2.4]) { const tx = -w.nz, tz = w.nx, h = D.map.wallRay(w.x + tx * off + w.nx * 0.3, Y, w.z + tz * off + w.nz * 0.3, -w.nx, -w.nz, 0.8); if (!h || !D.map.wallClear(h, 0.12, Y - 0.62, Y + 0.05, 0.12) || !clearOfSigns(D, h, 0.12, Y - 0.62, Y + 0.05)) continue;
       const b = D.builder(); if (b.thing('xd-leads', [0, -0.5645, 0])) for (const [k, name] of [[-0.05, 'MAX'], [0.05, 'ARCHIE']]) b.print(textCard(D, name, { w: 96, h: 48, bg: null, fg: '#3a2a10', font: 'bold 30px Georgia', pad: 4 }), 0.038, 0.019, [k, -0.555, 0.0497]);
       else { b.box(0.2, 0.05, 0.018, 0, 0, 0.009, 0x8a5a32); for (const k of [-0.05, 0.05]) { b.cyl(0.005, 0.005, 0.04, k, 0, 0.036, 0x333333, 6, [Math.PI / 2, 0, 0]); }
       for (const [k, col, name] of [[-0.05, 0xc8102e, 'MAX'], [0.05, 0x1e5ac8, 'ARCHIE']]) { const pts = [new THREE.Vector3(k, 0, 0.05), new THREE.Vector3(k - 0.03, -0.25, 0.05), new THREE.Vector3(k, -0.5, 0.05), new THREE.Vector3(k + 0.03, -0.25, 0.055), new THREE.Vector3(k, 0, 0.055)]; b.geo(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, true), 30, 0.005, 4), col);
         b.geo(new THREE.TorusGeometry(0.022, 0.004, 5, 12), 0xc0c4c8, [k, -0.52, 0.05]); const tg = textCard(D, name, { w: 96, h: 64, bg: '#d4af37', fg: '#3a2a10', font: 'bold 30px Georgia' }); b.box(0.034, 0.024, 0.003, k, -0.555, 0.05, 0xd4af37); b.print(tg, 0.032, 0.022, [k, -0.555, 0.052]); } }
       put(D, b, h.x, Y, h.z, Math.atan2(h.nx, h.nz)); D.map.mark(h.x, h.z, 0.25, 0.15, 0, 2);
-      D.taps.add({ pos: new THREE.Vector3(h.x + h.nx * 0.05, Y - 0.3, h.z + h.nz * 0.05), r: 0.15, onTap: () => toast(D, '🐾 Max\'s and Archie\'s leads. Kept, with love. Good boys, both of them.', 4) }); return true; }
+      D.taps.add({ pos: new THREE.Vector3(h.x + h.nx * 0.05, Y - 0.3, h.z + h.nz * 0.05), r: 0.15, onTap: () => toast(D, '🐾 Max\'s and Archie\'s leads. Kept, with love. Good boys, both of them.', 4) }); return true; } }
     return 'no clear wall'; });
   P('M35', "Teddy's water bowl and his squeaky Christmas pudding", [D.room.dogBed ? [D.room.dogBed.x, D.room.dogBed.z, 1.2] : null, A.kitchen && [...A.kitchen, 2]], ...sz(['dog-bowl', 0.1, 0], 0.34, 0.2, 0.08), { floor: true, inside: hugging(D) }, (b) => {
     if (b.thing('dog-bowl', [-0.05, 0, 0])) { if (b.thing('xd-squeaky-pud', [0.125, 0, 0.03], [0, -0.3, 0])) return bowlTap(D); b.geo(new THREE.SphereGeometry(0.035, 16, 12), 0x5a2a10, [0.125, 0.03, 0.03], [0, 0, 0], [1, 0.9, 1]); b.geo(new THREE.SphereGeometry(0.036, 16, 8, 0, TAU, 0, 0.9), 0xffffff, [0.125, 0.03, 0.03]); b.geo(new THREE.SphereGeometry(0.008, 8, 6), 0xd01818, [0.125, 0.068, 0.03]); return bowlTap(D); }
