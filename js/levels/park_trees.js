@@ -23,7 +23,7 @@ export { KINDS };
 
 /*<files>*/const FILES = {"trees.tex": "b4485e23", "trees.web": "e6f09048"};/*</files>*/
 const N = KINDS.length, ROWN = NEARQ * 4 / 1024, ROWM = MIDQ * 4 / 1024, ROWS = SMALLQ * 4 / 1024, NUMBER = Object.fromEntries(KINDS.map((k, i) => [k.id, i]));
-const NEAR = 24, MID = 62, BAND = 5, CLOSE = 13, SBAND = 2.5, FEW = PHONE ? 6 : 9, MANY = PHONE ? 44 : 64, LOTS = PHONE ? 130 : 230;      // (metres, for a tree 7 m tall; how far each change is spread over. CLOSE, SBAND: the small ones. How many of each at the most, LOTS all round you, before they start changing sooner)
+const NEAR = 24, MID = 62, BAND = 5, CLOSE = 13, SBAND = 2.5, SLIM = PHONE || /Quest|OculusBrowser/i.test(navigator.userAgent), FEW = SLIM ? 5 : 9, MANY = SLIM ? 40 : 64, LOTS = SLIM ? 120 : 230;      // (metres, for a tree 7 m tall; how far each change is spread over. CLOSE, SBAND: the small ones. How many of each at the most, LOTS all round you, before they start changing sooner; fewer on phones and headsets)
 const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format, 8: THREE.RGBA_ASTC_8x8_Format }, num = (v) => (+v).toFixed(4);
 
 // ---------------------------------------------------------------- fetching
@@ -109,7 +109,7 @@ export class ParkTrees {
   update(x, z, seen, pressed) {
     if (this.dead || !this.n) return; const N1 = this.N1 || (this.N1 = []), M1 = this.M1 || (this.M1 = []), S1 = this.S1 || (this.S1 = []); N1.length = M1.length = S1.length = 0; const [cn, cm, cs] = this.cut, a = BAND * 1.6 + 1.5, b = SBAND + 1.5; this.x = x; this.z = z;
     for (const c of this.cells) { const cx = c.x - x, cz = c.z - z, q = Math.hypot(cx, cz) - c.r; if (q > c.reach || (q > 50 && !seen(cx, cz, c.r + 6))) continue;
-      for (const t of c.L) { const dx = t.x - x, dz = t.z - z, q = dx * dx + dz * dz; if (t.small) { const r = (CLOSE + b) * t.far; if (q > r * r) continue; t.d = Math.sqrt(q) / t.far; t.on = seen(dx, dz, t.r + 0.8); t.flat = !!pressed && q < 60 && pressed(t.x, t.z); S1.push(t); continue; }
+      for (const t of c.L) { const dx = t.x - x, dz = t.z - z, q = dx * dx + dz * dz; if (t.small) { const r = (Math.min(CLOSE, cs + 4) + b) * t.far; if (q > r * r) continue; t.d = Math.sqrt(q) / t.far; t.on = seen(dx, dz, t.r + 0.8); t.flat = !!pressed && q < 60 && pressed(t.x, t.z); S1.push(t); continue; }
         const r = (MID + a) * t.far; if (q > r * r) continue; t.d = Math.sqrt(q) / t.far; if (t.d > NEAR + a && t.d > cm + a) continue; t.on = seen(dx, dz, t.r + 1.5); if (t.d < NEAR + a) N1.push(t); if (t.on && t.d < cm + a && t.d > cn - BAND - 1.5) M1.push(t); } }
     N1.sort(nearer); M1.sort(nearer); S1.sort(nearer);
     // (too many close together: the further ones of them change sooner)
