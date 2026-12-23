@@ -310,7 +310,7 @@ export async function buildHouse(C) {
     const side = (axis, c, a0, a1, dir) => { const len = a1 - a0, m = (a0 + a1) / 2, B = (w, h, d, a, y, cl, o = 0, opts) => axis === 'x' ? k.box(w, h, d, a, y, c + o, cl, opts) : k.box(d, h, w, c + o, y, a, cl, opts);
       B(len, WY0, 0.14, m, WY0 / 2, WHITE, 0, { collide: true }); B(len, TOP - WY1, 0.14, m, (TOP + WY1) / 2, WHITE);
       for (let i = 0; i < Math.round(len / 0.6); i++) B(0.008, WY0 - 0.2, 0.01, a0 + (i + 0.5) * len / Math.round(len / 0.6), WY0 / 2 + 0.05, 0xdcdcd8, -dir * 0.075);      // the panels' joints outside
-      B(len - 0.02, WY0 - 0.008, 0.008, m, WY0 / 2, 0xe6d2ba, dir * 0.074); B(len - 0.02, 0.13, 0.02, m, 0.07, SKIRT, dir * 0.08);                                   // inside: beige-peach, skirting
+      B(len - 0.02, WY0 - 0.008, 0.008, m, WY0 / 2, 0xe6d2ba, dir * 0.074, { paint: true }); B(len - 0.02, 0.13, 0.02, m, 0.07, SKIRT, dir * 0.08);                                   // inside: beige-peach, skirting
       B(len, 0.03, 0.2, m, WY0 + 0.015, WHITE, dir * 0.03);                                                                                                      // the window board
       for (let i = 0; i < 3; i++) { const a = a0 + len * (i + 0.5) / 3; Q.add(glassMat, len / 3 - 0.08, WY1 - WY0 - 0.06, axis === 'x' ? a : c, (WY0 + WY1) / 2, axis === 'x' ? c : a, axis === 'x' ? 0 : PI / 2); }
       k.colliders.push(axis === 'x' ? { min: new THREE.Vector3(a0, WY0, c - 0.04), max: new THREE.Vector3(a1, WY1, c + 0.04) } : { min: new THREE.Vector3(c - 0.04, WY0, a0), max: new THREE.Vector3(c + 0.04, WY1, a1) });      // (the glass stops thrown things)
