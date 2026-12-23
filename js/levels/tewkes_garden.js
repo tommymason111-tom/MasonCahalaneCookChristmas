@@ -232,7 +232,7 @@ export async function buildGarden(C, H) {
       k.spawns.push(new THREE.Vector3(bx0 + 0.9, BH + 0.06, bz0 + 0.25)); }
     // the stepladder against the far wall, the tins of paint and creosote, a coil of hose, his old radio, a light
     { const lx = x1 - T - 0.08; fixed('furniture', 'the stepladder', 5, () => instead(k, 'out-ladder', set(x1 - T - 0.24, 0.03, -13.6, -PI / 2), () => { for (const dz of [-0.2, 0.2]) stick(k, new THREE.Vector3(lx - 0.25, 0.02, -13.6 + dz), new THREE.Vector3(lx, 1.6, -13.6 + dz), 0.025, 0.02, 0xb8bcc0, 6); for (let i = 1; i < 5; i++) { k.box(0.07, 0.02, 0.4, lx - 0.25 + i * 0.05, i * 0.32, -13.6, 0xb8bcc0); k.box(0.07, 0.004, 0.36, lx - 0.25 + i * 0.05, i * 0.32 + 0.012, -13.6, 0x8a8e92); } k.box(0.12, 0.03, 0.4, lx - 0.02, 1.58, -13.6, 0x2a6ab8); }));
-      if (!stand(k, 'out-paints', x1 - 0.61, 0.03, -13.2, 0, { out: true })) { for (let i = 0; i < 5; i++) { const x = x1 - 0.25 - (i % 2) * 0.22, z = -13.1 - Math.floor(i / 2) * 0.0 - (i % 3) * 0.05; k.cyl(0.09, 0.09, 0.2, x - (i > 2 ? 0.5 : 0), 0.1, z, [0x6a3a1a, 0xf4f4f0, 0x2e5a3a, 0x5a3a1a, 0xf4f4f0][i], 12); }
+      if (!stand(k, 'out-paints', x1 - 0.61, 0.03, -13.2, PI, { out: true })) { for (let i = 0; i < 5; i++) { const x = x1 - 0.25 - (i % 2) * 0.22, z = -13.1 - Math.floor(i / 2) * 0.0 - (i % 3) * 0.05; k.cyl(0.09, 0.09, 0.2, x - (i > 2 ? 0.5 : 0), 0.1, z, [0x6a3a1a, 0xf4f4f0, 0x2e5a3a, 0x5a3a1a, 0xf4f4f0][i], 12); }
       k.label('CREOSOTE', 0.14, 0.05, [x1 - 0.25, 0.12, -13.009], [0, 0, 0], { bg: '#5a3a1a', fg: '#ffd84a', border: null, size: 60 }); }
       k.blockers.push({ x0: x1 - 0.6, x1: x1 - T, z0: -13.9, z1: -12.95, y1: 0.6, soft: true });
       if (!stand(k, 'out-radio', x0 + 0.42, 0.9, z0 + T + 0.14, 0.25, { out: true })) { const rx = x0 + 0.4, ry = 1.5, rz = z0 + T + 0.2; k.box(0.2, 0.12, 0.08, rx, ry, rz, 0x5a3a2a); k.box(0.11, 0.08, 0.004, rx - 0.035, ry, rz + 0.041, 0xc8b890); for (let i = 0; i < 5; i++) k.box(0.1, 0.004, 0.002, rx - 0.035, ry - 0.03 + i * 0.015, rz + 0.044, 0x5a4a30);      // his old radio: the speaker cloth, the dial, two knobs, the handle, the aerial
@@ -293,8 +293,8 @@ export async function buildGarden(C, H) {
   await step();
   // the outside tap, an electric meter box, a garden hose reel
   if (!stand(k, 'out-tap', E + 0.125, 0.6, -8.4, PI / 2, { out: true })) { k.box(0.04, 0.06, 0.06, E + 0.145, 0.6, -8.4, 0xc8a24a); { const g = new THREE.CylinderGeometry(0.012, 0.012, 0.08, 8); g.rotateZ(PI / 2); k.parts.push(part(g, 0xc8a24a, [E + 0.2, 0.6, -8.4])); } k.cyl(0.01, 0.012, 0.05, E + 0.235, 0.57, -8.4, 0xc8a24a, 8); k.cyl(0.025, 0.025, 0.01, E + 0.175, 0.65, -8.4, 0xc62828, 8); }     // the outside tap
-  if (!stand(k, 'out-meter', E + 0.125, 0.55, -3.2, PI / 2, { out: true })) { k.box(0.04, 0.5, 0.4, E + 0.145, 0.8, -3.2, 0xe8e4d8); k.box(0.006, 0.44, 0.34, E + 0.168, 0.8, -3.2, 0xdcd8cc); k.box(0.004, 0.08, 0.12, E + 0.172, 0.86, -3.2, 0x5a6a7a); k.box(0.008, 0.03, 0.03, E + 0.172, 0.7, -3.06, 0x6a6a6a); }    // the meter box: its door, the reading window, the lock
-  k.label('ELECTRIC', 0.14, 0.04, [E + 0.175, 0.96, -3.2], [0, PI / 2, 0], { bg: '#dcd8cc', fg: '#5a5a5a', border: null, size: 56 });
+  if (!stand(k, 'out-meter', E + 0.125, 0.55, -1.2, PI / 2, { out: true })) { k.box(0.04, 0.5, 0.4, E + 0.145, 0.8, -1.2, 0xe8e4d8); k.box(0.006, 0.44, 0.34, E + 0.168, 0.8, -1.2, 0xdcd8cc); k.box(0.004, 0.08, 0.12, E + 0.172, 0.86, -1.2, 0x5a6a7a); k.box(0.008, 0.03, 0.03, E + 0.172, 0.7, -1.06, 0x6a6a6a); }    // the meter box: its door, the reading window, the lock (this side of the gate, which stands open further along the wall)
+  k.label('ELECTRIC', 0.14, 0.04, [E + 0.175, 0.96, -1.2], [0, PI / 2, 0], { bg: '#dcd8cc', fg: '#5a5a5a', border: null, size: 56 });
 
   await step();
   // ======================================================== THE FRONT GARDEN

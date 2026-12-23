@@ -11,6 +11,7 @@ import { onLeave } from '../pace.js';
 import { SwingDoor } from './sandybay_garden.js';
 import { part, merge, vcLambert } from '../geo.js';
 import { has as hasThing, size as sizeOf, parts as thingParts } from '../things.js';
+import { has, stand } from './stand.js';
 
 const _r = new THREE.Ray(), _m = new THREE.Matrix4(), _v = new THREE.Vector3(), _b = new THREE.Box3();
 const AUTO = 25;      // (seconds an untouched cupboard stays open)
@@ -27,6 +28,10 @@ export class CabDoor extends SwingDoor {
   }
 }
 
+// a turned knob, stood off the face at `at`: its little back plate, a waisted neck, a rounded mushroom top (one shape, as many triangles as a ball on a stick)
+const KNOB = [[0.0155, 0], [0.015, 0.003], [0.0088, 0.006], [0.0092, 0.021], [0.019, 0.031], [0.0185, 0.039], [0.0001, 0.0475]].map(p => new THREE.Vector2(...p));
+function turnedKnob(add, col, at, fz) { add(new THREE.LatheGeometry(KNOB, 10), col, at, [fz * Math.PI / 2, 0, 0]); }
+
 export function cabDoor(scene, { name = 'a cupboard', hinge, along, out, w, h, t = 0.02, col = 0xeee6cc, panel = 0xe2d9bc, knob = 0x1a1a1a, glass = null, look = 'shaker', open = 1.7, build = null, handleAt = null }) {
   const closed = Math.atan2(-along[1], along[0]);
   // which way round it swings: the far edge heads toward `out`
@@ -40,8 +45,7 @@ export function cabDoor(scene, { name = 'a cupboard', hinge, along, out, w, h, t
         for (let j = 1; j < Math.round((w - 0.14) / 0.06); j++) add(new THREE.BoxGeometry(0.004, h - ins * 2 - 0.02, 0.003), 0xd8d0b6, [0.07 + j * 0.06, h / 2, fz * (t / 2 + 0.003)]); }
       else if (look === 'panel') { for (const yy of [0.25, 0.75]) add(new THREE.BoxGeometry(w - 0.1, h * 0.4, 0.006), panel, [w / 2, h * yy, fz * (t / 2 + 0.002)]); }
       const ky = h > 1.2 ? h * 0.48 : (h > 0.5 ? h - 0.1 : h / 2);
-      add(new THREE.CylinderGeometry(0.012, 0.012, 0.04, 8), knob, [w - 0.05, ky, fz * (t / 2 + 0.02)], [Math.PI / 2, 0, 0]);
-      add(new THREE.SphereGeometry(0.02, 8, 6), knob, [w - 0.05, ky, fz * (t / 2 + 0.042)]);
+      turnedKnob(add, knob, [w - 0.05, ky, fz * t / 2], fz);
       add(new THREE.BoxGeometry(0.01, 0.06, 0.012), 0x9a9ea2, [0.004, h * 0.15, 0]); add(new THREE.BoxGeometry(0.01, 0.06, 0.012), 0x9a9ea2, [0.004, h * 0.85, 0]);      // the hinges
     } });
   door.fz = fz; return door;
@@ -55,7 +59,7 @@ export class SlideDrawer {
     const parts = [], add = (g, c, p, r = [0, 0, 0]) => parts.push(part(g, c, p, r));
     if (look !== 'bare') add(new THREE.BoxGeometry(w - 0.006, h - 0.006, 0.02), col, [0, 0, -0.01]);
     if (look === 'shaker') add(new THREE.BoxGeometry(w - 0.09, h - 0.07, 0.004), panel, [0, 0, 0.001]);
-    if (look !== 'bare') { add(new THREE.CylinderGeometry(0.012, 0.012, 0.04, 8), knob, [0, h > 0.3 ? h / 2 - 0.08 : 0, 0.02], [Math.PI / 2, 0, 0]); add(new THREE.SphereGeometry(0.02, 8, 6), knob, [0, h > 0.3 ? h / 2 - 0.08 : 0, 0.042]); }
+    if (look !== 'bare') turnedKnob(add, knob, [0, h > 0.3 ? h / 2 - 0.08 : 0, 0], 1);
     // the box: a floor, two sides, a back (the top's open), pale inside
     const bh = Math.max(0.06, h - 0.05), by = -h / 2 + 0.02 + bh / 2, IN = 0xf4ecd8;
     add(new THREE.BoxGeometry(w - 0.05, 0.012, d - 0.03), IN, [0, -h / 2 + 0.026, -0.02 - (d - 0.03) / 2]);
@@ -150,9 +154,11 @@ export function stock(k, axis, a0, a1, y, zb, zf, kind) {
   }
 }
 // clothes on a rail: a chrome rail from a0 to a1 at height y, the hangers and clothes hanging toward the floor
-export function rail(k, axis, a0, a1, y, c, cols = [0x2a3a5a, 0xc62828, 0xf4f0e6, 0x3a3a3a, 0x8a6a9a, 0x2e7d32, 0xe8b8c8, 0x6a8ab8]) {
+// (made: [ids, which way its front faces]: the remade clothes, 0.6 m of rail to a model, one after another)
+export function rail(k, axis, a0, a1, y, c, cols = [0x2a3a5a, 0xc62828, 0xf4f0e6, 0x3a3a3a, 0x8a6a9a, 0x2e7d32, 0xe8b8c8, 0x6a8ab8], made = null) {
   const len = a1 - a0, g = new THREE.CylinderGeometry(0.012, 0.012, len, 8); g.rotateZ(Math.PI / 2); if (axis === 'z') g.rotateY(Math.PI / 2);
   k.parts.push(part(g, 0xc8ccd0, axis === 'x' ? [(a0 + a1) / 2, y, c] : [c, y, (a0 + a1) / 2]));
+  if (made && has(made[0])) { const m = Math.max(1, Math.round((len - 0.03) * 1.1 / 0.6)), s = (len - 0.03) / m, fz = made[1]; for (let i = 0; i < m; i++) { const a = a0 + 0.015 + s * (i + 0.5), id = made[0][i % made[0].length]; stand(k, id, axis === 'x' ? a : c, y, axis === 'x' ? c : a, fz, { k: [s * 1.1 / 0.6, 1, 1] }); } return; }
   const n = Math.floor(len / 0.075);
   for (let i = 0; i < n; i++) { const a = a0 + 0.04 + i * (len - 0.08) / Math.max(1, n - 1), col = cols[(i * 5) % cols.length], L = 0.6 + ((i * 7) % 5) * 0.12, W = 0.42;
     const gg = new THREE.BoxGeometry(axis === 'x' ? 0.03 : W, L, axis === 'x' ? W : 0.03); k.parts.push(part(gg, col, axis === 'x' ? [a, y - 0.06 - L / 2, c] : [c, y - 0.06 - L / 2, a]));
@@ -208,8 +214,10 @@ export class HouseDoor extends SwingDoor {
 // hinge (hx, hz); the leaf open along (ox, oz) as it stands now, shut along (sx, sz); w wide, h tall; white moulded panels, chrome levers
 export function houseDoor(scene, { name = 'a door', hinge, open: [ox, oz], shut: [sx, sz], w, h = 1.98, col = 0xf8f8f6, panel = 0xeeeeea, lever = 0xc8ccd0 }) {
   const oa = Math.atan2(-oz, ox); let ca = Math.atan2(-sz, sx); while (ca - oa > Math.PI) ca -= Math.PI * 2; while (oa - ca > Math.PI) ca += Math.PI * 2;
-  return new HouseDoor(scene, { name, hinge, w, h, t: 0.04, closed: ca, open: oa, start: oa, centre: [hinge[0] + sx * w / 2, hinge[2] + sz * w / 2], handle: [w - 0.07, 1.0, 0.05],
+  const MADE = hasThing('tl-lever'), D = new HouseDoor(scene, { name, hinge, w, h, t: 0.04, closed: ca, open: oa, start: oa, centre: [hinge[0] + sx * w / 2, hinge[2] + sz * w / 2], handle: [w - 0.07, 1.0, 0.05],
     build: (add) => { add(new THREE.BoxGeometry(w, h, 0.038), col, [w / 2, h / 2, 0]);
       for (const s of [-1, 1]) { for (const [py, ph] of [[h * 0.72, h * 0.4], [h * 0.26, h * 0.38]]) add(new THREE.BoxGeometry(w - 0.16, ph, 0.006), panel, [w / 2, py, s * 0.021]);
-        add(new THREE.BoxGeometry(0.04, 0.16, 0.012), lever, [w - 0.07, 1.0, s * 0.025]); add(new THREE.BoxGeometry(0.12, 0.018, 0.02), lever, [w - 0.12, 1.04, s * 0.045]); } } });
+        if (MADE) continue; add(new THREE.BoxGeometry(0.04, 0.16, 0.012), lever, [w - 0.07, 1.0, s * 0.025]); add(new THREE.BoxGeometry(0.12, 0.018, 0.02), lever, [w - 0.12, 1.04, s * 0.045]); } } });
+  if (MADE) for (const [g, m] of thingParts('tl-lever')) { const o = new THREE.Mesh(g, m); o.position.set(w - 0.07, 1.0, 0); o.scale.set(1 / 1.1, 1, 1 / 1.1); D.group.add(o); }      // (its handles, both sides)
+  return D;
 }

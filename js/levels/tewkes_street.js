@@ -99,7 +99,13 @@ export async function buildStreet(C, H) {
   { const bodies = [], roofs = [], wins = [];
     const add = (cx, zf, dir, w, d) => { bodies.push([cx, d / 2, zf - dir * d / 2, w, 2.5, d]); roofs.push([cx, 2.5, zf - dir * d / 2, w + 0.7, 1.6, d + 0.7]); for (const ox of [-w * 0.28, w * 0.24]) wins.push([cx + ox, 1.45, zf + dir * 0.02, dir]); };
     for (let x = -88; x <= 88; x += 15.5) { if (Math.abs(x) < 42) continue; add(x, x % 2 ? -0.2 : 0.3, 1, 8.8, 9.4); add(x + 6, FRONT2, -1, 8.8, 9.4); }
-    for (let x = -60; x <= 60; x += 15.5) add(x, -30.5, -1, 9.0, 9.4);                          // the next road's backs, over the back fence
+    for (let x = -60; x <= 60; x += 15.5) if (Math.abs(x) > 34) add(x, -30.5, -1, 9.0, 9.4);      // the next road's backs, over the back fence: the nearest are done properly,
+    for (let i = 0, x = -29; x < 34; i++, x += 15.5) { const w = 9.0, zb = -21.1, zf = -30.5, zc = (zb + zf) / 2, x0 = x - w / 2, x1 = x + w / 2;      // (brick, tiles, gutters, their back windows, a chimney or two, aerials)
+      k.texBox(w, 2.5, zb - zf, x, 1.25, zc, BRICK, { tile: 0.6 });
+      const r = hipRoof(Q, k, C.mats.roofMats[(i + 1) % C.mats.roofMats.length], { x0: x0 - 0.35, x1: x1 + 0.35, z0: zf - 0.35, z1: zb + 0.35, y: 2.5, p: 0.46 + (i % 3) * 0.03, axis: 'x', gutter: 4, edges: { x0: true, x1: true, z0: false, z1: true } });
+      C.appliedWin('x', zb, 1, x0 + 2.2, 1.55, 1.6, 1.05, i % 2 ? C.mats.winMats[i % 6] : C.mats.darkGlass, { bars: 1, frame: i % 2 ? 0x3a3d42 : 0xf4f2ec }); C.appliedWin('x', zb, 1, x1 - 2.1, 1.55, 1.4, 1.05, C.mats.winMats[(i + 2) % 6], { bars: 1, frame: i % 2 ? 0x3a3d42 : 0xf4f2ec, nets: true });
+      if (i % 2 && has('out-chimpot')) { const chx = x + 2.4, ch = r.top + 0.7; k.texBox(0.55, ch - 2.0, 0.9, chx, 2.0 + (ch - 2.0) / 2, zc, BRICK, { tile: 0.6 }); stand(k, 'out-chimpot', chx, ch, zc, 0, { out: true }); }
+      stand(k, 'out-aerial', x - 1.9, r.top - 0.2, zc, 0.4 + i, { out: true }); await step(); }
     for (let x = -60; x <= 60; x += 15.5) if (Math.abs(x) > 6) add(x + 4, FRONT2 + 22, 1, 9.0, 9.4);
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), s = new THREE.Vector3();
     const bg = new THREE.BoxGeometry(1, 1, 1); bg.translate(0, 0.5, 0);

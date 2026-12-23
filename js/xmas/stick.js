@@ -180,7 +180,7 @@ export class Stick {
     const hp = r.handPose && r.handPose.lArmR; if (hp) hp.curl = hp.mid = 0;
   }
   fall(dt) {
-    const m = this.mesh, p = m.position, b = this.c.room.bounds; this.t += dt;
+    const m = this.mesh, p = m.position, b = this.c.room.outer || this.c.room.bounds; this.t += dt;
     if (this.landed == null) {
       this.vel.y -= 9.8 * dt; const dr = Math.exp(-dt * 0.5); this.vel.x *= dr; this.vel.z *= dr; p.addScaledVector(this.vel, dt);
       const w = this.spin.length(); if (w > 1e-4) { _q.setFromAxisAngle(_a.copy(this.spin).divideScalar(w), w * dt); m.quaternion.premultiply(_q); }

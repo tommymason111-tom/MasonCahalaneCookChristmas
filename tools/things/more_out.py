@@ -459,13 +459,6 @@ def porch():
 def porchlamp():
     """the porch light: a brass rose on the ceiling, a brass ring, an opal glass bowl. (nought: on the ceiling, over the middle)"""
     b = steel('brass', '#b8923e', 0.65); o = mat('opal', '#fbf1d8', 0.75); lathe('rose', [(0, 0), (0.088, 0), (0.090, -0.010), (0.080, -0.018), (0.084, -0.026), (0.078, -0.034), (0, -0.034)][::-1], b, 48, 14); lathe('bowl', [(0, -0.112), (0.030, -0.108), (0.058, -0.090), (0.074, -0.062), (0.076, -0.032)], o, 48, 14); ball('fin', 0.010, b, (0, 0, -0.118), lo=1); [onto(ball(f'nt{i}', 0.006, b, (math.cos(i * 2.094) * 0.084, math.sin(i * 2.094) * 0.084, -0.026))) for i in range(3)]
-@thing('out-doorfurn', set='tewkes', tex=96, tris=260, origin=(0, 0, 0), view=(25, 8), cage=0.006)
-def doorfurn():
-    """what's on the front door, both sides of it: the letterbox and the lever handle on its long plate, chrome. (nought: the middle of the door's thickness on the ground, under the letterbox)"""
-    c = steel('chr', '#d3d6d8', 0.85); dk = mat('dk', '#26282a', 0.3)
-    for s in (-1, 1):
-        y = s * 0.024; box(f'lb{s}', (0.330, 0.010, 0.074), c, (0, y, 0.80), r=0.004, lo=0); box(f'lf{s}', (0.262, 0.008, 0.044), c, (0, y + s * 0.007, 0.801), r=0.003, lo=0); onto(box(f'ls{s}', (0.268, 0.002, 0.050), dk, (0, y + s * 0.0052, 0.801), r=0.001)); [onto(ball(f'lc{s}{q}', 0.005, c, (q * 0.150, y + s * 0.005, 0.80), (1, 0.5, 1))) for q in (-1, 1)]
-        x = 0.396; box(f'hp{s}', (0.034, 0.010, 0.245), c, (x, y, 1.04), r=0.004, lo=0); rod(f'hs{s}', (x, y, 1.105), (x, y + s * 0.048, 1.105), 0.0095, c, lo=6); tube(f'hl{s}', [(x, y + s * 0.046, 1.105), (x - 0.03, y + s * 0.050, 1.106), (x - 0.115, y + s * 0.046, 1.102)], [0.0095, 0.0095, 0.0075], c, 12, 6, 4, 2); place(lathe(f'ky{s}', [(0.011, 0), (0.011, 0.006), (0, 0.006)], c, 24, 8), (x, y + s * 0.005, 0.985), (90 if s < 0 else -90, 0, 0)); onto(box(f'kh{s}', (0.0022, 0.002, 0.010), dk, (x, y + s * 0.0115, 0.985)))
 @thing('out-awning', set='tewkes', tex=192, tris=760, origin=(0, 0, 0), view=(35, 8), cage=0.015)
 def awning():
     """the awning's works: the rounded white cassette on its brackets, two folding arms with their elbows and springs, the front bar, the scalloped grey valance with its white edge, the winding handle. (the cloth's the game's. nought: the wall, on the ground, the middle of its width)"""
