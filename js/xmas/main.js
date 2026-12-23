@@ -665,7 +665,8 @@ function restartInPlace() { if (driving) driving.quit(true);      // (out of the
   if (detKnown) for (const o of scene.children) detKnown.add(o);      // (all of this goes straight in: the shaders are the ones it had before)
   window.__restartMs = performance.now() - t0;
 }
-// (whatever they were up to, they're stood here, nothing on their mind)
+// (whatever they were up to, they're stood here, nothing on their mind. The developer menus' Bring here too: devpeople.js)
+game.onFeet = onFeet;
 function onFeet(c, x, z, yaw) {
   if (life) { life.habits.stop(c); life.release(c); } if (c.rag.mode !== 'anim') c.rag.setMode('anim', 0);
   c.state = 'idle'; c.stateT = 0; c.seated = false; c.glide = null; c.path = null; c.chase = null; c.faceYaw = null; c.active = true; c.life = { k: 'none', until: 0 }; c.nextMove = 1 + Math.random() * 4; c.stoopK = 0;
@@ -870,14 +871,17 @@ function frame(simDt) {
   if (loose) loose.update(dt);
   if (carrier) carrier.update(dt);
   if (dt > 0) { runSpeed += (Math.min(8, Math.hypot(player.head.x - _lastHead.x, player.head.z - _lastHead.z) / dt) - runSpeed) * Math.min(1, dt * 6); _lastHead.copy(player.head); }
-  // nobody walks through anybody (or you)
+  // nobody walks through anybody (or you). Whoever's in the middle of something with you stands their ground: it's the other one goes round,
+  // and not between the two of you either, they'd be stood in your hands
+  const dz = mode && mode.dz, mateR = dz && dz.c && dz.c.rag.mode !== 'ragdoll' ? dz.c.rag.root : null, mateX = mateR ? mateR.x - player.head.x : 0, mateZ = mateR ? mateR.z - player.head.z : 0, mateL = Math.hypot(mateX, mateZ), apart = mateR && mateL > 0.3 && mateL < 1.6;
   for (let i = 0; i < cast.length; i++) {
     const a = cast[i].rag; if (a.mode === 'ragdoll' || cast[i].seated) continue;
     const dxp = a.root.x - player.head.x, dzp = a.root.z - player.head.z, dp = Math.hypot(dxp, dzp);
     if (dp < 0.45 && dp > 1e-3) { a.root.x += dxp / dp * (0.45 - dp); a.root.z += dzp / dp * (0.45 - dp); }
+    if (apart && cast[i] !== dz.c && !cast[i].glide && (dxp * mateX + dzp * mateZ) > 0 && (dxp * mateX + dzp * mateZ) < mateL * mateL) { const s = (dxp * mateZ - dzp * mateX) / mateL, q = 0.52 - Math.abs(s); if (q > 0) { const m = Math.min(q, 2.2 * dt) * (s < 0 ? -1 : 1) / mateL; a.root.x += mateZ * m; a.root.z -= mateX * m; } }
     for (let j = i + 1; j < cast.length; j++) { const b = cast[j].rag; if (b.mode === 'ragdoll' || cast[j].seated) continue;
-      const dx = b.root.x - a.root.x, dz = b.root.z - a.root.z, d = Math.hypot(dx, dz);
-      if (d < 0.55 && d > 1e-3) { const p = (0.55 - d) / 2 / d; a.root.x -= dx * p; a.root.z -= dz * p; b.root.x += dx * p; b.root.z += dz * p; } }
+      const dx = b.root.x - a.root.x, dy = b.root.z - a.root.z, d = Math.hypot(dx, dy);
+      if (d < 0.55 && d > 1e-3) { const p = (0.55 - d) / d, k = dz && dz.busy(cast[i]) ? 0 : dz && dz.busy(cast[j]) ? p : p / 2; a.root.x -= dx * k; a.root.z -= dy * k; b.root.x += dx * (p - k); b.root.z += dy * (p - k); } }
   }
   if (teddy) { teddy.update(dt); if (xr) teddy.vrPet(player.hands); }
   // (the little details you can press with a hand right at them. The doors are reach.js's: a handle that's lit up)
