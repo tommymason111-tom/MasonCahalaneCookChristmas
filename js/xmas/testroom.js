@@ -13,13 +13,15 @@ import { FOODS } from '../config.js';
 import * as V from './vrcards.js';
 import { IMG, picture, nameOf, Panel } from './vrparts.js';
 import { FAMILY } from './family.js';
+import { whose } from './favours.js';
 import { WANTS, NO_PIC, HANGRY_TUNING as T, nm, aName } from './feednan.js';
 import { FEEL } from './vrcomfort.js';
 
 // (whoever asks, and what for: a few words each)
 const ASKS = [['karen', 'Footprints to mop'], ['joan', "The telly remote's lost"], ['sophie', 'Take her picture'], ['tommy', "Pop-ups on Nan's phone"], ['paul', 'An end of the fairy lights'], ['charli', 'A cracker to pull'], ['michael', 'Cards to hand out'], ['jimmy', 'Beat the boss'], ['lisa', "Teddy's run off"], ['teddy', 'Throw his ball']];
+const ASKS2 = [['karen2', 'A picture to level'], ['joan2', 'Pour her a tea'], ['sophie2', 'A cocktail to shake'], ['tommy2', 'Hold the TV aerial'], ['paul2', 'Pump up his snowman'], ['charli2', 'Stamp her passport'], ['michael2', 'Post to sort'], ['jimmy2', 'The secret handshake'], ['lisa2', 'Tinsel round the tree'], ['teddy2', 'A biscuit to catch']];
 const OFTEN = [['Nobody', 0], ['Less', 0.5], ['As now', 1], ['More', 2]];
-const PAGES = [['people', 'People'], ['food', 'Food'], ['wants', 'Nan wants'], ['tries', 'Try']];
+const PAGES = [['people', 'People'], ['people2', 'People 2'], ['food', 'Food'], ['wants', 'Nan wants'], ['tries', 'Try']];
 const W = 1000, H = 1040, X0 = 40, X1 = W - 40, Y0 = 292, SOFT = '#6d4d3e', cap = (s) => s[0].toUpperCase() + s.slice(1);
 const foods = () => { const all = Object.keys(FOODS).filter(k => !FOODS[k].hidden && !FOODS[k].prop && k !== 'poop'), ours = (k) => (WANTS[k] ? 0 : FOODS[k].xmas ? 1 : 2); return all.map((k, i) => [k, ours(k), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(a => a[0]); };      // (Nan's favourites first, then the rest of the Christmas food. Not the can: foodSize (foods.js) can't measure it, and Nan's Hangry stops)
 
@@ -42,7 +44,7 @@ export class TestRoom extends Panel {
     const B = new TestRoom(ui, game); for (const [p] of PAGES) { await rest(); if (ui.W !== w) { B.dispose(); return null; } B[p](); } B.go('people'); ui.wear(B); return B;
   }
   constructor(ui, game) {
-    const tw = (X1 - X0 - 3 * 12) / 4; let B = null;
+    const tw = (X1 - X0 - (PAGES.length - 1) * 12) / PAGES.length; let B = null;
     super({ w: W / 1000, h: H / 1000, draw: (g) => { V.holly(g, 262, 80, 1.7, -0.4); V.holly(g, W - 262, 80, 1.7, 0.4); g.fillStyle = V.RED; V.fit(g, 'Test board', W / 2, 78, 400, 92, V.TITLE, 700); },
       buttons: [...PAGES.map(([k, name], i) => ({ x: X0 + i * (tw + 12), y: 136, w: tw, h: 92, it: { name }, isOn: () => !!B && B.page === k, fn: () => B.go(k) })), { x: X0, y: H - 140, w: X1 - X0, h: 100, it: { name: 'Put it away', icon: 'play', color: V.RED }, fn: () => ui.resume() }] });
     B = this; this.big = 1.35;      // (there's a lot more to read on it than on Y's card)
@@ -57,7 +59,8 @@ export class TestRoom extends Panel {
   add(id, hint, buttons) { const t = V.paint(0.92, 0.05, (g, w, h) => { g.fillStyle = SOFT; V.fit(g, hint, w / 2, h / 2 + 1, w - 8, 34, V.TEXT, 500); }, this.px), m = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 0.05), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthTest: false, depthWrite: false, toneMapped: false, fog: false })); m.renderOrder = this.order + 2; m.position.set(0, this.h / 2 - 0.262, 0.004); this.root.add(m); const L = buttons.map(b => Object.assign(this.button(b), { off: !!b.off })); this.root.traverse(o => { o.userData.live = true; o.matrixAutoUpdate = true; }); for (const o of [m, ...L.map(q => q.o)]) o.visible = false; this.pages[id] = { m, L }; return L; }
   go(id) { for (const k in this.pages) { const on = k === id; this.pages[k].m.visible = on; for (const t of this.pages[k].L) { t.o.visible = on && !t.none; t.pop = 0; t.o.scale.setScalar(1); } } this.page = id; this.things = [...this.bar, ...this.pages[id].L]; this.marks(); if (this.root.visible) this.point(-1, 0); this.ui.pt.was = null; }
   // ---------------- PEOPLE
-  people() { const w = (X1 - X0 - 14) / 2, h = 107, me = this.g.me; this.add('people', 'Press somebody, and they ask you for a hand', ASKS.map(([id, what], i) => ({ x: X0 + (i % 2) * (w + 14), y: Y0 + Math.floor(i / 2) * (h + 12), w, h, off: id === me, paint: (g, w, h) => person(g, w, h, id, what, id === me), fn: () => this.ask(id) }))); }
+  people(page = 'people', asks = ASKS, hint = 'Press somebody, and they ask you for a hand') { const w = (X1 - X0 - 14) / 2, h = 107, me = this.g.me; this.add(page, hint, asks.map(([key, what], i) => { const id = whose(key); return { x: X0 + (i % 2) * (w + 14), y: Y0 + Math.floor(i / 2) * (h + 12), w, h, off: id === me, paint: (g, w, h) => person(g, w, h, id, what, id === me), fn: () => this.ask(key) }; })); }
+  people2() { this.people('people2', ASKS2, 'The other thing each of them asks for'); }
   ask(id) { const M = this.M; this.ui.resume(); this.empty(); if (!M || !M.ask(id)) this.tell('Not just yet. Try again in a moment', 3); }
   // ---------------- FOOD
   food() { const w = (X1 - X0 - 3 * 12) / 4, h = 112, all = this.all = foods(), P = Math.ceil(all.length / 16), L = [];

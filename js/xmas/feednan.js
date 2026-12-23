@@ -29,7 +29,7 @@ import { FAMILY } from './family.js';
 import { SWEETS } from './xfood.js';
 import { HABITS } from './habits.js';
 import { Character } from '../character.js';
-import { Favour, FavourKit, FAVOURS } from './favours.js';      // (lending a hand: what used to be the distractions)
+import { Favour, FavourKit, FAVOURS, TASKS, whose, nextOf, didOne } from './favours.js';      // (lending a hand: what used to be the distractions)
 
 // ---------------------------------------------------------------- the numbers
 // The meter runs 0 (full and happy: you win) .. 1 (full hangry). She starts properly hungry (0.75); each right thing
@@ -585,7 +585,7 @@ function labelSprite(text, { bg = 'rgba(40,10,6,0.85)', fg = '#ffd27a', border =
 }
 class Markers {
   constructor(g) {
-    this.g = g; this.t = 0; const root = this.root = new THREE.Group(); g.scene.add(root);
+    this.g = g; this.t = 0; const root = this.root = new THREE.Group(); root.name = 'nan markers'; g.scene.add(root);
     const gold = (o = 1, dt = true) => new THREE.MeshBasicMaterial({ color: 0xffc83a, transparent: true, opacity: o, depthWrite: false, depthTest: dt, fog: false });
     const arrow = this.arrow = new THREE.Group();
     const hd = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.2, 24), gold(0.95, false)); hd.rotation.x = Math.PI; hd.position.y = 0.1;
@@ -873,15 +873,16 @@ export class Hangry {
   puff(at) { const g = this.g; g.crumbs.burst(at, ['#ffffff', '#eef3ff', '#ffd27a', '#ffffff'], 34, 1.8); }
   // who's next: anybody who hasn't had a go yet this time, and nobody twice till they all have; whoever came longest ago first, more or less
   // (it remembers from one game to the next)
+  // (and which of theirs: everybody has two, turn and turn about: favours.js nextOf)
   dzPick(only) {
-    const ids = FAVOURS.filter(id => Favour.can(this, id) && !(!only && this.gotHers && (id === 'joan' || id === 'teddy'))); if (only) return ids.includes(only) ? only : null;
+    if (only) return Favour.can(this, only) ? only : null; const ids = FAVOURS.filter(id => nextOf(this, id) && !(this.gotHers && (id === 'joan' || id === 'teddy')));
     const R = this.g.__dzLast || (this.g.__dzLast = []), fresh = ids.filter(id => !this.dzLog.includes(id)), L = (fresh.length ? fresh : ids).map(id => [R.indexOf(id), Math.random(), id]).sort((a, b) => a[0] - b[0] || a[1] - b[1]);
-    return L.length ? pick(L.slice(0, 3))[2] : null;
+    return L.length ? nextOf(this, pick(L.slice(0, 3))[2]) : null;
   }
   dzStart(only = null) {
     if (this.dz || this.ended) return false; const id = only || (this.dzId && Favour.can(this, this.dzId) ? this.dzId : this.dzPick()); if (!id || (only && !this.dzPick(only))) return false;
-    const d = new Favour(this, id); this.dz = d; if (!d.begin()) { this.dz = null; d.ended = true; this.dzId = only || this.dzWait > 4 ? null : id; this.castNow(); return false; }      // (no room in front of you just now: the same one, in a moment)
-    this.dzId = null; this.dzWait = 0; this.hush(); this.dzCount++; this.dzLog.push(id); this.g.__dzLast = (this.g.__dzLast || []).filter(o => o !== id).concat(id);
+    const d = new Favour(this, id), w = d.id; this.dz = d; if (!d.begin()) { this.dz = null; d.ended = true; this.dzId = only || this.dzWait > 4 ? null : id; this.castNow(); return false; }      // (no room in front of you just now: the same one, in a moment)
+    this.dzId = null; this.dzWait = 0; this.hush(); this.dzCount++; this.dzLog.push(w); didOne(this, id); this.g.__dzLast = (this.g.__dzLast || []).filter(o => o !== w).concat(w);
     return true;
   }
   dzEnded(d) { if (this.dz === d) { this.dz = null; if (d.ok) this.dzDone++; } this.dzNext = this.dzInterval(); }
@@ -893,14 +894,14 @@ export class Hangry {
   askTick(dt) {
     const k = this.often; if (!this.dz && k !== 1) { if (k > 0) { if (this.dzNext > 0) this.dzNext -= dt * (k - 1); } else this.dzNext = Math.max(this.dzNext, 1) + dt; }
     const q = this.dzAsk; if (!q || this.dz) return; this.dzNext = Math.max(this.dzNext, 1); q.t += dt; if ((q.look -= dt) > 0) return; q.look = 0.1; this.dzWait = q.t;      // (no room right in front of you: a moment later anywhere round you will do, as in the game)
-    if (this.dzStart(q.id)) this.dzAsk = null; else if (q.t > 5) { this.dzAsk = null; const s = `${who(q.id)} can't get to you just here. Try where there's more room`; if (this.g.vr) this.g.vr.say(s, 4); else this.g.hud.toast(s, 4); }
+    if (this.dzStart(q.id)) this.dzAsk = null; else if (q.t > 5) { this.dzAsk = null; const s = `${who(whose(q.id))} can't get to you just here. Try where there's more room`; if (this.g.vr) this.g.vr.say(s, 4); else this.g.hud.toast(s, 4); }
   }
   // ONE IN PARTICULAR ASKS, NOW (the test room, and the developer panel on a phone or computer). The same one again: started over
   ask(id) {
-    const g = this.g, p = g.player; if (!this.started || this.ended || !FAVOURS.includes(id)) return false; if (this.dz) { const d = this.dz; d.cleanup(); if (this.dz === d) this.dz = null; }
+    const g = this.g, p = g.player; if (!this.started || this.ended || !TASKS.includes(id)) return false; if (this.dz) { const d = this.dz; d.cleanup(); if (this.dz === d) this.dz = null; }
     if (g.carrier && g.carrier.who) g.carrier.drop(); for (const h of p.hands) { if (h.heldPart) p.releaseTommy(h); h.fvM = 3; }      // (the trigger that pressed the button doesn't take it off them as well: favours.js presses)
     for (let it; (it = this.holdingWanted());) { this.letGo(it); it.heldBy = null; g.items.remove(it); }      // (with Nan's treat in your hand they'd wait for you: it's put down first, and another's out for her)
-    if (id !== 'joan' && id !== 'teddy') { const c = g.who(id); if (c && (c.down || c.rag.mode !== 'anim')) { if (g.life) g.life.release(c); c.rag.setMode('anim', 0); c.state = 'idle'; c.stateT = 0; } }
+    const w = whose(id); if (w !== 'joan' && w !== 'teddy') { const c = g.who(w); if (c && (c.down || c.rag.mode !== 'anim')) { if (g.life) g.life.release(c); c.rag.setMode('anim', 0); c.state = 'idle'; c.stateT = 0; } }
     this.dzAsk = { id, t: 0, look: 0 }; this.told = false; return true;
   }
   // (the test room: Nan keeps what she's after to herself, no gold and no signs, till you've said what it's to be)
