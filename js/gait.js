@@ -164,6 +164,7 @@ export class Gait {
     if (r.footAxes !== this.gk) { this.geom(); this.reset = true; }
     if (dt == null) { const t = c.t || 0; dt = this.lastT == null ? 0 : clamp(t - this.lastT, 0, 0.1); this.lastT = t; } else this.lastT = c.t;
     if (this.frame !== r.frameNo) { this.frame = r.frameNo; this.advance(clamp(dt, 0, 0.1)); }
+    { const HP = r.handPose; if (HP) for (const n of FOREARMS) if (HP[n]) HP[n].q.identity(); }      // (the wrists straight, for whoever turns them this frame: a wave, a handshake)
     this.poseBody(walking);
     this.solve();
   }

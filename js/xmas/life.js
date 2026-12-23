@@ -13,6 +13,7 @@
 // while the person is `active`, so a game mode setting active = false takes them straight back. Paths use the nav grid.
 import * as THREE from 'three';
 import { Habits } from './habits.js';
+import { BirdPair } from './birdpair.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -35,6 +36,7 @@ export class Life {
     if (this.spots.length < 6) this.spots = (room.tommySpots || []).filter(s => ok(s.x, s.y));
     this.seats = (room.seats || []).filter(s => ok(s.x, s.z)); for (const s of this.seats) s.who = null;      // (the level's own seat objects: one that moves (the swing) carries whoever's on it)
     for (const c of g.cast) this.attach(c);
+    this.bird = new BirdPair(this);      // (Paul and Michael's handshake)
     window.__onSnd = (name, pos) => { if (/doorbell|bang|smash|crash|boom|pop\b|knock/i.test(name)) this.startle(pos, /doorbell|knock/.test(name) ? 1.4 : 1); };      // (details_sound.js: a sound that makes people jump)
   }
   allowed(x, z) { if (!this.zones.length) return true; for (const z0 of this.zones) if (x > z0.x0 && x < z0.x1 && z > z0.z0 && z < z0.z1) return true; return false; }
@@ -72,7 +74,7 @@ export class Life {
   choose(c, head, fwd) {
     const L = c.life || {};
     // still in the middle of something (a walk's end resets their timer): carry on
-    if (L.until && this.t < L.until && ['sit', 'chat', 'hug', 'hugged', 'helpNan', 'phone', 'getStick'].includes(L.k)) { c.nextMove = Math.min(6, L.until - this.t); return; }
+    if (L.until && this.t < L.until && ['sit', 'chat', 'hug', 'hugged', 'helpNan', 'phone', 'getStick', 'bird'].includes(L.k)) { c.nextMove = Math.min(6, L.until - this.t); return; }
     if (L.k === 'follow' && this.t < L.until) { this.follow(c, head, fwd); return; }
     if (L.k === 'sit' && c.seated) { this.release(c); c.nextMove = rnd(2, 4); return; }
     this.release(c);
@@ -201,7 +203,7 @@ export class Life {
   }
   stick(c, dt) {
     const st = c.stick, L = c.life;
-    if (c.stickStart && st.mode === 'hand' && c.state === 'idle' && !c.seated && c.rag.mesh) { c.stickStart = false; st.park(); }
+    if (c.stickStart && !c.birdPair && st.mode === 'hand' && c.state === 'idle' && !c.seated && c.rag.mesh) { c.stickStart = false; st.park(); }
     if (L.k === 'getStick') {
       if (st.mode !== 'parked') { c.life = { k: 'none' }; return; }
       const p = st.parkedAt, d = Math.hypot(p.x - c.rag.root.x, p.z - c.rag.root.z);
@@ -209,7 +211,7 @@ export class Life {
       else if (c.state === 'idle' && this.t - (L.t0 || 0) > 2) { L.t0 = this.t; (c.sideTrip || c.goTo).call(c, p.x, p.z, 0.8); }
       return;
     }
-    if ((c.stickT -= dt) > 0 || c.state !== 'idle' || c.seated || c.habit) return;
+    if ((c.stickT -= dt) > 0 || c.state !== 'idle' || c.seated || c.habit || c.birdPair) return;
     c.stickT = rnd(70, 140);
     if (st.mode === 'hand' && Math.random() < 0.6) { if (st.park() && Math.random() < 0.4) c.say('stickLeave', 2); }
     else if (st.mode === 'parked') { this.release(c); c.life = { k: 'getStick', t0: this.t, until: this.t + 30 }; (c.sideTrip || c.goTo).call(c, st.parkedAt.x, st.parkedAt.z, 0.8); c.nextMove = 30; }
@@ -218,7 +220,7 @@ export class Life {
   update(dt) {
     this.t += dt;
     for (const c of this.g.cast) if (!c.active || !this.on) this.habits.tick(c, dt);
-    this.react(dt);
+    this.bird.update(dt); this.react(dt);
     for (const c of this.g.cast) if (this.t > c.lookNext) this.look(c);
     if ((this.asideT = (this.asideT || 0) - dt) <= 0) { this.asideT = 0.3; this.stepAside(); }
   }
@@ -268,7 +270,7 @@ export class Life {
   stepAside() {
     const cs = this.g.cast;
     for (const w of cs) { if (w.state !== 'walk' || w.down) continue; const v = w.rag.moveVel, sp = Math.hypot(v.x, v.z); if (sp < 0.3) continue; const ux = v.x / sp, uz = v.z / sp;
-      for (const o of cs) { if (o === w || o.state !== 'idle' || o.seated || o.down || o.habit || !o.active || o.glide || (o.asideCool || 0) > this.t) continue;
+      for (const o of cs) { if (o === w || o.state !== 'idle' || o.seated || o.down || o.habit || o.birdPair || !o.active || o.glide || (o.asideCool || 0) > this.t) continue;
         const dx = o.rag.root.x - w.rag.root.x, dz = o.rag.root.z - w.rag.root.z, ahead = dx * ux + dz * uz, side = dx * uz - dz * ux;
         if (ahead < 0.3 || ahead > 1.6 || Math.abs(side) > 0.45) continue;
         const sg = side >= 0 ? 1 : -1, tx = o.rag.root.x + uz * sg * 0.55, tz = o.rag.root.z - ux * sg * 0.55, nav = this.g.room.nav;

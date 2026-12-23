@@ -17,6 +17,7 @@ const R = 0.04;          // the crook's radius
 const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _d = new THREE.Vector3(), _e = new THREE.Vector3();
 const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _m = new THREE.Matrix4();
 const _x = new THREE.Vector3(), _y = new THREE.Vector3(), _z = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
+const _e2 = new THREE.Vector3(), ss = (k, a, b) => { const t = Math.min(1, Math.max(0, (k - a) / (b - a))); return t * t * (3 - 2 * t); };
 const floorAt = (x, z) => (FLOOR.at ? FLOOR.at(x, z) : 0);
 
 // the cane: origin at the top of the crook (where the palm goes), the shaft down local -Y (behind the crook, at z = -R),
@@ -51,7 +52,7 @@ export class Stick {
     this.vel = new THREE.Vector3(); this.spin = new THREE.Vector3(); this.t = 0;
     this.from = { p: new THREE.Vector3(), q: new THREE.Quaternion() };
     this.lie = new THREE.Quaternion();
-    this.waitT = 0;
+    this.waitT = 0; this.sw = this.swTo = 0;      // (which hand: 0 his right .. 1 his left, and which he's after: `swap`)
     this.setLen(this.len);
   }
   dispose() { this.c.scene.remove(this.mesh); }
@@ -62,33 +63,43 @@ export class Stick {
   // a point on a body part, from where the physics has it now (bind point p, in metres on the model)
   partPoint(name, p, out) { const part = this.c.rag.parts[name], b = part.body; _q.set(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w); return out.copy(p).sub(part.def.center).applyQuaternion(_q).add(_e.set(b.position.x, b.position.y, b.position.z)); }
 
-  // where the tip goes this frame (world): beside his right foot, level with his left one, lifted as the left leg swings
-  tipTarget(out) {
+  // over into his other hand (his right one's wanted for something: birdpair.js), and back. Both hands are on it as it crosses in front of him
+  swap(left) { this.swTo = left ? 1 : 0; return this.mode !== 'hand' || Math.abs(this.sw - this.swTo) < 1e-3; }
+
+  // where the tip goes this frame (world): beside his right foot, level with his left one, lifted as the left leg swings (sg 1: the same the other way round)
+  tipTarget(out, sg = -1) {
     const c = this.c, r = c.rag, kH = r.height / 1.68, yaw = r.yaw, s = Math.sin(yaw), co = Math.cos(yaw), g = c.gait;
     let fx = r.root.x, fz = r.root.z, lift = 0;
-    if (g && g.feet) { const ft = g.feet[0];      // (feet[0] is the left)
+    if (g && g.feet) { const ft = g.feet[sg < 0 ? 0 : 1];      // (feet[0] is the left)
       if (ft.stance) { fx = ft.px; fz = ft.pz; } else { fx = ft.ax; fz = ft.az; lift = Math.max(0, Math.min(0.07, (ft.ay - ft.py) * 0.7)); }
       // (from the left foot across to the right of the right foot; the left foot's out at +x)
       const lx = (fx - r.root.x) * co - (fz - r.root.z) * s;       // (how far left of the middle the left foot is)
-      const side = 0.27 * kH + lx, fwd = 0.07 * kH;
-      out.set(fx - co * side + s * fwd, 0, fz + s * side + co * fwd);
-    } else out.set(fx - co * 0.27 * kH + s * 0.07 * kH, 0, fz + s * 0.27 * kH + co * 0.07 * kH);
+      const side = sg * 0.27 * kH - lx, fwd = 0.07 * kH;
+      out.set(fx + co * side + s * fwd, 0, fz - s * side + co * fwd);
+    } else out.set(fx + sg * co * 0.27 * kH + s * 0.07 * kH, 0, fz - sg * s * 0.27 * kH + co * 0.07 * kH);
     out.y = floorAt(out.x, out.z) + lift;
     return out;
   }
 
-  // ---- before the body's drawn: the right arm onto the crook (two-bone IK, in the body's own turned frame) ----
+  // ---- before the body's drawn: the arm onto the crook (two-bone IK, in the body's own turned frame) ----
   arm(dt) {
     const c = this.c, r = c.rag;
     if (!r.mesh || !this.holding()) { this.tipSet = false; return; }
-    const P = r.parts, ua = P.uArmR, la = P.lArmR;
+    const d = this.swTo - this.sw; if (d) this.sw = Math.abs(d) < dt / 0.85 ? this.swTo : this.sw + Math.sign(d) * dt / 0.85;
+    const k = this.sw, T = this.tipTarget(_d, k < 1 ? -1 : 1);
+    // (on its way across: the tip lifted and swung round in front of him, his left hand on it before his right lets go)
+    if (k > 0 && k < 1) { const e = ss(k, 0.12, 0.88), a = Math.sin(Math.PI * e), kH = r.height / 1.68; T.lerp(this.tipTarget(_e2, 1), e); T.x += Math.sin(r.yaw) * 0.2 * kH * a; T.z += Math.cos(r.yaw) * 0.2 * kH * a; T.y += 0.05 * a; }
+    if (!this.tipSet) { this.tip.copy(T); this.tipSet = true; } else this.tip.lerp(T, 1 - Math.exp(-dt * 30));
+    if (k < 1) this.reach('R', dt, 1 - ss(k, 0.52, 0.8)); if (k > 0) this.reach('L', dt, ss(k, 0.18, 0.46));
+  }
+  reach(sd, dt, w) {
+    if (w < 1e-3) return; const c = this.c, r = c.rag, sg = sd === 'R' ? 1 : -1, un = sd === 'R' ? 'uArmR' : 'uArmL', ln = sd === 'R' ? 'lArmR' : 'lArmL';
+    const P = r.parts, ua = P[un], la = P[ln];
     const L1 = ua.def.a.distanceTo(ua.def.b);
-    const S = this.partPoint('uArmR', ua.def.a, _a); S.x += r.moveVel.x * dt; S.z += r.moveVel.z * dt;
-    const E = this.partPoint('lArmR', la.def.a, _b), H = r.grip('lArmR', _c), L2 = Math.max(0.15, E.distanceTo(H));
+    const S = this.partPoint(un, ua.def.a, _a); S.x += r.moveVel.x * dt; S.z += r.moveVel.z * dt;
+    const E = this.partPoint(ln, la.def.a, _b), H = r.grip(ln, _c), L2 = Math.max(0.15, E.distanceTo(H));
     // (the stick's length: his hand on the crook with the elbow a little bent, the way a stick's meant to be measured)
     if (!this.measured) { this.measured = true; const sy = ua.def.a.y; this.len = THREE.MathUtils.clamp(sy - Math.sqrt(Math.max(0.01, (0.93 * (L1 + L2)) ** 2 - 0.012)) - 0.01, 0.62, 1.0); this.setLen(this.len); }
-    const T = this.tipTarget(_d);
-    if (!this.tipSet) { this.tip.copy(T); this.tipSet = true; } else this.tip.lerp(T, 1 - Math.exp(-dt * 30));
     const yaw = r.yaw, s = Math.sin(yaw), co = Math.cos(yaw);
     // the crook straight above the tip (a touch forward of the shaft: the hook's in front)
     const G = this.grip.set(this.tip.x + s * R * 0.5, this.tip.y + this.len, this.tip.z + co * R * 0.5);
@@ -100,11 +111,12 @@ export class Stick {
     if (d < 0.05) return;
     lx /= d; ly /= d; lz /= d; d = Math.min(d, dMax);
     // the elbow points back and a little out (his right is -x here)
-    let px = -0.25, py = -0.1, pz = -1; const pd = px * lx + py * ly + pz * lz; px -= pd * lx; py -= pd * ly; pz -= pd * lz; const pl = Math.hypot(px, py, pz) || 1; px /= pl; py /= pl; pz /= pl;
+    let px = -0.25 * sg, py = -0.1, pz = -1; const pd = px * lx + py * ly + pz * lz; px -= pd * lx; py -= pd * ly; pz -= pd * lz; const pl = Math.hypot(px, py, pz) || 1; px /= pl; py /= pl; pz /= pl;
     const cosA = THREE.MathUtils.clamp((L1 * L1 + d * d - L2 * L2) / (2 * L1 * d), -1, 1), sinA = Math.sqrt(1 - cosA * cosA);
     const ux = lx * cosA + px * sinA, uy = ly * cosA + py * sinA, uz = lz * cosA + pz * sinA;
     let wx = lx * d - ux * L1, wy = ly * d - uy * L1, wz = lz * d - uz * L1; const wl = Math.hypot(wx, wy, wz) || 1;
-    r.aim('uArmR', ux, uy, uz); r.aim('lArmR', wx / wl, wy / wl, wz / wl);
+    if (w >= 1) { r.aim(un, ux, uy, uz); r.aim(ln, wx / wl, wy / wl, wz / wl); return; }
+    _q.copy(r.pose[un]); r.aim(un, ux, uy, uz); r.pose[un].copy(_q.slerp(r.pose[un], w)); _q.copy(r.pose[ln]); r.aim(ln, wx / wl, wy / wl, wz / wl); r.pose[ln].copy(_q.slerp(r.pose[ln], w));
   }
 
   // the stick placed from its crook (at `g`) pointing at the tip (`t`), the hook facing `yaw`
@@ -127,12 +139,13 @@ export class Stick {
     switch (this.mode) {
       case 'hand': {
         if (c.seated && !c.down) { this.mode = 'lean'; break; }
-        const hand = r.grip('lArmR', _a);
-        if (!this.tipSet) this.tipTarget(this.tip);
+        const k = this.sw, hand = r.grip(k < 1 ? 'lArmR' : 'lArmL', _a); if (k > 0 && k < 1) hand.lerp(r.grip('lArmL', _e2), ss(k, 0.38, 0.62));
+        if (!this.tipSet) this.tipTarget(this.tip, k < 1 ? -1 : 1);
         // the crook in his palm; the shaft from there to the tip (on the floor), with its length as made
         _b.copy(this.tip); _b.x += Math.sin(r.yaw) * R; _b.z += Math.cos(r.yaw) * R;
         const L = this.orient(hand, _b, r.yaw) || this.len; this.setLen(THREE.MathUtils.clamp(L, this.len * 0.85, this.len * 1.1));      // (the hand's a touch off the crook's spot: the tip still on the floor)
-        const hp = r.handPose && r.handPose.lArmR; if (hp && !(c.emote && c.emote.active)) { hp.curl = 0.62; hp.mid = 0.62; }      // (a fist round the crook: grips.js handle)
+        const HP = r.handPose; if (HP && !(c.emote && c.emote.active)) {      // (a fist round the crook: grips.js handle)
+          const hr = k < 1 && HP.lArmR, hl = k > 0 && HP.lArmL; if (hr) hr.curl = hr.mid = 0.62 * (1 - ss(k, 0.5, 0.75)); if (hl) hl.curl = hl.mid = 0.62 * ss(k, 0.25, 0.5); }
         break; }
       case 'lean': {        // sat down: leant against the front of his seat, by his right knee
         if (!c.seated || c.down) { if (!c.down) { this.startPickup(); } break; }
@@ -176,7 +189,7 @@ export class Stick {
 
   // out of his hand: it keeps the hand's speed, tumbles, lands and lies flat
   drop() {
-    const r = this.c.rag; this.mode = 'fall'; this.t = 0;
+    const r = this.c.rag; this.mode = 'fall'; this.t = 0; this.sw = this.swTo = 0;
     const v = r.vel('pelvis', this.vel).lerp(r.vel('lArmR', _d), 0.3); if (v.lengthSq() > 144) v.setLength(12);      // (it goes the way he goes: flung, it flies with him)
     v.x += (Math.random() - 0.5) * 0.6; v.z += (Math.random() - 0.5) * 0.6; v.y += 0.6;
     this.spin.set((Math.random() - 0.5) * 6, (Math.random() - 0.5) * 2, (Math.random() - 0.5) * 6);
@@ -216,7 +229,7 @@ export class Stick {
 
   // he bends down (stoopK, SquadMember.stoopPose) and it comes back up into his hand; also from Teddy's mouth
   startPickup() {
-    this.mode = 'pickup'; this.t = 0; this.from.p.copy(this.mesh.position); this.from.q.copy(this.mesh.quaternion); this.landed = null;
+    this.mode = 'pickup'; this.sw = this.swTo = 0; this.t = 0; this.from.p.copy(this.mesh.position); this.from.q.copy(this.mesh.quaternion); this.landed = null;
     if (this.c.seated) this.t = 0.5;      // (getting up out of a seat: it's right there)
     this.c.nextMove = Math.max(this.c.nextMove || 0, 2.5);
   }

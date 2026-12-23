@@ -246,7 +246,7 @@ export class Motion {
       const fp = spring(this.faP[i], 1.3 * ap, wF * this.armW[i], 0.35, dt);
       const ay = spring(this.arY[i], clamp(-0.012 * aY * ov, -0.25, 0.25), wa, 0.3, dt);      // (turning: the arms trail, then swing past)
       const ar = spring(this.arR[i], clamp(-0.03 * aL * ov, -0.2, 0.2), wa, 0.32, dt);        // (the pull out of a turn: both arms swing to the outside)
-      if (sat || busy || (stickR && i === 1)) continue;
+      if (sat || busy || (stickR && i === (c.stick.sw > 0.5 ? 0 : 1))) continue;
       if (Math.abs(ap) + Math.abs(fp) + Math.abs(ay) + Math.abs(ar) < 1e-4) continue;
       // (a hanging arm's forward swing is a turn about the body's left-right axis at the shoulder; - about +X takes it forward)
       _q.setFromAxisAngle(_X, -ap); _q2.setFromAxisAngle(_Y, ay); _q.premultiply(_q2); _q2.setFromAxisAngle(_Z, ar); _q.premultiply(_q2);
