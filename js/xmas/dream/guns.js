@@ -54,7 +54,10 @@ export class Guns {
       this.G = {}; for (const id of LOOK.IDS) { const g = this.G[LOOK.outer(id)] = LOOK.make(LOOK.outer(id)); g.root.visible = false; await breathe(); }
       this.hits = new Hits(this.d); this.lying = new Lying(this.d, this.fx); await this.lying.ready(breathe); this.rockets(); this.keys = new Keys(this); await noise; await breathe();
       // (everything drawn once, out of sight, so nothing's made while you're playing)
-      const T = new THREE.Group(); for (const k in this.G) { this.G[k].root.visible = true; T.add(this.G[k].root); } T.add(this.lying.g); this.fx.mesh.visible = this.fx.shells.visible = true; for (const k in this.lying.M) this.lying.M[k].visible = true; scene.add(T); try { R.compile(T, this.d.o.camera, scene); R.compile(this.fx.mesh, this.d.o.camera, scene); R.compile(this.fx.shells, this.d.o.camera, scene); } catch (e) { console.warn('guns', e); } T.removeFromParent(); this.lying.g.removeFromParent(); for (const k in this.G) { this.G[k].root.removeFromParent(); this.G[k].root.visible = false; } for (const k in this.lying.M) this.lying.M[k].visible = false; this.fx.clear();
+      // (one kind of thing at a time and a picture or two between, none of it put in the scene: a dozen shaders at once is a stop)
+      const all = [this.fx.mesh, this.fx.shells], seen = new Set(), made = R.info.programs; for (const g of [this.lying.g, ...Object.values(this.G).map(G => G.root)]) g.traverse(o => { if (o.material) all.push(o); });
+      for (const o of all) { const k = [o.material].flat().map(m => m.uuid).join() + (o.isInstancedMesh ? 'i' : '') + Object.keys(o.geometry.attributes).join(); if (seen.has(k)) continue; seen.add(k); const n = made.length, q = Object.create(o); q.children = []; try { R.compile(q, this.d.o.camera, scene); } catch (e) { console.warn('guns', e); } if (made.length > n) await new Promise(r => setTimeout(r, 30)); if (this.dead) throw new Error('left'); }
+      this.fx.clear();
     } catch (e) { this.noPistol(e); if (!this.dead) throw e; return; }
     this.isReady = true; if (this.want) { const w = this.want; this.want = null; for (const id of w) this.give(id); }
   }
