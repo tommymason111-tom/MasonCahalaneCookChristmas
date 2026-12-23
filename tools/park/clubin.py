@@ -12,7 +12,7 @@ import clubin_art as A, clubspec as CS
 PICS = A.art()
 import clubin_kit as K, clubin_parts as P
 LM = 1024; HDR, ENV = 12.0, 10.0      # (the light picture's size; how bright its brightest is, and the all-round pictures': kept as square roots)
-MIX = dict(day=1.0, up=1.0, lamps=1.0, bar=1.0, sun=.38, bounce=.5)      # (how much of each kind of light: each is worked out on its own, so they can be balanced against the photos without doing it all again)
+MIX = dict(day=1.14, up=1.0, lamps=.93, bar=1.0, sun=.95, bounce=.62)      # (how much of each kind of light: each is worked out on its own, so they can be balanced against the photos without doing it all again)
 EYES = [(1.4, 1.3, .6), (6.0, 1.45, 5.0)]      # (the two places it's seen all round from: over the tables, over the bar: u, y, w)
 
 def heap(far):
@@ -66,7 +66,7 @@ def bake(quick):
     for q in CS.WINDOWS: aim(light('AREA', (X, -q['z'], (q['sill'] + q['head']) / 2), 44 * q['w'] / 1.7 * (1 if q['z'] < 2 else .62), day, shape='RECTANGLE', size=q['w'] - .1, size_y=q['head'] - q['sill'] - .08), (-1, 0, -.12))
     aim(light('AREA', (CS.DOOR['x'], -CS.DOOR['z'], 1.1), 48, day, shape='RECTANGLE', size=1.8, size_y=2.0), (-1, 0, 0))
     kin[0] = 'up'      # (what the white walls and the floor by the windows throw up at the ceiling)
-    for u, l in ((4.4, 8.4), (-6.4, 13)): o = light('AREA', pf(u, 1.2, .9), (12.5 if u > 0 else 6.5) * l, (1, .97, .93), shape='RECTANGLE', size=3.6, size_y=l); aim(o, (0, 0, 1))
+    for u, l in ((4.4, 8.4), (-6.4, 13)): o = light('AREA', pf(u, 1.2, .9), (12.5 if u > 0 else 12) * l, (1, .97, .93), shape='RECTANGLE', size=3.6, size_y=l); aim(o, (0, 0, 1))
     kin[0] = 'sun'
     # the sun: low, in through the front from the far end, in stripes. Where it falls is drawn on the tops of the tables as the photo has it (u, w), and what
     # shades the rest is a card well up its way; the floor's stripes are the same ones, further along
@@ -74,7 +74,7 @@ def bake(quick):
     from shapely.geometry import Polygon, box as sq
     from shapely.ops import unary_union, triangulate
     slats = lambda u0, u1, w0, w1, pitch, gap: [Polygon([(u0, w), (u1, w - .376 * (u1 - u0)), (u1, w - .376 * (u1 - u0) + gap), (u0, w + gap)]).intersection(sq(u0, w0, u1, w1)) for w in np.arange(w0 - .3, w1 + .4 * (u1 - u0) + .3, pitch)]
-    lit = [Polygon([(.55, 1.13), (.72, 1.075), (1.0, .985), (1.5, .79), (1.5, .72), (1.06, .803), (1.5, .655), (1.5, .4), (1.12, .63), (1.04, .69), (.73, .82), (.55, .89)]), Polygon([(1.06, 1.075), (1.24, 1.055), (1.5, .925), (1.5, .87), (1.09, 1.005)])] + [sq(.4, .3, 1.5, .642)] + slats(1.62, 9.2, .1, 2.15, .165, .1) + slats(-13, -.4, .0, 2.1, .165, .1)
+    lit = [Polygon([(.55, 1.13), (.72, 1.075), (1.0, .985), (1.5, .79), (1.5, .72), (1.06, .803), (1.5, .655), (1.5, .4), (1.12, .63), (1.04, .69), (.73, .82), (.55, .89)]), Polygon([(1.06, 1.075), (1.24, 1.055), (1.5, .925), (1.5, .87), (1.09, 1.005)])] + [sq(.4, .3, 1.5, .642)] + slats(1.62, 9.2, -1.7, 2.15, .165, .1) + slats(-13, -.4, .0, 2.1, .165, .1)
     shade = sq(-16, -3, 14, 12).difference(unary_union(lit)); gp, gi = [], []
     for T in triangulate(shade):
         T = T.intersection(shade)
