@@ -28,6 +28,10 @@ export class CabDoor extends SwingDoor {
   }
 }
 
+// a turned knob, stood off the face at `at`: its little back plate, a waisted neck, a rounded mushroom top (one shape, as many triangles as a ball on a stick)
+const KNOB = [[0.0155, 0], [0.015, 0.003], [0.0088, 0.006], [0.0092, 0.021], [0.019, 0.031], [0.0185, 0.039], [0.0001, 0.0475]].map(p => new THREE.Vector2(...p));
+function turnedKnob(add, col, at, fz) { add(new THREE.LatheGeometry(KNOB, 10), col, at, [fz * Math.PI / 2, 0, 0]); }
+
 export function cabDoor(scene, { name = 'a cupboard', hinge, along, out, w, h, t = 0.02, col = 0xeee6cc, panel = 0xe2d9bc, knob = 0x1a1a1a, glass = null, look = 'shaker', open = 1.7, build = null, handleAt = null }) {
   const closed = Math.atan2(-along[1], along[0]);
   // which way round it swings: the far edge heads toward `out`
@@ -41,8 +45,7 @@ export function cabDoor(scene, { name = 'a cupboard', hinge, along, out, w, h, t
         for (let j = 1; j < Math.round((w - 0.14) / 0.06); j++) add(new THREE.BoxGeometry(0.004, h - ins * 2 - 0.02, 0.003), 0xd8d0b6, [0.07 + j * 0.06, h / 2, fz * (t / 2 + 0.003)]); }
       else if (look === 'panel') { for (const yy of [0.25, 0.75]) add(new THREE.BoxGeometry(w - 0.1, h * 0.4, 0.006), panel, [w / 2, h * yy, fz * (t / 2 + 0.002)]); }
       const ky = h > 1.2 ? h * 0.48 : (h > 0.5 ? h - 0.1 : h / 2);
-      add(new THREE.CylinderGeometry(0.012, 0.012, 0.04, 8), knob, [w - 0.05, ky, fz * (t / 2 + 0.02)], [Math.PI / 2, 0, 0]);
-      add(new THREE.SphereGeometry(0.02, 8, 6), knob, [w - 0.05, ky, fz * (t / 2 + 0.042)]);
+      turnedKnob(add, knob, [w - 0.05, ky, fz * t / 2], fz);
       add(new THREE.BoxGeometry(0.01, 0.06, 0.012), 0x9a9ea2, [0.004, h * 0.15, 0]); add(new THREE.BoxGeometry(0.01, 0.06, 0.012), 0x9a9ea2, [0.004, h * 0.85, 0]);      // the hinges
     } });
   door.fz = fz; return door;
@@ -56,7 +59,7 @@ export class SlideDrawer {
     const parts = [], add = (g, c, p, r = [0, 0, 0]) => parts.push(part(g, c, p, r));
     if (look !== 'bare') add(new THREE.BoxGeometry(w - 0.006, h - 0.006, 0.02), col, [0, 0, -0.01]);
     if (look === 'shaker') add(new THREE.BoxGeometry(w - 0.09, h - 0.07, 0.004), panel, [0, 0, 0.001]);
-    if (look !== 'bare') { add(new THREE.CylinderGeometry(0.012, 0.012, 0.04, 8), knob, [0, h > 0.3 ? h / 2 - 0.08 : 0, 0.02], [Math.PI / 2, 0, 0]); add(new THREE.SphereGeometry(0.02, 8, 6), knob, [0, h > 0.3 ? h / 2 - 0.08 : 0, 0.042]); }
+    if (look !== 'bare') turnedKnob(add, knob, [0, h > 0.3 ? h / 2 - 0.08 : 0, 0], 1);
     // the box: a floor, two sides, a back (the top's open), pale inside
     const bh = Math.max(0.06, h - 0.05), by = -h / 2 + 0.02 + bh / 2, IN = 0xf4ecd8;
     add(new THREE.BoxGeometry(w - 0.05, 0.012, d - 0.03), IN, [0, -h / 2 + 0.026, -0.02 - (d - 0.03) / 2]);

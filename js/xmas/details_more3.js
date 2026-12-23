@@ -20,7 +20,8 @@ import { flock } from './details_25b.js';
 const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler();
 
 // one vertex-coloured mesh from a list of [geometry, colour, position, rotation, scale]
-function vcm(D, list) { const b = D.builder(); for (const [g, c, p, r = [0, 0, 0], sc = [1, 1, 1]] of list) b.geo(g, c, p, r, sc); const m = b.mesh(D.atlas); m.traverse(o => { o.userData.details = true; }); return m; }
+function vcm(D, list, id = '') { const b = D.builder(); if (!id || !b.thing(id)) for (const [g, c, p, r = [0, 0, 0], sc = [1, 1, 1]] of list) b.geo(g, c, p, r, sc);      // (id: the modelled one, if it's come)
+  const m = b.mesh(D.atlas); m.traverse(o => { o.userData.details = true; }); return m; }
 export function buildMore3(D, run) {
   const room = D.room, M = D.map, lawn = room.lawn, A = anchors(D);
   const out = (x, z) => !room.indoors(x, z) && !(lawn && x > lawn.x0 - 0.3 && x < lawn.x1 + 0.3 && z > lawn.z0 - 0.3 && z < lawn.z1 + 0.3) && (!room.inRoam || room.inRoam(x, z) || true);
@@ -31,7 +32,7 @@ export function buildMore3(D, run) {
   const outdoorTick = (fn, p, r) => D.tick(fn, p, r);
 
   // ---- birds on the ground: robins
-  run('M71', 'robins hopping about the garden', () => { const F = flock(D, 2, [0x6a4a2a, 0x6a4a2a, 0xd8501a, 0x4a3a2a, 0x5a3a20]); const R = [];
+  run('M71', 'robins hopping about the garden', () => { const F = flock(D, 2, [0x6a4a2a, 0x6a4a2a, 0xd8501a, 0x4a3a2a, 0x5a3a20], 1, 'robin'); const R = [];
     for (let i = 0; i < 2; i++) { const s = ground(0.2, 0.2, 0.3); if (!s) continue; R.push({ i, p: new THREE.Vector3(s.x, s.y + 0.032, s.z), home: new THREE.Vector3(s.x, s.y + 0.032, s.z), yaw: Math.random() * TAU, t: 1, st: 'hop', hop: 0, vel: new THREE.Vector3() }); }
     if (!R.length) return 'no garden ground';
     // (the robin's red breast: the beak colour slot's the head; a red bib on the body)
@@ -44,7 +45,7 @@ export function buildMore3(D, run) {
         else if (r.st === 'fly') { r.p.addScaledVector(r.vel, dt); r.vel.y -= dt; F.set(r.i, r.p, Math.atan2(r.vel.x, r.vel.z), Math.sin(D.t * 45) * 1.1, true); if (r.t < 0) { r.st = 'gone'; r.t = 20 + Math.random() * 20; F.set(r.i, r.p, 0, 0, false); } }
         else { F.set(r.i, r.p, 0, 0, false); if (r.t < 0 && Math.hypot(me.x - r.home.x, me.z - r.home.z) > 5) { r.st = 'hop'; r.p.copy(r.home); } } }
       F.done(); }, R[0].home, 25); return true; });
-  run('M72', 'a robin singing on top of the fence', () => { const f = fences[1] || fences[0]; if (!f) return 'no fence'; const F = flock(D, 1, [0x6a4a2a, 0x6a4a2a, 0xd8501a, 0x4a3a2a, 0x5a3a20]); const u = 0.3, p = new THREE.Vector3(f.ax + (f.bx - f.ax) * u, f.y + 0.032, f.az + (f.bz - f.az) * u), yaw = Math.atan2(f.bx - f.ax, f.bz - f.az) + Math.PI / 2;
+  run('M72', 'a robin singing on top of the fence', () => { const f = fences[1] || fences[0]; if (!f) return 'no fence'; const F = flock(D, 1, [0x6a4a2a, 0x6a4a2a, 0xd8501a, 0x4a3a2a, 0x5a3a20], 1, 'robin'); const u = 0.3, p = new THREE.Vector3(f.ax + (f.bx - f.ax) * u, f.y + 0.032, f.az + (f.bz - f.az) * u), yaw = Math.atan2(f.bx - f.ax, f.bz - f.az) + Math.PI / 2;
     let t = 4, sing = 0, gone = 0; outdoorTick((dt) => { const me = D.player.head; if (gone > 0) { gone -= dt; F.set(0, p, 0, 0, false); F.done(); return; } if (Math.hypot(me.x - p.x, me.z - p.z) < 1.8) { gone = 40; D.snd('wings', p, 0.4); }
       if ((t -= dt) < 0) { t = 8 + Math.random() * 10; sing = 1.6; if (D.near(p, 20)) D.snd('robin', p, 0.5); } sing -= dt; F.set(0, p, yaw + Math.sin(D.t * 0.7) * 0.4, 0, true, sing > 0 ? -0.35 + Math.sin(D.t * 30) * 0.05 : 0); F.done(); }, p, 30); return true; });
   run('M73', 'blue tits at the bird feeder', () => { const s = ground(0.5, 0.5, 1.7, { inside: nearHedge }); if (!s) return 'no spot for the feeder';
@@ -57,23 +58,23 @@ export function buildMore3(D, run) {
         else if (b2.st === 'in') { const k = 1 - Math.max(0, b2.t) / 0.8; b2.p.lerpVectors(b2.from, perch, k); F.set(b2.i, b2.p, Math.atan2(perch.x - b2.from.x, perch.z - b2.from.z), Math.sin(D.t * 50), true); if (b2.t < 0) { b2.st = 'eat'; b2.t = 3 + Math.random() * 5; } }
         else { b2.p.copy(perch); F.set(b2.i, b2.p, s.ry + (b2.i ? Math.PI / 2 : -Math.PI / 2), 0, true, Math.sin(D.t * 12 + b2.i) > 0.6 ? 0.7 : 0); if (b2.t < 0 || D.cam.distanceTo(perch) < 1.6) { b2.st = 'away'; b2.t = 4 + Math.random() * 8; D.snd('wings', perch, 0.25); } } }
       F.done(); }, new THREE.Vector3(fx, s.y + 1.2, fz), 25); return true; });
-  run('M74', 'gulls wheeling over Canvey', () => { const F = flock(D, 3, [0xf4f4f4, 0xf0f0f0, 0xe8b020, 0xc8c8cc, 0xb8bcc4], 5); /* (a herring gull's wingspan, high up) */ const c = new THREE.Vector3(gc ? gc[0] : 0, 14, gc ? gc[1] - 6 : 0); let cry = 6;
+  run('M74', 'gulls wheeling over Canvey', () => { const F = flock(D, 3, [0xf4f4f4, 0xf0f0f0, 0xe8b020, 0xc8c8cc, 0xb8bcc4], 5, 'gull'); /* (a herring gull's wingspan, high up) */ const c = new THREE.Vector3(gc ? gc[0] : 0, 14, gc ? gc[1] - 6 : 0); let cry = 6;
     outdoorTick((dt) => { for (let i = 0; i < 3; i++) { const a = D.t * (0.12 + i * 0.03) + i * 2.1, r = 9 + i * 4; const p = _v.set(c.x + Math.cos(a) * r, c.y + i * 2 + Math.sin(D.t * 0.3 + i) * 1.5, c.z + Math.sin(a) * r * 0.7); _q.identity(); const S = 3.2; const yaw = Math.atan2(-Math.sin(a), Math.cos(a) * 0.7) ;
         F.set(i, p.clone(), yaw, Math.sin(D.t * 4 + i) > 0.6 ? Math.sin(D.t * 9 + i) * 0.7 : 0.15, true, 0); }
       F.done(); if ((cry -= dt) < 0) { cry = 9 + Math.random() * 14; if (!room.indoors(D.cam.x, D.cam.z)) D.snd('gull', c, D.place === 'sandybay' ? 0.5 : 0.3); } });
     return true; });
   run('M75', 'pigeons cooing on a roof ridge', () => { const RF = anchorsOf(D);
-    if (RF && RF.ridges.length) { const [a0, b0] = RF.ridges[0], F = flock(D, 2, [0x8a8e98, 0x6a7080, 0x3a3a3a, 0x8a8e98, 0x7a8090], 1.9), along = [b0.x - a0.x, b0.z - a0.z], L = Math.hypot(...along) || 1;
+    if (RF && RF.ridges.length) { const [a0, b0] = RF.ridges[0], F = flock(D, 2, [0x8a8e98, 0x6a7080, 0x3a3a3a, 0x8a8e98, 0x7a8090], 1.9, 'pigeon'), along = [b0.x - a0.x, b0.z - a0.z], L = Math.hypot(...along) || 1;
       const ps = [0.35, 0.42].map(u => new THREE.Vector3(a0.x + (b0.x - a0.x) * u, a0.y + (b0.y - a0.y) * u + 0.06, a0.z + (b0.z - a0.z) * u)); const yaw = Math.atan2(along[1], -along[0]); let coo = 5;
       outdoorTick((dt) => { ps.forEach((p, i) => F.set(i, p, yaw + (i ? Math.PI : 0) + Math.sin(D.t * 0.5 + i) * 0.3, 0, true, Math.sin(D.t * 3 + i) > 0.8 ? 0.4 : 0)); F.done(); if ((coo -= dt) < 0) { coo = 7 + Math.random() * 9; D.snd('coo', ps[0], 0.4); } }, ps[0], 30); D.lastPos = ps[0].toArray(); return true; }
     const R = { x0: M.x0 - 10, x1: M.x0 + M.nx * M.cell + 10, z0: M.z0 - 10, z1: M.z0 + M.nz * M.cell + 10 }; const sky = D.sky || (D.sky = skyline(D, R)); let best = null;
     for (let k = 0; k < 600 && !best; k++) { const x = R.x0 + Math.random() * (R.x1 - R.x0), z = R.z0 + Math.random() * (R.z1 - R.z0), y = sky.at(x, z); if (y < 3.2 || y > 7 || room.indoors(x, z)) continue; let hi = true; for (const [dx, dz] of [[0.5, 0], [-0.5, 0], [0, 0.5], [0, -0.5]]) if (sky.at(x + dx, z + dz) > y + 0.02) hi = false; if (!hi) continue;
       const along = Math.abs(sky.at(x + 0.5, z) - y) < Math.abs(sky.at(x, z + 0.5) - y) ? [1, 0] : [0, 1]; if (Math.abs(sky.at(x + along[0] * 0.6, z + along[1] * 0.6) - y) > 0.06) continue; best = { x, z, y, along }; }
-    if (!best) return 'no roof ridge'; const F = flock(D, 2, [0x8a8e98, 0x6a7080, 0x3a3a3a, 0x8a8e98, 0x7a8090], 1.9); const ps = [0, 1].map(i => new THREE.Vector3(best.x + best.along[0] * (i * 0.35 - 0.17), best.y + 0.04, best.z + best.along[1] * (i * 0.35 - 0.17)));
+    if (!best) return 'no roof ridge'; const F = flock(D, 2, [0x8a8e98, 0x6a7080, 0x3a3a3a, 0x8a8e98, 0x7a8090], 1.9, 'pigeon'); const ps = [0, 1].map(i => new THREE.Vector3(best.x + best.along[0] * (i * 0.35 - 0.17), best.y + (things.has('xd-pigeon') ? 0.062 : 0.04), best.z + best.along[1] * (i * 0.35 - 0.17)));
     let coo = 5; outdoorTick((dt) => { ps.forEach((p, i) => F.set(i, p, Math.atan2(best.along[1], -best.along[0]) + (i ? Math.PI : 0) + Math.sin(D.t * 0.5 + i) * 0.3, 0, true, Math.sin(D.t * 3 + i) > 0.8 ? 0.4 : 0)); F.done(); if ((coo -= dt) < 0) { coo = 7 + Math.random() * 9; D.snd('coo', ps[0], 0.4); } }, ps[0], 30); return true; });
   run('M76', 'a squirrel running along the fence', () => { const f = fences[0]; if (!f) return 'no fence';
-    const g = new THREE.Group(); g.add(vcm(D, [[new THREE.SphereGeometry(0.05, 10, 8), 0x8a7a6a, [0, 0.06, 0], [0, 0, 0], [0.8, 0.8, 1.5]], [new THREE.SphereGeometry(0.03, 8, 6), 0x8a7a6a, [0, 0.085, 0.07]], [new THREE.ConeGeometry(0.008, 0.02, 4), 0x8a7a6a, [-0.015, 0.11, 0.065]], [new THREE.ConeGeometry(0.008, 0.02, 4), 0x8a7a6a, [0.015, 0.11, 0.065]], [new THREE.SphereGeometry(0.006, 6, 4), 0x111111, [0, 0.09, 0.1]]]));
-    const tail = new THREE.Group(); tail.position.set(0, 0.13, -0.08); tail.add(vcm(D, [[new THREE.SphereGeometry(0.04, 8, 6), 0x9a8a7a, [0, 0, 0], [0, 0, 0], [0.7, 1.6, 0.8]]])); g.add(tail); D.scene.add(g); g.visible = false;
+    const g = new THREE.Group(); g.add(vcm(D, [[new THREE.SphereGeometry(0.05, 10, 8), 0x8a7a6a, [0, 0.06, 0], [0, 0, 0], [0.8, 0.8, 1.5]], [new THREE.SphereGeometry(0.03, 8, 6), 0x8a7a6a, [0, 0.085, 0.07]], [new THREE.ConeGeometry(0.008, 0.02, 4), 0x8a7a6a, [-0.015, 0.11, 0.065]], [new THREE.ConeGeometry(0.008, 0.02, 4), 0x8a7a6a, [0.015, 0.11, 0.065]], [new THREE.SphereGeometry(0.006, 6, 4), 0x111111, [0, 0.09, 0.1]]], 'xd-squirrel'));
+    const tail = new THREE.Group(); tail.position.set(0, 0.13, -0.08); tail.add(vcm(D, [[new THREE.SphereGeometry(0.04, 8, 6), 0x9a8a7a, [0, 0, 0], [0, 0, 0], [0.7, 1.6, 0.8]]], 'xd-squirrel-tail')); g.add(tail); D.scene.add(g); g.visible = false;
     let st = 'away', t = 30, u = 0, dir = 1; const a = new THREE.Vector3(f.ax, f.y, f.az), b = new THREE.Vector3(f.bx, f.y, f.bz), Lr = a.distanceTo(b);
     outdoorTick((dt) => { t -= dt; if (st === 'away') { g.visible = false; if (t < 0) { st = 'run'; dir = Math.random() < 0.5 ? 1 : -1; u = dir > 0 ? 0 : 1; g.visible = true; } return; }
       if (st === 'run') { u += dir * dt * 1.6 / Lr; g.position.lerpVectors(a, b, clamp(u, 0, 1)); g.position.y += Math.abs(Math.sin(D.t * 18)) * 0.04; g.rotation.y = Math.atan2((b.x - a.x) * dir, (b.z - a.z) * dir); tail.rotation.x = -0.4 + Math.sin(D.t * 18) * 0.3;
@@ -109,8 +110,8 @@ export function buildMore3(D, run) {
     for (let k = 0; k < 60 && !s && road; k++) { const x = road.x0 + 3 + Math.random() * (road.x1 - road.x0 - 6), z = road.z0 - 1.5 - Math.random() * 3; if (R.some(r => x > r.x0 - 2 && x < r.x1 + 2 && z > r.z0 - 2 && z < r.z1 + 2)) continue; s = M.place(x, z, 0.9, 0.9, 2.2, { rad: 0.5, floorOnly: true, inside: (xx, zz) => !room.indoors(xx, zz) }); }
     if (!s) return 'no garden next door';
     const g = new THREE.Group(), cone = new THREE.ConeGeometry(0.05, 0.25, 8).rotateX(Math.PI / 2), scarf = new THREE.TorusGeometry(0.25, 0.06, 6, 16).rotateX(Math.PI / 2);
-    const m = vcm(D, [[new THREE.SphereGeometry(0.42, 16, 12), 0xf8f8f8, [0, 0.42, 0]], [new THREE.SphereGeometry(0.3, 16, 12), 0xf8f8f8, [0, 1.05, 0]], [new THREE.CylinderGeometry(0.2, 0.2, 0.32, 14), 0x1a1a1a, [0, 1.48, 0]], [new THREE.CylinderGeometry(0.3, 0.3, 0.03, 14), 0x1a1a1a, [0, 1.33, 0]], [cone, 0xf07020, [0, 1.08, 0.3]], [scarf, 0xc8102e, [0, 0.82, 0]], [new THREE.SphereGeometry(0.03, 6, 4), 0x111111, [-0.1, 1.16, 0.26]], [new THREE.SphereGeometry(0.03, 6, 4), 0x111111, [0.1, 1.16, 0.26]]]);
-    m.children[0].material = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 40 }); g.add(m);      // (the inflatable's plastic shine)
+    const m = vcm(D, [[new THREE.SphereGeometry(0.42, 16, 12), 0xf8f8f8, [0, 0.42, 0]], [new THREE.SphereGeometry(0.3, 16, 12), 0xf8f8f8, [0, 1.05, 0]], [new THREE.CylinderGeometry(0.2, 0.2, 0.32, 14), 0x1a1a1a, [0, 1.48, 0]], [new THREE.CylinderGeometry(0.3, 0.3, 0.03, 14), 0x1a1a1a, [0, 1.33, 0]], [cone, 0xf07020, [0, 1.08, 0.3]], [scarf, 0xc8102e, [0, 0.82, 0]], [new THREE.SphereGeometry(0.03, 6, 4), 0x111111, [-0.1, 1.16, 0.26]], [new THREE.SphereGeometry(0.03, 6, 4), 0x111111, [0.1, 1.16, 0.26]]], 'xd-snowman-air');
+    if (!things.has('xd-snowman-air')) m.children[0].material = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 40 }); g.add(m);      // (the inflatable's plastic shine)
     g.position.set(s.x, s.y, s.z); g.traverse(o => { o.userData.details = true; }); D.scene.add(g);
     D.tick(() => { const k = Math.sin(D.t * 1.3) * 0.05 + Math.sin(D.t * 3.1) * 0.02; g.rotation.z = k; g.rotation.x = k * 0.6; g.scale.y = 1 + Math.sin(D.t * 0.7) * 0.01; }, g.position, 35); return true; });
   run('M83', 'washing on the line, flapping', () => { if (!gz) return 'no garden'; let s = null;
@@ -155,7 +156,7 @@ export function buildMore3(D, run) {
     const web = D.builder(), d0 = new THREE.Vector3(w0.nx, 0, w0.nz), d1 = new THREE.Vector3(w1.nx, 0, w1.nz), seg = (a, b) => { const L = a.distanceTo(b); const g = new THREE.CylinderGeometry(0.0007, 0.0007, L, 3); g.translate(0, L / 2, 0); g.applyQuaternion(_q.setFromUnitVectors(_w.set(0, 1, 0), _v.subVectors(b, a).normalize())); g.translate(a.x, a.y, a.z); web.geo(g, 0xe8eef0); };
     const spokes = []; for (let i = 0; i <= 6; i++) { const t = i / 6 * Math.PI / 2, dir = d0.clone().multiplyScalar(Math.cos(t)).add(d1.clone().multiplyScalar(Math.sin(t))); dir.y = -0.6; dir.normalize(); spokes.push(dir); seg(corner, corner.clone().addScaledVector(dir, 0.3)); }
     for (let r = 0.06; r < 0.3; r += 0.05) for (let i = 0; i < 6; i++) seg(corner.clone().addScaledVector(spokes[i], r), corner.clone().addScaledVector(spokes[i + 1], r)); D.statics.add(web);
-    const sp = new THREE.Group(), legs = [[new THREE.SphereGeometry(0.008, 8, 6), 0x1a1410, [0, 0, 0]], [new THREE.SphereGeometry(0.005, 6, 4), 0x1a1410, [0, 0.002, 0.011]]]; for (let i = 0; i < 8; i++) { const a = (i % 4) * 0.5 - 0.75 + (i < 4 ? 0 : Math.PI); legs.push([new THREE.CylinderGeometry(0.0012, 0.0012, 0.022, 3), 0x1a1410, [Math.cos(a) * 0.012, 0, Math.sin(a) * 0.012], [0, -a, Math.PI / 2 + 0.6]]); } sp.add(vcm(D, legs));
+    const sp = new THREE.Group(), legs = [[new THREE.SphereGeometry(0.008, 8, 6), 0x1a1410, [0, 0, 0]], [new THREE.SphereGeometry(0.005, 6, 4), 0x1a1410, [0, 0.002, 0.011]]]; for (let i = 0; i < 8; i++) { const a = (i % 4) * 0.5 - 0.75 + (i < 4 ? 0 : Math.PI); legs.push([new THREE.CylinderGeometry(0.0012, 0.0012, 0.022, 3), 0x1a1410, [Math.cos(a) * 0.012, 0, Math.sin(a) * 0.012], [0, -a, Math.PI / 2 + 0.6]]); } sp.add(vcm(D, legs, 'xd-spider'));
     const thread = new THREE.Mesh(new THREE.CylinderGeometry(0.0005, 0.0005, 1, 3), new THREE.MeshBasicMaterial({ color: 0xdde4e8 })); D.scene.add(thread); D.scene.add(sp); sp.traverse(o => { o.userData.details = true; });
     const top = corner.clone().addScaledVector(spokes[3], 0.22); let drop = 0.2, v = 0.05;
     D.tick((dt) => { drop += v * dt; if (drop > 1.1 || drop < 0.15) v = -v; if (Math.random() < dt * 0.3) v = -v; sp.position.set(top.x, top.y - drop, top.z); sp.rotation.y += dt * 0.3; thread.scale.y = drop; thread.position.set(top.x, top.y - drop / 2, top.z); }, top, 6); return true; });
@@ -198,7 +199,7 @@ export function buildMore3(D, run) {
   run('M98', 'a new football on the grass (kick it)', () => { if (!gz) return 'no garden'; const s = ground(0.25, 0.25, 0.3); if (!s) return 'no room';
     const tex = ownTex(128, 64, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); g.fillStyle = '#111'; for (let j = 0; j < 3; j++) for (let i = 0; i < 6; i++) { const x = i * 22 + (j % 2) * 11, y = j * 22 + 10; g.beginPath(); for (let k = 0; k < 5; k++) { const a = k / 5 * TAU; g.lineTo(x + Math.cos(a) * 6, y + Math.sin(a) * 6); } g.fill(); } });
     const ball = things.one('football', { mid: true }) || new THREE.Mesh(new THREE.SphereGeometry(0.11, 18, 12), new THREE.MeshLambertMaterial({ map: tex })); ball.position.set(s.x, s.y + 0.11, s.z); ball.userData.details = true; D.scene.add(ball);
-    const bow = new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.01, 5, 10), new THREE.MeshLambertMaterial({ color: 0xc8102e })); bow.position.set(0, 0.11, 0); ball.add(bow);
+    const bow = things.build('xd-bow') || new THREE.Mesh(new THREE.TorusGeometry(0.03, 0.01, 5, 10), new THREE.MeshLambertMaterial({ color: 0xc8102e })); bow.position.set(0, things.has('xd-bow') ? 0.105 : 0.11, 0); ball.add(bow);
     const v = new THREE.Vector3(); D.tick((dt) => { const ps = [D.player.head, ...(D.game.cast || []).map(c => c.rag.root)]; for (const p of ps) { const dx = ball.position.x - p.x, dz = ball.position.z - p.z, d = Math.hypot(dx, dz); if (d < 0.35 && d > 1e-3 && v.length() < 1) { v.set(dx / d * 3, 1.2, dz / d * 3); D.snd('thud', ball.position, 0.4); } }
       if (v.lengthSq() < 1e-4) return; v.y -= 9.8 * dt; ball.position.addScaledVector(v, dt); const i = M.idx(ball.position.x, ball.position.z); const gy = i >= 0 ? M.top[i] : 0;
       if (i < 0 || (M.top[i] - M.floor[i] > 0.25)) { ball.position.addScaledVector(v, -dt); v.x *= -0.5; v.z *= -0.5; }

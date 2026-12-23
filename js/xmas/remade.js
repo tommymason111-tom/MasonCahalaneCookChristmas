@@ -24,12 +24,13 @@ const FOOD = {
   baileys: [['baileys'], {}, low(0.036)], beer: [['corona'], {}, low(0.031)], j20: [['j2o-orange', 'j2o-berry'], {}, low(0.031)], lemonade: [['schweppes'], {}, low(0.031)], cokezero: [['cokezero'], {}, can], beercan: [['stella'], {}, can],
   fvphone: [['phone-red'], {}, (w, h) => ({ rest: [0, -h * 0.36, 0], fwd: nZ })], fvcam: [['phone-cam'], {}, (w, h) => ({ rest: [0, -h / 2, 0], fwd: nZ })], fvpad: [['switch'], {}, (w, h) => ({ rest: [0, -h / 2, 0], fwd: nZ })],
   fvremote: [['sky'], {}, (w, h, d) => ({ rest: [0, -h / 2, d * 0.18], fwd: nZ })], fvlead: [['lead'], {}, (w, h) => ({ axis: X, up: Y, at: [0, h * 0.4, 0], r: 0.013 })],
+  apple: [['apple-red'], { k: 0.9 }, (w) => ({ r: w / 2 })], orange: [['satsuma'], { k: 1.2 }, (w) => ({ r: w / 2 })], banana: [['banana'], { k: 0.65, turn: [-H, 0, 0] }, (w) => ({ axis: X, up: Y, at: [0, 0, 0], r: 0.012 })], coffee: [['mug'], {}, null], glass: [['glass'], {}, null],
 };
 export const kindsOf = (type) => { const f = FOOD[type]; return f && f[0].every(id => things.has(id)) ? f[0].length : 1; };
 export function dressFood() {
   if (!things.has('heroes')) things.add('heroes', tubMesh(), FOOD_BIG);
-  const specs = {}; for (const [type, [ids, how, hold]] of Object.entries(FOOD)) { if (!FOODS[type] || !ids.every(id => things.has(id))) continue;
-    const w = { ...how, mid: true }, k = how.k || 1, s = things.size(ids[0]); EXTRA_MESH[type] = (v = 0) => things.one(ids[(v || 0) % ids.length], w); FOODS[type].kinds = ids.length; if (hold) specs[type] = hold(s[0] * k, s[1] * k, s[2] * k); }
+  const specs = {}; for (const [type, [ids, how, hold]] of Object.entries(FOOD)) { if (!FOODS[type] || !ids.every(id => things.has(id))) { if (EXTRA_MESH[type] && EXTRA_MESH[type].remade) delete EXTRA_MESH[type]; continue; }      // (one that's only in the other house: back to its plain shape here)
+    const w = { ...how, mid: true }, k = how.k || 1, s = things.size(ids[0]); EXTRA_MESH[type] = (v = 0) => things.one(ids[(v || 0) % ids.length], w); EXTRA_MESH[type].remade = true; FOODS[type].kinds = ids.length; if (hold) specs[type] = hold(s[0] * k, s[1] * k, s[2] * k); }
   addHoldSpecs(specs); forgetSizes();
 }
 
@@ -40,7 +41,7 @@ const HOUSE = [
   [/tub of chocolates \(purple\)/, 'heroes', { name: 'the Heroes tub' }], [/tub of sweets \(red\)/, 'celebtub', { name: 'a tub of Celebrations' }],
   [/remote$/, 'sky', { long: 1 }], [/^a phone$/, 'phone-silver', { long: 1, lie: 1 }], [/^the carriage clock/, 'carriage-clock'], [/little snowman/, 'little-snowman'], [/little Santa/, 'little-santa'], [/pillar candle/, 'candle'],
   [/^a vase of flowers/, 'flowers'], [/vase of winter/, 'winter-flowers'], [/mosaic/, 'mosaic-lamp'], [/^a bottle$/, 'wine'], [/^a glass$/, 'glass'], [/bottle of cola/, 'coke'], [/carton of milk/, 'milk', { name: 'a bottle of milk' }], [/orange juice/, 'tropicana'],
-  [/washing-up/, 'fairy'], [/Nan's kettle/, 'kettle-new'], [/^the kettle/, 'kettle-old'], [/mug$/, 'mug'], [/chopping board/, 'board', { long: 1, name: 'the chopping board' }], [/slice of cake/, 'cake'], [/leftover turkey/, 'turkey'],
+  [/washing-up/, 'fairy'], [/Nan's kettle/, 'kettle-new'], [/^the kettle/, 'kettle-old'], [/mug$/, 'mug'], [/chopping board/, 'board', { long: 1, name: 'the chopping board' }], [/slice of cake/, 'cake'], [/leftover turkey/, ['sb-leftovers', 'turkey']],
   [/bottle of shampoo|^the shampoo/, 'shampoo'], [/conditioner/, 'conditioner'], [/bubble bath/, 'bubble-bath'], [/body wash/, 'body-wash'], [/candle in a jar/, 'candle-jar'], [/Olay/, 'olay'], [/Radox/, 'radox'], [/Head & Shoulders/, 'head-shoulders'],
   [/hairdryer/, 'hairdryer'], [/puffer/, 'puffer', { top: 1, long: 1 }], [/red mac/, 'red-mac', { top: 1, long: 1 }], [/camel coat/, 'camel-coat', { top: 1, long: 1 }], [/grey fleece/, 'grey-jacket', { top: 1, long: 1, name: 'a grey jacket' }], [/navy coat/, 'navy-coat', { top: 1, long: 1 }],
   [/sherpa/, 'sherpa'], [/UGG/, 'uggs'], [/white trainers/, 'white-trainers'], [/Jimmy's trainers/, 'jimmy-trainers'], [/Nan's shoes/, 'nan-shoes'], [/spade/, 'spade', { lean: 1 }], [/rake/, 'rake', { lean: 1 }], [/garden fork/, 'fork', { lean: 1 }],
