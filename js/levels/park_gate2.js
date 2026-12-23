@@ -14,22 +14,26 @@ import { material } from './park_mat.js';
 import { Bits, Flat, haze, seeded, spread } from './park_gate.js';
 
 const FINE = 16, NEAR = 46, MAKE = 110, LAG = 2.5, SLEW = -0.11;      // (metres: the real bars and all the leaves; the detailed drawing; when that's got ready; how much further before it changes back)
-const BLACK = 0x1b2026, BROWN = 0x796883, HIGH = 2.04, IN = 2.515, POST = 0.15, LONG = 2.37, BAR = 0.014, UP = 0.05;      // (how high posts and fences are; from the middle to a post; how thick that is; how long a gate is; how much higher the left-hand side of it all is)
+export const BLACK = 0x1b2026;
+const BROWN = 0x796883, HIGH = 2.04, IN = 2.515, POST = 0.15, LONG = 2.37, BAR = 0.014, UP = 0.05;      // (how high posts and fences are; from the middle to a post; how thick that is; how long a gate is; how much higher the left-hand side of it all is)
 const LEAF = [[2.415, -0.12, 1.49, 0], [-2.425, -0.09, 1.817, UP + 0.02]];      // (each gate's hinge, the way it stands, how high)
 const FENCE = [{ k: 1, L: [1.5, 1.35], a: [0.46, 0.1], up: 0.03 }, { k: -1, L: [1.08, 1.75], a: [0.436, 0.1], up: 0.14 }];      // (each side: how long its two lengths are, how far they lean back, how much higher the far end is)
 const HEDGE = { x0: [5.18, 3.72], x1: 7.9, z0: -0.95, z1: 0.02, h: 2.25 };
-const PAD = [2.29, 3.08], BOLL = [-16.7, -27.4, -34], BX = -5.5, LAMP = [-5.6, -38.8];
+const PAD = [2.29, 3.08], BOLL = [-16.7, -27.4, -34], BX = -5.5;
 const turn = (x, z, ry) => { const c = Math.cos(ry), s = Math.sin(ry); return [x * c + z * s, -x * s + z * c]; };
 // where a side's fence goes: its two lengths, from the post out, each { x, z, ry, L }
 function fences(f) { const out = []; let x = f.k * (IN + POST + 0.005), z = -0.03; for (let i = 0; i < 2; i++) { const ry = f.k * f.a[i], [dx, dz] = turn(f.k * f.L[i], 0, ry); out.push({ x, z, ry, L: f.L[i] }); x += dx; z += dz; } return out; }
 
+// where the photo has a street lantern just inside: one more for park_lamps.js's list
+const LAMP = [-5.6, -38.8];
+export const gatesLamp = (g) => { const c = Math.cos(g.ry), s = Math.sin(g.ry), [x, z] = LAMP; return [g.x + x * c + z * s, g.z - x * s + z * c, g.ry, g.y || 0]; };
 export function parkGatesSolids(g) {
   const L = [], put = (x, z, w, d, ry, y1, skew = true) => { let [a, b] = skew ? turn(x, z, SLEW) : [x, z]; [a, b] = turn(a, b, g.ry); L.push({ x: +(g.x + a).toFixed(3), z: +(g.z + b).toFixed(3), w, d, ry: +(g.ry + ry + (skew ? SLEW : 0)).toFixed(4), y1 }); };
   for (const k of [1, -1]) put(k * (IN + POST / 2), -POST / 2, 0.2, 0.2, 0, 2.8);
   for (const [x, z, ry] of LEAF) { const [dx, dz] = turn(LONG / 2, 0, ry); put(x + dx, z + dz, LONG, 0.1, ry, 2.2); }
   for (const f of FENCE) for (const p of fences(f)) { const [dx, dz] = turn(f.k * p.L / 2, 0, p.ry); put(p.x + dx, p.z + dz, p.L, 0.12, p.ry, 2.1); }
   HEDGE.x0.forEach((a, i) => put((i ? -1 : 1) * (a + HEDGE.x1) / 2, (HEDGE.z0 + HEDGE.z1) / 2, HEDGE.x1 - a, HEDGE.z1 - HEDGE.z0, 0, 2.2));
-  put(PAD[0] - 0.17, PAD[1], 0.42, 0.12, 0, 1, false); for (const z of BOLL) put(BX, z, 0.24, 0.24, 0, 1.5, false); put(...LAMP, 0.18, 0.18, 0, 4, false); return L;
+  put(PAD[0] - 0.17, PAD[1], 0.42, 0.12, 0, 1, false); for (const z of BOLL) put(BX, z, 0.24, 0.24, 0, 1.5, false); put(...LAMP, 0.2, 0.2, 0, 4, false); return L;
 }
 
 // ---------------------------------------------------------------- shapes that can be put down anywhere, turned
@@ -39,13 +43,13 @@ const placed = (C) => class extends C {
   out() { this.at.pop(); return this; }
   put(x, z) { const [a, b, c, s] = this.at[this.at.length - 1]; return [a + x * c + z * s, b - x * s + z * c]; }
 };
-class Steel extends placed(Bits) {
+export class Steel extends placed(Bits) {
   v(x, y, z, nx, ny, nz, s, u, w) { const [a, b, c, q, up] = this.at[this.at.length - 1]; return super.v(a + x * c + z * q, y + up, b - x * q + z * c, nx * c + nz * q, ny, -nx * q + nz * c, s, u, w); }
   // a flat bar bent along a line of points [along, up], smoothly
   bent(P, w = 0.016, t = 0.01, k = 4) { const at = (i) => P[Math.max(0, Math.min(P.length - 1, i))], Q = []; for (let i = 0; i + 1 < P.length; i++) { const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)]; for (let j = i ? 1 : 0; j <= k; j++) { const f = j / k; Q.push([0, 1].map(n => 0.5 * (2 * b[n] + (c[n] - a[n]) * f + (2 * a[n] - 5 * b[n] + 4 * c[n] - d[n]) * f * f + (3 * b[n] - a[n] - 3 * c[n] + d[n]) * f * f * f))); } }
     let L = null; for (let i = 0; i < Q.length; i++) { const a = Q[Math.max(0, i - 1)], b = Q[Math.min(Q.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l, ny = (b[0] - a[0]) / l, [x, y] = Q[i], h = t / 2, e = w / 2, R = [[1, e], [1, -e], [-1, e], [-1, -e]].map(([s, z]) => this.v(x + nx * h * s, y + ny * h * s, z, nx * s, ny * s, z / e * 0.9)); if (L) { this.q(L[0], R[0], R[1], L[1]); this.q(L[2], R[2], R[3], L[3]); this.q(L[0], R[0], R[2], L[2]); this.q(L[1], R[1], R[3], L[3]); } L = R; } }
 }
-class Clear extends placed(Flat) {
+export class Clear extends placed(Flat) {
   one(x, y, z, n, u, v, bar, ax = [1, 0]) { const [a, b, c, s, up] = this.at[this.at.length - 1], i = this.p.length / 3; this.p.push(a + x * c + z * s, y + up, b - x * s + z * c); this.n.push(n[0] * c + n[2] * s, n[1], -n[0] * s + n[2] * c); this.u.push(u / 1024, 1 - v / 1024); this.b.push(...bar); this.a.push(ax[0] * c + ax[1] * s, -ax[0] * s + ax[1] * c); return i; }
   // a notice, square or round, facing local +z
   notice([x, y, w, h], cx, cy, cz, W, H, round = 0) { const n = [0, 0, 1], o = [0, 0, 0, 0]; if (!round) { const q = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => this.one(cx + a * W / 2, cy + b * H / 2, cz, n, x + (a + 1) / 2 * w, y + (1 - b) / 2 * h, o)); this.i.push(q[0], q[1], q[2], q[0], q[2], q[3]); return; } const m = this.one(cx, cy, cz, n, x + w / 2, y + h / 2, o); for (let i = 0; i < round; i++) { const t = i / round * Math.PI * 2, c = Math.cos(t), s = Math.sin(t); this.one(cx + c * W / 2, cy + s * H / 2, cz, n, x + w / 2 + c * w / 2, y + h / 2 - s * h / 2, o); this.i.push(m, m + 1 + i, m + 1 + (i + 1) % round); } }
@@ -62,8 +66,9 @@ class Clear extends placed(Flat) {
 }
 
 // ---------------------------------------------------------------- the pieces
-const LID = [[0.19, 0.572, 0.5], [0.249, 0.566, 0.6], [0.25, 0.579, 0.9], [0.216, 0.598], [0.18, 0.623], [0.15, 0.654], [0.125, 0.688], [0.105, 0.707], [0.098, 0.711], [0.08, 0.724], [0.062, 0.744], [0.049, 0.764], [0.042, 0.778], [0.053, 0.786], [0.053, 0.799], [0.036, 0.819], [0, 0.831]], FOOT = [[0, 0, 0.5], [0.105, 0, 0.6], [0.105, 0.018], [0.09, 0.03], [0.066, 0.075], [0.054, 0.125], [0.057, 0.132], [0.054, 0.14], [0.058, 0.18], [0.078, 0.22], [0.106, 0.25], [0.108, 0.274], [0.1, 0.28], [0, 0.28]], GLASS = [[0.106, 0.276], [0.133, 0.345], [0.156, 0.415], [0.173, 0.48], [0.184, 0.53], [0.19, 0.572]];
-function lantern(B, F, x, z, y, fine) {
+const LID = [[0.19, 0.572, 0.5], [0.249, 0.566, 0.6], [0.25, 0.579, 0.9], [0.216, 0.598], [0.18, 0.623], [0.15, 0.654], [0.125, 0.688], [0.105, 0.707], [0.098, 0.711], [0.08, 0.724], [0.062, 0.744], [0.049, 0.764], [0.042, 0.778], [0.053, 0.786], [0.053, 0.799], [0.036, 0.819], [0, 0.831]], FOOT = [[0, 0, 0.5], [0.105, 0, 0.6], [0.105, 0.018], [0.09, 0.03], [0.066, 0.075], [0.054, 0.125], [0.057, 0.132], [0.054, 0.14], [0.058, 0.18], [0.078, 0.22], [0.106, 0.25], [0.108, 0.274], [0.1, 0.28], [0, 0.28]];
+export const GLASS = [[0.106, 0.276], [0.133, 0.345], [0.156, 0.415], [0.173, 0.48], [0.184, 0.53], [0.19, 0.572]];
+export function lantern(B, F, x, z, y, fine) {
   const few = (R) => fine ? R : R.filter((_, i) => i % 3 === 0 || i === R.length - 1), n = fine ? 20 : 8; B.pen('plain', BLACK, 6).turned(x, z, few(FOOT), n, y); B.turned(x, z, few(LID), n, y);
   B.pen('plain', 0xd2e0fb, 0, 1.3).turned(x, z, [[0.064, 0.28, 1.05], [0.05, 0.36, 1], [0.036, 0.45, 0.85], [0.027, 0.571, 0.7]], fine ? 12 : 6, y); if (fine) B.pen('plain', 0xcdced8, 0).turned(x, z, [[0, 0.57, 0.8], [0.189, 0.57, 0.8]], n, y); if (F) F.glass(x, z, y, GLASS, 16);
 }
@@ -118,11 +123,10 @@ function extras(B, fine) {      // (what isn't square with the gates, but with t
   B.into(-0.42, 0, -0.55); { const q = (y, lean, w, d) => [[-w, d], [w, d], [w, -d], [-w, -d]].map(([x, z]) => [x + lean, y, z]), T = q(0.97, -0.014, 0.05, 0.05), M = q(0.76, 0, 0.052, 0.052), A = q(0.695, 0.008, 0.042, 0.04); B.pen('plain', 0x2f363d, 6); for (const [lo, hi] of [[A, M], [M, T]]) for (let i = 0; i < 4; i++) { const j = (i + 1) % 4, n = [[0, 0, 1], [1, 0, 0], [0, 0, -1], [-1, 0, 0]][i]; B.face([lo[i], lo[j], hi[j], hi[i]], n, [0.85, 0.85, 1, 1]); } B.face(T, [0, 1, 0]); B.face(A, [0, -1, 0], 0.6); }
   if (fine) { B.pen('plain', 0x262c32, 6).turned(-0.014, 0, [[0.03, 0.968], [0.03, 0.978], [0.02, 0.985], [0, 0.987]], 10); B.box(0.052, 0.845, 0.02, 0.012, 0.22, 0.085); B.pen('plain', 0x23282d, 6).box(-0.061, 0.86, 0, 0.004, 0.17, 0.08); B.pen('plain', 0xa9afb3, 6); for (let i = 0; i < 12; i++) B.box(-0.064, 0.91 - Math.floor(i / 3) * 0.026, (i % 3 - 1) * 0.024, 0.005, 0.017, 0.016); } B.out(); B.out();
   for (const z of BOLL) { B.pen('plain', BLACK, 6).turned(BX, z, fine ? [[0.13, 0], [0.13, 0.05], [0.108, 0.07], [0.108, 1.02], [0.12, 1.025], [0.12, 1.075], [0.1, 1.08], [0, 1.085]] : [[0.12, 0], [0.108, 1.075], [0, 1.085]], fine ? 14 : 6); B.pen('plain', 0xe9ebea, 0).turned(BX, z, [[0.088, 1.08, 1], [0.055, 1.34, 1.1], [0.055, 1.36, 0.8]], fine ? 12 : 6); B.pen('plain', BLACK, 6).turned(BX, z, fine ? [[0.05, 1.33, 0.6], [0.12, 1.34, 0.7], [0.12, 1.37], [0.106, 1.42], [0.074, 1.462], [0.03, 1.485], [0, 1.49]] : [[0.12, 1.34, 0.7], [0.085, 1.45], [0, 1.49]], fine ? 14 : 6); }
-  const [lx, lz] = LAMP; B.pen('plain', BLACK, 6).turned(lx, lz, fine ? [[0.09, 0], [0.09, 0.5], [0.075, 0.54], [0.05, 0.58], [0.036, 3.55], [0.05, 3.56], [0.05, 3.6]] : [[0.08, 0], [0.045, 0.6], [0.036, 3.6]], fine ? 12 : 5);
   // the road outside's older and paler than the park's own: joined just in front of the gates, and lost again further out
   { const X = spread(-4.6, 4.6, 0.72), Z = spread(0.42, 11.5, 0.8), rnd = seeded(5), T = Z.map((z, j) => X.map((x, i) => { const e = Math.min(1, (X.length - 1) / 2 - Math.abs(i - (X.length - 1) / 2)) * Math.min(1, (Z.length - 1 - j) / 5, 0.55 + j), k = 1 + e * (1.15 + (rnd() - 0.5) * 0.3 + 0.25 * Math.sin(x * 1.3 + z * 0.9) * Math.sin(z * 0.7 - x * 0.5)); return [B.pen('tarmac', z < 2.3 && x > 2.2 ? 0xe8dfc8 : 0xffffff, 0, k * 1.02), B.v(x, 0.011, z + (j ? 0 : 0.03 * Math.sin(x * 2.1)), 0, 1, 0, 1, x, z)][1]; })); for (let j = 0; j + 1 < Z.length; j++) for (let i = 0; i + 1 < X.length; i++) B.q(T[j][i], T[j][i + 1], T[j + 1][i + 1], T[j + 1][i]); }
   // the pavement along to them, and the bed the laurel's in, with its kerb
-  B.pen('tarmac', 0xffffff, 0, 1.22).face([[-4.52, 0.03, -16.2], [-5.3, 0.03, -16.2], [-5.3, 0.03, -40], [-4.52, 0.03, -40]], [0, 1, 0], 1, 0.78, 23.8); B.pen('kerb', 0xffffff, 0, 0.9).box(-5.33, 0.02, -28.1, 0.06, 0.06, 23.8);
+  B.pen('tarmac', 0xffffff, 0, 1.22).face([[-4.52, 0.05, -16.2], [-5.3, 0.05, -16.2], [-5.3, 0.05, -40], [-4.52, 0.05, -40]], [0, 1, 0], 1, 0.78, 23.8); B.pen('kerb', 0xffffff, 0, 0.9).box(-5.33, 0.03, -28.1, 0.06, 0.07, 23.8);
   const K = [[-3.68, -0.8], [-3.72, 0.9], [-3.84, 1.35], [-4.17, 1.72], [-4.72, 1.9]]; B.pen('kerb', 0xe6ecf6, 0, 1.75); let u = 0; for (let i = 0; i + 1 < K.length; i++) { const [a, b] = [K[i], K[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = (j) => { const p = K[Math.max(0, j - 1)], q = K[Math.min(K.length - 1, j + 1)], m = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(q[1] - p[1]) / m, -(q[0] - p[0]) / m]; }, na = n(i), nb = n(i + 1), P = (p, m, o, y) => [p[0] + m[0] * o, y, p[1] + m[1] * o], N = [(na[0] + nb[0]) / 2, 0, (na[1] + nb[1]) / 2];
     const f = (q, nn, h) => { const v = q.map((c, j) => B.v(...c, ...nn, 1, u + (j === 1 || j === 2 ? l : 0), j > 1 ? h : 0)); B.q(...v); }; f([P(a, na, 0, 0), P(b, nb, 0, 0), P(b, nb, -0.012, 0.145), P(a, na, -0.012, 0.145)], N, 0.12); f([P(a, na, -0.012, 0.145), P(b, nb, -0.012, 0.145), P(b, nb, -0.13, 0.15), P(a, na, -0.13, 0.15)], [0, 1, 0], 0.12); u += l; }
   B.pen('gravel', 0xa08a72, 0, 0.75); const m = B.v(-4.72, 0.135, -0.6, 0, 1, 0, 1, -4.72, -0.6), R = K.map(([x, z]) => B.v(x - 0.1, 0.135, z - 0.04, 0, 1, 0, 1, x, z)); for (let i = 0; i + 1 < R.length; i++) B.t(m, R[i], R[i + 1]);
@@ -169,8 +173,8 @@ function flat() {
 export class ParkGates {
   constructor(root, g) {
     this.g = g; this.dead = false; this.near = this.fine = false; this.c = Math.cos(g.ry); this.s = Math.sin(g.ry); const R = this.group = new THREE.Group(); R.name = "park: the park's gates"; R.position.set(g.x, g.y || 0, g.z); R.rotation.y = g.ry; R.matrixAutoUpdate = false; R.updateMatrix(); R.userData.live = R.userData.park = true; root.add(R); R.updateMatrixWorld(true);
-    const F = flat(), B = new Steel(); B.into(0, 0, SLEW); F.into(0, 0, SLEW); for (const k of [1, -1]) post(B, F, k, false); F.out(); F.glass(...LAMP, 3.6, GLASS, 8); this.signs = F.i.length; F.into(0, 0, SLEW); LEAF.forEach(([x, z, ry, y], i) => { B.into(x, z, ry, y); gate(B, i ? 1 : -1, false); B.out(); F.into(x, z, ry, y); F.bars(0.05, LONG - 0.05, 0.67, 1.83, 1 / STEP, BAR * 1.15 / STEP); F.out(); }); F.out();
-    for (const f of FENCE) fences(f).forEach((p, i) => { B.into(p.x, p.z, p.ry); fence(B, f.k, p.L, i ? 0 : f.up, false, null, (i ? f.up : 0) + (f.k < 0 ? UP : 0)); B.out(); }); HEDGE.x0.forEach((a, i) => hedge(B, (i ? -1 : 1) * a, (i ? -1 : 1) * HEDGE.x1, false)); for (const f of FENCE) fittings(B, f); B.out(); extras(B, false); lantern(B, null, ...LAMP, 3.6, false);
+    const F = flat(), B = new Steel(); B.into(0, 0, SLEW); F.into(0, 0, SLEW); for (const k of [1, -1]) post(B, F, k, false); F.out(); this.signs = F.i.length; F.into(0, 0, SLEW); LEAF.forEach(([x, z, ry, y], i) => { B.into(x, z, ry, y); gate(B, i ? 1 : -1, false); B.out(); F.into(x, z, ry, y); F.bars(0.05, LONG - 0.05, 0.67, 1.83, 1 / STEP, BAR * 1.15 / STEP); F.out(); }); F.out();
+    for (const f of FENCE) fences(f).forEach((p, i) => { B.into(p.x, p.z, p.ry); fence(B, f.k, p.L, i ? 0 : f.up, false, null, (i ? f.up : 0) + (f.k < 0 ? UP : 0)); B.out(); }); HEDGE.x0.forEach((a, i) => hedge(B, (i ? -1 : 1) * a, (i ? -1 : 1) * HEDGE.x1, false)); for (const f of FENCE) fittings(B, f); B.out(); extras(B, false);
     this.map = sheet(); this.mat = haze(this.map, BLACK); this.mat.name = "park: the park's gates, signs"; this.mat.polygonOffset = true; this.mat.polygonOffsetFactor = -1; this.mat.polygonOffsetUnits = -2;
     this.flat = this.add(new THREE.Mesh(F.geo(0), this.mat), "park: the park's gates, signs"); this.flat.renderOrder = 2; this.far = this.add(new THREE.Mesh(B.geo("park: the park's gates, far"), material()), "park: the park's gates, from afar"); this.look(1e9);
   }
@@ -178,7 +182,7 @@ export class ParkGates {
   // the detailed one, a couple of thousandths of a second at a time
   *make() {
     yield* laurel(this.map.image.getContext('2d')); this.map.needsUpdate = true; yield; const B = new Steel(), rnd = seeded(31); B.into(0, 0, SLEW); for (const k of [1, -1]) post(B, null, k, true); yield; for (let i = 0; i < 2; i++) { const [x, z, ry, y] = LEAF[i]; B.into(x, z, ry, y); gate(B, i ? 1 : -1, true); B.out(); yield; }
-    for (const f of FENCE) { const Q = fences(f); for (let i = 0; i < 2; i++) { const p = Q[i]; B.into(p.x, p.z, p.ry); fence(B, f.k, p.L, i ? 0 : f.up, true, rnd, (i ? f.up : 0) + (f.k < 0 ? UP : 0)); B.out(); yield; } } for (const f of FENCE) fittings(B, f); const side = HEDGE.x0.map((a, i) => [(i ? -1 : 1) * a, (i ? -1 : 1) * HEDGE.x1]); for (const [a, b] of side) { hedge(B, a, b, true); yield* leaves(B, a, b, 320, rnd, 1.1); } B.out(); extras(B, true); lantern(B, null, ...LAMP, 3.6, true); yield; const plain = B.i.length;
+    for (const f of FENCE) { const Q = fences(f); for (let i = 0; i < 2; i++) { const p = Q[i]; B.into(p.x, p.z, p.ry); fence(B, f.k, p.L, i ? 0 : f.up, true, rnd, (i ? f.up : 0) + (f.k < 0 ? UP : 0)); B.out(); yield; } } for (const f of FENCE) fittings(B, f); const side = HEDGE.x0.map((a, i) => [(i ? -1 : 1) * a, (i ? -1 : 1) * HEDGE.x1]); for (const [a, b] of side) { hedge(B, a, b, true); yield* leaves(B, a, b, 320, rnd, 1.1); } B.out(); extras(B, true); yield; const plain = B.i.length;
     B.into(0, 0, SLEW); for (const [x, z, ry, y] of LEAF) { B.into(x, z, ry, y); gateBars(B); B.out(); } yield; for (const [a, b] of side) yield* leaves(B, a, b, a < 0 ? 1050 : 500, rnd); B.out(); yield* tufts(B, rnd); const q = yield* B.baked("park: the park's gates"); q.userData.plain = plain; q.userData.all = q.index.count; yield;
     this.still = this.add(new THREE.Mesh(q, material()), "park: the park's gates"); this.still.visible = false; this.still.castShadow = this.still.receiveShadow = true;
   }
