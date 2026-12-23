@@ -578,7 +578,7 @@ function grabOrThrow() {
     if (c) { sfx('throw', c.pos, 1); words.show(runSpeed > 3.5 ? 'MEGA THROW!' : 'THROW!', c.pos.clone().add({ x: 0, y: 1, z: 0 }), '#ff5a36', 0.24, 1.1); } return; }
   if (loose && loose.throw()) return;
   if (player.flatHolder?.held) { player.flatThrow(); return; }
-  const r = aimTarget(); if (!(r && r.it) && teddy && teddy.play.grab(camera)) { player.flatDrop(); return; } if (!r) { touch.hint('Nothing in reach: aim at someone or something'); return; }
+  const r = aimTarget(); if (!(r && r.it) && teddy && teddy.play.grab(camera, !!r)) { player.flatDrop(); return; } if (!r) { touch.hint('Nothing in reach: aim at someone or something'); return; }
   if ((r.it || r.e) && !player.canGrabNow(player.head, r.it ? r.it.pos : loose.centreOf(r.e, new THREE.Vector3()), r.it ? null : new THREE.Box3().setFromObject(r.e.mesh))) { touch.hint("Can't reach it from here"); return; }
   if (r.c) { player.flatDrop(); carrier.grab(r.c); } else if (r.e) loose.grab(r.e); else player.flatGrab(r.it);
 }
