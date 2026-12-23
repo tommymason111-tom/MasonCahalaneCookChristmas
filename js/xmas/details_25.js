@@ -13,6 +13,8 @@
 //  12  Nan's mantel clock chiming the quarters and the hour (Tewkes), the carriage clock at Sandy Bay
 //  13  chocolate wrappers piling up next to Nan
 import * as THREE from 'three';
+import * as things from '../things.js';
+import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import { quadGeo, clamp, smooth, TAU, rng, ownTex } from './details_core.js';
 import { steamer } from './details_fx.js';
 import { looseBy, worldPos, coffeeTable, sinkTap, windowPanes, inZone, wallsAround, tableTop } from './details_find.js';
@@ -47,7 +49,8 @@ export function who(D, id) { return (D.game.cast || []).find(c => c.id === id) |
 export const print = (D, w, h, fn) => D.atlas.rect(w, h, fn);
 export function textCard(D, text, { w = 256, h = 128, bg = '#fffbe8', fg = '#222', font = 'bold 34px Arial', border = null, hand = false, lines = null, pad = 14 } = {}) {
   return print(D, w, h, (g) => {
-    g.fillStyle = bg; g.fillRect(0, 0, w, h); if (border) { g.strokeStyle = border; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6); }
+    if (bg) { g.fillStyle = bg; g.fillRect(0, 0, w, h); } else g.clearRect(0, 0, w, h);      // (bg null: only the words, over something modelled)
+    if (border) { g.strokeStyle = border; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6); }
     g.fillStyle = fg; g.textAlign = 'center'; g.textBaseline = 'middle';
     let size = parseInt(font.match(/(\d+)px/)[1]); const fam = hand ? '"Comic Sans MS", "Segoe Print", cursive' : font.replace(/^.*?\d+px\s*/, '');
     const wt = font.startsWith('bold') ? 'bold ' : '';
@@ -94,6 +97,7 @@ function steam(D) {
 export function turkeyModel(b) {
   // the platter (white, a gold rim), the bird: a golden body, the drumsticks with paper frills, a bit carved off the breast,
   // roast potatoes round it and sprigs of rosemary
+  if (b.thing('turkey', [0, 0, 0], [0, 0, 0], 1.1)) return;
   b.cyl(0.2, 0.18, 0.018, 0, 0.009, 0, 0xf6f4ee, 28, [0, 0, 0]).geo(new THREE.TorusGeometry(0.19, 0.006, 6, 32), 0xd4af37, [0, 0.018, 0], [Math.PI / 2, 0, 0]);
   b.geo(new THREE.SphereGeometry(0.1, 16, 12), 0xb8692a, [0, 0.085, 0], [0, 0, 0], [1.2, 0.72, 0.95]);
   b.geo(new THREE.SphereGeometry(0.06, 12, 8), 0xc77a33, [0, 0.12, 0.03], [0, 0, 0], [1.3, 0.7, 1.1]);
@@ -113,7 +117,7 @@ function treeLights(D) {
   const T = D.room.tree; if (!T) return 'no tree';
   const bulbs = [], halos = [], M4 = new THREE.Matrix4(), V = new THREE.Vector3();
   D.scene.traverse(o => {
-    if (o.isInstancedMesh && o.instanceColor && !o.userData.details) { o.updateWorldMatrix(true, false);
+    if (o.isInstancedMesh && o.instanceColor && !o.userData.details && !o.userData.lampBalls) { o.updateWorldMatrix(true, false);
       for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M4); V.setFromMatrixPosition(M4).applyMatrix4(o.matrixWorld);
         if (Math.hypot(V.x - T.x, V.z - T.z) < 1.0 && V.y < 3.6) { const c = new THREE.Color(); o.getColorAt(i, c); bulbs.push({ m: o, i, c, y: V.y, a: Math.atan2(V.z - T.z, V.x - T.x) }); } } }
     const g = o.geometry; if (o.isMesh && g && g.isInstancedBufferGeometry && g.attributes.iPos && g.attributes.iColor && o.material.uniforms && o.material.uniforms.uFlat && o.material.uniforms.uFlat.value === 0) { o.updateWorldMatrix(true, false);
@@ -164,12 +168,12 @@ function treeLights(D) {
   const b = D.builder(); let box = null;
   if (sock) {
     const ry = Math.atan2(sock.nx, sock.nz), sy = fy + 0.32;
-    b.box(0.146, 0.086, 0.01, 0, 0, 0.005, 0xf6f6f2);
+    if (!b.thing('xd-socket')) { b.box(0.146, 0.086, 0.01, 0, 0, 0.005, 0xf6f6f2);
     for (const s of [-1, 1]) { b.box(0.012, 0.018, 0.004, s * 0.045, 0.022, 0.012, 0xffffff); b.box(0.008, 0.006, 0.003, s * 0.045, 0.026, 0.0145, 0xd03030); for (const [px, py] of [[-0.012, -0.01], [0.012, -0.01], [0, 0.006]]) b.box(0.006, 0.004, 0.002, s * 0.045 + px, py - 0.01, 0.011, 0x222222); }
-    b.box(0.05, 0.05, 0.03, -0.035, -0.012, 0.025, 0x1c1c1c); b.box(0.02, 0.012, 0.012, -0.035, -0.042, 0.03, 0x1c1c1c);         // the plug (black), its cable grip
+    b.box(0.05, 0.05, 0.03, -0.035, -0.012, 0.025, 0x1c1c1c); b.box(0.02, 0.012, 0.012, -0.035, -0.042, 0.03, 0x1c1c1c); }         // the plug (black), its cable grip
     put(D, b, sock.x, sy, sock.z, ry);
     // the flex: down the wall from the plug to the skirting, then across the floor to the controller and on to the pot
-    const tx = Math.cos(ry), tz = -Math.sin(ry), px = sock.x + tx * -0.035 + sock.nx * 0.03, pz = sock.z + tz * -0.035 + sock.nz * 0.03;
+    const tx = Math.cos(ry), tz = -Math.sin(ry), off = things.has('xd-socket') ? 0.0207 : 0.03, px = sock.x + tx * -0.036 + sock.nx * off, pz = sock.z + tz * -0.036 + sock.nz * off;
     const toTree = Math.atan2(T.z - pz, T.x - px), dT = Math.hypot(T.x - px, T.z - pz);
     const bx = px + Math.cos(toTree) * Math.min(0.5, dT * 0.5), bz = pz + Math.sin(toTree) * Math.min(0.5, dT * 0.5);
     const spot0 = D.map.place(bx, bz, 0.12, 0.07, 0.05, { rad: 0.35, floorOnly: true, ry: toTree });
@@ -183,13 +187,13 @@ function treeLights(D) {
     const flex = D.builder(); for (let i = 0; i < pts.length - 1; i++) { const a = pts[i], c = pts[i + 1], L = a.distanceTo(c); if (L < 0.01) continue; const g = new THREE.CylinderGeometry(0.003, 0.003, L, 5); g.translate(0, L / 2, 0); g.applyQuaternion(_q.setFromUnitVectors(_w.set(0, 1, 0), _v.subVectors(c, a).normalize())); g.translate(a.x, a.y, a.z); flex.geo(g, 0x1a2a1a); }
     D.statics.add(flex);
     // the controller box: grey-green, a round button, its red light, "8 FUNCTIONS" printed on it
-    const lab = textCard(D, '8 FUNCTIONS  ·  MODE', { w: 192, h: 64, bg: '#3a4a3a', fg: '#e8f0e0', font: 'bold 22px Arial' });
-    const cb = D.builder(); cb.box(0.11, 0.032, 0.065, 0, 0.016, 0, 0x2f3d30); cb.cyl(0.012, 0.013, 0.008, 0.03, 0.035, 0, 0xc8c8c0, 14); cb.flat(lab, 0.06, 0.02, -0.02, 0.0325, 0.012, 0);
-    box = obj(D, cb, cx, cy, cz, -toTree + Math.PI / 2);
+    const cb = D.builder(), real = cb.thing('xd-lights-box'); if (!real) { const lab = textCard(D, '8 FUNCTIONS  ·  MODE', { w: 192, h: 64, bg: '#3a4a3a', fg: '#e8f0e0', font: 'bold 22px Arial' });
+    cb.box(0.11, 0.032, 0.065, 0, 0.016, 0, 0x2f3d30); cb.cyl(0.012, 0.013, 0.008, 0.03, 0.035, 0, 0xc8c8c0, 14); cb.flat(lab, 0.06, 0.02, -0.02, 0.0325, 0.012, 0); }
+    box = obj(D, cb, cx, cy, cz, real ? -toTree : -toTree + Math.PI / 2);      // (the modelled one has the flex in at one end and out at the other)
     const led = new THREE.Mesh(new THREE.SphereGeometry(0.004, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff2020 })); led.position.set(0.03, 0.033, -0.02); box.add(led);
     D.tick((dt) => { ledT += dt; led.material.color.setHex(MODES[mode] === 'OFF' ? 0x300808 : (Math.sin(ledT * 6) > -0.2 ? 0xff2020 : 0x601010)); }, box.position, 8);
     const btn = new THREE.Vector3(cx, cy + 0.04, cz);
-    D.taps.add({ pos: btn, r: 0.14, reach: 3, onTap: () => { mode = (mode + 1) % MODES.length; dirty = true; D.snd('click', btn, 0.7); box.children[0].position.y = -0.003; setTimeout(() => { box.children[0].position.y = 0; }, 140); toast(D, '🎄 Tree lights: ' + MODES[mode] + (MODES[mode] === 'OFF' ? ' (Nan won\'t like that)' : ''), 2.5); } });
+    D.taps.add({ pos: btn, r: 0.14, reach: 3, onTap: () => { mode = (mode + 1) % MODES.length; dirty = true; D.snd('click', btn, 0.7); box.children[0].position.y = -0.003; later(() => { box.children[0].position.y = 0; }, 140); toast(D, '🎄 Tree lights: ' + MODES[mode] + (MODES[mode] === 'OFF' ? ' (Nan won\'t like that)' : ''), 2.5); } });
   }
   return true;
 }
@@ -229,6 +233,7 @@ function crumbsKaren(D) {
     const k = who(D, 'karen'), life = D.game.life; if (!k || !life) return;
     const live = piles.filter(p => p.n > 0);
     if (!job) { if ((cool -= dt) > 0 || !live.length || !life.ready(k)) return;
+      if (k.seated) { life.release(k); k.nextMove = 6; cool = 2.5; return; }      // (up out of her seat first: she used to walk off still marked as sat down, and then took no notice of you, or a card held out to her)
       const p = live.sort((a, b) => Math.hypot(a.x - k.rag.root.x, a.z - k.rag.root.z) - Math.hypot(b.x - k.rag.root.x, b.z - k.rag.root.z))[0];
       if (Math.hypot(p.x - k.rag.root.x, p.z - k.rag.root.z) > 12) return;
       // stand beside it (on the floor, where she can get to)
@@ -236,6 +241,7 @@ function crumbsKaren(D) {
       job = { p, t: 0, phase: 'go', tx, tz }; k.life = { k: 'tidy', until: (life.t || 0) + 40 }; k.nextMove = 40; k.goTo(tx, tz, 0.95);
       if (Math.random() < 0.7) k.say(pick(['Crumbs! Honestly. Plates, people.', 'Who\'s been eating over my clean floor?', 'Don\'t mind me. I\'ll just do it.', 'Every year. EVERY year.', 'I clean for a living, you know. I don\'t get Christmas off.']), 3);
       return; }
+    if (!k.active && k.rag.mode === 'anim' && !k.down) { pan.visible = brush.visible = false; job = null; cool = 20; return; }      // (somebody wants her, a card or a game: the sweeping can wait)
     const p = job.p; job.t += dt;
     if (job.phase === 'go') { if (job.t > 25 || k.down) { job = null; cool = 30; k.life = { k: 'none' }; return; }
       if (k.state === 'idle' && Math.hypot(job.tx - k.rag.root.x, job.tz - k.rag.root.z) < 0.6) { k.faceYaw = Math.atan2(p.x - k.rag.root.x, p.z - k.rag.root.z); const H = life.habits; H.stop(k);
@@ -255,8 +261,8 @@ function crumbsKaren(D) {
 }
 function aimMix(r, n, x, y, z, e) { if (e <= 0.001) return; const p = r.pose[n]; _q.copy(p); r.aim(n, x, y, z); if (e < 0.999) p.copy(_q.slerp(p, e)); }
 export { aimMix };
-function makeDustpan(D) { const b = D.builder(); b.box(0.2, 0.006, 0.17, 0, 0, 0.06, 0xd63a2a); b.box(0.2, 0.05, 0.006, 0, 0.025, -0.02, 0xd63a2a); for (const s of [-1, 1]) b.box(0.006, 0.04, 0.17, s * 0.1, 0.02, 0.06, 0xd63a2a); b.cyl(0.012, 0.012, 0.13, 0, 0.03, -0.09, 0xd63a2a, 8, [Math.PI / 2, 0, 0]); const g = b.mesh(D.atlas); D.scene.add(g); return g; }
-function makeBrush(D) { const b = D.builder(); b.box(0.18, 0.025, 0.04, 0, 0, 0, 0x8a5a2a); b.box(0.17, 0.035, 0.035, 0, -0.03, 0, 0x2a2a2a); b.cyl(0.01, 0.01, 0.12, 0, 0.01, 0.08, 0x8a5a2a, 8, [Math.PI / 2, 0, 0]); const g = b.mesh(D.atlas); D.scene.add(g); return g; }
+function makeDustpan(D) { const b = D.builder(); if (!b.thing('xd-dustpan', [0, -0.03, 0.09])) { b.box(0.2, 0.006, 0.17, 0, 0, 0.06, 0xd63a2a); b.box(0.2, 0.05, 0.006, 0, 0.025, -0.02, 0xd63a2a); for (const s of [-1, 1]) b.box(0.006, 0.04, 0.17, s * 0.1, 0.02, 0.06, 0xd63a2a); b.cyl(0.012, 0.012, 0.13, 0, 0.03, -0.09, 0xd63a2a, 8, [Math.PI / 2, 0, 0]); } const g = b.mesh(D.atlas); D.scene.add(g); return g; }
+function makeBrush(D) { const b = D.builder(); if (!b.thing('xd-brush', [0, -0.012, 0.085])) { b.box(0.18, 0.025, 0.04, 0, 0, 0, 0x8a5a2a); b.box(0.17, 0.035, 0.035, 0, -0.03, 0, 0x2a2a2a); b.cyl(0.01, 0.01, 0.12, 0, 0.01, 0.08, 0x8a5a2a, 8, [Math.PI / 2, 0, 0]); } const g = b.mesh(D.atlas); D.scene.add(g); return g; }
 
 // ================================================================ 4. TEDDY'S TAIL (faster with Lisa about)
 function teddyTail(D) {
@@ -341,16 +347,16 @@ function drippingTap(D) {
   // PAUL'S FIX: garden string wound round the tap's neck, a brown luggage tag on it, and his note on the side
   const tp = s.tap || { x: sp.x, z: sp.z, y: sp.y + 0.06 }, b = D.builder();
   const nx = tp.x, nz = tp.z, ny = Math.min(tp.y - 0.05, sp.y + 0.05);
-  for (let i = 0; i < 5; i++) b.geo(new THREE.TorusGeometry(0.019 + i * 0.0006, 0.0018, 5, 14), 0xc9b48a, [nx, ny - i * 0.005, nz], [Math.PI / 2 + (i % 2 ? 0.25 : -0.2), 0, 0]);
-  const tag = textCard(D, 'FIXED. DON\'T TOUCH. — PAUL', { w: 160, h: 96, bg: '#c9a46a', fg: '#2a1a0a', hand: true, font: 'bold 26px x' });
   const ax = Math.atan2(sp.x - nx, sp.z - nz);
+  if (!b.thing('xd-tap-string', [nx, ny, nz], [0, ax, 0])) { for (let i = 0; i < 5; i++) b.geo(new THREE.TorusGeometry(0.019 + i * 0.0006, 0.0018, 5, 14), 0xc9b48a, [nx, ny - i * 0.005, nz], [Math.PI / 2 + (i % 2 ? 0.25 : -0.2), 0, 0]);
+  const tag = textCard(D, 'FIXED. DON\'T TOUCH. — PAUL', { w: 160, h: 96, bg: '#c9a46a', fg: '#2a1a0a', hand: true, font: 'bold 26px x' });
   b.geo(new THREE.CylinderGeometry(0.0008, 0.0008, 0.05, 3), 0xc9b48a, [nx + Math.sin(ax) * 0.02, ny - 0.04, nz + Math.cos(ax) * 0.02]);
-  b.print(tag, 0.05, 0.03, [nx + Math.sin(ax) * 0.022, ny - 0.075, nz + Math.cos(ax) * 0.022], [0, ax, 0.12]);
+  b.print(tag, 0.05, 0.03, [nx + Math.sin(ax) * 0.022, ny - 0.075, nz + Math.cos(ax) * 0.022], [0, ax, 0.12]); }
   D.statics.add(b);
   // his note, stuck to the splashback / window behind the tap if there's a wall there
   const w = wallsAround(D, nx, s.top + 0.25, nz, 0.7).sort((a, c) => a.d - c.d)[0];
   if (w) { const nb = D.builder(), note = textCard(D, 'DO NOT TOUCH THE TAP. I HAVE FIXED IT. IT JUST NEEDS TO SETTLE. — Paul x', { w: 256, h: 200, bg: '#fff7a8', fg: '#1a2a6a', hand: true, font: 'bold 30px x' });
-    const ry = Math.atan2(w.nx, w.nz); nb.print(note, 0.12, 0.094, [0, 0, 0.003], [0, 0, -0.06]); nb.box(0.03, 0.012, 0.001, 0, 0.045, 0.0045, 0xe8eef0, [0, 0, 0.3]);
+    const ry = Math.atan2(w.nx, w.nz); nb.print(note, 0.12, 0.094, [0, 0, 0.003], [0, 0, -0.06]); if (!nb.thing('xd-tape', [0, 0.045, 0.0032], [0, 0, 0.3])) nb.box(0.03, 0.012, 0.001, 0, 0.045, 0.0045, 0xe8eef0, [0, 0, 0.3]);
     const ox = w.x + Math.cos(ry) * 0.18, oz = w.z - Math.sin(ry) * 0.18;
     if (D.map.wallClear({ ...w, x: ox, z: oz }, 0.07, s.top + 0.15, s.top + 0.3, 0.02)) put(D, nb, ox, s.top + 0.22, oz, ry); else if (D.map.wallClear(w, 0.07, s.top + 0.15, s.top + 0.3, 0.02)) put(D, nb, w.x, s.top + 0.22, w.z, ry); }
   return true;
@@ -405,7 +411,7 @@ function fridges(D) {
   let n = 0; const fr = (D.room.doors || []).filter(d => /fridge/i.test(d.name || ''));
       // (no painted contents: the fridge's own things show; just its light)
   for (const d of fr) {
-    const grp = d.group; if (!grp || !grp.parent) continue; grp.updateWorldMatrix(true, false);
+    const grp = d.group; if (!grp || !grp.parent || !Number.isFinite(d.closed) || !Number.isFinite(d.openA)) continue; grp.updateWorldMatrix(true, false);      // (Sandy Bay's fridge is another kind of door, already lit inside)
     const par = grp.parent.matrixWorld, H = grp.position.clone(), w = d.w || 0.6, h = d.h || 1.2;
     const at = (ang, u, v) => new THREE.Vector3(u * Math.cos(ang), v, -u * Math.sin(ang)).add(H).applyMatrix4(par);
     const h0 = at(d.closed, 0, 0), e0 = at(d.closed, w, 0), e1 = at(d.openA, w, 0), top = at(d.closed, 0, h);
@@ -458,16 +464,17 @@ function wrapping(D) {
   // torn flat sheets (printed paper, creased), lying on the floor
   for (let k = 0; k < 4; k++) { const a = R() * TAU, r = 0.75 + R() * 0.75, ry = R() * TAU;
     const sp = M.place(T.x + Math.cos(a) * r, T.z + Math.sin(a) * r, 0.32, 0.24, 0.02, { rad: 0.5, floorOnly: true, ry, inside: floorNearStuff, phase: R() * 6, anySide: true }); if (!sp) continue;
-    const b = D.builder(), uv = paperUV(D, k + 1), g = quadGeo(0.32, 0.24, uv), p = g.attributes.position;
+    const b = D.builder(); if (b.thing('xd-paper-' + ['stars', 'snow', 'stripe', 'deer'][k], [0, 0.001, 0])) { put(D, b, sp.x, sp.y, sp.z, sp.ry); n++; continue; }
+    const uv = paperUV(D, k + 1), g = quadGeo(0.32, 0.24, uv), p = g.attributes.position;
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); p.setZ(i, Math.abs(Math.sin(x * 14 + y * 9)) * 0.008); } g.computeVertexNormals();
     g.rotateX(-Math.PI / 2); g.translate(0, 0.003, 0); b.tx.push(g); put(D, b, sp.x, sp.y, sp.z, sp.ry); n++; }
   // ribbons curling across the floor, and stick-on bows
   for (let k = 0; k < 4; k++) { const a = R() * TAU, r = 0.6 + R() * 0.9;
     const sp = M.place(T.x + Math.cos(a) * r, T.z + Math.sin(a) * r, 0.24, 0.1, 0.03, { rad: 0.6, floorOnly: true, ry: R() * TAU, inside: side, anySide: true }); if (!sp) continue;
-    const b = D.builder(), col = [0xd4af37, 0xc8102e, 0xc0c8d0, 0x2a8a4a][k];
+    const b = D.builder(), col = [0xd4af37, 0xc8102e, 0xc0c8d0, 0x2a8a4a][k], bx = k < 3 ? R() * 0.1 - 0.05 : 0; if (b.thing('xd-ribbon-' + (k + 1))) { put(D, b, sp.x, sp.y, sp.z, sp.ry); n++; continue; }
     const pts = []; for (let i = 0; i <= 24; i++) { const u = i / 24; pts.push(new THREE.Vector3(-0.12 + u * 0.24, 0.006 + Math.max(0, Math.sin(u * 9)) * 0.012 * (1 - u), Math.sin(u * 7 + k) * 0.035)); }
     const tube = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.004, 4); tube.scale(1, 1, 1); b.geo(tube, col, [0, 0, 0], [0, 0, 0], [1, 1, 1]);
-    if (k < 3) { const bx = R() * 0.1 - 0.05; for (let l = 0; l < 8; l++) { const ang = l / 8 * TAU; b.geo(new THREE.TorusGeometry(0.018, 0.006, 4, 10), [0xc8102e, 0xd4af37, 0x1e5ac8][k], [bx + Math.cos(ang) * 0.014, 0.012, Math.sin(ang) * 0.014], [Math.PI / 2 - 0.5, 0, ang], [1, 1, 0.5]); } b.sph(0.009, bx, 0.016, 0, [0xc8102e, 0xd4af37, 0x1e5ac8][k]); }
+    if (k < 3) { for (let l = 0; l < 8; l++) { const ang = l / 8 * TAU; b.geo(new THREE.TorusGeometry(0.018, 0.006, 4, 10), [0xc8102e, 0xd4af37, 0x1e5ac8][k], [bx + Math.cos(ang) * 0.014, 0.012, Math.sin(ang) * 0.014], [Math.PI / 2 - 0.5, 0, ang], [1, 1, 0.5]); } b.sph(0.009, bx, 0.016, 0, [0xc8102e, 0xd4af37, 0x1e5ac8][k]); }
     put(D, b, sp.x, sp.y, sp.z, sp.ry); n++; }
   // CRUMPLED BALLS of paper: they roll when anyone walks through them (a rustle)
   const balls = []; let ballGeo = null;
@@ -478,7 +485,8 @@ function wrapping(D) {
     const [bg] = PAPERS[k % PAPERS.length]; ballGeo = ballGeo || g;
     const m = new THREE.Object3D(); m.position.set(sp.x, sp.y + 0.042, sp.z); m.rotation.set(R() * 3, R() * 3, 0); m.scale.setScalar(0.85 + R() * 0.3);
     balls.push({ m, vx: 0, vz: 0, y: sp.y, col: new THREE.Color(bg) }); n++; }
-  let bim = null; if (balls.length) { bim = new THREE.InstancedMesh(ballGeo, new THREE.MeshLambertMaterial({ flatShading: true }), balls.length); bim.userData.details = true; bim.frustumCulled = false; bim.instanceMatrix.setUsage(THREE.DynamicDrawUsage); D.scene.add(bim);      // (all of them in one draw)
+  const real = things.parts('xd-paper-ball'); if (real) { ballGeo = real[0][0].clone().center(); ballGeo.scale(0.92, 0.84, 0.92); }      // (a pale crumpled ball: each one's coloured as before)
+  let bim = null; if (balls.length) { bim = new THREE.InstancedMesh(ballGeo, real ? real[0][1] : new THREE.MeshLambertMaterial({ flatShading: true }), balls.length); bim.userData.details = true; bim.frustumCulled = false; bim.instanceMatrix.setUsage(THREE.DynamicDrawUsage); D.scene.add(bim);      // (all of them in one draw)
     balls.forEach((b, i) => { b.m.updateMatrix(); bim.setMatrixAt(i, b.m.matrix); bim.setColorAt(i, b.col); }); bim.computeBoundingSphere(); }
   if (balls.length) D.tick((dt) => {
     const feet = [D.player.head, ...(D.game.cast || []).map(c => c.rag.root)]; const td = D.game.teddy; if (td) feet.push({ x: td.x, z: td.z });
@@ -508,9 +516,9 @@ function phones(D) {
     if (!sp) continue;
     const [name, , accent] = MSGS[oi];
     const scr = ownTex(128, 256, (g, w, h) => drawLock(g, w, h, name, null, accent, false));
-    const b = D.builder(); b.box(0.075, 0.008, 0.155, 0, 0.004, 0, name === 'Sophie' ? 0xe8a0c0 : name === 'Jimmy' ? 0x202428 : 0x2a3a4a);      // the case
-    b.box(0.07, 0.0015, 0.15, 0, 0.0085, 0, 0x0c0e12);
-    if (name === 'Sophie') for (let i = 0; i < 18; i++) b.box(0.006, 0.0012, 0.006, (Math.random() - 0.5) * 0.06, 0.0015, (Math.random() - 0.5) * 0.14, 0xfff0f8);      // (glitter on the back)
+    const b = D.builder(), real = b.thing('xd-phone-' + (name === 'Sophie' ? 'pink' : name === 'Jimmy' ? 'black' : 'navy')); if (!real) { b.box(0.075, 0.008, 0.155, 0, 0.004, 0, name === 'Sophie' ? 0xe8a0c0 : name === 'Jimmy' ? 0x202428 : 0x2a3a4a);      // the case
+    b.box(0.07, 0.0015, 0.15, 0, 0.0085, 0, 0x0c0e12); }
+    if (name === 'Sophie' && !real) for (let i = 0; i < 18; i++) b.box(0.006, 0.0012, 0.006, (Math.random() - 0.5) * 0.06, 0.0015, (Math.random() - 0.5) * 0.14, 0xfff0f8);      // (glitter on the back)
     const g = obj(D, b, sp.x, sp.y, sp.z, sp.ry);
     const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.064, 0.138), new THREE.MeshBasicMaterial({ map: scr, toneMapped: false, color: 0x101010 })); screen.rotation.x = -Math.PI / 2; screen.position.y = 0.0095; g.add(screen);
     list.push({ g, screen, scr, name, accent, sp, lit: 0, buzz: 0, msg: null, base: sp.ry });
@@ -581,8 +589,9 @@ function wrappers(D) {
   // one wrapper: a twist of shiny cellophane (the middle a flat pillow, the two ends twisted fans)
   const parts = []; parts.push(new THREE.SphereGeometry(0.016, 8, 6).scale(1.4, 0.35, 1));
   for (const s of [-1, 1]) { const f = new THREE.ConeGeometry(0.014, 0.022, 6, 1, true); f.rotateZ(s * Math.PI / 2); f.translate(s * 0.032, 0, 0); f.scale(1, 0.4, 1); parts.push(f); }
-  const geo = mergeG(parts);
-  const MAX = 48, im = new THREE.InstancedMesh(geo, new THREE.MeshPhongMaterial({ shininess: 90, specular: 0xffffff, side: THREE.DoubleSide }), MAX); im.count = 0; im.frustumCulled = false; im.userData.details = true; D.scene.add(im);
+  const real = things.parts('xd-sweet-wrapper');      // (a pale foil twist: each one's coloured as before)
+  const geo = real ? real[0][0].clone().scale(0.95, 0.95, 0.95) : mergeG(parts);
+  const MAX = 48, im = new THREE.InstancedMesh(geo, real ? real[0][1] : new THREE.MeshPhongMaterial({ shininess: 90, specular: 0xffffff, side: THREE.DoubleSide }), MAX); im.count = 0; im.frustumCulled = false; im.userData.details = true; D.scene.add(im);
   let n = 0;
   const add = () => { if (n >= MAX) return; const a = Math.random() * TAU, r = Math.sqrt(Math.random()) * (0.035 + n * 0.0018), y = sp.y + 0.004 + Math.min(0.045, n * 0.0012) * (1 - r / 0.12) + Math.random() * 0.003;
     _m.compose(_v.set(sp.x + Math.cos(a) * r, y, sp.z + Math.sin(a) * r), _q.setFromEuler(new THREE.Euler((Math.random() - 0.5) * 0.4, Math.random() * TAU, (Math.random() - 0.5) * 0.4)), _w.setScalar(0.9 + Math.random() * 0.3));

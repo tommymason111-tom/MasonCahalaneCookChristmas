@@ -13,7 +13,7 @@ r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneM
 r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.appendChild(r.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x9db7ff);
-const room = build(scene);
+const room = await build(scene);
 const cam = new THREE.PerspectiveCamera(+(q.get('fov') || 70), innerWidth / innerHeight, 0.05, 120);
 room.camera = cam;
 const P = (s, d) => (s || d).split(',').map(Number);

@@ -78,7 +78,7 @@ export function setupTouch(cb) {
   // mouse wheel zooms too (while it's allowed): a notch at a time
   window.addEventListener('wheel', (e) => { if (!root.classList.contains('on') || !zm.classList.contains('show')) return; showZoom(cb.onZoom(e.deltaY < 0 ? 'in' : 'out')); }, { passive: true });
   const sit = root.querySelector('#btn-sit'), grab = root.querySelector('#btn-grab'), jmp = root.querySelector('#btn-jump');
-  const showSit = (seated) => { const l = seated ? 'STAND' : 'SIT'; if (sit.dataset.l !== l) { sit.dataset.l = l; sit.textContent = l; } };
+  const showSit = (seated, word) => { const l = word || (seated ? 'STAND' : 'SIT'); if (sit.dataset.l !== l) { sit.dataset.l = l; sit.textContent = l; } };
   press(sit, () => cb.onSit && cb.onSit());
   press(grab, () => cb.onGrab && cb.onGrab());
   press(jmp, () => cb.onJump && cb.onJump());
@@ -166,7 +166,8 @@ export function setupTouch(cb) {
     setEmotes, setEmoteAvailable(on) { if (emb.classList.contains('show') !== on) emb.classList.toggle('show', on); if (!on) openWheel(false); },
     setThrowEnabled(on) { thr.classList.toggle('off', !on); },
     // the SIT button: there when you're by a free seat (or sat in one: then it's STAND)
-    setSit(avail, seated) { const on = !!(avail || seated); if (sit.classList.contains('show') !== on) sit.classList.toggle('show', on); showSit(!!seated); },
+    // (word: something else it does there: DRIVE by a car, GET OUT in one)
+    setSit(avail, seated, word = '') { const on = !!(avail || seated); if (sit.classList.contains('show') !== on) sit.classList.toggle('show', on); showSit(!!seated, word); },
     // Fling the Family: GRAB, and THROW once you're holding someone (hot: you're at a sprint, or right at the line)
     setGrab(label, hot = false) { if (grab.dataset.l !== label) { grab.dataset.l = label; grab.textContent = label; } if (grab.classList.contains('hot') !== hot) grab.classList.toggle('hot', hot); },
     hint(txt) { hint.textContent = txt; hint.classList.add('on');

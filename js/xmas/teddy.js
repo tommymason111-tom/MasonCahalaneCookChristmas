@@ -20,6 +20,8 @@
 // He follows the level's nav grid round the furniture and is pushed out of it (room.blockers); he never blocks you:
 // he steps out of your way. You can't hit him or throw him: a tap on him (or a VR hand on him) is a pet.
 import * as THREE from 'three';
+import { ver, takeGeo, keepGeo } from '../piccache.js';
+import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { FLOOR } from '../ragdoll.js';
 import { nearBlockers } from '../perf.js';
@@ -63,7 +65,8 @@ function vnoise(x, y, z) {
   return l(l(l(c(0, 0, 0), c(1, 0, 0), u), l(c(0, 1, 0), c(1, 1, 0), u), v), l(l(c(0, 0, 1), c(1, 0, 1), u), l(c(0, 1, 1), c(1, 1, 1), u), v), w);
 }
 
-function buildTeddy() {
+let coat = null;      // (his shape, made once: he's the same dog in the next house)
+function teddyShape() {
   const parts = [], col = new THREE.Color(), base = new THREE.Color();
   const tag = (g, bone, colorFn) => {
     for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
@@ -146,6 +149,10 @@ function buildTeddy() {
 
   const geo = mergeGeometries(parts, false);
   for (const g of parts) g.dispose();
+  return geo;
+}
+function buildTeddy() {
+  const key = 'geo|teddy|' + ver('js/xmas/teddy.js'), geo = coat || (coat = takeGeo(key, THREE)) || (coat = teddyShape()); if (!coat.kept) { coat.kept = true; keepGeo(key, 'geo|teddy', coat); }      // (kept on the device: piccache.js)
   // the skeleton, in the bind pose
   const bones = {}, list = [];
   for (const n of BONE_NAMES) { const b = new THREE.Bone(); b.name = n; const [x, y, z, p] = J[n]; if (p) { const [px, py, pz] = J[p]; b.position.set(x - px, y - py, z - pz); bones[p].add(b); } else b.position.set(x, y, z); bones[n] = b; list.push(b); }
@@ -311,7 +318,7 @@ export class Teddy {
           if (!this.meLisa) { l.faceYaw = Math.atan2(this.x - O.x, this.z - O.z); l.lookOverride = 0;
             const want = this.kissK < 1.9 ? 1 : 0; l.stoopK = (l.stoopK || 0) + (want - (l.stoopK || 0)) * Math.min(1, dt * 4); }
           if (!this.kissed && this.kissK > 0.85) { this.kissed = true; this.headPos(_w); _w.y += 0.12; this.heart(_w); g.sfx('kiss', _w, 0.8); this.happyT = 3;
-            if (this.searchFound) { this.searchFound = false; this.lisaSay('teddyFound', 4); setTimeout(() => this.lisaSay('teddyKiss', 4), 2600); } else this.lisaSay('teddyKiss', 4); this.lineCool = 0; }
+            if (this.searchFound) { this.searchFound = false; this.lisaSay('teddyFound', 4); later(() => this.lisaSay('teddyKiss', 4), 2600); } else this.lisaSay('teddyKiss', 4); this.lineCool = 0; }
           if (this.kissK > 1.9) this.idle = 'wiggle';
           if (this.kissK > 2.8) { this.freeLisa(); this.setMode('follow'); }
         }
@@ -455,7 +462,7 @@ export class Teddy {
       case 'eat': T[4] = 0.7; T[5] = 0.6 + Math.abs(Math.sin(t * 10)) * 0.18; T[6] = Math.sin(t * 5) * 0.08; T[8] = 0.3; break;
       case 'sit': hindSit = 1; T[4] = -0.05; T[5] = 0.2 + Math.sin(t * 0.7) * 0.05; T[6] = Math.sin(t * 0.4) * 0.5; T[7] = Math.sin(t * 0.31) * 0.15; T[8] = -0.1; break;
       case 'beg': hindSit = 1; T[4] = -0.25; T[5] = -0.25 + Math.sin(t * 2.2) * 0.05; T[7] = Math.sin(t * 1.4) * 0.22; T[8] = 0; T[10] = 1; break;
-      case 'lie': lie = 1; T[0] = 0.13; T[4] = 0.15; T[5] = -0.05; T[6] = Math.sin(t * 0.2) * 0.4; T[8] = -0.6; break;
+      case 'lie': lie = 1; T[0] = 0.148; T[4] = 0.15; T[5] = -0.05; T[6] = Math.sin(t * 0.2) * 0.4; T[8] = -0.6; break;
       case 'up': frontUp = 1; T[4] = 0.55; T[5] = 0.25; T[7] = Math.sin(t * 2) * 0.1; T[10] = 1; break;
       case 'wiggle': T[3] = Math.sin(t * 14) * 0.18; T[6] = Math.sin(t * 14 + 1) * 0.25; T[4] = -0.15; T[5] = -0.1; T[10] = 1; T[8] = 0.4; break;
       default: T[5] = Math.sin(t * 0.6) * 0.12; T[6] = Math.sin(t * 0.37) * 0.45 + Math.sin(t * 2.9) * 0.05; T[4] = Math.sin(t * 0.23) * 0.1; break;
@@ -471,8 +478,14 @@ export class Teddy {
     // ease toward it (the gait's quick, the rest smooth)
     const P = this.P, kk = snap ? 1 : 1 - Math.exp(-dt * (idle === 'move' ? 10 : 5));
     for (let i = 0; i < PN.length; i++) P[i] += (T[i] - P[i]) * (i === 9 || i === 3 ? 1 : kk);
+    // where he stands: halfway between what's under his front paws and what's under his back ones, tipped to match (over a kerb or up a step his
+    // front end goes first, and each paw's on its own bit of floor: above). A bigger drop than he could stand across isn't a step
+    const f0 = floorAt(this.x, this.z), hx = Math.sin(this.yaw) * 0.16, hz = Math.cos(this.yaw) * 0.16, near = (f) => Math.abs(f - f0) < 0.2 ? f : f0, ff = near(floorAt(this.x + hx, this.z + hz)), fb = near(floorAt(this.x - hx, this.z - hz)); let fy = (ff + fb) / 2 - Math.abs(ff - fb) * 0.2;      // (a little lower across a step, so the back ones reach)
+    const lean = lie || hindSit || frontUp ? 0 : -Math.atan2(ff - fb, 0.34); if (lie || hindSit || frontUp) fy = Math.max(f0, ff, fb); this.slope = snap ? lean : (this.slope || 0) + (lean - (this.slope || 0)) * (1 - Math.exp(-dt * 12));
+    const was = this.root.position; if (!snap && was.y > fy && Math.hypot(was.x - this.x, was.z - this.z) < 0.5) fy = clamp(fy, was.y - dt * 1.6, was.y + dt * 2.2);
+    const standY = fy;
     // ---- the legs ----
-    const B = this.bones, by = P[0], bz = P[1], pitch = P[2], cp = Math.cos(pitch), spn = Math.sin(pitch);
+    const B = this.bones, by = P[0], bz = P[1], pitch = P[2] + (this.slope || 0), cp = Math.cos(pitch), spn = Math.sin(pitch);
     const LT = this.LT;
     for (let i = 0; i < 4; i++) {
       const L = LEGS[i], hj = J[L.u], hy0 = hj[1], hz0 = hj[2], ly = hy0 - J.body[1], lz = hz0 - J.body[2];
@@ -484,7 +497,7 @@ export class Teddy {
       else {
         // where the paw goes (in the dog's own frame): stood, under the hip; walking, along its stride
         let fz = hz0, fy = 0.025, lift = 0;
-        if (!L.front && (hindSit || frontUp)) fz = hz0 + (hindSit ? 0.085 : 0.03);
+        if (!L.front && (hindSit || frontUp)) { fz = hz0 + (hindSit ? 0.085 : 0.03); if (frontUp) fy += 0.012; }      // (up on his toes: the pads on the floor, not in it)
         else if (L.front && hindSit) fz = hipZ + 0.008 + (idle === 'beg' && i === 0 && Math.sin(t * 1.6) > 0.55 ? 0.05 : 0), lift = idle === 'beg' && i === 0 && Math.sin(t * 1.6) > 0.55 ? 0.07 : 0;
         if (mw > 0.001 && !hindSit && !frontUp) {
           const off = L.w + (L.t - L.w) * trot, p = (this.ph + off) % 1;
@@ -493,6 +506,8 @@ export class Teddy {
           fz += rel * stride * duty * mw; lift += up * mw;
         }
         fy += lift;
+        // (on a step, or half on a rug: each paw on what's under it, not all four on one flat floor)
+        { const s = Math.sin(this.yaw), c = Math.cos(this.yaw), lx = J[L.l][0], F = this.pawY || (this.pawY = [0, 0, 0, 0]), to = clamp(floorAt(this.x + lx * c + fz * s, this.z - lx * s + fz * c) - standY, -0.17, 0.17); F[i] = snap ? to : F[i] + (to - F[i]) * (1 - Math.exp(-dt * 45)); fy += F[i]; }
         // into the body's frame (unpitch), from the hip
         const dy = fy - hipY, dz = fz - hipZ, ly2 = dy * cp + dz * spn, lz2 = -dy * spn + dz * cp;
         let d = Math.hypot(ly2, lz2); d = clamp(d, 0.06, L1 + L2 - 0.002);
@@ -506,8 +521,8 @@ export class Teddy {
     for (let i = 0; i < LEGN; i++) LA[i] += (LT[i] - LA[i]) * kl;
     // ---- onto the bones ----
     B.body.position.set(0, P[0], P[1]);
-    B.body.quaternion.setFromEuler(_e.set(P[2], 0, P[3], 'YXZ'));
-    B.neck.quaternion.setFromEuler(_e.set(P[4] * 0.5, P[6] * 0.35, 0, 'YXZ'));
+    B.body.quaternion.setFromEuler(_e.set(pitch, 0, P[3], 'YXZ'));
+    B.neck.quaternion.setFromEuler(_e.set(P[4] * 0.5 - (this.slope || 0) * 0.8, P[6] * 0.35, 0, 'YXZ'));
     B.head.quaternion.setFromEuler(_e.set(P[4] * 0.5 + P[5], P[6] * 0.65, P[7], 'YXZ'));
     B.tail.quaternion.setFromEuler(_e.set(P[8], 0, P[9], 'XYZ'));
     const flop = clamp(-P[4] - P[5] - P[2], -0.9, 0.9) * 0.45, sw = idle === 'move' ? Math.sin(TAU * 2 * this.ph) * 0.12 * mw : 0;
@@ -515,8 +530,7 @@ export class Teddy {
     B.earR.quaternion.setFromEuler(_e.set(flop - sw, 0, -0.08 - Math.abs(P[3]) * 0.6));
     const tg = Math.max(0.001, P[10]); B.tongue.scale.set(tg, tg, tg); B.tongue.position.z = J.tongue[2] - J.head[2] + (idle === 'move' ? 0.005 * Math.sin(t * 12) : 0);
     for (let i = 0; i < 4; i++) { const L = LEGS[i]; B[L.u].quaternion.setFromAxisAngle(_X, LA[i * 2]); B[L.l].quaternion.setFromAxisAngle(_X, LA[i * 2 + 1]); }
-    // where he stands
-    this.root.position.set(this.x, floorAt(this.x, this.z), this.z); this.root.rotation.y = this.yaw;
+    this.root.position.set(this.x, standY, this.z); this.root.rotation.y = this.yaw;
   }
 
   // ---------------- you and him ----------------
@@ -533,8 +547,8 @@ export class Teddy {
     if (this.petCool > 0) return false;
     this.petCool = 1.4; this.petT = 1.5; this.happyT = 3; this.stillT = 0;
     this.headPos(_w); _w.y += 0.12; this.heart(_w);
-    this.g.sfx('aww', _w, 0.35); setTimeout(() => this.g.sfx('bark', this.pos, 0.18), 350);
-    if (!this.petLine || this.t - this.petLine > 14) { this.petLine = this.t; setTimeout(() => this.lisaSay('teddyPet', 3), 700); }
+    this.g.sfx('aww', _w, 0.35); later(() => this.g.sfx('bark', this.pos, 0.18), 350);
+    if (!this.petLine || this.t - this.petLine > 14) { this.petLine = this.t; later(() => this.lisaSay('teddyPet', 3), 700); }
     return true;
   }
   heart(at) { const h = this.hearts.find(s => s.userData.t > 1.3) || this.hearts[0]; h.position.copy(at); h.userData.t = 0; h.userData.x = at.x; h.userData.y = at.y; h.userData.z = at.z; h.visible = true; }

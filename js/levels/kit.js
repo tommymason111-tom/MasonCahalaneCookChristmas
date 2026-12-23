@@ -9,6 +9,8 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { canvasTex, signTex, signFits, fitText, FONT } from '../textures.js';
 import { NavGrid } from '../nav.js';
 import { GlowBatch } from './glow.js';
+import { onLeave, step } from '../pace.js';
+import { mat as surfMat, PAINTED, paintMark } from '../surfaces.js';
 
 // THE WIND (wind.js): out of a patch's parts, the bits of plant (made inside geo.js windy(...)) are merged on their own,
 // each vertex weighted by its height in its own plant, with the wind's material and its shadow; outdoor plants, indoor
@@ -17,6 +19,7 @@ const WIND_MATS = {};
 // (on the Quest (MEDIUM / LOW) the plants of the whole level are drawn in one go per kind (windyFlush), so the wind adds no
 // draws there; on HIGH / ULTRA each patch keeps its own, so the leafier plants out of view aren't drawn)
 const WIND_POOL = new Map(), PER_PATCH = ['ultra', 'high'].includes(quality.buildTier);
+onLeave(() => WIND_POOL.clear());
 export function windyFlush(scene) { for (const [kind, ps] of WIND_POOL) addWindy(scene, kind, ps, 'all'); WIND_POOL.clear(); }
 function addWindy(scene, kind, ps, key) { const opts = { indoor: kind === 'indoor', tree: kind === 'tree' };
   const mat = WIND_MATS[kind] || (WIND_MATS[kind] = makeWindy(vcLambert.clone(), 'attr', opts)), dm = WIND_MATS[kind + 'D'] || (WIND_MATS[kind + 'D'] = windDepth('attr', opts));
@@ -40,9 +43,11 @@ export class Kit {
     this.seats = [];                 // every seat someone can sit on: { x, z, yaw (the way a sitter faces), h (seat top above the floor) }
     this.geoCache = new Map();
   }
-  // a coloured box; collide = food can sit on it, block = people/Ronnie can't walk through
-  box(w, h, d, x, y, z, color, { collide = false, block = false, rot = null } = {}) {
+  // a coloured box; collide = food can sit on it, block = people/Ronnie can't walk through. paint: a painted wall (surfaces.js gives it a roller's
+  // stipple); a level can name its walls' colours instead (this.paints)
+  box(w, h, d, x, y, z, color, { collide = false, block = false, rot = null, paint = false } = {}) {
     const g = part(box(w, h, d), color, [x, y, z], rot || [0, 0, 0]);
+    if (paint || (this.paints && this.paints.has(color) && h > 0.2 && Math.max(w, d) > 0.2 && Math.min(w, d) < 0.3)) g.userData.paint = true;
     this.parts.push(g);
     if (!rot || (!rot[0] && !rot[1] && !rot[2])) (this.boxRec = this.boxRec || []).push({ g, color, off: [0, 0, 0], min: [x - w / 2, y - h / 2, z - d / 2], max: [x + w / 2, y + h / 2, z + d / 2] });
     if (collide) this.colliders.push({ min: new THREE.Vector3(x - w / 2, y - h / 2, z - d / 2), max: new THREE.Vector3(x + w / 2, y + h / 2, z + d / 2) });
@@ -84,7 +89,7 @@ export class Kit {
   }
   // Textured boxes (walls, cladding, panelling, bulkheads...) that share a material are merged into one mesh per
   // 8m patch: the same look, far fewer draw calls, and patches out of view are still skipped.
-  mergeTexBoxes() {
+  async mergeTexBoxes() {
     const groups = new Map();
     for (const m of this.texMeshes || []) {
       if (m.parent !== this.scene || Array.isArray(m.material)) continue;
@@ -92,7 +97,7 @@ export class Kit {
       (groups.get(key) || groups.set(key, []).get(key)).push(m);
     }
     for (const list of groups.values()) {
-      if (list.length < 2) continue;
+      if (list.length < 2) continue; await step();
       const geos = list.map(m => m.geometry.clone().applyMatrix4(m.matrixWorld));
       const g = mergeGeometries(geos, false); if (!g) continue;
       geos.forEach(x => x.dispose());
@@ -103,11 +108,11 @@ export class Kit {
   }
   // Two boxes with a face in exactly the same place flicker ("z-fighting": the GPU can't tell which is in front).
   // Find every such pair (same plane, facing the same way, overlapping) and pull the later box's face in by 1.5mm.
-  separateCoplanar() {
+  async separateCoplanar() {
     const L = this.boxRec || [], E = 1e-4, EPS = 0.0015, key = (v) => Math.round(v / E);
     let n = 0;
     for (let a = 0; a < 3; a++) for (const side of ['min', 'max']) {
-      const buckets = new Map();
+      await step(); const buckets = new Map();
       L.forEach((b, i) => { const k = key(b[side][a]); (buckets.get(k) || buckets.set(k, []).get(k)).push(i); });
       for (const ids of buckets.values()) {
         if (ids.length < 2) continue;
@@ -137,7 +142,7 @@ export class Kit {
   texBox(w, h, d, x, y, z, tex, { tile = 1, collide = false, block = false, color = 0xffffff } = {}) {
     const key = tex.uuid;
     this.texMats = this.texMats || new Map();
-    if (!this.texMats.has(key)) { tex.wrapS = tex.wrapT = THREE.RepeatWrapping; this.texMats.set(key, new THREE.MeshLambertMaterial({ map: tex, color })); }
+    if (!this.texMats.has(key)) { tex.wrapS = tex.wrapT = THREE.RepeatWrapping; this.texMats.set(key, surfMat(tex, { color })); }
     const g = new THREE.BoxGeometry(w, h, d);
     // scale UVs per face so the pattern keeps its real-world size
     const uv = g.attributes.uv, dims = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]];
@@ -156,9 +161,10 @@ export class Kit {
   }
   floor(x0, z0, x1, z1, tex, y = 0.002, repeat = 1) {
     const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0);
-    const t = tex.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set((x1 - x0) / repeat, (z1 - z0) / repeat);
+    let t = tex; if (tex.isSurf) { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * (x1 - x0) / repeat, uv.getY(i) * (z1 - z0) / repeat); }
+    else { t = tex.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set((x1 - x0) / repeat, (z1 - z0) / repeat); }
     this.floorN = (this.floorN || 0) + 1;
-    const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: t, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }));   // (overlapping floors sit at different heights; a big offset here drew floors over the bottoms of walls)
+    const m = new THREE.Mesh(g, surfMat(t, { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }));   // (overlapping floors sit at different heights; a big offset here drew floors over the bottoms of walls)
     m.rotation.x = -Math.PI / 2; m.position.set((x0 + x1) / 2, y, (z0 + z1) / 2);
     this.scene.add(m);
     return m;
@@ -272,11 +278,11 @@ export class Kit {
   flushInstances() {
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), sc = new THREE.Vector3();
     const geo = new THREE.SphereGeometry(1, 12, 8);
-    for (const [color, list] of this.lamps || []) {
-      const im = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ color }), list.length);
-      list.forEach(([x, y, z, s], i) => im.setMatrixAt(i, m4.compose(v.set(x, y, z), q.identity(), sc.setScalar(s))));
-      im.instanceMatrix.needsUpdate = true; this.scene.add(im);
-    }
+    // (every lamp in the house in ONE draw, each its own colour: it was a draw for every colour there is, twice over in a headset)
+    const all = []; for (const [color, list] of this.lamps || []) for (const l of list) all.push([l, color]);
+    if (all.length) { const im = new THREE.InstancedMesh(geo, new THREE.MeshBasicMaterial({ color: 0xffffff }), all.length), c = new THREE.Color();
+      all.forEach(([[x, y, z, s], color], i) => { im.setMatrixAt(i, m4.compose(v.set(x, y, z), q.identity(), sc.setScalar(s))); im.setColorAt(i, c.set(color)); });
+      im.instanceMatrix.needsUpdate = im.instanceColor.needsUpdate = true; im.userData.lampBalls = true; this.scene.add(im); }      // (lampBalls: a lamp, not a fairy light: the tree's lights and the lamp switches tell them apart by it)
     for (const { geo: g, mat, list } of (this.inst || new Map()).values()) {
       const im = new THREE.InstancedMesh(g, mat, list.length);
       list.forEach((m, i) => im.setMatrixAt(i, m));
@@ -291,20 +297,20 @@ export class Kit {
     this.box(t, h, b.z1 - b.z0, b.x0 + t / 2, h / 2, (b.z0 + b.z1) / 2, color);
     this.box(t, h, b.z1 - b.z0, b.x1 - t / 2, h / 2, (b.z0 + b.z1) / 2, color);
   }
-  finish({ sky = 0xffe6c4, ground = 0x5a3a22, hemiI = 1.6, sun = 0xffe0b0, sunI = 1.6, sunPos = [5, 9, 4], start, board, startFood, spotCount = 30, name, ambient = 0.55 } = {}) {
+  async finish({ sky = 0xffe6c4, ground = 0x5a3a22, hemiI = 1.6, sun = 0xffe0b0, sunI = 1.6, sunPos = [5, 9, 4], start, board, startFood, spotCount = 30, name, ambient = 0.55 } = {}) {
     this.flushInstances();
-    this.mergeTexBoxes();
-    this.zfixed = this.separateCoplanar();
+    await this.mergeTexBoxes();
+    await step(); this.zfixed = await this.separateCoplanar(); await step();
     for (const r of this.boxRec || []) r.g = null;      // (only needed to fix the flicker above; kept the shapes alive)
     if (this.pools) this.pools.build(this.scene);
     if (this.halos) this.halos.build(this.scene);
     // merge the furniture in 12m patches (not one mesh for the whole level), so patches out of view aren't drawn
     const cells = new Map(), c = new THREE.Vector3();
-    for (const p of this.parts) { p.computeBoundingBox(); p.boundingBox.getCenter(c); const w = this.splitX != null && c.x < this.splitX, cs = w ? 6 : 12, key = (w ? 'W' : '') + Math.floor(c.x / cs) + ',' + Math.floor(c.z / cs); (cells.get(key) || cells.set(key, []).get(key)).push(p); }
+    let pn = 0; for (const p of this.parts) { if (++pn % 1500 === 0) await step(); p.computeBoundingBox(); p.boundingBox.getCenter(c); const w = this.splitX != null && c.x < this.splitX, cs = w ? 6 : 12, key = (w ? 'W' : '') + Math.floor(c.x / cs) + ',' + Math.floor(c.z / cs); (cells.get(key) || cells.set(key, []).get(key)).push(p); }
     // (bits of plant: merged on their own, with the wind's material and shadow: windyMerge below)
-    for (const [key, list] of cells) cells.set(key, windyMerge(this.scene, list, key));
-    for (const list of cells.values()) if (list.length) this.scene.add(new THREE.Mesh(merge(list), vcLambert));
-    windyFlush(this.scene);
+    for (const [key, list] of cells) { cells.set(key, windyMerge(this.scene, list, key)); await step(); }
+    for (const list of cells.values()) if (list.length) { const walls = list.filter(g => g.userData.paint); walls.forEach(paintMark); this.scene.add(new THREE.Mesh(merge(list), walls.length ? PAINTED() : vcLambert)); await step(); }      // (a patch with painted walls in it is still one draw)
+    await step(); windyFlush(this.scene); await step();
     this.parts = []; cells.clear();      // (merged: the separate pieces would otherwise sit in memory for the whole game)
     const hemi = new THREE.HemisphereLight(sky, ground, hemiI);
     this.scene.add(hemi);
@@ -312,7 +318,7 @@ export class Kit {
     const dl = new THREE.DirectionalLight(sun, sunI); dl.position.set(...sunPos); this.scene.add(dl);
     const lights = this.lights || [];
     const room = {
-      name, big: true,
+      name, big: true, stood: this.stood || (this.stood = []), notices: this.notices || (this.notices = []), cars: this.cars || (this.cars = []), roads: this.roads || null, ends: this.ends || null,      // (the remade things that are part of the room: stand.js)
       colliders: this.colliders, blockers: this.blockers, spawns: this.spawns, bounds: this.bounds, seats: this.seats,
       hemi, sun: dl, start, board, startFood,
       update(dt) {          // flickering lights (fires, candles)

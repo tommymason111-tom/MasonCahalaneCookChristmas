@@ -92,7 +92,9 @@ export function sinkTap(D) {
 
 // FENCE AND HEDGE TOPS (and garden walls): long, narrow raised runs outdoors, for birds and the cat to sit and walk on.
 // Each run: { ax, az, bx, bz, y, w } (its two ends, its top's height and how wide it is)
-export function ledges(D, { minLen = 2.5, maxW = 0.75, lo = 0.7, hi = 2.1 } = {}) {
+// (both of these look over the whole plot: what they find is kept with the surface map: details.js)
+export const ledges = (D, o = {}) => D.kept('ledges ' + JSON.stringify(o), () => findLedges(D, o)).map(r => ({ ...r }));
+function findLedges(D, { minLen = 2.5, maxW = 0.75, lo = 0.7, hi = 2.1 } = {}) {
   const { map: M, room } = D, cs = M.cell, runs = [];
   const raised = (i) => { const h = M.top[i] - M.floor[i]; return h > lo && h < hi; };
   const outside = (x, z) => !(room.indoors && room.indoors(x, z));
@@ -157,21 +159,33 @@ export function windowPanes(D) {
 
 // THE SKYLINE: the highest thing in each 25 cm square over the whole street (roofs, chimneys), and the chimney stacks on it
 export function skyline(D, R, cell = 0.25) {
+  const { H, nx, nz, stacks } = D.kept('skyline ' + [R.x0, R.x1, R.z0, R.z1, cell].map(x => +x.toFixed(3)).join(), () => findSkyline(D, R, cell));
+  const at = (x, z) => { const ii = Math.floor((x - R.x0) / cell), jj = Math.floor((z - R.z0) / cell); return ii < 0 || jj < 0 || ii >= nx || jj >= nz ? -1 : H[jj * nx + ii]; };
+  return { at, stacks: stacks.map(s => ({ ...s })), cell };
+}
+function findSkyline(D, R, cell) {
   const { scene, room } = D; const nx = Math.ceil((R.x1 - R.x0) / cell), nz = Math.ceil((R.z1 - R.z0) / cell), H = new Float32Array(nx * nz).fill(-1);
   const A = new THREE.Vector3();
   scene.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || o.userData.details) return; const m = o.material; if (!m || Array.isArray(m) || m.isShaderMaterial || m.transparent) return;
     const g = o.geometry, pos = g.attributes.position; if (!pos) return; if (!g.boundingSphere) g.computeBoundingSphere(); if (g.boundingSphere.radius > 120) return; o.updateWorldMatrix(true, false);
     for (let i = 0; i < pos.count; i++) { A.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld); const ii = Math.floor((A.x - R.x0) / cell), jj = Math.floor((A.z - R.z0) / cell); if (ii < 0 || jj < 0 || ii >= nx || jj >= nz) continue; const k = jj * nx + ii; if (A.y > H[k]) H[k] = A.y; } });
-  const at = (x, z) => { const ii = Math.floor((x - R.x0) / cell), jj = Math.floor((z - R.z0) / cell); return ii < 0 || jj < 0 || ii >= nx || jj >= nz ? -1 : H[jj * nx + ii]; };
   // chimney stacks: a high point standing clear above everything round it (by the roof's own pitch and then some)
   const stacks = [];
   for (let j = 3; j < nz - 3; j++) for (let i = 3; i < nx - 3; i++) { const h = H[j * nx + i]; if (h < 4.2) continue;
     let ring = -1; for (let dj = -3; dj <= 3; dj++) for (let di = -3; di <= 3; di++) { if (Math.max(Math.abs(di), Math.abs(dj)) < 3) continue; ring = Math.max(ring, H[(j + dj) * nx + i + di]); }
     let core = 0; for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) if (H[(j + dj) * nx + i + di] > h - 0.25) core++;
     if (h > ring + 0.45 && h < ring + 2.2 && ring > 2.4 && core >= 1 && core <= 6) { /* (on a roof: a lamp post has the ground all round it) */ const x = R.x0 + (i + 0.5) * cell, z = R.z0 + (j + 0.5) * cell; if (!stacks.some(s => Math.hypot(s.x - x, s.z - z) < 1.2)) stacks.push({ x, z, y: h }); } }
-  return { at, stacks, cell };
+  return { H, nx, nz, stacks };
 }
 
 // the walls round a point in a room at height y: [{ x, z, nx, nz, d }] in the four directions
 export function wallsAround(D, x, y, z, maxD = 5) { const out = []; for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const h = D.map.wallRay(x, y, z, dx, dz, maxD); if (h) out.push(h); } return out; }
+// is a stretch of wall (a hit, half its width, from y0 to y1) clear of the notices hung on the walls (flat on it, so the map doesn't know them), and is it a wall: not a door or a
+// cupboard's front, that'd swing away and leave what's hung on it in mid-air?
+export function clearOfSigns(D, h, half, y0, y1) {
+  const S = D.room.scale || 1, near = (x, z, along) => Math.abs((x - h.x) * h.nx + (z - h.z) * h.nz) < 0.12 && Math.abs((x - h.x) * -h.nz + (z - h.z) * h.nx) < half + along;
+  for (const n of D.room.notices || []) if (n.y + n.h / 2 > y0 && n.y - n.h / 2 < y1 && near(n.x * S, n.z * S, n.w / 2)) return false;
+  if (!D.swing) D.swing = (D.room.doors || []).filter(d => d.group).map(d => { d.group.updateWorldMatrix(true, true); return new THREE.Box3().setFromObject(d.group).expandByScalar(0.03); });
+  const p = new THREE.Vector3(h.x, (y0 + y1) / 2, h.z); return !D.swing.some(b => b.containsPoint(p));
+}
 export { zoneC };

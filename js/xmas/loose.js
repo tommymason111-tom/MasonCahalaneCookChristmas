@@ -5,24 +5,25 @@
 // of its own (gravity, the floor, the tops of furniture, bouncing off walls) until it settles again.
 // A picture can be looked at close up: LOOK brings it up in front of you, drag to turn it, LOOK again to lower it.
 import * as THREE from 'three';
-import { sweep } from '../sweep.js';
+import { sweep, sweepFloor, ontoTop, over } from '../sweep.js';
 import { gripFor, shapeOf, frameQ, solidBox } from './grips.js';
 import { hitWord, showHit } from './hitwords.js';
 const AXV = [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0), new THREE.Vector3(0, 0, 1)], ZP = new THREE.Vector3(0, 0, 1), YP = new THREE.Vector3(0, 1, 0);
-const _sw = {};
+const _sw = {}, _sf = {};
 
-const _fc = new THREE.Vector3(), _fc0 = new THREE.Vector3(), _fq = new THREE.Quaternion(), _gp = new THREE.Vector3(), _gq = new THREE.Quaternion(), _uq = new THREE.Quaternion(), _lq = new THREE.Quaternion(), _hv = new THREE.Vector3(), _hp = new THREE.Vector3();      // (scratch: nothing's allocated frame to frame)
+const _fs = new THREE.Vector3(), _fc = new THREE.Vector3(), _fc0 = new THREE.Vector3(), _fq = new THREE.Quaternion(), _gp = new THREE.Vector3(), _gq = new THREE.Quaternion(), _uq = new THREE.Quaternion(), _lq = new THREE.Quaternion(), _hv = new THREE.Vector3(), _hp = new THREE.Vector3();      // (scratch: nothing's allocated frame to frame)
 const _v2 = new THREE.Vector3(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _a = new THREE.Vector3(), _c = new THREE.Vector3(), _tip = new THREE.Vector3(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _b = new THREE.Box3(), _e = new THREE.Euler();
 const ray = new THREE.Raycaster();
 
 export class Loose {
   constructor(game) {
-    this.g = game; this.list = []; this.held = null; this.looking = false; this.lookYaw = 0; this.lookPitch = 0; this.flying = new Set(); this.n = -1;
+    this.g = game; this.list = []; this.held = null; this.looking = false; this.lookYaw = 0; this.lookPitch = 0; this.flying = new Set(); this.n = -1; const rm = game.room; this.floor = (x, z) => (rm.floorUnder ? rm.floorUnder(x, z) : rm.floorAt ? rm.floorAt(x, z) || 0 : 0);
     this.refresh();
     const vg = this.vignette = document.createElement('div'); vg.id = 'look-vignette';
     vg.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:5;opacity:0;transition:opacity .25s;background:radial-gradient(ellipse at 50% 48%, rgba(0,0,0,0) 38%, rgba(6,8,20,0.55) 75%, rgba(4,6,16,0.85) 100%)';
     document.body.appendChild(vg);
   }
+  dispose() { this.vignette.remove(); }
   // (re)read room.loose: a level can add to it later
   refresh() {
     const src = this.g.room.loose; if (!Array.isArray(src) || src.length === this.n) return; this.n = src.length;
@@ -142,19 +143,15 @@ export class Loose {
   setLook(on) { this.looking = !!on && this.isPicture(this.held); this.vignette.style.opacity = this.looking ? '1' : '0'; if (!this.looking) this.lookYaw = this.lookPitch = 0; return this.looking; }
   toggleLook() { return this.setLook(!this.looking); }
   turn(dx, dy) { this.lookYaw += dx * 2.2; this.lookPitch = THREE.MathUtils.clamp(this.lookPitch + dy * 2.2, -1.2, 1.2); }
-  // VR: the grip picks up a prop in reach of that hand; letting go throws it with the hand's swing
-  grabVR(h) {
-    let best = null, bd = 0.14;
-    for (const e of this.list) { if (e.heldBy || e === this.held) continue; this.centreOf(e, _v); const d = _v.distanceTo(h.pos) - e.size * 0.45; if (d < bd) { bd = d; best = e; } }
-    if (!best) return false;
-    if ((this.g.player.canReachVR && !this.g.player.canReachVR(h, this.centreOf(best, new THREE.Vector3()))) || (this.g.player.canGrabNow && !this.g.player.canGrabNow(this.g.player.head, h.pos))) return false;      // (not through a wall or a shut door)
+  // VR: into that hand (which one: reach.js); letting go throws it with the hand's swing
+  takeVR(h, best) {
     this.take(best); best.heldBy = h; h.extra = best; h.extraCurl = best.grip.two ? 0.6 : best.grip.curl; h.extraPose = best.grip.pose || null; best.snap = { t: 0, p: best.mesh.position.clone(), q: best.mesh.quaternion.clone() };
     best.vrOffQ = _q.copy(h.quat).invert().multiply(best.mesh.getWorldQuaternion(_q2)).clone();
-    best.vrOffP = this.centreOf(best, new THREE.Vector3()).sub(h.pos).applyQuaternion(_q.copy(h.quat).invert()).multiplyScalar(0.3);
+    best.vrOffP = this.centreOf(best, new THREE.Vector3()).sub(h.pos).applyQuaternion(_q.copy(h.quat).invert()).multiplyScalar(0.3); if (best.vrOffP.length() > 0.35) best.vrOffP.setLength(0.35);      // (from across the room: it comes to your hand)
     best.mesh.getWorldPosition(_w); best.originOff = _w.sub(this.centreOf(best, _v)).applyQuaternion(_q.copy(best.mesh.quaternion).invert()).clone();
     h.pulse && h.pulse(0.4, 30); return true;
   }
-  releaseVR(h) { const e = h.extra; if (!e) return; h.extra = null; h.extraCurl = null; h.extraPose = null; e.heldBy = null; this.held = e; this.drop(h.vel.clone().multiplyScalar(1.3)); }
+  releaseVR(h) { const e = h.extra; if (!e) return; h.extra = null; h.extraCurl = null; h.extraPose = null; e.heldBy = null; this.held = e; this.drop(this.g.player.throwVel(h, e.mass || 0.3, new THREE.Vector3())); }
   // a keepsake put back exactly where it stood (no flight, no bounce)
   putBack() {
     const e = this.held; if (!e) return; this.held = null; this.setLook(false); const p = this.g.player; p.extraCurl = null; p.extraPose = null; p.holdSize = 0; p.handAway = false; p.twoHands = null;
@@ -204,11 +201,25 @@ export class Loose {
     if (k >= 1) { e.snap = null; return; }
     e.mesh.position.lerpVectors(sn.p, e.mesh.position, s); e.mesh.quaternion.slerpQuaternions(sn.q, _gq.copy(e.mesh.quaternion), s); e.mesh.updateMatrixWorld(true);
   }
-  // the ground under a falling prop: the floor, or the top of whatever furniture it's over
+  // the ground under a falling prop: the floor you see (floortop.js), or the top of whatever furniture it's over
   groundAt(x, z, y) {
-    const r = this.g.room; let gy = r.floorAt ? r.floorAt(x, z) || 0 : 0;
-    for (const b of r.blockers || []) if (x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1 && b.y1 != null && b.y1 < y + 0.05 && b.y1 > gy && b.y1 < 2.2) gy = b.y1;
-    return gy;
+    const r = this.g.room, f = this.floor(x, z); let gy = f, on = false;
+    for (const b of r.blockers || []) if (x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1 && b.y1 != null && b.y1 > f + 0.03) { on = true; if (b.y1 < y + 0.05 && b.y1 > gy && b.y1 < 2.2) gy = b.y1; }
+    if (!on) for (const c of r.colliders || []) if (x > c.min.x && x < c.max.x && z > c.min.z && z < c.max.z && c.max.y > f + 0.03) { on = true; break; }
+    // (on the furniture: what's drawn there, not the rough box round it, which stood well clear of some of it, so things lay on thin air)
+    const s = on && r.drawnOn ? r.drawnOn(x, z, y + 0.05, Math.max(0.1, y + 0.05 - f)) : null; this.guess = on && s == null; return s == null ? gy : Math.max(f, s);
+  }
+  // the floor under it all: under its middle, or its sides where a rug or a mat there is a little higher
+  floorBy(e, x, z) { const F = this.floor, f = F(x, z), w = Math.min(0.3, 0.45 * e.size); let m = f; for (let k = 0; k < 4; k++) { const v = F(x + (k === 0 ? w : k === 1 ? -w : 0), z + (k === 2 ? w : k === 3 ? -w : 0)); if (v > m && v < f + 0.035) m = v; } return m; }
+  // how far its lowest corner is under its middle, turned like that (its own box: grips.js shapeOf)
+  below(e, q) { const s = e.shape && e.shape.size; if (!s) return e.halfY; return 0.5 * (Math.abs(2 * (q.x * q.y + q.z * q.w)) * s.x + Math.abs(1 - 2 * (q.x * q.x + q.z * q.z)) * s.y + Math.abs(2 * (q.y * q.z - q.x * q.w)) * s.z); }
+  // once the floor you see is known (solid.js has been through the house): anything stood on the bare boards, so sunk up to a couple
+  // of centimetres into the carpet or the rug that's drawn over them, comes up on top of it. Where nobody's touched it yet, its copy in the batch too
+  keepUp() {
+    const r = this.g.room; if (this.seen === r.floorSeen || !r.floorSeen) return; this.seen = r.floorSeen; for (const e of this.list) if (e.guess) { e.guess = false; if (e !== this.held && !e.heldBy && !e.vel) { e.vel = new THREE.Vector3(); this.flying.add(e); } }
+    for (const e of this.list) { if (e === this.held || e.heldBy || this.flying.has(e) || !e.halfY) continue; this.centreOf(e, _v); const lo = _v.y - e.halfY, up = this.floorBy(e, _v.x, _v.z) - lo; if (up < 0.002 || up > 0.032) continue;
+      const P = e.mesh.parent; if (P && P !== this.g.scene) { P.updateWorldMatrix(true, false); _w.set(0, up, 0).applyQuaternion(P.getWorldQuaternion(_q).invert()).divide(P.getWorldScale(_a)); e.mesh.position.add(_w); if (e.homePose) e.homePose.pos.add(_w); } else { e.mesh.position.y += up; if (e.homePose) e.homePose.pos.y += up; }
+      e.mesh.updateMatrixWorld(true); e.home && (e.home.y += up); for (const p of e.parts || []) p.bm.setMatrixAt(p.id, p.o.matrixWorld); }
   }
   update(dt) {
     if (this.n !== (this.g.room.loose ? this.g.room.loose.length : 0)) this.refresh();
@@ -247,9 +258,11 @@ export class Loose {
       const c = this.centreOf(f, _fc);
       f.vel.y -= 9.8 * dt; if (f.vel.lengthSq() > 16 * 16) f.vel.setLength(16);
       // the whole move is tested against the walls and furniture (sweep.js): a hit bounces off, damped; never through
-      const c0 = _fc0.copy(c); c.addScaledVector(f.vel, dt);
-      for (let k = 0; k < 3 && sweep(g.room, c0, c, Math.min(0.12, f.size * 0.35), _sw, true); k++) { const vn = f.vel.dot(_sw.n); if (vn < 0) f.vel.addScaledVector(_sw.n, -vn * (f.kind === 'soft' ? 1.1 : 1.35)).multiplyScalar(0.55);
+      const c0 = _fc0.copy(c); _fs.copy(c); c.addScaledVector(f.vel, dt); if (f.top && !over(f.top, c, 0.1)) f.top = null;
+      for (let k = 0; k < 3 && sweep(g.room, c0, c, Math.min(0.12, f.size * 0.35), _sw, true, null, f.top && f.top.b); k++) { if (_sw.n.y > 0.7 && _sw.b.wall) { f.top = ontoTop(g.room, _sw, f.vel, f.halfY || 0.1); continue; } const vn = f.vel.dot(_sw.n); if (vn < 0) f.vel.addScaledVector(_sw.n, -vn * (f.kind === 'soft' ? 1.1 : 1.35)).multiplyScalar(0.55);
         const rest = 1 - _sw.t; c0.copy(_sw.p); c.copy(_sw.p).addScaledVector(f.vel, dt * rest); if (!f.thud) { g.sfx('thud', c0, 0.35); f.thud = true; } }
+      // (the garden's edge: nothing goes off the end of the world)
+      const B = g.room.outer || g.room.bounds, m = 0.15; if (g.room.park) g.room.park.bounce(c, f.vel, m); if (B) { if (c.x < B.x0 + m) { c.x = B.x0 + m; f.vel.x = Math.abs(f.vel.x) * 0.35; } if (c.x > B.x1 - m) { c.x = B.x1 - m; f.vel.x = -Math.abs(f.vel.x) * 0.35; } if (c.z < B.z0 + m) { c.z = B.z0 + m; f.vel.z = Math.abs(f.vel.z) * 0.35; } if (c.z > B.z1 - m) { c.z = B.z1 - m; f.vel.z = -Math.abs(f.vel.z) * 0.35; } }
       // it hits someone: a flinch and a word for something light, knocked flat by something heavy or fast (character.js hitBy)
       const spd = f.vel.length();
       if (spd > 2.2) for (const who of g.cast) { if (f.hit && f.hit.has(who)) continue; const part = who.partAt(c, Math.min(0.3, f.size * 0.5) + 0.04); if (!part) continue;
@@ -258,14 +271,19 @@ export class Loose {
         const res = who.hitBy(part, _hp.copy(c), _hv.copy(f.vel).multiplyScalar(k), false);
         const hw = hitWord(res === 'ko' ? 'heavy' : spd * m > 2 ? 'medium' : 'light', (f.kind || '') + ' ' + (f.name || '')); g.sfx(hw.sfx, c, hw.vol); showHit(g.words, hw, c.clone().add({ x: 0, y: 0.3, z: 0 }), who.id);
         f.vel.multiplyScalar(-0.25); break; }
-      const gy = this.groundAt(c.x, c.z, c.y - f.halfY), q = _fq.copy(f.mesh.quaternion);
+      const q = _fq.copy(f.mesh.quaternion);
       if (f.spin && f.spin.lengthSq() > 1e-4) { _q2.setFromEuler(_e.set(f.spin.x * dt, f.spin.y * dt, f.spin.z * dt)); q.premultiply(_q2); }
-      if (c.y - f.halfY <= gy) {
-        c.y = gy + f.halfY; const soft = f.kind === 'soft';
+      // (its lowest corner, the way it's turned, against the floor all the way it's come: the side of a step up stops it; let go of under
+      //  the floor, it comes up on top)
+      const hy = this.below(f, q), how = sweepFloor(this.floor, _fs, c, hy, _sf);
+      if (how) { c.copy(_sf.p); if (how === 2) { const vn = f.vel.dot(_sf.n); if (vn < 0) f.vel.addScaledVector(_sf.n, -vn * 1.35).multiplyScalar(0.55); } }
+      const gy = Math.max(this.groundAt(c.x, c.z, Math.max(c.y, _fs.y) - hy), how === 1 ? this.floorBy(f, c.x, c.z) : -1e9);
+      if (how === 1 || c.y - hy <= gy) {
+        c.y = gy + hy; const soft = f.kind === 'soft';
         if (Math.abs(f.vel.y) > 1.6 && !soft) { f.vel.y = -f.vel.y * 0.25; f.vel.x *= 0.5; f.vel.z *= 0.5; if (!f.thud) { g.sfx('thud', c, 0.4); f.thud = true; } }
         else { // settled: back the way up it was, turned to where it ended up
           _e.setFromQuaternion(q, 'YXZ'); const yaw = _e.y; _e.setFromQuaternion(f.restQ, 'YXZ');
-          q.setFromEuler(_e.set(_e.x, yaw, _e.z, 'YXZ')); f.vel = null; f.spin = null; f.thud = false; this.flying.delete(f);
+          q.setFromEuler(_e.set(_e.x, yaw, _e.z, 'YXZ')); f.vel = null; f.spin = null; f.thud = false; f.top = null; f.guess = this.guess; this.flying.delete(f);
           f.mesh.quaternion.copy(q); f.mesh.updateMatrixWorld(true); solidBox(f.mesh, _b); f.halfY = (_b.max.y - _b.min.y) / 2; c.y = gy + f.halfY; f.hit = null;
           this.place(f, c, q); this.onSettle && this.onSettle(f, yaw - (f.homeYaw || 0)); continue; }
       }

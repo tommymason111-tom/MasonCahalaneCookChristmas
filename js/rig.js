@@ -12,10 +12,11 @@
 // they are, so everything that drives the parts (the walk, the ragdoll, sitting, grips) drives them too. The skin's
 // weights are refined once when the person is skinned (refineSkin) and kept with the finished skin (ragdoll.js).
 import * as THREE from 'three';
+import { takeData, keepData } from './piccache.js';
 import { picOf } from './famtex.js';
 import { letGo } from './letgo.js';
 import { partsIn } from './legs.js';      // (legs and clothes marked in the model's own file: legs.js)
-import { buildCloth, clothStep } from './skirt.js';      // (a long dress rebuilt as cloth, with legs under it: skirt.js)
+import { buildCloth, clothStep, onFloor } from './skirt.js';      // (a long dress rebuilt as cloth, with legs under it: skirt.js)
 
 const SLICES = { waist: 5, neck: 3, shoulder: 3, wrist: 2, hip: 3, knee: 3, ankle: 2 };
 
@@ -316,15 +317,20 @@ export function eyeShapes(r, E, ov) {
     out[key] = { c: [e.x + cxm, e.y + cym], hw, tilt, hu, hl, z: zs.length ? zs[zs.length >> 1] : e.z, cols: cc.map(c => new THREE.Color().setRGB(c[0] * 0.97, c[1] * 0.96, c[2] * 0.96, THREE.SRGBColorSpace)), why: sh.why, rk }; }
   return out;
 }
+// (worked out once for each person's picture, then kept: the next house has the same faces, and on the device for next time: piccache.js)
+const EYES = new WeakMap(), icy = (v) => (v == null || typeof v !== 'object' ? v : v.isVector3 ? { $3: [v.x, v.y, v.z] } : v.isVector2 ? { $2: [v.x, v.y] } : v.isColor ? { $c: [v.r, v.g, v.b] } : Array.isArray(v) ? v.map(icy) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, icy(x)]))),
+  warm = (v) => (v == null || typeof v !== 'object' ? v : v.$3 ? new THREE.Vector3(+v.$3[0], +v.$3[1], +v.$3[2]) : v.$2 ? new THREE.Vector2(+v.$2[0], +v.$2[1]) : v.$c ? new THREE.Color().setRGB(+v.$c[0], +v.$c[1], +v.$c[2], THREE.LinearSRGBColorSpace) : Array.isArray(v) ? v.map(warm) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, warm(x)])));
+const eyesOnce = (r, k, f) => { const m = r.mesh.material.map, grp = r.finKey && 'eyes|' + r.finKey.split('|')[1], key = r.finKey && 'eyes|' + r.finKey; let e = EYES.get(m); if (!e) EYES.set(m, e = (key && warm(takeData(key))) || {});
+  if (e[k]) return e[k]; const v = e[k] = f(); if (v && key && e.at && e.shape) keepData(key, grp, icy(e)); return v; };
 function lidsFor(r) {
   const o = { v: 0, eyes: undefined, tries: 0,
     set(b) { const P = r.paint; if (!P || !P.uBlink) return;
       if (this.eyes === undefined) { if (!(r.mesh && r.mesh.material && r.mesh.material.map && r.mesh.material.map.image) || this.tries++ > 3) { if (this.tries > 3) this.eyes = null; return; }
-        const H = r.eyeMarks && r.eyeMarks.L ? r.eyeMarks : null; try { this.eyes = H ? { L: new THREE.Vector3(...H.L), R: new THREE.Vector3(...H.R), col: null, size: new THREE.Vector2(...(H.size || [0.0155, 0.0085])) } : measureEyes(r); } catch (e) { console.warn('eyes', e); this.eyes = null; }
-        if (H && this.eyes) { const M = measureEyes(r); this.eyes.col = H.col ? new THREE.Color(H.col) : M ? M.col : new THREE.Color(0xc89a84); }
+        const H = r.eyeMarks && r.eyeMarks.L ? r.eyeMarks : null; try { this.eyes = H ? { L: new THREE.Vector3(...H.L), R: new THREE.Vector3(...H.R), col: null, size: new THREE.Vector2(...(H.size || [0.0155, 0.0085])) } : eyesOnce(r, 'at', () => measureEyes(r)); } catch (e) { console.warn('eyes', e); this.eyes = null; }
+        if (H && this.eyes) { const M = eyesOnce(r, 'at', () => measureEyes(r)); this.eyes.col = H.col ? new THREE.Color(H.col) : M ? M.col : new THREE.Color(0xc89a84); }
         if (this.eyes) { P.uEyeL.value.copy(this.eyes.L); P.uEyeR.value.copy(this.eyes.R); P.uEyeSz.value.copy(this.eyes.size); P.uLidCol.value.copy(this.eyes.col);
           // (the opening's own shape, and the lid's colours across it: eyeShapes; family.js modelBody.eyes.shape can adjust it)
-          let SH = null; try { SH = eyeShapes(r, this.eyes, r.eyeMarks && r.eyeMarks.shape); } catch (e) { console.warn('eye shape', e); } this.eyes.shape = SH;
+          let SH = null; try { SH = eyesOnce(r, 'shape', () => eyeShapes(r, this.eyes, r.eyeMarks && r.eyeMarks.shape)); } catch (e) { console.warn('eye shape', e); } this.eyes.shape = SH;
           ['L', 'R'].forEach((k, i) => { const e = this.eyes[k], s = (SH && SH[k]) || { c: [e.x, e.y], hw: 0.92 * this.eyes.size.x, tilt: 0, hu: 0.6 * this.eyes.size.y, hl: 0.45 * this.eyes.size.y, z: e.z, cols: null };
             const A = i ? P.uEyeA1 : P.uEyeA0, B = i ? P.uEyeB1 : P.uEyeB0; A.value.set(s.c[0], s.c[1], s.hw, s.tilt); B.value.set(s.hu, s.hl, s.z, 0);
             for (let j = 0; j < 3; j++) P.uLidCs.value[i * 3 + j].copy(s.cols ? s.cols[j] : this.eyes.col); }); } }
@@ -1005,6 +1011,7 @@ Rig.prototype.hemStep = function (dt, seen) {
       for (let k = 0; k < K; k++) PU[k * J1 + j] = Math.max(PU[k * J1 + j], 0.9 * (j > 1 ? PU[k * J1 + j - 1] : 0));
       for (let it = 0; it < 2; it++) { for (let k = 0; k < K; k++) PT2[k] = Math.max(PU[k * J1 + j], 0.5 * PU[k * J1 + j] + 0.27 * (PU[((k + 1) % K) * J1 + j] + PU[((k + K - 1) % K) * J1 + j])); for (let k = 0; k < K; k++) PU[k * J1 + j] = PT2[k]; }
       for (let k = 0; k < K; k++) { const o = (k * J1 + j) * 3, th = 2 * Math.PI * k / K + yaw, q = PU[k * J1 + j]; if (q > 0) { T[o] += Math.sin(th) * q; T[o + 2] += Math.cos(th) * q; } } } }
+  onFloor(T, N, P[0].x, P[0].z, 0.008);      // (where it should hang, where that's down through the floor: lying on it)
   const h = Math.min(dt, 1 / 20);
   let snap = !seen || !C.live || !(h > 0);
   if (!snap) for (let m = 0; m < N; m += J1) if (Math.abs(T[m * 3] - X[m * 3]) + Math.abs(T[m * 3 + 2] - X[m * 3 + 2]) > 0.4) { snap = true; break; }      // (a jump: a teleport, sat down from across the room)
@@ -1047,7 +1054,7 @@ Rig.prototype.hemStep = function (dt, seen) {
       if (d > mx) { const k = 0.5 * (d - mx) / d; X[a] += dx * k; X[a + 1] += dy * k; X[a + 2] += dz * k; X[b] -= dx * k; X[b + 1] -= dy * k; X[b + 2] -= dz * k; } }
     for (let m = 0; m < N; m++) { if (!(m % J1)) continue; const o = m * 3, dx = X[o] - T[o], dy = X[o + 1] - T[o + 1], dz = X[o + 2] - T[o + 2], e = Math.hypot(dx, dy, dz), lj = C.lj[m];
       if (e > lj) { const k = lj / e; X[o] = T[o] + dx * k; X[o + 1] = T[o + 1] + dy * k; X[o + 2] = T[o + 2] + dz * k; } }
-    PT.set(T);
+    PT.set(T); onFloor(X, N, P[0].x, P[0].z, 0.008);
   }
   // each point's turn: the dress's, swung so its rest line down the chain lies along where the chain should hang (the top
   // ring half of the way, so the waist above it turns smoothly into the cloth). The spring's own lag and swing only shift the

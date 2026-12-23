@@ -11,6 +11,7 @@
 //   Taps         things you can tap (a phone or computer) or touch with a hand in VR: the level's door tapping is wrapped, so
 //                main.js only needs the one call.
 import * as THREE from 'three';
+import * as things from '../things.js';
 import { SMALL_DEVICE, letGoAfterUpload } from '../letgo.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { part, merge, vcLambert } from '../geo.js';
@@ -22,17 +23,20 @@ export const lerp = (a, b, t) => a + (b - a) * t;
 export const TAU = Math.PI * 2;
 
 // =============================================================================================================== SurfaceMap
+const KEPT = ['floor', 'top', 'above', 'col', 'wall', 'bed', 'vStart', 'vList', 'vTri', 'vSee'];
 const CAPH = 1.85;             // (the highest surface counted above the floor: head height. Shelves above it don't hide worktops)
 export class SurfaceMap {
-  constructor(room, rect, cell = 0.05) {
+  constructor(room, rect, cell = 0.05, floor = null) {      // (floor: the ground's height in each cell, if it's been kept)
     this.room = room; this.cell = cell;
     this.x0 = rect.x0; this.z0 = rect.z0; this.nx = Math.ceil((rect.x1 - rect.x0) / cell); this.nz = Math.ceil((rect.z1 - rect.z0) / cell);
     const n = this.nx * this.nz;
-    this.top = new Float32Array(n).fill(-9); this.above = new Float32Array(n).fill(99); this.col = new Uint32Array(n); this.floor = new Float32Array(n);
+    this.top = new Float32Array(n).fill(-9); this.above = new Float32Array(n).fill(99); this.col = new Uint32Array(n); this.floor = floor && floor.length === n ? floor : new Float32Array(n);
     this.wall = new Uint8Array(n); this.used = new Uint8Array(n);      // used: 1 = taken (a loose prop, a food spot, a seat, a detail already put down)
-    const fa = room.floorAt;
-    for (let j = 0; j < this.nz; j++) for (let i = 0; i < this.nx; i++) { const x = this.x0 + (i + 0.5) * cell, z = this.z0 + (j + 0.5) * cell; this.floor[j * this.nx + i] = fa ? (fa(x, z) || 0) : 0; }
+    const fa = room.floorAt; if (this.floor !== floor) for (let j = 0; j < this.nz; j++) for (let i = 0; i < this.nx; i++) { const x = this.x0 + (i + 0.5) * cell, z = this.z0 + (j + 0.5) * cell; this.floor[j * this.nx + i] = fa ? (fa(x, z) || 0) : 0; }
   }
+  // (what drawing the level in worked out, to keep, and put back: the same house always comes out the same: details.js)
+  toKeep() { const o = {}; for (const k of KEPT) o[k] = this[k]; return o; }
+  putBack(o) { const n = this.nx * this.nz; for (const k of ['top', 'above', 'col', 'wall', 'bed']) if (!o[k] || o[k].length !== n) return false; for (const k of KEPT) this[k] = o[k]; this.prof = { kept: true }; return true; }
   idx(x, z) { const i = Math.floor((x - this.x0) / this.cell), j = Math.floor((z - this.z0) / this.cell); return i < 0 || j < 0 || i >= this.nx || j >= this.nz ? -1 : j * this.nx + i; }
   // draw every triangle of these meshes in (two passes: the tops, then the room above them)
   build(meshes) { for (const _ of this.steps(meshes)) {} }
@@ -42,7 +46,7 @@ export class SurfaceMap {
     // (the triangles go straight into growing typed arrays, a slice of points at a time: no giant plain arrays to collect)
     let tris = new Float32Array(9 << 15), cols = new Uint32Array(1 << 15), nt = 0; const C = new THREE.Color();
     const grow = () => { const t2 = new Float32Array(tris.length * 2); t2.set(tris); tris = t2; const c2 = new Uint32Array(cols.length * 2); c2.set(cols); cols = c2; };
-    const X1 = this.x0 + this.nx * this.cell, Z1 = this.z0 + this.nz * this.cell, SLICE = 24000;
+    const X1 = this.x0 + this.nx * this.cell, Z1 = this.z0 + this.nz * this.cell, SLICE = 2000;
     for (const m of meshes) {
       const g = m.geometry, pos = g.attributes.position; if (!pos) continue;
       m.updateWorldMatrix(true, false);
@@ -66,11 +70,11 @@ export class SurfaceMap {
         cols[nt++] = (col ? C.fromBufferAttribute(col, a).getHex() : mHex) | see;
       }
     }
-    const tA = performance.now(); this.tris = tris.subarray(0, nt * 9); this.tcol = cols.subarray(0, nt); const NT = nt, CH = 12000;
+    const tA = performance.now(); this.tris = tris.subarray(0, nt * 9); this.tcol = cols.subarray(0, nt); const NT = nt, CH = 200;      // (a few: one of them can be a whole floor)
     for (let a = 0; a < NT; a += CH) { this.pass(1, a, Math.min(NT, a + CH)); yield 1; }
     const tB = performance.now(); this._pc = []; this._pv = []; this._vt = []; this._vs = []; this._vn = 0; this._lc = -1; this._lt = -1;
     for (let a = 0; a < NT; a += CH) { this.pass(2, a, Math.min(NT, a + CH)); yield 1; }
-    this.index(); this.prof = { collect: tA - t00, p1: tB - tA, p2: performance.now() - tB, tris: NT, meshes: meshes.length };
+    yield 1; this.index(); this.prof = { collect: tA - t00, p1: tB - tA, p2: performance.now() - tB, tris: NT, meshes: meshes.length };
     this.tris = null;
   }
   pass(k, t0, t1) {
@@ -89,7 +93,7 @@ export class SurfaceMap {
         const dAC = Math.hypot(cx - ax, cz - az), dBC = Math.hypot(cx - bx, cz - bz); if (dAC > best) { best = dAC; qx = cx; qz = cz; } if (dBC > best) { px = bx; pz = bz; qx = cx; qz = cz; }
         for (let s = 0; s <= steps; s++) { const u = s / steps, i = this.idx(px + (qx - px) * u, pz + (qz - pz) * u); if (i < 0) continue;
           const f = fl[i];
-          if (k === 1) { if (ymin < f + 0.3 && ymax > f + 0.25) { const v = Math.min(ymax, f + CAPH); if (v > top[i]) { top[i] = v; this.col[i] = this.tcol[ti]; } this.wall[i] = 1; } }
+          if (k === 1) { if (ymin < f + 0.3 && ymax > f + 0.25) { const v = Math.min(ymax, f + CAPH); if (v > top[i]) { top[i] = v; this.col[i] = this.tcol[ti]; } this.wall[i] = 1; const W = this._wy || (this._wy = new Float32Array(top.length).fill(-9)); if (v > W[i]) W[i] = v; } }
           else { if (ymin > top[i] + 0.003 && ymin < above[i]) above[i] = ymin;
             if (lastC !== i || lastT !== vn) { this._pc.push(i); this._pv.push(vn); lastC = i; lastT = vn; } } }
         if (k === 2) { this._vt.push(ax, ay, az, bx, by, bz, cx, cy, cz); this._vs.push((this.tcol[ti] >>> 24) & 1); vn++; }
@@ -115,6 +119,7 @@ export class SurfaceMap {
   // the walls' faces by cell (a compact index: start[cell]..start[cell+1] into list), for wallRay
   index() {
     const n = this.top.length, cnt = new Int32Array(n + 1), pc = this._pc, pv = this._pv;
+    if (this._wy) for (let i = 0; i < n; i++) if (this.wall[i] && this._wy[i] < this.top[i] - 0.01) this.wall[i] = 0; this._wy = null;      // (a cupboard's side or a drawer's front UNDER a worktop is no wall to what stands on top)
     for (const c of pc) cnt[c + 1]++; for (let i = 0; i < n; i++) cnt[i + 1] += cnt[i];
     const fill = cnt.slice(), list = new Int32Array(pc.length); for (let k = 0; k < pc.length; k++) list[fill[pc[k]]++] = pv[k];
     this.vStart = cnt; this.vList = list; this.vTri = new Float32Array(this._vt); this.vSee = Uint8Array.from(this._vs); this._pc = this._pv = this._vt = this._vs = null;
@@ -186,9 +191,10 @@ export class SurfaceMap {
   }
   isFloor(i) { return Math.abs(this.top[i] - this.floor[i]) < 0.02; }
   // beds (and big sofa seats): connected surfaces 30 to 72 cm up, bigger than 1.1 square metres, indoors
-  findBeds() {
+  findBeds() { for (const _ of this.bedSteps()) {} }
+  *bedSteps() {
     const n = this.top.length, bed = new Uint8Array(n), seen = new Uint8Array(n), nx = this.nx, cs = this.cell;
-    for (let i0 = 0; i0 < n; i0++) { if (seen[i0]) continue; const h0 = this.top[i0] - this.floor[i0]; if (h0 < 0.3 || h0 > 0.72 || this.wall[i0]) { seen[i0] = 1; continue; }
+    for (let i0 = 0; i0 < n; i0++) { if (i0 % 20000 === 19999) yield 1; if (seen[i0]) continue; const h0 = this.top[i0] - this.floor[i0]; if (h0 < 0.3 || h0 > 0.72 || this.wall[i0]) { seen[i0] = 1; continue; }
       const st = [i0], cells = []; seen[i0] = 1; const y = this.top[i0];
       while (st.length) { const c = st.pop(); cells.push(c); const i = c % nx, j = (c / nx) | 0; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const ii = i + a, jj = j + b; if (ii < 0 || jj < 0 || ii >= nx || jj >= this.nz) continue; const k = jj * nx + ii; if (seen[k] || this.wall[k] || Math.abs(this.top[k] - y) > 0.06) continue; seen[k] = 1; st.push(k); } }
       if (cells.length * cs * cs > 1.1) { const c = cells[0]; const x = this.x0 + (c % nx + 0.5) * cs, z = this.z0 + (((c / nx) | 0) + 0.5) * cs; if (!this.room.indoors || this.room.indoors(x, z)) for (const k of cells) bed[k] = 1; } }
@@ -196,13 +202,21 @@ export class SurfaceMap {
   }
 }
 
+// a fingerprint of these meshes, the big ones the house and its street are made of (not a door that might be open): where they are, their shapes (a few points of each), their colours and whether they're see-through
+export function printOf(meshes) {
+  let n = 0, h = 0x811c9dc5, h2 = 7; const F = new Float32Array(1), I = new Int32Array(F.buffer), num = (x) => { F[0] = Math.round(x * 2000) / 2000 + 0; h = Math.imul(h ^ I[0], 0x01000193); h2 = Math.imul(h2 + I[0], 0x9E3779B1) ^ (h2 >>> 13); };
+  for (const m of meshes) { const g = m.geometry, p = g.attributes.position, mt = m.material; if (!p || p.count < 1500) continue; n++; m.updateWorldMatrix(true, false); const e = m.matrixWorld.elements; for (let i = 0; i < 16; i++) num(e[i]);
+    num(p.count); num(g.index ? g.index.count : -1); num(g.attributes.color ? 1 : 0); num(mt.color ? mt.color.getHex() / 2000 : -1); num(mt.transparent || mt.alphaTest > 0 || (mt.opacity ?? 1) < 0.99 ? 1 : 0);
+    const st = Math.max(1, Math.floor(p.count / 24)); for (let i = 0; i < p.count; i += st) { num(p.getX(i)); num(p.getY(i)); num(p.getZ(i)); if (g.attributes.color) num(g.attributes.color.getX(i)); } }
+  return n + '.' + (h >>> 0).toString(36) + '.' + (h2 >>> 0).toString(36); }
+
 // the meshes that make up the level itself (not people, food, loose props, glows, the sky, the player)
 export function levelMeshes(scene, skip) {
   const out = [];
   scene.traverse(o => {
     if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || o.geometry.isInstancedBufferGeometry) return;
     const m = o.material; if (!m || Array.isArray(m) || m.isShaderMaterial || m.isSpriteMaterial || (m.transparent && m.opacity < 0.15) || m.blending === THREE.AdditiveBlending) return;
-    for (let p = o; p; p = p.parent) { if (skip.has(p) || !p.visible || (p.userData && (p.userData.loose || p.userData.live))) return; }
+    for (let p = o; p; p = p.parent) { if (skip.has(p) || !p.visible || (p.userData && (p.userData.loose || p.userData.live || p.userData.withEye || p.userData.swims))) return; }      // (withEye: the sky)
     const g = o.geometry; if (!g.boundingSphere) g.computeBoundingSphere(); if (g.boundingSphere.radius > 120) return;
     out.push(o);
   });
@@ -215,11 +229,13 @@ export class Atlas {
     this.size = size; this.cv = document.createElement('canvas'); this.cv.width = this.cv.height = size; this.g = this.cv.getContext('2d');
     this.x = 0; this.y = 0; this.rowH = 0; this.pad = 6;
     this.tex = new THREE.CanvasTexture(this.cv); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 4;
+    this.tex.version = 0;      // (not sent till finish(): CanvasTexture asks for it straight away, with next to nothing drawn on it yet)
     this.mat = new THREE.MeshLambertMaterial({ map: this.tex, side: THREE.DoubleSide, alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
     this.glow = new THREE.MeshBasicMaterial({ map: this.tex, side: THREE.DoubleSide, alphaTest: 0.5, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   }
-  // everything's drawn: one last trip to the chip, then the page's copy goes (phones and headsets: letgo.js)
-  finish() { if (!SMALL_DEVICE) return; this.done = true; letGoAfterUpload(this.tex); this.tex.needsUpdate = true; }
+  // everything's drawn: off to the chip, the once (it's the whole sheet each time, a stop in the game: until now anything on it
+  // just isn't seen), then the page's copy goes (phones and headsets: letgo.js)
+  finish() { this.sent = true; if (SMALL_DEVICE) { this.done = true; letGoAfterUpload(this.tex); } this.tex.needsUpdate = true; }
   // a w x h pixel rectangle drawn by draw(g, w, h) (g already moved to its corner): its uv rect [u0, v0, u1, v1]
   rect(w, h, draw) {
     w = Math.ceil(w); h = Math.ceil(h); if (this.done) { console.warn('details: atlas finished with'); return [0, 0, 0.001, 0.001]; }
@@ -228,7 +244,7 @@ export class Atlas {
     const x = this.x, y = this.y, g = this.g;
     g.save(); g.translate(x, y); g.beginPath(); g.rect(0, 0, w, h); g.clip(); draw(g, w, h); g.restore();
     // (a copy of the edge pixels round it, so mipmaps don't bleed in the neighbours)
-    this.x += w + this.pad; this.rowH = Math.max(this.rowH, h); this.tex.needsUpdate = true;
+    this.x += w + this.pad; this.rowH = Math.max(this.rowH, h); if (this.sent) this.tex.needsUpdate = true;
     const S = this.size; return [(x + 0.5) / S, 1 - (y + h - 0.5) / S, (x + w - 0.5) / S, 1 - (y + 0.5) / S];
   }
 }
@@ -243,7 +259,9 @@ export function quadGeo(w, h, uv, flipX = false) {
 // pieces in a little model's own frame (y up from its base, facing +z), then put down somewhere
 const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _p = new THREE.Vector3();
 export class Builder {
-  constructor() { this.vc = []; this.tx = []; this.gl = []; }
+  constructor() { this.vc = []; this.tx = []; this.gl = []; this.th = []; }
+  // one of the things modelled from a photo (js/things.js), its bottom's middle at pos: false if it hasn't come (then the caller makes its old one)
+  thing(id, pos = [0, 0, 0], rot = [0, 0, 0], k = 1) { const L = things.parts(id); if (!L) return false; _m4.compose(_p.set(...pos), _q.setFromEuler(_e.set(rot[0], rot[1], rot[2], rot[3] || 'XYZ')), _s.set(k, k, k)); for (const [g, m] of L) { const q = g.clone(); q.userData = {}; q.applyMatrix4(_m4); q.userData.mat = m; this.th.push(q); } return true; }
   geo(g, color, pos = [0, 0, 0], rot = [0, 0, 0], scl = [1, 1, 1]) { this.vc.push(part(g, color, pos, rot, scl)); return this; }
   box(w, h, d, x, y, z, color, rot) { return this.geo(new THREE.BoxGeometry(w, h, d), color, [x, y, z], rot); }
   cyl(rt, rb, h, x, y, z, color, seg = 12, rot) { return this.geo(new THREE.CylinderGeometry(rt, rb, h, seg), color, [x, y, z], rot); }
@@ -255,7 +273,7 @@ export class Builder {
   // every piece moved into the world: at (x, y, z), turned ry about y (and an optional extra matrix)
   out(x, y, z, ry = 0, extra = null) {
     _m4.compose(_p.set(x, y, z), _q.setFromAxisAngle(_s.set(0, 1, 0), ry), _s.set(1, 1, 1)); if (extra) _m4.multiply(extra);
-    const M = _m4.clone(); for (const l of [this.vc, this.tx, this.gl]) for (const g of l) g.applyMatrix4(M);
+    const M = _m4.clone(); for (const l of [this.vc, this.tx, this.gl, this.th]) for (const g of l) g.applyMatrix4(M);
     return this;
   }
   // all of it as one object (its own mesh, for anything that moves): a group with up to three meshes, origin at the model's own origin
@@ -265,10 +283,13 @@ export class Builder {
     if (this.tx.length) grp.add(new THREE.Mesh(mergeGeometries(this.tx.map(clean), false), atlas.mat));
     if (this.gl.length) grp.add(new THREE.Mesh(mergeGeometries(this.gl.map(clean), false), atlas.glow));
     for (const m of grp.children) { m.castShadow = false; m.receiveShadow = true; }
-    this.vc = []; this.tx = []; this.gl = [];
+    for (const [m, L] of byMat(this.th)) grp.add(thingMesh(L, m));
+    this.vc = []; this.tx = []; this.gl = []; this.th = [];
     return grp;
   }
 }
+const byMat = (L) => { const M = new Map(); for (const g of L) (M.get(g.userData.mat) || M.set(g.userData.mat, []).get(g.userData.mat)).push(g); return M; };
+const thingMesh = (L, m) => { for (const g of L) g.userData = {}; const o = new THREE.Mesh(L.length > 1 ? mergeGeometries(L, false) : L[0], m); if (m.transparent) o.renderOrder = 3; o.castShadow = false; o.receiveShadow = false; return o; };
 const clean = (g) => { g = g.index ? g.toNonIndexed() : g; for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); return g; };
 
 // the static detail meshes: everything put down that never moves, merged by material (one mesh each for the whole plot)
@@ -276,18 +297,24 @@ export class Statics {
   constructor(scene, atlas) { this.scene = scene; this.atlas = atlas; this.cells = new Map(); this.meshes = []; }
   add(b) {
     // (each detail's own box, so food can keep clear of it: feednan.js reads statics.boxes)
-    { const bx = new THREE.Box3(); for (const g of [...b.vc, ...b.tx, ...b.gl]) { if (!g.boundingBox) g.computeBoundingBox(); bx.union(g.boundingBox); } if (!bx.isEmpty()) (this.boxes || (this.boxes = [])).push(bx); }
+    { const bx = new THREE.Box3(); for (const g of [...b.vc, ...b.tx, ...b.gl, ...b.th]) { if (!g.boundingBox) g.computeBoundingBox(); bx.union(g.boundingBox); } if (!bx.isEmpty()) (this.boxes || (this.boxes = [])).push(bx); }
     const key = (g) => { g.computeBoundingBox(); const c = g.boundingBox.getCenter(_p); return 'all'; };      // (one block for the whole plot: they're light, three draws beat dozens)
     for (const [list, kind] of [[b.vc, 'vc'], [b.tx, 'tx'], [b.gl, 'gl']]) for (const g of list) { const k = kind + ':' + key(g); (this.cells.get(k) || this.cells.set(k, []).get(k)).push(g); }
-    b.vc = []; b.tx = []; b.gl = [];
+    if (b.th.length) { (this.th || (this.th = [])).push(...b.th); const bx = new THREE.Box3(); for (const g of b.th) { g.computeBoundingBox(); bx.union(g.boundingBox); } (this.at || (this.at = [])).push([b.th.map(g => g.userData.thing).join('+'), bx]); }      // (what and where: for the tests)
+    b.vc = []; b.tx = []; b.gl = []; b.th = [];
   }
-  build() {
-    for (const [k, list] of this.cells) {
+  build() { for (const _ of this.steps()) {} }
+  // (a kind at a time)
+  *steps() {
+    for (const [k, list] of this.cells) { yield 1;
       const kind = k.split(':')[0];
       const m = kind === 'vc' ? new THREE.Mesh(merge(list), vcLambert) : new THREE.Mesh(mergeGeometries(list.map(clean), false), kind === 'tx' ? this.atlas.mat : this.atlas.glow);
       m.receiveShadow = true; m.castShadow = false; m.name = 'details ' + k; m.userData.details = true; this.scene.add(m); this.meshes.push(m);
     }
     this.cells.clear();
+    // (the modelled ones: a patch of the plot at a time, so what's behind you isn't drawn)
+    const P = new Map(); for (const g of this.th || []) { g.computeBoundingBox(); const c = g.boundingBox.getCenter(_p), k = Math.floor(c.x / 12) + ',' + Math.floor(c.z / 12); (P.get(k) || P.set(k, []).get(k)).push(g); } this.th = [];
+    for (const L of P.values()) for (const [mat, l] of byMat(L)) { yield 1; const m = thingMesh(l, mat); m.name = 'details things'; m.userData.details = true; this.scene.add(m); this.meshes.push(m); }
   }
 }
 

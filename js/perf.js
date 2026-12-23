@@ -7,9 +7,11 @@
 // share a material sit together: that box becomes two draws. The triangles themselves don't change at all.
 import * as THREE from 'three';
 import { letGoAfterUpload } from './letgo.js';
+import { step, onLeave } from './pace.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const regrouped = new Map();      // geometry uuid + which material each part uses -> the rearranged copy (shared)
+onLeave(() => regrouped.clear());
 export function mergeMaterialGroups(root) {
   let saved = 0;
   root.traverse(o => {
@@ -83,8 +85,9 @@ export class SpriteLayer {
 const isCanvas = (im) => (typeof HTMLCanvasElement !== 'undefined' && im instanceof HTMLCanvasElement) || (typeof OffscreenCanvas !== 'undefined' && im instanceof OffscreenCanvas);
 const OTHER_MAPS = ['normalMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap', 'lightMap', 'specularMap', 'envMap'];
 const matKey = (m) => [m.type, m.transparent, m.opacity, m.side, m.depthWrite, m.depthTest, m.alphaTest, m.color && m.color.getHex(), m.emissive && m.emissive.getHex(), m.polygonOffset, m.polygonOffsetFactor, m.polygonOffsetUnits, m.toneMapped, m.fog, m.blending, m.map.colorSpace].join('|');
-export function atlasSigns(scene, { page = 2048, pad = 8, cell = 24 } = {}) {
-  const cands = scene.children.filter(o => {
+export async function atlasSigns(scene, { page = 2048, pad = 8, cell = 24 } = {}) {
+  // (a level built inside a group of its own (Tewkes Road, a tenth wider than drawn) marks it userData.still: its signs too)
+  const cands = [scene, ...scene.children.filter(o => o.userData.still)].flatMap(h => h.children).filter(o => {
     if (!o.isMesh || o.isInstancedMesh || !o.userData.sign || o.userData.live || o.userData.sign === 'photo' || !o.visible || o.children.length) return false;
     const m = o.material, t = m && m.map, g = o.geometry;
     if (Array.isArray(m) || !t || !t.image || !isCanvas(t.image) || !g.attributes.uv || g.attributes.position.count > 64 || g.groups.length > 1) return false;
@@ -113,10 +116,10 @@ export function atlasSigns(scene, { page = 2048, pad = 8, cell = 24 } = {}) {
       const H = Math.min(page, s.y + s.rowH + pad), cv = document.createElement('canvas'); cv.width = page; cv.height = H; const g = cv.getContext('2d');
       for (const t of s.items) { const r = where.get(t);
         g.drawImage(t.image, r.x - pad, r.y - pad, r.w + pad * 2, r.h + pad * 2);      // (the picture stretched a little underneath: its edges carry on into the gap, so nothing bleeds in from next door)
-        g.drawImage(t.image, r.x, r.y, r.w, r.h); }
+        g.drawImage(t.image, r.x, r.y, r.w, r.h); await step(); }
       const tex = new THREE.CanvasTexture(cv); const t0 = s.items[0];
       tex.colorSpace = t0.colorSpace; tex.anisotropy = Math.max(...s.items.map(t => t.anisotropy || 1)); tex.magFilter = t0.magFilter; tex.minFilter = t0.minFilter; tex.generateMipmaps = t0.generateMipmaps;
-      letGoAfterUpload(tex); s.tex = tex; s.H = H; pages++;
+      letGoAfterUpload(tex); s.tex = tex; s.H = H; pages++; await step();
     }
     // each sheet's signs, part of the map by part of the map, as one shape
     const byCell = new Map();
@@ -134,9 +137,9 @@ export function atlasSigns(scene, { page = 2048, pad = 8, cell = 24 } = {}) {
       merged.userData.keepCPU = true;      // (kept: a sign that's drawn on again is taken back out of it)
       const mat = members[0].material.clone(); mat.map = sheet.tex;
       const mesh = new THREE.Mesh(merged, mat); mesh.name = 'signs'; mesh.renderOrder = members[0].renderOrder; mesh.receiveShadow = members.some(o => o.receiveShadow); mesh.castShadow = members.some(o => o.castShadow);
-      mesh.matrixAutoUpdate = false; mesh.updateMatrix(); scene.add(mesh); draws++;
+      mesh.matrixAutoUpdate = false; mesh.updateMatrix(); scene.add(mesh); draws++; await step();
       let at = 0; for (const o of members) { const n = o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count;
-        const t = o.material.map; o.userData.packed = { mesh, start: at, count: n }; at += n;
+        const t = o.material.map; o.userData.packed = { mesh, start: at, count: n, on: o.parent }; at += n;
         o.removeFromParent(); packed++;
         // (if anything draws on this sign's picture again, it comes back out as its own sign: see unpackSign)
         (t.__packedSigns || (t.__packedSigns = [])).push(o); t.__onRedraw = () => { for (const s of t.__packedSigns.splice(0)) unpackSign(scene, s); };
@@ -151,7 +154,7 @@ export function atlasSigns(scene, { page = 2048, pad = 8, cell = 24 } = {}) {
 export function unpackSign(scene, o) {
   const pk = o.userData.packed; if (!pk) return; o.userData.packed = null;
   const pos = pk.mesh.geometry.attributes.position; if (pos.array) { for (let i = pk.start; i < pk.start + pk.count; i++) pos.setXYZ(i, 0, -1000, 0); pos.needsUpdate = true; }
-  scene.add(o);
+  (pk.on || scene).add(o);
 }
 
 // FURNITURE NEAR A SPOT: the level's blocking boxes (room.blockers: thousands in the pub) sorted into 2m squares, so
@@ -172,4 +175,39 @@ export function nearBlockers(room, x, z) {
   const l = g.cells.get(Math.floor(x / GRID) * 100003 + Math.floor(z / GRID));
   const out = g.out; out.length = 0; if (l) for (const i of l) out.push(B[i]);
   return out;
+}
+
+// ONE KIND OF THING PER MATERIAL, FOR THE SAME PICTURE. three.js keeps one shader per material: when the same material is on a
+// plain mesh, then an instanced one, then a batched one (the house's vertex-coloured material is on all three), it works out
+// which shader it wants again at every change, and sends every light to it again: dozens of times a picture, twice over in a
+// headset. So each kind gets its own copy of the material (the same shader and colours: nothing new is built or kept on the
+// chip). And a see-through material with two sides is normally drawn twice over, back then front, being worked out from
+// scratch each time: a pane of glass is flat, so once is the very same picture.
+//   settleMaterials(root)     go through these things (once they're made; again for anything added later)
+//   sameFor(material, mesh)   the copy of a material for this kind of thing
+const kindsOf = new WeakMap(), copies = new WeakMap();      // (copies: a copy -> the one it's a copy of)
+const kindOf = (o, m) => { const g = o.geometry, A = (g && g.attributes) || {}, M = (g && g.morphAttributes) || {};
+  return (o.isInstancedMesh ? (o.instanceColor ? 'ic' : 'i') : o.isBatchedMesh ? (o._colorsTexture ? 'bc' : 'b') : o.isSkinnedMesh ? 's' : '') + (m.vertexColors && A.color && A.color.itemSize === 4 ? 'a' : '') + (A.tangent && m.normalMap ? 't' : '') + (M.position || M.normal || M.color ? 'm' + (M.position || M.normal || M.color).length : ''); };
+export const firstOf = (m) => copies.get(m) || m;
+export function sameFor(m, o) {
+  if (m && copies.has(m)) m = copies.get(m);
+  if (!m || !(m.isMeshLambertMaterial || m.isMeshPhongMaterial || m.isMeshBasicMaterial || m.isMeshStandardMaterial)) return m;
+  const k = kindOf(o, m); let K = kindsOf.get(m); if (!K) kindsOf.set(m, K = new Map());
+  let c = K.get(k); if (c) return c;
+  if (!K.size && !m.vertexColors || k === '') c = m;      // (the first kind keeps the material itself, and so does a plain mesh, always)
+  else { const u = m.userData; m.userData = {}; c = m.clone(); m.userData = c.userData = u; for (const f of ['onBeforeCompile', 'customProgramCacheKey']) if (Object.prototype.hasOwnProperty.call(m, f)) c[f] = m[f]; copies.set(c, m); }
+  K.set(k, c); return c;
+}
+export function settleMaterials(root) {
+  const plain = [], rest = [];
+  root.traverse(o => { if (!o.material || !(o.isMesh || o.isLine || o.isPoints)) return; (o.isInstancedMesh || o.isBatchedMesh || o.isSkinnedMesh ? rest : plain).push(o); });
+  for (const o of plain.concat(rest)) {
+    o.material = Array.isArray(o.material) ? o.material.map(m => sameFor(m, o)) : sameFor(o.material, o);
+    for (const m of [].concat(o.material)) if (m && m.transparent && m.side === THREE.DoubleSide) m.forceSinglePass = true; }
+}
+// ...and the solid things are drawn shader by shader (they were in the order their materials were made, so the shader kept
+// changing back and forth). They hide each other by depth, so the order can't be seen
+export function sortByShader(renderer) {
+  const rank = (m) => { const p = renderer.properties.get(m).currentProgram; if (!p) return 0; Object.defineProperty(m, '__shader', { value: p.id, writable: true, enumerable: false, configurable: true }); return p.id; };
+  renderer.setOpaqueSort((a, b) => a.groupOrder - b.groupOrder || a.renderOrder - b.renderOrder || (a.material.__shader ?? rank(a.material)) - (b.material.__shader ?? rank(b.material)) || a.material.id - b.material.id || a.z - b.z || a.id - b.id);
 }

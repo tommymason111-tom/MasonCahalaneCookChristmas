@@ -23,11 +23,11 @@ Local test: `python3 -m http.server 8000` in this folder, then open `http://loca
    - **The Cahalanes**: Lisa, Michael, Sophie, Jimmy
    - **The Cooks**: Joan (Nan)
 3. **Which house?**
-   - **Nan's new house (Sandy Bay)**: her park home among the over-60s (and all her friends), with a lounge, kitchen-diner,
-     conservatory and the neighbours' lights. Laid out like the aerial photo of her plot: neighbours either side on Wave
-     Road, two sheds in the back left-hand corner of her garden, and no house behind her, just a long hedge with the green
-     verge along Pebble Road beyond it (Fling the Family is played down the green).
-   - **Nan's old house (Tewkes Road)**: the family home where Karen and Lisa grew up, with the front room, the gas fire,
+   - **Sandy Bay**: Nan's park home at 7 Wave Road, with a lounge, kitchen-diner and conservatory, two sheds in the back
+     left-hand corner of her garden and a long hedge behind (Fling the Family is played down the green). Round it is the
+     whole park, laid out from its own map: every road and home, the clubhouse, the pool, the reception, the lake and the
+     sea wall. Walk it or drive it; it loads a piece at a time as you go.
+   - **Tewkes Road**: Nan's old house, the family home where Karen and Lisa grew up, with the front room, the gas fire,
      the dining room, the kitchen, a long back garden and the height marks on the door frame.
 4. **What are we playing?** (below), then a quick summary, and you're in.
 
@@ -37,7 +37,7 @@ Local test: `python3 -m http.server 8000` in this folder, then open `http://loca
 |---|---|
 | 🍫 Nan's Hangry | Nan's Hangry-o-Meter runs across the top of the screen. She says what she wants (Quality Street, a Baileys, a J2O from the outside fridge...), a pop-up says where it is and the GPS takes you there. Give it to her or throw it (she catches it); the wrong thing makes her crosser. Fill her right up to win (the clock is your score); max her out and she has to have a sit down. Every 15-30 s one of the family stops you: Nan's phone, Teddy's run off, Michael's stick, Teddy bowls you over, Karen's floor, Paul's telly, Charli's photos, Sophie's selfie, Jimmy's level. No eating, no grabbing Nan. (`js/xmas/feednan.js`) |
 | 🚀 Fling the Family | Out in the garden. Everyone's lined up beside a long-jump run-up. GRAB whoever's up, SPRINT down the run-up and THROW at the white line: the faster your run-up the further they go, plus a bit for letting go right at the line (a foot over it is a NO THROW: one more go). A measuring tape runs down the lawn and a sign goes in the grass where each person lands, with their name and the distance. Furthest fling wins. In VR: grip, run, swing and let go. |
-| 🎁 Free Roam | No timer. Eat everything, pull crackers (a BANG and a terrible joke), sit on any sofa or chair, pick people up and carry them about, pick up the odds and ends (and have a proper look at the photos), annoy Michael. |
+| 🎁 Free Roam | No timer. Eat everything, pull crackers (a BANG and a terrible joke), sit on any sofa or chair, pick people up and carry them about, pick up the odds and ends (and have a proper look at the photos), drive the three family cars, annoy Michael. |
 
 ## The family
 
@@ -59,7 +59,7 @@ Their lines, heights and models are in `js/xmas/family.js`. Change anything to m
 
 | | |
 |---|---|
-| **Quest (controllers)** | Grip: grab food, things or people. Let go mid-swing: throw. Bring food to your mouth to eat. Swing into someone: slap. Left stick: walk (click it to sprint). Right stick: turn. A / X: sit down in the seat you're by (move to stand up). |
+| **Quest (controllers)** | Grip: grab food, things or people. Let go mid-swing: throw. Bring food to your mouth to eat. Swing into someone: slap. Left stick: walk (click it to sprint). Right stick: turn. A / X: sit down in the seat you're by (move to stand up). **Y: the menu** (next player, change game, comfort, take me back). Point the gold beam and pull the trigger to choose from a card. Look at your left wrist for what Nan wants. |
 | **Quest (hands)** | Pinch to grab, the rest as above. |
 | **Phone / tablet** | Joystick: walk. Drag: look. Tap food or a thing: pick it up. GRAB (lights up when you aim at someone or something in reach; turns into THROW while you're holding something). EAT / PULL / DRINK / GIVE only when you're holding something to eat. SPRINT. 🔍 ZOOM (or pinch); holding a photo it's LOOK. SIT by a seat. Tap a person: nudge them (in Feed Nan, with food in your hand: give it to Nan). Fling the Family has just GRAB / THROW, JUMP and SPRINT. |
 | **Computer** | WASD / arrows, drag to look, click to pick up, E to eat, F to grab / throw, Shift to sprint, Z or the mouse wheel to zoom, C to sit. Fling: Q to grab / throw, Space to jump. |
@@ -74,6 +74,26 @@ and Lisa, Michael, Sophie, Jimmy and Joan from textured scans (cut down to 55k t
 auto-rig, or Mixamo) and exported as a GLB with its skeleton. A rigged model keeps its own skin weights in the game,
 so elbows, knees and shoulders bend cleanly. Upload them to `assets/incoming/` with the person's name.
 
+## The things in the houses
+
+The food, drinks, presents, ornaments, clothes, tools and furniture are modelled in Blender by code (`tools/things/`), each drawn
+from scratch to match a photo of the real thing (the photos themselves aren't in the game). Each one is shaped in full detail, then
+that detail is baked into a picture on a light shape, so it looks detailed and runs smoothly. `tools/things/run.sh <file>.py <id>`
+makes one, `pack.py` packs them all into `assets/things/` (one set for both houses and one for each: `sets.json`), and
+`js/things.js` loads them. `js/xmas/remade.js` says which thing in the game wears which model, and `js/levels/stand.js` puts the
+furniture in place. If a model can't be loaded the game draws the simple one it had before.
+
+The floors, walls, brick, paving and grass are seamless pictures made the same way (`tools/surfaces/`, packed into
+`assets/surfaces/`, loaded by `js/surfaces.js`), laid plank for plank and tile for tile. The park's homes and buildings, and the
+map cut into squares that load as you come near, are in `assets/park/` (`js/levels/park.js`, `park_homes.js`, `park_builds.js`,
+`parkmap.js`; made by `tools/parkmap/` and `tools/things/`).
+
+## The cars
+
+Nan's Captur, Karen's EcoSport and Jimmy's Juke are parked outside both houses and can be driven in Free Roam (`js/xmas/drive.js`):
+walk up to one and press DRIVE (headset: A or X by the door). Forward to go, back to stop and reverse, sideways to steer, and the
+same button gets you out. The car stops for people.
+
 ## Code map
 
 ```
@@ -81,6 +101,9 @@ index.html            the page: menus, HUD, touch controls (styles)
 js/xmas/              this game: menu, main loop, family, Feed Nan + Fling, HUD, Christmas food, carols
 js/levels/            the houses (sandybay.js, tewkes.js) and the level kit
 js/*.js               Ronnie Simulator's engine (only the parts this game uses): ragdolls, gait, characters, player, hands, food, physics, audio, quality
+assets/things/        the things in the houses, packed;  tools/things/: how they're made
+assets/surfaces/      floors, walls and ground, packed;  tools/surfaces/: how they're made
+assets/park/          Sandy Bay's homes, buildings and map squares;  tools/parkmap/: how the map's cut
 assets/family/        the family's 3D models;  assets/hands/: hand models (WebXR Input Profiles, MIT)
 assets/family/astc/   the same models with ready-made pictures for phones and headsets (tools/maketex.mjs makes them)
 tools/                model maker, model and level viewers

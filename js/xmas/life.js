@@ -148,11 +148,12 @@ export class Life {
   tick(c, dt) {
     const L = c.life || (c.life = { k: 'none' }), H = this.habits;
     H.tick(c, dt);
+    if (c.seated && !c.glide && L.k !== 'sit') c.seated = false;      // (nobody's sat down who isn't in a seat)
     switch (L.k) {
       case 'sit': {
         const s = L.seat;
         if (!L.sat) { L.go += dt; if (c.seated && !c.glide) { L.sat = true; if (c.id === 'joan') H.start(c, 'sigh'); }
-          else if (c.state === 'idle') { c.backTo(s.x, s.z, s.yaw, true); if (L.go > 25) { s.who = null; c.life = { k: 'none' }; c.nextMove = 2; } } }
+          else if (c.state === 'idle') { c.backTo(s.x, s.z, s.yaw, true); if (L.go > 25 && !c.seated) { s.who = null; c.life = { k: 'none' }; c.nextMove = 2; } } }
         else { c.faceYaw = s.yaw; if (!c.seated) { s.who = null; c.life = { k: 'none' }; } }
         break; }
       case 'chat': {      // face the others in the group; a laugh when someone's saying something

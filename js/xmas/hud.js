@@ -31,8 +31,9 @@ export class Hud {
     this.muted = false;
   }
   show(on) { this.root.classList.toggle('on', on); }
+  dispose() { clearTimeout(this._tt); this.root.remove(); document.body.classList.remove('hangry-on', 'paused', 'ui-fling'); }
   setMode(mode) { $('#hud-hangry').hidden = mode !== 'hangry'; document.body.classList.toggle('hangry-on', mode === 'hangry'); $('#hud-board').hidden = true; }
-  objective(t) { const o = $('#hud-obj'); if (o.textContent !== t) o.textContent = t; }
+  objective(t) { const o = $('#hud-obj'); if (o.textContent !== t) o.textContent = t; if (this.vr) this.vr.doing(t); }      // (vr: the headset's cards, when you're in it: vrhouse.js)
   hangry(v, want) { $('#hangry-fill').style.width = Math.round(Math.max(0, Math.min(1, v)) * 100) + '%';
     const lvl = v > 0.75 ? 2 : v > 0.45 ? 1 : 0;
     if (lvl !== this._lvl) { this._lvl = lvl; const h = $('#hud-hangry'); h.classList.toggle('red', lvl === 2); h.classList.toggle('warm', lvl === 1); $('#hangry-lvl').textContent = ['HAPPY', 'PECKISH', 'HANGRY!'][lvl]; }
@@ -48,7 +49,8 @@ export class Hud {
   board(rows) { const b = $('#hud-board'); b.hidden = !rows.length; if (!rows.length) return;
     const html = '<div class="bt">📏 FURTHEST</div>' + rows.slice(0, 3).map((r, i) => `<div class="br"><b>${['🥇', '🥈', '🥉'][i]}</b><span>${esc(r.name)}</span><em>${r.foul ? 'NO THROW' : r.d.toFixed(1) + ' m'}</em></div>`).join('');
     if (b.innerHTML !== html) b.innerHTML = html; }
-  toast(text, secs = 3) { const t = $('#hud-toast'); t.textContent = text; t.classList.add('on'); this.placeToast(); clearTimeout(this._tt); this._tt = setTimeout(() => t.classList.remove('on'), secs * 1000); }
+  toast(text, secs = 3) { if (this.vr) { this.vr.say(text, secs); return; }      // (in the headset the page can't be seen: and measuring it stops everything for a moment)
+    const t = $('#hud-toast'); t.textContent = text; t.classList.add('on'); this.placeToast(); clearTimeout(this._tt); this._tt = setTimeout(() => t.classList.remove('on'), secs * 1000); }
   // toasts never cover a HUD panel: below the lowest panel they'd overlap (the objective, Nan's meter, the board)
   placeToast() { const t = $('#hud-toast'); if (!t.classList.contains('on')) return; t.style.top = ''; const r0 = t.getBoundingClientRect(); let top = r0.top;
     for (const el of [$('#hud-top'), $('#hud-hangry'), $('#hud-board')]) { if (!el || el.hidden || !el.offsetParent) continue; const r = el.getBoundingClientRect(); if (r.height && r.left < r0.right && r.right > r0.left && r.bottom + 8 > top && r.top < top + r0.height) top = r.bottom + 8; }

@@ -3,6 +3,7 @@
 // showing), then it splits and rips (holes, frayed edges), until it's just tatters across his chest.
 // Built in a unit space (radius ~1, front of the belly towards -z) and scaled to the belly's size by the player.
 import * as THREE from 'three';
+import { ver, takeGeo, keepGeo } from './piccache.js';
 
 const SKIN = new THREE.Color(0xf1c4a6), CREASE = new THREE.Color(0xb47a62), PINK = new THREE.Color(0xe8a090), NAVEL = new THREE.Color(0x7a4a3a);
 const TEE = new THREE.Color(0x1f4fbf), TEE_DARK = new THREE.Color(0x15398c), FRAY = new THREE.Color(0x8aa6e6);
@@ -34,7 +35,9 @@ function shapeAt(v, st) {
   return { x, y, z, fold: fd, navel: front > 0.5 ? Math.exp(-((nd / 0.04) ** 2)) : 0, handle: side > 0 ? Math.exp(-(((y + 0.2) / 0.1) ** 2)) : 0 };
 }
 
-function build(st, shirt) {
+// (each made once, and kept on the device for next time: piccache.js)
+function build(st, shirt) { const grp = 'geo|belly' + st + (shirt ? 't' : 's'), key = grp + '|' + ver('js/belly.js'); let g = takeGeo(key, THREE); if (!g) { g = make(st, shirt); keepGeo(key, grp, g); } return g; }
+function make(st, shirt) {
   const gi = new THREE.SphereGeometry(1, 96, 64), orig = gi.attributes.position.clone();
   { const pp = gi.attributes.position, w = new THREE.Vector3(); for (let i = 0; i < pp.count; i++) { w.fromBufferAttribute(pp, i); const s2 = shapeAt(w, st), k = shirt ? 1.018 + Math.max(0, -w.z) * 0.01 : 1; pp.setXYZ(i, s2.x * k, s2.y * k, s2.z * k); } gi.computeVertexNormals(); }
   gi.setAttribute('orig', orig);
@@ -80,12 +83,13 @@ function build(st, shirt) {
   g.deleteAttribute('orig'); return g;
 }
 
+const MADE = {};      // (each look's shape, made once and kept for the next house)
 export class Belly {
   constructor() {
     this.group = new THREE.Group();
     const skinMat = new THREE.MeshLambertMaterial({ vertexColors: true }), teeMat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide });
     this.skin = new THREE.Mesh(new THREE.BufferGeometry(), skinMat); this.tee = new THREE.Mesh(new THREE.BufferGeometry(), teeMat);
-    this.group.add(this.skin, this.tee); this.cache = {}; this.stage = -1; this.setStage(0);
+    this.group.add(this.skin, this.tee); this.cache = MADE; this.stage = -1; this.setStage(0);
   }
   setStage(st) {
     st = Math.max(0, Math.min(5, st)); if (st === this.stage) return; this.stage = st;

@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { part, windy, WIND_TAG } from '../geo.js';
 import { quality } from '../quality.js';
 import { makeWindy } from '../wind.js';
+import { onLeave } from '../pace.js';
 
 // ---- the sky: a big sphere that follows the camera, drawn behind everything
 const SKY_VS = `varying vec3 vDir; void main() { vDir = normalize(position); vec4 p = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * p; gl_Position.z = gl_Position.w * 0.99999; }`;
@@ -42,7 +43,7 @@ export function skyDome(scene, sunDir = [-0.4, 0.55, 0.7]) {
   m.frustumCulled = false; m.renderOrder = 1000; m.matrixAutoUpdate = false;   // drawn after the solid things, so only the sky you can actually see is worked out
   const v = new THREE.Vector3();
   m.onBeforeRender = (r, sc, cam) => { v.setFromMatrixPosition(cam.matrixWorld); m.position.copy(v); m.updateMatrix(); m.updateMatrixWorld(true); };
-  m.userData.keep = true; scene.add(m);
+  m.userData.keep = m.userData.withEye = true; scene.add(m);
   return { mesh: m, update(t) { mat.uniforms.uTime.value = t; } };
 }
 
@@ -143,7 +144,7 @@ export function grassTufts(scene, room, { per = 6, max = 9000, R = 22 } = {}) {
   if (!spots.length) return null;
   // one tuft: five thin blades, leaning out a little, darker at the root
   // (coloured like the grass they grow from: each grass picture's average colour, a little darker at the root, lighter at the tip)
-  const avg = new Map(), avgOf = (t) => { if (avg.has(t.image)) return avg.get(t.image); const c = document.createElement('canvas'); c.width = c.height = 1; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(t.image, 0, 0, 1, 1); const d = g.getImageData(0, 0, 1, 1).data;
+  const avg = new Map(), avgOf = (t) => { if (t.userData.mean) return new THREE.Color().fromArray(t.userData.mean); if (avg.has(t.image)) return avg.get(t.image); const c = document.createElement('canvas'); c.width = c.height = 1; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(t.image, 0, 0, 1, 1); const d = g.getImageData(0, 0, 1, 1).data;
     const col = new THREE.Color().setRGB(d[0] / 255, d[1] / 255, d[2] / 255, THREE.SRGBColorSpace); avg.set(t.image, col); return col; };
   const P = [], C = [], A = [], col = new THREE.Color(), base = new THREE.Color(0.55, 0.55, 0.55), tip = new THREE.Color(1.25, 1.3, 1.15);
   for (let j = 0; j < 5; j++) { const a = j / 5 * Math.PI * 2 + rnd(), h = 0.05 + rnd() * 0.06, w = 0.006 + rnd() * 0.004, lx = Math.cos(a) * 0.03, lz = Math.sin(a) * 0.03, sx = -Math.sin(a) * w, sz = Math.cos(a) * w;
@@ -325,6 +326,7 @@ export function terrace(k, scene, { ox, oz, ry = 0, n = 5, w = 5.0, D = 7.5, eav
   k.blockers.push({ x0: c.x - hx, x1: c.x + hx, z0: c.z - hz, z1: c.z + hz, y1: eave });
 }
 const texMats = new Map();
+onLeave(() => { waters.length = 0; texMats.clear(); seed = 1; });      // (another house: this one's water and roofs go, and the same house comes out just the same next time)
 function texMatOf(t) { if (!texMats.has(t.uuid)) { t.wrapS = t.wrapT = THREE.RepeatWrapping; texMats.set(t.uuid, new THREE.MeshLambertMaterial({ map: t, side: THREE.DoubleSide })); } return texMats.get(t.uuid); }
 let ROOF = null;
 function roofTex() {

@@ -14,14 +14,15 @@
 //   z 0 .. 6.2                         the front: a raised semicircular bed in the middle (the conifer, the hydrangea), block-paved drives either side (Nan's silver car on the right)
 //   z 6.2 ..                           the pavement and Tewkes Road (tewkes_street.js: the neighbours, the street)
 import * as THREE from 'three';
+import { step } from '../pace.js';
 import { Kit, brickTex, windyMerge, windyFlush } from './kit.js';
 import { Sky } from 'three/addons/objects/Sky.js';
-import { fenceTex } from './furniture.js';
 import { part, sph, merge, vcLambert } from '../geo.js';
 import { photoSlot } from '../portraits.js';
 import * as TX from './tewkes_tex.js';
+import { surf, mat as surfMat, matFor, PAINTED, paintMark } from '../surfaces.js';      // (floors, walls and roofs close up: its name, how many metres one drawn picture covers, the drawn one if it hasn't come)
 import * as BGU from 'three/addons/utils/BufferGeometryUtils.js';
-import { Quads, FairyLights } from './tewkes_props.js';
+import { Quads, FairyLights, photoFrame, photoStrut } from './tewkes_props.js';
 import { NavGrid } from '../nav.js';
 import { FLANE, CEIL, EAVE, DECKH, W, LW, XU, XDK, XKE, XHW, XB, XWC, XHE, E, ZPN, ZDN, ZN, ZDU, ZWC, ZS, ZB2, ZP, ZST, ZH, ZLF, ZF, D, WIN, LAWN, STEPS, XPE, XPW } from './tewkes_plan.js';
 import { buildHouse } from './tewkes_house.js';
@@ -29,22 +30,25 @@ import { buildRooms } from './tewkes_rooms.js';
 import { buildGarden } from './tewkes_garden.js';
 import { buildStreet } from './tewkes_street.js';
 import { wireDoors } from './sandybay_garden.js';
+import { has } from './stand.js';
+import { dressSigns } from './hang.js';
 import { CabDoor, SlideDrawer, LidHinge } from './tewkes_open.js';
 
 const _skyV = new THREE.Vector3();
 const SC = 1.1;          // (the whole place is built at the plan's size, then made a tenth bigger across the ground: see the end)
 const FAM = (n) => `./assets/family/${n}.glb`;
 
-export function buildTewkesRoad(scene) {
+export async function buildTewkesRoad(scene, sel = {}) {
   // Fling the Family gets a long landing strip east over next door's back garden (the mode's picked before the level's built: menu.js keeps it)
-  const FLING = (() => { try { const m = JSON.parse(localStorage.getItem('xm_menu') || 'null'); if (m && m.mode) return m.mode === 'fling'; } catch (e) {} return new URLSearchParams(location.search).get('mode') === 'fling'; })();
+  const FLING = sel.mode ? sel.mode === 'fling' : (() => { try { const m = JSON.parse(localStorage.getItem('xm_menu') || 'null'); if (m && m.mode) return m.mode === 'fling'; } catch (e) {} return new URLSearchParams(location.search).get('mode') === 'fling'; })(); await step();
   const B = { x0: -13, x1: FLING ? 31 : 13.5, z0: -17, z1: 17 };
-  const k = new Kit(scene, { ...B, y1: 9 });
+  const k = new Kit(scene, { ...B, y1: 9 }); k.big = SC;      // (hang.js: how much bigger it's made at the end)
   if (/[?&]audit=1/.test(location.search)) { const rec = window.__boxes = [], b0 = k.box.bind(k);
     k.box = (w, h, d, x, y, z, color, opts = {}) => { const st = (new Error().stack || '').split('\n').slice(2).find(l => /tewkes_(rooms|garden|house|street|furn)\.js/.test(l)) || ''; if (Math.min(w, h, d) > 0.015 && !(opts && opts.rot && (opts.rot[0] || opts.rot[2]))) { const ry = opts && opts.rot ? opts.rot[1] : 0, c = Math.abs(Math.cos(ry)), s2 = Math.abs(Math.sin(ry)), hx = (c * w + s2 * d) / 2, hz = (s2 * w + c * d) / 2; rec.push({ x0: x - hx, x1: x + hx, y0: y - h / 2, y1: y + h / 2, z0: z - hz, z1: z + hz, site: st.trim().replace(/^at /, '').replace(/https?:\/\/[^/]+\//, '').replace(/\?v=[^:]*/, '') }); } const r = b0(w, h, d, x, y, z, color, opts); return r; }; }
   const Q = new Quads(scene), fl = new FairyLights(k), photos = [];
   // (?audit=1: every merged part and every flat pane remembers which line made it, for the overlap audit: window.__prims / window.__quads)
   const AUD = /[?&]audit=1/.test(location.search), site = () => { const ls = (new Error().stack || '').split('\n').slice(2).filter(l => { if (!/tewkes_(rooms|garden|house|street|furn|props|open|bung)\.js|levels\/tewkes\.js/.test(l) || /auditPush/.test(l)) return false; const m = l.match(/levels\/tewkes\.js[^:]*:(\d+):/); return !(m && +m[1] < 60); }).slice(0, 2).map(l => { const m = l.match(/([\w]+\.js)[^:]*:(\d+):\d+/); return m ? m[1] + ':' + m[2] : '?'; }); return ls.join('<') || '?'; };
+  await step();
   if (AUD) { const wrap = (arr) => { if (!arr || arr.__aud) return arr; const p0 = arr.push; arr.push = function auditPush(...gs) { for (const g of gs) if (g && g.userData && !g.userData.auditSite) g.userData.auditSite = site(); return p0.apply(this, gs); }; arr.__aud = true; return arr; };
     let P0 = wrap(k.parts); Object.defineProperty(k, 'parts', { get: () => P0, set: (v) => { P0 = wrap(v); }, configurable: true });
     const tb0 = k.texBox.bind(k); k.texBox = (...a) => { const m = tb0(...a); if (m) m.userData.auditSite = site(); return m; }; const lb0 = k.label.bind(k); k.label = (...a) => { const m = lb0(...a); if (m) m.userData.auditSite = site(); return m; };
@@ -53,20 +57,21 @@ export function buildTewkesRoad(scene) {
   const PI = Math.PI, LAMPC = 0xffe6b8;
   const faceRy = (x, z, tx, tz) => Math.atan2(-(tx - x), -(tz - z));     // the Kit's chairs: ry so it faces (tx, tz)
   const yawTo = (x, z, tx, tz) => Math.atan2(tx - x, tz - z);            // a person's yaw / a piece's facing toward (tx, tz)
+  await step();
   const soft = (b) => { b.soft = true; return b; };
 
   // ---------------- materials and textures ----------------
-  const BRICK = brickTex(), FENCE = fenceTex();
+  const BRICK = surf('brick', 0.6, brickTex); await step();
   const WHITE = 0xf4f2ec, PAINT = 0xefe6d4, SKIRT = 0xf6f2e8, OAK = 0x6a4022, MAHOG = 0x5a2a1a, BRASS = 0xc9a24a;
-  const glassMat = new THREE.MeshBasicMaterial({ color: 0xcfe6ff, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide });
-  const laceMat = new THREE.MeshLambertMaterial({ map: TX.laceTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide });
+  const glassMat = new THREE.MeshBasicMaterial({ color: 0xcfe6ff, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide }); await step();
+  const laceMat = new THREE.MeshLambertMaterial({ map: TX.laceTex(), transparent: true, depthWrite: false, side: THREE.DoubleSide }); await step();
   const frostMat = new THREE.MeshLambertMaterial({ map: TX.frostedGlassTex(), side: THREE.DoubleSide });
+  await step();
   const darkGlass = new THREE.MeshLambertMaterial({ map: skyGlassTex(), color: 0xffffff });
-  const winMats = [0, 1, 2, 3, 4, 5].map(v => new THREE.MeshBasicMaterial({ map: TX.bungWindowTex(v), color: 0xd8d0c4 }));
-  const roofMat = new THREE.MeshLambertMaterial({ map: rep(TX.roofTileTex(0)), side: THREE.DoubleSide });
-  const roofMats = [1, 2, 3, 0].map(v => new THREE.MeshLambertMaterial({ map: rep(TX.roofTileTex(v)), side: THREE.DoubleSide }));
-  const ceilMat = new THREE.MeshLambertMaterial({ map: rep(TX.artexTex()), color: 0xf6f0e4, emissive: 0x4a4236 });
-  const brickMat = new THREE.MeshLambertMaterial({ map: rep(brickTex()), side: THREE.DoubleSide });
+  const winMats = [0, 1, 2, 3, 4, 5].map(v => new THREE.MeshBasicMaterial({ map: TX.bungWindowTex(v), color: 0xd8d0c4 })); await step();
+  const roofOf = (v) => matFor('rooft', 2.6, () => new THREE.MeshLambertMaterial({ map: rep(TX.roofTileTex(v)), side: THREE.DoubleSide }), { side: THREE.DoubleSide }, ['#764d3b', '#844533', '#5a4337', '#5f5c5a'][v]), roofMat = roofOf(0);
+  const roofMats = [roofOf(1), roofOf(2), roofOf(3), roofMat]; await step();
+  const brickMat = matFor('brick', 0.6, () => new THREE.MeshLambertMaterial({ map: rep(brickTex()), side: THREE.DoubleSide }), { side: THREE.DoubleSide }); await step();
   const wreathMat = new THREE.MeshLambertMaterial({ map: TX.wreathTex(), alphaTest: 0.5, side: THREE.DoubleSide });
 
   // ---- walls with holes, wallpaper, trim (holes: [s0, s1, y0, y1] along the wall)
@@ -84,7 +89,7 @@ export function buildTewkesRoad(scene) {
     for (const [s0, s1, b0, b1] of rects(a0, a1, y0, y1, holes)) {
       const len = s1 - s0, mid = (s0 + s1) / 2, hh = b1 - b0, my = (b0 + b1) / 2;
       const w = axis === 'x' ? len : t, d = axis === 'x' ? t : len, x = axis === 'x' ? mid : c, z = axis === 'x' ? c : mid, bl = block && b0 < 0.5;
-      if (tex) k.texBox(w, hh, d, x, my, z, tex, { tile: tex === BRICK ? 0.6 : tile, collide: true, block: bl }); else k.box(w, hh, d, x, my, z, color, { collide: true, block: bl });
+      if (tex) k.texBox(w, hh, d, x, my, z, tex, { tile: tex === BRICK ? 0.6 : tile, collide: true, block: bl }); else k.box(w, hh, d, x, my, z, color, { collide: true, block: bl, paint: true });
     }
     if (block && y0 < 0.5) for (const [s0, s1, h0] of holes) if (h0 > 0.3 && s1 > a0 && s0 < a1) k.blockers.push(axis === 'x' ? { x0: s0, x1: s1, z0: c - t / 2, z1: c + t / 2, y1: 2.4 } : { x0: c - t / 2, x1: c + t / 2, z0: s0, z1: s1, y1: 2.4 });
     // (a wall's always solid to you, however short a piece of it is: never 'soft' like a chair. upTo: a low course with more wall
@@ -96,7 +101,7 @@ export function buildTewkesRoad(scene) {
     for (const [s0, s1, b0, b1] of rects(a0, a1, y0, y1, holes)) {
       const len = s1 - s0, mid = (s0 + s1) / 2, hh = b1 - b0, my = (b0 + b1) / 2;
       const w = axis === 'x' ? len : T0, d = axis === 'x' ? T0 : len, x = axis === 'x' ? mid : c, z = axis === 'x' ? c : mid;
-      if (typeof look === 'number') k.box(w, hh, d, x, my, z, look); else k.texBox(w, hh, d, x, my, z, look, { tile });
+      if (typeof look === 'number') k.box(w, hh, d, x, my, z, look, { paint: true }); else k.texBox(w, hh, d, x, my, z, look, { tile });
     }
   }
   function trim(axis, f, a0, a1, dir, holes = [], { dado = 0, rail = 0, ceil = CEIL, cove = true } = {}) {
@@ -119,7 +124,7 @@ export function buildTewkesRoad(scene) {
   function wsign(axis, f, dir, a, y, w, h, text, opts = {}) {
     const o = opts.off ?? 0.012, board = opts.board;
     const pos = axis === 'x' ? [a, y, f + dir * o] : [f + dir * o, y, a], ry = axis === 'x' ? (dir > 0 ? 0 : PI) : (dir > 0 ? PI / 2 : -PI / 2);
-    if (board != null) axis === 'x' ? k.box(w + 0.05, h + 0.05, 0.015, a, y, f + dir * 0.0075, board) : k.box(0.015, h + 0.05, w + 0.05, f + dir * 0.0075, y, a, board);
+    if (board != null && !has('xd-sign-oak')) axis === 'x' ? k.box(w + 0.05, h + 0.05, 0.015, a, y, f + dir * 0.0075, board) : k.box(0.015, h + 0.05, w + 0.05, f + dir * 0.0075, y, a, board);
     return k.label(text, w, h, board != null ? (axis === 'x' ? [a, y, f + dir * 0.017] : [f + dir * 0.017, y, a]) : pos, [0, ry, opts.tilt || 0], opts);
   }
   // a framed family photo on a wall (painted from their own 3D scans once those load)
@@ -134,9 +139,9 @@ export function buildTewkesRoad(scene) {
   function standPhoto0(x, y, z, ry, w, h, who, bg, caption, frameCol = BRASS) {
     const sl = photoSlot(w > h ? 320 : 240, w > h ? 250 : 320, { who: who.map(FAM), bg, caption }); photos.push(sl);
     const fx = Math.sin(ry), fz = Math.cos(ry);
-    k.box(w + 0.03, h + 0.03, 0.015, x - fx * 0.004, y + h / 2 + 0.015, z - fz * 0.004, frameCol, { rot: [-0.12, ry, 0] });
+    photoFrame(k, [x, y + h / 2 + 0.015, z], ry, w, h, frameCol);
     k.label('photo', w, h, [x + fx * 0.012, y + h / 2 + 0.015, z + fz * 0.012], [-0.12, ry, 0], { tex: sl.tex });
-    { const g = new THREE.BoxGeometry(0.02, h * 0.7, 0.012); g.rotateX(0.35); k.parts.push(part(g, frameCol, [x - fx * 0.06, y + h * 0.33, z - fz * 0.06], [0, ry, 0])); }   // the strut at the back
+    photoStrut(k, [x - fx * 0.06, y + h * 0.33, z - fz * 0.06], ry, h);   // the strut at the back
   }
   // a window in a hole: glazing, a white uPVC frame (a top opener), sill, nets on the room side
   function glaze(axis, c, s0, s1, y0, y1, { frame: fc = WHITE, nets = 0, netSide = 1, bars = 1, sill = true, t = 0.25, mat = glassMat } = {}) {
@@ -170,33 +175,37 @@ export function buildTewkesRoad(scene) {
     if (lights) { const [x, yy, z] = P(0.05), ax = axis === 'x'; fl.string(ax ? [x - w / 2 - 0.05, yy + h / 2 + 0.06, z] : [x, yy + h / 2 + 0.06, z - w / 2 - 0.05], ax ? [x + w / 2 + 0.05, yy + h / 2 + 0.06, z] : [x, yy + h / 2 + 0.06, z + w / 2 + 0.05], Math.round(w * 6), { sag: 0.06, colors: lights, halo: true }); }
   }
   // flat polygon floors with UVs in metres (several polygons, one mesh)
+  const FLOORS = new Map(), LIFT = { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 };      // (every floor of the same stuff wears the same material)
   function polyFloor(polys, tex, y, tile) {
     const geos = polys.map(pts => { const sh = new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z))); const g = new THREE.ShapeGeometry(sh); g.rotateX(-PI / 2);
       const p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / tile, p.getZ(i) / tile); g.translate(0, y, 0); return g; });
-    const t = tex.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    const m = new THREE.Mesh(mergeG(geos), new THREE.MeshLambertMaterial({ map: t, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 })); scene.add(m); return m;
+    let mt = FLOORS.get(tex.uuid); if (!mt) { let t = tex; if (!t.isSurf) { t = tex.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; } FLOORS.set(tex.uuid, mt = surfMat(t, LIFT)); }
+    const m = new THREE.Mesh(mergeG(geos), mt); scene.add(m); return m;
   }
   function mergeG(list) { const g = list.length === 1 ? list[0] : BGU.mergeGeometries(list.map(x => x.index ? x.toNonIndexed() : x), false); g.computeBoundingSphere(); return g; }
   // icicle lights along a gutter
   function icicles(x0, x1, z, col, n, y = 2.46) { for (let i = 0; i < n; i++) { const x = x0 + (i + 0.5) * (x1 - x0) / n, drop = [1, 2, 3, 1, 2][i % 5]; for (let j = 0; j < drop; j++) fl.add(x, y - j * 0.09, z, col, 0.02, j === 0 && i % 2 === 0); } }
 
+  await step();
   // ======================================================== SKY, SUN, THE WIDER WORLD
   const SUN_DIR = new THREE.Vector3(-0.62, 0.4, -0.68).normalize();      // a low winter sun in the south-west, over the back gardens
-  const skyRig = new THREE.Group(); scene.add(skyRig);
+  const skyRig = new THREE.Group(); skyRig.userData.withEye = true; scene.add(skyRig);      // (centred on whichever eye's looking: stereo.js)
   const sky = new Sky(); sky.scale.setScalar(30); sky.renderOrder = -100; sky.frustumCulled = false;
   Object.assign(sky.material.uniforms.turbidity, { value: 3.2 }); sky.material.uniforms.rayleigh.value = 1.6;
   sky.material.uniforms.mieCoefficient.value = 0.004; sky.material.uniforms.mieDirectionalG.value = 0.85; sky.material.uniforms.sunPosition.value.copy(SUN_DIR);
   sky.material.fragmentShader = sky.material.fragmentShader.replace('#include <tonemapping_fragment>', 'gl_FragColor.rgb *= 0.4;\n#include <tonemapping_fragment>');
-  skyRig.add(sky);
+  skyRig.add(sky); await step();
   const clouds = new THREE.Mesh(new THREE.SphereGeometry(34, 32, 16, 0, PI * 2, 0, PI * 0.52), new THREE.MeshBasicMaterial({ map: cloudTex(), side: THREE.BackSide, transparent: true, depthWrite: false, fog: false }));
+  await step();
   clouds.renderOrder = -98; clouds.frustumCulled = false; skyRig.add(clouds);
   sky.onBeforeRender = (r, sc, cam) => { _skyV.setFromMatrixPosition(cam.matrixWorld); if (skyRig.position.distanceToSquared(_skyV) > 1e-6) { skyRig.position.copy(_skyV); skyRig.updateMatrixWorld(true); } };
-  const ground = k.floor(-70, -70, 70, 70, TX.frostGrassTex(), -0.004, 2.2);
+  const ground = k.floor(-70, -70, 70, 70, surf('frost', 2.2, TX.frostGrassTex), -0.004, 2.2);
 
   // LOOSE THINGS (room.loose): small props built as their own mesh (not merged into the room), so they can be picked up. build() runs
   // the usual code; whatever it makes (parts, labels, meshes) becomes one mesh centred on itself, its labels and meshes children of it
   const looseList = [];
   let seatN = 0;
+  await step();
   const loose = (kind, name, mass, build) => { const saved = k.parts, nB = k.blockers.length, nC = k.colliders.length, n0 = scene.children.length, s0 = k.seats.length; k.parts = []; build(); const seatsIn = k.seats.slice(s0); for (const st of seatsIn) st.id = st.id || 'tewkes-seat-' + (++seatN); const parts = k.parts; k.parts = saved; k.blockers.length = nB; k.colliders.length = nC;
     const extra = scene.children.slice(n0); if (!parts.length && !extra.length) return null;
     const box = new THREE.Box3(); for (const g of parts) { g.computeBoundingBox(); box.union(g.boundingBox); } for (const o of extra) box.expandByObject(o); const c = box.getCenter(new THREE.Vector3());
@@ -206,42 +215,48 @@ export function buildTewkesRoad(scene) {
     const e = { mesh, kind, name, mass }; if (seatsIn.length) { e.seatId = seatsIn[0].id; if (seatsIn.length > 1) e.seatIds = seatsIn.map(st => st.id); for (const st of seatsIn) st.loose = name; }
     looseList.push(e); return mesh; };
 
+  await step();
   // ======================================================== THE HOUSE, ROOM BY ROOM, THE GARDENS, THE STREET
   const C = { fling: FLING, k, Q, fl, scene, photos, R, PI, LAMPC, faceRy, yawTo, soft, wall, skin, trim, arch, wsign, photo, standPhoto, glaze, drapes, appliedWin, polyFloor, icicles, loose, shade: TX_shade,
-    mats: { glassMat, laceMat, frostMat, darkGlass, winMats, roofMat, roofMats, brickMat, wreathMat, BRICK, FENCE },
+    mats: { glassMat, laceMat, frostMat, darkGlass, winMats, roofMat, roofMats, brickMat, wreathMat, BRICK },
     late: [] };      // (C.late: blockers added once the walking map's made, like the garden room doors': they keep your eye off something hung on a wall (blinds, curtains), the family's routes left as they were)
-  const H = buildHouse(C);
-  const RM = buildRooms(C, H);
-  const G = buildGarden(C, H);
-  const ST = buildStreet(C, H);
+  const H = await buildHouse(C);
+  const RM = await buildRooms(C, H);
+  const G = await buildGarden(C, H);
+  const ST = await buildStreet(C, H);
 
+  await step();
   // ======================================================== FINISH
   // every seat sits inside its own (soft) footprint, so people walk up to it and then glide back on to it (sat down properly)
   // rather than walking right on to the seat point and standing in the chair (the dining chairs had none)
   for (const st of k.seats) { if (!k.blockers.some(b => st.x > b.x0 && st.x < b.x1 && st.z > b.z0 && st.z < b.z1)) k.blockers.push({ x0: st.x - 0.22, x1: st.x + 0.22, z0: st.z - 0.22, z1: st.z + 0.22, y1: st.h + 0.4, soft: true }); }
   // small things never stop the player (they're soft: you slide past); the family still walk round them on the nav grid
   for (const b of k.blockers) { const w = b.x1 - b.x0, d = b.z1 - b.z0; if (!b.hard && Math.max(w, d) <= 0.8 && w * d <= 0.5 && (b.y1 ?? 0.5) < 1.9) b.soft = true; }
-  Q.build();
+  Q.build(); await step();
   // which room a point's in (the furniture is merged one room at a time; signs are only drawn from their own room or through its doorways)
   const RECTS = [['hall', XHW, ZH, XHE, ZF], ['bath', XHE, ZH, E, ZF], ['bed2', XB, ZB2, E, ZH], ['nan', XWC, ZN, E, ZB2], ['ens', XKE, ZN, XWC, ZWC], ['inner', XKE, ZWC, XWC, ZB2], ['inner', XKE, ZB2, XB, ZP],
     ['kitchen', XDK, ZN, XKE, ZS], ['util', W, ZDU, XDK, ZS], ['dining', W, ZDN, XDK, ZDU], ['groom', W, ZPN, XDK, ZDN], ['study', W, ZS, LW, ZST], ['living', LW, ZS, XB, ZLF]];
   const roomAt = (x, z, y) => { if (y > EAVE + 0.05) return null; for (const [n, x0, z0, x1, z1] of RECTS) if (x > x0 - 0.04 && x < x1 + 0.04 && z > z0 - 0.04 && z < z1 + 0.04) return n; return null; };
+  await step();
   if (window.__boxes) window.__prims = k.parts.map(g => { g.computeBoundingBox(); const b = g.boundingBox; return { min: b.min.toArray(), max: b.max.toArray(), site: g.userData.auditSite || null, c: g.attributes.color ? [g.attributes.color.array[0], g.attributes.color.array[1], g.attributes.color.array[2]] : null }; });   // (the detail audit)
   const interiorMeshes = new Set();
   { const groups = new Map(), c = new THREE.Vector3();
     for (const g of k.parts) { g.computeBoundingBox(); g.boundingBox.getCenter(c); const r = roomAt(c.x, c.z, c.y), key = r || ('out' + Math.floor((c.x + 12) / 24) + ',' + Math.floor((c.z + 12) / 24));
-      (groups.get(key) || groups.set(key, []).get(key)).push(g); }
-    for (const [key, list0] of groups) { const list = windyMerge(scene, list0, key); if (!list.length) continue; const m = new THREE.Mesh(merge(list), vcLambert); m.name = 'tewkes ' + key; scene.add(m); if (!key.startsWith('out')) interiorMeshes.add(m); }      // (the plants on their own, in the wind: kit.js windyMerge)
-    k.parts = []; windyFlush(scene); }
+      (groups.get(key) || groups.set(key, []).get(key)).push(g); await step(); }
+    for (const [key, list0] of groups) { await step(); const list = windyMerge(scene, list0, key); await step(); if (!list.length) continue; const walls = list.filter(g => g.userData.paint); walls.forEach(paintMark); const m = new THREE.Mesh(merge(list), walls.length ? PAINTED() : vcLambert); await step(); m.name = 'tewkes ' + key; scene.add(m); if (!key.startsWith('out')) interiorMeshes.add(m); }      // (the plants on their own, in the wind: kit.js windyMerge)
+    k.parts = []; windyFlush(scene); await step(); }
   fl.build(scene);
-  const room = k.finish({
-    name: "Nan's old house (Tewkes Road)",
+  await step();
+  dressSigns(k); await step();      // (the notices' pins and tape, the signs' boards)
+  const room = await k.finish({
+    name: 'Tewkes Road',
     sky: 0xd8e4f4, ground: 0x7a8a6a, hemiI: 1.25, sun: 0xffd8a8, sunI: 2.4, sunPos: [SUN_DIR.x * 30, SUN_DIR.y * 30, SUN_DIR.z * 30], ambient: 0.42,
     start: { x: 0, z: 1.05, yaw: 0 },      // (on the front step: the bed comes right up to it)
     board: { x: -0.2, y: 1.5, z: -5.2, ry: 0 },
     startFood: ['mince', 'cookie', 'can', 'crisps', 'chicken', 'sausageroll', 'cookie', 'can', 'pizza', 'burger'],
     spotCount: 30,
   });
+  await step();
   // the deck (a step up from the garden), its steps down to the lawn, the step out of the back door
   const onDeck = (x, z) => x > XDK && x < 0.04 && z > ZPN && z < ZN;
   room.floorAt = (x, z) => {
@@ -250,6 +265,7 @@ export function buildTewkesRoad(scene) {
     if (x > STEPS.x0 && z > STEPS.z0 && z < STEPS.z1) return x < -0.33 ? DECKH * 2 / 3 : DECKH / 3;
     return DECKH;
   };
+  await step();
   // little pockets nobody can walk to are closed off, so nobody's put down there
   { const n = room.nav, seen = new Uint8Array(n.free.length), st = [n.nearestFree(room.start.x, room.start.z)]; seen[st[0]] = 1;
     while (st.length) { const c = st.pop(), i = c % n.nx, j = Math.floor(c / n.nx); for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= n.nx || b >= n.nz) continue; const m = b * n.nx + a; if (n.free[m] && !seen[m]) { seen[m] = 1; st.push(m); } } }
@@ -259,17 +275,19 @@ export function buildTewkesRoad(scene) {
   room.shadows = true;
   const sun = room.sun; sun.castShadow = true; sun.target.position.set(0, 0, -4); scene.add(sun.target); sun.position.copy(SUN_DIR).multiplyScalar(30).add(sun.target.position);
   Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, near: 2, far: 70 }); sun.shadow.camera.updateProjectionMatrix();
+  await step();
   sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3;
   // the textured walls, roofs and fences: merged by material in 24m blocks (kit.js made 8m ones)
   { const groups = new Map(), c = new THREE.Vector3(), skip = new Set([sky, clouds, ground]);
     scene.updateMatrixWorld(true);
-    for (const o of [...scene.children]) { if (!o.isMesh || o.isInstancedMesh || skip.has(o) || o.userData.sign || o.userData.tv || o.userData.keep || interiorMeshes.has(o) || Array.isArray(o.material) || o.material === vcLambert || !o.geometry.attributes.uv || o.geometry.morphAttributes.position) continue;
+    for (const o of [...scene.children]) { if (!o.isMesh || o.isInstancedMesh || skip.has(o) || o.userData.sign || o.userData.tv || o.userData.keep || interiorMeshes.has(o) || Array.isArray(o.material) || o.material === vcLambert || o.material === PAINTED() || !o.geometry.attributes.uv || o.geometry.morphAttributes.position) continue;
       if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); c.copy(o.geometry.boundingBox.getCenter(new THREE.Vector3())).applyMatrix4(o.matrixWorld);
       const key = o.material.uuid + ':' + Math.floor((c.x + 12) / 24) + ',' + Math.floor((c.z + 12) / 24); (groups.get(key) || groups.set(key, []).get(key)).push(o); }
     for (const list of groups.values()) { if (list.length < 2) continue;
       const geos = list.map(o => { const g = (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()).applyMatrix4(o.matrixWorld); for (const a of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(a)) g.deleteAttribute(a); if (!g.attributes.normal) g.computeVertexNormals(); g.clearGroups(); return g; });
       const g = BGU.mergeGeometries(geos, false); if (!g) continue; g.computeBoundingSphere();
       const m = new THREE.Mesh(g, list[0].material); m.renderOrder = list[0].renderOrder; scene.add(m); for (const o of list) { scene.remove(o); o.geometry.dispose(); } } }
+  await step();
   // who casts the sun's shadow: the outside of things (walls, roofs, fences, trees, cars, people), not the furniture under the roof, floors, glass or signs
   const NOSHADOW = new Set([laceMat, glassMat, H.blindMat, H.doorMat]);
   scene.traverse(o => { if (!o.isMesh || o === sky || o === clouds) return; o.receiveShadow = true;
@@ -281,6 +299,7 @@ export function buildTewkesRoad(scene) {
   { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: sunGlowTex(), color: 0xffe8c8, transparent: true, depthWrite: false, fog: false }));
     sp.position.copy(SUN_DIR).multiplyScalar(28); sp.scale.setScalar(8); sp.renderOrder = -97; sp.frustumCulled = false; skyRig.add(sp);
     room.skyRefs = { sky, sunSprite: sp, clouds }; }
+  await step();
   room.indoors = (x, z) => RECTS.some(([, x0, z0, x1, z1]) => x > x0 && x < x1 && z > z0 && z < z1) || G.indoors(x, z);
   // SIGNS BY DISTANCE: a small sign is only drawn within the distance it could be read from (about 28 times the size of its
   // lettering); one inside a room only when you're in that room or could see it through one of the room's openings
@@ -289,6 +308,7 @@ export function buildTewkesRoad(scene) {
   // each room's openings ([plane axis ('x': the plane x = c), c, a0, a1]): found from the plan, every door and window and the open doorways
   const PORT = {};
   const addPort = (ax, c, a0, a1) => { const m = (a0 + a1) / 2, P = (o) => ax === 'x' ? [c + o, m] : [m, c + o]; for (const o of [-0.3, 0.3]) { const [x, z] = P(o), r = roomAt(x, z, 1.0); if (r) (PORT[r] = PORT[r] || []).push([ax, c, a0, a1]); } };
+  await step();
   for (const o of [...Object.values(D), ...Object.values(WIN)]) addPort(o.ax === 'x' ? 'z' : 'x', o.c, o.a0, o.a1);
   addPort('x', XKE, ZS, ZP); addPort('x', XDK, ZDN, ZN); addPort('x', W, ZDN, ZDU); addPort('z', ZDN, W, XDK);
   for (const s of signs) { const r = roomAt(s.p.x, s.p.z, 1.0); s.room = PORT[r] ? r : null; s.m = Math.max(...s.o.userData.size) / 2 + 0.15; }
@@ -297,6 +317,7 @@ export function buildTewkesRoad(scene) {
   const camP = new THREE.Vector3(); let signT = 0;
   const signLOD = () => { const c = room.camera; if (!c) return; c.getWorldPosition(camP); camP.x /= SC; camP.z /= SC; const here = roomAt(camP.x, camP.z, 1.0);
     for (const s of signs) { const v = s.p.distanceToSquared(camP) < s.d2; if (s.o.visible !== v) s.o.visible = v; } };     // (by distance only, and never closer than 16 m: walking round, a sign never vanishes)
+  await step();
   room.signLOD = signLOD;
   const baseUpdate = room.update.bind(room); let shT = 0;
   room.update = (dt) => { baseUpdate(dt); fl.update(room.t); G.update && G.update(dt, room.t); RM.update && RM.update(dt); if ((signT -= dt) <= 0) { signT = 0.2; signLOD(); }
@@ -305,6 +326,7 @@ export function buildTewkesRoad(scene) {
   // Nan's place: the seat nearest her tin (on the sofa: taken out of the others' seats)
   const quizSeats = RM.quizSeats.slice(); let hostSeat;
   { let bi = 0, bd = Infinity; quizSeats.forEach((q, i) => { const d = Math.hypot(q.x - RM.stash.x, q.z - RM.stash.z); if (d < bd) { bd = d; bi = i; } }); hostSeat = quizSeats.splice(bi, 1)[0]; }
+  await step();
   // ---- what the game needs to know about the place
   room.zones = {
     lounge: { x0: LW, x1: XB, z0: ZS, z1: ZLF }, hall: { x0: XHW, x1: XHE, z0: ZH, z1: ZF }, dining: { x0: W, x1: XDK, z0: ZDN, z1: ZDU },
@@ -318,6 +340,7 @@ export function buildTewkesRoad(scene) {
     tv: RM.tv,          // (a PlaneGeometry at (x, y, z) with rotation.y = ry faces the room)
     stand: RM.STAND,
   };
+  await step();
   room.dinner = { seats: RM.dinnerSeats.map(s => ({ x: s.x, z: s.z, yaw: s.yaw, h: s.h })), table: { ...RM.table } };
   room.kitchen = RM.kitchen;
   room.stash = RM.stash; room.tree = { x: RM.tree.x, z: RM.tree.z }; room.drinks = RM.drinks;
@@ -325,6 +348,7 @@ export function buildTewkesRoad(scene) {
   if (FLING) { const zm = (LAWN.z0 + LAWN.z1) / 2; room.flingLane = { x0: LAWN.x0 + 0.3, z0: zm, x1: FLANE.x1 - 0.4, z1: zm, w: 2.9 }; room.lawn = { x0: LAWN.x0, x1: FLANE.x1, z0: FLANE.z0, z1: FLANE.z1 }; room.flingLawn = { ...room.lawn }; }
   room.familyPhotos = photos;
   room.fairyLights = fl;
+  await step();
   // where the family may be put or wander on their own: the house, the deck, the back garden, the side path (never the front or the road)
   room.roamArea = [...RECTS.map(([, x0, z0, x1, z1]) => ({ x0, z0, x1, z1 })), room.zones.deck, room.zones.garden, room.zones.side];      // (not the front: nobody starts or wanders out there)
   if (FLING) room.roamArea.push({ x0: XPE, x1: FLANE.x1, z0: FLANE.z0, z1: FLANE.z1 });
@@ -333,10 +357,11 @@ export function buildTewkesRoad(scene) {
   room.auditRects = RECTS;
   room.audit = { openings: [...Object.values(D), ...Object.values(WIN)].map(o => ({ ...o, y0: o.y0 ?? 0, y1: o.y1 ?? 2.05 })), wallItems: H.wallItems };
   room.activities = [{ x: hostSeat.x, z: hostSeat.z, yaw: hostSeat.yaw, pose: 'sit' }, ...quizSeats.slice(0, 4).map(s => ({ x: s.x, z: s.z, yaw: s.yaw, pose: 'sit' })), ...RM.activities, ...G.activities];
+  await step();
   // ---- THE WHOLE PLACE A TENTH BIGGER across the ground (the rooms, the furniture's footprint, the garden, the street), the heights left
   // as they are (2.4 m ceilings, 2.05 m doors, 0.9 m worktops): everything in the scene goes in one group, and every position the game
   // reads is scaled to match (and the ones it hands back are scaled back down where the plan's own numbers are used)
-  { const world = new THREE.Group(); world.scale.set(SC, 1, SC); for (const o of [...scene.children]) if (o !== skyRig) world.add(o); scene.add(world); world.updateMatrixWorld(true);
+  { const world = new THREE.Group(); world.scale.set(SC, 1, SC); world.userData.still = true; for (const o of [...scene.children]) if (o !== skyRig) world.add(o); scene.add(world); world.updateMatrixWorld(true);
     const done = new Set(), sp = (o) => { if (!o || done.has(o)) return; done.add(o); if (typeof o.x === 'number') o.x *= SC; if (typeof o.z === 'number') o.z *= SC; for (const kk of ['x0', 'x1', 'z0', 'z1']) if (typeof o[kk] === 'number') o[kk] *= SC; };
     for (const b of room.blockers) sp(b); for (const c of room.colliders) { sp(c.min); sp(c.max); } for (const st of room.seats) sp(st); for (const v of room.spawns) sp(v); for (const f of room.fixedSpawns || []) sp(f.pos);
     sp(room.bounds); sp(room.start); sp(room.gardenStart); sp(room.lawn); sp(room.stash); sp(room.tree); sp(room.drinks); sp(room.gate); sp(room.flingLane); sp(room.flingLawn);
@@ -366,6 +391,7 @@ export function buildTewkesRoad(scene) {
     for (const z of Object.values(room.zones)) { const c = room.nav.nearestFree((z.x0 + z.x1) / 2, (z.z0 + z.z1) / 2); if (c >= 0) { const v = room.nav.center(c); z.spot = { x: v.x, z: v.y }; } }      // (where the dev panel's PLACES land you: the clear floor nearest each zone's middle, not in the dining table)
     room.blockers.push(...(H.doorBlocks || []), ...C.late); const tsp = room.nav.sampleSpots(160).filter(q => room.inRoam(q.x, q.y)); room.tommySpots = (tsp.length >= 6 ? tsp : room.nav.sampleSpots(400).filter(q => room.inRoam(q.x, q.y))).slice(0, 40);
     room.scale = SC; G.scale = SC; room.world = world; }
+  await step();
   // ---- ANCHORS for the little details (js/xmas/details*.js): named places, all in world coordinates (after the 1.1 scale)
   { const P = (x, y, z) => ({ x: x * SC, y, z: z * SC }), seg = (r) => ({ a: P(...r.a), b: P(...r.b), out: r.out ? { x: r.out[0], z: r.out[1] } : undefined }), wp = (o) => { o.updateWorldMatrix(true, false); return new THREE.Vector3().setFromMatrixPosition(o.matrixWorld); };
     const st = RM.sinkTap, ct = RM.coffee, A = room.anchors = {};
@@ -386,6 +412,7 @@ export function buildTewkesRoad(scene) {
     A.noDetail = [[D.back.a0 - 0.1, D.back.a1 + 0.1, ZN - 0.35, ZN + 0.35], [D.front.a0 - 0.1, D.front.a1 + 0.1, ZF - 0.35, ZF + 0.35]].map(([x0, x1, z0, z1]) => ({ x0: x0 * SC, x1: x1 * SC, z0: z0 * SC, z1: z1 * SC, y0: 0, y1: 2.2, why: 'a doorway' }));
     for (const b of RM.noDetail || []) A.noDetail.push({ x0: b.x0 * SC, x1: b.x1 * SC, z0: b.z0 * SC, z1: b.z1 * SC, y0: b.y0, y1: b.y1, why: b.y1 - b.y0 < 0.5 ? 'the sideboard (the memorial photos)' : 'inside a fridge (it has real things in it)' });
     A.kettle = RM.kettleMesh ? looseList.find(e => e.mesh === RM.kettleMesh) || null : null; }
+  await step();
   for (const e of looseList) if (/^(Max|Archie|Grandad)$/.test(e.name)) e.keepsake = true;      // (the memorial frames: PLACE, never thrown; they go back home)
   room.loose = looseList;
   wireDoors(room, [...(H.doors || []), ...(RM.doors || []), ...(G.doors || [])]);
@@ -414,6 +441,6 @@ function sunGlowTex() {
 function cloudTex() {
   const W = 512, H = 128, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
   let s = 99; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  for (let i = 0; i < 70; i++) { const x = r() * W, y = H * (0.35 + r() * 0.55), w = 30 + r() * 90, h = 4 + r() * 10 * (y / H); const gr = g.createRadialGradient(x, y, 0, x, y, w); gr.addColorStop(0, `rgba(255,252,248,${0.25 + r() * 0.35})`); gr.addColorStop(1, 'rgba(255,252,248,0)'); g.fillStyle = gr; g.save(); g.translate(x, y); g.scale(1, h / w); g.beginPath(); g.arc(0, 0, w, 0, 7); g.fill(); g.restore(); }
+  for (let i = 0; i < 70; i++) { const x = r() * W, y = H * (0.35 + r() * 0.55), w = 30 + r() * 90, h = 4 + r() * 10 * (y / H); const gr = g.createRadialGradient(x, y, 0, x, y, w); gr.addColorStop(0, `rgba(255,252,248,${0.25 + r() * 0.35})`); gr.addColorStop(1, 'rgba(255,252,248,0)'); g.fillStyle = gr; for (const at of [x - W, x, x + W]) { g.save(); g.translate(at, y); g.scale(1, h / w); g.beginPath(); g.arc(0, 0, w, 0, 7); g.fill(); g.restore(); } }      // (the strip goes all the way round the sky: a cloud over its end carries on at the start)
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; return t;
 }

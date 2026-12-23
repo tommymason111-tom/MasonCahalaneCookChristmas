@@ -3,9 +3,11 @@
 // composite decking, greige carpet, light-oak vinyl planks, charcoal slatted panelling, white tongue-and-groove,
 // marble-effect tiles, artificial turf and lawn, block paving, tarmac, the white sea wall, sand, the Sandy Bay sign.
 import * as THREE from 'three';
+import { onLeave } from '../pace.js';
 import { canvasTex, FONT } from '../textures.js';
 
 let _s = 12345;
+onLeave(() => { _s = 12345; });      // (the same house comes out just the same every time)
 const R = () => (_s = (_s * 16807) % 2147483647) / 2147483647;
 const seed = (n) => { _s = n; };
 const rgb = (c, k = 1, a = 1) => { const v = new THREE.Color(c); return `rgba(${Math.round(v.r * 255 * k)},${Math.round(v.g * 255 * k)},${Math.round(v.b * 255 * k)},${a})`; };
@@ -349,7 +351,7 @@ export function herringTex() {
       d[q] = Math.min(255, (122 + warm * 10) * k); d[q + 1] = Math.min(255, (116 + warm * 6) * k); d[q + 2] = Math.min(255, (108 + warm * 2) * k); d[q + 3] = 255;
     }
     g.putImageData(img, 0, 0);
-  }, { cache: { id: 'herring', file: 'js/levels/sandybay_tex.js' } }));
+  }, { cache: { id: 'hall herring', file: 'js/levels/sandybay_tex.js' } }));
 }
 // LIGHT GREY-BEIGE OAK wide-plank laminate (the kitchen-diner, the living room, the front-door entry): 2.4 m square,
 // boards 0.2 m x 1.2 m staggered, long soft grain, knots, a hairline bevel
@@ -591,3 +593,13 @@ export function patioTex() {
   }));
 }
 export { FONT };
+
+// a fluffy bath mat: long-pile tufts, each lit from above and dark at its root (its own numbers: the rest of the house's pictures come out as they were)
+const FLUFF = new Map(); onLeave(() => FLUFF.clear());
+export function fluffyMat(k, w, h, d, x, y, z, col) {
+  let t = FLUFF.get(col); if (!t) { let s = 4711; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, sh = (v) => 'rgb(' + [16, 8, 0].map(b => Math.min(255, Math.round((col >> b & 255) * v))) + ')';
+    FLUFF.set(col, t = rep(canvasTex(256, 256, (g, W, H) => { g.fillStyle = sh(0.8); g.fillRect(0, 0, W, H); g.lineCap = 'round';
+      for (let i = 0; i < 2600; i++) { const px = r() * W, py = r() * H, a = r() * 6.283, l = 5 + r() * 7, v = 0.84 + i / 2600 * 0.12 + r() * 0.08; for (const ox of [0, W, -W]) for (const oy of [0, H, -H]) { const X = px + ox, Y = py + oy; if (X < -14 || X > W + 14 || Y < -14 || Y > H + 14) continue;
+        g.strokeStyle = sh(v * 0.93); g.lineWidth = 4.5; g.beginPath(); g.moveTo(X, Y); g.quadraticCurveTo(X + Math.cos(a) * l * 0.6, Y + Math.sin(a) * l * 0.6, X + Math.cos(a + 0.7) * l, Y + Math.sin(a + 0.7) * l); g.stroke(); g.strokeStyle = sh(v * 1.07); g.lineWidth = 1.6; g.stroke(); } } }))); }
+  return k.texBox(w, h, d, x, y, z, t, { tile: 0.26 });
+}

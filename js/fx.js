@@ -1,7 +1,8 @@
 // Juice: crumb bursts (one instanced draw call), comic impact words, and a
 // full-view colour tint (Mango Loco orange / veg-gag green).
 import * as THREE from 'three';
-import { canvasTex, FONT } from './textures.js';
+import { canvasTex } from './textures.js';
+import { paintWord, paintAside, blankTex, dropAside } from './paintaside.js';
 
 const MAX_CRUMBS = 160;
 
@@ -16,7 +17,7 @@ export class Crumbs {
     this.life = new Float32Array(MAX_CRUMBS);
     this.size = new Float32Array(MAX_CRUMBS);
     this.next = 0;
-    this.active = 0;
+    this.active = 0; this.floor = null;
     this._m = new THREE.Matrix4(); this._c = new THREE.Color();
     for (let i = 0; i < MAX_CRUMBS; i++) { this.mesh.setColorAt(i, this._c.set(0xffffff)); }
     this._m.makeScale(0, 0, 0);
@@ -50,7 +51,8 @@ export class Crumbs {
       const j = i * 3;
       this.v[j + 1] -= 9.8 * dt;
       this.p[j] += this.v[j] * dt; this.p[j + 1] += this.v[j + 1] * dt; this.p[j + 2] += this.v[j + 2] * dt;
-      if (this.p[j + 1] < 0.006) { this.p[j + 1] = 0.006; this.v[j + 1] *= -0.25; this.v[j] *= 0.5; this.v[j + 2] *= 0.5; }
+      const f = (this.floor ? this.floor(this.p[j], this.p[j + 2]) : 0) + 0.006;      // (the floor you see: floortop.js)
+      if (this.p[j + 1] < f) { this.p[j + 1] = f; this.v[j + 1] *= -0.25; this.v[j] *= 0.5; this.v[j + 2] *= 0.5; }
       const s = this.life[i] > 0 ? this.size[i] * Math.min(1, this.life[i] * 3) : 0;
       m.makeScale(s, s, s); m.setPosition(this.p[j], this.p[j + 1], this.p[j + 2]);
       this.mesh.setMatrixAt(i, m);
@@ -64,27 +66,13 @@ const wordTexCache = new Map();
 function wordTex(word, color) {
   const key = word + color;
   if (wordTexCache.has(key)) { const t = wordTexCache.get(key); wordTexCache.delete(key); wordTexCache.set(key, t); return t; }      // (most recently used last)
-  const t = canvasTex(512, 192, (g, w, h) => {
-    // always the whole thing: shrink to fit, and a long line goes onto two (it used to be cut off at the sides)
-    g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
-    let f = 120, lines = [word]; g.font = `900 ${f}px ${FONT}`;
-    while (g.measureText(word).width > w - 36 && f > 60) { f -= 4; g.font = `900 ${f}px ${FONT}`; }
-    if (g.measureText(word).width > w - 36) { const ws = word.split(' '); let best = [word], bw = Infinity; for (let i = 1; i < ws.length; i++) { const a = ws.slice(0, i).join(' '), b = ws.slice(i).join(' '), m = Math.max(a.length, b.length); if (m < bw) { bw = m; best = [a, b]; } } lines = best;
-      f = 84; g.font = `900 ${f}px ${FONT}`; while (Math.max(...lines.map(l => g.measureText(l).width)) > w - 36 && f > 22) { f -= 3; g.font = `900 ${f}px ${FONT}`; } }
-    const lh = f * 1.05, y0 = h / 2 - (lines.length - 1) * lh / 2, sw = Math.max(8, f * 0.22);
-    // readable on anything: a soft dark shadow round the whole word (lifts it off mid-tone walls, brick, grass), a thick
-    // black outline, then the letters themselves. Yellow (the old default) was nearly invisible against its own white
-    // edge (1.4:1) and washed out on the cream walls; white on black is 18.9:1. Other colours (green for good, red for
-    // bad) keep their colour but get the same black outline instead of a white one.
-    const fill = /^#ff[cde]/i.test(color) || color === '#ffd400' ? '#ffffff' : color;
-    lines.forEach((l, i) => { const y = y0 + i * lh;
-      g.save(); g.shadowColor = 'rgba(0,0,0,0.85)'; g.shadowBlur = sw * 1.4; g.lineWidth = sw * 1.15; g.strokeStyle = '#000'; g.strokeText(l, w / 2, y); g.restore();
-      g.lineWidth = sw; g.strokeStyle = '#000'; g.strokeText(l, w / 2, y); g.fillStyle = fill; g.fillText(l, w / 2, y); });
-  }, { mips: false });
+  // (in a headset: painted to one side, and shown once it's on the chip (paintaside.js))
+  let t = blankTex(512, 192); t.userData.wait = true;
+  if (!paintAside('word', { word, color }, 512, 192, t, key, () => { t.userData.wait = false; }, () => { t.userData.wait = false; t.userData.no = true; wordTexCache.delete(key); })) { t.dispose(); t = canvasTex(512, 192, (g) => paintWord(g, { word, color }), { mips: false }); }
   wordTexCache.set(key, t);
   // (a long game says a lot of different words: only the last 150 are kept ready; older ones are let go)
   if (wordTexCache.size > 48) {      // (each is a 512x192 picture: 150 of them was 60MB on a phone)
-    const [k0, t0] = wordTexCache.entries().next().value; wordTexCache.delete(k0); t0.dispose(); }
+    const [k0, t0] = wordTexCache.entries().next().value; wordTexCache.delete(k0); dropAside(k0); t0.dispose(); }
   return t;
 }
 
@@ -106,13 +94,13 @@ export class Words {
     if (slot) for (const w of this.live) if (w.slot === slot && w.life - w.t > 0.12) { w.life = w.t + 0.12; w.slot = null; }
     const s = this.pool.pop() || this.live.shift()?.s;
     if (!s) return;
-    s.material.map = wordTex(word, color); s.material.needsUpdate = true;
+    if (!s.material.map) s.material.needsUpdate = true; s.material.map = wordTex(word, color);
     s.material.opacity = 1;
     s.position.copy(pos);
-    s.visible = true;
+    s.visible = !s.material.map.userData.wait;
     // (a long line is squeezed into the same picture, so its letters come out small: make the whole thing bigger to match)
     const k = word.length > 12 ? Math.min(1.7, 0.55 + word.length / 26) : 1;
-    const w = { s, t: 0, life, size: size * k, vy: 0.35, slot };
+    const w = { s, t: 0, life, size: size * k, vy: 0.35, slot, of: [word, color] };
     this.clear(w);
     this.live.push(w);
   }
@@ -137,7 +125,8 @@ export class Words {
   }
   update(dt) {
     for (let i = this.live.length - 1; i >= 0; i--) {
-      const w = this.live[i];
+      const w = this.live[i], m = w.s.material.map.userData;
+      if (m.no) { w.s.material.map = wordTex(...w.of); w.s.visible = !w.s.material.map.userData.wait; } else if (m.wait) continue; else w.s.visible = true;      // (still being painted: its moment starts when it's ready)
       w.t += dt;
       const k = w.t / w.life;
       const pop = k < 0.15 ? k / 0.15 * 1.25 : 1.25 - Math.min(0.25, (k - 0.15) * 2);

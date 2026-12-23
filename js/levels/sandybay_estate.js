@@ -4,6 +4,7 @@
 // texture), the tiled roof, and everything else in vertex colours (skirting, white uPVC / anthracite windows, doors,
 // steps, decking, glass balustrades, wall lanterns, gutters).
 import * as THREE from 'three';
+import { step } from '../pace.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { part, cyl } from '../geo.js';
 import { SIDING_Y0, SIDING_H, SIDING_W } from './sandybay_tex.js';
@@ -209,12 +210,12 @@ export function homeModel(spec) {
 }
 
 // all the neighbours: one instanced mesh per model per material. list: [{ model, x, z, ry }]
-export function placeHomes(scene, list, mats) {
+export async function placeHomes(scene, list, mats) {
   const byModel = new Map();
   for (const h of list) (byModel.get(h.model) || byModel.set(h.model, []).get(h.model)).push(h);
   const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), one = new THREE.Vector3(1, 1, 1), up = new THREE.Vector3(0, 1, 0), out = [];
   for (const [name, hs] of byModel) {
-    const M = homeModel(MODELS[name]);
+    await step(); const M = homeModel(MODELS[name]); await step();
     for (const [geo, mat] of [[M.sid, mats.siding[M.siding]], [M.roof, mats.roof], [M.trim, mats.trim]]) {
       if (!geo) continue;
       const im = new THREE.InstancedMesh(geo, mat, hs.length);

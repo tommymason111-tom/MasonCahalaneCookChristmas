@@ -21,7 +21,6 @@ import { haptics } from './haptics.js';
 
 const HIST = 6;
 const _m = new THREE.Matrix4(), _s = new THREE.Vector3(), _v = new THREE.Vector3(), _v2 = new THREE.Vector3(), _q = new THREE.Quaternion(), _qi = new THREE.Quaternion();
-const _pv = new THREE.Vector3(), _pd = new THREE.Vector3(), _pw = new THREE.Vector3(), _pq = new THREE.Quaternion();
 const UP = new THREE.Vector3(0, 1, 0);
 const FLAT_REST = 1.45;
 export const SELF_LAYER = 5;      // your own body: never drawn by your own camera (see buildBelly)
@@ -44,6 +43,7 @@ class Hand {
     this.palm = new THREE.Vector3();         // swat point (world)
     this.vel = new THREE.Vector3();
     this.speed = 0;
+    this.fast = new THREE.Vector3(); this.fastT = -10;      // (the quickest it's just been: what a throw goes by)
     this.tracked = false;
     this.offPos = new THREE.Vector3();
     this.offQuat = new THREE.Quaternion();
@@ -56,6 +56,31 @@ class Hand {
     if (a && a.pulse) { try { a.pulse(intensity, ms); } catch (e) { /* ignore */ } }
   }
 }
+
+// THE CONTROLLERS (and their hand models) belong to the headset, not to one house: they're listened to once, and whoever's
+// playing at the moment (`to`) is told. A new house's player is told straight away about controllers already switched on
+const XRIN = [], HANDS = {}; let lent = false;      // (lent: the hallway has them)
+function xrInput(renderer, i) {
+  if (XRIN[i]) return XRIN[i];
+  const X = XRIN[i] = { ctrl: renderer.xr.getController(i), grip: renderer.xr.getControllerGrip(i), hand: renderer.xr.getHand(i), data: null, to: null };
+  const hmf = new XRHandModelFactory(); hmf.setPath('./assets/hands/');
+  const tracked = X.tracked = hmf.createHandModel(X.hand, 'mesh'); X.hand.add(tracked); skinTrackedHand(tracked);
+  X.ctrl.addEventListener('connected', (e) => { X.data = e.data; X.to && X.to.on(e.data); });
+  X.ctrl.addEventListener('disconnected', () => { X.data = null; X.to && X.to.off(); });
+  for (const [ev, k, d] of [['selectstart', 'sel', 1], ['selectend', 'sel', 0], ['squeezestart', 'sq', 1], ['squeezeend', 'sq', 0]]) X.ctrl.addEventListener(ev, () => X.to && (d ? X.to.down(k) : X.to.up(k)));
+  return X;
+}
+function handModel(side) { let ch = HANDS[side]; if (!ch) { ch = HANDS[side] = new ControllerHand(side); ch.load().catch(e => { console.warn('hand model', e); delete HANDS[side]; }); } return ch; }
+// (while there's no house round you, main.js's hallway shows them: the same hands, following the controllers)
+// (made before the headset's session starts: a controller says it's there once, at the start of it, and somebody has to be listening)
+export function makeHands(r) { for (const i of [0, 1]) { xrInput(r, i); handModel(i ? 'right' : 'left'); } }
+export function handsIn(rig, r) { lent = true; makeHands(r); for (const X of XRIN) { rig.add(X.ctrl, X.grip, X.hand); X.to = null; } }
+export function handsIdle(poses = {}) { for (const X of XRIN) { const d = X.data; if (!d || d.hand) continue; const ch = handModel(d.handedness === 'left' ? 'left' : 'right'); if (ch.root.parent !== X.grip) X.grip.add(ch.root); ch.root.visible = X.grip.visible; if (ch.ready) ch.fromGamepad(d.gamepad, poses[d.handedness] || 0); } }
+// (where a hand's pointing finger ends, in the world: false if the hand's not there yet)
+export function fingerTip(side, out) { const h = HANDS[side], b = h && h.ready && h.root.visible && h.root.parent && h.bones['index-finger-tip']; return b ? b.getWorldPosition(out) : false; }
+// (which controller's in which hand: { ctrl, grip, data } or null)
+export const controllerOf = (side) => XRIN.find(X => X.data && X.data.handedness === side) || null;
+export const xrThings = () => [...XRIN.flatMap(X => [X.ctrl, X.grip, X.hand]), ...Object.values(HANDS).map(h => h.root)];
 
 export class Player {
   constructor(renderer, scene, camera) {
@@ -78,36 +103,35 @@ export class Player {
     this.tommy = null;     // set by game (for grabbing his ragdoll)
     this.physics = null;
 
-    const hmf = new XRHandModelFactory();
-    hmf.setPath('./assets/hands/');
-    this.ctrlHands = {};
-    // both controller hand models load now, before the headset goes on, so they're there the moment you arrive
-    for (const side of ['left', 'right']) { const ch = this.ctrlHands[side] = new ControllerHand(side); ch.load().catch(e => console.warn('hand model', e)); }
+    // both controller hand models load now, before the headset goes on, so they're there the moment you arrive (once: every house uses the same two)
+    this.ctrlHands = { left: handModel('left'), right: handModel('right') };
     this.hands.forEach((h, i) => {
-      const ctrl = renderer.xr.getController(i);
-      const grip = renderer.xr.getControllerGrip(i);
-      const hand = renderer.xr.getHand(i);
-      h.ctrl = ctrl; h.grip = grip; h.hand = hand;
-      const tracked = hmf.createHandModel(hand, 'mesh');
-      hand.add(tracked);
-      skinTrackedHand(tracked);
-      this.rig.add(ctrl, grip, hand);
-      ctrl.addEventListener('connected', (e) => {
-        h.source = e.data; h.isHand = !!e.data.hand; h.handedness = e.data.handedness || h.handedness;
-        h.sel = h.sq = false;
-        if (!h.isHand) this.attachControllerHand(h);
-      });
-      ctrl.addEventListener('disconnected', () => { this.release(h, true); h.source = null; h.tracked = false; });
-      const down = (k) => () => { const was = h.grabbing; h[k] = true; if (!was) this.grab(h); };
-      const up = (k) => () => { h[k] = false; if (!h.grabbing) this.release(h); };
-      ctrl.addEventListener('selectstart', down('sel'));
-      ctrl.addEventListener('selectend', up('sel'));
-      ctrl.addEventListener('squeezestart', down('sq'));
-      ctrl.addEventListener('squeezeend', up('sq'));
+      const X = xrInput(renderer, i);
+      h.ctrl = X.ctrl; h.grip = X.grip; h.hand = X.hand;
+      h.wire = {
+        on: (d) => { h.source = d; h.isHand = !!d.hand; h.handedness = d.handedness || h.handedness;
+          h.sel = h.sq = false;
+          if (!h.isHand) this.attachControllerHand(h); },
+        off: () => { this.release(h, true); h.source = null; h.tracked = false; },
+        down: (k) => { if (this.handsOff) return; const was = h.grabbing; h[k] = true; if (!was) this.grab(h); },      // (handsOff: they're pointing at a card, not picking things up)
+        up: (k) => { h[k] = false; if (!h.grabbing) this.release(h); },
+      };
     });
 
     this.buildWrist();
     this.buildBelly();
+    if (!lent) this.takeHands();
+  }
+
+  // the controllers and hands are in this house now (after the hallway had them)
+  takeHands() { lent = false; this.hands.forEach((h, i) => { const X = XRIN[i]; this.rig.add(X.ctrl, X.grip, X.hand); X.to = h.wire; h.sel = h.sq = false; if (X.data) { if (h.source !== X.data) h.wire.on(X.data); } else h.source = null; }); }
+  // (the headset's back on: buttons let go of while it was off never said so)
+  syncHands() { for (const h of this.hands) { const b = h.source && h.source.gamepad && h.source.gamepad.buttons; if (!b) continue; const was = h.grabbing; h.sel = !!(b[0] && b[0].pressed); h.sq = !!(b[1] && b[1].pressed); if (was && !h.grabbing) this.release(h); } }
+  // leaving this house: the controllers and hand models are the headset's (they stay); everything else goes with the scene
+  dispose() {
+    for (const X of XRIN) if (this.hands.some(h => h.wire === X.to)) X.to = null;
+    for (const h of this.hands) { h.held = h.heldPart = h.extra = null; h.source = null; }
+    this.wrist && this.wrist.removeFromParent(); this.rig.remove(...xrThings()); this.rig.removeFromParent(); this.camera.removeFromParent();
   }
 
   handByHandedness(side) { return this.hands.find(h => h.source && h.handedness === side) || null; }
@@ -115,8 +139,7 @@ export class Player {
   // A hand model wrapped around the (invisible) controller.
   attachControllerHand(h) {
     const side = h.handedness === 'left' ? 'left' : 'right';
-    let ch = this.ctrlHands[side];
-    if (!ch) { ch = this.ctrlHands[side] = new ControllerHand(side); ch.load().catch(e => console.warn('hand model', e)); }
+    const ch = this.ctrlHands[side] = handModel(side);
     if (h.ctrlHand && h.ctrlHand !== ch) h.ctrlHand.root.visible = false;
     h.grip.add(ch.root);
     h.ctrlHand = ch;
@@ -133,6 +156,8 @@ export class Player {
   // dir: horizontal direction you get pushed in. lie: seconds on the floor.
   knockDown(dir, lie = 2.0) {
     if (this.knock || this.throwAnim) return;
+    // (in the headset your view's never tipped over: it goes dark a moment, and you're stuck where you are till you're "up")
+    if (this.comfort && this.renderer.xr.isPresenting) { this.comfort.blink(null, { out: 0.1, hold: 0.45, back: 0.5 }); this.fx.frozen = Math.max(this.fx.frozen || 0, 0.8 + lie * 0.5); return; }
     this.rig.updateMatrixWorld(true);
     this.camera.getWorldPosition(_v);
     const d = new THREE.Vector3(dir.x, 0, dir.z);
@@ -257,10 +282,11 @@ export class Player {
 
     if (xr) {
       for (const h of this.hands) this.updateHand(h, dt, t);
-      for (const h of this.hands) this.updatePointer(h);
+      if (this.reach) this.reach.update(dt);      // (what each hand's pointing at or touching: lit up, and what a press takes)
       if (!this.stunned && !this.menuLock && !this.emoteLock) this.locomotion(dt, this.fx.slow > 0 ? 0.45 : 1);     // (not while a menu's open)
     } else {
-      for (const h of this.hands) { if (h.body) h.body.position.set(0, -10, 0); if (h.ctrlHand) h.ctrlHand.root.visible = false; if (h.ptr) h.ptr.visible = h.ptrDot.visible = false; }
+      for (const h of this.hands) { if (h.body) h.body.position.set(0, -10, 0); if (h.ctrlHand) h.ctrlHand.root.visible = false; }
+      if (this.reach && this.reach.on) this.reach.update(dt);
       const mv = this.flatMove;
       if ((this.stunned || this.menuLock || this.emoteLock) && mv) this.flatMove = { x: 0, z: 0 };
       else if (this.fx.slow > 0 && mv) this.flatMove = { x: mv.x * 0.45, z: mv.z * 0.45 };
@@ -284,7 +310,7 @@ export class Player {
     const xr = this.renderer.xr.isPresenting;
     // how far down: on a screen your eye is at 1.6 m, so down to the seat plus a sitting eye height. In a headset your
     // real head height counts (if you've really sat down, it barely moves; stood up, you go down to the seat)
-    const eyeLocal = xr ? this.camera.position.y * this.scale : (this.eyeH ?? 1.6);
+    const eyeLocal = xr ? this.camera.position.y * this.scale + (this.comfort ? this.comfort.lift : 0) : (this.eyeH ?? 1.6);
     const drop = Math.max(0, eyeLocal - (seat.h + (xr ? 0.74 : SIT_EYE)));
     this.seat = seat;
     this.seatAnim = { t: 0, dur: 0.5, x0: _v.x, z0: _v.z, x1: seat.x, z1: seat.z, y0: this.sitY || 0, y1: drop };
@@ -336,9 +362,11 @@ export class Player {
     const oldest = h.hist[h.hi];
     const span = t - oldest.t;
     if (span > 0.005 && span < 0.5) { h.vel.subVectors(h.palm, oldest.p).multiplyScalar(1 / span); h.speed = h.vel.length(); }
+    // (and the quickest it's been going this last tenth of a second: what a throw goes by. You let go a touch after your hand's at its fastest)
+    const e2 = h.hist[(h.hi + HIST - 3) % HIST], s2 = t - e2.t; if (s2 > 0.004 && s2 < 0.2) { _v.subVectors(h.palm, e2.p).multiplyScalar(1 / s2); if (t - h.fastT > 0.1 || _v.lengthSq() > h.fast.lengthSq()) { h.fast.copy(_v); h.fastT = t; } }
 
     // fingers follow the trigger / grip
-    if (h.ctrlHand && !h.isHand) h.ctrlHand.fromGamepad(h.source.gamepad, h.held && !h.isHand ? foodPose(h.held.type) : h.heldPart ? POSES.fist : h.extra ? (h.extraPose || h.extraCurl || 0.7) : 0);
+    if (h.ctrlHand && !h.isHand) h.ctrlHand.fromGamepad(h.source.gamepad, this.handPose && this.handPose[h.handedness] ? this.handPose[h.handedness] : h.held && !h.isHand ? foodPose(h.held.type) : h.heldPart || h.door ? POSES.fist : h.extra ? (h.extraPose || h.extraCurl || 0.7) : 0);
 
     // physics hand follows the palm (with its velocity, so it imparts momentum)
     if (h.body) {
@@ -368,10 +396,11 @@ export class Player {
         o.quaternion.copy(h.quat).multiply(h.offQuat);
       } else {            // controller: it sits in the fist, fingers closed round it
         h.grip.matrixWorld.decompose(h.pos, h.quat, _s);
-        const ht = holdTransform(it.type, h.handedness === 'left' ? 'left' : 'right');
+        const ht = holdTransform(it.type, h.handedness === 'left' ? 'left' : 'right', true);
         o.position.copy(ht.p).multiplyScalar(_s.x).applyQuaternion(h.quat).add(h.pos);
         o.quaternion.copy(h.quat).multiply(ht.q);
       }
+      if (it.onPlace) it.onPlace(h, this);      // (a mop on the floor, a phone held up: it sits its own way. favours.js)
     }
     const f = this.flatHolder;
     if (this.flatMode && f && f.held && !f.held.dead && !f.held.filling) {      // (not while it's standing under the tap being filled)
@@ -381,48 +410,20 @@ export class Player {
       const ht = holdTransform(f.held.type, 'right'), o = f.held.obj;
       o.position.copy(ht.p).multiplyScalar(_s.x).applyQuaternion(_q).add(_v);
       o.quaternion.copy(_q).multiply(ht.q);
+      if (f.held.onPlace) { f.pos = (f.pos || new THREE.Vector3()).copy(_v); f.held.onPlace(f, this); }
     }
   }
 
-  // Point a controller at something on the floor (or across the room) and pull the trigger: it flies straight into
-  // your hand, so you don't have to bend down for it. The pointer line shows what you'd get.
-  pointTarget(h) {
-    if (!h.ctrl || !h.tracked || h.isHand || !this.items || this.menuLock || this.noGrab) return null;
-    h.ctrl.getWorldPosition(_pv); _pd.set(0, 0, -1).applyQuaternion(h.ctrl.getWorldQuaternion(_pq));
-    let best = null, bs = 1e9;
-    for (const it of this.items.items) {
-      if (it.dead || it.heldBy || it.empty || !it.obj.visible || it.def.gun) continue;
-      if (this.canReach && !this.canReach(it.pos)) continue;      // (not through a closed door)
-      _pw.subVectors(it.pos, _pv); const along = _pw.dot(_pd); if (along < 0.35 || along > 7) continue;
-      const off = Math.sqrt(Math.max(0, _pw.lengthSq() - along * along)), tol = Math.max(0.09, it.radius * 1.3) + along * 0.025;
-      if (off > tol) continue; const score = off / tol + along * 0.05; if (score < bs) { bs = score; best = it; }
-    }
-    return best;
-  }
-  updatePointer(h) {
-    if (!h.ctrl) return;
-    if (!h.ptr) { const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3(0, 0, -1)]);
-      h.ptr = new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0xffd400, transparent: true, opacity: 0.85, depthTest: false })); h.ptr.renderOrder = 30; h.ptr.frustumCulled = false; this.scene.add(h.ptr);
-      h.ptrDot = new THREE.Mesh(new THREE.RingGeometry(0.05, 0.065, 24), new THREE.MeshBasicMaterial({ color: 0xffd400, transparent: true, opacity: 0.9, depthTest: false, side: THREE.DoubleSide })); h.ptrDot.renderOrder = 30; this.scene.add(h.ptrDot); }
-    const tgt = (h.held || h.heldPart || h.remoteGrab) ? null : this.pointTarget(h);
-    // (not when it's right there in your hand's reach anyway)
-    const show = !!tgt && tgt.pos.distanceTo(h.pos) > TUNING.grabRadius * Math.max(1, this.scale) * 1.5;
-    h.ptr.visible = h.ptrDot.visible = show; h.ptrTarget = show ? tgt : null;
-    if (show) { h.ctrl.getWorldPosition(_pv); const p = h.ptr.geometry.attributes.position; p.setXYZ(0, _pv.x, _pv.y, _pv.z); p.setXYZ(1, tgt.pos.x, tgt.pos.y, tgt.pos.z); p.needsUpdate = true;
-      h.ptrDot.position.copy(tgt.pos); h.ptrDot.lookAt(_pv); h.ptrDot.scale.setScalar(Math.max(1, tgt.radius / 0.06)); }
-  }
+  // The trigger or the grip goes down with an empty hand: it takes whatever's lit up for that hand, near or far (food, a loose
+  // thing, a handle), or whoever's in it (xmas/reach.js works out which, every picture, before you press)
   grab(h) {
-    if (this.noGrab) return;               // (Imposter: no picking anything up)
-    if (this.wheelOpen) return;            // (the trigger's picking an emote)
+    if (this.noGrab || this.wheelOpen || this.menuLock) return;      // (Imposter: no picking anything up; the trigger's picking an emote)
     if (!h.tracked || h.held || h.heldPart || h.remoteGrab || !this.items) return;
-    const r = TUNING.grabRadius * Math.max(1, this.scale);
-    let it = this.items.nearest(h.pos, r);
-    if (it && ((this.canReachVR && !this.canReachVR(h, it.pos)) || (this.canGrabNow && !this.canGrabNow(this.head, h.pos)))) it = null;      // (not through a wall or a shut door)
-    if (!it && this.grabExtra && this.grabExtra(h)) return;      // (a loose prop in that hand: a mug, a frame, a cushion)
-    if (!it) { this.grabTommy(h); if (h.heldPart || h.heldWho || h.remoteGrab || h.joint) return;
-      it = h.sel ? (h.ptrTarget || this.pointTarget(h)) : null; if (!it) return;          // pointing at something: it comes to you
-      if (this.canGrabNow && !this.canGrabNow(h.pos, it.pos)) return;      // (not if anything's in the way)
-      it.pos.copy(h.pos); it.prev.copy(h.pos); it.resting = false; it.shelf = false; this.items.onPointGrab && this.items.onPointGrab(it); }
+    if (this.reach) this.reach.press(h); else this.grabTommy(h);
+  }
+  // something to eat or drink into that hand (far: it comes to you, so nobody has to bend down for it)
+  takeItem(h, it, far = false) {
+    if (far) { it.pos.copy(h.pos); it.prev.copy(h.pos); it.resting = false; it.shelf = false; this.items.onPointGrab && this.items.onPointGrab(it); }
     if (it.heldBy && it.heldBy !== h) { it.heldBy.held = null; }
     it.heldBy = h; h.held = it; it.resting = false;
     it.vel.set(0, 0, 0);
@@ -455,6 +456,13 @@ export class Player {
     who.grabbed(part);
   }
 
+  // how fast something leaves your hand in the headset. Put down gently, it goes just as your hand was going; thrown, it goes further than
+  // that, and the lighter it is the further (a sweet or a mince pie flies across the room; a bottle or a chair doesn't)
+  throwVel(h, mass, out) {
+    const s = h.fast.length(); if (s < 1 || h.fast.dot(h.vel) < 0) return out.copy(h.vel); const u = Math.min(1, (s - 1) / 1.4), k = THREE.MathUtils.clamp(2.25 - (mass || 0.2) * 1.5, TUNING.throwBoost, 2.2);
+    out.copy(h.vel).lerp(h.fast, u).multiplyScalar(1 + (k - 1) * u); const l = out.length(); return l > 15 ? out.multiplyScalar(15 / l) : out;
+  }
+
   releaseTommy(h) {
     if (h.remoteGrab) { const g = h.remoteGrab; h.remoteGrab = null; this.remoteGrab && this.remoteGrab(h, g.who, g.part, 'end'); return; }
     if (!h.heldPart) return;
@@ -473,11 +481,12 @@ export class Player {
     if (h.heldPart || h.remoteGrab) { this.releaseTommy(h); return; }
     const it = h.held;
     if (!it) return;
+    if (it.stick && !silent && !it.dead) return;      // (something you've been handed to help with: it stays in your hand till you're done. favours.js)
     h.held = null;
     if (it.heldBy !== h) return;
     it.heldBy = null;
     if (it.dead) return;
-    it.vel.copy(h.vel).multiplyScalar(TUNING.throwBoost);
+    this.throwVel(h, it.def.mass, it.vel);
     const sp = it.vel.length();
     it.spin.set((Math.random() - 0.5), (Math.random() - 0.5), (Math.random() - 0.5)).multiplyScalar(sp * 6);
     it.thrownByPlayer = sp > 1.2;
@@ -497,17 +506,19 @@ export class Player {
       const ab = !!(gp.buttons[4] && gp.buttons[4].pressed), k = 'abHeld' + h.handedness;      // A (right) / X (left): sit down in the seat you're by, or stand up
       if (ab && !this[k]) { this.onSitButton && this.onSitButton(); h.pulse && h.pulse(0.4, 50); } this[k] = ab;
     }
-    if (this.seat && (Math.abs(mx) > 0.5 || Math.abs(mz) > 0.5)) this.standUp();
+    if (this.drive) { this.drive.stick(mx, mz); this.snapReady = false; return; }      // (driving: xmas/drive.js)
+    if (this.seat && (Math.abs(mx) > 0.5 || Math.abs(mz) > 0.5)) this.standUp(); if (this.noWalk) mx = mz = 0;      // (noWalk: hopping from spot to spot instead: xmas/vrhouse.js)
     if (this.seat || this.seatAnim) { mx = 0; mz = 0; }
+    const F = this.comfort && this.comfort.F;      // (how you like to walk in the headset: xmas/vrcomfort.js)
     if (Math.abs(mx) > 0.15 || Math.abs(mz) > 0.15) {
       _v.set(this.fwd.x, 0, this.fwd.z).normalize();
       _v2.crossVectors(_v, UP);       // right
-      const sp = TUNING.moveSpeed * dt * mul * (this.speedMul || 1) * (this.puSpeed || 1) * (this.sprint ? 2.1 : 1) * (this.ghost ? 1.25 : 1);
+      const sp = TUNING.moveSpeed * dt * mul * (this.speedMul || 1) * (this.puSpeed || 1) * (this.sprint ? (F ? F.run : 2.1) : 1) * (this.ghost ? 1.25 : 1) * (F ? F.speed : 1);
       this.rig.position.addScaledVector(_v, -mz * sp).addScaledVector(_v2, mx * sp);
     }
     if (this.snapReady && Math.abs(turn) > 0.7) {
       this.snapReady = false;
-      this.rotateAroundHead(-Math.sign(turn) * THREE.MathUtils.degToRad(TUNING.snapTurnDeg));
+      this.rotateAroundHead(-Math.sign(turn) * THREE.MathUtils.degToRad((this.comfort && this.comfort.turn) || TUNING.snapTurnDeg));
     } else if (Math.abs(turn) < 0.3) this.snapReady = true;
     this.clampHead();
   }
@@ -518,7 +529,7 @@ export class Player {
     this.rig.updateMatrixWorld(true);
     this.camera.getWorldPosition(_v);
     if (this.zoomLean > 0.001) { const f = new THREE.Vector3(0, 0, -1).applyQuaternion(this.camera.getWorldQuaternion(new THREE.Quaternion())); _v.addScaledVector(f, -this.zoomLean); }   // (ignore the darts lean-in)
-    const m = 0.2, B = this.room ? this.room.bounds : { x0: -ROOM.w / 2, x1: ROOM.w / 2, z0: -ROOM.d / 2, z1: ROOM.d / 2 };
+    const m = 0.2, B = this.room ? this.room.outer || this.room.bounds : { x0: -ROOM.w / 2, x1: ROOM.w / 2, z0: -ROOM.d / 2, z1: ROOM.d / 2 };
     let cx = THREE.MathUtils.clamp(_v.x, B.x0 + m, B.x1 - m), cz = THREE.MathUtils.clamp(_v.z, B.z0 + m, B.z1 - m);
     const r = 0.22, sx = cx, sz = cz;
     // (a ghost (Imposter, once you're dead) floats straight through walls and furniture, anywhere in the map)
@@ -534,6 +545,7 @@ export class Player {
     let far = false;
     if (this.room) { push(nearBlockers(this.room, sx, sz));      // (only the furniture near you: perf.js; the whole lot if you were ever pushed further than that covers)
       if (far) { cx = sx; cz = sz; push(this.room.blockers || []); } }
+    if (this.room && this.room.park) { const P = this.parkAt || (this.parkAt = { x: 0, z: 0 }); P.x = cx; P.z = cz; if (this.room.park.push(P, r)) { cx = P.x; cz = P.z; } }      // (out in the park: the homes, the wall, the water: levels/park.js)
     this.rig.position.x += cx - _v.x; this.rig.position.z += cz - _v.z;
     // raised floors (the Oysterfleet's top-left seating area): step up and down smoothly
     const fy = this.room?.floorAt ? this.room.floorAt(cx, cz) : 0, f0 = this.floorY || 0, f1 = Math.abs(fy - f0) < 0.005 ? fy : f0 + (fy - f0) * 0.25;
@@ -565,6 +577,7 @@ export class Player {
   flatGrab(it) {
     if (this.noGrab) return;
     const f = this.flatHolder;
+    if (f.held && f.held.stick && !f.held.dead && it !== f.held) return;      // (busy helping someone: favours.js)
     if (f.held) this.flatDrop();
     if (it.heldBy && it.heldBy !== f) it.heldBy.held = null;
     it.heldBy = f; f.held = it; it.resting = false; it.vel.set(0, 0, 0);
@@ -637,7 +650,7 @@ export class Player {
       this.shakeA *= Math.exp(-dt * 9); } else this.shakeA = 0;
     if (this.zoomLean > 0.001) { const f = new THREE.Vector3(0, 0, -1).applyEuler(this.camera.rotation); this.camera.position.addScaledVector(f, this.zoomLean); }
     const mx = this.flatMove.x, mz = this.flatMove.z, moving = Math.abs(mx) > 0.05 || Math.abs(mz) > 0.05;
-    if (this.seat && Math.hypot(mx, mz) > 0.35) this.standUp();      // (walk off: up out of the seat)
+    if (this.seat && !this.drive && Math.hypot(mx, mz) > 0.35) this.standUp();      // (walk off: up out of the seat)
     if (this.jumpY > 0) { this.jumpV -= 9.8 * dt; this.jumpY += this.jumpV * dt; if (this.jumpY <= 0) { this.jumpY = 0; this.jumpV = 0; this.landK = 1; this.onLand && this.onLand(); } this.camera.position.y += this.jumpY; }
     if (this.landK > 0.002) { this.landK *= Math.exp(-dt * 7); if (this.headBob !== false) this.camera.position.y -= 0.045 * this.landK * Math.min(1, (1 - this.landK) * 6 + 0.3); } else this.landK = 0;      // (landing: the knees give, the view dips and settles)
     if (this.windup) { this.windup.t += dt; if (this.windup.t >= 0.1) this.releaseThrow(this.windup.power); }
@@ -751,11 +764,15 @@ export class Player {
   // After the rig jumps (snap turn, growth, teleport) hands would look like they
   // moved at warp speed — forget their recent history so nothing gets flung or slapped.
   resetHandHistory() {
-    for (const h of this.hands) { for (const e of h.hist) e.t = -10; h.vel.set(0, 0, 0); h.speed = 0; }
+    for (const h of this.hands) { for (const e of h.hist) e.t = -10; h.vel.set(0, 0, 0); h.speed = 0; h.fast.set(0, 0, 0); h.fastT = -10; }
   }
 
   // Turn Ronnie round to face someone (an attacker): a quick eased turn of the whole view, in VR or on a phone
-  faceToward(x, z, dur = 0.45) { this.faceGoal = { x, z, t: 0, dur }; }
+  faceToward(x, z, dur = 0.45) {
+    if (!(this.comfort && this.renderer.xr.isPresenting)) { this.faceGoal = { x, z, t: 0, dur }; return; }
+    const off = () => { let d = Math.atan2(-(x - this.head.x), -(z - this.head.z)) - Math.atan2(-this.fwd.x, -this.fwd.z); return Math.atan2(Math.sin(d), Math.cos(d)); };      // (in the headset: turned while it's dark, and only if they're well out of view)
+    if (Math.abs(off()) > 0.7) this.comfort.blink(() => this.rotateAroundHead(off()));
+  }
   updateFace(dt) {
     const f = this.faceGoal; if (!f) return;
     f.t += dt;

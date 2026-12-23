@@ -4,10 +4,11 @@
 // Tommy (tommy.js) and the squad (squad.js) build on this.
 import * as THREE from 'three';
 import { nearBlockers, NEAR_SAFE } from './perf.js';
-import { Ragdoll, FLOOR } from './ragdoll.js';
+import { Ragdoll } from './ragdoll.js';
 import { Gait, netFeet } from './gait.js';
 import { Motion, spring } from './motion.js';      // (the twelve principles' live layer: follow-through, anticipation, breathing, squash: motion.js)
 import { canvasTex, fitText, roundRect, blobTex } from './textures.js';
+import { paintBubble, paintAside } from './paintaside.js';
 import { Dialogue, BANKS } from './dialogue.js';
 import { sfx, babble } from './audio.js';
 import { voiceLine, cancelLine } from './voices.js';
@@ -69,10 +70,10 @@ export class Character {
     // up close (someone in your face for their attack), a full-size bubble filled the screen and ran off both edges: it's
     // sized for the distance it's seen from as it's drawn (full size from ~2m out), and sits lower over their head
     { const bub = this.bubble, cp = new THREE.Vector3(); bub.userData.head = new THREE.Vector3();
-      // (sized for how far away it is; lifted by main.js's notification referee if something's in the way: userData.lift)
-      bub.userData.place = (camPos) => { const hd = bub.userData.head, k = Math.min(1, Math.max(0.35, hd.distanceTo(camPos) * 0.46));
+      // (sized for how far away it is, and gone by 26 m: they're seen through walls, so from out in the park they were white specks on the homes; lifted by main.js's notification referee if something's in the way: userData.lift)
+      bub.userData.place = (camPos) => { const hd = bub.userData.head, d = hd.distanceTo(camPos), k = Math.min(1, Math.max(0.35, d * 0.46)) * Math.min(1, Math.max(0.001, (26 - d) / 8));
         bub.scale.set(1.2 * k, 0.6 * k, 1); bub.position.set(hd.x, hd.y + 0.12 + 0.43 * k + (bub.userData.lift || 0), hd.z); if (bub.userData.side) bub.position.add(bub.userData.side); bub.updateMatrixWorld(); };
-      bub.onBeforeRender = (r, sc, cam) => { cam.getWorldPosition(cp); bub.userData.place(cp); }; }
+      bub.onBeforeRender = (r, sc, cam) => { cp.setFromMatrixPosition(cam.matrixWorld); bub.userData.place(cp); }; }      // (read, never asked for: in a headset, asking puts that eye back in the middle of the house, and everything after the bubble was drawn from there)
     this.bubble.visible = false;
     scene.add(this.bubble);
 
@@ -199,30 +200,18 @@ export class Character {
   showLine(text, pri, dur = 0) {
     this.voicePending = false;
     this.drawBubble(text);
-    this.bubble.visible = true;
+    this.bubble.visible = !this.bubbleWait;
     this.speakT = Math.max(2.2 + text.length * 0.055, dur + 0.6);
     this.speakPri = pri;
     this.quietT = 0;
   }
 
   drawBubble(text) {
-    const g = this.bubbleCanvas.getContext('2d'), w = 1024, h = 512; g.setTransform(this.bubbleK || 1, 0, 0, this.bubbleK || 1, 0, 0);
-    g.clearRect(0, 0, w, h);
-    g.fillStyle = 'rgba(0,0,0,0.25)'; roundRect(g, 26, 26, w - 40, h - 130, 60); g.fill();
-    g.fillStyle = '#ffffff'; roundRect(g, 16, 16, w - 40, h - 130, 60); g.fill();
-    g.beginPath(); g.moveTo(w / 2 - 50, h - 116); g.lineTo(w / 2 + 30, h - 116); g.lineTo(w / 2 - 30, h - 20); g.closePath(); g.fill();
-    g.lineWidth = 10; g.strokeStyle = this.color;
-    roundRect(g, 16, 16, w - 40, h - 130, 60); g.stroke();
-    g.beginPath(); g.moveTo(w / 2 - 50, h - 112); g.lineTo(w / 2 - 30, h - 20); g.lineTo(w / 2 + 30, h - 112); g.stroke();
-    g.fillStyle = '#ffffff'; g.fillRect(w / 2 - 44, h - 125, 70, 14);
-    g.font = '900 34px Arial'; g.fillStyle = this.color; g.textAlign = 'left'; g.fillText(this.name.toUpperCase(), 60, 66);
-    const lp = lineParts(text);
-    if (!lp.has) fitText(g, text, 56, 84, w - 120, h - 230, 64, { color: '#111' });
-    else { fitText(g, lp.say || '…', 56, 84, w - 120, (h - 230) * 0.6, 60, { color: '#111' });      // (what they say, then what the narrator says they did, in italics)
-      let f = 40, lines; const wrapI = (t) => { const out = []; let cur = ''; for (const wd of t.split(' ')) { const n = cur ? cur + ' ' + wd : wd; if (g.measureText(n).width > w - 120 && cur) { out.push(cur); cur = wd; } else cur = n; } if (cur) out.push(cur); return out; };
-      do { g.font = `italic 700 ${f}px Arial`; lines = wrapI(lp.dir); f -= 2; } while (lines.length * (f + 6) > (h - 230) * 0.4 && f > 16);
-      g.fillStyle = '#555'; g.textAlign = 'center'; g.textBaseline = 'middle'; lines.forEach((l, i) => g.fillText(l, w / 2 - 4, 84 + (h - 230) * 0.6 + (i + 0.5) * (f + 6))); }
-    this.bubbleTex.needsUpdate = true;
+    const k = this.bubbleK || 1, d = { text: String(text), lp: lineParts(text), color: this.color, name: this.name.toUpperCase(), k }, c = this.bubbleCanvas;
+    const here = () => { paintBubble(c.getContext('2d'), d); this.bubbleTex.needsUpdate = true; this.bubbleWait = false; if (this.speakT > 0) this.bubble.visible = true; };
+    // (in a headset: painted to one side, and up the moment it's on the chip (paintaside.js))
+    this.bubbleWait = paintAside('bubble', d, c.width, c.height, this.bubbleTex, this, () => { this.bubbleWait = false; if (this.speakT > 0 && !this.disposed) this.bubble.visible = true; }, here);
+    if (!this.bubbleWait) here();
   }
 
   // ---------------- getting hit ----------------
@@ -404,17 +393,12 @@ export class Character {
     this.keepOffFloor();
   }
   // the key poses' hip drops are for a typical body: mid-blend a shin or a knee could be driven 10-30 cm under the floor
-  // (and the bodies drawn sunk into it), so lift the whole pose until its lowest point (a limb's end less its thickness,
-  // a box's lowest corner, a sphere's bottom) is on the floor
+  // (and the bodies drawn sunk into it), so lift the whole pose until its lowest point (its shapes, its skin,
+  // its feet: ragdoll.js overFloor) is on the floor
   keepOffFloor() {
     const r = this.rag, fk = r.computeFK(r._fk || (r._fk = r.list.map(() => ({ p: new THREE.Vector3(), q: new THREE.Quaternion() }))));
-    let lo = Infinity;
-    r.list.forEach((pt, i) => { const d = pt.def, o = fk[i];
-      if (d.sphere) lo = Math.min(lo, o.p.y - d.sphere);
-      else if (d.t) for (const e of [d.a, d.b]) lo = Math.min(lo, _v.copy(e).sub(d.center).applyQuaternion(o.q).y + o.p.y - d.t);
-      else { const h = d.half; for (let c = 0; c < 8; c++) lo = Math.min(lo, _v.set(c & 1 ? h[0] : -h[0], c & 2 ? h[1] : -h[1], c & 4 ? h[2] : -h[2]).applyQuaternion(o.q).y + o.p.y); } });
-    const f = r.rootFloor ? r.rootFloor() : FLOOR.at ? FLOOR.at(r.root.x, r.root.z) : 0;
-    if (lo < f) r.bob += f - lo;
+    let lo = 0; for (let i = 0; i < r.list.length; i++) lo = Math.min(lo, r.overFloor(i, fk[i].p, fk[i].q));
+    r.bob -= lo;
   }
   // each character can override this for their own idle (flexing, filming, holding a pint...)
   personalityPose(t) {}
@@ -672,6 +656,7 @@ export class Character {
       if (this.motion) this.motion.pose(dt);      // (follow-through, overlap, anticipation, breathing: motion.js)
       r.animate(dt);
     }
+    if (this.down) r.limpFeet();      // (knocked over, flung, getting up: their feet turned to lie on the floor, not down through it)
     r.sync();
     if (this.motion) this.motion.skin();      // (squash and stretch, volume kept, on the bones just placed)
     this.afterUpdate && this.afterUpdate(dt, ctx);

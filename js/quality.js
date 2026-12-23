@@ -131,6 +131,8 @@ function updateLods(camPos) {
     if (i !== q.cur) { q.cur = i; rag.mesh.geometry = q.levels[i].geo; }
   }
 }
+// leaving a house (main.js): nobody in it is anybody's any more
+export function detach() { for (const rag of RAGS) { const q = rag.qlod; if (q) for (const g of [q.base, q.sub, q.shadow, ...q.dec.values()]) if (g) g.userData.keep = false; } RAGS.clear(); relevel = []; SHADOW_SIG = SH.sig = NaN; SH.still.length = SH.moving.length = 0; if (SH.kept) { SH.kept.dispose(); SH.kept = null; } if (BLOB) { BLOB.removeFromParent(); BLOB = null; } R = null; W.last = 0; W.list.length = 0; W.sum = 0; }
 // a tier change mid-game: each person's levels remade, one person at a time (a lighter model takes a few ms to make)
 let relevel = [];
 function queueRelevel() { relevel = [...RAGS]; }
@@ -415,8 +417,26 @@ function updateCasters(camPos) {
 //  - each person's shadow is drawn from a lighter copy of their own model (the same points and bones, about a third of the
 //    triangles, made once each in the quiet moments after loading). At the shadow's sharpness (a couple of centimetres to a
 //    texel) it's the same shadow, for a fraction of the work: nine 55k-triangle people were the biggest part of it
-let SHADOW_SIG = NaN, SHADOW_SKIPS = 0, SHADOW_DRAWS = 0, SHADOW_SWAPS = 0;
-const _sm = [];
+//  - the house itself hardly ever moves, so its part of the shadow is drawn once and kept: each picture that's copied in and
+//    only what's moving (the people, Teddy, a chair in your hand, a door) is drawn on top, by the same depth test: the very
+//    same shadow, without drawing the whole house again because the dog wagged his tail. (Up to MEDIUM's size of shadow map, a
+//    headset's: copying a bigger one every picture costs a phone or computer more than drawing the house in it again)
+let SHADOW_SIG = NaN, SHADOW_SKIPS = 0, SHADOW_DRAWS = 0, SHADOW_SWAPS = 0, SHADOW_HOUSE = 0;
+const _sm = [], STILL = 45;      // (a thing's part of the house again once it's been still for this many pictures)
+const SH = { still: [], moving: [], kept: null, sig: NaN, was: new WeakMap(), n: 0 }, NONE = [];
+const kindRank = (o) => (o.isBatchedMesh ? 3 : o.isInstancedMesh ? 2 : o.isSkinnedMesh ? 1 : 0);
+// where a caster is, as a number: any move, turn, new shape, or a copy moved within it, changes it
+function whereIs(o) {
+  const e = o.matrixWorld.elements, g = o.geometry, p = g.attributes.position;
+  let h = e[0] * 1.3 + e[1] * 1.7 + e[2] * 2.3 + e[5] * 2.9 + e[9] * 3.1 + e[12] * 3.7 + e[13] * 4.1 + e[14] * 4.7 + g.id * 0.37 + (p ? p.version || 0 : 0) * 5.9;
+  if (o.isSkinnedMesh && o.skeleton) { const b = o.skeleton.bones; for (let i = 0; i < b.length; i++) { const m = b[i].matrixWorld.elements; h += m[0] * 0.7 + m[4] * 1.1 + m[9] * 1.9 + m[12] * 2.3 + m[13] * 2.7 + m[14] * 3.3; } }
+  if (o.morphTargetInfluences) for (const v of o.morphTargetInfluences) h += v * 5.3;
+  if (o.isInstancedMesh) h += o.instanceMatrix.version * 7.7 + o.count * 0.53;
+  if (o.isBatchedMesh) h += (o._matricesTexture ? o._matricesTexture.version : 0) * 7.7 + (o._visibilityChanged ? ++SH.n : 0);
+  return h;
+}
+const KEEP_UP_TO = 1024;
+// (a bigger map: just whether anything at all has moved)
 function shadowSig(scene) {
   let h = 0, n = 0;
   scene.traverseVisible((o) => { if (!o.castShadow || !(o.isMesh || o.isPoints || o.isLine)) return; n++; const e = o.matrixWorld.elements;
@@ -425,31 +445,73 @@ function shadowSig(scene) {
     if (o.morphTargetInfluences) for (const v of o.morphTargetInfluences) h += v * 5.3; });
   return h + n * 1e6;
 }
+// everything that casts a shadow, sorted into what's still and what's moving. Gives back a number for each lot
+function sortCasters(scene, light) {
+  SH.still.length = SH.moving.length = 0; let hs = 0, hm = 0;
+  scene.traverseVisible((o) => { if (!o.castShadow || !(o.isMesh || o.isPoints || o.isLine)) return;
+    const h = whereIs(o); let w = SH.was.get(o); if (!w) SH.was.set(o, w = { h, t: STILL }); else if (w.h !== h) { w.h = h; w.t = 0; } else if (w.t < STILL) w.t++;
+    if (o.isSkinnedMesh || w.t < STILL || o.customDepthMaterial) { SH.moving.push(o); hm += h * (1 + SH.moving.length * 1e-3); }      // (a plant in the wind sways in its own shader: it's always on the move)
+    else { SH.still.push(o); hs += h * (1 + SH.still.length * 1e-3); } });
+  const l = light.matrixWorld.elements, c = light.shadow.camera.projectionMatrix.elements, t = light.target.matrixWorld.elements;
+  hs += SH.still.length * 1e6 + l[12] * 11.3 + l[13] * 12.7 + l[14] * 13.9 + t[12] * 15.1 + t[13] * 16.3 + t[14] * 17.9 + c[0] * 19.7 + c[5] * 21.1 + c[10] * 23.3 + c[12] * 25.7 + c[13] * 27.1;
+  return [hs, hm + SH.moving.length * 1e6];
+}
+// (a list of things, as the scene three.js's shadow drawing wants: each on its own, whatever's hung on it is in the list itself)
+const asScene = (list) => ({ visible: true, layers: { test: () => false }, children: list });
+function drawCasters(sm, base, lights, cam, renderer, list, keepWhatsThere) {
+  list.sort((a, b) => kindRank(a) - kindRank(b)); const kids = []; for (const o of list) { kids.push(o.children); o.children = NONE; }
+  const clear = renderer.clear; if (keepWhatsThere) renderer.clear = () => {};
+  try { base.call(sm, lights, asScene(list), cam); } finally { renderer.clear = clear; for (let i = 0; i < list.length; i++) list[i].children = kids[i]; }
+}
+// one drawing surface copied on to another of the same size, depth and all
+function copySurface(renderer, from, to) {
+  const P = renderer.properties, gl = renderer.getContext(), st = renderer.state;
+  st.setScissorTest(false); st.bindFramebuffer(gl.READ_FRAMEBUFFER, P.get(from).__webglFramebuffer); st.bindFramebuffer(gl.DRAW_FRAMEBUFFER, P.get(to).__webglFramebuffer);
+  gl.blitFramebuffer(0, 0, from.width, from.height, 0, 0, to.width, to.height, gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT, gl.NEAREST); st.bindFramebuffer(gl.READ_FRAMEBUFFER, null);
+}
+// the lighter copies stand in just for this drawing (the frame's own drawing has already taken the full models)
+function lighter() { _sm.length = 0;
+  for (const rag of RAGS) { const m = rag.mesh, q = rag.qlod; if (m && q && q.shadow && m.geometry === q.base && m.castShadow) { _sm.push(m); m.geometry = q.shadow; } }
+  SHADOW_SWAPS += _sm.length; }
+function fuller() { for (const m of _sm) m.geometry = m.userData.rag.qlod.base; }
 function wrapShadows(renderer, scene) {
   const sm = renderer && renderer.shadowMap; if (!sm || sm.__xmWrapped) return; sm.__xmWrapped = true;
   const base = sm.render;
   sm.render = function (lights, sc, cam) {
     if (!sm.enabled || !lights || !lights.length) return base.call(this, lights, sc, cam);
-    let fresh = false; for (const l of lights) if (!l.shadow || !l.shadow.map) fresh = true;      // (the first time, or after a quality change)
-    const sig = shadowSig(sc);
-    if (!fresh && sig === SHADOW_SIG) { SHADOW_SKIPS++; return; }
+    if (SH.off || lights.length > 1 || !lights[0].isDirectionalLight || !lights[0].shadow) return base.call(this, lights, sc, cam);      // (only ever the sun here)
+    const sun = lights[0], P = renderer.properties, map = sun.shadow.map, K = SH.kept;
+    if (sun.shadow.mapSize.x > KEEP_UP_TO) { const sig = shadowSig(sc); if (map && sig === SHADOW_SIG) { SHADOW_SKIPS++; return; } SHADOW_SIG = sig; SHADOW_DRAWS++; if (K) { K.dispose(); SH.kept = null; SH.sig = NaN; }
+      lighter(); try { return base.call(this, lights, sc, cam); } finally { fuller(); } }
+    const [hs, hm] = sortCasters(sc, sun);
+    const ready = map && K && K.width === map.width && K.height === map.height && P.get(K).__webglFramebuffer && P.get(map).__webglFramebuffer, sig = hs + hm * 1.618;
+    if (ready && hs === SH.sig && sig === SHADOW_SIG) { SHADOW_SKIPS++; return; }
     SHADOW_SIG = sig; SHADOW_DRAWS++;
-    // the lighter copies stand in just for this drawing (the frame's own drawing has already taken the full models)
-    _sm.length = 0;
-    for (const rag of RAGS) { const m = rag.mesh, q = rag.qlod; if (m && q && q.shadow && m.geometry === q.base && m.castShadow) { _sm.push(m); m.geometry = q.shadow; } }
-    SHADOW_SWAPS += _sm.length;
-    try { return base.call(this, lights, sc, cam); } finally { for (const m of _sm) m.geometry = m.userData.rag.qlod.base; }
+    lighter(); try {
+      if (!ready || hs !== SH.sig) {      // (the first time, or something in the house has moved: the house's part again)
+        SHADOW_HOUSE++; drawCasters(this, base, lights, cam, renderer, SH.still, false); const m = sun.shadow.map;
+        if (!SH.kept || SH.kept.width !== m.width || SH.kept.height !== m.height) { if (SH.kept) SH.kept.dispose(); SH.kept = new THREE.WebGLRenderTarget(m.width, m.height, { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }); }
+        if (!P.get(SH.kept).__webglFramebuffer) renderer.initRenderTarget(SH.kept);
+        copySurface(renderer, m, SH.kept); SH.sig = hs;
+      } else copySurface(renderer, K, map);
+      if (SH.moving.length) drawCasters(this, base, lights, cam, renderer, SH.moving, true);
+      else renderer.setRenderTarget(renderer.getRenderTarget(), renderer.getActiveCubeFace(), renderer.getActiveMipmapLevel());
+    } finally { fuller(); }
   };
 }
+const SHADES = new Map();
 // a person's shadow copy: their model with about a third of the triangles (the same points: nothing extra on the chip but an index)
 function makeShadowGeo(rag) {
   const q = rag.qlod; if (!q || q.shadow !== undefined || !SIMP || !q.base.index) return false;
   q.shadow = null;
-  try { const geo = q.base, P = geo.attributes.position, n = P.count, pos = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) { pos[i * 3] = P.getX(i); pos[i * 3 + 1] = P.getY(i); pos[i * 3 + 2] = P.getZ(i); }
-    const src = geo.index.array, idx = src instanceof Uint32Array ? src : new Uint32Array(src), want = Math.max(3, Math.round(idx.length / 3 * 0.33) * 3);
-    const [out] = SIMP.simplify(idx, pos, 3, want, 0.01);
-    if (out.length > idx.length * 0.7) return true;      // (couldn't get it much lighter without changing its outline: the full model it is)
+  try { const geo = q.base, P = geo.attributes.position, n = P.count, len = geo.index.count;
+    // (worked out once for each person's shape: the next house has the same people in it. kept on the device too, like the lighter copies above)
+    const grp = 'shade|' + shapeFp(geo), key = grp + '|' + ver('js/quality.js'); let out = SHADES.get(key) || takeData(key);
+    if (!out) { const pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) { pos[i * 3] = P.getX(i); pos[i * 3 + 1] = P.getY(i); pos[i * 3 + 2] = P.getZ(i); }
+      const src = geo.index.array, idx = src instanceof Uint32Array ? src : new Uint32Array(src), want = Math.max(3, Math.round(len / 3 * 0.33) * 3);
+      [out] = SIMP.simplify(idx, pos, 3, want, 0.01); keepData(key, grp, out); }
+    SHADES.set(key, out);
+    if (out.length > len * 0.7) return true;      // (couldn't get it much lighter without changing its outline: the full model it is)
     const g = new THREE.BufferGeometry();
     for (const name of Object.keys(geo.attributes)) g.setAttribute(name, geo.attributes[name]);
     for (const name of Object.keys(geo.morphAttributes)) g.morphAttributes[name] = geo.morphAttributes[name];
@@ -459,7 +521,11 @@ function makeShadowGeo(rag) {
   } catch (e) { console.warn('quality: shadow copy', e); }
   return true;
 }
-export const shadowStats = () => ({ skips: SHADOW_SKIPS, draws: SHADOW_DRAWS, swaps: SHADOW_SWAPS, copies: [...RAGS].filter(r => r.qlod && r.qlod.shadow).length });
+// (behind the headset's hallway: everyone's made there and then, one at a time, rather than one a picture once you're in the house)
+export async function readyShadows(rest) { if (SIMP && R && R.room && R.room.shadows) for (const rag of [...RAGS]) if (rag.mesh && inHouse(rag) && makeShadowGeo(rag)) await rest(); }
+// (not the copies of people stood in a studio for the family photos: they never cast one)
+const inHouse = (rag) => { let o = rag.group; while (o.parent) o = o.parent; return o === R.scene; };
+export const shadowStats = () => ({ skips: SHADOW_SKIPS, draws: SHADOW_DRAWS, house: SHADOW_HOUSE, still: SH.still.length, moving: SH.moving.length, swaps: SHADOW_SWAPS, copies: [...RAGS].filter(r => r.qlod && r.qlod.shadow).length });
 // ULTRA indoors (no sun): a soft contact shadow on the floor under everyone, all of them in one draw
 let BLOB = null; const BLOB_N = 32;
 function makeBlobs(scene) {
@@ -502,13 +568,13 @@ const WINDOW = 3, COOLDOWN = 10;
 export function frame(simDt, busy, cam) {
   if (!R) return;
   if (relevel.length) relevelStep();
-  else if (SIMP && R.room && R.room.shadows) for (const rag of RAGS) if (rag.mesh && makeShadowGeo(rag)) break;      // (one person's shadow copy a frame, until everyone has one)
+  else if (SIMP && R.room && R.room.shadows) for (const rag of RAGS) if (rag.mesh && inHouse(rag) && makeShadowGeo(rag)) break;      // (one person's shadow copy a frame, until everyone has one)
   const c = cam || R.camera; c.getWorldPosition(_cp);
   updateLods(_cp); updateCasters(_cp); updateBlobs();
   if (simDt != null) return;      // (a test stepping the game by hand: no real frames to time)
   const t = now(), dt = W.last ? (t - W.last) / 1000 : 0; W.last = t;
   if (S.choice !== 'auto' || busy || document.hidden) { W.list.length = 0; W.sum = 0; W.grace = Math.max(W.grace || 0, 2); return; }
-  if (S.grace > 0) { S.grace -= Math.min(dt, 0.25); return; }       // (the first seconds of play)
+  if (S.grace > 0) { S.grace -= Math.min(dt, 0.25) * (R.renderer && R.renderer.xr.isPresenting ? 0.4 : 1); return; }       // (the first seconds of play: 20 in a headset, so a slow start's never taken for how it runs)
   if (W.grace > 0) { W.grace -= Math.min(dt, 0.25); return; }       // (and just after anything that isn't play)
   if (W.cool > 0) W.cool -= Math.min(dt, 0.25);
   if (!dt || dt > 0.25) return;                                        // (a hitch: loading something, a tab switch)
@@ -573,6 +639,7 @@ const API = {
   setHz(h) { HZ.value = h; },
   resetWatch() { S.fxOff = false; S.grace = 0; W.grace = 0; W.cool = 0; W.list.length = 0; W.sum = 0; W.last = 0; },
   // every character's triangles (the level showing now, and each level)
+  shadows: () => shadowStats(), keepShadows(on) { SH.off = !on; SH.sig = SHADOW_SIG = NaN; },      // (off: everything drawn into the shadow every picture, to compare)
   chars() { return [...RAGS].filter(r => r.qlod && r.mesh).map(r => ({ id: r.qlodId || '', tris: r.mesh.geometry.index.count / 3, levels: r.qlod.levels.map(l => ({ kind: l.kind, far: l.far, tris: l.geo.index.count / 3 })), cur: r.qlod.cur, base: r.qlod.base.index.count / 3 })); },
   detail: () => (DETAIL.value ? DETAIL.value.image.width || DETAIL.rt.width : 0),
   blobs: () => !!(BLOB && BLOB.visible),

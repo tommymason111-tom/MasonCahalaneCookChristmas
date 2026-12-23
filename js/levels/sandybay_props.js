@@ -2,7 +2,10 @@
 // mesh), Christmas lights (low-poly instanced bulbs + glow halos), the Christmas tree, presents, gnomes, the
 // light-up reindeer, lamp posts, benches, the postbox, and the canvas textures
 // (cladding, frosty grass, decking, tarmac, the fake flames, the calendar, the HANGRY-O-METER...).
+import { has, stand } from './stand.js';
+import { size as sizeOf } from '../things.js';
 import * as THREE from 'three';
+import { step } from '../pace.js';
 import { part, sph, cyl, WIND_TAG } from '../geo.js';
 import { canvasTex, FONT } from '../textures.js';
 
@@ -128,14 +131,15 @@ export function parkHome(k, roofs, cladTex, o) {
   wreath(k, dx, 1.75, fz + front * 0.07, front);
   return { r, dx, fz };
 }
-export function wreath(k, x, y, z, dir, R = 0.17) {
+export function wreath(k, x, y, z, dir, R = 0.17, near = false) {      // (near: one of ours, that you walk up to: the remade one)
+  if (near && has('wreath')) { const s = sizeOf('wreath'), q = (R + 0.055) * 2 / s[0]; return stand(k, 'wreath', x, y - s[1] * q / 2, z + dir * s[2] * q / 2, dir > 0 ? 0 : Math.PI, { k: q, out: true }); }
   for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; k.parts.push(part(new THREE.IcosahedronGeometry(0.055, 0), i % 2 ? 0x1e5a2a : 0x2a6a32, [x + Math.cos(a) * R, y + Math.sin(a) * R, z + dir * 0.02])); }
   for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2 + 0.3; k.parts.push(part(sph(0.018, 5, 4), 0xd01818, [x + Math.cos(a) * R, y + Math.sin(a) * R, z + dir * 0.06])); }
   k.box(0.12, 0.08, 0.03, x, y - R, z + dir * 0.06, 0xc8102e);                                   // the bow
 }
 
 // ---------------------------------------------------------------- Christmas tree (real-looking: drooping layered branches)
-export function xmasTree(k, x, z, { h = 2.05, R = 0.68, rnd = Math.random, lights = true, y0 = 0, outdoor = false } = {}) {
+export async function xmasTree(k, x, z, { h = 2.05, R = 0.68, rnd = Math.random, lights = true, y0 = 0, outdoor = false } = {}) {
   if (globalThis.__SB_AUDIT) globalThis.__SB_INST = (globalThis.__SB_INST || 0) + 1;      // (the overlap audit: one instance)
   // a red pot wrapped in gold, the trunk
   k.cyl(0.24, 0.2, 0.32, x, y0 + 0.16, z, 0xa01818, 14); k.cyl(0.25, 0.25, 0.05, x, y0 + 0.3, z, 0xd4af37, 14);
@@ -144,7 +148,8 @@ export function xmasTree(k, x, z, { h = 2.05, R = 0.68, rnd = Math.random, light
   // (the branches, tinsel and baubles shiver when someone brushes past: wind.js, the tree's own nudge. Indoors, so the
   // breeze only reaches it through an open door)
   const wt0 = WIND_TAG.cur; WIND_TAG.cur = { tree: true, indoor: !outdoor, sway: 0.006, flutter: 0.0025, base: y0 + 0.4, h };
-  for (let t = 0; t < tiers; t++) {
+  const surf = (f, a, out = 1) => { const r = R * (1 - f * 0.88) * 0.92 * out; return [x + Math.cos(a) * r, y0 + 0.42 + f * (h - 0.62) - 0.02, z + Math.sin(a) * r]; };
+  try { for (let t = 0; t < tiers; t++) { await step();
     const f = t / (tiers - 1), yb = y0 + 0.42 + f * (h - 0.62), r = R * (1 - f * 0.88), th = 0.42 - f * 0.12;
     const g = new THREE.ConeGeometry(r, th, 16, 2, true), p = g.attributes.position;
     for (let i = 0; i < p.count; i++) { const px = p.getX(i), py = p.getY(i), pz = p.getZ(i), ang = Math.atan2(pz, px);
@@ -157,13 +162,13 @@ export function xmasTree(k, x, z, { h = 2.05, R = 0.68, rnd = Math.random, light
   k.blockers.push({ x0: x - R * 0.8, x1: x + R * 0.8, z0: z - R * 0.8, z1: z + R * 0.8, y1: h });
   // baubles, tinsel, lights, the star
   const BAUB = [0xc8102e, 0xd4af37, 0xc0c8d0, 0x1e4ea8, 0xc8102e, 0x8a1aa0];
-  const surf = (f, a, out = 1) => { const r = R * (1 - f * 0.88) * 0.92 * out; return [x + Math.cos(a) * r, y0 + 0.42 + f * (h - 0.62) - 0.02, z + Math.sin(a) * r]; };
+  await step();
   for (let i = 0; i < 34; i++) { const f = rnd() * 0.85, a = rnd() * Math.PI * 2, [bx, by, bz] = surf(f, a), br = 0.035 + rnd() * 0.02; k.parts.push(part(sph(br, 8, 6), BAUB[i % BAUB.length], [bx, by, bz])); k.parts.push(part(cyl(0.008, 0.008, 0.015, 5), 0xd4af37, [bx, by + br, bz])); }
-  for (let s = 0; s < 2; s++) for (let i = 0; i < 60; i++) {                                         // two spirals of gold tinsel
+  await step(); for (let s = 0; s < 2; s++) for (let i = 0; i < 60; i++) {                                         // two spirals of gold tinsel
     const f = i / 60 * 0.9, a = f * 14 + s * Math.PI, [tx, ty, tz] = surf(f, a, 1.02);
     k.parts.push(part(new THREE.IcosahedronGeometry(0.03, 0), s ? 0xd8b84a : 0xc0c4cc, [tx, ty + 0.05, tz]));
   }
-  WIND_TAG.cur = wt0;
+  } finally { WIND_TAG.cur = wt0; } await step();
   if (lights) for (let i = 0; i < 70; i++) { const f = i / 70 * 0.92, a = i * 2.4, [lx, ly, lz] = surf(f, a, 0.98); bulb(k, lx, ly + 0.08, lz, [0xffd070, 0xff4040, 0x60a0ff, 0xffd070, 0x70ff90][i % 5], 0.018, 0.09); }
   // the star
   const star = new THREE.Shape(); for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2 + Math.PI / 2, rr = i % 2 ? 0.05 : 0.12; i ? star.lineTo(Math.cos(a) * rr, Math.sin(a) * rr) : star.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); }
@@ -206,7 +211,8 @@ export function gnome(k, x, z, ry = 0, hat = 0xc8102e, coat = 0x1e4ea8, s = 1) {
 }
 export function solarLight(k, x, z) { k.cyl(0.012, 0.012, 0.3, x, 0.15, z, 0x2a2a2a, 5); k.cyl(0.05, 0.04, 0.06, x, 0.33, z, 0x2a2a2a, 8); k.cyl(0.05, 0.05, 0.012, x, 0.365, z, 0x1a2a4a, 8); bulb(k, x, 0.31, z, 0xfff2d0, 0.028, 0.18); }
 // the light-up reindeer: a white wire frame strung with warm white bulbs, head down grazing
-export function reindeer(k, x, z, ry = 0, s = 1, y0 = 0) {
+export function reindeer(k, x, z, ry = 0, s = 1, y0 = 0, near = false) {
+  if (near && has('reindeer')) { const q = 1.25 * s / sizeOf('reindeer')[1]; stand(k, 'reindeer', x, y0, z, ry + Math.PI / 2, { k: q, out: true }); k.halo(x, y0 + 0.6 * s, z, 1.3 * s, 0xffe8b8); k.blockers.push({ x0: x - 0.6 * s, x1: x + 0.6 * s, z0: z - 0.6 * s, z1: z + 0.6 * s, y1: 1.2, soft: true }); return; }      // (the old one's nose was along +X)
   if (globalThis.__SB_AUDIT) globalThis.__SB_INST = (globalThis.__SB_INST || 0) + 1;      // (the overlap audit: one instance)
   const c = Math.cos(ry), sn = Math.sin(ry), W = (lx, y, lz) => [x + (lx * c + lz * sn) * s, y0 + y * s, z + (-lx * sn + lz * c) * s];
   const seg = (a, b, col = 0xf4f4f0, r = 0.012) => { const A = W(...a), B = W(...b), d = new THREE.Vector3(B[0] - A[0], B[1] - A[1], B[2] - A[2]); const L = d.length(); const g = new THREE.CylinderGeometry(r, r, L, 4); g.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize())); g.translate((A[0] + B[0]) / 2, (A[1] + B[1]) / 2, (A[2] + B[2]) / 2); k.parts.push(part(g, col)); };

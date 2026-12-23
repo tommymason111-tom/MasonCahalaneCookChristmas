@@ -3,6 +3,7 @@
 // white uPVC fascias and soffits, black gutters; a chalet bungalow has a gable roof with a flat-roofed dormer front and back.
 import * as THREE from 'three';
 import { stick, BULBS } from './tewkes_props.js';
+import { has, stand } from './stand.js';
 
 const TAN = (p) => Math.tan(p);
 // one roof plane (a triangle fan of 3 or 4 points) with UVs in metres: u along the eave (dir ux, uz), v up the slope
@@ -18,7 +19,7 @@ function plane(pts, ux, uz, y0, sinP, tile) {
 // ends: which ends are hipped ('hip') or left running on into another roof ('open'): { x0, x1, z0, z1 } (only the two
 // across the ridge matter). edges: which eaves get a fascia + gutter + soffit (an 'open' end's slopes run into the main
 // roof). Returns { top, ridge: [a, b], height(x, z) }.
-export function hipRoof(Q, k, mat, { x0, x1, z0, z1, y, p = 0.6, ov = 0.35, ends = {}, edges = { x0: true, x1: true, z0: true, z1: true }, tile = 2.6, ridgeCol = 0x6a3a2a, fascia = 0xf4f2ec, skip = {}, axis = null }) {
+export function hipRoof(Q, k, mat, { x0, x1, z0, z1, y, p = 0.6, ov = 0.35, ends = {}, edges = { x0: true, x1: true, z0: true, z1: true }, tile = 2.6, ridgeCol = 0x6a3a2a, fascia = 0xf4f2ec, skip = {}, axis = null, gutter = 2 }) {
   const alongX = axis ? axis === 'x' : x1 - x0 >= z1 - z0, hw = (alongX ? z1 - z0 : x1 - x0) / 2, rise = hw * TAN(p), top = y + rise, sinP = Math.sin(p);
   const E = (e) => (ends[e] || 'hip') === 'hip';
   if (alongX) {
@@ -40,9 +41,11 @@ export function hipRoof(Q, k, mat, { x0, x1, z0, z1, y, p = 0.6, ov = 0.35, ends
   }
   // fascias (a white board just under the tiles' edge), black half-round gutters, white soffits back to the wall
   const FH = 0.2, fy = y - FH / 2 + 0.02;
-  const run = (axis, c, a0, a1, out) => { const len = a1 - a0, m = (a0 + a1) / 2;
-    if (axis === 'x') { k.box(len + 0.04, FH, 0.03, m, fy, c, fascia); k.box(len + 0.06, 0.09, 0.11, m, y - 0.1, c + out * 0.07, 0x1e1e1e); k.box(len, 0.02, ov, m, y - FH + 0.03, c - out * ov / 2, fascia); }
-    else { k.box(0.03, FH, len + 0.04, c, fy, m, fascia); k.box(0.11, 0.09, len + 0.06, c + out * 0.07, y - 0.1, m, 0x1e1e1e); k.box(ov, 0.02, len, c - out * ov / 2, y - FH + 0.03, m, fascia); } };
+  // (the gutter's modelled, in lengths of about `gutter` metres, each with its joint and brackets: tools/things/more_out.py)
+  const GM = has('out-gutter'), S = k.sc || 1.1, pipe = (ax, c, a0, a1, out) => { const L = a1 - a0 + 0.06, n = Math.max(1, Math.round(L * S / gutter)), o = c + out * 0.072; for (let i = 0; i < n; i++) { const a = a0 - 0.03 + L * (i + 0.5) / n, how = { out: true, k: [L * S / n / 2, 1, 1] }; ax === 'x' ? stand(k, 'out-gutter', a, y - 0.055, o, out > 0 ? 0 : Math.PI, how) : stand(k, 'out-gutter', o, y - 0.055, a, out * Math.PI / 2, how); } };
+  const run = (axis, c, a0, a1, out) => { const len = a1 - a0, m = (a0 + a1) / 2; if (GM) pipe(axis, c, a0, a1, out);
+    if (axis === 'x') { k.box(len + 0.04, FH, 0.03, m, fy, c, fascia); if (!GM) k.box(len + 0.06, 0.09, 0.11, m, y - 0.1, c + out * 0.07, 0x1e1e1e); k.box(len, 0.02, ov, m, y - FH + 0.03, c - out * ov / 2, fascia); }
+    else { k.box(0.03, FH, len + 0.04, c, fy, m, fascia); if (!GM) k.box(0.11, 0.09, len + 0.06, c + out * 0.07, y - 0.1, m, 0x1e1e1e); k.box(ov, 0.02, len, c - out * ov / 2, y - FH + 0.03, m, fascia); } };
   if (edges.z1) run('x', z1, skip.z1 ? skip.z1[0] : x0, skip.z1 ? skip.z1[1] : x1, 1); if (edges.z0) run('x', z0, skip.z0 ? skip.z0[0] : x0, skip.z0 ? skip.z0[1] : x1, -1);
   if (edges.x1) run('z', x1, skip.x1 ? skip.x1[0] : z0, skip.x1 ? skip.x1[1] : z1, 1); if (edges.x0) run('z', x0, skip.x0 ? skip.x0[0] : z0, skip.x0 ? skip.x0[1] : z1, -1);
   // how high the roof is over a point (the lowest of the slopes over it)

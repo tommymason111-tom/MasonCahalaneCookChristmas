@@ -12,8 +12,10 @@
 //  24  a funny doormat at each door
 //  25  reflections in the oven glass and the TV screen (tap the TV to switch it off and see the room in it)
 import * as THREE from 'three';
+import * as things from '../things.js';
+import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import { clamp, smooth, TAU, rng, ownTex, quadGeo } from './details_core.js';
-import { looseBy, worldPos, frontDoor, ledges, skyline, wallsAround, inZone, coffeeTable, anchorsOf } from './details_find.js';
+import { looseBy, worldPos, frontDoor, ledges, skyline, wallsAround, clearOfSigns, inZone, coffeeTable, anchorsOf } from './details_find.js';
 import { floorY, put, obj, toast, who, print, textCard, pick, aimMix, blobGlow } from './details_25.js';
 import { HABITS } from './habits.js';
 
@@ -71,7 +73,7 @@ function cardStrings(D) {
     let got = null;
     for (const w of walls) { const tx = -w.nz, tz = w.nx;
       for (const half of [0.95, 0.75, 0.6]) { for (const off of [0, 0.5, -0.5, 1, -1]) { const hx = w.x + tx * off, hz = w.z + tz * off, h = D.map.wallRay(hx + w.nx * 0.3, Y, hz + w.nz * 0.3, -w.nx, -w.nz, 0.8); if (!h) continue;
-        if (D.map.wallClear(h, half + 0.08, Y - 0.3, Y + 0.06, 0.1)) { got = { h, half }; break; } } if (got) break; }
+        if (D.map.wallClear(h, half + 0.08, Y - 0.3, Y + 0.06, 0.1) && clearOfSigns(D, h, half + 0.03, Y - 0.22, Y + 0.04)) { got = { h, half }; break; } } if (got) break; }
       if (got) break; }
     if (!got) continue;
     makeString(D, got.h, got.half, Y, made * 5); made++; break; }
@@ -123,18 +125,18 @@ function makeString(D, h, half, Y, k0) {
 // ================================================================ 15. THE NEIGHBOUR'S CAT
 function catModel(D) {
   // every rigid piece one vertex-coloured mesh (the body, the head, each leg, each bit of tail): 11 draws for the whole cat
-  const part = (list) => { const b = D.builder(); for (const [g, c, p, r = [0, 0, 0], sc = [1, 1, 1]] of list) b.geo(g, c, p, r, sc); const m = b.mesh(D.atlas); m.traverse(o => { o.userData.details = true; }); return m; };
+  const part = (list, id) => { const b = D.builder(); if (!b.thing('xd-cat-' + id)) for (const [g, c, p, r = [0, 0, 0], sc = [1, 1, 1]] of list) b.geo(g, c, p, r, sc); const m = b.mesh(D.atlas); m.traverse(o => { o.userData.details = true; }); return m; };
   const GIN = 0xd88a3a, DK = 0xa8601e, WH = 0xf6efe4;
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
   const bl = [[new THREE.SphereGeometry(0.1, 12, 8), GIN, [0, 0.2, 0], [0, 0, 0], [0.85, 0.8, 1.9]], [new THREE.SphereGeometry(0.05, 8, 6), WH, [0, 0.17, 0.13], [0, 0, 0], [1, 1, 1.2]]];
   for (let i = 0; i < 4; i++) bl.push([new THREE.TorusGeometry(0.083, 0.008, 4, 12, Math.PI), DK, [0, 0.2, -0.1 + i * 0.065], [0, Math.PI / 2, 0]]);      // tabby stripes
-  body.add(part(bl));
+  body.add(part(bl, 'body'));
   const head = new THREE.Group(); head.position.set(0, 0.29, 0.2); body.add(head);
   const hl = [[new THREE.SphereGeometry(0.065, 12, 10), GIN, [0, 0, 0], [0, 0, 0], [1.1, 0.95, 1]], [new THREE.SphereGeometry(0.03, 8, 6), WH, [0, -0.02, 0.05], [0, 0, 0], [1.3, 0.8, 0.8]], [new THREE.SphereGeometry(0.007, 6, 4), 0xe08a8a, [0, -0.008, 0.07]]];
   for (const s of [-1, 1]) { hl.push([new THREE.ConeGeometry(0.025, 0.05, 4), GIN, [s * 0.038, 0.06, -0.005], [0, 0, -s * 0.25]]); hl.push([new THREE.SphereGeometry(0.009, 6, 6), 0x3a8a3a, [s * 0.025, 0.012, 0.056]]); }
-  head.add(part(hl));
-  const legs = []; for (const [x, z] of [[-0.045, 0.12], [0.045, 0.12], [-0.045, -0.12], [0.045, -0.12]]) { const l = new THREE.Group(); l.position.set(x, 0.17, z); l.add(part([[new THREE.CylinderGeometry(0.018, 0.014, 0.17, 6), GIN, [0, -0.085, 0]], [new THREE.SphereGeometry(0.02, 6, 4), WH, [0, -0.168, 0.006], [0, 0, 0], [1, 0.6, 1.3]]])); body.add(l); legs.push(l); }
-  const tail = []; let par = body; for (let i = 0; i < 5; i++) { const t = new THREE.Group(); t.position.set(0, i ? 0.05 : 0.23, i ? 0 : -0.18); if (!i) t.rotation.x = -0.9; t.add(part([[new THREE.CylinderGeometry(0.014, 0.016, 0.055, 6), i % 2 ? DK : GIN, [0, 0.027, 0]]])); par.add(t); par = t; tail.push(t); }
+  head.add(part(hl, 'head'));
+  const legs = []; for (const [x, z] of [[-0.045, 0.12], [0.045, 0.12], [-0.045, -0.12], [0.045, -0.12]]) { const l = new THREE.Group(); l.position.set(x, 0.17, z); l.add(part([[new THREE.CylinderGeometry(0.018, 0.014, 0.17, 6), GIN, [0, -0.085, 0]], [new THREE.SphereGeometry(0.02, 6, 4), WH, [0, -0.168, 0.006], [0, 0, 0], [1, 0.6, 1.3]]], 'leg')); body.add(l); legs.push(l); }
+  const tail = []; let par = body; for (let i = 0; i < 5; i++) { const t = new THREE.Group(); t.position.set(0, i ? 0.05 : 0.23, i ? 0 : -0.18); if (!i) t.rotation.x = -0.9; t.add(part([[new THREE.CylinderGeometry(0.014, 0.016, 0.055, 6), i % 2 ? DK : GIN, [0, 0.027, 0]]], 'tail')); par.add(t); par = t; tail.push(t); }
   return { root, body, head, legs, tail };
 }
 function cat(D) {
@@ -195,9 +197,9 @@ function letterbox(D) {
   };
   let next = 25 + Math.random() * 40;
   const P = new THREE.Vector3(fd.x, fd.y + 0.8, fd.z);
-  D.post = () => { D.snd('letterbox', P, 0.9); setTimeout(() => { mail(); D.snd('paperFall', P, 0.5); }, 120);
-    const m = who(D, 'michael'); if (m && m.distToPlayer < 14 && Math.random() < 0.6) setTimeout(() => m.say(pick(['POST! ...Oh. It\'s Christmas Day. It\'s a leaflet.', 'Forty years I did that round. Never on Christmas Day.', 'That letterbox wants a new spring. I can tell from here.', 'Leaflet. Second class, I\'d say.']), 3), 1200);
-    const n = who(D, 'joan'); if (n && Math.random() < 0.3) setTimeout(() => n.say('Ooh, is that for me? I do the leaflets round here, you know.', 3), 2600); };
+  D.post = () => { D.snd('letterbox', P, 0.9); later(() => { mail(); D.snd('paperFall', P, 0.5); }, 120);
+    const m = who(D, 'michael'); if (m && m.distToPlayer < 14 && Math.random() < 0.6) later(() => m.say(pick(['POST! ...Oh. It\'s Christmas Day. It\'s a leaflet.', 'Forty years I did that round. Never on Christmas Day.', 'That letterbox wants a new spring. I can tell from here.', 'Leaflet. Second class, I\'d say.']), 3), 1200);
+    const n = who(D, 'joan'); if (n && Math.random() < 0.3) later(() => n.say('Ooh, is that for me? I do the leaflets round here, you know.', 3), 2600); };
   D.tick((dt) => {
     if ((next -= dt) < 0) { next = 120 + Math.random() * 150; D.post(); }
     for (const f of pile) { if (f.t >= 1) continue; f.t = Math.min(1, f.t + dt / 1.1); const k = f.t, e = k * k;
@@ -228,11 +230,12 @@ function windChimes(D) {
   // the chime: a wooden top, six silver tubes of different lengths on cords, a striker and a wind sail
   const top = new THREE.Group(); top.position.set(spot.x, spot.y, spot.z); D.scene.add(top);
   const one = (list) => { const b = D.builder(); for (const [g, c, p, r = [0, 0, 0]] of list) b.geo(g, c, p, r); return b.mesh(D.atlas); };
-  top.add(one([[new THREE.CylinderGeometry(0.0015, 0.0015, 0.12, 3), 0x3a3a3a, [0, -0.06, 0]], [new THREE.CylinderGeometry(0.075, 0.075, 0.018, 18), 0x8a5a32, [0, -0.13, 0]]]));
-  const tubes = []; for (let i = 0; i < 6; i++) { const a = i / 6 * TAU, L = 0.22 + i * 0.045, piv = new THREE.Group(); piv.position.set(Math.cos(a) * 0.055, -0.14, Math.sin(a) * 0.055); top.add(piv);
-    piv.add(one([[new THREE.CylinderGeometry(0.001, 0.001, 0.05, 3), 0x3a3a3a, [0, -0.025, 0]], [new THREE.CylinderGeometry(0.008, 0.008, L, 10), 0xc8ccd0, [0, -0.05 - L / 2, 0]]])); tubes.push({ piv, a, ph: Math.random() * 6, vx: 0, vz: 0, rx: 0, rz: 0 }); }
+  const real = ['chime-top', 'chime-tube', 'chime-striker', 'chime-sail'].every(id => things.has(id)), n = real ? 5 : 6;
+  top.add(real ? things.build('chime-top') : one([[new THREE.CylinderGeometry(0.0015, 0.0015, 0.12, 3), 0x3a3a3a, [0, -0.06, 0]], [new THREE.CylinderGeometry(0.075, 0.075, 0.018, 18), 0x8a5a32, [0, -0.13, 0]]]));
+  const tubes = []; for (let i = 0; i < n; i++) { const a = i / n * TAU, L = real ? 0.352 * [0.9, 0.85, 0.94, 0.8, 1][i] : 0.22 + i * 0.045, piv = new THREE.Group(); piv.position.set(Math.cos(a) * 0.055, -0.14, Math.sin(a) * 0.055); top.add(piv);
+    if (real) { const t = things.build('chime-tube'); t.rotation.y = Math.PI / 2 - a; t.scale.y = L / 0.352; piv.add(t); } else piv.add(one([[new THREE.CylinderGeometry(0.001, 0.001, 0.05, 3), 0x3a3a3a, [0, -0.025, 0]], [new THREE.CylinderGeometry(0.008, 0.008, L, 10), 0xc8ccd0, [0, -0.05 - L / 2, 0]]])); tubes.push({ piv, a, ph: Math.random() * 6, vx: 0, vz: 0, rx: 0, rz: 0 }); }
   const strk = new THREE.Group(); strk.position.y = -0.14; top.add(strk);
-  strk.add(one([[new THREE.CylinderGeometry(0.001, 0.001, 0.2, 3), 0x3a3a3a, [0, -0.1, 0]], [new THREE.CylinderGeometry(0.035, 0.035, 0.01, 14), 0x8a5a32, [0, -0.2, 0]], [new THREE.CylinderGeometry(0.001, 0.001, 0.09, 3), 0x3a3a3a, [0, -0.25, 0]], [new THREE.BoxGeometry(0.07, 0.11, 0.004), 0x8a5a32, [0, -0.35, 0]]]));
+  if (real) { const c = things.build('chime-striker'); c.position.y = -0.211; strk.add(c, things.build('chime-sail')); } else strk.add(one([[new THREE.CylinderGeometry(0.001, 0.001, 0.2, 3), 0x3a3a3a, [0, -0.1, 0]], [new THREE.CylinderGeometry(0.035, 0.035, 0.01, 14), 0x8a5a32, [0, -0.2, 0]], [new THREE.CylinderGeometry(0.001, 0.001, 0.09, 3), 0x3a3a3a, [0, -0.25, 0]], [new THREE.BoxGeometry(0.07, 0.11, 0.004), 0x8a5a32, [0, -0.35, 0]]]));
   top.traverse(o => { o.userData.details = true; });
   let gust = 0, gT = 3, sx = 0, sz = 0, svx = 0, svz = 0, cool = 0;
   D.tick((dt) => {
@@ -251,6 +254,7 @@ function windChimes(D) {
 }
 
 // ================================================================ 18. BIRDS ON THE FENCE
+const _z = new THREE.Vector3(0, 0, 1);
 function birdGeos() {
   const body = new THREE.SphereGeometry(0.035, 10, 8); body.scale(0.9, 0.85, 1.35);
   const head = new THREE.SphereGeometry(0.022, 8, 6); head.translate(0, 0.028, 0.04);
@@ -259,7 +263,15 @@ function birdGeos() {
   const wing = new THREE.BoxGeometry(0.05, 0.004, 0.045); wing.translate(0.025, 0, 0);
   return { body: [body, head, beak, tail], wing };
 }
-export function flock(D, n, colours, scale = 1) {
+// kind: 'robin', 'sparrow'... : the modelled one (xd-<kind>, and its spread wing, seen only while it's flying: sat still they're folded on its body); real: how big it's drawn beside life
+export function flock(D, n, colours, scale = 1, kind = '', real = 1) {
+  const mb = kind && things.parts('xd-' + kind), mw = kind && things.parts('xd-' + kind + '-wing');
+  if (mb && mw) { const sz = things.size('xd-' + kind), B = new THREE.InstancedMesh(...mb[0], n), W = new THREE.InstancedMesh(...mw[0], n * 2), Z = new THREE.Matrix4().makeScale(0, 0, 0), S = new THREE.Vector3(real, real, real), S1 = new THREE.Vector3(1, 1, 1), w = new THREE.Matrix4(), q = new THREE.Quaternion(), at = sz[0] * 0.3;
+    for (const m of [B, W]) { m.frustumCulled = false; m.userData.details = true; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); D.scene.add(m); }
+    return { n, set(i, p, yaw, flap, vis = true, pitch = 0) { if (!vis) { B.setMatrixAt(i, Z); W.setMatrixAt(i * 2, Z); W.setMatrixAt(i * 2 + 1, Z); return; }
+        _q.setFromEuler(_e.set(pitch, yaw, 0, 'YXZ')); _m.compose(p, _q, S); B.setMatrixAt(i, _m);
+        for (const s of [0, 1]) { if (!flap) { W.setMatrixAt(i * 2 + s, Z); continue; } w.compose(_v.set(s ? -at : at, sz[1] * 0.12, 0), q.setFromAxisAngle(_z, s ? Math.PI - flap : flap), S1); W.setMatrixAt(i * 2 + s, w.premultiply(_m)); } },      // (the other side's wing is this one rolled over: its front still leads)
+      done() { B.instanceMatrix.needsUpdate = true; W.instanceMatrix.needsUpdate = true; } }; }
   const G = birdGeos(), cols = []; const geos = G.body.map((g, i) => { const c = new THREE.Color(colours[i] ?? colours[0]); const k = g.attributes.position.count, a = new Float32Array(k * 3); for (let j = 0; j < k; j++) c.toArray(a, j * 3); g = g.index ? g.toNonIndexed() : g; const kk = g.attributes.position.count, aa = new Float32Array(kk * 3); for (let j = 0; j < kk; j++) c.toArray(aa, j * 3); g.setAttribute('color', new THREE.BufferAttribute(aa, 3)); return g; });
   const body = mergeVC(geos), mat = new THREE.MeshLambertMaterial({ vertexColors: true }), wmat = new THREE.MeshLambertMaterial({ color: colours[4] ?? colours[0] });
   const B = new THREE.InstancedMesh(body, mat, n), WW = new THREE.InstancedMesh(G.wing, wmat, n * 2);      // (the body in one draw, both wings in another)
@@ -275,7 +287,7 @@ function mergeVC(list) { let n = 0; for (const g of list) n += g.attributes.posi
 export { mergeVC };
 function birds(D) {
   const runs = ledges(D, { minLen: 2 }); if (!runs.length) return 'no fence tops found';
-  const N = 5, F = flock(D, N, [0x7a6450, 0x5a4a3a, 0xe0a030, 0x4a3a2a, 0x6a5440]);
+  const N = 5, F = flock(D, N, [0x7a6450, 0x5a4a3a, 0xe0a030, 0x4a3a2a, 0x6a5440], 1, 'sparrow');
   const home = runs.slice(0, 3), B = [];
   for (let i = 0; i < N; i++) { const r = home[i % home.length], u = 0.15 + Math.random() * 0.7; const p = new THREE.Vector3(r.ax + (r.bx - r.ax) * u, r.y + 0.03, r.az + (r.bz - r.az) * u); B.push({ p, home: p.clone(), r, st: 'perch', t: Math.random() * 3, yaw: Math.random() * TAU, flap: 0, vel: new THREE.Vector3(), hop: 0 }); }
   const centre = new THREE.Vector3(home[0].ax, home[0].y, home[0].az);
@@ -299,6 +311,14 @@ function birds(D) {
   return true;
 }
 
+// (where a slim flue comes up through the roof of the four homes of the park nearest Nan's: just off the ridge, on the slope itself. park.js draws them many at a time, so they're not on the skyline)
+function onHomes(D, mid, nans) {
+  const park = D.room.park, out = []; if (!park || !park.homesNear) return out; const ray = new THREE.Raycaster(), a = new THREE.Vector3(), down = new THREE.Vector3(0, -1, 0), dist = (h) => Math.hypot(h.x - mid.x, h.z - mid.z);
+  for (const h of park.homesNear(mid.x, mid.z, 60).sort((p, q) => dist(p) - dist(q))) { if (out.length >= 4) break; const g = h.d.near; if (!g) continue; const o = new THREE.Mesh(g, FLAT || (FLAT = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })));
+    ray.set(a.set((h.id % 2 ? 0.22 : -0.26) * h.d.size[0], 9, h.id % 3 ? 0.9 : -0.9), down); const hit = ray.intersectObject(o, false)[0]; if (!hit || hit.point.y < 2.8 || hit.point.y > 6) continue; const p = hit.point.applyMatrix4(h.m); if (nans(p.x, p.z)) continue; out.push({ x: p.x, z: p.z, y: p.y }); }
+  return out;
+}
+let FLAT = null;
 // ================================================================ 19. CHIMNEY SMOKE (and the park homes' flues)
 function chimneys(D) {
   const B = D.room.bounds || { x0: -40, x1: 40, z0: -40, z1: 40 }, R = { x0: Math.max(B.x0, D.map.x0 - 30), x1: Math.min(B.x1, D.map.x0 + D.map.nx * D.map.cell + 30), z0: Math.max(B.z0, D.map.z0 - 30), z1: Math.min(B.z1, D.map.z0 + D.map.nz * D.map.cell + 30) };
@@ -308,7 +328,7 @@ function chimneys(D) {
   let pots = sky.stacks.filter(s => !nans(s.x, s.z)).sort((a, b) => Math.hypot(a.x - mid.x, a.z - mid.z) - Math.hypot(b.x - mid.x, b.z - mid.z)).slice(0, 4);      // (the four nearest: smoke's soft, but it's all overdraw)
   const flue = !pots.length;
   if (flue) {      // the park homes: a slim flue through the roof of a few of the neighbours' homes (a cowl on top, a wisp of boiler vapour)
-    const tops = []; for (let k = 0; k < 400 && tops.length < 4; k++) { const x = R.x0 + Math.random() * (R.x1 - R.x0), z = R.z0 + Math.random() * (R.z1 - R.z0), y = sky.at(x, z); if (y < 3.2 || y > 6 || nans(x, z) || Math.hypot(x - D.map.x0 - D.map.nx * D.map.cell / 2, z - D.map.z0 - D.map.nz * D.map.cell / 2) < 8) continue;
+    const tops = onHomes(D, mid, nans); for (let k = 0; k < 400 && tops.length < 4; k++) { const x = R.x0 + Math.random() * (R.x1 - R.x0), z = R.z0 + Math.random() * (R.z1 - R.z0), y = sky.at(x, z); if (y < 3.2 || y > 6 || nans(x, z) || Math.hypot(x - D.map.x0 - D.map.nx * D.map.cell / 2, z - D.map.z0 - D.map.nz * D.map.cell / 2) < 8) continue;
       let flat = true; for (const [dx, dz] of [[0.3, 0], [-0.3, 0], [0, 0.3], [0, -0.3]]) if (Math.abs(sky.at(x + dx, z + dz) - y) > 0.3 || sky.at(x + dx, z + dz) < 3) flat = false; if (!flat || tops.some(t => Math.hypot(t.x - x, t.z - z) < 6)) continue; tops.push({ x, z, y }); }
     const b = D.builder(); for (const t of tops) { b.cyl(0.05, 0.05, 0.62, t.x, t.y + 0.27, t.z, 0x8a8e92, 10); b.cyl(0.09, 0.07, 0.06, t.x, t.y + 0.6, t.z, 0x5a5e62, 10); b.cyl(0.04, 0.09, 0.05, t.x, t.y + 0.655, t.z, 0x5a5e62, 10); t.y += 0.62; } D.statics.add(b); pots = tops; }
   if (!pots.length) return 'no chimneys';
@@ -319,6 +339,8 @@ function chimneys(D) {
 }
 
 // ================================================================ 20. CURTAINS IN THE BREEZE
+// how far open a door is, 0..1: one that swings by its angle, or one of Sandy Bay's by its t (0 shut, 1 open; the other way about for one built open: lowY false)
+const howOpen = (d) => { const u = Number.isFinite(d.angle) && Number.isFinite(d.closed) && Number.isFinite(d.openA) ? Math.abs(d.angle - d.closed) / Math.max(0.3, Math.abs(d.openA - d.closed)) : d.lowY === false ? 1 - d.t : d.t; return Number.isFinite(u) ? clamp(u, 0, 1) : 0; };
 function curtains(D) {
   const mats = new Set();
   D.scene.traverse(o => { if (!o.isMesh || o.userData.details) return; const m = o.material; if (!m || Array.isArray(m)) return; const bag = o.userData.bag || ''; if (/curtain|drape|lace|net/i.test(bag) || (m.map && m.map.userData && /curtain|lace|net/i.test(m.map.userData.kind || '')) || m.userData.curtain || m === (D.room.curtainMat)) mats.add(o); });
@@ -334,7 +356,7 @@ function curtains(D) {
     o.material.needsUpdate = true; }
   // the breeze: whichever outside door's open nearest you (and Tewkes's front door stands open)
   D.tick(() => { U.uT.value = D.t; let best = null, bd = 99, amp = 0;
-    for (const d of outside) { const open = clamp(Math.abs(d.angle - d.closed) / Math.max(0.3, Math.abs(d.openA - d.closed)), 0, 1); if (open < 0.1) continue; const p = worldPos(d.group, _v); const dd = p.distanceTo(D.cam); if (dd < bd) { bd = dd; best = p.clone(); amp = open; } }
+    for (const d of outside) { const open = howOpen(d); if (!(open >= 0.1)) continue; const p = worldPos(d.group, _v); const dd = p.distanceTo(D.cam); if (dd < bd) { bd = dd; best = p.clone(); amp = open; } }
     const fd = D.frontDoor; if (!best && fd && D.place === 'tewkes') { best = new THREE.Vector3(fd.x, 1, fd.z); amp = 0.6; }
     U.uAmp.value += ((best ? amp : 0) - U.uAmp.value) * 0.05; if (best) U.uDoor.value.copy(best); });
   return true;
@@ -420,10 +442,11 @@ function needles(D) {
 function doormats(D) {
   let n = 0; const M = D.map;
   const mat = (x, z, y, ry, text, w = 0.7, d = 0.42, existing = false) => {
-    const uv = print(D, 256, 154, (g, W, H) => { g.fillStyle = existing ? 'rgba(0,0,0,0)' : '#8a6a3e'; g.fillRect(0, 0, W, H); if (!existing) { for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${60 + Math.random() * 60},${40 + Math.random() * 40},20,0.35)`; g.fillRect(Math.random() * W, Math.random() * H, 2, 5); } g.strokeStyle = '#3a2a14'; g.lineWidth = 8; g.strokeRect(8, 8, W - 16, H - 16); }
+    const real = !existing && things.has('xd-doormat');      // (the coir mat's modelled: just its words are printed on it)
+    const uv = print(D, 256, 154, (g, W, H) => { g.fillStyle = existing ? 'rgba(0,0,0,0)' : '#8a6a3e'; if (real) g.clearRect(0, 0, W, H); else g.fillRect(0, 0, W, H); if (!existing && !real) { for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${60 + Math.random() * 60},${40 + Math.random() * 40},20,0.35)`; g.fillRect(Math.random() * W, Math.random() * H, 2, 5); } g.strokeStyle = '#3a2a14'; g.lineWidth = 8; g.strokeRect(8, 8, W - 16, H - 16); }
       g.fillStyle = '#2a1a0a'; g.textAlign = 'center'; g.textBaseline = 'middle'; const L = text.split('\n'); let s = 40; g.font = `900 ${s}px Arial Black, Arial`; while (L.some(l => g.measureText(l).width > W - 40) && s > 14) { s -= 2; g.font = `900 ${s}px Arial Black, Arial`; }
       L.forEach((l, i) => g.fillText(l, W / 2, H / 2 + (i - (L.length - 1) / 2) * s * 1.1)); });
-    const b = D.builder(); if (!existing) b.box(w, 0.014, d, 0, 0.007, 0, 0x8a6a3e); b.flat(uv, w * (existing ? 0.9 : 0.94), d * (existing ? 0.85 : 0.9), 0, existing ? 0.0015 : 0.0152, 0, 0); put(D, b, x, y, z, ry); n++;
+    const b = D.builder(); if (real) b.thing('xd-doormat', [0, 0, 0], [0, 0, 0], w / 0.7); else if (!existing) b.box(w, 0.014, d, 0, 0.007, 0, 0x8a6a3e); b.flat(uv, w * (existing ? 0.9 : 0.94), d * (existing ? 0.85 : 0.9), 0, existing ? 0.0015 : real ? 0.0182 : 0.0152, 0, 0); put(D, b, x, y, z, ry); n++;
   };
   // the front: a mat already there gets lettering on it; otherwise one's put down outside the door
   const fd = D.frontDoor || frontDoor(D);
@@ -461,12 +484,15 @@ function reflections(D) {
   const envAt = (p) => { const rt = new THREE.WebGLCubeRenderTarget(64, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, colorSpace: THREE.SRGBColorSpace }); rt.isXRRenderTarget = true; const snap = () => { const cc = new THREE.CubeCamera(0.05, 30, rt); cc.position.copy(p); D.scene.add(cc); try { cc.update(r, D.scene); } catch (e) {} D.scene.remove(cc); };
     // (and it's taken once the loading screen has built every shader and sent every picture (main.js afterWarm), so the six
     // faces draw straight away rather than each one stopping to build what it needs)
-    // (GET IN SOONER: the details are built while you're playing now, so the six faces are drawn one a frame, not all at once)
-    const faces = () => { const cc = new THREE.CubeCamera(0.05, 30, rt); cc.position.copy(p); cc.updateMatrixWorld(true); let f = 0;
-      const u = D.tick(() => { if (f > 5) return; try { if (cc.coordinateSystem !== r.coordinateSystem) { cc.coordinateSystem = r.coordinateSystem; cc.updateCoordinateSystem(); cc.updateMatrixWorld(true); }
+    // (GET IN SOONER: the details are built while you're playing now, so the six faces are drawn one at a time, a few frames apart, not
+    // all at once: one glass, then the next, once everything else is in, so what they show is the finished room)
+    // (and for a headset they're drawn behind the hallway, before the door opens: main.js, rehearse. Each is the whole house once more)
+    const faces = () => { const cc = new THREE.CubeCamera(0.05, 30, rt); cc.position.copy(p); cc.updateMatrixWorld(true); let f = 0, wait = 30;
+      const u = D.tick(() => { if (f > 5 || !D.done || (D.mirror && D.mirror !== rt) || wait-- > 0) return; go(); }), go = () => { D.mirror = rt; wait = 3; try { if (cc.coordinateSystem !== r.coordinateSystem) { cc.coordinateSystem = r.coordinateSystem; cc.updateCoordinateSystem(); cc.updateMatrixWorld(true); }
         const rt0 = r.getRenderTarget(), face0 = r.getActiveCubeFace(), mip0 = r.getActiveMipmapLevel(), xr0 = r.xr.enabled, gm = rt.texture.generateMipmaps;
         r.xr.enabled = false; if (f < 5) rt.texture.generateMipmaps = false; r.setRenderTarget(rt, f, 0); r.render(D.scene, cc.children[f]); rt.texture.generateMipmaps = gm;
-        r.setRenderTarget(rt0, face0, mip0); r.xr.enabled = xr0; } catch (e) { f = 5; } if (++f > 5) u.on = false; }); };
+        r.setRenderTarget(rt0, face0, mip0); r.xr.enabled = xr0; } catch (e) { f = 5; } if (++f > 5) { u.on = false; D.mirror = null; } };
+      (D.mirrors || (D.mirrors = [])).push(() => { if (f > 5) return false; go(); wait = 60; return true; }); };
     if (D.game.afterWarm) D.game.afterWarm.push(snap); else faces(); return rt.texture; };
   const envSrgb = (m) => { m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <envmap_fragment>', THREE.ShaderChunk.envmap_fragment.replace(/(vec4 envColor = textureCube\([^;]*;)/, '$1 envColor = sRGBTransferEOTF( envColor );')); }; m.customProgramCacheKey = () => 'xm-envsrgb'; return m; };
   if (tv) {

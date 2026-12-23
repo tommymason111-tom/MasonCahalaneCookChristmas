@@ -13,8 +13,11 @@
 import * as THREE from 'three';
 import { gripFor, shapeOf, wrapGrip, frameQ, POSES } from './grips.js';      // (the same grips as the player's own hands)
 import { Item, FOOD_BIG } from '../foods.js';
+import * as things from '../things.js';
 import { FOODS } from '../config.js';
 import { THUMB_ROLL } from '../ragdoll.js';
+import { onLeave } from '../pace.js';
+import { keepData, takeData, ver } from '../piccache.js';
 
 const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _u = new THREE.Vector3(), _X = new THREE.Vector3(1, 0, 0), _Z = new THREE.Vector3(0, 0, 1), _Y = new THREE.Vector3(0, 1, 0);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -66,9 +69,17 @@ function makeProp(kind) {
     case 'cushion': { const o = add(new THREE.BoxGeometry(0.34, 0.11, 0.34), mat(0x2f6d73)); o.scale.set(1, 1, 1); g.userData.squash = o; } break;
     case 'roastie': add(new THREE.DodecahedronGeometry(0.025, 0), mat(0xd9a441)); break;
   }
-  for (const o of g.children) o.castShadow = false;
+  wear(g, kind); for (const o of g.children) o.castShadow = false;
   g.visible = false;
   return g;
+}
+// (the remade models for them, where they've come: sat just where the plain shape was, the same size, so every hand's still right. A screen still lights up, over its own picture)
+const WEAR = { mug: ['mug', {}, [0.012, 0.004, 0]], phone: ['phone-silver', { k: 0.92 }], flute: ['prosecco', { k: 0.8 }, [0, 0.015, 0]], choc: ['qstreet', { k: 1.4 }], roastie: ['roastie', { k: 0.8 }], handheld: ['switch', { k: 0.74 }], cloth: ['xm-cloth', {}], screwdriver: ['xm-screwdriver', {}, [0, 0.055, 0]], gadget: ['xm-gadget', {}], leaflets: ['xm-leaflets', {}], cushion: ['xm-cushion', {}] };
+const LIT = { phone: [0.067, 0.143, 0.0059], handheld: [0.114, 0.065, 0.0079] };
+function wear(g, kind) {
+  const w = WEAR[kind], o = w && things.one(w[0], { ...w[1], mid: true }); if (!o) return; const sc = g.userData.screen;
+  for (const c of g.children.slice()) { g.remove(c); c.geometry.dispose(); } o.position.set(...(w[2] || [0, 0, 0])); g.add(o); if (g.userData.squash) g.userData.squash = o;
+  if (sc) { const [a, b, z] = LIT[kind]; sc.geometry = new THREE.PlaneGeometry(a, b); sc.position.set(0, 0, z); Object.assign(sc.material, { transparent: true, opacity: 0.35, depthWrite: false }); g.add(sc); }
 }
 
 // ---- the habits ----
@@ -212,7 +223,7 @@ const V = (x, y, z) => new THREE.Vector3(x, y, z), AXV = [V(1, 0, 0), V(0, 1, 0)
 const avgCurl = (P) => P ? (P.index + P.ring + P.pinky) / 3 : 0.3;
 export function npcGripFor(mesh, kind) {
   if (mesh.userData.npcGrip) return mesh.userData.npcGrip;
-  const base = GRIPS[kind] || { palm: ['in', 0, 0], curl: 0.3 }; let out = { ...base };
+  const base = GRIPS[kind] || { palm: ['in', 0, 0], curl: 0.3 }; let out = { ...base, kind };
   try {
     let g = null, up = V(0, 1, 0), face = 'up', pose = null, method = null, at = null, rr = 0, ra = 0, capv = 0, tries = null;
     const fist = (axis, upv, a, r, P, ra2) => { g = wrapGrip(axis, upv, a, r); pose = P; method = 'fist'; at = a; rr = r; ra = ra2 || r; };
@@ -523,8 +534,22 @@ function* fitGen(r, n, m, G) {
 }
 // the fits, worked out in the background: what someone's about to hold first, then everything they might
 const FITQ = []; let fitCur = null, pumpT = -1;
+onLeave(() => { FITQ.length = 0; fitCur = null; pumpT = -1; });
+// (KEPT: a fit's only numbers, and the same hand round the same thing always comes out the same, so each is worked out once and
+//  kept, for every house you go to and on the device for next time (piccache.js), by whose finished skin it is and by the files
+//  that work it out)
+const FITS = new Map(), FITVER = () => ver('js/xmas/habits.js', 'js/xmas/grips.js', 'js/foods.js', 'js/xmas/xfood.js', 'js/config.js');
+function keptFits(r) {
+  if (!r.finKey) return null; let K = FITS.get(r.finKey);
+  if (!K) FITS.set(r.finKey, K = { key: 'fit|' + r.finKey + '|' + FITVER(), group: 'fit|' + r.finKey.split('|')[1], fits: {}, more: false }), Object.assign(K.fits, takeData(K.key) || {});
+  return K; }
+const packFit = (F) => (F ? { ...F, M: F.M.elements.slice() } : null), unpackFit = (F) => { if (!F) return null; const M = new THREE.Matrix4(), e = M.elements; for (let i = 0; i < 16; i++) e[i] = +F.M[i]; return { ...F, M }; };
+// (number by number, NOT fromArray: a list that comes back from the device's store is the browser's general kind, and once three.js's
+//  fromArray has met one of those, the browser turns every matrix in the game into that kind: all the sums on them took three times as long)
+function saveFits() { for (const K of FITS.values()) if (K.more) { K.more = false; keepData(K.key, K.group, { ...K.fits }); } }
 function fitFor(r, n, m, G, urgent) {
   const fs = G.fits || (G.fits = {}); if (fs[n] !== undefined) return fs[n];
+  const K = G.kind && keptFits(r), F = K && K.fits[G.kind + ' ' + n]; if (F !== undefined && K) return (fs[n] = unpackFit(F));
   const qd = G.queued || (G.queued = {}); if (!qd[n]) { qd[n] = true; const j = { r, n, m, G }; if (urgent) FITQ.unshift(j); else FITQ.push(j); }
   else if (urgent) { const i = FITQ.findIndex(j => j.G === G && j.n === n); if (i > 0) FITQ.unshift(FITQ.splice(i, 1)[0]); }
   return null;
@@ -533,8 +558,9 @@ export function pumpFits(budget = 1) {
   const t0 = performance.now(); if (t0 - pumpT < 5) return; pumpT = t0;      // (once a frame)
   while (performance.now() - t0 < budget) {
     if (!fitCur) { const j = FITQ.shift(); if (!j) return; fitCur = { j, it: fitGen(j.r, j.n, j.m, j.G), t: 0 }; }
-    const t1 = performance.now(); let res; try { res = fitCur.it.next(); } catch (e) { res = { done: true, value: null }; } fitCur.t += performance.now() - t1;
-    if (res.done) { const { j } = fitCur; j.G.fits[j.n] = res.value || null; if (res.value) res.value.ms = +fitCur.t.toFixed(1); fitCur = null; }
+    const t1 = performance.now(); let res; try { res = fitCur.it.next(); } catch (e) { res = { done: true, value: null, failed: true }; } fitCur.t += performance.now() - t1;
+    if (res.done) { const { j } = fitCur; j.G.fits[j.n] = res.value || null; if (res.value) res.value.ms = +fitCur.t.toFixed(1); fitCur = null;
+      const K = j.G.kind && !res.failed && keptFits(j.r); if (K) { K.fits[j.G.kind + ' ' + j.n] = packFit(res.value); K.more = true; } if (!FITQ.length) saveFits(); }
   }
 }
 const OLD_SCANS = new Set(['karen', 'charli', 'tommy', 'paul']);
@@ -557,6 +583,12 @@ export class Habits {
       if (d.prop && !d.two) { const m = this.prop(c, d.prop), G = npcGripFor(m, d.prop); if (G.method) fitFor(c.rag, 'lArmR', m, G); }
       if (d.prop2) { const m = this.prop(c, d.prop2), G = npcGripFor(m, d.prop2); if (G.method) fitFor(c.rag, 'lArmL', m, G); } }
     return true;
+  }
+  // everyone's grip on everything they might hold, got on with before you're in the house (main.js): one person's things made, or
+  // a few milliseconds of working out. True while there's more to do
+  fitSome(ms) {
+    if (this.prewarm && this.prewarm.length) { const i = this.prewarm.findIndex(o => o.rag.mesh); if (i >= 0) { const [o] = this.prewarm.splice(i, 1); this.warm(o); return true; } }
+    if (FITQ.length || fitCur) { pumpT = -1; pumpFits(ms); return true; } return false;
   }
   free(c) { return c.state === 'idle' && !c.down && c.rag.mode === 'anim' && !c.glide && !(c.stoopK > 0.05) && !(c.speakT > 0.3) && !(c.gait && c.gait.nf > 0) && !c.emote; }
   // start one (life.js starts the paired ones: hug, helping Nan): false if they can't just now
@@ -591,7 +623,7 @@ export class Habits {
     const h = c.habit; if (!h) return;
     const r = c.rag, u = (t - h.t0) / h.dur;
     // walking off, knocked over, grabbed, flung, a game taking them: it's over (a cuddle puts Teddy down first)
-    if (u >= 1 || c.down || r.mode !== 'anim' || (c.state !== 'idle' && c.state !== 'enter') || (c.gait && c.gait.nf > 0)) { this.stop(c); return; }
+    if (u >= 1 || c.down || r.mode !== 'anim' || (c.state !== 'idle' && c.state !== 'enter') || (c.gait && c.gait.nf > 0 && !h.d.hand)) { this.stop(c); return; }      // (d.hand: a hand held out to you, which stays out)
     const ramp = h.dur >= 1.6 ? 0.55 : 0.45, e0 = Math.max(0, Math.min(1, u * h.dur / ramp, (1 - u) * h.dur / ramp)), e = c.motion ? smA(0, 1, e0) : e0; BD = h.dur;      // (eased in and out over ~0.45 s: with the live layer, an S-curve with a wind-up and a settle)
     if (c.speakT > 0 && !h.keep) { /* talking: their hands go with the talking (talkPose runs after this) */ }
     h.d.pose(c, r, u, c.motion ? e : Math.max(0, e), t, h, this);
@@ -612,7 +644,7 @@ export class Habits {
     if (d.prop2) { const m = this.prop(c, d.prop2), G = npcGripFor(m, d.prop2); if (G.method) fitFor(r, 'lArmL', m, G, true); gripArm(r, 'lArmL', G, ee); }
     if (h.d.line && h.d.lineAt && !h.said && u > h.d.lineAt) { h.said = true; if (Math.random() < (h.d.lineP ?? 0.5)) sayB(c, h.d.line); }
   }
-  prop(c, kind) { return c.props[kind] || (c.props[kind] = (() => { const m = makeProp(kind); m.visible = false; this.g.scene.add(m); return m; })()); }
+  prop(c, kind) { return c.props[kind] || (c.props[kind] = (() => { const m = makeProp(kind); m.visible = false; m.userData.drawAhead = true; this.g.scene.add(m); return m; })()); }
   // the props: in the hand, after the body's been placed this frame
   place(c) {
     if (this.prewarm && this.prewarm.length) this.prewarm = this.prewarm.filter(o => !this.warm(o));

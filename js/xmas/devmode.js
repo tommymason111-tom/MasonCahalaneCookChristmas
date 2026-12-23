@@ -4,8 +4,11 @@
 //   📍 PLACES  jump anywhere: every room and bit of garden the house has (its zones), plus the street
 //   👪 FAMILY  pick anyone: bring them to you, make them say something (any of their own lines), fling them, line
 //              everyone up in front of you
+//   🙋 ASKS    anyone who wants a hand in Nan's Hangry (Karen's footprints and the rest): press one and they ask you, right now. From
+//              Free Roam it starts the test room's Nan's Hangry where you're stood (her hunger and the clock stand still)
 //   🍗 FOOD    any food or drink in the game straight into your hand (or in front of you in VR)
-//   🛠️ TOOLS   walk through walls, walking speed, slow motion, a stats readout (frame rate, draw calls, triangles),
+//   🛠️ TOOLS   walk through walls, walking speed, slow motion, a stats readout (frame rate, draw calls, triangles; in the
+//              headset it's on your left wrist, with a report to copy),
 //              the quality tier, carols on/off
 //   🔊 SOUNDS  every sound effect by name, with a search box
 //   🎮 GAMES   start Feed Nan or Fling the Family here (developer mode stays on), switch house or who you are; in
@@ -15,6 +18,8 @@ import { FOODS } from '../config.js';
 import { FAMILY, FAMILY_IDS } from './family.js';
 import { SOUND_NAMES, sfx, initAudio } from '../audio.js';
 import * as quality from '../quality.js';
+import { FAVOURS } from './favours.js';
+const ASKS = { karen: '🧽 Karen: footprints', sophie: '📸 Sophie: her picture', paul: '💡 Paul: the lights', charli: '🎉 Charli: a cracker', jimmy: '🎮 Jimmy: the boss', tommy: '📱 Tommy: pop-ups', michael: '✉️ Michael: cards', lisa: '🐩 Lisa: Teddy\'s off', teddy: '🎾 Teddy: his ball', joan: '📺 Nan: the remote' };
 
 const PLACE_NAMES = { lounge: '🛋️ Lounge', kitchen: '🍳 Kitchen', dinner: '🍽️ Dining', hall: '🚪 Hall', study: "💻 Grandad's office", dining: '🍽️ Dining room', ensuite: '🚿 En-suite', gardenroom: '🌤️ Garden room', side: '🚲 Side garden', bed2: '🛏️ Spare room', bed: '🛏️ Nan\'s room', master: '🛏️ Nan\'s room',
   bath: '🛁 Bathroom', util: '🧺 Utility', utility: '🧺 Utility', deck: '🎄 Deck (front door)', garden: '🌳 Back garden', green: '🟩 The Green', front: '🏡 Front garden', road: '🛣️ Wave Road', pool: '🏊 Clubhouse pool',
@@ -58,7 +63,7 @@ export function startDev(XM) {
   for (const ev of ['pointerdown', 'touchstart', 'mousedown', 'wheel']) panel.addEventListener(ev, stop, { passive: true });
   btn.addEventListener('pointerdown', (e) => { e.stopPropagation(); e.preventDefault(); panel.classList.toggle('on'); if (panel.classList.contains('on')) draw(); });
 
-  const TABS = [['places', '📍 PLACES'], ['family', '👪 FAMILY'], ['food', '🍗 FOOD'], ['tools', '🛠️ TOOLS'], ['sounds', '🔊 SOUNDS'], ['games', '🎮 GAMES']];
+  const TABS = [['places', '📍 PLACES'], ['family', '👪 FAMILY'], ['asks', '🙋 ASKS'], ['food', '🍗 FOOD'], ['tools', '🛠️ TOOLS'], ['sounds', '🔊 SOUNDS'], ['games', '🎮 GAMES']];
   let tab = 'places', who = cast[0] ? cast[0].id : null, soundQ = '';
   const T = { ghost: false, speed: 1, slow: 1, stats: false };
   const say = (t) => { try { game.hud && game.hud.toast(t, 2.2); } catch (e) {} };
@@ -70,16 +75,19 @@ export function startDev(XM) {
     for (const [k, z] of Object.entries(Z)) if (z && Number.isFinite(z.x0)) out.push([k, PLACE_NAMES[k] || ('📍 ' + k), z.spot ? z.spot.x : (z.x0 + z.x1) / 2, z.spot ? z.spot.z : (z.z0 + z.z1) / 2]);      // (a zone's spot, if the house gives one: Tewkes does)
     if (room.start) out.unshift(['start', '🎬 Where you start', room.start.x, room.start.z]);
     if (room.gardenStart) out.push(['gstart', '🚀 Fling start', room.gardenStart.x, room.gardenStart.z]);
-    if (room.placeId === 'sandybay') out.push(['garage', '🚗 Sheds & Nan\'s car', Z.sheds ? (Z.sheds.x0 + Z.drive.x1) / 2 : -9.2, Z.sheds ? Z.sheds.z1 + 0.6 : -5.4], ['pebble', '🛣️ Pebble Road', 6, -23.3], ['sea', '🌊 The sea wall', 50.6, 0]);
+    if (room.placeId === 'sandybay') out.push(['garage', '🚗 Sheds & Nan\'s car', Z.sheds ? (Z.sheds.x0 + Z.drive.x1) / 2 : -9.2, Z.sheds ? Z.sheds.z1 + 0.6 : -5.4]);
+    for (const p of room.places || []) out.push(p);      // (out in the park)
     return out;
   };
-  const jump = (x, z) => { player.rig.position.x = x; player.rig.position.z = z; player.resetHandHistory && player.resetHandHistory(); };
+  const jump = async (x, z) => { if (room.park) await room.park.near(x, z, 60); player.rig.position.x = x; player.rig.position.z = z; player.resetHandHistory && player.resetHandHistory(); };
 
   const H = { places() {
       return `<div class="dv-note">jump straight there</div><div class="dv-grid">${places().map(([k, n]) => `<button class="dv-act" data-place="${k}">${n}</button>`).join('')}</div>`; },
     family() {
       return `<h5>WHO</h5><div class="dv-row">${cast.map(c => `<button class="dv-chip${c.id === who ? ' on' : ''}" data-who="${c.id}">${(FAMILY[c.id] && FAMILY[c.id].emoji) || '🙂'} ${c.name}</button>`).join('')}</div>
         <h5>DO</h5><div class="dv-grid"><button class="dv-act" data-fam="bring">🧲 Bring them here</button><button class="dv-act" data-fam="talk">💬 Say a line</button><button class="dv-act" data-fam="fling">🚀 Fling them</button><button class="dv-act" data-fam="lineup">👪 Line everyone up</button></div>`; },
+    asks() {
+      return `<div class="dv-note">press one and they ask you for a hand, right now. Again: it starts over</div><div class="dv-grid">${FAVOURS.map(id => `<button class="dv-act" data-ask="${id}"${id === game.me ? ' disabled style="opacity:0.4"' : ''}>${id === game.me ? '🙂 ' + FAMILY[id].name + ': that\'s you' : ASKS[id] || id}</button>`).join('')}</div>`; },
     food() {
       const ids = Object.keys(FOODS).filter(k => !FOODS[k].hidden);
       const xmas = ids.filter(k => FOODS[k].xmas), rest = ids.filter(k => !FOODS[k].xmas);
@@ -125,10 +133,12 @@ export function startDev(XM) {
       if (d.fam === 'talk') { const banks = Object.keys(c.banks || {}); const bank = banks[Math.floor(Math.random() * banks.length)]; if (bank) c.say(bank, 5); }
       if (d.fam === 'fling') { c.knockOut('launched'); const f = player.fwd; for (const pt of c.rag.list) pt.body.velocity.set(f.x * 9, 6, f.z * 9); sfx('punch', c.pos, 1); }
       return; }
+    if (d.ask) { const w = XM.app && XM.app.world; if (!w || !w.testHere()) { say(game.me === 'joan' ? 'Nobody asks Nan. Play as somebody else' : 'Not in Fling the Family. Start Free Roam or Nan\'s Hangry'); return; }
+      const m = window.XM.mode, go = (n) => { if (window.XM.mode !== m) return; if (m.ask(d.ask)) return; if (n < 40) setTimeout(() => go(n + 1), 150); else say('Not just yet. Try again in a moment'); }; panel.classList.remove('on'); go(0); return; }
     if (d.food) { const f = front(0.6), it = items.spawn(d.food, { x: f.x, y: player.head.y - 0.2, z: f.z });
       if (it && player.flatMode && player.flatGrab) player.flatGrab(it); say('🍗 ' + (FOODS[d.food].label || d.food)); return; }
     if (d.tool) { const k = d.tool, v = d.v === 'true' ? true : d.v === 'false' ? false : +d.v; T[k] = v;
-      if (k === 'ghost') player.ghost = v; if (k === 'speed') player.speedMul = v; if (k === 'slow') window.__timeScale = v; if (k === 'stats') stats.style.display = v ? 'block' : 'none';
+      if (k === 'ghost') player.ghost = v; if (k === 'speed') player.speedMul = v; if (k === 'slow') window.__timeScale = v; if (k === 'stats') { stats.style.display = v ? 'block' : 'none'; if (XM.app) XM.app.readout(v); }      // (and on your wrist in the headset, with a report to copy: readout.js)
       draw(); return; }
     if (d.q) { const r = quality.setChoice(d.q); say('✨ Quality: ' + d.q.toUpperCase() + (r && r.nextGame ? ' (characters change next game)' : '')); draw(); return; }
     if (d.snd) { sfx(d.snd, null, 1); return; }
@@ -142,9 +152,10 @@ export function startDev(XM) {
   // ---- the stats readout: frame rate, draw calls, triangles, where you're standing
   const stats = document.createElement('div'); stats.id = 'dev-stats'; stats.style.display = 'none'; document.body.appendChild(stats);
   let n = 0, t0 = performance.now(), fps = 0;
-  const tick = () => { n++; const t = performance.now(); if (t - t0 >= 500) { fps = Math.round(n * 1000 / (t - t0)); n = 0; t0 = t;
+  let gone = false; const tick = () => { if (gone) return; n++; const t = performance.now(); if (t - t0 >= 500) { fps = Math.round(n * 1000 / (t - t0)); n = 0; t0 = t;
       if (T.stats) { const r = XM.renderer.info.render, p = player.rig.position; stats.textContent = `FPS   ${fps}\nDRAWS ${r.calls}\nTRIS  ${(r.triangles / 1000).toFixed(0)}k\nTIER  ${(quality.quality.tier || '').toUpperCase()}\nXZ    ${p.x.toFixed(1)}, ${p.z.toFixed(1)}`; } }
     requestAnimationFrame(tick); };
   requestAnimationFrame(tick);
   say('>_ DEVELOPER MODE: tap DEV at the bottom');
+  return () => { gone = true; for (const e of [st, btn, panel, badge, stats]) e.remove(); };      // (another house in the same page: main.js makes the panel again for it)
 }

@@ -1,6 +1,7 @@
 // Nan's hunger (NanHunger: the old background meter; Nan's Hangry itself is feednan.js) and FLING THE FAMILY
 // (line everyone up in the garden, grab them, run up and launch them down the lawn from the line; the furthest fling wins).
 import * as THREE from 'three';
+import { later } from '../pace.js';      // (a timer that's forgotten if you leave this house first)
 import * as CANNON from 'cannon-es';
 import { FOODS } from '../config.js';
 import { FAMILY, TEAMS } from './family.js';
@@ -65,7 +66,7 @@ export class NanHunger {
   }
   pickWant() {
     const old = this.want; let n = 0; do { this.want = WANTS[Math.floor(Math.random() * WANTS.length)]; } while (this.want === old && ++n < 8);
-    const j = this.joan; if (j) setTimeout(() => j.say([`Ooh, I could just go a ${label(this.want).toLowerCase()} now, darling.`, `Is there a ${label(this.want).toLowerCase()} going, sweetheart?`, `You know what I fancy? A ${label(this.want).toLowerCase()}.`][Math.floor(Math.random() * 3)], 3), 2600);
+    const j = this.joan; if (j) later(() => j.say([`Ooh, I could just go a ${label(this.want).toLowerCase()} now, darling.`, `Is there a ${label(this.want).toLowerCase()} going, sweetheart?`, `You know what I fancy? A ${label(this.want).toLowerCase()}.`][Math.floor(Math.random() * 3)], 3), 2600);
   }
   // sweets thrown to Nan: she catches them
   onHitWith(c, it) { if (!this.on || c.id !== 'joan' || !this.edible(it)) return false; return this.feed(it); }
@@ -164,7 +165,14 @@ export class Fling {
     tapeM.geometry.rotateY(0);
     // a little zero end-cap where the tape starts at the line
     flat(0.05, TW + 0.04, mat({ color: 0x9a9a9a }), 0.025, -(W / 2 + 0.2), 0.013);
-    g.scene.add(grp);
+    grp.userData.live = true; g.scene.add(grp);
+  }
+  // (played again where it is, no loading: main.js restartInPlace)
+  dispose() {
+    const g = this.g; this.started = false; this.timers = null; this.flying = this.cur = this.vrHeld = null; this.carrier.dispose();
+    for (const o of [this.paint, ...this.signs]) if (o) { o.removeFromParent(); o.traverse(x => { if (!x.isMesh) return; x.geometry.dispose(); for (const m of [x.material].flat()) { if (m.map) m.map.dispose(); m.dispose(); } }); }
+    this.paint = null; this.signs = []; for (const c of this.queue || []) { c.stayPut = false; c.spot = null; c.popAt = 0; }
+    g.hud.meter(null); g.hud.board([]); g.touch && g.touch.setGrab('GRAB', false);
   }
   start() {
     this.started = true; this.layout(); this.buildMarkings();
@@ -172,8 +180,8 @@ export class Fling {
     // everyone straight into the queue beside the run-up (no waiting for them to walk out): in the order they'll go
     this.queue = g.cast.slice().sort(() => Math.random() - 0.5);
     this.queue.forEach((c, i) => this.lineUp(c, i));
-    this.toStart(); this.next();
-    g.hud.toast('🚀 GRAB whoever\'s up, SPRINT down the run-up and THROW at the white line! (In VR: grip, run, swing and let go.)', 6);
+    this.toStart(true); this.next();
+    g.hud.toast(g.vr ? "Grab whoever's up with the side button, run at the white line, swing and let go!" : '🚀 GRAB whoever\'s up, SPRINT down the run-up and THROW at the white line! (In VR: grip, run, swing and let go.)', 6);
   }
   // (FASTER LOADING, main.js: the family come in one at a time once you're playing. Whoever arrives joins the back of the queue,
   // and if everyone here's been flung, the next one up is whoever arrives next)
@@ -189,8 +197,9 @@ export class Fling {
     }
   }
   // you: back to the back of the run-up, facing down the lane
-  toStart() {
-    const p = this.g.player, l = this.lane, xr = this.g.renderer.xr.isPresenting;
+  toStart(now) {
+    const p = this.g.player, l = this.lane, xr = this.g.renderer.xr.isPresenting; if (!l) return;
+    if (xr && !now && p.comfort) { p.comfort.blink(() => this.toStart(true)); return; }      // (in the headset: while it's dark for a moment, never dragged down the lawn)
     if (p.seated) p.standUp();
     p.rig.updateMatrixWorld(true); p.camera.getWorldPosition(_v);
     p.rig.position.x += l.origin.x - _v.x; p.rig.position.z += l.origin.z - _v.z;
@@ -279,7 +288,7 @@ export class Fling {
     const gap = -this.along(p.head);
     const holding = !!(this.carry || this.vrHeld); g.hud.meter(holding ? Math.min(1, this.speed / 5) : null, gap > -0.12 && gap < 1.2);      // (the speed bar: a real bar under the objective)
     if (holding) g.hud.objective(`🚀 ${(this.carry || { c: this.vrHeld }).c.name} · ${gap > 0.12 ? `line in ${gap.toFixed(1)} m` : gap > -0.12 ? 'THROW NOW!' : 'OVER THE LINE!'}`);
-    else if (c && !this.flying) g.hud.objective(`FLING THE FAMILY · ${c.name} is up · ${xr ? 'grab them with the grip' : 'GRAB them'} (${this.thrown.size + 1} of ${this.queue.length})`);
+    else if (c && !this.flying) g.hud.objective(`FLING THE FAMILY · ${c.name} is up · ${xr ? 'squeeze the side button to grab them' : 'GRAB them'} (${this.thrown.size + 1} of ${this.queue.length})`);
     if (!xr) g.touch && g.touch.setGrab(this.carry ? 'THROW' : 'GRAB', !!this.carry && (this.speed > 3.6 || (gap < 1.2 && gap > -0.12)));
     // in the air: when they've come to rest, measure from the line and plant their sign
     if (this.flying) {
@@ -329,7 +338,7 @@ export class Fling {
     board.position.y = 0.6; board.castShadow = true; grp.add(board);
     const dot = new THREE.Mesh(new THREE.CircleGeometry(0.09, 20), new THREE.MeshBasicMaterial({ color: col })); dot.rotation.x = -Math.PI / 2; dot.position.y = 0.015; grp.add(dot);
     grp.position.set(at.x, y, at.z); grp.rotation.y = Math.atan2(-l.dir.x, -l.dir.z);      // (the face looks back towards the run-up)
-    grp.scale.setScalar(0.01); grp.userData.grow = 0; g.scene.add(grp); this.signs.push(grp);
+    grp.scale.setScalar(0.01); grp.userData.grow = 0; grp.userData.live = true; g.scene.add(grp); this.signs.push(grp);
     g.sfx('thud', at, 0.6);
   }
   onTapPerson(c) {
@@ -342,7 +351,7 @@ export class Fling {
   }
   finish() {
     const r = this.results.slice().sort((a, b) => b.d - a.d), tot = r.reduce((s, x) => s + x.d, 0), fouls = r.filter(x => x.foul).length;
-    this.g.over('FLING THE FAMILY 🚀', [`Furthest fling: ${r[0] ? r[0].name + ' — ' + r[0].d.toFixed(1) + ' m' : '—'}`, ...r.slice(1, 4).map(x => `${x.name}: ${x.foul ? 'no throw' : x.d.toFixed(1) + ' m'}`), `Total: ${tot.toFixed(1)} m${fouls ? ` · ${fouls} no throw${fouls > 1 ? 's' : ''}` : ''}`, 'Nan: "You\'ll be clearing that lawn up."']);
+    this.g.over('FLING THE FAMILY 🚀', [`Furthest fling: ${r[0] ? r[0].name + ' — ' + r[0].d.toFixed(1) + ' m' : '—'}`, ...r.slice(1, 4).map(x => `${x.name}: ${x.foul ? 'no throw' : x.d.toFixed(1) + ' m'}`), `Total: ${tot.toFixed(1)} m${fouls ? ` · ${fouls} no throw${fouls > 1 ? 's' : ''}` : ''}`, 'Nan: "You\'ll be clearing that lawn up."'], { key: 'fling', title: r[0] && !r[0].foul ? 'What a fling!' : 'Oh dear!', s: r[0] && !r[0].foul ? r[0].d : null, t: r[0] ? r[0].d.toFixed(1) + ' m' : '', low: false, line: r[0] && !r[0].foul ? `${r[0].name} went ${r[0].d.toFixed(1)} metres` : 'No throws counted', more: [`Total ${tot.toFixed(1)} metres`] });
   }
 }
 
@@ -351,6 +360,7 @@ export class Fling {
 // lets go with a velocity. (In VR you grab people with your own hands: player.js)
 export class Carry {
   constructor(game) { this.g = game; this.k = null; this.body = null; }
+  dispose() { if (this.k) this.drop(); if (this.carryBody) { this.g.physics.world.removeBody(this.carryBody); this.carryBody = null; } }
   get who() { return this.k ? this.k.c : null; }
   grab(c) {
     const g = this.g, part = c.rag.parts.chest || c.rag.list[0];

@@ -14,6 +14,7 @@
 //   fullPics(url)     the full-size pictures themselves, unpacked one after the other (only to cut a dress as cloth: skirt.js)
 import * as THREE from 'three';
 import { SMALL_DEVICE } from './letgo.js';
+import { PHONE } from './quality.js';
 import { careful } from './xmas/blackbox.js';
 
 const Q = (() => { try { return new URLSearchParams(location.search).get('tex'); } catch (e) { return null; } })();      // (?tex=webp / ?tex=astc: to compare)
@@ -27,6 +28,7 @@ function usable() {
   } catch (e) {}
   return can;
 }
+export const canAstc = () => usable();      // (things.js: the same for the things you pick up)
 const idOf = (url) => { const m = /assets\/family\/([a-z]+)\.glb$/.exec(url); return m && m[1]; };
 const SETS = new Map();      // url -> { id, map, nrm, pic (a file), hi (a promise of the big levels, still packed), hiIn, full }
 export const ready = (url) => !!idOf(url) && usable();
@@ -47,7 +49,9 @@ function texture(F, k) {
 }
 // the big levels download one after another, once everyone's shapes and small levels are in (so nobody's arrival waits for them)
 let queue = null; const small = [];
-function hiFor(S) { const start = queue || (queue = Promise.resolve().then(async () => { let n = -1; while (n !== small.length) { n = small.length; await Promise.allSettled(small); await new Promise(r => setTimeout(r, 0)); } }));
+// (a phone: not till this is done (everyone's in): their big pictures, their bodies and the house all arriving at once is more than it has room for)
+let go1; const hold = PHONE ? new Promise(r => { go1 = r; }) : null; export const go = () => { if (go1) go1(); };
+function hiFor(S) { const start = queue || (queue = Promise.resolve().then(async () => { let n = -1; while (n !== small.length) { n = small.length; await Promise.allSettled(small); await new Promise(r => setTimeout(r, 0)); } if (hold) await hold; }));
   const p = start.then(() => get(`./assets/family/astc/${S.id}.hi.tex`)); queue = p.catch(() => {}); p.then(b => { S.hiIn = b; }, () => {}); return p; }
 
 export async function openSet(url, loadShape) {
@@ -80,8 +84,10 @@ async function sharpen(S, renderer) {
 }
 export async function settle(url, renderer) { const S = SETS.get(url); if (!S || S.full) return; if (S.hiIn) await sharpen(S, renderer); }
 let going = null;
+// (the graphics chip was taken away and given back: what was sent straight to it is gone, so everyone's read again)
+export function forget() { for (const S of SETS.values()) for (const t of [S.map, S.nrm]) if (t) t.dispose(); SETS.clear(); going = queue = null; small.length = 0; }
 export function sharpenAll(renderer, urls, pace, load) {
-  return going || (going = (async () => { for (const u of urls) { try { await load(u); } catch (e) { continue; } const S = SETS.get(u); if (!S) continue; try { await S.hi; } catch (e) { continue; } if (pace) await pace(); await sharpen(S, renderer); } })());
+  return (going = (going || Promise.resolve()).then(async () => { for (const u of urls) { try { await load(u); } catch (e) { continue; } const S = SETS.get(u); if (!S) continue; try { await S.hi; } catch (e) { continue; } if (S.full) continue; if (pace) await pace(); await sharpen(S, renderer); } }));
 }
 
 // ---- the full-size pictures, from the model's own file: read one at a time, each let go of before the next
