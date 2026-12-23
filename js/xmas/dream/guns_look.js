@@ -35,7 +35,7 @@ export const HOLD = {
   shotgun: { right: { ...lean(22, 0, [3, 0, 0]), curl: GRIP, pull: 0.66 }, left: { a: V(0, 0, 1), f: V(0.86, -0.5, 0).normalize(), at: at(346, 45, -4), curl: WRAP } },
   ak: { right: { ...lean(20, 0, [3, 0, 0]), curl: GRIP, pull: 0.66 }, left: { a: V(0, 0, 1), f: V(0.86, -0.5, 0).normalize(), at: at(318, 78, -4), curl: WRAP } },
   rpg: { right: { ...lean(15, 0, [3, 0, 0]), curl: GRIP, pull: 0.66 }, left: { a: V(0, -1, 0), f: V(0, 0, -1), at: at(178, 44, 0), curl: { ...GRIP, index: 0.78, thumb: 0.62 } } },
-  mini: { right: { ...lean(12, 0, [3, 0, 0]), curl: GRIP, pull: 0.66 }, left: { a: V(-0.35, 0, -0.94).normalize(), f: V(0.88, 0.30, -0.33), at: at(168, 138, 0), curl: { ...GRIP, index: 0.80, thumb: 0.68 } } },
+  mini: { right: { ...lean(12, 0, [3, 0, 0]), curl: GRIP, pull: 0.66 }, left: { a: V(-0.57, 0, -0.82).normalize(), f: V(0.72, 0.45, -0.53).normalize(), at: at(168, 138, 0), curl: { ...GRIP, index: 0.80, thumb: 0.68 } } },
   ray: { right: { ...lean(15, 0, [3, 0, 0]), curl: GRIP, pull: 0.66 } },
 };
 for (const k in HOLD) for (const s in HOLD[k]) { const H = HOLD[k][s]; H.f.addScaledVector(H.a, -H.f.dot(H.a)).normalize(); H.n = s === 'left' ? V().crossVectors(H.a, H.f) : V().crossVectors(H.f, H.a); H.m = new THREE.Matrix4().makeBasis(H.a, H.n, H.f).setPosition(H.at); }
