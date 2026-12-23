@@ -8,6 +8,7 @@
 //   c.tick(dt)                       once a picture, after rag.sync()
 import * as THREE from 'three';
 import { Character } from '../../character.js';
+import { Gait } from '../../gait.js';
 import { Ragdoll, FLOOR, fetchModel, forgetModel } from '../../ragdoll.js';
 import { quality } from '../../quality.js';
 import * as famtex from '../../famtex.js';
@@ -38,11 +39,16 @@ let quietTill = 0, clock = 0;      // (only one of them at a time has something 
 // (a bend of two bones: from s to t, l1 then l2, the joint out towards `pole`. a, b: which way each one points)
 function twoBone(s, t, l1, l2, pole, a, b) { _d.subVectors(t, s); const d = clamp(_d.length(), Math.abs(l1 - l2) + 0.02, (l1 + l2) * 0.985); _d.normalize(); const k = (d * d + l1 * l1 - l2 * l2) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - k * k)); _e.copy(pole).addScaledVector(_d, -pole.dot(_d)).normalize();
   a.copy(_d).multiplyScalar(k).addScaledVector(_e, h); b.copy(_d).multiplyScalar(d).sub(a).normalize(); a.normalize(); }
+// stood on parade: ankles, hips, shoulders and ears over each other and the knees all but straight (the family stand easier, their feet a hand's breadth further back)
+class Stood extends Gait {
+  geom() { super.geom(); const l = this.leg[0], kH = this.kH, L = l.LM * 0.9985, dx = 0.04 * kH, dz = Math.max(l.ank.z, -0.05 * kH) + 0.035 * kH; this.rise = clamp(Math.sqrt(L * L - dx * dx - dz * dz) - this.V, 0, 0.045 * kH); }
+  neutral(foot, x, z, yaw, out) { super.neutral(foot, x, z, yaw, out); const k = 0.035 * this.kH * (1 - this.moveW) * this._s[0]; out.x += Math.sin(yaw) * k; out.z += Math.cos(yaw) * k; return out; }
+}
 class Folk extends Character {
   constructor(g, P, n) {
     super(g.scene, g.room, g.physics, { id: 'pc-' + P.id + n, name: P.name, color: P.color, voicePitch: P.pitch, body: P.body, spawn: [0, 0, 0], motion: false }); Character.ALL.delete(this);      // (the family don't steer round them, or chat to them)
     this.P = P; this.bank = LINES; this.g = g; this.onAim = 0; this.aimK = 0; this.hands = 1; this.gripK = 0; this.look = null; this.hy = this.hp = 0; this.faded = 1; this.blinkT = 1 + Math.random() * 4; this.shown = true; this._at = V(); this._looked = V(); this.jolt = 0; this.cs = V(); this.lod = 0;
-    this.rag.ownLevels = true; const r = this.rag, D = (n) => r.parts[n].def; this.len = { u: D('uArmR').a.distanceTo(D('uArmR').b), l: D('lArmR').a.distanceTo(D('lArmR').b) };
+    this.gait = new Stood(this); this.rag.ownLevels = true; const r = this.rag, D = (n) => r.parts[n].def; this.len = { u: D('uArmR').a.distanceTo(D('uArmR').b), l: D('lArmR').a.distanceTo(D('lArmR').b) };
     // (what they're doing with their arms and head goes in between the walk and the body being put where it says)
     r.animate = (dt) => { if (r.mode !== 'ragdoll') this.upper(dt); Ragdoll.prototype.animate.call(r, dt); }; r.armLate = (dt) => this.arms(dt);
   }
@@ -83,6 +89,8 @@ class Folk extends Character {
     _q2.copy(this.rag.pose[n]).invert().multiply(_q).multiply(G.inv); const a = 2 * Math.acos(Math.min(1, Math.abs(_q2.w))); if (a > 1.35) _q2.slerp(_q3.identity(), 1 - 1.35 / a); h.q.identity().slerp(_q2, k); }
 
   // ---- what cops.js asks of them
+  setIdlePose(t) { if (!this.gait) this.gait = new Stood(this); super.setIdlePose(t); }
+  walkPose(dt, v, k) { if (!this.gait) this.gait = new Stood(this); super.walkPose(dt, v, k); }
   aimAt(point, hands = 1) { this._at.copy(point); this.hands = hands; this.onAim = 2; }
   recoil(k = 1) { this.jolt = Math.min(1.5, this.jolt + k); }
   lookAt(p) { this.look = p; }
