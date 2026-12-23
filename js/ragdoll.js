@@ -100,7 +100,7 @@ const loadGLB = async (url) => { let err;
 // (a phone or headset that can't use the ready-made pictures: the models' own, unpacked one person at a time and cut down to
 // what the device is given before the next, never everybody's at full size at once)
 let oneAtATime = Promise.resolve();
-export const forgetModels = () => { MODELS.clear(); famtex.forget(); };      // (main.js: the graphics chip was taken away and given back)
+export const forgetModels = () => { MODELS.clear(); famtex.forget(); }, forgetModel = (url) => { MODELS.delete(url); famtex.forgetOne(url); };      // (main.js: the graphics chip was taken away and given back)
 export function fetchModel(url) {
   if (!MODELS.has(url)) {
     const p = (async () => {
