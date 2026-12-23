@@ -79,3 +79,19 @@ export function underMarks(r, geo) {
   geo.setAttribute('aUnder', new THREE.BufferAttribute(A, 4, true));
   return true;
 }
+
+// A NECK INSIDE A COLLAR (modelBody.neckIn: { u: where the head's half of the picture starts, y: the top of the collar, d: how far }): the head's own neck
+// goes on down inside the shirt, only a few millimetres in, and here and there a corner of it came out through the cloth. Drawn that much further from you
+// wherever it's down by the collar (the same trick as the legs above), it's the cloth that shows, whichever way the head turns.
+export function neckMarks(r, geo) {
+  const N = r.neckIn, uv = geo.attributes.uv; if (!N || !uv) return; const P = geo.attributes.position, n = P.count, A = geo.attributes.aUnder ? geo.attributes.aUnder.array : new Uint8Array(n * 4);
+  for (let i = 0; i < n; i++) if (uv.getX(i) > N.u) { const k = 1 - sstep(N.y, N.y + 0.03, P.getY(i)); if (k > 0) A[i * 4] = Math.max(A[i * 4], Math.round(255 * k * N.d / UNDER)); }
+  if (!geo.attributes.aUnder) geo.setAttribute('aUnder', new THREE.BufferAttribute(A, 4, true));
+}
+// THE PLAIN LINING AT THE HIPS (modelBody.liningIn: { uv: its one colour's place on the picture, y: from here up, r: no further out than this }), which closes
+// a dress off under a jacket: three of its points had been put out at the jacket's edge, not the dress's, and stood out past her waist as flat pink triangles
+export function tuckLining(r, geo) {
+  const K = r.liningIn, uv = geo.attributes.uv; if (!K || !uv) return; const P = geo.attributes.position;
+  for (let i = 0; i < P.count; i++) { if (P.getY(i) < K.y || Math.abs(uv.getX(i) - K.uv[0]) > 0.001 || Math.abs(uv.getY(i) - K.uv[1]) > 0.001) continue; const x = P.getX(i), z = P.getZ(i), d = Math.hypot(x, z); if (d > K.r) { P.setX(i, x * K.r / d); P.setZ(i, z * K.r / d); } }
+  P.needsUpdate = true;
+}
