@@ -9,6 +9,7 @@ import { step } from '../pace.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { part, sph } from '../geo.js';
 import { bulb } from './sandybay_props.js';
+import { has, stand, instead, hollowed } from './stand.js';
 import * as TX from './sandybay_tex.js';
 
 export const rbox = (w, h, d, r = 0.03, seg = 3) => new RoundedBoxGeometry(w, h, d, seg, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001));
@@ -305,7 +306,8 @@ export function venetian({ k }, axis, c, a0, a1, yTop, yBot, d, { col = 0xa3a8ad
 export function bath({ k, W, glassQuad, glassTri, loose }, xw, z0, z1, dir) {
   const LZ = (kind, name, mass, fn) => loose ? loose(kind, name, mass, fn) : fn();
   const BW = 0.75, len = z1 - z0, RIM = 0.6, xo = xw + dir * BW, zm = (z0 + z1) / 2, WH = 0xf8f8f6;
-  k.box(0.02, RIM - 0.04, len, xo - dir * 0.01, (RIM - 0.04) / 2, zm, 0xf6f6f4);                                        // the panel
+  instead(k, 'sb-bath', [xw + dir * 0.375, 0, zm, dir * Math.PI / 2, { k: [len / 2.525, 1, 1] }], () => {
+  k.box(0.02, RIM - 0.04, len, xo - dir * 0.01, (RIM - 0.04) / 2, zm, 0xf6f6f4);                                       // the panel
   k.box(0.022, 0.006, len, xo - dir * 0.01, 0.1, zm, 0xdedede); k.box(0.022, 0.006, 0.004, xo - dir * 0.01, 0.28, zm, 0xdedede);
   { const s = new THREE.Shape(); s.moveTo(dir * BW, 0); s.lineTo(0, 0); s.lineTo(0, len); s.lineTo(dir * BW, len); s.closePath();
     const hx0 = dir * 0.085, hx1 = dir * 0.665, hz0 = 0.1, hz1 = 1.82, r = 0.14, H = new THREE.Path(), xa = Math.min(hx0, hx1), xb = Math.max(hx0, hx1);
@@ -316,32 +318,35 @@ export function bath({ k, W, glassQuad, glassTri, loose }, xw, z0, z1, dir) {
     k.blockers.push({ x0: Math.min(xw, xo), x1: Math.max(xw, xo), z0, z1, y1: RIM, hard: true }); }
   for (const s of [-1, 1]) { const g = new THREE.TorusGeometry(0.075, 0.009, 6, 16, Math.PI); g.rotateY(Math.PI / 2); bag(W, 'chrome', g, [xw + dir * (0.375 + s * 0.28), RIM - 0.14, z0 + 0.95], [0, 0, 0]); }
   // the deck mixer at the tap end, by the wall; little bottles
-  { const tx = xw + dir * 0.16, tz = z0 + 0.05; chromeCyl(W, 0.025, 0.09, tx, RIM + 0.045, tz, null, 12); chromeBox(W, 0.04, 0.03, 0.14, tx, RIM + 0.08, tz + 0.07); for (const s of [-1, 1]) { chromeCyl(W, 0.018, 0.06, tx + dir * s * 0.08, RIM + 0.03, tz, null, 10); chromeBox(W, 0.012, 0.012, 0.06, tx + dir * s * 0.08, RIM + 0.065, tz + 0.02); } }
+  { const tx = xw + dir * 0.16, tz = z0 + 0.05; chromeCyl(W, 0.025, 0.09, tx, RIM + 0.045, tz, null, 12); chromeBox(W, 0.04, 0.03, 0.14, tx, RIM + 0.08, tz + 0.07); for (const s of [-1, 1]) { chromeCyl(W, 0.018, 0.06, tx + dir * s * 0.08, RIM + 0.03, tz, null, 10); chromeBox(W, 0.012, 0.012, 0.06, tx + dir * s * 0.08, RIM + 0.065, tz + 0.02); } } });
+  // (solid to anything thrown at it, and hollow: what's thrown in lies in the bottom of it)
+  k.colliders.push({ min: new THREE.Vector3(Math.min(xw, xo), 0, z0), max: new THREE.Vector3(Math.max(xw, xo), RIM, z1) });
+  { const q = has('sb-bath') ? len / 2.525 : 0, lo = q ? zm + (dir > 0 ? -0.47 : -1.08) * q : z0 + 0.12, hi = q ? zm + (dir > 0 ? 1.08 : 0.47) * q : z0 + 1.8; hollowed(k, xw + dir * 0.375 - 0.23, xw + dir * 0.375 + 0.23, lo, hi, 0.152); }
   [[0.05, 0x2a2a2a, 0.1, 'shampoo'], [0.09, 0xf4f4f2, 0.12, 'conditioner'], [0.13, 0x6a4422, 0.09, 'bubble bath'], [0.17, 0xe8e0c8, 0.08, 'body wash']].forEach(([u, col, h, nm]) => LZ('object', 'a bottle of ' + nm, 0.3, () => { k.cyl(0.018, 0.018, h, xw + dir * 0.04, RIM + h / 2, z0 + 0.04 + u, col, 10); k.cyl(0.01, 0.012, 0.02, xw + dir * 0.04, RIM + h + 0.01, z0 + 0.04 + u, 0xf4f4f2, 8); }));
   // the candle in its jar at the far corner, the red fluffy mat folded over the edge
   LZ('object', 'a candle in a jar', 0.4, () => { const cx = xw + dir * 0.06, cz = z1 - 0.07; k.cyl(0.035, 0.035, 0.08, cx, RIM + 0.04, cz, 0xe2ecef, 14); k.cyl(0.03, 0.03, 0.05, cx, RIM + 0.026, cz, 0xf4ece0, 12); bulb(k, cx, RIM + 0.07, cz, 0xffb850, 0.008, 0.12); k.lamp(cx, RIM + 0.1, cz, 0xffc070, 0.0, true); });
-  { const mz = z1 - 0.38; k.parts.push(part(rbox(0.3, 0.035, 0.5, 0.015), 0xa8121e, [xo - dir * 0.13, RIM + 0.02, mz])); k.parts.push(part(rbox(0.035, 0.22, 0.5, 0.015), 0xa8121e, [xo + dir * 0.012, RIM - 0.09, mz]));
-    for (let i = 0; i < 40; i++) k.parts.push(part(sph(0.012, 5, 4), i % 2 ? 0xb8141f : 0x9a0f1a, [xo - dir * (0.02 + (i % 8) * 0.035), RIM + 0.04, mz - 0.22 + Math.floor(i / 8) * 0.11])); }
+  { const mz = z1 - 0.38; TX.fluffyMat(k, 0.3, 0.035, 0.5, xo - dir * 0.13, RIM + 0.02, mz, 0xb01522); TX.fluffyMat(k, 0.035, 0.24, 0.5, xo + dir * 0.012, RIM - 0.08, mz, 0xb01522); }
   // the screen: a folded section by the wall, the main panel with its curved top, on a chrome hinge strip
-  { const sx = xo - dir * 0.03, zh = z0 + 0.02, zf = z0 + 0.2, zt = z0 + 0.95, y0 = RIM + 0.005, y1 = 2.0, R = 0.32;
+  instead(k, 'sb-screen', [xo - dir * 0.03, 0.605, z0 + 0.49, dir * Math.PI / 2], () => { const sx = xo - dir * 0.03, zh = z0 + 0.02, zf = z0 + 0.2, zt = z0 + 0.95, y0 = RIM + 0.005, y1 = 2.0, R = 0.32;
     chromeBox(W, 0.025, y1 - y0, 0.02, sx, (y0 + y1) / 2, zh); chromeBox(W, 0.02, y1 - y0, 0.015, sx, (y0 + y1) / 2, zf);
     glassQuad([sx, y0, zh + 0.01], [sx, y0, zf], [sx, y1, zf], [sx, y1, zh + 0.01]);
     const pts = [[zf, y0], [zt, y0], [zt, y1 - R]]; for (let i = 1; i <= 8; i++) { const a = i / 8 * Math.PI / 2; pts.push([zt - R + Math.cos(a) * R, y1 - R + Math.sin(a) * R]); } pts.push([zf, y1]);
     const c = [(zf + zt) / 2, (y0 + y1) / 2]; for (let i = 0; i < pts.length; i++) { const a = pts[i], b = pts[(i + 1) % pts.length]; glassTri([sx, c[1], c[0]], [sx, a[1], a[0]], [sx, b[1], b[0]]); }
-    chromeBox(W, 0.012, 0.012, zt - zf, sx, y0 + 0.006, (zf + zt) / 2); }
+    chromeBox(W, 0.012, 0.012, zt - zf, sx, y0 + 0.006, (zf + zt) / 2); });
   // the riser: a chrome rail on the dark tiles, the arm and square rain head, the bar valve, the hand shower, a shelf
-  { const rx = xw + dir * 0.03, rz = z0 + 0.42;
+  instead(k, 'sb-shower', [xw + dir * 0.2, 0.92, z0 + 0.52, dir * Math.PI / 2], () => { const rx = xw + dir * 0.03, rz = z0 + 0.42;
     chromeCyl(W, 0.012, 0.95, rx, 1.5, rz, null, 10); chromeBox(W, 0.35, 0.02, 0.02, rx + dir * 0.17, 2.02, rz); chromeBox(W, 0.25, 0.012, 0.25, rx + dir * 0.33, 2.0, rz); k.box(0.2, 0.004, 0.2, rx + dir * 0.33, 1.992, rz, 0xb8bcc0);
     chromeCyl(W, 0.028, 0.32, rx + dir * 0.02, 1.08, rz, [Math.PI / 2, 0, 0], 14); for (const s of [-1, 1]) chromeCyl(W, 0.034, 0.05, rx + dir * 0.02, 1.08, rz + s * 0.18, [Math.PI / 2, 0, 0], 14);
     chromeBox(W, 0.05, 0.04, 0.04, rx + dir * 0.03, 1.45, rz); chromeCyl(W, 0.013, 0.22, rx + dir * 0.06, 1.5, rz + 0.02, [0, 0, 0.2], 10); chromeCyl(W, 0.026, 0.02, rx + dir * 0.08, 1.62, rz + 0.02, [0, 0, 0.2 + Math.PI / 2], 14);
     chromeCyl(W, 0.008, 0.5, rx + dir * 0.05, 1.18, rz + 0.04, null, 6);
     glassQuad([xw + dir * 0.01, 1.33, rz + 0.05], [xw + dir * 0.13, 1.33, rz + 0.05], [xw + dir * 0.13, 1.33, rz + 0.45], [xw + dir * 0.01, 1.33, rz + 0.45]);
-    chromeBox(W, 0.012, 0.012, 0.42, xw + dir * 0.13, 1.345, rz + 0.25); for (const s of [0.05, 0.45]) chromeBox(W, 0.12, 0.012, 0.012, xw + dir * 0.07, 1.33, rz + s); }
+    chromeBox(W, 0.012, 0.012, 0.42, xw + dir * 0.13, 1.345, rz + 0.25); for (const s of [0.05, 0.45]) chromeBox(W, 0.12, 0.012, 0.012, xw + dir * 0.07, 1.33, rz + s); });
 }
 // a white SQUARE close-coupled toilet against a wall along z (face at xw, facing dir along x), centred on z: square seat,
 // lid up, chrome flush button
 export function squareToilet({ k, W }, xw, z, dir) {
   const X = (o) => xw + dir * o, WH = 0xf9f9f8;
+  instead(k, 'sb-loo', [X(0.3405), 0, z, dir * Math.PI / 2], () => {
   k.parts.push(part(rbox(0.17, 0.38, 0.38, 0.03), WH, [X(0.09), 0.6, z])); k.parts.push(part(rbox(0.19, 0.03, 0.4, 0.012), 0xfdfdfc, [X(0.095), 0.805, z]));
   chromeCyl(W, 0.024, 0.01, X(0.1), 0.823, z, null, 16);
   k.parts.push(part(rbox(0.5, 0.4, 0.36, 0.06, 4), WH, [X(0.42), 0.2, z])); k.parts.push(part(rbox(0.36, 0.06, 0.34, 0.02), 0xf2f2f0, [X(0.4), 0.03, z]));
@@ -351,7 +356,7 @@ export function squareToilet({ k, W }, xw, z, dir) {
     const g = new THREE.ExtrudeGeometry(s, { depth: 0.022, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.006, bevelSegments: 2, curveSegments: 4 }); g.rotateX(-Math.PI / 2); k.parts.push(part(g, 0xffffff, [X(0.44), 0.405, z])); }
   k.parts.push(part(rbox(0.03, 0.42, 0.38, 0.012), 0xfefefe, [X(0.2), 0.63, z], [0, 0, -dir * 0.08]));
   for (const s of [-1, 1]) chromeBox(W, 0.04, 0.02, 0.03, X(0.22), 0.425, z + s * 0.13);
-  k.blockers.push({ x0: Math.min(xw, X(0.68)), x1: Math.max(xw, X(0.68)), z0: z - 0.2, z1: z + 0.2, y1: 0.85 });
+  k.blockers.push({ x0: Math.min(xw, X(0.68)), x1: Math.max(xw, X(0.68)), z0: z - 0.2, z1: z + 0.2, y1: 0.85 }); });
 }
 // a WHITE GLOSS VANITY (two doors, long brushed steel bar handles, little feet) against a wall along z, an oval white
 // vessel basin on top, a tall chrome mixer, a soap bottle
@@ -366,10 +371,10 @@ export function vanity({ k, W, opener }, xw, z, dir, { w = 0.6, d = 0.45, h = 0.
     k.box(0.12, 0.04, 0.22, X(0.2), 0.47, z - 0.15, 0x1e88e5);
   } else k.box(d, h - 0.06, w, X(d / 2), 0.06 + (h - 0.06) / 2, z, 0xf6f6f4, { block: true });
   k.box(d - 0.04, 0.06, w - 0.04, X(d / 2 - 0.01), 0.03, z, 0xd8d8d6);
-  k.parts.push(part(rbox(d + 0.01, 0.025, w + 0.01, 0.008), 0xffffff, [X(d / 2), h + 0.012, z]));
+  const TOP = stand(k, 'sb-basin', X(0.2275), h, z, dir * Math.PI / 2); if (!TOP) k.parts.push(part(rbox(d + 0.01, 0.025, w + 0.01, 0.008), 0xffffff, [X(d / 2), h + 0.012, z]));
   if (opener) for (const s of [-1, 1]) opener('the vanity cupboard', [X(d + 0.01), 0, z + s * w / 2], { axis: 'y', angle: -s * dir * 1.8 }, () => { k.box(0.02, h - 0.08, w / 2 - 0.004, X(d + 0.01), 0.06 + (h - 0.06) / 2, z + s * w / 4, 0xfafaf8); chromeBox(W, 0.016, 0.26, 0.016, X(d + 0.03), h - 0.22, z + s * 0.04); });
   else { k.box(0.004, h - 0.08, 0.004, X(d + 0.001), 0.06 + (h - 0.06) / 2, z, 0xd6d6d4); for (const s of [-1, 1]) chromeBox(W, 0.016, 0.26, 0.016, X(d + 0.02), h - 0.22, z + s * 0.04); }
-  { const bx = X(d / 2 + 0.02), by = h + 0.025, R = (g) => g;
+  if (!TOP) { const bx = X(d / 2 + 0.02), by = h + 0.025, R = (g) => g;
     k.parts.push(part(R(new THREE.SphereGeometry(1, 28, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2)), 0xfafafa, [bx, by + 0.13, z], [0, 0, 0], [0.17, 0.13, 0.25]));
     k.parts.push(part(inside(new THREE.SphereGeometry(1, 28, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2)), 0xeef1f2, [bx, by + 0.13, z], [0, 0, 0], [0.158, 0.12, 0.236]));
     const ring = new THREE.RingGeometry(0.93, 1, 32); ring.rotateX(-Math.PI / 2); k.parts.push(part(ring, 0xffffff, [bx, by + 0.131, z], [0, 0, 0], [0.17, 1, 0.25]));

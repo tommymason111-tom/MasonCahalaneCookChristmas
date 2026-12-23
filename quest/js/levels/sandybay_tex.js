@@ -593,3 +593,13 @@ export function patioTex() {
   }));
 }
 export { FONT };
+
+// a fluffy bath mat: long-pile tufts, each lit from above and dark at its root (its own numbers: the rest of the house's pictures come out as they were)
+const FLUFF = new Map(); onLeave(() => FLUFF.clear());
+export function fluffyMat(k, w, h, d, x, y, z, col) {
+  let t = FLUFF.get(col); if (!t) { let s = 4711; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, sh = (v) => 'rgb(' + [16, 8, 0].map(b => Math.min(255, Math.round((col >> b & 255) * v))) + ')';
+    FLUFF.set(col, t = rep(canvasTex(256, 256, (g, W, H) => { g.fillStyle = sh(0.8); g.fillRect(0, 0, W, H); g.lineCap = 'round';
+      for (let i = 0; i < 2600; i++) { const px = r() * W, py = r() * H, a = r() * 6.283, l = 5 + r() * 7, v = 0.84 + i / 2600 * 0.12 + r() * 0.08; for (const ox of [0, W, -W]) for (const oy of [0, H, -H]) { const X = px + ox, Y = py + oy; if (X < -14 || X > W + 14 || Y < -14 || Y > H + 14) continue;
+        g.strokeStyle = sh(v * 0.93); g.lineWidth = 4.5; g.beginPath(); g.moveTo(X, Y); g.quadraticCurveTo(X + Math.cos(a) * l * 0.6, Y + Math.sin(a) * l * 0.6, X + Math.cos(a + 0.7) * l, Y + Math.sin(a + 0.7) * l); g.stroke(); g.strokeStyle = sh(v * 1.07); g.lineWidth = 1.6; g.stroke(); } } }))); }
+  return k.texBox(w, h, d, x, y, z, t, { tile: 0.26 });
+}

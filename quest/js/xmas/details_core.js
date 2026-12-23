@@ -11,6 +11,7 @@
 //   Taps         things you can tap (a phone or computer) or touch with a hand in VR: the level's door tapping is wrapped, so
 //                main.js only needs the one call.
 import * as THREE from 'three';
+import * as things from '../things.js';
 import { SMALL_DEVICE, letGoAfterUpload } from '../letgo.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { part, merge, vcLambert } from '../geo.js';
@@ -92,7 +93,7 @@ export class SurfaceMap {
         const dAC = Math.hypot(cx - ax, cz - az), dBC = Math.hypot(cx - bx, cz - bz); if (dAC > best) { best = dAC; qx = cx; qz = cz; } if (dBC > best) { px = bx; pz = bz; qx = cx; qz = cz; }
         for (let s = 0; s <= steps; s++) { const u = s / steps, i = this.idx(px + (qx - px) * u, pz + (qz - pz) * u); if (i < 0) continue;
           const f = fl[i];
-          if (k === 1) { if (ymin < f + 0.3 && ymax > f + 0.25) { const v = Math.min(ymax, f + CAPH); if (v > top[i]) { top[i] = v; this.col[i] = this.tcol[ti]; } this.wall[i] = 1; } }
+          if (k === 1) { if (ymin < f + 0.3 && ymax > f + 0.25) { const v = Math.min(ymax, f + CAPH); if (v > top[i]) { top[i] = v; this.col[i] = this.tcol[ti]; } this.wall[i] = 1; const W = this._wy || (this._wy = new Float32Array(top.length).fill(-9)); if (v > W[i]) W[i] = v; } }
           else { if (ymin > top[i] + 0.003 && ymin < above[i]) above[i] = ymin;
             if (lastC !== i || lastT !== vn) { this._pc.push(i); this._pv.push(vn); lastC = i; lastT = vn; } } }
         if (k === 2) { this._vt.push(ax, ay, az, bx, by, bz, cx, cy, cz); this._vs.push((this.tcol[ti] >>> 24) & 1); vn++; }
@@ -118,6 +119,7 @@ export class SurfaceMap {
   // the walls' faces by cell (a compact index: start[cell]..start[cell+1] into list), for wallRay
   index() {
     const n = this.top.length, cnt = new Int32Array(n + 1), pc = this._pc, pv = this._pv;
+    if (this._wy) for (let i = 0; i < n; i++) if (this.wall[i] && this._wy[i] < this.top[i] - 0.01) this.wall[i] = 0; this._wy = null;      // (a cupboard's side or a drawer's front UNDER a worktop is no wall to what stands on top)
     for (const c of pc) cnt[c + 1]++; for (let i = 0; i < n; i++) cnt[i + 1] += cnt[i];
     const fill = cnt.slice(), list = new Int32Array(pc.length); for (let k = 0; k < pc.length; k++) list[fill[pc[k]]++] = pv[k];
     this.vStart = cnt; this.vList = list; this.vTri = new Float32Array(this._vt); this.vSee = Uint8Array.from(this._vs); this._pc = this._pv = this._vt = this._vs = null;
@@ -257,7 +259,9 @@ export function quadGeo(w, h, uv, flipX = false) {
 // pieces in a little model's own frame (y up from its base, facing +z), then put down somewhere
 const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _s = new THREE.Vector3(), _p = new THREE.Vector3();
 export class Builder {
-  constructor() { this.vc = []; this.tx = []; this.gl = []; }
+  constructor() { this.vc = []; this.tx = []; this.gl = []; this.th = []; }
+  // one of the things modelled from a photo (js/things.js), its bottom's middle at pos: false if it hasn't come (then the caller makes its old one)
+  thing(id, pos = [0, 0, 0], rot = [0, 0, 0], k = 1) { const L = things.parts(id); if (!L) return false; _m4.compose(_p.set(...pos), _q.setFromEuler(_e.set(rot[0], rot[1], rot[2], rot[3] || 'XYZ')), _s.set(k, k, k)); for (const [g, m] of L) { const q = g.clone(); q.userData = {}; q.applyMatrix4(_m4); q.userData.mat = m; this.th.push(q); } return true; }
   geo(g, color, pos = [0, 0, 0], rot = [0, 0, 0], scl = [1, 1, 1]) { this.vc.push(part(g, color, pos, rot, scl)); return this; }
   box(w, h, d, x, y, z, color, rot) { return this.geo(new THREE.BoxGeometry(w, h, d), color, [x, y, z], rot); }
   cyl(rt, rb, h, x, y, z, color, seg = 12, rot) { return this.geo(new THREE.CylinderGeometry(rt, rb, h, seg), color, [x, y, z], rot); }
@@ -269,7 +273,7 @@ export class Builder {
   // every piece moved into the world: at (x, y, z), turned ry about y (and an optional extra matrix)
   out(x, y, z, ry = 0, extra = null) {
     _m4.compose(_p.set(x, y, z), _q.setFromAxisAngle(_s.set(0, 1, 0), ry), _s.set(1, 1, 1)); if (extra) _m4.multiply(extra);
-    const M = _m4.clone(); for (const l of [this.vc, this.tx, this.gl]) for (const g of l) g.applyMatrix4(M);
+    const M = _m4.clone(); for (const l of [this.vc, this.tx, this.gl, this.th]) for (const g of l) g.applyMatrix4(M);
     return this;
   }
   // all of it as one object (its own mesh, for anything that moves): a group with up to three meshes, origin at the model's own origin
@@ -279,10 +283,13 @@ export class Builder {
     if (this.tx.length) grp.add(new THREE.Mesh(mergeGeometries(this.tx.map(clean), false), atlas.mat));
     if (this.gl.length) grp.add(new THREE.Mesh(mergeGeometries(this.gl.map(clean), false), atlas.glow));
     for (const m of grp.children) { m.castShadow = false; m.receiveShadow = true; }
-    this.vc = []; this.tx = []; this.gl = [];
+    for (const [m, L] of byMat(this.th)) grp.add(thingMesh(L, m));
+    this.vc = []; this.tx = []; this.gl = []; this.th = [];
     return grp;
   }
 }
+const byMat = (L) => { const M = new Map(); for (const g of L) (M.get(g.userData.mat) || M.set(g.userData.mat, []).get(g.userData.mat)).push(g); return M; };
+const thingMesh = (L, m) => { for (const g of L) g.userData = {}; const o = new THREE.Mesh(L.length > 1 ? mergeGeometries(L, false) : L[0], m); if (m.transparent) o.renderOrder = 3; o.castShadow = false; o.receiveShadow = false; return o; };
 const clean = (g) => { g = g.index ? g.toNonIndexed() : g; for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); return g; };
 
 // the static detail meshes: everything put down that never moves, merged by material (one mesh each for the whole plot)
@@ -290,10 +297,11 @@ export class Statics {
   constructor(scene, atlas) { this.scene = scene; this.atlas = atlas; this.cells = new Map(); this.meshes = []; }
   add(b) {
     // (each detail's own box, so food can keep clear of it: feednan.js reads statics.boxes)
-    { const bx = new THREE.Box3(); for (const g of [...b.vc, ...b.tx, ...b.gl]) { if (!g.boundingBox) g.computeBoundingBox(); bx.union(g.boundingBox); } if (!bx.isEmpty()) (this.boxes || (this.boxes = [])).push(bx); }
+    { const bx = new THREE.Box3(); for (const g of [...b.vc, ...b.tx, ...b.gl, ...b.th]) { if (!g.boundingBox) g.computeBoundingBox(); bx.union(g.boundingBox); } if (!bx.isEmpty()) (this.boxes || (this.boxes = [])).push(bx); }
     const key = (g) => { g.computeBoundingBox(); const c = g.boundingBox.getCenter(_p); return 'all'; };      // (one block for the whole plot: they're light, three draws beat dozens)
     for (const [list, kind] of [[b.vc, 'vc'], [b.tx, 'tx'], [b.gl, 'gl']]) for (const g of list) { const k = kind + ':' + key(g); (this.cells.get(k) || this.cells.set(k, []).get(k)).push(g); }
-    b.vc = []; b.tx = []; b.gl = [];
+    if (b.th.length) { (this.th || (this.th = [])).push(...b.th); const bx = new THREE.Box3(); for (const g of b.th) { g.computeBoundingBox(); bx.union(g.boundingBox); } (this.at || (this.at = [])).push([b.th.map(g => g.userData.thing).join('+'), bx]); }      // (what and where: for the tests)
+    b.vc = []; b.tx = []; b.gl = []; b.th = [];
   }
   build() { for (const _ of this.steps()) {} }
   // (a kind at a time)
@@ -304,6 +312,9 @@ export class Statics {
       m.receiveShadow = true; m.castShadow = false; m.name = 'details ' + k; m.userData.details = true; this.scene.add(m); this.meshes.push(m);
     }
     this.cells.clear();
+    // (the modelled ones: a patch of the plot at a time, so what's behind you isn't drawn)
+    const P = new Map(); for (const g of this.th || []) { g.computeBoundingBox(); const c = g.boundingBox.getCenter(_p), k = Math.floor(c.x / 12) + ',' + Math.floor(c.z / 12); (P.get(k) || P.set(k, []).get(k)).push(g); } this.th = [];
+    for (const L of P.values()) for (const [mat, l] of byMat(L)) { yield 1; const m = thingMesh(l, mat); m.name = 'details things'; m.userData.details = true; this.scene.add(m); this.meshes.push(m); }
   }
 }
 

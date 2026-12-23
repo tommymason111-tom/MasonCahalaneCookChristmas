@@ -5,6 +5,9 @@
 // sliding wardrobes, the divan with the ditsy floral duvet, the satin runner, the pink corduroy cushions, the grey
 // eyelet curtains and vertical blinds, the radiator with the airer over it, the telly in the corner, the heart on the door).
 // Built at floor level (y = 0). The textured / shiny parts go into the level's Bag by key (one draw each).
+import { has, stand, instead } from './stand.js';
+import { size as sizeOf } from '../things.js';
+import { parts as thingParts } from '../things.js';
 import * as THREE from 'three';
 import { step } from '../pace.js';
 import { part, sph } from '../geo.js';
@@ -31,7 +34,7 @@ function cupboardStuff(k, x, y, z, w, i, alongZ) {
   if (kind === 1) for (let j = 0; j < 4; j++) { const [px, pz] = at(-w * 0.3 + j * 0.1); k.cyl(0.037, 0.037, 0.11, px, y + 0.055, pz, [0xc8102e, 0x2a6a2a, 0xd8b030, 0x1e5aa8][j], 12); k.cyl(0.036, 0.036, 0.004, px, y + 0.112, pz, 0xc8ccd0, 12); }
   if (kind === 1 || kind === 3) { const [px, pz] = at(w * 0.2); k.cyl(0.1, 0.09, 0.1, px, y + 0.05, pz, 0x9ea2a6, 18); k.cyl(0.095, 0.095, 0.006, px, y + 0.1, pz, 0x5a5e62, 18); }
   if (kind === 2) { const [px, pz] = at(-w * 0.22); k.box(0.16, 0.22, 0.08, px, y + 0.11, pz, 0xd8b030); k.box(0.1, 0.08, 0.082, px, y + 0.12, pz, 0xc8102e); k.cyl(0.03, 0.03, 0.16, px + (alongZ ? 0 : 0.12), y + 0.08, pz + (alongZ ? 0.12 : 0), 0xf4f0e6, 12); k.cyl(0.031, 0.031, 0.03, px + (alongZ ? 0 : 0.12), y + 0.15, pz + (alongZ ? 0.12 : 0), 0xc8102e, 12); }      // cereal, a tub of gravy granules
-  if (kind === 3) for (let j = 0; j < 5; j++) { const [px, pz] = at(-w * 0.3 + j * 0.05); k.cyl(0.11, 0.1, 0.025, px, y + 0.013 + j * 0.026, pz, 0xf2f2ee, 16); }
+  if (kind === 3) for (let j = 0; j < 5; j++) { const [px, pz] = at(-w * 0.24); k.cyl(0.11, 0.1, 0.025, px, y + 0.013 + j * 0.026, pz, 0xf2f2ee, 16); }
 }
 // a hollow carcass (back, sides, base, top, shelves) along a run: the unit at a (w wide), from y0 to y1, depth deep
 function hollow(k, B, a, w, y0, y1, depth, shelves = [], IN = 0xd6d4cf) {
@@ -173,9 +176,10 @@ export function chimneyHood({ k, W, glassQuad }, axis, c, a, dir, ceil) {
 // stainless pans (one with a lid), a three-tier steamer, on a hob centred (x, z)
 export function pansOnHob({ k, W }, x, z, wt, along) {
   const at = (u, o) => along === 'z' ? [x + o, z + u] : [x + u, z + o];
-  { const [px, pz] = at(-0.24, -0.12); chromeCyl(W, 0.11, 0.15, px, wt + 0.115, pz, null, 20); k.cyl(0.1, 0.1, 0.004, px, wt + 0.19, pz, 0x6a4a2a, 16); for (const s of [-1, 1]) chromeBox(W, 0.05, 0.015, 0.02, px + (along === 'z' ? 0 : s * 0.13), wt + 0.17, pz + (along === 'z' ? s * 0.13 : 0)); }
-  { const [px, pz] = at(0, 0); for (let i = 0; i < 3; i++) { chromeCyl(W, 0.12, 0.1, px, wt + 0.09 + i * 0.1, pz, null, 22); chromeCyl(W, 0.123, 0.006, px, wt + 0.14 + i * 0.1, pz, null, 22); } bag(W, 'chrome', new THREE.SphereGeometry(0.125, 20, 6, 0, Math.PI * 2, 0, Math.PI * 0.35), [px, wt + 0.28, pz]); chromeCyl(W, 0.012, 0.03, px, wt + 0.4, pz, null, 8); }
-  { const [px, pz] = at(0.24, 0.12); chromeCyl(W, 0.1, 0.12, px, wt + 0.1, pz, null, 20); bag(W, 'chrome', new THREE.SphereGeometry(0.102, 18, 5, 0, Math.PI * 2, 0, Math.PI * 0.3), [px, wt + 0.15, pz]); for (let i = 0; i < 6; i++) k.parts.push(part(sph(0.022, 6, 4), 0x4a8a2a, [px + Math.cos(i) * 0.05, wt + 0.16, pz + Math.sin(i) * 0.05])); }
+  const AL = along === 'z' ? -Math.PI / 2 : 0, put = (id, u, o, ry) => { const [px, pz] = at(u, o); return stand(k, id, px, wt + 0.0432, pz, ry); };      // (stood on the hob's bars)
+  if (!put('saucepan', -0.24, -0.12, AL + Math.PI)) { const [px, pz] = at(-0.24, -0.12); chromeCyl(W, 0.11, 0.15, px, wt + 0.115, pz, null, 20); k.cyl(0.1, 0.1, 0.004, px, wt + 0.19, pz, 0x6a4a2a, 16); for (const s of [-1, 1]) chromeBox(W, 0.05, 0.015, 0.02, px + (along === 'z' ? 0 : s * 0.13), wt + 0.17, pz + (along === 'z' ? s * 0.13 : 0)); }
+  if (!put('steamer', 0, 0, AL + Math.PI / 2)) { const [px, pz] = at(0, 0); for (let i = 0; i < 3; i++) { chromeCyl(W, 0.12, 0.1, px, wt + 0.09 + i * 0.1, pz, null, 22); chromeCyl(W, 0.123, 0.006, px, wt + 0.14 + i * 0.1, pz, null, 22); } bag(W, 'chrome', new THREE.SphereGeometry(0.125, 20, 6, 0, Math.PI * 2, 0, Math.PI * 0.35), [px, wt + 0.28, pz]); chromeCyl(W, 0.012, 0.03, px, wt + 0.4, pz, null, 8); }
+  if (!put('saucepan-small', 0.24, 0.12, AL)) { const [px, pz] = at(0.24, 0.12); chromeCyl(W, 0.1, 0.12, px, wt + 0.1, pz, null, 20); bag(W, 'chrome', new THREE.SphereGeometry(0.102, 18, 5, 0, Math.PI * 2, 0, Math.PI * 0.3), [px, wt + 0.15, pz]); for (let i = 0; i < 6; i++) k.parts.push(part(sph(0.022, 6, 4), 0x4a8a2a, [px + Math.cos(i) * 0.05, wt + 0.16, pz + Math.sin(i) * 0.05])); }
 }
 // THE ISLAND: woodgrain units under a dark woodgrain top with one end ROUNDED (a big D), a deep overhang along the front
 // for the stools (the overhang on +z), the woodgrain panel under it
@@ -231,22 +235,36 @@ export function airer({ k }, axis, c, a, w, d, y) {
   B(w, 0.006, 0.006, a, y - 0.17, 0.33);
 }
 // THE DINING TABLE: chunky oak, thick square legs, a red/pink polka-dot cloth hanging over its sides. Returns its top.
-export function polkaTable({ k, W }, x, z, w, d, h) {
+export function polkaTable({ k, W }, x, z, w, d, h) { instead(k, 'sb-table', [x, 0, z, 0, { k: [w / 0.95, 1, d / 1.9] }], () => {
   k.box(w, 0.05, d, x, h - 0.025, z, 0xc08a48, { collide: true, block: true });
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) k.box(0.09, h - 0.05, 0.09, x + sx * (w / 2 - 0.07), (h - 0.05) / 2, z + sz * (d / 2 - 0.07), 0xc08a48);
-  for (const sz of [-1, 1]) k.box(w - 0.2, 0.08, 0.03, x, h - 0.09, z + sz * (d / 2 - 0.07), 0xa8763c);
-  const drop = 0.22; W.tbox('polka', w + 0.03, 0.004, d + 0.03, x, h + 0.002, z, 0.4);
-  for (const s of [-1, 1]) { W.tbox('polka', 0.004, drop, d + 0.03, x + s * (w / 2 + 0.015), h - drop / 2 + 0.004, z, 0.4); W.tbox('polka', w + 0.03, drop, 0.004, x, h - drop / 2 + 0.004, z + s * (d / 2 + 0.015), 0.4); }
-  return h + 0.004;
+  for (const sz of [-1, 1]) k.box(w - 0.2, 0.08, 0.03, x, h - 0.09, z + sz * (d / 2 - 0.07), 0xa8763c); });
+  tableCloth(W, 'polka', x, z, w, d, h + 0.004, 0.22, 0.4); return h + 0.004;
+}
+// a CLOTH laid over a table w x d (key: its material, tile: metres to a picture): dead flat on top at y, over the edge and down by drop in soft
+// folds, each corner hanging lower in a fold of its own; its pattern runs on over the edge without a join, and it has an inside
+function tableCloth(W, key, x, z, w, d, y, drop, tile) {
+  const hw = w / 2, hd = d / 2, r = 0.006, E = [], P = [x, y, z], U = [x / tile, z / tile], I = []; let s = 0;
+  for (let q = 0; q < 4; q++) { const cx = (q === 0 || q === 3 ? 1 : -1) * (hw - r), cz = (q < 2 ? 1 : -1) * (hd - r), len = (q % 2 ? hd : hw) * 2 - r * 2, n = Math.round(len / 0.032), m = s + 0.005;
+    for (let i = 0; i <= 8; i++) { const a = (q + i / 8) * Math.PI / 2; E.push({ x: cx + Math.cos(a) * r, z: cz + Math.sin(a) * r, nx: Math.cos(a), nz: Math.sin(a), s: s + i / 8 * 0.01, m }); } s += 0.01; const e = E[E.length - 1];
+    for (let i = 1; i < n; i++) E.push({ x: e.x - Math.sin((q + 1) * Math.PI / 2) * len * i / n, z: e.z + Math.cos((q + 1) * Math.PI / 2) * len * i / n, nx: e.nx, nz: e.nz, s: s + len * i / n, m: i / n < 0.5 ? m : s + len + 0.005 }); s += len; }
+  const N = E.length, bell = (u, k) => Math.exp(-(u / k) * (u / k));
+  // [how far down (0 the edge .. 1 the hem), how far out from it, on top of that for its folds, how far below y]
+  const ROWS = [[0, -0.005, 0, 0], [0, 0.003, 0, 0.0014], [0.03, 0.006, 0, 0.0066], [0.42, 0.006, 1, 0], [1, 0.006, 1, 0], [1, 0.0042, 1, -0.0016], [0.42, 0.0042, 1, 0], [0.03, 0.0044, 0, 0.0076]];
+  ROWS.forEach(([t, o, f, dn], j) => { for (const e of E) { const u = Math.abs(e.s - e.m), c1 = bell(u, 0.05), c2 = bell(u - 0.115, 0.055), c = bell(u, 0.16), g = e.s / s * Math.PI * 2, wv = 0.55 * Math.sin(g * 23 + 0.6) + 0.3 * Math.sin(g * 37 + 2.1) + 0.25 * Math.sin(g * 11 + 4);
+      const L = drop / Math.max(Math.abs(e.nx), Math.abs(e.nz)), off = o + f * (t * 0.009 + Math.pow(t, 1.3) * 0.0135 * wv * (1 - c) + t * (0.052 * c1 - 0.010 * c2)), flat = j < 2 ? o : Math.max(o, L * t);
+      P.push(x + e.x + e.nx * off, y - (f ? L * t * 0.985 : 0) - dn, z + e.z + e.nz * off); U.push((x + e.x + e.nx * flat) / tile, (z + e.z + e.nz * flat) / tile); } });
+  for (let i = 0; i < N; i++) { const i2 = (i + 1) % N; I.push(0, 1 + i2, 1 + i); for (let j = 0; j < ROWS.length - 1; j++) { const a = 1 + j * N + i, b = 1 + j * N + i2; j < 5 ? I.push(a, b, a + N, b, b + N, a + N) : I.push(a, b, b + N, a, b + N, a + N); } }      // (its inside cut the same way as its outside, or they'd cross)
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setIndex(I); g.computeVertexNormals(); W.add(key, g);
 }
 // a dark grey upholstered HIGH-BACK dining chair on oak legs, facing ry (records the seat)
-export function greyChair({ k }, x, z, ry) {
+export function greyChair({ k }, x, z, ry) { instead(k, 'sb-chair', [x, 0, z, ry], () => {
   const c = Math.cos(ry), s = Math.sin(ry), at = (lx, lz) => [x + lx * c + lz * s, z - lx * s + lz * c], UP = 0x5a5c60;
   k.parts.push(part(rbox(0.44, 0.09, 0.44, 0.03), UP, [x, 0.46, z], [0, ry, 0]));
   { const [bx, bz] = at(0, -0.2); k.parts.push(part(rbox(0.44, 0.6, 0.07, 0.03), UP, [bx, 0.79, bz], [-0.06, ry, 0])); }
   for (const a of [-0.18, 0.18]) for (const b of [-0.18, 0.18]) { const [lx, lz] = at(a, b); k.box(0.035, 0.42, 0.035, lx, 0.21, lz, 0xb88648, { rot: [0, ry, 0] }); }
   k.blockers.push({ x0: x - 0.24, x1: x + 0.24, z0: z - 0.24, z1: z + 0.24, y1: 0.55 });
-  k.seats.push({ x, z, yaw: ry, h: 0.51 });
+  k.seats.push({ x, z, yaw: ry, h: 0.51 }); });
 }
 // a black flat-screen telly on the wall (axis 'x' = wall along x at z = c, d = room side), optionally with a small box on a
 // glass shelf under it; bracket = on an arm out from a corner
@@ -284,10 +302,11 @@ export function mirrorSlides({ k, W, opener }, xw, xf, z0, z1, h) {
 // cushions propped against them (everything sat ON the bed)
 export function nanBed({ k, W, loose }, x, zh, fd, { w = 1.6, l = 2.0 } = {}) {
   const zf = zh + fd * l, zm = (zh + zf) / 2, Z = (o) => zh + fd * o, put = (key, g, pos, rot, tile) => { g = g.index ? g.toNonIndexed() : g; if (rot) g.rotateX(rot); g.translate(...pos); W.add(key, metreUV(g, tile)); };
+  const top = 0.65; instead(k, 'sb-nanbed', [x, 0, zm, fd < 0 ? Math.PI : 0], () => {
   k.parts.push(part(rbox(w, 0.36, l, 0.04), 0x8f8c87, [x, 0.07 + 0.18, zm]));
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) k.cyl(0.025, 0.025, 0.04, x + sx * (w / 2 - 0.08), 0.03, zm + sz * (l / 2 - 0.08), 0x2a2a2a, 10);
   k.parts.push(part(rbox(w - 0.03, 0.22, l - 0.03, 0.06), 0xf2eeea, [x, 0.43 + 0.11, zm]));
-  const top = 0.65, dl = l - 0.36, dz = Z(0.36 + dl / 2);
+  const dl = l - 0.36, dz = Z(0.36 + dl / 2);
   put('floral', rbox(w + 0.1, 0.07, dl, 0.035), [x, top + 0.035, dz], 0, 0.5);
   for (const s of [-1, 1]) put('floral', rbox(0.03, 0.36, dl, 0.012), [x + s * (w / 2 + 0.035), top - 0.13, dz], 0, 0.5);
   put('floral', rbox(w + 0.1, 0.36, 0.03, 0.012), [x, top - 0.13, Z(l + 0.035)], 0, 0.5);
@@ -295,7 +314,7 @@ export function nanBed({ k, W, loose }, x, zh, fd, { w = 1.6, l = 2.0 } = {}) {
   const rz = Z(l - 0.32); put('satin', new THREE.BoxGeometry(w + 0.14, 0.006, 0.48), [x, top + 0.073, rz], 0, 0.3);
   for (const s of [-1, 1]) put('satin', new THREE.BoxGeometry(0.006, 0.38, 0.48), [x + s * (w / 2 + 0.072), top - 0.115, rz], 0, 0.3);
   // pillows (white floral) against the wall, cushions propped on them
-  for (const s of [-1, 1]) { const g = rbox(0.68, 0.15, 0.44, 0.07, 4); g.rotateX(fd * 0.35); put('floral', g, [x + s * 0.38, top + 0.12, Z(0.25)], 0, 0.5); }
+  for (const s of [-1, 1]) { const g = rbox(0.68, 0.15, 0.44, 0.07, 4); g.rotateX(fd * 0.35); put('floral', g, [x + s * 0.38, top + 0.12, Z(0.25)], 0, 0.5); } });
   for (const [u, sz, tilt] of [[0, 0.48, 0.38]]) LZ(loose, 'soft', 'a pink corduroy cushion', 0.5, () => { const g = rbox(sz, sz * 0.92, 0.15, 0.06, 4); g.rotateX(-fd * tilt); put('cord', g, [x + u, top + 0.07 + sz * 0.42, Z(0.56)], 0, 0.25); });
   k.blockers.push({ x0: x - w / 2 - 0.06, x1: x + w / 2 + 0.06, z0: Math.min(zh, zf), z1: Math.max(zh, zf), y1: 0.75 });
   k.colliders.push({ min: new THREE.Vector3(x - w / 2, 0, Math.min(zh, zf) + 0.05), max: new THREE.Vector3(x + w / 2, top + 0.05, Math.max(zh, zf) - 0.05) });
@@ -322,7 +341,11 @@ export function heartSign({ k }, x, y, z, ry, tex) {
 // ---------------------------------------------------------------- the living room
 // a cream LEATHER RECLINER SOFA: chunky padded arms, plump pillow backs, a seat each; footrests up on the seats listed in
 // footUp. Faces its local -z (like the Kit's sofas); ry turns it. Records each seat (yaw = the way a sitter faces).
-export async function reclinerSofa({ k }, { x, z, len, ry = 0, seats = 3, footUp = [], col = 0xd8ccb6 }) {
+export async function reclinerSofa(X, o) {
+  if (!has('sofa')) return oldSofa(X, o); const s = sizeOf('sofa');      // (Nan's cream leather one, from the photo: it doesn't recline)
+  return instead(X.k, 'sofa', [o.x, 0, o.z, (o.ry || 0) + Math.PI, { k: [o.len / s[0], 1, 1] }], () => oldSofa(X, { ...o, footUp: [] }));
+}
+async function oldSofa({ k }, { x, z, len, ry = 0, seats = 3, footUp = [], col = 0xd8ccb6 }) {
   const c = Math.cos(ry), s = Math.sin(ry), at = (lx, lz) => [x + lx * c + lz * s, z - lx * s + lz * c], SEAM = new THREE.Color(col).multiplyScalar(0.86).getHex(), DK = new THREE.Color(col).multiplyScalar(0.93).getHex();
   const R = (w, h, d, lx, y, lz, cl, r = 0.05, rx = 0) => { const [px, pz] = at(lx, lz); k.parts.push(part(rbox(w, h, d, r, 3), cl, [px, y, pz], [0, ry, 0])); if (rx) { const g = k.parts.pop(); g.dispose(); const g2 = rbox(w, h, d, r, 3); g2.rotateX(rx); k.parts.push(part(g2, cl, [px, y, pz], [0, ry, 0])); } };
   const AW = 0.24, sw = (len - 2 * AW) / seats, D = 0.95;
@@ -347,13 +370,17 @@ export async function reclinerSofa({ k }, { x, z, len, ry = 0, seats = 3, footUp
 // Returns the flame (it flickers)
 export function wallFire({ k, glassQuad, scene, loose }, c, a, y0, d) {
   const W0 = 0.95, H = 0.52, T = 0.13, x = c + d * T / 2, ym = y0 + H / 2, xf = c + d * T;
+  const FR = has('fire-sandybay') ? sizeOf('fire-sandybay') : null;      // (the black glass-fronted one, from the photo; its flame, its glow and what's on its shelf are still ours)
+  if (FR) stand(k, 'fire-sandybay', c + d * FR[2] / 2, y0, a, d > 0 ? Math.PI / 2 : -Math.PI / 2, { k: [W0 / FR[0], H / FR[1], 1] });
+  else {
   k.box(T, H, W0, x, ym, a, 0x0e0e0f); k.box(0.004, H - 0.12, W0 - 0.16, xf - d * 0.06, ym - 0.02, a, 0x050505);
   for (let i = 0; i < 26; i++) k.parts.push(part(new THREE.IcosahedronGeometry(0.018, 0), i % 4 ? 0xf2f2ee : 0xffd0a0, [xf - d * (0.03 + (i % 3) * 0.015), y0 + 0.09, a - W0 / 2 + 0.1 + i * (W0 - 0.2) / 25]));
+  }
   const fl = new THREE.Mesh(new THREE.PlaneGeometry(W0 - 0.22, 0.2), new THREE.MeshBasicMaterial({ map: flameTex(), color: 0xffffff, transparent: true, depthWrite: false })); fl.position.set(xf - d * 0.05, y0 + 0.19, a); fl.rotation.y = d > 0 ? Math.PI / 2 : -Math.PI / 2; scene.add(fl);
-  k.box(0.004, 0.03, W0 - 0.2, xf - d * 0.04, y0 + 0.1, a, 0xff8a30);
+  if (!FR) k.box(0.004, 0.03, W0 - 0.2, xf - d * 0.04, y0 + 0.1, a, 0xff8a30);
   glassQuad([xf + d * 0.002, y0 + 0.06, a - W0 / 2 + 0.07], [xf + d * 0.002, y0 + 0.06, a + W0 / 2 - 0.07], [xf + d * 0.002, y0 + H - 0.08, a + W0 / 2 - 0.07], [xf + d * 0.002, y0 + H - 0.08, a - W0 / 2 + 0.07]);
   k.halo(xf + d * 0.15, y0 + 0.2, a, 0.9, 0xff8030); k.pool(xf + d * 0.9, 0.01, a, 1.4, 0xff9040);
-  const top = y0 + H; k.box(T + 0.01, 0.012, W0 + 0.01, x, top + 0.006, a, 0x1a1a1b);
+  const top = y0 + H; if (!FR) k.box(T + 0.01, 0.012, W0 + 0.01, x, top + 0.006, a, 0x1a1a1b);
   // the carriage clock, a snowman and a Santa, tinsel and holly
   LZ(loose, 'object', 'the carriage clock', 0.6, () => { { const cz = a - 0.05; k.box(0.07, 0.15, 0.11, x, top + 0.087, cz, 0xf6f6f2); k.parts.push(part(new THREE.SphereGeometry(0.055, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2), 0xf6f6f2, [x, top + 0.16, cz], [0, 0, 0], [0.7, 0.6, 1]));
     k.label('clock', 0.075, 0.075, [x + d * 0.036, top + 0.1, cz], [0, d > 0 ? Math.PI / 2 : -Math.PI / 2, 0], { tex: TX.clockTex() }); } });
@@ -387,9 +414,9 @@ export function tripodLamp({ k, W }, x, z, face = 0) {
 // a CHUNKY OAK COFFEE TABLE with a shelf under it: chocolate tubs, mugs, a bottle and a glass, remotes, phones, a mosaic
 // glass candle lamp; presents and bags on the shelf. Returns the top's height
 export function oakCoffeeTable({ k, W, loose }, x, z, w = 1.1, d = 0.6, h = 0.45) {
-  W.tbox('oakDoor', w, 0.06, d, x, h - 0.03, z, 1); k.colliders.push({ min: new THREE.Vector3(x - w / 2, 0, z - d / 2), max: new THREE.Vector3(x + w / 2, h, z + d / 2) });
+  instead(k, 'sb-coffee', [x, 0, z, 0, { k: [w / 1.1, h / 0.45, d / 0.6] }], () => { W.tbox('oakDoor', w, 0.06, d, x, h - 0.03, z, 1); k.colliders.push({ min: new THREE.Vector3(x - w / 2, 0, z - d / 2), max: new THREE.Vector3(x + w / 2, h, z + d / 2) });
   for (const sx of [-1, 1]) for (const sz of [-1, 1]) W.tbox('oakDoor', 0.08, h - 0.06, 0.08, x + sx * (w / 2 - 0.05), (h - 0.06) / 2, z + sz * (d / 2 - 0.05), 1);
-  W.tbox('oakDoor', w - 0.12, 0.03, d - 0.12, x, 0.12, z, 1);
+  W.tbox('oakDoor', w - 0.12, 0.03, d - 0.12, x, 0.12, z, 1); });
   k.blockers.push({ x0: x - w / 2, x1: x + w / 2, z0: z - d / 2, z1: z + d / 2, y1: h });
   const y = h;
   LZ(loose, 'object', 'a tub of chocolates (purple)', 0.9, () => { k.cyl(0.1, 0.1, 0.11, x - 0.24, y + 0.055, z - 0.04, 0x5a1a8a, 18); k.cyl(0.103, 0.103, 0.02, x - 0.24, y + 0.115, z - 0.04, 0x7a2aaa, 18); k.label('CHOC-A-BLOCK', 0.14, 0.05, [x - 0.24, y + 0.126, z - 0.04], [-Math.PI / 2, 0, 0], { bg: '#7a2aaa', fg: '#ffd84a', border: null, size: 40 }); });
@@ -435,20 +462,27 @@ function oakCarcass(W, c, x0, x1, d, h, dep, shelves = []) {
   for (const y of shelves) W.tbox('oakDoor', len - 0.036, 0.016, dep - 0.06, m, y, c + d * ((dep - 0.06) / 2 + 0.01), 1);
   void zc;
 }
+// (a door that's been remade: its old shapes come out of the group that swings, the model goes in, at (x, y, z) in it; flip: turned over, for one hinged on its other side)
+function wear(group, id, x, y, z, ry, kx, flip) {
+  for (const c of [...group.children]) group.remove(c);
+  for (const [g0, m] of thingParts(id)) { let g = g0; if (flip) { g = g0.clone(); g.scale(-1, 1, 1); const i = g.index.array; for (let j = 0; j < i.length; j += 3) { const t = i[j]; i[j] = i[j + 1]; i[j + 1] = t; } } const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.rotation.y = ry; o.scale.x = kx; group.add(o); } }
+const OAKSB = ['sb-sideboard', 'sb-sideboard-door'];
 export function oakSideboard({ k, W, loose, opener }, c, x0, x1, d, { h = 0.8, dep = 0.45 } = {}) {
   const z = c + d * dep / 2, m = (x0 + x1) / 2, len = x1 - x0;
-  if (opener) { oakCarcass(W, c, x0, x1, d, h - 0.04, dep - 0.02, [0.4]); W.tbox('oakDoor', len + 0.02, 0.04, dep + 0.02, m, h - 0.02, z + d * 0.01, 1);
+  if (opener) { instead(k, OAKSB, [[m, 0, z + d * 0.01, d > 0 ? 0 : Math.PI, { k: [len / 1.1, 1, 1] }]], () => { oakCarcass(W, c, x0, x1, d, h - 0.04, dep - 0.02, [0.4]); W.tbox('oakDoor', len + 0.02, 0.04, dep + 0.02, m, h - 0.02, z + d * 0.01, 1); });
     const n = Math.max(2, Math.round(len / 0.5)), w = len / n;
+    for (let i = 1; i < n; i++) W.tbox('oakDoor', 0.05, h - 0.09, 0.012, x0 + w * i, (h - 0.04) / 2 + 0.01, c + d * (dep - 0.008), 1);      // (an upright behind the join: what's inside doesn't show down the gap)
     for (let i = 0; i < n; i++) { const a = x0 + w * (i + 0.5), left = i < n / 2, hx = left ? a - w / 2 : a + w / 2;
       for (const [y, j] of [[0.04, i], [0.41, i + 2]]) cupboardStuff(k, a, y, c + d * 0.2, w, j, false);
-      opener('the sideboard', [hx, 0, c + d * dep], { axis: 'y', angle: (left ? -d : d) * 1.85 }, () => { W.tbox('oakDoor', w - 0.008, h - 0.08, 0.02, a, (h - 0.04) / 2 + 0.01, c + d * (dep + 0.01), 1); chromeBox(W, 0.1, 0.012, 0.02, a + (left ? 1 : -1) * (w / 2 - 0.08), h - 0.14, c + d * (dep + 0.03)); }); }
+      const leaf = opener('the sideboard', [hx, 0, c + d * dep], { axis: 'y', angle: (left ? -d : d) * 1.85 }, () => { W.tbox('oakDoor', w - 0.008, h - 0.08, 0.02, a, (h - 0.04) / 2 + 0.01, c + d * (dep + 0.01), 1); chromeBox(W, 0.1, 0.012, 0.02, a + (left ? 1 : -1) * (w / 2 - 0.08), h - 0.14, c + d * (dep + 0.03)); });
+      if (leaf && has(OAKSB)) wear(leaf.group, 'sb-sideboard-door', a - hx, 0.03, d * 0.01, d > 0 ? 0 : Math.PI, (w - 0.008) / 0.542, d > 0 ? !left : left); }
   } else { W.tbox('oakDoor', len, h - 0.04, dep, m, (h - 0.04) / 2 + 0.02, z, 1); W.tbox('oakDoor', len + 0.02, 0.04, dep + 0.02, m, h - 0.02, z + d * 0.01, 1); }
   k.blockers.push({ x0, x1, z0: Math.min(c, c + d * dep), z1: Math.max(c, c + d * dep), y1: h }); k.colliders.push({ min: new THREE.Vector3(x0, 0, Math.min(c, c + d * dep)), max: new THREE.Vector3(x1, h, Math.max(c, c + d * dep)) });
   if (!opener) { const n = Math.max(2, Math.round(len / 0.5)), w = len / n; for (let i = 0; i < n; i++) { const a = x0 + w * (i + 0.5); k.box(0.004, h - 0.08, 0.004, x0 + w * i, h / 2, c + d * (dep + 0.002), 0x7a5428); k.box(w - 0.04, 0.004, 0.004, a, h - 0.2, c + d * (dep + 0.002), 0x7a5428); chromeBox(W, 0.1, 0.012, 0.02, a, h - 0.12, c + d * (dep + 0.012)); } }
   const y = h;
   LZ(loose, 'object', 'a pillar candle', 0.6, () => { k.cyl(0.05, 0.05, 0.16, x0 + 0.13, y + 0.08, z, 0xf4ecd8, 16); bulb(k, x0 + 0.13, y + 0.175, z, 0xffb850, 0.01, 0.14); k.lamp(x0 + 0.13, y + 0.2, z, 0xffc070, 0.0, true); k.cyl(0.08, 0.08, 0.015, x0 + 0.13, y + 0.008, z, 0x1a1a1a, 14); });
   /* (no ginger jar: the sideboard's for the family's photos) */
-  LZ(loose, 'object', 'a vase of flowers', 0.8, () => { k.cyl(0.05, 0.035, 0.26, x1 - 0.1, y + 0.13, z + 0.1, 0xd8e6ea, 12); for (let i = 0; i < 4; i++) k.parts.push(part(sph(0.03, 6, 4), 0xc8102e, [x1 - 0.1 + (i - 1.5) * 0.03, y + 0.29 + (i % 2) * 0.03, z + 0.1])); });
+  LZ(loose, 'object', 'a vase of flowers', 0.8, () => { k.cyl(0.05, 0.035, 0.26, x1 - 0.12, y + 0.13, z - 0.04, 0xd8e6ea, 12); for (let i = 0; i < 4; i++) k.parts.push(part(sph(0.03, 6, 4), 0xc8102e, [x1 - 0.12 + (i - 1.5) * 0.03, y + 0.29 + (i % 2) * 0.03, z - 0.04])); });
   /* (no present on it either: nothing in front of the photos) */
   return y;
 }

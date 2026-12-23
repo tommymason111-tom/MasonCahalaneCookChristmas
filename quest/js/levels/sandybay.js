@@ -29,6 +29,9 @@
 //   x 27 .. 46     the clubhouse (mock-Tudor gable) and its heated pool behind brick piers and railings
 //   x 48           the white sea wall, a gate through to the promenade, the revetment, the beach, the estuary
 //   z -20.6..-26.2 Pebble Road; across it, a row of homes facing it
+import { has, stand, instead, park, heap } from './stand.js';
+import { CARS as FAMCARS } from '../xmas/drive.js';
+import { size as sizeOf } from '../things.js';
 import * as THREE from 'three';
 import { step } from '../pace.js';
 import { Kit } from './kit.js';
@@ -128,7 +131,7 @@ export async function buildSandyBay(scene, sel = {}) {
   // raises them with everything else on to the home's floor
   const AN = { windows: [], radiators: k.radA = [], lamps: k.lampA = [], deck: { hang: [], rails: [] }, neighbourSpots: [] }, aP = (o) => { (k.anchorPts = k.anchorPts || []).push(o); return o; };
   const rnd = rng(2512);
-  const W = new Bag();
+  const W = k.bag = new Bag();
   // LOOSE THINGS you can pick up (room.loose): whatever fn builds is kept out of the static merge and made its own mesh,
   // centred on itself (its labels and textured bits ride along as children); one shared material for the lot
   const looseList = [], loosePend = [], BULBMAT = new THREE.MeshBasicMaterial({ vertexColors: true });
@@ -204,7 +207,7 @@ export async function buildSandyBay(scene, sel = {}) {
   const yxz = (rx, ry, rz = 0) => { const e = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, 'YXZ')), 'XYZ'); return [e.x, e.y, e.z]; };
   await step();
   // glass: every pane in one transparent mesh
-  const glassPos = [], GLASSMAT = new THREE.MeshLambertMaterial({ color: 0xd8ecf4, transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide });
+  const glassPos = k.panes = [], GLASSMAT = new THREE.MeshLambertMaterial({ color: 0xd8ecf4, transparent: true, opacity: 0.18, depthWrite: false, side: THREE.DoubleSide });
   // (each upright or flat pane is solid too: a thin collider, so a thrown pudding bounces off a window instead of
   // flying out through it; sweep.js and the physics pick it up from room.colliders)
   const glassQuad = (a, b, c, d) => { for (const p of [a, b, c, a, c, d]) glassPos.push(...p);
@@ -220,7 +223,7 @@ export async function buildSandyBay(scene, sel = {}) {
   async function lift(dy, fn) {
     const n0 = { p: k.parts.length, r: (k.boxRec || []).length, c: k.colliders.length, b: k.blockers.length, s: k.spawns.length, ch: scene.children.length, l: (k.lights || []).length, bu: (k._bulbs || []).length,
       h: k.halos ? k.halos.list.length : 0, po: k.pools ? k.pools.list.length : 0, lamps: new Map([...(k.lamps || new Map())].map(([c, l]) => [c, l.length])), g: glassPos.length,
-      W: new Map([...W.lists].map(([key, l]) => [key, l.length])), Wt: W.trim.length, ap: (k.anchorPts || []).length }; await step();
+      W: new Map([...W.lists].map(([key, l]) => [key, l.length])), Wt: W.trim.length, ap: (k.anchorPts || []).length, st: (k.stood || []).length }; await step();
     await fn();
     for (let i = n0.p; i < k.parts.length; i++) { const g = k.parts[i]; g.translate(0, dy, 0); await step(); if (g.userData.wind) g.userData.windDy = (g.userData.windDy || 0) + dy; }      // (a plant's base goes up with it: wind.js)
     const rec = k.boxRec || []; for (let i = n0.r; i < rec.length; i++) { rec[i].min[1] += dy; rec[i].max[1] += dy; }
@@ -234,6 +237,7 @@ export async function buildSandyBay(scene, sel = {}) {
     if (k.pools) for (let i = n0.po; i < k.pools.list.length; i++) k.pools.list[i][1] += dy;
     for (const [c, l] of k.lamps || []) for (let i = n0.lamps.get(c) || 0; i < l.length; i++) l[i][1] += dy;
     for (let i = n0.g + 1; i < glassPos.length; i += 3) glassPos[i] += dy;
+    for (let i = n0.st; i < (k.stood || []).length; i++) k.stood[i].y += dy;
     const upY = (o) => { for (const key of ['y', 'top', 'y0', 'y1', 'cy', 'bowlY', 'floorY']) if (typeof o[key] === 'number') o[key] += dy; for (const v of Object.values(o)) if (v && typeof v === 'object' && !Array.isArray(v) && !v.isObject3D && typeof v.y === 'number') upY(v); };
     for (let i = n0.ap; i < (k.anchorPts || []).length; i++) upY(k.anchorPts[i]);
     for (const [key, l] of W.lists) { for (let i = n0.W.get(key) || 0; i < l.length; i++) l[i].translate(0, dy, 0); await step(); await step(); }
@@ -278,7 +282,7 @@ export async function buildSandyBay(scene, sel = {}) {
     GD.statueGarden(k, -10.0, 13.15, 6.4, 16.2, Math.PI, rnd, keep); await step();                                   // along the front of her deck and all over the garden
     GD.statueGarden(k, -12.3, 13.15, -8.7, 21.6, Math.PI / 2 + 0.6, rnd, keep); await step();                       // and down the side
     note('PLEASE DO NOT TOUCH THE STATUES. (THERE ARE 74. WE COUNT THEM.)', 0.6, 0.18, 3.2, 0.9, 13.12, Math.PI, '#ffffff', '#4a4e55', 34); await step();
-    k.box(0.05, 0.9, 0.05, 3.2, 0.45, 13.14, 0x4a4c50); }
+    k.box(0.05, 0.9, 0.05, 3.2, 0.45, 13.16, 0x4a4c50); }
 
   // ======================================================== NAN'S HOME: the shell
   // an outside wall: a core (painted inside), lap siding outside above the skirting, grey brick-effect skirting below.
@@ -402,11 +406,12 @@ export async function buildSandyBay(scene, sel = {}) {
   const lantern = (x, y, z, nx, nz) => { k.box(0.13, 0.22, 0.13, x + nx * 0.08, y, z + nz * 0.08, 0x1e1f21); k.box(0.09, 0.14, 0.09, x + nx * 0.085, y - 0.01, z + nz * 0.085, 0xffe0a0); k.lamp(x + nx * 0.09, y - 0.01, z + nz * 0.09, 0xffe2a8, 0.0, true); };
   lantern(FD.x0 - 0.2, Y(1.9), HZ1, 0, 1); lantern(FD.x1 + 0.2, Y(1.9), HZ1, 0, 1); lantern(BKD.x1 + 0.2, Y(1.9), HZ0, 0, -1); await step(); lantern(HX1, Y(1.9), FRD.z0 - (FRD.z1 - FRD.z0) / 2 - 0.25, 1, 0); lantern(HX1 - 0.38, Y(1.9), HZ1, 0, 1);   // (the French doors' lanterns clear of the leaves folded back against the wall: one past the left leaf, one round the corner)
   // the Christmas wreath by the front door, the house number
-  wreath(k, FD.x1 + 0.9, Y(1.72), HZ1 + 0.01, 1, 0.17); await step();
+  wreath(k, FD.x1 + 0.9, Y(1.72), HZ1 + 0.01, 1, 0.17, true); await step();
   k.label('7', 0.3, 0.16, [FD.x0 - 0.62, Y(1.62), HZ1 + 0.03], [0, 0, 0], { bg: '#2b2d30', fg: '#ffffff', border: null, size: 80 }); await step();
   k.label("JOAN'S", 0.5, 0.12, [FD.x0 - 0.62, Y(1.43), HZ1 + 0.03], [0, 0, 0], { bg: '#2b2d30', fg: '#6dcfcf', border: null, size: 60 });
   // the doormat on the deck outside the front door
-  k.box(0.9, 0.012, 0.55, FDX, FL + 0.006, HZ1 + 0.42, 0x4a4a48); await step(); note('WIPE YOUR FEET (MICHAEL, THAT MEANS YOU)', 0.8, 0.45, FDX, FL + 0.014, HZ1 + 0.42, [-Math.PI / 2, 0, 0], '#4a4a48', '#f1f1ee', 36);
+  if (has('doormat')) { stand(k, 'doormat', FDX, FL, HZ1 + 0.42, 0, { out: true }); note('WIPE YOUR FEET (MICHAEL, THAT MEANS YOU)', 0.3, 0.13, FD.x1 + 0.36, Y(1.3), HZ1 + 0.03, [0, 0, 0], '#4a4a48', '#f1f1ee', 36); }
+  else { k.box(0.9, 0.012, 0.55, FDX, FL + 0.006, HZ1 + 0.42, 0x4a4a48); note('WIPE YOUR FEET (MICHAEL, THAT MEANS YOU)', 0.8, 0.45, FDX, FL + 0.014, HZ1 + 0.42, [-Math.PI / 2, 0, 0], '#4a4a48', '#f1f1ee', 36); } await step();
   k.spawns.push(new THREE.Vector3(FD.x1 + 0.55, FL + 0.1, HZ1 + 0.3)); await step();
   // Christmas lights along both eaves and the gable, icicle-white on the front
   lightString(k, [[RF.xa + 0.2, RF.ye - 0.18, RF.zb + 0.1], [RF.xb - 0.2, RF.ye - 0.18, RF.zb + 0.1]], { spacing: 0.2, sag: 0.05, colors: [0xeaf4ff, 0xeaf4ff, 0xffd890], halo: 0.07, wire: null }); await step();
@@ -462,7 +467,7 @@ export async function buildSandyBay(scene, sel = {}) {
     note('SANDY BAY SOCIAL: SUMMER BBQS AT JOAN\'S (BRING YOUR OWN CHAIR)', 0.5, 0.22, deckSofa.tx, FL + deckSofa.th + 0.004, deckSofa.tz, [-Math.PI / 2, 0, 0], '#5ec8c8', '#ffffff', 34); await step();
     for (const [x, z] of [[FD.x0 - 0.42, HZ1 + 0.36], [FD.x1 + 0.45, HZ1 + 0.36]]) loose('furniture', 'a bay tree in a pot', 10, () => { k.cyl(0.24, 0.2, 0.5, x, FL + 0.25, z, 0x3a3c40, 12); k.cyl(0.02, 0.02, 0.5, x, FL + 0.75, z, 0x5a4030, 5); k.parts.push(part(new THREE.IcosahedronGeometry(0.3, 1), 0x2f5a26, [x, FL + 1.15, z])); k.blockers.push({ x0: x - 0.24, x1: x + 0.24, z0: z - 0.24, z1: z + 0.24, y1: FL + 1.4 });
       bulb(k, x + 0.12, FL + 1.2, z + 0.22, 0xffd890, 0.015, 0.05); bulb(k, x - 0.15, FL + 1.05, z + 0.18, 0xffd890, 0.015, 0.05); });
-    reindeer(k, DSTEP.x0 - 0.15, DSTEP.z1 + 1.15, 0.6, 0.8);      // (by the decking stairs, on the lawn: clear of the corner sofa)
+    reindeer(k, DSTEP.x0 - 0.15, DSTEP.z1 + 1.15, 0.6, 0.8, 0, true);      // (by the decking stairs, on the lawn: clear of the corner sofa)
   }
 
   await step();
@@ -497,12 +502,17 @@ export async function buildSandyBay(scene, sel = {}) {
   // Nan's car: a dark grey Nissan Micra on the drive, nose toward the road, tucked over by the side hedge (2.3 m clear beside the home)
   // ...and the family's cars behind and in front of it: Karen's black Ford EcoSport, Jimmy's blue Nissan
   // (parked straight, one behind the other down the drive, about 1.3 m between them: room to walk between and round each)
-  { const cx = DRIVE.x0 + 1.9; CARS.ecosport(k, cx, 4.9, 0, { plate: 'K4REN' }); await step(); nissan(scene, k, cx, -5.55, 0, { color: 0x1f4fa8, plate: 'J1MMY' }); await step(); }
+  // (the remade ones, which you can drive: Nan's has the drive to itself, nose out, so it can get away; Karen's and Jimmy's are at the kerb outside)
+  if (!FLING && has(['captur', 'captur-in', 'ecosport', 'ecosport-in', 'juke', 'juke-in'])) { const RZ = L.ROAD.z0 + 1.06; park(k, 'captur', FAMCARS.captur, DRIVE.x0 + 1.9, 3.9, 0); park(k, 'ecosport', FAMCARS.ecosport, -3.7, RZ, Math.PI / 2); park(k, 'juke', FAMCARS.juke, 4.7, RZ, Math.PI / 2);
+    // where they can go: her drive, Wave Road (the barrier's down at one end), the turning head by the sea wall, and the mouth of Seafarer Drive (closed for the carol singers): somewhere to turn round at either end and the middle
+    { const sx = DRIVE.x0 + 0.28; k.box(0.04, 0.95, 0.04, sx, 0.47, 5.3, 0x5a4030); note('NAN\'S CAR. (SHE WALKS EVERYWHERE. IT\'S FOR THE BIG SHOP.)', 0.6, 0.14, sx + 0.03, 1.0, 5.3, Math.PI / 2, '#ffffff', '#2b2d30', 34); }
+    k.roads = [{ x0: DRIVE.x0 + 0.5, x1: DRIVE.x1 - 0.05, z0: -7, z1: L.ROAD.z0 + 1 }, { x0: L.GATE_X + 0.25, x1: 46, z0: L.ROAD.z0 - 0.02, z1: L.ROAD.z1 + 0.02 }, { x0: 40, x1: 46.5, z0: L.ROAD.z0 - 1.35, z1: L.ROAD.z1 + 1.45 }, { x0: 5.25, x1: 11.17, z0: L.ROAD.z1 - 1, z1: 16.4 }]; }
+  else { { const cx = DRIVE.x0 + 1.9; CARS.ecosport(k, cx, 4.9, 0, { plate: 'K4REN' }); await step(); nissan(scene, k, cx, -5.55, 0, { color: 0x1f4fa8, plate: 'J1MMY' }); await step(); }
   { const cx = DRIVE.x0 + 1.9, cz = -0.37; nissan(scene, k, cx, cz, 0, { color: 0x5d6168, plate: 'NAN 7' }); await step();
-    note('NAN\'S CAR. (SHE WALKS EVERYWHERE. IT\'S FOR THE BIG SHOP.)', 0.6, 0.14, cx + 0.86, 1.0, cz - 0.4, Math.PI / 2, '#ffffff', '#2b2d30', 34); }
+    note('NAN\'S CAR. (SHE WALKS EVERYWHERE. IT\'S FOR THE BIG SHOP.)', 0.6, 0.14, cx + 0.86, 1.0, cz - 0.4, Math.PI / 2, '#ffffff', '#2b2d30', 34); } }
   await step();
   // the front lawn: a light-up reindeer pair, Santa's sign, little solar lights along the path
-  reindeer(k, PX(3.6), FRONTZ - 0.3, 0.6, 0.85); await step(); reindeer(k, PX(5.0), FRONTZ - 0.15, -0.3, 0.7);
+  reindeer(k, PX(3.6), FRONTZ - 0.3, 0.6, 0.85, 0, true); await step(); reindeer(k, PX(5.0), FRONTZ - 0.15, -0.3, 0.7, 0, true);
   { const sz = FRONTZ - 0.1; k.box(0.05, 1.0, 0.05, PX(7.0), 0.5, sz, 0x5a4030); await step(); sign('SANTA PLEASE STOP HERE (NAN HAS BEEN VERY GOOD. MOSTLY.)', 0.8, 0.4, PX(7.0), 1.05, sz + 0.03, 0.0, { bg: '#c8102e', fg: '#fff', border: '#ffd84a', size: 44 }); await step(); }
   for (let x = DRIVE.x1 + 0.4; x < DSTEP.x0 - 0.2; x += 0.7) { const z = DPATH.z1 + 0.12; k.cyl(0.012, 0.012, 0.3, x, 0.15, z, 0x2a2a2a, 5); k.cyl(0.04, 0.035, 0.05, x, 0.32, z, 0x2a2a2a, 8); bulb(k, x, 0.3, z, 0xfff2d0, 0.022, 0.12); }
   // the back garden: grass again (a big clear lawn), the washing line off to the right, TWO GARDEN SHEDS in the back
@@ -551,7 +561,7 @@ export async function buildSandyBay(scene, sel = {}) {
       k.box(0.05, 0.62, 0.5, x1 + 0.02, 0.08 + 1.35, wz, TRIM); k.box(0.055, 0.52, 0.4, x1 + 0.022, 0.08 + 1.35, wz, 0x7f97a8); k.box(0.06, 0.03, 0.4, x1 + 0.03, 0.08 + 1.35, wz, TRIM);
       k.box(0.1, 0.03, 0.56, x1 + 0.06, 0.08 + 1.03, wz, TRIM);
       { const lb = k.label(txt, 0.6, 0.2, [x1 + 0.058, 0.08 + 1.35, dz], [0, Math.PI / 2, 0], { bg: '#fffbe8', fg: '#222', border: null, size: 30 }); door.group.attach(lb); }
-      if (wr) wreath(k, x1 + 0.03, 0.08 + 1.98, wz, 1, 0.11);
+      if (wr && has('wreath')) { const s = sizeOf('wreath'), q = 0.33 / s[0]; stand(k, 'wreath', x1 + 0.05 + s[2] * q / 2, 0.08 + 1.98 - 0.165, wz, Math.PI / 2, { k: q, out: true }); } else if (wr) wreath(k, x1 + 0.03, 0.08 + 1.98, wz, 1, 0.11);
       return { dz, xi, x0, x1, z0, z1, zm };
     };
     const s1 = shed(SHED.x0, SHED.x1, SHED.z0, SHED.zm - 0.05, "SHED 1: THE DRINKS FRIDGE (AND GRANDAD'S TOOLS). SHUT THE DOOR.", false); await step();
@@ -572,19 +582,19 @@ export async function buildSandyBay(scene, sel = {}) {
       else for (let i = 0; i < 3; i++) loose('furniture', 'a deckchair', 3, () => KR2.foldedDeckchair(k, sx0 + 1.0, zn + 0.06 + i * 0.1, [0x2a5aa8, 0xc8102e, 0x2a8a4a][i], 0.06, 0.095));
       k.blockers.push({ x0: sx0 + 0.6, x1: sx0 + 1.3, z0, z1: z0 + 0.14, y1: 1.4 });
       // the mower (shed 1) or the bike (shed 2) under the far shelves' end by the door
-      if (kind === 'drinks') loose('furniture', 'the lawnmower', 18, () => { const mx = x1 - 0.46, mz = zf - 0.27; k.box(0.36, 0.22, 0.32, mx, 0.25, mz, 0x2a8a3a); k.box(0.3, 0.05, 0.3, mx, 0.38, mz, 0x1e1e1e); for (const sx of [-1, 1]) for (const sz of [-1, 1]) k.cyl(0.07, 0.07, 0.04, mx + sx * 0.14, 0.15, mz + sz * 0.16, 0x111111, 10); });
-      else loose('furniture', 'a bike', 12, () => { const bx = sx0 + 0.85, bz = zf - sd - 0.05; for (const dx of [-0.42, 0.42]) { const t = new THREE.TorusGeometry(0.3, 0.02, 6, 24); k.parts.push(part(t, 0x151515, [bx + dx, 0.41, bz])); k.parts.push(part(new THREE.TorusGeometry(0.29, 0.004, 4, 24), 0xc8ccd0, [bx + dx, 0.41, bz])); }
+      if (kind === 'drinks') instead(k, 'mower', [x1 - 0.5, 0.08, zf - 0.27, -Math.PI / 2], () => loose('furniture', 'the lawnmower', 18, () => { const mx = x1 - 0.46, mz = zf - 0.27; k.box(0.36, 0.22, 0.32, mx, 0.25, mz, 0x2a8a3a); k.box(0.3, 0.05, 0.3, mx, 0.38, mz, 0x1e1e1e); for (const sx of [-1, 1]) for (const sz of [-1, 1]) k.cyl(0.07, 0.07, 0.04, mx + sx * 0.14, 0.15, mz + sz * 0.16, 0x111111, 10); }));
+      else instead(k, 'bike', [sx0 + 0.85, 0.092, zf - sd - 0.25, Math.PI], () => loose('furniture', 'a bike', 12, () => { const bx = sx0 + 0.85, bz = zf - sd - 0.05; for (const dx of [-0.42, 0.42]) { const t = new THREE.TorusGeometry(0.3, 0.02, 6, 24); k.parts.push(part(t, 0x151515, [bx + dx, 0.41, bz])); k.parts.push(part(new THREE.TorusGeometry(0.29, 0.004, 4, 24), 0xc8ccd0, [bx + dx, 0.41, bz])); }
         k.box(0.86, 0.03, 0.02, bx, 0.62, bz, 0xc8102e, { rot: [0, 0, 0.1] }); k.box(0.02, 0.4, 0.02, bx - 0.15, 0.6, bz, 0xc8102e, { rot: [0, 0, 0.5] }); k.box(0.02, 0.4, 0.02, bx + 0.25, 0.6, bz, 0xc8102e, { rot: [0, 0, -0.2] }); k.box(0.2, 0.04, 0.08, bx - 0.25, 0.85, bz, 0x111111); k.box(0.02, 0.02, 0.4, bx + 0.32, 0.95, bz - 0.2, 0x2a2c2e);
-        k.blockers.push({ x0: bx - 0.75, x1: bx + 0.75, z0: bz - 0.06, z1: bz + 0.06, y1: 1.0 }); });
+        k.blockers.push({ x0: bx - 0.75, x1: bx + 0.75, z0: bz - 0.06, z1: bz + 0.06, y1: 1.0 }); }));
     };
     { const f = GD.drinksFridge(k, scene, s1.x0 + 0.06, s1.dz, 0.1); await step(); doors.push(f.door); drinksSpot = { x: s1.x0 + 0.95, y: 0.6, z: s1.dz }; fixedSpawns.push(...f.spots); shedBits(s1, 'drinks'); } await step();
     shedBits(s2, 'deco'); await step();
     // (the wreath sits in shed 2's door's own plane, turned to face the garden)
     T('paving', SHED.x1 + 0.1, SHED.z0 - 0.1, SHED.x1 + 1.1, SHED.z1 + 0.1, 0.012, 0.0072, 1);
     lightString(k, [[SHED.x1 + 0.25, 0.08 + 1.9, SHED.z0], [SHED.x1 + 0.25, 0.08 + 1.9, SHED.z1]], { spacing: 0.22, sag: 0.06, colors: MULTI, halo: 0.07, wire: null });
-    loose('furniture', 'the wheelie bin', 12, () => KR2.wheelieBin(k, HX0 + 0.8, HZ0 - 0.4, Math.PI)); k.blockers.push({ x0: HX0 + 0.45, x1: HX0 + 1.15, z0: HZ0 - 0.8, z1: HZ0 - 0.02, y1: 1.1 }); }        // the wheelie bin, against the back of the home by the drive (was: the gas bottles' cover, against the back of the home by the drive
+    instead(k, 'wheelie-bin', [HX0 + 0.8, 0, HZ0 - 0.4, Math.PI, { out: true }], () => loose('furniture', 'the wheelie bin', 12, () => KR2.wheelieBin(k, HX0 + 0.8, HZ0 - 0.4, Math.PI))); k.blockers.push({ x0: HX0 + 0.45, x1: HX0 + 1.15, z0: HZ0 - 0.8, z1: HZ0 - 0.02, y1: 1.1 }); }        // the wheelie bin, against the back of the home by the drive (was: the gas bottles' cover, against the back of the home by the drive
   await step();
-  if (!FLING) { const x = LAWN.x1 + 1.5, z = (LAWN.z0 + LAWN.z1) / 2; k.cyl(0.05, 0.05, 1.8, x, 0.9, z, 0xc8ccd0, 8); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + 0.3; k.box(1.3, 0.025, 0.025, x + Math.cos(a) * 0.65, 1.75, z + Math.sin(a) * 0.65, 0xc8ccd0, { rot: [0, -a, 0] }); } k.blockers.push({ x0: x - 0.1, x1: x + 0.1, z0: z - 0.1, z1: z + 0.1, y1: 1.8 }); }
+  if (!FLING) { const x = LAWN.x1 + 1.5, z = (LAWN.z0 + LAWN.z1) / 2; instead(k, 'washing-line-silver', [x, 0, z, -0.3, { out: true }], () => { k.cyl(0.05, 0.05, 1.8, x, 0.9, z, 0xc8ccd0, 8); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + 0.3; k.box(1.3, 0.025, 0.025, x + Math.cos(a) * 0.65, 1.75, z + Math.sin(a) * 0.65, 0xc8ccd0, { rot: [0, -a, 0] }); } }); k.blockers.push({ x0: x - 0.1, x1: x + 0.1, z0: z - 0.1, z1: z + 0.1, y1: 1.8 }); }
   // a few neat round bushes and a cordyline or two along the plot's edges (Canvey's palm trees)
   const cordyline = (x, z, h = 1.6) => { k.cyl(0.07, 0.1, h, x, h / 2, z, 0x6a5440, 6); for (let i = 0; i < 16; i++) { const a = i * 2.4, e = 0.2 + (i % 4) * 0.35; const g = new THREE.ConeGeometry(0.035, 0.75, 3); g.translate(0, 0.37, 0); g.rotateZ(e); g.rotateY(a); windy({ sway: 0.06, flutter: 0.018, base: h - 0.7, h: 1.4 }, () => k.parts.push(part(g, i % 2 ? 0x4a6a2a : 0x5a7a34, [x, h, z]))); } k.blockers.push({ x0: x - 0.15, x1: x + 0.15, z0: z - 0.15, z1: z + 0.15, y1: h + 0.5 }); };
   cordyline(DRIVE.x1 + 0.45, DPATH.z1 + 0.75); cordyline(DECK.x1 - 1.5, FRONTZ - 0.1, 1.9); cordyline(22.0, 6.6, 2.1); cordyline(-15.0, 4.5, 1.7);
@@ -764,9 +774,10 @@ export async function buildSandyBay(scene, sel = {}) {
       KR2.silverVase(X, x0 - 0.2, TVZ - 0.7); await step();
       note("MICHAEL: DO NOT DELIVER THE CHRISTMAS CARDS. YOU'RE RETIRED. (LOVE, NAN)", 0.46, 0.16, x0 - 0.006, 2.3, TVZ, -Math.PI / 2, '#c8102e', '#ffffff', 32, '#ffd84a'); await step();
       ['JOAN', 'KAREN', 'LISA', 'JIMMY (XXL)'].forEach((nm, i) => { const z = TVZ + [-0.36, -0.12, 0.12, 0.36][i], big = i === 3 ? 1.3 : 1, sx2 = x0 - 0.16, cy = 0.66;      // the stockings hung under the fire
+        const SK = 'stocking-' + (i % 4 + 1), sk = has(SK) ? sizeOf(SK) : null, q = sk ? 0.33 * big / sk[1] : 1;
         k.box(0.012, 0.05, 0.012, sx2 + 0.03, cy + 0.04, z, 0xc9a24a);
-        k.box(0.05, 0.24 * big, 0.1, sx2, cy - 0.12 * big, z, 0xc8102e); k.box(0.06, 0.05, 0.11, sx2, cy, z, 0xf8f8f8); k.box(0.05, 0.06, 0.1, sx2, cy - 0.22 * big, z + 0.045, 0xc8102e);
-        k.label(nm, 0.1, 0.035, [sx2 - 0.031, cy, z], [0, -Math.PI / 2, 0], { bg: '#ffffff', fg: '#c8102e', border: null, size: 44 }); }); await step();
+        if (sk) stand(k, SK, sx2, cy + 0.04 - sk[1] * q, z, -Math.PI / 2, { k: q }); else { k.box(0.05, 0.24 * big, 0.1, sx2, cy - 0.12 * big, z, 0xc8102e); k.box(0.06, 0.05, 0.11, sx2, cy, z, 0xf8f8f8); k.box(0.05, 0.06, 0.1, sx2, cy - 0.22 * big, z + 0.045, 0xc8102e); }
+        k.label(nm, 0.1, 0.035, [sx2 - (sk ? sk[2] * q / 2 + 0.004 : 0.031), cy, z], [0, -Math.PI / 2, 0], { bg: '#ffffff', fg: '#c8102e', border: null, size: 44 }); }); await step();
       F.socket(k, 'z', XI1 - 0.006, TVZ - 0.6, 0.3, -1); F.socket(k, 'z', XI1 - 0.006, TVZ + 0.6, 0.3, -1);
       k.spawns.push(new THREE.Vector3(x0 - 0.07, 1.33, TVZ - 0.3), new THREE.Vector3(x0 - 0.07, 1.33, TVZ + 0.3)); }
     await step();
@@ -782,8 +793,9 @@ export async function buildSandyBay(scene, sel = {}) {
     { const cx = WL.a[0] - 0.2, cz = ZI1 - 0.95; n0 = k.seats.length; loose('furniture', 'a dining chair', 6, () => KR2.greyChair(X, cx, cz, Math.atan2(XI1 - cx, TVZ - cz))); await step(); take(n0); }
     // her side table at the sofa's end, with THE TIN
     { const sx = P1 + 0.4, sz = KWS.z - KWS.len / 2 - 0.36, h = F.sideTable(k, sx, sz, { r: 0.22 });
-      k.cyl(0.12, 0.12, 0.08, sx + 0.03, h + 0.04, sz + 0.02, 0x6a1aa0, 20); k.cyl(0.125, 0.125, 0.02, sx + 0.03, h + 0.085, sz + 0.02, 0xd4af37, 20); await step();   // THE TIN
-      k.label("NAN'S", 0.16, 0.06, [sx + 0.03, h + 0.097, sz + 0.02], [-Math.PI / 2, 0, 0], { bg: '#6a1aa0', fg: '#ffd84a', border: null, size: 60 }); await step();
+      const tub = stand(k, 'heroes', sx + 0.03, h, sz + 0.02, 0, { k: 0.95 }), ty = tub ? h + sizeOf('heroes')[1] * 0.95 + 0.0015 : h + 0.097;
+      if (!tub) { k.cyl(0.12, 0.12, 0.08, sx + 0.03, h + 0.04, sz + 0.02, 0x6a1aa0, 20); k.cyl(0.125, 0.125, 0.02, sx + 0.03, h + 0.085, sz + 0.02, 0xd4af37, 20); } await step();   // THE TIN
+      k.label("NAN'S", tub ? 0.1 : 0.16, tub ? 0.0375 : 0.06, [sx + 0.03, ty, sz + 0.02], [-Math.PI / 2, 0, 0], { bg: '#6a1aa0', fg: '#ffd84a', border: null, size: 60 }); await step();
       note("NAN'S CHOCOLATE. NOT YOURS. NOT EVEN AT CHRISTMAS.", 0.2, 0.11, sx + 0.06, h + 0.004, sz - 0.14, [-Math.PI / 2, 0, -0.3], '#ffffff', '#c8102e', 30, '#c8102e'); await step();
       k.cyl(0.04, 0.035, 0.09, sx - 0.12, h + 0.045, sz + 0.1, 0xf4f4f4, 10); k.cyl(0.034, 0.034, 0.005, sx - 0.12, h + 0.088, sz + 0.1, 0x8a5a3a, 10);
       for (let i = 0; i < 4; i++) k.box(0.05, 0.02, 0.03, sx + 0.12 - i * 0.04, h + 0.01, sz + 0.19, [0x8a1aa0, 0xffd84a, 0x2a8a4a, 0xc8102e][i], { rot: [0, i, 0] });
@@ -796,7 +808,7 @@ export async function buildSandyBay(scene, sel = {}) {
     { const x0 = WB.liv[1] - 0.1, x1 = WB.liv2[0] + 0.1, h = KR2.oakSideboard(X, ZI0, x0, x1, 1), z = ZI0 + 0.225, mx = (WB.liv[1] + WB.liv2[0]) / 2; await step();
       // MAX and ARCHIE, the family's dogs, remembered fondly: two framed photos stood on the sideboard
       // ...and GRANDAD between them: Robert Cook, Nan's husband, a kind portrait in a dark oak frame, remembered with love
-      [['max', x0 + 0.4, 0.14, 0.2, 0.256, 'Max (photo)'], ['grandad', x0 + 0.66, 0, 0.2, 0.256, 'Grandad (photo)'], ['archie', x0 + 0.92, -0.12, 0.2, 0.256, 'Archie (photo)']].forEach(([who, fx, ry, fw, fh, name]) => keepsake(loose('picture', name, 0.4, () => { const fz = z - 0.09, tilt = -0.16, fc = who === 'grandad' ? 0x3a2414 : 0x5a3a22;      /* (stood towards the back; the candle, the cards, the present and the vase in front, clear of them) */
+      [['max', x0 + 0.31, 0.14, 0.2, 0.256, 'Max (photo)'], ['grandad', x0 + 0.57, 0, 0.2, 0.256, 'Grandad (photo)'], ['archie', x0 + 0.83, -0.12, 0.2, 0.256, 'Archie (photo)']].forEach(([who, fx, ry, fw, fh, name]) => keepsake(loose('picture', name, 0.4, () => { const fz = z - 0.09, tilt = -0.16, fc = who === 'grandad' ? 0x3a2414 : 0x5a3a22;      /* (stood towards the back; the candle, the cards, the present and the vase in front, clear of them) */
         k.box(fw + 0.04, fh + 0.04, 0.02, fx, h + fh / 2 + 0.03, fz, fc, { rot: [tilt, ry, 0] }); k.box(0.02, 0.17, 0.012, fx - Math.sin(ry) * 0.06, h + 0.08, fz - Math.cos(ry) * 0.06, fc, { rot: [-0.45, ry, 0] });
         const c = Math.cos(ry), sn = Math.sin(ry), off = 0.0115; k.label(who, fw, fh, [fx + sn * off, h + fh / 2 + 0.03, fz + c * off], yxz(tilt, ry), { tex: who === 'grandad' ? grandadPhotoTex() : dogPhotoTex(who, { w: 250, h: 320 }) }); }))); await step();
       /* (no food spawns on the sideboard: nothing lands in front of the photos) */
@@ -822,15 +834,16 @@ export async function buildSandyBay(scene, sel = {}) {
     // THE TREE by the French doors: tall and slim, warm white lights, red poinsettias, silver and red baubles, red ribbons,
     // a big red-and-gold bow on top, presents under it; the TAKE YOUR PICK board in the back corner, the folding chair
     TREE = { x: XI1 - 0.58, z: ZI0 + 0.66 };      // (in the back right-hand corner as you come in from the kitchen, by the tall window)
-    { const TH = 2.45, TR = 0.46; await xmasTree(k, TREE.x, TREE.z, { h: TH, R: TR, rnd }); await step();
+    { const TH = 2.45, TR = 0.46; await instead(k, 'tree-sandybay', [TREE.x, 0, TREE.z], () => xmasTree(k, TREE.x, TREE.z, { h: TH, R: TR, rnd })); await step();
       const surf = (f, a, o = 1) => { const y = 0.42 + f * (TH - 0.62), r = TR * (1 - f * 0.88) * o; return [TREE.x + Math.cos(a) * r, y, TREE.z + Math.sin(a) * r]; };
-      for (let i = 0; i < 26; i++) { const f = 0.05 + (i / 26) * 0.8, a = i * 2.39, [px, py, pz] = surf(f, a, 1.02);
+      const OLDT = !has('tree-sandybay');      // (the remade tree has its own baubles, ribbon and star: only the lights are still ours)
+      if (OLDT) for (let i = 0; i < 26; i++) { const f = 0.05 + (i / 26) * 0.8, a = i * 2.39, [px, py, pz] = surf(f, a, 1.02);
         for (let p2 = 0; p2 < 6; p2++) { const g = new THREE.SphereGeometry(0.03, 6, 4); g.scale(1.6, 0.35, 0.7); g.translate(0.035, 0, 0); g.rotateY(p2 * Math.PI / 3); k.parts.push(part(g, p2 % 2 ? 0xc8102e : 0xb00e22, [px, py, pz], [Math.sin(a) * 0.6, 0, -Math.cos(a) * 0.6])); }
         k.parts.push(part(sph(0.012, 6, 4), 0xf2c818, [px, py + 0.01, pz])); }
-      for (let i = 0; i < 40; i++) { const f = 0.04 + (i / 40) * 0.84, a = i * 1.7 + 0.5, [px, py, pz] = surf(f, a, 1.0); await step(); k.parts.push(part(sph(0.032, 10, 8), i % 2 ? 0xd8dde2 : 0xc01a26, [px, py - 0.04, pz])); }
-      for (let i = 0; i < 60; i++) { const f = i / 60 * 0.9, a = f * Math.PI * 2 * 4, [px, py, pz] = surf(f, a, 1.04); k.box(0.07, 0.025, 0.006, px, py, pz, 0xc8102e, { rot: [0, -a, 0.5] }); }
+      if (OLDT) for (let i = 0; i < 40; i++) { const f = 0.04 + (i / 40) * 0.84, a = i * 1.7 + 0.5, [px, py, pz] = surf(f, a, 1.0); await step(); k.parts.push(part(sph(0.032, 10, 8), i % 2 ? 0xd8dde2 : 0xc01a26, [px, py - 0.04, pz])); }
+      if (OLDT) for (let i = 0; i < 60; i++) { const f = i / 60 * 0.9, a = f * Math.PI * 2 * 4, [px, py, pz] = surf(f, a, 1.04); k.box(0.07, 0.025, 0.006, px, py, pz, 0xc8102e, { rot: [0, -a, 0.5] }); }
       for (let i = 0; i < 80; i++) { const f = 0.02 + (i / 80) * 0.9, a = i * 2.9, [px, py, pz] = surf(f, a, 1.03); bulb(k, px, py, pz, 0xfff0c8, 0.012, 0.07); }
-      { const ty = 0.42 + (TH - 0.62) + 0.15; for (const s2 of [-1, 1]) k.parts.push(part(sph(0.09, 10, 8), 0xc8102e, [TREE.x + s2 * 0.08, ty, TREE.z], [0, 0, s2 * 0.5], [1.2, 0.6, 0.5])); k.parts.push(part(sph(0.04, 8, 6), 0xd4af37, [TREE.x, ty, TREE.z]));
+      if (OLDT) { const ty = 0.42 + (TH - 0.62) + 0.15; for (const s2 of [-1, 1]) k.parts.push(part(sph(0.09, 10, 8), 0xc8102e, [TREE.x + s2 * 0.08, ty, TREE.z], [0, 0, s2 * 0.5], [1.2, 0.6, 0.5])); k.parts.push(part(sph(0.04, 8, 6), 0xd4af37, [TREE.x, ty, TREE.z]));
         for (const s2 of [-1, 1]) k.box(0.03, 0.2, 0.01, TREE.x + s2 * 0.04, ty - 0.12, TREE.z, 0xd4af37, { rot: [0, 0, s2 * 0.3] }); } await step();
       // (the gift tags lie on top of the first two presents, and go with them)
       const TAGS = [['TO JIMMY. (ANOTHER JUMPER. SORRY.)', '#1a3a6a'], ['TO CHARLI: THE ONE YOU "LITERALLY SAID"', '#8a1aa0']];
@@ -947,10 +960,10 @@ export async function buildSandyBay(scene, sel = {}) {
     await step();
     { const sx = WB.sink[1] + 0.62, y = 1.2; k.box(0.16, 0.2, 0.008, sx, y, ZI0 + 0.004, 0xb8a26a); for (let i = 0; i < 6; i++) k.box(0.035, 0.03, 0.006, sx - 0.028 + (i % 2) * 0.056, y + 0.05 - Math.floor(i / 2) * 0.05, ZI0 + 0.009, 0xc8b27a); }
     { const mx = RX - 0.32, mz = ZI0 + 0.3; k.parts.push(part(rbox(0.46, 0.27, 0.34, 0.02), 0xf4f4f2, [mx, WT2 + 0.135, mz])); k.box(0.3, 0.19, 0.006, mx - 0.06, WT2 + 0.135, mz + 0.171, 0x1e2226); k.box(0.08, 0.2, 0.006, mx + 0.16, WT2 + 0.135, mz + 0.171, 0xe8e8e6); k.box(0.04, 0.015, 0.004, mx + 0.16, WT2 + 0.2, mz + 0.175, 0x3ad8ff); await step();
-      const tx = WB.sink[1] + 0.3, tz = ZI0 + 0.25; k.parts.push(part(rbox(0.28, 0.19, 0.17, 0.03), 0xf4f4f2, [tx, WT2 + 0.095, tz])); await step(); for (const s2 of [-1, 1]) k.box(0.2, 0.004, 0.03, tx, WT2 + 0.191, tz + s2 * 0.035, 0x1a1a1a); k.box(0.02, 0.03, 0.02, tx + 0.15, WT2 + 0.1, tz, 0xc8ccd0);
+      const tx = WB.sink[1] + 0.3, tz = ZI0 + 0.25; if (!has(['toaster', 'toaster-lever'])) { k.parts.push(part(rbox(0.28, 0.19, 0.17, 0.03), 0xf4f4f2, [tx, WT2 + 0.095, tz])); await step(); for (const s2 of [-1, 1]) k.box(0.2, 0.004, 0.03, tx, WT2 + 0.191, tz + s2 * 0.035, 0x1a1a1a); k.box(0.02, 0.03, 0.02, tx + 0.15, WT2 + 0.1, tz, 0xc8ccd0); }      // (the remade one is a detail you can tap: details.js HOMES)
       const cx = RX - 0.25, cz = ZI0 + 0.78; k.parts.push(part(rbox(0.2, 0.3, 0.3, 0.04), 0x151516, [cx, WT2 + 0.15, cz])); k.box(0.04, 0.03, 0.12, cx - 0.1, WT2 + 0.2, cz, 0x2a2a2c); k.cyl(0.03, 0.025, 0.06, cx - 0.06, WT2 + 0.05, cz, 0xf4f4f4, 10); k.box(0.14, 0.012, 0.14, cx - 0.06, WT2 + 0.006, cz, 0x2a2a2c);
       // oven gloves, a tray of mince pies
-      /* (the worktop left of the sink kept clear: room to put things down) */
+      /* (the worktop left of the sink kept clear: room to put things down) */ (AN.noDetail = AN.noDetail || []).push(aP({ x0: WB.sink[0] - 0.45, x1: WB.sink[0] + 0.3, z0: ZI0, z1: ZI0 + 0.62, y0: WT2 - 0.02, y1: WT2 + 0.45 }));
       /* (the worktop by the oven tower kept clear: room for food) */ }
     await step();
     // THE SINK: an undermount stainless bowl and drainer grooves cut in the worktop, a black swan-neck mixer tap, a plug
@@ -977,7 +990,7 @@ export async function buildSandyBay(scene, sel = {}) {
     KR2.pansOnHob(X, RX - 0.31, HOB, WT2, 'z'); await step();
     steelSock('z', RX - 0.012, HOB - 0.62, 1.16, -1); await step(); steelSock('z', RX - 0.012, TOWZ.z0 - 0.3, 1.16, -1);
     sign("NAN'S KITCHEN: OPEN 24 HOURS (FOR TEA)", 0.9, 0.18, RX - 0.005, 2.55, (TOWZ.z0 + TOWZ.z1) / 2, -Math.PI / 2, { bg: '#2b2d30', fg: '#ffffff', border: '#6dcfcf', size: 40 }); await step();
-    note('GRAVY: KAREN. NO, LISA. NO, KAREN. (NAN IS DOING IT.)', 0.36, 0.13, RX - 0.012, 1.24, HOB + 0.66, -Math.PI / 2, '#fffbe8', '#5a2a14', 30);
+    note('GRAVY: KAREN. NO, LISA. NO, KAREN. (NAN IS DOING IT.)', 0.36, 0.13, RX - 0.012, 1.28, HOB + 0.66, -Math.PI / 2, '#fffbe8', '#5a2a14', 30);
     // LISA: the Asda bag for life on the worktop, and her note
     { const ax = LX + 0.3, az = FRZ0 - 1.1, y = TOPY; k.box(0.32, 0.36, 0.2, ax, y + 0.18, az, 0x5a9a2a); for (const s2 of [-1, 1]) k.box(0.02, 0.16, 0.02, ax + s2 * 0.06, y + 0.42, az, 0x4a8a22);
       k.label('ASDA', 0.24, 0.1, [ax + 0.162, y + 0.2, az], [0, Math.PI / 2, 0], { bg: '#5a9a2a', fg: '#ffffff', border: null, size: 70 });
@@ -1080,18 +1093,18 @@ export async function buildSandyBay(scene, sel = {}) {
       const all = [...chairs.map(s => [s, { x0: TX - TW / 2, x1: TX + TW / 2, z0: TZ - TD / 2, z1: TZ + TD / 2, y: TH }]), ...near.map(s => [s, { x0: IS.x - IS.w / 2, x1: IS.x + IS.w / 2, z0: IS.z - IS.d / 2, z1: IS.z + IS.d / 2, y: 0.93 }])];
       all.forEach(([s, B], n) => { const fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), TY = B.y, px = Math.max(B.x0 + 0.16, Math.min(B.x1 - 0.16, s.x + fx * 0.46)), pz = Math.max(B.z0 + 0.16, Math.min(B.z1 - 0.16, s.z + fz * 0.46));
         dinnerSeats.push({ x: s.x, z: s.z, yaw: s.yaw, h: s.h, name: NAMES[n] });
-        k.cyl(0.13, 0.12, 0.015, px, TY + 0.008, pz, 0x4a4e55, 16); k.cyl(0.11, 0.1, 0.012, px, TY + 0.018, pz, 0xffffff, 16); k.cyl(0.06, 0.06, 0.002, px, TY + 0.025, pz, 0xe8e0c8, 14);
-        k.parts.push(part(new THREE.CylinderGeometry(0.075, 0.075, 0.05, 10, 1, true), [0xffd84a, 0xc8102e, 0x2a8a4a, 0x1e88e5, 0xe86aa0][n % 5], [px, TY + 0.05, pz]));
+        k.cyl(0.13, 0.12, 0.015, px, TY + 0.008, pz, 0x4a4e55, 32); k.cyl(0.11, 0.1, 0.012, px, TY + 0.018, pz, 0xffffff, 32); k.cyl(0.06, 0.06, 0.002, px, TY + 0.025, pz, 0xe8e0c8, 24);
+        k.parts.push(part(new THREE.CylinderGeometry(0.075, 0.075, 0.05, 20, 1, true), [0xffd84a, 0xc8102e, 0x2a8a4a, 0x1e88e5, 0xe86aa0][n % 5], [px, TY + 0.05, pz]));
         const ry = Math.atan2(fx, fz), cx2 = Math.cos(ry), sx = Math.sin(ry);
-        k.box(0.04, 0.04, 0.2, px + cx2 * 0.15, TY + 0.02, pz - sx * 0.15, n % 2 ? 0xc8102e : 0x1e5a2a, { rot: [0, ry, 0] });
+        if (!stand(k, 'cracker', px + cx2 * 0.158, TY, pz - sx * 0.158, ry + Math.PI / 2)) k.box(0.04, 0.04, 0.2, px + cx2 * 0.15, TY + 0.02, pz - sx * 0.15, n % 2 ? 0xc8102e : 0x1e5a2a, { rot: [0, ry, 0] });
         k.box(0.015, 0.004, 0.15, px - cx2 * 0.14, TY + 0.004, pz + sx * 0.14, 0xc8ccd0, { rot: [0, ry, 0] }); k.box(0.015, 0.004, 0.15, px + cx2 * 0.15 + cx2 * 0.05, TY + 0.004, pz - sx * 0.2, 0xc8ccd0, { rot: [0, ry, 0] });
-        k.cyl(0.03, 0.025, 0.11, px + fx * 0.17 + cx2 * 0.13, TY + 0.055, pz + fz * 0.17 - sx * 0.13, 0xd8eef6, 8);
-        k.cyl(0.026, 0.022, 0.05, px + fx * 0.17 + cx2 * 0.13, TY + 0.03, pz + fz * 0.17 - sx * 0.13, n === 0 ? 0x6a3a1a : n % 3 ? 0xf0e0a0 : 0x8a1a2a, 8);
+        { const gx = px + fx * 0.17 + cx2 * 0.13, gz = pz + fz * 0.17 - sx * 0.13, W = n === 0 ? 0x6a3a1a : n % 3 ? 0xf0e0a0 : 0x8a1a2a;      // (a glass each, with something in it)
+          if (stand(k, 'glass', gx, TY, gz, n, { k: 0.8 })) k.cyl(0.031, 0.027, 0.045, gx, TY + 0.03, gz, W, 18); else { k.cyl(0.03, 0.025, 0.11, gx, TY + 0.055, gz, 0xd8eef6, 8); k.cyl(0.026, 0.022, 0.05, gx, TY + 0.03, gz, W, 8); } }
         k.label(NAMES[n] === 'JIMMY' ? 'JIMMY (THE STOOL: LEG ROOM)' : NAMES[n] === 'NAN' ? 'NAN (THE BOSS)' : NAMES[n], 0.16, 0.05, [px - fx * 0.13, TY + 0.035, pz - fz * 0.13], yxz(-0.5, ry + Math.PI), { bg: '#ffffff', fg: '#8a1a1a', border: '#d4af37', size: 40 }); }); await step();
       const y = TH + 0.004;
-      k.cyl(0.15, 0.12, 0.05, TX + 0.02, y + 0.025, TZ - 0.3, 0xf4f4f4, 16); for (let i = 0; i < 12; i++) k.parts.push(part(sph(0.03, 6, 4), 0xd89a3a, [TX + 0.02 + Math.cos(i * 2.4) * 0.08 * (i % 3 / 2 + 0.3), y + 0.07, TZ - 0.3 + Math.sin(i * 2.4) * 0.08 * (i % 3 / 2 + 0.3)], [0, 0, 0], [1.3, 0.9, 1]));
-      k.cyl(0.11, 0.09, 0.05, TX - 0.06, y + 0.025, TZ + 0.3, 0xf4f4f4, 14); for (let i = 0; i < 14; i++) k.parts.push(part(sph(0.022, 6, 4), 0x4a8a2a, [TX - 0.06 + Math.cos(i * 2.1) * 0.06 * ((i % 4) / 3), y + 0.06, TZ + 0.3 + Math.sin(i * 2.1) * 0.06 * ((i % 4) / 3)]));
-      k.parts.push(part(sph(0.07, 10, 6), 0xf4f4f4, [TX + 0.04, y + 0.05, TZ + 0.62], [0, 0, 0], [0.9, 0.7, 1.6])); k.cyl(0.07, 0.07, 0.005, TX + 0.04, y + 0.085, TZ + 0.62, 0x5a2a14, 10);
+      k.cyl(0.15, 0.12, 0.05, TX + 0.02, y + 0.025, TZ - 0.3, 0xf4f4f4, 32); if (!heap(k, 'roastie', TX + 0.02, y + 0.05, TZ - 0.3, 0.095, 7, 3)) for (let i = 0; i < 12; i++) k.parts.push(part(sph(0.03, 6, 4), 0xd89a3a, [TX + 0.02 + Math.cos(i * 2.4) * 0.08 * (i % 3 / 2 + 0.3), y + 0.07, TZ - 0.3 + Math.sin(i * 2.4) * 0.08 * (i % 3 / 2 + 0.3)], [0, 0, 0], [1.3, 0.9, 1]));
+      k.cyl(0.11, 0.09, 0.05, TX - 0.06, y + 0.025, TZ + 0.3, 0xf4f4f4, 28); if (!heap(k, 'sprout', TX - 0.06, y + 0.05, TZ + 0.3, 0.066, 7, 3)) for (let i = 0; i < 14; i++) k.parts.push(part(sph(0.022, 6, 4), 0x4a8a2a, [TX - 0.06 + Math.cos(i * 2.1) * 0.06 * ((i % 4) / 3), y + 0.06, TZ + 0.3 + Math.sin(i * 2.1) * 0.06 * ((i % 4) / 3)]));
+      k.parts.push(part(sph(0.07, 20, 14), 0xf4f4f4, [TX + 0.04, y + 0.05, TZ + 0.62], [0, 0, 0], [0.9, 0.7, 1.6])); k.cyl(0.07, 0.07, 0.005, TX + 0.04, y + 0.085, TZ + 0.62, 0x5a2a14, 24);
       for (const [x, z] of [[TX + 0.02, TZ - 0.3], [TX - 0.06, TZ + 0.3], [TX + 0.04, TZ + 0.62]]) k.spawns.push(new THREE.Vector3(x, TH + 0.1, z));
       note("NO ELBOWS ON THE TABLE. NO PHONES AT THE TABLE. (NAN'S RULES.)", 0.3, 0.1, TX, y + 0.002, TZ - TD / 2 + 0.1, [-Math.PI / 2, 0, 0], '#fffbe8', '#8a1a1a', 28);
       // a linear pendant over the table (along it)
@@ -1190,7 +1203,7 @@ export async function buildSandyBay(scene, sel = {}) {
     for (const [axis, c, a0, a1, side] of [['x', ZE + DW, XW + DW, XS - DW, 1], ['z', XW + DW, ZE + DW, ZBA - DW, 1], ['z', XS - DW, ZE + DW, ZM + DW, -1], ['x', ZM + DW, XS - DW, XC1, 1], ['x', ZBA - DW, XW + DW, XBA + DW, -1],
       ['x', ZBA + DW, XW + DW, XBA - DW, 1], ['z', XW + DW, ZBA + DW, ZI1, 1], ['x', ZI1, XW + DW, XBA - DW, -1], ['z', XBA - DW, ZBA + DW, ZI1, -1]]) coving(axis, c, a0, a1, side);
     // the en-suite: toilet, vanity, the walk-in shower (a tray, a glass screen, a rain head)
-    { F.toilet(k, 'x', ZI0 + 0.012, PX(-2.14), 1);     // (its back to the tiles, not in them)
+    { instead(k, 'sb-loo', [PX(-2.14), 0, ZI0 + 0.3525, 0], () => F.toilet(k, 'x', ZI0 + 0.012, PX(-2.14), 1));     // (its back to the tiles, not in them)
       F.vanity(k, 'z', XC0 - DW, PZ(-2.4), -1, { w: 0.6 });
       R(XA + DW, ZE, XC0 - DW, ZM - DW, 0.04, 0.02, 0xf4f4f2); k.box(0.3, 0.012, 0.3, (XA + XC0) / 2, 0.045, (ZE + ZM) / 2, 0x9aa0a4);
       k.box(0.6, 2.0, 0.01, XA + DW + 0.3, 1.0, ZE, 0xcfe6ee); k.box(0.03, 2.0, 0.03, XA + DW + 0.6, 1.0, ZE, F.CHROME); k.box(0.012, 0.02, ZM - ZE, XA + DW + 0.6, 2.0, (ZE + ZM) / 2, F.CHROME);   // the glass screen (a stay to the back wall)
@@ -1245,7 +1258,7 @@ export async function buildSandyBay(scene, sel = {}) {
     // THE YELLOW BEDROOM: a double bed (head against the mustard wall), yellow bedding, cushions and curtains, the
     // mirrored wardrobes, a bedside
     { const bx = PX(-5.52), YEL = 0xf3e2a6, DYEL = 0xd9c79a;      // (a soft buttery yellow: an accent, not a shout)
-      F.bed(k, bx, ZM + DW + 1.11, 0, { w: 1.5, l: 1.95, head: DYEL, duvet: 0xfbf3d6, throwCol: YEL, pillow: 0xfff8e0, cushions: [YEL] }); await step();      // (just the pillows and one cushion: a tidy bed)
+      instead(k, 'sb-sparebed', [bx, 0, ZM + DW + 1.11, 0], () => F.bed(k, bx, ZM + DW + 1.11, 0, { w: 1.5, l: 1.95, head: DYEL, duvet: 0xfbf3d6, throwCol: YEL, pillow: 0xfff8e0, cushions: [YEL] })); await step();      // (just the pillows and one cushion: a tidy bed)
       F.bedside(k, bx - 1.15, ZM + 0.3, 0, { opener, loose, n: 2 }); await step(); F.bedside(k, bx + 1.15, ZM + 0.3, 0, { opener, loose, n: 3 }); await step();
       loose('furniture', 'the ottoman', 14, () => { const oz = ZM + DW + 2.42, OC = 0xe6d5a2, TOP = 0xefe0b0;      // (padded, buttoned, piped, on little dark feet)
         k.parts.push(part(rbox(1.3, 0.34, 0.45, 0.035), OC, [bx, 0.23, oz]), part(rbox(1.32, 0.09, 0.47, 0.04), TOP, [bx, 0.44, oz]));

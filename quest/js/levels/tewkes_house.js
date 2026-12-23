@@ -5,6 +5,8 @@
 // back, hips round the back, brown concrete tiles), the little open porch with its sunburst gable, the white uPVC
 // conservatory (the dining room) with its hipped polycarbonate roof, and the white-clad garden room with the awning.
 // All from the family's floor plan (tewkes_plan.js) and their photos.
+import { has, stand, instead } from './stand.js';
+import { size as sizeOf } from '../things.js';
 import * as THREE from 'three';
 import { step } from '../pace.js';
 import * as TX from './tewkes_tex.js';
@@ -285,7 +287,7 @@ export async function buildHouse(C) {
     // the front step: a slight step up (15 cm) of red quarry tiles with a blue-brick edge, the coir doormat on it, a hardwood sill in the doorway
     { const SH = 0.15, sw = px1 - px0 + 0.2, sd = pz1 + 0.3; k.texBox(sw, SH, sd, xm, SH / 2, sd / 2, tileTex('#8e3c2c', '#823628', '#5a2a20', 64), { tile: 0.6, collide: true });
       for (const [w, d, x, z] of [[sw + 0.04, 0.06, xm, sd + 0.01], [0.06, sd, xm - sw / 2 - 0.01, sd / 2], [0.06, sd, xm + sw / 2 + 0.01, sd / 2]]) k.box(w, SH + 0.005, d, x, (SH + 0.005) / 2, z, 0x3a3a44);
-      k.box(0.8, 0.018, 0.48, xm, SH + 0.009, 0.42, 0x9a7a4a); k.box(0.72, 0.004, 0.4, xm, SH + 0.019, 0.42, 0xb08e5a); for (let i = 0; i < 2; i++) k.box(0.7 - i * 0.14, 0.004, 0.02, xm, SH + 0.021, 0.3 + i * 0.24, 0x5a3a20);
+      if (!stand(k, 'doormat', xm, SH, 0.42, 0, { out: true })) { k.box(0.8, 0.018, 0.48, xm, SH + 0.009, 0.42, 0x9a7a4a); k.box(0.72, 0.004, 0.4, xm, SH + 0.019, 0.42, 0xb08e5a); for (let i = 0; i < 2; i++) k.box(0.7 - i * 0.14, 0.004, 0.02, xm, SH + 0.021, 0.3 + i * 0.24, 0x5a3a20); }
       k.box(D.front.a1 - D.front.a0, SH, WT + 0.02, xm, SH / 2, ZF, 0x8a5a32, { collide: true }); k.box(D.front.a1 - D.front.a0, 0.012, 0.03, xm, SH + 0.006, ZF - WT / 2 - 0.005, 0xb8b8b4);
       out.frontStep = { x0: xm - sw / 2 - 0.04, x1: xm + sw / 2 + 0.04, z0: ZF - WT / 2 - 0.01, z1: sd + 0.04, h: SH }; }
     k.lamp(xm, py - 0.12, pz1 / 2, 0xffe6b8, 0.04); k.cyl(0.07, 0.05, 0.1, xm, py - 0.12, pz1 / 2, 0xf8f8f4, 10); }

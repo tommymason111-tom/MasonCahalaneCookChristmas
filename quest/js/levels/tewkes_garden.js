@@ -16,12 +16,15 @@ import * as THREE from 'three';
 import { step } from '../pace.js';
 import * as TX from './tewkes_tex.js';
 import { nissan } from './nissan.js';
+import { has, park, stand, instead } from './stand.js';
+import { build } from '../things.js';
+import { CARS as FAMCARS } from '../xmas/drive.js';
 import { SwingDoor } from './sandybay_garden.js';
 import { LidHinge } from './tewkes_open.js';
 import { stick, rnd, BULBS, backing } from './tewkes_props.js';
 import { part, sph, merge, vcLambert, windy, WIND_TAG } from '../geo.js';
 import { LEAFY_HI } from './outdoor.js';
-import { DECKH, W, XDK, E, ZPN, ZDN, ZN, ZST, ZLF, ZF, XHW, LW, XPE, XPW, ZPAVE, LAWN, POND, BBQ, WOOD, STRIP, MSHED, GATEZ, STEPS, FLANE } from './tewkes_plan.js';
+import { DECKH, W, XDK, E, ZPN, ZDN, ZN, ZST, ZLF, ZF, XHW, LW, XPE, XPW, ZPAVE, ZROAD, ZROAD2, LAWN, POND, BBQ, WOOD, STRIP, MSHED, GATEZ, STEPS, FLANE } from './tewkes_plan.js';
 
 const CHROME_ = () => 0xd4d8dc;
 const PINE = 0xa0582a, PINED = 0x7a4020, BLACK = 0x161618, CONC = 0xa8a49c;
@@ -101,11 +104,12 @@ export async function buildGarden(C, H) {
   // THE GARDEN SWING: a 3-seat swing hammock (a charcoal steel A-frame with curved legs and splayed feet, a flat grey canopy with a
   // valance, the bench hung on four rods, three thick grey button-tufted cushions, armrests), where the plan has the swing chair; it sways
   { const sx = -0.8, sz = -14.57, Y = DECKH, TOPY = Y + 1.58, HL = 0.98, CH = 0x2e3034, FAB = 0x8a8c90, CUSH = 0x7c7e84;
-    for (const z of [sz - HL, sz + HL]) { for (const s2 of [-1, 1]) { const P = [[0, TOPY], [s2 * 0.22, Y + 1.15], [s2 * 0.42, Y + 0.6], [s2 * 0.6, Y + 0.04]]; for (let i = 0; i < 3; i++) stick(k, new THREE.Vector3(sx + P[i][0], P[i][1], z), new THREE.Vector3(sx + P[i + 1][0], P[i + 1][1], z), 0.025, 0.025, CH, 6); }
+    const SM = has(['swing-frame', 'swing-bench']), frame = (f) => SM ? instead(k, 'swing-frame', [sx, Y, sz, -PI / 2, { out: true }], f) : f();      // (tools/things/garden.py: what stands still, and the bench on its pivot below)
+    frame(() => { for (const z of [sz - HL, sz + HL]) { for (const s2 of [-1, 1]) { const P = [[0, TOPY], [s2 * 0.22, Y + 1.15], [s2 * 0.42, Y + 0.6], [s2 * 0.6, Y + 0.04]]; for (let i = 0; i < 3; i++) stick(k, new THREE.Vector3(sx + P[i][0], P[i][1], z), new THREE.Vector3(sx + P[i + 1][0], P[i + 1][1], z), 0.025, 0.025, CH, 6); }
       k.box(1.35, 0.035, 0.05, sx, Y + 0.02, z, CH); for (const s2 of [-1, 1]) k.box(0.06, 0.03, 0.08, sx + s2 * 0.67, Y + 0.015, z, 0x1a1a1c); stick(k, new THREE.Vector3(sx - 0.3, Y + 0.75, z), new THREE.Vector3(sx + 0.3, Y + 0.75, z), 0.012, 0.012, CH, 4); }
     { const g = new THREE.CylinderGeometry(0.028, 0.028, 2 * HL + 0.06, 8); g.rotateX(PI / 2); k.parts.push(part(g, CH, [sx, TOPY, sz])); }
     for (const z of [sz - HL, sz + HL]) stick(k, new THREE.Vector3(sx, TOPY, z), new THREE.Vector3(sx, TOPY + 0.14, z), 0.015, 0.015, CH, 4);
-    { const cy = TOPY + 0.16; k.box(1.28, 0.03, 2 * HL + 0.24, sx, cy, sz, FAB, { rot: [0, 0, 0.07] }); for (const s2 of [-1, 1]) { k.box(0.012, 0.09, 2 * HL + 0.24, sx + s2 * 0.64, cy - 0.04 - s2 * 0.045, sz, shade(FAB, 0.9)); k.box(1.28, 0.09, 0.012, sx, cy - 0.04, sz + s2 * (HL + 0.12), shade(FAB, 0.9)); } }
+    { const cy = TOPY + 0.16; k.box(1.28, 0.03, 2 * HL + 0.24, sx, cy, sz, FAB, { rot: [0, 0, 0.07] }); for (const s2 of [-1, 1]) { k.box(0.012, 0.09, 2 * HL + 0.24, sx + s2 * 0.64, cy - 0.04 - s2 * 0.045, sz, shade(FAB, 0.9)); k.box(1.28, 0.09, 0.012, sx, cy - 0.04, sz + s2 * (HL + 0.12), shade(FAB, 0.9)); } } });
     // the bench and its cushions: their own little mesh on a pivot at the top bar, so it can sway
     const parts = [], add = (g, col, pos, rot = [0, 0, 0]) => parts.push(part(g, col, pos, rot)), seatY = Y + 0.48 - TOPY;
     for (const dz of [-0.9, 0.9]) for (const dx of [-0.22, 0.2]) add(new THREE.CylinderGeometry(0.008, 0.008, -seatY - 0.02, 4), 0x55585c, [dx, seatY / 2, dz]);
@@ -113,7 +117,9 @@ export async function buildGarden(C, H) {
     for (const dz of [-0.95, 0.95]) { add(new THREE.BoxGeometry(0.52, 0.03, 0.05), CH, [-0.02, seatY + 0.24, dz]); add(new THREE.BoxGeometry(0.03, 0.24, 0.03), CH, [-0.26, seatY + 0.12, dz]); }
     for (let i = 0; i < 3; i++) { const dz = -0.6 + i * 0.6; add(new THREE.BoxGeometry(0.5, 0.11, 0.58), CUSH, [-0.02, seatY + 0.045, dz]); add(new THREE.BoxGeometry(0.13, 0.56, 0.58), CUSH, [0.22, seatY + 0.36, dz], [0, 0, -0.18]);
       for (const [bx, by] of [[-0.12, 0.1], [0.08, 0.1]]) add(new THREE.SphereGeometry(0.012, 6, 4), 0x5a5c62, [bx, seatY + by, dz]); for (const by of [0.25, 0.45]) add(new THREE.SphereGeometry(0.012, 6, 4), 0x5a5c62, [0.15 - (by - 0.25) * 0.18, seatY + by + 0.1, dz]); }
-    const bench = new THREE.Mesh(merge(parts), vcLambert); const pivot = new THREE.Group(); pivot.position.set(sx, TOPY, sz); pivot.add(bench); C.scene.add(pivot); bench.castShadow = true; bench.userData.keep = true; pivot.userData.keep = true;
+    const bench = SM ? build('swing-bench', { at: [0, -1.155, 0] }) : new THREE.Mesh(merge(parts), vcLambert); const pivot = new THREE.Group();
+    if (SM) { bench.rotation.y = -PI / 2; bench.scale.set(1 / 1.1, 1, 1 / 1.1); for (const m of bench.children) { m.castShadow = m.receiveShadow = true; m.userData.keep = true; } }      // (the garden's a tenth bigger across the ground than the plan: the model's its real size already)
+    pivot.position.set(sx, TOPY, sz); pivot.add(bench); C.scene.add(pivot); bench.castShadow = true; bench.userData.keep = true; pivot.userData.keep = true;
     out.swing = pivot;
     k.blockers.push({ x0: sx - 0.7, x1: sx + 0.7, z0: sz - HL - 0.06, z1: sz + HL + 0.06, y1: 2.0 });
     out.swingSeats = []; out.swingL = TOPY - (Y + 0.585);      // (the seats sit on the cushions, and move with the swing as it sways: see out.update)
@@ -137,9 +143,9 @@ export async function buildGarden(C, H) {
   await step();
   // ======================================================== THE KOI POND (raised brick, a coping, fish under the water)
   { const BR = C.mats.BRICK, h = 0.45, x0 = POND.x0, x1 = POND.x1, z0 = POND.z0, z1 = POND.z1, ch = 0.45;
-    const pts = [[x0, z0], [x1, z0], [x1, z1 - ch], [x1 - ch, z1], [x0, z1]];
+    const pts = [[x0, z0], [x1, z0], [x1, z1 - ch], [x1 - ch, z1], [x0, z1]], KE = stand(k, 'koi-edge', (x0 + x1) / 2, 0, (z0 + z1) / 2, 0, { out: true });      // (tools/things/garden.py: its coping, rocks, lilies, irises and the heron. The brick, the water and the fish are as ever)
     for (let i = 0; i < pts.length; i++) { const [ax, az] = pts[i], [bx, bz] = pts[(i + 1) % pts.length], L = Math.hypot(bx - ax, bz - az), ang = Math.atan2(-(bz - az), bx - ax);
-      const m = k.texBox(L + 0.2, h, 0.2, (ax + bx) / 2, h / 2, (az + bz) / 2, BR, { tile: 0.6 }); m.rotation.y = ang; k.boxRec.pop(); k.box(L + 0.26, 0.05, 0.28, (ax + bx) / 2, h + 0.025, (az + bz) / 2, 0xc8c0b0, { rot: [0, ang, 0] }); }
+      const m = k.texBox(L + 0.2, h, 0.2, (ax + bx) / 2, h / 2, (az + bz) / 2, BR, { tile: 0.6 }); m.rotation.y = ang; k.boxRec.pop(); if (!KE) k.box(L + 0.26, 0.05, 0.28, (ax + bx) / 2, h + 0.025, (az + bz) / 2, 0xc8c0b0, { rot: [0, ang, 0] }); }
     k.blockers.push({ x0: x0 - 0.1, x1: x1 + 0.1, z0: z0 - 0.1, z1: z1 + 0.1, y1: h + 0.05, hard: true }); k.colliders.push({ min: new THREE.Vector3(x0, 0, z0), max: new THREE.Vector3(x1, h - 0.1, z1) });
     const sh = new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z))), wg = new THREE.ShapeGeometry(sh); wg.rotateX(-PI / 2);
     const water = new THREE.Mesh(wg, new THREE.MeshPhongMaterial({ color: 0x2a4a44, transparent: true, opacity: 0.78, shininess: 120, specular: 0x88aaaa, depthWrite: false })); water.position.y = h - 0.08; C.scene.add(water); water.renderOrder = 2; water.userData.keep = true;
@@ -149,8 +155,8 @@ export async function buildGarden(C, H) {
     for (let i = 0; i < 6; i++) { const g = new THREE.SphereGeometry(0.06, 10, 6); g.scale(2.4, 0.55, 0.9); const t = new THREE.ConeGeometry(0.05, 0.08, 6); t.rotateZ(PI / 2); t.translate(-0.17, 0, 0); const m = new THREE.Mesh(BGUmerge([g, t]), new THREE.MeshLambertMaterial({ color: KC[i] })); C.scene.add(m); m.userData.keep = true;
       if (i % 2) { const s = new THREE.Mesh(new THREE.SphereGeometry(0.03, 6, 4), new THREE.MeshLambertMaterial({ color: 0xc62828 })); s.position.set(0.03, 0.025, 0); s.scale.set(1.6, 0.4, 1); m.add(s); }
       m.userData.swims = true; fish.push({ m, cx: 0.9 + (i % 3) * 0.6, cz: -15.1 + (i % 2) * 0.25, r: 0.2 + (i % 3) * 0.08, sp: 0.35 + i * 0.07, ph: i * 1.3 }); }
-    for (let i = 0; i < 5; i++) { const g = new THREE.CylinderGeometry(0.09 + (i % 2) * 0.03, 0.09 + (i % 2) * 0.03, 0.01, 12, 1, false, 0.3, PI * 1.8); k.parts.push(part(g, 0x3a7a2a, [x0 + 0.35 + i * 0.5, h - 0.075, z0 + 0.25 + (i % 3) * 0.35])); if (i % 2 === 0) k.parts.push(part(sph(0.03, 6, 4), 0xf4c8d8, [x0 + 0.38 + i * 0.5, h - 0.05, z0 + 0.25 + (i % 3) * 0.35])); }
-    { const hx = x0 + 0.25, hz = z0 + 0.15; k.cyl(0.006, 0.006, 0.4, hx, h + 0.2, hz, 0x5a5a5a, 4); k.parts.push(part(sph(0.08, 10, 8), 0x8a9098, [hx, h + 0.5, hz], [0, 0, 0], [1.6, 1, 0.9])); stick(k, new THREE.Vector3(hx + 0.08, h + 0.55, hz), new THREE.Vector3(hx + 0.12, h + 0.8, hz), 0.02, 0.015, 0x8a9098, 6); k.parts.push(part(new THREE.ConeGeometry(0.015, 0.14, 6), 0xd8b040, [hx + 0.2, h + 0.8, hz], [0, 0, -PI / 2])); }
+    if (!KE) for (let i = 0; i < 5; i++) { const g = new THREE.CylinderGeometry(0.09 + (i % 2) * 0.03, 0.09 + (i % 2) * 0.03, 0.01, 12, 1, false, 0.3, PI * 1.8); k.parts.push(part(g, 0x3a7a2a, [x0 + 0.35 + i * 0.5, h - 0.075, z0 + 0.25 + (i % 3) * 0.35])); if (i % 2 === 0) k.parts.push(part(sph(0.03, 6, 4), 0xf4c8d8, [x0 + 0.38 + i * 0.5, h - 0.05, z0 + 0.25 + (i % 3) * 0.35])); }
+    if (!KE) { const hx = x0 + 0.25, hz = z0 + 0.15; k.cyl(0.006, 0.006, 0.4, hx, h + 0.2, hz, 0x5a5a5a, 4); k.parts.push(part(sph(0.08, 10, 8), 0x8a9098, [hx, h + 0.5, hz], [0, 0, 0], [1.6, 1, 0.9])); stick(k, new THREE.Vector3(hx + 0.08, h + 0.55, hz), new THREE.Vector3(hx + 0.12, h + 0.8, hz), 0.02, 0.015, 0x8a9098, 6); k.parts.push(part(new THREE.ConeGeometry(0.015, 0.14, 6), 0xd8b040, [hx + 0.2, h + 0.8, hz], [0, 0, -PI / 2])); }
     backing(k, 0.4, 0.1, [x1 - 0.7, h + 0.13, z1 + 0.22], [-0.4, 0, 0], 0x6a4a2a, 0.02, 0.02); for (const dx of [-0.17, 0.17]) { k.box(0.025, 0.2, 0.025, x1 - 0.7 + dx, h + 0.02, z1 + 0.2, 0x5a3a1a); await step(); }   // (a little wooden sign on two pegs)
     k.label('KOI. DO NOT FEED THEM MINCE PIES. (THAT MEANS YOU, MICHAEL.)', 0.4, 0.1, [x1 - 0.7, h + 0.13, z1 + 0.22], [-0.4, 0, 0], { bg: '#fffaf0', fg: '#1a4a3a', border: null, size: 44 }); await step();
     out.fish = fish; }
@@ -168,8 +174,8 @@ export async function buildGarden(C, H) {
 
   await step();
   // ======================================================== THE BBQ AREA (slabs, the BBQ under its black cover), trellis with jasmine
-  { const bx = 4.9, bz = -15.25; fixed('furniture', 'the BBQ (under its cover)', 18, () => { k.box(0.9, 1.05, 0.6, bx, 0.55, bz, 0x1a1a1c, { block: true, collide: true }); k.parts.push(part(new THREE.CylinderGeometry(0.3, 0.3, 0.9, 16, 1, false, 0, PI), 0x1e1e20, [bx, 1.05, bz], [0, 0, PI / 2]));
-    for (let i = 0; i < 4; i++) k.box(0.92, 0.01, 0.005, bx, 0.3 + i * 0.2, bz + 0.302, 0x2a2a2c); k.label('BBQ (NOT TODAY. IT\'S DECEMBER, PAUL.)', 0.4, 0.1, [bx, 0.8, bz + 0.31], [0, 0, 0], { bg: '#1a1a1c', fg: '#e8e8e8', border: null, size: 44 }); for (let i = 0; i < 6; i++) { k.box(0.014, 0.85, 0.006, bx - 0.4 + i * 0.16, 0.5, bz + 0.304, 0x0e0e10); k.box(0.006, 0.85, 0.014, bx + (i < 3 ? -0.453 : 0.453), 0.5, bz - 0.2 + (i % 3) * 0.2, 0x0e0e10); } k.box(0.92, 0.03, 0.62, bx, 0.07, bz, 0x0e0e10); k.box(0.16, 0.06, 0.004, bx + 0.3, 0.98, bz + 0.305, 0xc8c8cc); for (const sx of [-1, 1]) { k.box(0.06, 0.12, 0.03, bx + sx * 0.3, 0.06, bz + 0.31, 0x1a1a1c); k.cyl(0.05, 0.05, 0.03, bx + sx * 0.38, 0.05, bz - 0.25, 0x2a2a2a, 10); } k.box(0.3, 0.025, 0.02, bx, 1.1, bz + 0.3, 0x2a2a2c); }); await step();
+  { const bx = 4.9, bz = -15.25; instead(k, 'bbq', [bx, 0, bz, 0, { out: true }], () => fixed('furniture', 'the BBQ (under its cover)', 18, () => { k.box(0.9, 1.05, 0.6, bx, 0.55, bz, 0x1a1a1c, { block: true, collide: true }); k.parts.push(part(new THREE.CylinderGeometry(0.3, 0.3, 0.9, 16, 1, false, 0, PI), 0x1e1e20, [bx, 1.05, bz], [0, 0, PI / 2]));
+    for (let i = 0; i < 4; i++) k.box(0.92, 0.01, 0.005, bx, 0.3 + i * 0.2, bz + 0.302, 0x2a2a2c); for (let i = 0; i < 6; i++) { k.box(0.014, 0.85, 0.006, bx - 0.4 + i * 0.16, 0.5, bz + 0.304, 0x0e0e10); k.box(0.006, 0.85, 0.014, bx + (i < 3 ? -0.453 : 0.453), 0.5, bz - 0.2 + (i % 3) * 0.2, 0x0e0e10); } k.box(0.92, 0.03, 0.62, bx, 0.07, bz, 0x0e0e10); k.box(0.16, 0.06, 0.004, bx + 0.3, 0.98, bz + 0.305, 0xc8c8cc); for (const sx of [-1, 1]) { k.box(0.06, 0.12, 0.03, bx + sx * 0.3, 0.06, bz + 0.31, 0x1a1a1c); k.cyl(0.05, 0.05, 0.03, bx + sx * 0.38, 0.05, bz - 0.25, 0x2a2a2a, 10); } k.box(0.3, 0.025, 0.02, bx, 1.1, bz + 0.3, 0x2a2a2c); })); k.label('BBQ (NOT TODAY. IT\'S DECEMBER, PAUL.)', 0.4, 0.1, [bx, 0.8, bz + 0.31], [0, 0, 0], { bg: '#1a1a1c', fg: '#e8e8e8', border: null, size: 44 }); await step();
     const trellis = (x0, z0, x1, z1, h = 1.6, y0 = 0.25) => { const along = Math.abs(x1 - x0) > Math.abs(z1 - z0), L = along ? x1 - x0 : z1 - z0, n = Math.round(L / 0.15), fz = along ? z0 : x0;
       for (let i = 0; i <= n; i++) { const a = (along ? x0 : z0) + i * L / n; along ? k.box(0.02, h, 0.02, a, y0 + h / 2, fz + 0.04, 0xd8c8a8) : k.box(0.02, h, 0.02, fz - 0.04, y0 + h / 2, a, 0xd8c8a8); }
       for (let j = 0; j <= Math.round(h / 0.15); j++) along ? k.box(L, 0.02, 0.02, (x0 + x1) / 2, y0 + j * 0.15, fz + 0.05, 0xd8c8a8) : k.box(0.02, 0.02, L, fz - 0.05, y0 + j * 0.15, (z0 + z1) / 2, 0xd8c8a8);
@@ -244,9 +250,9 @@ export async function buildGarden(C, H) {
   await step();
   // ======================================================== THE SIDE GARDEN
   // the green rotary washing line (yellow lines), shrubs along the fence, the metal shed, the side gate, a bike on the wall
-  { const wx = 6.95, wz = -6.9; k.cyl(0.025, 0.03, 1.9, wx, 0.95, wz, 0x1e5a2a, 8, { block: true }); k.box(0.12, 0.08, 0.12, wx, 0.04, wz, 0x8a8a8a);
+  { const wx = 6.95, wz = -6.9; instead(k, 'washing-line', [wx, 0, wz, -0.4, { out: true }], () => { k.cyl(0.025, 0.03, 1.9, wx, 0.95, wz, 0x1e5a2a, 8, { block: true }); k.box(0.12, 0.08, 0.12, wx, 0.04, wz, 0x8a8a8a);
     for (let i = 0; i < 4; i++) { const a = i * PI / 2 + 0.4; stick(k, new THREE.Vector3(wx, 1.7, wz), new THREE.Vector3(wx + Math.cos(a) * 1.2, 1.95, wz + Math.sin(a) * 1.2), 0.012, 0.01, 0x1e5a2a, 4); stick(k, new THREE.Vector3(wx, 1.4, wz), new THREE.Vector3(wx + Math.cos(a) * 0.6, 1.75, wz + Math.sin(a) * 0.6), 0.01, 0.01, 0x1e5a2a, 4); }
-    for (const r of [0.4, 0.65, 0.9, 1.15]) for (let i = 0; i < 4; i++) { const a0 = i * PI / 2 + 0.4, a1 = a0 + PI / 2; stick(k, new THREE.Vector3(wx + Math.cos(a0) * r, 1.72 + r * 0.2, wz + Math.sin(a0) * r), new THREE.Vector3(wx + Math.cos(a1) * r, 1.72 + r * 0.2, wz + Math.sin(a1) * r), 0.003, 0.003, 0xe8d020, 3); } }
+    for (const r of [0.4, 0.65, 0.9, 1.15]) for (let i = 0; i < 4; i++) { const a0 = i * PI / 2 + 0.4, a1 = a0 + PI / 2; stick(k, new THREE.Vector3(wx + Math.cos(a0) * r, 1.72 + r * 0.2, wz + Math.sin(a0) * r), new THREE.Vector3(wx + Math.cos(a1) * r, 1.72 + r * 0.2, wz + Math.sin(a1) * r), 0.003, 0.003, 0xe8d020, 3); } }); }
   for (let z = -9.5; z < -4.8; z += 0.7) { bush(XPE - 0.5, 0.35, z, 0.32 + rnd() * 0.12, GRN, 16); await step(); }      // (in front of the fence, not through it)
   k.blockers.push({ x0: XPE - 0.7, x1: XPE, z0: -9.8, z1: -4.6, y1: 0.8 });
   await step();
@@ -269,8 +275,8 @@ export async function buildGarden(C, H) {
   await step();
   // a bike against the house wall
   { const bx = E + 0.2, P2 = (a, b) => stick(k, new THREE.Vector3(bx, a[0], a[1]), new THREE.Vector3(bx, b[0], b[1]), 0.015, 0.015, 0x2a2a2c, 6);
-    for (const z of [-6.0, -5.0]) { const g = new THREE.TorusGeometry(0.33, 0.025, 6, 18); g.rotateY(PI / 2); k.parts.push(part(g, 0x111111, [bx, 0.33, z])); }
-    P2([0.33, -6.0], [0.8, -5.6]); P2([0.8, -5.6], [0.33, -5.0]); P2([0.8, -5.6], [0.9, -5.1]); P2([0.33, -5.0], [0.85, -5.1]); P2([0.85, -5.1], [1.0, -5.05]); P2([0.8, -5.6], [0.92, -5.7]); k.box(0.1, 0.05, 0.25, bx, 0.95, -5.72, 0x1a1a1a);
+    instead(k, 'bike-black', [E + 0.38, 0, -5.5, PI / 2, { out: true }], () => { for (const z of [-6.0, -5.0]) { const g = new THREE.TorusGeometry(0.33, 0.025, 6, 18); g.rotateY(PI / 2); k.parts.push(part(g, 0x111111, [bx, 0.33, z])); }
+    P2([0.33, -6.0], [0.8, -5.6]); P2([0.8, -5.6], [0.33, -5.0]); P2([0.8, -5.6], [0.9, -5.1]); P2([0.33, -5.0], [0.85, -5.1]); P2([0.85, -5.1], [1.0, -5.05]); P2([0.8, -5.6], [0.92, -5.7]); k.box(0.1, 0.05, 0.25, bx, 0.95, -5.72, 0x1a1a1a); });
     k.blockers.push({ x0: E + 0.1, x1: E + 0.35, z0: -6.35, z1: -4.7, y1: 1.0 }); }
   await step();
   // the outside tap, an electric meter box, a garden hose reel
@@ -316,7 +322,11 @@ export async function buildGarden(C, H) {
     for (let z = -1.3; z < 5.8; z += 0.55) { bush((x0 + x1) / 2, 1.1 + rnd() * 0.15, z, 0.55, [0xa89a3a, 0x8a8a2a, 0x6a7a26, 0xb0a040, 0x5a6e24], 30, 1.4); await step(); await step(); }
     k.blockers.push({ x0, x1: XPE + 0.3, z0: -1.6, z1: 5.8, y1: 2, hard: true }); }
   // Nan's car: a silver little hatchback (taller and shorter than Sandy Bay's Micra), nose to the house, on the drive
-  { const n0 = C.scene.children.length, cx = 4.55, cz = 3.4; nissan(C.scene, k, cx, cz, PI, { color: 0xb8bcc2, plate: 'NAN 1' }); await step();
+  // (the remade ones, which you can drive: hers nose to the road so it can get away, Karen's and Jimmy's at the kerb outside)
+  if (!C.fling && has(['captur', 'captur-in', 'ecosport', 'ecosport-in', 'juke', 'juke-in'])) { const RZ = ZROAD + 1.06; k.sc = 1.1; park(k, 'captur', FAMCARS.captur, 4.55, 3.2, 0); park(k, 'ecosport', FAMCARS.ecosport, -4.2, RZ, PI / 2); park(k, 'juke', FAMCARS.juke, 9.4, RZ, PI / 2);
+    k.roads = [{ x0: XHW + 0.05, x1: XPE - 1.45, z0: 0.4, z1: ZROAD + 1 }, { x0: -86, x1: 86, z0: ZROAD - 0.02, z1: ZROAD2 + 0.02 }]; k.ends = [{ ax: 'x', dir: -1, at: -80, near: ZROAD + 1.4, far: ZROAD2 - 1.4 }, { ax: 'x', dir: 1, at: 80, near: ZROAD + 1.4, far: ZROAD2 - 1.4 }];
+    { const sx = XPE - 1.0; backing(k, 0.5, 0.12, [sx, 0.75, 4.6], [0, 0, 0], 0xf4f0e6, 0.02, 0.02); k.box(0.04, 0.7, 0.04, sx, 0.35, 4.57, 0x6a4a2a); k.label("NAN'S LITTLE GREY CAR. 30 MPH, ALWAYS. EVEN ON THE A130.", 0.5, 0.12, [sx, 0.75, 4.6], [0, 0, 0], { bg: '#fffaf0', fg: '#222', border: null, size: 44 }); await step(); } }
+  else { const n0 = C.scene.children.length, cx = 4.55, cz = 3.4; nissan(C.scene, k, cx, cz, PI, { color: 0xb8bcc2, plate: 'NAN 1' }); await step();
     const M = new THREE.Matrix4().makeTranslation(cx, 0, cz).multiply(new THREE.Matrix4().makeScale(1.03, 1.12, 0.92)).multiply(new THREE.Matrix4().makeTranslation(-cx, 0, -cz));
     for (const o of C.scene.children.slice(n0)) { if (o.userData.sign) { o.position.applyMatrix4(M); continue; } if (o.isMesh) { o.geometry.applyMatrix4(M); o.geometry.computeBoundingSphere(); o.userData.keep = true; } }
     backing(k, 0.5, 0.12, [cx + 1.15, 0.75, cz + 1.4], [0, 0, 0], 0xf4f0e6, 0.02, 0.02); k.box(0.04, 0.7, 0.04, cx + 1.15, 0.35, cz + 1.37, 0x6a4a2a); await step();      // (on a stake by the car)
