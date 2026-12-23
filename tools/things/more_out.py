@@ -397,7 +397,7 @@ def _ndoor(i, col, dark, style):
     def f():
         """a neighbour's front door: its frame, panels and glass, letterbox, handle and knocker, a canopy on two brackets, a step. (nought: the wall's face at its foot)"""
         d = paint('door', col, 0.55, dark, 0.12); d['texel'] = 1.9; w = mat('fr', '#eeece5', 0.45); br = steel('brass', '#b8923e', 0.6); gl = mat('gl', make=lambda n: dict(col=n.mix('#e2c88e', '#a98c58', n.map(n.xyz()[2], 0.9, 1.9, 0.8, 0.0)), gloss=0.9)); Z0 = 0.12
-        box('leaf', (0.90, 0.030, 1.90), d, (0, -0.018, Z0 + 0.95), lo=0); [box(f'j{s}', (0.072, 0.050, 1.892), w, (s * 0.486, -0.025, Z0 + 0.946), r=0.004, lo=0) for s in (-1, 1)]; box('hd', (1.045, 0.052, 0.075), w, (0, -0.026, 2.05), r=0.004, lo=0); box('sl', (1.045, 0.075, 0.035), mat('sill', '#8a8d8f', 0.4), (0, -0.038, Z0 + 0.018), r=0.004, lo=0)
+        box('leaf', (0.90, 0.030, 1.90), d, (0, -0.018, Z0 + 0.95), r=0.002, lo=0); [box(f'j{s}', (0.072, 0.050, 1.892), w, (s * 0.486, -0.025, Z0 + 0.946), r=0.004, lo=0) for s in (-1, 1)]; box('hd', (1.045, 0.052, 0.075), w, (0, -0.026, 2.05), r=0.004, lo=0); box('sl', (1.045, 0.075, 0.035), mat('sill', '#8a8d8f', 0.4), (0, -0.038, Z0 + 0.018), r=0.004, lo=0)
         def panel(nm, x, z, pw, ph, m=None): onto(box(nm + 'o', (pw, 0.012, ph), d, (x, -0.033, z), r=0.005)); onto(box(nm + 'v', (pw - 0.030, 0.010, ph - 0.030), mat('gr', dark, 0.2), (x, -0.0358, z), r=0.002)); onto(box(nm + 'i', (pw - 0.062, 0.013, ph - 0.062), m or d, (x, -0.0365, z), r=0.004))
         if style == 0: [panel(f'p{x}{z}', x * 0.20, z, 0.32, h) for x in (-1, 1) for z, h in ((0.55, 0.62), (1.29, 0.52))]; [onto(slab(f'fan{j}', [(math.cos(a) * r, math.sin(a) * r) for a, r in ((t0, 0.09), (t0, 0.30), (t0 + 0.32, 0.31), (t0 + 0.64, 0.30), (t0 + 0.64, 0.09))], 0.012, gl, (0, -0.036, 1.62))) for j, t0 in enumerate([0.07 + q * 0.77 for q in range(4)])]
         elif style == 1: [panel(f'g{x}', x * 0.20, 1.33, 0.28, 0.98, gl) for x in (-1, 1)]; [panel(f'p{x}', x * 0.20, 0.48, 0.32, 0.46) for x in (-1, 1)]
@@ -443,7 +443,7 @@ def porch():
     for s in (-1, 1):
         x = s * 0.88; y = -1.21; loft(f'po{s}', [(0.30, 0.055, 0.055, 0.002), (0.36, 0.055, 0.055, 0.014), (1.95, 0.055, 0.055, 0.014), (2.01, 0.055, 0.055, 0.002), (2.24, 0.055, 0.055, 0.002)], w, 2, 0, los=None); o = bpy.data.objects[f'po{s}']; place(o, (x, y, 0)); box(f'pl{s}', (0.165, 0.165, 0.13), w, (x, y, 0.215), r=0.006, lo=0); box(f'pm{s}', (0.140, 0.140, 0.03), w, (x, y, 0.292), r=0.010, lo=0); box(f'cp{s}', (0.150, 0.150, 0.035), w, (x, y, 2.205), r=0.010, lo=0)
         box(f'sb{s}', (0.088, 1.25, 0.14), w, (x, -0.625, PY), r=0.004, lo=0)
-    box('fb', (1.87, 0.088, 0.14), w, (0, -1.21, PY), r=0.004, lo=0); box('ce', (1.76, 1.20, 0.018), w, (0, -0.61, PY - 0.079), lo=0); [onto(box(f'cb{i}', (0.105, 1.20, 0.004), w, (-0.825 + i * 0.110, -0.61, PY - 0.0885), r=0.0015)) for i in range(16)]
+    box('fb', (1.87, 0.088, 0.14), w, (0, -1.21, PY), r=0.004, lo=0); box('ce', (1.76, 1.20, 0.018), w, (0, -0.61, PY - 0.079), r=0.002, lo=0); [onto(box(f'cb{i}', (0.105, 1.20, 0.004), w, (-0.825 + i * 0.110, -0.61, PY - 0.0885), r=0.0015)) for i in range(16)]
     # the bargeboards, scalloped along their lower edge
     L = HW / math.cos(math.radians(ang)) + 0.03; n = 9
     for s in (-1, 1):
