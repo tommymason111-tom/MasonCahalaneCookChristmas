@@ -83,6 +83,11 @@ makes one, `pack.py` packs them all into `assets/things/` (one set for both hous
 `js/things.js` loads them. `js/xmas/remade.js` says which thing in the game wears which model, and `js/levels/stand.js` puts the
 furniture in place. If a model can't be loaded the game draws the simple one it had before.
 
+The floors, walls, brick, paving and grass are seamless pictures made the same way (`tools/surfaces/`, packed into
+`assets/surfaces/`, loaded by `js/surfaces.js`), laid plank for plank and tile for tile. The park's homes and buildings, and the
+map cut into squares that load as you come near, are in `assets/park/` (`js/levels/park.js`, `park_homes.js`, `park_builds.js`,
+`parkmap.js`; made by `tools/parkmap/` and `tools/things/`).
+
 ## The cars
 
 Nan's Captur, Karen's EcoSport and Jimmy's Juke are parked outside both houses and can be driven in Free Roam (`js/xmas/drive.js`):
@@ -97,6 +102,8 @@ js/xmas/              this game: menu, main loop, family, Feed Nan + Fling, HUD,
 js/levels/            the houses (sandybay.js, tewkes.js) and the level kit
 js/*.js               Ronnie Simulator's engine (only the parts this game uses): ragdolls, gait, characters, player, hands, food, physics, audio, quality
 assets/things/        the things in the houses, packed;  tools/things/: how they're made
+assets/surfaces/      floors, walls and ground, packed;  tools/surfaces/: how they're made
+assets/park/          Sandy Bay's homes, buildings and map squares;  tools/parkmap/: how the map's cut
 assets/family/        the family's 3D models;  assets/hands/: hand models (WebXR Input Profiles, MIT)
 assets/family/astc/   the same models with ready-made pictures for phones and headsets (tools/maketex.mjs makes them)
 tools/                model maker, model and level viewers
