@@ -429,7 +429,7 @@ for ln, hh, dd, gate in rows:
                     t = rg.uniform(3, 12)
                     while t < Lh - 2: HT.append(a + (b - a) * t / Lh); t += rg.uniform(7, 19)
 rb = random.Random(41); GA = np.array([GATE['x'], GATE['z']]); slab_ = lambda d, g=GATE, r=bound.WING + 1.4: Polygon([np.array([g['x'], g['z']]) + g['u'] * a * (g['w'] / 2 + r) + g['n'] * b * d for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]); gateland = slab_(9).union(slab_(7, GATE2, 4.6)); BUSH = []; nb = 0
-open_ = unary_union([L['road'].buffer(0.75), L['drive'].buffer(0.6), L['path'].buffer(0.5), L['cars'].buffer(0.6), L['track'].buffer(0.35), ramp.buffer(0.35), streams.buffer(0.9), slab_(0.6), slab_(1.2, GATE2, 4.6)] + [f.buffer(0.7) for f in feet])
+open_ = unary_union([L['road'].buffer(0.75), L['drive'].buffer(0.6), L['path'].buffer(0.5), L['cars'].buffer(0.6), L['track'].buffer(1.1), ramp.buffer(1.1), streams.buffer(0.9), slab_(0.6), slab_(1.2, GATE2, 4.6)] + [f.buffer(0.7) for f in feet])
 low_ = lambda p: 0.66 + 0.34 * min(1, max(0, (wall.distance(Point(p)) - 100) / 40))      # (low enough along the sea's side of the park to see over, to the hill and the wall)
 for e in EDGES:
     for g in [q for q in getattr(e.difference(open_), 'geoms', [e.difference(open_)]) if q.geom_type == 'LineString' and q.length > 1.2]:
