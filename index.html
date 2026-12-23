@@ -763,7 +763,21 @@
     /* a small phone: the two round buttons clear of the joystick */
     @media (max-width: 400px) { #stick { left: 12px; } #btn-sprint { left: 26px; } #btn-eat { right: 14px; } #btn-throw, #btn-grab, body.ui-grabmode:not(.ui-fling) #btn-grab { right: 116px; } body.ui-fling #btn-grab { right: 12px; } body.ui-fling #btn-jump { right: 122px; } body.ui-fling #btn-sprint { right: 18px; left: auto; } }
     /* a short phone on its side: SPRINT beside the joystick, not up among the words */
-    @media (orientation: landscape) and (max-height: 380px) { body:not(.ui-fling) #btn-sprint { left: calc(max(24px, env(safe-area-inset-left)) + 142px); bottom: max(28px, env(safe-area-inset-bottom)); } }
+    @media (orientation: landscape) and (max-height: 540px) { body:not(.ui-fling) #btn-sprint { left: calc(max(24px, env(safe-area-inset-left)) + 142px); bottom: max(28px, env(safe-area-inset-bottom)); } }
+    /* driving: GET OUT beside the horn on its side (it was behind the turbo lever), and the words clear of the lever when it's upright */
+    @media (orientation: landscape) and (max-height: 540px) { body.ui-drive #btn-sit { right: calc(max(24px, env(safe-area-inset-right)) + 112px); bottom: max(40px, env(safe-area-inset-bottom)); height: 50px; } }
+    @media (max-width: 480px) { body.ui-drive #hud-toast { max-width: calc(100% - 210px); } }
+    /* Nan's Hangry on its side: a message goes in the gap between the panels and the pause button, not over the job's button; and there's no room for SIT while somebody's asking */
+    @media (orientation: landscape) and (max-height: 540px) { body.nh-on #hud-toast { left: calc(50% - 74px); right: calc(max(12px, env(safe-area-inset-right)) + 60px); transform: none; width: auto; max-width: none; } }
+    @media (orientation: landscape) and (max-height: 380px) { body.nh-job #btn-sit { display: none !important; } }
+    /* settings on its side: all of it on the screen (the notes say when it came out, so that row goes on the shortest phones), and it scrolls if there's ever too much */
+    @media (orientation: landscape) and (max-height: 540px) { #settings .setbox { padding: 10px 18px 12px; overflow-y: auto; } #settings .setbox > * { flex-shrink: 0; } #set-updates { flex-shrink: 1 !important; min-height: 48px; } #settings h3 { margin-bottom: 6px; } #settings h4 { margin: 8px 0 4px; } .setrow { padding: 6px 12px; } }
+    @media (orientation: landscape) and (max-height: 380px) { .setrow:has(#set-date), #settings h4 { display: none; } #set-updates { margin-top: 4px; } }
+    /* a small phone: shorter words on the cards, so all the games and both houses are there above the buttons */
+    @media (max-width: 400px) and (max-height: 800px) { #where-list .bc i, #what-list .bc i { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } #where-list .bc .art { height: 92px; } }
+    /* paused, and the end, on a phone on its side: two columns, so MENU and PLAY AGAIN are there without scrolling */
+    @media (orientation: landscape) and (max-height: 540px) { .pm, .rs { width: min(640px, 100%); padding: 14px 18px 12px; } .pm-ico, .rs .pm-ico { display: none; } .pm { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; align-items: center; } .pm h2 { margin: 0; text-align: left; } .pm .pm-sub { justify-self: end; margin: 0; } .pm button, .pm .two { margin: 0; }
+      .pm button.primary { min-height: 50px; } .rs h1 { font-size: 24px; } #rs-lines { margin: 6px 0; } .rl { padding: 5px 10px !important; margin: 4px 0 !important; } .rs-b { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; } .rs-b button { margin: 4px 0; } .rs-b button.primary { min-height: 50px; } }
     /* looking at a picture: nothing over what's written on it */
     #touch:has(#btn-zoom.on[data-onl*="LOWER"]) #btn-sprint { display: none; } #btn-zoom.on[data-onl*="LOWER"] { bottom: max(52px, calc(env(safe-area-inset-bottom) + 18px)); }
     /* a computer: no joystick (it's the keys), and every button says its own */

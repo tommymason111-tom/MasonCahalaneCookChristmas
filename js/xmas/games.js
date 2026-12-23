@@ -226,7 +226,7 @@ export class Fling {
     if (!this.cur) { this.finishing = 1.6; return; }
     const at = this.at(-this.lane.runup + 1.1, 0.5); this.pick = { x: at.x, z: at.z };
     this.popTo(this.cur, at.x, at.z, Math.atan2(this.lane.origin.x - at.x, this.lane.origin.z - at.z));      // (straight there, facing you: nobody walks in Fling)
-    this.g.hud.toast(`${this.cur.fam ? this.cur.fam.emoji || '' : ''} ${called(this.cur)} is up! GRAB them.`.trim(), 2.5);
+    this.g.hud.toast(`${this.cur.fam ? this.cur.fam.emoji || '' : ''} ${called(this.cur)} is up next!`.trim(), 2.5);
     this.cur.say(['Be gentle with me!', 'Oh no. Not me.', 'Go on then, I trust you.', 'Mind the shed!'][Math.floor(Math.random() * 4)], 3);
   }
   // GRAB (phone / computer): whoever's in front of you (one of the queue); THROW once you've got them
@@ -300,7 +300,7 @@ export class Fling {
     const gap = -this.along(p.head);
     const holding = !!(this.carry || this.vrHeld); g.hud.meter(holding ? Math.min(1, this.speed / 5) : null, gap > -0.12 && gap < 1.2);      // (the speed bar: a real bar under the objective)
     if (holding) g.hud.objective(`🚀 ${called((this.carry || { c: this.vrHeld }).c)} · ${gap > 0.12 ? `line in ${gap.toFixed(1)} m` : gap > -0.12 ? 'THROW NOW!' : 'OVER THE LINE!'}`);
-    else if (c && !this.flying) g.hud.objective(`${called(c)}'s up: ${xr ? 'squeeze the side button to grab them' : 'GRAB them!'} (${this.thrown.size + 1} of ${this.queue.length})`);
+    else if (c && !this.flying) g.hud.objective(`${xr ? `${called(c)}'s up: squeeze the side button to grab them` : `GRAB ${called(c)}!`} (${this.thrown.size + 1} of ${this.queue.length})`);
     if (!xr) g.touch && g.touch.setGrab(this.carry ? 'THROW' : 'GRAB', !!this.carry && (this.speed > 3.6 || (gap < 1.2 && gap > -0.12)));
     // in the air: when they've come to rest, measure from the line and plant their sign
     if (this.flying) {

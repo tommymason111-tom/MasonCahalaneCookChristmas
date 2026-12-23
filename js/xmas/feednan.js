@@ -488,15 +488,15 @@ body.nh-on #hud-toast { top: calc(max(6px, env(safe-area-inset-top)) + 46px); } 
   background: linear-gradient(180deg, rgba(255,255,255,0.62), rgba(255,255,255,0.12)) 0 2px / 100% 5px no-repeat, linear-gradient(90deg, rgba(38,18,4,0.8) 1.5px, transparent 1.5px) 0 100% / 10% 8px repeat-x, linear-gradient(90deg, rgba(38,18,4,0.6) 1px, transparent 1px) 0 100% / 2% 4px repeat-x; }
 #nh-bar .cp { position: absolute; z-index: 1; top: -6px; bottom: -6px; width: 11px; left: -7px; border-radius: 4px; background: radial-gradient(circle at 50% 50%, #5a3a0c 0 1px, #f7dd92 1.4px 2.6px, #7a5215 3.2px, transparent 3.6px), repeating-linear-gradient(180deg, rgba(60,34,4,0.4) 0 1px, transparent 1px 3px), linear-gradient(90deg, #8a5d18, #f4d27a 38%, #c38f33 62%, #6d4710); box-shadow: 0 0 0 1px rgba(50,28,4,0.65), 0 3px 6px rgba(0,0,0,0.45); }
 #nh-bar .cp.r { left: auto; right: -7px; }
-#nh-bar .nm { position: absolute; z-index: 1; left: 36%; width: 49%; top: 0; text-align: center; font: 900 clamp(10px, 2.7vw, 12.5px)/21px var(--fb); letter-spacing: 0.04em; color: #fff; text-shadow: 0 1px 1px #2a1204, 0 0 3px #2a1204, 0 0 5px rgba(42,18,4,0.8); opacity: 0.92; white-space: nowrap; }
+#nh-bar .nm { position: absolute; z-index: 2; left: 36%; width: 49%; top: 0; text-align: center; font: 900 clamp(10px, 2.7vw, 12.5px)/21px var(--fb); letter-spacing: 0.04em; color: #fff; text-shadow: 0 1px 1px #2a1204, 0 0 3px #2a1204, 0 0 5px rgba(42,18,4,0.8); opacity: 0.92; white-space: nowrap; }
 #nh-bar .fi { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; border-radius: 11px; background: radial-gradient(circle at 30% 70%, rgba(255,255,255,0.5) 0 1px, transparent 1.7px) 0 0 / 23px 17px, radial-gradient(circle at 70% 40%, rgba(255,255,255,0.4) 0 0.7px, transparent 1.3px) 0 0 / 37px 13px, linear-gradient(180deg, rgba(255,255,255,0.42), rgba(255,255,255,0) 45%, rgba(0,0,0,0.34)), var(--c, #3c3); box-shadow: 0 0 9px var(--c, #3c3), inset -5px 0 6px -3px rgba(255,255,255,0.55), inset 0 0 0 1px rgba(0,0,0,0.22); transition: width 0.3s cubic-bezier(.3,1.3,.5,1), background-color 0.3s; min-width: 22px; }
 #nh-bar .tk { position: absolute; z-index: 1; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: linear-gradient(180deg, #fff0b8, #b98a34 40%, #6d4710); box-shadow: 0 0 0 0.5px rgba(40,20,4,0.7); }
 #nh-bar .ti { position: absolute; z-index: 1; right: 9px; top: 0; font: 900 12px/21px var(--fb); letter-spacing: 0.04em; text-shadow: 0 1px 2px #000, 0 0 4px #2a0a04, 0 0 6px #2a0a04; }
-#nh-bar .fc { position: absolute; z-index: 2; top: 50%; left: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; transition: left 0.3s cubic-bezier(.3,1.3,.5,1); }
+#nh-bar .fc { position: absolute; z-index: 3; top: 50%; left: 50%; width: 36px; height: 36px; margin: -18px 0 0 -18px; transition: left 0.3s cubic-bezier(.3,1.3,.5,1); }
 #nh-bar .fc .im img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transform: scale(1.35); transform-origin: 50% 30%; }
 #nh-bar .fc .im { width: 36px; height: 36px; border-radius: 50%; border: 2.5px solid #f6dc92; background: #ffd27a center/cover; box-shadow: inset 0 0 0 1px rgba(70,40,6,0.7), 0 0 0 1px #7a5215, 0 0 0 3.5px var(--c, #3c3), 0 0 0 4.5px #7a5215, 0 3px 8px rgba(0,0,0,0.6); display: flex; align-items: center; justify-content: center; font-size: 20px; overflow: hidden; box-sizing: border-box; }
 #nh-bar .fc .st { position: absolute; left: 50%; top: 34px; transform: translateX(-50%); white-space: nowrap; padding: 1px 7px; border-radius: 5px; font: 900 11px var(--fb); letter-spacing: 0.06em; background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(255,255,255,0) 55%), var(--c, #3c3); color: #111; box-shadow: 0 0 0 1.5px #e2b752, 0 0 0 2.5px #6d4710, 0 2px 6px 2px rgba(0,0,0,0.4); }
-#nh-bar.s3 .fc .st { transform: translateX(-80%); } #nh-bar.s3 .ti { right: 66px; }
+#nh-bar.s3 .fc .st { transform: translateX(-80%); } #nh-bar.s3 .ti { right: 66px; } @media (max-width: 480px) { #nh-bar.s3 .nm { display: none; } }
 #nh-bar.s2 .fc { animation: nhwob 0.5s ease-in-out infinite; } #nh-bar.s3 .fc { animation: nhwob 0.25s ease-in-out infinite; } #nh-bar.s3 .tr { box-shadow: 0 0 18px rgba(255,60,40,0.75), 0 4px 14px rgba(0,0,0,0.4), inset 0 3px 5px rgba(0,0,0,0.5); }
 #nh-bar.melt .tr { animation: nhflash 0.5s steps(2) infinite; }
 @keyframes nhwob { 0%,100% { transform: rotate(-9deg); } 50% { transform: rotate(9deg) scale(1.08); } }
@@ -531,6 +531,7 @@ body.nh-do #nh-act { bottom: max(36px, calc(env(safe-area-inset-bottom) + 14px))
 body.nh-job #btn-zoom, body.nh-do #btn-zoom, body.nh-do #btn-grab, body.nh-do #btn-eat, body.nh-do #btn-throw, body.nh-do #btn-sit, body.nh-do:not(.nh-roam) #btn-sprint { display: none !important; }
 /* (a phone on its side: the words keep to the left, so whoever's talking to you is clear of them) */
 @media (orientation: landscape) and (max-height: 540px) { #nh-gps, #nh-want, #nh-gps.mini + #nh-want + #nh-dzb, #nh-dzb { width: min(440px, calc(50% - 92px - env(safe-area-inset-left))); } }
+@media (orientation: landscape) and (max-height: 380px) { #nh-gps:not(.mini):has(~ #nh-dzb:not([hidden])) .l3 { display: none; } }
 @keyframes nhpulse { 50% { transform: scale(1.05); } }
 @keyframes nhup { from { transform: translateY(0) scale(0.6); opacity: 1; } to { transform: translateY(-120px) scale(1.2); opacity: 0; } }
 `;
@@ -1003,7 +1004,7 @@ export class Hangry {
     if (!goal) G.ang = null;
     this.ui.meter(h.v, st, this.clock, h.v >= 1);
     this.ui.gps(G.ang, l1, l2, l3, dw && !wantedHeld && !(goal && G.dist > 3) ? 'dz mini' : kind, l3c);
-    if (dw && !wantedHeld && !g.renderer.xr.isPresenting) { const f = dz.who(); this.ui.banner(`${f === 'teddy' ? '<span style="font-size:26px">🐩</span>' : `<img src="${faceURL(f)}" alt="">`}<span><b>${esc(dw.line)}</b>${dw.how ? `<small>${esc(dw.how)}</small>` : ''}</span>`); this.ui.action(dw.btn, () => dz.act()); const T = dz.T; this.ui.job((dw.btn ? 'nh-job' : '') + (dz.phase === 'do' && !T.loose && (!T.self || dz.holder()) ? ' nh-do' : '') + (T.roam ? ' nh-roam' : '')); } else { this.ui.banner(null); this.ui.action(null); this.ui.job(''); }
+    if (dw && !wantedHeld && !g.renderer.xr.isPresenting) { const f = dz.who(); this.ui.banner(`${f === 'teddy' ? '<span style="font-size:26px">🐩</span>' : `<img src="${faceURL(f)}" alt="">`}<span><b>${esc(dw.line)}</b>${dw.how ? `<small>${esc(dw.how)}</small>` : ''}</span>`); this.ui.action(dw.btn, () => dz.act()); const T = dz.T; this.ui.job((dw.btn ? 'nh-job' : '') + (dz.phase === 'do' && !T.loose && (!T.self || dz.holder() || (dw.btn && dz.id === 'michael')) ? ' nh-do' : '') + (T.roam ? ' nh-roam' : '')); } else { this.ui.banner(null); this.ui.action(null); this.ui.job(''); }
     // (in the headset the page isn't there: a card over Nan's head, fairy lights on the floor and a sign (vrhouse.js))
     const vr = g.renderer.xr.isPresenting && g.vr; if (vr) this.vrCards(vr, dt, { st, j, kind, goal, G, dz, dw, dzt, wantedHeld, edible, tgtDoor, near });
     const tgtItem = !dz && !wantedHeld ? this.nearestWanted() : null;
