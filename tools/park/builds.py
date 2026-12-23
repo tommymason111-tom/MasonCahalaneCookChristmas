@@ -116,14 +116,13 @@ def parasol(b, x, z, tint):
 def pool(far):
     from shapely.geometry import Polygon, LineString
     from shapely.ops import unary_union, linemerge
-    HX, HZ = 7.85, 12.32; b = Build('pool', far, [], (-221.69, 80.93), RY); S = b.S; WL, DP = -.12, 1.3; W_ = lin('eef0ee'); hole = [(-HX, HZ), (HX, HZ), (HX, -HZ), (-HX, -HZ)]
-    # white coping, and the tiled surround (its slabs run round the pool)
-    k, o, R = .42, .06, 2.4
+    HX, HZ = 7.85, 12.32; b = Build('pool', far, [], (-221.69, 80.93), RY); S = b.S; WL, DP = -.12, 1.3; W_ = lin('eef0ee'); ST = (1.28, 1.24, 1.16); hole = [(-HX, HZ), (HX, HZ), (HX, -HZ), (-HX, -HZ)]
+    # a wide edge of pale stone, and the grass right up to it
+    k, o = .72, .05
     for i in range(4):
         p, q = hole[i], hole[(i + 1) % 4]; F = Face(S, v3(p[0], 0, p[1]), v3(q[0] - p[0], 0, q[1] - p[1])); L = math.hypot(q[0] - p[0], q[1] - p[1]); P = F.p; m = M['kerb']
-        S.poly([P(-k, o, k), P(L + k, o, k), P(L, o, 0), P(0, o, 0)], 'render', [(-k / 1.6, 0), ((L + k) / 1.6, 0), (L / 1.6, k / 1.6), (0, k / 1.6)], W_, n=UP); S.poly([P(-k, 0, k), P(L + k, 0, k), P(L + k, o, k), P(-k, o, k)], 'render', [(0, 0), (L / m, 0), (L / m, .03), (0, .03)], dim(W_, .9)); nj = round(L / .8); [S.poly([P(L * j / nj - .006, o + .002, k), P(L * j / nj + .006, o + .002, k), P(L * j / nj + .006, o + .002, 0), P(L * j / nj - .006, o + .002, 0)], 'plain', [(0, 0)] * 4, lin('8c8a84'), n=UP) for j in range(0 if not far else 9999, nj + 1)]; I = Face(S, P(L, 0, 0), -F.U)
+        S.poly([P(-k, o, k), P(L + k, o, k), P(L, o, 0), P(0, o, 0)], 'kerb', [(-k / m, 0), ((L + k) / m, 0), (L / m, k / m), (0, k / m)], ST, n=UP); S.poly([P(-k, 0, k), P(L + k, 0, k), P(L + k, o, k), P(-k, o, k)], 'kerb', [(0, 0), (L / m, 0), (L / m, .03), (0, .03)], dim(ST, .85)); nj = round(L / .8); [S.poly([P(L * j / nj - .006, o + .002, k), P(L * j / nj + .006, o + .002, k), P(L * j / nj + .006, o + .002, 0), P(L * j / nj - .006, o + .002, 0)], 'plain', [(0, 0)] * 4, lin('8c8a84'), n=UP) for j in range(0 if not far else 9999, nj + 1)]; I = Face(S, P(L, 0, 0), -F.U)
         if not far: I.box(0, L, -.07, o, -.06, .035, 'render', W_, faces='ftb')
-        S.poly([P(-R, .013, R), P(L + R, .013, R), P(L + k, .013, k), P(-k, .013, k)], 'slabs', [(-R / 2.4, 0), ((L + R) / 2.4, 0), ((L + k) / 2.4, (R - k) / 2.4), (-k / 2.4, (R - k) / 2.4)], (1, .98, .94), n=UP)
         if far: continue
         # the inside: tiled walls and floor in panels of eight tiles, darker and bluer with depth; a dark band at the water's edge
         n = max(1, round(L / 1.6)); a0, b0, a1, b1 = SHEET['tile']; sh = lambda y: (.95 + .25 * y, .98 + .1 * y, 1.0)
@@ -145,7 +144,7 @@ def pool(far):
     ladder(HX, 7.5, (-1, 0, 0)); ladder(-HX, 7.5, (1, 0, 0)); ladder(HX, -5.5, (-1, 0, 0))
     q = [v3(-HX + 3.3, 0, -HZ - .5), v3(-HX + 3.3, .9, -HZ - .45), v3(-HX + 3.3, .9, -HZ + .1), v3(-HX + 3.3, -.35, -HZ + 1.55), v3(-HX + 3.3, -1.2, -HZ + 1.6)]; [bar(S, c, d, .022, 'plain', lin('dfe4e6'), METAL, 6 if not far else 3) for c, d in zip(q, q[1:])]
     # the water: near, its own see-through drawing (js: pool water); far, a flat shape in the park's water
-    if far: S.poly([v3(x, WL, z) for x, z in hole], 'plain', [(0, 0)] * 4, lin('a2dcf0'), OWN, n=UP, noao=True)      # (plain and pale, as the near one looks from a way off; the park's own water is a grey sea)
+    if far: S.poly([v3(x, WL, z) for x, z in hole], 'plain', [(0, 0)] * 4, lin('62aee0'), OWN, n=UP, noao=True)      # (plain, as the near one looks from a way off; the park's own water is a grey sea)
     b.water = dict(y=WL, x=HX, z=HZ)
     # loungers in rows with closed parasols between, facing the water
     for s, zs in ((1, np.arange(-9.6, 10, 2.1)), (-1, np.arange(-3.3, 10, 2.1))): [lounger(b, s * (HX + 3.75), z, -s * math.pi / 2) for z in zs]; [parasol(b, s * (HX + 3.9), z + 1.05, lin('27505a') if i % 2 else lin('3a3d41')) for i, z in enumerate(zs[:-1]) if i % 2 == 0]

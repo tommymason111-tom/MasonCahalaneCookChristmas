@@ -12,7 +12,7 @@ FL, EAVE, TAN, OV, DEEP = .65, 3.07, math.tan(math.radians(22)), .35, 7.93; HZ =
 SIZES = dict(blue=17.1, yellow=18.5, red=19.7, green=23.6, pink=27.6)
 OWN, WALL, ROOF, TRIM, DOOR, GLASS, METAL, GLOW = range(8)
 def lin(h): f = lambda s: s / 12.92 if s <= .04045 else ((s + .055) / 1.055) ** 2.4; h = h.lstrip('#'); return tuple(f(int(h[i:i + 2], 16) / 255) for i in (0, 2, 4))
-WHITE = (1, 1, 1); BLACK = lin('26282b'); STEEL = lin('c4c8cb'); GREY = lin('8a8c8e')
+WHITE = (1, 1, 1); BLACK = lin('26282b'); STEEL = lin('c4c8cb'); GREY = lin('8a8c8e'); BOARD = lin('37322f')      # (BOARD: the near-black boards round a deck)
 v3 = lambda *a: np.array(a, 'f8'); nrm = lambda a: a / (np.linalg.norm(a) + 1e-12); UP = v3(0, 1, 0)
 
 BAD = []; import inspect
@@ -303,41 +303,43 @@ def solar(S, x0, nx, ny, up0=.9, side=1):
 
 GL = []      # (the see-through glass, kept to one side)
 def fence(S, pts, kind, y=FL, tint=BLACK, h=1.0, part=OWN):
-    """a deck's balustrade along pts [(x, z)...]. kind: glass, picket, rails, balusters"""
+    """a deck's balustrade along pts [(x, z)...]. kind: glass (square posts up from the ground, a sheet of glass between each two), balusters (thin ones, by some steps), slats (square posts, a rail top and bottom, uprights between)"""
     for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
-        a, b = v3(x0, y, z0), v3(x1, y, z1); L = np.linalg.norm(b - a); w = (b - a) / L; F = Face(S, a, w); n = max(1, round(L / (1.35 if kind != 'picket' else 1.8))); r = .024 if kind != 'picket' else .045; lay = 'plain' if kind != 'picket' else 'upvc'
-        if S.lod == 2: F.quad(0, L, h - .05, h + .01, 0, lay, tint, part); Face(S, b, -w).quad(0, L, h - .05, h + .01, 0, lay, tint, part); (F.quad(0, L, .1, h - .1, 0, lay, tuple(t * .6 for t in tint), part) if kind == 'picket' else None); continue
+        a, b = v3(x0, y, z0), v3(x1, y, z1); L = np.linalg.norm(b - a); w = (b - a) / L; F = Face(S, a, w); post = kind != 'balusters'; n = max(1, round(L / (1.55 if post else 1.35))); r = .046 if post else .024; lay = 'plain'; hp = h + (.09 if post else 0); dn = y - .01 if post else 0
         for i in range(n + 1):
-            p = a + w * L * i / n; k = r
-            if S.lod == 0: bar(S, p, p + UP * (h + (.1 if kind == 'picket' else 0)), r, lay, tint, part, 4, True, spin=0)
-            else: G_ = Face(S, p, w); G_.quad(-r, r, 0, h, r, lay, tint, part); Face(S, p, -w).quad(-r, r, 0, h, r, lay, tint, part)
-        F.box(0, L, h - .035, h + .012, -.032, .032, lay, tint, part, faces='fktb' if S.lod == 0 else 'fkt')
+            p = a + w * L * i / n; q = p - UP * dn; H_ = hp + dn
+            if S.lod == 0:
+                bar(S, q, q + UP * H_, r, lay, tint, part, 4, not post)
+                if post: G = Face(S, p, w); G.box(-r - .008, r + .008, hp, hp + .022, -r - .008, r + .008, lay, tint, part, faces='fklrtb')
+            else: (Face(S, q, w).quad(-r, r, 0, H_, r if S.lod == 1 else 0, lay, tint, part), Face(S, q, -w).quad(-r, r, 0, H_, r if S.lod == 1 else 0, lay, tint, part))
         if kind == 'glass':
-            for i in range(n): u0, u1 = L * i / n + r + .02, L * (i + 1) / n - r - .02; GL.append([F.p(u0, .07, 0), F.p(u1, .07, 0), F.p(u1, h - .06, 0), F.p(u0, h - .06, 0)]); (([F.box(u - .025, u + .025, yy, yy + .04, -.012, .012, 'plain', STEEL, METAL, faces='fk') for u in (u0, u1) for yy in (.2, .75)]) if S.lod == 0 else None)
-        elif kind == 'picket':
-            F.box(0, L, .1, .155, -.02, .02, lay, tint, part, faces='fktb' if S.lod == 0 else 'fk'); m = max(2, round(L / .125)) if S.lod == 0 else max(2, round(L / .125))
-            for i in range(m):
-                u = L * (i + .5) / m
-                if S.lod == 0: F.box(u - .03, u + .03, .155, h - .035, -.01, .01, lay, tint, part, faces='fklr')
-                else: F.quad(u - .032, u + .032, .155, h - .035, .01, lay, tint, part)
-        elif kind == 'rails':
-            for k in range(5): yy = .14 + k * .155; (bar(S, F.p(0, yy, 0), F.p(L, yy, 0), .009, 'plain', STEEL, METAL, 4) if S.lod == 0 else F.box(0, L, yy - .009, yy + .009, 0, .004, 'plain', STEEL, METAL, faces='f'))
-        elif kind == 'balusters':
-            F.box(0, L, .1, .14, -.015, .015, lay, tint, part, faces='fktb'); m = max(2, round(L / .12))
-            for i in range(m): u = L * (i + .5) / m; (bar(S, F.p(u, .14, 0), F.p(u, h - .035, 0), .009, lay, tint, part, 4) if S.lod == 0 else F.quad(u - .009, u + .009, .14, h - .035, 0, lay, tint, part))
+            for i in range(n):
+                u0, u1 = L * i / n + r + .004, L * (i + 1) / n - r - .004; GL.append([F.p(u0, .05, 0), F.p(u1, .05, 0), F.p(u1, h, 0), F.p(u0, h, 0)])
+                if S.lod < 2: F.box(u0, u1, h - .008, h + .004, -.006, .006, 'plain', (.52, .66, .62), OWN, faces='fkt' if S.lod == 0 else 'fk')      # (the glass's own bright edge)
+                else: F.quad(u0, u1, h - .03, h, 0, 'plain', (.4, .5, .48), OWN); Face(S, b, -w).quad(L - u1, L - u0, h - .03, h, 0, 'plain', (.4, .5, .48), OWN)
+            continue
+        if S.lod == 2: F.quad(0, L, h - .05, h + .01, 0, lay, tint, part); Face(S, b, -w).quad(0, L, h - .05, h + .01, 0, lay, tint, part); continue
+        F.box(0, L, h - .035, h + .012, -.032, .032, lay, tint, part, faces='fktb' if S.lod == 0 else 'fkt'); F.box(0, L, .1, .14, -.015, .015, lay, tint, part, faces='fktb'); m = max(2, round(L / .12)); wd = .016 if post else .009
+        for i in range(m): u = L * (i + .5) / m; (bar(S, F.p(u, .14, 0), F.p(u, h - .035, 0), wd, lay, tint, part, 4) if S.lod == 0 else F.quad(u - wd, u + wd, .14, h - .035, 0, lay, tint, part))
 def deckbox(S, x0, x1, z0, z1, tint=GREY, sides='flr', y=FL - .02, side_lay='deck', side_tint=None, along='x', top='deck'):
     """a raised deck: its boards on top, boarded in round the sides (f front, k back, l left, r right)"""
-    m = M[top]; st = side_tint or tuple(t * .9 for t in tint); F = Face(S, (0, 0, 0), (1, 0, 0)); uv = (lambda x, z: (x / m, -z / m)) if along == 'x' else (lambda x, z: (z / m, x / m)); nx, nz = (max(1, round((x1 - x0) / 1.1)), max(2, round((z1 - z0) / 1.1))) if S.lod == 0 else (1, 1); X, Z_ = np.linspace(x0, x1, nx + 1), np.linspace(z0, z1, nz + 1)
+    m = M[top]; st = side_tint or (BOARD if side_lay == 'deck' else tuple(t * .9 for t in tint)); F = Face(S, (0, 0, 0), (1, 0, 0)); uv = (lambda x, z: (x / m, -z / m)) if along == 'x' else (lambda x, z: (z / m, x / m)); nx, nz = (max(1, round((x1 - x0) / 1.1)), max(2, round((z1 - z0) / 1.1))) if S.lod == 0 else (1, 1); X, Z_ = np.linspace(x0, x1, nx + 1), np.linspace(z0, z1, nz + 1)
     for a0, a1 in zip(X, X[1:]):
         for b0, b1 in zip(Z_, Z_[1:]): S.poly([v3(a0, y, b1), v3(a1, y, b1), v3(a1, y, b0), v3(a0, y, b0)], top, [uv(a0, b1), uv(a1, b1), uv(a1, b0), uv(a0, b0)], tint)
     for s in sides:
         G, a, b = {'f': (Face(S, (0, 0, z1), (1, 0, 0)), x0, x1), 'k': (Face(S, (0, 0, z0), (-1, 0, 0)), -x1, -x0), 'r': (Face(S, (x1, 0, 0), (0, 0, -1)), -z1, -z0), 'l': (Face(S, (x0, 0, 0), (0, 0, 1)), z0, z1)}[s]; G.quad(a, b, 0, y - (.0 if S.lod == 2 else .1), -.02 if S.lod < 2 else 0, side_lay, st, OWN)
-        if S.lod < 2: G.box(a, b, y - .11, y + .004, -.02, .022, 'deck' if 0 else 'plain', tuple(t * .62 for t in tint), OWN, faces='ftb' + ('lr' if S.lod == 0 else ''))
+        if S.lod < 2: G.box(a, b, y - .11, y + .004, -.02, .022, 'plain', tuple(t * .7 for t in BOARD) if side_lay == 'deck' else tuple(t * .62 for t in tint), OWN, faces='ftb' + ('lr' if S.lod == 0 else ''))
 def steps(S, x, z, w, out, n=4, tint=GREY, rail=BLACK, lay='kerb', both=True, y=FL, rpart=OWN, brick=None):
     """steps down from y at (x, z), w wide, going out (a unit vector); a handrail either side"""
-    out = np.asarray(out, 'f8'); U = np.cross(UP, out); F = Face(S, v3(x, 0, z), U); g = .28; h = y / n
+    out = np.asarray(out, 'f8'); U = np.cross(UP, out); F = Face(S, v3(x, 0, z), U); g = .28; h = y / n; wood = lay == 'deck' and not brick; brick = ('deck', BOARD) if wood else brick
     if S.lod == 2: q = [F.p(-w / 2, y - h * .5, 0), F.p(-w / 2, 0, g * n), F.p(w / 2, 0, g * n), F.p(w / 2, y - h * .5, 0)]; S.poly(q, lay, [(0, 0), (0, .5), (.5, .5), (.5, 0)], tuple(t * .7 for t in tint)); return
     for i in range(n - 1): F.box(-w / 2, w / 2, 0 if S.lod else 0, y - h * (i + 1), g * i, g * (i + 1), *(brick or (lay, tint)), OWN, faces='flr' + ('' if S.lod == 0 else 't')) ; (F.box(-w / 2 - .012, w / 2 + .012, y - h * (i + 1) - .035, y - h * (i + 1) + .004, g * i, g * (i + 1) + .018, lay, tuple(min(1, t * 1.12) for t in tint), OWN, faces='flrtb') if S.lod == 0 else None)
+    if wood:      # (square posts at the top and the bottom, a square rail down between them, three uprights)
+        reach = g * (n - 1); r = .046
+        for s in ((-1, 1) if both else (1,)):
+            u = s * (w / 2 + .03); t, f = F.p(u, 0, .02), F.p(u, 0, reach - .02); T, B_ = y + .98, h * .75 + 1.0; [bar(S, q, q + UP * (H_ + .1), r, 'plain', rail, rpart, 4, True) for q, H_ in ((t, T), (f, B_))]; bar(S, t + UP * (T - .03), f + UP * (B_ - .03), .034, 'plain', rail, rpart, 4)
+            if S.lod == 0: bar(S, t + UP * (y + .1), f + UP * (h * .75 + .14), .02, 'plain', rail, rpart, 4); [bar(S, t + (f - t) * k / 4 + UP * (y + .1 + (h * .75 + .04 - y) * k / 4), t + (f - t) * k / 4 + UP * (T - .03 + (B_ - T) * k / 4), .013, 'plain', rail, rpart, 4) for k in (1, 2, 3)]
+        return
     reach = g * (n - 1)
     for s in ((-1, 1) if both else (1,)):
         u = s * (w / 2 - .03 + (.05 if S.lod == 0 else .05)); a, b = F.p(u, y + .92, .03), F.p(u, h * .6 + .92, reach - .04); r = .021; q = 6 if S.lod == 0 else 3; bar(S, F.p(u, y - h * 1.2, .03), a, r, 'plain', rail, rpart, q); bar(S, F.p(u, 0, reach - .04), b, r, 'plain', rail, rpart, q); bar(S, a, b + nrm(b - a) * .12, r * 1.15, 'plain', rail, rpart, q, True)
@@ -357,6 +359,15 @@ def porch(S, x, w=1.9, out=1.3, pitch=30, posts=True, lay='tiles', wlay='lap', w
             if S.lod == 2: continue
             bar(S, c, v3(c[0], eave - .1, c[2]), .05, 'upvc', WHITE, fas, 4)
             if S.lod == 0: bar(S, c, c + UP * .16, .068, 'upvc', WHITE, fas, 4, True); bar(S, v3(c[0], eave - .26, c[2]), v3(c[0], eave - .15, c[2]), .066, 'upvc', WHITE, fas, 4)
+def gablet(S, x, w=2.2, tint=WHITE, lay='tiles', fas=TRIM):
+    """the little gable in the roof over the front door, its boarded face one with the panel the door's in"""
+    crossgable(S, x, w, OV - .02, 30, lay, 'lap', tint, OWN, ov=.14, fas=fas)
+def storebox(S, x, z, out, w=1.45, d=.74, h=1.12, tint=lin('bda98c')):
+    """a big plastic box for the garden things: ribbed doors, a lid that slopes to the front"""
+    if S.lod == 2: return
+    o = v3(*out); U = np.cross(UP, o); F = Face(S, v3(x, 0, z), U); T = tuple(t * .8 for t in tint); F.box(-w / 2, w / 2, 0, h, 0, d, 'plain', tint, OWN, faces='flr')
+    S.poly([F.p(-w / 2 - .03, h, d + .04), F.p(w / 2 + .03, h, d + .04), F.p(w / 2 + .03, h + .12, 0), F.p(-w / 2 - .03, h + .12, 0)], 'plain', [(0, 0)] * 4, tint, OWN)
+    if S.lod == 0: F.box(-w / 2 - .03, w / 2 + .03, h - .05, h, 0, d + .04, 'plain', T, OWN, faces='flrb'); [F.box(u - .055, u + .055, .12, h - .16, d, d + .014, 'plain', T, OWN, faces='flrt') for u in (-w * .36, -w * .2, w * .2, w * .36)]; F.quad(-.008, .008, .04, h - .06, d + .004, 'plain', (.05,) * 3, OWN); F.box(-.09, .09, h * .6, h * .6 + .05, d, d + .03, 'plain', BLACK, OWN, faces='flrtb')
 def canopy(F, u, w=1.7, out=.85, y=2.76, brackets=True):      # (a flat one, held up on two brackets)
     S = F.S; F.box(u - w / 2, u + w / 2, y, y + .13, 0, out, 'upvc', WHITE, TRIM, faces='flrtb')
     if S.lod == 0 : F.box(u - w / 2 - .02, u + w / 2 + .02, y + .13, y + .155, 0, out + .02, 'plain', GREY, OWN, faces='flrt')

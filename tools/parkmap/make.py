@@ -1,6 +1,6 @@
 # SANDY BAY IN SQUARES. The park's map (lay.py) cut into 64 m squares, each a little file of its own the game fetches as you get near it:
-#   the ground (grass, tarmac, block paving, kerbs, dropped kerbs, the sea wall, the banks), shaded darker right up against the homes;
-#   what stands on it (homes, parked cars, lamps, trees, shrubs, benches, signs);
+#   the ground (grass, tarmac and what's painted on it, block paving, kerbs, dropped kerbs, the sea wall, the banks), shaded darker right up against the homes;
+#   what stands on it (homes, parked cars, low lights, planters, trees, shrubs, benches, signs);
 #   how far you are from anything solid (to walk), and from the edge of the road (to drive), every half metre
 # make.py m.json bbox.html out-folder [check.png]
 import sys, os, json, math, gzip, struct, hashlib, random
@@ -200,6 +200,39 @@ for ln, side, kind, a, b in kerbs:
         M.quad([(p0[0], 0, p0[1]), (p1[0], 0, p1[1]), (p1[0], h1, p1[1]), (p0[0], h0, p0[1])], (w[0], 0, w[1]), [(u0, 0), (u1, 0), (u1, 0.1), (u0, 0.1)], kl, [0.6, 0.6, 1, 1])
         if kind == 2: M.quad([(q0[0], 0, q0[1]), (q1[0], 0, q1[1]), (q1[0], h1, q1[1]), (q0[0], h0, q0[1])], (-w[0], 0, -w[1]), [(u0, 0), (u1, 0), (u1, 0.1), (u0, 0.1)], kl, [0.7, 0.7, 1, 1])
 say('kerbs')
+# ---- painted on the road: a double yellow line along every kerb, a white 5 in an oval here and there (both on one picture: the layer 'paint')
+pl, pm = lay('paint'); PY = 0.004; P0, PW = 0.10, 0.5; road = L['road']; prepare(road); carpark = L['cars'].buffer(0.05); prepare(carpark); nl = 0; by = []
+for ln, side, kind, a, b in kerbs:      # (only where there's a kerb: not over the way in to a car park, nor off the map)
+    for s in np.arange(a + 0.2, b, 0.5):
+        p = np.array(ln.interpolate(s).coords[0]); q = np.array(ln.interpolate(min(ln.length, s + 0.04)).coords[0]); u = (q - p) / (np.linalg.norm(q - p) + 1e-9); o = p + np.array([-u[1], u[0]]) * side * 0.3
+        if not carpark.contains(Point(o)): by.append(Point(p))
+by = STRtree(by); MID = P0 + PW / 2; RD = 0.9
+for g in polys(road.buffer(-MID - RD).buffer(RD, quad_segs=5)):      # (its corners eased, as a line painter takes them: straight past the little steps where a drive comes out)
+    for r in (g.exterior, *g.interiors):
+        ln = LineString(r.coords).simplify(0.025); n = ln.length
+        if n < 4: continue
+        cs = sorted({round(ln.project(Point(c)), 4) for c in ln.coords[:-1]}); ss = [cs[0]]
+        for c in cs[1:] + [n + cs[0]]: k = max(1, math.ceil((c - ss[-1]) / 6)); a = ss[-1]; ss += [a + (c - a) * t / k for t in range(1, k + 1)]
+        P = []
+        for s in ss:
+            p = np.array(ln.interpolate(s % n).coords[0]); A = np.array(ln.interpolate((s - 0.02) % n).coords[0]); B = np.array(ln.interpolate((s + 0.02) % n).coords[0]); ua, ub = ((v / (np.linalg.norm(v) + 1e-9)) for v in (p - A, B - p)); w = np.array([-(ua + ub)[1], (ua + ub)[0]]); w /= np.linalg.norm(w) + 1e-9; P.append((s, p, w / max(0.6, w @ np.array([-ua[1], ua[0]]))))
+        m = P[0]; side = -1 if g.contains(Point(m[1] + m[2] * 0.05)) else 1      # (which way the kerb is)
+        for (s0, p0, w0), (s1, p1, w1) in zip(P, P[1:]):
+            c = Point((p0 + p1) / 2)
+            if s1 - s0 < 0.01 or by.query(c.buffer(1.15), predicate='intersects').size == 0: continue
+            w0, w1 = w0 * side, w1 * side; h = PW / 2; q = [p0 + w0 * h, p1 + w1 * h, p1 - w1 * h, p0 - w0 * h]; M = at(*((p0 + p1) / 2)); u0 = s0 - round(s0 / pm) * pm
+            M.quad([(v[0], PY, v[1]) for v in q], (0, 1, 0), [(u0, 0), (u0 + s1 - s0, 0), (u0 + s1 - s0, PW), (u0, PW)], pl, 1); nl += 1
+fives = []; FA, FB = 1.2, 0.9      # (half its length along the road, half across)
+for ln, side, kind, a, b in sorted(kerbs, key=lambda k: k[3] - k[4]):
+    s = a + 2
+    while s < b - 2:
+        p = np.array(ln.interpolate(s).coords[0]); A, B = (np.array(ln.interpolate(min(ln.length, max(0, s + d))).coords[0]) for d in (-1.6, 1.6)); u = (B - A) / (np.linalg.norm(B - A) + 1e-9); w = np.array([-u[1], u[0]]) * side; s += 2
+        if np.linalg.norm(B - A) < 3.15: continue
+        c = p - w * 1.72; box_ = Polygon([c + u * FA + w * FB, c - u * FA + w * FB, c - u * FA - w * FB, c + u * FA - w * FB])
+        if not road.contains(box_.buffer(0.1)) or not road.contains(Point(p - w * 4.2)) or any(np.linalg.norm(c - g) < 34 for g in fives): continue
+        t = u if np.array([u[1], -u[0]]) @ w > 0 else -u; o = np.array([t[1], -t[0]]); fives.append(c); M = at(*c)      # (t: the way you'd be driving with this kerb on your left; o: to your left)
+        M.quad([((c + t * i * FA + o * j * FB)[0], PY + 0.002, (c + t * i * FA + o * j * FB)[1]) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))], (0, 1, 0), [(1.25 - FA, 1.5 - FB), (1.25 + FA, 1.5 - FB), (1.25 + FA, 1.5 + FB), (1.25 - FA, 1.5 + FB)], pl, 1); s += 30
+say(nl, 'pieces of yellow line,', len(fives), 'fives')
 # a wall along a line: both faces, a coping on top
 def runs(line, step=8):
     n = line.length; cs = sorted({0, n} | {line.project(Point(c)) for c in line.coords}); out = [cs[0]]
@@ -274,14 +307,19 @@ for h in H:      # a car on some drives; shrubs along the home's far end and its
         if r.random() < 0.7:
             x, z = h['at'](e * (h['L'] / 2 + 0.75), t + r.uniform(-0.4, 0.4))
             if clear(x, z, 0.3): put('op-shrub-%d' % r.randint(1, 3), x, z, r.uniform(0, 6.28), r.uniform(0.75, 1.15), r.randrange(256))
-# lamps down the roads, on the grass a step back from the kerb
-lamp = []; inpark = unary_union([h['foot'] for h in homes if 'foot' in h]).buffer(45); prepare(inpark)
+# low lights down the roads, on the grass just back from the kerb; a planter by some of the homes' decks
+low = []; inpark = unary_union([h['foot'] for h in homes if 'foot' in h]).buffer(45); prepare(inpark); hardby = unary_union([L['drive'], L['path'], L['cars']]); prepare(hardby)
 for ln, side, kind, a, b in sorted([k for k in kerbs if k[2] == 2], key=lambda k: k[3] - k[4]):
-    s = a + 1.2
-    while s < b - 0.8:
-        p = np.array(ln.interpolate(s).coords[0]); q = np.array(ln.interpolate(min(ln.length, s + 0.05)).coords[0]); u = (q - p) / (np.linalg.norm(q - p) + 1e-9); w = np.array([-u[1], u[0]]) * side; g = p + w * 0.6
-        if inpark.contains(Point(g)) and all((g[0] - l[0]) ** 2 + (g[1] - l[1]) ** 2 > 25 ** 2 for l in lamp) and solid.distance(Point(g)) > 1 and L['road'].distance(Point(g)) > 0.35: lamp.append(g); put('op-lamp', g[0], g[1], math.atan2(-w[0], -w[1]), 1, 0, 0.14); s += 25
-        else: s += 1.5
+    s = a + 0.8
+    while s < b - 0.6:
+        p = np.array(ln.interpolate(s).coords[0]); q = np.array(ln.interpolate(min(ln.length, s + 0.05)).coords[0]); u = (q - p) / (np.linalg.norm(q - p) + 1e-9); w = np.array([-u[1], u[0]]) * side; g = p + w * 0.42
+        if inpark.contains(Point(g)) and all((g[0] - l[0]) ** 2 + (g[1] - l[1]) ** 2 > 15 ** 2 for l in low) and solid.distance(Point(g)) > 0.7 and L['road'].distance(Point(g)) > 0.3 and hardby.distance(Point(g)) > 0.35: low.append(g); put('op-bollard', g[0], g[1], math.atan2(-w[0], -w[1]), 1, 0, 0.12); s += 15
+        else: s += 0.8
+for h in H:
+    r = random.Random(h['i'] * 13 + 5)
+    for k in range(r.choice((0, 0, 1, 1, 2))):
+        x, z = h['at'](r.uniform(-0.42, 0.42) * h['L'], r.uniform(6.75, 7.1))
+        if clear(x, z, 0.42) and all((x - l[0]) ** 2 + (z - l[1]) ** 2 > 1.6 ** 2 for l in low): put('op-planter', x, z, h['ry'], 1, 0, 0.42); low.append((x, z))
 # the map's own trees: each clump a few trees together
 PXT = [(1081,728,13,0),(1139,723,12,0),(1169,721,12,0),(1207,722,10,0),(1229,722,11,0),(1328,727,13,1),(1343,727,12,1),(1290,770,10,1),(1427,686,12,0),(1440,692,8,0),(1422,640,7,0),(1517,656,17,0),(1515,684,17,0),(1558,636,16,1),(1557,660,15,1),(1552,682,15,1),(1484,727,15,1),(1514,728,15,0),(1509,769,9,0),(1643,681,14,1),(1675,670,19,0),(1711,671,18,0),(1758,660,24,0),(1642,739,20,0),(1684,737,20,0),(1726,744,18,0),(1762,741,15,1),(1443,794,11,1),(1441,858,18,0),(1349,926,15,1),(1551,918,19,0),(1576,931,18,0),(1594,989,16,0),(1554,1188,19,0),(1521,1212,18,0),(1319,1255,21,0),(1331,1290,21,0),(1356,1318,14,1),(1356,1336,13,1)]
 k = 741.12 / 1904; tpos = []
@@ -334,7 +372,7 @@ for nm, x, z in NAMES:
             q = np.array(sub.interpolate(min(sub.length, t + 0.05)).coords[0]); u = q - p
             if np.linalg.norm(u) < 1e-6: continue
             u /= np.linalg.norm(u); w = np.array([-u[1], u[0]]) * side; g = p + w * 0.75
-            if solid.distance(Point(g)) > 1 and keepoff.distance(Point(g)) > 0.5 and all(math.hypot(g[0] - l[0], g[1] - l[1]) > 1.2 for l in lamp): best = (dd, g, w)
+            if solid.distance(Point(g)) > 1 and keepoff.distance(Point(g)) > 0.5 and all(math.hypot(g[0] - l[0], g[1] - l[1]) > 1.2 for l in low): best = (dd, g, w)
     if best: signs.append([nm, round(float(best[1][0]), 2), round(float(best[1][1]), 2), round(math.atan2(-best[2][0], -best[2][1]), 3)]); posts.append((best[1][0], best[1][1], 0.3))
     else: say('no room for', nm)
 say(len(things), 'things:', {k: sum(t[0] == k for t in things) for k in sorted({t[0] for t in things})}, len(signs), 'street names')
@@ -402,7 +440,7 @@ if len(sys.argv) > 4:
     for h in H: d.polygon(T(h['foot'].exterior.coords), fill=KC[h['key']]); a, b = h['at'](0, 0), h['at'](0, DEEP / 2 + 1.5); d.line(T([a, b]), fill=(0, 0, 0), width=2)
     d.rectangle(T([(NAN[0], NAN[1]), (NAN[2], NAN[3])]), outline=(255, 0, 255), width=3)
     for t in things:
-        c = {'op-lamp': (255, 255, 0), 'op-tree-1': (20, 80, 20), 'op-tree-2': (40, 110, 40), 'car': (250, 250, 250), 'op-bench': (120, 60, 0)}.get(t[0])
+        c = {'op-bollard': (255, 255, 0), 'op-planter': (255, 0, 160), 'op-tree-1': (20, 80, 20), 'op-tree-2': (40, 110, 40), 'car': (250, 250, 250), 'op-bench': (120, 60, 0)}.get(t[0])
         if c: x, y = T([(t[1], t[2])])[0]; r = 4 if 'tree' in t[0] else 2; d.ellipse((x - r, y - r, x + r, y + r), fill=c)
     d.line(T(wall.coords), fill=(255, 255, 255), width=2)
     for s in signs: x, y = T([(s[1], s[2])])[0]; d.rectangle((x - 3, y - 3, x + 3, y + 3), fill=(255, 0, 0))
