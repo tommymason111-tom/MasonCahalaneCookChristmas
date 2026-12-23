@@ -329,9 +329,9 @@ export class Motion {
       const o = this.fOff[n], R = n === 'lArmR', base = hp.curl || 0, free = 1 - clamp(base, 0, 1);
       const dr = 0.03 * Math.sin(t * 0.37 + o.index * 300), dr2 = 0.03 * Math.sin(t * 0.29 + o.ring * 300);
       // the relaxed hand (the cascade fades as the hand closes into a fist)
-      W.index = base + free * (0.1 + o.index + dr); W.mid = base + free * (0.14 + o.mid);
-      W.ring = base + free * (0.19 + o.ring + dr2); W.pinky = base + free * (0.25 + o.pinky + dr2);
-      W.thumb = Math.min(0.6, 0.75 * base) + free * (0.16 + o.thumb);
+      W.index = base + free * (0.17 + o.index + dr); W.mid = base + free * (0.23 + o.mid);
+      W.ring = base + free * (0.28 + o.ring + dr2); W.pinky = base + free * (0.33 + o.pinky + dr2);
+      W.thumb = Math.min(0.6, 0.75 * base) + free * (0.2 + o.thumb);
       // gestures
       let g = 0, gs = null;
       if (k === 'point' && R) { gs = G_POINT; g = hwS; }
@@ -412,7 +412,8 @@ export class Motion {
 // arrives gently. rate: the old smoothing rate (1/s); the spring's natural frequency is set so it arrives in about the same
 // time (w = 2.1 x rate: 63% of the way in the same ~1/rate). Legs on planted feet (gait.js) are left alone ----
 const PARTS = ['pelvis', 'chest', 'uArmL', 'lArmL', 'uArmR', 'lArmR', 'uLegL', 'lLegL', 'uLegR', 'lLegR'];
-export function springPose(c, dt, rate, holdBob = false) {
+// (walk: only the chest and arms are eased; the hips are the walk's own to the millimetre, or the feet couldn't reach where they're planted)
+export function springPose(c, dt, rate, holdBob = false, walk = false) {
   const r = c.rag, M = c._spr || (c._spr = { q: {}, v: {}, bob: S(), sh: S(), init: false });
   if (!M.init) { M.init = true; M.bob[0] = r.bob; M.sh[0] = r.shiftZ || 0; }
   const w = 2.1 * rate * (c.motion ? Math.sqrt(c.motion.fk) : 1);
@@ -422,8 +423,10 @@ export function springPose(c, dt, rate, holdBob = false) {
     if (!q) { M.q[n] = p.clone(); M.v[n] = new THREE.Vector3(); continue; }
     if (c.gait && c.gait.owns(n) && (q.angleTo(p) < 0.15 || r.frameNo - (c.gait.resetAt ?? -99) > 12)) {      // (a leg on planted feet is the gait's: eased here, a quick step or a turn on the spot dragged the planted foot round with it. Only just after the feet are put back under them (sat down, got up) is the leg eased over)
     q.copy(p); M.v[n].set(0, 0, 0); continue; }
+    if (walk && n === 'pelvis') { q.copy(p); M.v[n].set(0, 0, 0); continue; }
     const k = aw && n.endsWith('ArmL') ? aw[0] : aw && n.endsWith('ArmR') ? aw[1] : 1;
     qspring(q, M.v[n], p, w * k, dt); p.copy(q); }
+  if (walk) { M.bob[0] = r.bob; M.bob[1] = 0; M.sh[0] = r.shiftZ || 0; M.sh[1] = 0; return; }
   r.bob = spring(M.bob, holdBob ? M.bob[0] : r.bob, w * 0.9, 1, dt);
   r.shiftZ = spring(M.sh, r.shiftZ || 0, w * 0.9, 1, dt);
 }

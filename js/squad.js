@@ -15,6 +15,7 @@ import { sfx } from './audio.js';
 import { canvasTex, FONT } from './textures.js';
 import { seatInfo, sitLegs, seatArms, smoothPose } from './seating.js';
 import { springPose } from './motion.js';
+import { WALK } from './gait.js';
 import { playClip, fadeOut, poseAt } from './punteranims.js';
 import { Stick } from './xmas/stick.js';      // (Michael's walking stick: a prop with its own hold, planting, falling and picking up)
 
@@ -620,6 +621,7 @@ export class SquadMember extends Character {
     } else this.rag.setMesh(buildBody(this.rag, def.look), new THREE.MeshLambertMaterial({ vertexColors: true }));
     if (def.look.prop === 'stick') this.stick = new Stick(this);      // (a walking stick: held, planted with each step, leant on the seat, dropped and picked up: stick.js)
     else if (def.look.prop) { this.prop = makeProp(def.look.prop, this.rag.height / 1.68); scene.add(this.prop); }
+    this.walk = def.walk ? Object.assign({}, WALK, def.walk) : null;      // (their own walk: gait.js WALK, family.js walk)
     this.walkMul = def.walkMul || 1; this.steady = def.steady || 0; this.wobble = def.wobble || 0; this.lanky = def.lanky || 0; this.quick = def.quick || 0; this.heels = def.heels || 0; this.dress = def.dress || 0;      // (slower and steadier: Michael with his stick; wobbly: Michael; lanky: Jimmy (gait.js))
     this.stayPut = !!def.stayPut;      // (Aidan W: the knee. He doesn't walk anywhere)
     if (def.shoes) this.rag.wearShoes(def.shoes);
@@ -665,6 +667,9 @@ export class SquadMember extends Character {
     if (this.def && this.def.lowArms && this.rag.mode !== 'ragdoll') this.capArms();
     const rising = !sat && easing && this.t - (this.sitT ?? -9) < 0.28 && this.state !== 'walk';
     if (this.state === 'idle' || this.state === 'enter' || (this.state === 'walk' && easing)) { if (this.motion) springPose(this, dt, easing ? 6 : (this.clip ? 16 : 12), rising); else smoothPose(this, dt, easing ? 6 : (this.clip ? 16 : 12)); }
+    // (WALKING: kept on the same springs, only very stiff (they trail it by about a hundredth of a second), slack at first and tightening over the first half a second. Taken off
+    //  them the moment they set off, and put back on from nothing when they stopped, the arms jumped a hand's length in one frame both times; now what they were doing carries over)
+    else if (this.state === 'walk' && this.motion && !this.down && this.rag.mode === 'anim') springPose(this, dt, 11 + 60 * Math.min(1, (this.walkT || 0) / 0.6) ** 2, false, true);
     else { this._smooth = null; this._spr = null; }
     if (this.stick) this.stick.arm(dt);      // (the hand on the stick's handle, over whatever else the arm was doing)
     // sat down: kept exactly on the seat, every frame, whatever else moved them (a seat that moves, a nudge, a skipped frame)

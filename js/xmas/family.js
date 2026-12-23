@@ -264,6 +264,21 @@ export const FAMILY_IDS = Object.keys(FAMILY);
 export const PLAYERS = FAMILY_IDS;       // anyone can be played, Nan too
 for (const id of FAMILY_IDS) FAMILY[id].h = H[id];
 
+// HOW EACH OF THEM WALKS (what each number does: WALK in js/gait.js). Theirs from across the room, never a send-up
+const WALKS = {
+  tommy: { cad: 0.97, arm: 1.05, armL: 0.9, sway: 1.15, elbow: 17, drag: 0.07, wrist: 12, lean: 2, roll: 0.8 },      // relaxed: loose arms, no hurry
+  charli: { cad: 1.04, hip: 1.35, twist: 1.25, armR: 0.88, elbow: 21, wrist: 14, lean: 2, bounce: 1.25, chin: -0.02, wide: -0.012 },      // easy and light, a bit of a spring in it
+  karen: { cad: 1.1, hip: 1.1, chest: 1.15, arm: 1.12, armL: 0.95, elbow: 30, bend: 13, drag: 0.04, wrist: 6, curl: 0.3, lean: 4.5, wide: -0.008 },      // brisk and purposeful, elbows bent, somewhere to be
+  paul: { cad: 0.9, hip: 0.75, sway: 1.6, chest: 1.25, roll: 2.4, armR: 0.85, out: 13, elbow: 15, drag: 0.08, wrist: 10, lean: -0.5, chin: -0.03, toe: 0.12, wide: 0.014 },      // a saunter: leaning back, toes out, shoulders rolling
+  lisa: { cad: 1.1, hip: 1.2, arm: 0.85, armR: 0.8, elbow: 28, bend: 12, drag: 0.045, wrist: 8, curl: 0.28, lean: 4.2, chin: 0.02 },      // busy: short quick steps, always on her way to something
+  michael: { cad: 0.95, sway: 1.2, arm: 0.95, elbow: 17, drag: 0.075, wrist: 10, lean: 1, chin: -0.02, toe: 0.12, wide: 0.016 },      // an unhurried postman's stroll, with his stick
+  sophie: { hip: 2, twist: 1.7, arm: 0.95, armL: 0.85, out: 11, elbow: 24, drag: 0.065, wrist: 16, lean: 1, chin: -0.03, wide: -0.01 },      // light, in her heels: the hips do it
+  jimmy: { cad: 1.0, twist: 1.1, arm: 1.05, armR: 0.88, elbow: 20, drag: 0.095, wrist: 13, curl: 0.26, lean: 3, bounce: 1.3 },      // a long lope, his arms coming along behind
+  joan: { hip: 1.2, sway: 1.2, arm: 0.8, armL: 0.9, out: 10, elbow: 36, bend: 11, drag: 0.04, wrist: 8, curl: 0.3, lean: 3.6, chin: 0.02 },      // Nan: short, quick and careful, her elbows tucked up
+};
+for (const id of FAMILY_IDS) FAMILY[id].walk = WALKS[id];
+FAMILY.karen.walkMul = 1.12; FAMILY.lisa.walkMul = 1.06; FAMILY.paul.walkMul = 0.92;
+
 // WHO HIT ME: each person reacts differently depending on who's thrown something at them or slapped them (the player).
 // HIT_BY[victim][hitter] = lines. main.js swaps them in for the person you're playing as (anyone else: their own `hit`).
 export const HIT_BY = {
