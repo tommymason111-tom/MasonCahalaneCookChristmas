@@ -832,7 +832,7 @@ class Built(Plant):
     """a thing put together out of the bits of a picture (REG)"""
     pic = SHEDPIC
     def __init__(s): s.P, s.N, s.U, s.I = [], [], [], []; s.n = 0; D = np.load(os.path.join(WORK, 'out', s.pic + '.npz'))['v']; s.fit = np.linalg.lstsq(np.c_[D[:, 0], -D[:, 2], np.ones(len(D))], D[:, 6:8], rcond=None)[0]
-    def at(s, k, u, v): a, b, c, d, W, H = REG[k]; e = 0.0012; return (np.clip(a + (c - a) * u / W, a + e, c - e) - 0.5, np.clip(b + (d - b) * v / H, b + e, d - e) - 0.5, 1.0)
+    def at(s, k, u, v): a, b, c, d, W, H = REG[k]; e = 0.0032; return (np.clip(a + (c - a) * u / W, a + e, c - e) - 0.5, np.clip(b + (d - b) * v / H, b + e, d - e) - 0.5, 1.0)
     def poly(s, k, P, Q):
         """a flat piece: corners P (going anticlockwise as you look at it), Q: where each is on bit k of the picture, in metres"""
         P = np.asarray(P, 'f8'); n = np.cross(P[1] - P[0], P[2] - P[0]); n /= np.linalg.norm(n); m = len(P); s.P.append(P); s.N.append(np.tile(n, (m, 1))); s.U.append(np.array([s.at(k, *q) for q in Q]) @ s.fit); s.I.append(np.array([(s.n, s.n + i, s.n + i + 1) for i in range(1, m - 1)])); s.n += m
