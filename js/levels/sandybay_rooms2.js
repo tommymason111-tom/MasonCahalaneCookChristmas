@@ -77,14 +77,14 @@ export function kBase({ k, W, opener }, axis, c, a0, a1, dir, { depth = 0.6, ski
       opener('the dishwasher', P(depth, a, 0.1), { axis: axis === 'z' ? 'z' : 'x', angle: dropAng }, () => { front(0.1, 0.86); B(w * 0.5, 0.012, 0.004, a, 0.8, depth + 0.002, 0x3a3a3c); });
       continue; }
     hollow(k, B, a, w, 0.1, 0.89, depth - 0.02, dr ? [] : [0.5]);
-    if (!dr) { const on2 = on[i] || []; [0.11, 0.507].forEach((y, j) => cupboardStuff(k, ...P(0.3, a, y), w, i + j, axis === 'z', on2[j], face));
+    if (!dr) { const on2 = on[i] || []; [0.116, 0.507].forEach((y, j) => cupboardStuff(k, ...P(0.3, a, y), w, i + j, axis === 'z', on2[j], face));
       opener('a kitchen cupboard', P(depth, a - w / 2), { axis: 'y', angle: swingAng }, () => front(0.1, 0.86)); }
     else rows.forEach(([y0, y1], r) => opener('a drawer', P(depth, a, y0), { slide: slideV(0.42) }, () => { front(y0, y1);
       const D = depth - 0.08, ty = y0 + 0.02; B(w - 0.06, 0.012, D, a, ty, depth - 0.03 - D / 2, 0xe6e4df); for (const s2 of [-1, 1]) B(0.012, y1 - y0 - 0.06, D, a + s2 * (w / 2 - 0.035), ty + (y1 - y0 - 0.06) / 2, depth - 0.03 - D / 2, 0xe6e4df); B(w - 0.06, y1 - y0 - 0.06, 0.012, a, ty + (y1 - y0 - 0.06) / 2, depth - 0.03 - D, 0xe6e4df);
       // (the knives and forks in the top drawer, the tea towels under them, the pans in the bottom one)
       const mid = P(depth - 0.03 - D / 2, a), kd = Math.min(1, (w - 0.09) / 0.424);
       if (r === 2 && stand(k, dir < 0 ? 'sb-utensils' : 'sb-cutlery', mid[0], ty + 0.006, mid[2], face, { k: [(w - 0.09) / 0.424, 1, (D - 0.03) / 0.424] })) return; if (r === 1 && stand(k, 'sb-teatowels', mid[0], ty + 0.006, mid[2], face, { k: kd })) return;
-      const pans = dir < 0 ? ['sb-casserole', 'saucepan'] : ['sb-mixbowls', 'sb-frypan'], rt = axis === 'x' ? dir : -dir;
+      const pans = dir < 0 ? ['sb-casserole', 'sb-saucepans'] : ['sb-mixbowls', 'sb-frypan'], rt = axis === 'x' ? dir : -dir;
       if (r === 0 && has(pans)) { pans.forEach((id, j) => { const p = P(depth - 0.03 - D / 2 + (j ? -0.02 : 0.03), a + rt * (j ? 0.118 : -0.116)); stand(k, id, p[0], ty + 0.006, p[2], face + (j ? -1.5 : 1.62), { k: 0.96 }); }); return; }
       if (r === 0) for (let j = 0; j < 9; j++) B(0.012, 0.006, 0.2, a - w / 2 + 0.1 + j * 0.045, ty + 0.01, depth - 0.2, j % 3 ? 0xc8ccd0 : 0xb8bcc0);        // cutlery
       else if (r === 1) for (let j = 0; j < 3; j++) B(0.3, 0.012, 0.2, a, ty + 0.01 + j * 0.014, depth - 0.25, [0xc8102e, 0xf4f0e6, 0x2a6a2a][j]);   // tea towels
