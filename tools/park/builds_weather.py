@@ -71,7 +71,7 @@ def matting(way, wet, edge, x0):      # (artificial grass: rolls two metres wide
     return fn
 def stones(a, c): return mul_(c, (.88 + .24 * fb(a.x * .9, a.z * .9, 103)) * (1 - .3 * step_(.6, .8, vn(a.x * .55, a.z * .55, 105))))
 def afar(a, c):      # (the pool from far off: bars of light across it, deeper blue at the far side and the deep end)
-    b = step_(.55, .85, vn(a.z * .62 + a.x * .05 + 3, 0, 107)) * (.55 + .45 * vn(a.x * .3, a.z * .5, 109)); c = mul_(c, .86 + .28 * fb(a.x * .35, a.z * .35, 111)); return mix_(c, (1.5, 2.6, 2.9), .55 * b)
+    b = step_(.55, .85, vn(a.z * .62 + a.x * .05 + 3, 0, 107)) * (.55 + .45 * vn(a.x * .3, a.z * .5, 109)); c = mul_(c, .86 + .28 * fb(a.x * .35, a.z * .35, 111)); return mix_(c, (1.3, 2.3, 2.7), .42 * b)
 def flakes(F, u0, u1, y0, y1, n, seed, inside=lin('b3ab9d')):      # (paint come away: the bare render showing, a shadow along its top edge)
     if F.S.far: return
     rg = np.random.default_rng(seed)

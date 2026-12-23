@@ -343,18 +343,25 @@ def baretree(b, x, z, h, r, seed, tint=(.5, .46, .42)):
         n = (4, 3, 3, 2, 2)[k]
         for i in range(n): a = i * 2 * math.pi / n + rg.uniform(-.6, .6) + k; s_ = nrm(np.cross(d, v3(.3, .1, .9))); t_ = np.cross(d, s_); e = nrm(d * rg.uniform(.75, 1.15) + (s_ * math.cos(a) + t_ * math.sin(a)) * rg.uniform(.45, .85) * (r / h * 1.9) + UP * .12); grow(p + d * L * rg.uniform(.72, 1.0) if i else q, e, L * rg.uniform(.66, .86), w * .52, k + 1)
     grow(c, nrm(v3(rg.uniform(-.05, .05), 1, rg.uniform(-.05, .05))), h * .27, .16 + h * .007, 0)
-def twiggy(b, x, z, r, h, tints, seed, n):
-    """a thin shrub you can see through: whippy stems with small round leaves along them"""
-    S = b.S; rg = np.random.default_rng(seed); c = v3(x, 0, z)
+def twiggy(b, x, z, r, h, tints, seed, n, sun=v3(.55, .6, -.55)):
+    """a thin shrub you can see through: whippy stems, side twigs off them, and small leaves in pairs along the twigs, each one folded a little down its middle and paler at the tip"""
+    S = b.S; rg = np.random.default_rng(seed); c = v3(x, 0, z); BK = [lin('b39a74'), lin('a08a6c'), lin('c2ab82')]
     if S.far: return
+    def leaf(p, d, side, L):
+        s_ = nrm(np.cross(d, side)); up = nrm(np.cross(s_, d)); w = L * rg.uniform(.27, .36); f = w * rg.uniform(.15, .5); a, m1, m2, t = p, p + d * L * .34 - up * f * .25, p + d * L * .7 - up * f * .2, p + d * L - up * f * .6
+        T0 = tints[int(rg.integers(len(tints)))]; T0 = dim(T0, rg.uniform(.72, 1.2)); TS = [dim(T0, .8), more(T0, 1.15), more(T0, 1.25), more(T0, 1.45)]; glow = nrm(up * .2 + sun)
+        for g in (1, -1):
+            q = [a, m1 + s_ * w * g + up * f, m2 + s_ * w * .8 * g + up * f, t]; e = nrm(np.cross(q[1] - q[0], q[3] - q[0])); nn = nrm(glow + s_ * g * -.45); S.poly(q, 'plain', [(0, 0)] * 4, T0, normals=[nn] * 4, n=e, noao=True, tints=TS); S.poly(q[::-1], 'plain', [(0, 0)] * 4, T0, normals=[nn] * 4, n=-e, noao=True, tints=[dim(v, .84) for v in TS[::-1]])
+    many = max(5, round(n / 6.5))
     for i in range(7):
-        a = i * 2.4 + rg.uniform(-.3, .3); o = v3(math.cos(a), 0, math.sin(a)); m = r * rg.uniform(.3, 1); H = h * rg.uniform(.72, 1.05); st = lambda t: c + o * m * t ** 1.4 + UP * H * t + v3(math.sin(t * 7 + i), 0, math.cos(t * 6 + i)) * .035; P = [st(t) for t in (0, .2, .4, .6, .8, 1)]; [_bar(S, p, q, .0038 - .0024 * k / 5, 'plain', lin('8d7b5a'), n=3, r1=.0034 - .0024 * k / 5) for k, (p, q) in enumerate(zip(P, P[1:]))]
-        for j in range(n):
-            t = rg.uniform(.08, 1); d = nrm(v3(*rg.uniform(-1, 1, 3)) + UP * .3); s_ = nrm(np.cross(d, v3(*rg.uniform(-1, 1, 3)))); L = rg.uniform(.04, .075); p = st(t) + d * rg.uniform(.02, .17); w = L * .36; q = [p, p + d * L * .35 + s_ * w, p + d * L * .72 + s_ * w * .8, p + d * L, p + d * L * .72 - s_ * w * .8, p + d * L * .35 - s_ * w]; f = np.cross(d, s_) * -1; T_ = dim(tints[int(rg.integers(len(tints)))], rg.uniform(.75, 1.2)); nn = nrm(d * .35 + v3(.55, .6, -.55)); f = nrm(np.cross(q[1] - q[0], q[3] - q[0]))      # (turned to the light, which comes through them)
-            S.poly(q, 'plain', [(0, 0)] * 6, T_, normals=[nn] * 6, n=f, noao=True); S.poly(q[::-1], 'plain', [(0, 0)] * 6, dim(T_, .85), normals=[nn] * 6, n=-f, noao=True)
+        a = i * 2.4 + rg.uniform(-.3, .3); o = v3(math.cos(a), 0, math.sin(a)); m = r * rg.uniform(.3, 1); H = h * rg.uniform(.72, 1.05); st = lambda t: c + o * m * t ** 1.4 + UP * H * t + v3(math.sin(t * 7 + i), 0, math.cos(t * 6 + i)) * .035 * (.4 + t); ts = (0, .14, .3, .46, .62, .78, .9, 1); P = [st(t) for t in ts]; W = lambda t: .0044 * (1 - t) ** .8 + .001; bk = BK[i % 3]; [_bar(S, p, q, W(t0), 'plain', dim(bk, .85 + .3 * t0), n=4 if t0 < .5 else 3, r1=W(t1)) for t0, t1, p, q in zip(ts, ts[1:], P, P[1:])]
+        for j in range(many):
+            t = .1 + .88 * (j + rg.uniform(0, 1)) / many; p = st(t); az = j * 2.4 + i + rg.uniform(-.5, .5); d = nrm(v3(math.cos(az), rg.uniform(.35, .95), math.sin(az))); L = rg.uniform(.11, .24) * (1.1 - .45 * t); q = p + d * L * .55; e = q + nrm(d + UP * rg.uniform(-.35, .1)) * L * .45; tw = dim(mix_(bk, lin('8a8a3e'), .5), 1.1); _bar(S, p, q, .0022, 'plain', tw, n=3, r1=.0015); _bar(S, q, e, .0015, 'plain', tw, n=3, r1=.0007)
+            for k in range(8):
+                u = .16 + .84 * k / 7; at = p + (q - p) * u / .55 if u < .55 else q + (e - q) * (u - .55) / .45; s0 = nrm(np.cross(d, UP)); ld = nrm(d * rg.uniform(.35, .7) + s0 * (1 if k % 2 else -1) * rg.uniform(.6, 1.05) + v3(*rg.uniform(-.35, .35, 3)) + UP * -.1) if k < 7 else nrm(e - q); leaf(at, ld, nrm(v3(*rg.uniform(-.45, .45, 3)) + UP), rg.uniform(.042, .07) * (1.12 - .3 * u))
 def lawnside(far):      # (the far side of the pool: the two shrubs you look between, and the wire fence down the edge of the grass)
     b = Build('lawnside', far, [], CO, RY); S = b.S
-    twiggy(b, 62.6, -7.98, .6, 3.4, [lin(q) for q in ('d6de4a', 'bccb3c', 'ecea78', '9db23e')], 61, 230); twiggy(b, 62.85, -6.5, .4, 3.0, [lin(q) for q in ('c9d148', 'aebd3a', 'dfd65e', '94a83a', 'b9813a')], 62, 90)
+    twiggy(b, 62.6, -7.98, .6, 3.4, [lin(q) for q in ('d6de4a', 'bccb3c', 'ecea78', '9db23e', 'e2d65a')], 61, 230); twiggy(b, 62.85, -6.5, .4, 3.0, [lin(q) for q in ('8a5a34', '6e4026', 'a8743c', 'aebd3a', '7a4a2c')], 62, 100)
     q = [(76.8, -20.0), (76.4, -10.0), (76.1, -6.1), (75.4, .5), (74.4, 6.9), (73.4, 15.0), (73.2, 22.5)]; G = lin('2f3331')
     for (x0, z0), (x1, z1) in zip(q, q[1:]):
         L = math.hypot(x1 - x0, z1 - z0); n = max(1, round(L / 3)); P = lambda t, y: v3(x0 + (x1 - x0) * t, y, z0 + (z1 - z0) * t); [bar(S, P(i / n, 0), P(i / n, 1.3), .035, 'plain', G, n=3 if far else 4, caps=not far) for i in range(n)]; [bar(S, P(0, y), P(1, y), .012 if y < 1.2 else .018, 'plain', G, n=3) for y in ((.65, 1.22) if far else (.2, .46, .72, .98, 1.22))]; b.solid((x0 + x1) / 2, (z0 + z1) / 2, .1, L, 1.25, math.atan2(x1 - x0, z1 - z0))
@@ -371,7 +378,7 @@ def pool(far):
     if not far:
         for i, u in enumerate(np.arange(24, 62.5, 2.0)):      # (the joins)
             for g in getattr(TURF.intersection(LineString([(u, -40), (u, 40)])), 'geoms', [TURF.intersection(LineString([(u, -40), (u, 40)]))]):
-                if g.length > .5: (x0, z0), (x1, z1) = g.coords[0], g.coords[-1]; S.poly([v3(u - .012, .016, max(z0, z1)), v3(u + .012, .016, max(z0, z1)), v3(u + .012, .016, min(z0, z1)), v3(u - .012, .016, min(z0, z1))], 'plain', [(0, 0)] * 4, dim(TM, .6), n=UP)
+                if g.length > .5: (x0, z0), (x1, z1) = g.coords[0], g.coords[-1]; S.poly([v3(u - .007, .016, max(z0, z1)), v3(u + .007, .016, max(z0, z1)), v3(u + .007, .016, min(z0, z1)), v3(u - .007, .016, min(z0, z1))], 'plain', [(0, 0)] * 4, dim(TM, .8), n=UP)
     for i in range(4):
         p, q = hole[i], hole[(i + 1) % 4]; F = Face(S, v3(p[0], 0, p[1]), v3(q[0] - p[0], 0, q[1] - p[1])); L = math.hypot(q[0] - p[0], q[1] - p[1]); P = F.p; m = M['kerb']
         S.poly([P(-k, o, k), P(L + k, o, k), P(L, o, 0), P(0, o, 0)], 'kerb', [(-k / m, 0), ((L + k) / m, 0), (L / m, k / m), (0, k / m)], ST, n=UP); S.poly([P(-k, 0, k), P(L + k, 0, k), P(L + k, o, k), P(-k, o, k)], 'kerb', [(0, 0), (L / m, 0), (L / m, .03), (0, .03)], dim(ST, .85)); nj = round(L / .5); [S.poly([P(L * j / nj - .005, o + .002, k), P(L * j / nj + .005, o + .002, k), P(L * j / nj + .005, o + .002, 0), P(L * j / nj - .005, o + .002, 0)], 'plain', [(0, 0)] * 4, lin('a9a69e'), n=UP) for j in range(0 if not far else 9999, nj + 1)]; I = Face(S, P(L, 0, 0), -F.U)
@@ -387,7 +394,7 @@ def pool(far):
         [S.poly([v3(x - .13, -DP + .004, Z + HZ - 1.4), v3(x + .13, -DP + .004, Z + HZ - 1.4), v3(x + .13, -DP + .004, Z - HZ + 1.6), v3(x - .13, -DP + .004, Z - HZ + 1.6)], 'plain', [(0, 0)] * 4, lin('1f5fa8'), n=UP, noao=True) for x in (X - 3.6, X, X + 3.6)]
         for x, g in ((X - HX - k + .1, 1), (X + HX + k - .1, -1)):
             for z in (Z - 9, Z - 3, Z + 3, Z + 9): S.poly([v3(x + dx, o + .003, z + dz) for dx, dz in ((-.0, .16), (.3 * g, .16), (.3 * g, -.16), (-.0, -.16))][::g], 'plain', [(0, 0)] * 4, lin('2f6fb4'), n=UP); S.poly([v3(x + dx, o + .005, z + dz) for dx, dz in ((.08 * g, .05), (.22 * g, .05), (.22 * g, -.05), (.08 * g, -.05))][::g], 'plain', [(0, 0)] * 4, WHT, n=UP)
-    else: S.poly([v3(x, WL, z) for x, z in hole], 'plain', [(0, 0)] * 4, (.035, .62, 1.0), OWN, n=UP, noao=True); [S.poly([v3(*q) for q in w], 'plain', [(0, 0)] * 4, lin(t), n=UP, noao=True) for w, t in (([(X + HX - .42, WL + .03, Z + HZ), (X + HX, WL + .03, Z + HZ), (X + HX, WL + .03, Z - HZ), (X + HX - .42, WL + .03, Z - HZ)], '2f74c4'), ([(X - HX, WL + .03, Z - HZ + .5), (X + HX, WL + .03, Z - HZ + .5), (X + HX, WL + .03, Z - HZ), (X - HX, WL + .03, Z - HZ)], '2f74c4'))]
+    else: S.poly([v3(x, WL, z) for x, z in hole], 'plain', [(0, 0)] * 4, (.004, .34, .74), OWN, n=UP, noao=True); [S.poly([v3(*q) for q in w], 'plain', [(0, 0)] * 4, lin(t), n=UP, noao=True) for w, t in (([(X + HX - .42, WL + .03, Z + HZ), (X + HX, WL + .03, Z + HZ), (X + HX, WL + .03, Z - HZ), (X + HX - .42, WL + .03, Z - HZ)], '2f74c4'), ([(X - HX, WL + .03, Z - HZ + .5), (X + HX, WL + .03, Z - HZ + .5), (X + HX, WL + .03, Z - HZ), (X - HX, WL + .03, Z - HZ)], '2f74c4'))]
     b.water = dict(y=WL, x=HX, z=HZ); CH = lin('dfe4e6'); T3 = 3 if far else 6
     def ladder(x, z, n):
         n = v3(*n); s = np.cross(UP, n)

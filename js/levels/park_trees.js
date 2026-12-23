@@ -41,7 +41,7 @@ async function load() {
 
 // ---------------------------------------------------------------- how they're drawn
 const U = { tP: { value: null }, tQ: { value: null }, tLeaf: { value: null }, tFar: { value: null }, tFace: { value: null }, uEye: { value: new THREE.Vector3() }, uCut: { value: new THREE.Vector4(NEAR, MID, BAND, CLOSE) }, uT: WIND.time, uD: WIND.dir, uS: WIND.strength };
-const LEAF = [[1.0, 1.0, 1.25, 0.56], [0.58, 0.61, 0.68, 0.45], [0.98, 0.83, 0.62, 1.0], [0.76, 0.82, 1.05, 0.5], [0.76, 0.78, 0.95, 0.58], [0.85, 0.8, 0.7, 0.95], [1.12, 1.0, 1.0, 0.38], [1.2, 1.02, 0.72, 0.62], [0.68, 0.72, 0.85, 0.5], [0.68, 0.72, 0.85, 0.5], [0.9, 0.58, 0.7, 0.62]];
+const LEAF = [[1.12, 1.04, 0.92, 0.7], [0.58, 0.61, 0.68, 0.45], [0.96, 0.9, 0.95, 1.0], [0.76, 0.82, 1.05, 0.5], [0.76, 0.78, 0.95, 0.58], [0.85, 0.8, 0.7, 0.95], [1.12, 1.0, 1.0, 0.38], [1.2, 1.02, 0.72, 0.62], [0.68, 0.72, 0.85, 0.5], [0.68, 0.72, 0.85, 0.5], [0.9, 0.58, 0.7, 0.62]];
 const COMMON = `attribute vec4 at, how; uniform vec3 uEye; uniform vec4 uCut; varying vec3 vTree, vSun;
 // at: where it stands, its size.  how: which way round it is, its kind, its own tint, how far its changes are pushed out (big ones further; less than nothing: pressed flat)
 // (LEAF: each kind's own colour on top of its leaves', and how much sun its leaves take)
