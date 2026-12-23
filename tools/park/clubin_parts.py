@@ -22,8 +22,9 @@ def chair(h, cushion=True, k=0):
         h.box(-.24, .835, -.3, .24, .9, -.265); h.wear('plaster', (58, 46, 36), .3); h.bar((-.2, .83, -.265), (.2, .47, -.21), .028, .006, (0, 0, 1)); h.bar((.2, .83, -.265), (-.2, .47, -.21), .028, .006, (0, 0, 1))
         if cushion: h.wear('cloth', NAVY, 0, m=.2); h.box(-.19, .46, -.17, .19, .515, .19)
         return
+    h.wear('wood', DARK, .36, m=1.5)
     for s in (-1, 1): h.tube(smooth([(s * .205, 0, -.265), (s * .2, .24, -.215), (s * .203, .47, -.2), (s * .211, .68, -.238), (s * .214, .858, -.293), (s * .2145, .876, -.297)], 2), .0165, n, k=[1] * 9 + [.96, .6])      # (each back leg goes up and is the back's post)
-    a = np.r_[-1, -.985, -.93, np.linspace(-.8, .8, 7), .93, .985, 1]; h.sweep([(q * .25, .868, -.262 - .05 * (1 - q * q)) for q in a], [(x * .5, y) for x, y in rounded(.05, .072, .012, 1)], k=[.45, .72, .95] + [1] * 7 + [.95, .72, .45])
+    h.wear('wood', DARK, .42, m=.5); a = np.r_[-1, -.985, -.93, np.linspace(-.8, .8, 7), .93, .985, 1]; h.sweep([(q * .25, .868, -.262 - .05 * (1 - q * q)) for q in a], [(x * .5, y) for x, y in rounded(.05, .072, .012, 1)], k=[.45, .72, .95] + [1] * 7 + [.95, .72, .45])
     h.pad(.43, .43, .034, .438, 14, .55)
     for s in (-1, 1): h.tube([(s * .175, .44, .165), (s * .182, .2, .178), (s * .185, 0, .185)], .0165, n, k=[1, .95, .8])
     h.wear('wood', DARK, .42, m=.5)      # (the bent hoops that brace the legs, front, back and sides)
@@ -248,7 +249,7 @@ def counters(h):
     for u, w, r in ((8.12, 3.62, 0), (8.38, 3.62, 0), (8.06, 3.74, -math.pi / 2), (8.06, 4.02, -math.pi / 2), (8.44, 3.74, math.pi / 2)): bracket(h, u, w, r, .17, 1.03)
 E0, E1, BL, BR = 5.40, 5.985, 2.0, 7.55     # the bar itself: its customers' edge, its staff's edge, its two ends
 def bar(h):
-    h.group = 'bar'; y = BT - .045; polished = (112, 74, 52); h.wear('plaster', BLUE, .26, m=.8)
+    h.group = 'bar'; y = BT - .045; polished = (112, 74, 52); h.wear('plaster', (56, 176, 268), .26, m=.8)
     with h.at(BL + .06, FLOOR, -5.58): h.boards((0, .13, 0), (1, 0, 0), (0, 1, 0), BR - BL - .12, y - FLOOR - .16, .1, 0, 4)
     with h.at(BL + .06, FLOOR, -7.3, ry=-math.pi / 2): h.boards((0, .13, 0), (1, 0, 0), (0, 1, 0), 1.72, y - FLOOR - .16, .1, 0, 3)
     with h.at(BR - .06, FLOOR, -5.58, ry=math.pi / 2): h.boards((0, .13, 0), (1, 0, 0), (0, 1, 0), .38, y - FLOOR - .16, .095, 0, 3)
@@ -257,7 +258,7 @@ def bar(h):
     h.wear('plaster', (34, 34, 38), .2); h.box(BL + .1, FLOOR, -5.94, BR - .08, y, -5.95); h.wear('plaster', (52, 54, 58), .3); h.box(2.62, .62, -5.95, BR - .1, .65, -6.12) if not h.far else None      # (its back, and the shelf the staff keep the glasses on)
     slab(h, [(BL, E0), (BR, E0), (BR, E1), (BL + .62, E1), (BL + .62, 7.35), (BL, 7.35)], BT, .045, tint=polished, edge=(158, 98, 62), gloss=.88, dots=70, group='top')
     h.solid((BL + BR) / 2, -(5.55 + E1) / 2, BR - BL, E1 - 5.5, BT); h.solid(BL + .31, -6.67, .62, 1.38, BT)
-    h.wear('plaster', (226, 188, 122), .84, METAL); n = 8 if h.far else 14; rw = E0 - .054; ry = BT - .044; h.tube([(BL + .02 + i * (BR - BL - .04) / 6, ry, -rw) for i in range(7)], .0245, n)      # (the brass rail along its edge, and its collars)
+    h.wear('leather', (222, 180, 114), .8, METAL, m=.45); n = 8 if h.far else 14; rw = E0 - .054; ry = BT - .044; h.tube([(BL + .02 + i * (BR - BL - .04) / 6, ry, -rw) for i in range(7)], .0245, n)      # (the brass rail along its edge, and its collars)
     for u in np.arange(6.15 - .86 * 4, BR, .86):
         with h.at(u, ry, -rw, rz=math.pi / 2): h.lathe([(.0245, -.013), (.032, -.012), (.0345, -.004), (.0345, .004), (.032, .012), (.0245, .013)], n)
         if not h.far: h.tube(smooth([(u, ry - .02, -rw - .004), (u, ry - .055, -rw - .03), (u, ry - .062, -rw - .08), (u, ry - .062, -5.6)], 2), .012, 7, caps=False)

@@ -55,9 +55,9 @@ def lifted(M, L, y=2.24, x=7.0, k=.5):
     from PIL import ImageDraw
     H, W = L.shape[:2]; m = Image.new('L', (W, H)); d = ImageDraw.Draw(m); I = M['I']; q = I[(M['LM'][I][:, :, 0] >= 0).all(1) & (M['P'][I][:, :, 1] > y - .1).all(1) & (M['P'][I][:, :, 0] > x).all(1)]
     for t in M['LM'][q] * [W, H]: d.polygon([tuple(p) for p in t], fill=255, outline=255)
-    m = np.asarray(m) > 0; b = L.max(2); ref = np.quantile(b[m], .8); f = np.where(m & (b < ref), (np.maximum(b, .02) / ref) ** (k - 1), 1); print('lifted', int(m.sum()), 'dots of light up to', round(float(ref), 2)); return L * f[..., None]
+    m = np.asarray(m) > 0; b = L.max(2); ref = np.quantile(b[m], .8); f = np.where(m & (b < ref), np.maximum((np.maximum(b, .02) / ref) ** (k - 1), .76 * ref / np.maximum(b, .02)), 1); print('lifted', int(m.sum()), 'dots of light up to', round(float(ref), 2)); return L * f[..., None]
 def raised(M, L, y=2.24, x=7.0, k=.5):      # (the same for the corners that carry their own)
-    m = (M['P'][:, 1] > y) & (M['P'][:, 0] > x) & (M['LM'][:, 0] < 0); b = L.max(1); ref = np.quantile(b[m], .7); return L * np.where(m & (b < ref), (np.maximum(b, .02) / ref) ** (k - 1), 1)[:, None]
+    m = (M['P'][:, 1] > y) & (M['P'][:, 0] > x) & (M['LM'][:, 0] < 0); b = L.max(1); ref = np.quantile(b[m], .7); b = np.maximum(b, 1e-3); q = L / b[:, None]; q[b < .1 * ref] = np.median(q[m], 0); return np.where(m[:, None] & (b < ref)[:, None], q * np.maximum(ref * (b / ref) ** k, .76 * ref)[:, None], L)
 def pack():
     Z = np.load(os.path.join(C.WORK, 'clubin_light.npz')); Z = {k: Z[k] for k in Z.files}; w = {**C.MIX, **json.loads(os.environ.get('MIX', '{}'))}; v = sum(Z['v_' + k] * w[k] / (C.MIX[k] if k not in ('sun', 'bounce') else 1) for k in w); Z['lm'] = sum(Z['p_' + k] * w[k] / (C.MIX[k] if k not in ('sun', 'bounce') else 1) for k in w); Z['near'], Z['far'] = v[:int(Z['n'])], v[int(Z['n']):]; files = {}; files['clubin.tex'], solids = shapes(Z); Z['lm'] = lifted(C.LIT[0], Z['lm'])
     art = np.stack([np.asarray(C.PICS[n].convert('RGB'))[::-1] for n in A.LAYERS]); S = art.shape[1]; lm = root(Z['lm'], C.HDR); env = root(Z['env'], C.ENV); jobs = []

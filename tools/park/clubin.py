@@ -12,7 +12,7 @@ import clubin_art as A, clubspec as CS
 PICS = A.art()
 import clubin_kit as K, clubin_parts as P
 LM = 1024; HDR, ENV = 12.0, 10.0      # (the light picture's size; how bright its brightest is, and the all-round pictures': kept as square roots)
-MIX = dict(day=1.0, up=1.0, lamps=1.0, bar=1.0, sun=.5, bounce=.5)      # (how much of each kind of light: each is worked out on its own, so they can be balanced against the photos without doing it all again)
+MIX = dict(day=1.0, up=1.0, lamps=1.0, bar=1.0, sun=.38, bounce=.5)      # (how much of each kind of light: each is worked out on its own, so they can be balanced against the photos without doing it all again)
 EYES = [(1.4, 1.3, .6), (6.0, 1.45, 5.0)]      # (the two places it's seen all round from: over the tables, over the bar: u, y, w)
 
 def heap(far):
