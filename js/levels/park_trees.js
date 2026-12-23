@@ -18,10 +18,10 @@ import { SUN, LIGHTS as SUNLIT, shade } from './outsun.js';
 import { canAstc } from '../famtex.js';
 import { PHONE, antialias } from '../quality.js';
 import { WIND } from '../wind.js';
-import { KINDS, NEARQ, MIDQ, SMALLQ, SMALL, SHEET, FARSHEET } from './park_treeshape.js';
+import { KINDS, NEARQ, MIDQ, SMALLQ, SMALL, SHEET, FARSHEET, HOLLOW } from './park_treeshape.js';
 export { KINDS };
 
-/*<files>*/const FILES = {"trees.tex": "b4485e23", "trees.web": "e6f09048"};/*</files>*/
+/*<files>*/const FILES = {"trees.tex": "507ecd82", "trees.web": "46ce1a2f"};/*</files>*/
 const N = KINDS.length, ROWN = NEARQ * 4 / 1024, ROWM = MIDQ * 4 / 1024, ROWS = SMALLQ * 4 / 1024, NUMBER = Object.fromEntries(KINDS.map((k, i) => [k.id, i]));
 const NEAR = 24, MID = 62, BAND = 5, CLOSE = 13, SBAND = 2.5, SLIM = PHONE || /Quest|OculusBrowser/i.test(navigator.userAgent), FEW = SLIM ? 5 : 9, MANY = SLIM ? 40 : 64, LOTS = SLIM ? 120 : 230;      // (metres, for a tree 7 m tall; how far each change is spread over. CLOSE, SBAND: the small ones. How many of each at the most, LOTS all round you, before they start changing sooner; fewer on phones and headsets)
 const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format, 8: THREE.RGBA_ASTC_8x8_Format }, num = (v) => (+v).toFixed(4);
@@ -41,8 +41,11 @@ async function load() {
 
 // ---------------------------------------------------------------- how they're drawn
 const U = { tP: { value: null }, tQ: { value: null }, tLeaf: { value: null }, tFar: { value: null }, tFace: { value: null }, uEye: { value: new THREE.Vector3() }, uCut: { value: new THREE.Vector4(NEAR, MID, BAND, CLOSE) }, uT: WIND.time, uD: WIND.dir, uS: WIND.strength };
+const LEAF = [[1.3, 1.5, 2.2, 0.95], [0.8, 0.97, 1.7, 0.9], [1.9, 1.75, 2, 1.5], [1.1, 1.25, 1.9, 0.95], [1.1, 1.15, 1.6, 1.1], [1.6, 1.7, 2.2, 1.5], [1.25, 1.4, 2.3, 1], [1.2, 1.2, 1.5, 1.5], [1.1, 1.25, 1.8, 1], [1.1, 1.25, 1.8, 1], [1.3, 1.2, 1.5, 1.2]];
 const COMMON = `attribute vec4 at, how; uniform vec3 uEye; uniform vec4 uCut; varying vec3 vTree, vSun;
 // at: where it stands, its size.  how: which way round it is, its kind, its own tint, how far its changes are pushed out (big ones further; less than nothing: pressed flat)
+// (LEAF: each kind's own colour on top of its leaves', and how much sun its leaves take)
+const vec4 LEAF[${N}] = vec4[${N}]( ${LEAF.map(k => `vec4( ${k.map(num).join(', ')} )`).join(', ')} );
 vec3 tone( float t ) { float a = fract( t * 7.31 ), b = fract( t * 3.17 + 0.37 ); return ( 0.88 + 0.24 * a ) * vec3( 0.93 + 0.17 * b, 1.0, 1.05 - 0.17 * b ); }
 // (where the light that gets to this spot comes into the tree: that's where it's asked whether something else's shade is over it. Its own shade is in the way its leaves face, and in its hollows)
 vec3 sunward( vec3 p, float wide ) { const vec3 S = vec3( ${SUN.toArray().map(num).join(', ')} ); vec2 o = p.xz - at.xz; vec2 h = S.xz; float a = dot( h, h ), b = dot( o, h ), c = dot( o, o ) - wide * wide; return p + S * max( 0.0, ( - b + sqrt( max( 0.0, b * b - a * c ) ) ) / a ) - OSUP; }
@@ -60,16 +63,16 @@ const PLACE = `
   if ( d < 60.0 ) { float ph = pp.x * 0.37 + pp.z * 0.29, g = uS * ( 0.55 + 0.45 * sin( dot( pp.xz, uD ) * 0.23 - uT * 1.7 ) * ( 0.6 + 0.4 * sin( pp.x * 0.047 - pp.z * 0.061 + uT * 0.41 ) ) ), rock = sin( uT * 1.3 + ph ) * 0.6 + sin( uT * 0.71 + ph * 1.9 ) * 0.4;
     float by = hi * hi * ( small ? ( kind < 7.5 ? 0.075 : 0.022 ) : 0.0024 ) * leafy + ( kind > 1.5 && kind < 2.5 ? leafy * 0.05 * sin( uT * 1.1 + own * 9.0 + hi * 0.8 ) : 0.0 ); pp.xz += uD * by * g * ( 0.55 + 0.45 * rock ) + vec2( - uD.y, uD.x ) * by * 0.3 * g * sin( uT * 0.93 + ph * 1.3 );
     pp += leafy * 0.012 * ( 0.3 + g ) * smoothstep( 30.0, 12.0, d ) * vec3( sin( uT * 5.3 + pp.x * 7.1 + pp.y * 5.3 ), 0.45 * sin( uT * 6.7 + pp.z * 6.1 ), cos( uT * 4.9 + pp.z * 6.9 + pp.y * 4.7 ) ); }
-  vLeaf = vec2( q.yz ) / vec2( ${num(SHEET[0])}, ${num(SHEET[1])} ); vTree = tone( how.z ) * ( pk.w / 8192.0 ); vSun = vec3( osShade( sunward( pp, WIDE[ int( kind + 0.5 ) ] * at.w ) ), 0.0, 0.0 );`;
-const FARV = `varying vec2 vLeaf; varying vec3 vR, vF, vUp; varying float vCome; ` + COMMON + `
+  vLeaf = vec2( q.yz ) / vec2( ${num(SHEET[0])}, ${num(SHEET[1])} ); vec4 lf = LEAF[ int( kind + 0.5 ) ]; float hol = pk.w / 8192.0; vTree = tone( how.z ) * lf.rgb * pow( hol, ${num(HOLLOW[0])} ); vSun = vec3( osShade( sunward( pp, WIDE[ int( kind + 0.5 ) ] * at.w ) ) * lf.w * pow( hol, ${num(HOLLOW[1])} ), 0.0, 0.0 );`;
+const FARV = `varying vec2 vLeaf; varying vec3 vR, vF, vUp; varying float vCome, vGlow; ` + COMMON + `
 const vec4 FR[${N}] = vec4[${N}]( ${KINDS.map((k) => `vec4( ${num(k.far[0])}, ${num(k.far[1])}, ${num(-0.02 * k.h)}, 0.0 )`).join(', ')} ), FA[${N}] = vec4[${N}]( ${KINDS.map((k) => `vec4( ${k.pic.map(num).join(', ')} )`).join(', ')} );`;
 const FARPLACE = `
   int kd = int( how.y + 0.5 ); vec4 fr = FR[ kd ], fa = FA[ kd ]; bool small = how.y > ${num(SMALL - 0.5)}; vec2 to = uEye.xz - at.xz; float d = length( to ), dn = d / how.w; to /= max( d, 0.01 ); vec2 co = vec2( gl_VertexID == 1 || gl_VertexID == 2 ? 1.0 : 0.0, gl_VertexID > 1 ? 1.0 : 0.0 );
   float turn = atan( to.x, to.y ) - how.x, side = mod( floor( turn / ${num(Math.PI / 4)} + 0.5 ), 8.0 ), flip = side > 3.5 ? - 1.0 : 1.0; if ( side > 3.5 ) side -= 4.0;
   vCome = small ? smoothstep( uCut.w - ${num(SBAND)}, uCut.w, dn ) * ( 1.0 - smoothstep( 300.0, 380.0, d ) ) : smoothstep( uCut.y - uCut.z, uCut.y, dn ); vec3 right = vec3( to.y, 0.0, - to.x ); vec2 sz = fr.xy * at.w * ( vCome > 0.0 ? 1.0 : 0.0 ); vec3 pp = at.xyz + right * ( co.x - 0.5 ) * sz.x + vec3( 0.0, fr.z * at.w * ( vCome > 0.0 ? 1.0 : 0.0 ) + co.y * sz.y, 0.0 ), pn = vec3( to.x, 0.0, to.y );
-  vLeaf = vec2( fa.x + side * fa.z + ( flip > 0.0 ? co.x : 1.0 - co.x ) * ( fa.z - 3.0 ) + 1.5, fa.y + ( 1.0 - co.y ) * ( fa.w - 3.0 ) + 1.5 ) / vec2( ${num(FARSHEET[0])}, ${num(FARSHEET[1])} ); vR = normalize( mat3( viewMatrix ) * right ) * flip; vF = normalize( mat3( viewMatrix ) * pn ); vUp = normalize( viewMatrix[ 1 ].xyz ); vTree = tone( how.z ); vSun = sunward( pp + pn * WIDE[ kd ] * at.w * 0.5, WIDE[ kd ] * at.w );`;
+  vLeaf = vec2( fa.x + side * fa.z + ( flip > 0.0 ? co.x : 1.0 - co.x ) * ( fa.z - 3.0 ) + 1.5, fa.y + ( 1.0 - co.y ) * ( fa.w - 3.0 ) + 1.5 ) / vec2( ${num(FARSHEET[0])}, ${num(FARSHEET[1])} ); vR = normalize( mat3( viewMatrix ) * right ) * flip; vF = normalize( mat3( viewMatrix ) * pn ); vUp = normalize( viewMatrix[ 1 ].xyz ); vTree = tone( how.z ) * LEAF[ kd ].rgb; vGlow = LEAF[ kd ].w * 2.0; vSun = sunward( pp + pn * WIDE[ kd ] * at.w * 0.5, WIDE[ kd ] * at.w );`;
 // (never indoors, so it needn't ask)
-const LIGHTS = SUNLIT.replace(/vec3 osP = [\s\S]*?osOut = smoothstep\([^;]*;\s*\}/, 'vec3 osP = vSun; float osOut = 1.0;'), LAMBERT = THREE.ShaderChunk.lights_lambert_pars_fragment.replace('saturate( dot( geometryNormal, directLight.direction ) )', 'saturate( dot( geometryNormal, directLight.direction ) * 0.94 + 0.06 )').replace('irradiance = dotNL * directLight.color;', 'irradiance = ( vec3( 1.7 * dotNL ) + saturate( - dot( geometryNormal, directLight.direction ) ) * vec3( 0.10, 0.11, 0.04 ) ) * directLight.color;');      // (light gets round a leaf, and a little of the way through it, golden)
+const LIGHTS = SUNLIT.replace(/vec3 osP = [\s\S]*?osOut = smoothstep\([^;]*;\s*\}/, 'vec3 osP = vSun; float osOut = 1.0;'), LAMBERT = THREE.ShaderChunk.lights_lambert_pars_fragment.replace('saturate( dot( geometryNormal, directLight.direction ) )', 'saturate( dot( geometryNormal, directLight.direction ) * 0.94 + 0.06 )').replace('irradiance = dotNL * directLight.color;', 'irradiance = ( vec3( dotNL ) + saturate( - dot( geometryNormal, directLight.direction ) ) * vec3( 0.06, 0.07, 0.025 ) ) * directLight.color;');      // (light gets round a leaf, and a little of the way through it, golden)
 const EDGE = `#ifdef ALPHA_TO_COVERAGE
   diffuseColor.a = clamp( ( diffuseColor.a - 0.5 ) / max( fwidth( diffuseColor.a ), 0.0001 ) + 0.5, 0.0, 1.0 ); if ( diffuseColor.a < 0.02 ) discard;
 #else
@@ -79,11 +82,11 @@ function make(far) {
   const m = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }); m.name = far ? 'park: far trees' : 'park: trees'; m.userData.eyeOwn = m.userData.keep = true; m.alphaTest = 0.5; m.alphaToCoverage = antialias(); m.forceSinglePass = true;
   m.onBeforeCompile = (sh) => { Object.assign(sh.uniforms, U, shade.uniforms); const field = shade.pars.replace('uniform sampler2D osField;', 'uniform highp sampler2D osField;');
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + field + HOWWIDE + (far ? FARV : VERT)).replace('#include <beginnormal_vertex>', (far ? FARPLACE : PLACE) + '\nvec3 objectNormal = pn;').replace('#include <begin_vertex>', 'vec3 transformed = pp;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vLeaf; varying vec3 vTree, vSun; ' + (far ? field : '\n#define OS_SHADE\nfloat osShade( vec3 p ) { return p.x; }\n') + (far ? 'uniform sampler2D tFar, tFace; varying vec3 vR, vF, vUp; varying float vCome;' : 'uniform sampler2D tLeaf;'))
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vLeaf; varying vec3 vTree, vSun; ' + (far ? field : '\n#define OS_SHADE\nfloat osShade( vec3 p ) { return p.x; }\n') + (far ? 'uniform sampler2D tFar, tFace; varying vec3 vR, vF, vUp; varying float vCome, vGlow;' : 'uniform sampler2D tLeaf;'))
       .replace('#include <map_fragment>', far ? `vec4 tx = texture2D( tFar, vLeaf ); { vec2 g = vLeaf * vec2( ${num(FARSHEET[0])}, ${num(FARSHEET[1])} ); g = floor( ( g + 1.7 * sin( g.yx * 0.9 ) ) / 3.5 ); float h = fract( 52.9829189 * fract( dot( g, vec2( 0.06711056, 0.00583715 ) ) ) ); if ( h >= vCome ) discard; } diffuseColor = vec4( tx.rgb * vTree, tx.a );` : 'vec4 tx = texture2D( tLeaf, vLeaf ); diffuseColor = vec4( tx.rgb * vTree, tx.a );')
-      .replace('#include <alphatest_fragment>', EDGE).replace('#include <normal_fragment_begin>', far ? 'vec3 fc = texture2D( tFace, vLeaf ).xyz * 2.0 - 1.0; vec3 normal = normalize( vR * fc.x + vUp * fc.y + vF * fc.z ); vec3 nonPerturbedNormal = normal;' : 'vec3 normal = normalize( vNormal ); vec3 nonPerturbedNormal = normal;')      // (a leaf's as light from the back as from the front)
-      .replace('#include <lights_lambert_pars_fragment>', LAMBERT).replace('#include <lights_fragment_begin>', LIGHTS); };
-  m.customProgramCacheKey = () => far ? 'park-trees-far-3' : 'park-trees-3'; return m;
+      .replace('#include <alphatest_fragment>', EDGE).replace('#include <normal_fragment_begin>', far ? 'vec3 fc = texture2D( tFace, vLeaf ).xyz; float fSun = fc.z * vGlow; fc = fc * 2.0 - 1.0; fc.z = sqrt( max( 0.0, 1.0 - dot( fc.xy, fc.xy ) ) ); vec3 normal = normalize( vR * fc.x + vUp * fc.y + vF * fc.z ); vec3 nonPerturbedNormal = normal;' : 'vec3 normal = normalize( vNormal ); vec3 nonPerturbedNormal = normal;')      // (a leaf's as light from the back as from the front)
+      .replace('#include <lights_lambert_pars_fragment>', LAMBERT).replace('#include <lights_fragment_begin>', far ? LIGHTS.replace('osShade( osP )', 'osShade( osP ) * fSun') : LIGHTS); };
+  m.customProgramCacheKey = () => far ? 'park-trees-far-4' : 'park-trees-4'; return m;
 }
 // a lot of the same few corners, each lot at its own place
 function many(quads, room, stay) { const g = new THREE.InstancedBufferGeometry(), I = new Uint16Array(quads * 6); for (let i = 0; i < quads; i++) I.set([i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3], i * 6); g.setIndex(new THREE.BufferAttribute(I, 1)); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3));
