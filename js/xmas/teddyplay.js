@@ -7,14 +7,16 @@
 //   A TREAT        hold food to his mouth: he takes it ever so gently (up on his back legs if it's high). Never chocolate, or anything with
 //                  raisins or onions in: he turns his nose up at it
 //   HIS BALL       throw it and he brings it back to your feet
+//   WATCH ME       point at him and press, like a door: he comes over and watches whatever you pick up, and fetches it when you throw it (teddyfetch.js)
 //   CALL HIM       clap, or hold an empty hand down low and squeeze: he comes running
 //   A CUDDLE       keep hold of him (either grip, or both hands) and he's in your arms. Let go and he's put down on his feet, wherever you were:
 //                  he can't be dropped, and he can't be thrown
 // On a phone or a computer: tap him to stroke him, keep tapping for his paw, then his tummy; tap him with food in your hand to give it to him;
-// tap him from across the room and he comes; GRAB picks him up, and puts him down
+// tap him from across the room (or look at him and click) and he comes, and watches what you pick up; GRAB picks him up, and puts him down
 import * as THREE from 'three';
 import { FOODS } from '../config.js';
 import { later } from '../pace.js';
+import { Fetch, NEVER } from './teddyfetch.js';
 
 const V3 = THREE.Vector3, _a = new V3(), _b = new V3(), _c = new V3(), _l = new V3(), { sin, cos, abs, min, max, hypot, atan2, exp, PI } = Math;
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x, ease = (k) => { k = clamp(k, 0, 1); return k * k * (3 - 2 * k); }, rnd = (a, b) => a + Math.random() * (b - a);
@@ -24,7 +26,6 @@ const wrap = (a) => { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; r
 const SPOTS = [['head', 0, 0.468, 0.235, 0.075, 'head', 0.55, -0.10], ['ear1L', 0.074, 0.42, 0.236, 0.055, 'ear', 0.75, 0.06], ['ear1R', -0.074, 0.42, 0.236, 0.055, 'ear', 0.75, 0.06], ['head', 0, 0.325, 0.312, 0.05, 'chin', 0.8, -0.34],
   ['chest', 0, 0.25, 0.165, 0.075, 'chest', 0.45, -0.12], ['neck1', 0, 0.355, 0.165, 0.07, 'neck', 0.5, 0], ['sp2', 0, 0.335, -0.01, 0.085, 'back', 0.35, 0], ['hips', 0, 0.32, -0.13, 0.085, 'rump', 0.3, 0], ['sp2', 0.07, 0.265, 0, 0.075, 'side', 0.5, 0], ['sp2', -0.07, 0.265, 0, 0.075, 'side', 0.5, 0], ['sp1', 0, 0.205, -0.03, 0.075, 'tummy', 0.6, 0]].map(([bone, x, y, z, r, name, lids, up]) => ({ bone, x, y, z, r, name, lids, up }));
 // (what a dog mustn't have: chocolate, raisins, onions. teddy.js has the Christmas ones)
-const NEVER = new Set(['qstreet', 'celebration', 'choc', 'selectbox', 'mincepie', 'pudding', 'muffin', 'painchoc', 'cookie', 'onionrings', 'poop']);
 const FREE = new Set(['follow', 'wander', 'beg', 'begYou', 'food', 'play']);      // (what he can be called away from: not a job of Lisa's, or his game in Nan's Hangry)
 const TOLD = 'xm_teddy_told';
 
@@ -41,6 +42,7 @@ export class Play {
     this.holding = false; this.hold = { teddy: true, hands: [null, null], flat: false, k: 0, from: new V3(), yaw0: 0, side: 1, p: new V3(), v: 0, t: 0, down: 0, dur: 0.6, x: 0, y: 0, z: 0, yaw: 0, lick: 2, to: new V3() };
     this.grip = { teddy: true, heldBy: null };
     this.ball = null; this.ballWas = null; this.throws = 0; this.bringT = rnd(35, 60); this.feedT = 0; this.noT = 0; this.sayT = 0; this.taps = 0; this.tapT = 9;
+    this.F = new Fetch(this);
     try { this.told = new Set(JSON.parse(localStorage.getItem(TOLD) || '[]')); } catch (e) { this.told = new Set(); }
   }
   get free() { const td = this.td; return !td.carriedBy && !this.holding && FREE.has(td.mode) && !td.searching && !(this.g.G && this.g.G.over); }
@@ -53,13 +55,14 @@ export class Play {
   enter(what) { const td = this.td; if (td.mode !== 'play') { td.food = null; td.eatT = null; td.setMode('play'); } this.doing = what; this.T = 0; this.since = 0; td.goal = null; td.path = null; }
   leave() { const td = this.td; this.doing = null; this.pose = null; this.rolled = 0; this.spit(false); if (td.mode === 'play') td.setMode('follow'); }
   // (he's wanted for something else: teddy.js setMode)
-  stop() { this.doing = null; this.pose = null; this.rolled = 0; if (this.holding) { this.empty(); this.holding = false; } this.spit(false); if (this.ball && !this.free) this.lose(); }
+  stop() { if (this.F.on) this.F.off(); this.doing = null; this.pose = null; this.rolled = 0; if (this.holding) { this.empty(); this.holding = false; } this.spit(false); if (this.ball && !this.free) this.lose(); }
   // here, boy!
   call() { const td = this.td; if (!this.free) return false; const p = this.g.player.head; if (hypot(td.x - p.x, td.z - p.z) < 1.0 && this.doing) { this.since = 0; return true; } if (this.roam && !this.ball && this.throws < 6) this.fetchBall(); this.enter('come'); td.idle = 'stand'; later(() => this.g.sfx('bark', td.pos, 0.4), 250); return true; }
   // in front of you, where there's room for him
   front(out, w = 0.72) { const p = this.g.player, f = p.fwd, n = hypot(f.x, f.z) || 1; out.set(p.head.x + f.x / n * w, 0, p.head.z + f.z / n * w); const nav = this.td.room.nav; if (nav) { const i = nav.nearestFree(out.x, out.z); if (i >= 0) { const c = nav.center(i); if (hypot(c.x - out.x, c.y - out.z) > 0.25) { out.x = c.x; out.z = c.y; } } } return out; }
   think(dt) {
     const td = this.td, p = this.g.player.head, dp = td.distTo(p.x, p.z), b = this.ball; this.T += dt; this.since += dt;
+    if (this.F.on && this.doing === 'here' && this.T > 1.5 && this.off > 1.2 && this.pawing <= 0 && !this.rolled && !(this.eyeing > 0)) { this.doing = 'game'; this.F.set('ready'); } if (this.doing === 'game') { this.F.think(dt); return; }      // (watching what you've got: teddyfetch.js)
     td.face = td.faceV.set(p.x, p.z); if (dp > 9 && this.doing !== 'come' && this.doing !== 'fetch' && this.doing !== 'bring') { this.leave(); return; }
     switch (this.doing) {
       case 'come': case 'bring': { this.front(_a, this.g.player.flatMode ? 1.05 : 0.68); const d = td.distTo(_a.x, _a.z);
@@ -89,7 +92,8 @@ export class Play {
   mind(dt) {
     const it = this.ball, td = this.td; if (it && (it.dead || !this.g.items.items.includes(it))) { this.ball = null; this.mouthful = false; }
     if (this.rollT > 0) { this.rollT -= dt; const p = this.g.player.head; if (this.ball && !it.heldBy && hypot(it.pos.x - p.x, it.pos.z - p.z) < 0.55) { it.vel.x *= 0.7; it.vel.z *= 0.7; } }      // (it stops at your feet, where you can see it)
-    if (this.ball) { const h = it.heldBy; if (h && !this.ballWas) { this.mouthful = false; if (this.free && td.distTo(it.pos.x, it.pos.z) < 6) this.enter('here'); } if (!h && this.ballWas && this.free) { if (it.vel.length() > 0.7) { this.g.sfx('bark', td.pos, 0.5); this.enter('fetch'); } else this.since = 0; } this.ballWas = h;
+    if (this.F.on) this.ballWas = null;      // (he's watching everything you pick up, his ball and all)
+    else if (this.ball) { const h = it.heldBy; if (h && !this.ballWas) { this.mouthful = false; if (this.free && td.distTo(it.pos.x, it.pos.z) < 6) this.enter('here'); } if (!h && this.ballWas && this.free) { if (it.vel.length() > 0.7) { this.g.sfx('bark', td.pos, 0.5); this.enter('fetch'); } else this.since = 0; } this.ballWas = h;
       if (!this.doing && !h && this.free && (this.ballT = (this.ballT || 0) + dt) > 90) { this.lose(); this.ballT = 0; } else if (this.doing || h) this.ballT = 0; }
     // now and then, when it's quiet, he brings it to you himself
     else if (this.roam && td.mode === 'follow' && !this.g.player.flatHolder?.held && (this.bringT -= dt) < 0) { this.bringT = rnd(80, 130); const p = this.g.player.head; if (td.distTo(p.x, p.z) < 7 && abs(this.floor(p.x, p.z) - this.floor(td.x, td.z)) < 0.5) { this.throws = 0; this.fetchBall(); this.enter('come'); } }
@@ -120,9 +124,10 @@ export class Play {
       if (h.extra) continue; const dx = h.pos.x - td.x, dy = h.pos.y - B.root.position.y, dz = h.pos.z - td.z, close = dx * dx + dz * dz < 0.5 && dy > -0.2 && dy < 1; const squeeze = h.grabbing && !S.was; S.was = h.grabbing;
       // an empty hand held down low, and a squeeze: here, boy!
       if (squeeze && !S.ak && !close && free && this.g.player.head.y - h.pos.y > 0.62 && h.pos.y - this.floor(h.pos.x, h.pos.z) < 0.72) { this.g.sfx('kiss', h.pos, 0.6); h.pulse(0.3, 40); this.g.words && this.g.words.show('Here, Teddy!', _a.set(h.pos.x, h.pos.y + 0.25, h.pos.z), '#ffe08a', 0.1, 1.2); this.call(); }
-      // pointed at from where you're stood (nobody has to bend down): a squeeze calls him, or he's stroked if he's by you; keep it squeezed and he's up in your arms
-      if (squeeze && !S.ak && free && h.ctrl) { RAY.ray.origin.setFromMatrixPosition(h.ctrl.matrixWorld); RAY.ray.direction.set(0, 0, -1).transformDirection(h.ctrl.matrixWorld); const d = td.rayHit(RAY.ray); S.point = d < 6 ? d : 0; S.pt = 0; } else if (S.point) { S.pt += dt; if (h.grabbing && S.pt > 0.45 && S.point < 2.6 && free) { S.point = 0; this.lift(h, hands); return; } if (!h.grabbing) { if (free && !S.on) { if (S.point > 1.6) { h.pulse(0.3, 40); this.call(); } else { this.since = 0; td.pet('tap'); h.pulse(0.3, 40); } } S.point = 0; } }
-      S.ak = h.aim && h.aim.k; if (!close) { S.on = null; S.still = 0; S.held = 0; continue; }
+      // pointed at from where you're stood, like a door (reach.js lights him up): a press and he's all yours, watching; again, and he's off duty. Keep the grip
+      // squeezed and he's up in your arms
+      if (squeeze && S.ak === 'teddy' && free) { S.point = S.ad || 0.1; S.pt = 0; S.was0 = this.F.on; if (!S.was0) this.F.start(h); } else if (S.point) { S.pt += dt; if (h.sq && S.pt > 0.45 && S.point < 2.6 && this.free) { S.point = 0; this.lift(h, hands); return; } if (!h.grabbing) { if (S.was0 && S.pt < 0.6 && this.F.on && !S.on) { this.F.end(); h.pulse(0.3, 40); } S.point = 0; } }
+      S.ak = h.aim && h.aim.k; if (S.ak === 'teddy') S.ad = h.aim.d; if (!close) { S.on = null; S.still = 0; S.held = 0; continue; }
       // which bit of him's under your hand
       let s = null, sd = 0.055; for (const q of SPOTS) { const d = B.at(q.bone, q.x, q.y, q.z, _a).distanceTo(h.pos) - q.r; if (d < sd) { sd = d; s = q; } }
       const was = S.on; S.on = s; if (s) { h.teddy = true; this.touched = true; S.still = 0; if (sd < best) { best = sd; on = s; hot = h; }
@@ -136,7 +141,7 @@ export class Play {
     this.told.add('hello');
     const td = this.td, go = clamp(h.speed / 0.12, 0, 1), first = this.off > 1.2; this.spot = s; this.off = 0; const c = cos(td.yaw), n = sin(td.yaw), lx = (h.pos.x - td.x) * c - (h.pos.z - td.z) * n; this.side = clamp(lx / 0.07, -1, 1); this.rub += dt * go; if (first) { this.rub = 0; }
     if (!free) { if (go > 0.4 && td.pet('hand')) h.pulse(0.3, 50); return; }      // (he's busy: a pet, as he goes by)
-    td.petT = max(td.petT, 0.35); td.happyT = max(td.happyT, 0.8); this.since = 0; if (first) { if (td.mode !== 'play') { const lying = td.idle === 'lie' && td.lieT > 0; this.enter('here'); td.idle = lying ? 'lie' : 'stand'; } if (td.t - (this.petAt || -9) > 7) { this.petAt = td.t; td.petCool = 0; td.pet('hand'); td.petT = 0.35; } }
+    td.petT = max(td.petT, 0.35); td.happyT = max(td.happyT, 0.8); this.since = 0; if (this.doing === 'game' && this.F.st === 'ready') { this.doing = 'here'; this.T = 0; this.F.quit(); td.idle = td.idle === 'sit' ? 'sit' : 'stand'; } if (first) { if (td.mode !== 'play') { const lying = td.idle === 'lie' && td.lieT > 0; this.enter('here'); td.idle = lying ? 'lie' : 'stand'; } if (td.t - (this.petAt || -9) > 7) { this.petAt = td.t; td.petCool = 0; td.pet('hand'); td.petT = 0.35; } }
     if (go > 0.3) { this.fuss += dt; if ((this.heartT -= dt) < 0) { this.heartT = 2.4; td.headPos(_a); _a.y += 0.12; td.heart(_a); } }
     // the spot that makes his back leg go
     if ((s.name === 'ear' || s.name === 'side' || s.name === 'tummy') && this.rub > (this.rolled ? 0.35 : 1.3) && go > 0.3 && (this.kickT -= dt) < 0) { this.kickT = 1.15; this.B.act('kick', { side: this.rolled ? (this.kickS = -(this.kickS || 1)) : this.side > 0 ? 1 : -1, again: true, dur: 1.5 }); }
@@ -158,7 +163,7 @@ export class Play {
 
   // ---------------- a cuddle ----------------
   lift(h, hands) {
-    const td = this.td, H = this.hold, P = this.g.player; if (!this.free) return; this.enter('held'); this.noPaw(); this.pose = null; this.rolled = 0; this.holding = true; this.spit(false); H.flat = !hands; H.hands[0] = H.hands[1] = null; H.k = 0; H.t = 0; H.down = 0; H.lick = 2.2; H.from.set(td.x, this.B.root.position.y, td.z); H.yaw0 = td.yaw; H.x = td.x; H.y = H.from.y; H.z = td.z; H.yaw = td.yaw;
+    const td = this.td, H = this.hold, P = this.g.player; if (!this.free) return; if (this.F.on) this.F.off(); this.enter('held'); this.noPaw(); this.pose = null; this.rolled = 0; this.holding = true; this.spit(false); H.flat = !hands; H.hands[0] = H.hands[1] = null; H.k = 0; H.t = 0; H.down = 0; H.lick = 2.2; H.from.set(td.x, this.B.root.position.y, td.z); H.yaw0 = td.yaw; H.x = td.x; H.y = H.from.y; H.z = td.z; H.yaw = td.yaw;
     if (hands) { this.take(h); for (const o of hands) if (o !== h) { const S = this.hand[hands.indexOf(o)]; if (S.on && o.grabbing && !o.held && !o.extra) this.take(o); } }
     // (across you, whichever way round he was already, with his face towards you)
     const f = P.fwd, yaw = atan2(f.x, f.z); H.side = wrap(td.yaw - yaw) > 0 ? 1 : -1; this.mid(H.p); this.g.sfx('aww', td.pos, 0.3); td.happyT = 4; for (const S of this.hand) S.held = 0; this.tell('down', 'Let go and Teddy goes back down on his feet', 4);
@@ -192,13 +197,13 @@ export class Play {
   // ---------------- a tap (a phone or a computer) ----------------
   tap(far) {
     const td = this.td, P = this.g.player; if (!this.free) { if (far) return false; td.pet('tap'); return true; }
-    const f = P.flatHolder && P.flatHolder.held; if (far) { if (!this.call()) return false; this.g.sfx('kiss', null, 0.4); this.g.touch && this.g.touch.hint('Here, Teddy!'); return true; }
+    const f = P.flatHolder && P.flatHolder.held; if (far) { const on = this.F.on; if (!this.F.toggle()) return false; this.g.touch && this.g.touch.hint(on ? 'Good boy, Teddy!' : 'Here, Teddy!'); return true; }
     if (f && f !== this.ball && this.offer(f)) { this.eat(P.flatHolder, f); return true; }
     this.taps = this.tapT < 5 ? this.taps + 1 : 1; this.tapT = 0; if (td.mode !== 'play') { this.enter('here'); td.idle = 'stand'; } this.since = 0; this.off = 0; this.spot = SPOTS[0]; this.side = Math.random() < 0.5 ? 0.6 : -0.6; td.petCool = 0; const n = this.taps;
     if (this.rolled) { td.pet('tap'); this.B.act('kick', { side: this.kickS = -(this.kickS || 1), again: true }); this.off = 0; return true; }
     if (n % 5 === 3) { this.pawing = 2.6; this.pawGo = false; this.pawWait = td.body.name === 'sit' ? 0 : 0.45; this.pawS = Math.random() < 0.5 ? 1 : -1; this.pawF = Math.random() < 0.4; this.pawH = this.flatHand(); this.pawMet = false; this.palm.copy(this.pawH.pos); td.idle = 'sit'; this.doing = 'here'; return true; }
     if (n % 5 === 0) { this.rolled = 1; this.pose = 'roll'; this.doing = 'roll'; this.T = 0; td.pet('tap'); this.g.touch && this.g.touch.hint('Tap him for a tummy rub'); return true; }
-    td.pet('tap'); if (n === 1) this.tell('tap', 'Keep tapping Teddy for his paw. GRAB picks him up!', 5); return true;
+    td.pet('tap'); if (n === 1) this.tell('tap', 'Keep tapping Teddy for his paw. GRAB picks him up!', 5); if (!this.F.on) this.F.start(null, 22); this.doing = 'here'; this.T = 0; return true;      // (and now he's watching you)
   }
   // (a hand that isn't there, for his paw: just in front of him, your side)
   flatHand() { const td = this.td, s = this.pawS, y = this.pawF ? 0.42 : 0.26, f = this.fh || (this.fh = { pos: new V3() }); f.pos.set(td.x + sin(td.yaw) * 0.30 + cos(td.yaw) * 0.05 * s, this.B.root.position.y + y, td.z + cos(td.yaw) * 0.30 - sin(td.yaw) * 0.05 * s); return f; }
@@ -211,14 +216,15 @@ export class Play {
     const td = this.td; this.dt = dt; this.t += dt; this.sayT -= dt; this.pawT -= dt; this.feedT -= dt; this.noT -= dt; this.clapT = (this.clapT || 0) - dt; this.off += dt; this.tapT += dt; if (this.landT > 0 && (this.landT -= dt) <= 0 && this.pose === 'land') this.pose = null;
     if (this.holding && (td.carriedBy || td.mode !== 'play')) { this.empty(); this.holding = false; }
     if (this.holding) this.carry(dt); if (this.mouthful) this.inMouth(); if (!this.holding) { this.mind(dt); this.paws(dt); }
+    if (this.F.on) this.F.update(dt); this.F.marked(dt);
     if (this.off > 0.6) this.fuss = max(0, this.fuss - dt * 0.7);
     // (what he's looking at: your hand, what's in it, or away from something he shouldn't have)
-    this.eyeing = (this.eyeing || 0) - dt; if (this.eyeing <= 0 && (this.pose === 'up' || this.pose === 'beg')) this.pose = null; if (this.away > 0) { this.away -= dt; const a = td.yaw + this.awayS * 1.2; this.lk.set(td.x + sin(a), this.B.root.position.y + 0.3, td.z + cos(a)); this.look = this.lk; this.pose = null; } else if (this.holding) this.look = this.g.player.head; else if (this.pawing > 0 && this.pawH) this.look = this.lk; else if (this.doing === 'fetch' && this.ball) this.look = this.ball.pos; else if (this.ball && this.ball.heldBy && this.doing === 'here') this.look = this.ball.pos; else if (this.eyeing <= 0) this.look = null;
+    this.eyeing = (this.eyeing || 0) - dt; if (this.eyeing <= 0 && (this.pose === 'up' || this.pose === 'beg')) this.pose = null; if (this.away > 0) { this.away -= dt; const a = td.yaw + this.awayS * 1.2; this.lk.set(td.x + sin(a), this.B.root.position.y + 0.3, td.z + cos(a)); this.look = this.lk; this.pose = null; } else if (this.holding) this.look = this.g.player.head; else if (this.doing === 'game') this.look = this.F.lookAt(); else if (this.pawing > 0 && this.pawH) this.look = this.lk; else if (this.doing === 'fetch' && this.ball) this.look = this.ball.pos; else if (this.ball && this.ball.heldBy && this.doing === 'here') this.look = this.ball.pos; else if (this.eyeing <= 0) this.look = null;
     // how much he's enjoying it
     const on = this.off < 0.25, s = this.spot, r = 1 - exp(-dt * (on ? 4 : 2.2)), h = this.holding && !this.hold.down; this.lids += ((on && s ? s.lids : h ? 0.14 : 0) - this.lids) * r; this.lean += ((on ? this.side : 0) - this.lean) * r; this.leanY += ((on && s ? s.up : 0) - this.leanY) * r; this.busy = on || this.pawing > 0 || this.rolled > 0 || this.eyeing > 0;
     // the first time you're near him
     if (this.roam && !this.told.has('hello') && this.t > 6 && this.free && !this.g.player.flatMode) { const p = this.g.player.head; if (td.distTo(p.x, p.z) < 1.5 && td.speed < 0.1) this.tell('hello', 'You can stroke Teddy: put your hand on him', 4); }
   }
-  dispose() { this.empty(); this.holding = false; this.ball = null; }
+  dispose() { this.F.dispose(); this.empty(); this.holding = false; this.ball = null; }
 }
 const RAY = new THREE.Raycaster();

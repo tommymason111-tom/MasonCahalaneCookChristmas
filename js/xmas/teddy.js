@@ -18,6 +18,7 @@ import { FOODS } from '../config.js';
 import { blobTex } from '../textures.js';
 import { Body, startTeddy } from './teddybody.js';
 import { Play } from './teddyplay.js';
+import { Voice } from './teddyvoice.js';
 startTeddy();      // (on his way as soon as the page is)
 
 const TAU = Math.PI * 2;
@@ -59,7 +60,8 @@ export class Teddy {
     this.at = { x: 0, y: 0, z: 0, yaw: 0, speed: 0, lean: 0, held: false, eye: null, floor: (x, z) => clamp(floorAt(x, z), this.at.y - 0.17, this.at.y + 0.17) };      // (what his body's told: where he is, and what's under each paw)
     this.look = new THREE.Vector3(); this.lookT = 0; this.lookAt = null; this.actT = rnd(4, 9); this.lieT = 0; this.wagPh = 0;
     this.mode = 'follow'; this.modeT = 0; this.idle = 'stand'; this.idleT = 3; this.stillT = 0;
-    this.goal = null; this.goalV = new THREE.Vector2(); this.path = null; this.pathGoal = new THREE.Vector2(1e9, 1e9); this.repathT = 0; this.wantSpeed = 0; this.arriveR = 0.3;
+    this.goal = null; this.back = false; this.spin = 0; this.goalV = new THREE.Vector2();      // (back: going backwards; spin: round and round on the spot)
+    this.path = null; this.pathGoal = new THREE.Vector2(1e9, 1e9); this.repathT = 0; this.wantSpeed = 0; this.arriveR = 0.3;
     this.face = null; this.faceV = new THREE.Vector2();
     this.kissT = rnd(25, 45); this.wanderT = rnd(55, 90); this.begT = rnd(70, 110); this.foodT = 0; this.petCool = 0; this.lineCool = 0; this.wagK = 0.5; this.happyT = 0; this.petT = 0;
     this.probe = { t: 0, x: 0, z: 0 };
@@ -69,7 +71,8 @@ export class Teddy {
     const lisa = this.lisa(); const p0 = lisa ? this.ownerPos(_v) : _v.set(room.start.x, 0, room.start.z);
     this.place(p0.x + 0.6, p0.z + 0.4);
     // (his mouth goes with his bark, whoever it was that made him bark)
-    const say = g.sfx; g.sfx = (n, at, v) => { if (at && (n === 'bark' || n === 'munch') && Math.abs(at.x - this.x) < 0.6 && Math.abs(at.z - this.z) < 0.6) { if (n === 'bark') body.act('bark', { again: true }); else if (body.name !== 'eat') body.act('chew', { dur: 0.6, again: true }); } return say(n, at, v); };
+    // (and it's a real dog's bark, once it's been fetched: teddyvoice.js)
+    const say = g.sfx; this.voice = new Voice(this, say); g.sfx = (n, at, v) => { if (at && (n === 'bark' || n === 'munch') && Math.abs(at.x - this.x) < 0.6 && Math.abs(at.z - this.z) < 0.6) { if (n === 'bark') return this.voice.say('bark', Math.min(1.1, (v ?? 1) * 2.2)); if (body.name !== 'eat') body.act('chew', { dur: 0.6, again: true }); } return say(n, at, v); };
     this.play = new Play(this);
     this.pose(0, true);
   }
@@ -253,7 +256,8 @@ export class Teddy {
 
   // ---------------- moving: along the nav grid, out of the furniture, out of your way ----------------
   move(dt) {
-    const nav = this.room.nav; let tx = 0, tz = 0, want = 0;
+    if (this.spin) { this.yaw = wrap(this.yaw + this.spin * dt); this.speed += (0.7 - this.speed) * Math.min(1, dt * 9); this.x += Math.sin(this.yaw) * this.speed * dt; this.z += Math.cos(this.yaw) * this.speed * dt; this.stillT = 0; this.constrain(); return; }
+    const nav = this.room.nav, turn = this.back ? Math.PI : 0; let tx = 0, tz = 0, want = 0;
     if (this.goal && this.petT <= 0) {
       const G = this.goal, dG = this.distTo(G.x, G.y);
       if (dG <= this.arriveR) this.stop();
@@ -269,18 +273,18 @@ export class Teddy {
         tx = wp.x - this.x; tz = wp.y - this.z; const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l;
         want = Math.min(this.wantSpeed, Math.max(0.35, dG * 1.6));
         // (turning a long way: slow, turn, then go)
-        const dy = Math.abs(wrap(Math.atan2(tx, tz) - this.yaw)); if (dy > 1.3) want *= 0.35;
+        const dy = Math.abs(wrap(Math.atan2(tx, tz) + turn - this.yaw)); if (dy > 1.3) want *= 0.35;
         // stuck? a nudge and a fresh route
-        this.probe.t += dt; if (this.probe.t > 1.4) { if (Math.hypot(this.x - this.probe.x, this.z - this.probe.z) < 0.12) { this.path = null; this.x += rnd(-0.06, 0.06); this.z += rnd(-0.06, 0.06); this.stuckN = (this.stuckN || 0) + 1; if (this.stuckN > 4) { this.stuckN = 0; this.stop(); if (this.mode !== 'follow') this.setMode('follow'); } } else this.stuckN = 0; this.probe.t = 0; this.probe.x = this.x; this.probe.z = this.z; }
+        this.probe.t += dt; if (this.probe.t > 1.4) { if (Math.hypot(this.x - this.probe.x, this.z - this.probe.z) < 0.12) { this.path = null; this.x += rnd(-0.06, 0.06); this.z += rnd(-0.06, 0.06); this.stuckN = (this.stuckN || 0) + 1; if (this.stuckN > 4) { this.stuckN = 0; this.stop(); if (this.play.doing === 'game') this.play.F.jam = true; else if (this.mode !== 'follow') this.setMode('follow'); } } else this.stuckN = 0; this.probe.t = 0; this.probe.x = this.x; this.probe.z = this.z; }
       }
     }
     // speed eased (a dog gets going quickly and stops quickly)
     const k = 1 - Math.exp(-dt * (want > this.speed ? 5 : 7));
     this.speed += (want - this.speed) * k;
-    if (want > 0) { const ty = Math.atan2(tx, tz); this.yaw += wrap(ty - this.yaw) * Math.min(1, dt * 7); }
+    if (want > 0) { const ty = Math.atan2(tx, tz) + turn; this.yaw += wrap(ty - this.yaw) * Math.min(1, dt * 7); }
     else if (this.face) { const ty = Math.atan2(this.face.x - this.x, this.face.y - this.z), dy = wrap(ty - this.yaw); if (Math.abs(dy) > 0.15) this.yaw += dy * Math.min(1, dt * 3.5); }
     let sp = this.speed; if (sp < 0.01) sp = 0;
-    this.vx = Math.sin(this.yaw) * sp; this.vz = Math.cos(this.yaw) * sp;
+    if (turn) sp = -sp; this.vx = Math.sin(this.yaw) * sp; this.vz = Math.cos(this.yaw) * sp;
     this.x += this.vx * dt; this.z += this.vz * dt;
     if (want > 0 || this.speed > 0.05) this.stillT = 0;
     // out of your way, and out of everyone else's (he steps aside; you never bump into him)
@@ -314,16 +318,16 @@ export class Teddy {
     // the tail: up and wagging, faster when he's happy
     this.wagK += ((happy ? 1 : idle === 'lie' ? 0.1 : idle === 'move' ? 0.42 : idle === 'beg' || idle === 'up' ? 0.7 : 0.3) - this.wagK) * Math.min(1, dt * 3); W.happy = clamp(this.wagK, 0, 1); W.wag = null;
     // his mouth: open a bit round whatever's in it; tongue out when he's been running about, or he's pleased
-    const full = this.t - (this.mouthT ?? -9) < 0.12 && this.mode !== 'food' && this.mode !== 'follow' || this.play.mouthful; this.puff = clamp((this.puff || 0) + dt * (sp > 1.4 ? 0.3 : sp > 0.7 ? 0.05 : -0.12), 0, 1);
-    W.mouth = full ? 0.32 : 0; W.pant = full || idle === 'sniff' || idle === 'eat' || W.pose === 'curl' || W.pose === 'rest' ? 0 : clamp(Math.max(this.puff * 1.6 - 0.25, happy ? 0.7 : 0, idle === 'beg' ? 0.35 : 0), 0, 1);
-    W.ears = idle === 'beg' || idle === 'up' ? 0.5 : happy ? -0.1 : 0; W.sniff = this.mode === 'wander' && sp < 1 && idle === 'move' ? 0.5 : 0; W.lids = this.play.lids; W.lean = this.play.lean; W.leanY = this.play.leanY;
+    const full = this.t - (this.mouthT ?? -9) < 0.12 && this.mode !== 'food' && this.mode !== 'follow' || this.play.mouthful || this.play.F.has; this.puff = clamp((this.puff || 0) + dt * (sp > 1.4 ? 0.3 : sp > 0.7 ? 0.05 : -0.12), 0, 1);
+    W.mouth = full ? 0.32 : 0; W.pant = full || this.play.F.shutUp || idle === 'sniff' || idle === 'eat' || W.pose === 'curl' || W.pose === 'rest' ? 0 : clamp(Math.max(this.puff * 1.6 - 0.25, happy ? 0.7 : 0, idle === 'beg' ? 0.35 : 0), 0, 1);
+    W.ears = this.play.F.on ? (this.play.F.w.x ? 0.75 : 0.5) : idle === 'beg' || idle === 'up' ? 0.5 : happy ? -0.1 : 0; W.sniff = this.mode === 'wander' && sp < 1 && idle === 'move' ? 0.5 : 0; W.lids = this.play.lids; W.lean = this.play.lean; W.leanY = this.play.leanY;
     this.lookAbout(dt, idle); this.fidget(dt, idle, held, happy);
     // where he stands: halfway between what's under his front paws and what's under his back ones, tipped to match (over a kerb or up a step his
     // front end goes first, and each paw's on its own bit of floor). A bigger drop than he could stand across isn't a step
     const A = this.at, f0 = floorAt(this.x, this.z), hx = Math.sin(this.yaw) * 0.17, hz = Math.cos(this.yaw) * 0.17, near = (f) => Math.abs(f - f0) < 0.2 ? f : f0, ff = near(floorAt(this.x + hx, this.z + hz)), fb = near(floorAt(this.x - hx, this.z - hz)); let fy = (ff + fb) / 2 - Math.abs(ff - fb) * 0.2;      // (a little lower across a step, so the back ones reach)
     const flat = idle !== 'move' && idle !== 'stand' && idle !== 'wiggle' && idle !== 'sniff' && idle !== 'eat' || !!P, lean = flat ? 0 : -Math.atan2(ff - fb, 0.34); if (flat) fy = Math.max(f0, ff, fb); this.slope = snap ? lean : (this.slope || 0) + (lean - (this.slope || 0)) * (1 - Math.exp(-dt * 12));
     const was = this.root.position; if (!snap && was.y > fy && Math.hypot(was.x - this.x, was.z - this.z) < 0.5) fy = clamp(fy, was.y - dt * 1.6, was.y + dt * 2.2);
-    A.x = this.x; A.y = fy; A.z = this.z; A.yaw = this.yaw; A.speed = sp; A.lean = this.slope; A.held = held; A.eye = this.g.player.head; if (snap) B.snap = true; if (this.play.holding) this.play.where(A); else if (held) A.y = this.inArms; this.blob.visible = !held; B.step(dt, A);
+    A.x = this.x; A.y = fy; A.z = this.z; A.yaw = this.yaw; A.speed = this.back ? -sp : sp; A.lean = this.slope; A.held = held; A.eye = this.g.player.head; if (snap) B.snap = true; if (this.play.holding) this.play.where(A); else if (held) A.y = this.inArms; this.blob.visible = !held; B.step(dt, A);
   }
   // who or what he's got his eye on: whoever's got the food, you when you're close, Lisa, or nobody in particular
   lookAbout(dt, idle) {
@@ -382,7 +386,7 @@ export class Teddy {
     this.think(dt);
     this.move(dt);
     this.pose(dt);
-    if (this.mode === 'fetch' && this.fetchState === 'bring') this.carryStick();
+    if (this.mode === 'fetch' && this.fetchState === 'bring') this.carryStick(); if (this.play.F.mouth.x) this.play.F.carry(dt); this.voice.update(dt);
     this.updateHearts(dt);
   }
   dispose() { this.gone = true; this.play.dispose(); this.body.dispose(); this.blob.geometry.dispose(); this.blob.material.dispose(); for (const h of this.hearts) h.material.dispose(); }
