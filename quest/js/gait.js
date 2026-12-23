@@ -188,7 +188,7 @@ export class Gait {
   doReset() {
     const r = this.r; this.reset = false; this._s = this.scales(); this.resetAt = r.frameNo;
     for (const f of this.feet) {
-      const n = this.neutral(f, r.root.x, r.root.z, r.yaw, _rk);
+      const n = this.neutral(f, r.root.x, r.root.z, r.yaw, _rk); this.clearStep(f, n);
       f.px = f.tx = f.ax = n.x; f.pz = f.tz = f.az = n.z; f.pyaw = f.tyaw = f.fyaw = n.yaw;
       f.py = f.ty = f.ay = this.floorAt(n.x, n.z) + FLOOR.up + this.leg[0].ank.y; f.stance = true; f.pitch = 0; f.w = 0;
     }
@@ -264,7 +264,7 @@ export class Gait {
     const feet = this.feet, anySwing = !feet[0].stance || !feet[1].stance;
     // stood still: only step when a foot's been left behind (turning on the spot, a shove) or one's still in the air
     let err = 0;
-    if (vb < 0.3) for (const ft of feet) { const n = this.neutral(ft, root.x, root.z, r.yaw, _rk); err = Math.max(err, Math.hypot(n.x - ft.px, n.z - ft.pz) / sx / this.kH, Math.abs(wrap(n.yaw - ft.pyaw)) * 0.4); }
+    if (vb < 0.3) for (const ft of feet) { const n = this.neutral(ft, root.x, root.z, r.yaw, _rk); err = Math.max(err, (Math.hypot(n.x - ft.px, n.z - ft.pz) - (ft.off || 0)) / sx / this.kH, Math.abs(wrap(n.yaw - ft.pyaw)) * 0.4); }
     this.need = vb > 0.07 || anySwing || err > 0.13;      // (turned ~19 deg past a planted foot: it steps round: the body waits for it, character.js turnSmooth)
     if (this.need && vb < 0.45) f = Math.max(f, 0.85 + 0.35 * clamp((err - 0.13) / 0.2, 0, 1));        // (a step on the spot is a brisk one; brisker turning a long way)
     this.f = f;
@@ -332,7 +332,19 @@ export class Gait {
     const fwdShare = mix3(0.5, 0.38, 0.32, this.run, this.spr), reach = this.leg[0].L1 + this.leg[0].L2;
     const ahead = this.vb > 0.07 ? tr + Math.min(Tst * fwdShare, 0.42 * reach / Math.max(0.1, this.vb)) : 0;
     const n = this.neutral(ft, r.root.x + this.vx * ahead, r.root.z + this.vz * ahead, yawT, _rk);
+    this.clearStep(ft, n);
     ft.tx = n.x; ft.tz = n.z; ft.tyaw = n.yaw; ft.ty = this.floorAt(n.x, n.z) + FLOOR.up + this.leg[0].ank.y;
+  }
+  // AT A STEP: a foot that would land with its toes in the riser comes down just short of it, or all the way up on it, whichever's
+  // nearer; one that would come down off a step with its heel still in it lands a little further out. (ft.off: how far it was moved)
+  clearStep(ft, n) {
+    ft.off = 0; if (!FLOOR.at || (this.r.skirt > 0 && this.r.skirt < 0.1)) return;      // (in a dress down to the floor (Lisa, Sophie) the hem hides it, and a higher step put the knee through the cloth)
+    const leg = this.leg[ft.side > 0 ? 0 : 1], sx = this._s[0], ux = Math.sin(n.yaw), uz = Math.cos(n.yaw), toe = (leg.ball.z + 0.055 * this.kH) * sx, heel = (leg.heel.z - 0.01 * this.kH) * sx;
+    const f = this.floorAt(n.x, n.z), hi = f + 0.04, up = (d) => { const y = this.floorAt(n.x + ux * d, n.z + uz * d); return y > hi && y < f + 0.3; };
+    let d = 0;
+    if (up(toe)) { let e = toe; while (e > 0.02 && up(e - 0.02)) e -= 0.02; const back = toe - e + 0.02, on = e - heel + 0.01; d = back <= on ? -back : on; }      // (e: where the riser is, ahead of the ankle)
+    else if (up(heel)) { let e = heel; while (e < -0.02 && up(e + 0.02)) e += 0.02; d = e - heel + 0.02; }
+    if (d) { d = clamp(d, -0.16, 0.16); n.x += ux * d; n.z += uz * d; ft.off = Math.abs(d); }
   }
 
   // the ankle of a planted foot, rolled to `pitch` round its heel (toes up) or its ball (heel up)

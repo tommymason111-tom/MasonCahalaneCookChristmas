@@ -511,9 +511,9 @@ const HALO_MAT = (() => { const c = document.createElement('canvas'); c.width = 
     float haS = length(instanceMatrix[0].xyz); mvPosition.xy += position.xy * haS;
     gl_Position = projectionMatrix * mvPosition;
     vec3 haC = instanceMatrix[3].xyz, haW = haC + haS * (position.x * vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]) + position.y * vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1])), haR = cameraPosition - haW; float haY = haC.y - haS * 0.043;
-    if (haW.y < haY && cameraPosition.y > haY) { vec4 haP = projectionMatrix * viewMatrix * vec4(haW + haR * min((haY - haW.y) / haR.y, 0.5 * haS / length(haR)), 1.0); gl_Position.z = haP.z / haP.w * gl_Position.w; }`); };
+    if (haW.y < haY && cameraPosition.y > haY) { vec4 haP = projectionMatrix * viewMatrix * vec4(haW + haR * min((haY - haW.y) / haR.y, 4.0 * haS / length(haR)), 1.0); gl_Position.z = haP.z / haP.w * gl_Position.w; }`); };
   // (looked down on, its lower half lies along what the food's on: the same glow in the same place, but the worktop doesn't cut it off in a straight line)
-  m.customProgramCacheKey = () => 'halo-billboard2';
+  m.customProgramCacheKey = () => 'halo-billboard3';
   return m; })();
 export const foodGlow = (t) => { HALO_MAT.opacity = 0.34 + Math.sin(t * 2.6) * 0.12; };
 const _sf = {}, _bc = new THREE.Vector3(), _bp = new THREE.Vector3();
