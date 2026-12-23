@@ -18,6 +18,7 @@
 // while that square's in. Every home, tree and parked car on the map is in far.sqs too, and drawn from there however far off it is, each plainer the further it goes.
 import * as THREE from 'three';
 import * as PM from './park_mat.js';
+import { ClubInside } from './clubin.js';
 import { HOMES, COLOURS, homeById, startHomes, loadHomes, homesMesh, putHome, glassMesh, dyedMesh } from './park_homes.js';
 import { BUILDS, startBuilds, loadBuilds, buildMesh, forgetBuilds } from './park_builds.js';
 import * as things from '../things.js'; import { windWeights } from '../wind.js';
@@ -173,6 +174,7 @@ export class Park {
 
   update(dt, cam) {
     if (this.dead) return; this.t += dt; PM.water.set(this.t * 0.02, this.t * 0.013); cam.getWorldPosition(_w); cam.getWorldDirection(_d); const x = _w.x, z = _w.z; if (this.waiting) this.waiting(x, z);
+    if (!this.club) this.club = new ClubInside(this.root); this.club.update(dt, x, z);
     if (this.ready.length) this.put(...this.ready.shift());
     if (!HOMES[0].near && !(this.again > this.t)) { this.again = this.t + 6; loadHomes().then(() => { this.dirty = true; }, () => {}); }      // (they didn't come the first time: the network)
     if (!this.farM && this.farNext < this.t) { this.farNext = this.t + 8; this.distance().catch(() => {}); }
@@ -219,6 +221,7 @@ export class Park {
     const F = s[which], u = Math.min(NG - 1.001, Math.max(0, (x - s.x + HALF) / GR)), v = Math.min(NG - 1.001, Math.max(0, (z - s.z + HALF) / GR)), a = u | 0, b = v | 0, p = u - a, q = v - b, o = b * NG + a; return ((F[o] * (1 - p) + F[o + 1] * p) * (1 - q) + (F[o + NG] * (1 - p) + F[o + NG + 1] * p) * q) * 0.05; }
   slope(which, x, z) { const e = 0.3, a = this.field(which, x + e, z), b = this.field(which, x - e, z), c = this.field(which, x, z + e), d = this.field(which, x, z - e); if (a === null || b === null || c === null || d === null) return null; const gx = a - b, gz = c - d, l = Math.hypot(gx, gz); if (l < 1e-4) return null; G2[0] = gx / l; G2[1] = gz / l; return G2; }
   push(at, r = 0.22) { let moved = false; const B = this.outer; const cx = Math.min(B.x1, Math.max(B.x0, at.x)), cz = Math.min(B.z1, Math.max(B.z0, at.z)); if (cx !== at.x || cz !== at.z) { at.x = cx; at.z = cz; moved = true; }
+    if (this.club && this.club.inside(at.x, at.z, 0.3)) { this.club.push(at, r); (this.good || (this.good = {})).x = at.x; this.good.z = at.z; return true; }
     if (this.field('walk', at.x, at.z) === null) { const g = this.good; if (g && Math.hypot(at.x - g.x, at.z - g.z) < 3) { at.x = g.x; at.z = g.z; return true; } this.good = null; return moved; }      // (that square's not here yet: a moment)
     for (let n = 0; n < 5; n++) { const f = this.field('walk', at.x, at.z); if (f === null || f >= r) break; const g = this.slope('walk', at.x, at.z); if (!g) break; const q = Math.min(1.5, r - f + 0.004); at.x += g[0] * q; at.z += g[1] * q; moved = true; }
     const s = this.last && this.last.s; if (s) for (const p of s.posts) { const dx = at.x - p.x, dz = at.z - p.z, R = r + p.r, q = dx * dx + dz * dz; if (q < R * R && q > 1e-8) { const d = Math.sqrt(q); at.x = p.x + dx / d * R; at.z = p.z + dz / d * R; moved = true; } }
@@ -228,6 +231,7 @@ export class Park {
   clear(x, z) { const f = this.field('walk', x, z); return f === null ? -9 : f; }
   road(x, z) { const B = this.outer, o = Math.max(B.x0 - x, x - B.x1, B.z0 - z, z - B.z1); if (o > 0) return -o; let f = this.field('drive', x, z); if (f === null) return -9; for (const b of this.last.s.boxes) { const dx = x - b.x, dz = z - b.z, d = Math.hypot(Math.max(0, Math.abs(dx * b.c - dz * b.s) - b.w / 2), Math.max(0, Math.abs(dx * b.s + dz * b.c) - b.d / 2)) - 0.35; if (d < f) f = d; } return f; }
   bounce(p, v, r) { const B = this.outer; let hit = false; for (const [a, lo, hi] of [['x', B.x0, B.x1], ['z', B.z0, B.z1]]) { if (p[a] < lo) { p[a] = lo; v[a] = Math.abs(v[a]) * 0.35; hit = true; } if (p[a] > hi) { p[a] = hi; v[a] = -Math.abs(v[a]) * 0.35; hit = true; } }
+    if (this.club && this.club.inside(p.x, p.z, 0.3)) return this.club.bounce(p, v, r) || hit;
     if (p.y < 3.3) { const f = this.field('walk', p.x, p.z); if (f !== null && f < r && f > -2.5) { const g = this.slope('walk', p.x, p.z); if (g) { p.x += g[0] * (r - f); p.z += g[1] * (r - f); const n = v.x * g[0] + v.z * g[1]; if (n < 0) { v.x -= g[0] * n * 1.4; v.z -= g[1] * n * 1.4; hit = true; } } } } return hit; }
   height(x, z) {
     for (const [sx, sz, nx, nz] of MAP.steps) { const dx = x - sx, dz = z - sz, b = Math.abs(dx * nx + dz * nz), a = Math.abs(dx * -nz + dz * nx), S = MAP.stepsize; if (a > S.w + 0.02 || b > S.top + S.n * S.tread) continue; const y = b < S.top ? S.h : S.h - (S.h / S.n) * (Math.floor((b - S.top) / S.tread) + 1); const g = this.ground(x, z); return Math.max(y, g); }
@@ -249,7 +253,7 @@ export class Park {
   // places to be put down at (the dev panel)
   get places() { return PLACES; }
   homesNear(x, z, r) { const L = []; for (const s of this.sq.values()) for (const h of s.homes) if (Math.hypot(h.x - x, h.z - z) < r) L.push(h); return L; }
-  dispose() { this.dead = true; for (const s of this.sq.values()) s.dispose(); this.sq.clear(); for (const r of this.rows.values()) r.dispose(); for (const m of this.many.values()) m.dispose(); if (this.dyed) for (const m of Object.values(this.dyed)) m.dispose(); if (this.farM) this.farM.geometry.dispose(); for (const g of this.own) g.dispose(); for (const o of [...this.wet, this.nameM, this.postM, this.plates]) o.geometry.dispose(); for (const o of this.wet) o.material.dispose(); this.letMat.dispose(); this.let.t.dispose(); this.postMat.dispose(); this.postM.dispose(); this.root.removeFromParent(); }
+  dispose() { this.dead = true; if (this.club) this.club.dispose(); for (const s of this.sq.values()) s.dispose(); this.sq.clear(); for (const r of this.rows.values()) r.dispose(); for (const m of this.many.values()) m.dispose(); if (this.dyed) for (const m of Object.values(this.dyed)) m.dispose(); if (this.farM) this.farM.geometry.dispose(); for (const g of this.own) g.dispose(); for (const o of [...this.wet, this.nameM, this.postM, this.plates]) o.geometry.dispose(); for (const o of this.wet) o.material.dispose(); this.letMat.dispose(); this.let.t.dispose(); this.postMat.dispose(); this.postM.dispose(); this.root.removeFromParent(); }
 }
 let CUR = null; onLeave(() => { if (!CUR) return; CUR.dispose(); CUR = null; PM.forget(); forgetBuilds(); });
 export async function openPark(scene, { x = 0, z = 0, far = 40 } = {}) { startPark(); const P = CUR = new Park(scene); await Promise.all([PM.load(), loadHomes().catch(e => console.warn('park homes', e)), P.near(x, z, far), P.distance().catch(e => { P.farNext = 5; console.warn('park, the far view', e); })]); pack('rest').catch(() => {}); P.look(x, z, 0, 1, true); P.dirty = true; return P; }

@@ -66,7 +66,7 @@ def bake(quick):
     for q in CS.WINDOWS: aim(light('AREA', (X, -q['z'], (q['sill'] + q['head']) / 2), 44 * q['w'] / 1.7, day, shape='RECTANGLE', size=q['w'] - .1, size_y=q['head'] - q['sill'] - .08), (-1, 0, -.12))
     aim(light('AREA', (CS.DOOR['x'], -CS.DOOR['z'], 1.1), 48, day, shape='RECTANGLE', size=1.8, size_y=2.0), (-1, 0, 0))
     kin[0] = 'up'      # (what the white walls and the floor by the windows throw up at the ceiling)
-    for u, l in ((4.4, 8.4), (-6.4, 13)): o = light('AREA', pf(u, 1.2, .9), 9 * l, (1, .97, .93), shape='RECTANGLE', size=3.6, size_y=l); aim(o, (0, 0, 1))
+    for u, l in ((4.4, 8.4), (-6.4, 13)): o = light('AREA', pf(u, 1.2, .9), 12.5 * l, (1, .97, .93), shape='RECTANGLE', size=3.6, size_y=l); aim(o, (0, 0, 1))
     kin[0] = 'sun'
     # the sun: low, in through the front from the far end, in stripes. Where it falls is drawn on the tops of the tables as the photo has it (u, w), and what
     # shades the rest is a card well up its way; the floor's stripes are the same ones, further along
@@ -74,7 +74,7 @@ def bake(quick):
     from shapely.geometry import Polygon, box as sq
     from shapely.ops import unary_union, triangulate
     slats = lambda u0, u1, w0, w1, pitch, gap: [Polygon([(u0, w), (u1, w - .376 * (u1 - u0)), (u1, w - .376 * (u1 - u0) + gap), (u0, w + gap)]).intersection(sq(u0, w0, u1, w1)) for w in np.arange(w0 - .3, w1 + .4 * (u1 - u0) + .3, pitch)]
-    lit = [Polygon([(.55, 1.13), (.72, 1.075), (1.0, .985), (1.5, .79), (1.5, .72), (1.06, .803), (1.5, .655), (1.5, .4), (1.12, .63), (1.04, .69), (.73, .82), (.55, .89)]), Polygon([(1.06, 1.075), (1.24, 1.055), (1.5, .925), (1.5, .87), (1.09, 1.005)])] + slats(1.62, 9.2, .1, 2.15, .165, .1) + slats(-13, -.4, .0, 2.1, .165, .1)
+    lit = [Polygon([(.55, 1.13), (.72, 1.075), (1.0, .985), (1.5, .79), (1.5, .72), (1.06, .803), (1.5, .655), (1.5, .4), (1.12, .63), (1.04, .69), (.73, .82), (.55, .89)]), Polygon([(1.06, 1.075), (1.24, 1.055), (1.5, .925), (1.5, .87), (1.09, 1.005)])] + [sq(.4, .3, 1.5, .642)] + slats(1.62, 9.2, .1, 2.15, .165, .1) + slats(-13, -.4, .0, 2.1, .165, .1)
     shade = sq(-16, -3, 14, 12).difference(unary_union(lit)); gp, gi = [], []
     for T in triangulate(shade):
         T = T.intersection(shade)
@@ -89,6 +89,7 @@ def bake(quick):
     for k in ('visible_camera', 'visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_shadow'): setattr(gob, k, k == 'visible_shadow')
     for l in [o for o in s.objects if o.type == 'LIGHT']:
         col = bpy.data.collections.new('blocks'); [col.objects.link(o) for o in (objs['flats'], objs['stuff'], *([gob] if l == sun else [objs['shell'], objs['shellv']]))]; l.light_linking.blocker_collection = col
+    o = light('SPOT', pf(1.62, 1.35, -.05), 260, (1, .9, .72), spot_size=math.radians(30), spot_blend=.35, shadow_soft_size=.04); aim(o, (-(1.02 + .05), 1.53 - 1.62, .5 - 1.35))      # (a patch of it past the table's edge, on the nearest cushion)
     kin[0] = 'lamps'; warm = (1, .76, .48); pt = lambda u, y, w, e, r=.035, c=warm: light('POINT', pf(u, y, w), e, c, shadow_soft_size=r)
     for u in (2.27, 3.70): pt(u, P.SOFFIT - .31, 3.88, 7)
     for u, w, y, du, dw in ((P.UN, 3.35, 2.12, -1, 0), (P.UN, .4, 2.12, -1, 0), (3.2, P.W3, 2.18, 0, -1), (.75, P.W3, 2.18, 0, -1), (P.U3, 6.28, 2.03, 1, 0), (P.U3, 7.76, 2.03, 1, 0), (-4.2, P.BEAM, 2.0, 0, -1), (-7.4, P.BEAM, 2.0, 0, -1), (-10.6, P.BEAM, 2.0, 0, -1), (P.Z0 - P.ZB, 2.6, 2.0, 1, 0), (P.Z0 - P.ZB, .2, 2.0, 1, 0)): pt(u + du * .175, y - .04, w + dw * .175, 5.5, .04)
@@ -98,12 +99,12 @@ def bake(quick):
     kin[0] = 'bar'; pt(P.U3 + .175, 1.99, 6.28, 9, .04); pt(P.U3 + .175, 1.99, 7.76, 9, .04)
     for u, w in ((5.2, 5.9), (6.45, 6.6), (2.2, 6.4)): spot(u, P.LOW - .1, w, 12, (0, -1, .15), 95)
     aim(light('AREA', pf(8.3, 1.95, 5.1), 26, (1, .95, .88), shape='RECTANGLE', size=1.6, size_y=.8), (0, -1, -.28))      # (from the corner by the big television, down the bar)
-    aim(light('AREA', pf(.6, 2.2, 6.3), 70, (1, .95, .88), shape='RECTANGLE', size=3.6, size_y=2.4), (0, 0, -1)); aim(light('AREA', pf(.4, 1.2, 6.6), 40, (1, .95, .88), shape='RECTANGLE', size=3.2, size_y=2.4), (0, 0, 1))
+    aim(light('AREA', pf(.6, 2.2, 6.3), 70, (1, .95, .88), shape='RECTANGLE', size=3.6, size_y=2.4), (0, 0, -1)); aim(light('AREA', pf(.4, 1.2, 6.6), 75, (1, .95, .88), shape='RECTANGLE', size=3.2, size_y=2.4), (0, 0, 1)); aim(light('AREA', pf(1.7, 1.7, 6.9), 42, (1, .95, .88), shape='RECTANGLE', size=2.2, size_y=.9), (-1, 0, 0))
     for u, w in ((.3, 5.2), (.3, 6.6), (-.9, 5.6), (-.9, 7.1)): spot(u, P.LOW - .1, w, 24, (0, -1, 0), 130)
     for a, b, e in ((4.43, 5.197, 7), (5.29, 6.083, 7), (6.782, 7.342, 4)): o = light('AREA', pf((a + b) / 2, 2.03, 8.09), e, (.86, .97, 1), shape='RECTANGLE', size=b - a - .1, size_y=.1); aim(o, (-.0, 0, -1)); o.rotation_euler[2] = math.pi / 2
     for a, b in ((4.43, 5.197), (5.29, 6.083), (6.782, 7.342)):
         for y in (1.78, 1.42): o = light('AREA', pf((a + b) / 2, y, 8.12), 1.6, (.86, .97, 1), shape='RECTANGLE', size=b - a - .1, size_y=.06); aim(o, (0, 0, -1)); o.rotation_euler[2] = math.pi / 2
-    o = light('AREA', pf(5.5, 2.24, 8.14), 9, (.9, .97, 1), shape='RECTANGLE', size=3.4, size_y=.1); aim(o, (0, 0, 1)); o.rotation_euler[2] += math.pi / 2      # (the strip on top of the shelving, on to the ceiling)
+    for u in (4.55, 5.35, 6.2, 7.1): o = light('AREA', pf(u, 2.24, 8.12), 1.1, (.94, .98, 1), shape='RECTANGLE', size=.3, size_y=.1); aim(o, (0, 0, 1)); o.rotation_euler[2] += math.pi / 2      # (the strip on top of the shelving, on to the ceiling)
     pt(3.985, 1.32, 7.5, .5, .1, (.3, .55, 1)); pt(-.14, 2.05, 8.15, 2.5, .05, (.9, .95, 1)); pt(-.14, 1.68, 8.15, 2, .05, (.9, .95, 1))
     w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.9, .95, 1, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 0.0
     # ---- the light at each corner: a tiny flat dot there, nudged off its corner and out of whatever it's touching, each with one dot of a picture to itself
