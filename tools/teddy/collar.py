@@ -4,7 +4,8 @@ import numpy as np
 from scipy.ndimage import gaussian_filter1d
 from scipy.spatial import cKDTree
 RED, EDGE, GOLD, DARK = (0.50, 0.012, 0.022, 0.06), (0.62, 0.30, 0.06, 0.35), (0.80, 0.42, 0.075, 1.0), (0.05, 0.02, 0.01, 0.0)
-def collar(V, F, U, N, T, C, WI, WW, at=(.196, .492), lean=48, wide=.026, proud=.0062, n=72):
+WALL = (0.645, 0.584, 0.485, 0.0)      # (its edges, tucked into his fur: the colour of the fur there)
+def collar(V, F, U, N, T, C, WI, WW, at=(.196, .492), lean=48, wide=.026, proud=.0070, press=.0085, n=72):
     a = np.radians(lean); ax = np.array([np.cos(a), np.sin(a), 0]); fr = np.array([np.sin(a), -np.cos(a), 0]); sd = np.array([0, 0, 1.]); o = np.array([at[0], at[1], 0]); skin = F[T <= 1]
     def ring(h):      # how far out the fur is, all the way round, in the plane h along his neck
         c = o + ax * h; d = (V - c) @ ax; r = np.full(n, np.nan); tr = skin[(d[skin].min(1) < 0) & (d[skin].max(1) > 0)]; seg = []
@@ -15,14 +16,16 @@ def collar(V, F, U, N, T, C, WI, WW, at=(.196, .492), lean=48, wide=.026, proud=
         for k in range(n):
             th = 2 * np.pi * k / n; u = np.array([np.cos(th), np.sin(th)]); w = np.array([-u[1], u[0]]); sa, sb = A @ w, B @ w; hit = sa * sb < 0; q = (A[hit] @ u) + ((B[hit] - A[hit]) @ u) * (sa[hit] / (sa[hit] - sb[hit])); q = q[q > .03]; r[k] = q.min() if len(q) else np.nan
         assert not np.isnan(r).any(), 'no fur there'; return gaussian_filter1d(np.maximum(r, gaussian_filter1d(r, 2, mode='wrap')), 1.6, mode='wrap')
-    hs = np.array([-.5, -.5, -.36, .36, .5, .5]) * wide; out = np.array([-.6, .8, 1, 1, .8, -.6]) * proud; R = [ring(h) + e for h, e in zip(hs, out)]; th = 2 * np.pi * np.arange(n) / n
+    hs = np.array([-.5, -.5, -.36, .36, .5, .5]) * wide; out = np.array([-1.3, .8, 1, 1, .8, -1.3]) * proud; R = [ring(h) + e for h, e in zip(hs, out)]; th = 2 * np.pi * np.arange(n) / n
     P = np.stack([o + ax * h + r[:, None] * (np.cos(th)[:, None] * fr + np.sin(th)[:, None] * sd) for h, r in zip(hs, R)]); print('collar %.0f mm round, %.0f mm of it to the throat' % (np.linalg.norm(np.roll(P[2], -1, 0) - P[2], axis=1).sum() * 680, R[2][0] * 680))
+    # (and it presses his fur in under it, as a collar does: nothing pokes through when he bends)
+    B0 = np.unique(skin); h0 = (V[B0] - o) @ ax; rad = V[B0] - o - h0[:, None] * ax; l0 = np.linalg.norm(rad, axis=1); by = np.clip((.72 - np.abs(h0) / wide) / .26, 0, 1); by = by * by * (3 - 2 * by) * (l0 < .16) * (np.abs(V[B0, 2]) < .13); V = V.copy(); V[B0] -= rad / l0[:, None] * (by * press)[:, None]; print('fur pressed in under it:', int((by > .5).sum()), 'points')
     v, f, col = [P.reshape(-1, 3)], [], []; idx = lambda j, k: j * n + k % n
     for j in range(5):
-        c = EDGE if j in (1, 3) else RED
+        c = EDGE if j in (1, 3) else (WALL if j in (0, 4) else RED)
         for k in range(n): f += [[idx(j, k), idx(j, k + 1), idx(j + 1, k + 1)], [idx(j, k), idx(j + 1, k + 1), idx(j + 1, k)]]; col += [c, c]
     # the bell, hung at his throat: a ball with a band round it and a slot under
-    b = P[0, 0] + fr * .0085 - ax * .0125; rb = .0155; nu, nv = 18, 12; base = len(v[0]); pts = []
+    b = P[1, 0] + fr * .0045 - ax * .0125; rb = .0155; nu, nv = 18, 12; base = len(v[0]); pts = []
     dn = np.array([.25, -.97, 0]); dn /= np.linalg.norm(dn); e1 = np.array([-dn[1], dn[0], 0]) * 1.; e2 = np.cross(dn, e1)
     for i in range(nv + 1):
         t = np.pi * i / nv; rr = rb * (1.07 if i in (6,) else 1)

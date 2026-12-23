@@ -27,7 +27,7 @@ const bump = (u, a = 0.2, b = 0.8) => ss(0, a, u) * (1 - ss(b, 1, u));      // u
 
 // ---------------------------------------------------------------------------------------------------- fetching him
 const BASE = './assets/teddy/', FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format };
-/*<files>*/const FILES = {"teddy.bin": "936314c59d", "teddy.hi.tex": "c04d1a4767", "teddy.lo.tex": "038ec610c5", "teddy.webp": "889b476299", "teddy_n.webp": "a9bbb4eaa8"};/*</files>*/      // (filled in by tools/teddy/pack.py: each file's fingerprint, so a changed one's fetched afresh)
+/*<files>*/const FILES = {"teddy.bin": "5ebfa0c8b0", "teddy.hi.tex": "c04d1a4767", "teddy.lo.tex": "038ec610c5", "teddy.webp": "889b476299", "teddy_n.webp": "a9bbb4eaa8"};/*</files>*/      // (filled in by tools/teddy/pack.py: each file's fingerprint, so a changed one's fetched afresh)
 const get = async (f) => { let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(BASE + f + (FILES[f] ? '?v=' + FILES[f] : '')); if (!r.ok) throw new Error(f + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 600 * (i + 1))); } } throw err; };
 const open = async (blob) => { const buf = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), n = new DataView(buf).getUint32(0, true); return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; };
 let fetched = null, IN = null, KIT = null, hiP = null;
