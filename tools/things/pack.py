@@ -44,7 +44,7 @@ def main():
         own = lambda i: M[i].get('pic') or i; P2 = lambda i: M[i].get('pic2'); PX = {}      # (whose picture each wears: its own; or one that several share, like all the plants' sheet of leaves ('pic'); or its own and a shared one ('pic2': more of it, v2 and i2))
         for i in L:
             for p in (own(i), P2(i)):
-                if p and p not in PX: PX[p] = M[p]['tex'] if p in M else json.loads(str(np.load(os.path.join(src, p + '.npz'))['meta']))['tex']
+                if p and p not in PX: PX[p] = M[p]['tex'] if p in M else Image.open(os.path.join(src, p + '_c.png')).size[0]
         W, H, at = pack_squares(list(PX.items())); C = Image.new('RGB', (W, H), (128, 128, 128)); N = Image.new('RGB', (W, H), (128, 128, 40)); blobs, o, things = [], 0, {}
         def put(a):
             nonlocal o
