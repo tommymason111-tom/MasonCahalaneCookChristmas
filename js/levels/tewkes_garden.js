@@ -363,14 +363,19 @@ const EAVE_ = () => 2.5;
 function BGUmerge(list) { const all = list.map(g => g.index ? g.toNonIndexed() : g); let n = 0; for (const g of all) n += g.attributes.position.count; const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3); let o = 0; for (const g of all) { pos.set(g.attributes.position.array, o * 3); nor.set(g.attributes.normal.array, o * 3); o += g.attributes.position.count; } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); return g; }
 
 // Grandad's pegboard: brown hardboard full of holes, every tool's outline drawn round in white so it goes back in the right place
+// (every tool drawn round, just where it hangs: the places are out-pegtools' own, tools/things/more_out.py, in metres across from the board's middle and up from
+// the bench. The pliers' outline is all there is of the pliers)
 function pegboardTex() {
-  const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d');
-  g.fillStyle = '#9a7a52'; g.fillRect(0, 0, 512, 256); g.fillStyle = '#5a4430'; for (let y = 8; y < 256; y += 16) for (let x = 8; x < 512; x += 16) { g.beginPath(); g.arc(x, y, 2.2, 0, 7); g.fill(); }
-  g.strokeStyle = 'rgba(250,250,240,0.9)'; g.lineWidth = 3;
-  g.strokeRect(40, 90, 150, 44); g.strokeRect(260, 60, 14, 120); g.strokeRect(240, 50, 54, 18);                       // the saw, the hammer
-  for (let i = 0; i < 5; i++) g.strokeRect(330 + i * 24, 70, 8, 90 - i * 8);                                          // spanners
-  for (let i = 0; i < 4; i++) g.strokeRect(440 + i * 16, 40, 8, 80);                                                   // screwdrivers
-  g.beginPath(); g.moveTo(80, 180); g.lineTo(100, 240); g.moveTo(110, 180); g.lineTo(90, 240); g.stroke();              // pliers (gone for the moment)
-  g.fillStyle = 'rgba(250,250,240,0.85)'; g.font = 'bold 16px Arial'; g.fillText('PLIERS — WHO HAS THEM?', 130, 225);
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 402; const g = c.getContext('2d'), M = 1024 / 2.035, X = (x) => (x + 1.0175) * M, Y = (y) => (0.95 - y) * M, BD = '#9a7a52', LINE = '#f2efe2';
+  g.fillStyle = BD; g.fillRect(0, 0, 1024, 402); for (let i = 0; i < 900; i++) { g.fillStyle = i % 2 ? 'rgba(70,44,20,0.06)' : 'rgba(230,200,150,0.06)'; g.fillRect((i * 397) % 1024, (i * 211) % 402, 30 + (i % 7) * 14, 1.5); }
+  const line = (L, w) => { g.lineWidth = w; for (const P of L) { g.beginPath(); P.forEach(([x, y], i) => i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y))); g.stroke(); } };
+  const round = (L, fat) => { g.lineJoin = g.lineCap = 'round'; g.strokeStyle = LINE; line(L, (fat + 0.026) * M); g.strokeStyle = BD; line(L, (fat + 0.014) * M); };
+  round([[[-0.985, 0.575], [-0.985, 0.607], [-0.58, 0.69], [-0.53, 0.70], [-0.49, 0.66], [-0.49, 0.58], [-0.53, 0.56], [-0.58, 0.575], [-0.985, 0.575]], [[-0.9, 0.6], [-0.5, 0.63]]], 0.022); g.fillStyle = BD; g.fillRect(X(-0.97), Y(0.6), 0.44 * M, 0.02 * M);      // the saw
+  round([[[-0.3575, 0.50], [-0.3575, 0.80]], [[-0.425, 0.79], [-0.40, 0.807], [-0.295, 0.80]]], 0.026);                                      // the hammer
+  for (let i = 0; i < 4; i++) { const x = -0.1375 + i * 0.066, L = 0.2 - i * 0.022; round([[[x, 0.62 - L / 2], [x, 0.62 + L / 2]]], 0.022 - i * 0.002); }      // spanners
+  for (let i = 0; i < 4; i++) round([[[0.1925 + i * 0.055, 0.565], [0.1925 + i * 0.055, 0.745]]], 0.014);                                    // screwdrivers
+  round([[[0.5905, 0.55], [0.603, 0.60], [0.5775, 0.69], [0.5835, 0.75]], [[0.5645, 0.55], [0.552, 0.60], [0.5775, 0.69], [0.5715, 0.75]]], 0.012);      // the pliers (gone for the moment)
+  g.fillStyle = 'rgba(40,24,10,0.75)'; for (let y = 10; y < 402; y += 25) for (let x = 12; x < 1024; x += 25) { g.beginPath(); g.arc(x, y, 3.4, 0, 7); g.fill(); }
+  g.fillStyle = LINE; g.font = 'bold 30px Arial'; g.textAlign = 'center'; g.fillText('PLIERS — WHO HAS THEM?', X(0.5), Y(0.45));
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
 }

@@ -165,11 +165,11 @@ def boards(nm, x0, x1, z0, z1, n, t, m, y=0.0, v=0.004):
 def strap(nm, x, z, L, y, m, s=-1, d=1, h=0.045):
     """a long black strap hinge, tapering to a spear, bolted on. x: its hinge end; s: which face (-1 the front), d: which way it runs"""
     P = [(0, -h / 2), (L * 0.80, -h * 0.30), (L * 0.84, -h * 0.55), (L * 0.93, -h * 0.30), (L, 0), (L * 0.93, h * 0.30), (L * 0.84, h * 0.55), (L * 0.80, h * 0.30), (0, h / 2)]; o = slab(nm, [(q[0] * d, q[1]) for q in (P if d > 0 else P[::-1])], 0.006, m, (x, y + s * 0.003, z), lo=0); [onto(ball(f'{nm}b{i}', 0.0075, m, (x + d * L * f, y + s * 0.0065, z), (1, 0.45, 1), sub=2)) for i, f in enumerate((0.14, 0.42, 0.70))]; return o
-@thing('out-gate', set='tewkes', tex=256, tris=420, origin=(0, 0, 0), view=(25, 8), cage=0.012)
+@thing('out-gate', set='tewkes', tex=384, tris=420, origin=(0, 0, 0), view=(25, 8), cage=0.012)
 def gate():
     """GRANDAD'S BIG WHITE DOOR, as he built it: white boards both sides, three ledges each side, black strap hinges, a black latch and handle. (nought: the hinge edge, at its foot, the middle of its thickness)"""
-    w, h, t = 1.98, 2.10, 0.075; wh = mat('white', make=lambda n: (lambda f, z, a: dict(col=n.mix(n.mix(n.mix('#f0f1ef', '#e9ebe8', n.map(z, 0.4, 0.7)), '#8d8a7c', n.mul(a, 0.55)), '#7c7a68', n.mul(n.map(n.xyz()[2], 0.10, 0.0), n.map(z, 0.35, 0.65, 0.1, 0.5))), gloss=0.4, bump=n.bump(f, 0.00025)))(n.noise(0.006, 4, at=n.vec(n.xyz()[0], n.xyz()[1], n.mul(n.xyz()[2], 0.06))), n.noise(0.12, 4), n.map(ao(n, 0.012), 0.3, 0.9, 1, 0))); k = IRON()
-    boards('leaf', 0, w, 0, h, 15, t, wh, v=0.005)
+    w, h, t = 1.98, 2.10, 0.075; wh = mat('white', make=lambda n: (lambda f, z, a: dict(col=n.mix(n.mix(n.mix('#f0f1ef', '#e9ebe8', n.map(z, 0.4, 0.7)), '#8d8a7c', n.mul(a, 0.35)), '#7c7a68', n.mul(n.map(n.xyz()[2], 0.10, 0.0), n.map(z, 0.35, 0.65, 0.1, 0.5))), gloss=0.4, bump=n.bump(f, 0.00025)))(n.noise(0.006, 4, at=n.vec(n.xyz()[0], n.xyz()[1], n.mul(n.xyz()[2], 0.06))), n.noise(0.12, 4), n.map(ao(n, 0.012), 0.3, 0.9, 1, 0))); k = IRON()
+    boards('leaf', 0, w, 0, h, 15, t, wh, v=0.010)
     for s in (-1, 1):
         for i, z in enumerate((0.35, h / 2, h - 0.35)): box(f'ledge{s}{i}', (w - 0.07, 0.022, 0.095), wh, (w / 2, s * (t / 2 + 0.010), z), r=0.007, lo=0); screws(f'sc{s}{i}', [(0.10 + j * 0.198, s * (t / 2 + 0.0215), z + (0.022 if j % 2 else -0.022)) for j in range(10)], 0.0045)
         for i, z in enumerate((0.47, h - 0.23)): strap(f'st{s}{i}', 0.0, z, 0.62, s * t / 2, k, s)
