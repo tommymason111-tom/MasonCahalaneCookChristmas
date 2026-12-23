@@ -28,6 +28,7 @@ import { Hangry, cleanSpawns, rescueFood, guardSpawns, fitsSpot, stand } from '.
 import { Hud } from './hud.js';
 import { Carols } from './carols.js';
 import { Teddy } from './teddy.js';
+import { sharpenTeddy, forgetTeddy } from './teddybody.js';
 import { Life } from './life.js';      // (the family getting on with their own day, and their everyday habits)
 import { Loose } from './loose.js';      // (the little things you can pick up: mugs, frames, cushions... room.loose)
 import { sweep } from '../sweep.js';
@@ -326,7 +327,8 @@ if (loose) {
 }
 const carrier = SEL.mode === 'fling' ? null : new Carry(game);      // (Free Roam, Feed Nan: GRAB someone, like in Fling)
 game.carrier = carrier;
-player.releaseExtra = (h) => loose && loose.releaseVR(h);
+player.releaseExtra = (h) => h.extra && h.extra.teddy ? teddy.play.letGo(h) : loose && loose.releaseVR(h);
+game.modeNow = () => mode;
 game.life = life;
 window.XM = { stereo, physics, get driving() { return driving; }, get solid() { return solid; }, loadTimes: () => window.__xmLoadTimes(), pics: piccache.stats, look, THREE, game, mode, cast, player, room, scene, renderer, camera, items, teddy, sim: (dt) => { wake(); frame(dt); }, app: APP_API };
 let details = null;      // (the little details: built once everyone's here, a few milliseconds a frame while you play: bringIn() below)
@@ -458,7 +460,7 @@ const touch = useTouch({
       if (along > 0 && along < bd && ray.distanceSqToPoint(_b) < (p.radius + 0.05) ** 2) { bd = along; part = p; c = x2; best = null; } }
     // Teddy: a tap on him is always a pet (never a slap, never a fling)
     const td = teddy ? teddy.rayHit(ray) : Infinity;
-    if (td < bd) { if (td > reach) { touch.hint('Get closer to Teddy!'); return; } teddy.pet('tap'); return; }
+    if (td < bd) { if (!teddy.play.tap(td > reach)) touch.hint('Get closer to Teddy!'); return; }
     if (room.doorTap && room.doorTap(ray, Math.min(bd, reach))) return;      // (a door you can open: the sheds', the fridge's)
     if (driving && canDrive() === true && driving.tap(ray, Math.min(bd, reach))) return;      // (one of the family's cars: in you get)
     // a loose prop (a mug, a photo frame, a cushion) nearer than anything else: pick it up
@@ -571,11 +573,12 @@ function aimTarget() {
 function grabOrThrow() {
   if (G.over) return;
   if (mode && mode.onThrow && mode.onThrow()) return;      // (the mop's a scrub, the phone's a snap: favours.js)
+  if (teddy && teddy.play.holding) { teddy.play.grab(camera); return; }      // (Teddy's in your arms: he's put down, on his feet)
   if (carrier && carrier.who) { camera.getWorldDirection(_b); _b.y = 0; _b.normalize(); const v = 3 + Math.min(5, runSpeed) * 1.1; const c = carrier.launch(_b.x, _b.z, v, 3.2);
     if (c) { sfx('throw', c.pos, 1); words.show(runSpeed > 3.5 ? 'MEGA THROW!' : 'THROW!', c.pos.clone().add({ x: 0, y: 1, z: 0 }), '#ff5a36', 0.24, 1.1); } return; }
   if (loose && loose.throw()) return;
   if (player.flatHolder?.held) { player.flatThrow(); return; }
-  const r = aimTarget(); if (!r) { touch.hint('Nothing in reach: aim at someone or something'); return; }
+  const r = aimTarget(); if (!(r && r.it) && teddy && teddy.play.grab(camera, !!r)) { player.flatDrop(); return; } if (!r) { touch.hint('Nothing in reach: aim at someone or something'); return; }
   if ((r.it || r.e) && !player.canGrabNow(player.head, r.it ? r.it.pos : loose.centreOf(r.e, new THREE.Vector3()), r.it ? null : new THREE.Box3().setFromObject(r.e.mesh))) { touch.hint("Can't reach it from here"); return; }
   if (r.c) { player.flatDrop(); carrier.grab(r.c); } else if (r.e) loose.grab(r.e); else player.flatGrab(r.it);
 }
@@ -587,10 +590,10 @@ function updateTouchUI() {
   if (driving && driving.driving !== !!driving.shown) { driving.shown = driving.driving; document.body.classList.toggle('ui-drive', driving.shown); }
   if (driving && driving.driving) { const Q = document.body.classList; if (Q.contains('ui-noeat')) Q.remove('ui-noeat'); touch.setEatLabel('HORN', true); touch.setSit(true, false, 'GET OUT'); return; }
   if (SEL.mode !== 'fling') {
-    const lh = loose && loose.held, pic = !!(lh && loose.isPicture(lh)), holding = !!(held || lh || (carrier && carrier.who)), B = document.body.classList;
+    const lh = loose && loose.held, pic = !!(lh && loose.isPicture(lh)), ted = !!(teddy && teddy.play.holding), holding = !!(held || lh || ted || (carrier && carrier.who)), B = document.body.classList;
     // the one GRAB button: dimmed until you're aiming at someone (or something) in reach; THROW while you're holding anything
     if (!B.contains('ui-grabmode')) B.add('ui-grabmode');
-    touch.setGrab(holding ? (lh && lh.keepsake ? 'PLACE' : 'THROW') : 'GRAB', false); const gb = document.getElementById('btn-grab'), off = !holding && !aimTarget(); if (gb && gb.classList.contains('off') !== off) gb.classList.toggle('off', off);
+    touch.setGrab(holding ? (ted ? 'PUT DOWN' : lh && lh.keepsake ? 'PLACE' : 'THROW') : 'GRAB', false); const gb = document.getElementById('btn-grab'), off = !holding && !aimTarget() && !(teddy && teddy.play.aimed(camera)); if (gb && gb.classList.contains('off') !== off) gb.classList.toggle('off', off);
     touch.setZoomLabel(pic ? '🖼️ LOOK' : '🔍 ZOOM', pic ? '🖼️ LOWER' : '🔍 ZOOMED', pic ? !!loose.looking : zoom.goal > 1.05);
     if (lh) { document.getElementById('btn-throw')?.classList.remove('off'); if (!B.contains('ui-noeat')) B.add('ui-noeat'); if (B.contains('ui-nothrow')) B.remove('ui-nothrow'); touch.setSit(!!nearSeat(), player.seated); return; }
   }
@@ -973,7 +976,7 @@ W.far = () => { const f = 1 - pending.size / ORDER.length; return first && !W.ha
 const bringing = (async () => {
   await pause();
   PM('family');
-  const faces = famtex.sharpenAll(renderer, ORDER.map(id => FAMILY[id].model), pause, fetchModel); const shapes = Promise.resolve(things.sharpen(renderer, { after: faces, pace: pause })).catch(() => {}), fine = Promise.resolve(surfaces.sharpen(renderer, { after: shapes, pace: pause })).catch(() => {}); if (room.sharpen) room.sharpen(renderer, { after: fine, pace: pause });      // (and whoever's came later: as it comes in)
+  const faces = famtex.sharpenAll(renderer, ORDER.map(id => FAMILY[id].model), pause, fetchModel); const shapes = Promise.resolve(things.sharpen(renderer, { after: faces, pace: pause })).catch(() => {}), fine = Promise.resolve(surfaces.sharpen(renderer, { after: shapes, pace: pause })).catch(() => {}); shapes.then(() => W.dead || sharpenTeddy(renderer)).catch(e => console.warn('teddy, full size', e)); if (room.sharpen) room.sharpen(renderer, { after: fine, pace: pause });      // (and whoever's came later: as it comes in)
   for (const id of ORDER) { if (W.dead) return; PM('in-' + id); try { await arrive(id); } catch (e) { console.warn('arrive ' + id, e); pending.delete(id); } inAt(); }
   if (W.dead) return; if (wantStart) startMode();
   // (the family photos still to take. Behind the headset's hallway, where nobody's looking, the family pose for them themselves;
@@ -1034,7 +1037,7 @@ async function dispose() {
   tidy('cards', () => { hud.vr = game.vr = null; if (APP.ui && APP.ui.W && APP.ui.W.scene === scene) APP.ui.leave(); });
   tidy('hands', () => { if (carrier && carrier.who) carrier.drop(); if (loose && loose.held) loose.drop(); });
   tidy('game', () => mode && mode.dispose && mode.dispose());
-  tidy('people', () => { for (const c of cast.splice(0)) tidy(c.id, () => c.dispose()); });
+  tidy('people', () => { for (const c of cast.splice(0)) tidy(c.id, () => c.dispose()); }); tidy('teddy', () => teddy && teddy.dispose());
   tidy('comfort', () => { if (APP.comfort.on === camera) APP.comfort.takeOff(); }); tidy('cars', () => { if (driving) driving.dispose(); document.body.classList.remove('ui-drive'); }); tidy('loose', () => loose && loose.dispose()); tidy('reach', () => player.reach && player.reach.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());
   tidy('physics', () => { const w = physics.world; for (const c of w.constraints.slice()) w.removeConstraint(c); for (const b of w.bodies.slice()) w.removeBody(b); forget(w); });
   quality.detach(); nextHouse();
@@ -1089,7 +1092,7 @@ async function switchTo(pick = {}, { fresh = false } = {}) {
 }
 // (everything the old house had on the graphics chip: all but the hallway, your hands, the page's own things and the family's pictures)
 async function clearHouse(hall) {
-  things.forget(); surfaces.forget();      // (read again from what's kept on the device)
+  things.forget(); surfaces.forget(); forgetTeddy();      // (read again from what's kept on the device)
   const keep = new Set(); if (hall) { partsOf(hall.scene, keep); keep.add(hall.env); keep.add(hall.env.texture); }
   for (const o of xrThings()) partsOf(o, keep); if (APP.comfort) for (const o of APP.comfort.parts) partsOf(o, keep); if (APP.ui) for (const o of APP.ui.parts) partsOf(o, keep); partsOf(look.quad, keep); for (const m of Object.values(look.m)) partsOf(m, keep);
   const rt = renderer.getRenderTarget(); if (rt) { keep.add(rt); for (const t of [rt.texture, rt.depthTexture]) if (t) keep.add(t); }
@@ -1169,7 +1172,7 @@ async function chipLost() {
   try {
     if (!back || !APP.session || n > 3 || (!APP.world && !APP.busy)) throw new Error('not given back');
     for (let i = 0; APP.busy && i < 200; i++) await sleep(100);      // (a change of house was under way: let it finish, then do it again properly)
-    forgetModels(); things.forget(); surfaces.forget(); if (APP.wait) { APP.wait.hide(); APP.wait = null; }
+    forgetModels(); things.forget(); surfaces.forget(); forgetTeddy(); if (APP.wait) { APP.wait.hide(); APP.wait = null; }
     renderer.xr.isPresenting = false; await renderer.xr.setSession(APP.session);
     if (!await switchTo({}, { fresh: true })) throw new Error('could not'); APP.mending = false;
   } catch (e) { console.warn('graphics', e); APP.mending = false; againNow(); }

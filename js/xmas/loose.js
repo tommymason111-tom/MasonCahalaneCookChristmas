@@ -249,7 +249,7 @@ export class Loose {
       this.easeIn(e, dt);
     }
     // in a hand (VR): in the controller's fist, by the same grip (tracked fingers: where they pinched it)
-    for (const h of p.hands) { const x = h.extra; if (!x) continue; if (!h.tracked) { this.releaseVR(h); continue; }
+    for (const h of p.hands) { const x = h.extra; if (!x || x.teddy) continue; if (!h.tracked) { this.releaseVR(h); continue; }
       if (!h.isHand && h.grip && !x.grip.two) this.inGrip(x, h.grip, h.handedness === 'left');
       else { _v.copy(x.vrOffP).applyQuaternion(h.quat).add(h.pos); this.place(x, _v, _q.copy(h.quat).multiply(x.vrOffQ)); }
       this.easeIn(x, dt); }
