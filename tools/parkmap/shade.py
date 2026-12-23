@@ -29,7 +29,7 @@ def tops(P, I, c=0.2):      # the shape looked down on: how high it is, every 20
     return lo[0], lo[2], c, H
 # how trees stand: (how wide for its height, how round its top is: 2 a ball, more is squarer)
 TREES = {'op-tree-1': (7, 2.6, 2.2), 'op-tree-2': (5.8, 1.4, 2.2), 'pk-poplar': (10, 1.5, 3.2), 'pk-willow': (5.4, 2.6, 2.2), 'pk-weep': (8, 3.8, 2.4), 'pk-ash': (7, 2.6, 2.2), 'pk-birch': (5.8, 1.4, 2.2), 'pk-gold': (2.2, 1.2, 2.2), 'pk-sage': (3.9, 2.2, 2.2), 'op-shrub-1': (1.0, 0.75, 2.2), 'op-shrub-2': (1.0, 0.75, 2.2), 'op-shrub-3': (1.1, 0.85, 2.2)}
-KINDS = ['pk-ash', 'pk-birch', 'pk-poplar', 'pk-willow', 'pk-weep', 'pk-gold', 'pk-sage']      # (the trees, as the far view numbers them: park.js has the same list)
+KINDS = ['pk-ash', 'pk-birch', 'pk-poplar', 'pk-willow', 'pk-weep', 'pk-gold', 'pk-sage', 'pk-reed', 'pk-box', 'pk-lush', 'pk-red', 'op-grass', 'op-shrub-1', 'op-shrub-2', 'op-shrub-3']      # (everything that grows, as the far view numbers it: park.js has the same list, TREES)
 AS = {'op-tree-1': 'pk-ash', 'op-tree-2': 'pk-birch'}
 def write(path, K):
     """K: ground(x, z) -> heights; homes [(design, x, z, ry, y)]; builds [(id, x, z, ry)]; trees [(id, x, z, size)]; blocks [(polygon rings, height)]"""

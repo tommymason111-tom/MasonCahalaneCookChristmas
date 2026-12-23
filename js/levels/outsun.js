@@ -15,7 +15,7 @@ import * as THREE from 'three';
 export const SUN = new THREE.Vector3(0.56, 0.41, -0.80).normalize();      // (south-east over the estuary, a bit over a quarter of the way up)
 const v3 = (a) => `vec3( ${a.map(v => v.toFixed(4)).join(', ')} )`, f = (v) => v.toFixed(4);
 const SUNNY = [1.62, 1.34, 0.94];      // (the sun outdoors, times what it is indoors)
-export function sky(scene) { const h = new THREE.HemisphereLight(new THREE.Color(0.36, 0.52, 1.0), new THREE.Color(0.17, 0.19, 0.24), 0.75); h.name = 'the sky, out of doors'; scene.add(h); return h; }
+export function sky(scene) { const h = new THREE.HemisphereLight(new THREE.Color(0.36, 0.55, 1.05), new THREE.Color(0.18, 0.19, 0.22), 0.95); h.name = 'the sky, out of doors'; scene.add(h); return h; }
 // indoors: Nan's home (to the inside of its walls, up to its ceiling), and the clubhouse's bar (its own frame: tools/park/clubspec.py)
 const NAN = { x: [-9.2625, 8.9825], z: [-4.925, 2.725], zc: -1.1, y0: 0.3, eave: 2.95, up: 1.2 }, CLUB = { at: [-269.46, 72.61], c: Math.cos(-0.187), s: Math.sin(-0.187), x: [0, 13.95], z: [-9.8, 13.4], y: 2.7 };
 const WHERE = `
