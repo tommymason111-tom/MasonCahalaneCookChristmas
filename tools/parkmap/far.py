@@ -2,6 +2,7 @@
 #   far.bin  gzip of: u32 how long its list is; the list (JSON); then x, y, z (int16: 5 cm, 1 cm, 5 cm), normal (int8 x 3), layer and shade (u8 x 2), the triangles (u32)
 #   the list: { v, i, cells: { "i,j": [first, how many] } (left out while that square's in), out: [first, how many] (always there), homes, trees, cars }
 import json, math, gzip, struct, random
+from land import LOOK
 import numpy as np
 import mapbox_earcut as earcut
 from shapely.geometry import Polygon, LineString, Point, box
@@ -47,12 +48,12 @@ def townhouse(F, x, z, ry, r, row):      # two storeys, seen from a way off: bri
             for y in (0.9, 3.3): pane(a * w, y, 1.9, 1.25, 'c:33424f', 1)
         pane(0, 0.05, 0.95, 2.05, r.choice(('c:22313f', 'c:6b1f22', 'c:e9e7e0', 'c:2d4a38')), 1)
 
-LAYERS = [('drive', 'paving', 1.0, -0.03, 0.25), ('cars', 'tarmac', 1.08, -0.02, 0.25), ('wallpath', 'slabs', 1.0, -0.02, 0.2), ('road', 'tarmac', 1.0, 0.0, 0.18)]
-GREEN = [('rough', 'lawn', 0.93), ('meadow', 'rough', 1.0), ('track', 'mud', 1.05), ('future', 'rough', 0.9), ('reeds', 'rough', 0.78), ('lawn', 'lawn', 1.0), ('poolside', 'lawn', 1.0), ('base', 'slabs', 0.86)]
+LAYERS = [('drive', 'paving', 1.0, -0.03, 0.25), ('cars', 't:tarmac:2.0:1.86:1.88', 1.0, -0.02, 0.25), ('wallpath', 'slabs', 1.0, -0.02, 0.2), ('road', 't:tarmac:1.5:1.44:1.42', 1.0, 0.0, 0.18)]
+GREEN = [('rough', LOOK['rough'], 0.93), ('meadow', LOOK['meadow'], 1.0), ('track', 'mud', 1.05), ('future', LOOK['future'], 0.9), ('reeds', LOOK['reeds'], 0.92), ('lawn', LOOK['lawn'], 1.0), ('poolside', 'c:4d9f4a', 1.0), ('terrace', 'c:c0957a', 1.0), ('base', 'slabs', 0.86)]
 def write(path, LF, lay, cells, CELL, page, wallF, WT, WH, fall, built, homes, trees, cars, feet, ALLF, sea, extra, land):
     F = Far(lay); r = random.Random(11); idx = {}; soft = unary_union([LF[k] for k in ('lawn', 'gravel', 'slab', 'bed', 'path') if k in LF]); G = {k: LF[k] for k in LF}; G['lawn'] = soft
-    lift = {'rough': -0.06, 'meadow': -0.05, 'track': -0.05, 'future': -0.05, 'reeds': -0.05, 'lawn': -0.045, 'poolside': -0.04, 'base': 0.03}; water = LF['water'].simplify(0.3)
-    base = unary_union([LF[k] for k in LF if k not in ('water', 'sand')]).buffer(0.02).difference(water.buffer(-0.02)); S = {'rough': base.simplify(0.4)}
+    lift = {'rough': -0.06, 'meadow': -0.05, 'track': -0.05, 'future': -0.05, 'reeds': -0.05, 'lawn': -0.045, 'poolside': -0.04, 'terrace': -0.04, 'base': 0.03}; water = LF['water'].simplify(0.3)
+    base = unary_union([LF[k] for k in LF if k not in ('water', 'sand')]).buffer(0.02).difference(water.buffer(-0.02)); S = {'rough': base.simplify(0.4).difference(unary_union([LF[k] for k in ('pool', 'poolside', 'terrace') if k in LF]).buffer(0.3))}      # (nothing across the pool)
     for k, n, t in GREEN[1:]: S[k] = G[k].buffer(0.25).buffer(-0.25).simplify(0.35) if k in G else Polygon()
     for k, n, t, y, e in LAYERS: S[k] = G[k].buffer(0.12).buffer(-0.12).simplify(e)
     sand = LF['sand'].simplify(0.3); wl = wallF.simplify(0.4); wb = wallF.buffer(0.25, cap_style='flat')

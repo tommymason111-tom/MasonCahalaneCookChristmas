@@ -12,7 +12,7 @@ rect = lambda x, z: [(-x, z), (x, z), (x, -z), (-x, -z)]      # (its walls: 0 so
 CREAM = lin('efe6d2'); BUFF = lin('c0a478'); PAN = lin('96583f'); LAV = lin('8f7bb0')
 
 # ================================================================ the clubhouse, its terrace, its hall, the pool and what's round it: from the family's photos
-sys.path.insert(0, HERE); exec(open(os.path.join(HERE, 'builds_club.py')).read())
+sys.path.insert(0, HERE); exec(open(os.path.join(HERE, 'builds_weather.py')).read()); exec(open(os.path.join(HERE, 'builds_club.py')).read())
 
 # ================================================================ the sales office: a show home, boarded, dark windows
 def sales(far):
@@ -118,7 +118,7 @@ def lantern_top(S, p):      # (a lamp on a pier)
     bar(S, p, p + UP * .1, .05, 'plain', BLACK, n=6); bar(S, p + UP * .1, p + UP * .34, .09, 'plain', lin('ffe2b0'), GLOW, 4, r1=.12); bar(S, p + UP * .34, p + UP * .5, .16, 'plain', BLACK, n=4, r1=.02)
     for a in range(4): t = math.pi / 4 + a * math.pi / 2; q = lambda r: v3(math.cos(t), 0, math.sin(t)) * r; bar(S, p + UP * .1 + q(.125), p + UP * .34 + q(.17), .009, 'plain', BLACK, n=3)
 
-ALL = [clubhouse, terrace, annexe, changing, pool, poplars, willows, sales, workshop, reception, kiosk, entrance]
+ALL = [clubhouse, terrace, annexe, changing, pool, lawnside, bares, sales, workshop, reception, kiosk, entrance]
 
 # ---------------------------------------------------------------- how much sky each corner sees
 def light(S, K, C):      # (a piece lighter than its picture: its colour's kept in fours, and says so)
@@ -138,9 +138,9 @@ def shade(S, tree, reach=2.6):
             s += 1 - o
         memo[k] = s / len(D); return memo[k]
     for b, n, no in S.F:
-        if no: continue
+        if no and no != 2: continue      # (2: small squares, each corner looked at even from far off)
         P = np.array(S.P[b:b + n]); c = P.mean(0); N_ = [np.asarray(S.N[b + i]) for i in range(n)]
-        if S.far: w = np.random.default_rng(b).dirichlet(np.ones(n) * 1.5, 6); out[b:b + n] = np.mean([see(np.dot(q, P) + N_[0] * .06, N_[0]) for q in w]); continue
+        if S.far and no != 2: w = np.random.default_rng(b).dirichlet(np.ones(n) * 1.5, 6); out[b:b + n] = np.mean([see(np.dot(q, P) + N_[0] * .06, N_[0]) for q in w]); continue
         for i in range(n): t = c - P[i]; l = np.linalg.norm(t); out[b + i] = see(P[i] + t / (l + 1e-9) * min(.02, l * .15) + N_[i] * .014, N_[i])
     return np.clip(.34 + .74 * out ** .8, 0, 1)
 
@@ -158,21 +158,22 @@ def main():
             for part, pick in (('', (K != SIGN) & (K != CLEAR)), ('sign', K == SIGN), ('glass', K == CLEAR)):
                 use = pick[I[:, 0]]; J = I[use]
                 if not len(J): continue
-                ids, inv = np.unique(J, return_inverse=True); J = inv.reshape(-1, 3); assert len(ids) < 65536; res[nm + part] = dict(P=P[ids], N=N_[ids], UV=UV[ids], C=C[ids], L=np.array(S.L)[ids], K=np.where(K[ids] == CLEAR, METAL, K[ids]), I=J)
+                ids, inv = np.unique(J, return_inverse=True); J = inv.reshape(-1, 3); assert len(ids) < 65536; res[nm + part] = dict(P=P[ids], N=N_[ids], UV=UV[ids], C=C[ids], L=np.array(S.L)[ids], K=np.where(K[ids] == CLEAR, GLASS, K[ids]), I=J)
         for S in [keep.leaf] if hasattr(keep, 'leaf') else []:      # (a door's leaf: a shape of its own, and its glass)
             P, N_, UV, C, K, I, La = (np.array(q) for q in (S.P, S.N, S.UV, S.C, S.K, S.I, S.L)); UV = UV.astype('f8'); C = C.astype('f8'); light(S, K, C)
             for s, n, no in S.F: UV[s:s + n] -= np.floor(UV[s:s + n].mean(0)) if K[s] != CLEAR else 0
-            for part, pick in (('leaf', K != CLEAR), ('leafglass', K == CLEAR)): J = I[pick[I[:, 0]]]; ids, inv = np.unique(J, return_inverse=True); res[part] = dict(P=P[ids], N=N_[ids], UV=UV[ids], C=C[ids], L=La[ids], K=np.where(K[ids] == CLEAR, METAL, K[ids]), I=inv.reshape(-1, 3))
+            for part, pick in (('leaf', K != CLEAR), ('leafglass', K == CLEAR)): J = I[pick[I[:, 0]]]; ids, inv = np.unique(J, return_inverse=True); res[part] = dict(P=P[ids], N=N_[ids], UV=UV[ids], C=C[ids], L=La[ids], K=np.where(K[ids] == CLEAR, GLASS, K[ids]), I=inv.reshape(-1, 3))
         b = keep; res['row'] = dict(id=b.id, x=b.o[0], z=b.o[1], ry=b.ry, r=r(math.ceil(reach * 10) / 10), solids=b.solids, **{k: getattr(b, k) for k in ('water', 'doors') if hasattr(b, k)}); pickle.dump(res, open(os.path.join(WORK, 'b_' + f.__name__ + '.pkl'), 'wb')); print(f.__name__, {k: len(v['I']) for k, v in res.items() if k != 'row'}, 'reach', res['row']['r'], 'solids', len(b.solids), flush=True)
     # ---- all of them in one file
     blobs, o, D, rows = [], 0, {}, []
-    def put(a):
-        nonlocal o; b = a.tobytes(); b += b'\0' * ((4 - len(b) % 4) % 4); blobs.append(b); o += len(b); return o - len(b)
+    def put(a):      # (each column by itself, each number as how far it is from the one before, its high bytes and then its low ones: it squeezes to about half)
+        nonlocal o; a = np.asarray(a); a = a.reshape(len(a), -1); a = a.view({1: 'u1', 2: '<u2'}[a.dtype.itemsize]); e = np.diff(a, axis=0, prepend=a[:1] * 0).T.ravel(); b = e.tobytes() if a.dtype.itemsize == 1 else (e >> 8).astype('u1').tobytes() + (e & 255).astype('u1').tobytes(); blobs.append(b); o += len(b); return o - len(b)
     for f in ALL:
         p = os.path.join(WORK, 'b_' + f.__name__ + '.pkl')
         if not os.path.exists(p): continue
         res = pickle.load(open(p, 'rb')); row = res.pop('row'); D[row['id']] = q = {}; row['triangles'] = {k: len(v['I']) for k, v in res.items()}; rows.append(row); g = lambda v: [round(float(x), 5) for x in v]
-        for k, m in res.items(): lo, hi = m['P'].min(0), m['P'].max(0); d = np.maximum(hi - lo, 1e-5); ul, uh = m['UV'].min(0), m['UV'].max(0); ud = np.maximum(uh - ul, 1e-6); n = len(m['P']); q[k] = dict(n=n, t=len(m['I']), lo=g(lo), d=g(d), ul=g(ul), ud=g(ud), p=put(np.round((m['P'] - lo) / d * 65535).astype('<u2')), k=put(np.round(np.c_[m['N'], np.zeros(n)] * 127).astype('i1')), u=put(np.round((m['UV'] - ul) / ud * 65535).astype('<u2')), c=put(np.round(np.clip(np.c_[m['C'], np.ones(n)], 0, 1) * 255).astype('u1')), w=put(np.stack([m['L'], np.where(m['K'] == SIGN, 0, m['K']), np.zeros(n), np.zeros(n)], 1).astype('u1')), i=put(m['I'].astype('<u2')))
+        # (places to the millimetre)
+        for k, m in res.items(): lo, hi = m['P'].min(0), m['P'].max(0); d = np.maximum(hi - lo, 65.535); ul, uh = m['UV'].min(0), m['UV'].max(0); ud = np.maximum(uh - ul, 8 if k.endswith('sign') else 32); n = len(m['P']); q[k] = dict(n=n, t=len(m['I']), lo=g(lo), d=g(d), s=g(hi - lo), ul=g(ul), ud=g(ud), p=put(np.round((m['P'] - lo) / d * 65535).astype('<u2')), k=put(np.round(np.c_[m['N'], np.zeros(n)] * 127).astype('i1')), u=put(np.round((m['UV'] - ul) / ud * 65535).astype('<u2')), c=put(np.round(np.clip(np.c_[m['C'], np.ones(n)], 0, 1) * 255).astype('u1')), w=put(np.stack([m['L'], np.where(m['K'] == SIGN, 0, m['K']), np.zeros(n), np.zeros(n)], 1).astype('u1')), i=put(m['I'].astype('<u2').reshape(-1, 1)))
     os.makedirs(OUT, exist_ok=True); hd = json.dumps(dict(layers=[t['n'] for t in T], builds=D), separators=(',', ':')).encode(); hd += b' ' * ((4 - len(hd) % 4) % 4); bio = io.BytesIO(); g = gzip.GzipFile(fileobj=bio, mode='wb', compresslevel=9, mtime=0); g.write(struct.pack('<I', len(hd)) + hd + b''.join(blobs)); g.close(); d = bio.getvalue(); open(os.path.join(OUT, 'builds.tex'), 'wb').write(d); v = hashlib.sha1(d).hexdigest()[:8]; print(len(d) // 1024, 'KB; triangles near', sum(r['triangles']['near'] for r in rows), 'far', sum(r['triangles']['far'] for r in rows))
     if os.path.exists(JS): s = open(JS).read(); s = re.sub(r'(/\*<builds>\*/).*?(/\*</builds>\*/)', lambda m: m[1] + 'const FILE = %s, LIST = [\n  %s,\n];' % (json.dumps(v), ',\n  '.join(json.dumps(r, separators=(',', ':')) for r in rows)) + m[2], s, flags=re.S); open(JS, 'w').write(s)
 if __name__ == '__main__': main()

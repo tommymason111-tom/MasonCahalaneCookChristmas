@@ -142,7 +142,10 @@ export async function atlasSigns(scene, { page = 2048, pad = 8, cell = 24 } = {}
         const t = o.material.map; o.userData.packed = { mesh, start: at, count: n, on: o.parent }; at += n;
         o.removeFromParent(); packed++;
         // (if anything draws on this sign's picture again, it comes back out as its own sign: see unpackSign)
-        (t.__packedSigns || (t.__packedSigns = [])).push(o); t.__onRedraw = () => { for (const s of t.__packedSigns.splice(0)) unpackSign(scene, s); };
+        // (held loosely: some pictures are shared by every house, and one that held on to its sign kept a whole old house in
+        // memory. The sheet the sign's packed in holds the sign, so it lasts exactly as long as its house)
+        (mesh.__signs || (mesh.__signs = [])).push(o); (t.__packedSigns = (t.__packedSigns || []).filter(w => w.deref())).push(new WeakRef(o));
+        t.__onRedraw = redraw(t, new WeakRef(scene));
         // the sign's own picture isn't drawn any more: let go of it (as memory.js does once a picture's on the chip). If
         // whoever drew it still has it, it comes back the moment it's drawn on (memory.js), and the sign with it
         t.__packedN = (t.__packedN || 0) + 1;
@@ -151,6 +154,7 @@ export async function atlasSigns(scene, { page = 2048, pad = 8, cell = 24 } = {}
   }
   return { packed, pages, draws };
 }
+const redraw = (t, sc) => () => { const scene = sc.deref(); for (const w of t.__packedSigns.splice(0)) { const s = w.deref(); if (s && scene) unpackSign(scene, s); } };      // (made out here, so it can't hold anything of the house's)
 export function unpackSign(scene, o) {
   const pk = o.userData.packed; if (!pk) return; o.userData.packed = null;
   const pos = pk.mesh.geometry.attributes.position; if (pos.array) { for (let i = pk.start; i < pk.start + pk.count; i++) pos.setXYZ(i, 0, -1000, 0); pos.needsUpdate = true; }

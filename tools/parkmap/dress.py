@@ -115,10 +115,13 @@ class Kit:      # pieces built into the ground's own drawing (K.near) and, plain
         a, b = np.array(a, float), np.array(b, float); L = np.linalg.norm(b - a)
         if L < 0.6: return
         u = (b - a) / L; ry = math.atan2(-u[1], u[0]); n = max(1, round(L / (1.5 if kind != 'panel' else 1.83))); step = L / n; P = [a + u * step * i for i in range(n + 1)]
-        name, tint, h = {'ranch': ('upvc', 1.0, 0.72), 'picket': ('upvc', 1.0, 0.8), 'black': ('c:26292c', 1.0, 0.8), 'panel': ('timber', 0.9, 1.6), 'post': ('timber', 0.85, 0.55)}[kind]
+        name, tint, h = {'ranch': ('upvc', 1.0, 0.72), 'picket': ('upvc', 1.0, 0.8), 'black': ('c:26292c', 1.0, 0.8), 'rail': ('c:4a4d50', 1.0, 1.05), 'panel': ('timber', 0.9, 1.6), 'post': ('timber', 0.85, 0.55)}[kind]
         for p in P: k.box(p[0], p[1], ry, 0.09, 0.09, 0, h + 0.07, name, tint, foot=0.8)
         for p, q in zip(P, P[1:]):
             m = (p + q) / 2; w = step - 0.09
+            if kind == 'rail':
+                for y in (0.45, 1.0): k.box(m[0], m[1], ry, w + 0.09, 0.045, y, y + 0.05, name, tint, foot=1, thin=True)
+                continue
             if kind == 'panel':
                 k.box(m[0], m[1], ry, w, 0.04, 0.05, h, name, tint * r.uniform(0.92, 1.06), foot=0.8, thin=True)
                 for y in (0.35, 1.2): k.box(m[0], m[1], ry, w, 0.07, y, y + 0.07, name, tint * 0.86, foot=1, thin=True)
