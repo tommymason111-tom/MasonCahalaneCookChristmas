@@ -334,7 +334,7 @@ def dome(p, c, r, h, seg, rings, n, seed, tip=0.115, wob=0.05, size=0.34):
     V = np.array(V); k = V.copy(); V = V * (1 + noise(V + seed, 0.3, seed, 2)[:, None] * wob * np.array([[1, 1, 0.5]])); at = lambda j, i: 0 if j == 0 else 1 + (j - 1) * seg + i % seg
     for i in range(seg): F.append((0, at(1, i), at(1, i + 1)))
     for j in range(1, rings):
-        for i in range(seg): a, b, d, e = at(j, i), at(j, i + 1), at(j + 1, i), at(j + 1, i + 1); F += [(a, d, b), (b, d, e)] if j % 2 else [(a, d, e), (a, e, b)]
+        for i in range(seg): a, b, d, e = at(j, i), at(j, i + 1), at(j + 1, i), at(j + 1, i + 1); F += [(a, d, e), (a, e, b)] if j % 2 else [(a, d, b), (b, d, e)]
     N = np.c_[k[:, :2] / r ** 2, (k[:, 2] - h * 0.42) / (h * 0.6) ** 2]; p.lump(V + c, F, 'box', size, N)
     g = p.g
     for d in spots(n, g, -0.55, 1):
@@ -373,22 +373,22 @@ def grass():      # reeds: an ornamental grass gone gold for the winter, its plu
 def wrap(p, near, c, sub, k, size, q=0.86, zlo=0.0, shade=None, puff=1.0):
     """a ball pulled in to fit round the near one's leaves (its shape exactly, seen from far off)"""
     D = np.load(os.path.join(WORK, 'out', near + '.npz')); P = D['v'][:, :3][:, [0, 2, 1]] * (1, -1, 1); P = P[P[:, 2] > zlo]; c = np.asarray(c, 'f8'); R = P - c; L = np.linalg.norm(R, axis=1); U = R / L[:, None]; V, F = ico(sub, (0, 0, 0), (1, 1, 1)); V /= np.linalg.norm(V, axis=1, keepdims=True); W = []
-    for v in V: w = U @ v; m = w > (0.90 if sub else 0.82); m = m if m.sum() > 5 else w > np.sort(w)[-6]; W.append(np.quantile(L[m] * w[m], q))
+    for v in V: w = U @ v; m = w > (0.93 if sub > 1 else 0.82); m = m if m.sum() > 5 else w > np.sort(w)[-6]; W.append(np.quantile(L[m] * w[m], q))
     p.lump(V * np.array(W)[:, None] * puff + c, F, k, size, under=shade); return P
 def far(id, near, fn): THINGS[id] = dict(fn=lambda: (lambda p: (fn(p), plant(id, p)))(Plant(5)), id=id, set='sandybay', tex=64, tris=100, ref=id, ao=0.8, cage=None, view=(20, 8), leafy=True)
 def ftree1(p):
     p.tube([(0, 0, 0), (0.08, 0.05, 3.3)], (0.17, 0.10), side=4)
     for a in (0.4, 2.5, 4.4): p.tube([(0.1, 0.02, 1.9), (0.1 + 0.95 * math.cos(a), 0.02 + 0.95 * math.sin(a), 3.2)], (0.06, 0.04), side=3)
-    wrap(p, 'op-tree-1', (0.0, 0, 4.4), 1, 'boxtip', 1.5, 0.90, 2.9); crown(p, [((0, 0, 4.5), (1.9, 1.7, 1.6))], ['boxtip'], 1.0, 4, 8, mid=(0, 0, 3.6), lo=0.0)
+    wrap(p, 'op-tree-1', (0.0, 0, 4.4), 2, 'boxtip', 1.5, 0.90, 2.9, puff=1.04); crown(p, [((0, 0, 4.5), (2.3, 2.0, 2.0))], ['boxtip'], 0.9, 5, 8, mid=(0, 0, 3.6), lo=0.0)
 far('op-tree-1-far', 'op-tree-1', ftree1)
 def ftree2(p):
     for i, (a, o, h) in enumerate(((0.5, 0.45, 2.7), (2.7, 0.4, 2.4), (4.6, 0.3, 2.0))): p.tube([(0.05 * math.cos(a), 0.05 * math.sin(a), 0), (o * math.cos(a), o * math.sin(a), h)], (0.058, 0.036), side=3, u=(0.52, 0.98))
-    wrap(p, 'op-tree-2', (0.0, 0.0, 2.9), 1, 'olive1', 0.85, 0.80, 1.7); crown(p, [((0.05, 0, 2.9), (1.05, 0.95, 1.15))], ['olive1', 'olive2'], 0.7, 5, 9, mid=(0, 0, 2.0), lo=-0.5)
+    wrap(p, 'op-tree-2', (0.0, 0.0, 2.9), 2, 'olive1', 0.85, 0.86, 1.7, puff=1.03); crown(p, [((0.05, 0, 2.9), (1.3, 1.15, 1.40))], ['olive1', 'olive2'], 0.7, 5, 9, mid=(0, 0, 2.0), lo=-0.5)
 far('op-tree-2-far', 'op-tree-2', ftree2)
-def fsh1(p): wrap(p, 'op-shrub-1', (0, 0, 0.42), 0, 'laurel2', 0.55, 0.88); crown(p, [((0, 0, 0.42), (0.34, 0.34, 0.42))], ['laurel1', 'laurel2'], 0.42, 5, 5, mid=(0, 0, 0.2), lo=-0.2)
+def fsh1(p): wrap(p, 'op-shrub-1', (0, 0, 0.42), 0, 'laurel2', 0.55, 0.88, puff=1.03); crown(p, [((0, 0, 0.42), (0.34, 0.34, 0.42))], ['laurel1', 'laurel2'], 0.42, 5, 5, mid=(0, 0, 0.2), lo=-0.2)
 far('op-shrub-1-far', 'op-shrub-1', fsh1)
-far('op-shrub-2-far', 'op-shrub-2', lambda p: dome(p, (0, 0, 0), 0.41, 0.69, 8, 2, 0, 5, wob=0.0, size=0.34))
-def fsh3(p): wrap(p, 'op-shrub-3', (0, 0, 0.20), 0, 'euon1', 0.5, 0.88); crown(p, [((0, 0, 0.2), (0.42, 0.34, 0.27))], ['euon1', 'euon2'], 0.32, 4, 7, mid=(0, 0, 0.05), lo=-0.1)
+far('op-shrub-2-far', 'op-shrub-2', lambda p: dome(p, (0, 0, 0), 0.43, 0.70, 7, 3, 0, 5, wob=0.0, size=0.34))
+def fsh3(p): wrap(p, 'op-shrub-3', (0, 0, 0.20), 0, 'euon1', 0.45, 0.88, puff=1.1); crown(p, [((0, 0, 0.2), (0.42, 0.34, 0.27))], ['euon1', 'euon2'], 0.32, 4, 7, mid=(0, 0, 0.05), lo=-0.1)
 far('op-shrub-3-far', 'op-shrub-3', fsh3)
 
 
@@ -509,6 +509,91 @@ def farflowers(id):
         for i in range(4): a, b = c[i], c[(i + 1) % 4]; m = (np.array(a) + b) / 2 - (x, 0, 0); p.add([a, b, t], np.tile(m * 3 + (0, 0, 0.6), (3, 1)), 'flowers', [(u0, v0), (u1, v0), ((u0 + u1) / 2, v1)], [(0, 1, 2)])
     THINGS[id]['plant'] = p
 farof('op-planter', bx(-0.5, 0.5, -0.21, 0.21, 0, 0.40, 'fblrt'), 0.03, farflowers)
+
+
+
+# ================================================================== NAN'S OWN PLOT
+ST = lambda: steel('chrome', '#cfd3d6', 0.8)
+# (what hangs on a wall has the wall at y = 0 and comes out towards the front, -y)
+@thing('op-lantern', set='sandybay', tex=128, tris=200, cage=0.006, view=(30, 8), origin=(0, 0, 0))
+def lantern():      # an anthracite box lantern: a glazed cage on a wall plate, warm inside; 28 cm. Its middle's at z 0
+    m = BLK(); W = 0.066; gl = mat('pane', make=lambda n: (lambda x, y, z: (lambda d: dict(col=n.ramp(d, [(0.0, '#fffdf2'), (0.35, '#ffe9b4'), (0.8, '#f0b860'), (1, '#b57a36')]), gloss=0.75))(n.math('SQRT', n.add(n.mul(n.mul(z, z), 120), n.mul(n.mul(n.math('ABSOLUTE', n.mul(x, n.add(y, 0.095))), 1), 60)))))(*n.xyz()), texel=1.3)
+    box('plate', (0.088, 0.012, 0.250), m, (0, -0.006, 0), r=0.004, lo=0); box('arm', (0.030, 0.050, 0.016), m, (0, -0.034, 0.108), r=0.003, lo=0); box('arm2', (0.024, 0.040, 0.014), m, (0, -0.030, -0.100), r=0.003, lo=0)
+    c = -0.100; same(box('glass', (2 * W - 0.022, 2 * W - 0.022, 0.176), gl, (0, c, 0)))
+    for sx in (-1, 1):
+        for sy in (-1, 1): box('leg', (0.012, 0.012, 0.190), m, (sx * (W - 0.006), c + sy * (W - 0.006), 0), r=0.002, lo=0)
+    box('foot', (2 * W + 0.010, 2 * W + 0.010, 0.014), m, (0, c, -0.098), r=0.003, lo=0); box('rim', (2 * W + 0.016, 2 * W + 0.016, 0.014), m, (0, c, 0.099), r=0.003, lo=0)
+    T = lambda nm, a, b, h, z: mesh(nm, [(x * a, c + y * a, z) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))] + [(x * b, c + y * b, z + h) for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], [(i, (i + 1) % 4, 4 + (i + 1) % 4, 4 + i) for i in range(4)] + [(4, 5, 6, 7)], m)
+    same(T('hood', W + 0.007, 0.022, 0.034, 0.106)); same(T('knob', 0.013, 0.008, 0.016, 0.140))
+    for sx in (0,): onto(box('bar', (0.005, 0.004, 0.17), m, (0, c - W + 0.009, 0), r=0.001), box('bar2', (0.10, 0.004, 0.005), m, (0, c - W + 0.009, 0.030), r=0.001))
+@thing('op-plaque', set='sandybay', tex=192, tris=40, cage=0.004, view=(18, 6), origin=(0, 0, 0))
+def plaque():      # the house number: a riven slate on four studs, 50 x 34 cm, its middle at z 0
+    lab = svg('op-plaque', 1000, 680, '<g text-anchor="middle"><text x="500" y="395" font-family="Playfair Display" font-weight="700" font-size="430" fill="#fbfbf6">7</text><text x="500" y="590" font-family="Playfair Display" font-weight="700" font-size="150" letter-spacing="18" fill="#7fe0e0">JOAN\'S</text></g><rect x="34" y="34" width="932" height="612" rx="18" fill="none" stroke="#c9ccc9" stroke-width="7"/>')
+    def slate(n):
+        p, al = n.img(lab); r = n.noise(0.05, 5, 0.6, at=n.scale(n.obj(), (0.5, 1, 1.5))); f = n.noise(0.006, 4); c = n.mix(n.ramp(r, [(0.3, '#26292d'), (0.55, '#33373c'), (0.75, '#41464b')]), '#1c1e21', n.map(f, 0.55, 0.75, 0, 0.5)); h = n.add(n.mul(r, 0.7), n.mul(f, 0.15)); return dict(col=n.mix(c, p, al), gloss=n.map(al, 0, 1, 0.28, 0.4), bump=n.bump(n.math('SUBTRACT', h, n.mul(al, 0.5)), 0.0016))
+    edge = mat('edge', make=lambda n: dict(col=n.ramp(n.noise(0.008, 4, at=n.scale(n.obj(), (0.3, 1, 1))), [(0.3, '#1d2023'), (0.7, '#4a4f54')]), gloss=0.15, bump=n.bump(n.noise(0.006, 4), 0.002)))
+    box('slate', (0.50, 0.016, 0.34), edge, (0, -0.020, 0), r=0.002, lo=0); same(grid('face', lambda U, V: ((U - 0.5) * 0.496, U * 0 - 0.0284, (V - 0.5) * 0.336), 1, 1, mat('slate', make=slate, texel=1.5), lo=(1, 1)))
+    for x in (-0.222, 0.222):
+        for z in (-0.140, 0.140): place(light(lathe('stud', [(0, 0), (0.0105, 0), (0.0105, 0.003), (0.007, 0.006), (0, 0.0066)], ST(), 24, None), lathe('stud_lo', [(0.0105, 0), (0.0075, 0.005), (0, 0.0066)], ST(), 6, None)), (x, -0.0284, z), (90, 0, 0))
+@thing('op-letterbox', set='sandybay', tex=128, tris=90, cage=0.006, view=(28, 14), origin=(0, 0, 0))
+def letterbox():      # a post box on the wall: anthracite, a sloping lid, a steel envelope on it, a lock; 36 x 34 x 11 cm, its middle at z 0
+    m = BLK(); st = ST(); W, D = 0.36, 0.110; P = lambda k, z, y0=0.0: [(-W / 2 * k, y0, z), (W / 2 * k, y0, z)]
+    box('body', (W, D, 0.285), m, (0, -D / 2, -0.027), r=0.006, lo=0)
+    a = [(0, 0.170), (-0.004, 0.170), (-D - 0.014, 0.118), (-D - 0.014, 0.106), (0, 0.112)]; F = [(i, (i + 1) % 5, 5 + (i + 1) % 5, 5 + i) for i in range(5)] + [(4, 3, 2, 1, 0), (5, 6, 7, 8, 9)]; same(mesh('lid', [(-W / 2 - 0.007, y, z) for y, z in a] + [(W / 2 + 0.007, y, z) for y, z in a], F, m, 30))
+    onto(box('gap', (W - 0.02, 0.004, 0.004), mat('dk', '#070708', 0.1), (0, -D, 0.080)), box('gap2', (W - 0.04, 0.004, 0.003), mat('dk', '#070708', 0.1), (0, -D, -0.115)))
+    for p, q in (((-0.075, 0.052), (0.075, 0.052)), ((0.075, 0.052), (0.075, -0.048)), ((0.075, -0.048), (-0.075, -0.048)), ((-0.075, -0.048), (-0.075, 0.052)), ((-0.075, 0.052), (0, -0.010)), ((0, -0.010), (0.075, 0.052))): onto(rod('env', (p[0], -D - 0.0015, p[1]), (q[0], -D - 0.0015, q[1]), 0.0032, st))
+    place(light(lathe('lock', [(0, 0), (0.0125, 0), (0.0125, 0.004), (0.010, 0.006), (0, 0.006)], st, 24, None), lathe('lock_lo', [(0.0125, 0), (0.011, 0.006), (0, 0.006)], st, 6, None)), (0, -D, -0.092), (90, 0, 0)); onto(box('key', (0.002, 0.003, 0.009), mat('dk', '#070708', 0.1), (0, -D - 0.006, -0.092)))
+@thing('op-doorbell', set='sandybay', tex=64, tris=50, cage=0.003, view=(28, 10), origin=(0, 0, 0))
+def doorbell():      # 6 x 13 cm: a brushed plate, a white push with a bell on it; its middle at z 0
+    m = BLK(); box('body', (0.060, 0.022, 0.130), m, (0, -0.011, 0), r=0.006, lo=0); bell = svg('op-bell', 200, 200, '<path d="M100 40c-26 0-38 20-38 46v28l-14 20h104l-14-20V86c0-26-12-46-38-46zM84 146a16 16 0 0 0 32 0z" fill="#3a3f45"/>')
+    b = mat('push', make=lambda n: (lambda p, al: dict(col=n.mix('#f7f7f2', p, al), gloss=0.6))(*n.img(bell)), texel=1.6); onto(place(torus('ring', 0.0195, 0.0022, ST()), (0, -0.0222, -0.024), (90, 0, 0))); same(place(lathe('btn', [(0.0175, 0), (0.0165, 0.005), (0, 0.0062)], mat('pushside', '#f4f4ee', 0.6), 10, None), (0, -0.0215, -0.024), (90, 0, 0)))
+    onto(grid('bell', lambda U, V: ((U - 0.5) * 0.026, U * 0 - 0.0286, -0.024 + (V - 0.5) * 0.026), 1, 1, b)); onto(box('led', (0.026, 0.002, 0.004), mat('led', '#bfe9ff', 0.6), (0, -0.0222, 0.036), r=0.0009))
+@thing('op-downpipe', set='sandybay', tex=128, tris=130, cage=0.01, view=(35, 6), origin=(0, 0, 0))
+def downpipe():      # out of the gutter (its bottom 2.76 up, 0.42 out from the wall), a swan neck back to the wall, down it, a shoe at the foot
+    m = BLK(); y = -0.080; G = -0.42; r = 0.034; top = [(0, G, 2.775), (0, G, 2.70), (0, y, 2.44), (0, y, 0.20), (0, y - 0.085, 0.075)]; bar('pipe', top, r, m, 0.05, lo=7, side=20, k=5, lk=1)
+    for z in (2.33, 1.45, 0.62): cyl('clip%.1f' % z, 0.043, 0.043, 0.034, m, (0, y, z), seg=32, lo=7); box('back', (0.110, 0.030, 0.034), m, (0, -0.030, z + 0.017), r=0.002, lo=0); onto(*[ball('sc', 0.006, ST(), (x, -0.0455, z + 0.017), (1, 0.4, 1), sub=2) for x in (-0.046, 0.046)])
+    cyl('outlet', 0.046, 0.046, 0.05, m, (0, G, 2.735), seg=32, lo=7); onto(cyl('soc', 0.0375, 0.0375, 0.07, m, (0, y, 2.36), seg=32))
+@thing('op-meterbox', set='sandybay', tex=128, tris=40, cage=0.006, view=(28, 10), origin=(0, 0, 0))
+def meterbox():      # the electric meter's white box on the wall, 42 x 60 cm, its middle at z 0
+    w = paint('grp', '#eceae2', 0.4, '#7f7a6c', 0.45); box('frame', (0.42, 0.060, 0.60), w, (0, -0.030, 0), r=0.008, lo=0); o = box('door', (0.360, 0.022, 0.540), w, (0, -0.066, 0), r=0.010, lo=0)
+    lab = svg('op-volt', 300, 270, '<path d="M150 14 290 256H10z" fill="#f4c81e" stroke="#15150f" stroke-width="18" stroke-linejoin="round"/><path d="M160 80 112 172h34l-14 62 58-92h-36l16-62z" fill="#15150f"/>')
+    q = mat('volt', make=lambda n: (lambda p, al: dict(col=n.mix('#eceae2', p, al), gloss=0.45))(*n.img(lab)), texel=2.0); onto(grid('volt', lambda U, V: (0.105 + (U - 0.5) * 0.075, U * 0 - 0.0776, 0.185 + (V - 0.5) * 0.068), 1, 1, q))
+    onto(place(cyl('lock', 0.013, 0.013, 0.006, mat('lk', '#3a3a38', 0.4)), (-0.145, -0.076, 0), (90, 0, 0))); [onto(box('hinge', (0.012, 0.012, 0.050), w, (0.186, -0.066, z), r=0.004)) for z in (-0.19, 0.19)]
+@thing('op-vent', set='sandybay', tex=64, tris=30, cage=0.006, view=(25, -8), origin=(0, 0, 0))
+def vent():      # a louvred vent, 24 x 17 cm, its middle at z 0
+    m = BLK(); same(box('frame', (0.24, 0.012, 0.17), m, (0, -0.006, 0))); onto(box('hole', (0.206, 0.002, 0.136), mat('dk', '#070708', 0.1), (0, -0.0122, 0)))
+    for i in range(6): onto(box('l%d' % i, (0.206, 0.003, 0.021), m, (0, -0.0165, -0.057 + i * 0.0228), (-38, 0, 0), r=0.001))
+    for a, b, w, h in ((0, 0.077, 0.24, 0.016), (0, -0.077, 0.24, 0.016), (-0.111, 0, 0.018, 0.17), (0.111, 0, 0.018, 0.17)): box('f', (w, 0.012, h), m, (a, -0.018, b), lo=0)
+@thing('op-flue', set='sandybay', tex=64, tris=90, cage=0.006, view=(35, 14), origin=(0, 0, 0))
+def flue():      # the boiler's flue: a white pipe out of the wall with a black cage on its end; its middle at z 0
+    w = paint('flw', '#efeee8', 0.45, '#5d584c', 0.4); k = BLK(); R = lambda o: place(o, (0, 0, 0), (90, 0, 0)); R(light(lathe('plate', [(0.050, 0), (0.092, 0), (0.092, 0.008), (0.070, 0.016), (0.050, 0.018)], w, 48, None), lathe('plate_lo', [(0.092, 0), (0.088, 0.012), (0.050, 0.018)], w, 10, None))); R(light(lathe('pipe', [(0.052, 0), (0.052, 0.150)], w, 48, None), lathe('pipe_lo', [(0.052, 0.012), (0.052, 0.150)], w, 10, None)))
+    R(light(lathe('end', [(0.056, 0.128), (0.056, 0.152), (0.040, 0.156), (0.034, 0.120), (0, 0.120)], k, 48, None), lathe('end_lo', [(0.056, 0.128), (0.056, 0.154), (0, 0.154)], k, 10, None))); [onto(place(box('bar', (0.004, 0.10, 0.004), w), (0, -0.157, 0), (90, 0, a))) for a in ()]
+@thing('op-post', set='sandybay', tex=64, tris=60, cage=0.004, view=(30, 10), origin=(0, 0, 0))
+def post():      # a balustrade's post, 1.0 m: a bolted foot, two clamps holding the glass each side of it (across x)
+    m = BLK(); box('post', (0.042, 0.042, 1.00), m, (0, 0, 0.50), r=0.004, lo=0); box('foot', (0.105, 0.105, 0.010), m, (0, 0, 0.005), r=0.002, lo=0); box('saddle', (0.070, 0.030, 0.008), m, (0, 0, 0.996), r=0.002, lo=0)
+    for z in (0.20, 0.80): box('clamp', (0.118, 0.026, 0.050), ST(), (0, 0, z), r=0.007, lo=0); onto(*[place(cyl('sc', 0.006, 0.006, 0.002, mat('sk', '#4a4c4f', 0.5), seg=12), (x, -0.0132, z), (90, 0, 0)) for x in (-0.042, 0.042)])
+    onto(*[place(cyl('bolt', 0.007, 0.007, 0.006, ST(), seg=6), (x, y, 0.010)) for x in (-0.036, 0.036) for y in (-0.036, 0.036)])
+@thing('op-rail', set='sandybay', tex=64, tris=30, cage=0.003, view=(30, 20), origin=(0, 0, 0))
+def rail():      # a metre of the balustrade's top rail (made as long as it's needed): its underside at z 0
+    m = BLK(); P = [(-0.026, 0.000), (0.026, 0.000), (0.028, 0.022), (0.018, 0.036), (-0.018, 0.036), (-0.028, 0.022)]; n = len(P); same(mesh('rail', [(-0.5, y, z) for y, z in P] + [(0.5, y, z) for y, z in P], [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)] + [tuple(range(n))[::-1], tuple(range(n, 2 * n))], m, 50))
+@thing('op-hose', set='sandybay', tex=256, tris=620, cage=0.006, view=(28, 12), origin=(0, 0, 0))
+def hose():      # a hose reel on the wall (its middle 0.42 up), a tap to its left with the hose on it, the gun hung on the reel
+    g = paint('grn', '#1f5a2c', 0.45, '#2a2a20', 0.35); ho = mat('hose', make=lambda n: dict(col=n.mix('#3f8f3c', '#5fae4e', n.map(n.noise(0.05, 3), 0.4, 0.7)), gloss=0.45)); yl = mat('ylw', '#e6b421', 0.45); k = mat('blkp', '#1c1d1f', 0.4); br = mat('brass', make=lambda n: dict(col=n.mix('#c79a45', '#7a5a28', n.map(n.noise(0.008, 4), 0.45, 0.75)), gloss=0.6, metal=True)); st = steel('galv', '#a8adb0', 0.5)
+    C = (0, 0.42); at = lambda o, y=0: place(o, (0, y, C[1]), (90, 0, 0))
+    box('back', (0.075, 0.018, 0.30), g, (0, -0.009, C[1]), r=0.005, lo=0); box('neck', (0.050, 0.030, 0.050), g, (0, -0.030, C[1]), r=0.004, lo=0)
+    at(light(lathe('rear', [(0, 0.044), (0.172, 0.044), (0.176, 0.050), (0.172, 0.056), (0, 0.056)], g, 72, None), lathe('rear_lo', [(0.030, 0.044), (0.175, 0.046), (0.175, 0.055)], g, 18, None))); at(light(lathe('drum', [(0.070, 0.05), (0.070, 0.165)], k, 48, None), lathe('drum_lo', [(0.070, 0.15), (0.070, 0.165)], k, 8, None)))
+    for j in range(5):      # the coils, side by side, a few turns on top
+        for r in ((0.152,) if j in (0, 4) else (0.152, 0.158)): onto(place(torus('coil', r, 0.0105, ho, seg=96, side=12), (0.001 * (j % 2), -0.068 - j * 0.020, C[1] + 0.001 * (j % 3)), (90, 0, 0)))
+    at(light(lathe('coilb', [(0.090, 0.058), (0.150, 0.058), (0.150, 0.158), (0.090, 0.160)], ho, 72, None), lathe('coil_lo', [(0.168, 0.056), (0.169, 0.158), (0.095, 0.162)], ho, 18, None)))
+    at(light(lathe('rimb', [(0.170, 0.166), (0.178, 0.166), (0.180, 0.172), (0.176, 0.178), (0.168, 0.176)], g, 72, None), lathe('rimb_lo', [(0.160, 0.163), (0.179, 0.167), (0.177, 0.177), (0.163, 0.177)], g, 18, None)))
+    for i in range(5): a = i * TAU / 5 + 0.3; o = box('sp%d' % i, (0.135, 0.008, 0.024), g, (0.103, 0, 0), r=0.002, lo=0); place(o, (0, 0, 0), (0, math.degrees(a), 0)); place(o, (0, -0.171, C[1]))
+    at(light(lathe('hub', [(0.046, 0.160), (0.046, 0.180), (0.036, 0.190), (0, 0.192)], g, 40, None), lathe('hub_lo', [(0.046, 0.163), (0.046, 0.181), (0, 0.192)], g, 8, None)))
+    p = np.array((0.105 * math.cos(1.2), -0.180, C[1] + 0.105 * math.sin(1.2))); rod('hand', tuple(p), tuple(p + (0, -0.062, 0)), 0.012, yl, 0.015, lo=6)
+    tx, tz = -0.255, 0.70; box('tplate', (0.060, 0.008, 0.060), br, (tx, -0.004, tz), r=0.003, lo=0); bar('tap', [(tx, -0.004, tz), (tx, -0.085, tz), (tx, -0.095, tz - 0.055)], 0.0115, br, 0.02, lo=6, k=5); cyl('bonnet', 0.010, 0.0085, 0.040, br, (tx, -0.055, tz + 0.004), seg=24, lo=6); o = rod('lever', (tx - 0.032, -0.055, tz + 0.050), (tx + 0.032, -0.055, tz + 0.050), 0.0065, mat('red', '#b3261e', 0.5), lo=5)
+    cyl('conn', 0.0165, 0.0150, 0.050, yl, (tx, -0.0965, tz - 0.105), seg=32, lo=7); onto(cyl('conn2', 0.0175, 0.0175, 0.012, k, (tx, -0.0965, tz - 0.075), seg=32))
+    tube('feed', [(tx, -0.0965, tz - 0.10), (tx - 0.004, -0.100, tz - 0.20), (tx + 0.020, -0.105, 0.30), (tx + 0.105, -0.105, 0.17), (-0.045, -0.105, 0.20), (0.050, -0.100, 0.265)], 0.0105, ho, 14, 5, 8, 2)
+    tube('tail', [(0.150, -0.125, 0.50), (0.176, -0.150, 0.42), (0.185, -0.155, 0.28), (0.190, -0.150, 0.20)], 0.0105, ho, 14, 5, 8, 2); q = (0.190, -0.150, 0.20); cyl('gc', 0.015, 0.015, 0.030, yl, (q[0], q[1], q[2] - 0.022), seg=24, lo=6)
+    rod('gun', (q[0], q[1], q[2] - 0.02), (q[0], q[1], q[2] - 0.115), 0.015, k, 0.013, lo=6); rod('nose', (q[0], q[1] + 0.008, q[2] - 0.108), (q[0], q[1] - 0.080, q[2] - 0.124), 0.015, k, 0.019, lo=6); onto(torus('nr', 0.0185, 0.003, yl, (q[0], q[1] - 0.076, q[2] - 0.1235), (80, 0, 0)))
 
 
 if __name__ == '__main__': together(sys.argv[2:]) if sys.argv[1:2] == ['asm'] else make()
