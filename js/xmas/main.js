@@ -70,9 +70,12 @@ const PREFETCH = setTimeout(() => { for (const id of FAMILY_IDS) fetchModel(FAMI
 // something else and it's called off and the right one's begun (chosen(), at the foot of this file). Phones and computers wait
 // for LET'S GO as they always have
 const AHEAD = /OculusBrowser|Quest/i.test(navigator.userAgent) && !!window.xmasSel;
-if (quality.PHONE && window.xmasSel) setTimeout(() => { if (!document.getElementById('menu').hidden) line.keepSoon(piccache.doorFiles(window.xmasSel.place, true)).catch(() => {}); }, 600);      // (a phone: the house you'll most likely want, put on the device while you choose. Nothing's unpacked or held in the page till LET'S GO, so it's no more memory than before)
+// (a phone or a computer: the house you'll most likely want, or the one you've just picked, put on the device while you choose. Nothing's unpacked or held
+// in the page till LET'S GO, so it's no more memory than before)
+const soon = () => { if (!document.getElementById('menu').hidden) line.keepSoon(piccache.doorFiles(window.xmasSel.place, quality.PHONE)).catch(() => {}); };
+if (!AHEAD && window.xmasSel) { setTimeout(soon, 600); addEventListener('xm-pick', soon); }
 const PICK = await (AHEAD ? Promise.race([window.xmasMenu, new Promise(r => setTimeout(() => r({ ...window.xmasSel }), 60))]) : window.xmasMenu);      // { me, place, mode }
-clearTimeout(PREFETCH);
+clearTimeout(PREFETCH); if (!AHEAD) { removeEventListener('xm-pick', soon); line.hurry(true); }      // (they've pressed LET'S GO: the full-size pictures wait till everybody's in)
 const allowed = (p) => (p.me === 'joan' && p.mode === 'hangry' ? (p.test ? { ...p, me: 'tommy' } : { ...p, mode: 'roam' }) : p);      // (Nan can't feed herself. Well, she can. That's the problem. In the test room she's one of the people you're testing: you're Tommy)
 blackbox.begin([PICK.me, PICK.place, PICK.mode].join(' '));
 // LOADING TIMES: each step's start is marked (performance.mark 'xm:<step>'), so XM.loadTimes() says where the time went
@@ -188,7 +191,7 @@ await Promise.all([first && !W.again ? PICS : piccache.preload({ skip: [otherHou
 PM('level');
 const BUILD = { sandybay: buildSandyBay, tewkes: buildTewkesRoad };
 const room = await (BUILD[SEL.place] || buildSandyBay)(scene, SEL);      // (the level knows the mode: Sandy Bay lays out a longer garden for Fling)
-room.placeId = SEL.place; try { dressHouse(room, SEL.place); standAll(room, scene); } catch (e) { console.warn('things', e); }
+room.placeId = SEL.place; try { await dressHouse(room, SEL.place); await standAll(room, scene); } catch (e) { console.warn('things', e); }
 for (const e of room.loose || []) if (e && e.mesh) e.mesh.traverse(o => { o.userData.live = true; });      // (things you can pick up keep their own pictures: not put in the sign atlas, which would leave them on the wall)
 lp(58); await breath();      // (the loading screen gets a frame between the big steps)
 PM('atlas'); await atlasSigns(scene); mergeMaterialGroups(scene); await step();
