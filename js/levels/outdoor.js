@@ -73,7 +73,7 @@ const WATER_FS = `uniform float uTime; uniform vec3 uDeep, uShallow, uSun, uSkyH
     vec3 col = mix(body, sky, clamp(fres * 1.15, 0.0, 0.85));
     float spec = pow(max(dot(r, normalize(uSun)), 0.0), 220.0);
     col += vec3(1.0, 0.95, 0.8) * spec * 2.2 * uGlint;
-    col += vec3(0.9) * smoothstep(0.72, 0.9, h0) * 0.06 * calm;                  // a few bright crests
+    col += vec3(0.9) * smoothstep(0.72, 0.9, h0) * 0.06 * calm * min(uGlint, 1.0);                  // a few bright crests
     gl_FragColor = vec4(col, 1.0);
     #include <colorspace_fragment>
     #include <fog_fragment>
