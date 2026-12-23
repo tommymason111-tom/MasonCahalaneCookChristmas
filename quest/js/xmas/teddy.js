@@ -57,7 +57,7 @@ export class Teddy {
     this.hearts = []; for (let i = 0; i < 4; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: heartTex, transparent: true, depthWrite: false, depthTest: false })); s.renderOrder = 13; s.visible = false; s.userData.t = 9; scene.add(s); this.hearts.push(s); }
     // where he is, which way he's facing, how fast he's going
     this.x = 0; this.z = 0; this.yaw = 0; this.vx = 0; this.vz = 0; this.speed = 0; this.ph = 0; this.t = Math.random() * 10;
-    this.at = { x: 0, y: 0, z: 0, yaw: 0, speed: 0, lean: 0, held: false, eye: null, floor: (x, z) => clamp(floorAt(x, z), this.at.y - 0.17, this.at.y + 0.17) };      // (what his body's told: where he is, and what's under each paw)
+    this.at = { x: 0, y: 0, z: 0, yaw: 0, speed: 0, lean: 0, held: false, eye: null, floor: (x, z) => { const a = this.at, s = Math.sin(a.yaw) * 0.035, c = Math.cos(a.yaw) * 0.035; return clamp(Math.max(floorAt(x, z), floorAt(x + s, z + c), floorAt(x - s * 0.5, z - c * 0.5)), a.y - 0.17, a.y + 0.17); } };      // (what his body's told: where he is, and what's under each paw: the higher of its heel and toe, so half on a step it's on top of it, not in it)
     this.look = new THREE.Vector3(); this.lookT = 0; this.lookAt = null; this.actT = rnd(4, 9); this.lieT = 0; this.wagPh = 0;
     this.mode = 'follow'; this.modeT = 0; this.idle = 'stand'; this.idleT = 3; this.stillT = 0;
     this.goal = null; this.back = false; this.spin = 0; this.goalV = new THREE.Vector2();      // (back: going backwards; spin: round and round on the spot)

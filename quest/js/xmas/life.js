@@ -13,6 +13,8 @@
 // while the person is `active`, so a game mode setting active = false takes them straight back. Paths use the nav grid.
 import * as THREE from 'three';
 import { Habits } from './habits.js';
+import { BirdPair } from './birdpair.js';
+import { findWall, movesClock } from './moves.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -35,6 +37,7 @@ export class Life {
     if (this.spots.length < 6) this.spots = (room.tommySpots || []).filter(s => ok(s.x, s.y));
     this.seats = (room.seats || []).filter(s => ok(s.x, s.z)); for (const s of this.seats) s.who = null;      // (the level's own seat objects: one that moves (the swing) carries whoever's on it)
     for (const c of g.cast) this.attach(c);
+    this.bird = new BirdPair(this);      // (Paul and Michael's handshake)
     window.__onSnd = (name, pos) => { if (/doorbell|bang|smash|crash|boom|pop\b|knock/i.test(name)) this.startle(pos, /doorbell|knock/.test(name) ? 1.4 : 1); };      // (details_sound.js: a sound that makes people jump)
   }
   allowed(x, z) { if (!this.zones.length) return true; for (const z0 of this.zones) if (x > z0.x0 && x < z0.x1 && z > z0.z0 && z < z0.z1) return true; return false; }
@@ -72,19 +75,20 @@ export class Life {
   choose(c, head, fwd) {
     const L = c.life || {};
     // still in the middle of something (a walk's end resets their timer): carry on
-    if (L.until && this.t < L.until && ['sit', 'chat', 'hug', 'hugged', 'helpNan', 'phone', 'getStick'].includes(L.k)) { c.nextMove = Math.min(6, L.until - this.t); return; }
+    if (L.until && this.t < L.until && ['sit', 'chat', 'hug', 'hugged', 'helpNan', 'phone', 'getStick', 'bird', 'wall'].includes(L.k)) { c.nextMove = Math.min(6, L.until - this.t); return; }
     if (L.k === 'follow' && this.t < L.until) { this.follow(c, head, fwd); return; }
     if (L.k === 'sit' && c.seated) { this.release(c); c.nextMove = rnd(2, 4); return; }
     this.release(c);
     const followers = this.g.cast.filter(o => o.life && o.life.k === 'follow').length;
     const opts = [['wander', 3], ['sit', c.id === 'joan' || c.id === 'michael' ? 4 : 2.2], ['chat', 3.2], ['follow', followers < 2 ? 0.7 : 0]];
     if (HUGS.some(p => p.includes(c.id))) opts.push(['hug', 0.6]);
-    if (c.id === 'tommy') opts.push(['helpNan', 1.2]);
+    if (c.id === 'tommy') opts.push(['helpNan', 1.2]); if (c.id === 'paul') opts.push(['wall', 0.9]);
     let tot = 0; for (const [, w] of opts) tot += w; let x = Math.random() * tot, k = 'wander'; for (const [kk, w] of opts) if ((x -= w) <= 0) { k = kk; break; }
     if (k === 'sit' && this.goSit(c)) return;
     if (k === 'chat' && this.goChat(c)) return;
     if (k === 'hug' && this.goHug(c)) return;
     if (k === 'helpNan' && this.goHelpNan(c)) return;
+    if (k === 'wall' && this.goWall(c)) return;
     if (k === 'follow') { c.life = { k: 'follow', until: this.t + rnd(20, 40) }; if (this.follow(c, head, fwd)) return; }
     this.goWander(c);
   }
@@ -144,6 +148,8 @@ export class Life {
     if (n.active) { n.life = { k: 'phone', t0: this.t, until: this.t + 30 }; n.nextMove = 6; }
     return true;
   }
+  // Paul, off to see what a wall's made of (moves.js)
+  goWall(c) { const W = findWall(c, this); if (!W) return false; c.life = { k: 'wall', W, t0: this.t, until: this.t + 25 }; c.goTo(W.sx, W.sz, 0.85); c.nextMove = 25; return true; }
   // every frame, for each active person stood about
   tick(c, dt) {
     const L = c.life || (c.life = { k: 'none' }), H = this.habits;
@@ -190,6 +196,10 @@ export class Life {
         if (L.on) { n.headPos(_h); c.faceYaw = Math.atan2(_h.x - c.rag.root.x, _h.z - c.rag.root.z) - 0.5; if (n.life && n.life.k === 'phone') n.faceYaw = n.seated ? n.faceYaw : Math.atan2(c.rag.root.x - n.rag.root.x, c.rag.root.z - n.rag.root.z) + 1.0;
           if (!c.habit) { c.life = { k: 'none' }; c.faceYaw = null; if (n.life && n.life.k === 'phone') { n.life = { k: 'none' }; n.faceYaw = null; } } }
         break; }
+      case 'wall': { const W = L.W, d = Math.hypot(W.sx - c.rag.root.x, W.sz - c.rag.root.z); if (L.on ? !c.habit : this.t - L.t0 > 22) { c.life = { k: 'none' }; c.faceYaw = null; c.mvWall = null; c.nextMove = rnd(3, 7); break; }
+        if (L.on || c.state !== 'idle' || c.glide) break; if (d > 0.5) { if (this.t - L.t0 > 8) L.t0 -= 99; break; } const da = Math.abs(Math.atan2(Math.sin(W.yaw - c.rag.yaw), Math.cos(W.yaw - c.rag.yaw)));
+        if (d > 0.03 || da > 0.06) { if (L.near) { L.t0 -= 99; break; } L.near = true; c.glide = { x0: c.rag.root.x, z0: c.rag.root.z, x: W.sx, z: W.sz, y0: c.rag.yaw, yaw: W.yaw, t: 0, dur: 0.4 + d * 1.2 + da * 0.35 }; break; }      // (the last bit: squared up to it)
+        c.faceYaw = W.yaw; c.mvWall = W; H.stop(c); L.on = H.start(c, 'wallTap', { wall: W }); if (!L.on) L.t0 -= 99; break; }
       case 'phone': if (this.t - (L.t0 || 0) > 30) { c.life = { k: 'none' }; c.faceYaw = null; } break;
       case 'follow': if (this.t > L.until) { c.life = { k: 'none' }; c.nextMove = 0; } break;
       case 'wander': if (c.state === 'idle' && !L.faced) { L.faced = true;      // there: look at someone near, or out into the room
@@ -201,7 +211,7 @@ export class Life {
   }
   stick(c, dt) {
     const st = c.stick, L = c.life;
-    if (c.stickStart && st.mode === 'hand' && c.state === 'idle' && !c.seated && c.rag.mesh) { c.stickStart = false; st.park(); }
+    if (c.stickStart && !c.birdPair && st.mode === 'hand' && c.state === 'idle' && !c.seated && c.rag.mesh) { c.stickStart = false; st.park(); }
     if (L.k === 'getStick') {
       if (st.mode !== 'parked') { c.life = { k: 'none' }; return; }
       const p = st.parkedAt, d = Math.hypot(p.x - c.rag.root.x, p.z - c.rag.root.z);
@@ -209,16 +219,16 @@ export class Life {
       else if (c.state === 'idle' && this.t - (L.t0 || 0) > 2) { L.t0 = this.t; (c.sideTrip || c.goTo).call(c, p.x, p.z, 0.8); }
       return;
     }
-    if ((c.stickT -= dt) > 0 || c.state !== 'idle' || c.seated || c.habit) return;
+    if ((c.stickT -= dt) > 0 || c.state !== 'idle' || c.seated || c.habit || c.birdPair) return;
     c.stickT = rnd(70, 140);
     if (st.mode === 'hand' && Math.random() < 0.6) { if (st.park() && Math.random() < 0.4) c.say('stickLeave', 2); }
     else if (st.mode === 'parked') { this.release(c); c.life = { k: 'getStick', t0: this.t, until: this.t + 30 }; (c.sideTrip || c.goTo).call(c, st.parkedAt.x, st.parkedAt.z, 0.8); c.nextMove = 30; }
   }
   // every frame (main.js): the habits run for everyone, active or not (a game mode's people still sip their tea)
   update(dt) {
-    this.t += dt;
+    this.t += dt; movesClock(this.t);
     for (const c of this.g.cast) if (!c.active || !this.on) this.habits.tick(c, dt);
-    this.react(dt);
+    this.habits.greet(dt); this.bird.update(dt); this.react(dt);
     for (const c of this.g.cast) if (this.t > c.lookNext) this.look(c);
     if ((this.asideT = (this.asideT || 0) - dt) <= 0) { this.asideT = 0.3; this.stepAside(); }
   }
@@ -268,7 +278,7 @@ export class Life {
   stepAside() {
     const cs = this.g.cast;
     for (const w of cs) { if (w.state !== 'walk' || w.down) continue; const v = w.rag.moveVel, sp = Math.hypot(v.x, v.z); if (sp < 0.3) continue; const ux = v.x / sp, uz = v.z / sp;
-      for (const o of cs) { if (o === w || o.state !== 'idle' || o.seated || o.down || o.habit || !o.active || o.glide || (o.asideCool || 0) > this.t) continue;
+      for (const o of cs) { if (o === w || o.state !== 'idle' || o.seated || o.down || o.habit || o.birdPair || !o.active || o.glide || (o.asideCool || 0) > this.t) continue;
         const dx = o.rag.root.x - w.rag.root.x, dz = o.rag.root.z - w.rag.root.z, ahead = dx * ux + dz * uz, side = dx * uz - dz * ux;
         if (ahead < 0.3 || ahead > 1.6 || Math.abs(side) > 0.45) continue;
         const sg = side >= 0 ? 1 : -1, tx = o.rag.root.x + uz * sg * 0.55, tz = o.rag.root.z - ux * sg * 0.55, nav = this.g.room.nav;

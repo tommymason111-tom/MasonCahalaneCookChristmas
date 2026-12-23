@@ -2,10 +2,10 @@
 // It's free roam (Nan's hunger doesn't run unless you start a game from here), with a green terminal-style DEV
 // button at the bottom of the screen that opens the panel:
 //   📍 PLACES  jump anywhere: every room and bit of garden the house has (its zones), plus the street
-//   👪 FAMILY  pick anyone: bring them to you, make them say something (any of their own lines), fling them, line
-//              everyone up in front of you
-//   🙋 ASKS    anyone who wants a hand in Nan's Hangry (Karen's footprints and the rest): press one and they ask you, right now. From
-//              Free Roam it starts the test room's Nan's Hangry where you're stood (her hunger and the clock stand still)
+//   👪 PEOPLE  everybody (and line them all up in front of you). Pick one, and up come the two things they ask you for a hand with in
+//              Nan's Hangry: press one and they ask you, right now (from Free Roam it starts the test room's Nan's Hangry where you're stood:
+//              her hunger and the clock stand still). And bring them to you, have them say something (any of their own lines), fling them.
+//              (devpeople.js: the headset's board has the same)
 //   🍗 FOOD    any food or drink in the game straight into your hand (or in front of you in VR)
 //   🛠️ TOOLS   walk through walls, walking speed, slow motion, a stats readout (frame rate, draw calls, triangles; in the
 //              headset it's on your left wrist, with a report to copy),
@@ -18,9 +18,8 @@ import { FOODS } from '../config.js';
 import { FAMILY, FAMILY_IDS } from './family.js';
 import { SOUND_NAMES, sfx, initAudio } from '../audio.js';
 import * as quality from '../quality.js';
-import { TASKS, whose } from './favours.js';
-const ASKS = { karen: '🧽 Karen: footprints', sophie: '📸 Sophie: her picture', paul: '💡 Paul: the lights', charli: '🎉 Charli: a cracker', jimmy: '🎮 Jimmy: the boss', tommy: '📱 Tommy: pop-ups', michael: '✉️ Michael: cards', lisa: '🐩 Lisa: Teddy\'s off', teddy: '🎾 Teddy: his ball', joan: '📺 Nan: the remote',
-  karen2: '🖼️ Karen: her picture', sophie2: '🍸 Sophie: a cocktail', paul2: '⛄ Paul: the snowman', charli2: '🛂 Charli: her passport', jimmy2: '👊 Jimmy: handshake', tommy2: '📡 Tommy: the aerial', michael2: '📮 Michael: the post', lisa2: '🎄 Lisa: the tinsel', teddy2: '🦴 Teddy: a biscuit', joan2: '🫖 Nan: her tea' };
+import { nameOf } from './vrparts.js';
+import { PEOPLE, jobsOf, DOES, doesName, doTo } from './devpeople.js';
 
 const PLACE_NAMES = { lounge: '🛋️ Lounge', kitchen: '🍳 Kitchen', dinner: '🍽️ Dining', hall: '🚪 Hall', study: "💻 Grandad's office", dining: '🍽️ Dining room', ensuite: '🚿 En-suite', gardenroom: '🌤️ Garden room', side: '🚲 Side garden', bed2: '🛏️ Spare room', bed: '🛏️ Nan\'s room', master: '🛏️ Nan\'s room',
   bath: '🛁 Bathroom', util: '🧺 Utility', utility: '🧺 Utility', deck: '🎄 Deck (front door)', garden: '🌳 Back garden', green: '🟩 The Green', front: '🏡 Front garden', road: '🛣️ Wave Road', pool: '🏊 Clubhouse pool',
@@ -47,6 +46,7 @@ export function startDev(XM) {
   #dev-panel .dv-chip, #dev-panel .dv-act { font: 800 13px 'Courier New', monospace; padding: 8px 10px; border-radius: 6px; border: 1px solid rgba(57,255,20,0.45); background: rgba(57,255,20,0.06); color: #c8ffc0; cursor: pointer; text-align: left; }
   #dev-panel .dv-chip.on { border-color: #39ff14; background: #39ff14; color: #001a00; box-shadow: 0 0 12px #39ff14; }
   #dev-panel .dv-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 6px; }
+  #dev-panel .dv-big .dv-act { font-size: 15px; padding: 14px 12px; }
   #dev-panel .dv-act:active, #dev-panel .dv-chip:active { transform: scale(0.97); }
   #dev-panel .dv-note { color: #6fdf6a; font-weight: 600; font-size: 12px; margin: 2px 2px 6px; } #dev-panel .dv-note::before { content: '// '; }
   #dev-panel .dv-search { width: 100%; box-sizing: border-box; font: 800 14px 'Courier New', monospace; padding: 9px 10px; margin: 2px 0 6px; border-radius: 6px; border: 1px solid #39ff14; background: rgba(0,0,0,0.6); color: #b8ffb0; }
@@ -64,8 +64,8 @@ export function startDev(XM) {
   for (const ev of ['pointerdown', 'touchstart', 'mousedown', 'wheel']) panel.addEventListener(ev, stop, { passive: true });
   btn.addEventListener('pointerdown', (e) => { e.stopPropagation(); e.preventDefault(); panel.classList.toggle('on'); if (panel.classList.contains('on')) draw(); });
 
-  const TABS = [['places', '📍 PLACES'], ['family', '👪 FAMILY'], ['asks', '🙋 ASKS'], ['food', '🍗 FOOD'], ['tools', '🛠️ TOOLS'], ['sounds', '🔊 SOUNDS'], ['games', '🎮 GAMES']];
-  let tab = 'places', who = cast[0] ? cast[0].id : null, soundQ = '';
+  const TABS = [['places', '📍 PLACES'], ['family', '👪 PEOPLE'], ['food', '🍗 FOOD'], ['tools', '🛠️ TOOLS'], ['sounds', '🔊 SOUNDS'], ['games', '🎮 GAMES']];
+  let tab = 'places', who = null, soundQ = '';      // (who: whoever's been picked; nobody: the list of them)
   const T = { ghost: false, speed: 1, slow: 1, stats: false };
   const say = (t) => { try { game.hud && game.hud.toast(t, 2.2); } catch (e) {} };
   const front = (d = 1.3) => { const h = player.head, f = player.fwd; return { x: h.x + f.x * d, z: h.z + f.z * d, yaw: Math.atan2(h.x - (h.x + f.x * d), h.z - (h.z + f.z * d)) }; };
@@ -85,10 +85,11 @@ export function startDev(XM) {
   const H = { places() {
       return `<div class="dv-note">jump straight there</div><div class="dv-grid">${places().map(([k, n]) => `<button class="dv-act" data-place="${k}">${n}</button>`).join('')}</div>`; },
     family() {
-      return `<h5>WHO</h5><div class="dv-row">${cast.map(c => `<button class="dv-chip${c.id === who ? ' on' : ''}" data-who="${c.id}">${(FAMILY[c.id] && FAMILY[c.id].emoji) || '🙂'} ${c.name}</button>`).join('')}</div>
-        <h5>DO</h5><div class="dv-grid"><button class="dv-act" data-fam="bring">🧲 Bring them here</button><button class="dv-act" data-fam="talk">💬 Say a line</button><button class="dv-act" data-fam="fling">🚀 Fling them</button><button class="dv-act" data-fam="lineup">👪 Line everyone up</button></div>`; },
-    asks() {
-      return `<div class="dv-note">press one and they ask you for a hand, right now. Again: it starts over</div><div class="dv-grid">${TASKS.map(k => { const id = whose(k), me = id === game.me; return `<button class="dv-act" data-ask="${k}"${me ? ' disabled style="opacity:0.4"' : ''}>${me ? '🙂 ' + FAMILY[id].name + ': that\'s you' : ASKS[k] || k}</button>`; }).join('')}</div>`; },
+      const face = (id) => (id === 'teddy' ? '🐩' : (FAMILY[id] && FAMILY[id].emoji) || '🙂');
+      if (!who) return `<div class="dv-note">pick somebody, and see what they'll do</div><div class="dv-grid dv-big">${PEOPLE.map(id => `<button class="dv-act" data-who="${id}"${id === game.me ? ' disabled style="opacity:0.4"' : ''}>${face(id)} ${nameOf(id)}${id === game.me ? ": that's you" : ''}</button>`).join('')}</div>
+        <h5>EVERYBODY</h5><div class="dv-grid"><button class="dv-act" data-fam="lineup">👪 Line everyone up</button></div>`;
+      return `<div class="dv-grid dv-big"><button class="dv-act" data-who="">⬅️ Back to everybody</button></div><h5>${face(who)} ${nameOf(who).toUpperCase()} ASKS YOU</h5><div class="dv-grid dv-big">${jobsOf(who).map(j => `<button class="dv-act" data-ask="${j.key}">${j.icon} ${j.name}</button>`).join('')}</div>
+        <h5>DO</h5><div class="dv-grid">${DOES.map(D => `<button class="dv-act" data-fam="${D.k}"${D.can(game, who) ? '' : ' disabled style="opacity:0.4"'}>${D.icon} ${doesName(D, who)}</button>`).join('')}</div>`; },
     food() {
       const ids = Object.keys(FOODS).filter(k => !FOODS[k].hidden);
       const xmas = ids.filter(k => FOODS[k].xmas), rest = ids.filter(k => !FOODS[k].xmas);
@@ -124,16 +125,12 @@ export function startDev(XM) {
   panel.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b) return; initAudio();
     const d = b.dataset;
-    if (d.tab) { tab = d.tab; draw(); return; }
+    if (d.tab) { tab = d.tab; who = null; draw(); return; }
     if (d.place) { const p = places().find(x => x[0] === d.place); if (p) { jump(p[2], p[3]); say('📍 ' + p[1]); } return; }
-    if (d.who) { who = d.who; draw(); return; }
-    if (d.fam) { const c = cast.find(x => x.id === who);
+    if (d.who != null) { who = d.who || null; draw(); panel.querySelector('.dv-body').scrollTop = 0; return; }
+    if (d.fam) {
       if (d.fam === 'lineup') { cast.forEach((c2, i) => { const f = front(1.6 + 0.0), s = (i - (cast.length - 1) / 2) * 0.75, px = -player.fwd.z, pz = player.fwd.x; c2.rag.placeAt(f.x + px * s, f.z + pz * s, f.yaw); }); say('👪 Everyone lined up'); return; }
-      if (!c) return;
-      if (d.fam === 'bring') { const f = front(); c.rag.placeAt(f.x, f.z, f.yaw); say('🧲 ' + c.name); }
-      if (d.fam === 'talk') { const banks = Object.keys(c.banks || {}); const bank = banks[Math.floor(Math.random() * banks.length)]; if (bank) c.say(bank, 5); }
-      if (d.fam === 'fling') { c.knockOut('launched'); const f = player.fwd; for (const pt of c.rag.list) pt.body.velocity.set(f.x * 9, 6, f.z * 9); sfx('punch', c.pos, 1); }
-      return; }
+      const n = doTo(game, who, d.fam); if (n && d.fam !== 'talk') say((DOES.find(D => D.k === d.fam) || {}).icon + ' ' + n + (d.fam === 'move' ? '. Again for the next one' : '')); return; }
     if (d.ask) { const w = XM.app && XM.app.world; if (!w || !w.testHere()) { say(game.me === 'joan' ? 'Nobody asks Nan. Play as somebody else' : 'Not in Fling the Family. Start Free Roam or Nan\'s Hangry'); return; }
       const m = window.XM.mode, go = (n) => { if (window.XM.mode !== m) return; if (m.ask(d.ask)) return; if (n < 40) setTimeout(() => go(n + 1), 150); else say('Not just yet. Try again in a moment'); }; panel.classList.remove('on'); go(0); return; }
     if (d.food) { const f = front(0.6), it = items.spawn(d.food, { x: f.x, y: player.head.y - 0.2, z: f.z });

@@ -408,6 +408,9 @@ const SOUNDS = {
     const lp = filt(d, 'lowpass', 2600, 1.5);
     for (const [dt, len] of [[0, 0.12], [0.18, 0.12], [0.36, 0.55]]) for (const f of [415, 523, 622]) { const o = tone(lp, t + dt, 'sawtooth', f, f * 0.995, len, 0.09, 0.008); wobble(o, t + dt, len + 0.05, 30, 3); }
   },
+  whistleTune(d, t) {      // somebody whistling to themselves, breathy and not quite in tune: a line of Deck the Halls (trad.), or of Good King Wenceslas (trad.)
+    const N = Math.random() < 0.5 ? [[7, 3], [5, 1], [4, 2], [2, 2], [0, 2], [2, 2], [4, 2], [0, 2], [2, 1], [4, 1], [5, 1], [2, 1], [4, 3], [2, 1], [0, 2]] : [[0, 2], [0, 2], [0, 2], [2, 2], [0, 2], [0, 2], [-5, 4], [-3, 2], [-5, 2], [-3, 2], [-1, 2], [0, 4]]; let x = t + 0.02; const b = 0.15, f0 = 1175;
+    for (const [n, l] of N) { const f = f0 * Math.pow(2, n / 12), o = tone(d, x, 'sine', f * 0.985, f, l * b * 0.96, 0.2, 0.03); wobble(o, x, l * b, 5.5, f * 0.006); noise(d, x, l * b * 0.7, 'bandpass', f, 9, 0.05, 0.02); x += l * b; } },
   whistle_ref(d, t) {  // a referee's pea whistle: a short peep and a long trilling blast
     for (const [dt, len] of [[0, 0.12], [0.2, 0.55]]) { const o = tone(d, t + dt, 'sine', 2950, 2900, len, 0.22, 0.01); wobble(o, t + dt, len + 0.05, 28, 140); noise(d, t + dt, len, 'bandpass', 3000, 3, 0.12, 0.01); }
   },
@@ -623,6 +626,12 @@ const SOUNDS = {
   // ---- PROP HUNT (prophunt.js): turning into a prop, the hiders' taunts, a find, a wrong guess, the lock
   ph_seekrole(d, t) { for (let i = 0; i < 3; i++) { const s = t + i * 0.45; tone(d, s, 'sine', 1180, 1170, 0.5, 0.28, 0.003); tone(d, s, 'sine', 2360, 2340, 0.25, 0.06, 0.003); } tone(d, t, 'triangle', 98, 92, 1.4, 0.25, 0.2); },      // you're seeking: a sonar ping sweeping the room
   ph_hiderole(d, t) { [523, 0, 659, 0, 587, 784].forEach((f, i) => { if (f) { tone(d, t + i * 0.11, 'triangle', f, f, 0.08, 0.3, 0.002); click(d, t + i * 0.11, 2400, 0.15); } }); },      // you're hiding: a sneaky pizzicato tiptoe
+  flap(d, t) { for (const [dt, f, a] of [[0, 900, 0.5], [0.045, 520, 0.32]]) { const n = noise(d, t + dt, 0.085, 'bandpass', f, 0.9, a, 0.018); n.frequency.exponentialRampToValueAtTime(f * 0.5, t + dt + 0.09); } },      // a beat of a small bird's wings
+  tweet(d, t) { for (const [dt, a, b, l] of [[0, 3300, 4300, 0.07], [0.1, 4500, 3500, 0.06], [0.2, 3000, 4700, 0.09], [0.34, 4600, 4100, 0.05], [0.41, 4600, 4000, 0.05], [0.48, 4700, 3600, 0.08]]) { tone(d, t + dt, 'sine', a, b, l, 0.2, 0.008); tone(d, t + dt, 'sine', a * 2, b * 2, l * 0.7, 0.03, 0.008); } },      // a robin, pleased with himself
+  // Jimmy's music game: the four notes of Jingle Bells (each a chunky toy bell with a shake of sleigh bells behind it), a wrong one, and the big finish
+  jb_c(d, t) { jingle(d, t, 523.25); }, jb_d(d, t) { jingle(d, t, 587.33); }, jb_e(d, t) { jingle(d, t, 659.26); }, jb_g(d, t) { jingle(d, t, 783.99); },
+  jb_no(d, t) { tone(d, t, 'square', 150, 118, 0.16, 0.16, 0.004); tone(d, t, 'triangle', 225, 177, 0.16, 0.2, 0.004); },
+  jb_end(d, t) { [523.25, 659.26, 783.99, 1046.5].forEach((f, i) => jingle(d, t + 0.12 + i * 0.09, f, 0.7)); for (const f of [523.25, 659.26, 783.99, 1046.5]) bell(d, t + 0.52, f, 1.1, 0.17); for (let i = 0; i < 6; i++) noise(d, t + 0.5 + i * 0.09, 0.05, 'highpass', 6500, 2, 0.16, 0.002); },
   ph_poof(d, t) { const f = noise(d, t, 0.38, 'lowpass', 2600, 1, 0.7, 0.004); f.frequency.exponentialRampToValueAtTime(260, t + 0.38); tone(d, t, 'sine', 760, 170, 0.2, 0.35, 0.002); [1760, 2349, 2794].forEach((fq, i) => bell(d, t + 0.08 + i * 0.05, fq, 0.25, 0.12)); },
   ph_quack(d, t) { for (const dt of [0, 0.2]) { const o = tone(d, t + dt, 'sawtooth', 640, 430, 0.13, 0.32, 0.006); wobble(o, t + dt, 0.15, 30, 40); noise(d, t + dt, 0.1, 'bandpass', 1200, 3, 0.35, 0.004); } },
   ph_kazoo(d, t) { const o = tone(d, t, 'sawtooth', 300, 320, 0.28, 0.26, 0.02); wobble(o, t, 0.3, 7, 10); const o2 = tone(d, t + 0.32, 'sawtooth', 400, 240, 0.45, 0.28, 0.02); wobble(o2, t + 0.32, 0.5, 9, 14); noise(d, t, 0.75, 'bandpass', 1500, 4, 0.12, 0.02); },
@@ -730,6 +739,7 @@ function click(d, t, f, peak) { noise(d, t, 0.012, 'bandpass', f, 6, peak, 0.000
 // a struck bell / glass: the note plus an inharmonic partial, ringing out
 function bell(d, t, f, dur, peak) { tone(d, t, 'sine', f, f * 0.998, dur, peak, 0.002); tone(d, t, 'sine', f * 2.76, f * 2.7, dur * 0.5, peak * 0.3, 0.002); }
 // shake an oscillator's pitch (a growl, a rev, a vibrato)
+function jingle(d, t, f, k = 1) { bell(d, t, f, 0.6, 0.42 * k); tone(d, t, 'triangle', f / 2, f / 2, 0.22, 0.2 * k, 0.003); click(d, t, 2400, 0.35 * k); for (const dt of [0, 0.07]) noise(d, t + dt, 0.05, 'highpass', 6800, 2, 0.12 * k, 0.002); }
 function wobble(o, t, dur, rate, depth) { const l = ctx.createOscillator(); l.frequency.value = rate; const g = ctx.createGain(); g.gain.value = depth; l.connect(g); g.connect(o.frequency); l.start(t); l.stop(t + dur); }
 // a filter on the way out, for shaping a whole sound (a mute, a mouth, a tinny speaker)
 function filt(d, type, f, q = 1) { const x = ctx.createBiquadFilter(); x.type = type; x.frequency.value = f * _pv; x.Q.value = q; x.connect(d); return x; }
@@ -782,7 +792,7 @@ export function renderSound(name, { seconds = 4, rate = 22050, pitch = 1 } = {})
   try { SOUNDS[name](m, 0.005); } finally { ctx = was.ctx; noiseBuf = was.noiseBuf; pitchScale = was.pitchScale; _endT = was._endT; _pv = 1; }
   return oc.startRendering();
 }
-const NOVARY = new Set(['fanfare', 'sadviolin', 'trumpet', 'siu', 'jackpot', 'crewmate', 'anthem', 'combo', 'stageup', 'countdown', 'go', 'gamestart', 'award', 'victory', 'oneeighty', 'join', 'leave', 'ready', 'game_on', 'point', 'point_lose', 'cherry', 'keypad']);
+const NOVARY = new Set(['whistleTune', 'fanfare', 'sadviolin', 'trumpet', 'siu', 'jackpot', 'crewmate', 'anthem', 'combo', 'stageup', 'countdown', 'go', 'gamestart', 'award', 'victory', 'oneeighty', 'join', 'leave', 'ready', 'game_on', 'point', 'point_lose', 'cherry', 'keypad', 'jb_c', 'jb_d', 'jb_e', 'jb_g', 'jb_end']);
 
 // Tommy "speaks" in a smooth little babble while his speech bubble is up.
 export function babble(pos, syllables = 8, pitch = 1) {

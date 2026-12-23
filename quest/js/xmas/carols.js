@@ -12,6 +12,8 @@ const TUNES = {
   'Silent Night': { bpm: 110, n: [[67,1.5],[69,0.5],[67,1],[64,3],[67,1.5],[69,0.5],[67,1],[64,3],[74,2],[74,1],[71,3],[72,2],[72,1],[67,3],[69,2],[69,1],[72,1.5],[71,0.5],[69,1],[67,1.5],[69,0.5],[67,1],[64,3],[0,2]] },
 };
 const ORDER = Object.keys(TUNES);
+// (somebody's playing a tune of their own: the music box waits this many seconds, then carries on where it was)
+let quiet = 0; export const hushCarols = (secs) => { const c = audioCtx(); if (c) quiet = c.currentTime + secs; };
 
 export class Carols {
   constructor() { this.on = true; this.ti = Math.floor(Math.random() * ORDER.length); this.ni = 0; this.next = 0; this.vol = 0.16; }
@@ -21,7 +23,7 @@ export class Carols {
   update() {
     const ctx = audioCtx(); if (!ctx || !this.on || ctx.state !== 'running') return;
     const mb = musicBus(), out = mb && mb.out; if (!out) return;
-    if (this.next < ctx.currentTime) this.next = ctx.currentTime + 0.1;
+    if (ctx.currentTime < quiet) return; if (this.next < ctx.currentTime) this.next = ctx.currentTime + 0.1;
     while (this.next < ctx.currentTime + 0.6) {
       const tune = TUNES[ORDER[this.ti]], [m, beats] = tune.n[this.ni], dur = beats * 60 / tune.bpm;
       if (m) this.bell(ctx, out, m, this.next, dur);

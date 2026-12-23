@@ -495,7 +495,8 @@ export class Character {
     if (this.glide) { const g = this.glide; if (this.down || this.state !== 'idle') this.glide = null; else { g.t += dt; const k = Math.min(1, Math.max(0, g.t / g.dur)), e = k * k * (3 - 2 * k);      // (t < 0: a moment's wait first, e.g. getting up: motion.js)
       r.root.x = g.x0 + (g.x - g.x0) * e; r.root.z = g.z0 + (g.z - g.z0) * e; r.yaw = g.y0 + wrapAngle(g.yaw - g.y0) * e; if (k >= 1) this.glide = null; } }
 
-    switch (this.state) {
+    const st0 = this.state;
+    switch (st0) {
       case 'enter':
         this.setIdlePose(this.t); this.personalityPose(this.t);
         this.turnSmooth(this.faceYaw ?? toPlayerYaw, dt, 2);
@@ -503,6 +504,8 @@ export class Character {
         break;
       case 'idle':
         if (this.headExtra && !this.fidgetK && !(this.speakT > 0)) this.headExtra = null;
+        // (THE LAST BIT OF A WALK: rolling to a stop on the way to where they were going, a few centimetres, not stock still from one frame to the next)
+        if (this.coast > 0) { this.coast *= Math.exp(-dt / 0.13); if (this.coast < 0.03 || this.seated || this.glide || this.activity || this.stateT > 0.6) this.coast = 0; else r.moveVel.set(this.coastX * this.coast, 0, this.coastZ * this.coast); }
         this.setIdlePose(this.t);
         this.personalityPose(this.t);
         if ((this.speakT > 0 || this.talkW > 0.01) && !this.cfg.noTalkPose && !this.busyHands && !this.habit) this.talkPose(this.t); else this.talkW = 0;      // (busy with a habit: js/xmas/habits.js)
@@ -526,10 +529,10 @@ export class Character {
         if (this.pathLater && this.walkGoal && this.room.nav && !this.room.nav.busy) { const g = this.walkGoal; this.pathLater = false;
           this.path = this.room.nav.path(pos.x, pos.z, g.x, g.z); if (this.path && this.path.length) { this.walkLimit = this.stateT + 8 + routeLen(pos, this.path, g.x, g.z) * 2.2 / Math.max(0.4, this.walkSpeed || 0.9); this.moveTarget = this.path.shift(); } }
         _v2.set(this.moveTarget.x - pos.x, 0, this.moveTarget.y - pos.z);
-        const d = _v2.length();
-        if (d < 0.15 && this.path && this.path.length) { this.moveTarget = this.path.shift(); break; }   // next waypoint
+        let d = _v2.length();
+        if (d < 0.15 && this.path && this.path.length) { this.moveTarget = this.path.shift(); _v2.set(this.moveTarget.x - pos.x, 0, this.moveTarget.y - pos.z); d = _v2.length(); }   // next waypoint (and straight on to it: a frame missed here was a hitch in the walk at every corner)
         if (d < 1.6 && !this.spreadDone && !(this.path && this.path.length) && this.t > (this.spreadT || 0)) { this.spreadT = this.t + 0.25; this.spreadOut(); }
-        if (d < 0.15 || this.stateT > (this.walkLimit || 8) || (this.walkT || 0) > 45) {      /* (walkT: the whole walk, however often it was re-aimed) */ this.noteTrip(); this.stopV = this.curSp || 0; this.stopAt = this.t; this.curSp = 0; this.walkDirYaw = null; this.state = this.afterWalk || 'idle'; this.afterWalk = null; this.stateT = 0; this.nextMove = 8 + Math.random() * 8; break; }
+        if (d < 0.15 || this.stateT > (this.walkLimit || 8) || (this.walkT || 0) > 45) {      /* (walkT: the whole walk, however often it was re-aimed) */ this.noteTrip(); this.stopV = this.curSp || 0; this.stopAt = this.t; if (this.motion && d < 0.2) { this.coast = this.curSp || 0; this.coastX = _v2.x / (d || 1); this.coastZ = _v2.z / (d || 1); } this.curSp = 0; this.walkDirYaw = null; this.state = this.afterWalk || 'idle'; this.afterWalk = null; this.stateT = 0; this.nextMove = 8 + Math.random() * 8; break; }
         // not getting anywhere (caught on a corner, a shelf, someone else)? find a new way round, and if that fails too, stop
         this.walkT = (this.walkT || 0) + dt;                                              // (keeps counting even when someone keeps re-aiming the walk)
         if (!this.walkProbe) this.walkProbe = { t: this.walkT, x: pos.x, z: pos.z, tries: 0 };
@@ -614,6 +617,8 @@ export class Character {
         break;
     }
 
+    // (the frame a walk ends or is aimed again: one more step's pose all the same, still rolling, or it hung for a frame)
+    if (st0 === 'walk' && !this.down && r.mode === 'anim' && this.gait && this.gait.frame !== r.frameNo) { if (this.state === 'idle' && this.coast > 0) r.moveVel.set(this.coastX * this.coast, 0, this.coastZ * this.coast); this.walkPose(dt, 0); }
     this.afterPose && this.afterPose(dt);      // (sitting down / getting up out of a seat, eased over whatever they're doing)
     // head turns smoothly to look at the player (within reason)
     if (!this.down) {

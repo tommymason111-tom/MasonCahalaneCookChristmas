@@ -1801,6 +1801,7 @@ export class Ragdoll {
     // the legs again from where the body really is now it's moved this frame (gait.js: planted feet stay planted)
     if (this.legIK) this.legIK.late();
     this.frameNo = (this.frameNo || 0) + 1;
+    if (this.armLate) this.armLate(dt);      // (a hand that has to meet something: the arm worked out from exactly where the shoulder's ended up. js/xmas/handto.js)
     const fk = this.computeFK(this._fk);
     let k = 1;
     if (this.mode === 'blend') {
