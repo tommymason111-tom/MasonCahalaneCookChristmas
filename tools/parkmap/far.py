@@ -96,13 +96,13 @@ def write(path, LF, lay, cells, CELL, page, wallF, WT, WH, fall, built, homes, t
                 townhouse(F, c[0], c[1], ry + r.uniform(-0.03, 0.03), r, row); n += 1
         for _ in range(170):
             c = p + u * r.uniform(-300, L + 300) + m * (r.random() ** 1.5 * 480 + 19)
-            if dry.contains(Point(c)): T.append((c[0], c[1], r.uniform(0.9, 1.6), 0 if r.random() < 0.7 else 1, r.randrange(256)))
+            if dry.contains(Point(c)): T.append((c[0], c[1], r.uniform(0.9, 1.6), 0 if r.random() < 0.7 else 1, r.randrange(256), 0))
         s = -200.0
         while s < L + 200:
             c = p + u * (s + 12) + m * 23
             if dry.contains(Point(c)) and dry.contains(Point(c + u * 12)) and dry.contains(Point(c - u * 12)): F.box(c[0], c[1], ry, 24, 0.12, 0, 1.75, 'timber', 0.85, 'timber', 0.9)
             s += 24
     extra(F); out = [a, len(F.i) - a]; rr = lambda v, k=2: round(float(v), k)
-    head = dict(v=len(F.v), i=len(F.i), cells=idx, out=out, homes=homes, trees=[[rr(x, 1), rr(z, 1), rr(k), t, c] for x, z, k, t, c in trees + T], cars=cars); H0 = json.dumps(head, separators=(',', ':')).encode(); H0 += b' ' * (-(len(H0) + 4) % 4); pad4 = lambda b: b + b'\0' * (-len(b) % 4)
+    head = dict(v=len(F.v), i=len(F.i), cells=idx, out=out, homes=homes, trees=[[rr(x, 1), rr(z, 1), rr(k), t, c] + ([y] if y else []) for x, z, k, t, c, y in trees + T], cars=cars); H0 = json.dumps(head, separators=(',', ':')).encode(); H0 += b' ' * (-(len(H0) + 4) % 4); pad4 = lambda b: b + b'\0' * (-len(b) % 4)
     V = np.array(F.v, np.int32); assert np.abs(V[:, [0, 2]]).max() < 32767, np.abs(V[:, [0, 2]]).max(); raw = struct.pack('<I', len(H0)) + H0 + pad4(V[:, :3].astype(np.int16).tobytes()) + pad4(V[:, 3:6].astype(np.int8).tobytes()) + pad4(V[:, 6:8].astype(np.uint8).tobytes()) + np.array(F.i, np.uint32).tobytes(); z = gzip.compress(raw, 9, mtime=0); open(path, 'wb').write(z)
     return len(z), len(F.v), len(F.i) // 3, out[1] // 3, n, len(trees) + len(T)
