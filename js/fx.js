@@ -114,7 +114,8 @@ export class Words {
   rect(w, at) {
     const c = this.camera; if (!c) return null;
     _wv.copy(at || w.s.position).project(c); if (_wv.z > 1 || _wv.z < -1) return null;
-    const d = Math.max(0.05, c.getWorldPosition(_wc).distanceTo(at || w.s.position)), half = Math.tan((c.fov || 70) * Math.PI / 360) * d;
+    // (how far in front of you, not how far off: off to the side those aren't the same, and it was counted smaller than it's drawn and ran off a phone's edge)
+    const d = Math.max(0.05, -_wc.copy(at || w.s.position).applyMatrix4(c.matrixWorldInverse).z), half = Math.tan((c.fov || 70) * Math.PI / 360) * d;
     const h = w.size * 1.25 / half, ww = h * 2.67 / (c.aspect || 1);
     return { x: _wv.x, y: _wv.y, hw: ww / 2, hh: h / 2, half };
   }
