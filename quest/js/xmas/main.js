@@ -899,6 +899,7 @@ function frame(simDt) {
     if (apart && cast[i] !== dz.c && !cast[i].glide && (dxp * mateX + dzp * mateZ) > 0 && (dxp * mateX + dzp * mateZ) < mateL * mateL) { const s = (dxp * mateZ - dzp * mateX) / mateL, q = 0.52 - Math.abs(s); if (q > 0) { const m = Math.min(q, 2.2 * dt) * (s < 0 ? -1 : 1) / mateL; a.root.x += mateZ * m; a.root.z -= mateX * m; } }
     for (let j = i + 1; j < cast.length; j++) { const b = cast[j].rag; if (b.mode === 'ragdoll' || cast[j].seated) continue;
       const dx = b.root.x - a.root.x, dy = b.root.z - a.root.z, d = Math.hypot(dx, dy);
+      if (d < 0.8 && !(dz && (dz.busy(cast[i]) || dz.busy(cast[j])))) { const w = cast[i].squeezing() ? cast[i] : cast[j].squeezing() ? cast[j] : null; if (w) { w.squeeze(w === cast[i] ? cast[j] : cast[i], dt); continue; } }      // (held up where there's only room for one: shoulder to shoulder, and past)
       if (d < 0.55 && d > 1e-3) { const p = (0.55 - d) / d, k = dz && dz.busy(cast[i]) ? 0 : dz && dz.busy(cast[j]) ? p : p / 2; a.root.x -= dx * k; a.root.z -= dy * k; b.root.x += dx * (p - k); b.root.z += dy * (p - k); } }
   }
   if (teddy) { teddy.update(dt); if (xr) teddy.vrPet(player.hands); }
