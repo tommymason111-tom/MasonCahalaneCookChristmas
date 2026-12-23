@@ -25,6 +25,8 @@ import { step, onLeave } from '../pace.js'; import { PHONE } from '../quality.js
 import { waterMaterial } from './outdoor.js';
 import { posy, tuft, mown, farTree, farCar, POSIES } from './park_bits.js';
 import MAP from './parkmap.js';
+import { Gate, gateSolids } from './park_gate.js'; const GATE = MAP.gate || { x: -425.8, y: 0, z: 117.6, ry: -1.758, w: 8, wing: 8 };      // (THE GATE HOOK, 1 of 5: stand-in places till the map has them)
+import { ParkGates, parkGatesSolids } from './park_gate2.js'; const GATE2 = MAP.gate2 || { x: -110.8, y: 0, z: 176.8, ry: -1.758, w: 9.43 };
 
 const CELL = MAP.cell, HALF = CELL / 2, GR = MAP.gr, NG = Math.round(CELL / GR) + 1, SEE = 100, LAG = 3;
 const K = (i, j) => (i + 500) * 1000 + j + 500, ALL = new Set(MAP.all.map(k => K(...k.split(',').map(Number))));
@@ -68,7 +70,7 @@ class Square {
   fine(on) { if (on === this.close) return; this.close = on; const [f, c, n] = this.n; if (on) this.mesh.geometry.setDrawRange(f, c + n); else this.mesh.geometry.setDrawRange(0, f + c); }
   dispose() { this.mesh.removeFromParent(); this.mesh.geometry.dispose(); }
 }
-const SOLIDS = BUILDS.flatMap(b => b.solids.map(q => ({ ...q, c: Math.cos(q.ry), s: Math.sin(q.ry), r: Math.hypot(q.w, q.d) / 2 })));      // (rails, planters, bins, flagpoles: turned boxes)
+const SOLIDS = [...BUILDS, { solids: gateSolids(GATE) }, { solids: parkGatesSolids(GATE2) }].flatMap(b => b.solids.map(q => ({ ...q, c: Math.cos(q.ry), s: Math.sin(q.ry), r: Math.hypot(q.w, q.d) / 2 })));      // (THE GATE HOOK, 2 of 5: the gates' own on the end of the buildings')      // (rails, planters, bins, flagpoles: turned boxes)
 const PLACES = [['club', '🎄 The clubhouse', -250, 87], ['pool', '🏊 The pool', -236, 97], ['reception', '📮 The reception', -268, 175], ['sales', '🏡 The sales office', -164, 132], ['wayin', '🚧 The way in', -474, 99], ['water', '🦆 By the water', -60, 63], ['prom', '🌊 The sea wall', -17, -103], ['beach', '🏖️ The beach', -17, -119], ['pebble', '🛣️ Pebble Road', 6, -23.3]];
 const byKey = {}; for (const d of HOMES) (byKey[d.key] || (byKey[d.key] = [])).push(d);
 const design = (des, key, id) => homeById[des] || (byKey[key] || HOMES)[id % (byKey[key] || HOMES).length];
@@ -134,6 +136,7 @@ export class Park {
     const R = this.root = new THREE.Group(); R.name = 'park'; R.userData.live = true; R.matrixAutoUpdate = false; scene.add(R);
     const [a, b, c, d] = [0, 1, 2, 3].map(i => [MAP.page[i * 2], MAP.page[i * 2 + 1]]), xs = [a, b, c, d].map(p => p[0]), zs = [a, b, c, d].map(p => p[1]); this.outer = { x0: Math.min(...xs) + MAP.limit, x1: Math.max(...xs) - MAP.limit, z0: Math.min(...zs) + MAP.limit, z1: Math.max(...zs) - MAP.limit };
     this.water(); this.names();
+    this.gate = new Gate(this.root, GATE); this.gate2 = new ParkGates(this.root, GATE2);      // (THE GATE HOOK, 3 of 5)
   }
   water() { const flat = (W, y, mat, name) => { const n = W.p.length / 2, p = new Float32Array(n * 3), g = new THREE.BufferGeometry(); for (let i = 0; i < n; i++) { p[i * 3] = W.p[i * 2]; p[i * 3 + 1] = y; p[i * 3 + 2] = W.p[i * 2 + 1]; }
       const I = W.i.slice(); for (let t = 0; t < I.length; t += 3) { const [a, b, c] = [I[t] * 2, I[t + 1] * 2, I[t + 2] * 2]; if ((W.p[b] - W.p[a]) * (W.p[c + 1] - W.p[a + 1]) - (W.p[b + 1] - W.p[a + 1]) * (W.p[c] - W.p[a]) > 0) { const q = I[t + 1]; I[t + 1] = I[t + 2]; I[t + 2] = q; } }
@@ -172,7 +175,7 @@ export class Park {
   async near(x, z, far) { await Promise.all(this.want(x, z, far).map(([, i, j]) => this.fetch(i, j))); while (this.ready.length) { this.put(...this.ready.shift()); await step(); } }
 
   update(dt, cam) {
-    if (this.dead) return; this.t += dt; PM.water.set(this.t * 0.02, this.t * 0.013); cam.getWorldPosition(_w); cam.getWorldDirection(_d); const x = _w.x, z = _w.z; if (this.waiting) this.waiting(x, z);
+    if (this.dead) return; this.t += dt; PM.water.set(this.t * 0.02, this.t * 0.013); cam.getWorldPosition(_w); cam.getWorldDirection(_d); const x = _w.x, z = _w.z; if (this.waiting) this.waiting(x, z); this.gate.update(dt, x, z, this.movers); this.gate2.update(dt, x, z);      // (THE GATE HOOK, 4 of 5; movers: the cars being driven)
     if (this.ready.length) this.put(...this.ready.shift());
     if (!HOMES[0].near && !(this.again > this.t)) { this.again = this.t + 6; loadHomes().then(() => { this.dirty = true; }, () => {}); }      // (they didn't come the first time: the network)
     if (!this.farM && this.farNext < this.t) { this.farNext = this.t + 8; this.distance().catch(() => {}); }
@@ -249,7 +252,7 @@ export class Park {
   // places to be put down at (the dev panel)
   get places() { return PLACES; }
   homesNear(x, z, r) { const L = []; for (const s of this.sq.values()) for (const h of s.homes) if (Math.hypot(h.x - x, h.z - z) < r) L.push(h); return L; }
-  dispose() { this.dead = true; for (const s of this.sq.values()) s.dispose(); this.sq.clear(); for (const r of this.rows.values()) r.dispose(); for (const m of this.many.values()) m.dispose(); if (this.dyed) for (const m of Object.values(this.dyed)) m.dispose(); if (this.farM) this.farM.geometry.dispose(); for (const g of this.own) g.dispose(); for (const o of [...this.wet, this.nameM, this.postM, this.plates]) o.geometry.dispose(); for (const o of this.wet) o.material.dispose(); this.letMat.dispose(); this.let.t.dispose(); this.postMat.dispose(); this.postM.dispose(); this.root.removeFromParent(); }
+  dispose() { this.dead = true; this.gate.dispose(); this.gate2.dispose(); for (const s of this.sq.values()) s.dispose(); this.sq.clear(); for (const r of this.rows.values()) r.dispose(); for (const m of this.many.values()) m.dispose(); if (this.dyed) for (const m of Object.values(this.dyed)) m.dispose(); if (this.farM) this.farM.geometry.dispose(); for (const g of this.own) g.dispose(); for (const o of [...this.wet, this.nameM, this.postM, this.plates]) o.geometry.dispose(); for (const o of this.wet) o.material.dispose(); this.letMat.dispose(); this.let.t.dispose(); this.postMat.dispose(); this.postM.dispose(); this.root.removeFromParent(); }
 }
 let CUR = null; onLeave(() => { if (!CUR) return; CUR.dispose(); CUR = null; PM.forget(); forgetBuilds(); });
 export async function openPark(scene, { x = 0, z = 0, far = 40 } = {}) { startPark(); const P = CUR = new Park(scene); await Promise.all([PM.load(), loadHomes().catch(e => console.warn('park homes', e)), P.near(x, z, far), P.distance().catch(e => { P.farNext = 5; console.warn('park, the far view', e); })]); pack('rest').catch(() => {}); P.look(x, z, 0, 1, true); P.dirty = true; return P; }
