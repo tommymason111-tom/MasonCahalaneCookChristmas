@@ -266,7 +266,7 @@ def write_npz(id, T, pl, extra=None):
     """the game's file for a plant: its shape, and whose picture it wears. (Its own picture's a dot: for a pack.py that doesn't know about 'pic')"""
     from PIL import Image
     P, K, U, I = pl.done(); W = np.c_[P[:, 0], P[:, 2], -P[:, 1], K[:, 0], K[:, 2], -K[:, 1], U]; Q = np.round(W * ([20000] * 3 + [60] * 3 + [4000] * 2)).astype('i8'); _, first, inv = np.unique(Q, axis=0, return_index=True, return_inverse=True); ordr = np.argsort(first); rk = np.empty_like(ordr); rk[ordr] = np.arange(len(ordr)); V, J = W[first[ordr]].astype('f4'), rk[inv.ravel()][I].astype('u4').ravel()
-    out = os.path.join(WORK, 'out', id)
+    out = os.path.join(WORK, 'out', id); SHEET = getattr(pl, 'pic', globals()['SHEET'])
     if extra is None:
         lo, hi = V[:, :3].min(0), V[:, :3].max(0); meta = dict(id=id, set=T['set'], tex=64, pic=SHEET, size=[round(float(x), 5) for x in hi - lo], tris=len(J) // 3, glass=0); np.savez_compressed(out + '.npz', meta=json.dumps(meta), v=V, i=J)
         for s in 'cn': Image.open(os.path.join(WORK, 'out', f'{SHEET}_{s}.png')).resize((64, 64)).save(f'{out}_{s}.png')
@@ -305,7 +305,7 @@ def peek(ids, hi=False, W=340):
             for s in me.materials: nd = s.node_tree.nodes.get('ALBEDO') if s else None; C.append(guess(nd.inputs[0]) if nd else (0.5, 0.5, 0.5))
             A, B, D = P[F[:, 0]], P[F[:, 1]], P[F[:, 2]]; N = np.cross(B - A, D - A); N /= np.maximum(1e-12, np.linalg.norm(N, axis=1, keepdims=True)); V = np.zeros((len(F) * 3, 9)); V[:, :3] = P[F.ravel()]; V[:, 3:6] = np.repeat(N, 3, 0); V[:, 6:9] = np.repeat(np.array([C[min(k, len(C) - 1)] if C else (0.5, 0.5, 0.5) for k in mi]), 3, 0); Q.append(V)
         V = np.concatenate(Q); V = np.c_[V[:, [0, 2]], -V[:, 1], V[:, [3, 5]], -V[:, 4], V[:, 6:]]; L = [(V, np.arange(len(V)), None)]
-        if pl is not None: P, K, U, I = pl.done(); L.append((np.c_[P[:, [0, 2]], -P[:, 1], K[:, [0, 2]], -K[:, 1], U], I.ravel(), np.asarray(Image.open(os.path.join(WORK, 'out', SHEET + '_c.png')).convert('RGB'), 'f4') / 255)); n += len(I)
+        if pl is not None: P, K, U, I = pl.done(); L.append((np.c_[P[:, [0, 2]], -P[:, 1], K[:, [0, 2]], -K[:, 1], U], I.ravel(), np.asarray(Image.open(os.path.join(WORK, 'out', getattr(pl, 'pic', SHEET) + '_c.png')).convert('RGB'), 'f4') / 255)); n += len(I)
         A = np.concatenate([q[0][:, :3] for q in L]); lo, hi_ = A.min(0), A.max(0); mid = (lo + hi_) / 2
         for q in L: q[0][:, :3] -= (mid[0], mid[1], mid[2])
         print(i, n, 'triangles', (hi_ - lo).round(3)); rows.append(np.concatenate([draw3(L, hi_ - lo, a, e, W) for a, e in ((30, 15), (0, 4), (150, 25), (75, 8))], 1))
@@ -790,6 +790,100 @@ def palm2():      # an older one, forked, two heads and a young shoot at its foo
     p = Plant(32); f = np.array((0.02, 0.0, 1.15)); p.tube([(0, 0, 0), (0.01, 0, 0.14), (0.03, 0.02, 0.7), tuple(f)], (0.130, 0.092, 0.080, 0.078), side=8, u=(0.52, 0.98))
     for q, n, s, L in (((0.26, 0.06, 1.98), 34, 6, 0.74), ((-0.24, -0.08, 1.72), 30, 8, 0.70)): q = np.array(q); p.tube([tuple(f - (0, 0, 0.06)), tuple(f + (q - f) * (0.55, 0.55, 0.42)), tuple(q)], (0.066, 0.058, 0.052), side=6, u=(0.52, 0.98)); swords(p, q, n, L, 0.060, s, 8)
     swords(p, (0.17, -0.10, 0.06), 10, 0.46, 0.045, 9, 0, 0.8); plant('op-palm-2', p)
+
+# ---- THE SHEDS. One picture (cladding, the walls' insides, felt shingles, a window, floorboards, trim), and the shed's put together from it, each bit of wall wearing the same few boards
+SHEDPIC = 'op-shedpic'; REG = {'clad': (0, 0, 0.40, 0.95, 1.05, 1.95), 'inside': (0.40, 0, 0.70, 0.56, 1.05, 1.95), 'floor': (0.40, 0.56, 0.70, 0.95, 1.0, 1.0), 'roof': (0.70, 0, 1, 0.34, 1.0, 1.1), 'pane': (0.70, 0.34, 1, 0.72, 0.42, 0.54), 'plank': (0.70, 0.72, 1, 0.95, 1.0, 0.32), 'trim': (0, 0.95, 1, 1, 2.4, 0.10)}
+@thing(SHEDPIC, set='skip', tex=512, tris=2, cage=0.05, ao=0.85, view=(0, 89), origin=(0, 0, 0))
+def shedpic():
+    B = lambda nm, u0, v0, u1, v1, z0, z1, m, r=0.0015: onto(box(nm, (u1 - u0, v1 - v0, z1 - z0), m, ((u0 + u1) / 2 - 0.5, (v0 + v1) / 2 - 0.5, (z0 + z1) / 2), r=r, seg=3)); g = np.random.default_rng(3)
+    same(grid('ground', lambda U, V: (U - 0.5, V - 0.5, U * 0), 1, 1, mat('gap', '#101112', 0.05), lo=(1, 1)))
+    def board(nm, a, b, c, along, wear, splash=False, gloss=0.16):
+        def make(n):
+            x, y, z = n.xyz(); k = (1, 0.05, 1) if along == 'Y' else (0.05, 1, 1); q = n.scale(n.obj(), k); r = n.new('ShaderNodeObjectInfo').outputs['Random']; g = n.noise(0.006, 5, 0.65, at=q, distort=0.5); f = n.noise(0.0016, 3, at=q); e = n.noise(0.05, 4); c0 = n.mix(n.ramp(n.add(n.mul(g, 0.6), n.mul(n.noise(0.03, 3, at=q), 0.4)), [(0.32, a), (0.5, b), (0.7, c)]), a, n.mul(r, 0.35)); o = n.map(ao(n, 0.010), 0.35, 0.95, 1, 0)
+            c0 = n.mix(c0, '#a59f92', n.mul(n.map(n.noise(0.012, 5, 0.7), 0.58, 0.72), wear)); c0 = n.mix(c0, '#14130f', n.mul(o, 0.7))
+            if splash: w = n.map(n.add(y, n.mul(e, 0.12)), -0.47, -0.36, 1, 0); c0 = n.mix(c0, n.ramp(n.noise(0.008, 4), [(0.3, '#5d5a45'), (0.7, '#827c69')]), n.mul(w, 0.62)); c0 = n.mix(c0, '#1f2021', n.mul(n.map(y, 0.36, 0.445), 0.5))
+            return dict(col=c0, gloss=gloss, bump=n.bump(n.add(n.mul(g, 0.55), n.mul(f, 0.45)), 0.0016))
+        return mat(nm, make=make)
+    cl = board('cl', '#5b6066', '#6d7278', '#7e8389', 'Y', 0.12, True); W = 0.40 / 7; nail = steel('nail', '#8f9396', 0.4)
+    for i in range(7):
+        u = i * W; j = g.uniform(-1, 1) * 0.0008; B('cl%d' % i, u + 0.0022, 0, u + W - 0.0022, 0.95, 0.0, 0.014 + j, cl, 0.0025)
+        for v in (0.035, 0.50, 0.915): [onto(ball('n', 0.0021, nail, (u + W * q - 0.5, v - 0.5, 0.0142 + j), (1, 1, 0.4), sub=2)) for q in (0.24, 0.76)]
+    ins = board('ins', '#8d6d47', '#a98658', '#c2a06f', 'Y', 0.0); st = board('stud', '#9a7850', '#b89566', '#cfae7e', 'Y', 0.0); W = 0.30 / 7
+    for i in range(7): B('in%d' % i, 0.40 + i * W + 0.001, 0, 0.40 + (i + 1) * W - 0.001, 0.56, 0, 0.006, ins, 0.0008)
+    for u in (0.40 + 0.010, 0.55): B('st', u - 0.0085, 0, u + 0.0085, 0.56, 0.004, 0.024, st, 0.0012)
+    for v in (0.012, 0.285, 0.548): B('ra', 0.40, v - 0.011, 0.70, v + 0.011, 0.004, 0.018, board('rail', '#957248', '#b18c5c', '#c8a674', 'X', 0.0), 0.0012)
+    fl = board('fl', '#6b5238', '#86694a', '#a0815c', 'Y', 0.25, gloss=0.1); W = 0.30 / 8
+    for i in range(8): B('fl%d' % i, 0.40 + i * W + 0.0009, 0.56, 0.40 + (i + 1) * W - 0.0009, 0.95, 0, 0.008, fl, 0.0008)
+    def felt(n): f = n.noise(0.0016, 3, 0.8); e = n.noise(0.03, 4); r = n.new('ShaderNodeObjectInfo').outputs['Random']; c = n.ramp(f, [(0.3, '#26282b'), (0.55, '#3b3e42'), (0.75, '#5a5d61')]); c = n.mix(c, '#4b4f3a', n.mul(n.map(e, 0.52, 0.72), 0.55)); c = n.mix(c, '#17181a', n.mul(r, 0.35)); return dict(col=n.mix(c, '#0c0c0d', n.mul(n.map(ao(n, 0.012), 0.35, 0.95, 1, 0), 0.7)), gloss=0.05, bump=n.bump(n.add(n.mul(f, 0.6), n.mul(e, 0.4)), 0.002))
+    fe = mat('felt', make=felt); rows, cols = 7, 5; H = 0.34 / rows; W = 0.30 / cols
+    for j in range(rows + 1):
+        for i in range(-1, cols + 1):
+            u0 = 0.70 + (i + (j % 2) * 0.5) * W; a, b = max(0.70, u0 + 0.0011), min(1.0, u0 + W - 0.0011)
+            if b - a < 0.004: continue
+            z = 0.004 + g.uniform(0, 0.0012); o = box('sh', (b - a, H * 1.25, 0.0045), fe, (0, 0, 0), r=0.0008, seg=2); onto(place(o, ((a + b) / 2 - 0.5, min(0.34, (j + 0.36) * H) - 0.5 + 0.0, z + 0.0035), (4.0, 0, 0))) if (j + 0.36) * H + H * 0.62 < 0.352 or j < rows else None
+    pic = svg('op-shedwin', 420, 540, '<defs><linearGradient id="s" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#c7d8e6"/><stop offset=".45" stop-color="#7f97a8"/><stop offset="1" stop-color="#3f4c55"/></linearGradient><pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#f3ece0"/><rect width="12" height="24" fill="#b3242b" opacity=".55"/><rect width="24" height="12" fill="#b3242b" opacity=".55"/></pattern></defs><rect width="420" height="540" fill="#20262a"/><rect y="430" width="420" height="16" fill="#7a5a38"/><g><path d="M66 430l-9-62h64l-9 62z" fill="#b2623c"/><path d="M88 372c-34-22-38-58-22-86 8 24 18 30 22 48 2-30 12-52 34-60 4 34-6 70-30 98z" fill="#4f7d3c"/><path d="M172 430v-74h46v74z" fill="#c9d3d3" opacity=".75"/><rect x="170" y="344" width="50" height="14" rx="4" fill="#c23a33"/><path d="M176 428v-44h38v44z" fill="#8d7a52"/><path d="M268 430l-8-52h84l-8 52z" fill="#5c6f7d"/><path d="M344 392c34 2 34 26-6 26M262 386l-34-20" stroke="#5c6f7d" stroke-width="9" fill="none"/></g><path d="M0 0h150c-6 90-40 160-108 214-20 16-34 22-42 24z" fill="url(#g)"/><path d="M420 0H270c6 90 40 160 108 214 20 16 34 22 42 24z" fill="url(#g)"/><rect width="420" height="540" fill="url(#s)" opacity=".34"/><path d="M40 540L250 0h70L110 540zM170 540L380 0h22L192 540z" fill="#fff" opacity=".13"/>')
+    onto(grid('pane', lambda U, V: (0.70 + U * 0.30 - 0.5, 0.34 + V * 0.38 - 0.5, U * 0 + 0.002), 1, 1, mat('pane', make=lambda n: dict(col=n.img(pic)[0], gloss=0.85)))); tr = board('tr', '#24262a', '#2f3236', '#3d4045', 'X', 0.08, gloss=0.25); try_ = board('trv', '#24262a', '#2f3236', '#3d4045', 'Y', 0.08, gloss=0.25)
+    B('mv', 0.85 - 0.010, 0.34, 0.85 + 0.010, 0.72, 0, 0.014, try_, 0.002); B('mh', 0.70, 0.53 - 0.009, 1.0, 0.53 + 0.009, 0, 0.012, tr, 0.002)
+    pl = board('pl', '#8f6d45', '#ad8757', '#c6a271', 'X', 0.15); [B('pl%d' % i, 0.70, 0.72 + i * 0.23 / 3 + 0.0006, 1.0, 0.72 + (i + 1) * 0.23 / 3 - 0.0006, 0, 0.008, pl, 0.001) for i in range(3)]; B('trim', 0, 0.9515, 1, 1, 0, 0.012, tr, 0.002)
+class Built(Plant):
+    """a thing put together out of the bits of a picture (REG)"""
+    pic = SHEDPIC
+    def __init__(s): s.P, s.N, s.U, s.I = [], [], [], []; s.n = 0; D = np.load(os.path.join(WORK, 'out', s.pic + '.npz'))['v']; s.fit = np.linalg.lstsq(np.c_[D[:, 0], -D[:, 2], np.ones(len(D))], D[:, 6:8], rcond=None)[0]
+    def at(s, k, u, v): a, b, c, d, W, H = REG[k]; e = 0.0012; return (np.clip(a + (c - a) * u / W, a + e, c - e) - 0.5, np.clip(b + (d - b) * v / H, b + e, d - e) - 0.5, 1.0)
+    def poly(s, k, P, Q):
+        """a flat piece: corners P (going anticlockwise as you look at it), Q: where each is on bit k of the picture, in metres"""
+        P = np.asarray(P, 'f8'); n = np.cross(P[1] - P[0], P[2] - P[0]); n /= np.linalg.norm(n); m = len(P); s.P.append(P); s.N.append(np.tile(n, (m, 1))); s.U.append(np.array([s.at(k, *q) for q in Q]) @ s.fit); s.I.append(np.array([(s.n, s.n + i, s.n + i + 1) for i in range(1, m - 1)])); s.n += m
+    def wall(s, k, o, du, dv, L, H, s0=0.0, t0=0.0, tilt=None):
+        """L x H of it from corner o along du and up dv, the bit of picture used again and again; s0, t0: where on it that corner starts"""
+        W, G = REG[k][4:]; o, du, dv = (np.asarray(q, 'f8') for q in (o, du, dv)); y = 0.0
+        while y < H - 1e-4:
+            t = (t0 + y) % G; h = min(H - y, G - t if G - t > 1e-4 else G); t = 0 if G - t < 1e-4 else t; x = 0.0
+            while x < L - 1e-4: a = (s0 + x) % W; a = 0 if W - a < 1e-4 else a; w = min(L - x, W - a); P = o + du * x + dv * y; s.poly(k, [P, P + du * w, P + du * w + dv * h, P + dv * h], [(a, t), (a + w, t), (a + w, t + h), (a, t + h)]); x += w
+            y += h
+    def beam(s, a, b, w, d, up=(0, 0, 1), k='trim', ends=True, skip=(), s0=0.0):
+        """a length of trim from a to b: w across (along up), d thick"""
+        a, b, up = (np.asarray(q, 'f8') for q in (a, b, up)); L = np.linalg.norm(b - a); f = (b - a) / L; up = up - f * (up @ f); up /= np.linalg.norm(up); o = np.cross(up, f)      # (o: out to the front when f goes to the right)
+        o = -o; W, H = REG[k][4:]; w0 = min(1.0, w / H)
+        for i, (n, t, wd) in enumerate(((o, up, w), (-o, up, w), (up, -o, d), (-up, -o, d))):
+            if i in skip: continue
+            c = a + n * (d if i < 2 else w) / 2; r = np.cross(t, n); A, Bq = (a, b) if r @ f > 0 else (b, a); off = n * (d if i < 2 else w) / 2; x = 0.0
+            while x < L - 1e-4: ln = min(L - x, W); p = A + off + r * x; s.poly(k, [p - t * wd / 2, p + r * ln - t * wd / 2, p + r * ln + t * wd / 2, p + t * wd / 2], [(s0 % 0.6, 0), (min(W, s0 % 0.6 + ln), 0), (min(W, s0 % 0.6 + ln), min(H, wd)), (s0 % 0.6, min(H, wd))]); x += ln
+        if ends:
+            for p, n in ((a, -f), (b, f)): r = np.cross(up, n); s.poly(k, [p - r * d / 2 - up * w / 2, p + r * d / 2 - up * w / 2, p + r * d / 2 + up * w / 2, p - r * d / 2 + up * w / 2], [(0, 0), (d, 0), (d, min(H, w)), (0, min(H, w))])
+@thing('op-shed', set='sandybay', tex=64, leafy=True, view=(28, 12))
+def shed():      # a garden shed, 1.8 wide, 2.25 deep, to walk into: the doorway (0.82 wide, 1.84 high) to the right of the middle, a window to the left. y = 0 is its middle; what it stands on is z 0; its floor 1 cm up
+    p = Built(); w, d, eh, rise, T = 1.80, 2.25, 1.95, 0.42, 0.05; X, Y = w / 2, d / 2; dx, dw, dh, wx = 0.306, 0.82, 1.84, -0.54; a0, a1 = dx - dw / 2, dx + dw / 2; Z = np.array((0, 0, 1.0)); r = np.array((1.0, 0, 0)); bk = np.array((0, 1.0, 0))
+    # outside
+    p.wall('clad', (-X, -Y, 0), r, Z, a0 + X, eh); p.wall('clad', (a1, -Y, 0), r, Z, X - a1, eh, s0=a1 + X); p.wall('clad', (a0, -Y, dh), r, Z, dw, eh - dh, s0=a0 + X, t0=dh); p.wall('clad', (X, -Y, 0), bk, Z, d, eh); p.wall('clad', (X, Y, 0), -r, Z, w, eh); p.wall('clad', (-X, Y, 0), -bk, Z, d, eh)
+    for y, s in ((-Y - 0.004, 1), (Y + 0.004, -1)):      # (the gables: the same boards going on up)
+        for a, b in ((-X, -0.0), (0.0, X)):
+            L = b - a; x = 0.0
+            while x < L - 1e-4: u = (a + X + x) % 1.05; ln = min(L - x, 1.05 - u if 1.05 - u > 1e-4 else 1.05); u = 0 if 1.05 - u < 1e-4 else u; q0, q1 = a + x, a + x + ln; h = lambda q: rise * (1 - abs(q) / X); P = [(q0 * s, y, eh), (q1 * s, y, eh), (q1 * s, y, eh + h(q1)), (q0 * s, y, eh + h(q0))]; Q = [(u, 0.9), (u + ln, 0.9), (u + ln, 0.9 + h(q1)), (u, 0.9 + h(q0))]; k = [i for i in range(4) if not (i > 1 and h((q1, q0)[i - 2]) < 1e-6)]; p.poly('clad', [P[i] for i in k], [Q[i] for i in k]); x += ln
+    # inside
+    i, j = X - T, Y - T; p.wall('inside', (-i, -j, 0), bk, Z, 2 * j, eh); p.wall('inside', (-i, j, 0), r, Z, 2 * i, eh); p.wall('inside', (i, j, 0), -bk, Z, 2 * j, eh); p.wall('inside', (i, -j, 0), -r, Z, i - a1, eh); p.wall('inside', (a0, -j, 0), -r, Z, a0 + i, eh); p.wall('inside', (a1, -j, dh), -r, Z, dw, eh - dh, t0=dh)
+    for s in (-1, 1): p.wall('inside', (s * i, -s * j, eh), bk * s, np.array((-s * i, 0, rise * i / X)) / math.hypot(i, rise * i / X), 2 * j, math.hypot(i, rise * i / X) - 0.002)      # (up under the roof: open to the ridge)
+    p.poly('inside', [(i, -j, eh), (-i, -j, eh), (0, -j, eh + rise * i / X)], [(0, 0.2), (1.05, 0.2), (0.52, 0.2 + 0.40)]); p.poly('inside', [(-i, j, eh), (i, j, eh), (0, j, eh + rise * i / X)], [(0, 0.2), (1.05, 0.2), (0.52, 0.2 + 0.40)])
+    p.wall('floor', (-i, -Y, 0.012), r, bk, 2 * i, Y + j); p.beam((a0 - 0.03, -Y - 0.02, 0.010), (a1 + 0.03, -Y - 0.02, 0.010), 0.020, 0.060, k='plank')
+    # the doorway's frame, the corners, the window
+    for x in (a0 - 0.002, a1 + 0.002): p.beam((x, -Y - 0.004, 0), (x, -Y - 0.004, dh + 0.02), 0.052, 0.068, up=(1, 0, 0), skip=(), ends=False, s0=x * 3 + 2)
+    p.beam((a0 - 0.028, -Y - 0.006, dh + 0.024), (a1 + 0.028, -Y - 0.006, dh + 0.024), 0.056, 0.072); p.beam((a0 - 0.04, -Y - 0.044, dh + 0.056), (a1 + 0.04, -Y - 0.044, dh + 0.056), 0.012, 0.110)
+    for x in (-X, X):
+        for y in (-Y, Y): p.beam((x, y, 0), (x, y, eh + (0 if y > 0 else 0)), 0.066, 0.066, up=(1, 0, 0), ends=False, s0=abs(x + 2 * y))
+    ww, wh, wz = 0.42, 0.54, 1.35; p.poly('pane', [(wx - ww / 2, -Y - 0.010, wz - wh / 2), (wx + ww / 2, -Y - 0.010, wz - wh / 2), (wx + ww / 2, -Y - 0.010, wz + wh / 2), (wx - ww / 2, -Y - 0.010, wz + wh / 2)], [(0, 0), (0.42, 0), (0.42, 0.54), (0, 0.54)]); p.poly('pane', [(wx + ww / 2, -j + 0.008, wz - wh / 2), (wx - ww / 2, -j + 0.008, wz - wh / 2), (wx - ww / 2, -j + 0.008, wz + wh / 2), (wx + ww / 2, -j + 0.008, wz + wh / 2)], [(0, 0), (0.42, 0), (0.42, 0.54), (0, 0.54)])
+    for s in (-1, 1): p.beam((wx + s * (ww / 2 + 0.018), -Y - 0.018, wz - wh / 2 - 0.02), (wx + s * (ww / 2 + 0.018), -Y - 0.018, wz + wh / 2 + 0.045), 0.050, 0.040, up=(1, 0, 0), skip=(1,), ends=False); p.beam((wx + s * (ww / 2 + 0.015), -j + 0.010, wz - wh / 2 - 0.04), (wx + s * (ww / 2 + 0.015), -j + 0.010, wz + wh / 2 + 0.04), 0.040, 0.024, up=(1, 0, 0), skip=(0,), ends=False, k='plank')
+    p.beam((wx - ww / 2 - 0.043, -Y - 0.020, wz + wh / 2 + 0.022), (wx + ww / 2 + 0.043, -Y - 0.020, wz + wh / 2 + 0.022), 0.048, 0.046, skip=(1,)); p.beam((wx - ww / 2 - 0.075, -Y - 0.050, wz - wh / 2 - 0.022), (wx + ww / 2 + 0.075, -Y - 0.050, wz - wh / 2 - 0.022), 0.032, 0.110)
+    for z in (wz - wh / 2 - 0.02, wz + wh / 2 + 0.02): p.beam((wx - ww / 2 - 0.035, -j + 0.012, z), (wx + ww / 2 + 0.035, -j + 0.012, z), 0.040, 0.028, skip=(0,), k='plank')
+    # the roof: felt shingles, 10 cm over each side, 20 cm over the door
+    f, b, h = -Y - 0.20, Y + 0.10, X + 0.10; sl = math.hypot(X, rise); up = np.array((-X, 0, rise)) / sl; L = h * sl / X; e = 0.050; z0 = eh - 0.10 * rise / X + 0.012
+    for s in (-1, 1):
+        q = np.array((-s * X, 0, rise)) / sl; n = np.array((s * rise, 0, X)) / sl; o = np.array((s * h, 0, z0)); y0, y1 = (f, b) if s > 0 else (b, f); du = np.array((0, 1.0, 0)) * s; A = o + n * e + (0, y0, 0); p.wall('roof', A, du, q, b - f, L)      # (on top)
+        p.wall('plank', o + (0, y1, 0), -du, q, b - f, L)      # (underneath)
+        p.beam(o + n * e * 0.5 + (0, f, 0), o + n * e * 0.5 + (0, b, 0), e + 0.012, 0.018, up=n)      # (its edge along the side)
+        for y in (f - 0.010, b + 0.010): p.beam(o + (0, y, 0) + n * 0.004 - q * 0.012, o + (0, y, 0) + n * 0.004 + q * (L - 0.002), 0.115, 0.022, up=n, s0=0.3 * (s + 1))      # (the bargeboards)
+    top = eh + rise + 0.012 + e * sl / X
+    for s in (-1, 1): q = np.array((s * X, 0, -rise)) / sl; n = np.array((s * rise, 0, X)) / sl; a = np.array((0, f, top)) + n * 0.006; P = [a, a + q * 0.13, a + q * 0.13 + (0, b - f, 0), a + (0, b - f, 0)]; p.poly('trim', P if s < 0 else P[::-1], [(0, 0), (0, 0.10), (2.4, 0.10), (2.4, 0)] if s < 0 else [(2.4, 0), (2.4, 0.10), (0, 0.10), (0, 0)]) if False else p.wall('roof', a + q * 0.13 + ((0, 0, 0) if s > 0 else (0, b - f, 0)), (0, s, 0), -q, b - f, 0.13, t0=0.31)
+    p.beam((0, f - 0.026, top - 0.23), (0, f - 0.026, top + 0.10), 0.060, 0.030, up=(1, 0, 0), s0=1.1)      # (the finial)
+    plant('op-shed', p)
 
 
 if __name__ == '__main__': together(sys.argv[2:]) if sys.argv[1:2] == ['asm'] else peek(sys.argv[2:], sys.argv[1] == 'peek+') if sys.argv[1:2] in (['peek'], ['peek+']) else make()
