@@ -4,7 +4,8 @@
 // door needs comes first, in the order it's needed, a few at a time; the full-size pictures only when nothing else is wanted.
 //
 //   fetch(url)        the browser's own, waiting its turn (import it and it's used in place of that one). The answer comes once it's all here
-//   job(fn, rank)     anything else to be done when it's that sort of thing's turn
+//   job(fn, rank)     anything else to be done when it's that sort of thing's turn (the family's full-size pictures, 8.9: famtex.js says whose is next)
+//   now(url)          the same fetch, not waiting: for inside a job
 //   hurry(on)         somebody's pressed LET'S GO, or changed house: nothing that can wait is started till they're in
 //   keepAll()         what this page fetched before sw.js was there to keep it: kept now, so the next visit doesn't fetch it again
 //   keepSoon(urls)    files that'll most likely be wanted in a moment (a phone, still on the menu): onto the device, none of it held in the page
@@ -22,7 +23,8 @@ const next = () => {
   const w = wait.shift(); far++; w.go().finally(() => { far--; next(); }); };
 export function job(fn, rank = 5) { return new Promise((done, no) => { const w = { rank, n: n++, go: () => Promise.resolve().then(fn).then(done, no) }; let i = wait.length; while (i && (wait[i - 1].rank > rank)) i--; wait.splice(i, 0, w); next(); }); }
 const web = globalThis.fetch.bind(globalThis);
-export const fetch = (url, how) => job(async () => { const r = await web(url, how); if (!r.ok) return r; return new Response(await r.blob(), { status: r.status, headers: r.headers }); }, rankOf(String(url)));
+export const now = async (url, how) => { const r = await web(url, how); if (!r.ok) return r; return new Response(await r.blob(), { status: r.status, headers: r.headers }); };
+export const fetch = (url, how) => job(() => now(url, how), rankOf(String(url)));
 export function hurry(on) { held = on ? performance.now() + 30000 : 0; if (tm) { clearTimeout(tm); tm = 0; } next(); }      // (never for longer than half a minute, whatever goes wrong)
 
 // ---- kept on the device (sw.js), a lot at a time, each answered when it's done

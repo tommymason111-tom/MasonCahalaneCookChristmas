@@ -15,6 +15,7 @@
 // by what the rest of him does. He's always breathing, and he blinks. One drawing for all of him.
 import * as THREE from 'three';
 import { canAstc } from '../famtex.js';
+import { sharper, unzip } from '../sharper.js';
 import { careful } from './blackbox.js';
 import { SMALL_DEVICE } from '../letgo.js';
 import { fetch } from '../line.js';      // (each in its turn)
@@ -30,7 +31,7 @@ const bump = (u, a = 0.2, b = 0.8) => ss(0, a, u) * (1 - ss(b, 1, u));      // u
 const BASE = './assets/teddy/', FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format };
 /*<files>*/const FILES = {"teddy.bin": "863a8ceb3a", "teddy.hi.tex": "c2c57a0986", "teddy.lo.tex": "67ada41b9c", "teddy.webp": "a069080d8d", "teddy_n.webp": "8649279790"};/*</files>*/      // (filled in by tools/teddy/pack.py: each file's fingerprint, so a changed one's fetched afresh)
 const get = async (f) => { let err; for (let i = 0; i < 4; i++) { try { const r = await fetch(BASE + f + (FILES[f] ? '?v=' + FILES[f] : '')); if (!r.ok) throw new Error(f + ' ' + r.status); return await r.blob(); } catch (e) { err = e; await new Promise(r => setTimeout(r, 600 * (i + 1))); } } throw err; };
-const open = async (blob) => { const buf = await new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(), n = new DataView(buf).getUint32(0, true); return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; };
+const open = async (blob, big = false) => { const buf = await (big ? unzip(blob) : new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), n = new DataView(buf).getUint32(0, true); return { list: JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), buf, at: 4 + n }; };
 let fetched = null, IN = null, KIT = null, hiP = null;
 export function startTeddy() { if (fetched) return; const a = canAstc(); fetched = [get('teddy.bin'), ...(a ? [get('teddy.lo.tex')] : [get('teddy.webp'), get('teddy_n.webp')])]; for (const p of fetched) p.catch(() => {}); }
 const levels = (F, k) => F.list.maps[k].levels.map(([width, height, o, l]) => ({ width, height, data: new Uint8Array(F.buf, F.at + o, l) }));
@@ -44,9 +45,9 @@ export function loadTeddy() {
 export const teddyHere = () => !!KIT;
 // (the graphics chip was taken away and given back: he's fetched again by the next house)
 export function forgetTeddy() { if (KIT) { KIT.map.dispose(); KIT.nrm.dispose(); KIT.geo.dispose(); KIT.mat.dispose(); } KIT = IN = fetched = hiP = null; }
-export async function sharpenTeddy(renderer) {
+export async function sharpenTeddy(renderer, pace = null) {
   const K = KIT; if (!K || !K.lo || careful() || hiP) return; hiP = get('teddy.hi.tex');
-  try { const F = await open(await hiP); if (K !== KIT) return; for (const k of ['map', 'nrm']) { const t = K[k], hi = levels(F, k); if (!hi.length) continue; t.dispose(); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = hi.concat(levels(K.lo, k)); t.needsUpdate = true; renderer.initTexture(t); t.mipmaps = []; } K.lo = null; } catch (e) { hiP = null; console.warn('teddy: his big picture', e); }
+  try { const F = await open(await hiP, true); if (K !== KIT) return; for (const k of ['map', 'nrm']) { const t = K[k], hi = levels(F, k); if (!hi.length) continue; if (!await sharper(renderer, t, hi, levels(K.lo, k), { block: F.list.maps[k].block, pace, alive: () => K === KIT })) return; } K.lo = null; } catch (e) { hiP = null; console.warn('teddy: his big picture', e); }
 }
 // his shape. One list of points, and three lists of triangles one after another: near to (computers), near to (headsets and phones: a
 // third fewer points, the same fur), and further off. Which of them's drawn is only which stretch of the list, so there's nothing to swap
