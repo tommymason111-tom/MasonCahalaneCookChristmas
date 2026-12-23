@@ -30,7 +30,7 @@ function usable() {
   return can;
 }
 export const canAstc = () => usable();      // (things.js: the same for the things you pick up)
-const idOf = (url) => { const m = /assets\/family\/([a-z]+)\.glb$/.exec(url); return m && m[1]; };
+const idOf = (url) => { const m = /assets\/(?:family|dream)\/([a-z]+)\.glb$/.exec(url); return m && m[1]; }, astcOf = (url) => url.replace(/[a-z]+\.glb$/, 'astc/');      // (assets/dream: the dream's people, made the same way)
 const SETS = new Map();      // url -> { id, map, nrm, pic (a file), hi (a promise of the big levels, still packed), hiIn, full }
 export const ready = (url) => !!idOf(url) && usable();
 export const setOf = (url) => SETS.get(url) || null;
@@ -53,10 +53,10 @@ let queue = null; const small = [];
 // (a phone: not till this is done (everyone's in): their big pictures, their bodies and the house all arriving at once is more than it has room for)
 let go1; const hold = PHONE ? new Promise(r => { go1 = r; }) : null; export const go = () => { if (go1) go1(); };
 function hiFor(S) { const start = queue || (queue = Promise.resolve().then(async () => { let n = -1; while (n !== small.length) { n = small.length; await Promise.allSettled(small); await new Promise(r => setTimeout(r, 0)); } if (hold) await hold; }));
-  const p = start.then(() => get(`./assets/family/astc/${S.id}.hi.tex`)); queue = p.catch(() => {}); p.then(b => { S.hiIn = b; }, () => {}); return p; }
+  const p = start.then(() => get(`${astcOf(S.url)}${S.id}.hi.tex`)); queue = p.catch(() => {}); p.then(b => { S.hiIn = b; }, () => {}); return p; }
 
 export async function openSet(url, loadShape) {
-  const S = { id: idOf(url), url }, base = './assets/family/astc/' + S.id;
+  const S = { id: idOf(url), url }, base = astcOf(url) + S.id;
   const lo = get(base + '.lo.tex'), shape = loadShape(base + '.glb'); small.push(lo, shape); shape.catch(() => {}); lo.catch(() => {});
   S.hi = careful() ? Promise.reject(new Error('careful')) : hiFor(S); S.hi.catch(() => {});      // (the game's closed by itself twice lately: blackbox.js. Everyone at 1024 then: it runs)
   const F = await unpack(await lo), g = await shape;
@@ -86,6 +86,7 @@ async function sharpen(S, renderer) {
 export async function settle(url, renderer) { const S = SETS.get(url); if (!S || S.full) return; if (S.hiIn) await sharpen(S, renderer); }
 let going = null;
 // (the graphics chip was taken away and given back: what was sent straight to it is gone, so everyone's read again)
+export const forgetOne = (url) => { const S = SETS.get(url); if (S) for (const t of [S.map, S.nrm]) if (t) t.dispose(); SETS.delete(url); };      // (the dream: its people's, when it's put away)
 export function forget() { for (const S of SETS.values()) for (const t of [S.map, S.nrm]) if (t) t.dispose(); SETS.clear(); going = queue = null; small.length = 0; }
 export function sharpenAll(renderer, urls, pace, load) {
   return (going = (going || Promise.resolve()).then(async () => { for (const u of urls) { try { await load(u); } catch (e) { continue; } const S = SETS.get(u); if (!S) continue; try { await S.hi; } catch (e) { continue; } if (S.full) continue; if (pace) await pace(); await sharpen(S, renderer); } }));

@@ -8,15 +8,21 @@
 //   c.tick(dt)                       once a picture, after rag.sync()
 import * as THREE from 'three';
 import { Character } from '../../character.js';
-import { Ragdoll, FLOOR } from '../../ragdoll.js';
+import { Ragdoll, FLOOR, fetchModel, forgetModel } from '../../ragdoll.js';
+import { quality } from '../../quality.js';
+import * as famtex from '../../famtex.js';
 import { babble } from '../../audio.js';
 import { onLeave } from '../../pace.js';
 
 const V = () => new THREE.Vector3(), Qt = () => new THREE.Quaternion(), clamp = THREE.MathUtils.clamp, UP = new THREE.Vector3(0, 1, 0), X1 = new THREE.Vector3(1, 0, 0);
 const _a = V(), _b = V(), _c = V(), _d = V(), _e = V(), _f = V(), _p = V(), _s = V(), _q = Qt(), _q2 = Qt(), _q3 = Qt(), _qy = Qt(), _m = new THREE.Matrix4(), _h = V();
-const AT = './assets/dream/', HOW_MANY = 8;
+const AT = './assets/dream/', HOW_MANY = 8, pace = () => (Ragdoll.pace ? Ragdoll.pace() : null);      // (pace: a breath till the next picture, main.js's)
 const PEOPLE = [
   { id: 'potts', name: 'Sergeant Potts', pitch: 0.72, color: '#3b5b8c' },
+  { id: 'mensah', name: 'PC Mensah', pitch: 0.80, color: '#8a7a2c' },
+  { id: 'rao', name: 'PC Rao', pitch: 1.18, color: '#6b4c86' },
+  { id: 'small', name: 'PC Small', pitch: 1.34, color: '#a8562a' },
+  { id: 'tan', name: 'PC Tan', pitch: 0.92, color: '#2f6b62' },
 ];
 const LINES = {
   spot: ['Oi! That\'s not your car!', 'There they are! Blue one! No, the OTHER one!', 'Control, I\'ve got eyes on them. Both eyes.', 'Stop! In the name of the, er, police!', 'That\'s them! That\'s the one with the driving!'],
@@ -35,8 +41,8 @@ function twoBone(s, t, l1, l2, pole, a, b) { _d.subVectors(t, s); const d = clam
 class Folk extends Character {
   constructor(g, P, n) {
     super(g.scene, g.room, g.physics, { id: 'pc-' + P.id + n, name: P.name, color: P.color, voicePitch: P.pitch, body: P.body, spawn: [0, 0, 0], motion: false }); Character.ALL.delete(this);      // (the family don't steer round them, or chat to them)
-    this.P = P; this.bank = LINES; this.g = g; this.onAim = 0; this.aimK = 0; this.hands = 1; this.gripK = 0; this.look = null; this.hy = this.hp = 0; this.faded = 1; this.blinkT = 1 + Math.random() * 4; this.shown = true; this._at = V(); this._looked = V(); this.jolt = 0; this.cs = V();
-    const r = this.rag, D = (n) => r.parts[n].def; this.len = { u: D('uArmR').a.distanceTo(D('uArmR').b), l: D('lArmR').a.distanceTo(D('lArmR').b) };
+    this.P = P; this.bank = LINES; this.g = g; this.onAim = 0; this.aimK = 0; this.hands = 1; this.gripK = 0; this.look = null; this.hy = this.hp = 0; this.faded = 1; this.blinkT = 1 + Math.random() * 4; this.shown = true; this._at = V(); this._looked = V(); this.jolt = 0; this.cs = V(); this.lod = 0;
+    this.rag.ownLevels = true; const r = this.rag, D = (n) => r.parts[n].def; this.len = { u: D('uArmR').a.distanceTo(D('uArmR').b), l: D('lArmR').a.distanceTo(D('lArmR').b) };
     // (what they're doing with their arms and head goes in between the walk and the body being put where it says)
     r.animate = (dt) => { if (r.mode !== 'ragdoll') this.upper(dt); Ragdoll.prototype.animate.call(r, dt); }; r.armLate = (dt) => this.arms(dt);
   }
@@ -52,7 +58,7 @@ class Folk extends Character {
   }
   // THE ARMS, worked out last: the gun hand out to the point and held up where they can see along it, the wrist turned so the barrel's right on it; the other hand round the first, or left to swing
   arms(dt) {
-    const r = this.rag, k = this.ak || 0, HP = r.handPose; if (!(k > 0.001)) { if (this.wr) { this.wr = false; if (HP) { HP.lArmR.q.identity(); HP.lArmL.q.identity(); } } return; }
+    const r = this.rag, k = this.ak || 0, HP = r.handPose; if (HP) this.fingers(HP); if (!(k > 0.001)) { if (this.wr) { this.wr = false; if (HP) { HP.lArmR.q.identity(); HP.lArmL.q.identity(); } } return; }
     const D = (n) => r.parts[n].def, ch = D('chest'), pe = D('pelvis'), yq = _qy.setFromAxisAngle(UP, -r.yaw);
     const sh = (s, out) => out.copy(D('uArm' + s).a).sub(ch.a).applyQuaternion(r.pose.chest).add(_c.copy(ch.a).sub(pe.a).applyQuaternion(r.pose.pelvis)).add(pe.a);
     const base = _b.set(r.root.x, FLOOR.up + r.bob + r.rootFloor(), r.root.z), to = _a.copy(this._at).sub(base).applyQuaternion(yq);      // (the point, from their feet, the way they're facing)
@@ -63,8 +69,10 @@ class Folk extends Character {
     twoBone(S0, wrist, L.u, this.wristL(), _c.set(-0.55, -1, -0.15), A, B); this.aimTo('uArmR', A, k); this.aimTo('lArmR', B, k);
     if (HP) { this.wr = true; this.wristTo('R', F, k); }
     if (two) { const S1 = sh('L', _s); twoBone(S1, _p.copy(fist).addScaledVector(F, -this.palmL() * 0.7).add(_c.set(0.035, -0.045, 0)), L.u, this.wristL(), _c.set(0.6, -1, -0.1), A, B); this.aimTo('uArmL', A, k); this.aimTo('lArmL', B, k); }
-    if (HP) { const g = this.gripK; for (const s of two ? ['R', 'L'] : ['R']) { const h = HP['lArm' + s]; h.curl = Math.max(h.curl || 0, (s === 'R' ? 0.86 : 0.7) * g); h.mid = Math.max(h.mid || 0, 0.9 * g); if (s === 'R') h.index = 0.5 * g; } }
   }
+  // a hand hanging loose is never flat: each finger curled a little more than the last; closed round the gun, the first finger on the trigger
+  fingers(HP) { const g = this.gripK; for (const s of ['R', 'L']) { const h = HP['lArm' + s]; if (!h) continue; const c = clamp(h.curl || 0, 0, 1), k = s === 'R' || this.hands > 1 ? g : 0, m = (a, b) => { const l = a + (1 - a) * c * 0.8; return l + (b - l) * k; };
+    h.index = m(0.20, s === 'R' ? 0.48 : 0.80); h.mid = m(0.27, 0.92); h.ring = m(0.32, 0.95); h.pinky = m(0.38, 0.98); h.thumb = m(0.24, 0.62); } }
   aimTo(n, v, k) { const d = this.rag.parts[n].def; _q.setFromUnitVectors(d.dir, v); this.rag.pose[n].slerp(_q, k); }
   wristL() { const r = this.rag, x = r.handAxes && r.handAxes.lArmR; return this._wl || (this._wl = x ? r.parts.lArmR.def.a.distanceTo(x.wrist) : this.len.l * 0.62); }
   palmL() { return 0.085 * this.rag.height / 1.75; }
@@ -83,27 +91,47 @@ class Folk extends Character {
   say(k, force = false) { const L = this.bank[k]; if (!L) return super.say(k, force === false ? null : force); if (!force && clock < quietTill) return false; const t = this.pickFrom(L); quietTill = clock + 2.4 + t.length * 0.03; this.showLine(t, 3); if (this.g.camera && this.headPos(_h).distanceTo(this.g.camera.getWorldPosition(_a)) < 30) babble(_h, Math.min(14, 4 + Math.floor(t.length / 8)), this.P.pitch); return true; }
   show(on) { this.shown = on; const r = this.rag; r.group.visible = on; this.fx.visible = on; if (!on) { this.bubble.visible = false; this.speakT = 0; for (const s of this.stars) s.visible = false; } else this.fade(1); }
   fade(k) { if (k === this.faded) return; this.faded = k; const m = this.rag.mesh, f = this.see; if (m) { m.material = k < 1 ? f : this.solid; m.visible = k > 0.01; } if (f) f.opacity = k; this.fx.children[0].material.opacity = k; }
+  // how much of them is drawn (folk.levels): the same points, fewer triangles
+  level(i) { if (i === this.lod || !this.far) return; this.lod = i; this.rag.mesh.geometry = this.far[i]; }
   tick(dt) {
-    this.t += dt; if (!this.shown) return; const r = this.rag, p = this.pos, F = FLOOR.at, h = this.headPos(_h);
+    this.t += dt; if (!this.shown) return; if ((folk.due -= dt) <= 0) folk.levels(); const r = this.rag, p = this.pos, F = FLOOR.at, h = this.headPos(_h);
     this.fx.position.set(p.x, F ? F(p.x, p.z) : 0, p.z); this.bubble.position.set(h.x, h.y + 0.55, h.z); this.bubble.userData.head.copy(h);
     if (this.speakT > 0 && (this.speakT -= dt) <= 0) this.bubble.visible = false;
     if (r.rig && r.rig.lids && (this.blinkT -= dt) < 0.16) { const u = 1 - Math.max(0, this.blinkT) / 0.16; r.rig.lids.set(this.shut ? 1 : this.blinkT <= 0 ? 0 : u < 0.4 ? u / 0.4 : 1 - (u - 0.4) / 0.6); if (this.blinkT <= 0) this.blinkT = 2 + Math.random() * 4; }
   }
   dispose() { if (this.gone) return; this.gone = true; Character.ALL.delete(this); const r = this.rag; r.qlod = null; r.dispose(); for (const o of [this.fx, this.bubble, ...this.stars]) o.removeFromParent(); this.bubbleTex.dispose(); this.bubble.material.dispose(); for (const s of this.stars) s.material.dispose(); this.fx.children[0].geometry.dispose(); this.fx.children[0].material.dispose();
-    if (r.mesh) { r.mesh.skeleton.dispose(); this.solid.dispose(); this.see.dispose(); } const i = folk.all.indexOf(this); if (i >= 0) folk.all.splice(i, 1); }
+    if (r.mesh) { r.mesh.skeleton.dispose(); for (const m of [this.solid, this.see]) if (m) m.dispose(); } const i = folk.all.indexOf(this); if (i >= 0) folk.all.splice(i, 1); }
 }
 
+// HOW MUCH OF EACH IS DRAWN. Only one of them is ever near enough to see every stitch; the rest are drawn with fewer triangles the further off they are, the furthest giving
+// theirs up first if there'd be too many altogether (a headset: under 100,000 for all of them)
+const NEAR = [1.9, 5.5, 13], _L = [], _cam = V();
 export const folk = {
-  n: PEOPLE.length, all: [], pool: [], g: null, loading: null,
+  n: PEOPLE.length, all: [], pool: [], g: null, loading: null, due: 0, shapes: new Map(),
   ready(g) { if (this.g !== g) this.dispose(); this.g = g; return this.loading || (this.loading = this.build(g).catch(e => { this.loading = null; throw e; })); },
   async build(g) {
-    const B = await (await fetch(AT + 'folk.json')).json(); for (const P of PEOPLE) P.body = B[P.id];
-    for (let i = 0; i < HOW_MANY; i++) { const P = PEOPLE[i % PEOPLE.length], c = new Folk(g, P, i); c.show(false); await c.rag.loadModel(AT + P.id + '.glb'); if (this.g !== g) { c.dispose(); return; } this.dress(c); this.pool.push(c); this.all.push(c); }
-    if (g.renderer && g.camera) { const c = this.pool[0]; c.rag.group.visible = true; const m = c.rag.mesh, was = m.material; m.material = c.see; try { await g.renderer.compileAsync(c.rag.group, g.camera, g.scene); } catch (e) {} m.material = was; c.rag.group.visible = false; }      // (going: its own shader, made now)
+    this.had = true; const run = this.run = {}, gone = () => this.run !== run, B = await (await fetch(AT + 'folk.json')).json(), url = (P) => AT + P.id + '.glb'; if (gone()) return; for (const P of PEOPLE) { P.body = B[P.id]; fetchModel(url(P)).catch(() => {}); }
+    for (let i = 0; i < HOW_MANY; i++) { const P = PEOPLE[i % PEOPLE.length]; await pace(); if (gone()) return; const c = new Folk(g, P, i); c.show(false); this.all.push(c); await c.rag.loadModel(url(P)); await pace(); if (gone()) return; const e = c.rag.rig && c.rag.rig.lids; if (e) e.set(0); await this.dress(c, url(P)); this.pool.push(c); }      // (e: their eyes are measured now, not at the first blink)
+    if (g.renderer && g.camera) { const c = this.pool[0], m = c.rag.mesh; m.material = c.see; const p = g.renderer.compileAsync(c.rag.group, g.camera, g.scene).catch(() => {}); m.material = c.solid; await p; if (gone()) return; }      // (going: its own shader, made now)
+    this.sharpen(g, url, gone);
   },
-  // its two looks: solid, and going (thinned out dot by dot: nothing to sort)
-  dress(c) { const m = c.rag.mesh, f = m.material.clone(); f.onBeforeCompile = m.material.onBeforeCompile; f.customProgramCacheKey = m.material.customProgramCacheKey; f.alphaHash = true; c.solid = m.material; c.see = f; m.userData.folk = true; },
+  // (their pictures at full size: on to the chip one at a time as they come, without anybody waiting for it)
+  async sharpen(g, url, gone) { for (const P of PEOPLE) { const S = famtex.setOf(url(P)); if (!S) continue; try { await S.hi; } catch (e) { continue; } await pace(); if (gone()) return; await famtex.settle(url(P), g.renderer); } },
+  // its shape, shared by everybody who's the same person, with the lighter copies out of its file; and its two looks: solid, and going (thinned out dot by dot: nothing to sort)
+  async dress(c, url) {
+    const m = c.rag.mesh, id = c.P.id; let far = this.shapes.get(id);
+    if (!far) { const G = await fetchModel(url), g0 = m.geometry; far = [g0]; for (let i = 1; i < 4; i++) { const o = G.scene.getObjectByName('far' + i); if (!o) break; const x = new THREE.BufferGeometry(); for (const k in g0.attributes) x.setAttribute(k, g0.attributes[k]); x.setIndex(o.geometry.index); x.boundingSphere = g0.boundingSphere; x.boundingBox = g0.boundingBox; far.push(x); } for (const x of far) x.userData.keep = true; this.shapes.set(id, far); }
+    m.geometry = far[0]; c.far = far; c.level(Math.min(2, far.length - 1));
+    const f = m.material.clone(); f.onBeforeCompile = m.material.onBeforeCompile; f.customProgramCacheKey = m.material.customProgramCacheKey; f.alphaHash = true; c.solid = m.material; c.see = f; m.userData.folk = true;
+  },
+  levels() {
+    this.due = 0.2; const g = this.g; if (!g || !g.camera) return; g.camera.getWorldPosition(_cam); _L.length = 0; for (const c of this.all) if (c.shown && c.far) { c.off = _cam.distanceTo(c.pos); let i = 0; while (_L[i] && _L[i].off < c.off) i++; _L.splice(i, 0, c); }
+    const big = quality.tier === 'high' || quality.tier === 'ultra', k = big ? 2.2 : 1, most = big ? 400000 : 100000; let sum = 0; const n = (c) => c.far[c.want].index.count / 3;
+    _L.forEach((c, i) => { const h = (q) => NEAR[q] * k * (c.lod <= q ? 1.08 : 0.92); c.want = Math.min(c.far.length - 1, c.off < h(0) && (big || !i) ? 0 : c.off < h(1) ? 1 : c.off < h(2) ? 2 : 3); sum += n(c); });
+    for (let q = 1; q < 3 && sum > most; q++) for (let i = _L.length - 1; i > 0 && sum > most; i--) { const c = _L[i]; if (c.want <= q && c.want < c.far.length - 1) { sum -= n(c); c.want++; sum += n(c); } }
+    for (const c of _L) c.level(c.want); this.tris = sum; _L.length = 0;
+  },
   make(i, o = {}) { const id = PEOPLE[((i % PEOPLE.length) + PEOPLE.length) % PEOPLE.length].id, L = this.pool; let k = L.findIndex(c => c.P.id === id); if (k < 0) k = 0; const c = L.splice(k, 1)[0]; if (!c) throw new Error('folk: only ' + HOW_MANY + ' of them'); c.show(true); return c; },
-  dispose() { for (const c of [...this.all]) c.dispose(); this.all.length = this.pool.length = 0; this.g = this.loading = null; },
+  dispose() { this.g = this.loading = this.run = null; for (const c of [...this.all]) c.dispose(); this.all.length = this.pool.length = 0; for (const L of this.shapes.values()) for (const x of L) { x.userData.keep = false; x.dispose(); } this.shapes.clear(); if (this.had) for (const P of PEOPLE) forgetModel(AT + P.id + '.glb'); this.had = false; },
 };
 onLeave(() => folk.dispose());
