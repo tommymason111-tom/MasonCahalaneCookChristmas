@@ -140,6 +140,8 @@ export const folk = {
     for (const c of _L) c.level(c.want); this.tris = sum; _L.length = 0;
   },
   make(i, o = {}) { const id = PEOPLE[((i % PEOPLE.length) + PEOPLE.length) % PEOPLE.length].id, L = this.pool; let k = L.findIndex(c => c.P.id === id); if (k < 0) k = 0; const c = L.splice(k, 1)[0]; if (!c) throw new Error('folk: only ' + HOW_MANY + ' of them'); c.show(true); return c; },
-  dispose() { this.g = this.loading = this.run = null; for (const c of [...this.all]) c.dispose(); this.all.length = this.pool.length = 0; for (const L of this.shapes.values()) for (const x of L) { x.userData.keep = false; x.dispose(); } this.shapes.clear(); if (this.had) for (const P of PEOPLE) forgetModel(AT + P.id + '.glb'); this.had = false; },
+  dispose() { const w = this.g && this.g.physics && this.g.physics.world; this.g = this.loading = this.run = null; for (const c of [...this.all]) c.dispose();
+    if (w) w.addBodyEvent.body = w.removeBodyEvent.body = null;      // (cannon remembers the last body put in and taken out: enough to keep one whole person in memory)
+    this.all.length = this.pool.length = 0; for (const L of this.shapes.values()) for (const x of L) { x.userData.keep = false; x.dispose(); } this.shapes.clear(); if (this.had) for (const P of PEOPLE) forgetModel(AT + P.id + '.glb'); this.had = false; },
 };
 onLeave(() => folk.dispose());
