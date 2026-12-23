@@ -16,6 +16,7 @@ import { PHONE } from './quality.js';
 import { careful } from './xmas/blackbox.js';
 import { vcLambert } from './geo.js';
 import PACKS from './surfpacks.js';
+import { fetch } from './line.js';      // (each in its turn)
 
 const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format, 8: THREE.RGBA_ASTC_8x8_Format }, BASE = './assets/surfaces/';
 const OFF = (() => { try { return new URLSearchParams(location.search).get('surf') === 'old'; } catch (e) { return false; } })();      // (?surf=old: the drawn ones, to compare)

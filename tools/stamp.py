@@ -43,6 +43,28 @@ p = os.path.join(ROOT, 'index.html')
 html = open(p).read()
 block = '<script type="importmap">\n' + json.dumps({'imports': imports}, indent=2) + '\n  </script>'
 html = re.sub(r'<script type="importmap">.*?</script>', lambda _: block, html, count=1, flags=re.S)
+# ALL ASKED FOR AT ONCE: a page only finds out what a script needs once it's got that script, and the game's go five deep: five trips to the
+# internet one after another before the first line of it runs. So the page lists them all (the menu's own first: it's what you see)
+def needs(root):
+    seen, line = [], [root]
+    while line:
+        f = line.pop(0)
+        if f in seen: continue
+        seen.append(f)
+        if not f.startswith('js/'): continue
+        s = open(os.path.join(ROOT, f)).read()
+        for m in re.finditer(r'''(?:^|[;\n}])\s*(?:import|export)\s*(?:[\w*\s{},$]*?from\s*)?['"]([^'"\n]+)['"]''', s):
+            w = m.group(1); q = os.path.normpath(os.path.join(os.path.dirname(f), w)).replace(os.sep, '/') if w.startswith('.') else w
+            if q in seen or q in line: continue
+            if q.startswith('js/') and os.path.isfile(os.path.join(ROOT, q)) or not q.startswith('js/'): line.append(q)
+    return seen
+def address(m):
+    if './' + m in imports: return imports['./' + m]
+    if m in imports: return imports[m]
+    return imports['three/addons/'] + m[len('three/addons/'):] if m.startswith('three/addons/') else None
+first = list(dict.fromkeys(needs('js/xmas/menu.js') + needs('js/xmas/main.js')))
+links = ''.join('  <link rel="modulepreload" ' + ('crossorigin ' if a.startswith('http') else '') + 'href="' + a + '">\n' for a in map(address, first) if a)
+html = re.sub(r'<!-- scripts -->.*?<!-- /scripts -->', lambda _: '<!-- scripts -->\n' + links + '  <!-- /scripts -->', html, count=1, flags=re.S)
 html = re.sub(r"window\.GAME_BUILD = '[^']*'", "window.GAME_BUILD = '" + v + "'", html)
 for s in ('menu', 'main'):
     html = re.sub(r'src="\./js/xmas/' + s + r'\.js(\?v=[^"]*)?"', 'src="./js/xmas/' + s + '.js?v=' + fp('js/xmas/' + s + '.js') + '"', html)

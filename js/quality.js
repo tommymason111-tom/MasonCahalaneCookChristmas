@@ -163,11 +163,14 @@ export function subdividePN(geo, curve = 0.75) {
   const M = mids.length / 2, total = n + M, g = new THREE.BufferGeometry();
   const lerpAttr = (at, normalize) => {
     const k = at.itemSize, arr = new at.array.constructor(total * k);
-    for (let v = 0; v < n; v++) for (let c = 0; c < k; c++) arr[v * k + c] = at.getComponent(v, c);
+    // (some are kept as whole numbers standing for 0 to 1, like the mark that tucks legs in under the clothes (legs.js): put back with
+    //  setComponent, which knows. Written straight in, they all came out as nothing, and Sophie's leg showed through her dress)
+    const out = new THREE.BufferAttribute(arr, k, at.normalized);
+    for (let v = 0; v < n; v++) for (let c = 0; c < k; c++) out.setComponent(v, c, at.getComponent(v, c));
     for (let m = 0; m < M; m++) { const a = mids[m * 2], b = mids[m * 2 + 1]; let l = 0;
-      for (let c = 0; c < k; c++) { const x = (at.getComponent(a, c) + at.getComponent(b, c)) * 0.5; arr[(n + m) * k + c] = x; l += x * x; }
+      for (let c = 0; c < k; c++) { const x = (at.getComponent(a, c) + at.getComponent(b, c)) * 0.5; out.setComponent(n + m, c, x); l += x * x; }
       if (normalize && l > 0) { l = Math.sqrt(l); for (let c = 0; c < k; c++) arr[(n + m) * k + c] /= l; } }
-    return new THREE.BufferAttribute(arr, k, at.normalized);
+    return out;
   };
   for (const name of Object.keys(geo.attributes)) {
     if (name === 'skinIndex' || name === 'skinWeight' || name === 'position') continue;
@@ -272,8 +275,8 @@ export function decimate(geo, share) {
   const g = new THREE.BufferGeometry();
   for (const name of Object.keys(geo.attributes)) {
     const at = geo.attributes[name], k = at.itemSize, arr = new at.array.constructor(NA * k);
-    for (let a = 0; a < NA; a++) for (let c = 0; c < k; c++) arr[a * k + c] = at.getComponent(rep[a], c);
-    g.setAttribute(name, new THREE.BufferAttribute(arr, k, at.normalized));
+    const to = new THREE.BufferAttribute(arr, k, at.normalized); for (let a = 0; a < NA; a++) for (let c = 0; c < k; c++) to.setComponent(a, c, at.getComponent(rep[a], c));
+    g.setAttribute(name, to);
   }
   { const p = g.attributes.position; for (let a = 0; a < NA; a++) { const s = sid[rep[a]] * 4, k = sum[s + 3]; p.setXYZ(a, sum[s] / k, sum[s + 1] / k, sum[s + 2] / k); } }
   for (const name of Object.keys(geo.morphAttributes)) g.morphAttributes[name] = geo.morphAttributes[name].map(at => {
@@ -299,8 +302,8 @@ const DETAIL = { value: null }, DET_STR = { value: 0 };
 const DETAIL_GLSL = `
   float rsDetShade = 1.0;
   #ifdef USE_NORMALMAP_TANGENTSPACE
-  if (uDetStr > 0.0) {
-    vec4 rsD = texture2D(uDetail, vNormalMapUv);
+  vec4 rsD = texture2D(uDetail, vNormalMapUv);
+  if (uDetStr > 0.0 && rsD.r + rsD.g + rsD.b + rsD.a > 0.01) {      // (blank if the graphics chip has lost it: that leant every piece of cloth and skin its own way, in dark patches)
     vec3 rsC = diffuseColor.rgb; float rsL = dot(rsC, vec3(0.299, 0.587, 0.114));
     float rsSkin = smoothstep(0.03, 0.1, rsC.r - rsC.b) * step(rsC.g, rsC.r) * smoothstep(0.12, 0.25, rsL);
     vec2 rsN = mix(rsD.ba, rsD.rg, rsSkin) * 2.0 - 1.0;

@@ -35,7 +35,7 @@ function sign(text, w, h, px = 512) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, fog: false, toneMapped: false })); m.renderOrder = 8; return m;
 }
 
-class Car {
+export class Car {
   constructor(id, at, scene, xr) {
     const C = this.C = CARS[id], D = this.D = at; this.id = id; this.x = at.x; this.z = at.z; this.ry = at.ry; this.home = { x: at.x, z: at.z, ry: at.ry }; this.v = 0; this.st = 0; this.roll = 0; this.blocks = at.blocks; void D;
     const G = this.group = new THREE.Group(); G.name = 'car ' + id; G.userData.live = true; const body = this.body = new THREE.Group(); G.add(body);
@@ -106,7 +106,7 @@ export class Driving {
       const a = hw * ac + hl * as + ex - Math.abs(dx); if (a <= 0) return 0; const q = hw * as + hl * ac + ez - Math.abs(dz); if (q <= 0) return 0; const u = hw + ex * ac + ez * as - Math.abs(dx * c - dz * s); if (u <= 0) return 0; const v = hl + ex * as + ez * ac - Math.abs(dx * s + dz * c); if (v <= 0) return 0; return Math.min(a, q, u, v); };
     for (const b of boxes) { const d = test(b); if (d > worst) worst = d; }
     for (const o of this.cars) if (o !== car && Math.hypot(o.x - x, o.z - z) < 5) { const d = this.touch(x, z, s, c, hw, hl, o); if (d > worst) worst = d; }
-    return worst;
+    return car.slack ? Math.max(0, worst - car.slack) : worst;      // (slack: stood that tight up against something when it was taken, and let ease out of it: (the dream))
   }
   // two cars, each turned its own way: how far into each other (0: clear)
   touch(x, z, s, c, hw, hl, o) {
@@ -127,7 +127,7 @@ export class Driving {
   getIn(car) {
     if (this.now || this.dead || this.busy) return; const why = this.o.allowed ? this.o.allowed() : true; if (why !== true) { this.say(why); return; }
     const p = this.g.player, xr = this.g.renderer.xr.isPresenting; this.busy = true; if (p.seated) p.standUp(); this.o.empty && this.o.empty();
-    this.fade(() => { this.busy = false; if (this.dead) return; this.now = car; car.v = 0; car.near(0); car.sign.visible = false; this.take(car);
+    this.fade(() => { this.busy = false; if (this.dead || !this.cars.includes(car)) return; this.now = car; car.v = 0; car.near(0); car.sign.visible = false; this.take(car);
       p.seatAnim = null; p.seat = { car: true, x: car.x, z: car.z, yaw: car.ry, h: 0.66 }; p.drive = this; this.was = { y: p.rig.position.y - (p.floorY || 0), yaw: p.rig.rotation.y };
       p.rig.updateMatrixWorld(true); this.place(xr, true); this.nav.into(car); this.turbo.into(car); this.snd.start(); this.door(); this.o.onChange && this.o.onChange(true);
       if (xr) this.wheel.into(car); else if (!this.told) { this.told = true; this.say('Forward to go, back to stop, sideways to steer'); } else this.say('🚗 ' + car.C.own); });
@@ -140,10 +140,11 @@ export class Driving {
       car.v = 0; this.now = null; p.drive = null; p.seat = null; p.seatAnim = null; p.sitY = 0; const yaw = car.ry + Math.PI, fl = this.g.room.floorAt ? this.g.room.floorAt(at.x, at.z) || 0 : 0;
       if (p.flatMode) { p.flatYaw = turnTo(yaw - this.was.yaw); p.flatPitch = -0.1; if (p.flatGrip) p.flatGrip.visible = true; } p.rig.rotation.set(0, this.g.renderer.xr.isPresenting ? p.rig.rotation.y : this.was.yaw, 0); p.rig.position.y = this.was.y + fl; p.floorY = fl; p.handsOff = false;
       p.rig.updateMatrixWorld(true); p.camera.getWorldPosition(_v); p.rig.position.x += at.x - _v.x; p.rig.position.z += at.z - _v.z; p.rig.updateMatrixWorld(true); p.resetHandHistory && p.resetHandHistory();
-      this.nav.out(); this.turbo.out(); this.wheel.out(); this.leave(car); this.snd.stop(); this.door(); this.o.onChange && this.o.onChange(false); if (far) this.say('Parked back at Nan\'s'); });
+      this.nav.out(); this.turbo.out(); this.wheel.out(); this.leave(car); this.snd.stop(); this.door(); this.o.onChange && this.o.onChange(false); if (far) this.say(car.stolen ? 'Put back where it was' : 'Parked back at Nan\'s'); });
   }
   // out this instant, whatever it's doing (the game's started again, you're being put somewhere else): home: the cars go back where they live, too
-  quit(home = false) { const c = this.now, p = this.g.player, at = c ? this.beside(c) : null; if (c) { c.v = 0; this.now = null; this.brake = this.busy = false; p.drive = null; p.seat = null; p.seatAnim = null; p.sitY = 0; p.handsOff = false; p.rig.position.y = this.was.y + (p.floorY || 0); if (p.flatMode) { p.rig.rotation.set(0, this.was.yaw, 0); if (p.flatGrip) p.flatGrip.visible = true; } p.rig.updateMatrixWorld(true); p.resetHandHistory && p.resetHandHistory(); this.nav.out(); this.turbo.out(); this.wheel.out(); this.leave(c); this.snd.stop(); this.o.onChange && this.o.onChange(false); }
+  // (so far up the road you couldn't walk back to it: parked where it lives, and you by it, as when you get out)
+  quit(home = false) { const c = this.now, p = this.g.player; let at = c ? this.beside(c) : null; if (c && !at && !home) { const H = c.home; c.x = H.x; c.z = H.z; c.ry = H.ry; c.st = 0; c.set(); at = this.beside(c); } if (c) { c.v = 0; this.now = null; this.brake = this.busy = false; p.drive = null; p.seat = null; p.seatAnim = null; p.sitY = 0; p.handsOff = false; p.rig.position.y = this.was.y + (p.floorY || 0); if (p.flatMode) { p.rig.rotation.set(0, this.was.yaw, 0); if (p.flatGrip) p.flatGrip.visible = true; } p.rig.updateMatrixWorld(true); p.resetHandHistory && p.resetHandHistory(); this.nav.out(); this.turbo.out(); this.wheel.out(); this.leave(c); this.snd.stop(); this.o.onChange && this.o.onChange(false); }
     if (home) this.nav.reset();
     if (home) for (const o of this.cars) { const H = o.home; if (Math.hypot(o.x - H.x, o.z - H.z) < 0.02 && Math.abs(turnTo(o.ry - H.ry)) < 0.01) continue; this.take(o); o.x = H.x; o.z = H.z; o.ry = H.ry; o.st = 0; o.set(); this.leave(o); }
     return at ? { x: at.x, z: at.z, yaw: c.ry + Math.PI } : null; }      // (where to stand, if you were in one)

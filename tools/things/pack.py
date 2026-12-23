@@ -36,9 +36,9 @@ def write(path, head, blobs):
 
 
 def main():
-    os.makedirs(OUT, exist_ok=True); src = os.path.join(WORK, 'out'); ids = sorted(f[:-4] for f in os.listdir(src) if f.endswith('.npz')); where = {i: s for s, l in SETS.items() for i in l}; total = 0
+    os.makedirs(OUT, exist_ok=True); src = os.path.join(WORK, 'out'); ids = sorted(f[:-4] for f in os.listdir(src) if f.endswith('.npz')); where = {}; [where.setdefault(i, set()).add(s) for s, l in SETS.items() if s != 'skip' for i in l]; where = {i: {'both'} if 'both' in s else s for i, s in where.items()}      # (one that's on each house's list goes in each one's file: the parked cars)
     for S in [s for s in os.environ.get('ONLY', 'both sandybay tewkes cars').split()]:
-        L = [i for i in ids if where.get(i, 'both') == S and i not in SETS.get('skip', [])]
+        L = [i for i in ids if S in where.get(i, {'both'}) and i not in SETS.get('skip', [])]
         L = [i for i in L if 'v' in np.load(os.path.join(src, i + '.npz')).files]      # (a shared picture, like the plants' leaves, has no shape of its own)
         if not L: continue
         D = {i: np.load(os.path.join(src, i + '.npz')) for i in L}; M = {i: json.loads(str(D[i]['meta'])) for i in L}

@@ -287,8 +287,10 @@ export function greyChair({ k }, x, z, ry) { instead(k, 'sb-chair', [x, 0, z, ry
 export function wallTV({ k, glassQuad }, axis, c, a, y, d, { w = 0.72, h = 0.43, shelf = false, out = 0.05 } = {}) {
   const B = (ww, hh, t, aa, yy, off, col) => axis === 'x' ? k.box(ww, hh, t, aa, yy, c + d * off, col) : k.box(t, hh, ww, c + d * off, yy, aa, col);
   if (w === 0.6 && !shelf && axis === 'x' && stand(k, 'sc-tv', a, y, c, d > 0 ? 0 : Math.PI)) return;      // (the bedroom's)
-  B(0.2, 0.2, out, a, y, out / 2, 0x1a1a1c); B(w, h, 0.045, a, y, out + 0.022, 0x111213); B(w - 0.03, h - 0.03, 0.002, a, y, out + 0.046, 0x1c2026);
-  B(w * 0.3, h * 0.25, 0.001, a - w * 0.15, y + h * 0.18, out + 0.0475, 0x2a3038);
+  // (the dining end's: a smaller one. The same model as the bedroom's, that hung from its middle)
+  if (!(shelf && axis === 'x' && stand(k, 'sc-tv', a, y, c, d > 0 ? 0 : Math.PI, { k: w / 0.6 }))) {
+    B(0.2, 0.2, out, a, y, out / 2, 0x1a1a1c); B(w, h, 0.045, a, y, out + 0.022, 0x111213); B(w - 0.03, h - 0.03, 0.002, a, y, out + 0.046, 0x1c2026);
+    B(w * 0.3, h * 0.25, 0.001, a - w * 0.15, y + h * 0.18, out + 0.0475, 0x2a3038); }
   if (shelf) { const sy = y - h / 2 - 0.12; const q = (o0, o1, aa0, aa1) => axis === 'x' ? glassQuad([aa0, sy, c + d * o0], [aa1, sy, c + d * o0], [aa1, sy, c + d * o1], [aa0, sy, c + d * o1]) : glassQuad([c + d * o0, sy, aa0], [c + d * o0, sy, aa1], [c + d * o1, sy, aa1], [c + d * o1, sy, aa0]);
     q(0.01, 0.2, a - 0.2, a + 0.2); B(0.4, 0.01, 0.012, a, sy - 0.01, 0.006, 0x8a8e92); if (!stand(k, 'sb-settop', ...(axis === 'x' ? [a + 0.04, sy + 0.001, c + d * 0.105] : [c + d * 0.105, sy + 0.001, a + 0.04]), axis === 'x' ? (d > 0 ? 0 : Math.PI) : d * Math.PI / 2)) { B(0.24, 0.05, 0.16, a + 0.04, sy + 0.026, 0.1, 0x1a1a1c); B(0.012, 0.006, 0.002, a + 0.12, sy + 0.03, 0.181, 0xff3020); } }
 }

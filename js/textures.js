@@ -66,10 +66,24 @@ export function roundRect(g, x, y, w, h, r) {
   g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y); g.closePath();
 }
 
+// PAPER: a notice somebody's printed and stuck up. The grain of the sheet, a little light and shade across it where it doesn't lie quite flat, the crease
+// where it was folded in half, its edges a touch darker, and (tape: how wide in pixels) a bit of clear tape over each top corner
+let GRAIN = null;
+function grain() { if (GRAIN) return GRAIN; const c = document.createElement('canvas'), n = c.width = c.height = 128, g = c.getContext('2d'), im = g.createImageData(n, n); let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < n * n; i++) { const v = r() < 0.5 ? 0 : 255; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = r() * (v ? 16 : 11); } g.putImageData(im, 0, 0);
+  for (let i = 0; i < 70; i++) { const x = r() * n, y = r() * n, a = r() * 6.3, l = 3 + r() * 7; g.strokeStyle = i % 2 ? 'rgba(90,70,40,0.07)' : 'rgba(255,255,255,0.12)'; g.lineWidth = 0.8; g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + Math.cos(a) * l * 0.5 + 1.5, y + Math.sin(a) * l * 0.5, x + Math.cos(a) * l, y + Math.sin(a) * l); g.stroke(); } return GRAIN = c; }
+const light = (bg) => { const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(bg || ''); if (!m) return false; const s = m[1].length === 3 ? [...m[1]].map(c => c + c).join('') : m[1], v = (i) => parseInt(s.slice(i, i + 2), 16); return v(0) * 0.3 + v(2) * 0.59 + v(4) * 0.11 > 190; };
+function onPaper(g, w, h, bg, tape) { if (!light(bg)) return;
+  const wave = g.createLinearGradient(0, 0, w, h * 0.35); wave.addColorStop(0, 'rgba(60,45,30,0.07)'); wave.addColorStop(0.22, 'rgba(255,255,255,0.22)'); wave.addColorStop(0.55, 'rgba(60,45,30,0.035)'); wave.addColorStop(0.8, 'rgba(255,255,255,0.16)'); wave.addColorStop(1, 'rgba(60,45,30,0.09)'); g.fillStyle = wave; g.fillRect(0, 0, w, h);
+  const tall = h > w * 0.75, mid = tall ? h / 2 : w / 2, c = tall ? g.createLinearGradient(0, mid - 9, 0, mid + 9) : g.createLinearGradient(mid - 9, 0, mid + 9, 0); c.addColorStop(0, 'rgba(70,55,40,0)'); c.addColorStop(0.46, 'rgba(70,55,40,0.10)'); c.addColorStop(0.54, 'rgba(255,255,255,0.35)'); c.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = c; tall ? g.fillRect(0, mid - 9, w, 18) : g.fillRect(mid - 9, 0, 18, h);
+  g.fillStyle = g.createPattern(grain(), 'repeat'); g.fillRect(0, 0, w, h);
+  g.strokeStyle = 'rgba(80,65,45,0.16)'; g.lineWidth = Math.max(2, w * 0.006); g.strokeRect(0, 0, w, h);
+  if (tape) for (const s of [0, 1]) { g.save(); g.translate(s ? w : 0, 0); g.rotate(s ? Math.PI / 4 : -Math.PI / 4); g.fillStyle = 'rgba(236,226,190,0.62)'; g.fillRect(-tape, -tape * 0.12, tape * 2, tape * 0.62); g.fillStyle = 'rgba(255,255,255,0.35)'; g.fillRect(-tape, tape * 0.02, tape * 2, tape * 0.1); g.strokeStyle = 'rgba(120,100,60,0.18)'; g.lineWidth = 1.5; g.strokeRect(-tape, -tape * 0.12, tape * 2, tape * 0.62); g.restore(); } }
+
 // A simple sign/poster: background, optional border, wrapped text.
-export function signTex(text, { w = 512, h = 512, bg = '#fff8e7', fg = '#1a1a1a', border = '#c0392b', size = 72, title = null, titleColor = '#c0392b', minSize = 10 } = {}) {
+export function signTex(text, { w = 512, h = 512, bg = '#fff8e7', fg = '#1a1a1a', border = '#c0392b', size = 72, title = null, titleColor = '#c0392b', minSize = 10, paper = false, tape = 0 } = {}) {
   return canvasTex(w, h, (g) => {
-    g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    g.fillStyle = bg; g.fillRect(0, 0, w, h); if (paper) onPaper(g, w, h, bg, tape);
     if (border) { g.strokeStyle = border; g.lineWidth = Math.max(8, w * 0.03); g.strokeRect(g.lineWidth / 2, g.lineWidth / 2, w - g.lineWidth, h - g.lineWidth); }
     const pad = w * 0.08, padX = w * 0.06, padY = Math.min(h * 0.14, w * 0.06);
     if (title) {

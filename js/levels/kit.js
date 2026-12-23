@@ -183,7 +183,7 @@ export class Kit {
       const W = Math.max(512, Math.min(1024, Math.round(w * 420 / 64) * 64)), size = (opts.size || 64) * W / 512, minPx = Math.max(12, W / w * 0.035);   // ~420px a metre; letters at least 3.5cm tall
       const px = (hh) => Math.max(64, Math.min(2048, Math.round(W * hh / w / 16) * 16));
       const h0 = h; if (!opts.title) for (let i = 0; i < 4 && h < h0 * 1.3 && !signFits(text, W, px(h), size, minPx); i++) h = Math.min(h0 * 1.3, h * 1.1);   // a little taller if it helps
-      tex = signTex(text, { w: W, h: px(h), bg: opts.bg, fg: opts.fg, border: opts.border === undefined ? '#c0392b' : opts.border, size, title: opts.title, minSize: 6 });                       // ...then smaller letters: never cut off
+      tex = signTex(text, { w: W, h: px(h), bg: opts.bg, fg: opts.fg, border: opts.border === undefined ? '#c0392b' : opts.border, size, title: opts.title, minSize: 6, paper: !opts.glow && w >= 0.14, tape: !opts.glow && opts.border !== undefined && w >= 0.2 && Math.abs(rot[0]) < 0.5 ? Math.min(W * 0.05, W / w * 0.022) : 0 });                       // ...then smaller letters: never cut off
     }
     const key = w + 'x' + h;
     if (!this.geoCache.has(key)) this.geoCache.set(key, new THREE.PlaneGeometry(w, h));
@@ -248,9 +248,9 @@ export class Kit {
   halo(x, y, z, size, color = 0xffd9a0) { (this.halos = this.halos || new GlowBatch(false, 0.55, 2.4)).add(x, y, z, size, color); }
   pool(x, y, z, size, color = 0xffc070) { (this.pools = this.pools || new GlowBatch(true, 0.42, 1.6)).add(x, y + 0.004, z, size, color); }
   // a real (per-pixel) light: use sparingly, a handful per level
-  light(x, y, z, color = 0xffb060, intensity = 4, distance = 7, flicker = 0) {
+  light(x, y, z, color = 0xffb060, intensity = 4, distance = 7, flicker = 0, only = 0) {      // (only: metres. A light for a little place like a shed: it's lit just when you're that near, first in the queue, and it never adds another light to the rest of the level)
     const l = new THREE.PointLight(color, intensity, distance, 1.6); l.position.set(x, y, z);     // (a 'virtual' light: the pool in finish() lights the nearest few for real)
-    (this.lights = this.lights || []).push({ l, base: intensity, flicker });
+    (this.lights = this.lights || []).push({ l, base: intensity, flicker, only });
     return l;
   }
   // a window in a wall: frame, glazing bars, sill, and a glowing view of outside.
@@ -331,14 +331,14 @@ export class Kit {
     // them (twice in a headset). Each light only reaches a few metres, so only the ones near you matter: a fixed
     // handful of real lights is moved to the nearest of them, fading in and out as you walk, and the rest cost nothing.
     if (lights.length) {
-      const N = Math.min(lights.length, 5), pool = [], cam = new THREE.Vector3();
+      const N = Math.max(1, Math.min(lights.filter(L => !L.only).length, 5)), pool = [], cam = new THREE.Vector3();
       for (let i = 0; i < N; i++) { const p = new THREE.PointLight(0xffffff, 0, 1, 1.6); p.userData.src = null; p.userData.w = 0; this.scene.add(p); pool.push(p); }
       let t = 0, want = [];
       room.updateLightPool = (dt) => {
         const c = room.camera; if (!c) return;
         c.getWorldPosition(cam);
         if ((t -= dt) <= 0) { t = 0.2;
-          want = lights.map(L => ({ L, d: Math.max(0, L.l.position.distanceTo(cam) - L.l.distance * 0.75) })).sort((a, b) => a.d - b.d).slice(0, N).map(o => o.L); }
+          want = lights.map(L => { const at = L.l.position.distanceTo(cam); return { L, d: L.only ? (at < L.only ? -1 : 1e9) : Math.max(0, at - L.l.distance * 0.75) }; }).filter(o => o.d < 1e8).sort((a, b) => a.d - b.d).filter((o, i) => i === 0 || o.d >= 0).slice(0, N).map(o => o.L); }
         for (const p of pool) if (p.userData.src && !want.includes(p.userData.src)) p.userData.leaving = true;
         for (const L of want) if (!pool.some(p => p.userData.src === L)) { const free = pool.find(p => !p.userData.src) || pool.find(p => p.userData.leaving && p.userData.w < 0.05); if (free) { free.userData.src = L; free.userData.leaving = false; free.userData.w = 0; } }
         for (const p of pool) { const L = p.userData.src; if (!L) { p.intensity = 0; continue; }

@@ -101,14 +101,21 @@ export class Words {
     // (a long line is squeezed into the same picture, so its letters come out small: make the whole thing bigger to match)
     const k = word.length > 12 ? Math.min(1.7, 0.55 + word.length / 26) : 1;
     const w = { s, t: 0, life, size: size * k, vy: 0.35, slot, of: [word, color] };
-    this.clear(w);
+    this.clear(w); this.keep(w);
     this.live.push(w);
+  }
+  // (a phone or a computer: all of it on the screen, and under the words along the top. this.under: hud.js's, null in the headset)
+  keep(w) {
+    const top = this.under ? this.under() : null; if (top == null || !this.camera) return; this.camera.updateMatrixWorld(); const r = this.rect(w); if (!r) return;
+    const lim = Math.max(0, 0.98 - r.hw), rise = 0.35 * 0.5 / r.half, x = Math.max(-lim, Math.min(lim, r.x)), y = Math.min(r.y, top - r.hh - Math.min(0.12, rise));      // (it drifts up as it goes: room for that too)
+    if (x === r.x && y === r.y) return; _wv.copy(w.s.position).project(this.camera); _wv.x = x; _wv.y = y; w.s.position.copy(_wv.unproject(this.camera));
   }
   // (on screen: the box a word takes up, at its biggest)
   rect(w, at) {
     const c = this.camera; if (!c) return null;
     _wv.copy(at || w.s.position).project(c); if (_wv.z > 1 || _wv.z < -1) return null;
-    const d = Math.max(0.05, c.getWorldPosition(_wc).distanceTo(at || w.s.position)), half = Math.tan((c.fov || 70) * Math.PI / 360) * d;
+    // (how far in front of you, not how far off: off to the side those aren't the same, and it was counted smaller than it's drawn and ran off a phone's edge)
+    const d = Math.max(0.05, -_wc.copy(at || w.s.position).applyMatrix4(c.matrixWorldInverse).z), half = Math.tan((c.fov || 70) * Math.PI / 360) * d;
     const h = w.size * 1.25 / half, ww = h * 2.67 / (c.aspect || 1);
     return { x: _wv.x, y: _wv.y, hw: ww / 2, hh: h / 2, half };
   }

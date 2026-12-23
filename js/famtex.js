@@ -16,6 +16,7 @@ import * as THREE from 'three';
 import { SMALL_DEVICE } from './letgo.js';
 import { PHONE } from './quality.js';
 import { careful } from './xmas/blackbox.js';
+import { fetch } from './line.js';      // (each in its turn)
 
 const Q = (() => { try { return new URLSearchParams(location.search).get('tex'); } catch (e) { return null; } })();      // (?tex=webp / ?tex=astc: to compare)
 const FORMAT = { 4: THREE.RGBA_ASTC_4x4_Format, 5: THREE.RGBA_ASTC_5x5_Format, 6: THREE.RGBA_ASTC_6x6_Format };
