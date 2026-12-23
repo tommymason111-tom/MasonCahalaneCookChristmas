@@ -14,7 +14,7 @@ import { part, merge, vcLambert } from '../geo.js';
 
 const PI = Math.PI, SC = 1.1;      // (the level's built 1.1 across and deep afterwards: tewkes.js. The things aren't: their sizes are real ones)
 export function fill(k, axis, a0, a1, y, zb, zf, ids, kind, { front = 0.05, high = 9 } = {}) {
-  if (!has(ids)) return stock(k, axis, a0, a1, y, zb, zf, kind);
+  if (!ids.length || !has(ids)) return stock(k, axis, a0, a1, y, zb, zf, kind);
   const S = SC, L = (a1 - a0) * S, D = Math.abs(zf - zb) * S, dir = zf > zb ? 1 : -1, ry = axis === 'x' ? (dir > 0 ? 0 : PI) : dir * PI / 2, take = []; let w = 0;
   for (const id of ids) { const s = sizeOf(id); if (s[1] > high || s[2] > D || w + s[0] + 0.03 * (take.length + 1) > L) continue; take.push([id, s, 1]); w += s[0]; }
   if (!take.length) { const s = sizeOf(ids[0]), q = (L - 0.012) / s[0]; if (q > 0.88 && s[1] < high && s[2] * q < D) { take.push([ids[0], [s[0] * q, s[1] * q, s[2] * q], q]); w = s[0] * q; } }      // (a narrow one: a shade smaller)
