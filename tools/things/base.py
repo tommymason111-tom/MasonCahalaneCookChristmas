@@ -415,11 +415,12 @@ def finish(T, quick=False):
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=math.radians(T.get('unwrap', 62)), island_margin=0.0, area_weight=0.6, correct_aspect=False, scale_to_bounds=False); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale()
     tx = [float(m.get('texel', 1)) if m else 1.0 for m in me.materials]
     if len(set(tx)) > 1: bpy.ops.object.mode_set(mode='OBJECT'); _boost(me, tx); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT')
+    # (fitted by their boxes: following every outline took nine tenths of the time and filled hardly any more of the picture)
     # (packed wearing nothing: Blender squashes the lot to suit the shape of whatever label the first face wears)
     bpy.ops.object.mode_set(mode='OBJECT'); own = list(me.materials); plain = bpy.data.materials.new('_plain')
     for i in range(len(own)): me.materials[i] = plain
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT')
-    bpy.ops.uv.pack_islands(rotate=True, margin=2.5 / T['tex'], margin_method='FRACTION', shape_method='CONCAVE' if len(me.polygons) < 6000 else 'AABB'); bpy.ops.object.mode_set(mode='OBJECT')
+    bpy.ops.uv.pack_islands(rotate=True, margin=2.5 / T['tex'], margin_method='FRACTION', shape_method='CONCAVE' if len(me.polygons) < 400 else 'AABB'); bpy.ops.object.mode_set(mode='OBJECT')
     for i, q in enumerate(own): me.materials[i] = q
     # baked
     sz = T['tex']; img = {}; cage = T['cage'] or big * 0.02; halves = []
@@ -523,7 +524,7 @@ def _shots(T, s, W, F, todo, el, solid, glass, fo, co, mid, rad):
 def _turn(quick=False):
     """only so many at once, however many of these are running (THINGS_SLOTS, 3; quick looks have one of their own, so they never hold up the real ones): waits its turn"""
     import fcntl, signal
-    os.nice(12 if quick else 9); n = 1 if quick else int(os.environ.get('THINGS_SLOTS', '3'))
+    os.nice(max(0, (12 if quick else 9) - os.nice(0))); n = 1 if quick else int(os.environ.get('THINGS_SLOTS', '3'))
     own = os.environ.get('THINGS_OWN')      # (a queue of its own: the cars)
     while True:
         for i in ([own] if own and not quick else range(n)):
@@ -531,11 +532,23 @@ def _turn(quick=False):
             try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); signal.alarm(2700); return f      # (its time starts now, not while it was waiting)
             except OSError: f.close()
         time.sleep(0.5)
+_KEEP = []
+def _mine(quick=False):
+    """at most two runs (and one quick look) for each copy of the project: every one that waits holds a few hundred MB, and too many of them once brought the whole machine down"""
+    import fcntl
+    tree = os.path.basename(os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(sys.argv[0] or '.')), '..', '..')))
+    for i in range(1 if quick else 2):
+        f = open(os.path.join(WORK, f"run_{tree}{'q' if quick else ''}{i}"), 'w')
+        try: fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB); _KEEP.append(f); return
+        except OSError: f.close()
+    print('NOT STARTED: you already have', '1 quick look' if quick else '2 runs', 'going or waiting. Wait for one to finish, then run this again.'); sys.exit(3)
 def make(ids=None):
     """call at the end of each file. On the command line: the ones to make (none: all of them); -q first: only a quick look at the detailed models, front and back, nothing baked.
     More than one: view/_<first>.png has them all, one above another"""
-    a = ids or sys.argv[1:]; quick = '-q' in a; ids = [i for i in a if i != '-q'] or list(THINGS); done = []; slot = _turn(quick)
+    a = ids or sys.argv[1:]; quick = '-q' in a; ids = [i for i in a if i != '-q'] or list(THINGS); done = []; _mine(quick); slot = None
     for i in ids:
+        if slot: slot.close(); time.sleep(1.2)      # (a turn for each one, so a long list never keeps the others waiting)
+        slot = _turn(quick)
         if i not in THINGS: print('no such thing:', i, '; there are:', ' '.join(THINGS)); continue
         import signal; signal.alarm(2700)      # (forty-five minutes each, not for the whole list)
         bpy.ops.wm.read_factory_settings(use_empty=True); LOW.clear(); random.seed(i); np.random.seed(int(hashlib.sha1(i.encode()).hexdigest()[:6], 16))
