@@ -58,6 +58,7 @@ import * as RM from './sandybay_rooms.js';
 import * as KR2 from './sandybay_rooms2.js';
 import * as CARS from './sandybay_cars.js';
 import * as GD from './sandybay_garden.js';
+import * as OUT from './outsun.js';
 import { bag, chromeCyl, inside, rbox } from './sandybay_rooms.js';
 
 const _skyV = new THREE.Vector3();
@@ -252,11 +253,11 @@ export async function buildSandyBay(scene, sel = {}) {
 
   await step();
   // ======================================================== SKY (a low winter sun), the ground
-  const SUN_DIR = new THREE.Vector3(-6, 4.2, 9).normalize();
+  const SUN_DIR = OUT.SUN.clone();
   const skyRig = new THREE.Group(); skyRig.userData.withEye = true; scene.add(skyRig);      // (centred on whichever eye's looking: stereo.js)
   // a big winter sky: a soft gradient (blue overhead, a pale estuary haze at the horizon), the low sun's glow
   const sky = new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.ShaderMaterial({
-    uniforms: { uZen: { value: new THREE.Color(0x6f9fd8) }, uMid: { value: new THREE.Color(0xa9c4e4) }, uHor: { value: new THREE.Color(0xdfe5ec) }, uLow: { value: new THREE.Color(0xc9d3dc) }, uSun: { value: SUN_DIR.clone() } },
+    uniforms: { uZen: { value: new THREE.Color(0.21, 0.42, 0.86) }, uMid: { value: new THREE.Color(0.62, 0.84, 1.20) }, uHor: { value: new THREE.Color(1.12, 1.24, 1.36) }, uLow: { value: new THREE.Color(1.0, 1.1, 1.2) }, uSun: { value: SUN_DIR.clone() } },
     vertexShader: 'varying vec3 vDir; void main() { vDir = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position = p; gl_Position.z = p.w * 0.99999; }',
     fragmentShader: `uniform vec3 uZen, uMid, uHor, uLow, uSun; varying vec3 vDir;
       void main() { vec3 d = normalize(vDir); float h = d.y;
@@ -1363,9 +1364,9 @@ export async function buildSandyBay(scene, sel = {}) {
     for (let i = 0; i < n; i++) { const za = ZI0 + i * dz, zb = za + dz, y0 = Y(Math.min(ceilAt(za), ceilAt(zb)));
       k.colliders.push({ min: new V(XC1, y0, za), max: new V(XI1, Y(VAULT) + 0.3, zb) }); } }
   dressSigns(k); await step();      // (the notices' pins and tape, the signs' boards)
-  const room = await k.finish({ far: 1100,
+  const room = await k.finish({
     name: 'Sandy Bay',
-    sky: 0xd8e4f0, ground: 0x6a8a5a, hemiI: 1.45, sun: 0xffdcb0, sunI: 2.4, sunPos: [-6, 4.2, 9], ambient: 0.42,
+    sky: 0xd8e4f0, ground: 0x6a8a5a, hemiI: 1.45, sun: 0xffdcb0, sunI: 2.4, sunPos: OUT.SUN.toArray(), ambient: 0.42,
     start: { x: (FD.x0 + FD.x1) / 2, z: HZ1 + 0.75, yaw: 0 },      // on the decking outside the front door, facing in (the corridor, the kitchen beyond)
     spotCount: 30,
   }); await step();
@@ -1389,13 +1390,14 @@ export async function buildSandyBay(scene, sel = {}) {
     room.tommySpots = nav.sampleSpots(30); }
   // a low winter sun with soft shadows over Nan's end of the street; a light haze out to the estuary
   room.shadows = true;
+  room.far = 4600;      // (how far you can see: right over the park and the estuary to the other side. main.js)
   const sun = room.sun; sun.castShadow = true;
-  sun.target.position.set(4, 0, 0); scene.add(sun.target); sun.position.set(-10, 9, 15);
+  sun.target.position.set(4, 0, 0); scene.add(sun.target); sun.position.copy(OUT.SUN).multiplyScalar(26).add(sun.target.position); OUT.sky(scene);
   Object.assign(sun.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 2, far: 80 }); sun.shadow.camera.updateProjectionMatrix();
   await step();
   sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3;
   scene.traverse(o => { if (o.isMesh && o !== sky && o !== clouds) { const bigFlat = o.userData.bag && /^(lawn|tarmac|paving|slab|turf|sand|pool|coping|carpet|vinyl|tng|marble|rugL|herring|plank|bfloor|rugS)/.test(o.userData.bag); o.castShadow = !o.material.transparent && !o.isInstancedMesh && !bigFlat; o.receiveShadow = true; } });
-  scene.fog = new THREE.Fog(0xd6dee8, 110, 900);      // (a clear day: you can see right over the park; only the last of it goes into the haze)
+  scene.fog = new THREE.Fog(0xe4ebf2, 260, 9000);      // (a clear day: you can see right over the park; only the last of it goes into the haze)
   { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: sunGlowTex(), color: 0xfff0d8, transparent: true, depthWrite: false, fog: false }));
     sp.position.copy(SUN_DIR).multiplyScalar(28); sp.scale.setScalar(9); sp.renderOrder = -97; sp.frustumCulled = false; skyRig.add(sp);
     room.skyRefs = { sky, sunSprite: sp, clouds }; }

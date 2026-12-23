@@ -64,8 +64,8 @@ const WATER_FS = `uniform float uTime; uniform vec3 uDeep, uShallow, uSun, uSkyH
     float h0 = fbm3(q * 1.7) + 0.5 * fbm3(q2 * 2.4);
     float hx = fbm3((q + vec2(e, 0.0)) * 1.7) + 0.5 * fbm3((q2 + vec2(e, 0.0)) * 2.4);
     float hz = fbm3((q + vec2(0.0, e)) * 1.7) + 0.5 * fbm3((q2 + vec2(0.0, e)) * 2.4);
-    vec3 n = normalize(vec3((h0 - hx) * 1.6, 1.0, (h0 - hz) * 1.6));
-    vec3 v = normalize(cameraPosition - vW);
+    vec3 v = cameraPosition - vW; float away = length(v), calm = 1.0 - 0.92 * smoothstep(12.0, 160.0, away); v /= away;      // (a long way off the ripples are too small to see: they run together into a smooth sheet)
+    vec3 n = normalize(vec3((h0 - hx) * 1.6 * calm, 1.0, (h0 - hz) * 1.6 * calm));
     float fres = 0.04 + 0.96 * pow(1.0 - max(dot(n, v), 0.0), 5.0);
     vec3 r = reflect(-v, n);
     vec3 sky = mix(uSkyH, uSkyZ, pow(max(r.y, 0.0), 0.6));
@@ -73,15 +73,15 @@ const WATER_FS = `uniform float uTime; uniform vec3 uDeep, uShallow, uSun, uSkyH
     vec3 col = mix(body, sky, clamp(fres * 1.15, 0.0, 0.85));
     float spec = pow(max(dot(r, normalize(uSun)), 0.0), 220.0);
     col += vec3(1.0, 0.95, 0.8) * spec * 2.2 * uGlint;
-    col += vec3(0.9) * smoothstep(0.72, 0.9, h0) * 0.06;                  // a few bright crests
+    col += vec3(0.9) * smoothstep(0.72, 0.9, h0) * 0.06 * calm;                  // a few bright crests
     gl_FragColor = vec4(col, 1.0);
     #include <colorspace_fragment>
     #include <fog_fragment>
   }`;
 const waters = [];
-export function waterMaterial({ deep = 0x1e3a3a, shallow = 0x4a7a72, flow = 0.05, scale = 0.6, sun = [-0.4, 0.55, 0.7] } = {}) {
+export function waterMaterial({ deep = 0x1e3a3a, shallow = 0x4a7a72, flow = 0.05, scale = 0.6, sun = [-0.4, 0.55, 0.7], skyH = [0.74, 0.86, 0.97], skyZ = [0.3, 0.52, 0.86], glint = 1 } = {}) {
   const m = new THREE.ShaderMaterial({ fog: true, uniforms: { ...THREE.UniformsUtils.clone(THREE.UniformsLib.fog), uTime: { value: 0 }, uDeep: { value: new THREE.Color(deep) }, uShallow: { value: new THREE.Color(shallow) }, uSun: { value: new THREE.Vector3(...sun) }, uFlow: { value: flow }, uScale: { value: scale },
-      uSkyH: { value: new THREE.Color().setRGB(0.74, 0.86, 0.97, THREE.LinearSRGBColorSpace) }, uSkyZ: { value: new THREE.Color().setRGB(0.3, 0.52, 0.86, THREE.LinearSRGBColorSpace) }, uGlint: { value: 1 }, uDim: { value: 1 } },
+      uSkyH: { value: new THREE.Color().setRGB(...skyH, THREE.LinearSRGBColorSpace) }, uSkyZ: { value: new THREE.Color().setRGB(...skyZ, THREE.LinearSRGBColorSpace) }, uGlint: { value: glint }, uDim: { value: 1 } },
     vertexShader: WATER_VS, fragmentShader: WATER_FS, side: THREE.DoubleSide });
   waters.push(m); return m;
 }

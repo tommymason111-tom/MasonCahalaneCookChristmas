@@ -16,9 +16,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(HERE, '..
 CELL = 64; GR = 0.5; NG = int(CELL / GR) + 1; EDGE = 140; WIDE = 760      # (EDGE: how far the squares go on past the map's own edge; WIDE: how far the land beyond them does, out to the horizon)
 _l = os.path.join(ROOT, 'tools', 'park', 'layers.json'); LAY = {}
 for i, l in enumerate(json.load(open(_l)) if os.path.exists(_l) else json.load(open(os.path.join(HERE, 'layers.json')))): LAY[l['n']] = (i, l['m'])
-LNAMES = list(LAY)      # (and any plain colour, as it's asked for: 'c:rrggbb'; or a paler one of these: 'b:tarmac:2.3')
-USES = {'sand': 'sand', 'future': 'rough', 'reeds': 'rough', 'road': 'tarmac', 'drive': 'paving', 'cars': 'b:tarmac:2.3', 'lawn': 'lawn', 'poolside': 'c:4d9f4a', 'terrace': 'c:c0957a', 'rough': 'lawn', 'path': 'slabs', 'wallpath': 'slabs', 'gravel': 'gravel', 'slab': 'slabs', 'bed': 'mud', 'base': 'slabs', 'meadow': 'rough', 'track': 'mud'}
+LNAMES = list(LAY)      # (and any plain colour, as it's asked for: 'c:rrggbb'; or one of these another shade: 't:tarmac:r:g:b')
+USES = {'sand': 'sand', 'future': 'rough', 'reeds': 'rough', 'road': 'tarmac', 'drive': 'paving', 'cars': 't:tarmac:1.95:1.95:1.88', 'lawn': 'lawn', 'poolside': 'c:4d9f4a', 'terrace': 'c:c0957a', 'rough': 'lawn', 'path': 'slabs', 'wallpath': 'slabs', 'gravel': 'gravel', 'slab': 'slabs', 'bed': 'mud', 'base': 'slabs', 'meadow': 'rough', 'track': 'mud'}
 TINT = {'future': 0.9, 'reeds': 0.78, 'rough': 0.93, 'cars': 1.0, 'gravel': 1.12, 'slab': 0.95, 'bed': 0.72, 'base': 0.86, 'meadow': 1.0, 'track': 1.05}
+USES.update(lie.LOOK); TINT['reeds'] = 0.92
 rnd = random.Random(7)
 Q = layout(sys.argv[1], sys.argv[2]); OUT = sys.argv[3]; L = Q['L']; F = Q['F']; page = Q['page']; homes = Q['homes']; T0 = __import__('time').time()
 L['sand'] = L['sand'].buffer(-0.4).buffer(0.4)
@@ -175,6 +176,10 @@ for M_ in (L, LF):
         if k not in ('wallpath', 'water', 'sand'): M_[k] = M_[k].difference(ramp if k == 'road' else ramp.union(streamsF))
     M_['wallpath'] = M_['wallpath'].union(ramp); M_['reeds'] = M_['reeds'].union(rim.difference(M_['wallpath']) if M_ is LF else rim.difference(M_['wallpath']).intersection(NEARBY))
 streams = wetF.intersection(NEARBY); L['water'] = unary_union([g for g in polys(L['water']) if g.distance(wall) < 8] + [streams]); _b = ALL.bounds; _c = [(math.floor(_b[0] / CELL + 0.5) - 0.5) * CELL, (math.floor(_b[1] / CELL + 0.5) - 0.5) * CELL, (math.floor(_b[2] / CELL + 0.5) + 0.5) * CELL, (math.floor(_b[3] / CELL + 0.5) + 0.5) * CELL]
+# the land along the dike and at the foot of the sea wall isn't mown: long golden grass right up to the roads
+_dk = streamsF.buffer(15).union(wallF.buffer(land * (lie.HILL + 7), single_sided=True, join_style='mitre').buffer(0.01)).difference(unary_union([f.buffer(5) for f in feet] + [L['pool'].buffer(14), NP.buffer(3), club.KEEP]))
+for M_ in (L, LF):
+    q = unary_union([M_['lawn'], M_['rough']]).intersection(_dk); q = unary_union([g for g in polys(q) if g.area > 6]); M_['reeds'] = M_['reeds'].union(q); M_['lawn'], M_['rough'] = M_['lawn'].difference(q), M_['rough'].difference(q)
 flatland = lambda M_: unary_union([M_[k] for k in ('road', 'drive', 'cars', 'path', 'gravel', 'slab', 'bed', 'pool', 'poolside', 'terrace') if k in M_] + feet + Q['builds'] + Q['whites'] + [NP.buffer(1)])
 G = lie.Land(_c, 0.25); G.make(streams, flatland(L), wall, land, hedge_, HEADS); say(len(HEADS), 'pipes under the roads and the wall; the ground goes from', round(float(G.h.min()), 2), 'to', round(float(G.h.max()), 2))
 GF = lie.Land([math.floor((v + d) / 64) * 64 for v, d in zip(LF['rough'].bounds, (0, 0, 64, 64))], 1.0); GF.make(wetF, flatland(LF), wallF, land, hedge_); zones = unary_union([hedge_, streams.buffer(lie.BANK + 0.6), wall.buffer(land * lie.HILL, single_sided=True, join_style='mitre').buffer(0.01)]); say('the lie of the land')
@@ -224,8 +229,8 @@ class Mesh:
                 f = (V[b] - V[a])[0] * (V[d] - V[a])[1] - (V[b] - V[a])[1] * (V[d] - V[a])[0]; s.tri(J[a], J[d], J[b]) if f > 0 else s.tri(J[a], J[b], J[d])
 def lay(n):
     if n not in LAY:
-        if n[:2] not in ('c:', 'b:'): return LAY['plain']
-        LAY[n] = (len(LNAMES), 1 if n[0] == 'c' else LAY[n.split(':')[1]][1]); LNAMES.append(n)
+        if n[:2] not in ('c:', 't:'): return LAY['plain']
+        LAY[n] = (len(LNAMES), LAY[n.split(':')[1]][1] if n[0] == 't' else 1); LNAMES.append(n)
     return LAY[n]
 x0, y0, x1, y1 = ALL.bounds; I0, I1, J0, J1 = (math.floor(x0 / CELL + 0.5), math.floor(x1 / CELL + 0.5), math.floor(y0 / CELL + 0.5), math.floor(y1 / CELL + 0.5)); meshes = {}
 def at(x, z):
@@ -233,13 +238,13 @@ def at(x, z):
     if k not in meshes: meshes[k] = Mesh(k[0] * CELL, k[1] * CELL)
     return meshes[k]
 seaside = wall.buffer(-land * 60, single_sided=True, join_style='mitre').buffer(0).union(L['sand']); layers = {k: polys(g) for k, g in L.items() if k in USES}; trees = {k: STRtree(v) for k, v in layers.items() if v}
-stream_banks = 0
+stream_banks = 0; dug = L['pool'].union(L['poolside']).union(L['terrace']).buffer(0.4)      # (where the pool's dug, nothing goes underneath)
 for i in range(I0, I1 + 1):
     for j in range(J0, J1 + 1):
         cell = box((i - 0.5) * CELL, (j - 0.5) * CELL, (i + 0.5) * CELL, (j + 0.5) * CELL); near = [feet[t] for t in ftree.query(cell.buffer(2))]; fu = unary_union(near) if near else None; b1 = fu.buffer(0.3, join_style='mitre') if near else None; b2 = fu.buffer(1.1, join_style='mitre') if near else None; hole = unary_union([f.buffer(-0.3, join_style='mitre') for f in near]) if near else None
         shade = (lambda V, fu=fu: 1 - 0.52 * np.clip(1 - distance(points(V[:, 0], V[:, 1]), fu) / 1.1, 0, 1) ** 1.7) if near else (lambda V: np.ones(len(V)))
         CB, CZ = G.cells((i - 0.5) * CELL, (j - 0.5) * CELL, (i + 0.5) * CELL, (j + 0.5) * CELL); dim = lambda V, shade=shade: shade(V) * (1 - 0.34 * np.clip(-G.y(V[:, 0], V[:, 1]) / lie.DEEP_, 0, 1) ** 1.5)
-        if CZ is not None: B_, Y_ = G.under(CZ, *cell.bounds); B_ = [q for b in B_ for q in polys(b.difference(seaside))] if cell.intersects(seaside) else B_; ln, m = lay(USES['meadow']); at(i * CELL, j * CELL).flat(B_, ln, m, 0, 0.8, shade, Y_, lambda x, z: np.tile([0.0, 1.0, 0.0], (len(x), 1)))
+        if CZ is not None: B_, Y_ = G.under(CZ, *cell.bounds); B_ = [q for b in B_ for q in polys(b.difference(seaside))] if cell.intersects(seaside) else B_; B_ = [q for b in B_ for q in polys(b.difference(dug))] if cell.intersects(dug) else B_; ln, m = lay(USES['meadow']); at(i * CELL, j * CELL).flat(B_, ln, m, 0, 0.8, shade, Y_, lambda x, z: np.tile([0.0, 1.0, 0.0], (len(x), 1)))
         for k in trees:
             parts = [layers[k][t] for t in trees[k].query(cell)]
             if not parts: continue
@@ -391,6 +396,9 @@ for c, n, hw in HEADS:
         M.quad([X(RO, a0, 0), X(RO, a1, 0), X(RO, a1, out), X(RO, a0, out)], o, [(0, 0), (.2, 0), (.2, .3), (0, .3)], rl, 0.8); M.quad([X(RI, a0, out), X(RI, a1, out), X(RO, a1, out), X(RO, a0, out)], f, [(0, 0), (.2, 0), (.2, .1), (0, .1)], rl, 0.95)
         M.quad([X(RI, a0, out), X(RI, a1, out), X(RI, a1, 0.02), X(RI, a0, 0.02)], (-o[0], -o[1], -o[2]), [(0, 0), (.2, 0), (.2, .3), (0, .3)], rl, [0.4, 0.4, 0.1, 0.1]); M.quad([X(0, a0, 0.02), X(RI, a0, 0.02), X(RI, a1, 0.02), X(0, a1, 0.02)], f, [(0, 0)] * 4, dk, 1)
     pipes.append(LineString([tuple(c + n * 0.14 - u * hw), tuple(c + n * 0.14 + u * hw)]).buffer(0.2, cap_style='flat'))
+for c, n, hw in HEADS:      # (and a railing along the top, where there's a road)
+    u = np.array([-n[1], n[0]])
+    if wall.distance(Point(c)) > 12: PK.fence(c + n * 0.34 - u * (hw + 3.2), c + n * 0.34 + u * (hw + 3.2), 'rail', random.Random(5))
 say('walls, steps, banks')
 # ---- the gardens' own things; the covers in the road; hedgerows round the fields; the bases laid out for the homes to come
 PART = 'n'; KIT = dress.Kit(at, lay, G.y); GD['K'].play(KIT); rg = random.Random(23); nc = 0; road_p = L['road'].buffer(-0.7); prepare(road_p)
@@ -532,7 +540,18 @@ for _ in range(12000):      # thickets, brambles and tall grass out in the rough
     if w_ < rnd.random() * 1.9 or not country.contains(Point(x, z)): continue
     if rnd.random() < 0.22: (clear(x, z, 0.9) and put('op-shrub-%d' % rnd.choice((1, 3, 3)), x, z, rnd.uniform(0, 6.28), rnd.uniform(1.2, 2.2), rnd.randrange(256)))
     elif mead_.contains(Point(x, z)) and clear(x, z, 0.4): put('op-grass', x, z, rnd.uniform(0, 6.28), rnd.uniform(0.7, 1.2), rnd.randrange(256))
-strips = unary_union([p for p in Q['plots'] if not any(p.contains(Point(h['x'], h['z'])) for h in homes)] + [L['reeds']]); prepare(strips); bx = strips.bounds
+# the dike (from the photo of it): between the two roads it's a thicket of willow, over the water and all; open golden grass everywhere else along it, with a clump here and there
+_off = L['road'].buffer(2.4).union(unary_union(feet).buffer(4)); nw = 0
+for g in polys(streams):
+    mid_ = -100 < g.bounds[0] < -90; land_ = g.buffer(6.2 if mid_ else 5).difference(_off); prepare(land_); bx_ = land_.bounds; got = []
+    for _ in range(int(land_.area * 2.5)):
+        x, z = rnd.uniform(bx_[0], bx_[2]), rnd.uniform(bx_[1], bx_[3]); keep_ = min(1.0, max(0.3, 1.25 - max(0, x - 30) / 150)) if mid_ else 0.16
+        if not land_.contains(Point(x, z)) or any((x - a) ** 2 + (z - b) ** 2 < (4.1 if mid_ else 6.5) ** 2 for a, b in got): continue
+        got.append((x, z))
+        if rnd.random() < keep_ and clear(x, z, 0.5) and not entry((x, z)) and not club.KEEP.contains(Point(x, z)): put('pk-willow' if rnd.random() < 0.9 else 'pk-gold', x, z, rnd.uniform(0, 6.28), rnd.uniform(0.85, 1.35) if mid_ else rnd.uniform(0.5, 0.95), rnd.randrange(256), 0.3); tpos.append((x, z)); nw += 1
+say(nw, 'willows along the dike')
+for x, z, s, t_ in ((-133.8, 74.8, 1.7, 90), (-151.9, 72.4, 0.6, 230)): put('pk-gold', x, z, 1.0, s, t_, 0.3); tpos.append((x, z))
+strips = unary_union([p for p in Q['plots'] if not any(p.contains(Point(h['x'], h['z'])) for h in homes)] + [L['reeds']]).difference(streams.buffer(20)); prepare(strips); bx = strips.bounds
 for _ in range(5000):
     x, z = rnd.uniform(bx[0], bx[2]), rnd.uniform(bx[1], bx[3])
     if strips.contains(Point(x, z)) and streamT.far(Point(x, z), lie.BANK + 0.4) and clear(x, z, 1.6) and all((x - a) ** 2 + (z - b) ** 2 > 11 ** 2 for a, b in tpos): tree(x, z, False, rnd.randrange(256))
@@ -541,7 +560,7 @@ say('..reeds along the bank')
 reed = L['reeds'].union(streams.buffer(1.2).difference(streams).intersection(lawnish)); prepare(reed); n = 0
 for g in polys(reed):
     bx = g.bounds
-    for _ in range(int(g.area / 1.9)):
+    for _ in range(int(g.area / 3.2)):
         x, z = rnd.uniform(bx[0], bx[2]), rnd.uniform(bx[1], bx[3])
         if g.contains(Point(x, z)) and keepT.far(Point(x, z), 0.05 if streamT.within(Point(x, z), 0.5) else 0.6): put('op-grass', x, z, rnd.uniform(0, 6.28), rnd.uniform(1.1, 1.9), rnd.randrange(256)); n += 1
 for g in polys(streams):
@@ -625,7 +644,7 @@ allk = sorted(set(meshes)); index = {}; total = 0; tv = ti = tf = tn = 0; bykey 
 for t in things: bykey.setdefault((math.floor(t[1] / CELL + 0.5), math.floor(t[2] / CELL + 0.5)), []).append(t)
 byp = {}
 for p in posts: byp.setdefault((math.floor(p[0] / CELL + 0.5), math.floor(p[1] / CELL + 0.5)), []).append(p)
-_mead = L['meadow'].difference(hedged.buffer(0.1)); _wild = unary_union([L['rough'], L['future'], L['reeds']]).difference(unary_union([hedged.buffer(0.1)] + bases_ + [streams.buffer(0.3), gateland])); kinds_ = np.pad((raster([_wild])[2::4, 2::4] * 1 + raster([L['lawn']])[2::4, 2::4] * 2 + raster([_mead])[2::4, 2::4] * 3).astype(np.uint8), ((0, 1), (0, 1)), mode='edge')
+_mead = L['meadow'].union(L['reeds']).difference(unary_union([hedged.buffer(0.1)] + bases_ + [streams.buffer(0.3), gateland])); _wild = unary_union([L['rough'], L['future']]).difference(unary_union([hedged.buffer(0.1)] + bases_ + [streams.buffer(0.3), gateland])); kinds_ = np.pad((raster([_wild])[2::4, 2::4] * 1 + raster([L['lawn']])[2::4, 2::4] * 2 + raster([_mead])[2::4, 2::4] * 3).astype(np.uint8), ((0, 1), (0, 1)), mode='edge')
 walk, drive = (np.pad(f, ((0, 4), (0, 4)), mode='edge').astype(np.float32) for f in (walk, drive)); ids = sorted({t[0] for t in things}); rr = lambda v, n=2: round(float(v), n)
 for (i, j) in allk:
     M = meshes[(i, j)]; V = M.v
@@ -652,11 +671,18 @@ def wtri(g):
     return dict(p=[v for q in P for v in q], i=T)
 park = dict(cell=CELL, gr=GR, squares=index, streams=wtri(wetF.buffer(0.75).simplify(0.15)), sea=wtri(seaF.union(LF['sand'].buffer(6).intersection(seaF.buffer(8))).simplify(0.4)), steps=STEP, stepsize=dict(w=SW, h=TOP, n=NS, tread=TREAD, top=0.55), gate={**{k: rr(GATE[k], 3) for k in ('x', 'z', 'ry', 'w')}, 'y': 0, 'wing': bound.WING}, gate2={**{k: rr(GATE2[k], 3) for k in ('x', 'z', 'ry', 'w')}, 'y': 0}, lamps=[[rr(l[0]), rr(l[1]), rr(l[2], 3), rr(float(G.y(l[0], l[1])))] for l in lamps], signs=signs, builds=[[rr(v) for c in p.simplify(0.2).exterior.coords for v in c] for p in Q['builds'] + Q['whites']], pool=[rr(v) for c in L['pool'].exterior.coords for v in c] if L['pool'].geom_type == 'Polygon' else [], poolside=[rr(v) for c in polys(L['poolside'])[0].simplify(0.1).exterior.coords for v in c], page=[rr(v) for c in C4 for v in c], limit=14, layers=LNAMES)
 # ================================================================ the far view (far.py)
-import far
+import far, shade as _sh
 def fallF(x, z): p = points(x, z); a = distance(p, wallFp); b = distance(p, seaF); return -1.15 * a / (a + b + 1e-6)
-wallFp = wallF.buffer(WT / 2, cap_style='flat', join_style='mitre'); fz = far.write(os.path.join(OUT, 'far.bin'), LF, lay, [k for k in allk if meshes[k].v], CELL, page, wallF, WT, WH, fallF, KIT.far, [[rr(h['x']), rr(h['z']), rr(h['ry'], 4), h['des'], h['key'], h['num'], h['col'], h['ds'], h['i']] for h in H], [(t[1], t[2], t[4], 0 if t[0] == 'op-tree-1' else 1, t[5] & 255, round(float(G.y(t[1], t[2])), 2)) for t in things if t[0].startswith('op-tree')], [[rr(t[1]), rr(t[2]), rr(t[3]), t[5]] for t in things if t[0] == 'car'], feet, ALLF, seaF, lambda F: None, GF)
+wallFp = wallF.buffer(WT / 2, cap_style='flat', join_style='mitre'); fz = far.write(os.path.join(OUT, 'far.bin'), LF, lay, [k for k in allk if meshes[k].v], CELL, page, wallF, WT, WH, fallF, KIT.far, [[rr(h['x']), rr(h['z']), rr(h['ry'], 4), h['des'], h['key'], h['num'], h['col'], h['ds'], h['i']] for h in H], [(t[1], t[2], t[4], _sh.KINDS.index(_sh.AS.get(t[0], t[0])), t[5] & 255, round(float(G.y(t[1], t[2])), 2)) for t in things if t[0].startswith(('op-tree', 'pk-'))], [[rr(t[1]), rr(t[2]), rr(t[3]), t[5]] for t in things if t[0] == 'car'], feet, ALLF, seaF, lambda F: None, GF)
 say('the far view: %d KB, %d points, %d triangles (%d past the squares), %d houses beyond, %d trees' % (round(fz[0] / 1024), *fz[1:]))
 open(os.path.join(OUT, 'park.json'), 'w').write(json.dumps(park, separators=(',', ':')))
+# ================================================================ the long shadows (shade.py): what throws one is kept by, so they can be done again on their own
+import shade, pickle, re as _re
+_x, _z = np.arange(shade.X0, shade.X0 + shade.W + 0.1, 0.5), np.arange(shade.Z0, shade.Z0 + shade.D + 0.1, 0.5); _h = np.stack([G.y(_x, np.full(len(_x), v)) for v in _z]).astype(np.float32); _rings = lambda g: [(list(r.coords), k > 0) for p in polys(g) for k, r in enumerate((p.exterior, *p.interiors))]
+_bl = json.loads('[' + _re.search(r'LIST = \[(.*?)\];/\*</builds>', open(os.path.join(ROOT, 'js', 'levels', 'park_builds.js')).read(), _re.S).group(1).strip().rstrip(',') + ']')
+pickle.dump(dict(ground=dict(x=shade.X0, z=shade.Z0, c=0.5, h=_h), homes=[(h['des'], float(h['x']), float(h['z']), float(h['ry']), 0.0) for h in H], builds=[(b['id'], b['x'], b['z'], b['ry']) for b in _bl], trees=[(t[0], float(t[1]), float(t[2]), float(t[4])) for t in things if t[0] in shade.TREES],
+    blocks=[(_rings(wallp), WH - lie.CREST), (_rings(hedged), 1.7), (_rings(unary_union(carsolid)), 1.42)]), open(os.path.join(OUT, 'casters.pkl'), 'wb'))
+import subprocess; print(subprocess.run([sys.executable, os.path.join(HERE, 'shade.py'), OUT], capture_output=True, text=True).stdout.strip())
 say(len(index), 'squares,', round(total / 1024), 'KB,', tv, 'points,', ti, 'triangles (%d only close to, %d only from afar); park.json' % (tn, tf), round(os.path.getsize(os.path.join(OUT, 'park.json')) / 1024), 'KB; biggest', max((len(meshes[k].i) // 3, k) for k in meshes))
 if len(sys.argv) > 4:
     k = 1.6; im = Image.new('RGB', (int(page.bounds[2] - page.bounds[0]) + 40, int(page.bounds[3] - page.bounds[1]) + 40), (90, 90, 90)); im = im.resize((int(im.width * k), int(im.height * k))); d = ImageDraw.Draw(im); T = lambda c: [((x - page.bounds[0] + 20) * k, (z - page.bounds[1] + 20) * k) for x, z in c]
