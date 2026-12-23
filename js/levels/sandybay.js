@@ -418,7 +418,7 @@ export async function buildSandyBay(scene, sel = {}) {
   else { k.label('7', 0.3, 0.16, [FD.x0 - 0.62, Y(1.62), HZ1 + 0.03], [0, 0, 0], { bg: '#2b2d30', fg: '#ffffff', border: null, size: 80 }); await step();
   k.label("JOAN'S", 0.5, 0.12, [FD.x0 - 0.62, Y(1.43), HZ1 + 0.03], [0, 0, 0], { bg: '#2b2d30', fg: '#6dcfcf', border: null, size: 60 }); }
   // the doormat on the deck outside the front door
-  if (has('doormat')) { stand(k, 'doormat', FDX, FL, HZ1 + 0.42, 0, { out: true }); note('WIPE YOUR FEET (MICHAEL, THAT MEANS YOU)', 0.3, 0.13, FD.x1 + 0.36, Y(1.3), HZ1 + 0.03, [0, 0, 0], '#4a4a48', '#f1f1ee', 36); }
+  if (has('doormat')) { stand(k, 'doormat', FDX, FL, HZ1 + 0.42, 0, { out: true }); note('WIPE YOUR FEET (MICHAEL, THAT MEANS YOU)', 0.3, 0.13, FD.x1 + 0.36, Y(has('op-baytree') ? 1.6 : 1.3), HZ1 + 0.03, [0, 0, 0], '#4a4a48', '#f1f1ee', 36); }
   else { k.box(0.9, 0.012, 0.55, FDX, FL + 0.006, HZ1 + 0.42, 0x4a4a48); note('WIPE YOUR FEET (MICHAEL, THAT MEANS YOU)', 0.8, 0.45, FDX, FL + 0.014, HZ1 + 0.42, [-Math.PI / 2, 0, 0], '#4a4a48', '#f1f1ee', 36); } await step();
   k.spawns.push(new THREE.Vector3(FD.x1 + 0.55, FL + 0.1, HZ1 + 0.3)); await step();
   // Christmas lights along both eaves and the gable, icicle-white on the front
@@ -907,7 +907,7 @@ export async function buildSandyBay(scene, sel = {}) {
     fam('z', P1 + 0.066, KWS.z - 0.2, 1.55, 0.95, 0.62, 1, ['joan', 'karen', 'lisa'], 'xmas', 'Joan & her girls · Christmas', 0x1e1f21); await step();
     // cards on strings, a lit garland over the French doors, the wifi notes, sockets and the light switch
     cardString(k, [WB.liv[0], 2.24, ZI0 + 0.03], [WB.liv2[1], 2.24, ZI0 + 0.03], 'x', 1, rnd, 18); cardString(k, [P1 + 0.08, 2.2, KWS.z - KWS.len / 2 - 0.2], [P1 + 0.08, 2.2, D.kl.z0 - 0.15], 'z', 1, rnd, 18);
-    lightString(k, [[XI1 - 0.14, 2.36, FRD.z0 - 0.3], [XI1 - 0.14, 2.36, FRD.z1 + 0.3]], { spacing: 0.12, sag: 0.1, colors: WARM, halo: 0.06, wire: null });
+    const gl = has('xd-garland') ? [0.055, 0.045] : [0, 0]; lightString(k, [[XI1 - 0.14 - gl[0], 2.36 + gl[1], FRD.z0 - 0.3], [XI1 - 0.14 - gl[0], 2.36 + gl[1], FRD.z1 + 0.3]], { spacing: 0.12, sag: 0.1, colors: WARM, halo: 0.06, wire: null });
     await step();
     if (!along(k, 'xd-garland', [XI1 - 0.14, 2.41, FRD.z0 - 0.3], [XI1 - 0.14, 2.41, FRD.z1 + 0.3], { sag: 0.1, len: 0.3 })) for (let i = 0; i < 18; i++) k.parts.push(part(new THREE.IcosahedronGeometry(0.05, 0), i % 2 ? 0x1e5a2a : 0x2a6a32, [XI1 - 0.14, 2.41 - Math.sin(i / 17 * Math.PI) * 0.1, FRD.z0 - 0.3 + i * (FRD.z1 - FRD.z0 + 0.6) / 17]));
     note("JIMMY: THE WIFI IS FOR NAN'S IPAD, NOT YOUR 90GB GAME UPDATE.", 0.34, 0.13, P1 + 0.068, 1.42, D.kl.z0 - 0.4, Math.PI / 2, '#e8ffe0', '#1a5a1a', 30); await step();
@@ -1151,8 +1151,9 @@ export async function buildSandyBay(scene, sel = {}) {
       for (let i = 0; i < 18; i++) k.box(0.05, 0.03, 0.03, bx - 0.18 + (i % 6) * 0.07, 1.43 + Math.floor(i / 6) * 0.06, zf + 0.05, [0x8a1aa0, 0xffd84a, 0x2a8a4a, 0xc8102e, 0x1e88e5, 0xff7a00][i % 6], { rot: [0, 0, (i % 3 - 1) * 0.5] }); }
       glassQuad([bx - 0.21, 1.37, zf + 0.095], [bx + 0.21, 1.37, zf + 0.095], [bx + 0.21, 1.62, zf + 0.095], [bx - 0.21, 1.62, zf + 0.095]);
       sign('IN CASE OF HANGRY NAN: BREAK GLASS', 0.46, 0.1, bx, 1.69, zf + 0.105, 0, { bg: '#c8102e', fg: '#ffffff', border: null, size: 40 }); await step();
-      note('(QUALITY STREETS INSIDE. NOT THE COCONUT ONES.)', 0.42, 0.07, bx, 1.3, zf + 0.012, 0, '#ffffff', '#c8102e', 30);
-      cardString(k, [XK + 0.2, 2.22, ZI1 - 0.02], [P1 - 0.3, 2.22, ZI1 - 0.02], 'x', -1, rnd, 22); await step();
+      note('(QUALITY STREETS INSIDE. NOT THE COCONUT ONES.)', 0.42, 0.07, bx, bg ? 1.262 : 1.3, zf + 0.012, 0, '#ffffff', '#c8102e', 30);
+      { const on = has(['xd-cards-a', 'xd-cards-b']), y = on ? 2.25 : 2.22, z = ZI1 - (on ? 0.15 : 0.02); cardString(k, [XK + 0.2, y, z], [P1 - 0.3, y, z], 'x', -1, rnd, 22); }      // (the real ones hang in front of the curtain pole, not behind it)
+      await step();
       fam('z', XK + DW, (ZK + SL.z0) / 2, 1.6, 0.8, 0.56, 1, ['karen', 'paul', 'tommy', 'charli'], 'beach', 'Karen, Paul, Tommy & Charli · Tenerife');
       fam('x', ZI1, WF.kit[1] + 0.55, 1.55, 0.42, 0.55, -1, ['tommy'], 'studio', 'Tommy · Marketing Award (for crisps)');
       fam('z', XK + DW, (SL.z1 + 0.05 + ZI1) / 2, 1.6, 0.24, 0.34, 1, ['charli'], 'studio', 'Charli · "I said that first"'); await step();
@@ -1542,7 +1543,7 @@ function cardString(k, a, b, axis, d, rnd, n) {
   const COL = [0xf4f0e6, 0xc8102e, 0x1e5a2a, 0x1e3a8a, 0xffffff, 0xd4af37, 0x8a1a2a];
   if (!n) return; const CARDS = ['xd-cards-a', 'xd-cards-b'];
   if (has(CARDS) && !rnd.old) { const old = () => cardString(k, a, b, axis, d, Object.assign(() => rnd(), { old: true }), n); instead(k, CARDS, null, old);      // (real cards, folded over the string with a peg: hang.js. The old ones still take their turns at rnd, so nothing after moves)
-    const flip = axis === 'x' ? (b[0] > a[0]) !== (d > 0) : (b[2] < a[2]) !== (d > 0); along(k, CARDS, flip ? b : a, flip ? a : b, { sag: 0, len: 0.99 }); return; }
+    const flip = axis === 'x' ? (b[0] > a[0]) !== (d > 0) : (b[2] < a[2]) !== (d > 0); const at = (p) => [p[0], p[1] - 0.17, p[2]]; along(k, CARDS, at(flip ? b : a), at(flip ? a : b), { sag: 0, len: 0.99 }); return; }      // (their string's 0.17 m up from what they're stood by)
   k.box(axis === 'x' ? Math.abs(b[0] - a[0]) : 0.006, 0.01, axis === 'z' ? Math.abs(b[2] - a[2]) : 0.006, (a[0] + b[0]) / 2, a[1], (a[2] + b[2]) / 2, 0xc8102e);
   for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, x = a[0] + (b[0] - a[0]) * t, z = a[2] + (b[2] - a[2]) * t, w = 0.1 + rnd() * 0.05, h = 0.13 + rnd() * 0.05, c = COL[i % COL.length], y = a[1] - h / 2 - 0.01;
     if (axis === 'x') { k.box(w, h, 0.004, x, y, z + d * 0.004, c, { rot: [0, 0, (rnd() - 0.5) * 0.15] }); k.box(w * 0.5, h * 0.4, 0.003, x, y, z + d * 0.007, [0xffffff, 0xc8102e, 0xd4af37, 0x2a8a4a][i % 4]); }
