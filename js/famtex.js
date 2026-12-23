@@ -55,11 +55,7 @@ let queue = null, who = () => 0; const small = [], due = [];
 // (a phone: not till this is done (everyone's in): their big pictures, their bodies and the house all arriving at once is more than it has room for)
 let go1; const hold = PHONE ? new Promise(r => { go1 = r; }) : null; export const go = () => { if (go1) go1(); };
 function hiFor(S) { const start = queue || (queue = Promise.resolve().then(async () => { let n = -1; while (n !== small.length) { n = small.length; await Promise.allSettled(small); await new Promise(r => setTimeout(r, 0)); } if (hold) await hold; }));
-<<<<<<< HEAD
-  const p = start.then(() => get(`${astcOf(S.url)}${S.id}.hi.tex`)); queue = p.catch(() => {}); p.then(b => { S.hiIn = b; }, () => {}); return p; }
-=======
-  const p = new Promise((done, no) => { start.then(() => { due.push({ S, done, no }); return job(async () => { due.sort((a, b) => who(a.S.id) - who(b.S.id)); const d = due.shift(); if (d) await get(`./assets/family/astc/${d.S.id}.hi.tex`, now).then(d.done, d.no); }, 8.9); }); }); p.then(b => { S.hiIn = b; }, () => {}); return p; }
->>>>>>> sweep-all
+  const p = new Promise((done, no) => { start.then(() => { due.push({ S, done, no }); return job(async () => { due.sort((a, b) => who(a.S.id) - who(b.S.id)); const d = due.shift(); if (d) await get(`${astcOf(d.S.url)}${d.S.id}.hi.tex`, now).then(d.done, d.no); }, 8.9); }); }); p.then(b => { S.hiIn = b; }, () => {}); return p; }
 
 export async function openSet(url, loadShape) {
   const S = { id: idOf(url), url }, base = astcOf(url) + S.id;
@@ -92,17 +88,11 @@ async function sharpen(S, renderer, pace = null, fade = 0) {
 export async function settle(url, renderer, pace = null) { const S = SETS.get(url); if (!S || S.full) return; if (S.hiIn) await sharpen(S, renderer, pace); }
 let going = Promise.resolve();
 // (the graphics chip was taken away and given back: what was sent straight to it is gone, so everyone's read again)
-<<<<<<< HEAD
 export const forgetOne = (url) => { const S = SETS.get(url); if (S) for (const t of [S.map, S.nrm]) if (t) t.dispose(); if (S && S.got) for (const p of S.got) { const i = small.indexOf(p); if (i >= 0) small.splice(i, 1); } SETS.delete(url); };      // (the dream: its people's, when it's put away: out of the queue as well, or their files are never let go of)
-export function forget() { for (const S of SETS.values()) for (const t of [S.map, S.nrm]) if (t) t.dispose(); SETS.clear(); going = queue = null; small.length = 0; }
-export function sharpenAll(renderer, urls, pace, load) {
-  return (going = (going || Promise.resolve()).then(async () => { for (const u of urls) { try { await load(u); } catch (e) { continue; } const S = SETS.get(u); if (!S) continue; try { await S.hi; } catch (e) { continue; } if (S.full) continue; if (pace) await pace(); await sharpen(S, renderer); } }));
-=======
 export function forget() { for (const S of SETS.values()) for (const t of [S.map, S.nrm]) if (t) t.dispose(); SETS.clear(); queue = null; going = Promise.resolve(); small.length = due.length = 0; }
 export function sharpenAll(renderer, urls, pace, load, nearest = null) {
   if (nearest) who = nearest;
   return Promise.all(urls.map(async (u) => { try { await load(u); const S = SETS.get(u); if (!S) return; await S.hi; await (going = going.then(() => S.full || sharpen(S, renderer, pace, 0.25)).catch(() => {})); } catch (e) {} }));
->>>>>>> sweep-all
 }
 
 // ---- the full-size pictures, from the model's own file: read one at a time, each let go of before the next
