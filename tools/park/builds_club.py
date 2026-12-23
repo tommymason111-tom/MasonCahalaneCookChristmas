@@ -1,0 +1,421 @@
+# (read in by builds.py) THE CLUBHOUSE, ITS TERRACE AND THE POOL, as they are in the family's photos of them. Where everything stands was worked out
+# from the photos (each one's camera fitted to it); the clubhouse's own shape is clubspec.py, shared with its inside.
+# All of it's in the clubhouse's frame (x towards the pool, z towards the map's south), whichever building it belongs to: P(x, z) is a building's own.
+import clubspec as cs
+CLEAR = 10      # (glass you can see through, near: a shape of its own; from far off it's dark, like any window)
+ZC, CO = cs.ZC, cs.ORIGIN; PO = (48.48, -.71)      # (the middle of the pool)
+RAW = dict(paving='968e85', lawn='65873b', hedge='3b5c24', timber='886e55', tiles='ababab', brick='cecdcc', deck='c4c4c4', kerb='c3bdb2'); tone = lambda lay, h, k=1.0: tuple(min(4, a * k / b) for a, b in zip(lin(h), lin(RAW[lay])))      # (the tint that makes a surface this colour, on the whole)
+WOOD, DOORW, PALEW = lin('66524a'), lin('5f3f39'), lin('8b766a'); SKYB = lin('6fb9e0'); CREAMW = lin('f3e4c6'); SLT = tone('tiles', '8d8680'); CAPS = lin('d9cfba'); REDB = lin('b0654c'); PAVE = tone('paving', 'c0957a'); MAT = lin('62b95c'); FELT, FELTG = lin('8a6a55'), lin('a9adb3'); BENCHW, BENCHT = lin('a56c3f'), tone('deck', '8d705f'); WHT = lin('eceeed')
+Ef = lambda S, x, zs: Face(S, v3(x, 0, zs), v3(0, 0, -1)); Wf = lambda S, x, zn: Face(S, v3(x, 0, zn), v3(0, 0, 1)); Sf = lambda S, z, xw: Face(S, v3(xw, 0, z), v3(1, 0, 0)); Nf = lambda S, z, xe: Face(S, v3(xe, 0, z), v3(-1, 0, 0))      # (faces that look east, west, south, north, and where each starts)
+def post(F, u, w, y0, y1, d0, d1, tint=WOOD, faces='flr'):
+    """a sawn post: one board wide, its grain up it"""
+    F.at(u - w / 2).box(0, w, y0, y1, d0, d1, 'lap', tint, faces=faces, swap=True)
+def clear(F, u0, u1, y0, y1, d, pts=None):
+    S = F.S; pts = pts or [(u0, y0), (u1, y0), (u1, y1), (u0, y1)]; w, h = u1 - u0, y1 - y0; S.poly([F.p(u, y, d) for u, y in pts], 'plain', [((u - u0) / w, (y - y0) / h) for u, y in pts], (.05, .056, .06), METAL if S.far else CLEAR, F.n, noao=True)
+def pairdoors(F, c, w, y0, y1, note=(), rev=.05):
+    """a pair of glazed doors shut in their frame. note: which leaves have a notice stuck inside the glass"""
+    S = F.S; a, b = c - w / 2, c + w / 2; m = (a + b) / 2; st, br, tr = .1, .24, .1
+    if S.far:
+        F.quad(a, b, y0, y1, .02, 'plain', DOORW)
+        for l, r in ((a, m), (m, b)): clear(F, l + st, r - st * .6, y0 + br, y1 - tr, .05)
+        return
+    for l, r, k in ((a, m, 0), (m, b, 1)):
+        s0, s1 = (st, .065) if k == 0 else (.065, st); E = lambda *q, **kw: F.box(*q, -rev - .04, -rev + .02, 'upvc', DOORW, **kw)
+        E(l, r, y0, y0 + br, faces='ft'); E(l, r, y1 - tr, y1, faces='fb'); E(l, l + s0, y0 + br, y1 - tr, faces='fr'); E(r - s1, r, y0 + br, y1 - tr, faces='fl'); clear(F, l + s0, r - s1, y0 + br, y1 - tr, -rev - .012)
+        if k in note: q = (l + r) / 2 + .05; card(F, q - .105, q + .105, 1.36, 1.66, -rev - .004, int(abs(c) * 10) + k)
+    F.box(m - .004, m + .004, y0, y1, -rev, -rev + .022, 'plain', dim(DOORW, .3), faces='f'); [F.box(m - .012, m + .012, y, y + .1, -rev, -rev + .034, 'plain', STEEL, METAL, faces='flrtb') for y in (.35, 1.05, 1.85)]
+    for q in (a, b): F.box(q, q, y0, y1, -rev, 0, 'upvc', dim(DOORW, .8), faces='r' if q == a else 'l')
+    F.box(a, b, y1, y1, -rev, 0, 'upvc', dim(DOORW, .6), faces='b')
+def lamp(b, x, y, z, k=1.0, lit=True):
+    """a black lantern stood on a pier: six panes, a pointed lid, a finial"""
+    S = b.S; c = v3(x, y, z); B_ = lin('26282b')
+    if S.far: bar(S, c, c + UP * .12 * k, .03 * k, 'plain', B_, n=3); bar(S, c + UP * .12 * k, c + UP * .34 * k, .06 * k, 'plain', B_, n=4, r1=.1 * k); bar(S, c + UP * .34 * k, c + UP * .56 * k, .13 * k, 'plain', B_, n=4, r1=.01); return
+    lathe(S, c, [(.11 * k, 0), (.1 * k, .025 * k), (.045 * k, .05 * k), (.032 * k, .11 * k), (.07 * k, .15 * k), (.078 * k, .165 * k)], 'plain', B_, n=6); bar(S, c + UP * .165 * k, c + UP * .345 * k, .062 * k, 'plain', lin('e9e2cf') if lit else lin('9aa0a0'), GLOW if lit else METAL, 6, r1=.095 * k)
+    for i in range(6): t = i * math.pi / 3 + math.pi / 6; q = lambda r: v3(math.cos(t), 0, math.sin(t)) * r * k; bar(S, c + UP * .16 * k + q(.068), c + UP * .35 * k + q(.102), .006 * k, 'plain', B_, n=3)
+    lathe(S, c, [(.125 * k, .345 * k), (.128 * k, .36 * k), (.06 * k, .44 * k), (.04 * k, .455 * k), (.016 * k, .47 * k), (.022 * k, .49 * k), (.012 * k, .51 * k), (0, .56 * k)], 'plain', B_, n=6)
+def card(F, u0, u1, y0, y1, d, kind=0):
+    """a notice: white paper with lines of print too small to read, a coloured heading or a picture. kind 9: a gold plate, no smoking"""
+    S = F.S; w, h = u1 - u0, y1 - y0; q = lambda a, b, c, e, col, k=.002, part=OWN: F.quad(u0 + w * a, u0 + w * b, y0 + h * c, y0 + h * e, d + k, 'plain', col, part)
+    if kind == 9:
+        q(0, 1, 0, 1, GOLD, 0, METAL); c = F.p((u0 + u1) / 2, y0 + h * .62, d); r = w * .34; ring = lambda R, k, col, n=14: S.poly([c + F.n * k + (F.U * math.cos(a) + UP * math.sin(a)) * R for a in np.arange(n) * 2 * math.pi / n], 'plain', [(0, 0)] * n, col, n=F.n, noao=True)
+        ring(r, .002, lin('c3202c')); ring(r * .78, .004, WHITE); F.quad((u0 + u1) / 2 - r * .5, (u0 + u1) / 2 + r * .45, y0 + h * .6, y0 + h * .65, d + .006, 'plain', (.03, .03, .03)); F.beam(((u0 + u1) / 2 - r * .55, y0 + h * .62 + r * .55), ((u0 + u1) / 2 + r * .55, y0 + h * .62 - r * .55), r * .2, d, d + .008, 'plain', lin('c3202c')); [q(.12, .88, y, y + .035, (.05, .04, .03)) for y in (.1, .17)]; return
+    q(0, 1, 0, 1, (.93, .93, .9), 0); hd = (lin('b3202a'), lin('3d5f94'), None, lin('2f7a4a'))[kind % 4]; ink = (.16, .17, .2)
+    if hd: q(.06, .94, .8, .95, hd)
+    if kind % 3 == 1: q(.1, .9, .42, .74, lin('7ea2b8')); q(.3, .7, .46, .62, lin('d9c08a')); ys = (.32, .25, .18, .11)
+    else: ys = (.72, .65, .58, .51, .41, .34, .27, .17)
+    [q(.1, (.88, .8, .9, .55)[i % 4], y, y + .028, ink) for i, y in enumerate(ys)]
+def bpier(b, x, z, h=1.9, w=.45, light=True, ry=0.0, cap=CAPS, y0=0.0):
+    """a red brick pier, a stone cap on it, a black lantern on that"""
+    S = b.S; F = Face(S, v3(x, 0, z), v3(math.cos(ry), 0, -math.sin(ry))); r = w / 2; F.box(-r, r, y0, h, -r, r, 'brick', REDB, faces='flrk'); F.box(-r - .06, r + .06, h, h + .07, -r - .06, r + .06, 'render', cap, faces='flrkt' if S.far else 'flrktb'); (lamp(b, x, h + .07, z) if light else None); b.solid(x, z, w + .04, w + .04, h + .4, ry)
+def lowwall(b, p, q, h=.45, w=.23, light=True):
+    """a low brick wall from p to q, bricks on edge along its top"""
+    S = b.S; a, c = v3(p[0], 0, p[1]), v3(q[0], 0, q[1]); L = np.linalg.norm(c - a); F = Face(S, a, c - a); k = 1 if S.far else max(1, round(L / 2.6))
+    for i in range(k): F.box(L * i / k, L * (i + 1) / k, 0, h - (0 if S.far else .1), -w / 2, w / 2, 'brick', REDB, faces='fkt' if S.far else 'fk')
+    if not S.far:
+        for i in range(k): F.at(L * i / k).box(0, L / k, h - .1, h, -w / 2 - .008, w / 2 + .008, 'brick', dim(REDB, .92), faces='fktb', swap=True, vy=.02)
+    b.solid((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, L, w, max(h, 1.6), math.atan2(-F.U[2], F.U[0]))
+def arches(b, p, q, y0, h, rise=.26, gap=.125, mid=True, spikes=True):
+    """black railings from p to q: two arched panels with a post between, spear points along the top. h: how high they are at the ends"""
+    S = b.S; a, c = v3(p[0], 0, p[1]), v3(q[0], 0, q[1]); L = np.linalg.norm(c - a); F = Face(S, a, c - a); G = Face(S, c, a - c); n = 2 if mid and L > 2.6 else 1; B_ = BLACK; top = lambda u: h + rise * math.sin(math.pi * ((u * n / L) % 1 if 0 < u < L else 0))
+    for j in range(n):
+        s = 4 if S.far else 9
+        for i in range(s):
+            u0, u1 = L * (j + i / s) / n, L * (j + (i + 1) / s) / n; f = lambda u, e: h + rise * math.sin(math.pi * min(1, max(0, u * n / L - j))); t0, t1 = f(u0, 0), f(u1, 0); r = .024 if S.far else .018
+            for K, sg in ((F, 1), (G, -1)): x0, x1, y_0, y_1 = (u0, u1, t0, t1) if sg > 0 else (L - u1, L - u0, t1, t0); S.poly([K.p(x0, y_0 - r, .012), K.p(x1, y_1 - r, .012), K.p(x1, y_1 + r, .012), K.p(x0, y_0 + r, .012)], 'plain', [(0, 0)] * 4, B_)
+            if not S.far: S.poly([F.p(u0, t0 + r, .012), F.p(u1, t1 + r, .012), F.p(u1, t1 + r, -.012), F.p(u0, t0 + r, -.012)], 'plain', [(0, 0)] * 4, B_, n=UP)
+    F.box(0, L, y0 + .06, y0 + .09, -.012, .012, 'plain', B_, faces='fk' if S.far else 'fkt'); [bar(S, F.p(L * i / n, y0, 0), F.p(L * i / n, h + .1, 0), .024, 'plain', B_, caps=not S.far) for i in range(1, n)]
+    m = max(1, round(L / gap)); m = m // 3 if S.far else m; w = .016 if S.far else .008
+    for i in range(m):
+        u = L * (i + .5) / m
+        if n > 1 and abs(u - L / 2) < .04: continue
+        y1 = top(u) + (.1 if spikes else 0)
+        for K, x in ((F, u), (G, L - u)):
+            if S.far or not spikes: K.quad(x - w, x + w, y0, y1, .002, 'plain', B_)
+            else: S.poly([K.p(x - w, y0, .002), K.p(x + w, y0, .002), K.p(x + w, y1 - .05, .002), K.p(x, y1 + .02, .002), K.p(x - w, y1 - .05, .002)], 'plain', [(0, 0)] * 5, B_)
+def ground(S, poly, y, lay, tint, cell=3.0, hole=None):
+    """a flat floor of any shape, in squares (so it can be shaded where things stand on it)"""
+    from shapely.geometry import Polygon, box as B; from shapely.ops import triangulate; g = Polygon(poly); g = g.difference(hole) if hole is not None else g; x0, z0, x1, z1 = g.bounds; cell = 9 if S.far else cell; nx, nz = max(1, round((x1 - x0) / cell)), max(1, round((z1 - z0) / cell)); X, Z = np.linspace(x0, x1, nx + 1), np.linspace(z0, z1, nz + 1)
+    for i in range(nx):
+        for j in range(nz):
+            q = g.intersection(B(X[i], Z[j], X[i + 1], Z[j + 1]))
+            for k in (q.geoms if hasattr(q, 'geoms') else [q]):
+                if k.is_empty or k.geom_type != 'Polygon' or k.area < .01: continue
+                for t in ([k] if abs(k.convex_hull.area - k.area) < 1e-6 and not k.interiors else [t for t in triangulate(k) if k.buffer(1e-6).contains(t.centroid)]): S.flat([tuple(p) for p in t.exterior.coords[:-1]], y, lay, tint)
+def picnic(b, x, z, ry=0.0, base=True, L=1.75):
+    """a picnic bench: a slatted top, a seat each side, two splayed frames, and a parasol's base under it"""
+    S = b.S; F = Face(S, v3(x, 0, z), v3(math.cos(ry), 0, -math.sin(ry))); h = L / 2; b.solid(x, z, L, 1.45, .8, ry)
+    if S.far:
+        F.box(-h, h, .7, .75, -.36, .36, 'plain', BENCHT, faces='flrktb'); [F.box(-h, h, .41, .45, s * .6 - .12, s * .6 + .12, 'plain', BENCHT, faces='fktb') for s in (-1, 1)]
+        for u in (-h * .72, h * .72): [S.poly([F.p(u, 0, s * .62 - .05), F.p(u, 0, s * .62 + .05), F.p(u, .72, s * .25 + .05), F.p(u, .72, s * .25 - .05)], 'plain', [(0, 0)] * 4, BENCHW, n=F.U * e) for s in (-1, 1) for e in (-1, 1)]
+        return
+    for i in range(5): d = -.35 + i * .142; F.at(0, d).box(-h, h, .725, .762, 0, .132, 'deck', dim(BENCHT, .9 + .05 * (i * 7 % 5)), faces='flrktb', vy=.015)
+    for s in (-1, 1): [F.at(0, s * .62 - .13 + i * .134).box(-h, h, .425, .462, 0, .126, 'deck', dim(BENCHT, .95 + .05 * i), faces='flrktb', vy=.015) for i in range(2)]
+    for sg in (-1, 1):
+        u = sg * h * .72; w = .03; T_ = BENCHW
+        for s in (-1, 1): p, q = v3(*F.p(u + w * sg, 0, s * .64)), v3(*F.p(u + w * sg, .72, s * .22)); bar(S, p, q, .045, 'lap', T_, n=4)
+        F.box(u - w, u + w, .64, .725, -.34, .34, 'lap', T_, faces='flrkb'); F.box(u - w * 2, u, .345, .425, -.72, .72, 'lap', T_, faces='flrkb'); bar(S, F.p(u, .4, 0), F.p(sg * .12, .7, 0), .035, 'lap', dim(T_, .92), n=4)
+        for s in (-1, 1): bar(S, F.p(u + sg * .05, .39, s * .45), F.p(u + sg * .066, .39, s * .45), .014, 'plain', STEEL, METAL, 6, True); bar(S, F.p(u + sg * .05, .68, s * .24), F.p(u + sg * .066, .68, s * .24), .014, 'plain', STEEL, METAL, 6, True)
+    if base: lathe(S, v3(x, 0, z), [(.27, 0), (.28, .02), (.28, .07), (.25, .09), (.04, .095), (.03, .3)], 'plain', lin('7f868c'), n=12); bar(S, v3(x, .28, z), v3(x, .74, z), .022, 'plain', STEEL, METAL, 6)
+def brolly(b, x, z, tint, r=1.35, h=2.45, drop=.42, n=8, tilt=0.0, base=True, seed=0):
+    """a parasol up: eight panels, a little valance, ribs under it"""
+    S = b.S; rg = np.random.default_rng(seed + 5); t0 = rg.random(); c = v3(x, h, z); A = [2 * math.pi * (i + t0) / n for i in range(n + 1)]; e = lambda a, k, y: c + v3(math.cos(a) * r * k, y, math.sin(a) * r * k); b.solid(x, z, .5, .5, h)
+    for i in range(n):
+        a0, a1 = A[i], A[i + 1]; am = (a0 + a1) / 2; T_ = dim(tint, .93 + .07 * (i % 2)); nn = nrm(v3(math.cos(am) * drop, r * .95, math.sin(am) * drop))
+        S.poly([c, e(a1, 1, -drop), e(a0, 1, -drop)], 'render', [(.2, .4), (.5, 0), (0, 0)], T_, n=nn)
+        S.poly([c - UP * .012, e(a0, 1, -drop - .012), e(a1, 1, -drop - .012)], 'render', [(.2, .4), (.5, 0), (0, 0)], dim(tint, .55), n=-nn)
+        if not S.far: o = v3(math.cos(am), 0, math.sin(am)); q = [e(a1, 1, -drop - .1), e(a0, 1, -drop - .1), e(a0, 1, -drop), e(a1, 1, -drop)]; S.poly(q, 'render', [(0, 0), (.5, 0), (.5, .06), (0, .06)], T_, n=o); S.poly([p - o * .004 for p in q[::-1]], 'render', [(0, 0), (.5, 0), (.5, .06), (0, .06)], dim(tint, .6), n=-o); bar(S, c - UP * .06, e(a0, .97, -drop + .0), .008, 'plain', GREY, n=3)
+    bar(S, v3(x, .05, z), c + UP * .05, .024 if not S.far else .035, 'plain', lin('3c4044'), n=6 if not S.far else 3, caps=True); (lathe(S, c, [(.05, .02), (.03, .06), (0, .09)], 'plain', lin('3c4044'), n=6), lathe(S, v3(x, 0, z), [(.3, 0), (.3, .05), (.06, .09), (.035, .3)], 'plain', lin('3c4044'), n=10)) if not S.far and base else None
+def cafe(b, x, z, ry=0.0, chairs=4):
+    """a round glass-topped garden table, four grey sling chairs round it"""
+    S = b.S; c = v3(x, 0, z); FR = lin('5a6067'); SL = lin('9aa1a8'); b.solid(x, z, 1.7, 1.7, .9, ry)
+    if S.far: lathe(S, c, [(.52, .7), (.52, .73), (0, .731)], 'plain', SL, n=6)
+    else: lathe(S, c, [(.5, .7), (.52, .71), (.52, .73), (.5, .735), (0, .736)], 'plain', lin('a9b4ba'), METAL, n=14); [bar(S, c + v3(math.cos(a), 0, math.sin(a)) * .42, c + v3(math.cos(a), 0, math.sin(a)) * .3 + UP * .7, .014, 'plain', FR, n=4) for a in (.4, 1.97, 3.54, 5.11)]
+    for i in range(chairs):
+        a = ry + 2 * math.pi * i / chairs + .78; F = Face(S, c + v3(math.sin(a), 0, math.cos(a)) * .92, v3(math.cos(a), 0, -math.sin(a)))
+        if S.far: F.quad(-.25, .25, .42, .42, -.24, 'plain', SL, d1=.22, n=UP); F.quad(-.25, .25, .42, .9, .24, 'plain', SL, d1=.3); F.box(-.25, .25, .42, .9, .23, .23, 'plain', SL, faces='k'); continue
+        F.quad(-.23, .23, .42, .43, -.24, 'render', SL, d1=.22, n=UP); F.quad(-.23, .23, .42, .43, -.24, 'render', dim(SL, .6), d1=.22, n=-UP); q = [F.p(-.23, .42, .22), F.p(.23, .42, .22), F.p(.23, .92, .32), F.p(-.23, .92, .32)]; S.poly(q, 'render', [(0, 0), (.3, 0), (.3, .3), (0, .3)], SL, n=F.n); S.poly(q[::-1], 'render', [(0, 0), (.3, 0), (.3, .3), (0, .3)], dim(SL, .85), n=-F.n)
+        for s in (-1, 1): bar(S, F.p(s * .25, 0, -.26), F.p(s * .25, .64, -.22), .012, 'plain', FR, n=4); bar(S, F.p(s * .25, 0, .3), F.p(s * .25, .64, .2), .012, 'plain', FR, n=4); bar(S, F.p(s * .25, .64, -.24), F.p(s * .25, .64, .26), .015, 'plain', FR, n=4); bar(S, F.p(s * .24, .42, .22), F.p(s * .24, .94, .325), .012, 'plain', FR, n=4)
+def sunbed(b, x, z, ry, up=.55):
+    """a black woven lounger with a pale grey cushion, its back up a bit. Its foot points along +z turned by ry"""
+    S = b.S; F = Face(S, v3(x, 0, z), v3(math.cos(ry), 0, -math.sin(ry))); W_, C_ = lin('2b2a2b'), lin('b9bcc0'); P = F.p; b.solid(x, z, .7, 2.0, .75, ry); f0 = -.28; L = .78; a = up; tip = (.36 + math.sin(a) * L, f0 - math.cos(a) * L)
+    F.box(-.34, .34, .2 if not S.far else .05, .34, f0 - .02, 1.0, 'deck' if not S.far else 'plain', W_, faces='flrt'); F.box(-.3, .3, .34, .43, f0, .97, 'render', C_, faces='flrt' if not S.far else 'flrt')
+    for u0, u1, k0, k1, t in ((-.34, .34, -.03, .0, W_), (-.3, .3, 0, .085, C_)):
+        n = (math.cos(a), math.sin(a)); g = lambda s, k: ((.36 if s == 0 else tip[0]) + n[0] * k, (f0 if s == 0 else tip[1]) + n[1] * k); q = lambda u, s, k: P(u, *g(s, k)); nn = nrm(UP * n[0] + F.n * n[1]); S.poly([q(u0, 0, k1), q(u1, 0, k1), q(u1, 1, k1), q(u0, 1, k1)], 'render', [(0, 0), (.4, 0), (.4, .5), (0, .5)], t, n=nn)
+        S.poly([q(u1, 0, k0), q(u0, 0, k0), q(u0, 1, k0), q(u1, 1, k0)], 'render', [(0, 0), (.4, 0), (.4, .5), (0, .5)], t, n=-nn); S.poly([q(u0, 1, k0), q(u0, 1, k1), q(u1, 1, k1), q(u1, 1, k0)], 'render', [(0, 0)] * 4, t, n=nrm(UP * n[1] - F.n * n[0])); [S.poly([q(u, 0, k0), q(u, 1, k0), q(u, 1, k1), q(u, 0, k1)], 'render', [(0, 0)] * 4, t, n=F.U * s) for u, s in ((u0, -1), (u1, 1))]
+    if S.far: return
+    [F.box(sx * .3 - .03, sx * .3 + .03, 0, .2, sz - .03, sz + .03, 'plain', W_, faces='flrk') for sx in (-1, 1) for sz in (-.15, .85)]; [bar(S, P(sx * .3, .34, -.62), P(sx * .3, tip[0] - .12, tip[1] + .12), .012, 'plain', W_, n=4) for sx in (-1, 1)]; [bar(S, P(sx * .3, .3, f0), P(sx * .3, .3, -.95), .014, 'plain', W_, n=4) for sx in (-1, 1)]; [bar(S, P(sx * .3, 0, -.9), P(sx * .3, .3, -.9), .014, 'plain', W_, n=4) for sx in (-1, 1)]
+def trough(b, x, z, L=1.7, ry=0.0, seed=0, h=.4):
+    """an old stone trough full of pansies"""
+    S = b.S; F = Face(S, v3(x, 0, z), v3(math.cos(ry), 0, -math.sin(ry))); F.box(-L / 2, L / 2, 0, h, -.21, .21, 'render', lin('cfcabd'), faces='flrk'); b.solid(x, z, L, .42, .6, ry); rg = np.random.default_rng(seed)
+    F.box(-L / 2, L / 2, h, h, -.21, .21, 'render', lin('cfcabd'), faces='t'); F.box(-L / 2 + .06, L / 2 - .06, h + .005, h + .005, -.15, .15, 'gravel', (.3, .2, .13), faces='t')
+    if S.far: F.box(-L / 2 + .06, L / 2 - .06, h, h + .12, -.14, .14, 'hedge', (.9, 1, .8), faces='flrkt'); return
+    for i in range(round(L / .2)):
+        u = -L / 2 + .14 + i * .2; bush(S, F.p(u, h + .05, rg.uniform(-.05, .05)), .12, seed=seed + i, n=0, squash=.75); cl = [lin(k) for k in ('e9b822', '6b3f9c', 'f0c838', '8a5cc0', 'e8a71c')]
+        for j in range(4): c = F.p(u + rg.uniform(-.1, .1), h + .13 + rg.uniform(-.02, .03), rg.uniform(-.14, .14)); o = nrm(v3(rg.uniform(-.5, .5), 1, rg.uniform(-.5, .5))); s = nrm(np.cross(o, v3(1, 0, .3))); t = np.cross(o, s); r = .034; S.poly([c + (s * math.cos(k * 1.256) + t * math.sin(k * 1.256)) * r for k in range(5)][::-1], 'plain', [(0, 0)] * 5, cl[(i + j) % 5], n=o); S.poly([c + o * .004 + (s * math.cos(k * 2.09) + t * math.sin(k * 2.09)) * r * .38 for k in range(3)][::-1], 'plain', [(0, 0)] * 3, lin('3a2030'), n=o)
+def grasspot(b, x, z, h=.5, pot=lin('5a5e63'), k=1.0, seed=0):
+    """a tall square pot with a head of fine grass in it"""
+    S = b.S; F = Face(S, v3(x, 0, z), v3(1, 0, 0)); r = .16 * k; F.box(-r, r, 0, h, -r, r, 'plain', pot, faces='flrk'); b.solid(x, z, .36, .36, h + .3); rg = np.random.default_rng(seed); g = [lin('8f8f5a'), lin('a59a6c'), lin('6f7f4a')]
+    if S.far: ball(S, (x, h + .14 * k, z), .24 * k, g[0], n=0); return
+    F.box(-r + .02, r - .02, h - .03, h - .03, -r + .02, r - .02, 'gravel', (.3, .2, .13), faces='t')
+    for i in range(int(120 * k)): a = rg.uniform(0, 6.28); o = v3(math.cos(a), 0, math.sin(a)); L = rg.uniform(.16, .36) * k; e = rg.uniform(.2, 1.25); s = np.cross(o, UP) * .0045; p0 = v3(x, h - .03, z) + o * rg.uniform(0, .08); p1 = p0 + o * L * e * .5 + UP * L * .8; p2 = p0 + o * L * e + UP * L * (1 - e * .35); c = g[i % 3]; [S.poly([p0 - s * d, p0 + s * d, p1 + s * d, p1 - s * d], 'plain', [(0, 0)] * 4, dim(c, .7), n=nrm(UP + o * d * .4)) or S.poly([p1 - s * d, p1 + s * d, p2], 'plain', [(0, 0)] * 3, c, n=nrm(UP + o * d * .4)) for d in (1, -1)]
+
+# ================================================================ the clubhouse: hollow (its inside is js/levels/clubin.js's), its doors a shape of their own
+from clubland import XB, XW, WX, HOUSE as CLUBP, TERRACE, MATTING, SLAB
+RB = 7.35      # (the back of the tall wall the front roof leans on)
+def sidelight(F, c, w):      # (a narrow pair of lights: a little one over a bigger one)
+    S = F.S; a, b = c - w / 2, c + w / 2
+    if S.far: F.quad(a, b, 1.0, 2.14, .02, 'plain', DOORW); clear(F, a + .07, b - .07, 1.08, 1.68, .05); clear(F, a + .07, b - .07, 1.8, 2.06, .05); return
+    for y0, y1 in ((1.0, 1.72), (1.74, 2.14)):
+        frame(F, [a, b], [y0, y1], -.05, .012, .07, DOORW); clear(F, a + .07, b - .07, y0 + .07, y1 - .07, -.03)
+    F.box(a, b, 1.72, 1.74, -.05, 0, 'plain', dim(WOOD, .4), faces='f')
+def clubhouse(far):
+    b = Build('clubhouse', far, CLUBP, CO, RY, base=('render', SKYB, .3), lay='render', tint=SKYB, top=3.05); S = b.S; f = Ef(S, cs.FRONT, cs.SIDE[1]); U = lambda z: cs.SIDE[1] - z; L = cs.SIDE[1] - cs.SIDE[0]; E = cs.EAVE[1]; g0, g1 = U(ZC + 2.07), U(ZC - 2.07)
+    # ---- the long front: posts, pairs of glazed doors between them, boards over
+    for w in cs.WINDOWS: n = abs(w['z'] - ZC); south = w['z'] > ZC; pairdoors(f, U(w['z']), w['w'], .06, 2.12, note=(() if n > 8 else (1,) if south and n < 4 else (0,) if n < 7.5 else ()))
+    edges = [0.0] + [U(z) for z in sorted(cs.POSTS, reverse=True)[1:]] + [L]; ws = sorted((U(w['z']) - w['w'] / 2, U(w['z']) + w['w'] / 2) for w in cs.WINDOWS); s = 0.0
+    for a, c in ws + [(L, L)]:      # (between the frames)
+        if a - s > .01 and not (s > g0 - .6 and a < g1 + .6 and a - s > 3): f.quad(s, a, 0, 2.12, -.02, 'plain', dim(WOOD, .62))
+        elif a - s > 3: f.quad(s, g0, 0, 2.12, -.02, 'plain', dim(WOOD, .62)); f.quad(g1, a, 0, 2.12, -.02, 'plain', dim(WOOD, .62))
+        s = c
+    for a, c in ((0, g0), (g1, L)):
+        f.box(a, c, 0, .06, -.05, .05, 'plain', dim(DOORW, .7), faces='ft'); f.quad(a, c, 2.12, E + .1, -.01, 'lap', WOOD, vy=2.12); f.box(a, c, 2.12, 2.17, 0, .035, 'lap', dim(DOORW, .95), faces='ftb') if not far else None; f.box(a, c, 2.2, 2.32, 0, .05, 'lap', WOOD, faces='ftb') if not far else None
+    for z in cs.POSTS: post(f, U(z), .2, 0, E, -.03, .06)
+    for u in (.1, L - .1): post(f, u, .2, 0, E, -.03, .06)
+    if not far:
+        k = 1.0
+        for i in range(int(L / .41) + 1):      # the rafters' ends, showing under the gutter
+            u = .2 + i * .41
+            if g0 - .1 < u < g1 + .1 or u > L: continue
+            f.box(u - .025, u + .025, 2.36, 2.46, 0, .33, 'lap', dim(WOOD, .8), faces='lrb'); f.box(u - .025, u + .025, 2.36, 2.46, .33, .335, 'lap', PALEW, faces='f')
+        for z in (ZC + 5.0, ZC - 6.95): f.box(U(z) - .13, U(z) + .13, 2.2, 2.47, .05, .06, 'plain', GOLD, faces='flrtb'); card(f, U(z) - .125, U(z) + .125, 2.205, 2.465, .064, 9)
+        for z in (ZC + 6.1, ZC + 4.0, ZC - 4.0, ZC - 6.0, ZC - 8.1, ZC + 8.2):      # (the lamps' and baskets' brackets)
+            u = U(z); bar(S, f.p(u, 2.2, .06), f.p(u, 2.46, .42), .011, 'plain', BLACK, n=4); bar(S, f.p(u, 2.42, .06), f.p(u, 2.46, .42), .009, 'plain', BLACK, n=4); ball(S, f.p(u, 2.5, .43), .035, STEEL, METAL, n=0); bar(S, f.p(u, 2.46, .42), f.p(u + .06, 2.2, .36), .006, 'plain', BLACK, n=3)
+    # ---- the roof: one long slope up to the foot of the old tall wall, and the entrance's gable run back into it
+    t = -(cs.RIDGE[1] - E) / (cs.RIDGE[0] - cs.EAVE[0]); X0, X1, zs, zn = cs.RIDGE[0], cs.FRONT, cs.SIDE[1], cs.SIDE[0]; DK = dim(WOOD, .55)
+    main_ = Part([(X0, zs), (X1, zs), (X1, zn), (X0, zn)], [None, t, None, False], E, [.22, cs.EAVE[0] - X1, .22, 0]); HW, OV = 2.07, .2; tg = (4.62 - 2.3) / (HW + OV); pg = Part([(X0 + .5, ZC + HW), (cs.GABLE, ZC + HW), (cs.GABLE, ZC - HW), (X0 + .5, ZC - HW)], [tg, None, tg, False], 2.3, [OV, .22, OV, 0])
+    roof(S, [main_, pg], tint=SLT, gut=lin('2e2a29'), fas=dim(WOOD, .75), soff=DK, drop=.13, ridge_tint=dim(SLT, .9))
+    # the gable's wall: a glazed triangle in three over the doors, boards, a light, a camera at its peak
+    F = Ef(S, cs.GABLE, ZC + HW); W = 2 * HW; hy = lambda u: 2.3 + tg * (min(u, W - u) + OV); GL = lin('cfcac1'); gd = .02
+    F.shape([(0, 2.14), (W, 2.14), (W, hy(0) - .06), (HW, hy(HW) - .06), (0, hy(0) - .06)], 0, 'lap', WOOD, vy=2.14)
+    def tri(p): F.shape(p, gd if not far else .03, 'plain', GL, METAL)
+    y0 = 2.82; m = .13 / math.cos(math.atan(1.18)); tri([(HW - 1.72, y0), (HW - .16, y0), (HW - .93, y0 + .93 * tg - .02)]); tri([(HW + 1.72, y0), (HW + .16, y0), (HW + .93, y0 + .93 * tg - .02)]); tri([(HW, y0 + .2), (HW + .7, y0 + 1.06), (HW, y0 + 1.06 + .7 * tg - .05), (HW - .7, y0 + 1.06)])
+    if not far:
+        for sg in (-1, 1): F.beam((HW, y0 + .02), (HW + sg * .84, y0 + 1.03), .17, 0, .07, 'lap', WOOD); F.beam((HW + sg * 1.86, y0 - .02), (HW, y0 + 1.86 * tg - .0), .09, 0, .06, 'lap', dim(DOORW, .9))
+        F.box(HW - 1.95, HW + 1.95, y0 - .06, y0, 0, .06, 'lap', DOORW, faces='ftb'); F.box(-.02, W + .02, 2.56, 2.76, 0, .1, 'lap', WOOD, faces='flrtb')
+        F.box(HW - .25, HW + .25, 2.38, 2.53, .0, .09, 'plain', lin('d8d2bd'), faces='flrtb'); F.box(HW - .23, HW + .23, 2.4, 2.51, .09, .095, 'plain', lin('fff3d2'), GLOW, faces='f')
+        for sg in (-1, 1): u = HW + sg * (HW - .05); bar(S, F.p(u, 2.25, .06), F.p(u + sg * .02, 2.6, .36), .012, 'plain', BLACK, n=4); ball(S, F.p(u + sg * .02, 2.63, .37), .03, STEEL, METAL, n=0)
+        c = F.p(HW, 4.32, .3); bar(S, F.p(HW, 4.44, .05), F.p(HW, 4.44, .34), .03, 'plain', WHT, n=5); lathe(S, c, [(0, -.21), (.055, -.2), (.085, -.15), (.09, -.12)], 'plain', lin('2a2c30'), METAL, 10); lathe(S, c, [(.092, -.12), (.105, -.1), (.105, -.02), (.08, .06), (.04, .1), (0, .11)], 'plain', WHT, n=10)
+    else: [F.beam((HW, y0), (HW + sg * .84, y0 + 1.03), .17, 0, .06, 'plain', WOOD) for sg in (-1, 1)]; F.box(0, W, 2.56, 2.78, 0, .05, 'plain', dim(WOOD, .9), faces='f')
+    # its lower half: corner posts, a sidelight each side over a cream plinth, the doors' frame
+    for sg in (-1, 1):
+        c = HW + sg * 1.465; sidelight(F, c, .8); a, e = (0, HW - .92) if sg < 0 else (HW + .92, W); lo, hi = min(a, e), max(a, e); F.quad(lo, hi, 0, 2.14, -.01 if not far else 0, 'plain', dim(WOOD, .7)); post(F, .1 if sg < 0 else W - .1, .2, .92, 2.56, -.03, .06)
+        F.box(lo - (.03 if sg < 0 else 0), hi + (.03 if sg > 0 else 0), 0, .9, 0, .07, 'render', CREAMW, faces='flr'); F.box(lo - .05, hi + .05, .9, .95, -.02, .12, 'lap', DOORW, faces='flrtb'); F.box(HW + sg * .92 - .045, HW + sg * .92 + .045, 0, 2.2, -.05, .03, 'upvc', DOORW, faces='flr')
+    F.box(HW - .96, HW + .96, 2.12, 2.2, -.05, .03, 'upvc', DOORW, faces='fb'); F.box(HW - .92, HW + .92, 0, .025, -.2, .1, 'plain', lin('8d8f90'), METAL, faces='ft'); (pairdoors(F, HW, 1.84, .03, 2.12) if far else None)
+    if not far:      # (the silver tread plate)
+        F.box(HW - 1.02, HW + 1.02, 0, .03, .1, .62, 'plain', lin('a9acad'), METAL, faces='flrt'); [F.quad(HW - 1.0 + i * .1, HW - .96 + i * .1, .031, .0315, .14, 'plain', lin('7f8283'), METAL, d1=.58, n=UP) for i in range(20)]
+    for K, uu in ((Sf(S, ZC + HW, cs.FRONT), 1), (Nf(S, ZC - HW, cs.GABLE), -1)):      # (its two short sides: a little window in each)
+        D = cs.GABLE - cs.FRONT; K.quad(0, D, 0, 2.6, 0, 'plain', dim(WOOD, .7)); K.box(0, D + .03, 0, .9, 0, .05, 'render', CREAMW, faces='f'); K.box(0, D + .05, .9, .95, 0, .08, 'lap', DOORW, faces='ftb'); K.quad(0, D, 2.14, 2.6, .01, 'lap', WOOD, vy=2.14); sidelight(K, D / 2 - .0, D - .16)
+    # ---- brick stubs either side of the way in
+    for sg in (-1, 1):
+        z = ZC + sg * 1.06; x0, x1 = cs.GABLE + .07, cs.GABLE + 1.95; K = Sf(S, z, x0); K.box(0, x1 - x0, 0, .78, -.1075, .1075, 'brick', REDB, faces='frk'); K.box(-0, x1 - x0, .78, .89, -.112, .112, 'brick', dim(REDB, .95), faces='frkt', swap=True, vy=.03); b.solid((x0 + x1) / 2, z, x1 - x0, .215, .9)
+        if not far:
+            Q = Ef(S, x1, z + .1075)
+            if sg < 0: Q.box(0, .215, .6, .87, 0, .008, 'plain', GOLD, METAL, faces='flrtb'); card(Q, .004, .211, .604, .866, .011, 9)
+            K2 = Sf(S, z + .1075, x0) if sg < 0 else Nf(S, z - .1075, x1); u = (x1 - x0) - .55 if sg < 0 else .55; card(K2, u - .11, u + .11, .5, .8, .006, 2)
+    # ---- the ends, the tall wall and everything behind: flat roofs, painted blue
+    top = lambda x: min(cs.RIDGE[1], cs.RIDGE[1] + (x - X0) * -t) - .02
+    for K, uu in ((Sf(S, zs, RB), 1), (Nf(S, zn, cs.FRONT), -1)):
+        D = cs.FRONT - RB; o = [(0, 0), (D, 0), (D, E + .05), (X0 - RB, 4.86), (0, 4.95)] if uu > 0 else [(0, 0), (D, 0), (D, 4.95), (cs.FRONT - X0, 4.86), (0, E + .05)]; K.shape(o, 0, 'lap', dim(WOOD, .95))
+    Tb = lin('e6e8e8'); K = Wf(S, RB, zn - .02); D = zs - zn + .04; K.quad(0, D, 3.0, 4.98, 0, 'render', SKYB); H = Ef(S, X0 + .03, zs + .06); H.box(0, D + .08, 4.86, 5.06, -.3, 0, 'render', lin('b4b6b9'), faces='flrkt'); [H.box(i * 1.6 - .006, i * 1.6 + .006, 4.86, 5.062, 0, .003, 'plain', lin('8a8d92'), faces='f') for i in range(1, 15)] if not far else None
+    def felt(x0, x1, z0, z1, y, tint, edge=.16, fc=lin('4a4038'), over=.12):
+        S.poly([v3(x0 - over, y, z1 + over), v3(x1, y, z1 + over), v3(x1, y, z0 - over), v3(x0 - over, y, z0 - over)], 'render', [(0, 0), ((x1 - x0) / 1.6, 0), ((x1 - x0) / 1.6, (z1 - z0) / 1.6), (0, (z1 - z0) / 1.6)], tint, n=UP)
+        for K, D in ((Wf(S, x0 - over, z0 - over), z1 - z0 + 2 * over), (Sf(S, z1 + over, x0 - over), x1 - x0 + over), (Nf(S, z0 - over, x1), x1 - x0 + over)): K.box(0, D, y - edge, y + .03, -.03, 0, 'upvc', fc, faces='fb' if not far else 'f'); (S.poly([K.p(0, y - edge + .02, -over), K.p(D, y - edge + .02, -over), K.p(D, y - edge + .02, 0), K.p(0, y - edge + .02, 0)], 'upvc', [(0, 0)] * 4, dim(fc, .7), n=-UP) if not far else None)
+        n = int((x1 - x0) / 1.0)      # (the laps in the felt)
+        if not far: [S.poly([v3(x0 + i, y + .006, z1 + over), v3(x0 + i + .05, y + .006, z1 + over), v3(x0 + i + .05, y + .006, z0 - over), v3(x0 + i, y + .006, z0 - over)], 'plain', [(0, 0)] * 4, dim(tint, .72), n=UP) for i in range(1, n)]
+    felt(4.75, RB, zn, zs, 3.28, FELT, .2); felt(XB, 4.75, zn, zs, 3.08, dim(FELT, 1.08), .18, over=.25); felt(XW, XB - .25, -8.6, 2.2, 2.94, FELTG, .2, lin('3a3330'), .2); felt(-2.3, 8.9, -14.9, zn - .22, 2.8, dim(FELTG, 1.1), .2, lin('4a4542'))
+    # their walls
+    BK = lin('4b3d36'); bw = Wf(S, XB, 2.2); wd = zs - 2.2
+    def flatwall(K, D, h, lay, tint, holes=()): wall(K, 0, D, 0, h, holes, lay, tint, (.35, h - .5) if not far else ())
+    if not far: pass
+    window(bw, 3.4, 1.6, 1.2, 2.5, (1, 1), (1,), 4, lin('3a2f2c'), sill=None, wt=SKYB); flatwall(bw, wd, 2.95, 'render', SKYB, bw.holes); s_ = Sf(S, zs, XB); flatwall(s_, RB - XB, 3.1, 'render', SKYB); pipe(bw, 5.1, 3.05, .25, gut=lin('4a4f55')); vent(bw, 5.6, 2.55, .3, .22)
+    q = Wf(S, XW, -8.6); soliddoor(q, 5.2, .95, 2.1, lin('d9dcdc'), look=.3, wt=BK, wl='timber'); flatwall(q, 10.8, 2.8, 'timber', (.42, .36, .34), q.holes); q2 = Sf(S, 2.2, XW); flatwall(q2, XB - XW, 2.8, 'timber', (.42, .36, .34)); q3 = Nf(S, -8.6, XB + 1.1); flatwall(q3, XB + 1.1 - XW, 2.8, 'timber', (.42, .36, .34)); q4 = Wf(S, -2.3, -14.9); flatwall(q4, 6.3, 2.65, 'render', dim(SKYB, .9)); q5 = Nf(S, -14.9, 8.9); flatwall(q5, 11.2, 2.65, 'render', SKYB); q6 = Ef(S, 8.9, zn); flatwall(q6, 4.9, 2.65, 'lap', WOOD)
+    [card(q, u, u + w, y, y + h, .02, nm) for u, w, y, h, nm in ((3.6, .35, 1.4, .5, 0), (6.9, .5, 1.3, .35, 2), (8.6, .3, 1.5, .42, 1)) if not far]; cabinet(q, 7.8, 1.7); wheelie(b, XW - .75, -5.6, -math.pi / 2, big=True); wheelie(b, XW - .75, -7.2, -math.pi / 2, lid=lin('355f8a'), big=True); (lambda P_: (S.poly([P_.p(-.9, 2.25, .0), P_.p(.9, 2.25, .0), P_.p(.9, 2.05, 1.0), P_.p(-.9, 2.05, 1.0)], 'render', [(0, 0)] * 4, lin('4a4650'), n=UP), S.poly([P_.p(-.9, 2.24, .0), P_.p(.9, 2.24, .0), P_.p(.9, 2.04, 1.0), P_.p(-.9, 2.04, 1.0)], 'render', [(0, 0)] * 4, dim(lin('4a4650'), .6), n=-UP)))(q.at(5.2))
+    # on the roofs: air conditioners up the blue wall, a door out, the kitchen's duct and cowl
+    def unit(K, u, y, w=1.0, h=.8):
+        K.box(u - w / 2, u + w / 2, y, y + h, .06, .42, 'upvc', lin('e4e5e1'), faces='flrtb'); c = K.p(u - w * .14, y + h * .5, .42); r = h * .36
+        if far: K.at(0, .02).quad(u - w * .14 - r, u - w * .14 + r, y + h * .5 - r, y + h * .5 + r, .42, 'plain', lin('6a6d70')); return
+        A = [i * math.pi / 6 for i in range(12)]; S.poly([c + K.n * .004 + (K.U * math.cos(a) + UP * math.sin(a)) * r for a in A], 'plain', [(0, 0)] * 12, lin('55585b'), n=K.n); [bar(S, c + K.n * .012 - (K.U * math.cos(a) + UP * math.sin(a)) * r, c + K.n * .012 + (K.U * math.cos(a) + UP * math.sin(a)) * r, .008, 'plain', lin('c9cac8'), n=3) for a in (0, .785, 1.57, 2.356)]; K.box(u + w * .3, u + w * .46, y + .1, y + h - .1, .42, .425, 'plain', lin('c6c8c6'), faces='f'); [K.box(u + s * w * .38 - .02, u + s * w * .38 + .02, y - .05, y, 0, .4, 'plain', GREY, faces='flrb') for s in (-1, 1)]
+    zu = lambda z: z - (zn - .02)
+    for z, w in ((3.25, 1.05), (4.8, 1.2), (6.95, 1.1)): unit(K, zu(z), 3.36, w, .84)
+    K.box(zu(-.1) - .55, zu(-.1) + .55, 3.28, 4.8, 0, .12, 'lap', lin('6b4a3c'), faces='flrt'); unit(bw, 2.0, 1.95, .95, .78)
+    WG = lin('c8cbcd'); n_ = 5 if far else 10; bar(S, v3(-4.4, 3.35, -8.4), v3(-3.7, 3.35, -5.0), .17, 'plain', WG, METAL, n_, True); bar(S, v3(-4.4, 3.35, -8.4), v3(-4.4, 2.7, -8.75), .17, 'plain', WG, METAL, n_); bar(S, v3(-3.7, 3.05, -5.0), v3(-3.7, 3.6, -5.0), .2, 'plain', WG, METAL, n_, True); bar(S, v3(-9.0, 2.94, -1.4), v3(-9.0, 3.55, -1.4), .32, 'plain', WG, METAL, n_); bar(S, v3(-9.0, 3.55, -1.4), v3(-9.0, 3.95, -1.4), .5, 'plain', WG, METAL, n_, True, r1=.42); Z = Wf(S, -14.9, -4.2); Z.box(0, 1.5, 2.96, 3.7, -.5, .2, 'upvc', lin('dfe1e2'), faces='flrkt'); Z.box(.7, 1.35, 3.05, 3.6, .2, .205 if not far else .24, 'plain', lin('4c4a48'), faces='f'); bar(S, v3(-6, 2.96, 2.1), v3(-3.4, 3.12, 1.2), .03, 'plain', WHT, n=3); bar(S, v3(-3.4, 3.12, 1.2), v3(4.7, 3.3, -1.8), .02, 'plain', lin('3a3634'), n=3)
+    p = v3(7.6, 5.05, zn + .15); lathe(S, p + v3(.3, .1, 0), [(0, -.02), (.14, .02), (.26, .1)], 'plain', WHT, n=10) if not far else None; bar(S, p, p + v3(.3, .1, 0), .02, 'plain', GREY, n=3)      # (the dish on the end)
+    for z in (ZC + 8.35, ZC + 4.25, ZC - 4.25, ZC - 8.35): hang(S, main_, 0, (zs + .22) - z, 3.35, .98, 1.2, lin('4a4340'))
+    # ---- a few small lights along the gutter, and no more: it's Christmas, but it's their front
+    if not far: y = E - .16; [lights(S, [(cs.EAVE[0] + .16, y, z0), (cs.EAVE[0] + .16, y, z1)], step=.5, size=.02, sag=.03) for z0, z1 in ((zs, ZC + 2.4), (ZC - 2.4, zn))]
+    # ---- what's solid: its walls (the room itself is open), and all that's shut off behind
+    r = cs.ROOM; w = cs.T
+    for x0, x1, z0, z1 in ((r['x0'], cs.FRONT, zn, r['z0']), (r['x0'], cs.FRONT, r['z1'], zs), (r['x1'], cs.FRONT, r['z0'], ZC - 1.87), (r['x1'], cs.FRONT, ZC + 1.87, r['z1']), (cs.FRONT, cs.GABLE, ZC - HW, ZC - 1.87), (cs.FRONT, cs.GABLE, ZC + 1.87, ZC + HW), (cs.PORCH['x1'], cs.GABLE, ZC - HW, ZC - .94), (cs.PORCH['x1'], cs.GABLE, ZC + .94, ZC + HW), (r['x0'] - .3, r['x0'], r['z0'], r['z1'])): b.solid((x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0, 3.0)
+    # ---- one leaf of the way in, on its own: hung at (0, 0), reaching along +u, its outside +n (js: park_builds.js opens it)
+    b.doors = [dict(x=cs.DOOR['hinge'][k][0], z=round(cs.DOOR['hinge'][k][1], 3), s=(1, -1)[k]) for k in (0, 1)]
+    if not far:
+        b.leaf = Shape(False); D = Face(b.leaf, v3(0, 0, 0), v3(0, 0, -1)); w = cs.DOOR['leaf']; h = cs.DOOR['head'] - .035; q = lambda *a, **k: D.box(*a, -.0225, .0225, 'upvc', DOORW, **k)
+        q(0, w, .03, .29, faces='flrkt'); q(0, w, h - .11, h, faces='flrktb'); q(0, .11, .29, h - .11, faces='flrk'); q(w - .1, w, .29, h - .11, faces='flrk'); clear(D, .11, w - .1, .29, h - .11, .004); card(D, .2, .41, 1.35, 1.65, .008, 2); card(D, .5, .71, 1.35, 1.65, .008, 0)
+        for s in (-1, 1): e = s * .0225; D.box(w - .075, w - .035, .92, 1.16, min(e, e + s * .012), max(e, e + s * .012), 'plain', STEEL, METAL, faces='flrktb'); bar(b.leaf, D.p(w - .055, 1.09, e), D.p(w - .055, 1.09, e + s * .05), .009, 'plain', STEEL, METAL, 5); bar(b.leaf, D.p(w - .055, 1.09, e + s * .05), D.p(w - .18, 1.09, e + s * .05), .009, 'plain', STEEL, METAL, 5, True); D.box(w - .072, w - .038, .55, .63, min(e, e + s * .008), max(e, e + s * .008), 'plain', GOLD, METAL, faces='flrktb')
+        [D.box(-.012, .012, y, y + .1, -.01, .03, 'plain', STEEL, METAL, faces='flrktb') for y in (.35, 1.05, 1.85)]
+    return b
+
+# ================================================================ the terrace: block paving, picnic benches both sides, and the wall between it and the pool
+def shift(b, x, z):
+    """drawn in the clubhouse's frame, then kept round a middle of its own (so it's near or far by how far you are from IT)"""
+    b.S.P = [p - v3(x, 0, z) for p in b.S.P]; b.o = cs.world(x, z); return b
+WALLP = [18.6, 12.7, 7.6, 2.5, -.1, -5.0, -9.6]      # (the wall by the pool, and its piers: the way through to the pool is between the fourth and the fifth, opposite the doors)
+def poolwall(b, p, q, post=True, h=.45, top=1.55): lowwall(b, p, q, h); L = math.hypot(q[0] - p[0], q[1] - p[1]); e = .23 / L; m = lambda t: (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t); arches(b, m(e), m(1 - e), h, top)
+def terrace(far):
+    b = Build('terrace', far, [], CO, RY); S = b.S; N0 = -16.7
+    ground(S, TERRACE, .012, 'paving', PAVE)
+    for z0, z1 in zip(WALLP, WALLP[1:]):
+        if (z0, z1) != (2.5, -.1): poolwall(b, (WX, z0), (WX, z1))
+    for z in WALLP: bpier(b, WX, z, 1.98 if z not in (18.6,) else 2.05, .45, True)
+    # the picnic benches, ends to the building and ends to the pool
+    for x, z, r in ((16.95, 13.75, .03), (16.8, 11.75, -.03), (16.5, 9.75, .02), (16.2, 7.75, 0), (15.75, 5.55, -.02), (15.6, -1.2, .02), (15.7, -3.6, -.03), (16.0, -5.8, .02), (16.0, -8.0, 0), (21.45, 13.2, -.03), (21.5, 11.0, .02), (21.4, 8.7, 0), (21.45, 6.5, .03), (21.4, 4.3, 0), (21.3, -2.7, -.02), (21.4, -4.9, .02), (21.4, -7.1, 0), (21.4, -9.3, .03), (21.3, -11.5, 0)): picnic(b, x, z, r)
+    # the south end: a brick pier with a wide stone top either side of the way in, a trough of pansies, grasses in pots
+    for x0, x1, zc in ((17.55, 18.75, 15.45), (20.0, 21.4, 15.25)):
+        F = Sf(S, zc, x0); w = x1 - x0; F.box(.05, w - .05, 0, .55, -.38, .38, 'brick', REDB, faces='flrk'); F.box(0, w, .55, .62, -.45, .45, 'render', CAPS, faces='flrkt' if far else 'flrktb'); b.solid((x0 + x1) / 2, zc, w, .85, .62); lamp(b, x0 + (.45 if x0 < 19 else .55), .62, zc + .05, .92)
+    trough(b, 19.72, 14.55, 1.5, math.pi / 2, 3); grasspot(b, 19.7, 13.55, .4, k=1.0, seed=1); grasspot(b, 19.0, 14.75, .2, k=1.05, seed=2)
+    if not far: [bush(S, v3(x, y, z), r, seed=i + 40, n=2, squash=1.1, tint=tone('hedge', '7d9440')) for i, (x, y, z, r) in enumerate(((22.65, .75, .95 + 2.3, .42), (22.7, .7, 4.35, .4)))]; [F.box(-.2, .2, 0, .42, -.2, .2, 'plain', lin('5a5e63'), faces='flrkt') for F in (Sf(S, 3.25, 22.65), Sf(S, 4.35, 22.7))]
+    else: [ball(S, (22.68, .75, z), .42, tone('hedge', '7d9440'), lay='hedge', n=0) for z in (3.25, 4.35)]
+    # the dog's bowl by the door
+    if not far: lathe(S, v3(15.35, 0, -.35), [(.15, 0), (.12, .06), (.11, .06), (.1, .02), (0, .02)], 'plain', lin('3d6fb0'), n=12)
+    # the north end: a low brick wall each side of the way out to the cars, white posts, planters
+    for x0, x1 in ((9.4, 14.2), (17.3, WX)): lowwall(b, (x0, N0 + .2), (x1, N0 + .2), .62)
+    for x in (14.35, 17.15): F = Sf(S, N0 + .2, x - .14); F.box(0, .28, 0, .72, -.14, .14, 'upvc', WHT, faces='flrkt')
+    [grasspot(b, x, N0 + .75, .42, k=1.3, seed=8 + i) for i, x in enumerate((13.7, 17.8))]
+    poolwall(b, (WX, -9.6), (WX, N0 + .2)); bpier(b, WX, N0 + .2, 2.0)
+    # the shelter past the end of the clubhouse: hoops with a curved, milky roof
+    zs = np.arange(-17.6, -24.7, -1.4); R = 1.35; xc = 11.6; FR = lin('6d7276'); PC = lin('d9dcd2'); m = 4 if far else 8; A = [math.pi * i / m for i in range(m + 1)]; rp = lambda a, z, k=0.0: v3(xc + math.cos(a) * (R + k), 2.55 + math.sin(a) * (.95 + k), z)
+    for a0, a1 in zip(A, A[1:]):
+        nn = nrm(v3(math.cos((a0 + a1) / 2), 1.3 * math.sin((a0 + a1) / 2), 0)); zz = [zs[0] + .15, zs[-1] - .15]
+        for s, c in ((1, PC), (-1, dim(PC, .7))): S.poly([rp(a0, zz[0]), rp(a0, zz[1]), rp(a1, zz[1]), rp(a1, zz[0])], 'plain', [(0, 0)] * 4, c, n=nn * s)
+        if not far: [bar(S, rp(a0, z, .015), rp(a1, z, .015), .022, 'plain', FR, n=4) for z in zs]
+    for z in zs: [bar(S, v3(xc + s * R, 0, z), v3(xc + s * R, 2.56, z), .035, 'plain', FR, n=4) for s in (-1, 1)]; [b.solid(xc + s * R, z, .1, .1, 2.5) for s in (-1, 1)]
+    [bar(S, v3(xc + s * R, 2.55, zs[0]), v3(xc + s * R, 2.55, zs[-1]), .035, 'plain', FR, n=4) for s in (-1, 1)]
+    # the lamp, the shrub and the way out by the south pier; a cream bin
+    c = v3(22.55, 0, 18.9); K = lin('2c3330'); bar(S, c, c + UP * 3.95, .05, 'plain', K, n=8 if not far else 4); b.solid(c[0], c[2], .14, .14, 4)
+    if not far: lathe(S, c, [(.1, 0), (.1, .5), (.06, .56)], 'plain', K, n=8); lathe(S, c, [(.05, 3.9), (.2, 4.0), (.26, 4.22), (.3, 4.24), (.3, 4.28), (.06, 4.42), (0, 4.46)], 'plain', K, n=8); lathe(S, c, [(.2, 4.01), (.25, 4.2)], 'plain', lin('e6e0cc'), GLOW, 8)
+    else: bar(S, c + UP * 3.9, c + UP * 4.4, .24, 'plain', K, n=5, caps=True)
+    leafy(b, 21.6, 18.0, 1.35, 2.75, tint=tone('hedge', '4f6a30'), seed=5, n=130, solid=.9)
+    return shift(b, 18.4, 1.0)
+
+# ---------------------------------------------------------------- leaves
+def lump(S, c, rx, h, tint, seed, n, m, y0=0.0, fat=.42, rough=.14, dark=.55, lay='hedge'):
+    """a lumpy body of leaves, n round and m up: widest `fat` of the way up. gives back how wide it is at any height and turn"""
+    rg = np.random.default_rng(seed); W = rg.uniform(1 - rough, 1 + rough, (m + 1, n)); prof = lambda t: max(.03, math.sin(math.pi * min(1, (t / (2 * fat)) if t < fat else .5 + (t - fat) / (2 * (1 - fat)))) ** .62); c = np.asarray(c, 'f8'); H = lambda i: y0 + h * i / m
+    P = [[c + v3(math.cos(2 * math.pi * (j + .5 * (i % 2)) / n) * rx * prof(i / m) * W[i][j], H(i), math.sin(2 * math.pi * (j + .5 * (i % 2)) / n) * rx * prof(i / m) * W[i][j]) for j in range(n)] for i in range(m + 1)]
+    nn = lambda p, t: nrm(v3(p[0] - c[0], (t - .45) * rx * 1.2, p[2] - c[2]) + 1e-6); sh = lambda t: dim(tint, dark + (1 - dark) * min(1, t * 1.5))
+    for i in range(m):
+        for j in range(n):
+            k = (j + 1) % n; a, b_, d, e = P[i][j], P[i][k], P[i + 1][k], P[i + 1][j]; q = 2 * math.pi * rx / n / 1.1; v = h / m / 1.1; tr = ([a, b_, e], [b_, d, e]) if i % 2 == 0 else ([a, d, e], [a, b_, d]); U = {id(a): (j * q, i * v), id(b_): ((j + 1) * q, i * v), id(d): ((j + 1) * q, (i + 1) * v), id(e): (j * q, (i + 1) * v)}
+            for t in tr: N = [nn(p, (p[1] - y0) / h) for p in t]; S.poly(t, lay, [U[id(p)] for p in t], tint, normals=N, tints=[sh((p[1] - y0) / h) for p in t])
+    return lambda a, t: rx * prof(t)
+def sprays(S, c, wide, h, y0, tint, seed, n, size, up=.7, out=.3, lo=.04):
+    """sprigs all over it, each a leafy kite, so its edge is ragged"""
+    rg = np.random.default_rng(seed + 77); c = np.asarray(c, 'f8')
+    for i in range(n):
+        t = lo + (1 - lo) * ((i + rg.random()) / n) ** .85 * .97; a = i * 2.39996 + rg.uniform(-.4, .4); r = wide(a, t); o = v3(math.cos(a), 0, math.sin(a)); p = c + o * r * rg.uniform(.8, .98) + UP * (y0 + h * t); d = nrm(o * out + UP * up + v3(*rg.uniform(-.35, .35, 3))); s = nrm(np.cross(d, o + v3(*rg.uniform(-.5, .5, 3)))); L = size * rg.uniform(.7, 1.35); w = L * rg.uniform(.28, .42); q = [p - d * L * .3, p + d * L * .25 + s * w, p + d * L, p + d * L * .25 - s * w]; k = rg.uniform(.75, 1.25); u0 = rg.random(2); nn = nrm(o * .8 + UP * .5); f = np.cross(q[1] - q[0], q[2] - q[0]); T_ = dim(tint, k)
+        for sg in (1, -1): Q = q if sg > 0 else q[::-1]; S.poly(Q, 'hedge', [(u0[0], u0[1]), (u0[0] + .3, u0[1] + .3), (u0[0], u0[1] + .8), (u0[0] - .3, u0[1] + .3)][::sg], T_, normals=[nn] * 4, n=nrm(f) * sg, noao=True)
+def leafy(b, x, z, r, h, tint=(1, 1.1, .9), seed=0, n=90, solid=None, y0=0.0, fat=.4):
+    S = b.S; g = lump(S, (x, 0, z), r, h, tint, seed, 7 if S.far else 10, 4 if S.far else 7, y0, fat, .16); (sprays(S, (x, 0, z), g, h, y0, tint, seed, n, .34) if not S.far else None); (b.solid(x, z, solid, solid, h) if solid else None)
+def poplar(b, x, z, h, r, seed):
+    """a Lombardy poplar: a tall flame of leaves, its boughs all going up"""
+    S = b.S; tint = tone('hedge', '6d8a40' if seed % 3 else '5f7d38'); g = lump(S, (x, 0, z), r, h, tint, seed, 6 if S.far else 10, 6 if S.far else 14, .25, .36, .2, .5); b.solid(x, z, r * 1.1, r * 1.1, h); bar(S, v3(x, 0, z), v3(x, .8, z), .16, 'timber', (.35, .33, .3), n=5)
+    if not S.far: sprays(S, (x, 0, z), g, h, .25, tint, seed, int(h * r * 26), .62, up=1.0, out=.28)
+def willow(b, x, z, h, r, seed, tint):
+    """a weeping willow: a crown of domes, and its long yellow hair hanging down all round"""
+    S = b.S; rg = np.random.default_rng(seed); K = 5 if S.far else 7; C = [(0, 0, 1.0, r * .72)] + [(math.cos(a) * r * .5, math.sin(a) * r * .5, rg.uniform(.74, .93), r * rg.uniform(.42, .56)) for a in (np.arange(K - 1) * 2 * math.pi / (K - 1) + rg.random())]; bar(S, v3(x, 0, z), v3(x, h * .55, z), .3, 'timber', (.42, .4, .38), n=6, r1=.2); b.solid(x, z, .7, .7, h)
+    for i, (dx, dz, t, q) in enumerate(C): lump(S, (x + dx, 0, z + dz), q, h * t * .62, tint, seed + i, 7 if S.far else 10, 4 if S.far else 6, h * t * .38, .62, .14, .6, lay='lawn')
+    m = int(r * (11 if S.far else 46))
+    for i in range(m):
+        a = i * 2.39996; k = math.sqrt((i + .5) / m); q = r * (.55 + .5 * k); o = v3(math.cos(a), 0, math.sin(a)); s = v3(-o[2], 0, o[0]); w = rg.uniform(.16, .4) * (2.0 if S.far else 1); y1 = h * (.86 - .34 * k ** 2) * rg.uniform(.9, 1.05); y0 = max(.5, y1 - h * rg.uniform(.28, .62)); p = v3(x, 0, z) + o * q; T_ = dim(tint, rg.uniform(.75, 1.3)); L = (y1 - y0) / 1.2; sw = rg.uniform(-.25, .25)
+        P = [p - o * .5 + UP * y1 - s * w * .6, p - o * .5 + UP * y1 + s * w * .6, p + UP * (y1 * .6 + y0 * .4) + s * w, p + UP * y0 + s * sw, p + UP * (y1 * .6 + y0 * .4) - s * w]; uv = [(0, L), (w, L), (w, L * .4), (w / 2, 0), (0, L * .4)]; u0 = rg.random()
+        for sg in (1, -1): S.poly(P[::sg], 'lawn', [(u + u0, v) for u, v in uv][::sg], T_ if sg > 0 else dim(T_, .75), normals=[nrm(o + UP * .4)] * 5, n=o * sg, noao=True)
+def poplars(far):
+    b = Build('poplars', far, [], CO, RY)
+    for i, (x, z, h, r) in enumerate(((62.4, -17.9, 11.6, 1.35), (63.4, -15.4, 10.6, 1.25), (63.2, -12.4, 7.6, 1.2), (62.6, -9.6, 8.6, 1.45), (61.6, -11.6, 6.6, 1.0), (63.4, -4.6, 7.4, 1.25), (63.2, -1.8, 8.0, 1.4), (63.6, 1.2, 7.8, 1.3), (63.4, 4.4, 6.6, 1.1))): poplar(b, x, z, h, r, i + 3)
+    [leafy(b, x, z, r, h, tint=t, seed=60 + i, n=110) for i, (x, z, r, h, t) in enumerate(((60.9, -5.75, .5, 2.6, tone('hedge', '6d5a30')), (60.55, -8.85, .62, 3.0, tone('hedge', '9aa83a')), (64.4, -7.2, .9, 1.6, tone('hedge', '7f8f3c'))))]; return shift(b, 62.8, -6.8)
+def willows(far):
+    b = Build('willows', far, [], CO, RY); [willow(b, *q, i + 2, tone('lawn', t)) for i, (*q, t) in enumerate(((-1.6, 20.2, 11.6, 6.0, 'c7b04a'), (-7.2, 29.5, 10.0, 5.2, 'b9a24a'), (-4.5, 40.5, 10.6, 5.2, 'a8a048'), (-15.0, 14.6, 8.4, 4.0, 'bda656')))]; return shift(b, -6, 27)
+
+# ================================================================ the pool in its green matting
+def pool(far):
+    from shapely.geometry import Polygon
+    HX, HZ = 7.2, 12.32; b = Build('pool', far, [], CO, RY); S = b.S; WL, DP = -.1, 1.3; X, Z = PO; hole = [(X - HX, Z + HZ), (X + HX, Z + HZ), (X + HX, Z - HZ), (X - HX, Z - HZ)]; ST = lin('e6e4de'); k, o = .5, .045
+    ground(S, MATTING, .012, 'render', MAT, hole=Polygon([(X - HX - k, Z + HZ + k), (X + HX + k, Z + HZ + k), (X + HX + k, Z - HZ - k), (X - HX - k, Z - HZ - k)]))
+    for i in range(4):
+        p, q = hole[i], hole[(i + 1) % 4]; F = Face(S, v3(p[0], 0, p[1]), v3(q[0] - p[0], 0, q[1] - p[1])); L = math.hypot(q[0] - p[0], q[1] - p[1]); P = F.p; m = M['kerb']
+        S.poly([P(-k, o, k), P(L + k, o, k), P(L, o, 0), P(0, o, 0)], 'kerb', [(-k / m, 0), ((L + k) / m, 0), (L / m, k / m), (0, k / m)], ST, n=UP); S.poly([P(-k, 0, k), P(L + k, 0, k), P(L + k, o, k), P(-k, o, k)], 'kerb', [(0, 0), (L / m, 0), (L / m, .03), (0, .03)], dim(ST, .85)); nj = round(L / .5); [S.poly([P(L * j / nj - .005, o + .002, k), P(L * j / nj + .005, o + .002, k), P(L * j / nj + .005, o + .002, 0), P(L * j / nj - .005, o + .002, 0)], 'plain', [(0, 0)] * 4, lin('a9a69e'), n=UP) for j in range(0 if not far else 9999, nj + 1)]; I = Face(S, P(L, 0, 0), -F.U)
+        if far: continue
+        I.box(0, L, -.07, o, -.06, .035, 'render', lin('eef0ee'), faces='ftb'); n = max(1, round(L / 1.6)); a0, b0, a1, b1 = SHEET['tile']; sh = lambda y: (.62 + .2 * y, .86 + .1 * y, 1.0)
+        for j in range(n): u0, u1 = L * j / n, L * (j + 1) / n; f = 1.27 / 1.6; S.poly([I.p(u0, -DP, 0), I.p(u1, -DP, 0), I.p(u1, -.03, 0), I.p(u0, -.03, 0)], 'plain', [(a0, b0), (a1, b0), (a1, b0 + (b1 - b0) * f), (a0, b0 + (b1 - b0) * f)], WHITE, SIGN, n=I.n, tints=[sh(-DP), sh(-DP), sh(0), sh(0)], noao=True)
+        for j in range(round(L / 5)): u = L * (j + .5) / round(L / 5); F.box(u - .18, u + .18, o - .01, o + .004, .06, .2, 'plain', lin('3b3e42'), faces='ft')      # (the drains along the edge)
+    if not far:
+        nx, nz = 9, 15; a0, b0, a1, b1 = SHEET['tile']; t = [(.4, .74, 1.0)] * 4; XX = np.linspace(X - HX, X + HX, nx + 1); ZZ = np.linspace(Z - HZ, Z + HZ, nz + 1)
+        for i in range(nx):
+            for j in range(nz): S.poly([v3(XX[i], -DP, ZZ[j + 1]), v3(XX[i + 1], -DP, ZZ[j + 1]), v3(XX[i + 1], -DP, ZZ[j]), v3(XX[i], -DP, ZZ[j])], 'plain', [(a0, b0), (a1, b0), (a1, b1), (a0, b1)], WHITE, SIGN, n=UP, tints=t, noao=True)
+        for i in range(4): F = Face(S, v3(X - HX, 0, Z - HZ), (1, 0, 0)); y = -.32 - i * .245; F.box(0, 3.2, -DP, y, 0, .34 * (i + 1), 'render', tuple(v * (1 + y * .25) for v in (.3, .62, .86)), faces='frt')
+    else: S.poly([v3(x, WL, z) for x, z in hole], 'plain', [(0, 0)] * 4, lin('3f93dc'), OWN, n=UP, noao=True)
+    b.water = dict(y=WL, x=HX, z=HZ); CH = lin('dfe4e6'); T3 = 3 if far else 6
+    def ladder(x, z, n):
+        n = v3(*n); s = np.cross(UP, n)
+        for g in (-1, 1): p = v3(x, 0, z) + s * .25 * g; q = [p - n * 1.5, p - n * .35 + UP * .72, p - n * .1 + UP * .74, p + n * .1 + UP * .6, p + n * .1 - UP * 1.05]; [bar(S, c + UP * .02, d + UP * .02, .021, 'plain', CH, METAL, T3) for c, d in zip(q, q[1:])]
+        if not far: [bar(S, v3(x, y, z) + n * .1 - s * .25, v3(x, y, z) + n * .1 + s * .25, .03, 'plain', CH, METAL, 4) for y in (-.3, -.58, -.86)]
+        b.solid(x - n[0] * .7, z - n[2] * .7, abs(s[0]) * .6 + abs(n[0]) * 1.6, abs(s[2]) * .6 + abs(n[2]) * 1.6, .95)
+    ladder(X - HX, Z + 11.0, (1, 0, 0)); ladder(X - HX, Z - 11.2, (1, 0, 0)); ladder(X + HX, Z + 11.0, (-1, 0, 0))
+    # two rows of black loungers, feet to the water; the tables under grey parasols along the wall; white parasols
+    rg = np.random.default_rng(4)
+    for x, zs in ((32.0, np.linspace(11.6, -13.9, 14)), (37.0, np.linspace(11.2, -12.2, 12))): [sunbed(b, x + rg.uniform(-.06, .06), z + rg.uniform(-.06, .06), math.pi / 2 + rg.uniform(-.03, .03), rg.choice((.38, .5, .62))) for z in zs]
+    GP, WP = lin('8f9aa3'), lin('c3c6cc'); BP = lin('dfe8f2')
+    for i, (z, up) in enumerate(((14.6, 1), (11.1, 1), (7.4, 1), (1.4, 0), (-2.3, 1), (-6.2, 1))): cafe(b, 26.75, z, .2 * i, 4); (brolly(b, 26.75, z, GP, 1.4, 2.5, .48, seed=i) if up else None)
+    for i, (x, z) in enumerate(((35.1, 7.7), (35.1, 3.2), (35.1, -5.3), (35.1, -9.8))): brolly(b, x, z, WP, 1.3, 2.5, .42, seed=20 + i)
+    brolly(b, 39.0, 15.6, BP, 1.75, 2.85, .5, n=8, seed=31); picnic(b, 36.7, 15.7, .15, base=False); litter_(b, 26.0, 16.9)
+    # the south side: the eight-sided shed, two small ones, the pool's blue cover on its roller, and a brick wall along behind
+    OG, OR = lin('86a5a3'), tone('tiles', '65564c'); c = v3(33.75, 0, 20.05); R = 2.0; E = 2.25; A = [(i + .5) * math.pi / 4 for i in range(9)]; e = lambda a, r, y: c + v3(math.cos(a) * r, y, math.sin(a) * r)
+    for i in range(8):
+        a, a1 = A[i], A[i + 1]; p, q = e(a, R, 0), e(a1, R, 0); F = Face(S, q, p - q); L = np.linalg.norm(p - q); F.box(0, L, 0, E, -.02, 0, 'lap', OG, faces='f'); nn = nrm(v3(math.cos((a + a1) / 2) * 1.05, 2.0, math.sin((a + a1) / 2) * 1.05)); m = M['tiles']; W = 2.3; S.poly([e(a1, W, E - .1), e(a, W, E - .1), e(0, 0, 3.12)], 'tiles', [(0, 0), (W * .765 / m, 0), (W * .383 / m, 2.4 / m)], OR, n=nn)
+        if not far: S.poly([e(a, W, E - .16), e(a1, W, E - .16), e(a1, W, E - .1), e(a, W, E - .1)], 'plain', [(0, 0)] * 4, lin('4a3d35'), n=nrm(nn * v3(1, 0, 1))); S.poly([e(a, W, E - .16), e(a1, W, E - .16), e(a1, R - .05, E - .02), e(a, R - .05, E - .02)], 'plain', [(0, 0)] * 4, lin('3f342d'), n=-UP); bar(S, e(a, W, E - .08), e(0, 0, 3.15), .03, 'plain', lin('54463d'), n=4); F.box(-.05, .05, 0, E - .06, -.01, .03, 'lap', dim(OG, .85), faces='flr')
+        if i == 6 and not far: soliddoor(F, L / 2, .85, 1.95, dim(OG, .8), rev=0, hole=False, wt=OG, kick=False); F.box(.3, L - .3, 2.0, 2.06, 0, .02, 'plain', dim(OG, .6), faces='ft')
+    if not far: ball(S, e(0, 0, 3.17), .07, lin('54463d'), n=0)
+    b.solid(c[0], c[2], 3.7, 3.7, 2.6); TE = lin('46666b'); GR_ = lin('b9bcc0')
+    p = [(37.15, 21.9), (39.35, 21.9), (39.35, 19.75), (37.15, 19.75)]; [Face(S, v3(a[0], 0, a[1]), v3(q[0] - a[0], 0, q[1] - a[1])).box(0, math.hypot(q[0] - a[0], q[1] - a[1]), 0, 1.92, -.02, 0, 'lap', TE, faces='f') for a, q in zip(p, p[1:] + p[:1])]
+    for F in (Sf(S, 21.9, 37.15), Nf(S, 19.75, 39.35)): F.shape([(0, 1.92), (2.2, 1.92), (1.1, 2.36)], 0, 'lap', TE); (F.box(.55, 1.65, .06, 1.8, 0, .025, 'lap', dim(TE, .85), faces='flrt'), F.box(1.09, 1.11, .06, 1.8, .025, .03, 'plain', dim(TE, .4), faces='f')) if not far and F.n[2] < 0 else None
+    for s in (-1, 1): q = [v3(38.25, 2.42, 22.1), v3(38.25, 2.42, 19.55), v3(38.25 + s * 1.28, 1.9, 19.55), v3(38.25 + s * 1.28, 1.9, 22.1)]; S.poly(q, 'lap', [(0, 0), (0, 1.4), (.77, 1.4), (.77, 0)], GR_, n=nrm(v3(s * .4, 1, 0))); S.poly([w - UP * .05 for w in q], 'plain', [(0, 0)] * 4, dim(GR_, .5), n=nrm(v3(-s * .4, -1, 0))); (bar(S, q[3] + UP * -.02, q[0] + UP * -.02, .035, 'plain', WHT, n=4), bar(S, q[2] + UP * -.02, q[1] + UP * -.02, .035, 'plain', WHT, n=4)) if not far else None
+    b.solid(38.25, 20.85, 2.3, 2.2, 2.3); DB = lin('4c4038')
+    p = [(39.95, 22.05), (42.25, 22.05), (42.25, 20.45), (39.95, 20.45)]
+    for i, (a, q) in enumerate(zip(p, p[1:] + p[:1])): F = Face(S, v3(a[0], 0, a[1]), v3(q[0] - a[0], 0, q[1] - a[1])); L = math.hypot(q[0] - a[0], q[1] - a[1]); hs = [(1.85, 1.85), (1.85, 2.2), (2.2, 2.2), (2.2, 1.85)][i]; F.shape([(0, 0), (L, 0), (L, hs[1]), (0, hs[0])], 0, 'timber', dim(DB, 1.6))
+    q = [v3(39.8, 1.86, 22.3), v3(42.4, 1.86, 22.3), v3(42.4, 2.28, 20.3), v3(39.8, 2.28, 20.3)]; S.poly(q, 'lap', [(0, 0), (1.45, 0), (1.45, 1.1), (0, 1.1)], GR_, n=nrm(v3(0, 1, .2))); S.poly([w - UP * .05 for w in q], 'plain', [(0, 0)] * 4, dim(GR_, .5), n=-UP); b.solid(41.1, 21.25, 2.4, 1.7, 2.2)
+    if not far: [Face(S, a - UP * .05, d - a).box(0, np.linalg.norm(d - a), 0, .05, 0, .005, 'plain', WHT, faces='f') for a, d in ((q[0], q[1]),)]; F = Sf(S, 22.05, 39.95); F.box(1.25, 2.1, .25, .5, .02, .25, 'plain', lin('e0c81e'), faces='flrtb')
+    # (the roller)
+    BL = lin('2f7fd0'); y = .62; zr = 20.95; xa, xb = 47.9, 54.4
+    if far: bar(S, v3(xa, y, zr), v3(xb, y, zr), .34, 'plain', BL, n=6, caps=True); S.flat([(xa - .3, zr - .75), (xb + .3, zr - .75), (xb + .3, zr - .35), (xa - .3, zr - .35)], 1.0, 'plain', WHT)
+    else:
+        lathe_x = lambda x0, x1, r, t, n=14: [S.poly([v3(x0, y + math.sin(a0) * r, zr + math.cos(a0) * r), v3(x1, y + math.sin(a0) * r, zr + math.cos(a0) * r), v3(x1, y + math.sin(a1) * r, zr + math.cos(a1) * r), v3(x0, y + math.sin(a1) * r, zr + math.cos(a1) * r)], 'render', [(0, 0), ((x1 - x0) / 1.6, 0), ((x1 - x0) / 1.6, .1), (0, .1)], t, normals=[v3(0, math.sin(w), math.cos(w)) for w in (a0, a0, a1, a1)]) for a0, a1 in ((2 * math.pi * i / n, 2 * math.pi * (i + 1) / n) for i in range(n))]
+        lathe_x(xa, xb, .36, BL); [lathe_x(x, x + .05, .368, dim(BL, .8)) for x in np.linspace(xa + .3, xb - .35, 6)]
+        for x, s in ((xa, -1), (xb, 1)): S.poly([v3(x, y + math.sin(a) * .36, zr + math.cos(a) * .36) for a in np.arange(14) * math.pi / 7], 'plain', [(0, 0)] * 14, dim(BL, .75), n=v3(s, 0, 0)); X_ = x + s * .16; bar(S, v3(x, y, zr), v3(X_, y, zr), .05, 'plain', STEEL, METAL, 6); [bar(S, v3(X_, .06, zr + e_), v3(X_, y, zr), .03, 'plain', WHT, n=4) for e_ in (-.5, .5)]; bar(S, v3(X_, .06, zr - .55), v3(X_, .06, zr + .55), .03, 'plain', WHT, n=4, caps=True)
+        S.poly([v3(xa - .2, .98, zr - .8), v3(xb + .2, .98, zr - .8), v3(xb + .2, 1.02, zr - .3), v3(xa - .2, 1.02, zr - .3)], 'lap', [(0, 0), (3.8, 0), (3.8, .3), (0, .3)], WHT, n=UP); S.poly([v3(xa - .2, .97, zr - .8), v3(xb + .2, .97, zr - .8), v3(xb + .2, 1.01, zr - .3), v3(xa - .2, 1.01, zr - .3)], 'plain', [(0, 0)] * 4, dim(WHT, .5), n=-UP); [bar(S, v3(x, 0, zr - .6), v3(x, .98, zr - .6), .03, 'plain', WHT, n=4) for x in (xa - .1, (xa + xb) / 2, xb + .1)]
+    b.solid((xa + xb) / 2, zr - .1, xb - xa + .7, 1.3, 1.0)
+    # walls and railings all round: the south, the way in at its corner, the north by the cars
+    SW = [(28.9, 20.9), (31.1, 22.45), (36.9, 22.45), (42.6, 22.4), (48.2, 22.3), (54.0, 22.2), (60.6, 22.1)]
+    for a, q in zip(SW, SW[1:]): poolwall(b, a, q, top=1.45)
+    for a in SW: bpier(b, *a, 1.92, .42)
+    NW = [(WX, -9.6), (28.2, -11.4), (28.9, -17.5), (36.0, -18.35)]
+    for a, q in zip(NW[1:], NW[2:]): poolwall(b, a, q, top=1.45)
+    lowwall(b, NW[0], NW[1], .45); arches(b, (WX + .23, -9.7), (27.95, -11.3), .45, 1.45)
+    [bpier(b, *a, 1.95, .42) for a in NW[1:3]]; poolwall(b, (36.0, -18.35), (47.1, -19.65), top=1.0, h=.35); rail(b, [(47.1, -19.65), (48.9, -19.85)], 1.05); [bpier(b, *a, 1.7, .42, light=False) for a in ((50.8, -20.1), (60.9, -22.1))]; lowwall(b, (50.8, -20.1), (60.9, -22.1), .55); lowwall(b, (60.9, -22.1), (64.6, -22.6), .55)
+    # the gate at the south-west corner, stood open
+    poolwall(b, (WX, 18.6), (25.6, 19.55), top=1.45); G0 = v3(25.75, 0, 19.6)
+    for g, d in ((v3(28.6, 0, 20.75), v3(-.62, 0, -.95)),): d = nrm(d); q = g + d * 1.55; [bar(S, p_, p_ + UP * 1.5, .03, 'plain', BLACK, n=4, caps=True) for p_ in (g, q, G0)]; rail(b, [(g[0], g[2]), (q[0], q[2])], 1.35, y=.05, gap=.12, post=3)
+    # the pale slab in the far corner, a grey box on the grass by it, black railings up beside
+    S.flat(SLAB, .02, 'render', lin('dad9d3')); rail(b, [(49.0, -19.85), (49.0, -29.5)], 1.1, gap=.16); K = Sf(S, -18.7, 53.8); K.box(0, 1.6, 0, .75, -.35, .35, 'lap', lin('c4c6c4'), faces='flrk'); K.box(-.05, 1.65, .75, .82, -.4, .4, 'upvc', lin('e3e4e1'), faces='flrkt'); b.solid(54.6, -18.7, 1.7, .8, .8)
+    rail(b, [(51.2, -31.2), (60.6, -29.8)], 1.1, gap=.16)
+    b.S.P = [p_ - v3(X, 0, Z) for p_ in b.S.P]; b.o = cs.world(X, Z); return b
+def litter_(b, x, z):
+    S = b.S; T_ = lin('d8c9a2'); F = Sf(S, z, x - .24); F.box(0, .48, 0, 1.0, -.24, .24, 'plain', T_, faces='flrkt'); b.solid(x, z, .5, .5, 1.0)
+    if not S.far: [Face(S, v3(x, 0, z) + o * .24 - np.cross(UP, o) * .24, np.cross(UP, o)).box(.07, .41, .72, .88, 0, .004, 'plain', (.02, .02, .02), faces='f') for o in (v3(1, 0, 0), v3(-1, 0, 0), v3(0, 0, 1), v3(0, 0, -1))]
+# ================================================================ the little white building by the cars: two gables and a verandah, brown roofs
+def changing(far):
+    C_ = lin('efeae0'); RT = tone('tiles', '9a7862'); b = Build('changing', far, [(36.4, -22.1), (42.4, -22.1), (42.4, -32.8), (36.4, -32.8)], CO, RY, base=('render', dim(C_, .85), .3), tint=C_, top=2.5); S = b.S; s, e, n, w = b.F
+    window(s, 3.3, 2.0, .55, 2.0, (1, 1), (), 4, lin('4d3b30'), wt=C_, rev=.08); window(w, 3, 1.2, 1.0, 2.0, (1, 1), (), 4, lin('4d3b30'), wt=C_); soliddoor(w, 7.6, .95, 2.05, lin('6b4a3a'), wt=C_, wl='render'); b.walls()
+    t = (4.75 - 2.5) / 3.35; A = Part([(36.4, -22.1), (42.4, -22.1), (42.4, -33.4), (36.4, -33.4)], [None, t, None, t], 2.5, [.3, .35, .2, .35]); B2 = Part([(41.8, -26.6), (46.9, -26.6), (46.9, -33.2), (41.8, -33.2)], [(4.1 - 2.45) / 3.6, None, (4.1 - 2.45) / 3.6, False], 2.45, [.5, .25, .3, 0]); C2 = Part([(42.4, -32.8), (47.6, -32.8), (47.6, -43.6), (42.4, -43.6)], [None, .78, None, .78], 2.5, [.3, .35, .3, .35])
+    roof(S, [A, B2], 'tiles', RT, lin('e9e6de'), BOARD, drop=.16); roof(S, [C2], 'tiles', RT, lin('e9e6de'), BOARD, drop=.16); [gablewall(S, P_, k, 2.4, 'render', C_) for P_, k in ((A, 0), (A, 2), (C2, 0), (C2, 2))]; gablewall(S, B2, 1, 2.35, 'render', C_)
+    for P_ in ([(42.4, -32.8), (47.6, -32.8), (47.6, -43.6), (42.4, -43.6)],):
+        for a, q in zip(P_, P_[1:] + P_[:1]): F = Face(S, v3(a[0], 0, a[1]), v3(q[0] - a[0], 0, q[1] - a[1])); L = math.hypot(q[0] - a[0], q[1] - a[1]); hs = []; (window(F, L * .3, 1.2, 1.0, 2.0, (1, 1), (), 4, lin('4d3b30'), wt=C_), window(F, L * .7, 1.2, 1.0, 2.0, (1, 1), (), 4, lin('4d3b30'), wt=C_)) if L > 6 else None; wall(F, 0, L, 0, 2.5, F.holes, 'render', C_)
+    f = Sf(S, -28.0, 42.4); glassdoors(f, 2.25, 3.6, 2.2, 3, wt=C_, kind=4, wreaths=False, tint=lin('4d3b30')); wall(f, 0, 4.5, 0, 2.5, f.holes, 'render', C_); g = Ef(S, 46.9, -28.0); wall(g, 0, 4.8, 0, 2.5, (), 'render', C_)
+    for x in (44.6, 46.75): bar(S, v3(x, 0, -26.5), v3(x, 2.4, -26.5), .06, 'lap', lin('6b4a3a'), n=4); b.solid(x, -26.5, .14, .14, 2.4)
+    S.flat([(42.4, -28), (46.9, -28), (46.9, -26.1), (42.4, -26.1)], .03, 'slabs'); [b.solid(x, z, w_, d, 2.6) for x, z, w_, d in ((39.4, -27.45, 6, 10.7), (44.65, -30.4, 4.5, 4.8), (45.0, -38.2, 5.2, 10.8))]; return shift(b, 42, -32)
+# ================================================================ the hall behind it: low and dark, brown boards and a slate roof, its gable end to the terrace
+def annexe(far):
+    P = rect(5.22, 10.88); E = 2.55; t = (4.35 - 2.55) / 5.62; b = Build('annexe', far, P, (-269.38, 106.21), RY, base=('brick', REDB, .45), lay='lap', tint=WOOD, top=E - .12); S = b.S; s, e, n, w = b.F; kw = dict(tint=DOORW, wt=WOOD, wl='lap')
+    [window(e, u, 1.9, .95, 2.1, (1, 1), (), 4, sill=None, **kw) for u in (2.2, 5.0, 13.2, 16.0, 18.9)]; glassdoors(e, 9.0, 2.2, 2.12, 2, kind=4, wreaths=False, **kw); [window(w, u, 1.6, 1.1, 2.1, (1, 1), (), 4, sill=None, **kw) for u in (3, 8, 13, 18)]; soliddoor(n, 3.0, 1.7, 2.1, DOORW, 2, wt=WOOD, wl='lap'); window(n, 7.3, 1.6, 1.1, 2.1, (1, 1), (), 4, sill=None, **kw); window(s, 5.2, 2.4, 1.0, 2.1, (1, 1), (), 4, sill=None, **kw); b.walls()
+    R = Part(P, [None, t, None, t], E, [.35, .4, .35, .4]); roof(S, [R], 'tiles', SLT, lin('2e2a29'), dim(WOOD, .75), dim(WOOD, .55), drop=.14, ridge_tint=dim(SLT, .9)); [gablewall(S, R, k, E - .12, 'lap', dim(WOOD, .9)) for k in (0, 2)]
+    [(post(F, u, .16, .45, E - .12, 0, .05), None) for F, L in ((e, e.L), (w, w.L), (n, n.L), (s, s.L)) for u in np.linspace(.08, L - .08, round(L / 2.75) + 1) if not any(h[0] - .1 < u < h[1] + .1 for h in F.holes)] if not far else None
+    [pipe(F, u, E, .4, gut=lin('2e2a29')) for F, u in ((e, .3), (e, 21.4), (w, .3), (w, 21.4))]; margin(b); return b

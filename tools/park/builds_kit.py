@@ -6,10 +6,10 @@ import os, json, math
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); T = json.load(open(os.environ.get('PARK_LAYERS') or os.path.join(HERE, 'layers.json'))); LAY = {t['n']: i for i, t in enumerate(T)}; M = {t['n']: t['m'] for t in T}
 _s = os.path.join(HERE, 'builds_sheet.json'); SHEET = json.load(open(_s)) if os.path.exists(_s) else {}
-OWN, GLASS, METAL, GLOW, SIGN = 0, 5, 6, 7, 9
+OWN, GLASS, METAL, GLOW, BRIGHT, SIGN = 0, 5, 6, 7, 8, 9
 def lin(h): f = lambda s: s / 12.92 if s <= .04045 else ((s + .055) / 1.055) ** 2.4; h = h.lstrip('#'); return tuple(f(int(h[i:i + 2], 16) / 255) for i in (0, 2, 4))
 WHITE = (1, 1, 1); BLACK = lin('1f2123'); ANTH = lin('33373b'); STEEL = lin('c4c8cb'); GREY = lin('8a8c8e'); BRICK = lin('9a5a44'); RENDER = lin('f2efe6'); SLATE = lin('5d626b'); STONE = lin('d6d1c5'); BOARD = lin('f3f2ed'); OAK = lin('2a2320'); LEAD = lin('6f7479'); GREEN = lin('3d6b34'); WARM = lin('ffd9a0'); TURQ = lin('7ac6cc'); GOLD = lin('d9a93a'); RED = lin('b3202a')
-v3 = lambda *a: np.array(a, 'f8'); nrm = lambda a: a / (np.linalg.norm(a) + 1e-12); UP = v3(0, 1, 0); dim = lambda c, k: tuple(min(1, v * k) for v in c)
+v3 = lambda *a: np.array(a, 'f8'); nrm = lambda a: a / (np.linalg.norm(a) + 1e-12); UP = v3(0, 1, 0); dim = lambda c, k: tuple(min(max(1, 4 if max(c) > 1 else 1), v * k) for v in c)
 
 class Shape:
     def __init__(s, far): s.far = far; s.P, s.N, s.UV, s.C, s.L, s.K, s.I, s.F = [], [], [], [], [], [], [], []; s.panes = 0      # (F: which corners belong to one flat piece)
