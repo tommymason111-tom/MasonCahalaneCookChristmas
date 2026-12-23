@@ -452,7 +452,7 @@ def fold_b():
     pj = stripy('pj', '#6a8ab8', '#eef2f8', 0.011); folded('pj', 0.140, 0.29, 0.064, [pj], (0.004, 0, 0), 2); [onto(rod('pb%d' % i, 0.005, 0.005, 0.0015, plain('pbt', '#f8f8f6', 0.5), (0.004, -0.09 + i * 0.055, 0.0655), bevel=0.0005)) for i in range(4)]; onto(box('pk', (0.045, 0.045, 0.002), pj, (0.042, 0.02, 0.0660), r=0.0008))
     h1 = cloth('hk', '#e8b8c8', 0.0014, 0.0003, 0.05, 0.05); h2 = cloth('hw', '#f8f6f0', 0.0014, 0.0003, 0.05, 0.03); folded('ha', 0.112, 0.130, 0.040, [h2, h1], (0.146, -0.078, 0), 4); folded('hb', 0.112, 0.130, 0.048, [h1, h2, C[2]], (0.146, 0.072, 0), 4); em = cloth('em', '#8a6a9a', 0.001, 0.0003); onto(place(text('J', 'J', 0.034, 0.0006, em), (0.172, -0.115, 0.0410), (-90, 0, 0)))
 
-def shade(name, z0, z1, r0, r1, n, sh, ins, trim, pleats=0, hi=480):
+def lampshade(name, z0, z1, r0, r1, n, sh, ins, trim, pleats=0, hi=480):
     """a lampshade: outside, lining, a trim at top and bottom"""
     def body(U, V, fine, s=0.0): a = U * TAU; r = r0 + (r1 - r0) * V ** 0.96 - s; r = r + (0.0026 * np.cos(a * pleats) if fine and pleats else 0); return np.sin(a) * r, -np.cos(a) * r, z0 + (z1 - z0) * V
     sheet(name, body, n, 1, sh, (hi, 16)); sheet(name + 'i', lambda U, V, f: body(1 - U, V, f, 0.004), n, 1, ins, (120, 4))
@@ -461,7 +461,7 @@ def shade(name, z0, z1, r0, r1, n, sh, ins, trim, pleats=0, hi=480):
 def bedlamp():
     ce = plain('ceram', '#e4dccb', 0.75, wear=0.05); cr = chrome(); sh = mat('linen', make=lambda n: (lambda a, b: dict(col=n.ramp(n.mul(n.add(a, b), 0.5), [(0.3, '#e6d9bc'), (0.7, '#f8f0dd')]), gloss=0.05, bump=n.bump(n.add(a, b), 0.0003)))(n.wave(0.0022, 'Z', 1.5), n.noise(0.002, 3))); ins = plain('ins', '#fff3d8', 0.05, wear=0.01); trim = cloth('tr', '#cbb98f', 0.001, 0.0003); w = plain('lh', '#f2f0ea', 0.5)
     unseen(pot('base', [(0, 0), (0.078, 0), (0.081, 0.004), (0.081, 0.012), (0.074, 0.019), (0.050, 0.027), (0.030, 0.036), (0.030, 0.042), (0.038, 0.055), (0.042, 0.075), (0.038, 0.096), (0.024, 0.112), (0.015, 0.120), (0.015, 0.126), (0, 0.126)], ce, seg=64, lo=12, plo=[1, 3, 4, 6, 8, 9, 10, 12, 13, 14]), DOWN)
-    pot('stem', [(0.010, 0.124), (0.013, 0.128), (0.013, 0.134), (0.0068, 0.138), (0.0068, 0.232), (0.012, 0.238), (0.0145, 0.245), (0.0145, 0.285), (0, 0.285)], cr, seg=32, lo=7, plo=[0, 1, 3, 4, 6, 7, 8]); shade('sh', 0.240, 0.412, 0.130, 0.080, 16, sh, ins, trim)
+    pot('stem', [(0.010, 0.124), (0.013, 0.128), (0.013, 0.134), (0.0068, 0.138), (0.0068, 0.232), (0.012, 0.238), (0.0145, 0.245), (0.0145, 0.285), (0, 0.285)], cr, seg=32, lo=7, plo=[0, 1, 3, 4, 6, 7, 8]); lampshade('sh', 0.240, 0.412, 0.130, 0.080, 16, sh, ins, trim)
     onto(tube('chain', [(0.013, -0.006, 0.25), (0.030, -0.014, 0.235), (0.032, -0.015, 0.20)], 0.001, cr, side=6))
 
 @thing('tl-ottoman', tex=128, tris=420, cage=0.014, ao=0.75, view=(-26, 22), **O)
@@ -470,7 +470,7 @@ def ottoman():
     for sx in (-1, 1):
         for sy in (-1, 1): unseen(pot('ft%d%d' % (sx, sy), [(0, 0), (0.016, 0), (0.025, 0.050), (0, 0.050)], oak, (sx * 0.60, sy * 0.17, 0), seg=20, lo=6, plo=[1, 2]), DOWN)
     pl = lambda P: -0.0035 * np.exp(-((np.abs(P[:, 0] % 0.22 - 0.11) - 0.11) / 0.006) ** 2) * (np.abs(P[:, 2]) < 0.14) + noise(P, 0.09, 4, 2) * 0.0015
-    o, fb = pad('box', (1.32, 0.44, 0.335), f, (0, 0, 0.2125), r=0.022, bulge=(0, 0.004, 0), n=60, k=(0.0, 0.92), fine=pl, off=[UP, DOWN])
+    o, fb = pad('box', (1.32, 0.44, 0.365), f, (0, 0, 0.2275), r=0.022, bulge=(0, 0.004, 0), n=60, k=(0.0, 0.92), fine=pl, off=[UP, DOWN])
     B = [(x, y) for x in np.linspace(-0.55, 0.55, 6) for y in (-0.105, 0.105)]
     def tuft(P):
         d = noise(P, 0.08, 6, 2) * 0.0012
@@ -589,7 +589,7 @@ def pile(name, x, w, d, hs, mats, trims=()):
     z = 0
     for i, h in enumerate(hs):
         m = mats[i % len(mats)]; ww, dd = w * (1 - 0.02 * ((i * 7) % 3)), d * (1 - 0.02 * ((i * 5) % 3)); dx = 0.004 * math.sin(i * 2.4)
-        o = box('%s%d' % (name, i), (ww, dd, h * 0.99), m, r=h * 0.46, seg=5, lo=0); warp(o, lambda P: P); base._drop(o); b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.triangulate(b, faces=b.faces); bmesh.ops.subdivide_edges(b, edges=[e for e in b.edges if e.calc_length() > 0.05], cuts=9, use_grid_fill=True); b.to_mesh(o.data); b.free(); shade(o, 70)
+        o = box('%s%d' % (name, i), (ww, dd, h * 0.99), m, r=h * 0.46, seg=5, lo=0); warp(o, lambda P: P); base._drop(o); LOW[o.name] = 'none'; b = bmesh.new(); b.from_mesh(o.data); bmesh.ops.triangulate(b, faces=b.faces); bmesh.ops.subdivide_edges(b, edges=[e for e in b.edges if e.calc_length() > 0.05], cuts=9, use_grid_fill=True); b.to_mesh(o.data); b.free(); shade(o, 70)
         puff(o, lambda P, K: noise(P / (0.10, 0.10, 0.05) * 0.06, 0.06, i * 3 + 1, 2) * 0.0022 - 0.0016 * np.exp(-((P[:, 2] + 0.002 * np.sin(P[:, 0] * 30)) / 0.0012) ** 2) * (np.abs(P[:, 1]) > dd / 2 - h * 0.5)); place(o, (x + dx, 0, z + h / 2), (0, 0, math.sin(i * 1.7) * 1.2)); LOW[o.name] = 'none'
         z += h
     q = box(name + 'lo', (w, d, z - 0.004), mats[0], (x, 0, z / 2), r=0.010, seg=1, lo=1); lo = LOW.pop(q.name); base._drop(q); bpy.data.objects.remove(q); LOW[name + '0'] = lo; _del(lo, [DOWN, BACK], 0.6); return z
@@ -863,7 +863,7 @@ def oak_cab():
     [same(unseen(box('s%d' % s, (T, D, H), o_, (s * (W - T) / 2, 0, H / 2)), BACK, DOWN)) for s in (-1, 1)]; same(unseen(box('bk', (W - 2 * T, 0.004, H), i_, (0, D / 2 - 0.004, H / 2)), BACK, LEFT, RIGHT, UP, DOWN)); same(box('top', (W + 0.012, D + 0.006, 0.022), ox, (0, 0, H - 0.011))); same(unseen(box('bot', (W - 2 * T, D, 0.018), ox, (0, 0, 0.009)), BACK, DOWN))
     for i, z in enumerate((0.44, 0.86, 1.30)): same(unseen(box('sh%d' % i, (W - 2 * T, D - 0.034, T), i_, (0, 0.012, z)), BACK, LEFT, RIGHT))
     same(box('mid', (W - 2 * T, 0.018, 0.090), ox, (0, -D / 2 + 0.012, 0.860)))
-@thing('tl-toiletries-a', tex=128, tris=420, cage=0.003, view=(-18, 16), ao=0.8, **O)
+@thing('tl-toiletries-a', tex=192, tris=420, cage=0.003, view=(-18, 16), ao=0.8, **O)
 def toiletries_a():
     """on a shelf 0.42 across: loo rolls, talc, a box of plasters, cotton wool"""
     p = plain('tis', '#f6f5f1', 0.05, wear=0.05); cd = plain('tube', '#a88860', 0.1); f = 0
@@ -871,7 +871,7 @@ def toiletries_a():
     bottle('t', -0.030, -0.040, 0, 0.026, 0.150, plain('tc', '#f4f4f0', 0.4), lab('tl', '#f4f4f0', 'TALC', 'LILY OF|THE VALLEY', '#3a7a5a', extra='<circle cx="180" cy="70" r="34" fill="#a8d0b0"/><circle cx="150" cy="86" r="16" fill="#fff"/>', s=96), plain('tcap', '#3a7a5a', 0.4), pump=False, sq=(1.3, 0.8)); bottle('m', 0.040, 0.050, 0, 0.034, 0.170, plain('mw', '#3aa8a0', 0.75), lab('mwl', '#1e6a78', 'MINT|WASH', 'MOUTHWASH', '#ffffff', s=78), plain('mwc', '#f2f2ee', 0.4), pump=False, sq=(1.2, 0.8))
     pb = label('pla', 360, 240, '<rect width="360" height="240" fill="#f2f6fa"/><rect width="360" height="64" fill="#1e5aa8"/><text x="180" y="47" font-family="Montserrat" font-weight="900" font-size="42" text-anchor="middle" fill="#fff">PLASTERS</text><g transform="rotate(-18 180 150)"><rect x="70" y="118" width="220" height="64" rx="32" fill="#e8b890"/><rect x="140" y="118" width="80" height="64" fill="#f4d4b4"/></g>', 0.3); unseen(box('pb', (0.100, 0.045, 0.068), pb, (0.112, -0.070, 0.034), (0, 0, -8), r=0.001, lo=0), DOWN)
     cw = mat('cw', make=lambda n: (lambda a: dict(col=n.ramp(a, [(0.3, '#e4e4e4'), (0.7, '#fcfcfc')]), gloss=0.02, bump=n.bump(a, 0.006)))(n.voronoi(0.022))); o = pot('cw', [(0, 0), (0.044, 0), (0.048, 0.006), (0.048, 0.110), (0.042, 0.118), (0, 0.120)], cw, (0.150, 0.045, 0), seg=48, lo=11, plo=[1, 3, 4, 5]); pk = plain('cwr', '#e08aa8', 0.4); onto(torus('cwb', 0.046, 0.004, pk, (0.150, 0.045, 0.112), seg=48, side=8))
-@thing('tl-toiletries-b', tex=128, tris=460, cage=0.003, view=(-18, 16), ao=0.8, **O)
+@thing('tl-toiletries-b', tex=192, tris=460, cage=0.003, view=(-18, 16), ao=0.8, **O)
 def toiletries_b():
     """on a shelf 0.42 across: shampoo, bubble bath, body lotion, a tube of toothpaste in its box, sun cream, a spare soap"""
     w = plain('wc', '#f6f6f2', 0.4); k = plain('kc', '#2a2a2a', 0.4); bottle('a', -0.160, -0.030, 0, 0.028, 0.165, plain('a', '#f4f4f0', 0.5), lab('al', '#f8f8f4', 'Shine', 'SHAMPOO|EVERY DAY', '#7a5aa0', f='Lobster', s=96), k, False, (1.2, 0.8)); bottle('b', -0.082, 0.020, 0, 0.034, 0.185, plain('b', '#2a6ab8', 0.6), lab('bl', '#1e4f94', 'BUBBLE|BATH', 'SEA MINERALS', '#ffffff', extra=''.join(f'<circle cx="{(i * 67) % 320 + 20}" cy="{(i * 37) % 90 + 14}" r="{10 + i % 3 * 6}" fill="none" stroke="#9ac8f0" stroke-width="5"/>' for i in range(9)), s=74), w, False, (1.15, 0.85))
