@@ -20,12 +20,12 @@ const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = THREE.Mat
 const TAG = { teddy: true, gun: true };      // (what a hand with a gun in it is holding, as far as the rest of the game's concerned: teddy: loose.js leaves it be; gun: player.js doesn't let go of it when a button comes up)
 // every: the least time between shots; held: how often it goes off with the trigger held; power: how much of a policeman one of them is; up, back: how it kicks; at: where it sits in the picture on a screen (from your eye: right, up, ahead), zoom: aiming
 const RULES = {
-  pistol: { every: 0.15, held: 0.27, power: 0.55, up: 0.17, back: 0.026, shake: 0.10, buzz: [0.55, 45], flash: 0.17, one: true, at: [0.135, -0.150, -0.43], zoom: 1.5 },
-  shotgun: { every: 0.80, held: 0.80, power: 0.25, up: 0.20, back: 0.060, shake: 0.34, buzz: [1, 95], flash: 0.30, at: [0.140, -0.165, -0.30], zoom: 1.4 },
-  ak: { every: 0.105, held: 0.105, power: 0.45, up: 0.045, back: 0.024, shake: 0.10, buzz: [0.6, 40], flash: 0.21, at: [0.135, -0.170, -0.29], zoom: 1.7 },
-  rpg: { every: 1.45, held: 1.45, power: 2, up: 0.10, back: 0.070, shake: 0.40, buzz: [1, 160], flash: 0.42, at: [0.185, -0.190, -0.36], zoom: 1.4 },
-  minigun: { every: 0.055, held: 0.055, power: 0.35, up: 0.016, back: 0.010, shake: 0.09, buzz: [0.55, 30], flash: 0.21, at: [0.170, -0.235, -0.24], zoom: 1.3 },
-  raygun: { every: 0.42, held: 0.42, power: 1, up: 0.13, back: 0.022, shake: 0.12, buzz: [0.7, 90], flash: 0.24, one: true, at: [0.135, -0.165, -0.40], zoom: 1.4 },
+  pistol: { every: 0.15, held: 0.27, power: 0.55, up: 0.17, back: 0.026, shake: 0.10, buzz: [0.55, 45], flash: 0.13, one: true, at: [0.135, -0.150, -0.43], zoom: 1.5 },
+  shotgun: { every: 0.80, held: 0.80, power: 0.25, up: 0.20, back: 0.060, shake: 0.34, buzz: [1, 95], flash: 0.21, at: [0.140, -0.165, -0.30], zoom: 1.4 },
+  ak: { every: 0.105, held: 0.105, power: 0.45, up: 0.045, back: 0.024, shake: 0.10, buzz: [0.6, 40], flash: 0.15, at: [0.135, -0.170, -0.29], zoom: 1.7 },
+  rpg: { every: 1.45, held: 1.45, power: 2, up: 0.10, back: 0.070, shake: 0.40, buzz: [1, 160], flash: 0.26, at: [0.185, -0.190, -0.36], zoom: 1.4 },
+  minigun: { every: 0.055, held: 0.055, power: 0.35, up: 0.016, back: 0.010, shake: 0.09, buzz: [0.55, 30], flash: 0.15, at: [0.170, -0.235, -0.24], zoom: 1.3 },
+  raygun: { every: 0.42, held: 0.42, power: 1, up: 0.13, back: 0.022, shake: 0.12, buzz: [0.7, 90], flash: 0.16, one: true, at: [0.135, -0.165, -0.40], zoom: 1.4 },
 };
 const NEAR = 0.17, LET = 0.30, RANGE = 170;      // (how near its place on a long gun your left hand helps from, and how far off it lets go again)
 const _a = V(), _b = V(), _c = V(), _d = V(), _e = V(), _f = V(), _o = V(), _to = V(), _r = V(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _q3 = new THREE.Quaternion(), _m = new THREE.Matrix4(), _s = V(), _eu = new THREE.Euler(), ZERO = V(), HIT = { point: V(), dir: V(), power: 1, kind: 'bullet' };
@@ -36,7 +36,7 @@ export class Guns {
     this.pistol = new Promise((ok, no) => { this.gotPistol = ok; this.noPistol = no; }); this.pistol.catch(() => {});      // (the police's: once it's here model('pistol') works)
     this.kick = V(); this.kickV = V(); this.away_ = null; this.reset();
   }
-  reset() { this.trig = this.aiming = this.tapped = false; this.pull = 0; this.cool = 0; this.shots = 0; this.fresh = false; this.draw = 1; this.fly = 1; this.two = 0; this.left = false; this.ads = 0; this.w = 0; this.act = -1; this.racked = 0; this.kick.set(0, 0, 0); this.kickV.set(0, 0, 0); this.side = { left: null, right: null }; this.spot = null; this.stowed = false; this.hitT = 0; this.b5 = this.sy = true; this.tick = 0; this.on = null; this.lean = 0; this.tipY = 0; this.said = this.said || {}; }
+  reset() { this.trig = this.aiming = this.tapped = false; this.pull = 0; this.cool = 0; this.shots = 0; this.fresh = false; this.draw = 1; this.fly = 1; this.two = 0; this.left = false; this.ads = 0; this.w = 0; this.act = -1; this.racked = 0; this.kick.set(0, 0, 0); this.kickV.set(0, 0, 0); this.side = { left: null, right: null }; this.spot = null; this.stowed = false; this.hitT = 0; this.b5 = this.sy = true; this.tick = 0; this.on = null; this.lean = 0; this.tipY = 0; this.climb = 0; this.said = this.said || {}; }
   get p() { return this.d.g.player; }
   get xr() { return !this.p.flatMode; }
   get near() { return this.lying && this.live ? this.lying.near : null; }
@@ -64,7 +64,7 @@ export class Guns {
   can(id) { return !this.driving || RULES[id].one; }      // (at the wheel: the ones for one hand)
   give(id, h = null) { if (!RULES[id]) return; if (!this.isReady) { (this.want = this.want || []).push(id); return; } if (!this.have.includes(id)) this.have.push(id); if (this.can(id)) this.hold(id); else { this.away_ = id; this.change(); } }
   hold(id, from = null) {
-    const p = this.p; if (this.holding === id) { this.sfx.play('take', null, 0.4); return; } if (this.holding) this.put(this.holding); this.empty(); const G = this.G[id]; G.rest(); G.root.visible = true; this.holding = this.last = id; this.away_ = null; this.trig = false; this.wait = true; this.pull = 0; this.cool = 0.22; this.shots = 0; this.act = -1; this.w = 0; this.draw = from ? 1 : 0; this.fly = from ? 0 : 1; if (from) { this.from = this.from || { p: V(), q: new THREE.Quaternion() }; this.from.p.copy(from.p); this.from.q.copy(from.q); }
+    const p = this.p; if (this.holding === id) { this.sfx.play('take', null, 0.4); return; } if (this.holding) this.put(this.holding); this.empty(); const G = this.G[id]; G.rest(); G.root.visible = true; this.holding = this.last = id; this.trig = false; this.wait = true; this.pull = 0; this.cool = 0.22; this.shots = 0; this.act = -1; this.w = 0; this.draw = from ? 1 : 0; this.fly = from ? 0 : 1; if (!this.driving) this.away_ = null; if (from) { this.from = this.from || { p: V(), q: new THREE.Quaternion() }; this.from.p.copy(from.p); this.from.q.copy(from.q); }
     this.aiming = false; this.kick.set(0, 0, 0); this.kickV.set(0, 0, 0); this.hello = 0.30; this.sfx.play('take', null, 0.55); const h = this.hand('right'); if (h && h.pulse) h.pulse(0.6, 70); this.fresh = true; this.change();
   }
   // (whatever was in that hand: put down first)
@@ -140,10 +140,11 @@ export class Guns {
       this.aimQ = (this.aimQ || new THREE.Quaternion()).copy(_q); root.quaternion.copy(_q).multiply(_q2.setFromAxisAngle(X, K.y * (this.left ? 0.6 : 1))); root.position.copy(_a).add(_c.set(0, 0, K.z).applyQuaternion(_q)); root.scale.setScalar(1);
       if (this.fly < 1) { const k = ease(this.fly); root.position.lerpVectors(this.from.p, root.position, k); root.quaternion.slerpQuaternions(this.from.q, root.quaternion, k); }
     } else {
-      const c = p.camera; if (root.parent !== c) c.add(root); this.left = !!LOOK.HOLD[G.id].left; this.two = this.left ? 1 : 0; this.ads += ((this.aiming ? 1 : 0) - this.ads) * Math.min(1, dt * 11); const tall = c.aspect < 1, A = R.at, S = G.spec, z = A[2] - (tall ? 0.05 : 0), hw = -z * Math.tan(c.fov * Math.PI / 360) * c.aspect, zk = Math.max(1, p.zoomK || 1);
+      const c = p.camera; if (root.parent !== c) c.add(root); if (this.climb > 0 && !(this.trig && this.since < 0.2)) { const u = Math.min(this.climb, dt * 0.16); this.climb -= u; p.flatPitch -= u; }      // (it climbs as it fires, and comes back down)
+      this.left = !!LOOK.HOLD[G.id].left; this.two = this.left ? 1 : 0; this.ads += ((this.aiming ? 1 : 0) - this.ads) * Math.min(1, dt * 11); const tall = c.aspect < 1, A = R.at, S = G.spec, z = A[2] - (tall ? 0.05 : 0), hw = -z * Math.tan(c.fov * Math.PI / 360) * c.aspect;
       // where it's held: down on the right, further in on a narrow screen; aiming, up in the middle with its sights under the cross
       const x = Math.min(A[0], Math.max(0.055, hw * 0.62)), y = A[1] * (tall ? 0.80 : 1), mv = Math.min(1, (this.driving ? 0 : Math.hypot(this.d.vel.x, this.d.vel.z)) / 3); this.step = (this.step || 0) + dt * (5 + 4 * mv) * (mv > 0.05 ? 1 : 0); this.lean += ((p.lagY || 0) - this.lean) * Math.min(1, dt * 12); this.tipY += ((p.lagP || 0) - this.tipY) * Math.min(1, dt * 12); const soft = 1 - this.ads * 0.8;
-      _a.set(x + (Math.sin(this.step) * 0.010 * mv + this.lean * 0.006) * soft, y + (Math.sin(this.t * 1.9) * 0.0022 + Math.abs(Math.cos(this.step)) * 0.010 * mv - this.tipY * 0.005) * soft, z); _b.set(0, -(S.sight.y + 0.011 * zk ** 0.3), S.sight.z > 0.0 ? -0.30 - S.sight.z : -0.30 - S.sight.z * 0.2); _a.lerp(_b, ease(this.ads));
+      _a.set(x + (Math.sin(this.step) * 0.010 * mv + this.lean * 0.006) * soft, y + (Math.sin(this.t * 1.9) * 0.0022 + Math.abs(Math.cos(this.step)) * 0.010 * mv - this.tipY * 0.005) * soft, z); _b.set(0, -(S.sight.y + (G.id === 'shotgun' ? 0.034 : 0.012)), S.sight.z > 0.0 ? -0.30 - S.sight.z : -0.30 - S.sight.z * 0.2); _a.lerp(_b, ease(this.ads));
       const o = 1 - ease(this.draw); _a.y -= 0.24 * o; // (pointed at whatever's in the middle, a way off)
       _c.set(0, 0, -14).sub(_a); _c.y -= S.bore * 0.001; _c.normalize(); _m.lookAt(ZERO, _c, UP); _q.setFromRotationMatrix(_m); root.quaternion.copy(_q).multiply(_q2.setFromAxisAngle(X, K.y * (1 - 0.45 * this.ads) - 0.7 * o + this.tipY * 0.03 * soft)).multiply(_q2.setFromAxisAngle(UP, K.x + this.lean * 0.045 * soft)); root.position.copy(_a).add(_c.set(0, 0, K.z).applyQuaternion(_q)); root.scale.setScalar(1);
       if (this.fly < 1) { const k = ease(this.fly); c.updateWorldMatrix(true, false); root.position.lerpVectors(c.worldToLocal(_e.copy(this.from.p)), root.position, k); }
@@ -165,14 +166,14 @@ export class Guns {
     const id = this.holding, R = RULES[id], xr = this.xr, fx = this.fx, S = G.spec, touch = !xr && !this.keys.mouse, wide = xr ? 0.075 : touch ? 0.075 : 0.022; this.cool = R.every; this.since = 0; this.fresh = false; this.shots++; this.fired++;
     G.root.updateWorldMatrix(true, true); const muz = G.root.localToWorld(MUZ.copy(S.muzzle)); let o, d; if (xr) { o = muz; d = _d.set(0, 0, -1).applyQuaternion(this.aimQ); } else { const r = this.tapped ? TAP : this.middle(); o = _o.copy(r.origin); d = _d.copy(r.direction); } this.tapped = false; const spread = id === 'ak' ? Math.min(0.012, 0.003 + this.shots * 0.0004) : id === 'minigun' ? 0.013 : 0; if (!this.trig) this.shots = 0;
     if (id !== 'rpg' && id !== 'raygun') this.sfx.play(id === 'minigun' ? 'mini' : id, null, { pistol: 0.75, shotgun: 1, ak: 0.72, minigun: 0.5 }[id], 1, id === 'minigun' ? 0.25 : 0.55);
-    const dir = DIR.copy(d); if (id !== 'raygun') fx.flash(muz, dir, R.flash); else fx.flash(muz, dir, R.flash, 0.4, 1, 0.85);
-    if (id === 'shotgun') { const A = this.hits.aim(o, dir, RANGE, wide * 1.2); if (A.helped) dir.copy(A.dir); for (let i = 0; i < 9; i++) { SP.copy(dir); this.scatter(SP, 0.052 * Math.sqrt((i + 0.3) / 9), i * 2.4 + 1); this.land(o, SP, muz, 'pellet', R.power, 0, i < 6); } }
+    const dir = DIR.copy(d); if (id !== 'raygun') fx.flash(muz, dir, R.flash); else fx.flash(muz, dir, R.flash, 0.15, 1, 0.75);
+    if (id === 'shotgun') { const A = this.hits.aim(o, dir, RANGE, wide * 1.2); if (A.helped) dir.copy(A.dir); for (let i = 0; i < 9; i++) { SP.copy(dir); this.scatter(SP, 0.046 * Math.sqrt((i + 0.3) / 9), i * 2.4 + 1); this.land(o, SP, muz, 'pellet', R.power, 0, i < 6); } }
     else if (id === 'rpg') { const A = this.hits.aim(o, dir, RANGE, wide); this.launch(muz, A.d < 2 ? dir : _to.subVectors(A.point, muz).normalize()); this.sfx.play('rpg', null, 0.95, 1, 0.7); if (S.back) { G.root.localToWorld(_a.copy(S.back)); _b.copy(dir).negate(); for (let i = 0; i < 4; i++) { const k = fx.smoke(_a, 0.26, 0.72, 0.8); k.v.copy(_b).multiplyScalar(rnd(6, 2.5)); k.drag = 3.5; } } }
     else if (id === 'raygun') { const A = this.hits.aim(o, dir, RANGE, wide * 1.3), P = _to.copy(A.point), n = A.d < RANGE - 1 ? _c.copy(A.normal) : null, quiet = A.what === 'nans'; fx.ray(muz, P); this.sfx.play('ray', null, 0.7, 1, 0.5); if (n && !quiet) { fx.boing(P, n); this.sfx.play('boing', P, 0.9, 1, 0.4); const C = this.d.cops; if (C && C.blast && !this.hits.nans(P)) C.blast(P, 4, 1, 'bounce'); this.knock(P, 3, 5); if (A.who) this.got(); } }
     else { if (spread) this.scatter(dir, spread * Math.sqrt(Math.random()), Math.random() * 6.28); this.land(o, dir, muz, 'bullet', R.power, wide, id !== 'minigun' || this.shots % 2 === 0); }
     if (S.eject && id !== 'shotgun') this.eject(G, id === 'pistol' ? 1 : id === 'ak' ? 1.5 : 1.25);
     // how it kicks (less with both hands on it, or aiming)
-    const k = (this.left && this.xr ? 0.6 : 1) * (this.aiming ? 0.6 : 1); this.kickV.y += R.up * 32 * k; this.kickV.z += R.back * 34 * k; this.kickV.x += rnd(1, -1) * R.up * 6 * k; if (!xr) { this.p.shake(R.shake); if (id === 'ak' || id === 'minigun') { this.p.flatPitch = Math.min(1.35, this.p.flatPitch + 0.0022 * k); this.p.flatYaw += rnd(0.0016, -0.0016) * k; } }
+    const k = (this.left && this.xr ? 0.6 : 1) * (this.aiming ? 0.6 : 1); this.kickV.y += R.up * 32 * k; this.kickV.z += R.back * 34 * k; this.kickV.x += rnd(1, -1) * R.up * 6 * k; if (!xr) { this.p.shake(R.shake); if (id === 'ak' || id === 'minigun') { { const u = Math.min(0.0024 * k, Math.max(0, 0.05 - this.climb)); this.climb += u; this.p.flatPitch = Math.min(1.35, this.p.flatPitch + u); } this.p.flatYaw += rnd(0.0016, -0.0016) * k; } }
     if (xr) { if (h && h.pulse) h.pulse(...R.buzz); if (this.left) { const L = this.hand('left'); if (L && L.pulse) L.pulse(R.buzz[0] * 0.7, R.buzz[1]); } }
     // and what it does with itself after
     this.back = 1; if (id === 'shotgun') { this.act = 0; this.racked = 0; this.pumpAt = null; } else if (id === 'rpg') { G.load = 1; this.act = 0; this.racked = 0; } else if (id === 'raygun') G.heat = 1.6; else if (id === 'pistol') G.ham = 1;
