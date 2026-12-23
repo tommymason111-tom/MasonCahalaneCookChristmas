@@ -29,8 +29,8 @@ def herring():      # the hall: grey oak blocks, 0.6 x 0.1 m, herringbone, laid 
     M = 12 * np.sqrt(2) * 0.1; s = Sheet(M, M, 1024, seed=12); n = 6; X, Y = (s.x + s.y) / np.sqrt(2) / 0.1, (s.x - s.y) / np.sqrt(2) / 0.1
     dd = np.floor(X) - np.floor(Y); m = np.floor((dd + n) / (2 * n)); xl, yl = X - n * m, Y + n * m; ty = (dd - 2 * n * m) < 0
     t = np.where(ty, np.floor(xl), np.floor(yl)); al = np.where(ty, (yl - t - 1) / n, (xl - t) / n); ac = np.where(ty, xl - t, yl - t); id = (np.mod(t, 12) + 12 * np.mod(m, 2) + 24 * ty).astype(int)
-    L, A = al * 0.6, (ac - 0.5) * 0.1; w = wood(s, L, A, id, 9, ring=0.0062, n=48, knots=0.14, deep=(0.004, 0.05), side=0.06, klen=0.6, long=0.7)
-    c, h, p = grain(s, w, L, A, id, rgb((150, 143, 133)), rgb((104, 97, 88)), rgb((52, 46, 41)), tone=0.17, warm=0.012, pores=0.7, ringk=0.62)
+    L, A = al * 0.6, (ac - 0.5) * 0.1; w = wood(s, L, A, id, 9, ring=0.0062, n=48, knots=0.05, deep=(0.004, 0.05), side=0.06, klen=0.6, long=0.7)
+    c, h, p = grain(s, w, L, A, id, rgb((150, 143, 133)), rgb((104, 97, 88)), rgb((52, 46, 41)), tone=0.30, warm=0.012, pores=0.7, ringk=0.62)
     e, gap, bv = edge(np.minimum(0.05 - np.abs(A), np.minimum(L, 0.6 - L)), 0.0022, 0.0007, 0.0013); c = c * (1 - 0.22 * bv - 0.5 * gap)[..., None]
     return s.out(c, h * 2.4 + e, 0.5 - 0.2 * p - 0.14 * w['late'] - 0.4 * gap, k=0.8, mean=OLD('sb_herring'))
 
@@ -49,7 +49,7 @@ def plaster():      # painted walls: the stipple a roller leaves (bumps only; th
 @surface
 def bfloor():      # light grey stone-effect sheet vinyl
     s = Sheet(1.5, 1.5, 1024, seed=41); a = s.noise(0.45, slope=2.2); wx, wy = s.noise(0.2) * 0.014, s.noise(0.2) * 0.014; b = s.at(s.noise(0.12, slope=1.5), s.x + wx, s.y + wy); v = np.exp(-np.abs(s.at(s.noise(0.3, slope=1.8), s.x + wx * 1.5, s.y + wy * 1.5)) / 0.035); f, g = s.grain(0.0028), s.grain(0.007)
-    k = 1 + 0.05 * a + 0.035 * b + 0.022 * f + 0.022 * g - 0.03 * v * step(-0.5, 1.2, b); sp = step(2.0, 3.0, f); sw = step(2.1, 3.0, g); c = rgb('#c3c1bd') * (k - 0.16 * sp + 0.10 * sw)[..., None] * (1 + 0.005 * a[..., None] * np.array([1, 0.2, -1], F))
+    k = 1 + 0.024 * a + 0.022 * b + 0.026 * f + 0.022 * g - 0.02 * v * step(-0.5, 1.2, b); sp = step(2.0, 3.0, f); sw = step(2.1, 3.0, g); c = rgb('#c3c1bd') * (k - 0.16 * sp + 0.10 * sw)[..., None] * (1 + 0.005 * a[..., None] * np.array([1, 0.2, -1], F))
     return s.out(c, f * 0.00003 + g * 0.00004 + b * 0.00004 - 0.00012 * v, 0.42 + 0.05 * b - 0.15 * v, k=1.0, mean=OLD('sb_bfloor'))
 
 def stone(s, id, n, sx=0.25, seed=0):      # a different bit of the same rock for each tile

@@ -11,7 +11,7 @@ def look(d, k=3.0):
     return Image.fromarray((np.clip(lib.gam(lib.lin(c) * (0.35 + 0.65 * q)[..., None]) + sp[..., None], 0, 1) * 255).astype(np.uint8))
 if __name__ == '__main__':
     M = {}
-    for m in ('indoors', 'tewkes', 'outdoors', 'park'):
+    for m in ('indoors', 'tewkes', 'outdoors'):
         if os.path.exists(f'{here}/{m}.py'): mod = importlib.import_module(m); mod.OLD = OLD; M.update(mod.MADE)
     for n in sys.argv[1:] or M:
         t = time.time(); d = M[n](); d.setdefault('c', np.full(d['n'].shape, 200, np.uint8)); Image.fromarray(d['c']).save(f'{W}/{n}_c.png'); Image.fromarray(d['n']).save(f'{W}/{n}_n.png'); look(d).save(f'{W}/{n}_look.jpg', quality=92); print(n, d['c'].shape, f'{time.time() - t:.0f}s', lib.lin(d['c'] / 255).reshape(-1, 3).mean(0).round(3), flush=True)

@@ -48,6 +48,9 @@ class Sheet:
     def bumps(s, h, k=1.0):
         gx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) / (2 * s.w / s.W) * k; gy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) / (2 * s.h / s.H) * k
         l = np.sqrt(gx * gx + gy * gy + 1); return np.stack([-gx / l, gy / l, 1 / l], -1).astype(F)      # (green is up the picture)
+    # n specks sprinkled about, r metres across, 0..1 (frost, grit)
+    def dots(s, n, r, vary=0.6):
+        a = np.zeros((s.H, s.W), F); np.add.at(a, (s.r.integers(0, s.H, n), s.r.integers(0, s.W, n)), s.r.uniform(1 - vary, 1, n).astype(F)); g = r / 2.2; q = s.blur(a, g) * (2 * np.pi * (g / s.w * s.W) * (g / s.h * s.H)); return sat(q)
     # shrink to the size it's kept at
     def small(s, a): o = s.over; q = a.reshape(s.ph, o, s.pw, o, *a.shape[2:]); return q.mean((1, 3)).astype(F)
     def out(s, col, h, gloss, k=1.0, cav=0.0, mean=None, soft=0.0):

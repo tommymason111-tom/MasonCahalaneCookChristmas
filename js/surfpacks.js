@@ -1,2 +1,2 @@
 // (written by tools/stamp.py: the fingerprint of each file in assets/surfaces/)
-export default {"both.hi.tex": "70339b06cf", "both.lo.tex": "cfbbed7e43", "both.pic.tex": "ea601dcefa", "sandybay.hi.tex": "e68a3db42a", "sandybay.lo.tex": "626be35470", "sandybay.pic.tex": "0c85f44e7a"};
+export default {"both.hi.tex": "f4b13ba7e4", "both.lo.tex": "363dcfa727", "both.pic.tex": "b8e5649fe8", "park.hi.tex": "d6a880c560", "park.lo.tex": "89a28bc9e1", "park.pic.tex": "74d89d782a", "sandybay.hi.tex": "7faf76aedb", "sandybay.lo.tex": "1c3b38e013", "sandybay.pic.tex": "ccd8d34dd5", "tewkes.hi.tex": "60f1ca0505", "tewkes.lo.tex": "c50dae4151", "tewkes.pic.tex": "fad1063b6d"};
