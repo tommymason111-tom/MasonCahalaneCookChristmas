@@ -1,0 +1,35 @@
+{
+ "both": [
+  "xm-crown-1",
+  "xm-crown-2",
+  "xm-crown-3",
+  "xm-crown-4",
+  "xm-crown-5",
+  "xm-glasses-red",
+  "xm-glasses-white",
+  "xm-sprouts",
+  "xm-gravyboat",
+  "xm-cloth",
+  "xm-screwdriver",
+  "xm-gadget",
+  "xm-leaflets",
+  "xm-cushion",
+  "xm-cracker"
+ ],
+ "sandybay": [
+  "xm-turkey",
+  "xm-asda",
+  "xm-pudding",
+  "xm-setting-sb",
+  "xm-card",
+  "xm-roasties"
+ ],
+ "tewkes": [
+  "xm-setting-tw",
+  "xm-carrots",
+  "xm-pigs",
+  "xm-holly-candles",
+  "xm-turkey-tin",
+  "xm-pudbasin"
+ ]
+}
