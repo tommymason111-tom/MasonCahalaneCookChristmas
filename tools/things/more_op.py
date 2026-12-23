@@ -595,5 +595,161 @@ def hose():      # a hose reel on the wall (its middle 0.42 up), a tap to its le
     tube('tail', [(0.150, -0.125, 0.50), (0.176, -0.150, 0.42), (0.185, -0.155, 0.28), (0.190, -0.150, 0.20)], 0.0105, ho, 14, 5, 8, 2); q = (0.190, -0.150, 0.20); cyl('gc', 0.015, 0.015, 0.030, yl, (q[0], q[1], q[2] - 0.022), seg=24, lo=6)
     rod('gun', (q[0], q[1], q[2] - 0.02), (q[0], q[1], q[2] - 0.115), 0.015, k, 0.013, lo=6); rod('nose', (q[0], q[1] + 0.008, q[2] - 0.108), (q[0], q[1] - 0.080, q[2] - 0.124), 0.015, k, 0.019, lo=6); onto(torus('nr', 0.0185, 0.003, yl, (q[0], q[1] - 0.076, q[2] - 0.1235), (80, 0, 0)))
 
+# ---- to sit at
+def punched(n, x, y, R):
+    """a round sheet-steel top with a flower of slots punched through it and a rolled rim: how much of a hole it is there"""
+    r = n.math('SQRT', n.add(n.mul(x, x), n.mul(y, y))); a = n.math('ARCTAN2', y, x); h = 0.0
+    for r0, r1, k, w, p in ((0.16, 0.38, 8, 0.33, 0.0), (0.46, 0.66, 16, 0.30, 0.5), (0.74, 0.86, 32, 0.34, 0.0)):
+        s = n.math('ABSOLUTE', n.math('SUBTRACT', n.math('FRACT', n.add(n.mul(a, k / TAU), p + 8)), 0.5)); h = n.math('MAXIMUM', h, n.mul(n.map(s, w * 0.5 - 0.012 * k / 8, w * 0.5, 1, 0), n.mul(n.map(r, r0 * R, r0 * R + 0.002), n.map(r, r1 * R - 0.002, r1 * R, 1, 0))))
+    return n.math('MAXIMUM', h, n.map(r, 0.055 * R, 0.055 * R + 0.002, 1, 0)), r
+def ironwork(name, R=None, z=None):
+    def make(n):
+        x, y, w = n.xyz(); g = n.noise(0.02, 4); a = n.map(ao(n, 0.02), 0.35, 0.95, 1, 0); c = n.mix(n.mix('#26282b', '#3b3d40', n.map(g, 0.35, 0.7)), '#5e4a36', n.mul(a, n.map(n.noise(0.03, 4), 0.5, 0.75, 0, 0.35))); d = dict(gloss=n.map(g, 0.3, 0.7, 0.45, 0.25), bump=n.bump(n.noise(0.004, 3), 0.0004))
+        if R: h, r = punched(n, x, y, R); h = n.mul(h, n.map(n.math('ABSOLUTE', n.math('SUBTRACT', w, z)), 0.004, 0.005, 1, 0)); c = n.mix(c, '#0b0b0c', h); d = dict(gloss=n.map(h, 0, 1, 0.4, 0.02), bump=n.bump(n.math('SUBTRACT', 1.0, h), 0.006))
+        return dict(col=c, **d)
+    return mat(name, make=make)
+@thing('op-bistro', set='sandybay', tex=192, tris=420, cage=0.008, view=(28, 24), origin=(0, 0, 0))
+def bistro():      # a round black iron table for two, 60 cm across, 73.5 cm up, a punched top on three curling legs
+    m = ironwork('iron'); t = ironwork('ironT', 0.29, 0.735); P = [(0, 0.727), (0.292, 0.727), (0.298, 0.716), (0.303, 0.716), (0.306, 0.726), (0.302, 0.735), (0.290, 0.735), (0, 0.735)]
+    light(lathe('top', P, t, 96, None), lathe('top_lo', [(0, 0.727), (0.292, 0.722), (0.305, 0.720), (0.303, 0.735), (0, 0.735)], t, 24, None))
+    for i in range(3):
+        a = i * TAU / 3 + 0.4; c, s = math.cos(a), math.sin(a); tube('leg%d' % i, [(c * r, s * r, z) for r, z in ((0.170, 0.722), (0.120, 0.60), (0.045, 0.44), (0.050, 0.30), (0.130, 0.14), (0.235, 0.012))], 0.0105, m, 14, 5, 8, 2); place(cyl('foot%d' % i, 0.020, 0.017, 0.012, m, seg=24, lo=6), (c * 0.235, s * 0.235, 0)); b = [(c * r - s * q, s * r + c * q, z) for r, q, z in ((0.205, 0, 0.052), (0.150, 0.012, 0.035), (0.118, 0, 0.062), (0.140, -0.006, 0.095))]
+        tube('curl%d' % i, b, 0.006, m, 10, 3, 8, 1)
+    torus('ring', 0.066, 0.008, m, (0, 0, 0.44), seg=48, side=12, lo=(9, 4)); torus('ring2', 0.150, 0.007, m, (0, 0, 0.115), seg=64, side=10, lo=(12, 3)); torus('ring3', 0.172, 0.007, m, (0, 0, 0.716), seg=64, side=10, lo=(12, 3))
+@thing('op-bistro-chair', set='sandybay', tex=192, tris=480, cage=0.006, view=(32, 16), origin=(0, 0, 0))
+def bistrochair():      # its iron chair: a hoop back with a heart in it, a punched seat with a tie-on tartan pad; the seat's 47 cm up
+    m = ironwork('iron'); r = 0.0105; H = [(-0.150, 0.150, 0.46), (-0.168, 0.168, 0.62), (-0.150, 0.186, 0.78), (-0.080, 0.196, 0.872), (0, 0.199, 0.895), (0.080, 0.196, 0.872), (0.150, 0.186, 0.78), (0.168, 0.168, 0.62), (0.150, 0.150, 0.46)]; tube('hoop', H, r, m, 14, 5, 8, 1)
+    for s in (-1, 1):
+        rod('bl%d' % s, (s * 0.150, 0.150, 0.47), (s * 0.172, 0.185, 0.006), r, m, lo=5); rod('fl%d' % s, (s * 0.135, -0.130, 0.455), (s * 0.165, -0.170, 0.006), r, m, lo=5); [place(cyl('ft', 0.015, 0.013, 0.012, mat('rub', '#111112', 0.2), seg=20, lo=5), (s * a, b, 0)) for a, b in ((0.172, 0.185), (0.165, -0.170))]
+        rod('st%d' % s, (s * 0.150, -0.150, 0.235), (s * 0.161, 0.168, 0.235), 0.0065, m, lo=4)
+        tube('heart%d' % s, [(0, 0.160, 0.530), (s * 0.055, 0.168, 0.610), (s * 0.082, 0.176, 0.690), (s * 0.055, 0.182, 0.745), (s * 0.012, 0.180, 0.715), (s * 0.018, 0.177, 0.680)], 0.0062, m, 10, 4, 8, 2); tube('scr%d' % s, [(s * 0.158, 0.176, 0.70), (s * 0.110, 0.178, 0.715), (s * 0.083, 0.178, 0.700)], 0.0055, m, 10, 3, 6, 1)
+    rod('stem', (0, 0.185, 0.72), (0, 0.199, 0.892), 0.0062, m, lo=4); rod('stem2', (0, 0.156, 0.47), (0, 0.161, 0.535), 0.0062, m, lo=4)
+    P = [(0, 0.452), (0.186, 0.452), (0.194, 0.444), (0.198, 0.450), (0.196, 0.460), (0.186, 0.462), (0, 0.462)]; light(lathe('seat', P, m, 72, None), lathe('seat_lo', [(0, 0.452), (0.196, 0.446), (0.196, 0.461), (0, 0.462)], m, 16, None)); torus('sr', 0.140, 0.007, m, (0, 0, 0.440), seg=48, side=8, lo=(10, 3))
+    def tart(n):      # (red, a dark green and a cream line)
+        x, y, z = n.xyz(); c = '#a81f24'; T = lambda q, a, b: n.map(n.math('ABSOLUTE', n.math('SUBTRACT', n.math('FRACT', n.add(n.mul(q, 1 / 0.076), 8.0)), a)), b, b + 0.02, 1, 0)
+        for q in (x, y): c = n.mix(c, '#1d3b2a', n.mul(T(q, 0.5, 0.20), 0.62)); 
+        for q in (x, y): c = n.mix(c, '#efe4cc', n.mul(T(q, 0.08, 0.025), 0.75)); c = n.mix(c, '#141a16', n.mul(T(q, 0.5, 0.025), 0.6))
+        w = n.mul(n.wave(0.0016, 'X'), n.wave(0.0016, 'Y')); return dict(col=n.mix(c, '#2a0d0d', n.map(ao(n, 0.02), 0.3, 0.9, 0.6, 0)), gloss=0.05, bump=n.bump(n.add(n.mul(w, 0.3), n.noise(0.02, 3)), 0.0015))
+    tt = mat('tart', make=tart, texel=1.25); o = light(lathe('pad', [(0, 0.461), (0.165, 0.461), (0.181, 0.466), (0.186, 0.4735), (0.181, 0.481), (0.160, 0.486), (0.02, 0.482), (0, 0.480)], tt, 96, None, 180), lathe('pad_lo', [(0.170, 0.461), (0.186, 0.4735), (0.160, 0.486), (0, 0.481)], tt, 16, None, 180))
+    [onto(ball('tuft%d' % i, 0.006, tt, (a, b, 0.4835), (1, 1, 0.5), sub=2)) for i, (a, b) in enumerate(((0.07, 0.07), (-0.07, 0.07), (0.07, -0.07), (-0.07, -0.07), (0, 0)))]
+def rattan(name, a='#4b4e52', b='#6d7176', c='#2d2f32', sz=0.013, sideways=False):
+    """flat woven strands (garden rattan): along x or y, and up z; on a flat top, along x and y"""
+    def make(n):
+        x, y, z = n.xyz(); u, v = (x, y) if sideways else (n.add(x, y), z); U, V = n.mul(u, 0.5 / sz), n.mul(v, 1 / sz); row = n.math('FLOOR', V); ph = n.mul(n.math('MODULO', n.math('ABSOLUTE', row), 2.0), 0.5); s = n.math('ABSOLUTE', n.math('SINE', n.mul(n.add(U, ph), math.pi))); t = n.math('SINE', n.mul(n.math('FRACT', n.add(V, 100.0)), math.pi)); h = n.mul(n.math('POWER', t, 0.45), n.math('POWER', s, 0.45)); k = n.noise(0.04, 3, at=n.vec(n.math('FLOOR', n.add(U, ph)), row, 0)); g = n.noise(0.0025, 3, at=n.vec(n.mul(u, 0.15), v, 0))
+        q = n.mix(n.ramp(n.add(n.mul(k, 0.7), n.mul(g, 0.3)), [(0.35, a), (0.65, b)]), c, n.map(h, 0.25, 0.75, 1, 0)); o = n.map(ao(n, 0.05), 0.3, 0.95, 1, 0); return dict(col=n.mix(q, '#1c1a17', n.mul(o, 0.55)), gloss=n.map(h, 0.2, 0.9, 0.05, 0.35), bump=n.bump(h, 0.0035))
+    return mat(name, make=make)
+def cloth(name, a, b, c='#4c4a46', weave=0.0022):
+    def make(n):
+        w = n.mul(n.wave(weave, 'X'), n.wave(weave, 'Z')); w = n.add(w, n.mul(n.wave(weave, 'Y'), 0.5)); k = n.noise(0.05, 4); s = n.noise(0.0035, 3); o = n.map(ao(n, 0.05), 0.3, 0.95, 1, 0); q = n.mix(n.ramp(n.add(n.mul(k, 0.55), n.mul(s, 0.45)), [(0.32, a), (0.68, b)]), c, n.mul(o, 0.75)); return dict(col=q, gloss=0.05, bump=n.bump(n.add(n.mul(w, 0.25), n.mul(k, 0.6)), 0.004))
+    return mat(name, make=make)
+def cushion(name, size, at, m, puffy=0.022, rot=(0, 0, 0), pipe=None):
+    """a filled cushion with a seam all round; the light one's a rounded block"""
+    sx, sy, sz = size; o = box(name, size, m, (0, 0, 0), r=min(size) * 0.36, seg=8, lo=1); k = LOW[o.name]
+    def fat(P):
+        q = P / (np.array(size) / 2); e = [np.clip(1 - np.abs(q[:, i]) ** 3, 0, 1) for i in range(3)]; ax = int(np.argmin(size)); i, j = [a for a in range(3) if a != ax]; return ax, q, e[i] * e[j]
+    for w in (o, k):
+        P = pts(w); ax, q, f = fat(P); P[:, ax] += np.sign(q[:, ax]) * f * puffy; w is o and P.__setitem__((slice(None), ax), P[:, ax] + (noise(P * 9 + at[0] * 7, 1.0, 5, 3) - 0.0) * 0.004); setpts(w, P)
+    return place(o, at, rot)
+@thing('op-cornersofa', set='sandybay', tex=384, tris=820, cage=0.02, view=(150, 24), origin=(0, 0, 0))
+def cornersofa():      # Nan's corner sofa on the deck: grey rattan, pale cushions. Its corner's at 0, 0: 2.3 m along -x, 1.7 m along +y (you sit facing +y on the long side, -x on the short)
+    w = rattan('rat'); wt = rattan('ratT', sideways=True); c = cloth('cush', '#a9abad', '#c3c4c4'); b = cloth('cushb', '#9a9c9f', '#b3b5b7'); al = mat('foot', '#1d1e20', 0.4); la, lb, D, T = 2.3, 1.7, 0.8, 0.15
+    B = lambda nm, x0, x1, y0, y1, z0, z1, m=w, r=0.018: box(nm, (x1 - x0, y1 - y0, z1 - z0), m, ((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2), r=r, seg=4, lo=0)
+    B('baseA', -la + T, 0, T * 0.5, D, 0.045, 0.375); B('baseB', -D, -T * 0.5, D - 0.02, lb - T, 0.045, 0.375); B('backA', -la, 0, 0, T, 0.045, 0.735); B('backB', -T, 0, T, lb, 0.045, 0.735); B('armA', -la, -la + T, T - 0.01, D + 0.005, 0.045, 0.62); B('armB', -D - 0.005, -T + 0.01, lb - T, lb, 0.045, 0.62)
+    for nm, x0, x1, y0, y1, z in (('ra', -la - 0.006, 0.006, -0.006, T + 0.006, 0.735), ('rb', -T - 0.006, 0.006, T, lb + 0.006, 0.735), ('rc', -la - 0.006, -la + T + 0.006, T, D + 0.011, 0.62), ('rd', -D - 0.011, -T, lb - T - 0.006, lb + 0.006, 0.62)): B(nm, x0, x1, y0, y1, z - 0.012, z + 0.012, mat('cap', '#565a5f', 0.3, texel=0.8), 0.006)
+    for x, y in ((-la + 0.06, 0.06), (-la + 0.06, D - 0.05), (-D + 0.03, D + 0.0), (-0.06, 0.06), (-D + 0.05, lb - 0.05), (-0.06, lb - 0.05)): B('ft', x - 0.022, x + 0.022, y - 0.022, y + 0.022, 0, 0.05, al, 0.003)
+    n = 3; W = (la - T - D) / n; h = 0.13; z = 0.375 + h / 2
+    for i in range(n): x = -la + T + W * (i + 0.5); cushion('sa%d' % i, (W - 0.012, D - T - 0.02, h), (x, T + (D - T) / 2 + 0.005, z), c, 0.016); cushion('ba%d' % i, (W - 0.02, 0.15, 0.42), (x, T + 0.085, 0.66), b, 0.028, (12, 0, 0))
+    cushion('sc', (D - T - 0.01, D - T - 0.01, h), (-T - (D - T) / 2 + 0.003, T + (D - T) / 2, z), c, 0.016); cushion('bc', (D - T - 0.10, 0.15, 0.42), (-T - (D - T) / 2 - 0.03, T + 0.085, 0.66), b, 0.028, (12, 0, 0)); L = lb - T - D
+    cushion('sb', (D - T - 0.02, L - 0.012, h), (-T - (D - T) / 2 - 0.005, D + L / 2, z), c, 0.016); cushion('bb', (0.15, L + 0.30, 0.42), (-T - 0.085, D + L / 2 - 0.16, 0.66), b, 0.028, (0, 12, 0))
+@thing('op-decktable', set='sandybay', tex=192, tris=150, cage=0.012, view=(28, 26), origin=(0, 0, 0))
+def decktable():      # its table: grey rattan sides, a slatted grey top with a dark frame; 80 x 70, 42 cm up
+    w = rattan('rat'); t = timber('slt', '#5b5d60', '#74777a', '#8c8f91', 'Y', 0.2); f = mat('cap', '#46494d', 0.35); X, Y = 0.40, 0.35
+    for s in (-1, 1): box('apx%d' % s, (0.70, 0.030, 0.16), w, (0, s * 0.310, 0.305), r=0.004, lo=0); box('apy%d' % s, (0.030, 0.60, 0.16), w, (s * 0.360, 0, 0.305), r=0.004, lo=0)
+    for sx in (-1, 1):
+        for sy in (-1, 1): box('leg', (0.060, 0.060, 0.385), w, (sx * 0.350, sy * 0.300, 0.1925), r=0.006, lo=0)
+    for s in (-1, 1): box('fx%d' % s, (2 * X, 0.040, 0.030), f, (0, s * (Y - 0.020), 0.405), r=0.004, lo=0); box('fy%d' % s, (0.040, 2 * Y - 0.08, 0.030), f, (s * (X - 0.020), 0, 0.405), r=0.004, lo=0)
+    n = 8; W = (2 * X - 0.08) / n; L = [box('sl%d' % i, (W - 0.007, 2 * Y - 0.078, 0.020), t, (-X + 0.04 + W * (i + 0.5), 0, 0.4085), r=0.003) for i in range(n)]; light(L[0], box('sl_lo', (2 * X - 0.08, 2 * Y - 0.08, 0.020), t, (0, 0, 0.4085))); LOW.pop('sl_lo', None); [onto(o) for o in L[1:]]
+
+# ---- the gate, posts and signs
+@thing('op-gate', set='sandybay', tex=192, tris=170, cage=0.006, view=(24, 8), origin=(0, 0, 0))
+def gate():      # the garden gate: grey-stained boards on a ledged and braced back (behind), black strap hinges, a ring latch; 1.03 wide, hung at x 0, its boards' face to the front
+    t = timber('gt', '#54565a', '#6d7074', '#85888c', 'Z', 0.12, grey=0.35); tb = timber('gtb', '#4a4c50', '#606368', '#777a7f', 'X', 0.12, grey=0.35); k = mat('blkm', '#17181a', 0.4); n = 8; W = 1.03 / n; H = 0.95
+    for i in range(n): u = (i + 0.5) / n; h = H + 0.085 * math.sin(u * math.pi); same(box('b%d' % i, (W - 0.016, 0.020, h), t, (u * 1.03, -0.012, 0.055 + h / 2)))
+    for z in (0.24, 0.84): box('ledge', (1.00, 0.030, 0.085), tb, (0.515, 0.012, z), r=0.003, lo=0)
+    o = box('brace', (1.05, 0.026, 0.075), tb, (0, 0.012, 0), r=0.003, lo=0); place(o, (0.515, 0, 0.54), (0, -math.degrees(math.atan2(0.52, 0.92)), 0))
+    for z in (0.24, 0.84): a = [(0, -0.020), (0.02, -0.024), (0.40, -0.012), (0.43, -0.018), (0.46, 0), (0.43, 0.018), (0.40, 0.012), (0.02, 0.024), (0, 0.020)]; slab('hin', a, 0.005, k, (0.005, -0.0250, z), bevel=0.001, seg=2, lo=0); [onto(ball('hb', 0.006, k, (x, -0.0275, z), (1, 0.5, 1), sub=2)) for x in (0.06, 0.18, 0.32)]; cyl('pin', 0.011, 0.011, 0.055, k, (-0.004, -0.022, z - 0.0275), seg=20, lo=5)
+    box('latch', (0.050, 0.006, 0.120), k, (0.955, -0.025, 0.86), r=0.002, lo=0); place(torus('ring', 0.030, 0.0048, k, seg=48, side=10, lo=(10, 4)), (0.955, -0.034, 0.835), (82, 0, 0)); rod('bolt', (0.90, 0.034, 0.86), (1.07, 0.034, 0.86), 0.007, k, lo=4)
+@thing('op-gatepost', set='sandybay', tex=128, tris=60, cage=0.006, view=(30, 10), origin=(0, 0, 0))
+def gatepost():      # 10 cm square, 1.15 m, a sloped cap; ivy starting up it
+    t = timber('gp', '#4c4e52', '#63666a', '#7a7d81', 'Z', 0.12, grey=0.35); box('post', (0.100, 0.100, 1.09), t, (0, 0, 0.545), r=0.004, lo=0); box('capb', (0.136, 0.136, 0.022), t, (0, 0, 1.101), r=0.003, lo=0); same(mesh('cap', [(-.066, -.066, 1.112), (.066, -.066, 1.112), (.066, .066, 1.112), (-.066, .066, 1.112), (0, 0, 1.152)], [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)], t))
+    p = Plant(41); g = p.g
+    for a, z, l in ((0.3, 0.0, 0.26), (0.9, 0.10, 0.26), (0.1, 0.24, 0.24), (1.8, 0.02, 0.24), (0.6, 0.40, 0.20), (1.5, 0.22, 0.20), (2.4, 0.0, 0.2)): s = math.sin(a) > 0.55 and a > 1.2; o = np.array((1.0, 0, 0)) if s else np.array((0, -1.0, 0)); q = o * 0.052 + (np.array((0, 0.03 * math.cos(a * 5), z)) if s else np.array((0.03 * math.cos(a * 5), 0, z))); p.spray('ivy', q, (0.25 * math.cos(a * 7) * (0 if s else 1), 0.25 * math.cos(a * 7) * (1 if s else 0), 1), o + (0, 0, 0.3), l, l * 0.8, o * 0.8 + (0, 0, 0.4), droop=0.05)
+    plant('op-gatepost', p)
+@thing('op-santapost', set='sandybay', tex=128, tris=110, cage=0.006, view=(20, 8), origin=(0, 0, 0))
+def santapost():      # SANTA PLEASE STOP HERE's board and post: a striped stick, a board 84 x 44 (its middle 1.05 up, its face at y = -0.028: the game writes on it), snow along its top
+    st = mat('candy', make=lambda n: (lambda x, y, z: (lambda s: dict(col=n.mix('#f4f1ea', '#c3141c', s), gloss=0.5))(n.map(n.math('SINE', n.add(n.mul(z, 42), n.math('ARCTAN2', y, x))), -0.1, 0.1)))(*n.xyz())); light(cyl('post', 0.026, 0.026, 1.24, st, (0, 0.004, 0), seg=32), lathe('post_lo', [(0.026, 0), (0.026, 1.24), (0, 1.24)], st, 7, None)); place(bpy.data.objects['post_lo'], (0, 0.004, 0)); ball('knob', 0.040, mat('gold', '#d9a32c', 0.7, True), (0, 0.004, 1.295), sub=4, lo=1)
+    w = timber('brd', '#8d1a1e', '#a92328', '#bb3a3a', 'X', 0.3); box('board', (0.840, 0.020, 0.440), w, (0, -0.017, 1.05), r=0.005, lo=0); sn = mat('snow', make=lambda n: dict(col=n.mix('#ffffff', '#c9d8ea', n.map(ao(n, 0.03), 0.3, 0.9, 1, 0)), gloss=0.25, bump=n.bump(n.noise(0.006, 4), 0.0015)))
+    f = lambda U, V: (lambda a: ((U - 0.5) * 0.85, -0.017 + np.cos(a) * 0.024, 1.268 + np.sin(a) * (0.022 + 0.010 * np.sin(U * 17) + 0.006 * np.sin(U * 41)) * np.clip(np.minimum(U, 1 - U) * 14, 0.15, 1) - np.maximum(0, -np.sin(a)) * 0))(V * (math.pi + 1.4) - 0.7); grid('snow', f, 120, 20, sn, lo=(10, 4), smooth=180)
+    for x in (-1, 1): [onto(ball('scr', 0.007, mat('gold', '#d9a32c', 0.7, True), (x * 0.395, -0.028, z), (1, 0.4, 1), sub=2)) for z in (0.86, 1.22)]
+@thing('op-stake', set='sandybay', tex=64, tris=30, cage=0.004, view=(20, 10), origin=(0, 0, 0))
+def stake():      # a little board on a stake: 64 x 18 cm, its middle 1.0 up, its face at y = -0.024 (the game writes on it)
+    t = timber('sk', '#5d4128', '#7d5a38', '#977249', 'Z', 0.15, grey=0.3); box('stake', (0.045, 0.024, 1.07), t, (0, 0.002, 0.535), r=0.003, lo=0); box('board', (0.640, 0.014, 0.180), timber('sb', '#c9c4b6', '#dcd8cc', '#ebe8de', 'X', 0.25), (0, -0.017, 1.0), r=0.003, lo=0); [onto(ball('sc', 0.005, ST(), (0, -0.024, z), (1, 0.4, 1), sub=2)) for z in (0.93, 1.07)]
+@thing('op-greenframe', set='sandybay', tex=64, tris=100, cage=0.006, view=(24, 10), origin=(0, 0, 0))
+def greenframe():      # what The Green's sign (1.2 x 0.4, its middle 1.0 up) is set in: two posts with ball tops, a frame round it, both sides the same
+    m = BLK()
+    for s in (-1, 1): box('p%d' % s, (0.060, 0.060, 1.27), m, (s * 0.645, 0, 0.635), r=0.004, lo=0); ball('b%d' % s, 0.036, m, (s * 0.645, 0, 1.298), sub=3, lo=1); box('side%d' % s, (0.022, 0.066, 0.44), m, (s * 0.604, 0, 1.0), r=0.003, lo=0)
+    for z in (0.792, 1.208): box('r%.1f' % z, (1.23, 0.070, 0.026), m, (0, 0, z), r=0.004, lo=0)
+@thing('op-steplight', set='sandybay', tex=64, tris=30, cage=0.004, view=(25, -8), origin=(0, 0, 0))
+def steplight():      # a little hooded light on the wall, shining down: its middle at z 0
+    m = BLK(); box('body', (0.140, 0.026, 0.072), m, (0, -0.013, 0), r=0.004, lo=0); box('hood', (0.140, 0.034, 0.018), m, (0, -0.043, 0.027), r=0.004, lo=0); same(box('lens', (0.112, 0.012, 0.030), mat('ln', make=lambda n: dict(col=n.ramp(n.xyz()[2], [(0.0, '#fffdf4'), (1, '#ffe9bd')]), gloss=0.5)), (0, -0.030, -0.004)))
+
+# ---- pots, and what's in them
+def pot(name, P, m, seg=20, inner=None):
+    """a pot turned from its outline P (outside only, bottom to rim), with a rolled rim and earth in it"""
+    R, H = P[-1]; light(lathe(name, [(0, 0)] + P + [(R - 0.018, H), (R - 0.022, H - 0.045), (0, H - 0.045)], m, 96, None), lathe(name + '_lo', [P[0], *P[1:], (R - 0.020, H), (R - 0.022, H - 0.045)], m, seg, None)); so = mat('earth', make=lambda n: dict(col=n.ramp(n.noise(0.02, 5, 0.7), [(0.3, '#1e140d'), (0.6, '#3b2a1c'), (0.8, '#5b4632')]), gloss=0.03, bump=n.bump(n.noise(0.012, 5), 0.01)))
+    light(lathe('soil', [(0, H - 0.038), (R - 0.02, H - 0.045)], so, 48, None), lathe('soil_lo', [(R - 0.021, H - 0.044), (0, H - 0.038)], so, max(6, seg // 2), None))
+def leafball(p, c, r, n, keys=('laurel1', 'laurel2'), body='box', size=0.30, L=0.15, sub=3, seed=3, lift=0.5):
+    """a clipped ball of leaves: a rounded body and sprigs just breaking out of it"""
+    c = np.asarray(c, 'f8'); V, F = ico(sub, c, (r, r, r * 0.97), 0.05, 0.25, seed); p.lump(V, F, body, size, V - c); g = p.g
+    for d in spots(n, g, -0.98, 0.98):
+        t = np.array((0, 0, 1.0)) - d * d[2]; t = t / np.linalg.norm(t) if np.linalg.norm(t) > 0.2 else np.array((1.0, 0, 0)); sd = np.cross(d, t); a = g.normal(0, 0.9); t = t * math.cos(a) + sd * math.sin(a); l = L * g.uniform(0.8, 1.25); p.spray(keys[int(g.integers(len(keys)))], c + d * r * 0.95 - t * l * 0.35, t + d * g.uniform(0.3, 0.75) * lift * 2, d, l, l, d, droop=0.08, fold=0.12)
+@thing('op-baytree', set='sandybay', tex=128, tris=320, cage=0.008, view=(24, 8), origin=(0, 0, 0))
+def baytree():      # a clipped bay on a stem in a ribbed charcoal pot, a red bow round the stem; 1.45 m
+    m = mat('potm', make=lambda n: (lambda x, y, z: (lambda f, g: dict(col=n.mix(n.ramp(n.add(n.mul(f, 0.6), n.mul(g, 0.4)), [(0.3, '#34363a'), (0.7, '#4c4f54')]), '#7d8078', n.mul(n.map(z, 0.0, 0.16, 1, 0), n.map(g, 0.4, 0.7, 0, 0.45))), gloss=0.15, bump=n.bump(n.add(n.mul(n.math('SINE', n.mul(z, 230)), n.mul(n.map(z, 0.06, 0.08), n.map(z, 0.385, 0.405, 0.35, 0))), n.mul(f, 0.3)), 0.004)))(n.noise(0.02, 5), n.noise(0.08, 3)))(*n.xyz()))
+    pot('pot', [(0.185, 0), (0.200, 0.02), (0.232, 0.41), (0.250, 0.42), (0.252, 0.49), (0.244, 0.50)], m, 18); rb = mat('bow', make=lambda n: dict(col=n.mix('#b4141c', '#7d0c13', n.map(ao(n, 0.03), 0.3, 0.9, 1, 0)), gloss=0.35, bump=n.bump(n.wave(0.0015, 'Z'), 0.0003)), texel=1.2); z = 0.72
+    onto(torus('band', 0.026, 0.012, rb, (0, 0, z), seg=32, side=8)); 
+    for s in (-1, 1): ribbon('loop%d' % s, [(0, -0.030, z), (s * 0.045, -0.050, z + 0.050), (s * 0.115, -0.045, z + 0.045), (s * 0.110, -0.030, z - 0.010), (s * 0.030, -0.034, z - 0.012), (0, -0.032, z)], 0.046, rb, up=(0, 0.35, 1), n=8, lon=1, thick=0.002); ribbon('tail%d' % s, [(0, -0.034, z), (s * 0.030, -0.046, z - 0.080), (s * 0.055, -0.040, z - 0.170), (s * 0.070, -0.052, z - 0.250)], 0.044, rb, up=(1, 0, 0.15 * s), n=8, lon=1, thick=0.002)
+    ball('knot', 0.022, rb, (0, -0.042, z), (1.1, 0.8, 1), sub=3, lo=1); p = Plant(21); p.tube([(0, 0, 0.45), (0.006, 0.004, 0.70), (0, 0, 0.98)], (0.024, 0.021, 0.020), side=6); leafball(p, (0, 0, 1.15), 0.292, 58, L=0.13)
+    for i in range(5): a = i * 1.257 + 0.2; p.spray('ivy', (math.cos(a) * 0.205, math.sin(a) * 0.205, 0.475), (math.cos(a) * 0.8, math.sin(a) * 0.8, 0.3), (0, 0, 1), 0.17, 0.13, (math.cos(a) * 0.5, math.sin(a) * 0.5, 0.8), droop=0.55)
+    plant('op-baytree', p)
+@thing('op-rose', set='sandybay', tex=128, tris=420, cage=0.006, view=(24, 8), origin=(0, 0, 0))
+def rose():      # a standard rose in a grey pot, still in flower at Christmas: cream and white; 1.42 m
+    m = mat('potg', make=lambda n: dict(col=n.mix(n.ramp(n.noise(0.03, 5), [(0.3, '#55585b'), (0.7, '#74777a')]), '#8f9187', n.map(n.noise(0.07, 3), 0.5, 0.75, 0, 0.5)), gloss=0.12, bump=n.bump(n.noise(0.01, 4), 0.001))); pot('pot', [(0.118, 0), (0.124, 0.012), (0.150, 0.275), (0.163, 0.285), (0.165, 0.332), (0.158, 0.34)], m, 14)
+    rod('cane', (0.022, 0.012, 0.30), (0.022, 0.012, 1.02), 0.006, timber('cane', '#8a6d3c', '#a98a52', '#c0a268', 'Z'), lo=4); [box('tie%.1f' % z, (0.052, 0.034, 0.012), mat('tie', '#2f6a35', 0.3), (0.010, 0.006, z), r=0.003, lo=0) for z in (0.55, 0.88)]
+    c = np.array((0, 0, 1.18)); g = np.random.default_rng(5); D = [d for d in spots(13, g, -0.45, 0.95)]
+    for i, d in enumerate(D):
+        q = '#fbf6e6' if i % 3 else '#f6e3a2'; e = '#eed9a0' if i % 3 else '#e2b75c'; r = 0.040 * g.uniform(0.8, 1.15)
+        pm = mat('ros%d' % (i % 3 == 0), make=lambda n, q=q, e=e: dict(col=n.mix(q, e, n.map(ao(n, 0.012), 0.25, 0.85, 1, 0)), gloss=0.2)); h = c + d * 0.250; o = light(ball('head%d' % i, r * 0.62, pm, sub=2), lathe('head%d_lo' % i, [(0.35 * r, -0.30 * r), (1.05 * r, 0.22 * r), (0.55 * r, 0.62 * r), (0, 0.44 * r)], pm, 6, None, 180)); L = []
+        for k, (rr, nn, tl) in enumerate(((0.38, 3, 1.35), (0.62, 5, 1.0), (0.92, 6, 0.55))):
+            for j in range(nn): a = j / nn * TAU + k * 0.7; L.append(grid('pt', lambda U, V, a=a, rr=rr, tl=tl: (lambda w, v: (np.cos(a + w) * rr * r * (0.35 + v * np.cos(tl) * 0.9 + 0.12), np.sin(a + w) * rr * r * (0.35 + v * np.cos(tl) * 0.9 + 0.12), -0.15 * r + v * r * np.sin(tl) * 0.85 - 0.06 * r * (np.abs(U - 0.5) * 2) ** 2))((U - 0.5) * (TAU / nn * 1.35), V), 8, 6, pm)); onto(L[-1])
+        R = Vector((0, 0, 1)).rotation_difference(Vector(d)).to_euler(); R = [math.degrees(x) for x in R]; [place(x, tuple(h), R) for x in (o, *L)]
+    p = Plant(22); p.tube([(0, 0, 0.29), (-0.006, 0.004, 0.62), (0, 0, 1.02)], (0.013, 0.011, 0.011), side=5); V, F = ico(2, c, (0.17, 0.17, 0.155), 0.2, 0.2, 3); p.lump(V, F, 'dark', 0.4, V - c); crown(p, [((0, 0, 1.18), (0.215, 0.215, 0.195))], ['laurel2', 'laurel1'], 0.150, 62, 6, lift=0.8, lo=-0.95, mid=(0, 0, 1.12)); plant('op-rose', p)
+
+# ---- Canvey's palm trees: cordylines
+def swords(p, c, n, L, w, seed, hang=6, spread=1.0):
+    """a head of sword leaves round c: the middle ones straight up, the outside ones arching over, old brown ones hanging under"""
+    g = np.random.default_rng(seed); c = np.asarray(c, 'f8')
+    for i in range(n + hang):
+        a = i * 2.39996 + g.uniform(-0.15, 0.15); o = np.array((math.cos(a), math.sin(a), 0)); old = i >= n; t = (i + 0.5) / n if not old else 1.0; e = 1.50 - 1.45 * t ** 0.8 * spread if not old else -0.35 - g.uniform(0, 0.5); d = o * math.cos(e) + np.array((0, 0, math.sin(e))); l = L * g.uniform(0.85, 1.12) * (0.80 + 0.2 * math.sin(t * math.pi) if not old else 0.62); u0 = 0.68 if old else (0, 0.34)[i % 5 == 4]
+        nn = np.cross(np.cross(d, (0, 0, 1.0)) if abs(d[2]) < 0.98 else np.array((1.0, 0, 0)), d); p.strap('sword', c + o * 0.02 + (0, 0, (0.05 if not old else -0.05) - 0.04 * t), d, nn, l, w * (0.8 if old else 1), (u0 + 0.02, u0 + (0.30 if old else 0.32)), 3 if not old else 2, (0.35 + 0.75 * t) if not old else 0.35, (0.75, 1.0, 0.7, 0) if not old else (0.8, 1, 0), out=o * 0.55 * t + (0, 0, 0.9 - 0.3 * t), fold=0.18)
+@thing('op-palm-1', set='sandybay', tex=64, leafy=True, view=(20, 6))
+def palm1():      # a cordyline with one head on a 1.6 m trunk; 2.3 m
+    p = Plant(31); p.tube([(0, 0, 0), (0.01, 0, 0.12), (0.03, 0.01, 0.8), (0.02, 0.0, 1.62)], (0.115, 0.082, 0.070, 0.062), side=8, u=(0.52, 0.98)); swords(p, (0.02, 0, 1.62), 44, 0.74, 0.062, 4, 12); plant('op-palm-1', p)
+@thing('op-palm-2', set='sandybay', tex=64, leafy=True, view=(20, 6))
+def palm2():      # an older one, forked, two heads and a young shoot at its foot; 2.8 m
+    p = Plant(32); f = np.array((0.02, 0.0, 1.15)); p.tube([(0, 0, 0), (0.01, 0, 0.14), (0.03, 0.02, 0.7), tuple(f)], (0.130, 0.092, 0.080, 0.078), side=8, u=(0.52, 0.98))
+    for q, n, s, L in (((0.26, 0.06, 1.98), 34, 6, 0.74), ((-0.24, -0.08, 1.72), 30, 8, 0.70)): q = np.array(q); p.tube([tuple(f - (0, 0, 0.06)), tuple(f + (q - f) * (0.55, 0.55, 0.42)), tuple(q)], (0.066, 0.058, 0.052), side=6, u=(0.52, 0.98)); swords(p, q, n, L, 0.060, s, 8)
+    swords(p, (0.17, -0.10, 0.06), 10, 0.46, 0.045, 9, 0, 0.8); plant('op-palm-2', p)
+
 
 if __name__ == '__main__': together(sys.argv[2:]) if sys.argv[1:2] == ['asm'] else make()
