@@ -488,22 +488,42 @@ def put(id, x, z, ry=0.0, s=1.0, t=0, r=0.0): things.append((id, x, z, ry, s, t)
 [put('op-shrub-%d' % b[4], b[0], b[1], b[2], b[3], rb.randrange(256)) for b in BUSH]; lawnish = unary_union([L['lawn'], L['rough'], L['meadow'], L['future'], L['poolside'], L['reeds']]); solid = unary_union([p for h in H for p in h['solid']] + Q['builds'] + Q['whites'] + [NP]); GSOL = unary_union(GD['solids'] + [hedged]); keepoff = unary_union([GD['taken'].buffer(0.1), L['track'], hedged, L['gravel'], L['slab'], L['bed'], L['drive'], L['path'], L['road'], L['cars'], streams, wallp.buffer(5), L['pool'], L['wallpath'], gateland]); prepare(lawnish); solidT = dress.Tiles(solid); keepT = dress.Tiles(keepoff)
 clear = lambda x, z, r: lawnish.contains(Point(x, z)) and solidT.far(Point(x, z), r) and keepT.far(Point(x, z), r)
 carsolid = []; takenT = dress.Tiles(GD['taken']); carland = dress.Tiles(L['drive'].union(L['lawn']).buffer(0.2))
+# a car's clear of everything: people's decks and their railings, sheds, hedges, posts. There's room to stand by one of its front doors, and it can be driven straight out to the road (any of them can be: js/xmas/dream)
+carno = dress.Tiles(unary_union([p for h in H for p in h['solid']] + Q['builds'] + Q['whites'] + [GSOL] + [Point(p[0], p[1]).buffer(max(0.18, p[2]), quad_segs=2) for p in GD['posts']])); driveT = dress.Tiles(L['drive']); wayout = dress.Tiles(L['road'].union(L['cars']))
+def stood(x, z, ry, x0=-1.0, z0=-2.27, x1=1.0, z1=2.27): return affinity.rotate(affinity.translate(box(x0, z0, x1, z1), x, z), -math.degrees(ry), origin=(x, z))
+def getsout(x, z, ry):
+    for d in (1, -1):
+        for k in range(1, 24):
+            a, b = sorted((d * (1.27 + k), d * (2.27 + k)))
+            if carno.within(stood(x, z, ry, -0.97, a, 0.97, b), 0.0): break
+            if wayout.within(stood(x, z, ry, -0.6, a, 0.6, b), 0.0): return True
+    return False
+def byside(x, z, ry, s): return not carno.within(stood(x, z, ry, *((-1.85, -0.9, -0.9, 0.9) if s < 0 else (0.9, -0.9, 1.85, 0.9))), 0.0)
+def parkit(x0, z0, ry, outs=(1, -1)):      # (where it was going to go if that's all right, else the nearest place on the drive that is; nowhere: None)
+    c, s = math.cos(ry), math.sin(ry)
+    for _, dx, dz in sorted((abs(dz) * 0.4 + abs(dx) * 0.44, dx, dz) for o in outs for dx in [i * 0.2 * o for i in range(-3 if len(outs) == 1 else 0, 14)] for dz in range(-16, 21)):
+        x, z = x0 + dx * c + dz * 0.4 * s, z0 - dx * s + dz * 0.4 * c; q = stood(x, z, ry, -1.05, -2.3, 1.05, 2.3)
+        if takenT.within(q, 0.0) or carno.within(stood(x, z, ry), 0.0) or wayout.within(q, 0.0) or driveT.clip(stood(x, z, ry, -0.92, -2.1, 0.92, 2.1)).area < 6.95 or carland.clip(q).area < 0.995 * q.area: continue
+        if getsout(x, z, ry) and (byside(x, z, ry, -1) or byside(x, z, ry, 1)): return x, z
+    return None
 INSIDE = [(*_w2(a, b), GATE2['ry'] + math.pi, t) for a, b, t in ((5.0, -28.6, 16), (4.75, -35.2, 54), (4.5, -42.0, 33))]      # (nose to tail on the paving on the right as you look in through the black gates, their backs to you: a white one, a dark one, a big white one, as in the photo)
 for x, z, r, t in club.CARS + INSIDE: put('car', x, z, r, 1.0, t); carsolid.append(affinity.rotate(affinity.translate(box(-0.95, -2.15, 0.95, 2.15), x, z), -math.degrees(r), origin=(x, z)))      # (in the car park by the clubhouse)
+nocar = 0
 for h in H:      # a car on some drives; shrubs along the home's far end and its back; a planter
     r = random.Random(h['i'] * 7 + 1); s = h['ds']; nn = 1 if h['dw'] > 5.2 and r.random() < 0.3 else 0
     if h['dw'] >= 2.7 and r.random() < 0.62:
         w = min(h['dw'], 3.2); x, z = h['at'](s * (h['L'] / 2 + w / 2 + 0.1), r.uniform(-0.6, 1.8)); fl = r.choice((0, math.pi)); cb = affinity.rotate(affinity.translate(box(-1.05, -2.3, 1.05, 2.3), x, z), -math.degrees(h['ry']), origin=(x, z))
         if takenT.within(cb, 0.0): x, z = h['at'](s * (h['L'] / 2 + w / 2 + 0.1), 2.9); cb = affinity.rotate(affinity.translate(box(-1.05, -2.3, 1.05, 2.3), x, z), -math.degrees(h['ry']), origin=(x, z))
         if takenT.within(cb, 0.0) or not carland.clip(cb).area > 0.995 * cb.area: continue
-        put('car', x, z, h['ry'] + fl, 1.0, r.randrange(1 << 12)); carsolid.append(affinity.rotate(affinity.translate(box(-0.95, -2.15, 0.95, 2.15), x, z), -math.degrees(h['ry']), origin=(x, z)))
+        at = parkit(x, z, h['ry'], (s,)); tint = r.randrange(1 << 12); nocar += at is None; x, z = at or (x, z); fl = math.pi - fl if byside(x, z, h['ry'], -1 if fl else 1) and not byside(x, z, h['ry'], 1 if fl else -1) else fl      # (the driver's door, on its right, is on the side there's room to get to it)
+        if at: put('car', x, z, h['ry'] + fl, 1.0, tint); carsolid.append(affinity.rotate(affinity.translate(box(-0.95, -2.15, 0.95, 2.15), x, z), -math.degrees(h['ry']), origin=(x, z)))
     e = -s
     for t in (-2.6, -0.2, 2.3):
         if r.random() < 0.7:
             x, z = h['at'](e * (h['L'] / 2 + 0.75), t + r.uniform(-0.4, 0.4))
             if clear(x, z, 0.3): put('op-shrub-%d' % r.randint(1, 3), x, z, r.uniform(0, 6.28), r.uniform(0.75, 1.15), r.randrange(256))
 for t in GD['things']: put(t[0] + ('+' if len(t) > 6 else ''), *t[1:6])
-posts += GD['posts']
+posts += GD['posts']; say(len(carsolid), 'cars;', nocar, 'drives with no room for theirs')
 # (by the homes you see through the black gates, from the photo: big dark tubs with palms in against the white one, and pots at the foot of the deck on the left)
 PART = 'n'
 for a, b, r_, h_, col, what, k_, t_ in ((8.15, -25.6, 0.42, 0.68, 'c:34383b', 'op-palm-2++', 0.62, 0), (8.25, -29.4, 0.38, 0.68, 'c:34383b', 'op-palm-1++', 0.7, 0), (8.3, -31.4, 0.27, 0.36, 'c:3b4045', 'posy+', 1.2, 20), (-7.75, -27.2, 0.3, 0.42, 'c:2b2e30', 'op-baytree+', 0.85, 0), (-8.6, -29.0, 0.24, 0.36, 'c:8d8f90', 'posy+', 1.3, 90), (-6.7, -30.2, 0.24, 0.36, 'c:a4583a', 'posy+', 1.2, 160), (-5.6, -33.0, 0.24, 0.36, 'c:cfc4ad', 'posy+', 1.3, 33), (-5.35, -36.8, 0.26, 0.36, 'c:a4583a', 'posy+', 1.2, 71)):

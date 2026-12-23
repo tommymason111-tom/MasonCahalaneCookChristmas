@@ -13,7 +13,7 @@ import { fxBus } from '../audio.js';
 import { fingerTip } from '../player.js';
 
 // where each car's screen is, in the car's own frame (carsin.py: the picture's middle, how far it leans back and turns to the driver, how big it is)
-const SCREENS = {
+export const SCREENS = {
   captur: { at: [0.004, 0.975, 0.446], tilt: 14, yaw: 9, w: 0.172, h: 0.218, off: 0.0018, px: [512, 648] },
   ecosport: { at: [0.012, 1.083, 0.468], tilt: 12, yaw: 13, w: 0.15, h: 0.0938, off: 0.0006, px: [640, 400], unit: true },      // (its own screen's the size of a phone, up in a peak: Karen's stuck a proper sat nav in front of it)
   juke: { at: [0.0004, 1.0599, 0.511], tilt: 12, yaw: 5, w: 0.188, h: 0.1175, off: 0.0016, px: [640, 400] },
@@ -61,13 +61,15 @@ export class SatNav {
   constructor(D) {
     this.D = D; const room = D.g.room; this.places = PLACES; let map = room.park ? PARK : null; if (!map && D.roads.length) { map = streetOf(D.roads); if (map) this.places = [{ ...PLACES[0], x: map.to.x, z: map.to.z, at: [map.to.x, map.to.z - 12] }]; }
     this.map = map ? new Roads(map) : null; this.to = 0; this.car = null; this.t = this.acc = 0; this.press_ = -1; this.pressT = -9; this.hot = -1; this.poses = {}; this.arm = {}; this.units = []; this.now = {}; this.icons = {};
-    if (this.map) for (const c of D.cars) if (c.in && SCREENS[c.id] && SCREENS[c.id].unit) { const u = c.unit = portable(SCREENS[c.id]); u.visible = !!c.by; c.body.add(u); this.units.push(u); }
+    for (const c of D.cars) this.fit(c);
   }
+  // (a sat nav stuck on in front of the car's own little screen. c.C.screen: a stolen car's, (the dream))
+  fit(c) { const S = c.C.screen || SCREENS[c.id]; if (!this.map || !c.in || !S || !S.unit) return; const u = c.unit = portable(S); u.visible = !!c.by; c.body.add(u); this.units.push(u); }
   get place() { return this.places[this.to]; }
 
   // ---------------------------------------------------------------- in and out of a car
   into(car) {
-    const S = SCREENS[car.id]; if (!this.map || !S || !car.in) return; if (this.car) this.out(); this.car = car; this.S = S;
+    const S = car.C.screen || SCREENS[car.id]; if (!this.map || !S || !car.in) return; if (this.car) this.out(); this.car = car; this.S = S;
     if (!this.cv) { this.cv = document.createElement('canvas'); this.g = this.cv.getContext('2d'); this.tex = new THREE.CanvasTexture(this.cv); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 8; this.m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ map: this.tex, toneMapped: false, fog: false })); this.m.name = 'sat nav'; }
     const [W, H] = S.px, r = S.w * 0.022; if (this.cv.width !== W || this.cv.height !== H) { this.tex.dispose(); this.cv.width = W; this.cv.height = H; }
     this.m.geometry.dispose(); this.m.geometry = rounded(S.w, S.h, r); this.m.rotation.set(-S.tilt * DEG, Math.PI + S.yaw * DEG, 0, 'YXZ'); this.m.position.set(...S.at).addScaledVector(_v.set(0, 0, 1).applyEuler(this.m.rotation), S.off); car.body.add(this.m);
