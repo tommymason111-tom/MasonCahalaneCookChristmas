@@ -331,6 +331,8 @@ function chimneys(D) {
 }
 
 // ================================================================ 20. CURTAINS IN THE BREEZE
+// how far open a door is, 0..1: one that swings by its angle, or one of Sandy Bay's by its t (0 shut, 1 open; the other way about for one built open: lowY false)
+const howOpen = (d) => { const u = Number.isFinite(d.angle) && Number.isFinite(d.closed) && Number.isFinite(d.openA) ? Math.abs(d.angle - d.closed) / Math.max(0.3, Math.abs(d.openA - d.closed)) : d.lowY === false ? 1 - d.t : d.t; return Number.isFinite(u) ? clamp(u, 0, 1) : 0; };
 function curtains(D) {
   const mats = new Set();
   D.scene.traverse(o => { if (!o.isMesh || o.userData.details) return; const m = o.material; if (!m || Array.isArray(m)) return; const bag = o.userData.bag || ''; if (/curtain|drape|lace|net/i.test(bag) || (m.map && m.map.userData && /curtain|lace|net/i.test(m.map.userData.kind || '')) || m.userData.curtain || m === (D.room.curtainMat)) mats.add(o); });
@@ -346,7 +348,7 @@ function curtains(D) {
     o.material.needsUpdate = true; }
   // the breeze: whichever outside door's open nearest you (and Tewkes's front door stands open)
   D.tick(() => { U.uT.value = D.t; let best = null, bd = 99, amp = 0;
-    for (const d of outside) { const open = clamp(Math.abs(d.angle - d.closed) / Math.max(0.3, Math.abs(d.openA - d.closed)), 0, 1); if (open < 0.1) continue; const p = worldPos(d.group, _v); const dd = p.distanceTo(D.cam); if (dd < bd) { bd = dd; best = p.clone(); amp = open; } }
+    for (const d of outside) { const open = howOpen(d); if (!(open >= 0.1)) continue; const p = worldPos(d.group, _v); const dd = p.distanceTo(D.cam); if (dd < bd) { bd = dd; best = p.clone(); amp = open; } }
     const fd = D.frontDoor; if (!best && fd && D.place === 'tewkes') { best = new THREE.Vector3(fd.x, 1, fd.z); amp = 0.6; }
     U.uAmp.value += ((best ? amp : 0) - U.uAmp.value) * 0.05; if (best) U.uDoor.value.copy(best); });
   return true;
