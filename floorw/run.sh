@@ -1,0 +1,3 @@
+#!/bin/bash
+# run.sh ROOT test.js LABEL args...
+S=/tmp/xm; R=$1; shift; cd $S/vrwork; NODE_PATH=$(npm root -g) WORK=$S/vrwork ROOT=$R DEV=${DEV:-pc} NODRAW=${NODRAW-1} NOTRACK=1 timeout ${TO:-58} node run.cjs $S/floorw/"$@"

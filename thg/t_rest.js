@@ -1,0 +1,17 @@
+// everything still drawn by the old code: each mesh that isn't a remade model, split into separate objects (pieces that touch), with where, how big, how many triangles
+const kit = require('/tmp/xm/floorw/kit2.js'), fs = require('fs');
+module.exports = async (o) => { const { log, args } = o, place = args[0], mode = args[1] || 'roam'; const pg = await kit.open({ ...o, place, mode, extra: '&tex=webp' });
+  const r = await pg.evaluate(async () => { const X = XM, T = X.THREE, R = X.room, out = [], signs = []; for (let i = 0; i < 20; i++) X.sim(1 / 30); X.scene.updateMatrixWorld(true); const v = new T.Vector3(), M = new T.Matrix4();
+    const skip = new Set(); for (const c of X.cast) c.group && c.group.traverse(q => skip.add(q)); for (const c of X.cast) for (const k of ['mesh', 'root', 'obj']) c[k] && c[k].traverse && c[k].traverse(q => skip.add(q));
+    let cl = [], T0 = 0, done = 0;
+    const inPark = (o) => { for (let p = o; p; p = p.parent) if (/park|estate/i.test(p.name || '')) return true; return false; };
+    X.scene.traverse(o => { if (!o.isMesh || skip.has(o) || o.isSkinnedMesh) return; const m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m || /^things|^park|hand|skin/i.test(m.name || '')) return; let vis = true; for (let p = o; p; p = p.parent) if (!p.visible) vis = false; const g = o.geometry, P = g.attributes.position; if (!P || inPark(o)) return; const I = g.index, n = I ? I.count : P.count; if (n > 900000) return;
+      if (o.userData.sign !== undefined) { v.setFromMatrixPosition(o.matrixWorld); signs.push([String(o.userData.sign).slice(0, 60), o.userData.size, [v.x, v.y, v.z].map(q => +q.toFixed(2)), vis]); return; }
+      const N = o.isInstancedMesh ? Math.min(o.count, 1) : 1; if (!N) return; const id = new Map(), par = [], of = new Int32Array(P.count); const find = a => { while (par[a] !== a) a = par[a] = par[par[a]]; return a; };
+      for (let i = 0; i < P.count; i++) { const k = Math.round(P.getX(i) * 2000) + ',' + Math.round(P.getY(i) * 2000) + ',' + Math.round(P.getZ(i) * 2000); let q = id.get(k); if (q === undefined) { q = par.length; par.push(q); id.set(k, q); } of[i] = q; }
+      const at = (i) => I ? I.getX(i) : i; for (let i = 0; i < n; i += 3) { const a = find(of[at(i)]), b = find(of[at(i + 1)]), c = find(of[at(i + 2)]); par[b] = a; par[find(c)] = find(a); }
+      const E = new Map(), C = g.attributes.color, mc = m.color ? m.color.getHexString() : ''; M.copy(o.matrixWorld); if (o.isInstancedMesh) { const q = new T.Matrix4(); o.getMatrixAt(0, q); M.multiply(q); }
+      for (let i = 0; i < n; i += 3) { const e0 = find(of[at(i)]); let e = E.get(e0); if (!e) { E.set(e0, e = { b: new T.Box3(), t: 0, c: '', m: (m.type || '').replace('Mesh', '').replace('Material', '') + (m.map ? '+map' : '') + (m.name ? ':' + m.name : ''), vis }); if (C) e.c = new T.Color().fromBufferAttribute(C, at(i)).multiply(m.color || new T.Color(1, 1, 1)).getHexString(); else e.c = mc; } e.t++; for (let j = 0; j < 3; j++) { v.fromBufferAttribute(P, at(i + j)).applyMatrix4(M); e.b.expandByPoint(v); } }
+      for (const e of E.values()) cl.push(e); });
+    return { signs, cl: cl.map(e => [e.b.min.x, e.b.min.y, e.b.min.z, e.b.max.x, e.b.max.y, e.b.max.z].map(q => +q.toFixed(3)).concat([e.t, e.c, e.m, e.vis ? 1 : 0])), zones: R.zones }; });
+  fs.writeFileSync(`/tmp/xm/det/rest_${place}_${mode}.json`, JSON.stringify(r)); log(place + ' ' + mode + ': signs ' + r.signs.length + ', pieces ' + r.cl.length); };

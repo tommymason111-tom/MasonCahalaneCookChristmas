@@ -1,0 +1,5 @@
+// opens a house in the pretend headset, ready to get in a car
+const kit = require('../mt/kit.js');
+module.exports.kit = kit;
+module.exports.open = async ({ fresh, url, log }, place = 'sandybay', store = null) => { const pg = await fresh(); pg.on('pageerror', e => log('ERR', (e.stack || String(e)).slice(0, 500))); if (store) await pg.addInitScript((s) => { try { if (!sessionStorage.once) { sessionStorage.once = 1; for (const k in s) localStorage.setItem(k, s[k]); } } catch (e) {} }, store); await pg.goto(url(`?go=1&q=medium&me=charli&place=${place}&mode=roam`));
+  await pg.waitForFunction(() => { const v = document.getElementById('enter-vr'); return v && !v.hidden && document.body.classList.contains('ready'); }, null, { timeout: 120000 }); await pg.evaluate(() => document.getElementById('enter-vr').click()); await pg.waitForFunction(() => window.XM && !__app.waiting && XM.renderer.xr.isPresenting && __app.ui && __app.ui.made, null, { timeout: 100000 }); await kit.put(pg); return pg; };

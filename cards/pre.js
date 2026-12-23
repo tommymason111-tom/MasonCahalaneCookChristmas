@@ -1,0 +1,1 @@
+const D = XM.driving; if (D) for (const c of D.cars) if (/eco|karen/i.test(c.id + (c.C && c.C.own))) { c.x = c.home.x + (XM.room.park ? 40 : 0); if (!XM.room.park) c.group.visible = false; else c.set(); }

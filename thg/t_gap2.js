@@ -1,0 +1,2 @@
+const kit = require('/tmp/xm/floorw/kit2.js');
+module.exports = async (o) => { const { log, args } = o, pg = await kit.open({ ...o, place: 'sandybay' }); for (const a of args[0].split(';')) log('\n' + a + '\n' + await pg.evaluate(async ([X, Z]) => { const P = XM.room.park; await P.near(X, Z, 60); let t = ''; for (let z = Z - 12; z <= Z + 12; z += 1) { for (let x = X - 20; x <= X + 20; x += 1) { const v = P.road(x, z); t += v > 1.6 ? '.' : v > 1 ? '1' : v > 0.4 ? 'o' : v > 0 ? '+' : '#'; } t += '\n'; } return t; }, a.split(',').map(Number))); };
