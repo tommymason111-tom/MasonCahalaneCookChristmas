@@ -12,9 +12,8 @@ SLAB = [(49.9, -20.3), (61.0, -22.6), (60.4, -29.5), (51.4, -31)]
 KEEP = [(-12, 27), (-22, 8), (-20, -18), (9, -20), (24, -24), (31, -64), (52, -64), (62, -33), (68, -20), (66, 8), (62, 25), (20, 27), (12, 21), (1, 21)]      # (nothing else grows here)
 CARS = [(33.1, -21.2, -1.45, 0x129), (17.3, -20.2, 1.62, 0x116), (17.0, -23.4, 1.55, 0x122), (22.5, -29.8, 1.66, 0x134)]      # (the car park: a blue one, a black one, a silver one behind it, a dark blue-grey one)
 # The trees, from the photos: which kind, where (this frame), how big against the model (a poplar's 10 m tall at 1, a weeping willow 8, a sage 3.9), its shade 0-255
-TREES = [('pk-poplar', 65.5, -18.0, 1.64, 120), ('pk-poplar', 64.5, -15.3, 1.42, 80),      # (the big pair at the left end)
-         ('pk-poplar', 64.8, -13.3, .67, 80), ('pk-poplar', 64.3, -10.0, .66, 120), ('pk-poplar', 64.2, -6.2, .89, 160), ('pk-poplar', 63.0, -4.3, .9, 60),
-         ('pk-poplar', 63.4, -2.5, 1.32, 200), ('pk-poplar', 63.6, -.3, 1.16, 120), ('pk-poplar', 63.9, 1.5, .84, 60),      # (the broad clump in the middle)
-         ('pk-poplar', 63.6, 4.3, 1.1, 90),
-         ('pk-weep', -2.4, 19.8, 1.4, 170), ('pk-weep', -7.2, 29.5, 1.38, 110), ('pk-weep', -4.5, 40.5, 1.4, 80), ('pk-weep', 42.0, -55.5, 1.85, 40),
-         ('pk-sage', -14.8, -12.6, 1.7, 128), ('pk-birch', 7.2, -18.6, 1.25, 60), ('pk-willow', 21.6, 18.0, .5, 60), ('pk-willow', 16.5, -55.5, .95, 110)]
+TREES = [('pk-poplar', 65.2, -19.4, 1.69, 120), ('pk-poplar', 64.6, -17.2, 1.5, 80),      # (the big pair at the left end, one mass 7.6 m across; then each one along the row as it was measured from the photo)
+         ('pk-poplar', 66.9, -15.2, .5, 80), ('pk-poplar', 64.6, -13.7, .65, 120), ('pk-poplar', 64.2, -10.0, .59, 160), ('pk-poplar', 63.9, -7.7, .9, 60), ('pk-poplar', 63.6, -5.3, .56, 200),
+         ('pk-poplar', 63.8, -3.4, 1.31, 120), ('pk-poplar', 64.4, -1.3, 1.12, 60), ('pk-poplar', 63.6, 1.1, .55, 90), ('pk-poplar', 63.9, 4.1, 1.09, 150),
+         ('pk-weep', -3.4, 18.6, 1.46, 170), ('pk-weep', -7.2, 29.5, 1.38, 110), ('pk-weep', -4.5, 40.5, 1.4, 80), ('pk-weep', 42.0, -55.5, 1.85, 40),
+         ('pk-sage', -24.6, -8.7, 2.55, 128), ('pk-birch', 7.2, -18.6, 1.25, 60), ('pk-willow', 21.6, 18.0, .5, 60), ('pk-willow', 16.5, -55.5, .95, 110)]
