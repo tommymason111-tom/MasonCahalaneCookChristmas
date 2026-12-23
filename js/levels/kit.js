@@ -338,7 +338,7 @@ export class Kit {
         const c = room.camera; if (!c) return;
         c.getWorldPosition(cam);
         if ((t -= dt) <= 0) { t = 0.2;
-          want = lights.map(L => { const at = L.l.position.distanceTo(cam); return { L, d: L.only ? (at < L.only ? -1 : 1e9) : Math.max(0, at - L.l.distance * 0.75) }; }).filter(o => o.d < 1e8).sort((a, b) => a.d - b.d).slice(0, N).map(o => o.L); }
+          want = lights.map(L => { const at = L.l.position.distanceTo(cam); return { L, d: L.only ? (at < L.only ? -1 : 1e9) : Math.max(0, at - L.l.distance * 0.75) }; }).filter(o => o.d < 1e8).sort((a, b) => a.d - b.d).filter((o, i) => i === 0 || o.d >= 0).slice(0, N).map(o => o.L); }
         for (const p of pool) if (p.userData.src && !want.includes(p.userData.src)) p.userData.leaving = true;
         for (const L of want) if (!pool.some(p => p.userData.src === L)) { const free = pool.find(p => !p.userData.src) || pool.find(p => p.userData.leaving && p.userData.w < 0.05); if (free) { free.userData.src = L; free.userData.leaving = false; free.userData.w = 0; } }
         for (const p of pool) { const L = p.userData.src; if (!L) { p.intensity = 0; continue; }
