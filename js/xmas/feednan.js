@@ -497,6 +497,7 @@ body.nh-on #hud-toast { top: max(250px, calc(env(safe-area-inset-top) + 240px)) 
 #nh-gps .mn { display: flex; align-items: center; gap: 10px; padding: 8px 10px 6px; }
 #nh-gps .ar { flex: none; width: 44px; height: 44px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #3a7bff, #1747b8); box-shadow: inset 0 -3px 0 rgba(0,0,0,0.25), 0 0 0 2px rgba(255,255,255,0.25); display: flex; align-items: center; justify-content: center; }
 #nh-gps.nan .ar { background: radial-gradient(circle at 40% 35%, #ffcf5a, #e08a12); } #nh-gps.dz .ar { background: radial-gradient(circle at 40% 35%, #ff6b8a, #c4234a); }
+#nh-gps.mini .mn { display: none; } #nh-gps.mini + #nh-want + #nh-dzb { width: min(440px, calc(100% - 84px)); }      /* (giving someone a hand: the red banner says it all, so what's above it folds up and their speech bubble's clear of it) */
 #nh-gps .ar i { display: block; width: 26px; height: 26px; transition: transform 0.15s linear; }
 #nh-gps .tx { min-width: 0; flex: 1; }
 #nh-gps .l1 { font: 900 15px/1.2 var(--fh); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -566,7 +567,7 @@ class NhUI {
     clearTimeout(this.wantT); this.wantT = later(() => w.classList.remove('on'), secs * 1000);
   }
   place(el) { const r = this.el.gps.getBoundingClientRect(); el.style.top = Math.round(r.bottom + 8) + 'px'; }
-  banner(html) { const b = this.el.dzb; if (!html) { if (!b.hidden) b.hidden = true; this.cache.dzb = null; return; } if (this.cache.dzb !== html) { this.cache.dzb = html; b.innerHTML = html; } b.hidden = false; this.place(b); }
+  banner(html) { const b = this.el.dzb; if (!html) { if (!b.hidden) b.hidden = true; this.cache.dzb = null; return; } if (this.cache.dzb !== html) { this.cache.dzb = html; b.innerHTML = html; } if (b.hidden) { clearTimeout(this.wantT); this.el.want.classList.remove('on'); } b.hidden = false; this.place(b); }
   action(text, fn) { const a = this.el.act; if (!text) { if (!a.hidden) a.hidden = true; this.onAct = null; this.cache.act = null; return; } this.onAct = fn; if (this.cache.act !== text) { this.cache.act = text; a.textContent = text; } a.hidden = false; }
   dispose() { clearTimeout(this.wantT); this.root.remove(); document.body.classList.remove('nh-on', 'nh-modal'); }
 }
@@ -968,7 +969,7 @@ export class Hangry {
     else { const k = this.often, s = Math.max(0, Math.ceil(this.dzNext / (k || 1))); l3 = wantedHeld || !k ? '' : `🙋 Someone needs a hand in <b>${mmss(s)}</b>`; l3c = s <= 5 ? 'soon' : ''; }
     if (!goal) G.ang = null;
     this.ui.meter(h.v, st, this.clock, h.v >= 1);
-    this.ui.gps(G.ang, l1, l2, l3, kind, l3c);
+    this.ui.gps(G.ang, l1, l2, l3, dw && !wantedHeld && !(goal && G.dist > 3) ? 'dz mini' : kind, l3c);
     if (dw && !wantedHeld && !g.renderer.xr.isPresenting) { const f = dz.who(); this.ui.banner(`${f === 'teddy' ? '<span style="font-size:26px">🐩</span>' : `<img src="${faceURL(f)}" alt="">`}<span><b>${esc(dw.line)}</b>${dw.how ? `<small>${esc(dw.how)}</small>` : ''}</span>`); this.ui.action(dw.btn, () => dz.act()); } else { this.ui.banner(null); this.ui.action(null); }
     // (in the headset the page isn't there: a card over Nan's head, fairy lights on the floor and a sign (vrhouse.js))
     const vr = g.renderer.xr.isPresenting && g.vr; if (vr) this.vrCards(vr, dt, { st, j, kind, goal, G, dz, dw, dzt, wantedHeld, edible, tgtDoor, near });
