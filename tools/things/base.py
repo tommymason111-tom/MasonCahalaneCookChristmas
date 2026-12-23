@@ -415,11 +415,12 @@ def finish(T, quick=False):
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=math.radians(T.get('unwrap', 62)), island_margin=0.0, area_weight=0.6, correct_aspect=False, scale_to_bounds=False); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.average_islands_scale()
     tx = [float(m.get('texel', 1)) if m else 1.0 for m in me.materials]
     if len(set(tx)) > 1: bpy.ops.object.mode_set(mode='OBJECT'); _boost(me, tx); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT')
+    # (fitted by their boxes: following every outline took nine tenths of the time and filled hardly any more of the picture)
     # (packed wearing nothing: Blender squashes the lot to suit the shape of whatever label the first face wears)
     bpy.ops.object.mode_set(mode='OBJECT'); own = list(me.materials); plain = bpy.data.materials.new('_plain')
     for i in range(len(own)): me.materials[i] = plain
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT')
-    bpy.ops.uv.pack_islands(rotate=True, margin=2.5 / T['tex'], margin_method='FRACTION', shape_method='CONCAVE' if len(me.polygons) < 6000 else 'AABB'); bpy.ops.object.mode_set(mode='OBJECT')
+    bpy.ops.uv.pack_islands(rotate=True, margin=2.5 / T['tex'], margin_method='FRACTION', shape_method='CONCAVE' if len(me.polygons) < 400 else 'AABB'); bpy.ops.object.mode_set(mode='OBJECT')
     for i, q in enumerate(own): me.materials[i] = q
     # baked
     sz = T['tex']; img = {}; cage = T['cage'] or big * 0.02; halves = []
