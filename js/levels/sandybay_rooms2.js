@@ -5,7 +5,8 @@
 // sliding wardrobes, the divan with the ditsy floral duvet, the satin runner, the pink corduroy cushions, the grey
 // eyelet curtains and vertical blinds, the radiator with the airer over it, the telly in the corner, the heart on the door).
 // Built at floor level (y = 0). The textured / shiny parts go into the level's Bag by key (one draw each).
-import { has, stand, instead } from './stand.js';
+import { has, stand, instead, LAMP_SHADE } from './stand.js';
+import { dress } from './wearing.js';
 import { size as sizeOf } from '../things.js';
 import { parts as thingParts } from '../things.js';
 import * as THREE from 'three';
@@ -14,7 +15,7 @@ import { part, sph } from '../geo.js';
 import { metreUV } from './sandybay_estate.js';
 import { bulb, flameTex } from './sandybay_props.js';
 import * as TX from './sandybay_tex.js';
-import { rbox, bag, chromeBox, chromeCyl, inside, basis, P, drawnCurtain, curtainPole } from './sandybay_rooms.js';
+import { rbox, bag, chromeBox, chromeCyl, inside, basis, P, drawnCurtain, curtainPole, plated } from './sandybay_rooms.js';
 
 // (a loose thing you can pick up, when the level asks for them: see room.loose)
 const LZ = (loose, kind, name, mass, fn) => loose ? loose(kind, name, mass, fn) : fn();
@@ -216,7 +217,7 @@ export function backDoorLeaf({ k, glassQuad }, hx, hz, ang, w, { h = 2.02, t = 0
   for (const [y0, y1] of [[0.2, 0.93], [1.07, h - 0.12]]) { for (const n of [-0.012, 0.012]) glassQuad(W2(0.12, y0, n), W2(w - 0.12, y0, n), W2(w - 0.12, y1, n), W2(0.12, y1, n));
     for (let y = y1 - 0.02; y > y0 + 0.01; y -= 0.025) P(k, new THREE.BoxGeometry(w - 0.26, 0.003, 0.018).rotateX(0.4).translate(w / 2, y, 0), 0xa3a8ad, M);
     P(k, new THREE.BoxGeometry(w - 0.24, 0.025, 0.02).translate(w / 2, y1 - 0.0125, 0), 0xb4b8bc, M); }
-  for (const s of [-1, 1]) { box(0.035, 0.2, 0.012, w - 0.08, 1.05, s * (t / 2 + 0.006), WH); box(0.13, 0.025, 0.03, w - 0.13, 1.1, s * (t / 2 + 0.03), 0xf2f2f0); }
+  if (!plated()) for (const s of [-1, 1]) { box(0.035, 0.2, 0.012, w - 0.08, 1.05, s * (t / 2 + 0.006), WH); box(0.13, 0.025, 0.03, w - 0.13, 1.1, s * (t / 2 + 0.03), 0xf2f2f0); }
 }
 // white VERTICAL BLINDS in a window (axis 'x' = along x at z = c, d = the room side), a little scalloped chain along the bottom
 export function verticalBlind({ k }, axis, c, a0, a1, yTop, yBot, d) {
@@ -229,6 +230,7 @@ export function verticalBlind({ k }, axis, c, a0, a1, yTop, yBot, d) {
 // a white wire clothes AIRER hooked over a radiator top (axis 'x' = radiator along x at z = c, d = the room side; y = the
 // radiator's top)
 export function airer({ k }, axis, c, a, w, d, y) {
+  if (Math.abs(w - 0.9) < 0.02 && stand(k, 'sc-airer', ...(axis === 'x' ? [a, y, c, d > 0 ? 0 : Math.PI] : [c, y, a, d * Math.PI / 2]))) return;
   const B = (ww, h, t, aa, yy, off) => axis === 'x' ? k.box(ww, h, t, aa, yy, c + d * off, 0xf6f6f4) : k.box(t, h, ww, c + d * off, yy, aa, 0xf6f6f4);
   for (let i = 0; i < 6; i++) B(w, 0.006, 0.006, a, y + 0.02 - i * 0.004, 0.1 + i * 0.045);
   for (const s of [-1, 1]) { B(0.006, 0.006, 0.28, a + s * w / 2, y + 0.01, 0.2); B(0.006, 0.12, 0.006, a + s * w / 2, y - 0.04, 0.06); B(0.006, 0.2, 0.006, a + s * w / 2, y - 0.08, 0.33); }
@@ -270,6 +272,7 @@ export function greyChair({ k }, x, z, ry) { instead(k, 'sb-chair', [x, 0, z, ry
 // glass shelf under it; bracket = on an arm out from a corner
 export function wallTV({ k, glassQuad }, axis, c, a, y, d, { w = 0.72, h = 0.43, shelf = false, out = 0.05 } = {}) {
   const B = (ww, hh, t, aa, yy, off, col) => axis === 'x' ? k.box(ww, hh, t, aa, yy, c + d * off, col) : k.box(t, hh, ww, c + d * off, yy, aa, col);
+  if (w === 0.6 && !shelf && axis === 'x' && stand(k, 'sc-tv', a, y, c, d > 0 ? 0 : Math.PI)) return;      // (the bedroom's)
   B(0.2, 0.2, out, a, y, out / 2, 0x1a1a1c); B(w, h, 0.045, a, y, out + 0.022, 0x111213); B(w - 0.03, h - 0.03, 0.002, a, y, out + 0.046, 0x1c2026);
   B(w * 0.3, h * 0.25, 0.001, a - w * 0.15, y + h * 0.18, out + 0.0475, 0x2a3038);
   if (shelf) { const sy = y - h / 2 - 0.12; const q = (o0, o1, aa0, aa1) => axis === 'x' ? glassQuad([aa0, sy, c + d * o0], [aa1, sy, c + d * o0], [aa1, sy, c + d * o1], [aa0, sy, c + d * o1]) : glassQuad([c + d * o0, sy, aa0], [c + d * o0, sy, aa1], [c + d * o1, sy, aa1], [c + d * o1, sy, aa0]);
@@ -285,9 +288,11 @@ export function mirrorSlides({ k, W, opener }, xw, xf, z0, z1, h) {
     // the first bay hollow: a rail of Nan's clothes, a shelf of jumpers, shoe boxes
     const IN = 0xf2f0ec; k.box(0.02, h, b1 - z0, xw + d * 0.01, h / 2, (z0 + b1) / 2, IN); k.box(dep, 0.02, b1 - z0, cx, 0.03, (z0 + b1) / 2, IN); k.box(dep, h - 0.12, 0.02, cx, (h - 0.12) / 2, b1 - 0.01, IN); k.box(dep, 0.02, b1 - z0, cx, 1.85, (z0 + b1) / 2, IN);
     chromeCyl(W, 0.012, b1 - z0 - 0.06, cx, 1.72, (z0 + b1) / 2, [Math.PI / 2, 0, 0], 10);
+    const RY = d * Math.PI / 2, ZM = (z0 + b1) / 2;      // (Nan's dresses, blouses and cardigans on their hangers; her jumpers folded; her shoe boxes)
+    instead(k, ['sc-robe', 'sc-jumpers', 'sc-shoeboxes'], [[cx, 1.72, ZM, RY], [cx, 1.86, ZM, RY], [cx, 0.04, z0 + 0.2, RY]], () => {
     for (let i = 0; i < 9; i++) { const z = z0 + 0.08 + i * (b1 - z0 - 0.16) / 8, L = 0.6 + (i % 3) * 0.25; k.parts.push(part(rbox(0.4, L, 0.06, 0.02), [0xb3142a, 0xe8d8c8, 0x5a6a8a, 0xc87a9a, 0x2a2a2e, 0xd8c098][i % 6], [cx, 1.68 - L / 2, z])); }
     for (let i = 0; i < 4; i++) k.box(0.34, 0.08, 0.3, cx, 1.9 + i * 0.085, (z0 + b1) / 2 + (i % 2 ? 0.1 : -0.1), [0xd8c8b8, 0x8a8e92, 0xc8a8b8, 0xf2f2ee][i]);
-    for (let i = 0; i < 3; i++) { k.box(0.32, 0.14, 0.22, cx, 0.11 + i * 0.145, z0 + 0.2, [0xe8e0d0, 0x2a2a2e, 0xc8102e][i]); k.box(0.326, 0.03, 0.226, cx, 0.165 + i * 0.145, z0 + 0.2, [0xd8d0c0, 0x1a1a1e, 0xa80a1e][i]); }      // shoe boxes, their lids
+    for (let i = 0; i < 3; i++) { k.box(0.32, 0.14, 0.22, cx, 0.11 + i * 0.145, z0 + 0.2, [0xe8e0d0, 0x2a2a2e, 0xc8102e][i]); k.box(0.326, 0.03, 0.226, cx, 0.165 + i * 0.145, z0 + 0.2, [0xd8d0c0, 0x1a1a1e, 0xa80a1e][i]); } });      // shoe boxes, their lids
   } else k.box(dep, h, len, cx, h / 2, m, 0xe8e6e2, { block: true });
   k.box(0.07, 0.1, len, xf - d * 0.02, h - 0.05, m, 0xf6f6f4); k.box(0.07, 0.02, len, xf - d * 0.02, 0.01, m, 0xc8ccd0);
   const n = 3, pw = len / n + 0.03;
@@ -321,15 +326,16 @@ export function nanBed({ k, W, loose }, x, zh, fd, { w = 1.6, l = 2.0 } = {}) {
 }
 // a grey 3-drawer chest against a wall along x (at z = c, facing d): a little lamp, toiletries, a round mirror on a stand
 export function greyChest({ k, W, opener }, c, a, d, { w = 0.8, dep = 0.42, h = 0.78 } = {}) {
-  const z = c + d * dep / 2; if (opener) { k.box(w, 0.53, dep, a, 0.265, z, 0x8a8c8e, { block: true, collide: true }); k.box(w, 0.02, dep, a, h - 0.01, z, 0x8a8c8e, { collide: true }); for (const s2 of [-1, 1]) k.box(0.02, h - 0.53, dep, a + s2 * (w / 2 - 0.01), (h + 0.53) / 2, z, 0x8a8c8e); k.box(w, h - 0.53, 0.02, a, (h + 0.53) / 2, c + d * 0.01, 0x7a7c7e); } else k.box(w, h, dep, a, h / 2, z, 0x8a8c8e, { block: true, collide: true });
-  for (let i = 0; i < 3; i++) { const y = 0.1 + i * 0.23 + 0.11, front = () => { k.box(w - 0.04, 0.21, 0.012, a, y, c + d * (dep + 0.006), 0x969899); chromeBox(W, 0.14, 0.014, 0.02, a, y + 0.05, c + d * (dep + 0.022)); };
-    if (opener && i === 2) opener('a drawer', [a, y, c + d * dep], { slide: [0, 0, d * 0.32] }, () => { front(); const D = dep - 0.06; k.box(w - 0.08, 0.012, D, a, y - 0.09, c + d * (dep - D / 2), 0xe6e4df); for (const s2 of [-1, 1]) k.box(0.012, 0.15, D, a + s2 * (w / 2 - 0.05), y - 0.02, c + d * (dep - D / 2), 0xe6e4df);
+  const z = c + d * dep / 2, FACE = d > 0 ? 0 : Math.PI, REAL = opener && has(['sc-chest', 'sc-chest-drawer']);
+  instead(k, REAL ? 'sc-chest' : '', [a, 0, z, FACE], () => { if (opener) { k.box(w, 0.53, dep, a, 0.265, z, 0x8a8c8e, { block: true, collide: true }); k.box(w, 0.02, dep, a, h - 0.01, z, 0x8a8c8e, { collide: true }); for (const s2 of [-1, 1]) k.box(0.02, h - 0.53, dep, a + s2 * (w / 2 - 0.01), (h + 0.53) / 2, z, 0x8a8c8e); k.box(w, h - 0.53, 0.02, a, (h + 0.53) / 2, c + d * 0.01, 0x7a7c7e); } else k.box(w, h, dep, a, h / 2, z, 0x8a8c8e, { block: true, collide: true }); k.box(w + 0.02, 0.025, dep + 0.02, a, h + 0.0125, z, 0x9a9c9e); });
+  for (let i = 0; i < 3; i++) { if (REAL && i < 2) continue; const y = 0.1 + i * 0.23 + 0.11, front = () => { k.box(w - 0.04, 0.21, 0.012, a, y, c + d * (dep + 0.006), 0x969899); chromeBox(W, 0.14, 0.014, 0.02, a, y + 0.05, c + d * (dep + 0.022)); };
+    if (opener && i === 2) { const leaf = opener('a drawer', [a, y, c + d * dep], { slide: [0, 0, d * 0.32] }, () => { front(); const D = dep - 0.06; k.box(w - 0.08, 0.012, D, a, y - 0.09, c + d * (dep - D / 2), 0xe6e4df); for (const s2 of [-1, 1]) k.box(0.012, 0.15, D, a + s2 * (w / 2 - 0.05), y - 0.02, c + d * (dep - D / 2), 0xe6e4df);
       for (let j = 0; j < 6; j++) k.parts.push(part(rbox(0.12, 0.05, 0.1, 0.02), [0xf4f0f2, 0xc87a9a, 0x8a8e92, 0xe8d8c8, 0x2a2a2e, 0xb3142a][j], [a - 0.25 + (j % 3) * 0.2, y - 0.055, c + d * (dep - 0.12 - Math.floor(j / 3) * 0.14)])); });
+      if (REAL) dress(leaf, [['sc-chest-drawer', 0, 0, 0, FACE]]); }
     else front(); }
-  k.box(w + 0.02, 0.025, dep + 0.02, a, h + 0.0125, z, 0x9a9c9e);
-  const y = h + 0.025; k.cyl(0.05, 0.06, 0.2, a - w * 0.32, y + 0.1, z, 0xf2f2f0, 12); k.cyl(0.1, 0.13, 0.14, a - w * 0.32, y + 0.27, z, 0xf6f0e4, 16); k.lamp(a - w * 0.32, y + 0.24, z, 0xffe6b8, 0.0, true);
+  const y = h + 0.025, LK = 0.74; instead(k, ['lamp-base', 'lamp-shade', 'sc-dresser', 'sc-standmirror'], [[a - w * 0.32, y, z, 0.3, { k: LK }], [a - w * 0.32, y + LAMP_SHADE * LK, z, 0.3, { k: LK }], [a, y, z, FACE], [a + w * 0.33, y, z, FACE]], () => { k.cyl(0.05, 0.06, 0.2, a - w * 0.32, y + 0.1, z, 0xf2f2f0, 12); k.cyl(0.1, 0.13, 0.14, a - w * 0.32, y + 0.27, z, 0xf6f0e4, 16); k.lamp(a - w * 0.32, y + 0.24, z, 0xffe6b8, 0.0, true);
   [[0.05, 0x2a6a9a, 0.12], [0.1, 0xf4f4f2, 0.16], [0.15, 0xc8508a, 0.1], [0.2, 0x1a1a1a, 0.14]].forEach(([u, col, hh]) => k.cyl(0.022, 0.022, hh, a + u, y + hh / 2, z - d * 0.08, col, 10));
-  chromeCyl(W, 0.008, 0.18, a + w * 0.33, y + 0.09, z, null, 8); bag(W, 'mirror', new THREE.CylinderGeometry(0.09, 0.09, 0.006, 24).rotateX(Math.PI / 2), [a + w * 0.33, y + 0.26, z]); k.parts.push(part(new THREE.TorusGeometry(0.092, 0.006, 6, 24), 0xd8d8d8, [a + w * 0.33, y + 0.26, z]));
+  chromeCyl(W, 0.008, 0.18, a + w * 0.33, y + 0.09, z, null, 8); bag(W, 'mirror', new THREE.CylinderGeometry(0.09, 0.09, 0.006, 24).rotateX(Math.PI / 2), [a + w * 0.33, y + 0.26, z]); k.parts.push(part(new THREE.TorusGeometry(0.092, 0.006, 6, 24), 0xd8d8d8, [a + w * 0.33, y + 0.26, z])); });
   k.spawns.push(new THREE.Vector3(a + 0.05, y + 0.06, z + d * 0.08));
 }
 // a little white wooden heart hanging on a door lever by a pink ribbon (pos = where it hangs; ry = the way it faces)

@@ -5,6 +5,8 @@ import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { part, sph, cyl } from '../geo.js';
 import { has, stand, instead, LAMP_SHADE } from './stand.js';
+import { dress } from './wearing.js';
+import { curtainPole, plated } from './sandybay_rooms.js';
 
 export const OAK = 0xb98a4e, OAKD = 0x9a7040, CHAR = 0x3a3d42, STONE = 0x8e8f8c, CHROME = 0xd2d6da, BLK = 0x1a1b1d, WHITE = 0xf7f7f5;
 const rbox = (w, h, d, r = 0.04) => new RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2 - 0.001, h / 2 - 0.001, d / 2 - 0.001));
@@ -238,6 +240,7 @@ export function globePendant(k, x, z, top, y) {
 export function radiator(k, axis, c, a, w, d, { y = 0.42, h = 0.5 } = {}) {
   { const o = axis === 'x' ? { x: a, y, z: c + d * 0.06, nx: 0, nz: d, ux: 1, uz: 0 } : { x: c + d * 0.06, y, z: a, nx: d, nz: 0, ux: 0, uz: 1 }; Object.assign(o, { w, h, top: y + h / 2 }); (k.radA = k.radA || []).push(o); (k.anchorPts = k.anchorPts || []).push(o); }      // (room.anchors.radiators)
   const B = (ww, hh, t, aa, yy, off, col) => axis === 'x' ? k.box(ww, hh, t, aa, yy, c + d * off, col) : k.box(t, hh, ww, c + d * off, yy, aa, col);
+  if (Math.abs(w - 1) < 0.02 && Math.abs(y - 0.42) < 0.01 && stand(k, 'sc-radiator', ...(axis === 'x' ? [a, 0, c, d > 0 ? 0 : Math.PI] : [c, 0, a, d * Math.PI / 2]))) return;
   B(w, h, 0.06, a, y, 0.06, 0xf4f4f2); for (let i = 1; i < Math.round(w / 0.08); i++) B(0.006, h - 0.04, 0.005, a - w / 2 + i * 0.08, y, 0.092, 0xdcdcd8);
   B(0.03, 0.06, 0.03, a + w / 2 + 0.02, y - h / 2 - 0.02, 0.05, CHROME);
 }
@@ -257,14 +260,16 @@ export function openDoor(k, hx, hz, alongX, sign, w, { col = WHITE, h = 2.03, le
     const pc = new THREE.Color(col).multiplyScalar(col === WHITE ? 0.97 : 1.25).getHex();      // (the raised panels: a shade off the door's own colour)
     for (const [py, ph] of [[0.55, 0.7], [1.45, 0.8]]) B(w - 0.24, ph, 0.046, w / 2, py, pc);
   }
-  for (const s2 of [-1, 1]) { B(0.12, 0.02, 0.02, w - 0.12, 1.02, lever, s2 * 0.04); B(0.05, 0.08, 0.012, w - 0.07, 1.02, lever, s2 * 0.026); B(0.03, 0.025, 0.006, w - 0.07, 0.94, 0x2a2a2a, s2 * 0.026); }   // levers, roses, keyholes
-  for (const y of [0.22, 1.0, 1.82]) { B(0.03, 0.1, 0.05, 0.0, y, 0x8a8e92); k.parts.push(part(new THREE.CylinderGeometry(0.009, 0.009, 0.11, 6), 0x8a8e92, [...[at(0)[0], y, at(0)[1]]])); }   // hinges
+  if (!(glazed && plated())) for (const s2 of [-1, 1]) { B(0.12, 0.02, 0.02, w - 0.12, 1.02, lever, s2 * 0.04); B(0.05, 0.08, 0.012, w - 0.07, 1.02, lever, s2 * 0.026); B(0.03, 0.025, 0.006, w - 0.07, 0.94, 0x2a2a2a, s2 * 0.026); }   // levers, roses, keyholes
+  if (!(glazed && plated())) for (const y of [0.22, 1.0, 1.82]) { B(0.03, 0.1, 0.05, 0.0, y, 0x8a8e92); k.parts.push(part(new THREE.CylinderGeometry(0.009, 0.009, 0.11, 6), 0x8a8e92, [...[at(0)[0], y, at(0)[1]]])); }   // hinges
 }
 // floor-length curtains (pleated) either side of an opening on a chrome pole. axis 'x' = on a wall along x at z = c,
 // d = the room side; a0..a1 = the opening
 export function curtains(k, axis, c, a0, a1, d, top, { col = 0x8f9396, col2 = 0xc9a03a, y0 = 0.015 } = {}) {
   const B = (w, h, t, a, y, off, cl) => axis === 'x' ? k.box(w, h, t, a, y, c + d * off, cl) : k.box(t, h, w, c + d * off, y, a, cl);
   const at = (a, off) => axis === 'x' ? [a, c + d * off] : [c + d * off, a];
+  // (the spare room's: one pleated curtain, its rings on a chrome pole, stood either side)
+  if (col === 0xf0e2b4 && has(['sc-curtain', 'sc-finial']) && k.bag) { const ry = axis === 'x' ? (d > 0 ? 0 : Math.PI) : d * Math.PI / 2, P = (a, y) => axis === 'x' ? [a, y, c - d * 0.03, ry] : [c - d * 0.03, y, a, ry]; stand(k, 'sc-curtain', ...P(a0 - 0.13, top - 2.27)); stand(k, 'sc-curtain', ...P(a1 + 0.13, top - 2.27)); curtainPole({ k, W: k.bag }, axis, c + d * 0.09, a0 - 0.42, a1 + 0.42, top, d); return; }
   B(a1 - a0 + 0.8, 0.025, 0.025, (a0 + a1) / 2, top, 0.12, CHROME);
   for (const a of [a0 - 0.4, a1 + 0.4]) { B(0.06, 0.05, 0.05, a, top, 0.12, CHROME); B(0.02, 0.06, 0.12, a, top, 0.06, CHROME); }       // finials, brackets
   const dark = new THREE.Color(col).multiplyScalar(0.84).getHex(), H = top - 0.045 - y0;      // (y0: where they stop: the floor, or just above a unit under the window)
@@ -316,15 +321,17 @@ export function bedside(k, x, z, ry, { lamp = true, opener = null, n = 0, loose 
   if (!opener) { B(0.45, 0.5, 0.4, 0, 0.3, 0, OAK); B(0.45, 0.05, 0.4, 0, 0.03, 0, 0x2a2a2a);
     for (const y of [0.2, 0.42]) { B(0.42, 0.005, 0.01, 0, y + 0.1, 0.2, OAKD); B(0.12, 0.012, 0.02, 0, y, 0.205, BLK); } }
   else {      // TWO DRAWERS THAT OPEN: a hollow oak carcass, each drawer a tray with something in it
-    const IN = 0xd8c49a; B(0.45, 0.05, 0.4, 0, 0.03, 0, 0x2a2a2a); B(0.45, 0.02, 0.4, 0, 0.54, 0, OAK); B(0.45, 0.02, 0.38, 0, 0.065, -0.01, OAK);
-    for (const s2 of [-1, 1]) B(0.02, 0.47, 0.4, s2 * 0.215, 0.305, 0, OAK); B(0.41, 0.47, 0.02, 0, 0.305, -0.19, OAKD); B(0.41, 0.015, 0.36, 0, 0.3, -0.01, IN);
+    const IN = 0xd8c49a, SOCKS = 'sc-drawer-c', BITS = n < 2 ? 'sc-drawer-a' : 'sc-drawer-b', REAL = has(['sc-bedside', SOCKS, BITS]);
+    instead(k, REAL ? 'sc-bedside' : '', [x, 0, z, ry], () => { B(0.45, 0.05, 0.4, 0, 0.03, 0, 0x2a2a2a); B(0.45, 0.02, 0.4, 0, 0.54, 0, OAK); B(0.45, 0.02, 0.38, 0, 0.065, -0.01, OAK);
+    for (const s2 of [-1, 1]) B(0.02, 0.47, 0.4, s2 * 0.215, 0.305, 0, OAK); B(0.41, 0.47, 0.02, 0, 0.305, -0.19, OAKD); B(0.41, 0.015, 0.36, 0, 0.3, -0.01, IN); });
     const [dx, dz] = [f.s, f.c];
     [[0.075, 0.295], [0.31, 0.53]].forEach(([y0, y1], r) => { const [px, pz] = f.at(0, 0.2);
-      opener('a bedside drawer', [px, y0, pz], { slide: [dx * 0.27, 0, dz * 0.27] }, () => {
+      const leaf = opener('a bedside drawer', [px, y0, pz], { slide: [dx * 0.27, 0, dz * 0.27] }, () => {
         const h = y1 - y0; B(0.43, h - 0.006, 0.02, 0, y0 + h / 2, 0.19, OAK); B(0.42, 0.005, 0.01, 0, y1 - 0.004, 0.2, OAKD); B(0.12, 0.012, 0.02, 0, y0 + h * 0.55, 0.205, BLK);
         B(0.38, 0.01, 0.32, 0, y0 + 0.012, 0.02, IN); for (const s2 of [-1, 1]) B(0.01, h - 0.05, 0.32, s2 * 0.19, y0 + (h - 0.05) / 2 + 0.012, 0.02, IN); B(0.38, h - 0.05, 0.01, 0, y0 + (h - 0.05) / 2 + 0.012, -0.14, IN);
         if (r === 1) { B(0.13, 0.03, 0.19, -0.08, y0 + 0.032, 0.02, [0x2a4a7a, 0x7a2a2a][n % 2]); B(0.12, 0.002, 0.18, -0.08, y0 + 0.048, 0.02, 0xf2eee2); B(0.14, 0.025, 0.05, 0.1, y0 + 0.03, 0.05, 0x1a1b1d); }    // a paperback, a glasses case
         else for (let i = 0; i < 4; i++) B(0.07, 0.04, 0.12, -0.12 + i * 0.08, y0 + 0.037, 0.0, [0xf4f0e6, 0x3a3c40, 0xc8102e, 0x6a8ab0][(i + n) % 4]); });   // rolled socks
+      if (REAL) dress(leaf, [[r === 1 ? BITS : SOCKS, 0, 0, 0, ry]]);
     }); }
   k.colliders.push({ min: new THREE.Vector3(x - 0.22, 0.5, z - 0.2), max: new THREE.Vector3(x + 0.22, 0.55, z + 0.2) });
   k.blockers.push({ x0: x - 0.24, x1: x + 0.24, z0: z - 0.24, z1: z + 0.24, y1: 0.55 });
@@ -333,7 +340,7 @@ export function bedside(k, x, z, ry, { lamp = true, opener = null, n = 0, loose 
     k.box(0.12, 0.035, 0.19, px, 0.57, pz, cols[n % 4], { rot: [0, ry + 0.12, 0] }); k.box(0.11, 0.03, 0.18, px + 0.004, 0.57, pz, 0xf2eee2, { rot: [0, ry + 0.12, 0] }); });
 }
 // mirrored sliding wardrobes along a wall (axis 'x' = along x at z = c, d = the room side)
-// mirror: floor-to-ceiling mirrored sliding doors (bright silver-grey glass in slim frames, soft streaks of 'reflection')
+// mirror: floor-to-ceiling mirrored sliding doors (real mirror glass in slim grey frames)
 export function mirrorWardrobe(k, axis, c, a0, a1, d, { h = 2.25, depth = 0.62, mirror = false } = {}) {
   const B = (w, hh, t, a, y, off, col, opts) => axis === 'x' ? k.box(w, hh, t, a, y, c + d * off, col, opts) : k.box(t, hh, w, c + d * off, y, a, col, opts);
   const m = (a0 + a1) / 2, len = a1 - a0;
@@ -342,8 +349,9 @@ export function mirrorWardrobe(k, axis, c, a0, a1, d, { h = 2.25, depth = 0.62, 
     const n = Math.max(2, Math.round(len / 0.95)), w = len / n, FR = 0x7e858a;
     for (let i = 0; i < n; i++) { const a = a0 + w * (i + 0.5), off = depth + 0.006 + (i % 2) * 0.028;
       B(w + 0.01, h - 0.05, 0.016, a, h / 2, off, FR);                                                    // the slim frame (it shows round the glass)
-      B(w - 0.05, h - 0.13, 0.012, a, h / 2, off + 0.006, i % 2 ? 0xd9e2e7 : 0xd0dade);                  // the mirror glass
-      for (const [u, sw, col] of [[-0.22, 0.09, 0xeef4f7], [-0.08, 0.035, 0xe8eff3], [0.18, 0.06, 0xc4ced4]]) B(w * sw * 2, h - 0.2, 0.004, a + u * w, h / 2 + 0.02, off + 0.013, col);    // soft streaks
+      const g = [w - 0.05, h - 0.13, 0.006, a, h / 2, off + 0.0085];                                      // the mirror glass: a real one, like the red bedroom's
+      if (k.bag) axis === 'x' ? k.bag.tbox('mirror', g[0], g[1], g[2], g[3], g[4], c + d * g[5], 1) : k.bag.tbox('mirror', g[2], g[1], g[0], c + d * g[5], g[4], g[3], 1);
+      else B(...g, i % 2 ? 0xd9e2e7 : 0xd0dade);
     }
     B(len, 0.05, 0.07, m, h - 0.025, depth + 0.035, FR); B(len, 0.05, 0.07, m, 0.025, depth + 0.035, FR);     // the top and bottom tracks
     return;
@@ -373,8 +381,11 @@ export function vanity(k, axis, c, a, d, { w = 0.7 } = {}) {
   instead(k, 'basin-top', axis === 'x' ? [a, 0.785, c + d * 0.226, d > 0 ? 0 : Math.PI, { k: [(w + 0.02) / 0.62, 1, 0.957] }] : [c + d * 0.226, 0.785, a, d * Math.PI / 2, { k: [(w + 0.02) / 0.62, 1, 0.957] }], () => {
   B(w, 0.5, 0.42, a, 0.55, 0.21, 0x8a8e92, { block: true }); B(w + 0.02, 0.06, 0.45, a, 0.83, 0.225, 0xf8f8f6, { collide: true }); B(w * 0.6, 0.02, 0.28, a, 0.86, 0.24, 0xe6eef0);
   B(0.03, 0.14, 0.03, a, 0.93, 0.07, CHROME); B(0.03, 0.03, 0.12, a, 0.99, 0.12, CHROME); });
+  instead(k, w === 0.6 && has('basin-top') ? 'sc-ensvanity' : '', axis === 'x' ? [a, 0, c, d > 0 ? 0 : Math.PI] : [c, 0, a, d * Math.PI / 2], () => {
   if (has('basin-top')) { B(w, 0.49, 0.02, a, 0.545, 0.41, 0x8a8e92); B(w, 0.02, 0.4, a, 0.31, 0.2, 0x8a8e92); for (const s of [-1, 1]) B(0.02, 0.49, 0.4, a + s * (w / 2 - 0.01), 0.545, 0.2, 0x8a8e92); }      // (hollow, for the bowl to sink into)
-  B(w - 0.06, 0.7, 0.02, a, 1.5, 0.012, 0xb8c6cc); B(w - 0.02, 0.74, 0.012, a, 1.5, 0.006, 0xfaf6ea); k.lamp(axis === 'x' ? a : c + d * 0.03, 1.5, axis === 'x' ? c + d * 0.03 : a, 0xfff6e0, 0.0, false);
+  B(w - 0.06, 0.7, 0.02, a, 1.5, 0.012, 0xb8c6cc); B(w - 0.02, 0.74, 0.012, a, 1.5, 0.006, 0xfaf6ea); });
+  if (w === 0.6 && has(['basin-top', 'sc-ensvanity']) && k.bag) axis === 'x' ? k.bag.tbox('mirror', 0.54, 0.7, 0.002, a, 1.5, c + d * 0.0146, 1) : k.bag.tbox('mirror', 0.002, 0.7, 0.54, c + d * 0.0146, 1.5, a, 1);      // (its glass)
+  k.lamp(axis === 'x' ? a : c + d * 0.03, 1.5, axis === 'x' ? c + d * 0.03 : a, 0xfff6e0, 0.0, false);
 }
 // a close-coupled toilet against a wall: the pan, the cistern with its lid and a chrome flush button, a soft-close seat
 // (a ring) and the lid up against the cistern
@@ -394,6 +405,7 @@ export function toilet(k, axis, c, a, d) {
 // a chrome ladder towel rail on a wall, a towel folded over it (axis 'x' = along x at z = c, d = the room side)
 export function towelRail(k, axis, c, a, d, { w = 0.5, y0 = 0.25, h = 1.1, towel = 0xf4f0e6, towel2 = null } = {}) {
   const B = (ww, hh, t, aa, y, off, col) => axis === 'x' ? k.box(ww, hh, t, aa, y, c + d * off, col) : k.box(t, hh, ww, c + d * off, y, aa, col);
+  if (axis === 'x' && w === 0.5 && towel2 === 0xc8102e && stand(k, 'sc-ensrail', a, y0 - 0.45, c, d > 0 ? 0 : Math.PI)) return;      // (the en-suite's)
   for (const s of [-1, 1]) { B(0.03, h, 0.03, a + s * w / 2, y0 + h / 2, 0.065, CHROME); for (const y of [y0 + 0.1, y0 + h - 0.1]) B(0.02, 0.02, 0.05, a + s * w / 2, y, 0.03, CHROME); }
   const n = Math.round(h / 0.12); for (let i = 0; i < n; i++) B(w, 0.018, 0.018, a, y0 + 0.05 + i * (h - 0.1) / (n - 1), 0.065, CHROME);
   B(w - 0.08, 0.55, 0.012, a, y0 + h - 0.32, 0.05, towel); B(w - 0.08, 0.5, 0.012, a, y0 + h - 0.3, 0.083, towel); B(w - 0.08, 0.025, 0.045, a, y0 + h - 0.045, 0.065, towel);
@@ -410,6 +422,7 @@ export function architrave(k, axis, c, s0, s1, top, t = 0.1, { col = WHITE } = {
 // a white socket (double) or light switch on a wall face (axis 'x' = the wall along x at z = c, d = the room side)
 export function socket(k, axis, c, a, y, d, { sw = false, dbl = true } = {}) {
   const B = (ww, hh, t, aa, yy, off, col) => axis === 'x' ? k.box(ww, hh, t, aa, yy, c + d * off, col) : k.box(t, hh, ww, c + d * off, yy, aa, col);
+  if ((sw || dbl) && stand(k, sw ? 'sc-switch' : 'sc-socket', ...(axis === 'x' ? [a, y, c, d > 0 ? 0 : Math.PI] : [c, y, a, d * Math.PI / 2]))) return;
   if (sw) { B(0.086, 0.086, 0.01, a, y, 0.005, 0xf8f8f6); B(0.03, 0.05, 0.008, a, y, 0.012, 0xeeeeec); return; }
   const w = dbl ? 0.146 : 0.086; B(w, 0.086, 0.01, a, y, 0.005, 0xf8f8f6);
   for (const u of dbl ? [-0.036, 0.036] : [0]) { for (const [dx, dy, ww, hh] of [[0, 0.016, 0.006, 0.012], [-0.012, -0.008, 0.01, 0.005], [0.012, -0.008, 0.01, 0.005]]) B(ww, hh, 0.004, a + u + dx, y + dy, 0.0105, 0x3a3a3a);
@@ -418,6 +431,7 @@ export function socket(k, axis, c, a, y, d, { sw = false, dbl = true } = {}) {
 // a rug with a border and a fringe at its ends (along x: the fringe on the x ends)
 export function rug(k, x0, z0, x1, z1, col, border, { y = 0.013, fringe = 0xece4d4 } = {}) {
   const t = 0.006, bw = 0.09, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+  if (Math.abs(x1 - x0 - 2.8) < 0.01 && Math.abs(z1 - z0 - 2.4) < 0.01 && has('sc-rug')) { for (const ry of [0, Math.PI]) stand(k, 'sc-rug', cx, y - 0.001, cz, ry); return; }      // (the spare room's, in two halves)
   k.box(x1 - x0, t, z1 - z0, cx, y + t / 2, cz, col);
   for (const s of [-1, 1]) { k.box(x1 - x0 - 0.08, 0.0015, bw, cx, y + t + 0.0008, cz + s * ((z1 - z0) / 2 - 0.04 - bw / 2), border); k.box(bw, 0.0015, z1 - z0 - 0.08 - 2 * bw, cx + s * ((x1 - x0) / 2 - 0.04 - bw / 2), y + t + 0.0008, cz, border); }
   const n = Math.round((z1 - z0) / 0.05); for (const xe of [x0, x1]) for (let i = 0; i < n; i++) k.box(0.05, 0.003, 0.012, xe + (xe === x0 ? -0.022 : 0.022), y + 0.0015, z0 + (i + 0.5) * (z1 - z0) / n, fringe);
