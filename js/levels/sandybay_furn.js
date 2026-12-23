@@ -210,7 +210,7 @@ export function coffeeTable(k, x, z, w, d, { h = 0.42 } = {}) {
 }
 // a round side table (oak top, black stem): returns the top height
 export function sideTable(k, x, z, { r = 0.26, h = 0.56 } = {}) {
-  k.cyl(r, r, 0.03, x, h - 0.015, z, OAK, 20, { collide: true }); k.cyl(0.025, 0.025, h - 0.03, x, (h - 0.03) / 2, z, BLK, 6); k.cyl(r * 0.6, r * 0.65, 0.02, x, 0.01, z, BLK, 16);
+  instead(k, 'sb-sidetable', [x, 0, z, 0.4, { k: [r / 0.22, h / 0.56, r / 0.22] }], () => { k.cyl(r, r, 0.03, x, h - 0.015, z, OAK, 20, { collide: true }); k.cyl(0.025, 0.025, h - 0.03, x, (h - 0.03) / 2, z, BLK, 6); k.cyl(r * 0.6, r * 0.65, 0.02, x, 0.01, z, BLK, 16); });
   k.blockers.push({ x0: x - r, x1: x + r, z0: z - r, z1: z + r, y1: h });
   return h;
 }
@@ -234,7 +234,7 @@ export function drumPendant(k, x, z, top, y, { r = 0.26, col = 0xe2d8c6 } = {}) 
 // a glass globe pendant
 export function globePendant(k, x, z, top, y) {
   k.cyl(0.005, 0.005, top - y - 0.12, x, (top + y + 0.12) / 2, z, 0x2a2a2a, 4); k.cyl(0.04, 0.04, 0.03, x, top - 0.015, z, BLK, 10);
-  k.cyl(0.035, 0.035, 0.05, x, y + 0.12, z, BLK, 10); k.parts.push(part(sph(0.12, 14, 10), 0xd8e8ee, [x, y, z])); k.lamp(x, y, z, 0xffe6b0, 0.035, true);
+  instead(k, 'sb-globe', [x, y - 0.12, z], () => { k.cyl(0.035, 0.035, 0.05, x, y + 0.12, z, BLK, 10); k.parts.push(part(sph(0.12, 14, 10), 0xd8e8ee, [x, y, z])); }); k.lamp(x, y, z, 0xffe6b0, 0.035, true);
 }
 // a slim white panel radiator on a wall (axis 'x' = along x at z = c, d = the room's side)
 export function radiator(k, axis, c, a, w, d, { y = 0.42, h = 0.5 } = {}) {

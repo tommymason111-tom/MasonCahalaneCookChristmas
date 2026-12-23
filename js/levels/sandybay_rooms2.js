@@ -14,6 +14,8 @@ import { step } from '../pace.js';
 import { part, sph } from '../geo.js';
 import { metreUV } from './sandybay_estate.js';
 import { bulb, flameTex } from './sandybay_props.js';
+import { standPresent } from './stand.js';
+import { shelf } from './sandybay_shelf.js';
 import * as TX from './sandybay_tex.js';
 import { rbox, bag, chromeBox, chromeCyl, inside, basis, P, drawnCurtain, curtainPole, plated } from './sandybay_rooms.js';
 
@@ -28,7 +30,8 @@ const runTex = (W, axis, c, dir) => (key, len, h, d, a, y, off) => axis === 'x' 
 
 // ---------------------------------------------------------------- the kitchen's units
 // what's in a cupboard: a stack of plates, cups, tins, a pan (seeded by i). A shelf at height y, centred (x, z), w wide
-function cupboardStuff(k, x, y, z, w, i, alongZ) {
+function cupboardStuff(k, x, y, z, w, i, alongZ, what = null, ry = 0) {
+  if (what && shelf(k, what, x, y, z, ry)) return;
   const at = (u, o = 0) => alongZ ? [x + o, z + u] : [x + u, z + o], kind = i % 4;
   if (kind === 0) for (let j = 0; j < 7; j++) { const [px, pz] = at(-w * 0.2); k.cyl(0.12, 0.11, 0.014, px, y + 0.008 + j * 0.016, pz, 0xf6f6f4, 18); }
   if (kind === 0 || kind === 2) for (let j = 0; j < 3; j++) { const [px, pz] = at(w * 0.12 + j * 0.09, 0.04); k.cyl(0.04, 0.035, 0.09, px, y + 0.045, pz, [0xf4f0e6, 0xc8102e, 0x2f6d73][j], 12); }
@@ -48,33 +51,42 @@ function hollow(k, B, a, w, y0, y1, depth, shelves = [], IN = 0xd6d4cf) {
 // tops, a black plinth (a stainless heater grille where asked), the dark woodgrain worktop 38 mm thick, its front rounded.
 // open = the units (by index) that really open (hollow behind, things inside: the drawers slide out, the doors swing);
 // dish = the unit that's the integrated dishwasher (a drop-down door, racks of plates inside)
-export function kBase({ k, W, opener }, axis, c, a0, a1, dir, { depth = 0.6, skip = [], drawers = [], vent = null, top = true, ends = [], open = [], dish = -1 } = {}) {
+export function kBase({ k, W, opener }, axis, c, a0, a1, dir, { depth = 0.6, skip = [], drawers = [], vent = null, top = true, ends = [], open = [], dish = -1, sink = null, on = {} } = {}) {
   const B = runBox(k, axis, c, dir), TT = runTex(W, axis, c, dir), len = a1 - a0, m = (a0 + a1) / 2;
   const n = Math.max(1, Math.round(len / 0.6)), w = len / n, OP = opener ? new Set([...open, dish]) : new Set();
   // the carcass: solid where the units stay shut, hollow behind the ones that open
-  { let s0 = null; for (let i = 0; i <= n; i++) { const shut = i < n && !OP.has(i); if (shut && s0 == null) s0 = i; if (!shut && s0 != null) { const ca = a0 + s0 * w, cb = a0 + i * w; B(cb - ca, 0.825, depth - 0.04, (ca + cb) / 2, 0.1 + 0.825 / 2, (depth - 0.04) / 2, DARK, { collide: true }); s0 = null; } } }
+  { let s0 = null; for (let i = 0; i <= n; i++) { const shut = i < n && !OP.has(i); if (shut && s0 == null) s0 = i; if (!shut && s0 != null) { const ca = a0 + s0 * w, cb = a0 + i * w, solid = (u0, u1, o0, o1, h) => B(u1 - u0, h, o1 - o0, (u0 + u1) / 2, 0.1 + h / 2, (o0 + o1) / 2, DARK, { collide: true }), oe = depth - 0.04; s0 = null;
+      if (!(sink && sink.a0 > ca && sink.a1 < cb)) { solid(ca, cb, 0, oe, 0.825); continue; }
+      solid(ca, sink.a0, 0, oe, 0.825); solid(sink.a1, cb, 0, oe, 0.825); solid(sink.a0, sink.a1, 0, sink.o0, 0.825); solid(sink.a0, sink.a1, sink.o1, oe, 0.825); solid(sink.a0, sink.a1, sink.o0, sink.o1, sink.floor - 0.1); } } }      // (a well cut in it for the sink's bowl: what's dropped in lands on the bottom)
   k.blockers.push(axis === 'x' ? { x0: a0, x1: a1, z0: Math.min(c, c + dir * depth), z1: Math.max(c, c + dir * depth), y1: 0.93 } : { x0: Math.min(c, c + dir * depth), x1: Math.max(c, c + dir * depth), z0: a0, z1: a1, y1: 0.93 });
   B(len, 0.1, depth - 0.08, m, 0.05, (depth - 0.08) / 2, PLINTH);
-  if (top) { TT('ktop', len + 0.01, 0.038, depth + 0.01, m, 0.911, (depth + 0.01) / 2);
+  if (top) { const slab = (u0, u1, o0, o1) => TT('ktop', u1 - u0, 0.038, o1 - o0, (u0 + u1) / 2, 0.911, (o0 + o1) / 2), te = depth + 0.01, t0 = a0 - 0.005, t1 = a1 + 0.005;
+    if (sink) { slab(t0, sink.a0, 0, te); slab(sink.a1, t1, 0, te); slab(sink.a0, sink.a1, 0, sink.o0); slab(sink.a0, sink.a1, sink.o1, te); } else slab(t0, t1, 0, te);
     const g = new THREE.CylinderGeometry(0.019, 0.019, len + 0.01, 10, 1); axis === 'x' ? g.rotateZ(Math.PI / 2) : g.rotateX(Math.PI / 2); g.translate(axis === 'x' ? m : c + dir * (depth + 0.01), 0.911, axis === 'x' ? c + dir * (depth + 0.01) : m); tgeo(W, 'ktop', g); }
   const P = (o, aa, y = 0) => axis === 'x' ? [aa, y, c + dir * o] : [c + dir * o, y, aa];
-  const swingAng = (axis === 'z' ? dir : -dir) * 1.9, slideV = (d) => axis === 'z' ? [dir * d, 0, 0] : [0, 0, dir * d], dropAng = axis === 'z' ? -dir * Math.PI * 0.48 : dir * Math.PI * 0.48;
+  const face = axis === 'z' ? dir * Math.PI / 2 : dir > 0 ? 0 : Math.PI, swingAng = (axis === 'z' ? dir : -dir) * 1.9, slideV = (d) => axis === 'z' ? [dir * d, 0, 0] : [0, 0, dir * d], dropAng = axis === 'z' ? -dir * Math.PI * 0.48 : dir * Math.PI * 0.48;
   for (let i = 0; i < n; i++) { const a = a0 + w * (i + 0.5); if (skip.some(([s0, s1]) => a > s0 && a < s1)) continue;
     const dr = drawers.some(([s0, s1]) => a > s0 && a < s1), rows = dr ? [[0.1, 0.34], [0.36, 0.6], [0.62, 0.86]] : [[0.1, 0.86]];
     const front = (y0, y1) => { TT('kwood', w - 0.006, y1 - y0, 0.02, a, (y0 + y1) / 2, depth - 0.01); B(w - 0.006, 0.022, 0.016, a, y1 + 0.011, depth - 0.022, GROOVE); B(w - 0.006, 0.004, 0.02, a, y1 + 0.024, depth - 0.01, 0x3a3a3c); };
     if (!OP.has(i)) { for (const [y0, y1] of rows) front(y0, y1); continue; }
     if (i === dish) {      // THE DISHWASHER: a stainless tub, two racks of plates and cups, a drop-down door
       hollow(k, B, a, w, 0.1, 0.86, depth - 0.02, [], 0xb8bcc0);
-      for (const y of [0.24, 0.56]) { B(w - 0.08, 0.008, depth - 0.12, a, y, (depth - 0.12) / 2 + 0.04, 0x9a9ea2); for (let j = 0; j < 7; j++) B(0.006, 0.08, depth - 0.12, a - w / 2 + 0.06 + j * (w - 0.12) / 6, y + 0.04, (depth - 0.12) / 2 + 0.04, 0xc8ccd0); }
+      const racks = has(['sb-dish-low', 'sb-dish-top']); if (racks) { const c0 = P((depth - 0.12) / 2 + 0.05, a); stand(k, 'sb-dish-low', c0[0], 0.2, c0[2], face, { k: (w - 0.075) / 0.474 }); stand(k, 'sb-dish-top', c0[0], 0.56, c0[2], face, { k: (w - 0.075) / 0.474 }); }
+      if (!racks) { for (const y of [0.24, 0.56]) { B(w - 0.08, 0.008, depth - 0.12, a, y, (depth - 0.12) / 2 + 0.04, 0x9a9ea2); for (let j = 0; j < 7; j++) B(0.006, 0.08, depth - 0.12, a - w / 2 + 0.06 + j * (w - 0.12) / 6, y + 0.04, (depth - 0.12) / 2 + 0.04, 0xc8ccd0); }
       for (let j = 0; j < 8; j++) { const pp = P(0.14 + j * 0.045, a - 0.06); k.parts.push(part(new THREE.CylinderGeometry(0.11, 0.11, 0.012, 18).rotateX(Math.PI / 2).rotateY(axis === 'x' ? 0 : Math.PI / 2), 0xf6f6f4, [pp[0], 0.36, pp[2]])); }
-      for (let j = 0; j < 6; j++) { const pp = P(0.15 + (j % 3) * 0.12, a + 0.05 + Math.floor(j / 3) * 0.1); k.cyl(0.04, 0.035, 0.09, pp[0], 0.62, pp[2], [0xf4f0e6, 0xc8102e, 0x2f6d73][j % 3], 12); }
+      for (let j = 0; j < 6; j++) { const pp = P(0.15 + (j % 3) * 0.12, a + 0.05 + Math.floor(j / 3) * 0.1); k.cyl(0.04, 0.035, 0.09, pp[0], 0.62, pp[2], [0xf4f0e6, 0xc8102e, 0x2f6d73][j % 3], 12); } }
       opener('the dishwasher', P(depth, a, 0.1), { axis: axis === 'z' ? 'z' : 'x', angle: dropAng }, () => { front(0.1, 0.86); B(w * 0.5, 0.012, 0.004, a, 0.8, depth + 0.002, 0x3a3a3c); });
       continue; }
     hollow(k, B, a, w, 0.1, 0.89, depth - 0.02, dr ? [] : [0.5]);
-    if (!dr) { cupboardStuff(k, ...(axis === 'x' ? [a, 0.11, c + dir * 0.3] : [c + dir * 0.3, 0.11, a]), w, i, axis === 'z'); cupboardStuff(k, ...(axis === 'x' ? [a, 0.507, c + dir * 0.3] : [c + dir * 0.3, 0.507, a]), w, i + 1, axis === 'z');
+    if (!dr) { const on2 = on[i] || []; [0.11, 0.507].forEach((y, j) => cupboardStuff(k, ...P(0.3, a, y), w, i + j, axis === 'z', on2[j], face));
       opener('a kitchen cupboard', P(depth, a - w / 2), { axis: 'y', angle: swingAng }, () => front(0.1, 0.86)); }
     else rows.forEach(([y0, y1], r) => opener('a drawer', P(depth, a, y0), { slide: slideV(0.42) }, () => { front(y0, y1);
       const D = depth - 0.08, ty = y0 + 0.02; B(w - 0.06, 0.012, D, a, ty, depth - 0.03 - D / 2, 0xe6e4df); for (const s2 of [-1, 1]) B(0.012, y1 - y0 - 0.06, D, a + s2 * (w / 2 - 0.035), ty + (y1 - y0 - 0.06) / 2, depth - 0.03 - D / 2, 0xe6e4df); B(w - 0.06, y1 - y0 - 0.06, 0.012, a, ty + (y1 - y0 - 0.06) / 2, depth - 0.03 - D, 0xe6e4df);
+      // (the knives and forks in the top drawer, the tea towels under them, the pans in the bottom one)
+      const mid = P(depth - 0.03 - D / 2, a), kd = Math.min(1, (w - 0.09) / 0.424);
+      if (r === 2 && stand(k, 'sb-cutlery', mid[0], ty + 0.006, mid[2], face, { k: [(w - 0.09) / 0.424, 1, (D - 0.03) / 0.424] })) return; if (r === 1 && stand(k, 'sb-teatowels', mid[0], ty + 0.006, mid[2], face, { k: kd })) return;
+      const pans = dir < 0 ? ['sb-casserole', 'saucepan'] : ['sb-mixbowls', 'sb-frypan'], rt = axis === 'x' ? dir : -dir;
+      if (r === 0 && has(pans)) { pans.forEach((id, j) => { const p = P(depth - 0.03 - D / 2 + (j ? -0.02 : 0.03), a + rt * (j ? 0.118 : -0.116)); stand(k, id, p[0], ty + 0.006, p[2], face + (j ? -1.5 : 1.62), { k: 0.96 }); }); return; }
       if (r === 0) for (let j = 0; j < 9; j++) B(0.012, 0.006, 0.2, a - w / 2 + 0.1 + j * 0.045, ty + 0.01, depth - 0.2, j % 3 ? 0xc8ccd0 : 0xb8bcc0);        // cutlery
       else if (r === 1) for (let j = 0; j < 3; j++) B(0.3, 0.012, 0.2, a, ty + 0.01 + j * 0.014, depth - 0.25, [0xc8102e, 0xf4f0e6, 0x2a6a2a][j]);   // tea towels
       else { const pp = P(depth - 0.25, a); k.cyl(0.1, 0.09, 0.08, pp[0], ty + 0.045, pp[2], 0x9ea2a6, 18); k.cyl(0.12, 0.12, 0.012, pp[0] + (axis === 'x' ? 0.1 : 0), ty + 0.1, pp[2] + (axis === 'x' ? 0 : 0.1), 0x1a1b1d, 18); } }));     // a pan and a lid
@@ -84,7 +96,7 @@ export function kBase({ k, W, opener }, axis, c, a0, a1, dir, { depth = 0.6, ski
 }
 // WALL UNITS: woodgrain doors with a handleless lip along the bottom, a dark shadow gap under them, an LED strip. open =
 // the units (by index) that open: hollow, cups and plates inside
-export function kWall({ k, W, opener }, axis, c, a0, a1, dir, { y0 = 1.45, h = 0.72, depth = 0.35, ends = [], open = [] } = {}) {
+export function kWall({ k, W, opener }, axis, c, a0, a1, dir, { y0 = 1.45, h = 0.72, depth = 0.35, ends = [], open = [], on = {} } = {}) {
   const B = runBox(k, axis, c, dir), TT = runTex(W, axis, c, dir), len = a1 - a0, m = (a0 + a1) / 2;
   const n = Math.max(1, Math.round(len / 0.5)), w = len / n, OP = opener ? new Set(open) : new Set();
   { let s0 = null; for (let i = 0; i <= n; i++) { const shut = i < n && !OP.has(i); if (shut && s0 == null) s0 = i; if (!shut && s0 != null) { const ca = a0 + s0 * w, cb = a0 + i * w; B(cb - ca, h, depth - 0.02, (ca + cb) / 2, y0 + h / 2, (depth - 0.02) / 2, DARK); s0 = null; } } }
@@ -93,7 +105,7 @@ export function kWall({ k, W, opener }, axis, c, a0, a1, dir, { y0 = 1.45, h = 0
   for (let i = 0; i < n; i++) { const a = a0 + w * (i + 0.5), front = () => { TT('kwood', w - 0.006, h - 0.03, 0.02, a, y0 + 0.03 + (h - 0.03) / 2, depth - 0.01); B(w - 0.006, 0.026, 0.016, a, y0 + 0.013, depth - 0.022, GROOVE); };
     if (!OP.has(i)) { front(); continue; }
     hollow(k, B, a, w, y0, y0 + h, depth - 0.02, [y0 + h / 2]);
-    for (const [y, j] of [[y0 + 0.016, i], [y0 + h / 2 + 0.007, i + 2]]) { const [x, , z] = P(0.17, a); cupboardStuff(k, x, y, z, w, j, axis === 'z'); }
+    [[y0 + 0.016, i], [y0 + h / 2 + 0.007, i + 2]].forEach(([y, j], q) => { const [x, , z] = P(0.17, a); cupboardStuff(k, x, y, z, w, j, axis === 'z', (on[i] || [])[q], axis === 'z' ? dir * Math.PI / 2 : dir > 0 ? 0 : Math.PI); });
     opener('a wall cupboard', P(depth, a - w / 2), { axis: 'y', angle: swingAng }, front); }
   TT('kwood', len + 0.01, 0.02, depth + 0.01, m, y0 + h + 0.01, (depth + 0.01) / 2);
   for (const ae of ends) TT('kwood', 0.026, h + 0.02, depth, ae, y0 + h / 2, depth / 2);
@@ -120,8 +132,8 @@ export function kOvenTower({ k, W, glassQuad, opener, scene }, axis, c, a0, a1, 
   for (const [y0, y1] of [[0.66, 1.16], [1.19, 1.52]]) { const hh = y1 - y0, ym = (y0 + y1) / 2, ww = w - 0.05, iw = ww - 0.2, ih = hh - 0.14, iy = ym;
     B(iw, ih, 0.004, m, iy, D - 0.215, 0xc8702a); B(iw, ih * 0.45, 0.004, m, iy + ih * 0.25, D - 0.21, 0xe8963e);
     for (const sgn of [-1, 1]) B(0.004, ih, 0.21, m + sgn * iw / 2, iy, D - 0.11, 0x4a2a14); B(iw, 0.004, 0.21, m, iy + ih / 2, D - 0.11, 0x6a3a1a); B(iw, 0.004, 0.21, m, iy - ih / 2, D - 0.11, 0x2a1a10);
-    B(iw - 0.01, 0.008, 0.18, m, iy - ih * 0.2, D - 0.11, 0x3a3a3c);
-    for (let i = 0; i < 10; i++) { const u = -iw / 2 + 0.04 + (i % 5) * (iw - 0.08) / 4, o = D - 0.06 - Math.floor(i / 5) * 0.08, [x, z] = axis === 'x' ? [m + u, c + dir * o] : [c + dir * o, m + u]; k.parts.push(part(sph(0.024, 7, 5), i % 3 ? 0xe0a246 : 0xd08a30, [x, iy - ih * 0.2 + 0.022, z], [0, i, 0], [1.2, 0.8, 1])); }
+    const tin = axis === 'x' ? [m, c + dir * (D - 0.115)] : [c + dir * (D - 0.115), m], TIN = stand(k, 'sb-roasties', tin[0], iy - ih * 0.2 - 0.004, tin[1], axis === 'x' ? 0 : Math.PI / 2, { k: Math.min(1, (iw - 0.02) / 0.34) });      // (a tin of roast potatoes on the shelf)
+    if (!TIN) B(iw - 0.01, 0.008, 0.18, m, iy - ih * 0.2, D - 0.11, 0x3a3a3c); if (!TIN) for (let i = 0; i < 10; i++) { const u = -iw / 2 + 0.04 + (i % 5) * (iw - 0.08) / 4, o = D - 0.06 - Math.floor(i / 5) * 0.08, [x, z] = axis === 'x' ? [m + u, c + dir * o] : [c + dir * o, m + u]; k.parts.push(part(sph(0.024, 7, 5), i % 3 ? 0xe0a246 : 0xd08a30, [x, iy - ih * 0.2 + 0.022, z], [0, i, 0], [1.2, 0.8, 1])); }
     for (let r = 0; r < 2; r++) B(iw, 0.004, 0.004, m, iy + ih * (0.05 + r * 0.25), D - 0.04, 0x8a8a8a);
     k.lamp(axis === 'x' ? m : c + dir * (D - 0.12), iy + ih * 0.35, axis === 'x' ? c + dir * (D - 0.12) : m, 0xffb060, 0.0, true);
     // THE DOOR (black glass round a window on to the lit oven, the bar handle): it drops down to open
@@ -144,8 +156,9 @@ export function kHousing({ k, W, loose }, axis, c, a0, a1, dir, h) {
   TT('kwood', w - 0.046, 0.02, D, m, 0.55, D / 2);
   TT('kwood', w - 0.046, 1.18, 0.02, m, 0.58 + 0.59, D - 0.01); B(w - 0.046, 0.022, 0.016, m, 1.78, D - 0.022, GROOVE);
   TT('kwood', w - 0.046, h - 1.82, 0.02, m, 1.8 + (h - 1.82) / 2, D - 0.01);
-  LZ(loose, 'object', 'the pedal bin', 3, () => { const [bx, bz] = axis === 'x' ? [m - w * 0.15, c + dir * 0.3] : [c + dir * 0.3, m - w * 0.15]; chromeCyl(W, 0.13, 0.4, bx, 0.22, bz, null, 18); k.cyl(0.132, 0.132, 0.02, bx, 0.43, bz, 0x1a1a1c, 18); k.box(0.08, 0.02, 0.05, bx, 0.03, bz + (axis === 'x' ? dir * 0.14 : 0), 0x1a1a1c); });
-  for (let i = 0; i < 3; i++) { const [px, pz] = axis === 'x' ? [m + w * 0.22, c + dir * (0.2 + i * 0.12)] : [c + dir * (0.2 + i * 0.12), m + w * 0.22]; k.parts.push(part(rbox(0.16, 0.22 - i * 0.04, 0.12, 0.04), [0x3a7ad8, 0xf2f2f0, 0x5a9a2a][i], [px, 0.13, pz], [0, i * 0.5, 0.1 * i])); }
+  const face = axis === 'z' ? dir * Math.PI / 2 : dir > 0 ? 0 : Math.PI, P = (o, a) => axis === 'x' ? [a, 0.02, c + dir * o] : [c + dir * o, 0.02, a];
+  LZ(loose, 'object', 'the pedal bin', 3, () => { const [bx, bz] = axis === 'x' ? [m - w * 0.15, c + dir * 0.3] : [c + dir * 0.3, m - w * 0.15]; if (stand(k, 'sb-pedalbin', ...P(0.34, m - w * 0.19), face)) return; chromeCyl(W, 0.13, 0.4, bx, 0.22, bz, null, 18); k.cyl(0.132, 0.132, 0.02, bx, 0.43, bz, 0x1a1a1c, 18); k.box(0.08, 0.02, 0.05, bx, 0.03, bz + (axis === 'x' ? dir * 0.14 : 0), 0x1a1a1c); });
+  if (!stand(k, 'sb-carriers', ...P(0.33, m + w * 0.24), face)) for (let i = 0; i < 3; i++) { const [px, pz] = axis === 'x' ? [m + w * 0.22, c + dir * (0.2 + i * 0.12)] : [c + dir * (0.2 + i * 0.12), m + w * 0.22]; k.parts.push(part(rbox(0.16, 0.22 - i * 0.04, 0.12, 0.04), [0x3a7ad8, 0xf2f2f0, 0x5a9a2a][i], [px, 0.13, pz], [0, i * 0.5, 0.1 * i])); }
   B(w - 0.06, 0.04, 0.03, m, h - 0.02, D - 0.015, DARK);
 }
 // THE GAS HOB: stainless, five burners (a wok burner in the middle) under black cast-iron pan supports, knobs along the front
@@ -276,7 +289,7 @@ export function wallTV({ k, glassQuad }, axis, c, a, y, d, { w = 0.72, h = 0.43,
   B(0.2, 0.2, out, a, y, out / 2, 0x1a1a1c); B(w, h, 0.045, a, y, out + 0.022, 0x111213); B(w - 0.03, h - 0.03, 0.002, a, y, out + 0.046, 0x1c2026);
   B(w * 0.3, h * 0.25, 0.001, a - w * 0.15, y + h * 0.18, out + 0.0475, 0x2a3038);
   if (shelf) { const sy = y - h / 2 - 0.12; const q = (o0, o1, aa0, aa1) => axis === 'x' ? glassQuad([aa0, sy, c + d * o0], [aa1, sy, c + d * o0], [aa1, sy, c + d * o1], [aa0, sy, c + d * o1]) : glassQuad([c + d * o0, sy, aa0], [c + d * o0, sy, aa1], [c + d * o1, sy, aa1], [c + d * o1, sy, aa0]);
-    q(0.01, 0.2, a - 0.2, a + 0.2); B(0.4, 0.01, 0.012, a, sy - 0.01, 0.006, 0x8a8e92); B(0.24, 0.05, 0.16, a + 0.04, sy + 0.026, 0.1, 0x1a1a1c); B(0.012, 0.006, 0.002, a + 0.12, sy + 0.03, 0.181, 0xff3020); }
+    q(0.01, 0.2, a - 0.2, a + 0.2); B(0.4, 0.01, 0.012, a, sy - 0.01, 0.006, 0x8a8e92); if (!stand(k, 'sb-settop', ...(axis === 'x' ? [a + 0.04, sy + 0.001, c + d * 0.105] : [c + d * 0.105, sy + 0.001, a + 0.04]), axis === 'x' ? (d > 0 ? 0 : Math.PI) : d * Math.PI / 2)) { B(0.24, 0.05, 0.16, a + 0.04, sy + 0.026, 0.1, 0x1a1a1c); B(0.012, 0.006, 0.002, a + 0.12, sy + 0.03, 0.181, 0xff3020); } }
 }
 
 // ---------------------------------------------------------------- Nan's bedroom
@@ -400,21 +413,23 @@ export function wallFire({ k, glassQuad, scene, loose }, c, a, y0, d) {
 }
 // a tall SILVER VASE with black and yellow (forsythia) sprays and red flowers
 export function silverVase({ k, W }, x, z) {
+  instead(k, 'sb-twigvase', [x, 0, z, 0.4], () => {
   bag(W, 'chrome', new THREE.CylinderGeometry(0.09, 0.07, 0.62, 20), [x, 0.31, z]); bag(W, 'chrome', new THREE.TorusGeometry(0.09, 0.012, 6, 20).rotateX(Math.PI / 2), [x, 0.62, z]);
   for (let i = 0; i < 14; i++) { const a = i * 2.4, r = 0.06 + (i % 4) * 0.05, h = 0.95 + (i % 5) * 0.12, tx = x + Math.cos(a) * r, tz = z + Math.sin(a) * r, d0 = new THREE.Vector3(tx - x, h - 0.6, tz - z), len = d0.length();
     const st = new THREE.CylinderGeometry(0.004, 0.005, len, 4); st.translate(0, len / 2, 0); st.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d0.clone().normalize())); k.parts.push(part(st, i % 3 ? 0x2a2a22 : 0x111111, [x, 0.6, z]));
     for (let j = 0; j < 7; j++) { const t = 0.4 + j * 0.09; k.parts.push(part(sph(i % 3 ? 0.016 : 0.022, 5, 4), i % 3 ? (j % 2 ? 0xf2c818 : 0xe8b810) : 0x0c0c0c, [x + (tx - x) * t, 0.6 + (h - 0.6) * t, z + (tz - z) * t], [0, j, 0], [1, i % 3 ? 0.7 : 1.4, 1])); } }
-  for (let i = 0; i < 4; i++) { const a = i * 1.6 + 0.4; for (let p = 0; p < 6; p++) k.parts.push(part(sph(0.022, 6, 4), 0xb3141e, [x + Math.cos(a) * 0.1 + Math.cos(p) * 0.02, 0.78 + (i % 2) * 0.05, z + Math.sin(a) * 0.1 + Math.sin(p) * 0.02])); }
+  for (let i = 0; i < 4; i++) { const a = i * 1.6 + 0.4; for (let p = 0; p < 6; p++) k.parts.push(part(sph(0.022, 6, 4), 0xb3141e, [x + Math.cos(a) * 0.1 + Math.cos(p) * 0.02, 0.78 + (i % 2) * 0.05, z + Math.sin(a) * 0.1 + Math.sin(p) * 0.02])); } });
   k.blockers.push({ x0: x - 0.12, x1: x + 0.12, z0: z - 0.12, z1: z + 0.12, y1: 0.7 });
 }
 // a chrome spotlight FLOOR LAMP on a black tripod
 export function tripodLamp({ k, W }, x, z, face = 0) {
   { const o = { x, y: 1.8, z, kind: 'floor', y0: 0, bulb: { x: x + Math.sin(face) * 0.04, y: 1.66, z: z + Math.cos(face) * 0.04 }, shadeR: 0.14 }; (k.lampA = k.lampA || []).push(o); (k.anchorPts = k.anchorPts || []).push(o); }      // (room.anchors.lamps)
+  instead(k, 'sb-tripod', [x, 0, z, face], () => {
   for (let i = 0; i < 3; i++) { const a = i * Math.PI * 2 / 3 + face, g = new THREE.CylinderGeometry(0.012, 0.012, 1.25, 6); g.rotateZ(0.32); g.rotateY(-a); k.parts.push(part(g, 0x151516, [x + Math.cos(a) * 0.19, 0.6, z + Math.sin(a) * 0.19])); }
   k.cyl(0.016, 0.016, 0.5, x, 1.38, z, 0x151516, 8);
   bag(W, 'chrome', new THREE.SphereGeometry(0.14, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.55).rotateX(Math.PI / 2).rotateY(face), [x, 1.66, z]);
   bag(W, 'chrome', new THREE.TorusGeometry(0.135, 0.012, 6, 24).rotateY(face), [x + Math.sin(face) * 0.03, 1.66, z + Math.cos(face) * 0.03]);
-  k.cyl(0.11, 0.11, 0.004, x + Math.sin(face) * 0.035, 1.66, z + Math.cos(face) * 0.035, 0x202020, 18); k.lamp(x + Math.sin(face) * 0.04, 1.66, z + Math.cos(face) * 0.04, 0xfff0d0, 0.05, true);
+  k.cyl(0.11, 0.11, 0.004, x + Math.sin(face) * 0.035, 1.66, z + Math.cos(face) * 0.035, 0x202020, 18); k.lamp(x + Math.sin(face) * 0.04, 1.66, z + Math.cos(face) * 0.04, 0xfff0d0, 0.05, true); });
   k.blockers.push({ x0: x - 0.22, x1: x + 0.22, z0: z - 0.22, z1: z + 0.22, y1: 1.8 });
 }
 // a CHUNKY OAK COFFEE TABLE with a shelf under it: chocolate tubs, mugs, a bottle and a glass, remotes, phones, a mosaic
@@ -434,7 +449,7 @@ export function oakCoffeeTable({ k, W, loose }, x, z, w = 1.1, d = 0.6, h = 0.45
   LZ(loose, 'object', 'the other remote', 0.12, () => k.box(0.045, 0.02, 0.16, x + 0.4, y + 0.01, z + 0.18, 0x151516, { rot: [0, -0.2, 0] }));
   LZ(loose, 'object', 'a phone', 0.2, () => k.box(0.075, 0.008, 0.15, x + 0.42, y + 0.004, z - 0.02, 0x0c0c0c, { rot: [0, 0.5, 0] }));
   LZ(loose, 'object', 'a mosaic candle lamp', 0.5, () => { { const lx = x - 0.45, lz = z - 0.16; for (let i = 0; i < 40; i++) { const a = (i % 10) / 10 * Math.PI * 2, yy = y + 0.02 + Math.floor(i / 10) * 0.035; k.box(0.025, 0.03, 0.006, lx + Math.cos(a) * 0.055, yy, lz + Math.sin(a) * 0.055, [0xe8e0c8, 0xc8b890, 0xf4f0e0, 0xd8c8a0][i % 4], { rot: [0, -a + Math.PI / 2, 0] }); } k.lamp(lx, y + 0.08, lz, 0xffc870, 0.03, true); } });
-  for (const [px, col] of [[x - 0.3, 0xc8102e], [x + 0.02, 0x1e5a2a], [x + 0.32, 0x5a1a8a]]) { k.box(0.24, 0.12, 0.3, px, 0.2, z, col); k.box(0.245, 0.122, 0.03, px, 0.2, z, 0xd4af37); }
+  [[x - 0.31, 0xc8102e, 0.24, 0.13, 0.31, 0.06], [x + 0.012, 0x1e5a2a, 0.33, 0.15, 0.15, -0.07], [x + 0.32, 0x5a1a8a, 0.21, 0.15, 0.24, 0.12]].forEach(([px, col, pw, ph, pd, ry], i) => { if (standPresent(k, i * 2 + 1, px, 0.136, z, pw, ph, pd, ry)) return; k.box(0.24, 0.12, 0.3, px, 0.2, z, col); k.box(0.245, 0.122, 0.03, px, 0.2, z, 0xd4af37); });
 }
 // the gold-wrapped "TAKE YOUR PICK" board on an easel: 32 gold-wrapped tubes (8 x 4), a handwritten sign on top
 export function takeYourPick({ k }, x, z, ry) {
@@ -449,14 +464,14 @@ export function takeYourPick({ k }, x, z, ry) {
 // a black FOLDING CHAIR facing ry (records its seat)
 export function foldingChair({ k }, x, z, ry) {
   const c = Math.cos(ry), s = Math.sin(ry), at = (lx, lz) => [x + lx * c + lz * s, z - lx * s + lz * c], B = (w, h, d, lx, y, lz, col, rx = 0) => { const [px, pz] = at(lx, lz); k.box(w, h, d, px, y, pz, col, { rot: [rx, ry, 0] }); };
-  B(0.4, 0.03, 0.38, 0, 0.46, 0, 0x161617); B(0.4, 0.24, 0.025, 0, 0.78, -0.2, 0x161617, -0.08);
-  for (const sx of [-0.19, 0.19]) { B(0.02, 0.9, 0.02, sx, 0.45, -0.07, 0x222224, 0.28); B(0.02, 0.62, 0.02, sx, 0.3, 0.04, 0x222224, -0.38); }
+  instead(k, 'sb-foldchair', [x, 0, z, ry], () => { B(0.4, 0.03, 0.38, 0, 0.46, 0, 0x161617); B(0.4, 0.24, 0.025, 0, 0.78, -0.2, 0x161617, -0.08);
+  for (const sx of [-0.19, 0.19]) { B(0.02, 0.9, 0.02, sx, 0.45, -0.07, 0x222224, 0.28); B(0.02, 0.62, 0.02, sx, 0.3, 0.04, 0x222224, -0.38); } });
   k.blockers.push({ x0: x - 0.22, x1: x + 0.22, z0: z - 0.22, z1: z + 0.22, y1: 0.55 }); k.seats.push({ x, z, yaw: ry, h: 0.49 });
 }
 // TEDDY'S BED: a grey fluffy round dog bed
 export function dogBed({ k }, x, z, rnd) {
-  k.cyl(0.36, 0.38, 0.06, x, 0.03, z, 0x8e9196, 24); k.parts.push(part(new THREE.TorusGeometry(0.33, 0.1, 10, 28).rotateX(Math.PI / 2), 0x9a9da2, [x, 0.12, z])); k.cyl(0.26, 0.26, 0.04, x, 0.08, z, 0xa8abb0, 20);
-  for (let i = 0; i < 90; i++) { const a = rnd() * Math.PI * 2, r = 0.25 + rnd() * 0.17, y = 0.08 + rnd() * 0.12; k.parts.push(part(sph(0.025 + rnd() * 0.02, 5, 4), rnd() < 0.5 ? 0xb0b3b8 : 0x8a8d92, [x + Math.cos(a) * r, y, z + Math.sin(a) * r])); }
+  instead(k, 'sb-dogbed', [x, 0.012, z, 0.25], () => { k.cyl(0.36, 0.38, 0.06, x, 0.03, z, 0x8e9196, 24); k.parts.push(part(new THREE.TorusGeometry(0.33, 0.1, 10, 28).rotateX(Math.PI / 2), 0x9a9da2, [x, 0.12, z])); k.cyl(0.26, 0.26, 0.04, x, 0.08, z, 0xa8abb0, 20);
+  for (let i = 0; i < 90; i++) { const a = rnd() * Math.PI * 2, r = 0.25 + rnd() * 0.17, y = 0.08 + rnd() * 0.12; k.parts.push(part(sph(0.025 + rnd() * 0.02, 5, 4), rnd() < 0.5 ? 0xb0b3b8 : 0x8a8d92, [x + Math.cos(a) * r, y, z + Math.sin(a) * r])); } });
 }
 // an OAK SIDEBOARD against a wall along x (at z = c, facing d), its things: a lit pillar candle, a ginger jar, a vase, a
 // present; returns its top
@@ -479,7 +494,7 @@ export function oakSideboard({ k, W, loose, opener }, c, x0, x1, d, { h = 0.8, d
     const n = Math.max(2, Math.round(len / 0.5)), w = len / n;
     for (let i = 1; i < n; i++) W.tbox('oakDoor', 0.05, h - 0.09, 0.012, x0 + w * i, (h - 0.04) / 2 + 0.01, c + d * (dep - 0.008), 1);      // (an upright behind the join: what's inside doesn't show down the gap)
     for (let i = 0; i < n; i++) { const a = x0 + w * (i + 0.5), left = i < n / 2, hx = left ? a - w / 2 : a + w / 2;
-      for (const [y, j] of [[0.04, i], [0.41, i + 2]]) cupboardStuff(k, a, y, c + d * 0.2, w, j, false);
+      [[0.04, i], [0.41, i + 2]].forEach(([y, j], q) => cupboardStuff(k, a, y, c + d * 0.2, w, j, false, [['tureen', 'best'], ['linen', 'tea']][i % 2][q], d > 0 ? 0 : Math.PI));
       const leaf = opener('the sideboard', [hx, 0, c + d * dep], { axis: 'y', angle: (left ? -d : d) * 1.85 }, () => { W.tbox('oakDoor', w - 0.008, h - 0.08, 0.02, a, (h - 0.04) / 2 + 0.01, c + d * (dep + 0.01), 1); chromeBox(W, 0.1, 0.012, 0.02, a + (left ? 1 : -1) * (w / 2 - 0.08), h - 0.14, c + d * (dep + 0.03)); });
       if (leaf && has(OAKSB)) wear(leaf.group, 'sb-sideboard-door', a - hx, 0.03, d * 0.01, d > 0 ? 0 : Math.PI, (w - 0.008) / 0.542, d > 0 ? !left : left); }
   } else { W.tbox('oakDoor', len, h - 0.04, dep, m, (h - 0.04) / 2 + 0.02, z, 1); W.tbox('oakDoor', len + 0.02, 0.04, dep + 0.02, m, h - 0.02, z + d * 0.01, 1); }
@@ -512,7 +527,8 @@ export function oakGlazedLeaf({ k, W, glassQuad }, hx, hz, ang, w, { h = 2.06, t
   oak(0.12, h, t, 0.06, h / 2); oak(0.12, h, t, w - 0.06, h / 2); oak(w - 0.24, 0.12, t, w / 2, h - 0.06); oak(w - 0.24, 0.24, t, w / 2, 0.12);
   const v = new THREE.Vector3(), Wp = (u, y) => v.set(u, y, 0).applyMatrix4(M).toArray(), n = 5, y0 = 0.24, y1 = h - 0.12, ph = (y1 - y0) / n;
   for (let i = 0; i < n; i++) { const a = y0 + i * ph; if (i) oak(w - 0.24, 0.05, t, w / 2, a); glassQuad(Wp(0.12, a + 0.025), Wp(w - 0.12, a + 0.025), Wp(w - 0.12, a + ph - 0.025), Wp(0.12, a + ph - 0.025)); }
-  for (const s of [-1, 1]) { const g = new THREE.BoxGeometry(0.12, 0.018, 0.018); g.translate(w - 0.12, 1.02, s * (t / 2 + 0.04)); g.applyMatrix4(M); bag(W, 'chrome', g); const r = new THREE.CylinderGeometry(0.025, 0.025, 0.01, 14); r.rotateX(Math.PI / 2); r.translate(w - 0.07, 1.02, s * (t / 2 + 0.005)); r.applyMatrix4(M); bag(W, 'chrome', r); }
+  for (const s of [-1, 1]) { if (has('sc-lever')) { const p = new THREE.Vector3(w - 0.07, 1.02, s * t / 2).applyMatrix4(M), o = new THREE.Vector3(0, 0, s).transformDirection(M); stand(k, 'sc-lever', p.x, p.y, p.z, Math.atan2(o.x, o.z), { k: [s, 1, 1] }); continue; }      // (the same levers as the oak doors', pointing back at the hinge)
+    const g = new THREE.BoxGeometry(0.12, 0.018, 0.018); g.translate(w - 0.12, 1.02, s * (t / 2 + 0.04)); g.applyMatrix4(M); bag(W, 'chrome', g); const r = new THREE.CylinderGeometry(0.025, 0.025, 0.01, 14); r.rotateX(Math.PI / 2); r.translate(w - 0.07, 1.02, s * (t / 2 + 0.005)); r.applyMatrix4(M); bag(W, 'chrome', r); }
 }
 
 // a wheelie bin (charcoal, a lid with its hinge and handle, two wheels and an axle, the council's number on it), its
