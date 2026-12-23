@@ -42,7 +42,7 @@ async function load() {
 
 // ---------------------------------------------------------------- how they're drawn
 const U = { tP: { value: null }, tQ: { value: null }, tLeaf: { value: null }, tFar: { value: null }, tFace: { value: null }, uEye: { value: new THREE.Vector3() }, uCut: { value: new THREE.Vector4(NEAR, MID, BAND, CLOSE) }, uT: WIND.time, uD: WIND.dir, uS: WIND.strength };
-const LEAF = [[1.68, 1.86, 1.75, 0.66], [0.84, 0.97, 1.6, 0.58], [1.2, 1.55, 1.9, 0.85], [0.76, 0.82, 1.05, 0.5], [0.76, 0.78, 0.95, 0.58], [0.85, 0.8, 0.7, 0.95], [1.12, 1.0, 1.0, 0.38], [0.80, 1.14, 1.1, 0.68], [0.68, 0.72, 0.85, 0.5], [0.68, 0.72, 0.85, 0.5], [0.9, 0.58, 0.7, 0.62]];
+const LEAF = [[1.68, 1.86, 1.75, 0.66], [0.84, 0.97, 1.6, 0.58], [1.35, 1.50, 2.0, 0.85], [0.76, 0.82, 1.05, 0.5], [0.76, 0.78, 0.95, 0.58], [0.85, 0.8, 0.7, 0.95], [1.12, 1.0, 1.0, 0.38], [0.80, 1.14, 1.1, 0.68], [0.68, 0.72, 0.85, 0.5], [0.68, 0.72, 0.85, 0.5], [0.9, 0.58, 0.7, 0.62]];
 const COMMON = `attribute vec4 at, how; uniform vec3 uEye; uniform vec4 uCut; varying vec3 vTree, vSun;
 // at: where it stands, its size.  how: which way round it is, its kind, its own tint, how far its changes are pushed out (big ones further; less than nothing: pressed flat)
 // (LEAF: each kind's own colour on top of its leaves', and how much sun its leaves take)
@@ -51,7 +51,7 @@ vec3 tone( float t ) { float a = fract( t * 7.31 ), b = fract( t * 3.17 + 0.37 )
 // (where the light that gets to this spot comes into the tree: that's where it's asked whether something else's shade is over it. Its own shade is in the way its leaves face, and in its hollows)
 vec3 sunward( vec3 p, float wide ) { const vec3 S = vec3( ${SUN.toArray().map(num).join(', ')} ); vec2 o = p.xz - at.xz; vec2 h = S.xz; float a = dot( h, h ), b = dot( o, h ), c = dot( o, o ) - wide * wide; return p + S * max( 0.0, ( - b + sqrt( max( 0.0, b * b - a * c ) ) ) / a ) - OSUP; }
 // (reeds: gold mostly, some gone to rust, some green yet, in streaks along the bank)
-vec3 gilt( float t ) { return t > 0.78 ? vec3( 1.64, 0.72, 0.60 ) : vec3( 1.0 ); }      // (the weeping willows by the clubhouse are golden, the ones behind the pool house green: the photos of each)
+vec3 gilt( float t ) { return t > 0.78 ? vec3( 1.25, 0.92, 0.88 ) : vec3( 1.0 ); }      // (the weeping willows by the clubhouse are a pale yellowy green, the ones behind the pool house a fresher one: the photos of each)
 vec3 reedy( float t ) { float a = 0.35 * fract( t * 5.77 + 0.13 ) + 0.65 * ( 0.5 + 0.5 * sin( at.x * 0.31 + at.z * 0.47 + 2.2 * sin( at.z * 0.13 - at.x * 0.09 ) ) ); return a < 0.5 ? vec3( 1.0 ) : a < 0.64 ? vec3( 0.96, 0.93, 0.85 ) : vec3( 0.74, 0.86, 0.72 ); }
 float off( ) { return distance( uEye.xz, at.xz ) / abs( how.w ); }`;
 // (osShade looks a stride on towards the sun by itself: taken off again)
@@ -90,7 +90,7 @@ function make(far) {
       .replace('#include <map_fragment>', far ? `vec4 tx = texture2D( tFar, vLeaf ); { vec2 g = vLeaf * vec2( ${num(FARSHEET[0])}, ${num(FARSHEET[1])} ), w = fwidth( g ) / 3.5; g = floor( ( g + 1.7 * sin( g.yx * 0.9 ) ) / 3.5 ); float h = fract( 52.9829189 * fract( dot( g, vec2( 0.06711056, 0.00583715 ) ) ) ); if ( h >= vCome ) discard; tx.rgb *= 1.0 + 0.5 * ( h - 0.5 ) * ( 1.0 - smoothstep( 0.35, 0.9, max( w.x, w.y ) ) ); } diffuseColor = vec4( tx.rgb * vTree, tx.a );` : 'vec4 tx = texture2D( tLeaf, vLeaf ); diffuseColor = vec4( tx.rgb * vTree, tx.a );')
       .replace('#include <alphatest_fragment>', EDGE).replace('#include <normal_fragment_begin>', far ? 'vec3 fc = texture2D( tFace, vLeaf ).xyz; float fSun = fc.z * vGlow; fc = fc * 2.0 - 1.0; fc.z = sqrt( max( 0.0, 1.0 - dot( fc.xy, fc.xy ) ) ); vec3 normal = normalize( vR * fc.x + vUp * fc.y + vF * fc.z ); vec3 nonPerturbedNormal = normal;' : 'vec3 normal = normalize( vNormal ); vec3 nonPerturbedNormal = normal;')      // (a leaf's as light from the back as from the front)
       .replace('#include <lights_lambert_pars_fragment>', LAMBERT).replace('#include <lights_fragment_begin>', far ? LIGHTS.replace('osShade( osP )', 'osShade( osP ) * fSun') : LIGHTS).replace('#include <fog_fragment>', HAZE); };
-  m.customProgramCacheKey = () => far ? 'park-trees-far-9' : 'park-trees-9'; return m;
+  m.customProgramCacheKey = () => far ? 'park-trees-far-10' : 'park-trees-10'; return m;
 }
 // a lot of the same few corners, each lot at its own place
 function many(quads, room, stay) { const g = new THREE.InstancedBufferGeometry(), I = new Uint16Array(quads * 6); for (let i = 0; i < quads; i++) I.set([i * 4, i * 4 + 1, i * 4 + 2, i * 4, i * 4 + 2, i * 4 + 3], i * 6); g.setIndex(new THREE.BufferAttribute(I, 1)); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3));
