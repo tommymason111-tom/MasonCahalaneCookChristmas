@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { part, sph, cyl } from '../geo.js';
+import { mould } from './frame.js';
 import { has, stand, instead, LAMP_SHADE } from './stand.js';
 import { dress } from './wearing.js';
 import { curtainPole, plated } from './sandybay_rooms.js';
@@ -448,8 +449,9 @@ export function desk(k, axis, c, a, d, { w = 1.2 } = {}) {
 }
 // a picture frame (black) holding a texture, flat on a wall (axis/c/d as above)
 export function framed(k, axis, c, a, y, w, h, d, tex, { frameCol = 0x1e1f21, mount = 0xf6f4ee } = {}) {
-  if (axis === 'x') { k.box(w + 0.06, h + 0.06, 0.03, a, y, c + d * 0.015, frameCol); k.box(w + 0.01, h + 0.01, 0.005, a, y, c + d * 0.031, mount); k.label('art', w - 0.08, h - 0.08, [a, y, c + d * 0.035], [0, d > 0 ? 0 : Math.PI, 0], { tex }); }
-  else { k.box(0.03, h + 0.06, w + 0.06, c + d * 0.015, y, a, frameCol); k.box(0.005, h + 0.01, w + 0.01, c + d * 0.031, y, a, mount); k.label('art', w - 0.08, h - 0.08, [c + d * 0.035, y, a], [0, d > 0 ? Math.PI / 2 : -Math.PI / 2, 0], { tex }); }
+  mould(k, axis, c, a, y, d, { W: w + 0.06, H: h + 0.06, w: w - 0.08, h: h - 0.08, z: 0.035, col: frameCol, mount });
+  if (axis === 'x') { k.label('art', w - 0.08, h - 0.08, [a, y, c + d * 0.035], [0, d > 0 ? 0 : Math.PI, 0], { tex }); }
+  else { k.label('art', w - 0.08, h - 0.08, [c + d * 0.035, y, a], [0, d > 0 ? Math.PI / 2 : -Math.PI / 2, 0], { tex }); }
 }
 // a low LED downlight in a ceiling (a bright disc)
 export function downlight(k, x, y, z) { k.cyl(0.05, 0.05, 0.01, x, y - 0.005, z, 0xe8e8e4, 12); k.lamp(x, y - 0.012, z, 0xfff6e6, 0.035, false); }

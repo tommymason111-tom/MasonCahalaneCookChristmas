@@ -30,6 +30,7 @@
 //   x 48           the white sea wall, a gate through to the promenade, the revetment, the beach, the estuary
 //   z -20.6..-26.2 Pebble Road; across it, a row of homes facing it
 import { has, stand, instead, park, heap, matrixOf } from './stand.js';
+import { mould } from './frame.js';
 import { along, dressSigns } from './hang.js';
 import { CARS as FAMCARS } from '../xmas/drive.js';
 import { size as sizeOf, parts as thingParts } from '../things.js';
@@ -1147,7 +1148,7 @@ export async function buildSandyBay(scene, sel = {}) {
     // the walls: the HANGRY-O-METER on the bare living-room wall past the oven tower (nothing under it), BREAK GLASS by the
     // back door, the cards, the photos
     { const xf = RX, hz = (TOWZ.z1 + D.kl.z0 - 0.07) / 2;
-      k.parts.push(part(cyl(0.3, 0.3, 0.04, 28), 0x2b2d30, [xf - 0.02, 1.62, hz], [0, 0, Math.PI / 2])); { const m = new THREE.Mesh(new THREE.CircleGeometry(0.27, 32), new THREE.MeshLambertMaterial({ map: hangryTex() })); await step(); m.position.set(xf - 0.045, 1.62, hz); m.rotation.y = -Math.PI / 2; scene.add(m); }
+      if (!stand(k, 'dt-hangry-sb', xf, 1.32, hz, -Math.PI / 2)) { k.parts.push(part(cyl(0.3, 0.3, 0.04, 28), 0x2b2d30, [xf - 0.02, 1.62, hz], [0, 0, Math.PI / 2])); const m = new THREE.Mesh(new THREE.CircleGeometry(0.27, 32), new THREE.MeshLambertMaterial({ map: hangryTex() })); await step(); m.position.set(xf - 0.045, 1.62, hz); m.rotation.y = -Math.PI / 2; scene.add(m); }
       note('1:58. TWO MINUTES.', 0.3, 0.06, xf - 0.012, 2.02, hz, -Math.PI / 2, '#fffbe8', '#c8102e', 34);
       const bx = BKD.x1 + 0.52, zf = ZI0; const bg = stand(k, 'xd-break-sb', bx, 1.35, zf, 0); if (!bg) { R(bx - 0.25, zf, bx + 0.25, zf + 0.02, 0.4, 1.55, 0x8a0a1a); R(bx - 0.25, zf, bx + 0.25, zf + 0.1, 0.04, 1.37, 0xc8102e); R(bx - 0.25, zf, bx + 0.25, zf + 0.1, 0.06, 1.72, 0xc8102e); for (const s of [-1, 1]) R(bx + s * 0.23 - 0.02, zf, bx + s * 0.23 + 0.02, zf + 0.1, 0.4, 1.55, 0xc8102e);
       for (let i = 0; i < 18; i++) k.box(0.05, 0.03, 0.03, bx - 0.18 + (i % 6) * 0.07, 1.43 + Math.floor(i / 6) * 0.06, zf + 0.05, [0x8a1aa0, 0xffd84a, 0x2a8a4a, 0xc8102e, 0x1e88e5, 0xff7a00][i % 6], { rot: [0, 0, (i % 3 - 1) * 0.5] }); }
@@ -1505,8 +1506,9 @@ export async function buildSandyBay(scene, sel = {}) {
   function fam(axis, c, a, y, w, h, d, who, bg, caption, frameCol = 0x1e1f21) {
     if (w < 0.01) return;
     const sl = photoSlot(w > h ? 320 : 240, w > h ? 250 : 320, { who: who.map(FAM), bg, caption }); photos.push(sl);
-    if (axis === 'x') { k.box(w + 0.08, h + 0.08, 0.03, a, y, c + d * 0.015, frameCol); k.box(w + 0.02, h + 0.02, 0.005, a, y, c + d * 0.031, 0xf6f2e8); k.label('photo', w - 0.04, h - 0.04, [a, y, c + d * 0.035], [0, d > 0 ? 0 : Math.PI, 0], { tex: sl.tex }); }
-    else { k.box(0.03, h + 0.08, w + 0.08, c + d * 0.015, y, a, frameCol); k.box(0.005, h + 0.02, w + 0.02, c + d * 0.031, y, a, 0xf6f2e8); k.label('photo', w - 0.04, h - 0.04, [c + d * 0.035, y, a], [0, d > 0 ? Math.PI / 2 : -Math.PI / 2, 0], { tex: sl.tex }); }
+    mould(k, axis, c, a, y, d, { W: w + 0.08, H: h + 0.08, w: w - 0.04, h: h - 0.04, z: 0.035, col: frameCol });
+    if (axis === 'x') { k.label('photo', w - 0.04, h - 0.04, [a, y, c + d * 0.035], [0, d > 0 ? 0 : Math.PI, 0], { tex: sl.tex }); }
+    else { k.label('photo', w - 0.04, h - 0.04, [c + d * 0.035, y, a], [0, d > 0 ? Math.PI / 2 : -Math.PI / 2, 0], { tex: sl.tex }); }
   }
 }
 
