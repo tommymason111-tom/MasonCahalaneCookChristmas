@@ -34,7 +34,7 @@ function cupboardStuff(k, x, y, z, w, i, alongZ) {
   if (kind === 1) for (let j = 0; j < 4; j++) { const [px, pz] = at(-w * 0.3 + j * 0.1); k.cyl(0.037, 0.037, 0.11, px, y + 0.055, pz, [0xc8102e, 0x2a6a2a, 0xd8b030, 0x1e5aa8][j], 12); k.cyl(0.036, 0.036, 0.004, px, y + 0.112, pz, 0xc8ccd0, 12); }
   if (kind === 1 || kind === 3) { const [px, pz] = at(w * 0.2); k.cyl(0.1, 0.09, 0.1, px, y + 0.05, pz, 0x9ea2a6, 18); k.cyl(0.095, 0.095, 0.006, px, y + 0.1, pz, 0x5a5e62, 18); }
   if (kind === 2) { const [px, pz] = at(-w * 0.22); k.box(0.16, 0.22, 0.08, px, y + 0.11, pz, 0xd8b030); k.box(0.1, 0.08, 0.082, px, y + 0.12, pz, 0xc8102e); k.cyl(0.03, 0.03, 0.16, px + (alongZ ? 0 : 0.12), y + 0.08, pz + (alongZ ? 0.12 : 0), 0xf4f0e6, 12); k.cyl(0.031, 0.031, 0.03, px + (alongZ ? 0 : 0.12), y + 0.15, pz + (alongZ ? 0.12 : 0), 0xc8102e, 12); }      // cereal, a tub of gravy granules
-  if (kind === 3) for (let j = 0; j < 5; j++) { const [px, pz] = at(-w * 0.3 + j * 0.05); k.cyl(0.11, 0.1, 0.025, px, y + 0.013 + j * 0.026, pz, 0xf2f2ee, 16); }
+  if (kind === 3) for (let j = 0; j < 5; j++) { const [px, pz] = at(-w * 0.24); k.cyl(0.11, 0.1, 0.025, px, y + 0.013 + j * 0.026, pz, 0xf2f2ee, 16); }
 }
 // a hollow carcass (back, sides, base, top, shelves) along a run: the unit at a (w wide), from y0 to y1, depth deep
 function hollow(k, B, a, w, y0, y1, depth, shelves = [], IN = 0xd6d4cf) {
@@ -471,6 +471,7 @@ export function oakSideboard({ k, W, loose, opener }, c, x0, x1, d, { h = 0.8, d
   const z = c + d * dep / 2, m = (x0 + x1) / 2, len = x1 - x0;
   if (opener) { instead(k, OAKSB, [[m, 0, z + d * 0.01, d > 0 ? 0 : Math.PI, { k: [len / 1.1, 1, 1] }]], () => { oakCarcass(W, c, x0, x1, d, h - 0.04, dep - 0.02, [0.4]); W.tbox('oakDoor', len + 0.02, 0.04, dep + 0.02, m, h - 0.02, z + d * 0.01, 1); });
     const n = Math.max(2, Math.round(len / 0.5)), w = len / n;
+    for (let i = 1; i < n; i++) W.tbox('oakDoor', 0.05, h - 0.09, 0.012, x0 + w * i, (h - 0.04) / 2 + 0.01, c + d * (dep - 0.008), 1);      // (an upright behind the join: what's inside doesn't show down the gap)
     for (let i = 0; i < n; i++) { const a = x0 + w * (i + 0.5), left = i < n / 2, hx = left ? a - w / 2 : a + w / 2;
       for (const [y, j] of [[0.04, i], [0.41, i + 2]]) cupboardStuff(k, a, y, c + d * 0.2, w, j, false);
       const leaf = opener('the sideboard', [hx, 0, c + d * dep], { axis: 'y', angle: (left ? -d : d) * 1.85 }, () => { W.tbox('oakDoor', w - 0.008, h - 0.08, 0.02, a, (h - 0.04) / 2 + 0.01, c + d * (dep + 0.01), 1); chromeBox(W, 0.1, 0.012, 0.02, a + (left ? 1 : -1) * (w / 2 - 0.08), h - 0.14, c + d * (dep + 0.03)); });

@@ -179,8 +179,11 @@ function wear(d, id) {
   for (const [g0, m] of thingParts(id)) { const o = new THREE.Mesh(d.fz < 0 ? turned(g0) : g0, m); o.position.x = d.w / 2 + 0.0015; o.scale.set((d.w + 0.003) / s[0], d.h / s[1], 1); o.castShadow = o.receiveShadow = true; d.group.add(o); }
 }
 // a row of hinged doors across a front (the plane f, facing dir), n leaves in pairs (left one hinged left, right one right)
-export function doorRow(scene, list, axis, f, dir, a0, a1, y0, y1, { n = null, col = 0xf8f8f4, panel = 0xeeeeea, knob = 0xe8f4ff, look = 'panel', name = 'a cupboard', t = 0.02, model = null } = {}) {
-  const w = a1 - a0; n = n || Math.max(1, Math.round(w / 0.5)); const dw = w / n, o = axis === 'x' ? [0, dir] : [dir, 0], made = [];
+export function doorRow(scene, list, axis, f, dir, a0, a1, y0, y1, { n = null, col = 0xf8f8f4, panel = 0xeeeeea, knob = 0xe8f4ff, look = 'panel', name = 'a cupboard', t = 0.02, model = null, frame = null, frameCol = 0xdcdcd4 } = {}) {
+  const w = a1 - a0; n = n || Math.max(1, Math.round(w / 0.5));
+  // (frame: the kit. An upright behind every join and at each end, so what's inside doesn't show down the gaps)
+  if (frame) for (let i = 0; i <= n; i++) { const a = Math.min(a1 - 0.012, Math.max(a0 + 0.012, a0 + w / n * i)), z = f - dir * 0.007; axis === 'x' ? frame.box(0.03, y1 - y0, 0.01, a, (y0 + y1) / 2, z, frameCol) : frame.box(0.01, y1 - y0, 0.03, z, (y0 + y1) / 2, a, frameCol); }
+  const dw = w / n, o = axis === 'x' ? [0, dir] : [dir, 0], made = [];
   for (let i = 0; i < n; i++) { const a = a0 + dw * (i + 0.5), left = i % 2 === 0, edge = left ? a - dw / 2 + 0.002 : a + dw / 2 - 0.002, along = axis === 'x' ? [left ? 1 : -1, 0] : [0, left ? 1 : -1];
     const d = cabDoor(scene, { name, hinge: axis === 'x' ? [edge, y0 + 0.004, f + dir * (t / 2 + 0.002)] : [f + dir * (t / 2 + 0.002), y0 + 0.004, edge], along, out: o, w: dw - 0.006, h: y1 - y0 - 0.008, t, col, panel, knob, look });
     if (model) wear(d, model); list.push(d); made.push(d); }

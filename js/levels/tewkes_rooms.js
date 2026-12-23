@@ -77,7 +77,7 @@ export async function buildRooms(C, H) {
     stock(k, 'x', x0 + 0.03, x0 + 0.45, 0.432, z0 + 0.03, z1 - 0.04, 'crockery'); stock(k, 'x', x1 - 0.45, x1 - 0.03, 0.432, z0 + 0.03, z1 - 0.04, 'crockery'); stock(k, 'x', x0 + 0.03, x0 + 0.45, 0.078, z0 + 0.03, z1 - 0.04, 'linen'); stock(k, 'x', x1 - 0.45, x1 - 0.03, 0.078, z0 + 0.03, z1 - 0.04, 'tins');
     if (!MADE) for (let i = 0; i < 48; i++) { k.box(0.03, 0.012, 0.012, x0 + 0.015 + i * 0.0305, Hs - 0.02, z1 + 0.035, 0x4a2418, { rot: [0.6, 0, 0] }); await step(); }
     if (!MADE) R(x0 + 0.04, z1 - 0.02, x1 - 0.04, z1 + 0.02, 0.06, 0.04, 0x2a120c);
-    for (const [a, b] of [[x0 + 0.03, x0 + 0.46], [x1 - 0.46, x1 - 0.03]]) { const made = doorRow(C.scene, out.doors = out.doors || [], 'x', z1, 1, a, b, 0.1, Hs - 0.06, { n: 1, col: 0x4a2219, panel: 0x3e1c14, knob: BRASS, name: 'the sideboard' }); if (MADE) for (const q of made) front(q.group, 'tw-sideboard-door', 0.212, true); }
+    for (const [a, b] of [[x0 + 0.03, x0 + 0.46], [x1 - 0.46, x1 - 0.03]]) { const made = doorRow(C.scene, out.doors = out.doors || [], 'x', z1, 1, a, b, 0.1, Hs - 0.06, { n: 1, col: 0x4a2219, panel: 0x3e1c14, knob: BRASS, name: 'the sideboard', frame: k, frameCol: 0x34160f }); if (MADE) for (const q of made) front(q.group, 'tw-sideboard-door', 0.212, true); }
     const SB_FILL = [(add, b) => { for (let i = 0; i < 6; i++) add(new THREE.CylinderGeometry(0.012, 0.012, 0.24, 8), [0xc62828, 0xf4f0e6, 0xd4af37][i % 3], [-b.w * 0.35 + i * 0.05, b.y + 0.012, b.zc], [Math.PI / 2, 0, 0]); },      // candles
       (add, b) => { for (let i = 0; i < 2; i++) add(new THREE.BoxGeometry(0.065, 0.02, 0.09), [0xc62828, 0x1e3a8a][i], [-0.15 + i * 0.1, b.y + 0.01, b.zc]); add(new THREE.BoxGeometry(0.18, 0.03, 0.2), 0xf4f0e6, [0.1, b.y + 0.015, b.zc]); },   // cards, the best napkins
       (add, b) => { add(new THREE.BoxGeometry(0.23, 0.05, 0.24), 0x2a5a2a, [-0.078, b.y + 0.025, b.zc]); add(new THREE.BoxGeometry(0.2, 0.004, 0.2), 0xf4f0e6, [-0.078, b.y + 0.052, b.zc]); add(new THREE.BoxGeometry(0.13, 0.04, 0.2), 0xc62828, [0.12, b.y + 0.02, b.zc]); }];   // the board games
@@ -390,11 +390,11 @@ export async function buildRooms(C, H) {
     const wardrobe = (za, zb) => { const d = 0.6, xa = x1 - d;      // (they open: a rail of Nan's clothes, the linen on the shelf, her shoes)
       hollow(k, 'z', x1, -1, za, zb, 0.06, 2.3, d - 0.02, { shelves: [1.86] }); rail(k, 'z', za + 0.05, zb - 0.05, 1.76, x1 - 0.3, [0xe8b8c8, 0xc62828, 0xf4f0e6, 0x8a6a9a, 0x2a3a5a, 0xd8a0b0, 0x6a8ab8, 0xf0e0c0]);
       stock(k, 'z', za + 0.03, zb - 0.03, 1.87, x1 - 0.03, xa + 0.06, 'linen'); stock(k, 'z', za + 0.03, zb - 0.03, 0.078, x1 - 0.05, xa + 0.04, 'shoes');
-      doorRow(C.scene, out.doors, 'z', xa, -1, za, zb, 0.08, 2.03, { name: "Nan's wardrobe", model: 'tw-robe-door' }); k.box(0.02, 0.27, zb - za, xa + 0.01, 2.165, (za + zb) / 2, 0xf4f4f0);
+      doorRow(C.scene, out.doors, 'z', xa, -1, za, zb, 0.08, 2.03, { name: "Nan's wardrobe", model: 'tw-robe-door', frame: k }); k.box(0.02, 0.27, zb - za, xa + 0.01, 2.165, (za + zb) / 2, 0xf4f4f0);
       k.box(0.62, 0.06, zb - za + 0.02, xa + 0.3, 2.33, (za + zb) / 2, 0xf8f8f4); };
     wardrobe(z0, BZ - BW / 2 - 0.03); await step(); wardrobe(BZ + BW / 2 + 0.03, z1); await step();
     { const xa = x1 - 0.36, za = BZ - BW / 2 - 0.03, zb = BZ + BW / 2 + 0.03; hollow(k, 'z', x1, -1, za, zb, 1.78, 2.33, 0.35, { block: false }); C.late.push({ x0: xa - 0.03, x1, z0: za, z1: zb, y0: 1.7, y1: 2.33, hard: true, hung: true });      // (the head stops at the cupboard doors over Nan's bed (and the headboard and shelf under them): it's over the bed, so it's no change to anyone's feet)
-      stock(k, 'z', za + 0.03, zb - 0.03, 1.8, x1 - 0.03, xa + 0.04, 'linen'); doorRow(C.scene, out.doors, 'z', xa, -1, za, zb, 1.8, 2.31, { n: 2, name: 'the cupboard over the bed', model: 'tw-robe-door-top' });
+      stock(k, 'z', za + 0.03, zb - 0.03, 1.8, x1 - 0.03, xa + 0.04, 'linen'); doorRow(C.scene, out.doors, 'z', xa, -1, za, zb, 1.8, 2.31, { n: 2, name: 'the cupboard over the bed', model: 'tw-robe-door-top', frame: k });
       k.box(0.36, 0.03, zb - za, xa + 0.18, 1.765, BZ, 0xf8f8f4); for (const z of [BZ - 0.4, BZ, BZ + 0.4]) { k.cyl(0.03, 0.03, 0.01, xa + 0.15, 1.748, z, 0xfff8e8, 10); k.lamp(xa + 0.15, 1.745, z, 0xfff4d8, 0.02); }
       // the little white cube shelf on the wall by the bed, a jewellery box and a candle on it
       { const cx2 = x1 - 0.13, cz2 = za + 0.18, W2 = 0.3, D2 = 0.25; k.box(0.02, W2, D2, x1 - 0.01, 1.3, cz2, 0xeeeeee); for (const y of [1.16, 1.44]) k.box(W2 - 0.02, 0.02, D2, cx2 + 0.01, y, cz2, 0xffffff); for (const dz of [-1, 1]) k.box(W2 - 0.02, W2, 0.02, cx2 + 0.01, 1.3, cz2 + dz * (D2 / 2 - 0.01), 0xffffff);   // an open cube shelf
@@ -420,7 +420,7 @@ export async function buildRooms(C, H) {
     // arched raised-panel doors and crystal knobs like the ones round the bed
     { const xa = 1.1, xb = x1 - 0.6, zb = z1, za = zb - 0.6, n = Math.round((xb - xa) / 0.5), dw = (xb - xa) / n;
       hollow(k, 'x', zb, -1, xa, xb, 0.08, CEIL, 0.6, { shelves: [1.95] }); rail(k, 'x', xa + 0.05, xb - 0.05, 1.85, zb - 0.3); stock(k, 'x', xa + 0.03, xb - 0.03, 1.96, zb - 0.03, za + 0.06, 'linen'); await step(); stock(k, 'x', xa + 0.03, xb - 0.03, 0.098, zb - 0.05, za + 0.04, 'shoes');
-      doorRow(C.scene, out.doors, 'x', za, -1, xa, xb, 0.08, 2.03, { n, name: 'a wardrobe', model: 'tw-robe-door' });
+      doorRow(C.scene, out.doors, 'x', za, -1, xa, xb, 0.08, 2.03, { n, name: 'a wardrobe', model: 'tw-robe-door', frame: k });
       for (let i = 0; i < n; i++) { const xc = xa + dw * (i + 0.5); k.box(dw - 0.02, 0.3, 0.012, xc, 2.2, za - 0.006, 0xf4f4f0); k.box(dw - 0.1, 0.2, 0.006, xc, 2.2, za - 0.013, 0xeeeeea); }
       k.box(xb - xa + 0.02, 0.06, 0.64, (xa + xb) / 2, CEIL - 0.03, (za + zb) / 2, 0xf8f8f4); k.box(xb - xa, 0.08, 0.02, (xa + xb) / 2, 0.04, za - 0.01, 0xf0f0ec); } await step();
     standPhoto(WIN.nan.a1 - 0.25, WIN.nan.y0, z0 + 0.1, 0, 0.18, 0.14, ['karen', 'lisa', 'sophie', 'jimmy', 'tommy', 'charli'], 'xmas', 'All of them'); await step();
@@ -434,7 +434,7 @@ export async function buildRooms(C, H) {
     // the fitted wardrobe: built in floor to ceiling along the left wall, its doors flush with a boxed-in return (white arched-panel doors, chrome knobs)
     { const xb = x0 + 0.62, za = z0, zb = -3.72, n = 4, dw = (zb - za) / n;
       hollow(k, 'z', x0, 1, za, zb, 0.1, CEIL, 0.6, { col: 0xf2f0ea, shelves: [2.02] }); rail(k, 'z', za + 0.05, zb - 0.05, 1.92, x0 + 0.31, [0x2a3a5a, 0x3a3a3a, 0xf4f0e6, 0x6a8ab8, 0x2e7d32, 0x8a6a42]); stock(k, 'z', za + 0.03, zb - 0.03, 2.03, x0 + 0.03, xb - 0.06, 'linen'); await step(); stock(k, 'z', za + 0.03, zb - 0.03, 0.118, x0 + 0.05, xb - 0.04, 'shoes');
-      doorRow(C.scene, out.doors, 'z', xb, 1, za, zb, 0.12, 2.22, { n, col: 0xf6f4ee, panel: 0xeceae2, knob: CHROME, name: 'the wardrobe', model: 'tw-robe-door-2' }); for (let i = 0; i < n; i++) k.box(0.012, 0.012, dw - 0.01, xb + 0.006, 2.25, za + dw * (i + 0.5), 0xe8e6de);
+      doorRow(C.scene, out.doors, 'z', xb, 1, za, zb, 0.12, 2.22, { n, col: 0xf6f4ee, panel: 0xeceae2, knob: CHROME, name: 'the wardrobe', model: 'tw-robe-door-2', frame: k }); for (let i = 0; i < n; i++) k.box(0.012, 0.012, dw - 0.01, xb + 0.006, 2.25, za + dw * (i + 0.5), 0xe8e6de);
       k.box(0.03, 0.12, zb - za, xb + 0.015, 0.06, (za + zb) / 2, 0xf6f4ee); k.box(0.05, 0.07, zb - za + 0.06, xb + 0.025, CEIL - 0.035, (za + zb) / 2, 0xf6f4ee);
       R(x0, zb, xb + 0.06, zb + 0.06, CEIL, CEIL / 2, 0xefe6d0, { collide: true }); k.blockers.push({ x0, x1: xb + 0.06, z0: zb - 0.02, z1: zb + 0.08, y1: CEIL, hard: true }); k.box(0.66, 0.14, 0.02, x0 + 0.33, 0.07, zb + 0.07, 0xf8f6f0); k.box(0.66, 0.07, 0.05, x0 + 0.33, CEIL - 0.035, zb + 0.085, 0xf8f6f0); }
     // the bed: a black faux-leather headboard, a black divan, crisp white bedding, a grey throw, towels folded for the guests
