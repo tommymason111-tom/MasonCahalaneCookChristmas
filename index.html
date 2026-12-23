@@ -343,7 +343,7 @@
     @media (orientation: landscape) and (max-height: 540px) {
       #sc-title { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 28px; width: min(980px, 100%); }
       #sc-title .title-wrap { flex: 1 1 340px; max-width: 460px; margin: 0; } #sc-title .panel { flex: 1 1 280px; max-width: 360px; } #sc-title .title-ver { flex-basis: 100%; margin-top: 6px; }
-      .hero { width: min(270px, 40vw); } .title-big { font-size: clamp(36px, 6.2vw, 60px); }
+      .hero { width: min(270px, 40vw, 48vh); } .title-big { font-size: clamp(32px, min(6.2vw, 11vh), 60px); }
     }
 
     /* buttons: a soft 3D pill with a shine that sweeps across now and then; squash on press, bounce on release */
@@ -432,6 +432,7 @@
     @media (min-width: 1100px) and (min-aspect-ratio: 5/4) and (max-height: 900px) { .cards .pc { flex: 1 1 calc(25% - 8px); } }
     @media (orientation: landscape) and (max-height: 540px) {
       h2.sh { font-size: 24px; } .scr.top .sub { display: none; } .nav.sticky { padding-top: 12px; } .nav.sticky .big { min-height: 46px; font-size: 17px; }
+      #set-close { display: none; } #settings h3 { margin-bottom: 6px; } .setrow { padding: 5px 12px; } #settings h4 { margin-top: 6px; } #settings .setbox { padding: 12px 18px; }
       #ready-screen .panel.card { display: grid; grid-template-columns: 1fr 1.25fr; column-gap: 20px; align-items: center; max-width: 720px; padding: 16px 18px; }
       #ready-av { grid-column: 1; grid-row: 1; width: 74px; height: 74px; font-size: 38px; margin: 4px auto 8px; } #ready-who { grid-column: 1; grid-row: 2; font-size: 24px; } #ready-what { grid-column: 1; grid-row: 3; justify-self: center; margin-bottom: 4px; }
       #ready-screen .nav { grid-column: 2; grid-row: 1 / span 2; align-self: end; } #ready-screen .nav .big { min-height: 52px; font-size: 18px; } #ready-screen .howto { grid-column: 2; grid-row: 3; margin-top: 8px; }
@@ -440,6 +441,17 @@
       .pc i { display: none; } .pc b { font-size: 14px; } .grp { margin-bottom: 8px; } .grp h3 { margin-bottom: 6px; } .sub { margin-bottom: 8px; } .stepper { margin-bottom: 6px; }
       .cards .pc { flex: 1 1 calc(25% - 8px); } .pc.sel { padding-right: 30px; } .pc.sel::after { top: 50%; margin-top: -10px; right: 6px; }
     }
+
+    /* phones: everybody's on the screen at once, Nan too (she was hiding under NEXT): her card's a short wide one beside her tag */
+    .nav.sticky .big { white-space: nowrap; padding: 0 12px; }
+    @media (max-width: 480px) { .grp:last-child { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; } .grp:last-child h3 { flex: none; margin: 0 0 0 16px; } .grp:last-child .cards { flex: 1; min-width: 0; }
+      .grp:last-child .pc { flex: 1 1 100%; max-width: none; flex-direction: row; justify-content: flex-start; gap: 9px; padding: 6px 10px; text-align: left; } .grp:last-child .pc .em { width: 44px; height: 44px; margin: 0; flex: none; } .grp:last-child .pc i { min-height: 0; } .pc i { font-size: 11px !important; line-height: 1.15; } }
+    @media (max-width: 480px) and (max-height: 880px) { #sc-who .sub, #who-blurb { display: none; } #who-hero { padding: 8px 12px; } #who-av { width: 54px; height: 54px; } .stepper { margin-bottom: 8px; } .grp { margin-bottom: 9px; } .grp h3 { margin-bottom: 6px; } }
+    @media (max-width: 480px) and (max-height: 790px) { .pc i { display: none; } }
+    /* ...and on its side: no tags (the big card says which family), so all nine fit over NEXT */
+    @media (orientation: landscape) and (max-height: 540px) { .grp h3 { display: none; } .grp { margin-bottom: 7px; } .pc b { align-self: center; grid-row: span 2; } .cards { justify-content: flex-start; } #sc-who .cards .pc { max-width: none; } .grp:last-child .pc { flex: 0 1 calc(25% - 6px) !important; } .pc.sel { padding-right: 8px; } .pc.sel::after { top: 3px; right: 3px; margin: 0; width: 17px; height: 17px; font-size: 10px; line-height: 17px; } #sc-who .nav.sticky { justify-content: flex-end; } #sc-who .nav.sticky .big { flex: 0 1 300px; } .nav.sticky .big { min-height: 48px; } .scr.top { padding-top: calc(env(safe-area-inset-top) + 34px); }
+      #where-list .bc .art { height: clamp(48px, 19vh, 84px); } #what-list .bc .art { height: clamp(40px, 17vh, 78px); } #where-list .bc i { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; } }
+    @media (orientation: landscape) and (max-height: 380px) { #where-list .bc i { display: none; } #what-list .bc i { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; } #what-list .bc u { display: none; } #who-blurb { display: none; } #ready-screen .howto { margin-top: 4px; } }
 
     /* ---------------- which house / what are we playing: illustrated cards */
     #sc-where, #sc-what { width: min(1040px, 100%); }
@@ -555,7 +567,10 @@
     .howto { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; text-align: left; }
     .howto div { padding: 10px 11px; border-radius: 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); font: 500 12px/1.4 var(--fb); color: var(--muted); }
     .howto b { display: block; margin-bottom: 3px; font: 900 12px var(--fh); letter-spacing: 0.06em; color: #fff; text-transform: uppercase; }
-    @media (max-width: 360px) { .howto { grid-template-columns: 1fr; } }
+    /* (just the way that's yours: a finger's, or a mouse and keyboard's) */
+    .howto { grid-template-columns: 1fr; } .howto .on-pc { display: none; } .howto div { font-size: 13px; }
+    @media (hover: hover) and (pointer: fine) { .howto .on-pc { display: block; } .howto .on-ph { display: none; } }
+    #ready-screen .nav .big { white-space: nowrap; font-size: clamp(17px, 5.1vw, 21px); padding: 0 14px; }
 
     /* the settings cog (title screen) and its sheet: version, release time, the update notes, developer mode */
     #cog { position: fixed; top: calc(env(safe-area-inset-top) + 42px); right: calc(env(safe-area-inset-right) + 14px); z-index: 55; width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: rgba(255,255,255,0.12); color: #fff; font-size: 22px;
@@ -565,7 +580,7 @@
     #settings { position: fixed; inset: 0; z-index: 60; background: rgba(6,11,28,0.62); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); display: flex; align-items: center; justify-content: center; padding: calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 14px); box-sizing: border-box; animation: fadein 0.2s ease-out; }
     #settings .setbox { position: relative; width: min(460px, 100%); max-height: 100%; display: flex; flex-direction: column; text-align: left; padding: 18px; box-sizing: border-box; background: linear-gradient(180deg, rgba(30,48,96,0.97), rgba(12,20,46,0.98)); animation: sheetin 0.32s cubic-bezier(.2,1.3,.4,1); }
     #settings h3 { margin: 0 0 12px; font: 900 22px var(--fh); text-align: center; } #settings h4 { margin: 14px 0 6px; font: 800 12px var(--fb); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
-    .set-x { position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line); background: var(--glass); color: #fff; font-size: 15px; }
+    .set-x { position: absolute; z-index: 1; top: 8px; right: 8px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--glass); color: #fff; font-size: 15px; }
     .setrow { display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px; border-radius: 12px; background: var(--glass); border: 1px solid rgba(255,255,255,0.07); margin: 4px 0; font-size: 14px; } .setrow span { color: var(--muted); } .setrow b { color: var(--gold); text-align: right; }
     #set-updates { flex: 1 1 auto; min-height: 60px; overflow-y: auto; font: 13px/1.4 var(--fb); padding-right: 4px; -webkit-overflow-scrolling: touch; }
     #set-updates .upd { margin-bottom: 10px; padding: 10px 12px; border-radius: 14px; background: rgba(255,255,255,0.045); border: 1px solid rgba(255,255,255,0.07); }
@@ -577,7 +592,7 @@
     #set-dev { font-family: 'Courier New', monospace; letter-spacing: 1px; color: #39ff14; border-color: rgba(57,255,20,0.5); background: rgba(0,20,4,0.6); text-shadow: 0 0 6px rgba(57,255,20,0.6); } #set-dev.locked { color: #ff8a8a; border-color: rgba(255,120,120,0.4); background: rgba(40,0,0,0.4); text-shadow: none; }
     #dev-code { display: flex; gap: 8px; margin-top: 10px; } #dev-code[hidden] { display: none; }
     #dev-code input { flex: 1; min-width: 0; font: 800 18px 'Courier New', monospace; letter-spacing: 4px; text-transform: uppercase; padding: 10px 12px; border-radius: 12px; border: 1px solid #39ff14; background: #020a04; color: #39ff14; box-shadow: inset 0 0 12px rgba(57,255,20,0.15); }
-    #dev-code button { padding: 0 16px; border-radius: 12px; border: 0; background: #39ff14; color: #001a00; font: 900 14px 'Courier New', monospace; }
+    #dev-code button { min-height: 44px; padding: 0 16px; border-radius: 12px; border: 0; background: #39ff14; color: #001a00; font: 900 14px 'Courier New', monospace; }
     #dev-maps { margin-top: 10px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } #dev-maps[hidden] { display: none; }
     .dv-maps-h { grid-column: 1 / -1; font: 900 13px 'Courier New', monospace; color: #39ff14; text-shadow: 0 0 6px #39ff14; }
     #dev-maps button { padding: 12px 6px; border-radius: 12px; border: 1px solid #39ff14; background: #020a04; color: #39ff14; font: 900 13px 'Courier New', monospace; } #dev-maps button b { display: block; font-size: 26px; margin-bottom: 4px; }
@@ -599,9 +614,11 @@
     #hud-obj::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(255,210,122,0.2), 0 0 10px var(--gold); animation: bulbs 1.1s ease-in-out infinite alternate; }
     #hud-obj:empty { display: none; }
     /* Nan's hangry meter: a bar of chocolate, one square at a time; it glows, then wobbles, as she gets hungrier */
-    #hud-hangry { position: absolute; left: max(12px, env(safe-area-inset-left)); top: max(10px, env(safe-area-inset-top)); width: 216px; box-sizing: border-box; border-radius: 18px; padding: 8px 10px 9px; transform-origin: 50% 0; }
-    #hud-hangry .hl { display: flex; align-items: center; justify-content: space-between; gap: 6px; white-space: nowrap; font: 900 9.5px var(--fb); letter-spacing: 0.06em; color: #ffe7c4; }
-    #hud-hangry .hl em { font-style: normal; padding: 1px 6px; border-radius: 6px; background: rgba(52,199,124,0.25); color: #9ff3c4; font-size: 9px; letter-spacing: 0.08em; transition: background 0.3s, color 0.3s; }
+    /* (it's only there while Nan's coming in: dressed like the long one she brings with her) */
+    #hud-hangry.chip { background: linear-gradient(180deg, rgba(92,40,16,0.94), rgba(44,16,12,0.94)); border: 2px solid #d9a945; }
+    #hud-hangry { position: absolute; left: max(12px, env(safe-area-inset-left)); top: max(10px, env(safe-area-inset-top)); width: 252px; box-sizing: border-box; border-radius: 18px; padding: 9px 12px 10px; transform-origin: 50% 0; }
+    #hud-hangry .hl { display: flex; align-items: center; justify-content: space-between; gap: 6px; white-space: nowrap; font: 900 11.5px var(--fb); letter-spacing: 0.02em; color: #ffe7c4; }
+    #hud-hangry .hl em { font-style: normal; padding: 1px 6px; border-radius: 6px; background: rgba(52,199,124,0.25); color: #9ff3c4; font-size: 11px; letter-spacing: 0.08em; transition: background 0.3s, color 0.3s; }
     #hud-hangry.warm .hl em { background: rgba(255,170,60,0.28); color: #ffd28a; } #hud-hangry.red .hl em { background: #ff3b3b; color: #fff; }
     .hbar { position: relative; height: 18px; margin: 6px 0 5px; border-radius: 5px; overflow: hidden; background: #2a160e; box-shadow: inset 0 2px 4px rgba(0,0,0,0.6), 0 0 0 1.5px #c9a24a, 0 0 0 3px rgba(0,0,0,0.3); }
     /* (the empty wrapper: foil-coloured squares; the filled squares are milk chocolate with a bevel) */
@@ -618,7 +635,7 @@
     @media (max-width: 700px) { #hud-top { width: calc(100% - 84px); left: max(12px, env(safe-area-inset-left)); transform: none; align-items: flex-start; } #hud-hangry { top: max(92px, calc(env(safe-area-inset-top) + 82px)); } #hud-toast { top: max(200px, calc(env(safe-area-inset-top) + 190px)); } }
     #hud-pause { position: absolute; right: max(12px, env(safe-area-inset-right)); top: max(10px, env(safe-area-inset-top)); width: 48px; height: 48px; border-radius: 50%; color: #fff; font: 900 15px var(--fb); letter-spacing: -1px; pointer-events: auto; transition: transform 0.15s cubic-bezier(.3,1.6,.5,1); }
     #hud-pause:active { transform: scale(0.88); }
-    #hud-toast { position: absolute; left: 50%; top: 122px; transform: translate3d(-50%, -18px, 0) scale(0.94); max-width: min(520px, calc(100% - 32px)); box-sizing: border-box; border-radius: 18px; padding: 11px 16px; font: 800 14px/1.35 var(--fh); text-align: center;
+    #hud-toast { position: absolute; left: 50%; top: 122px; transform: translate3d(-50%, -18px, 0) scale(0.94); width: max-content; max-width: min(520px, calc(100% - 32px - env(safe-area-inset-left) - env(safe-area-inset-right))); box-sizing: border-box; border-radius: 18px; padding: 11px 16px; font: 800 14px/1.35 var(--fh); text-align: center;
       background: linear-gradient(180deg, rgba(40,30,70,0.86), rgba(14,18,44,0.88)); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid rgba(255,210,122,0.6);
       box-shadow: 0 12px 30px rgba(0,0,0,0.45), 0 0 18px rgba(255,210,122,0.18), inset 0 1px 0 rgba(255,255,255,0.18); opacity: 0; transition: opacity 0.22s, transform 0.42s cubic-bezier(.2,1.5,.4,1); }
     #hud-toast.on { opacity: 1; transform: translate3d(-50%, 0, 0) scale(1); }
@@ -725,25 +742,35 @@
     #hangry-nav.nan { background: rgba(255,90,140,0.22); } #hangry-nav.nan #hangry-arrow { color: #ff9ad0; filter: drop-shadow(0 0 6px rgba(255,120,180,0.9)); }
     #hangry-hint { font: 800 11px/1.3 var(--fh); color: #fff; margin-top: 4px; opacity: 0.92; } #hangry-hint:empty { display: none; }
     /* Fling: the speed bar under the objective */
-    #hud-meter { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font: 900 10px var(--fb); letter-spacing: 0.08em; color: #ffe7c4; }
+    #hud-meter { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; font: 900 12px var(--fb); letter-spacing: 0.06em; color: #ffe7c4; }
     #hud-meter[hidden] { display: none; } #hud-meter .mbar { width: 130px; height: 10px; border-radius: 6px; background: rgba(255,255,255,0.15); overflow: hidden; }
     #hud-meter i { display: block; height: 100%; width: 0; border-radius: 6px; background: linear-gradient(90deg, #39d353, #ffd400 60%, #ff5a36); transition: width 0.1s linear; }
     #hud-meter.hot { box-shadow: 0 0 14px #ffd400; }
     /* nothing faded and useless: EAT / THROW only when they do something (GRAB is the one that waits, dimmed) */
     #btn-eat.off, #btn-throw.off { display: none !important; }
     /* Fling the Family: the furthest so far */
-    #hud-board { position: absolute; left: max(12px, env(safe-area-inset-left)); top: max(64px, calc(env(safe-area-inset-top) + 54px)); min-width: 150px; border-radius: 14px; padding: 7px 10px; font: 800 12px var(--fh); }
-    #hud-board[hidden] { display: none; } #hud-board .bt { font: 900 9.5px var(--fb); letter-spacing: 0.08em; color: #ffe7c4; margin-bottom: 3px; }
+    #hud-board { position: absolute; left: max(12px, env(safe-area-inset-left)); top: max(64px, calc(env(safe-area-inset-top) + 54px)); min-width: 170px; border-radius: 14px; padding: 8px 12px; font: 800 13.5px/1.35 var(--fh); }
+    #hud-board[hidden] { display: none; } #hud-board .bt { font: 900 11px var(--fb); letter-spacing: 0.08em; color: #ffe7c4; margin-bottom: 3px; }
     #hud-board .br { display: flex; gap: 6px; align-items: center; } #hud-board .br span { flex: 1; } #hud-board .br em { font-style: normal; color: var(--gold); }
     /* nothing cut off on a small phone: text shrinks a little and wraps (long words too) */
-    #hud-obj { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; font-size: clamp(11px, 3.3vw, 13px); }
-    #hud-toast { overflow-wrap: anywhere; font-size: clamp(12px, 3.6vw, 14px); }
+    #hud-obj { max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; font-size: clamp(13px, 3.6vw, 15px); }
+    #hud-toast { overflow-wrap: break-word; text-wrap: balance; font-size: clamp(14px, 3.8vw, 16px); }
     #hangry-want, #hangry-hint, #hangry-navt { overflow-wrap: anywhere; } #hangry-want { font-size: clamp(11.5px, 3.4vw, 13.5px); }
     #hud-board .br span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
-    .tbtn { overflow: hidden; } body.ui-fling #btn-sprint { font-size: 10.5px; letter-spacing: 0.02em; }
-    @media (max-height: 500px) { #hud-hangry { transform: scale(0.85); transform-origin: 0 0; } body.hangry-on #hud-toast, #hud-toast { top: max(58px, calc(env(safe-area-inset-top) + 48px)); } #hud-board { top: max(60px, calc(env(safe-area-inset-top) + 50px)); } }
-    body.hangry-on #hud-toast { top: max(280px, calc(env(safe-area-inset-top) + 270px)); }
+    .tbtn { overflow: hidden; } body.ui-fling #btn-sprint { font-size: 12px; letter-spacing: 0; line-height: 1.5; text-align: center; white-space: normal; word-spacing: 100px; }      /* (the runner on one line, the word under him) */
+    @media (max-height: 500px) { #hud-hangry { transform: scale(0.85); transform-origin: 0 0; } #hud-toast { top: max(58px, calc(env(safe-area-inset-top) + 48px)); } #hud-board { top: max(60px, calc(env(safe-area-inset-top) + 50px)); } }
     @media (max-width: 700px) { #hud-board { top: max(92px, calc(env(safe-area-inset-top) + 82px)); } }
+    /* a small phone: the two round buttons clear of the joystick */
+    @media (max-width: 400px) { #stick { left: 12px; } #btn-sprint { left: 26px; } #btn-eat { right: 14px; } #btn-throw, #btn-grab, body.ui-grabmode:not(.ui-fling) #btn-grab { right: 116px; } body.ui-fling #btn-grab { right: 12px; } body.ui-fling #btn-jump { right: 122px; } body.ui-fling #btn-sprint { right: 18px; left: auto; } }
+    /* a short phone on its side: SPRINT beside the joystick, not up among the words */
+    @media (orientation: landscape) and (max-height: 380px) { body:not(.ui-fling) #btn-sprint { left: calc(max(24px, env(safe-area-inset-left)) + 142px); bottom: max(28px, env(safe-area-inset-bottom)); } }
+    /* looking at a picture: nothing over what's written on it */
+    #touch:has(#btn-zoom.on[data-onl*="LOWER"]) #btn-sprint { display: none; } #btn-zoom.on[data-onl*="LOWER"] { bottom: max(52px, calc(env(safe-area-inset-bottom) + 18px)); }
+    /* a computer: no joystick (it's the keys), and every button says its own */
+    body.keys #stick { display: none; } body.keys #btn-sprint { left: 24px; bottom: 28px; } body.keys.ui-fling #btn-sprint { left: auto; bottom: 160px; }
+    body.keys .tbtn::after, body.keys.nh-do #nh-act::after { content: var(--key); font: 800 11px/1 var(--fb); letter-spacing: 0; word-spacing: 0; padding: 3px 6px; margin-top: 4px; border-radius: 5px; background: rgba(0,0,0,0.38); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.4); color: #fff; white-space: nowrap; }
+    body.keys #btn-sprint::after, body.keys #btn-zoom::after, body.keys #btn-sit::after { margin: 0; } body.keys #btn-sprint, body.keys #btn-zoom, body.keys #btn-sit { width: auto; padding: 0 14px; } body.keys.ui-fling #btn-sprint { width: 92px; padding: 0; } body.keys.nh-do #nh-act::after { display: block; width: max-content; margin: 5px auto 0; }
+    #btn-eat { --key: 'E'; } #btn-throw, #btn-grab, #nh-act { --key: 'F'; } #btn-sprint { --key: 'Shift'; } #btn-zoom { --key: 'Z'; } #btn-sit { --key: 'C'; } #btn-jump { --key: 'Space'; }
     #hint:not(.on) { display: none; }
     #hint { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%); padding: 7px 14px; border-radius: 999px; background: rgba(8,14,34,0.72); border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 6px 16px rgba(0,0,0,0.3); font: 800 12.5px var(--fh); white-space: nowrap; animation: fadein 0.2s; }
 
@@ -948,7 +975,7 @@
   <div id="ready-screen" hidden>
     <section class="scr"><div class="panel card"><div id="ready-av"></div><div id="ready-who"></div><div id="ready-what"></div>
       <div class="nav"><button class="big green" id="play-flat">▶ Play on this screen</button><button class="big" id="enter-vr" hidden>🥽 Play in VR</button></div>
-      <div class="howto"><div><b>📱 Phone</b>Joystick to walk, drag to look. Tap food to pick it up, tap people to nudge them.</div><div><b>⌨️ Computer</b>WASD to walk, drag to look. E to eat, F to throw, Shift to sprint.</div></div></div></section>
+      <div class="howto"><div class="on-ph"><b>📱 How to play</b>Left thumb on the joystick to walk. Drag anywhere else to look round. Tap food to pick it up, and people to give them a nudge.</div><div class="on-pc"><b>⌨️ How to play</b>W A S D or the arrows to walk, drag with the mouse to look round. Click things to pick them up, F to throw, E to eat, C to sit, Shift to run.</div></div></div></section>
   </div>
   <script type="module" src="./js/xmas/menu.js?v=56a674a6ba"></script>
   <script type="module" src="./js/xmas/main.js?v=6ec9990a13"></script>

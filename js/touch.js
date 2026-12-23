@@ -4,9 +4,10 @@
 //   Tap:         grab food / swat broccoli / slap Tommy.
 //   Buttons:     EAT (or DRINK / GIVE) and THROW, SPRINT, 🔍 ZOOM (and pinch / the mouse wheel), 🪑 SIT (by a seat).
 //   Fling the Family: just GRAB (THROW once you've got someone), JUMP and SPRINT.
+import { KEYS, mine } from './xmas/hud.js';
 export function setupTouch(cb) {
   const root = document.createElement('div');
-  root.id = 'touch';
+  root.id = 'touch'; if (KEYS) document.body.classList.add('keys');      // (a computer: no joystick to look past, and each button shows its key: index.html)
   root.innerHTML = `
     <div id="stick"><div id="knob"></div></div>
     <button id="btn-eat" class="tbtn">EAT</button>
@@ -171,7 +172,7 @@ export function setupTouch(cb) {
     setSit(avail, seated, word = '') { const on = !!(avail || seated); if (sit.classList.contains('show') !== on) sit.classList.toggle('show', on); showSit(!!seated, word); },
     // Fling the Family: GRAB, and THROW once you're holding someone (hot: you're at a sprint, or right at the line)
     setGrab(label, hot = false) { if (grab.dataset.l !== label) { grab.dataset.l = label; grab.textContent = label; } if (grab.classList.contains('hot') !== hot) grab.classList.toggle('hot', hot); },
-    hint(txt) { hint.textContent = txt; hint.classList.add('on');
+    hint(txt) { hint.textContent = mine(txt); hint.classList.add('on');
       // (under the HUD's top line, never over it)
       const top = document.getElementById('hud-top'); hint.style.top = top && top.offsetParent ? Math.round(top.getBoundingClientRect().bottom + 8) + 'px' : ''; clearTimeout(hint._t); hint._t = setTimeout(() => hint.classList.remove('on'), 2200); },
   };

@@ -15,6 +15,7 @@ const WANTS = ['qstreet', 'celebration', 'mincepie', 'choc', 'baileys', 'selectb
 const EMOJI = { qstreet: '🍬', celebration: '🍫', mincepie: '🥧', choc: '🍫', baileys: '🥛', selectbox: '🎁', sherry: '🍷', pigblanket: '🌭', roastie: '🥔', pudding: '🍮' };
 const label = (t) => (FOODS[t] && FOODS[t].label) || t;
 const nice = (t) => `${EMOJI[t] || '🍫'} ${label(t)}`;
+const called = (c) => c.id === 'joan' ? 'Nan' : c.name;      // (it's Nan)
 const rnd = (a, b) => a + Math.random() * (b - a);
 
 // Nan's numbers live with Nan's Hangry now (feednan.js, the mode itself); NanHunger below still reads them
@@ -225,7 +226,7 @@ export class Fling {
     if (!this.cur) { this.finishing = 1.6; return; }
     const at = this.at(-this.lane.runup + 1.1, 0.5); this.pick = { x: at.x, z: at.z };
     this.popTo(this.cur, at.x, at.z, Math.atan2(this.lane.origin.x - at.x, this.lane.origin.z - at.z));      // (straight there, facing you: nobody walks in Fling)
-    this.g.hud.toast(`${this.cur.fam ? this.cur.fam.emoji || '' : ''} ${this.cur.name} is up! GRAB them.`.trim(), 2.5);
+    this.g.hud.toast(`${this.cur.fam ? this.cur.fam.emoji || '' : ''} ${called(this.cur)} is up! GRAB them.`.trim(), 2.5);
     this.cur.say(['Be gentle with me!', 'Oh no. Not me.', 'Go on then, I trust you.', 'Mind the shed!'][Math.floor(Math.random() * 4)], 3);
   }
   // GRAB (phone / computer): whoever's in front of you (one of the queue); THROW once you've got them
@@ -236,7 +237,7 @@ export class Fling {
     _w.set(p.fwd.x, 0, p.fwd.z).normalize();
     for (const c of this.queue) { if (this.thrown.has(c) || c.state === 'ko' || c.state === 'recover') continue; const rt = c.rag.root, dx = rt.x - p.head.x, dz = rt.z - p.head.z, d = Math.hypot(dx, dz);
       if (d < bd && (dx * _w.x + dz * _w.z) / Math.max(d, 1e-3) > 0.35) { bd = d; best = c; } }
-    if (!best) { this.g.hud.toast(this.cur ? `Get right up to ${this.cur.name} to grab them!` : 'Nobody in front of you!', 1.8); return; }
+    if (!best) { this.g.hud.toast(this.cur ? `Get right up to ${called(this.cur)} to grab them!` : 'Nobody in front of you!', 1.8); return; }
     this.grab(best);
   }
   grab(c) { this.cur = c; this.carrier.grab(c); }
@@ -298,8 +299,8 @@ export class Fling {
     // the objective line: who's up, your speed (the power) and how far to the line
     const gap = -this.along(p.head);
     const holding = !!(this.carry || this.vrHeld); g.hud.meter(holding ? Math.min(1, this.speed / 5) : null, gap > -0.12 && gap < 1.2);      // (the speed bar: a real bar under the objective)
-    if (holding) g.hud.objective(`🚀 ${(this.carry || { c: this.vrHeld }).c.name} · ${gap > 0.12 ? `line in ${gap.toFixed(1)} m` : gap > -0.12 ? 'THROW NOW!' : 'OVER THE LINE!'}`);
-    else if (c && !this.flying) g.hud.objective(`FLING THE FAMILY · ${c.name} is up · ${xr ? 'squeeze the side button to grab them' : 'GRAB them'} (${this.thrown.size + 1} of ${this.queue.length})`);
+    if (holding) g.hud.objective(`🚀 ${called((this.carry || { c: this.vrHeld }).c)} · ${gap > 0.12 ? `line in ${gap.toFixed(1)} m` : gap > -0.12 ? 'THROW NOW!' : 'OVER THE LINE!'}`);
+    else if (c && !this.flying) g.hud.objective(`${called(c)}'s up: ${xr ? 'squeeze the side button to grab them' : 'GRAB them!'} (${this.thrown.size + 1} of ${this.queue.length})`);
     if (!xr) g.touch && g.touch.setGrab(this.carry ? 'THROW' : 'GRAB', !!this.carry && (this.speed > 3.6 || (gap < 1.2 && gap > -0.12)));
     // in the air: when they've come to rest, measure from the line and plant their sign
     if (this.flying) {
@@ -316,18 +317,18 @@ export class Fling {
     const g = this.g, c = f.c; this.flying = null;
     const d = Math.max(0, this.along(at)), tries = (this.tries.get(c) || 0) + 1; this.tries.set(c, tries);
     if (!f.foul && this.along(at) < 0.3 && tries < 3) {      // (didn't even reach the line: thrown from way back, or dropped. Not a fling: again)
-      g.hud.toast(`📏 ${c.name} didn't reach the line! Run right up to it and THROW. Another go.`, 3);
+      g.hud.toast(`📏 ${called(c)} didn't reach the line! Run right up to it and THROW. Another go.`, 3);
       g.words.show('SHORT!', at.clone().add({ x: 0, y: 0.8, z: 0 }), '#ffd27a', 0.24, 1.4);
     } else if (f.foul && tries < 2) {
-      g.hud.toast(`🚩 NO THROW: a foot over the line! ${c.name} gets another go.`, 3); g.sfx('whistle_ref', null, 0.7);
+      g.hud.toast(`🚩 NO THROW: a foot over the line! ${called(c)} gets another go.`, 3); g.sfx('whistle_ref', null, 0.7);
       g.words.show('NO THROW', at.clone().add({ x: 0, y: 0.8, z: 0 }), '#ff8a8a', 0.26, 1.6);
     } else {
       this.thrown.add(c);
-      const r = { name: c.name, id: c.id, d: f.foul ? 0 : d, foul: f.foul }; this.results.push(r);
+      const r = { name: called(c), id: c.id, d: f.foul ? 0 : d, foul: f.foul }; this.results.push(r);
       this.plantSign(at, r);
       g.words.show(f.foul ? 'NO THROW' : d.toFixed(1) + ' m!', at.clone().add({ x: 0, y: 0.8, z: 0 }), '#ffd400', 0.3, 2);
       const best = Math.max(...this.results.filter(x => x !== r).map(x => x.d), 0);
-      g.hud.toast(f.foul ? `🚩 ${c.name}: NO THROW (over the line again!)` : `📏 ${c.name}: ${d.toFixed(1)} m${d > best && this.results.length > 1 ? ' · NEW LEADER! 🏆' : ''}`, 3);
+      g.hud.toast(f.foul ? `🚩 ${called(c)}: NO THROW (over the line again!)` : `📏 ${called(c)}: ${d.toFixed(1)} m${d > best && this.results.length > 1 ? ' · NEW LEADER! 🏆' : ''}`, 3);
       g.sfx(d > 6 ? 'cheer' : 'crowd_ooh', null, 0.7);
       const fan = g.cast.find(x => x !== c && !x.down); fan && fan.say(d > 6 ? 'What a fling!' : d > 3 ? 'Not bad!' : 'Is that it?', 3);
       g.hud.board(this.results.slice().sort((a, b) => b.d - a.d));
@@ -370,7 +371,7 @@ export class Fling {
     if (this.flying) return true;
     if (this.carry) { this.throwNow(); return true; }
     if (this.thrown.has(c) || !this.queue.includes(c)) return false;
-    if (Math.hypot(c.rag.root.x - this.g.player.head.x, c.rag.root.z - this.g.player.head.z) > 2.4) { this.g.hud.toast(`Get closer to ${c.name}!`, 1.5); return true; }
+    if (Math.hypot(c.rag.root.x - this.g.player.head.x, c.rag.root.z - this.g.player.head.z) > 2.4) { this.g.hud.toast(`Get closer to ${called(c)}!`, 1.5); return true; }
     this.grab(c); return true;
   }
   finish() {
