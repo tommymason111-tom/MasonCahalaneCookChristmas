@@ -1490,9 +1490,9 @@ function buildMats() {
     roof: () => L('roof', 1, () => TX.roofTileTex(), D2), slate: () => lam(TX.slateTex(), D2),
     lawn: () => { const m = L('lawn', 2, () => TX.lawnTex(), { stripe: [0.035, 1] }); m.map.userData.grass = true; return m; },      // (real grass, not the artificial lawn: tufts grow on it on HIGH / ULTRA, outdoor.js grassTufts)
     turf: () => L('turf', 2, () => TX.lawnTex([87, 184, 74], false)), hedge: () => L('hedge', 1, () => TX.hedgeTex()), laurel: () => L('laurel', 1, () => TX.laurelTex()),
-    paving: () => L('paving', 1, () => TX.pavingTex()), slab: () => L('pslab', 1.2, () => TX.slabTex()), tarmac: () => L('tarmac', 4, () => TX.tarmacTex()), coping: () => L('pslab', 1.2, () => TX.slabTex([244, 243, 238]), {}, '#ecebe7'),
+    paving: () => L('paving', 1, () => TX.pavingTex()), slab: () => L('pslab', 1.2, () => TX.slabTex()), tarmac: () => lam(TX.tarmacTex()), coping: () => L('pslab', 1.2, () => TX.slabTex([244, 243, 238]), {}, '#ecebe7'),
     render: () => L('render', 2, () => TX.renderTex(), {}, '#f2f2ee'), renderTri: () => M.render, renderN: () => L('render', 2, () => TX.renderTex([214, 219, 224]), {}, '#d6dbe0'),
-    brick: () => lam(TX.brickTex()), brickD: () => L('brickd', 0.86, () => TX.brickTex([66, 66, 70])), skirt: () => lam(TX.skirtTex()), pool: () => lam(TX.poolTex(), { emissive: 0x0a3a55 }), sand: () => L('sand', 3, () => TX.sandTex()), deck: () => L('cdeck', 1, () => TX.deckTex()),
+    brick: () => lam(TX.brickTex()), brickD: () => L('brickd', 0.86, () => TX.brickTex([66, 66, 70])), skirt: () => lam(TX.skirtTex()), pool: () => lam(TX.poolTex(), { emissive: 0x0a3a55 }), sand: () => lam(TX.sandTex()), deck: () => L('cdeck', 1, () => TX.deckTex()),
     // the inside, from the family's photos: the floors, the bathroom's tiles, the oak doors, the curtain fabric; mirrors
     // and chrome (a soft reflection of a room: no extra render)
     carpet: () => L('carpet', 0.5, () => TX.carpetTex(), {}, [184, 176, 164]), carpetG: () => L('carpet', 0.5, () => TX.carpetTex([148, 147, 145]), {}, [148, 147, 145]), rugL: () => lam(TX.carpetTex([150, 146, 140])), rugS: () => L('rug', 2, () => TX.stripeRugTex()),

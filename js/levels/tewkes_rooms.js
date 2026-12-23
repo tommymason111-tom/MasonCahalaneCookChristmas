@@ -21,6 +21,7 @@ import * as THREE from 'three';
 import { canvasTex } from '../textures.js';
 import { step } from '../pace.js';
 import * as TX from './tewkes_tex.js';
+import { surf } from '../surfaces.js';
 import { fluffyMat } from './sandybay_tex.js';
 import { suitePiece, frame, drawers } from './tewkes_furn.js';
 import { christmasTree, present, tinsel, paperChain, rnd, stick, backing } from './tewkes_props.js';
@@ -199,7 +200,7 @@ export async function buildRooms(C, H) {
 
   await step();
   // ======================================================== THE KITCHEN
-  const kW = iL(XDK, IT, 1), kN = iL(ZN, WT, 1), kE = iL(XKE, 0.2, -1), GRAN = TX.graniteTex(); await step();
+  const kW = iL(XDK, IT, 1), kN = iL(ZN, WT, 1), kE = iL(XKE, 0.2, -1), GRAN = surf('granite', 0.6, TX.graniteTex); await step();
   // a cream cottage unit front: tongue-and-groove door(s) with an arched top rail, a black birdcage knob
   // the units OPEN: cream tongue-and-groove doors on hinges, drawers that slide out (see tewkes_open.js), the carcasses hollow
   // with a shelf, and something in every one (pans and the roasting tin, plates, bowls, mugs, tins, cereal, tea towels, cutlery)
@@ -377,7 +378,7 @@ export async function buildRooms(C, H) {
       k.blockers.push({ x0, x1: x1 - 0.5, z0: gz - 0.02, z1: gz + 0.02, y1: 2, hard: true }); k.box(x1 - x0, 0.03, z1 - gz, (x0 + x1) / 2, 0.015, (gz + z1) / 2, 0xe4e4e2);
       const vx = (x0 + x1) / 2 - 0.1; k.box(0.18, 0.3, 0.02, vx, 1.15, z1 - 0.01, CHROME); for (const y of [1.05, 1.25]) k.cyl(0.035, 0.035, 0.04, vx, y, z1 - 0.03, 0xe0e4e8, 12);
       k.cyl(0.012, 0.012, 0.9, vx + 0.3, 1.5, z1 - 0.03, CHROME, 8); k.cyl(0.05, 0.03, 0.18, vx + 0.3, 1.75, z1 - 0.07, CHROME, 12);
-      k.texBox(0.05, CEIL, 0.01, vx - 0.25, CEIL / 2, z1 - 0.006, TX.mosaicTex(['#8a8c90', '#c8cace', '#5a5c60', '#e0e2e6', '#a0a2a6']), { tile: 0.25 });
+      k.texBox(0.05, CEIL, 0.01, vx - 0.25, CEIL / 2, z1 - 0.006, surf('mosaice', 0.25, () => TX.mosaicTex(['#8a8c90', '#c8cace', '#5a5c60', '#e0e2e6', '#a0a2a6'])), { tile: 0.25 });
       k.box(0.1, 0.32, 0.5, x0 + 0.05, 1.25, (gz + z1) / 2, 0xe8e8e6); k.cyl(0.03, 0.03, 0.15, x0 + 0.06, 1.18, (gz + z1) / 2 - 0.1, 0x2a6ab8, 8); k.cyl(0.03, 0.03, 0.13, x0 + 0.06, 1.17, (gz + z1) / 2 + 0.05, 0xf0c8d8, 8); }
     k.box(0.04, 0.03, 0.34, x1 - 0.03, 1.3, -8.45, CHROME); k.box(0.05, 0.4, 0.3, x1 - 0.05, 1.12, -8.45, 0xf0b8c8);       // a towel
     k.cyl(0.1, 0.1, 0.03, (x0 + x1) / 2, CEIL - 0.015, -8.7, 0xf4f4f4, 12); k.lamp((x0 + x1) / 2, CEIL - 0.03, -8.7, 0xfff4e8, 0.03); k.light((x0 + x1) / 2, 2.0, -8.7, 0xfff4e8, 1.6, 4);
@@ -499,7 +500,7 @@ export async function buildRooms(C, H) {
   { const x0 = iL(XHE, IT, 1), x1 = iL(E, WT, -1), z0 = iL(ZH, IT, 1), z1 = iL(ZF, WT, -1), OAK = 0xc8a878, bx0 = x1 - 0.76;
     // the boxed-in bath: white bath, a tiled ledge, oak shaker panels with round chrome knobs below; it runs on under the tall oak cabinet
     instead(k, 'tk-bath', [bx0 + 0.38, 0, (z0 + z1) / 2, -PI / 2, { k: [1.1, 1, 1.1] }], () => {      // (the house is made a tenth bigger across the ground at the end: what's built in, wall to wall, is too)
-    R(bx0, z0, x1, z1, 0.5, 0.25, 0xf4f4f2, { block: true, collide: true }); k.texBox(0.78, 0.06, z1 - z0, bx0 + 0.38 - 0.01, 0.53, (z0 + z1) / 2, TX.travTex(), { tile: 0.9, collide: true });
+    R(bx0, z0, x1, z1, 0.5, 0.25, 0xf4f4f2, { block: true, collide: true }); k.texBox(0.78, 0.06, z1 - z0, bx0 + 0.38 - 0.01, 0.53, (z0 + z1) / 2, surf('trav', 0.9, TX.travTex), { tile: 0.9, collide: true });
     R(bx0 + 0.08, z0 + 0.08, x1 - 0.05, z1 - 0.55, 0.012, 0.565, 0xfafafa); R(bx0 + 0.12, z0 + 0.12, x1 - 0.09, z1 - 0.6, 0.008, 0.57, 0xdde8ee);
     for (let i = 0; i < 3; i++) { const za = z0 + 0.04 + i * (z1 - z0 - 0.08) / 3, zb = za + (z1 - z0 - 0.08) / 3 - 0.03; k.box(0.02, 0.4, zb - za, bx0 - 0.01, 0.25, (za + zb) / 2, OAK); k.box(0.006, 0.28, zb - za - 0.12, bx0 - 0.022, 0.25, (za + zb) / 2, 0xbc9a6a); k.cyl(0.018, 0.018, 0.03, bx0 - 0.03, 0.27, (za + zb) / 2, CHROME, 10); }
     for (const z of [z0 + 0.05, z1 - 0.05]) k.cyl(0.018, 0.018, 0.08, x1 - 0.12, 0.6, z === z0 + 0.05 ? z0 + 0.12 : z0 + 0.22, CHROME, 8); });

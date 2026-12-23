@@ -10,6 +10,7 @@ import { size as sizeOf } from '../things.js';
 import * as THREE from 'three';
 import { step } from '../pace.js';
 import * as TX from './tewkes_tex.js';
+import { surf, matFor } from '../surfaces.js';
 import { hipRoof } from './tewkes_bung.js';
 import { stick } from './tewkes_props.js';
 import { tileTex } from './kit.js';
@@ -39,7 +40,7 @@ export const CREAM = 0xefe5cf, WHITE = 0xf6f5f0, ANTH = 0x3a3d42, CHROME = 0xd4d
 
 export async function buildHouse(C) {
   const { k, Q, wall, skin, trim, arch, polyFloor, PI } = C;
-  const BRICK = C.mats.BRICK, REND = TX.renderTex(); await step();
+  const BRICK = C.mats.BRICK, REND = surf('render', 1.2, TX.renderTex, '#ecebe5'); await step();
   const doorMat = new THREE.MeshLambertMaterial({ map: TX.doorTex() }); await step();
   const blindMat = new THREE.MeshLambertMaterial({ map: TX.blindsTex(), transparent: true, alphaTest: 0.3, side: THREE.DoubleSide });
   const ceilMat = new THREE.MeshLambertMaterial({ color: 0xf8f7f2, emissive: 0x403e38, side: THREE.DoubleSide });
@@ -57,19 +58,19 @@ export async function buildHouse(C) {
 
   await step();
   // ======================================================== FLOORS
-  const OAT = TX.carpetTex(), GREYC = TX.carpetTex('#a6a6a4', ['#969694', '#b4b4b2', '#9c9c9a', '#bcbcba']); await step();
+  const OAT = surf('carpet', 1.2, () => TX.carpetTex(), '#d1c6b3'), GREYC = surf('carpet', 1.2, () => TX.carpetTex('#a6a6a4', ['#969694', '#b4b4b2', '#9c9c9a', '#bcbcba']), '#a9a9a7'), OAKB = surf('laminate', 1.6, TX.laminateTex); await step();
   polyFloor([[[LW, ZS], [XKE, ZS], [XKE, ZP], [XB, ZP], [XB, ZH], [XHW, ZH], [XHW, ZLF], [LW, ZLF]], [[XKE, ZWC], [XWC, ZWC], [XWC, ZB2], [XB, ZB2], [XB, ZP], [XKE, ZP]]], OAT, 0.008, 1.2); await step();   // living room, inner hall
   polyFloor([[[XWC, ZN], [E, ZN], [E, ZB2], [XWC, ZB2]], [[W, ZS], [LW, ZS], [LW, ZST], [W, ZST]], ], OAT, 0.0081, 1.2);   // Nan's, the office
   polyFloor([[[XB, ZB2], [E, ZB2], [E, ZH], [XB, ZH]]], GREYC, 0.0082, 1.2); await step();                                                 // the spare room: grey
-  polyFloor([[[XDK, ZN - WT / 2 - 0.01], [XKE, ZN - WT / 2 - 0.01], [XKE, ZS], [XDK, ZS]]], TX.slateTex(), 0.0083, 1.2);   // the kitchen's slate (the fridge/oven recess too, and out to the back doorstep)
+  polyFloor([[[XDK, ZN - WT / 2 - 0.01], [XKE, ZN - WT / 2 - 0.01], [XKE, ZS], [XDK, ZS]]], surf('slate', 1.2, TX.slateTex), 0.0083, 1.2);   // the kitchen's slate (the fridge/oven recess too, and out to the back doorstep)
   await step();
-  polyFloor([[[D.front.a0 - 0.1, ZF], [D.front.a1 + 0.1, ZF], [D.front.a1 + 0.1, ZF + WT / 2 + 0.01], [D.front.a0 - 0.1, ZF + WT / 2 + 0.01]]], TX.laminateTex(), 0.0084, 1.6); await step();   // the front doorstep
-  polyFloor([[[W, ZDU], [XDK, ZDU], [XDK, ZS], [W, ZS]]], tileTex('#c8beb0', '#bcb2a4', '#8a8074', 64), 0.0083, 0.6);   // the utility's tiles
-  polyFloor([[[XHW, ZH], [XHE, ZH], [XHE, ZF], [XHW, ZF]]], TX.laminateTex(), 0.0084, 1.6); await step(); polyFloor([[[W, ZDN], [XDK, ZDN], [XDK, ZDU], [W, ZDU]]], TX.carpetTex('#d2c4ac', ['#c2b49a', '#dcd0ba', '#c8ba9e', '#e2d8c4']), 0.0084, 1.2);   // the dining room's beige carpet   // the hall, the conservatory
-  polyFloor([[[XHE, ZH], [E, ZH], [E, ZF], [XHE, ZF]]], TX.travFloorTex(), 0.0085, 0.9); await step();                                      // the bathroom
-  polyFloor([[[XKE, ZN], [XWC, ZN], [XWC, ZWC], [XKE, ZWC]]], tileTex('#d6d6d4', '#cacac8', '#9a9a98', 64), 0.0086, 0.6);   // the en-suite
+  polyFloor([[[D.front.a0 - 0.1, ZF], [D.front.a1 + 0.1, ZF], [D.front.a1 + 0.1, ZF + WT / 2 + 0.01], [D.front.a0 - 0.1, ZF + WT / 2 + 0.01]]], OAKB, 0.0084, 1.6); await step();   // the front doorstep
+  polyFloor([[[W, ZDU], [XDK, ZDU], [XDK, ZS], [W, ZS]]], surf('check', 0.6, () => tileTex('#c8beb0', '#bcb2a4', '#8a8074', 64), '#beb5a7'), 0.0083, 0.6);   // the utility's tiles
+  polyFloor([[[XHW, ZH], [XHE, ZH], [XHE, ZF], [XHW, ZF]]], OAKB, 0.0084, 1.6); await step(); polyFloor([[[W, ZDN], [XDK, ZDN], [XDK, ZDU], [W, ZDU]]], surf('carpet', 1.2, () => TX.carpetTex('#d2c4ac', ['#c2b49a', '#dcd0ba', '#c8ba9e', '#e2d8c4']), '#d3c6af'), 0.0084, 1.2);   // the dining room's beige carpet   // the hall, the conservatory
+  polyFloor([[[XHE, ZH], [E, ZH], [E, ZF], [XHE, ZF]]], surf('travf', 0.9, TX.travFloorTex), 0.0085, 0.9); await step();                                      // the bathroom
+  polyFloor([[[XKE, ZN], [XWC, ZN], [XWC, ZWC], [XKE, ZWC]]], surf('check', 0.6, () => tileTex('#d6d6d4', '#cacac8', '#9a9a98', 64), '#ccccca'), 0.0086, 0.6);   // the en-suite
   await step();
-  polyFloor([[[W, ZPN], [XDK, ZPN], [XDK, ZDN], [W, ZDN]]], tileTex('#b8a690', '#ad9a84', '#7a6a58', 64), 0.0087, 0.9);     // the garden room
+  polyFloor([[[W, ZPN], [XDK, ZPN], [XDK, ZDN], [W, ZDN]]], surf('check', 0.6, () => tileTex('#b8a690', '#ad9a84', '#7a6a58', 64), '#af9d87'), 0.0087, 0.9);     // the garden room
 
   // ======================================================== THE SHELL
   // render over a brick plinth (the front, and the street-facing returns), brick everywhere else
@@ -123,10 +124,10 @@ export async function buildHouse(C) {
   finish([['z', iL(XB, IT, 1), ZB2, ZH, 1], ['z', iL(E, WT, -1), ZB2, ZH, -1], ['x', iL(ZB2, IT, 1), XB, E, 1], ['x', iL(ZH, IT, -1), XB, E, -1]], 0xefe6d0, { trimOpts: TRIM });
   // the utility: soft cream, white metro tiles between the worktops and the wall cupboards
   { const F = [['z', iL(W, WT, 1), ZDU, ZS, 1], ['z', iL(XDK, IT, -1), ZDU, ZS, -1], ['x', iL(ZDU, IT, 1), W, XDK, 1], ['x', iL(ZS, IT, -1), W, XDK, -1]];
-    finish(F, 0xf0e8d8, { trimOpts: TRIM }); await step(); finish([F[0], F[1], F[3]].map(([a, f, a0, a1, d]) => [a, f + d * 0.002, a0, a1, d]), TX.metroTex(), { y0: 0.92, y1: 1.45, tile: 0.5 }); }
+    finish(F, 0xf0e8d8, { trimOpts: TRIM }); await step(); finish([F[0], F[1], F[3]].map(([a, f, a0, a1, d]) => [a, f + d * 0.002, a0, a1, d]), surf('metrok', 0.5, TX.metroTex), { y0: 0.92, y1: 1.45, tile: 0.5 }); }
   await step();
   // the kitchen: cream, white metro tiles to the ceiling round the sink and the back door, and between the worktops and the wall units
-  { const MET = TX.metroTex();
+  { const MET = surf('metrok', 0.5, TX.metroTex);
     finish([['x', iL(ZN, WT, 1), XDK, XKE, 1]], MET, { tile: 0.5 });
     finish([['z', iL(XDK, IT, 1), ZN, ZDU, 1], ['z', iL(XKE, 0.2, -1), ZN, ZS, -1], ['x', iL(ZS, IT, -1), XF, XKE, -1], ['x', iL(ZDU, IT, -1), XDK, XF, -1]], 0xf2ead6, { trimOpts: TRIM });
     k.blockers.push({ x0: XDK, x1: XF, z0: iL(ZDU, IT, -1), z1: iL(ZDU, IT, -1) + 0.03, y1: CEIL, hard: true });      // (the recess's end wall, floor to ceiling: solid in a headset too)
@@ -135,9 +136,9 @@ export async function buildHouse(C) {
   await step();
   // the washer & dryer cupboard (painted), the bathroom (travertine-look tiles to the ceiling, a mosaic border), the en-suite (white gloss, grey mosaic)
   { const F = [['z', iL(XHE, IT, 1), ZH, ZF, 1], ['z', iL(E, WT, -1), ZH, ZF, -1], ['x', iL(ZH, IT, 1), XHE, E, 1], ['x', iL(ZF, WT, -1), XHE, E, -1]];
-    finish(F, TX.travTex(), { tile: 0.9 }); await step(); finish(F.map(([a, f, a0, a1, d]) => [a, f + d * 0.002, a0, a1, d]), TX.mosaicTex(), { y0: 1.02, y1: 1.07, tile: 0.25 }); trim; }
+    finish(F, surf('trav', 0.9, TX.travTex), { tile: 0.9 }); await step(); finish(F.map(([a, f, a0, a1, d]) => [a, f + d * 0.002, a0, a1, d]), surf('mosaic', 0.25, () => TX.mosaicTex()), { y0: 1.02, y1: 1.07, tile: 0.25 }); trim; }
   { const F = [['z', iL(XKE, 0.2, 1), ZN, ZWC, 1], ['z', iL(XWC, IT, -1), ZN, ZWC, -1], ['x', iL(ZN, WT, 1), XKE, XWC, 1], ['x', iL(ZWC, IT, -1), XKE, XWC, -1]];
-    finish(F, TX.glossTileTex(), { tile: 0.5 }); await step(); finish(F.map(([a, f, a0, a1, d]) => [a, f + d * 0.002, a0, a1, d]), TX.mosaicTex(['#8a8c90', '#c8cace', '#5a5c60', '#e0e2e6', '#a0a2a6']), { y0: 1.22, y1: 1.27, tile: 0.25 }); }
+    finish(F, surf('gloss', 0.5, TX.glossTileTex), { tile: 0.5 }); await step(); finish(F.map(([a, f, a0, a1, d]) => [a, f + d * 0.002, a0, a1, d]), surf('mosaice', 0.25, () => TX.mosaicTex(['#8a8c90', '#c8cace', '#5a5c60', '#e0e2e6', '#a0a2a6'])), { y0: 1.22, y1: 1.27, tile: 0.25 }); }
   await step();
   // the conservatory's two solid walls (the box room's and the garden room's side), the garden room's lining (white cladding)
   finish([['x', iL(ZDU, IT, -1), W, XDK, -1], ], 0xe6d2ba, { y1: 2.28, trimOpts: { cove: false, ceil: 2.28 } });   // (beige-peach)
@@ -244,7 +245,7 @@ export async function buildHouse(C) {
     for (const s of [-1, 1]) { k.box(len + 0.05, 0.2, 0.04, xm - s * (x1 - x0) / 4, (y + top) / 2 - 0.08, z + 0.3, BARGE, { rot: [0, 0, s * ang] }); k.box(len + 0.05, 0.03, 0.3, xm - s * (x1 - x0) / 4, (y + top) / 2 + 0.03, z + 0.16, 0x5a3a2a, { rot: [0, 0, s * ang] }); }
   };
   await step();
-  const rendMat = new THREE.MeshLambertMaterial({ map: (() => { const t = REND.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })(), side: THREE.DoubleSide });
+  const rendMat = matFor('render', 1.2, () => new THREE.MeshLambertMaterial({ map: (() => { const t = REND.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })(), side: THREE.DoubleSide }), { side: THREE.DoubleSide }, '#ecebe5');
   // (each roof's ridge and its gutter lines are noted for the little details: room.anchors)
   out.ridges = []; out.eaves = [];
   const HR = (o) => { const r = hipRoof(Q, k, roofMat, o); const { x0, x1, z0, z1, y } = o, alongX = o.axis ? o.axis === 'x' : x1 - x0 >= z1 - z0, hw = (alongX ? z1 - z0 : x1 - x0) / 2, E2 = (e) => ((o.ends || {})[e] || 'hip') === 'hip';
@@ -285,7 +286,7 @@ export async function buildHouse(C) {
     { const g = new THREE.CylinderGeometry(0.13, 0.13, 0.05, 16, 1, false, 0, PI); g.rotateX(PI / 2); g.rotateZ(PI / 2); k.parts.push(part(g, WHITE, [xm, by + 0.02, pz1 + 0.08])); }
     k.box(px1 - px0 - 0.1, 0.02, pz1 - 0.05, xm, py - 0.08, pz1 / 2, 0xf4f4f0);                 // the porch ceiling
     // the front step: a slight step up (15 cm) of red quarry tiles with a blue-brick edge, the coir doormat on it, a hardwood sill in the doorway
-    { const SH = 0.15, sw = px1 - px0 + 0.2, sd = pz1 + 0.3; k.texBox(sw, SH, sd, xm, SH / 2, sd / 2, tileTex('#8e3c2c', '#823628', '#5a2a20', 64), { tile: 0.6, collide: true });
+    { const SH = 0.15, sw = px1 - px0 + 0.2, sd = pz1 + 0.3; k.texBox(sw, SH, sd, xm, SH / 2, sd / 2, surf('check', 0.6, () => tileTex('#8e3c2c', '#823628', '#5a2a20', 64), '#853829'), { tile: 0.6, collide: true });
       for (const [w, d, x, z] of [[sw + 0.04, 0.06, xm, sd + 0.01], [0.06, sd, xm - sw / 2 - 0.01, sd / 2], [0.06, sd, xm + sw / 2 + 0.01, sd / 2]]) k.box(w, SH + 0.005, d, x, (SH + 0.005) / 2, z, 0x3a3a44);
       if (!stand(k, 'doormat', xm, SH, 0.42, 0, { out: true })) { k.box(0.8, 0.018, 0.48, xm, SH + 0.009, 0.42, 0x9a7a4a); k.box(0.72, 0.004, 0.4, xm, SH + 0.019, 0.42, 0xb08e5a); for (let i = 0; i < 2; i++) k.box(0.7 - i * 0.14, 0.004, 0.02, xm, SH + 0.021, 0.3 + i * 0.24, 0x5a3a20); }
       k.box(D.front.a1 - D.front.a0, SH, WT + 0.02, xm, SH / 2, ZF, 0x8a5a32, { collide: true }); k.box(D.front.a1 - D.front.a0, 0.012, 0.03, xm, SH + 0.006, ZF - WT / 2 - 0.005, 0xb8b8b4);
@@ -333,7 +334,7 @@ export async function buildHouse(C) {
 
   await step();
   // ======================================================== THE GARDEN ROOM (white vertical cladding, a flat roof, the awning off its deck side)
-  { const H = 2.45, CLAD = TX.cladTex();
+  { const H = 2.45, CLAD = surf('clad', 1, TX.cladTex);
     const GD0 = ZPN + 0.07, GD1 = ZPN + 1.87;      // (Grandad's big door: the deck end of the clad wall, from the fence)
     for (const [axis, c, a0, a1] of [['z', XDK, GD1, ZDN - IT / 2], ['x', ZPN, W - 0.1, XDK + 0.1], ['z', W, ZPN, ZDN]]) { const len = a1 - a0, m = (a0 + a1) / 2;
       axis === 'x' ? k.texBox(len, H, 0.14, m, H / 2, c, CLAD, { tile: 0.8, collide: true, block: true }) : k.texBox(0.14, H, len, c, H / 2, m, CLAD, { tile: 0.8, collide: true, block: true }); }
