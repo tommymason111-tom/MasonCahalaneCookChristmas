@@ -1090,7 +1090,7 @@ export async function buildSandyBay(scene, sel = {}) {
       const chairs = k.seats.slice(s0);
       quizSeats.push(...[chairs[2], chairs[4]].map(s => ({ ...s })));                                                   // (two of the chairs count for the TV too)
       const near = stools.slice().sort((p, q) => Math.hypot(p.x - TX, p.z - TZ) - Math.hypot(q.x - TX, q.z - TZ)).slice(0, 3);
-      const all = [...chairs.map(s => [s, { x0: TX - TW / 2, x1: TX + TW / 2, z0: TZ - TD / 2, z1: TZ + TD / 2, y: TH }]), ...near.map(s => [s, { x0: IS.x - IS.w / 2, x1: IS.x + IS.w / 2, z0: IS.z - IS.d / 2, z1: IS.z + IS.d / 2, y: 0.93 }])];
+      const all = [...chairs.map(s => [s, { x0: TX - TW / 2, x1: TX + TW / 2, z0: TZ - TD / 2, z1: TZ + TD / 2, y: TH + 0.004 }]), ...near.map(s => [s, { x0: IS.x - IS.w / 2, x1: IS.x + IS.w / 2, z0: IS.z - IS.d / 2, z1: IS.z + IS.d / 2, y: 0.93 }])];
       all.forEach(([s, B], n) => { const fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), TY = B.y, px = Math.max(B.x0 + 0.16, Math.min(B.x1 - 0.16, s.x + fx * 0.46)), pz = Math.max(B.z0 + 0.16, Math.min(B.z1 - 0.16, s.z + fz * 0.46));
         dinnerSeats.push({ x: s.x, z: s.z, yaw: s.yaw, h: s.h, name: NAMES[n] });
         // (each place from the side you sit: a slate, the plate and napkin with a paper hat on, the fork on the left, the knife and spoon on the right, your name propped in front, a glass of wine and one of water)

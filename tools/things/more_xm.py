@@ -294,7 +294,7 @@ def gravyboat():
         x, y, z = P.T; lip = 0.066 + 0.016 * ss(x, 0.020, 0.075) + 0.006 * ss(x, -0.02, -0.06) + Z; body = S.join(0.022, S.egg(P, (-0.004, 0, 0.058 + Z), (0.064, 0.0375, 0.046)), S.egg(P, (0.052, 0, 0.078 + Z), (0.036, 0.0165, 0.020), (0, -24, 0))); inn = S.join(0.022, S.egg(P, (-0.004, 0, 0.060 + Z), (0.0605, 0.0342, 0.0440)), S.egg(P, (0.054, 0, 0.081 + Z), (0.036, 0.0135, 0.0185), (0, -24, 0)))
         cup = S.cut(0.0020, body, inn); cup = S.cut(0.0025, cup, lip - z); foot = np.maximum(np.maximum(np.hypot(x + 0.004, y * 1.25) - (0.0225 + 0.006 * ss(z, 0.010 + Z, Z)), z - 0.020 - Z), Z - 0.001 - z)
         h = S.path(P, [(-0.058, 0, 0.066 + Z), (-0.074, 0, 0.080 + Z), (-0.092, 0, 0.074 + Z), (-0.095, 0, 0.056 + Z), (-0.082, 0, 0.038 + Z), (-0.058, 0, 0.032 + Z)], [0.0044, 0.0040, 0.0038, 0.0038, 0.0038, 0.0042]); return S.join(0.006, S.join(0.004, cup, foot), np.maximum(h, -inn))
-    o = sdf('boat', boat, (-0.105, -0.045, 0.008), (0.095, 0.045, 0.105), CHINA(), res=190, tris=430); gr = mat('gravy', make=lambda n: dict(col=n.ramp(n.noise(0.018, 3), [(0.3, '#5a2c10'), (0.7, '#7d431a')]), gloss=0.88)); polar('gravy', [(0, 0.0705 + Z), (1, 0.0705 + Z)], gr, 40, 4, 14, squash=(1, 1)); g = bpy.data.objects['gravy']; warp(g, lambda P: np.c_[P[:, 0] * 0.0640 + 0.002 + 0.010 * np.maximum(P[:, 0], 0) ** 3, P[:, 1] * 0.0335 * (1 - 0.30 * ss(P[:, 0], 0.2, 1.0)), P[:, 2]])
+    o = sdf('boat', boat, (-0.105, -0.045, 0.008), (0.095, 0.045, 0.105), CHINA(), res=190, tris=430); gr = mat('gravy', make=lambda n: dict(col=n.ramp(n.noise(0.018, 3), [(0.3, '#5a2c10'), (0.7, '#7d431a')]), gloss=0.88)); polar('gravy', [(0, 0.0628 + Z), (1, 0.0628 + Z)], gr, 40, 4, 14, squash=(1, 1)); g = bpy.data.objects['gravy']; warp(g, lambda P: np.c_[P[:, 0] * 0.0625 - 0.002 + 0.010 * np.maximum(P[:, 0], 0) ** 3, P[:, 1] * 0.0346 * (1 - 0.30 * ss(P[:, 0], 0.2, 1.0)), P[:, 2]])
     turn('saucer', [(0, 0.0025), (0.048, 0.0025), (0.050, 0), (0.055, 0), (0.060, 0.0035), (0.086, 0.0105), (0.0885, 0.0125), (0.0875, 0.0133), (0.0855, 0.0125), (0.058, 0.0068), (0, 0.0062)], [CHINA(), mat('line', '#c79b3c', 0.9)], 120, 26, squash=(1, 0.70), mats=[0] * 5 + [0, 1, 1, 0, 0], low=[(0.054, 0.0), (0.0885, 0.0125), (0.0870, 0.0131), (0.058, 0.0068), (0, 0.0062)], lowmats=[0, 1, 0, 0])
 
 
@@ -369,11 +369,11 @@ def leaflets():
     for i, (nm, b) in enumerate(A): o = box(nm, (0.105, 0.0030, 0.148), pic('art' + nm, 420, 592, b, 0.35, 0.6 if i < 3 else 1.5), (0, 0, 0), r=0.0004, seg=1, lo=0); same(o); warp(o, lambda P, i=i: P + np.c_[np.zeros(len(P)), (P[:, 2] / 0.074) ** 2 * 0.002 * (i - 1), np.zeros(len(P))]); place(o, ((1.5 - i) * 0.0050, 0.0066 - i * 0.0044, 0.074), (0, (i - 3) * -4.5 + (2 if i == 1 else 0), 0))
 
 
-@thing('xm-cushion', set=both, tex=128, tris=220, view=(30, 30), cage=0.005)
+@thing('xm-cushion', set=both, tex=128, tris=220, view=(30, 30), cage=0.0015)
 def cushion():
     """a teal cushion lying down, in a cable knit, a button in its middle"""
     def kn(n): u, v, _ = n.xyz(); w = n.math('SINE', n.add(n.mul(u, 460), n.mul(n.math('SINE', n.mul(v, 150)), 2.2))); r = n.math('SINE', n.mul(v, 620)); h = n.add(n.mul(n.map(w, -1, 1), 0.75), n.mul(n.map(r, -1, 1), 0.25)); return dict(col=n.mix(n.mix('#1f4f55', '#2f7178', h), '#4b939a', n.map(n.noise(0.004, 3), 0.55, 0.8, 0, 0.5)), gloss=0.05, bump=n.bump(h, 0.0022))
-    def half(sg): return lambda u, v: (lambda x, y: ((x * (1 - 0.055 * (1 - y * y))) * 0.170, (y * (1 - 0.055 * (1 - x * x))) * 0.170, sg * (0.055 * (np.maximum(1 - np.abs(x) ** 2.6, 0) * np.maximum(1 - np.abs(y) ** 2.6, 0)) ** 0.42 - 0.012 * np.exp(-(x * x + y * y) / 0.02))))(u * 2 - 1, v * 2 - 1)
+    def half(sg): return lambda u, v: (lambda x, y: ((x * (1 - 0.055 * (1 - y * y))) * 0.170, (y * (1 - 0.055 * (1 - x * x))) * 0.170, sg * (0.0004 + 0.055 * (np.maximum(1 - np.abs(x) ** 2.6, 0) * np.maximum(1 - np.abs(y) ** 2.6, 0)) ** 0.42 - 0.012 * np.exp(-(x * x + y * y) / 0.02))))(u * 2 - 1, v * 2 - 1)
     m = mat('knit', make=kn)
     for nm, sg in (('top', 1), ('under', -1)): o = grid(nm, half(sg), 90, 90, m, lo=(9, 9) if sg > 0 else (6, 6), smooth=80); [q.data.flip_normals() for q in (o, LOW[o.name]) if sg < 0]; place(o, (0, 0, 0.055))
     ball('button', 0.0095, mat('button', '#c9a24a', 0.5), (0, 0, 0.0995), (1, 1, 0.45), sub=3, lo=1)
