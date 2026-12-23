@@ -50,9 +50,16 @@
   "op-baytree",
   "op-rose",
   "op-palm-1",
-  "op-palm-2"
+  "op-palm-2",
+  "op-shed",
+  "op-shelf-tools",
+  "op-shelf-deco",
+  "op-deckchairs",
+  "op-toolrail",
+  "op-batten"
  ],
  "skip": [
-  "op-leaves"
+  "op-leaves",
+  "op-shedpic"
  ]
 }

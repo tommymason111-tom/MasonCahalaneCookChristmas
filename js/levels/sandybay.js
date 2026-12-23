@@ -394,7 +394,7 @@ export async function buildSandyBay(scene, sel = {}) {
   for (const s of [-1, 1]) k.blockers.push({ x0: FDX + s * 0.8 - 0.06, x1: FDX + s * 0.8 + 0.06, z0: HZ1 + 1.14, z1: HZ1 + 1.26, y1: 2.9, soft: true });   // (slim posts: you slide past)
   // corner boards, gutters' downpipes, a trim line over the grey band
   for (const x of [HX0, HX1]) for (const z of [HZ0, HZ1]) k.box(0.12, EAVE - 0.7, 0.12, x + Math.sign(x) * 0.01, 0.7 + (EAVE - 0.7) / 2, z + Math.sign(z - ZC) * 0.01, C.WHITE);
-  for (const [x, z] of [[HX0 + 0.35, HZ1 + 0.1], [HX0 + 0.35, HZ0 - 0.1], [HX1 - 0.4, HZ1 + 0.1], [PX(3.0), HZ0 - 0.1]]) k.cyl(0.04, 0.04, EAVE - 0.25, x, (EAVE - 0.25) / 2, z, C.ANTH, 6);
+  for (const [x, s] of [[HX0 + 0.35, 1], [HX0 + 0.35, -1], [HX1 - 0.4, 1], [PX(3.0), -1]]) if (!stand(k, 'op-downpipe', x, 0, s > 0 ? HZ1 : HZ0, s > 0 ? 0 : Math.PI, { out: true })) k.cyl(0.04, 0.04, EAVE - 0.25, x, (EAVE - 0.25) / 2, s > 0 ? HZ1 + 0.1 : HZ0 - 0.1, C.ANTH, 6);
   // (the trim line over the grey band: broken at the doors and the tall window, never a bar across a doorway)
   const trimRun = (a0, a1, gaps, put) => { let t = a0; for (const [g0, g1] of gaps.slice().sort((p, q) => p[0] - q[0])) { if (g0 - t > 0.01) put(t, g0); t = g1; } if (a1 - t > 0.01) put(t, a1); };
   trimRun(HX0 - 0.03, HX1 + 0.03, [[BKD.x0, BKD.x1], [WB.livT[0], WB.livT[1]]], (a, b) => k.box(b - a, 0.04, 0.03, (a + b) / 2, 0.71, HZ0 - 0.03, C.WHITE));
@@ -403,12 +403,13 @@ export async function buildSandyBay(scene, sel = {}) {
   await step();
   trimRun(HZ0 - 0.03, HZ1 + 0.03, [[FRD.z0, FRD.z1], [TVW.z0, TVW.z1]], (a, b) => k.box(0.03, 0.04, b - a, HX1 + 0.03, 0.71, (a + b) / 2, C.WHITE));
   // wall lanterns (anthracite, warm): either side of the front door, by the back door, by the French doors
-  const lantern = (x, y, z, nx, nz) => { k.box(0.13, 0.22, 0.13, x + nx * 0.08, y, z + nz * 0.08, 0x1e1f21); k.box(0.09, 0.14, 0.09, x + nx * 0.085, y - 0.01, z + nz * 0.085, 0xffe0a0); k.lamp(x + nx * 0.09, y - 0.01, z + nz * 0.09, 0xffe2a8, 0.0, true); };
+  const lantern = (x, y, z, nx, nz) => { if (!stand(k, 'op-lantern', x, y, z, Math.atan2(nx, nz), { out: true })) { k.box(0.13, 0.22, 0.13, x + nx * 0.08, y, z + nz * 0.08, 0x1e1f21); k.box(0.09, 0.14, 0.09, x + nx * 0.085, y - 0.01, z + nz * 0.085, 0xffe0a0); } k.lamp(x + nx * 0.09, y - 0.01, z + nz * 0.09, 0xffe2a8, 0.0, true); };
   lantern(FD.x0 - 0.2, Y(1.9), HZ1, 0, 1); lantern(FD.x1 + 0.2, Y(1.9), HZ1, 0, 1); lantern(BKD.x1 + 0.2, Y(1.9), HZ0, 0, -1); await step(); lantern(HX1, Y(1.9), FRD.z0 - (FRD.z1 - FRD.z0) / 2 - 0.25, 1, 0); lantern(HX1 - 0.38, Y(1.9), HZ1, 0, 1);   // (the French doors' lanterns clear of the leaves folded back against the wall: one past the left leaf, one round the corner)
   // the Christmas wreath by the front door, the house number
   wreath(k, FD.x1 + 0.9, Y(1.72), HZ1 + 0.01, 1, 0.17, true); await step();
-  k.label('7', 0.3, 0.16, [FD.x0 - 0.62, Y(1.62), HZ1 + 0.03], [0, 0, 0], { bg: '#2b2d30', fg: '#ffffff', border: null, size: 80 }); await step();
-  k.label("JOAN'S", 0.5, 0.12, [FD.x0 - 0.62, Y(1.43), HZ1 + 0.03], [0, 0, 0], { bg: '#2b2d30', fg: '#6dcfcf', border: null, size: 60 });
+  if (stand(k, 'op-plaque', FD.x0 - 0.62, Y(1.54), HZ1 + 0.012, 0, { out: true })) { stand(k, 'op-letterbox', FD.x1 + 0.9, Y(1.14), HZ1 + 0.004, 0, { out: true }); stand(k, 'op-doorbell', FD.x0 - 0.15, Y(1.18), HZ1 + 0.004, 0, { out: true }); }      // (the slate with the 7 and her name; the letterbox under the wreath; the bell)
+  else { k.label('7', 0.3, 0.16, [FD.x0 - 0.62, Y(1.62), HZ1 + 0.03], [0, 0, 0], { bg: '#2b2d30', fg: '#ffffff', border: null, size: 80 }); await step();
+  k.label("JOAN'S", 0.5, 0.12, [FD.x0 - 0.62, Y(1.43), HZ1 + 0.03], [0, 0, 0], { bg: '#2b2d30', fg: '#6dcfcf', border: null, size: 60 }); }
   // the doormat on the deck outside the front door
   if (has('doormat')) { stand(k, 'doormat', FDX, FL, HZ1 + 0.42, 0, { out: true }); note('WIPE YOUR FEET (MICHAEL, THAT MEANS YOU)', 0.3, 0.13, FD.x1 + 0.36, Y(1.3), HZ1 + 0.03, [0, 0, 0], '#4a4a48', '#f1f1ee', 36); }
   else { k.box(0.9, 0.012, 0.55, FDX, FL + 0.006, HZ1 + 0.42, 0x4a4a48); note('WIPE YOUR FEET (MICHAEL, THAT MEANS YOU)', 0.8, 0.45, FDX, FL + 0.014, HZ1 + 0.42, [-Math.PI / 2, 0, 0], '#4a4a48', '#f1f1ee', 36); } await step();
@@ -430,12 +431,15 @@ export async function buildSandyBay(scene, sel = {}) {
     k.colliders.push({ min: new THREE.Vector3(x0, 0, HZ1), max: new THREE.Vector3(x1, FL, z1) }, { min: new THREE.Vector3(endX, 0, zb), max: new THREE.Vector3(x1, FL, HZ1) });
     // the balustrade: clear glass panels, slim black posts and a top rail; gaps for the two flights of stairs
     const runs = [['x', z1, x0, x1], ['z', x0, HZ1, DSTEP.z0], ['z', x0, DSTEP.z1, z1], ['z', x1, zb, z1], ['x', zb, endX, BDSTEP.x0], ['x', zb, BDSTEP.x1, x1], ['z', endX, zb, HZ0]];
+    const MODEL = has(['op-post', 'op-rail']), posts = [];      // (the remade posts, glass clamps and rails. A corner's post is only stood once)
+    const post = (x, y, z, ry, h = 1) => { if (posts.some(p => Math.abs(p[0] - x) < 0.07 && Math.abs(p[1] - z) < 0.07 && Math.abs(p[2] - y) < 0.3)) return; posts.push([x, z, y]); stand(k, 'op-post', x, y, z, ry, { k: [1, h, 1], out: true }); };
+    const rail = (x0, y0, z0, x1, y1, z1) => { const run = Math.hypot(x1 - x0, z1 - z0), up = y1 - y0, m = up ? 1 : Math.max(1, Math.round(run / 2.2)), w = run / m, a = Math.asin(Math.max(-0.95, Math.min(0.95, up))); for (let i = 0; i < m; i++) { const f = (i + 0.5) / m; stand(k, 'op-rail', x0 + (x1 - x0) * f, y0 + up * 0.5, z0 + (z1 - z0) * f, Math.atan2(-(z1 - z0), x1 - x0), { k: [w / Math.cos(a), 1, 1], turn: [0, 0, a], out: true }); } }; k.handrail = MODEL ? { post, rail } : null;
     for (const [ax, c, a0, a1] of runs) {
       const n = Math.max(1, Math.round((a1 - a0) / 1.1)), w = (a1 - a0) / n;
       for (let i = 0; i < n; i++) { const s0 = a0 + i * w + 0.03, s1 = a0 + (i + 1) * w - 0.03; ax === 'x' ? glassQuad([s0, FL + 0.06, c], [s1, FL + 0.06, c], [s1, FL + 0.98, c], [s0, FL + 0.98, c]) : glassQuad([c, FL + 0.06, s0], [c, FL + 0.06, s1], [c, FL + 0.98, s1], [c, FL + 0.98, s0]); }
-      for (let i = 0; i <= n; i++) { const a = a0 + i * w; ax === 'x' ? k.box(0.04, 1.02, 0.04, a, FL + 0.51, c, 0x1e1f21) : k.box(0.04, 1.02, 0.04, c, FL + 0.51, a, 0x1e1f21); AN.deck.hang.push(ax === 'x' ? { x: a, y: FL + 1.02, z: c } : { x: c, y: FL + 1.02, z: a }); }
+      for (let i = 0; i <= n; i++) { const a = a0 + i * w; if (MODEL) ax === 'x' ? post(a, FL, c, 0) : post(c, FL, a, Math.PI / 2); else ax === 'x' ? k.box(0.04, 1.02, 0.04, a, FL + 0.51, c, 0x1e1f21) : k.box(0.04, 1.02, 0.04, c, FL + 0.51, a, 0x1e1f21); AN.deck.hang.push(ax === 'x' ? { x: a, y: FL + 1.02, z: c } : { x: c, y: FL + 1.02, z: a }); }
       AN.deck.rails.push(ax === 'x' ? [{ x: a0, y: FL + 1.0, z: c }, { x: a1, y: FL + 1.0, z: c }] : [{ x: c, y: FL + 1.0, z: a0 }, { x: c, y: FL + 1.0, z: a1 }]);
-      ax === 'x' ? k.box(a1 - a0 + 0.04, 0.04, 0.05, (a0 + a1) / 2, FL + 1.02, c, 0x1e1f21) : k.box(0.05, 0.04, a1 - a0 + 0.04, c, FL + 1.02, (a0 + a1) / 2, 0x1e1f21);
+      if (MODEL) ax === 'x' ? rail(a0 - 0.02, FL + 1.0, c, a1 + 0.02, FL + 1.0, c) : rail(c, FL + 1.0, a0 - 0.02, c, FL + 1.0, a1 + 0.02); else ax === 'x' ? k.box(a1 - a0 + 0.04, 0.04, 0.05, (a0 + a1) / 2, FL + 1.02, c, 0x1e1f21) : k.box(0.05, 0.04, a1 - a0 + 0.04, c, FL + 1.02, (a0 + a1) / 2, 0x1e1f21);
       k.blockers.push(ax === 'x' ? { x0: a0, x1: a1, z0: c - 0.04, z1: c + 0.04, y1: FL + 1.0, hard: true } : { x0: c - 0.04, x1: c + 0.04, z0: a0, z1: a1, y1: FL + 1.0, hard: true });
       if (a1 - a0 > 0.8) lightString(k, [ax === 'x' ? [a0 + 0.05, FL + 1.0, c] : [c, FL + 1.0, a0 + 0.05], ax === 'x' ? [a1 - 0.05, FL + 1.0, c] : [c, FL + 1.0, a1 - 0.05]], { spacing: 0.18, sag: 0.05, colors: WARM, halo: 0.06, wire: null });
     }
@@ -444,6 +448,7 @@ export async function buildSandyBay(scene, sel = {}) {
     for (let i = 0; i < 3; i++) { const xb = DSTEP.x1 - i * 0.3, h = FL * (3 - i) / 4; T('deck', xb - 0.3, DSTEP.z0, xb, DSTEP.z1, h, h / 2, 1); k.colliders.push({ min: new THREE.Vector3(xb - 0.3, 0, DSTEP.z0), max: new THREE.Vector3(xb, h, DSTEP.z1) });
       k.box(0.03, 0.025, DSTEP.z1 - DSTEP.z0, xb - 0.3 + 0.015, h - 0.0125 + 0.001, (DSTEP.z0 + DSTEP.z1) / 2, 0x3a3a3c); }
     for (const z of [DSTEP.z0, DSTEP.z1]) { k.blockers.push({ x0: DSTEP.x0, x1: DSTEP.x1, z0: z - 0.03, z1: z + 0.03, y1: FL });
+      if (MODEL) { post(DSTEP.x1 - 0.02, FL, z, 0); post(DSTEP.x0 + 0.05, 0, z, 0, 0.95 + FL * 0.25); rail(DSTEP.x0 + 0.02, FL * 0.25 + 0.945, z, DSTEP.x1, FL + 0.99, z); continue; }
       k.box(Math.hypot(0.9, FL) + 0.05, 0.04, 0.04, (DSTEP.x0 + DSTEP.x1) / 2, FL * 0.5 + 0.92, z, 0x1e1f21, { rot: [0, 0, Math.atan2(FL, 0.9)] });
       for (const [x, y0] of [[DSTEP.x1 - 0.02, FL], [DSTEP.x0 + 0.05, 0]]) k.box(0.04, 0.95 + (y0 ? 0 : FL * 0.25), 0.04, x, y0 + (0.95 + (y0 ? 0 : FL * 0.25)) / 2, z, 0x1e1f21); }
     // the back stairs off the end strip, down to the back garden
@@ -453,20 +458,20 @@ export async function buildSandyBay(scene, sel = {}) {
     // a standard rose in a grey pot by the bottom step)
     for (let i = 0; i < 3; i++) { const zt = BDSTEP.z1 - i * 0.3, h = FL * (3 - i) / 4; k.box(BDSTEP.x1 - BDSTEP.x0, 0.025, 0.035, (BDSTEP.x0 + BDSTEP.x1) / 2, h - 0.011, zt - 0.3 + 0.017, 0xa8aaac); }
     for (const x of [BDSTEP.x0 + 0.03, BDSTEP.x1 - 0.03]) { const zt = BDSTEP.z1, zb = BDSTEP.z0 + 0.05, L2 = Math.hypot(zt - zb, FL);
-      for (const [z, y0] of [[zt - 0.02, FL], [zb, FL / 4]]) k.box(0.045, 1.0 + (FL - y0) * 0, 0.045, x, y0 + 0.5, z, 0x1a1b1d);
+      if (MODEL) { post(x, FL, zt - 0.02, Math.PI / 2); post(x, FL / 4, zb, Math.PI / 2); rail(x, FL / 4 + 0.995, zb - 0.03, x, FL + 0.995, zt); } else for (const [z, y0] of [[zt - 0.02, FL], [zb, FL / 4]]) k.box(0.045, 1.0 + (FL - y0) * 0, 0.045, x, y0 + 0.5, z, 0x1a1b1d);
       glassQuad([x, FL / 4 + 0.08, zb + 0.03], [x, FL + 0.08, zt - 0.05], [x, FL + 0.95, zt - 0.05], [x, FL / 4 + 0.95, zb + 0.03]);
-      k.box(0.05, 0.04, L2 + 0.06, x, (FL + FL / 4) / 2 + 1.0, (zt + zb) / 2, 0x1a1b1d, { rot: [-Math.atan2(FL * 0.75, zt - zb), 0, 0] }); }
-    loose('furniture', 'the rose in its pot', 9, () => { const rx = BDSTEP.x1 + 0.32, rz = BDSTEP.z0 + 0.25; k.cyl(0.16, 0.12, 0.34, rx, 0.17, rz, 0x5a5d60, 14); k.cyl(0.015, 0.018, 0.75, rx, 0.7, rz, 0x6a5040, 6); k.parts.push(part(new THREE.IcosahedronGeometry(0.24, 1), 0x2f5a26, [rx, 1.18, rz]));
+      if (!MODEL) k.box(0.05, 0.04, L2 + 0.06, x, (FL + FL / 4) / 2 + 1.0, (zt + zb) / 2, 0x1a1b1d, { rot: [-Math.atan2(FL * 0.75, zt - zb), 0, 0] }); }
+    instead(k, 'op-rose', [BDSTEP.x1 + 0.32, 0, BDSTEP.z0 + 0.25, 0.4, { out: true, sway: { by: 0.02, from: 0.85 } }], () => loose('furniture', 'the rose in its pot', 9, () => { const rx = BDSTEP.x1 + 0.32, rz = BDSTEP.z0 + 0.25; k.cyl(0.16, 0.12, 0.34, rx, 0.17, rz, 0x5a5d60, 14); k.cyl(0.015, 0.018, 0.75, rx, 0.7, rz, 0x6a5040, 6); k.parts.push(part(new THREE.IcosahedronGeometry(0.24, 1), 0x2f5a26, [rx, 1.18, rz]));
       for (let i = 0; i < 9; i++) k.parts.push(part(sph(0.04, 8, 6), i % 3 ? 0xf4e8b0 : 0xf8f0d0, [rx + Math.cos(i * 2.3) * 0.2, 1.18 + Math.sin(i * 1.7) * 0.16, rz + Math.sin(i * 2.3) * 0.2]));
-      k.blockers.push({ x0: rx - 0.18, x1: rx + 0.18, z0: rz - 0.18, z1: rz + 0.18, y1: 1.4 }); });
-    { const lx = HX1 - 1.2, lz = HZ0 - 0.015; k.box(0.12, 0.06, 0.02, lx, 0.45, lz, 0x1a1b1d); k.box(0.08, 0.02, 0.012, lx, 0.44, lz - 0.012, 0xfff0d0); k.lamp(lx, 0.44, lz - 0.02, 0xfff0d0, 0.0, true); } await step();
+      k.blockers.push({ x0: rx - 0.18, x1: rx + 0.18, z0: rz - 0.18, z1: rz + 0.18, y1: 1.4 }); }));
+    { const lx = HX1 - 1.2, lz = HZ0 - 0.015; if (!stand(k, 'op-steplight', lx, 0.45, HZ0 - 0.002, Math.PI, { out: true })) { k.box(0.12, 0.06, 0.02, lx, 0.45, lz, 0x1a1b1d); k.box(0.08, 0.02, 0.012, lx, 0.44, lz - 0.012, 0xfff0d0); } k.lamp(lx, 0.44, lz - 0.02, 0xfff0d0, 0.0, true); } await step();
     // on the deck: a charcoal rattan sofa (covered for winter) and its table on the end strip, pots with clipped bay
     // balls by the front door, a lit reindeer
     // a GREY CORNER SOFA in the deck's front corner (along the front glass and back along the end), its grey table
     deckSofa = await KR2.cornerSofa({ k, loose }, x1 - 0.1, z1 - 0.1, FL, { la: 2.3, lb: 1.7 }); await step();
     note('SANDY BAY SOCIAL: SUMMER BBQS AT JOAN\'S (BRING YOUR OWN CHAIR)', 0.5, 0.22, deckSofa.tx, FL + deckSofa.th + 0.004, deckSofa.tz, [-Math.PI / 2, 0, 0], '#5ec8c8', '#ffffff', 34); await step();
-    for (const [x, z] of [[FD.x0 - 0.42, HZ1 + 0.36], [FD.x1 + 0.45, HZ1 + 0.36]]) loose('furniture', 'a bay tree in a pot', 10, () => { k.cyl(0.24, 0.2, 0.5, x, FL + 0.25, z, 0x3a3c40, 12); k.cyl(0.02, 0.02, 0.5, x, FL + 0.75, z, 0x5a4030, 5); k.parts.push(part(new THREE.IcosahedronGeometry(0.3, 1), 0x2f5a26, [x, FL + 1.15, z])); k.blockers.push({ x0: x - 0.24, x1: x + 0.24, z0: z - 0.24, z1: z + 0.24, y1: FL + 1.4 });
-      bulb(k, x + 0.12, FL + 1.2, z + 0.22, 0xffd890, 0.015, 0.05); bulb(k, x - 0.15, FL + 1.05, z + 0.18, 0xffd890, 0.015, 0.05); });
+    for (const [x, z] of [[FD.x0 - 0.42, HZ1 + 0.36], [FD.x1 + 0.45, HZ1 + 0.36]]) instead(k, 'op-baytree', [x, FL, z, x < FDX ? 0.25 : -0.3, { out: true, sway: { by: 0.012, leaves: 0.005, from: 0.85 } }], () => loose('furniture', 'a bay tree in a pot', 10, () => { k.cyl(0.24, 0.2, 0.5, x, FL + 0.25, z, 0x3a3c40, 12); k.cyl(0.02, 0.02, 0.5, x, FL + 0.75, z, 0x5a4030, 5); k.parts.push(part(new THREE.IcosahedronGeometry(0.3, 1), 0x2f5a26, [x, FL + 1.15, z])); k.blockers.push({ x0: x - 0.24, x1: x + 0.24, z0: z - 0.24, z1: z + 0.24, y1: FL + 1.4 });
+      bulb(k, x + 0.12, FL + 1.2, z + 0.22, 0xffd890, 0.015, 0.05); bulb(k, x - 0.15, FL + 1.05, z + 0.18, 0xffd890, 0.015, 0.05); }));
     reindeer(k, DSTEP.x0 - 0.15, DSTEP.z1 + 1.15, 0.6, 0.8, 0, true);      // (by the decking stairs, on the lawn: clear of the corner sofa)
   }
 
@@ -505,7 +510,7 @@ export async function buildSandyBay(scene, sel = {}) {
   // (the remade ones, which you can drive: Nan's has the drive to itself, nose out, so it can get away; Karen's and Jimmy's are at the kerb outside)
   if (!FLING && has(['captur', 'captur-in', 'ecosport', 'ecosport-in', 'juke', 'juke-in'])) { const RZ = L.ROAD.z0 + 1.06; park(k, 'captur', FAMCARS.captur, DRIVE.x0 + 1.9, 3.9, 0); park(k, 'ecosport', FAMCARS.ecosport, -3.7, RZ, Math.PI / 2); park(k, 'juke', FAMCARS.juke, 4.7, RZ, Math.PI / 2);
     // where they can go: her drive, Wave Road (the barrier's down at one end), the turning head by the sea wall, and the mouth of Seafarer Drive (closed for the carol singers): somewhere to turn round at either end and the middle
-    { const sx = DRIVE.x0 + 0.28; k.box(0.04, 0.95, 0.04, sx, 0.47, 5.3, 0x5a4030); note('NAN\'S CAR. (SHE WALKS EVERYWHERE. IT\'S FOR THE BIG SHOP.)', 0.6, 0.14, sx + 0.03, 1.0, 5.3, Math.PI / 2, '#ffffff', '#2b2d30', 34); }
+    { const sx = DRIVE.x0 + 0.28; if (!stand(k, 'op-stake', sx, 0, 5.3, Math.PI / 2, { out: true })) k.box(0.04, 0.95, 0.04, sx, 0.47, 5.3, 0x5a4030); note('NAN\'S CAR. (SHE WALKS EVERYWHERE. IT\'S FOR THE BIG SHOP.)', 0.6, 0.14, sx + 0.03, 1.0, 5.3, Math.PI / 2, '#ffffff', '#2b2d30', 34); }
     k.roads = [{ x0: DRIVE.x0 + 0.5, x1: DRIVE.x1 - 0.05, z0: -7, z1: L.ROAD.z0 + 1 }, { x0: L.GATE_X + 0.25, x1: 46, z0: L.ROAD.z0 - 0.02, z1: L.ROAD.z1 + 0.02 }, { x0: 40, x1: 46.5, z0: L.ROAD.z0 - 1.35, z1: L.ROAD.z1 + 1.45 }, { x0: 5.25, x1: 11.17, z0: L.ROAD.z1 - 1, z1: 16.4 }]; }
   else { { const cx = DRIVE.x0 + 1.9; CARS.ecosport(k, cx, 4.9, 0, { plate: 'K4REN' }); await step(); nissan(scene, k, cx, -5.55, 0, { color: 0x1f4fa8, plate: 'J1MMY' }); await step(); }
   { const cx = DRIVE.x0 + 1.9, cz = -0.37; nissan(scene, k, cx, cz, 0, { color: 0x5d6168, plate: 'NAN 7' }); await step();
@@ -513,8 +518,8 @@ export async function buildSandyBay(scene, sel = {}) {
   await step();
   // the front lawn: a light-up reindeer pair, Santa's sign, little solar lights along the path
   reindeer(k, PX(3.6), FRONTZ - 0.3, 0.6, 0.85, 0, true); await step(); reindeer(k, PX(5.0), FRONTZ - 0.15, -0.3, 0.7, 0, true);
-  { const sz = FRONTZ - 0.1; k.box(0.05, 1.0, 0.05, PX(7.0), 0.5, sz, 0x5a4030); await step(); sign('SANTA PLEASE STOP HERE (NAN HAS BEEN VERY GOOD. MOSTLY.)', 0.8, 0.4, PX(7.0), 1.05, sz + 0.03, 0.0, { bg: '#c8102e', fg: '#fff', border: '#ffd84a', size: 44 }); await step(); }
-  for (let x = DRIVE.x1 + 0.4; x < DSTEP.x0 - 0.2; x += 0.7) { const z = DPATH.z1 + 0.12; k.cyl(0.012, 0.012, 0.3, x, 0.15, z, 0x2a2a2a, 5); k.cyl(0.04, 0.035, 0.05, x, 0.32, z, 0x2a2a2a, 8); bulb(k, x, 0.3, z, 0xfff2d0, 0.022, 0.12); }
+  { const sz = FRONTZ - 0.1; if (!stand(k, 'op-santapost', PX(7.0), 0, sz, 0, { out: true })) k.box(0.05, 1.0, 0.05, PX(7.0), 0.5, sz, 0x5a4030); await step(); sign('SANTA PLEASE STOP HERE (NAN HAS BEEN VERY GOOD. MOSTLY.)', 0.8, 0.4, PX(7.0), 1.05, sz + 0.03, 0.0, { bg: '#c8102e', fg: '#fff', border: '#ffd84a', size: 44 }); await step(); }
+  for (let x = DRIVE.x1 + 0.4; x < DSTEP.x0 - 0.2; x += 0.7) { const z = DPATH.z1 + 0.12, md = stand(k, 'op-solar', x, 0, z, x * 7, { out: true, turn: [0.03 * Math.sin(x * 9), 0, 0.04 * Math.cos(x * 5)] }); if (!md) { k.cyl(0.012, 0.012, 0.3, x, 0.15, z, 0x2a2a2a, 5); k.cyl(0.04, 0.035, 0.05, x, 0.32, z, 0x2a2a2a, 8); } bulb(k, x, md ? 0.265 : 0.3, z, 0xfff2d0, 0.022, 0.12); }
   // the back garden: grass again (a big clear lawn), the washing line off to the right, TWO GARDEN SHEDS in the back
   // left-hand corner by the drive, facing in toward the garden; hedges round it, the long back hedge with a little gate
   // at the side path (no home behind Nan: just the hedge, then the green)
@@ -526,9 +531,9 @@ export async function buildSandyBay(scene, sel = {}) {
     R(PLOT.x1 - 0.35, L.HEDGE.z1, XLAWN.x1, L.HEDGE.z1 + 0.1, 0.05, 0.025, 0x8a8c8e); R(PLOT.x1 - 0.35, SIDECUT - 0.1, XLAWN.x1, SIDECUT, 0.05, 0.025, 0x8a8c8e);
     hedge(XLAWN.x1, L.HEDGE.z1, XLAWN.x1 + 0.5, SIDECUT, 1.6, 'laurel'); }                                          // (a laurel across its far end)
   { const gz = (L.HEDGE.z0 + L.HEDGE.z1) / 2;                                                                       // the gate: two posts, a slatted grey gate swung open
-    for (const x of [PLOT.gate0 + 0.05, PLOT.gate1 - 0.05]) k.box(0.1, 1.15, 0.1, x, 0.575, gz, 0x4a4c50, { block: true });
-    for (let i = 0; i < 7; i++) k.box(0.13, 0.95, 0.03, PLOT.gate1 - 0.12, 0.55, gz - 0.12 - i * 0.15, 0x6a6c70);
-    for (const y of [0.25, 0.85]) k.box(0.05, 0.07, 1.05, PLOT.gate1 - 0.1, y, gz - 0.6, 0x55575b);
+    instead(k, 'op-gatepost', [[PLOT.gate0 + 0.05, 0, gz, 0.0, { out: true }], [PLOT.gate1 - 0.05, 0, gz, Math.PI, { out: true }]], () => { for (const x of [PLOT.gate0 + 0.05, PLOT.gate1 - 0.05]) k.box(0.1, 1.15, 0.1, x, 0.575, gz, 0x4a4c50, { block: true }); });
+    if (!stand(k, 'op-gate', PLOT.gate1 - 0.13, 0.04, gz - 0.07, Math.PI / 2 - 0.06, { out: true })) { for (let i = 0; i < 7; i++) k.box(0.13, 0.95, 0.03, PLOT.gate1 - 0.12, 0.55, gz - 0.12 - i * 0.15, 0x6a6c70);
+    for (const y of [0.25, 0.85]) k.box(0.05, 0.07, 1.05, PLOT.gate1 - 0.1, y, gz - 0.6, 0x55575b); }
     k.blockers.push({ x0: PLOT.gate1 - 0.16, x1: PLOT.gate1 - 0.06, z0: gz - 1.15, z1: gz - 0.05, y1: 1.0 }); }
   await step();
   // THE SHEDS: two modern grey composite garden sheds side by side, their doors and windows on the garden side (+x),
@@ -537,13 +542,13 @@ export async function buildSandyBay(scene, sel = {}) {
       const eh = 1.95, rise = 0.42, zm = (z0 + z1) / 2, w = z1 - z0, d = x1 - x0, WALL = 0x6c7177, GROOVE = 0x5e6368, TRIM = 0x2e3135, ROOFC = 0x34373b, DOORC = 0x575c62;
       R(x0 - 0.1, z0 - 0.1, x1 + 0.1, z1 + 0.1, 0.08, 0.04, 0xa4a29b, { collide: true });                              // the slab base
       // (WALK-IN: hollow right through, thin walls with blockers, a boarded floor, a light; the door's the way in)
-      const T2 = 0.05, xi = x0 + T2;
+      const T2 = 0.05, xi = x0 + T2, dz = zm - w * 0.17, dw = 0.82, wz = zm + w * 0.3, M = has(['op-shed', 'op-batten']);
+      instead(k, 'op-shed', [(x0 + x1) / 2, 0.08, zm, Math.PI / 2, { out: true }], () => {      // (the remade shed: boarded inside and out, felt shingles, open up to the roof)
       k.box(T2, eh, w, x0 + T2 / 2, 0.08 + eh / 2, zm, WALL); k.blockers.push({ x0, x1: x0 + T2, z0, z1, y1: 2.4, hard: true });
       for (const [za, zb] of [[z0, z0 + T2], [z1 - T2, z1]]) { k.box(d, eh, T2, (x0 + x1) / 2, 0.08 + eh / 2, (za + zb) / 2, WALL); k.blockers.push({ x0, x1, z0: za, z1: zb, y1: 2.4, hard: true }); }
       for (const [xa, xb2, za, zb] of [[x0 + T2, x1, z0 + T2, z1 - T2]]) { k.box(xb2 - xa, 0.012, zb - za, (xa + xb2) / 2, 0.086, (za + zb) / 2, 0x7a6248); for (let z = za + 0.12; z < zb; z += 0.12) k.box(xb2 - xa, 0.002, 0.004, (xa + xb2) / 2, 0.093, z, 0x5a4634); }
       k.box(d - 0.1, 0.02, w - 0.1, (x0 + x1) / 2, 0.08 + eh - 0.01, zm, 0x3a3d40); k.box(d - 0.1, 0.006, 0.08, (x0 + x1) / 2, 0.08 + eh - 0.02, zm, 0x8a8e92);
-      k.lamp((x0 + x1) / 2, 0.08 + eh - 0.06, zm, 0xfff0d0, 0.04, true); k.box(0.012, eh - 0.3, w - 0.12, x0 + T2 + 0.006, 0.08 + eh / 2, zm, 0x4a4e52);
-      const dz = zm - w * 0.17, dw = 0.82, wz = zm + w * 0.3;
+      k.box(0.012, eh - 0.3, w - 0.12, x0 + T2 + 0.006, 0.08 + eh / 2, zm, 0x4a4e52);
       for (let z = z0 + 0.15; z < z1 - 0.05; z += 0.15) for (const x of [x0 - 0.006, x1 + 0.006]) if (x < x1 || (Math.abs(z - dz) > dw / 2 + 0.04 && Math.abs(z - wz) > 0.31)) k.box(0.012, eh - 0.08, 0.014, x, 0.08 + eh / 2, z, GROOVE);   // the cladding's grooves, front and back
       for (let x = x0 + 0.15; x < x1 - 0.05; x += 0.15) for (const z of [z0 - 0.006, z1 + 0.006]) k.box(0.014, eh - 0.08, 0.012, x, 0.08 + eh / 2, z, GROOVE);
       for (const xf of [x0, x1]) { const g = new THREE.BufferGeometry(), y0 = 0.08 + eh, xx = xf === x1 ? xf + 0.002 : xf - 0.002;
@@ -557,9 +562,10 @@ export async function buildSandyBay(scene, sel = {}) {
       k.box(0.05, eh, dz - dw / 2 - z0, x1 - 0.025, 0.08 + eh / 2, (z0 + dz - dw / 2) / 2, WALL); k.box(0.05, eh, z1 - dz - dw / 2, x1 - 0.025, 0.08 + eh / 2, (z1 + dz + dw / 2) / 2, WALL);
       k.blockers.push({ x0: x1 - 0.05, x1: x1 + 0.05, z0, z1: dz - dw / 2, y1: 2.4, hard: true }, { x0: x1 - 0.05, x1: x1 + 0.05, z0: dz + dw / 2, z1, y1: 2.4, hard: true }); k.box(0.05, eh - 1.84, dw, x1 - 0.025, 0.08 + 1.84 + (eh - 1.84) / 2, dz, WALL);
       k.box(0.06, 1.86, 0.05, x1 + 0.03, 0.08 + 0.93, dz - dw / 2, TRIM); k.box(0.06, 1.86, 0.05, x1 + 0.03, 0.08 + 0.93, dz + dw / 2, TRIM); k.box(0.06, 0.05, dw + 0.1, x1 + 0.03, 0.08 + 1.84, dz, TRIM);
-      const door = GD.shedDoor(scene, txt.split(':')[0].toLowerCase(), x1, dz - dw / 2 + 0.01, dw - 0.02, 0.08); doors.push(door); void DOORC;
       k.box(0.05, 0.62, 0.5, x1 + 0.02, 0.08 + 1.35, wz, TRIM); k.box(0.055, 0.52, 0.4, x1 + 0.022, 0.08 + 1.35, wz, 0x7f97a8); k.box(0.06, 0.03, 0.4, x1 + 0.03, 0.08 + 1.35, wz, TRIM);
-      k.box(0.1, 0.03, 0.56, x1 + 0.06, 0.08 + 1.03, wz, TRIM);
+      k.box(0.1, 0.03, 0.56, x1 + 0.06, 0.08 + 1.03, wz, TRIM); });
+      if (M) stand(k, 'op-batten', (x0 + x1) / 2 + 0.1, 0.08 + eh + 0.37, zm, 0); k.lamp((x0 + x1) / 2, 0.08 + eh + (M ? 0.23 : -0.06), zm, 0xfff0d0, 0.04, true);
+      const door = GD.shedDoor(scene, txt.split(':')[0].toLowerCase(), x1, dz - dw / 2 + 0.01, dw - 0.02, 0.08); doors.push(door); void DOORC;
       { const lb = k.label(txt, 0.6, 0.2, [x1 + 0.058, 0.08 + 1.35, dz], [0, Math.PI / 2, 0], { bg: '#fffbe8', fg: '#222', border: null, size: 30 }); door.group.attach(lb); }
       if (wr && has('wreath')) { const s = sizeOf('wreath'), q = 0.33 / s[0]; stand(k, 'wreath', x1 + 0.05 + s[2] * q / 2, 0.08 + 1.98 - 0.165, wz, Math.PI / 2, { k: q, out: true }); } else if (wr) wreath(k, x1 + 0.03, 0.08 + 1.98, wz, 1, 0.11);
       return { dz, xi, x0, x1, z0, z1, zm };
@@ -571,15 +577,16 @@ export async function buildSandyBay(scene, sel = {}) {
     const shedBits = (sh, kind) => { const { x0, x1, z0, z1, dz } = sh, sx0 = x0 + 0.05, zf = z1 - 0.05, sd = 0.32, BR = 0x8a6a48;
       // shelves down the far side wall (from the back to near the door)
       const sa = kind === 'drinks' ? sx0 + 0.62 : sx0 + 0.02, sb = x1 - 0.12;
+      if (!stand(k, kind === 'drinks' ? 'op-shelf-tools' : 'op-shelf-deco', (sa + sb) / 2, 0.092, zf - 0.16, Math.PI)) {
       for (const y of [0.5, 0.95, 1.4]) k.box(sb - sa, 0.02, sd, (sa + sb) / 2, y, zf - sd / 2, BR); for (const x of [sa + 0.01, sb - 0.01]) k.box(0.03, 1.5, 0.03, x, 0.83, zf - sd + 0.02, 0x5a4634);
-      k.blockers.push({ x0: sa, x1: sb, z0: zf - sd, z1: zf, y1: 1.5 });
       for (let i = 0; i < 9; i++) { const x = sa + 0.18 + (i % 3) * (sb - sa - 0.36) / 2, y = [0.5, 0.95, 1.4][Math.floor(i / 3)] + 0.01, kd = (i * 7) % 4;
         if (kind === 'drinks') { if (kd === 0) k.cyl(0.08, 0.08, 0.16, x, y + 0.08, zf - 0.16, [0x2a5aa8, 0xb81e1e, 0xd8b030][i % 3], 12); else if (kd === 1) { k.box(0.22, 0.16, 0.2, x, y + 0.08, zf - 0.15, 0xc8b08a); KR2.boxDetail(k, x, y + 0.08, zf - 0.15, zf - 0.25, 0.22, 0.16, -1); } else if (kd === 2) k.cyl(0.05, 0.06, 0.24, x, y + 0.12, zf - 0.15, 0x3a7a3a, 10); else { k.box(0.18, 0.1, 0.22, x, y + 0.05, zf - 0.15, 0xc8102e); k.box(0.18, 0.012, 0.222, x, y + 0.085, zf - 0.15, 0x8a0a1a); k.box(0.03, 0.03, 0.03, x, y + 0.11, zf - 0.15, 0x1a1a1a); } }
-        else { k.box(0.3, 0.26, 0.26, x, y + 0.13, zf - 0.16, 0xc8b08a); KR2.boxDetail(k, x, y + 0.13, zf - 0.16, zf - 0.29, 0.3, 0.26, -1, [0xc8102e, 0x1e5a2a, 0xd4af37, 0xf4f0e6][i % 4]); } }
+        else { k.box(0.3, 0.26, 0.26, x, y + 0.13, zf - 0.16, 0xc8b08a); KR2.boxDetail(k, x, y + 0.13, zf - 0.16, zf - 0.29, 0.3, 0.26, -1, [0xc8102e, 0x1e5a2a, 0xd4af37, 0xf4f0e6][i % 4]); } } }
+      k.blockers.push({ x0: sa, x1: sb, z0: zf - sd, z1: zf, y1: 1.5 });
       // tools hung flat on the near wall: a spade, a rake, a broom (and in shed 2, the folded deckchairs leant there)
       const zn = z0 + 0.07;
-      if (kind === 'drinks') { for (const [x, h, col] of [[sx0 + 0.75, 1.2, 0x6a4a2a], [sx0 + 0.95, 1.3, 0x7a5a32], [sx0 + 1.15, 1.25, 0x5a3a20]]) loose('object', ['a spade', 'a rake', 'a garden fork'][Math.round((x - sx0 - 0.75) / 0.2)], 1.6, () => { k.box(0.03, h, 0.025, x, 0.15 + h / 2, zn, col); k.box(0.18, 0.2, 0.012, x, 0.18, zn + 0.01, 0x8a8e92); }); k.box(0.6, 0.03, 0.03, sx0 + 0.95, 1.55, zn - 0.01, 0x2a2c2e); }
-      else for (let i = 0; i < 3; i++) loose('furniture', 'a deckchair', 3, () => KR2.foldedDeckchair(k, sx0 + 1.0, zn + 0.06 + i * 0.1, [0x2a5aa8, 0xc8102e, 0x2a8a4a][i], 0.06, 0.095));
+      if (kind === 'drinks') { for (const [x, h, col] of [[sx0 + 0.75, 1.2, 0x6a4a2a], [sx0 + 0.95, 1.3, 0x7a5a32], [sx0 + 1.15, 1.25, 0x5a3a20]]) loose('object', ['a spade', 'a rake', 'a garden fork'][Math.round((x - sx0 - 0.75) / 0.2)], 1.6, () => { k.box(0.03, h, 0.025, x, 0.15 + h / 2, zn, col); k.box(0.18, 0.2, 0.012, x, 0.18, zn + 0.01, 0x8a8e92); }); if (!stand(k, 'op-toolrail', sx0 + 0.95, 1.42, z0 + 0.05, 0)) k.box(0.6, 0.03, 0.03, sx0 + 0.95, 1.55, zn - 0.01, 0x2a2c2e); }
+      else instead(k, 'op-deckchairs', [sx0 + 1.0, 0.092, z0 + 0.052, 0], () => { for (let i = 0; i < 3; i++) loose('furniture', 'a deckchair', 3, () => KR2.foldedDeckchair(k, sx0 + 1.0, zn + 0.06 + i * 0.1, [0x2a5aa8, 0xc8102e, 0x2a8a4a][i], 0.06, 0.095)); });
       k.blockers.push({ x0: sx0 + 0.6, x1: sx0 + 1.3, z0, z1: z0 + 0.14, y1: 1.4 });
       // the mower (shed 1) or the bike (shed 2) under the far shelves' end by the door
       if (kind === 'drinks') instead(k, 'mower', [x1 - 0.5, 0.08, zf - 0.27, -Math.PI / 2], () => loose('furniture', 'the lawnmower', 18, () => { const mx = x1 - 0.46, mz = zf - 0.27; k.box(0.36, 0.22, 0.32, mx, 0.25, mz, 0x2a8a3a); k.box(0.3, 0.05, 0.3, mx, 0.38, mz, 0x1e1e1e); for (const sx of [-1, 1]) for (const sz of [-1, 1]) k.cyl(0.07, 0.07, 0.04, mx + sx * 0.14, 0.15, mz + sz * 0.16, 0x111111, 10); }));
@@ -596,17 +603,18 @@ export async function buildSandyBay(scene, sel = {}) {
   await step();
   if (!FLING) { const x = LAWN.x1 + 1.5, z = (LAWN.z0 + LAWN.z1) / 2; instead(k, 'washing-line-silver', [x, 0, z, -0.3, { out: true }], () => { k.cyl(0.05, 0.05, 1.8, x, 0.9, z, 0xc8ccd0, 8); for (let i = 0; i < 4; i++) { const a = i * Math.PI / 2 + 0.3; k.box(1.3, 0.025, 0.025, x + Math.cos(a) * 0.65, 1.75, z + Math.sin(a) * 0.65, 0xc8ccd0, { rot: [0, -a, 0] }); } }); k.blockers.push({ x0: x - 0.1, x1: x + 0.1, z0: z - 0.1, z1: z + 0.1, y1: 1.8 }); }
   // a few neat round bushes and a cordyline or two along the plot's edges (Canvey's palm trees)
-  const cordyline = (x, z, h = 1.6) => { k.cyl(0.07, 0.1, h, x, h / 2, z, 0x6a5440, 6); for (let i = 0; i < 16; i++) { const a = i * 2.4, e = 0.2 + (i % 4) * 0.35; const g = new THREE.ConeGeometry(0.035, 0.75, 3); g.translate(0, 0.37, 0); g.rotateZ(e); g.rotateY(a); windy({ sway: 0.06, flutter: 0.018, base: h - 0.7, h: 1.4 }, () => k.parts.push(part(g, i % 2 ? 0x4a6a2a : 0x5a7a34, [x, h, z]))); } k.blockers.push({ x0: x - 0.15, x1: x + 0.15, z0: z - 0.15, z1: z + 0.15, y1: h + 0.5 }); };
+  const cordyline = (x, z, h = 1.6) => { const two = h > 1.8, q = two ? h / 2.0 : h / 1.6; k.blockers.push({ x0: x - 0.15, x1: x + 0.15, z0: z - 0.15, z1: z + 0.15, y1: h + 0.5 }); if (stand(k, two ? 'op-palm-2' : 'op-palm-1', x, 0, z, x * 3.1 + z, { k: q, out: true, sway: { by: 0.07, leaves: 0.016, from: 0.9 * q } })) return;
+    k.cyl(0.07, 0.1, h, x, h / 2, z, 0x6a5440, 6); for (let i = 0; i < 16; i++) { const a = i * 2.4, e = 0.2 + (i % 4) * 0.35; const g = new THREE.ConeGeometry(0.035, 0.75, 3); g.translate(0, 0.37, 0); g.rotateZ(e); g.rotateY(a); windy({ sway: 0.06, flutter: 0.018, base: h - 0.7, h: 1.4 }, () => k.parts.push(part(g, i % 2 ? 0x4a6a2a : 0x5a7a34, [x, h, z]))); } };
   cordyline(DRIVE.x1 + 0.45, DPATH.z1 + 0.75); cordyline(DECK.x1 - 1.5, FRONTZ - 0.1, 1.9); cordyline(22.0, 6.6, 2.1); cordyline(-15.0, 4.5, 1.7);
-  for (const [x, z, r] of [[HX0 + 2.4, DPATH.z1 + 0.6, 0.35], [HX0 + 1.3, DPATH.z1 + 0.55, 0.3], [DECK.x1 - 3.7, FRONTZ - 0.2, 0.32], [8.0, HZ0 - 0.45, 0.3], [-3.0, HZ0 - 0.45, 0.28]]) { if (LEAFY_HI) leafBush(k, x, r * 0.8, z, r * 1.15, { sy: 0.78, base: 0, h: r * 1.7, cols: [0x2e5a22, 0x3a6a2a, 0x46782f, 0x2a5220, 0x52843a] }); else windy({ sway: 0.025, flutter: 0.006, base: 0, h: r * 1.6 }, () => k.parts.push(part(new THREE.IcosahedronGeometry(r, 1), 0x3a6a2a, [x, r * 0.8, z], [0, 0, 0], [1.2, 0.85, 1.2]))); k.blockers.push({ x0: x - r, x1: x + r, z0: z - r, z1: z + r, y1: r * 1.5 }); } await step();
+  for (const [x, z, r] of [[HX0 + 2.4, DPATH.z1 + 0.6, 0.35], [HX0 + 1.3, DPATH.z1 + 0.55, 0.3], [DECK.x1 - 3.7, FRONTZ - 0.2, 0.32], [8.0, HZ0 - 0.45, 0.3], [-3.0, HZ0 - 0.45, 0.28]]) { const b = 1 + Math.round(Math.abs(x) * 3 + r * 100) % 3, bs = has('op-shrub-' + b) && sizeOf('op-shrub-' + b); if (bs) stand(k, 'op-shrub-' + b, x, 0, z, x * 2.3, { k: r * 2.45 / bs[0], out: true, sway: true }); else if (LEAFY_HI) leafBush(k, x, r * 0.8, z, r * 1.15, { sy: 0.78, base: 0, h: r * 1.7, cols: [0x2e5a22, 0x3a6a2a, 0x46782f, 0x2a5220, 0x52843a] }); else windy({ sway: 0.025, flutter: 0.006, base: 0, h: r * 1.6 }, () => k.parts.push(part(new THREE.IcosahedronGeometry(r, 1), 0x3a6a2a, [x, r * 0.8, z], [0, 0, 0], [1.2, 0.85, 1.2]))); k.blockers.push({ x0: x - r, x1: x + r, z0: z - r, z1: z + r, y1: r * 1.5 }); } await step();
   // THE GREEN behind Nan's hedge: clear grass along Pebble Road, a bench at its far end, a tree, the green's own sign
-  { const bx = GREEN.x1 + 0.5, bz = (GREEN.z0 + GREEN.z1) / 2; for (const s of [-1, 1]) k.box(0.5, 0.45, 0.06, bx, 0.23, bz + s * 0.8, 0x1e1f21); for (let i = 0; i < 4; i++) k.box(0.1, 0.03, 1.7, bx - 0.15 + i * 0.12, 0.46, bz, 0x2e2f31);
+  { const bx = GREEN.x1 + 0.5, bz = (GREEN.z0 + GREEN.z1) / 2; if (!stand(k, 'op-bench', bx + 0.05, 0, bz, -Math.PI / 2, { out: true })) { for (const s of [-1, 1]) k.box(0.5, 0.45, 0.06, bx, 0.23, bz + s * 0.8, 0x1e1f21); for (let i = 0; i < 4; i++) k.box(0.1, 0.03, 1.7, bx - 0.15 + i * 0.12, 0.46, bz, 0x2e2f31); }
     k.blockers.push({ x0: bx - 0.3, x1: bx + 0.3, z0: bz - 0.85, z1: bz + 0.85, y1: 0.9 }); k.seats.push({ x: bx, z: bz - 0.4, yaw: -Math.PI / 2, h: 0.47 }, { x: bx, z: bz + 0.4, yaw: -Math.PI / 2, h: 0.47 });
     { const sx = PLOT.gate1 + 1.4, sz = L.HEDGE.z0 - 0.35, tex = TX.parkSignTex(['The Green', 'NO BALL GAMES. (FAMILY FLINGING: ASK JOAN.)'], { bg: '#4a4e55' });   // just through the gate
       for (const d of [-1, 1]) k.label('green', 1.2, 0.4, [sx, 1.0, sz + d * 0.03], [0, d > 0 ? 0 : Math.PI, 0], { tex });
-      for (const x of [sx - 0.45, sx + 0.45]) k.box(0.05, 1.0, 0.05, x, 0.5, sz, 0x26282a); k.blockers.push({ x0: sx - 0.6, x1: sx + 0.6, z0: sz - 0.1, z1: sz + 0.1, y1: 1.2 }); }
+      if (!stand(k, 'op-greenframe', sx, 0, sz, 0, { out: true })) for (const x of [sx - 0.45, sx + 0.45]) k.box(0.05, 1.0, 0.05, x, 0.5, sz, 0x26282a); k.blockers.push({ x0: sx - 0.6, x1: sx + 0.6, z0: sz - 0.1, z1: sz + 0.1, y1: 1.2 }); }
     const tx = GREEN.x1 + 1.6, tz = L.HEDGE.z0 - 1.4;
-    k.cyl(0.12, 0.18, 2.4, tx, 1.2, tz, 0x7a6a5a, 7); if (LEAFY_HI) leafBush(k, tx, 3.2, tz, 1.45, { sy: 1.08, base: 0, h: 4.7, sway: 0.08, flutter: 0.01, cols: [0x3e5e2a, 0x4a6a32, 0x56763a, 0x34522a, 0x5e7e40] }); else windy({ sway: 0.07, flutter: 0.008, base: 0, h: 4.7 }, () => k.parts.push(part(new THREE.IcosahedronGeometry(1.4, 1), 0x4a6a32, [tx, 3.2, tz], [0, 0, 0], [1, 1.1, 1]))); k.blockers.push({ x0: tx - 0.2, x1: tx + 0.2, z0: tz - 0.2, z1: tz + 0.2, y1: 3 }); }
+    const tree = stand(k, 'op-tree-2', tx, 0, tz, 1.1, { k: 1.05, out: true, sway: { by: 0.10, leaves: 0.012, from: 2.0 } }); if (!tree) k.cyl(0.12, 0.18, 2.4, tx, 1.2, tz, 0x7a6a5a, 7); if (tree); else if (LEAFY_HI) leafBush(k, tx, 3.2, tz, 1.45, { sy: 1.08, base: 0, h: 4.7, sway: 0.08, flutter: 0.01, cols: [0x3e5e2a, 0x4a6a32, 0x56763a, 0x34522a, 0x5e7e40] }); else windy({ sway: 0.07, flutter: 0.008, base: 0, h: 4.7 }, () => k.parts.push(part(new THREE.IcosahedronGeometry(1.4, 1), 0x4a6a32, [tx, 3.2, tz], [0, 0, 0], [1, 1.1, 1]))); k.blockers.push({ x0: tx - 0.2, x1: tx + 0.2, z0: tz - 0.2, z1: tz + 0.2, y1: 3 }); }
   await step();
   // THE BACK DOOR'S STEPS: wide pale steps (a landing at the door, three treads down to the paving), a black railing with
   // glass either side; the garden hose on its reel to the right of them (as you face the house), an outdoor tap; a little
@@ -615,24 +623,25 @@ export async function buildSandyBay(scene, sel = {}) {
     R(x0, z1 - land, x1, z1, FL, FL / 2, C.STEP, { collide: true });
     for (let i = 0; i < 3; i++) { const h = FL * (3 - i) / 4, za = z1 - land - 0.3 * i; R(x0, za - 0.3, x1, za, h, h / 2, C.STEP, { collide: true }); k.box(x1 - x0, 0.012, 0.03, (x0 + x1) / 2, h + 0.001, za - 0.29, 0xb8b6b0); }
     for (const x of [x0 + 0.03, x1 - 0.03]) { const zt = z1 - 0.15, zb = BSTEP.z0 + 0.05, yb = FL / 4;
-      k.box(0.045, 1.0, 0.045, x, FL + 0.5, zt, 0x1a1b1d); k.box(0.045, 1.0, 0.045, x, FL + 0.5, z1 - land, 0x1a1b1d); k.box(0.045, 1.0, 0.045, x, yb + 0.5, zb, 0x1a1b1d);
+      const H = k.handrail; if (H) { H.post(x, FL, zt, Math.PI / 2); H.post(x, FL, z1 - land, Math.PI / 2); H.post(x, yb, zb, Math.PI / 2); H.rail(x, FL + 0.99, z1 - land, x, FL + 0.99, zt + 0.02); H.rail(x, yb + 0.99, zb - 0.03, x, FL + 0.99, z1 - land); }
+      else { k.box(0.045, 1.0, 0.045, x, FL + 0.5, zt, 0x1a1b1d); k.box(0.045, 1.0, 0.045, x, FL + 0.5, z1 - land, 0x1a1b1d); k.box(0.045, 1.0, 0.045, x, yb + 0.5, zb, 0x1a1b1d); }
       glassQuad([x, FL + 0.08, zt], [x, FL + 0.08, z1 - land], [x, FL + 0.95, z1 - land], [x, FL + 0.95, zt]);
       glassQuad([x, FL + 0.08, z1 - land], [x, yb + 0.08, zb], [x, yb + 0.95, zb], [x, FL + 0.95, z1 - land]);
-      k.box(0.05, 0.04, land - 0.15, x, FL + 1.0, (zt + z1 - land) / 2, 0x1a1b1d);
-      const L2 = Math.hypot(z1 - land - zb, FL - yb); k.box(0.05, 0.04, L2, x, (FL + yb) / 2 + 1.0, (z1 - land + zb) / 2, 0x1a1b1d, { rot: [-Math.atan2(FL - yb, z1 - land - zb), 0, 0] });
+      if (!H) k.box(0.05, 0.04, land - 0.15, x, FL + 1.0, (zt + z1 - land) / 2, 0x1a1b1d);
+      const L2 = Math.hypot(z1 - land - zb, FL - yb); if (!H) k.box(0.05, 0.04, L2, x, (FL + yb) / 2 + 1.0, (z1 - land + zb) / 2, 0x1a1b1d, { rot: [-Math.atan2(FL - yb, z1 - land - zb), 0, 0] });
       k.blockers.push({ x0: x - 0.04, x1: x + 0.04, z0: BSTEP.z0, z1: z1 - 0.1, y1: FL + 1.0, hard: true }); }
     // the hose reel and the tap, on the wall to the right of the steps
-    { const hx = x0 - 0.45, hz = HZ0 - 0.015; k.box(0.06, 0.06, 0.04, hx + 0.2, 0.62, hz - 0.02, 0x8a8e92); k.cyl(0.02, 0.02, 0.06, hx + 0.2, 0.58, hz - 0.05, 0xb08a3a, 8); k.box(0.06, 0.012, 0.012, hx + 0.2, 0.66, hz - 0.06, 0x1a1a1a);
+    { const hx = x0 - 0.45, hz = HZ0 - 0.015; instead(k, 'op-hose', [hx, 0, HZ0 - 0.004, Math.PI, { out: true }], () => { k.box(0.06, 0.06, 0.04, hx + 0.2, 0.62, hz - 0.02, 0x8a8e92); k.cyl(0.02, 0.02, 0.06, hx + 0.2, 0.58, hz - 0.05, 0xb08a3a, 8); k.box(0.06, 0.012, 0.012, hx + 0.2, 0.66, hz - 0.06, 0x1a1a1a);
       k.box(0.05, 0.3, 0.08, hx, 0.42, hz - 0.04, 0x2a6a2a); k.parts.push(part(new THREE.CylinderGeometry(0.17, 0.17, 0.1, 18).rotateX(Math.PI / 2), 0x2a6a2a, [hx, 0.42, hz - 0.12]));
       k.parts.push(part(new THREE.TorusGeometry(0.14, 0.022, 6, 22).rotateX(0), 0x3a8a3a, [hx, 0.42, hz - 0.12])); k.parts.push(part(new THREE.TorusGeometry(0.11, 0.022, 6, 20), 0x3a8a3a, [hx, 0.42, hz - 0.12]));
-      k.box(0.03, 0.03, 0.12, hx + 0.12, 0.3, hz - 0.12, 0x2a6a2a, { rot: [0, 0, 0.6] }); k.blockers.push({ x0: hx - 0.2, x1: hx + 0.25, z0: hz - 0.2, z1: hz, y1: 0.7 }); }
+      k.box(0.03, 0.03, 0.12, hx + 0.12, 0.3, hz - 0.12, 0x2a6a2a, { rot: [0, 0, 0.6] }); k.blockers.push({ x0: hx - 0.2, x1: hx + 0.25, z0: hz - 0.2, z1: hz, y1: 0.7 }); }); }
     // the bistro table and two chairs, a mug
-    { const tx = x1 + 1.05, tz = HZ0 - 1.25, M = 0x2a2c2e; k.cyl(0.3, 0.3, 0.025, tx, 0.72, tz, M, 22); k.cyl(0.29, 0.29, 0.004, tx, 0.734, tz, 0x3a3c3e, 22); k.cyl(0.025, 0.025, 0.7, tx, 0.36, tz, M, 8); k.cyl(0.22, 0.24, 0.02, tx, 0.01, tz, M, 16);
+    { const tx = x1 + 1.05, tz = HZ0 - 1.25, M = 0x2a2c2e; if (!stand(k, 'op-bistro', tx, 0, tz, 0.5, { out: true })) { k.cyl(0.3, 0.3, 0.025, tx, 0.72, tz, M, 22); k.cyl(0.29, 0.29, 0.004, tx, 0.734, tz, 0x3a3c3e, 22); k.cyl(0.025, 0.025, 0.7, tx, 0.36, tz, M, 8); k.cyl(0.22, 0.24, 0.02, tx, 0.01, tz, M, 16); }
       k.cyl(0.04, 0.035, 0.09, tx + 0.08, 0.78, tz - 0.05, 0xf4f0e6, 12); k.cyl(0.034, 0.034, 0.004, tx + 0.08, 0.823, tz - 0.05, 0x6a4022, 12);
       k.blockers.push({ x0: tx - 0.3, x1: tx + 0.3, z0: tz - 0.3, z1: tz + 0.3, y1: 0.75 }); k.spawns.push(new THREE.Vector3(tx - 0.08, 0.8, tz + 0.05));
-      for (const s2 of [-1, 1]) loose('furniture', 'a bistro chair', 3, () => { const cx = tx + s2 * 0.5, cz = tz, ry = s2 > 0 ? -Math.PI / 2 : Math.PI / 2; k.cyl(0.19, 0.19, 0.02, cx, 0.46, cz, M, 16); for (const [lx, lz] of [[-0.13, -0.13], [0.13, -0.13], [-0.13, 0.13], [0.13, 0.13]]) k.box(0.018, 0.46, 0.018, cx + lx, 0.23, cz + lz, M);
+      for (const s2 of [-1, 1]) instead(k, 'op-bistro-chair', [tx + s2 * 0.5, 0, tz, s2 > 0 ? -Math.PI / 2 - 0.12 : Math.PI / 2 + 0.16, { out: true }], () => loose('furniture', 'a bistro chair', 3, () => { const cx = tx + s2 * 0.5, cz = tz, ry = s2 > 0 ? -Math.PI / 2 : Math.PI / 2; k.cyl(0.19, 0.19, 0.02, cx, 0.46, cz, M, 16); for (const [lx, lz] of [[-0.13, -0.13], [0.13, -0.13], [-0.13, 0.13], [0.13, 0.13]]) k.box(0.018, 0.46, 0.018, cx + lx, 0.23, cz + lz, M);
         k.box(0.02, 0.4, 0.34, cx + s2 * 0.17, 0.68, cz, M); for (let i = 0; i < 5; i++) k.box(0.022, 0.012, 0.32, cx + s2 * 0.17, 0.52 + i * 0.07, cz, 0x3a3c3e);
-        k.blockers.push({ x0: cx - 0.2, x1: cx + 0.2, z0: cz - 0.2, z1: cz + 0.2, y1: 0.5 }); k.seats.push({ x: cx, z: cz, yaw: ry, h: 0.47 }); }); } }
+        k.blockers.push({ x0: cx - 0.2, x1: cx + 0.2, z0: cz - 0.2, z1: cz + 0.2, y1: 0.5 }); k.seats.push({ x: cx, z: cz, yaw: ry, h: 0.47 }); })); } }
 
   await step();
   // ======================================================== INSIDE (built at floor level, lifted on to the floor)
