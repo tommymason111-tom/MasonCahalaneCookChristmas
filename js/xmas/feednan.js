@@ -311,7 +311,7 @@ export function guardSpawns(game) {
   // a measured place this kind of thing fits, with nothing in the way: not right by a player if there's anywhere else
   const place = (type, self) => { const L = room.spawns.filter(s => s.room && fitsSpot(type, s) && !crowded(game, type, s, self)); if (!L.length) return null; const av = items.avoid ? items.avoid() : [], far = L.filter(s => !av.some(a => Math.hypot(a.x - s.x, a.z - s.z) < 4)); return pick(far.length ? far : L); };
   items.spawn = (type, pos, vel = null, v = null) => {
-    const it = orig(type, pos, vel, v); if (vel || !it || game.__nhNoGuard) return it; it.up = true;
+    const it = orig(type, pos, vel, v); if (vel || !it || items.__nhNoGuard) return it; it.up = true;
     if (pos.room) { const s = (keepSpawn || (fitsSpot(type, pos) && !crowded(game, type, pos, it))) ? pos : place(type, it); if (s) { stand(it, s); return it; }
       items.remove(it); if (!it.def.hidden) items.queueRespawn(type, 12); return it; }      // (nowhere it fits just now: it waits, rather than landing on something)
     it.nhSpot = room.spawns && room.spawns.includes(pos) ? pos : null; it.nhFromY = it.pos.y;      // (where it was put: if it ends up well below that, the spot's no good: rescueFood)
