@@ -206,6 +206,7 @@ player.items = items;
 const physics = createPhysics(room);
 player.setPhysics(physics);
 player.room = room;
+if (room.far) { camera.far = room.far; camera.updateProjectionMatrix(); }      // (Sandy Bay's seen right across)
 
 // every food spot checked first: on a floor or a top you can reach, never under Sandy Bay's raised floor or inside anything (feednan.js)
 lp(61); await breath();
@@ -788,7 +789,7 @@ await (async () => {
 if (W.dead) throw new Error('called off');
 const clock = new THREE.Clock();
 setAmbience('garden', () => player.head);
-const menuCam = new THREE.PerspectiveCamera(60, 1, 0.05, 120); let menuT = 0, menuSpot = 0;
+const menuCam = new THREE.PerspectiveCamera(60, 1, 0.05, room.far || 120); let menuT = 0, menuSpot = 0;
 // people flung or thrown never go through a wall (or a fence): each body part's move this step is tested against the level's
 // tall boxes (sweep.js), and one that would cross is put back at the wall and bounced off it
 const _sw = {}, _p0 = new THREE.Vector3(), _p1 = new THREE.Vector3();

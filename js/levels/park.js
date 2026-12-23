@@ -12,21 +12,26 @@
 //
 // WHAT'S DRAWN. The ground of a square (roads, kerbs, grass, paths, the sea wall) is one drawing. Homes, cars, lamps and plants are one drawing for each
 // kind at each of its levels, and only those in front of you are in it: worked out again whenever you've turned a few degrees or walked a step, before
-// that picture's drawn, so there's never one missing. The mist hides everything past 118 m, and nothing's kept that's much further.
+// that picture's drawn, so there's never one missing.
+// THE FAR VIEW. You can see right across the park and out to the streets and the estuary beyond it. The squares only come in within 100 m or so; everything past them
+// is one more drawing, made beforehand (tools/parkmap/far.py, far.sqs): the ground, the fields, the sea wall and the houses beyond the park, a square's worth of it left out
+// while that square's in. Every home, tree and parked car on the map is in far.sqs too, and drawn from there however far off it is, each plainer the further it goes.
 import * as THREE from 'three';
 import * as PM from './park_mat.js';
-import { HOMES, COLOURS, homeById, startHomes, loadHomes, homesMesh, putHome, glassMesh } from './park_homes.js';
+import { HOMES, COLOURS, homeById, startHomes, loadHomes, homesMesh, putHome, glassMesh, dyedMesh } from './park_homes.js';
 import { BUILDS, startBuilds, loadBuilds, buildMesh, forgetBuilds } from './park_builds.js';
 import * as things from '../things.js'; import { windWeights } from '../wind.js';
 import { step, onLeave } from '../pace.js'; import { PHONE } from '../quality.js';
 import { waterMaterial } from './outdoor.js';
+import { posy, tuft, farTree, farCar, POSIES } from './park_bits.js';
 import MAP from './parkmap.js';
 
-const CELL = MAP.cell, HALF = CELL / 2, GR = MAP.gr, NG = Math.round(CELL / GR) + 1, SEE = 121, LAG = 3;
+const CELL = MAP.cell, HALF = CELL / 2, GR = MAP.gr, NG = Math.round(CELL / GR) + 1, SEE = 100, LAG = 3;
 const K = (i, j) => (i + 500) * 1000 + j + 500, ALL = new Set(MAP.all.map(k => K(...k.split(',').map(Number))));
 const CARS = [0xf4f4f2, 0xf4f4f2, 0x8e9095, 0x8e9095, 0x6a6e73, 0x55595e, 0x2a2c30, 0x2a2c30, 0x1d2f52, 0x27467c, 0x7a1f22, 0x9a2a26, 0x3f5a48, 0x8fa3ab, 0xc9b99a, 0x5b3a2e];
 // how far off each kind's lighter shape takes over, and how far off it's drawn at all
-const FAR = { 'op-shrub': [26, 95], 'op-grass': [60, 60], 'op-bollard': [16, 90], 'op-planter': [16, 80], 'op-tree': [42, SEE], 'op-bench': [28, 85], 'op-bin': [28, 80], 'pc-car': [30, SEE], 'pc-reindeer': [30, 45] };
+const FAR = { 'op-shrub': [26, 112], 'op-grass': [62, 62], 'op-bollard': [16, 100], 'op-planter': [16, 90], 'op-bench': [28, 95], 'op-bin': [28, 90], 'pc-reindeer': [30, 45], posy: [44, 44], 'op-baytree': [46, 46], 'statue-planter': [46, 46], 'op-rose': [40, 40], 'op-palm': [80, 80], 'op-bistro': [30, 30], 'op-bistro-chair': [30, 30] };
+const TREE = [42, 135], CAR = [30, 78], GROW = 6, TUFTS = 17;      // (trees and cars: near, then lighter, then lightest. GROW: the last few metres of how far off a thing's drawn, it comes up from nothing, so none of them pops in)
 
 // which of the plants move in the wind, and how much (close to: the ones far off stand still)
 const SWAY = { 'op-shrub': { by: 0.04, leaves: 0.007, from: 0 }, 'op-grass': { by: 0.10, leaves: 0.010, from: 0 }, 'op-tree': { by: 0.10, leaves: 0.012, from: 2 } };
@@ -37,27 +42,30 @@ const PACK = {};
 function pack(name) { if (!PACK[name]) { PACK[name] = (async () => { const b = await get(`./assets/park/${name}.sqs?v=${MAP.files[name]}`), n = new DataView(await b.slice(0, 4).arrayBuffer()).getUint32(0, true); return { list: JSON.parse(await b.slice(4, 4 + n).text()), b, at: 4 + n }; })(); PACK[name].catch(() => { PACK[name] = null; }); } return PACK[name]; }
 const NEAR = new Set(MAP.near.map(k => K(...k.split(',').map(Number))));
 async function unsqueeze(i, j) { const P = await pack(NEAR.has(K(i, j)) ? 'near' : 'rest'), [a, n] = P.list[i + ',' + j]; return new Response(P.b.slice(P.at + a, P.at + a + n).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }
-export function startPark() { PM.start(); startHomes(); pack('near').catch(() => {}); }
+let farFile = null; const farBlob = () => { if (!farFile) { farFile = get('./assets/park/far.sqs?v=' + MAP.files.far); farFile.catch(() => { farFile = null; }); } return farFile; };
+export function startPark() { PM.start(); startHomes(); pack('near').catch(() => {}); farBlob().catch(() => {}); }
 
 // ---------------------------------------------------------------- one square
-const LAYER = MAP.layers.map(n => PM.LAYERS[n] || PM.LAYERS.plain || { index: 0, metres: 1 });
+const PLAIN = PM.LAYERS.plain || { index: 0, metres: 1 }, LAYER = MAP.layers.map(n => n.startsWith('c:') ? { ...PLAIN, col: new THREE.Color(parseInt(n.slice(2), 16)).toArray() } : PM.LAYERS[n] || PLAIN);
 class Square {
   constructor(i, j, buf) {
     this.i = i; this.j = j; this.x = i * CELL; this.z = j * CELL; const n = new DataView(buf).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))); let at = 4 + n;
     const take = (T, len) => { const a = new T(buf, at, len); at += (a.byteLength + 3) & ~3; return a; }, V = H.v;
     const P = take(Int16Array, V * 3), U = take(Int16Array, V * 2), I = take(Uint16Array, H.i), N = take(Int8Array, V * 3), L = take(Uint8Array, V * 2);
-    this.walk = take(Int8Array, NG * NG).slice(); this.drive = take(Int8Array, NG * NG).slice(); this.up = H.up ? take(Int8Array, 33 * 33).slice() : null;
+    this.walk = take(Int8Array, NG * NG).slice(); this.drive = take(Int8Array, NG * NG).slice(); this.kind = take(Uint8Array, CELL * CELL).slice(); this.up = H.up ? take(Int8Array, 33 * 33).slice() : null;
     const p = new Float32Array(V * 3), nm = new Int8Array(V * 4), uv = new Float32Array(V * 2), c = new Uint8Array(V * 4), lp = new Uint8Array(V * 4); let y0 = 0, y1 = 0;
     for (let q = 0; q < V; q++) { const a = q * 3, l = LAYER[L[q * 2]] || LAYER[0], s = Math.min(255, L[q * 2 + 1] * 2 - 1), y = P[a + 1] * 0.002; p[a] = P[a] * 0.01; p[a + 1] = y; p[a + 2] = P[a + 2] * 0.01; if (y < y0) y0 = y; if (y > y1) y1 = y;
-      for (let k = 0; k < 3; k++) nm[q * 4 + k] = N[a + k]; uv[q * 2] = U[q * 2] * 0.01 / l.metres; uv[q * 2 + 1] = U[q * 2 + 1] * 0.01 / l.metres; c[q * 4] = c[q * 4 + 1] = c[q * 4 + 2] = Math.max(0, s); c[q * 4 + 3] = 255; lp[q * 4] = l.index; }
+      for (let k = 0; k < 3; k++) nm[q * 4 + k] = N[a + k]; uv[q * 2] = U[q * 2] * 0.01 / l.metres; uv[q * 2 + 1] = U[q * 2 + 1] * 0.01 / l.metres; const C = l.col; if (C) { for (let k = 0; k < 3; k++) c[q * 4 + k] = Math.min(255, Math.max(0, s) * C[k]); } else c[q * 4] = c[q * 4 + 1] = c[q * 4 + 2] = Math.max(0, s); c[q * 4 + 3] = 255; lp[q * 4] = l.index; }
     const g = new THREE.BufferGeometry(), ib = new THREE.InterleavedBuffer(lp, 4); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nm, 4, true)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.BufferAttribute(c, 4, true));
     g.setAttribute('lay', new THREE.InterleavedBufferAttribute(ib, 1, 0)); g.setAttribute('part', new THREE.InterleavedBufferAttribute(ib, 1, 1)); g.setIndex(new THREE.BufferAttribute(I.slice(), 1));
     g.boundingBox = new THREE.Box3(new THREE.Vector3(-HALF - 8, y0, -HALF - 8), new THREE.Vector3(HALF + 8, y1, HALF + 8)); g.boundingSphere = g.boundingBox.getBoundingSphere(new THREE.Sphere());
     const m = this.mesh = new THREE.Mesh(g, PM.material()); m.name = 'park ground'; m.position.set(this.x, 0, this.z); m.receiveShadow = true; m.matrixAutoUpdate = false; m.updateMatrix(); m.userData.park = true; m.raycast = () => {};
-    this.home = Math.abs(i) <= 1 && Math.abs(j) <= 1; if (!this.home) m.userData.live = true;      // (the ones Nan's home stands in are part of the house to the rest of the game: what things land on, where decorations go. Kept for good)
-    this.homes = H.homes.map(([dx, dz, ry, des, key, num, col, end, id]) => { const d = design(des, key, id); return { x: this.x + dx, z: this.z + dz, ry, d, num, id, end, c: COLOURS[col % COLOURS.length], pick: (id * 7919) % 1000, r: Math.hypot(...d.size) / 2 + 2, lv: 2, m: new THREE.Matrix4().makeRotationY(ry).setPosition(this.x + dx, 0, this.z + dz) }; });
-    this.things = []; for (const [t, dx, dz, ry, k, tint] of H.t) this.things.push(...thing(H.ids[t], this.x + dx, this.z + dz, ry, k, tint)); this.posts = H.posts.map(([dx, dz, r]) => ({ x: this.x + dx, z: this.z + dz, r })); this.boxes = SOLIDS.filter(b => Math.abs(b.x - this.x) < HALF + b.r + 1.5 && Math.abs(b.z - this.z) < HALF + b.r + 1.5);
+    this.n = H.n; this.close = true; this.fine(false); this.walls = H.walls.map(([dx, dz, ry, w, d, h]) => ({ x: this.x + dx, z: this.z + dz, ry, w, d, h })); this.home = Math.abs(i) <= 1 && Math.abs(j) <= 1; if (!this.home) m.userData.live = true;      // (the ones Nan's home stands in are part of the house to the rest of the game: what things land on, where decorations go. Kept for good)
+    this.homes = H.homes.map(([dx, dz, ...r]) => home(this.x + dx, this.z + dz, ...r));
+    this.things = []; for (const [t, dx, dz, ry, k, tint] of H.t) for (const q of thing(H.ids[t], this.x + dx, this.z + dz, ry, k, tint)) { q.big = /^op-tree|^pc-car/.test(q.id); this.things.push(q); } this.posts = H.posts.map(([dx, dz, r]) => ({ x: this.x + dx, z: this.z + dz, r })); this.boxes = SOLIDS.filter(b => Math.abs(b.x - this.x) < HALF + b.r + 1.5 && Math.abs(b.z - this.z) < HALF + b.r + 1.5);
   }
+  // (its triangles come in three lots: what's only drawn from a way off, what always is, what's only drawn close to)
+  fine(on) { if (on === this.close) return; this.close = on; const [f, c, n] = this.n; if (on) this.mesh.geometry.setDrawRange(f, c + n); else this.mesh.geometry.setDrawRange(0, f + c); }
   dispose() { this.mesh.removeFromParent(); this.mesh.geometry.dispose(); }
 }
 const SOLIDS = BUILDS.flatMap(b => b.solids.map(q => ({ ...q, c: Math.cos(q.ry), s: Math.sin(q.ry), r: Math.hypot(q.w, q.d) / 2 })));      // (rails, planters, bins, flagpoles: turned boxes)
@@ -66,8 +74,10 @@ const byKey = {}; for (const d of HOMES) (byKey[d.key] || (byKey[d.key] = [])).p
 const design = (des, key, id) => homeById[des] || (byKey[key] || HOMES)[id % (byKey[key] || HOMES).length];
 const _c = new THREE.Color();
 function thing(id, x, z, ry, k, tint) { const out = (n, c) => ({ id: n, x, z, s: Math.sin(ry) * k, c: Math.cos(ry) * k, k, col: c, far: false });
-  if (id === 'car') { const n = 1 + (tint >> 4) % 4, c = _c.set(CARS[tint % CARS.length]).toArray(), L = [out('pc-car-' + n, c)]; if (n === 1 && (tint >> 8) % 3 === 0) L.push(out('pc-reindeer', WHITE)); return L; }
+  if (id.startsWith('posy')) { const p = POSIES[tint % POSIES.length], t = out('posy', WHITE); t.dye = [p[0], p[1], p[2], 0]; if (id === 'posy+') t.y = 0.3; return [t]; }
+  if (id === 'car') { const n = 1 + (tint >> 4) % 4, c = _c.set(CARS[tint % CARS.length]).toArray(), L = [out('pc-car-' + n, c)]; L[0].dye = [CARS[tint % CARS.length], 0, 0, 0]; if (n === 1 && (tint >> 8) % 3 === 0) L.push(out('pc-reindeer', WHITE)); return L; }
   if (/shrub|tree|grass/.test(id)) { const t = (tint & 255) / 255, a = 0.86 + 0.2 * t; return [out(id, [a * (0.94 + 0.1 * ((tint * 37 & 255) / 255)), a, a * 0.95])]; } return [out(id, WHITE)]; }
+const home = (x, z, ry, des, key, num, col, end, id) => { const d = design(des, key, id); return { x, z, ry, d, num, id, end, c: COLOURS[col % COLOURS.length], pick: (id * 7919) % 1000, r: Math.hypot(...d.size) / 2 + 2, lv: 2, m: new THREE.Matrix4().makeRotationY(ry).setPosition(x, 0, z) }; };
 const WHITE = [1, 1, 1];
 
 // ---------------------------------------------------------------- a lot of one thing, drawn together
@@ -75,9 +85,17 @@ class Many {      // (things: the shape's shared, each has its own place, size a
   constructor(root, geo, mat, tinted = true) { this.root = root; this.geo = geo; this.mat = mat; this.tinted = tinted; this.list = []; this.room = 0; this.m = null; }
   show() { const n = this.list.length; if (n > this.room) { this.room = Math.ceil(n * 1.5) + 8; if (this.m) { this.m.removeFromParent(); this.m.dispose(); } const m = this.m = new THREE.InstancedMesh(this.geo, this.mat, this.room); if (this.tinted) m.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(this.room * 3), 3); m.name = 'park: ' + (this.geo.userData.thing || 'thing'); m.userData.live = true; m.userData.park = true; m.raycast = () => {}; m.receiveShadow = true; m.matrixAutoUpdate = false; m.frustumCulled = false; this.root.add(m); }
     const m = this.m; if (!m) return; m.visible = n > 0; m.count = n; if (!n) return; const A = m.instanceMatrix.array, C = this.tinted ? m.instanceColor.array : null; let o = 0, q = 0;
-    for (const t of this.list) { A[o] = t.c; A[o + 1] = 0; A[o + 2] = -t.s; A[o + 3] = 0; A[o + 4] = 0; A[o + 5] = t.k; A[o + 6] = 0; A[o + 7] = 0; A[o + 8] = t.s; A[o + 9] = 0; A[o + 10] = t.c; A[o + 11] = 0; A[o + 12] = t.x; A[o + 13] = t.y || 0; A[o + 14] = t.z; A[o + 15] = 1; o += 16; if (C) { C[q++] = t.col[0]; C[q++] = t.col[1]; C[q++] = t.col[2]; } }
+    for (const t of this.list) { const g = t.g ?? 1; A[o] = t.c * g; A[o + 1] = 0; A[o + 2] = -t.s * g; A[o + 3] = 0; A[o + 4] = 0; A[o + 5] = t.k * g; A[o + 6] = 0; A[o + 7] = 0; A[o + 8] = t.s * g; A[o + 9] = 0; A[o + 10] = t.c * g; A[o + 11] = 0; A[o + 12] = t.x; A[o + 13] = t.y || 0; A[o + 14] = t.z; A[o + 15] = 1; o += 16; if (C) { C[q++] = t.col[0]; C[q++] = t.col[1]; C[q++] = t.col[2]; } }
     for (const [a, l] of C ? [[m.instanceMatrix, n * 16], [m.instanceColor, n * 3]] : [[m.instanceMatrix, n * 16]]) { a.clearUpdateRanges(); a.addUpdateRange(0, l); a.needsUpdate = true; } }
   dispose() { if (this.m) { this.m.removeFromParent(); this.m.dispose(); } }
+}
+class Dyed {      // (each with its own few colours: flowers, rough grass, the furthest trees and cars; park_bits.js. t: { x, z, y, s, c, k, g, dye })
+  constructor(root, geo, shade = false) { this.root = root; this.geo = geo; this.shade = shade; this.list = []; this.room = 0; this.m = null; }
+  show() { const n = this.list.length; if (n > this.room) { this.room = Math.ceil(n * 1.4) + 16; if (this.m) { this.m.removeFromParent(); this.m.dispose(); } const m = this.m = dyedMesh(this.geo, this.room); m.name = 'park: ' + this.geo.userData.thing; m.receiveShadow = this.shade; m.userData.live = true; m.userData.park = true; m.raycast = () => {}; m.matrixAutoUpdate = false; m.frustumCulled = false; this.root.add(m); }
+    const m = this.m; if (!m) return; m.visible = n > 0; m.count = n; if (!n) return; const a = m.instanceMatrix, h = m.geometry.attributes.home, A = a.array, H = h.array; let o = 0, q = 0;
+    for (const t of this.list) { const g = (t.g ?? 1) * (t.fk || 1); A[o] = A[o + 10] = t.c * g; A[o + 2] = -t.s * g; A[o + 8] = t.s * g; A[o + 5] = t.k * g; A[o + 12] = t.x; A[o + 13] = t.y || 0; A[o + 14] = t.z; A[o + 15] = 1; o += 16; H[q++] = t.dye[0]; H[q++] = t.dye[1]; H[q++] = t.dye[2]; H[q++] = t.dye[3]; }
+    for (const [b, l] of [[a, n * 16], [h, n * 4]]) { b.clearUpdateRanges(); b.addUpdateRange(0, l); b.needsUpdate = true; } }
+  dispose() { if (this.m) { this.m.removeFromParent(); this.m.dispose(); } this.geo.dispose(); }
 }
 class Row {      // (homes: park_homes.js makes the drawing)
   constructor(root, make) { this.root = root; this.make = make; this.list = []; this.room = 0; this.m = null; }
@@ -127,34 +145,64 @@ export class Park {
     const pg = new THREE.BoxGeometry(0.05, 0.78, 0.05).translate(0, 0.39, 0), pm = new THREE.InstancedMesh(pg, this.postMat = new THREE.MeshLambertMaterial({ color: 0x2b2e31 }), post.length), M = new THREE.Matrix4(); post.forEach(([x, z, ry], i) => pm.setMatrixAt(i, M.makeRotationY(ry).setPosition(x, 0, z))); pm.name = 'park: sign posts'; pm.userData.live = true; pm.userData.park = true; pm.raycast = () => {}; pm.computeBoundingSphere(); this.root.add(pm); this.postM = pm;
     this.plates = new THREE.Mesh(new THREE.BufferGeometry(), mat); this.plates.name = 'park: numbers'; this.plates.userData.live = true; this.plates.userData.park = true; this.plates.raycast = () => {}; this.plates.frustumCulled = false; this.plates.visible = false; this.plates.matrixAutoUpdate = false; this.root.add(this.plates); this.plated = ''; }
 
+  // ---- the far view: the ground past the squares and the streets beyond the park, one drawing; every home, tree and car there is
+  async distance() { const b = await farBlob(), buf = await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); if (this.dead) return; await step(); const n = new DataView(buf).getUint32(0, true), H = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), V = H.v; let at = 4 + n; const take = (T, len) => { const a = new T(buf, at, len); at += (a.byteLength + 3) & ~3; return a; }; await step();
+    const P = take(Int16Array, V * 3), N = take(Int8Array, V * 3), L = take(Uint8Array, V * 2), I = take(Uint32Array, H.i), p = new Float32Array(V * 3), nm = new Int8Array(V * 4), uv = new Float32Array(V * 2), c = new Uint8Array(V * 4), lp = new Uint8Array(V * 4);
+    for (let q = 0; q < V; q++) { if (!(q % 9000) && q) await step(); const a = q * 3, l = LAYER[L[q * 2]] || PLAIN, s = Math.max(0, Math.min(255, L[q * 2 + 1] * 2 - 1)), x = p[a] = P[a] * 0.05, y = p[a + 1] = P[a + 1] * 0.01, z = p[a + 2] = P[a + 2] * 0.05, up = N[a + 1] > 60; for (let k = 0; k < 3; k++) { nm[q * 4 + k] = N[a + k]; c[q * 4 + k] = l.col ? s * l.col[k] : s; } c[q * 4 + 3] = 255; lp[q * 4] = l.index; uv[q * 2] = (up ? x : x + z) / l.metres; uv[q * 2 + 1] = (up ? z : y) / l.metres; }
+    if (this.dead) return; const g = new THREE.BufferGeometry(), ib = new THREE.InterleavedBuffer(lp, 4); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nm, 4, true)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); g.setAttribute('color', new THREE.BufferAttribute(c, 4, true)); g.setAttribute('lay', new THREE.InterleavedBufferAttribute(ib, 1, 0)); g.setAttribute('part', new THREE.InterleavedBufferAttribute(ib, 1, 1)); 
+    // (its triangles put in the order of where they are, a piece of land at a time, so what's in front of you is a few runs of them: farSee)
+    const U = []; for (const [k, [a, n]] of Object.entries(H.cells)) { const [i, j] = k.split(',').map(Number); U.push({ x: i * CELL, z: j * CELL, k: K(i, j), src: I.subarray(a, a + n), r: 48 }); } await step();
+    { const [a, n] = H.out, B = new Map(); for (let q = a; q < a + n; q += 3) { const i = I[q] * 3, x = Math.floor(p[i] / 256), z = Math.floor(p[i + 2] / 256), k = x * 1000 + z; let u = B.get(k); if (!u) B.set(k, u = { x: x * 256 + 128, z: z * 256 + 128, k: null, src: [], r: 200 }); u.src.push(I[q], I[q + 1], I[q + 2]); for (let e = 0; e < 3; e++) { const w = I[q + e] * 3; u.r = Math.max(u.r, Math.hypot(p[w] - u.x, p[w + 2] - u.z)); } } U.push(...B.values()); } await step();
+    const mort = (u) => { const a = Math.floor(u.x / 64) + 64, b = Math.floor(u.z / 64) + 64; let m = 0; for (let q = 0; q < 8; q++) m |= (a >> q & 1) << (2 * q) | (b >> q & 1) << (2 * q + 1); return m; }; for (const u of U) u.m = mort(u); U.sort((a, b) => a.m - b.m);
+    const J = new Uint32Array(H.i); let o = 0; this.farCells = {}; for (const u of U) { J.set(u.src, o); u.a = o; u.n = u.src.length; o += u.n; u.src = null; if (u.k !== null) this.farCells[u.k] = u; } this.farU = U; this.farI = J; g.setIndex(new THREE.BufferAttribute(J.slice(), 1));
+    g.boundingBox = new THREE.Box3(new THREE.Vector3(-1500, -2, -1500), new THREE.Vector3(1500, 12, 1500)); g.boundingSphere = g.boundingBox.getBoundingSphere(new THREE.Sphere());
+    const m = this.farM = new THREE.Mesh(g, [PM.material()]); m.name = 'park: the far view'; m.userData.live = true; m.userData.park = true; m.raycast = () => {}; m.matrixAutoUpdate = false; m.frustumCulled = false; m.renderOrder = 1; this.root.add(m); for (const k of this.sq.keys()) this.farOut(k, true);
+    this.homes = H.homes.map(h => home(...h)); this.trees = H.trees.map(([x, z, k, n, tint]) => { const t = thing(n ? 'op-tree-2' : 'op-tree-1', x, z, (tint * 2.4) % 6.28, k, tint)[0], q = t.col; t.fk = n ? 0.63 : 1; t.lv = 1; t.dye = [new THREE.Color((n ? 0.62 : 0.55) * q[0], (n ? 0.66 : 0.82) * q[1], (n ? 0.56 : 0.42) * q[2]).getHex(), 0, 0, 0]; return t; }); this.cars = H.cars.map(([x, z, ry, tint]) => { const t = thing('car', x, z, ry, 1, tint)[0]; t.lv = 1; return t; });
+    this.dyed = { posy: new Dyed(this.root, posy(), true), tuft: new Dyed(this.root, tuft(), true), tree: new Dyed(this.root, farTree()), dot: new Dyed(this.root, farTree(true)), car: new Dyed(this.root, farCar()) }; this.dirty = true; }
+  farOut(k, out) { const c = this.farCells && this.farCells[k]; if (!c) return; c.out = out; const { a, n } = c, i = this.farM.geometry.index; if (out) i.array.fill(0, a, a + n); else i.array.set(this.farI.subarray(a, a + n), a); if (i.updateRanges.length > 6) i.clearUpdateRanges(); else i.addUpdateRange(a, n); i.needsUpdate = true; }
+
+  // (just the runs of it that are in front of you: three at the very most, the smallest gaps between them drawn too)
+  farSee(seen, x, z) { const g = this.farM.geometry, R = []; for (const u of this.farU) { if (u.out || !u.n || !seen(u.x - x, u.z - z, u.r)) continue; const l = R[R.length - 1]; if (l && l[1] === u.a) l[1] += u.n; else R.push([u.a, u.a + u.n]); }
+    while (R.length > 3) { let b = 1; for (let i = 2; i < R.length; i++) if (R[i][0] - R[i - 1][1] < R[b][0] - R[b - 1][1]) b = i; R[b - 1][1] = R[b][1]; R.splice(b, 1); } g.groups.length = 0; for (const [a, b] of R) g.addGroup(a, b - a, 0); }
+
   // ---- squares coming and going
   want(x, z, far) { const L = []; for (let i = Math.floor((x - far) / CELL + 0.5); i <= Math.floor((x + far) / CELL + 0.5); i++) for (let j = Math.floor((z - far) / CELL + 0.5); j <= Math.floor((z + far) / CELL + 0.5); j++) { if (!ALL.has(K(i, j))) continue; const d = Math.hypot(Math.max(0, Math.abs(x - i * CELL) - HALF), Math.max(0, Math.abs(z - j * CELL) - HALF)); if (d < far) L.push([d, i, j]); } return L.sort((a, b) => a[0] - b[0]); }
   fetch(i, j) { const k = K(i, j); if (this.sq.has(k)) return null; let c = this.coming.get(k); if (!c) { c = unsqueeze(i, j).then(b => { if (!this.dead) this.ready.push([k, i, j, b]); }, e => { this.coming.delete(k); this.wait = this.t + 3; console.warn('park square', i, j, e); }); this.coming.set(k, c); } return c; }
-  put(k, i, j, b) { this.coming.delete(k); if (this.dead || this.sq.has(k)) return; const s = new Square(i, j, b); this.sq.set(k, s); (s.home ? this.scene : this.root).add(s.mesh); this.dirty = true; this.last = null; }
+  put(k, i, j, b) { this.coming.delete(k); if (this.dead || this.sq.has(k)) return; const s = new Square(i, j, b); this.sq.set(k, s); this.farOut(k, true); (s.home ? this.scene : this.root).add(s.mesh); this.dirty = true; this.last = null; }
   async near(x, z, far) { await Promise.all(this.want(x, z, far).map(([, i, j]) => this.fetch(i, j))); while (this.ready.length) { this.put(...this.ready.shift()); await step(); } }
 
   update(dt, cam) {
     if (this.dead) return; this.t += dt; PM.water.set(this.t * 0.02, this.t * 0.013); cam.getWorldPosition(_w); cam.getWorldDirection(_d); const x = _w.x, z = _w.z; if (this.waiting) this.waiting(x, z);
     if (this.ready.length) this.put(...this.ready.shift());
     if (!HOMES[0].near && !(this.again > this.t)) { this.again = this.t + 6; loadHomes().then(() => { this.dirty = true; }, () => {}); }      // (they didn't come the first time: the network)
+    if (!this.farM && this.farNext < this.t) { this.farNext = this.t + 8; this.distance().catch(() => {}); }
     if (!(this.next > this.t)) { this.next = this.t + 0.25; if (!(this.wait > this.t)) { let n = this.coming.size; for (const [, i, j] of this.want(x, z, SEE + 6)) { if (n >= 4) break; if (!this.sq.has(K(i, j)) && !this.coming.has(K(i, j))) { this.fetch(i, j); n++; } } }
-      for (const [k, s] of this.sq) if (!s.home && Math.max(Math.abs(x - s.x), Math.abs(z - s.z)) > SEE + HALF + 50) { s.dispose(); this.sq.delete(k); this.dirty = true; break; } }
+      for (const [k, s] of this.sq) if (!s.home && Math.max(Math.abs(x - s.x), Math.abs(z - s.z)) > SEE + HALF + 20) { s.dispose(); this.sq.delete(k); this.farOut(k, false); this.dirty = true; break; } }
     const a = Math.atan2(_d.x, _d.z), A = this.at, up = Math.abs(_d.y) > 0.62; let turn = Math.abs(a - A.a); if (turn > Math.PI) turn = 2 * Math.PI - turn;
     if (this.dirty || up !== A.up || (x - A.x) ** 2 + (z - A.z) ** 2 > 1 || (!up && turn > 0.12)) { A.x = x; A.z = z; A.a = a; A.up = up; this.dirty = false; this.look(x, z, _d.x, _d.z, up); }
   }
   // ---- what's in front of you, and how finely
   look(x, z, fx, fz, all) {
     const l = Math.hypot(fx, fz) || 1; fx /= l; fz /= l; const ST = this.stats; ST.looks++; ST.homes = ST.things = 0; for (const r of this.rows.values()) r.list.length = 0; for (const m of this.many.values()) m.list.length = 0; const plates = [];
-    // (in view: within about 72 degrees of straight ahead, with its own size and the bit you can turn before the next look allowed for)
-    const C = 0.3, seen = (dx, dz, r) => all || dx * fx + dz * fz > C * Math.hypot(dx, dz) - r * 1.1 - 1.5;
-    for (const s of this.sq.values()) { const sx = s.x - x, sz = s.z - z; if (Math.hypot(Math.max(0, Math.abs(sx) - HALF), Math.max(0, Math.abs(sz) - HALF)) > SEE + 16 || !seen(sx, sz, 46)) continue;
-      for (const h of s.homes) { const dx = h.x - x, dz = h.z - z, d = Math.hypot(dx, dz) - h.r; if (d > SEE || !seen(dx, dz, h.r + 1)) continue; const v = h.lv; h.lv = d < 20 + (v === 0 ? LAG : 0) ? 0 : d < 52 + (v <= 1 ? LAG : 0) ? 1 : 2; ST.homes++;
-        if (d < 62 && LIT(h.id)) this.lights(h, d);
-        this.row(h.d, h.lv).list.push(h); if (h.lv === 0 && h.d.glass) this.row(h.d, 3).list.push(h); if (d < 22 && h.num !== '?' && plates.length < 24) plates.push(h); }
-      for (const t of s.things) { const dx = t.x - x, dz = t.z - z, q = dx * dx + dz * dz, F = t.F || (t.F = FAR[t.id.replace(/-\d+$/, '')] || [30, SEE]); if (q > F[1] * F[1] || !seen(dx, dz, 3)) continue; const lim = F[0] + (t.far ? 0 : LAG); t.far = q > lim * lim; const L = this.lot(t.id, t.far); if (L) { ST.things++; for (const m of L) m.list.push(t); } } }
+    // (in view: within about 72 degrees of straight ahead, with its own size and the bit you can turn before the next look allowed for; looking well up or down, all round, but only what's fairly near behind you)
+    const C = 0.3, seen = (dx, dz, r) => { const d = Math.hypot(dx, dz); return all ? d < 70 || dx * fx + dz * fz > -0.25 * d : dx * fx + dz * fz > C * d - r * 1.1 - 1.5; }, D = this.dyed; if (D) for (const m of Object.values(D)) m.list.length = 0;
+    const homes = (L, lim) => { for (const h of L) { const dx = h.x - x, dz = h.z - z, d = Math.hypot(dx, dz) - h.r; if (d > lim || !seen(dx, dz, h.r + 1)) continue; const v = h.lv; h.lv = d < 20 + (v === 0 ? LAG : 0) ? 0 : d < 52 + (v <= 1 ? LAG : 0) ? 1 : 2; ST.homes++;
+      if (d < 62 && LIT(h.id)) this.lights(h, d);
+      this.row(h.d, h.lv).list.push(h); if (h.lv === 0 && h.d.glass) this.row(h.d, 3).list.push(h); if (d < 22 && h.num !== '?' && plates.length < 24) plates.push(h); } };
+    const lods = (L, F, far) => { for (const t of L) { const dx = t.x - x, dz = t.z - z, d = Math.hypot(dx, dz); if (!seen(dx, dz, 4)) continue; t.lv = d < F[0] + (t.lv === 0 ? LAG : 0) ? 0 : d < F[1] + (t.lv <= 1 ? LAG * 2 : 0) ? 1 : 2; ST.things++; if (t.lv === 2) { far(t, d).list.push(t); continue; } const q = this.lot(t.id, t.lv === 1); if (q) for (const m of q) m.list.push(t); } };
+    if (this.farM) this.farSee(seen, x, z);
+    if (this.homes) { homes(this.homes, 1e9); lods(this.trees, TREE, (t, d) => d > 250 ? D.dot : D.tree); lods(this.cars, CAR, () => D.car); }
+    for (const s of this.sq.values()) { const sx = s.x - x, sz = s.z - z, near = Math.hypot(Math.max(0, Math.abs(sx) - HALF), Math.max(0, Math.abs(sz) - HALF)); s.fine(near < (s.close ? 48 : 42)); if (near > SEE + 16 || !seen(sx, sz, 46)) continue; if (!this.homes) homes(s.homes, SEE);
+      for (const t of s.things) { if (this.homes && t.big) continue; const dx = t.x - x, dz = t.z - z, q = dx * dx + dz * dz, F = t.F || (t.F = FAR[t.id.replace(/-\d+$/, '')] || [30, SEE]); if (q > F[1] * F[1] || !seen(dx, dz, 3)) continue; t.g = Math.min(1, Math.max(0.02, (F[1] - Math.sqrt(q)) / GROW)); if (t.id === 'posy') { if (D) { ST.things++; D.posy.list.push(t); } continue; } const lim = F[0] + (t.far ? 0 : LAG); t.far = q > lim * lim; const L = this.lot(t.id, t.far); if (L) { ST.things++; for (const m of L) m.list.push(t); } } }
+    if (D) { this.grass(x, z, seen, D.tuft.list); for (const m of Object.values(D)) m.show(); }
     for (const r of this.rows.values()) r.show(); for (const m of this.many.values()) m.show(); this.number(plates);
-    if (this.built) for (const b of this.built) { const dx = b.x - x, dz = b.z - z, d = Math.hypot(dx, dz) - b.r, on = d < SEE && seen(dx, dz, b.r + 1); b.lv = d < 38 + (b.lv === 0 ? LAG : 0) ? 0 : 1; b.m[0].visible = on && b.lv === 0; b.m[1].visible = on && b.lv === 1; }
+    if (this.built) for (const b of this.built) { const dx = b.x - x, dz = b.z - z, d = Math.hypot(dx, dz) - b.r, on = seen(dx, dz, b.r + 1); b.lv = d < 38 + (b.lv === 0 ? LAG : 0) ? 0 : 1; b.m[0].visible = on && b.lv === 0; b.m[1].visible = on && b.lv === 1; }
   }
+  // rough grass round your feet, out where it isn't mown: always the same blades in the same places
+  grass(x, z, seen, out) { const R = TUFTS, W = 0.72, B = this.blades || (this.blades = new Map()); if (B.size > 6000) B.clear(); const i0 = Math.floor((x - R) / W), i1 = Math.ceil((x + R) / W), j0 = Math.floor((z - R) / W), j1 = Math.ceil((z + R) / W);
+    for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) { const key = (i + 5000) * 10000 + j + 5000; let t = B.get(key); if (t === undefined) { let h = Math.imul(i, 73856093) ^ Math.imul(j, 19349663); h = Math.imul(h ^ (h >>> 13), 1274126177); h = (h ^ (h >>> 16)) >>> 0; const px = (i + (h & 255) / 255) * W, pz = (j + (h >> 8 & 255) / 255) * W, a = Math.floor(px / CELL + 0.5), b = Math.floor(pz / CELL + 0.5), s = this.sq.get(K(a, b)); if (!s) continue; const kind = s.kind[Math.min(CELL - 1, Math.floor(pz - s.z + HALF)) * CELL + Math.min(CELL - 1, Math.floor(px - s.x + HALF))]; t = null;
+        if (kind === 3 || (kind === 1 && (h & 4096))) { const k = (kind === 3 ? 1.15 : 0.6) + (h >> 16 & 63) / 63 * (kind === 3 ? 1.15 : 0.6), r = (h >> 22) * 0.31, m = (h >> 4 & 127) / 127; t = { x: px, z: pz, s: Math.sin(r) * k, c: Math.cos(r) * k, k, g: 1, dye: [new THREE.Color(0.10 + 0.19 * m, 0.19 + 0.10 * m, 0.045 + 0.05 * m).getHex(), 0, 0, 0] }; } B.set(key, t); }
+      if (!t) continue; const dx = t.x - x, dz = t.z - z, d = Math.hypot(dx, dz); if (d > R || !seen(dx, dz, 1)) continue; t.g = Math.min(1, (R - d) / 5); out.push(t); } }
   // the clubhouse, the pool, the reception and the rest: fetched once you're in (they're a good way off from Nan's), a bit at a time
   async buildings() { if (this.built) return; await loadBuilds(); const L = []; for (const b of BUILDS) { await step(); if (this.dead) return; const m = ['near', 'far'].map(l => { const m = buildMesh(b, l); m.visible = false; m.traverse(o => { o.userData.live = true; o.userData.park = true; o.raycast = () => {}; }); this.root.add(m); return m; }); L.push({ x: b.x, z: b.z, r: b.r, lv: 1, m }); } this.built = L; this.dirty = true; }
   // its Christmas lights: a metre of them at a time along the gutter
@@ -189,6 +237,7 @@ export class Park {
         const b = { x0: Math.min(...X), x1: Math.max(...X), z0: Math.min(...Z), z1: Math.max(...Z), y1, park: true, ...o }; if (b.x1 > x0 && b.x0 < x1 && b.z1 > z0 && b.z0 < z1) out.push(b); } };
     for (const s of this.sq.values()) { if (Math.abs(s.x - (x0 + x1) / 2) > HALF + (x1 - x0) / 2 + 20 || Math.abs(s.z - (z0 + z1) / 2) > HALF + (z1 - z0) / 2 + 20) continue;
       for (const h of s.homes) { const L = (h.d.solids || []).filter(b => (b.y1 ?? 2) - 0 > 0.3); if (L.length) for (const b of L) turned(h.x, h.z, h.ry, b.x0, b.x1, b.z0, b.z1, Math.max(b.y1 ?? 2.5, b.floor || b.steps ? 0.7 : 2.5)); else turned(h.x, h.z, h.ry, -h.d.size[0] / 2, h.d.size[0] / 2, -h.d.size[1] / 2, h.d.size[1] / 2, 3); }
+      for (const w of s.walls) turned(w.x, w.z, w.ry, -w.w / 2, w.w / 2, -w.d / 2, w.d / 2, w.h);
       for (const t of s.things) if (/^pc-car/.test(t.id)) turned(t.x, t.z, Math.atan2(t.s, t.c), -0.92, 0.92, -2.1, 2.1, 1.5);
       for (const p of s.posts) turned(p.x, p.z, 0, -p.r, p.r, -p.r, p.r, 1.2, { hard: true }); }
     return out; }
@@ -198,7 +247,7 @@ export class Park {
   // places to be put down at (the dev panel)
   get places() { return PLACES; }
   homesNear(x, z, r) { const L = []; for (const s of this.sq.values()) for (const h of s.homes) if (Math.hypot(h.x - x, h.z - z) < r) L.push(h); return L; }
-  dispose() { this.dead = true; for (const s of this.sq.values()) s.dispose(); this.sq.clear(); for (const r of this.rows.values()) r.dispose(); for (const m of this.many.values()) m.dispose(); for (const g of this.own) g.dispose(); for (const o of [...this.wet, this.nameM, this.postM, this.plates]) o.geometry.dispose(); for (const o of this.wet) o.material.dispose(); this.letMat.dispose(); this.let.t.dispose(); this.postMat.dispose(); this.postM.dispose(); this.root.removeFromParent(); }
+  dispose() { this.dead = true; for (const s of this.sq.values()) s.dispose(); this.sq.clear(); for (const r of this.rows.values()) r.dispose(); for (const m of this.many.values()) m.dispose(); if (this.dyed) for (const m of Object.values(this.dyed)) m.dispose(); if (this.farM) this.farM.geometry.dispose(); for (const g of this.own) g.dispose(); for (const o of [...this.wet, this.nameM, this.postM, this.plates]) o.geometry.dispose(); for (const o of this.wet) o.material.dispose(); this.letMat.dispose(); this.let.t.dispose(); this.postMat.dispose(); this.postM.dispose(); this.root.removeFromParent(); }
 }
 let CUR = null; onLeave(() => { if (!CUR) return; CUR.dispose(); CUR = null; PM.forget(); forgetBuilds(); });
-export async function openPark(scene, { x = 0, z = 0, far = 40 } = {}) { startPark(); const P = CUR = new Park(scene); await Promise.all([PM.load(), loadHomes().catch(e => console.warn('park homes', e)), P.near(x, z, far)]); pack('rest').catch(() => {}); P.look(x, z, 0, 1, true); P.dirty = true; return P; }
+export async function openPark(scene, { x = 0, z = 0, far = 40 } = {}) { startPark(); const P = CUR = new Park(scene); await Promise.all([PM.load(), loadHomes().catch(e => console.warn('park homes', e)), P.near(x, z, far), P.distance().catch(e => { P.farNext = 5; console.warn('park, the far view', e); })]); pack('rest').catch(() => {}); P.look(x, z, 0, 1, true); P.dirty = true; return P; }
