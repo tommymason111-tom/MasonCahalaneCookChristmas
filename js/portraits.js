@@ -4,12 +4,12 @@
 import * as THREE from 'three';
 import { letGo } from './letgo.js';
 import { ver, drawKept, keep } from './piccache.js';
-import { quality } from './quality.js';
+import { quality, PHONE } from './quality.js';
 // (FASTER LOADING, perf agent: each photo, once taken, is kept on the device (piccache.js) and simply drawn back the next
 // time, so the photo shoot (and loading your own model just for it) only happens the first time. The key is everything a
 // photo depends on: who's in it, the backdrop, the caption, the pose, its size, the quality tier, and the fingerprints of
 // the code that skins and poses the family)
-const PHOTO_V = () => ver('js/portraits.js', 'js/ragdoll.js', 'js/xmas/family.js', 'js/squad.js', 'js/quality.js', 'js/hands.js', 'js/xmas/grips.js') + '|' + quality.buildTier;
+const PHOTO_V = () => ver('js/portraits.js', 'js/ragdoll.js', 'js/xmas/family.js', 'js/squad.js', 'js/quality.js', 'js/hands.js', 'js/xmas/grips.js') + '|' + (PHONE ? 'phone' : quality.buildTier);
 const photoKey = (s) => { const grp = ['photo', s.who.join('+'), s.bg, s.caption, s.pose || '', s.canvas.width + 'x' + s.canvas.height].join('|'); return [grp, grp + '|' + PHOTO_V()]; };
 
 const BACKDROPS = {

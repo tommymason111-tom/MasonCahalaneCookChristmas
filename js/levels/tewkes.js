@@ -246,7 +246,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
   fl.build(scene);
   await step();
   const room = await k.finish({
-    name: "Nan's old house (Tewkes Road)",
+    name: 'Tewkes Road',
     sky: 0xd8e4f4, ground: 0x7a8a6a, hemiI: 1.25, sun: 0xffd8a8, sunI: 2.4, sunPos: [SUN_DIR.x * 30, SUN_DIR.y * 30, SUN_DIR.z * 30], ambient: 0.42,
     start: { x: 0, z: 1.05, yaw: 0 },      // (on the front step: the bed comes right up to it)
     board: { x: -0.2, y: 1.5, z: -5.2, ry: 0 },

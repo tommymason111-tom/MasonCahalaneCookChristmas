@@ -1326,7 +1326,7 @@ export async function buildSandyBay(scene, sel = {}) {
     for (let i = 0; i < n; i++) { const za = ZI0 + i * dz, zb = za + dz, y0 = Y(Math.min(ceilAt(za), ceilAt(zb)));
       k.colliders.push({ min: new V(XC1, y0, za), max: new V(XI1, Y(VAULT) + 0.3, zb) }); } }
   const room = await k.finish({
-    name: "Nan's new house (Sandy Bay)",
+    name: 'Sandy Bay',
     sky: 0xd8e4f0, ground: 0x6a8a5a, hemiI: 1.45, sun: 0xffdcb0, sunI: 2.4, sunPos: [-6, 4.2, 9], ambient: 0.42,
     start: { x: (FD.x0 + FD.x1) / 2, z: HZ1 + 0.75, yaw: 0 },      // on the decking outside the front door, facing in (the corridor, the kitchen beyond)
     spotCount: 30,

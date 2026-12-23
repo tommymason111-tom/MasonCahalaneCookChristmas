@@ -14,6 +14,7 @@
 //   fullPics(url)     the full-size pictures themselves, unpacked one after the other (only to cut a dress as cloth: skirt.js)
 import * as THREE from 'three';
 import { SMALL_DEVICE } from './letgo.js';
+import { PHONE } from './quality.js';
 import { careful } from './xmas/blackbox.js';
 
 const Q = (() => { try { return new URLSearchParams(location.search).get('tex'); } catch (e) { return null; } })();      // (?tex=webp / ?tex=astc: to compare)
@@ -48,7 +49,9 @@ function texture(F, k) {
 }
 // the big levels download one after another, once everyone's shapes and small levels are in (so nobody's arrival waits for them)
 let queue = null; const small = [];
-function hiFor(S) { const start = queue || (queue = Promise.resolve().then(async () => { let n = -1; while (n !== small.length) { n = small.length; await Promise.allSettled(small); await new Promise(r => setTimeout(r, 0)); } }));
+// (a phone: not till this is done (everyone's in): their big pictures, their bodies and the house all arriving at once is more than it has room for)
+let go1; const hold = PHONE ? new Promise(r => { go1 = r; }) : null; export const go = () => { if (go1) go1(); };
+function hiFor(S) { const start = queue || (queue = Promise.resolve().then(async () => { let n = -1; while (n !== small.length) { n = small.length; await Promise.allSettled(small); await new Promise(r => setTimeout(r, 0)); } if (hold) await hold; }));
   const p = start.then(() => get(`./assets/family/astc/${S.id}.hi.tex`)); queue = p.catch(() => {}); p.then(b => { S.hiIn = b; }, () => {}); return p; }
 
 export async function openSet(url, loadShape) {

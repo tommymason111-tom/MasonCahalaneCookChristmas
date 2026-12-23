@@ -10,6 +10,7 @@
 //   sharpen(renderer)    phones and headsets: the full-size pictures, once they're here
 import * as THREE from 'three';
 import { canAstc } from './famtex.js';
+import { PHONE } from './quality.js';
 import { careful } from './xmas/blackbox.js';
 import { firstOf } from './perf.js';
 import PACKS from './thingpacks.js';
@@ -79,7 +80,7 @@ function open(name) {
   let S = SETS.get(name); if (S) return S; S = { name, mat: null }; SETS.set(name, S); const small = canAstc();
   S.fetch = [get(at(name + '.geo.tex')), ...(small ? [get(at(name + '.lo.tex'))] : [get(at(name + '_c.webp')), get(at(name + '_n.webp'))])]; for (const p of S.fetch) p.catch(() => {});
   S.in = (async () => { const [geo, a, b] = await Promise.all(S.fetch), F = await unpack(geo);
-    if (small) { const L = S.lo = await unpack(a), tex = (k) => { const lv = levels(L, k), t = new THREE.CompressedTexture(lv, lv[0].width, lv[0].height, FORMAT[L.list[k].block]); return setUp(t, k === 'c'); }; S.c = tex('c'); S.n = tex('n'); if (!careful()) { S.hi = get(at(name + '.hi.tex')); S.hi.catch(() => {}); } }
+    if (small) { const L = S.lo = await unpack(a), tex = (k) => { const lv = levels(L, k), t = new THREE.CompressedTexture(lv, lv[0].width, lv[0].height, FORMAT[L.list[k].block]); return setUp(t, k === 'c'); }; S.c = tex('c'); S.n = tex('n'); if (!careful()) { S.hi = PHONE ? 'later' : get(at(name + '.hi.tex')); if (!PHONE) S.hi.catch(() => {}); } }      // (a phone has little to spare while the family are coming in: its sharp pictures are fetched after, one lot at a time (sharpen))
     else { const pic = (q) => createImageBitmap(q, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), [c, n] = await Promise.all([pic(a), pic(b)]); S.c = setUp(new THREE.Texture(c), true); S.n = setUp(new THREE.Texture(n), false); }
     S.car = name === 'cars'; S.mat = solid(S.c, S.n, S.car); for (const [id, r] of Object.entries(F.list.things)) T.set(id, { set: S, F, r }); S.fetch = null; })();
   S.in.catch(e => { SETS.delete(name); console.warn('things', name, e); }); return S;
@@ -91,8 +92,9 @@ export async function load(place) { for (const [n, S] of SETS) if (n !== 'both' 
   await Promise.all(names(place).map(n => open(n).in.catch(() => {}))); }
 // (the graphics chip was taken away and given back: everything's read again)
 export function forget() { for (const S of SETS.values()) if (S.c) { S.c.dispose(); S.n.dispose(); } SETS.clear(); T.clear(); MADE.clear(); }
-export async function sharpen(renderer) { for (const S of [...SETS.values()]) { if (!S.hi || S.sharp) continue; S.sharp = true; try { const F = await unpack(await S.hi); S.hi = null; if (SETS.get(S.name) !== S) continue;
-  for (const [k, t] of [['c', S.c], ['n', S.n]]) { const hi = levels(F, k); if (!hi.length) continue; t.dispose(); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = hi.concat(levels(S.lo, k)); t.needsUpdate = true; renderer.initTexture(t); t.mipmaps = []; } S.lo = null; } catch (e) { console.warn('things', S.name, e); } } }
+//   after: (a phone) a promise to wait for first; pace: something to wait for before each goes to the graphics chip
+export async function sharpen(renderer, { after = null, pace = null } = {}) { if (PHONE && after) await after; for (const S of [...SETS.values()]) { if (!S.hi || S.sharp) continue; S.sharp = true; try { let F = await unpack(await (S.hi === 'later' ? get(at(S.name + '.hi.tex')) : S.hi)); S.hi = null; if (SETS.get(S.name) !== S) continue; if (pace) await pace();
+  for (const [k, t] of [['c', S.c], ['n', S.n]]) { const hi = levels(F, k); if (!hi.length) continue; t.dispose(); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = hi.concat(levels(S.lo, k)); t.needsUpdate = true; renderer.initTexture(t); t.mipmaps = []; } S.lo = F = null; } catch (e) { console.warn('things', S.name, e); } } }
 
 // ---------------------------------------------------------------- one of them
 export const has = (id) => T.has(id), size = (id) => { const t = T.get(id); return t ? t.r.size : null; };

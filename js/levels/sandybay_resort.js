@@ -50,6 +50,7 @@ export async function buildResort(k, scene, W, rnd) {
   // the roads (with their kerbs): a drive or path that reaches one is cut off at its kerb's back edge
   const ROADS = [{ ax: 'z', a0: RD.z0 - 0.15, a1: RD.z1 + 0.15, b0: RD.x0 - 8, b1: 46 }, { ax: 'z', a0: L.PEBBLE.z0 - 0.15, a1: L.PEBBLE.z1 + 0.15, b0: -31.5, b1: 46 },
     { ax: 'z', a0: 38.25, a1: 44.05, b0: -31.5, b1: 46 }, { ax: 'x', a0: 5.06, a1: 11.36, b0: RD.z1, b1: 70 }, { ax: 'x', a0: -38.0, a1: -31.5, b0: -90, b1: 90 }];
+  const onRoad = (x, z, r) => ROADS.some(rd => rd.ax === 'z' ? z + r > rd.a0 && z - r < rd.a1 && x + r > rd.b0 && x - r < rd.b1 : x + r > rd.a0 && x - r < rd.a1 && z + r > rd.b0 && z - r < rd.b1);
   const toKerb = (x0, z0, x1, z1) => { let r = { x0, z0, x1, z1 };
     for (const rd of ROADS) { const [p0, p1, q0, q1] = rd.ax === 'z' ? ['z0', 'z1', 'x0', 'x1'] : ['x0', 'x1', 'z0', 'z1'];
       if (r[q1] <= rd.b0 || r[q0] >= rd.b1 || r[p1] <= rd.a0 || r[p0] >= rd.a1) continue;
@@ -287,12 +288,12 @@ export async function buildResort(k, scene, W, rnd) {
     const [px0, , pz0] = homePoint(h, PXa, 0, PZa), [px1, , pz1] = homePoint(h, PXb, 0, 3.05 + out + 3.0);
     if (!h.noPath) flatK('slab', Math.min(px0, px1), Math.min(pz0, pz1), Math.max(px0, px1), Math.max(pz0, pz1), 0.012, 1.2);
     // (a car only where it fits: never out on a road, or in the verge hedge along the west edge)
-    if (n % 3 !== 2 && !h.noDrive) { const [cx, , cz] = homePoint(h, sd * (hx + 1.7), 0, 1.6), r = 2.3, inBand = (rd) => rd.ax === 'z' ? cz + r > rd.a0 && cz - r < rd.a1 && cx + r > rd.b0 && cx - r < rd.b1 : cx + r > rd.a0 && cx - r < rd.a1 && cz + r > rd.b0 && cz - r < rd.b1;
-      if (!ROADS.some(inBand) && cx - r > -28.5) car(k, cx, cz, h.ry + Math.PI / 2, CARS[n % CARS.length], h.near); }
+    if (n % 3 !== 2 && !h.noDrive) { const [cx, , cz] = homePoint(h, sd * (hx + 1.7), 0, 1.6), r = 2.3;
+      if (!onRoad(cx, cz, r) && cx - r > -28.5) car(k, cx, cz, h.ry + Math.PI / 2, CARS[n % CARS.length], h.near); }
     if (h.num) { const [nx, , nz] = homePoint(h, doorX - 0.75, 0, 3.05 + 0.13); k.label(String(h.num), 0.3, 0.16, [nx, FL + 1.62, nz], [0, h.ry || 0, 0], { bg: '#2b2d30', fg: '#ffffff', border: null, size: 80 }); }      // (its number by the door)
     if (h.lights) { const p0 = homePoint(h, -hx - 0.2, EAVE - 0.2, 3.05 + 0.42), p1 = homePoint(h, hx + 0.2, EAVE - 0.2, 3.05 + 0.42);
       lightString(k, [p0, p1], { spacing: h.near ? 0.22 : 0.4, sag: 0.06, colors: n % 2 ? MULTI : WARM, halo: h.near ? 0.08 : 0, wire: null }); }
-    if (h.near && n % 2 === 0 && !h.noPath) { const [rx, , rz] = homePoint(h, DK ? DK.ds * (hx - 1.2) : doorX + 2.5, 0, 3.05 + out + 1.0); reindeer(k, rx, rz, h.ry + 0.4, 0.75); }
+    if (h.near && n % 2 === 0 && !h.noPath) { const [rx, , rz] = homePoint(h, DK ? DK.ds * (hx - 1.2) : doorX + 2.5, 0, 3.05 + out + 1.0); if (globalThis.__RD) globalThis.__RD.push([h.num, rx, rz, onRoad(rx, rz, 0.75)]); if (!onRoad(rx, rz, 0.75)) reindeer(k, rx, rz, h.ry + 0.4, 0.75); }      // (on their lawn, never out in the road)
     if (h.solid) { const box = (lx0, lz0, lx1, lz1, y1) => { const a = homePoint(h, lx0, 0, lz0), b = homePoint(h, lx1, 0, lz1);
         k.blockers.push({ x0: Math.min(a[0], b[0]), x1: Math.max(a[0], b[0]), z0: Math.min(a[2], b[2]), z1: Math.max(a[2], b[2]), y1 }); };
       box(-hx - 0.1, -3.15, hx + 0.1, 3.15, EAVE); box(doorX - 0.8, 3.05, doorX + 0.8, 3.05 + 1.05, FL); }
