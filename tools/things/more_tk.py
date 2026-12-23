@@ -43,7 +43,7 @@ def sheet(name, cells, gap=6):
     return svg(name, W, H, body), R
 def lab(name, pic, rect=(0, 1, 0, 1), base='#ffffff', u=(0, 1), v=(0, 1), gloss=0.35, texel=1.5, metal=False, under=None, bump=None):
     """a printed label: the picture (its `rect`) laid over u0..u1, v0..v1 of the shape, `base` everywhere else. under: how shiny the rest of it is"""
-    if u[0] > 0: q = (0.5 - u[0]) * 0.84; u = (0.5 - q, 0.5 + q)      # (all of the words where they can be read from the front)
+    if u[0] > 0: q = (0.5 - u[0]) * 0.66; u = (0.5 - q, 0.5 + q)      # (all of the words where they can be read from the front)
     def make(n):
         x, y, _ = n.xyz(n.uv()); a = n.map(x, u[0], u[1], rect[0], rect[1], False); b = n.map(y, v[0], v[1], rect[2], rect[3], False); c, al = n.img(pic, n.vec(a, b, 0)); on = al
         for op, q, e in (('GREATER_THAN', x, u[0]), ('LESS_THAN', x, u[1]), ('GREATER_THAN', y, v[0]), ('LESS_THAN', y, v[1])):
@@ -64,7 +64,7 @@ def ground():
 
 def liner(m):
     """the drawer's paper lining"""
-    return same(mesh('liner', [(-0.2125, -0.185, 0.003), (0.2125, -0.185, 0.003), (0.2125, 0.185, 0.003), (-0.2125, 0.185, 0.003)], [(0, 1, 2, 3)], m, None))
+    return same(mesh('liner', [(-0.234, -0.19, 0.003), (0.234, -0.19, 0.003), (0.234, 0.34, 0.003), (-0.234, 0.34, 0.003)], [(0, 1, 2, 3)], m, None))
 
 def tin(name, lb, at=(0, 0, 0), r=0.0375, h=0.108, yaw=0, lo=9, pull=True):
     """a tin: its paper label round it, steel rims, the lid with its rings and ring-pull"""
@@ -397,11 +397,11 @@ def canisters():
 
 
 # ================================================================== IN THE CUPBOARDS: CROCKERY AND PANS
-def china(name, base='#f7f4ec', rings=(), gloss=0.85, spots=None, axis=(0, 0)):
+def china(name, base='#f7f4ec', rings=(), gloss=0.85, spots=None, axis=(0, 0), top=False):
     """glazed china. rings: (from, to, colour) measured out from the middle at `axis`"""
     def make(n):
-        x, y, z = n.xyz(); x, y = n.add(x, -axis[0]), n.add(y, -axis[1]); r = n.math('SQRT', n.add(n.mul(x, x), n.mul(y, y))); c = base
-        for a, b, col in rings: c = n.mix(c, col, n.mul(n.math('GREATER_THAN', r, a), n.math('LESS_THAN', r, b)))
+        x, y, z = n.xyz(); x, y = n.add(x, -axis[0]), n.add(y, -axis[1]); r = n.math('SQRT', n.add(n.mul(x, x), n.mul(y, y))); c = base; up = n.math('GREATER_THAN', n.xyz(n.new('ShaderNodeNewGeometry').outputs['Normal'])[2], 0.35) if top else 1.0      # (top: painted on its upper side only)
+        for a, b, col in rings: c = n.mix(c, col, n.mul(n.mul(n.math('GREATER_THAN', r, a), n.math('LESS_THAN', r, b)), up))
         return dict(col=c, gloss=gloss)
     return mat(name, make=make)
 def pile(name, n, r, foot, step, dish, m, at=(0, 0, 0), lo=14, thick=0.004, arc=360, foot_in=0.6):
@@ -411,12 +411,12 @@ def pile(name, n, r, foot, step, dish, m, at=(0, 0, 0), lo=14, thick=0.004, arc=
     zt = (n - 1) * step + dish; P += [(r * 0.93, zt - thick * 1.1), (r * 0.70, zt - dish * 0.55 - thick * 0.4), (r * 0.62, zt - dish * 0.78), (0, zt - dish * 0.80)]
     return turn(name, P, m, 72, lo, arc, at, 0, loprof=[(r * foot_in, 0), (r * 0.985, dish - thick), (r, zt - 0.0005), (r * 0.62, zt - dish * 0.78), (0, zt - dish * 0.80)], smooth=50)
 
-@thing('tk-plates', set='tewkes', tex=128, tris=420, view=(0, 16))
+@thing('tk-plates', set='tewkes', tex=192, tris=420, view=(0, 16))
 def plates():
     """the good plates: eight dinner plates with a blue band and a gold line, the side plates by them, the saucers on top"""
     A, Bx = (-0.082, 0), (0.132, -0.018); b, g = '#2c5aa0', '#c9a24a'
-    pile('din', 8, 0.130, 0, 0.0075, 0.024, china('c1', rings=[(0.108, 0.1235, b), (0.1255, 0.1275, g)], axis=A), (*A, 0), 16)
-    pile('side', 7, 0.086, 0, 0.0068, 0.018, china('c2', rings=[(0.070, 0.080, b), (0.0825, 0.0840, g)], axis=Bx), (*Bx, 0), 13); pile('sau', 5, 0.070, 0, 0.0075, 0.018, china('c3', rings=[(0.056, 0.064, b), (0.0665, 0.068, g)], axis=(Bx[0] + 0.004, Bx[1])), (Bx[0] + 0.004, Bx[1], 0.0545), 12); ground()
+    pile('din', 8, 0.130, 0, 0.0075, 0.024, china('c1', rings=[(0.108, 0.1235, b), (0.1255, 0.1275, g)], axis=A, top=True), (*A, 0), 16)
+    pile('side', 7, 0.086, 0, 0.0068, 0.018, china('c2', rings=[(0.070, 0.080, b), (0.0825, 0.0840, g)], axis=Bx, top=True), (*Bx, 0), 13); pile('sau', 5, 0.070, 0, 0.0075, 0.018, china('c3', rings=[(0.056, 0.064, b), (0.0665, 0.068, g)], axis=(Bx[0] + 0.004, Bx[1]), top=True), (Bx[0] + 0.004, Bx[1], 0.0545), 12); ground()
 
 @thing('tk-bowls', set='tewkes', tex=128, tris=520, view=(0, 16))
 def bowls():
@@ -434,7 +434,7 @@ def bowls():
 def mug(name, m, at, yaw=0, r=0.041, h=0.094, lo=9, hand=1):
     L = [turn(name, [(r * 0.90, 0), (r * 0.97, 0.004), (r, 0.012), (r, h - 0.002), (r - 0.0015, h), (r - 0.0035, h - 0.002), (r - 0.004, h * 0.45), (0, h * 0.44)], m, 60, lo, 360, loprof=[(r * 0.96, 0), (r, h), (r - 0.004, h), (0, h * 0.5)])]; a = hand
     L.append(tube(name + 'h', [(a * (r - 0.002), 0, h * 0.80), (a * (r + 0.021), 0, h * 0.78), (a * (r + 0.025), 0, h * 0.46), (a * (r - 0.002), 0, h * 0.24)], 0.0048, m if not isinstance(m, list) else m[0], 12, 4, 6, 3)); return put(L, at, yaw)
-@thing('tk-mugs', set='tewkes', tex=192, tris=950, view=(0, 12))
+@thing('tk-mugs', set='tewkes', tex=256, tris=950, view=(0, 12))
 def mugs():
     """the everyday mugs, no two the same: a robin, blue stripes, red spots, a heart, Canvey Island, a Union Jack, NAN"""
     sp = ''.join(f'<circle cx="{(i % 9) * 60 + (30 if (i // 9) % 2 else 0)}" cy="{i // 9 * 52 + 20}" r="15" fill="#fff"/>' for i in range(54)); W = '#f8f5ee'
@@ -748,10 +748,10 @@ def micropud():
 @thing('tk-fr-milk', set='tewkes', tex=192, tris=700, view=(0, 12))
 def frmilk():
     """in the fridge: semi-skimmed with its green top, orange juice, a box of eggs, the double cream"""
-    C = [(360, 300, rect(0, 0, 360, 300, '#ffffff') + rect(0, 0, 360, 80, '#1c8a44') + T('FRESH MILK', 180, 60, 58, '#fff', 'Oswald') + T('semi', 180, 158, 84, '#1c8a44', 'Pacifico') + T('SKIMMED', 180, 222, 56, '#1c8a44', 'Oswald') + '<path d="M0 262 q60 -30 120 0 t120 0 t120 0 V300 H0Z" fill="#8ac45a"/>'),
+    C = [(360, 300, rect(0, 0, 360, 300, '#ffffff') + rect(0, 0, 360, 124, '#1c8a44') + T('MILK', 180, 106, 116, '#fff', 'Archivo Black') + T('SEMI', 180, 206, 84, '#1c8a44', 'Archivo Black') + '<path d="M0 262 q60 -30 120 0 t120 0 t120 0 V300 H0Z" fill="#8ac45a"/>'),
          (320, 560, rect(0, 0, 320, 560, '#f58a1c') + '<circle cx="160" cy="330" r="124" fill="#ffb02a"/><circle cx="160" cy="330" r="108" fill="#ffd87a"/>' + ''.join(f'<path d="M160 330 L{160 + 98 * math.cos(a):.0f} {330 + 98 * math.sin(a):.0f} A98 98 0 0 1 {160 + 98 * math.cos(a + .62):.0f} {330 + 98 * math.sin(a + .62):.0f}Z" fill="#f9941e"/>' for a in np.arange(0, 6.2, 0.785)) + T('ORANGE', 160, 100, 88, '#fff', 'Archivo Black', x2='textLength="290" lengthAdjust="spacingAndGlyphs"') + T('JUICE', 160, 178, 78, '#fff', 'Archivo Black') + T('with bits', 160, 512, 58, '#fff', 'Pacifico')),
          (300, 220, rect(0, 0, 300, 220, '#f7f2e2') + rect(0, 0, 300, 60, '#a8202a') + T('DOUBLE', 150, 46, 48, '#fff', 'Oswald') + T('CREAM', 150, 148, 78, '#a8202a', 'Playfair Display', 800))]
-    pic, R = sheet('tk_frm', C); MK = lab('mk', pic, R[0], '#f6f8f6', (0.20, 0.80), (0.10, 0.56), 0.5, 1.3)
+    pic, R = sheet('tk_frm', C); MK = lab('mk', pic, R[0], '#f6f8f6', (0.20, 0.80), (0.10, 0.56), 0.5, 2.2)
     def jug(U, V): a = -math.pi * 0.72 + U * math.pi * 1.44; e = 0.30; cx, cy = np.sign(np.sin(a)) * np.abs(np.sin(a)) ** e, -np.sign(np.cos(a)) * np.abs(np.cos(a)) ** e; k = np.interp(V, [0, 0.03, 0.62, 0.74, 0.88, 0.95, 1], [0.92, 1, 1, 0.90, 0.48, 0.36, 0.36]); return cx * 0.047 * k, cy * 0.047 * k, V * 0.232
     grid('jug', jug, 70, 60, MK, lo=(7, 6)); place(bpy.data.objects['jug'], (-0.170, 0.012, 0), (0, 0, -6)); cap('jc', 0.0195, 0.018, mat('jc', '#1c8a44', 0.5), (-0.170, 0.012, 0.230), 9)
     tube('jh', [(-0.128, 0.020, 0.185), (-0.118, 0.022, 0.165), (-0.118, 0.022, 0.110), (-0.124, 0.020, 0.095)], 0.0075, mat('jhm', '#f6f8f6', 0.5), 12, 5, 5, 3)
@@ -768,7 +768,7 @@ def frtrifle():
         x, y, z = n.xyz(); w = n.mul(n.map(n.noise(0.03, 2), 0.3, 0.7, -1, 1), 0.004); zz = n.add(z, w); v = n.voronoi(0.018); c = n.mix('#a8121c', '#d9b070', n.mul(n.map(v, 0.45, 0.25), n.math('LESS_THAN', zz, 0.040))); c = n.mix(c, '#c8141f', n.math('GREATER_THAN', zz, 0.040)); c = n.mix(c, '#f4c23a', n.math('GREATER_THAN', zz, 0.066)); c = n.mix(c, '#fdf8ee', n.math('GREATER_THAN', zz, 0.100)); a = n.math('ARCTAN2', n.add(y, 0), n.add(x, 0.085)); d = n.math('ABSOLUTE', n.math('SUBTRACT', n.math('FRACT', n.add(n.mul(a, 22 / TAU), n.mul(z, 22))), 0.5)); e = n.math('ABSOLUTE', n.math('SUBTRACT', n.math('FRACT', n.add(n.mul(a, 22 / TAU), n.mul(z, -22))), 0.5)); f = n.math('MINIMUM', d, e); return dict(col=n.mix(c, '#ffffff', n.map(f, 0.07, 0.0, 0, 0.55)), gloss=0.95, bump=n.bump(n.map(f, 0, 0.16), 0.003))
     BW = mat('cut', make=lay); CRM = mat('cream', make=lambda n: dict(col=n.ramp(n.noise(0.02, 3), [(0.3, '#f6eedd'), (0.7, '#fffdf6')]), gloss=0.4)); CH = mat('cherry', '#b80f1c', 0.9); X = -0.085
     turn('bw', [(0.048, 0), (0.056, 0.002), (0.052, 0.012), (0.080, 0.040), (0.098, 0.085), (0.106, 0.128), (0.104, 0.129), (0.098, 0.116)], BW, 96, 18, 360, (X, 0, 0), loprof=[(0.054, 0), (0.052, 0.012), (0.082, 0.044), (0.106, 0.128), (0.099, 0.118)])
-    def top(U, V): a = U * TAU; r = V * 0.099; return X + np.sin(a) * r, -np.cos(a) * r, 0.118 + 0.014 * (1 - V ** 2) + 0.004 * np.sin(a * 5 + V * 9) * V * (1 - V) * 4
+    def top(U, V): a = -U * TAU; r = V * 0.099; return X + np.sin(a) * r, -np.cos(a) * r, 0.118 + 0.014 * (1 - V ** 2) + 0.004 * np.sin(a * 5 + V * 9) * V * (1 - V) * 4
     grid('crm', top, 90, 30, CRM, lo=(18, 2), wrap=True, smooth=180); r = random.Random(3)
     for i in range(8):
         a = i * TAU / 8 + 0.2; p = (X + math.cos(a) * 0.076, math.sin(a) * 0.076, 0.122); s = grid('sw%d' % i, lambda U, V, p=p: (p[0] + np.cos(U * TAU) * (1 - V) * 0.017 * (1 + 0.16 * np.sin(U * TAU * 6 + V * 7)), p[1] + np.sin(U * TAU) * (1 - V) * 0.017 * (1 + 0.16 * np.sin(U * TAU * 6 + V * 7)), p[2] + V * 0.020), 48, 12, CRM, lo=(6, 1), wrap=True); (ball('ch%d' % i, 0.0085, CH, (p[0], p[1], p[2] + 0.022), sub=3, lo=1) if i % 2 == 0 else None)
@@ -798,7 +798,7 @@ def frham():
     """the ham under its foil, a corner turned back; the bowl of peeled sprouts under cling film"""
     PL = china('pl', '#f6f2ea', rings=[(0.128, 0.134, '#2a62ae')]); lathe('plate', [(0, 0), (0.085, 0), (0.10, 0.008), (0.139, 0.015), (0.138, 0.017), (0.095, 0.011), (0, 0.010)], PL, 96, 20); low(bpy.data.objects['plate'], lathe('platel', [(0.088, 0.001), (0.139, 0.016), (0.095, 0.011), (0, 0.010)], PL, 20, None))
     F = mat('foil', metal=True, make=lambda n: dict(col='#d4d8dc', gloss=0.86, bump=n.bump(n.add(n.noise(0.03, 5, 0.75), n.mul(n.voronoi(0.022), 0.6)), 0.006))); b = ball('foil', 0.105, F, (0, 0, 0.068), (1.08, 0.88, 0.62), sub=6, lo=3); puff(b, lambda P, N: np.abs(noise(P, 0.035, 3, 3)) * 0.010 - 0.004)
-    def crimp(U, V): a = U * TAU; w = np.sin(a * 17) * 0.004 + np.sin(a * 29 + 1) * 0.003; k = 0.90 + V * 0.42; return np.sin(a) * 0.105 * 1.08 * k, -np.cos(a) * 0.105 * 0.88 * k, 0.028 - V * 0.010 + w * V * 1.5 - 0.006 * np.sin(V * 3.1)
+    def crimp(U, V): a = -U * TAU; w = np.sin(a * 17) * 0.004 + np.sin(a * 29 + 1) * 0.003; k = 0.90 + V * 0.42; return np.sin(a) * 0.105 * 1.08 * k, -np.cos(a) * 0.105 * 0.88 * k, 0.028 - V * 0.010 + w * V * 1.5 - 0.006 * np.sin(V * 3.1)
     grid('crimp', crimp, 170, 10, F, lo=(20, 1), wrap=True)
     HM = mat('ham', make=lambda n: (lambda x, y, z: dict(col=n.mix(n.ramp(n.noise(0.012, 4), [(0.3, '#d8787a'), (0.7, '#eda0a0')]), '#b8641c', n.math('GREATER_THAN', z, 0.10)), gloss=0.6))(*n.xyz())); s = ball('hamc', 0.050, HM, (0.066, -0.052, 0.060), (0.85, 0.75, 0.80), sub=4, lo=2)
 
@@ -928,7 +928,7 @@ def oakcup():
     """the oak cupboard, its doors off (they're made on their own): sides, a moulded top, a plinth, a shelf inside, the post down the middle"""
     W, D, H = 1.21, 0.484, 0.8825; X, Y, Z = mat('ox', make=oak(0)), mat('oy', make=oak(1)), mat('oz', make=oak(2)); IN = mat('inside', make=oak(0, ('#c8a070', '#d8b888', '#e4caa0')), texel=0.45); t = 0.020; y0 = D / 2
     for s in (-1, 1): box('s%d' % s, (t, D, H - 0.026), Z, (s * (W / 2 - t / 2), 0, (H - 0.026) / 2), r=0.002, lo=0)
-    same(mesh('bk', [(-W / 2 + t, y0 - 0.010, 0.05), (W / 2 - t, y0 - 0.010, 0.05), (W / 2 - t, y0 - 0.010, H - 0.03), (-W / 2 + t, y0 - 0.010, H - 0.03)], [(0, 1, 2, 3)], IN, None)); same(box('fl', (W - 2 * t, D - 0.012, 0.016), IN, (0, 0.0, 0.010), r=0.0, lo=0)); same(box('sh', (W - 2 * t, D - 0.05, 0.018), IN, (0, 0.010, 0.450), r=0.0, lo=0))
+    same(mesh('bk', [(-W / 2 + t, y0 - 0.010, 0.012), (W / 2 - t, y0 - 0.010, 0.012), (W / 2 - t, y0 - 0.010, H - 0.03), (-W / 2 + t, y0 - 0.010, H - 0.03)], [(0, 1, 2, 3)], IN, None)); same(box('fl', (W - 2 * t, D - 0.012, 0.016), IN, (0, 0.0, 0.010), r=0.0, lo=0)); same(box('sh', (W - 2 * t, D - 0.05, 0.018), IN, (0, 0.010, 0.450), r=0.0, lo=0))
     box('pl', (W - 0.012, 0.016, 0.062), X, (0, -y0 + 0.016, 0.031), r=0.002, lo=0); box('tr', (W - 2 * t, 0.018, 0.028), X, (0, -y0 + 0.010, H - 0.040), r=0.001, lo=0)
     TP = [(-W / 2 - 0.016, 0.0), (W / 2 + 0.016, 0.0)]; box('top', (W + 0.034, D + 0.034, 0.026), X, (0, -0.012, H - 0.013), r=0.006, lo=1); onto(box('cv', (W + 0.012, D + 0.012, 0.012), X, (0, -0.004, H - 0.030), r=0.004))
 @thing('tk-oakdoor', set='tewkes', tex=128, tris=170, view=(20, 6), ao=0.8, origin=(0.297, 0, 0))
@@ -967,7 +967,7 @@ def linen():
 def vase():
     """the cream pot on the oak cupboard: a fat ribbed belly, a brown glaze run down from its neck"""
     def gl(n): x, y, z = n.xyz(); w = n.add(z, n.mul(n.map(n.noise(0.02, 3), 0.3, 0.7, -1, 1), 0.016)); return dict(col=n.mix(n.ramp(n.noise(0.03, 3), [(0.3, '#d2c09c'), (0.7, '#e2d5b8')]), '#7a4a24', n.map(w, 0.148, 0.156)), gloss=0.8, bump=n.bump(n.math('SINE', n.mul(z, 700)), 0.0008))
-    turn('v', curve([(0.036, 0), (0.044, 0.006), (0.055, 0.060), (0.052, 0.110), (0.030, 0.155), (0.027, 0.175), (0.035, 0.198)], 7) + [(0.032, 0.200), (0.023, 0.176), (0, 0.150)], mat('gl', make=gl), 72, 16, 360, loprof=[(0.038, 0), (0.053, 0.040), (0.054, 0.090), (0.031, 0.152), (0.027, 0.174), (0.035, 0.199), (0.023, 0.176), (0, 0.16)], smooth=60)
+    turn('v', curve([(0.036, 0), (0.044, 0.006), (0.055, 0.060), (0.052, 0.110), (0.030, 0.155), (0.027, 0.175), (0.035, 0.198)], 7) + [(0.032, 0.200), (0.023, 0.176), (0, 0.150)], mat('gl', make=gl), 72, 16, 360, loprof=[(0.040, 0), (0.049, 0.022), (0.0555, 0.060), (0.0535, 0.100), (0.044, 0.130), (0.031, 0.152), (0.027, 0.174), (0.035, 0.199), (0.023, 0.176), (0, 0.16)], smooth=60)
 
 def canlab(bg, words, x2=''): return (300, 260, rect(0, 0, 300, 260, bg) + x2 + ''.join(T(t, 150, y, z, c, f) for t, y, z, c, f in words))
 @thing('tk-fcans', set='tewkes', tex=192, tris=620, view=(0, 16))
@@ -989,7 +989,7 @@ def fbottles():
         for i in range(5):
             j = [0, 2, 3, 1, 4, 3, 1, 0, 4, 2, 2, 4, 1, 3, 0][row * 5 + i]; n = 'z%d%d' % (row, i); L = [turn(n, [(0.027, 0), (0.030, 0.004), (0.030, 0.086), (0.026, 0.104), (0.0135, 0.136), (0.0125, 0.162)], M[j] if row == 0 else Mb[j], 48, 9 if row == 0 else 6, 250, loprof=[(0.030, 0), (0.030, 0.086), (0.0135, 0.136), (0.0125, 0.162)]), turn(n + 'c', [(0.0150, 0.156), (0.0152, 0.161), (0.0135, 0.167), (0, 0.1685)], CP[(i * 2 + row) % 5], 40, 8 if row == 0 else 6, 360, loprof=[(0.0152, 0.157), (0.0138, 0.167), (0, 0.1685)])]; put(L, ((i - 2) * 0.1155, y, 0), r.uniform(-14, 14))
 
-@thing('tk-alter', set='tewkes', tex=128, tris=420, view=(20, 24))
+@thing('tk-alter', set='tewkes', tex=192, tris=420, view=(20, 24))
 def alter():
     """Nan's alterations: four pairs of trousers folded in a pile, each pinned where it's coming up, chalk marks, a tape measure trailing off"""
     CLS = ['#2a3a5a', '#4a4a4e', '#6a5442', '#30343c']; r = random.Random(7); z = 0
@@ -999,7 +999,7 @@ def alter():
         for j in range(2): L.append(onto(box('l%d%d' % (i, j), (0.345 - j * 0.006, 0.258, h / 2 - 0.0003), M, (r.uniform(-.003, .003), 0, z + h * (0.25 + j * 0.5)), r=0.0068)))
         L.append(low(box('c%d' % i, (0.33, 0.245, h - 0.008), M, (0, 0, z + h / 2), r=0.002), _pillow('lo%d' % i, 0.345, 0.26, h, M))); place(LOW['c%d' % i], (0, 0, z)); L.append(onto(box('hem%d' % i, (0.0025, 0.262, h * 0.92), mat('hem%d' % i, '#d8d4c8', 0.1), (-0.128, 0, z + h / 2), r=0.0008)))
         PN = [mat('ph%d' % q, k, 0.75) for q, k in enumerate(['#f0c030', '#e0457a', '#2f8fd0', '#f4f4f0'])]
-        for j in range(3): L.append(onto(ball('pin%d%d' % (i, j), 0.0036, PN[(i + j) % 4], (-0.105 + j * 0.055, -0.1305, z + 0.016 + 0.004 * (j % 2)), sub=3)))
+        for j in range(3): L.append(onto(ball('pin%d%d' % (i, j), 0.0058, PN[(i + j) % 4], (-0.105 + j * 0.055, -0.1305, z + 0.016 + 0.004 * (j % 2)), sub=3)))
         put(L, (0, 0, 0), yaw); z += h
     TP = mat('tape', make=lambda n: (lambda u, v, w: dict(col=n.mix('#f4d63a', '#1a1a1a', n.mul(n.math('GREATER_THAN', n.math('FRACT', n.mul(v, 40)), 0.72), n.math('LESS_THAN', u, 0.55))), gloss=0.35))(*n.xyz(n.uv()))); P = np.array([(0.10, 0.06, z + 0.0018), (0.135, -0.02, z + 0.002), (0.128, -0.10, z + 0.002), (0.128, -0.1365, z - 0.004), (0.130, -0.139, z - 0.06), (0.134, -0.140, 0.020), (0.150, -0.150, 0.0025), (0.190, -0.165, 0.0018)]); K = np.array(curve([tuple(p) for p in P], 8)); T_ = np.gradient(K, axis=0); T_ /= np.linalg.norm(T_, axis=1)[:, None]; sd = np.cross(T_, np.where(np.abs(T_[:, 2:3]) > 0.7, np.array([[0, -1., 0]]), np.array([[0, 0, 1.]]))); sd /= np.linalg.norm(sd, axis=1)[:, None]
     def tape(U, V): i = V * (len(K) - 1); a = np.stack([np.interp(i, range(len(K)), K[:, q]) for q in range(3)], -1); s = np.stack([np.interp(i, range(len(K)), sd[:, q]) for q in range(3)], -1); w = a + s * ((U - 0.5) * 0.017)[..., None]; return w[..., 0], w[..., 1], w[..., 2]

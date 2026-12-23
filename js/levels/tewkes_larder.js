@@ -25,7 +25,7 @@ export function fill(k, axis, a0, a1, y, zb, zf, ids, kind, { front = 0.05, high
 // (the level's built 1.1 across and deep afterwards: things aren't, so in a group that moves with it they're made that much smaller first)
 export function wearThing(group, id, at, { ry = 0, k = 1, S = 1.1 } = {}) { const c = Math.abs(Math.cos(ry)) > 0.5;
   for (const [g, m] of thingParts(id)) { const o = new THREE.Mesh(g, m); o.position.set(...at); o.rotation.y = ry; o.scale.set(k / S, k, k / S); o.receiveShadow = !m.transparent; if (m.transparent) o.renderOrder = 3; group.add(o); } return c; }
-export function inDrawer(d, id) { const s = sizeOf(id), W = (d.w - 0.09) * 1.1, D = (d.d - 0.05) * 1.1, k = Math.min(1, W / s[0], D / s[2]); wearThing(d.group, id, [0, -d.h / 2 + 0.0325, -0.026 - Math.min(D, s[2] * k + 0.02) / 2.2], { k }); }
+export function inDrawer(d, id) { const s = sizeOf(id), W = (d.w - 0.068) * 1.1, D = (d.d - 0.037) * 1.1, k = Math.min(1, W / s[0], D / s[2]); wearThing(d.group, id, [0, -d.h / 2 + 0.0325, -0.023 - (s[2] * k + (s[2] > 0.5 ? 0 : 0.02)) / 2.2], { k }); }
 
 // a worktop w x h x d (its middle at x, y, z) with an oval hole in it (its middle at hx, hz, rx across and rz deep), of the same stone as the rest: a flat top with
 // the hole, and its four edges. What's solid goes round the hole; the sink's bottom at `base`
