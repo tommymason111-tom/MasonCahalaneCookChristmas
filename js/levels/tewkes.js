@@ -22,7 +22,7 @@ import { photoSlot } from '../portraits.js';
 import * as TX from './tewkes_tex.js';
 import { surf, mat as surfMat, matFor } from '../surfaces.js';      // (floors, walls and roofs close up: its name, how many metres one drawn picture covers, the drawn one if it hasn't come)
 import * as BGU from 'three/addons/utils/BufferGeometryUtils.js';
-import { Quads, FairyLights } from './tewkes_props.js';
+import { Quads, FairyLights, photoFrame, photoStrut } from './tewkes_props.js';
 import { NavGrid } from '../nav.js';
 import { FLANE, CEIL, EAVE, DECKH, W, LW, XU, XDK, XKE, XHW, XB, XWC, XHE, E, ZPN, ZDN, ZN, ZDU, ZWC, ZS, ZB2, ZP, ZST, ZH, ZLF, ZF, D, WIN, LAWN, STEPS, XPE, XPW } from './tewkes_plan.js';
 import { buildHouse } from './tewkes_house.js';
@@ -137,9 +137,9 @@ export async function buildTewkesRoad(scene, sel = {}) {
   function standPhoto0(x, y, z, ry, w, h, who, bg, caption, frameCol = BRASS) {
     const sl = photoSlot(w > h ? 320 : 240, w > h ? 250 : 320, { who: who.map(FAM), bg, caption }); photos.push(sl);
     const fx = Math.sin(ry), fz = Math.cos(ry);
-    k.box(w + 0.03, h + 0.03, 0.015, x - fx * 0.004, y + h / 2 + 0.015, z - fz * 0.004, frameCol, { rot: [-0.12, ry, 0] });
+    photoFrame(k, [x, y + h / 2 + 0.015, z], ry, w, h, frameCol);
     k.label('photo', w, h, [x + fx * 0.012, y + h / 2 + 0.015, z + fz * 0.012], [-0.12, ry, 0], { tex: sl.tex });
-    { const g = new THREE.BoxGeometry(0.02, h * 0.7, 0.012); g.rotateX(0.35); k.parts.push(part(g, frameCol, [x - fx * 0.06, y + h * 0.33, z - fz * 0.06], [0, ry, 0])); }   // the strut at the back
+    photoStrut(k, [x - fx * 0.06, y + h * 0.33, z - fz * 0.06], ry, h);   // the strut at the back
   }
   // a window in a hole: glazing, a white uPVC frame (a top opener), sill, nets on the room side
   function glaze(axis, c, s0, s1, y0, y1, { frame: fc = WHITE, nets = 0, netSide = 1, bars = 1, sill = true, t = 0.25, mat = glassMat } = {}) {

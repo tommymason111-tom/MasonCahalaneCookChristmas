@@ -147,7 +147,7 @@ export async function buildHouse(C) {
   for (const [x0, z0, x1, z1] of [[XDK, ZN, XKE, ZS], [W, ZDU, XDK, ZS], [W, ZS, LW, ZST], [LW, ZS, XB, ZLF], [XKE, ZN, E, ZH], [XHW, ZH, E, ZF], [W, ZPN, XDK, ZDN]])
     { Q.add(ceilMat, x1 - x0, z1 - z0, (x0 + x1) / 2, CEIL, (z0 + z1) / 2, 0, PI / 2); k.colliders.push({ min: new THREE.Vector3(x0, CEIL, z0), max: new THREE.Vector3(x1, CEIL + 0.3, z1) }); }      // (solid: nobody's flung up through it into the loft)
   await step();
-  { const lz = -1.2; k.box(0.7, 0.02, 0.6, 0.05, CEIL - 0.01, lz, WHITE); k.box(0.62, 0.012, 0.52, 0.05, CEIL - 0.025, lz, 0xfbfaf6); k.cyl(0.012, 0.012, 0.03, 0.3, CEIL - 0.04, lz, 0x9a9a9a, 6); }
+  if (!stand(k, 'tl-loft-hatch', 0.05, CEIL, -1.2)) { const lz = -1.2; k.box(0.7, 0.02, 0.6, 0.05, CEIL - 0.01, lz, WHITE); k.box(0.62, 0.012, 0.52, 0.05, CEIL - 0.025, lz, 0xfbfaf6); k.cyl(0.012, 0.012, 0.03, 0.3, CEIL - 0.04, lz, 0x9a9a9a, 6); }
 
   // ======================================================== THE DOORS
   // an open door leaf: hinge at (hx, hz), the leaf running out along (dx, dz), w wide: the moulded face on both sides, chrome levers
@@ -219,7 +219,9 @@ export async function buildHouse(C) {
   // a single white panel radiator under a window (or on a wall): axis/f the wall face, dir into the room, a = the middle along it
   out.wallItems = [];
   await step();
-  const radiator = (axis, f, dir, a, w = 1.0, h = 0.5, y0 = 0.15) => { out.wallItems.push({ name: 'radiator', ax: axis, f, dir, a0: a - w / 2, a1: a + w / 2, y0, y1: y0 + h }); const P = (o) => axis === 'x' ? [a, y0 + h / 2, f + dir * o] : [f + dir * o, y0 + h / 2, a];
+  const radiator = (axis, f, dir, a, w = 1.0, h = 0.5, y0 = 0.15) => { out.wallItems.push({ name: 'radiator', ax: axis, f, dir, a0: a - w / 2, a1: a + w / 2, y0, y1: y0 + h });
+    { const W1 = w * 1.1, [id, n] = [['tl-rad-long', 1.54], ['tl-rad-mid', 1.1], ['tl-rad-short', 0.55]].sort((p, q) => Math.abs(Math.log(W1 / p[1])) - Math.abs(Math.log(W1 / q[1])))[0], up = h / 0.5; if (stand(k, id, axis === 'x' ? a : f, y0 - 0.15 * up, axis === 'x' ? f : a, axis === 'x' ? (dir > 0 ? 0 : PI) : dir * PI / 2, { k: [W1 / n, up, 1] })) return; }      // (the remade one: its panel 0.15 off the floor)
+    const P = (o) => axis === 'x' ? [a, y0 + h / 2, f + dir * o] : [f + dir * o, y0 + h / 2, a];
     { const [x, y, z] = P(0.06); axis === 'x' ? k.box(w, h, 0.05, x, y, z, 0xf4f4f2) : k.box(0.05, h, w, x, y, z, 0xf4f4f2); }
     for (let i = 0; i < Math.round(w / 0.05); i++) { const s = -w / 2 + 0.025 + i * 0.05, [x, y, z] = P(0.088); axis === 'x' ? k.box(0.012, h - 0.04, 0.008, x + s, y, z, 0xe4e4e2) : k.box(0.008, h - 0.04, 0.012, x, y, z + s, 0xe4e4e2); }
     { const [x, y, z] = P(0.06); axis === 'x' ? k.box(w, 0.02, 0.06, x, y0 + h + 0.01, z, 0xe8e8e6) : k.box(0.06, 0.02, w, x, y0 + h + 0.01, z, 0xe8e8e6); }
@@ -295,7 +297,7 @@ export async function buildHouse(C) {
   await step();
   // the front door's glass panel (tall, frosted, from outside: the door stands open), the letterbox, the number plate left off
   { const hx = D.front.a1 - 0.03, hz = iL(ZF, WT, -1) - 0.02; Q.add(frostMat, 0.2, 1.3, hx + 0.021, 1.15, hz - 0.44, PI / 2); Q.add(frostMat, 0.2, 1.3, hx - 0.021, 1.15, hz - 0.44, -PI / 2);
-    k.box(0.05, 0.05, 0.3, hx, 0.8, hz - 0.44, CHROME); k.box(0.06, 0.3, 0.02, hx, 1.05, hz - 0.8, CHROME); }
+    if (!stand(k, 'tl-front-set', hx, 0.8, hz - 0.44, PI / 2)) { k.box(0.05, 0.05, 0.3, hx, 0.8, hz - 0.44, CHROME); k.box(0.06, 0.3, 0.02, hx, 1.05, hz - 0.8, CHROME); } }      // (letterbox, lock and handle, the spyhole: both sides of the door)
 
   await step();
   // ======================================================== THE DINING ROOM: solid walls (white uPVC panelling outside, beige-peach in) with a strip of short HIGH windows on the left-hand side
