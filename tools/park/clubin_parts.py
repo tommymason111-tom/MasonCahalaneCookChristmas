@@ -9,7 +9,7 @@ import clubspec as CS
 X0, Z0, FLOOR = 11.65, -.76, CS.ROOM['floor']; X1, ZA, ZB = CS.ROOM['x1'], CS.ROOM['z0'], CS.ROOM['z1']
 W3, U3, UN = 8.35, -1.4, Z0 - ZA                         # the wall behind the bar, the wall at its far end (the bingo photo's television), the wall with the big one
 JOIST, CEIL, BEAM, SOFFIT, LOW = 2.55 + FLOOR, 2.70 + FLOOR, 3.70, 2.20, 2.44
-WALL, WHITE, BLUE, BRASS, CHROME, DARK, NAVY, TAN = (243, 236, 226), (248, 246, 242), (58, 162, 220), (178, 142, 84), (196, 198, 200), (112, 66, 24), (44, 66, 122), (255, 146, 76)
+WALL, WHITE, BLUE, BRASS, CHROME, DARK, NAVY, TAN = (243, 236, 226), (248, 246, 242), (26, 178, 250), (178, 142, 84), (196, 198, 200), (112, 66, 24), (40, 52, 86), (255, 146, 76)
 rg = np.random.default_rng(7)
 
 # ---------------------------------------------------------------- furniture
@@ -214,7 +214,7 @@ def bracket(h, u, w, ry, l=.2, y=1.035):
         p = [(0, 0), (l, 0), (l, -.045), (l * .32, -.2), (0, -.2)]; t = .024
         for s in (-1, 1): h.add([(s * t, b, a) for a, b in p], [(s, 0, 0)] * 5, p, [(0, 1, 2), (0, 2, 3), (0, 3, 4)])
         for (a, b), (c, d) in zip(p[1:], p[2:]): h.quad((-t, b, a), (t, b, a), (t, d, c), (-t, d, c), n=(0, -(c - a) if c != a else 0, -(b - d)) if 0 else None)
-def slab(h, pts, y, t=.042, tint=(236, 224, 210), edge=None, gloss=.55, dots=60, along='x', group=None, lay='oak'):
+def slab(h, pts, y, t=.042, tint=(250, 212, 172), edge=None, gloss=.55, dots=60, along='x', group=None, lay='oak'):
     """a counter's top: any outline (u, w), its edge rounded over, its grain along it"""
     from shapely.geometry import Polygon
     p = Polygon([(a, -b) for a, b in pts]); p = p if p.exterior.is_ccw else Polygon(list(p.exterior.coords)[::-1]); q = p.buffer(-.012, join_style=2); a = np.array(p.exterior.coords)[:-1]; b = np.array(q.exterior.coords)[:-1]; b = b if q.exterior.is_ccw else b[::-1]; k = int(np.argmin(np.linalg.norm(b - a[0], axis=1))); b = np.roll(b, -k, 0); n = len(a); st = ('oak', tint, gloss)
