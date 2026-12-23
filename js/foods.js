@@ -573,7 +573,7 @@ export class Item {
   get eatFraction() { return this.bitesLeft / this.def.bites; }
 }
 
-const SIDES = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+const SIDES = [[1, 0], [-1, 0], [0, 1], [0, -1]], ROUND = [[0, 0], ...SIDES, [0.7, 0.7], [-0.7, 0.7], [0.7, -0.7], [-0.7, -0.7]];
 export class ItemManager {
   constructor(scene, room) {
     this.scene = scene;
@@ -757,7 +757,7 @@ export class ItemManager {
         if (Math.abs(it.settleTo[0] - r.x) + Math.abs(it.settleTo[1] - r.z) < 0.002) { r.x = it.settleTo[0]; r.z = it.settleTo[1]; it.settleTo = null; it.netSent = false; } } }      // (multiplayer: send where it ended up)
       if (it.spawnScale < 1) { it.spawnScale = Math.min(1, it.spawnScale + dt * 4); it.obj.scale.setScalar(easeOutBack(it.spawnScale) * (0.55 + 0.45 * it.eatFraction)); }
       else if (it.obj.scale.x < 0.05 && !it.heldBy) it.obj.scale.setScalar(0.55 + 0.45 * it.eatFraction);      // (put out full-size straight away, e.g. the glasses behind the bar: they were left tiny, so invisible)
-      if (it.heldBy) { it.resting = false; it.restTime = 0; it.top = null; it.free = false; it.stuckT = 0; continue; }
+      if (it.heldBy) { it.resting = false; it.restTime = 0; it.top = null; it.free = false; it.stuckT = 0; it.dipped = 0; continue; }
       if ((it.netMirror && !it.ownedHere) || it.remoteOwner) continue;      // (multiplayer: whoever owns it moves it: the host, or whoever grabbed it last)
       if (it.resting) {
         if (it.top && it.top.guess && this.room.floorSeen) { it.resting = false; it.top = null; it.vel.set(0, 0, 0); continue; }      // (it came down before the house's shapes were known: looked at again now they are)
@@ -834,6 +834,9 @@ export class ItemManager {
       if (it.resting) it.stuckT = 0; else if (!it.stuckP || it.stuckP.distanceToSquared(it.pos) > 0.0025) { (it.stuckP || (it.stuckP = new THREE.Vector3())).copy(it.pos); it.stuckT = 0; }
       else if ((it.stuckT = (it.stuckT || 0) + dt) > 0.7 && !it.def.dart) { it.stuckT = 0; const s = this.room.drawnOn ? this.room.drawnOn(it.pos.x, it.pos.z, it.pos.y, r + 0.06) : null;
         const on = s != null && s > -1e8, P = it.pos;
+        // (caught on the edge of a bowl, a sink's say, with its bottom close by and lower down: it's rolled in towards the middle, a bit at a time, rather than dropping through)
+        if (!on && (it.dipped || 0) < 5 && this.room.drawnOn) { let n = 0, sx = 0, sz = 0, sy = 0; for (const [a, b] of ROUND) { const y = this.room.drawnOn(P.x + a * 0.07, P.z + b * 0.07, P.y - r - 0.03, 0.25); if (y != null && y > -1e8) { n++; sx += a; sz += b; sy = y; } }
+          if (n) { const l = Math.hypot(sx, sz); it.dipped = (it.dipped || 0) + 1; if (l > 0.5) { P.x += sx / l * 0.05; P.z += sz / l * 0.05; } else P.y = Math.max(sy + r, P.y - 0.05); it.vel.set(0, 0, 0); it.stuckT = 0.5; it.stuckP.copy(P); continue; } }
         if (on && P.y - s < r + 0.012) { it.resting = true; it.vel.set(0, 0, 0); it.spin.set(0, 0, 0); settle(it); } else { it.free = true; it.vel.set(0, 0, 0); it.top = on ? { b: { x0: P.x - 0.3, x1: P.x + 0.3, z0: P.z - 0.3, z1: P.z + 0.3, y1: s }, y: s } : null; } }      // (and all the way down on to it, not left a few centimetres up)
     }
   }
