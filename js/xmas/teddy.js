@@ -328,6 +328,7 @@ export class Teddy {
     const flat = idle !== 'move' && idle !== 'stand' && idle !== 'wiggle' && idle !== 'sniff' && idle !== 'eat' || !!P, lean = flat ? 0 : -Math.atan2(ff - fb, 0.34); if (flat) fy = Math.max(f0, ff, fb); this.slope = snap ? lean : (this.slope || 0) + (lean - (this.slope || 0)) * (1 - Math.exp(-dt * 12));
     const was = this.root.position; if (!snap && was.y > fy && Math.hypot(was.x - this.x, was.z - this.z) < 0.5) fy = clamp(fy, was.y - dt * 1.6, was.y + dt * 2.2);
     A.x = this.x; A.y = fy; A.z = this.z; A.yaw = this.yaw; A.speed = this.back ? -sp : sp; A.lean = this.slope; A.held = held; A.eye = this.g.player.head; if (snap) B.snap = true; if (this.play.holding) this.play.where(A); else if (held) A.y = this.inArms; this.blob.visible = !held; B.step(dt, A);
+    const u = B.name === 'situp' ? 1 : 0, bk = this.blobK || 0; if (bk !== u) { this.blobK = Math.abs(u - bk) < 0.01 ? u : bk + (u - bk) * Math.min(1, dt * 7); this.blob.position.z = -0.17 * this.blobK; this.blob.scale.y = 1.3 - 0.6 * this.blobK; }      // (sat up on his haunches: his shadow's under them)
   }
   // who or what he's got his eye on: whoever's got the food, you when you're close, Lisa, or nobody in particular
   lookAbout(dt, idle) {

@@ -110,7 +110,7 @@ const POSES = {
   bow: { hy: 0.012, hz: -0.02, hp: 0.44, sp: -0.10, nk: -0.10, hd: -0.12, tl: 1.55, ep: 0.8, f: [0.014, 0.135, -0.95], h: [0.012, -0.018, 0.10] },
   roll: { hy: -0.243, hp: -0.13, hr: 2.86, sp: 0.04, sr: 0.10, nk: 0.42, hd: 0.16, ny: 0.20, tl: 0.15, tg: 0.35, jaw: 0.20, lid: 0.35, fr: { free: [0.026, -0.058, 0.060], paw: 1.05 }, hi: { free: [0.050, -0.076, 0.055], paw: -0.3 } },
   held: { hy: -0.02, hp: -0.62, sp: 0.30, nk: -0.10, hd: 0.0, tl: -0.10, fr: { free: [0.0, -0.080, 0.052], paw: 1.6 }, hi: { free: [0.014, -0.100, 0.075], paw: 0.35 } },
-  situp: { hy: -0.170, hz: -0.030, hp: -1.20, sp: -0.04, nk: -0.20, hd: -0.10, tl: 1.25, br: 0.7, ep: 0.6, h: [0.026, 0.100, -1.22], fr: { free: [0.004, -0.092, 0.070], paw: 1.2 } },      // (sat up on his haunches, both front paws up: please?)
+  situp: { hy: -0.170, hz: -0.030, hp: -1.20, sp: -0.04, nk: -0.20, hd: -0.10, tl: 1.25, br: 0.7, ep: 0.6, h: [0.026, 0.100, -1.22], fr: { free: [-0.006, -0.110, 0.050], paw: 2.4 } },      // (sat up on his haunches, both front paws up: please?)
   land: { hy: -0.055, hp: 0.10, sp: 0.04, nk: 0.05, tl: 0.7, f: [0.006, 0.006, 0], h: [0.006, 0.02, 0] },      // (put down: his legs give a little)
 };
 const v3 = () => new THREE.Vector3();

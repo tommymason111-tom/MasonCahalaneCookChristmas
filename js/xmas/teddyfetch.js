@@ -18,6 +18,7 @@ const clamp = (x, a, b) => x < a ? a : x > b ? b : x, ease = (k) => { k = clamp(
 const wrap = (a) => { while (a > PI) a -= TAU; while (a < -PI) a += TAU; return a; };
 
 // what isn't safe for a dog: chocolate, raisins, onion (js/xmas/xfood.js, js/config.js)
+const NOT = /cake|pudding|choc|mince|grape|onion|raisin|sultana|stollen|truffle|yule/i;      // (and the same among the loose things: the slices on the plates)
 export const NEVER = new Set(['qstreet', 'celebration', 'choc', 'selectbox', 'mincepie', 'pudding', 'muffin', 'painchoc', 'cookie', 'doughnut', 'cupcake', 'onionrings', 'pasty', 'burger', 'kebab', 'burrito', 'taco', 'poop']);
 
 // getting tired of waiting (never one of the last three again)
@@ -88,7 +89,7 @@ export class Fetch {
   fast(k, x) { if (k === 'person') { let v = 0; for (const q of x.rag.list) { const u = q.body.velocity; v = max(v, hypot(u.x, u.y, u.z)); } return v; } return x.vel ? x.vel.length() : 0; }
   letGo(k, x) {
     if (!this.p.free || this.mouth.x) return; if (k === 'item' && (x.dead || x.heldBy) || k === 'loose' && x.heldBy || k === 'person' && x.state !== 'ko') return; if (this.fast(k, x) < 1.2) return;
-    if (k === 'person' && this.fling) { this.say('barks2'); this.td.happyT = 2; if (this.st === 'ready') this.antic('hop'); return; }      // (Fling the Family: it's how far they go that counts, so he only cheers)
+    if (k === 'person' && (this.fling || this.g.modeId === 'hangry' && x.id === 'joan')) { this.say('barks2'); this.td.happyT = 2; if (this.st === 'ready') this.antic('hop'); return; }      // (Fling the Family: it's how far they go that counts, so he only cheers; and Nan's busy being hungry in hers)
     this.chase(k, x);
   }
   chase(k, x) { const G = this.go, p = this.p, td = this.td; if (p.rolled || p.pawing > 0) { p.noPaw(); p.rolled = 0; } p.enter('game'); p.pose = null; G.k = k; G.x = x; G.stall = 0; G.upT = G.high = 0; G.again = 0; G.limb = null; G.limbT = 0; this.where(k, x, this.see); G.best = G.d0 = td.distTo(this.see.x, this.see.z); this.set('go'); this.left = max(this.left, 60); td.happyT = 2; this.say('bark'); }
@@ -129,8 +130,8 @@ export class Fetch {
   }
   // back in front of you
   here(dp) {
-    const td = this.td, had = this.mouth.x, k = this.mouth.k; if (had) { this.putDown(true); this.n++; this.fails = 0; td.happyT = 3; if (k !== 'person') this.say('bark'); else later(() => this.on && this.say('barks2'), 500); if (td.puff > 0.35) later(() => this.on && !this.mouth.x && this.say('pant'), 1300); this.bored = 5; if (this.n > 1) this.p.tell('game2', 'Point at Teddy and press again when you\'ve finished playing', 5); }
-    else if (this.sulk) { this.B.act('tilt', { again: true }); this.say('whine'); } this.sulk = false; this.set('ready'); this.sit = !this.w.x || Math.random() < 0.3; this.left = max(this.left, 40); this.waitT = dp > 2.4 ? 4 : 0.8;
+    const td = this.td, had = this.mouth.x, k = this.mouth.k; if (had) { this.putDown(true); this.n++; this.fails = 0; td.happyT = 3; if (k !== 'person') this.say('bark'); else later(() => this.on && this.say('barks2'), 500); if (td.puff > 0.35) later(() => this.on && !this.mouth.x && this.say('pant'), 1300); this.bored = 5; if (this.n > 1 && !this.g.player.flatMode) this.p.tell('game2', 'Point at Teddy and press again when you\'ve finished playing', 5); }
+    else if (this.sulk) { this.B.act('tilt', { again: true }); this.say('whine'); } this.sulk = false; this.set('ready'); this.sit = !this.w.x || Math.random() < 0.3; if (had) this.left = max(this.left, 40); this.waitT = dp > 2.4 ? 4 : 0.8;
   }
   ready(dt, dp, P) {
     const td = this.td, p = this.p, W = this.w, L = W.x ? this.at : P, dx = L.x - td.x, dz = L.z - td.z; td.stop(); td.idle = this.sit ? 'sit' : 'stand'; if (W.x) td.happyT = max(td.happyT, 0.2);
@@ -169,6 +170,7 @@ export class Fetch {
   // ---------------- got it ----------------
   take() {
     const G = this.go, k = G.k, x = G.x, M = this.mouth, td = this.td, p = this.p; p.pose = null;
+    if (k === 'loose' && NOT.test(x.name || '')) { G.x = null; this.say('sniff'); this.set('no'); return; }
     if (k === 'item') { if (NEVER.has(x.type)) { td.skip(x); G.x = null; this.say('sniff'); this.set('no'); return; }
       if (p.roam && p.offer(x) && x !== p.ball && !p.wanted(x) && Math.random() < 0.45) { this.chomp = -1; this.set('eat'); return; } }      // (well, you did throw a sausage roll)
     M.k = k; M.x = x; M.t = 0; M.big = false; M.far = 0; G.x = null; this.B.act('nip', { again: true });
@@ -199,8 +201,8 @@ export class Fetch {
     const L = this.g.loose; if (M.k === 'loose') { if (x.heldBy || L.held === x) { this.lost(); return; }
       if (!M.big) { this.B.turn('head', _q); _a.copy(M.off).applyQuaternion(_q).add(_m); _q.multiply(M.qr); L.place(x, _b.lerpVectors(M.p0, _a, k), _q2.copy(M.q0).slerp(_q, k)); return; }
       // (towed: it follows round behind like something on a string, the near edge up in his mouth, the rest on the floor)
-      L.centreOf(x, _b); let dx = _b.x - _m.x, dz = _b.z - _m.z, d = hypot(dx, dz) || 0.01; const R = M.L * 0.92; if (d > R) { const f = 1 - (R + (d - R) * exp(-dt * 14)) / d; _b.x -= dx * f; _b.z -= dz * f; dx *= 1 - f; dz *= 1 - f; } M.dir += wrap(atan2(dx, dz) - M.dir) * min(1, dt * 8);
-      const fl = L.floorBy(x, _b.x, _b.z), tip = asin(clamp((_m.y - fl) / max(0.3, M.L * 2), 0, 0.5)) * k * 0.75; _q.setFromAxisAngle(UP, M.dir - M.dir0).multiply(M.q0); _a.set(-cos(M.dir), 0, sin(M.dir)); _q2.setFromAxisAngle(_a, -tip).multiply(_q); _b.y = fl + L.below(x, _q2); this.see.copy(_b); L.place(x, _b, _q2); M.far = 0; return; }
+      L.centreOf(x, _b); let dx = _b.x - _m.x, dz = _b.z - _m.z, d = hypot(dx, dz) || 0.01; const R = M.L * 0.82; if (d > R) { const f = 1 - (R + (d - R) * exp(-dt * 14)) / d; _b.x -= dx * f; _b.z -= dz * f; dx *= 1 - f; dz *= 1 - f; } M.dir += wrap(atan2(dx, dz) - M.dir) * min(1, dt * 8);
+      const fl = L.floorBy(x, _b.x, _b.z), tip = asin(clamp((_m.y - fl) / max(0.3, M.L * 2), 0, 0.5)) * k * 0.9; _q.setFromAxisAngle(UP, M.dir - M.dir0).multiply(M.q0); _a.set(-cos(M.dir), 0, sin(M.dir)); _q2.setFromAxisAngle(_a, -tip).multiply(_q); _b.y = fl + L.below(x, _q2); this.see.copy(_b); L.place(x, _b, _q2); M.far = 0; return; }
     if (x.state !== 'grabbed' || x.grabbedBy > 1 || !this.body) { this.lost(); return; } const b = this.body, i = 1 / max(dt, 1e-3); b.velocity.set((_m.x - b.position.x) * i, (_m.y - b.position.y) * i, (_m.z - b.position.z) * i); b.position.set(_m.x, _m.y, _m.z); x.stateT = 0; x.rag.tip(M.limb, this.see); M.far = this.see.distanceTo(_m);
   }
   // you've taken it off him
@@ -217,7 +219,7 @@ export class Fetch {
   // ---------------- looked at (a phone or a computer): the same ring and glow as pointing at him in the headset ----------------
   marked(dt) {
     const g = this.g, P = g.player, p = this.p; let on = P.flatMode && !this.on && p.free && !p.holding && !(P.flatHolder && P.flatHolder.held) && !g.renderer.xr.isPresenting && p.off > 1.5;
-    if (on) { if ((this.markT = (this.markT || 0) - dt) < 0) { this.markT = 0.12; this.markOn = p.aimed(g.camera, true, 8) && (!P.canReach || P.canReach(this.td.headPos(_a))); } on = this.markOn; } else this.markOn = false; const k = this.markK = clamp((this.markK || 0) + (on ? dt : -dt) * 7, 0, 1); if (!k) { if (this.mark) this.mark.visible = false; return; }
+    if (on) { if ((this.markT = (this.markT || 0) - dt) < 0) { this.markT = 0.12; this.markOn = p.aimed(g.camera, true, 8) && (!P.canReach || P.canReach(this.td.headPos(_a)) || P.canReach(this.B.at('sp2', 0, 0.3, 0, _a))); } on = this.markOn; } else this.markOn = false; const k = this.markK = clamp((this.markK || 0) + (on ? dt : -dt) * 7, 0, 1); if (!k) { if (this.mark) this.mark.visible = false; return; }
     if (!this.mark) { const G = this.mark = new THREE.Group(), cv = document.createElement('canvas'); cv.width = cv.height = 64; const c = cv.getContext('2d'), r = c.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,0.95)'); r.addColorStop(0.3, 'rgba(255,255,255,0.5)'); r.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = r; c.fillRect(0, 0, 64, 64);
       const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), color: 0x56d98c, transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: false })), ring = new THREE.Mesh(new THREE.RingGeometry(0.235, 0.247, 48), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthTest: false, side: THREE.DoubleSide, fog: false })); glow.scale.setScalar(0.62); G.add(glow, ring); G.renderOrder = 30; for (const o of G.children) { o.renderOrder = 30; o.frustumCulled = false; o.raycast = () => {}; o.userData.live = true; } this.td.scene.add(G); }
     const M = this.mark; M.visible = true; this.B.at('chest', 0, 0.28, 0.04, M.position); g.camera.getWorldPosition(_a); M.children[1].lookAt(_a); M.children[1].scale.setScalar(clamp(_a.distanceTo(M.position) * 0.35, 0.9, 1.5)); M.children[0].material.opacity = 0.14 * k; M.children[1].material.opacity = 0.85 * k;
