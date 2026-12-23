@@ -216,7 +216,7 @@ export class Life {
       if (st.mode !== 'parked') { c.life = { k: 'none' }; return; }
       const p = st.parkedAt, d = Math.hypot(p.x - c.rag.root.x, p.z - c.rag.root.z);
       if (d < 0.85 && c.state === 'idle') { st.collect(); c.life = { k: 'none' }; if (Math.random() < 0.5) c.say('stickGet', 2); }
-      else if (c.state === 'idle' && this.t - (L.t0 || 0) > 2) { L.t0 = this.t; (c.sideTrip || c.goTo).call(c, p.x, p.z, 0.8); }
+      else if (c.state === 'idle' && !c.glide && this.t - (L.t0 || 0) > 2) { L.t0 = this.t; (c.sideTrip || c.goTo).call(c, p.x, p.z, 0.8); }      // (not while he's slipping out from behind something: setting off again would stop it)
       return;
     }
     if ((c.stickT -= dt) > 0 || c.state !== 'idle' || c.seated || c.habit || c.birdPair) return;
