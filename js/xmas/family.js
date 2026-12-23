@@ -35,7 +35,6 @@ const H = { tommy: 1.68, paul: 1.70, karen: 1.70, charli: 1.68, lisa: 1.70, mich
 export const FAMILY = {
   tommy: {
     name: 'Tommy', role: "Karen and Paul's son · marketing in London", team: 'mason', color: '#3a7bd5', voicePitch: 1.0, emoji: '😎',
-    lowArms: true,      // (no arm right up over the head: squad.js capArms)
     model: './assets/family/tommy.glb', modelBody: { shoulders: 'tommy', fingers: FINGERS.tommy, eyes: { L: [0.0303, 1.5532, 0.1012], R: [-0.0322, 1.5528, 0.0991] }, h: H.tommy, fit: true, doubleSide: true, smooth: 4, softShoulders: true, neckR: 0.09, bind: bindFromMarks(H.tommy, { sh: [0.09, 0.787, -0.013], el: [0.252, 0.786, -0.025], ha: [0.501, 0.795, -0.009] }, { hipX: 0.056, hipY: 0.48, kneeY: 0.285, kneeX: 0.072, ankX: 0.077, kneeZ: -0.008, ankZ: -0.04, neckY: 0.85, headZ: -0.0024 }) },      // (his new model: Tripo body (T-pose) with his new head, stood up straight (it leant 7 degrees and was turned 6); eyes found on the new face)
     blurb: 'Works in marketing in London. Thinks he could rebrand Christmas. Going out with Tasha.',
     banks: {
@@ -54,7 +53,6 @@ export const FAMILY = {
   },
   charli: {
     name: 'Charli', role: "Tommy's sister · insurance in London", team: 'mason', color: '#e05a9a', voicePitch: 1.25, emoji: '📱',
-    lowArms: true,      // (no arm right up over the head: squad.js capArms)
     model: './assets/family/charli.glb', modelBody: { shoulders: 'charli', fingers: FINGERS.charli, eyes: { L: [0.0307, 1.5747, 0.0884], R: [-0.0253, 1.5747, 0.0871] }, h: H.charli, fit: true, doubleSide: true, smooth: 4, softShoulders: true, neckR: 0.09, skirt: 0.25, skirtAll: true, girth: 0.92, bind: bindFromMarks(H.charli, { sh: [0.08, 0.807, -0.019], el: [0.255, 0.803, -0.042], ha: [0.515, 0.8, -0.02] }, { girth: 0.9, hipX: 0.058, hipY: 0.49, kneeY: 0.28, kneeX: 0.117, ankX: 0.196, kneeZ: -0.02, ankZ: -0.04, neckY: 0.85, headZ: -0.0310 }) },      // (her new model: Tripo body (T-pose, feet apart, midi dress) with her new head)
     blurb: 'Works in insurance in London and is always off travelling somewhere new. Once fell asleep on the train and woke up in Shoeburyness.',
     banks: {
@@ -69,7 +67,6 @@ export const FAMILY = {
   },
   karen: {
     name: 'Karen', role: "Joan's daughter · Tommy and Charli's mum", team: 'mason', color: '#a8325a', voicePitch: 1.05, emoji: '🍷',
-    lowArms: true,      // (no arm right up over the head: squad.js capArms)
     model: './assets/family/karen.glb', modelBody: { shoulders: 'karen', fingers: FINGERS.karen, eyes: { L: [0.0243, 1.5676, 0.0949], R: [-0.0359, 1.5744, 0.0975] }, h: H.karen, fit: true, doubleSide: true, smooth: 4, softShoulders: true, neckR: 0.09, skirt: 0.37, bind: bindFromMarks(H.karen, { sh: [0.079, 0.797, -0.033], el: [0.246, 0.793, -0.038], ha: [0.499, 0.79, -0.03] }, { hipX: 0.058, hipY: 0.48, kneeY: 0.285, kneeX: 0.077, ankX: 0.118, kneeZ: -0.008, ankZ: -0.034, neckY: 0.85, headZ: -0.0165 }) },      // (her new model: Tripo body (T-pose, jumper dress over leggings) with her new head)
     blurb: "Lisa's sister and Joan's daughter. Very, very tidy: coasters, cushions, a wipe for everything. Cleans for people as her job, then comes home and cleans her own.",
     banks: {
@@ -84,7 +81,6 @@ export const FAMILY = {
   },
   paul: {
     name: 'Paul', role: "Karen's husband · Tommy and Charli's dad", team: 'mason', color: '#c0392b', voicePitch: 0.6, emoji: '🙋', heavy: true,
-    lowArms: true,      // (no arm right up over the head: squad.js capArms)
     model: './assets/family/paul.glb', modelBody: { shoulders: 'paul', fingers: FINGERS.paul, eyes: { L: [0.0202, 1.5752, 0.1141], R: [-0.04, 1.5803, 0.1154] }, h: H.paul, fit: true, doubleSide: true, smooth: 4, softShoulders: true, neckR: 0.09, girth: 1.2, bind: bindFromMarks(H.paul, { sh: [0.094, 0.803, -0.032], el: [0.258, 0.798, -0.013], ha: [0.503, 0.8, 0.086] }, { girth: 1.2, hipX: 0.06, hipY: 0.47, kneeY: 0.285, kneeX: 0.061, ankX: 0.071, kneeZ: -0.016, ankZ: -0.034, neckY: 0.85, headZ: 0.0071 }) },      // (his new model: Tripo body (T-pose, shorts) with his new head)
     blurb: "Fixes everything, on the cheap: gaffer tape, a paperclip, a fiver off Marketplace. Never buys new, loves a bargain, and works for BT (have you tried turning it off and on again?). Argues about everything, too.",
     banks: {

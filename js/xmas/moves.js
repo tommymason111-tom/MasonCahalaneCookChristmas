@@ -62,6 +62,9 @@ const NX = 20, NY = 48;
 function shape(r) {
   if (r._mvShape) return r._mvShape; const H = r.height, P = r.mesh.geometry.attributes.position, f = new Float32Array(NX * NY).fill(-9), s = new Float32Array(NY), b = new Float32Array(NY).fill(9), sh = r.parts.uArmL.def.a, top = sh.y - 0.09 * H / 1.68, wx = Math.abs(sh.x);
   for (let i = 0, n = P.count; i < n; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), ax = Math.abs(x); if (ax > 0.3 || y < 0 || (y > top && ax > wx * 0.75)) continue; const j = Math.min(NY - 1, (y / H * NY) | 0), k = clamp(((x + 0.25) / 0.5 * NX) | 0, 0, NX - 1); if (z > f[j * NX + k]) f[j * NX + k] = z; if (z < b[j] && ax < 0.06) b[j] = z; if (ax > s[j] && Math.abs(z) < 0.09) s[j] = ax; }
+  // (a square no corner of the model happened to fall in, or only one from the back of them, isn't a hole in their front: it's as far out as what's round it.
+  //  Karen's jumper has big plain triangles over the tummy, and a hand laid there went in through her to the back)
+  const F = f.slice(), mid = NX / 2; for (let j = 1; j < NY - 1; j++) for (let k = mid - 5; k < mid + 5; k++) { const q = j * NX + k; let hi = -9; for (let a = -1; a <= 1; a++) for (let d = -1; d <= 1; d++) hi = Math.max(hi, F[q + a * NX + d]); if (hi > -5 && F[q] < hi - 0.05) f[q] = hi - 0.005; }
   return (r._mvShape = { f, s, b, H }); }
 export const front = (r, x, y) => { const S = shape(r), j = clamp((y / S.H * NY) | 0, 0, NY - 1), k = clamp(((x + 0.25) / 0.5 * NX) | 0, 0, NX - 1); let z = -9; for (let a = -1; a <= 1; a++) { const v = S.f[clamp(j + a, 0, NY - 1) * NX + k]; if (v > z) z = v; } return z < -5 ? 0.1 : z; };
 export const side = (r, y) => { const S = shape(r), j = clamp((y / S.H * NY) | 0, 1, NY - 2); return Math.max(S.s[j - 1], S.s[j], S.s[j + 1]); };
@@ -142,6 +145,7 @@ function wavePose(c, r, u, e, t, h) {
 // (pose: T seconds in, D how long it is, k their size against Tommy's)
 const mv = (D, o, f) => ({ mv: true, dur: D, ...o, start(c, h, H) { h.T0 = 0; h.n = 0; o.start && o.start(c, h, H); }, pose(c, r, u, e, t, h, H) { const T = u * h.dur; h.dt = Math.max(0, T - h.T0); h.T0 = T; f(c, r, T * D / h.dur, h, c.rag.height / 1.68, clamp(e, 0, 1), H); } });      // (someone quick (habitSpeed) does the same in less time)
 const beat = (h, T, at) => { if (h.n < at.length && T >= at[h.n]) { h.n++; return true; } return false; };      // (once at each of these times)
+const stickIn = (c) => (c.stick && c.stick.mode === 'hand' ? (c.stick.sw > 0.5 ? 'L' : 'R') : '');      // (which hand has the walking stick in it)
 const eye = (r) => { const e = r.eyeMarks; return _w.set(0, e ? (e.L[1] + e.R[1]) / 2 : r.height * 0.93, e ? (e.L[2] + e.R[2]) / 2 : 0.09); };
 // both hands flat together in front of them, `s` how far one's slid past the other, `gap` how far apart
 function palms(c, r, w, y, z, s, gap, k, up = 0.55) { const f = Math.sqrt(1 - up * up);
@@ -153,6 +157,21 @@ function onHip(c, r, sd, w, k) { const y = r.height * 0.605, g = G[sd]; touch(c,
 
 export const MOVES = {
   wave: { dur: 2.2, sit: true, up: true, smile: 0.8, start: waveStart, pose: wavePose, end(c, h) { if (h.fy !== undefined) c.faceYaw = h.fy; } },
+
+  // ---- EVERYONE: the everyday ones with a hand that has to be ON them (not mv: they're everyday, and go alongside anybody's own). Pointed in a direction, the
+  //      same for all nine, the hand was in one's head, short of another's, and floating off everybody's belly ----
+  scratch: mv(2.2, { mv: false, sit: true }, (c, r, T, h, k) => {      // the fingertips in the hair, up behind the ear
+    const e = eye(r), ez = e.z, ey = e.y, sd = stickIn(c) === 'R' ? 'L' : 'R', g = G[sd], w = hold(T, 0.6, 1.55, 0.38, 0.38), s = Math.sin(T * 22) * hold(T, 0.65, 1.5, 0.1, 0.1); raise(r, sd, hold(T, 0.48, 1.62, 0.44, 0.5));
+    touch(c, sd, w, 'head', 'tips').at(g * (headWide(r, sd) + 0.004), ey + (0.05 + 0.012 * s) * k, ez - 0.1 * k).al(-g * 0.62, 0.62, -0.45).th(0, -0.5, -0.8).po(g * 0.9, -0.5, 0.25); const f = 0.42 + 0.1 * s; fing(c, h, sd, f, f + 0.03, f + 0.05, f + 0.08, 0.2, 22); head(c, h, 0.08 * w, 0.12 * w, -g * 0.07 * w); }),
+  laugh: mv(2.6, { mv: false, sit: true }, (c, r, T, h, k) => {      // a hand on the belly, the shoulders going
+    const x = c.motion ? c.motion.T.ex : 1, w = hold(T, 0.55, 2.0, 0.42, 0.42), s = Math.sin(T * 23) * 0.035 * x * w, sd = stickIn(c) === 'L' ? 'R' : 'L', g = G[sd], y = r.height * 0.632, px = g * 0.03 * k; chestTurn(r, _X, -0.1 * w + s); chestTurn(r, _Z, s * 0.6);
+    touch(c, sd, w, 'chest', 'palm').at(px, y, front(r, px, y) + 0.006 * k).al(-g * 0.95, -0.12, -0.12).th(0, 0.97, -0.1).po(g * 0.85, -0.6, -0.1); fing(c, h, sd, 0.12, 0.14, 0.17, 0.2, 0.12); head(c, h, 0, (-0.25 + Math.sin(T * 20) * 0.05) * w); }),
+  yawn: mv(3.2, { mv: false, sit: true }, (c, r, T, h, k, e) => {      // the back of the fingers over the mouth, the other arm stretched out
+    const y = eye(r), ez = y.z, ey = y.y, w = hold(T, 0.8, 2.1, 0.5, 0.5), u = T / 3.2, b = band(u, 0.1, 0.8) * e, sd = stickIn(c) === 'R' ? 'L' : 'R', o = sd === 'R' ? 'L' : 'R', g = G[sd]; touch(c, sd, w, 'head', 'palm').at(g * 0.012 * k, ey - 0.073 * k, ez + 0.035 * k).al(-g * 0.86, 0.5, -0.1).th(g * 0.5, 0.86, 0).po(g * 0.6, -0.8, 0.2);
+    fing(c, h, sd, 0.2, 0.22, 0.25, 0.28, 0.1); if (stickIn(c) !== o) { arm(r, o, 0.7, 0.55, -0.05, 0.3, 1, 0, b); fing(c, h, o, 0.4, 0.42, 0.45, 0.5, 0.3); } chestTurn(r, _X, -0.15 * b); head(c, h, 0, -0.3 * b, 0); }),
+  // ---- SOPHIE AND CHARLI ----
+  selfie: mv(4.2, { mv: false, who: ['sophie', 'charli'], prop: 'phone', face: true, line: 'selfie', lineP: 0.5 }, (c, r, T, h, k, e) => {      // the phone up, the other hand on the hip
+    const u = T / 4.2, w = band(u, 0.1, 0.88) * e; arm(r, 'R', 0.4, 0.55, 0.75, 0.1, 0.4, 1, w); onHip(c, r, 'L', hold(T, 0.75, 3.45, 0.45, 0.5), k); flat(c, h, 'L', 0.16, 0.12); h.flash = u > 0.62 && u < 0.67; head(c, h, -0.15 * w, -0.2 * w); }),
 
   // ---- KAREN ----
   dustHands: mv(2.7, { who: ['karen'], sit: true, smile: 0.35 }, (c, r, T, h, k) => {      // three brisk brushes, one hand past the other, then opened out: done

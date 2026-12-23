@@ -94,14 +94,9 @@ export const HABITS = {
   // EVERYONE
   sip: { dur: 7, sit: true, prop: 'mug', pose(c, r, u, e, t, h) { const up = band(u, 0.35, 0.55, 0.1); h.tilt = band(u, 0.4, 0.52, 0.06) * e;
     aimMix(r, 'uArmR', -0.15, -1 + 0.8 * up, 0.3 + 0.7 * up, e); aimMix(r, 'lArmR', -0.05 + 0.45 * up, 0.15 + 0.85 * up, 1 - 1.3 * up, e); c.headExtra = { yaw: 0, pitch: -0.32 * up * e }; } },
-  laugh: { dur: 2.6, sit: true, pose(c, r, u, e, t) { const s = Math.sin(t * 23) * 0.035 * e * (c.motion ? c.motion.T.ex : 1), k = band(u, 0.05, 0.9);
-    chestTurn(r, _X, (-0.1 + s) * e * k); chestTurn(r, _Z, s * 0.6); aimMix(r, 'uArmL', 0.2, -1, 0.4, e); aimMix(r, 'lArmL', -0.9, 0.15, 0.5, e * k);
-    c.headExtra = { yaw: 0, pitch: (-0.25 + Math.sin(t * 20) * 0.05) * e * k }; } },
-  yawn: { dur: 3.2, sit: true, pose(c, r, u, e) { const k = band(u, 0.1, 0.8); aimMix(r, 'uArmR', -0.15, -0.2, 1, e * k); aimMix(r, 'lArmR', 0.45, 1, -0.3, e * k);
-    aimMix(r, 'uArmL', 0.7, 0.55, -0.05, e * k); aimMix(r, 'lArmL', 0.3, 1, 0, e * k); chestTurn(r, _X, -0.15 * e * k); c.headExtra = { yaw: 0, pitch: -0.35 * e * k }; } },
+  // (laugh, scratch, yawn and selfie, whose hands have to touch them somewhere, are in moves.js)
   stretch: { dur: 2.6, pose(c, r, u, e) { const k = band(u, 0.3, 0.62, 0.25);      /* (the arms go up and come down over ~0.65 s: down in a third of a second, the hands whipped) */ aimMix(r, 'uArmL', 0.35, 1, -0.1, e * k); aimMix(r, 'lArmL', -0.1, 1, 0, e * k); aimMix(r, 'uArmR', -0.35, 1, -0.1, e * k); aimMix(r, 'lArmR', 0.1, 1, 0, e * k);
     chestTurn(r, _X, -0.2 * e * k); c.headExtra = { yaw: 0, pitch: -0.3 * e * k }; } },
-  scratch: { dur: 2.2, sit: true, pose(c, r, u, e, t) { aimMix(r, 'uArmR', -0.55, 0.55, 0.3, e); aimMix(r, 'lArmR', 0.6, 0.5 + Math.sin(t * 22) * 0.12, -0.3, e); c.headExtra = { yaw: 0.1 * e, pitch: 0.12 * e }; } },
   duckBack: { dur: 1.1, sit: true, start(c) { if (c.motion) c.motion.kick(0.3); }, pose(c, r, u, e) { const k = Math.sin(Math.PI * Math.min(1, u * 1.3)) * e * (c.motion ? c.motion.T.ex : 1); aimMix(r, 'uArmL', 0.35, 0.1, 0.9, k); aimMix(r, 'lArmL', -0.3, 0.9, 0.2, k); aimMix(r, 'uArmR', -0.35, 0.1, 0.9, k); aimMix(r, 'lArmR', 0.3, 0.9, 0.2, k); chestTurn(r, _X, -0.2 * k); } },
   startle: { dur: 1.3, sit: true, start(c) { if (c.motion) c.motion.kick(0.45); },      // (the shoulders hunch, the body draws in: a squash, volume kept)
     pose(c, r, u, e) { const k = Math.exp(-4 * u) * Math.min(1, u * 12) * e * (c.motion ? c.motion.T.ex : 1);      /* (EXAGGERATION: a touch bigger for the livelier ones) */ aimMix(r, 'uArmL', 0.45, -0.5, 0.35, k); aimMix(r, 'lArmL', 0.2, 0.3, 0.6, k); aimMix(r, 'uArmR', -0.45, -0.5, 0.35, k); aimMix(r, 'lArmR', -0.2, 0.3, 0.6, k); chestTurn(r, _X, -0.12 * k); r.bob = (r.bob || 0) + 0.02 * k; } },
@@ -145,7 +140,8 @@ export const HABITS = {
   // NAN
   choc: { dur: 5.5, who: ['joan'], sit: true, prop: 'choc', line: 'choc', lineP: 0.5, lineAt: 0.85, pose(c, r, u, e, t, h) { const k = band(u, 0.06, 0.92), un = band(u, 0.05, 0.42), m = band(u, 0.48, 0.66, 0.06), tw = Math.sin(t * 10) * 0.1 * un;
     aimMix(r, 'uArmL', 0.2, -0.6, 0.8, e * un); aimMix(r, 'lArmL', -0.5 + tw, 0.25, 1, e * un);
-    aimMix(r, 'uArmR', -0.2 + 0.05 * m, -0.6 + 0.4 * m, 0.8 + 0.2 * m, e * k); aimMix(r, 'lArmR', 0.5 - 0.1 * m - tw, 0.25 + 0.75 * m, 1 - 1.2 * m, e * k);
+    aimMix(r, 'uArmR', -0.2 + 0.25 * m, -0.6 + 0.25 * m, 0.8 + 0.2 * m, e * k); aimMix(r, 'lArmR', 0.5 + 0.35 * m - tw, 0.25 + 0.75 * m, 1 - 1.15 * m, e * k);      // (the same way to the mouth as nibble's: it went to her forehead)
+   
     h.hide = u > 0.62; c.headExtra = { yaw: 0, pitch: (0.35 * un - 0.1 * m + (u > 0.66 ? Math.sin(t * 9) * 0.04 : 0)) * e * k }; } },
   leaflets: { dur: 5.5, who: ['joan'], sit: true, prop2: 'leaflets', line: 'leaflets', lineP: 0.3, pose(c, r, u, e, t) { const k = band(u, 0.08, 0.9), f = Math.sin(t * 6);
     aimMix(r, 'uArmL', 0.25, -0.6, 0.8, e * k); aimMix(r, 'lArmL', -0.35, 0.25, 1, e * k); aimMix(r, 'uArmR', -0.2, -0.6, 0.8, e * k); aimMix(r, 'lArmR', 0.3 + 0.15 * f, 0.3, 1, e * k);
@@ -160,9 +156,6 @@ export const HABITS = {
     aimMix(r, 'uArmL', 0.22, -0.8, 0.55, e * k); aimMix(r, 'lArmL', -0.5, 0.25 + j, 1, e * k); aimMix(r, 'uArmR', -0.22, -0.8, 0.55, e * k); aimMix(r, 'lArmR', 0.5, 0.25 + j2, 1, e * k);
     c.headExtra = { yaw: 0, pitch: 0.5 * e * k }; } },
   // SOPHIE AND CHARLI
-  selfie: { dur: 4.2, who: ['sophie', 'charli'], prop: 'phone', face: true, line: 'selfie', lineP: 0.5, pose(c, r, u, e, t, h) { const k = band(u, 0.1, 0.88);
-    aimMix(r, 'uArmR', -0.4, 0.55, 0.75, e * k); aimMix(r, 'lArmR', -0.1, 0.4, 1, e * k); aimMix(r, 'uArmL', 0.8, -0.6, -0.1, e * k); aimMix(r, 'lArmL', -0.7, -0.6, 0.1, e * k);
-    h.flash = u > 0.62 && u < 0.67; c.headExtra = { yaw: -0.15 * e * k, pitch: -0.2 * e * k }; } },
   scroll: { dur: 6, who: ['sophie', 'charli', 'tommy', 'jimmy'], sit: true, prop: 'phone', pose: phonePose },
   cheers: { dur: 3.6, who: ['sophie', 'charli', 'karen', 'lisa', 'paul', 'michael'], sit: true, prop: 'flute', line: 'cheers', lineP: 0.6, lineAt: 0.35, pose(c, r, u, e, t, h) { const k = band(u, 0.08, 0.9), up = band(u, 0.3, 0.55, 0.1); h.tilt = band(u, 0.62, 0.8, 0.06) * e; if (h.tilt > 0.01) { aimMix(r, 'uArmR', -0.2, -0.3, 1, h.tilt); aimMix(r, 'lArmR', 0.35, 0.95, -0.2, h.tilt); c.headExtra = { yaw: 0, pitch: -0.2 * h.tilt }; }
     aimMix(r, 'uArmR', -0.3, -0.4 + 0.75 * up, 0.9, e * k); aimMix(r, 'lArmR', -0.1, 0.35 + 0.6 * up, 1 - 0.5 * up, e * k); } },
@@ -568,7 +561,6 @@ export function pumpFits(budget = 1) {
       const K = j.G.kind && !res.failed && keptFits(j.r); if (K) { K.fits[j.G.kind + ' ' + j.n] = packFit(res.value); K.more = true; } if (!FITQ.length) saveFits(); }
   }
 }
-const OLD_SCANS = new Set(['karen', 'charli', 'tommy', 'paul']);
 export class Habits {
   constructor(g) { this.g = g; }
   teddyNear(c, d) { const td = this.g.teddy; return !!td && !td.carriedBy && Math.hypot(td.x - c.rag.root.x, td.z - c.rag.root.z) < d; }
@@ -603,7 +595,6 @@ export class Habits {
     if (d.need && !d.need(c, this)) return false;
     if (c.habit) this.stop(c);
     const h = c.habit = { kind, d, t0: c.t, dur: (opts.dur || d.dur) / ((c.def && c.def.habitSpeed) || 1), ...opts };      // (habitSpeed: Nan does everything quick)
-    c._oldK = null; c._oldT = undefined;      // (the older scans' elbow, below: from nothing again)
     d.start && d.start(c, h, this);
     if (d.line && !d.lineAt && Math.random() < (d.lineP ?? 0.5)) sayB(c, d.line);
     return true;
@@ -653,17 +644,6 @@ export class Habits {
     const ramp = h.dur >= 1.6 ? 0.55 : 0.45, e0 = Math.max(0, Math.min(1, u * h.dur / ramp, (1 - u) * h.dur / ramp)), e = c.motion ? smA(0, 1, e0) : e0; BD = h.dur;      // (eased in and out over ~0.45 s: with the live layer, an S-curve with a wind-up and a settle)
     if (c.speakT > 0 && !h.keep) { /* talking: their hands go with the talking (talkPose runs after this) */ }
     h.d.pose(c, r, u, c.motion ? e : Math.max(0, e), t, h, this);
-    // (the older scans (Karen, Charli, Tommy, Paul) can't take an arm right up over the head: the elbow's kept down, the forearm
-    // still up, for a wave or a stretch or a glass raised)
-    if (OLD_SCANS.has(c.id) && h.kind !== 'point' && !h.d.up && !h.d.mv) { const dt = Math.min(0.1, Math.max(0, t - (c._oldT ?? t))), ko = c._oldK || (c._oldK = [0, 0, 0, 0]), kr = 1 - Math.exp(-dt * 9); c._oldT = t;
-      for (let i = 0; i < 2; i++) { const sd = i ? 'R' : 'L';      // (a point is held about level, which they can do)
-        const n = 'uArm' + sd, d = _ax.copy(r.parts[n].def.dir).applyQuaternion(r.pose[n]), g = i ? -1 : 1, ln = 'lArm' + sd, f = _p.copy(r.parts[ln].def.dir).applyQuaternion(r.pose[ln]);
-        const k0 = Math.min(1, Math.max(0, (d.y + 0.1) / 0.25)), up = Math.min(1, Math.max(0, (f.y + 0.35) / 0.3)), kt = k0 * k0 * (3 - 2 * k0), kut = kt * up * up * (3 - 2 * up);
-        // (how much of it, eased over time as well (~0.1 s): taken straight from where the arm was each frame, the elbow was
-        //  yanked down the moment the arm crossed level, a jolt at the hand on the way up and again on the way down)
-        ko[i] += (kt - ko[i]) * kr; ko[i + 2] += (kut - ko[i + 2]) * kr; const k = ko[i], ku = ko[i + 2];
-        if (k > 0.001) { _q.copy(r.pose[n]); r.aim(n, g * 0.22, -0.9, 0.38); r.pose[n].copy(_q.slerp(r.pose[n], k)); }
-        if (ku > 0.001) { _q.copy(r.pose[ln]); r.aim(ln, g * 0.12, 0.85, 0.5); r.pose[ln].copy(_q.slerp(r.pose[ln], ku)); } } }
     // the hands round what they're holding
     const d = h.d, ee = Math.max(0, e) * (u > 0.04 && u < 0.96 && !h.hide ? 1 : 0), pk = h.prop || d.prop;
     if (pk) { const m = this.prop(c, pk), G = npcGripFor(m, pk); if (G.method && !d.two) fitFor(r, 'lArmR', m, G, true); gripArm(r, 'lArmR', G, ee, (pk === 'mug' || pk === 'mugE' || pk === 'flute' || h.drink) && c.habit && c.habit.tilt ? c.habit.tilt * 1.15 : 0); if (d.two || G.both) gripArm(r, 'lArmL', G, ee); }
