@@ -1,0 +1,2 @@
+geoq 26s 0 sandybay geo 547 tex 334 prog 150 heap 55.8 left from before 0 (forgotten 0), pictures 0
+geoq 106s 1 tewkes geo 641 tex 331 prog 261 heap 62.0 left from before 0 (forgotten 0), pictures 0
