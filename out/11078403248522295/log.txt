@@ -1,1 +1,13 @@
 TIPVR 14s in
+TIPVR 38s none {"drawMs":8.2,"draws":403,"tris":2174207,"updateMs":0,"worst":0.1,"k":0,"two":0,"lights":2,"softened":0}
+TIPVR 38s six {"drawMs":11.4,"draws":418,"tris":2497204,"updateMs":0.1,"worst":3.5,"k":0.99,"two":3,"lights":2,"softened":29}
+TIPVR 38s none again {"drawMs":15.1,"draws":403,"tris":2209817,"updateMs":0,"worst":0.1,"k":0,"two":0,"lights":2,"softened":0}
+TIPVR 38s six again {"drawMs":10.3,"draws":418,"tris":2497204,"updateMs":0.1,"worst":0.3,"k":0.99,"two":3,"lights":2,"softened":29}
+TIPVR 38s after {"softened":0,"root":false,"ring":false,"late":{"sofar":14,"waiting":0,"missed":["MeshStandardMaterial Mesh","MeshStandardMaterial Mesh","MeshBasicMaterial Mesh","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite"]}}
+TIPVR 55s e0 true true [ null, null, null ]
+TIPVR 64s e6 true true [ 'lisa', 'joan', 'tommy' ]
+TIPVR 72s v0
+TIPVR 77s v1
+TIPVR 81s v3
+TIPVR 85s v6
+TIPVR 85s PROBLEMS 1 warning sharper: strips could not be checked
