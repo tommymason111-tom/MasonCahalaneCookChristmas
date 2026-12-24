@@ -1,0 +1,2 @@
+nv_r_nav_juke 13s juke {"driving":true,"at":[4.7,8.56,1.57],"here":true,"now":{"turn":null,"icon":"flag","dist":"","does":"You're here","road":"Nan's house","then":"","left":"","time":"","on":"Wave Road","said":false},"to":0}
+nv_r_nav_juke 13s club {"to":1,"len":311.1,"turns":["right - 98","left Oakside 106","left - 238"],"now":{"turn":{"at":98.02140910723897,"kind":"right","name":-1,"x":-93.3,"z":9.6,"rung":false},"icon":"round","dist":"","does":"Turn round","road":"when you can","then":"","left":"310 m","time":"1 min","on":"Wave Road","said":false}}
