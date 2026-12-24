@@ -1,8 +1,0 @@
-i2 38s OK  the kitchen finger at 215 370 on CANVAS then on true 1  off true
-i2 40s OK  the shower room basin finger at 215 370 on CANVAS then on true 1 hot 0.64 off true
-i2 41s OK  the shower finger at 215 370 on CANVAS then on true 1  off true
-i2 44s OK  the bath's cold tap finger at 215 370 on CANVAS then on true 1  off true
-i2 45s OK  the bath's hot tap finger at 215 370 on CANVAS then on true 1  off true
-i2 47s OK  the bathroom basin finger at 215 369 on CANVAS then on true 1 hot 0.64 off true
-i2 48s OK  the outside tap finger at 215 370 on CANVAS then on true 1  off true
-i2 48s PROBLEMS 1 warning sharper: strips could not be checked

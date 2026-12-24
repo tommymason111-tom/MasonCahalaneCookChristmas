@@ -1,0 +1,10 @@
+BAR 42s cars: 213
+BAR 42s kinds: "pc-car-3,pc-car-2,pc-car-4,pc-car-1"
+BAR 42s tried: 213
+BAR 42s gap at the sides: {"n":254,"least":0.2,"middle":0.2,"9in10":0.2,"most":1.26}
+BAR 42s gap at the ends: {"n":399,"least":0.2,"middle":0.2,"9in10":0.2,"most":0.2}
+BAR 42s to the driver's handle: {"n":213,"least":0.74,"middle":0.89,"9in10":0.89,"most":0.93}
+BAR 42s driver's door out of reach: 0
+BAR 42s bad: []
+BAR 42s homes: {"n":4697,"least":0.22,"middle":0.22,"9in10":0.22,"most":1.03}
+BAR 42s no errors
