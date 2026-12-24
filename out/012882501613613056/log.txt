@@ -1,0 +1,27 @@
+SN_s2 21s visit 1: ready at 9084 ms, pressed 1199 ms on, everybody in at NaN (from the press), sent before ready 618 MB, between ready and the press 33 MB, in the 10 s after 416 MB, longest step 151 ms, over 60: 10, longest task 303
+SN_s2 21s    +59 ms: 77 ms step, sent nothing big
+SN_s2 21s    +2062 ms: 98 ms step, sent nothing big
+SN_s2 21s    +2214 ms: 144 ms step, sent nothing big
+SN_s2 21s    +3940 ms: 65 ms step, sent nothing big
+SN_s2 21s    +4041 ms: 100 ms step, sent nothing big
+SN_s2 21s    +6048 ms: 61 ms step, sent nothing big
+SN_s2 21s    +6159 ms: 86 ms step, sent nothing big
+SN_s2 21s    +7193 ms: 79 ms step, sent nothing big
+SN_s2 21s    +8038 ms: 110 ms step, sent nothing big
+SN_s2 21s    +9951 ms: 151 ms step, sent nothing big
+SN_s2 21s    came in, after the press: lisa 2.2, joan 4.0, charli 6.2, karen 8.0, paul 10.1
+SN_s2 21s    marks {"photos":5092,"ready":9084,"family":9188,"in-lisa":9190,"in-joan":11536,"in-charli":13657,"in-karen":15599,"in-paul":17619,"in-michael":19359}
+SN_s2 41s visit 2: ready at 7938 ms, pressed 1314 ms on, everybody in at NaN (from the press), sent before ready 618 MB, between ready and the press 189 MB, in the 10 s after 452 MB, longest step 165 ms, over 60: 7, longest task 362
+SN_s2 41s    +8 ms: 82 ms step, sent 4MB 1024x1024 ImageBitmap 3ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:35787/js/xmas main.js 199]
+SN_s2 41s    +3598 ms: 65 ms step, sent nothing big
+SN_s2 41s    +4048 ms: 165 ms step, sent nothing big
+SN_s2 41s    +6356 ms: 64 ms step, sent nothing big
+SN_s2 41s    +6441 ms: 108 ms step, sent nothing big
+SN_s2 41s    +8328 ms: 62 ms step, sent nothing big
+SN_s2 41s    +8411 ms: 113 ms step, sent nothing big
+SN_s2 41s    came in, after the press: lisa -0.5, joan 0.3, charli 1.1, karen 2.1, paul 2.6, michael 4.0, sophie 6.4, jimmy 8.5
+SN_s2 61s visit 3: ready at 8302 ms, pressed 1303 ms on, everybody in at 7691 (from the press), sent before ready 618 MB, between ready and the press 193 MB, in the 10 s after 566 MB, longest step 66 ms, over 60: 1, longest task 372
+SN_s2 61s    +10027 ms: 66 ms step, sent nothing big
+SN_s2 61s    came in, after the press: lisa -0.4, joan 0.1, charli 1.0, karen 1.3, paul 1.9, michael 2.3, sophie 2.8, jimmy 3.2
+SN_s2 61s    marks {"photos":5359,"ready":8302,"family":8397,"in-lisa":8401,"in-joan":8608,"in-charli":9114,"in-karen":9421,"in-paul":9718,"in-michael":9977,"in-sophie":10062,"in-jimmy":10315,"photos-late":12837,"details":17287,"all-in":17296}
+SN_s2 61s no errors
