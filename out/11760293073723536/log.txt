@@ -1,3 +1,406 @@
 pgQ 26s {"game":true,"hooked":true,"d":"1.15","button":false,"npc":[]}
 pgQ 26s SAYS sharper: strips could not be checked
 pgQ 26s card ["Who are you playing?","","Lisa","Nan","Charli","Karen","Paul","Michael","Sophie","Jimmy","Two of us, taking turns","Just knocking about"]
+pgQ 148s 443s OBJ Michael's go: reds, 6 left.
+452s SHOT michael first red potted red 
+452s TOAST Michael pots one. Michael goes again.
+452s   turn 1 shots 1 cols yellow/red left {"red":5,"yellow":7} win 
+453s michael SAYS Straight through the letterbox.
+453s OBJ Michael's go: reds, 5 left.
+463s SHOT michael first black potted - 
+463s TOAST Foul! Michael hit the black first. You get two shots.
+463s   turn 0 shots 2 cols yellow/red left {"red":5,"yellow":7} win 
+463s michael SAYS Wrong address. Two to you.
+465s OBJ Your go. You're yellows, 7 left. Two shots.
+467s SHOT me first yellow potted yellow 
+467s TOAST Good pot! Another shot.
+467s   turn 0 shots 2 cols yellow/red left {"red":5,"yellow":6} win 
+467s michael SAYS Oh, that's first class!
+467s OBJ Your go. You're yellows, 6 left. Two shots.
+470s SHOT me first yellow potted - 
+470s TOAST One more shot.
+470s   turn 0 shots 1 cols yellow/red left {"red":5,"yellow":6} win 
+471s OBJ Your go. You're yellows, 6 left.
+474s SHOT me first yellow potted yellow 
+474s TOAST Good pot! Another shot.
+474s   turn 0 shots 1 cols yellow/red left {"red":5,"yellow":5} win 
+474s OBJ Your go. You're yellows, 5 left.
+478s SHOT me first yellow potted yellow 
+478s TOAST Good pot! Another shot.
+478s   turn 0 shots 1 cols yellow/red left {"red":5,"yellow":4} win 
+478s OBJ Your go. You're yellows, 4 left.
+482s SHOT me first yellow potted yellow 
+482s TOAST Good pot! Another shot.
+482s   turn 0 shots 1 cols yellow/red left {"red":5,"yellow":3} win 
+483s OBJ Your go. You're yellows, 3 left.
+485s SHOT me first yellow potted yellow 
+485s TOAST Good pot! Another shot.
+485s   turn 0 shots 1 cols yellow/red left {"red":5,"yellow":2} win 
+485s michael SAYS Oh, that's first class!
+485s OBJ Your go. You're yellows, 2 left.
+491s SHOT me first yellow potted - 
+491s TOAST Michael's go.
+491s   turn 1 shots 1 cols yellow/red left {"red":5,"yellow":2} win 
+492s OBJ Michael's go: reds, 5 left.
+502s SHOT michael first red potted - 
+502s TOAST Your go.
+502s   turn 0 shots 1 cols yellow/red left {"red":5,"yellow":2} win 
+503s OBJ Your go. You're yellows, 2 left.
+509s SHOT me first yellow potted yellow 
+509s TOAST Good pot! Another shot.
+509s   turn 0 shots 1 cols yellow/red left {"red":5,"yellow":1} win 
+509s OBJ Your go. You're yellows, 1 left.
+515s SHOT me first yellow potted - 
+515s TOAST Michael's go.
+515s   turn 1 shots 1 cols yellow/red left {"red":5,"yellow":1} win 
+516s OBJ Michael's go: reds, 5 left.
+526s SHOT michael first red potted - 
+526s TOAST Your go.
+526s   turn 0 shots 1 cols yellow/red left {"red":5,"yellow":1} win 
+527s michael SAYS Return to sender.
+528s OBJ Your go. You're yellows, 1 left.
+532s SHOT me first yellow potted - 
+532s TOAST Michael's go.
+532s   turn 1 shots 1 cols yellow/red left {"red":5,"yellow":1} win 
+533s OBJ Michael's go: reds, 5 left.
+540s michael SAYS wobble
+543s SHOT michael first red potted - 
+543s TOAST Your go.
+543s   turn 0 shots 1 cols yellow/red left {"red":5,"yellow":1} win 
+544s OBJ Your go. You're yellows, 1 left.
+547s michael SAYS full
+549s SHOT me first yellow potted - 
+549s TOAST Michael's go.
+549s   turn 1 shots 1 cols yellow/red left {"red":5,"yellow":1} win 
+551s OBJ Michael's go: reds, 5 left.
+559s michael SAYS bigDog
+560s SHOT michael first red potted red 
+560s TOAST Michael pots one. Michael goes again.
+560s   turn 1 shots 1 cols yellow/red left {"red":4,"yellow":1} win 
+561s OBJ Michael's go: reds, 4 left.
+567s michael SAYS wobble
+569s SHOT michael first red potted red 
+569s TOAST Michael pots one. Michael goes again.
+569s   turn 1 shots 1 cols yellow/red left {"red":3,"yellow":1} win 
+570s OBJ Michael's go: reds, 3 left.
+581s SHOT michael first red potted - 
+581s TOAST Your go.
+581s   turn 0 shots 1 cols yellow/red left {"red":3,"yellow":1} win 
+581s michael SAYS Return to sender.
+582s OBJ Your go. You're yellows, 1 left.
+586s SHOT me first yellow potted - 
+586s TOAST Michael's go.
+586s   turn 1 shots 1 cols yellow/red left {"red":3,"yellow":1} win 
+587s OBJ Michael's go: reds, 3 left.
+596s SHOT michael first red potted - 
+596s TOAST Your go.
+596s   turn 0 shots 1 cols yellow/red left {"red":3,"yellow":1} win 
+597s OBJ Your go. You're yellows, 1 left.
+601s SHOT me first yellow potted - 
+601s TOAST Michael's go.
+601s   turn 1 shots 1 cols yellow/red left {"red":3,"yellow":1} win 
+602s michael SAYS watch
+602s OBJ Michael's go: reds, 3 left.
+611s SHOT michael first red potted - 
+611s TOAST Your go.
+611s   turn 0 shots 1 cols yellow/red left {"red":3,"yellow":1} win 
+611s michael SAYS Sorry, you were out.
+612s OBJ Your go. You're yellows, 1 left.
+616s SHOT me first yellow potted - WHITE IN
+616s TOAST Foul! The white went in. Michael gets two shots.
+616s   turn 1 shots 2 cols yellow/red left {"red":3,"yellow":1} win 
+616s michael SAYS Two? That's next-day delivery.
+618s OBJ Michael's go: reds, 3 left. Two shots.
+624s michael SAYS wobble
+628s SHOT michael first red potted - 
+628s TOAST Michael has one more shot.
+628s   turn 1 shots 1 cols yellow/red left {"red":3,"yellow":1} win 
+629s OBJ Michael's go: reds, 3 left.
+639s SHOT michael first red potted - 
+639s TOAST Your go.
+639s   turn 0 shots 1 cols yellow/red left {"red":3,"yellow":1} win 
+640s michael SAYS Return to sender.
+640s OBJ Your go. You're yellows, 1 left.
+645s michael SAYS wobble
+646s SHOT me first yellow potted - 
+646s TOAST Michael's go.
+646s   turn 1 shots 1 cols yellow/red left {"red":3,"yellow":1} win 
+647s OBJ Michael's go: reds, 3 left.
+656s SHOT michael first red potted - 
+656s TOAST Your go.
+656s   turn 0 shots 1 cols yellow/red left {"red":3,"yellow":1} win 
+657s OBJ Your go. You're yellows, 1 left.
+660s michael SAYS wobble
+662s SHOT me first yellow potted - 
+662s TOAST Michael's go.
+662s   turn 1 shots 1 cols yellow/red left {"red":3,"yellow":1} win 
+663s OBJ Michael's go: reds, 3 left.
+672s SHOT michael first red potted red 
+672s TOAST Michael pots one. Michael goes again.
+672s   turn 1 shots 1 cols yellow/red left {"red":2,"yellow":1} win 
+673s OBJ Michael's go: reds, 2 left.
+681s SHOT michael first red potted - 
+681s TOAST Your go.
+681s   turn 0 shots 1 cols yellow/red left {"red":2,"yellow":1} win 
+682s OBJ Your go. You're yellows, 1 left.
+684s michael SAYS wobble
+687s SHOT me first yellow potted - 
+687s TOAST Michael's go.
+687s   turn 1 shots 1 cols yellow/red left {"red":2,"yellow":1} win 
+688s OBJ Michael's go: reds, 2 left.
+697s SHOT michael first red potted - 
+697s TOAST Your go.
+697s   turn 0 shots 1 cols yellow/red left {"red":2,"yellow":1} win 
+698s michael SAYS Return to sender.
+698s OBJ Your go. You're yellows, 1 left.
+698s michael SAYS wobble
+703s SHOT me first black potted - 
+703s TOAST Foul! You hit the black first. Michael gets two shots.
+703s   turn 1 shots 2 cols yellow/red left {"red":2,"yellow":1} win 
+703s michael SAYS Two? That's next-day delivery.
+705s OBJ Michael's go: reds, 2 left. Two shots.
+716s SHOT michael first  potted - 
+716s TOAST Foul! Michael didn't hit anything. You get two shots.
+716s   turn 0 shots 2 cols yellow/red left {"red":2,"yellow":1} win 
+716s michael SAYS Wrong address. Two to you.
+718s OBJ Your go. You're yellows, 1 left. Two shots.
+718s michael SAYS wobble
+720s SHOT me first yellow potted yellow 
+720s TOAST Just the black now! Pot it to win.
+720s   turn 0 shots 2 cols yellow/red left {"red":2,"yellow":0} win 
+720s michael SAYS Oh, that's first class!
+720s OBJ Your go. Pot the black to win! Two shots.
+726s SHOT me first black potted - 
+726s TOAST One more shot.
+726s   turn 0 shots 1 cols yellow/red left {"red":2,"yellow":0} win 
+727s OBJ Your go. Pot the black to win!
+731s SHOT me first black potted - 
+731s TOAST Michael's go.
+731s   turn 1 shots 1 cols yellow/red left {"red":2,"yellow":0} win 
+732s OBJ Michael's go: reds, 2 left.
+740s SHOT michael first red potted - 
+740s TOAST Your go.
+740s   turn 0 shots 1 cols yellow/red left {"red":2,"yellow":0} win 
+740s michael SAYS Sorry, you were out.
+741s OBJ Your go. Pot the black to win!
+744s michael SAYS wobble
+744s SHOT me first black potted black WHITE IN
+744s   turn 0 shots 1 cols yellow/red left {"red":2,"yellow":0} win 1
+744s TOAST Michael wins! The black and the white! Bad luck.
+744s OBJ 
+745s michael SAYS I won! Where's Lisa? LISA!
+748s OBJ You break. Hit it hard!
+754s SHOT me first red potted - 
+754s TOAST Michael's go.
+754s   turn 1 shots 1 cols / left {"red":7,"yellow":7} win 
+755s OBJ Michael's go.
+765s SHOT michael first yellow potted yellow 
+765s TOAST Michael's yellows! So you're reds. Michael's go, still.
+765s   turn 1 shots 1 cols red/yellow left {"red":7,"yellow":6} win 
+767s OBJ Michael's go: yellows, 6 left.
+778s SHOT michael first yellow potted - 
+778s TOAST Your go.
+778s   turn 0 shots 1 cols red/yellow left {"red":7,"yellow":6} win 
+778s michael SAYS Return to sender.
+779s OBJ Your go. You're reds, 7 left.
+781s SHOT me first red potted red 
+781s TOAST Good pot! Another shot.
+781s   turn 0 shots 1 cols red/yellow left {"red":6,"yellow":6} win 
+781s michael SAYS Smashing shot!
+782s OBJ Your go. You're reds, 6 left.
+786s SHOT me first red potted - 
+786s TOAST Michael's go.
+786s   turn 1 shots 1 cols red/yellow left {"red":6,"yellow":6} win 
+787s OBJ Michael's go: yellows, 6 left.
+796s SHOT michael first yellow potted - 
+796s TOAST Your go.
+796s   turn 0 shots 1 cols red/yellow left {"red":6,"yellow":6} win 
+797s OBJ Your go. You're reds, 6 left.
+801s SHOT me first red potted - 
+801s TOAST Michael's go.
+801s   turn 1 shots 1 cols red/yellow left {"red":6,"yellow":6} win 
+802s OBJ Michael's go: yellows, 6 left.
+808s SHOT michael first yellow potted yellow WHITE IN
+808s TOAST Foul! The white went in. You get two shots.
+808s   turn 0 shots 2 cols red/yellow left {"red":6,"yellow":5} win 
+808s michael SAYS Wrong address. Two to you.
+810s OBJ Your go. You're reds, 6 left. Two shots. Move the white if you like: behind the line.
+811s white put down -0.18 -0.62
+815s SHOT me first red potted - 
+815s TOAST One more shot.
+815s   turn 0 shots 1 cols red/yellow left {"red":6,"yellow":5} win 
+815s OBJ Your go. You're reds, 6 left.
+819s SHOT me first red potted - 
+819s TOAST Michael's go.
+819s   turn 1 shots 1 cols red/yellow left {"red":6,"yellow":5} win 
+820s OBJ Michael's go: yellows, 5 left.
+829s SHOT michael first yellow potted yellow 
+829s TOAST Michael pots one. Michael goes again.
+829s   turn 1 shots 1 cols red/yellow left {"red":6,"yellow":4} win 
+830s OBJ Michael's go: yellows, 4 left.
+838s SHOT michael first yellow potted - 
+838s TOAST Your go.
+838s   turn 0 shots 1 cols red/yellow left {"red":6,"yellow":4} win 
+838s michael SAYS Sorry, you were out.
+839s OBJ Your go. You're reds, 6 left.
+843s SHOT me first red potted - 
+843s TOAST Michael's go.
+843s   turn 1 shots 1 cols red/yellow left {"red":6,"yellow":4} win 
+844s OBJ Michael's go: yellows, 4 left.
+852s SHOT michael first yellow potted - 
+852s TOAST Your go.
+852s   turn 0 shots 1 cols red/yellow left {"red":6,"yellow":4} win 
+852s michael SAYS Return to sender.
+853s OBJ Your go. You're reds, 6 left.
+855s SHOT me first red potted red 
+855s TOAST Good pot! Another shot.
+855s   turn 0 shots 1 cols red/yellow left {"red":5,"yellow":4} win 
+856s michael SAYS Oh, that's first class!
+856s OBJ Your go. You're reds, 5 left.
+860s SHOT me first red potted - 
+860s TOAST Michael's go.
+860s   turn 1 shots 1 cols red/yellow left {"red":5,"yellow":4} win 
+862s OBJ Michael's go: yellows, 4 left.
+870s SHOT michael first yellow potted - 
+870s TOAST Your go.
+870s   turn 0 shots 1 cols red/yellow left {"red":5,"yellow":4} win 
+870s michael SAYS Return to sender.
+871s OBJ Your go. You're reds, 5 left.
+875s michael SAYS watch
+875s SHOT me first red potted red 
+875s TOAST Good pot! Another shot.
+875s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+876s OBJ Your go. You're reds, 4 left.
+881s SHOT me first red potted - 
+881s TOAST Michael's go.
+881s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+882s OBJ Michael's go: yellows, 4 left.
+890s SHOT michael first yellow potted - 
+890s TOAST Your go.
+890s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+890s michael SAYS Return to sender.
+891s OBJ Your go. You're reds, 4 left.
+892s michael SAYS wobble
+895s SHOT me first red potted - 
+895s TOAST Michael's go.
+895s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+896s OBJ Michael's go: yellows, 4 left.
+904s michael SAYS bigDog
+907s SHOT michael first yellow potted - 
+907s TOAST Your go.
+907s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+908s OBJ Your go. You're reds, 4 left.
+913s SHOT me first red potted - 
+913s TOAST Michael's go.
+913s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+915s OBJ Michael's go: yellows, 4 left.
+924s SHOT michael first yellow potted - 
+924s TOAST Your go.
+924s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+924s michael SAYS Return to sender.
+925s OBJ Your go. You're reds, 4 left.
+929s SHOT me first red potted - WHITE IN
+929s TOAST Foul! The white went in. Michael gets two shots.
+929s   turn 1 shots 2 cols red/yellow left {"red":4,"yellow":4} win 
+929s michael SAYS Two? That's next-day delivery.
+931s OBJ Michael's go: yellows, 4 left. Two shots.
+943s SHOT michael first yellow potted - 
+943s TOAST Michael has one more shot.
+943s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+943s michael SAYS Sorry, you were out.
+944s OBJ Michael's go: yellows, 4 left.
+947s michael SAYS wobble
+953s SHOT michael first yellow potted - 
+953s TOAST Your go.
+953s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+954s michael SAYS Sorry, you were out.
+954s OBJ Your go. You're reds, 4 left.
+959s SHOT me first red potted - WHITE IN
+959s TOAST Foul! The white went in. Michael gets two shots.
+959s   turn 1 shots 2 cols red/yellow left {"red":4,"yellow":4} win 
+959s michael SAYS Two? That's next-day delivery.
+961s OBJ Michael's go: yellows, 4 left. Two shots.
+969s SHOT michael first yellow potted - WHITE IN
+969s TOAST Foul! The white went in. You get two shots.
+969s   turn 0 shots 2 cols red/yellow left {"red":4,"yellow":4} win 
+970s michael SAYS Wrong address. Two to you.
+971s OBJ Your go. You're reds, 4 left. Two shots. Move the white if you like: behind the line.
+972s white put down -0.07 -0.79
+972s SHOT me first red potted red 
+972s TOAST Good pot! Another shot.
+972s   turn 0 shots 2 cols red/yellow left {"red":3,"yellow":4} win 
+973s OBJ Your go. You're reds, 3 left. Two shots.
+976s SHOT me first red potted - 
+976s TOAST One more shot.
+976s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":4} win 
+976s OBJ Your go. You're reds, 3 left.
+982s SHOT me first red potted - 
+982s TOAST Michael's go.
+982s   turn 1 shots 1 cols red/yellow left {"red":3,"yellow":4} win 
+983s OBJ Michael's go: yellows, 4 left.
+990s SHOT michael first yellow potted yellow 
+990s TOAST Michael pots one. Michael goes again.
+990s   turn 1 shots 1 cols red/yellow left {"red":3,"yellow":3} win 
+990s michael SAYS Signed for!
+991s OBJ Michael's go: yellows, 3 left.
+999s SHOT michael first yellow potted yellow 
+999s TOAST Michael pots one. Michael goes again.
+999s   turn 1 shots 1 cols red/yellow left {"red":3,"yellow":2} win 
+1000s OBJ Michael's go: yellows, 2 left.
+1010s SHOT michael first yellow potted - 
+1010s TOAST Your go.
+1010s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":2} win 
+1011s OBJ Your go. You're reds, 3 left.
+1015s SHOT me first red potted red 
+1015s TOAST Good pot! Another shot.
+1015s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":2} win 
+1015s OBJ Your go. You're reds, 2 left.
+1019s SHOT me first red potted - 
+1019s TOAST Michael's go.
+1019s   turn 1 shots 1 cols red/yellow left {"red":2,"yellow":2} win 
+1020s OBJ Michael's go: yellows, 2 left.
+1028s michael SAYS wobble
+1029s SHOT michael first yellow potted yellow 
+1029s TOAST Michael pots one. Michael goes again.
+1029s   turn 1 shots 1 cols red/yellow left {"red":2,"yellow":1} win 
+1030s OBJ Michael's go: yellows, 1 left.
+1041s SHOT michael first yellow potted yellow 
+1041s TOAST Just the black now! Michael's on the black.
+1041s   turn 1 shots 1 cols red/yellow left {"red":2,"yellow":0} win 
+1042s OBJ Michael's go: on the black.
+1051s SHOT michael first red potted - WHITE IN
+1051s TOAST Foul! The white went in. You get two shots.
+1051s   turn 0 shots 2 cols red/yellow left {"red":2,"yellow":0} win 
+1051s michael SAYS Wrong address. Two to you.
+1053s OBJ Your go. You're reds, 2 left. Two shots. Move the white if you like: behind the line.
+1054s white put down -0.31 -0.66
+1057s SHOT me first red potted - 
+1057s TOAST One more shot.
+1057s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":0} win 
+1058s OBJ Your go. You're reds, 2 left.
+1063s SHOT me first red potted - 
+1063s TOAST Michael's go.
+1063s   turn 1 shots 1 cols red/yellow left {"red":2,"yellow":0} win 
+1064s OBJ Michael's go: on the black.
+1074s SHOT michael first black potted - 
+1074s TOAST Your go.
+1074s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":0} win 
+1075s OBJ Your go. You're reds, 2 left.
+1077s michael SAYS wobble
+1081s SHOT me first red potted red 
+1081s TOAST Good pot! Another shot.
+1081s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":0} win 
+1081s OBJ Your go. You're reds, 1 left.
+1086s SHOT me first red potted red 
+1086s TOAST Just the black now! Pot it to win.
+1086s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":0} win 
+1087s michael SAYS Smashing shot!
+1087s OBJ Your go. Pot the black to win!
+1093s SHOT me first black potted black 
+1093s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":0} win 0
+1093s TOAST You win! You potted the black. Get in!
+1093s OBJ 
+1094s michael SAYS Well played! Same time next Christmas?
+pgQ 148s {"frames":3,"shots":139,"mine":73,"picked":true,"t":1096.8999999996597,"inTable":0,"farOff":0.18,"longest":11.5,"slowest":232.9,"name":"michael","after":{"on":false,"leaving":0,"game":false,"turn":null,"shut":true,"obj":"","ladder":"{\"Michael\":2,\"Tommy\":1}","skill":"{\"tommy\":{\"at\":0.35,\"n\":3}}","who":{"at":["7.0","-2.2"],"state":"idle","own":["room","personalityPose","walkMul"],"stick":true,"shot":false,"inside":true,"later":"0.18"}}}
+pgQ 148s page errors 0
+pgQ 148s PROBLEMS 1 warning sharper: strips could not be checked
