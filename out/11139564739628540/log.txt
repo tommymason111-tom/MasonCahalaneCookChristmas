@@ -1,2 +1,8 @@
 palm 11s in
 palm 11s joan ["ask","chocask","palm faces 0.31,0.87,-0.38"]
+palm 23s pic joan
+palm 25s michael ["ask","chocask","palm faces 0.72,-0.38,-0.58"]
+palm 29s pic michael
+palm 30s paul ["ask","chocask","palm faces 0.35,0.93,-0.11"]
+palm 33s pic paul
+palm 33s PROBLEMS 1 warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound

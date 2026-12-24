@@ -1,8 +1,0 @@
-ST 47s in
-ST 50s extras 1
-ST 50s == statues
-ST 50s {"n":32,"kinds":{"meerkat":13,"heron":7,"eagle":7,"lion":5},"box":{"x0":-2.916859901987952,"x1":18.437538250085222,"z0":13.671086644796036,"z1":23.982775524713823},"scale":1,"meshes":["717:86951","716:68803","715:30549"],"okN":true}
-ST 55s {"nearest":13.29,"kerb":13,"out":[["dist",7,"fwd",[0,-0.22,0.98]],[0,"moved",14,"far",0.37,"told",0],[1,"moved",18,"far",0.65,"told",1],[2,"moved",22,"far",0.91,"told",1],[3,"moved",22,"far",1.03,"told",1],[4,"moved",22,"far",1.12,"told",1],[5,"moved",23,"far",1.12,"told",1],[6,"moved",27,"far",1.12,"told",1]],"bad":0,"movedSeen":0,"over":[],"told":["🗿 | Did those statues just move? | They only do it when you're not looking..."],"minz":13.362210191898797,"pen":13.35,"blk":true}
-ST 56s {"homeIn":1,"worst":0,"told":["🗿 | All back in their places | You must have been seeing things."],"going":false,"rest":149,"again":14,"reset":[0,0]}
-ST 57s {"indoors":true,"d":14.7,"going":false,"moved":0,"told":0}
-ST 57s PROBLEMS 1 warning sharper: strips could not be checked
