@@ -4,3 +4,26 @@ ui1-insets 54s bar:pop:toast bar here near true
 ui1-insets 55s   390x844 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump bar-act
 ui1-insets 64s   375x667 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump bar-act
 ui1-insets 68s   667x375 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump bar-act
+ui1-insets 71s   844x390 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump bar-act
+ui1-insets 72s bar:making:toast:ask:dials bar here near true
+ui1-insets 73s   390x844 hud-pause hud-toast stick btn-sprint btn-zoom btn-grab btn-jump bar-card bar-act ask-yes ask-no
+ui1-insets 76s   375x667 hud-pause hud-toast stick btn-sprint btn-zoom btn-grab btn-jump bar-card bar-act ask-yes ask-no
+ui1-insets 76s     OVER: hud-toast x ask-yes* 96x19 [16,216,359,298] [85,279,181,333] ; hud-toast x ask-no* 96x19 [16,216,359,298] [195,279,291,333]
+ui1-insets 77s   667x375 hud-pause hud-toast stick btn-sprint btn-zoom btn-grab btn-jump bar-card bar-act ask-yes ask-no
+ui1-insets 77s     OVER: hud-toast x bar-card* 231x59 [126,10,542,69] [311,8,591,165]
+ui1-insets 79s   844x390 hud-pause hud-toast stick btn-sprint btn-zoom btn-grab btn-jump bar-card bar-act ask-yes ask-no
+ui1-insets 79s     OVER: hud-toast x bar-card* 245x59 [214,10,630,69] [385,8,715,150]
+ui1-insets 81s drive:toast:dials:hint driving true
+ui1-insets 82s   390x844 hud-pause hud-toast stick btn-eat btn-sit hint satnav
+ui1-insets 86s   375x667 hud-pause hud-toast stick btn-eat btn-sit hint satnav
+ui1-insets 87s   667x375 hud-pause hud-toast stick btn-eat btn-sit hint satnav
+ui1-insets 94s   844x390 hud-pause hud-toast stick btn-eat btn-sit hint satnav
+ui1-insets 96s drive:chase:toast driving true
+ui1-insets 97s   390x844 hud-pause hud-toast stick btn-eat btn-sit satnav
+ui1-insets 99s   375x667 hud-pause hud-toast stick btn-eat btn-sit satnav
+ui1-insets 101s   667x375 hud-pause hud-toast stick btn-eat btn-sit satnav
+ui1-insets 103s   844x390 hud-pause hud-toast stick btn-eat btn-sit satnav
+ui1-insets 105s PROBLEMS 4 warning sharper: strips could not be checked
+   bar:making:toast:ask:dials 375x667 2 over
+   bar:making:toast:ask:dials 667x375 1 over
+   bar:making:toast:ask:dials 844x390 1 over
