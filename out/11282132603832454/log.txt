@@ -1,0 +1,6 @@
+ui1-no 22s in sandybayroam
+ui1-no 24s SAYS sharper: strips could not be checked
+ui1-no 27s SAYS sharper: strips could not be checked
+ui1-no 44s bar:pop:toast bar here near true
+ui1-no 45s   390x844 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump bar-act
+ui1-no 55s   375x667 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump bar-act
