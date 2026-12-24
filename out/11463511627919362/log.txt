@@ -1,7 +1,0 @@
-ab-iphone 24s old in
-ab-iphone 29s SAYS sharper: strips could not be checked
-ab-iphone 45s new in
-ab-iphone 86s park {"old":{"x":0,"z":9.5,"npc":["hettie","len","ivy"],"cast":8,"bar":"away","tris":2,"calls":1},"new":{"x":0,"z":9.5,"npc":["hettie","len"],"cast":8,"bar":"away","tris":2,"calls":1}}
-ab-iphone 149s park old moving it on: middle 2.80 mean of quickest 90% 2.78 95th 5.70 99th 9.10 most 17.50 | drawing: middle 6.20 mean of quickest 90% 6.13 95th 11.50 99th 15.40 most 48.50
-ab-iphone 149s park new moving it on: middle 2.50 mean of quickest 90% 2.48 95th 5.80 99th 9.30 most 16.20 | drawing: middle 5.30 mean of quickest 90% 5.38 95th 10.80 99th 14.70 most 26.70
-ab-iphone 149s PROBLEMS 1 warning sharper: strips could not be checked
