@@ -1,0 +1,2 @@
+CTO1 27s SAYS sharper: strips could not be checked
+CTO1 35s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors"],"ms":9497}
