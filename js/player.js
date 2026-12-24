@@ -337,10 +337,11 @@ export class Player {
     if (k >= 1) { this.seatAnim = null; if (a.up) this.clampHead(); }
   }
 
+  // (moon { g, up(player) }: on the moon, for a minute. Down slower, and how hard you push off. xmas/extras/cheats.js)
   // JUMP: a little hop. On a screen it's the view that goes up; in a headset it's you and your room (hop(), and not as high: 40 cm is plenty with your feet on the carpet)
-  jump() { if (this.jumpY > 0 || this.seat || this.seatAnim || this.drive || this.menuLock || this.stunned) return false; this.jumpV = this.flatMode ? 3.3 : 2.8; this.jumpY = 0.0001; return true; }
+  jump() { if (this.jumpY > 0 || this.seat || this.seatAnim || this.drive || this.menuLock || this.stunned) return false; this.jumpV = this.moon ? this.moon.up(this) : this.flatMode ? 3.3 : 2.8; this.jumpY = 0.0001; return true; }
   hop(dt) {
-    if (!(this.jumpY > 0) && !this.hopY) return; if (this.jumpY > 0) { this.jumpV -= 9.8 * dt; this.jumpY = this.seat || this.seatAnim || this.drive ? 0 : Math.max(0, this.jumpY + this.jumpV * dt); if (!this.jumpY) { this.jumpV = 0; for (const h of this.hands) h.pulse && h.pulse(0.35, 40); this.onLand && this.onLand(); } }
+    if (!(this.jumpY > 0) && !this.hopY) return; if (this.jumpY > 0) { this.jumpV -= (this.moon ? this.moon.g : 9.8) * dt; this.jumpY = this.seat || this.seatAnim || this.drive ? 0 : Math.max(0, this.jumpY + this.jumpV * dt); if (!this.jumpY) { this.jumpV = 0; for (const h of this.hands) h.pulse && h.pulse(0.35, 40); this.onLand && this.onLand(); } }
     const y = this.jumpY || 0; this.rig.position.y += y - (this.hopY || 0); this.hopY = y; }
 
   updateHand(h, dt, t) {
@@ -659,7 +660,7 @@ export class Player {
     if (this.zoomLean > 0.001) { const f = new THREE.Vector3(0, 0, -1).applyEuler(this.camera.rotation); this.camera.position.addScaledVector(f, this.zoomLean); }
     const mx = this.flatMove.x, mz = this.flatMove.z, moving = Math.abs(mx) > 0.05 || Math.abs(mz) > 0.05;
     if (this.seat && !this.drive && Math.hypot(mx, mz) > 0.35) this.standUp();      // (walk off: up out of the seat)
-    if (this.jumpY > 0) { this.jumpV -= 9.8 * dt; this.jumpY += this.jumpV * dt; if (this.jumpY <= 0) { this.jumpY = 0; this.jumpV = 0; this.landK = 1; this.onLand && this.onLand(); } this.camera.position.y += this.jumpY; }
+    if (this.jumpY > 0) { this.jumpV -= (this.moon ? this.moon.g : 9.8) * dt; this.jumpY += this.jumpV * dt; if (this.jumpY <= 0) { this.jumpY = 0; this.jumpV = 0; this.landK = 1; this.onLand && this.onLand(); } this.camera.position.y += this.jumpY; }
     if (this.landK > 0.002) { this.landK *= Math.exp(-dt * 7); if (this.headBob !== false) this.camera.position.y -= 0.045 * this.landK * Math.min(1, (1 - this.landK) * 6 + 0.3); } else this.landK = 0;      // (landing: the knees give, the view dips and settles)
     if (this.windup) { this.windup.t += dt; if (this.windup.t >= 0.1) this.releaseThrow(this.windup.power); }
     if (this.seat || this.seatAnim) { this.viewBob(dt, 0); this.placeFlatHand(dt, t); return; }
