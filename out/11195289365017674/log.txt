@@ -1,2 +1,0 @@
-nphtw 26s bmw ["Nearly there","Nan's house","40 m",12]
-nphtw 34s PROBLEMS 1 warning sharper: strips could not be checked
