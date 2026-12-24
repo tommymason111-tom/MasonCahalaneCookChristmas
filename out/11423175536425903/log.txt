@@ -1,0 +1,4 @@
+ck-six 58s ready true cops true in 31699 ms
+ck-six 58s shots,loadMs,way,auto,step,pic
+ck-six 110s round 1 ["air",8] ["🏠 Menu",null,"off",0,3,false] errors 0
+ck-six 111s after 1 {"heap":543,"geo":448,"tex":241,"prog":165,"kids":579,"dom":2398,"bodies":185}
