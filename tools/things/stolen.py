@@ -1,10 +1,11 @@
-# THE CARS YOU CAN STEAL (the dream): each of the neighbours' parked cars (parked.py) made again with its windows cut out, a driver's door that opens, a window that
-# breaks, an inside and a glove box, for js/xmas/dream/steal.js.
+# THE CARS YOU CAN STEAL (the dream): each of the neighbours' parked cars (parked.py) made again with its windows cut out, front doors that open, windows that
+# break, an inside and a glove box, for js/xmas/dream/steal.js.
 #   run.sh stolen.py [1 2 3 4]      -> assets/dream/car<n>.tex (one for each shape: only the one you're stealing is fetched)
 # NOTHING IS PAINTED HERE: the outside wears the parked car's own picture (parked.py's three straight views fit a shape with any number of triangles, so when the parked one
 # is swapped for this there's no jump in size, place or colour), and the inside is one of the family's (carsin.py, its shape and picture), moved and squeezed to fit under this
 # car's glass, less its roof and pillars: those are the inside of this car's own shell, so they fit its windows to the millimetre. Both pictures are in the game already.
 #   the pieces, each its own shape:  body  door (its outside)  card (the door's inside)  in  lid (the glove box's)  steer  wheel  glass  win (the driver's window)
+# (door / card / win are the driver's; the passenger's are the same ones the other way round: the holes in body and in are both there)
 # Its parts are in the game's own axes about the car's middle on the road (x, up, front +z), but door / card / win about the door's hinge, and lid about its own.
 import os, sys, json, math, re
 import numpy as np
@@ -121,9 +122,9 @@ class Shell:
         """the driver's door (his side is -x): its outline is the shut lines the picture has, and round the window's frame above them"""
         o, B, st0 = s.o, s.B, cars.straight(0); f, m = ([(q - st0, z) for q, z in o[k]] for k in ('door_f', 'door_m')); zb = f[-1][1] + .022; low = Polygon([(y, z) for y, z in f if z > zb] + [(f[-1][0], zb), (m[-1][0], zb)] + [(y, z) for y, z in m[::-1] if z > zb]).buffer(0); fr = s.wf['win_f'].buffer(.031, join_style='round'); top = fr.intersection(Polygon([(-3, float(B.belt(0)) - .02), (3, float(B.belt(0)) - .02), (3, 2), (-3, 2)]))
         s.door = unary_union([low, top]).buffer(.012).buffer(-.024).buffer(.012); s.door = s.door if s.door.geom_type == 'Polygon' else max(s.door.geoms, key=lambda g: g.area); s.zb = zb
-        side = lambda H: ((H.flat()[:, 0] < -.2) | (np.abs(H.P[:, :, 2].mean(1) - B.belt(H.P[:, :, 1].mean(1))) < .07)) & (H.P[:, :, 0].max(1) < -.35); L = s.half.mirror(); s.skin, L = cut(L, s.door, [1, 2], side(L)); r = s.rims.mirror(); c = r.P.mean(1); inn = np.array([s.door.contains(Point(q[1:])) for q in c]) & (c[:, 0] < -.35); s.skinrim, r2 = r.at(inn), r.at(~inn); s.L = L; s.R = s.half; s.allrims = s.rims.add(r2)
+        side = lambda H: ((H.flat()[:, 0] < -.2) | (np.abs(H.P[:, :, 2].mean(1) - B.belt(H.P[:, :, 1].mean(1))) < .07)) & (H.P[:, :, 0].max(1) < -.35); L = s.half.mirror(); s.skin, L = cut(L, s.door, [1, 2], side(L)); r = s.rims.mirror(); c = r.P.mean(1); inn = np.array([s.door.contains(Point(q[1:])) for q in c]) & (c[:, 0] < -.35); s.skinrim, r2 = r.at(inn), r.at(~inn); s.L = L; s.R = L.mirror(); s.allrims = r2.mirror().add(r2)
         # .. the bodywork's own edge round the hole, folded in
-        Lr = rim(L, s.door, [1, 2], side(L)); deep = lambda p, n: p + (.085 if p[2] < s.B.belt(p[1]) else .040) * np.array([1, 0, 0]); s.jamb = wall([e for e in Lr if e[0][2] < s.B.belt(e[0][1])], deep, s.sw('paint')).add(wall([e for e in Lr if e[0][2] >= s.B.belt(e[0][1])], deep, s.sw('gloss'))); s.edge = rim(s.skin, s.door, [1, 2], side(s.skin))
+        Lr = rim(L, s.door, [1, 2], side(L)); deep = lambda p, n: p + (.085 if p[2] < s.B.belt(p[1]) else .040) * np.array([1, 0, 0]); s.jamb = wall([e for e in Lr if e[0][2] < s.B.belt(e[0][1])], deep, s.sw('paint')).add(wall([e for e in Lr if e[0][2] >= s.B.belt(e[0][1])], deep, s.sw('gloss'))); s.jamb = s.jamb.add(s.jamb.mirror()); s.edge = rim(s.skin, s.door, [1, 2], side(s.skin))      # (the passenger's door is the driver's seen in a mirror: steal_car.js. So the hole for it is as well)
         yf = s.door.bounds[0]; q = s.B.bare.side(yf + .05, .75); s.hinge = np.array([-(q[0] - .055), yf + .035, 0.0])      # (it swings about a line just inside its front edge)
     def liner(s, uvf):
         """the inside of the shell above the belt line: its roof lining and pillars, 3 cm in. (one for the car, one for the frame of the driver's door)"""
@@ -161,14 +162,15 @@ class Cabin:
             else: P = np.stack([xmap(x, y), s.ymap(y), z + dz], -1)
             h = Heap(P, q.N, q.U)
             if kind == 'door' and m[0] < 0: card.append(h)
+            elif kind == 'door': pass      # (the passenger's: the driver's again, the other way round)
             else: o.append(h)
         main = max(card, key=len); fl = lambda p, n: np.array([-float(B.bare.side(p[1], max(p[2], sh.zb))[0]) + .070, p[1], max(p[2], sh.zb + .01)]); k = np.array(KEY(main.P)).reshape(-1, 3, 3); E = {(tuple(q[a]), tuple(q[(a + 1) % 3])): (main.P[i, a], main.P[i, (a + 1) % 3], None, None) for i, q in enumerate(k) for a in range(3)}; E = [e for q, e in E.items() if q[::-1] not in E and q[0] != q[1]]; s.uvdark_ = s.uvdark(); card.append(wall(E, fl, s.uvdark_, True)); card.append(wall(E, fl, s.uvdark_))      # (its edges, back to the door's own panel)
         s.H = o[0].add(*o[1:]); s.card = card[0].add(*card[1:]); s.eye = [float(xmap(np.array(b['eye'][0]), np.array(-.3))), b['eye'][1] + s.dq, b['eye'][2] + dz]; s.x = s.eye[0] - b['eye'][0]
         s.roofuv(H, lab); s.glove(); zf = b['belt'](0) * 0 + min(q.P[..., 2].min() for q in c if np.ptp(q.P[..., 0]) > 1.4 and np.ptp(q.P[..., 1]) > 1.5) + dz + .004; ys = np.linspace(-.93 + dy, s.ymap(1.30), 12)      # (the sills: what you'd see down the side of the seats, under the doors' cards)
         for sg in (-1, 1):
             for ya, yb in zip(ys, ys[1:]):
-                X = [(.64 * sg, sg * (float(B.bare.side(y, .35)[0]) - (.080 if sg < 0 and f0 - .3 < y < f1 + .3 else .045))) for y in (ya, yb)]; Q = [(X[0][0], ya, zf), (X[0][1], ya, zf), (X[1][1], yb, zf), (X[1][0], yb, zf)]; s.H = s.H.add(quad(*(Q if sg > 0 else Q[::-1]), s.dark))
-                if sg < 0 and f0 - .08 < (ya + yb) / 2 < f1 + .08: Q = [(X[0][1], ya, zf), (X[0][1], ya, sh.zb - .01), (X[1][1], yb, sh.zb - .01), (X[1][1], yb, zf)]; s.H = s.H.add(quad(*Q, s.dark))
+                X = [(.64 * sg, sg * (float(B.bare.side(y, .35)[0]) - (.080 if f0 - .3 < y < f1 + .3 else .045))) for y in (ya, yb)]; Q = [(X[0][0], ya, zf), (X[0][1], ya, zf), (X[1][1], yb, zf), (X[1][0], yb, zf)]; s.H = s.H.add(quad(*(Q if sg > 0 else Q[::-1]), s.dark))
+                if f0 - .08 < (ya + yb) / 2 < f1 + .08: Q = [(X[0][1], ya, zf), (X[0][1], ya, sh.zb - .01), (X[1][1], yb, sh.zb - .01), (X[1][1], yb, zf)]; s.H = s.H.add(quad(*(Q if sg < 0 else Q[::-1]), s.dark))
     def move(s, p): return np.array([float(s.xmap(np.array(float(p[0])), np.array(float(p[1])))), float(s.ymap(p[1])), p[2] + s.dz])      # (where one of the old one's spots is now)
     def roofuv(s, H, lab):
         """a plain bit of that one's roof lining, for this one's to wear"""
@@ -202,7 +204,7 @@ def game(P): return np.stack([P[..., 0], P[..., 2], -P[..., 1]], -1)
 def make(n):
     sh = Shell(n); cab = Cabin(sh, FROM[n]); sp, car = sh.sp, sh.car; sw = sh.sw; T3 = lambda T: Heap(*T.all()); near = True; out = {}
     side, one = pk.bits(car, True); hd = {}; S_ = T3(side); lab = joined(S_); y0, y1, z, k = sh.C['handles'][0]; c = S_.P.mean(1); isf = (np.abs(c[:, 1] - (y0 + y1) / 2) < .12) & (np.abs(c[:, 2] - z) < .04); fh = S_.at(isf).mirror(); mir = T3(pk.mirror(car, True)); mirL = mir.mirror()
-    body = sh.L.add(sh.R, sh.allrims, sh.jamb, S_, S_.at(~isf).mirror(), mir, T3(one), T3(pk.plates(car, True)))
+    body = sh.L.add(sh.R, sh.allrims, sh.jamb, S_.at(~isf), S_.at(~isf).mirror(), T3(one), T3(pk.plates(car, True)))
     lin, dlin = sh.liner(cab.uvf); inn = cab.H.add(lin)
     # its own screen's off (what it said was for whoever's car it was made for: the sat nav's put over it once you're in)
     said, (tl, yw, w_, h_) = told(FROM[n])
@@ -212,9 +214,9 @@ def make(n):
     belt = sh.B.belt; inw = lambda p, n: p + np.array([.074 if p[2] < belt(p[1]) - .01 else .030, 0, 0]); up = lambda e: e[0][2] >= belt(e[0][1]); door = sh.skin.add(wall([e for e in sh.edge if not up(e)], inw, sw('paint')), wall([e for e in sh.edge if up(e)], inw, sw('gloss')), sh.skinrim, fh, mirL)
     pan = sh.skin.back(); w = pan.P[..., 2] < belt(pan.P[..., 1]) - .01; pan = pan.at(w.all(1)); pan.P = pan.P + np.array([.072, 0, 0]); pan.U = np.broadcast_to(cab.dark, pan.U.shape).copy(); card = cab.card.add(pan, dlin)
     G = [(sh.G[k], c) for k, c in (('win_r', '#1d2524'), ('win_q', '#1d2524'), ('ws', '#26302e'), ('bw', '#0c0e0f')) if k in sh.G]; AL = dict(win_r=.42, win_q=.46, ws=.22, bw=.62); gl = []
-    for k in ('win_f', 'win_r', 'win_q', 'ws', 'bw'):
+    for k in ('win_r', 'win_q', 'ws', 'bw'):
         if k not in sh.G: continue
-        g = sh.G[k]; g = Heap(g.P - g.N * .006, g.N, g.U); col = dict(ws='#26302e', bw='#0c0e0f').get(k, '#1d2524'); al = dict(AL, win_f=.40)[k]; both = [g.mirror()] if k == 'win_f' else []; gl.append((g.add(g.mirror()) if k != 'win_f' else g, col, al))
+        g = sh.G[k]; g = Heap(g.P - g.N * .006, g.N, g.U); col = dict(ws='#26302e', bw='#0c0e0f').get(k, '#1d2524'); al = AL[k]; gl.append((g.add(g.mirror()), col, al))
     win = sh.G['win_f'].mirror(); win = Heap(win.P - win.N * .006, win.N, win.U)
     W = T3(pk.wheel(car, True, sh.spokes)); W = Heap(W.P * (-1, -1, 1), W.N * (-1, -1, 1), W.U)      # (its face to -x, as drive.js turns them)
     h, lh = sh.hinge, cab.lidhinge; pic, base = f'pc-car-{n}', FROM[n]

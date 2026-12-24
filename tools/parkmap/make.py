@@ -696,6 +696,21 @@ bridges = L['road'].buffer(0.01); wetsea = sea.difference(L['sand'].buffer(5)); 
 walls = unary_union([wallp.difference(unary_union(stepway)), *stepside, apron.difference(unary_union(stepway)), *pipes])
 OUR = [b for b in Q['builds'] + Q['whites'] if b not in Q['driveclub']]; m = raster([p for h in H for p in h['solid']] + OUR + Q['solidclub'] + carsolid + polys(GSOL)) | raster([streams]) | raster([wetsea]) | raster([walls]) | raster([L['pool']]) | ~raster([limit]); walk = field(m); say('to walk')
 m = raster([p.buffer(0.05) for h in H for p in h['solid']] + Q['builds'] + Q['whites'] + carsolid + polys(GSOL) + [streams.buffer(0.35), wetsea, wallF.buffer(1.0, cap_style='flat'), apron, *pipes, L['pool'], box(NAN[0], NAN[1], NAN[2], 7.3)] + [Point(p[0], p[1]).buffer(max(0.18, p[2]), quad_segs=4) for p in posts]) | ~raster([limit]) | raster([L['sand']]); drive = field(m); say('to drive')
+# What stops YOU (park.js push), to the centimetre: walk's a drawing in quarter-metre squares, everything on it a bit fat and a quarter of a metre over, and you were stopped by thin air up to a metre from a car. So it's only for the family, the
+# police and Teddy now. For you the homes and the cars are their own boxes (park.js knows them), a garden's walls, sheds and fences are too (SOL: each square has the ones that reach it), and only what's no box (the hedges round
+# the park, the club's buildings, the streams, the sea wall, the pool) is still how far off it is every half a metre (REST): measured, not drawn
+from shapely import contains_xy
+RESTU = unary_union(OUR + Q['solidclub'] + [hedged, streams, wetsea, walls, L['pool']]); prepare(RESTU); prepare(limit)
+segs = lambda g: [LineString(c) for p in polys(g) for r_ in (p.exterior, *p.interiors) for c in zip(list(r_.coords)[:-1], list(r_.coords)[1:])]; RT, LT = STRtree(segs(RESTU)), STRtree(segs(limit))
+def rest(ox, oz):
+    u = np.arange(NG) * GR - CELL / 2; X, Z = (a.ravel() for a in np.meshgrid(ox + u, oz + u)); pt = points(X, Z); out = np.full(len(pt), 6.35)
+    for T, inn in ((RT, contains_xy(RESTU, X, Z)), (LT, ~contains_xy(limit, X, Z))):
+        d = np.full(len(pt), 6.35); (q, _), far_ = T.query_nearest(pt, max_distance=6.35, return_distance=True, all_matches=False); d[q] = far_; out = np.minimum(out, np.where(inn, -d, d))
+    return np.clip(np.round(out / 0.05), -127, 127).astype(np.int8).reshape(NG, NG)
+SOL = []
+for g in GD['solids']:
+    c = np.array(g.exterior.coords)[:4]; assert len(g.exterior.coords) == 5, len(g.exterior.coords); e, f = c[1] - c[0], c[2] - c[1]; m = c.mean(0); h_ = min(((math.hypot((a[0] + b[0]) / 2 - m[0], (a[1] + b[1]) / 2 - m[1]), y_) for a, b, _, y_ in GD['walls']), default=(9, 0)); SOL.append((m[0], m[1], math.atan2(-e[1], e[0]), math.hypot(*e), math.hypot(*f), h_[1] if h_[0] < 0.3 else 1.1))
+say('to walk right up to:', len(SOL), 'garden walls, sheds and boxes')
 # ================================================================ written out
 os.makedirs(OUT, exist_ok=True)
 for f in os.listdir(OUT):
@@ -718,9 +733,9 @@ for (i, j) in allk:
         near_ = cell.buffer(70); beach_, sea_ = beach.intersection(near_), sea.intersection(near_); pt = points(g[:, 0], g[:, 1]); on = (distance(pt, beach_) < 3) & (np.abs(hh) < 0.004); hh = np.where(on, fall(g[:, 0], g[:, 1]), hh); hh = np.where((distance(pt, sea_) if not sea_.is_empty else np.full(len(pt), 9)) < 0.01, -1.2, hh)
     if sandy or np.abs(hh).max() > 0.004: up = np.clip(np.round(hh / 0.02), -127, 127).astype(np.int8)
     hs = [[rr(h['x'] - ox), rr(h['z'] - oz), rr(h['ry'], 4), h['des'], h['key'], h['num'], h['col'], h['ds'], h['i']] for h in H if math.floor(h['x'] / CELL + 0.5) == i and math.floor(h['z'] / CELL + 0.5) == j]
-    head = dict(v=nv, i=len(ix), n=[len(M.L['f']), len(M.L['c']), len(M.L['n'])], homes=hs, ids=ids, t=[[ids.index(t[0]), rr(t[1] - ox), rr(t[2] - oz), rr(t[3]), rr(t[4]), t[5]] for t in bykey.get((i, j), [])], posts=[[rr(p[0] - ox), rr(p[1] - oz), p[2]] for p in byp.get((i, j), [])], up=up is not None, walls=[[rr((A[0] + B[0]) / 2 - ox), rr((A[1] + B[1]) / 2 - oz), rr(math.atan2(-(B[1] - A[1]), B[0] - A[0]), 4), rr(math.dist(A, B)), rr(t_), y_] for A, B, t_, y_ in GD['walls'] if abs(i) <= 1 and abs(j) <= 1 and math.floor((A[0] + B[0]) / 2 / CELL + 0.5) == i and math.floor((A[1] + B[1]) / 2 / CELL + 0.5) == j])
+    head = dict(v=nv, i=len(ix), n=[len(M.L['f']), len(M.L['c']), len(M.L['n'])], homes=hs, ids=ids, t=[[ids.index(t[0]), rr(t[1] - ox), rr(t[2] - oz), rr(t[3]), rr(t[4]), t[5]] for t in bykey.get((i, j), [])], posts=[[rr(p[0] - ox), rr(p[1] - oz), p[2]] for p in byp.get((i, j), [])], up=up is not None, rest=1, sol=[[rr(q[0] - ox), rr(q[1] - oz), rr(q[2], 4), rr(q[3]), rr(q[4]), rr(q[5])] for q in SOL if max(abs(q[0] - ox), abs(q[1] - oz)) < CELL / 2 + 0.6 + math.hypot(q[3], q[4]) / 2], walls=[[rr((A[0] + B[0]) / 2 - ox), rr((A[1] + B[1]) / 2 - oz), rr(math.atan2(-(B[1] - A[1]), B[0] - A[0]), 4), rr(math.dist(A, B)), rr(t_), y_] for A, B, t_, y_ in GD['walls'] if abs(i) <= 1 and abs(j) <= 1 and math.floor((A[0] + B[0]) / 2 / CELL + 0.5) == i and math.floor((A[1] + B[1]) / 2 / CELL + 0.5) == j])
     H0 = json.dumps(head, separators=(',', ':')).encode(); H0 += b' ' * (-(len(H0) + 4) % 4); pad4 = lambda b: b + b'\0' * (-len(b) % 4)
-    raw = struct.pack('<I', len(H0)) + H0 + pad4(a.tobytes()) + pad4(uv.astype(np.int16).tobytes()) + pad4(ix.tobytes()) + pad4(nr.tobytes()) + pad4(lc.tobytes()) + pad4(w.tobytes()) + pad4(d.tobytes()) + pad4(kd.tobytes()) + (pad4(up.tobytes()) if up is not None else b'')
+    raw = struct.pack('<I', len(H0)) + H0 + pad4(a.tobytes()) + pad4(uv.astype(np.int16).tobytes()) + pad4(ix.tobytes()) + pad4(nr.tobytes()) + pad4(lc.tobytes()) + pad4(w.tobytes()) + pad4(d.tobytes()) + pad4(kd.tobytes()) + (pad4(up.tobytes()) if up is not None else b'') + pad4(rest(ox, oz).tobytes())
     z = gzip.compress(raw, 9, mtime=0); fn = f'{i}_{j}.{hashlib.sha256(z).hexdigest()[:8]}.sq'; open(os.path.join(OUT, fn), 'wb').write(z); index[f'{i},{j}'] = fn; total += len(z); tv += nv; ti += len(ix) // 3; tf += len(M.L['f']) // 3; tn += len(M.L['n']) // 3
 water = []      # the water, one piece each: rings
 wm = Mesh(0, 0)

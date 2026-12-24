@@ -5,7 +5,7 @@
 //   startPark()                  begin fetching what's round Nan's
 //   const P = await openPark(scene, { x, z })      the squares round (x, z), ready to look at
 //   P.update(dt, cam)            each picture: squares ahead of you come in (one at most in any picture), ones left well behind go
-//   P.push(at, r)                keeps somebody at { x, z } out of whatever's solid out there (true: it moved them)
+//   P.push(at, r, up, rc)        keeps you at { x, z } out of whatever's solid out there (true: it moved you): r off it, rc off a car, up how high you're stood (park_near.js)
 //   P.road(x, z)                 how far inside where a car can go (less than 0: off it)
 //   P.height(x, z)               the ground: the beach falls away, the steps go over the sea wall
 //   P.bounce(p, v, r)            something thrown: off the homes and walls, and never off the edge of the map
@@ -24,7 +24,7 @@ import { BUILDS, DOORS, doors, startBuilds, loadBuilds, buildMesh, forgetBuilds 
 import * as things from '../things.js'; import { windWeights } from '../wind.js';
 import { step, onLeave } from '../pace.js'; import { PHONE } from '../quality.js';
 import { waterMaterial } from './outdoor.js';
-import { shade, SUN } from './outsun.js';
+import { shade, SUN } from './outsun.js'; import { Near } from './park_near.js';
 import { farShore } from './bay.js';
 import { posy, tuft, mown, farCar, POSIES } from './park_bits.js';
 import MAP from './parkmap.js';
@@ -68,6 +68,7 @@ class Square {
     g.setAttribute('lay', new THREE.InterleavedBufferAttribute(ib, 1, 0)); g.setAttribute('part', new THREE.InterleavedBufferAttribute(ib, 1, 1)); g.setIndex(new THREE.BufferAttribute(I.slice(), 1));
     g.boundingBox = new THREE.Box3(new THREE.Vector3(-HALF - 8, y0, -HALF - 8), new THREE.Vector3(HALF + 8, y1, HALF + 8)); g.boundingSphere = g.boundingBox.getBoundingSphere(new THREE.Sphere());
     const m = this.mesh = new THREE.Mesh(g, PM.material()); m.name = 'park ground'; m.position.set(this.x, 0, this.z); m.receiveShadow = true; m.matrixAutoUpdate = false; m.updateMatrix(); m.userData.park = true; m.raycast = () => {};
+    this.rest = H.rest ? take(Int8Array, NG * NG).slice() : this.walk; this.sol = (H.sol || []).map(([dx, dz, ry, w, d, h]) => ({ x: this.x + dx, z: this.z + dz, c: Math.cos(ry), s: Math.sin(ry), x0: -w / 2, x1: w / 2, z0: -d / 2, z1: d / 2, y1: h, base: 0 }));      // (what stops you: how far off whatever's no box is, and the gardens' walls and sheds: park_near.js)
     this.n = H.n; this.close = true; this.fine(false); this.walls = H.walls.map(([dx, dz, ry, w, d, h]) => ({ x: this.x + dx, z: this.z + dz, ry, w, d, h })); this.home = Math.abs(i) <= 1 && Math.abs(j) <= 1; if (!this.home) m.userData.live = true;      // (the ones Nan's home stands in are part of the house to the rest of the game: what things land on, where decorations go. Kept for good)
     this.homes = H.homes.map(([dx, dz, ...r]) => home(this.x + dx, this.z + dz, ...r));
     this.things = []; for (const [t, dx, dz, ry, k, tint] of H.t) for (const q of thing(H.ids[t], this.x + dx, this.z + dz, ry, k, tint)) { q.big = /^pc-car/.test(q.id); q.tree = /^op-(tree|grass|shrub)|^pk-/.test(q.id); if (q.tree) { q.ry = ry; q.tint = tint; q.sort = /shrub/.test(q.id) ? 'shrub' : /grass/.test(q.id) ? 'grass' : 'tree'; } if (this.up) q.y = (q.y || 0) + this.high(q.x, q.z); this.things.push(q); } this.posts = H.posts.map(([dx, dz, r]) => ({ x: this.x + dx, z: this.z + dz, r })); this.boxes = SOLIDS.filter(b => Math.abs(b.x - this.x) < HALF + b.r + 1.5 && Math.abs(b.z - this.z) < HALF + b.r + 1.5);
@@ -142,7 +143,7 @@ class Quads { constructor(n) { this.p = []; this.n = []; this.u = []; this.i = [
 // ---------------------------------------------------------------- the park
 const _d = new THREE.Vector3(), _w = new THREE.Vector3(), G2 = [0, 0];
 export class Park {
-  constructor(scene) {
+  constructor(scene) { this.stops = new Near(this);
     this.scene = scene; this.sq = new Map(); this.coming = new Map(); this.ready = []; this.rows = new Map(); this.many = new Map(); this.t = 0; this.at = { x: 1e9, z: 1e9, a: 99, up: false }; this.dead = false; this.dirty = false; this.own = []; this.built = null; this.stats = { homes: 0, things: 0, looks: 0 };
     const R = this.root = new THREE.Group(); R.name = 'park'; R.userData.live = true; R.matrixAutoUpdate = false; scene.add(R);
     const [a, b, c, d] = [0, 1, 2, 3].map(i => [MAP.page[i * 2], MAP.page[i * 2 + 1]]), xs = [a, b, c, d].map(p => p[0]), zs = [a, b, c, d].map(p => p[1]); this.outer = { x0: Math.min(...xs) + MAP.limit, x1: Math.max(...xs) - MAP.limit, z0: Math.min(...zs) + MAP.limit, z1: Math.max(...zs) - MAP.limit };
@@ -241,13 +242,14 @@ export class Park {
   field(which, x, z) { const i = Math.floor(x / CELL + 0.5), j = Math.floor(z / CELL + 0.5), k = K(i, j), s = this.last && this.last.k === k ? this.last.s : this.sq.get(k); if (!s) return null; if (!this.last || this.last.k !== k) this.last = { k, s };
     const F = s[which], u = Math.min(NG - 1.001, Math.max(0, (x - s.x + HALF) / GR)), v = Math.min(NG - 1.001, Math.max(0, (z - s.z + HALF) / GR)), a = u | 0, b = v | 0, p = u - a, q = v - b, o = b * NG + a; return ((F[o] * (1 - p) + F[o + 1] * p) * (1 - q) + (F[o + NG] * (1 - p) + F[o + NG + 1] * p) * q) * 0.05; }
   slope(which, x, z) { const e = 0.3, a = this.field(which, x + e, z), b = this.field(which, x - e, z), c = this.field(which, x, z + e), d = this.field(which, x, z - e); if (a === null || b === null || c === null || d === null) return null; const gx = a - b, gz = c - d, l = Math.hypot(gx, gz); if (l < 1e-4) return null; G2[0] = gx / l; G2[1] = gz / l; return G2; }
-  push(at, r = 0.22) { let moved = false; const B = this.outer; const cx = Math.min(B.x1, Math.max(B.x0, at.x)), cz = Math.min(B.z1, Math.max(B.z0, at.z)); if (cx !== at.x || cz !== at.z) { at.x = cx; at.z = cz; moved = true; }
+  push(at, r = 0.22, up = 0, rc = r) { let moved = false; const B = this.outer; const cx = Math.min(B.x1, Math.max(B.x0, at.x)), cz = Math.min(B.z1, Math.max(B.z0, at.z)); if (cx !== at.x || cz !== at.z) { at.x = cx; at.z = cz; moved = true; }
     if (this.club && this.club.inside(at.x, at.z, 0.3)) { this.club.push(at, r); (this.good || (this.good = {})).x = at.x; this.good.z = at.z; return true; }
     if (this.field('walk', at.x, at.z) === null) { const g = this.good; if (g && Math.hypot(at.x - g.x, at.z - g.z) < 3) { at.x = g.x; at.z = g.z; return true; } this.good = null; return moved; }      // (that square's not here yet: a moment)
-    for (let n = 0; n < 5; n++) { const f = this.field('walk', at.x, at.z); if (f === null || f >= r) break; const g = this.slope('walk', at.x, at.z); if (!g) break; const q = Math.min(1.5, r - f + 0.004); at.x += g[0] * q; at.z += g[1] * q; moved = true; }
+    for (let n = 0; n < 5; n++) { const f = this.field('rest', at.x, at.z); if (f === null || f >= r) break; const g = this.slope('rest', at.x, at.z); if (!g) break; const q = Math.min(1.5, r - f + 0.004); at.x += g[0] * q; at.z += g[1] * q; moved = true; }
     const s = this.last && this.last.s; if (s) for (const p of s.posts) { const dx = at.x - p.x, dz = at.z - p.z, R = r + p.r, q = dx * dx + dz * dz; if (q < R * R && q > 1e-8) { const d = Math.sqrt(q); at.x = p.x + dx / d * R; at.z = p.z + dz / d * R; moved = true; } }
     if (s) for (const b of s.boxes) { if (b.door && b.door.open > 0.3) continue; const dx = at.x - b.x, dz = at.z - b.z; if (dx * dx + dz * dz > (b.r + r) ** 2) continue; const lx = dx * b.c - dz * b.s, lz = dx * b.s + dz * b.c, hw = b.w / 2, hd = b.d / 2, nx = Math.min(hw, Math.max(-hw, lx)), nz = Math.min(hd, Math.max(-hd, lz)), ex = lx - nx, ez = lz - nz, d = Math.hypot(ex, ez); if (d >= r) continue;
       let ux, uz; if (d > 1e-5) { ux = nx + ex / d * r; uz = nz + ez / d * r; } else if (hw - Math.abs(lx) < hd - Math.abs(lz)) { ux = Math.sign(lx || 1) * (hw + r); uz = lz; } else { ux = lx; uz = Math.sign(lz || 1) * (hd + r); } at.x = b.x + ux * b.c + uz * b.s; at.z = b.z - ux * b.s + uz * b.c; moved = true; }
+    if (this.stops.push(at, r, up, rc)) moved = true;
     (this.good || (this.good = {})).x = at.x; this.good.z = at.z; return moved; }
   clear(x, z) { const f = this.field('walk', x, z); return f === null ? -9 : f; }
   road(x, z) { const B = this.outer, o = Math.max(B.x0 - x, x - B.x1, B.z0 - z, z - B.z1); if (o > 0) return -o; let f = this.field('drive', x, z); if (f === null) return -9; for (const b of this.last.s.boxes) { if (b.soft) continue; const dx = x - b.x, dz = z - b.z, d = Math.hypot(Math.max(0, Math.abs(dx * b.c - dz * b.s) - b.w / 2), Math.max(0, Math.abs(dx * b.s + dz * b.c) - b.d / 2)) - 0.35; if (d < f) f = d; } return f; }
@@ -263,7 +265,7 @@ export class Park {
   // how high you're stood: the ground, or the steps from the top of the bank, through the sea wall and down to the sand
   height(x, z) { if (this.club && this.club.near && this.club.inside(x, z)) return this.club.top(x, z, 0.1);      // (the clubhouse's floor)
     for (const [sx, sz, nx, nz] of MAP.steps) { const dx = x - sx, dz = z - sz, b = -(dx * nx + dz * nz), a = Math.abs(dx * -nz + dz * nx), S = MAP.stepsize; if (a > S.w + 0.02 || b < -S.top || b > S.top + S.n * S.tread) continue; return Math.max(b < S.top ? S.h : S.h - (S.h / S.n) * (Math.floor((b - S.top) / S.tread) + 1), this.ground(x, z)); }
-    return this.ground(x, z); }
+    const d = this.stops.top(x, z); return d === null ? this.ground(x, z) : d; }      // (or a neighbour's deck)
   ground(x, z) { const s = this.sq.get(K(Math.floor(x / CELL + 0.5), Math.floor(z / CELL + 0.5))), P = MAP.pave, y = s && s.up ? s.high(x, z) : 0; return P && x > P.b[0] && x < P.b[2] && z > P.b[1] && z < P.b[3] && within(P.p, x, z) ? y + P.h : y; }      // (up on the pavement by the black gates)
   grassy(x, z) { const s = this.sq.get(K(Math.floor(x / CELL + 0.5), Math.floor(z / CELL + 0.5))); return !!s && s.kind[Math.max(0, Math.min(CELL - 1, Math.floor(z - s.z + HALF))) * CELL + Math.max(0, Math.min(CELL - 1, Math.floor(x - s.x + HALF)))] > 0; }
   // the homes, cars and posts in a stretch of it, as boxes square to the house (for the family's own way about: nav.js)

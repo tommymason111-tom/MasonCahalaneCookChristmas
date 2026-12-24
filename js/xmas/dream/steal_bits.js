@@ -14,7 +14,7 @@ export class Shards {
   burst(car, y, z, hard, ground) {
     const O = car.M.I.outline; let z0 = 9, z1 = -9, y0 = 9, y1 = -9; for (const [a, b] of O) { z0 = Math.min(z0, a); z1 = Math.max(z1, a); y0 = Math.min(y0, b); y1 = Math.max(y1, b); }
     for (let n = 0; n < 62; n++) { let a, b, k = 0; do { a = rnd(z0, z1); b = rnd(y0, y1); } while (!car.onPane(b, a) && ++k < 20); const o = this.L[this.i++ % N], inn = Math.random() < 0.42, near = Math.exp(-Math.hypot(b - y, a - z) * 3.2); o.on = true; o.still = false; o.t = 0; o.s = rnd(0.011, 0.034) * (Math.random() < 0.12 ? 1.6 : 1);
-      car.outOf(_p.set(car.pane(b, a) + (inn ? 0.02 : -0.02), b, a), o.p); _a.set((inn ? 1 : -1) * rnd(0.25, 1.5) * (0.4 + near * hard), rnd(-0.2, 1.3) * (0.4 + near), rnd(-0.7, 0.7)); o.v.copy(_a).transformDirection(car.group.matrixWorld).multiplyScalar(_a.length()); o.ax.set(rnd(-1, 1), rnd(-1, 1), rnd(-1, 1)).normalize(); o.a = rnd(0, 6); o.w = rnd(-16, 16); o.floor = ground(o.p.x, o.p.z) + (inn ? 0.40 : 0.004); }
+      car.outOf(_p.set(car.pane(b, a) + (inn ? 0.02 : -0.02), b, a), o.p); _a.set((inn ? 1 : -1) * rnd(0.25, 1.5) * (0.4 + near * hard), rnd(-0.2, 1.3) * (0.4 + near), rnd(-0.7, 0.7)); o.v.copy(_a).transformDirection(car.frame()).multiplyScalar(_a.length()); o.ax.set(rnd(-1, 1), rnd(-1, 1), rnd(-1, 1)).normalize(); o.a = rnd(0, 6); o.w = rnd(-16, 16); o.floor = ground(o.p.x, o.p.z) + (inn ? 0.40 : 0.004); }
     this.moving = this.m.visible = true; }
   update(dt) {
     if (!this.m.visible) return; let any = false, go = false; for (let i = 0; i < N; i++) { const o = this.L[i]; if (!o.on) continue; o.t += dt; if (o.t > LAST) { o.on = false; this.m.setMatrixAt(i, _m.makeScale(0, 0, 0)); go = true; continue; } any = true;
@@ -27,7 +27,7 @@ export class Shards {
 
 // ---- something knocked off (an antler): up, over, and it lies where it lands
 export class Tossed { constructor() { this.L = []; }
-  go(m, scene, v, ground) { const c = new THREE.Vector3(); m.geometry.computeBoundingBox(); m.geometry.boundingBox.getCenter(c); m.updateWorldMatrix(true, false); const G = new THREE.Group(); m.matrixWorld.decompose(G.position, G.quaternion, G.scale); G.position.copy(c).applyMatrix4(m.matrixWorld); m.position.copy(c).negate(); G.add(m); scene.add(G); this.L.push({ G, m, v, ground, t: 0, still: false }); }
+  go(m, scene, v, ground) { const c = new THREE.Vector3(); m.geometry.computeBoundingBox(); m.geometry.boundingBox.getCenter(c); m.updateWorldMatrix(true, false); const G = new THREE.Group(); m.matrixWorld.decompose(G.position, G.quaternion, G.scale); G.position.copy(c).applyMatrix4(m.matrixWorld); m.position.copy(c).negate(); m.scale.set(1, 1, 1); G.add(m); scene.add(G); this.L.push({ G, m, v, ground, t: 0, still: false }); }
   update(dt) { for (const o of this.L) { if (o.still) continue; o.t += dt; o.v.y -= 9.8 * dt; o.G.position.addScaledVector(o.v, dt); o.G.rotateX(5 * dt); o.G.rotateZ(3 * dt); const y = o.ground(o.G.position.x, o.G.position.z) + 0.05; if (o.G.position.y < y) { o.G.position.y = y; if (o.v.y < -1) { o.v.y *= -0.3; o.v.x *= 0.5; o.v.z *= 0.5; } else { o.still = true; o.G.rotation.set(Math.PI / 2, 0, o.G.rotation.z); } } } }
   stop() { for (const o of this.L) o.G.removeFromParent(); this.L.length = 0; } }
 
