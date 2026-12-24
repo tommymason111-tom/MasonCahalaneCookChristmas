@@ -1,0 +1,14 @@
+PN_qt 20s visit 1: ready at 7697 ms, pressed -530 ms on, everybody in at 530 (from the press), sent before ready 141 MB, between ready and the press 0 MB, in the 12 s after 158 MB, longest step 63 ms, over 60: 1, longest task 97
+PN_qt 20s    +6056 ms: 63 ms step, sent nothing big
+PN_qt 20s    marks {"photos":3121,"ready":7697,"family":6122,"in-lisa":6123,"in-joan":6470,"in-charli":6785,"in-karen":6998,"in-paul":7165,"in-michael":7389,"in-sophie":7489,"in-jimmy":7590,"photos-late":7687,"details":7689,"all-in":7697}
+PN_qt 38s visit 2: ready at 6347 ms, pressed -378 ms on, everybody in at 378 (from the press), sent before ready 141 MB, between ready and the press 0 MB, in the 12 s after 174 MB, longest step 70 ms, over 60: 3, longest task 82
+PN_qt 38s    +5722 ms: 61 ms step, sent nothing big
+PN_qt 38s    +8375 ms: 63 ms step, sent nothing big
+PN_qt 38s    +9154 ms: 70 ms step, sent nothing big
+PN_qt 57s visit 3: ready at 6523 ms, pressed -458 ms on, everybody in at 457 (from the press), sent before ready 141 MB, between ready and the press 0 MB, in the 12 s after 170 MB, longest step 83 ms, over 60: 4, longest task 94
+PN_qt 57s    +6158 ms: 61 ms step, sent nothing big
+PN_qt 57s    +7993 ms: 71 ms step, sent nothing big
+PN_qt 57s    +8757 ms: 83 ms step, sent nothing big
+PN_qt 57s    +12052 ms: 66 ms step, sent nothing big
+PN_qt 57s    marks {"photos":2894,"ready":6523,"family":5015,"in-lisa":5016,"in-joan":5323,"in-charli":5573,"in-karen":5939,"in-paul":6162,"in-michael":6263,"in-sophie":6347,"in-jimmy":6429,"photos-late":6512,"details":6513,"all-in":6522}
+PN_qt 57s PROBLEMS 1 warning sharper: strips could not be checked
