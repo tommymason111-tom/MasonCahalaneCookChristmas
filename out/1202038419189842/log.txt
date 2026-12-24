@@ -1,0 +1,26 @@
+DZ 10s 9.71,4.71 yaw 3.14 h0.51 up 0.71 m: ahead 0.66 side 0.26 
+DZ 10s 10.15,4.71 yaw 3.14 h0.51 up 0.97 m: ahead 0.66 side 0.70 
+DZ 10s 10.60,4.71 yaw 3.14 h0.51 up 1.33 m: ahead 0.66 side 1.15 THROUGH h0.42
+DZ 10s 11.06,4.10 yaw -1.57 h0.51 up 1.04 m: ahead 0.41 side -0.95 
+DZ 10s 1.83,-6.31 yaw 1.57 h0.48 up 0.74 m: ahead 0.12 side 0.74 
+DZ 10s 2.83,-6.31 yaw -1.57 h0.48 up 0.74 m: ahead -0.02 side -0.74 
+DZ 10s 4.83,-2.50 yaw 1.57 h0.55 up 0.72 m: ahead 0.72 side 0.05 
+DZ 10s 4.83,-1.86 yaw 1.57 h0.55 up 0.73 m: ahead 0.72 side 0.09 
+DZ 10s 4.83,-1.22 yaw 1.57 h0.55 up 0.73 m: ahead 0.72 side 0.13 
+DZ 10s 6.27,1.93 yaw 3.14 h0.55 up 0.59 m: ahead 0.58 side 0.12 
+DZ 10s 6.88,1.93 yaw 3.14 h0.55 up 0.59 m: ahead 0.58 side 0.13 
+DZ 10s 7.48,1.93 yaw 3.14 h0.55 up 0.59 m: ahead 0.58 side 0.13 
+DZ 10s 5.20,1.77 yaw 2.25 h0.51 up 0.73 m: ahead 0.50 side 0.53 
+DZ 10s 7.38,-3.21 yaw 0.52 h0.47 up 0.57 m: ahead 0.33 side 0.46 
+DZ 10s 1.25,-2.06 yaw 3.14 h0.77 up 0.51 m: ahead -0.12 side 0.50 
+DZ 10s 2.01,-2.06 yaw 3.14 h0.77 up 0.56 m: ahead -0.12 side -0.54 
+DZ 10s 0.61,-3.02 yaw 1.57 h0.77 up 0.50 m: ahead -0.16 side -0.47 
+DZ 10s 2.75,-2.76 yaw -1.57 h0.77 up 0.53 m: ahead -0.10 side 0.51 
+DZ 10s 3.35,1.90 yaw -1.57 h0.51 up 1.35 m: ahead -0.70 side -1.15 THROUGH h0.55
+DZ 10s 1.74,1.90 yaw 1.57 h0.51 up 1.25 m: ahead -0.09 side -1.25 THROUGH h2.42
+DZ 10s 3.35,1.30 yaw -1.57 h0.51 up 0.89 m: ahead -0.70 side -0.55 
+DZ 10s 1.74,1.30 yaw 1.57 h0.51 up 1.34 m: ahead -0.69 side 1.15 THROUGH h0.55
+DZ 10s 3.35,0.70 yaw -1.57 h0.51 up 0.56 m: ahead -0.10 side -0.55 
+DZ 10s 1.74,0.70 yaw 1.57 h0.51 up 0.56 m: ahead -0.09 side 0.55 
+DZ 10s slowest 2.10 ms
+DZ 10s no errors
