@@ -1,0 +1,3 @@
+R5 23s jimmy: sat no hem | +8 no hem | +7 no hem | +7 no hem | +7 no hem | +7 no hem | +7 no hem | +9 no hem | +12 no hem | +20 no hem
+R5 40s lisa: sat sit 1.00/1.00 k 1.00 | +8 sit 1.00/1.00 k 1.00 | +7 sit 1.00/1.00 k 1.00 | +7 sit 0.98/0.98 k 0.98 | +7 sit 0.67/0.67 k 0.67 | +7 sit 0.27/0.27 k 0.27 | +7 sit 0.04/0.04 k 0.04 | +9 sit 0.00/0.00 k 0.00 | +12 sit 0.00/0.00 k 0.00 | +20 sit 0.00/0.00 k 0.00
+R5 40s no errors
