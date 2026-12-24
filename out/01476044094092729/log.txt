@@ -1,2 +1,0 @@
-stOld 24s {"steps":158,"goes":240,"slid":0,"top":228,"worst":0.1677921465745568,"at":[]}
-stOld 24s no errors
