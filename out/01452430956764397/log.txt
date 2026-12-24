@@ -13,3 +13,8 @@ navs 52s ok DRIVE to Nan's house from 11,-61: 270 m in 25 s, longest stood still
 navs 64s ok DRIVE to Nan's house from -462,-227 keeping left: 961 m in 93 s, longest stood still 0.2 s, stopped at 2.9,11.4
 navs 69s ok DRIVE to Clubhouse from -550,220: 450 m in 44 s, longest stood still 0.2 s, stopped at -255.9,42.2
 navs 80s ok DRIVE to Clubhouse from 326,473 keeping left: 954 m in 86 s, longest stood still 0.2 s, stopped at -256.1,41.7
+navs 84s ok DRIVE to Clubhouse from 11,-61: 380 m in 37 s, longest stood still 0.2 s, stopped at -251.1,42.1
+navs 91s ok DRIVE to Clubhouse from -462,-227 keeping left: 649 m in 60 s, longest stood still 0.2 s, stopped at -255.5,41.7
+navs 102s ok DRIVE to Escape ramp from -550,220: 967 m in 99 s, longest stood still 0.2 s, stopped at 193.1,14.6
+navs 109s ok DRIVE to Escape ramp from 326,473 keeping left: 551 m in 51 s, longest stood still 0.2 s, stopped at 191.4,14.2
+navs 111s ok DRIVE to Escape ramp from 11,-61: 195 m in 16 s, longest stood still 0.1 s, stopped at 191.1,14.3
