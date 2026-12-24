@@ -1,0 +1,4 @@
+clubtap 25s {"hint":[":🎱 The clubhouse at Sandy Bay has its left side: the bar carries on past the middle, and there's a pool table you can play on"],"keys":["flatYaw","flatPitch","lastYaw","lastPitch"],"x":215,"y":391.4262024123684,"on":true,"W":430,"H":739,"el":"CANVAS"}
+clubtap 26s {"mode":"rest","whiteWent":0,"v":0,"still":true,"pack":0}
+clubtap 26s page errors 0
+clubtap 26s no errors
