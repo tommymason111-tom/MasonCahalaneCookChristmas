@@ -1,4 +1,6 @@
-h2-quest 36s old in
-h2-quest 81s new in
-h2-quest 87s FAILED page.evaluate: Target crashed 
-h2-quest 87s PROBLEMS 1 CRASH
+h2-quest 31s old in
+h2-quest 69s new in
+h2-quest 77s lounge {"old":{"x":8.57,"z":-3.18,"npc":null,"cast":8,"bar":null,"tris":1868960,"calls":406},"new":{"x":8.57,"z":-3.18,"npc":["hettie"],"cast":8,"bar":"away","tris":1620426,"calls":402}}
+h2-quest 127s lounge old moving it on: middle 3.40 mean of quickest 90% 3.32 95th 4.90 99th 6.10 most 13.40 | drawing: middle 6.80 mean of quickest 90% 6.84 95th 9.70 99th 11.30 most 17.70
+h2-quest 127s lounge new moving it on: middle 2.80 mean of quickest 90% 2.72 95th 4.10 99th 5.00 most 11.50 | drawing: middle 6.90 mean of quickest 90% 6.64 95th 9.30 99th 11.10 most 25.00
+h2-quest 127s no errors
