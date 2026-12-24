@@ -1,0 +1,12 @@
+tpA 1s console Failed to load resource: the server responded with a status of 404 (Not Found)
+tpA 2s console [.WebGL-0xea402be6600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+tpA 7s console THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+tpA 8s console [.WebGL-0xea402be6600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+tpA 8s console [.WebGL-0xea402be6600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+tpA 8s console [.WebGL-0xea402be6600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+tpA 15s 
+sb-tap | the kitchen | sb-sink | mix:27 | 2.2,1.84,-4.55
+basin-top | the en-suite basin | basin-top | mix:44 | -1.05,1.58,-4.22
+sb-basin | the bathroom basin | sb-basin | mix:32 | -4.08,1.75,2.1
+tpA 23s FAILED ENOENT: no such file or directory, open '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/tapsw/pics/p_the-kitchen_1off.jpg'
+tpA 23s no errors
