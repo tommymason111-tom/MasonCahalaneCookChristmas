@@ -1,0 +1,10 @@
+psjimmy,joan 81s jimmy ready 7.88,6.04
+jimmy 0 L -0.31,0.097 R -1.15,0.048 gap 0.30 head 1.50
+jimmy 1 L -0.36,0.128 R -1.15,0.013 gap 0.00 head 1.50
+jimmy 2 L -0.26,0.045 R -1.1,0.092 gap 0.00 head 1.50
+joan ready 9.79,9.98
+joan 0 L -0.41,0.102 R -1.24,0.021 gap 0.30 head 1.31
+joan 1 L -0.5,0.126 R -1.24,0.022 gap 0.00 head 1.31
+joan 2 L -0.29,0.008 R -1.04,0.018 gap 0.00 head 1.32
+psjimmy,joan 81s errors 0
+psjimmy,joan 81s no errors
