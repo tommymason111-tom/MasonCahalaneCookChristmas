@@ -5,3 +5,8 @@ VRC 24s console sharper: strips could not be checked
 VRC 25s hotchocolate menu {"pose":true,"ng":true,"picked":"hotchocolate","noGrabAfter":false}
 VRC 46s hotchocolate end {"id":"hotchocolate","held":true,"full":0.8,"on":["whip","mallows"],"lev":[0.8,0.8,0.8],"dead":true,"sips":6}
 VRC 47s tea menu {"pose":true,"ng":true,"picked":"tea","noGrabAfter":false}
+VRC 62s tea end {"id":"tea","held":true,"full":0.77,"on":[],"lev":[0.77,0.77,0.77],"dead":true,"sips":6}
+VRC 63s mulledwine menu {"pose":true,"ng":true,"picked":"mulledwine","noGrabAfter":false}
+VRC 77s mulledwine end {"id":"mulledwine","held":true,"full":0.84,"on":["orangeslice","cinnamon"],"lev":[0.84,0.84,0.84],"dead":true,"sips":6}
+VRC 78s frames {"max":39.699999999953434,"over":0,"n":5914}
+VRC 78s PROBLEMS 3 warning sharper: strips could not be checked
