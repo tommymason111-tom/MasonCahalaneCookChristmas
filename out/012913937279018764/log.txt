@@ -1,0 +1,22 @@
+VO_qs1 20s visit 1: ready at 8222 ms, pressed -551 ms on, everybody in at 550 (from the press), sent before ready 174 MB, between ready and the press 0 MB, in the 12 s after 175 MB, longest step 100 ms, over 60: 3, longest task 113
+VO_qs1 20s    +6854 ms: 100 ms step, sent nothing big
+VO_qs1 20s    +8280 ms: 64 ms step, sent nothing big
+VO_qs1 20s    +9033 ms: 65 ms step, sent nothing big
+VO_qs1 20s    came in, after the press: lisa -0.6, joan -0.4, charli -0.2, karen 0.1, paul 0.3, michael 0.3, sophie 0.5, jimmy 0.6
+VO_qs1 20s    marks {"photos":3434,"ready":8222,"family":6769,"in-lisa":6770,"in-joan":7086,"in-charli":7282,"in-karen":7499,"in-paul":7668,"in-michael":7929,"in-sophie":8011,"in-jimmy":8109,"photos-late":8202,"details":8213,"all-in":8221}
+VO_qs1 39s visit 2: ready at 6808 ms, pressed -407 ms on, everybody in at 406 (from the press), sent before ready 174 MB, between ready and the press 0 MB, in the 12 s after 180 MB, longest step 68 ms, over 60: 4, longest task 79
+VO_qs1 39s    +5842 ms: 68 ms step, sent nothing big
+VO_qs1 39s    +6964 ms: 63 ms step, sent nothing big
+VO_qs1 39s    +7390 ms: 66 ms step, sent nothing big
+VO_qs1 39s    +8085 ms: 64 ms step, sent nothing big
+VO_qs1 39s    came in, after the press: lisa -0.7, joan -0.3, charli -0.1, karen 0.1, paul 0.2, michael 0.2, sophie 0.3, jimmy 0.4
+VO_qs1 58s visit 3: ready at 7306 ms, pressed -357 ms on, everybody in at 356 (from the press), sent before ready 174 MB, between ready and the press 0 MB, in the 12 s after 183 MB, longest step 93 ms, over 60: 6, longest task 104
+VO_qs1 58s    +6410 ms: 62 ms step, sent nothing big
+VO_qs1 58s    +7127 ms: 90 ms step, sent nothing big
+VO_qs1 58s    +7272 ms: 93 ms step, sent nothing big
+VO_qs1 58s    +8315 ms: 89 ms step, sent nothing big
+VO_qs1 58s    +8420 ms: 64 ms step, sent nothing big
+VO_qs1 58s    +9103 ms: 76 ms step, sent nothing big
+VO_qs1 58s    came in, after the press: lisa -0.6, joan -0.4, charli -0.3, karen -0.1, paul 0.1, michael 0.2, sophie 0.3, jimmy 0.3
+VO_qs1 58s    marks {"photos":3615,"ready":7306,"family":5927,"in-lisa":5928,"in-joan":6332,"in-charli":6505,"in-karen":6650,"in-paul":6806,"in-michael":7027,"in-sophie":7128,"in-jimmy":7211,"photos-late":7296,"details":7297,"all-in":7305}
+VO_qs1 59s PROBLEMS 1 warning sharper: strips could not be checked
