@@ -59,6 +59,20 @@ function ground(g, w, h, cx, cy, R, tilt, r = R * 0.5) {
   g.strokeStyle = 'rgba(150,120,220,.16)'; g.lineWidth = 1.5; for (let i = 0; i < 46; i++) { const x = (i * 397) % w, y = (i * 211) % h, a = i * 2.4, l = 60 + (i * 53) % 90; g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); g.lineTo(x + Math.cos(a + 1.1) * l, y + Math.sin(a + 1.1) * l); g.stroke(); }
   star(g, cx, cy, R, r, tilt); g.fillStyle = DEEP; g.globalAlpha = 0.72; g.fill(); g.globalAlpha = 1; g.strokeStyle = GOLD; g.lineWidth = 2.2; g.stroke();
 }
+// ---- down the right-hand side of the picture, where there was nothing: what's inside (choctub.js). A bar of each kind, whole (its wrapper right out to its
+// corners), the foils the Quality Street come in, the inside of the tub (light at the top, dark at the bottom), and NAN'S, for the lid of hers
+export const BARS = ['crunchie', 'twirl', 'dairy', 'decker', 'fudge', 'egg'], FOILS = ['#7a2a9a', '#d8a628', '#d01f3c', '#158a45', '#1f5fd0', '#ea7a1c', '#e8509a', '#8a5a2c'];
+const SX = LID + 8, box = (x, y, w, h) => [x / N, 1 - (y + h) / N, (x + w) / N, 1 - y / N];      // (u0, v0, u1, v1)
+export const PLAIN = [(LID + 20) / N, 1 - 20 / N], NANS = box(SX + 44, 4, 164, 62), INSIDE = box(SX, 730, 200, 78), barUV = (k) => box(SX + 4, 76 + k * 88 + 3, 200, 78), foilUV = (k) => box(SX + (k % 4) * 52 + 2, 606 + (k >> 2) * 62 + 2, 44, 54);
+function spare(g) {
+  BARS.forEach((k, i) => { const x = SX + 4, y = 76 + i * 88, s = SWEETS[k], p = g.createLinearGradient(0, y, 0, y + 84); p.addColorStop(0, s.a); p.addColorStop(0.55, s.a); p.addColorStop(1, s.b); g.save(); g.beginPath(); g.rect(x - 4, y, 208, 84); g.clip(); g.fillStyle = p; g.fillRect(x - 4, y, 208, 84);
+    const torn = s.torn; s.torn = 0; bar(g, k, x + 100, y + 42, 200, 0); s.torn = torn; g.restore(); });
+  FOILS.forEach((c, i) => { const x = SX + (i % 4) * 52, y = 606 + (i >> 2) * 62; g.save(); g.beginPath(); g.rect(x, y, 48, 58); g.clip(); g.fillStyle = c; g.fillRect(x, y, 48, 58);
+    const p = g.createLinearGradient(x, y, x + 48, y + 10); [[0, 0], [0.22, 0.12], [0.34, 0.6], [0.44, 0.1], [0.62, 0], [0.74, 0.34], [0.84, 0.04], [1, 0]].forEach(([q, a]) => p.addColorStop(q, `rgba(255,255,255,${a})`)); g.fillStyle = p; g.fillRect(x, y, 48, 58);
+    for (let k = 0; k < 13; k++) { g.strokeStyle = k % 2 ? 'rgba(255,255,255,.3)' : 'rgba(0,0,0,.2)'; g.lineWidth = 1 + (k % 3) * 0.5; g.beginPath(); g.moveTo(x + (k * 23) % 48, y + (k * 31) % 58); g.lineTo(x + (k * 37 + 9) % 48, y + (k * 17 + 20) % 58); g.stroke(); } g.restore(); });      // (creased all over)
+  { const p = g.createLinearGradient(0, 726, 0, 812); p.addColorStop(0, '#6a46b8'); p.addColorStop(0.35, '#4a2a8c'); p.addColorStop(1, '#1c0c40'); g.fillStyle = p; g.fillRect(SX - 6, 726, 214, 86); }
+  g.save(); g.translate(SX + 126, 35); g.fillStyle = '#4b1a86'; g.beginPath(); g.roundRect ? g.roundRect(-82, -31, 164, 62, 10) : g.rect(-82, -31, 164, 62); g.fill(); g.strokeStyle = GOLD; g.lineWidth = 3; g.stroke(); g.fillStyle = '#ffd84a'; g.font = '700 44px Fredoka, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText("NAN'S", 0, 2, 146); g.restore();
+}
 export function tubLabel() {
   const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'); g.fillStyle = RIM; g.fillRect(0, 0, N, N);
   // the lid, from above
@@ -70,13 +84,13 @@ export function tubLabel() {
   for (const [k, x, y, w, r] of [['egg', 0.07, 0.42, 116, 0.35], ['crunchie', 0.2, 0.68, 138, -0.2], ['twirl', 0.8, 0.7, 118, 0.2], ['decker', 0.925, 0.44, 132, -0.25]]) bar(g, k, x * N, y * SIDE, w, r);
   script(g, N / 2 - 6, 70, 20); heroes(g, N / 2, 82, 74); small(g, 'SHARE GOOD TIMES', N / 2, 186, 17, 5);
   const s = g.createLinearGradient(0, 0, 0, SIDE); s.addColorStop(0, 'rgba(16,2,50,.45)'); s.addColorStop(0.09, 'rgba(16,2,50,0)'); s.addColorStop(0.88, 'rgba(16,2,50,0)'); s.addColorStop(1, 'rgba(16,2,50,.4)'); g.fillStyle = s; g.fillRect(0, 0, N, SIDE); g.restore();
-  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+  spare(g); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 
 // ---- the tub: turned like a pot, 56 round. Its front (the middle of the label, the tab on the lid) faces +Z
 const SEG = 56, R = 0.0725, Y0 = -0.0277, Y1 = 0.0277;
 export function tubGeo() {
-  const P = [], U = [], I = [], plain = [(LID + 110) / N, 1 - 300 / N];      // (plain: the lid's own purple, off to the side of the picture)
+  const P = [], U = [], I = [], plain = PLAIN;      // (plain: the lid's own purple, off to the side of the picture)
   // a band from one ring to the next: rows of [radius, height, its v on the label (none: plain)]
   const spin = (rows, side) => { const at = P.length / 3; rows.forEach(([r, y, v, tab]) => { for (let i = 0; i <= SEG; i++) { const t = i / SEG, a = t * TAU + Math.PI, f = Math.max(0, 1 - Math.abs(t - 0.5) * SEG / 3.2), dy = tab ? -0.0042 * Math.min(1, f * 2.2) : 0;
       P.push(Math.sin(a) * r, y + dy, Math.cos(a) * r); if (side) { const u = (t * 2 + 0.5) % 1; U.push(u, v); } else if (v === 'lid') U.push((LID / 2 + Math.sin(a) * r / LR * LID * 0.5) / N, 1 - (LID / 2 + Math.cos(a) * r / LR * LID * 0.5) / N); else U.push(...plain); } });
@@ -99,4 +113,5 @@ function seams(g) {
   const a = new THREE.Vector3(), b = new THREE.Vector3(), out = n.array.slice(); for (const L of M.values()) if (L.length > 1) for (const i of L) { b.set(0, 0, 0); a.fromBufferAttribute(n, i); for (const j of L) { const d = a.x * n.getX(j) + a.y * n.getY(j) + a.z * n.getZ(j); if (d > 0.7) b.set(b.x + n.getX(j), b.y + n.getY(j), b.z + n.getZ(j)); } b.normalize(); out.set([b.x, b.y, b.z], i * 3); } n.array.set(out);
 }
 let geo = null, mat = null;
+export const tubMat = () => { tubMesh(); return mat; }, tubShape = () => { tubMesh(); return geo; };
 export function tubMesh() { if (!geo) { geo = tubGeo(); mat = new THREE.MeshPhongMaterial({ map: tubLabel(), shininess: 60, specular: 0x4a4458 }); } return new THREE.Mesh(geo, mat); }

@@ -416,3 +416,4 @@ export function findWall(c, life) {
     const X = x + nx * (0.45 - g0), Z = z + nz * (0.45 - g0), sx = X + nx * 0.4 * k, sz = Z + nz * 0.4 * k; if (g.cast.some(o => o !== c && Math.hypot(o.rag.root.x - sx, o.rag.root.z - sz) < 0.6)) continue;
     bs = D; best = { x: X, z: Z, nx, nz, sx, sz, yaw: Math.atan2(-nx, -nz) }; }
   return best; }
+export const kit = { arm, palm, wrist, fing, flat, head, look, hips, feet, touch, raise, onHip, eye, palms, headWide, stickIn, hold, sm, G, partAt };      // (for gestures.js: what their hands do in a conversation)

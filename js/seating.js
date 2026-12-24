@@ -10,6 +10,12 @@ import { nearBlockers } from './perf.js';
 export const SEAT_H = 0.475;          // an ordinary chair (the pub's are 0.48, the restaurant's 0.475-0.515, a sofa cushion 0.465)
 const _v = new THREE.Vector3(), _q = new THREE.Quaternion();
 
+// WHERE THE SOFAS, ARMCHAIRS AND BEDS REALLY STOP, measured off what's there (a ray down onto each and one along at its front): [x, z, how high its top is, how far in front
+// of the seat its front edge is]. Everybody's knees go that far forward, so their shins come down in front of it and not through it. (The garden swing says its own: edge)
+const LIPS = [[9.71, 4.71, 0.505, 0.24], [10.15, 4.71, 0.505, 0.24], [10.6, 4.71, 0.505, 0.24], [11.06, 4.1, 0.505, 0.24], [4.83, -2.5, 0.545, 0.245], [4.83, -1.86, 0.545, 0.245], [4.83, -1.22, 0.545, 0.245], [6.27, 1.93, 0.545, 0.245], [6.88, 1.93, 0.545, 0.245], [7.48, 1.93, 0.545, 0.245],
+  [-1.28, -4.62, 0.52, 0.24], [-1.28, -3.96, 0.52, 0.24], [-1.28, -3.3, 0.52, 0.24], [-2.51, -1.47, 0.52, 0.24], [-3.14, -1.47, 0.52, 0.24], [-3.76, -1.47, 0.52, 0.24], [-4.6, -2.3, 0.54, 0.262], [2.81, -9.46, 0.585, 0.26], [2.81, -8.69, 0.585, 0.26], [2.69, -4.69, 0.615, 0.297], [3.47, -4.69, 0.615, 0.297]];
+export function fitSeats(room) { for (const s of room.seats || []) { if (s.edge || s.lip) continue; const l = LIPS.find(l => Math.abs(l[0] - s.x) < 0.06 && Math.abs(l[1] - s.z) < 0.06 && Math.abs(l[2] - s.h) < 0.06); if (l) { s.h = l[2]; s.lip = l[3]; } } }
+
 // the seat at (x, z): its height and what's in front of it (a table's top, if there is one within reach)
 export function seatInfo(room, x, z, yaw) {
   let best = null, bd = 0.42;
@@ -27,7 +33,7 @@ export function seatInfo(room, x, z, yaw) {
   if (best) for (let d = 0.02; d < 0.8; d += 0.02) { const px = x + fx * d, pz = z + fz * d; let inside = false;
     for (const b of nearBlockers(room, px, pz)) if (px > b.x0 && px < b.x1 && pz > b.z0 && pz < b.z1 && (b.y1 == null || (b.y1 > h - 0.2 && b.y1 < h + 0.9))) { inside = true; break; }
     if (!inside) { front = d; break; } }
-  return { h, table, seat: best, front };
+  return { h, table, seat: best, front: best && (best.edge || best.lip) || front, edge: best && best.edge || 0, lip: best && best.lip || 0 };
 }
 
 // the legs (and hips) for sitting on a seat of height h: returns the bob (hip height) and how far back the hips sit
@@ -38,8 +44,8 @@ export function sitLegs(c, info, t) {
   const footY = 0.055 * k, out = 0.07;
   // the thighs slope down a little to the knee (more for short legs, to get the feet to the floor; a kid's can't), and
   // the hips sit up by enough that the thigh rests ON the seat along its length, not just at the back
-  const sinD = r.height < 1.4 ? 0.06 : Math.min(0.3, Math.max(0.05, (info.h + thick - shinLen - footY) / (0.7 * thighLen)));
-  const hipY = info.h + thick + 0.3 * thighLen * sinD;
+  const sinD = info.edge ? 0.07 : r.height < 1.4 ? 0.06 : Math.min(0.3, Math.max(0.05, (info.h + thick - shinLen - footY) / (0.7 * thighLen)));
+  const hipY = info.h + thick + (info.edge ? 0.85 : 0.3) * thighLen * sinD;      // (a seat that says just where its cushion stops (edge): along the top of it all the way to the front, nothing sinking in)
   const drop = sinD / Math.sqrt(1 - sinD * sinD), n = Math.hypot(out, drop, 1);
   const kneeY = hipY - thighLen * drop / n;
   const need = kneeY - footY;
@@ -52,7 +58,7 @@ export function sitLegs(c, info, t) {
   // (sat right back in it: a sofa or an armchair (nothing in front) deeper than a dining chair, the back of the hips against the backrest)
   let back = (info.table ? -0.045 : -0.1) * k - (P.pelvis.def.center.z || 0);
   // (knees past the seat's front edge: sat further forward if they wouldn't be, up to 18 cm)
-  if (info.front) { const kneeZ = (ul.a.z || 0) + back + thighLen / n; if (kneeZ < info.front + 0.06 * k) back += Math.min(0.04, info.front + 0.06 * k - kneeZ); }
+  if (info.front) { const [past, give] = info.edge ? [0.075, 0.2] : info.lip ? [0.055, 0.13] : [0.06, 0.04], kneeZ = (ul.a.z || 0) + back + thighLen / n; if (kneeZ < info.front + past * k) back += Math.min(give, info.front + past * k - kneeZ); }
   return { bob: hipY - ul.a.y - 0.02, back };      // (sat back in the seat; a model whose hips aren't over its feet is put right)
 }
 

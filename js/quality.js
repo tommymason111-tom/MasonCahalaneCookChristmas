@@ -124,8 +124,8 @@ function updateLods(camPos) {
     if (!rag.group.parent || !q) { RAGS.delete(rag); if (q) for (const g of [q.base, q.sub, ...q.dec.values()]) if (g) { g.userData.keep = false; g.dispose(); } continue; }      // (gone: let its shapes go)
     if (q.tier !== S.live && !q.pending) continue;
     if (!rag.mesh || q.levels.length < 2) continue;
-    const pb = rag.parts && rag.parts.pelvis && rag.parts.pelvis.body; if (!pb) continue;
-    const d = Math.hypot(pb.position.x - camPos.x, pb.position.y - camPos.y, pb.position.z - camPos.z) / Math.max(0.6, (rag.height || 1.75) / 1.75);
+    const pb = rag.parts && rag.parts.pelvis && rag.parts.pelvis.body; if (!pb) continue; const at = rag.drawnAt || pb.position;      // (drawnAt: their picture's somewhere else, sat in a car: dream/riders.js)
+    const d = Math.hypot(at.x - camPos.x, at.y - camPos.y, at.z - camPos.z) / Math.max(0.6, (rag.height || 1.75) / 1.75);
     let i = q.cur;
     while (i < q.levels.length - 1 && d > q.levels[i].far * 1.08) i++;      // (a little either way of the line: no flicking back and forth on it)
     while (i > 0 && d < q.levels[i - 1].far * 0.92) i--;

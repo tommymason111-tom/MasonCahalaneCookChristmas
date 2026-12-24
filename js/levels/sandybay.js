@@ -818,13 +818,13 @@ export async function buildSandyBay(scene, sel = {}) {
     { const cx = WL.a[0] - 0.2, cz = ZI1 - 0.95; n0 = k.seats.length; loose('furniture', 'a dining chair', 6, () => KR2.greyChair(X, cx, cz, Math.atan2(XI1 - cx, TVZ - cz))); await step(); take(n0); }
     // her side table at the sofa's end, with THE TIN
     { const sx = P1 + 0.4, sz = KWS.z - KWS.len / 2 - 0.36, h = F.sideTable(k, sx, sz, { r: 0.22 });
-      const tub = stand(k, 'heroes', sx + 0.03, h, sz + 0.02, 0, { k: 0.95 }), ty = tub ? h + sizeOf('heroes')[1] * 0.95 + 0.0015 : h + 0.097;
+      const tub = has('heroes'), ty = h + 0.097;      // (it opens: xmas/choctub.js stands it here)
       if (!tub) { k.cyl(0.12, 0.12, 0.08, sx + 0.03, h + 0.04, sz + 0.02, 0x6a1aa0, 20); k.cyl(0.125, 0.125, 0.02, sx + 0.03, h + 0.085, sz + 0.02, 0xd4af37, 20); } await step();   // THE TIN
-      k.label("NAN'S", tub ? 0.1 : 0.16, tub ? 0.0375 : 0.06, [sx + 0.03, ty, sz + 0.02], [-Math.PI / 2, 0, 0], { bg: '#6a1aa0', fg: '#ffd84a', border: null, size: 60 }); await step();
+      if (!tub) k.label("NAN'S", 0.16, 0.06, [sx + 0.03, ty, sz + 0.02], [-Math.PI / 2, 0, 0], { bg: '#6a1aa0', fg: '#ffd84a', border: null, size: 60 }); await step();
       note("NAN'S CHOCOLATE. NOT YOURS. NOT EVEN AT CHRISTMAS.", 0.2, 0.11, sx + 0.06, h + 0.004, sz - 0.14, [-Math.PI / 2, 0, -0.3], '#ffffff', '#c8102e', 30, '#c8102e'); await step();
       if (!stand(k, 'mug', sx - 0.12, h, sz + 0.08, 1.2)) { k.cyl(0.04, 0.035, 0.09, sx - 0.12, h + 0.045, sz + 0.1, 0xf4f4f4, 10); k.cyl(0.034, 0.034, 0.005, sx - 0.12, h + 0.088, sz + 0.1, 0x8a5a3a, 10); }
       if (!stand(k, 'sb-sweets', sx + 0.05, h, sz + 0.175, 0.1)) for (let i = 0; i < 4; i++) k.box(0.05, 0.02, 0.03, sx + 0.12 - i * 0.04, h + 0.01, sz + 0.19, [0x8a1aa0, 0xffd84a, 0x2a8a4a, 0xc8102e][i], { rot: [0, i, 0] });
-      STASH = { x: sx + 0.03, y: h + 0.1 + FL, z: sz + 0.02 }; }
+      STASH = { x: sx + 0.03, y: h + 0.1 + FL, z: sz + 0.02, tin: tub ? { top: h + FL, ry: 0, k: 0.95 } : null }; }
     await step();
     // Nan's place: the sofa seat nearest her chocolate (taken out of the others' seats)
     { let bi = 0, bd = Infinity; quizSeats.forEach((q, i) => { const d = Math.hypot(q.x - STASH.x, q.z - STASH.z); if (d < bd) { bd = d; bi = i; } }); hostSeat = quizSeats.splice(bi, 1)[0]; }

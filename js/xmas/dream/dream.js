@@ -7,7 +7,9 @@
 //           it waits a moment for it
 //   on      you've driven off in it. Everything's running, whether you're in the car or out of it
 //           (steal_police.js: a police car that's stopped with nobody in it is yours for the having, too)
-//   over    shot down: the red picture and the button
+//           What there is to do about it's story.js's: fetch the family, get to the ramp, and off it onto the beach
+//   over    shot down: the red picture and the button. Or you've done it: the card, with the score
+//   free    the card put away: no police, and the beach is yours
 //
 // The parts each have  constructor(dream), async ready(), start(), update(dt), stop(), dispose()  and what's written at the
 // top of each file. Nobody's hurt by it who's in the family: guns do nothing to them, or to Teddy, or to Nan's house.
@@ -15,7 +17,7 @@ import * as THREE from 'three';
 const V = () => new THREE.Vector3();
 export class Dream {
   // g: main.js's game (g.player, g.cast, g.room, g.scene, g.physics, g.teddy). o: { driving, camera, renderer, hud, app, touch, carols, loose, hint(t), hold(on), restart(), xr() }
-  constructor(g, o) { this.g = g; this.o = o; this.phase = 'off'; this.t = 0; this.car = null; this.steal = this.guns = this.cops = this.show = this.nick = null; this.isReady = false; this.loading = null; this.dead = false; this.health = this.top = 1; this.stars = 0; this.downed = 0; this.hurtT = 99; this.heat = 0; this.lost = false; this.seenT = null; this.slow = 1; this._at = V(); this._v = V(); this._was = null; }
+  constructor(g, o) { this.g = g; this.o = o; this.phase = 'off'; this.t = 0; this.car = null; this.steal = this.guns = this.cops = this.show = this.nick = this.heavy = this.story = null; this.ease = 1; this.away = false; this.isReady = false; this.loading = null; this.dead = false; this.health = this.top = 1; this.stars = 0; this.downed = 0; this.hurtT = 99; this.heat = 0; this.lost = false; this.seenT = null; this.slow = 1; this._at = V(); this._v = V(); this._was = null; }
   static async open(g, o) { const d = new Dream(g, o), { Steal } = await import('./steal.js'); if (!d.dead) d.steal = new Steal(d); return d; }
   get on() { return this.phase === 'on'; }
   get player() { return this.g.player; }
@@ -25,17 +27,20 @@ export class Dream {
 
   // steal.js: you're sat in a stolen car
   stolen(car) { this.car = car; if (this.phase === 'off') this.phase = 'stolen'; this.load(); }
-  load() { return this.loading || (this.loading = (async () => { const [a, b, c, e] = await Promise.all([import('./guns.js'), import('./cops.js'), import('./show.js'), import('./steal_police.js')]); if (this.dead) return;
-    this.guns = new a.Guns(this); this.cops = new b.Cops(this); this.show = new c.Show(this); await Promise.all([this.guns.ready(), this.cops.ready(), this.show.ready()]); if (this.dead) return; e.make(this.cops.kit); this.nick = new e.Nick(this); this.isReady = true; })().catch(e => { this.loading = null; console.warn('dream', e); })); }
+  load() { return this.loading || (this.loading = (async () => { const [a, b, c, e, f, h] = await Promise.all([import('./guns.js'), import('./cops.js'), import('./show.js'), import('./steal_police.js'), import('./story.js'), import('./heat.js')]); if (this.dead) return;
+    this.guns = new a.Guns(this); this.cops = new b.Cops(this); this.show = new c.Show(this); await Promise.all([this.guns.ready(), this.cops.ready(), this.show.ready()]); if (this.dead) return; e.make(this.cops.kit); this.nick = new e.Nick(this); this.story = new f.Story(this); this.heavy = new h.Heat(this); this.isReady = true; })().catch(e => { this.loading = null; console.warn('dream', e); })); }
   // you've driven off
-  start() { if (this.phase === 'on' || !this.isReady) return; this.phase = 'on'; this.t = 0; this.health = this.top = 1; this.hurtT = 99; this.stars = 1; this.downed = 0; this.heat = 0; this.lost = false; this.seenT = null; this.slow = 1; for (const p of [this.show, this.guns, this.cops]) p.start(); const N = this.o.driving.nav; if (N && N.hunt) N.hunt(true, { police: () => this.cops ? this.cops.about() : [] }); }
+  start() { if (this.phase === 'on' || !this.isReady) return; this.phase = 'on'; this.t = 0; this.health = this.top = 1; this.hurtT = 99; this.stars = 1; this.downed = 0; this.heat = 0; this.lost = false; this.seenT = null; this.slow = 1; for (const p of [this.show, this.guns, this.cops, this.story, this.heavy]) p.start(); }
   // you've been shot (n: how much of you, 0 to 1; from: where from). It comes back if you're left alone
-  hurt(n, from = null) { if (!this.on) return; this.spotted(); this.health = Math.max(0, this.health - n); this.top = Math.max(0, this.top - n * 0.5); this.hurtT = 0; this.show.hurt(n, from); if (this.health <= 0) this.end(); }
-  end() { if (this.phase !== 'on') return; this.phase = 'over'; this.show.over(() => this.back()); }
+  hurt(n, from = null) { if (!this.on || !(n *= this.ease)) return; this.spotted(); this.health = Math.max(0, this.health - n); this.top = Math.max(0, this.top - n * 0.5); this.hurtT = 0; this.show.hurt(n, from); if (this.health <= 0) this.end(); }
+  end() { if (this.phase !== 'on') return; this.phase = 'over'; this.show.over(() => this.back(), this.story.tally()); }
+  // you've done it (story.js): the card without the red, and it can be put away
+  win() { if (this.phase !== 'on') return; this.phase = 'over'; this.show.won(() => this.back(), this.story.tally()); }
+  free() { if (this.phase !== 'over') return; this.phase = 'free'; this.show.stop(); this.heavy.stop(); this.cops.stop(); this.guns.stop(); this.story.stay(); }
   // GO BACK TO NAN'S: all of it put away, and the game begun again at her door
   back() { this.stop(); this.o.restart(); }
   // one of the police is down: hotter, by a third of a star
-  gotOne(who) { if (!this.on) return; this.downed++; this.heat = Math.min(15, this.heat + 1); this.spotted(); this.show.gotOne(who); }
+  gotOne(who) { if (!this.on) return; this.downed++; if (this.story) this.story.got(); this.heat = Math.min(15, this.heat + 1); this.spotted(); this.show.gotOne(who); }
   // cops.js: one of them can see you, or is right behind you (as often as you like). Nobody for ten seconds and you've lost them (lost): the stars come off again, one every eight
   spotted() { if (!this.on) return; this.seenT = 0; this.lost = false; }
   chase(dt) { if (this.seenT != null) this.seenT += dt; const was = this.stars; if (!this.lost && this.seenT > 10) { this.lost = true; this.cool = 0; }
@@ -47,7 +52,8 @@ export class Dream {
     if (!this.show) return; const a = this.at; if (this._was && dt > 0) this._v.subVectors(a, this._was).divideScalar(dt); (this._was || (this._was = V())).copy(a);
     if (this.phase === 'on') { this.hurtT += dt; if (this.lost) this.top = Math.min(1, this.top + dt * 0.02); if (this.hurtT > 5) this.health = Math.max(this.health, Math.min(this.top, this.health + dt * 0.08));      // (top: half of every knock stays with you till you've lost them, so it's never a drive about for ever)
       this.chase(dt); }
-    if (this.phase === 'on' || this.phase === 'over') { this.guns.update(dt); this.cops.update(dt); this.nick.update(dt); this.show.update(dt / this.slow); }
+    if (this.phase === 'on' || this.phase === 'over') { this.guns.update(dt); this.cops.update(dt); this.heavy.update(dt); this.nick.update(dt); this.story.update(dt); this.show.update(dt / this.slow); }
+    else if (this.phase === 'free') this.story.update(dt);
     else if (this.phase === 'stolen' && this.guns.holding) this.guns.update(dt); }      // (the glove box's pistol, in your hand before you've driven off. And the ending's in slow motion, main.js goes by `slow` too: but the show runs at the ordinary speed)
 
   // ---- main.js asks these first: true means it was ours
@@ -57,6 +63,6 @@ export class Dream {
   busy(h) { return !!((this.guns && this.guns.busy(h)) || (this.steal && this.steal.busy(h))); }      // (has that hand got one of ours in it? Then its trigger isn't the horn)
 
   // everything put away (starting again, or leaving the house)
-  stop() { const N = this.o.driving && this.o.driving.nav; if (N && N.hunt) N.hunt(false); for (const p of [this.nick, this.cops, this.guns, this.show, this.steal]) if (p) try { p.stop(); } catch (e) { console.warn('dream', e); } this.phase = 'off'; this.car = null; this._was = null; this.slow = 1; this.lost = false; this.health = 1; this.stars = 0; }
-  dispose() { this.stop(); this.dead = true; for (const p of [this.nick, this.cops, this.guns, this.show, this.steal]) if (p) try { p.dispose(); } catch (e) { console.warn('dream', e); } this.nick = this.cops = this.guns = this.show = this.steal = null; }
+  stop() { const N = this.o.driving && this.o.driving.nav; if (N && N.hunt) N.hunt(false); for (const p of [this.story, this.nick, this.heavy, this.cops, this.guns, this.show, this.steal]) if (p) try { p.stop(); } catch (e) { console.warn('dream', e); } this.phase = 'off'; this.car = null; this._was = null; this.slow = 1; this.lost = false; this.health = 1; this.stars = 0; }
+  dispose() { this.stop(); this.dead = true; for (const p of [this.story, this.nick, this.heavy, this.cops, this.guns, this.show, this.steal]) if (p) try { p.dispose(); } catch (e) { console.warn('dream', e); } this.story = this.nick = this.heavy = this.cops = this.guns = this.show = this.steal = null; }
 }

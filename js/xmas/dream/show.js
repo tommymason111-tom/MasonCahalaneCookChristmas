@@ -35,7 +35,7 @@ export class Show {
   update(dt) {
     const d = this.d, S = this.S; this.t += dt; if (d.phase === 'over') { this.ending(dt); this.draw(dt); return; } if (d.phase !== 'on') return;
     // the stars
-    if (d.stars !== this.stars) { const up = d.stars > this.stars; this.stars = S.stars = d.stars; S.pop = up ? 1 : 0.4; d.g.sfx(up ? 'stageup' : 'ting', null, up ? 0.35 : 0.25); } if (d.lost !== this.lost) { this.lost = S.lost = d.lost; S.pop = Math.max(S.pop, 0.5); if (d.lost) this.say('lost' + d.downed, "You've lost them! For now…", 3); } this.music.level(d.stars, d.lost);
+    if (d.stars !== this.stars) { const up = d.stars > this.stars; this.stars = S.stars = d.stars; S.pop = up ? 1 : 0.4; d.g.sfx(up ? 'stageup' : 'ting', null, up ? 0.35 : 0.25); } if (d.lost !== this.lost) { this.lost = S.lost = d.lost; S.pop = Math.max(S.pop, 0.5); if (d.lost && !(d.story && d.story.flying)) this.say('lost' + d.downed, "You've lost them! For now…", 3); } this.music.level(d.stars, d.lost);
     // how hurt you are: nothing till you've lost a good bit, then redder and redder, and your heart
     const h = S.health = d.health, bad = clamp((0.75 - h) / 0.75, 0, 1); S.side = Math.max(0, S.side - dt * (0.6 + S.side)); if (bad > 0.12) { if ((this.beatT -= dt) <= 0) { this.beatT = THREE.MathUtils.lerp(1.05, 0.58, bad); this.beat = 1; this.heart(0.25 + bad * 0.6); } } this.beat = Math.max(0, this.beat - dt * 2.6);
     const want = bad > 0 ? 0.05 + bad * 0.25 + this.beat * bad * 0.09 : 0; S.red += (want - S.red) * Math.min(1, dt * 9); if (S.red < 0.002) S.red = 0;
@@ -44,19 +44,22 @@ export class Show {
   draw(dt) { const S = this.S; S.pop = Math.max(0, S.pop - dt * 1.4); if (this.xr) { this.page.hide(); this.worn.update(dt, S); } else { this.worn.hide(); this.page.update(dt, S); } }
 
   // ---- the end: it all slows down and goes red, the music runs down like a record with the plug pulled out, and there's the card
-  over(back) { this.backTo = back; this.endT = 0; this.S.side = Math.max(this.S.side, 0.5); this.music.fall(FALL - 0.1); this.d.slow = 0.8; }
-  ending(dt) { const S = this.S, t = this.endT += dt, k = clamp(t / FALL, 0, 1); this.d.slow = Math.max(0.1, 0.8 - t * 0.62); S.side = Math.max(0, S.side - dt * 0.9); S.red += (0.12 + 0.42 * k * k * (3 - 2 * k) - S.red) * Math.min(1, dt * 8);
+  over(back, tally = null) { this.tally = tally; this.win = false; this.backTo = back; this.endT = 0; this.S.side = Math.max(this.S.side, 0.5); this.music.fall(FALL - 0.1); this.d.slow = 0.8; }
+  // you got away with it: no red, no slowing down, just the card. It can be put away (its own button, or Y or B), and you're left on the beach
+  won(back, tally) { this.tally = tally; this.win = true; this.up = false; this.backTo = back; this.S.red = this.S.side = 0; this.S.on = false; this.music.fall(FALL - 0.1); this.endT = 0; }
+  close() { const W = this.d.o.app.world; if (W && W.isPaused()) W.setPaused(false); this.backTo = null; this.up = false; this.worn.shut(); this.d.free(); }
+  winning(dt) { this.dusk.update(dt); if ((this.endT += dt) < FALL * 0.7) return; const W = this.d.o.app.world; if (this.up && W && !W.isPaused()) { this.close(); return; } this.card(); this.up = !!(W && W.isPaused()); }
+  ending(dt) { if (this.win) return this.winning(dt); const S = this.S, t = this.endT += dt, k = clamp(t / FALL, 0, 1); this.d.slow = Math.max(0.1, 0.8 - t * 0.62); S.side = Math.max(0, S.side - dt * 0.9); S.red += (0.12 + 0.42 * k * k * (3 - 2 * k) - S.red) * Math.min(1, dt * 8);
     if ((this.beatT -= dt) <= 0 && t < FALL) { this.beatT = 0.7 + t * 0.35; this.heart(0.9 - t * 0.3); } this.dusk.update(dt); if (t >= FALL) this.card(); }
   // (it's asked for again at every picture that isn't paused: so whatever shuts it, the headset coming off or going on, it's back in the right form)
-  card() { const W = this.d.o.app.world; if (!W || !this.backTo) return; if (this.xr && !this.worn.canShow()) return; this.music.stop(); this.S.red = 0.5; this.S.side = 0; if (!W.isPaused()) W.setPaused(true); this.page.card(); if (this.xr) { this.worn.update(0, this.S); this.worn.show(); } else { this.worn.hide(); this.page.update(0, this.S); } }
+  card() { const W = this.d.o.app.world; if (!W || !this.backTo) return; if (this.xr && !this.worn.canShow()) return; this.music.stop(); this.S.red = this.win ? 0 : 0.5; this.S.side = 0; if (!W.isPaused()) W.setPaused(true); this.page.card(); if (this.xr) { this.worn.update(0, this.S); this.worn.show(); } else { this.worn.hide(); this.page.update(0, this.S); } }
   // GO BACK TO NAN'S
   wake() { const f = this.backTo; if (!f) return; this.backTo = null; this.worn.shut(); this.d.o.app.comfort.blink(f); }
 
   // ---- words, once each, a few seconds apart
   say(key, text, secs = 3.5) { if (told.has(key)) return false; told.add(key); this.d.o.hud.toast(text, secs); this.wordT = secs + 1.2; return true; }
-  hints(dt) { if ((this.wordT -= dt) > 0) return; const d = this.d, G = d.guns || {}, xr = this.xr, touch = !xr && this.page.touch, car = d.o.driving && d.o.driving.driving, N = (G.NAMES && G.NAMES[G.near]) || 'gun', id = G.holding; this.wordT = 0.3;
-    if (this.say('go', "That wasn't your car! Here come the police…", 3.2)) return;
-    if (id) { if (this.say('fire', xr ? 'Right trigger fires. B puts it away' : touch ? 'Hold FIRE to shoot, and drag it to aim' : 'Left click fires, right click aims. X puts it away', 4)) return; if (id === 'minigun' && this.say('mini', xr ? 'The minigun needs both hands: hold its handle with your left' : 'The minigun: it takes a second to spin up', 4)) return; if (/ray/.test(id) && this.say('ray', 'The ray gun sends them bouncing. Near enough is good enough', 4)) return; if (G.have && G.have.length > 1 && this.say('swap', xr ? 'Right stick, up or down: swap guns' : touch ? 'SWAP changes guns' : 'Q, or the mouse wheel, changes guns', 3.5)) return; }
+  hints(dt) { if ((this.wordT -= dt) > 0 || this.d.away || this.d.story && this.d.story.flying) return; const d = this.d, G = d.guns || {}, xr = this.xr, touch = !xr && this.page.touch, car = d.o.driving && d.o.driving.driving, N = (G.NAMES && G.NAMES[G.near]) || 'gun', id = G.holding; this.wordT = 0.3;
+    if (id) { if (this.say('fire', xr ? 'Right trigger fires. B opens the weapon wheel' : touch ? 'Hold FIRE to shoot, and drag it to aim' : 'Left click fires, right click aims. X puts it away', 4)) return; if (id === 'minigun' && this.say('mini', xr ? 'The minigun needs both hands: hold its handle with your left' : 'The minigun: it takes a second to spin up', 4)) return; if (/ray/.test(id) && this.say('ray', 'The ray gun sends them bouncing. Near enough is good enough', 4)) return; if (G.have && G.have.length > 1 && this.say('swap', xr ? 'Right stick, up or down: swap guns' : touch ? 'Tap SWAP for the next gun, hold it for the wheel' : 'Tap Q for the next gun, hold it for the wheel', 3.5)) return; }
     else if (G.near && this.say('near', xr ? `There's a ${N}! Point at it and squeeze to pick it up` : touch ? `There's a ${N}! Tap it to pick it up` : `There's a ${N}! Click it to pick it up`, 4)) return;
     if (d.health < 0.45 && this.say('hurt', "You're hurt. Get out of the way for a bit and you'll feel better", 4)) return;
     if (this.t > 24 && !d.lost && this.say('lose', "Ten seconds out of their sight and you've lost them", 4)) return;

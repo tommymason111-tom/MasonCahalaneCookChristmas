@@ -172,7 +172,8 @@ export class Walls {
   }
   look(o, m, r) {
     if (o.isBatchedMesh) return o._multiDrawCount === 0;      // (it's just looked at which of its own bits are in view, and none are)
-    if (o.isSkinnedMesh) { const b = o.boundingSphere && o.boundingSphere.box; return !!b && o.frustumCulled && !b.isEmpty() && this.hidesBox(b); }
+    if (o.isSkinnedMesh) { const w = o.matrixWorld.elements; if (w[12] || w[14]) return false;      // (drawn somewhere other than where they stand: dream/riders.js)
+      const b = o.boundingSphere && o.boundingSphere.box; return !!b && o.frustumCulled && !b.isEmpty() && this.hidesBox(b); }
     const own = Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile'); if (m.isShaderMaterial || (own && !o.frustumCulled)) return false;      // (its own shader could put it anywhere)
     if (o.isInstancedMesh) return this.hidesCopies(o, own);
     if (!o.frustumCulled && !o.isSprite && (r.odd || !o.isMesh)) return false;

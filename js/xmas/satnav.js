@@ -32,7 +32,7 @@ const _v = new THREE.Vector3(), _m = new THREE.Matrix4(), _ray = new THREE.Ray()
 // the pictures on it, drawn in a 100 x 100 box with a thick round pen
 const ICON = {
   on: 'M50 92V22M26 45L50 19L74 45', left: 'M68 92V54Q68 40 54 40H20M42 16L17 40L42 64', right: 'M32 92V54Q32 40 46 40H80M58 16L83 40L58 64', bearleft: 'M62 92V62L30 26M28 58V23H62', bearright: 'M38 92V62L70 26M72 58V23H38',
-  sharpleft: 'M70 92V26L30 66M27 34V69H61', sharpright: 'M30 92V26L70 66M73 34V69H39', round: 'M72 92V44A21 21 0 0 0 30 44V78M11 58L30 80L49 58', flag: 'M26 92V12H80L66 31L80 50H26', home: 'M12 50L50 16L88 50M25 42V86H75V42', club: 'M22 22H78L50 54ZM50 54V84M32 86H68M58 40L74 8',
+  sharpleft: 'M70 92V26L30 66M27 34V69H61', sharpright: 'M30 92V26L70 66M73 34V69H39', round: 'M72 92V44A21 21 0 0 0 30 44V78M11 58L30 80L49 58', flag: 'M26 92V12H80L66 31L80 50H26', home: 'M12 50L50 16L88 50M25 42V86H75V42', ramp: 'M10 86H90V30Q66 74 10 86ZM58 34L84 12M84 12H64M84 12V32', club: 'M22 22H78L50 54ZM50 54V84M32 86H68M58 40L74 8',
 };
 const WORDS = { on: 'Carry on', left: 'Turn left', right: 'Turn right', bearleft: 'Bear left', bearright: 'Bear right', sharpleft: 'Sharp left', sharpright: 'Sharp right', round: 'Turn round' };
 const far = (d) => d < 12 ? 'Now' : d < 200 ? Math.max(10, Math.round(d / 10) * 10) + ' m' : d < 975 ? Math.round(d / 50) * 50 + ' m' : (d / 1000).toFixed(1) + ' km';
@@ -156,6 +156,8 @@ export class SatNav {
     N.then = !wrong && next && next.at - T.at < 35 ? next.kind : ''; N.left = this.here ? '' : left < 975 ? Math.max(10, Math.round(left / 10) * 10) + ' m' : (left / 1000).toFixed(1) + ' km'; N.time = this.here ? '' : Math.max(1, Math.round(left / (PACE * this.D.turbo.n) / 60 + 0.2)) + ' min'; N.on = n && n.d < n.e.hw + 3 && n.e.name >= 0 ? M.names[n.e.name] : '';
     // (off across the grass: which way the nearest road is, not what to do on it)
     const G = this.D.g.room.park, lost = this.lost = !this.here && !!n && n.d > n.e.hw + 5 && !!G && G.grassy(c.x, c.z); if (lost) { M.point(n.e, n.s, _v); const dx = _v.x - c.x, dz = _v.z - c.z, on = dx * Math.sin(c.ry) + dz * Math.cos(c.ry), r = dz * Math.sin(c.ry) - dx * Math.cos(c.ry), b = Math.abs(Math.atan2(r, on)) / DEG; N.icon = b < 32 ? 'on' : b > 140 ? 'round' : r > 0 ? 'right' : 'left'; { const g = n.d - n.e.hw; N.dist = g < 8 ? '' : far(g); } N.does = 'Back to the road'; N.road = n.e.name >= 0 ? 'to ' + M.names[n.e.name] : ''; N.then = ''; }
+    // (the chase has something of its own to say: up the ramp and over the sea there's no road to be on)
+    const own = this.chase && this.chase.say && this.chase.say(); N.said = !!own; if (own) { N.icon = 'on'; N.dist = N.then = ''; N.does = own[0]; N.road = own[1]; }
     if (this.dom) this.tell();
     if (T && !T.rung && !wrong && !lost && d < Math.max(28, v * 3.6)) { T.rung = true; this.chime([[880, 0], [1175, 0.13]], 0.34); }      // (a soft ding before a turn)
   }
@@ -172,7 +174,7 @@ export class SatNav {
   draw() {
     this.dirty = false; const K = this.C, blue = this.chase && (this.t * 2.2 % 1) < 0.5, bar = this.here ? K.done : blue ? K.bar2 : K.bar, g = this.g, L = this.lay, N = this.now, [W, H] = this.S.px, P = this.place; this.draws = (this.draws || 0) + 1; g.setTransform(this.k, 0, 0, this.k, 0, 0); if (L.big) { this.drawBig(L, N, W, H, bar); this.tex.needsUpdate = true; return; } g.fillStyle = K.case; g.fillRect(0, 0, W, H); this.chart(L.map);
     // the next turn
-    { const [x, y, w, h] = L.top, i = h * 0.74; g.fillStyle = bar; g.fillRect(x, y, w, h); this.icon(N.icon, x + h * 0.5, y + h / 2, i, '#fff'); const tx = x + h * 0.98, tw = w - h * 0.98 - 16, again = this.again && !this.here; if (again) { this.text('Finding the way…', tx, y + h / 2, h * 0.3, '#fff', tw); } else {
+    { const [x, y, w, h] = L.top, i = h * 0.74; g.fillStyle = bar; g.fillRect(x, y, w, h); this.icon(N.icon, x + h * 0.5, y + h / 2, i, '#fff'); const tx = x + h * 0.98, tw = w - h * 0.98 - 16, again = this.again && !this.here && !N.said; if (again) { this.text('Finding the way…', tx, y + h / 2, h * 0.3, '#fff', tw); } else {
       const dw = N.dist ? h * 1.2 : 0; this.text(N.does, tx, y + h * 0.3, h * 0.29, N.dist ? K.soft : '#fff', tw - dw); if (N.dist) this.text(N.dist, x + w - 16, y + h * 0.3, h * 0.37, '#fff', dw + 20, 'right', 900); const tn = N.then && N.dist ? h * 0.62 : 0; this.text(N.road, tx, y + h * 0.7, h * 0.3, '#fff', tw - tn); if (tn) { g.fillStyle = 'rgba(0,0,0,0.25)'; g.beginPath(); g.roundRect(x + w - 16 - h * 0.46, y + h * 0.5, h * 0.46, h * 0.42, 8); g.fill(); this.icon(N.then, x + w - 16 - h * 0.23, y + h * 0.71, h * 0.3, K.then, 15); } } }
     // how far, how long
     { const [x, y, w, h] = L.eta; g.fillStyle = K.eta; g.fillRect(x, y, w, h); if (this.here) { if (L.tall) this.text(this.places.length > 1 ? 'Where to next?' : P.name, x + w / 2, y + h / 2, h * 0.56, '#dfe8f5', w - 20, 'center'); else { this.icon('flag', x + w / 2, y + h * 0.4, h * 0.42, '#39d274'); this.text(this.places.length > 1 ? 'Where to next?' : "You're home", x + w / 2, y + h * 0.8, h * 0.17, '#dfe8f5', w - 16, 'center'); } }
@@ -184,7 +186,7 @@ export class SatNav {
   // a phone's: the arrow and how far, as big as they'll go, the road under them, and where it's taking you along the bottom
   drawBig(L, N, W, H, bar) {
     const g = this.g, K = this.C, P = this.place; g.fillStyle = K.case; g.fillRect(0, 0, W, H); this.chart(L.map);
-    { const [x, y, w, h] = L.top, again = this.again && !this.here, wide = w - 24; g.fillStyle = bar; g.fillRect(x, y, w, h); if (again) this.text('Finding the way…', W / 2, y + h / 2, 36, '#fff', wide, 'center'); else {
+    { const [x, y, w, h] = L.top, again = this.again && !this.here && !N.said, wide = w - 24; g.fillStyle = bar; g.fillRect(x, y, w, h); if (again) this.text('Finding the way…', W / 2, y + h / 2, 36, '#fff', wide, 'center'); else {
       this.icon(N.icon, x + 46, y + 42, 62, '#fff', 14); if (N.dist) { this.text(N.dist, x + 92, y + 44, 56, '#fff', N.then ? 176 : w - 104, 'left', 900); if (N.then) { g.fillStyle = 'rgba(0,0,0,0.28)'; g.beginPath(); g.roundRect(x + w - 74, y + 12, 62, 60, 12); g.fill(); this.icon(N.then, x + w - 43, y + 42, 42, K.then, 15); } } else this.text(N.does, x + 92, y + 44, 44, '#fff', w - 104, 'left', 900);
       this.text(N.road || N.does, W / 2, y + h - 25, 38, '#fff', wide, 'center'); } }
     { const [x, y, w, h] = L.eta, m = y + h / 2 + 1, down = this.press_ >= 0; g.fillStyle = down ? '#ffd84a' : K.eta; g.fillRect(x, y, w, h); const c = down ? '#10151d' : '#fff'; this.icon(P.icon, x + 29, m, 34, c, 12); const r = this.here ? 0 : 104; this.text(P.name, x + 54, m, 34, c, w - 66 - r); if (r) this.text(N.left, x + w - 12, m, 32, down ? c : K.time, r - 8, 'right'); }
