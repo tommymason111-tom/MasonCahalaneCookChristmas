@@ -1,2 +1,36 @@
 uix-no 13s in sandybayroam
 uix-no 17s SAYS sharper: strips could not be checked
+uix-no 35s cheat 
+uix-no 36s   390x844 hud-pause xcheat stick btn-sprint btn-zoom btn-grab btn-jump
+uix-no 46s   375x667 hud-pause xcheat stick btn-sprint btn-zoom btn-grab btn-jump
+uix-no 46s     OVER: xcheat* x btn-sprint* 100x41 [23,163,353,464] [26,423,126,467]
+uix-no 48s   667x375 hud-pause xcheat stick btn-sprint btn-zoom btn-grab btn-jump
+uix-no 48s     OVER: xcheat* x stick* 130x8 [24,128,644,225] [24,217,154,347] ; xcheat* x btn-zoom* 100x44 [24,128,644,225] [543,181,643,225] ; xcheat* x btn-jump* 64x32 [24,128,644,225] [461,193,525,257]
+uix-no 53s   844x390 hud-pause xcheat stick btn-sprint btn-zoom btn-grab btn-jump
+uix-no 53s     OVER: xcheat* x btn-zoom* 12x36 [112,135,732,232] [720,196,820,240] ; xcheat* x btn-jump* 64x24 [112,135,732,232] [638,208,702,272]
+uix-no 57s beach:toast there
+uix-no 58s   390x844 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump
+uix-no 60s   375x667 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump
+uix-no 62s   667x375 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump
+uix-no 63s   844x390 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump
+uix-no 64s wood:toast true
+uix-no 65s   390x844 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump
+uix-no 67s   375x667 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump
+uix-no 68s   667x375 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump
+uix-no 69s   844x390 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump
+uix-no 70s selfie:toast false
+uix-no 71s   390x844 hud-pause hud-toast stick btn-sprint btn-zoom btn-grab btn-jump
+uix-no 82s   375x667 hud-pause hud-toast stick btn-sprint btn-zoom btn-grab btn-jump
+uix-no 84s   667x375 hud-pause hud-toast stick btn-sprint btn-zoom btn-grab btn-jump
+uix-no 87s   844x390 hud-pause hud-toast stick btn-sprint btn-zoom btn-grab btn-jump
+uix-no 89s telly 
+uix-no 90s   390x844 hud-pause xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uix-no 92s   375x667 hud-pause xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uix-no 93s   667x375 hud-pause xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uix-no 93s     OVER: xpop x btn-sit* 26x23 [99,74,569,150] [543,127,643,171]
+uix-no 96s   844x390 hud-pause xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uix-no 97s PROBLEMS 5 warning sharper: strips could not be checked
+   cheat 375x667 1 over
+   cheat 667x375 3 over
+   cheat 844x390 2 over
+   telly 667x375 1 over
