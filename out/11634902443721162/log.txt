@@ -1,0 +1,6 @@
+p-iphone 8s old in
+p-iphone 11s SAYS sharper: strips could not be checked
+p-iphone 32s new in
+p-iphone 41s lounge {"old":{"x":8.57,"z":-3.18,"npc":null,"cast":8,"bar":null,"tris":2,"calls":1},"new":{"x":8.57,"z":-3.18,"npc":["hettie","len"],"cast":8,"bar":"away","tris":2,"calls":1}}
+p-iphone 69s lounge old moving it on: middle 2.50 mean of quickest 90% 2.52 95th 5.00 99th 7.80 most 13.50 | drawing: middle 5.70 mean of quickest 90% 5.84 95th 11.20 99th 14.60 most 26.30
+p-iphone 69s lounge new moving it on: middle 3.10 mean of quickest 90% 3.21 95th 5.80 99th 8.40 most 18.10 | drawing: middle 5.60 mean of quickest 90% 5.76 95th 10.10 99th 13.80 most 22.80
