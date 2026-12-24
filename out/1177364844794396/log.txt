@@ -1,0 +1,18 @@
+CTJ2 11s SAYS sharper: strips could not be checked
+CTJ2 16s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke"],"ms":6318}
+CTJ2 33s 
+over ["juke","juke"]
+playing 5 gain true ctx running k 7
+notes 22 said 0
+over ["juke","juke"]
+another 1
+over ["juke","juke"]
+same again stops -1
+over ["juke","juke"]
+paints in 2s looking 18
+looking away 0 loud 0.209
+reset -1
+left 0 -1
+SAID Telly: trigger for on, and the next channel. Grip for off / The jukebox: point at a song and press
+CTJ2 33s errors 0
+CTJ2 33s PROBLEMS 1 warning sharper: strips could not be checked
