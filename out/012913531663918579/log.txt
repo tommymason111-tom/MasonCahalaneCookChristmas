@@ -1,0 +1,18 @@
+VN_qt3 18s visit 1: ready at 6407 ms, pressed -431 ms on, everybody in at 431 (from the press), sent before ready 141 MB, between ready and the press 0 MB, in the 12 s after 182 MB, longest step 103 ms, over 60: 3, longest task 113
+VN_qt3 18s    +5089 ms: 66 ms step, sent nothing big
+VN_qt3 18s    +7005 ms: 60 ms step, sent nothing big
+VN_qt3 18s    +7556 ms: 103 ms step, sent nothing big
+VN_qt3 18s    came in, after the press: lisa -0.6, joan -0.3, charli -0.1, karen 0.1, paul 0.2, michael 0.3, sophie 0.4, jimmy 0.4
+VN_qt3 18s    marks {"photos":2435,"ready":6407,"family":5016,"in-lisa":5017,"in-joan":5345,"in-charli":5680,"in-karen":5885,"in-paul":6098,"in-michael":6184,"in-sophie":6251,"in-jimmy":6333,"photos-late":6400,"details":6401,"all-in":6407}
+VN_qt3 36s visit 2: ready at 5625 ms, pressed -253 ms on, everybody in at 253 (from the press), sent before ready 141 MB, between ready and the press 0 MB, in the 12 s after 189 MB, longest step 79 ms, over 60: 3, longest task 91
+VN_qt3 36s    +4049 ms: 78 ms step, sent nothing big
+VN_qt3 36s    +4860 ms: 79 ms step, sent nothing big
+VN_qt3 36s    +7170 ms: 76 ms step, sent nothing big
+VN_qt3 36s    came in, after the press: lisa -0.8, joan -0.6, charli -0.3, karen -0.2, paul -0.1, michael 0.1, sophie 0.2, jimmy 0.3
+VN_qt3 54s visit 3: ready at 5958 ms, pressed -412 ms on, everybody in at 412 (from the press), sent before ready 141 MB, between ready and the press 0 MB, in the 12 s after 178 MB, longest step 79 ms, over 60: 3, longest task 93
+VN_qt3 54s    +4300 ms: 79 ms step, sent nothing big
+VN_qt3 54s    +7514 ms: 75 ms step, sent nothing big
+VN_qt3 54s    +8157 ms: 64 ms step, sent nothing big
+VN_qt3 54s    came in, after the press: lisa -0.7, joan -0.4, charli -0.2, karen 0.0, paul 0.2, michael 0.3, sophie 0.3, jimmy 0.4
+VN_qt3 54s    marks {"photos":2638,"ready":5958,"family":4571,"in-lisa":4572,"in-joan":4813,"in-charli":5070,"in-karen":5376,"in-paul":5543,"in-michael":5734,"in-sophie":5817,"in-jimmy":5881,"photos-late":5949,"details":5950,"all-in":5958}
+VN_qt3 54s PROBLEMS 1 warning sharper: strips could not be checked
