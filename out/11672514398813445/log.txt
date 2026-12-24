@@ -1,0 +1,16 @@
+C3 21s on karen
+C3 27s 0 karen idle d 9.81 head 9.80 dy -0.00   ffHorror
+C3 28s 1 karen idle d 9.22 head 9.22 dy -0.00   ffHorror
+C3 29s 2 karen idle d 8.60 head 8.59 dy -0.00   ffHorror
+C3 31s 3 karen idle d 8.10 head 8.12 dy 0.00   
+C3 33s 4 karen idle d 7.63 head 7.65 dy 0.00   
+C3 34s 5 karen idle d 7.15 head 7.17 dy -0.00   
+C3 36s 6 karen idle d 6.65 head 6.67 dy 0.00   
+C3 38s 7 karen idle d 6.15 head 6.15 dy 0.00   
+C3 39s 8 karen idle d 5.65 head 5.66 dy 0.00   ffHorror
+C3 40s 9 karen idle d 5.19 head 5.15 dy 0.01   ffHorror
+C3 41s 10 karen idle d 4.75 head 4.70 dy 0.00   ffHorror
+C3 42s 11 karen idle d 4.35 head 4.31 dy 0.00   ffHorror
+C3 44s 12 karen idle d 4.00 head 3.96 dy 0.19   ffHorror
+C3 45s 13 karen idle d 3.50 head 3.47 dy 0.20   ffHorror
+C3 45s no errors
