@@ -1,0 +1,2 @@
+v1 100s FAILED page.waitForFunction: Target page, context or browser has been closed
+v1 100s PROBLEMS 2 warning sharper: strips could not be checked
