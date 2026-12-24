@@ -1,6 +1,0 @@
-Ziphoneheli 61s ready true cops true in 31104 ms
-Ziphoneheli 70s ["sea spots 734",{"mode":"fly","off":18,"up":33,"v":21,"lean":-0.25,"tip":-0.02,"lit":1,"lock":true,"spot":0.9},{"lockedShare":0.75,"near":13,"far":28,"lo":26,"hi":33,"worst":4.1,"mean":0.059,"say":["🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family","🚁 A helicopter! Keep out of its light","Want to go faster? Pull TURBO down to 2x or 3x","🔦 It’s got its light on you! Shake it off, or get indoors","Ten seconds out of their sight and you've lost them"]},{"mode":"fly","off":20,"up":27,"v":13,"lean":0.43,"tip":-0.03,"lit":1,"lock":true,"spot":0}]
-Ziphoneheli 72s [{"d":31,"who":"the helicopter"},"sore","🚁 It’s backing off!","six seconds on, off 124","fly",20,"rocket: down after 0.9","🚁 It’s backing off!|🚁💥 Mayday! Mayday!",{"x":152.39721551844846,"z":53.099767080179376,"wet":false}]
-Ziphoneheli 73s ["down in 7.1","lies",[153,0,53],"clear 6.3","police down"]
-Ziphoneheli 77s ["off",13.033333333333298,"later off",43.56461931645279,"off",{"mode":"off","seen":[false,false,false],"snd":false,"cars":3},{"left":0}]
-Ziphoneheli 77s PROBLEMS 1 warning sharper: strips could not be checked
