@@ -1,0 +1,1 @@
+import {load,shape,comps} from './load.mjs'; const F=load(); for(const lv of ['near','far'])for(const [k,r] of Object.entries(F.list[lv])){const G=shape(F,r),C=comps(G);console.log(lv,k,'v',r.n,'t',r.t,'comps',C.length, r.lo.map(v=>v.toFixed(1)).join(),r.lo.map((v,i)=>(v+r.d[i]).toFixed(1)).join());}
