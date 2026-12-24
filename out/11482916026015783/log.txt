@@ -29,3 +29,8 @@ phT 39s turn [["joan"],null]
 phT 39s Nan nowhere
 phT 39s turn [["joan"],null]
 phT 39s hop 1
+phT 42s restart with a present {"held":null,"sc":[-1.83,0.95,-7.9],"stickers":0,"count":0,"wr":[-3.64,0.05,-2.12],"on":0,"T":false,"boxes":0,"hidden":[],"idle":[],"btn":"EAT"}
+phT 42s half wrapped 1.54
+phT 43s restart half wrapped {"held":null,"sc":[-1.83,0.95,-7.9],"stickers":0,"count":0,"wr":[-3.64,0.05,-2.12],"on":0,"T":false,"boxes":0,"hidden":[],"idle":[],"btn":"EAT"}
+phT 43s closing [407,383,439,415,null,false,true]
+phT 44s PROBLEMS 1 warning sharper: strips could not be checked
