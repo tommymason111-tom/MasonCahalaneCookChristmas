@@ -1,0 +1,6 @@
+SWR 28s swing seats -0.85,-16.69 h0.452 | -0.85,-16.03 h0.452 | -0.85,-15.37 h0.452 | 2.81,-9.46 h0.585 | 2.81,-8.69 h0.585
+SWR 28s joan SAT bob -0.216 shift 0.069 uLegL len 0.345 lLegL len 0.410
+SWR 28s paul SAT bob -0.243 shift 0.098 uLegL len 0.316 lLegL len 0.445
+SWR 28s jimmy SAT bob -0.293 shift 0.082 uLegL len 0.334 lLegL len 0.516
+SWR 28s 4 pictures
+SWR 28s no errors
