@@ -1,0 +1,2 @@
+z_I 24s first ready 11223 in 15103 MB by then 1.9 MB after 9 s 1.9 311 files [] {"three.module.js":1.3}
+z_I 24s heap 378
