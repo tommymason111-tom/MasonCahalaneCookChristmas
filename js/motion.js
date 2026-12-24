@@ -426,7 +426,7 @@ export function springPose(c, dt, rate, holdBob = false, walk = false) {
   const aw = c.motion ? c.motion.armW : null;
   for (const n of PARTS) { const p = r.pose[n]; if (!p) continue; let q = M.q[n];
     if (!q) { M.q[n] = p.clone(); M.v[n] = new THREE.Vector3(); continue; }
-    if (c.gait && c.gait.owns(n) && (q.angleTo(p) < 0.15 || r.frameNo - (c.gait.resetAt ?? -99) > 12)) {      // (a leg on planted feet is the gait's: eased here, a quick step or a turn on the spot dragged the planted foot round with it. Only just after the feet are put back under them (sat down, got up) is the leg eased over)
+    if (c.gait && c.gait.owns(n) && (c.gait.draw > 0 || q.angleTo(p) < 0.15 || r.frameNo - (c.gait.resetAt ?? -99) > 12)) {      // (a leg on planted feet is the gait's: eased here, a quick step or a turn on the spot dragged the planted foot round with it. Only just after the feet are put back under them (sat down, got up) is the leg eased over)
     q.copy(p); M.v[n].set(0, 0, 0); continue; }
     if (walk && n === 'pelvis') { q.copy(p); M.v[n].set(0, 0, 0); continue; }
     const k = aw && n.endsWith('ArmL') ? aw[0] : aw && n.endsWith('ArmR') ? aw[1] : 1;
