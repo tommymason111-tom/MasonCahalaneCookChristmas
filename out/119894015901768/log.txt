@@ -16,3 +16,15 @@ n20pc 740s 13 tewkes geo 317 tex 287 prog 140 heap 53.0 left from before 0 (forg
 n20pc 798s 14 sandybay geo 276 tex 299 prog 144 heap 68.1 left from before 0 (forgotten 0), pictures 117 surfaces 0 (all noted: 269 + 3)
 n20pc 852s 15 tewkes geo 315 tex 305 prog 141 heap 53.2 left from before 0 (forgotten 0), pictures 126 surfaces 0 (all noted: 276 + 2)
 n20pc 909s 16 sandybay geo 276 tex 317 prog 145 heap 69.4 left from before 0 (forgotten 0), pictures 135 surfaces 0 (all noted: 287 + 3)
+n20pc 965s 17 tewkes geo 315 tex 323 prog 141 heap 54.1 left from before 0 (forgotten 0), pictures 144 surfaces 0 (all noted: 294 + 2)
+n20pc 995s REQFAIL http://localhost:44915/assets/park/park.hi.tex?v=8f3e08c3 net::ERR_FAILED
+n20pc 996s REQFAIL http://localhost:44915/assets/park/park.hi.tex?v=8f3e08c3 net::ERR_FAILED
+n20pc 997s REQFAIL http://localhost:44915/assets/park/park.hi.tex?v=8f3e08c3 net::ERR_FAILED
+n20pc 998s REQFAIL http://localhost:44915/assets/park/park.hi.tex?v=8f3e08c3 net::ERR_FAILED
+n20pc 1000s SAYS park pictures, full size TypeError: Failed to fetch
+n20pc 1010s SAYS teddy: his big picture TypeError: Failed to fetch
+n20pc 1026s 18 sandybay geo 276 tex 337 prog 147 heap 69.2 left from before 0 (forgotten 0), pictures 153 surfaces 0 (all noted: 307 + 3)
+n20pc 1026s REQFAIL p://localhost:44915/assets/things/tewkes.lo.tex?v=db70f087f4 net::ERR_FAILED
+n20pc 1026s REQFAIL ://localhost:44915/assets/things/tewkes.geo.tex?v=62d1b8eb8f net::ERR_FAILED
+n20pc 1027s REQFAIL ://localhost:44915/assets/things/tewkes.geo.tex?v=62d1b8eb8f net::ERR_FAILED
+n20pc 1028s REQFAIL ://localhost:44915/assets/things/tewkes.geo.tex?v=62d1b8eb8f net::ERR_FAILED
