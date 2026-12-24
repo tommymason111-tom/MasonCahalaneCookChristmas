@@ -1,0 +1,33 @@
+perfQT 53s 
+stage 9 xr true
+runs 14 | pictures with a knock: n 33 middle 12.2 95% 29.2 most 30.3 | the rest: n 1087 middle 9.5 95% 24.1 most 78.1
+{"drawn":{"n":24,"most":5,"first":3.9}}
+slow ones [[2,27,"drawn",26.9,12.7],[13,30,"drawn",30.3,15]]
+drawn | 27 | 13 | D.update 7, thump 2, meet 7
+drawn | 14 | 6 | D.update 2, meet 2
+drawn | 10 | 5 | D.update 2
+drawn | 9 | 5 | D.update 1
+drawn | 13 | 7 | D.update 2
+drawn | 6 | 3 | D.update 1
+drawn | 8 | 4 | D.update 1
+drawn | 13 | 7 | D.update 3, meet 2
+drawn | 12 | 6 | D.update 2, meet 1
+drawn | 9 | 4 | D.update 1
+drawn | 9 | 4 | D.update 2
+drawn | 17 | 6 | D.update 2, meet 2
+drawn | 17 | 6 | D.update 2, meet 2
+drawn | 15 | 6 | 
+drawn | 14 | 6 | D.update 1
+drawn | 10 | 4 | D.update 2
+drawn | 8 | 3 | D.update 1
+drawn | 12 | 6 | D.update 3
+drawn | 10 | 4 | update 1, D.update 2
+drawn | 7 | 3 | 
+drawn | 16 | 7 | update 2, D.update 2
+drawn | 30 | 15 | update 6, slide 5, D.update 6, meet 5
+drawn | 20 | 5 | 
+drawn | 7 | 3 | 
+new shaders: Mesh/MeshLambertMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshLambertMaterial+details tx:all/MeshLambertMaterial ; Sprite/SpriteMaterial ; Mesh/MeshLambertMaterial ; Mesh/ShaderMaterial ; Mesh/ShaderMaterial ; Mesh/things ; Mesh/MeshBasicMaterial ; Mesh/MeshLambertMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshPhongMaterial ; Points/PointsMaterial ; Mesh/MeshBasicMaterial ; extras clock/ShaderMaterial
+shaders made 16 textures 29 over 24
+draws 158, without what is down 158, kinds down 0
+perfQT 53s no errors
