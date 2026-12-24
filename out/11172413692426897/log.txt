@@ -1,0 +1,4 @@
+iphone-lounge 17s old in
+iphone-lounge 21s SAYS sharper: strips could not be checked
+iphone-lounge 46s new in
+iphone-lounge 66s lounge {"old":{"x":8.57,"z":-3.18,"npc":null,"cast":8,"bar":null,"tris":2,"calls":1},"new":{"x":8.57,"z":-3.18,"npc":["hettie","len"],"cast":8,"bar":"away","tris":2,"calls":1}}
