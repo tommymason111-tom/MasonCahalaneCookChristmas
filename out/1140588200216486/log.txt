@@ -1,0 +1,5 @@
+SM_next2 24s kind 2 joan: down: 60.2mm@15 skirt7_3, 43.7mm@16 skirt6_3, 28.9mm@18 skirt7_3 | sat: 1.7mm@84 2, 1.4mm@292 2, 1.2mm@214 2 | up: 161.2mm@13 44, 158.2mm@12 44, 112.4mm@4 skirt7_3
+SM_next2 25s kind 2 lisa: down: 37.3mm@11 skirt4_4, 35.6mm@12 skirt8_4, 33.0mm@10 skirt1_4 | sat: 3.5mm@80 2, 1.3mm@169 2, 1.2mm@287 2 | up: 260.5mm@13 44, 258.6mm@12 44, 143.3mm@100 44
+SM_next2 26s kind 2 paul: down: 23.3mm@3 39, 13.8mm@28 18, 13.2mm@32 18 | sat: 7.4mm@126 18, 7.2mm@125 18, 6.9mm@127 18 | up: 172.7mm@13 toesR, 167.3mm@12 toesR, 96.9mm@60 toesL
+SM_next2 27s kind 2 jimmy: down: 28.5mm@3 39, 13.2mm@28 2, 12.8mm@4 39 | sat: 6.4mm@81 33, 6.3mm@82 33, 6.1mm@72 33 | up: 266.1mm@13 44, 265.8mm@12 44, 103.0mm@70 toesL
+SM_next2 27s PROBLEMS 1 warning sharper: strips could not be checked
