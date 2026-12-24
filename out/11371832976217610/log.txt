@@ -1,1 +1,8 @@
 ck-caughtvr 28s in
+ck-caughtvr 52s {"phase":"on","stage":"collect","in":0}
+ck-caughtvr 58s {"phase":"over","ok":true,"card":true,"things":1,"bDoesnt":true}
+ck-caughtvr 83s {"phase":"off","paused":false,"open":false,"now":false,"stolen":0,"cars":3,"police":0,"home":true,"start":0.05}
+ck-caughtvr 95s {"phase":"on","stage":"collect","in":5}
+ck-caughtvr 101s {"phase":"over","ok":true,"card":true,"things":1,"bDoesnt":true}
+ck-caughtvr 108s {"phase":"off","paused":false,"open":false,"now":false,"stolen":0,"cars":3,"police":0,"home":true,"start":0.05}
+ck-caughtvr 110s PROBLEMS 1 warning sharper: strips could not be checked
