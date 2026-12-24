@@ -13,6 +13,7 @@
 //   pieces(id)      the whole car as shapes of its own, for one that's been knocked (crash.js), or null
 import * as THREE from 'three';
 import * as things from '../things.js';
+import { early } from '../early.js';
 
 const FILES = 'b93784bd5e';      // (seein.py writes this: the files' own fingerprint)
 const ROOM = {1: {out: [11535, 10236], inn: [19648, 16935], glass: [1244, 1352]}, 2: {out: [10923, 9925], inn: [18437, 15631], glass: [994, 1020]}, 3: {out: [11402, 10260], inn: [20199, 16925], glass: [1302, 1432]}, 4: {out: [10907, 9721], inn: [20156, 16809], glass: [1288, 1444]}};      // (and this: how many corners and triangles each has)
@@ -29,6 +30,9 @@ function* together(L, glass = false) {
     for (let j = 0; j < c; j++) for (let h = 0; h < 3; h++) { P[(v + j) * 4 + h] = Math.round(p[j * 3 + h] / BIG * 32767); N[(v + j) * 4 + h] = Math.round(k[j * 3 + h] * 127); } yield;
     for (let j = 0; j < c * w; j++) X[v * w + j] = Math.round(x[j] * m); for (let j = 0; j < ix.length; j++) I[i++] = v + ix[j]; if (Q) Q.fill(away, v, v + c); if (D) D.set(A.day.array, v * 4); v += c; yield; }
   const o = new THREE.BufferGeometry(); o.setAttribute('position', new THREE.BufferAttribute(P, 4, true)); o.setAttribute('normal', new THREE.BufferAttribute(N, 4, true)); if (glass) { o.setAttribute('color', new THREE.BufferAttribute(X, 4, true)); o.setAttribute('away', new THREE.BufferAttribute(Q, 1)); } else o.setAttribute('uv', new THREE.BufferAttribute(X, 2, true)); if (D) o.setAttribute('day', new THREE.BufferAttribute(D, 4, true)); o.setIndex(new THREE.BufferAttribute(I, 1)); return o; }
+
+// a shape with the same lists of numbers in it as g, but only one corner's worth of each: enough to have a shader made for it
+const bare = (g) => { const o = new THREE.BufferGeometry(); for (const n in g.attributes) { const a = g.attributes[n]; o.setAttribute(n, new THREE.BufferAttribute(new a.array.constructor(a.itemSize), a.itemSize, a.normalized)); } o.setIndex(new THREE.BufferAttribute(new Uint32Array(3), 1)); return o; };
 
 export class SeeIn {
   constructor({ scene, renderer, camera, room }) {
@@ -49,8 +53,15 @@ export class SeeIn {
   async load(K) {
     const { all: A } = await things.dress(`./assets/parked/see${K.n}.tex?v=${FILES}`), id = {}; if (this.dead) return;
     for (const [k, to, ...from] of [['out', 'out', 'out'], ['light', 'inn', 'in', 'steer'], ['glass', 'glass', 'glass'], ['whole', 'inn', 'in2', 'steer2']]) { await this.pause(); const g = await this.slowly(together(from.map(q => A[q][0]), to === 'glass')); if (!g) return; id[k] = this.add(to, g); await this.pause(); await this.pause(); }
-    if (!this.built) { const g = new THREE.Group(); for (const k in this.G) g.add(this.G[k]); const s = new THREE.Mesh(A.in2[0], this.G.inn.material); s.receiveShadow = true; g.add(s, new THREE.Mesh(A.glass[0], things.panes(false))); await this.renderer.compileAsync(g, this.camera, this.scene).catch(() => {}); if (this.dead) return; for (const k in this.G) this.scene.add(this.G[k]); this.built = true; this.wake = 3; for (let i = 0; i < 3; i++) await this.pause(); }      // (their shaders built off to one side first; and the two for one that's been knocked: pieces())
+    if (!this.built) { await this.first(A); if (this.dead) return; }
     for (const [g] of Object.values(A)) g.dispose(); if (this.dead) return; K.ids = id; this.fresh = this.t; this.dirty(); }
+  // the first time: every shader there'll be (the three here, the two for one that's been knocked (pieces()), and what's drawn in place of Tewkes Road's painted ones), then the room that's been put by for
+  // the shapes, all before any of it's in the house (early.js). That's 4 MB, and three.js would send it in the one picture; so it goes a list of numbers at a time, each in a shape that's got that one list and nothing else in it.
+  // (never in the outsides' own paint: that can't be made without a car's colour to go with it)
+  async first(A) {
+    const G = this.G, g = new THREE.Group(), clear = things.panes(false), S = []; for (const k in G) { const a = G[k].geometry, m = k === 'glass' ? clear : G.inn.material; g.add(G[k]); for (const n in a.attributes) { const o = bare(a); o.setAttribute(n, a.attributes[n]); g.add(new THREE.Mesh(o, m)); S.push(a.attributes[n]); } const o = bare(a); o.setIndex(a.index); g.add(new THREE.Mesh(o, m)); S.push(a.index); }
+    g.add(new THREE.Mesh(bare(A.in2[0]), G.inn.material), new THREE.Mesh(bare(A.glass[0]), clear)); if (this.cars && this.cars.length) g.add(new THREE.Mesh(bare(this.cars[0].moves.mesh.geometry), ghost()));
+    await early(g, [], () => !this.dead); if (this.dead) return; for (const a of S) a.clearUpdateRanges(); for (const k in G) this.scene.add(G[k]); this.built = true; this.wake = 3; for (let i = 0; i < 3; i++) await this.pause(); }
   dirty() { if (this.room.park) this.room.park.dirty = true; }
   // the nearest of a sort that isn't here yet
   ask(x, z) { let K = null, bd = ASK; for (const t of this.cars || this.room.park.cars || NONE) { const q = this.kinds.get(num(t.id)); if (!q || q.ids || q.back > this.t) continue; const d = Math.hypot(t.x - x, t.z - z); if (d < bd) { bd = d; K = q; } } if (K) this.job = this.load(K).catch(e => { K.back = this.t + 20; console.warn('see in', e); }).finally(() => { this.job = null; }); }
