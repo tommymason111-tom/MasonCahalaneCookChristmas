@@ -1,6 +1,0 @@
-XWV 17s ready [[-0.2249999999999998,1.8458333333333332,1,0],[-8.839499950408936,-4.297500014305115,1,0]]
-XWV 21s into OK {"near":true,"hint":["BRRR! THERE'S A DRAUGHT... | It's coming from behind the coats. Push through them!"],"outside":0,"n":47,"on":true,"me":[0,2.6,2.45],"fwd":[0,0,-1],"level":[0,0,0,1],"said":["BACK OF THE WARDROBE! | You pushed through the coats, and there's a WOOD. Home is back through the wardrobe behind you."],"ok":true}
-XWV 93s meet OK {"secs":111,"ms":8.36,"said":["MERRY CHRISTMAS FROM THE WOOD! | Have a chat with them. Home is back through the wardrobe"],"pet":[8,"shake","The Lion"],"out":2,"back":[false,0,0,0],"stays":true,"ok":true}
-XWV 97s globe OK {"n":35,"on":true,"lying":138,"said":["A snow globe | Give it a shake!","RUN It's snowing!"],"after":[false,false],"ok":true}
-XWV 99s leave OK {"on":true,"after":[false,false],"ok":true}
-XWV 99s PROBLEMS 2 warning sharper: strips could not be checked
