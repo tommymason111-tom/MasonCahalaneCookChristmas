@@ -1,0 +1,5 @@
+VRS 16s in
+VRS 21s start {"vels":[[7.8,true,1,null],[7.8,true,2,null],[7.8,true,3,null],[7.8,true,5,null]],"on":true,"who":"paul,sophie,tommy,jimmy","toasts":["FOOD FIGHT! Grab some food and throw it back!"],"n0":[0,4]}
+VRS 72s fight {"pics":["vr_view1","vr_wide1","vr_wide2","vr_view2","vr_end"],"hits":3,"pulses":[3,7],"lastP":0.55,"took":39.9,"res":"Top shot: Tommy, 9 hits. Sophie got Paul 4 times!","toasts":["FOOD FIGHT! Grab some food and throw it back!","You can stroke Teddy: put your hand on him","Food fight over! Top shot: Tommy, 9 hits. Sophie got Paul 4 times!"],"ms":"949,45,36,35,31","own":"6.0 on,hide,throw,throw,hide avg 0.126","loose":0,"jump":true}
+VRS 72s PROBLEMS 2 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
