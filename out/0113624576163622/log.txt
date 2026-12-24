@@ -1,0 +1,14 @@
+XG 92s surprises {"loaded":["sugar","party","globe","wardrobe","telly","cheats","suitcase","selfie","statues","scooter","plug"],"calls":["wardrobe","suitcase"],"other":["party"]}
+XG 96s right squeeze mincepie yes true let go
+XG 96s right squeeze cracker yes true let go
+XG 96s right squeeze mug yes true let go
+XG 96s right trigger mincepie yes true let go
+XG 96s right trigger cracker yes true let go
+XG 96s right trigger mug yes true let go
+XG 96s left squeeze mincepie yes true let go
+XG 96s left squeeze cracker yes true let go
+XG 96s left squeeze mug yes true let go
+XG 96s left trigger mincepie yes true let go
+XG 96s left trigger cracker yes true let go
+XG 96s left trigger mug yes true let go
+XG 96s PROBLEMS 1 warning sharper: strips could not be checked
