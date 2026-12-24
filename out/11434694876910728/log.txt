@@ -1,0 +1,68 @@
+poolvr 19s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:36283/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:36283/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:36283/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:36283/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at We
+poolvr 32s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:36283/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:36283/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:36283/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:36283/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at We
+poolvr 52s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:36283/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:36283/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:36283/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:36283/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at We
+poolvr 54s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:36283/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:36283/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:36283/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:36283/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at We
+poolvr 57s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:36283/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:36283/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:36283/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:36283/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at We
+poolvr 57s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:36283/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:36283/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:36283/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:36283/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at We
+poolvr 58s 
+table true d 0.68
+squeezed: cue rest in the hand false
+pointing: aiming false yaw 0.00 line hits 
+pointed at ball 4: aim 0.00 should be about 1.40
+a shaky hand (1.5 mm, 0.35 deg each way) wobbles the line 0.00 deg
+held 0.8 s: drawn -1.00
+let go: moving false v 0.00 cue rest
+still true aiming again false
+walked 0.8 m at the table: hit it? false
+other hand down: two  aim 0.00 spin 0.00 0.00 gap 0.800 cue off the hand by 0.861
+drawn back 20 cm (hand strayed 1 cm): aim moved 0.00 back 0.00
+pushed at 1.3 m/s: white false 0.00 way 0.00
+front hand 4.5 cm up and 3 cm over: spin 0.00 0.00
+white moved from 0.00,-0.58 to 0.00 -0.58 moving 
+put down; hit it? false
+picked up and put at 0.00 -0.58
+his go: aiming false cue rest
+let go: cue rest false
+left hand, by the trigger: cue rest still held false hit it? false aiming false
+and a shot with it false false
+walked off: cue rest hand false
+bare hand: the white goes at 1.11
+slowest picture 70.3 over 40 ms 3
+poolvr 58s PROBLEMS 7 warning sharper: strips could not be checked
+   PAGEERR it.press is not a function
