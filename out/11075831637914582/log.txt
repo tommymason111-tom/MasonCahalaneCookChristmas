@@ -1,4 +1,0 @@
-fo4 43s ready true cops true in 31157 ms
-fo4 91s job shoot after 0.6s, gun true | mode down still true pel 0.21 | gone at 9.1
-fo4 91s saved /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../dreamp/pics/medium_foot4.jpg
-fo4 91s PROBLEMS 1 warning sharper: strips could not be checked
