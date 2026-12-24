@@ -46,7 +46,7 @@ export class PoolMatch {
   play() { this.down = true; if (this.mode === 'hangry' || this.loose || this.on) { this.T.view(true); if (this.st === 'swap') this.next(); return; } this.down = false; this.ask(); }
   note(t, s = 3) { this.g.hud.toast(t, s); }
   // what you're on, along the top (your wrist, in the headset). Fling has its own up there
-  say(t) { this.line = t; if (this.mode === 'fling') return; if (t || this.said) this.g.hud.objective(t); this.said = !!t; }
+  say(t) { this.line = t; if (this.mode === 'fling') return; const put = () => { if (t !== this.line) return; if (t || this.said) this.g.hud.objective(t); this.said = !!t; }; if (t && this.xr && this.long) this.q.push([1.8, put]); else put(); this.long = false; }      // (long: the headset's one note at a time, and there's a foul to read first)
 
   // ---------------------------------------------------------------- who are you playing?
   here(id) { const N = this.g.npc, c = N && N.on.find(q => q.P.id === id); return c && c.faded === 1 && !c.down ? c : null; }
@@ -88,7 +88,7 @@ export class PoolMatch {
 
   // it's stopped rolling: what's that mean?
   after(s) {
-    const f = this.f, T = this.T; if (!f || !this.sides || f.win !== null) return; const by = f.turn, p = this.sides[by], r = f.shot(s), W = told(f, r, s, this.names); T.can('-'); this.inHand = false; this.fouled = !!r.foul; this.foulT = r.foul ? W.big : ''; this.news = [W.big, W.line].filter(Boolean).join(' '); if (this.news && r.win === null) this.note(this.news, r.foul || r.took ? 4 : 2.6);
+    const f = this.f, T = this.T; if (!f || !this.sides || f.win !== null) return; const by = f.turn, p = this.sides[by], r = f.shot(s), W = told(f, r, s, this.names); T.can('-'); this.inHand = false; this.fouled = !!r.foul; this.foulT = r.foul ? W.big : ''; this.news = [W.big, W.line].filter(Boolean).join(' '); this.long = r.win === null && !!(r.foul || r.took || r.last); if (this.news && r.win === null) this.note(this.news, r.foul || r.took ? 4 : 2.6);
     if (r.rerack) T.rack(); if (r.foul && r.win === null) this.g.sfx('aww', null, 0.35); else if (r.mine && p.me && r.win === null) this.g.sfx('ding', null, 0.4);
     if (this.rival && r.win === null) { if (p.me) { if (r.foul) this.chat('two', 0.7); else if (r.mine) this.chat('nice', r.mine > 1 ? 1 : 0.4); } else this.chat(r.foul ? 'foul' : r.mine ? 'pot' : 'miss', r.foul ? 0.8 : 0.55); }
     this.st = 'told'; this.t = r.win !== null ? 0.8 : r.foul || r.took ? 2 : f.turn === by && p.me ? 0.5 : 1.1; this.chalk(); }
@@ -126,7 +126,7 @@ export class PoolMatch {
     const g = this.g, C = this.club, T = C && C.near && !(g.dream && g.dream.on) ? C.pool : null; if (T !== this.T) { if (this.on || this.leaving.length) this.stop(true); this.hook(T); } this.cards.update(); if (this.leaving.length) { for (const r of this.leaving) r.update(dt); if (this.leaving.some(r => r.stage === 'gone')) this.leaving = this.leaving.filter(r => r.stage !== 'gone'); } if (!T) return;
     if (this.mode !== this.was) { if (this.was && this.on) this.stop(true); this.was = this.mode; this.loose = false; this.chalk(); } if (T.d > 4) this.loose = false; if (!this.on) { if (this.cards.on && T.d > 3) { this.cards.hide(); T.can(null); } return; }
     // (gone right away from it: the game's over, and nobody's left stood there with a cue)
-    this.gone = T.d > 9.5 || g.player.drive ? this.gone + dt : 0; if (this.gone > 14) { this.gone = 0; this.stop(); return; }
+    this.gone = g.player.drive || !C.inside(g.player.head.x, g.player.head.z) ? this.gone + dt : 0; if (this.gone > 14) { this.gone = 0; this.stop(); return; }
     this.corner(!this.xr && !!this.S && T.d < 3 && !this.cards.on);
     for (let i = this.q.length - 1; i >= 0; i--) if ((this.q[i][0] -= dt) <= 0) this.q.splice(i, 1)[0][1](); if (!this.on) return; const R = this.rival;
     if (R) { if (R.c.gone || R.c.disposed) { this.note(`${this.names[1]}'s had to go.`); this.stop(); return; } R.update(dt); if (this.greet !== R && R.kind === 'family' && R.stage !== 'due' && R.gap(R.spot) < 3.5) { this.greet = R; this.chat('come', 1, 0.1); } }

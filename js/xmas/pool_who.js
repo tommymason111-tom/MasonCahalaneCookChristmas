@@ -112,6 +112,6 @@ export class Rival {
     if (now || c.down || c.disposed) { this.drop(); return; } c.shot = null; this.stage = 'leave'; this.t = 0; this.go([15.4, CLUB.zc], 1.1); }
   // (the family: everything about them put back as it was, and they're at Nan's again)
   drop() {
-    const c = this.c, g = this.g; this.stage = 'gone'; this.sh = null; if (this.mesh) { this.mesh.removeFromParent(); this.mesh = null; } const K = this.keep; this.keep = null; if (!K) return; c.shot = null; c.crouchK = 0; for (const f of K) f(); delete c.stayPut; if (c.disposed) return;
+    const c = this.c, g = this.g; this.stage = 'gone'; this.sh = null; if (this.mesh) { this.mesh.removeFromParent(); this.mesh = null; } const K = this.keep; this.keep = null; if (!K) return; c.shot = null; c.crouchK = 0; for (const f of K) f(); delete c.stayPut; c.busyHands = false; if (c.disposed) return;
     let { x, z, yaw } = this.from; const nav = g.room.nav; if (nav) { const k = nav.nearestFree(x, z); if (k >= 0) { const p = nav.center(k); x = p.x; z = p.y; } } if (c.rag.constrainForget) c.rag.constrainForget(); c.grabbedBy = 0; g.onFeet(c, x, z, yaw); }
 }
