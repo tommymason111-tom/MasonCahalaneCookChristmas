@@ -1,0 +1,3 @@
+C2 23s on sophie
+C2 28s 0 sophie idle d 1.89 head 1.85 dy 0.11   foodfight
+C2 30s 1 sophie idle d 1.71 head 1.75 dy 0.15   foodfight
