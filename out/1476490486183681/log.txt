@@ -1,5 +1,0 @@
-car 36s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'x')
-    at Crash.wake (http://localhost:42169/js/xmas/crash.js?v=7d8ea78991:201:458)
-    at eval (eval at evaluate (:311:30), <anonymous>:5:123)
-    at async <anonymous>:337:30
-car 36s no errors
