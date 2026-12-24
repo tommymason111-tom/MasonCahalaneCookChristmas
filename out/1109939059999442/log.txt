@@ -1,0 +1,9 @@
+pc-sandybay-roam 46s in
+pc-sandybay-roam 69s page {"again":"function","world":true,"keys":["switchTo","busy","waiting","hall","pick","times","pause","onChip","setPiece","readout","takeMeBack","again","comfort","ui","renderer","world","menu"]}
+pc-sandybay-roam 70s cast lisa joan tommy charli karen michael sophie jimmy 
+pc-sandybay-roam 93s   did not get in juke
+pc-sandybay-roam 93s   drove juke 71 m, faults so far none
+pc-sandybay-roam 93s   STILL IN THE CAR
+pc-sandybay-roam 93s   did picked up 5, thrown 3, teddy 4, door 1, thing picked up 2, beer 7, eaten or given 2, grabbed michael 1, nudge 2, grabbed karen 1, sat 2, taps 4, food fight 1, jump 2, grabbed charli 1, grabbed tommy 1, grabbed sophie 1, grabbed jimmy 1
+pc-sandybay-roam 93s   said That's Teddy's ball: pick it up and throw it for him! / Tap Teddy to stroke him, and keep tapping for his paw. GRAB  / 🥧 FOOD FIGHT! Grab some food and throw it back. Mind your h / Forward to go, back to stop, sideways to steer / Want to go faster? Press T for TURBO / The sat nav: tap Nan's house or Clubhouse / 🐾 Max's and Archie's leads. Kept, with love. Good boys, bot
+pc-sandybay-roam 93s   most items 41
