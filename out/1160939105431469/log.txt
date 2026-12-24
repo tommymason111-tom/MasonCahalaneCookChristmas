@@ -1,0 +1,3 @@
+h1-quest 34s old in
+h1-quest 113s new in
+h1-quest 152s park {"old":{"x":0,"z":9.5,"npc":null,"cast":8,"bar":null,"tris":1708882,"calls":396},"new":{"x":0,"z":9.5,"npc":["hettie","len","ivy"],"cast":8,"bar":"away","tris":1674904,"calls":402}}
