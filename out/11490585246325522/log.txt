@@ -1,4 +1,0 @@
-psmichael,lisa 37s FAILED page.evaluate: TypeError: Cannot read properties of null (reading 'yaw')
-    at eval (eval at evaluate (:311:30), <anonymous>:6:384)
-    at async <anonymous>:337:30
-psmichael,lisa 37s no errors
