@@ -1,0 +1,8 @@
+STRIPS 4s pressed 0 ms after the button: {"cur":"start","shown":"start","undress":false,"hands":2,"inGroup":0,"uncull":17}
+STRIPS 7s pressed 60 ms after the button: {"cur":"start","shown":"start","undress":false,"hands":2,"inGroup":0,"uncull":17}
+STRIPS 10s pressed 150 ms after the button: {"cur":"start","shown":"start","undress":false,"hands":2,"inGroup":0,"uncull":17}
+STRIPS 13s pressed 300 ms after the button: {"cur":"start","shown":"start","undress":false,"hands":2,"inGroup":0,"uncull":17}
+STRIPS 16s pressed 600 ms after the button: {"cur":"start","shown":"start","undress":false,"hands":2,"inGroup":0,"uncull":17}
+STRIPS 38s {"bad":0,"all":6,"out":["2048x1024 flip true worst 0 off 0","1024x1024 flip true worst 0 off 0","1024x1024 flip true worst 0 off 0","1092x1372 flip true worst 0 off 0","1204x1394 flip true worst 0 off 0","1176x1428 flip true worst 0 off 0"]}
+STRIPS 38s PROBLEMS 8 warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+   warning sharper: strips could not be checked
