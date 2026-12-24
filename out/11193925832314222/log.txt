@@ -3,3 +3,13 @@ ui0-insets 35s SAYS sharper: strips could not be checked
 ui0-insets 36s SAYS sharper: strips could not be checked
 ui0-insets 53s roam:pop:toast:ask:hint 
 ui0-insets 54s   390x844 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump hint ask-yes ask-no
+ui0-insets 63s   375x667 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump hint ask-yes ask-no
+ui0-insets 65s   667x375 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump hint ask-yes ask-no
+ui0-insets 67s   844x390 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump hint ask-yes ask-no
+ui0-insets 69s roam:sat:ask:dials:toast:mug 
+ui0-insets 70s   390x844 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-insets 77s   375x667 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-insets 81s   667x375 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-insets 84s   844x390 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-insets 87s person:ask:pop:dials 
+ui0-insets 88s   390x844 hud-pause stick btn-sprint btn-zoom btn-grab btn-jump ask-yes ask-no
