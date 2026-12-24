@@ -1,2 +1,0 @@
-sp 51s done wing_mine wing_noin wing_nosh wing_painted wing_stolen other_mine other_noin other_nosh other_painted other_stolen
-sp 51s no errors
