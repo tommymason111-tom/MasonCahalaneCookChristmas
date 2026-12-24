@@ -1,0 +1,16 @@
+C3 34s on karen
+C3 42s 0 karen idle d 1.19 head 1.10 dy 0.12   
+C3 44s 1 karen idle d 1.10 head 1.05 dy 0.07 LOW  ffCower
+C3 48s 2 karen idle d 0.79 head 1.02 dy 0.31 LOW  ffCower
+C3 52s 3 karen idle d 0.48 head 0.87 dy 0.39 LOW  ffCower
+C3 54s 4 karen idle d 0.45 head 0.80 dy 0.39 LOW  ffCower
+C3 56s 5 karen idle d 0.45 head 0.76 dy 0.38 LOW  ffCower
+C3 57s 6 karen idle d 0.45 head 0.83 dy 0.40 LOW  ffCower
+C3 59s 7 karen idle d 0.45 head 0.79 dy 0.38 LOW  ffCower
+C3 60s 8 karen idle d 0.45 head 0.81 dy 0.39 LOW  ffCower
+C3 62s 9 karen idle d 0.45 head 0.81 dy 0.37 LOW  ffCower
+C3 64s 10 karen idle d 0.45 head 0.82 dy 0.39 LOW  ffCower
+C3 66s 11 karen idle d 0.45 head 0.79 dy 0.38 LOW  ffCower
+C3 67s 12 karen idle d 0.45 head 0.80 dy 0.39 LOW  ffCower
+C3 69s 13 karen idle d 0.45 head 0.35 dy 0.02 LOW  
+C3 69s no errors
