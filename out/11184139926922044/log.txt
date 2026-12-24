@@ -1,0 +1,6 @@
+xold-fling 40s in
+xold-fling 60s page {"again":"function","world":true,"keys":["switchTo","busy","waiting","hall","pick","times","pause","onChip","setPiece","readout","takeMeBack","again","comfort","ui","renderer","world","menu"]}
+xold-fling 61s cast lisa joan charli karen paul michael sophie jimmy 
+xold-fling 75s   did grabbed sophie 3, grabbed lisa 1, nudge 2, grabbed charli 3, no fight 1, grabbed jimmy 2, grabbed michael 1
+xold-fling 75s   said 📏 Lisa didn't reach the line! Run right up to it and THROW. / 🎮 Jimmy is up next! / 📏 Sophie didn't reach the line! Run right up to it and THRO / 📏 Charli didn't reach the line! Run right up to it and THRO / 🚩 Charli: NO THROW (over the line again!) / 📏 Jimmy didn't reach the line! Run right up to it and THROW
+xold-fling 75s   most items 33
