@@ -1,0 +1,10 @@
+// food stuck to Sophie, Charli, Paul and Lisa, close up, front and back, one kind at a time (no fight needed)
+const kit = require('../floorw/kit2.js'), fs = require('fs'), S = '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/ffp'; fs.mkdirSync(S, { recursive: true });
+module.exports = async (o) => { const { log } = o; const pg = await kit.open({ ...o, place: 'sandybay', mode: 'roam' }); pg.on('pageerror', e => log('PAGE ERROR', String(e).slice(0, 400))); await require('./ff_page.js')(pg);
+  const r = await pg.evaluate(async () => { const X = FFX, F = X.F, G = X.G, out = [], V = X.T.Vector3; X.at(6.6, -2.4); X.run(0.5); const o = {};
+    let i = 0; for (const [id, type] of [['sophie', 'pigblanket'], ['sophie', 'mincepie'], ['charli', 'pudding'], ['paul', 'sprout'], ['lisa', 'roastie']]) { const c = G.who(id); G.life.habits.stop(c); G.life.release(c); c.state = 'idle'; c.path = null; c.rag.placeAt(6.6, 0.2, Math.PI); X.run(0.3);
+      const g = F.size(c); if (g && g.next) while (!g.next().done); let k = 0; while (!c.rag._splat && k++ < 200) { F.size(c); X.run(1 / 30); } const y = c.rag.yaw, b = c.rag.rootFloor(), at = new V(c.rag.root.x + Math.sin(y) * 0.2 + Math.cos(y) * 0.1, b + c.rag.height * 0.72, c.rag.root.z + Math.cos(y) * 0.2 - Math.sin(y) * 0.1);
+      const food = { type, pos: at, vel: new V() }; const n0 = F.bits.L.length; F.on = F.on; const L0 = F.landed.toString().length; F.hitSomebody({ it: food, by: 'me', f: null }, c, { name: 'chest' }); X.run(0.9); o[i + id] = [!!c.rag._splat, F.bits.L.length - n0, F.bits.L.slice(-3).map(s => s.col).join()];
+      const yy = c.rag.yaw + 0.15; out.push(['s_' + i++ + id, X.pic(c.rag.root.x + Math.sin(yy) * 1.4, b + 1.4, c.rag.root.z + Math.cos(yy) * 1.4, c.rag.root.x, b + 1.2, c.rag.root.z, 460, 560, 50)]); c.rag.placeAt(9 + i * 0.7, 1.5, 0); X.run(4); }
+    return { out, o }; });
+  for (const [n, u] of r.out) fs.writeFileSync(`${S}/${n}.jpg`, Buffer.from(u.split(',')[1], 'base64')); log('stain', JSON.stringify(r.o)); await pg.close(); };
