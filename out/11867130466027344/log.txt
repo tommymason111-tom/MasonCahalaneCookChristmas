@@ -1,0 +1,4 @@
+V1 10s in
+V1 16s start {"vels":[[1.9,false,2,null],[1.9,false,4,null],[7.8,true,5,null],[7.8,true,7,null]],"on":true,"who":"jimmy,tommy,sophie","toasts":["FOOD FIGHT! Grab some food and throw it back!","You can stroke Teddy: put your hand on him"],"n0":[0,4]}
+V1 77s fight {"pics":["vr_view1","vr_view2","vr_wide1","vr_wide2","vr_end"],"hits":12,"pulses":[12,16],"lastP":0.55,"took":51.4,"res":"Top shot: Jimmy, 12 hits. Jimmy got you 6 times!","toasts":["FOOD FIGHT! Grab some food and throw it back!","You can stroke Teddy: put your hand on him","Food fight over! Top shot: Jimmy, 12 hits. Jimmy got you 6 times!"],"ms":"186,74,60,55,49","own":"11.4 on,throw,hide,arm avg 0.128","loose":0,"jump":true}
+V1 78s PROBLEMS 1 warning sharper: strips could not be checked
