@@ -1,0 +1,9 @@
+poolmenu 32s down true
+poolmenu 32s {"cls":"ready flat playing ui-grabmode ui-noeat ui-nothrow ui-pool","ui":true,"at":["hud-pause","pool-ui"]}
+poolmenu 32s pause pressed {"cls":"ready flat playing ui-grabmode ui-noeat ui-nothrow ui-pool paused","ui":true,"at":["hud-pausemenu","pm"]}
+poolmenu 32s resume: ▶ Back to Nan's
+poolmenu 32s back in {"cls":"ready flat playing ui-grabmode ui-noeat ui-nothrow ui-pool","ui":true,"at":["hud-pause","pool-ui"]} still down true
+poolmenu 32s turned round {"cls":"ready flat playing ui-grabmode ui-noeat ui-nothrow ui-pool","ui":true,"at":["hud-pause","pool-ui"]}
+poolmenu 32s taken away {"cls":"ready flat playing ui-grabmode ui-noeat ui-nothrow","ui":false,"at":["hud-pause","CANVAS"]} {"near":0.05,"y":1.5699999999999998,"go":false}
+poolmenu 32s page errors 0
+poolmenu 32s no errors
