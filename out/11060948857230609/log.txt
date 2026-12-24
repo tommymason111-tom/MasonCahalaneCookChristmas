@@ -1,0 +1,20 @@
+TAPs 27s in {"at":[-3.38,1.29,-2.47],"phone":[6.46,1.1925000000000001,-1.31]}
+TAPs 32s case tapped {"x":215,"y":370,"over":"CANVAS"}
+TAPs 33s went [true,"there",32]
+TAPs 35s walk 2.78
+TAPs 36s home tapped {"x":215,"y":363,"over":"CANVAS"}
+TAPs 36s back [false,"shut","0.00",true]
+TAPs 37s to phone ["0.64",null]
+TAPs 39s phone tapped {"x":215,"y":374,"over":"CANVAS"}
+TAPs 39s got ["Sophie's phone","SELFIE",339,632,38,"flex"]
+TAPs 43s SELFIE tapped {"x":358,"y":651}
+TAPs 44s come ["come","count",100,true]
+TAPs 45s snap ["done",55,true]
+TAPs 46s selfie again [true,"come"]
+TAPs 47s restart in selfie {"away":false,"case":"shut","selfie":"come","held":"Sophie's phone","home":[6.63,1.98,-1.94],"cast":["lisa","joan","charli","karen","paul","sophie"],"out":[],"me":[6.45,2.22,-1.95],"start":[0.06799999999999995,3.6149999999999998]}
+TAPs 48s beach again true
+TAPs 49s restart at beach {"away":true,"case":"there","selfie":"off","held":null,"home":[6.89,1.66,-1.68],"cast":["michael","jimmy"],"out":["lisa","joan","charli","karen","paul","michael","sophie","jimmy"],"me":[1269,2.57,258],"start":[1269,258]}
+TAPs 49s mid fade [true,false,"there"]
+TAPs 50s restart mid fade {"away":true,"case":"there","selfie":"off","held":null,"home":[6.89,1.66,-1.68],"cast":["michael","jimmy"],"out":["lisa","joan","charli","karen","paul","michael","sophie","jimmy"],"me":[1269,2.57,258],"start":[1269,258]}
+TAPs 52s closing {"on":true,"after":false,"dark":null,"mine":null,"loose":false,"tap":"(ray, maxDist = 3) => {\n      let best ="}
+TAPs 52s PROBLEMS 1 warning sharper: strips could not be checked
