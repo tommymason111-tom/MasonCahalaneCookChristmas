@@ -562,6 +562,8 @@ export class Player {
   }
 
   // ---------------- phone / tablet / desktop (no headset) ----------------
+  // the hand you see: made ahead (main.js, behind the loading screen), so its pictures and shaders aren't in your first picture of the house
+  flatHand() { if (!this.flatHandModel) { const h = this.flatHandModel = new ControllerHand('right'); this.flatHere = h.load().then(() => { h.root.visible = true; }).catch(() => {}); } return this.flatHere; }
   enterFlat() {
     this.flatMode = true;
     if (this.flatHolder) return;
@@ -573,9 +575,7 @@ export class Player {
     this.flatGrip.rotation.set(FLAT_REST, 0.3, 0);
     this.itemTwist = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);  // item "up" = through the fist
     this.camera.add(this.flatGrip);
-    this.flatHandModel = new ControllerHand('right');
-    this.flatHandModel.load().then(() => { this.flatHandModel.root.visible = true; }).catch(() => {});
-    this.flatGrip.add(this.flatHandModel.root);
+    this.flatHand(); this.flatGrip.add(this.flatHandModel.root);
     // the other hand: only there when something big is held in both arms (gripping its left side)
     this.flatGripL = new THREE.Group(); this.camera.add(this.flatGripL); this.flatGripL.visible = false;
     this.flatHandL = new ControllerHand('left'); this.flatHandL.load().then(() => { this.flatHandL.root.visible = true; }).catch(() => {}); this.flatGripL.add(this.flatHandL.root);
