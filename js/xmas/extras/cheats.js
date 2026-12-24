@@ -10,6 +10,8 @@ import { TUNING } from '../../config.js';
 import { fingerTip } from '../../player.js';
 import { fxBus } from '../../audio.js';
 
+// (how far your fist leans back, as with the scanner; and so how far up the controller stands in it: one of its two handles is in your fist, and its face is towards you)
+const LEAN = 26, TILT = (90 - LEAN) * Math.PI / 180;
 const LONG = 60, BIG = 1.8, MOON = 1.62, EARTH = 9.81, FONT = '"Arial Rounded MT Bold", "Trebuchet MS", Arial, sans-serif', clamp = THREE.MathUtils.clamp, ease = (k) => k * k * (3 - 2 * k), _p = new THREE.Vector3(), _a = new THREE.Vector3();
 const ball = (g, x, y, r, c) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }, line = (g, w, c, ...P) => { g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; g.beginPath(); P.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); };
 const face = (g, x, y, r) => { ball(g, x, y, r, '#ffcf9e'); g.fillStyle = '#5a3218'; g.beginPath(); g.arc(x, y - r * 0.12, r * 0.98, Math.PI * 1.08, Math.PI * 1.92); g.quadraticCurveTo(x, y - r * 0.55, x - r * 0.93, y - r * 0.34); g.fill(); for (const s of [-1, 1]) { ball(g, x + s * r * 0.34, y + r * 0.02, r * 0.11, '#2a1a12'); ball(g, x + s * r * 0.58, y + r * 0.3, r * 0.15, 'rgba(255,120,100,0.45)'); } g.strokeStyle = '#7a2a1a'; g.lineWidth = r * 0.1; g.lineCap = 'round'; g.beginPath(); g.arc(x, y + r * 0.2, r * 0.4, 0.25, Math.PI - 0.25); g.stroke(); };
@@ -28,8 +30,13 @@ function button(g, w, h, c, on) {
   g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillText(c.name, x, h * 0.41); g.fillStyle = '#fff'; g.fillText(c.name, x, h * 0.385); arrows(g, c.code, x + h * 0.075, h * 0.71, h * 0.075, 'rgba(255,255,255,0.8)');
   rr(w - pw - h * 0.16, h * 0.28, pw, h * 0.44, h * 0.22); g.fillStyle = on ? '#ffe680' : 'rgba(0,0,0,0.3)'; g.fill(); g.fillStyle = on ? '#3a2400' : '#fff'; g.textAlign = 'center'; g.font = `900 ${h * 0.25}px ${FONT}`; g.fillText(on ? 'ON' : 'OFF', w - pw / 2 - h * 0.16, h * 0.51); }
 
-// his controller: held by its grips, whichever hand it's in
-class Pad extends Held { wrap(M, side) { const o = this.o.off[side], m = this.e.mesh; _a.set(...o).applyQuaternion(m.quaternion); m.position.sub(_a); m.updateMatrixWorld(true); super.wrap(M, side); } }
+// his controller: held by one of its two handles, whichever hand it's in. (Held puts the middle of a thing in your fist: here it's the handle that has to be there, so the
+// controller's moved over by that much, and the drawn hand is put round the handle, turned to go down it: they splay out)
+class Pad extends Held {
+  constructor(E, o) { super(E, o); this.H0 = { left: this.H.left.clone(), right: this.H.right.clone() }; this.off = { left: new THREE.Vector3(), right: new THREE.Vector3() }; this.grip(o.handle); }
+  // out from its middle, down its face, how far behind its face, how far the handle splays (degrees)
+  grip({ out, down, back, splay }) { for (const s of ['left', 'right']) { const k = s === 'left' ? -1 : 1, n = _a.set(0, Math.cos(TILT), Math.sin(TILT)), o = this.off[s].set(k * out, -down * Math.sin(TILT), down * Math.cos(TILT)).addScaledVector(n, -back); this.H[s].makeRotationAxis(n, k * splay * Math.PI / 180).setPosition(o).multiply(this.H0[s]); } }
+  wrap(M, side) { const m = this.e.mesh; m.position.sub(_a.copy(this.off[side]).applyQuaternion(m.quaternion)); m.updateMatrixWorld(true); super.wrap(M, side); } }
 
 export default class Cheats {
   constructor(E) {
@@ -39,8 +46,8 @@ export default class Cheats {
 
   // (the controller's put where details_more1.js found room for it, once that's been worked out)
   async make() {
-    this.asked = true; const s = this.g.padAt, src = things.one('ps5-pad'); if (!src) return; const G = src.geometry.clone(); G.computeBoundingBox(); const b = G.boundingBox, h = b.max.y - b.min.y, w = b.max.x - b.min.x; G.translate(-(b.min.x + b.max.x) / 2, -(b.min.y + b.max.y) / 2, -(b.min.z + b.max.z) / 2); const m = new THREE.Mesh(G, src.material); m.position.set(s.x, s.y + h / 2, s.z); m.rotation.y = s.ry || 0; await this.E.ready(m); if (this.gone) return;
-    const x = w * 0.36, z = (b.max.z - b.min.z) * 0.2; this.pad = new Pad(this.E, { name: "Jimmy's controller", mesh: m, mass: 0.28, at: m.position.toArray(), quat: m.quaternion.clone(), lean: 62, off: { right: [x, 0, z], left: [-x, 0, z] }, flat: new THREE.Quaternion().setFromEuler(new THREE.Euler(0.55, 0.12, 0)), word: () => (this.up || !this.pad || !this.pad.flat ? ' ' : 'CHEATS'), go: (ray, hand) => this.go(ray, hand), took: (hd) => this.took(hd), left: () => this.left() });
+    this.asked = true; const s = this.g.padAt, src = things.one('ps5-pad'); if (!src) return; const G = src.geometry.clone(); G.computeBoundingBox(); const b = G.boundingBox, h = b.max.y - b.min.y, w = b.max.x - b.min.x; G.translate(-(b.min.x + b.max.x) / 2, -(b.min.y + b.max.y) / 2, -(b.min.z + b.max.z) / 2); G.rotateX(TILT); const m = new THREE.Mesh(G, src.material); m.position.set(s.x, s.y + h / 2, s.z); m.quaternion.setFromEuler(new THREE.Euler(-TILT, s.ry || 0, 0, 'YXZ')); await this.E.ready(m); if (this.gone) return;
+    this.pad = new Pad(this.E, { name: "Jimmy's controller", mesh: m, mass: 0.28, at: m.position.toArray(), quat: m.quaternion.clone(), lean: LEAN, handle: { out: w * 0.39, down: w * 0.21, back: w * 0.05, splay: 18 }, word: () => (this.up || !this.pad || !this.pad.flat ? ' ' : 'CHEATS'), go: (ray, hand) => this.go(ray, hand), took: (hd) => this.took(hd), left: () => this.left() });
     const e = this.pad.e, use = e.use; e.use = { get word() { const q = use.word; return q === ' ' ? '' : q; }, go: (ray) => use.go(ray) }; const claim = this.p.claim; this.p.claim = (hd, k) => (!this.gone && this.hot >= 0 && hd !== this.h && !hd.isHand) || !!(claim && claim(hd, k)); }
   go(ray, hand) { if (ray) return false; if (hand) { if (this.hot >= 0) this.hit(LIST[this.hot].id, hand); return true; } this.show(true); return true; }
   took(h) { this.h = h; if (this.pad.flat) this.show(true); else this.card(); if (!this.told) { this.told = true; this.E.tell('🎮', "Jimmy's controller!", this.pad.flat ? 'Pick a cheat. Any cheat.' : 'Point at a cheat with your other hand, and pull the trigger.', 3.6); const j = this.g.who && this.g.who('jimmy'); if (j && !j.down && j.rag && j.rag.mesh && this.E.near(j.rag.root.x, j.rag.root.z, 7)) j.say('Oi, is that my controller? ...Go on then.', 2); } }
@@ -64,7 +71,7 @@ export default class Cheats {
     if (!this.P) { const f = (c, i) => ({ x: 20, y: 74 + i * 84, w: 320, h: 76, it: { name: c.name }, isOn: () => this.C[c.id].on, fn: () => this.hit(c.id, true), paint: (g, W, H, on) => button(g, W, H, c, on) }); this.P = new Panel({ w: 0.36, h: 0.342, buttons: LIST.map(f), draw: (g, W) => { g.fillStyle = V.RED; V.fit(g, "Jimmy's cheats", W / 2, 44, 300, 46, V.TITLE, 700); } }); this.pt = new Pointer(); this.g.scene.add(this.P.root, this.pt.root); this.in = [true, true, true]; }
     this.P.marks(); this.P.root.visible = true; this.pt.hide(); this.hot = -1; }
   inHand(dt) {
-    const R = this.P.root, m = this.pad.e.mesh, h = this.p.head, other = this.h.handedness === 'left' ? 'right' : 'left'; _a.set(m.position.x - h.x, 0, m.position.z - h.z).normalize(); R.position.copy(m.position).addScaledVector(_a, 0.05); R.position.y += 0.25; R.lookAt(h); R.updateMatrixWorld(true);
+    const R = this.P.root, m = this.pad.e.mesh, h = this.p.head, other = this.h.handedness === 'left' ? 'right' : 'left'; _a.set(m.position.x - h.x, 0, m.position.z - h.z).normalize(); R.position.copy(m.position).addScaledVector(_a, 0.05); R.position.y += 0.29; R.lookAt(h); R.updateMatrixWorld(true);
     this.pt.side = other; this.pt.down[this.h.handedness] = true; const q = this.pt.update(this.P.things); if (this.pt.side !== other) { this.pt.root.visible = false; this.hot = -1; } else { this.hot = q.hot; if (q.pressed) q.pressed.fn(); } this.P.point(this.hot, dt);
     // a finger poked at it: it has to come from in front
     if (fingerTip(other, _p)) this.P.things.forEach((t, i) => { _a.copy(_p); t.o.worldToLocal(_a); const over = Math.abs(_a.x) < t.w / 2 && Math.abs(_a.y) < t.h / 2; if (!over || _a.z > 0.03) this.in[i] = false; else if (_a.z < 0.004 && _a.z > -0.05 && !this.in[i]) { this.in[i] = true; const hd = this.p.hands.find(x => x.handedness === other); if (hd && hd.pulse) hd.pulse(0.7, 45); t.fn(); } }); }
