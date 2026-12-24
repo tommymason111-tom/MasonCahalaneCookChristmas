@@ -13,7 +13,7 @@ import * as THREE from 'three';
 import { getData, keepData, ver } from '../piccache.js';
 import { step } from '../pace.js';
 import { inStrips } from '../sharper.js';
-import { SurfaceMap, levelMeshes, printOf, Atlas, Statics, Taps, Builder, rng } from './details_core.js';
+import { SurfaceMap, levelMeshes, Atlas, Statics, Taps, Builder, rng } from './details_core.js';
 import { Puffs } from './details_fx.js';
 import { snd, loop, westminster, westminsterQ, carriageChime, churchBells, tvBabble } from './details_sound.js';
 import { build25 } from './details_25.js';
@@ -41,6 +41,26 @@ const HOMES = {
 const BIG = ['M66', 'M53', 'M46', 'M13', 'M42', 'M67', 'M22', 'M43', 'M63', 'M36', 'M14', 'M16', 'M58', 'M38'];
 const MODULES = [['25', build25], ['25b', build25b], ['more1', buildMore1], ['more2', buildMore2], ['more3', buildMore3]];
 export const LATER = { more1: buildMore1, more2: buildMore2, more3: buildMore3 };
+
+// THE HOUSE AS IT WAS BUILT: [each of the level's own shapes, where it stood, its points, its colour], written down as soon as it's finished (main.js), before there's anybody in it and before anything's moved. The map of
+// the house is made from this, and the key it's kept by. They used to go by how things stood whenever the details were got round to: the garden swing at Tewkes Road was never in the same place
+// twice, its gates might be open, and Nan's marker went down as part of the house. So a map that was kept was hardly ever found again, and three seconds of work was done afresh in your first moments there
+export async function asBuilt(scene) { const L = []; scene.traverse(o => { if (o.isMesh && !o.isSkinnedMesh && !o.isInstancedMesh && !o.isBatchedMesh && o.geometry.attributes.position) L.push(o.geometry); }); for (const g of L) if (!g.boundingSphere) { g.computeBoundingSphere(); await step(); }      // (how big each is: wanted for drawing it too, and it's a while for all of them at once)
+  return levelMeshes(scene, new Set()).map(m => { m.updateWorldMatrix(true, false); const { color, transparent, alphaTest, opacity } = m.material; return [m, m.matrixWorld.clone(), m.geometry, { color: color && color.clone(), transparent, alphaTest, opacity }]; }); }
+// (a shape stood back where it was, and as it was, whatever's become of the real one since)
+const stoodAt = ([, at, g, look]) => { const o = new THREE.Mesh(g, look); o.matrixAutoUpdate = false; o.matrix.copy(at); o.matrixWorld.copy(at); return o; };
+// A FINGERPRINT OF THE HOUSE, a bit at a time: every point of every shape in it, where each is, its colour and whether you can see through it, and the ground and what's indoors, metre by metre.
+// Anything that's really changed changes it, and nothing else does: not who you are, nor what's been opened, nor what order things came in. (Points to the half millimetre: one browser's sums aren't quite another's)
+const H = new Int32Array(2), START = () => { H[0] = 0x811c9dc5; H[1] = 7; }, SAID = () => (H[0] >>> 0).toString(36) + (H[1] >>> 0).toString(36);
+const points = (A, i, e) => { let a = H[0], b = H[1]; for (; i < e; i++) { const v = (A[i] * 2000 + 500000.137) | 0; a = Math.imul(a ^ v, 0x01000193); b = Math.imul(b + v, 0x9E3779B1) ^ (b >>> 13); } H[0] = a; H[1] = b; };
+const whole = (A, i, e) => { let a = H[0], b = H[1]; for (; i < e; i++) { const v = A[i]; a = Math.imul(a ^ v, 0x01000193); b = Math.imul(b + v, 0x9E3779B1) ^ (b >>> 13); } H[0] = a; H[1] = b; };
+function* printHouse(meshes, room, R) {
+  const L = [];
+  for (const m of meshes) { const g = m.geometry, mt = m.material; START(); points(m.matrixWorld.elements, 0, 16); whole([mt.color ? mt.color.getHex() : -1, mt.transparent || mt.alphaTest > 0 || (mt.opacity ?? 1) < 0.99 ? 1 : 0], 0, 2);
+    for (const a of [g.attributes.position, g.attributes.color, g.index]) { whole([a ? a.count : -1], 0, 1); if (!a) continue; const A = a.isInterleavedBufferAttribute ? a.data.array : a.array, go = A instanceof Float32Array ? points : whole, n = A.length; for (let i = 0; i < n; i += 65536) { go(A, i, Math.min(n, i + 65536)); yield 1; } }
+    L.push(SAID()); }
+  const F = [], W = Math.ceil(R.x1 - R.x0); for (const k in R) F.push(R[k]); for (let z = R.z0 + 0.5; z < R.z1; z++) { for (let i = 0; i < W; i++) { const x = R.x0 + 0.5 + i; F.push(room.floorAt ? room.floorAt(x, z) || 0 : 0, room.indoors && room.indoors(x, z) ? 1 : 0); } yield 1; } START(); points(F, 0, F.length); L.push(SAID());
+  START(); const all = L.sort().join(); whole(Array.from(all, c => c.charCodeAt(0)), 0, all.length); return meshes.length + '.' + SAID(); }
 
 export function initDetails(game) {
   if (/[?&]nodetails/.test(location.search)) return null;      // (for comparing: the game without them)
@@ -70,14 +90,16 @@ export function initDetails(game) {
   // slower): the surface map first, then each detail in turn (XM.details.finish() does the lot at once, for the tests)
   const jobs = D.jobs = [], finds = {}, WAIT = {}; let more = false;
   D.kept = (name, make) => { if (!(name in finds)) { finds[name] = make(); more = true; } return finds[name]; };
-  jobs.push(function* () {
+  jobs.push(function* () { const bx = new THREE.Box3();
     // (the map, and what's found by looking over the whole of it, are kept on the device for next time, by exactly how the level is,
     //  and by the files that work them out: they're nearly half the work, and come out the same every time)
-    const meshes = levelMeshes(scene, skip), key = 'fin|map ' + D.place + '|' + printOf(meshes) + '|' + ver('js/xmas/details_core.js', 'js/xmas/details_find.js', `js/levels/${D.place}.js`); yield 1;
+    // (Fling has a garden of its own, so it's a house of its own: kept beside the other one, not in place of it)
+    const meshes = []; for (const q of room.built) { const o = stoodAt(q), g = o.geometry, b = g.boundingBox || (g.computeBoundingBox(), g.boundingBox); bx.copy(b).applyMatrix4(o.matrixWorld); if (bx.max.x > R.x0 && bx.min.x < R.x1 + 0.05 && bx.max.z > R.z0 && bx.min.z < R.z1 + 0.05) meshes.push(o); yield 1; } room.built = null;      // (what's nowhere near it can't be on it: the far corners of the park come in when they come)
+    const which = 'fin|map ' + D.place + (room.flingLane ? ' fling' : ''), key = which + '|' + (yield* printHouse(meshes, room, R)) + '|' + ver('js/xmas/details_core.js', 'js/xmas/details_find.js', `js/levels/${D.place}.js`); yield 1;
     let got; getData(key).then(r => { got = r || null; }, () => { got = null; }); while (got === undefined && !D.now) yield WAIT;
     D.map = new SurfaceMap(room, R, 0.05, got && got.map && got.map.floor); yield 1;
-    const back = !!(got && got.map && D.map.putBack(got.map)); if (back) Object.assign(finds, got.finds); else { yield* D.map.steps(meshes); more = true; }
-    D.keepMap = () => { if (more) keepData(key, 'fin|map ' + D.place, { map: D.map.toKeep(), finds }); more = false; };
+    const back = D.mapKept = !!(got && got.map && D.map.putBack(got.map)); D.mapKey = key; if (back) Object.assign(finds, got.finds); else { yield* D.map.steps(meshes); more = true; }
+    D.keepMap = () => { if (more) keepData(key, which, { map: D.map.toKeep(), finds }); more = false; };
     const bb = new THREE.Box3();
     for (const l of room.loose || []) { bb.setFromObject(l.mesh); bb.expandByScalar(0.03); D.map.markBox(bb, true); }      // (the pickups: nothing's put in, on or under them)
     for (const s of [...(room.foodMarks || []), ...(room.spawns || []), ...((room.fixedSpawns || []).map(f => f.pos))]) if (s) D.map.mark(s.x, s.z, 0.2, 0.2);
