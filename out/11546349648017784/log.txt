@@ -1,0 +1,7 @@
+VRr 20s ready [true,true]
+VRr 52s started true,true,true,true
+VRr 52s on foot true
+VRr 71s road 1 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":6.46,"who":"the police car","inside":0,"pictures":2160,"shots":42,"knocks":[]}
+VRr 90s road 2 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":6.45,"who":"the police car","inside":0,"pictures":2160,"shots":44,"knocks":[]}
+VRr 110s road 3 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":6.28,"who":"the police car","inside":0,"pictures":2160,"shots":38,"knocks":[]}
+VRr 110s PROBLEMS 1 warning sharper: strips could not be checked
