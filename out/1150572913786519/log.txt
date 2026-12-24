@@ -1,1 +1,12 @@
 VAN 4s CON THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+VAN 26s {"ms":12403,"phase":"on","holding":"pistol","driving":false,"at":[20.4,1.2,51.4],"lying":30,"geos":[265,383]}
+VAN 57s at 11 -1.57 side 1: 14 shots, on true t 1 drive nothing | wall - -1 4.31 
+VAN 57s at 11 -1.57 side -1: 6 shots, on true t 1.3 drive flat 1,0,0,0 left 5.28,0,0,0 | who van 0 4.95 
+VAN 57s at 11 1.57 side 1: 6 shots, on true t 0.6 drive flat 0,1,0,0 left 0,5.28,0,0 | who van 1 4.95 
+VAN 57s at 11 1.57 side -1: 6 shots, on true t 0.9 drive flat 1,1,0,0 left 5.28,5.28,0,0 | who van 0 4.95 
+VAN 57s at 0 0.2 side 1: 6 shots, on true t 0.6 drive flat 0,1,0,0 left 0,5.28,0,0 | who van 1 4.95 
+VAN 57s at 0 0.2 side -1: 6 shots, on true t 0.9 drive flat 1,1,0,0 left 5.28,5.28,0,0 | who van 0 4.95 
+VAN 57s 6.07m -39deg spinning, 10.3m -69deg spinning, 12.81m -88deg spinning, 13.65m -96deg 0, 13.65m -96deg 0, 13.65m -96deg 0, 13.66m -95deg 1.8, 14.03m -83deg 5.4
+VAN 57s mended 0 true
+VAN 58s saved /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/gg/van.jpg
+VAN 58s PROBLEMS 1 warning sharper: strips could not be checked

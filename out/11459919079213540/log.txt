@@ -1,6 +1,0 @@
-VRCOP 27s ready [true,true]
-VRCOP 56s cop NOT {"phase":"on","run":true,"d":3.8,"tyre, from the seat":false,"driver, from the seat":true,"crew":[2,0,"{\"6\":1,\"7\":3}"],"tyre, on foot":true,"shots":1,"driver out":true,"rolled out":true,"mode":"down","ok":false,"bad":["tyre, from the seat"]} SAID ["🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family","There's a glove box. Point at it and pull the trigger","Press B for the weapon wheel: all six guns are in it","Tyre's gone!","Right trigger fires. B opens the weapon wheel"]
-VRCOP 57s saved /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/gg/vr_cop.jpg
-VRCOP 57s PROBLEMS 3 warning sharper: strips could not be checked
-   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
-   cop
