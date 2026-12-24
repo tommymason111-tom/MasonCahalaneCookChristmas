@@ -192,5 +192,6 @@ export default class {
     else if (o.bust) { C.say('aww', BX, BY, 13, 0.5); t = `Bust! Back to ${S.left}`; } else if (o.ton === 180) { C.say('oneeighty', BX, BY, 13, 0.9); C.E.tell('🎯', 'One hundred and EIGHTY!', '', 4); t = ''; } else if (o.hit) { C.say('ding', BX, BY, 13, 0.5); t = S.next === 21 ? 'Just the bull now!' : `Yes! Now ${S.next}`; } else if (o.last) t = this.kind === 'clock' ? `${t}. Still after ${S.next === 21 ? 'the bull' : S.next}` : +this.kind ? `${o.sum}. ${S.left} to go` : `${o.sum}${o.sum === S.top && S.sums.length > 1 ? ': your best yet!' : ''}`;
     if (t && !o.won) C.hint(t, 1.8); if (o.last || o.won) { this.wait = o.won ? 4 : 1.9; for (const q of this.D) if (q.st === 'you') { q.p.set(0, 0, 0); } } }
   reset() { this.stop(); }
+  dim(k) { if (this.boards) this.boards.mat.color.setHex(0xd8d2c6).multiplyScalar(k); }
   dispose() { this.stop(); if (this.set) this.set.dispose(); if (this.boards) this.boards.dispose(); if (this.ring) { this.ring.removeFromParent(); this.dot.removeFromParent(); this.ringG.dispose(); this.dotG.dispose(); this.ringM.dispose(); } }
 }
