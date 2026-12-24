@@ -36,7 +36,7 @@ export class Dream {
   end() { if (this.phase !== 'on') return; this.phase = 'over'; this.show.over(() => this.back(), this.story.tally()); }
   // you've done it (story.js): the card without the red, and it can be put away
   win() { if (this.phase !== 'on') return; this.phase = 'over'; this.show.won(() => this.back(), this.story.tally()); }
-  free() { if (this.phase !== 'over') return; this.phase = 'free'; this.show.stop(); this.cops.stop(); this.guns.stop(); this.story.stay(); }
+  free() { if (this.phase !== 'over') return; this.phase = 'free'; this.show.stop(); this.heavy.stop(); this.cops.stop(); this.guns.stop(); this.story.stay(); }
   // GO BACK TO NAN'S: all of it put away, and the game begun again at her door
   back() { this.stop(); this.o.restart(); }
   // one of the police is down: hotter, by a third of a star
