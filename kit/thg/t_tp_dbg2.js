@@ -1,0 +1,6 @@
+const kit = require('../floorw/kit2.js');
+module.exports = async (o) => { const { log, args, bad } = o, place = args[0]; const pg = await kit.open({ ...o, place });
+  const out = await pg.evaluate(async ([nm]) => { const L = []; try { const say = (...a) => L.push(a.join(' ')), T = XM.THREE, P = XM.player; for (let i = 0; i < 400 && !(XM.taps && XM.taps.water); i++) await new Promise(r => setTimeout(r, 50)); if (window.__draw) window.__draw.on = false; const X = XM.taps, n = (s) => { for (let i = 0; i < s * 60; i++) XM.sim(1 / 60); }; n(1.5);
+    const U = X.all.find(q => q.name === nm), H = U.H[0]; say('handle', H.w.toArray().map(v => v.toFixed(2)).join());
+    for (const d of [0.45, 0.7, 0.95, 1.2, 1.5]) for (let i = 0; i < 16; i++) { const a = i / 16 * 6.283, x = H.w.x + Math.sin(a) * d, z = H.w.z + Math.cos(a) * d; P.rig.position.x += x - P.head.x; P.rig.position.z += z - P.head.z; n(0.05); const off = Math.hypot(P.head.x - x, P.head.z - z); if (off > 0.12) continue; const r = [0, 0.12, 0.25, 0.4, 0.6, 0.9].map(q => P.canReach(H.w.clone().setY(H.w.y + q)) ? 'y' : '-').join(''); say(d, 'at', P.head.toArray().map(v => v.toFixed(2)).join(), r); }
+    } catch (e) { L.push('NOT ' + e.stack); } return L; }, [args[1]]); log('\n' + out.join('\n')); };
