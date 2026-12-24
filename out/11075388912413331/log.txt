@@ -42,3 +42,7 @@ ph_sb 65s   {"out":[["before","sit","idle",true,"5.8"],["word","OPEN"],["0.0","p
 ph_sb 68s pic ask_joan
 ph_sb 69s  btn {"btn":"GIVE","off":false,"hidden":false,"held":"qstreet","arm":null,"open":["nantub:49"],"lids":1,"bits":15,"toast":[]}
 ph_sb 69s  given {"btn":"EAT","off":true,"hidden":true,"held":null,"arm":null,"open":["nantub:49"],"lids":1,"bits":15,"toast":["joan: You're an angel, darling. Don't tell Lisa."]} ["ta","nibble"]
+ph_sb 72s pic ta_joan
+ph_sb 72s  after ["",null,"wander","walk","4.6","56"]
+ph_sb 73s RADAR michael ["nantub","1.27"]
+ph_sb 74s   {"out":[["before","sit","idle",true,"6.1"],["word","OPEN"],["0.0","perk","6.10"],["2.3","up","6.10"],["3.4","come","5.52"],["9.5","ask","1.18"]],"said":["michael: Somebody's opened the chocolates without me!","🍫📡 Michael heard that from 6 metres away","lisa: Not the chocolate, Teddy! Chocolate's bad for dogs!","karen: Sophie, you look lovely, darling. Use a coaster.","charli: Technically, Michael, that stick is a pre-existing condition.","michael: Got a Twirl? I'll swap you for a sprout.","lisa: Not the chocolate, Teddy! Chocolate's bad for dogs!"],"worst":[15.7,10.1,9.2]}
