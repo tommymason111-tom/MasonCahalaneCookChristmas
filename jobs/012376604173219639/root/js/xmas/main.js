@@ -221,7 +221,7 @@ for (const e of room.loose || []) if (e && e.mesh) e.mesh.traverse(o => { o.user
 lp(58); await breath();      // (the loading screen gets a frame between the big steps)
 PM('atlas'); await atlasSigns(scene); mergeMaterialGroups(scene); await step();
 try { room.grass = grassTufts(scene, room); } catch (e) { console.warn('grass', e); }      // (HIGH / ULTRA: tufts of grass blowing about on the real grass) PM('player');
-room.built = asBuilt(scene);      // (finished, and nobody in it yet: where everything stood)
+room.built = await asBuilt(scene);      // (finished, and nobody in it yet: where everything stood)
 FLOOR.at = room.floorAt || null;
 if (room.shadows) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   // (HIGH / ULTRA: softer edges, seventeen filtered samples spread over a few texels of the sun's shadow map)
@@ -365,6 +365,7 @@ let loose = null; try { loose = new Loose(game); } catch (e) { console.warn('loo
 game.loose = loose; spawnGuard.loose = loose;
 let fight = null; try { fight = new FoodFight(game); } catch (e) { console.warn('food fight', e); } game.fight = fight;
 if (loose && room.doors && room.doors.length) try { loose.batchMovers(room.doors.map(d => d.group)); } catch (e) { console.warn('door batch', e); }      // (the doors, drawers and cupboard fronts: a few draw calls, not one each)
+room.built = room.built.filter(([m]) => m.visible);      // (and a front that's drawn with the rest has never been on the details' map)
 // a chair (or stool) that's picked up stops being a seat till it's put down again, the right way up, wherever it lands
 if (loose) {
   const seatRefs = (e) => { if (e.seatRefs) return e.seatRefs; const c = e.home || e.centre, r = (e.size || 0.5) * 0.6, ids = e.seatIds || (e.seatId ? [e.seatId] : null); return (e.seatRefs = (ids || e.kind === 'furniture') && c ? SEATS.filter(s => ids ? ids.includes(s.id) : Math.hypot(s.x - c.x, s.z - c.z) < r).map(s => { s.home = s.home || { x: s.x, z: s.z, yaw: s.yaw }; return { s, dx: s.home.x - c.x, dz: s.home.z - c.z, yaw: s.home.yaw }; }) : []); };
