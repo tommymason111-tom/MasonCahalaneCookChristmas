@@ -58,6 +58,8 @@ export class Away {
   undo(fn) { this.log.push(fn); }
   leave(P) {
     const g = this.g, p = g.player, R = g.room, S = g.scene, I = g.items, L = g.loose, X = this.x = P.x, Z = this.z = P.z; this.empty(); this.log = [];
+    // (whatever they were all in the middle of at home is over first: a food fight, a party, squeezing in for a picture)
+    if (g.fight) g.fight.stop(true); for (const n of ['party', 'selfie']) { const it = this.E.by[n]; if (it && this.E.on.has(it)) this.E.stop(it); }
     this.was = { x: p.head.x, z: p.head.z, rot: p.rig.rotation.y, yaw: p.flatYaw, pitch: p.flatPitch };
     this.folk = g.cast.map(c => { const s = c.seated && c.life && c.life.seat, q = c.rag.mode === 'anim' ? c.rag.root : c.pos; return s ? { c, x: s.x + Math.sin(s.yaw) * 0.7, z: s.z + Math.cos(s.yaw) * 0.7, yaw: s.yaw, sat: true } : { c, x: q.x, z: q.z, yaw: c.rag.yaw }; });
     const td = g.teddy; this.dog = td ? { x: td.x, z: td.z, yaw: td.yaw } : null; this.hides();
