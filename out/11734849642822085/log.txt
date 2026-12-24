@@ -1,0 +1,9 @@
+s1 33s 
+state running
+the kitchen off: -31.6 dB, peak 0.132, under 500 91%, to 2500 9%, over 0%
+the kitchen on: -28.1 dB, peak 0.193, under 500 50%, to 2500 29%, over 21%
+the kitchen just off: -32.2 dB, peak 0.133, under 500 84%, to 2500 16%, over 0%
+the en-suite shower off: -31.3 dB, peak 0.135, under 500 88%, to 2500 12%, over 0%
+the en-suite shower on: -29.3 dB, peak 0.169, under 500 56%, to 2500 16%, over 28%
+the en-suite shower just off: -31.8 dB, peak 0.128, under 500 88%, to 2500 12%, over 0%
+s1 33s PROBLEMS 2 warning sharper: strips could not be checked
