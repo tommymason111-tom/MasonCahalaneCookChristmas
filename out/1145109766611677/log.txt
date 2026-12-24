@@ -1,9 +1,0 @@
-FEETs 55s ready true cops true in 28040 ms
-FEETs 57s on foot true
-FEETs 59s stepout car 5 {"moved":2.07,"slid":2.07,"worst":0.22,"by":{"police cars":2.067},"max":{"police cars":0.22},"nearest":0.02,"who":"the police car","inside":0,"pictures":120,"shots":1,"knocks":[],"v":"11.8 10.6 9.4 8.2 7.0 5.8 4.6 3.4 2.2 1.0 0.0 0.0"}
-FEETs 59s stepout car 2 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":0.6,"who":"the police car","inside":0,"pictures":120,"shots":1,"knocks":[],"v":"4.8 3.6 2.4 1.2 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0"}
-FEETs 60s stepout van 5 {"moved":2.01,"slid":2.01,"worst":0.4,"by":{"police cars":2.007},"max":{"police cars":0.4},"nearest":-0.16,"who":"the armoured van","inside":7,"pictures":120,"shots":0,"knocks":[],"v":"11.8 10.6 9.4 8.2 7.0 5.8 4.6 3.4 2.2 1.0 0.0 0.0"}
-FEETs 60s stepout van 1.5 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":1.5,"who":"the armoured van","inside":0,"pictures":120,"shots":0,"knocks":[],"v":"5.6 5.6 5.6 5.6 5.6 5.6 5.6 5.6 5.6 5.6 5.6 5.6"}
-FEETs 61s back [{"moved":5.1,"slid":4.98,"worst":0.12,"by":{"police cars":5.1},"max":{"police cars":0.12},"nearest":0.12,"who":"the police car","inside":0,"pictures":60,"shots":0,"knocks":[]},{"moved":0.93,"slid":0.93,"worst":0.092,"by":{"police cars":0.936},"max":{"police cars":0.092},"nearest":0.15,"who":"the police car","inside":0,"pictures":60,"shots":0,"knocks":[]}]
-FEETs 61s parked []
-FEETs 61s PROBLEMS 1 warning sharper: strips could not be checked
