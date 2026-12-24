@@ -1,12 +1,15 @@
 // WHAT'S ON THE GRAPHICS CHIP: a list of every picture, shape, material and drawing surface three.js has put there (it asks
 // each one to say when it's finished with: that's when it's noted), so a house can be cleared away completely when you leave
 // it: whatever isn't kept on purpose goes, whether anybody still remembers it or not. The list only points at things weakly:
-// it never keeps anything alive itself.
+// it never keeps anything alive itself. All but the shapes: one that's been drawn and then forgotten, without anybody saying it's
+// finished with, never leaves the chip (three.js goes on holding its points), and there'd be nothing left to ask. So a shape's held
+// here, which costs nothing it wasn't costing already, till it's put away or you leave the house.
 import * as THREE from 'three';
 
 const live = new Set(), refs = new WeakMap();
-{ const P = THREE.EventDispatcher.prototype, add = P.addEventListener;
-  P.addEventListener = function (type, fn) { if (type === 'dispose' && !refs.has(this)) { const r = new WeakRef(this); refs.set(this, r); live.add(r); } return add.call(this, type, fn); }; }
+{ const P = THREE.EventDispatcher.prototype, add = P.addEventListener, off = P.removeEventListener;
+  P.addEventListener = function (type, fn) { if (type === 'dispose' && !refs.has(this)) { const r = new WeakRef(this); if (this.isBufferGeometry) r.held = this; refs.set(this, r); live.add(r); } return add.call(this, type, fn); };
+  P.removeEventListener = function (type, fn) { if (type === 'dispose' && this.isBufferGeometry) { const r = refs.get(this); if (r) { r.held = null; live.delete(r); refs.delete(this); } } return off.call(this, type, fn); }; }      // (it's off the chip)
 
 const PICS = ['map', 'normalMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap', 'roughnessMap', 'metalnessMap', 'specularMap', 'lightMap', 'envMap', 'matcap', 'gradientMap', 'displacementMap'];
 // everything a thing in a scene is drawn with, added to a set
