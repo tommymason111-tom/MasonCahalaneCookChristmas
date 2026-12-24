@@ -139,7 +139,7 @@ export class Gait {
     this.ph = 0.05; this.frame = -1; this.lastT = null; this.reset = true; this.hard = true;
     this.vx = 0; this.vz = 0; this.vb = 0; this.acc = 0; this.accL = 0; this.yawRate = 0; this.lastYaw = 0; this.lx = 0; this.lz = 0;
     this.run = 0; this.spr = 0; this.duty = 0.66; this.f = 0; this.moveW = 0; this.idleW = 1; this.heavy = 0; this.shift = 0; this.need = false;
-    this.draw = 0; this.tip0 = 0; this.wasSat = false; this.thud = 0; this.thudV = 0; this.meas = 0; this.mvT = 0; this.lean = 0; this.bank = 0; this.dropS = 0;
+    this.draw = 0; this.tip0 = 0; this.wasSat = false; this.up = false; this.thud = 0; this.thudV = 0; this.meas = 0; this.mvT = 0; this.lean = 0; this.bank = 0; this.dropS = 0;
     this.feet = [makeFoot(1), makeFoot(-1)];
     this.wq = [new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion()];
     this.written = false; this.curlF = -1; this.footUp = [0, 0]; this.fUp = [0, 0]; this.footF = -9;      // (a foot tapping, up on their toes, back on their heels: a move's say (xmas/moves.js), radians, heels up +, toes up -)
@@ -246,6 +246,8 @@ export class Gait {
     if (this.reset || this.hard || jump > 1.2 * sx) this.doReset();
     // (GETTING UP: the feet are drawn back under them from where they were as they sat, not there all at once)
     if (c.seated) this.wasSat = true; else if (this.wasSat) { this.wasSat = false; if (r.mode === 'anim' && c._sit) this.drawFeet(); } else if (this.draw > 0) this.draw = r.mode === 'anim' ? Math.max(0, this.draw - dt / 0.42) : 0;
+    // (and where the way up's straight ahead, their feet stay where they're planted till the hips have come out over them)
+    if (this.up) { const sn = Math.sin(r.yaw), cs = Math.cos(r.yaw); this.up = !!c.glide && r.mode === 'anim' && !c.down && !c.seated && Math.max(...this.feet.map(f => (root.x - f.px) * sn + (root.z - f.pz) * cs)) < 0; }
     // how fast and which way: what they're asked to walk at (the squad), or else how far they really went (other players)
     // (what they're asked to walk at is exact, unless they're not really getting there: walking into a wall or a table,
     // where the feet would otherwise stride along on the spot)
@@ -305,7 +307,7 @@ export class Gait {
     // (THE LAST STEP: just stopped, the foot that's behind comes up beside the other, as anyone's does; left where they were, people stood about mid-stride with their knees bent)
     let err = 0; this.stopT = vb > 0.3 || Math.abs(this.yawRate) > 0.4 ? 0 : (this.stopT || 0) + dt; const tol = this.stopT < 1.6 ? 0.05 : 0.13; this.tol = tol;
     if (vb < 0.3) for (const ft of feet) { const n = this.neutral(ft, root.x, root.z, r.yaw, _rk); ft.err = Math.max((Math.hypot(n.x - ft.px, n.z - ft.pz) - (ft.off || 0)) / sx / this.kH, Math.abs(wrap(n.yaw - ft.pyaw)) * 0.4); err = Math.max(err, ft.err); }
-    this.need = vb > 0.07 || anySwing || err > tol;      // (turned ~19 deg past a planted foot: it steps round: the body waits for it, character.js turnSmooth)
+    this.need = !this.up && (vb > 0.07 || anySwing || err > tol);      // (turned ~19 deg past a planted foot: it steps round: the body waits for it, character.js turnSmooth)
     if (this.need && vb < 0.45) f = Math.max(f, 0.85 + 0.35 * clamp((err - 0.13) / 0.2, 0, 1));        // (a step on the spot is a brisk one; brisker turning a long way)
     this.f = f;
     if (this.need) this.ph = frac(this.ph + f * dt);
@@ -355,8 +357,9 @@ export class Gait {
     const hx = sn * sz + cs * sw + _H.x * cs + _H.z * sn, hz = cs * sz - sn * sw - _H.x * sn + _H.z * cs;
     // which way it swings: the way they're going (or towards where it'll land, stepping on the spot)
     let dx = sn, dz = cs; const v = this.vb;
-    if (v > 0.25) { const l = Math.hypot(this.vx, this.vz); dx = this.vx / l; dz = this.vz / l; }
-    else { const ex = ft.tx - ft.x0, ez = ft.tz - ft.z0, l = Math.hypot(ex, ez); if (l > 0.05 * this.kH) { dx = ex / l; dz = ez / l; } }
+    // (the one turning into the other as they slow down or set off: changed over at a line, a foot in the air as somebody came to a stop getting up out of a chair jumped half a metre. And a step that starts out going nowhere much is a step forwards, till it's going somewhere)
+    const k = sstep(0.06, 0.5, v); if (k < 1) { const ex = ft.tx - ft.x0, ez = ft.tz - ft.z0, l = Math.hypot(ex, ez); const e = sstep(0.02, 0.09, l / this.kH); if (e > 0) { dx += (ex / l - dx) * e; dz += (ez / l - dz) * e; } }
+    if (k > 0) { const l = Math.hypot(this.vx, this.vz) || 1; dx += (this.vx / l - dx) * k; dz += (this.vz / l - dz) * k; }
     const amp = clamp(this.vn / 1.3, 0.3, 1) * (0.4 + 0.6 * Math.max(0, dx * sn + dz * cs)) * (1 + 0.22 * clamp(this.c.lanky || 0, 0, 1));
     this.swingFK(w, leg, amp, _fk);
     const hp = this._hip || (this._hip = { x: 0, y: 0, z: 0 }); hp.x = root.x + hx * sx; hp.y = by + _H.y; hp.z = root.z + hz * sx;
@@ -542,7 +545,8 @@ export class Gait {
         if (!leg.foot) pitch = clamp(ft.rigid, -0.5, 0.6);        // (no ankle in this body: the whole foot rolls as the shin tips)
         this.rocker(ft, leg, ft.px, ft.py, ft.pz, ft.pyaw, pitch, _rk);
         // (THE HEEL COMES UP when the leg behind runs out: as far as it takes for it to reach, so the hips ride on over the ball of the foot and aren't pulled down to it)
-        if (leg.foot && u > 0.4 && this.moveW > 0.3) { const hy = this.hipAt(leg), hp = _hp, Lr = leg.LM * 0.988; let dx = (_rk.x - hp.x) / sx, dz = (_rk.z - hp.z) / sx, dy = _rk.y - hy;
+        if (leg.foot && u > 0.4 && this.moveW > 0.3 && !(this.c.glide && this.vx * sy_ + this.vz * cy_ < 0.7 * Math.hypot(this.vx, this.vz))) {      // (not going sideways out of a chair: there's no rolling over a foot that way)
+          const hy = this.hipAt(leg), hp = _hp, Lr = leg.LM * 0.988; let dx = (_rk.x - hp.x) / sx, dz = (_rk.z - hp.z) / sx, dy = _rk.y - hy;
           if (dx * dx + dy * dy + dz * dz > Lr * Lr && dx * sy_ + dz * cy_ < 0) { let a = Math.max(0, pitch), b = 1.15;
             for (let k = 0; k < 6; k++) { const q = (a + b) * 0.5; this.rocker(ft, leg, ft.px, ft.py, ft.pz, ft.pyaw, q, _rk); dx = (_rk.x - hp.x) / sx; dz = (_rk.z - hp.z) / sx; dy = _rk.y - hy; if (dx * dx + dy * dy + dz * dz > Lr * Lr) a = q; else b = q; }
             pitch = Math.max(pitch, Math.min(b, Math.max(0, ft.pitch) + 9 * (this.dtLast || 0.016))); this.rocker(ft, leg, ft.px, ft.py, ft.pz, ft.pyaw, pitch, _rk); } }
@@ -572,6 +576,9 @@ export class Gait {
     const r = this.r; this.draw = 1; this.tip0 = this.c._sit.tip || 0;
     for (let i = 0; i < 2; i++) { const p = r.parts[i ? 'lLegR' : 'lLegL'], ft = this.feet[i], q = p.body.quaternion, b = p.body.position; _v.copy(this.leg[i].ank).sub(p.def.center).applyQuaternion(_q.set(q.x, q.y, q.z, q.w));
       ft.dx = b.x + _v.x - ft.ax; ft.dy = b.y + _v.y - ft.ay; ft.dz = b.z + _v.z - ft.az; if (Math.hypot(ft.dx, ft.dy, ft.dz) > 0.9) this.draw = 0; }
+    // (GETTING UP FORWARDS with both feet on the floor: that's where they stand till the hips are over them. Drawn back under the hips, still over the seat, their legs went down through the bed)
+    const g = this.c.glide, sn = Math.sin(r.yaw), cs = Math.cos(r.yaw); this.up = this.draw > 0 && !!g && (g.x - g.x0) * sn + (g.z - g.z0) * cs > 0.4 && this.feet.every(f => Math.abs(f.dy) < 0.09 && f.dx * sn + f.dz * cs > 0.1);
+    if (this.up) for (const ft of this.feet) { ft.px = ft.tx = ft.ax += ft.dx; ft.pz = ft.tz = ft.az += ft.dz; ft.dx = ft.dz = 0; }
   }
   // two-bone IK for both legs from the ankle spots; lowers the hips if a leg can't reach (no stretched legs, no sliding)
   solveLegs(dropOk) {
@@ -595,7 +602,7 @@ export class Gait {
           let need = dh2 < L * L ? _H.y - (_T.y + Math.sqrt(L * L - dh2)) : 0.3 * this.kH;
           // (a planted foot that's somehow miles out of reach (another player catching up after a stall): lifted and put
           // back down under them rather than hauling the hips down after it)
-          if (pass === 0 && ft.stance && need > 0.15 * this.kH) ft.stretch = true;
+          if (pass === 0 && ft.stance && need > (this.c.glide ? 0.035 : 0.15) * this.kH) ft.stretch = true;      // (sooner getting up out of a chair: their hips went down a foot after it first)
           const behind = ft.stance && _T.z < _H.z;
           if (behind) { need = Math.min(need, 0.085 * this.kH);       // (a trailing leg never drags the hips right down: it's about to lift)
             // (and lifts a couple of frames early rather than late: near full stretch what it needs grows fast)
