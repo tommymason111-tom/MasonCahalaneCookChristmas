@@ -1,4 +1,0 @@
-VS 37s in
-VS 51s stat NOT {"presenting":true,"seen0":0,"moved":[0,0,0,0],"seenMoving":0,"road":true,"home":true,"ok":false}
-VS 51s PROBLEMS 2 warning sharper: strips could not be checked
-   stat
