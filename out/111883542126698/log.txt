@@ -8,3 +8,12 @@ ui1-insets 67s   667x375 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-
 ui1-insets 67s     OVER: hud-toast x stick* 29x8 [126,158,542,225] [24,217,154,347] ; hud-toast x btn-jump* 64x32 [126,158,542,225] [461,193,525,257]
 ui1-insets 69s   844x390 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump bar-act
 ui1-insets 69s     OVER: hud-toast x btn-jump* 27x17 [214,158,630,225] [603,208,667,272]
+ui1-insets 71s bar:making:toast:ask:dials bar here near true
+ui1-insets 71s   390x844 hud-pause hud-toast stick btn-sprint btn-zoom btn-grab btn-jump bar-card bar-act ask-yes ask-no
+ui1-insets 71s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'width')
+    at uploadTexture (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:25207:82)
+    at WebGLTextures.setTexture2D (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:24790:5)
+    at SingleU
+ui1-insets 71s PROBLEMS 4 warning sharper: strips could not be checked
+   bar:pop:toast 667x375 2 over
+   bar:pop:toast 844x390 1 over
