@@ -1,3 +1,10 @@
 mem-pc-tewkes-roam-house 37s 0 {"MB":45.8,"buf":175.6,"els":3956,"jsl":86,"geo":447,"tex":233,"bodies":108,"joints":0,"items":30,"nodes":2734,"ls":37,"iv":3,"prog":101}
 mem-pc-tewkes-roam-house 63s 1 sandybay {"MB":80.1,"buf":369.6,"els":4132,"jsl":87,"geo":310,"tex":190,"bodies":108,"joints":0,"items":37,"nodes":2277,"ls":37,"iv":3,"prog":175}
 mem-pc-tewkes-roam-house 85s 2 tewkes {"MB":69.4,"buf":325.5,"els":4141,"jsl":87,"geo":366,"tex":178,"bodies":108,"joints":0,"items":30,"nodes":2503,"ls":37,"iv":3,"prog":187}
+mem-pc-tewkes-roam-house 101s 3 sandybay {"MB":71.5,"buf":364.3,"els":4150,"jsl":87,"geo":310,"tex":182,"bodies":119,"joints":0,"items":37,"nodes":2669,"ls":37,"iv":3,"prog":190}
+mem-pc-tewkes-roam-house 116s 4 tewkes {"MB":72.7,"buf":325.1,"els":4154,"jsl":87,"geo":366,"tex":179,"bodies":108,"joints":0,"items":30,"nodes":2724,"ls":37,"iv":3,"prog":187}
+mem-pc-tewkes-roam-house 130s 5 sandybay {"MB":72.6,"buf":359.2,"els":4148,"jsl":87,"geo":310,"tex":183,"bodies":108,"joints":0,"items":37,"nodes":2547,"ls":37,"iv":3,"prog":191}
+mem-pc-tewkes-roam-house 146s 6 tewkes {"MB":73.4,"buf":323.4,"els":4152,"jsl":87,"geo":366,"tex":180,"bodies":108,"joints":0,"items":30,"nodes":2725,"ls":37,"iv":3,"prog":187}
+mem-pc-tewkes-roam-house 146s house: heap 69.4 > 73.4 MB, buffers 325.5 > 323.4, geo 366 > 366, tex 178 > 180, bodies 108 > 108, listeners 87 > 87, elements 4141 > 4152, over 2
+mem-pc-tewkes-roam-house 146s scene: Group 54>58, Mesh 4>37, Sprite (hid) 54>56, Mesh (hid) 2>48, Sprite 3>4, Group (hid) 35>50, snow (hid) 1>0, details vc:all 0>1, details tx:all 0>1, details things 0>6
+mem-pc-tewkes-roam-house 146s PROBLEMS 1 heap grows 2.0 MB a time
