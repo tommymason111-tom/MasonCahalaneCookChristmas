@@ -55,7 +55,7 @@ export default class Wrap {
   twirl(r, h) { if (!this.roam) return false; let T = this.T;
     if (!T) { let c = this.nearest(NEAR + 0.4, false); if (r) { const p = this.under(r); if (!p) return false; c = p; } if (!c) { if (!r) this.held.buzz(0.15, 20); return !r; } this.cool.delete(c); this.start(c); T = this.T; } else if (r) { const p = this.under(r); if (!p) return false; }
     if (T.spin < 0.6) { T.spin += 1.75; if (!T.dir) T.dir = 1; T.idle = 0; this.held.kick = 0.6; this.held.buzz(0.5, 40); noise(_a.set(T.c.rag.root.x, 1.1, T.c.rag.root.z), SOUND.twirl); } return true; }
-  under(r) { let best = null, bd = 3; for (const c of this.g.cast) if (c === (this.T && this.T.c) || this.ok(c, false)) for (const p of c.rag.list) { const q = p.body.position; _a.set(q.x, q.y, q.z); const t = _b.subVectors(_a, r.origin).dot(r.direction); if (t > 0 && t < bd && r.distanceSqToPoint(_a) < (p.radius + 0.09) ** 2) { bd = t; best = c; } } return best; }
+  under(r) { let best = null, bd = 9; for (const c of this.g.cast) if (c === (this.T && this.T.c) || this.ok(c, false)) for (const p of c.rag.list) { const q = p.body.position; _a.set(q.x, q.y, q.z); const t = _b.subVectors(_a, r.origin).dot(r.direction), off = Math.sqrt(r.distanceSqToPoint(_a)) - p.radius, P = c.rag.parts, s = t + Math.max(0, off) * 14 + (p === P.chest || p === P.pelvis || p === P.head ? 0 : 0.6); if (t > 0 && t < 3 && off < 0.09 && s < bd) { bd = s; best = c; } } return best; }
   // ---------------- round and round
   // how far out the paper goes on them, that way round (0 is straight in front of them): wider across than it's deep
   out(c, a) { const k = c.rag.height / 1.7; return 1 / Math.hypot(Math.sin(a) / (0.335 * k), Math.cos(a) / (0.285 * k)); }

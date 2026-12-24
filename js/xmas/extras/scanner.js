@@ -44,11 +44,11 @@ export default class Scanner {
   // ---------------- what it's pointed at
   // somebody along this line, with nothing in the way: { c, d } or null
   who(o, d, room = 0.07) {
-    let best = null, bd = FAR; ray.origin.copy(o); ray.direction.copy(d); const part = (p, r) => { _a.set(p.x, p.y, p.z); const t = _b.subVectors(_a, o).dot(d); return t > 0.15 && t < bd && ray.distanceSqToPoint(_a) < (r + room) ** 2 ? t : -1; };
+    let best = null, bd = 0, bs = FAR; ray.origin.copy(o); ray.direction.copy(d); const near = (c, t, off, arm) => { if (t < 0.15 || t > FAR || off > room) return; const s = t + Math.max(0, off) * 14 + (arm ? 0.6 : 0); if (s < bs) { bs = s; bd = t; best = c; } };      // (right on somebody beats just missing somebody nearer, and beats an arm that's in the way)
     for (const c of this.g.cast) { const r = c.rag; if (!r || !r.mesh || !r.group.visible || !r.group.parent || c.hidden) continue; const P = r.parts, q = P.chest.body.position; if (_a.set(q.x, q.y, q.z).sub(o).lengthSq() > (FAR + 1) ** 2) continue;
-      for (const p of r.list) { const t = part(p.body.position, p.radius); if (t > 0) { bd = t; best = c; } }
+      for (const p of r.list) { const u = p.body.position; _a.set(u.x, u.y, u.z); near(c, _b.subVectors(_a, o).dot(d), Math.sqrt(ray.distanceSqToPoint(_a)) - p.radius, p !== P.chest && p !== P.pelvis && p !== P.head); }
       // (and the gaps between: down the middle of them, and down each leg)
-      for (const [m, n, w] of LINKS) { const u = P[m].body.position, v = P[n].body.position; _x.set(u.x, u.y, u.z); _y.set(v.x, v.y, v.z); if (ray.distanceSqToSegment(_x, _y, _e) < (w + room) ** 2) { const t = _b.subVectors(_e, o).dot(d); if (t > 0.15 && t < bd) { bd = t; best = c; } } } }
+      for (const [m, n, w] of LINKS) { const u = P[m].body.position, v = P[n].body.position; _x.set(u.x, u.y, u.z); _y.set(v.x, v.y, v.z); const q2 = ray.distanceSqToSegment(_x, _y, _e); near(c, _b.subVectors(_e, o).dot(d), Math.sqrt(q2) - w); } }
     return best ? { c: best, d: bd } : null; }
   // how far off the first wall or door is
   wall(o, d) { let w = FAR; const S = this.g.solid; HIT.d = 0; if (S && S.done && S.hits(o, _b.copy(o).add(d), FAR, HIT)) w = HIT.d; ray.origin.copy(o); ray.direction.copy(d); for (const q of this.g.room.doors || []) if (q.rayHit) { const t = q.rayHit(ray); if (t < w) { w = t; HIT.d = 0; } } return w; }
