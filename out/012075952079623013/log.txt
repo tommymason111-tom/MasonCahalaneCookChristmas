@@ -1,1 +1,9 @@
 TIPVS 18s in
+TIPVS 48s none {"drawMs":13.5,"draws":424,"tris":2274234,"updateMs":0,"worst":0.1,"k":0,"two":0,"lights":2,"softened":0}
+TIPVS 48s six {"drawMs":11.3,"draws":444,"tris":2508646,"updateMs":0.1,"worst":4.1,"k":0.99,"two":3,"lights":2,"softened":43}
+TIPVS 48s none again {"drawMs":12.1,"draws":434,"tris":2300588,"updateMs":0,"worst":0,"k":0,"two":0,"lights":2,"softened":0}
+TIPVS 48s six again {"drawMs":14.9,"draws":472,"tris":2497702,"updateMs":0.1,"worst":4.2,"k":0.99,"two":3,"lights":2,"softened":41}
+TIPVS 48s after {"softened":0,"root":false,"ring":false,"late":{"sofar":15,"waiting":0,"missed":["MeshStandardMaterial Mesh","MeshStandardMaterial Mesh","SpriteMaterial Sprite","MeshBasicMaterial Mesh","MeshBasicMaterial Mesh","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","MeshStandardMaterial extra wrapping paper","MeshStandardMaterial extra wrapping paper","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite"]}}
+TIPVS 83s e0 true true [ null, null, null ]
+TIPVS 92s e6 true true [ 'lisa', 'joan', 'tommy' ]
+TIPVS 92s PROBLEMS 1 warning sharper: strips could not be checked
