@@ -1,0 +1,30 @@
+ss_quest 84s off to it | 40 | 0 | game 10.2 | draw 15.4 | 2942K | shape by itself 612K; picture Sprite 2240K | 
+ss_quest 84s off to it | 41 | 0 | game 6.9 | draw 6.7 | 1769K | shape by itself 1559K | 
+ss_quest 84s off to it | 42 | 0 | game 7.8 | draw 13.1 | 2684K | shape by itself 1380K; picture SkinnedMesh 1232K | 
+ss_quest 84s off to it | 78 | 0 | game 21.5 | draw 6.9 | 505K | shape by itself 489K | 
+ss_quest 84s off to it | 83 | 0 | game 11.3 | draw 5.2 | 416K | shape by itself 165K; shape getting ready 235K | 
+ss_quest 84s off to it | 84 | 0 | game 15.1 | draw 9.3 | 227K |  | MADE Mesh (ShaderMaterial)
+ss_quest 84s off to it | 87 | 0 | game 14.3 | draw 51.5 | 2774K | shape by itself 1935K; shape parked cars: insides 777K | 
+ss_quest 84s off to it | 88 | 1 | game 87.8 | draw 4.9 | 155K |  | 
+ss_quest 84s off to it | 102 | 1 | game 16.5 | draw 5.3 | 385K | shape by itself 319K; shape parked cars: outsides 60K | 
+ss_quest 84s off to it | 107 | 1 | game 8.3 | draw 11.7 | 430K | shape by itself 424K | 
+ss_quest 84s off to it | 110 | 1 | game 4.4 | draw 11.6 | 821K | shape by itself 786K | 
+ss_quest 84s off to it | 123 | 1 | game 4.5 | draw 6.7 | 644K | shape by itself 486K; shape parked cars: insides 151K | 
+ss_quest 84s off to it | 130 | 2 | game 4.2 | draw 7.5 | 890K | shape by itself 882K | 
+ss_quest 84s off to it | 137 | 2 | game 69.8 | draw 4.9 | 18809K | shape by itself 1827K; shape parked cars: outsides 57K; shape details things 207K; picture details tx:all 16384K; picture Mesh 320K | MADE Mesh (MeshLambertMaterial), Mesh (MeshBasicMaterial)
+ss_quest 84s off to it | 141 | 2 | game 38.3 | draw 7.4 | 3670K | shape by itself 1442K; picture Sprite 2048K | 
+ss_quest 84s off to it | 145 | 2 | game 8.1 | draw 4.2 | 458K | shape by itself 444K | 
+ss_quest 84s off to it | 149 | 2 | game 9.7 | draw 6.2 | 496K | shape by itself 482K | 
+ss_quest 84s off to it | 153 | 2 | game 14.8 | draw 4.8 | 3039K | shape by itself 914K; picture Sprite 2048K | 
+ss_quest 84s off to it | 157 | 2 | game 28.6 | draw 5.2 | 2046K | shape by itself 487K; picture extra wrapping paper 1536K | MADE extra wrapping paper (MeshStandardMaterial)
+ss_quest 84s off to it | 158 | 2 | game 3.8 | draw 4.6 | 436K | shape by itself 284K; shape parked cars: insides 150K | 
+ss_quest 84s off to it | 161 | 2 | game 8.6 | draw 4.5 | 452K | shape by itself 438K | 
+ss_quest 84s off to it | 165 | 2 | game 16.2 | draw 4.8 | 446K | shape by itself 429K | 
+ss_quest 84s off to it | 167 | 3 | game 4 | draw 6.6 | 1982K | shape by itself 1971K | 
+ss_quest 84s off to it | 173 | 3 | game 15.8 | draw 5 | 332K | shape by itself 281K | MADE loose-batch (MeshPhongMaterial)
+ss_quest 84s round it | 221 | 2 | game 5.8 | draw 6.6 | 457K | shape by itself 419K | 
+ss_quest 84s round it | 227 | 1 | game 6.1 | draw 7.6 | 659K | shape by itself 594K | 
+ss_quest 84s round it | 228 | 1 | game 5.2 | draw 22.8 | 1479K | shape by itself 545K; picture park: entrance signs<park: entrance far<park 879K | MADE park: entrance signs<park: entrance far<park (park: signs)
+ss_quest 84s round it | 253 | 3 | game 7.9 | draw 9.1 | 964K | shape by itself 840K | 
+ss_quest 84s {"early":true,"worst":{"standing":32.5,"off to it":87.8,"round it":9.2,"beside it":10.9},"most":{"standing":211,"off to it":18809,"round it":1479,"beside it":223},"shown":{"shown":4,"whole":1},"n":292}
+ss_quest 84s PROBLEMS 1 warning sharper: strips could not be checked
