@@ -1,2 +1,0 @@
-xw 76s {"btn":[8.974,2.02,-0.29],"advent":{"x":4.136000156402588,"y":2.1,"z":-1.0999999999999999,"nx":1,"nz":0},"skipped":5,"pad":[-4.9,1.53,2.35]}
-xw 76s PROBLEMS 2 warning sharper: strips could not be checked
