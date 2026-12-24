@@ -1,5 +1,0 @@
-SEtewkes 1s SAYS Failed to load resource: the server responded with a status of 404 (Not Found)
-SEtewkes 5s {"cls":"keys","xm":true}
-SEtewkes 6s SAYS THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
-SEtewkes 9s {"cls":"keys ready","xm":true}
-SEtewkes 9s no errors
