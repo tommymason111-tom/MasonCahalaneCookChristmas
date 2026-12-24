@@ -1,7 +1,0 @@
-p6mk 6s tommy roam: ready-made, 354 ms, key fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
-p6mk 12s karen hangry: ready-made, 337 ms, key fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
-p6mk 18s joan roam: ready-made, 370 ms, key fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
-p6mk 23s jimmy fling: ready-made, 384 ms, key fin|map tewkes fling|165.1jb2b8e1ga78fs|a900865828.6b399e5c37.d07e221164
-p6mk 29s lisa fling: ready-made, 435 ms, key fin|map tewkes fling|165.1jb2b8e1ga78fs|a900865828.6b399e5c37.d07e221164
-p6mk 29s the ready-made map is used every time
-p6mk 29s no errors

@@ -1,0 +1,24 @@
+RM_t1 23s visit 1: ready at 7169 ms, pressed 1161 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 12 MB, in the 14 s after 612 MB, longest step 168 ms, over 60: 11, longest task 419
+RM_t1 23s    +1604 ms: 124 ms step, sent nothing big
+RM_t1 23s    +1783 ms: 168 ms step, sent nothing big
+RM_t1 23s    +3314 ms: 84 ms step, sent nothing big
+RM_t1 23s    +3621 ms: 133 ms step, sent nothing big
+RM_t1 23s    +5547 ms: 95 ms step, sent nothing big
+RM_t1 23s    +7223 ms: 67 ms step, sent nothing big
+RM_t1 23s    +9034 ms: 60 ms step, sent nothing big
+RM_t1 23s    +9106 ms: 132 ms step, sent nothing big
+RM_t1 23s    +10637 ms: 132 ms step, sent nothing big
+RM_t1 23s    +12459 ms: 104 ms step, sent 2MB 1024x512 HTMLCanvasElement 4ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:34463/js/xmas main.js 199]
+RM_t1 23s    +13925 ms: 73 ms step, sent nothing big
+RM_t1 23s    came in, after the press: lisa 1.8, joan 3.6, charli 5.5, karen 7.2, paul 9.1, michael 10.8, sophie 12.6, jimmy 14.0
+RM_t1 23s    marks {"photos":4344,"ready":7169,"family":7242,"in-lisa":7242,"in-joan":9386,"in-charli":11460,"in-karen":13376,"in-paul":14974,"in-michael":16797,"in-sophie":18478,"in-jimmy":20272,"photos-late":22255}
+RM_t1 44s visit 2: ready at 5590 ms, pressed 1108 ms on, everybody in at 3735 (from the press), sent before ready 554 MB, between ready and the press 428 MB, in the 14 s after 400 MB, longest step 86 ms, over 60: 3, longest task 230
+RM_t1 44s    +32 ms: 62 ms step, sent nothing big
+RM_t1 44s    +4765 ms: 86 ms step, sent nothing big
+RM_t1 44s    +6396 ms: 82 ms step, sent nothing big
+RM_t1 44s    came in, after the press: lisa -0.6, joan -0.5, charli -0.3, karen -0.2, paul 0.0, michael 0.3, sophie 0.6, jimmy 0.8
+RM_t1 65s visit 3: ready at 6000 ms, pressed 1053 ms on, everybody in at 1017 (from the press), sent before ready 554 MB, between ready and the press 380 MB, in the 14 s after 348 MB, longest step 49 ms, over 60: 0, longest task 76
+RM_t1 65s    came in, after the press: lisa -0.5, joan -0.4, charli -0.2, karen -0.1, paul 0.2, michael 0.5, sophie 0.7, jimmy 0.9
+RM_t1 65s    marks {"photos":4136,"ready":6000,"family":6099,"in-lisa":6099,"in-joan":6198,"in-charli":6313,"in-karen":6448,"in-paul":6516,"in-michael":6606,"in-sophie":6741,"in-jimmy":6835,"photos-late":7925,"details":8063,"all-in":8070}
+RM_t1 65s PROBLEMS 30 warning [.WebGL-0x2740038e400] GL_INVALID_VALUE: glTexSubImage2DRobustANGLE: Offset overflows texture dimensions.
+   warning [.WebGL-0x27401372e00] GL_INVALID_VALUE: glTexSubImage2DRobustANGLE: Offset overflows texture dimensions.
