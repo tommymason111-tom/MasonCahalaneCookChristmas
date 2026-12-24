@@ -1,0 +1,14 @@
+PN_qs 21s visit 1: ready at 8797 ms, pressed -646 ms on, everybody in at 645 (from the press), sent before ready 174 MB, between ready and the press 0 MB, in the 12 s after 167 MB, longest step 84 ms, over 60: 2, longest task 103
+PN_qs 21s    +7397 ms: 69 ms step, sent nothing big
+PN_qs 21s    +9963 ms: 84 ms step, sent 2MB 1020x636 HTMLCanvasElement 4ms [Look.render look.js 138 < Object.frame main.js 984 < tick main.js 195 < http://localhost:39975/js/xmas main.js 199]
+PN_qs 21s    marks {"photos":3677,"ready":8797,"family":7137,"in-lisa":7138,"in-joan":7578,"in-charli":7843,"in-karen":8007,"in-paul":8149,"in-michael":8462,"in-sophie":8578,"in-jimmy":8689,"photos-late":8780,"details":8789,"all-in":8796}
+PN_qs 40s visit 2: ready at 7262 ms, pressed -458 ms on, everybody in at 458 (from the press), sent before ready 174 MB, between ready and the press 0 MB, in the 12 s after 185 MB, longest step 86 ms, over 60: 5, longest task 97
+PN_qs 40s    +5746 ms: 68 ms step, sent nothing big
+PN_qs 40s    +5836 ms: 83 ms step, sent nothing big
+PN_qs 40s    +6278 ms: 86 ms step, sent nothing big
+PN_qs 40s    +7323 ms: 74 ms step, sent nothing big
+PN_qs 40s    +7750 ms: 69 ms step, sent nothing big
+PN_qs 59s visit 3: ready at 6897 ms, pressed -336 ms on, everybody in at 334 (from the press), sent before ready 174 MB, between ready and the press 0 MB, in the 12 s after 182 MB, longest step 85 ms, over 60: 1, longest task 93
+PN_qs 59s    +6966 ms: 85 ms step, sent nothing big
+PN_qs 59s    marks {"photos":2986,"ready":6897,"family":5562,"in-lisa":5563,"in-joan":5929,"in-charli":6155,"in-karen":6317,"in-paul":6473,"in-michael":6651,"in-sophie":6737,"in-jimmy":6821,"photos-late":6887,"details":6888,"all-in":6895}
+PN_qs 59s PROBLEMS 1 warning sharper: strips could not be checked
