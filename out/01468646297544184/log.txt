@@ -1,0 +1,39 @@
+perf_iphone 27s 
+stage 9 xr false
+runs 14 | pictures with a knock: n 49 middle 7.4 95% 14.8 most 22.2 | the rest: n 1071 middle 4.5 95% 11.4 most 136.0
+{"snap timber":{"n":8,"most":3,"first":3,"at":"29 bits 216 tris stage 9 recs 1"},"things clank":{"n":7,"most":1,"first":1,"at":" stage 9 recs 2"},"things pot":{"n":1,"most":0.5,"first":0.5,"at":" stage 9 recs 3"},"things leaves":{"n":1,"most":0.6000000000058208,"first":0.6,"at":" stage 9 recs 8"},"hedge leaves":{"n":14,"most":4.2000000000116415,"first":1.2,"at":" stage 9 recs 40"},"snap brick":{"n":2,"most":1.3999999999941792,"first":1.4,"at":"7 bits 34 tris stage 9 recs 42"}}
+slow ones []
+snap | 16 | 11 | D.update 8, park.look 1, park.update 1, O.apart 1, O.snap 2, thump 2, meet 7
+things | 13 | 7 | update 2, D.update 4, park.look 1, park.update 1, meet 1
+things | 11 | 5 | update 1, D.update 2
+snap | 9 | 5 | slide 1, D.update 2, O.snap 1, meet 1
+snap | 10 | 5 | D.update 1
+things | 11 | 6 | D.update 2, park.look 1, park.update 1, meet 2
+things | 6 | 4 | D.update 1, park.look 1, park.update 1
+things | 9 | 5 | D.update 1
+hedge | 7 | 4 | D.update 2, meet 2, O.flatten 1
+hedge | 7 | 5 | D.update 2, meet 2, O.flatten 1
+things | 6 | 3 | 
+hedge | 6 | 4 | D.update 1
+hedge | 10 | 7 | O.ahead 3, O.update 3, update 3, D.update 5, meet 2, O.flatten 1
+hedge | 7 | 4 | D.update 2, meet 1, O.flatten 1
+hedge+hedge | 12 | 6 | D.update 3, park.look 1, park.update 1, meet 3, O.flatten 2
+hedge | 7 | 4 | D.update 2, meet 1, O.flatten 1
+hedge | 6 | 4 | D.update 1
+hedge | 7 | 4 | D.update 1
+snap | 15 | 8 | D.update 4, park.look 1, park.update 1, thump 1, meet 2
+things | 10 | 7 | O.update 4, update 4, D.update 5
+snap | 9 | 6 | update 2, D.update 3, park.look 2, park.update 2, meet 1
+snap | 6 | 3 | 
+snap | 8 | 5 | D.update 1, park.look 2, park.update 2
+snap | 9 | 4 | 
+hedge | 11 | 9 | D.update 6, O.gives 3, meet 6, O.hedge 3, O.flatten 3
+things | 8 | 4 | park.look 2, park.update 2
+new shaders: park: pool signs/park: signs+park: sales signs/park: signs+park: reception signs/park: signs ; Mesh/MeshLambertMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshLambertMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshPhongMaterial ; Sprite/SpriteMaterial ; pie dust/PointsMaterial ; pie glint/SpriteMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshPhongMaterial ; Points/PointsMaterial ; Mesh/MeshBasicMaterial ; parked cars: outsides/things ; parked cars: insides/things ; parked cars: glass/things: glass ; knocked over/things ; Mesh/snow lying ; Mesh/snowing ; Mesh/ShaderMaterial ; Mesh/draught
+1 37 - ms 53 draw 48 textures 7 shapes 7 shaders 93,94,95 : Mesh/MeshLambertMaterial ; Mesh/MeshBasicMaterial ; Mesh/ShaderMaterial
+1 41 - ms 136 draw 127 textures 27 shapes 59 shaders 96,97,98,99,100 : Mesh/MeshPhongMaterial ; Mesh/MeshLambertMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshPhongMaterial
+2 5 - ms 12 draw 6 textures 0 shapes 0 shaders things104 : parked cars: outsides/things
+4 4 - ms 16 draw 3 textures 0 shapes 1 shaders things116 : knocked over/things
+shaders made 28 textures 56 over 33
+draws 147, without what is down 143, kinds down 10
+perf_iphone 27s PROBLEMS 1 warning sharper: strips could not be checked
