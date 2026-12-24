@@ -1,2 +1,3 @@
 look 13s console sharper: strips could not be checked
 look 15s up {"near":true,"state":"here","ms":2589,"meshes":48,"at":[9,0],"y":1.57}
+look 25s PROBLEMS 1 warning sharper: strips could not be checked
