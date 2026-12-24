@@ -12,3 +12,33 @@ ph_sb 36s pic nantub_shut
 ph_sb 36s  E {"btn":"TAKE ONE","off":false,"hidden":false,"held":null,"arm":null,"open":["celebtub:40","nantub:89"],"lids":2,"bits":1,"toast":[]}
 ph_sb 38s pic nantub_pop
 ph_sb 39s  E {"btn":"EAT","off":false,"hidden":false,"held":"qstreet","arm":null,"open":["celebtub:40","nantub:88"],"lids":2,"bits":1,"toast":["paul: Were they on offer? I'm coming to look."]}
+ph_sb 41s pic nantub_one
+ph_sb 41s  E (eat) {"btn":"TAKE ONE","off":false,"hidden":false,"held":null,"arm":null,"open":["celebtub:40","nantub:88"],"lids":2,"bits":2,"toast":[]}
+ph_sb 41s heroes ["selectbox","1.41"]
+ph_sb 41s  held {"btn":"OPEN","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["celebtub:40","nantub:88"],"lids":2,"bits":1,"toast":["michael: Steady, Michael. Steady.","OPEN takes the lid off","paul: The tubs get smaller every year, you know. I need to inspect one."]}
+ph_sb 45s pic held_shut
+ph_sb 45s  open {"btn":"TAKE ONE","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["celebtub:40","nantub:88","selectbox:84"],"lids":3,"bits":1,"toast":[]}
+ph_sb 48s pic held_pop
+ph_sb 52s pic held_open
+ph_sb 52s  one {"btn":"EAT","off":false,"hidden":false,"held":"minihero","arm":"selectbox","open":["celebtub:40","nantub:88","selectbox:83"],"lids":3,"bits":1,"toast":[]}
+ph_sb 56s pic held_one
+ph_sb 56s  eat {"btn":"TAKE ONE","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["celebtub:39","nantub:88","selectbox:83"],"lids":3,"bits":2,"toast":["paul: That was 8p of enjoyment, that. And you had it.","paul: Right. That's me in profit."]}
+ph_sb 56s  one {"btn":"EAT","off":false,"hidden":false,"held":"minihero","arm":"selectbox","open":["celebtub:39","nantub:88","selectbox:82"],"lids":3,"bits":1,"toast":[]}
+ph_sb 56s  eat {"btn":"TAKE ONE","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["celebtub:39","nantub:88","selectbox:82+1"],"lids":3,"bits":1,"toast":["You put the empty wrapper back in the tub. Monster.","lisa: Michael? You all right, love?"]}
+ph_sb 57s  one {"btn":"EAT","off":false,"hidden":false,"held":"minihero","arm":"selectbox","open":["celebtub:39","nantub:88","selectbox:81+1"],"lids":3,"bits":1,"toast":["charli: Sophie, they're doing it again. The mums. Look at them. Plotting."]}
+ph_sb 57s  eat {"btn":"TAKE ONE","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["celebtub:39","nantub:88","selectbox:81+1"],"lids":3,"bits":2,"toast":[]}
+ph_sb 57s  one {"btn":"EAT","off":false,"hidden":false,"held":"minihero","arm":"selectbox","open":["celebtub:39","nantub:88","selectbox:80+1"],"lids":3,"bits":1,"toast":[]}
+ph_sb 57s  eat {"btn":"TAKE ONE","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["celebtub:39","nantub:88","selectbox:80+2"],"lids":3,"bits":1,"toast":["paul: Michael! Come here, you know what's coming."]}
+ph_sb 57s  one {"btn":"EAT","off":false,"hidden":false,"held":"minihero","arm":"selectbox","open":["celebtub:39","nantub:88","selectbox:79+2"],"lids":3,"bits":1,"toast":[]}
+ph_sb 57s  dropped sweet {"btn":"TAKE ONE","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["celebtub:39","nantub:88","selectbox:79+2"],"lids":3,"bits":1,"toast":[]}
+ph_sb 57s  thrown {"btn":"EAT","off":true,"hidden":true,"held":null,"arm":null,"open":["celebtub:39","nantub:88","selectbox:71+2"],"lids":3,"bits":9,"toast":[]}
+ph_sb 60s pic thrown
+ph_sb 61s  landed {"btn":"EAT","off":true,"hidden":true,"held":null,"arm":null,"open":["celebtub:39","nantub:88","selectbox:64+2"],"lids":3,"bits":15,"toast":["sophie: Merry Christmas! Bottoms up!"]}
+ph_sb 63s pic landed
+ph_sb 63s items {"turkeyleg":1,"choc":1,"selectbox":2,"cracker":1,"sausageroll":1,"pudding":1,"mincepie":3,"pigblanket":1,"roastie":1,"celebration":2,"qstreet":3,"prosecco":1,"cokezero":4,"beercan":4,"j20":5,"lemonade":4,"nantub":1,"celebtub":1,"chlid":3,"minihero":16}
+ph_sb 63s loose ["a cushion","a spade","a rake","a garden fork","the carriage clock","a little snowman","a little Santa","a pillar candle","a vase of flowers","Max (photo)","Grandad (photo)","Archie (photo)","a mug","a bottle","a glass","the TV remote","the other remote","a phone","a mosaic candle lamp","a present","Nan's kettle","a bottle of cola","the washing-up liquid","a bottle of milk","a carton of orange juice","the leftover turkey","the chopping board","a slice of cake","Jimmy's trainers (size 13)","Nan's black puffer coat","a red mac","a camel coat","a grey jacket","a navy coat","a pair of UGG-style boots","a pair of white trainers","a cream sherpa jacket","a bottle of shampoo","a bottle of conditioner","a bottle of bubble bath","a bottle of body wash","a candle in a jar","a pink corduroy cushion","a book","Sophie's hairdryer"]
+ph_sb 64s RADAR joan ["nantub","1.27"]
+ph_sb 65s   {"out":[["before","sit","idle",true,"5.8"],["word","OPEN"],["0.0","perk","5.77"],["2.4","up","5.77"],["3.6","come","5.18"],["6.8","ask","1.15"]],"said":["lisa: Teddy, leave it! That's got raisins in!","joan: Is that my tin? Wait for me!","🍫📡 Nan heard that from 6 metres away","jimmy: Mum, I'm not on my phone, it's a handheld. It's completely different.","lisa: Not the chocolate, Teddy! Chocolate's bad for dogs!","joan: I shouldn't, really. But I will, if you're offering."],"worst":[35,16.4,14.2]}
+ph_sb 68s pic ask_joan
+ph_sb 69s  btn {"btn":"GIVE","off":false,"hidden":false,"held":"qstreet","arm":null,"open":["nantub:49"],"lids":1,"bits":15,"toast":[]}
+ph_sb 69s  given {"btn":"EAT","off":true,"hidden":true,"held":null,"arm":null,"open":["nantub:49"],"lids":1,"bits":15,"toast":["joan: You're an angel, darling. Don't tell Lisa."]} ["ta","nibble"]
