@@ -1,4 +1,0 @@
-wqt 9s in one go kept false; at: list 40.5, key 65.6, read 65.6, map done 547.2; work: list 2.7, key 27.8, read 27.8, done 509.4
-wqt 17s kept kept true; at: list 23.9, key 59.9, read 107.1, map done 112.3; work: list 1.6, key 18.9, read 21.3, done 26.5
-wqt 24s kept again kept true; at: list 29.5, key 68, read 119.8, map done 143.4; work: list 1.5, key 20.5, read 22.3, done 35.8
-wqt 26s no errors
