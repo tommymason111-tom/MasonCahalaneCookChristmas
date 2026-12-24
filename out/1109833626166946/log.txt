@@ -1,0 +1,23 @@
+prof_tewkes 8s in
+prof_tewkes 11s {"out":[["settle",90,"worst 34.7","[[0,34.7]]"],
+["settle2",90,"worst 10.0","[]"],
+["openUp","call 0.3"],
+["popped","call 3.9"],
+["after open",30,"worst 5.8","[]"],
+["one","call 1.6"],
+["after one",30,"worst 4.8","[]"],
+["radar","call 0.3"],
+["radar visit",300,"worst 9.9","[]"],
+["eat","call 0.1"],
+["after eat",60,"worst 28.7","[[5,28.7]]"],
+["spill","call 0.1"],
+["after spill",30,"worst 4.0","[]"],
+["tell","call 2.1"],
+["after tell",60,"worst 3.8","[]"]],"big":[["settle","items.keepUp",3.9],
+["popped","tubs.popped",3.9],
+["radar visit","hud.placeToast",4.6],
+["radar visit","hud.toast",4.8],
+["radar visit","radar.update",7.1],
+["radar visit","tubs.update",7.1],
+["after eat","words.show",18.1]]}
+prof_tewkes 11s no errors
