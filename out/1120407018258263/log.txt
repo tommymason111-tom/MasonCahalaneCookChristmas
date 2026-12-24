@@ -25,3 +25,8 @@ ui3-insets 143s   390x844 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-
 ui3-insets 161s   375x667 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump
 ui3-insets 164s   667x375 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump
 ui3-insets 167s   844x390 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump
+ui3-insets 169s PROBLEMS 5 warning sharper: strips could not be checked
+   hangry:job:pop:toast:ask:hold:hint 390x844 1 over
+   hangry:job:pop:toast:ask:hold:hint 375x667 3 over
+   hangry:job:pop:toast:ask:hold:hint 667x375 3 over
+   hangry:job:pop:toast:ask:hold:hint 844x390 2 over
