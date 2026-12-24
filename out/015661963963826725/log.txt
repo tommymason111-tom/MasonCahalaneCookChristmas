@@ -1,0 +1,7 @@
+tubin_tewkes_roam 8s ok start selectbox gap 0 {"t":"selectbox","at":[-6.42,-16.84],"bottom":0.74,"top":0.828,"under":[0.74,0.74,0.74,0.74,0.74],"drawnOn":null,"r":0.128,"k":1,"rest":true,"up":true,"upY":0.8676,"sc":1,"spot":1}
+tubin_tewkes_roam 8s NOT start nantub gap -0.064 {"t":"nantub","at":[-0.87,-5.36],"bottom":0.531,"top":0.605,"under":[0.595,0.595,0.595,0.595,0.595],"drawnOn":null,"r":0.102144,"k":0.84,"rest":true,"up":true,"upY":0.6327287999999999,"sc":1,"spot":1}
+tubin_tewkes_roam 10s ok after20s selectbox gap 0 {"t":"selectbox","at":[-6.42,-16.84],"bottom":0.74,"top":0.828,"under":[0.74,0.74,0.74,0.74,0.74],"drawnOn":0.74,"r":0.128,"k":1,"rest":true,"up":true,"upY":0.8676,"sc":1,"spot":1}
+tubin_tewkes_roam 10s NOT after20s nantub gap -0.064 {"t":"nantub","at":[-0.87,-5.36],"bottom":0.531,"top":0.605,"under":[0.595,0.595,0.595,0.595,0.595],"drawnOn":0.594,"r":0.102144,"k":0.84,"rest":true,"up":true,"upY":0.6327287999999999,"sc":1,"spot":1}
+tubin_tewkes_roam 11s ok dropped selectbox gap 0 {"t":"selectbox","at":[-6.39,-16.81],"bottom":0.74,"top":0.828,"under":[0.74,0.74,0.74,0.74,0.74],"drawnOn":0.74,"r":0.128,"k":1,"rest":true,"up":true,"upY":0.8676406249999999,"sc":1,"spot":0}
+tubin_tewkes_roam 11s ok dropped nantub gap -0.001 {"t":"nantub","at":[-0.84,-5.34],"bottom":0.594,"top":0.669,"under":[0.595,0.595,0.595,0.595,0.595],"drawnOn":0.594,"r":0.102144,"k":0.84,"rest":true,"up":true,"upY":0.696472125,"sc":1,"spot":0}
+tubin_tewkes_roam 11s PROBLEMS 2 nantub
