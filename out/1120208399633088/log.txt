@@ -1,0 +1,5 @@
+perfQS 35s FAILED page.evaluate: TypeError: Cannot set properties of null (setting 'x')
+    at G.put (eval at evaluate (:311:30), <anonymous>:12:55)
+    at eval (eval at evaluate (:311:30), <anonymous>:9:502)
+    at async <anonymous>:337:30
+perfQS 35s no errors

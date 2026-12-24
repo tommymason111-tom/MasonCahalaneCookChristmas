@@ -1,0 +1,2 @@
+turflat 39s [true,1,true,["stick 0,0,0,0","btn-eat 1160,584,1256,680","btn-sit 1053,584,1150,680","turbo 1178,168,1268,379"]]
+turflat 54s dragged 2/0 | to the end 3/-0.4 | tapped 1x 1/0.39 | T 2/0.01
