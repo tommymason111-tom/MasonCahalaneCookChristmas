@@ -1,0 +1,13 @@
+e4 11s console sharper: strips could not be checked
+e4 53s 
+OK  the kitchen hot | lit tap true held true press on true 1.00 off true | moved 0.82 hot  stays 0.82 | hand in it true | from back tap true true | told: Turn it, or just press
+OK  the kitchen cold | lit tap true held true press on true 1.00 off true | moved 0.82 hot  stays 0.82 | hand in it true | from back tap true true 
+OK  the shower room basin mix | lit tap true held true press on true 1.00 off true | moved 0.96 hot 1.00 stays 0.96 | hand in it true | from back tap true true 
+OK  the shower flow | lit tap true held true press on true 1.00 off true | moved 1.00 hot  stays 1.00 | hand in it true | from back tap true true 
+OK  the shower temp | lit tap true held true press on true 1.00 off true | moved 1.00 hot  stays 1.00 | hand in it true | from back tap true true 
+OK  the bath's cold tap cold | lit tap true held true press on true 1.00 off true | moved 1.00 hot  stays 1.00 | hand in it true | from back tap true true 
+OK  the bath's hot tap hot | lit tap true held true press on true 1.00 off true | moved 1.00 hot  stays 1.00 | hand in it true | from back tap true true 
+OK  the bathroom basin mix | lit tap true held true press on true 1.00 off true | moved 0.96 hot 1.00 stays 0.96 | hand in it true | from back tap true true 
+OK  the outside tap cold | lit tap true held true press on true 1.00 off true | moved 1.00 hot  stays 1.00 | hand in it true | from back tap true true 
+slowest picture 24.8 over 40 ms 0 of 5034
+e4 53s PROBLEMS 1 warning sharper: strips could not be checked
