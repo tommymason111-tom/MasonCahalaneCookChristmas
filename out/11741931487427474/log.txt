@@ -4,3 +4,27 @@ uin-insets 18s SAYS sharper: strips could not be checked
 uin-insets 19s SAYS sharper: strips could not be checked
 uin-insets 22s gun:toast SIT|BEEP
 uin-insets 23s   390x844 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-grab btn-jump
+uin-insets 42s   375x667 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-grab btn-jump
+uin-insets 48s   667x375 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-grab btn-jump
+uin-insets 53s   844x390 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-grab btn-jump
+uin-insets 57s paper:pop SIT|WRAP
+uin-insets 58s   390x844 hud-pause xpop stick btn-eat btn-sprint btn-zoom btn-grab btn-jump
+uin-insets 62s   375x667 hud-pause xpop stick btn-eat btn-sprint btn-zoom btn-grab btn-jump
+uin-insets 64s   667x375 hud-pause xpop stick btn-eat btn-sprint btn-zoom btn-grab btn-jump
+uin-insets 68s   844x390 hud-pause xpop stick btn-eat btn-sprint btn-zoom btn-grab btn-jump
+uin-insets 71s mop:pop SIT|WRAP
+uin-insets 72s   390x844 hud-pause xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uin-insets 74s   375x667 hud-pause xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uin-insets 76s   667x375 hud-pause xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uin-insets 79s   844x390 hud-pause xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uin-insets 82s darts:toast:pop CHANGE GAME|EAT
+uin-insets 83s   390x844 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uin-insets 85s   375x667 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uin-insets 87s   667x375 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uin-insets 88s   844x390 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uin-insets 90s pie:toast:pop SIT|EAT
+uin-insets 91s   390x844 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump
+uin-insets 97s   375x667 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump
+uin-insets 99s   667x375 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump
+uin-insets 101s   844x390 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump
+uin-insets 102s PROBLEMS 3 warning sharper: strips could not be checked
