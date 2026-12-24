@@ -1,0 +1,7 @@
+yis 11s tommy roam: worked out here, 2989 ms, 0 shapes, key fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+yis 22s karen hangry: worked out here, 2809 ms, 0 shapes, key fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+yis 32s joan roam: worked out here, 2653 ms, 0 shapes, key fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+yis 42s jimmy fling: worked out here, 3055 ms, 0 shapes, key fin|map sandybay fling|119.1n875a7jayqul|a900865828.6b399e5c37.13133cd049
+yis 53s lisa fling: worked out here, 2958 ms, 0 shapes, key fin|map sandybay fling|119.1n875a7jayqul|a900865828.6b399e5c37.13133cd049
+yis 53s the key is the same every time
+yis 53s PROBLEMS 1 warning sharper: strips could not be checked
