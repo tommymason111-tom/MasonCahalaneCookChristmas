@@ -1,1 +1,2 @@
 PICS 8s CON THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+PICS 83s {"ms":32314,"phase":"on","holding":"pistol","driving":false,"at":[20.4,1.2,51.4],"lying":30,"geos":[289,398]}
