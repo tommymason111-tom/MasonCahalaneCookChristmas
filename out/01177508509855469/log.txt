@@ -1,0 +1,8 @@
+e1 11s OK  the garden hose finger at 215 358 on CANVAS then on true 1  off true
+e1 17s OK  the kitchen finger at 215 372 on CANVAS then on true 1 hot 0.64 off true
+e1 18s OK  the en-suite basin finger at 215 369 on CANVAS then on true 1 hot 0.64 off true
+e1 19s OK  the en-suite shower finger at 215 370 on CANVAS then on true 1  off true
+e1 19s OK  the bath finger at 215 370 on CANVAS then on true 1  off true
+e1 20s OK  the bath's shower finger at 215 370 on CANVAS then on true 1  off true
+e1 21s OK  the bathroom basin finger at 215 380 on CANVAS then on true 1 hot 0.64 off true
+e1 21s PROBLEMS 1 warning sharper: strips could not be checked
