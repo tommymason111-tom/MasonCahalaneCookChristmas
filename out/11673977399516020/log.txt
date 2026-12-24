@@ -1,0 +1,60 @@
+BQT1 59s round 1: took 27 s, out of the car 0, knocks 0
+BQT1 86s round 2: took 27 s, out of the car 0, knocks 0
+BQT1 86s 
+way round 333 m, xr true, knocking things off so nothing's in the way
+the suitcase ready 5.5 s after the timing began, in the stood part
+stood: pictures 1140 middle 13.8 95% 20.7 99% 32.2 over 20: 62 over 40: 6 over 100: 1 LONGEST 295 83 75 44 42 41
+getting in: pictures 142 middle 9.8 95% 15.7 99% 69.5 over 20: 3 over 40: 2 over 100: 0 LONGEST 96 70 28 18 18 17
+round 1: pictures 1613 middle 9.6 95% 14.7 99% 18.3 over 20: 12 over 40: 2 over 100: 0 LONGEST 69 48 32 32 29 29
+round 2: pictures 1619 middle 9.3 95% 14.4 99% 16.9 over 20: 2 over 40: 0 over 100: 0 LONGEST 25 21 19 19 18 18
+
+longest pieces between two step()s:
+  387 ms (1) Ragdoll.pause main.js 183:202 < pace npc.js 28:86
+  63 ms (1) Module.beach beach_shapes.js 219:253 < Beach.load beach.js 28:36
+  19 ms (1) further beach_shapes.js 111:271 < Module.beach beach_shapes.js 218:233
+  11 ms (1) things beach_shapes.js 117:538 < Module.beach beach_shapes.js 218:152
+  10 ms (3) further beach_shapes.js 111:131 < Module.beach beach_shapes.js 218:233
+  6 ms (1) further beach_shapes.js 110:203 < Module.beach beach_shapes.js 218:233
+  6 ms (1) further beach_shapes.js 112:359 < Module.beach beach_shapes.js 218:233
+BQT1 86s stood #73  44 ms (game 25, drawing 19, on the side 0) textures 0 shapes 0 shaders 0 heap 1 
+      handed over: 6 shader by drawing; 19 astc by Module.sharpen surfaces.js 104 3.77 MB; 12 shape again by drawing 1.50 MB; 3 astc by sharper sharper.js 32 < sharpen famtex.js 84 1.34 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.42 MB; 1 picture by drawing 0.25 MB; 3 shape by drawing 0.19 MB  
+      itself: 8 pose motion.js:166, 7 out audio.js:108, 5 setColorAt three.module.js:33598, 4 (program), 4 lineParts narration.js:45, 2 multiplyMatrices three.module.js:6301
+      in all: 43 tick main.js:187, 22 update character.js:480, 22 updateCast main.js:871, 16 render look.js:136, 16 X.look.render, 13 say character.js:163, 8 babble audio.js:823, 8 pose motion.js:166, 7 out audio.js:108, 7 R.renderBufferDirect, 5 update tewkes_props.js:51, 5 fl.update details_25.js:155, 5 room.update tewkes.js:325, 5 room.update sandybay_garden.js:121, 4 lineParts narration.js:45
+BQT1 86s stood #191  75 ms (game 5, drawing 11, on the side 59) textures 0 shapes 0 shaders 0 heap 21.4   
+      itself: 
+      in all: 16 tick main.js:187, 11 render look.js:136, 11 X.look.render, 3 sm.render quality.js:503, 3 R.renderBufferDirect, 3 update character.js:480, 3 updateCast main.js:871
+BQT1 86s stood #195  42 ms (game 5, drawing 37, on the side 0) textures 1 shapes 0 shaders 1 heap 13.6 
+      handed over: 1 shader by drawing; 1 picture by drawing 2.47 MB; 3 astc by sharper sharper.js 32 < Module.sharpen things.js 111 1.13 MB; 4 shape by drawing 0.65 MB; 3 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.63 MB; 2 astc by sharper sharper.js 31 < Module.sharpen things.js 111 0.20 MB  
+      itself: 10 shaderSource, 7 getProgramParameter, 4 texSubImage2D
+      in all: 42 tick main.js:187, 37 render look.js:136, 37 X.look.render, 16 R.renderBufferDirect, 10 shaderSource, 7 getProgramParameter, 5 P.<computed>, 5 gl.<computed> chipload.js:18, 4 texSubImage2D, 3 sm.render quality.js:503
+BQT1 86s stood #262  41 ms (game 6, drawing 8, on the side 26) textures 0 shapes 0 shaders 1 heap 13.8 
+      handed over: 4 shader by drawing; 9 astc by sharper sharper.js 32 < Module.sharpen things.js 111 3.97 MB; 5 astc by sharper sharper.js 32 < sharpen famtex.js 84 2.41 MB; 5 picture by drawing 2.25 MB; 3 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.63 MB  
+      itself: 6 part geo.js:15, 5 fastPart geo.js:32, 2 mergeAttributes BufferGeometryUtils.js:302, 2 SphereGeometry three.module.js:40967, 2 setFromBufferAttribute three.module.js:4728, 2 CapsuleGeometry three.module.js:37850
+      in all: 31 load extras.js:31, 30 load shiny.js:61, 14 tick main.js:187, 13 fvmop favours.js:37, 12 bucket shiny.js:229, 11 part geo.js:15, 8 render look.js:136, 8 X.look.render, 6 merge geo.js:52, 5 fastPart geo.js:32, 4 update character.js:480, 4 updateCast main.js:871, 3 R.renderBufferDirect
+BQT1 86s stood #271  83 ms (game 10, drawing 47, on the side 26) textures 2 shapes 7 shaders 3 heap 24.5 
+      handed over: 8 shader by drawing; 14 astc by sharper sharper.js 32 < sharpen famtex.js 84 6.81 MB; 1 picture by drawing 2.00 MB; 3 shape by drawing 1.72 MB; 3 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.63 MB 
+      first drawn 8: 21.7 M Charli's suitcase> Mesh/MeshLambertMaterial ; 6.7 SM Charli's suitcase> Mesh/MeshLambertMaterial tex+1 ; 2.1 SM Charli's suitcase> Mesh/MeshBasicMaterial tex+1 ; 0.2 S Charli's suitcase>spilt sand Mesh/MeshLambertMaterial ; 0.1 S Charli's suitcase> Mesh/MeshLambertMaterial ; 0.0 S Charli's suitcase> Mesh/MeshDepthMaterial ; 0.0 S Charli's suitcase> Mesh/MeshDepthMaterial 
+      itself: 49 cells beach_shapes.js:27, 23 getProgramParameter, 22 v leap_shape.js:30, 18 (idle), 16 sandPicture beach_shapes.js:28, 14 sand beach_shapes.js:129, 13 bumps beach_shapes.js:25, 12 bush beach_shapes.js:98, 11 leaf leap_shape.js:39
+      in all: 145 beach beach_shapes.js:216, 73 load beach.js:27, 67 load suitcase.js:23, 66 further beach_shapes.js:109, 59 seaPicture beach_shapes.js:29, 57 tick main.js:187, 49 cells beach_shapes.js:27, 46 render look.js:136, 46 X.look.render, 41 sandPicture beach_shapes.js:28, 40 bush beach_shapes.js:98, 36 R.renderBufferDirect, 31 things beach_shapes.js:115, 26 v leap_shape.js:30, 26 palm beach_shapes.js:61, 25 bumps beach_shapes.js:25
+BQT1 86s stood #272  295 ms (game 8, drawing 14, on the side 273) textures 1 shapes 0 shaders 0 heap 41.9 
+      handed over: 3 shader by drawing; 2 picture by drawing 2.25 MB; 2 astc by sharper sharper.js 32 < sharpen famtex.js 84 0.98 MB  
+      itself: 6 frame main.js:894, 2 Rig.hemStep rig.js:961, 2 (program), 2 update three.module.js:13833
+      in all: 21 tick main.js:187, 9 render look.js:136, 9 X.look.render, 9 R.renderBufferDirect, 4 update character.js:480, 4 updateCast main.js:871
+BQT1 86s getting in #9  96 ms (game 76, drawing 20, on the side 0) textures 0 shapes 14 shaders 0 heap -21.4 
+      handed over: 1 shader by drawing; 13 shape by drawing 1.28 MB; 1 picture by drawing 0.03 MB 
+      first drawn 33: 2.8 SM car ecosport>sat nav case Mesh/MeshStandardMaterial ; 1.4 SM car ecosport> Mesh/MeshBasicMaterial ; 1.4 S car ecosport> Mesh/things: glass ; 0.6 SM car ecosport> Mesh/MeshBasicMaterial ; 0.6 SM car ecosport> Mesh/things ; 0.2 SM car ecosport> Mesh/MeshBasicMaterial ; 0.1 S  Mesh/MeshLambertMaterial 
+      itself: 22 (idle), 13 measureText, 3 getProgramParameter, 3 update drive.js:182, 3 fromBufferAttribute three.module.js:4645, 3 setFromEuler three.module.js:3489, 2 addVertex three.module.js:40431, 2 go crash_over.js:152, 2 updateCasters quality.js:416
+      in all: 95 tick main.js:187, 51 update vrcomfort.js:62, 51 comfortTick main.js:1095, 18 into satnav.js:77, 17 render look.js:136, 17 X.look.render, 16 into turbo.js:31, 16 draw satnav.js:175, 15 update drive.js:182, 15 D.update, 13 make turbo.js:109, 13 measureText, 12 text satnav.js:174, 11 into wheel.js:49, 9 update crash.js:191, 8 R.renderBufferDirect
+BQT1 86s getting in #10  70 ms (game 11, drawing 39, on the side 20) textures 3 shapes 0 shaders 2 heap 2.7 
+      handed over: 3 shader by drawing; 3 picture by drawing 2.87 MB; 13 shape by drawing 1.28 MB  
+      itself: 18 getProgramParameter, 2 texSubImage2D, 2 frame main.js:894, 2 multiplyMatrices three.module.js:6301
+      in all: 46 tick main.js:187, 46 updateActiveInputSources __iwer.js:6300, 37 render look.js:136, 37 X.look.render, 25 R.renderBufferDirect, 18 getProgramParameter, 4 gl.<computed> chipload.js:18, 4 P.<computed>, 3 updateCast main.js:871
+BQT1 86s round 1 #496 67,12 v 13 48 ms (game 33, drawing 15, on the side 0) textures 0 shapes 0 shaders 0 heap 0.6 
+      handed over: 4 picture by drawing 1.07 MB  
+      itself: 12 setFromRotationMatrix three.module.js:6967, 8 update character.js:480, 5 updateMatrixWorld three.module.js:7811, 3 (anon) ragdoll.js:1942, 2 setFromAxisAngle three.module.js:3563, 2 multiplyMatrices three.module.js:6301, 2 setProgram three.module.js:30647
+      in all: 48 tick main.js:187, 31 update character.js:480, 31 updateCast main.js:871, 20 sync ragdoll.js:1919, 15 render look.js:136, 15 X.look.render, 7 R.renderBufferDirect
+BQT1 86s round 1 #844 -11,12 v 13 69 ms (game 18, drawing 51, on the side 0) textures 0 shapes 0 shaders 0 heap 0.4 
+      handed over: 2 picture by drawing 1.37 MB  
+      itself: 10 updateMatrixWorld three.module.js:7811, 6 renderObject three.module.js:30469, 6 copies occlude.js:154, 5 update three.module.js:18104, 4 projectObject three.module.js:30184, 3 refreshMaterialUniforms three.module.js:27980, 3 copy three.module.js:4066, 3 traverseVisible three.module.js:7773, 3 thick floortop.js:22
+      in all: 69 tick main.js:187, 51 render look.js:136, 51 X.look.render, 9 R.renderBufferDirect, 9 update character.js:480, 9 updateCast main.js:871, 7 begin occlude.js:93, 6 sm.render quality.js:503, 6 copies occlude.js:154, 4 sync ragdoll.js:1919, 4 sortCasters quality.js:459
+BQT1 86s no errors
