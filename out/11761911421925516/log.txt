@@ -1,2 +1,4 @@
 V2 34s in
 V2 40s start {"vels":[[7.8,true,1,null],[7.8,true,3,null],[7.8,true,5,null],[7.8,true,7,null]],"on":true,"who":"tommy,jimmy,paul","toasts":["FOOD FIGHT! Grab some food and throw it back!"],"n0":[0,4]}
+V2 90s fight {"pics":["vr_view1","vr_view2","vr_wide1","vr_wide2","vr_end"],"hits":6,"pulses":[6,10],"lastP":0.55,"took":47.6,"res":"Top shot: Tommy, 8 hits. Tommy got Jimmy 4 times!","toasts":["FOOD FIGHT! Grab some food and throw it back!","Food fight over! Top shot: Tommy, 8 hits. Tommy got Jimmy 4 times!"],"ms":"49,41,35,34,30","own":"6.6 on,hide,throw,go avg 0.114","loose":0,"jump":true}
+V2 90s PROBLEMS 1 warning sharper: strips could not be checked
