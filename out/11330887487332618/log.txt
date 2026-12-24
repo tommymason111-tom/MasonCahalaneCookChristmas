@@ -1,3 +1,0 @@
-quest-sandybay-hangry 51s in
-quest-sandybay-hangry 65s FAILED page.evaluate: Target crashed 
-quest-sandybay-hangry 65s PROBLEMS 1 CRASH
