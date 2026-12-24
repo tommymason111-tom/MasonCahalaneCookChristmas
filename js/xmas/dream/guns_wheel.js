@@ -14,7 +14,7 @@ const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = THREE.Mat
 export const ORDER = ['pistol', 'ak', 'shotgun', 'rpg', 'minigun', 'raygun'];      // (clockwise, from the bottom left)
 const L = [...ORDER, 'away'], N = L.length, STEP = TAU / N, at = (i) => -Math.PI / 2 - (i + 1) * STEP;      // (where the middle of each is, anticlockwise from the right)
 const R0 = 0.058, R1 = 0.172, MID = 0.119, TILT = 0.30, FROM = 0.40;      // (metres; how far a hand's tilted to be at the edge of it, in radians; and how far out counts as choosing one)
-const SHORT = { pistol: 'PISTOL', ak: 'AK-47', shotgun: 'SHOTGUN', rpg: 'ROCKET', minigun: 'MINIGUN', raygun: 'RAY GUN', away: 'PUT AWAY' }, WIDE = { pistol: 0.052, ak: 0.086, shotgun: 0.086, rpg: 0.086, minigun: 0.080, raygun: 0.060 };
+const SHORT = { pistol: 'PISTOL', ak: 'AK-47', shotgun: 'SHOTGUN', rpg: 'ROCKET', minigun: 'MINIGUN', raygun: 'RAY GUN', away: 'PUT AWAY' }, WIDE = { pistol: 0.058, ak: 0.098, shotgun: 0.096, rpg: 0.098, minigun: 0.092, raygun: 0.066 };
 const which = (x, y) => { if (Math.hypot(x, y) < FROM) return -1; let a = (-Math.PI / 2 - Math.atan2(y, x)) / STEP - 1; a = ((Math.round(a) % N) + N) % N; return a; };
 
 // the card it's all on: cream slices with a gold edge, the names on them, and what to do in the middle. u: how many dots a millimetre is
@@ -63,7 +63,7 @@ export class Wheel {
   // ---------------------------------------------------------------- each picture
   update(dt, ok) {
     if (this.open && !ok) this.shut(); const g = this.g; if (!g || this.flat) return; if (!this.open) { if (g.visible) { this.k -= dt / 0.09; if (this.k <= 0) { g.visible = false; g.removeFromParent(); } else g.scale.setScalar(Math.max(0.01, this.k)); } return; }
-    this.t += dt; this.k = Math.min(1, this.k + dt / 0.13); g.scale.setScalar(1 - Math.pow(1 - this.k, 3) + 0.0001); const car = !!this.G.driving; this.off.visible = this.tag.visible = car; this.lit.visible = this.hot >= 0; if (this.hot >= 0) this.lit.rotation.z = at(this.hot); this.dot.position.set(this.x * R1, this.y * R1, 0.035); this.rim.position.copy(this.dot.position);
+    this.t += dt; this.k = Math.min(1, this.k + dt / 0.13); g.scale.setScalar(1 - Math.pow(1 - this.k, 3) + 0.0001); const car = !!this.G.driving; this.off.visible = this.tag.visible = car; this.lit.visible = this.hot >= 0; if (this.hot >= 0) this.lit.rotation.z = at(this.hot); this.dot.position.set(this.x * R1 * 0.92, this.y * R1 * 0.92, 0.035); this.rim.position.copy(this.dot.position);
     // (side on, swinging slowly round one way and then the other: so you can always tell which it is)
     for (const q of this.guns) { const hot = this.hot === q.i; q.big += ((hot ? 1.22 : 1) - q.big) * Math.min(1, dt * 14); const k = q.k * q.big; _q.setFromEuler(_eu.set(0.10, -Math.PI / 2 + Math.sin(this.t * 0.9 + q.i * 0.7) * 0.75, 0, 'XYZ')); q.m.quaternion.copy(_q); q.m.scale.setScalar(k); q.m.position.copy(q.p).sub(_a.copy(q.mid).multiplyScalar(k).applyQuaternion(_q)); } }
 

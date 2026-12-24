@@ -9,7 +9,7 @@ import * as THREE from 'three';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = THREE.MathUtils.clamp;
 export const WIDE = 0.045;      // (how far off one of them, in radians, still counts: two and a half degrees)
 // the same to look at from anywhere: this much of how far off it is, across. How quickly each gun comes round after the hand: [when it's only shaking, when it's really turning]
-const ACROSS = 0.034, QUICK = { pistol: [13, 150], raygun: [13, 150], ak: [11, 105], shotgun: [11, 105], rpg: [8, 60], minigun: [7, 44] };
+const ACROSS = 0.040, QUICK = { pistol: [13, 150], raygun: [13, 150], ak: [11, 105], shotgun: [11, 105], rpg: [8, 60], minigun: [7, 44] };
 const _o = V(), _d = V(), _p = V(), _e = V(), _q = new THREE.Quaternion(), _r = new THREE.Quaternion();
 export class Aim {
   constructor(G) { this.G = G; this.q = new THREE.Quaternion(); this.fresh = true; this.off = V(); this.to = V(); this.n = V(0, 1, 0); this.p = V(); this.d = 0; this.far = true; this.who = false; this.car = false; this.k = 0; this.ring = this.line = null; this.tick = 0; }
@@ -23,8 +23,8 @@ export class Aim {
     this.off.lerp(this.to, 1 - Math.exp(-dt * 16)); _d.copy(d).add(this.off).normalize(); let t = this.d; if (!this.far) { const c = _d.dot(this.n); if (Math.abs(c) > 0.05) { const u = _p.subVectors(this.p, o).dot(this.n) / c; if (u > this.d * 0.75 && u < this.d * 1.33) t = u; } } else t = Math.min(t, 70);
     _p.copy(o).addScaledVector(_d, t); this.k += ((this.who || this.car ? 1 : 0) - this.k) * (1 - Math.exp(-dt * 22)); if (this.who || this.car) this.c = this.who ? HIT : CAR; const k = this.k, C = this.c || HIT, r = 1 + (C[0] - 1) * k, g = 1 + (C[1] - 1) * k, b = 0.96 + (C[2] - 0.96) * k;
     if (xr) { if (!this.ring) this.ring = fx.hold(11, _p, 0.03); const R = this.ring, c = G.p.camera; _e.setFromMatrixPosition(c.matrixWorld); const D = _e.distanceTo(_p), f = 0.98 - 0.3 * Math.min(1, D / 35);      // (a bit this side of what it's on, more the further off that is: or the road would hide the bottom of it)
-      R.p.lerpVectors(_e, _p, f); R.s = D * f * ACROSS * (this.who ? 1.18 - 0.10 * k : 1); R.cell = this.who ? 13 : 11; R.rot = 0; R.add = 0; fx.col(R, r, g, b, this.far ? 0.5 : 0.95); }
-    if (!this.line) this.line = fx.hold(14, muz, 0.006); const L = this.line, l = _e.subVectors(_p, muz).length(); L.how = 1; L.p.copy(muz); L.d.copy(_e).divideScalar(l || 1); L.len = Math.max(0.05, Math.min(l * 0.96, 13)); L.s = xr ? 0.0065 : 0.005; L.rot = 0; L.add = 0.45; fx.col(L, r, g, b, (xr ? 0.42 : 0.26) + 0.12 * k);
+      R.p.lerpVectors(_e, _p, f); R.s = D * f * ACROSS * (this.who ? 1.18 - 0.10 * k : 1); R.cell = this.who ? 13 : 11; R.rot = 0; R.add = 0; fx.col(R, r * 1.15, g * 1.15, b * 1.15, this.far ? 0.8 : 1); }
+    if (!this.line) this.line = fx.hold(14, muz, 0.006); const L = this.line, l = _e.subVectors(_p, muz).length(); L.how = 1; L.p.copy(muz); L.d.copy(_e).divideScalar(l || 1); L.len = Math.max(0.05, Math.min(l * 0.96, 13)); L.s = xr ? 0.0065 : 0.005; L.rot = 0; L.add = 0.45; fx.col(L, r, g, b, (xr ? 0.5 : 0.28) + 0.15 * k);
   }
   // (put away, or not yet in your hand)
   none() { const fx = this.G.fx; if (this.ring) this.ring = fx.free(this.ring); if (this.line) this.line = fx.free(this.line); this.off.set(0, 0, 0); this.to.set(0, 0, 0); this.k = 0; this.who = this.car = false; }

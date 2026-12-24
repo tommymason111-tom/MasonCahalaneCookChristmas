@@ -89,7 +89,7 @@ export class Guns {
   choose(id) { if (!this.live) return; if (this.stowed) { this.no(); return; } if (id === 'away') { if (this.holding) this.away(); } else if (id !== this.holding && this.can(id)) this.hold(id); }
   buzz(ms) { buzz(ms); }
   no() { this.say('nan', "Not in Nan's house!", 5); }
-  say(k, text, every) { if (this.t - (this.said[k] ?? -99) < every) return; this.said[k] = this.t; const H = this.d.o.hud; if (H && H.toast) H.toast(text, 2.6); }
+  say(k, text, every) { if (this.said[k] !== undefined && this.t - this.said[k] < every) return; this.said[k] = this.t; const H = this.d.o.hud; if (H && H.toast) H.toast(text, 2.6); }
   aim(on) { on = !!on && !!this.holding && this.live && !this.xr; if (on === this.aiming) return; this.aiming = on; const Z = this.d.o.zoom; if (Z) Z.goal = on ? RULES[this.holding].zoom : 1; }
   trigger(on) { on = !!on && !!this.holding && this.live; if (on && !this.trig) this.fresh = true; this.trig = on; }
 
