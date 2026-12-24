@@ -1,1 +1,23 @@
 spin 7s CON THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+spin 26s {"ms":10603,"phase":"on","holding":"pistol","driving":true,"at":[21.8,0.9,51.5],"lying":30,"geos":[267,385]}
+spin 37s seat 0 uLegL -0.24,0.53,0.11 | lLegL -0.21,0.43,0.48 | lLegR -0.57,0.43,0.48 parts pelvis,chest,head,uArmL,lArmL,uArmR,lArmR,uLegL,lLegL,uLegR,lLegR
+spin 37s seat 1 uLegL 0.54,0.53,0.12 | lLegL 0.58,0.42,0.53 | lLegR 0.2,0.42,0.53 parts pelvis,chest,head,uArmL,lArmL,uArmR,lArmR,uLegL,lLegL,uLegR,lLegR
+spin 37s meshes 
+spin 37s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 37s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 37s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 37s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 37s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 37s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 37s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 37s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 37s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 37s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 37s v 10.1: 7.5 m, 168 deg, 1.5 s, against {"edge":2}
+spin 37s v 10.1: 7.5 m, 167 deg, 1.5 s, against {}
+spin 37s v 10.5: 8.2 m, 179 deg, 1.5 s, against {}
+spin 37s v 10.1: 7.5 m, 168 deg, 1.5 s, against {"ground":2}
+spin 37s v 10: 7.5 m, 167 deg, 1.5 s, against {"edge":1}
+spin 37s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 37s bursts 16 you in true
+spin 37s PROBLEMS 1 warning sharper: strips could not be checked
