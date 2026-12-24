@@ -1,0 +1,13 @@
+g_hitS 23s 
+ecosport T1 v9 went 5.13 turned 0.00 left 1.0 in 0  its 0  rest false blk -2 dents 4
+ecosport T2 v22 went 5.70 turned 0.80 left 1.5 in 0  its 0  rest false blk -2 dents 6
+ecosport T3 v36 went 7.86 turned 0.34 left 0.8 in 0  its 0  rest false blk -3 dents 7
+juke T1 v9 went 1.64 turned -0.10 left 0.4 in 0  its 0  rest false blk -2 dents 3
+juke T2 v22 went 4.92 turned -0.03 left 1.3 in 0  its 0  rest false blk -2 dents 5
+juke T3 v36 went 11.15 turned 0.88 left 4.2 in 0  its 0  rest false blk -2 dents 13
+bmw T1 v9 went 1.86 turned -0.22 left 0.5 in 0  its 0  rest false blk -1 dents 2
+bmw T2 v22 went 0.45 turned -0.01 left 3.2 in 0  its 0  rest true blk -2 dents 4
+bmw T3 v36 went 2.74 turned 0.35 left 0.9 in 0  its 0  rest false blk -2 dents 4
+homes runs 90 worst in 0   stuck 0 ms 33.5 live 0 knocks 464
+captur:0.000 ecosport:0.000 juke:0.000 bmw:0.000 live 0 dents 0
+g_hitS 23s no errors

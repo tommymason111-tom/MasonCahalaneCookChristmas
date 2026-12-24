@@ -1,6 +1,0 @@
-h1-quest 28s old in
-h1-quest 64s new in
-h1-quest 103s club {"old":{"x":-263.9310470393515,"z":72.43484532853527,"npc":null,"cast":8,"bar":null,"tris":1565890,"calls":396},"new":{"x":-263.9310470393515,"z":72.43484532853527,"npc":["cyril","queenie","olive","marge","clive","norman"],"cast":8,"bar":"here","tris":1711856,"calls":406}}
-h1-quest 133s club old moving it on: middle 1.40 mean of quickest 90% 1.44 95th 2.20 99th 2.80 most 6.70 | drawing: middle 3.00 mean of quickest 90% 3.12 95th 4.80 99th 6.00 most 14.20
-h1-quest 133s club new moving it on: middle 2.40 mean of quickest 90% 2.34 95th 3.90 99th 4.80 most 9.70 | drawing: middle 3.80 mean of quickest 90% 3.95 95th 6.00 99th 7.30 most 16.90
-h1-quest 133s no errors
