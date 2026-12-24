@@ -1,0 +1,20 @@
+tapsT 66s 
+OK  the kitchen hot stood -4.30,-10.56 true true true 1.00 falls 0.44 u 1.00 cut 36 true
+OK  the kitchen cold stood -4.16,-10.56 true true true 1.00 falls 0.44 u 1.00 cut 36 true
+OK  the shower room basin mix stood -0.59,-9.34 true true true 1.00 falls 0.18 u 1.00 cut 44 true
+OK  the shower flow stood -0.62,-7.60 true true true 1.00 falls 1.76 u 1.00 cut 98 true
+OK  the shower temp stood -0.62,-7.60 true true true 1.00 falls 1.76 u 1.00 cut 98 true
+OK  the bath's cold tap cold stood 3.75,-1.93 (over it) true true true 1.00 falls 0.44 u 1.00 cut 100 true
+OK  the bath's hot tap hot stood 3.67,-2.20 (over it) true true true 1.00 falls 0.44 u 1.00 cut 100 true
+OK  the bathroom basin mix stood 2.78,-1.73 true true true 1.00 falls 0.17 u 1.00 cut 32 true
+OK  the outside tap cold stood 5.39,-8.71 true true true 1.00 falls 0.10 u 1.00 cut 32 true
+OK  the room put back exactly: 4 meshes, corners different 0 live false things in the scene 395 408 showing 0 0
+OK  went off by itself after 45.5 s; steam 55 hot 1.00
+cost a picture (ms): off 0.0001 one on 0.0088
+cups about: the kettle 0.22x0.24x0.19, a mug 0.14x0.10x0.10, a mug 0.14x0.10x0.10, a mug 0.14x0.10x0.10, Grandad's mug 0.14x0.10x0.10
+OK  the kettle filled 1.00 water in it false runs over 1 falls 0.111 not 0.215
+OK  a mug filled 1.00 water in it true runs over 1 falls 0.171 not 0.111
+OK  a mug filled 1.00 water in it true runs over 1 falls 0.171 not 0.171
+LINES charli: Do you actually fit on a plane? / jimmy: Bits of me. I take turns. / lisa: chatter / charli: You'd never manage Japan. You'd have to live outside. / jimmy: Do they have good games shops, though? / michael: chatter / joan: chatter / charli: One of them's eight floors. / jimmy: ...I'll duck. / paul: Lisa. What time do the yellow stickers go on? / karen: chatter / lisa: I can't tell you that, Paul. I'd lose my job. / sophie: chatter / lisa: ...Half past seven. By the bread. / paul: You're a saint, you are. / lisa: If there's a trifle, I want half. / michael: chatter / jimmy: chatter / charli: chatter / karen: chatter / lisa: teddyCheck / paul: chatter / jimmy: chatter / michael: chatter / karen: chatter / joan: Do you like them tall or do you like them kind, darling? Only I'm making a list. / sophie: chatter / lisa: chatter / charli: Can I not have both? / joan: Dot's nephew's tall. Val's son's kind. I'll ask if there's one in the middle.
+all right
+tapsT 66s no errors
