@@ -52,7 +52,7 @@ class Beast {
   }
   // the stride: which foot's where
   stride(dt) {
-    const K = this.K, turn = abs(this.turnV); this.w = near(this.w, clamp(max(this.v / 0.4, turn / 0.7), 0, 1), 6, dt); if (this.w < 0.004) this.w = 0; const S = K.s0 + K.s1 * this.v, ve = max(this.v, turn * 0.4, 0.3 * this.w); this.S = S; this.ve = ve; this.ph = (this.ph + ve / S * dt) % 1;
+    const K = this.K, turn = this.shove ? 1.6 : abs(this.turnV); this.w = near(this.w, clamp(max(this.v / 0.4, turn / 0.7), 0, 1), 6, dt); if (this.w < 0.004) this.w = 0; const S = K.s0 + K.s1 * this.v, ve = max(this.v, turn * 0.4, 0.3 * this.w); this.S = S; this.ve = ve; this.ph = (this.ph + ve / S * dt) % 1;
   }
   // a foot put where it should be: the leg bent to reach it (worked out in the frame of whatever the leg hangs from, so the body can dip and sway and the foot doesn't slide)
   foot(L, x, y, z, tip, Mi, pitch) {
@@ -190,7 +190,7 @@ class Bubble {
   }
   stop() { this.t = 0; this.who = null; this.s.visible = false; dropAside(this); }
   // (sized for how far away it is, as the family's are)
-  update(dt, head) { if (this.t <= 0) return; this.t -= dt; const w = this.who, s = this.s; if (this.t <= 0 || !w || !w.G.visible) { this.stop(); return; } const K = w.K, a = w.yaw + w.hy * 0.5, q = K.eye[1] * w.size * 0.75, h = this.at.set(w.x + sin(a) * q, w.dy + (w.lift || 0) + (K.eye[0] + (K === KIND.beaver ? 0.17 : K === KIND.faun ? 0.24 : K === KIND.queen ? 0.30 : 0.25)) * w.size, w.z + cos(a) * q), d = h.distanceTo(head), k = clamp(d * 0.46, 0.35, 1.7); s.scale.set(1.2 * k, 0.6 * k, 1); s.position.set(h.x, h.y + 0.12 + 0.36 * k, h.z); s.visible = !this.wait; }
+  update(dt, head) { if (this.t <= 0) return; this.t -= dt; const w = this.who, s = this.s; if (this.t <= 0 || !w || !w.G.visible) { this.stop(); return; } const K = w.K, a = w.yaw + w.hy * 0.5, q = K.eye[1] * w.size * 0.75, h = this.at.set(w.x + sin(a) * q, w.dy + (w.lift || 0) + (K.eye[0] + (K === KIND.beaver ? 0.17 : K === KIND.faun ? 0.24 : K === KIND.queen ? 0.30 : 0.25)) * w.size, w.z + cos(a) * q), d = h.distanceTo(head), k = d < 3 ? max(0.35, d * 0.4) : min(3.2, 1.2 + (d - 3) * 0.27); s.scale.set(1.2 * k, 0.6 * k, 1); s.position.set(h.x, h.y + 0.12 + 0.36 * k, h.z); s.visible = !this.wait; }
   dispose() { this.stop(); this.disposed = true; this.s.removeFromParent(); this.tex.dispose(); this.s.material.dispose(); }
 }
 
@@ -258,7 +258,8 @@ export class Folks {
     // the lion, on his way down between the trees
     if (this.lionAt !== null && L) { const w = this.lionWay, wait = this.sled.G.visible && !this.sled.going && this.lionAt > w.L - 4.4; L.v = near(L.v, wait ? 0 : 1.45, 4, dt); const s = this.lionAt += dt * L.v; w.at(s, _t); w.at(s + 0.6, _u); L.x = _t.x; L.z = _t.z; L.yaw = atan2(_u.x - _t.x, _u.z - _t.z); L.led = true; L.turnV = 0; if (s > w.L - 1) { this.lionAt = null; L.led = false; L.G.visible = true; const p = this.come(L, 0, 2.9, 1.1); p.eyeOn = this.head; } } if (L.G.visible) (L.eyes = L.eyes || new V3()).set(L.x + sin(L.yaw), L.dy + 1.6, L.z + cos(L.yaw)); else (L.eyes = L.eyes || new V3()).set(-2, 2, -16);
     // they keep up with you, and give you room
-    for (const c of this.all) { if (!c.G.visible) continue; const d = hypot(c.x - head.x, c.z - head.z); c.close = d < 7; if (c.look) c.eyeOn = c.look === L ? L.eyes : c.look.eyeAt || (c.look.eyeAt = new V3()); else if (c !== L || this.rest) c.eyeOn = this.head; if (c.look && !this.sled.G.visible && this.lionAt === null) c.look = null; if (this.rest && c.dist && !c.to && (d > c.dist + 2.2 || d < c.K.wide + 0.35) && this.t > (c.again || 0)) { c.again = this.t + 2.5; this.come(c, c.side, c.dist, c === L ? 1.15 : 1.35); } }
+    for (const c of this.all) { if (!c.G.visible) continue; const d = hypot(c.x - head.x, c.z - head.z); c.close = d < 7; { const r = c.K.wide + 0.30; c.shove = d < r && !c.led; if (c.shove) { const k = Math.min(1.8, (r - d) * 7) * dt / max(d, 0.02); c.x += (c.x - head.x) * k + (d < 0.02 ? 0.01 : 0); c.z += (c.z - head.z) * k; } }      // (you can't walk through anybody: they step back out of your way)
+      if (c.look) c.eyeOn = c.look === L ? L.eyes : c.look.eyeAt || (c.look.eyeAt = new V3()); else if (c !== L || this.rest) c.eyeOn = this.head; if (c.look && !this.sled.G.visible && this.lionAt === null) c.look = null; if (this.rest && c.dist && !c.to && (d > c.dist + 2.2 || d < c.K.wide + 0.35) && this.t > (c.again || 0)) { c.again = this.t + 2.5; this.come(c, c.side, c.dist, c === L ? 1.15 : 1.35); } }
     if (this.queen.G.visible) (this.queen.eyeAt = this.queen.eyeAt || new V3()).set(this.queen.x, this.queen.dy + 2.0, this.queen.z);
     const sd = hypot(this.sled.x - head.x, this.sled.z - head.z); { const S = this.sled; S.in_the_way = false; if (S.way && S.G.visible) for (let a = 2; a <= 7; a += 1) { S.way.at(S.s + a, _t); if (hypot(_t.x - head.x, _t.z - head.z) < 1.9) S.in_the_way = true; } S.update(dt, sd); } for (const c of this.list) c.update(dt, this.others, hypot(c.x - head.x, c.z - head.z)); this.robin.update(dt, this.head); this.bub.update(dt, this.head);
     // the weather: her gust, his light
