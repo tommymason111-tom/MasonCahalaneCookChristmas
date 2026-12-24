@@ -1,0 +1,35 @@
+hopt 9s HOP parked T3 60Hz: runs 38, 4.8 min, 1.30 km | over 5 cm 1, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.062 at -50.16,21.72,-1.01,40.2 | yaw 1.2 up 0.000 | deepest 0.027 house -11.92,6.7,1.82 (its own measure 0.020 at -11.86,6.67,1.88) | held 38 times, longest to get out 0.47 s at -6.344,8.66,-2.027, over 2 s 0 (straight back: longest 0.98, no good 0), lifted out 1 | scraping at 13.41 m/s | knocks 183 fell 59 | most probes 31, mean ms 0.103, over 1 ms 163, over 3 16
+hopt 11s HOP kerb T3 60Hz: runs 32, 3.5 min, 1.54 km | over 5 cm 0, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.032 at -6.04,8.04,-1.72,0.4 | yaw 0.3 up 0.000 | deepest 0  null (its own measure 0.020 at 6.62,8.02,2.18) | held 32 times, longest to get out 0.55 s at -66.462,22.646,-1.245, over 2 s 0 (straight back: longest 0.93, no good 0), lifted out 4 | scraping at 17.72 m/s | knocks 123 fell 30 | most probes 21, mean ms 0.090, over 1 ms 45, over 3 1
+hopt 24s HOP about T3 60Hz: runs 60, 28.3 min, 9.48 km | over 5 cm 5, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.073 at -72.2,21.37,0.6,22.44 | yaw 1.6 up 0.000 | deepest 0.024 house 10.95,6.82,-0.67 (its own measure 0.020 at -18.34,21.51,-0.02) | held 83 times, longest to get out 0.47 s at 22.211,1.625,-2.305, over 2 s 0 (straight back: longest 0.72, no good 0), lifted out 19 | scraping at NaN m/s | knocks 1864 fell 421 | most probes 37, mean ms 0.098, over 1 ms 332, over 3 36
+hopt 24s 
+END tewkes 3
+trap LIFT from 87.968,14.099,1.495,40.200 stick 0.3 1
+trap LIFT from 87.710,9.087,1.629,26.222 stick 0.0 -1
+trap LIFT from 87.644,8.139,1.583,32.940 stick 0.0 0
+trap LIFT from 87.830,20.978,1.322,34.920 stick 0.0 0
+trap LIFT from 87.867,18.552,1.366,18.489 stick 0.0 -1
+trap LIFT from 87.955,14.577,1.617,36.247 stick 0.1 1
+trap LIFT from 87.954,0.921,1.718,20.756 stick -0.4 1
+trap LIFT from 87.508,0.846,1.560,31.084 stick -0.0 1
+trap LIFT from 87.733,13.416,1.869,22.880 stick -0.2 1
+trap LIFT from 87.925,7.042,1.230,30.656 stick 0.7 1
+trap LIFT from 87.711,11.030,2.027,24.860 stick 0.5 1
+trap LIFT from -87.757,11.631,-1.177,40.200 stick -0.8 1
+trap LIFT from 87.987,10.882,1.558,35.200 stick 0.2 1
+trap LIFT from -87.818,5.819,-1.284,26.339 stick 0.3 1
+trap LIFT from -87.847,8.159,-1.738,22.660 stick -0.3 1
+trap LIFT from -87.805,7.756,-0.967,14.740 stick -0.7 1
+trap LIFT from 87.813,4.589,2.539,27.940 stick -0.7 1
+trap LIFT from -87.419,3.180,-1.379,40.200 stick -0.6 1
+trap LIFT from -87.582,11.369,-2.017,34.202 stick 0.3 1
+trap LIFT from 87.358,10.294,1.624,40.200 stick 0.2 1
+trap LIFT from 87.926,25.022,0.796,11.488 stick 0.2 1
+trap LIFT from -87.854,7.453,-1.572,35.524 stick 0.4 1
+trap LIFT from -87.794,3.411,-2.138,40.200 stick 0.8 1
+trap LIFT from 87.660,12.595,1.591,40.200 stick -0.1 1
+tr 0.062 D -0.518 -0.140 k0 -0.565 0.360 k1 -0.445 0.090 v 40.2 25.8 k 0.0 0.0 -4.9 -8.5 w 0.0 -2.6 give 0.024
+tr 0.057 D 0.185 -0.057 k0 0.155 0.381 k1 0.124 -0.060 v 24.6 -0.3 k 0.0 0.0 7.6 -3.3 w 0.0 -1.7 give 0.035
+tr 0.069 D 0.308 -0.078 k0 0.305 0.474 k1 0.222 0.007 v 33.8 7.8 k 0.0 0.0 9.1 -6.1 w 0.0 -0.1 give 0.040
+tr 0.073 D 0.201 -0.082 k0 0.190 0.323 k1 0.146 -0.019 v 22.4 3.9 k 0.0 0.0 6.7 -4.5 w 0.0 0.0 give 0.020
+tr 0.058 D 0.172 -0.038 k0 0.123 0.235 k1 0.100 -0.017 v 15.8 2.4 k 0.0 0.0 4.9 -3.1 w 0.0 -0.1 give 0.033
+hopt 24s no errors
