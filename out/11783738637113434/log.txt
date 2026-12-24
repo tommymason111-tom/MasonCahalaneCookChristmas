@@ -1,2 +1,25 @@
 geoq 26s 0 sandybay geo 547 tex 334 prog 150 heap 55.8 left from before 0 (forgotten 0), pictures 0
 geoq 106s 1 tewkes geo 641 tex 331 prog 261 heap 62.0 left from before 0 (forgotten 0), pictures 0
+geoq 177s 2 sandybay geo 598 tex 345 prog 272 heap 68.0 left from before 35 (forgotten 35), pictures 1
+geoq 245s 3 tewkes geo 641 tex 333 prog 266 heap 65.0 left from before 35 (forgotten 35), pictures 1
+geoq 245s    14 gone  CylinderGeometry 76 | paintPhotos@portraits.js:135:166 < async photos@xmas/main.js:1059:150 < async@xmas/main.js:1060:41
+geoq 245s    7 gone  CylinderGeometry 76 | paintPhotos@portraits.js:135:46 < async photos@xmas/main.js:1059:150 < async@xmas/main.js:1060:41
+geoq 245s    6 gone  LatheGeometry 105 | flute@portraits.js:104:27 < solo@portraits.js:121:198 < at@portraits.js:131:60 < paintPhotos@portraits.js:131:42 < async photos@xmas/main.js:1059:150
+geoq 245s    2 gone  BoxGeometry 24 | solo@portraits.js:123:18 < paintPhotos@portraits.js:130:20 < async photos@xmas/main.js:1059:150 < async@xmas/main.js:1060:41
+geoq 245s    2 gone  BoxGeometry 24 | solo@portraits.js:123:123 < paintPhotos@portraits.js:130:20 < async photos@xmas/main.js:1059:150 < async@xmas/main.js:1060:41
+geoq 245s    2 gone  LatheGeometry 105 | flute@portraits.js:104:27 < paintPhotos@portraits.js:146:258 < async photos@xmas/main.js:1059:150 < async@xmas/main.js:1060:41
+geoq 245s    1 gone  BoxGeometry 24 | solo@portraits.js:123:18 < paintPhotos@portraits.js:137:72 < async photos@xmas/main.js:1059:150 < async@xmas/main.js:1060:41
+geoq 245s    1 gone  BoxGeometry 24 | solo@portraits.js:123:123 < paintPhotos@portraits.js:137:72 < async photos@xmas/main.js:1059:150 < async@xmas/main.js:1060:41
+geoq 245s    1 PICTURE gone  DataTexture 24x24 | renderer.renderBufferDirect@stereo.js:72:16 < renderer.render@stereo.js:88:131 < paintPhotos@portraits.js:164:130 < async photos@xmas/main.js:1059:150 < async@xmas/main.js:1060:41
+geoq 303s 4 sandybay geo 596 tex 345 prog 271 heap 70.1 left from before 35 (forgotten 35), pictures 1
+geoq 303s    14 gone  CylinderGeometry 76 | paintPhotos@portraits.js:135:166 < async photos@xmas/main.js:1059:150 < async@xmas/main.js:1060:41
+geoq 303s    7 gone  CylinderGeometry 76 | paintPhotos@portraits.js:135:46 < async photos@xmas/main.js:1059:150 < async@xmas/main.js:1060:41
+geoq 303s    6 gone  LatheGeometry 105 | flute@portraits.js:104:27 < solo@portraits.js:121:198 < at@portraits.js:131:60 < paintPhotos@portraits.js:131:42 < async photos@xmas/main.js:1059:150
+geoq 303s    2 gone  BoxGeometry 24 | solo@portraits.js:123:18 < paintPhotos@portraits.js:130:20 < async photos@xmas/main.js:1059:150 < async@xmas/main.js:1060:41
+geoq 303s    2 gone  BoxGeometry 24 | solo@portraits.js:123:123 < paintPhotos@portraits.js:130:20 < async photos@xmas/main.js:1059:150 < async@xmas/main.js:1060:41
+geoq 303s    2 gone  LatheGeometry 105 | flute@portraits.js:104:27 < paintPhotos@portraits.js:146:258 < async photos@xmas/main.js:1059:150 < async@xmas/main.js:1060:41
+geoq 303s    1 gone  BoxGeometry 24 | solo@portraits.js:123:18 < paintPhotos@portraits.js:137:72 < async photos@xmas/main.js:1059:150 < async@xmas/main.js:1060:41
+geoq 303s    1 gone  BoxGeometry 24 | solo@portraits.js:123:123 < paintPhotos@portraits.js:137:72 < async photos@xmas/main.js:1059:150 < async@xmas/main.js:1060:41
+geoq 303s    1 PICTURE gone  DataTexture 24x24 | renderer.renderBufferDirect@stereo.js:72:16 < renderer.render@stereo.js:88:131 < paintPhotos@portraits.js:164:130 < async photos@xmas/main.js:1059:150 < async@xmas/main.js:1060:41
+geoq 303s per round: geo -2.0 tex 0.0
+geoq 303s no errors
