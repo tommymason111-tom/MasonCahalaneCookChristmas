@@ -64,7 +64,8 @@ export default class Wardrobe {
 
   // ---------------------------------------------------------------- through you go
   go() { const c = this.at; if (!c || !this.can()) return; if (!this.A.go(this.P)) return; this.armed = false; this.push = this.in[0] = this.in[1] = 0; _v.set(c.x, c.f + 1.3, c.z); sfx('rustle', _v, 0.8); snd('rustle', _v, 1); for (const q of this.g.player.hands) q.pulse && q.pulse(0.6, 90); }
-  here() { const A = this.A; this.alone(); this.W.arrive(A.x, A.z); this.F.arrive(); this.gust = 2; this.back = 0; this.warm = false; this.E.tell(ICON, 'BACK OF THE WARDROBE!', 'You pushed through the coats, and there\'s a WOOD. Home is back through the wardrobe behind you.', 7); snd('windchime', null, 0.5); sfx('gust', null, 0.3); }
+  here() { const A = this.A; this.alone(); this.W.arrive(A.x, A.z); this.F.arrive(); this.gust = 2; this.back = 0; this.told = 1e9;      // (you know about the draught now)
+    this.E.tell(ICON, 'BACK OF THE WARDROBE!', 'You pushed through the coats, and there\'s a WOOD. Home is back through the wardrobe behind you.', 7); snd('windchime', null, 0.5); sfx('gust', null, 0.3); }
   // you've come through on your own: the family (and Teddy) are stood well past the trees, not drawn, not thinking, and put back where they were when you're home
   alone() {
     const A = this.A, g = this.g, S = g.scene, tops = (L) => { const O = new Set(), add = (v, deep) => { if (!v || typeof v !== 'object') return; if (v.isObject3D) { while (v.parent && v.parent !== S) v = v.parent; if (v.parent === S) O.add(v); } else if (deep && (Array.isArray(v) || v instanceof Map || v instanceof Set)) for (const q of v.values()) add(q, 0); }; for (const x of L) if (x) for (const v of Object.values(x)) add(v, 1); return O; };
