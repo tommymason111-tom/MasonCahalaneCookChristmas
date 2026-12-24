@@ -19,7 +19,7 @@ export class Alive {
     if (id === 'rpg' && G.spec.back) { G.root.localToWorld(_a.copy(G.spec.back)); _b.copy(dir).negate(); fx.flash(_a, _b, 0.34); fx.sparks(_a, _b, 7, 1, 0.72, 0.3); if (!car) for (let i = 1; i < 4; i++) { _p.copy(_a).addScaledVector(_b, i * 0.8); const g = fx.ground(_p.x, _p.z); if (_p.y - g > 3) continue; _p.y = g + 0.06; const k = fx.one(2, _p, rnd(0.6, 0.4), rnd(1.3, 0.8)); k.v.copy(_b).multiplyScalar(rnd(2.2, 1)); k.v.x += rnd(1, -1); k.v.z += rnd(1, -1); k.v.y = rnd(0.7, 0.3); k.drag = 2.2; k.grow = 0.9; k.spin = rnd(0.8, -0.8); fx.col(k, 0.72, 0.67, 0.60, 0.42); } }
   }
   // a shot that lands close to: its flash lights that as well
-  near(p, n, d, id) { if (d < 3.2) this.light(p, n, 1.1 + d * 0.5, LIKE[id].lit * 0.7 * (1 - d / 3.6), id); }
+  near(p, n, d, id) { if (d < 3.2) this.light(p, n, 1.1 + d * 0.5, (LIKE[id] || LIKE.pistol).lit * 0.7 * (1 - d / 3.6), id); }
   update(dt, G, id, seen, muz) {
     const o = this.o; this.since += dt; for (const k in this.hot) if (this.hot[k] > 0) this.hot[k] = Math.max(0, this.hot[k] - dt * (0.16 + this.hot[k] * 0.35)); this.red = Math.max(0, this.red - dt * (this.since < 0.3 ? 0.02 : 0.13));
     // the gun lit up by its own flash

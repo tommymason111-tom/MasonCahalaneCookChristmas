@@ -9,7 +9,7 @@ import * as things from '../../things.js';
 import { sweep } from '../../sweep.js';
 import { True } from './guns_true.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _a = V(), _b = V(), _n = V(), _t = V(), _ray = new THREE.Ray(), CELL = 64, UP = V(0, 1, 0);
-const answer = () => ({ d: 0, point: V(), normal: V(0, 1, 0), what: '', who: null, dir: V(), helped: false, on: null, glass: false, wheel: false });
+const answer = () => ({ d: 0, point: V(), normal: V(0, 1, 0), what: '', who: null, dir: V(), helped: false, on: null, glass: false, wheel: false, tyre: -1, tri: -1 });
 export class Hits {
   constructor(d) { this.d = d; this.room = d.g.room; this.park = this.room.park; this.true = new True(d); this.own = { colliders: null, blockers: [], n: -1 }; this.H = answer(); this.A = answer(); this.sw = {}; const B = this.room.bounds || { x0: -20, x1: 28, z0: -22, z1: 16 }; this.N = { x0: B.x0 - 1, x1: B.x1 + 1, z0: B.z0 - 1, z1: B.z1 + 1 }; }
   // a square of the park's solid things, as turned boxes (worked out once, the first time a shot goes near it)
@@ -34,7 +34,7 @@ export class Hits {
     if (D && D.cars) for (const c of D.cars) { if (c === D.now || (c.stolen && (!c.group.visible || T.sorted(c)))) continue; _ray.origin.copy(o); _ray.direction.copy(d); const h = c.rayHit(_ray); if (h < best) { best = h; what = c.stolen ? 'car' : 'nans'; on = null; _n.copy(d).negate(); } }
     const N = this.N; let t0 = 0, t1 = best; for (const [a, lo, hi] of [[0, N.x0, N.x1], [1, N.z0, N.z1]]) { const p = a ? o.z : o.x, v = a ? d.z : d.x; if (Math.abs(v) < 1e-7) { if (p < lo || p > hi) t1 = -1; continue; } let u = (lo - p) / v, w = (hi - p) / v; if (u > w) { const q = u; u = w; w = q; } t0 = Math.max(t0, u); t1 = Math.min(t1, w); }
     for (let t = t0; t < t1; t += 12) { const e = Math.min(t1, t + 12); _a.copy(o).addScaledVector(d, t); _b.copy(o).addScaledVector(d, e); if (Math.min(_a.y, _b.y) > 6) continue; if (sweep(this.hers(), _a, _b, 0.01, this.sw)) { const h = t + (e - t) * this.sw.t; if (h < best) { on = null; best = h; what = this.nans(_a.lerp(_b, this.sw.t)) ? 'nans' : 'wall'; if (this.sw.n) _n.copy(this.sw.n); } break; } }
-    if (on && this.nans(out.point.copy(o).addScaledVector(d, best))) on = null; out.on = on; out.glass = glass && !!on; out.wheel = wheel; out.d = best; out.what = what; out.who = null; out.helped = false; out.dir.copy(d); out.point.copy(o).addScaledVector(d, best); out.normal.copy(_n); return out; }
+    if (on && this.nans(out.point.copy(o).addScaledVector(d, best))) on = null; out.on = on; out.glass = glass && !!on; out.wheel = wheel; out.d = best; out.what = what; out.who = null; out.tyre = -1; out.helped = false; out.dir.copy(d); out.point.copy(o).addScaledVector(d, best); out.normal.copy(_n); return out; }
   // Nan's own solid things: without the park's homes, cars and posts, that are in with them as rough boxes for people to walk round (a shot there goes by the real ones)
   hers() { const R = this.room, O = this.own, n = (R.colliders || []).length * 10000 + (R.blockers || []).length; if (O.n !== n) { O.n = n; O.colliders = R.colliders; O.blockers = (R.blockers || []).filter(b => b && !b.park); O.__sweep = null; } return O; }
   // one turned box: how far along (Infinity: not), and _t the way that side of it faces. From inside it, it's not there
@@ -44,12 +44,13 @@ export class Hits {
     if (t0 <= 0.001) return Infinity; if (ax === 0) _t.set(sg * b.c, 0, -sg * b.s); else if (ax === 1) _t.set(0, sg, 0); else _t.set(sg * b.s, 0, sg * b.c); return t0; }
 
   // the police along it, as far as the first wall. wide: how far off (in radians) still counts as pointed at them
-  aim(o, d, max = 160, wide = 0) {
+  aim(o, d, max = 160, wide = 0) { const A = this.them(o, d, max, wide); if (this.police) this.police.tyre(A, o, d, max, wide); return A; }      // (or one of their tyres: guns_police.js. A.tyre says which)
+  them(o, d, max, wide) {
     const A = this.cast(o, d, max, this.A), C = this.d.cops; if (!C || !C.rayHit) return A; _ray.origin.copy(o); _ray.direction.copy(d); let h = C.rayHit(_ray, A.d); if (h) { this.took(A, h, o, d, false); if (!wide || !C.cars || !C.cars.includes(h.who)) return A; } else if (!wide) return A; const hit = !!h; let bd = 0;      // (near enough to one of them: it goes to them, if there's nothing in the way. One of them stood by their car comes before the car)
     let best = null, bk = wide; for (const list of [C.cops, C.cars]) if (list && !(hit && list === C.cars)) for (const c of list) { if (!c.on || c.mode === 'car' || c.mode === 'dead' || c.gone > 0) continue; const car = list === C.cars; if (car) _t.set(c.x, (c.y || c.pos.y) + 0.75, c.z); else if (c.chest) c.chest(_t); else continue; _t.sub(o); const l = _t.length(); if (l > 95 || l < 0.4) continue; _t.divideScalar(l); const cs = _t.dot(d); if (cs < 0.9) continue; const off = Math.max(0, Math.acos(Math.min(1, cs)) - (car ? 1.0 : 0.16) / l) + (car ? 0.012 : 0) + (c.up === false ? 0.02 : 0); if (off < bk) { bk = off; best = c; V2.copy(_t); bd = l; } }
     if (!best || (hit && best.up === false)) return A; const W = this.cast(o, V2, bd); if (W.d < bd - 0.9) return A; _ray.origin.copy(o); _ray.direction.copy(V2); h = C.rayHit(_ray, bd + 1.5); return h && !(hit && h.who !== best) ? this.took(A, h, o, V2, true) : A; }
-  took(A, h, o, d, helped) { A.d = h.d; A.point.copy(h.point); if (h.normal) A.normal.copy(h.normal); else A.normal.copy(d).negate(); A.who = h.who; A.what = 'who'; A.on = null; A.glass = A.wheel = false; A.dir.copy(d); A.helped = helped;
-    if (h.who.isCar) { const T = this.true, W = T.W; W.d = h.d + 2.4; W.on = null; if (T.car(h.who, o, d, W)) { A.d = W.d; A.point.copy(o).addScaledVector(d, W.d); A.normal.copy(W.normal); A.on = W.on; A.glass = W.glass; A.wheel = W.wheel; } W.on = null; } return A; }      // (one of their cars: the very bit of it. Its box is a bit bigger than it is, and that still counts)
+  took(A, h, o, d, helped) { A.d = h.d; A.point.copy(h.point); if (h.normal) A.normal.copy(h.normal); else A.normal.copy(d).negate(); A.who = h.who; A.what = 'who'; A.on = null; A.glass = A.wheel = false; A.tyre = A.tri = -1; A.dir.copy(d); A.helped = helped;
+    if (h.who.isCar) { const T = this.true, W = T.W; W.d = h.d + 2.4; W.on = null; if (T.car(h.who, o, d, W)) { A.d = W.d; A.point.copy(o).addScaledVector(d, W.d); A.normal.copy(W.normal); A.on = W.on; A.glass = W.glass; A.wheel = W.wheel; A.tri = W.tri; } W.on = null; } return A; }      // (one of their cars: the very bit of it. Its box is a bit bigger than it is, and that still counts)
   // in Nan's plot: things there are hers
   nans(p) { return p.x > HERS.x0 && p.x < HERS.x1 && p.z > HERS.z0 && p.z < HERS.z1; }
 }
