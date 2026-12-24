@@ -1,2 +1,11 @@
 m_lights 18s SAYS sharper: strips could not be checked
 m_lights 29s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke"],"ms":11850}
+m_lights 56s 
+word null null
+on false 0
+true
+back on true 1
+reset true 1
+left 0
+m_lights 56s errors 0
+m_lights 56s PROBLEMS 1 warning sharper: strips could not be checked
