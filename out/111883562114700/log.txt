@@ -1,2 +1,21 @@
 ui2-insets 26s in sandybayroam
 ui2-insets 29s SAYS sharper: strips could not be checked
+ui2-insets 79s dream:guns:stars:toast:hint on guns 6 cls ready flat playing ui-grabmode ui-nothrow ui-drive ui-gun ui-guns ui-guns2
+ui2-insets 80s   390x844 dream-stars hud-obj hud-pause hud-toast stick btn-eat btn-sit hint btn-fire btn-swap btn-away glovebox satnav
+ui2-insets 95s   375x667 dream-stars hud-obj hud-pause hud-toast stick btn-eat btn-sit hint btn-fire btn-swap btn-away glovebox satnav
+ui2-insets 96s   667x375 dream-stars hud-obj hud-pause hud-toast stick btn-eat btn-sit hint btn-fire btn-swap btn-away glovebox satnav
+ui2-insets 96s     OVER: hud-toast x hint 162x31 [196,152,595,231] [253,152,414,183] ; hud-toast x btn-swap* 52x44 [196,152,595,231] [543,181,643,225] ; hud-toast x btn-away* 100x44 [196,152,595,231] [435,181,535,225]
+ui2-insets 98s   844x390 dream-stars hud-obj hud-pause hud-toast stick btn-eat btn-sit hint btn-fire btn-swap btn-away glovebox satnav
+ui2-insets 98s     OVER: hud-obj x glovebox* 24x22 [233,51,611,86] [587,64,687,108] ; hud-toast x hint 162x31 [284,94,684,173] [341,94,503,125] ; hud-toast x glovebox* 97x14 [284,94,684,173] [587,64,687,108]
+ui2-insets 100s dream:guns:foot:stars:toast:dials on guns 6 cls ready flat playing ui-grabmode ui-nothrow ui-gun ui-guns ui-guns2 ui-noeat
+ui2-insets 101s   390x844 dream-stars hud-obj hud-pause hud-toast stick btn-sprint btn-zoom btn-sit btn-jump btn-fire btn-swap btn-away
+ui2-insets 103s   375x667 dream-stars hud-obj hud-pause hud-toast stick btn-sprint btn-zoom btn-sit btn-jump btn-fire btn-swap btn-away
+ui2-insets 105s   667x375 dream-stars hud-obj hud-pause hud-toast stick btn-sprint btn-zoom btn-sit btn-jump btn-fire btn-swap btn-away
+ui2-insets 105s     OVER: hud-toast x btn-away* 100x34 [126,94,542,161] [435,127,535,171]
+ui2-insets 106s   844x390 dream-stars hud-obj hud-pause hud-toast stick btn-sprint btn-zoom btn-sit btn-jump btn-fire btn-swap btn-away
+ui2-insets 106s     OVER: hud-toast x btn-away* 53x36 [214,94,630,161] [577,125,677,169]
+ui2-insets 107s PROBLEMS 5 warning sharper: strips could not be checked
+   dream:guns:stars:toast:hint 667x375 3 over
+   dream:guns:stars:toast:hint 844x390 3 over
+   dream:guns:foot:stars:toast:dials 667x375 1 over
+   dream:guns:foot:stars:toast:dials 844x390 1 over
