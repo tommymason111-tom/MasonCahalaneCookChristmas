@@ -1,4 +1,0 @@
-nv_rb_t_navtap 10s captur in: to 0 You're here Nan's house []
-nv_rb_t_navtap 10s   strip null
-nv_rb_t_navtap 10s FAILED touchscreen.tap: hasTouch must be enabled on the browser context before using the touchscreen.
-nv_rb_t_navtap 10s PROBLEMS 1 warning sharper: strips could not be checked
