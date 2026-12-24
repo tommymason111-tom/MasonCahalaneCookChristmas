@@ -1,0 +1,58 @@
+pvtwo:lisa 79s 
+game there true table true d 0.83
+squeezed: cue hand card true in front true
+buttons Lisa | Nan | Tommy | Karen | Paul | Michael | Sophie | Jimmy | Two of us, taking turns | Just knocking about
+hit anything pointing at the card? false
+two of us true
+picked true
+state told on true cue still in hand hand card gone true true handsOff true
+mine true turn me handsOff false
+drawn 0.90
+hit: moving true v 6.0
+slowest picture so far 40 mean 4.9
+over true my shots 25 swaps 13 won 0,1 loops 902
+end card Rack them up again | Play somebody else | That'll do
+that'll do true
+after: on false card false open true game false turn 
+walked off: cue rest mean 3.3
+OBJ Charli breaks.
+TOAST Lisa's go.
+OBJ Lisa's go
+OBJ Lisa's go.
+TOAST Lisa's reds! So Charli's yellows. Lisa's go, still.
+OBJ Lisa's go: reds, 6 left.
+TOAST Lisa pots one. Lisa goes again.
+OBJ Lisa's go: reds, 5 left.
+TOAST Charli's go.
+OBJ Charli's go
+OBJ Charli's go: yellows, 7 left.
+TOAST Lisa's go.
+OBJ Lisa's go
+OBJ Lisa's go: reds, 5 left.
+TOAST Charli's go.
+OBJ Charli's go
+OBJ Charli's go: yellows, 7 left.
+TOAST Charli pots one. Charli goes again.
+OBJ Charli's go: yellows, 6 left.
+TOAST Lisa's go.
+OBJ Lisa's go
+OBJ Lisa's go: reds, 5 left.
+TOAST Charli's go.
+OBJ Charli's go
+OBJ Charli's go: yellows, 6 left.
+TOAST Lisa's go.
+OBJ Lisa's go
+OBJ Lisa's go: reds, 5 left.
+TOAST Charli's go.
+OBJ Charli's go
+OBJ Charli's go: yellows, 6 left.
+TOAST Charli pots one. Charli goes again.
+OBJ Charli's go: yellows, 5 left.
+TOAST Charli pots one. Charli goes again.
+OBJ Charli's go: yellows, 4 left.
+TOAST Charli pots one. Charli goes again.
+OBJ Charli's go: yellows, 3 left.
+TOAST Lisa's go.
+OBJ Lisa's go
+OBJ Lisa's go: reds, 5 left.
+pvtwo:lisa 79s PROBLEMS 1 warning sharper: strips could not be checked

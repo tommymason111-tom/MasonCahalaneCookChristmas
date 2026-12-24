@@ -1,0 +1,19 @@
+c1 1s console Failed to load resource: the server responded with a status of 404 (Not Found)
+c1 1s console [.WebGL-0x149c044f1600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+c1 5s console THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+c1 6s console [.WebGL-0x149c044f1600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+c1 7s console [.WebGL-0x149c044f1600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+c1 7s console [.WebGL-0x149c044f1600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+c1 13s console sharper: strips could not be checked
+c1 14s console sharper: strips could not be checked
+c1 14s 
+op-hose | the garden hose |  | cold:16 | -1.81,0.07,-5.33
+sb-tap | the kitchen | sb-sink | mix:26 | 2.2,1.84,-4.55
+basin-top | the en-suite basin | basin-top | mix:44 | -1.05,1.58,-4.22
+sb-shower | the en-suite shower | sc-enstray | flow:98 temp:98 | -1.19,2.65,-2.08
+sb-bath | the bath | sb-bath | hot:84 cold:84 | -0.94,1.29,0.4
+sb-shower | the bath's shower | sb-bath | flow:98 temp:98 | -1.1,2.65,0.62
+sb-basin | the bathroom basin | sb-basin | mix:32 | -4.08,1.75,2.1
+club-sink | the bar sink | club-sink | hot:44 cold:44 | -265.72,1.28,72.98
+c1 23s off {"k":0,"heat":0,"drop":0,"land":null,"lv":0,"film":0,"live":false,"u":"0/0.00,0/0.00"} sa_the-bar-sink_1off.jpg
+c1 26s cold {"k":1,"heat":0.73,"drop":0.231,"land":0.143,"lv":0.002,"film":1,"live":true,"u":"1/0.00,0/0.00"} sa_the-bar-sink_2cold.jpg
