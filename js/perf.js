@@ -149,7 +149,7 @@ export async function atlasSigns(scene, { page = 2048, pad = 8, cell = 24 } = {}
         // the sign's own picture isn't drawn any more: let go of it (as memory.js does once a picture's on the chip). If
         // whoever drew it still has it, it comes back the moment it's drawn on (memory.js), and the sign with it
         t.__packedN = (t.__packedN || 0) + 1;
-        if (t.__packedN === users.get(t) && !t.__cvRef && typeof WeakRef !== 'undefined') { const im = t.image; t.__cvRef = new WeakRef(im); t.source.data = { width: im.width, height: im.height }; } }
+        if (!t.userData.keep && t.__packedN === users.get(t) && !t.__cvRef && typeof WeakRef !== 'undefined') { const im = t.image; t.__cvRef = new WeakRef(im); t.source.data = { width: im.width, height: im.height }; } }
     }
   }
   return { packed, pages, draws };
