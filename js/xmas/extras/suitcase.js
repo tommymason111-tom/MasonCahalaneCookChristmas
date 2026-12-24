@@ -9,7 +9,7 @@ import { Away } from './away.js';
 import { Beach } from './beach.js';
 import * as B from './beach_shapes.js';
 
-export const SPOT = {};      // (x, z, the way its front faces)
+export const SPOT = { sandybay: [-3.38, -2.47, 0], tewkes: [1.47, -2.82, Math.PI] };      // (x, z, the way its front faces. Sandy Bay: the end of the hall, by the red bedroom. Tewkes Road: the spare room, beside the chest of drawers)
 const SECS = 300, OPEN = 1.85, C = B.CASE, _v = new THREE.Vector3(), _w = new THREE.Vector3(), clamp = THREE.MathUtils.clamp, SANDY = ['#f0d9a0', '#e2c082', '#fbeac0', '#fff4c8'];
 // the picture on the pop-up: a palm, the sun and the sea
 const ICON = (g, S) => { g.save(); g.beginPath(); g.arc(S / 2, S / 2, S * 0.5, 0, 7); g.clip(); const k = g.createLinearGradient(0, 0, 0, S); k.addColorStop(0, '#39a7e6'); k.addColorStop(0.5, '#bfeaf5'); g.fillStyle = k; g.fillRect(0, 0, S, S); g.fillStyle = '#ffe27a'; g.beginPath(); g.arc(S * 0.3, S * 0.28, S * 0.105, 0, 7); g.fill(); g.fillStyle = '#16a3b6'; g.fillRect(0, S * 0.54, S, S * 0.2); g.fillStyle = '#eafcf8'; g.fillRect(0, S * 0.70, S, S * 0.03); g.fillStyle = '#f5d99a'; g.beginPath(); g.ellipse(S * 0.5, S * 1.0, S * 0.75, S * 0.29, 0, 0, 7); g.fill();
