@@ -1,0 +1,57 @@
+pvjimmy 112s 
+game there true table true d 0.83
+squeezed: cue hand card true in front true
+buttons Lisa | Nan | Tommy | Karen | Paul | Michael | Sophie | Jimmy | Two of us, taking turns | Just knocking about
+hit anything pointing at the card? false
+picked true
+state told on true cue still in hand hand card gone true true handsOff false
+mine true turn me handsOff false
+drawn 0.90
+hit: moving true v 6.0
+slowest picture so far 57 mean 9.4
+over true my shots 15 swaps 0 won 1,0 loops 1261
+end card Rack them up again | Play somebody else | That'll do
+that'll do true
+after: on false card false open true game false turn 
+walked off: cue rest mean 4.3
+TOAST Jimmy's on the way over. You break!
+OBJ You break. Hit it hard!
+TOAST Jimmy's go.
+OBJ Jimmy's go.
+TOAST Jimmy's reds! So you're yellows. Jimmy's go, still.
+OBJ Jimmy's go: reds, 6 left.
+TOAST Foul! Jimmy hit a yellow first. You get two shots.
+OBJ Your go. You're yellows, 7 left. Two shots.
+TOAST Good pot! Another shot.
+OBJ Your go. You're yellows, 6 left. Two shots.
+TOAST Good pot! Another shot.
+OBJ Your go. You're yellows, 5 left. Two shots.
+TOAST Good pot! Another shot.
+OBJ Your go. You're yellows, 4 left. Two shots.
+TOAST One more shot.
+OBJ Your go. You're yellows, 4 left.
+TOAST Good pot! Another shot.
+OBJ Your go. You're yellows, 3 left.
+TOAST Jimmy's go.
+OBJ Jimmy's go: reds, 6 left.
+TOAST Jimmy pots one. Jimmy goes again.
+OBJ Jimmy's go: reds, 5 left.
+TOAST Your go.
+OBJ Your go. You're yellows, 3 left.
+TOAST Foul! The white went in. Jimmy gets two shots.
+OBJ Jimmy's go: reds, 5 left. Two shots.
+TOAST Jimmy has one more shot.
+OBJ Jimmy's go: reds, 5 left.
+TOAST Your go.
+OBJ Your go. You're yellows, 2 left.
+TOAST Good pot! Another shot.
+OBJ Your go. You're yellows, 1 left.
+TOAST Jimmy's go.
+OBJ Jimmy's go: reds, 5 left.
+TOAST Foul! The white went in. You get two shots.
+OBJ Your go. You're yellows, 1 left. Two shots. Move the white if you like: behind the line.
+TOAST The white's yours to put down behind the line: point at it, hold the trigger and move it
+TOAST One more shot.
+OBJ Your go. You're yellows, 1 left.
+TOAST Jimmy's go.
+pvjimmy 112s PROBLEMS 1 warning sharper: strips could not be checked
