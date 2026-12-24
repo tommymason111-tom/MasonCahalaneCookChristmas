@@ -48,16 +48,18 @@ export class Extras {
     for (const [it, s] of this.on) { s.t -= dt; if (s.t <= 0) { this.stop(it); continue; } if (s.t < s.fade) { if (!s.told) { s.told = true; if (s.over) this.pop.tell(s.icon || '⏳', s.over, '', 2.5, it); } if (it.fading) it.fading(s.t / s.fade); } }
     for (const it of this.all) if (it.update) try { it.update(dt); } catch (e) { if (!it.bad) { it.bad = true; console.warn('extras ' + it.id, e); } }
     this.pop.update(this.on); }
-  ate(def, item) { for (const it of this.all) if (it.ate) it.ate(def, item); }
+  // (each asked on its own: one that goes wrong never stops the next, or your hands from picking things up)
+  ask(it, what, a, b) { if (typeof it[what] !== 'function') return false; try { return it[what](a, b); } catch (e) { if (!it.bad) { it.bad = true; console.warn('extras ' + it.id + ' ' + what, e); } return false; } }
+  ate(def, item) { for (const it of this.all) this.ask(it, 'ate', def, item); }
   card() { for (const it of this.all) if (it.card) try { it.card(); } catch (e) { console.warn('extras ' + it.id, e); } }
   // (the secret mode's about to start, or you're getting in a car: put back FIRST, so neither ever starts with you tiny, or on a beach)
   guard() {
     const d = this.g.dream, D = this.o.driving, E = this; if (d && this.dreams !== d) { this.dreams = d; const go = d.start; d.start = function (...a) { if (!E.dead && this.phase !== 'on' && this.isReady) E.clear(); return go.apply(this, a); }; }
     if (D && this.drives !== D) { this.drives = D; const go = D.getIn; D.getIn = function (...a) { if (!E.dead) for (const [it, s] of [...E.on]) if (!s.drive) E.stop(it); return go.apply(this, a); }; } }
-  press(h, k) { for (const it of this.all) if (typeof it.press === 'function' && it.press(h, k)) return true; return false; }
-  tap(ray) { for (const it of this.all) if (it.tap && it.tap(ray)) return true; return false; }
+  press(h, k) { for (const it of this.all) if (this.ask(it, 'press', h, k)) return true; return false; }
+  tap(ray) { for (const it of this.all) if (this.ask(it, 'tap', ray)) return true; return false; }
   get word() { for (const it of this.all) if (it.word) return it.word; return null; }
-  sit() { for (const it of this.all) if (it.word && it.sit && it.sit()) return true; return false; }
+  sit() { for (const it of this.all) if (it.word && this.ask(it, 'sit')) return true; return false; }
   // a new game, the secret mode, out of the headset: everything back as it was
   clear() { if (this.away) this.away.home({ now: true }); this.pop.clear(); for (const it of [...this.on.keys()]) this.stop(it); for (const it of this.all) if (it.reset) try { it.reset(); } catch (e) { console.warn('extras ' + it.id, e); } }
   async ready(o) { const R = this.o.renderer; if (R.compileAsync) await R.compileAsync(o, this.o.camera, this.g.scene).catch(() => {}); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap']) if (x[k] && x[k].image) R.initTexture(x[k]); }); }

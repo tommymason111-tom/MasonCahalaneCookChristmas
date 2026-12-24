@@ -16,7 +16,7 @@ import { shapeOf } from '../../levels/carshape.js';
 import { Car, CARS } from '../drive.js';
 
 // where they stand (metres, the park's own map), and which way they face
-export const SPOTS = [];
+export const SPOTS = [{ x: 17.2, z: 4.6, ry: 0 }, { x: -28, z: -22.6, ry: Math.PI }, { x: -123.6, z: 27.6, ry: -0.187 }, { x: -254.3, z: 70.46, ry: 1.384 }, { x: -254.53, z: 71.69, ry: 1.384 }];      // (next door's drive, one behind, one down towards the clubhouse; and two by the terrace's way in)
 const QUICK = 1.5, TOP = 3.22, SEEN = 75, SHADOW = 26, PIVOT = [0, 0.375, 0.375], LEAN = 20 * Math.PI / 180, FRONT = { x: 0.225, r: 0.127 }, REAR = { x: 0.245, r: 0.150 };      // (QUICK, TOP: how many times a car's ordinary flat out, 13.4 metres a second. The rest: the model's own measurements)
 CARS.scooter = { who: 'nobody', own: 'THE SCOOTER', hop: 'HOP ON', word: 'RIDE', L: 1.46, W: 0.64, H: 1.1, front: 0.46, rear: -0.38, track: 0.235, r: REAR.r, eye: [0, 1.31, -0.17], steer: [0, 0.88, 0.19], kg: 260, bonnet: 0.5 };
 // (how high it is all along, so what's dropped on it lies on it: the floor, the front, the seat and its back. One row every 5 cm, from the back; a number every 10 cm out)
@@ -42,8 +42,12 @@ class Kit {
   constructor(E) {
     this.E = E; const part = (id) => things.parts(id)[0]; this.mat = part('sc-shell')[1]; this.body = mergeGeometries(['sc-shell', 'sc-base', 'sc-seat'].map(id => part(id)[0]), false); this.tiller = part('sc-tiller')[0]; this.wheel = part('sc-wheel')[0]; this.body.computeBoundingSphere();
     // (a flame: two cones, one inside the other, white at the pipe and gone to nothing at its tip. Both pipes' in one, pointing back and a bit up)
-    const P = [], C = [], I = []; for (const s of [-1, 1]) for (const [r, l, c0, c1] of [[0.034, 0.52, [1, 0.42, 0.06, 0.75], [0.9, 0.12, 0.02, 0]], [0.021, 0.30, [1, 0.9, 0.55, 1], [1, 0.5, 0.1, 0]]]) { const b = P.length / 3, N = 14; for (const [d, w, c] of [[0, 0.8, c0], [0.22, 1.15, c0], [0.6, 0.7, c0.map((v, i) => (v + c1[i]) / 2)], [1, 0.02, c1]]) for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2; P.push(s * 0.092 + Math.cos(a) * r * w, Math.sin(a) * r * w, -d * l); C.push(...c); } for (let j = 0; j < 3; j++) for (let i = 0; i < N; i++) { const p = b + j * N + i, q = b + j * N + (i + 1) % N; I.push(p, p + N, q, q, p + N, q + N); } }
-    const g = this.flame = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 4)); g.setIndex(I); this.fire = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, forceSinglePass: true, toneMapped: false, fog: false });
+    const P = [], C = [], N3 = [], I = []; for (const s of [-1, 1]) for (const [r, l, c0, c1] of [[0.040, 0.56, [1, 0.34, 0.04, 0.85], [0.85, 0.08, 0.01, 0]], [0.022, 0.30, [1, 0.72, 0.30, 0.8], [1, 0.36, 0.05, 0]]]) { const b = P.length / 3, N = 14; for (const [d, w, c] of [[0, 0.8, c0], [0.22, 1.15, c0], [0.6, 0.7, c0.map((v, i) => (v + c1[i]) / 2)], [1, 0.02, c1]]) for (let i = 0; i < N; i++) { const a = i / N * Math.PI * 2; P.push(s * 0.092 + Math.cos(a) * r * w, Math.sin(a) * r * w, -d * l); N3.push(Math.cos(a), Math.sin(a), 0); C.push(...c); } for (let j = 0; j < 3; j++) for (let i = 0; i < N; i++) { const p = b + j * N + i, q = b + j * N + (i + 1) % N; I.push(p, p + N, q, q, p + N, q + N); } }
+    const g = this.flame = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N3, 3)); g.setAttribute('hue', new THREE.Float32BufferAttribute(C, 4)); g.setIndex(I);
+    // (thickest in its middle and nothing at its edges, as a flame is: a cone all one strength is a cone)
+    this.fire = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
+      vertexShader: 'attribute vec4 hue; varying vec4 vHue; varying vec3 vN, vV; void main() { vHue = hue; vec4 p = modelViewMatrix * vec4( position, 1.0 ); vN = normalMatrix * normal; vV = - p.xyz; gl_Position = projectionMatrix * p; }',
+      fragmentShader: 'varying vec4 vHue; varying vec3 vN, vV; void main() { float k = max( 0.0, dot( normalize( vN ), normalize( vV ) ) ); gl_FragColor = vec4( vHue.rgb, vHue.a * k * k * k ); }' });
     const c = document.createElement('canvas'); c.width = c.height = 128; this.g = c.getContext('2d'); this.face = new THREE.CanvasTexture(c); this.face.colorSpace = THREE.SRGBColorSpace; this.face.anisotropy = 4; this.round = new THREE.CircleGeometry(0.0335, 40); this.glow = new THREE.MeshBasicMaterial({ map: this.face, toneMapped: false, fog: false }); this.was = -1; this.speed(0);
   }
   // the dial: miles an hour, and a ring round it that fills up to 96
@@ -57,14 +61,14 @@ export class Scooter extends Car {
     super('scooter', at, E.g.scene, false); this.K = K; this.E = E; this.who = who; this.T = QUICK; this.t = 0; this.engine = new Whirr(); this.fresh = true; if (E.g.room.park) this.floor = (x, z) => E.g.room.park.ground(x, z);
     const put = (g, to) => { const o = new THREE.Mesh(g, K.mat); o.castShadow = o.receiveShadow = true; to.add(o); return o; }; this.group.name = 'scooter'; this.main = put(K.body, this.body);
     // the tiller: it turns about its own post, and the post leans back to you
-    const lean = new THREE.Group(); lean.position.set(...PIVOT); lean.rotation.x = -LEAN; this.bars = new THREE.Group(); lean.add(this.bars); this.body.add(lean); this.top = put(K.tiller, this.bars);
-    this.face = new THREE.Mesh(K.round, K.glow); this.face.position.set(0, 0.5642, -0.0322); this.face.quaternion.setFromRotationMatrix(_m.makeBasis(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0.4695, 0.8829), new THREE.Vector3(0, 0.8829, -0.4695))); this.face.visible = false; this.bars.add(this.face);
+    const lean = new THREE.Group(); lean.position.set(...PIVOT); lean.rotation.x = -LEAN; this.till = new THREE.Group(); lean.add(this.till); this.body.add(lean); this.top = put(K.tiller, this.till);
+    this.face = new THREE.Mesh(K.round, K.glow); this.face.position.set(0, 0.5642, -0.0322); this.face.quaternion.setFromRotationMatrix(_m.makeBasis(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0.4695, 0.8829), new THREE.Vector3(0, 0.8829, -0.4695))); this.face.visible = false; this.till.add(this.face);
     this.wheels = new THREE.InstancedMesh(K.wheel, K.mat, 4); this.wheels.castShadow = this.wheels.receiveShadow = true; this.wheels.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.15, 0), 0.8); this.group.add(this.wheels);
     this.fl = new THREE.Mesh(K.flame, K.fire); this.fl.position.set(0, 0.168, -0.745); this.fl.rotation.x = 0.35; this.fl.renderOrder = 6; this.fl.visible = false; this.body.add(this.fl);
     this.set(); this.far = null; this.near(1e9);
   }
   // (four wheels, a size smaller at the front. The tyres only turn so far, or they'd be through the mudguards)
-  turnWheels() { const W = this.wheels; if (!this.K || !W) return; const C = this.C, st = clamp(this.st, -0.45, 0.45); this.bars.rotation.y = -st * 1.25; let i = 0; for (const [z, w, k] of [[C.front, FRONT, 1], [C.rear, REAR, 0]]) for (const s of [-1, 1]) { _q.setFromAxisAngle(Y, (s > 0 ? Math.PI : 0) - (k ? st : 0)); _t.setFromAxisAngle(X, (s > 0 ? -1 : 1) * this.spin * (k ? REAR.r / FRONT.r : 1)); W.setMatrixAt(i++, _m.compose(_p.set(s * w.x, w.r, z), _q.multiply(_t), _s.setScalar(w.r / REAR.r))); } W.instanceMatrix.needsUpdate = true; }
+  turnWheels() { const W = this.wheels; if (!this.K || !W) return; const C = this.C, st = clamp(this.st, -0.45, 0.45); this.till.rotation.y = -st * 1.25; let i = 0; for (const [z, w, k] of [[C.front, FRONT, 1], [C.rear, REAR, 0]]) for (const s of [-1, 1]) { _q.setFromAxisAngle(Y, (s > 0 ? Math.PI : 0) - (k ? st : 0)); _t.setFromAxisAngle(X, (s > 0 ? -1 : 1) * this.spin * (k ? REAR.r / FRONT.r : 1)); W.setMatrixAt(i++, _m.compose(_p.set(s * w.x, w.r, z), _q.multiply(_t), _s.setScalar(w.r / REAR.r))); } W.instanceMatrix.needsUpdate = true; }
   // (a long way off it isn't drawn, and a fair way off it has no shadow)
   near(d) { if (!this.K) return; const on = d < SEEN, sh = d < SHADOW; if (this.group.visible !== on) this.group.visible = on; if (on && this.fresh) { this.fresh = false; this.set(); } if (this.main.castShadow !== sh) this.main.castShadow = this.top.castShadow = this.wheels.castShadow = sh; }      // (fresh: the ground under it's only known once you're near)
   // ---- drive.js: somebody's got on, and off again (or been taken off it)
@@ -73,7 +77,7 @@ export class Scooter extends Car {
   // how many times a car's flat out it'll do just now: held right over and going straight enough, it goes on climbing; ease off and it sinks back
   gear(dt, y) { this.t += dt; const hard = y > 0.82 && this.v > 9; this.T = clamp(this.T + (hard ? 0.42 : -1.3) * dt, QUICK, TOP); const k = clamp((this.T - 2) / 1, 0, 1) * (hard && this.v > 22 ? 1 : 0), F = this.fl; this.hot = (this.hot || 0) + (k - (this.hot || 0)) * Math.min(1, dt * 6); if (F.visible !== this.hot > 0.05) F.visible = this.hot > 0.05; if (F.visible) F.scale.set(0.8 + 0.3 * this.hot + 0.08 * Math.sin(this.t * 61), 0.8 + 0.3 * this.hot + 0.08 * Math.sin(this.t * 53 + 1), this.hot * (0.85 + 0.14 * Math.sin(this.t * 47) + 0.1 * Math.sin(this.t * 83 + 2)));
     if (!this.topped && this.v > 40.6) { this.topped = true; this.who.flatOut(); } return this.T; }
-  hands() { return null; }      // (a headset: it's the stick, there's no wheel to hold)
+  bars() { return null; }      // (a headset: it's the stick, there's no wheel to hold)
   speedo(mph) { if (this.K) this.K.speed(mph); }
   horn() { parp(); return true; }
   get keys() { return KEYS; }
