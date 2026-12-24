@@ -521,8 +521,9 @@ export async function buildSandyBay(scene, sel = {}) {
   // Nan's car: a dark grey Nissan Micra on the drive, nose toward the road, tucked over by the side hedge (2.3 m clear beside the home)
   // ...and the family's cars behind and in front of it: Karen's black Ford EcoSport, Jimmy's blue Nissan
   // (parked straight, one behind the other down the drive, about 1.3 m between them: room to walk between and round each)
-  // (the remade ones, which you can drive: Nan's has the drive to itself, nose out, so it can get away; Karen's and Jimmy's are at the kerb outside)
+  // (the remade ones, which you can drive: Nan's has the drive to itself, nose out, so it can get away; Karen's, Jimmy's and Paul's are at the kerb outside)
   if (!FLING && has(['captur', 'captur-in', 'ecosport', 'ecosport-in', 'juke', 'juke-in'])) { const RZ = L.ROAD.z0 + 1.06; park(k, 'captur', FAMCARS.captur, DRIVE.x0 + 1.9, 3.9, 0); park(k, 'ecosport', FAMCARS.ecosport, -3.7, RZ, Math.PI / 2); park(k, 'juke', FAMCARS.juke, 4.7, RZ, Math.PI / 2);
+    if (has(['bmw', 'bmw-in'])) park(k, 'bmw', FAMCARS.bmw, 10.65, RZ, Math.PI / 2);      // (Paul's: the end of the row, short of next door's drive)
     // where they can go: her drive, and every road, drive and car park there is (bay.road)
     { const sx = DRIVE.x0 + 0.28; if (!stand(k, 'op-stake', sx, 0, 5.3, Math.PI / 2, { out: true })) k.box(0.04, 0.95, 0.04, sx, 0.47, 5.3, 0x5a4030); note('NAN\'S CAR. (SHE WALKS EVERYWHERE. IT\'S FOR THE BIG SHOP.)', 0.6, 0.14, sx + 0.03, 1.0, 5.3, Math.PI / 2, '#ffffff', '#2b2d30', 34); }
     k.roads = [{ x0: DRIVE.x0 + 0.5, x1: DRIVE.x1 - 0.05, z0: -7, z1: L.ROAD.z0 + 1 }]; }
@@ -852,6 +853,7 @@ export async function buildSandyBay(scene, sel = {}) {
     const CT = { x: (P1 + 0.07 + XI1) / 2, z: (ZI0 + ZI1) / 2 };      // (in the middle of the room)
     KR2.oakCoffeeTable(X, CT.x, CT.z); await step();
     AN.coffeeTable = aP({ cx: CT.x, cz: CT.z, x0: CT.x - 0.55, x1: CT.x + 0.55, z0: CT.z - 0.3, z1: CT.z + 0.3, y: 0.45 });
+    AN.pie = aP({ cx: CT.x - 0.445, cz: CT.z + 0.1, y: 0.45, nx: CT.x - 0.29, nz: CT.z + 0.17, ry: -0.35 }); (AN.noDetail = AN.noDetail || []).push(aP({ x0: CT.x - 0.54, x1: CT.x - 0.225, z0: CT.z - 0.02, z1: CT.z + 0.23, y0: 0.43, y1: 0.7 }));      // (one mince pie on a plate, and a note: extras/mincepie.js)
     note("REMOTE: NAN'S. ASK. (DON'T.)", 0.2, 0.06, CT.x - 0.1, 0.4515, CT.z + 0.26, [-Math.PI / 2, 0, 0.3], '#fffbe8', '#c8102e', 34); await step();
     T('rugS', CT.x - 1.5, CT.z - 1.25, CT.x + 1.5, CT.z + 1.25, 0.012, 0.007, 2);
     DOGBED = { x: CT.x + 0.2, z: CT.z + 1.2 }; KR2.dogBed(X, DOGBED.x, DOGBED.z, rnd);      // (Teddy's: on the rug, between the table and the sofa)

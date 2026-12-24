@@ -320,7 +320,7 @@ export class Teddy {
     // his mouth: open a bit round whatever's in it; tongue out when he's been running about, or he's pleased
     const full = this.t - (this.mouthT ?? -9) < 0.12 && this.mode !== 'food' && this.mode !== 'follow' || this.play.mouthful || this.play.F.has; this.puff = clamp((this.puff || 0) + dt * (sp > 1.4 ? 0.3 : sp > 0.7 ? 0.05 : -0.12), 0, 1);
     W.mouth = full ? 0.32 : 0; W.pant = full || this.play.F.shutUp || idle === 'sniff' || idle === 'eat' || W.pose === 'curl' || W.pose === 'rest' ? 0 : clamp(Math.max(this.puff * 1.6 - 0.25, happy ? 0.7 : 0, idle === 'beg' ? 0.35 : 0), 0, 1);
-    W.ears = this.play.F.on ? (this.play.F.w.x ? 0.75 : 0.5) : idle === 'beg' || idle === 'up' ? 0.5 : happy ? -0.1 : 0; W.sniff = this.mode === 'wander' && sp < 1 && idle === 'move' ? 0.5 : 0; W.lids = this.play.lids; W.lean = this.play.lean; W.leanY = this.play.leanY;
+    W.ears = this.play.F.on ? (this.play.F.w.x ? 0.75 : 0.5) : idle === 'beg' || idle === 'up' ? 0.5 : happy ? -0.1 : 0; W.sniff = (this.mode === 'wander' && sp < 1 || this.nose && sp < 1.6) && idle === 'move' ? 0.5 : 0; W.lids = this.play.lids; W.lean = this.play.lean; W.leanY = this.play.leanY;
     this.lookAbout(dt, idle); this.fidget(dt, idle, held, happy);
     // where he stands: halfway between what's under his front paws and what's under his back ones, tipped to match (over a kerb or up a step his
     // front end goes first, and each paw's on its own bit of floor). A bigger drop than he could stand across isn't a step
@@ -332,7 +332,7 @@ export class Teddy {
   }
   // who or what he's got his eye on: whoever's got the food, you when you're close, Lisa, or nobody in particular
   lookAbout(dt, idle) {
-    const W = this.body.want, L = this.look, ph = this.g.player.head; if (this.play.look) { W.look = this.play.look; W.lookK = 1; return; }
+    const W = this.body.want, L = this.look, ph = this.g.player.head; if (this.play.look || this.nose) { W.look = this.play.look || this.nose; W.lookK = 1; return; }      // (nose: something on the ground he's following: extras/dig.js)
     if ((this.lookT -= dt) <= 0) { this.lookT = rnd(1.6, 4.5); const d = Math.hypot(ph.x - this.x, ph.z - this.z), l = this.lisa(), r = Math.random(); this.eyes = d < 2.4 && r < 0.62 ? 'you' : l && !l.down && r < 0.85 && Math.hypot(l.rag.root.x - this.x, l.rag.root.z - this.z) < 3.5 ? 'lisa' : null; }
     let e = this.eyes; if (this.face && this.distTo(ph.x, ph.z) < 3 && Math.hypot(this.face.x - ph.x, this.face.y - ph.z) < 0.4) e = 'you'; if (this.mode === 'kiss' && !this.meLisa) e = 'lisa'; if (this.petT > 0) e = 'you'; if (idle === 'move' && this.mode !== 'nhRun') e = null;
     if (e === 'you') { const h = this.heldFood(); if (h && !h.dead && h.obj && (this.mode === 'begYou' || this.mode === 'nhPlay')) L.copy(h.pos); else L.copy(ph); } else if (e === 'lisa') { const l = this.lisa(); if (l && !l.down) l.headPos(L); else e = null; } W.look = e ? L : null; W.lookK = e === 'lisa' ? 0.8 : 1;
