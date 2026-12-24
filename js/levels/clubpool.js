@@ -137,7 +137,7 @@ export class ClubPool {
     if (c.mode === 'rest' && c.t < 1) { c.t += dt; const k = c.t >= 1 ? 1 : 1 - Math.exp(-dt * 7); c.at.lerp(c.to, k); c.dir.lerp(c.tod, k).normalize(); if (c.t < 0.5) c.at.y += dt * 0.5; this.setCue(); }
   }
   // ---- you: fetched when you first come near
-  play(dt, game, hint) { if (this.me) { this.me.update(dt); return; } if (this.asked || !(this.d < 6) || !this.balls.visible) return; this.asked = true; import('../xmas/poolshot.js').then(m => { if (!this.gone) this.me = new m.PoolShot(this, game, hint); }).catch(e => console.warn('the pool table', e)); }
+  play(dt, game, hint) { if (!this.group.visible) { this.d = 99; if (this.me && !this.left) this.me.away(); this.left = true; return; } this.left = false; if (this.me) { this.me.update(dt); return; } if (this.asked || !(this.d < 6) || !this.balls.visible) return; this.asked = true; import('../xmas/poolshot.js').then(m => { if (!this.gone) this.me = new m.PoolShot(this, game, hint); }).catch(e => console.warn('the pool table', e)); }
   // (a direction in the game's metres, as the building has it)
   turnIn(v) { const e = this.group.matrixWorld.elements, x = v.x * e[0] + v.z * e[2], z = v.x * e[8] + v.z * e[10]; v.x = x; v.z = z; return v; }
   dispose() { this.gone = true; if (this.me) this.me.dispose(); this.me = null; for (const o of [this.balls, this.stick]) { o.removeFromParent(); o.geometry.dispose(); o.dispose(); } this.mat.dispose(); }
