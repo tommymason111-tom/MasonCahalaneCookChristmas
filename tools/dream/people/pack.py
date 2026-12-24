@@ -17,7 +17,8 @@ def main(id, d, raw):
     for sd, nm in (('L', 'lArmL'), ('R', 'lArmR')):
         f = []
         for i in (2, 3, 4, 5, 1): a, b = (jm(f'finger{i}-1.{sd}'), jm(f'finger{i}-1.{sd}', 1)) if i > 1 else (jm(f'finger1-2.{sd}'), jm(f'finger1-2.{sd}', 1)); base = a + (b - a) * (0.42 if i > 1 else 0.1); f.append(r([*base, *jm(f'finger{i}-3.{sd}', 1)]))
-        fing[nm] = dict(r=round(0.0152 * H / 1.68 * (0.93 if CAST[id]['body']['gender'] < .5 else 1.05), 4), f=f)
+        w = jm(f'wrist.{sd}'); al = np.mean([(np.array(q[:3]) + q[3:]) / 2 - w for q in f[1:3]], 0); al /= np.linalg.norm(al)      # (which way the hand points: from the wrist to half way along the middle fingers)
+        fing[nm] = dict(r=round(0.0152 * H / 1.68 * (0.93 if CAST[id]['body']['gender'] < .5 else 1.05), 4), f=f, a=r(al, 3))
     eye = {sd: r(G(np.array(k['eye'][sd][0]) + [0, 0, k['eye'][sd][1]])) for sd in 'LR'}; sh, el, tip, hip, kn, an, hj = jm('upperarm01.L'), jm('lowerarm01.L'), jm('finger3-3.L', 1), jm('upperleg01.L'), jm('lowerleg01.L'), jm('foot.L'), jm('head')
     bind = dict(sh=r(sh, 3), el=r(el, 3), ha=r(tip, 3), hipX=round(hip[0] * 0.92, 3), hipY=round(hip[1] - 0.035 * H / 1.68, 3), kneeY=round(kn[1], 3), kneeX=round(kn[0], 3), ankX=round(an[0], 3), kneeZ=round(kn[2] - 0.01, 3), ankZ=round(an[2], 3), neckY=round(jm('neck01')[1] - 0.005, 3), topY=round(H, 3), headZ=round(float(G(k['c'])[2]), 3))
     g = CAST[id].get('girth', 1.0); bind.update({a: round(b * H * g, 3) for a, b in dict(chestW=.1, chestD=.072, pelvisW=.088, arm=.03, leg=.045).items()}); body = dict(shoulders='../dream/shoulders/' + id, fingers=fing, eyes=eye, h=round(H, 3), doubleSide=True, softShoulders=True, neckR=0.09, girth=g, bind=bind); json.dump(body, open(f'{raw}/body.json', 'w')); print(id, 'points', len(v), 'triangles', len(idx), 'height', round(H, 3)); print(json.dumps(body))

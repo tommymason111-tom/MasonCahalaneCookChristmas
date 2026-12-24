@@ -43,7 +43,7 @@ function twoBone(s, t, l1, l2, pole, a, b) { _d.subVectors(t, s); const d = clam
 // half a pace in front, the knees soft (soft: how much, 0 to 1). Stood to attention with their feet together they looked like toy soldiers next to the family
 class Stood extends Gait {
   geom() { super.geom(); const l = this.leg[0], kH = this.kH, L = l.LM * 0.997, dx = 0.055 * kH, dz = Math.max(l.ank.z, -0.05 * kH) + 0.025 * kH; this.rise = clamp(Math.sqrt(L * L - dx * dx - dz * dz) - this.V, -0.01 * kH, 0.045 * kH); }
-  neutral(foot, x, z, yaw, out) { super.neutral(foot, x, z, yaw, out); const m = (1 - this.moveW) * this._s[0] * this.kH, a = this.c.ak || 0, s = foot.side, f = (0.025 + a * (s > 0 ? 0.10 : -0.10)) * m, w = s * (0.008 + 0.040 * a) * m, sn = Math.sin(yaw), cs = Math.cos(yaw);
+  neutral(foot, x, z, yaw, out) { super.neutral(foot, x, z, yaw, out); const m = (1 - this.moveW) * this._s[0] * this.kH, a = this.c.ak || 0, s = foot.side, f = (0.025 + a * (s > 0 ? 0.10 : -0.10)) * m, w = s * (0.006 + 0.022 * a) * m, sn = Math.sin(yaw), cs = Math.cos(yaw);
     out.x += sn * f + cs * w; out.z += cs * f - sn * w; out.yaw += s * 0.07 * (1 - this.moveW); return out; }
 }
 class Folk extends Character {
@@ -115,6 +115,21 @@ class Folk extends Character {
     if (r.mesh) { r.mesh.skeleton.dispose(); for (const m of [this.solid, this.see]) if (m) m.dispose(); } const i = folk.all.indexOf(this); if (i >= 0) folk.all.splice(i, 1); }
 }
 
+// THE ARMPITS MENDED: under a broad chest a few points of the shirt, a finger's breadth from the arm's own, were left all the chest's; the arm came down and pulled the triangles between
+// them out into spikes. Where two neighbours go such different ways, they and those round about them are evened out. A few thousand points, once for each person, while they load
+function mend(r, g) {
+  const P = g.attributes.position, SI = g.attributes.skinIndex, SW = g.attributes.skinWeight, I = g.index.array, n = P.count, R = 0.15 * r.height / 1.68, J = ['L', 'R'].map(s => r.parts['uArm' + s].def.a), at = new Int32Array(n).fill(-1), key = new Map(), one = []; let m = 0;
+  for (let i = 0; i < n; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), a = J[x > 0 ? 0 : 1], dy = y - a.y + 0.6 * R; if (Math.abs(x) < Math.abs(a.x) - 0.6 * R || (x - a.x) ** 2 + dy * dy + (z - a.z) ** 2 > R * R) continue; const k = Math.round(x * 4e3) + ',' + Math.round(y * 4e3) + ',' + Math.round(z * 4e3); let q = key.get(k); if (q === undefined) { key.set(k, q = m++); one.push(i); } at[i] = q; }
+  const E = []; for (let t = 0; t < I.length; t += 3) for (let c = 0; c < 3; c++) { const a = at[I[t + c]], b = at[I[t + (c + 1) % 3]]; if (a >= 0 && b >= 0 && a !== b) E.push(a, b); }
+  const W = one.map(i => { const w = new Map(); for (let j = 0; j < 4; j++) { const v = SW.getComponent(i, j); if (v > 0) w.set(SI.getComponent(i, j), v); } return w; }), k = new Float32Array(m), far = (a, b) => { let d = 0; for (const [q, v] of a) d += Math.abs(v - (b.get(q) || 0)); for (const [q, v] of b) if (!a.has(q)) d += v; return d / 2; };
+  let bad = 0; for (let e = 0; e < E.length; e += 2) if (far(W[E[e]], W[E[e + 1]]) > 0.42) { k[E[e]] = k[E[e + 1]] = 1; bad++; } if (!bad) return 0;
+  for (let q = 0; q < 6; q++) { const o = k.slice(); for (let e = 0; e < E.length; e += 2) { k[E[e]] = Math.max(k[E[e]], o[E[e + 1]] * 0.85); k[E[e + 1]] = Math.max(k[E[e + 1]], o[E[e]] * 0.85); } }
+  const L = []; for (let i = 0; i < m; i++) if (k[i] > 0.05) L.push(i); const near = new Map(L.map(i => [i, new Set()])); for (let e = 0; e < E.length; e += 2) { const a = near.get(E[e]), b = near.get(E[e + 1]); if (a) a.add(E[e + 1]); if (b) b.add(E[e]); }
+  for (let q = 0; q < 16; q++) { const N = L.map(i => { const w = new Map(), f = near.get(i), h = 0.7 * k[i]; for (const [b, v] of W[i]) w.set(b, v * (1 - h)); for (const o of f) for (const [b, v] of W[o]) w.set(b, (w.get(b) || 0) + v * h / f.size); return w; }); L.forEach((i, j) => { W[i] = N[j]; }); }
+  const T = new Map(L.map(i => { const t = [...W[i]].sort((a, b) => b[1] - a[1]).slice(0, 4), s = t.reduce((x, y) => x + y[1], 0); return [i, t.map(([b, v]) => [b, v / s])]; })); for (let i = 0; i < n; i++) { const t = T.get(at[i]); if (t) for (let j = 0; j < 4; j++) { SI.setComponent(i, j, t[j] ? t[j][0] : 0); SW.setComponent(i, j, t[j] ? t[j][1] : 0); } }
+  SI.needsUpdate = SW.needsUpdate = true; return bad;
+}
+
 // HOW MUCH OF EACH IS DRAWN. Only one of them is ever near enough to see every stitch; the rest are drawn with fewer triangles the further off they are, the furthest giving
 // theirs up first if there'd be too many altogether (a headset: under 100,000 for all of them)
 const NEAR = [1.9, 5.5, 13], _L = [], _cam = V();
@@ -132,7 +147,7 @@ export const folk = {
   // its shape, shared by everybody who's the same person, with the lighter copies out of its file; and its two looks: solid, and going (thinned out dot by dot: nothing to sort)
   async dress(c, url) {
     const m = c.rag.mesh, id = c.P.id; let far = this.shapes.get(id);
-    if (!far) { const G = await fetchModel(url), g0 = m.geometry; far = [g0]; for (let i = 1; i < 4; i++) { const o = G.scene.getObjectByName('far' + i); if (!o) break; const x = new THREE.BufferGeometry(); for (const k in g0.attributes) x.setAttribute(k, g0.attributes[k]); x.setIndex(o.geometry.index); x.boundingSphere = g0.boundingSphere; x.boundingBox = g0.boundingBox; far.push(x); } for (const x of far) x.userData.keep = true; this.shapes.set(id, far); }
+    if (!far) { const G = await fetchModel(url), g0 = m.geometry; await pace(); mend(c.rag, g0); await pace(); far = [g0]; for (let i = 1; i < 4; i++) { const o = G.scene.getObjectByName('far' + i); if (!o) break; const x = new THREE.BufferGeometry(); for (const k in g0.attributes) x.setAttribute(k, g0.attributes[k]); x.setIndex(o.geometry.index); x.boundingSphere = g0.boundingSphere; x.boundingBox = g0.boundingBox; far.push(x); } for (const x of far) x.userData.keep = true; this.shapes.set(id, far); }
     m.geometry = far[0]; c.far = far; c.level(Math.min(2, far.length - 1));
     const f = m.material.clone(); f.onBeforeCompile = m.material.onBeforeCompile; f.customProgramCacheKey = m.material.customProgramCacheKey; f.alphaHash = true; c.solid = m.material; c.see = f; m.userData.folk = true;
   },
