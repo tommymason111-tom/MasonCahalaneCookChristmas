@@ -1,0 +1,19 @@
+CTH1 10s SAYS sharper: strips could not be checked
+CTH1 16s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke"],"ms":7059}
+CTH1 102s 
+music box: Jingle Bells loudness -27.6 loudest -23.5 peak 0.213
+music box: Deck the Halls loudness -27.7 loudest -25.1 peak 0.222
+music box: We Wish You a Merry Christmas loudness -27.2 loudest -24.6 peak 0.216
+music box: Silent Night loudness -27.2 loudest -22.8 peak 0.212
+Jingle Bells: 102 notes 6 wrong furthest off 9 cents 8 ms length 81 ms peak 0.167 loudness -29.3 loudest -27.8 plays 40 s 10: heard E5 at 3.79 for 1.19, written E5 at 3.79 for 1.26; 36: heard E5 at 13.90 for 1.19, written E5 at 13.89 for 1.26; 50: heard C5 at 18.95 for 1.19, written C5 at 18.95 for 1.26; 61: heard E5 at 24.00 for 1.19, written E5 at 24.00 for 1.26; 87: heard E5 at 34.11 for 1.18, written E5 at 34.11 for 1.26; 101: heard C5 at 39.16 for 1.19, written C5 at 39.16 for 1.26
+Deck the Halls: 136 notes 0 wrong furthest off 10 cents 8 ms length 46 ms peak 0.192 loudness -29.5 loudest -28.1 plays 44 s 
+We Wish You a Merry Christmas: 108 notes 0 wrong furthest off 10 cents 8 ms length 50 ms peak 0.177 loudness -29.9 loudest -28.2 plays 33 s 
+God Rest Ye Merry: 134 notes 5 wrong furthest off 9 cents 8 ms length 75 ms peak 0.170 loudness -29.5 loudest -28.1 plays 55 s 13: heard E5 at 4.65 for 1.00, written E5 at 4.64 for 1.07; 27: heard E5 at 10.36 for 1.00, written E5 at 10.36 for 1.07; 80: heard E5 at 31.79 for 1.00, written E5 at 31.79 for 1.07; 94: heard E5 at 37.51 for 1.00, written E5 at 37.50 for 1.07; 133: heard A4 at 53.22 for 1.01, written A4 at 53.21 for 1.07
+When the Saints: 96 notes 16 wrong furthest off 10 cents 8 ms length 79 ms peak 0.175 loudness -29.5 loudest -28.0 plays 60 s 3: heard G5 at 0.92 for 1.15, written G5 at 0.92 for 1.22; 7: heard G5 at 3.37 for 1.15, written G5 at 3.37 for 1.22; 15: heard D5 at 8.27 for 1.15, written D5 at 8.27 for 1.22; 24: heard F5 at 13.47 for 1.46, written F5 at 13.47 for 1.53; 31: heard C5 at 18.07 for 1.15, written C5 at 18.06 for 1.22; 35: heard G5 at 20.52 for 1.15, written G5 at 20.51 for 1.22
+Daisy, Daisy: 102 notes 22 wrong furthest off 10 cents 8 ms length 115 ms peak 0.167 loudness -29.7 loudest -28.1 plays 63 s 1: heard E5 at 0.99 for 0.91, written E5 at 0.98 for 0.98; 2: heard C5 at 1.96 for 0.91, written C5 at 1.96 for 0.98; 3: heard G4 at 2.94 for 0.91, written G4 at 2.93 for 0.98; 9: heard G4 at 5.88 for 1.86, written G4 at 5.87 for 1.96; 10: heard D5 at 7.83 for 0.92, written D5 at 7.83 for 0.98; 12: heard E5 at 9.79 for 0.92, written E5 at 9.78 for 0.98
+Auld Lang Syne: 56 notes 4 wrong furthest off 10 cents 8 ms length 94 ms peak 0.184 loudness -29.5 loudest -27.5 plays 34 s 13: heard A5 at 6.73 for 1.48, written A5 at 6.72 for 1.55; 27: heard C5 at 15.01 for 1.46, written C5 at 15.00 for 1.55; 41: heard A5 at 23.28 for 1.48, written A5 at 23.28 for 1.55; 55: heard C5 at 31.56 for 1.46, written C5 at 31.55 for 1.55
+Jingle Bells against the music box's own: the first 51 notes the same
+Deck the Halls against the music box's own: the first 34 notes the same
+We Wish You a Merry Christmas against the music box's own: the first 30 notes the same
+CTH1 102s errors 0
+CTH1 102s PROBLEMS 1 warning sharper: strips could not be checked
