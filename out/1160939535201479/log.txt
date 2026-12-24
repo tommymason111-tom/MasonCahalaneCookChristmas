@@ -1,3 +1,4 @@
 h1-iphone 8s old in
 h1-iphone 11s SAYS sharper: strips could not be checked
 h1-iphone 28s new in
+h1-iphone 66s park {"old":{"x":0,"z":9.5,"npc":null,"cast":8,"bar":null,"tris":2,"calls":1},"new":{"x":0,"z":9.5,"npc":["len"],"cast":8,"bar":"away","tris":2,"calls":1}}
