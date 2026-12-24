@@ -20,3 +20,12 @@ PM_qt 43s    +7856 ms: 78 ms step, sent nothing big
 PM_qt 43s    +7856 ms: 78 ms step, sent nothing big
 PM_qt 43s    +8156 ms: 73 ms step, sent nothing big
 PM_qt 43s    came in, after the press: lisa -0.5, joan -0.1, charli 0.4, karen 0.5, paul 0.6, michael 0.7, sophie 0.8, jimmy 0.9
+PM_qt 62s visit 3: ready at 6531 ms, pressed -494 ms on, everybody in at 494 (from the press), sent before ready 141 MB, between ready and the press 0 MB, in the 12 s after 169 MB, longest step 100 ms, over 60: 5, longest task 111
+PM_qt 62s    +5089 ms: 100 ms step, sent nothing big
+PM_qt 62s    +6363 ms: 65 ms step, sent nothing big
+PM_qt 62s    +6361 ms: 66 ms step, sent nothing big
+PM_qt 62s    +9323 ms: 64 ms step, sent nothing big
+PM_qt 62s    +10975 ms: 69 ms step, sent nothing big
+PM_qt 62s    came in, after the press: lisa -0.8, joan -0.4, charli -0.1, karen 0.2, paul 0.3, michael 0.3, sophie 0.4, jimmy 0.5
+PM_qt 62s    marks {"photos":2861,"ready":6531,"family":4994,"in-lisa":4995,"in-joan":5259,"in-charli":5572,"in-karen":5911,"in-paul":6186,"in-michael":6285,"in-sophie":6353,"in-jimmy":6436,"photos-late":6520,"details":6522,"all-in":6531}
+PM_qt 62s PROBLEMS 1 warning sharper: strips could not be checked
