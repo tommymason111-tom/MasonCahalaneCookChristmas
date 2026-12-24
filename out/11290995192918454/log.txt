@@ -4,3 +4,5 @@ ck-five2 109s round 1 ["collect",4] ["🏠 Menu",null,"off",0,3,false] errors 0
 ck-five2 110s after 1 {"heap":532,"geo":442,"tex":224,"prog":165,"kids":580,"dom":2398,"bodies":185}
 ck-five2 150s round 2 ["ramp",8] ["🏠 Menu",false,"off",0,3,false] errors 0
 ck-five2 151s after 2 {"heap":539,"geo":482,"tex":240,"prog":169,"kids":579,"dom":2398,"bodies":185}
+ck-five2 192s round 3 ["run",8] ["🏠 Menu",false,"off",0,3,false] errors 0
+ck-five2 193s after 3 {"heap":540,"geo":518,"tex":251,"prog":170,"kids":581,"dom":2398,"bodies":185}
