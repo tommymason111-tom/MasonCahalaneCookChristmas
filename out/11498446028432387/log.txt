@@ -1,0 +1,5 @@
+FEETm 60s ready true cops true in 34425 ms
+FEETm 62s on foot true
+FEETm 71s ramp -40 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":5.59,"who":"the armoured van","inside":0,"pictures":1200,"shots":56,"knocks":[],"up":0,"y":1.6}
+FEETm 76s ramp -6 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":5.58,"who":"the armoured van","inside":0,"pictures":1200,"shots":57,"knocks":[],"up":0,"y":1.6}
+FEETm 77s PROBLEMS 1 warning sharper: strips could not be checked
