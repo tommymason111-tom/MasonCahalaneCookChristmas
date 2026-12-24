@@ -1,0 +1,7 @@
+ldAiphone 16s first ready 4923 in 7024 MB by then 1.9 MB after 9 s 1.9 325 files [] {"three.module.js":1.3}
+ldAiphone 16s heap 408
+ldAiphone 30s second ready 3751 in 5086 MB by then 1.9 MB after 9 s 1.9 311 files [] 
+ldAiphone 30s heap 789
+ldAiphone 44s third ready 3532 in 5006 MB by then 1.9 MB after 9 s 1.9 318 files [] 
+ldAiphone 44s heap 436
+ldAiphone 44s PROBLEMS 1 warning sharper: strips could not be checked
