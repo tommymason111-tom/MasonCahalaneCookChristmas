@@ -15,8 +15,8 @@ const AT = {
   // (Nan's new house: on the end wall between the telly and the curtains; the ball's under the big beam along the top of the roof)
   'Sandy Bay': { btn: [8.974, 2.02, -0.29, -Math.PI / 2], ball: { x: 6.55, y: 3.07, z: -1.1, top: 3.955 }, room: { x0: 4.14, x1: 8.98, z0: -4.92, z1: 2.72 },
     planes: [[0, -1, 0, -0.67], [1, 0, 0, 8.97], [-1, 0, 0, -4.145], [0, 0, 1, 2.715], [0, 0, -1, 4.915], [0, 3.865, 1.2, 3.865 * 4.14 - 1.2 * 1.1], [0, 3.865, -1.2, 3.865 * 4.14 + 1.2 * 1.1]] },
-  // (Tewkes Road: by the light switch on the way through to the kitchen; the ball's over the coffee table, clear of the paper chains)
-  'Tewkes Road': { btn: [-1.27, 1.38, -6.926, 0], ball: { x: -3.19, y: 2.05, z: -3.05, top: 2.396 }, room: { x0: -5.3, x1: -0.51, z0: -6.93, z1: -0.58 },
+  // (Tewkes Road: on the bare bit of wall over the little table, right of the kitchen doorway, where you can see it from the sofa; the ball's over the coffee table, clear of the paper chains)
+  'Tewkes Road': { btn: [-1.12, 1.4, -5.606, 0], ball: { x: -3.19, y: 2.05, z: -3.05, top: 2.396 }, room: { x0: -5.3, x1: -0.51, z0: -6.93, z1: -0.58 },
     planes: [[0, -1, 0, -0.02], [1, 0, 0, -0.515], [-1, 0, 0, 5.295], [0, 0, 1, -0.585], [0, 0, -1, 6.925], [0, 1, 0, 2.395]] },
 };
 const SPOTS = 96, TAU = Math.PI * 2, DISCO = [0xff2f9e, 0x2fa8ff, 0xffb52a, 0x9b4dff, 0x2fe07a, 0xff4a3a].map(c => new THREE.Color(c)), WHITE = new THREE.Color(1, 1, 1), clamp = THREE.MathUtils.clamp, ease = (x) => x * x * (3 - 2 * x), rnd = (a, b) => a + Math.random() * (b - a), pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -31,7 +31,7 @@ export default class Party {
     this.button(); await this.E.ready(this.btn); if (this.gone) return; this.makeBall(); await new Promise(r => setTimeout(r, 30)); if (this.gone) return; this.makeSpots();
     for (const o of [this.rig, this.spots]) { o.visible = true; const p = this.E.ready(o); o.visible = false; await p; if (this.gone) return; }
     const Z = A.room, lights = (g.room.kitLights && g.room.kitLights.lights) || []; this.lounge = lights.filter(L => { const p = L.l.position; return !L.flicker && !L.only && p.x > Z.x0 - 0.3 && p.x < Z.x1 + 0.3 && p.z > Z.z0 - 0.3 && p.z < Z.z1 + 0.3; }); this.amb = g.scene.children.find(o => o.isAmbientLight);
-    this.press = new Press(g.room, { at: new THREE.Vector3(A.btn[0], A.btn[1], A.btn[2]).addScaledVector(this.out, 0.012), out: this.out, r: 0.078, deep: 0.036, reach: 3.2, live: () => !this.E.calm, on: () => this.hit() });
+    this.press = new Press(g.room, { at: new THREE.Vector3(A.btn[0], A.btn[1], A.btn[2]).addScaledVector(this.out, 0.012), out: this.out, r: 0.078, deep: 0.036, reach: 3.2, player: g.player, live: () => !this.E.calm, on: () => this.hit() });
   }
 
   // ---------------------------------------------------------------- the button
