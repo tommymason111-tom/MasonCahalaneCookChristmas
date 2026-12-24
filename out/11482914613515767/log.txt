@@ -1,0 +1,12 @@
+phS 17s in [0.85,"lisa,joan,charli,karen,paul,michael,sophie,jimmy",[0.14999999999999858,7.950000000000003]]
+phS 24s scanner tapped {"x":215,"y":377,"over":"CANVAS"}
+phS 25s got ["Lisa's scanner",["BEEP","BEEP","flex",339,632,38]]
+phS 25s to them 0
+phS 25s joan tapped {"x":223,"y":364,"over":"CANVAS"}
+phS 26s after [["joan",1]]
+phS 26s paul tapped {"x":68,"y":326,"over":"CANVAS"}
+phS 26s after [["joan",1],["paul",1]]
+phS 26s lisa tapped {"x":357,"y":347,"over":"CANVAS"}
+phS 26s after [["joan",1],["paul",1],["lisa",1]]
+phS 26s joan tapped {"x":217,"y":330,"over":"CANVAS"}
+phS 26s after [["joan",2],["paul",1],["lisa",1]]
