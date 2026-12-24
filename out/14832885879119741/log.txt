@@ -1,0 +1,6 @@
+ao_iphone_tewkes 20s kinds in: 1 2 4 stage 9
+ao_iphone_tewkes 20s   kind 1 knocked: ms 25 own 6 drawing 20,  | shapes 1 | shaders 127:depth,highp,srgb-lin things128:lambert,highp,srgb,f
+ao_iphone_tewkes 20s kind 1 : quiet pictures most 18, getting ready 0 pictures, most 0; the knock 16.7 + its picture 25 = 42 ms
+ao_iphone_tewkes 20s kind 4 : quiet pictures most 16, getting ready 0 pictures, most 0; the knock 11.4 + its picture 14 = 25 ms
+ao_iphone_tewkes 20s kind 2 : quiet pictures most 26, getting ready 0 pictures, most 0; the knock 6.3 + its picture 13 = 19 ms
+ao_iphone_tewkes 20s PROBLEMS 1 warning sharper: strips could not be checked
