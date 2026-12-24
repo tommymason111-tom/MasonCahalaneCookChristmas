@@ -132,4 +132,6 @@ TO=500 DEV=quest t treevr $S/thg/t_ct_tree.js treevr vr
 TO=500 DEV=iphone t treeph $S/thg/t_ct_tree.js treeph
 TO=500 DEV=quest t blindsvr $S/thg/t_ct_blinds.js blindsvr vr
 TO=500 DEV=iphone t blindsph $S/thg/t_ct_blinds.js blindsph
+TO=600 DEV=quest t bingovr $S/thg/t_ct_bingo.js bingovr vr
+TO=600 DEV=iphone t bingoph $S/thg/t_ct_bingo.js bingoph
 wait; echo done > $O/all.txt
