@@ -1,1 +1,5 @@
 CTE1 1s SAYS Failed to load resource: the server responded with a status of 404 (Not Found)
+CTE1 4s SAYS THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+CTE1 5s {"cls":"keys","xm":true}
+CTE1 9s {"cls":"keys ready","xm":true}
+CTE1 9s no errors
