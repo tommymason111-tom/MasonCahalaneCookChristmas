@@ -107,10 +107,13 @@ function onSeat(r, A, n, J, len) {
     if (was > 0 && f <= 0) { const q = was / (was - f), e = top - (A[o - 2] + (A[o + 1] - A[o - 2]) * q); if (e > 0) { const g = e / (q * q + (1 - q) * (1 - q)); A[o + 1] += g * q; if (m % J > 1) A[o - 2] += g * (1 - q); } }
     was = f; }
 }
+// (how far a dress goes with the legs instead of hanging from the waist is worked out from how far the thighs are lifted (C.sit, rig.js hemStep), and on a high bed they slope down: it hung as if they were
+// half stood up, and Sophie's stuck out in front of her. Sat down, it's at least as far as they're sat on it)
+const withLegs = (C) => { const v = [0, 0]; return { get 0() { return Math.max(v[0], C.sitK || 0); }, set 0(x) { v[0] = x; }, get 1() { return Math.max(v[1], C.sitK || 0); }, set 1(x) { v[1] = x; }, sat: true }; };
 // ... eased in as they come down on it, and out again as they get up: how far each point's moved (C.sitD, by way of C.sitE) follows where the seat puts it, so the skirt settles on the seat and slides off
 // it, and is never thrown there
 export function seatCloth(r, C, A, n, J, dt) {
-  const T = r.seatOn, t0 = T && T.on > 0 && r.mode !== 'ragdoll' ? Math.min(1, Math.max(0, 1 - (r.bob - T.bob - 0.02) / 0.23)) * Math.min(1, Math.max(0, 1 - (Math.hypot(r.root.x - T.x, r.root.z - T.z) - 0.1) / 0.3)) : 0; if (!t0 && !C.sitK) return;
+  const T = r.seatOn, t0 = T && T.on > 0 && r.mode !== 'ragdoll' ? Math.min(1, Math.max(0, 1 - (r.bob - T.bob - 0.02) / 0.23)) * Math.min(1, Math.max(0, 1 - (Math.hypot(r.root.x - T.x, r.root.z - T.z) - 0.1) / 0.3)) : 0; if (!t0 && !C.sitK) return; if (!C.sit.sat) C.sit = withLegs(C);
   const E = C.sitE || (C.sitE = new Float32Array(n * 3)), D = C.sitD || (C.sitD = new Float32Array(n * 3)), W = C.sitR || (C.sitR = new Float32Array(n * 3)), k = 1 - Math.exp(-15 * dt); let far = 0; W.set(A); if (t0) onSeat(r, A, n, J, C.rest); if (T.on > 0) T.on--;
   for (let o = 0; o < n * 3; o++) { E[o] += ((A[o] - W[o]) * t0 - E[o]) * k; D[o] += (E[o] - D[o]) * k; A[o] = W[o] + D[o]; far = Math.max(far, Math.abs(E[o]), Math.abs(D[o])); }
   C.sitK = t0 || far > 0.001 ? Math.max(1e-6, (C.sitK || 0) + (t0 - (C.sitK || 0)) * (1 - Math.exp(-4 * dt))) : 0;
