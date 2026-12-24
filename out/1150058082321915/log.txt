@@ -1,0 +1,10 @@
+psmichael,lisa 64s michael ready 7.88,6.06
+michael 0 NEVER: stage gone at 251.5919207081846,-125.20042788381768 want 5.536984014293196,8.776432314578827 state walk st off glide false t 0 down false
+michael 1 NEVER: stage walk at 253.44661058295495,-124.66717425439009 want 6.421378081304137,9.50265641250654 state idle st x glide false t 0 down false
+michael 2 NEVER: stage walk at 253.42218466728474,-125.35970651872418 want 5.381592784327639,11.620516162098816 state idle st x glide false t 0 down false
+lisa ready 7.86,6.04
+lisa 0 NEVER: stage gone at 256.91437839376704,-124.79988874781398 want 5.588409014293196,8.776432314578827 state idle st off glide false t 0 down false
+lisa 1 NEVER: stage walk at 256.35398198075217,-124.38781943024887 want 6.421378081304137,9.50265641250654 state idle st x glide false t 0 down false
+lisa 2 NEVER: stage walk at 256.35398198075217,-124.38781943024887 want 6.26,10.703012078581773 state idle st x glide false t 0 down false
+psmichael,lisa 64s errors 0
+psmichael,lisa 64s no errors
