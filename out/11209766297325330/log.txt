@@ -1,0 +1,2 @@
+ck-tex 67s ready true cops true in 28790 ms
+ck-tex 67s shots,loadMs,way,auto,step,pic

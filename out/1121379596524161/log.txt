@@ -1,0 +1,10 @@
+chof4 42s 66 START leaflets
+105 END leaflets
+165 START sprouts
+188 END sprouts
+346 START jumper
+381 END jumper
+{"looks":571,"chose":3,"started":3}
+sat 61% of the time
+charli too far off 568; jimmy too far off 568; karen too far off 547; sophie too far off 538; paul too far off 457; lisa FREE 381; michael sat(soon) anim idle lean life sit 366; joan FREE 335; lisa too far off 103; paul FREE 100; michael sat(soon) anim idle siplean life sit 88; joan sat life sit 86; joan too far off 80; lisa  walk life sit 39; michael too far off 30; sophie FREE 30; michael  walk life sit 24; joan  walk life talk 24; joan  walk life sit 16; joan  idle life talk 15; michael sat(soon) anim idle watchlean life sit 13; michael sat(soon) anim idle fullUplean life sit 12; michael sat(soon) anim idle cheerslean life sit 11; karen  idle life talk 10; michael sat(soon) anim idle yawnlean life sit 10; lisa  idle life talk 9; lisa  walk life none inactive 9; michael sat(soon) anim idle capTiplean life sit 8; lisa sat(soon) anim idle teddyShare life sit 8; karen FREE 7
+chof4 42s no errors
