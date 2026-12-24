@@ -3,3 +3,16 @@ ui3-insets 37s in tewkeshangry
 ui3-insets 63s hangry:job:pop:toast:ask:hold:hint job karen
 ui3-insets 64s   390x844 tr nh-gps nh-dzb nh-act hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint ask-yes ask-no
 ui3-insets 64s     OVER: hud-toast x hint 162x31 [16,307,374,391] [114,307,276,338] ; btn-jump* x ask-no* 56x6 [194,550,258,614] [202,502,298,556]
+ui3-insets 82s   375x667 tr nh-gps nh-dzb nh-act hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint ask-yes ask-no
+ui3-insets 82s     OVER: hud-toast x hint 162x31 [16,268,359,350] [107,268,268,299] ; btn-jump* x ask-no* 49x12 [179,393,243,457] [195,351,291,405]
+ui3-insets 85s   667x375 tr nh-gps nh-dzb nh-act hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint ask-yes ask-no
+ui3-insets 85s     OVER: nh-act* x xpop 64x43 [443,181,651,235] [160,148,507,224] ; hud-toast x btn-jump* 64x40 [260,52,595,141] [471,101,535,165] ; hud-toast x hint 155x31 [260,52,595,141] [253,60,414,91] ; xpop x btn-jump* 36x17 [160,148,507,224] [471,101,535,165]
+ui3-insets 87s   844x390 tr nh-gps nh-dzb nh-act hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint ask-yes ask-no
+ui3-insets 87s     OVER: nh-act* x xpop 20x36 [576,188,785,244] [248,148,596,224] ; hud-toast x btn-jump* 64x32 [348,52,725,141] [613,109,677,173] ; hud-toast x hint 155x31 [348,52,725,141] [341,60,503,91]
+ui3-insets 90s hangry:hold:dials:ask:toast 
+ui3-insets 91s   390x844 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump ask-yes ask-no
+ui3-insets 91s     OVER: btn-jump* x ask-no* 56x6 [194,550,258,614] [202,502,298,556]
+ui3-insets 93s   375x667 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump ask-yes ask-no
+ui3-insets 93s     OVER: btn-jump* x ask-no* 49x12 [179,393,243,457] [195,351,291,405]
+ui3-insets 95s   667x375 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump ask-yes ask-no
+ui3-insets 95s     OVER: hud-toast x btn-jump* 64x40 [260,52,595,141] [471,101,535,165]
