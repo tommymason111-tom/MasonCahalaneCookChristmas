@@ -1,0 +1,5 @@
+g2 9s 
+the kitchen head 0.00,1.72,1.16 handle -3.75,1.00,-10.79 out -3.67,1.21,-10.60 d 12.54 canReach false false loose null doors 
+the shower room basin head 0.00,1.72,1.16 handle -1.15,1.02,-9.57 out -1.06,0.95,-9.57 d 10.81 canReach false false loose null doors 
+a mug 0,-0.7207600551680988,0,0.6931846383713933 halfY 0.050533998757600784 object  
+g2 9s no errors
