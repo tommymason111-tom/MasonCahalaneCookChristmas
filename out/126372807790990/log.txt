@@ -1,0 +1,7 @@
+mr_iphone_tewkes 10s tommy roam: ready-made, 677 ms, key fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
+mr_iphone_tewkes 19s karen hangry: ready-made, 575 ms, key fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
+mr_iphone_tewkes 28s joan roam: ready-made, 758 ms, key fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
+mr_iphone_tewkes 36s jimmy fling: ready-made, 676 ms, key fin|map tewkes fling|165.1jb2b8e1ga78fs|a900865828.6b399e5c37.d07e221164
+mr_iphone_tewkes 44s lisa fling: ready-made, 669 ms, key fin|map tewkes fling|165.1jb2b8e1ga78fs|a900865828.6b399e5c37.d07e221164
+mr_iphone_tewkes 44s the ready-made map is used every time
+mr_iphone_tewkes 44s no errors
