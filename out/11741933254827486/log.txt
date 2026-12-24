@@ -16,3 +16,12 @@ ui1-insets 38s drive:toast:dials:hint driving true
 ui1-insets 38s   390x844 hud-pause hud-toast stick btn-eat btn-sit hint satnav
 ui1-insets 41s   375x667 hud-pause hud-toast stick btn-eat btn-sit hint satnav
 ui1-insets 43s   667x375 hud-pause hud-toast stick btn-eat btn-sit hint satnav
+ui1-insets 45s   844x390 hud-pause hud-toast stick btn-eat btn-sit hint satnav
+ui1-insets 46s drive:chase:toast driving true
+ui1-insets 47s   390x844 hud-pause hud-toast stick btn-eat btn-sit satnav
+ui1-insets 48s   375x667 hud-pause hud-toast stick btn-eat btn-sit satnav
+ui1-insets 50s   667x375 hud-pause hud-toast stick btn-eat btn-sit satnav
+ui1-insets 51s   844x390 hud-pause hud-toast stick btn-eat btn-sit satnav
+ui1-insets 52s PROBLEMS 3 warning sharper: strips could not be checked
+   bar:making:toast:ask:dials 375x667 2 over
+   bar:making:toast:ask:dials 844x390 1 over
