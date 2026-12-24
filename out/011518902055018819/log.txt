@@ -1,0 +1,5 @@
+STORY 21s ready true cops true in 9791 ms
+STORY 23s {"phase":"on","stage":"go","nav":["Nan's house"],"said":["  todo: GET THE FAMILY · follow the sat nav to Nan's","go: 🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family"]}
+STORY 23s {"stage":"collect","fam":"joan:come 6.1,-0.3 idle | lisa:wait 6.9,1.9 idle | charli:wait 6.8,0.9 idle | karen:wait 6.1,0.6 idle | sophie:wait 4.3,0.0 walk | jimmy:wait 7.9,-2.3 idle | paul:wait -6.6,1.9 walk | michael:wait 5.5,-3.8 walk","said":["collect: Get everyone in the car! They'll come out to you, or GRAB them and drag them","  todo: GET EVERYONE IN THE CAR · 0 of 8","      joan: Whose car's that, darling? It's very nice."]}
+STORY 24s {"stage":"run","fam":"joan:IN seat | lisa:IN seat | charli:IN seat | karen:IN wedge | sophie:IN lap | jimmy:IN boot | paul:IN boot | michael:IN seat"}
+STORY 26s {"wait":3,"stage":"run","set":true,"up":true,"nav":["Escape ramp 84,-40"],"said":["run: 🚀 THERE IT IS! Straight up it, and don't stop!","      karen: No. No no no. NO."]}
