@@ -1,0 +1,6 @@
+// two last looks: the mop where it stands, and it's still where it should be; Teddy's hole
+module.exports = async ({ pg, log, place, save }) => { const r = await pg.evaluate(() => { const A = XM.game.extras.by.shiny; window.__A = A; return { mop: A.things.map(t => t.e.mesh.position.toArray().map(v => +v.toFixed(3))), live: A.live }; }); log(JSON.stringify(r));
+  save('touch_mop_' + place, await pg.evaluate(() => { for (const q of XM.game.cast) q.rag.mesh.visible = false; const p = __A.e.mesh.position; return place => 0, SNAP([p.x - 1.5, __A.base + 1.6, p.z + 0.35], [p.x, __A.base + 1.0, p.z], 60, 900, 900); }));
+  save('touch_mop2_' + place, await pg.evaluate(() => { for (const q of XM.game.cast) q.rag.mesh.visible = false; const p = __A.e.mesh.position; return SNAP([p.x - 0.25, __A.base + 1.6, p.z + 1.1], [p.x + 0.12, __A.base + 1.2, p.z], 50, 900, 900); }));
+  const d = await pg.evaluate(async () => { const D = XM.game.extras.by.dig; for (let i = 0; i < 200 && !D.live; i++) await SIM(0.1); const s = D.spot(); D.H.set(s.x, D.floor(s.x, s.z), s.z); D.place(); D.k = 1; D.size(); window.__D = D; return [s.x, s.z]; }); log(JSON.stringify(d));
+  save('touch_hole_' + place, await pg.evaluate(() => { const H = __D.H; __D.hole.visible = true; return SNAP([H.x + 1.1, H.y + 1.5, H.z + 1.1], [H.x, H.y, H.z], 45, 900, 700); })); };
