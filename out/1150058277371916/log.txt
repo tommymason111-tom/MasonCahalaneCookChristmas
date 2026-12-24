@@ -1,0 +1,10 @@
+pssophie,paul 64s sophie ready 7.87,6.06
+sophie 0 NEVER: stage gone at 257.92065755164913,-125.96457175878832 want 5.536984014293196,8.776432314578827 state idle st off glide false t 0 down false
+sophie 1 NEVER: stage walk at 247.8229319280767,-115.58431774065133 want 6.421378081304137,10.631066487025604 state walk st x glide false t 0 down false
+sophie 2 NEVER: stage walk at 247.8229319280767,-115.58431774065133 want 5.466437843112314,11.620516162098816 state walk st x glide false t 0 down false
+paul ready 7.85,6.06
+paul 0 NEVER: stage gone at 257.78113087517727,-120.70900864265475 want 5.588409014293196,8.776432314578827 state idle st off glide false t 0 down false
+paul 1 NEVER: stage walk at 256.2505027826775,-120.09371975097199 want 6.363147387698832,10.720609869743754 state idle st x glide false t 0 down false
+paul 2 NEVER: stage walk at 256.0031404344871,-119.78739170998043 want 6.033180864013808,11.016074325838478 state walk st x glide false t 0 down false
+pssophie,paul 64s errors 0
+pssophie,paul 64s no errors

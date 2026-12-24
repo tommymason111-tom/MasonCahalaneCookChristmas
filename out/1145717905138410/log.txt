@@ -1,8 +1,0 @@
-XPR 13s open
-XPR 15s CON sharper: strips could not be checked
-XPR 19s CON sharper: strips could not be checked
-XPR 70s {"out":["0: 17.2,4.6 y 0 road 2.1 clear 2.1 into 0 beside true homes 7 seen true blocks 1 you 18.5,6.5","1: -28,-22.6 y 0 road 1.75 clear 1.86 into 0 beside true homes 8 seen true blocks 1 you -29.3,-24.5","2: -123.6,27.6 y 0 road 1.21 clear 1.21 into 0 beside true homes 5 seen true blocks 4 you -122.68,29.71","3: -254.3,70.46 y 0 road 0.39 clear 6.35 into 0.35 beside true homes 0 seen true blocks 4 you -252.1,69.02","4: -254.53,71.69 y 0 road 0.08 clear 6.35 into 0.35 beside true homes 0 seen true blocks 4 you -252.44,70.88"]}
-XPR 84s by true button RIDE on true button GET OFF eye 1.31 dream off ROAD 15,30,50,74,91,97,97,97,97 top 96.52 T 3.22 flames true dial 97 GRASS 26,51,80,97 top 96.52 T 3.22 flames true HALF 19,14,14 top 21.03 T 1.5 flames false BACK -10,-10 top 0 T 1.5 flames false RANDOM 70 s: went 210.33 m, worst into 0.02 longest still 0.13 fastest 49.12 at 69.31 -0.94 dream off OFF true stood 68.14 1.57 -0.72 scooter 68.77 -0.08 lift 0 counts 453/343/26490 456/348/26518 flames false dial false walked 2.88 QUIT at 9.92 home 17.2 4.6 on false counts 453/343/26490 P.drive false SECRET before true during  false after false 
-XPR 84s SAID ["🔥 | Souped-up scooter! | Keep going flat out: nothing in the park's faster","🏁 | FLAT OUT! | 96 miles an hour on a mobility scooter","🔥 | Souped-up scooter! | "]
-XPR 84s CLOSED riding true: cars 8 -> 3, blockers 453 -> 439, left in the scene 0, driving false
-XPR 84s PROBLEMS 2 warning sharper: strips could not be checked
