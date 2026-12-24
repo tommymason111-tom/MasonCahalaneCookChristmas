@@ -2,7 +2,7 @@
 const kit = require('../floorw/kit2.js'), fs = require('fs'), src = (f) => fs.readFileSync(__dirname + '/' + f, 'utf8');
 const body = (t, a, b) => { const i = t.indexOf(a), j = t.indexOf(b, i); if (i < 0 || j < 0) throw new Error('not found: ' + a.slice(0, 40)); return t.slice(i, j); };
 const POOLF = '(' + body(src('t_npc_pool.js'), 'async (pics) => {', ', pics).catch') + ')', FLING = '(' + body(src('t_npc_fling.js'), 'async (id) => {', ', id).catch') + ')';
-module.exports = async (o) => { const { log, args } = o, pics = args[1] === 'pics', pg = await kit.open({ ...o, place: 'sandybay' }); pg.on('pageerror', e => log('PAGE ERROR', String(e.stack || e).slice(0, 400))); pg.on('console', m => { if (/neighbour|Error/i.test(m.text())) log('CONSOLE', m.text().slice(0, 300)); });
+module.exports = async (o) => { fs.mkdirSync('/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/npcw/pics', { recursive: true }); const { log, args } = o, pics = args[1] === 'pics', pg = await kit.open({ ...o, place: 'sandybay' }); pg.on('pageerror', e => log('PAGE ERROR', String(e.stack || e).slice(0, 400))); pg.on('console', m => { if (/neighbour|Error/i.test(m.text())) log('CONSOLE', m.text().slice(0, 300)); });
   await pg.exposeFunction('__shot', async (n, d) => { fs.writeFileSync(process.env.SX + '/npcw/pics/p_' + n + '.jpg', Buffer.from(d.split(',')[1], 'base64')); log('picture ' + n); });
   const run = (f, a) => pg.evaluate(`(${f})(${JSON.stringify(a)}).catch(e => ({ fail: String(e.stack || e).slice(0, 600) }))`).catch(e => ({ lost: String(e).slice(0, 300) }));
   log('POOL ' + JSON.stringify(await run(POOLF, pics)));
