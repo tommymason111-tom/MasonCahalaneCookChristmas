@@ -1,0 +1,5 @@
+dbg2 8s no g -1.1 true
+dbg2 8s no g 13.5 true
+dbg2 8s no g -14.2 true
+dbg2 8s no g 13.3 true
+dbg2 8s no errors
