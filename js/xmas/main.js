@@ -507,6 +507,7 @@ const touch = useTouch({
     const td = teddy ? teddy.rayHit(ray) : Infinity;
     if (td < bd) { if (!teddy.play.tap(td > reach)) touch.hint('Get closer to Teddy!'); return; }
     if (room.doorTap && room.doorTap(ray, Math.min(bd, reach))) return;      // (a door you can open: the sheds', the fridge's)
+    if (room.park && room.park.club && room.park.club.pool && room.park.club.pool.tap(ray, Math.min(bd, reach + 1.6))) return;      // (a shot at the clubhouse's pool table: levels/clubpool.js)
     if (driving && canDrive() === true && driving.tap(ray, Math.min(bd, reach))) return;      // (one of the family's cars: in you get)
     // a loose prop (a mug, a photo frame, a cushion) nearer than anything else: pick it up
     const lh = loose && SEL.mode !== 'fling' ? loose.rayHit(ray, Math.min(bd, 6)) : null;
@@ -909,7 +910,7 @@ function frame(simDt) {
   updateCast(dt);
   if (npc) npc.update(dt); else if (!npcAsked && XM.allIn && SEL.mode === 'roam') wakeNpc();
   if (life) life.update(dt);
-  if (loose) loose.update(dt);
+  if (loose) loose.update(dt); if (room.park && room.park.club && room.park.club.pool) room.park.club.pool.play(dt, player, touch.hint);
   if (carrier) carrier.update(dt);
   if (dt > 0) { runSpeed += (Math.min(8, Math.hypot(player.head.x - _lastHead.x, player.head.z - _lastHead.z) / dt) - runSpeed) * Math.min(1, dt * 6); _lastHead.copy(player.head); }
   // nobody walks through anybody (or you). Whoever's in the middle of something with you stands their ground: it's the other one goes round,
