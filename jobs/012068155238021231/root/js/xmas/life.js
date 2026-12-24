@@ -21,6 +21,7 @@ import { fitSeats } from '../seating.js';
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
 const _v2 = new THREE.Vector2();
+const _up = { x: 0, z: 0 }, UP = [0.7, 0, 0.35, 0.5, 0.35, -0.5, 0, 0.6, 0, -0.6, -0.35, 0.6, -0.35, -0.6, -0.75, 0];      // (getting up: ahead of the seat and to its side, metres)
 // who'd hug whom (both ways)
 const HUGS = [['lisa', 'karen'], ['joan', 'tommy'], ['joan', 'charli'], ['joan', 'sophie'], ['joan', 'jimmy'], ['joan', 'karen'], ['joan', 'lisa'], ['karen', 'charli'], ['karen', 'tommy'], ['lisa', 'sophie'], ['lisa', 'jimmy']];
 // the parts of a house nobody wanders off to on their own (the road, the front, the drive, the bathroom, the bedrooms...)
@@ -67,11 +68,20 @@ export class Life {
     if (c.seated && L.k === 'sit') this.standUp(c);
     c.faceYaw = null; c.life = { k: 'none', until: 0 };
   }
+  // where somebody gets up to: the floor in front of the seat, or if there's a table or a bar there, whichever side of the seat there's room. (It was always the nearest clear floor to the front, which with
+  // a table in the way was the far side of it: they went up out of a bar stool and two metres straight through the breakfast bar in under a second, their feet left behind)
+  upTo(s) {
+    const nav = this.g.room.nav, sn = Math.sin(s.yaw), cs = Math.cos(s.yaw), o = _up; o.x = s.x + sn * 0.7; o.z = s.z + cs * 0.7; if (!nav) return o; let best = 1e9; const y0 = this.g.room.floorAt ? this.g.room.floorAt(s.x, s.z) : 0;
+    for (let i = 0; i < UP.length; i += 2) { const k = nav.nearestFree(s.x + sn * UP[i] + cs * UP[i + 1], s.z + cs * UP[i] - sn * UP[i + 1]); if (k < 0) continue; const p = nav.center(k, _v2), dx = p.x - s.x, dz = p.y - s.z, d = Math.hypot(dx, dz), on = dx * sn + dz * cs;
+      let w = d + Math.max(0, -on) * 0.8; if (w >= best) continue;      // (straight up and forwards is best; backwards, over the back of the chair, only when there's nothing else)
+      for (const b of this.g.room.blockers) { if (Math.max(s.x, p.x) < b.x0 || Math.min(s.x, p.x) > b.x1 || Math.max(s.z, p.y) < b.z0 || Math.min(s.z, p.y) > b.z1 || (b.y1 ?? 9) < y0 + 0.3 || (s.x > b.x0 && s.x < b.x1 && s.z > b.z0 && s.z < b.z1)) continue; for (let t = 0.2; t < 1; t += 0.1) { const x = s.x + dx * t, z = s.z + dz * t; if (x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1) w += (b.y1 ?? 9) > y0 + 1.3 ? 0.6 : 0.25; } if (w >= best) break; }
+      if (w < best) { best = w; o.x = p.x; o.z = p.y; } if (!i && w < 0.8) break; }      // (clear straight ahead: no need to look further)
+    return o;
+  }
   standUp(c) {
     const L = c.life, s = L && L.seat; if (!s) { c.seated = false; return; }
-    let x = s.x + Math.sin(s.yaw) * 0.7, z = s.z + Math.cos(s.yaw) * 0.7; const nav = this.g.room.nav;
-    if (nav) { const k = nav.nearestFree(x, z); if (k >= 0) { const p = nav.center(k, _v2); x = p.x; z = p.y; } }
-    c.seated = false; c.faceYaw = null; c.glide = { x0: c.rag.root.x, z0: c.rag.root.z, x, z, y0: c.rag.yaw, yaw: s.yaw, t: c.motion ? -0.26 : 0, dur: 0.9 };      // (ANTICIPATION: the trunk tips forward over the feet before the hips leave the seat: motion.js)
+    const u = this.upTo(s), x = u.x, z = u.z;
+    c.seated = false; c.faceYaw = null; c.glide = { x0: c.rag.root.x, z0: c.rag.root.z, x, z, y0: c.rag.yaw, yaw: s.yaw, t: c.motion ? -0.26 : 0, dur: Math.max(0.9, 1.15 * Math.hypot(x - s.x, z - s.z)) };      // (ANTICIPATION: the trunk tips forward over the feet before the hips leave the seat: motion.js)
     if (s.who === c) s.who = null;
   }
   // what next? (called when their last thing's run its time, or you've been stood on them a while)
