@@ -92,7 +92,7 @@ const SNOW_F = LIGHT + `
   void main() {
     vec3 v = cameraPosition - vW; float d = length( v ), near = 1.0 - smoothstep( 5.0, 18.0, d ), tr = vG.y; v /= d; vec2 q = vW.xz; float ice = smoothstep( 0.02, 0.10, vG.z );
     float e = 0.05, a = n3( vec3( q * 2.3, 1.0 ) ), h0 = a, hx = n3( vec3( ( q + vec2( e, 0.0 ) ) * 2.3, 1.0 ) ), hz = n3( vec3( ( q + vec2( 0.0, e ) ) * 2.3, 1.0 ) ); vec3 n = vN - vec3( hx - h0, 0.0, hz - h0 ) * ( 1.5 + 2.2 * tr ) * near * ( 1.0 - ice );
-    if ( near > 0.05 && ice < 0.5 ) { float f = n3( vec3( q * 13.0, 4.0 ) ), fx = n3( vec3( ( q + vec2( 0.012, 0.0 ) ) * 13.0, 4.0 ) ), fz = n3( vec3( ( q + vec2( 0.0, 0.012 ) ) * 13.0, 4.0 ) ); n -= vec3( fx - f, 0.0, fz - f ) * ( 0.7 + 2.6 * tr ) * near; } n = normalize( n );
+    if ( near > 0.05 && ice < 0.5 ) { mat2 T = mat2( 0.79, 0.61, - 0.61, 0.79 ); vec2 p = T * q * 9.0; vec3 o = vec3( p, p.x * 0.6 + p.y * 0.5 ); float f = n3( o ), fx = n3( o + vec3( 0.16, 0.0, 0.05 ) ), fz = n3( o + vec3( 0.0, 0.16, 0.05 ) ); vec2 g = vec2( fx - f, fz - f ) * T; n -= vec3( g.x, 0.0, g.y ) * ( 0.5 + 1.7 * tr ) * near; } n = normalize( n );
     vec3 c = mix( vec3( 0.86, 0.90, 0.97 ), vec3( 0.70, 0.77, 0.90 ), tr * 0.55 ) * ( 0.95 + 0.07 * a ); float ao = vG.x * ( 1.0 - 0.14 * tr );
     for ( int i = 0; i < 10; i ++ ) { vec4 S = uShade[ i ]; vec2 s = q - S.xy; float r2 = dot( s, s ); if ( r2 < S.z * S.z ) { float k = 1.0 - sqrt( r2 ) / S.z; ao *= 1.0 - S.w * k * sqrt( k ); } }
     float gk = 0.0; if ( uGreen.z > 0.0 ) { float r = length( q - uGreen.xy ) / 2.3, e2 = n3( vec3( q * 6.0, 2.0 ) ) * 0.3 + n3( vec3( q * 19.0, 5.0 ) ) * 0.2, g = uGreen.z * 1.45 - r - e2; gk = smoothstep( 0.0, 0.10, g ); if ( gk > 0.0 ) { float b = n3( vec3( q.x * 70.0, q.y * 34.0, 1.0 ) ), b2 = n3( vec3( q * 9.0, 8.0 ) ); c = mix( c, mix( vec3( 0.040, 0.095, 0.022 ), vec3( 0.200, 0.360, 0.085 ), b * 0.75 + 0.35 * b2 ) * ( 0.75 + 0.25 * smoothstep( 0.0, 0.5, g ) ), gk ); n = normalize( mix( n, vN + vec3( b - 0.5, 0.0, b2 - 0.5 ) * 0.7, gk ) ); } }
@@ -117,10 +117,10 @@ const SKY_F = LIGHT + `
 // footprints, laid on the snow
 const MARK_V = `attribute vec4 iP, iB; varying vec2 vU; varying vec4 vB; varying vec3 vW; void main() { float c = cos( iB.x ), s = sin( iB.x ); vec2 q = position.xy * vec2( iB.w, 1.0 ) * iP.w; q = mat2( c, - s, s, c ) * q; vU = position.xy * 2.0; vB = iB; vec4 w = vec4( iP.x + q.x, iP.y, iP.z + q.y, 1.0 ); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; if ( iB.z <= 0.003 ) gl_Position = vec4( 2.0, 2.0, 2.0, 1.0 ); }`;
 const MARK_F = LIGHT + `
-  varying vec2 vU; varying vec4 vB; varying vec3 vW;
+  varying vec2 vU; varying vec4 vB; varying vec3 vW; uniform vec4 uGreen;
   void main() { float r = length( vU ), k = vB.y, a = 0.0; vec3 c = vec3( 0.07, 0.12, 0.26 ); if ( r > 1.0 ) discard; float d = length( vW - cameraPosition );
     vec2 p = vU; if ( k > 1.5 && k < 2.5 ) { a = 1.0 - smoothstep( 0.30, 0.46, length( p * vec2( 1.0, 1.2 ) + vec2( 0.0, 0.25 ) ) ); for ( int i = 0; i < 4; i ++ ) { float t = ( float( i ) - 1.5 ) * 0.52; a = max( a, 1.0 - smoothstep( 0.13, 0.22, length( p - vec2( sin( t ) * 0.66, cos( t ) * 0.62 ) ) ) ); } } else if ( k > 2.5 ) { p.x = abs( p.x ) - 0.34; a = 1.0 - smoothstep( 0.20, 0.38, length( p * vec2( 1.0, 0.42 ) ) ); } else a = 1.0 - smoothstep( 0.62, 0.86, max( length( ( p - vec2( 0.0, 0.42 ) ) * vec2( 1.35, 1.7 ) ), 0.0 ) * step( - 0.05, p.y ) + length( ( p + vec2( 0.0, 0.55 ) ) * vec2( 1.7, 2.0 ) ) * step( p.y, - 0.05 ) );
-      a *= vB.z * 0.55 * ( 1.0 - smoothstep( 9.0, 16.0, d ) );
+      a *= vB.z * 0.55 * ( 1.0 - smoothstep( 9.0, 16.0, d ) ) * ( 1.0 - smoothstep( 0.0, 0.3, uGreen.z * 1.25 - length( vW.xz - uGreen.xy ) / 2.3 ) );
     if ( a < 0.01 ) discard; gl_FragColor = vec4( show( c ), a );
     #include <colorspace_fragment>
   }`;
@@ -179,7 +179,7 @@ export class Wood {
   // ---------------------------------------------------------------- while you're there
   arrive(x, z) { this.at.set(x, 0, z); const U = this.U; U.uLamp.value.set(LAMP[0] + x, ground(...LAMP) + 2.70, LAMP[1] + z, 1.9); U.uHome.value.set(DOOR[0] + x, ground(...DOOR) + 1.15, DOOR[1] + z - 0.55, 0.85); U.uGold.value.set(0, 0, 0, 0); U.uBloom.value = 0; U.uGreen.value.set(0, 0, 0, 0); for (const v of U.uShade.value) v.set(0, 0, 0, 0); for (const m of this.bloom) m.visible = false; this.mP.fill(0); this.mB.fill(0); this.marks = 0; this.gP.fill(0); this.gC.fill(0); for (const p of this.P) p.t = 0;
     for (const a of [...Object.values(this.mk.geometry.attributes), ...Object.values(this.gl.geometry.attributes)]) if (a.isInstancedBufferAttribute) a.needsUpdate = true;
-    this.halo(0, LAMP[0], ground(...LAMP) + 2.70, LAMP[1], 4.2, 0.62, 0.34, 0.13); this.halo(1, LAMP[0], ground(...LAMP) + 2.70, LAMP[1], 0.95, 0.95, 0.62, 0.26); this.halo(2, DOOR[0], ground(...DOOR) + 1.15, DOOR[1] - 0.35, 3.2, 0.26, 0.13, 0.045); for (const [i, m] of [[3, 1], [4, -1]]) { const a = LODGE[2], X = m * 0.74, Z = 1.2; this.halo(i, LODGE[0] + Math.cos(a) * X + Math.sin(a) * Z, ground(LODGE[0], LODGE[1]) + 0.60, LODGE[1] - Math.sin(a) * X + Math.cos(a) * Z, 1.1, 0.42, 0.20, 0.06); } }
+    this.halo(0, LAMP[0], ground(...LAMP) + 2.70, LAMP[1], 4.2, 0.50, 0.28, 0.11); this.halo(1, LAMP[0], ground(...LAMP) + 2.70, LAMP[1], 0.95, 0.95, 0.62, 0.26); this.halo(2, DOOR[0], ground(...DOOR) + 1.15, DOOR[1] - 0.35, 3.2, 0.26, 0.13, 0.045); for (const [i, m] of [[3, 1], [4, -1]]) { const a = LODGE[2], X = m * 0.74, Z = 1.2; this.halo(i, LODGE[0] + Math.cos(a) * X + Math.sin(a) * Z, ground(LODGE[0], LODGE[1]) + 0.60, LODGE[1] - Math.sin(a) * X + Math.cos(a) * Z, 1.1, 0.42, 0.20, 0.06); } }
   halo(i, x, y, z, s, r, g, b) { const o = i * 4, P = this.gP, C = this.gC; P[o] = x + this.at.x; P[o + 1] = y; P[o + 2] = z + this.at.z; P[o + 3] = s; C[o] = r; C[o + 1] = g; C[o + 2] = b; C[o + 3] = 0; }
   // somebody's shadow (up to ten, moved about), and a footprint: the oldest go as new ones come (kind: 1 a boot, 2 a paw, 3 a hoof)
   shade(i, x, z, size, k) { this.U.uShade.value[i].set(x + this.at.x, z + this.at.z, size * 0.5, k); }
