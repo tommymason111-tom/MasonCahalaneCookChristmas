@@ -1,0 +1,89 @@
+CHASE 39s on ready true police on foot 8 cars 5
+CHASE 39s 1 stolen: 54 pictures, own middle 12.0 1in20 35 worst 120; gap worst 189, over 50: 17
+CHASE 39s 2 driving: 482 pictures, own middle 11.6 1in20 21 worst 50; gap worst 229, over 50: 14
+CHASE 39s 3 five stars: 277 pictures, own middle 11.3 1in20 20 worst 28; gap worst 45, over 50: 0
+CHASE 39s in 814 pictures, own work by self time:
+    1083 updateMatrixWorld three.module.js:7811
+    419 texSubImage2D :0
+    342 multiplyMatrices three.module.js:6301
+    293 projectObject three.module.js:30184
+    208 uniformMatrix4fv :0
+    192 bindVertexArray :0
+    169 setProgram three.module.js:30647
+    156 traverseVisible three.module.js:7773
+    134 update three.module.js:13833
+    128 copyArray three.module.js:18358
+    113 Rig.hemStep rig.js:960
+    110 setFromRotationMatrix three.module.js:6967
+    110 WebGLRenderer.renderBufferDirect three.module.js:29609
+    108 getParameters three.module.js:20650
+    95 update rig.js:915
+    95 update character.js:480
+    90 needsUpdate three.module.js:15387
+    90 copy three.module.js:4066
+    86 frame main.js:894
+    78 setValue three.module.js:19240
+    77 build guns_true.js:19
+    75 setValueV3f three.module.js:18439
+    70 (anon) ragdoll.js:1942
+    68 copy three.module.js:3476
+    67 arraysEqual three.module.js:18344
+    65 updateMatrix three.module.js:7803
+    63 getBindingState three.module.js:15320
+    62 refreshUniformsCommon three.module.js:28060
+CHASE 39s between pictures:
+    9704 (program) :0
+    1611 getParameter :0
+    215 (idle) :0
+    200 getBufferSubData :0
+    151 mend folk.js:126
+    145 compressedTexSubImage2D :0
+    42 (garbage collector) :0
+    39 sharper sharper.js:20
+    35 cells beach_shapes.js:27
+    32 (anon) :0
+    29 list park_builds.js:53
+    27 now :0
+    27 texSubImage2D :0
+    22 thin guns_look.js:72
+    22 breathe guns.js:57
+    21 wasm-function[1] 00012d0e:1
+    19 requestAnimationFrame :0
+    16 lpTick menu.js:618
+    16 shape park_builds.js:54
+    15 sandPicture beach_shapes.js:28
+    14 v leap_shape.js:30
+    13 setTimeout :0
+    13 find stickers.js:19
+    13 blob :0
+    12 go main.js:173
+    12 shape things.js:80
+    11 setFromBufferAttribute three.module.js:4728
+    11 holeGeo dig.js:104
+    11 onDeviceFrame __iwer.js:6134
+    10 sand beach_shapes.js:129
+    10 fillRect :0
+    10 bumps beach_shapes.js:25
+    10 put :0
+    10 copyToChannel :0
+    8 load extras.js:31
+    8 (anon) piccache.js:107
+    8 fetch :0
+    8 distanceToSquared three.module.js:4513
+    8 denormalize three.module.js:532
+    8 fastPart geo.js:32
+CHASE 39s gap 229 (own 11) +6.5: 112 beach beach_shapes.js:216 | 62 load beach.js:27 | 58 load suitcase.js:23 | 41 seaPicture beach_shapes.js:29 | 35 cells beach_shapes.js:27 | 31 sandPicture beach_shapes.js:28 | 30 further beach_shapes.js:109 | 29 onDeviceFrame __iwer.js:6134 | 24 sand beach_shapes.js:129
+CHASE 40s gap 189 (own 120) +3.4: 123 onDeviceFrame __iwer.js:6134 | 116 onAnimationFrame three.module.js:27797 | 116 onAnimationFrame three.module.js:13612 | 114 frame main.js:894 | 114 tick main.js:187 | 42 update vrcomfort.js:62 | 42 comfortTick main.js:1095 | 39 update steal.js:31 | 39 update dream.js:52
+CHASE 40s gap 142 (own 19) +4.7: 74 sharper sharper.js:20 | 73 compressedTexSubImage2D :0 | 73 gl.<computed> chipload.js:18 | 29 onDeviceFrame __iwer.js:6134 | 26 (program) :0 | 18 frame main.js:894 | 18 tick main.js:187 | 18 onAnimationFrame three.module.js:27797 | 18 onAnimationFrame three.module.js:13612
+CHASE 40s gap 111 (own 10) +5.0: 44 shape park_builds.js:54 | 29 list park_builds.js:53 | 27 onDeviceFrame __iwer.js:6134 | 18 getParameter :0 | 15 (program) :0 | 10 WebGLRenderer.render three.module.js:29998 | 10 renderer.render stereo.js:87 | 9 frame main.js:894 | 9 tick main.js:187
+CHASE 40s gap 100 (own 45) +3.6: 71 onDeviceFrame __iwer.js:6134 | 46 onAnimationFrame three.module.js:27797 | 46 onAnimationFrame three.module.js:13612 | 45 frame main.js:894 | 45 tick main.js:187 | 36 renderer.render stereo.js:87 | 36 render look.js:136 | 28 WebGLRenderer.render three.module.js:29998 | 23 getParameter :0
+CHASE 40s gap 99 (own 10) +5.7: 48 compressedTexSubImage2D :0 | 48 gl.<computed> chipload.js:18 | 48 sharper sharper.js:20 | 23 onDeviceFrame __iwer.js:6134 | 14 (program) :0 | 13 getParameter :0 | 10 tick main.js:187 | 10 onAnimationFrame three.module.js:27797 | 10 onAnimationFrame three.module.js:13612
+CHASE 40s gap 71 (own 32) +4.5: 50 onDeviceFrame __iwer.js:6134 | 32 frame main.js:894 | 32 tick main.js:187 | 32 onAnimationFrame three.module.js:27797 | 32 onAnimationFrame three.module.js:13612 | 18 getParameter :0 | 17 (program) :0 | 8 WebGLRenderer.render three.module.js:29998 | 8 renderer.render stereo.js:87
+CHASE 40s gap 70 (own 7) +5.6: 34 onDeviceFrame __iwer.js:6134 | 26 getParameter :0 | 23 (program) :0 | 6 frame main.js:894 | 6 tick main.js:187 | 6 onAnimationFrame three.module.js:27797 | 6 onAnimationFrame three.module.js:13612 | 5 sharper sharper.js:20 | 4 getProgram three.module.js:30500
+CHASE 40s gap 70 (own 18) +5.1: 30 onDeviceFrame __iwer.js:6134 | 26 (program) :0 | 18 tick main.js:187 | 18 onAnimationFrame three.module.js:27797 | 18 onAnimationFrame three.module.js:13612 | 17 frame main.js:894 | 12 getParameter :0 | 6 tagTex wrap_shapes.js:24 | 6 load wrap.js:28
+CHASE 40s gap 69 (own 14) +4.9: 21 getBufferSubData :0 | 21 WebGLRenderer.readRenderTargetPixelsAsync three.module.js:31328 | 19 (program) :0 | 13 frame main.js:894 | 13 tick main.js:187 | 13 onAnimationFrame three.module.js:27797 | 13 onAnimationFrame three.module.js:13612 | 13 onDeviceFrame __iwer.js:6134 | 7 WebGLRenderer.render three.module.js:29998
+CHASE 40s gap 68 (own 24) +4.4: 19 (program) :0 | 16 onDeviceFrame __iwer.js:6134 | 13 (garbage collector) :0 | 11 ready guns.js:56 | 11 frame main.js:894 | 11 tick main.js:187 | 11 onAnimationFrame three.module.js:27797 | 11 onAnimationFrame three.module.js:13612 | 11 Fx guns_fx.js:60
+CHASE 40s gap 67 (own 16) +5.1: 25 onDeviceFrame __iwer.js:6134 | 24 (program) :0 | 16 frame main.js:894 | 16 tick main.js:187 | 16 onAnimationFrame three.module.js:27797 | 16 onAnimationFrame three.module.js:13612 | 9 getParameter :0 | 8 WebGLRenderer.render three.module.js:29998 | 8 renderer.render stereo.js:87
+CHASE 40s gap 66 (own 50) +10.7: 56 onDeviceFrame __iwer.js:6134 | 50 frame main.js:894 | 50 tick main.js:187 | 50 onAnimationFrame three.module.js:27797 | 50 onAnimationFrame three.module.js:13612 | 15 (program) :0 | 13 WebGLRenderer.render three.module.js:29998 | 13 renderer.render stereo.js:87 | 13 render look.js:136
+CHASE 40s gap 66 (own 12) +6.0: 31 load extras.js:31 | 31 load shiny.js:61 | 17 onDeviceFrame __iwer.js:6134 | 15 (program) :0 | 13 fvmop favours.js:37 | 12 frame main.js:894 | 12 tick main.js:187 | 12 onAnimationFrame three.module.js:27797 | 12 onAnimationFrame three.module.js:13612
+CHASE 40s PROBLEMS 1 warning sharper: strips could not be checked

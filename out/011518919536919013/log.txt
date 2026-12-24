@@ -1,0 +1,13 @@
+XTAP 14s in {"at":[1.47,0.64,-2.82],"phone":[-3.13,0.5275,-3.38]}
+XTAP 15s case tapped {"x":215,"y":361,"over":"CANVAS"}
+XTAP 15s went [true,"there",32]
+XTAP 15s walk 2.78
+XTAP 16s home tapped {"x":215,"y":363,"over":"CANVAS"}
+XTAP 16s back [false,"shut","0.00",true]
+XTAP 16s to phone ["0.52",null]
+XTAP 16s phone tapped {"x":215,"y":373,"over":"CANVAS"}
+XTAP 16s got ["Sophie's phone","SELFIE",339,632,38,"flex"]
+XTAP 16s SELFIE tapped {"x":357.99998474121094,"y":651}
+XTAP 16s come ["come","count",130,true]
+XTAP 17s snap ["done",56,true]
+XTAP 17s selfie again [true,"come"]
