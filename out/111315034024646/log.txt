@@ -1,1 +1,3 @@
 mem-pc-tewkes-roam-house 37s 0 {"MB":45.8,"buf":175.6,"els":3956,"jsl":86,"geo":447,"tex":233,"bodies":108,"joints":0,"items":30,"nodes":2734,"ls":37,"iv":3,"prog":101}
+mem-pc-tewkes-roam-house 63s 1 sandybay {"MB":80.1,"buf":369.6,"els":4132,"jsl":87,"geo":310,"tex":190,"bodies":108,"joints":0,"items":37,"nodes":2277,"ls":37,"iv":3,"prog":175}
+mem-pc-tewkes-roam-house 85s 2 tewkes {"MB":69.4,"buf":325.5,"els":4141,"jsl":87,"geo":366,"tex":178,"bodies":108,"joints":0,"items":30,"nodes":2503,"ls":37,"iv":3,"prog":187}
