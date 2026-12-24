@@ -1,0 +1,3 @@
+why_rd 9s in
+why_rd 30s {"count":1,"why":{"walking":4,"cooling off":18,"favour:lisa:offer":22,"too far":13,"speaking":12,"favour:karen:offer":22,"favour:joan:offer":22,"favour:paul:offer":22,"favour:michael:offer":22,"favour:charli:offer":22,"favour:sophie:offer":22,"favour:jimmy:do":60,"favour:teddy:do":39},"runs":["0 walking","1 cooling off","6 favour:lisa:offer","28 too far","32 speaking","33 favour:karen:offer","55 too far","60 speaking","62 favour:joan:offer","84 too far","88 speaking","89 favour:paul:offer","111 speaking","114 walking","117 favour:michael:offer","139 speaking","144 cooling off","145 favour:charli:offer","167 cooling off","171 favour:sophie:offer","193 cooling off","197 favour:jimmy:do","257 cooling off","261 favour:teddy:do"]}
+why_rd 30s no errors
