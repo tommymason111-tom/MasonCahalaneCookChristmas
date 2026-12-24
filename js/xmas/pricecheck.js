@@ -105,7 +105,7 @@ export class PriceCheck {
     if (this.next && (this.next.t -= dt) <= 0) { const n = this.next; this.next = null; if (n.c.rag.mesh && !n.c.down) n.c.say(n.text, n.pri || 4); }
     if ((this.tick -= dt) > 0) return; this.tick = 0.4; if (g.modeId === 'fling' || (g.dream && g.dream.on) || g.G.over) return;
     const h = D ? null : this.holding(); if (!h || h.key !== this.key) { this.key = h ? h.key : ''; this.heldT = 0; } else this.heldT += 0.4;
-    if (this.cool > 0) return; const c = g.who('paul'), R = this.T.radar; if (!c || !R.can(c) || R.c === c || c.state !== 'idle' || c.speakT > 0 || (c.habit && c.habit.d && c.habit.d.pair)) return; const d = R.dist(c);
+    if (this.cool > 0) return; const c = g.who('paul'), R = this.T.radar; if (!c || !R.can(c) || R.c === c || c.state !== 'idle' || c.talkIn || c.speakT > 0 || (c.habit && c.habit.d && c.habit.d.pair)) return; const d = R.dist(c);
     if (this.carT > 0 && this.slow && d < 9) { const L = CARS[this.car] || CARS.any, F = L.filter(q => !this.lines.includes(q[1])), q = F.length ? any(F) : any(L); this.lines.push(q[1]); this.carT = 0; this.tell(c, q, null, false); return; }
     if (!h || this.heldT < 1.2 || d > 2.7 || this.done.includes(h.key)) return; const m = R.mode; if (g.modeId === 'hangry' && m && h.key === m.want) return;      // (that's for Nan: no holding you up)
     if (Math.random() > 0.3 || !R.sees(c)) return; this.done.push(h.key); if (this.done.length > 5) this.done.shift(); const q = this.line(h.key, h.name); if (q) this.tell(c, q, h, !h.food);
