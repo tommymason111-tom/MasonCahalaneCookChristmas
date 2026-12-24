@@ -1,0 +1,20 @@
+CTC3 11s SAYS sharper: strips could not be checked
+CTC3 17s in {"club":"here","C":true,"parts":["darts","telly","chairs"],"ms":7521}
+CTC3 62s 
+chairs 41 {"chair":28,"bar stool":10,"stool":3} solids [2,1] grips ["carry"]
+in list true near 27
+taken ms 12 held true part true [1672,108] gone true
+down [7.18,0,9.13] y 0.004 out 0 part out false seat [7.18,0,9.13] 0.4 gone false moved true solid [[7.18,9.13,-0.97,0.47],[7.04,8.93,-0.97,0.9]]
+top there 0.47 top where it was 0.02
+neighbours ["olive","cyril","marge","queenie","clive","norman"]
+wall: furthest x 12.79 ended [12.24,0,11.09] 0
+thrown at cyril nearest 0.22 down? false ended [6.74,0,-7.58] they are [6.54,0.93,-5.98]
+marge's chair is movable false
+sat true its chair still to be had false
+on a table [10.2,0.75,7.9] gone true
+left outside [9.91,0,8.47] home [9.909999999999997,8.469999999999999]
+reset [9.91,0,4.75] [9.910000000000025,4.75] out 0 false false
+disposed holding one 0 false false 0 things 0
+SAID Queenie's had the chair back in
+CTC3 62s errors 0
+CTC3 62s PROBLEMS 1 warning sharper: strips could not be checked
