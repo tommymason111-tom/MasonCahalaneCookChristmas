@@ -1,0 +1,4 @@
+RIDE 25s ready true cops true in 10988 ms
+RIDE 25s {"NS":[],"cars":[["captur",-12.1,3.9],["ecosport",-3.7,8.6],["juke",4.7,8.6]]}
+RIDE 28s {"car":[1,8.6],"in":8}
+RIDE 28s [{"id":"joan","at":[17.3,-1.1],"car":[1,8.6],"gv":true,"mv":true,"auto":false,"bind":"attached","root":[17.3,-1.1],"G":[2.3,0.5,25.5],"M":[2.3,0.5,25.5],"par":"Scene","mpar":true,"fc":true,"count":null,"lay":1,"v":[1.16,0.7,8.36]},{"id":"karen","at":[19.1,-1.1],"car":[1,8.6],"gv":true,"mv":true,"auto":false,"bind":"attached","root":[19.1,-1.1],"G":[3.7,0.5,27.7],"M":[3.7,0.5,27.7],"par":"Scene","mpar":true,"fc":true,"count":null,"lay":1,"v":[0.48,0.6,9.11]},{"id":"jimmy","at":[20.9,-1.1],"car":[1,8.6],"gv":true,"mv":true,"auto":false,"bind":"attached","root":[20.9,-1.1],"G":[1.4,0.5,29.5],"M":[1.4,0.5,29.5],"par":"Scene","mpar":true,"fc":true,"count":null,"lay":1,"v":[0.16,0.64,8.79]}]

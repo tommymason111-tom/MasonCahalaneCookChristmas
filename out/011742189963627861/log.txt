@@ -1,0 +1,3 @@
+VRCW 27s ready [true,true]
+VRCW 31s carwheel OK {"v0":5.5,"opens":true,"goes with you":true,"still driving":true,"hot":4,"on the minigun":true,"not that one":true,"the AK":true,"fires":true,"opens (manual)":true,"shuts (manual)":true,"out with it":true,"ok":true,"bad":[]} SAID ["🔒 Locked. Grab the handle and pull, punch the window, or keep pressing A","🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family","That one needs both hands: when you're out of the car","Right trigger fires now: the left stick is go and stop"]
+VRCW 31s PROBLEMS 1 warning sharper: strips could not be checked
