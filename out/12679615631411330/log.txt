@@ -1,0 +1,15 @@
+nv_a5_nan 29s 4 places: Nan's house 0,9 | Clubhouse -252,43 | Escape ramp 189,14 | Escape ramp (its foot) 84,-40; 94 roads; the widest car 1.90 x 5.09 m; cars at captur -12.1,3.9 ecosport -3.7,8.6 juke 4.7,8.6 bmw 10.7,8.6
+nv_a5_nan 42s ok DRIVE to Nan's house from -550,220: 762 m in 78 s, longest stood still 0.2 s, stopped at 1.8,11.4
+nv_a5_nan 53s ok DRIVE to Nan's house from 326,473 keeping left: 684 m in 59 s, longest stood still 0.2 s, stopped at -3.1,11.7
+nv_a5_nan 57s ok DRIVE to Nan's house from 11,-61: 270 m in 25 s, longest stood still 0.2 s, stopped at 2.1,11.5
+nv_a5_nan 71s ok DRIVE to Nan's house from -462,-227 keeping left: 961 m in 93 s, longest stood still 0.2 s, stopped at 2.9,11.4
+nv_a5_nan 76s ok DRIVE to Nan's house from -114,375: 481 m in 42 s, longest stood still 0.2 s, stopped at 3.1,11.4
+nv_a5_nan 81s ok DRIVE to Nan's house from 256,154 keeping left: 346 m in 34 s, longest stood still 0.2 s, stopped at -2.4,11.7
+nv_a5_nan 86s ok DRIVE to Nan's house from -283,48: 339 m in 34 s, longest stood still 0.5 s, stopped at 2.3,11.5
+nv_a5_nan 96s ok DRIVE to Nan's house from 115,370 keeping left: 655 m in 63 s, longest stood still 0.2 s, stopped at -2.6,11.7
+nv_a5_nan 99s ok DRIVE to Nan's house from -73,149: 261 m in 25 s, longest stood still 0.2 s, stopped at 2.6,11.4
+nv_a5_nan 110s ok DRIVE to Nan's house from -473,-18 keeping left: 752 m in 77 s, longest stood still 0.3 s, stopped at 2.9,11.4
+nv_a5_nan 117s ok DRIVE to Nan's house from -178,-124: 533 m in 49 s, longest stood still 0.2 s, stopped at 1.7,11.5
+nv_a5_nan 121s ok DRIVE to Nan's house from 172,5 keeping left: 271 m in 27 s, longest stood still 0.2 s, stopped at -2.9,11.7
+nv_a5_nan 121s NAVCLEAR ALL RIGHT (sandybay)
+nv_a5_nan 121s no errors
