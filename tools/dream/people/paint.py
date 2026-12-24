@@ -62,7 +62,7 @@ def weave(D, size=0.012): return noise(D.p, size, 3, 1)
 def cloth(D, col, o):
     """a plain cloth with the folds of the model's: col as light"""
     N = SUIT + '_normal.png'; f = look(folds(N), D.s); ao = look(pic(SUIT + '_ao.png', 'L'), D.s); d = look(pic(SUIT + '_diffuse.png'), D.s); L = lum(lin(d)); seam = np.clip(1 + (L / np.maximum(1e-3, _soft(D, SUIT + '_diffuse.png')) - 1) * o.get('seam', 0.5), 0.45, 1.5)
-    c = np.asarray(col)[None] * (1 + o.get('fold', 0.22) * f)[:, None] * (0.72 + 0.28 * ao)[:, None] * seam[:, None] * (1 + 0.05 * noise(D.p, 0.9, 5) + o.get('weave', 0.05) * weave(D))[:, None]; return c, 0.0006 * weave(D, 0.02), srcnormal(D, pic(N), D.p, o.get('bump', 1.0))
+    a = o.get('ao', 0.45); c = np.asarray(col)[None] * (1 + o.get('fold', 0.22) * f)[:, None] * (1 - a + a * ao)[:, None] * seam[:, None] * (1 + 0.05 * noise(D.p, 0.9, 5) + o.get('weave', 0.05) * weave(D))[:, None]; return c, 0.0006 * weave(D, 0.02), srcnormal(D, pic(N), D.p, o.get('bump', 1.0))
 def _soft(D, path):
     k = ('soft', path)
     if k not in _P: _P[k] = nd.gaussian_filter(lum(lin(pic(path)).reshape(-1, 3)).reshape(pic(path).shape[:2]), 22).astype('f4')
@@ -114,6 +114,8 @@ def skin(D, P):
     if o.get('eyeshadow'): e = P.lidtop(p); c = c * (1 - e[:, None] * o['eyeshadow'] * np.array([0.25, 0.45, 0.45]))
     # nails: paler and shinier at the finger ends
     nl = P.nails(p, D.n); c = mix(c, c * np.array([1.12, 1.0, 0.98]) + 0.05 * tone, nl); h += 0.004 * nl
+    # (the light a photograph has in it: from above and in front. The family's skins have it, from the photos they were made with; without it a face is a flat mask)
+    n = D.n; f = 0.90 + 0.13 * n[:, 1] + 0.05 * np.clip(n[:, 2], 0, 1); f = np.where(head, f, 0.95 + 0.05 * n[:, 1]); c = c * f[:, None] ** np.array([0.85, 1.05, 1.15])
     return np.clip(c, 0.001, 0.95), h, None
 def eye(D, P):
     o = P.o['eye']; sd = 'L' if D.p[:, 0].mean() > 0 else 'R'; mid, r = P.eye[sd]; v = (D.p - mid) / r; g = P.gaze[sd]; x = unit(np.cross([0, 1, 0], g)); y = np.cross(g, x); a, b, z = v @ x, v @ y, v @ g; d = np.hypot(a, b); t = np.arctan2(b, a); R = 0.485; q = d / R

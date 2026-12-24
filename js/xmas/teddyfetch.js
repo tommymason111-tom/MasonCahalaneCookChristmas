@@ -19,7 +19,7 @@ const wrap = (a) => { while (a > PI) a -= TAU; while (a < -PI) a += TAU; return 
 
 // what isn't safe for a dog: chocolate, raisins, onion (js/xmas/xfood.js, js/config.js)
 const NOT = /cake|pudding|choc|mince|grape|onion|raisin|sultana|stollen|truffle|yule/i;      // (and the same among the loose things: the slices on the plates)
-export const NEVER = new Set(['qstreet', 'celebration', 'choc', 'selectbox', 'mincepie', 'pudding', 'muffin', 'painchoc', 'cookie', 'doughnut', 'cupcake', 'onionrings', 'pasty', 'burger', 'kebab', 'burrito', 'taco', 'poop']);
+export const NEVER = new Set(['qstreet', 'celebration', 'choc', 'selectbox', 'minihero', 'nantub', 'celebtub', 'mincepie', 'pudding', 'muffin', 'painchoc', 'cookie', 'doughnut', 'cupcake', 'onionrings', 'pasty', 'burger', 'kebab', 'burrito', 'taco', 'poop']);
 
 // getting tired of waiting (never one of the last three again)
 const ANTICS = {

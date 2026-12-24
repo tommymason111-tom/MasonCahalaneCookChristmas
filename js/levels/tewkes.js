@@ -345,7 +345,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
   await step();
   room.dinner = { seats: RM.dinnerSeats.map(s => ({ x: s.x, z: s.z, yaw: s.yaw, h: s.h })), table: { ...RM.table } };
   room.kitchen = RM.kitchen;
-  room.stash = RM.stash; room.tree = { x: RM.tree.x, z: RM.tree.z }; room.drinks = RM.drinks;
+  room.stash = RM.stash; room.coats = RM.coats; room.tree = { x: RM.tree.x, z: RM.tree.z }; room.drinks = RM.drinks;
   room.lawn = { ...LAWN }; room.gardenStart = { x: (LAWN.x0 + LAWN.x1) / 2, z: -11.0, yaw: 0 };
   if (FLING) { const zm = (LAWN.z0 + LAWN.z1) / 2; room.flingLane = { x0: LAWN.x0 + 0.3, z0: zm, x1: FLANE.x1 - 0.4, z1: zm, w: 2.9 }; room.lawn = { x0: LAWN.x0, x1: FLANE.x1, z0: FLANE.z0, z1: FLANE.z1 }; room.flingLawn = { ...room.lawn }; }
   room.familyPhotos = photos;
@@ -366,7 +366,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
   { const world = new THREE.Group(); world.scale.set(SC, 1, SC); world.userData.still = true; for (const o of [...scene.children]) if (o !== skyRig) world.add(o); scene.add(world); world.updateMatrixWorld(true);
     const done = new Set(), sp = (o) => { if (!o || done.has(o)) return; done.add(o); if (typeof o.x === 'number') o.x *= SC; if (typeof o.z === 'number') o.z *= SC; for (const kk of ['x0', 'x1', 'z0', 'z1']) if (typeof o[kk] === 'number') o[kk] *= SC; };
     for (const b of room.blockers) sp(b); for (const c of room.colliders) { sp(c.min); sp(c.max); } for (const st of room.seats) sp(st); for (const v of room.spawns) sp(v); for (const f of room.fixedSpawns || []) sp(f.pos);
-    sp(room.bounds); sp(room.start); sp(room.gardenStart); sp(room.lawn); sp(room.stash); sp(room.tree); sp(room.drinks); sp(room.gate); sp(room.flingLane); sp(room.flingLawn);
+    sp(room.bounds); sp(room.start); sp(room.gardenStart); sp(room.lawn); sp(room.stash); for (const c of room.coats || []) sp(c); sp(room.tree); sp(room.drinks); sp(room.gate); sp(room.flingLane); sp(room.flingLawn);
     for (const z of Object.values(room.zones)) sp(z); for (const r of room.roamArea) sp(r); for (const a of room.activities) sp(a);
     sp(room.quiz.host); room.quiz.seats.forEach(sp); room.quiz.stand.forEach(sp); sp(room.quiz.tv); room.quiz.tv.w *= SC;
     room.dinner.seats.forEach(sp); sp(room.dinner.table); room.dinner.table.w *= SC; room.dinner.table.d *= SC;

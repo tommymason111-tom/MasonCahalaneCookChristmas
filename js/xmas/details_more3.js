@@ -16,6 +16,7 @@ import { ledges, skyline, wallsAround, worldPos, inZone, looseBy, anchorsOf } fr
 import { floorY, put, obj, toast, who, print, textCard, pick, blobGlow } from './details_25.js';
 import { anchors } from './details_more1.js';
 import { flock } from './details_25b.js';
+import { carAt, outOf } from './clearof.js';
 
 const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _m = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler();
 
@@ -96,24 +97,27 @@ export function buildMore3(D, run) {
       trail.scale.set(0.5 + u * 0.5, L, 1); trail.position.set(0, 0, -L / 2 - 1.5); trail.material.opacity = 0.5; if (u > 1) { g.visible = false; t = 150 + Math.random() * 150; } }); return true; });
   run('M80', 'church bells in the distance', () => { const P = new THREE.Vector3((gc ? gc[0] : 0) - 60, 20, (gc ? gc[1] : 0) - 80); let last = -1, next = 200 + Math.random() * 200;
     D.tick((dt) => { const d = new Date(), h = d.getHours(); if (d.getMinutes() === 0 && d.getSeconds() < 3 && last !== h && h >= 8 && h <= 19) { last = h; D.churchBells(P, 16, 0.5); } if ((next -= dt) < 0) { next = 400 + Math.random() * 300; D.churchBells(P, 8, 0.35); } }); return true; });
-  run('M81', 'a neighbour waving from her own garden, now and then', () => { if (!road) return 'no road'; const zf = road.z1 + 0.8; let s = null;
+  run('M81', 'a neighbour waving from her own garden, now and then', () => {      // (not in Free Roam: there's a real one over there. npc.js)
+      if (!road) return 'no road'; const zf = road.z1 + 0.8; let s = null;
     for (let k = 0; k < 30 && !s; k++) { const x = road.x0 + 4 + Math.random() * (road.x1 - road.x0 - 8); const i = M.idx(x, zf); if (i >= 0) { s = M.place(x, zf, 0.5, 0.5, 1.8, { rad: 1.5, floorOnly: true }); } }
     if (!s) { const x = (road.x0 + road.x1) / 2 + 6; s = { x, y: floorY(D, x, road.z1 + 0.6), z: road.z1 + 0.6 }; }
     const g = new THREE.Group(); g.add(vcm(D, [[new THREE.CylinderGeometry(0.19, 0.22, 0.75, 10), 0x7a3a8a, [0, 1.05, 0]], [new THREE.CylinderGeometry(0.1, 0.1, 0.7, 8), 0x2a2a3a, [-0.09, 0.35, 0]], [new THREE.CylinderGeometry(0.1, 0.1, 0.7, 8), 0x2a2a3a, [0.09, 0.35, 0]], [new THREE.SphereGeometry(0.12, 12, 10), 0xf1c3a5, [0, 1.58, 0]], [new THREE.SphereGeometry(0.13, 12, 8, 0, TAU, 0, 1.4), 0xe8e8f0, [0, 1.62, -0.01]], [new THREE.CylinderGeometry(0.045, 0.045, 0.6, 6), 0x7a3a8a, [-0.22, 1.08, 0]], [new THREE.BoxGeometry(0.06, 0.08, 0.04), 0x1a1a1a, [-0.09, 0.02, 0.04]], [new THREE.BoxGeometry(0.06, 0.08, 0.04), 0x1a1a1a, [0.09, 0.02, 0.04]]], 'dt-wave-body'));
     const arm = new THREE.Group(); arm.position.set(things.has('dt-wave-body') ? 0.185 : 0.22, things.has('dt-wave-body') ? 1.335 : 1.35, 0); g.add(arm); arm.add(vcm(D, [[new THREE.CylinderGeometry(0.045, 0.045, 0.6, 6), 0x7a3a8a, [0, 0.28, 0]], [new THREE.SphereGeometry(0.05, 8, 6), 0xf1c3a5, [0, 0.6, 0]]], 'dt-wave-arm'));
-    g.position.set(s.x, s.y, s.z); g.rotation.y = Math.PI; g.traverse(o => { o.userData.details = true; }); D.scene.add(g); let wave = 0, cool = 90 + Math.random() * 180;
-    D.tick((dt) => { const me = D.player.head, d = Math.hypot(me.x - s.x, me.z - s.z); g.rotation.y = Math.atan2(me.x - s.x, me.z - s.z); cool -= dt;
+    g.position.set(s.x, s.y, s.z); g.rotation.y = Math.PI; g.traverse(o => { o.userData.details = true; }); D.scene.add(g); let wave = 0, cool = 90 + Math.random() * 180; g.visible = D.game.modeId !== 'roam';
+    D.tick((dt) => { if (g.visible === (D.game.modeId === 'roam')) g.visible = !g.visible; if (!g.visible) return; const me = D.player.head, d = Math.hypot(me.x - s.x, me.z - s.z); g.rotation.y = Math.atan2(me.x - s.x, me.z - s.z); cool -= dt;
       if (d < 16 && !room.indoors(me.x, me.z) && cool <= 0) { wave = 2.4; cool = 300 + Math.random() * 240; } /* (now and then, a quick wave from her own front garden: she doesn't come round) */
       if (wave > 0) wave -= dt; const to = wave > 0.25 ? -0.42 + Math.sin(wave * 12) * 0.36 : -2.98; arm.rotation.z += (to - arm.rotation.z) * Math.min(1, dt * (wave > 0.25 ? 9 : 5)); }, g.position, 30); arm.rotation.z = -2.98; return true; });
   run('M82', "next door's inflatable snowman, wobbling", () => { const NS = anchorsOf(D) && anchorsOf(D).neighbours; const R = room.roamArea || []; let s = null;
-    if (NS && NS.length) { const q = NS[0]; s = { x: q.x, y: q.y, z: q.z }; } else if (!road) return 'no road';
-    for (let k = 0; k < 60 && !s && road; k++) { const x = road.x0 + 3 + Math.random() * (road.x1 - road.x0 - 6), z = road.z0 - 1.5 - Math.random() * 3; if (R.some(r => x > r.x0 - 2 && x < r.x1 + 2 && z > r.z0 - 2 && z < r.z1 + 2)) continue; s = M.place(x, z, 0.9, 0.9, 2.2, { rad: 0.5, floorOnly: true, inside: (xx, zz) => !room.indoors(xx, zz) }); }
+    if (NS && NS.length) { const q = NS.find(q => !carAt(room, q.x, q.z, 1.2)); if (!q) return 'cars in the way'; s = { x: q.x, y: q.y, z: q.z }; } else if (!road) return 'no road';      // (never where somebody's parked)
+    for (let k = 0; k < 60 && !s && road; k++) { const x = road.x0 + 3 + Math.random() * (road.x1 - road.x0 - 6), z = road.z0 - 1.5 - Math.random() * 3; if (R.some(r => x > r.x0 - 2 && x < r.x1 + 2 && z > r.z0 - 2 && z < r.z1 + 2) || carAt(room, x, z, 1.2)) continue; s = M.place(x, z, 0.9, 0.9, 2.2, { rad: 0.5, floorOnly: true, inside: (xx, zz) => !room.indoors(xx, zz) }); }
     if (!s) return 'no garden next door';
     const g = new THREE.Group(), cone = new THREE.ConeGeometry(0.05, 0.25, 8).rotateX(Math.PI / 2), scarf = new THREE.TorusGeometry(0.25, 0.06, 6, 16).rotateX(Math.PI / 2);
     const m = vcm(D, [[new THREE.SphereGeometry(0.42, 16, 12), 0xf8f8f8, [0, 0.42, 0]], [new THREE.SphereGeometry(0.3, 16, 12), 0xf8f8f8, [0, 1.05, 0]], [new THREE.CylinderGeometry(0.2, 0.2, 0.32, 14), 0x1a1a1a, [0, 1.48, 0]], [new THREE.CylinderGeometry(0.3, 0.3, 0.03, 14), 0x1a1a1a, [0, 1.33, 0]], [cone, 0xf07020, [0, 1.08, 0.3]], [scarf, 0xc8102e, [0, 0.82, 0]], [new THREE.SphereGeometry(0.03, 6, 4), 0x111111, [-0.1, 1.16, 0.26]], [new THREE.SphereGeometry(0.03, 6, 4), 0x111111, [0.1, 1.16, 0.26]]], 'xd-snowman-air');
     if (!things.has('xd-snowman-air')) m.children[0].material = new THREE.MeshPhongMaterial({ vertexColors: true, shininess: 40 }); g.add(m);      // (the inflatable's plastic shine)
     g.position.set(s.x, s.y, s.z); g.traverse(o => { o.userData.details = true; }); D.scene.add(g);
-    D.tick(() => { const k = Math.sin(D.t * 1.3) * 0.05 + Math.sin(D.t * 3.1) * 0.02; g.rotation.z = k; g.rotation.x = k * 0.6; g.scale.y = 1 + Math.sin(D.t * 0.7) * 0.01; }, g.position, 35); return true; });
+    const hx = s.x, hz = s.z; let wob = 0, wx = 0, wz = 0;      // (driven into: it's full of air, so it bounces out of the way, and drifts back when you've gone)
+    D.tick((dt = 0.016) => { const q = outOf(room, g.position.x, g.position.z, 0.42); if (q) { const dx = q.x - g.position.x, dz = q.z - g.position.z, d = Math.hypot(dx, dz) || 1; wx = dx / d; wz = dz / d; wob = 1; g.position.x = q.x; g.position.z = q.z; } else if (g.position.x !== hx || g.position.z !== hz) { const e = Math.min(1, dt * 0.8), nx = g.position.x + (hx - g.position.x) * e, nz = g.position.z + (hz - g.position.z) * e; if (!carAt(room, nx, nz, 0.45)) { if (Math.hypot(hx - nx, hz - nz) < 0.01) g.position.set(hx, s.y, hz); else { g.position.x = nx; g.position.z = nz; } } } wob = Math.max(0, wob - dt * 0.7);
+      const w = wob * wob * Math.cos((1 - wob) * 22) * 0.9, k = Math.sin(D.t * 1.3) * 0.05 + Math.sin(D.t * 3.1) * 0.02; g.rotation.z = k - w * wx; g.rotation.x = k * 0.6 + w * wz; g.scale.y = 1 + Math.sin(D.t * 0.7) * 0.01; }, g.position, 35); return true; });
   run('M83', 'washing on the line, flapping', () => { if (!gz) return 'no garden'; let s = null;
     for (let k = 0; k < 20 && !s; k++) { const ry = Math.random() < 0.5 ? 0 : Math.PI / 2; s = ground(2.6, 0.5, 1.9, { ry, inside: (x, z) => !nearHedge(x, z) || true }); if (s) s.ry2 = ry; }
     if (!s) return 'no room in the garden';

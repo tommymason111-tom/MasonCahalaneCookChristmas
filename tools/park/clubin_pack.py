@@ -6,8 +6,8 @@
 import sys, os, io, re, json, gzip, struct, hashlib, subprocess
 import numpy as np
 from PIL import Image
-import clubin as C, clubin_art as A, clubin_parts as P, clubin_kit as K, clubspec as CS
-GROUPS = ['room', 'bar', 'back', 'bits', 'north', 'south', 'under']
+import clubin as C, clubin_art as A, clubin_parts as P, clubin_kit as K, clubin_left as LEFT, clubspec as CS
+GROUPS = ['room', 'bar', 'back', 'bits', 'north', 'south', 'end', 'pool', 'work', 'under']
 gam = lambda l: np.where(l <= .0031308, l * 12.92, 1.055 * np.maximum(l, 1e-9) ** (1 / 2.4) - .055); ungam = lambda a: np.where(a <= .04045, a / 12.92, ((a + .055) / 1.055) ** 2.4)
 def head(d): h = json.dumps(d, separators=(',', ':')).encode(); return h + b' ' * ((4 - len(h) % 4) % 4)
 def pad(b, n=4): return b + b'\0' * ((n - len(b) % n) % n)
@@ -26,14 +26,14 @@ def fill(M, L, on):      # (a corner tucked right inside something else comes ou
 def shapes(Z):
     out, blobs, o = {}, [], 0; at = None; lv = {}
     for far in (False, True):
-        h, M = C.heap(far); at = at or C.shelve(h.rects); uv, on = C.settle(M, at); C.LIT = C.LIT if far else [dict(M, LM=uv)]; L = raised(M, fill(M, Z['far' if far else 'near'].astype('f8').copy(), on)); lt = np.zeros((len(L), 4), 'u1'); lt[:, :3] = root(L, C.HDR); q = np.clip(np.round(uv[on] * 65535), 0, 65535).astype('u2'); lt[on] = np.stack([q[:, 0] & 255, q[:, 0] >> 8, q[:, 1] & 255, q[:, 1] >> 8], 1); G = {}; g0 = np.where(M['G'] == 'top', 'bar', M['G'])
+        h, M = C.heap(far); at = at or C.shelve(h.rects); uv, on = C.settle(M, at); C.LIT = C.LIT if far else [dict(M, LM=uv)]; L = raised(M, LEFT.mend(M, fill(M, Z['far' if far else 'near'].astype('f8').copy(), on))); own = LEFT.table_side(M); lt = np.zeros((len(L), 4), 'u1'); lt[:, :3] = root(L, C.HDR); q = np.clip(np.round(uv[on] * 65535), 0, 65535).astype('u2'); lt[on] = np.stack([q[:, 0] & 255, q[:, 0] >> 8, q[:, 1] & 255, q[:, 1] >> 8], 1); G = {}; g0 = np.where(M['G'] == 'top', 'bar', M['G'])
         for g in GROUPS:
             I = M['I'][g0 == g]
             if not len(I): continue
             ids, inv = np.unique(I, return_inverse=True); I = inv.reshape(-1, 3); n = len(ids); assert n < 65536
             # (corners in the order they're drawn: quicker on the chip, smaller in the file)
             order = np.full(n, -1); k = 0; f = I.ravel(); _, first = np.unique(f, return_index=True); seq = f[np.sort(first)]; order[seq] = np.arange(n); I = order[I]; ids = ids[seq]
-            p = M['P'][ids]; lo, hi = p.min(0), p.max(0); d = np.maximum(hi - lo, 1e-4); pq = np.round((p - lo) / d * 65535).astype('u2'); u = M['UV'][ids]; ul, uh = u.min(0), u.max(0); ud = np.maximum(uh - ul, 1e-4); uq = np.round((u - ul) / ud * 65535).astype('u2'); nq = np.zeros((n, 4), 'i1'); nq[:, :3] = np.round(np.nan_to_num(M['N'][ids]) * 127); c = np.zeros((n, 4), 'u1'); c[:, :3] = np.round(np.sqrt(np.clip(M['C'][ids, :3], 0, 2) / 2) * 255); c[:, 3] = np.round(np.clip(M['C'][ids, 3], 0, 1) * 255); w = np.zeros((n, 4), 'u1'); w[:, 0] = M['L'][ids]; w[:, 1] = M['K'][ids]; w[:, 2] = on[ids]; w[:, 3] = 1 if g in ('bar', 'back', 'under') else 0; r = dict(n=n, t=len(I), lo=[round(float(v), 5) for v in lo], d=[round(float(v), 6) for v in d], ul=[round(float(v), 5) for v in ul], ud=[round(float(v), 6) for v in ud])
+            p = np.round(M['P'][ids], 4); lo, hi = p.min(0), p.max(0); d = np.maximum(hi - lo, 1e-4); pq = np.round((p - lo) / d * 65535).astype('u2'); u = M['UV'][ids]; ul, uh = u.min(0), u.max(0); ud = np.maximum(uh - ul, 1e-4); uq = np.round((u - ul) / ud * 65535).astype('u2'); nq = np.zeros((n, 4), 'i1'); nq[:, :3] = np.round(np.nan_to_num(M['N'][ids]) * 127); c = np.zeros((n, 4), 'u1'); c[:, :3] = np.round(np.sqrt(np.clip(M['C'][ids, :3], 0, 2) / 2) * 255); c[:, 3] = np.round(np.clip(M['C'][ids, 3], 0, 1) * 255); w = np.zeros((n, 4), 'u1'); w[:, 0] = M['L'][ids]; w[:, 1] = M['K'][ids]; w[:, 2] = on[ids]; w[:, 3] = 1 if g in ('bar', 'back', 'work', 'under') else np.where(own[ids], 0, 2) if g == 'pool' else 0; r = dict(n=n, t=len(I), lo=[round(float(v), 5) for v in lo], d=[round(float(v), 6) for v in d], ul=[round(float(v), 5) for v in ul], ud=[round(float(v), 6) for v in ud])
             for k, b in (('p', pq), ('u', uq), ('k', nq), ('c', c), ('w', w), ('l', lt[ids]), ('i', I.astype('u2'))): b = pad(b.tobytes()); r[k] = o; blobs.append(b); o += len(b)
             G[g] = r
         lv['far' if far else 'near'] = G; print('far' if far else 'near', {g: r['t'] for g, r in G.items()}, 'triangles', sum(r['t'] for r in G.values()))
