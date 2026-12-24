@@ -1,2 +1,8 @@
 mx-iphone-tewkes-4 15s SAYS sharper: strips could not be checked
 mx-iphone-tewkes-4 20s in; surprises sugar party globe wardrobe telly cheats suitcase selfie statues scooter plug
+mx-iphone-tewkes-4 21s == mid:beach {"did":{"beach":"there"},"bad":[],"on":["suitcase"]}
+mx-iphone-tewkes-4 22s == mid:wood {"did":{"wood":true},"bad":[],"on":[]}
+mx-iphone-tewkes-4 23s == mid:party+selfie {"did":{"party":true,"selfie":false},"bad":[],"on":["party"]}
+mx-iphone-tewkes-4 24s == mid:sugar+moon+bounce+big {"did":{"sugar":1,"moon":"-","bounce":"-","big":"-"},"bad":[],"on":["sugar","cheat moon","cheat bounce","cheat big"]}
+mx-iphone-tewkes-4 26s == mid:telly+globe+party {"did":{"telly":0,"globe":"-","party":true},"bad":[],"on":["globe","party"]}
+mx-iphone-tewkes-4 26s PROBLEMS 1 warning sharper: strips could not be checked
