@@ -1,0 +1,9 @@
+QM_s2 24s visit 1: ready at 12694 ms, pressed 1048 ms on, everybody in at NaN (from the press), sent before ready 618 MB, between ready and the press 33 MB, in the 10 s after 322 MB, longest step 182 ms, over 60: 6, longest task 394
+QM_s2 24s    +56 ms: 84 ms step, sent nothing big
+QM_s2 24s    +1689 ms: 121 ms step, sent nothing big
+QM_s2 24s    +2600 ms: 182 ms step, sent nothing big
+QM_s2 24s    +4766 ms: 166 ms step, sent nothing big
+QM_s2 24s    +6989 ms: 94 ms step, sent nothing big
+QM_s2 24s    +8685 ms: 131 ms step, sent nothing big
+QM_s2 24s    came in, after the press: lisa 2.8, joan 4.8, charli 7.0, karen 8.7
+QM_s2 24s    marks {"photos":7680,"ready":12694,"family":12850,"in-lisa":12851,"in-joan":15600,"in-charli":17992,"in-karen":20178,"in-paul":21907}
