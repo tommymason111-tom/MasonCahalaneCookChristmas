@@ -1,0 +1,2 @@
+rl_old 89s {"seein":false,"12 m":{"usual":[146,400437],"most":[293,681637],"ms":3.4,"shown":0},"2 m":{"usual":[103,223076],"most":[250,504276],"ms":3.2,"shown":0},"in the road":{"usual":[215,522655],"most":[215,522655],"ms":4.1,"shown":0},"down the road":{"usual":[322,680493],"most":[322,680493],"ms":5.3,"shown":0}}
+rl_old 89s PROBLEMS 2 warning sharper: strips could not be checked
