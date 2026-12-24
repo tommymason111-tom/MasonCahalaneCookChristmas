@@ -8,4 +8,6 @@ go QT1 quest tewkes 1 $TRC &
 go QT3 quest tewkes 3 $TRC &
 go IT1 iphone tewkes 1 $TRC &
 go IT3 iphone tewkes 3 $TRC &
+go QF quest sandybay foot $TRC &
+go IF iphone sandybay foot $TRC &
 wait
