@@ -1,0 +1,4 @@
+lapS2 15s ready {"at":[0.14999999999999858,8.25],"cast":"lisa,joan,tommy,karen,paul,michael,sophie,jimmy","sc":[1.43,1.613,-4.6],"wr":[7.444193743586329,0.697,-3.7184176268659743]}
+lapS2 63s laps NOT {"yes":{"walk":"8/8","run":"6/8","bad":["karen not stuck","michael not stuck"]},"no":{"walk":"7/8","run":"5/8","bad":["walk joan not stuck at 6.2 turned 3.4","run lisa dropped knocked down ko at 4.6","run karen dropped knocked down ko at 4.7","run michael dropped knocked down ko at 0.4"]},"hits":{"yes":{"light ignored":191,"light slap":2,"fast ignored":31},"no":{"light slap":22,"light ignored":478,"fast ko":3,"fast ignored":37}},"ok":false} SAID ["WRAPPING PAPER! | Go round somebody with it, or pull the trigger."]
+lapS2 63s PROBLEMS 3 warning sharper: strips could not be checked
+   laps
