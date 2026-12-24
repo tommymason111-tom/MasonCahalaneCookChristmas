@@ -11,6 +11,8 @@
 // one atlas texture; the moving ones are their own small meshes and only update while you're near enough to see them.
 import * as THREE from 'three';
 import { getData, keepData, ver } from '../piccache.js';
+import { step } from '../pace.js';
+import { inStrips } from '../sharper.js';
 import { SurfaceMap, levelMeshes, printOf, Atlas, Statics, Taps, Builder, rng } from './details_core.js';
 import { Puffs } from './details_fx.js';
 import { snd, loop, westminster, westminsterQ, carriageChime, churchBells, tvBabble } from './details_sound.js';
@@ -96,8 +98,11 @@ export function initDetails(game) {
     D.times = {}; D.where = {};
     for (const [name, fn] of MODULES) { yield 1; try { fn(D, run); } catch (e) { console.warn('details ' + name, e); D.skipped.push(name + ': ' + e.message); } }
     jobs.sort((a, b) => (a.big || 99) - (b.big || 99));      // (sort keeps the rest in the order they were)
-    jobs.push(function* () { yield* D.statics.steps(); D.atlas.finish(); D.keepMap(); D.buildMs = performance.now() - t0; D.done = true; });
+    // (the sheet everything printed is on goes to the chip first, a strip a picture: it's 16 MB. What's printed isn't seen till it's all there, as before, and what never moves goes in after it)
+    jobs.push(function* () { yield* D.sheet(); yield* D.statics.steps(); yield 1; D.keepMap(); D.buildMs = performance.now() - t0; D.done = true; });
   });
+  D.sheet = function* () { const A = D.atlas, R = game.renderer; A.finish(); if (D.now || !R) return; let go = null, sent = false; inStrips(R, A.tex, () => new Promise(r => { go = r; }), 1).then(() => { sent = true; }, () => { sent = true; });
+    for (yield WAIT; !sent; yield WAIT) { if (D.now) A.tex.needsUpdate = true; if (go) { const r = go; go = null; r(); } if (D.now) return; } };
   D.atlas = new Atlas(2048); D.statics = new Statics(scene, D.atlas); D.taps = new Taps(room);
   D.puffs = new Puffs(scene, 520, false); D.motes = new Puffs(scene, 160, true);
   D.wind = { x: 0.35, z: -0.15 };
