@@ -22,3 +22,15 @@ ui3-no 56s   375x667 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab
 ui3-no 58s   667x375 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
 ui3-no 60s   844x390 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
 ui3-no 73s in sandybayhangry
+ui3-no 85s hangryS:job:toast:hold job lisa
+ui3-no 86s   390x844 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump
+ui3-no 95s   375x667 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump
+ui3-no 98s   667x375 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump
+ui3-no 100s   844x390 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump
+ui3-no 103s PROBLEMS 7 warning sharper: strips could not be checked
+   hangry:job:pop:toast:ask:hold:hint 390x844 1 over
+   hangry:job:pop:toast:ask:hold:hint 375x667 2 over
+   hangry:job:pop:toast:ask:hold:hint 667x375 8 over
+   hangry:job:pop:toast:ask:hold:hint 844x390 5 over
+   hangry:hold:dials:ask:toast 390x844 1 over
+   hangry:hold:dials:ask:toast 375x667 1 over
