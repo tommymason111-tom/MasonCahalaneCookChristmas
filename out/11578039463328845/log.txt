@@ -1,0 +1,21 @@
+pvtwo:lisa 54s 
+game there true table true d 0.83
+squeezed: cue hand card true in front true
+buttons Lisa | Nan | Tommy | Karen | Paul | Michael | Sophie | Jimmy | Two of us, taking turns | Just knocking about
+hit anything pointing at the card? false
+two of us true
+picked true
+state off on false cue still in hand hand card gone false false handsOff false
+mine false turn - handsOff false
+drawn -1.00
+hit: moving false v 0.0
+slowest picture so far 37 mean 5.5
+STUCK off 
+over false my shots 0 swaps 0 won 0,0 loops 401
+end card Lisa | Nan | Tommy | Karen | Paul | Michael | Sophie | Jimmy | Two of us, taking turns | Just knocking about
+that'll do false
+after: on false card true open false game false turn -
+walked off: cue rest mean 4.2
+
+pvtwo:lisa 54s PROBLEMS 2 warning sharper: strips could not be checked
+   failed
