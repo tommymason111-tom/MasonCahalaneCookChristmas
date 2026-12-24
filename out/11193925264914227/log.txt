@@ -3,3 +3,7 @@ ui3-no 30s SAYS sharper: strips could not be checked
 ui3-no 53s hangry:job:pop:toast:ask:hold:hint job karen
 ui3-no 54s   390x844 tr nh-gps nh-dzb nh-act hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint ask-yes ask-no
 ui3-no 54s     OVER: hud-toast x hint 162x31 [16,254,374,338] [114,254,276,285] ; btn-jump* x ask-no* 56x12 [194,570,258,634] [202,528,298,582]
+ui3-no 67s   375x667 tr nh-gps nh-dzb nh-act hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint ask-yes ask-no
+ui3-no 67s     OVER: hud-toast x hint 162x31 [16,254,359,336] [107,254,268,285] ; btn-jump* x ask-no* 49x12 [179,393,243,457] [195,351,291,405]
+ui3-no 70s   667x375 tr nh-gps nh-dzb nh-act hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint ask-yes ask-no
+ui3-no 70s     OVER: nh-act* x xpop 71x44 [437,180,651,236] [160,148,507,224] ; hint x ask-yes* 74x20 [253,232,414,263] [243,243,327,291] ; hint x ask-no* 74x20 [253,232,414,263] [341,243,425,291]
