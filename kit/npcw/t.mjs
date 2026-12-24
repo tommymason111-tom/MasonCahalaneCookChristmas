@@ -1,0 +1,3 @@
+// the way round the table, on its own
+import { readFileSync } from 'fs'; const src = readFileSync(process.argv[2], 'utf8'); const a = src.indexOf('const ROUND'), b = src.indexOf('export class'); const f = new Function('OA', 'OB', src.slice(a, b).replace('export function', 'function') + '; return { round, across };')(0.61, 1.0675); let bad = 0;
+for (let i = 0; i < 20000; i++) { const p = () => { for (;;) { const q = [(Math.random() - .5) * 5, (Math.random() - .5) * 5]; if (Math.abs(q[0]) > .9 || Math.abs(q[1]) > 1.35) return q; } }; const s = p(), e = p(), L = [s, ...f.round(s, e)]; for (let k = 1; k < L.length; k++) if (f.across(L[k - 1], L[k])) { bad++; break; } } console.log('through the table', bad, 'of 20000');

@@ -1,0 +1,2 @@
+// the guns close up, then what holes look like: both in one turn
+module.exports = async (o) => { await require('./gn_view.js')({ ...o, args: ['/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/gg/close.js', '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/gg/close_e.jpg', '2'] }); await require('./t_gg_holes.js')({ ...o, args: ['12', '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/gg/holes_d.jpg'] }); };

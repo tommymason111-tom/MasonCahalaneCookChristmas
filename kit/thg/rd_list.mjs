@@ -1,0 +1,2 @@
+import fs from 'fs'; import zlib from 'zlib';
+for (const n of ['both','sandybay','tewkes']) { const b = zlib.gunzipSync(fs.readFileSync(`assets/things/${n}.geo.tex`)); const len = b.readUInt32LE(0); const L = JSON.parse(b.subarray(4,4+len).toString()); console.log(n, Object.keys(L.things).length); for (const [k,r] of Object.entries(L.things)) if (/cel|qst|choc|sweet|coin|hero|after|tin|biscuit|box/i.test(k)) console.log(k, 'v', r.s.n, 't', r.s.t, JSON.stringify(r.size), r.g?'glass':''); }

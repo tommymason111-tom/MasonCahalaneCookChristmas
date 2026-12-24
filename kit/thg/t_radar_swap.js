@@ -1,0 +1,7 @@
+// from one house to the other and back, no page load: the tubs open in each
+const kit = require('../floorw/kit2.js');
+module.exports = async (o) => { const { log } = o; const pg = await kit.open({ ...o, place: 'sandybay' }); pg.on('pageerror', e => log('PAGE ERROR', (e.stack || String(e)).slice(0, 400))); log('in');
+  const go = (list) => pg.evaluate((list) => { const T = XM.game.tubs, out = []; for (let i = 0; i < 5; i++) XM.sim(1 / 30); for (const k of list) { const h = T.homes.find(q => q.type === k); if (!h) { out.push([k, 'no home']); continue; } const O = T.openUp(h.it), L = T.makeLid(O); T.popped(O); T.one(O, false); for (let i = 0; i < 20; i++) XM.sim(1 / 30); const f = XM.player.flatHolder.held, b = L.obj.children[0].geometry; out.push([k, O.n, f && f.type, 'corners in lid ' + b.attributes.position.count, !!b.attributes.position.array.length]); XM.player.flatHolder.held = null; if (f) XM.items.remove(f); } return out; }, list);
+  log('sandybay', JSON.stringify(await go(['nantub', 'selectbox', 'celebtub'])));
+  for (const [place, list] of [['tewkes', ['nantub']], ['sandybay', ['nantub', 'celebtub']]]) { await pg.evaluate((place) => { window.OLD = XM; XM.app.switchTo({ place }); }, place); await pg.waitForFunction(() => window.XM && XM !== window.OLD && XM.game && XM.game.tubs && !XM.app.busy, null, { timeout: 150000, polling: 500 }); await pg.evaluate(() => { const b = document.getElementById('play-flat'); if (b && !document.body.classList.contains('playing')) b.click(); window.OLD = null; }); log(place, JSON.stringify(await go(list))); }
+};
