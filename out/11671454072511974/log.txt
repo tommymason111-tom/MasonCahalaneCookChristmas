@@ -22,3 +22,6 @@ out on the terrace 420 false
 two of us:  swap true Pot a red or a yellow.
 stopped false false turn 
 michael 378
+pgL3 80s switched away {"cards":false,"score":false,"poolgo":false,"pool":false}
+pgL3 80s page errors 0
+pgL3 80s PROBLEMS 1 warning sharper: strips could not be checked

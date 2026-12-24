@@ -29,3 +29,8 @@ XBT 23s turn [["lisa"],null]
 XBT 23s Nan nowhere
 XBT 23s turn [["lisa"],null]
 XBT 23s hop 1
+XBT 24s restart with a present {"held":null,"sc":[-1.83,0.95,-7.9],"stickers":0,"count":0,"wr":[-3.64,0.05,-2.12],"on":0,"T":false,"boxes":0,"hidden":[],"idle":[],"btn":"EAT"}
+XBT 24s half wrapped 1.54
+XBT 25s restart half wrapped {"held":null,"sc":[-1.83,0.95,-7.9],"stickers":0,"count":0,"wr":[-3.64,0.05,-2.12],"on":0,"T":false,"boxes":0,"hidden":[],"idle":[],"btn":"EAT"}
+XBT 25s closing [414,389,434,414,null,false,true]
+XBT 25s PROBLEMS 1 warning sharper: strips could not be checked
