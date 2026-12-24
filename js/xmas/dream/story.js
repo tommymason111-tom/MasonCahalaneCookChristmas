@@ -19,6 +19,8 @@ const FROM = -124, STRAIGHT = at(FROM, 0, {}), UP = { name: 'Escape ramp', icon:
 const RINGS = [[2.6, 5000, 'BULLSEYE!'], [5.5, 3000, 'WHAT A LANDING!'], [9, 1500, 'NICE ONE!'], [LAND.r, 750, 'ON TARGET!'], [1e9, 300, 'YOU MADE IT!']], PTS = { second: 10, cop: 150, one: 250 };
 const _o = {}, _n = {}, _v = V(), _b = V(), rest = () => new Promise(r => setTimeout(r, 0));
 
+const SATNAV = { ramp: ['HOLD ON!', 'Straight up, flat out'], air: ['Recalculating…', 'Where\'s the road gone?'], slide: ['You have landed', 'Well done, everybody'] };      // (what the sat nav makes of it)
+
 export class Story {
   constructor(d) { this.d = d; this.riders = new Riders(d); this.riders.onIn = (n, of) => this.inn(n, of); this.stage = 'off'; this.t = 0; this.set = null; this.loading = null; this.score = 0; this.parts = {}; try { this.best = Math.max(0, parseInt(localStorage.getItem(KEEP)) || 0); } catch (e) { this.best = 0; } }
   get D() { return this.d.o.driving; }
@@ -28,7 +30,7 @@ export class Story {
   // ---------------------------------------------------------------- telling you
   say(t, secs = 6) { const H = this.d.o.hud; if (H && H.toast) H.toast(t, secs); if (this.d.show) this.d.show.wordT = Math.max(this.d.show.wordT, secs + 1.5); }
   todo(t) { const H = this.d.o.hud; if (H && H.objective && this.did !== t) { this.did = t; H.objective(t); } }
-  nav(p) { const N = this.D.nav; if (N && N.hunt && this.place !== p) { this.place = p; N.hunt(true, { places: [p], police: () => this.d.cops && this.d.cops.running ? this.d.cops.about() : [] }); } }
+  nav(p) { const N = this.D.nav; if (N && N.hunt && this.place !== p) { this.place = p; N.hunt(true, { places: [p], police: () => this.d.cops && this.d.cops.running ? this.d.cops.about() : [], say: () => SATNAV[this.stage] || null }); } }
   add(k, n) { if (!(n > 0)) return; this.parts[k] = (this.parts[k] || 0) + n; this.score += n; }
 
   // ---------------------------------------------------------------- it begins
