@@ -1,7 +1,0 @@
-IBLOCK 22s ready true cops true in 11281 ms
-IBLOCK 60s ["block made true in 770 ms, tries 0",{"placed":[[126,2.9,0,0,2,false,true]],"met":1,"worst":4.5,"mean":0.021,"say":["🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family","Want to go faster? Pull TURBO down to 2x or 3x","🚧 ROADBLOCK! Smash through the middle, or go round on the grass","Ten seconds out of their sight and you've lost them","You can get out and run for it: GET OUT"]},"on again off"]
-IBLOCK 60s FAILED page.evaluate: ReferenceError: B is not defined
-    at eval (eval at evaluate (:311:30), <anonymous>:1:95)
-    at UtilityScript.evaluate (<anonymous>:313:16)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-IBLOCK 60s PROBLEMS 1 warning sharper: strips could not be checked
