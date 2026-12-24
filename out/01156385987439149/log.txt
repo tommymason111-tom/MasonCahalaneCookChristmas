@@ -1,0 +1,5 @@
+VAN 31s ready true cops true in 12386 ms
+VAN 48s ["sent after 1.0","🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family|🚨 They’ve sent the BIG van! Mind out for it",{"nearest":2.2,"moving":3,"mode":"drive","v":1.4,"crew":["car"],"into":0.02},"out in 25.0",[["car",-0.4,-2.1]],[0,0],"nick may false"]
+VAN 49s ["",{"youMoved":0,"youTurned":0,"itWent":13,"itsV":5.2,"stuckIn":0},"the armoured van 5.2","hp 16.765535171864396","30 rounds: hp 12.7","rockets 2","dying","dead","soot true"]
+VAN 52s [{"on":false,"listed":false,"wait":6},{"cars":3,"on":0,"v":false,"seen":false},{"left":0}]
+VAN 53s PROBLEMS 1 warning sharper: strips could not be checked
