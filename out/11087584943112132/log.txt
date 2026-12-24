@@ -1,6 +1,0 @@
-ck-picleap 65s ready true cops true in 30960 ms
-ck-picleap 68s {"stage":"run","in":8}
-ck-picleap 69s {"up":true,"risen":true,"stage":"run"}
-ck-picleap 100s [5.2,3.6,2.3,2.4]
-ck-picleap 100s saved /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/vrwork/../ckw/story_leap.jpg
-ck-picleap 100s PROBLEMS 1 warning sharper: strips could not be checked
