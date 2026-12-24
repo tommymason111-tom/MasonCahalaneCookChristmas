@@ -45,7 +45,7 @@ export function seatInfo(room, x, z, yaw) {
 // EACH PERSON'S OWN SHAPE, SAT: how far their bottom, and the underside of their thigh 6, 10, 14, 18, 22 and 26 cm along it, are below the hip joint (metres), measured once off
 // each model's own skin sat down (not guessed: their joints say nothing about how deep they are). A dress counts as what's in it: the cloth itself lies on the seat (seatCloth). Anyone not here: by their height
 const SHAPE = { tommy: [0.137, 0.135, 0.121, 0.093, 0.089, 0.085, 0.082], charli: [0.126, 0.124, 0.115, 0.1, 0.092, 0.085, 0.08], karen: [0.126, 0.124, 0.112, 0.098, 0.088, 0.08, 0.075], paul: [0.137, 0.13, 0.127, 0.121, 0.1, 0.095, 0.09], lisa: [0.135, 0.132, 0.122, 0.11, 0.1, 0.095, 0.09], michael: [0.16, 0.158, 0.15, 0.141, 0.118, 0.113, 0.105], sophie: [0.13, 0.128, 0.115, 0.106, 0.1, 0.088, 0.08], jimmy: [0.143, 0.137, 0.116, 0.109, 0.09, 0.09, 0.085], joan: [0.13, 0.128, 0.115, 0.105, 0.095, 0.088, 0.08] };
-const PLAIN = [0.103, 0.1, 0.088, 0.073, 0.063, 0.058, 0.053];      // (the neighbours: slighter under the hip than the family's scans, measured the same way sat at the clubhouse)
+const PLAIN = [0.135, 0.132, 0.12, 0.105, 0.095, 0.09, 0.085];
 const shapeOf = (c) => SHAPE[c.id] || (c._shape || (c._shape = PLAIN.map(v => v * (0.5 * c.rag.height / 1.68 + 0.5 * (c.rag.parts.uLegL.def.t || 0.078) / 0.078))));
 
 // HOW SOMEBODY SITS ON THIS SEAT, worked out once when they sit down (and kept till they sit on another): their bottom and the backs of their thighs resting on it (a little way into it, further

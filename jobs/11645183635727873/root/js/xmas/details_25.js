@@ -338,7 +338,6 @@ function drippingTap(D) {
   const ring2 = ring.clone(); ring2.material = ring.material.clone(); D.scene.add(ring2);
   let st = 'form', t = 0, v = 0, rt = 9;
   D.tick((dt) => {
-    const on = !!(D.game.taps && D.game.taps.on('the kitchen')); if (drop.visible === on) { drop.visible = ring.visible = ring2.visible = !on; st = 'form'; t = -1.5; drop.position.copy(P); drop.scale.setScalar(0.4); } if (on) return;      // (it's running: taps.js)
     t += dt;
     if (st === 'form') { const k = Math.min(1, t / 3.2); drop.scale.set(0.4 + k * 0.6, 0.4 + k * 1.0, 0.4 + k * 0.6); drop.position.set(P.x, P.y - 0.004 - k * 0.004, P.z); if (t > 3.2 + Math.random() * 0.8) { st = 'fall'; t = 0; v = 0; } }
     else if (st === 'fall') { v += 9.8 * dt; drop.position.y -= v * dt; drop.scale.set(0.8, 1.6, 0.8); if (drop.position.y <= bottom + 0.004) { st = 'form'; t = 0; drop.position.copy(P); drop.scale.setScalar(0.4); D.snd('drip', _v.set(P.x, bottom, P.z), 0.55); rt = 0; } }

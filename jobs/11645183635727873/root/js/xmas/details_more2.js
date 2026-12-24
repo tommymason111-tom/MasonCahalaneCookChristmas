@@ -2,7 +2,7 @@
 //  M41 a candle flickering (tap to blow it out: a thread of smoke; it's lit again later, a match struck)
 //  M42 a table lamp you can switch on and off   M43 Christmas cards stood on the side (tap one: it opens)   M44 a snow globe (tap: the snow swirls, then settles)
 //  M45 the kettle boiling now and then (the rumble, the click, the steam: tap its switch too)   M46 a toaster (tap: down it goes, the slots glow, POP)
-//  M47 (the kitchen tap running: every tap does now, taps.js)   M48 baubles that swing and tinkle when someone brushes past the tree   M49 doors creaking as they swing
+//  M47 the kitchen tap running (tap it)   M48 baubles that swing and tinkle when someone brushes past the tree   M49 doors creaking as they swing
 //  M50 what's left of a cracker after it's pulled (the two ends, the hat, the joke)   M51 a musical card (tap: it plays)   M52 a dancing Santa (tap: he dances)
 //  M53 a board game with dice (tap: roll)   M54 dust motes drifting in the sunbeam   M55 the sun's warm patch on the floor, moving round with the day (Archie's spot)
 //  M56 the TV's light flickering on the room   M57 the tree's lights glowing on the wall behind it   M58 the kitchen timer (TURKEY RESTING) going off
@@ -105,6 +105,12 @@ export function buildMore2(D, run) {
       if (st === 'down') { glow.visible = true; glow.material.color.setRGB(1, 0.3 + 0.1 * Math.sin(t * 6), 0.05); for (const tt of toast2) { tt.position.y = IN; tt.material.color.lerp(_v.set(0.72, 0.48, 0.22), dt * 0.08); } if (t > 7) { st = 'pop'; t = 0; D.snd('toasterPop', P, 0.9); glow.visible = false; lever.position.y = UP; } }
       else if (st === 'pop') { const k = Math.min(1, t / 0.35), y = IN + Math.sin(k * Math.PI) * 0.12 + k * (OUT - IN); for (const tt of toast2) tt.position.y = Math.max(OUT, y); if (t > 0.35) st = 'idle'; } }, P, 8);
     D.taps.add({ pos: P, r: 0.12, onTap: () => { if (st !== 'idle') return; st = 'down'; t = 0; lever.position.y = DOWN; for (const tt of toast2) { tt.position.y = IN; tt.material.color.setHex(0xe8c890); } D.snd('toasterDown', P, 0.7); } }); return true; });
+  run('M47', 'the kitchen tap running (tap it)', () => { const s = A.sink; if (!s || !s.spout) return 'no tap'; const sp = s.spout, top = sp.y - 0.006, bot = sp.floorY + 0.003, L = top - bot;
+    const tex = ownTex(16, 64, (g, w, h) => { for (let y = 0; y < h; y++) { g.fillStyle = `rgba(220,240,255,${0.35 + 0.35 * Math.abs(Math.sin(y * 0.6))})`; g.fillRect(0, y, w, 1); } }); tex.wrapT = THREE.RepeatWrapping;
+    const stream = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0055, L, 8, 1, true), new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.8, depthWrite: false })); stream.position.set(sp.x, bot + L / 2, sp.z); stream.visible = false; stream.userData.details = true; D.scene.add(stream);
+    const loop = D.loop('tap'); let on = 0; const P = new THREE.Vector3(sp.x, bot, sp.z);
+    D.tick((dt) => { if (on > 0) { on -= dt; stream.visible = true; tex.offset.y -= dt * 3; loop.set(0.25, P); if (Math.random() < dt * 30) D.puffs.emit(sp.x + (Math.random() - 0.5) * 0.04, bot + 0.01, sp.z + (Math.random() - 0.5) * 0.04, { vy: 0.15, life: 0.3, s0: 0.006, s1: 0.012, a: 0.4, color: 0xe8f4ff }); if (on <= 0) stream.visible = false; } else loop.set(0, P); }, P, 8);
+    D.taps.add({ pos: new THREE.Vector3(sp.x, (top + bot) / 2, sp.z), r: 0.12, onTap: () => { on = on > 0 ? 0 : 6; if (on) toast(D, '🚰 The tap runs. (Paul: "Don\'t force it!")', 2); } }); return true; });
   run('M48', 'baubles that swing and tinkle', () => { const T = D.room.tree; if (!T) return 'no tree'; const fy = floorY(D, T.x, T.z), list = [], tIn = D.room.indoors(T.x, T.z);
     // hung on the outside of the tree: each found by walking in from outside to the first branch; all seven in one draw
     for (let i = 0; i < 7; i++) { const a = i / 7 * TAU + 0.4, y = fy + 0.7 + (i % 3) * 0.35; let r = null; for (let d = 1.1; d > 0.12; d -= 0.02) { const i2 = D.map.idx(T.x + Math.cos(a) * d, T.z + Math.sin(a) * d); if (i2 >= 0 && D.map.top[i2] > y - 0.05 && D.map.top[i2] < y + 1.5 && !D.map.isFloor(i2)) { r = d; break; } }

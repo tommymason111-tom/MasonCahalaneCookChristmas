@@ -192,7 +192,7 @@ export class Park {
 
   update(dt, cam) {
     if (this.dead) return; this.t += dt; PM.water.set(this.t * 0.02, this.t * 0.013); cam.getWorldPosition(_w); cam.getWorldDirection(_d); const x = _w.x, z = _w.z; if (this.waiting) this.waiting(x, z); this.forest.tick(dt, cam); for (const g of this.gates) g.update(dt, x, z, this.movers, this.under); if (this.built) doors(_w, dt); this.pool.update(dt, x, z);
-    if (this.built) { if (!this.club) this.club = new ClubInside(this.root); this.club.update(dt, x, z); }      // (the inside of the clubhouse: clubin.js)
+    if (this.built) { if (!this.club) this.club = new ClubInside(this.root); this.club.update(dt, x, z, this.ahead ? Math.hypot(this.ahead.x, this.ahead.z) * 1.5 : 0); }      // (the inside of the clubhouse: clubin.js)
     if (this.ready.length) this.put(...this.ready.shift());
     if (!HOMES[0].near && !(this.again > this.t)) { this.again = this.t + 6; loadHomes().then(() => { this.dirty = true; }, () => {}); }      // (they didn't come the first time: the network)
     if (!this.farM && this.farNext < this.t) { this.farNext = this.t + 8; this.distance().catch(() => {}); }
