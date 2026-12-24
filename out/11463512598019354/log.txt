@@ -1,7 +1,0 @@
-ab-iphone 19s old in
-ab-iphone 22s SAYS sharper: strips could not be checked
-ab-iphone 31s new in
-ab-iphone 37s lounge {"old":{"x":8.57,"z":-3.18,"npc":["hettie","ivy"],"cast":8,"bar":"away","tris":2,"calls":1},"new":{"x":8.57,"z":-3.18,"npc":["ivy"],"cast":8,"bar":"away","tris":2,"calls":1}}
-ab-iphone 99s lounge old moving it on: middle 3.40 mean of quickest 90% 3.32 95th 5.50 99th 6.90 most 14.50 | drawing: middle 7.00 mean of quickest 90% 6.83 95th 10.50 99th 12.20 most 30.80
-ab-iphone 99s lounge new moving it on: middle 2.90 mean of quickest 90% 2.98 95th 4.70 99th 6.00 most 18.20 | drawing: middle 5.60 mean of quickest 90% 5.58 95th 8.60 99th 10.20 most 25.90
-ab-iphone 99s PROBLEMS 1 warning sharper: strips could not be checked
