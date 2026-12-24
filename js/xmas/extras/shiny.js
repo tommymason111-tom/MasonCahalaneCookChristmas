@@ -137,10 +137,10 @@ export default class Shiny {
   wetHere(x, z, dt) {
     const K = this.K, nx = this.nx, W = this.wet, i0 = Math.max(0, Math.ceil((x - WIDE - K.x0) / this.sx)), i1 = Math.min(nx - 1, Math.floor((x + WIDE - K.x0) / this.sx)), j0 = Math.max(0, Math.ceil((z - WIDE - K.z0) / this.sz)), j1 = Math.min(this.nz - 1, Math.floor((z + WIDE - K.z0) / this.sz)); if (i0 > i1 || j0 > j1) return false; let any = false;
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const n = j * nx + i; if (!this.ok[n]) continue; const d = Math.hypot(K.x0 + i * this.sx - x, K.z0 + j * this.sz - z) / WIDE, to = d >= 1 ? 0 : Math.min(this.cap[n], (1 - d) * 2.2), was = W[n]; if (to <= was) continue; const v = W[n] = Math.min(to, was + dt * 7); if (v > was + 0.01) any = true; if (was <= 0.5 && v > 0.5 && this.cnt[n]) this.done++; }
-    if (any) { this.wA.addUpdateRange(j0 * nx, (j1 - j0 + 1) * nx); this.wA.needsUpdate = true; if (!this.on) { this.since = 0; this.damp = true; const U = this.mat.uniforms; U.uFade.value = 1; this.mesh.visible = true; const k = this.done / this.total; if (k > ENOUGH) this.gleam(); else if (k > 0.27 && !this.cheer) { this.cheer = 1; this.word('karen', "Ooh, you're doing a LOVELY job on that floor!", 4); } } }
+    if (any) { this.wA.addUpdateRange(j0 * nx, (j1 - j0 + 1) * nx); this.wA.needsUpdate = true; if (!this.on) { this.since = 0; this.damp = true; const U = this.mat.uniforms; U.uFade.value = 1; this.mesh.visible = true; const k = this.done / this.total; if (k > ENOUGH) this.gleam(); else if (k > 0.27 && !this.cheer) { this.cheer = 1; this.speak('karen', "Ooh, you're doing a LOVELY job on that floor!", 4); } } }
     return any;
   }
-  word(id, text, pri = 3) { const c = this.g.who(id); if (!c || c.down || !c.rag.mesh) return false; return c.headPos(_a).distanceTo(this.g.player.head) < 12 && c.say(text, pri); }
+  speak(id, text, pri = 3) { const c = this.g.who(id); if (!c || c.down || !c.rag.mesh) return false; return c.headPos(_a).distanceTo(this.g.player.head) < 12 && c.say(text, pri); }
 
   // ---------------------------------------------------------------- it GLEAMS
   gleam() {
@@ -148,7 +148,7 @@ export default class Shiny {
     for (let s = 0; s < STARS; s++) { let i; do i = (Math.random() * n) | 0; while (!this.cnt[i] && ++tries < 4000); const id = 0.03 + s / STARS * 0.95; for (let c = 0; c < 4; c++) { const v = n + s * 4 + c; P.setXYZ(v, P.getX(i), this.base + 0.03, P.getZ(i)); S.setXYZ(v, c === 1 || c === 2 ? 1 : -1, c > 1 ? 1 : -1, id); this.wet[v] = 0; } } P.needsUpdate = S.needsUpdate = true;
     this.g.sfx('ding', this.F, 0.7); this.fx = this.F.x; this.fz = this.F.z; void K;
     this.E.run(this, LASTS, { icon: '✨', title: 'You could eat your dinner off that!', line: "Mind how you go, though: it's SLIPPY", over: "The kitchen floor's drying", fade: 8 });
-    if (!this.word('karen', 'Look at that SHINE! You could eat your dinner off it!', 5)) this.word('joan', "Oh, that's gleaming! You ARE good, darling.", 5);
+    if (!this.speak('karen', 'Look at that SHINE! You could eat your dinner off it!', 5)) this.speak('joan', "Oh, that's gleaming! You ARE good, darling.", 5);
   }
   // (out from where you finished, over the rest of it)
   spread(dt) { this.fill += dt * 5; const r = this.fill, P = this.geo.attributes.position, W = this.wet; for (let i = 0; i < W.length; i++) { if (i < this.n && !this.ok[i]) continue; const d = r - Math.hypot(P.getX(i) - this.fx, P.getZ(i) - this.fz); const top = i < this.n ? this.cap[i] : 1; if (d > 0 && W[i] < top) W[i] = Math.min(top, Math.max(W[i], d * 1.4)); } this.wA.clearUpdateRanges(); this.wA.needsUpdate = true; if (r > 14) this.fill = 0; }
@@ -202,7 +202,7 @@ export default class Shiny {
   after(S, dt, i) {
     const c = S.c; if (!S.down) { if (c.state !== 'act' || c.slip !== S) { this.up(S); } return; } S.t += dt; for (const s of c.stars || []) s.visible = false;      // (no stars: nobody's hurt)
     if (c.state === 'ko' && S.t < 1.1) { const P = c.rag.parts, b = P.pelvis.body, t = S.v * Math.exp(-S.t * 1.7), al = b.velocity.x * S.dx + b.velocity.z * S.dz; if (S.t > 0.15 && al < t * 0.25) S.stop = true; if (!S.stop && this.slippy(b.position.x, b.position.z)) for (const n of SEAT) { const w = P[n].body.velocity, k = Math.min(1, dt * 7); w.x += (S.dx * t - w.x) * k; w.z += (S.dz * t - w.z) * k; }
-      if (!S.bump && (b.position.y < this.base + 0.24 || S.t > 0.6)) { S.bump = true; this.g.sfx('boing', b.position, 0.55); this.g.sfx('thud', b.position, 0.4); if (this.t > this.kindT) { this.kindT = this.t + rnd(9, 16); const n = this.g.who('joan'); if (n && n !== c && !n.down && n.rag.mesh && n.rag.root.distanceTo(c.rag.root) < 5) n.say(pick(KIND), 4); else if (this.falls > 1 && c.id !== 'karen') this.word('karen', "Well, it IS clean!", 4); } } }
+      if (!S.bump && (b.position.y < this.base + 0.24 || S.t > 0.6)) { S.bump = true; this.g.sfx('boing', b.position, 0.55); this.g.sfx('thud', b.position, 0.4); if (this.t > this.kindT) { this.kindT = this.t + rnd(9, 16); const n = this.g.who('joan'); if (n && n !== c && !n.down && n.rag.mesh && n.rag.root.distanceTo(c.rag.root) < 5) n.say(pick(KIND), 4); else if (this.falls > 1 && c.id !== 'karen') this.speak('karen', "Well, it IS clean!", 4); } } }
     if (c.state !== 'ko' && c.state !== 'recover' || S.t > 8) { c.slip = null; this.slips.splice(i, 1); }
   }
   // (out of the slide: theirs again)

@@ -19,6 +19,7 @@ export const SCREENS = {
   captur: { at: [0.004, 0.975, 0.446], tilt: 14, yaw: 9, w: 0.172, h: 0.218, off: 0.0018, px: [512, 648] },
   ecosport: { at: [0.012, 1.083, 0.468], tilt: 12, yaw: 13, w: 0.15, h: 0.0938, off: 0.0006, px: [640, 400], unit: true },      // (its own screen's the size of a phone, up in a peak: Karen's stuck a proper sat nav in front of it)
   juke: { at: [0.0004, 1.0599, 0.511], tilt: 12, yaw: 5, w: 0.188, h: 0.1175, off: 0.0016, px: [640, 400] },
+  bmw: { at: [0, 1.0466, 0.5594], tilt: 11, yaw: 5, w: 0.240, h: 0.1304, off: 0.0016, px: [736, 400] },
 };
 const PLACES = [{ name: "Nan's house", icon: 'home', emoji: '🏠', x: 0, z: 9.4, at: [0, 0] }, { name: 'Clubhouse', icon: 'club', emoji: '🍹', x: -245, z: 46, at: [-268, 72] }];
 const FINGER = { thumb: 0.8, index: 0, middle: 0.92, ring: 0.96, pinky: 0.96 };

@@ -57,6 +57,8 @@ export class Popup {
     const T = { icon, title, line, secs: clamp(secs, 2, 8), who, snd }; if (N && this.t < 1.4) { this.next.push(T); if (this.next.length > 2) this.next.shift(); return; } this.show(T); }
   show(T) { this.now = T; this.t = 0; const vr = this.E.o.hud.vr; sfx(T.snd, null, 0.6); if (vr) this.print(T, vr); else this.page(T); }
   gone() { const N = this.now; this.now = null; if (this.box) this.box.classList.remove('on'); const T = this.next.shift(); if (T) this.show(T); return N; }
+  // (it's been stopped short: what it said about itself isn't so any more)
+  drop(it) { if (this.next.length) this.next = this.next.filter(T => T.who !== it); if (this.now && this.now.who === it) this.gone(); }
   clear() { this.next.length = 0; this.now = null; if (this.box) this.box.classList.remove('on'); for (const d of this.dials.splice(0)) this.off(d); if (this.G) { this.G.visible = false; for (const m of this.G.children) m.visible = false; } this.k = 0; }
   dispose() { this.clear(); const vr = this.vr; if (vr && vr.pop === this) vr.pop = null; this.vr = null; for (const e of [this.box, this.row, this.css]) if (e) e.remove(); this.box = this.row = null; if (this.G) { this.G.removeFromParent(); for (const m of this.G.children) { m.geometry.dispose(); const t = m.material.uniforms ? m.material.uniforms.map.value : m.material.map; t.dispose(); m.material.dispose(); } this.G = null; } }
 

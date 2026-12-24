@@ -50,7 +50,7 @@ export class Away {
 
   // ---------------------------------------------------------------- there
   go(P, { done } = {}) {
-    if (!P || !P.ready || this.on || this.busy || this.E.calm) return false; this.busy = true;
+    if (!P || !P.ready || this.on || this.busy || this.E.calm) return false; this.busy = true; for (const [o, s] of [...this.E.on]) if (s.kind === 'size') this.E.stop(o);      // (your own size first: nobody goes through the wardrobe as big as a mince pie)
     this.cover(() => { this.busy = false; try { this.leave(P); } catch (e) { console.warn('away', e); if (this.log) this.back(); return; } if (done) done(); }); return true;
   }
   // (one thing changed, and how to change it back)
