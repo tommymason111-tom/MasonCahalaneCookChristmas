@@ -87,6 +87,8 @@ export class Words {
       s.renderOrder = 10; s.visible = false; scene.add(s); this.pool.push(s);
     }
   }
+  // (painted before it's wanted: the food fight's, foodfight.js)
+  ready(word, color = '#ffd400') { wordTex(word, color); }
   // slot: words of the same kind (the snack word, the +N, a combo) replace each other: the old one goes quickly. And no
   // word lands on top of another still showing: it's moved up, in screen terms, until it's clear (eating fast used to
   // stack the snack word, the +N and the combo all on top of each other). Needs this.camera for that (set by main.js)
