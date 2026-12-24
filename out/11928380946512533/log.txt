@@ -1,0 +1,44 @@
+N3 16s ready true cops true in 8669 ms
+N3 63s [
+ {
+  "mins": 10,
+  "pictures": 18000,
+  "jumps": {
+   "|D.update,cops.clash,cops.update": {
+    "n": 2,
+    "worst": 0.27,
+    "at": "-29.5 ; 45.2 ; 2.5 ;  ; D.update 0.38 / cops.clash 0.03 / cops.update 0.03"
+   },
+   "|D.update": {
+    "n": 1,
+    "worst": 0.17,
+    "at": "154.1 ; 224.6 ; 5.0 ;  ; D.update 0.35"
+   },
+   "ground|meet,slide,D.update": {
+    "n": 2,
+    "worst": 0.14,
+    "at": "-94.1 ; 183.3 ; 0.8 ; ground 0.23 f 2.1 ; meet 0.13 / slide 0.07 / D.update 0.20"
+   },
+   "ground|meet,D.update": {
+    "n": 2,
+    "worst": 0.18,
+    "at": "-104.1 ; 170.2 ; 1.9 ; ground 0.35 f 3.4 ; meet 0.23 / D.update 0.24"
+   },
+   "club|meet,D.update": {
+    "n": 1,
+    "worst": 0.17,
+    "at": "-103.4 ; 169.2 ; 1.2 ; club 1.36 f 3.4 ; meet 0.21 / D.update 0.21"
+   },
+   "home|meet,D.update": {
+    "n": 3,
+    "worst": 0.34,
+    "at": "122.2 ; 225.7 ; 0.4 ; home 0.03 f 1.5 ; meet 0.16 / D.update 0.35"
+   }
+  },
+  "longestInOneSpot": 24,
+  "spots": [],
+  "km": 3.74,
+  "still": true
+ }
+]
+N3 64s PROBLEMS 1 warning sharper: strips could not be checked
