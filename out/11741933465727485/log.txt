@@ -1,0 +1,25 @@
+ui1-no 10s in sandybayroam
+ui1-no 13s SAYS sharper: strips could not be checked
+ui1-no 18s bar:pop:toast bar here near true
+ui1-no 19s   390x844 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump bar-act
+ui1-no 26s   375x667 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump bar-act
+ui1-no 30s   667x375 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump bar-act
+ui1-no 33s   844x390 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump bar-act
+ui1-no 35s bar:making:toast:ask:dials bar here near true
+ui1-no 35s   390x844 hud-pause hud-toast stick btn-sprint btn-zoom btn-grab btn-jump bar-card bar-act ask-yes ask-no
+ui1-no 37s   375x667 hud-pause hud-toast stick btn-sprint btn-zoom btn-grab btn-jump bar-card bar-act ask-yes ask-no
+ui1-no 37s     OVER: hud-toast x ask-yes* 96x9 [16,206,359,288] [85,279,181,333] ; hud-toast x ask-no* 96x9 [16,206,359,288] [195,279,291,333]
+ui1-no 39s   667x375 hud-pause hud-toast stick btn-sprint btn-zoom btn-grab btn-jump bar-card bar-act ask-yes ask-no
+ui1-no 40s   844x390 hud-pause hud-toast stick btn-sprint btn-zoom btn-grab btn-jump bar-card bar-act ask-yes ask-no
+ui1-no 42s drive:toast:dials:hint driving true
+ui1-no 43s   390x844 hud-pause hud-toast stick btn-eat btn-sit hint satnav
+ui1-no 46s   375x667 hud-pause hud-toast stick btn-eat btn-sit hint satnav
+ui1-no 48s   667x375 hud-pause hud-toast stick btn-eat btn-sit hint satnav
+ui1-no 51s   844x390 hud-pause hud-toast stick btn-eat btn-sit hint satnav
+ui1-no 53s drive:chase:toast driving true
+ui1-no 54s   390x844 hud-pause hud-toast stick btn-eat btn-sit satnav
+ui1-no 56s   375x667 hud-pause hud-toast stick btn-eat btn-sit satnav
+ui1-no 58s   667x375 hud-pause hud-toast stick btn-eat btn-sit satnav
+ui1-no 60s   844x390 hud-pause hud-toast stick btn-eat btn-sit satnav
+ui1-no 62s PROBLEMS 2 warning sharper: strips could not be checked
+   bar:making:toast:ask:dials 375x667 2 over

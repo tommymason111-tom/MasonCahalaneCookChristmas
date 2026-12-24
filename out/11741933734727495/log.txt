@@ -1,0 +1,7 @@
+ui3-insets 9s in tewkeshangry
+ui3-insets 11s SAYS sharper: strips could not be checked
+ui3-insets 21s hangry:job:pop:toast:ask:hold:hint job lisa
+ui3-insets 22s   390x844 tr nh-gps nh-dzb nh-act hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint ask-yes ask-no
+ui3-insets 22s     OVER: btn-jump* x ask-no* 56x6 [194,550,258,614] [202,502,298,556]
+ui3-insets 38s   375x667 tr nh-gps nh-dzb nh-act hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint ask-yes ask-no
+ui3-insets 38s     OVER: hud-toast x hint 162x31 [16,268,359,350] [107,268,268,299] ; btn-jump* x ask-no* 49x12 [179,393,243,457] [195,351,291,405]
