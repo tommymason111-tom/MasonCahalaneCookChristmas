@@ -30,3 +30,10 @@ navs 169s ok AND ON to Nan's house from Clubhouse: 307 m in 33 s, longest stood 
 navs 176s ok AND ON to Escape ramp from Clubhouse: 559 m in 56 s, longest stood still 0.4 s, stopped at 190.5,13.2
 navs 180s ok AND ON to Escape ramp (its foot) from Clubhouse: 451 m in 44 s, longest stood still 0.4 s, stopped at 86.0,-40.2
 navs 184s ok AND ON to Nan's house from Escape ramp: 251 m in 31 s, longest stood still 3.4 s, backed up 1 times, stopped at -2.5,11.4
+navs 189s ok AND ON to Clubhouse from Escape ramp: 576 m in 52 s, longest stood still 0.2 s, stopped at -251.4,42.2
+navs 191s ok AND ON to Escape ramp (its foot) from Escape ramp: 119 m in 10 s, longest stood still 0.1 s, stopped at 83.3,-41.0
+navs 194s ok AND ON to Nan's house from Escape ramp (its foot): 346 m in 31 s, longest stood still 0.2 s, stopped at 3.8,11.5
+navs 198s ok AND ON to Clubhouse from Escape ramp (its foot): 456 m in 43 s, longest stood still 0.2 s, stopped at -251.1,42.1
+navs 200s ok AND ON to Escape ramp from Escape ramp (its foot): 119 m in 14 s, longest stood still 0.6 s, stopped at 192.1,14.8
+navs 200s NAVCLEAR ALL RIGHT (sandybay)
+navs 200s PROBLEMS 1 warning sharper: strips could not be checked
