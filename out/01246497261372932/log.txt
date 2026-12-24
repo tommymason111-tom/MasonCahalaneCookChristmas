@@ -1,6 +1,0 @@
-vqs 22s noticed: one thing 2 cm along  109.1u75hbpchi5de
-vqs 29s noticed: one thing a different shape  109.k2vp701m91rw9
-vqs 36s NOT noticed: one colour  109.1y9w3j61hpszfs
-vqs 43s noticed: one small thing gone  108.15sq2yvyr0y9q
-vqs 51s noticed: the ground 3 cm up  109.1ojidig4cw7b
-vqs 51s PROBLEMS 1 warning sharper: strips could not be checked

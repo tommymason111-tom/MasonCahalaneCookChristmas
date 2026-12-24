@@ -1,0 +1,22 @@
+lcs 6s -1 now {"ready":5623,"warm":591,"tex":548,"rest":1135} hand made true [["XRHandModelFactory.js",28,115],["hands.js",28,263],["handto.js",35,337],["favhands.js",37,418],["XRHandPrimitiveModel.js",452,455],["XRHandMeshModel.js",452,456],["left.glb",3006,3036],["right.glb",3007,3038]] warm-up at 3349
+lcs 11s 0 now {"ready":4275,"warm":234,"tex":176,"rest":656} hand made true [["XRHandModelFactory.js",21,94],["hands.js",21,216],["handto.js",28,298],["favhands.js",30,363],["XRHandPrimitiveModel.js",397,406],["XRHandMeshModel.js",397,407],["left.glb",2867,2898],["right.glb",2867,2900]] warm-up at 3209
+lcs 15s 1 before {"ready":4076,"warm":213,"tex":156,"rest":654} hand made false 
+lcs 19s 2 before {"ready":4037,"warm":200,"tex":150,"rest":585} hand made false 
+lcs 24s 3 now {"ready":4255,"warm":243,"tex":178,"rest":665} hand made true 
+lcs 28s 4 now {"ready":4314,"warm":286,"tex":200,"rest":654} hand made true 
+lcs 32s 5 before {"ready":4153,"warm":201,"tex":162,"rest":661} hand made false 
+lcs 37s 6 before {"ready":3953,"warm":204,"tex":153,"rest":573} hand made false 
+lcs 41s 7 now {"ready":4011,"warm":269,"tex":176,"rest":590} hand made true 
+lcs 45s 8 now {"ready":3839,"warm":232,"tex":149,"rest":640} hand made true 
+lcs 49s 9 before {"ready":3709,"warm":187,"tex":149,"rest":612} hand made false 
+lcs 53s 10 before {"ready":3782,"warm":176,"tex":145,"rest":748} hand made false 
+lcs 57s 11 now {"ready":3729,"warm":210,"tex":181,"rest":618} hand made true 
+lcs 61s 12 now {"ready":3781,"warm":226,"tex":157,"rest":591} hand made true 
+lcs 65s 13 before {"ready":3991,"warm":208,"tex":164,"rest":580} hand made false 
+lcs 69s 14 before {"ready":3630,"warm":233,"tex":159,"rest":560} hand made false 
+lcs 73s 15 now {"ready":3801,"warm":234,"tex":182,"rest":640} hand made true 
+lcs 73s ready middle one of 8: before 3991 ms, now 4011 ms
+lcs 73s warm middle one of 8: before 204 ms, now 234 ms
+lcs 73s tex middle one of 8: before 156 ms, now 178 ms
+lcs 73s rest middle one of 8: before 612 ms, now 640 ms
+lcs 73s no errors
