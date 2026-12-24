@@ -1,0 +1,2 @@
+sfxSW 33s ["xr true",{"n":40,"tilt":0,"yawPerSec":1.05,"nudgeCm":2.1,"nudgeStepCm":0.53,"worstIn":0,"stuck":0,"msMean":0.22,"msMost":10.6,"over8":2,"of":4040,"knocks":505,"live":9,"pulses":0},"after 0"]
+sfxSW 33s no errors
