@@ -20,3 +20,18 @@ case_t 109s phone {"ms":31375,"tops":["-0.63 0.85 -0.05 1.18 hall b0 -1.26/-0.52
 case_t 114s   phone: 166/557122
 case_t 116s   phone2: 230/653729
 case_t 116s hold {"stand":[-4.85,-5.95,1.05],"room":18,"ready":true,"word":["SELFIE","EAT"],"shown":":"}
+case_t 119s   held: 236/609559
+case_t 119s go {"went":true,"who":["charli -3.6,-4.2","sophie -3.3,-4.7","joan -3.0,-5.2","lisa -2.7,-5.7","michael -3.3,-3.7","paul -3.0,-4.2","karen -2.7,-4.7","jimmy -2.4,-5.2"]}
+case_t 121s   come: 236/609559
+case_t 122s come {"state":"count","n":214,"worst":"7","at":{"jimmy":2.6,"sophie":2.7,"charli":3,"lisa":3,"karen":4,"paul":5,"joan":6,"michael":7.1},"who":["charli in 0.14 idle xsPeace","sophie in 0.26 idle xsPeace2","joan in 0.10 idle xsMe","lisa in 0.34 idle xsYou","michael in 0.04 idle xsSalute","paul in 0.19 idle xsThumbs","karen in 0.20 idle xsWaves","jimmy in 0.74 idle xsStrong"],"framed":true,"fov":59.99999999999999,"shown":"2:g"}
+case_t 125s   count: 255/996518
+case_t 128s   group: 255/996526
+case_t 131s   group2: 259/1012353
+case_t 131s snap {"state":"done","n":47,"film":true,"shown":"none","fov":"50"}
+case_t 135s   flash: 255/996522
+case_t 135s after {"col":1}
+case_t 138s   photo: 255/996522
+case_t 138s   film: 255/996522
+case_t 139s done {"state":"off","on":0,"cast":["lisa on walk  nm11","joan on walk  nm6","charli on walk  nm9","karen on walk  nm40","paul on idle  nm4","michael on walk  nm5","sophie on walk  nm10","jimmy on walk  nm11"],"word":"SELFIE","look":"-0.0"}
+case_t 140s second {"went":true,"freed":true,"dropped":["off",0,false,0,"love"],"cast":"lisa,joan,charli,karen,paul,michael,sophie,jimmy","went2":true,"clear":["off",null,[-3.13,0.53,-3.38],true,false]}
+case_t 140s PROBLEMS 1 warning sharper: strips could not be checked
