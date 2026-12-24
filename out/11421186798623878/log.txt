@@ -1,0 +1,2 @@
+crash 27s {"by":"bmw","in":"bmw","stolen":[false,false,false,false,false],"dream":{"on":false,"state":null,"starting":false},"stealable":[],"runs":[{"top":3.25,"hit":null,"gap":8.77,"jukeMoved":1.44},{"top":6.01,"hit":[41,6.01,3.19],"gap":8.7,"jukeMoved":2.64},{"top":6.01,"hit":[41,6.01,3.19],"gap":8.7,"jukeMoved":2.64},{"top":6.01,"hit":[41,6.01,3.19],"gap":8.7,"jukeMoved":2.64}],"said":["Mind my alloys!","Mind my alloys!","Not the Beemer!"],"paulNear":9.55,"out":false,"dreamAfter":false}
+crash 27s no errors
