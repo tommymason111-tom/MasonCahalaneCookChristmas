@@ -1,0 +1,2 @@
+shs 74s {"cars":[["captur",-12.1,3.9],["ecosport",-3.7,8.56],["juke",4.7,8.56],["bmw",10.65,8.56]],"pics":["photo","front","rear","other","kerb","street","seat","middle","back","door"],"inside":[],"touch":[0,0,0],"into":0,"hit":[]}
+shs 74s no errors
