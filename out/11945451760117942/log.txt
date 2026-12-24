@@ -1,0 +1,2 @@
+m20pc 33s SAYS sharper: strips could not be checked
+m20pc 46s 0 sandybay geo 310 tex 211 prog 84 heap 46.2 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 0 + 0)

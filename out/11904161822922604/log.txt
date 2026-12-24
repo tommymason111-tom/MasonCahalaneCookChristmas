@@ -1,0 +1,13 @@
+viQ 72s visit 1 to sandybay: 1073 things, 2089773 triangles, 155 pictures worn, shapes on the chip 579, pictures 356
+viQ 151s visit 1 to tewkes: 1188 things, 1535443 triangles, 167 pictures worn, shapes on the chip 619, pictures 336 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+viQ 222s visit 2 to sandybay: 1105 things, 2191427 triangles, 150 pictures worn, shapes on the chip 541, pictures 345
+viQ 222s    against the first visit, bits of 256 gone dark / changed: ensuite-0 0/2, ensuite-2.1 0/2, ensuite-4.2 0/2, yellowBedroom-0 0/2, yellowBedroom-2.1 0/2, yellowBedroom-4.2 0/2
+viQ 280s visit 2 to tewkes: 1188 things, 1535455 triangles, 166 pictures worn, shapes on the chip 584, pictures 337 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+viQ 280s    against the first visit, bits of 256 gone dark / changed: lounge-0 0/0, lounge-2.1 0/0, lounge-4.2 0/0, hall-0 0/0, hall-2.1 0/0, hall-4.2 0/0
+viQ 346s visit 3 to sandybay: 1103 things, 2192028 triangles, 153 pictures worn, shapes on the chip 545, pictures 347
+viQ 346s    against the first visit, bits of 256 gone dark / changed: ensuite-4.2 0/3, ensuite-0 0/2, ensuite-2.1 0/2, yellowBedroom-0 0/2, yellowBedroom-2.1 0/2, yellowBedroom-4.2 0/2
+viQ 414s visit 3 to tewkes: 1191 things, 1534907 triangles, 170 pictures worn, shapes on the chip 586, pictures 340 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+viQ 414s    against the first visit, bits of 256 gone dark / changed: lounge-0 0/0, lounge-2.1 0/0, lounge-4.2 0/0, hall-0 0/0, hall-2.1 0/0, hall-4.2 0/0
+viQ 414s PROBLEMS 12 visit 1 tewkes: no shape 
+   visit 2 tewkes: no shape 
+   visit 3 tewkes: no shape 
