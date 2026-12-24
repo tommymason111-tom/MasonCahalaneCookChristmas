@@ -78,22 +78,6 @@ export async function inStrips(renderer, t, pace, mb = 2) {
   if (t.generateMipmaps && t.minFilter !== THREE.NearestFilter && t.minFilter !== THREE.LinearFilter) { st.bindTexture(gl.TEXTURE_2D, at); gl.generateMipmap(gl.TEXTURE_2D); } if (after && t.onUpdate === after) after(t); return true;
 }
 
-// THE SAME FOR AN UNPACKED PICTURE FROM A FILE (a computer: the family's are 4096 dots wide, up to 48 MB each): straight out of the picture, a strip a rest, nothing copied in between.
-// Once it's begun it's always finished (even if pace says it's all called off): a picture half on the chip would be drawn that way by whoever used it next
-//   mb()                    how much can go in this picture (nobody playing yet: all of it, 'Infinity')
-//   bigPic(renderer, t)     is it one of those, and not on the chip yet?
-export const bigPic = (renderer, t) => { const c = t.image; return typeof ImageBitmap !== 'undefined' && c instanceof ImageBitmap && c.width * c.height >= 2e6 && !t.isCubeTexture && t.format === THREE.RGBAFormat && t.type === THREE.UnsignedByteType && !renderer.properties.get(t).__webglTexture && t.source.dataReady && t.version > 0; };
-export async function picInStrips(renderer, t, pace, mb = () => 16) {
-  if (!bigPic(renderer, t)) return false; const c = t.image, gl = renderer.getContext(), st = renderer.state, P = renderer.properties;
-  const v = t.version, W = c.width, H = c.height, after = t.onUpdate; t.onUpdate = null; t.source.dataReady = false; try { renderer.initTexture(t); } finally { t.source.dataReady = true; t.onUpdate = after; } const at = P.get(t).__webglTexture; if (!at) return false;
-  const mine = () => P.get(t).__webglTexture === at && t.version === v; let off = null, h = 0;
-  for (let y = 0; y < H; y += h) { if (!off) try { await pace(); } catch (e) { off = e; } if (!mine()) break; h = Math.min(off ? H : Math.max(64, Math.floor(mb() * 262144 / W)), H - y);
-    st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, at); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_ROW_LENGTH, 0); gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, 0);
-    gl.pixelStorei(gl.UNPACK_SKIP_ROWS, y); try { st.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, W, h, gl.RGBA, gl.UNSIGNED_BYTE, c); } finally { gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); } }
-  if (mine()) { if (t.generateMipmaps && t.minFilter !== THREE.NearestFilter && t.minFilter !== THREE.LinearFilter) { if (!off && h < H) try { await pace(); } catch (e) { off = e; } if (mine()) { st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, at); gl.generateMipmap(gl.TEXTURE_2D); } } if (after && t.onUpdate === after) after(t); }
-  if (off) throw off; return true;
-}
-
 // AND UNZIPPED OUT OF THE WAY: unzip(blob) gives back its bytes (an ArrayBuffer), as new Response(stream).arrayBuffer() would. On the page the biggest
 // (43 MB) held up a picture for over a tenth of a second; a worker does it instead and hands the memory over as it is, with no copy made. It's let go of
 // once there's been nothing for it to do for a bit. (No workers to be had, or one that's gone wrong or gone quiet: done here, as it always was)
