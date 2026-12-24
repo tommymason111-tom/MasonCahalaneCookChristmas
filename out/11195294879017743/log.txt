@@ -1,1 +1,7 @@
 pics 31s in true
+pics 41s auto
+pics 43s man
+pics 46s {"man":true,"turn":0,"rim":0,"st":0,"v":0,"holds":"left+right","horns":0}
+pics 55s {"man":true,"turn":0.96,"rim":0.96,"st":0.446,"v":0,"holds":"left+right","horns":0}
+pics 63s PROBLEMS 2 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
