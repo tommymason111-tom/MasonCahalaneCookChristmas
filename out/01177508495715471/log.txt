@@ -1,0 +1,4 @@
+e2 19s OK  the kitchen finger at 215 370 on CANVAS then on true 1  off true
+e2 21s OK  the shower room basin finger at 215 370 on CANVAS then on true 1 hot 0.64 off true
+e2 23s OK  the shower finger at 215 370 on CANVAS then on true 1  off true
+e2 26s OK  the bath's cold tap finger at 215 370 on CANVAS then on true 1  off true
