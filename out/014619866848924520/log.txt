@@ -1,3 +1,0 @@
-jumpF 12s {"job":"ready flat playing ui-fling ui-noeat ui-nothrow","vis":"flex","size":[78,78],"hit":"btn-jump","over":[],"all":[["stick",24,581,130,130],["btn-sprint",308,487,92,92],["btn-grab",302,595,104,104],["btn-jump",212,639,78,78]]}
-jumpF 13s {"up":0.74,"eyes":0.74,"secs":0.77,"down":true}
-jumpF 13s no errors
