@@ -11,7 +11,7 @@ const CSS = `
 @keyframes drblink { from { opacity: 0.35; } to { opacity: 1; } } @keyframes drpop { from { transform: scale(2.4) rotate(-40deg); } }
 /* in the car: just under the sat nav's little tag (a phone on its side: next to it), so they're over the car's roof and not the road or the sat nav on the dash */
 @media (max-width: 820px) { body.ui-drive #dream-stars { margin-top: 58px; } }
-@media (max-width: 820px) and (max-height: 500px) { body.ui-drive #dream-stars { margin-top: 0; } body.ui-drive #hud-top { left: max(226px, calc(env(safe-area-inset-left) + 216px)); width: calc(100% - 300px); transform: none; align-items: flex-start; } }
+@media (max-width: 820px) and (max-height: 500px) { body.ui-drive #dream-stars { margin-top: 0; } body.ui-drive #hud-top { left: max(226px, calc(env(safe-area-inset-left) + 216px)); width: calc(100% - 288px); transform: none; align-items: flex-start; } }
 @media (max-width: 760px) and (max-height: 500px) { body.ui-drive #hud-obj { font-size: 12.5px; padding: 5px 12px; } }
 #dream-red { position: fixed; inset: 0; pointer-events: none; overflow: hidden; display: none; } #dream-red.on { display: block; }
 #dream-red .all { position: absolute; inset: 0; opacity: 0; background: radial-gradient(120% 100% at 50% 50%, rgba(190,10,18,0.55), rgba(176,4,12,1) 85%); }
