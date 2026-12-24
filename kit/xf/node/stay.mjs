@@ -19,7 +19,7 @@ const M = new Pie(E); await M.load(); if (XR) P.rig.position.y = 0.2; P.rig.posi
 const dt = 1 / 60; let jy = 0; const step = (mx = 0, mz = 0, yaw = 0) => { for (const [it, s] of on) { on.set(it, s - dt); if (s - dt <= 0) { on.delete(it); it.off(); } }
   if (!XR) { cam.position.set(0, P.eyeH + (P.camLift || 0), 0); } const sp = 3.2 * dt * (P.stride || 1); rig.position.x += Math.sin(yaw) * mz * sp; rig.position.z += Math.cos(yaw) * mz * sp; P.clampHead(); rig.updateMatrixWorld(true); cam.getWorldPosition(P.head); M.update(dt); };
 const snap = () => JSON.stringify([P.scale, rig.scale.x, +rig.position.y.toFixed(6), +P.head.y.toFixed(4), cam.near, P.stride ?? 1, !!P.noGrab, Object.hasOwn(P, 'clampHead'), Object.hasOwn(cam, 'updateMatrixWorld'), P.camLift || 0, rush.giant, M.lost.visible, M.dust.visible]);
-let n = 0; while (M.scan && n++ < 500) step(); console.log('scan', n, 'found', M.found, 'coin', M.coin, 'pie', !!M.pie); step(); const B4 = snap(); console.log(B4);
+let n = 0; while (M.scan && n++ < 500) step(); console.log('sofas', JSON.stringify(M.sofas)); console.log('scan', n, 'found', M.found, 'coin', M.coin, 'pie', !!M.pie); step(); const B4 = snap(); console.log(B4);
 const go = () => { const it = M.pie || (M.put(), M.pie); it.dead = true; M.ate({}, it); };
 go(); for (let i = 0; i < 70; i++) step(); console.log('small', snap());
 const yaw = (x, z) => Math.atan2(x - P.head.x, z - P.head.z); let t = M.coin || { x: 0, z: -3.3 }, k = 0, worst = 0, t0 = performance.now(), hy = [9, 0], out = 0;
