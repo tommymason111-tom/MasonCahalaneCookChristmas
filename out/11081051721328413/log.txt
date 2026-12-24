@@ -1,0 +1,4 @@
+vrr_t 21s ready {"spot":[1.47,-2.82,3.141592653589793],"phone":[-3.13,0.435,-3.38,0.5],"me":[0.03,1.75,1.19]}
+vrr_t 24s restart OK {"on":true,"did":true,"beach":{"away":false,"case":"shut","selfie":"off","inHand":null,"far":[],"stuck":[],"me":[0,1.75,1.16],"start":[0,1.16],"level":[0,0,0,1]},"ok":true,"fade":[false,true],"did2":true,"mid":{"away":false,"case":"shut","selfie":"off","inHand":null,"far":[],"stuck":[],"me":[0,1.75,1.16],"start":[0,1.16],"level":[0,0,0,1]}}
+vrr_t 26s leave OK {"on":true,"after":[false,"shut",false],"cast":true,"ok":true}
+vrr_t 26s PROBLEMS 1 warning sharper: strips could not be checked
