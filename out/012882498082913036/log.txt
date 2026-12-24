@@ -1,0 +1,23 @@
+SN_t2 18s visit 1: ready at 6595 ms, pressed 1097 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 12 MB, in the 10 s after 418 MB, longest step 144 ms, over 60: 9, longest task 328
+SN_t2 18s    +50 ms: 60 ms step, sent nothing big
+SN_t2 18s    +1638 ms: 91 ms step, sent nothing big
+SN_t2 18s    +1773 ms: 144 ms step, sent nothing big
+SN_t2 18s    +3530 ms: 63 ms step, sent nothing big
+SN_t2 18s    +3613 ms: 104 ms step, sent nothing big
+SN_t2 18s    +5546 ms: 124 ms step, sent nothing big
+SN_t2 18s    +7521 ms: 125 ms step, sent 2MB 1024x512 HTMLCanvasElement 6ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:40297/js/xmas main.js 199]
+SN_t2 18s    +9475 ms: 79 ms step, sent nothing big
+SN_t2 18s    +9575 ms: 81 ms step, sent nothing big
+SN_t2 18s    came in, after the press: lisa 1.9, joan 3.7, charli 5.5, karen 7.7, paul 9.7
+SN_t2 18s    marks {"photos":3800,"ready":6595,"family":6642,"in-lisa":6644,"in-joan":8555,"in-charli":10632,"in-karen":12449,"in-paul":14448,"in-michael":16366}
+SN_t2 36s visit 2: ready at 6293 ms, pressed 1092 ms on, everybody in at 9628 (from the press), sent before ready 554 MB, between ready and the press 172 MB, in the 10 s after 550 MB, longest step 141 ms, over 60: 3, longest task 295
+SN_t2 36s    +2717 ms: 141 ms step, sent nothing big
+SN_t2 36s    +4793 ms: 101 ms step, sent nothing big
+SN_t2 36s    +6281 ms: 85 ms step, sent nothing big
+SN_t2 36s    came in, after the press: lisa -0.2, joan 0.3, charli 0.9, karen 1.5, paul 1.9, michael 2.7, sophie 4.8, jimmy 6.4
+SN_t2 54s visit 3: ready at 6282 ms, pressed 1147 ms on, everybody in at 2963 (from the press), sent before ready 554 MB, between ready and the press 172 MB, in the 10 s after 552 MB, longest step 79 ms, over 60: 2, longest task 177
+SN_t2 54s    +3894 ms: 64 ms step, sent nothing big
+SN_t2 54s    +5710 ms: 79 ms step, sent nothing big
+SN_t2 54s    came in, after the press: lisa -0.4, joan 0.1, charli 0.8, karen 1.1, paul 1.7, michael 2.1, sophie 2.6, jimmy 2.8
+SN_t2 54s    marks {"photos":3354,"ready":6282,"family":6377,"in-lisa":6378,"in-joan":6484,"in-charli":6984,"in-karen":7258,"in-paul":7520,"in-michael":7781,"in-sophie":7847,"in-jimmy":7878,"photos-late":10240,"details":10386,"all-in":10392}
+SN_t2 54s no errors
