@@ -1,0 +1,17 @@
+pgK_roam 57s 
+MODE  roam PLAY POOL there true
+pressed it: card true Lisa|Nan|Charli|Karen|Paul|Michael|Sophie|Jimmy|Two of us, taking turns|Just knocking about playing false view false
+against You,Sophie true view true
+shots 3 st you
+BACK: card true Carry on|Start this one again|Pack up view false
+carried on: card false view true same game true shots 2 st you
+shut: card false on true view false
+the bar: on true same true d 16.5 score up false stage rest
+  back: on true PLAY POOL true st you
+outside, 6 s: on true same true d 14.0 score up false stage rest
+  back: on true PLAY POOL true st told
+PLAY POOL again: card false view true same game true was [{"red":7,"yellow":7},0] shots 3 st you now [{"red":6,"yellow":7},0]
+start again: on true new true same person true left {"red":7,"yellow":7} view true shots 2
+stopped false
+pgK_roam 57s page errors 0
+pgK_roam 57s PROBLEMS 1 warning sharper: strips could not be checked
