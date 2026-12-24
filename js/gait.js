@@ -139,7 +139,7 @@ export class Gait {
     this.ph = 0.05; this.frame = -1; this.lastT = null; this.reset = true; this.hard = true;
     this.vx = 0; this.vz = 0; this.vb = 0; this.acc = 0; this.accL = 0; this.yawRate = 0; this.lastYaw = 0; this.lx = 0; this.lz = 0;
     this.run = 0; this.spr = 0; this.duty = 0.66; this.f = 0; this.moveW = 0; this.idleW = 1; this.heavy = 0; this.shift = 0; this.need = false;
-    this.draw = 0; this.tip0 = 0; this.wasSat = false; this.thud = 0; this.thudV = 0; this.meas = 0; this.mvT = 0; this.lean = 0; this.bank = 0; this.dropS = 0;
+    this.draw = 0; this.tip0 = 0; this.wasSat = false; this.up = false; this.thud = 0; this.thudV = 0; this.meas = 0; this.mvT = 0; this.lean = 0; this.bank = 0; this.dropS = 0;
     this.feet = [makeFoot(1), makeFoot(-1)];
     this.wq = [new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion()];
     this.written = false; this.curlF = -1; this.footUp = [0, 0]; this.fUp = [0, 0]; this.footF = -9;      // (a foot tapping, up on their toes, back on their heels: a move's say (xmas/moves.js), radians, heels up +, toes up -)
@@ -246,6 +246,8 @@ export class Gait {
     if (this.reset || this.hard || jump > 1.2 * sx) this.doReset();
     // (GETTING UP: the feet are drawn back under them from where they were as they sat, not there all at once)
     if (c.seated) this.wasSat = true; else if (this.wasSat) { this.wasSat = false; if (r.mode === 'anim' && c._sit) this.drawFeet(); } else if (this.draw > 0) this.draw = r.mode === 'anim' ? Math.max(0, this.draw - dt / 0.42) : 0;
+    // (and where the way up's straight ahead, their feet stay where they're planted till the hips have come out over them)
+    if (this.up) { const sn = Math.sin(r.yaw), cs = Math.cos(r.yaw); this.up = !!c.glide && r.mode === 'anim' && !c.down && !c.seated && Math.max(...this.feet.map(f => (root.x - f.px) * sn + (root.z - f.pz) * cs)) < 0; }
     // how fast and which way: what they're asked to walk at (the squad), or else how far they really went (other players)
     // (what they're asked to walk at is exact, unless they're not really getting there: walking into a wall or a table,
     // where the feet would otherwise stride along on the spot)
@@ -305,7 +307,7 @@ export class Gait {
     // (THE LAST STEP: just stopped, the foot that's behind comes up beside the other, as anyone's does; left where they were, people stood about mid-stride with their knees bent)
     let err = 0; this.stopT = vb > 0.3 || Math.abs(this.yawRate) > 0.4 ? 0 : (this.stopT || 0) + dt; const tol = this.stopT < 1.6 ? 0.05 : 0.13; this.tol = tol;
     if (vb < 0.3) for (const ft of feet) { const n = this.neutral(ft, root.x, root.z, r.yaw, _rk); ft.err = Math.max((Math.hypot(n.x - ft.px, n.z - ft.pz) - (ft.off || 0)) / sx / this.kH, Math.abs(wrap(n.yaw - ft.pyaw)) * 0.4); err = Math.max(err, ft.err); }
-    this.need = vb > 0.07 || anySwing || err > tol;      // (turned ~19 deg past a planted foot: it steps round: the body waits for it, character.js turnSmooth)
+    this.need = !this.up && (vb > 0.07 || anySwing || err > tol);      // (turned ~19 deg past a planted foot: it steps round: the body waits for it, character.js turnSmooth)
     if (this.need && vb < 0.45) f = Math.max(f, 0.85 + 0.35 * clamp((err - 0.13) / 0.2, 0, 1));        // (a step on the spot is a brisk one; brisker turning a long way)
     this.f = f;
     if (this.need) this.ph = frac(this.ph + f * dt);
@@ -572,6 +574,9 @@ export class Gait {
     const r = this.r; this.draw = 1; this.tip0 = this.c._sit.tip || 0;
     for (let i = 0; i < 2; i++) { const p = r.parts[i ? 'lLegR' : 'lLegL'], ft = this.feet[i], q = p.body.quaternion, b = p.body.position; _v.copy(this.leg[i].ank).sub(p.def.center).applyQuaternion(_q.set(q.x, q.y, q.z, q.w));
       ft.dx = b.x + _v.x - ft.ax; ft.dy = b.y + _v.y - ft.ay; ft.dz = b.z + _v.z - ft.az; if (Math.hypot(ft.dx, ft.dy, ft.dz) > 0.9) this.draw = 0; }
+    // (GETTING UP FORWARDS with both feet on the floor: that's where they stand till the hips are over them. Drawn back under the hips, still over the seat, their legs went down through the bed)
+    const g = this.c.glide, sn = Math.sin(r.yaw), cs = Math.cos(r.yaw); this.up = this.draw > 0 && !!g && (g.x - g.x0) * sn + (g.z - g.z0) * cs > 0.4 && this.feet.every(f => Math.abs(f.dy) < 0.09 && f.dx * sn + f.dz * cs > 0.1);
+    if (this.up) for (const ft of this.feet) { ft.px = ft.tx = ft.ax += ft.dx; ft.pz = ft.tz = ft.az += ft.dz; ft.dx = ft.dz = 0; }
   }
   // two-bone IK for both legs from the ankle spots; lowers the hips if a leg can't reach (no stretched legs, no sliding)
   solveLegs(dropOk) {
