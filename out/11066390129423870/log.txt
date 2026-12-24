@@ -1,0 +1,7 @@
+vrT 26s ready {"at":[-4.550000000000001,2.4499999999999957],"cast":"lisa,joan,tommy,karen,paul,michael,sophie,jimmy","sc":[-1.83,0.9532999999999999,-7.9],"wr":[-3.6378815473298407,0.045999999999999965,-2.1154232850307917]}
+vrT 47s scan NOT {"lit":["loose","Lisa's scanner"],"took":true,"kept":true,"count0":0,"along":0.004,"fistGap":0,"count":[],"pulses":5,"still":true,"sq":true,"gone":true,"hand":0,"lies":[-4.36,0.04,2.07],"beam":false,"took2":true,"fired2":null,"held2":true,"gone2":true,"ok":false} SAID ["LISA'S SCANNER! | Pull the trigger to see what somebody costs."]
+vrT 68s wrap OK {"lit":"loose","took":true,"stuck":"michael","active":false,"a":4.68,"on":["michael"],"presses":3,"two":["michael","joan"],"kept":true,"clear":[0,null,null,true,true,true,0,0,0],"ok":true} SAID ["WRAPPING PAPER! | Go round somebody with it, or pull the trigger.","ALL WRAPPED UP! | Michael's a present!","ALL WRAPPED UP! | Nan's a present!"]
+vrT 69s saved /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/bp/vr_t.jpg
+vrT 69s PROBLEMS 6 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+   scan
