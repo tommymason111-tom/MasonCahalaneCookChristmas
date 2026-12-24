@@ -1,0 +1,29 @@
+poolms2 58s 
+table true d 0.68
+squeezed: cue hand in the hand true   {22 ms} play 13.1, balls 1.5, suggest 6.8, take 7.3
+pointing: aiming true yaw -3.28 line hits 0   {19 ms} play 1.3
+pointed at ball 4: aim 1.27 should be about 1.40   {20 ms} 
+a shaky hand (1.5 mm, 0.35 deg each way) wobbles the line 0.30 deg   {25 ms} 
+one hand behind it: on it true cue off the hand by 0.000 aim 8.54   {35 ms} play 10.5
+waved about for 7 s: hit it? false   {17 ms} play 3.2, lines 3.2
+pushed with one hand: v 3.53
+held 0.8 s: drawn 0.48   {14 ms} play 1.6, balls 5.5
+let go: moving true v 2.63 cue hand
+still true aiming again true
+walked 0.8 m at the table: hit it? false
+other hand down: two true aim 0.24 spin 0.00 0.00 gap 0.035 cue off the hand by 0.000   {13 ms} 
+drawn back 20 cm (hand strayed 1 cm): aim moved -0.03 back 0.20
+pushed at 1.3 m/s: white true 3.12 way 0.21
+before 0.00,0.00 cue off the hand by 0.000   {35 ms} play 5.1, balls 1.2, lines 5.0
+front hand 4 cm up and 2.5 cm right (-x): spin 0.37 0.83
+white moved from -0.00,-0.58 to 0.20 -0.55 moving true   {15 ms} play 4.2, lines 4.1
+put down; hit it? false
+picked up and put at -0.20 -0.62   {16 ms} 
+his go: aiming false cue hand
+let go: cue rest false   {20 ms} 
+left hand, by the trigger: cue hand still held true hit it? false aiming true   {17 ms} play 3.0
+and a shot with it true true   {15 ms} play 2.9
+walked off: cue rest hand false   {18 ms} balls 3.0
+bare hand: the white goes at 1.11   {17 ms} play 1.8
+slowest picture 35.2 over 40 ms 0
+poolms2 58s PROBLEMS 1 warning sharper: strips could not be checked
