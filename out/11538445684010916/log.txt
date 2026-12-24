@@ -1,0 +1,10 @@
+g2 9s 
+the kitchen head -3.67,1.57,-9.90 handle -3.75,1.00,-10.79 out -3.67,1.21,-10.60 d 1.06 names 7 canReach true true loose null doors 
+the shower room basin head -0.36,1.57,-9.57 handle -1.15,1.02,-9.57 out -1.06,0.95,-9.57 d 0.96 names 7 canReach true true loose null doors a cupboard,2.179341878272064
+the shower head -0.29,1.57,-9.21 handle -0.62,1.27,-8.20 out -0.29,1.78,-8.29 d 1.10 names 7 canReach false false loose null doors 
+the bath's cold tap head 3.76,1.57,-2.22 handle 4.67,0.66,-2.31 out 4.60,0.59,-2.31 d 1.29 names 7 canReach false false loose null doors 
+the bath's hot tap head 3.76,1.57,-2.20 handle 4.67,0.66,-2.20 out 4.60,0.59,-2.20 d 1.29 names 7 canReach false false loose null doors 
+the bathroom basin head 2.75,1.57,-1.57 handle 2.78,1.00,-2.33 out 2.75,0.91,-2.27 d 0.95 names 7 canReach true true loose null doors a drawer,2.044421589365931; a drawer,1.941218100723485
+the outside tap head 5.88,1.57,-9.52 handle 5.16,0.66,-9.26 out 5.18,0.10,-9.52 d 1.20 names 7 canReach true true loose null doors 
+a mug 0,-0.7207600551680988,0,0.6931846383713933 halfY 0.050533998757600784 object  
+g2 9s no errors
