@@ -1079,6 +1079,9 @@
     /* a short phone on its side: SPRINT beside the joystick, not up among the words */
     @media (orientation: landscape) and (max-height: 540px) { body:not(.ui-fling) #btn-sprint { left: calc(max(24px, env(safe-area-inset-left)) + 142px); bottom: max(28px, env(safe-area-inset-bottom)); } }
     @media (max-width: 480px) { body.keys.ui-drive #hud-toast { max-width: calc(100% - 210px); } }
+    /* a phone on its side: what the game says goes along the top, no wider than the gap between the buttons. Driving, and in Fling the Family, it's between what's in the left corner (the sat nav, the board) and the pause button: so's a surprise's pop-up */
+    @media (orientation: landscape) and (max-height: 500px) { body:not(.keys):not(.nh-on) #hud-toast { top: max(10px, env(safe-area-inset-top)); padding: 7px 14px; max-width: min(416px, calc(100% - 140px - env(safe-area-inset-left) - env(safe-area-inset-right))); }
+      body:not(.keys):not(.nh-on).ui-drive #hud-toast, body:not(.keys):not(.nh-on).ui-fling #hud-toast { left: calc(50% + 72px); max-width: min(416px, calc(100% - 290px - env(safe-area-inset-left) - env(safe-area-inset-right))); } body.ui-fling #xpop { left: calc(50% + 72px); max-width: calc(100% - 290px - env(safe-area-inset-left) - env(safe-area-inset-right)); } }
     /* Nan's Hangry on its side: a message goes in the gap between the panels and the pause button, not over the job's button; and there's no room for SIT while somebody's asking */
     @media (orientation: landscape) and (max-height: 540px) { body.nh-on #hud-toast { left: calc(50% - 74px); right: calc(max(12px, env(safe-area-inset-right)) + 60px); transform: none; width: auto; max-width: none; } }
     @media (orientation: landscape) and (max-height: 380px) { body.nh-job #btn-sit { display: none !important; } }
