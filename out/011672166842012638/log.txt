@@ -1,0 +1,7 @@
+mph 17s optic before {"do":"🥃 POUR WHITE RUM","at":"108,352,215,57","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","job":false,"held":null,"live":0,"done":0}
+mph 29s optic after {"do":"🥃 ADD WHITE RUM","at":"109,357,213,52","act":"","at2":"","made":"White rum","booze":true,"full":0.18,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 168
+mph 30s double before {"do":"🥃 ADD WHITE RUM","at":"109,357,213,52","act":"","at2":"","made":"White rum","booze":true,"full":0.18,"job":false,"held":"bar_w41","live":1,"done":1}
+mph 32s double after {"do":"🥃 ADD WHITE RUM","at":"109,357,213,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.35,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 32
+mph 33s ice before {"do":"🧊 ADD ICE","at":"145,357,141,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.35,"job":false,"held":"bar_w41","live":1,"done":1}
+mph 33s ice after {"do":"","at":"","act":"","at2":"","made":"Double white rum","booze":true,"full":0.35,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 18
+mph 35s soda before {"do":"🥤 ADD COLA","at":"134,357,161,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.35,"job":false,"held":"bar_w41","live":1,"done":1}
