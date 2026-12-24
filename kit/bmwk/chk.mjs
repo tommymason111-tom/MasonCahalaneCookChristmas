@@ -1,4 +1,0 @@
-const R = (await import(process.argv[2] + '/js/ready.js')).default;
-const short = (k) => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < k.length; i++) { const c = k.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36); };
-for (const k of ['fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164', 'fin|map tewkes fling|165.1jb2b8e1ga78fs|a900865828.6b399e5c37.d07e221164', 'fin|map sandybay|109.1y9w3j61hpszfs|a900865828.6b399e5c37.13133cd049', 'fin|map sandybay fling|116.10dyx611m0r448|a900865828.6b399e5c37.13133cd049']) console.log(k, short(k), R.packs.filter(p => p.keys.includes(short(k))).map(p => p.f).join());
-for (const p of R.packs) if (/map/.test(p.f)) console.log(p.f, p.keys.join());
