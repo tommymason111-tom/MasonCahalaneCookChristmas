@@ -709,7 +709,7 @@ function playHere(m) { SEL.test = false; SEL.mode = game.modeId = m; replay(); i
 // (developer mode on a phone or computer: the test room's Nan's Hangry, begun where you're stood. Already in Nan's Hangry: that one does)
 function testHere() { if (SEL.mode === 'hangry') return true; if (SEL.mode === 'fling' || ME === 'joan') return false; if (mode && mode.dispose) mode.dispose(); SEL.test = true; SEL.mode = game.modeId = 'hangry'; mode = window.XM.mode = new Hangry(game); hud.setMode('hangry'); wantStart = false; startMode(); return true; }
 function setPaused(on) { paused = on; if (on && player.reach) player.reach.hide(); if (on && driving) driving.wheel.letGo(true); document.body.classList.toggle('paused', on); hud.pause(on, { where: () => (SEL.test ? '🧪 Test room' : ({ hangry: "🍫 Nan's Hangry", fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode]) + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, headBob: (v) => { if (v != null) { player.headBob = !!v; try { localStorage.setItem('xm_headbob', v ? '1' : '0'); } catch (e) {} } return player.headBob !== false; }, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
-function restartInPlace() { if (fight) fight.stop(true); if (dream) dream.stop(); if (driving) driving.quit(true);      // (out of the car, and all three back where they live)
+function restartInPlace() { if (fight) fight.stop(true); if (dream) dream.stop(); if (driving) driving.quit(true);      // (out of the car, and all of them back where they live)
   const t0 = performance.now();
   const xr = renderer.xr.isPresenting; if (mode) mode.dispose(); if (paused) setPaused(false);
   if (xr) for (const h of player.hands) { if (h.heldPart) player.releaseTommy(h); if (h.held) player.release(h, true); } document.getElementById('hud-result').hidden = true;
@@ -928,7 +928,7 @@ function frame(simDt) {
   if (npc) npc.update(dt); else if (!npcAsked && XM.allIn && SEL.mode === 'roam') wakeNpc();
   if (life) life.update(dt);
   if (loose) loose.update(dt);
-  if (tubs) tubs.update(dt); if (fight) fight.update(dt); if (room.park && room.park.club && room.park.club.pool) room.park.club.pool.play(dt, player, touch.hint);
+  if (tubs) tubs.update(dt); if (fight) fight.update(dt); if (room.park && room.park.club && room.park.club.pool) room.park.club.pool.play(dt, game, touch.hint);
   if (carrier) carrier.update(dt);
   if (dt > 0) { runSpeed += (Math.min(8, Math.hypot(player.head.x - _lastHead.x, player.head.z - _lastHead.z) / dt) - runSpeed) * Math.min(1, dt * 6); _lastHead.copy(player.head); }
   // nobody walks through anybody (or you). Whoever's in the middle of something with you stands their ground: it's the other one goes round,
