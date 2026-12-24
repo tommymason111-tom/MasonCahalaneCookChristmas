@@ -57,19 +57,17 @@ class Roads {
     if (last < 0) return [[from.e, from.s, to.s]]; const legs = [], e = E[last >> 1], at = last & 1 ? e.a : e.b; for (let i = last; i >= 0; i = P[i]) { const q = E[i >> 1], up = !(i & 1), first = P[i] < 0; legs.unshift([q, first ? from.s : up ? 0 : q.len, up ? q.len : 0]); } legs.push([to.e, to.e.a === at ? 0 : to.e.len, to.s]); return legs;
   }
 }
-// Nan's old house: the one road there, and her drive on to it. The way along it's out round whatever's parked: a door's width off the family's cars, all along her side, so wherever you pull up there's room to get out; then back over for the one
-// across the road. And up the drive it's where the car that lives on it goes, not into the front of the house. (room.parked: the neighbours' cars)
-function streetOf(roads, cars, room) {
-  roads = roads.filter(r => !r.pave); const R = [...roads].sort((a, b) => (b.x1 - b.x0) - (a.x1 - a.x0))[0]; if (!R) return null; const D = roads.find(r => r !== R), z = (R.z0 + R.z1) / 2, mid = D ? (D.x0 + D.x1) / 2 : 0, r = (v) => +v.toFixed(2), SC = room.scale || 1;
-  const H = [...cars.map(c => ({ x: c.home.x, z: c.home.z, s: Math.sin(c.home.ry), W: c.C.W / 2, L: c.C.L / 2 })), ...(room.parked || []).map(c => ({ x: c.x * SC, z: c.z * SC, s: c.s, W: 0.93, L: 2.25 }))], own = D && H.find(h => h.z < R.z0 && h.x > D.x0 && h.x < D.x1), on = H.filter(h => h.z > R.z0 && h.z < R.z1 && Math.abs(h.s) > 0.7), by = on.filter(h => h.z < z), over = on.filter(h => h.z >= z), x = own ? own.x : mid, W = [];
-  const out = by.length ? Math.min(Math.max(...by.map(h => h.z + h.W)) + 2.5, R.z1 - 1.5) : z; if (by.length) W.push([Math.min(...by.map(h => h.x - h.L)) - 3, out], [Math.max(...by.map(h => h.x + h.L)) + 0.5, out]); if (over.length) { const q = Math.max(Math.min(...over.map(h => h.z - h.W)) - 1.5, R.z0 + 1.5); W.push([Math.min(...over.map(h => h.x - h.L)) - 1, q], [Math.max(...over.map(h => h.x + h.L)) + 1, q]); }
-  const P = (a, b) => W.filter(q => q[0] > a + 1 && q[0] < b - 1).sort((p, q) => p[0] - q[0]).flatMap(q => q.map(r)), w = R.z1 - R.z0;
-  return { names: ['Tewkes Road'], nodes: [[r(R.x0), r(z)], [r(x), r(out)], [r(R.x1), r(z)], ...(D ? [[r(x), r(own ? own.z : Math.min(D.z0, D.z1) + 1)]] : [])], edges: [[0, 1, 0, w, P(R.x0, x)], [1, 2, 0, w, P(x, R.x1)], ...(D ? [[1, 3, -1, 5.2, []]] : [])], homes: [], to: { x, z: out, at: [mid, z - 12] } };
+// Nan's old house: the one road there, and her drive on to it. (The family's cars are parked all along her side of it: the way past them's out round the lot, a door's width off, so wherever you pull up there's room to get out; and up the drive it's where
+// the car that lives on it goes, not into the front of the house)
+function streetOf(roads, cars = []) {
+  roads = roads.filter(r => !r.pave); const R = [...roads].sort((a, b) => (b.x1 - b.x0) - (a.x1 - a.x0))[0]; if (!R) return null; const D = roads.find(r => r !== R), z = (R.z0 + R.z1) / 2, mid = D ? (D.x0 + D.x1) / 2 : 0, r = (v) => +v.toFixed(2);
+  const H = cars.map(c => ({ x: c.home.x, z: c.home.z, W: c.C.W / 2, L: c.C.L / 2 })), own = D && H.find(h => h.z < R.z0 && h.x > D.x0 && h.x < D.x1), by = H.filter(h => h.z > R.z0 && h.z < z), x = own ? own.x : mid, out = by.length ? clamp(Math.max(...by.map(h => h.z + h.W)) + 2.5, z, R.z1 - 1.5) : z, lo = by.length ? Math.min(...by.map(h => h.x - h.L)) - 4 : x, hi = by.length ? Math.max(...by.map(h => h.x + h.L)) + 0.5 : x, P = (...L) => L.filter(q => q[0] > R.x0 + 1 && q[0] < R.x1 - 1).flatMap(q => q.map(r));
+  return { names: ['Tewkes Road'], nodes: [[r(R.x0), r(z)], [r(x), r(out)], [r(R.x1), r(z)], ...(D ? [[r(x), r(own ? own.z : Math.min(D.z0, D.z1) + 1)]] : [])], edges: [[0, 1, 0, R.z1 - R.z0, lo < x ? P([lo, out]) : []], [1, 2, 0, R.z1 - R.z0, hi > x ? P([hi, out], [hi + 8.5, z]) : []], ...(D ? [[1, 3, -1, 5.2, []]] : [])], homes: [], to: { x, z: out, at: [mid, z - 12] } };
 }
 
 export class SatNav {
   constructor(D) {
-    this.D = D; const room = D.g.room; this.places = PLACES; let map = room.park ? PARK : null; if (!map && D.roads.length) { map = streetOf(D.roads, D.cars, room); if (map) this.places = [{ ...PLACES[0], ...map.to }]; }
+    this.D = D; const room = D.g.room; this.places = PLACES; let map = room.park ? PARK : null; if (!map && D.roads.length) { map = streetOf(D.roads, D.cars); if (map) this.places = [{ ...PLACES[0], ...map.to }]; }
     this.map = map ? new Roads(map) : null; this.to = 0; this.car = null; this.t = this.acc = 0; this.press_ = -1; this.pressT = -9; this.hot = -1; this.poses = {}; this.arm = {}; this.units = []; this.now = {}; this.icons = {}; this.C = DAY; this.chase = null;
     for (const c of D.cars) this.fit(c);
   }
