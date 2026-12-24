@@ -1,0 +1,1 @@
+globalThis.document = { createElement: () => ({ getContext: () => new Proxy({}, { get: (o, k) => k === 'createRadialGradient' ? () => ({ addColorStop() {} }) : k in o ? o[k] : () => {}, set: (o, k, v) => { o[k] = v; return true; } }) }) };
