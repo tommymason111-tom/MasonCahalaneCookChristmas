@@ -130,4 +130,6 @@ TO=500 DEV=iphone t swayph $S/thg/t_ct_sway.js swayph
 TO=900 DEV=pc t signs $S/thg/crw_signs.js signs
 TO=500 DEV=quest t treevr $S/thg/t_ct_tree.js treevr vr
 TO=500 DEV=iphone t treeph $S/thg/t_ct_tree.js treeph
+TO=500 DEV=quest t blindsvr $S/thg/t_ct_blinds.js blindsvr vr
+TO=500 DEV=iphone t blindsph $S/thg/t_ct_blinds.js blindsph
 wait; echo done > $O/all.txt
