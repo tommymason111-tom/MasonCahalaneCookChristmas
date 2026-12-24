@@ -1,0 +1,3 @@
+nv_draw2 13s pause {"pictures":24000,"draws":1533,"mean":0.16,"most":11.7,"uploads":0,"mostUpload":0,"slow":[],"nSlow":0,"wholeMost":15,"slowPictures":0,"heap":256}
+nv_draw2 33s shown {"pictures":24000,"draws":1533,"mean":0.25,"most":5.9,"uploads":1533,"mostUpload":8.6,"slow":[],"nSlow":0,"wholeMost":14.8,"slowPictures":0,"heap":296}
+nv_draw2 33s no errors
