@@ -1,0 +1,1 @@
+const L = require('./lib.js'); module.exports = async ({ ctx, fresh, url, log }) => { const pg = await L.hall(ctx, fresh, url); log('hall', JSON.stringify(await pg.evaluate(() => __app.world ? 1 : 0))); await L.room(pg, 'sandybay'); log('pics', JSON.stringify(await pg.evaluate(() => typeof XM.pics === "function" ? XM.pics() : XM.pics))); };
