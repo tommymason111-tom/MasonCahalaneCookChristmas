@@ -1,0 +1,3 @@
+const kit = require('../floorw/kit2.js');
+module.exports = async (o) => { const { log, args } = o, [place] = args, pg = await kit.open({ ...o, place }); pg.on('pageerror', e => log('ERR ' + e.message));
+  const r = await pg.evaluate(async () => { const S = await import(performance.getEntriesByType('resource').map(e => e.name).find(n => /\/js\/seating\.js/.test(n))); const R = XM.room, out = []; for (const s of R.seats) { const i = S.seatInfo(R, s.x, s.z, s.yaw || 0); out.push(`${s.x.toFixed(2)},${s.z.toFixed(2)} h${s.h.toFixed(3)} lift ${(i.lift * 100).toFixed(2)} desk ${i.desk.toFixed(2)} table ${i.table.toFixed(2)} front ${i.front.toFixed(2)}`); } return out; }); for (const l of r) log(l); };
