@@ -25,7 +25,7 @@ export default class Wardrobe {
     this.P = { root: W.root, ground, bounds: EDGE, blocks: solid, flats: [[-30, 30, -34, 12, 1]], start: { x: 0, z: 2.45, yaw: 0 }, folk: false, light: { sun: [0.9, 1.05, 1.5], dir: [-0.36, 0.7, -0.84], sky: [1.0, 1.3, 2.1], under: [0.7, 0.8, 1.15], haze: 0x2f4678 }, update: (dt) => this.there(dt), tap: (ray) => this.tap(ray), here: () => this.here(), left: () => this.left() };
     this.A = Away.of(E); await this.A.prepare(this.P); if (E.dead) return;
     // a tap on the coats, when you're stood at them
-    const base = R.doorTap; this.tapped = (ray, reach = 3) => { if (this.can() && this.at && this.d < 1.5) { const c = this.at, h = this.hits(c, ray); if (h < Math.min(reach, 2.2)) { let shut = false; for (const q of R.doors || []) if (q !== c.door && q.rayHit && q.rayHit(ray) < h - 0.05) shut = true; if (!shut) { this.go(); return true; } } } return base ? base.call(R, ray, reach) : false; }; R.doorTap = this.tapped;
+    const base = this.base = R.doorTap; this.tapped = (ray, reach = 3) => { if (this.can() && this.at && this.d < 1.5) { const c = this.at, h = this.hits(c, ray); if (h < Math.min(reach, 2.2)) { let shut = false; for (const q of R.doors || []) if (q !== c.door && q.rayHit && q.rayHit(ray) < h - 0.05) shut = true; if (!shut) { this.go(); return true; } } } return base ? base.call(R, ray, reach) : false; }; R.doorTap = this.tapped;
   }
   // where there are coats: those the house says hang in the open (room.coats), and what's behind any wardrobe door, once it's open
   find() {
@@ -35,7 +35,7 @@ export default class Wardrobe {
   }
   // a cold light coming between the coats
   async shine() { const c = document.createElement('canvas'); c.width = c.height = 64; const q = c.getContext('2d'), l = q.createRadialGradient(32, 32, 0, 32, 32, 32); l.addColorStop(0, 'rgba(190,220,255,1)'); l.addColorStop(0.5, 'rgba(120,170,255,0.45)'); l.addColorStop(1, 'rgba(80,130,255,0)'); q.fillStyle = l; q.fillRect(0, 0, 64, 64); const t = this.tex = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const m = this.glow = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, toneMapped: false, side: THREE.DoubleSide })); m.name = 'a draught'; m.userData.live = true; m.raycast = () => {}; m.visible = false; this.g.scene.add(m); await this.E.ready(m); }
-  can() { const A = this.A; return !!A && !!this.P && this.P.ready && !A.on && !A.busy && !this.E.calm && !this.g.over && !(this.g.G && this.g.G.over); }
+  can() { const A = this.A; return !!A && !!this.P && this.P.ready && !A.on && !A.busy && !this.E.calm && !this.g.G.over; }
   // how far along a ray it meets the coats
   hits(c, ray) { const a = Math.abs(c.nx) > 0.5; box.min.set(c.x - (a ? c.d : c.w) / 2 - (a ? c.nx * c.d / 2 : 0), c.f + c.y0, c.z - (a ? c.w : c.d) / 2 - (a ? 0 : c.nz * c.d / 2)); box.max.set(c.x + (a ? c.d : c.w) / 2 - (a ? c.nx * c.d / 2 : 0), c.f + c.y1 + 0.05, c.z + (a ? c.w : c.d) / 2 - (a ? 0 : c.nz * c.d / 2)); const p = ray.intersectBox(box, _v); return p ? p.distanceTo(ray.origin) : Infinity; }
 
@@ -76,5 +76,5 @@ export default class Wardrobe {
 
   off() { this.reset(); }
   reset() { if (this.A && this.P && this.A.on === this.P) this.A.home({ now: true }); this.push = this.in[0] = this.in[1] = 0; this.armed = false; this.k = 0; if (this.glow) { this.glow.visible = false; this.glow.material.opacity = 0; } }
-  dispose() { this.reset(); const R = this.g.room; if (R.doorTap === this.tapped) R.doorTap = undefined; if (this.F) this.F.dispose(); if (this.W) this.W.dispose(); if (this.glow) { this.glow.removeFromParent(); this.glow.geometry.dispose(); this.glow.material.dispose(); this.tex.dispose(); } this.P = this.F = this.W = null; this.ways.length = 0; }
+  dispose() { this.reset(); const R = this.g.room; if (this.tapped && R.doorTap === this.tapped) R.doorTap = this.base; if (this.F) this.F.dispose(); if (this.W) this.W.dispose(); if (this.glow) { this.glow.removeFromParent(); this.glow.geometry.dispose(); this.glow.material.dispose(); this.tex.dispose(); } this.P = this.F = this.W = null; this.ways.length = 0; }
 }
