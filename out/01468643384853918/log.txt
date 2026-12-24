@@ -1,0 +1,2 @@
+stopiphone 81s {"slow":[],"first":{"n":156,"game":6.4,"draw":16.9,"cars":0.4,"nextDraw":9.6},"early":true,"worst":{"standing":29,"off to it":44.9,"round it":32.1,"beside it":16.5},"most":{"standing":431,"off to it":5416,"round it":964,"beside it":218},"shown":{"shown":4,"whole":1},"n":292}
+stopiphone 81s PROBLEMS 1 warning sharper: strips could not be checked

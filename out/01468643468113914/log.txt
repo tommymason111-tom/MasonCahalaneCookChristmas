@@ -1,0 +1,2 @@
+seemodes 20s {"tag":"hangry sandybay","mode":"","dream":true,"car":"pc-car-3","shown":1,"whole":1,"frames":146,"batches":3,"geoms":374,"tex":242}
+seemodes 40s {"tag":"fling sandybay","mode":"","dream":false,"car":"pc-car-3","shown":1,"whole":1,"frames":216,"batches":3,"geoms":351,"tex":190,"changed":true}
