@@ -1,0 +1,3 @@
+cl-pc-5 49s in; surprises globe statues scooter plug
+cl-pc-5 51s == popups {"one":"Onefirst","two":"Onefirst","left":true,"bad":["pop-up stays up"]}
+cl-pc-5 51s    !! pop-up stays up
