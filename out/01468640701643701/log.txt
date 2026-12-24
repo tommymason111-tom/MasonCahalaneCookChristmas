@@ -1,0 +1,2 @@
+crasht 15s {"by":"bmw","in":"bmw","stolen":[false,false,false,false,false],"dream":"none","stealable":"no list","runs":[{"top":7.76,"hit":null,"gap":3.69,"jukeMoved":0},{"top":7.76,"hit":null,"gap":3.69,"jukeMoved":0},{"top":7.49,"hit":null,"gap":5.06,"jukeMoved":0},{"top":13.4,"hit":[92,13.4,1.64],"gap":6.03,"jukeMoved":0}],"said":["Not the Beemer!"],"paulNear":12.76,"vAtOut":0,"braking":false,"out":true,"dreamAfter":"none"}
+crasht 15s PROBLEMS 2 warning sharper: strips could not be checked
