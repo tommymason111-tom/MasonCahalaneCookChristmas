@@ -1,0 +1,5 @@
+TIPPH 12s in
+TIPPH 12s drunk by hand {"on":true,"level":1,"left":27.966666666666665,"frames":7,"held":false}
+TIPPH 20s {"spot":{"x":-1.8500000000000014,"z":-6.2500000000000036,"yaw":5.759586531581287,"s":33},"at6":[6,0.99,35],"afterWater":5,"wornOffAfter":35,"said":["[hic!]","[hic!]","joan: There's coffee in the kitchen, sweetheart. Have one for me.","lisa: teddyFed","[hic!]","[hic!]","lisa: Bless you. You're talking to the lamp.","charli: chatter","[HIC-UP!]","lisa: Sensible. Finally.","karen: chatter","[HIC!]","sophie: chatter","[HIC-UP!]","paul: chatter","jimmy: chatter","[HIC!]","paul: And away it goes!","michael: chatter","[HIC-UP!]","joan: chatter","[Pardon!]","michael: Best seat in the house, this. Come and have a sit down.","[HIC!]","[Pardon!]","charli: chatter","sophie: voiceNote","[HIC!]","[Pardon!]","karen: chatter"]}
+TIPPH 39s same as before to the dot true and different in between true [true,true,false,1.0666083612715593,0.1520295549071853] {"zoom":1,"softened":0,"live":false,"rt":false,"own":0,"soft":0}
+TIPPH 39s no errors
