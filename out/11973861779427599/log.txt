@@ -1,0 +1,18 @@
+CTG1 10s SAYS sharper: strips could not be checked
+CTG1 17s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":7529}
+CTG1 52s 
+word null
+tap true word null
+state play against Clive
+a wrong one false true
+a late one true
+over: won true after 22 calls 71 s; a line at 16 dabs 9 paints 33
+90 Top of the shop / 16 Sweet sixteen / 37 More than eleven / 49 PC / 72 Six dozen / 17 Dancing queen / 3 Cup of tea / 60 Five dozen / 10 Cock and hen / 47 Four and seven / 24 Two dozen / 32 Buckle my shoe
+again play 0
+a thousand games: won 618 calls each 21.7 about 72 s
+lost over false
+walked off poster false
+reset poster false
+left 0
+CTG1 52s errors 0
+CTG1 52s PROBLEMS 1 warning sharper: strips could not be checked
