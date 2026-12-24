@@ -1,0 +1,2 @@
+ckoldF 28s ready true cops true in 12617 ms
+ckoldF 28s shots,loadMs,way,auto,step,pic
