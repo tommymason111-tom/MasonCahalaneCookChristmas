@@ -1,0 +1,5 @@
+// t_packs.js LABEL place : how long the house takes, and how much of it came ready-made (what was asked of the ready-made files, and what wasn't there)
+const kit = require('../floorw/kit2.js');
+module.exports = async (o) => { const { log, args } = o, place = args[0] || 'tewkes'; const t0 = Date.now(), pg = await kit.open({ ...o, place });
+  const r = await pg.evaluate(async () => { const u = performance.getEntriesByType('resource').map(e => e.name).filter(q => /\/js\/piccache\.js/.test(q))[0]; const P = u ? await import(u) : {}; const L = performance.getEntriesByType('resource').filter(e => /ready\/|\.bin|house/.test(e.name)).map(e => e.name.replace(/.*assets\//, '').replace(/\?.*/, '') + ' ' + Math.round((e.decodedBodySize || 0) / 1024) + 'K'); return { stats: P.stats, L, timing: window.__loadMs || (window.XM && XM.loadMs) || null, marks: performance.getEntriesByType('measure').map(m => m.name + ' ' + Math.round(m.duration)).slice(0, 30) }; });
+  log('opened in', ((Date.now() - t0) / 1000).toFixed(1) + 's', JSON.stringify(r)); };
