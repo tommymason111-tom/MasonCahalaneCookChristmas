@@ -196,7 +196,7 @@ function halfCase(S, up) { const { w, d } = CASE, h = up ? CASE.lid : CASE.h, y0
   S.out(); }
 export function caseShapes() {
   const A = new Shape(2600), B = new Shape(2000), K = new Shape(1200); halfCase(A, false); halfCase(B, true); const { w, d, stand: H } = CASE, X = w / 2 - 0.12, Z = d / 2 - 0.02; K.wear('plain', 0x9a6636); for (const s of [-1, 1]) { K.beam([s * X, 0.0, Z + 0.02], [s * X, H - 0.012, -Z], 0.026, 0.034); K.beam([s * (X - 0.03), 0.0, -Z - 0.02], [s * (X - 0.03), H - 0.012, Z], 0.026, 0.034); } for (const g of [-1, 1]) { K.beam([-X, H - 0.02, g * Z], [X, H - 0.02, g * Z], 0.03); K.beam([-X, 0.12, g * (Z * 0.74)], [X, 0.12, g * (Z * 0.74)], 0.022); } K.wear('plain', 0x8a2f3a); for (const s of [-0.2, 0, 0.2]) K.box(s, H - 0.004, 0, 0.055, 0.006, Z * 2, 1);
-  const [u0, v0, u1, v1] = uv('stickers'), lidTop = new THREE.PlaneGeometry(0.36, 0.36).rotateX(-Math.PI / 2); lidTop.translate(0.02, CASE.lid + 0.0025, CASE.d / 2); map(lidTop, [u0, v0, u1, v1]); const tag = new THREE.PlaneGeometry(0.115, 0.15); tag.translate(0, -0.075, 0); map(tag, uv('tag'));
+  const [u0, v0, u1, v1] = uv('stickers'), lidTop = new THREE.PlaneGeometry(0.348, 0.36).rotateX(-Math.PI / 2); lidTop.translate(0, CASE.lid + 0.0025, CASE.d / 2); map(lidTop, [u0, v0, u1, v1]); const tag = new THREE.PlaneGeometry(0.115, 0.15); tag.translate(0, -0.075, 0); map(tag, uv('tag'));
   return { box: plain(A, 'suitcase'), lid: plain(B, 'suitcase lid'), stand: plain(K, 'suitcase stand'), lidTop, tag };
 }
 const map = (g, [u0, v0, u1, v1]) => { const U = g.attributes.uv; for (let i = 0; i < U.count; i++) U.setXY(i, u0 + (u1 - u0) * U.getX(i), v0 + (v1 - v0) * U.getY(i)); return g; };

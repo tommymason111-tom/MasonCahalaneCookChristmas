@@ -9,7 +9,7 @@ import { Away } from './away.js';
 import { Beach } from './beach.js';
 import * as B from './beach_shapes.js';
 
-const SPOT = {};      // (x, z, the way its front faces)
+export const SPOT = { sandybay: [-3.38, -2.47, 0], tewkes: [1.47, -2.82, Math.PI] };      // (x, z, the way its front faces. Sandy Bay: the end of the hall, by the red bedroom. Tewkes Road: the spare room, beside the chest of drawers)
 const SECS = 300, OPEN = 1.85, C = B.CASE, _v = new THREE.Vector3(), _w = new THREE.Vector3(), clamp = THREE.MathUtils.clamp, SANDY = ['#f0d9a0', '#e2c082', '#fbeac0', '#fff4c8'];
 // the picture on the pop-up: a palm, the sun and the sea
 const ICON = (g, S) => { g.save(); g.beginPath(); g.arc(S / 2, S / 2, S * 0.5, 0, 7); g.clip(); const k = g.createLinearGradient(0, 0, 0, S); k.addColorStop(0, '#39a7e6'); k.addColorStop(0.5, '#bfeaf5'); g.fillStyle = k; g.fillRect(0, 0, S, S); g.fillStyle = '#ffe27a'; g.beginPath(); g.arc(S * 0.3, S * 0.28, S * 0.105, 0, 7); g.fill(); g.fillStyle = '#16a3b6'; g.fillRect(0, S * 0.54, S, S * 0.2); g.fillStyle = '#eafcf8'; g.fillRect(0, S * 0.70, S, S * 0.03); g.fillStyle = '#f5d99a'; g.beginPath(); g.ellipse(S * 0.5, S * 1.0, S * 0.75, S * 0.29, 0, 0, 7); g.fill();
@@ -29,13 +29,13 @@ export default class Suitcase {
     await E.ready(me.G); const other = one(true); other.G.name = 'the way home'; this.other = other;
     this.A = Away.of(E); this.beach = new Beach(E, () => this.home()); await this.beach.load(this.A, words, other.G);
     // a tap, or a click: on it, whichever way you're looking at it (a door between you and it still wins)
-    const base = R.doorTap; this.tapped = (ray, reach = 3) => { if (this.state === 'shut' && this.can()) { const d = _v.subVectors(this.at, ray.origin).dot(ray.direction); if (d > 0 && d < 3.4 && ray.distanceSqToPoint(this.at) < 0.13) { let shut = false; for (const q of R.doors || []) if (q.rayHit && q.rayHit(ray) < d - 0.1) shut = true; if (!shut) { this.open(); return true; } } } return base ? base.call(R, ray, reach) : false; }; R.doorTap = this.tapped;
+    const base = this.base = R.doorTap; this.tapped = (ray, reach = 3) => { if (this.state === 'shut' && this.can()) { const d = _v.subVectors(this.at, ray.origin).dot(ray.direction); if (d > 0 && d < 3.4 && ray.distanceSqToPoint(this.at) < 0.13) { let shut = false; for (const q of R.doors || []) if (q.rayHit && q.rayHit(ray) < d - 0.1) shut = true; if (!shut) { this.open(); return true; } } } return base ? base.call(R, ray, reach) : false; }; R.doorTap = this.tapped;
   }
   // a bit of sand's got out: a small heap on the floor under one corner
   spill(G) { const N = 18, P = [0, 0.035, 0], I = [], K = [0.93, 0.83, 0.6]; for (let j = 1; j <= 3; j++) for (let i = 0; i < N; i++) { const a = i / N * 6.283, r = [0.05, 0.12, 0.2][j - 1] * (1 + 0.25 * Math.sin(a * 3 + j) + 0.12 * Math.sin(a * 7)); P.push(Math.sin(a) * r, [0.026, 0.011, 0.0015][j - 1], Math.cos(a) * r); K.push(...[[0.92, 0.81, 0.58], [0.9, 0.78, 0.54], [0.86, 0.73, 0.5]][j - 1]); } for (let i = 0; i < N; i++) { const n = (i + 1) % N; I.push(0, 1 + i, 1 + n); for (let j = 0; j < 2; j++) { const a = 1 + j * N; I.push(a + i, a + N + i, a + N + n, a + i, a + N + n, a + n); } } const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); q.setAttribute('color', new THREE.Float32BufferAttribute(K, 3)); q.setIndex(I); q.computeVertexNormals(); const m = new THREE.Mesh(q, this.lit); m.position.set(0.33, 0.002, 0.2); m.receiveShadow = true; m.name = 'spilt sand'; G.add(m); }
   // you can't walk through it, and nobody plans to
   block(x, z, yaw) { const R = this.g.room, c = Math.abs(Math.cos(yaw)), s = Math.abs(Math.sin(yaw)), w = (C.w * c + C.d * s) / 2, d = (C.w * s + C.d * c) / 2, b = { x0: x - w, x1: x + w, z0: z - d, z1: z + d, y1: this.f + C.stand + C.h + C.lid }; if (R.blockers) R.blockers.push(b); const n = R.nav; if (n && n.free) for (let X = b.x0 - 0.24; X <= b.x1 + 0.24; X += 0.1) for (let Z = b.z0 - 0.24; Z <= b.z1 + 0.24; Z += 0.1) { const k = n.idx(X, Z); if (k >= 0) n.free[k] = 0; } }
-  can() { return this.roam && !this.E.calm && !this.g.over && !!this.A && !this.A.on && !this.A.busy; }
+  can() { return this.roam && !this.E.calm && !(this.g.G && this.g.G.over) && !!this.A && !this.A.on && !this.A.busy; }
 
   // ---------------------------------------------------------------- in the headset: both hands
   press(h) {
@@ -72,5 +72,5 @@ export default class Suitcase {
     const n = dt > 0.04 ? 2 : 1, h = dt / n; for (let i = 0; i < n; i++) { this.v += ((this.to - this.k) * (S === 'opening' ? 190 : 260) - this.v * (S === 'opening' ? 15 : 20)) * h; this.k += this.v * h; } if (this.k < 0) { this.k = 0; this.v = Math.abs(this.v) > 0.5 ? -this.v * 0.35 : 0; } this.pose();
   }
   pose() { const m = this.me; if (!m) return; m.lid.rotation.x = -this.k; m.top.rotation.z = this.state === 'shut' ? Math.sin(this.t * 38) * Math.min(0.012, this.k * 0.12) : 0; m.tag.rotation.z = 0.1 + Math.sin(this.t * 2.1) * 0.03 + this.k * 0.2; const o = Math.min(1, this.k * 1.5) + 0.0; this.glowMat.opacity = o; m.beam.visible = o > 0.01; m.beam.scale.y = 0.25 + Math.min(1.2, this.k); }
-  dispose() { this.reset(); const R = this.g.room; if (R.doorTap === this.tapped) R.doorTap = undefined; if (this.beach) this.beach.dispose(); if (this.me) { this.me.G.removeFromParent(); this.me.G.traverse(o => o.geometry && o.geometry.dispose()); } for (const m of [this.lit, this.paint, this.glowMat]) if (m) { if (m.map) m.map.dispose(); m.dispose(); } }
+  dispose() { this.reset(); const R = this.g.room; if (this.tapped && R.doorTap === this.tapped) R.doorTap = this.base; if (this.beach) this.beach.dispose(); if (this.me) { this.me.G.removeFromParent(); this.me.G.traverse(o => o.geometry && o.geometry.dispose()); } for (const m of [this.lit, this.paint, this.glowMat]) if (m) { if (m.map) m.map.dispose(); m.dispose(); } }
 }
