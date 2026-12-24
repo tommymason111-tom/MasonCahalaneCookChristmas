@@ -1,3 +1,18 @@
 uiy-insets 22s in sandybayroam
 uiy-insets 26s SAYS sharper: strips could not be checked
 uiy-insets 28s SAYS sharper: strips could not be checked
+uiy-insets 47s cheat 
+uiy-insets 48s   390x844 hud-pause hud-toast xcheat stick btn-sprint btn-zoom btn-grab btn-jump
+uiy-insets 48s     OVER: hud-toast x xcheat* 330x64 [16,255,374,319] [30,246,360,548]
+uiy-insets 66s   375x667 hud-pause xcheat stick btn-sprint btn-zoom btn-grab btn-jump
+uiy-insets 68s   667x375 hud-pause xcheat stick btn-sprint btn-zoom btn-grab btn-jump
+uiy-insets 72s   844x390 hud-pause xcheat stick btn-sprint btn-zoom btn-grab btn-jump
+uiy-insets 75s telly 
+uiy-insets 76s   390x844 hud-pause xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uiy-insets 81s   375x667 hud-pause xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uiy-insets 83s   667x375 hud-pause xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uiy-insets 85s   844x390 hud-pause xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uiy-insets 87s roam:sat:pop 
+uiy-insets 88s   390x844 hud-pause xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uiy-insets 90s   375x667 hud-pause xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uiy-insets 91s   667x375 hud-pause xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump
