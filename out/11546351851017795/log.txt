@@ -1,0 +1,4 @@
+VRv 18s ready [true,true]
+VRv 49s started true,true,true,true
+VRv 49s on foot true
+VRv 75s van 7 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":5.6,"who":"the armoured van","inside":0,"pictures":2880,"shots":52,"knocks":[],"vanAbout":2880}
