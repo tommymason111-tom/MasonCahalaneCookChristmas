@@ -3,9 +3,9 @@ import seein as s, numpy as np
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
 d=gzip.open(os.path.join(s.ASSETS,'things/sandybay.geo.tex')).read(); n=struct.unpack('<I',d[:4])[0]; H=json.loads(d[4:4+n]); at=4+n
-print({k:(v['n'],v['t'],[x for x in v if x not in 'nt']) for k,v in H['things'].items() if 'pc-car' in k})
+
 for c in (1,2,3,4):
-    r=H['things'][f'pc-car-{c}']; g=lambda o,t,m:np.frombuffer(d,t,m,at+o); i=g(r['i'],'<u2' if r['n']<65536 else '<u4',r['t']*3).reshape(-1,3); P=np.array(r['lo'])+g(r['p'],'<u2',r['n']*3).reshape(-1,3)/65535*np.array(r['d']); N=g(r['k'],'i1',r['n']*3).reshape(-1,3)/127; P,N=P[i],N[i]
+    r=H['things'][f'pc-car-{c}']['s']; g=lambda o,t,m:np.frombuffer(d,t,m,at+o); i=g(r['i'],'<u2' if r['n']<65536 else '<u4',r['t']*3).reshape(-1,3); P=np.array(r['lo'])+g(r['p'],'<u2',r['n']*3).reshape(-1,3)/65535*np.array(r['d']); N=g(r['k'],'i1',r['n']*3).reshape(-1,3)/127; P,N=P[i],N[i]
     I,A=s.read(os.path.join(s.ASSETS,f'dream/car{c}.tex')); lo=P.reshape(-1,3).min(0); hi=P.reshape(-1,3).max(0); q=A['body']; print(c,'painted box',lo.round(3),hi.round(3),'body',q['P'].reshape(-1,3).min(0).round(3),q['P'].reshape(-1,3).max(0).round(3))
     F=np.cross(P[:,1]-P[:,0],P[:,2]-P[:,0]); F/=np.maximum(np.linalg.norm(F,axis=1),1e-12)[:,None]; tree=BVHTree.FromPolygons(P.reshape(-1,3).tolist(),np.arange(len(P)*3).reshape(-1,3).tolist(),all_triangles=True)
     p=q['P']; f=np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0]); f/=np.maximum(np.linalg.norm(f,axis=1),1e-12)[:,None]; a=np.zeros(p.shape[:2]); a2=a.copy(); dd=a+9
