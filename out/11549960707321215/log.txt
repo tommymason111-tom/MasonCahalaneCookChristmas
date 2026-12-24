@@ -2,3 +2,17 @@ poolph 45s {"me":true,"view":true,"d":0.582500000000004,"button":true}
 poolph 52s pic 0_near
 poolph 53s down {"on":true,"mine":true,"mode":"hand","yaw":"-0.053","hit":0}
 poolph 54s pic 1_aim
+poolph 57s 80 px quickly turns -5.16 deg; 20 px slowly 0.32
+poolph 58s pic 2_spin
+poolph 58s spin {"s":"0.12","t":"-0.80"}
+poolph 59s shade gone true
+poolph 61s pic 3_above
+poolph 62s tapped a ball: aims at it {"yaw":"0.024","to":"0.024","shut":true}
+poolph 63s pulled {"pow":"1.00"}
+poolph 64s pic 4_pulled
+poolph 65s let go {"moving":true,"v":"4.17"}
+poolph 67s pic 5_break
+poolph 72s shot {"by":"me","first":"red","potted":[],"ids":[],"white":true,"cushion":10,"off":[],"time":5.135000000000103}
+poolph 72s after {"still":true,"mine":true,"yaw":"-0.35","fresh":false}
+poolph 74s pic 6_next
+poolph 74s their go {"pow":true,"can":false,"strike":false}
