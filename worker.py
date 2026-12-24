@@ -1,5 +1,5 @@
 # worker.py N : runs the tests sent to this computer (branch far-in-N), three at a time, and sends each answer and its pictures back (branch far-out-N)
-import os, sys, json, subprocess, time, tarfile, shutil
+import os, sys, json, subprocess, time, tarfile, shutil, re
 N = sys.argv[1]; REPO = subprocess.check_output(['git', 'rev-parse', '--show-toplevel'], text=True).strip(); S = '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad'; LIB = '/tmp/claude-0/-home-user/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/libs'; W = '/tmp/far'; SLOTS = 3
 os.makedirs(W, exist_ok=True); os.makedirs(S, exist_ok=True); os.makedirs(LIB, exist_ok=True); say = lambda *a: print(time.strftime('%H:%M:%S'), *a, flush=True)
 def git(*a, ok=False, e=None):
@@ -10,9 +10,12 @@ for name, pk in (('three-0.170.0', 'three@0.170.0'), ('cannon-es-0.20.0', 'canno
     if not os.path.isdir(f'{LIB}/{name}/package'): os.makedirs(f'{LIB}/{name}', exist_ok=True); z = subprocess.check_output(['npm', 'pack', '--silent', pk], cwd=LIB, text=True).strip().split('\n')[-1]; subprocess.check_call(['tar', 'xzf', f'{LIB}/{z}', '-C', f'{LIB}/{name}'])
 GR = subprocess.check_output(['npm', 'root', '-g'], text=True).strip(); done = set(); run = {}; tip = None; lastlook = laststart = 0; O = W + '/out'; os.makedirs(O + '/out', exist_ok=True); outtip = None; pend = []
 def mem(): return int([l for l in open('/proc/meminfo') if l.startswith('MemAvailable')][0].split()[1]) // 1024
+def oom(): return int(([l.split()[1] for l in open('/proc/vmstat') if l.startswith('oom_kill ')] or ['0'])[0])
+solo = set(); HEAVY = re.compile('t_jc_play|t_jc_mem')      # (these have the computer to themselves; so does anything that failed while it was out of memory, the second time)
 def send():
     global outtip; ix = {'GIT_INDEX_FILE': W + '/ix.out'}; dirs = sorted(os.listdir(O + '/out'), key=lambda d: os.path.getmtime(f'{O}/out/{d}'))
-    for d in dirs[:-14]: shutil.rmtree(f'{O}/out/{d}')
+    busy = {q['id'] for q in run.values()}
+    for d in [x for x in dirs if x not in busy][:-14]: shutil.rmtree(f'{O}/out/{d}')      # (never the folder of a test that's still going)
     git('--work-tree=' + O, 'add', '-A', '-f', '.', e=ix) if False else subprocess.check_call(['git', '--git-dir=' + git('rev-parse', '--absolute-git-dir'), '--work-tree=' + O, 'add', '-A', '-f', '.'], cwd=O, env=dict(os.environ, **ix)); t = git('write-tree', e=ix); id_ = {k: v for k, v in (('GIT_AUTHOR_NAME', 'Claude'), ('GIT_AUTHOR_EMAIL', 'noreply@anthropic.com'), ('GIT_COMMITTER_NAME', 'Claude'), ('GIT_COMMITTER_EMAIL', 'noreply@anthropic.com'))}
     c = git('commit-tree', t, *(['-p', outtip] if outtip else []), '-m', 'test results', e=id_)
     for k in range(6):
@@ -29,18 +32,27 @@ while True:
                 git('fetch', '-q', '--depth', '1', 'origin', f'far-in-{N}'); tip = git('rev-parse', 'FETCH_HEAD'); r = tip; git('read-tree', f'{tip}:kit', e={'GIT_INDEX_FILE': W + '/ix.kit'}); subprocess.check_call(['git', '--git-dir=' + git('rev-parse', '--absolute-git-dir'), '--work-tree=' + S, 'checkout-index', '-a', '-f', '-q'], cwd=S, env=dict(os.environ, GIT_INDEX_FILE=W + '/ix.kit'))
         jobs = [j for j in (git('ls-tree', '--name-only', tip, 'jobs/').split('\n') if tip else []) if j]; jobs = sorted(j.split('/')[-1] for j in jobs); jobs = [j for j in jobs if j not in done and j not in [q['id'] for q in run.values()]]
         free = [k for k in range(SLOTS) if k not in run]
-        if jobs and free and time.time() - laststart > 22 and mem() > 6200:
-            k, i = free[0], jobs[0]; j = json.loads(git('show', f'{tip}:jobs/{i}/job.json')); R = f'{W}/root{k}'; os.makedirs(R, exist_ok=True); ix = dict(os.environ, GIT_INDEX_FILE=f'{W}/ix.{k}', GIT_WORK_TREE=R, GIT_DIR=git('rev-parse', '--absolute-git-dir')); subprocess.check_call(['git', 'read-tree', '--reset', '-u', f'{tip}:jobs/{i}/root'], cwd=R, env=ix); subprocess.check_call(['git', 'clean', '-fdxq'], cwd=R, env=ix)
-            d = f'{O}/out/{i}'; os.makedirs(d, exist_ok=True); mark = time.time(); log = open(d + '/log.txt', 'wb'); sc = j['script']; sc = f'{S}/{sc}'
-            p = subprocess.Popen(['timeout', str(j.get('TO', 330)), 'node', 'run.cjs', sc, *j['args']], cwd=S + '/vrwork', stdout=log, stderr=subprocess.STDOUT, env=dict(os.environ, NODE_PATH=GR, WORK=S + '/vrwork', ROOT=R, NOTRACK='1', NODRAW='1', **j.get('env', {}))); run[k] = dict(id=i, p=p, t=mark, d=d); laststart = time.time(); say('started', i, sc.split('/')[-1], *j['args'][:2])
+        go = None
+        if jobs and free and time.time() - laststart > 22 and mem() > 6200 and not any(q['heavy'] for q in run.values()):
+            i = jobs[0]; j = json.loads(git('show', f'{tip}:jobs/{i}/job.json')); heavy = i in solo or bool(HEAVY.search(j['script']))
+            if not heavy or not run: go = i
+        if go:
+            k = free[0]; R = f'{W}/root{k}'; os.makedirs(R, exist_ok=True); ix = dict(os.environ, GIT_INDEX_FILE=f'{W}/ix.{k}', GIT_WORK_TREE=R, GIT_DIR=git('rev-parse', '--absolute-git-dir')); subprocess.check_call(['git', 'read-tree', '--reset', '-u', f'{tip}:jobs/{i}/root'], cwd=R, env=ix); subprocess.check_call(['git', 'clean', '-fdxq'], cwd=R, env=ix)
+            d = f'{O}/out/{i}'; os.makedirs(d, exist_ok=True); mark = time.time(); o0 = oom(); log = open(d + '/log.txt', 'wb'); sc = j['script']; sc = f'{S}/{sc}'
+            p = subprocess.Popen(['timeout', str(j.get('TO', 330)), 'node', 'run.cjs', sc, *j['args']], cwd=S + '/vrwork', stdout=log, stderr=subprocess.STDOUT, env=dict(os.environ, NODE_PATH=GR, WORK=S + '/vrwork', ROOT=R, NOTRACK='1', NODRAW='1', **j.get('env', {}))); run[k] = dict(id=i, p=p, t=mark, d=d, heavy=heavy, oom=o0); laststart = time.time(); say('started', i, sc.split('/')[-1], *j['args'][:2])
         for k in list(run):
             q = run[k]; c = q['p'].poll()
             if c is None: continue
+            os.makedirs(q['d'], exist_ok=True); short = oom() - q['oom']
+            if short and c and not q['heavy']: solo.add(q['id']); del run[k]; say('out of memory:', q['id'], 'goes again on its own'); continue
+            if short: open(q['d'] + '/log.txt', 'a').write(f'\nTHIS COMPUTER RAN OUT OF MEMORY {short} time(s) while this ran\n')
             files = []; size = 0
             for a, ds, fs in os.walk(S):
                 for f in fs:
                     p = f'{a}/{f}'
-                    if f.endswith(('.jpg', '.png', '.txt', '.json', '.log', '.bin', '.csv')) and os.path.getmtime(p) >= q['t'] and os.path.getsize(p) < 12e6: files.append(p)
+                    try:
+                        if f.endswith(('.jpg', '.png', '.txt', '.json', '.log', '.bin', '.csv')) and os.path.getmtime(p) >= q['t'] and os.path.getsize(p) < 12e6: files.append(p)
+                    except OSError: pass
             kit = set(git('ls-files', e={'GIT_INDEX_FILE': W + '/ix.kit'}).split('\n')); files = [f for f in files if os.path.relpath(f, S) not in kit]
             with tarfile.open(q['d'] + '/files.tgz', 'w:gz') as t:
                 for f in sorted(files, key=os.path.getsize):
