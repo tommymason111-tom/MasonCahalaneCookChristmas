@@ -1,6 +1,0 @@
-Zpcheli 68s ready true cops true in 30557 ms
-Zpcheli 77s ["sea spots 734",{"mode":"fly","off":18,"up":33,"v":20,"lean":0.25,"tip":-0.02,"lit":1,"lock":true,"spot":0.9},{"lockedShare":0.64,"near":12,"far":30,"lo":26,"hi":33,"worst":3.5,"mean":0.066,"say":["🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family","🚁 A helicopter! Keep out of its light","🔦 It’s got its light on you! Shake it off, or get indoors","Want to go faster? Press T for TURBO","Ten seconds out of their sight and you've lost them"]},{"mode":"fly","off":19,"up":27,"v":13,"lean":-0.43,"tip":0,"lit":1,"lock":true,"spot":0}]
-Zpcheli 79s [{"d":31,"who":"the helicopter"},"sore","🚁 It’s backing off!","six seconds on, off 124","fly",19,"rocket: down after 0.9","🚁 It’s backing off!|🚁💥 Mayday! Mayday!",{"x":-81.57818090983191,"z":153.24502266799726,"wet":false}]
-Zpcheli 80s ["down in 7.1","lies",[-81.9,0,153.6],"clear 6.4","police down"]
-Zpcheli 85s ["off",13.033333333333298,"later off",52.16620614482606,"off",{"mode":"off","seen":[false,false,false],"snd":false,"cars":3},{"left":0}]
-Zpcheli 86s PROBLEMS 1 warning sharper: strips could not be checked
