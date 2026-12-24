@@ -59,9 +59,10 @@ def dent(o, *L):
     low = LOW.pop(o.name, None); cut(o, *L)
     if low is not None: LOW[o.name] = low
     return o
+def WORN(): return mat('worn', make=lambda n: dict(col=n.mix('#b9bec8', '#5b606a', n.map(n.noise(0.003, 4, 0.7), 0.45, 0.62, 0, 0.75)), gloss=0.5))      # (what's cut into it, the edges of it rubbed bright)
 def stamp(name, s, size, x, y, z, side=1, m=None, lean=0, deep=0.12):
     """letters cut in its side (side 1: its right), to be read stood on that side of it; (y, z) their middle"""
-    return onto(text(name, s, size * MM, deep * MM, m or mat('cut', '#1b1c20', 0.15), (x * MM, y * MM, z * MM), (90 , 0, 90 * side)))
+    return onto(text(name, s, size * MM, deep * MM, m or WORN(), (x * MM, y * MM, z * MM), (90 , 0, 90 * side)))
 def paintmark(name, s, size, x, y, z, side=1, col='#d8cfa0'): return stamp(name, s, size, x, y, z, side, mat('mark' + col[1:], make=lambda n: dict(col=n.mix(col, '#55584a', n.map(n.noise(0.004, 4, 0.7), 0.52, 0.66, 0, 0.8)), gloss=0.25)), deep=0.06)
 
 
@@ -159,7 +160,7 @@ def pistol_slide():
     o = bar('slide', [(-12.6, 59, 0.6), (12.6, 59, 0.6), (13, 73.5, 2), (11.6, 80.5, 5), (7.6, 86.2, 4), (3.4, 87.4, 1), (-3.4, 87.4, 1), (-7.6, 86.2, 4), (-11.6, 80.5, 5), (-13, 73.5, 2)], -44, 158, m, bevel=0.9, n=3)
     for i in range(3): onto(blk('fine%d' % i, (0.5, 150, 0.5), (-2 + i * 2, 62, 87.35), DARK(), 0))
     for s in (-1, 1): onto(blk('groove%d' % s, (0.7, 96, 1.1), (s * 13.0, 60, 65.2), DARK(), 0))
-    stamp('model', 'MODEL 12', 6.0, -13.03, 70, 71.4, -1); stamp('bore', '9 mm', 4.2, -13.03, 34, 71.2, -1); stamp('no', '251224', 4.0, 13.03, 100, 70.6, 1)
+    stamp('model', 'MODEL 25', 6.0, -13.03, 70, 71.4, -1); stamp('bore', '9 mm', 4.2, -13.03, 34, 71.2, -1); stamp('no', '251224', 4.0, 13.03, 100, 70.6, 1)
     cut(o, blk('port', (22, 38, 22), (9.5, 57, 82.5), m, 0, lo=0), rod('mouth', 8.2, 112, 170, m, 0, 73, 0, 40, 14)); 
     onto(blk('extract', (1.6, 24, 4), (12.6, 24, 73), GREY(), 0.4))
     prof('fsight', [(140, 86), (141, 92.5, 1), (149, 92.5, 1), (155, 86)], 3.6, BLACK(), bevel=0.4); prof('rsight', [(-40, 86), (-39, 93.5, 1), (-30, 93, 1), (-24, 86)], 17, BLACK(), bevel=0.6); onto(blk('notch', (3.8, 14, 5), (0, -36, 93.4), DARK(), 0)); w = mat('dot', '#eef0ea', 0.3)
@@ -183,9 +184,9 @@ def shotgun():
     # its sides: a border line cut round them, corners turned in; the name, the bore; its action button
     for s in (-1, 1):
         x = s * 17.52
-        for nm, w0, h0, y, z in (('t', 176, 0.8, 104, 92), ('b', 150, 0.8, 117, 47), ('f', 0.8, 45, 195, 69.5), ('k', 0.8, 32, 13, 74)): onto(blk('bord%s%d' % (nm, s), (0.4, w0, h0), (x, y, z), DARK(), 0))
-        for y, z in ((195, 92), (195, 47), (15, 92)): onto(across('cnr%d%d%d' % (s, y, z), 2.6, s * 17.3, s * 17.62, y, z, DARK(), 0.05), across('cnt%d%d%d' % (s, y, z), 1.7, s * 17.3, s * 17.70, y, z, BRIGHT(), 0.05))
-    stamp('maker', 'NIGHTCAP ARMS', 8.6, -17.53, 112, 78, -1); stamp('gauge', '12 GAUGE', 6.2, -17.53, 112, 64, -1); stamp('gaugeR', '12 GAUGE   No. 251224', 4.6, 17.53, 126, 56, 1); onto(across('release', 3.6, 17.4, 19.2, 112, 39.8 + 4, GREY(), 0.7))
+        for nm, w0, h0, y, z in (('t', 176, 0.8, 104, 92), ('b', 150, 0.8, 117, 47), ('f', 0.8, 45, 195, 69.5), ('k', 0.8, 32, 13, 74)): onto(blk('bord%s%d' % (nm, s), (0.4, w0, h0 * 1.15), (x, y, z), WORN(), 0))
+        for y, z in ((195, 92), (195, 47), (15, 92)): onto(across('cnr%d%d%d' % (s, y, z), 3.4, s * 17.3, s * 17.74, y, z, WORN(), 0.05), across('cnt%d%d%d' % (s, y, z), 2.3, s * 17.3, s * 17.82, y, z, DARK(), 0.05))
+    stamp('maker', 'NIGHTCAP', 8.4, 17.53, 54, 74, 1); stamp('maker2', 'ARMS', 6.4, 17.53, 54, 64, 1); stamp('gauge', '12 GAUGE', 6.0, -17.53, 40, 62, -1); stamp('gaugeR', '12 GAUGE   No. 251224', 4.6, 17.53, 126, 56, 1); onto(across('release', 3.6, 17.4, 19.2, 112, 39.8 + 4, GREY(), 0.7))
     # the barrel, the rib along the top of it, the bead; the tube the shells wait in
     pipe('barrel', 11.6, 9.2, 200, 566, m, DARK(), 0, 80, deep=60, lo=14); prof('rib', [(206, 91), (206, 98.5), (560, 98.5), (560, 91)], 6.5, m, bevel=0.3, holes=[[(a, 92), (a, 95.8), (a + 34, 95.8), (a + 34, 92)] for a in range(216, 540, 44)], n=1); LOW['rib'] = prof('rib_l', [(206, 90), (206, 98.5), (560, 98.5), (560, 90)], 6.5, m, bevel=0); LOW.pop('rib_l', None)
     ball('bead', 2.6 * MM, BRASS(), (0, 553 * MM, 100.6 * MM), sub=3, lo=1); rod('tube', 12.8, 200, 498, m, 0, 50, 0.6, lo=12)
