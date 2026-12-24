@@ -1,2 +1,0 @@
-sfxSZ 33s ["xr true",{"n":40,"tilt":0,"yawPerSec":1.05,"nudgeCm":2.1,"nudgeStepCm":0.53,"worstIn":0,"stuck":0,"msMean":0.24,"msMost":10.2,"over8":3,"of":4040,"knocks":511,"live":9,"pulses":0},"after 0"]
-sfxSZ 33s no errors
