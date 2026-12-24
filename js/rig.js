@@ -1000,7 +1000,7 @@ Rig.prototype.hemStep = function (dt, seen) {
   //  leg is and how thick; the cloth is never inside that, measured straight out from the dress's middle, so a thigh coming
   //  forward carries the front of the dress with it instead of coming through between two chains)
   if (H.env && H.segs) { const K2 = Math.PI / K, ry = _q.copy(this.Q[H.db]); _v.set(0, 0, 1).applyQuaternion(ry); const yaw = Math.atan2(_v.x, _v.z);
-    const PU = C.pu || (C.pu = new Float32Array(N)), PT2 = C.pt2 || (C.pt2 = new Float32Array(K));
+    const PU = C.pu || (C.pu = new Float32Array(N)), PP = C.pp || (C.pp = new Float32Array(N)), PT2 = C.pt2 || (C.pt2 = new Float32Array(K));
     if (!C.own) C.own = H.segs.map(g => { const c = H.caps.find(q => q.i === g.i); return (c ? c.own || c.r : 0.06 * kH) + 0.006 * kH; });
     if (!C.seg) C.seg = H.segs.map(() => [new THREE.Vector3(), new THREE.Vector3()]);
     H.segs.forEach((c, ci) => { this.D(c.i, pt.set(c.a[0], c.a[1], c.a[2]), C.seg[ci][0]); this.D(c.i, pt.set(c.b[0], c.b[1], c.b[2]), C.seg[ci][1]); });
@@ -1014,7 +1014,7 @@ Rig.prototype.hemStep = function (dt, seen) {
       //  side part of the way, instead of one chain poking out by itself with a fold either side)
       for (let k = 0; k < K; k++) PU[k * J1 + j] = Math.max(PU[k * J1 + j], 0.9 * (j > 1 ? PU[k * J1 + j - 1] : 0));
       for (let it = 0; it < 2; it++) { for (let k = 0; k < K; k++) PT2[k] = Math.max(PU[k * J1 + j], 0.5 * PU[k * J1 + j] + 0.27 * (PU[((k + 1) % K) * J1 + j] + PU[((k + K - 1) % K) * J1 + j])); for (let k = 0; k < K; k++) PU[k * J1 + j] = PT2[k]; }
-      for (let k = 0; k < K; k++) { const o = (k * J1 + j) * 3, th = 2 * Math.PI * k / K + yaw, q = PU[k * J1 + j]; if (q > 0) { T[o] += Math.sin(th) * q; T[o + 2] += Math.cos(th) * q; } } } }
+      for (let k = 0; k < K; k++) { const o = (k * J1 + j) * 3, th = 2 * Math.PI * k / K + yaw, m = k * J1 + j; let q = PU[m]; if (C.sitK) { const was = PP[m], l = 1.5 * Math.min(dt, 1 / 20); q = Math.min(was + l, Math.max(was - l, q)); } PP[m] = q; if (q > 0) { T[o] += Math.sin(th) * q; T[o + 2] += Math.cos(th) * q; } } } }      // (getting up out of a seat, let out no faster than cloth falls: the thighs going from level to upright flicked it right out and back)
   seatCloth(this.r, C, T, N, J1, seen ? Math.min(dt, 1 / 20) : 1);      // (and sat down, on the seat and over its front edge, not down through it)
   onFloor(T, N, P[0].x, P[0].z, 0.008);      // (where it should hang, where that's down through the floor: lying on it)
   const h = Math.min(dt, 1 / 20);
