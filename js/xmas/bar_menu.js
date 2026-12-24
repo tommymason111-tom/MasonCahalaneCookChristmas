@@ -96,7 +96,7 @@ export class Ui {
   }
   updateVR(dt, M, J, prog, near) {
     const p = this.g.player, N = this.note, cam = this.g.camera; if (N.m.visible !== !!(M && this.C)) { N.m.visible = !!(M && this.C); if (N.m.visible) this.hang.fresh(); }
-    if (N.m.visible) { const k = this.hang.step(N.m, cam, p.rig, dt, 1.3, -0.3) / 1.3; N.m.scale.setScalar(k * (1 + 0.06 * Math.max(0, Math.sin(clamp(this.dingT / 0.5, 0, 1) * Math.PI)))); const on = !!(J && J.prog && (prog > 0 || J.big)); N.back.visible = N.fill.visible = on; if (on) N.fill.scale.x = 0.46 * clamp(prog, 0.001, 1); }
+    if (N.m.visible) { const k = this.hang.step(N.m, cam, p.rig, dt, 1.3, M.up === undefined ? -0.3 : M.up) / 1.3; N.m.scale.setScalar(k * (1 + 0.06 * Math.max(0, Math.sin(clamp(this.dingT / 0.5, 0, 1) * Math.PI)))); const on = !!(J && J.prog && (prog > 0 || J.big)); N.back.visible = N.fill.visible = on; if (on) N.fill.scale.x = 0.46 * clamp(prog, 0.001, 1); }
     // the board: whichever side of the bar you're on, it faces you. A finger on a button, or point at one and pull the trigger
     const S = this.stand; S.updateWorldMatrix(true, false); this.bar.kit.root.worldToLocal(_a.copy(p.head)); const d = Math.hypot(_a.x - S.position.x, _a.z - S.position.z); this.face(_a.x > S.position.x ? 1 : -1); if (d > 2.1 || p.menuLock || p.drive) { if (this.pointing) this.point(false); this.pt.hide(); this.board.point(-1, dt); return; }
     const T = this.board.things; let hot = -1, hit = null, close = false; T[12].off = !M; T[12].o.visible = !!M; this.board.root.updateWorldMatrix(true, true); _m.copy(this.board.root.matrixWorld).invert();
