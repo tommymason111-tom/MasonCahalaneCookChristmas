@@ -1,0 +1,25 @@
+pgL 36s 
+michael down over it after 362 stick false shown false
+buttons ▶ Back to Nan's|🎵 Carols|🔈 Sound|🚶 Head bob|↻ Restart|🏠 Menu
+STARTED AGAIN: as they were shot  stay  crouch 0 at Nan's true state idle life none game false npc off false busyHands true on false score false card 
+stick shown true
+a bit later: at Nan's true idle sit
+jimmy 304
+OFF A LONG WAY: CHANGED pp,con,room,loc shot [object Object] stay true crouch 0 at Nan's false state idle life none game true npc off true busyHands true on true score true card 
+club near true
+jimmy 333
+knocked over: down false stage aim
+played it after 121 frames; down false st told
+asked true Carry on|Start this one again|Pack up
+packed up: leaving 1
+PACKED UP: CHANGED pp,con,room,loc shot  stay  crouch 0 at Nan's true state idle life none game false npc off false busyHands true on false score false card false
+sophie -1
+sat at the bar end: game false after 0 d 16.5
+out on the terrace 0 false
+two of us:  swap true Foul! Two shots.
+stopped false false turn 
+michael 348
+pgL 41s switched away {"cards":false,"score":false,"poolgo":false,"pool":false}
+pgL 41s page errors 0
+pgL 41s PROBLEMS 3 warning sharper: strips could not be checked
+   something wrong
