@@ -134,4 +134,6 @@ TO=500 DEV=quest t blindsvr $S/thg/t_ct_blinds.js blindsvr vr
 TO=500 DEV=iphone t blindsph $S/thg/t_ct_blinds.js blindsph
 TO=600 DEV=quest t bingovr $S/thg/t_ct_bingo.js bingovr vr
 TO=600 DEV=iphone t bingoph $S/thg/t_ct_bingo.js bingoph
+# new in 2.82.0: the coats and the wardrobe clothes (the car hops and the smoother first minute go in here when they come)
+for d in quest iphone; do for h in tewkes sandybay; do TO=600 DEV=$d t hung_${h}_$d $S/thg/t_hung.js hung_${h}_$d $h; done; done
 wait; echo done > $O/all.txt
