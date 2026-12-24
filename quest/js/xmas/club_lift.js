@@ -3,7 +3,7 @@
 // same bits as a thing of their own, with the same light on them. When it's still again it goes back in, wherever it's ended up: at rest the room costs exactly what it always did.
 //
 //   const it = lift.find('south', { x, z, yaw, w, a, b, y0, y1 })    what's wholly inside a turned box: w to each side, from a behind it to b in front of it, y0 up to y1
-//        or lift.find('end', { lo: [x, y, z], hi: [x, y, z] })       ...or a straight one. (The building's own metres. null: there's nothing there)
+//        or lift.find('end', { lo: [x, y, z], hi: [x, y, z] })       ...or a straight one. (hue: [r, g, b] as well: only what's just that colour in it, a tree's red bulbs.) (The building's own metres. null: there's nothing there)
 //   it.up()              out of the room and into it.mesh (in club.group). Until it's moved it looks as it did
 //   it.set(m)            m: how it's moved from where it's drawn (a Matrix4 in the building's metres)
 //   it.down()            back in the room as it stands now. it.home() puts it back where the clubhouse was built with it
@@ -48,7 +48,7 @@ export class Lift {
   constructor(club) { this.club = club; this.parts = []; this.gen = club.gen; }
   get ok() { return this.club.state === 'here' && this.club.gen === this.gen; }      // (the room's been let go of, or fetched again since: these bits aren't in it)
   find(names, B) {
-    const test = boxed(B), sides = []; for (const name of [].concat(names)) for (const q of this.club.pieces) for (const m of [q.near, q.far]) { if (!m || !m.name.startsWith('clubhouse: ' + name + ',')) continue; const geo = m.geometry, tri = inside(geo, test); if (!tri.length) continue;
+    const all = boxed(B), sides = []; for (const name of [].concat(names)) for (const q of this.club.pieces) for (const m of [q.near, q.far]) { if (!m || !m.name.startsWith('clubhouse: ' + name + ',')) continue; const geo = m.geometry, hue = B.hue && geo.attributes.tint.array, test = hue ? (P, v) => hue[v * 4] === B.hue[0] && hue[v * 4 + 1] === B.hue[1] && hue[v * 4 + 2] === B.hue[2] && all(P, v) : all, tri = inside(geo, test); if (!tri.length) continue;
       const A = geo.index.array, was = new Uint16Array(tri.length * 3), own = new Uint16Array(tri.length * 3), at = new Map(), v = [], runs = []; tri.forEach((i, q) => { for (let j = 0; j < 3; j++) { const k = A[i + j]; was[q * 3 + j] = k; let o = at.get(k); if (o === undefined) { o = v.length; at.set(k, o); v.push(k); } own[q * 3 + j] = o; } const r = runs[runs.length - 1]; if (r && r[0] + r[1] === i) r[1] += 3; else runs.push([i, 3]); });
       const P = geo.attributes.position.array, N = geo.attributes.normal.array, p = new Float32Array(v.length * 3), n = new Int8Array(v.length * 4); v.forEach((k, i) => { for (let j = 0; j < 3; j++) { p[i * 3 + j] = P[k * 3 + j]; n[i * 4 + j] = N[k * 4 + j]; } }); while (runs.length > 12) { let b = 1, g = 1e9; for (let i = 1; i < runs.length; i++) { const d = runs[i][0] - runs[i - 1][0] - runs[i - 1][1]; if (d < g) { g = d; b = i; } } runs[b - 1][1] = runs[b][0] + runs[b][1] - runs[b - 1][0]; runs.splice(b, 1); }      // (sent to the chip in a dozen goes at the most)
       sides.push({ mesh: m, geo, tri, was, own, v, p, n, runs, near: m === q.near }); }
