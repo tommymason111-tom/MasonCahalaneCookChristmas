@@ -16,3 +16,5 @@ m20qu 1231s 14 sandybay geo 516 tex 341 prog 268 heap 71.7 left from before 0 (f
 m20qu 1321s 15 tewkes geo 563 tex 332 prog 262 heap 68.8 left from before 0 (forgotten 0), pictures 14 surfaces 7 (all noted: 238 + 11)
 m20qu 1406s 16 sandybay geo 520 tex 347 prog 268 heap 75.3 left from before 0 (forgotten 0), pictures 15 surfaces 7 (all noted: 252 + 12)
 m20qu 1496s 17 tewkes geo 559 tex 333 prog 260 heap 69.0 left from before 0 (forgotten 0), pictures 16 surfaces 8 (all noted: 238 + 12)
+m20qu 1584s FAILED page.evaluate: Target crashed 
+m20qu 1584s PROBLEMS 1 CRASH
