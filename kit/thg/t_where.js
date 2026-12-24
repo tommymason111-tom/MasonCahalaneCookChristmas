@@ -1,0 +1,3 @@
+// where the parked cars are thickest round the clubhouse   t_where.js LABEL
+const kit = require('../floorw/kit2.js');
+module.exports = async (o) => { const pg = await kit.open({ ...o, place: 'sandybay' }); o.log(JSON.stringify(await pg.evaluate(async () => { const P = XM.room.park; for (let i = 0; i < 80 && !P.cars; i++) { XM.sim(1 / 30); await new Promise(r => setTimeout(r, 100)); } const f = (n) => +n.toFixed(2), C = P.cars, n = (e, r) => C.filter(q => Math.hypot(q.x - e.x, q.z - e.z) < r).length; const L = C.map(e => [e.id, f(e.x), f(e.z), n(e, 12), n(e, 22), f(Math.hypot(e.x + 250, e.z - 87))]); return { club: L.filter(q => q[5] < 60).sort((a, b) => b[4] - a[4]).slice(0, 14), most: [...L].sort((a, b) => b[4] - a[4]).slice(0, 6) }; }))); };
