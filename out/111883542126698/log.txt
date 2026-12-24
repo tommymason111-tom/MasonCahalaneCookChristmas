@@ -1,0 +1,10 @@
+ui1-insets 29s in sandybayroam
+ui1-insets 34s SAYS sharper: strips could not be checked
+ui1-insets 36s SAYS sharper: strips could not be checked
+ui1-insets 55s bar:pop:toast bar here near true
+ui1-insets 56s   390x844 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump bar-act
+ui1-insets 64s   375x667 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump bar-act
+ui1-insets 67s   667x375 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump bar-act
+ui1-insets 67s     OVER: hud-toast x stick* 29x8 [126,158,542,225] [24,217,154,347] ; hud-toast x btn-jump* 64x32 [126,158,542,225] [461,193,525,257]
+ui1-insets 69s   844x390 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump bar-act
+ui1-insets 69s     OVER: hud-toast x btn-jump* 27x17 [214,158,630,225] [603,208,667,272]
