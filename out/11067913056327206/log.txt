@@ -1,0 +1,7 @@
+ride 31s open
+ride 34s CON scooter TypeError: Cannot read properties of undefined (reading 'deg')
+    at Scooter.point (http://localhost:46631/js/xmas/drive.js?v=13749dd4dd:70:69)
+    at Driving.leave (http://localhost:46631/js/xmas/drive.js?v=13749dd4dd:156:142)
+    at Scooters.bring (http://localhost:46631/js/xmas/extras/sc
+ride 34s CON sharper: strips could not be checked
+ride 37s CON sharper: strips could not be checked
