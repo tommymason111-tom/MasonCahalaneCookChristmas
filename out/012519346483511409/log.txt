@@ -1,0 +1,9 @@
+n2 9s {"at":76,"who":["Mesh<PerspectiveCamera:MeshBasicMaterial"],"name":"","near":["45:4->0"]}
+n2 9s {"at":296,"who":[],"name":"","near":null}
+n2 9s {"at":425,"who":[],"name":"","near":["31:0->1","50:144416->142432"]}
+n2 9s {"at":426,"who":["r_handMeshNode<Armature:MeshStandardMaterial"],"name":"","near":["7:false->uv","12:false->uv","16:false->uv","51:2049->129","52:132099->132131"]}
+n2 9s {"at":426,"who":["Mesh<forearm:MeshStandardMaterial"],"name":"","near":["51:2049->6145","52:132099->1027"]}
+n2 9s {"at":1882,"who":["Mesh<Group:MeshPhongMaterial"],"name":"","near":["0:lambert->phong"]}
+n2 9s {"at":2547,"who":["Mesh<Scene:ShaderMaterial"],"name":"","near":["0:11->19","1:12->20"]}
+n2 9s pictures (ms, MB): [[72,0.8],[391,4.2],[394,4.2],[397,4.2]]
+n2 9s no errors
