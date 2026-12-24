@@ -1,0 +1,7 @@
+yqt 9s tommy roam: worked out here, 968 ms, 0 shapes, key fin|map tewkes|145.e4u3v510lr6nv|a900865828.6b399e5c37.d07e221164
+yqt 17s karen hangry: worked out here, 911 ms, 0 shapes, key fin|map tewkes|145.e4u3v510lr6nv|a900865828.6b399e5c37.d07e221164
+yqt 25s joan roam: worked out here, 928 ms, 0 shapes, key fin|map tewkes|145.e4u3v510lr6nv|a900865828.6b399e5c37.d07e221164
+yqt 32s jimmy fling: worked out here, 984 ms, 0 shapes, key fin|map tewkes fling|158.13r3011wdv8vd|a900865828.6b399e5c37.d07e221164
+yqt 40s lisa fling: worked out here, 936 ms, 0 shapes, key fin|map tewkes fling|158.13r3011wdv8vd|a900865828.6b399e5c37.d07e221164
+yqt 40s the key is the same every time
+yqt 40s no errors
