@@ -102,7 +102,7 @@ export class Teddy {
     const ok = l.say(bank, pri); if (ok) this.lineCool = 6; return ok;
   }
   // can he use Lisa for a kiss / a search? (stood about, not sat, not in someone else's game: Fling has everyone queued)
-  lisaFree(l) { return l && !this.meLisa && this.g.modeId !== 'fling' && l.active && l.state === 'idle' && !l.seated && !l.down && l.rag.mode === 'anim'; }
+  lisaFree(l) { return l && !this.meLisa && this.g.modeId !== 'fling' && l.active && l.state === 'idle' && !l.seated && !l.down && !l.talkIn && l.rag.mode === 'anim'; }
   claimLisa(l) { if (this.claimed) return; this.claimed = { c: l, active: l.active }; l.active = false; }
   freeLisa() { const cl = this.claimed; if (!cl) return; const l = cl.c; l.active = cl.active; l.faceYaw = null; l.stoopK = 0; l.lookOverride = null; l.nextMove = rnd(2, 5); this.claimed = null; }
 

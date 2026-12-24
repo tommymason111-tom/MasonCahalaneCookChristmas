@@ -379,7 +379,7 @@ function michaelSits(dt) {
   if (m.down) { if (sitter.seat) { sitter.seat = null; seats.release('michael'); m.seated = false; m.active = true; m.faceYaw = null; sitter.t = 40; } return; }
   if (m.birdPair && sitter.seat) { sitter.seat = null; seats.release('michael'); sitter.t = 40; }      // (up for the handshake with Paul: birdpair.js)
   if (!sitter.seat) {
-    if ((sitter.t -= dt) > 0 || m.state !== 'idle' || !m.active || m.seated || m.birdPair) return;
+    if ((sitter.t -= dt) > 0 || m.state !== 'idle' || !m.active || m.seated || m.birdPair || m.talkIn) return;
     const h = room.quiz.host, free = room.quiz.seats.filter(s => !(h && Math.hypot(s.x - h.x, s.z - h.z) < 0.2) && !seats.taken(s, 'michael'));
     if (!free.length) { sitter.t = 15; return; }
     sitter.seat = free[Math.floor(Math.random() * free.length)]; seats.claim(sitter.seat, 'michael'); sitter.sat = 0; sitter.go = 0; sitter.for = 25 + Math.random() * 20; m.active = false; return;
