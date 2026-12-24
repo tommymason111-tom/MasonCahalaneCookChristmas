@@ -1,0 +1,21 @@
+SM_t2 18s visit 1: ready at 6522 ms, pressed 1088 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 12 MB, in the 10 s after 550 MB, longest step 125 ms, over 60: 8, longest task 331
+SM_t2 18s    +1262 ms: 82 ms step, sent nothing big
+SM_t2 18s    +1370 ms: 125 ms step, sent nothing big
+SM_t2 18s    +2816 ms: 63 ms step, sent nothing big
+SM_t2 18s    +2891 ms: 109 ms step, sent nothing big
+SM_t2 18s    +4470 ms: 96 ms step, sent nothing big
+SM_t2 18s    +5825 ms: 82 ms step, sent nothing big
+SM_t2 18s    +7408 ms: 95 ms step, sent nothing big
+SM_t2 18s    +8770 ms: 82 ms step, sent nothing big
+SM_t2 18s    came in, after the press: lisa 1.5, joan 3.0, charli 4.6, karen 5.8, paul 7.5, michael 8.9
+SM_t2 18s    marks {"photos":3553,"ready":6522,"family":6578,"in-lisa":6579,"in-joan":8337,"in-charli":10081,"in-karen":11595,"in-paul":12980,"in-michael":14525,"in-sophie":15921,"in-jimmy":17389}
+SM_t2 36s visit 2: ready at 5725 ms, pressed 1356 ms on, everybody in at 4603 (from the press), sent before ready 554 MB, between ready and the press 428 MB, in the 10 s after 390 MB, longest step 116 ms, over 60: 3, longest task 155
+SM_t2 36s    +840 ms: 116 ms step, sent nothing big
+SM_t2 36s    +1669 ms: 64 ms step, sent nothing big
+SM_t2 36s    +1746 ms: 107 ms step, sent nothing big
+SM_t2 36s    came in, after the press: lisa -0.9, joan -0.7, charli -0.5, karen -0.4, paul 0.1, michael 0.6, sophie 1.0, jimmy 1.7
+SM_t2 53s visit 3: ready at 5689 ms, pressed 1104 ms on, everybody in at 817 (from the press), sent before ready 554 MB, between ready and the press 460 MB, in the 10 s after 270 MB, longest step 56 ms, over 60: 0, longest task 72
+SM_t2 53s    came in, after the press: lisa -0.6, joan -0.5, charli -0.3, karen -0.2, paul -0.1, michael 0.3, sophie 0.5, jimmy 0.7
+SM_t2 53s    marks {"photos":3226,"ready":5689,"family":5724,"in-lisa":5725,"in-joan":5803,"in-charli":5928,"in-karen":6083,"in-paul":6203,"in-michael":6327,"in-sophie":6429,"in-jimmy":6547,"photos-late":7468,"details":7603,"all-in":7610}
+SM_t2 53s PROBLEMS 30 warning [.WebGL-0x32c4027cf200] GL_INVALID_VALUE: glTexSubImage2DRobustANGLE: Offset overflows texture dimensions.
+   warning [.WebGL-0x32c4003bf600] GL_INVALID_VALUE: glTexSubImage2DRobustANGLE: Offset overflows texture dimensions.
