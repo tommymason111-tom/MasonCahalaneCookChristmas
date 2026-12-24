@@ -1,2 +1,4 @@
 ck-tex 67s ready true cops true in 28790 ms
 ck-tex 67s shots,loadMs,way,auto,step,pic
+ck-tex 115s round 1 ["collect",4] ["🏠 Menu",null,"off",0,3,false] errors 0
+ck-tex 116s after 1 {"heap":536,"geo":450,"tex":232,"prog":165,"kids":581,"dom":2398,"bodies":185}
