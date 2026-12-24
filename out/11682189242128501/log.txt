@@ -1,0 +1,1 @@
+f2 32s console sharper: strips could not be checked

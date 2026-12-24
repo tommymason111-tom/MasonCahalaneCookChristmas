@@ -1,0 +1,7 @@
+pgK_hangry 55s 
+MODE  hangry PLAY POOL there false
+pressed it: card false  playing false view true
+knocked them: still true on false game  score false
+BACK: view false card false on false obj 
+pgK_hangry 55s page errors 0
+pgK_hangry 55s PROBLEMS 1 warning sharper: strips could not be checked
