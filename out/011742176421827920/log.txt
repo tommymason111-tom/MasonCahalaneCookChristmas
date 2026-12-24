@@ -5,3 +5,6 @@ Piphone 25s tilted {"act":"","pad":true,"card":"That's it. Keep holding... / Whe
 Piphone 28s straight {"act":"","pad":true,"card":"Lovely head on that. Keep going... / ","beer":0.74,"foam":0.13,"tilt":0,"pull":1,"tap":"ale","held":null,"eat":"EAT","handles":23}
 Piphone 29s full {"act":"","pad":true,"card":"Let go! It's full / ","beer":0.8,"foam":0.17,"tilt":0,"pull":1,"tap":"ale","held":null,"eat":"EAT","handles":23}
 Piphone 30s let go {"act":"DRINK IT","pad":false,"card":"The perfect pint! / DRINK it, or go up to somebody and give it to them.","beer":0.82,"foam":0.17,"tilt":null,"pull":null,"tap":null,"held":"bar_w36","done":"Pint of ale","eat":"GIVE","handles":23}
+Piphone 32s two sips [[0,1]]
+Piphone 35s drunk {"act":"🍺 PULL A PINT","pad":false,"card":"","tilt":null,"pull":null,"tap":null,"held":null,"eat":"EAT","handles":23} {"left":0,"live":0}
+Piphone 35s PROBLEMS 1 warning sharper: strips could not be checked
