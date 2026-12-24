@@ -1,0 +1,9 @@
+AItewkes 7s built
+AItewkes 11s {"all":false,"wait":false,"cast":1,"marks":["xm:in-lisa","xm:in-joan"]}
+AItewkes 15s {"all":false,"wait":false,"cast":2,"marks":["xm:in-joan","xm:in-charli"]}
+AItewkes 20s {"all":false,"wait":false,"cast":4,"marks":["xm:in-karen","xm:in-paul"]}
+AItewkes 24s {"all":false,"wait":false,"cast":6,"marks":["xm:in-michael","xm:in-sophie"]}
+AItewkes 28s {"all":false,"wait":false,"cast":7,"marks":["xm:in-sophie","xm:in-jimmy"]}
+AItewkes 32s {"all":false,"wait":false,"cast":8,"marks":["xm:in-jimmy","xm:photos-late"]}
+AItewkes 36s {"all":true,"wait":false,"cast":8,"det":false,"marks":["xm:details","xm:all-in"]}
+AItewkes 36s PROBLEMS 1 warning sharper: strips could not be checked
