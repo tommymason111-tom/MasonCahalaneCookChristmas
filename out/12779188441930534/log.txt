@@ -1,0 +1,4 @@
+nv_rb_tap 10s captur in: to 0 You're here Nan's house []
+nv_rb_tap 10s   strip []
+nv_rb_tap 10s FAILED Cannot read properties of undefined (reading '0')
+nv_rb_tap 10s PROBLEMS 1 warning sharper: strips could not be checked
