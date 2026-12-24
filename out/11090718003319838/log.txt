@@ -1,0 +1,1 @@
+ft2 47s ready true cops true in 32519 ms
