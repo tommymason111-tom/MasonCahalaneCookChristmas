@@ -1,7 +1,0 @@
-mk_quest_sandybay 12s tommy roam: worked out here, 1060 ms, key fin|map sandybay|109.1y9w3j61hpszfs|a900865828.6b399e5c37.13133cd049
-mk_quest_sandybay 21s karen hangry: worked out here, 1146 ms, key fin|map sandybay|109.1y9w3j61hpszfs|a900865828.6b399e5c37.13133cd049
-mk_quest_sandybay 31s joan roam: worked out here, 1101 ms, key fin|map sandybay|109.1y9w3j61hpszfs|a900865828.6b399e5c37.13133cd049
-mk_quest_sandybay 40s jimmy fling: worked out here, 986 ms, key fin|map sandybay fling|116.10dyx611m0r448|a900865828.6b399e5c37.13133cd049
-mk_quest_sandybay 49s lisa fling: worked out here, 917 ms, key fin|map sandybay fling|116.10dyx611m0r448|a900865828.6b399e5c37.13133cd049
-mk_quest_sandybay 49s the key is the same every time
-mk_quest_sandybay 49s no errors
