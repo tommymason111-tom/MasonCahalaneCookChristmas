@@ -1,0 +1,9 @@
+XFD 9s in
+XFD 15s extras 1
+XFD 15s == dig
+XFD 15s {"area":{"x0":6.072,"x1":9.174000000000001,"z0":-10.846,"z1":-4.9719999999999995},"wait":63,"left":14,"mode":"follow","spots":[[6.9,-6],[7,-6.7],[7.2,-6.4]]}
+XFD 20s {"st":[[0,"go/sniff",15.1],[8.6,"look/sniff",8.4],[0,"look/stand",8.4],[0,"go/stand",8.4],[1.4,"go/sniff",7.3],[10.9,"sniff/sniff",0.4],[12.2,"dig/sniff",0.3]],"started":["go","dig",["🐾 | Teddy's onto something! | Follow his nose..."]],"waits":8.6,"dug":12.2,"far":7.2,"end":"dig","H":[7.2,0,-9.79]}
+XFD 21s {"t":1.4,"name":"Dinosaur bone","told":["🦴 | A DINOSAUR BONE! | It's bigger than he is! Somebody ring the museum"],"top":0.61,"fromTeddy":0.28,"land":[2.51,0],"still":true,"after":[null,"follow",173,false]}
+XFD 22s {"names":["Present 0.44","Toaster 0.32","Egg timer 0.13","Lipstick 0.10","Screwdriver 0.25","Enormous sprout 0.16","Old phone 0.16","Football 0.28","Pirate's treasure 0.34","Jar of nails 0.13","Welly boots 0.38","Squeaky pudding 0.14","Dinosaur bone 0.78","Game controller 0.17"],"rest":[0,0,0,0,0.068,-0.001,0.007,-0.001,0.002,0,-0.002,0,-0.002,0],"n":14,"fly":0}
+XFD 30s {"clear":{"found":0,"list":15,"had":15,"n":[90,90],"held":false,"hole":false,"scene":16,"mode":"follow","st":null},"go":"go","how":[4.7],"dig":["dig",true],"mid":[null,false,"follow",false,0],"go2":"go","taken":[null,"follow",false],"go3":"go","never":[28,null,"follow"]}
+XFD 30s PROBLEMS 2 warning sharper: strips could not be checked
