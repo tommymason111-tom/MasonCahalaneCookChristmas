@@ -62,7 +62,6 @@ export default class Wrap {
   out(c, a) { const k = c.rag.height / 1.7; return 1 / Math.hypot(Math.sin(a) / (0.335 * k), Math.cos(a) / (0.285 * k)); }
   round(dt) {
     const T = this.T, c = T.c, H = this.held, R = c.rag.root, h = this.g.player.head; if (!H.h || !this.ok(c, false) || this.E.calm) return this.letGo(!H.h && this.E.calm); c.active = false;
-    c.slapCool = 0.3;      // (your hands go by them as you go round, as fast as you're running: that's not a smack. character.js)
     // where the roll is from them. (a screen: where you are)
     const at = _a; if (H.flat) { at.copy(this.mesh.position); at.x += (h.x - at.x) * 0.7; at.z += (h.z - at.z) * 0.7; } else at.copy(this.mesh.position); const dx = at.x - R.x, dz = at.z - R.z, d = Math.hypot(dx, dz), away = Math.hypot(h.x - R.x, h.z - R.z); if (away > GONE) return this.letGo();
     if (c.glide) { T.last = null; return; }      // (getting up out of their chair first)
@@ -91,7 +90,6 @@ export default class Wrap {
     this.paper = (n + 1) % PAPERS; this.mesh.material = this.mats[this.paper]; }
   hops(p, dt) {
     const { c, b } = p, r = c.rag; p.t -= dt; c.active = false; if (!r || !r.group.parent) { this.unbox(p, true); return; } if (p.t <= 0 || c.down || r.mode !== 'anim' || c.state === 'grabbed' || c.state === 'ko') { this.unbox(p); return; } r.group.visible = false; for (const o of p.props) o[0].visible = false;
-    c.slapCool = 0.3;      // (nor's a hand going past when they're a present. Squeezing to grab them is what lets them out)
     // off they go somewhere close by, in hops; a wait; off again
     p.up = Math.min(1, p.up + dt * 4); const R = r.root, sp = Math.hypot(R.x - p.lx, R.z - p.lz) / Math.max(dt, 1e-3), going = sp > 0.12; p.lx = R.x; p.lz = R.z; if ((p.go -= dt) <= 0 && c.state === 'idle') { p.go = rnd(1.6, 3); const nv = this.g.room.nav; for (let i = 0; i < 8; i++) { const a = rnd(0, TAU), d = rnd(0.7, 1.5), x = p.x0 + Math.cos(a) * d, z = p.z0 + Math.sin(a) * d; if (nv && (!nv.roomy ? !nv.free[nv.idx(x, z)] : !nv.roomy(x, z)) || nv && !nv.clear(_g.set(R.x, R.z), _h.set(x, z))) continue; c.goTo(x, z, 0.62); break; } }
     if (p.hop > 0 || going || (p.rest -= dt) <= 0) { if (p.hop <= 0) noise(b.G.position, SOUND.boing); p.hop += dt / 0.40; if (p.hop >= 1) { p.hop = 0; p.rest = rnd(0.25, 1.3); p.sq = 0.84; noise(b.G.position, SOUND.land); } }
