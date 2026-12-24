@@ -1,0 +1,16 @@
+C2 21s on jimmy
+C2 28s 0 jimmy idle d 2.76 head 2.67 dy -0.18   foodfight
+C2 29s 1 jimmy idle d 2.62 head 2.31 dy 0.09   foodfight
+C2 31s 2 jimmy idle d 2.62 head 2.49 dy -0.15   foodfight
+C2 33s 3 jimmy idle d 2.62 head 2.51 dy -0.16   foodfight
+C2 35s 4 jimmy idle d 2.62 head 2.61 dy -0.16   foodfight
+C2 37s 5 jimmy idle d 2.62 head 2.63 dy -0.16   foodfight
+C2 38s 6 jimmy idle d 2.62 head 2.56 dy -0.15   foodfight
+C2 40s 7 jimmy idle d 2.58 head 2.67 dy -0.15   foodfight
+C2 42s 8 jimmy idle d 2.45 head 2.35 dy -0.15   foodfight
+C2 43s 9 jimmy idle d 2.45 head 2.34 dy -0.17   foodfight
+C2 45s 10 jimmy idle d 2.45 head 2.18 dy -0.04   foodfight
+C2 46s 11 jimmy idle d 2.45 head 2.33 dy -0.16   foodfight
+C2 48s 12 jimmy idle d 2.45 head 2.33 dy -0.16   foodfight
+C2 49s 13 jimmy idle d 2.45 head 2.43 dy -0.16   foodfight
+C2 49s no errors
