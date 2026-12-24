@@ -1,0 +1,2 @@
+W8 65s ready true cops true in 34164 ms
+W8 81s [{"spots":43,"glass":9,"doors":9,"life":1},{"secs":48,"at":{"0.75":12,"0.5":21},"life":0.2,"N":{"shot":0.56,"hits":60,"knock":0.24,"knocks":3},"holes":26,"worst":4.8,"say":["🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family","Want to go faster? Press T for TURBO","⚠️ Your car's taking a beating!","💨 The engine's smoking! It won't take much more","Ten seconds out of their sight and you've lost them","You can get out and run for it: C"]}]
