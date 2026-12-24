@@ -55,7 +55,7 @@ class Local extends SquadMember {
     const L = Ragdoll.prototype.loadModel; let coming = null; Ragdoll.prototype.loadModel = function (u) { return (coming = L.call(this, u)); };
     try { super(N.g.scene, N.g.room, N.g.physics, P.id, [spot.x, spot.z, spot.yaw], N.g); } finally { Ragdoll.prototype.loadModel = L; }
     this.coming = coming; this.rag.ownLevels = true; this.N = N; this.P = P; this.home = spot; this.neighbour = true; this.active = true; this.state = 'idle'; this.cfg.chatterEvery = 1e9; this.cfg.ownLook = true; this.cfg.gestures = P.hands ?? 0.7; this.cfg.koTime = 2.4;
-    this.faded = 1; this.fadeTo = 1; this.lod = 0; this.far = null; this.late = 0; this.waveT = 0; this.holdT = 0; this.jumpT = 0; this.saidT = 0; this.nextMove = rnd(3, 9); this.met = 0; this.off = 99; this.see = null; this.solid = null; this.have = null;
+    this.faded = 1; this.fadeTo = 1; this.lod = 0; this.far = null; this.late = 0; this.waveT = 0; this.holdT = 0; this.jumpT = 0; this.flewT = this.boings = 0; this.saidT = 0; this.nextMove = rnd(3, 9); this.met = 0; this.off = 99; this.see = null; this.solid = null; this.have = null;
     // their own way about: the house's walking grid stops at Nan's plot, so out here they go straight, kept out of whatever's solid by the park, as you are
     const room = N.g.room, park = room.park, own = this.room = Object.create(room); own.nav = null; if (park) own.bounds = N.bounds; const near = this.rag.constrain, me = { x: spot.x, z: spot.z };
     this.rag.constrain = (root) => { if (this.seated || this.glide || this.fixed) return; const b = room.bounds; if (root.x > b.x0 && root.x < b.x1 && root.z > b.z0 && root.z < b.z1) near(root); if (park) { const g = park.good; park.good = me; park.push(root, 0.22); park.good = g; } };      // (good: the park's note of where YOU last stood)
@@ -107,10 +107,16 @@ class Local extends SquadMember {
   released() { if (this.gone) return; super.released(); if (this.pendingLine) this.pendingLine = 'up'; }
   slap(p, at, v) { const r = super.slap(p, at, v); if (r) this.N.happened('hit', this); return r; }
   hitBy(p, at, i, veg) { const r = super.hitBy(p, at, i, veg); this.N.happened('hit', this); return r; }
+  // sent flying: by a car, or by something going bang (v: how fast, and which way. how: 'car' | 'blast' | 'bounce' | 'shot'). Over they go, whatever they were at, and they're up again after with something to say about it
+  launch(v, how = 'car') { if (this.gone || this.state === 'grabbed' || this.faded < 0.5) return false; const r = this.rag, first = !(this.state === 'ko' && this.flewT > 0); this.lost(); if (first) this.knockOut('hit'); else { this.state = 'ko'; if (r.mode !== 'ragdoll') r.setMode('ragdoll', 0); } this.stateT = 0; this.flewT = 6; this.how = how; r.flung = how !== 'shot'; this.boings = how === 'bounce' ? 3 : 0;
+    r.shove(v.x, v.y, v.z); const l = Math.hypot(v.x, v.z) || 1, k = Math.min(1, Math.hypot(v.x, v.y, v.z) / 9) * (how === 'shot' ? 0.4 : 1), top = how === 'car' ? r.parts.chest : r.parts.head, p = top.body.position; r.hit(top, _a.set(p.x, p.y, p.z), _b.set(v.x / l * 22 * k, 10 * k, v.z / l * 22 * k));
+    if (first) { if (how !== 'shot') this.say(this.fill(this.pickFrom(this.P.lines.launched || ['Waaaaaah!'])), 6); this.pendingLine = 'up'; this.N.happened('flung', this); } return true; }
   lost() { if (this.have) this.N.drop(this); this.waveT = this.holdT = 0; this.shot = null; this.crouchK = 0; }
   // ---- every picture
   update(dt, ctx) {
     this.waveT = Math.max(0, this.waveT - dt); this.jumpT = Math.max(0, this.jumpT - dt); super.update(dt, ctx); const p = this.pos, F = FLOOR.at; this.fx.position.y = F ? F(p.x, p.z) || 0 : 0;
+    // (nobody starts getting up while they're still going through the air; a ray gun's lot come back up a few times first)
+    if (this.flewT > 0) { this.flewT -= dt; const r = this.rag, q = r.parts.pelvis.body; if (this.state !== 'ko') { this.flewT = 0; this.boings = 0; } else { if (r.speed() > 1.6) this.stateT = Math.min(this.stateT, 0.9); if (this.boings > 0 && this.stateT > 0.2 && q.velocity.y < 0.4 && q.position.y - (F ? F(p.x, p.z) || 0 : 0) < 0.36) { const k = [0.42, 0.62, 0.85][--this.boings]; sfx('boing', p, 0.4 + k * 0.5); for (const b of r.list) { b.body.velocity.y = Math.max(b.body.velocity.y, 6 * k); b.body.velocity.x *= 0.9; b.body.velocity.z *= 0.9; } } } }
     if (this.settle !== undefined && this.state === 'idle' && !this.down) { this.faceYaw = this.settle ?? null; this.settle = undefined; }
     // (flying, being carried or lying there: kept out of the homes, the walls and the hedges, a part at a time, as anything thrown out here is)
     const K = this.N.g.room.park; if (K && this.rag.mode === 'ragdoll') for (const q of this.rag.list) K.bounce(q.body.position, q.body.velocity, Math.min(0.14, (q.radius || 0.08) * 0.8));
