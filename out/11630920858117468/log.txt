@@ -14,3 +14,5 @@ sb-bath | the bath | sb-bath | hot:84 cold:84 | -0.94,1.29,0.4
 sb-shower | the bath's shower | sb-bath | flow:98 temp:98 | -1.1,2.65,0.62
 sb-basin | the bathroom basin | sb-basin | mix:32 | -4.08,1.75,2.1
 p2 64s cold {"k":1,"heat":0.33,"drop":1.845,"land":0.494,"lv":0.0028,"film":1,"live":true,"u":"1/0.00,0/0.00"} sa_the-bath-s-shower_1cold.jpg
+p2 74s long {"k":1,"heat":0.45,"drop":1.845,"land":0.489,"lv":0.0383,"film":1,"live":true,"u":"1/0.00,0/0.00"} sa_the-bath-s-shower_2long.jpg
+p2 74s PROBLEMS 1 warning sharper: strips could not be checked
