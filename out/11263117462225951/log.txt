@@ -2,3 +2,6 @@ ck-R390 38s 390x844 own car {"to":"Nan's house","over":{"bad":[],"at":["stick 12
 ck-R390 46s 390x844 tag tapped {"to":"Clubhouse","says":"80 m\nClubhouse\n⇄","over":{"bad":[],"at":["stick 12,686 130x130","btn-sit 176,708 96x96","btn-eat 280,708 96x96","satnav 10,12 145x48","SATNAV 4,296 156x142","WHEEL 70,445 248x266"]}}
 ck-R390 49s 390x844 big one tapped {"to":"Nan's house"}
 ck-R390 49s 390x844 GET OUT tapped {"out":true,"tag":false,"over":{"bad":[],"at":["stick 12,686 130x130","btn-sit 266,596 100x44","btn-grab 190,738 84x84","btn-jump 200,662 64x64","btn-sprint 26,600 100x44","btn-zoom 266,650 100x44"]}}
+ck-R390 82s ready true cops true in 32164 ms
+ck-R390 83s 390x844 sat in it {"over":{"bad":[],"at":["stick 12,686 130x130","btn-sit 176,708 96x96","satnav 10,12 155x48","glovebox 12,457 78x52","SATNAV 4,296 156x142","WHEEL 70,445 248x266"]}}
+ck-R390 93s 390x844 off you go {"phase":"on","stage":"go","to":"Nan's house","tag":"chase","over":{"bad":[],"at":["stick 12,686 130x130","btn-sit 176,708 96x96","btn-eat 280,708 96x96","satnav 10,12 132x48","glovebox 12,457 78x52","dream-stars 12,68 222x35","hud-obj 12,109 306x51","hud-toast 16,168 358x63","SATNAV 4,296 156x142","WHEEL 70,445 248x266"]}}
