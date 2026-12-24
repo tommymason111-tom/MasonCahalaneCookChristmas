@@ -1,0 +1,1 @@
+WTold 38s 0 {"who":"paul,sophie,lisa","at":["paul","walk","go",7.1,null],"jump":"sophie 52.4 idle","min":[0.45,0.03],"headNearerThan11":"39.7s","rootUnder1":"35s","by":{"paul":557,"sophie":1827},"jumps":1,"secs":45,"you":"20m","throws":12,"res":"Top shot: Paul, 3 hits. Paul got you twice!","bads":5,"left":0,"maxms":"10.2","byS":""}
