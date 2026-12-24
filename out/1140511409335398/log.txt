@@ -1,0 +1,31 @@
+perfQS 45s 
+stage 9 xr true
+quit called: at putAt (js/xmas/main.js?v=7fc860d91e:1078:43) < at W.place (js/xmas/main.js?v=7fc860d91e:1075:128) < at frame (js/xmas/main.js?v=7fc860d91e:898:24) < at Object.sim (js/xmas/main.js?v=7fc860d91e:379:359)
+runs 14 | pictures with a knock: n 33 middle 9.2 95% 19.8 most 25.4 | the rest: n 1087 middle 5.9 95% 14.5 most 118.4
+{"things":{"n":8,"most":2,"first":2},"fence":{"n":5,"most":1.7000000000116415,"first":1.7},"hedge":{"n":4,"most":6,"first":1.6}}
+slow ones [[8,23,"hedge",25.4,14.7]]
+things | 18 | 13 | D.update 5, park.look 1, park.update 1, thump 2, meet 4
+fence | 15 | 4 | D.update 3, meet 3, O.split 2
+things | 7 | 4 | D.update 2, meet 2
+things | 6 | 3 | D.update 1
+fence | 9 | 6 | update 3, slide 1, D.update 3, meet 1
+things | 7 | 5 | D.update 2, meet 2
+hedge | 14 | 6 | D.update 3, meet 3, O.flatten 2
+hedge | 25 | 15 | D.update 7, park.look 2, park.update 2, meet 7, O.flatten 6
+things | 20 | 10 | D.update 4, park.look 2, park.update 2, meet 1
+fence | 19 | 9 | D.update 2, park.look 4, park.update 5, meet 1
+things | 12 | 5 | D.update 1, park.look 1, park.update 1
+fence | 11 | 5 | D.update 1
+fence | 10 | 4 | 
+things | 10 | 5 | 
+hedge | 8 | 4 | D.update 1
+hedge | 7 | 4 | D.update 2, meet 1
+things | 6 | 3 | 
+new shaders: park: pool signs/park: signs+park: sales signs/park: signs+park: reception signs/park: signs ; Mesh/MeshLambertMaterial+details tx:all/MeshLambertMaterial ; Mesh/MeshLambertMaterial ; windy stood/things+knocked over/things ; Mesh/MeshBasicMaterial ; sat nav/MeshBasicMaterial+Mesh/MeshBasicMaterial ; Mesh/MeshStandardMaterial ; SkinnedMesh/MeshLambertMaterial ; Mesh/MeshPhongMaterial ; extras clock/ShaderMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshPhongMaterial ; Points/PointsMaterial ; Mesh/MeshBasicMaterial ; Mesh/snow lying ; Mesh/snowing ; Mesh/draught ; Sprite/SpriteMaterial ; Mesh/ShaderMaterial ; Mesh/MeshPhongMaterial ; Mesh/ShaderMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshLambertMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshPhongMaterial ; Points/PointsMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshLambertMaterial+spilt sand/MeshLambertMaterial+extra Sophie's phone/MeshLambertMaterial ; Mesh/MeshBasicMaterial
+1 49 - ms 91 draw 86 textures 4 shapes 6 shaders 135,136,137,138 : Mesh/MeshLambertMaterial ; Mesh/MeshLambertMaterial ; Mesh/MeshBasicMaterial ; Mesh/ShaderMaterial
+1 53 - ms 118 draw 113 textures 40 shapes 71 shaders 139,140,141,142 : Mesh/MeshLambertMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshBasicMaterial
+6 14 - ms 15 draw 5 textures 0 shapes 0 shaders 166 : 
+7 1 - ms 27 draw 6 textures 0 shapes 1 shaders things171 : windy stood/things
+shaders made 46 textures 71 over 17
+draws 296, without what is down 288, kinds down 12
+perfQS 45s PROBLEMS 2 warning sharper: strips could not be checked
