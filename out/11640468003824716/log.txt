@@ -1,0 +1,2 @@
+pgI 36s {"game":true,"hooked":true,"d":"1.15","button":false,"npc":[]}
+pgI 36s card ["Who are you playing?","","Lisa","Nan","Charli","Karen","Paul","Michael","Sophie","Jimmy","Two of us, taking turns","Just knocking about"]
