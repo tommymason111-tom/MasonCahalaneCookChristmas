@@ -1,0 +1,40 @@
+clubleft 35s SAYS club 0s in
+clubleft 36s SAYS club 1s state here 635 ms
+clubleft 36s SAYS club 1s behind the bar: fine
+clubleft 36s SAYS club 1s round the table: fine
+clubleft 36s SAYS club 1s darts: fine
+clubleft 36s SAYS club 1s seats 47 left side 20
+clubleft 36s SAYS club 1s solids round it 127
+clubleft 36s SAYS club 1s pool there true true d 0.53
+clubleft 36s SAYS club 1s tap at 512 320 tapping undefined 
+clubleft 36s SAYS club 1s hit true
+clubleft 36s SAYS club 1s white moved 0.00 moving false
+clubleft 36s SAYS club 1s all stopped true on the table 16
+clubleft 37s SAYS club 1s put away: near false far false
+clubleft 37s SAYS club 1s back: near false far true
+clubleft 37s SAYS club 1s far away: state away pool 
+clubleft 37s 
+in
+state here 635 ms
+behind the bar: fine
+round the table: fine
+darts: fine
+seats 47 left side 20
+solids round it 127
+pool there true true d 0.53
+tap at 512 320 tapping undefined 
+hit true
+white moved 0.00 moving false
+all stopped true on the table 16
+put away: near false far false
+back: near false far true
+far away: state away pool 
+page errors 0
+clubleft 37s PROBLEMS 15 warning club 0s in
+   warning club 1s state here 635 ms
+   warning club 1s behind the bar: fine
+   warning club 1s round the table: fine
+   warning club 1s darts: fine
+   warning club 1s seats 47 left side 20
+   warning club 1s solids round it 127
+   warning club 1s pool there true true d 0.53
