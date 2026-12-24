@@ -36,3 +36,11 @@ n20pc 1043s SAYS teddy TypeError: Failed to fetch
 n20pc 1061s SAYS surfaces both TypeError: Failed to fetch
 n20pc 1086s SAYS shoulders TypeError: Failed to fetch
 n20pc 1088s SAYS shoulders TypeError: Failed to fetch
+n20pc 1090s SAYS THREE.GLTFLoader: Couldn't load texture blob:http://localhost:44915/b81e77e5-04b4-4fad-a3a8-4ba863e726f1
+n20pc 1090s SAYS THREE.GLTFLoader: Couldn't load texture blob:http://localhost:44915/77c41116-ea12-4cfe-a64a-d8e960a56639
+n20pc 1090s SAYS THREE.GLTFLoader: Couldn't load texture blob:http://localhost:44915/039c6cd1-5305-4dc8-a8ca-b1804f9fe31f
+n20pc 1090s SAYS THREE.GLTFLoader: Couldn't load texture blob:http://localhost:44915/2cfd6af3-3359-4cf6-9b4d-886627939490
+n20pc 1090s SAYS THREE.GLTFLoader: Couldn't load texture blob:http://localhost:44915/2a66310d-6ea9-46e6-accd-0631f8163c1e
+n20pc 1090s SAYS THREE.GLTFLoader: Couldn't load texture blob:http://localhost:44915/e78d4015-30dc-4f9f-9851-2d1211c78fb3
+n20pc 1092s 19 tewkes geo 251 tex 308 prog 147 heap 65.6 left from before 0 (forgotten 0), pictures 162 surfaces 0 (all noted: 279 + 2)
+n20pc 1092s    162 PICTURE gone  DataTexture 24x24 | renderer.renderBufferDirect@stereo.js:72:16 < renderer.render@stereo.js:88:131 < paintPhotos@portraits.js:164:130 < async photos@xmas/main.js:1061:150 < async@xmas/main.js:1064:16
