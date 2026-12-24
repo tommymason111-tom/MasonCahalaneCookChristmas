@@ -8,3 +8,18 @@ SM_t3 22s    +6421 ms: 184 ms step, sent nothing big
 SM_t3 22s    +8479 ms: 176 ms step, sent 2MB 1024x512 HTMLCanvasElement 9ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:34309/js/xmas main.js 199]
 SM_t3 22s    came in, after the press: lisa 2.2, joan 4.3, charli 6.7, karen 8.7
 SM_t3 22s    marks {"photos":6143,"ready":10265,"family":10330,"in-lisa":10334,"in-joan":12741,"in-charli":15031,"in-karen":17315,"in-paul":19411,"in-michael":21589}
+SM_t3 41s visit 2: ready at 7714 ms, pressed 1152 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 332 MB, in the 10 s after 390 MB, longest step 154 ms, over 60: 7, longest task 355
+SM_t3 41s    +18 ms: 93 ms step, sent nothing big
+SM_t3 41s    +746 ms: 148 ms step, sent nothing big
+SM_t3 41s    +2191 ms: 67 ms step, sent nothing big
+SM_t3 41s    +2273 ms: 154 ms step, sent nothing big
+SM_t3 41s    +4347 ms: 100 ms step, sent nothing big
+SM_t3 41s    +5862 ms: 71 ms step, sent nothing big
+SM_t3 41s    +5947 ms: 89 ms step, sent nothing big
+SM_t3 41s    came in, after the press: lisa -0.6, joan -0.4, charli -0.3, karen 0.0, paul 0.7, michael 2.3, sophie 4.3, jimmy 6.0
+SM_t3 58s visit 3: ready at 5988 ms, pressed 1045 ms on, everybody in at 2910 (from the press), sent before ready 554 MB, between ready and the press 332 MB, in the 10 s after 484 MB, longest step 92 ms, over 60: 2, longest task 147
+SM_t3 58s    +9 ms: 73 ms step, sent nothing big
+SM_t3 58s    +5889 ms: 92 ms step, sent nothing big
+SM_t3 58s    came in, after the press: lisa -0.5, joan -0.3, charli -0.1, karen 0.2, paul 0.5, michael 0.8, sophie 1.0, jimmy 1.2
+SM_t3 58s    marks {"photos":3456,"ready":5988,"family":6113,"in-lisa":6113,"in-joan":6216,"in-charli":6362,"in-karen":6513,"in-paul":6603,"in-michael":6697,"in-sophie":6780,"in-jimmy":6899,"photos-late":8243,"details":9934,"all-in":9943}
+SM_t3 58s PROBLEMS 15 warning [.WebGL-0x22e402e72800] GL_INVALID_VALUE: glTexSubImage2DRobustANGLE: Offset overflows texture dimensions.
