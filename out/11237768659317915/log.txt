@@ -1,4 +1,0 @@
-npcvrb 20s in
-npcvrb 40s all NOT {"came":14,"hello":[],"tag":false,"lod":["hettie 1","ivy 3","len 3"],"tris":33599,"trace":["grabbed @20.8 mmy (http://localhost:42043/js/player.js?v=4e94a5a4cc:462:9) < http://localhost:42043/js/xmas/reach.js?v=f859a7ba43:220:77) < ab (http://localhost:42043/js/player.js?v=4e94a5a4cc:428:32)"],"held":true,"gave":true,"saw":{"state":"idle","down":false,"off":0.75,"held":null,"extra":false,"hand":0.34,"dy":0.09,"t":8,"hands":[false,false]},"steps":14,"have":true,"eaten":[true,false],"fed":["Ooh, for me? You ARE good."],"slap":["idle",1],"afterSlap":["idle",["Do you MIND?","You stay on your side of the road."]],"grab":["grabbed",true,["Mind my hair! Mind my HAIR!"]],"moved":0.66,"free":"ko","upAfter":3.2,"said":["And me with my hair just set!","I've written that down. I've got a little book."],"end":["idle",1.99,3],"feet":0.22,"ok":false}
-npcvrb 40s PROBLEMS 2 warning sharper: strips could not be checked
-   all

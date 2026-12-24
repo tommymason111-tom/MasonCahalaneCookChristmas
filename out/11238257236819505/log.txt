@@ -1,4 +1,0 @@
-PICQ 20s start ["on","sophie,lisa,paul","lisa 2.8,joan 2.3,charli 12.0,karen 15.2,paul 4.3,michael 1.8,sophie 0.6,jimmy 3.7","6.60,2.22,-2.40"]
-PICQ 53s pics lisa_thr0 lisa_thr1 lisa_thr2 lisa_thr3 lisa_thr4 lisa_thr5 lisa_thr6 got_sophie sophie_thr0 sophie_thr1 sophie_thr2 sophie_thr3 sophie_thr4 wide1 sophie_thr5 sophie_thr6 view1 duck_paul view2 hide_sophie wide2 wide3 karen_wipe
-PICQ 53s res {"info":"sophie hide hide1 [\"6.2\",\"-0.4\",false] | lisa hide hide0 [\"7.3\",\"0.3\",false] | paul reach hide0 [\"5.3\",\"-4.7\",true]","throws":27,"res":"Top shot: Lisa, 9 hits. Lisa got Sophie 4 times!","maxLoose":7,"max":"8.9 on,go,go,go","avg":"0.077","on":false}
-PICQ 53s no errors

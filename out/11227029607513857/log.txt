@@ -1,5 +1,0 @@
-err2 31s details ready true
-err2 31s doors swung 45, bar , stick there 1200 of 1200
-err2 31s signs 1
-err2 31s lost places 0
-err2 31s PROBLEMS 1 warning sharper: strips could not be checked
