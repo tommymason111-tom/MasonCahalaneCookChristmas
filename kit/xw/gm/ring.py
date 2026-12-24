@@ -18,4 +18,5 @@ def draw(g,path):
             for i,(x,y) in enumerate(pts): col=tuple(int(255*q) for q in colorsys.hsv_to_rgb(i/n*.85,1,.9)); d.ellipse([x-3,y-3,x+3,y+3],fill=col)
             d.text((W*c+4,H*r+4),'%s row %d y %.2f'%(nm,j,v[:,1].mean()),fill='black')
     im.save(path)
-if __name__=='__main__': draw(load(sys.argv[1],int(sys.argv[2])).g,'ring_%s_%s.png'%(sys.argv[1],sys.argv[2]))
+if __name__=='__main__':
+    q=load(sys.argv[1],int(sys.argv[2])); rails.arms(q); rails.tidy(q.g,.004); rails.long(q); draw(q.g,'ring_%s_%s.png'%(sys.argv[1],sys.argv[2]))
