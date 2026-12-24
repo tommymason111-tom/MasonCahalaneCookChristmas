@@ -1,5 +1,0 @@
-ZEt 1s SAYS Failed to load resource: the server responded with a status of 404 (Not Found)
-ZEt 5s SAYS THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
-ZEt 5s {"cls":"keys","xm":true}
-ZEt 9s {"cls":"keys ready","xm":true}
-ZEt 9s no errors

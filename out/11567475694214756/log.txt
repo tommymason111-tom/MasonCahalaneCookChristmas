@@ -1,0 +1,1 @@
+ck-vr7 32s ready [true,true]
