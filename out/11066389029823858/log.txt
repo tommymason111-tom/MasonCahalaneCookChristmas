@@ -1,1 +1,36 @@
 phS 31s in [0.85,"lisa,joan,charli,karen,paul,michael,sophie,jimmy",[0.14999999999999858,7.950000000000003]]
+phS 38s scanner tapped {"x":215,"y":377,"over":"CANVAS"}
+phS 38s got ["Lisa's scanner",["BEEP","BEEP","flex",339,632,38]]
+phS 38s to them 0
+phS 38s joan tapped {"x":210,"y":366,"over":"CANVAS"}
+phS 38s after [["joan",1]]
+phS 39s paul tapped {"x":83,"y":327,"over":"CANVAS"}
+phS 39s after [["joan",1],["paul",1]]
+phS 39s lisa tapped {"x":361,"y":340,"over":"CANVAS"}
+phS 39s after [["joan",1],["paul",1],["lisa",1]]
+phS 39s joan tapped {"x":212,"y":323,"over":"CANVAS"}
+phS 39s after [["joan",2],["paul",1],["lisa",1]]
+phS 43s BEEP tapped {"x":358,"y":651}
+phS 43s beeped [["joan",3],["paul",1],["lisa",1],[1,3,0,0,1,0,0,0]]
+phS 44s restart with the scanner {"held":null,"sc":[1.43,1.61,-4.6],"stickers":0,"count":0,"wr":[7.44,0.7,-3.72],"on":0,"T":false,"boxes":0,"hidden":[],"idle":[],"btn":"EAT"}
+phS 44s people back 1
+phS 44s to the paper 0.61
+phS 45s paper tapped {"x":215,"y":372,"over":"CANVAS"}
+phS 45s got ["wrapping paper",["WRAP","WRAP","flex",339,632,38]]
+phS 46s to Nan ["joan","WRAP"]
+phS 46s WRAP tapped {"x":357.99998474121094,"y":651}
+phS 46s turning ["joan",1.75]
+phS 47s Nan tapped {"x":215,"y":327,"over":"CANVAS"}
+phS 48s turn [[],3.5]
+phS 48s Nan tapped {"x":210,"y":319,"over":"CANVAS"}
+phS 48s turn [["joan"],null]
+phS 48s Nan nowhere
+phS 48s turn [["joan"],null]
+phS 48s Nan nowhere
+phS 48s turn [["joan"],null]
+phS 48s hop 1
+phS 50s restart with a present {"held":null,"sc":[1.43,1.61,-4.6],"stickers":0,"count":0,"wr":[7.44,0.7,-3.72],"on":0,"T":false,"boxes":0,"hidden":[],"idle":[],"btn":"EAT"}
+phS 51s half wrapped 1.54
+phS 52s restart half wrapped {"held":null,"sc":[1.43,1.61,-4.6],"stickers":0,"count":0,"wr":[7.44,0.7,-3.72],"on":0,"T":false,"boxes":0,"hidden":[],"idle":[],"btn":"EAT"}
+phS 52s closing [537,524,416,405,null,false,true]
+phS 52s PROBLEMS 1 warning sharper: strips could not be checked
