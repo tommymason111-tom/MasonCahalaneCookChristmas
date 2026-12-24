@@ -112,8 +112,9 @@ export class PriceCheck {
   }
   tell(c, q, h, fix) {
     const g = this.g, H = g.life.habits, r = c.rag.root, pl = this.p.head; this.cool = g.modeId === 'hangry' ? rnd(110, 170) : rnd(55, 100); this.count = (this.count || 0) + 1;
+    if (!c.say(q[1], 4)) { this.cool = 6; return; }      // (somebody else has the floor: another time)
     if (!c.seated) c.faceYaw = Math.atan2(pl.x - r.x, pl.z - r.z); this.T.radar.look(c); c.lookUntil = g.life.t + 4; if (c.nextMove < 6) c.nextMove = 6; const fond = /♥|PRICELESS|NOT FOR/.test(q[0]); if (!fond) H.start(c, 'priceup', { mood: q[2] ? 1 : 0 });      // (a photograph, something of Robert's: no pointing, no joking, nobody chipping in)
-    c.say(q[1], 4); const at = h ? _v.copy(h.pos).add({ x: 0, y: 0.2, z: 0 }) : c.headPos(_v).add({ x: 0, y: 0.35, z: 0 }); g.words.show(q[0], at.clone(), q[0] === '♥' ? '#ff9db5' : q[2] ? '#7bed9f' : '#ffd400', 0.12, 2.2, 'price'); if (fond) return; g.sfx('ding', at, 0.35);
+    const at = h ? _v.copy(h.pos).add({ x: 0, y: 0.2, z: 0 }) : c.headPos(_v).add({ x: 0, y: 0.35, z: 0 }); g.words.show(q[0], at.clone(), q[0] === '♥' ? '#ff9db5' : q[2] ? '#7bed9f' : '#ffd400', 0.12, 2.2, 'price'); if (fond) return; g.sfx('ding', at, 0.35);
     const near = g.cast.filter(o => o !== c && HECKLE[o.id] && o.rag.mesh && !o.down && !(o.speakT > 0) && Math.hypot(o.rag.root.x - r.x, o.rag.root.z - r.z) < 4 && o !== this.T.radar.c); const wait = 2.6 + q[1].length * 0.045;
     if (near.length && Math.random() < 0.4) { const o = any(near); this.next = { c: o, t: wait, text: any(HECKLE[o.id]), pri: 3 }; } else if (fix && Math.random() < 0.3) this.next = { c, t: wait, text: any(FIX) };
   }

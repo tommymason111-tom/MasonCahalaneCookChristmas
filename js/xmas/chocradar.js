@@ -44,8 +44,8 @@ export class Radar {
   get mode() { return this.g.modeNow ? this.g.modeNow() : null; }
   get hangry() { return this.g.modeId === 'hangry'; }
   off() { const g = this.g; return g.modeId === 'fling' || !!(g.dream && g.dream.on) || !!this.p.drive || g.G.over; }
-  // somebody who could come: stood about or sat down, nothing on, not asleep on a hug or halfway through anything
-  can(c) { const L = this.g.life, m = this.mode, k = c.life ? c.life.k : 'none'; return !!(L && c.rag.mesh && !c.down && c.rag.mode === 'anim' && !c.glide && (c.state === 'idle' || c.state === 'walk') && ['none', 'start', 'wander', 'chat', 'sit', 'follow', undefined].includes(k) && !c.birdPair && !(m && m.dz && (m.dz.busy(c) || m.dz.talks(c))) && !(this.hangry && c.id === 'joan') && c.active !== false); }
+  // somebody who could come: stood about or sat down, nothing on, not halfway through a hug or anything else. (Nan's Hangry: not while anybody's got you doing them a favour)
+  can(c) { const L = this.g.life, m = this.mode, k = c.life ? c.life.k : 'none'; return !!(L && c.rag.mesh && !c.down && c.rag.mode === 'anim' && !c.glide && (c.state === 'idle' || c.state === 'walk') && ['none', 'start', 'wander', 'chat', 'sit', 'follow', undefined].includes(k) && !c.birdPair && !(m && m.dz && !m.dz.ended) && !(this.hangry && c.id === 'joan') && c.active !== false); }
 
   // choctub.js: something's been opened, taken, eaten or spilt
   heard(what, it) {
