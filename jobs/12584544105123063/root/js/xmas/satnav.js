@@ -21,7 +21,7 @@ export const SCREENS = {
   juke: { at: [0.0004, 1.0599, 0.511], tilt: 12, yaw: 5, w: 0.188, h: 0.1175, off: 0.0016, px: [640, 400] },
   bmw: { at: [0, 1.0466, 0.5594], tilt: 11, yaw: 5, w: 0.240, h: 0.1304, off: 0.0016, px: [736, 400] },
 };
-const PLACES = [{ name: "Nan's house", icon: 'home', emoji: '🏠', x: 0, z: 9.4, at: [0, 0] }, { name: 'Clubhouse', icon: 'club', emoji: '🍹', x: -245, z: 46, at: [-268, 72] }];
+const PLACES = [{ name: "Nan's house", icon: 'home', emoji: '🏠', x: 0, z: 9.4, at: [0, 0] }, { name: 'Clubhouse', icon: 'club', emoji: '🍹', x: -251.5, z: 43, at: [-268, 72] }];
 const FINGER = { thumb: 0.8, index: 0, middle: 0.92, ring: 0.96, pinky: 0.96 };
 // its colours: as you'd buy it, and in the chase
 const DAY = { sand: '#f0e3b0', water: '#a5d3ea', cars: '#cfd3da', building: '#d9a98a', land: '#dfe9cf', homes: '#c9c4b4', kerb: '#9aa3ad', road: '#ffffff', way0: '#0a4aa8', way: '#2f8cff', turn: '#fff', word: '#2c3a4c', halo: 'rgba(255,255,255,0.95)', case: '#10151d', bar: '#0b5bd3', done: '#12803c', soft: '#d5e6ff', then: '#ffe27a', eta: '#1b2330', time: '#39d274', on: '#1f7bff', ring: '#bcd8ff', off: '#2b3545', rim: '#55647c', you: '#1257d6', pin: '#e02b36' };
