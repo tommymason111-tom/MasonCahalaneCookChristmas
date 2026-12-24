@@ -1,1 +1,2 @@
 doorsvr 30s SAYS sharper: strips could not be checked
+doorsvr 50s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":21024}
