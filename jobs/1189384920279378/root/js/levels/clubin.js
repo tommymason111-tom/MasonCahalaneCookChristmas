@@ -42,18 +42,18 @@ const ROOM = `const vec3 LO = vec3( ${num(BACK)}, ${num(R.floor)}, ${num(R.z0)} 
 vec3 room( vec3 p, vec3 r, float rough, float bar ) { vec3 e = bar > 1.5 ? vec3( ${EYES[2].map(num)} ) : bar > 0.5 ? vec3( ${EYES[1].map(num)} ) : vec3( ${EYES[0].map(num)} ); vec3 a = ( mix( LO, HI, step( vec3( 0.0 ), r ) ) - p ) / ( r + vec3( 1e-5 ) ); float t = max( 0.05, min( a.x, min( a.y, a.z ) ) );
   vec3 d = normalize( p + r * t - e ); vec2 q = vec2( 0.5 + atan( d.x, - d.z ) * 0.15915494, 0.5 + asin( clamp( d.y, -1.0, 1.0 ) ) * 0.31830989 ); vec3 c = textureLod( tRound, vec3( q, floor( bar + 0.5 ) ), rough * 6.5 ).rgb; return c * c * ${num(ENV)}; }`;
 const FRAG = `
-uniform mediump sampler2DArray tWear, tRound; uniform mediump sampler2D tLight; uniform float uShow; uniform vec4 uTop;
+uniform mediump sampler2DArray tWear, tRound; uniform mediump sampler2D tLight; uniform float uShow, uLit; uniform vec4 uTop;
 #ifdef UNDER
 uniform mat4 projectionMatrix, modelViewMatrix;
 #endif
 varying vec2 vUv; varying vec4 vTint, vAt; varying vec3 vL, vN; varying vec3 vEye; flat varying vec4 vWhat;
 ${ROOM}
 void main() {
-  vec3 n = normalize( vN ), v = normalize( vEye - vAt.xyz ); vec3 a = texture( tWear, vec3( vUv, vWhat.x ) ).rgb * vTint.rgb; vec3 l = vWhat.z > 0.5 ? texture( tLight, vL.xy ).rgb : vL; l *= l * ${num(HDR)};
+  vec3 n = normalize( vN ), v = normalize( vEye - vAt.xyz ); vec3 a = texture( tWear, vec3( vUv, vWhat.x ) ).rgb * vTint.rgb; vec3 l = vWhat.z > 0.5 ? texture( tLight, vL.xy ).rgb : vL; l *= l * ${num(HDR)}; float on = mix( uLit, 1.0, smoothstep( 2.7, 0.9, length( vAt.xz - vec2( 5.45, 10.19 ) ) ) * smoothstep( 2.3, 1.95, vAt.y ) ); l = mix( l * vec3( 0.5, 0.57, 0.68 ) / ( 1.0 + 0.7 * max( l.r, l.g ) ), l, on );      // (uLit: the lights, 1 on, 0 off: what's left is the windows, and what's under the pool table's own lamps. xmas/club_lights.js)
   float g = vTint.a, nv = max( dot( n, v ), 0.0 ), alpha = 1.0; vec3 c;
-  if ( vWhat.y > 2.5 ) c = a * mix( vec3( 0.72, 0.43, 0.19 ), vec3( 4.0, 3.6, 2.9 ), smoothstep( 0.62, 1.0, nv ) );      // (a bulb: amber glass, white-hot through its middle)
-  else if ( vWhat.y > 1.5 ) c = a * g * 3.4;
-  else { vec3 r = reflect( - v, n ); float w = pow( 1.0 - nv, 5.0 ), hid = clamp( dot( l, vec3( 0.55 ) ) + 0.12, 0.0, 1.0 ); vec3 s = room( vAt.xyz, r, ( 1.0 - g ) * ( 1.0 - g * 0.35 ), vWhat.w );
+  if ( vWhat.y > 2.5 ) c = a * mix( vec3( 0.72, 0.43, 0.19 ), vec3( 4.0, 3.6, 2.9 ), smoothstep( 0.62, 1.0, nv ) ) * mix( 0.05, 1.0, on );      // (a bulb: amber glass, white-hot through its middle)
+  else if ( vWhat.y > 1.5 ) c = a * g * 3.4 * mix( 0.55, 1.0, on );
+  else { vec3 r = reflect( - v, n ); float w = pow( 1.0 - nv, 5.0 ), hid = clamp( dot( l, vec3( 0.55 ) ) + 0.12, 0.0, 1.0 ); vec3 s = room( vAt.xyz, r, ( 1.0 - g ) * ( 1.0 - g * 0.35 ), vWhat.w ) * mix( 0.4, 1.0, on );
     if ( vWhat.y > 0.5 ) c = a * 1.25 * ( s * 0.82 * mix( hid, 1.0, 0.25 ) + l * 0.22 ) + s * w * 0.3 * hid; else c = a * l + s * ( 0.042 + ( abs( vWhat.w - 1.0 ) < 0.5 ? 0.66 : 0.9 ) * w * g ) * min( 1.0, g * 1.5 ) * hid; }
 #ifdef UNDER
   // (what the bar's top shows: the taps and the bingo board again, upside down under it, seen only through the top itself, and only as much as polish shows)
@@ -66,7 +66,7 @@ void main() {
 }`;
 
 let U = null, MAT = null, UNDER = null;
-const uniforms = () => U || (U = { tWear: { value: null }, tLight: { value: null }, tRound: { value: null }, uShow: { value: 1.0 }, uTop: { value: new THREE.Vector4() } });
+const uniforms = () => U || (U = { tWear: { value: null }, tLight: { value: null }, tRound: { value: null }, uShow: { value: 1.0 }, uLit: { value: 1.0 }, uTop: { value: new THREE.Vector4() } });
 function material(under) {
   const have = under ? UNDER : MAT; if (have) return have; const m = new THREE.ShaderMaterial({ uniforms: uniforms(), vertexShader: VERT, fragmentShader: FRAG, toneMapped: false, transparent: !!under }); m.name = 'clubhouse' + (under ? ': in the polish' : ''); if (under) m.defines = { UNDER: 1 };
   m.userData.eyeOwn = m.userData.keep = true; if (!under) m.userData.solid = true; if (under) UNDER = m; else MAT = m; return m;
@@ -110,6 +110,7 @@ export class ClubInside {
     if (this.pool) this.pool.update(dt, a, b);
   }
   // what someone making a drink picks up or opens (the tall fridge's doors, the blender, the shaker and what's with it, the ice scoop): work(false) takes it away while there are working ones in its place
+  lights(k) { uniforms().uLit.value = k; }      // (how far on they are, 0 to 1)
   work(on = true) { this.idle = !on; for (const q of this.pieces) if (q.off !== undefined) { q.off = !on; q.lv = -1; } }
   async fetch() {
     const g = ++this.gen; this.state = 'coming'; let T = null; const made = [];
