@@ -1,0 +1,6 @@
+vit 26s noticed: one thing 2 cm along  149.1ppwgjcpfac5t
+vit 35s noticed: one thing a different shape  149.i5wbe712xedt4
+vit 44s noticed: one colour  149.16wc1zh1m9sy0o
+vit 53s noticed: one small thing gone  148.mislp13rceyl
+vit 62s noticed: the ground 3 cm up  149.clwo7hynuhlm
+vit 62s PROBLEMS 1 warning sharper: strips could not be checked
