@@ -1,5 +1,5 @@
 // pictures of a food fight: t_ff_pics.js LABEL place px pz W H   (saves $S/t/ffp/*.jpg)
-const kit = require('../floorw/kit2.js'), fs = require('fs'), S = '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/t/ffp'; fs.mkdirSync(S, { recursive: true });
+const kit = require('../floorw/kit2.js'), fs = require('fs'), S = '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/ffp'; fs.mkdirSync(S, { recursive: true });
 module.exports = async (o) => { const { log, args, label } = o, place = args[0] || 'sandybay', px = +(args[1] || 6.6), pz = +(args[2] || -2.4), tag = args[3] || 'a'; const pg = await kit.open({ ...o, place, mode: args[4] || 'roam' }); pg.on('pageerror', e => log('PAGE ERROR', String(e).slice(0, 400))); pg.on('console', m => { if (/food fight/.test(m.text())) log('CONSOLE', m.text().slice(0, 500)); });
   await require('./ff_page.js')(pg); const save = (n, u) => fs.writeFileSync(`${S}/${tag}_${n}.jpg`, Buffer.from(u.split(',')[1], 'base64'));
   await pg.evaluate(([px, pz]) => { FFX.at(px, pz); FFX.run(1.5); }, [px, pz]);
