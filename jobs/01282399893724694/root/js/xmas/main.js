@@ -1044,14 +1044,17 @@ async function arrive(id) {
 let comers = null;
 async function comeInto(c, id, held, pics) {
   if (W.dead) { c.dispose(); return; }
+  const T_ = [performance.now()], tk = (n) => T_.push(n + ' ' + Math.round(performance.now() - T_[0]));
   scene.remove(c.rag.group); stage.add(c.rag.group); c.rag.group.visible = true; settleMaterials(c.rag.group);
   c.rag.group.traverse(o => { if (o.isBone && !o.children.length) o.visible = false; });      // (a bone's never drawn, and there are over a thousand of them between everyone: three.js needn't look through them for something to draw. They still move)
+  tk('settled');
   const made = renderer.compileAsync(stage, camera, scene).catch(() => {});
+  tk('compiled'); renderer; made.then(() => tk('MADE'));
   for (const t of pics) try { await picInStrips(renderer, t, pause, () => (player.flatMode || waiting() || renderer.xr.isPresenting ? 16 : Infinity)); } catch (e) { if (!W.dead) console.warn('pictures ' + id, e); }
-  await made; stage.remove(c.rag.group); scene.add(c.rag.group);
+  tk('sent'); await made; tk('made'); stage.remove(c.rag.group); scene.add(c.rag.group);
   await pause(); if (W.dead) { c.dispose(); return; }
   const s = freeSpot(); c.rag.placeAt(s.x, s.y, Math.random() * 6); try { c.rag.sync(); } catch (e) {}
-  makeTag(c); for (const o of held) o.visible = true;
+  makeTag(c); for (const o of held) o.visible = true; tk('in'); (window.__T = window.__T || []).push(id + ' @' + Math.round(T_[0]) + ': ' + T_.slice(1).join(', '));
   cast.push(c); pending.delete(id);
   if (player.cast !== cast && !player.cast.includes(c)) player.cast.push(c);      // (Feed Nan keeps its own list of who you can grab)
   if (life) try { life.attach(c); } catch (e) { console.warn('life attach', e); }
