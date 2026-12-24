@@ -3,3 +3,9 @@ ui3-no 10s SAYS sharper: strips could not be checked
 ui3-no 19s hangry:job:pop:toast:ask:hold:hint job lisa
 ui3-no 20s   390x844 tr nh-gps nh-dzb nh-act hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint ask-yes ask-no
 ui3-no 20s     OVER: btn-jump* x ask-no* 56x12 [194,570,258,634] [202,528,298,582]
+ui3-no 31s   375x667 tr nh-gps nh-dzb nh-act hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint ask-yes ask-no
+ui3-no 31s     OVER: hud-toast x hint 162x31 [16,254,359,336] [107,254,268,285] ; btn-jump* x ask-no* 49x12 [179,393,243,457] [195,351,291,405]
+ui3-no 33s   667x375 tr nh-gps nh-dzb nh-act hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint ask-yes ask-no
+ui3-no 33s     OVER: nh-act* x hud-toast 197x3 [398,181,651,235] [260,232,595,321] ; nh-act* x xpop 79x43 [398,181,651,235] [130,148,477,224] ; hud-toast x btn-sprint* 7x18 [260,232,595,321] [166,303,266,347] ; hud-toast x btn-grab* 84x52 [260,232,595,321] [451,269,535,353] ; hud-toast x btn-jump* 64x28 [260,232,595,321] [377,293,441,357] ; hud-toast x ask-yes* 67x48 [260,232,595,321] [243,243,327,291] ; hud-toast x ask-no* 84x48 [260,232,595,321] [341,243,425,291] ; xpop x stick* 24x7 [130,148,477,224] [24,217,154,347]
+ui3-no 35s   844x390 tr nh-gps nh-dzb nh-act hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint ask-yes ask-no
+ui3-no 35s     OVER: nh-act* x hud-toast 199x18 [573,196,828,250] [348,232,772,299] ; nh-act* x xpop 23x28 [573,196,828,250] [248,148,596,224] ; hud-toast x btn-grab* 84x15 [348,232,772,299] [628,284,712,368] ; hud-toast x ask-yes* 67x41 [348,232,772,299] [331,258,415,306] ; hud-toast x ask-no* 84x41 [348,232,772,299] [429,258,513,306]
