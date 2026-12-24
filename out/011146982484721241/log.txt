@@ -1,0 +1,7 @@
+JH 9s {"job":"hangry-on ready flat playing nh-on ui-grabmode ui-noeat ui-nothrow","vis":"flex","size":[64,64],"hit":"btn-jump","over":[],"all":[["stick",24,581,130,130],["btn-sprint",36,495,100,44],["btn-zoom",306,545,100,44],["btn-sit",306,491,100,44],["btn-grab",214,633,84,84],["btn-jump",224,557,64,64]]}
+JH 10s {"job":"hangry-on ready flat playing nh-on ui-grabmode ui-noeat ui-nothrow nh-job"}
+JH 10s 390x844 {"over":[],"L":["btn-jump 194 570 258 634","btn-sit 266 590 366 634","nh-act 161 638 374 705","btn-grab 190 738 274 822","btn-sprint 26 600 126 644","stick 12 686 142 816"]}
+JH 10s 667x375 {"over":[],"L":["btn-jump 471 101 535 165","nh-act 415 180 651 236","btn-grab 451 269 535 353","btn-sprint 166 303 266 347","stick 24 217 154 347"]}
+JH 10s 844x390 {"over":[],"L":["btn-jump 648 116 712 180","btn-sit 720 136 820 180","nh-act 601 196 828 250","btn-grab 628 284 712 368","btn-sprint 166 318 266 362","stick 24 232 154 362"]}
+JH 11s 360x640 {"over":[],"L":["btn-jump 164 366 228 430","btn-sit 236 386 336 430","nh-act 166 435 344 500","btn-grab 160 534 244 618","btn-sprint 26 396 126 440","stick 12 482 142 612"]}
+JH 11s no errors
