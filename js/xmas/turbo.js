@@ -65,14 +65,14 @@ export class Turbo {
     if (!on) { if (this.ears) { for (const [k, f] of this.ears) document.removeEventListener(k, f, true); this.ears = null; } return; } if (this.ears) return;
     const mine = (e) => this.drag && this.drag.id === e.pointerId, down = (e) => {
       if (this.drag || !this.car || this.D.g.player.menuLock || !e.target || e.target.tagName !== 'CANVAS') return; this.G.updateWorldMatrix(true, true); const r = this.ray(e).clone(); if (!this.hit(r)) return; e.preventDefault(); e.stopPropagation(); const q = r.clone().applyMatrix4(_m.copy(this.lever.matrixWorld).invert()), knob = !!q.intersectBox(KNOB, _v), f = r.clone().applyMatrix4(_m.copy(this.G.matrixWorld).invert()), t = -f.origin.y / (f.direction.y || 1e-6), fx = f.origin.x + f.direction.x * t, fz = f.origin.z + f.direction.z * t, num = t > 0 && Math.abs(fx) > 0.017 && Math.abs(fx) < W / 2 + 0.008 && Math.abs(fz + 0.008) < 0.07;      // (num: on one of the numbers, whatever the lever's in front of)
-     
       this.drag = { id: e.pointerId, y: e.clientY, off: knob ? this.notch(this.n) - e.clientY : 0, knob, num, moved: false }; this.pull = this.a; }, move = (e) => {
       if (!mine(e)) return; e.preventDefault(); e.stopPropagation(); const d = this.drag; if (Math.abs(e.clientY - d.y) > 7) d.moved = true; if (d.moved) this.to(e.clientY + d.off); }, up = (e) => {
       if (!mine(e)) return; e.preventDefault(); e.stopPropagation(); const d = this.drag; this.drag = null; if (e.type === 'pointercancel' || d.moved) return; if (d.knob && !d.num) this.next(); else { let b = 1; for (const n of [2, 3]) if (Math.abs(this.notch(n) - e.clientY) < Math.abs(this.notch(b) - e.clientY)) b = n; this.set(b); } };
     this.ears = [['pointerdown', down], ['pointermove', move], ['pointerup', up], ['pointercancel', up]]; for (const [k, f] of this.ears) document.addEventListener(k, f, true);
   }
   // a finger's pulled it to there, down the screen
-  to(y) { const a = this.notch(1), b = this.notch(3), t = clamp((y - a) / ((b - a) || 1), 0, 1); this.pull = SWING * (1 - 2 * t); let n = this.n; for (const m of [1, 2, 3]) if (Math.abs(this.pull - angleOf(m)) < SWING * 0.42) n = m; this.set(n); }
+  // (with the last of it off the bottom of the screen, it's all the way back by the time your finger's at the edge)
+  to(y) { const a = this.notch(1), b = Math.max(a + 24, Math.min(this.notch(3), innerHeight - 12 + (this.drag ? this.drag.off : 0))), t = clamp((y - a) / ((b - a) || 1), 0, 1); this.pull = SWING * (1 - 2 * t); let n = this.n; for (const m of [1, 2, 3]) if (Math.abs(this.pull - angleOf(m)) < SWING * 0.42) n = m; this.set(n); }
 
   update(dt, lock) {
     if (!this.car) return; this.t += dt; const p = this.D.g.player, held = Object.values(this.arms).find(A => A.hold) || (this.drag && this.drag.moved), xr = !p.flatMode, rest = angleOf(this.n);
