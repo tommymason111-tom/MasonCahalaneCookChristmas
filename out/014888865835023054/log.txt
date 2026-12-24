@@ -1,0 +1,19 @@
+hop_tewkes_quest 11s HOP parked T3 72Hz: runs 27, 3.6 min, 0.76 km | over 5 cm 0, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.040 at 10.05,21.45,0.75,0.52 | yaw 0.8 up 0.000 | deepest 0  null (its own measure 0.020 at -6.19,8.37,-1.9) | held 27 times, longest to get out 0.46 s at 5.914,6.912,2.007, over 2 s 0 (straight back: longest 0.51, no good 0), lifted out 1 | scraping at 10.98 m/s | knocks 189 fell 55 | most probes 76, mean ms 0.147, over 1 ms 197, over 3 24
+hop_tewkes_quest 12s HOP kerb T3 72Hz: runs 15, 1.7 min, 0.61 km | over 5 cm 0, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.031 at -6.06,8.1,-1.75,0.4 | yaw 0.4 up 0.000 | deepest 0  null (its own measure 0.020 at 16.52,7.33,1.6) | held 15 times, longest to get out 0.46 s at 33.634,21.221,0.817, over 2 s 0 (straight back: longest 0.47, no good 0), lifted out 1 | scraping at 14.11 m/s | knocks 49 fell 7 | most probes 18, mean ms 0.071, over 1 ms 29, over 3 2
+hop_tewkes_quest 21s HOP about T3 72Hz: runs 30, 14.1 min, 5.27 km | over 5 cm 3, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.072 at 41,0.57,-2.38,30.98 | yaw 0.8 up 0.000 | deepest 0  null (its own measure 0.020 at -12.2,31.84,0.23) | held 38 times, longest to get out 0.47 s at -8.318,31.753,-0.057, over 2 s 0 (straight back: longest 0.47, no good 0), lifted out 8 | scraping at NaN m/s | knocks 855 fell 203 | most probes 36, mean ms 0.100, over 1 ms 175, over 3 8
+hop_tewkes_quest 21s 
+END tewkes 3
+trap LIFT from 87.960,3.592,1.701,8.220 stick 0.0 -1
+trap LIFT from 87.614,10.451,1.633,31.950 stick 0.0 0
+trap LIFT from 87.812,19.888,1.714,37.217 stick -0.3 1
+trap LIFT from 87.801,3.441,1.448,40.200 stick 0.4 1
+trap LIFT from -87.950,13.145,-2.775,19.411 stick -0.8 1
+trap LIFT from -87.608,20.523,-1.628,30.427 stick -0.2 1
+trap LIFT from -87.792,22.069,-1.441,40.200 stick 0.5 1
+trap LIFT from -87.971,20.418,-0.572,20.167 stick 0.8 1
+trap LIFT from 87.933,17.475,0.836,40.018 stick 0.6 1
+trap LIFT from 87.701,22.587,1.561,26.389 stick 0.2 1
+tr 0.059 D -0.382 0.088 k0 -0.381 -0.259 k1 -0.341 -0.086 v 33.2 24.1 k 0.0 0.0 -4.6 7.3 w 0.0 2.7 give 0.026
+tr 0.055 D 0.222 -0.039 k0 0.181 0.252 k1 0.129 -0.009 v 22.4 4.9 k 0.0 0.0 6.4 -4.6 w 0.0 0.3 give 0.031
+tr 0.072 D -0.296 0.089 k0 -0.296 -0.313 k1 -0.235 -0.038 v 31.0 13.9 k 0.0 0.0 -7.3 7.4 w 0.0 2.3 give 0.026
+hop_tewkes_quest 21s no errors
