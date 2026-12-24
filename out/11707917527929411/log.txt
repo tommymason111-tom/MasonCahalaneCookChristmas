@@ -1,5 +1,0 @@
-g1 39s 
-the bath hot head -1.74,2.22,0.42 handle -1.02,1.33,0.29 out -0.94,1.29,0.40 d 1.16 names 7 canReach false true loose ["a bottle of bubble bath",1.2149536547173776] doors 
-the bath cold head -1.74,2.22,0.42 handle -0.86,1.33,0.29 out -0.94,1.29,0.40 d 1.26 names 7 canReach false true loose ["a bottle of bubble bath",1.2230187864027384] doors 
-a mug 0,-0.7071067811865476,0,0.7071067811865475 halfY 0.050533998757600784 object  
-g1 39s PROBLEMS 1 warning sharper: strips could not be checked
