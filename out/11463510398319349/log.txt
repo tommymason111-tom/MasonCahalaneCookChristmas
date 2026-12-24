@@ -1,6 +1,0 @@
-ab-quest 24s old in
-ab-quest 41s new in
-ab-quest 78s park {"old":{"x":0,"z":9.5,"npc":["hettie","ivy"],"cast":8,"bar":"away","tris":1587254,"calls":402},"new":{"x":0,"z":9.5,"npc":["hettie","len","ivy"],"cast":8,"bar":"away","tris":1835566,"calls":406}}
-ab-quest 103s park old moving it on: middle 1.60 mean of quickest 90% 1.62 95th 2.40 99th 3.00 most 7.70 | drawing: middle 3.10 mean of quickest 90% 3.10 95th 4.40 99th 5.00 most 8.90
-ab-quest 103s park new moving it on: middle 1.60 mean of quickest 90% 1.59 95th 2.40 99th 2.90 most 5.60 | drawing: middle 2.80 mean of quickest 90% 2.82 95th 4.00 99th 4.50 most 6.10
-ab-quest 103s no errors
