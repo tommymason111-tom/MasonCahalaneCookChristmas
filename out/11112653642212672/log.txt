@@ -1,0 +1,14 @@
+chsh4b 25s joan nod: 1.8 s, hand max 0.1 m/s at 0.03, in body 0.0 cm , start 0.1 0.1 0.0 0.1 0.1 0.1 0.1 0.1 0.0 0.1 0.0 0.1, after: - 12
+karen shake: 1.9 s, hand max 0.1 m/s at 1.47, in body 0.0 cm , start 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0, after: - 12
+sophie giggle: 2.3 s, hand max 5.7 m/s at 0.10, in body 0.0 cm , start 0.9 4.8 2.4 5.7 3.8 5.7 4.6 4.8 4.5 3.6 3.5, after: - 14
+sophie gasp: 2.3 s, hand max 6.2 m/s at 0.07, in body 0.0 cm , start 0.0 0.0 6.2 2.6 3.9 2.9 5.1 3.7 5.1 4.0 4.6 3.8, after: - 14
+paul chin: 3.2 s, hand max 4.6 m/s at 0.20, in body 9.8 cm R forearm at 1.8, start 0.0 0.0 0.0 0.0 1.9 1.1 2.6 1.4 4.3 2.6, after: - 18
+tommy lean: 4.2 s, hand max 2.1 m/s at 0.37, in body 0.3 cm R forearm at 2.8, start 0.0 0.2 0.1 0.4 0.1 0.7 0.2 0.9 0.3, after: - 24
+lisa facepalm: 2.8 s, hand max 9.7 m/s at 0.17, in body 0.0 cm , start 1.8 0.3 4.4 1.0 6.5 1.8 8.4 2.5 9.7 3.0 9.6 3.0, after: - 18
+lisa hip: 3.2 s, hand max 1.6 m/s at 0.07, in body 0.0 cm , start 0.0 0.0 1.6 0.4 1.0 0.4 1.2 0.5 1.1 0.6 1.1 0.6, after: - 20
+sophie eyeroll: 2.2 s, hand max 0.1 m/s at 1.13, in body 0.0 cm , start 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0, after: - 14
+joan aww: 2.6 s, hand max 4.1 m/s at 0.07, in body 5.9 cm L forearm at 0.2, start 0.0 0.0 4.0 1.3 2.8 1.6 3.5 2.0 3.7 2.2 3.5 2.1, after: - 16
+lisa foldarms: 6.0 s, hand max 3.0 m/s at 5.40, in body 21.6 cm L forearm at 0.5, start 0.0 0.0 0.0 0.0 0.0 0.5 0.0 1.0 0.2 1.4 0.3, after: - 36
+joan thumb: 1.8 s, hand max 4.3 m/s at 0.33, in body 0.0 cm , start 0.1 0.2 0.2 0.5 0.2 0.5 0.2 0.9 0.5 2.1 1.3, after: - 10
+joan clasp: 3.7 s, hand max 4.2 m/s at 0.17, in body 7.7 cm L forearm at 3.3, start 0.0 0.0 1.1 0.3 3.0 1.2 3.9 2.0 4.2 2.4 4.1 2.5, after: - 22
+chsh4b 25s no errors
