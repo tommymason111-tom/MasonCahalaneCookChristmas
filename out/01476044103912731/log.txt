@@ -1,2 +1,0 @@
-stNew 27s {"steps":158,"goes":240,"slid":0,"top":228,"worst":0.1677921465745568,"at":[]}
-stNew 27s no errors

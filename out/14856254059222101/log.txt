@@ -1,0 +1,3 @@
+two 10s chair: solid before true, went true (1 things, from 165 degrees), room to walk there 2.198697199999991 > 2.198697199999991 > 2.198697199999991, changed boxes idx; after: boxes back, lamps back, idx back, walk back
+two 10s lamp: solid before true, went true (1 things, from 30 degrees), room to walk there 0.5379999999999967 > 0.5379999999999967 > 0.5379999999999967, changed boxes lamps walk; after: boxes back, lamps back, idx back, walk back
+two 10s no errors
