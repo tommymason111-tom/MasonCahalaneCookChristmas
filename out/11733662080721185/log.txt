@@ -1,0 +1,12 @@
+CTL2 17s SAYS sharper: strips could not be checked
+CTL2 23s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights"],"ms":7747}
+CTL2 61s 
+lit [null,"lights"]
+on false 0
+lamp [null,"lamp"]
+back on true 1
+reset true 1
+left 0
+SAID The lights: press for on and off / Point at the pool table and squeeze: the cue comes to your hand
+CTL2 61s errors 0
+CTL2 61s PROBLEMS 1 warning sharper: strips could not be checked

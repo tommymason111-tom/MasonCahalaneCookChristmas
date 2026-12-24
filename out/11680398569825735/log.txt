@@ -1,1 +1,0 @@
-AQS1 365s round 1: took 330 s, out of the car 0, knocks 17
