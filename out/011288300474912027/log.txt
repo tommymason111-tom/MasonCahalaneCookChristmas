@@ -1,0 +1,10 @@
+VRB 13s console sharper: strips could not be checked
+VRB 14s up {"state":"here","ms":1669,"worst":0,"over40":0}
+VRB 15s sunrise menu {"pose":true,"ng":true,"picked":"sunrise","noGrabAfter":false}
+VRB 30s sunrise end {"id":"sunrise","held":true,"full":0.91,"on":["orangeslice","cherry"],"lev":[0.91,0.91,0.91],"dead":true,"sips":6}
+VRB 31s gandt menu {"pose":true,"ng":true,"picked":"gandt","noGrabAfter":false}
+VRB 45s gandt end {"id":"gandt","held":true,"full":0.66,"on":["lemonslice"],"lev":[0.66,0.66,0.66],"dead":true,"sips":6}
+VRB 46s shirley menu {"pose":true,"ng":true,"picked":"shirley","noGrabAfter":false}
+VRB 61s shirley end {"id":"shirley","held":true,"full":0.74,"on":["limeslice","cherry"],"lev":[0.74,0.74,0.74],"dead":true,"sips":6}
+VRB 61s frames {"max":23,"over":0,"n":5569}
+VRB 61s PROBLEMS 1 warning sharper: strips could not be checked
