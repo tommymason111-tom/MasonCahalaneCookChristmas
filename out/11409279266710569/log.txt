@@ -1,0 +1,11 @@
+unzip 2s old assets/things/sandybay.hi.tex 295 ms 43.0 MB out up by most 102 left up by 47 2cb129966cb
+unzip 3s old assets/park/park.hi.tex 186 ms 28.7 MB out up by most 85 left up by 28 90f24c1391a
+unzip 4s old assets/things/both.hi.tex 137 ms 30.1 MB out up by most 81 left up by -39 11b91090ca33
+unzip 6s new assets/things/sandybay.hi.tex 228 ms 43.0 MB out up by most 98 left up by 69 2cb129966cb
+unzip 7s new assets/park/park.hi.tex 178 ms 28.7 MB out up by most 77 left up by 17 90f24c1391a
+unzip 8s new assets/things/both.hi.tex 167 ms 30.1 MB out up by most 48 left up by -32 11b91090ca33
+unzip 9s oldend assets/things/sandybay.hi.tex 290 ms 43.0 MB out up by most 105 left up by 45 2cb129966cb
+unzip 11s oldend assets/park/park.hi.tex 180 ms 28.7 MB out up by most 106 left up by 28 90f24c1391a
+unzip 12s oldend assets/things/both.hi.tex 155 ms 30.1 MB out up by most 107 left up by -38 11b91090ca33
+unzip 13s newend assets/things/sandybay.hi.tex 227 ms 43.0 MB out up by most 98 left up by 46 2cb129966cb
+unzip 14s newend assets/park/park.hi.tex 204 ms 28.7 MB out up by most 82 left up by 35 90f24c1391a
