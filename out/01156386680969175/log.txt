@@ -1,1 +1,4 @@
 XFT 13s in
+XFT 19s extras 1
+XFT 19s == shiny
+XFT 19s {"mop":[-1.555,0.134,-6.64],"up":[0.125,0.002],"batched":1,"grip":{"two":false},"n":638,"base":0.009000000000000001}
