@@ -1,0 +1,3 @@
+cost-iphone-t 22s SAYS sharper: strips could not be checked
+cost-iphone-t 98s lounge drawing (ms: middle, mean of quickest 90%) off 7.30 7.088 | on 6.70 6.495 | moving it on 3.40 3.361 [null,0,1]
+cost-iphone-t 98s PROBLEMS 1 warning sharper: strips could not be checked
