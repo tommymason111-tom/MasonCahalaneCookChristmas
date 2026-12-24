@@ -1,0 +1,4 @@
+XFS 12s in
+XFS 17s extras 1
+XFS 17s == shiny
+XFS 17s {"mop":[3.825,0.785,-1.12],"up":[0.125,0.002],"batched":1,"grip":{"two":false},"n":1512,"base":0.66}
