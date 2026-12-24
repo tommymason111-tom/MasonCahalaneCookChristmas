@@ -33,3 +33,12 @@ ck-d9 89s card not as it was {"family":["lisa home actfalse autotrue drawnhere p
 ck-d9 93s after got to {"phase":"free","stage":"after","in":8,"of":8,"drag":"charli","inCar":null,"cops":0,"ms":3608}
 ck-d9 93s after ended {"btn":"↻ Restart"}
 ck-d9 93s after not as it was {"bodies":[97,186],"kids":[410,582]}
+ck-d9 96s again {"phase":"on","stage":"done","in":8,"landed":true}
+ck-d9 96s PROBLEMS 12 warning sharper: strips could not be checked
+   go left: {"bodies":[97,185],"kids":[410,581]}
+   collect left: {"bodies":[97,185],"kids":[410,581]}
+   half left: {"family":["lisa home actfalse autotrue drawnhere pichere headok tagtrue nextok lifeok habitok"],"bodies":[97,185],"kids":[410,581]}
+   drag left: {"bodies":[97,186],"kids":[410,581]}
+   run left: {"bodies":[97,186],"kids":[410,581]}
+   ramp left: {"bodies":[97,186],"kids":[410,581]}
+   air left: {"family":["lisa home actfalse autotrue drawnhere pichere headok tagtrue nextok lifeok habitok"],"bodies":[97,186],"kids":[410,581]}
