@@ -5,3 +5,255 @@ pgB2 26s pic 2_break
 pgB2 29s pic 4_yourgo
 pgB2 35s pic 3_theirgo
 pgB2 38s pic 5_hand
+pgB2 74s pic 7_over
+pgB2 75s pic 8_ladder
+pgB2 78s 0s TOAST Lisa's on the way over. You break!
+0s    lisa rest 15.40,1.80 want 7.30,10.00
+0s OBJ You break. Hit it hard!
+5s SHOT me first red potted red 
+5s TOAST You're reds! Another shot. Pot the rest of your reds, then the black.
+5s   turn 0 shots 1 cols red/yellow left {"red":6,"yellow":7} win 
+7s lisa SAYS Go on, quick, before Michael tells me how to do it.
+7s OBJ Your go. You're reds, 6 left.
+12s SHOT me first red potted - 
+12s TOAST Lisa's go.
+12s   turn 1 shots 1 cols red/yellow left {"red":6,"yellow":7} win 
+13s OBJ Lisa's go: yellows, 7 left.
+14s    lisa walk 7.27,10.12 want 6.39,9.92
+15s    lisa aim 6.42,9.93 want 6.39,9.92
+18s    lisa stood 6.31,9.88 want 6.39,9.92
+21s SHOT lisa first yellow potted - WHITE IN
+21s TOAST Foul! The white went in. You get two shots.
+21s   turn 0 shots 2 cols red/yellow left {"red":6,"yellow":7} win 
+21s    lisa rest 6.31,9.88 want 6.39,9.92
+21s lisa SAYS Clean up on aisle three. Two to you.
+23s OBJ Your go. You're reds, 6 left. Two shots. Move the white if you like: behind the line.
+23s white put down -0.16 -0.66
+25s SHOT me first red potted red 
+25s TOAST Good pot! Another shot.
+25s   turn 0 shots 2 cols red/yellow left {"red":5,"yellow":7} win 
+26s lisa SAYS Ooh, get you!
+26s OBJ Your go. You're reds, 5 left. Two shots.
+30s SHOT me first red potted red 
+30s TOAST Good pot! Another shot.
+30s   turn 0 shots 2 cols red/yellow left {"red":4,"yellow":7} win 
+30s lisa SAYS Lovely shot, darling.
+30s OBJ Your go. You're reds, 4 left. Two shots.
+36s SHOT me first yellow potted - 
+36s TOAST Foul! You hit a yellow first. Lisa gets two shots.
+36s   turn 1 shots 2 cols red/yellow left {"red":4,"yellow":7} win 
+36s lisa SAYS Two shots! It's like double points.
+38s OBJ Lisa's go: yellows, 7 left. Two shots.
+38s    lisa walk 7.27,10.00 want 6.41,9.49
+40s    lisa aim 6.41,9.49 want 6.41,9.49
+43s    lisa stood 6.41,9.49 want 6.41,9.49
+46s SHOT lisa first yellow potted - 
+46s TOAST Lisa has one more shot.
+46s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":7} win 
+46s lisa SAYS Michael, don't say a word.
+47s OBJ Lisa's go: yellows, 7 left.
+48s    lisa walk 6.41,9.49 want 6.42,10.30
+50s    lisa aim 6.42,10.30 want 6.42,10.30
+51s lisa SAYS teddyCheck
+53s    lisa stood 6.42,10.30 want 6.42,10.30
+54s SHOT lisa first yellow potted yellow 
+54s TOAST Lisa pots one. Lisa goes again.
+54s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":6} win 
+54s lisa SAYS That's one in the trolley.
+55s OBJ Lisa's go: yellows, 6 left.
+56s    lisa walk 6.42,10.30 want 4.96,11.60
+59s    lisa aim 4.96,11.60 want 4.96,11.60
+62s    lisa stood 4.96,11.60 want 4.96,11.60
+67s SHOT lisa first yellow potted - 
+67s TOAST Your go.
+67s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":6} win 
+67s    lisa rest 4.96,11.60 want 4.96,11.60
+67s lisa SAYS Oh, for goodness' sake.
+68s lisa SAYS teddyLost
+68s OBJ Your go. You're reds, 4 left.
+72s SHOT me first red potted - 
+72s TOAST Lisa's go.
+72s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":6} win 
+73s OBJ Lisa's go: yellows, 6 left.
+74s    lisa walk 4.99,12.24 want 6.30,9.42
+77s    lisa aim 6.30,9.42 want 6.30,9.42
+81s    lisa stood 6.30,9.42 want 6.30,9.42
+83s SHOT lisa first yellow potted yellow 
+83s TOAST Lisa pots one. Lisa goes again.
+83s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":5} win 
+84s lisa SAYS YES! Did you see that, Michael?
+84s OBJ Lisa's go: yellows, 5 left.
+85s    lisa walk 6.30,9.42 want 6.21,11.57
+88s    lisa aim 6.21,11.57 want 6.21,11.57
+88s lisa SAYS teddyCheck
+91s    lisa stood 6.21,11.57 want 6.21,11.57
+95s SHOT lisa first yellow potted yellow 
+95s TOAST Lisa pots one. Lisa goes again.
+95s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+96s lisa SAYS YES! Did you see that, Michael?
+96s OBJ Lisa's go: yellows, 4 left.
+98s    lisa walk 6.21,11.57 want 5.52,11.61
+99s    lisa aim 5.52,11.61 want 5.52,11.61
+102s    lisa stood 5.52,11.61 want 5.52,11.61
+104s SHOT lisa first yellow potted yellow 
+104s TOAST Lisa pots one. Lisa goes again.
+104s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":3} win 
+105s OBJ Lisa's go: yellows, 3 left.
+106s    lisa walk 5.52,11.61 want 4.54,10.22
+108s    lisa aim 4.54,10.22 want 4.54,10.22
+112s    lisa stood 4.54,10.22 want 4.54,10.22
+114s SHOT lisa first yellow potted - 
+114s TOAST Your go.
+114s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":3} win 
+115s OBJ Your go. You're reds, 4 left.
+118s SHOT me first red potted red WHITE IN
+118s TOAST Foul! The white went in. Lisa gets two shots.
+118s   turn 1 shots 2 cols red/yellow left {"red":3,"yellow":3} win 
+118s lisa SAYS Two shots! It's like double points.
+120s OBJ Lisa's go: yellows, 3 left. Two shots.
+127s SHOT lisa first yellow potted yellow 
+127s TOAST Lisa pots one. Lisa goes again.
+127s   turn 1 shots 2 cols red/yellow left {"red":3,"yellow":2} win 
+128s lisa SAYS That's one in the trolley.
+128s OBJ Lisa's go: yellows, 2 left. Two shots.
+138s SHOT lisa first yellow potted - 
+138s TOAST Lisa has one more shot.
+138s   turn 1 shots 1 cols red/yellow left {"red":3,"yellow":2} win 
+138s lisa SAYS Oh, for goodness' sake.
+139s OBJ Lisa's go: yellows, 2 left.
+149s SHOT lisa first yellow potted - 
+149s TOAST Your go.
+149s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":2} win 
+150s OBJ Your go. You're reds, 3 left.
+154s SHOT me first red potted - 
+154s TOAST Lisa's go.
+154s   turn 1 shots 1 cols red/yellow left {"red":3,"yellow":2} win 
+155s OBJ Lisa's go: yellows, 2 left.
+165s SHOT lisa first yellow potted yellow 
+165s TOAST Lisa pots one. Lisa goes again.
+165s   turn 1 shots 1 cols red/yellow left {"red":3,"yellow":1} win 
+166s OBJ Lisa's go: yellows, 1 left.
+176s SHOT lisa first red potted - 
+176s TOAST Foul! Lisa hit a red first. You get two shots.
+176s   turn 0 shots 2 cols red/yellow left {"red":3,"yellow":1} win 
+176s lisa SAYS Clean up on aisle three. Two to you.
+178s OBJ Your go. You're reds, 3 left. Two shots.
+184s SHOT me first red potted - 
+184s TOAST One more shot.
+184s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":1} win 
+184s OBJ Your go. You're reds, 3 left.
+188s SHOT me first red potted - 
+188s TOAST Lisa's go.
+188s   turn 1 shots 1 cols red/yellow left {"red":3,"yellow":1} win 
+189s OBJ Lisa's go: yellows, 1 left.
+197s SHOT lisa first yellow potted - 
+197s TOAST Your go.
+197s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":1} win 
+197s lisa SAYS Oh, for goodness' sake.
+198s OBJ Your go. You're reds, 3 left.
+202s SHOT me first red potted - 
+202s TOAST Lisa's go.
+202s   turn 1 shots 1 cols red/yellow left {"red":3,"yellow":1} win 
+203s OBJ Lisa's go: yellows, 1 left.
+208s lisa SAYS teddyCheck
+212s SHOT lisa first yellow potted - 
+212s TOAST Your go.
+212s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":1} win 
+212s lisa SAYS Oh, for goodness' sake.
+213s OBJ Your go. You're reds, 3 left.
+217s SHOT me first red potted red 
+217s TOAST Good pot! Another shot.
+217s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":1} win 
+217s OBJ Your go. You're reds, 2 left.
+220s SHOT me first red potted - 
+220s TOAST Lisa's go.
+220s   turn 1 shots 1 cols red/yellow left {"red":2,"yellow":1} win 
+221s OBJ Lisa's go: yellows, 1 left.
+228s lisa SAYS teddyLost
+229s SHOT lisa first yellow potted - 
+229s TOAST Your go.
+229s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":1} win 
+230s lisa SAYS Oh, for goodness' sake.
+230s OBJ Your go. You're reds, 2 left.
+235s SHOT me first red potted - 
+235s TOAST Lisa's go.
+235s   turn 1 shots 1 cols red/yellow left {"red":2,"yellow":1} win 
+236s OBJ Lisa's go: yellows, 1 left.
+245s SHOT lisa first yellow potted - 
+245s TOAST Your go.
+245s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":1} win 
+245s lisa SAYS Michael, don't say a word.
+246s OBJ Your go. You're reds, 2 left.
+253s SHOT me first red potted - 
+253s TOAST Lisa's go.
+253s   turn 1 shots 1 cols red/yellow left {"red":2,"yellow":1} win 
+254s OBJ Lisa's go: yellows, 1 left.
+263s SHOT lisa first  potted - 
+263s TOAST Foul! Lisa didn't hit anything. You get two shots.
+263s   turn 0 shots 2 cols red/yellow left {"red":2,"yellow":1} win 
+265s OBJ Your go. You're reds, 2 left. Two shots.
+269s SHOT me first red potted - 
+269s TOAST One more shot.
+269s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":1} win 
+270s OBJ Your go. You're reds, 2 left.
+274s SHOT me first red potted - 
+274s TOAST Lisa's go.
+274s   turn 1 shots 1 cols red/yellow left {"red":2,"yellow":1} win 
+275s OBJ Lisa's go: yellows, 1 left.
+284s SHOT lisa first  potted - 
+284s TOAST Foul! Lisa didn't hit anything. You get two shots.
+284s   turn 0 shots 2 cols red/yellow left {"red":2,"yellow":1} win 
+286s OBJ Your go. You're reds, 2 left. Two shots. Move the white if you like: behind the line.
+287s white put down -0.29 -0.58
+291s SHOT me first red potted - WHITE IN
+291s TOAST Foul! The white went in. Lisa gets two shots.
+291s   turn 1 shots 2 cols red/yellow left {"red":2,"yellow":1} win 
+291s lisa SAYS Two shots! It's like double points.
+293s OBJ Lisa's go: yellows, 1 left. Two shots.
+301s lisa SAYS till
+304s SHOT lisa first yellow potted - 
+304s TOAST Lisa has one more shot.
+304s   turn 1 shots 1 cols red/yellow left {"red":2,"yellow":1} win 
+304s lisa SAYS Oh, for goodness' sake.
+305s OBJ Lisa's go: yellows, 1 left.
+314s SHOT lisa first yellow potted - 
+314s TOAST Your go.
+314s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":1} win 
+315s OBJ Your go. You're reds, 2 left.
+318s SHOT me first red potted - 
+318s TOAST Lisa's go.
+318s   turn 1 shots 1 cols red/yellow left {"red":2,"yellow":1} win 
+319s OBJ Lisa's go: yellows, 1 left.
+330s SHOT lisa first yellow potted - 
+330s TOAST Your go.
+330s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":1} win 
+330s lisa SAYS Oh, for goodness' sake.
+331s OBJ Your go. You're reds, 2 left.
+335s SHOT me first red potted - 
+335s TOAST Lisa's go.
+335s   turn 1 shots 1 cols red/yellow left {"red":2,"yellow":1} win 
+336s OBJ Lisa's go: yellows, 1 left.
+346s SHOT lisa first yellow potted - 
+346s TOAST Your go.
+346s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":1} win 
+346s lisa SAYS Oh, for goodness' sake.
+347s OBJ Your go. You're reds, 2 left.
+351s lisa SAYS teddyCheck
+351s SHOT me first red potted red 
+351s TOAST Good pot! Another shot.
+351s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":1} win 
+352s lisa SAYS Lovely shot, darling.
+352s OBJ Your go. You're reds, 1 left.
+356s SHOT me first red potted red 
+356s TOAST Just the black now! Pot it to win.
+356s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":1} win 
+356s lisa SAYS Lovely shot, darling.
+356s OBJ Your go. Pot the black to win!
+362s SHOT me first black potted black 
+362s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":1} win 0
+363s TOAST You win! You potted the black. Get in!
+363s OBJ 
+364s lisa SAYS You beat me fair and square. Drink?
+pgB2 78s {"frames":1,"shots":46,"mine":23,"picked":true,"t":366.40000000007586,"inTable":0,"farOff":0.08,"longest":10.8,"slowest":117.4,"name":"lisa","after":{"on":false,"leaving":0,"game":false,"turn":null,"shut":true,"obj":"","ladder":"{\"Tommy\":1}","skill":"{\"tommy\":{\"at\":0.94,\"n\":1}}","who":{"at":["8.2","0.1"],"state":"idle","own":["room","personalityPose","walkMul"],"stick":false,"shot":false,"inside":true,"later":"16.50"}}}
+pgB2 78s page errors 0
+pgB2 78s no errors
