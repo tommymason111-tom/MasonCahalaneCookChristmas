@@ -1,0 +1,6 @@
+chpagei 6s ryan: joan, sophie talk
+chpagei 12s ask after 4.3 s, you 1.89 m
+chpagei 13s {"on":"on","B":[[112,423,208,477],[222,423,318,477]],"over":[],"hit":"yes","scr":[430,739]}
+chpagei 14s answered: yes, card ""
+chpagei 16s on 0
+chpagei 16s no errors
