@@ -1,0 +1,4 @@
+// t_dc_has.js (cars): which parked cars there are to draw at Sandy Bay
+module.exports = async ({ fresh, url, log, ready, allIn }) => { const pg = await fresh(); pg.on('pageerror', e => log('ERR', (e.stack || String(e)).slice(0, 500)));
+  await pg.goto(url('?go=1&q=medium&me=tommy&place=sandybay&mode=roam')); await ready(pg); await pg.evaluate(() => { const f = document.getElementById('play-flat'); f && f.click(); }); await allIn(pg);
+  log(JSON.stringify(await pg.evaluate(async () => { const X = XM; X.renderer.setAnimationLoop(null); const T = await import('./js/things.js'); const out = {}; for (const n of [1, 2, 3, 4]) for (const f of ['', '-far']) out['pc-car-' + n + f] = T.has('pc-car-' + n + f); out.cars = X.room.park.cars.length; out.dream = !!X.dream; out.lots = [...X.room.park.lots.entries()].filter(([k]) => /pc-car/.test(k)).map(([k, v]) => k + ':' + !!v); return out; }))); };

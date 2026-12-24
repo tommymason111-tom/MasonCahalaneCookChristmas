@@ -1,0 +1,6 @@
+[{"n":"pant","js":"L.at0();L.run(2,{pose:'stand',pant:1,happy:0.6})","eye":[0,0.40,1.15],"at":[0,0.38,0.33],"fov":16},
+{"n":"panttop","js":"L.S.eye=new L.THREE.Vector3(0.1,1.1,0.9);L.run(1.5,{pose:'stand',pant:1,happy:0.6,look:L.S.eye})","eye":[0.1,1.1,0.9],"at":[0,0.38,0.33],"fov":16},
+{"n":"cud","js":"L.at0();L.S.eye=new L.THREE.Vector3(0.25,0.72,0.55);L.run(1.5,{held:true,pant:.7,happy:0.6,lids:.14,look:L.S.eye})","eye":[0.25,0.72,0.55],"at":[0,0.42,0.25],"fov":55},
+{"n":"curl","js":"L.at0();L.T.side=1;L.run(3,{pose:'curl'})","eye":[1.0,0.9,1.3],"at":[0,0.1,0]},
+{"n":"curlr","js":"L.at0();L.T.side=-1;L.run(3,{pose:'curl'})","eye":[1.0,0.9,1.3],"at":[0,0.1,0]},
+{"n":"held","js":"L.at0();L.run(2,{held:true,happy:.5})","eye":[1.5,0.4,0.9],"at":[0,0.25,0]}]
