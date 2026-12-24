@@ -1,0 +1,20 @@
+chvr2 61s ryan: joan, sophie: ask, you 1.30 m off
+   nod (the game saw the head go 0 deg side to side, 29 up and down): said yes; line ""
+   finished: true, answer yes
+windup: michael, lisa: ask, you 1.30 m off
+   shake (the game saw the head go 30 deg side to side, 0 up and down): said no; line ""
+   finished: true, answer no
+  meeting 3.0 s: joan 0.00 m off, idle, yaw -2.07 want -2.07, glide -, faceYaw -2.0707963267948974, shifts 2, stick -, habit -, life talk | sophie 0.03 m off, idle, yaw 1.15 want 1.07, glide y, faceYaw 1.0707963267948961, shifts 2, stick -, habit -, life talk
+ryan: joan, sophie: ask, you 1.30 m off
+   gentle nod (the game saw the head go 2 deg side to side, 15 up and down): said yes; line ""
+   finished: true, answer yes
+ryan: joan, sophie: ask, you 1.30 m off
+   gentle shake (the game saw the head go 17 deg side to side, 2 up and down): said no; line ""
+   finished: true, answer no
+ryan: joan, sophie: ask, you 1.30 m off
+   look (the game saw the head go 34 deg side to side, 9 up and down): said nothing yet; line ""
+   finished: true, answer hmm
+toasts: Nod, or shake your head
+chvr2 66s ryan: joan, sophie
+grabbed sophie: on 0, state grabbed; said joan: Sophie, darling, come and look. This is Pat's youngest, Ryan. | sophie: grabbed | joan: Oh! Mind their back, love!
+chvr2 66s PROBLEMS 1 warning sharper: strips could not be checked
