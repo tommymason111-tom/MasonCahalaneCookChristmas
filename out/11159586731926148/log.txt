@@ -1,0 +1,1 @@
+xt 57s telly {"remotes":[["the TV remote",6.44,1.1,-0.92],["the other remote",6.96,1.1,-0.92]],"fwd":[1,0.08,0],"can":true,"word":"CHANNEL","use":"CHANNEL","pressed":0,"still":true}
