@@ -1,0 +1,6 @@
+md-pc-tewkes-6 49s in; surprises sugar party globe wardrobe telly cheats scanner wrap shiny suitcase selfie dig statues scooter plug stars
+md-pc-tewkes-6 50s == mid:boxed {"did":{"boxed":"paul 1"},"bad":[],"on":["wrap"]}
+md-pc-tewkes-6 54s == mid:gleam+boxed+party {"did":{"gleam":"went over 0, sliding 0","boxed":"joan 1","party":true},"bad":[],"on":["shiny","wrap","party"]}
+md-pc-tewkes-6 56s == mid:scan+wrapping {"did":{"scan":0,"wrapping":"paul"},"bad":[],"on":[]}
+md-pc-tewkes-6 59s == mid:gleam+fight {"did":{"gleam":"went over 2, sliding 1","fight":8},"bad":[],"on":["shiny"]}
+md-pc-tewkes-6 59s no errors
