@@ -1,0 +1,2 @@
+l2 60s {"pics":["hit1","hit2"],"hits":[{"id":"pc-car-1","was":true,"top":6.45,"worst":110.6,"knocked":true,"g":0,"shown":false,"meshes":[2,3],"names":["things","things: glass","Group","things",""],"moved":2.04},{"id":"pc-car-4","was":true,"top":6.6,"worst":27,"knocked":true,"g":0,"shown":false,"meshes":[2,3],"names":["things","things: glass","Group","things"," (hidden)"],"moved":4.98}],"walk":{"house":0,"draws":11},"kids":[295,435],"gone":{"left":0,"seein":"street","paint":true}}
+l2 60s no errors
