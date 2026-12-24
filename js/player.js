@@ -116,7 +116,7 @@ export class Player {
           h.sel = h.sq = false;
           if (!h.isHand) this.attachControllerHand(h); },
         off: () => { this.release(h, true); h.source = null; h.tracked = false; },
-        down: (k) => { if (this.claim && this.claim(h, k)) { h[k] = true; return; } if (this.handsOff) return; const was = h.grabbing; h[k] = true; if (!was) this.grab(h); },      // (handsOff: they're pointing at a card, not picking things up)
+        down: (k) => { if ((this.claim && this.claim(h, k)) || (this.mine && this.mine(h, k))) { h[k] = true; return; } if (this.handsOff) return; const was = h.grabbing; h[k] = true; if (!was) this.grab(h); },      // (handsOff: they're pointing at a card, not picking things up)
         up: (k) => { h[k] = false; if (!h.grabbing) this.release(h); },
       };
     });
@@ -483,7 +483,7 @@ export class Player {
   }
 
   release(h, silent = false) {
-    if (h.extra && h.extra.gun) return;      // (the dream: a gun's not dropped when a button comes up. dream/guns.js)
+    if (h.extra && (h.extra.gun || (h.extra.keep && h.extra.keep(h)))) return;      // (the dream: a gun's not dropped when a button comes up. dream/guns.js. Nor's a thing you've to press the trigger to use: xmas/extras/held.js)
     if (h.extra) { this.releaseExtra && this.releaseExtra(h); h.extra = null; return; }
     if (h.heldPart || h.remoteGrab) { this.releaseTommy(h); return; }
     const it = h.held;

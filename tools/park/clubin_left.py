@@ -7,7 +7,7 @@ import numpy as np
 from clubin_kit import LAMP, LAYERS, REG, Heap, smooth, rounded, v3, nrm, lin, PLAIN, METAL, GLOW
 import clubin_parts as P
 from clubin_parts import FLOOR, W3, U3, MID, SOFFIT, LOW, BEAM, JOIST, BLUE, BRASS, CHROME, DARK, TAN, bottle, glass, stool
-CT, BLUE2 = 1.035, (32, 124, 200); LEATHER, MAHOG, BAIZE = (206, 104, 56), (104, 52, 32), (30, 150, 84)
+CT, BLUE2 = 1.035, (32, 124, 200); LEATHER, MAHOG, BAIZE = (206, 104, 56), (104, 52, 32), (16, 108, 58)
 TU, TW, BED, A, B, OUT, RAIL, BALL = -10.95, 6.2, .79, .457, .9145, (1.0675, .61), .832, .0254      # (the pool table: its middle; its cloth; half what there is to play on, across and along; half its outside; its rail; a ball)
 
 def strip(h, name, x0, y0, x1, y1, z, i=0, n=1, gloss=.2, kind=PLAIN, tint=(255, 255, 255), back=False):
@@ -190,14 +190,14 @@ def pooltable(h):
     """a pub's pool table, its long way along x, its middle at nought, heights from the terrace: green cloth, dark polished wood, black pockets, a slot for the money"""
     from shapely.geometry import Point, box as sq
     from shapely.ops import unary_union
-    far = h.far; n = 6 if far else 16; pk = pocketspots(); holes = unary_union([Point(x, z).buffer(r, n // 4 if far else 5) for x, z, r, _ in pk]); h.wear('cloth', BAIZE, 0, m=.05)
+    far = h.far; n = 6 if far else 16; pk = pocketspots(); holes = unary_union([Point(x, z).buffer(r, n // 4 if far else 5) for x, z, r, _ in pk]); h.wear('cloth', BAIZE, 0, m=.03)
     plate(h, sq(-B - .03, -A - .03, B + .03, A + .03).difference(holes), BED - .02, BED, 26 if far else 120, 0, None)
     # the lines on the cloth: the one you break from, its half circle, the spot for the black
     h.wear('plaster', (206, 224, 206), 0); x = B - .366; y = BED + .0006; q = .0016
     h.quad((x - q, y, A), (x + q, y, A), (x + q, y, -A), (x - q, y, -A), n=(0, 1, 0)); a = np.linspace(-math.pi / 2, math.pi / 2, 8 if far else 24); h.grid([[(x + math.cos(t) * r, y, math.sin(t) * r) for t in a] for r in (.1525 - q, .1525 + q)], face=(0, 1, 0))
     with h.at(-B / 2, y, 0): h.wear('plaster', (20, 24, 22), 0); h.lathe([(.006, 0), (.0001, .0002)], 8)
     # the cushions
-    h.wear('cloth', BAIZE, 0, m=.05); e = .0495
+    h.wear('cloth', BAIZE, 0, m=.03); e = .0495
     for run, inn in cushions(far):
         rows = []
         for y, off in ((.0015, .016), (.029, .0), (.034, .0008), (.0395, .012)): rows.append([(p[0] - d[0] * off, BED + y, p[1] - d[1] * off) for p, d in run])
@@ -412,6 +412,13 @@ def front(h):
         h.solid(u, -w, .44, .44, .75)
     h.group = 'bits'; e = SOFFIT + .03; garland(h, MID + .06, 1.17, BEAM - .035, e, 4, .11, 2); garland(h, -8.39, -4.83, BEAM - .035, e, 3, .1, 3); garland(h, -13.55, -8.96, BEAM - .035, e, 4, .1, 4)
 def left(h): drinks(h); lounge(h); front(h)
+
+def table_side(M):
+    """which corners are the pool table's own sides and legs (under its rail, not its top)"""
+    x, z = 11.65 - TW, -.76 - TU; P = M['P']; return (P[:, 1] < RAIL - .004) & (np.abs(P[:, 0] - x) < OUT[1] + .01) & (np.abs(P[:, 2] - z) < OUT[0] + .01) & (M['N'][:, 1] < .7)
+def mend(M, L):
+    """the table's big plain sides have all their corners tucked in behind its mouldings, where no light gets: they're given what falls on the middle of them, less of it up under the rail"""
+    y = M['P'][:, 1]; q = table_side(M) & (y > .5) & (y < .8) & (np.abs(M['N'][:, 1]) < .5) & (L.sum(1) < .3); L[q] = np.array([[1, .93, .8]]) * np.interp(y[q], [.53, .78], [.8, .38])[:, None]; return L
 
 def lamps(light, aim, spot, pt, pf, kin, math):
     """its light, worked out on its own (clubin.py's MIX: left)"""

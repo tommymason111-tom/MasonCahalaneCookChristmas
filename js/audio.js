@@ -518,6 +518,7 @@ const SOUNDS = {
   },
   wipe(d, t) { const o = tone(d, t, 'sine', 1700 + Math.random() * 300, 2300, 0.11, 0.12, 0.02); wobble(o, t, 0.15, 32, 90); noise(d, t, 0.12, 'bandpass', 3000, 2, 0.18, 0.03); },      // a cloth squeaking across a table
   broom(d, t) { noise(d, t, 0.18, 'highpass', 1800, 0.5, 0.35, 0.06); noise(d, t + 0.04, 0.08, 'bandpass', 5200, 1.5, 0.12, 0.01); },      // a broom's bristles: shhk
+  stone_shuffle(d, t) { for (let i = 0; i < 3; i++) { const f = noise(d, t + i * 0.13, 0.14, 'bandpass', 420 + i * 60, 3, 0.55, 0.02); f.frequency.linearRampToValueAtTime(300, t + i * 0.13 + 0.13); } noise(d, t, 0.42, 'highpass', 2600, 1, 0.06, 0.05); tone(d, t + 0.4, 'sine', 78, 46, 0.1, 0.4); },      // something heavy and stone, shuffled along the ground a little way
   mop(d, t) { const f = noise(d, t, 0.25, 'lowpass', 700, 2, 0.5, 0.03); f.frequency.setValueAtTime(700, t); f.frequency.exponentialRampToValueAtTime(1200, t + 0.2); tone(d, t + 0.05, 'sine', 320, 200, 0.12, 0.12, 0.01); },      // a wet mop going round
   keypad(d, t) { const lo = [697, 770, 852, 941][Math.floor(Math.random() * 4)]; tone(d, t, 'sine', 1209, 1209, 0.07, 0.16, 0.002); tone(d, t, 'sine', lo, lo, 0.07, 0.16, 0.002); },      // a keypad key: a phone-style double tone
   unlock(d, t) { [1000, 1333, 2000].forEach((f, i) => tone(d, t + i * 0.06, 'triangle', f, f, 0.05, 0.2, 0.002)); click(d, t + 0.22, 900, 0.5); tone(d, t + 0.22, 'sine', 180, 110, 0.06, 0.3, 0.002); },      // code accepted: bleep bleep bleep, clunk

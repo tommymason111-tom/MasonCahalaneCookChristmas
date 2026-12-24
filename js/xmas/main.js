@@ -482,7 +482,8 @@ const touch = useTouch({
   onMove: (x, z) => { if (player.flatMode) { player.flatMove.x = x; player.flatMove.z = z; } },
   onLook: (dx, dy) => { if (!player.flatMode || G.over) return; if (loose && loose.looking) { loose.turn(dx, dy); return; }      // (looking at a picture: drag turns it)
     const k = 1 / zoom.k; player.flatYaw -= dx * k; player.flatPitch = THREE.MathUtils.clamp(player.flatPitch - dy * k, -1.35, 1.35); },      // (zoomed in: finer looking)
-  onEat: () => { if (dream && dream.button('eat')) return; if (driving && driving.driving) { driving.horn(); return; } const h = player.flatHolder?.held; if (tubs && !(h && mode && mode.canGive && mode.canGive(h)) && tubs.act()) return; if (!h) return; if (mode && mode.give && mode.give(h) || npc && npc.give(h)) return; if (mode && mode.noEat) { touch.hint('No eating! Give it to Nan'); return; }      // (Nan's Hangry: it's all for Nan)
+  onEat: () => { if (dream && dream.button('eat')) return; if (driving && driving.driving) { driving.horn(); return; } if (loose && loose.held && loose.held.use) { loose.held.use.go(null); return; }      // (a thing that does something: Lisa's scanner. extras/held.js)
+    const h = player.flatHolder?.held; if (tubs && !(h && mode && mode.canGive && mode.canGive(h)) && tubs.act()) return; if (!h) return; if (mode && mode.give && mode.give(h) || npc && npc.give(h)) return; if (mode && mode.noEat) { touch.hint('No eating! Give it to Nan'); return; }      // (Nan's Hangry: it's all for Nan)
     if (h.def.cracker) { pullCracker(h); return; } player.flatEat(); },      // (Feed Nan: GIVE, by Nan)
   onTurbo: () => { if (driving && driving.driving && !player.menuLock) driving.turbo.next(); },
   onThrow: () => { if (dream && dream.button('grab')) return; if (driving && driving.driving) return; if (SEL.mode === 'fling' && !player.flatHolder?.held) { mode && mode.onGrabButton(); return; } grabOrThrow(); },
@@ -503,6 +504,7 @@ const touch = useTouch({
     if (driving && driving.driving) { driving.nav.tap(raycaster.ray) || driving.turbo.tap(raycaster.ray); return; }      // (sat in a car: its sat nav)
     if (extras && extras.tap(raycaster.ray)) return; const ray = raycaster.ray, reach = 3; if (tubs && tubs.tap(ray)) return;      // (the tub in your hand, or an open one: choctub.js)
     if (mode && mode.onTapRay && mode.onTapRay(ray)) return;      // (Nan's Hangry, lending someone a hand: favours.js)
+    if (loose && loose.held && loose.held.use && loose.held.use.go(ray)) return;      // (something in your hand that you point and press. false: this tap's not for it, a door say)
     let best = null, bd = Infinity;
     for (const it of items.items) { if (it.heldBy || it.dead) continue;
       const along = _a.subVectors(it.pos, ray.origin).dot(ray.direction);
@@ -559,14 +561,14 @@ function lifeSeat(s) { const ls = game.life && game.life.seats; return ls ? ls.f
 function toggleSit() {
   if (G.over || SEL.mode === 'fling') return; if (dream && SEL.mode === 'roam' && dream.button('sit')) return; if (extras && !(driving && driving.driving) && !player.seated && extras.sit()) return;
   if (driving && driving.driving) { driving.getOut(); return; }
-  { const c = driving && canDrive() === true && driving.by(); if (c && !player.seated) { driving.getIn(c); return; } }
+  { const c = driving && canDrive() === true && driving.by(renderer.xr.isPresenting ? 1.6 : undefined); if (c && !player.seated) { driving.getIn(c); return; } }
   if (player.seated) { player.standUp(); return; }
   const s = nearSeat(); if (!s) { touch.hint('No free seat here'); return; }
   seats.claim(s, 'me'); const ls = lifeSeat(s); if (ls && !ls.who) ls.who = 'me';
   player.sitAt(s); sfx('thud', null, 0.3);
 }
 player.onStand = (s) => { seats.release('me'); const ls = lifeSeat(s); if (ls && ls.who === 'me') ls.who = null; };
-player.onSitButton = () => toggleSit(); player.onJumpButton = () => jump();
+player.onSitButton = () => toggleSit(); player.onJumpButton = () => { if (driving && driving.cars.some(c => c.sign.visible)) toggleSit(); else jump(); };      // (stood by a car in the headset, its sign says A or X: so A gets you in as well, not a hop on the spot)
 // JUMP: a hop. Sat down, it gets you up
 function jump() { if (G.over || player.drive) return; if (player.seat) { toggleSit(); return; } if (player.jump()) sfx(SEL.mode === 'fling' ? 'boing' : 'whoosh', null, SEL.mode === 'fling' ? 0.4 : 0.22); }
 // the family's cars (Free Roam: in Nan's Hangry there's no time for a drive)
@@ -595,7 +597,7 @@ function reachable(a, b) { if (!lineBlocked(a, b)) return true; for (const o of 
 const isProp = (o) => o.isSkinnedMesh || o === player.rig || !!(o.userData && (o.userData.loose || o.userData.item || o.userData.live)) || /^windy|^door-batch$|^loose-batch$|^mover-batch$/.test(o.name) || DOORS.has(o) || (o.parent === scene && items.items.some(i => i.obj === o));
 const _md = new THREE.Vector3(), DOORS = new Set((room.doors || []).map(d => d.group)), solid = game.solid = new Solid(scene, isProp);
 // THE FLOOR YOU SEE (floortop.js): what everybody stands, lies and drops things on. (room.floorAt is the boards under it: a centimetre or two lower)
-const floor = floorTop(room, solid); room.floorTop = floor.top; room.floorUnder = floor.under; if (room.park) room.park.pool.join(game); const bar = game.bar = room.park && SEL.mode === 'roam' ? new Bar(game) : null;      // (making drinks at the clubhouse: bar.js)      // (the swimming pool: whose splashes they are. levels/park_pool.js)
+const floor = floorTop(room, solid); room.floorTop = floor.top; room.floorUnder = floor.under; if (room.park) room.park.pool.join(game); const bar = game.bar = room.park && SEL.mode !== 'fling' ? new Bar(game) : null;      // (making drinks at the clubhouse: bar.js)      // (the swimming pool: whose splashes they are. levels/park_pool.js)
 { const on = room.park ? room.park.over(floor.on) : floor.on; room.drawnOn = driving ? driving.over(on) : on; } room.floorSeen = false; FLOOR.at = floor.top; FLOOR.up = 0.003; crumbs.floor = floor.under;
 const seenBlocked = (a, b) => { const d = a.distanceTo(b); return d >= 0.12 && solid.hits(a, b, d - 0.1); };
 // (a thing has size: if you can see any part of it (its middle, top, bottom or sides: a coat hanging in an open bay, under the
@@ -655,7 +657,7 @@ function updateTouchUI() {
     if (!B.contains('ui-grabmode')) B.add('ui-grabmode');
     touch.setGrab(holding ? (ted ? 'PUT DOWN' : lh && lh.keepsake ? 'PLACE' : 'THROW') : 'GRAB', false); const gb = document.getElementById('btn-grab'), off = !holding && !aimTarget() && !(teddy && teddy.play.aimed(camera)); if (gb && gb.classList.contains('off') !== off) gb.classList.toggle('off', off);
     touch.setZoomLabel(pic ? '🖼️ LOOK' : '🔍 ZOOM', pic ? '🖼️ LOWER' : '🔍 ZOOMED', pic ? !!loose.looking : zoom.goal > 1.05);
-    if (lh) { document.getElementById('btn-throw')?.classList.remove('off'); if (!B.contains('ui-noeat')) B.add('ui-noeat'); if (B.contains('ui-nothrow')) B.remove('ui-nothrow'); touch.setSit(!!nearSeat(), player.seated); return; }
+    if (lh) { document.getElementById('btn-throw')?.classList.remove('off'); const w = lh.use && lh.use.word; if (w) { if (eat.textContent !== w || eat.classList.contains('off')) touch.setEatLabel(w, true); } if (B.contains('ui-noeat') !== !w) B.toggle('ui-noeat', !w); if (B.contains('ui-nothrow')) B.remove('ui-nothrow'); touch.setSit(!!nearSeat(), player.seated); return; }
   }
   if (SEL.mode !== 'fling') { const c = driving && !player.seated && canDrive() === true && driving.by(), s = !!nearSeat(), w = (!c && !player.seated && extras && extras.word) || (!c && !s && dream && dream.steal && dream.steal.word); touch.setSit(!!c || s || !!w, player.seated, c ? c.C.word || 'DRIVE' : w || ''); }      // (w: the dream)
   const give = held && (mode && mode.canGive && mode.canGive(held) || npc && npc.canGive(held));
@@ -709,7 +711,7 @@ function restartInPlace() { if (fight) fight.stop(true); if (dream) dream.stop()
   if (xr) for (const h of player.hands) { if (h.heldPart) player.releaseTommy(h); if (h.held) player.release(h, true); } document.getElementById('hud-result').hidden = true;
   // you: back at the door, nothing in your hands
   player.flatDrop && player.flatDrop(); if (carrier && carrier.who) carrier.drop(); if (loose && loose.held) loose.drop(); if (player.seated) player.standUp();
-  player.knock = null; player.throwAnim = null; player.clearEffects && player.clearEffects(); if (extras) extras.clear(); if (tipsy) tipsy.clear();
+  player.knock = null; player.throwAnim = null; player.clearEffects && player.clearEffects(); if (extras) extras.clear(); if (tipsy) tipsy.clear(); if (bar && bar.M) bar.M.quit(null);
   { const f0 = room.floorAt ? room.floorAt(room.start.x, room.start.z) || 0 : 0; player.rig.position.set(room.start.x, f0, room.start.z); player.floorY = f0; } player.rig.rotation.set(0, room.start.yaw, 0); player.flatYaw = 0; player.flatPitch = -0.22; player.sitY = 0; player.seat = player.seatAnim = null;
   player.sprint = false; if (xr) W.place = () => { W.place = null; putAt({ x: room.start.x, z: room.start.z, yaw: room.start.yaw }); if (mode && mode.toStart) mode.toStart(true); };      // (in the headset: at the next picture)
   // the food: all put out fresh

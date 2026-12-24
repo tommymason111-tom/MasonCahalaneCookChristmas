@@ -42,6 +42,7 @@ const CSS = `#bar-ui{position:fixed;inset:0;z-index:24;pointer-events:none;font-
 #bar-menu .g button{display:flex;align-items:center;gap:8px;min-height:62px;padding:5px 9px 5px 5px;border-radius:14px;border:2px solid #e8c878;color:#fffaf0;font:800 15px/1.12 var(--fh,sans-serif);text-align:left;cursor:pointer;touch-action:manipulation;text-shadow:0 1px 2px rgba(0,0,0,.45)}#bar-menu .g button:active{transform:scale(.96)}#bar-menu .g canvas{width:48px;height:52px;flex:none}#bar-menu small{display:block;font:700 11px/1.2 var(--fb,sans-serif);opacity:.85}
 #bar-menu .x{position:absolute;right:6px;top:6px;width:46px;height:46px;border:0;border-radius:50%;background:rgba(168,24,42,.12);color:#a8182a;font:900 22px/1 sans-serif;cursor:pointer}
 @media(orientation:landscape) and (max-height:520px){#bar-card{top:max(8px,env(safe-area-inset-top));left:auto;right:max(76px,calc(env(safe-area-inset-right) + 70px));transform:none;width:min(330px,42%);padding:7px 11px 8px}#bar-card.ding{animation:none}#bar-act{bottom:max(20px,env(safe-area-inset-bottom));max-width:260px}}
+@media(orientation:landscape) and (max-height:520px) and (max-width:780px){#bar-act{bottom:max(76px,calc(env(safe-area-inset-bottom) + 56px))}}
 @media(min-width:900px) and (min-height:521px){#bar-act{bottom:48px}}`;
 const ARROW = '<svg viewBox="0 0 24 24"><path d="M12 2l8 10h-5v10H9V12H4z" fill="currentColor"/></svg>';
 

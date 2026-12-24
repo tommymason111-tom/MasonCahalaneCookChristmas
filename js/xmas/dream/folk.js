@@ -46,6 +46,7 @@ class Stood extends Gait {
   neutral(foot, x, z, yaw, out) { super.neutral(foot, x, z, yaw, out); const m = (1 - this.moveW) * this._s[0] * this.kH, a = this.c.ak || 0, s = foot.side, f = (0.025 + a * (s > 0 ? 0.10 : -0.10)) * m, w = s * (0.006 + 0.022 * a) * m, sn = Math.sin(yaw), cs = Math.cos(yaw);
     out.x += sn * f + cs * w; out.z += cs * f - sn * w; out.yaw += s * 0.07 * (1 - this.moveW); return out; }
 }
+const SLOPE = { R: 0.30, L: 0.38 }, TH = { R: 0.45, L: 0.30, r: 0.35, l: 0.35 };      // (how far down from the barrel each hand's fingers point, and how its thumb lies)
 class Folk extends Character {
   constructor(g, P, n) {
     super(g.scene, g.room, g.physics, { id: 'pc-' + P.id + n, name: P.name, color: P.color, voicePitch: P.pitch, body: P.body, spawn: [0, 0, 0], motion: false }); Character.ALL.delete(this);      // (the family don't steer round them, or chat to them)
@@ -75,20 +76,24 @@ class Folk extends Character {
     // (two hands: in the middle of the chest and below the chin, both arms nearly straight and the elbows down, a V from the shoulders to the gun. Held up at the face with the
     //  elbows out, the two forearms made one flat bar across it)
     const mid = two ? S0.x + (sh('L', _s2).x - S0.x) * 0.44 : 0, from = _f.set(two ? mid : S0.x * 0.72, S0.y + (eye - S0.y) * (two ? 0.22 : 0.36), two ? (S0.z + _s2.z) / 2 : S0.z), dir = _h.subVectors(to, from).normalize(), reach = (L.u + this.wristL()) * (two ? 0.86 : 0.93) + this.palmL() - this.jolt * 0.07, fist = _p.copy(from).addScaledVector(dir, reach); fist.y += this.jolt * 0.035;
-    const A = this.va || (this.va = V()), B = this.vb || (this.vb = V()), F = this.vf || (this.vf = V()), W = this.vw || (this.vw = V()); F.copy(dir); const wrist = W.copy(fist).addScaledVector(F, -this.palmL());
-    twoBone(S0, wrist, L.u, this.wristL(), _c.set(two ? -0.30 : -0.35, -1, -0.10), A, B); this.aimTo('uArmR', A, k); this.aimTo('lArmR', B, k);
+    const A = this.va || (this.va = V()), B = this.vb || (this.vb = V()), F = this.vf || (this.vf = V()), W = this.vw || (this.vw = V()); F.copy(dir);
+    // (each hand's middle beside the grip and its fingers a bit downhill, as a grip slopes; the forearm rolled some of the way round, so it isn't all wrung out of the wrist)
+    const hk = r.height / 1.75, pl = this.palmL(), aR = SLOPE.R, aL = SLOPE.L; W.copy(fist).addScaledVector(F, -pl * Math.cos(aR)); W.x -= F.z * 0.030 * hk; W.z += F.x * 0.030 * hk; W.y += pl * Math.sin(aR);
+    twoBone(S0, W, L.u, this.wristL(), _c.set(two ? -0.30 : -0.35, -1, -0.10), A, B); this.aimTo('uArmR', A, k); this.aimTo('lArmR', B, k, 0.6);
     if (HP) { this.wr = true; this.wristTo('R', F, k); }
-    if (two) { const S1 = sh('L', _s); twoBone(S1, _p.copy(fist).addScaledVector(F, -this.palmL() * 0.7).add(_c.set(0.035, -0.045, 0)), L.u, this.wristL(), _c.set(0.38, -1, -0.1), A, B); this.aimTo('uArmL', A, k); this.aimTo('lArmL', B, k); }
+    if (two) { const S1 = sh('L', _s); W.copy(fist).addScaledVector(F, -pl * Math.cos(aL)); W.x += F.z * 0.048 * hk; W.z -= F.x * 0.048 * hk; W.y += pl * Math.sin(aL) - 0.014 * hk; twoBone(S1, W, L.u, this.wristL(), _c.set(0.38, -1, -0.1), A, B); this.aimTo('uArmL', A, k); this.aimTo('lArmL', B, k, -0.6); if (HP) this.wristTo('L', F, k); }      // (round the first, palm to palm, thumb up. Left as it came, it was flat under the gun with its thumb hanging down)
   }
   // a hand hanging loose is never flat: each finger curled a little more than the last; closed round the gun, the first finger on the trigger
   fingers(HP) { const g = this.gripK; for (const s of ['R', 'L']) { const h = HP['lArm' + s]; if (!h) continue; const c = clamp(h.curl || 0, 0, 1), k = s === 'R' || this.hands > 1 ? g : 0, m = (a, b) => { const l = a + (1 - a) * c * 0.8; return l + (b - l) * k; };
-    h.index = m(0.20, s === 'R' ? 0.48 : 0.80); h.mid = m(0.27, 0.92); h.ring = m(0.32, 0.95); h.pinky = m(0.38, 0.98); h.thumb = m(0.24, 0.62); } }
-  aimTo(n, v, k) { const d = this.rag.parts[n].def; _q.setFromUnitVectors(d.dir, v); this.rag.pose[n].slerp(_q, k); }
+    h.index = m(0.20, s === 'R' ? 0.48 : 0.80); h.mid = m(0.27, 0.92); h.ring = m(0.32, 0.95); h.pinky = m(0.38, 0.98); h.thumb = m(0.24, s === 'R' ? TH.R : TH.L); h.swing = (s === 'R' ? TH.r : TH.l) * k; } }
+  aimTo(n, v, k, roll = 0) { const d = this.rag.parts[n].def; _q.setFromUnitVectors(d.dir, v); if (roll) _q.premultiply(_q2.setFromAxisAngle(v, roll)); this.rag.pose[n].slerp(_q, k); }
   wristL() { const r = this.rag, x = r.handAxes && r.handAxes.lArmR; return this._wl || (this._wl = x ? r.parts.lArmR.def.a.distanceTo(x.wrist) : this.len.l * 0.62); }
   palmL() { return 0.085 * this.rag.height / 1.75; }
-  // which way the gun points in the hand, as it was scanned: the barrel along the fingers' line, the top of it on the thumb's side
-  fist(s) { const c = this.cs['f' + s]; if (c) return c; const r = this.rag, x = r.handAxes['lArm' + s], f = x.along.clone().normalize(), p = x.palm.clone().normalize(), u = V().crossVectors(p, f).normalize(); if (u.z < 0) u.negate(); const right = V().crossVectors(f, u), q = Qt().setFromRotationMatrix(_m.makeBasis(right, u, f.clone().negate()));
-    return (this.cs['f' + s] = { q, inv: q.clone().invert(), pos: x.wrist.clone().addScaledVector(f, this.palmL()).addScaledVector(p, 0.030 * r.height / 1.75).sub(r.parts['lArm' + s].def.center) }); }
+  // which way the gun points in the hand, as it was scanned: the barrel along the fingers' line and a bit up from it, the top of it on the thumb's side; its grip level with the
+  // middle of the four fingers (not of the whole hand: with the thumb in it too that's higher, and the gun stood up out of the fist)
+  fist(s) { const c = this.cs['f' + s]; if (c) return c; const r = this.rag, x = r.handAxes['lArm' + s], f = x.along.clone().normalize(), p = x.palm.clone().normalize(), u = V().crossVectors(p, f).normalize(); if (u.z < 0) u.negate();
+    const at = x.wrist.clone().addScaledVector(f, this.palmL()).addScaledVector(p, 0.030 * r.height / 1.75); if (x.f) { let y = 0, n = 0; for (const j in x.f) { y += x.f[j].k.clone().sub(at).dot(u); n++; } at.addScaledVector(u, y / n); } const t = SLOPE[s], f0 = f.clone(); f.multiplyScalar(Math.cos(t)).addScaledVector(u, Math.sin(t)); u.multiplyScalar(Math.cos(t)).addScaledVector(f0, -Math.sin(t)); const right = V().crossVectors(f, u), q = Qt().setFromRotationMatrix(_m.makeBasis(right, u, f.clone().negate()));
+    return (this.cs['f' + s] = { q, inv: q.clone().invert(), pos: at.sub(r.parts['lArm' + s].def.center) }); }
   wristTo(s, dir, k) { const n = 'lArm' + s, G = this.fist(s), h = this.rag.handPose[n]; _m.lookAt(_e.set(0, 0, 0), dir, UP); _q.setFromRotationMatrix(_m);      // (barrel, -Z, along dir; +Y up)
     _q2.copy(this.rag.pose[n]).invert().multiply(_q).multiply(G.inv); const a = 2 * Math.acos(Math.min(1, Math.abs(_q2.w))); if (a > 1.35) _q2.slerp(_q3.identity(), 1 - 1.35 / a); h.q.identity().slerp(_q2, k); }
 

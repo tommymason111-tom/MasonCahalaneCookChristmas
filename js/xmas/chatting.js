@@ -25,7 +25,8 @@ const LOOK = `#chat-ask { position: fixed; left: 50%; bottom: max(262px, calc(en
 #chat-ask button { min-width: 96px; height: 54px; padding: 0 18px; border-radius: 27px; border: 2px solid rgba(255,255,255,0.8); color: #fff; font: 900 18px/1 var(--fh); letter-spacing: 0.02em; text-shadow: 0 1px 2px rgba(0,0,0,0.5); background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0) 55%), rgba(31,138,98,0.94); box-shadow: 0 8px 20px rgba(0,0,0,0.4); touch-action: none; }
 #chat-ask button[data-a=no] { background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0) 55%), rgba(184,34,61,0.94); } #chat-ask button:active { transform: scale(0.93); }
 #chat-ask kbd { display: none; font: 800 12px/1 var(--fh); margin-left: 8px; padding: 3px 7px; border-radius: 6px; background: rgba(0,0,0,0.3); } body.keys #chat-ask kbd { display: inline-block; } body.keys #chat-ask { bottom: 120px; }
-@media (orientation: landscape) and (max-height: 540px) { #chat-ask { bottom: max(22px, env(safe-area-inset-bottom)); } #chat-ask button { height: 48px; min-width: 84px; } }`;
+body:has(#bar-act:not([hidden])) #chat-ask { bottom: max(334px, calc(env(safe-area-inset-bottom) + 326px)); }      /* (over the bar's own button, and SPRINT) */
+@media (orientation: landscape) and (max-height: 540px) { #chat-ask { bottom: max(84px, calc(env(safe-area-inset-bottom) + 64px)); } body:has(#bar-act:not([hidden])) #chat-ask { bottom: max(146px, calc(env(safe-area-inset-bottom) + 126px)); } #chat-ask button { height: 48px; min-width: 84px; } }`;
 let CARD = null; onLeave(() => { if (CARD) { CARD.remove(); CARD = null; } });
 
 export class Chatting {
