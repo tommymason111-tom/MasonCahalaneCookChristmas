@@ -64,13 +64,14 @@ function cut(g, y) { const o = fromGeo(g), P = o.P, side = [[], []]; for (let t 
 const turned = (rows, n = 40, inside = false) => sheet(rows.length - 1, n, (k, j) => { const a = j / n * TAU, [r, y, u, v] = rows[k]; return [Math.sin(a) * r, y, Math.cos(a) * r, u, v]; }, inside);
 
 // ---- the three tubs. R: how wide, y: where its lid comes down to (both the closed one's own measure), in: its inside
-const MADE = new Map(); export function forgetShapes() { for (const S of MADE.values()) for (const g of [S.body, S.lid, S.heap]) g && g.dispose(); MADE.clear(); }
+const MADE = new Map(); export function forgetShapes() { const L = [...MADE.values()]; MADE.clear(); for (const S of L) if (S) for (const g of [S.body, S.lid, S.heap]) g && g.dispose(); }
 export function shapes(kind) { if (!MADE.has(kind)) for (const _ of making(kind)); return MADE.get(kind); }
 export async function ready(kind) { if (!MADE.has(kind)) for (const _ of making(kind)) await step(); return MADE.get(kind); }
 function* making(kind) {
   SEED = 11; const I4 = new THREE.Matrix4(); let S = null;
   if (kind === 'celebtub') {
-    const L0 = things.parts('celebtub', { mid: true }); if (!L0) { MADE.set(kind, null); return; } const [g, mat] = L0[0], y = 0.0665 - 0.0475, f = -0.0475, [tub, lid] = cut(g, 0.0645 - 0.0475), red = [200 / 4096, 1590 / 5120], dark = [440 / 4096, 1840 / 5120];
+    const L0 = things.parts('celebtub', { mid: true }); if (!L0) return;      // (Tewkes Road hasn't got one)
+    const [g, mat] = L0[0], y = 0.0665 - 0.0475, f = -0.0475, [tub, lid] = cut(g, 0.0645 - 0.0475), red = [200 / 4096, 1590 / 5120], dark = [440 / 4096, 1840 / 5120];
     const body = new Pile().add(tub, I4).add(turned([[0.1030, y, ...red], [0.1012, y + 0.0008, ...red], [0.0994, y - 0.0004, ...red], [0.0972, y - 0.03, ...red]], 44), I4).add(turned([[0.0972, y - 0.03, ...dark], [0.0925, f + 0.004, ...dark], [0.0001, f + 0.004, ...dark]], 44), I4);
     const under = new Pile().add(lid, I4).add(turned([[0.0001, 0.0903 - 0.0475 - 0.0016, ...red], [0.1052, 0.0903 - 0.0475 - 0.0018, ...red], [0.1042, 0.0650 - 0.0475 + 0.0008, ...red]], 44), I4);
     yield; const ids = ['cel-galaxy', 'cel-bounty', 'cel-twix', 'cel-maltesers', 'cel-mars', 'cel-milkyway', 'cel-snickers'], sorts = ids.map(id => fromGeo(things.parts(id, { mid: true })[0][0])), H = yield* heap(sorts, 44, { R: 0.094, y0: f + 0.006, y1: y, k: 1.28 });
