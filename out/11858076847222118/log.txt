@@ -1,0 +1,17 @@
+m_juke 17s SAYS sharper: strips could not be checked
+m_juke 26s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke"],"ms":9680}
+m_juke 41s 
+tap true
+playing 5 gain true ctx running k 3
+notes 11 said 0
+tap true
+another 1
+tap true
+same again stops -1
+tap true
+paints in 2s looking 17
+looking away 0 loud 0.151
+reset -1
+left 0 -1
+m_juke 41s errors 0
+m_juke 41s PROBLEMS 1 warning sharper: strips could not be checked
