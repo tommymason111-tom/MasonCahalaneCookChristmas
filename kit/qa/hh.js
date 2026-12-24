@@ -1,0 +1,2 @@
+for (let k = 0; k < 120; k++) { await sim(0.2); await new Promise(r => setTimeout(r, 1000)); const ok = await ev(() => ['joan','lisa','sophie'].every(id => (XM.cast || []).some(c => c.id === id && c.rag.modelLoaded))); if (ok) break; }
+for (const id of ['joan','lisa','sophie']) console.log('HH', id, JSON.stringify(await ev((id) => { const i = XM.cast.find(c => c.id === id).rag.hemSeamInfo; return i; }, id)));
