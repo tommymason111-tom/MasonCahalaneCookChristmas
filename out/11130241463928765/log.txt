@@ -1,0 +1,7 @@
+mx_chat_sb 33s in
+mx_chat_sb 37s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'obj')
+    at Tubs.shutUp (http://localhost:38743/js/xmas/choctub.js:84:29)
+    at eval (eval at evaluate (:311:30), <anonymous>:5:350)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymo
+mx_chat_sb 37s PROBLEMS 1 warning sharper: strips could not be checked
