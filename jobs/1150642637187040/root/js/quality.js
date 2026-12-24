@@ -484,22 +484,9 @@ function lighter() { _sm.length = 0;
   for (const rag of RAGS) { const m = rag.mesh, q = rag.qlod; if (m && q && q.shadow && m.geometry === q.base && m.castShadow) { _sm.push(m); m.geometry = q.shadow; } }
   SHADOW_SWAPS += _sm.length; }
 function fuller() { for (const m of _sm) m.geometry = m.userData.rag.qlod.base; }
-// WHICH PROGRAM IT NEEDS, WORKED OUT ONCE. Thirty times a picture three.js was working out all over again which program on the chip a thing's drawn with, and
-// getting the same answer. For two reasons:
-//  - every shadow's drawn in one and the same material, whatever's casting it, so each time it went from a batch to a person to a plain shape it was asked again.
-//    Here a batch, a lot of copies and a person each have one of their own, just the same in every way (only while the shadows are being drawn: nothing else sees it)
-//  - a slip in this version of it (r170): it looks for a batch's colours under the wrong name (colorTexture), so a batch with none was asked about at every drawing
-let casting = false; const DEPTHS = new Map();
-const depthOf = (k) => { let m = DEPTHS.get(k); if (!m) DEPTHS.set(k, m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking })); return m; };
-const holed = (m) => (Array.isArray(m) ? m.some(holed) : m.alphaTest > 0 || !!m.clippingPlanes || !!m.displacementMap);      // (three.js makes these one each itself)
-const long = (a) => (a ? a.length : 0);
-for (const [C, kind] of [[THREE.BatchedMesh, (o) => 'batch' + !!o._colorsTexture], [THREE.InstancedMesh, (o) => 'copies' + !!o.instanceColor + !!o.morphTexture + long(o.geometry.morphAttributes.position)],
-  [THREE.SkinnedMesh, (o) => { const a = o.geometry.morphAttributes; return 'person' + long(a.position) + '.' + long(a.normal) + '.' + long(a.color); }]])
-  Object.defineProperty(C.prototype, 'customDepthMaterial', { configurable: true, get() { return this.__depth || (casting && !holed(this.material) ? depthOf(kind(this)) : undefined); }, set(m) { this.__depth = m; } });
-if (!('colorTexture' in THREE.BatchedMesh.prototype)) Object.defineProperty(THREE.BatchedMesh.prototype, 'colorTexture', { configurable: true, get() { return this._colorsTexture; } });
 function wrapShadows(renderer, scene) {
   const sm = renderer && renderer.shadowMap; if (!sm || sm.__xmWrapped) return; sm.__xmWrapped = true;
-  const base0 = sm.render, base = function (...a) { casting = true; try { return base0.apply(this, a); } finally { casting = false; } };
+  const base = sm.render;
   sm.render = function (lights, sc, cam) {
     if (!sm.enabled || !lights || !lights.length) return base.call(this, lights, sc, cam);
     if (SH.off || lights.length > 1 || !lights[0].isDirectionalLight || !lights[0].shadow) return base.call(this, lights, sc, cam);      // (only ever the sun here)
