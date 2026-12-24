@@ -1,2 +1,7 @@
 rss-new-pc 30s 0 sandybay heap 49 buffers 268 geo/tex/prog 405/259/124 now {"browser":268,"zygote":85,"gpu-process":2451,"utility":179,"renderer":2022} most {"browser":262,"zygote":85,"gpu-process":2261,"utility":179,"renderer":2243} free 5406 of 16087
 rss-new-pc 49s 1 tewkes heap 50 buffers 196 geo/tex/prog 484/260/199 now {"browser":304,"zygote":85,"gpu-process":2178,"utility":182,"renderer":1945} most {"browser":305,"zygote":85,"gpu-process":2486,"utility":189,"renderer":2959} free 4203 of 16087
+rss-new-pc 64s 2 sandybay heap 55 buffers 272 geo/tex/prog 445/266/203 now {"browser":359,"zygote":85,"gpu-process":2492,"utility":172,"renderer":2079} most {"browser":364,"zygote":85,"gpu-process":2178,"utility":188,"renderer":3004} free 5460 of 16087
+rss-new-pc 77s 3 tewkes heap 53 buffers 193 geo/tex/prog 483/258/200 now {"browser":368,"zygote":41,"gpu-process":2089,"utility":139,"renderer":1923} most {"browser":398,"zygote":85,"gpu-process":2493,"utility":187,"renderer":2888} free 2948 of 16087
+rss-new-pc 88s 4 sandybay DIED Error: page.evaluate: Target crashed  most {"browser":413,"zygote":41,"gpu-process":2101,"utility":143,"renderer":2843} free 3957 of 16087
+rss-new-pc 88s FAILED page.evaluate: Target crashed 
+rss-new-pc 88s PROBLEMS 1 CRASH
