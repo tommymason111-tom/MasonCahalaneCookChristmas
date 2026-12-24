@@ -1,0 +1,11 @@
+mx_vr_sb 25s in
+mx_vr_sb 26s start [2.85,2.25,-0.75]
+mx_vr_sb 28s lid {"tilt":0.82,"at":"lid","dist":0.064,"stuck":true,"lidHeld":"chlid","popAtMm":60,"pulses":4,"lidOff":0.267,"n":76}
+mx_vr_sb 29s lid back on {"over":true,"shut":true,"lidGone":true,"lids":0}
+mx_vr_sb 31s squeeze + twist {"stuck":true,"twistRad":0.72,"held":null,"lids":1}
+mx_vr_sb 32s a sweet {"n":76,"at":"sweet","held":"minihero","n2":75,"eaten":true,"after":0,"wrap":1}
+mx_vr_sb 34s several [["minihero","minihero","minihero"],72]
+mx_vr_sb 37s tip it up {"was":72,"left":28,"bits":26}
+mx_vr_sb 39s table {"far":0.67,"alone":null,"steady":"lid","open":true,"lid":"chlid"}
+mx_vr_sb 50s radar {"asks":["ask","5.6","0.90"],"taken":[true,"ta","nibble","0.4"],"after":["",null,"phone"],"said":["joan: Is that my tin? Wait for me!","karen: Mum, where do you keep your bleach? I'm only going to do the sink.","michael: Charli! Return to sender!","That's Teddy's ball: pick it up and throw it for him!","sophie: Prosecco o'clock. It's always Prosecco o'clock.","joan: Just a little one. Go on, sweetheart.","joan: Lovely. That'll keep me going till dinner.","You can stroke Teddy: put your hand on him","karen: There. Was that so hard?","lisa: Teddy, leave it! That's got raisins in!"]}
+mx_vr_sb 50s PROBLEMS 1 warning sharper: strips could not be checked
