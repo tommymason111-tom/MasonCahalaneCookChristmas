@@ -1,3 +1,0 @@
-VD 23s in
-VD 55s dig OK {"spot":true,"st":"go","dig":"dig","found":"Garden gnome","flying":false,"y":0.003,"moved":0,"held":true,"after":{"extra":false,"found":0,"hole":false,"st":null,"there":false},"ok":true} SAID ["🐾 Teddy's onto something! Follow his nose...","🧙 A GNOME! He must have been tunnelling out","You can stroke Teddy: put your hand on him"]
-VD 55s PROBLEMS 1 warning sharper: strips could not be checked
