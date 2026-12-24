@@ -1,5 +1,0 @@
-playT 41s details ready true
-playT 41s doors swung 90, bar s2 😤 HANGRY!, stick there 1200 of 1200
-playT 41s arrow true bubble true
-playT 41s lost places 0
-playT 41s PROBLEMS 1 warning sharper: strips could not be checked
