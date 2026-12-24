@@ -1,0 +1,1 @@
+ck-spc 56s ready true cops true in 30018 ms
