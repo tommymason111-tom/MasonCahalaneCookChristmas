@@ -5,3 +5,5 @@ mem-iphone-sandybay-roam-again 43s 2 {"MB":57.6,"buf":266.9,"els":3961,"jsl":89,
 mem-iphone-sandybay-roam-again 47s 3 {"MB":58,"buf":287.4,"els":3963,"jsl":89,"geo":428,"tex":248,"bodies":130,"joints":0,"items":34,"nodes":2818,"ls":40,"iv":3,"prog":119}
 mem-iphone-sandybay-roam-again 51s 4 {"MB":58.7,"buf":272.5,"els":3964,"jsl":89,"geo":428,"tex":248,"bodies":130,"joints":0,"items":34,"nodes":2818,"ls":40,"iv":3,"prog":119}
 mem-iphone-sandybay-roam-again 56s 5 {"MB":59.2,"buf":270.7,"els":3964,"jsl":89,"geo":428,"tex":248,"bodies":130,"joints":0,"items":34,"nodes":2818,"ls":40,"iv":3,"prog":119}
+mem-iphone-sandybay-roam-again 59s 6 {"MB":60.7,"buf":272.2,"els":3966,"jsl":89,"geo":428,"tex":248,"bodies":130,"joints":0,"items":34,"nodes":2858,"ls":40,"iv":3,"prog":119}
+mem-iphone-sandybay-roam-again 62s 7 {"MB":59.7,"buf":255.4,"els":3966,"jsl":87,"geo":428,"tex":248,"bodies":130,"joints":0,"items":34,"nodes":2859,"ls":40,"iv":3,"prog":119}
