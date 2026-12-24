@@ -1,0 +1,143 @@
+nv_d3 33s 4 places: Nan's house 0,9 | Clubhouse -258,43 | Escape ramp 189,14 | Escape ramp (its foot) 84,-40; 94 roads; the widest car 1.90 x 5.09 m; cars at captur -12.1,3.9 ecosport -3.7,8.6 juke 4.7,8.6 bmw 10.7,8.6
+nv_d3 41s ok LINES to Nan's house: 1180 drawn, 28953 spots on them looked at, none crosses anything
+nv_d3 41s ok DOOR at Nan's house: 0.9 m clear on your side all along the last nine metres (39 spots)
+nv_d3 49s ok LINES to Clubhouse: 1180 drawn, 30566 spots on them looked at, none crosses anything
+nv_d3 49s ok DOOR at Clubhouse: 0.9 m clear on your side all along the last nine metres (44 spots)
+nv_d3 58s ok LINES to Escape ramp: 1180 drawn, 28783 spots on them looked at, none crosses anything
+nv_d3 58s ok DOOR at Escape ramp: 0.9 m clear on your side all along the last nine metres (61 spots)
+nv_d3 66s ok LINES to Escape ramp (its foot): 1180 drawn, 28465 spots on them looked at, none crosses anything
+nv_d3 66s ok DOOR at Escape ramp (its foot): 0.9 m clear on your side all along the last nine metres (54 spots)
+nv_d3 83s ok DRIVE to Nan's house from -550,220: 762 m in 78 s, longest stood still 0.2 s, stopped at 1.8,11.5
+nv_d3 83s W t0.6 still 0.6 at -549.91,218.98,146 v 2.64 stick 0.00,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 96s ok DRIVE to Nan's house from 326,473 keeping left: 684 m in 59 s, longest stood still 0.2 s, stopped at -3.1,11.5
+nv_d3 96s W t0.6 still 0.6 at 325.62,472.63,173 v 2.64 stick -0.32,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 101s ok DRIVE to Nan's house from 11,-61: 270 m in 25 s, longest stood still 0.2 s, stopped at 2.1,11.6
+nv_d3 101s W t0.6 still 0.6 at 10.00,-60.65,-98 v 2.64 stick 0.00,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 115s ok DRIVE to Nan's house from -462,-227 keeping left: 961 m in 93 s, longest stood still 0.2 s, stopped at 2.9,11.4
+nv_d3 115s W t0.6 still 0.6 at -461.71,-226.18,-1 v 2.64 stick -0.32,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 121s ok DRIVE to Nan's house from -114,375: 481 m in 42 s, longest stood still 0.2 s, stopped at 3.1,11.5
+nv_d3 121s W t0.6 still 0.6 at -114.09,374.21,170 v 2.64 stick 0.00,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 127s ok DRIVE to Nan's house from 256,154 keeping left: 346 m in 34 s, longest stood still 0.2 s, stopped at -2.3,11.6
+nv_d3 127s W t0.6 still 0.6 at 255.47,152.92,-156 v 2.64 stick -0.32,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 132s ok DRIVE to Nan's house from -283,48: 339 m in 34 s, longest stood still 0.4 s, stopped at 3.7,11.6
+nv_d3 132s W t0.6 still 0.6 at -282.64,47.24,132 v 2.64 stick 0.84,-0.49 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 132s W t26.1 still 0.4 at -91.53,8.86,32 v 2.06 stick -1.00,-0.34 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 143s ok DRIVE to Nan's house from 115,370 keeping left: 655 m in 63 s, longest stood still 0.2 s, stopped at -3.0,11.5
+nv_d3 143s W t0.6 still 0.6 at 115.38,370.08,81 v 2.64 stick -0.32,-0.93 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 150s ok DRIVE to Clubhouse from -550,220: 450 m in 44 s, longest stood still 0.2 s, stopped at -255.9,42.2
+nv_d3 150s W t0.6 still 0.6 at -549.91,218.98,146 v 2.64 stick 0.00,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 163s ok DRIVE to Clubhouse from 326,473 keeping left: 954 m in 86 s, longest stood still 0.2 s, stopped at -256.1,41.7
+nv_d3 163s W t0.6 still 0.6 at 325.62,472.63,173 v 2.64 stick -0.32,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 167s ok DRIVE to Clubhouse from 11,-61: 380 m in 37 s, longest stood still 0.2 s, stopped at -251.1,42.1
+nv_d3 167s W t0.6 still 0.6 at 10.00,-60.65,-98 v 2.64 stick 0.00,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 175s ok DRIVE to Clubhouse from -462,-227 keeping left: 649 m in 60 s, longest stood still 0.2 s, stopped at -255.5,41.7
+nv_d3 175s W t0.6 still 0.6 at -461.71,-226.18,-1 v 2.64 stick -0.32,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 183s ok DRIVE to Clubhouse from -114,375: 536 m in 52 s, longest stood still 0.2 s, stopped at -255.8,42.2
+nv_d3 183s W t0.6 still 0.6 at -114.09,374.21,170 v 2.64 stick 0.00,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 192s NOT right: DRIVE to Clubhouse from 256,154 keeping left: 659 m in 67 s, longest stood still 2.2 s, stopped at -251.8,42.9 ### held up 2.2 s at 36.7,11.8
+nv_d3 192s W t0.6 still 0.6 at 255.47,152.92,-156 v 2.64 stick -0.32,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 192s W t31.8 still 0.6 at 37.42,12.11,-72 v 0.34 stick 0.91,-0.75 someone - held 0.0 by undefined ahead home 0.12 | home 0.32 | home 0.57 | home 0.70 toast  cast 
+nv_d3 192s W t32.1 still 0.9 at 37.45,12.06,-73 v 0.09 stick 0.93,-0.75 someone - held 0.0 by undefined ahead home 0.10 | home 0.30 | home 0.44 | home 0.55 toast  cast 
+nv_d3 192s W t32.4 still 1.2 at 37.44,12.01,-75 v 0.20 stick 0.89,-0.75 someone - held 0.0 by undefined ahead home 0.11 | home 0.25 | home 0.33 | home 0.44 toast  cast 
+nv_d3 192s W t32.7 still 1.5 at 37.46,11.96,-77 v 0.08 stick 0.85,-0.75 someone - held 0.0 by undefined ahead home 0.10 | home 0.15 | home 0.22 | home 0.31 toast  cast 
+nv_d3 192s W t33.0 still 1.8 at 37.43,11.93,-78 v 0.52 stick 0.81,-1.00 someone - held 0.0 by undefined ahead home 0.02 | home 0.06 | home 0.12 | home 0.20 toast  cast 
+nv_d3 192s W t33.3 still 2.1 at 37.04,11.88,-83 v 1.84 stick 0.64,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 201s ok DRIVE to Clubhouse from 115,370: 713 m in 68 s, longest stood still 0.2 s, stopped at -257.9,42.3
+nv_d3 201s W t0.6 still 0.6 at 113.72,369.83,-101 v 2.64 stick 0.00,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 207s ok DRIVE to Clubhouse from -73,149 keeping left: 356 m in 45 s, longest stood still 0.5 s, stopped at -257.7,41.8
+nv_d3 207s W t0.6 still 0.6 at -73.54,149.56,-87 v 2.64 stick -0.32,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 207s W t6.3 still 0.5 at -99.96,158.58,-34 v 2.06 stick 0.67,-0.34 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 219s ok DRIVE to Escape ramp from -550,220: 967 m in 99 s, longest stood still 0.3 s, stopped at 190.8,13.3
+nv_d3 219s W t0.6 still 0.6 at -549.91,218.98,146 v 2.64 stick 0.00,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 227s ok DRIVE to Escape ramp from 326,473 keeping left: 551 m in 51 s, longest stood still 0.2 s, stopped at 191.4,14.2
+nv_d3 227s W t0.6 still 0.6 at 325.62,472.63,173 v 2.64 stick -0.31,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 229s ok DRIVE to Escape ramp from 11,-61: 195 m in 16 s, longest stood still 0.1 s, stopped at 191.1,14.3
+nv_d3 229s W t0.6 still 0.6 at 11.66,-60.42,82 v 2.64 stick 0.00,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 245s ok DRIVE to Escape ramp from -462,-227 keeping left: 1167 m in 113 s, longest stood still 0.2 s, stopped at 190.9,13.9
+nv_d3 245s W t0.6 still 0.6 at -461.71,-226.18,-1 v 2.64 stick -0.32,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 253s ok DRIVE to Escape ramp from -114,375: 686 m in 64 s, longest stood still 0.2 s, stopped at 192.6,14.3
+nv_d3 253s W t0.6 still 0.6 at -114.09,374.21,170 v 2.64 stick 0.00,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 257s ok DRIVE to Escape ramp from 256,154 keeping left: 214 m in 24 s, longest stood still 0.2 s, stopped at 192.0,14.4
+nv_d3 257s W t0.6 still 0.6 at 255.47,152.92,-156 v 2.64 stick -0.32,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 265s ok DRIVE to Escape ramp from -283,48: 591 m in 56 s, longest stood still 0.4 s, stopped at 191.8,13.9
+nv_d3 265s W t0.6 still 0.6 at -282.64,47.24,132 v 2.64 stick 0.84,-0.49 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 265s W t26.1 still 0.4 at -91.08,9.07,40 v 2.50 stick -1.00,-0.49 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 273s ok DRIVE to Escape ramp from 115,370 keeping left: 522 m in 54 s, longest stood still 0.2 s, stopped at 191.9,14.4
+nv_d3 273s W t0.6 still 0.6 at 115.38,370.08,81 v 2.64 stick -0.31,-0.93 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 286s ok DRIVE to Escape ramp (its foot) from -550,220: 906 m in 86 s, longest stood still 0.2 s, stopped at 85.9,-40.2
+nv_d3 286s W t0.6 still 0.6 at -549.91,218.98,146 v 2.64 stick 0.00,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 295s ok DRIVE to Escape ramp (its foot) from 326,473 keeping left: 669 m in 59 s, longest stood still 0.2 s, stopped at 82.4,-41.1
+nv_d3 295s W t0.6 still 0.6 at 325.62,472.63,173 v 2.64 stick -0.32,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 296s ok DRIVE to Escape ramp (its foot) from 11,-61: 77 m in 7 s, longest stood still 0.1 s, stopped at 87.7,-39.3
+nv_d3 296s W t0.6 still 0.6 at 11.66,-60.42,82 v 2.64 stick 0.00,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 311s ok DRIVE to Escape ramp (its foot) from -462,-227 keeping left: 1106 m in 103 s, longest stood still 0.2 s, stopped at 87.5,-39.8
+nv_d3 311s W t0.6 still 0.6 at -461.71,-226.18,-1 v 2.64 stick -0.32,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 318s ok DRIVE to Escape ramp (its foot) from -114,375: 641 m in 55 s, longest stood still 0.2 s, stopped at 85.6,-40.5
+nv_d3 318s W t0.6 still 0.6 at -114.09,374.21,170 v 2.64 stick 0.00,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 323s ok DRIVE to Escape ramp (its foot) from 256,154 keeping left: 332 m in 34 s, longest stood still 0.2 s, stopped at 82.2,-41.2
+nv_d3 323s W t0.6 still 0.6 at 255.47,152.92,-156 v 2.64 stick -0.32,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 329s ok DRIVE to Escape ramp (its foot) from -283,48: 483 m in 45 s, longest stood still 0.2 s, stopped at 85.6,-40.4
+nv_d3 329s W t0.6 still 0.6 at -282.64,47.24,132 v 2.64 stick 0.84,-0.49 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 338s ok DRIVE to Escape ramp (its foot) from 115,370 keeping left: 640 m in 63 s, longest stood still 0.2 s, stopped at 83.3,-40.7
+nv_d3 338s W t0.6 still 0.6 at 115.38,370.08,81 v 2.64 stick -0.32,-0.93 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 343s ok AND ON to Clubhouse from Nan's house: 310 m in 31 s, longest stood still 0.4 s, stopped at -251.4,42.2
+nv_d3 343s W t0.6 still 0.6 at -3.85,11.52,-91 v 2.64 stick -0.19,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 348s ok AND ON to Escape ramp from Nan's house: 255 m in 30 s, longest stood still 2.9 s, backed up 1 times, stopped at 189.8,12.8
+nv_d3 348s W t0.6 still 0.6 at -3.73,11.05,-108 v 2.06 stick 1.00,-0.34 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 348s W t1.2 still 0.4 at -4.41,11.39,-142 v 1.65 stick 1.00,-0.34 someone - held 0.0 by undefined ahead car 0.06 ecosport | car 0.18 ecosport | car 0.37 ecosport | car 0.56 ecosport toast  cast 
+nv_d3 348s W t1.5 still 0.7 at -4.57,11.53,-152 v 0.55 stick 1.00,-0.34 someone - held 0.0 by undefined ahead car 0.07 ecosport | car 0.21 ecosport | car 0.42 ecosport | car 0.70 ecosport toast  cast 
+nv_d3 348s W t1.8 still 1.0 at -4.61,11.57,-156 v 0.52 stick 1.00,-0.34 someone - held 0.0 by undefined ahead car 0.09 ecosport | car 0.24 ecosport | car 0.47 ecosport | car 0.77 ecosport toast  cast 
+nv_d3 348s W t2.1 still 1.3 at -4.65,11.62,-160 v 0.46 stick 1.00,-0.34 someone - held 0.0 by undefined ahead car 0.09 ecosport | car 0.25 ecosport | car 0.49 ecosport | car 0.80 ecosport toast  cast 
+nv_d3 348s W t2.4 still 1.6 at -4.66,11.65,-164 v 0.40 stick 1.00,-0.34 someone - held 0.0 by undefined ahead car 0.09 ecosport | car 0.26 ecosport | car 0.50 ecosport | car 0.83 ecosport toast  cast 
+nv_d3 348s W t2.7 still 1.9 at -4.68,11.69,-168 v 0.38 stick 1.00,-0.34 someone - held 0.0 by undefined ahead car 0.09 ecosport | car 0.26 ecosport | car 0.52 ecosport | car 0.86 ecosport toast  cast 
+nv_d3 348s W t3.0 still 2.2 at -4.68,11.72,-172 v 0.36 stick 1.00,-0.34 someone - held 0.0 by undefined ahead car 0.10 ecosport | car 0.27 ecosport | car 0.54 ecosport | car 0.89 ecosport toast  cast 
+nv_d3 348s W t3.3 still 2.5 at -4.66,11.74,-176 v 0.28 stick 1.00,-0.34 someone - held 0.0 by undefined ahead car 0.09 ecosport | car 0.27 ecosport | car 0.54 ecosport | car 0.91 ecosport toast  cast 
+nv_d3 348s W t3.6 still 2.8 at -4.68,11.82,-176 v -0.73 stick -1.00,0.70 someone - held 0.0 by undefined ahead - | car 0.18 ecosport | car 0.45 ecosport | car 0.82 ecosport toast  cast 
+nv_d3 348s W t4.2 still 0.5 at -4.52,12.87,-179 v -2.05 stick -1.00,0.70 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 348s W t5.1 still 0.4 at -4.11,14.70,139 v -0.25 stick 0.56,-0.49 someone Karen/karen/14.82/-0.50/idle/7.5/1.9 held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 348s W t5.4 still 0.7 at -4.00,14.57,139 v 1.17 stick 0.59,-0.49 someone Karen/karen/14.65/-0.50/idle/7.5/1.9 held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 348s W t5.7 still 1.0 at -3.53,14.22,135 v 2.49 stick 0.58,-0.49 someone Karen/karen/14.05/0.97/idle/7.5/1.9 held 0.0 by undefined ahead house 0.01 | house 0.01 | house 0.01 | house 0.01 toast  cast 
+nv_d3 353s ok AND ON to Escape ramp (its foot) from Nan's house: 344 m in 31 s, longest stood still 0.2 s, stopped at 87.7,-39.2
+nv_d3 353s W t0.6 still 0.6 at -3.85,11.52,-91 v 2.64 stick -0.19,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 358s ok AND ON to Nan's house from Clubhouse: 306 m in 32 s, longest stood still 0.4 s, stopped at 2.4,11.6
+nv_d3 358s W t0.6 still 0.6 at -251.97,42.85,-59 v 2.06 stick -1.00,-0.34 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 358s W t1.5 still 0.4 at -251.88,45.01,-5 v 2.06 stick -1.00,-0.34 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 358s W t2.4 still 0.4 at -250.08,46.20,49 v 2.06 stick -1.00,-0.34 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 365s ok AND ON to Escape ramp from Clubhouse: 558 m in 56 s, longest stood still 0.4 s, stopped at 190.6,13.2
+nv_d3 365s W t0.6 still 0.6 at -251.97,42.85,-59 v 2.06 stick -1.00,-0.34 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 365s W t1.5 still 0.4 at -251.88,45.01,-5 v 2.06 stick -1.00,-0.34 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 365s W t2.4 still 0.4 at -250.08,46.20,49 v 2.06 stick -1.00,-0.34 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 371s ok AND ON to Escape ramp (its foot) from Clubhouse: 450 m in 44 s, longest stood still 0.4 s, stopped at 86.0,-40.2
+nv_d3 371s W t0.6 still 0.6 at -251.97,42.85,-59 v 2.06 stick -1.00,-0.34 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 371s W t1.5 still 0.4 at -251.88,45.01,-5 v 2.06 stick -1.00,-0.34 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 371s W t2.4 still 0.4 at -250.08,46.20,49 v 2.06 stick -1.00,-0.34 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 375s ok AND ON to Nan's house from Escape ramp: 251 m in 30 s, longest stood still 3.5 s, backed up 1 times, stopped at -1.6,11.5
+nv_d3 375s W t0.6 still 0.6 at 189.74,13.39,-94 v 2.06 stick -1.00,-0.34 someone Jimmy/jimmy/184.36/-0.19/idle/3.4/1.3 held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 375s W t1.5 still 0.4 at 188.58,15.22,-40 v 2.06 stick -1.00,-0.34 someone - held 0.0 by undefined ahead - | - | home 0.24 | home 0.63 toast  cast 
+nv_d3 375s W t2.1 still 0.6 at 188.69,15.77,-23 v 0.09 stick -1.00,-0.34 someone - held 0.0 by undefined ahead home 0.10 | home 0.30 | home 0.60 | home 1.00 toast  cast 
+nv_d3 375s W t2.4 still 0.9 at 188.76,15.78,-21 v 0.06 stick -1.00,-0.34 someone - held 0.0 by undefined ahead home 0.10 | home 0.30 | home 0.59 | home 0.99 toast  cast 
+nv_d3 375s W t2.7 still 1.2 at 188.82,15.80,-19 v 0.33 stick -1.00,-0.34 someone - held 0.0 by undefined ahead home 0.12 | home 0.32 | home 0.61 | home 0.96 toast  cast 
+nv_d3 375s W t3.0 still 1.5 at 188.90,15.80,-17 v 0.18 stick -1.00,-0.34 someone - held 0.0 by undefined ahead home 0.10 | home 0.30 | home 0.59 | home 0.79 toast  cast 
+nv_d3 375s W t3.3 still 1.8 at 188.97,15.83,-14 v 0.35 stick -1.00,-0.34 someone - held 0.0 by undefined ahead home 0.11 | home 0.31 | home 0.60 | home 0.61 toast  cast 
+nv_d3 375s W t3.6 still 2.1 at 189.07,15.85,-11 v 0.34 stick -1.00,-0.34 someone - held 0.0 by undefined ahead home 0.11 | home 0.30 | home 0.40 | home 0.46 toast  cast 
+nv_d3 375s W t3.9 still 2.4 at 189.16,15.88,-8 v 0.34 stick -1.00,-0.34 someone - held 0.0 by undefined ahead home 0.11 | home 0.19 | home 0.19 | home 0.49 toast  cast 
+nv_d3 375s W t4.2 still 2.7 at 189.25,15.96,-5 v 0.33 stick 1.00,0.70 someone - held 0.0 by undefined ahead - | - | home 0.13 | home 0.50 toast  cast 
+nv_d3 375s W t4.5 still 3.0 at 189.23,15.79,-7 v -1.14 stick 1.00,0.70 someone - held 0.0 by undefined ahead - | home 0.07 | home 0.07 | home 0.37 toast  cast 
+nv_d3 375s W t4.8 still 3.3 at 189.31,15.26,-6 v -2.05 stick 1.00,0.70 someone - held 0.0 by undefined ahead - | - | - | home 0.03 toast  cast 
+nv_d3 375s W t6.0 still 0.5 at 189.89,13.12,40 v 0.44 stick -0.61,-0.75 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 375s W t6.3 still 0.8 at 190.14,13.37,41 v 1.76 stick -0.62,-0.75 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 375s W t6.6 still 1.1 at 190.76,13.80,47 v 3.08 stick -0.53,-0.75 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 382s ok AND ON to Clubhouse from Escape ramp: 576 m in 52 s, longest stood still 0.2 s, stopped at -251.1,42.1
+nv_d3 382s W t0.6 still 0.6 at 189.79,12.94,-109 v 2.64 stick -0.15,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 384s ok AND ON to Escape ramp (its foot) from Escape ramp: 119 m in 10 s, longest stood still 0.1 s, stopped at 82.6,-41.4
+nv_d3 384s W t0.6 still 0.6 at 189.79,12.94,-109 v 2.64 stick -0.15,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 388s ok AND ON to Nan's house from Escape ramp (its foot): 345 m in 31 s, longest stood still 0.2 s, stopped at 2.1,11.6
+nv_d3 388s W t0.6 still 0.6 at 81.89,-41.74,-117 v 2.64 stick 0.00,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 393s ok AND ON to Clubhouse from Escape ramp (its foot): 455 m in 43 s, longest stood still 0.2 s, stopped at -251.0,42.1
+nv_d3 393s W t0.6 still 0.6 at 81.89,-41.74,-117 v 2.64 stick 0.00,-1.00 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 395s ok AND ON to Escape ramp from Escape ramp (its foot): 120 m in 14 s, longest stood still 0.5 s, stopped at 192.6,15.1
+nv_d3 395s W t0.6 still 0.6 at 82.20,-42.11,-134 v 2.06 stick 1.00,-0.34 someone - held 0.0 by undefined ahead - | - | - | - toast  cast 
+nv_d3 395s W t1.5 still 0.4 at 82.76,-44.20,172 v 2.06 stick 1.00,-0.34 someone - held 0.0 by undefined ahead - | - | - | ground 0.01 toast  cast 
+nv_d3 395s W t2.4 still 0.4 at 84.78,-44.97,118 v 2.06 stick 1.00,-0.34 someone - held 0.0 by undefined ahead - | - | ground 0.13 | - toast  cast 
+nv_d3 395s NAVCLEAR NOT RIGHT: 1 things (sandybay)
+nv_d3 395s no errors
