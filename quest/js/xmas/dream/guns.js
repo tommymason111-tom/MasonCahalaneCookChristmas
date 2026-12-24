@@ -9,6 +9,7 @@
 //   guns_look.js  what they're like, and hands on them       guns_fx.js   flashes, streaks, puffs, bangs, shells     guns_sfx.js  every sound, made here
 //   guns_hits.js  what a shot comes up against               guns_lie.js  the ones lying about                      guns_keys.js  the mouse and keys, and the cross in the middle
 //   guns_true.js  what's really drawn there, and the holes    guns_aim.js  the line and the ring where it's pointing    guns_wheel.js  the weapon wheel
+//   guns_police.js  their cars: through the windows, and the tyres
 //   give(id)  model(id)  shot(from, to)  fx.boom / puff / smoke / stars / sparks  pistol (a promise: model('pistol') works)      for steal.js and cops.js
 import * as THREE from 'three';
 import * as LOOK from './guns_look.js';
@@ -20,6 +21,7 @@ import { Keys } from './guns_keys.js';
 import { Aim, WIDE } from './guns_aim.js';
 import { Wheel, ORDER } from './guns_wheel.js';
 import { Alive } from './guns_alive.js';
+import { Police } from './guns_police.js';
 import { fist } from '../wheel.js';
 import { haptics } from '../../haptics.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = THREE.MathUtils.clamp, ease = (k) => 1 - Math.pow(1 - clamp(k, 0, 1), 3), rnd = (a = 1, b = 0) => b + Math.random() * (a - b), UP = V(0, 1, 0), X = V(1, 0, 0);
@@ -57,7 +59,7 @@ export class Guns {
       this.sfx = new Sfx(() => this.ear()); const noise = this.sfx.ready(breathe); await LOOK.load(R, breathe); await LOOK.thin('pistol', 800); await LOOK.thin('pistol', 0); await breathe();
       const P = this.d.g.room.park; this.fx = new Fx(scene, { ground: (x, z) => P ? P.ground(x, z) : 0, sound: (n, p, v) => this.sfx.play(n, p, v * (n === 'boom' ? 1 : 0.5), 1, n === 'boom' ? 0.8 : 0.1) }); this.fx.felt = (p, s) => this.felt(p, s); this.gotPistol(); await breathe();
       this.G = {}; for (const id of LOOK.IDS) { const g = this.G[LOOK.outer(id)] = LOOK.make(LOOK.outer(id)); g.root.visible = false; await breathe(); }
-      this.hits = new Hits(this.d); this.fx.then = () => this.hits.true.follow(this.fx); this.fx.scorch = (p, n, size) => { _ray.origin.copy(p).addScaledVector(n, 0.35); _ray.direction.copy(n).negate(); const A = this.hits.cast(_ray.origin, _ray.direction, n.y > 0.7 ? 2.8 : 1.3); if (A.on && !A.wheel && A.what !== 'car') this.hits.true.hole(this.fx, _to2.copy(A.point), _n2.copy(A.normal), A.on, size, 12, SOOT, 40); }; this.sight = new Aim(this); this.alive = new Alive(this); this.wheel = new Wheel(this); this.lying = new Lying(this.d, this.fx); await this.lying.ready(breathe); this.rockets(); this.keys = new Keys(this); await noise; await breathe(); if (this.xr) { this.wheel.make(); await breathe(); R.initTexture(this.wheel.tex); await breathe(); R.initTexture(this.wheel.tagT); } else this.wheel.paper(); await breathe();
+      this.hits = new Hits(this.d); this.police = this.hits.police = new Police(this); this.fx.then = () => { this.police.follow(); this.hits.true.follow(this.fx); }; this.fx.scorch = (p, n, size) => { _ray.origin.copy(p).addScaledVector(n, 0.35); _ray.direction.copy(n).negate(); const A = this.hits.cast(_ray.origin, _ray.direction, n.y > 0.7 ? 2.8 : 1.3); if (A.on && !A.wheel && A.what !== 'car') this.hits.true.hole(this.fx, _to2.copy(A.point), _n2.copy(A.normal), A.on, size, 12, SOOT, 40); }; this.sight = new Aim(this); this.alive = new Alive(this); this.wheel = new Wheel(this); this.lying = new Lying(this.d, this.fx); await this.lying.ready(breathe); this.rockets(); this.keys = new Keys(this); await noise; await breathe(); if (this.xr) { this.wheel.make(); await breathe(); R.initTexture(this.wheel.tex); await breathe(); R.initTexture(this.wheel.tagT); } else this.wheel.paper(); await breathe();
       // (everything drawn once, out of sight, so nothing's made while you're playing)
       // (one kind of thing at a time and a picture or two between, none of it put in the scene: a dozen shaders at once is a stop)
       const all = [this.fx.mesh, this.fx.shells], seen = new Set(), made = R.info.programs; for (const g of [this.lying.g, ...Object.values(this.G).map(G => G.root), ...(this.wheel.g ? [this.wheel.g] : [])]) g.traverse(o => { if (o.material) all.push(o); });
@@ -67,7 +69,7 @@ export class Guns {
     this.isReady = true; if (this.want) { const w = this.want; this.want = null; for (const id of w) this.give(id); }
   }
   ear() { const p = this.p, c = p.camera; c.getWorldPosition(_e); _r.set(1, 0, 0).transformDirection(c.matrixWorld); EAR.p.copy(_e); EAR.r.copy(_r); return EAR; }
-  start() { if (!this.isReady) return; this.lying.start(this.d.at); }
+  start() { if (!this.isReady) return; this.lying.start(this.d.at); this.police.start(); }
 
   // ---------------------------------------------------------------- having them
   change() { if (this.onChange) try { this.onChange(); } catch (e) { console.warn('guns', e); } }
@@ -126,7 +128,7 @@ export class Guns {
     if (seen) { this.place(G, h, dt); this.fire(G, h, dt, lock); this.move(G, dt); this.grip(G, h, dt); } else { this.free('right'); this.free('left'); this.left = false; this.sfx.spin(0); this.w = 0; this.sight.none(); this.sight.fresh = true; }
     // the ones lying about: which is pointed at
     if (this.d.on || this.d.phase === 'over') { if (this.d.on && (this.tick & 1)) { let hot = null; if (!lock) { if (xr) { for (const q of p.hands) if (q.tracked && q.ctrl) { hot = this.pointed(this.ray(q)); if (hot) break; } } else hot = this.pointed(this.middle()); } if (hot !== this.lying.hot) { this.lying.hot = hot; if (hot && xr) for (const q of p.hands) if (q.tracked && q.pulse && this.pointed(this.ray(q)) === hot) q.pulse(0.25, 20); } } this.lying.update(dt, at); }
-    this.fx.carry.copy(car ? this.d.vel : ZERO); this.alive.update(dt, G, this.holding, seen && !choosing, G ? G.root.localToWorld(MUZ.copy(G.spec.muzzle)) : null); this.fly3(dt); this.rumbles(dt); if (this.fx.shake > 0.01 && !xr) p.shake(this.fx.shake * 0.5 * Math.min(1, 14 / Math.max(1, this.fx.boomAt ? this.fx.boomAt.distanceTo(at) : 8))); this.hits.true.tick(at); this.hits.true.update(dt, this.fx, at); this.fx.update(dt); this.keys.update(seen && !lock);
+    this.fx.carry.copy(car ? this.d.vel : ZERO); this.alive.update(dt, G, this.holding, seen && !choosing, G ? G.root.localToWorld(MUZ.copy(G.spec.muzzle)) : null); this.fly3(dt); this.rumbles(dt); if (this.fx.shake > 0.01 && !xr) p.shake(this.fx.shake * 0.5 * Math.min(1, 14 / Math.max(1, this.fx.boomAt ? this.fx.boomAt.distanceTo(at) : 8))); this.hits.true.tick(at); this.police.update(dt); this.hits.true.update(dt, this.fx, at); this.fx.update(dt); this.keys.update(seen && !lock);
   }
   // the headset's right hand: the trigger, B (the weapon wheel), the stick up and down (the next one, and the one before)
   pad(h, dt, lock) {
@@ -202,7 +204,7 @@ export class Guns {
   scatter(d, k, a) { _e.crossVectors(d, UP); if (_e.lengthSq() < 1e-4) _e.set(1, 0, 0); _e.normalize(); _f.crossVectors(_e, d); d.addScaledVector(_e, Math.cos(a) * k).addScaledVector(_f, Math.sin(a) * k).normalize(); }
   // one bullet (or one pellet): where it goes, what it does there
   land(o, d, muz, kind, power, wide, see) {
-    const A = this.hits.aim(o, d, RANGE, wide), P = LAND.copy(A.point), fx = this.fx, n = A.normal; if (A.what && A.what !== 'who' && A.d < 3.2 && (kind !== 'pellet' || Math.random() < 0.34)) this.alive.near(P, n, A.d, this.holding); if (see) fx.streak(muz, P, kind === 'pellet' ? { w: 0.010, a: 0.55 } : { w: 0.016 }); const w = A.what; if (w === 'who') { const who = A.who; if (who && who.isCar) { this.dent(A, P, kind === 'pellet' ? 0.62 : 1, kind !== 'pellet' || Math.random() < 0.6, d); } if (kind === 'pellet') { const q = PEL.find(q => q.who === who) || PEL.find(q => !q.who); if (q) { if (!q.who) { q.who = who; q.power = 0; q.point.copy(P); q.dir.copy(A.dir); } q.power += power; } } else { HIT.point.copy(P); HIT.dir.copy(A.dir); HIT.power = power; HIT.kind = kind; if (who && who.hit) who.hit(HIT); } if (!who || !who.isCar) { if (kind !== 'pellet' || Math.random() < 0.5) fx.puff(P, 0.16, 0.95, 0.93, 0.88, 1); if (this.hitT <= 0.11) this.sfx.play('thud', P, 0.8, 1.2, 0); } this.got(); return; }
+    const A = this.hits.aim(o, d, RANGE, wide), P = LAND.copy(A.point), fx = this.fx, n = A.normal; if (A.what && A.what !== 'who' && A.d < 3.2 && (kind !== 'pellet' || Math.random() < 0.34)) this.alive.near(P, n, A.d, this.holding); if (see) fx.streak(muz, P, kind === 'pellet' ? { w: 0.010, a: 0.55 } : { w: 0.016 }); const w = A.what; if (w === 'who') { const who = A.who; if (who && who.isCar && this.police.shot(A, o, A.dir, kind, power, see)) return; if (who && who.isCar) { this.dent(A, P, kind === 'pellet' ? 0.62 : 1, kind !== 'pellet' || Math.random() < 0.6, d); } if (kind === 'pellet') { const q = PEL.find(q => q.who === who) || PEL.find(q => !q.who); if (q) { if (!q.who) { q.who = who; q.power = 0; q.point.copy(P); q.dir.copy(A.dir); } q.power += power; } } else { HIT.point.copy(P); HIT.dir.copy(A.dir); HIT.power = power; HIT.kind = kind; if (who && who.hit) who.hit(HIT); } if (!who || !who.isCar) { if (kind !== 'pellet' || Math.random() < 0.5) fx.puff(P, 0.16, 0.95, 0.93, 0.88, 1); if (this.hitT <= 0.11) this.sfx.play('thud', P, 0.8, 1.2, 0); } this.got(); return; }
     if (!w || w === 'nans') return;      // (Nan's: it stops there, and that's all)
     const T = this.hits.true, on = A.on, big = kind === 'pellet' ? 0.62 : 1;      // (on: what's really drawn there. Without it there's a puff and no hole)
     const some = kind !== 'pellet' || Math.random() < 0.6; if (w === 'ground') { const g = this.d.g.room.park, soft = g && g.grassy(P.x, P.z); if (some) fx.puff(P, 0.24, soft ? 0.42 : 0.66, soft ? 0.36 : 0.64, soft ? 0.26 : 0.60, 1); if (soft) fx.bits(P, n, 2, 0.20, 0.26, 0.09); else { fx.bits(P, n, 2, 0.3, 0.3, 0.3); if (on) T.hole(fx, P, n, on, 0.10 * big, 6, WHITE); } if (some) this.sfx.play('thud', P, 0.45, 1, 0.1); }
@@ -267,8 +269,8 @@ export class Guns {
 
   // ---------------------------------------------------------------- put away
   stop() {
-    this.want = null; if (!this.isReady) { this.have.length = 0; this.holding = null; return; } this.aim(false); this.none(); this.have.length = 0; this.last = this.away_ = null; this.free('left'); this.free('right'); this.reset(); this.said = {}; this.hintT = undefined; this.wheel.shut(); this.lying.stop(); for (const r of this.R) { r.on = false; r.g.visible = false; r.g.removeFromParent(); } this.alive.stop(); this.hits.true.clear(this.fx); this.fx.clear(); this.fx.boomAt = null; this.sfx.stop(); this.keys.stop(); for (const h of this.p.hands) if (h.extra && h.extra.gun) h.extra = null; this.change();
+    this.want = null; if (!this.isReady) { this.have.length = 0; this.holding = null; return; } this.aim(false); this.none(); this.have.length = 0; this.last = this.away_ = null; this.free('left'); this.free('right'); this.reset(); this.said = {}; this.hintT = undefined; this.wheel.shut(); this.lying.stop(); for (const r of this.R) { r.on = false; r.g.visible = false; r.g.removeFromParent(); } this.alive.stop(); this.police.stop(); this.hits.true.clear(this.fx); this.fx.clear(); this.fx.boomAt = null; this.sfx.stop(); this.keys.stop(); for (const h of this.p.hands) if (h.extra && h.extra.gun) h.extra = null; this.change();
   }
-  dispose() { this.stop(); this.dead = true; this.isReady = false; if (this.keys) this.keys.dispose(); if (this.wheel) this.wheel.dispose(); if (this.lying) this.lying.dispose(); if (this.hits) this.hits.true.dispose(); if (this.G) for (const k in this.G) this.G[k].gone(); this.G = null; if (this.fx) this.fx.dispose(); if (this.sfx) this.sfx.dispose(); LOOK.unload(); }
+  dispose() { this.stop(); this.dead = true; this.isReady = false; if (this.keys) this.keys.dispose(); if (this.wheel) this.wheel.dispose(); if (this.lying) this.lying.dispose(); if (this.police) this.police.dispose(); if (this.hits) this.hits.true.dispose(); if (this.G) for (const k in this.G) this.G[k].gone(); this.G = null; if (this.fx) this.fx.dispose(); if (this.sfx) this.sfx.dispose(); LOOK.unload(); }
 }
 const WHITE = [1, 1, 1, 1], SOOT = [0.010, 0.008, 0.006, 0.85], _ray = new THREE.Ray(), _to2 = V(), _n2 = V(), EAR = { p: V(), r: V() }, RAY = new THREE.Ray(), TAP = new THREE.Ray(), FROM = { p: V(), q: new THREE.Quaternion() }, MUZ = V(), DIR = V(), SP = V(), LAND = V(), SHIFT = new THREE.Matrix4();

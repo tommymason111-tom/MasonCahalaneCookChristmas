@@ -173,7 +173,7 @@ export function setupTouch(cb) {
     // Fling the Family: GRAB, and THROW once you're holding someone (hot: you're at a sprint, or right at the line)
     setGrab(label, hot = false) { if (grab.dataset.l !== label) { grab.dataset.l = label; grab.textContent = label; } if (grab.classList.contains('hot') !== hot) grab.classList.toggle('hot', hot); },
     hint(txt) { hint.textContent = mine(txt); hint.classList.add('on');
-      // (under the HUD's top line, never over it)
-      const top = document.getElementById('hud-top'); hint.style.top = top && top.offsetParent ? Math.round(top.getBoundingClientRect().bottom + 8) + 'px' : ''; clearTimeout(hint._t); hint._t = setTimeout(() => hint.classList.remove('on'), 2200); },
+      // (under the HUD's top line, and whatever else is up there where it'd be: never over it)
+      const top = document.getElementById('hud-top'); hint.style.top = top && top.offsetParent ? Math.round(top.getBoundingClientRect().bottom + 8) + 'px' : ''; const r = hint.getBoundingClientRect(); let y = r.top; if (r.height) for (const el of document.querySelectorAll('#hud-toast.on, #satnav, #xpop.on, #nh-gps, #nh-dzb')) { const q = el.getBoundingClientRect(); if (q.height && q.left < r.right && q.right > r.left && q.bottom + 8 > y && q.top < y + r.height) y = q.bottom + 8; } if (y > r.top) hint.style.top = Math.round(y) + 'px'; clearTimeout(hint._t); hint._t = setTimeout(() => hint.classList.remove('on'), 2200); },
   };
 }

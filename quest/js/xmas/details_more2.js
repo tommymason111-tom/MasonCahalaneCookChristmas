@@ -71,14 +71,14 @@ export function buildMore2(D, run) {
     const N = 70, geo = new THREE.BufferGeometry(), P = new Float32Array(N * 3), V = new Float32Array(N * 3); const R = rng(4);
     for (let i = 0; i < N; i++) { P[i * 3] = (R() - 0.5) * 0.05; P[i * 3 + 1] = 0.042 + R() * 0.004; P[i * 3 + 2] = (R() - 0.5) * 0.05; } geo.setAttribute('position', new THREE.BufferAttribute(P, 3));
     const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.0035, sizeAttenuation: true })); g.add(pts); g.traverse(o => { o.userData.details = true; });
-    let swirl = 0; const C = new THREE.Vector3(s.x, s.y + 0.075, s.z);
+    let swirl = 0; const C = new THREE.Vector3(s.x, s.y + 0.075, s.z), GL = D.game.globe = { g, C, mid: () => g.localToWorld(C.set(0, 0.075, 0)), shake() { swirl = 2.5; for (let i = 0; i < N * 3; i++) V[i] += (Math.random() - 0.5) * 0.15; D.snd('tinkle', C, 0.3); }, shaken: null };      // (shaken: what else happens when it is: extras/globe.js)
     D.tick((dt) => { if (swirl <= 0 && Math.max(...V) < 0.001) return; swirl = Math.max(0, swirl - dt);
       for (let i = 0; i < N; i++) { const o = i * 3; let x = P[o], y = P[o + 1] - 0.075, z = P[o + 2]; if (swirl > 0) { V[o] += (-z * 3 + (Math.random() - 0.5)) * dt * 0.6 * swirl; V[o + 2] += (x * 3 + (Math.random() - 0.5)) * dt * 0.6 * swirl; V[o + 1] += (Math.random() - 0.4) * dt * 0.5 * swirl; }
         V[o + 1] -= 0.012 * dt; for (const k of [0, 1, 2]) V[o + k] *= Math.exp(-dt * 1.5); x += V[o] * dt; y += V[o + 1] * dt; z += V[o + 2] * dt;
         const r = Math.hypot(x, y, z); if (r > 0.04) { x *= 0.04 / r; y *= 0.04 / r; z *= 0.04 / r; } if (y < -0.033) { y = -0.033; V[o + 1] = 0; V[o] *= 0.5; V[o + 2] *= 0.5; }
         P[o] = x; P[o + 1] = y + 0.075; P[o + 2] = z; }
       geo.attributes.position.needsUpdate = true; }, C, 6);
-    D.taps.add({ pos: C, r: 0.07, onTap: () => { swirl = 2.5; for (let i = 0; i < N * 3; i++) V[i] += (Math.random() - 0.5) * 0.15; D.snd('tinkle', C, 0.3); } }); return true; });
+    D.taps.add({ pos: GL.mid, r: 0.07, onTap: () => { GL.shake(); if (GL.shaken) GL.shaken(); } }); return true; });
   run('M45', 'the kettle boiling now and then', () => { const k = looseBy(D.room, /kettle/i)[0]; if (!k) return 'no kettle'; const m = k.mesh; const wb = new THREE.Box3().setFromObject(m), wp = worldPos(m, new THREE.Vector3()), bb = { min: wb.min.clone().sub(wp), max: wb.max.clone().sub(wp) };
     const rumble = D.loop('kettle'); let st = 'idle', t = 0, next = 60 + Math.random() * 90; const P = new THREE.Vector3();
     const em = steamer(D.puffs, (v) => worldPos(m, v).add(_w.set(bb.max.x * 0.6, bb.max.y + 0.01, 0)), { rate: 16, size: 2.2, spread: 0.02, life: 2.6, alpha: 0.22, hot: () => st === 'boil' ? smooth(12, 20, t) + 0.15 : st === 'done' ? Math.max(0, 1 - t / 6) : 0 });
