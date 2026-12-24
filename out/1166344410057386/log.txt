@@ -1,5 +1,0 @@
-v4 26s console sharper: strips could not be checked
-v4 32s 
-OK  the bath's cold tap cold | lit tap true held true press on true 1.00 off true | moved 1.00 hot  stays 1.00 | hand in it true | from back tap true true | told: Twist it, or just press
-slowest picture 28.6 over 40 ms 0 of 642
-v4 32s PROBLEMS 1 warning sharper: strips could not be checked
