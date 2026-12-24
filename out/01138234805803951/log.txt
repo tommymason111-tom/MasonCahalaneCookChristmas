@@ -1,0 +1,27 @@
+XG 99s surprises {"loaded":["sugar","party","globe","wardrobe","telly","cheats","suitcase","selfie","statues","scooter","plug"],"calls":["wardrobe","suitcase"],"other":["party"]}
+XG 106s right squeeze mug yes true let go
+XG 106s right squeeze mug yes true let go
+XG 106s right squeeze mug yes true let go
+XG 106s right squeeze glass yes true let go
+XG 106s right squeeze cracker yes true let go
+XG 106s right squeeze mug yes true let go
+XG 106s right trigger mug yes true let go
+XG 106s right trigger mug yes true let go
+XG 106s right trigger mug yes true let go
+XG 106s right trigger glass yes true let go
+XG 106s right trigger cracker yes true let go
+XG 106s right trigger mug yes true let go
+XG 106s left squeeze mug yes true let go
+XG 106s left squeeze mug yes true let go
+XG 106s left squeeze mug NO dead=false far=1.06 aim=undefined other=undefined true let go
+XG 106s left squeeze glass yes true let go
+XG 106s left squeeze cracker yes true let go
+XG 106s left squeeze mug yes true let go
+XG 106s left trigger mug yes true let go
+XG 106s left trigger mug yes true let go
+XG 106s left trigger mug yes true let go
+XG 106s left trigger glass yes true let go
+XG 106s left trigger cracker yes true let go
+XG 106s left trigger mug yes true let go
+XG 106s PROBLEMS 2 warning sharper: strips could not be checked
+   1 not picked up
