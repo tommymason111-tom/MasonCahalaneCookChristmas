@@ -1,4 +1,0 @@
-PICP 18s start ["on","jimmy,sophie,charli,lisa","lisa 3.5,joan 2.6,charli 0.5,karen 3.6,paul 14.0,michael 0.5,sophie 2.6,jimmy 1.8","6.60,2.22,-2.40"]
-PICP 55s pics jimmy_thr0 jimmy_thr1 jimmy_thr2 jimmy_thr3 jimmy_thr4 jimmy_thr5 jimmy_thr6 view1 sophie_thr0 sophie_thr1 sophie_thr2 lisa_thr0 sophie_thr3 sophie_thr4 lisa_thr1 view2 duck_sophie got_sophie wide1 wide2 wide3 hide_sophie karen_wipe
-PICP 55s res {"info":"jimmy hide hide0 [\"7.5\",\"-4.7\",true] | sophie hide hide1 [\"6.9\",\"-0.4\",false] | charli reach hide0 [\"8.7\",\"0.2\",false] | lisa reach hide0 [\"5.1\",\"1.1\",false]","throws":36,"res":"Top shot: Lisa, 10 hits. Jimmy got you 5 times!","maxLoose":8,"max":"28.9 on,go,go,go,go","avg":"0.123","on":false}
-PICP 55s no errors

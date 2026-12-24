@@ -1,0 +1,9 @@
+DS 29s in
+DS 31s extras 1
+DS 31s == dig
+DS 31s {"area":{"x0":-6.15,"x1":10.15,"z0":-13,"z1":-7.715},"wait":61,"left":14,"mode":"follow","spots":[[1.1,-9.2],[3.9,-8.5],[0.9,-9]]}
+DS 35s {"st":[[0,"go/sniff",8.3],[9.5,"look/sniff",5.1],[0,"look/stand",5],[0,"go/stand",5],[1.6,"go/sniff",4.1],[7,"sniff/sniff",0.4],[8.3,"dig/sniff",0.3]],"started":["go","dig",["🐾 | Teddy's onto something! | Follow his nose..."]],"waits":9.5,"dug":8.3,"far":5.7,"end":"dig","H":[5.66,0.01,-8.71]}
+DS 43s {"t":1.4,"name":"Pirate's treasure","told":["🏴‍☠️ | PIRATE TREASURE! | Oh. No. They're chocolate. Even better!"],"top":0.7,"fromTeddy":0.26,"land":[2.08,0.01],"still":true,"after":[null,"follow",149,false]}
+DS 44s {"names":["Enormous sprout 0.16","Present 0.41","Dinosaur bone 0.71","Egg timer 0.13","Squeaky pudding 0.12","Old phone 0.16","Pirate's treasure 0.35","Football 0.31","Welly boots 0.38","Screwdriver 0.25","Lipstick 0.10","Garden gnome 0.45","Game controller 0.19","Toaster 0.31"],"rest":[-0.001,0,-0.002,0,0,0.007,0.002,-0.001,-0.002,0.017,0,0,0,0],"n":14,"fly":0}
+DS 51s {"clear":{"found":0,"list":15,"had":15,"n":[60,60],"held":false,"hole":false,"scene":16,"mode":"follow","st":null},"go":"go","how":[4.2],"dig":["dig",true],"mid":[null,false,"follow",false,0],"go2":"go","taken":[null,"follow",false],"go3":"go","never":[28,null,"follow"]}
+DS 51s PROBLEMS 1 warning sharper: strips could not be checked
