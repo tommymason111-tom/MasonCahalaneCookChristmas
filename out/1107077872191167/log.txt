@@ -1,0 +1,5 @@
+VRP 41s up {"state":"here","ms":1781,"worst":24.9,"over40":0}
+VRP 44s espressomartini menu {"pose":true,"ng":true,"picked":"espressomartini","noGrabAfter":false}
+VRP 45s    {"i":1,"text":"Get a cocktail glass","secs":0.7,"moved":true}
+VRP 57s FAILED ENOENT: no such file or directory, open '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/dkpics/vr_espressomartini_1.jpg'
+VRP 57s PROBLEMS 1 warning sharper: strips could not be checked
