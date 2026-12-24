@@ -1,6 +1,0 @@
-VRw 22s ready [true,true]
-VRw 55s started true,true,true,true
-VRw 55s on foot true
-VRw 59s walk {"moved":8.99,"slid":10.62,"worst":0.049,"by":{"police cars":7.516,"solid things":2.262},"max":{"police cars":0.046,"solid things":0.048},"nearest":0.25,"who":"the police car","inside":0,"pictures":360,"shots":0,"knocks":[],"from":8.99}
-VRw 61s lean {"leaning":{"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":0.67,"who":"the police car","inside":0,"pictures":72,"shots":0,"knocks":[]},"still":{"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":0.67,"who":"the police car","inside":0,"pictures":144,"shots":0,"knocks":[]}}
-VRw 61s PROBLEMS 1 warning sharper: strips could not be checked
