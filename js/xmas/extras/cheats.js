@@ -42,7 +42,7 @@ export default class Cheats {
   constructor(E) {
     this.E = E; this.g = E.g; this.p = E.g.player; this.ok = E.g.modeId === 'roam'; this.h = null; this.up = false; this.hideT = 0; this.t = 0; this.folk = new Map(); this.boing = 0; this.C = {};
     for (const c of LIST) { const me = this; this.C[c.id] = { c, on: false, k: 0, get id() { return 'cheat ' + c.id; }, off() { me.turn(c.id, false); } }; }
-    this.moon = { g: MOON, up: (p) => { const r = this.g.room, inn = !r.indoors || r.indoors(p.head.x, p.head.z); return Math.sqrt(2 * MOON * (p.flatMode ? (inn ? 0.6 : 1.7) : inn ? 0.45 : 0.75)); } }; }
+    this.moon = { g: MOON, up: (p) => { const r = this.g.room, inn = !r.indoors || r.indoors(p.head.x, p.head.z); return Math.sqrt(2 * MOON * (p.flatMode ? (inn ? 0.85 : 1.7) : inn ? 0.62 : 0.9)); } }; }
 
   // (the controller's put where details_more1.js found room for it, once that's been worked out)
   async make() {
