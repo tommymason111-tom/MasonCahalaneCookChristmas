@@ -1,4 +1,0 @@
-rsquest 24s random walks 252 jumps 948 stuck 0 ended up stood on a table 1
-rsquest 24s random worst {"side":0.2,"up":0.13,"at":["-80.3","40.6","0.00","0.17","-0.130"],"sat":["-253.32","59.11","0.00","0.00","random 6"]}
-rsquest 24s finished random
-rsquest 24s no errors
