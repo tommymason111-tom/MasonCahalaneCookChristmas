@@ -1,1 +1,4 @@
 block2 73s ready true cops true in 31747 ms
+block2 89s ["block made true in 699 ms, tries 0",{"placed":[[126,2.9,1.1,1.1,2,false,true],[84,2.9,0,0,1,true,true]],"met":1,"worst":6.5,"mean":0.02,"say":["🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family","Want to go faster? Press T for TURBO","🚧 ROADBLOCK! Smash through the middle, or go round on the grass","Ten seconds out of their sight and you've lost them","You can get out and run for it: C"]},"on again on",{"hw":3.5,"gap":2.9,"by":0,"held":0,"spikes":-21}]
+block2 90s [{"through":8.7,"v":7.4,"flown":["cone:fly:0.46","bar:fly:0.05"]},{"flat":11.8,"side":-1,"v":7.4,"st":-0.04},{"turned":0.01,"v":7.4},{"cars":3,"on":0,"state":"off","seen":false,"flat":0,"cops":0},{"kids":602,"after":544,"left":0}]
+block2 91s PROBLEMS 1 warning sharper: strips could not be checked
