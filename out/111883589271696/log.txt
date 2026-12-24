@@ -12,3 +12,11 @@ ui0-insets 78s   390x844 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom b
 ui0-insets 84s   375x667 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
 ui0-insets 86s   667x375 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
 ui0-insets 90s   844x390 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-insets 91s person:ask:pop:dials 
+ui0-insets 92s   390x844 hud-pause stick btn-sprint btn-zoom btn-grab btn-jump ask-yes ask-no
+ui0-insets 94s   375x667 hud-pause stick btn-sprint btn-zoom btn-grab btn-jump ask-yes ask-no
+ui0-insets 100s   667x375 hud-pause stick btn-sprint btn-zoom btn-grab btn-jump ask-yes ask-no
+ui0-insets 102s   844x390 hud-pause stick btn-sprint btn-zoom btn-grab btn-jump ask-yes ask-no
+ui0-insets 104s PROBLEMS 3 warning sharper: strips could not be checked
+   roam:pop:toast:ask:hint 667x375 2 over
+   roam:pop:toast:ask:hint 844x390 1 over

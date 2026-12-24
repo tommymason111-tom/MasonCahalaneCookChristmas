@@ -1,3 +1,5 @@
 ui0-insets 31s in sandybayroam
 ui0-insets 35s SAYS sharper: strips could not be checked
 ui0-insets 36s SAYS sharper: strips could not be checked
+ui0-insets 53s roam:pop:toast:ask:hint 
+ui0-insets 54s   390x844 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump hint ask-yes ask-no
