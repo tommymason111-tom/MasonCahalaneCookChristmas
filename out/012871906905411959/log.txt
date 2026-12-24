@@ -1,0 +1,24 @@
+RN_t1 23s visit 1: ready at 7768 ms, pressed 1032 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 12 MB, in the 14 s after 548 MB, longest step 142 ms, over 60: 8, longest task 469
+RN_t1 23s    +1959 ms: 101 ms step, sent nothing big
+RN_t1 23s    +2110 ms: 142 ms step, sent nothing big
+RN_t1 23s    +4186 ms: 121 ms step, sent nothing big
+RN_t1 23s    +6164 ms: 102 ms step, sent nothing big
+RN_t1 23s    +7892 ms: 94 ms step, sent nothing big
+RN_t1 23s    +9941 ms: 78 ms step, sent nothing big
+RN_t1 23s    +11624 ms: 95 ms step, sent nothing big
+RN_t1 23s    +13409 ms: 86 ms step, sent nothing big
+RN_t1 23s    came in, after the press: lisa 2.1, joan 4.2, charli 6.2, karen 7.9, paul 10.0, michael 11.6, sophie 13.4
+RN_t1 23s    marks {"photos":4389,"ready":7768,"family":7844,"in-lisa":7845,"in-joan":9957,"in-charli":12408,"in-karen":14241,"in-paul":16026,"in-michael":18030,"in-sophie":19816,"in-jimmy":21591}
+RN_t1 45s visit 2: ready at 5996 ms, pressed 1057 ms on, everybody in at 7357 (from the press), sent before ready 554 MB, between ready and the press 172 MB, in the 14 s after 650 MB, longest step 131 ms, over 60: 4, longest task 242
+RN_t1 45s    +23 ms: 87 ms step, sent nothing big
+RN_t1 45s    +3462 ms: 104 ms step, sent nothing big
+RN_t1 45s    +3590 ms: 131 ms step, sent nothing big
+RN_t1 45s    +8073 ms: 60 ms step, sent nothing big
+RN_t1 45s    came in, after the press: lisa -0.2, joan 0.3, charli 0.7, karen 1.3, paul 2.1, michael 2.5, sophie 3.0, jimmy 3.6
+RN_t1 67s visit 3: ready at 6360 ms, pressed 1104 ms on, everybody in at 3399 (from the press), sent before ready 554 MB, between ready and the press 172 MB, in the 14 s after 558 MB, longest step 92 ms, over 60: 3, longest task 262
+RN_t1 67s    +23 ms: 92 ms step, sent nothing big
+RN_t1 67s    +4570 ms: 67 ms step, sent nothing big
+RN_t1 67s    +7610 ms: 65 ms step, sent 16MB 2048x2048 ImageBitmap 32ms [go details_25b.js 493 < Object.fn details_25b.js 491 < Object.update details.js 157 < Object.frame main.js 975 < tick main.js 195]
+RN_t1 67s    came in, after the press: lisa -0.4, joan 0.0, charli 0.8, karen 1.2, paul 1.9, michael 2.3, sophie 2.7, jimmy 3.2
+RN_t1 67s    marks {"photos":3916,"ready":6360,"family":6400,"in-lisa":6401,"in-joan":6510,"in-charli":6785,"in-karen":7054,"in-paul":7249,"in-michael":7418,"in-sophie":7771,"in-jimmy":7878,"photos-late":10646,"details":10853,"all-in":10862}
+RN_t1 67s no errors
