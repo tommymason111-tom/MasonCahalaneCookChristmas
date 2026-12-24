@@ -1,0 +1,10 @@
+F2 18s joan stood  | heel 0.5 toe 0.4 (0)  heel 0.4 toe 0.4 (0)
+F2 18s     joints (cm) hip 130.8/130.8 want 64.8 | knee 114.3/114.3 want 48.3 | ankle 74.6/74.6 want 8.6 | sole at rest 3.7 bob -0.124 rootFloor 0.660 rootpos 0.000
+F2 18s joan k2 h0.550 gap 3.6 tip 19 | heel 8.5 toe 3.7 (22)  heel 6.7 toe 3.4 (29)
+F2 18s sophie stood  | heel 0.4 toe 0.3 (0)  heel 0.4 toe 0.3 (0)
+F2 18s     joints (cm) hip 129.9/129.9 want 63.9 | knee 114.3/114.3 want 48.2 | ankle 74.5/74.5 want 8.4 | sole at rest 3.8 bob -0.164 rootFloor 0.660 rootpos 0.000
+F2 18s sophie k2 h0.550 gap 3.2 tip 18 | heel 7.7 toe 3.7 (18)  heel 7.7 toe 3.4 (20)
+F2 18s karen stood  | heel 0.4 toe 0.6 (-1)  heel 0.5 toe 0.4 (0)
+F2 18s     joints (cm) hip 129.2/129.2 want 63.2 | knee 116.8/116.8 want 50.8 | ankle 71.7/71.7 want 5.7 | sole at rest 4.0 bob -0.187 rootFloor 0.660 rootpos 0.000
+F2 18s karen k2 h0.550 gap 1.6 tip 6 | heel 3.5 toe 2.2 (5)  heel 3.1 toe 2.0 (5)
+F2 18s no errors
