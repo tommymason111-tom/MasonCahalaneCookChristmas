@@ -16,3 +16,10 @@ poolphl 58s shot {"by":"me","first":"red","potted":["yellow"],"ids":[14],"white"
 poolphl 58s after {"still":true,"mine":true,"yaw":"-0.84","fresh":false}
 poolphl 59s pic 6_next
 poolphl 60s their go {"pow":true,"can":false,"strike":false}
+poolphl 61s pic 7_theirs
+poolphl 61s the white moved from 0.000,-0.579 ["-0.173","-0.773"]
+poolphl 62s pic 8_hand
+poolphl 63s back {"on":false,"mode":"rest","cls":"ready flat playing ui-grabmode ui-noeat ui-nothrow","near":0.05,"pos":[0,1.57,0]}
+poolphl 64s pic 9_back
+poolphl 64s page errors 0
+poolphl 64s no errors
