@@ -7,3 +7,6 @@ ck-five 124s CONSOLE THREE.WebGLState: TypeError: Failed to execute 'texSubImage
     at Object.texSubImage2D (https://cdn.jsdelivr.net/npm/three@0.170.0/build/th
 ck-five 157s round 2 ["ramp",8] ["🏠 Menu",false,"off",0,3,false] errors 1
 ck-five 158s after 2 {"heap":539,"geo":483,"tex":241,"prog":165,"kids":579,"dom":2398,"bodies":185}
+ck-five 167s CONSOLE THREE.WebGLState: TypeError: Failed to execute 'texSubImage2D' on 'WebGL2RenderingContext': Overload resolution failed.
+    at gl.<computed> [as texSubImage2D] (http://localhost:45073/js/chipload.js?v=e53cce886c:18:109)
+    at Object.texSubImage2D (https://cdn.jsdelivr.net/npm/three@0.170.0/build/th
