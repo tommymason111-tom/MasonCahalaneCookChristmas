@@ -1,0 +1,28 @@
+wh 53s visit 3
+wh 63s in
+wh 76s loaded in 7.7 s, computer 165.3 ms, q high, map 506 ms, details 412 ms all in place 3.1 s after they were started, sandybay, in after 0.4 s, pictures 715 in 12 s, everyone in true, steps over 50: 19, over 100: 12, longest 324, longest gap 331, ended at -3,-0
+wh 76s +0.1s 157ms sent 0.2MB shaders 0
+wh 76s      144 (program) :0
+wh 76s +0.3s 155ms sent 0.3MB shaders 0
+wh 76s      139 (program) :0
+wh 76s +1.3s 131ms sent 0.2MB shaders 0
+wh 76s      117 (program) :0
+wh 76s +1.7s 131ms sent 0.2MB shaders 0
+wh 76s      117 (program) :0
+wh 76s +2.6s 324ms sent 1.3MB shaders 0
+wh 76s      306 (program) :0
+wh 76s +3.5s 130ms sent 33.5MB shaders 0
+wh 76s      53 setValueT1 three.module.js:18794 > setTexture2D three.module.js:24770 > uploadTexture three.module.js:25000 > texSubImage2D three.module.js:23734 > P.<computed> :3 > texSubImage2D :0
+wh 76s      52 (program) :0
+wh 76s      sent: texSubImage2D 16.0MB 27ms [Object.texSubImage2D three.module.js 23738 < uploadTexture three.module.js 25404 < WebGLTextures.setTexture2D three.module.js 24790 < SingleUniform.setValueT1 three.module.js 18819 < WebGLUniforms.upload three.module.js 19376 < setProgram three.module.js 31008 < WebGLRenderer.renderBufferDirect three.m
+wh 76s      sent: texSubImage2D 16.0MB 26ms [Object.texSubImage2D three.module.js 23738 < uploadTexture three.module.js 25404 < WebGLTextures.setTexture2D three.module.js 24790 < SingleUniform.setValueT1 three.module.js 18819 < WebGLUniforms.upload three.module.js 19376 < setProgram three.module.js 31008 < WebGLRenderer.renderBufferDirect three.m
+wh 76s +6.3s 145ms sent 37.1MB shaders 1
+wh 76s      59 (program) :0
+wh 76s      51 setValueT1 three.module.js:18794 > setTexture2D three.module.js:24770 > uploadTexture three.module.js:25000 > texSubImage2D three.module.js:23734 > P.<computed> :3 > texSubImage2D :0
+wh 76s      sent: texSubImage2D 16.0MB 26ms [Object.texSubImage2D three.module.js 23738 < uploadTexture three.module.js 25404 < WebGLTextures.setTexture2D three.module.js 24790 < SingleUniform.setValueT1 three.module.js 18819 < WebGLUniforms.upload three.module.js 19376 < setProgram three.module.js 31008 < WebGLRenderer.renderBufferDirect three.m
+wh 76s      sent: texSubImage2D 16.0MB 23ms [Object.texSubImage2D three.module.js 23738 < uploadTexture three.module.js 25404 < WebGLTextures.setTexture2D three.module.js 24790 < SingleUniform.setValueT1 three.module.js 18819 < WebGLUniforms.upload three.module.js 19376 < setProgram three.module.js 31008 < WebGLRenderer.renderBufferDirect three.m
+wh 76s      sent: texSubImage2D 2.0MB 3ms [Object.texSubImage2D three.module.js 23738 < uploadTexture three.module.js 25404 < WebGLTextures.setTexture2D three.module.js 24790 < SingleUniform.setValueT1 three.module.js 18819 < WebGLUniforms.upload three.module.js 19376 < setProgram three.module.js 31008 < WebGLRenderer.renderBufferDirect three.mod
+wh 76s +7.3s 253ms sent 0.2MB shaders 0
+wh 76s      242 (program) :0
+wh 76s JSON {"place":"sandybay","dev":"pc","bench":165.3,"steps":[[0.1,157,0.2,0,"144 (program) :0"],[0.3,155,0.3,0,"139 (program) :0"],[1.3,131,0.2,0,"117 (program) :0"],[1.7,131,0.2,0,"117 (program) :0"],[2.6,324,1.3,0,"306 (program) :0"],[3.5,130,33.5,0,"53 setValueT1 three.module.js:18794 > setTexture2D three.module.js:24770 > uploadTexture three.module.js:25000 > texSubImage2D three.module.js:23734 > P.<computed> :3 > texSubImage2D :0"],[6.3,145,37.1,1,"59 (program) :0"],[7.3,253,0.2,0,"242 (program) :0"]]}
+wh 76s no errors
