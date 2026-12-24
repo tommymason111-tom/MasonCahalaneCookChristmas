@@ -1,2 +1,6 @@
 J4 28s ready [[-0.792,-0.5830000000000001,1,0],[0.32120000000000004,-6.3934750000000005,1,0],[0.32120000000000004,-5.734025000000001,1,0],[0.32120000000000004,-5.078975000000002,1,0],[0.32120000000000004,-4.419525,1,0]]
 J4 32s into OK {"near":true,"hint":["BRRR! THERE'S A DRAUGHT... | It's coming from behind the coats. Push through them!"],"outside":0,"n":47,"on":true,"me":[0,2.6,2.45],"fwd":[0,0,-1],"level":[0,0,0,1],"said":["BACK OF THE WARDROBE! | You pushed through the coats, and there's a WOOD. Home is back through the wardrobe behind you."],"ok":true}
+J4 104s meet OK {"secs":111,"ms":8.39,"said":["MERRY CHRISTMAS FROM THE WOOD! | Have a chat with them. Home is back through the wardrobe"],"pet":[8,"love","The Lion"],"out":2,"back":[false,0,0,0],"stays":true,"ok":true}
+J4 109s globe OK {"n":35,"on":true,"lying":153,"said":["A snow globe | Give it a shake!","RUN It's snowing!"],"after":[false,false],"ok":true}
+J4 111s leave OK {"on":true,"after":[false,false],"ok":true}
+J4 111s PROBLEMS 2 warning sharper: strips could not be checked
