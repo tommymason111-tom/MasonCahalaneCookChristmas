@@ -1,4 +1,0 @@
-PICR 22s start ["on","jimmy,sophie,lisa,charli","lisa 3.5,joan 4.3,charli 2.7,karen 2.1,paul 13.0,michael 11.8,sophie 0.5,jimmy 1.8","6.60,2.22,-2.40"]
-PICR 58s pics lisa_thr0 lisa_thr1 jimmy_thr0 jimmy_thr1 jimmy_thr2 jimmy_thr3 jimmy_thr4 jimmy_thr5 lisa_thr2 jimmy_thr6 lisa_thr3 lisa_thr4 lisa_thr5 view1 lisa_thr6 got_jimmy wide1 duck_sophie view2 wide2 hide_lisa wide3 karen_wipe
-PICR 58s res {"info":"jimmy hide hide0 [\"4.7\",\"0.9\",false] | sophie go hide0 [\"8.4\",\"-3.4\",false] | lisa throw hide1 [\"6.6\",\"-0.4\",false] | charli throw hide0 [\"7.8\",\"-0.2\",false]","throws":34,"res":"Top shot: Jimmy, 11 hits. Jimmy got Lisa 5 times!","maxLoose":7,"max":"17.1 on,go,go,go,go","avg":"0.164","on":false}
-PICR 58s no errors
