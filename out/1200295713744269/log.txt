@@ -1,0 +1,18 @@
+CTG1 10s SAYS sharper: strips could not be checked
+CTG1 16s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":7414}
+CTG1 48s 
+word null
+tap true word null
+state play against Clive
+a wrong one false true
+a late one true
+over: won true after 23 calls 74 s; a line at 17 dabs 9 paints 34
+74 Candy store / 63 Tickle me / 50 Half a century / 52 Pack of cards / 24 Two dozen / 45 Halfway there / 2 One little duck / 69 Either way up / 38 Christmas cake / 10 Cock and hen / 60 Five dozen / 68 Saving grace
+again play 0
+a thousand games: won 611 calls each 21.6 about 71 s
+lost over false
+walked off poster false
+reset poster false
+left 0
+CTG1 48s errors 0
+CTG1 48s PROBLEMS 1 warning sharper: strips could not be checked
