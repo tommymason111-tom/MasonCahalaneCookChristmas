@@ -2,3 +2,8 @@ XFD 10s in
 XFD 15s extras 1
 XFD 15s == dig
 XFD 15s {"area":{"x0":6.072,"x1":9.174000000000001,"z0":-10.846,"z1":-4.9719999999999995},"wait":77,"left":14,"mode":"follow","spots":[[7.6,-6.3],[7.1,-6],[6.8,-6.2]]}
+XFD 19s {"st":[[0,"go/sniff",11.2],[6.5,"look/sniff",5.1],[0,"look/stand",5],[0,"go/stand",5],[1.8,"go/sniff",3.8],[7,"sniff/sniff",0.4],[8.3,"dig/sniff",0.3]],"started":["go","dig",["🐾 | Teddy's onto something! | Follow his nose..."]],"waits":6.5,"dug":8.3,"far":6.9,"end":"dig","H":[6.89,0,-9.83]}
+XFD 20s {"t":1.4,"name":"Lipstick","told":["💄 | Sophie's lost lipstick! | It's just her colour, under the mud"],"top":0.61,"fromTeddy":0.27,"land":[1.94,0],"still":true,"after":[null,"follow",127,false]}
+XFD 20s {"names":["Dinosaur bone 0.75","Game controller 0.19","Squeaky pudding 0.15","Enormous sprout 0.15","Toaster 0.32","Pirate's treasure 0.32","Egg timer 0.14","Screwdriver 0.25","Old phone 0.16","Welly boots 0.37","Football 0.30","Jar of nails 0.13","Present 0.48","Lipstick 0.10"],"rest":[-0.002,0,0,-0.001,0,0.002,0,0.068,0.007,-0.002,-0.001,0,0,0],"n":14,"fly":0}
+XFD 24s {"clear":{"found":0,"list":15,"had":15,"n":[90,90],"held":false,"hole":false,"scene":16,"mode":"follow","st":null},"go":"go","how":[5.7],"dig":["dig",true],"mid":[null,false,"follow",false,0],"go2":"go","taken":[null,"follow",false],"go3":"go","never":[28,null,"follow"]}
+XFD 24s PROBLEMS 2 warning sharper: strips could not be checked
