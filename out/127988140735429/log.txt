@@ -1,0 +1,55 @@
+nv_g_b 36s 4 places: Nan's house 0,9 | Clubhouse -245,46 | Escape ramp 189,14 | Escape ramp (its foot) 84,-40; 91 roads; the widest car 1.90 x 5.09 m; cars at captur -12.1,3.9 ecosport -3.7,8.6 juke 4.7,8.6 bmw 10.7,8.6
+nv_g_b 43s NOT clear: LINES to Nan's house: 1194 of 1194 cross something: car by 13.2,10.2 0.26 m in, 26.5 m of it; ground by -563.6,239.8 6.35 m in, 25.5 m of it; ground by -287.1,67.9 0.58 m in, 14.5 m of it; ground by -540.5,78.8 6.35 m in, 14.0 m of it; ground by -576.9,268.1 6.35 m in, 12.5 m of it; parked by -247.6,56.8 2.07 m in, 11.5 m of it; club by -286.2,63.2 1.24 m in, 11.5 m of it; ground by -556.6,229.4 2.63 m in, 8.5 m of it; club by -253.7,91.0 1.11 m in, 7.5 m of it; car by 15.0,10.2 0.26 m in, 7.5 m of it; ground by -572.2,256.6 6.35 m in, 7.0 m of it; club by -247.9,60.1 2.55 m in, 5.5 m of it
+nv_g_b 43s NOT enough room: DOOR at Nan's house: car by 9.0,10.2 1.16 m in, 16.5 m of it
+nv_g_b 51s NOT clear: LINES to Clubhouse: 884 of 1194 cross something: car by 12.8,10.2 0.26 m in, 48.5 m of it; ground by -563.6,239.8 6.35 m in, 25.5 m of it; ground by -287.1,67.9 0.58 m in, 14.5 m of it; ground by -540.5,78.8 6.35 m in, 14.0 m of it; ground by -576.9,268.1 6.35 m in, 12.5 m of it; parked by -247.6,56.8 2.07 m in, 11.5 m of it; club by -286.2,63.2 1.24 m in, 11.5 m of it; ground by -556.6,229.4 2.63 m in, 8.5 m of it; club by -253.7,91.0 1.11 m in, 7.5 m of it; ground by -572.2,256.6 6.35 m in, 7.0 m of it; car by 11.9,10.2 0.26 m in, 7.0 m of it; club by -247.9,60.1 2.55 m in, 5.5 m of it
+nv_g_b 51s NOT enough room: DOOR at Clubhouse: parked by -247.2,52.9 2.05 m in, 5.0 m of it
+nv_g_b 60s NOT clear: LINES to Escape ramp: 235 of 1194 cross something: car by 11.4,10.2 0.26 m in, 40.5 m of it; ground by -563.6,239.8 6.35 m in, 25.5 m of it; ground by -287.1,67.9 0.58 m in, 14.5 m of it; ground by -540.5,78.8 6.35 m in, 14.0 m of it; ground by -576.9,268.1 6.35 m in, 12.5 m of it; parked by -247.6,56.8 2.07 m in, 11.5 m of it; club by -286.2,63.2 1.24 m in, 11.5 m of it; ground by -556.6,229.4 2.63 m in, 8.5 m of it; club by -253.7,91.0 1.11 m in, 7.5 m of it; ground by -572.2,256.6 6.35 m in, 7.0 m of it; club by -247.9,60.1 2.55 m in, 5.5 m of it; ground by -530.9,86.0 4.79 m in, 5.0 m of it
+nv_g_b 60s ok DOOR at Escape ramp: 0.9 m clear on your side all along the last nine metres (61 spots)
+nv_g_b 69s NOT clear: LINES to Escape ramp (its foot): 164 of 1194 cross something: car by 10.7,10.2 0.26 m in, 47.5 m of it; ground by -563.6,239.8 6.35 m in, 25.5 m of it; ground by -287.1,67.9 0.58 m in, 14.5 m of it; ground by -540.5,78.8 6.35 m in, 14.0 m of it; ground by -576.9,268.1 6.35 m in, 12.5 m of it; parked by -247.6,56.8 2.07 m in, 11.5 m of it; club by -286.2,63.2 1.24 m in, 11.5 m of it; ground by -556.6,229.4 2.63 m in, 8.5 m of it; club by -253.7,91.0 1.11 m in, 7.5 m of it; ground by -572.2,256.6 6.35 m in, 7.0 m of it; car by 13.7,10.2 0.26 m in, 6.5 m of it; club by -247.9,60.1 2.55 m in, 5.5 m of it
+nv_g_b 69s ok DOOR at Escape ramp (its foot): 0.9 m clear on your side all along the last nine metres (54 spots)
+nv_g_b 100s NOT right: DRIVE to Nan's house from -549,217: 748 m in 289 s, longest stood still 3.8 s, backed up 46 times, stopped at -256.7,92.3 ### never got there (at -257,92); held up 3.8 s at -256.5,93.0
+nv_g_b 111s ok DRIVE to Nan's house from 326,473 keeping left: 684 m in 59 s, longest stood still 0.2 s, stopped at 1.1,10.6
+nv_g_b 115s ok DRIVE to Nan's house from 11,-61: 270 m in 25 s, longest stood still 0.2 s, stopped at -6.0,10.0
+nv_g_b 147s NOT right: DRIVE to Nan's house from -461,-238 keeping left: 961 m in 360 s, longest stood still 299.6 s, backed up 199 times, stopped at -246.5,62.7 ### never got there (at -246,63); held up 299.6 s at -246.5,62.7; no room for the door (club 0.12 m)
+nv_g_b 154s ok DRIVE to Nan's house from -114,375: 482 m in 43 s, longest stood still 0.2 s, stopped at -3.9,10.2
+nv_g_b 160s NOT right: DRIVE to Nan's house from 256,154 keeping left: 346 m in 33 s, longest stood still 0.2 s, stopped at 2.2,10.7 ### no room for the door (car 0.36 m); had to get out of the wrong side
+nv_g_b 165s ok DRIVE to Nan's house from -281,48: 341 m in 34 s, longest stood still 0.5 s, stopped at -3.9,10.2
+nv_g_b 176s NOT right: DRIVE to Nan's house from 115,370 keeping left: 655 m in 63 s, longest stood still 0.2 s, stopped at 2.7,10.7 ### no room for the door (car 0.40 m); had to get out of the wrong side
+nv_g_b 197s NOT right: DRIVE to Clubhouse from -549,217: 443 m in 188 s, longest stood still 3.6 s, backed up 28 times, stopped at -255.9,91.4 ### never got there (at -256,91); held up 3.6 s at -255.0,93.6
+nv_g_b 237s NOT right: DRIVE to Clubhouse from 326,473 keeping left: 915 m in 345 s, longest stood still 3.6 s, backed up 50 times, stopped at -257.9,93.3 ### never got there (at -258,93); held up 3.6 s at -256.6,92.4
+nv_g_b 242s ok DRIVE to Clubhouse from 11,-61: 372 m in 36 s, longest stood still 0.2 s, stopped at -245.7,44.1
+nv_g_b 260s NOT right: DRIVE to Clubhouse from -461,-238 keeping left: 656 m in 259 s, longest stood still 197.7 s, backed up 132 times, stopped at -246.5,62.7 ### never got there (at -246,63); held up 197.7 s at -246.5,62.7; no room for the door (club 0.12 m)
+nv_g_b 281s NOT right: DRIVE to Clubhouse from -114,375: 497 m in 206 s, longest stood still 3.8 s, backed up 29 times, stopped at -255.6,91.2 ### never got there (at -256,91); held up 3.8 s at -256.4,93.2; no room for the door (club 0.04 m)
+nv_g_b 291s ok DRIVE to Clubhouse from 256,154 keeping left: 651 m in 62 s, longest stood still 0.4 s, stopped at -244.9,41.9
+nv_g_b 317s NOT right: DRIVE to Clubhouse from 115,370: 674 m in 265 s, longest stood still 3.8 s, backed up 38 times, stopped at -257.5,93.1 ### never got there (at -258,93); held up 3.8 s at -256.4,93.1
+nv_g_b 329s NOT right: DRIVE to Clubhouse from -73,149 keeping left: 318 m in 146 s, longest stood still 87.7 s, backed up 63 times, stopped at -246.5,62.7 ### never got there (at -246,63); held up 87.7 s at -246.5,62.7; no room for the door (club 0.11 m)
+nv_g_b 342s ok DRIVE to Escape ramp from -549,217: 963 m in 98 s, longest stood still 0.2 s, stopped at 192.0,14.0
+nv_g_b 350s ok DRIVE to Escape ramp from 326,473 keeping left: 551 m in 51 s, longest stood still 0.2 s, stopped at 191.4,14.2
+nv_g_b 352s ok DRIVE to Escape ramp from 11,-61: 195 m in 16 s, longest stood still 0.1 s, stopped at 191.1,14.3
+nv_g_b 367s ok DRIVE to Escape ramp from -461,-238 keeping left: 1177 m in 114 s, longest stood still 0.3 s, stopped at 190.3,13.6
+nv_g_b 376s ok DRIVE to Escape ramp from -114,375: 687 m in 64 s, longest stood still 0.2 s, stopped at 192.0,14.0
+nv_g_b 379s ok DRIVE to Escape ramp from 256,154 keeping left: 214 m in 25 s, longest stood still 0.2 s, stopped at 191.0,14.0
+nv_g_b 390s NOT right: DRIVE to Escape ramp from -281,48: 593 m in 85 s, longest stood still 3.7 s, backed up 3 times, stopped at 193.0,14.5 ### held up 3.7 s at 7.0,10.8
+nv_g_b 398s ok DRIVE to Escape ramp from 115,370 keeping left: 522 m in 54 s, longest stood still 0.2 s, stopped at 190.4,13.6
+nv_g_b 433s NOT right: DRIVE to Escape ramp (its foot) from -549,217: 892 m in 337 s, longest stood still 3.6 s, backed up 55 times, stopped at -255.6,91.2 ### never got there (at -256,91); held up 3.6 s at -255.0,93.6
+nv_g_b 442s ok DRIVE to Escape ramp (its foot) from 326,473 keeping left: 669 m in 60 s, longest stood still 0.2 s, stopped at 81.8,-41.4
+nv_g_b 443s ok DRIVE to Escape ramp (its foot) from 11,-61: 77 m in 7 s, longest stood still 0.1 s, stopped at 87.7,-39.3
+nv_g_b 478s NOT right: DRIVE to Escape ramp (its foot) from -461,-238 keeping left: 1105 m in 408 s, longest stood still 347.6 s, backed up 231 times, stopped at -246.5,62.7 ### never got there (at -246,63); held up 347.6 s at -246.5,62.7; no room for the door (club 0.12 m)
+nv_g_b 486s ok DRIVE to Escape ramp (its foot) from -114,375: 642 m in 57 s, longest stood still 1.5 s, stopped at 85.7,-40.4
+nv_g_b 491s ok DRIVE to Escape ramp (its foot) from 256,154 keeping left: 332 m in 34 s, longest stood still 0.2 s, stopped at 82.2,-41.2
+nv_g_b 496s ok DRIVE to Escape ramp (its foot) from -281,48: 485 m in 46 s, longest stood still 0.2 s, stopped at 85.5,-40.5
+nv_g_b 506s ok DRIVE to Escape ramp (its foot) from 115,370 keeping left: 640 m in 63 s, longest stood still 0.2 s, stopped at 82.9,-40.9
+nv_g_b 510s ok AND ON to Clubhouse from Nan's house: 308 m in 30 s, longest stood still 0.5 s, stopped at -245.6,43.8
+nv_g_b 515s ok AND ON to Escape ramp from Nan's house: 249 m in 36 s, longest stood still 3.3 s, backed up 2 times, stopped at 193.0,14.5
+nv_g_b 519s ok AND ON to Escape ramp (its foot) from Nan's house: 349 m in 31 s, longest stood still 0.2 s, stopped at 86.0,-40.2
+nv_g_b 524s ok AND ON to Nan's house from Clubhouse: 303 m in 38 s, longest stood still 3.3 s, backed up 2 times, stopped at -1.9,10.2
+nv_g_b 536s NOT right: AND ON to Escape ramp from Clubhouse: 555 m in 144 s, longest stood still 5.0 s, backed up 17 times, stopped at 189.8,12.8 ### held up 5.0 s at 11.3,13.6
+nv_g_b 543s ok AND ON to Escape ramp (its foot) from Clubhouse: 447 m in 50 s, longest stood still 3.3 s, backed up 2 times, stopped at 86.0,-40.2
+nv_g_b 547s ok AND ON to Nan's house from Escape ramp: 252 m in 33 s, longest stood still 3.3 s, backed up 2 times, stopped at -3.6,11.0
+nv_g_b 553s ok AND ON to Clubhouse from Escape ramp: 567 m in 51 s, longest stood still 0.2 s, stopped at -245.6,43.8
+nv_g_b 555s ok AND ON to Escape ramp (its foot) from Escape ramp: 118 m in 10 s, longest stood still 0.1 s, stopped at 82.2,-41.6
+nv_g_b 559s ok AND ON to Nan's house from Escape ramp (its foot): 344 m in 31 s, longest stood still 0.2 s, stopped at 2.1,10.3
+nv_g_b 564s ok AND ON to Clubhouse from Escape ramp (its foot): 447 m in 42 s, longest stood still 0.2 s, stopped at -245.6,43.8
+nv_g_b 567s ok AND ON to Escape ramp from Escape ramp (its foot): 120 m in 20 s, longest stood still 3.3 s, backed up 2 times, stopped at 192.7,15.1
+nv_g_b 567s NAVCLEAR NOT RIGHT: 20 things (sandybay)
+nv_g_b 567s no errors
