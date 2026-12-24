@@ -1,0 +1,2 @@
+XPP 40s  roam screen 430 739 button (hidden) SIT scooters 3 by one: RIDE 306,491,100,44 on true GET OFF mph 7 off true RIDE pool: DIVE phase drain lift 0 tickled true end  -0.1 mode still roam
+XPP 40s PROBLEMS 1 warning sharper: strips could not be checked
