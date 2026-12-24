@@ -1,9 +1,0 @@
-ZMt 21s kind 3 joan: down: 35.3mm@15 skirt7_3, 27.3mm@13 skirt5_3, 27.1mm@18 skirt7_3 | sat: 3.1mm@149 2, 2.1mm@83 2, 1.9mm@254 2 | up: 79.3mm@50 43, 73.4mm@49 43, 56.7mm@0 33
-ZMt 24s kind 3 karen: down: 47.0mm@12 skirt10_0, 31.5mm@14 skirt0_0, 30.5mm@13 skirt10_0 | sat: 5.7mm@251 2, 4.1mm@252 2, 2.9mm@253 2 | up: 97.8mm@56 toesL, 92.1mm@55 43, 74.5mm@143 toesL
-ZMt 27s kind 3 charli: down: 26.0mm@12 skirt2_4, 25.8mm@3 toesR, 23.9mm@14 skirt4_4 | sat: 3.9mm@66 2, 3.6mm@104 2, 2.7mm@223 2 | up: 104.8mm@54 toesL, 82.4mm@53 43, 76.9mm@111 toesR
-ZMt 29s kind 3 jimmy: down: 27.3mm@3 39, 13.4mm@28 24, 11.5mm@4 39 | sat: 10.4mm@193 24, 10.2mm@194 24, 10.2mm@192 24 | up: 113.5mm@60 toesL, 88.9mm@59 43, 69.8mm@0 uArmRollR
-ZMt 31s kind 7 joan: down: 35.3mm@19 skirt4_3, 30.4mm@20 skirt7_3, 26.8mm@15 skirt7_3 | sat: 15.7mm@134 21, 10.8mm@144 21, 10.6mm@145 21 | up: 189.3mm@50 skirt4_4, 158.8mm@51 skirt5_3, 61.7mm@60 skirt5_3
-ZMt 33s kind 7 karen: down: 36.4mm@13 skirt10_0, 36.3mm@14 skirt10_0, 34.8mm@15 skirt0_0 | sat: 7.4mm@263 16, 7.4mm@264 16, 7.0mm@172 16 | up: 195.5mm@54 43, 185.8mm@53 43, 88.0mm@55 skirt6_2
-ZMt 34s kind 7 charli: down: 25.5mm@12 skirt2_4, 23.9mm@13 skirt10_3, 19.4mm@11 skirt2_4 | sat: 8.2mm@175 33, 8.0mm@174 33, 7.6mm@176 33 | up: 211.0mm@56 skirt5_4, 205.0mm@55 skirt5_4, 74.7mm@116 toesR
-ZMt 36s kind 7 jimmy: down: 13.4mm@23 2, 11.8mm@3 uArmRollR, 10.5mm@0 33 | sat: 6.6mm@48 24, 6.2mm@47 24, 6.2mm@49 24 | up: 199.5mm@58 43, 182.8mm@57 43, 76.5mm@0 shoulderR3
-ZMt 36s PROBLEMS 2 warning sharper: strips could not be checked

@@ -1,6 +1,0 @@
-VRm 28s ready [true,true]
-VRm 70s started true,true,true,true
-VRm 70s on foot true
-VRm 103s ramp -40 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":5.6,"who":"the armoured van","inside":0,"pictures":2880,"shots":55,"knocks":[],"up":0,"y":1.6}
-VRm 134s ramp -6 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":5.6,"who":"the armoured van","inside":0,"pictures":2880,"shots":65,"knocks":[],"up":0,"y":1.6}
-VRm 134s PROBLEMS 1 warning sharper: strips could not be checked
