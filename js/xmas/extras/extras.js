@@ -54,7 +54,7 @@ export class Extras {
   guard() {
     const d = this.g.dream, D = this.o.driving, E = this; if (d && this.dreams !== d) { this.dreams = d; const go = d.start; d.start = function (...a) { if (!E.dead && this.phase !== 'on' && this.isReady) E.clear(); return go.apply(this, a); }; }
     if (D && this.drives !== D) { this.drives = D; const go = D.getIn; D.getIn = function (...a) { if (!E.dead) for (const [it, s] of [...E.on]) if (!s.drive) E.stop(it); return go.apply(this, a); }; } }
-  press(h, k) { for (const it of this.all) if (it.press && it.press(h, k)) return true; return false; }
+  press(h, k) { for (const it of this.all) if (typeof it.press === 'function' && it.press(h, k)) return true; return false; }
   tap(ray) { for (const it of this.all) if (it.tap && it.tap(ray)) return true; return false; }
   get word() { for (const it of this.all) if (it.word) return it.word; return null; }
   sit() { for (const it of this.all) if (it.word && it.sit && it.sit()) return true; return false; }
