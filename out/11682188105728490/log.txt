@@ -13,3 +13,6 @@ tk-bath | the bath's cold tap | tk-bath | cold:100 | 4.6,0.59,-2.31
 tk-bath | the bath's hot tap | tk-bath | hot:100 | 4.6,0.59,-2.2
 tk-basin | the bathroom basin | tk-basin | mix:32 | 2.75,0.91,-2.27
 out-tap | the outside tap |  | cold:32 | 5.18,0.1,-9.52
+q4 48s long {"k":1,"heat":0,"drop":0.095,"land":0.049,"lv":0.003,"pool":[true,"5.191,0.010,-9.520","0.397,0.334","-0.000,-0.000,0.400,0.010",1,"0.40"],"film":1,"live":true,"u":"1/0.00"} te_the-outside-tap_1long.jpg
+q4 51s drain {"k":0,"heat":0,"drop":0.095,"land":0.077,"lv":0.0024,"pool":[true,"5.191,0.009,-9.520","0.351,0.296","0.000,0.000,0.000,0.000",1,"0.40"],"film":1,"live":true,"u":"0/0.00"} te_the-outside-tap_2drain.jpg
+q4 51s PROBLEMS 1 warning sharper: strips could not be checked
