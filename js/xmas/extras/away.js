@@ -50,7 +50,7 @@ export class Away {
 
   // ---------------------------------------------------------------- there
   go(P, { done } = {}) {
-    if (!P || !P.ready || this.on || this.busy || this.E.calm) return false; this.busy = true;
+    if (!P || !P.ready || this.on || this.busy || this.E.calm) return false; this.busy = true; for (const [o, s] of [...this.E.on]) if (s.kind === 'size') this.E.stop(o);      // (your own size first: nobody goes through the wardrobe as big as a mince pie)
     this.cover(() => { this.busy = false; try { this.leave(P); } catch (e) { console.warn('away', e); if (this.log) this.back(); return; } if (done) done(); }); return true;
   }
   // (one thing changed, and how to change it back)
@@ -61,7 +61,7 @@ export class Away {
     // (whatever they were all in the middle of at home is over first: a food fight, a party, squeezing in for a picture)
     if (g.fight) g.fight.stop(true); for (const n of ['party', 'selfie']) { const it = this.E.by[n]; if (it && this.E.on.has(it)) this.E.stop(it); }
     this.was = { x: p.head.x, z: p.head.z, rot: p.rig.rotation.y, yaw: p.flatYaw, pitch: p.flatPitch };
-    this.folk = g.cast.map(c => { const s = c.seated && c.life && c.life.seat, q = c.rag.mode === 'anim' ? c.rag.root : c.pos; return s ? { c, x: s.x + Math.sin(s.yaw) * 0.7, z: s.z + Math.cos(s.yaw) * 0.7, yaw: s.yaw, sat: true } : { c, x: q.x, z: q.z, yaw: c.rag.yaw }; });
+    this.folk = g.cast.map(c => { const q = c.rag.mode === 'anim' ? c.rag.root : c.pos, L = c.life, s = c.seated && !c.down && c.rag.mode === 'anim' ? (L && L.seat) || c.glide || q : null; return s ? { c, x: s.x, z: s.z, yaw: s.yaw ?? c.rag.yaw, sat: true, life: L, left: L && g.life ? L.until - g.life.t : 0, active: c.active, next: c.nextMove, on: c._seat } : { c, x: q.x, z: q.z, yaw: c.rag.yaw }; });      // (sat down: which seat, and how much longer they'd have stopped there)
     const td = g.teddy; this.dog = td ? { x: td.x, z: td.z, yaw: td.yaw } : null; this.hides();
     // the ground, what's solid, the way about
     for (const k in P.room) this.put(R, k, P.room[k]); this.put(FLOOR, 'at', P.room.floorAt); if (g.crumbs) this.put(g.crumbs, 'floor', P.room.floorAt); this.put(S.userData, 'home', undefined);
@@ -91,8 +91,8 @@ export class Away {
     if (P && I) for (const it of I.items.slice()) I.remove(it);      // (anything of the place's own; the house's is all still waiting)
     this.log = null; this.on = null; for (let i = log.length - 1; i >= 0; i--) try { log[i](); } catch (e) { console.warn('away', e); }
     this.keep.clear(); this.before.clear(); this.house = []; if (!W) return; this.was = null;
-    this.stand1(W.x, W.z, null, W); const nav = g.room.nav;
-    for (const f of this.folk) { let { x, z } = f; if (f.sat && nav) { const k = nav.nearestFree(x, z); if (k >= 0) { const c = nav.center(k); x = c.x; z = c.y; } } delete f.c.stayPut; f.c._seat = null; g.onFeet(f.c, x, z, f.yaw); } this.folk = [];
+    this.stand1(W.x, W.z, null, W);
+    for (const f of this.folk) { delete f.c.stayPut; f.c._seat = null; g.onFeet(f.c, f.x, f.z, f.yaw); if (f.sat) this.sitBack(f); } this.folk = [];
     const td = g.teddy; if (td && this.dog) { td.carriedBy = null; td.place(this.dog.x, this.dog.z); td.yaw = this.dog.yaw; td.setMode('follow'); } this.dog = null;
   }
 
@@ -100,6 +100,8 @@ export class Away {
   // somebody stood at a spot there (the place's own metres), with nothing on their mind till you tell them otherwise
   stand(c, x, z, yaw = 0) { this.g.onFeet(c, x + this.x, z + this.z, yaw); this.idle(c); c.faceYaw = yaw; }
   idle(c) { c.active = false; c.life = { k: 'none', until: 1e12 }; c.nextMove = 1e9; c.stayPut = true; }
+  // home again, and back in the seat they had: already sat in it, not seen getting down into it
+  sitBack(f) { const c = f.c, L = f.life, s = L && L.seat, l = this.g.life; c.seated = true; c.faceYaw = f.yaw; c._seat = f.on; c.active = f.active; c.nextMove = f.next; if (L) c.life = L; if (s) { s.who = c; if (l) L.until = l.t + Math.max(5, f.left || 0); } c._spr = c._smooth = null; c._wasSat = true; c.sitT = -9; c.rag.placeAt(f.x, f.z, f.yaw); }      // (put there again now they're sat: stood up, they're pushed out of the sofa)
   // sat down: h is how high the seat is off the ground there
   sit(c, x, z, yaw, h) { this.stand(c, x, z, yaw); x += this.x; z += this.z; c.rag.placeAt(x, z, yaw); c.seated = true; c.life = { k: 'sit', seat: { x, z, yaw, h, who: c }, sat: true, go: 0, until: 1e12 }; c._seat = { x, z, info: { h, table: 0, seat: null, front: 0 } }; }
 

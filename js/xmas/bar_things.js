@@ -115,6 +115,7 @@ export const isThing = (id) => !!THINGS[id], THING_IDS = Object.keys(THINGS);
 // ---------------------------------------------------------------- what's drunk out of (and mixed in). in: its inside, from the bottom up; out: its outside; solid: what isn't glass of it
 const stem = (y, foot) => [[0, 0.0035], [foot, 0.0012], [foot, 0], [foot, 0.0022], [0.008, 0.006], [0.0042, 0.012], [0.0038, y * 0.6], [0.006, y - 0.006]];
 const handle = (r, y0, y1, out, t = 0.0045) => tube([[r - 0.002, y1, 0], [r + out * 0.7, y1 + 0.004, 0], [r + out, (y0 + y1) / 2 + 0.008, 0], [r + out * 0.75, y0 - 0.002, 0], [r - 0.002, y0 + 0.004, 0]], t, 24, 10);
+export const SHAPE = { P, join, lathe, slab, tube, cyl, ring, soft };      // (bar_pint.js and the rest shape theirs the same way)
 export const KIND = {
   highball: { h: 0.15, in: [[0, 0.012], [0.027, 0.0125], [0.0295, 0.018], [0.0325, 0.08], [0.0345, 0.149]], out: [[0, 0], [0.0305, 0], [0.032, 0.003], [0.0342, 0.08], [0.036, 0.15]], grip: 0.055, r: 0.034, ice: 8 },
   hurricane: { h: 0.195, in: [[0, 0.047], [0.012, 0.05], [0.026, 0.066], [0.0335, 0.09], [0.0305, 0.118], [0.029, 0.14], [0.0365, 0.192]], out: [[0, 0.004], [0.034, 0.0015], [0.034, 0], [0.034, 0.0025], [0.012, 0.008], [0.007, 0.018], [0.008, 0.036], [0.0155, 0.047], [0.0285, 0.063], [0.0358, 0.09], [0.0325, 0.118], [0.031, 0.14], [0.038, 0.195]], grip: 0.095, r: 0.036, ice: 6 },
@@ -127,10 +128,11 @@ export const KIND = {
   espresso: { h: 0.055, in: [[0, 0.006], [0.016, 0.0065], [0.024, 0.016], [0.0285, 0.054]], out: [[0, 0.001], [0.019, 0], [0.0205, 0.002], [0.0265, 0.015], [0.031, 0.055]], grip: 0.028, r: 0.029, col: 0xf6efe4, inside: 0xfffdf6, ice: 0, chandle: [0.029, 0.016, 0.043, 0.017, 0.0034] },
   tin: { h: 0.134, in: [[0, 0.004], [0.031, 0.005], [0.0345, 0.02], [0.0425, 0.133]], out: [[0, 0], [0.032, 0], [0.035, 0.003], [0.0375, 0.03], [0.0445, 0.134]], grip: 0.06, r: 0.04, steel: true, ice: 5 },
   pot: { h: 0.11, in: [[0, 0.004], [0.034, 0.005], [0.039, 0.016], [0.0385, 0.045], [0.032, 0.085], [0.0335, 0.109]], out: [[0, 0], [0.036, 0], [0.0405, 0.004], [0.0415, 0.02], [0.0405, 0.045], [0.034, 0.085], [0.0355, 0.11]], grip: 0.05, r: 0.04, steel: true, ice: 0, shandle: [0.039, 0.025, 0.088, 0.03, 0.0048], lip: true },
+  pint: { h: 0.152, in: [[0, 0.01], [0.0258, 0.0105], [0.0282, 0.016], [0.0352, 0.098], [0.039, 0.1165], [0.04, 0.122], [0.0388, 0.13], [0.0383, 0.139], [0.0402, 0.1515]], out: [[0, 0], [0.0288, 0], [0.0304, 0.003], [0.0372, 0.098], [0.041, 0.116], [0.042, 0.122], [0.0408, 0.13], [0.0403, 0.139], [0.042, 0.152]], grip: 0.062, r: 0.036, ice: 0 },      // (a nonic: the bulge is what stops them sticking together)
   jug: { h: 0.215, in: [[0, 0.01], [0.044, 0.012], [0.05, 0.03], [0.072, 0.214]], out: [[0, 0], [0.047, 0], [0.05, 0.004], [0.053, 0.03], [0.075, 0.215]], grip: 0.11, r: 0.011, ice: 7, glassHandle: [0.066, 0.05, 0.18, 0.045, 0.009], jug: true },
 };
 for (const k in KIND) { const d = KIND[k]; d.y0 = d.in[0][1]; d.y1 = d.in[d.in.length - 1][1]; d.rim = d.in[d.in.length - 1][0]; d.R = d.out[d.out.length - 1][0]; d.id = k; }
-const inR = (d, y) => { const A = d.in; for (let i = 1; i < A.length; i++) if (y <= A[i][1]) { const [r0, a] = A[i - 1], [r1, b] = A[i]; return r0 + (r1 - r0) * clamp((y - a) / Math.max(1e-5, b - a), 0, 1); } return A[A.length - 1][0]; };
+export const inR = (d, y) => { const A = d.in; for (let i = 1; i < A.length; i++) if (y <= A[i][1]) { const [r0, a] = A[i - 1], [r1, b] = A[i]; return r0 + (r1 - r0) * clamp((y - a) / Math.max(1e-5, b - a), 0, 1); } return A[A.length - 1][0]; };
 const lipped = (g, d) => { if (!d.lip) return g; const p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i), z = p.getZ(i), a = Math.atan2(p.getX(i), z), k = clamp((y - d.h * 0.72) / (d.h * 0.28), 0, 1) * (Math.abs(a) < 0.6 ? Math.cos(a * 2.6) : 0); p.setZ(i, z + k * 0.014); } g.computeVertexNormals(); return g; };
 const RINGS = 13, SEG = 26, B = RINGS - 3;
 function shellOf(d) { const L = [], g = !d.steel && !d.col;
