@@ -1,0 +1,3 @@
+P2 24s kind 2 h0.550 (4.83, -2.50) yaw 1.57 lip 0.245 | joan bob -0.135 shift 0.133 | lisa bob -0.237 shift -0.053
+P2 25s kind 6 h0.765 (1.25, -2.06) yaw 3.14 | joan bob 0.105 shift -0.068 | lisa bob 0.003 shift -0.101
+P2 25s no errors
