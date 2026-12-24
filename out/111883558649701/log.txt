@@ -23,3 +23,4 @@ ui3-no 96s   390x844 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab
 ui3-no 98s   375x667 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
 ui3-no 100s   667x375 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
 ui3-no 102s   844x390 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
+ui3-no 118s in sandybayhangry
