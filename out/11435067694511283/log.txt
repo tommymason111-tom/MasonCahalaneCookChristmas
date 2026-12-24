@@ -16,3 +16,10 @@ uiy-insets 87s roam:sat:pop
 uiy-insets 88s   390x844 hud-pause xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump
 uiy-insets 90s   375x667 hud-pause xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump
 uiy-insets 91s   667x375 hud-pause xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uiy-insets 93s   844x390 hud-pause xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uiy-insets 95s drive:pop:toast driving true
+uiy-insets 96s   390x844 hud-pause hud-toast xpop stick btn-eat btn-sit satnav
+uiy-insets 98s   375x667 hud-pause hud-toast xpop stick btn-eat btn-sit satnav
+uiy-insets 100s   667x375 hud-pause hud-toast xpop stick btn-eat btn-sit satnav
+uiy-insets 101s   844x390 hud-pause hud-toast xpop stick btn-eat btn-sit satnav
+uiy-insets 110s in tewkesfling
