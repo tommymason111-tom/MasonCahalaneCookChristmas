@@ -1,0 +1,12 @@
+F6 11s tommy stood  | heel 0.5 toe 0.4 (0)  heel 0.4 toe 0.4 (0)
+F6 11s     joints (cm) hip 129.5/129.5 want 64.5 | knee 114.7/114.7 want 49.6 | ankle 70.5/70.5 want 5.4 | sole at rest 4.0 bob -0.174 rootFloor 0.660 rootpos 0.000
+F6 11s tommy k2 h0.550 gap 0.1 tip 0 | heel 1.7 toe 1.4 (1)  heel 1.5 toe 1.4 (0)
+F6 11s     joints (cm) hip 59.8/59.8 want 59.8 | knee 49.5/49.5 want 49.5 | ankle 5.7/5.7 want 5.6 | sole at rest 4.0 bob -0.224 rootFloor 0.014 rootpos 0.000
+F6 11s tommy k1 h0.483 gap -0.4 tip 0 | heel 1.8 toe 1.6 (1)  heel 1.6 toe 1.6 (-0)
+F6 11s     joints (cm) hip 124.0/124.0 want 59.0 | knee 114.6/114.6 want 49.6 | ankle 70.5/70.5 want 5.4 | sole at rest 4.0 bob -0.229 rootFloor 0.660 rootpos 0.000
+F6 11s tommy k5 h0.475 gap 0.1 tip 0 | heel 1.6 toe 1.4 (1)  heel 1.4 toe 1.4 (0)
+F6 11s     joints (cm) hip 153.8/153.8 want 88.8 | knee 142.6/142.6 want 77.6 | ankle 100.0/100.0 want 35.0 | sole at rest 4.0 bob 0.069 rootFloor 0.660 rootpos 0.000
+F6 11s tommy k6 h0.765 gap -0.0 tip 0 | heel 31.2 toe 31.0 (1)  heel 31.0 toe 31.1 (-0)
+F6 11s     joints (cm) hip 127.3/127.3 want 62.3 | knee 115.1/115.1 want 50.1 | ankle 70.9/70.9 want 5.9 | sole at rest 4.0 bob -0.196 rootFloor 0.660 rootpos 0.000
+F6 11s tommy k7 h0.505 gap 0.6 tip 3 | heel 2.1 toe 1.3 (3)  heel 2.0 toe 1.3 (2)
+F6 11s no errors
