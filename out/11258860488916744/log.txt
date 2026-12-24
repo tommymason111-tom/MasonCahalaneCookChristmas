@@ -1,6 +1,0 @@
-van 57s ready true cops true in 32427 ms
-van 57s FAILED page.evaluate: TypeError: this.away.home is not a function
-    at Extras.clear (http://localhost:36025/js/xmas/extras/extras.js?v=7fa968ccea:54:38)
-    at Extras.update (http://localhost:36025/js/xmas/extras/extras.js?v=7fa968ccea:44:123)
-    at frame (http://localhost:36025/js/xmas/main.js?v=dbc1bc
-van 57s PROBLEMS 1 warning sharper: strips could not be checked
