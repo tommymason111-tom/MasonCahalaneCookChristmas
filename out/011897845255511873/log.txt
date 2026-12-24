@@ -1,1 +1,12 @@
 lightsvr 20s SAYS sharper: strips could not be checked
+lightsvr 27s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan"],"ms":8383}
+lightsvr 53s 
+lit [null,"lights"]
+on false 0
+lamp [null,"lamp"]
+back on true 1
+reset true 1
+left 0
+SAID The lights: press for on and off / Point at the pool table and squeeze: the cue comes to your hand
+lightsvr 53s errors 0
+lightsvr 53s PROBLEMS 1 warning sharper: strips could not be checked
