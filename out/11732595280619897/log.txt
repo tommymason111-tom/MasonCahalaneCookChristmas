@@ -1,0 +1,5 @@
+e2 1s SAYS Failed to load resource: the server responded with a status of 404 (Not Found)
+e2 4s SAYS THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+e2 6s {"cls":"keys","xm":true}
+e2 10s {"cls":"keys ready","xm":true}
+e2 10s no errors
