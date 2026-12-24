@@ -1,5 +1,0 @@
-mx_chat_sb 30s in
-mx_chat_sb 36s joan ["talk","joan:talk charli:talk","perk 0.0s 9.7m","up 1.9s 9.7m","come 1.9s 9.7m","ask 10.7s 1.3m","others: charli:chat","25 s on: joan:wander/idle charli:talk/idle","radar: done","Is that my tin? Wait for me! / You wouldn't have one going spare, would you, darling? / Not to worry, sweetheart. I've got one in my cardigan."]
-mx_chat_sb 39s michael ["bestpost: joan, michael","talk","joan:talk michael:talk","perk 0.0s 2.2m","up 2.3s 2.2m","come 2.4s 2.2m","ask 8.5s 0.8m","others: joan:chat","25 s on: michael:talk/walk joan:talk/idle","radar: done","Chocolate! First class! On my way! / Got a Fudge? I'll swap you for a sprout. / Fair enough. I know where they live now. / wobble"]
-mx_chat_sb 41s paul ["telly: paul, michael","talk","paul:talk michael:talk","priced mid chat: 0"]
-mx_chat_sb 41s no errors
