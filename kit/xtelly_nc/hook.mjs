@@ -1,0 +1,3 @@
+const S = '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad', U = (p) => ({ url: 'file://' + p, shortCircuit: true });
+const STUB = ['player.js', 'audio.js', 'vrparts.js', 'things.js', 'wheel.js', 'guns_look.js', 'habits.js', 'handto.js', 'carols.js'];
+export async function resolve(s, c, n) { if (s === 'three') return U(S + '/drk/three/package/build/three.module.js'); if (s.startsWith('three/addons/')) return U(S + '/drk/three/package/examples/jsm/' + s.slice(13)); if (/^\./.test(s)) { const b = s.split('/').pop(); if (STUB.includes(b)) return U(S + '/xtelly_nc/stubs.mjs'); } return n(s, c); }
