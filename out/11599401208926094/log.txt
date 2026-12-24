@@ -1,0 +1,7 @@
+SHOVEvr 24s ready [true,true]
+SHOVEvr 60s started true,true
+SHOVEvr 66s shove side {"carried":1.98,"fastest":4.6,"mostInOnePicture":2.86,"viewTurned":"0 deg","fastestTurn":"0 deg/s","speed":"0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 4.3 2.6 4.0 3.5 3.0 2.5 2.1 1.6 1.2 0.3 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0","into":0}
+SHOVEvr 71s shove side off-centre {"carried":2.06,"fastest":5,"mostInOnePicture":2.86,"viewTurned":"-4.8 deg","fastestTurn":"17 deg/s","speed":"0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 4.3 3.4 4.0 3.4 3.0 2.5 2.0 1.6 1.2 0.3 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0","into":0}
+SHOVEvr 76s shove behind {"carried":5.5,"fastest":4.6,"mostInOnePicture":3.92,"viewTurned":"0 deg","fastestTurn":"0 deg/s","speed":"0.0 0.0 0.0 0.0 0.0 0.0 4.3 2.8 4.5 4.4 4.2 4.1 3.9 3.7 3.5 3.3 3.1 3.0 2.8 2.6 2.4 2.2 2.0 1.9 1.7 1.5 1.3 1.1 0.9 0.8 0.6 0.4 0.2 0.0 0.0 0.0","into":0}
+SHOVEvr 80s shove front {"carried":5.5,"fastest":4.6,"mostInOnePicture":3.92,"viewTurned":"0 deg","fastestTurn":"0 deg/s","speed":"0.0 0.0 0.0 0.0 0.0 0.0 4.3 2.8 4.5 4.4 4.2 4.1 3.9 3.7 3.5 3.3 3.1 3.0 2.8 2.6 2.4 2.2 2.0 1.9 1.7 1.5 1.3 1.1 0.9 0.8 0.6 0.4 0.2 0.0 0.0 0.0","into":0}
+SHOVEvr 81s PROBLEMS 1 warning sharper: strips could not be checked
