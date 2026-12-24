@@ -1,1 +1,67 @@
 GPOWN 6s CON THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+GPOWN 62s {"ms":29690,"phase":"on","holding":"pistol","driving":true,"at":[21.8,0.9,51.5],"lying":30,"geos":[294,402]}
+GPOWN 63s own sat in ? stolen true: 1800 ways looked, 0 stopped inside 1.6 m {}
+GPOWN 63s made wheel 1493 [["0.10",37],["0.13",100],["0.14",30],["0.15",118],["0.16",30],["0.17",30],["0.20",50],["0.21",292],["0.22",94],["0.23",96],["0.24",92],["0.26",72],["0.33",146],["0.35",130]]
+GPOWN 63s made rub true, glass 292 bits: 0(0,1.32,0.68 1.42x0.36x0.58 n52) 1(0,1.31,-1.97 1.42x0.25x0.14 n36) 2(-0.8,1.3,-0.67 0.14x0.39x0.68 n30) 3(-0.8,1.3,-1.37 0.15x0.35x0.59 n33) 4(0.8,1.3,-0.67 0.14x0.39x0.68 n30) 5(0.8,1.3,-1.37 0.15x0.35x0.59 n33) 6(-0.79,1.29,0.25 0.16x0.41x1.02 n39) 7(0.79,1.29,0.25 0.16x0.41x1.02 n39)
+GPOWN 64s sat 0pelvis -0.39,0.54,-0.07 | 0chest -0.39,0.86,-0.11 | 0head -0.38,1.24,-0.11 | 1pelvis 0.39,0.54,-0.07 | 1chest 0.39,0.87,-0.12 | 1head 0.37,1.27,-0.13 | near true mode car,car
+GPOWN 65s windscreen shot 1: tyre -1 glass true, driver hp -0.04 limp 0.01, holes 0
+GPOWN 65s windscreen the car 8 of 8, crew 1, downed 1, score {"Getting away":48.33333333333319} to {"Getting away":49.833333333333165,"Police":150}
+GPOWN 65s windscreen slumped: head -0.5,1.07,0.34 stars 3
+GPOWN 65s windscreen out/out out/out out/foot down/foot down/foot down/foot down/foot down/foot down/foot down/foot down/foot down/foot down/foot down/foot down/foot down/foot
+GPOWN 65s windscreen lying at -3.1,0.26,-0.15 doors 0,1
+GPOWN 65s smash 1: glass false, bits of glass 292 of 292, out , holes on it 
+GPOWN 65s smash 2: glass false, bits of glass 292 of 292, out , holes on it 
+GPOWN 65s smash 3: glass false, bits of glass 240 of 292, out 0, holes on it 
+GPOWN 65s smash 4: glass false, bits of glass 240 of 292, out 0, holes on it 
+GPOWN 65s smash through and out: their hp 0.45, mode foot; {"0":3,"2":1,"4":1}
+GPOWN 65s smash put out again: its glass true, kept 0
+GPOWN 65s tyre side 5 m
+      0.9 ccccccccccc.-
+      0.75 cccccccccccc-
+      0.6 ccccOOOOOccc-
+      0.45 cccOOOOOOOcc-
+      0.3 cccOOOOOOOc.-
+      0.15 ---OOOOOOO---
+      0 ----OOOOO----
+GPOWN 65s tyre side 15 m
+      0.9 cccccccccccc-
+      0.75 cccccOOOcccc-
+      0.6 cccOOOOOOOcc-
+      0.45 ccOOOOOOOOOc-
+      0.3 ccOOOOOOOOOc-
+      0.15 --OOOOOOOOO--
+      0 ---OOO--OO---
+GPOWN 65s tyre side 15 m, a screen
+      0.9 cccccccccccc-
+      0.75 ccccccOccccc-
+      0.6 cccOOOOOOOcc-
+      0.45 cccOOOOOOOcc-
+      0.3 cccOOOOOOOcc-
+      0.15 ---OOOOOOO---
+      0 ---OOO--OO---
+GPOWN 65s tyre front 12 m
+      0.9 ccccccccccccc
+      0.75 ccccccOOOOOOO
+      0.6 OOOOOOOOOOOOO
+      0.45 OOOOOOOOOOOOO
+      0.3 OOOOOOOOOOOOO
+      0.15 OOOOOOOOOOOOO
+      0 OOOOOOOOOOOOO
+GPOWN 65s tyre front 12 m, a phone
+      0.9 ccccccccccccc
+      0.75 ccOOOOOOOOOOO
+      0.6 OOOOOOOOOOOOO
+      0.45 OOOOOOOOOOOOO
+      0.3 OOOOOOOOOOOOO
+      0.15 OOOOOOOOOOOOO
+      0 OOOOOOOOOOOOO
+GPOWN 65s tyre parked: tyre -1, flat 1,0,0,0, the rim's at 0.275 and the lowest of it 0.005, drawn 1, body down -0.019 tip 0.014 lean 0.023; score {"Getting away":117.50000000000115,"Police":150,"Tyres":50}
+GPOWN 67s burst at 14 tyre 0 spun true
+GPOWN 67s burst at 14 0s 0.2m v13.7 4° cc, 0.5s 2.4m v0 59° cc, 1s 2.4m v0 59° cc, 1.5s 2.4m v0 59° cc, 2s 3m v2.8 67° cc, 2.5s 5.3m v6.2 79° cc, 3s 9m v7.5 80° cc, 3.5s 12.7m v7.5 81° cc, 4s 16.5m v7.5 82° cc, 4.5s 20.2m v7.5 82° cc, 5s 24m v7.5 83° cc, 5.5s 27.7m v7.5 83° cc, 6s 31.5m v7.5 83° cc, 6.5s 35.2m v7.5 83° cc, 7s 39m v7.5 83° cc, 7.5s 42.7m v7.5 89° cc, 8s 46.4m v7.5 101° cc, 8.5s 50m v7.5 108° cc
+GPOWN 67s burst at 14 end: drive up 0 v 7.5 crew 2 car/car their car true/true, own drive true, off by 2.36 m
+GPOWN 68s two gone tyre 0 spun true
+GPOWN 68s two gone 0s 0.2m v13.7 4° cc, 0.5s 2.4m v0 59° cc, 1s 2.4m v0 59° cc, 1.5s 2.4m v0 59° cc, 2s 3m v2.8 66° cc, 2.5s 5.3m v6.2 81° cc, 3s 9m v7.5 81° cc, 3.5s 12.7m v7.5 82° cc, 4s 16.5m v7.5 82° cc, 4.5s 20.2m v7.5 83° cc, SECOND: n 2, 5s 24m v7.5 86° cc, 5.5s 27m v4.2 156° cc, 6s 28.2m v0.9 190° cc, 6.5s 28.2m v0 191° cc, 7s 28.2m v0 191° oo, 7.5s 28.2m v0 191° ff, 8s 28.2m v0 191° ff, 8.5s 28.2m v0 191° ff
+GPOWN 68s two gone end: drive up 0.021 v 0 crew 0 foot/foot their car false/false, own drive true, off by 2.07 m
+GPOWN 70s driver out driver limp 0.01 v 14
+GPOWN 70s driver out 0s 0.2m v13.9 0° cc, 0.5s 6.8m v12.4 1° cc, 1s 12.7m v10.9 3° cc, 1.5s 15.9m v0.3 21° cc, 2s 15.7m v0 37° cc, 2.5s 16.1m v2.4 40° co, 3s 18m v5.9 47° cf, 3.5s 21.6m v8.8 55° cf, 4s 25m v5.4 60° cf, 4.5s 28.6m v9 78° cf, 5s 33.8m v12.4 88° cf, 5.5s 40.5m v14 91° cf, 6s 47.5m v14 99° cf, 6.5s 54.3m v14 109° cf, 7s 61.2m v14 117° cf, 7.5s 68.2m v14 122° cf, 8s 75m v14 135° cf, 8.5s 81.5m v14 142° cf
+GPOWN 70s driver out end: drive up 0 v 14 crew 1 car/foot their car true/true, own drive true, off by 9.75 m
