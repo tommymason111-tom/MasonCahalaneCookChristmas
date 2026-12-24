@@ -1,7 +1,8 @@
 // STEALING A CAR (the dream): any of the cars parked about the park, never Nan's, Karen's or Jimmy's. Nothing says you can till you're stood by one of its front doors, either side: then
 // there's a light on its handle and its window. (The passenger's door is the driver's in a mirror: T.side and car.side say which, -1 the driver's, and every sum here's done as if it was the driver's) Break the window or yank the door till it gives, and it's yours to drive like the family's are.
 //
-//   IN A HEADSET    punch the window (or hit it with whatever you're holding), or take hold of the handle, squeeze, and pull hard. A few good yanks and it flies open
+//   IN A HEADSET    any of these, whichever somebody tries first: squeeze by the handle and pull (one long pull, or three short ones: a hard yank's quicker); punch the window (or hit it with
+//                   whatever you're holding); point at the window or the door and pull the trigger; or press A or X, a yank each time
 //   ON A SCREEN     tap the window: it cracks, then it goes. Or tap the door, or BREAK IN (C on a computer): a yank each time
 //   IN IT           the glove box: point at it and pull the trigger, or reach over. On a screen tap it, or GLOVE BOX (V on a computer). There's a pistol in there
 //
@@ -13,8 +14,8 @@ import { sfx } from '../../audio.js';
 const V = () => new THREE.Vector3(), clamp = THREE.MathUtils.clamp, ONE = new THREE.Quaternion();
 // each of the four: how wide, long and high, where its handle is and the middle of its window (stolen.py says)
 const KIND = { 'pc-car-1': { W: 1.725, L: 3.98, H: 1.455, handle: [-0.878, 0.872, -0.115], win: [-0.7355, 1.146, 0.09] }, 'pc-car-2': { W: 1.8, L: 4.5, H: 1.44, handle: [-0.914, 0.85, 0.03], win: [-0.755, 1.125, 0.219] }, 'pc-car-3': { W: 1.86, L: 4.34, H: 1.625, handle: [-0.937, 0.965, -0.095], win: [-0.812, 1.267, 0.148] }, 'pc-car-4': { W: 1.63, L: 3.54, H: 1.495, handle: [-0.83, 0.872, 0.005], win: [-0.702, 1.162, 0.188] } };
-const REACH = 1.35, GRAB = 0.15, SLIP = 0.6, KNOCK = 0.9, CRACK = 1.3, BURST = 2.6, FAR = 32, EASE = 0.24;      // (how near the handle you've got to be; how near your hand; when it slips off. How fast a hand has to be going to knock on the glass, crack it, and go through it. How far off one you've left is drawn with the parked ones again. How much it can brush by things getting off the drive)
-const _v = V(), _p = V(), _a = V(), _b = V(), _s = V(), _n = V(), _q = new THREE.Quaternion(), _g = new THREE.Quaternion(), _m = new THREE.Matrix4(), _w = new THREE.Matrix4(), _inv = new THREE.Matrix4(), _ray = new THREE.Ray(), _box = new THREE.Box3(), _e = new THREE.Euler(), UP = new THREE.Vector3(0, 1, 0), MIRROR = new THREE.Matrix4().makeScale(-1, 1, 1), _mm = new THREE.Matrix4();
+const REACH = 1.35, GRAB = 0.3, TUG = 0.14, SLIP = 0.6, KNOCK = 0.5, CRACK = 0.7, BURST = 1.9, FAR = 32, EASE = 0.24;      // (how near the handle you've got to be; how near your hand; how far each tug is; when it slips off. How fast a hand has to be going to knock on the glass, crack it, and go through it. How far off one you've left is drawn with the parked ones again. How much it can brush by things getting off the drive)
+const _v = V(), _p = V(), _a = V(), _b = V(), _s = V(), _n = V(), _q = new THREE.Quaternion(), _g = new THREE.Quaternion(), _m = new THREE.Matrix4(), _w = new THREE.Matrix4(), _inv = new THREE.Matrix4(), _ray = new THREE.Ray(), _hand = new THREE.Ray(), _box = new THREE.Box3(), _e = new THREE.Euler(), UP = new THREE.Vector3(0, 1, 0), MIRROR = new THREE.Matrix4().makeScale(-1, 1, 1), _mm = new THREE.Matrix4();
 
 export class Steal {
   constructor(d) {
@@ -47,7 +48,7 @@ export class Steal {
     const p = this.p; if ((this.look -= dt) <= 0) { this.look = 0.14; const T = lock || p.seated ? null : this.find(), s = this.by1, held = this.arms.left.hold || this.arms.right.hold; if (T !== this.near) { if (T) this.turn(T, s); this.leave(T); } else if (T && !held && T.side !== s) { this.turn(T, s); this.leave(T); } }
     if (this.xr && !lock) for (const c of this.cars) if (!c.locked && !c.tucked) { let inn = false; c.both(() => { if (!(c.a > 0.6)) return; c.into(p.head, _v); if (_v.x > -c.C.W / 2 + 0.14 && _v.x < 0.3 && _v.y > 0.7 && _v.y < c.C.H + 0.1 && _v.z > -0.75 && _v.z < 0.35) inn = true; }); if (inn) { this.D.getIn(c); return; } }      // (or lean in through the door)
     const T = this.near; if (!T) return; const locked = !T.car || T.car.locked; this.by += dt; if (this.by > 0.35 && locked) this.fetch(T);
-    if (this.by > 0.55 && locked && this.said < 3 && this.t - this.saidT > 45 && !lock) { this.said++; this.saidT = this.t; this.say(this.xr ? '🔒 Locked. Punch the window, or grab the handle and yank it' : matchMedia('(pointer: coarse)').matches ? '🔒 Locked. Tap the window to smash it, or BREAK IN to yank the door' : '🔒 Locked. Click the window to smash it, or press C to yank the door', 5); }
+    if (this.by > 0.55 && locked && this.said < 6 && this.t - this.saidT > 20 && !lock) { this.said++; this.saidT = this.t; this.say(this.xr ? '🔒 Locked. Grab the handle and pull, punch the window, or keep pressing A' : matchMedia('(pointer: coarse)').matches ? '🔒 Locked. Tap the window to smash it, or BREAK IN to yank the door' : '🔒 Locked. Click the window to smash it, or press C to yank the door', 5); }
     this.word = !locked || this.xr ? null : T.car && T.car.give > 0.55 ? 'HARDER!' : T.car && T.car.give > 0 ? 'PULL!' : 'BREAK IN'; this.hint(locked && this.by > 0.2 && !lock ? T : null, dt); if (this.xr) { if (lock) this.letGo(); else for (const h of p.hands) this.hand(h, T, dt); }
   }
   leave(T = null) { this.near = T; this.by = 0; this.word = null; this.hint(null); if (!T) this.letGo(); for (const q of this.spare ? [this.spare] : []) if (q !== T && !q.car) this.unready(q); }
@@ -86,7 +87,7 @@ export class Steal {
   // the glass, hit at (y, z) this hard (metres a second)
   glass(c, y, z, v, h) {
     if (c.broken || c.goes > 0) return; c.outOf(_p.set(c.pane(y, z), y, z), _p); if (v < CRACK) { sfx('hit_glass', _p, 0.35); if (h) h.pulse(0.25, 25); return; }
-    c.craze(y, z, v > 2); c.hitAt = [y, z, v]; sfx('hit_glass', _p, 0.8); if (h) h.pulse(0.7, 60); else this.p.shake(0.12); if (v > BURST || c.cracks > 2 || (c.cracks > 1 && v > 1.7)) { c.goes = 0.07; if (h) h.pulse(1, 140); } else sfx('sd_glass', _p, 0.3); }
+    c.craze(y, z, v > 2); c.hitAt = [y, z, v]; sfx('hit_glass', _p, 0.8); if (h) h.pulse(0.7, 60); else this.p.shake(0.12); if (v > BURST || c.cracks > 1) { c.goes = 0.07; if (h) h.pulse(1, 140); } else sfx('sd_glass', _p, 0.3); }
   burst(c) { const [y, z, v] = c.hitAt || [c.M.I.win[1], c.M.I.win[2], 2.5], K = this.K; c.smash(); K.shards.burst(c, y, z, Math.min(1.6, v / 2.6), (a, b) => this.ground(a, b)); c.outOf(_p.set(...c.M.I.win), _p); sfx('sd_glass', _p, 1); sfx('shatter', _p, 0.6); if (!this.xr) this.p.shake(0.3);
     if (c.horn) { const m = c.horn; c.horn = null; K.tossed.go(m, this.d.g.scene, c.dir(V()).cross(UP).multiplyScalar(-1.1 * c.side).setY(2.2), (a, b) => this.ground(a, b)); } if (c.locked) { this.unlock(c); if (!this.xr) c.opens = 0.45; } }
   // a yank at the door: k of the way to getting it open
@@ -96,13 +97,19 @@ export class Steal {
 
   // ---- on a screen
   tap(ray) {
-    if (this.dead || this.xr || this.p.menuLock) return false; if (this.inn) return this.tapIn(ray); const T = this.near; if (!T || this.D.now || (T.car && !T.car.locked)) return false; const K = KIND[T.id], R = _ray.copy(ray).applyMatrix4(_inv.copy(this.at(T)).invert()); _box.min.set(-K.W / 2 - 0.06, 0.1, -K.L / 2); _box.max.set(K.W / 2, K.H, K.L / 2); if (!R.intersectBox(_box, _v) || _v.x > 0) return false;
-    const c = T.car || T.spare; if (!c) { const keep = ray.clone(); this.real(T, () => this.tap(keep)); return true; } const [a, b, k] = c.M.I.plane, o = R.origin, d = R.direction, t = (a + b * o.y + k * o.z - o.x) / (d.x - b * d.y - k * d.z), y = o.y + d.y * t, z = o.z + d.z * t; if (t > 0 && c.onPane(y, z)) { this.poke(ray); this.real(T, (q) => this.glass(q, y, z, q.cracks ? 3 : 1.6)); return true; }
-    const u = (-K.W / 2 - o.x) / d.x, Y = o.y + d.y * u, Z = o.z + d.z * u; if (u > 0 && c.onDoor(Y, Z)) { this.tug(T, ray); return true; } return false; }
-  tug(T, ray) { if (this.t - (this.tugT || -9) < 0.13) return; this.tugT = this.t; this.poke(ray); this.real(T, (c) => this.yank(c, 0.27)); }
+    if (this.dead || this.xr || this.p.menuLock) return false; if (this.inn) return this.tapIn(ray); return this.hit(ray); }
+  // (h: the hand that's pointing, in a headset)
+  hit(ray, h = null) {
+    const T = this.near; if (!T || this.D.now || (T.car && !T.car.locked)) return false; const K = KIND[T.id], R = _ray.copy(ray).applyMatrix4(_inv.copy(this.at(T)).invert()); _box.min.set(-K.W / 2 - 0.06, 0.1, -K.L / 2); _box.max.set(K.W / 2, K.H, K.L / 2); if (!R.intersectBox(_box, _v) || _v.x > 0) return false;
+    const c = T.car || T.spare; if (!c) { const keep = ray.clone(); this.real(T, () => this.hit(keep, h)); return true; } const [a, b, k] = c.M.I.plane, o = R.origin, d = R.direction, t = (a + b * o.y + k * o.z - o.x) / (d.x - b * d.y - k * d.z), y = o.y + d.y * t, z = o.z + d.z * t; if (t > 0 && c.onPane(y, z)) { if (!h) this.poke(ray); this.real(T, (q) => this.glass(q, y, z, q.cracks ? 3 : 1.6, h)); return true; }
+    const u = (-K.W / 2 - o.x) / d.x, Y = o.y + d.y * u, Z = o.z + d.z * u; if (u > 0 && c.onDoor(Y, Z)) { this.tug(T, ray, h); return true; } return false; }
+  tug(T, ray, h = null) { if (this.t - (this.tugT || -9) < 0.13) return; this.tugT = this.t; if (!h) this.poke(ray); this.real(T, (c) => this.yank(c, h ? 0.34 : 0.27, h)); }
   // (your own hand going out to it, if there's one in the picture)
   poke() { const p = this.p, T = this.near, K = T && KIND[T.id]; if (p.flatGrip && p.flatGrip.visible && !(p.flatHolder && p.flatHolder.held)) p.reachFrom(_p.set(...K.handle).applyMatrix4(this.at(T))); }
-  button(k) { if (this.dead || k !== 'sit' || this.D.now || this.p.seated || this.p.menuLock) return false; const T = this.near; if (!T || (T.car && !T.car.locked)) return false; if (this.xr) this.say('🔒 It\'s locked. Punch the window, or grab the handle and yank it', 3); else this.tug(T); return true; }
+  button(k) { if (this.dead || k !== 'sit' || this.D.now || this.p.seated || this.p.menuLock) return false; const T = this.near; if (!T || (T.car && !T.car.locked)) return false; this.tug(T, null, this.xr ? this.nearer(T) : null); return true; }
+  // (in a headset: is there a locked one right by you? Then A's a yank at its door and not a hop)
+  locked() { const T = this.near; return !!(T && this.xr && !this.dead && !this.D.now && !(T.car && !T.car.locked)); }
+  nearer(T) { const at = _p.set(...KIND[T.id].handle).applyMatrix4(this.at(T)); let best = null, bd = 9; for (const h of this.p.hands) if (h.tracked && h.source) { const d = h.palm.distanceTo(at); if (d < bd) { bd = d; best = h; } } return best; }
   // guns.js: has a shot gone through a driver's window? (it stops at the car whatever this says)
   shot(ray, max) { let best = null, bd = max; for (const c of this.cars) for (const s of [-1, 1]) { if (c.tucked || c.leaves[s > 0 ? 1 : 0].broken || c.leaves[s > 0 ? 1 : 0].a > 0.2) continue; const was = c.side; c.side = s; const R = _ray.copy(ray).applyMatrix4(_inv.copy(c.frame()).invert()), [a, b, k] = c.M.I.plane, o = R.origin, d = R.direction, t = (a + b * o.y + k * o.z - o.x) / (d.x - b * d.y - k * d.z), y = o.y + d.y * t, z = o.z + d.z * t; if (t > 0 && t < bd && c.onPane(y, z)) { bd = t; best = { c, y, z, s }; } c.side = was; } if (!best) return null; const { c, y, z, s } = best, was = c.side; c.side = s; this.glass(c, y, z, 4); _n.set(s, 0, 0).transformDirection(c.group.matrixWorld); c.side = was; return { d: bd, point: ray.at(bd, V()), normal: _n.clone() }; }
 
@@ -110,9 +117,11 @@ export class Steal {
   hand(h, T, dt) {
     const A = this.arms[h.handedness]; if (!A) return; if (!h.tracked || !h.source) { this.drop(A); A.T = null; return; } A.root = h.ctrlHand && h.ctrlHand.root; A.cool -= dt; if (A.hold) { this.haul(h, A, dt); return; }
     // the glass: a fist (or what's in it) going through where it is. How fast it's going is how fast it's going from your head: walking up to it doesn't count
-    const c = T.car || T.spare; if (!c || c.broken || c.a > 0.15 || this.other(h)) { A.T = null; return; } const inv = _inv.copy(this.at(T)).invert(), q = _v.copy(h.held && h.held.pos ? h.held.pos : h.palm).applyMatrix4(inv), s = q.x - c.pane(q.y, q.z), hx = _a.copy(this.p.head).applyMatrix4(inv).x, r = h.held ? 0.05 : 0.045;
-    if (A.T === T && dt > 0) { const v = this.going(A, s - hx, dt); A.v = Math.max(v, (A.v || 0) * 0.6); if (A.s < -r && s >= -r && A.cool <= 0 && v > KNOCK * 0.5 && c.onPane(q.y, q.z)) { A.cool = 0.22; const y = q.y, z = q.z, hard = A.v; if (hard > KNOCK) this.real(T, (k) => this.glass(k, y, z, hard, h)); } } else { A.v = 0; A.n = 0; this.going(A, s - hx, dt); } A.T = T; A.s = s;
+    const c = T.car || T.spare; if (!c || c.broken || c.a > 0.15 || this.other(h)) { A.T = null; return; } const inv = _inv.copy(this.at(T)).invert(), q = _v.copy(h.held && h.held.pos ? h.held.pos : h.palm).applyMatrix4(inv), s = q.x - c.pane(q.y, q.z), hx = _a.copy(this.p.head).applyMatrix4(inv).x, r = 0.08;
+    if (A.T === T && dt > 0) { const v = this.going(A, s - hx, dt); A.v = Math.max(v, (A.v || 0) * 0.6); if (A.s < -r && s >= -r && A.cool <= 0 && v > KNOCK * 0.5 && this.onGlass(c, q.y, q.z)) { A.cool = 0.22; const y = this.gy, z = this.gz, hard = A.v; if (hard > KNOCK) this.real(T, (k) => this.glass(k, y, z, hard, h)); } } else { A.v = 0; A.n = 0; this.going(A, s - hx, dt); } A.T = T; A.s = s;
   }
+  // (a fist that lands on the frame, a hand's width off the glass, has hit the glass: the nearest bit of it's gy, gz)
+  onGlass(c, y, z) { const [, wy, wz] = c.M.I.win, d = Math.hypot(wy - y, wz - z); for (let m = 0; m < 0.13; m += 0.04) { const k = d > 1e-4 ? Math.min(1, m / d) : 0; this.gy = y + (wy - y) * k; this.gz = z + (wz - z) * k; if (c.onPane(this.gy, this.gz)) return true; } return false; }
   // how fast a hand's going that way: over the last twentieth of a second, so one late picture's neither here nor there
   going(A, x, dt) { const R = A.runs, i = A.n % 8; R[i * 2] = x; R[i * 2 + 1] = dt; A.n++; let t = 0; for (let k = 1, n = Math.min(A.n, 8); k < n; k++) { t += R[((i - k + 9) % 8) * 2 + 1]; if (t > 0.045 || k === n - 1) return (x - R[((i - k + 8) % 8) * 2]) / Math.max(t, 1e-3); } return 0; }
   other(h) { const g = this.d.guns; return !!(g && g.busy && g.busy(h)); }
@@ -120,12 +129,13 @@ export class Steal {
   grip(c, out) { return out.set(...c.M.I.handle).sub(c.door.position).applyMatrix4(c.door.matrixWorld); }
   press(h, k) {
     if (this.dead || !h || !this.xr || this.p.menuLock || this.d.phase === 'over') return false; const A = this.arms[h.handedness]; if (!A) return false; if (A.hold || A.own) return true; if (this.other(h)) return false; if (this.inn) return this.pressIn(h, k, A); const T = this.near; if (!T || this.D.now || h.held || h.heldPart || h.extra || h.door) return false;
-    const c = T.car, at = c ? this.grip(c, _p) : _p.set(...KIND[T.id].handle).applyMatrix4(this.at(T)); if (this.palm(h, _v).distanceTo(at) > GRAB) return false; A.hold = true; A.key = k; A.T = T; A.a = null; A.got = 0; A.ready = true; h.pulse(0.45, 30); sfx('hit_plastic', at, 0.25); this.palm(h, _v).applyMatrix4(_inv.copy(this.at(T)).invert()); A.p0.copy(_v); A.n = 0; this.real(T, () => {}); return true;
+    const c = T.car, at = c ? this.grip(c, _p) : _p.set(...KIND[T.id].handle).applyMatrix4(this.at(T)); if (this.palm(h, _v).distanceTo(at) > GRAB) { if (k !== 'sel' || h.isHand || !h.ctrl || !this.locked()) return false; h.ctrl.getWorldPosition(_hand.origin); _hand.direction.set(0, 0, -1).applyQuaternion(h.ctrl.getWorldQuaternion(_g)); return this.hit(_hand, h); }
+    A.hold = true; A.key = k; A.T = T; A.a = null; A.got = A.far = 0; A.ready = true; h.pulse(0.45, 30); sfx('hit_plastic', at, 0.25); this.palm(h, _v).applyMatrix4(_inv.copy(this.at(T)).invert()); A.p0.copy(_v); A.n = 0; this.real(T, () => {}); return true;
   }
   haul(h, A, dt) {
-    const T = A.T, c = T.car; if (!h[A.key]) { this.drop(A); return; } if (!c) return; this.palm(h, _v).applyMatrix4(_inv.copy(c.frame()).invert()); const out = A.p0.x - _v.x, v = this.going(A, -_v.x, dt);
-    if (c.locked) { // (it strains as you lean on it. A yank's as good as it's fast, and you've got to ease off before the next)
-      c.pull(clamp(out * 0.16, 0, 0.05)); if (v > 0.85 && (A.ready || A.got)) { const k = clamp((v - 0.55) * 0.24, 0.06, 0.52); if (k > A.got) { const more = k - A.got; if (!A.got) { A.ready = false; A.got = k; this.yank(c, more, h); } else { A.got = k; c.give += more; if (c.give >= 1) this.forced(c, h); } } } else if (v < 0.2) { A.ready = true; A.got = 0; } if (c.locked) { if (out > SLIP || _v.distanceTo(A.p0) > SLIP + 0.1) { this.K.B.creak(h.palm, this.p.head, 0.3); this.drop(A); } return; } }
+    const T = A.T, c = T.car; if (!h[A.key]) { this.drop(A); return; } if (!c) return; this.palm(h, _v).applyMatrix4(_inv.copy(c.frame()).invert()); const out = Math.max(A.p0.x - _v.x, _v.distanceTo(A.p0) * 0.8), v = this.going(A, -_v.x, dt);      // (whichever way it's pulled, or you step back with hold of it: near enough's near enough)
+    if (c.locked) { // (it strains as you lean on it. So far's a tug, however slowly; and a yank's as good as it's fast, till you ease off for the next)
+      c.pull(clamp(out * 0.16, 0, 0.05)); if (out > A.far + TUG) { A.far += TUG; this.yank(c, 0.34, h); if (!c.locked) return; } else if (out < A.far - TUG * 0.6) A.far = Math.max(0, out); if (v > 0.85 && (A.ready || A.got)) { const k = clamp((v - 0.55) * 0.24, 0.06, 0.52); if (k > A.got) { const more = k - A.got; if (!A.got) { A.ready = false; A.got = k; this.yank(c, more, h); } else { A.got = k; c.give += more; if (c.give >= 1) this.forced(c, h); } } } else if (v < 0.2) { A.ready = true; A.got = 0; } if (c.locked) { if (out > SLIP || _v.distanceTo(A.p0) > SLIP + 0.1) { this.K.B.creak(h.palm, this.p.head, 0.3); this.drop(A); } return; } }
     // it's open: it goes where your hand does
     const H = c.M.I.hinge, G = c.M.I.handle, rest = Math.atan2(H[0] - G[0], H[2] - G[2]), a = Math.atan2(H[0] - _v.x, H[2] - _v.z) - rest; if (A.off == null) A.off = Math.min(0.12, c.a) - a; A.a = a + A.off; A.off *= Math.exp(-5 * dt); if (this.grip(c, _p).distanceTo(this.palm(h, _a)) > 0.45) this.drop(A);
   }
