@@ -1,0 +1,1 @@
+module.exports = async (X) => { const { pg, say } = await require('./enter.js')(X, 'sandybay'); await say('sizes', async () => { const F = await import(performance.getEntriesByType('resource').map(r => r.name).find(n => /\/js\/foods\.js/.test(n))), bad = []; for (const k of __app.ui.test.all) try { F.foodSize(k); } catch (e) { bad.push(k); } return bad; }); };

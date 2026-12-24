@@ -1,0 +1,6 @@
+// everybody stood still, side on and front on: t_an_stand.js LABEL tag ids
+const L = require('./t_an_lib.js');
+module.exports = async (o) => { const { log, args } = o, [tag, ids = 'jimmy,joan,karen,paul,michael,lisa,sophie,charli'] = args, pg = await L.open(o, 'sandybay', 'roam', 'tommy'), I = ids.split(',');
+  await pg.evaluate((n) => { AN.ln = AN.line(4); AN.gy = AN.ln.y; AN.sheet(170, 300, n, 2); }, I.length); const out = [];
+  for (let i = 0; i < I.length; i++) out.push(await pg.evaluate(([id, i, n]) => { const A = AN, l = A.ln, c = A.who(id), P = XM.player, q = c.rag; A.only = [id]; for (const o of XM.cast) if (o !== c) o.rag.placeAt(l.x - 30, l.z, 0); c.rag.placeAt(l.x, l.z, l.an); c.state = 'idle'; A.quiet(); P.rig.position.set(l.x + Math.sin(l.an) * 2.5, 0, l.z + Math.cos(l.an) * 2.5); c.faceYaw = l.an; A.sim(150); A.S.i = i; A.view(c, 90, 4.6, q.height * 0.5, 24, id); A.S.i = n + i; A.view(c, 0, 4.6, q.height * 0.5, 24); const g = c.gait, l0 = g.leg[0]; return id + ' ank ' + l0.ank.toArray().map(x => x.toFixed(3)) + ' knee ' + l0.knee.toArray().map(x => x.toFixed(3)) + ' hip ' + l0.hip.toArray().map(x => x.toFixed(3)) + ' bob ' + q.bob.toFixed(3); }, [I[i], i, I.length]));
+  for (const x of out) log(x); L.save(tag, await pg.evaluate(() => AN.done())); };

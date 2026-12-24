@@ -1,0 +1,14 @@
+// args: car, what (comma list). pictures from the driver's seat
+const { open, kit } = require('./open.js'), lib = require('./lib.js');
+module.exports = async (o) => { const { log, args } = o, id = args[0] || 'captur', what = (args[1] || 'auto,man,hands,turn,switch').split(','), pg = await open(o); await lib(pg); log('in', await pg.evaluate(async (id) => { const k = await GET(id); XM.driving.nav.taught = true; return k; }, id)); const P = (n) => '../whl/p_' + id + '_' + n; const O = { W: 1300, H: 1000, fov: 78, pitch: -0.17 };
+  if (what.includes('auto')) { await pg.evaluate(async () => { XM.driving.wheel.cardT = 60; await K.w(400); }); await kit.shot(pg, P('auto'), O); log('auto'); }
+  if (what.includes('man')) { await pg.evaluate(async () => { const W = XM.driving.wheel; W.set(true, null, 1); W.cardT = 60; await K.w(500); }); await kit.shot(pg, P('man'), O); log('man'); }
+  await pg.evaluate(async () => { const W = XM.driving.wheel; if (!W.manual) W.set(true, null, 1); W.cardT = 0; await K.w(300); });
+  const hold = (l, r, k) => pg.evaluate(async ([l, r, k]) => { for (const [s, d] of [['left', l], ['right', r]]) if (d != null) { await FIST(s, d, { frames: 3 }); BTN(s, 'squeeze', 1); } await K.w(300); for (let i = 1; i <= 12; i++) for (const [s, d] of [['left', l], ['right', r]]) if (d != null) await FIST(s, d + k * i / 12); await K.w(500); return J(ST()); }, [l, r, k]);
+  const off = () => pg.evaluate(async () => { BTN('left', 'squeeze', 0); BTN('right', 'squeeze', 0); K.hands(); await K.w(1500); });
+  if (what.includes('hands')) { log(await hold(165, 15, 0)); await kit.shot(pg, P('hands'), { ...O, fov: 62, pitch: -0.42 }); await off(); }
+  if (what.includes('turn')) { log(await hold(165, 15, -55)); await kit.shot(pg, P('turn'), { ...O, fov: 62, pitch: -0.42 }); await off(); }
+  if (what.includes('one')) { log(await hold(null, 60, 30)); await kit.shot(pg, P('one'), { ...O, fov: 62, pitch: -0.42 }); await off(); }
+  if (what.includes('wrist')) for (const m of [false, true]) { log('wrist', await pg.evaluate(async (m) => { XM.driving.wheel.set(m, null, m ? 1 : 0); XM.driving.wheel.cardT = 0; await FIST('left', 165, { r: 0.7, z: -0.12, frames: 4 }); await K.w(700); return __app.ui.tag.key + ' ' + __app.ui.tag.m.visible; }, m)); await kit.shot(pg, P('wrist' + (m ? 'M' : 'A')), { ...O, fov: 50, pitch: -0.42 }); }
+  if (what.includes('side')) { await pg.evaluate(async () => { K.hands(); XM.driving.wheel.cardT = 0; xrd.position.set(xrd.position.x - 0.32, xrd.position.y + 0.02, xrd.position.z - 0.1); await K.w(300); }); await kit.shot(pg, P('side'), { ...O, fov: 60, pitch: -0.45 }); }
+  if (what.includes('switch')) { await pg.evaluate(async () => { FACE('right', XM.driving.wheel.sw); for (let k = 0; k < 14; k++) await MOVE('right', SWAT(0, 0.05)); await K.w(300); }); await kit.shot(pg, P('switch'), { ...O, fov: 62, pitch: -0.42 }); } };
