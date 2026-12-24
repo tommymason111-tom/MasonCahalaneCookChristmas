@@ -1,3 +1,16 @@
 C2 23s on sophie
 C2 28s 0 sophie idle d 1.89 head 1.85 dy 0.11   foodfight
 C2 30s 1 sophie idle d 1.71 head 1.75 dy 0.15   foodfight
+C2 31s 2 sophie idle d 1.60 head 1.38 dy 0.15   foodfight
+C2 34s 3 sophie idle d 1.65 head 1.48 dy 0.12   foodfight
+C2 35s 4 sophie idle d 1.32 head 1.41 dy 0.22   
+C2 36s 5 sophie walk d 1.09 head 1.14 dy 0.14  OUT 
+C2 37s 6 sophie idle d 0.63 head 0.65 dy 0.26 LOW  foodfight
+C2 38s 7 sophie idle d 0.49 head 0.86 dy 0.31 LOW  foodfight
+C2 39s 8 sophie idle d 0.51 head 0.85 dy 0.31 LOW  foodfight
+C2 40s 9 sophie idle d 0.58 head 0.92 dy 0.30 LOW  foodfight
+C2 41s 10 sophie walk d 0.93 head 1.21 dy 0.15  OUT 
+C2 43s 11 sophie walk d 0.99 head 0.96 dy 0.07  OUT 
+C2 44s 12 sophie walk d 1.60 head 1.61 dy 0.12  OUT 
+C2 45s 13 sophie walk d 2.21 head 2.20 dy 0.08  OUT 
+C2 45s no errors
