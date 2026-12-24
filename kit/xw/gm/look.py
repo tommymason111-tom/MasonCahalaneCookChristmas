@@ -1,0 +1,8 @@
+import sys, os; os.environ.setdefault('THINGS_WORK', os.path.join(os.path.dirname(__file__), '../../bl')); sys.path.insert(0, os.path.join(os.path.dirname(__file__), '../../t/xworlds/tools/things/tailor'))
+import numpy as np, tailor as t
+from PIL import Image
+def raw(gs, path, eye=(0, 0.6, 1.6), look=(0, 0.55, 0), fov=40, W=700, H=800, cols=None):
+    """a plain clay picture of the sim"""
+    X = np.concatenate([g.x for g in gs]); o = np.cumsum([0] + [len(g.x) for g in gs]); T = np.concatenate([g.tris() + o[i] for i, g in enumerate(gs)]); N = np.concatenate([g.n for g in gs]); K = np.concatenate([np.full(len(g.tris()), i) for i, g in enumerate(gs)])
+    f = t.unit(np.subtract(look, eye)); r = t.unit(np.cross(f, (0, 1, 0))); u = np.cross(r, f); q = X - eye; z = q @ f; k = H / 2 / np.tan(np.radians(fov / 2)); P = t.F(np.c_[W / 2 + (q @ r) / z * k, H / 2 - (q @ u) / z * k, 1 / z]); Z = np.full(W * H, 0, 'f4'); ids = np.full(W * H, -1, 'i4'); bc = np.zeros(W * H * 2, 'f4'); ti = t.I(T); t.C.near_(t.fp(P), len(ti), t.ip(ti), W, H, t.fp(Z), t.ip(ids), t.fp(bc))
+    m = ids >= 0; tt = T[ids[m]]; b = bc.reshape(-1, 2)[m]; w = np.c_[1 - b.sum(1), b]; n = t.unit((N[tt] * w[..., None]).sum(1)); back = (n @ -f) < 0; n = np.where(back[:, None], -n, n); C = np.array(cols or [(.35, .42, .6), (.65, .42, .28), (.45, .45, .47), (.65, .25, .32), (.5, .6, .5)])[K[ids[m]] % 5]; L = 0.35 + 0.65 * np.clip(n @ t.unit(np.array((-.5, .7, .6))), 0, 1); im = np.full((W * H, 3), .9); im[m] = C * L[:, None] * np.where(back, .6, 1)[:, None]; Image.fromarray((np.clip(im, 0, 1) ** (1 / 1.6) * 255).astype('u1').reshape(H, W, 3)).save(path)
