@@ -67,6 +67,7 @@ export class Away {
     for (const k in P.room) this.put(R, k, P.room[k]); this.put(FLOOR, 'at', P.room.floorAt); if (g.crumbs) this.put(g.crumbs, 'floor', P.room.floorAt); this.put(S.userData, 'home', undefined);
     // the food and the loose things wait where they are (even something half way through the air)
     if (I) { this.put(I, 'items', []); this.put(I, 'respawnQueue', []); this.put(I, 'minFood', 0); this.put(I, 'queueRespawn', () => {}); } if (L) this.put(L, 'flying', new Set());
+    if (g.tubs) this.put(g.tubs, 'update', () => {});      // (or it'd find Nan's chocolates gone, and put another tub out every time you go)
     // the physics: its walls and its ceiling are taken well out of the way, and there's ground to land on
     const phys = g.physics; if (phys) { for (const b of phys.world.bodies) { const s = b.shapes[0]; if (!s || s.type !== 2 || b.type !== 2) continue; const n = b.quaternion.vmult({ x: 0, y: 0, z: 1 }); if (n.y > 0.5) continue; const { x, y, z } = b.position; b.position.set(x - n.x * 1e5, y - n.y * 1e5, z - n.z * 1e5); b._pl = undefined; b.aabbNeedsUpdate = true; this.undo(() => { b.position.set(x, y, z); b._pl = undefined; b.aabbNeedsUpdate = true; }); }
       for (const [a, b, c, d, h] of P.flats || []) { phys.addBox(a + X, b + X, c + Z, d + Z, h); this.undo(() => phys.removeBox(a + X, b + X, c + Z, d + Z)); }

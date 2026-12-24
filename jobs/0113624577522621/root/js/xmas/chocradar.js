@@ -6,9 +6,14 @@
 import * as THREE from 'three';
 import { zoneAt, aName } from './feednan.js';
 import { fxBus } from '../audio.js';
+import { HABITS } from './habits.js';
 
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), rnd = (a, b) => a + Math.random() * (b - a);
 const SWEET = new Set(['minihero', 'qstreet', 'celebration', 'choc']), BAR = ['Crunchie', 'Twirl', 'Dairy Milk', 'Double Decker', 'Fudge', 'Creme Egg'];
+// (a hand held out for one: the favours' own held-out hand, turned over so there's a palm to put it in)
+const _ax = V(), _p = V(), _t = V(), _x = V(), _q = new THREE.Quaternion();
+function palmUp(r, n, k) { const ax = r.handAxes && r.handAxes[n]; if (!ax || !ax.palm || k < 0.01) return; const q = r.pose[n]; _ax.copy(r.parts[n].def.dir).applyQuaternion(q).normalize(); _p.copy(ax.palm).applyQuaternion(q); _p.addScaledVector(_ax, -_p.dot(_ax)); _t.set(n.endsWith('L') ? -0.35 : 0.35, 0.93, 0); _t.addScaledVector(_ax, -_t.dot(_ax)); if (_p.lengthSq() > 1e-6 && _t.lengthSq() > 1e-6) q.premultiply(_q.setFromAxisAngle(_ax, Math.atan2(_x.crossVectors(_p, _t).dot(_ax), _p.dot(_t)) * k)); }
+HABITS.chocask = { dur: 60, sit: true, keep: true, hand: true, pose(c, r, u, e, t, h) { HABITS.fv_offer.pose(c, r, u, e, t, h); palmUp(r, 'lArmR', e * (1 - h.left)); palmUp(r, 'lArmL', e * h.left); } };
 const LAST = {}, pick = (key, L) => { let i, n = 0; do i = Math.floor(Math.random() * L.length); while (L.length > 1 && LAST[key] === L[i] && ++n < 9); return LAST[key] = L[i]; };      // (never the same one twice running)
 // what they say: called out from where they are; stood there with a hand out; when they've had one; when they haven't; when it's an empty wrapper; and when you eat it in front of them
 const SAY = {
@@ -51,7 +56,8 @@ export class Radar {
   heard(what, it) {
     if (this.off()) return;
     if (this.c) { if (what === 'eat' && this.phase === 'ask' && !this.seen && this.dist(this.c) < 2.6) { this.seen = true; this.say(this.c, 'seen'); } return; }
-    if (this.cool > 0) return; const odds = what === 'open' ? (this.n ? 0.8 : 1) : what === 'spill' ? 0.9 : what === 'eat' ? (it.type === 'choc' ? 0.7 : 0.4) : 0.1; if (Math.random() > odds * (this.hangry ? 0.4 : 1)) { this.cool = 8; return; }
+    if (this.cool > 0) return; if (this.g.life && !this.g.life.allowed(this.p.head.x, this.p.head.z)) return;      // (out the front, where none of them go: nobody gets up for nothing)
+    const odds = what === 'open' ? (this.n ? 0.8 : 1) : what === 'spill' ? 0.9 : what === 'eat' ? (it.type === 'choc' ? 0.7 : 0.4) : 0.1; if (Math.random() > odds * (this.hangry ? 0.4 : 1)) { this.cool = 8; return; }
     if (this.hangry && what !== 'open' && what !== 'spill') return;      // (Nan's Hangry: they'll have one out of an open tub, never what's in your hand)
     const L = ['joan', 'michael', 'paul'].map(id => this.g.who(id)).filter(c => c && this.can(c) && this.dist(c) < 26), M = L.length > 1 ? L.filter(c => c !== this.last) : L; if (!M.length) { this.cool = 12; return; }
     const far = (c) => 1 + Math.min(1.5, this.dist(c) / 6) + (c.id === 'joan' && it.type === 'nantub' ? 1.5 : 0); let tot = 0; for (const c of M) tot += far(c); let x = Math.random() * tot, c = M[0]; for (const q of M) if ((x -= far(q)) <= 0) { c = q; break; }
@@ -105,7 +111,7 @@ export class Radar {
   }
   go(c, s) { this.to = s; this.at = { x: this.p.head.x, z: this.p.head.z }; c.life = { k: 'radar', until: 0 }; c.faceYaw = null; c.goTo(s.x, s.z, c.id === 'michael' ? 0.95 : 1.15); }
   // all done with: they're their own person again
-  end(quiet = false) { const c = this.c; this.c = null; this.phase = ''; this.cool = rnd(50, 85); if (!c) return; const H = this.g.life.habits; if (c.habit && c.habit.kind === 'fv_offer') H.stop(c); if (c.life && c.life.k === 'radar') { if (!c.seated) c.faceYaw = null; c.life = { k: 'none', until: 0 }; c.trip = null; c.nextMove = quiet ? rnd(1, 3) : rnd(0.6, 1.6); } }
+  end(quiet = false) { const c = this.c; this.c = null; this.phase = ''; this.cool = rnd(50, 85); if (!c) return; const H = this.g.life.habits; if (c.habit && c.habit.kind === 'chocask') H.stop(c); if (c.life && c.life.k === 'radar') { if (!c.seated) c.faceYaw = null; c.life = { k: 'none', until: 0 }; c.trip = null; c.nextMove = quiet ? rnd(1, 3) : rnd(0.6, 1.6); } }
   // an open tub with something in it, in your hands or stood by the two of you
   tubBy(c) { for (const T of this.T.open) if (!T.stuck && (T.n > 0 || T.wr) && (T.it.heldBy || T.it.resting) && Math.hypot(T.it.pos.x - c.rag.root.x, T.it.pos.z - c.rag.root.z) < 1.5) return T; return null; }
 
@@ -123,7 +129,7 @@ export class Radar {
     else if (this.phase === 'come') { const h = p.head, d = this.dist(c), moved = Math.hypot(h.x - this.at.x, h.z - this.at.z);
       if (d < 1.55 && (c.state === 'idle' || Math.hypot(c.rag.root.x - this.to.x, c.rag.root.z - this.to.z) < 0.25) && this.sees(c)) { this.phase = 'ask'; this.t = 0; this.asked = false; this.tubT = 0; return; }
       if (this.t > 34) { this.say(c, 'none', 3); this.end(); return; } if (((moved > 1.3 && this.t - (this.reT || 0) > 1.2) || (c.state === 'idle' && this.t - (this.reT || 0) > 1)) && !c.glide) { this.reT = this.t; if (++this.tries > 14) { this.end(true); return; } const s = this.spot(c); if (s) this.go(c, s); } }
-    else if (this.phase === 'ask') { const H = g.life.habits; if (c.state === 'walk') return; c.faceYaw = Math.atan2(p.head.x - c.rag.root.x, p.head.z - c.rag.root.z); this.look(c); if (!c.habit || c.habit.kind !== 'fv_offer') H.start(c, 'fv_offer', {}); if (!this.asked && this.t > 0.3) { this.asked = true; this.say(c, 'ask'); if (p.flatMode && !this.hint) { this.hint = 1; g.touch && g.touch.hint('Give them one: hold a chocolate and tap them'); } }
+    else if (this.phase === 'ask') { const H = g.life.habits; if (c.state === 'walk') return; c.faceYaw = Math.atan2(p.head.x - c.rag.root.x, p.head.z - c.rag.root.z); this.look(c); if (!c.habit || c.habit.kind !== 'chocask') H.start(c, 'chocask', {}); if (!this.asked && this.t > 0.3) { this.asked = true; this.say(c, 'ask'); if (p.flatMode && !this.hint) { this.hint = 1; g.touch && g.touch.hint('Give them one: hold a chocolate and tap them'); } }
       // (a tub open by them: they'll help themselves)
       const T = this.tubBy(c); this.tubT = T ? this.tubT + dt : 0; if (this.tubT > 2.6) { const w = T.n < 1 || (T.wr > 0 && Math.random() < 0.35); if (w) { T.wr--; } else { T.n--; this.T.fill(T); } this.T.rustle(1); g.sfx('pickup', T.it.pos, 0.5); if (T.it.heldBy && T.it.heldBy.pulse) T.it.heldBy.pulse(0.4, 40); this.has(c, T.D.gives, w); return; }
       if (this.dist(c) > 3.2) { this.phase = 'come'; this.reT = -9; H.stop(c); if (++this.tries > 5) { this.say(c, 'none', 3); this.end(); } return; }
