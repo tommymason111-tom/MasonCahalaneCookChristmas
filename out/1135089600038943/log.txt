@@ -1,3 +1,0 @@
-SPsandybay0,1 39s kind 0 h0.505 (9.71, 4.71) yaw 3.14 lip 0.24 | lisa bob -0.275 shift -0.081 | joan bob -0.182 shift -0.022 | charli bob -0.240 shift -0.049 | karen bob -0.233 shift -0.012 | paul bob -0.205 shift 0.011 | michael bob -0.207 shift -0.007 | sophie bob -0.213 shift -0.027 | jimmy bob -0.255 shift -0.014
-SPsandybay0,1 53s kind 1 h0.483 (1.83, -6.31) yaw 1.57 | lisa bob -0.272 shift -0.046 | joan bob -0.173 shift -0.027 | charli bob -0.237 shift -0.045 | karen bob -0.227 shift -0.046 | paul bob -0.199 shift -0.046 | michael bob -0.202 shift -0.049 | sophie bob -0.206 shift -0.043 | jimmy bob -0.252 shift -0.050
-SPsandybay0,1 53s PROBLEMS 1 warning sharper: strips could not be checked
