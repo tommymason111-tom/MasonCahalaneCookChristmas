@@ -1,0 +1,23 @@
+chfilm2 20s ryan -> ryan: joan, sophie
+ryan took 48.4 s, pictures 6
+callum -> callum: joan, charli
+callum took 30.4 s, pictures 6
+windup -> windup: michael, lisa
+  meeting 2 s: michael 1.08 m off, walk, yaw -0.20 want -0.57, glide -, faceYaw null, shifts 1, stick hand, habit - | lisa 0.00 m off, idle, yaw 2.44 want 2.57, glide -, faceYaw 2.5707963267948966, shifts 1, stick -, habit -
+  meeting 4 s: michael 1.84 m off, walk, yaw 2.59 want -0.57, glide -, faceYaw null, shifts 1, stick hand, habit - | lisa 0.04 m off, walk, yaw -0.15 want 2.57, glide -, faceYaw 2.5707963267948966, shifts 1, stick -, habit -
+  meeting 6 s: michael 1.35 m off, walk, yaw 2.47 want -0.57, glide -, faceYaw null, shifts 2, stick hand, habit - | lisa 0.18 m off, idle, yaw -2.53 want 2.57, glide 1.00/1.85, faceYaw 2.5707963267948966, shifts 2, stick -, habit -
+  meeting 8 s: michael 2.36 m off, walk, yaw 3.05 want -0.57, glide -, faceYaw null, shifts 2, stick hand, habit - | lisa 0.00 m off, idle, yaw -3.71 want 2.57, glide -, faceYaw 2.5707963267948966, shifts 2, stick -, habit -
+  meeting 10 s: michael 4.02 m off, walk, yaw 3.05 want -0.57, glide -, faceYaw null, shifts 2, stick hand, habit - | lisa 0.00 m off, idle, yaw -3.71 want 2.57, glide -, faceYaw 2.5707963267948966, shifts 2, stick -, habit -
+  meeting 12 s: michael 5.74 m off, walk, yaw 3.23 want -0.57, glide -, faceYaw null, shifts 2, stick hand, habit - | lisa 0.00 m off, idle, yaw -3.71 want 2.57, glide -, faceYaw 2.5707963267948966, shifts 2, stick -, habit -
+  meeting 14 s: michael 6.28 m off, walk, yaw 3.19 want -0.57, glide -, faceYaw null, shifts 2, stick hand, habit - | lisa 0.00 m off, idle, yaw -3.71 want 2.57, glide -, faceYaw 2.5707963267948966, shifts 2, stick -, habit -
+windup took 15.0 s, pictures 0
+stickers -> stickers: paul, lisa
+  meeting 2 s: paul 1.34 m off, walk, yaw 0.41 want -0.57, glide -, faceYaw null, shifts 1, stick -, habit - | lisa 0.00 m off, idle, yaw 2.38 want 2.57, glide -, faceYaw 2.5707963267948966, shifts 1, stick -, habit -
+  meeting 4 s: paul 1.70 m off, walk, yaw 2.86 want -0.57, glide -, faceYaw null, shifts 1, stick -, habit - | lisa 0.00 m off, idle, yaw 2.57 want 2.57, glide -, faceYaw 2.5707963267948966, shifts 1, stick -, habit -
+  meeting 6 s: paul 1.68 m off, walk, yaw 2.90 want -0.57, glide -, faceYaw null, shifts 1, stick -, habit - | lisa 0.00 m off, idle, yaw 2.57 want 2.57, glide -, faceYaw 2.5707963267948966, shifts 1, stick -, habit -
+  meeting 8 s: paul 3.11 m off, walk, yaw 3.20 want -0.57, glide -, faceYaw null, shifts 1, stick -, habit - | lisa 0.00 m off, idle, yaw 2.57 want 2.57, glide -, faceYaw 2.5707963267948966, shifts 1, stick -, habit -
+  meeting 10 s: paul 4.95 m off, walk, yaw 2.27 want -0.57, glide -, faceYaw null, shifts 1, stick -, habit - | lisa 0.00 m off, idle, yaw 2.57 want 2.57, glide -, faceYaw 2.5707963267948966, shifts 1, stick -, habit -
+  meeting 12 s: paul 6.42 m off, walk, yaw 0.12 want -0.57, glide -, faceYaw -0.6803498545284934, shifts 1, stick -, habit - | lisa 0.00 m off, idle, yaw 2.57 want 2.57, glide -, faceYaw 2.5707963267948966, shifts 1, stick -, habit -
+  meeting 14 s: paul 4.93 m off, walk, yaw -0.99 want -0.57, glide -, faceYaw -0.6803498545284934, shifts 1, stick -, habit - | lisa 0.00 m off, idle, yaw 2.57 want 2.57, glide -, faceYaw 2.5707963267948966, shifts 1, stick -, habit -
+stickers took 15.0 s, pictures 0
+chfilm2 20s no errors
