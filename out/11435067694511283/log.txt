@@ -23,3 +23,12 @@ uiy-insets 98s   375x667 hud-pause hud-toast xpop stick btn-eat btn-sit satnav
 uiy-insets 100s   667x375 hud-pause hud-toast xpop stick btn-eat btn-sit satnav
 uiy-insets 101s   844x390 hud-pause hud-toast xpop stick btn-eat btn-sit satnav
 uiy-insets 110s in tewkesfling
+uiy-insets 131s fling:hold:pop 
+uiy-insets 132s   390x844 hud-obj hud-board hud-pause xpop stick btn-sprint btn-grab btn-jump
+uiy-insets 142s   375x667 hud-obj hud-board hud-pause xpop stick btn-sprint btn-grab btn-jump
+uiy-insets 143s   667x375 hud-obj hud-board hud-pause xpop stick btn-sprint btn-grab btn-jump
+uiy-insets 143s     OVER: xpop x btn-sprint* 34x27 [232,74,579,150] [545,123,637,215]
+uiy-insets 145s   844x390 hud-obj hud-board hud-pause xpop stick btn-sprint btn-grab btn-jump
+uiy-insets 147s PROBLEMS 4 warning sharper: strips could not be checked
+   cheat 390x844 1 over
+   fling:hold:pop 667x375 1 over
