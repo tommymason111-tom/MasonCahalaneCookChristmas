@@ -1,0 +1,42 @@
+qw2 42s 
+stage 9 xr true
+quit called: at putAt (js/xmas/main.js?v=f70e990f28:1109:43) < at W.place (js/xmas/main.js?v=f70e990f28:1106:128) < at frame (js/xmas/main.js?v=f70e990f28:919:24) < at Object.sim (js/xmas/main.js?v=f70e990f28:385:359)
+runs 14 | pictures with a knock: n 49 middle 13.6 95% 28.1 most 50.3 | the rest: n 1071 middle 6.9 95% 15.0 most 29.7
+{"things clank":{"n":5,"most":3.300000000046566,"first":3.3,"at":" stage 9 recs 1"},"snap brick":{"n":3,"most":8.299999999813735,"first":8.3,"at":"9 bits 37 tris stage 9 recs 2"},"snap timber":{"n":10,"most":1.4000000001396984,"first":1.3,"at":"49 bits 314 tris stage 9 recs 21"},"things pot":{"n":3,"most":1.1999999999534339,"first":1.1,"at":" stage 9 recs 17"},"hedge leaves":{"n":16,"most":4,"first":3.5,"at":" stage 9 recs 12"},"things leaves":{"n":1,"most":1.0999999998603016,"first":1.1,"at":" stage 9 recs 24"}}
+slow ones [[1,14,"things",31.4,25.3],[12,38,"hedge",28.1,15.7]]
+things | 31 | 25 | D.update 8, park.look 2, park.update 2, O.rec 1, thump 3, knock 7, meet 7
+snap | 19 | 15 | D.update 10, park.look 1, park.update 1, thump 1, knock 10, meet 10, O.apart 1, O.snap 8
+snap | 20 | 15 | O.update 1, update 6, D.update 10, park.look 2, park.update 2, O.draw 1, knock 4, meet 4, dents.dent 5, O.snap 3
+snap | 14 | 11 | O.update 2, update 2, D.update 7, park.look 1, park.update 1, O.draw 2, thump 2, knock 4, meet 4, O.snap 2
+snap | 9 | 4 | D.update 2, knock 2, meet 2, O.snap 1
+snap | 8 | 5 | D.update 2, knock 1, meet 1
+things | 10 | 6 | D.update 2, knock 1, meet 1
+things | 6 | 4 | D.update 2, knock 1, meet 1
+hedge | 24 | 12 | update 7, slide 5, D.update 8, park.look 1, park.update 1, knock 5, meet 5, dents.dent 2, O.flatten 4
+hedge | 18 | 12 | update 5, slide 5, D.update 5, park.look 1, park.update 1, knock 5, meet 5, O.flatten 4
+hedge | 19 | 12 | update 7, slide 3, D.update 7, park.look 1, park.update 1, knock 2, meet 3, dents.dent 2, O.flatten 2
+hedge | 21 | 14 | other 5, probe 5, update 5, slide 3, D.update 10, park.update 1, knock 2, meet 3, O.flatten 2
+things | 15 | 10 | D.update 2, park.look 2, park.update 2, knock 2, meet 2
+hedge | 18 | 9 | D.update 5, park.look 1, park.update 1, knock 4, meet 4, O.flatten 3
+hedge | 13 | 6 | D.update 2, park.look 1, park.update 2, knock 1, meet 1
+things | 16 | 5 | D.update 1, park.look 1, park.update 1
+snap | 19 | 7 | D.update 3, park.look 1, park.update 1, knock 2, meet 2, O.snap 1
+snap | 24 | 12 | D.update 2, park.look 2, park.update 2, knock 1, meet 1, O.snap 1
+snap | 20 | 9 | D.update 2, park.look 2, park.update 2
+things | 19 | 9 | D.update 2, park.look 2, park.update 2, knock 1, meet 2
+snap | 16 | 6 | D.update 2, park.look 1, park.update 1
+hedge | 18 | 7 | D.update 2, park.look 1, park.update 2, knock 2, meet 2
+hedge | 20 | 9 | D.update 3, park.look 1, park.update 2, knock 2, meet 2, O.flatten 2
+hedge | 13 | 6 | D.update 1, park.look 1, park.update 1, knock 1, meet 1
+hedge | 13 | 6 | slide 1, D.update 2, park.look 1, park.update 1, knock 1, meet 1
+hedge | 16 | 7 | D.update 3, knock 1, meet 1
+new shaders: park: pool signs/park: signs+park: sales signs/park: signs+park: reception signs/park: signs ; Mesh/MeshLambertMaterial ; windy stood/things+knocked over/things ; sat nav/MeshBasicMaterial+Mesh/MeshBasicMaterial ; Mesh/MeshStandardMaterial ; SkinnedMesh/MeshLambertMaterial ; stickers/MeshLambertMaterial ; Mesh/MeshPhongMaterial+Karen's mop/MeshPhongMaterial+Bucket of suds/MeshPhongMaterial ; extras clock/ShaderMaterial ; pie dust/PointsMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshPhongMaterial ; Points/PointsMaterial ; Mesh/MeshBasicMaterial ; Mesh/snow lying ; Mesh/snowing ; Mesh/draught ; extra Lisa's scanner/MeshStandardMaterial+Mesh/MeshStandardMaterial ; Mesh/MeshBasicMaterial ; parked cars: insides/things+knocked car/things ; parked cars: glass/things: glass ; extra wrapping paper/MeshStandardMaterial+Mesh/MeshStandardMaterial ; Mesh/MeshStandardMaterial ; Mesh/MeshBasicMaterial ; shiny floor/ShaderMaterial ; Mesh/MeshLambertMaterial+spilt sand/MeshLambertMaterial+extra Sophie's phone/MeshLambertMaterial ; knocked car/things: glass ; Mesh/MeshBasicMaterial
+1 14 things at 54,74 {D.update 8, park.look 2, park.update 2, O.rec 1, thump 3, knock 7, meet 7} ms 31 own 25 drawing 6 textures 0 shapes 2 shaders  : Mesh/MeshLambertMaterial
+1 15 no knock at 54,74 {probe 4, update 7, D.update 12, dents.dent 6} ms 30 own 16 drawing 13 textures 1 shapes 1 shaders  : Mesh/MeshLambertMaterial
+3 5 no knock at -55,7 {park.look 2, park.update 2} ms 7 own 4 drawing 4 textures 0 shapes 1 shaders things157 : Mesh/MeshLambertMaterial
+6 14 knocked, nothing broke at 43,116 {D.update 25, knock 20, meet 20, wake 19} ms 50 own 27 drawing 23 textures 0 shapes 4 shaders 176 : Mesh/MeshBasicMaterial ; Mesh/MeshBasicMaterial
+7 1 no knock at -11,108 {D.update 1} ms 21 own 4 drawing 17 textures 0 shapes 1 shaders things178 : windy stood/things
+12 38 hedge at -65,103 {D.update 12, knock 11, meet 11, wake 10} ms 28 own 16 drawing 12 textures 0 shapes 3 shaders  : 
+shaders made 50 textures 88 over 38
+draws 302, without what is down 294, kinds down 12
+qw2 42s no errors
