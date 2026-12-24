@@ -1,0 +1,2 @@
+CTS1 13s SAYS sharper: strips could not be checked
+CTS1 19s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway"],"ms":7787}
