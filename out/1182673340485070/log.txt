@@ -1,0 +1,2 @@
+sp 32s done f2_mine f2_noin f2_nosh f2_painted f2_stolen
+sp 32s no errors
