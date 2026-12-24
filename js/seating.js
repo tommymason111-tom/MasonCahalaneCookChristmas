@@ -45,12 +45,13 @@ export function seatInfo(room, x, z, yaw) {
 // EACH PERSON'S OWN SHAPE, SAT: how far their bottom, and the underside of their thigh 6, 10, 14, 18, 22 and 26 cm along it, are below the hip joint (metres), measured once off
 // each model's own skin sat down (not guessed: their joints say nothing about how deep they are). A dress counts as what's in it: the cloth itself lies on the seat (seatCloth). Anyone not here: by their height
 const SHAPE = { tommy: [0.137, 0.135, 0.121, 0.093, 0.089, 0.085, 0.082], charli: [0.126, 0.124, 0.115, 0.1, 0.092, 0.085, 0.08], karen: [0.126, 0.124, 0.112, 0.098, 0.088, 0.08, 0.075], paul: [0.137, 0.13, 0.127, 0.121, 0.1, 0.095, 0.09], lisa: [0.135, 0.132, 0.122, 0.11, 0.1, 0.095, 0.09], michael: [0.16, 0.158, 0.15, 0.141, 0.118, 0.113, 0.105], sophie: [0.13, 0.128, 0.115, 0.106, 0.1, 0.088, 0.08], jimmy: [0.143, 0.137, 0.116, 0.109, 0.09, 0.09, 0.085], joan: [0.13, 0.128, 0.115, 0.105, 0.095, 0.088, 0.08] };
-const PLAIN = [0.135, 0.132, 0.12, 0.105, 0.095, 0.09, 0.085];
+const PLAIN = [0.103, 0.1, 0.088, 0.073, 0.063, 0.058, 0.053];      // (the neighbours: slighter under the hip than the family's scans, measured the same way sat at the clubhouse)
 const shapeOf = (c) => SHAPE[c.id] || (c._shape || (c._shape = PLAIN.map(v => v * (0.5 * c.rag.height / 1.68 + 0.5 * (c.rag.parts.uLegL.def.t || 0.078) / 0.078))));
 
 // HOW SOMEBODY SITS ON THIS SEAT, worked out once when they sit down (and kept till they sit on another): their bottom and the backs of their thighs resting on it (a little way into it, further
 // into a sofa or a bed), their knees out past its front and their feet on the floor. On a high seat that means the thighs sloping down, sitting further forward, or their heels coming up; whichever
 // of those bends them out of an ordinary seat least. It tries them all and keeps the best. (Feet used to hang well clear of the floor off anything over an ordinary chair's height)
+const TIP = 0.04;
 function howToSit(c, info, W) {
   const r = c.rag, P = r.parts, ul = P.uLegL.def, ll = P.lLegL.def, k = r.height / 1.68, L = ul.a.distanceTo(ul.b), shin = ll.a.distanceTo(ll.b), S = shapeOf(c), H = info.h, F = info.front || 0.22, G = info.rung || (H > 0.7 ? RAIL : null), sole = ll.b.y;      // (G: a bar stool's rail. The neighbours' seats don't say, and it's always about there)
   const soft = info.lip ? 0.045 : info.edge ? 0.03 : 0.02, lipSoft = info.lip ? 0.035 : 0.015, K = shin + sole, past = (info.edge || info.lip ? 0.07 : 0.06) * k, base = (info.table ? -0.045 : -0.1) * k;
@@ -66,9 +67,9 @@ function howToSit(c, info, W) {
       if (G) { const dy = hip - L * si - G[0] - sole, dz = z + L * co - G[1] + 0.06 * k; gap = Math.hypot(dy, dz) - shin; cost += (gap / 0.02) ** 2; }
       else { const up = Math.min(0.07 * k, Math.max(0, gap)), over = Math.max(0, gap - 0.07 * k); cost += 0.35 * (up / 0.03) ** 2 + 5 * over * over / (over * over + 0.0016); }
       if (cost < best) { best = cost; W.a = a; W.z = z; W.hip = hip; W.gap = gap; } } }
-  // where the shins and feet go: straight down, or the shins sloping forward by as much as the knees are higher than that needs; heels up, on the balls of their feet, if they only just reach; hanging, toes down a little, if they don't
-  const g = W.gap; if (G) { const dy = W.hip - L * Math.sin(W.a) - G[0] - sole, dz = W.z + L * Math.cos(W.a) - G[1] + 0.06 * k, n = Math.hypot(dy, dz); W.sy = -dy / n; W.sz = -dz / n; W.tip = Math.max(0, Math.min(0.3, g / 0.14)); }
-  else if (g < 0) { W.sy = -(shin + g) / shin; W.sz = Math.sqrt(Math.max(0, 1 - W.sy * W.sy)); } else if (g <= 0.08 * k) W.tip = Math.asin(g / (0.16 * k)); else { W.tip = 0.42; W.sz = 0.12; W.dangle = true; }
+  // where the shins and feet go: straight down, or the shins sloping forward by as much as the knees are higher than that needs; their feet kept all but flat if they only just reach, or don't (TIP, radians toes down: any more and they all looked sat on tiptoe)
+  const g = W.gap; if (G) { const dy = W.hip - L * Math.sin(W.a) - G[0] - sole, dz = W.z + L * Math.cos(W.a) - G[1] + 0.06 * k, n = Math.hypot(dy, dz); W.sy = -dy / n; W.sz = -dz / n; W.tip = Math.max(0, Math.min(TIP, g / 0.14)); }
+  else if (g < 0) { W.sy = -(shin + g) / shin; W.sz = Math.sqrt(Math.max(0, 1 - W.sy * W.sy)); } else { W.tip = Math.min(TIP, Math.asin(Math.min(1, g / (0.16 * k)))); if (g > 0.08 * k) { W.sz = 0.12; W.dangle = true; } }
   return W;
 }
 
