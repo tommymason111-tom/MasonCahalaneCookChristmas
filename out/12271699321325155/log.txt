@@ -2,3 +2,22 @@ hC_sbq3 16s HOP club T3 72Hz: runs 28, 3.4 min, 1.08 km | over 5 cm 65, 15 cm 42
 hC_sbq3 26s HOP hedge T3 72Hz: runs 30, 4.3 min, 0.88 km | over 5 cm 20, 15 cm 5, 30 cm 0, 1 m 0, biggest 0.250 at -306.01,-57.69,2.65,0.28 | yaw 1.0 up 0.112 | deepest 0  null (its own measure 0.020 at -165.6,-82.98,-0.54) | held 30 times, longest to get out 0.54 s at -154.42,11.654,-1.738, over 2 s 0 (straight back: longest 0.60, no good 0), lifted out 0 | scraping at 10.06 m/s | knocks 181 fell 23 | most probes 25, mean ms 0.176, over 1 ms 723, over 3 69
 hC_sbq3 29s HOP parked T3 72Hz: runs 13, 1.7 min, 0.39 km | over 5 cm 17, 15 cm 14, 30 cm 3, 1 m 0, biggest 0.395 at -71.85,357.61,-0.5,-1.96 | yaw 0.6 up 0.000 | deepest 0  null (its own measure 0.020 at 20.49,104.82,2.81) | held 13 times, longest to get out 0.54 s at 194.424,229.198,3.022, over 2 s 0 (straight back: longest 0.56, no good 0), lifted out 0 | scraping at 10.87 m/s | knocks 78 fell 7 | most probes 20, mean ms 0.154, over 1 ms 253, over 3 14
 hC_sbq3 37s HOP kerb T3 72Hz: runs 30, 4.5 min, 0.67 km | over 5 cm 15, 15 cm 4, 30 cm 1, 1 m 0, biggest 0.354 at 266.99,291.45,-1.13,1.02 | yaw 2.2 up 0.056 | deepest 0  null (its own measure 0.020 at 47.29,-23.95,-2.09) | held 30 times, longest to get out 0.54 s at 280.255,320.625,-2.976, over 2 s 0 (straight back: longest 0.56, no good 0), lifted out 0 | scraping at 7.05 m/s | knocks 211 fell 15 | most probes 25, mean ms 0.116, over 1 ms 400, over 3 3
+hC_sbq3 67s HOP about T3 72Hz: runs 30, 17.5 min, 4.84 km | over 5 cm 168, 15 cm 10, 30 cm 2, 1 m 1, biggest 1.057 at -9.09,-100.76,-1.95,9.45 | yaw 1.5 up 0.113 | deepest 0  null (its own measure 0.020 at -45.17,-35.21,1.93) | held 63 times, longest to get out 99.00 s at 47.594,99.216,-1.311, over 2 s 1 (straight back: longest 2.08, no good 7), lifted out 1 | scraping at NaN m/s | knocks 963 fell 145 | most probes 22, mean ms 0.193, over 1 ms 2525, over 3 178
+hC_sbq3 73s HOP away T3 72Hz: runs 30, 3.7 min, 0.61 km | over 5 cm 188, 15 cm 183, 30 cm 168, 1 m 15, biggest 2.491 at 95.87,66.95,1.61,0 | yaw 0.6 up 0.105 | deepest 0  null (its own measure 0.020 at 171.86,349.25,-1.48) | held 30 times, longest to get out 0.63 s at 136.62,224.008,-1.991, over 2 s 0 (straight back: longest 1.21, no good 0), lifted out 0 | scraping at 8.05 m/s | knocks 149 fell 11 | most probes 24, mean ms 0.181, over 1 ms 266, over 3 4
+hC_sbq3 73s 
+END sandybay 6
+trap 47.594,99.216,-1.311 : 99,99,99,99,99
+trap LIFT from 47.541,99.068,-1.381,0.978 stick 0.0 1 : back, on, back: 3.86 lifted
+tr 0.982 D 0.099 1.046 k0 0.119 0.010 k1 0.115 0.009 v 8.6 8.3 k 0.0 0.0 0.0 0.0 w 0.0 0.0 give 0.000
+tr 0.951 D 0.177 1.044 k0 0.186 0.006 k1 0.186 0.006 v 13.4 13.4 k 0.0 0.0 0.0 0.0 w 0.0 0.0 give 0.000
+tr 0.982 D 0.099 1.046 k0 0.119 0.010 k1 0.115 0.009 v 8.6 8.3 k 0.0 0.0 0.0 0.0 w 0.0 0.0 give 0.000
+tr 0.057 D 0.303 0.074 k0 0.293 -0.199 k1 0.182 0.004 v 25.5 10.9 k 0.0 0.0 4.1 6.4 w 0.0 -1.3 give 0.000
+tr 0.312 D 0.318 0.247 k0 -0.121 0.157 k1 -0.098 0.155 v 14.3 13.2 k 0.0 0.0 1.0 0.7 w 0.0 1.6 give 0.000
+tr 0.658 D 0.650 0.117 k0 -0.006 0.006 k1 -0.005 0.006 v 0.6 0.5 k -0.1 -0.1 -0.0 -0.0 w 2.7 2.5 give 0.000
+tr 0.542 D 0.531 0.111 k0 -0.003 -0.001 k1 -0.001 -0.000 v 0.0 0.0 k -0.2 -0.1 -0.1 -0.0 w 0.9 0.9 give 0.000
+tr 0.420 D 0.415 0.133 k0 -0.050 0.041 k1 -0.039 0.041 v 4.3 3.9 k 0.0 0.0 0.4 0.2 w 0.0 0.2 give 0.000
+tr 0.802 D 0.789 0.215 k0 -0.067 0.040 k1 -0.029 0.040 v 5.3 3.5 k 0.0 0.0 1.2 0.9 w 0.0 0.2 give 0.000
+tr 1.197 D 1.174 0.275 k0 -0.080 0.021 k1 -0.019 0.024 v 5.6 2.1 k 0.0 0.0 0.8 1.2 w 0.0 0.4 give 0.000
+tr 1.342 D 1.316 0.270 k0 -0.067 0.004 k1 -0.043 0.004 v 4.7 3.0 k 0.0 0.0 0.0 0.1 w 0.0 0.7 give 0.000
+tr 1.402 D 1.375 0.283 k0 -0.085 0.004 k1 -0.047 0.003 v 6.1 3.4 k 0.0 0.0 0.0 0.0 w 0.0 0.9 give 0.000
+hC_sbq3 73s PROBLEMS 1 warning sharper: strips could not be checked
