@@ -1,0 +1,1 @@
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; DEV=quest TO=330 bash $S/crew.sh nodraw $S/t/crash crw_perf.js perfQS sandybay > $S/thg/crwj_perfQS.txt 2>&1; echo "exit $?" >> $S/thg/crwj_perfQS.txt
