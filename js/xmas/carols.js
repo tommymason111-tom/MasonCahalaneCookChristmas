@@ -23,8 +23,8 @@ export class Carols {
   update() {
     const ctx = audioCtx(); if (!ctx || !this.on || ctx.state !== 'running') return;
     const mb = musicBus(), out = mb && mb.out; if (!out) return;
-    if (ctx.currentTime < quiet) return; if (this.next < ctx.currentTime) this.next = ctx.currentTime + 0.1;
-    while (this.next < ctx.currentTime + 0.6) {
+    const now = ctx.currentTime; if (now < quiet) return; if (this.next < now) this.next = now + 0.1;
+    for (let n = 0; n < 8 && this.next < now + 0.6; n++) {      // (by the time it was when we started: read again after each note, on something so slow a note took longer to make than to play, it never caught up and never stopped)
       const tune = TUNES[ORDER[this.ti]], [m, beats] = tune.n[this.ni], dur = beats * 60 / (tune.bpm * rush.beat);
       if (m) this.bell(ctx, out, m, this.next, dur);
       this.next += dur; this.ni++;

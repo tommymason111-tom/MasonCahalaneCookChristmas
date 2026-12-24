@@ -3,9 +3,9 @@
 //
 //   const S = new LeapSet(dream); await S.ready(rest)      built out of sight, a little at a time (rest(): somewhere to stop for the next picture), its shaders made and its shapes sent over
 //   S.rise(secs)              the ramp bursts up out of the road and stands there, and the beach party's on
-//   S.update(dt, now)         now: { car: { x, y, z, ry, v } or null, air: in the air?, landed: null or { ring, x, z } }
+//   S.update(dt, now)         now: { car: { x, y, z, ry, v } or null, air: in the air?, landed: null or { ring, x, z }, me: where your head is, on foot }
 //   S.land(x, z, ring)        everything goes off (ring: 0 the bullseye, to 3 the outside one)
-//   S.party()                 everybody's out and dancing: the screen says so
+//   S.party(car)              everybody's out and dancing: the screen says so, and the presents round the car are thrown clear
 //   S.sign(text)              what the big screen says. S.onBang = (x, y, z, big) => {}: a firework's just burst (for a noise, if you want one)
 //   S.solids()                boxes a car can hit: { x, z, c, s, hw, hl, y1, kind }: (s, c) is the way its long side goes, hl half how long, hw half how wide, y1 its top
 //   S.stop()                  put away, out of sight, ready for another go; S.dispose() gives everything back
@@ -74,7 +74,7 @@ export class LeapSet {
     // the jets at the top go up as you come at them, and for a moment when it first stands
     let on = this.riseT < this.riseFor || U.uRise.value < 2.6 ? 1 : 0; if (car && !landed) { const n = near(car.x, car.z, this._m || (this._m = {})); if (n.s > RAMP.L - 34 && n.s < RAMP.L + 14 && Math.abs(n.u) < 8) on = 1; } this.jet += (on - this.jet) * Math.min(1, dt * 5); U.uJet.value = this.jet;
     U.uParty.value += ((landed ? 1 : air ? 0.6 : 0) - U.uParty.value) * Math.min(1, dt * 2);
-    this.works(dt, air, landed); this.heap.update(dt, car); this.birds.update(this.t, this.look > 0.47);
+    this.works(dt, air, landed); this.heap.update(dt, car, now && now.me); this.birds.update(this.t, this.look > 0.47);
   }
   // fireworks: one now and then from the start, more while you're in the air, and one after another once you're down
   works(dt, air, landed) { const f = this.fire, U = this.U, r = this.d.o.renderer; if ((this.next -= dt) <= 0) { const wild = landed && this.hitT < 14; this.next = wild ? 0.16 + Math.random() * 0.2 : landed ? 0.7 + Math.random() * 0.9 : air ? 0.2 + Math.random() * 0.16 : 1.4 + Math.random() * 1.6;
@@ -83,7 +83,7 @@ export class LeapSet {
     f.update(); if (this.banged.length && this.banged[0][3] <= U.uT.value) { const b = this.banged.shift(); if (this.onBang) this.onBang(b[0], b[1], b[2], this.hitT < 14); }
     if (r) { const L = r.xr && r.xr.isPresenting && r.xr.getBaseLayer ? r.xr.getBaseLayer() : null; f.tall.value = L ? L.framebufferHeight || L.textureHeight || 1800 : r.domElement ? r.domElement.height : 720; } }
   land(x, z, ring = 0) { this.hitT = 0; this.U.uHit.value = 0; this.next = 0; this.screen.say(['BULLSEYE!', 'WHAT A LANDING!', 'NICE ONE!', 'ON TARGET!'][clamp(ring | 0, 0, 3)]); for (let i = 0; i < 4; i++) { const a = -0.45 + i * 0.35, q = 68; this.fire.up(LAND.x + (F[0] * Math.cos(a) + R[0] * Math.sin(a)) * q, 26 + (i & 1) * 9, LAND.z + (F[1] * Math.cos(a) + R[1] * Math.sin(a)) * q, i & 1, 0.95, 0.12 + i * 0.13); } }
-  party() { this.screen.say('MERRY CHRISTMAS!'); this.next = 0; }
+  party(car) { this.screen.say('MERRY CHRISTMAS!'); this.next = 0; if (car && this.heap) this.heap.part(car); }
   sign(text) { this.screen.say(text); }
   solids() { return [...ramp.solids(), ...beach.solids()]; }
 

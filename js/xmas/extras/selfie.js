@@ -41,7 +41,7 @@ export default class Selfie {
     this.draw('love'); const e = new THREE.Euler(0, s[3], 0), at = [s[0], s[1] + 0.0925, s[2]];
     this.held = new Held(this.E, { name: "Sophie's phone", mesh: m, mass: 0.25, at, quat: new THREE.Quaternion().setFromEuler(e), lean: 8, curl: { thumb: 0.62, index: 0.86, middle: 0.86, ring: 0.88, pinky: 0.9 }, word: () => (this.state === 'off' ? 'SELFIE' : ''), go: () => this.start(), took: (h) => this.took(h), left: () => this.left() });
     if (!document.getElementById('xs-css')) { const st = document.createElement('style'); st.id = 'xs-css'; st.textContent = '#btn-eat[data-l="SELFIE"] { --bc: rgba(214,70,120,0.92); --glow: #ff8ab8; } #btn-eat[data-l="SELFIE"]::before { content: "🤳"; }'; document.head.appendChild(st); }
-    await this.E.ready(m); shot.visible = false; this.film = null; this.done0 = true;
+    const p = this.E.ready(m); face.visible = shot.visible = false; await p; face.visible = true; this.film = null; this.done0 = true;      // (its screen's not drawn till its shader's made)
   }
   // the little screen
   draw(what) { if (this.shown === what) return; this.shown = what; const c = this.cv, g = c.getContext('2d'), w = c.width, h = c.height; g.clearRect(0, 0, w, h); g.textAlign = 'center'; g.textBaseline = 'middle';

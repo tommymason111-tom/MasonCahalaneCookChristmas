@@ -18,7 +18,7 @@ import { topOf } from '../levels/carshape.js';
 import { SatNav } from './satnav.js';
 import { Wheel } from './wheel.js';
 import { Turbo } from './turbo.js';
-import { Crash } from './crash.js';
+import { Crash } from './crash.js'; import { early } from '../early.js'; import { picture } from '../pace.js';
 
 // (metres, in the car's own frame: its front to +z, up y, the driver's side -x. From carspec.py)
 export const CARS = {
@@ -179,8 +179,10 @@ export class Driving {
     // (you stay level, whatever the car's stood on, and it's the steering wheel you're hung from: so that keeps its place under your hands as the car tips round it)
     R.rotation.set(0, c.ry + this.ride.yaw, 0); R.position.set(...(c.C.steer || c.C.eye)).applyMatrix4(c.group.matrixWorld).sub(_v.copy(this.ride.at).applyAxisAngle(_p.set(0, 1, 0), c.ry)); R.updateMatrixWorld(true); this.crash.jolt(R);
   }
+  // (the lever and the sat nav's screen, made while you're about the house: getting in was a fifth of a second's work on a phone, all in the one picture)
+  async ahead() { this.early = true; try { await picture(); if (this.dead) return; if (!this.turbo.G) this.turbo.make(); await early(this.turbo.G, [], () => !this.dead && !this.now); if (this.dead || !this.nav.map) return; await early(this.nav.make(), [], () => !this.dead && !this.now); } catch (e) { console.warn('car, ahead', e); } }
   update(dt) {
-    if (this.dead) return; this.t += dt; this.crash.update(dt); const g = this.g, p = g.player, xr = g.renderer.xr.isPresenting, me = this.now, h = p.head;
+    if (this.dead) return; this.t += dt; if (this.t > 6 && !this.early && !this.now && this.cars.length) this.ahead(); this.crash.update(dt); const g = this.g, p = g.player, xr = g.renderer.xr.isPresenting, me = this.now, h = p.head;
     for (const c of this.cars) if (c !== me) c.near(Math.hypot(c.x - h.x, c.z - h.z));
     if (!me) { this.ask(xr); return; }
     const C = me.C, lock = p.menuLock || p.stunned || this.busy; let x = 0, y = 0; if (xr) this.turbo.hands(dt, lock); const man = xr ? (me.gear ? me.bars(dt, lock) : this.wheel.read(dt, lock)) : null; let T = this.turbo.n, B = T === 1 ? 1 : T === 2 ? 1.5 : 2;      // (man: the wheel and the triggers, if that's how they're driving)
