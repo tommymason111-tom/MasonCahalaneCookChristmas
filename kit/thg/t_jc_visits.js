@@ -1,6 +1,6 @@
 // t_jc_visits.js LABEL visits [extra] : each house looked at from the same spots on every visit: anything missing, black or empty that wasn't the first time
 const L = require('./jc_lib.js');
-module.exports = async (o) => { const { log, args, bad } = o, n = +(args[0] || 6), extra = args[1] ? '&' + args[1] : ''; const pg = await L.open(o, { place: 'sandybay', mode: 'roam', extra }); pg.on('pageerror', e => bad.push('page error ' + String(e).slice(0, 200))); const first = {}, vis = {};
+module.exports = async (o) => { const { log, args, bad } = o, n = +(args[0] || 6), extra = args[1] ? '&' + args[1] : ''; const pg = await L.open(o, { place: 'sandybay', mode: 'roam', extra }); pg.on('pageerror', e => bad.push('page error ' + String(e).slice(0, 200)));  { let nf = 0; pg.on('requestfailed', r => { if (nf++ < 8) log('REQFAIL ' + r.url().slice(-60) + ' ' + (r.failure() || {}).errorText); }); } const first = {}, vis = {};
   const look = () => pg.evaluate(async () => { const X = XM, R = X.room, P = X.player, G = X.game, T = X.THREE, out = { at: R.park ? 'sandybay' : 'tewkes', pics: [] };
     for (let k = 0; k < 80 && !(G.extras && G.extras.by && Object.keys(G.extras.by).length > 5); k++) { await J.run(0.2); await J.w(80); } await J.run(2); await J.w(2500);
     // everything that's drawn has to have what it's drawn with
