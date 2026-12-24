@@ -1,0 +1,8 @@
+// the new clothes: do they come, where are they, what do they cost, do the doors still hide them. t_hung.js LABEL place tag
+const K = require('./wl_kit.js');
+module.exports = async (o) => { const { log, args } = o, place = args[0] || 'tewkes', tag = args[1] || 'after', pg = await K.open(o, place);
+  const r = await pg.evaluate(async () => { const T = XM.THREE, out = {}; const info = () => ({ geo: XM.renderer.info.memory.geometries, tex: XM.renderer.info.memory.textures });
+    out.before = info(); const t0 = performance.now(); for (let i = 0; i < 1500 && !(XM.hung && XM.hung.done); i++) await new Promise(r => setTimeout(r, 100)); out.wait = Math.round(performance.now() - t0); out.done = !!(XM.hung && XM.hung.done); out.after = info(); if (!XM.hung) return out;
+    out.on = XM.hung.on.map(m => { const p = new T.Vector3().setFromMatrixPosition(m.matrixWorld), g = m.geometry; return [m.geometry.userData.thing, ...p.toArray().map(v => +v.toFixed(3)), g.index.count / 3, m.visible, m.parent.name || m.parent.type, m.receiveShadow, m.castShadow]; });
+    const mat = XM.hung.on[0] && XM.hung.on[0].material; if (mat) { const size = (t) => (t.mipmaps && t.mipmaps.length ? t.mipmaps.reduce((a, l) => a + (l.data ? l.data.byteLength : 0), 0) : t.image ? t.image.width * t.image.height * 4 * 4 / 3 : 0); out.pic = [mat.map, mat.normalMap].map(t => [t.image && t.image.width, t.image && t.image.height, Math.round(size(t))]); const G = new Set(XM.hung.on.map(m => m.geometry)); out.geo = [...G].reduce((a, g) => a + Object.values(g.attributes).reduce((b, q) => b + q.array.byteLength, 0) + g.index.array.byteLength, 0); }
+    return out; }); log(JSON.stringify(r)); };
