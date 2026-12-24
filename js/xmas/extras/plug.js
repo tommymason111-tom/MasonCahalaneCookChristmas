@@ -61,7 +61,7 @@ export default class Plug {
   // ---------------- every picture
   update(dt) {
     const P = this.pool; if (!P) return; const h = this.E.g.player.head, K = this.kit; if (!this.at) this.at = P.world(AT[0], AT[1], new THREE.Vector3()); const dx = h.x - this.at.x, dz = h.z - this.at.z, d2 = dx * dx + dz * dz, on = d2 < SEEN * SEEN;
-    if (!this.going) { if (on && P.g) this.going = this.bring().catch(e => console.warn('plug', e)); return; } if (!K) return;
+    if (!this.going) { if (on && P.g && this.E.g.room.park.built) this.going = this.bring().catch(e => console.warn('plug', e)); return; } if (!K) return;
     if (K.G.visible !== on) K.G.visible = on; if (!on) { if (this.phase || this.dive) this.E.stop(this); if (this.coins.length) this.sweep(); this.word = null; return; }
     this.time += dt; const calm = this.E.calm; if (calm && (this.phase || this.dive)) { this.E.stop(this); this.stop(); } const x = dx, z = dz, d = Math.sqrt(d2), inIt = (this.E.g.player.floorY || 0) < WET - 0.3 && P.near(h.x, h.z, 0.4);
     // the DIVE button; and hands, in a headset
