@@ -1,5 +1,0 @@
-SMseats6 38s kind 6 joan: down: 0.0mm@3 33, 0.0mm@4 33, 0.0mm@5 33 | sat: 6459.5mm@170 2, 6459.5mm@171 2, 50.5mm@178 skirt1_3 | up: 0.0mm@0 33, 0.0mm@1 33, 0.0mm@2 33
-SMseats6 40s kind 6 lisa: down: 0.0mm@3 33, 0.0mm@4 33, 0.0mm@5 33 | sat: 0.0mm@40 33, 0.0mm@41 33, 0.0mm@42 33 | up: 0.0mm@0 33, 0.0mm@1 33, 0.0mm@2 33
-SMseats6 42s kind 6 paul: down: 0.0mm@3 33, 0.0mm@4 33, 0.0mm@5 33 | sat: 0.0mm@40 33, 0.0mm@41 33, 0.0mm@42 33 | up: 0.0mm@0 33, 0.0mm@1 33, 0.0mm@2 33
-SMseats6 43s kind 6 jimmy: down: 0.0mm@3 33, 0.0mm@4 33, 0.0mm@5 33 | sat: 0.0mm@40 33, 0.0mm@41 33, 0.0mm@42 33 | up: 0.0mm@0 33, 0.0mm@1 33, 0.0mm@2 33
-SMseats6 43s PROBLEMS 1 warning sharper: strips could not be checked
