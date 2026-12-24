@@ -1,1 +1,11 @@
 nx_vr 14s in
+nx_vr 14s start [2.85,2.25,-0.75]
+nx_vr 17s lid {"tilt":0.82,"at":"lid","dist":0.064,"stuck":true,"lidHeld":"chlid","popAtMm":60,"pulses":4,"lidOff":0.267,"n":81}
+nx_vr 17s lid back on {"over":true,"shut":true,"lidGone":true,"lids":0}
+nx_vr 19s squeeze + twist {"stuck":true,"twistRad":0.72,"held":null,"lids":1}
+nx_vr 21s a sweet {"n":81,"at":"sweet","held":"minihero","n2":80,"eaten":true,"after":0,"wrap":1}
+nx_vr 22s several [["minihero","minihero","minihero"],77]
+nx_vr 25s tip it up {"was":77,"left":33,"bits":26}
+nx_vr 26s table {"far":0.67,"alone":null,"steady":"lid","open":true,"lid":"chlid"}
+nx_vr 35s radar {"asks":["ask","5.1","0.89"],"taken":[true,"ta","nibble","0.4"],"after":["",null,"wander"],"said":["joan: That's MY tin, darling! I'd know that pop anywhere.","karen: Can we just have ONE nice Christmas?","joan: Is there a Dairy Milk in there? No rush. Well, a bit of a rush.","tommy: Dad's like a pop-up ad. You close him and he comes straight back.","joan: That's my favourite! They're all my favourite.","michael: My mum sent a card. Addressed to Teddy. Not us. Teddy.","sophie: The girls are in Shoreditch and I'm pulling crackers in my Nan's living room. Love it. Honestly."]}
+nx_vr 35s PROBLEMS 1 warning sharper: strips could not be checked
