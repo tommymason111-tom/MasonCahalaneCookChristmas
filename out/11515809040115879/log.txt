@@ -1,0 +1,6 @@
+g1 19s 
+the kitchen head 0.07,2.22,3.61 handle 2.26,1.68,-4.72 out 2.20,1.84,-4.55 d 8.64 canReach true true loose null doors the living room door,1.6065461189123436; the French doors,0.8008401698196458
+the en-suite basin head 0.07,2.22,3.61 handle -0.97,1.65,-4.22 out -1.05,1.58,-4.22 d 7.92 canReach false false loose ["a navy coat",1.594945410708565] doors 
+the bathroom basin head 0.07,2.22,3.61 handle -4.12,1.81,2.10 out -4.08,1.75,2.10 d 4.47 canReach false false loose null doors 
+a mug 0,-0.7071067811865476,0,0.7071067811865475 halfY 0.050533998757600784 object  
+g1 19s no errors
