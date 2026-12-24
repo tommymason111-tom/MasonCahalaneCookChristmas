@@ -1,3 +1,0 @@
-VDT 21s in
-VDT 39s dig OK {"spot":true,"st":"go","dig":"dig","found":"Welly boots","flying":false,"y":-0.003,"moved":0,"held":true,"after":{"extra":false,"found":0,"hole":false,"st":null,"there":false},"ok":true} SAID ["🐾 Teddy's onto something! Follow his nose...","🥾 A pair of wellies! Somebody got VERY stuck","You can stroke Teddy: put your hand on him"]
-VDT 39s PROBLEMS 1 warning sharper: strips could not be checked
