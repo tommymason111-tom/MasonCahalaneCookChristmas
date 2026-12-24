@@ -1,2 +1,3 @@
 mem-quest-tewkes-hangry-house 41s 0 {"MB":51.2,"buf":189.8,"els":4183,"jsl":141,"geo":599,"tex":323,"bodies":97,"joints":0,"items":30,"nodes":2898,"ls":38,"iv":3,"prog":133}
 mem-quest-tewkes-hangry-house 110s 1 sandybay {"MB":61.1,"buf":249.1,"els":4136,"jsl":138,"geo":584,"tex":331,"bodies":97,"joints":0,"items":37,"nodes":2711,"ls":38,"iv":3,"prog":254}
+mem-quest-tewkes-hangry-house 165s 2 tewkes {"MB":59.6,"buf":202.9,"els":4117,"jsl":140,"geo":630,"tex":321,"bodies":97,"joints":0,"items":30,"nodes":2888,"ls":38,"iv":3,"prog":253}

@@ -1,0 +1,10 @@
+chof2 30s 10 START marketing
+33 START norway
+47 END marketing
+62 END norway
+105 START howmuch
+137 END howmuch
+{"looks":401,"chose":3,"started":3}
+sat 65% of the time
+lisa sat(soon) life sit 398; jimmy sat(soon) life sit 398; sophie FREE 393; michael sat(soon) life sit 359; karen sat(soon) life sit 343; paul sat(soon) life sit 321; joan  walk life none aside 183; joan  idle life none aside 133; tommy sat(soon) life sit 102; tommy sat life sit 69; paul sat life sit 66; tommy  walk life wander aside 64; tommy  idle life wander aside 57; tommy FREE 37; michael too far off 31; joan choc idle life none aside 28; tommy too far off 27; karen  idle life chat aside 22; tommy  idle life none aside 20; karen sat life sit 16; joan sat(soon) life sit 14; joan  idle life wander aside 11; joan  walk life wander aside 10; karen  walk life follow aside 9; tommy scroll idle life wander aside 9; joan leaflets idle life none aside 7; michael  walk life sit 6; paul deals idle life wander aside 6; joan clasp idle life none aside 6; karen laugh idle life chat aside 5
+chof2 30s no errors
