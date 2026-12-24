@@ -1,2 +1,50 @@
 nv_r_nav_juke 13s juke {"driving":true,"at":[4.7,8.56,1.57],"here":true,"now":{"turn":null,"icon":"flag","dist":"","does":"You're here","road":"Nan's house","then":"","left":"","time":"","on":"Wave Road","said":false},"to":0}
 nv_r_nav_juke 13s club {"to":1,"len":311.1,"turns":["right - 98","left Oakside 106","left - 238"],"now":{"turn":{"at":98.02140910723897,"kind":"right","name":-1,"x":-93.3,"z":9.6,"rung":false},"icon":"round","dist":"","does":"Turn round","road":"when you can","then":"","left":"310 m","time":"1 min","on":"Wave Road","said":false}}
+nv_r_nav_juke 19s {
+ "ARRIVED": true,
+ "secs": 52,
+ "drove": 302,
+ "at": [
+  -245.4,
+  38
+ ],
+ "offLine": 3.9,
+ "stuck": 0,
+ "replanned": 0,
+ "drawsASecond": 4.3,
+ "now": "You've arrived Clubhouse",
+ "said": [
+  "0s  Turn round when you can [on Wave Road; 310 m 1 min]",
+  "1s 100 m Turn right for Oakside then left [on Wave Road; 310 m 1 min]",
+  "19s Now Turn left onto Oakside [on Wave Road; 210 m 1 min]",
+  "21s 130 m Turn left at the junction [on Oakside; 200 m 1 min]",
+  "41s 70 m Carry on to the clubhouse [on ; 70 m 1 min]",
+  "43s 60 m Nearly there the clubhouse [on ; 60 m 1 min]",
+  "52s  You've arrived Clubhouse [on ;  ]"
+ ]
+}
+nv_r_nav_juke 19s nan {"to":0,"len":301.8,"turns":["right Oakside 69","right - 200","left Wave Road 209"],"now":{"turn":{"at":68.89873556093252,"kind":"right","name":13,"x":-221.5,"z":-21,"rung":false},"icon":"round","dist":"","does":"Turn round","road":"when you can","then":"","left":"300 m","time":"1 min","on":"","said":false}}
+nv_r_nav_juke 23s {
+ "ARRIVED": true,
+ "secs": 47,
+ "drove": 296,
+ "at": [
+  -8.3,
+  11.2
+ ],
+ "offLine": 6.7,
+ "stuck": 0,
+ "replanned": 0,
+ "drawsASecond": 4.3,
+ "now": "You've arrived Nan's house",
+ "said": [
+  "0s  Turn round when you can [on ; 300 m 1 min]",
+  "1s 70 m Turn right onto Oakside [on ; 300 m 1 min]",
+  "14s 130 m Turn right for Wave Road then left [on ; 230 m 1 min]",
+  "34s Now Turn left onto Wave Road [on Oakside; 100 m 1 min]",
+  "36s 90 m Carry on to Nan's house [on Wave Road; 90 m 1 min]",
+  "40s 60 m Nearly there Nan's house [on Wave Road; 60 m 1 min]",
+  "47s  You've arrived Nan's house [on Wave Road;  ]"
+ ]
+}
+nv_r_nav_juke 23s no errors
