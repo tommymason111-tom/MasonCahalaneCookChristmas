@@ -82,7 +82,7 @@ export class Crash {
     if (up < 1.4) { for (const o of this.live) this.car(b, o, 'loose', x, z, s, c, hw, hl); const me = b.crew ? D.now : null; for (const o of D.cars) if (o !== me && !o.of) this.car(b, o, 'car', x, z, s, c, hw, hl); if (b !== D.now) { const K = this.police(); if (K) for (const o of K) if (o.on && !(b.shove > 0)) this.car(b, o, 'police', x, z, s, c, hw, hl); } }
     if (b.adrift && !b.crew) for (const p of this.g.cast) { const r = p.rag && p.rag.root; if (!r || p.active === false) continue; const dx = r.x - x, dz = r.z - z; if (dx * dx + dz * dz < 9 && round(x, z, s, c, hw, hl, p, r.x, r.z, 0.34)) { H.kind = 'person'; H.o = null; } }
     // (you, on foot: no car ever moves you, whatever's moving it. It stops short, or against you)
-    if (up < 1.4 && !D.now && b !== D.now) { const p = this.g.player, h = p.head; if (!p.seat && (h.x - x) ** 2 + (h.z - z) ** 2 < 16 && round(x, z, s, c, hw, hl, YOU, h.x, h.z, 0.28)) { H.kind = 'person'; H.o = null; } }
+    if (up < 1.4 && !D.now && b !== D.now) { const p = this.g.player, h = p.head; if (!p.seat && (h.x - x) ** 2 + (h.z - z) ** 2 < 16 && round(x, z, s, c, hw, hl, YOU, h.x, h.z, 0.28 + (b.slack || 0))) { H.kind = 'person'; H.o = null; } }
     // (and any that's been shoved out into the open, where the map says there's nothing near)
     if (!near && up < 1.4 && this.shifts) for (const e of this.shifts) if (!e.live && !e.taken && Math.abs(e.x - x) < 5.5 && Math.abs(e.z - z) < 5.5) { const K = kindOf(e.id); if (lap(x, z, s, c, hw, hl, e, e.x, e.z, e.s, e.c, K.W / 2, K.L / 2)) { H.kind = 'parked'; H.o = null; } }
     if (!P || f0 < 3.4 && up < 0.5) this.other(x, z, s, c, hw, hl, Q); return H.kind ? H : null; }
