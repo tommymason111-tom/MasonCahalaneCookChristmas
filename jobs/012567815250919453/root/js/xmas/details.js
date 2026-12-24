@@ -123,8 +123,8 @@ export function initDetails(game) {
     // (the sheet everything printed is on goes to the chip first, a strip a picture: it's 16 MB. What's printed isn't seen till it's all there, as before, and what never moves goes in after it)
     jobs.push(function* () { yield* D.sheet(); yield* D.statics.steps(); yield 1; D.keepMap(); D.buildMs = performance.now() - t0; D.done = true; });
   });
-  D.sheet = function* () { const A = D.atlas, R = game.renderer; A.finish(); if (D.now || !R) return; let go = null, sent = false; inStrips(R, A.tex, () => new Promise(r => { go = r; })).then(() => { sent = true; }, () => { sent = true; });
-    while (!sent) { if (D.now) A.tex.needsUpdate = true; if (go) { const r = go; go = null; r(); } if (D.now) return; yield WAIT; } };
+  D.sheet = function* () { const A = D.atlas, R = game.renderer; A.finish(); if (D.now || !R) return; let go = null, sent = false; inStrips(R, A.tex, () => new Promise(r => { go = r; }), 1).then(() => { sent = true; }, () => { sent = true; });
+    for (yield WAIT; !sent; yield WAIT) { if (D.now) A.tex.needsUpdate = true; if (go) { const r = go; go = null; r(); } if (D.now) return; } };
   D.atlas = new Atlas(2048); D.statics = new Statics(scene, D.atlas); D.taps = new Taps(room);
   D.puffs = new Puffs(scene, 520, false); D.motes = new Puffs(scene, 160, true);
   D.wind = { x: 0.35, z: -0.15 };
