@@ -1,2 +1,405 @@
 pgI 40s {"game":true,"hooked":true,"d":"1.15","button":false,"npc":["clive"]}
 pgI 41s card ["Who are you playing?","","Clivehere already","Lisa","Nan","Charli","Karen","Paul","Michael","Sophie","Jimmy","Two of us, taking turns","Just knocking about"]
+pgI 107s 110s clive SAYS And THAT is how it's done!
+111s OBJ Clive's go: yellows, 3 left.
+111s    clive walk 6.42,10.36 want 4.83,9.30
+115s clive SAYS Your nan potted the black off the break once. She thought it was a liquorice.
+124s clive SAYS I was a plumber. I've always been good at getting things down a hole.
+128s    clive aim 4.62,9.30 want 4.83,9.30
+130s clive SAYS My granddaughter knitted this. She's forty. She's still learning.
+131s    clive stood 4.62,9.30 want 4.83,9.30
+133s SHOT clive first yellow potted yellow 
+133s TOAST Clive pots one. Clive goes again.
+133s   turn 1 shots 1 cols red/yellow left {"red":5,"yellow":2} win 
+133s LONG them 21.5 stood
+134s OBJ Clive's go: yellows, 2 left.
+134s    clive walk 4.62,9.30 want 5.21,11.56
+136s clive SAYS My granddaughter knitted this. She's forty. She's still learning.
+137s    clive aim 5.21,11.56 want 5.21,11.56
+141s    clive stood 5.21,11.56 want 5.21,11.56
+143s SHOT clive first  potted - WHITE IN
+143s TOAST Foul! The white went in. You get two shots.
+143s   turn 0 shots 2 cols red/yellow left {"red":5,"yellow":2} win 
+144s clive SAYS What's the score?
+145s OBJ Your go. You're reds, 5 left. Two shots. Move the white if you like: behind the line.
+146s white put down -0.14 -0.60
+148s SHOT me first red potted red 
+148s TOAST Good pot! Another shot.
+148s   turn 0 shots 2 cols red/yellow left {"red":4,"yellow":2} win 
+148s OBJ Your go. You're reds, 4 left. Two shots.
+150s clive SAYS Who's winning?
+152s SHOT me first red potted - 
+152s TOAST One more shot.
+152s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":2} win 
+153s OBJ Your go. You're reds, 4 left.
+156s SHOT me first red potted red 
+156s TOAST Good pot! Another shot.
+156s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":2} win 
+156s OBJ Your go. You're reds, 3 left.
+159s SHOT me first red potted - 
+159s TOAST Clive's go.
+159s   turn 1 shots 1 cols red/yellow left {"red":3,"yellow":2} win 
+161s OBJ Clive's go: yellows, 2 left.
+161s clive SAYS Joan holds the pool cue like a rolling pin. Terrifying.
+168s SHOT clive first yellow potted yellow 
+168s TOAST Clive pots one. Clive goes again.
+168s   turn 1 shots 1 cols red/yellow left {"red":3,"yellow":1} win 
+169s OBJ Clive's go: yellows, 1 left.
+172s clive SAYS Your nan potted the black off the break once. She thought it was a liquorice.
+178s clive SAYS Joan holds the pool cue like a rolling pin. Terrifying.
+179s SHOT clive first yellow potted - 
+179s TOAST Your go.
+179s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":1} win 
+180s OBJ Your go. You're reds, 3 left.
+185s SHOT me first red potted - 
+185s TOAST Clive's go.
+185s   turn 1 shots 1 cols red/yellow left {"red":3,"yellow":1} win 
+186s OBJ Clive's go: yellows, 1 left.
+187s clive SAYS Your nan potted the black off the break once. She thought it was a liquorice.
+195s clive SAYS That wasn't a miss. That was a safety shot.
+196s SHOT clive first yellow potted - 
+196s TOAST Your go.
+196s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":1} win 
+197s OBJ Your go. You're reds, 3 left.
+200s clive SAYS That was IN!
+202s SHOT me first red potted - 
+202s TOAST Clive's go.
+202s   turn 1 shots 1 cols red/yellow left {"red":3,"yellow":1} win 
+203s OBJ Clive's go: yellows, 1 left.
+213s SHOT clive first yellow potted - 
+213s TOAST Your go.
+213s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":1} win 
+214s OBJ Your go. You're reds, 3 left.
+214s clive SAYS It's all in the angles. And blaming the table.
+217s SHOT me first red potted red 
+217s TOAST Good pot! Another shot.
+217s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":1} win 
+218s OBJ Your go. You're reds, 2 left.
+222s SHOT me first red potted red 
+222s TOAST Good pot! Another shot.
+222s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":1} win 
+222s clive SAYS Fluke.
+222s OBJ Your go. You're reds, 1 left.
+225s clive SAYS Joan holds the pool cue like a rolling pin. Terrifying.
+228s SHOT me first  potted - 
+228s TOAST Foul! You didn't hit anything. Clive gets two shots.
+228s   turn 1 shots 2 cols red/yellow left {"red":1,"yellow":1} win 
+228s clive SAYS Two shots! I'll only need the one.
+230s OBJ Clive's go: yellows, 1 left. Two shots.
+233s clive SAYS I was a plumber. I've always been good at getting things down a hole.
+243s SHOT clive first  potted - 
+243s TOAST Foul! Clive didn't hit anything. You get two shots.
+243s   turn 0 shots 2 cols red/yellow left {"red":1,"yellow":1} win 
+243s clive SAYS That doesn't count. Does that count?
+245s OBJ Your go. You're reds, 1 left. Two shots. Move the white if you like: behind the line.
+245s white put down 0.22 -0.63
+247s clive SAYS Norman's won one game since 1994 and he's had it framed.
+249s SHOT me first black potted - 
+249s TOAST Foul! You hit the black first. Clive gets two shots.
+249s   turn 1 shots 2 cols red/yellow left {"red":1,"yellow":1} win 
+249s clive SAYS Two shots! I'll only need the one.
+251s OBJ Clive's go: yellows, 1 left. Two shots.
+256s clive SAYS What's the score?
+261s SHOT clive first yellow potted - 
+261s TOAST Clive has one more shot.
+261s   turn 1 shots 1 cols red/yellow left {"red":1,"yellow":1} win 
+262s clive SAYS Who's winning?
+262s clive SAYS Somebody breathed.
+263s OBJ Clive's go: yellows, 1 left.
+272s SHOT clive first yellow potted - 
+272s TOAST Your go.
+272s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":1} win 
+273s OBJ Your go. You're reds, 1 left.
+275s clive SAYS My granddaughter knitted this. She's forty. She's still learning.
+279s SHOT me first  potted - 
+279s TOAST Foul! You didn't hit anything. Clive gets two shots.
+279s   turn 1 shots 2 cols red/yellow left {"red":1,"yellow":1} win 
+281s OBJ Clive's go: yellows, 1 left. Two shots.
+282s clive SAYS It's all in the angles. And blaming the table.
+287s clive SAYS That was IN!
+293s SHOT clive first yellow potted - 
+293s TOAST Clive has one more shot.
+293s   turn 1 shots 1 cols red/yellow left {"red":1,"yellow":1} win 
+293s clive SAYS The table's on a slope.
+294s OBJ Clive's go: yellows, 1 left.
+305s SHOT clive first yellow potted yellow 
+305s TOAST Just the black now! Clive's on the black.
+305s   turn 1 shots 1 cols red/yellow left {"red":1,"yellow":0} win 
+306s clive SAYS Thirty years of plumbing. Straight down the hole.
+306s OBJ Clive's go: on the black.
+311s clive SAYS That wasn't a miss. That was a safety shot.
+315s SHOT clive first black potted - 
+315s TOAST Your go.
+315s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":0} win 
+317s OBJ Your go. You're reds, 1 left.
+317s clive SAYS That wasn't a miss. That was a safety shot.
+320s SHOT me first  potted - WHITE IN
+320s TOAST Foul! The white went in. Clive gets two shots.
+320s   turn 1 shots 2 cols red/yellow left {"red":1,"yellow":0} win 
+321s clive SAYS Two shots! I'll only need the one.
+322s OBJ Clive's go: on the black. Two shots.
+328s clive SAYS You going to take that shot, Norman?
+331s SHOT clive first black potted - 
+331s TOAST Clive has one more shot.
+331s   turn 1 shots 1 cols red/yellow left {"red":1,"yellow":0} win 
+332s OBJ Clive's go: on the black.
+336s clive SAYS We're INDOORS.
+341s SHOT clive first black potted - 
+341s TOAST Your go.
+341s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":0} win 
+342s OBJ Your go. You're reds, 1 left.
+344s clive SAYS It's all in the angles. And blaming the table.
+349s SHOT me first  potted - 
+349s TOAST Foul! You didn't hit anything. Clive gets two shots.
+349s   turn 1 shots 2 cols red/yellow left {"red":1,"yellow":0} win 
+349s clive SAYS Your nan potted the black off the break once. She thought it was a liquorice.
+351s OBJ Clive's go: on the black. Two shots.
+356s clive SAYS Joan holds the pool cue like a rolling pin. Terrifying.
+361s SHOT clive first black potted black 
+361s   turn 1 shots 2 cols red/yellow left {"red":1,"yellow":0} win 1
+362s TOAST Clive wins! The black's down.
+362s OBJ 
+363s clive SAYS Put it on the board, Norman!
+366s OBJ You break. Hit it hard!
+366s clive SAYS I was a plumber. I've always been good at getting things down a hole.
+372s SHOT me first red potted - 
+372s TOAST Clive's go.
+372s   turn 1 shots 1 cols / left {"red":7,"yellow":7} win 
+373s OBJ Clive's go.
+374s clive SAYS Norman's won one game since 1994 and he's had it framed.
+381s SHOT clive first yellow potted yellow 
+381s TOAST Clive's yellows! So you're reds. Clive's go, still.
+381s   turn 1 shots 1 cols red/yellow left {"red":7,"yellow":6} win 
+381s clive SAYS Did you see that? Tell Joan you saw that.
+383s OBJ Clive's go: yellows, 6 left.
+386s clive SAYS My granddaughter knitted this. She's forty. She's still learning.
+391s SHOT clive first yellow potted yellow 
+391s TOAST Clive pots one. Clive goes again.
+391s   turn 1 shots 1 cols red/yellow left {"red":7,"yellow":5} win 
+391s clive SAYS Thirty years of plumbing. Straight down the hole.
+392s OBJ Clive's go: yellows, 5 left.
+397s clive SAYS What's the score?
+402s SHOT clive first yellow potted - 
+402s TOAST Your go.
+402s   turn 0 shots 1 cols red/yellow left {"red":7,"yellow":5} win 
+402s clive SAYS Who's winning?
+403s OBJ Your go. You're reds, 7 left.
+408s SHOT me first red potted - 
+408s TOAST Clive's go.
+408s   turn 1 shots 1 cols red/yellow left {"red":7,"yellow":5} win 
+409s OBJ Clive's go: yellows, 5 left.
+410s clive SAYS Norman's won one game since 1994 and he's had it framed.
+419s clive SAYS Norman's won one game since 1994 and he's had it framed.
+420s SHOT clive first  potted - 
+420s TOAST Foul! Clive didn't hit anything. You get two shots.
+420s   turn 0 shots 2 cols red/yellow left {"red":7,"yellow":5} win 
+420s clive SAYS I meant that. Two to you.
+422s OBJ Your go. You're reds, 7 left. Two shots.
+426s SHOT me first red potted - 
+426s TOAST One more shot.
+426s   turn 0 shots 1 cols red/yellow left {"red":7,"yellow":5} win 
+427s OBJ Your go. You're reds, 7 left.
+427s clive SAYS That wasn't a miss. That was a safety shot.
+430s SHOT me first red potted red 
+430s TOAST Good pot! Another shot.
+430s   turn 0 shots 1 cols red/yellow left {"red":6,"yellow":5} win 
+430s clive SAYS Fluke.
+431s OBJ Your go. You're reds, 6 left.
+434s SHOT me first red potted - WHITE IN
+434s TOAST Foul! The white went in. Clive gets two shots.
+434s   turn 1 shots 2 cols red/yellow left {"red":6,"yellow":5} win 
+435s clive SAYS Two shots! I'll only need the one.
+436s OBJ Clive's go: yellows, 5 left. Two shots.
+444s SHOT clive first yellow potted - 
+444s TOAST Clive has one more shot.
+444s   turn 1 shots 1 cols red/yellow left {"red":6,"yellow":5} win 
+445s clive SAYS The table's on a slope.
+446s OBJ Clive's go: yellows, 5 left.
+448s clive SAYS It's all in the angles. And blaming the table.
+455s SHOT clive first yellow potted - 
+455s TOAST Your go.
+455s   turn 0 shots 1 cols red/yellow left {"red":6,"yellow":5} win 
+455s clive SAYS Somebody breathed.
+456s OBJ Your go. You're reds, 6 left.
+458s SHOT me first red potted red 
+458s TOAST Good pot! Another shot.
+458s   turn 0 shots 1 cols red/yellow left {"red":5,"yellow":5} win 
+458s OBJ Your go. You're reds, 5 left.
+458s clive SAYS That wasn't a miss. That was a safety shot.
+461s SHOT me first red potted red 
+461s TOAST Good pot! Another shot.
+461s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":5} win 
+462s OBJ Your go. You're reds, 4 left.
+466s clive SAYS You going to take that shot, Norman?
+469s SHOT me first  potted - 
+469s TOAST Foul! You didn't hit anything. Clive gets two shots.
+469s   turn 1 shots 2 cols red/yellow left {"red":4,"yellow":5} win 
+469s clive SAYS Two shots! I'll only need the one.
+471s OBJ Clive's go: yellows, 5 left. Two shots.
+477s clive SAYS We're INDOORS.
+482s SHOT clive first yellow potted - 
+482s TOAST Clive has one more shot.
+482s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":5} win 
+483s OBJ Clive's go: yellows, 5 left.
+485s clive SAYS Norman's won one game since 1994 and he's had it framed.
+491s SHOT clive first yellow potted yellow 
+491s TOAST Clive pots one. Clive goes again.
+491s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+492s OBJ Clive's go: yellows, 4 left.
+493s clive SAYS I was a plumber. I've always been good at getting things down a hole.
+499s clive SAYS That wasn't a miss. That was a safety shot.
+502s SHOT clive first yellow potted - 
+502s TOAST Your go.
+502s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+502s clive SAYS The table's on a slope.
+503s OBJ Your go. You're reds, 4 left.
+506s SHOT me first red potted red 
+506s TOAST Good pot! Another shot.
+506s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":4} win 
+506s OBJ Your go. You're reds, 3 left.
+507s clive SAYS Your nan potted the black off the break once. She thought it was a liquorice.
+511s SHOT me first red potted yellow 
+511s TOAST That was Clive's! Very kind. Clive's go.
+511s   turn 1 shots 1 cols red/yellow left {"red":3,"yellow":3} win 
+512s OBJ Clive's go: yellows, 3 left.
+514s clive SAYS Joan holds the pool cue like a rolling pin. Terrifying.
+519s SHOT clive first yellow potted yellow 
+519s TOAST Clive pots one. Clive goes again.
+519s   turn 1 shots 1 cols red/yellow left {"red":3,"yellow":2} win 
+520s clive SAYS And THAT is how it's done!
+520s OBJ Clive's go: yellows, 2 left.
+523s clive SAYS My granddaughter knitted this. She's forty. She's still learning.
+530s clive SAYS I was a plumber. I've always been good at getting things down a hole.
+531s SHOT clive first yellow potted - 
+531s TOAST Your go.
+531s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":2} win 
+532s OBJ Your go. You're reds, 3 left.
+535s SHOT me first red potted red 
+535s TOAST Good pot! Another shot.
+535s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":2} win 
+535s OBJ Your go. You're reds, 2 left.
+539s SHOT me first red potted - 
+539s TOAST Clive's go.
+539s   turn 1 shots 1 cols red/yellow left {"red":2,"yellow":2} win 
+540s OBJ Clive's go: yellows, 2 left.
+541s clive SAYS What's the score?
+546s clive SAYS Who's winning?
+548s SHOT clive first black potted - WHITE IN
+548s TOAST Foul! The white went in. You get two shots.
+548s   turn 0 shots 2 cols red/yellow left {"red":2,"yellow":2} win 
+548s clive SAYS I meant that. Two to you.
+550s OBJ Your go. You're reds, 2 left. Two shots. Move the white if you like: behind the line.
+550s white put down -0.11 -0.57
+555s SHOT me first yellow potted - 
+555s TOAST Foul! You hit a yellow first. Clive gets two shots.
+555s   turn 1 shots 2 cols red/yellow left {"red":2,"yellow":2} win 
+555s clive SAYS Two shots! I'll only need the one.
+557s OBJ Clive's go: yellows, 2 left. Two shots.
+560s clive SAYS It's all in the angles. And blaming the table.
+567s SHOT clive first yellow potted - 
+567s TOAST Clive has one more shot.
+567s   turn 1 shots 1 cols red/yellow left {"red":2,"yellow":2} win 
+567s clive SAYS Safety shot. Very advanced.
+568s OBJ Clive's go: yellows, 2 left.
+577s SHOT clive first yellow potted - 
+577s TOAST Your go.
+577s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":2} win 
+577s clive SAYS The table's on a slope.
+578s OBJ Your go. You're reds, 2 left.
+581s clive SAYS Your nan potted the black off the break once. She thought it was a liquorice.
+582s SHOT me first red potted - 
+582s TOAST Clive's go.
+582s   turn 1 shots 1 cols red/yellow left {"red":2,"yellow":2} win 
+583s OBJ Clive's go: yellows, 2 left.
+593s SHOT clive first red potted - 
+593s TOAST Foul! Clive hit a red first. You get two shots.
+593s   turn 0 shots 2 cols red/yellow left {"red":2,"yellow":2} win 
+593s clive SAYS That doesn't count. Does that count?
+595s OBJ Your go. You're reds, 2 left. Two shots.
+598s clive SAYS Norman's won one game since 1994 and he's had it framed.
+598s SHOT me first red potted - 
+598s TOAST One more shot.
+598s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":2} win 
+599s OBJ Your go. You're reds, 2 left.
+603s clive SAYS Joan holds the pool cue like a rolling pin. Terrifying.
+604s SHOT me first red potted red 
+604s TOAST Good pot! Another shot.
+604s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":2} win 
+604s clive SAYS Hmm. Not bad. Not bad.
+604s OBJ Your go. You're reds, 1 left.
+610s SHOT me first black potted - 
+610s TOAST Foul! You hit the black first. Clive gets two shots.
+610s   turn 1 shots 2 cols red/yellow left {"red":1,"yellow":2} win 
+610s clive SAYS Two shots! I'll only need the one.
+612s OBJ Clive's go: yellows, 2 left. Two shots.
+614s clive SAYS Your nan potted the black off the break once. She thought it was a liquorice.
+621s clive SAYS That wasn't a miss. That was a safety shot.
+622s SHOT clive first  potted - 
+622s TOAST Foul! Clive didn't hit anything. You get two shots.
+622s   turn 0 shots 2 cols red/yellow left {"red":1,"yellow":2} win 
+622s clive SAYS That doesn't count. Does that count?
+624s OBJ Your go. You're reds, 1 left. Two shots.
+627s clive SAYS It's all in the angles. And blaming the table.
+628s SHOT me first red potted - 
+628s TOAST One more shot.
+628s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":2} win 
+629s OBJ Your go. You're reds, 1 left.
+632s SHOT me first red potted - 
+632s TOAST Clive's go.
+632s   turn 1 shots 1 cols red/yellow left {"red":1,"yellow":2} win 
+633s OBJ Clive's go: yellows, 2 left.
+635s clive SAYS Your nan potted the black off the break once. She thought it was a liquorice.
+644s SHOT clive first yellow potted - 
+644s TOAST Your go.
+644s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":2} win 
+644s clive SAYS You going to take that shot, Norman?
+644s clive SAYS Somebody breathed.
+645s OBJ Your go. You're reds, 1 left.
+649s SHOT me first red potted - 
+649s TOAST Clive's go.
+649s   turn 1 shots 1 cols red/yellow left {"red":1,"yellow":2} win 
+650s OBJ Clive's go: yellows, 2 left.
+651s clive SAYS We're INDOORS.
+660s clive SAYS My granddaughter knitted this. She's forty. She's still learning.
+663s SHOT clive first  potted - 
+663s TOAST Foul! Clive didn't hit anything. You get two shots.
+663s   turn 0 shots 2 cols red/yellow left {"red":1,"yellow":2} win 
+664s clive SAYS I meant that. Two to you.
+665s OBJ Your go. You're reds, 1 left. Two shots.
+670s SHOT me first red potted - 
+670s TOAST One more shot.
+670s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":2} win 
+671s OBJ Your go. You're reds, 1 left.
+673s clive SAYS That was IN!
+676s SHOT me first red potted - 
+676s TOAST Clive's go.
+676s   turn 1 shots 1 cols red/yellow left {"red":1,"yellow":2} win 
+677s OBJ Clive's go: yellows, 2 left.
+683s clive SAYS I was a plumber. I've always been good at getting things down a hole.
+685s SHOT clive first yellow potted - 
+685s TOAST Your go.
+685s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":2} win 
+687s OBJ Your go. You're reds, 1 left.
+693s SHOT me first red potted - 
+693s TOAST Clive's go.
+693s   turn 1 shots 1 cols red/yellow left {"red":1,"yellow":2} win 
+694s OBJ Clive's go: yellows, 2 left.
+701s SHOT clive first yellow potted - 
+701s TOAST Your go.
+701s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":2} win 
+701s clive SAYS The table's on a slope.
+702s OBJ Your go. You're reds, 1 left.
+705s clive SAYS Your nan potted the black off the break once. She thought it was a liquorice.
+708s SHOT me first red potted red 
+708s TOAST Just the black now! Pot it to win.
+708s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":2} win 
+709s OBJ Your go. Pot the black to win!
+712s clive SAYS Norman's won one game since 1994 and he's had it framed.
+713s SHOT me first black potted black 
+713s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":2} win 0
+714s TOAST You win! You potted the black. Get in!
+714s OBJ 
+714s clive SAYS Well played. Don't tell Norman.
+pgI 107s {"frames":2,"shots":85,"mine":42,"picked":true,"t":717.0666666666718,"inTable":0,"farOff":0.21,"longest":21.5,"slowest":173.5,"name":"clive","after":{"on":false,"leaving":0,"game":false,"turn":null,"shut":true,"obj":"","ladder":"{\"Clive\":1,\"Tommy\":1}","skill":"{\"tommy\":{\"at\":0.59,\"n\":2}}"}}
+pgI 107s page errors 0
+pgI 107s PROBLEMS 1 warning sharper: strips could not be checked
