@@ -1,0 +1,6 @@
+er 1s SAYS Failed to load resource: the server responded with a status of 404 (Not Found)
+er 3s SAYS THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+er 5s {"cls":"keys","xm":true}
+er 8s SAYS sharper: strips could not be checked
+er 9s {"cls":"keys ready","xm":true}
+er 9s PROBLEMS 1 warning sharper: strips could not be checked
