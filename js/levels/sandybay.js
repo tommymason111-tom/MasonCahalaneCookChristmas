@@ -852,6 +852,7 @@ export async function buildSandyBay(scene, sel = {}) {
     const CT = { x: (P1 + 0.07 + XI1) / 2, z: (ZI0 + ZI1) / 2 };      // (in the middle of the room)
     KR2.oakCoffeeTable(X, CT.x, CT.z); await step();
     AN.coffeeTable = aP({ cx: CT.x, cz: CT.z, x0: CT.x - 0.55, x1: CT.x + 0.55, z0: CT.z - 0.3, z1: CT.z + 0.3, y: 0.45 });
+    AN.pie = aP({ cx: CT.x - 0.445, cz: CT.z + 0.1, y: 0.45, nx: CT.x - 0.29, nz: CT.z + 0.17, ry: -0.35 }); (AN.noDetail = AN.noDetail || []).push(aP({ x0: CT.x - 0.54, x1: CT.x - 0.225, z0: CT.z - 0.02, z1: CT.z + 0.23, y0: 0.43, y1: 0.7 }));      // (one mince pie on a plate, and a note: extras/mincepie.js)
     note("REMOTE: NAN'S. ASK. (DON'T.)", 0.2, 0.06, CT.x - 0.1, 0.4515, CT.z + 0.26, [-Math.PI / 2, 0, 0.3], '#fffbe8', '#c8102e', 34); await step();
     T('rugS', CT.x - 1.5, CT.z - 1.25, CT.x + 1.5, CT.z + 1.25, 0.012, 0.007, 2);
     DOGBED = { x: CT.x + 0.2, z: CT.z + 1.2 }; KR2.dogBed(X, DOGBED.x, DOGBED.z, rnd);      // (Teddy's: on the rug, between the table and the sofa)
