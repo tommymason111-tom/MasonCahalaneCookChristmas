@@ -719,7 +719,7 @@ function restartInPlace() { if (fight) fight.stop(true); if (dream) dream.stop()
   cast.forEach((c, i) => { const s = sp[i % Math.max(1, sp.length)] || { x: room.start.x + i * 0.6, y: room.start.z - 2 };
     onFeet(c, s.x, s.y, Math.random() * 6);
   });
-  if (teddy) { teddy.carriedBy = null; const l = who('lisa'); teddy.place(l ? l.rag.root.x + 0.6 : room.start.x, l ? l.rag.root.z + 0.4 : room.start.z - 1); teddy.setMode('follow'); }
+  sitter.seat = null; sitter.t = 30 + Math.random() * 25; if (teddy) { teddy.carriedBy = null; teddy.searching = null; teddy.freeLisa(); const l = who('lisa'); teddy.place(l ? l.rag.root.x + 0.6 : room.start.x, l ? l.rag.root.z + 0.4 : room.start.z - 1); teddy.setMode('follow'); }
   G.over = false; clock.getDelta();
   mode = SEL.mode === 'hangry' ? new Hangry(game) : SEL.mode === 'fling' ? new Fling(game) : null; window.XM.mode = mode; hud.setMode(SEL.mode); if (!mode) hud.objective(''); wantStart = false; startMode();      // (as soon as whoever it needs is in)
   if (detKnown) for (const o of scene.children) detKnown.add(o);      // (all of this goes straight in: the shaders are the ones it had before)
