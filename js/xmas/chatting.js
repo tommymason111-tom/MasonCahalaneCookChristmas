@@ -140,7 +140,7 @@ export class Chatting {
     if (T.lt > T.len * 0.55) { if (!K.open) { K.open = true; K.seen = null; this.card(true); } const a = K.press || this.nodded(K, dt); if (a) this.answer(T, a); else if (T.lt > T.len + 5.5 || (P && Math.hypot(P.x - T.x, P.z - T.z) > REACH + 1.6)) this.answer(T, 'hmm'); } }
   answer(T, a) { this.card(false); const K = T.ask, d = T.d, own = K.own && (a === 'yes' ? d.yes : a === 'no' ? d.no : null), c = own ? T.cs[own[0]] : K.c, B = { yes: YES, no: NO, hmm: HMM }[a]; const P = this.g.player && this.g.player.head; this.speak(T, c, own ? says(own[1], c.id, this.me, this.g.name || this.me) : says(some(B[c.id]), c.id, this.me, this.g.name || this.me)); K.said = a; if (P && Math.abs(toward(c, P)) > 0.6) c.faceYaw = Math.atan2(P.x - c.rag.root.x, P.z - c.rag.root.z);
     this.ask(T, c, a === 'yes' ? some(['thumb', 'open']) : a === 'no' ? 'shrug' : 'nod', 0.15, null); T.cs.filter(o => o !== c).forEach((o, i) => this.ask(T, o, i ? 'nod' : 'laugh', Math.max(0.8, T.len - 1.8), c)); }
-  // a nod or a shake of your head, in the headset: three swings of it, one way and the other, inside a couple of seconds
+  // a nod or a shake of your head, in the headset: three swings of it, one way and the other, inside a second and a half (slower than that, you are only looking from one to the other)
   nodded(K, dt) {
     const p = this.g.player; if (!p || p.flatMode || !this.g.camera) return null; this.g.camera.getWorldQuaternion(_q); _f.set(0, 0, -1).applyQuaternion(_q); const S = K.seen || (K.seen = { t: 0, y: new Swings(0.1), p: new Swings(0.075), yaw: 0, y0: null }), a = Math.atan2(_f.x, _f.z); S.t += dt;
     if (S.y0 != null) S.yaw += Math.atan2(Math.sin(a - S.y0), Math.cos(a - S.y0)); S.y0 = a; const no = S.y.step(S.yaw, S.t), yes = S.p.step(Math.asin(clamp(_f.y, -1, 1)), S.t); return yes && !no ? 'yes' : no && !yes ? 'no' : null; }
@@ -169,4 +169,4 @@ export class Chatting {
 const TAU3 = Math.PI * 2 / 3;
 // how many times something's swung back the other way by more than `by`, lately
 class Swings { constructor(by) { this.by = by; this.dir = 0; this.hi = this.lo = null; this.at = [-9, -9, -9]; }
-  step(v, t) { if (this.hi == null) this.hi = this.lo = v; if (v > this.hi) this.hi = v; if (v < this.lo) this.lo = v; const hit = (d) => { this.dir = d; this.hi = this.lo = v; this.at.shift(); this.at.push(t); }; if (this.dir >= 0 && this.hi - v > this.by) hit(-1); else if (this.dir <= 0 && v - this.lo > this.by) hit(1); return t - this.at[0] < 1.9; } }
+  step(v, t) { if (this.hi == null) this.hi = this.lo = v; if (v > this.hi) this.hi = v; if (v < this.lo) this.lo = v; const hit = (d) => { this.dir = d; this.hi = this.lo = v; this.at.shift(); this.at.push(t); }; if (this.dir >= 0 && this.hi - v > this.by) hit(-1); else if (this.dir <= 0 && v - this.lo > this.by) hit(1); return t - this.at[0] < 1.5; } }
