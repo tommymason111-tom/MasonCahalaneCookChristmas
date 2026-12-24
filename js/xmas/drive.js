@@ -18,7 +18,7 @@ import { topOf } from '../levels/carshape.js';
 import { SatNav } from './satnav.js';
 import { Wheel } from './wheel.js';
 import { Turbo } from './turbo.js';
-import { Crash } from './crash.js'; import { early } from '../early.js'; import { picture } from '../pace.js';
+import { Crash } from './crash.js'; import { satAs } from './dashkit.js'; import { early } from '../early.js'; import { picture } from '../pace.js';
 
 // (metres, in the car's own frame: its front to +z, up y, the driver's side -x. From carspec.py)
 export const CARS = {
@@ -172,8 +172,8 @@ export class Driving {
   stick(x, y) { this.inp.x = x; this.inp.y = y; }
   horn() { const c = this.now; if (!c || this.t - (this.hornT || -9) < 0.25) return; this.hornT = this.t; if (!(c.horn && c.horn() === true)) this.snd.horn(c.id); for (const h of this.g.player.hands) h.pulse && h.pulse(0.3, 60); this.o.onHorn && this.o.onHorn(c); }
   place(xr, first = false) {
-    const c = this.now, p = this.g.player, R = p.rig; _w.set(...c.C.eye).applyMatrix4(c.group.matrixWorld); p.seat.x = c.x; p.seat.z = c.z; p.seat.yaw = c.ry;
-    if (!xr) { R.rotation.set(-c.tip || 0, c.ry + Math.PI, -c.lean || 0, 'YXZ'); R.position.copy(_w).sub(_v.set(0, p.eyeH ?? 1.6, 0).applyQuaternion(R.quaternion)); if (first) { p.flatYaw = 0; p.flatPitch = p.camera.aspect < 1 ? -0.2 : -0.1; } if (p.flatGrip) p.flatGrip.visible = false; R.updateMatrixWorld(true); return; }
+    const c = this.now, p = this.g.player, R = p.rig; const S = satAs(p, xr); _w.set(...c.C.eye).add(S.off).applyMatrix4(c.group.matrixWorld); p.seat.x = c.x; p.seat.z = c.z; p.seat.yaw = c.ry;
+    if (!xr) { R.rotation.set(-c.tip || 0, c.ry + Math.PI + S.yaw, -c.lean || 0, 'YXZ'); R.position.copy(_w).sub(_v.set(0, p.eyeH ?? 1.6, 0).applyQuaternion(R.quaternion)); if (first) { p.flatYaw = 0; p.flatPitch = S.pitch; } if (p.flatGrip) p.flatGrip.visible = false; R.updateMatrixWorld(true); return; }
     // in the headset your head's put at the driver's once, as you get in, and after that you and your room ride along with the car: lean, look round, it's all yours
     if (first) { p.camera.getWorldDirection(_v); const have = Math.atan2(_v.x, _v.z); p.rotateAroundHead(turnTo(c.ry - have)); R.updateMatrixWorld(true); p.camera.getWorldPosition(_v); R.position.add(_p.subVectors(_w, _v)); R.updateMatrixWorld(true); c.group.updateMatrixWorld(true); this.ride = { yaw: R.rotation.y - c.ry, at: _p.set(...(c.C.steer || c.C.eye)).applyMatrix4(c.group.matrixWorld).sub(R.position).applyAxisAngle(_v.set(0, 1, 0), -c.ry).clone() }; return; }
     // (you stay level, whatever the car's stood on, and it's the steering wheel you're hung from: so that keeps its place under your hands as the car tips round it)
