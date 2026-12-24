@@ -1,0 +1,24 @@
+PN_s1 20s visit 1: ready at 8274 ms, pressed 1153 ms on, everybody in at NaN (from the press), sent before ready 618 MB, between ready and the press 33 MB, in the 10 s after 416 MB, longest step 188 ms, over 60: 7, longest task 498
+PN_s1 20s    +1580 ms: 87 ms step, sent nothing big
+PN_s1 20s    +1709 ms: 150 ms step, sent nothing big
+PN_s1 20s    +3149 ms: 64 ms step, sent nothing big
+PN_s1 20s    +3898 ms: 121 ms step, sent nothing big
+PN_s1 20s    +6135 ms: 188 ms step, sent nothing big
+PN_s1 20s    +8165 ms: 84 ms step, sent nothing big
+PN_s1 20s    +10182 ms: 91 ms step, sent nothing big
+PN_s1 20s    came in, after the press: lisa 1.9, joan 3.7, charli 6.3, karen 8.1
+PN_s1 20s    marks {"photos":4958,"ready":8274,"family":8382,"in-lisa":8383,"in-joan":10257,"in-charli":12652,"in-karen":14731,"in-paul":16811,"in-michael":18718}
+PN_s1 39s visit 2: ready at 7080 ms, pressed 1061 ms on, everybody in at NaN (from the press), sent before ready 618 MB, between ready and the press 161 MB, in the 10 s after 580 MB, longest step 121 ms, over 60: 5, longest task 353
+PN_s1 39s    +5 ms: 72 ms step, sent nothing big
+PN_s1 39s    +3557 ms: 121 ms step, sent nothing big
+PN_s1 39s    +5565 ms: 103 ms step, sent nothing big
+PN_s1 39s    +7078 ms: 84 ms step, sent nothing big
+PN_s1 39s    +9411 ms: 118 ms step, sent nothing big
+PN_s1 39s    came in, after the press: lisa -0.2, joan 0.3, charli 1.3, karen 1.7, paul 2.4, michael 3.7, sophie 5.7, jimmy 7.2
+PN_s1 57s visit 3: ready at 6895 ms, pressed 1152 ms on, everybody in at 4984 (from the press), sent before ready 618 MB, between ready and the press 189 MB, in the 10 s after 734 MB, longest step 110 ms, over 60: 3, longest task 330
+PN_s1 57s    +16 ms: 103 ms step, sent 4MB 1024x1024 ImageBitmap 2ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:38043/js/xmas main.js 199]
+PN_s1 57s    +8100 ms: 110 ms step, sent nothing big
+PN_s1 57s    +9592 ms: 106 ms step, sent 16MB 2048x2048 ImageBitmap 30ms, 16MB 2048x2048 ImageBitmap 25ms, 2MB 1024x512 HTMLCanvasElement 4ms [go details_25b.js 493 < Object.fn details_25b.js 491 < Object.update details.js 157 < Object.frame main.js 975 < tick main.js 195]
+PN_s1 57s    came in, after the press: lisa -0.4, joan 0.0, charli 1.0, karen 1.3, paul 2.0, michael 2.3, sophie 2.8, jimmy 3.2
+PN_s1 57s    marks {"photos":4573,"ready":6895,"family":6982,"in-lisa":6984,"in-joan":7090,"in-charli":7588,"in-karen":7811,"in-paul":8012,"in-michael":8342,"in-sophie":8467,"in-jimmy":8724,"photos-late":11211,"details":13021,"all-in":13031}
+PN_s1 57s no errors
