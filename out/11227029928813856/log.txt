@@ -119,3 +119,12 @@ pool 48s CON .vertices[1] = Vec3(-0.17999999999999972,-1.27,-0.7250000000000014)
 pool 48s CON .vertices[2] = Vec3(-0.17999999999999972,1.27,-0.7250000000000014)
 pool 48s CON .vertices[6] = Vec3(-0.17999999999999972,1.27,0.7250000000000014)
 pool 48s CON .vertices[5] = Vec3(-0.17999999999999972,-1.27,0.7250000000000014)
+pool 75s PLUG stood -1.3 0.27 word DIVE wet true pu 0.55 btn DIVE choc afloat 1 -0.07 dive eye -0.71 blue true phase drain lift 0 level -1.2 pu 0.96 choc -1.2  up up -1.3 wet false choc -1.2  0 hello coins 9 coin heights -1.26,-1.26,-1.26,-1.26 end  level -0.1 word DIVE afloat 11 on 0 coins -0.09,-0.12,-0.12 stopped from drain,-0.37 ->  -0.1 sheet -0.1 true lift 0 octo false plug y -1.3 coins 0 items 1 word DIVE mid dive lift 0 eye 0.27
+pool 75s PROBLEMS 121 warning sharper: strips could not be checked
+   error .faceNormals[0] = Vec3(0,0,1) looks like it points into the shape? The vertices follow. Make sure they are ordered CCW around the normal, using the right hand rule.
+   warning .vertices[3] = Vec3(0.17999999999999972,1.27,-0.7249999999999999)
+   warning .vertices[2] = Vec3(-0.17999999999999972,1.27,-0.7249999999999999)
+   warning .vertices[1] = Vec3(-0.17999999999999972,-1.27,-0.7249999999999999)
+   warning .vertices[0] = Vec3(0.17999999999999972,-1.27,-0.7249999999999999)
+   error .faceNormals[1] = Vec3(0,0,-1) looks like it points into the shape? The vertices follow. Make sure they are ordered CCW around the normal, using the right hand rule.
+   warning .vertices[4] = Vec3(0.17999999999999972,-1.27,0.7249999999999999)
