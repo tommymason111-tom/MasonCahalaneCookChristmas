@@ -10,3 +10,8 @@ ck-six 246s round 4 ["air",8] ["🏠 Menu",false,"off",0,3,false] errors 0
 ck-six 247s after 4 {"heap":547,"geo":520,"tex":259,"prog":170,"kids":579,"dom":2398,"bodies":185}
 ck-six 284s round 5 ["air",8] ["🏠 Menu",false,"off",0,3,false] errors 0
 ck-six 285s after 5 {"heap":543,"geo":549,"tex":255,"prog":169,"kids":579,"dom":2398,"bodies":185}
+ck-six 327s round 6 ["air",8] ["🏠 Menu",false,"off",0,3,false] errors 0
+ck-six 328s after 6 {"heap":549,"geo":592,"tex":281,"prog":169,"kids":576,"dom":2398,"bodies":185}
+ck-six 328s from round 2 to the last: heap 4 MB, geometries 108, pictures 32, page 0
+ck-six 328s PROBLEMS 2 warning sharper: strips could not be checked
+   memory climbing
