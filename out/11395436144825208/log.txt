@@ -1,0 +1,40 @@
+xv 25s in
+xv 27s pickold "old hub in"
+xv 32s ERR TypeError: it.press is not a function
+    at XM.player.mine.E.mine (eval at evaluate (:311:30), <anonymous>:1:221)
+    at Object.down (http://localhost:36449/js/player.js?v=4d61a8d562:119:83)
+    at Group.<anonymous> (http://localhost:36449/js/player.js?v=4d61a8d562:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at WebXRController.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:26749:20)
+    at XRSe
+xv 32s ERR TypeError: it.press is not a function
+    at XM.player.mine.E.mine (eval at evaluate (:311:30), <anonymous>:1:221)
+    at Object.down (http://localhost:36449/js/player.js?v=4d61a8d562:119:83)
+    at Group.<anonymous> (http://localhost:36449/js/player.js?v=4d61a8d562:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at WebXRController.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:26749:20)
+    at XRSe
+xv 33s ERR TypeError: it.press is not a function
+    at XM.player.mine.E.mine (eval at evaluate (:311:30), <anonymous>:1:221)
+    at Object.down (http://localhost:36449/js/player.js?v=4d61a8d562:119:83)
+    at Group.<anonymous> (http://localhost:36449/js/player.js?v=4d61a8d562:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at WebXRController.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:26749:20)
+    at XRSe
+xv 33s ERR TypeError: it.press is not a function
+    at XM.player.mine.E.mine (eval at evaluate (:311:30), <anonymous>:1:221)
+    at Object.down (http://localhost:36449/js/player.js?v=4d61a8d562:119:83)
+    at Group.<anonymous> (http://localhost:36449/js/player.js?v=4d61a8d562:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at WebXRController.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:26749:20)
+    at XRSe
+xv 33s ERR TypeError: it.press is not a function
+    at XM.player.mine.E.mine (eval at evaluate (:311:30), <anonymous>:1:221)
+    at Object.down (http://localhost:36449/js/player.js?v=4d61a8d562:119:83)
+    at Group.<anonymous> (http://localhost:36449/js/player.js?v=4d61a8d562:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at WebXRController.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:26749:20)
+    at XRSe
+xv 33s pick {"errs":["Uncaught TypeError: it.press is not a function","Uncaught TypeError: it.press is not a function","Uncaught TypeError: it.press is not a function","Uncaught TypeError: it.press is not a function","Uncaught TypeError: it.press is not a function"],"got":[["right","squeeze",null,"source",true],["right","trigger",null,"source",true],["left","squeeze",null,"source",true],["left","trigger",null,"source",true],["right","squeeze","the remote","source",true]],"loaded":"sugar party globe wardrobe telly cheats suitcase selfie statues scooter plug","things":"party:object wardrobe:function suitcase:function","food":7,"pass":false}
+xv 33s PROBLEMS 6 warning sharper: strips could not be checked
+   PAGEERR it.press is not a function
