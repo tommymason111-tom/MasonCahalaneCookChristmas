@@ -1,0 +1,6 @@
+vqt 18s NOT noticed: one thing 2 cm along  145.e4u3v510lr6nv
+vqt 24s NOT noticed: one thing a different shape  145.e4u3v510lr6nv
+vqt 30s noticed: one colour  145.1ewv8lv1g926hr
+vqt 36s noticed: one small thing gone  144.144gd5h1ay8fv2
+vqt 42s noticed: the ground 3 cm up  145.1i5qp411wnn2zq
+vqt 42s PROBLEMS 1 warning sharper: strips could not be checked
