@@ -1,0 +1,5 @@
+PH 15s by it {"st":"here","near":true,"act":"🍸 MAKE A DRINK","cls":"menu","card":null,"M":null,"menu":false}
+PH 15s pressed {"st":"here","near":true,"act":"🍸 MAKE A DRINK","cls":"","card":null,"M":null,"menu":true}
+PH 17s chosen {"st":"here","near":true,"act":"4 steps away","cls":"far","card":"Come round behind the bar","M":"espressomartini","menu":false}
+PH 18s behind {"st":"here","near":true,"act":"PICK IT UP","cls":"","card":"Get a cocktail glass","M":"espressomartini","menu":false}
+PH 19s got it {"st":"here","near":true,"act":"PUT IT DOWN","cls":"","card":"Stand it on the black mat","M":"espressomartini","menu":false}
