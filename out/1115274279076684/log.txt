@@ -23,3 +23,16 @@ g5 46s all close: 98357 triangles, levels 02333333, 1.83 ms a picture for eight
    draws 16
    a second of falling 122 ms
 g5 47s {"before":{"geo":354,"tex":267,"bodies":97,"scene":411,"heap":268,"all":8},"now":{"geo":355,"tex":275,"bodies":97,"scene":411,"heap":310}}
+g5 57s again 9 slices over 30 ms
+   187 ms: run 140, (garbage collector) 35, (:1) 24, (:-1) 5, sharpen 3, settle 3, unpack 3
+   91 ms: (program) 89, lpTick 2, requestAnimationFrame 2
+   73 ms: (garbage collector) 38, _loadModel 24, addBellyMorph 14, sync 8, (ragdoll.js:1941) 8, (program) 6, rq.onsuccess 5
+   48 ms: (program) 41, _loadModel 5, addBellyMorph 2, rq.onsuccess 2, sync 1, (ragdoll.js:1941) 1, multiply 1
+   45 ms: (program) 45
+   43 ms: (program) 42, (blackbox.js:17) 1, wr 1, setItem 1
+   38 ms: (program) 24, (meshopt_decoder.module.js:168) 6, decode 6, js-to-wasm:i:i 3, loadGLB 3, parseAsync 3, (GLTFLoader.js:434) 3
+   35 ms: (program) 18, (meshopt_decoder.module.js:168) 5, decode 5, resolve 4, loadGLB 3, js-to-wasm:i:i 3, wasm-function[4] 3
+   32 ms: (program) 32
+g5 57s {"ms":9520,"longest":[72,25,19,17,13,13,12,12,11,10,10,10,9,8],"over8":14}
+g5 57s {"got":8,"end":{"geo":355,"tex":276,"bodies":97,"scene":411,"heap":313}}
+g5 57s PROBLEMS 2 warning sharper: strips could not be checked
