@@ -1,0 +1,2 @@
+W2 25s kind 7 h0.505 (1.74, 1.90) yaw 1.57 | lisa bob -0.262 shift -0.101 | joan bob -0.154 shift 0.109 | charli bob -0.224 shift -0.038 | karen bob -0.220 shift -0.001 | paul bob -0.184 shift 0.052 | michael bob -0.189 shift -0.011 | sophie bob -0.184 shift 0.105 | jimmy bob -0.242 shift -0.037
+W2 25s PROBLEMS 1 warning sharper: strips could not be checked
