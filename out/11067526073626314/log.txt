@@ -1,3 +1,0 @@
-xv 27s in
-xv 38s telly {"kept":true,"at0":-1,"n":[0,1,2],"still":true,"gripStill":true,"dropped":true,"told":["The remote! | Pull the trigger and see what's on.","Paul's Bargain Channel | Why buy new? He can get it cheaper. Press again for the next channel.","Karen's Clean Sweep | If it's not moving, she'll polish it.","Michael and the Weather | Rain, sleet or snow. He's been out in all of it."]}
-xv 38s PROBLEMS 1 warning sharper: strips could not be checked

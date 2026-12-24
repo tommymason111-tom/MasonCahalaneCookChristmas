@@ -1,0 +1,2 @@
+ck-svr2 32s in
+ck-svr2 58s {"phase":"on","stage":"collect"}
