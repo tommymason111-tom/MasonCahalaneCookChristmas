@@ -1,0 +1,15 @@
+viI2 13s SAYS sharper: strips could not be checked
+viI2 82s visit 1 to sandybay: 936 things, 1907713 triangles, 153 pictures worn, shapes on the chip 432, pictures 270
+viI2 159s visit 1 to tewkes: 1035 things, 1485049 triangles, 164 pictures worn, shapes on the chip 465, pictures 254 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+viI2 248s visit 2 to sandybay: 938 things, 1910690 triangles, 157 pictures worn, shapes on the chip 433, pictures 275
+viI2 248s    against the first visit, bits of 256 gone dark / changed: lounge-2.1 0/12, kitchen-4.2 0/5, lounge-0 0/4, kitchen-0 0/3, bedrooms-4.2 0/2, hall-4.2 0/1
+viI2 318s visit 2 to tewkes: 1042 things, 1489958 triangles, 166 pictures worn, shapes on the chip 466, pictures 258 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+viI2 318s    against the first visit, bits of 256 gone dark / changed: kitchen-4.2 3/5, kitchen-2.1 0/11, study-4.2 0/5, study-0 0/2, hall-0 0/1, dining-0 0/1
+viI2 397s visit 3 to sandybay: 932 things, 1906092 triangles, 155 pictures worn, shapes on the chip 433, pictures 271
+viI2 397s    against the first visit, bits of 256 gone dark / changed: lounge-2.1 0/11, lounge-0 0/6, kitchen-4.2 0/6, hall-4.2 0/3, lounge-4.2 0/2, kitchen-0 0/2
+viI2 477s visit 3 to tewkes: 1034 things, 1483847 triangles, 160 pictures worn, shapes on the chip 464, pictures 252 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+viI2 477s    against the first visit, bits of 256 gone dark / changed: kitchen-4.2 5/15, kitchen-2.1 0/6, study-0 0/3, dining-0 0/2, kitchen-0 0/2, hall-0 0/1
+viI2 477s PROBLEMS 13 warning sharper: strips could not be checked
+   visit 1 tewkes: no shape 
+   visit 2 tewkes: no shape 
+   visit 3 tewkes: no shape 
