@@ -1,0 +1,5 @@
+Piphone 12s by it {"act":"🍺 PULL A PINT","pad":false,"card":"","tilt":null,"pull":null,"tap":null,"held":null,"handles":23}
+Piphone 14s pressed {"act":"","pad":true,"card":"Press and hold the tilted glass / It tilts the glass and pulls the handle.","beer":0,"foam":0,"tilt":0,"pull":0,"tap":"ale","held":null,"handles":23}
+Piphone 14s pad {"x":48,"y":385,"width":334,"height":96}
+Piphone 15s tilted {"act":"","pad":true,"card":"That's it. Keep holding... / When it's over half full, slide across.","beer":0.32,"foam":0.03,"tilt":47,"pull":1,"tap":"ale","held":null,"handles":23}
+Piphone 17s straight {"act":"","pad":true,"card":"Lovely head on that. Keep going... / ","beer":0.74,"foam":0.13,"tilt":0,"pull":1,"tap":"ale","held":null,"handles":23}

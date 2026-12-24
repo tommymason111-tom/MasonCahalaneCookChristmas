@@ -1,0 +1,7 @@
+mx-quest-tewkes-4 35s in; surprises sugar party globe wardrobe telly cheats suitcase selfie dig statues scooter plug stars
+mx-quest-tewkes-4 36s == mid:beach {"did":{"beach":"there"},"bad":[],"on":["suitcase"]}
+mx-quest-tewkes-4 37s == mid:wood {"did":{"wood":true},"bad":[],"on":[]}
+mx-quest-tewkes-4 38s == mid:party+selfie {"did":{"party":true,"selfie":"true count 0"},"bad":[],"on":["party","selfie"]}
+mx-quest-tewkes-4 39s == mid:sugar+moon+bounce+big {"did":{"sugar":1,"moon":"-","bounce":"-","big":"-"},"bad":[],"on":["sugar","cheat moon","cheat bounce","cheat big"]}
+mx-quest-tewkes-4 40s == mid:telly+globe+party {"did":{"telly":0,"globe":"-","party":true},"bad":[],"on":["globe","party"]}
+mx-quest-tewkes-4 40s no errors
