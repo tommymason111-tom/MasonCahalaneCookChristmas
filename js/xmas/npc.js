@@ -90,13 +90,16 @@ class Local extends SquadMember {
   personalityPose(t) {
     super.personalityPose(t); const r = this.rag, w = Math.min(1, this.waveT * 4, (1.9 - this.waveT) * 4 + 0.05);
     if (this.P.does === 'serve' && this.activity === null && !this.waveT && !(this.speakT > 0) && !this.have && this.atHome) { const k = Math.sin(t * 7) * (((t + 2) % 9) < 6 ? 1 : 0); r.aim('uArmL', 0.18, -0.85, 0.5); r.aim('lArmL', -0.42, 0.18, 0.9); r.aim('uArmR', -0.2, -0.8, 0.55); r.aim('lArmR', 0.42 + k * 0.12, 0.26 + k * 0.05, 0.86); }      // (polishing a glass)
-    if (this.waveT > 0 && w > 0.05) { r.aim('uArmL', 0.62, 0.05, 0.45); r.aim('lArmL', 0.12 + Math.sin(t * 9.5) * 0.42, 1, 0.22); }
+    if (this.waveT > 0) this.mug(); if (this.waveT > 0 && w > 0.05) { r.aim('uArmL', 0.62, 0.05, 0.45); r.aim('lArmL', 0.12 + Math.sin(t * 9.5) * 0.42, 1, 0.22); }
     if (this.cue && !this.seated) { r.aim('uArmR', -0.28, -0.8, 0.5); r.aim('lArmR', -0.12, 0.42, 0.9); if (this.shot) over(this, this.shot); }
     // taking something off you, and having it
     const H = this.have; if (H) { const u = H.t; if (u < 1.2) { r.aim('uArmR', -0.12, -0.55, 0.75); r.aim('lArmR', -0.02, 0.12, 1); } else if (H.eat && u < 3.4) { r.aim('uArmR', -0.18, -0.28, 1); r.aim('lArmR', 0.36, 1, -0.22); } else { r.aim('uArmR', -0.2, -0.95, 0.3); r.aim('lArmR', -0.05, 0.1, 1); } }
     else if (this.holdT > 0.02) { const k = Math.min(1, this.holdT * 3); r.aim('uArmR', -0.12, -1 + 0.42 * k, 0.15 + 0.6 * k); r.aim('lArmR', -0.02, -0.6 + 0.72 * k, 1); }
     if (this.jumpT > 0) { const k = Math.sin(Math.min(1, this.jumpT / 0.5) * Math.PI); r.bob += 0.07 * k * (this.seated ? 0.3 : 1); r.aim('uArmL', 0.55, 0.1, 0.5); r.aim('lArmL', -0.1, 1, 0.15); r.aim('uArmR', -0.55, 0.1, 0.5); r.aim('lArmR', 0.1, 1, 0.15); }
   }
+  // (talking or waving with a mug or a pint in the other hand: it stays up in front of them, over the table, not down through it)
+  mug() { if (!this.prop || this.P.prop === 'glass' || this.have || this.holdT > 0.02) return; const r = this.rag; r.aim('uArmR', -0.15, -1, 0.3); r.aim('lArmR', -0.05, 0.1, 1); }
+  talkPose(t) { super.talkPose(t); this.mug(); }
   wave() { this.waveT = 1.9; }
   // ---- knocked about: remembered (and told to the others: Neighbours.happened)
   knockOut(line) { super.knockOut(line); this.pendingLine = 'up'; this.lost(); }
