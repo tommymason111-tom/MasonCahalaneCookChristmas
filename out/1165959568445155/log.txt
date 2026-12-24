@@ -1,0 +1,25 @@
+Esandybay 26s seat 9.71,4.71 h0.505 front 0.24 | blocker edge - top - | drawn edge -
+Esandybay 26s seat 10.15,4.71 h0.505 front 0.24 | blocker edge - top - | drawn edge -
+Esandybay 26s seat 10.60,4.71 h0.505 front 0.24 | blocker edge - top - | drawn edge -
+Esandybay 26s seat 11.06,4.10 h0.505 front 0.24 | blocker edge - top - | drawn edge -
+Esandybay 26s seat 1.83,-6.31 h0.483 front 0.175 | blocker edge 0.21 top 0.75 | drawn edge 0.20 top 0.73 under 0.72
+Esandybay 26s seat 2.83,-6.31 h0.484 front 0.175 | blocker edge 0.21 top 0.75 | drawn edge 0.20 top 0.73 under 0.72
+Esandybay 26s seat 4.83,-2.50 h0.550 front 0.245 | blocker edge - top - | drawn edge -
+Esandybay 26s seat 4.83,-1.86 h0.550 front 0.245 | blocker edge - top - | drawn edge -
+Esandybay 26s seat 4.83,-1.22 h0.550 front 0.245 | blocker edge - top - | drawn edge -
+Esandybay 26s seat 6.27,1.93 h0.550 front 0.245 | blocker edge - top - | drawn edge -
+Esandybay 26s seat 6.88,1.93 h0.550 front 0.245 | blocker edge - top - | drawn edge -
+Esandybay 26s seat 7.48,1.93 h0.550 front 0.245 | blocker edge - top - | drawn edge -
+Esandybay 26s seat 5.20,1.77 h0.505 front 0.215 | blocker edge - top - | drawn edge -
+Esandybay 26s seat 7.38,-3.21 h0.475 front 0.195 | blocker edge - top - | drawn edge -
+Esandybay 26s seat 1.25,-2.06 h0.765 front 0.2 | blocker edge - top - | drawn edge 0.10 top 0.76 under 0.68
+Esandybay 26s seat 2.01,-2.06 h0.765 front 0.2 | blocker edge - top - | drawn edge 0.10 top 0.76 under 0.68
+Esandybay 26s seat 0.61,-3.02 h0.765 front 0.2 | blocker edge - top - | drawn edge 0.10 top 0.76 under 0.68
+Esandybay 26s seat 2.75,-2.76 h0.765 front 0.2 | blocker edge - top - | drawn edge 0.10 top 0.76 under 0.68
+Esandybay 26s seat 3.35,1.90 h0.505 front 0.215 | blocker edge - top - | drawn edge 0.34 top 0.76 under 0.63
+Esandybay 26s seat 1.74,1.90 h0.505 front 0.225 | blocker edge - top - | drawn edge 0.32 top 0.69 under 0.71
+Esandybay 26s seat 3.35,1.30 h0.505 front 0.215 | blocker edge - top - | drawn edge 0.32 top 0.70 under 0.71
+Esandybay 26s seat 1.74,1.30 h0.505 front 0.225 | blocker edge - top - | drawn edge 0.34 top 0.76 under 0.63
+Esandybay 26s seat 3.35,0.70 h0.505 front 0.215 | blocker edge - top - | drawn edge 0.34 top 0.76 under 0.63
+Esandybay 26s seat 1.74,0.70 h0.505 front 0.225 | blocker edge - top - | drawn edge 0.32 top 0.70 under 0.71
+Esandybay 26s no errors
