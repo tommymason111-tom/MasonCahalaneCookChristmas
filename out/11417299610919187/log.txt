@@ -1,0 +1,298 @@
+quest-lounge 30s old in
+quest-lounge 71s new in
+quest-lounge 78s lounge {"old":{"x":8.57,"z":-3.18,"npc":null,"cast":8,"bar":null,"tris":1687824,"calls":410},"new":{"x":8.57,"z":-3.18,"npc":["hettie","len"],"cast":8,"bar":"away","tris":1907394,"calls":416}}
+quest-lounge 120s lounge old moving it on: middle 3.20 mean of quickest 90% 3.18 95th 6.40 99th 9.40 most 38.10 | drawing: middle 7.90 mean of quickest 90% 7.81 95th 14.90 99th 20.30 most 36.50
+quest-lounge 120s lounge new moving it on: middle 2.90 mean of quickest 90% 2.88 95th 6.20 99th 9.50 most 13.60 | drawing: middle 7.60 mean of quickest 90% 7.49 95th 14.60 99th 19.60 most 38.50
+quest-lounge 132s lounge old PROFILE ms a picture, by file:
+      6.838 https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js
+      1.036 (program)
+      0.633 js/occlude.js
+      0.615 js/rig.js
+      0.385 getParameter
+      0.360 js/ragdoll.js
+      0.356 js/gait.js
+      0.350 bindVertexArray
+      0.267 uniformMatrix4fv
+      0.212 js/stereo.js
+      0.204 js/character.js
+      0.204 js/motion.js
+      0.114 texSubImage2D
+      0.109 js/xmas/main.js
+      0.101 js/quality.js
+      0.087 bindTexture
+      0.085 js/perf.js
+      0.075 js/xmas/reach.js
+      0.074 (garbage collector)
+      0.073 js/xmas/teddy.js
+      0.073 js/xmas/teddybody.js
+      0.073 js/foods.js
+      0.072 js/xmas/habits.js
+      0.047 js/squad.js
+      0.046 useProgram
+      0.045 activeTexture
+      0.044 uniform3f
+      0.043 viewport
+quest-lounge 132s lounge old by itself:
+      1.036 (program) :0
+      0.621 updateMatrixWorld https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:7811
+      0.410 multiplyMatrices https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:6301
+      0.385 getParameter :0
+      0.372 Rig.hemStep js/rig.js:957
+      0.350 bindVertexArray :0
+      0.310 setProgram https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30647
+      0.286 getParameters https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:20650
+      0.276 projectObject https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30184
+      0.267 uniformMatrix4fv :0
+      0.256 lay js/occlude.js:117
+      0.223 WebGLRenderer.renderBufferDirect https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29609
+      0.221 setValue https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:19240
+      0.203 update https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13833
+      0.199 setFromRotationMatrix https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:6967
+      0.187 needsUpdate https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:15387
+      0.171 renderObject https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:22640
+      0.167 arraysEqual https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:18344
+      0.161 update js/rig.js:912
+      0.153 copyArray https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:18358
+      0.148 look js/occlude.js:173
+      0.146 upload https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:19366
+      0.139 getProgram https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30500
+      0.126 update js/character.js:480
+      0.126 setValueV3f https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:18439
+      0.120 (anon) js/ragdoll.js:1942
+      0.117 getBindingState https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:15320
+      0.117 setValue https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:19350
+      0.117 refreshUniformsCommon https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:28060
+      0.114 texSubImage2D :0
+      0.106 hidesBox js/occlude.js:137
+      0.101 intersectsObject https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13499
+      0.099 copy https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:3476
+      0.099 update https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:18104
+      0.093 traverseVisible https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:7773
+      0.090 renderObject https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30469
+      0.088 setValueM4 https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:18564
+      0.087 bindTexture :0
+      0.086 renderObjects https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30446
+      0.082 advance js/gait.js:237
+      0.081 getProgramCacheKey https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:20978
+      0.080 setValueV1f https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:18398
+      0.074 (garbage collector) :0
+      0.074 (anon) js/perf.js:216
+      0.064 markUniformsLightsNeedsUpdate https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:31054
+quest-lounge 132s lounge old with what it calls:
+      13.524 (root) :0
+      11.959 onAnimationFrame https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13612
+      11.948 f :1
+      8.248 render js/look.js:136
+      8.245 renderer.render js/stereo.js:87
+      8.235 WebGLRenderer.render https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29998
+      6.836 onDeviceFrame http://localhost:35233/__iwer.js:6134
+      6.444 onAnimationFrame https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:27797
+      5.514 onAnimationFrame https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29961
+      5.174 renderer.renderBufferDirect js/stereo.js:69
+      4.722 WebGLRenderer.renderBufferDirect https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29609
+      4.192 renderScene https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30298
+      4.185 renderObjects https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30446
+      4.096 renderObject https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30469
+      3.634 sim js/xmas/main.js:372
+      3.625 frame js/xmas/main.js:875
+      3.045 setProgram https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30647
+      2.661 updateCast js/xmas/main.js:852
+      2.594 update js/character.js:480
+      2.062 sm.render js/quality.js:490
+      1.876 WebGLShadowMap.render https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:22381
+      1.818 renderObject https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:22640
+      1.513 sync js/ragdoll.js:1919
+      1.241 hides js/occlude.js:168
+      1.036 (program) :0
+      1.013 F.update js/motion.js:282
+      0.943 update js/rig.js:912
+      0.873 setValue https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:19350
+      0.868 upload https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:19366
+      0.838 updateMatrixWorld https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:7811
+      0.757 setup https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:15263
+      0.701 projectObject https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30184
+      0.604 setValueM4 https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:18564
+      0.547 getProgram https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30500
+      0.542 update https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:18104
+      0.497 f js/stereo.js:41
+      0.428 setValueT1 https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:18794
+      0.428 setTexture2D https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:24770
+      0.425 Rig.hemStep js/rig.js:957
+      0.410 multiplyMatrices https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:6301
+      0.410 look js/stereo.js:30
+      0.400 (anon) js/ragdoll.js:1942
+      0.385 getParameter :0
+      0.364 scene.onBeforeRender js/stereo.js:93
+      0.363 setValue https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:19240
+      0.357 bindVertexArrayObject https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:15308
+      0.354 update js/gait.js:175
+      0.350 bindVertexArray :0
+      0.325 begin js/stereo.js:76
+      0.320 begin js/occlude.js:93
+      0.308 getParameters https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:20650
+      0.302 setIdlePose js/character.js:321
+      0.290 look js/occlude.js:173
+      0.283 uploadTexture https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:25000
+      0.267 uniformMatrix4fv :0
+      0.267 update js/player.js:273
+      0.264 copy https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:3476
+      0.260 update https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13833
+      0.256 lay js/occlude.js:117
+      0.255 onQuaternionChange https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:7287
+      0.251 setFromQuaternion https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:7100
+      0.227 update https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:17640
+      0.220 render https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:17791
+      0.208 update js/xmas/details.js:119
+      0.205 refreshMaterialUniforms https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:27980
+      0.199 setFromRotationMatrix https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:6967
+      0.188 needsUpdate https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:15387
+      0.179 setValueV3f https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:18439
+      0.177 shadowSig js/quality.js:450
+      0.173 refreshUniformsCommon https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:28060
+quest-lounge 144s lounge new PROFILE ms a picture, by file:
+      6.489 https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js
+      1.105 (program)
+      0.644 js/occlude.js
+      0.365 getParameter
+      0.361 js/ragdoll.js
+      0.338 bindVertexArray
+      0.300 js/gait.js
+      0.267 uniformMatrix4fv
+      0.226 js/character.js
+      0.199 js/motion.js
+      0.196 js/stereo.js
+      0.153 js/xmas/main.js
+      0.144 js/rig.js
+      0.095 bindTexture
+      0.094 js/xmas/teddybody.js
+      0.082 texSubImage2D
+      0.082 js/xmas/reach.js
+      0.068 js/perf.js
+      0.065 js/foods.js
+      0.064 js/xmas/habits.js
+      0.053 useProgram
+      0.051 bufferSubData
+      0.048 https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js
+      0.047 viewport
+      0.047 js/xmas/details_25b.js
+      0.047 js/squad.js
+      0.042 js/xmas/details_more2.js
+      0.040 js/player.js
+quest-lounge 144s lounge new by itself:
+      1.105 (program) :0
+      0.578 updateMatrixWorld https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:7811
+      0.365 getParameter :0
+      0.360 multiplyMatrices https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:6301
+      0.338 bindVertexArray :0
+      0.301 setProgram https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30647
+      0.297 getParameters https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:20650
+      0.295 projectObject https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30184
+      0.267 uniformMatrix4fv :0
+      0.253 lay js/occlude.js:117
+      0.244 WebGLRenderer.renderBufferDirect https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29609
+      0.204 renderObject https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:22640
+      0.196 update https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13833
+      0.177 setValue https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:19240
+      0.166 arraysEqual https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:18344
+      0.166 hidesBox js/occlude.js:137
+      0.160 traverseVisible https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:7773
+      0.160 needsUpdate https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:15387
+      0.157 sync js/ragdoll.js:1919
+      0.143 renderObject https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30469
+      0.143 look js/occlude.js:173
+      0.142 copyArray https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:18358
+      0.136 update js/character.js:480
+      0.135 getProgram https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30500
+      0.128 setFromRotationMatrix https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:6967
+      0.121 upload https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:19366
+      0.119 refreshUniformsCommon https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:28060
+      0.118 intersectsObject https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13499
+      0.109 getBindingState https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:15320
+      0.104 setValueV3f https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:18439
+      0.104 setValue https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:19350
+      0.095 bindTexture :0
+      0.094 get https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:21275
+      0.089 look js/stereo.js:30
+      0.087 onBeforeRender https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:34900
+      0.083 getProgramCacheKey https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:20978
+      0.082 texSubImage2D :0
+      0.080 updateCast js/xmas/main.js:869
+      0.080 setValueM4 https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:18564
+      0.079 update js/rig.js:915
+      0.070 refreshTransformUniform https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:27951
+      0.069 copy https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:3476
+      0.065 setValueV1f https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:18398
+      0.062 markUniformsLightsNeedsUpdate https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:31054
+      0.061 sort https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:21464
+quest-lounge 144s lounge new with what it calls:
+      12.579 (root) :0
+      11.043 onAnimationFrame https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13612
+      11.032 f :1
+      8.006 render js/look.js:136
+      8.004 renderer.render js/stereo.js:87
+      8.001 WebGLRenderer.render https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29998
+      6.242 onDeviceFrame http://localhost:35233/__iwer.js:6134
+      5.871 onAnimationFrame https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:27797
+      5.171 onAnimationFrame https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29961
+      5.077 renderer.renderBufferDirect js/stereo.js:69
+      4.588 WebGLRenderer.renderBufferDirect https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29609
+      4.250 hides js/occlude.js:168
+      4.107 renderScene https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30298
+      4.099 renderObjects https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30446
+      4.099 renderObject https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30469
+      2.943 sim js/xmas/main.js:379
+      2.931 frame js/xmas/main.js:892
+      2.915 setProgram https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30647
+      2.008 sm.render js/quality.js:490
+      1.961 updateCast js/xmas/main.js:869
+      1.863 update js/character.js:480
+      1.820 WebGLShadowMap.render https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:22381
+      1.771 renderObject https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:22640
+      1.105 (program) :0
+      0.821 sync js/ragdoll.js:1919
+      0.805 setValue https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:19350
+      0.794 upload https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:19366
+      0.763 updateMatrixWorld https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:7811
+      0.714 setup https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:15263
+      0.705 projectObject https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30184
+      0.588 setValueM4 https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:18564
+      0.574 getProgram https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:30500
+      0.522 f js/stereo.js:41
+      0.437 update https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:18104
+      0.430 look js/stereo.js:30
+      0.400 setTexture2D https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:24770
+      0.398 setValueT1 https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:18794
+      0.376 F.update js/motion.js:282
+      0.365 getParameter :0
+      0.364 scene.onBeforeRender js/stereo.js:93
+      0.360 multiplyMatrices https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:6301
+      0.340 bindVertexArrayObject https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:15308
+      0.338 bindVertexArray :0
+      0.327 look js/occlude.js:173
+      0.318 update js/rig.js:915
+      0.316 getParameters https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:20650
+      0.312 begin js/stereo.js:76
+      0.304 begin js/occlude.js:93
+      0.294 setIdlePose js/character.js:321
+      0.290 setValue https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:19240
+      0.288 update js/gait.js:175
+      0.270 update https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13833
+      0.267 update js/player.js:273
+      0.267 uniformMatrix4fv :0
+      0.253 lay js/occlude.js:117
+      0.239 uploadTexture https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:25000
+      0.225 refreshMaterialUniforms https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:27980
+      0.221 update js/xmas/details.js:120
+      0.217 update https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:17640
+      0.214 render https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:17791
+      0.196 refreshUniformsCommon https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:28060
+      0.175 shadowSig js/quality.js:450
+      0.174 animate js/ragdoll.js:1800
+      0.166 arraysEqual https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:18344
+      0.166 hidesBox js/occlude.js:137
+      0.163 renderInstances https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:17799
+      0.161 onQuaternionChange https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:7287
+      0.161 setFromQuaternion https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:7100
+      0.160 traverseVisible https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:7773
+      0.160 needsUpdate https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:15387
+quest-lounge 144s no errors
