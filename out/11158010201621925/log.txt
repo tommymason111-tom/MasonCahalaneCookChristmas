@@ -1,0 +1,3 @@
+TIPWtewkes 11s {"walk0":{"forward":5.42,"sideways":0.19,"k":0},"walk6":{"forward":5.49,"sideways":0.36,"k":1},"canHold":true}
+TIPWtewkes 11s start again {"before":[true,6,true],"after":[false,0,false,1]}
+TIPWtewkes 11s no errors
