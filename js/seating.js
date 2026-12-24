@@ -18,7 +18,7 @@ const LIPS = [[9.71, 4.71, 0.505, 0.24], [10.15, 4.71, 0.505, 0.24], [10.6, 4.71
 // ... and the hard ones: the bistro chairs, the dining chairs, the folding one, the ottoman, the office chair (their tops, and where those stop: a chair at a table is pushed under it, so what's in front of it is no guide)
 const CHAIRS = [[1.83, -6.31, 0.483, 0.175], [2.83, -6.31, 0.484, 0.175], [5.2, 1.77, 0.505, 0.215], [7.38, -3.21, 0.475, 0.195], [3.35, 1.9, 0.505, 0.215], [1.74, 1.9, 0.505, 0.225], [3.35, 1.3, 0.505, 0.215], [1.74, 1.3, 0.505, 0.225], [3.35, 0.7, 0.505, 0.215], [1.74, 0.7, 0.505, 0.225], [3.08, -4.17, 0.475, 0.225],
   [-7.18, -5.81, 0.496, 0.165], [-7.27, -12.94, 0.515, 0.225], [-5.51, -12.94, 0.515, 0.225], [-7.27, -12.36, 0.515, 0.225], [-5.51, -12.36, 0.515, 0.225], [-7.27, -11.79, 0.515, 0.225], [-5.51, -11.79, 0.515, 0.225], [-7.27, -11.22, 0.515, 0.225], [-5.51, -11.22, 0.515, 0.225], [-6.39, -10.52, 0.515, 0.225]];
-const STOOL = [0.31, 0.17];      // (the kitchen stools' rail: how high its top is, how far in front of the middle)
+const STOOL = [0.31, 0.17], RAIL = [0.28, 0.187];      // (the kitchen stools' rail, and the clubhouse's: how high its top is, how far in front of the middle)
 export function fitSeats(room) { const at = (s, A) => A.find(l => Math.abs(l[0] - s.x) < 0.06 && Math.abs(l[1] - s.z) < 0.06 && Math.abs(l[2] - s.h) < 0.06);
   for (const s of room.seats || []) { if (s.edge || s.lip || s.front) continue; const l = at(s, LIPS), c = l ? null : at(s, CHAIRS); if (l) { s.h = l[2]; s.lip = l[3]; } else if (c) { s.h = c[2]; s.front = c[3]; } else if (s.h === 0.765) { s.front = 0.2; s.rung = STOOL; } } }
 
@@ -43,8 +43,8 @@ export function seatInfo(room, x, z, yaw) {
 }
 
 // EACH PERSON'S OWN SHAPE, SAT: how far their bottom, and the underside of their thigh 6, 10, 14, 18, 22 and 26 cm along it, are below the hip joint (metres), measured once off
-// each model's own skin sat down (tools/seatshape.mjs writes this line). A dress counts as what's in it: the cloth itself lies on the seat (seatCloth). Anyone not here: by their height
-/*<shapes>*/const SHAPE = { tommy: [0.137, 0.135, 0.121, 0.093, 0.089, 0.085, 0.082], charli: [0.126, 0.124, 0.115, 0.1, 0.092, 0.085, 0.08], karen: [0.126, 0.124, 0.112, 0.098, 0.088, 0.08, 0.075], paul: [0.137, 0.13, 0.127, 0.121, 0.1, 0.095, 0.09], lisa: [0.135, 0.132, 0.122, 0.11, 0.1, 0.095, 0.09], michael: [0.16, 0.158, 0.15, 0.141, 0.118, 0.113, 0.105], sophie: [0.13, 0.128, 0.115, 0.106, 0.1, 0.088, 0.08], jimmy: [0.143, 0.137, 0.116, 0.109, 0.09, 0.09, 0.085], joan: [0.13, 0.128, 0.115, 0.105, 0.095, 0.088, 0.08] };/*</shapes>*/
+// each model's own skin sat down (not guessed: their joints say nothing about how deep they are). A dress counts as what's in it: the cloth itself lies on the seat (seatCloth). Anyone not here: by their height
+const SHAPE = { tommy: [0.137, 0.135, 0.121, 0.093, 0.089, 0.085, 0.082], charli: [0.126, 0.124, 0.115, 0.1, 0.092, 0.085, 0.08], karen: [0.126, 0.124, 0.112, 0.098, 0.088, 0.08, 0.075], paul: [0.137, 0.13, 0.127, 0.121, 0.1, 0.095, 0.09], lisa: [0.135, 0.132, 0.122, 0.11, 0.1, 0.095, 0.09], michael: [0.16, 0.158, 0.15, 0.141, 0.118, 0.113, 0.105], sophie: [0.13, 0.128, 0.115, 0.106, 0.1, 0.088, 0.08], jimmy: [0.143, 0.137, 0.116, 0.109, 0.09, 0.09, 0.085], joan: [0.13, 0.128, 0.115, 0.105, 0.095, 0.088, 0.08] };
 const PLAIN = [0.135, 0.132, 0.12, 0.105, 0.095, 0.09, 0.085];
 const shapeOf = (c) => SHAPE[c.id] || (c._shape || (c._shape = PLAIN.map(v => v * (0.5 * c.rag.height / 1.68 + 0.5 * (c.rag.parts.uLegL.def.t || 0.078) / 0.078))));
 
@@ -52,9 +52,9 @@ const shapeOf = (c) => SHAPE[c.id] || (c._shape || (c._shape = PLAIN.map(v => v 
 // into a sofa or a bed), their knees out past its front and their feet on the floor. On a high seat that means the thighs sloping down, sitting further forward, or their heels coming up; whichever
 // of those bends them out of an ordinary seat least. It tries them all and keeps the best. (Feet used to hang well clear of the floor off anything over an ordinary chair's height)
 function howToSit(c, info, W) {
-  const r = c.rag, P = r.parts, ul = P.uLegL.def, ll = P.lLegL.def, k = r.height / 1.68, L = ul.a.distanceTo(ul.b), shin = ll.a.distanceTo(ll.b), S = shapeOf(c), H = info.h, F = info.front || 0.22, G = info.rung, sole = ll.b.y;
+  const r = c.rag, P = r.parts, ul = P.uLegL.def, ll = P.lLegL.def, k = r.height / 1.68, L = ul.a.distanceTo(ul.b), shin = ll.a.distanceTo(ll.b), S = shapeOf(c), H = info.h, F = info.front || 0.22, G = info.rung || (H > 0.7 ? RAIL : null), sole = ll.b.y;      // (G: a bar stool's rail. The neighbours' seats don't say, and it's always about there)
   const soft = info.lip ? 0.045 : info.edge ? 0.03 : 0.02, lipSoft = info.lip ? 0.035 : 0.015, K = shin + sole, past = (info.edge || info.lip ? 0.07 : 0.06) * k, base = (info.table ? -0.045 : -0.1) * k;
-  Object.assign(W, { r, k, L, S, h: H, front: info.front, table: info.table, lip: info.lip, edge: info.edge, rung: G, F, soft, sy: -1, sz: 0.06, tip: 0, dangle: false, fy: null });
+  Object.assign(W, { r, k, L, S, h: H, front: info.front, table: info.table, lip: info.lip, edge: info.edge, rung: info.rung, F, soft, sy: -1, sz: 0.06, tip: 0, dangle: false, fy: null });
   // (a car's seat: down near the floor, their feet out in front of them: dream/riders.js says where all that goes)
   if (!info.front && !info.seat && H < 0.43) { W.a = 0.05; W.z = -0.1 * k; W.hip = H + (ul.t || 0.078 * k) * 1.02 + 0.015 * L - 0.017; const y = (W.hip - 0.05 * L - 0.055 * k) / shin; W.F = 0; if (y < 1) { W.sy = -y; W.sz = Math.sqrt(1 - y * y); } return W; }
   const thick = (d) => { const i = Math.min(4.999, Math.max(0, d / 0.04 - 1.5)), j = Math.floor(i); return S[1 + j] + (S[2 + j] - S[1 + j]) * (i - j); }; let best = Infinity;
