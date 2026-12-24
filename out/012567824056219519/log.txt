@@ -1,0 +1,7 @@
+mk_qt 8s tommy roam: worked out here, 694 ms, key fin|map tewkes|145.e4u3v510lr6nv|a900865828.6b399e5c37.d07e221164
+mk_qt 15s karen hangry: worked out here, 670 ms, key fin|map tewkes|145.e4u3v510lr6nv|a900865828.6b399e5c37.d07e221164
+mk_qt 22s joan roam: worked out here, 700 ms, key fin|map tewkes|145.e4u3v510lr6nv|a900865828.6b399e5c37.d07e221164
+mk_qt 28s jimmy fling: worked out here, 845 ms, key fin|map tewkes fling|158.13r3011wdv8vd|a900865828.6b399e5c37.d07e221164
+mk_qt 35s lisa fling: worked out here, 724 ms, key fin|map tewkes fling|158.13r3011wdv8vd|a900865828.6b399e5c37.d07e221164
+mk_qt 35s the key is the same every time
+mk_qt 35s no errors
