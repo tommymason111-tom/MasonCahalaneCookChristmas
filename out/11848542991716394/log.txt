@@ -1,0 +1,38 @@
+AQT3 43s round 1: took 12 s, out of the car 0, knocks 0
+AQT3 55s round 2: took 12 s, out of the car 0, knocks 0
+AQT3 55s 
+way round 333 m, xr true, knocking things off so nothing's in the way
+the suitcase ready 5.8 s after the timing began, in the stood part
+stood: pictures 1174 middle 10.9 95% 17.0 99% 30.4 over 20: 38 over 40: 3 over 100: 0 LONGEST 56 45 42 36 36 35
+getting in: pictures 144 middle 8.2 95% 13.4 99% 56.1 over 20: 2 over 40: 2 over 100: 0 LONGEST 78 56 20 18 16 14
+round 1: pictures 704 middle 9.1 95% 13.9 99% 17.7 over 20: 2 over 40: 0 over 100: 0 LONGEST 23 21 19 19 18 18
+round 2: pictures 705 middle 8.3 95% 12.8 99% 14.8 over 20: 0 over 40: 0 over 100: 0 LONGEST 17 16 16 15 15 15
+
+longest pieces between two step()s:
+  12 ms (1) gun scanner_shapes.js 36:9 < Scanner.load scanner.js 27:128
+  8 ms (1) things beach_shapes.js 117:560 < Module.beach beach_shapes.js 218:164
+  6 ms (1) gun scanner_shapes.js 35:9 < Scanner.load scanner.js 27:128
+  6 ms (1) cells beach_shapes.js 27:188 < seaPicture beach_shapes.js 29:109
+AQT3 55s stood #272  45 ms (game 21, drawing 6, on the side 18) textures 0 shapes 0 shaders 0 heap -129.5 
+      handed over: 5 shader by drawing; 13 astc by sharper sharper.js 32 < Module.sharpen things.js 111 6.25 MB; 3 shape by drawing 1.72 MB; 3 astc by sharper sharper.js 32 < sharpen famtex.js 84 1.34 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.42 MB; 2 astc by sharper sharper.js 31 < Module.sharpen things.js 111 0.39 MB  
+      itself: 11 (garbage collector), 3 projectObject three.module.js:30184, 2 (program)
+      in all: 15 tick main.js:189, 11 (garbage collector), 6 render look.js:136, 6 X.look.render, 5 updateCast main.js:877, 4 update character.js:480
+AQT3 55s stood #330  56 ms (game 6, drawing 49, on the side 2) textures 2 shapes 3 shaders 0 heap 1.2 
+      handed over: 5 shader by drawing; 2 picture by early early.js 13 < Driving.ahead drive.js 183 2.03 MB; 2 picture by drawing 0.50 MB; 1 astc by sharper sharper.js 32 < Module.sharpen things.js 111 0.50 MB; 1 astc by sharper sharper.js 32 < sharpen famtex.js 84 0.50 MB; 6 shape by drawing 0.42 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.42 MB 
+      first drawn 4: 39.7 SM extra Sophie's phone> Mesh/MeshBasicMaterial tex+1 ; 2.1 SM extra Sophie's phone> Mesh/MeshBasicMaterial tex+1 ; 0.1 M extra Sophie's phone Mesh/MeshLambertMaterial ; 0.0 S extra Sophie's phone Mesh/MeshDepthMaterial 
+      itself: 40 getProgramParameter, 2 uniformMatrix4fv, 2 (idle)
+      in all: 54 tick main.js:189, 49 render look.js:136, 49 X.look.render, 45 R.renderBufferDirect, 40 getProgramParameter
+AQT3 55s stood #337  42 ms (game 6, drawing 7, on the side 29) textures 0 shapes 0 shaders 0 heap 3.6 
+      handed over: 1 shader by drawing; 8 astc by sharper sharper.js 32 < Module.sharpen things.js 111 3.77 MB; 3 astc by sharper sharper.js 32 < sharpen famtex.js 84 1.34 MB; 2 picture by drawing 0.50 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.42 MB; 3 shape by drawing 0.28 MB; 2 astc by sharper sharper.js 31 < Module.sharpen things.js 111 0.25 MB  
+      itself: 2 updateMatrix three.module.js:7803
+      in all: 12 tick main.js:189, 7 render look.js:136, 7 X.look.render, 4 load dig.js:36, 3 bone dig.js:121, 3 model dig.js:45, 3 update character.js:480, 3 R.renderBufferDirect
+AQT3 55s getting in #9  78 ms (game 52, drawing 27, on the side 0) textures 0 shapes 14 shaders 0 heap 6.6 
+      handed over: 1 shader by drawing; 3 picture by drawing 2.87 MB; 7 shape by drawing 0.86 MB 
+      first drawn 34: 12.3 S car ecosport>turbo lever> Mesh/MeshBasicMaterial ; 2.8 SM car ecosport>sat nav Mesh/MeshBasicMaterial tex+1 ; 1.5 SM car ecosport> Mesh/MeshBasicMaterial ; 0.6 SM car ecosport> Mesh/MeshBasicMaterial ; 0.3 SM car ecosport> Mesh/things ; 0.2 SM car ecosport> Mesh/MeshBasicMaterial ; 0.2 SM car ecosport>sat nav case Mesh/MeshStandardMaterial 
+      itself: 17 (idle), 15 texSubImage2D, 14 measureText
+      in all: 78 tick main.js:189, 32 update vrcomfort.js:62, 32 comfortTick main.js:1101, 26 render look.js:136, 26 X.look.render, 21 R.renderBufferDirect, 18 into satnav.js:79, 16 draw satnav.js:177, 16 P.<computed>, 16 gl.<computed> chipload.js:18, 15 texSubImage2D, 14 measureText, 13 text satnav.js:176, 12 update drive.js:184, 12 D.update, 8 update crash.js:191
+AQT3 55s getting in #10  56 ms (game 10, drawing 31, on the side 15) textures 2 shapes 0 shaders 1 heap 2.4 
+      handed over: 2 shader by drawing; 4 picture by drawing 3.21 MB; 7 shape by drawing 0.86 MB  
+      itself: 13 getProgramParameter, 5 isEmpty three.module.js:4799, 2 multiplyMatrices three.module.js:6301
+      in all: 41 tick main.js:189, 37 updateActiveInputSources __iwer.js:6300, 30 render look.js:136, 30 X.look.render, 20 R.renderBufferDirect, 13 getProgramParameter, 5 look occlude.js:173, 5 hides occlude.js:168, 4 update character.js:480
+AQT3 55s no errors
