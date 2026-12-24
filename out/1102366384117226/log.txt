@@ -1,0 +1,21 @@
+FLntewkes 197s gaps in cm (+ over it, - into it) at the lowest tenth / third / middle of what is over the seat
+FLntewkes 197s kind 0: h0.520 (-1.3, -4.6) lip
+FLntewkes 197s kind 1: h0.520 (-2.5, -1.5) lip
+FLntewkes 197s kind 2: h0.540 (-4.6, -2.3) lip
+FLntewkes 197s kind 3: h0.585 (2.8, -9.5) lip
+FLntewkes 197s kind 4: h0.615 (2.7, -4.7) lip
+FLntewkes 197s kind 5: h0.470 (3.1, -4.2)
+FLntewkes 197s kind 6: h0.520 (-7.2, -5.8)
+FLntewkes 197s kind 7: h0.515 (-7.3, -12.9)
+FLntewkes 197s kind 8: h0.515 (-5.5, -11.2)
+FLntewkes 197s kind 9: h0.452 (-0.9, -16.7) edge
+FLntewkes 197s lisa       -12/4/13   -11/1/10   -12/3/11   -11/3/10    -8/6/15   -12/3/12    -8/8/14   -12/3/10   -11/2/10    -9/5/12
+FLntewkes 197s joan     -16/-13/-8 -16/-13/-9 -17/-13/-8 -17/-12/-9 -13/-11/-6 -16/-13/-9 -14/-10/-7 -17/-12/-8 -17/-12/-8 -14/-12/-6
+FLntewkes 197s charli     -9/-7/-4  -10/-7/-4  -10/-7/-3   -9/-6/-3    -7/-4/1   -8/-5/-3    -7/-3/0  -10/-5/-2  -10/-5/-2   -8/-4/-2
+FLntewkes 197s karen      -6/-4/-1   -7/-5/-1   -7/-4/-1   -6/-3/-1    -5/-3/1   -6/-4/-1    -4/-2/2   -6/-4/-1    -6/-4/0    -5/-3/0
+FLntewkes 197s paul        -5/-3/0   -5/-3/-1    -5/-3/1   -4/-3/-1     -3/0/4   -5/-3/-1    -2/-1/0   -4/-3/-1   -4/-3/-1    -4/-1/3
+FLntewkes 197s michael     -5/-2/0   -5/-2/-1    -6/-3/0    -5/-2/0     -4/0/5    -4/-3/0    -3/-1/1   -5/-3/-1   -5/-2/-1    -4/-2/1
+FLntewkes 197s sophie    -11/-8/-6  -12/-9/-6  -12/-9/-6  -11/-8/-6   -9/-7/-4  -11/-8/-6   -8/-5/-3  -11/-7/-5  -11/-7/-5   -9/-7/-4
+FLntewkes 197s jimmy        -4/0/4     -4/0/3    -4/-1/2    -4/-2/1     -3/1/7     -4/0/4     -2/1/5    -4/-2/2    -4/-2/2     -3/0/5
+FLntewkes 197s 170 s
+FLntewkes 197s PROBLEMS 1 warning sharper: strips could not be checked
