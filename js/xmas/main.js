@@ -450,6 +450,9 @@ function pullCracker(it) {
 // THE NEIGHBOURS (npc.js): fetched the first time you're out of doors in Free Roam, and nothing at all till then
 let npc = null, npcAsked = false; const everyone = () => (npc && npc.all.length ? npc.all : cast);
 function wakeNpc() { if (room.indoors && room.indoors(player.head.x, player.head.z)) return; npcAsked = true; import('./npc.js').then(m => { if (!W.dead) npc = game.npc = XM.npc = new m.Neighbours(game, { mode: () => SEL.mode, car: () => driving && driving.driving ? driving.now : null }); }).catch(e => console.warn('neighbours', e)); }
+// A PROPER GAME OF POOL (poolgame.js): fetched once you're by the clubhouse's table
+let pool = null, poolAsked = false;
+function wakePool() { poolAsked = true; import('./poolgame.js').then(m => { if (!W.dead) pool = game.pool = XM.pool = new m.PoolMatch(game); }).catch(e => console.warn('the pool game', e)); }
 // thrown things hit people (light ones shove, hard ones knock them flat); sweets thrown to Nan are caught and eaten
 function hits() {
   for (let i = items.items.length - 1; i >= 0; i--) {
@@ -710,7 +713,7 @@ function playHere(m) { SEL.test = false; SEL.mode = game.modeId = m; replay(); i
 // (developer mode on a phone or computer: the test room's Nan's Hangry, begun where you're stood. Already in Nan's Hangry: that one does)
 function testHere() { if (SEL.mode === 'hangry') return true; if (SEL.mode === 'fling' || ME === 'joan') return false; if (mode && mode.dispose) mode.dispose(); SEL.test = true; SEL.mode = game.modeId = 'hangry'; mode = window.XM.mode = new Hangry(game); hud.setMode('hangry'); wantStart = false; startMode(); return true; }
 function setPaused(on) { paused = on; if (on && player.reach) player.reach.hide(); if (on && driving) driving.wheel.letGo(true); document.body.classList.toggle('paused', on); hud.pause(on, { where: () => (SEL.test ? '🧪 Test room' : ({ hangry: "🍫 Nan's Hangry", fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode]) + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, headBob: (v) => { if (v != null) { player.headBob = !!v; try { localStorage.setItem('xm_headbob', v ? '1' : '0'); } catch (e) {} } return player.headBob !== false; }, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
-function restartInPlace() { if (fight) fight.stop(true); if (dream) dream.stop(); if (driving) driving.quit(true);      // (out of the car, and all of them back where they live)
+function restartInPlace() { if (fight) fight.stop(true); if (pool) pool.stop(true); if (dream) dream.stop(); if (driving) driving.quit(true);      // (out of the car, and all of them back where they live)
   const t0 = performance.now();
   const xr = renderer.xr.isPresenting; if (mode) mode.dispose(); if (paused) setPaused(false);
   if (xr) for (const h of player.hands) { if (h.heldPart) player.releaseTommy(h); if (h.held) player.release(h, true); } document.getElementById('hud-result').hidden = true;
@@ -938,7 +941,7 @@ function frame(simDt) {
   for (let i = 0; i < cast.length; i++) {
     const a = cast[i].rag; if (a.mode === 'ragdoll' || cast[i].seated) continue;
     const dxp = a.root.x - player.head.x, dzp = a.root.z - player.head.z, dp = Math.hypot(dxp, dzp);
-    if (dp < 0.45 && dp > 1e-3) { a.root.x += dxp / dp * (0.45 - dp); a.root.z += dzp / dp * (0.45 - dp); }
+    if (dp < 0.45 && dp > 1e-3 && !(cast[i].shot && player.flatMode)) { a.root.x += dxp / dp * (0.45 - dp); a.root.z += dzp / dp * (0.45 - dp); }
     if (apart && cast[i] !== dz.c && !cast[i].glide && (dxp * mateX + dzp * mateZ) > 0 && (dxp * mateX + dzp * mateZ) < mateL * mateL) { const s = (dxp * mateZ - dzp * mateX) / mateL, q = 0.52 - Math.abs(s); if (q > 0) { const m = Math.min(q, 2.2 * dt) * (s < 0 ? -1 : 1) / mateL; a.root.x += mateZ * m; a.root.z -= mateX * m; } }
     for (let j = i + 1; j < cast.length; j++) { const b = cast[j].rag; if (b.mode === 'ragdoll' || cast[j].seated) continue;
       const dx = b.root.x - a.root.x, dy = b.root.z - a.root.z, d = Math.hypot(dx, dy);
@@ -959,7 +962,7 @@ function frame(simDt) {
   items.keepUp(); if (loose) loose.keepUp();      // (last of all: nothing's left in the floor)
   setListener(player.head, player.fwd, _b.set(0, 1, 0).applyQuaternion(camera.getWorldQuaternion(_q)));
   if (player.flatMode && (++uiTick % 3 === 0 || simDt != null)) updateTouchUI();      // (the buttons' labels and states: ten-odd times a second is plenty)
-  hud.update(dt, mode); if (bar) bar.update(dt);
+  hud.update(dt, mode); if (bar) bar.update(dt); if (pool) pool.update(dt); else if (!poolAsked && room.park && room.park.club && room.park.club.pool && room.park.club.pool.d < 8) wakePool();
   quality.frame && quality.frame(simDt, false, camera);
   if (stereo && renderer.xr.isPresenting && scene.userData.home) (farCopies || (farCopies = new Far(renderer, scene))).step(player.head, cast);      // (lighter copies of what's in the house, for when you're right across the park: farcopy.js)
   if (xr && APP.ui) APP.ui.late();
@@ -1109,6 +1112,7 @@ async function dispose() {
   tidy('cards', () => { hud.vr = game.vr = null; if (APP.ui && APP.ui.W && APP.ui.W.scene === scene) APP.ui.leave(); });
   tidy('hands', () => { if (carrier && carrier.who) carrier.drop(); if (loose && loose.held) loose.drop(); });
   tidy('fight', () => { if (fight) fight.dispose(); fight = game.fight = null; }); tidy('game', () => mode && mode.dispose && mode.dispose());
+  tidy('pool', () => { if (pool) pool.dispose(); pool = game.pool = null; });
   tidy('neighbours', () => { if (npc) npc.dispose(); npc = game.npc = null; });
   tidy('people', () => { for (const c of cast.splice(0)) tidy(c.id, () => c.dispose()); }); tidy('teddy', () => teddy && teddy.dispose());
   tidy('taps', () => { if (taps) taps.dispose(); taps = game.taps = null; }); tidy('extras', () => { if (extras) extras.dispose(); extras = game.extras = null; }); tidy('tipsy', () => tipsy && tipsy.dispose()); tidy('comfort', () => { if (APP.comfort.on === camera) APP.comfort.takeOff(); }); tidy('bar', () => { if (bar) bar.dispose(); }); tidy('dream', () => { if (dream) dream.dispose(); dream = game.dream = player.claim = null; }); tidy('cars', () => { if (driving) driving.dispose(); document.body.classList.remove('ui-drive'); }); tidy('loose', () => loose && loose.dispose()); tidy('reach', () => player.reach && player.reach.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());
