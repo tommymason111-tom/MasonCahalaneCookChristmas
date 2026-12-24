@@ -1,0 +1,6 @@
+v5 21s console sharper: strips could not be checked
+v5 32s 
+OK  the shower flow | lit tap true held true press on true 1.00 off true | moved 1.00 hot  stays 1.00 | hand in it true | from back tap true true | told: Twist it, or just press
+OK  the shower temp | lit tap true held true press on true 1.00 off true | moved 1.00 hot  stays 1.00 | hand in it true | from back tap true true 
+slowest picture 18.7 over 40 ms 0 of 1176
+v5 32s PROBLEMS 1 warning sharper: strips could not be checked
