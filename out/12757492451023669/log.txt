@@ -1,7 +1,0 @@
-nv_r_t_navend 39s geometries,textures after each 24 goes: 513,331 | 528,349 | 547,359 | 547,358 | 547,359
-nv_r_t_navend 69s dom bc deal:NAN'S
-    
-    🍫  | bc deal:10m20m30m
-    
-    | bc deal sel:🎁 Free RoamNo tim | what-back:⬅ Back | what-next:🎄 Let's go | hud-pause:❚❚ | resume:▶ Back to Nan's | music:🎵 Carols | mute:🔈 Sound | headbob:🚶 Head bob | restart:↻ Restart | menu:🏠 Menu | on:1x | :2x | :3x
-nv_r_t_navend 69s PROBLEMS 1 warning sharper: strips could not be checked
