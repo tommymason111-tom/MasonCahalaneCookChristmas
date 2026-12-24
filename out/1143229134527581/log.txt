@@ -3,3 +3,7 @@ DS 43s extras 1
 DS 43s == dig
 DS 43s {"area":{"x0":-6.15,"x1":10.15,"z0":-13,"z1":-7.715},"wait":52,"left":14,"mode":"follow","spots":[[-1.7,-8.7],[1.5,-8.6],[4.9,-8.8]]}
 DS 46s {"st":[[0,"go/sniff",9.3],[7.7,"look/sniff",6.3],[0,"look/stand",6.1],[0,"go/stand",6.1],[1.3,"go/sniff",5.6],[8.5,"sniff/sniff",0.4],[9.8,"dig/sniff",0.3]],"started":["go","dig",["🐾 | Teddy's onto something! | Follow his nose..."]],"waits":7.7,"dug":9.8,"far":5.2,"end":"dig","H":[5.2,0.01,-8.9]}
+DS 59s {"t":1.4,"name":"Dinosaur bone","told":["🦴 | A DINOSAUR BONE! | It's bigger than he is! Somebody ring the museum"],"top":0.61,"fromTeddy":0.28,"land":[2.21,0],"still":true,"after":[null,"follow",139,false]}
+DS 62s {"names":["Garden gnome 0.45","Dinosaur bone 0.77","Old phone 0.16","Egg timer 0.14","Welly boots 0.36","Screwdriver 0.25","Pirate's treasure 0.38","Football 0.30","Squeaky pudding 0.13","Game controller 0.19","Lipstick 0.10","Toaster 0.31","Enormous sprout 0.14","Present 0.41"],"rest":[0,-0.002,0.007,0,-0.002,0.017,0.002,-0.001,0,0,0,0,-0.001,0],"n":14,"fly":0}
+DS 67s {"clear":{"found":0,"list":15,"had":15,"n":[60,60],"held":false,"hole":false,"scene":16,"mode":"follow","st":null},"go":"go","how":[4.8],"dig":["dig",true],"mid":[null,false,"follow",false,0],"go2":"go","taken":[null,"follow",false],"go3":"go","never":[28,null,"follow"]}
+DS 67s PROBLEMS 1 warning sharper: strips could not be checked
