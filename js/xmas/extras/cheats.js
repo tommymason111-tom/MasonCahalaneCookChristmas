@@ -30,8 +30,13 @@ function button(g, w, h, c, on) {
   g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillText(c.name, x, h * 0.41); g.fillStyle = '#fff'; g.fillText(c.name, x, h * 0.385); arrows(g, c.code, x + h * 0.075, h * 0.71, h * 0.075, 'rgba(255,255,255,0.8)');
   rr(w - pw - h * 0.16, h * 0.28, pw, h * 0.44, h * 0.22); g.fillStyle = on ? '#ffe680' : 'rgba(0,0,0,0.3)'; g.fill(); g.fillStyle = on ? '#3a2400' : '#fff'; g.textAlign = 'center'; g.font = `900 ${h * 0.25}px ${FONT}`; g.fillText(on ? 'ON' : 'OFF', w - pw / 2 - h * 0.16, h * 0.51); }
 
-// his controller: held by its grips, whichever hand it's in
-class Pad extends Held { wrap(M, side) { const o = this.o.off[side], m = this.e.mesh; _a.set(...o).applyQuaternion(m.quaternion); m.position.sub(_a); m.updateMatrixWorld(true); super.wrap(M, side); } }
+// his controller: held by one of its two handles, whichever hand it's in. (Held puts the middle of a thing in your fist: here it's the handle that has to be there, so the
+// controller's moved over by that much, and the drawn hand is put round the handle, turned to go down it: they splay out)
+class Pad extends Held {
+  constructor(E, o) { super(E, o); this.H0 = { left: this.H.left.clone(), right: this.H.right.clone() }; this.off = { left: new THREE.Vector3(), right: new THREE.Vector3() }; this.grip(o.handle); }
+  // out from its middle, down its face, how far behind its face, how far the handle splays (degrees)
+  grip({ out, down, back, splay }) { for (const s of ['left', 'right']) { const k = s === 'left' ? -1 : 1, n = _a.set(0, Math.cos(TILT), Math.sin(TILT)), o = this.off[s].set(k * out, -down * Math.sin(TILT), down * Math.cos(TILT)).addScaledVector(n, -back); this.H[s].makeRotationAxis(n, k * splay * Math.PI / 180).setPosition(o).multiply(this.H0[s]); } }
+  wrap(M, side) { const m = this.e.mesh; m.position.sub(_a.copy(this.off[side]).applyQuaternion(m.quaternion)); m.updateMatrixWorld(true); super.wrap(M, side); } }
 
 export default class Cheats {
   constructor(E) {
@@ -42,7 +47,7 @@ export default class Cheats {
   // (the controller's put where details_more1.js found room for it, once that's been worked out)
   async make() {
     this.asked = true; const s = this.g.padAt, src = things.one('ps5-pad'); if (!src) return; const G = src.geometry.clone(); G.computeBoundingBox(); const b = G.boundingBox, h = b.max.y - b.min.y, w = b.max.x - b.min.x; G.translate(-(b.min.x + b.max.x) / 2, -(b.min.y + b.max.y) / 2, -(b.min.z + b.max.z) / 2); G.rotateX(TILT); const m = new THREE.Mesh(G, src.material); m.position.set(s.x, s.y + h / 2, s.z); m.quaternion.setFromEuler(new THREE.Euler(-TILT, s.ry || 0, 0, 'YXZ')); await this.E.ready(m); if (this.gone) return;
-    const x = w * 0.36, z = (b.max.z - b.min.z) * 0.2; this.pad = new Pad(this.E, { name: "Jimmy's controller", mesh: m, mass: 0.28, at: m.position.toArray(), quat: m.quaternion.clone(), lean: LEAN, off: { right: [x, -z * Math.sin(TILT), z * Math.cos(TILT)], left: [-x, -z * Math.sin(TILT), z * Math.cos(TILT)] }, word: () => (this.up || !this.pad || !this.pad.flat ? ' ' : 'CHEATS'), go: (ray, hand) => this.go(ray, hand), took: (hd) => this.took(hd), left: () => this.left() });
+    this.pad = new Pad(this.E, { name: "Jimmy's controller", mesh: m, mass: 0.28, at: m.position.toArray(), quat: m.quaternion.clone(), lean: LEAN, handle: { out: w * 0.39, down: w * 0.21, back: w * 0.05, splay: 18 }, word: () => (this.up || !this.pad || !this.pad.flat ? ' ' : 'CHEATS'), go: (ray, hand) => this.go(ray, hand), took: (hd) => this.took(hd), left: () => this.left() });
     const e = this.pad.e, use = e.use; e.use = { get word() { const q = use.word; return q === ' ' ? '' : q; }, go: (ray) => use.go(ray) }; const claim = this.p.claim; this.p.claim = (hd, k) => (!this.gone && this.hot >= 0 && hd !== this.h && !hd.isHand) || !!(claim && claim(hd, k)); }
   go(ray, hand) { if (ray) return false; if (hand) { if (this.hot >= 0) this.hit(LIST[this.hot].id, hand); return true; } this.show(true); return true; }
   took(h) { this.h = h; if (this.pad.flat) this.show(true); else this.card(); if (!this.told) { this.told = true; this.E.tell('🎮', "Jimmy's controller!", this.pad.flat ? 'Pick a cheat. Any cheat.' : 'Point at a cheat with your other hand, and pull the trigger.', 3.6); const j = this.g.who && this.g.who('jimmy'); if (j && !j.down && j.rag && j.rag.mesh && this.E.near(j.rag.root.x, j.rag.root.z, 7)) j.say('Oi, is that my controller? ...Go on then.', 2); } }
