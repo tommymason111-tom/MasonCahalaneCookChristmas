@@ -16,3 +16,5 @@ tap_s2 59s beach again true
 tap_s2 60s restart at beach {"before":{"away":true,"selfie":"off","case":"there"},"ms":3,"away":false,"case":"shut","selfie":"off","held":null,"home":[6.46,1.19,-1.31],"cast":[],"out":[],"me":[0.07,2.22,3.61],"start":[0.06799999999999995,3.6149999999999998]}
 tap_s2 60s mid fade [false,true,"going"]
 tap_s2 61s restart mid fade {"before":{"away":false,"selfie":"off","case":"going"},"ms":1,"away":false,"case":"shut","selfie":"off","held":null,"home":[6.46,1.19,-1.31],"cast":["lisa"],"out":[],"me":[0.07,2.22,3.61],"start":[0.06799999999999995,3.6149999999999998]}
+tap_s2 66s closing {"on":true,"after":false,"dark":null,"mine":null,"loose":false,"tap":"(ray, maxDist = 3) => {\n      let best ="}
+tap_s2 66s PROBLEMS 1 warning sharper: strips could not be checked
