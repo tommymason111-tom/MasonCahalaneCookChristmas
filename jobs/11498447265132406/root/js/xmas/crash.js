@@ -25,6 +25,7 @@ const CELL = 8, REACH = CELL * 0.7072 + 3.3, LIVE = 9, HOP = 0.3;
 // the neighbours' cars (their size: dream/stolen.py), and how heavy everybody's is
 const PARKED = { 'pc-car-1': { W: 1.725, L: 3.98, H: 1.455, kg: 1080 }, 'pc-car-2': { W: 1.8, L: 4.5, H: 1.44, kg: 1350 }, 'pc-car-3': { W: 1.86, L: 4.34, H: 1.625, kg: 1550 }, 'pc-car-4': { W: 1.63, L: 3.54, H: 1.495, kg: 940 } }, KG = { captur: 1280, ecosport: 1300, juke: 1250 };
 const kindOf = (id) => PARKED[(id || '').replace('-far', '')] || PARKED['pc-car-1'];
+const YOU = { you: true };
 const kg = (b) => b.crew ? b.C.kg || 1800 : KG[b.id] || (b.C && b.C.kg) || (b.M ? kindOf(b.id).kg : 1200);
 // (Tewkes Road's front gardens, up to and between the houses; and the bungalows further along, that are only drawn: tewkes_street.js. In metres, as they come out)
 const GARDENS = [[-94.6, 94.6, 15.7, 34], [-94.6, -9.95, -1.5, 7], [10.2, 94.6, -1.5, 7]], ALONG = []; for (let x = -88; x <= 88; x += 15.5) if (Math.abs(x) >= 42) { ALONG.push([x, x % 2 ? -5 : -4.4], [x + 6, 26.1]); }
@@ -80,6 +81,8 @@ export class Crash {
       if (up < 1.4) for (const e of Q.C) if (!e.taken && !e.live && !e.gone) { const K = kindOf(e.id); if (lap(x, z, s, c, hw, hl, e, e.x, e.z, e.s, e.c, K.W / 2, K.L / 2)) { H.kind = 'parked'; H.o = null; } } }
     if (up < 1.4) { for (const o of this.live) this.car(b, o, 'loose', x, z, s, c, hw, hl); const me = b.crew ? D.now : null; for (const o of D.cars) if (o !== me && !o.of) this.car(b, o, 'car', x, z, s, c, hw, hl); if (b !== D.now) { const K = this.police(); if (K) for (const o of K) if (o.on && !(b.shove > 0)) this.car(b, o, 'police', x, z, s, c, hw, hl); } }
     if (b.adrift && !b.crew) for (const p of this.g.cast) { const r = p.rag && p.rag.root; if (!r || p.active === false) continue; const dx = r.x - x, dz = r.z - z; if (dx * dx + dz * dz < 9 && round(x, z, s, c, hw, hl, p, r.x, r.z, 0.34)) { H.kind = 'person'; H.o = null; } }
+    // (you, on foot: no car ever moves you, whatever's moving it. It stops short, or against you)
+    if (up < 1.4 && !D.now && b !== D.now) { const p = this.g.player, h = p.head; if (!p.seat && (h.x - x) ** 2 + (h.z - z) ** 2 < 16 && round(x, z, s, c, hw, hl, YOU, h.x, h.z, 0.28)) { H.kind = 'person'; H.o = null; } }
     // (and any that's been shoved out into the open, where the map says there's nothing near)
     if (!near && up < 1.4 && this.shifts) for (const e of this.shifts) if (!e.live && !e.taken && Math.abs(e.x - x) < 5.5 && Math.abs(e.z - z) < 5.5) { const K = kindOf(e.id); if (lap(x, z, s, c, hw, hl, e, e.x, e.z, e.s, e.c, K.W / 2, K.L / 2)) { H.kind = 'parked'; H.o = null; } }
     if (!P || f0 < 3.4 && up < 0.5) this.other(x, z, s, c, hw, hl, Q); return H.kind ? H : null; }
@@ -119,6 +122,7 @@ export class Crash {
     const ax = A.ux + A.w * rz - (B ? B.ux + B.w * qz : 0), az = A.uz - A.w * rx - (B ? B.uz - B.w * qx : 0), vn = ax * nx + az * nz, sp = -vn, tx = -nz, tz = nx, vt = ax * tx + az * tz;
     const rn = rz * nx - rx * nz, qn = qz * nx - qx * nz, rt = rz * tx - rx * tz, qt = qz * tx - qx * tz;
     if (!o) { const g = this.over.gives(kind, t, px, pz); if (g) { const j = Math.max(0, sp) / (1 / m + rn * rn / I + 1 / g.kg); this.push(A, m, I, nx * j, nz * j, rx, rz, 0.5); this.save(b, A); this.over.fell(g, t, px, pz, nx, nz, A, b); if (sp > 0.4 && g.how !== 'nothing') this.thump(b, g.sound, Math.max(j / m, Math.min(1.7, sp * 0.13)), 0, px, pz, nx, nz, x, z, ry, null, sp); return true; } }
+    if (t === YOU && this.hitYou) this.hitYou(b, sp);      // (cops.js: a knock on your health)
     if (vn >= -1e-4) return false; const K = 1 / m + rn * rn / I + (B ? 1 / M + qn * qn / J : 0), T = 1 / m + rt * rt / I + (B ? 1 / M + qt * qt / J : 0), soft = kind === 'edge' || kind === 'ground', e = sp < 0.9 || kind === 'person' ? 0 : soft ? 0.07 : 0.17, j = Math.min((1 + e) * sp, sp + 4) / K, mu = soft ? 0.2 : B ? 0.32 : 0.38, jt = clamp(-vt / T, -mu * j, mu * j), jx = nx * j + tx * jt, jz = nz * j + tz * jt;
     this.push(A, m, I, jx, jz, rx, rz, xr ? 0.3 : me ? 0.62 : 0.85); { const q = xr ? 0.85 : 2.8; A.w = clamp(A.w, -q, q); } this.save(b, A); if (B) { this.push(B, M, J, -jx, -jz, qx, qz, 0.85); B.w = clamp(B.w, -3.2, 3.2); this.drift(o); this.save(o, B); }
     if (kind !== 'person') this.thump(b, soft ? 'soft' : kind, j / m, vt, px, pz, nx, nz, x, z, ry, o, sp); return false; }
@@ -128,7 +132,8 @@ export class Crash {
   slide(b, dt) { if (b.crew || !(b.kx || b.kz || b.kw)) return; const free = !!b.adrift, sp = Math.hypot(b.kx, b.kz), n = Math.min(5, Math.max(1, Math.ceil(Math.max(sp, Math.abs(b.kw || 0) * 2) * dt / HOP))), d = dt / n; for (let i = 0; i < n; i++) { if (!(b.kx || b.kz || b.kw)) break; const x = b.x + b.kx * d, z = b.z + b.kz * d, ry = b.ry + b.kw * d; if (!free && b.v && b.kw) { const A = this.load(b, SA); b.ry += b.kw * d; this.save(b, A); b.ry -= b.kw * d; }      // (turned round while it's going: it carries on the way it was going, not the way it points)
         if (this.into(b, x, z, ry) < 0.004) { b.x = x; b.z = z; b.ry = turnTo(ry); } else this.meet(b, x, z, ry, d); }
     // the tyres: they grip across, and (with nobody in it, the handbrake's on) drag along
-    const s = Math.sin(b.ry), c = Math.cos(b.ry); let f = b.kx * s + b.kz * c, l = b.kx * c - b.kz * s; const ease = (v, a, k) => { v *= Math.exp(-k * dt); return Math.abs(v) <= a * dt ? 0 : v - Math.sign(v) * a * dt; }; f = ease(f, free ? 3.6 : 6, free ? 0.15 : 2); l = ease(l, free ? 5.5 : 8, free ? 0.35 : 2.4); b.kw = ease(b.kw, free ? 1.6 : 1.4, free ? 0.9 : 3.4); b.kx = f * s + l * c; b.kz = f * c - l * s; }
+    // (slip: seconds of hardly any grip, after something a lot heavier than you: dream/heat_van.js)
+    const s = Math.sin(b.ry), c = Math.cos(b.ry), g = b.slip > 0 ? 0.4 : 1; if (b.slip > 0) b.slip -= dt; let f = b.kx * s + b.kz * c, l = b.kx * c - b.kz * s; const ease = (v, a, k) => { a *= g; k *= g; v *= Math.exp(-k * dt); return Math.abs(v) <= a * dt ? 0 : v - Math.sign(v) * a * dt; }; f = ease(f, free ? 3.6 : 6, free ? 0.15 : 2); l = ease(l, free ? 5.5 : 8, free ? 0.35 : 2.4); b.kw = ease(b.kw, free ? 1.6 : 1.4, free ? 0.9 : 3.4); b.kx = f * s + l * c; b.kz = f * c - l * s; }
   // letting off, it still slows itself in time for what's coming; foot down, it's up to you
   eases(want, v) { return Math.abs(want) < Math.abs(v) - 0.4; }
   get dazed() { return this.daze > 0; }
