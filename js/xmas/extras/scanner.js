@@ -11,7 +11,7 @@ import { PRICES, KEPT, MORE, cellOf, uvOf, drawSheet } from './scanner_prices.js
 
 // where she left it: [x, the top it's lying on, z, which way it points]. (Sandy Bay: by the sink. Tewkes Road: by the bread bin, under what it says about her staff discount)
 const SPOT = { sandybay: [1.43, 1.5795, -4.60, -1.2], tewkes: [-1.83, 0.9198, -7.90, 2.75] };
-const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _o = V(), _d = V(), _a = V(), _b = V(), _n = V(), _x = V(), _y = V(), _e = V(), _q = new THREE.Quaternion(), ray = new THREE.Ray(), HIT = { d: 0, nx: 0, ny: 0, nz: 0 }, UP = V(0, 1, 0), rnd = (a, b) => a + Math.random() * (b - a), pick = (L, was) => { let x; do x = L[Math.floor(Math.random() * L.length)]; while (L.length > 1 && x === was); return x; };
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), _o = V(), _d = V(), _a = V(), _b = V(), _n = V(), _x = V(), _y = V(), _e = V(), _box = new THREE.Box3(), _q = new THREE.Quaternion(), ray = new THREE.Ray(), HIT = { d: 0, nx: 0, ny: 0, nz: 0 }, UP = V(0, 1, 0), rnd = (a, b) => a + Math.random() * (b - a), pick = (L, was) => { let x; do x = L[Math.floor(Math.random() * L.length)]; while (L.length > 1 && x === was); return x; };
 const FAR = 9, GAP = 0.3, LOOSE = 14;      // (as far as it reaches; how quickly it'll go again; how many stickers there can be on the walls and in the air)
 const SOUND = {      // (a till's beep and the label coming out; it landing; and everybody done)
   beep: (t, p) => { t(2350, 0, 0.085, 0.085); t(4700, 0, 0.085, 0.02, 'sine'); p(0.03, 0.06, 2600, 1.5, 0.35); p(0.085, 0.03, 900, 2, 0.4); },
@@ -51,7 +51,9 @@ export default class Scanner {
       for (const [m, n, w] of LINKS) { const u = P[m].body.position, v = P[n].body.position; _x.set(u.x, u.y, u.z); _y.set(v.x, v.y, v.z); const q2 = ray.distanceSqToSegment(_x, _y, _e); near(c, _b.subVectors(_e, o).dot(d), Math.sqrt(q2) - w); } }
     return best ? { c: best, d: bd } : null; }
   // how far off the first wall or door is
-  wall(o, d) { let w = FAR; const S = this.g.solid; HIT.d = 0; if (S && S.done && S.hits(o, _b.copy(o).add(d), FAR, HIT)) w = HIT.d; ray.origin.copy(o); ray.direction.copy(d); for (const q of this.g.room.doors || []) if (q.rayHit) { const t = q.rayHit(ray); if (t < w) { w = t; HIT.d = 0; } } return w; }
+  wall(o, d) { let w = FAR; const S = this.g.solid; HIT.d = 0; if (S && S.done && S.hits(o, _b.copy(o).add(d), FAR, HIT)) w = HIT.d; ray.origin.copy(o); ray.direction.copy(d); const t = this.door(ray, w); if (t < w) { w = t; HIT.d = 0; } return w; }
+  // how far off the first door is (only if the line really meets that door: some of them answer for one right across the house, as main.js's doorBetween knows)
+  door(r, far) { for (const q of this.g.room.doors || []) { if (!q.rayHit) continue; const t = q.rayHit(r); if (!(t < far)) continue; if (q.group) { _box.setFromObject(q.group).expandByScalar(0.12); if (!_box.containsPoint(r.at(t, _e))) continue; } far = t; } return far; }
   // the line it's pointed along: a screen, from your eyes through the middle of it; the headset, out of the front of it
   line(o, d) { const p = this.g.player; if (this.held.flat) { p.camera.getWorldPosition(o); if (this.held.lookT > 0) d.subVectors(this.held.look, o).normalize(); else p.camera.getWorldDirection(d); } else { o.set(...NOSE).applyMatrix4(this.mesh.matrixWorld); d.set(0, 0, -1).transformDirection(this.mesh.matrixWorld); } }
   // ---------------- the trigger
@@ -59,7 +61,7 @@ export default class Scanner {
     if (!this.mode) return false; const td = this.g.teddy;
     if (r) { _o.copy(r.origin); _d.copy(r.direction); } else this.line(_o, _d); let w = this.wall(_o, _d); const nx = HIT.nx, ny = HIT.ny, nz = HIT.nz, flatWall = HIT.d > 0; const P = this.who(_o, _d, r ? 0.1 : 0.09), wT = td && td.rayHit ? (ray.origin.copy(_o), ray.direction.copy(_d), td.rayHit(ray)) : Infinity, hit = P && P.d < w + 0.12 ? P : null, dog = wT < w + 0.05 && !(hit && hit.d < wT);
     // (a tap that's on something else, a mug or a door, near enough to be meant for that)
-    if (r && !hit && !dog) { for (const q of this.g.room.doors || []) if (q.rayHit && q.rayHit(r) < 3) return false; const l = this.E.o.loose.rayHit(r, Math.min(3, w)); if (l) return false; for (const it of this.g.items.items) if (!it.heldBy && !it.dead && r.distanceSqToPoint(it.pos) < (it.radius + 0.05) ** 2 && it.pos.distanceTo(r.origin) < 3) return false; }
+    if (r && !hit && !dog) { if (this.door(r, 3) < 3) return false; const l = this.E.o.loose.rayHit(r, Math.min(3, w)); if (l) return false; for (const it of this.g.items.items) if (!it.heldBy && !it.dead && r.distanceSqToPoint(it.pos) < (it.radius + 0.05) ** 2 && it.pos.distanceTo(r.origin) < 3) return false; }
     if (this.cool > 0) return true; this.cool = GAP; this.flash = 1; this.held.kick = 1; this.held.buzz(0.75, 45); noise(null, SOUND.beep);
     const end = _a.copy(_o).addScaledVector(_d, hit ? hit.d : dog ? wT : w).clone(); if (r) { this.held.lookAt(end); this.held.place(this.held.h); } const from = _x.set(...NOSE).applyMatrix4(this.mesh.matrixWorld).clone();
     if (hit) this.price(hit.c, _o, _d, from); else if (dog) this.throw({ kind: 'dog', cell: cellOf.teddy, from, to: end }); else { const n = V(nx, ny, nz); if (n.lengthSq() < 1e-9) n.copy(_d).negate(); n.normalize(); const cell = Math.random() < 0.5 ? cellOf.wall0 : cellOf.wall1; showOn(this.mesh.geometry, cell); this.throw({ kind: flatWall && w < FAR - 0.01 ? 'wall' : 'miss', cell, from, to: end, n }); }

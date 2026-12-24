@@ -32,9 +32,11 @@ export class Held {
     const e = this.e, p = this.p, h = e.heldBy || (this.L.held === e ? FLAT : null);
     if (h !== this.h) { this.free(); if (this.h && !h) { this.h = null; this.o.left && this.o.left(); } if (h) { const s = e.snap; this.h = h; this.k = 0; this.was = !!h.sel; this.from.p.copy(s ? s.p : e.mesh.position); this.from.q.copy(s ? s.q : e.mesh.quaternion); this.o.took && this.o.took(h); } }
     if (!h) return; if (this.E.calm) { this.home(); return; }
-    this.sq = !!h.sq; const down = !!h.sel; if (!h.isHand && h !== FLAT) { if (down && !this.was && this.ready) this.o.go(null, h); this.was = down; }
+    this.sq = !!h.sq; const down = !!h.sel;
     this.kick *= Math.exp(-dt * 14); this.pull += ((down || this.kick > 0.3 ? 1 : 0) - this.pull) * Math.min(1, dt * 26); this.k = Math.min(1, this.k + dt / 0.18); this.pose.index = CURL.index + 0.16 * this.pull;
     this.lookT -= dt; this.place(h);
+    // (the trigger, once it's pointed where your hand is: loose.js has only just held it its own way, and a shot from there went into the floor)
+    if (!h.isHand && h !== FLAT) { if (down && !this.was && this.ready) this.o.go(null, h); this.was = down; }
   }
   // where it is: in the middle of your fist, pointed where your hand is (a screen: at whatever's in the middle of it)
   place(h) {
