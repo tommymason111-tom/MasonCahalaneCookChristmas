@@ -1,0 +1,18 @@
+pgX 76s jimmy ready 7.85,6.08
+jimmy 0 L -0.25,0.048 R -1.09,0.08 gap 0.00 head 1.51
+jimmy 1 L -0.49,0.052 R -1.16,0.012 gap 0.00 head 1.50
+jimmy 2 L -0.23,0.032 R -1.11,0.091 gap 0.00 head 1.50
+joan ready 9.77,10.01
+joan 0 L -0.26,0.035 R -1.17,0.037 gap 0.00 head 1.31
+joan 1 L -0.66,0.041 R -1.23,0.04 gap 0.00 head 1.31
+joan 2 L -0.29,0.013 R -1.03,0.03 gap 0.00 head 1.31
+charli ready 9.78,9.99
+charli 0 L -0.27,0.032 R -1.15,0.043 gap 0.00 head 1.44
+charli 1 L -0.55,0.029 R -1.2,0.01 gap 0.00 head 1.43
+charli 2 L -0.29,0.023 R -1.08,0.039 gap 0.00 head 1.44
+michael ready 9.77,9.98
+michael 0 L -0.28,0.045 R -1.08,0.066 gap 0.00 head 1.48
+michael 1 L -0.52,0.056 R -1.17,0.027 gap 0.00 head 1.46
+michael 2 L -0.29,0.035 R -0.98,0.094 gap 0.18 head 1.45
+pgX 76s errors 0
+pgX 76s no errors
