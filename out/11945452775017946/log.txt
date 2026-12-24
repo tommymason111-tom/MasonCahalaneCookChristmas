@@ -1,0 +1,2 @@
+m20qu 31s 0 sandybay geo 509 tex 316 prog 158 heap 56.8 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 3 + 0)
+m20qu 128s 1 tewkes geo 565 tex 313 prog 260 heap 60.2 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 226 + 4)

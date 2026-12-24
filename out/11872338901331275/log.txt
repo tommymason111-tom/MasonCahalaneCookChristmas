@@ -1,2 +1,0 @@
-W4 15s kind 7 h0.505 (1.74, 1.90) yaw 1.57 | tommy bob -0.196 shift 0.025
-W4 15s no errors
