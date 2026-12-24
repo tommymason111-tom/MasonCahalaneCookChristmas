@@ -1,0 +1,27 @@
+pgL 47s 
+  here: club here true hooked true me true
+michael down over it after 343 stick false shown false
+buttons ▶ Back to Nan's|🎵 Carols|🔈 Sound|🚶 Head bob|↻ Restart|🏠 Menu
+STARTED AGAIN: as they were shot  stay  crouch 0 at Nan's true state idle life none game false npc off false busyHands false on false score false card 
+stick shown true
+a bit later: at Nan's true idle talk
+  here: club here true hooked true me true
+jimmy 288
+OFF A LONG WAY: as they were shot  stay  crouch 0 at Nan's true state idle life none game false npc off false busyHands false on false score false card 
+at Nan's myself: club near false
+  here: club here true hooked true me true
+jimmy 278
+knocked over: down false stage aim
+played it after 56 frames; down false st told
+asked true Carry on|Start this one again|Pack up
+packed up: leaving 1
+PACKED UP: as they were shot  stay  crouch 0 at Nan's true state idle life none game false npc off false busyHands false on false score false card false
+sophie 310 on true st them You,Sophie aim
+sat at the bar end 40 s: game true ended after -1 d 16.5
+out on the terrace 420 false
+two of us:  swap true 
+stopped false false turn 
+michael 310
+pgL 53s switched away {"cards":false,"score":false,"poolgo":false,"pool":false}
+pgL 53s page errors 0
+pgL 53s PROBLEMS 1 warning sharper: strips could not be checked

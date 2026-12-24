@@ -1,2 +1,0 @@
-mt-quest-sandybay-3 33s FAILED page.waitForFunction: Target crashed 
-mt-quest-sandybay-3 33s PROBLEMS 1 CRASH
