@@ -1,1 +1,7 @@
 SHOVEvrold 32s ready [true,true]
+SHOVEvrold 73s started true,true
+SHOVEvrold 80s shove side {"carried":1.55,"fastest":10.2,"mostInOnePicture":10.21,"viewTurned":"0 deg","fastestTurn":"0 deg/s","speed":"0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 7.2 5.2 3.6 2.3 1.3 0.5 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0","into":0}
+SHOVEvrold 85s shove side off-centre {"carried":1.53,"fastest":7.3,"mostInOnePicture":6.9,"viewTurned":"-11.2 deg","fastestTurn":"49 deg/s","speed":"0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 7.3 4.8 3.7 2.6 1.6 0.7 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0","into":0}
+SHOVEvrold 90s shove behind {"carried":11.8,"fastest":11.4,"mostInOnePicture":11.38,"viewTurned":"0 deg","fastestTurn":"0 deg/s","speed":"0.0 0.0 0.0 0.0 0.0 0.0 7.5 7.2 7.0 6.8 6.7 6.5 6.3 6.1 5.9 5.7 5.6 5.4 5.2 5.0 4.8 4.6 4.5 4.3 4.1 3.9 3.7 3.5 3.4 3.2 3.0 2.8 2.6 2.4 2.3 2.1","into":0}
+SHOVEvrold 96s shove front {"carried":11.8,"fastest":11.4,"mostInOnePicture":11.38,"viewTurned":"0 deg","fastestTurn":"0 deg/s","speed":"0.0 0.0 0.0 0.0 0.0 0.0 7.5 7.2 7.0 6.8 6.7 6.5 6.3 6.1 5.9 5.7 5.6 5.4 5.2 5.0 4.8 4.6 4.5 4.3 4.1 3.9 3.7 3.5 3.4 3.2 3.0 2.8 2.6 2.4 2.3 2.1","into":0}
+SHOVEvrold 97s PROBLEMS 1 warning sharper: strips could not be checked
