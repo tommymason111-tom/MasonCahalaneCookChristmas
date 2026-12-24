@@ -1,0 +1,49 @@
+TT 17s visit 1: ready at 7752 ms, pressed 1195 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 12 MB, in the 8 s after 304 MB, longest step 150 ms, over 60: 6, longest task 358
+TT 17s    +2081 ms: 104 ms step, sent nothing big
+TT 17s    +2229 ms: 150 ms step, sent nothing big
+TT 17s    +4291 ms: 82 ms step, sent nothing big
+TT 17s    +4394 ms: 140 ms step, sent nothing big
+TT 17s    +6714 ms: 62 ms step, sent nothing big
+TT 17s    +6802 ms: 145 ms step, sent nothing big
+TT 17s    came in, after the press: lisa 2.4, joan 4.6, charli 7.0
+TT 17s    T      place 0, paced 207, sent 224, paced 244, sent 258, paced 278, sent 294, mips 321
+TT 17s    T      place 0, paced 148, sent 168, paced 457, sent 475, paced 501, sent 517, mips 541
+TT 17s    T lisa @10163: settled 0, compiled 3, MADE 246, sent 865, made 865, in 1013
+TT 17s    T      place 0, paced 121, sent 137, paced 165, sent 180, mips 200
+TT 17s    T      place 0, paced 106, sent 120, paced 147, sent 160, mips 182
+TT 17s    T joan @12591: settled 0, compiled 1, MADE 138, sent 383, made 383, in 750
+TT 17s    T      place 0, paced 151, sent 166, paced 188, sent 202, paced 222, sent 237, mips 258
+TT 17s    T      place 0, paced 157, sent 172, paced 195, sent 209, paced 440, sent 453, mips 476
+TT 17s    T charli @14923: settled 0, compiled 1, MADE 188, sent 738, made 738, in 825
+TT 17s    T      place 0, paced 100, sent 115, paced 141, sent 157, mips 182
+TT 17s    marks {"photos":4292,"ready":7752,"family":7827,"in-lisa":7828,"in-joan":10166,"in-charli":12592,"in-karen":14924,"in-paul":17024}
+TT 34s visit 2: ready at 6756 ms, pressed 1050 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 140 MB, in the 8 s after 420 MB, longest step 139 ms, over 60: 5, longest task 362
+TT 34s    +8 ms: 72 ms step, sent nothing big
+TT 34s    +2270 ms: 139 ms step, sent nothing big
+TT 34s    +3972 ms: 136 ms step, sent nothing big
+TT 34s    +5888 ms: 117 ms step, sent nothing big
+TT 34s    +8148 ms: 90 ms step, sent nothing big
+TT 34s    came in, after the press: lisa -0.2, joan 0.6, charli 1.6, karen 2.4, paul 4.0, michael 5.9, sophie 8.1
+TT 34s    T      place 0, paced 217, sent 262, mips 262
+TT 34s    T      place 0, paced 264, sent 307, mips 307
+TT 34s    T lisa @6993: settled 0, compiled 3, MADE 282, sent 572, made 572, in 634
+TT 34s    T      place 0, paced 143, sent 173, mips 173
+TT 34s    T      place 0, paced 205, sent 222, paced 266, sent 282, mips 358
+TT 34s    T joan @7628: settled 0, compiled 1, MADE 145, sent 532, made 532, in 591
+TT 34s    T      place 0, paced 185, sent 203, paced 233, sent 247, paced 604, sent 621, mips 651
+TT 34s    T      place 0, paced 161, sent 176, paced 214, sent 228, paced 302, sent 318, mips 427
+TT 34s    T charli @8219: settled 0, compiled 1, MADE 204, sent 1083, made 1084, in 1205
+TT 34s    T      place 0, paced 149, sent 167, paced 291, sent 308, mips 359
+TT 34s    T      place 0, paced 128, sent 141, paced 166, sent 182, mips 223
+TT 34s    T karen @9423: settled 0, compiled 1, MADE 170, sent 583, made 583, in 652
+TT 34s    T      place 0, paced 171, sent 186, paced 212, sent 226, paced 254, sent 267, mips 297
+TT 34s    T      place 0, paced 146, sent 161, paced 459, sent 474, paced 503, sent 517, mips 548
+TT 34s    T paul @10849: settled 0, compiled 1, MADE 171, sent 846, made 846, in 929
+TT 34s    T      place 0, paced 108, sent 129, paced 156, sent 170, mips 193
+TT 34s    T      place 0, paced 104, sent 118, paced 152, sent 166, mips 193
+TT 34s    T michael @12980: settled 0, compiled 1, MADE 156, sent 387, made 387, in 713
+TT 34s    T      place 0, paced 107, sent 121, paced 151, sent 165, mips 192
+TT 34s    T      place 0, paced 121, sent 137, paced 174, sent 188, mips 212
+TT 34s    T sophie @15225: settled 0, compiled 1, MADE 149, sent 405, made 405, in 724
+TT 34s    marks {"photos":4218,"ready":6756,"family":6874,"in-lisa":6875,"in-joan":6996,"in-charli":7565,"in-karen":7803,"in-paul":8024,"in-michael":10850,"in-sophie":12981,"in-jimmy":15226}
+TT 34s no errors
