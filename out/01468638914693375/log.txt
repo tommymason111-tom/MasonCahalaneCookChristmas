@@ -1,1 +1,4 @@
 XR 41s started
+XR 47s 1 star: cars 1 calls 258 | 102 pictures, own middle 21.9 1in20 45 worst 67,63,62,57,47; gaps 111,101,96,93,88
+XR 53s 2 stars: block off cars 2 calls 274 | 125 pictures, own middle 23.2 1in20 48 worst 93,86,55,55,55; gaps 120,113,82,80,80
+XR 61s 3 stars: block on heli off cars 5 calls 292 | 139 pictures, own middle 30.1 1in20 59 worst 72,65,64,61,59; gaps 131,114,106,105,105
