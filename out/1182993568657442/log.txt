@@ -1,0 +1,28 @@
+k_bar 9s console sharper: strips could not be checked
+k_bar 10s console sharper: strips could not be checked
+k_bar 12s up {"near":true,"state":"here","ms":4013,"meshes":48,"at":[9,0],"y":1.59}
+k_bar 15s espressomartini {"secs":20.9,"steps":8,"jobs":22,"done":true,"held":"barDrink_stem","full":0.86,"on":["beans"],"cubes":false,"layers":["#3a1c0e","#dcb988f"]}
+k_bar 16s   drunk {"lev":[0.86,0.86,0.86,0.86,0.86,0.86],"dead":true,"left":0,"hand":null}
+k_bar 18s mojito {"secs":16.7,"steps":8,"jobs":22,"done":true,"held":"barDrink_w36","full":0.77,"on":["mint","limewedge","straw"],"cubes":true,"layers":["#cfe59a"]}
+k_bar 19s   drunk {"lev":[0.77,0.77,0.77,0.77,0.77,0.77],"dead":true,"left":0,"hand":null}
+k_bar 20s snowball {"secs":12.7,"steps":7,"jobs":16,"done":true,"held":"barDrink_w36","full":0.8,"on":["cherry"],"cubes":true,"layers":["#fbdc6e","#fff2c0f"]}
+k_bar 21s   drunk {"lev":[0.8,0.8,0.8,0.8,0.8,0.8],"dead":true,"left":0,"hand":null}
+k_bar 23s pinacolada {"secs":18.3,"steps":8,"jobs":22,"done":true,"held":"barDrink_w36","full":0.86,"on":["pinewedge","umbrella"],"cubes":false,"layers":["#fff0b4","#fffbe2f"]}
+k_bar 24s   drunk {"lev":[0.86,0.86,0.86,0.86,0.86,0.86],"dead":true,"left":0,"hand":null}
+k_bar 26s daiquiri {"secs":17.3,"steps":8,"jobs":21,"done":true,"held":"barDrink_w36","full":0.86,"on":["strawberry"],"cubes":false,"layers":["#e2324c","#ff8a98f"]}
+k_bar 27s   drunk {"lev":[0.86,0.86,0.86,0.86,0.86,0.86],"dead":true,"left":0,"hand":null}
+k_bar 28s sunrise {"secs":12.5,"steps":6,"jobs":16,"done":true,"held":"barDrink_w36","full":0.91,"on":["orangeslice","cherry"],"cubes":true,"layers":["#d0102a","#ffa21e"]}
+k_bar 29s   drunk {"lev":[0.91,0.91,0.91,0.91,0.91,0.91],"dead":true,"left":0,"hand":null}
+k_bar 30s gandt {"secs":11,"steps":6,"jobs":14,"done":true,"held":"barDrink_stem","full":0.66,"on":["lemonslice"],"cubes":true,"layers":["#f0f7f2"]}
+k_bar 31s   drunk {"lev":[0.66,0.66,0.66,0.66,0.66,0.66],"dead":true,"left":0,"hand":null}
+k_bar 32s shirley {"secs":11.5,"steps":6,"jobs":16,"done":true,"held":"barDrink_w36","full":0.74,"on":["limeslice","cherry"],"cubes":true,"layers":["#e8506a"]}
+k_bar 33s   drunk {"lev":[0.74,0.74,0.74,0.74,0.74,0.74],"dead":true,"left":0,"hand":null}
+k_bar 35s latte {"secs":16.9,"steps":6,"jobs":15,"done":true,"held":"barDrink_w36","full":0.86,"on":[],"cubes":false,"layers":["#c08c60","#fff3ddf"]}
+k_bar 36s   drunk {"lev":[0.86,0.86,0.86,0.86,0.86,0.86],"dead":true,"left":0,"hand":null}
+k_bar 38s hotchocolate {"secs":16.8,"steps":7,"jobs":17,"done":true,"held":"barDrink_w41","full":0.8,"on":["whip","mallows"],"cubes":false,"layers":["#6a3a20","#9a6a4af"]}
+k_bar 39s   drunk {"lev":[0.8,0.8,0.8,0.8,0.8,0.8],"dead":true,"left":0,"hand":null}
+k_bar 40s tea {"secs":13.5,"steps":6,"jobs":17,"done":true,"held":"barDrink_w41","full":0.77,"on":[],"cubes":false,"layers":["#c98a52"]}
+k_bar 41s   drunk {"lev":[0.77,0.77,0.77,0.77,0.77,0.77],"dead":true,"left":0,"hand":null}
+k_bar 42s mulledwine {"secs":12.6,"steps":6,"jobs":13,"done":true,"held":"barDrink_w36","full":0.84,"on":["orangeslice","cinnamon"],"cubes":false,"layers":["#5e0a1c"]}
+k_bar 43s   drunk {"lev":[0.84,0.84,0.84,0.84,0.84,0.84],"dead":true,"left":0,"hand":null}
+k_bar 43s PROBLEMS 2 warning sharper: strips could not be checked
