@@ -2,3 +2,13 @@ mem-quest-tewkes-hangry-again 46s 0 {"MB":51.3,"buf":189.7,"els":4184,"jsl":141,
 mem-quest-tewkes-hangry-again 50s 1 {"MB":53,"buf":189.9,"els":4185,"jsl":143,"geo":603,"tex":325,"bodies":97,"joints":0,"items":30,"nodes":2903,"ls":38,"iv":3,"prog":133}
 mem-quest-tewkes-hangry-again 53s 2 {"MB":53.4,"buf":190.4,"els":4185,"jsl":143,"geo":603,"tex":327,"bodies":97,"joints":0,"items":30,"nodes":2904,"ls":38,"iv":3,"prog":133}
 mem-quest-tewkes-hangry-again 56s 3 {"MB":54,"buf":190.7,"els":4185,"jsl":143,"geo":603,"tex":327,"bodies":97,"joints":0,"items":30,"nodes":2903,"ls":38,"iv":3,"prog":133}
+mem-quest-tewkes-hangry-again 58s 4 {"MB":54.1,"buf":191,"els":4186,"jsl":145,"geo":603,"tex":327,"bodies":97,"joints":0,"items":30,"nodes":2908,"ls":38,"iv":3,"prog":133}
+mem-quest-tewkes-hangry-again 61s 5 {"MB":54.4,"buf":191.4,"els":4187,"jsl":147,"geo":603,"tex":327,"bodies":97,"joints":0,"items":29,"nodes":2905,"ls":38,"iv":3,"prog":133}
+mem-quest-tewkes-hangry-again 64s 6 {"MB":54.7,"buf":191.4,"els":4188,"jsl":149,"geo":603,"tex":327,"bodies":97,"joints":0,"items":29,"nodes":2905,"ls":38,"iv":3,"prog":133}
+mem-quest-tewkes-hangry-again 68s 7 {"MB":54.8,"buf":191.5,"els":4188,"jsl":149,"geo":603,"tex":327,"bodies":97,"joints":0,"items":30,"nodes":2908,"ls":38,"iv":3,"prog":133}
+mem-quest-tewkes-hangry-again 71s 8 {"MB":55,"buf":191.8,"els":4189,"jsl":151,"geo":603,"tex":327,"bodies":97,"joints":0,"items":30,"nodes":2908,"ls":38,"iv":3,"prog":133}
+mem-quest-tewkes-hangry-again 74s 9 {"MB":55.5,"buf":192,"els":4189,"jsl":151,"geo":603,"tex":327,"bodies":97,"joints":0,"items":30,"nodes":2908,"ls":38,"iv":3,"prog":133}
+mem-quest-tewkes-hangry-again 78s 10 {"MB":55.4,"buf":192.1,"els":4189,"jsl":151,"geo":603,"tex":327,"bodies":97,"joints":0,"items":30,"nodes":2908,"ls":38,"iv":3,"prog":133}
+mem-quest-tewkes-hangry-again 78s again: heap 53 > 55.4 MB, buffers 189.9 > 192.1, geo 603 > 603, tex 325 > 327, bodies 97 > 97, listeners 143 > 151, elements 4185 > 4189, over 9
+mem-quest-tewkes-hangry-again 78s scene: Group 58>59, Sprite (hid) 51>50, Sprite 4>5, Group (hid) 49>50
+mem-quest-tewkes-hangry-again 78s no errors
