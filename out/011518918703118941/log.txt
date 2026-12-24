@@ -1,0 +1,6 @@
+nx_vr 16s in
+nx_vr 17s start [2.85,2.25,-0.75]
+nx_vr 20s lid {"tilt":0.82,"at":"lid","dist":0.064,"stuck":true,"lidHeld":"chlid","popAtMm":60,"pulses":4,"lidOff":0.267,"n":82}
+nx_vr 21s lid back on {"over":true,"shut":true,"lidGone":true,"lids":0}
+nx_vr 22s squeeze + twist {"stuck":true,"twistRad":0.72,"held":null,"lids":1}
+nx_vr 24s a sweet {"n":82,"at":"sweet","held":"minihero","n2":81,"eaten":true,"after":0,"wrap":1}
