@@ -15,3 +15,7 @@ over_tewkes_quest 30s tall things 270 run and jumped at 1662 times {"house":270}
 over_tewkes_quest 30s tall worst {"side":0.13,"up":0.09,"at":["-0.0","-11.5","0.00","0.14","0.090"],"sat":["-5.65","-4.02","0.50","0.00","at a house 2.40"]}
 over_tewkes_quest 32s indoors: jumps 80 highest 0.53 pictures 3399 with your eyes through a ceiling or a lintel 0
 over_tewkes_quest 32s roof worst {"side":0.045,"up":0.059,"at":["-5.3","-13.8","0.00","0.00","-0.059"],"sat":["3.93","-10.63","0.37","0.00","indoors"]}
+over_tewkes_quest 42s random walks 210 jumps 811 stuck 0 ended up stood on a table 0
+over_tewkes_quest 42s random worst {"side":0.096,"up":0.066,"at":["-4.3","-17.1","0.00","0.12","0.066"],"sat":["-1.76","10.96","0.00","0.00","random 168"]}
+over_tewkes_quest 42s finished over,on,tall,roof,random,tallwalk,dbg,spot
+over_tewkes_quest 42s no errors
