@@ -1,0 +1,8 @@
+chof1 47s 10 START krakow
+48 END krakow
+80 START shed
+110 END shed
+{"looks":469,"chose":2,"started":2}
+sat 69% of the time
+lisa too far off 467; sophie too far off 467; jimmy too far off 467; charli FREE 443; karen FREE 414; michael sat(soon) life sit 386; paul sat(soon) life sit 264; joan sat(soon) life sit 229; joan too far off 168; paul too far off 134; joan sat life sit 35; michael too far off 31; karen sat life sit 28; michael  walk life sit aside 26; paul  idle life talk 24; michael FREE 20; joan  idle life follow aside 20; paul  walk life sit aside 14; karen  idle life talk 10; karen cg_facepalm idle life talk 9; charli  idle life talk 7; joan  walk life follow aside 6; paul wallTap idle life wall 5; paul cg_chin idle life talk 5; paul cg_wheel idle life talk 5; charli cg_facepalm idle life talk 5; charli cg_size idle life talk 5; charli cg_giggle idle life talk 4; paul laugh idle life talk 4; karen cg_fingers idle life talk 4
+chof1 47s no errors
