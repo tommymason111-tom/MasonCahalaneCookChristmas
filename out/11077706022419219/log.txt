@@ -1,1 +1,4 @@
 PICB 14s start ["on","jimmy,lisa,sophie,charli","lisa 1.7,joan 2.8,charli 2.3,karen 4.1,paul 15.2,michael 6.5,sophie 1.7,jimmy 3.0","6.60,2.22,-2.40"]
+PICB 50s pics lisa_thr0 lisa_thr1 lisa_thr2 lisa_thr3 lisa_thr4 jimmy_thr0 lisa_thr5 jimmy_thr1 lisa_thr6 got_jimmy charli_thr0 charli_thr1 charli_thr2 charli_thr3 charli_thr4 view1 duck_jimmy hide_jimmy wide1 view2 wide2 wide3 karen_wipe
+PICB 50s res {"info":"jimmy done hide1 [\"6.2\",\"-0.4\",false] | lisa done hide0 [\"8.3\",\"0.1\",false] | sophie done hide0 [\"8.5\",\"-3.5\",false] | charli done hide0 [\"7.6\",\"1.3\",false]","throws":29,"res":"Top shot: Lisa, 8 hits. Charli got you 4 times!","maxLoose":10,"max":"16.4 on,go,go,go,go","avg":"0.108","on":false}
+PICB 50s no errors
