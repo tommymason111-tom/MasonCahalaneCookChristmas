@@ -1,0 +1,124 @@
+BIS3 163s round 1: took 132 s, out of the car 0, knocks 16
+BIS3 294s round 2: took 132 s, out of the car 0, knocks 21
+BIS3 294s 
+way round 3818 m, flat, knocking things off so nothing's in the way
+the suitcase ready 4.6 s after the timing began, in the stood part
+stood: pictures 1149 middle 8.3 95% 16.1 99% 47.3 over 20: 40 over 40: 14 over 100: 2 LONGEST 180 116 94 70 68 67
+getting in: pictures 141 middle 8.6 95% 14.4 99% 49.7 over 20: 6 over 40: 2 over 100: 1 LONGEST 127 50 24 22 22 21
+round 1: pictures 7897 middle 8.7 95% 15.0 99% 18.7 over 20: 45 over 40: 2 over 100: 0 LONGEST 82 56 38 36 32 31
+round 2: pictures 7885 middle 9.4 95% 15.7 99% 19.4 over 20: 57 over 40: 5 over 100: 0 LONGEST 53 43 42 41 40 39
+LATE stood: nearest bit of park missing none within 100 m; buildings missing within 100 m 0.0 s; the clubhouse inside missing while it could be seen 0.0 s  (there 0.0 s)
+LATE getting in: nearest bit of park missing none within 100 m; buildings missing within 100 m 0.0 s; the clubhouse inside missing while it could be seen 0.0 s  (there 0.0 s)
+LATE round 1: nearest bit of park missing none within 100 m; buildings missing within 100 m 0.0 s; the clubhouse inside missing while it could be seen 0.0 s  (there 4.5 s)
+LATE round 2: nearest bit of park missing none within 100 m; buildings missing within 100 m 0.0 s; the clubhouse inside missing while it could be seen 0.0 s  (there 4.5 s)
+longest pieces between two step()s:
+  44 ms (1) Module.beach beach_shapes.js 219:253 < Beach.load beach.js 28:36
+  36 ms (2) ClubInside.fetch clubin.js 116:117
+  9 ms (1) ClubInside.fetch clubin.js 117:488
+  7 ms (1) things beach_shapes.js 117:560 < Module.beach beach_shapes.js 218:152
+BIS3 295s stood #15  94 ms (game 88, drawing 7, on the side 0) textures 0 shapes 0 shaders 0 heap -4.3 
+      handed over: 14 shape again by drawing 1.75 MB; 1 astc by sharper sharper.js 32 < sharpen famtex.js 84 0.40 MB  
+      itself: 72 findLedges details_find.js:97, 4 (anon) details.js:71, 3 (program), 3 (anon) details_find.js:96, 2 idx details_core.js:40, 2 e.<computed>
+      in all: 91 tick main.js:187, 85 work2 details.js:107, 85 work details.js:106, 85 update details.js:122, 76 D.kept details.js:70, 76 ledges details_find.js:96, 76 buildMore3 details_more3.js:26, 73 findLedges details_find.js:97, 7 render look.js:136, 7 X.look.render, 4 R.renderBufferDirect
+BIS3 295s stood #17  46 ms (game 34, drawing 12, on the side 0) textures 0 shapes 4 shaders 0 heap 30.7 
+      handed over: 13 shape again by drawing 1.63 MB; 3 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.63 MB 
+      first drawn 4: 0.3 SM  Mesh/MeshLambertMaterial ; 0.1 S  Mesh/things ; 0.0 SM  Mesh/MeshLambertMaterial ; 0.0 S  Mesh/things 
+      itself: 9 inBath details_more1.js:44, 4 D.map.place.inside details_more1.js:51, 4 place details_core.js:154, 2 (anon) details_core.js:146, 2 update three.module.js:13833, 2 clamp three.module.js:328, 2 (anon) details_more2.js:92, 2 uniform1fv, 2 fits details_core.js:138
+      in all: 46 tick main.js:187, 30 J details.js:95, 30 work2 details.js:107, 30 work details.js:106, 30 update details.js:122, 24 spot details_more1.js:47, 22 place details_core.js:154, 14 D.map.place.inside details_more1.js:51, 12 render look.js:136, 12 X.look.render, 9 inBath details_more1.js:44, 6 R.renderBufferDirect, 5 base quality.js:502, 5 sm.render quality.js:503, 5 fits details_core.js:138
+BIS3 295s stood #21  48 ms (game 30, drawing 18, on the side 0) textures 1 shapes 2 shaders 2 heap -24.7 
+      handed over: 2 shader by drawing; 4 astc by sharper sharper.js 32 < sharpen famtex.js 84 1.93 MB; 11 shape again by drawing 1.38 MB; 3 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.63 MB; 1 picture by drawing 0.25 MB 
+      first drawn 2: 12.5 SM  Mesh/ShaderMaterial tex+1 SHADER ; 0.1 SM  Mesh/MeshLambertMaterial 
+      itself: 19 (anon) details_25.js:318, 11 getProgramParameter, 3 ownTex details_core.js:357
+      in all: 47 tick main.js:187, 25 update details.js:122, 25 J details.js:95, 25 work2 details.js:107, 25 work details.js:106, 23 condensation details_25.js:283, 23 ownTex details_core.js:357, 23 mistTex details_25.js:316, 18 render look.js:136, 18 X.look.render, 14 R.renderBufferDirect, 11 getProgramParameter
+BIS3 295s stood #22  47 ms (game 22, drawing 25, on the side 0) textures 1 shapes 4 shaders 2 heap 4.1 
+      handed over: 4 shader by drawing; 5 astc by sharper sharper.js 32 < sharpen famtex.js 84 2.41 MB; 10 shape again by drawing 1.25 MB; 3 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.63 MB; 2 picture by drawing 0.31 MB 
+      first drawn 5: 11.3 SM  Mesh/MeshPhongMaterial SHADER ; 3.5 SM  Mesh/ShaderMaterial tex+1 SHADER ; 2.2 SM  Mesh/MeshBasicMaterial ; 0.2 SM  Mesh/things ; 0.1 M  Mesh/MeshBasicMaterial 
+      itself: 15 getProgramParameter, 5 measureText, 3 place details_core.js:154, 2 wrapping details_25.js:459, 2 update details.js:122
+      in all: 47 tick main.js:187, 25 render look.js:136, 25 X.look.render, 20 R.renderBufferDirect, 19 update details.js:122, 16 J details.js:95, 16 work2 details.js:107, 16 work details.js:106, 15 getProgramParameter, 10 wrapping details_25.js:459, 6 drippingTap details_25.js:329, 5 place details_core.js:154, 5 measureText, 5 rect details_core.js:240, 5 print details_25.js:49, 5 textCard details_25.js:50
+BIS3 295s stood #24  49 ms (game 42, drawing 7, on the side 0) textures 0 shapes 1 shaders 0 heap 9.8 
+      handed over: 5 shader by drawing; 7 astc by sharper sharper.js 32 < sharpen famtex.js 84 3.39 MB; 10 shape again by drawing 1.25 MB; 3 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.63 MB; 4 picture by drawing 0.56 MB 
+      first drawn 1: 0.1 S  Mesh/things 
+      itself: 17 wallRay details_core.js:167, 6 intersectTriangle three.module.js:5858, 3 wallClear details_core.js:181, 3 (idle), 2 cardStrings details_25b.js:66
+      in all: 49 tick main.js:187, 39 J details.js:95, 39 work2 details.js:107, 39 work details.js:106, 39 update details.js:122, 36 cardStrings details_25b.js:66, 26 wallClear details_core.js:181, 25 wallRay details_core.js:167, 7 render look.js:136, 7 X.look.render, 5 makeString details_25b.js:83, 4 R.renderBufferDirect, 3 rect details_core.js:240, 3 print details_25.js:49
+BIS3 295s stood #25  68 ms (game 60, drawing 8, on the side 0) textures 0 shapes 0 shaders 0 heap 5.5 
+      handed over: 5 shader by drawing; 8 astc by sharper sharper.js 32 < sharpen famtex.js 84 3.88 MB; 10 shape again by drawing 1.25 MB; 3 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.63 MB; 4 picture by drawing 0.56 MB  
+      itself: 41 findLedges details_find.js:97, 7 raised details_find.js:99, 2 (program)
+      in all: 67 tick main.js:187, 53 cat details_25b.js:142, 53 J details.js:95, 53 work2 details.js:107, 53 work details.js:106, 53 update details.js:122, 51 ledges details_find.js:96, 50 D.kept details.js:70, 50 findLedges details_find.js:97, 9 render look.js:136, 9 X.look.render, 7 raised details_find.js:99, 6 R.renderBufferDirect, 3 update character.js:480
+BIS3 295s stood #26  116 ms (game 109, drawing 7, on the side 0) textures 0 shapes 6 shaders 0 heap 3.1 
+      handed over: 5 shader by drawing; 9 astc by sharper sharper.js 32 < sharpen famtex.js 84 4.37 MB; 9 shape again by drawing 1.13 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.60 MB; 4 picture by drawing 0.56 MB 
+      first drawn 6: 0.1 S  Mesh/things ; 0.0 S  Mesh/things ; 0.0 S  Mesh/things ; 0.0 S  Mesh/things ; 0.0 S  Mesh/things ; 0.0 S  Mesh/things 
+      itself: 37 (anon) details_find.js:169, 13 fromBufferAttribute three.module.js:4645, 11 traverse three.module.js:7759, 10 applyMatrix4 three.module.js:4207, 4 getX three.module.js:10190, 3 _computeIntersections three.module.js:11871, 3 (idle), 2 setFromBufferAttribute three.module.js:4728, 2 findSkyline details_find.js:166
+      in all: 114 tick main.js:187, 104 update details.js:122, 101 J details.js:95, 101 work2 details.js:107, 101 work details.js:106, 94 chimneys details_25b.js:323, 81 D.kept details.js:70, 81 skyline details_find.js:161, 80 findSkyline details_find.js:166, 12 onHomes details_25b.js:315, 7 render look.js:136, 7 X.look.render, 4 R.renderBufferDirect
+BIS3 295s stood #43  67 ms (game 8, drawing 45, on the side 14) textures 1 shapes 7 shaders 0 heap 6.6 
+      handed over: 3 picture by drawing 16.19 MB; 3 shader by drawing; 10 astc by sharper sharper.js 32 < sharpen famtex.js 84 4.77 MB; 15 shape again by drawing 1.88 MB; 14 shape by drawing 1.82 MB 
+      first drawn 7: 0.2 S details things Mesh/things ; 0.1 S details things Mesh/things ; 0.1 S details tx:all Mesh/MeshLambertMaterial ; 0.0 S details vc:all Mesh/MeshLambertMaterial ; 0.0 S details things Mesh/things ; 0.0 S details things Mesh/things ; 0.0 S details things Mesh/things: glass 
+      itself: 37 texSubImage2D, 10 put, 9 (anon) piccache.js:107, 2 setFromBufferAttribute three.module.js:4728
+      in all: 52 tick main.js:187, 44 render look.js:136, 44 X.look.render, 39 R.renderBufferDirect, 37 P.<computed>, 37 gl.<computed> chipload.js:18, 37 texSubImage2D, 10 put, 5 work2 details.js:107, 5 work details.js:106, 5 update details.js:122, 4 steps details_core.js:308, 3 mergeGeometries BufferGeometryUtils.js:107
+BIS3 295s stood #73  50 ms (game 44, drawing 6, on the side 0) textures 11 shapes 6 shaders 0 heap 3.9 
+      handed over: 13 shader by drawing; 21 shape by drawing 2.56 MB; 12 astc by drawing 2.49 MB; 18 shape again by drawing 2.25 MB; 3 picture by drawing 1.75 MB; 1 astc by sharper sharper.js 32 < sharpen famtex.js 84 0.34 MB; 1 shape again by go details_25b.js 493 0.13 MB 
+      first drawn 10: 14.1 SM  SkinnedMesh/MeshLambertMaterial tex+3 ; 10.2 SM  SkinnedMesh/MeshLambertMaterial tex+3 ; 4.3 SM  SkinnedMesh/MeshLambertMaterial tex+3 ; 0.1 S park>park ground Mesh/park ; 0.0 S park ground Mesh/park ; 0.0 S  Mesh/things ; 0.0 M  Mesh/MeshBasicMaterial 
+      itself: 16 getProgramParameter, 4 who, 3 drawBuffers three.module.js:23249, 2 setProgram three.module.js:30647, 2 update three.module.js:17944
+      in all: 50 tick main.js:187, 40 update details.js:122, 39 go details_25b.js:491, 35 R.renderBufferDirect, 16 getProgramParameter, 6 render look.js:136, 6 X.look.render, 4 who, 4 P.<computed>
+BIS3 295s stood #77  70 ms (game 46, drawing 7, on the side 17) textures 13 shapes 25 shaders 0 heap 7 
+      handed over: 6 shader by drawing; 44 shape by drawing 5.82 MB; 9 picture by drawing 5.38 MB; 23 astc by drawing 4.94 MB; 14 shape again by drawing 1.75 MB; 1 astc by sharper sharper.js 32 < sharpen famtex.js 84 0.49 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.40 MB 
+      first drawn 45: 14.8 SM the tiny mince pie>the note Mesh/MeshLambertMaterial ; 2.5 SM  SkinnedMesh/MeshLambertMaterial tex+3 ; 2.2 M  Sprite/SpriteMaterial tex+1 ; 2.2 M  Sprite/SpriteMaterial tex+1 ; 2.1 SM  SkinnedMesh/MeshLambertMaterial tex+1 ; 2.0 SM  SkinnedMesh/MeshLambertMaterial tex+1 ; 1.6 SM  SkinnedMesh/MeshLambertMaterial tex+2 
+      itself: 17 getProgramParameter, 4 who, 4 setProgram three.module.js:30647, 3 texSubImage2D, 2 setValue three.module.js:19350, 2 updateMatrixWorld three.module.js:7811
+      in all: 51 tick main.js:187, 40 R.renderBufferDirect, 40 update details.js:122, 39 go details_25b.js:491, 17 getProgramParameter, 8 P.<computed>, 7 render look.js:136, 7 X.look.render, 7 gl.<computed> chipload.js:18, 4 who
+BIS3 295s stood #158  46 ms (game 4, drawing 7, on the side 35) textures 0 shapes 0 shaders 0 heap 0.6 
+      handed over: 1 shader by drawing; 17 shape again by drawing 2.13 MB; 2 astc by sharper sharper.js 32 < sharpen famtex.js 84 0.74 MB  
+      itself: 2 (program)
+      in all: 10 tick main.js:187, 7 render look.js:136, 7 X.look.render
+BIS3 295s stood #223  49 ms (game 6, drawing 26, on the side 17) textures 2 shapes 7 shaders 3 heap 1.1 
+      handed over: 10 shader by drawing; 6 picture by drawing 4.25 MB; 16 shape again by drawing 2.00 MB; 3 shape by drawing 1.72 MB; 2 astc by sharper sharper.js 32 < sharpen famtex.js 84 0.89 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.28 MB 
+      first drawn 7: 5.3 SM Charli's suitcase> Mesh/MeshLambertMaterial tex+1 ; 2.6 SM Charli's suitcase> Mesh/MeshBasicMaterial tex+1 ; 0.1 S Charli's suitcase> Mesh/MeshLambertMaterial ; 0.0 S Charli's suitcase> Mesh/MeshDepthMaterial ; 0.0 S Charli's suitcase> Mesh/MeshDepthMaterial ; 0.0 S Charli's suitcase> Mesh/MeshDepthMaterial ; 0.0 SM Charli's suitcase>spilt sand Mesh/MeshLambertMaterial 
+      itself: 32 cells beach_shapes.js:27, 13 getProgramParameter, 12 (idle), 11 sand beach_shapes.js:129, 10 v leap_shape.js:30, 9 bumps beach_shapes.js:25, 7 sandPicture beach_shapes.js:28, 6 beach beach_shapes.js:216, 6 (anon) leap_shape.js:7
+      in all: 98 beach beach_shapes.js:216, 50 load beach.js:27, 46 load suitcase.js:23, 41 seaPicture beach_shapes.js:29, 32 cells beach_shapes.js:27, 32 tick main.js:187, 29 further beach_shapes.js:109, 26 render look.js:136, 26 X.look.render, 24 sandPicture beach_shapes.js:28, 23 things beach_shapes.js:115, 20 R.renderBufferDirect, 18 bush beach_shapes.js:98, 16 bumps beach_shapes.js:25, 15 sand beach_shapes.js:129, 15 palm beach_shapes.js:61
+BIS3 295s stood #224  180 ms (game 5, drawing 9, on the side 166) textures 0 shapes 0 shaders 0 heap 1.7 
+      handed over: 5 shader by drawing; 1 picture by drawing 2.00 MB; 6 shape again by drawing 0.75 MB  
+      itself: 4 createOscillator
+      in all: 14 tick main.js:187, 9 render look.js:136, 9 X.look.render, 5 R.renderBufferDirect, 4 createOscillator, 4 bell carols.js:34, 4 update carols.js:23, 3 base quality.js:502, 3 sm.render quality.js:503
+BIS3 295s stood #691  48 ms (game 2, drawing 7, on the side 39) textures 0 shapes 0 shaders 0 heap 23 
+      handed over: 32 astc by Module.sharpen park_mat.js 189 < Park.sharpen park.js 287 8.94 MB; 18 shape again by drawing 2.25 MB  
+      itself: 24 list park_builds.js:53, 13 shape park_builds.js:54, 3 (anon) park_builds.js:41, 2 (program)
+      in all: 37 shape park_builds.js:54, 24 list park_builds.js:53, 8 tick main.js:187, 6 render look.js:136, 6 X.look.render
+BIS3 295s getting in #11  127 ms (game 33, drawing 23, on the side 72) textures 2 shapes 14 shaders 0 heap 10 
+      handed over: 3 picture by drawing 2.37 MB; 14 shape again by drawing 1.75 MB; 17 shape by drawing 1.38 MB 
+      first drawn 31: 3.8 SM car captur>sat nav Mesh/MeshBasicMaterial tex+1 ; 3.2 SM car captur>turbo lever> Mesh/MeshStandardMaterial ; 2.7 SM car captur>turbo lever> Mesh/MeshBasicMaterial tex+1 ; 0.4 SM car captur> Mesh/MeshBasicMaterial ; 0.3 S park>park: mown grass Mesh/park ; 0.2 S car captur> Mesh/things ; 0.1 SM car captur>turbo lever> Mesh/MeshStandardMaterial 
+      itself: 5 texSubImage2D, 4 getProgramParameter, 3 (program), 3 getBoundingClientRect, 3 who, 3 (idle), 2 look park.js:206
+      in all: 54 tick main.js:187, 22 render look.js:136, 22 X.look.render, 19 update drive.js:182, 19 D.update, 13 R.renderBufferDirect, 9 P.<computed>, 9 update satnav.js:167, 9 gl.<computed> chipload.js:18, 7 update crash.js:191, 6 stand satnav.js:85, 5 update park.js:193, 5 P.update, 5 room.update sandybay.js:1434, 5 room.update sandybay_garden.js:121, 5 texSubImage2D
+BIS3 295s getting in #15  50 ms (game 20, drawing 30, on the side 0) textures 0 shapes 3 shaders 4 heap 4.6 
+      handed over: 4 shader by drawing; 3 picture by drawing 2.37 MB; 25 shape by drawing 2.09 MB; 12 shape again by drawing 1.50 MB 
+      first drawn 3: 21.1 SM knocked over Mesh/park: lamp glass ; 0.2 S park hedges Mesh/park ; 0.2 S knocked over Mesh/park 
+      itself: 22 getProgramParameter, 7 ahead crash_over.js:152, 5 inn crash_over.js:153, 3 (idle)
+      in all: 51 tick main.js:187, 30 render look.js:136, 30 X.look.render, 27 R.renderBufferDirect, 22 getProgramParameter, 19 update crash.js:191, 19 update drive.js:182, 19 D.update, 13 update crash_over.js:145, 12 ahead crash_over.js:152, 7 warm crash.js:204, 5 pick crash_fx.js:96, 5 inn crash_over.js:153, 5 at crash_fx.js:97, 4 renderer.compileAsync main.js:124
+BIS3 295s round 1 #538 -232,11 v 32 coming 0/0 82 ms (game 4, drawing 21, on the side 58) textures 0 shapes 3 shaders 1 heap 7.4 
+      handed over: 1 shader by drawing; 17 shape again by drawing 2.04 MB; 6 shape by drawing 1.52 MB; 10 picture by drawing 0.75 MB 
+      first drawn 3: 12.4 SM park>park: pool near>park: pool water Mesh/park: pool water SHADER ; 0.3 S park>park: pool near Mesh/park ; 0.1 S park>park: pool near>park: pool signs Mesh/park: signs 
+      itself: 17 shape clubin.js:89, 11 getProgramParameter, 8 fetch clubin.js:114, 3 bytes clubin.js:90
+      in all: 31 fetch clubin.js:114, 24 tick main.js:187, 21 shape clubin.js:89, 20 render look.js:136, 20 X.look.render, 16 R.renderBufferDirect, 11 getProgramParameter, 3 bytes clubin.js:90
+BIS3 295s round 1 #1325 -289,5 v 8 coming 0/0 56 ms (game 4, drawing 6, on the side 46) textures 0 shapes 0 shaders 0 heap 23.7 
+      handed over: 22 shape again by drawing 2.49 MB; 20 picture by drawing 1.51 MB; 1 shape by drawing 0.05 MB  
+      itself: 46 (anon) s0:-1, 3 (program)
+      in all: 9 tick main.js:187, 6 render look.js:136, 6 X.look.render, 4 R.renderBufferDirect
+BIS3 295s round 2 #539 -232,11 v 33 coming 2/0 53 ms (game 3, drawing 5, on the side 44) textures 0 shapes 0 shaders 0 heap 20.7 
+      handed over: 17 shape again by drawing 2.04 MB; 10 picture by drawing 0.75 MB  
+      itself: 18 shape clubin.js:89
+      in all: 22 fetch clubin.js:114, 19 shape clubin.js:89, 9 tick main.js:187, 6 render look.js:136, 6 X.look.render
+BIS3 295s round 2 #1335 -288,5 v 6 coming 0/0 42 ms (game 6, drawing 8, on the side 28) textures 0 shapes 0 shaders 0 heap 19.2 
+      handed over: 20 shape again by drawing 2.24 MB; 14 picture by drawing 0.88 MB 
+      first drawn 1: 0.1 S park>park: numbers Mesh/MeshDepthMaterial 
+      itself: 31 (anon) s0:-1, 2 grass park.js:225, 2 Response
+      in all: 14 tick main.js:187, 8 render look.js:136, 8 X.look.render, 5 R.renderBufferDirect, 3 look park.js:206, 3 update park.js:193, 3 P.update, 3 room.update sandybay.js:1434, 3 room.update sandybay_garden.js:121
+BIS3 295s round 2 #4364 140,341 v 40 coming 0/0 43 ms (game 32, drawing 11, on the side 0) textures 0 shapes 0 shaders 0 heap 0.9 
+      handed over: 18 shape again by drawing 2.25 MB; 1 picture by drawing 0.47 MB; 6 shape by drawing 0.34 MB  
+      itself: 12 Rig.hemStep rig.js:961, 4 (anon) ragdoll.js:1942, 3 tick life.js:157, 3 copy three.module.js:4066, 2 (program)
+      in all: 42 tick main.js:187, 27 update character.js:480, 27 updateCast main.js:875, 19 sync ragdoll.js:1919, 13 update rig.js:916, 13 F.update motion.js:282, 12 Rig.hemStep rig.js:961, 11 render look.js:136, 11 X.look.render, 7 R.renderBufferDirect
+BIS3 295s round 2 #4367 140,338 v 40 coming 0/0 40 ms (game 28, drawing 12, on the side 0) textures 0 shapes 0 shaders 0 heap 0.6 
+      handed over: 16 shape again by drawing 2.00 MB; 2 picture by drawing 0.94 MB; 6 shape by drawing 0.34 MB  
+      itself: 7 Rig.hemStep rig.js:961, 3 update three.module.js:13833, 2 setFromRotationMatrix three.module.js:6967, 2 angleTo three.module.js:3683, 2 ev gait.js:71, 2 personalityPose squad.js:712, 2 sub three.module.js:4116, 2 (program)
+      in all: 40 tick main.js:187, 25 updateCast main.js:875, 25 update character.js:480, 17 sync ragdoll.js:1919, 14 F.update motion.js:282, 13 update rig.js:916, 12 render look.js:136, 12 X.look.render, 10 Rig.hemStep rig.js:961, 7 R.renderBufferDirect, 4 setIdlePose character.js:321, 3 update gait.js:176
+BIS3 295s round 2 #4369 141,336 v 40 coming 0/0 41 ms (game 5, drawing 36, on the side 0) textures 0 shapes 0 shaders 0 heap 0.6 
+      handed over: 15 shape again by drawing 1.88 MB; 2 picture by drawing 0.94 MB  
+      itself: 8 setProgram three.module.js:30647, 5 bindVertexArray, 3 (anon) perf.js:216, 2 bindBuffer, 2 copy three.module.js:8882, 2 setValue three.module.js:19240, 2 disable three.module.js:23208
+      in all: 41 tick main.js:187, 36 render look.js:136, 36 X.look.render, 26 R.renderBufferDirect, 5 bindVertexArray, 5 sm.render quality.js:503, 4 base quality.js:502
+BIS3 295s no errors
