@@ -1,2 +1,19 @@
 bingovr 21s SAYS sharper: strips could not be checked
 bingovr 35s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":14973}
+bingovr 105s 
+word null
+over ["bingo","bingo"] null
+state play against Clive
+a wrong one false true
+a late one true
+over: won false after 22 calls 69 s; a line at 13 dabs 8 paints 33
+15 Young and keen / 6 Half a dozen / 20 One score / 23 The Lord's my shepherd / 90 Top of the shop / 49 PC / 46 Up to tricks / 25 Christmas Day! / 12 One dozen / 30 Flirty thirty / 77 Sunset strip / 82 Straight on through
+again play 0
+a thousand games: won 651 calls each 21.6 about 71 s
+lost over false
+walked off poster false
+reset poster false
+left 0
+SAID Bingo! Press to play
+bingovr 105s errors 0
+bingovr 105s PROBLEMS 1 warning sharper: strips could not be checked
