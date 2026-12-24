@@ -1,3 +1,0 @@
-hp4 9s before: hand in the house? 0, hand ready false
-hp4 24s in: Group < Group < PerspectiveCamera < Group < Scene
-hp4 24s no errors
