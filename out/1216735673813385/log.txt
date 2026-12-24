@@ -1,0 +1,28 @@
+raw20 27s 0 sandybay geo 550 tex 335 prog 150 heap 56.6 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 2 + 0)
+raw20 27s    weighs (MB): browser 231, zygote 135, gpu-process 2583, utility 261, renderer 2441, free 10526
+raw20 113s 1 tewkes geo 610 tex 338 prog 258 heap 60.4 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 224 + 4)
+raw20 113s    weighs (MB): browser 266, zygote 136, gpu-process 2379, utility 281, renderer 2289, free 10905
+raw20 180s 2 sandybay geo 526 tex 348 prog 268 heap 65.6 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 233 + 5)
+raw20 180s    weighs (MB): browser 274, zygote 136, gpu-process 2733, utility 328, renderer 2451, free 10175
+raw20 252s 3 tewkes geo 569 tex 338 prog 261 heap 63.6 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 224 + 4)
+raw20 252s    weighs (MB): browser 277, zygote 136, gpu-process 2310, utility 343, renderer 2332, free 10804
+raw20 314s 4 sandybay geo 526 tex 350 prog 267 heap 67.8 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 235 + 5)
+raw20 314s    weighs (MB): browser 278, zygote 136, gpu-process 2730, utility 344, renderer 2478, free 10226
+raw20 385s 5 tewkes geo 574 tex 334 prog 260 heap 65.0 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 220 + 4)
+raw20 385s    weighs (MB): browser 273, zygote 136, gpu-process 2265, utility 344, renderer 2256, free 11012
+raw20 446s 6 sandybay geo 530 tex 351 prog 268 heap 69.2 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 236 + 5)
+raw20 446s    weighs (MB): browser 278, zygote 136, gpu-process 2725, utility 345, renderer 2465, free 10294
+raw20 520s 7 tewkes geo 575 tex 337 prog 261 heap 66.3 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 223 + 4)
+raw20 520s    weighs (MB): browser 277, zygote 136, gpu-process 2311, utility 345, renderer 2270, free 10854
+raw20 586s 8 sandybay geo 530 tex 351 prog 267 heap 70.0 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 236 + 5)
+raw20 586s    weighs (MB): browser 279, zygote 136, gpu-process 2729, utility 346, renderer 2411, free 10350
+raw20 664s 9 tewkes geo 575 tex 336 prog 261 heap 67.8 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 222 + 4)
+raw20 664s    weighs (MB): browser 277, zygote 136, gpu-process 2309, utility 345, renderer 2275, free 10964
+raw20 730s 10 sandybay geo 530 tex 352 prog 268 heap 71.3 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 237 + 5)
+raw20 730s    weighs (MB): browser 280, zygote 136, gpu-process 2727, utility 347, renderer 2453, free 10313
+raw20 812s 11 tewkes geo 573 tex 333 prog 261 heap 68.1 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 219 + 4)
+raw20 812s    weighs (MB): browser 278, zygote 136, gpu-process 2305, utility 346, renderer 2285, free 10933
+raw20 881s 12 sandybay geo 527 tex 351 prog 267 heap 71.7 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 236 + 5)
+raw20 881s    weighs (MB): browser 280, zygote 136, gpu-process 2726, utility 346, renderer 2432, free 10317
+raw20 962s 13 tewkes geo 577 tex 340 prog 261 heap 68.9 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 226 + 4)
+raw20 962s    weighs (MB): browser 278, zygote 136, gpu-process 2306, utility 345, renderer 2307, free 10895
