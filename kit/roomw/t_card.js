@@ -1,0 +1,4 @@
+// is the card there? args: ok (code's been typed in), locked, path
+const L = require('./lib.js');
+module.exports = async ({ ctx, fresh, url, log, args }) => { const [ok, locked, path = ''] = args; if (locked === '1') await ctx.addInitScript(() => { try { localStorage.setItem('xm_dev_locked', '1'); } catch (e) {} }); const pg = await L.hall(ctx, fresh, url, { ok: ok === '1', path });
+  const ids = () => pg.evaluate(() => K.things().map(t => t.it ? t.it.id : 'back').join()); log('start', await pg.evaluate(() => location.pathname), await ids()); if (ok !== '1' && !path) await L.shot(pg, 'hall_start_without'); await pg.evaluate(async () => { await K.press('play'); await K.w(700); await K.press('tommy'); await K.w(700); await K.press('sandybay'); await K.w(700); }); log('what', await ids()); };

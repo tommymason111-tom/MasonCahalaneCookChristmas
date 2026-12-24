@@ -1,0 +1,2 @@
+cd /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/show
+for q in "iphone sf 375x553" "iphone sg 375x667"; do set -- $q; echo "== $q"; TO=280 DEV=$1 bash /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/crew.sh nodraw /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/sw/d-show t_show_page.js pg $2 $3 2>&1 | grep -v "^pg [0-9]*s on true" ; done; echo ALLDONE

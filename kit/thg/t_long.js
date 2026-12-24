@@ -1,0 +1,2 @@
+const kit = require('../floorw/kit2.js');
+module.exports = async (o) => { const pg = await kit.open({ ...o, place: 'sandybay' }); o.log(await pg.evaluate(() => XM.cast.map(c => c.id + ' dress ' + c.dress + ' skirt ' + !!(c.rag.def && c.rag.def.skirt) + ' ' + Object.keys(c.rag).filter(k => /skirt/i.test(k)).map(k => k + '=' + (typeof c.rag[k] === 'object' && c.rag[k] ? 'obj' : c.rag[k])).join(' ')).join('\n'))); };
