@@ -1,5 +1,0 @@
-chofc 35s 
-{}
-sat 69% of the time
-
-chofc 35s no errors
