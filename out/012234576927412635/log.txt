@@ -1,0 +1,57 @@
+b_q3 11s in
+b_q3 21s 10 1899 10738 704 25
+b_q3 31s 20 3687 14374 2 -8
+b_q3 41s 30 5475 17950 706 27
+b_q3 51s 40 7272 21552 -10 6
+b_q3 62s 50 9066 25148 -15 14
+b_q3 72s 60 10794 28616 3 14
+b_q3 72s profile 59057 5289
+b_q3 73s got 10806 28640
+b_q3 73s computer 128.7 ms, tewkes, in after 4.7 s, pictures 10047 in 60 s, everyone in true, steps over 50: 14, over 100: 0, longest 83, longest gap 94, ended at 4,14
+b_q3 73s +0s 55ms sent 0.2MB shaders 0
+b_q3 73s      25 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q3 73s      10 onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902 > render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998
+b_q3 73s      10 (program) :0
+b_q3 73s +0.3s 54ms sent 1.8MB shaders 0
+b_q3 73s      21 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q3 73s      14 (program) :0
+b_q3 73s      8 onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902 > render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998
+b_q3 73s +1.1s 58ms sent 0.1MB shaders 0
+b_q3 73s      29 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q3 73s      10 (program) :0
+b_q3 73s      8 onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902 > render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998
+b_q3 73s +2.1s 79ms sent 0.1MB shaders 0
+b_q3 73s      54 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q3 73s      15 onDeviceFrame __iwer.js:6134 > onAnimationFrame three.module.js:13612 > onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902
+b_q3 73s +2.8s 71ms sent 0.1MB shaders 0
+b_q3 73s      47 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q3 73s      14 onDeviceFrame __iwer.js:6134 > onAnimationFrame three.module.js:13612 > onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902
+b_q3 73s +3.2s 58ms sent 0MB shaders 0
+b_q3 73s      33 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q3 73s      13 (program) :0
+b_q3 73s      12 onDeviceFrame __iwer.js:6134 > onAnimationFrame three.module.js:13612 > onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902
+b_q3 73s +3.7s 81ms sent 0MB shaders 1
+b_q3 73s      42 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q3 73s      16 onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902 > render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998
+b_q3 73s      12 (program) :0
+b_q3 73s +4s 83ms sent 1.6MB shaders 0
+b_q3 73s      20 renderScene three.module.js:30298 > renderObjects three.module.js:30446 > renderObject three.module.js:30469 > renderer.renderBufferDirect stereo.js:69 > WebGLRenderer.renderBufferDirect three.module.js:29609 > setProgram three.module.js:30647
+b_q3 73s      19 (program) :0
+b_q3 73s      12 leave away.js:59 > here wardrobe.js:31 > here wardrobe.js:68 > tell extras.js:39 > tell popup.js:55 > show popup.js:58
+b_q3 73s +4.2s 58ms sent 0MB shaders 0
+b_q3 73s      35 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q3 73s      12 (program) :0
+b_q3 73s +4.8s 68ms sent 0MB shaders 6
+b_q3 73s      54 (program) :0
+b_q3 73s +5.2s 77ms sent 0MB shaders 0
+b_q3 73s      64 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q3 73s +5.9s 83ms sent 0MB shaders 0
+b_q3 73s      64 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q3 73s +6.6s 71ms sent 0.1MB shaders 0
+b_q3 73s      48 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q3 73s      14 onDeviceFrame __iwer.js:6134 > onAnimationFrame three.module.js:13612 > onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902
+b_q3 73s +10s 73ms sent 0MB shaders 0
+b_q3 73s      55 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q3 73s      11 (program) :0
+b_q3 73s JSON {"place":"tewkes","dev":"quest","bench":128.7,"steps":[[0,55,0.2,0,"25 onDeviceFrame __iwer.js:6134 > getParameter :0"],[0.3,54,1.8,0,"21 onDeviceFrame __iwer.js:6134 > getParameter :0"],[1.1,58,0.1,0,"29 onDeviceFrame __iwer.js:6134 > getParameter :0"],[2.1,79,0.1,0,"54 onDeviceFrame __iwer.js:6134 > getParameter :0"],[2.8,71,0.1,0,"47 onDeviceFrame __iwer.js:6134 > getParameter :0"],[3.2,58,0,0,"33 onDeviceFrame __iwer.js:6134 > getParameter :0"],[3.7,81,0,1,"42 onDeviceFrame __iwer.js:6134 > getParameter :0"],[4,83,1.6,0,"20 renderScene three.module.js:30298 > renderObjects three.module.js:30446 > renderObject three.module.js:30469 > renderer.renderBufferDirect stereo.js:69 > WebGLRenderer.renderBufferDirect three.module.js:29609 > setProgram three.module.js:30647"],[4.2,58,0,0,"35 onDeviceFrame __iwer.js:6134 > getParameter :0"],[4.8,68,0,6,"54 (program) :0"],[5.2,77,0,0,"64 onDeviceFrame __iwer.js:6134 > getParameter :0"],[5.9,83,0,0,"64 onDeviceFrame __iwer.js:6134 > getParameter :0"],[6.6,71,0.1,0,"48 onDeviceFrame __iwer.js:6134 > getParameter :0"],[10,73,0,0,"55 onDeviceFrame __iwer.js:6134 > getParameter :0"]]}
+b_q3 73s PROBLEMS 1 warning sharper: strips could not be checked
