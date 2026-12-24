@@ -1,0 +1,7 @@
+h4 16s club 0.14x0.14 h4.00 at -250.8,95.4: STOPPED IT kg 60 clank speed 5.9 -> 1.1 past it -3.3 m, over 0, step 4.9 ms, most 0.014, moving 0 heap 0/0 crash crash,sd_glass
+h4 21s club 0.70x2.00 h0.75 at -230.9,67.8: STOPPED IT kg 273 pot speed 10.9 -> 0.4 past it -3.9 m, over 0, step 3.4 ms, most 0.039, moving 0 heap 0/0 crash thud
+h4 22s home 18.50x7.93 h3.07 at -143.8,141.2: never touched kg -  speed 0.0 -> 0.0 past it 10.9 m, over 0, step 0.0 ms, most 0.000, moving 0 heap 0/0 
+h4 23s club 0.18x0.18 h0.85 at -381.2,132.6: GAVE snap bits 2 far 1 kg 15 clank speed 5.9 -> 5.8 past it -0.0 m, over 3, step 4.4 ms, most 0.021, moving 0 heap 696/1188 hit_metal,crash crash,crash thud
+h4 24s club 0.24x0.24 h1.50 at -104.0,139.9: GAVE snap bits 3 far 3 kg 17 clank speed 5.9 -> 5.8 past it 0.6 m, over 2, step 2.1 ms, most 0.000, moving 0 heap 958/2340 hit_metal,crash crash,crash thud
+h4 25s club 0.10x0.10 h2.50 at -255.9,55.8: GAVE snap bits 3 far 1 kg 60 clank speed 5.9 -> 5.6 past it 1.5 m, over 3, step 4.2 ms, most 0.000, moving 0 heap 1102/2556 hit_metal,crash crash,crash thud
+h4 25s no errors
