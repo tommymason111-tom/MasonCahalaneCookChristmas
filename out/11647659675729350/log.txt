@@ -1,0 +1,5 @@
+B3 10s seat 1.83,-6.31 h0.483 table edge 0.21 top 0.75 y0 0.00
+B3 10s seat 2.83,-6.31 h0.484 table edge 0.21 top 0.75 y0 0.00
+B3 10s joan hip y 0.629 ahead of seat -0.037 front 0.8: 0.153 1 | 0.68: 0.148 0 | 0.74: 0.168 spine5 | 0.62: 0.135 0
+B3 10s sophie hip y 0.629 ahead of seat -0.043 front 0.62: 0.262 17 | 0.68: 0.223 27 | 0.74: 0.117 spine4 | 0.8: 0.106 1
+B3 10s no errors
