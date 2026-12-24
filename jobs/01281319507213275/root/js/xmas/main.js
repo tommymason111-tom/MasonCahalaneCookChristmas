@@ -1036,7 +1036,8 @@ async function arrive(id) {
   shadowOn(c);
   try { await Promise.race([famtex.settle(FAMILY[id].model, renderer, pause), sleep(1500)]); } catch (e) {}      // (at full size straight away, if the big pictures are here; but nobody's kept outside for it)
   // (a computer: their pictures aren't packed for the chip as a phone's are, and there's up to 96 MB of them each. They went when somebody was first in view: a stop for each of them, and if they
-  // were all in before you'd pressed PLAY, a stop of up to a second for the lot as you first saw the room. So they're sent first, a strip a picture, and whoever's next is got on with meanwhile)
+  // were all in before you'd pressed PLAY, a stop of up to a second for the lot as you first saw the room. So they're sent first, a strip a picture
+  // (a whole one while it's still the ready screen), and whoever's next is got on with meanwhile)
   const pics = new Set(); c.rag.group.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) for (const k of ['map', 'normalMap']) if (m[k] && bigPic(renderer, m[k])) pics.add(m[k]); });
   const come = () => comeInto(c, id, held, pics); if (!pics.size && !comers) return come(); comers = (comers || Promise.resolve()).then(come).catch(e => { console.warn('arrive ' + id, e); pending.delete(id); }).then(inAt);
 }
@@ -1046,7 +1047,7 @@ async function comeInto(c, id, held, pics) {
   scene.remove(c.rag.group); stage.add(c.rag.group); c.rag.group.visible = true; settleMaterials(c.rag.group);
   c.rag.group.traverse(o => { if (o.isBone && !o.children.length) o.visible = false; });      // (a bone's never drawn, and there are over a thousand of them between everyone: three.js needn't look through them for something to draw. They still move)
   const made = renderer.compileAsync(stage, camera, scene).catch(() => {});
-  for (const t of pics) try { await picInStrips(renderer, t, pause); } catch (e) { if (!W.dead) console.warn('pictures ' + id, e); }
+  for (const t of pics) try { await picInStrips(renderer, t, pause, () => (player.flatMode || waiting() || renderer.xr.isPresenting ? 16 : Infinity)); } catch (e) { if (!W.dead) console.warn('pictures ' + id, e); }
   await made; stage.remove(c.rag.group); scene.add(c.rag.group);
   await pause(); if (W.dead) { c.dispose(); return; }
   const s = freeSpot(); c.rag.placeAt(s.x, s.y, Math.random() * 6); try { c.rag.sync(); } catch (e) {}
