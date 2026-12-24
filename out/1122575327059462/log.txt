@@ -1,4 +1,0 @@
-npchand 73s {"id":"hettie","prop":"","state":"idle"}
-npchand 82s {"id":"harold","prop":"","state":"idle"}
-npchand 88s {"id":"pearl","prop":"tea","state":"idle"}
-npchand 88s PROBLEMS 1 warning sharper: strips could not be checked
