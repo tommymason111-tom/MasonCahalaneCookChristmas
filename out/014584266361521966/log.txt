@@ -1,0 +1,4 @@
+ring 23s {"me":true,"view":true,"d":0.582500000000004,"button":true}
+ring 24s card 0
+ring 24s FAILED NOT at the table
+ring 24s no errors
