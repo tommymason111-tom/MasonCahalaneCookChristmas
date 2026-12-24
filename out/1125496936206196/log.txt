@@ -1,0 +1,9 @@
+DT 31s in
+DT 34s extras 1
+DT 34s == dig
+DT 34s {"area":{"x0":6.072,"x1":9.174000000000001,"z0":-10.846,"z1":-4.9719999999999995},"wait":77,"left":14,"mode":"follow","spots":[[7.2,-6.9],[7.1,-5.8],[7.1,-5.8]]}
+DT 38s {"st":[[0,"go/sniff",12.5],[7.7,"look/sniff",5.8],[0,"look/stand",5.7],[0,"go/stand",5.7],[2.1,"go/sniff",4.2],[6.8,"sniff/sniff",0.4],[8.1,"dig/sniff",0.3]],"started":["go","dig",["🐾 | Teddy's onto something! | Follow his nose..."]],"waits":7.7,"dug":8.1,"far":7.3,"end":"dig","H":[7.33,0,-9.65]}
+DT 53s {"t":1.4,"name":"Screwdriver","told":["🪛 | Paul's best screwdriver! | He'd only gone and bought another one. In the sale, mind"],"top":0.64,"fromTeddy":0.3,"land":[2.39,0.02],"still":true,"after":[null,"follow",121,false]}
+DT 57s {"names":["Lipstick 0.10","Old phone 0.16","Toaster 0.31","Welly boots 0.36","Enormous sprout 0.15","Present 0.45","Egg timer 0.14","Game controller 0.18","Football 0.26","Squeaky pudding 0.13","Dinosaur bone 0.76","Pirate's treasure 0.36","Jar of nails 0.13","Screwdriver 0.25"],"rest":[0,-0.044,0,-0.002,-0.001,0,0,0,-0.001,0,-0.002,0.002,0,0.017],"n":14,"fly":0}
+DT 71s {"clear":{"found":0,"list":15,"had":15,"n":[85,85],"held":false,"hole":false,"scene":16,"mode":"follow","st":null},"go":"go","how":[5.4],"dig":[null,false],"mid":[null,false,"follow",false,0],"go2":"go","taken":[null,"follow",false],"go3":"go","never":[28,null,"follow"]}
+DT 71s PROBLEMS 2 warning sharper: strips could not be checked
