@@ -1,0 +1,2 @@
+LPT 14s {"ms":5.5,"ms2":4.2,"cast":"lisa 15.5,-14.5 | joan -0.8,-15.4 | charli 5.7,-7.3 | karen 7.0,-13.7 | paul -2.4,-10.1 | michael 3.1,-4.2 | sophie 6.6,-14.6 | jimmy 23.0,-12.8","extras":null,"again":3.4}
+LPT 14s PROBLEMS 1 warning sharper: strips could not be checked
