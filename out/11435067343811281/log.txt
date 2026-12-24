@@ -20,3 +20,12 @@ uiy-no 96s   390x844 hud-pause hud-toast xpop stick btn-eat btn-sit satnav
 uiy-no 98s   375x667 hud-pause hud-toast xpop stick btn-eat btn-sit satnav
 uiy-no 100s   667x375 hud-pause hud-toast xpop stick btn-eat btn-sit satnav
 uiy-no 102s   844x390 hud-pause hud-toast xpop stick btn-eat btn-sit satnav
+uiy-no 112s in tewkesfling
+uiy-no 133s fling:hold:pop 
+uiy-no 134s   390x844 hud-obj hud-board hud-pause xpop stick btn-sprint btn-grab btn-jump
+uiy-no 145s   375x667 hud-obj hud-board hud-pause xpop stick btn-sprint btn-grab btn-jump
+uiy-no 148s   667x375 hud-obj hud-board hud-pause xpop stick btn-sprint btn-grab btn-jump
+uiy-no 148s     OVER: xpop x btn-sprint* 34x27 [232,74,579,150] [545,123,637,215]
+uiy-no 150s   844x390 hud-obj hud-board hud-pause xpop stick btn-sprint btn-grab btn-jump
+uiy-no 152s PROBLEMS 2 warning sharper: strips could not be checked
+   fling:hold:pop 667x375 1 over
