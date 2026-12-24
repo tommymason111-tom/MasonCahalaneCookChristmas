@@ -9,3 +9,12 @@ ui0-no 27s   844x390 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom 
 ui0-no 29s roam:sat:ask:dials:toast:mug 
 ui0-no 30s   390x844 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
 ui0-no 34s   375x667 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-no 35s   667x375 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-no 38s   844x390 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-no 40s person:ask:pop:dials 
+ui0-no 41s   390x844 hud-pause stick btn-sprint btn-zoom btn-grab btn-jump ask-yes ask-no
+ui0-no 43s   375x667 hud-pause stick btn-sprint btn-zoom btn-grab btn-jump ask-yes ask-no
+ui0-no 45s   667x375 hud-pause stick btn-sprint btn-zoom btn-grab btn-jump ask-yes ask-no
+ui0-no 47s   844x390 hud-pause stick btn-sprint btn-zoom btn-grab btn-jump ask-yes ask-no
+ui0-no 48s PROBLEMS 2 warning sharper: strips could not be checked
+   roam:pop:toast:ask:hint 667x375 1 over
