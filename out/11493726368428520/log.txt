@@ -1,0 +1,1 @@
+xc 21s telly {"remotes":[["Nan's remote",-1.01,0.6,-5.46]],"fwd":[0,0,-1],"can":true,"word":"CHANNEL","use":"CHANNEL","pressed":0,"still":true}

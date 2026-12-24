@@ -1,0 +1,3 @@
+CTD3 34s SAYS sharper: strips could not be checked
+CTD3 39s SAYS sharper: strips could not be checked
+CTD3 42s in {"club":"here","C":true,"parts":["darts"],"ms":9692}
