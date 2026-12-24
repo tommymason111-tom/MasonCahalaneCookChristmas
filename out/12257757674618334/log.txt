@@ -1,0 +1,2 @@
+fpW 32s {"family":["Texture"],"who":"myrtle","colour":"Texture 2048x2048","bumps":"Texture 2048x2048","shadow":"CanvasTexture 128x128","putAway":[],"count":"347 > 347"}
+fpW 32s no errors
