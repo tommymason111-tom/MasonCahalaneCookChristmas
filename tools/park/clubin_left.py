@@ -292,13 +292,13 @@ def longseat(h, L, n):
     for s in (-1, 1): h.box(s * (L / 2 - .12), .1, -.6, s * L / 2, .58, -.05, .025); h.tube([(s * (L / 2 - .055), .6, -.6), (s * (L / 2 - .055), .6, -.03)], .07, 8 if far else 14)
     h.solid(0, -.31, L, .6, .47); h.solid(0, -.56, L, .12, .96)
     for i in range(n):
-        with h.at(-L / 2 + .12 + d * (i + .5), 0, -.18): h.seat(.46)
+        with h.at(-L / 2 + .12 + d * (i + .5), 0, -.18): h.seat(.445)
 def lowtable(h):
     n = 14 if h.far else 30; h.wear('wood', (96, 56, 34), .7, m=.6); h.lathe([(.30, .47), (.315, .476), (.32, .49), (.315, .503), (.30, .508), (.0001, .508)], n); h.wear('plaster', (26, 26, 28), .42); h.lathe([(.17, 0), (.175, .012), (.06, .035), (.03, .06), (.028, .42), (.07, .45), (.14, .47)], n // 2); h.solid(0, 0, .62, .62, .508, y0=.44); h.solid(0, 0, .14, .14, .44)
 def lowstool(h):
     n = 14 if h.far else 26; h.wear('leather', LEATHER, .46, m=.4); h.lathe([(.185, .3), (.205, .32), (.21, .37), (.2, .415), (.17, .438), (.0001, .445)], n, crease=80); h.wear('plaster', (200, 170, 100), .75, METAL); h.lathe([(.2, .298), (.206, .3), (.206, .318), (.2, .32)], n); h.wear('wood', (70, 44, 30), .4, m=.5)
     for a in range(4): t = math.pi / 4 + a * math.pi / 2; h.bar((math.sin(t) * .15, .3, math.cos(t) * .15), (math.sin(t) * .18, 0, math.cos(t) * .18), .03, .03)
-    h.seat(.45); h.solid(0, 0, .4, .4, .45)
+    h.seat(.44); h.solid(0, 0, .4, .4, .45)
 def lounge(h):
     h.group = 'pool'; far = h.far; boot(h, U3, -4.85)
     with h.at(U3, 0, 0, ry=math.pi / 2): boot(h, 4.24, 6.62, 0); boot(h, 7.54, W3, 0)
@@ -408,7 +408,7 @@ def front(h):
         if not h.far: h.wear('plaster', (40, 120, 70), .4); h.box(-.02, 1.04, .1, .1, 1.052, .2, .004)
         h.solid(0, 0, .6, .6, 1.04, y0=.95); h.solid(0, 0, .16, .16, .95)
     for u, w, ry in ((-10.2, -.25, -1.9), (-11.3, -.35, 1.75)):
-        with h.at(u, FLOOR, -w, ry=ry): stool(h); h.seat(.75)
+        with h.at(u, FLOOR, -w, ry=ry): stool(h); h.seat(.76)
         h.solid(u, -w, .44, .44, .75)
     h.group = 'bits'; e = SOFFIT + .03; garland(h, MID + .06, 1.17, BEAM - .035, e, 4, .11, 2); garland(h, -8.39, -4.83, BEAM - .035, e, 3, .1, 3); garland(h, -13.55, -8.96, BEAM - .035, e, 4, .1, 4)
 def left(h): drinks(h); lounge(h); front(h)
