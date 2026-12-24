@@ -4,13 +4,13 @@
 // it never keeps anything alive itself. All but the shapes: one that's been drawn and then forgotten, without anybody saying it's
 // finished with, never leaves the chip (three.js goes on holding its points), and there'd be nothing left to ask. So a shape's held
 // here, which costs nothing it wasn't costing already, till it's put away or you leave the house. And a drawing surface, the same:
-// often only the picture on it's remembered (the soft room everything shiny reflects).
+// often only the picture on it's remembered (the soft room everything shiny reflects). And where somebody's bones are, which is tiny.
 import * as THREE from 'three';
 
-const live = new Set(), refs = new WeakMap(), HELD = (o) => o.isBufferGeometry || o.isRenderTarget;
+const live = new Set(), refs = new WeakMap(), HELD = (o) => o.isBufferGeometry || o.isRenderTarget || (o.isDataTexture && o.image && o.image.width <= 64);
 { const P = THREE.EventDispatcher.prototype, add = P.addEventListener, off = P.removeEventListener;
   P.addEventListener = function (type, fn) { if (type === 'dispose' && !refs.has(this)) { const r = new WeakRef(this); if (HELD(this)) r.held = this; refs.set(this, r); live.add(r); } return add.call(this, type, fn); };
-  P.removeEventListener = function (type, fn) { if (type === 'dispose' && HELD(this)) { const r = refs.get(this); if (r) { r.held = null; live.delete(r); refs.delete(this); } } return off.call(this, type, fn); }; }      // (it's off the chip)
+  P.removeEventListener = function (type, fn) { if (type === 'dispose') { const r = refs.get(this); if (r && r.held) { r.held = null; live.delete(r); refs.delete(this); } } return off.call(this, type, fn); }; }      // (it's off the chip)
 
 const PICS = ['map', 'normalMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap', 'roughnessMap', 'metalnessMap', 'specularMap', 'lightMap', 'envMap', 'matcap', 'gradientMap', 'displacementMap'];
 // everything a thing in a scene is drawn with, added to a set
