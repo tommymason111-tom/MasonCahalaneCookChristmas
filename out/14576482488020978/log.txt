@@ -1,0 +1,54 @@
+nan 9s BOX 16.45x0.08 h1.65 at 3.5,5.4 hard
+nan 9s      30 tris of 115 - mat MeshLambertMaterial map no live false attrs position3Flo normal3Flo idx false 
+nan 9s      16 tris of 156 - mat MeshLambertMaterial map yes live false attrs position3Flo normal3Flo uv2Flo idx false cast
+nan 9s      INST 93 of 617 - mat MeshBasicMaterial
+nan 9s      344 tris of 6796 stood mat things map yes live false attrs position3Flo normal3Flo uv2Flo idx true cast
+nan 9s      794 tris of 12539 stood mat things map yes live false attrs position3Flo normal3Flo uv2Flo idx true cast
+nan 9s BOX 0.08x11.19 h1.65 at 11.7,-0.2 hard
+nan 9s      20 tris of 115 - mat MeshLambertMaterial map no live false attrs position3Flo normal3Flo idx false 
+nan 9s      18 tris of 156 - mat MeshLambertMaterial map yes live false attrs position3Flo normal3Flo uv2Flo idx false cast
+nan 9s      INST 64 of 617 - mat MeshBasicMaterial
+nan 9s      380 tris of 12539 stood mat things map yes live false attrs position3Flo normal3Flo uv2Flo idx true cast
+nan 9s      424 tris of 5246 stood mat things map yes live false attrs position3Flo normal3Flo uv2Flo idx true cast
+nan 9s BOX 25.82x0.70 h1.60 at -1.1,-13.4 
+nan 9s      10 tris of 36 - mat MeshLambertMaterial map yes live false attrs position3Flo normal3Flo uv2Flo idx false cast
+nan 9s      INST 1 of 617 - mat MeshBasicMaterial
+nan 9s      2880 tris of 6048 - mat MeshLambertMaterial map no live false attrs position3Flo normal3Flo color3Flo idx false cast
+nan 9s      2360 tris of 4540 - mat MeshLambertMaterial map no live false attrs position3Flo normal3Flo color3Flo idx false cast
+nan 9s      362 tris of 366 stood mat things map yes live false attrs position3Flo normal3Flo uv2Flo idx true cast
+nan 9s      34 tris of 418 stood mat things map yes live false attrs position3Flo normal3Flo uv2Flo idx true cast
+nan 9s BOX 0.75x0.70 h1.60 at 13.3,-13.4 
+nan 9s      12 tris of 36 - mat MeshLambertMaterial map yes live false attrs position3Flo normal3Flo uv2Flo idx false cast
+nan 9s      192 tris of 4540 - mat MeshLambertMaterial map no live false attrs position3Flo normal3Flo color3Flo idx false cast
+nan 9s      156 tris of 508 stood mat things map yes live false attrs position3Flo normal3Flo uv2Flo idx true cast
+nan 9s BOX 0.40x20.70 h0.95 at -14.2,-3.5 
+nan 9s      34 tris of 3654 park ground mat park map no live false attrs position3Flo normal4Int uv2Flo color4Uin lay~1Uin part~1Uin idx true cast
+nan 9s      2 tris of 36 - mat MeshLambertMaterial map yes live false attrs position3Flo normal3Flo uv2Flo idx false cast
+nan 9s      10 tris of 12 - mat MeshLambertMaterial map yes live false attrs position3Flo normal3Flo uv2Flo idx false cast
+nan 9s      2752 tris of 6048 - mat MeshLambertMaterial map no live false attrs position3Flo normal3Flo color3Flo idx false cast
+nan 9s      1400 tris of 1412 - mat MeshLambertMaterial map no live false attrs position3Flo normal3Flo color3Flo idx false cast
+nan 9s BOX 0.35x9.80 h1.90 at 13.5,-8.2 
+nan 9s      10 tris of 36 - mat MeshLambertMaterial map yes live false attrs position3Flo normal3Flo uv2Flo idx false cast
+nan 9s      2000 tris of 4540 - mat MeshLambertMaterial map no live false attrs position3Flo normal3Flo color3Flo idx false cast
+nan 9s BOX 2.25x0.05 h2.40 at -8.6,-13.0 hard
+nan 9s      194 tris of 6048 - mat MeshLambertMaterial map no live false attrs position3Flo normal3Flo color3Flo idx false cast
+nan 9s      56 tris of 418 stood mat things map yes live false attrs position3Flo normal3Flo uv2Flo idx true cast
+nan 9s      102 tris of 150 stood mat things map yes live false attrs position3Flo normal3Flo uv2Flo idx true 
+nan 9s BOX 0.30x0.30 h2.10 at -9.0,5.5 soft
+nan 9s      INST 2 of 617 - mat MeshBasicMaterial
+nan 9s      164 tris of 6796 stood mat things map yes live false attrs position3Flo normal3Flo uv2Flo idx true cast
+nan 9s      464 tris of 7671 windy stood mat things map yes live false attrs position3Flo normal3Flo uv2Flo aWind2Flo idx true cast
+nan 9s BOX 0.30x0.30 h2.40 at 10.2,6.2 soft
+nan 9s      2 tris of 115 - mat MeshLambertMaterial map no live false attrs position3Flo normal3Flo idx false 
+nan 9s      INST 11 of 617 - mat MeshBasicMaterial
+nan 9s      237 tris of 12539 stood mat things map yes live false attrs position3Flo normal3Flo uv2Flo idx true cast
+nan 9s      514 tris of 7671 windy stood mat things map yes live false attrs position3Flo normal3Flo uv2Flo aWind2Flo idx true cast
+nan 9s      8 tris of 8386 stood mat things map yes live false attrs position3Flo normal3Flo uv2Flo idx true 
+nan 9s BOX 0.30x0.30 h2.60 at 22.0,6.6 
+nan 9s      513 tris of 7671 windy stood mat things map yes live false attrs position3Flo normal3Flo uv2Flo aWind2Flo idx true cast
+nan 9s BOX 0.30x0.30 h2.20 at -15.0,4.5 soft
+nan 9s      184 tris of 1412 - mat MeshLambertMaterial map no live false attrs position3Flo normal3Flo color3Flo idx false cast
+nan 9s      304 tris of 7671 windy stood mat things map yes live false attrs position3Flo normal3Flo uv2Flo aWind2Flo idx true cast
+nan 9s BOX 0.60x1.70 h0.90 at 25.1,-17.4 
+nan 9s      200 tris of 224 stood mat things map yes live false attrs position3Flo normal3Flo uv2Flo idx true cast
+nan 9s no errors
