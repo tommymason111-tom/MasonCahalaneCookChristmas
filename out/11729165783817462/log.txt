@@ -1,0 +1,4 @@
+ck-poolp2 80s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'me')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:586)
+    at async <anonymous>:337:30
+ck-poolp2 80s no errors
