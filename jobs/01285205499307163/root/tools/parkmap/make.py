@@ -637,7 +637,7 @@ say('..street names: by the')
 # street names: by the kerb nearest each name on the map
 # (one at each end of every road that's got one, on the corner, facing out to whoever's coming to it and turned a little to the road; roads.py has where they all go)
 RD = json.loads(open(os.path.join(ROOT, 'js', 'levels', 'parkroads.js')).read().split('export default ')[1].rstrip().rstrip(';')); signs = []; by_ = {}; deg_ = {}
-for a, b, nm, wide, mid_, *_ in RD['edges']:
+for a, b, nm, wide, mid_ in RD['edges']:
     P = [tuple(RD['nodes'][a])] + [tuple(mid_[k:k + 2]) for k in range(0, len(mid_), 2)] + [tuple(RD['nodes'][b])]
     for g in (a, b): deg_[g] = deg_.get(g, 0) + 1
     if nm >= 0: by_.setdefault(nm, []).append((a, b, P, wide))
