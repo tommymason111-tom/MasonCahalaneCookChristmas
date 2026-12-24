@@ -1,0 +1,5 @@
+nx_vr 16s in
+nx_vr 16s start [2.85,2.25,-0.75]
+nx_vr 19s lid {"tilt":0.82,"at":"lid","dist":0.064,"stuck":true,"lidHeld":"chlid","popAtMm":60,"pulses":4,"lidOff":0.267,"n":79}
+nx_vr 20s lid back on {"over":true,"shut":true,"lidGone":true,"lids":0}
+nx_vr 22s squeeze + twist {"stuck":true,"twistRad":0.72,"held":null,"lids":1}
