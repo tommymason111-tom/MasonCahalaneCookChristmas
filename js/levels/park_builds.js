@@ -14,6 +14,7 @@ import * as THREE from 'three';
 import { LAYERS, material, water, glass, sunny } from './park_mat.js';
 import { canAstc } from '../famtex.js';
 import { fetch } from '../line.js';      // (each in its turn)
+import { step } from '../pace.js';
 
 /*<builds>*/const FILE = "6616a623", LIST = [
   {"id":"clubhouse","x":-269.46,"z":72.61,"ry":-0.187,"r":20.1,"solids":[{"x":-254.702,"z":76.156,"w":1.88,"d":0.215,"ry":-0.187,"y1":0.9},{"x":-255.096,"z":78.239,"w":1.88,"d":0.215,"ry":-0.187,"y1":0.9},{"x":-286.056,"z":63.771,"w":1.2,"d":0.95,"ry":-1.7578,"y1":1.2},{"x":-285.759,"z":62.198,"w":1.2,"d":0.95,"ry":-1.7578,"y1":1.2},{"x":-261.012,"z":64.133,"w":13.45,"d":0.2,"ry":-0.187,"y1":3.0},{"x":-265.362,"z":87.125,"w":13.45,"d":0.2,"ry":-0.187,"y1":3.0},{"x":-255.425,"z":70.243,"w":0.2,"d":9.73,"ry":-0.187,"y1":3.0},{"x":-257.929,"z":83.478,"w":0.2,"d":9.73,"ry":-0.187,"y1":3.0},{"x":-255.878,"z":75.058,"w":0.7,"d":0.1,"ry":-0.187,"y1":3.0},{"x":-256.592,"z":78.831,"w":0.7,"d":0.1,"ry":-0.187,"y1":3.0},{"x":-255.719,"z":75.561,"w":0.2,"d":1.03,"ry":-0.187,"y1":3.0},{"x":-256.26,"z":78.42,"w":0.2,"d":1.03,"ry":-0.187,"y1":3.0},{"x":-269.942,"z":74.351,"w":0.3,"d":23.2,"ry":-0.187,"y1":3.0}],"doors":[{"x":14.07,"z":0.88,"s":1},{"x":14.07,"z":2.72,"s":-1}],"triangles":{"near":17428,"nearglass":57,"far":3292,"leaf":214,"leafglass":2}},
@@ -39,7 +40,7 @@ const open = async (blob) => { const buf = await new Response(blob.stream().pipe
 export function startBuilds() { if (fetched) return; const f = canAstc() ? 'builds.sheet.tex' : 'builds.webp'; fetched = [get('builds.tex', FILE), get(f, SHEETS[f] || 0)]; for (const p of fetched) p.catch(() => {}); }
 export function loadBuilds() {
   return IN || (IN = (async () => { try { const g = gen; startBuilds(); const [a, b] = fetched, pic = picture(b).catch(e => { console.warn('park signs', e); return null; }), F = await open(await a), now = F.list.layers.map(l => LAYERS[l] ? LAYERS[l].index : 0);
-    for (const d of BUILDS) { const h = F.list.builds[d.id]; if (!h || d.near) continue; for (const k of ['near', 'far']) { d[k] = shape(F.buf, F.at, h[k], now); d[k + 'Sign'] = h[k + 'sign'] ? shape(F.buf, F.at, h[k + 'sign'], null) : null; } for (const k of ['nearglass', 'leaf', 'leafglass']) if (h[k]) d[k] = shape(F.buf, F.at, h[k], now); }
+    for (const d of BUILDS) { const h = F.list.builds[d.id]; if (!h || d.near) continue; const D = {}; for (const k of ['near', 'far']) { D[k] = await shape(F.buf, F.at, h[k], now); D[k + 'Sign'] = h[k + 'sign'] ? await shape(F.buf, F.at, h[k + 'sign'], null) : null; } for (const k of ['nearglass', 'leaf', 'leafglass']) if (h[k]) D[k] = await shape(F.buf, F.at, h[k], now); Object.assign(d, D); }
     const t = await pic; if (t && g === gen) { sheet.value = t; if (SIGN) { SIGN.map = t; SIGN.needsUpdate = true; } } return BUILDS; } catch (e) { IN = fetched = null; throw e; } })());
 }
 export function forgetBuilds() { gen++; if (sheet.value) sheet.value.dispose(); sheet.value = null; IN = fetched = null; }
@@ -51,14 +52,15 @@ async function picture(file) {
 }
 // (a list as it's packed: each column by itself, each number how far it is from the one before; the big ones as all their high bytes, then all their low)
 function list(buf, at, n, w, big) { const o = big ? new Uint16Array(n * w) : new Uint8Array(n * w), b = new Uint8Array(buf, at, n * w * (big ? 2 : 1)), L = n * w; for (let c = 0; c < w; c++) for (let i = 0, v = 0, k = c * n; i < n; i++, k++) o[i * w + c] = v = big ? (v + (b[k] << 8) + b[L + k]) & 65535 : (v + b[k]) & 255; return o; }
-function shape(buf, at, r, now) {
-  const P = list(buf, at + r.p, r.n, 3, true), p = new Float32Array(r.n * 3), g = new THREE.BufferGeometry(), [x, y, z] = r.lo, a = r.d[0] / 65535, b = r.d[1] / 65535, c = r.d[2] / 65535;
+// (a list at a time: the clubhouse is most of a tenth of a second of it, and it's got ready while you're driving there)
+async function shape(buf, at, r, now) {
+  await step(); const P = list(buf, at + r.p, r.n, 3, true), p = new Float32Array(r.n * 3), g = new THREE.BufferGeometry(), [x, y, z] = r.lo, a = r.d[0] / 65535, b = r.d[1] / 65535, c = r.d[2] / 65535;
   for (let i = 0; i < p.length; i += 3) { p[i] = x + P[i] * a; p[i + 1] = y + P[i + 1] * b; p[i + 2] = z + P[i + 2] * c; }
-  g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(list(buf, at + r.k, r.n, 4).buffer), 4, true));
-  const U = list(buf, at + r.u, r.n, 2, true), u = new Float32Array(r.n * 2), ka = r.ud[0] / 65535, kb = r.ud[1] / 65535; for (let i = 0; i < u.length; i += 2) { u[i] = r.ul[0] + U[i] * ka; u[i + 1] = r.ul[1] + U[i + 1] * kb; } g.setAttribute('uv', new THREE.BufferAttribute(u, 2));
-  g.setAttribute('color', new THREE.BufferAttribute(list(buf, at + r.c, r.n, 4), 4, true));
-  if (now) { const w = list(buf, at + r.w, r.n, 4); for (let i = 0; i < w.length; i += 4) w[i] = now[w[i]]; const ib = new THREE.InterleavedBuffer(w, 4); g.setAttribute('lay', new THREE.InterleavedBufferAttribute(ib, 1, 0)); g.setAttribute('part', new THREE.InterleavedBufferAttribute(ib, 1, 1)); }
-  g.setIndex(new THREE.BufferAttribute(list(buf, at + r.i, r.t * 3, 1, true), 1)); g.boundingBox = new THREE.Box3(new THREE.Vector3(x, y, z), new THREE.Vector3(x + r.s[0], y + r.s[1], z + r.s[2])); g.boundingSphere = g.boundingBox.getBoundingSphere(new THREE.Sphere()); g.userData.keep = true; return g;
+  await step(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(new Int8Array(list(buf, at + r.k, r.n, 4).buffer), 4, true));
+  await step(); const U = list(buf, at + r.u, r.n, 2, true), u = new Float32Array(r.n * 2), ka = r.ud[0] / 65535, kb = r.ud[1] / 65535; for (let i = 0; i < u.length; i += 2) { u[i] = r.ul[0] + U[i] * ka; u[i + 1] = r.ul[1] + U[i + 1] * kb; } g.setAttribute('uv', new THREE.BufferAttribute(u, 2));
+  await step(); g.setAttribute('color', new THREE.BufferAttribute(list(buf, at + r.c, r.n, 4), 4, true));
+  if (now) { await step(); const w = list(buf, at + r.w, r.n, 4); for (let i = 0; i < w.length; i += 4) w[i] = now[w[i]]; const ib = new THREE.InterleavedBuffer(w, 4); g.setAttribute('lay', new THREE.InterleavedBufferAttribute(ib, 1, 0)); g.setAttribute('part', new THREE.InterleavedBufferAttribute(ib, 1, 1)); }
+  await step(); g.setIndex(new THREE.BufferAttribute(list(buf, at + r.i, r.t * 3, 1, true), 1)); g.boundingBox = new THREE.Box3(new THREE.Vector3(x, y, z), new THREE.Vector3(x + r.s[0], y + r.s[1], z + r.s[2])); g.boundingSphere = g.boundingBox.getBoundingSphere(new THREE.Sphere()); g.userData.keep = true; return g;
 }
 function signs() { if (!SIGN) { SIGN = new THREE.MeshLambertMaterial({ vertexColors: true, map: sheet.value }); SIGN.name = 'park: signs'; SIGN.onBeforeCompile = (sh) => sunny(sh, 0.75); SIGN.customProgramCacheKey = () => 'park-signs-2'; SIGN.userData.keep = true; SIGN.userData.solid = true; } return SIGN; }
 // the pool's water, near: you see the tiles through it, bent about and laced with light; the sky at a slant. It moves with the park's other water (PM.water)
