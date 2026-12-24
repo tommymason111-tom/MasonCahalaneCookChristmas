@@ -21,7 +21,8 @@ export class Heat {
 
   start() { this.stop(); this.on = true; this.t = 0; this.wreck.start(); for (const [k] of PARTS) if (this[k]) this[k].start(); }
   // the next thing wanted, one at a time
-  make(k, open) { this.busy = (async () => { try { if (!this.kit) { const K = new Kit(); this.kit = K; await K.ready(this.d.o.renderer); } if (this.dead) return; const M = await open(); await pace(); if (this.dead) return; const p = new M.default(this); await p.ready(); if (this.dead) { p.dispose(); return; } this[k] = p; if (this.on) p.start(); } catch (e) { if (!this.dead) console.warn('heat', k, e); this.tries++; if (this.kit && !this.kit.mat) { this.kit.dispose(); this.kit = null; } this.waitT = 6; } finally { this.busy = null; } })(); }
+  make(k, open) { this.busy = (async () => { let p = null; try { if (!this.kit) { const K = new Kit(); this.kit = K; await K.ready(this.d.o.renderer); } if (this.dead) return; const M = await open(); await pace(); if (this.dead) return; p = new M.default(this); await p.ready(); if (this.dead) { p.dispose(); return; } this[k] = p; if (this.on) p.start(); } catch (e) { if (!this.dead) console.warn('heat', k, e); if (p && this[k] !== p) try { p.dispose(); } catch (q) {}      // (half made: nothing of it's left about)
+      this.tries++; if (this.kit && !this.kit.mat) { this.kit.dispose(); this.kit = null; } this.waitT = 6; } finally { this.busy = null; } })(); }
   update(dt) { if (!this.on || !(dt > 0) || !this.cops || !this.cops.isReady) return; const d = this.d; this.t += dt; this.wreck.update(dt); if (this.waitT > 0) this.waitT -= dt;
     else if (!this.busy && this.tries < 4) for (const [k, star, open] of PARTS) if (!this[k] && d.stars >= star) { this.make(k, open); break; }
     if (this.block) this.block.update(dt); if (this.heli) this.heli.update(dt); if (this.van) this.van.update(dt); }
