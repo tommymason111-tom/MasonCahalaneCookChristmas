@@ -10,6 +10,7 @@
 // NOBODY'S THERE TILL YOU ARE. While you're in the house there's nobody and nothing's worked out. Out of doors, twice a second, whoever's place is near you is fetched, one at a
 // time, and fades in; past sixty metres they're gone again, memory and all. Five at once at the most on a phone or a headset (six in the clubhouse, where there's nothing else to draw).
 import * as THREE from 'three';
+import * as CANNON from 'cannon-es';
 import { SquadMember, SQUAD } from '../squad.js';
 import { Ragdoll, FLOOR, fetchModel, forgetModel } from '../ragdoll.js';
 import { Item } from '../foods.js';
@@ -57,7 +58,7 @@ class Local extends SquadMember {
     // their own way about: the house's walking grid stops at Nan's plot, so out here they go straight, kept out of whatever's solid by the park, as you are
     const room = N.g.room, park = room.park, own = this.room = Object.create(room); own.nav = null; if (park) own.bounds = N.bounds; const near = this.rag.constrain, me = { x: spot.x, z: spot.z };
     this.rag.constrain = (root) => { if (this.seated || this.glide || this.fixed) return; const b = room.bounds; if (root.x > b.x0 && root.x < b.x1 && root.z > b.z0 && root.z < b.z1) near(root); if (park) { const g = park.good; park.good = me; park.push(root, 0.22); park.good = g; } };      // (good: the park's note of where YOU last stood)
-    this.mem = N.memory(P.id); this.tag = tagOf(P.name, P.color); N.g.scene.add(this.tag);
+    for (const q of this.rag.list) q.body.local = true; this.mem = N.memory(P.id); this.tag = tagOf(P.name, P.color); N.g.scene.add(this.tag);
     if (P.prop === 'cue') { this.cue = new THREE.Mesh(cueShape(), cueMat()); this.cue.castShadow = true; N.g.scene.add(this.cue); } else if (P.prop) { this.prop = new Item(P.prop === 'tea' ? 'coffee' : P.prop).obj; this.prop.scale.setScalar(1); N.g.scene.add(this.prop); }
     this.rag.constrainForget && this.rag.constrainForget(); this.rag.placeAt(spot.x, spot.z, spot.yaw); if (spot.h) this.sitAt(spot); this.onEvent = (n) => N.happened(n, this);
   }
@@ -111,6 +112,8 @@ class Local extends SquadMember {
   update(dt, ctx) {
     this.waveT = Math.max(0, this.waveT - dt); this.jumpT = Math.max(0, this.jumpT - dt); super.update(dt, ctx); const p = this.pos, F = FLOOR.at; this.fx.position.y = F ? F(p.x, p.z) || 0 : 0;
     if (this.settle !== undefined && this.state === 'idle' && !this.down) { this.faceYaw = this.settle ?? null; this.settle = undefined; }
+    // (flying, being carried or lying there: kept out of the homes, the walls and the hedges, a part at a time, as anything thrown out here is)
+    const K = this.N.g.room.park; if (K && this.rag.mode === 'ragdoll') for (const q of this.rag.list) K.bounce(q.body.position, q.body.velocity, Math.min(0.14, (q.radius || 0.08) * 0.8));
     if (this.cue) this.placeCue(); const H = this.have; if (H) { H.t += dt; const it = H.it; this.rag.grip('lArmR', _a); it.pos.lerp(_a, Math.min(1, 0.12 + H.t * 1.5)); if (it.obj.position !== it.pos) it.obj.position.copy(it.pos); if (H.eat && H.t > 2.3 && !H.bit) { H.bit = true; const h = this.headPos(_h); sfx(it.def.drink ? 'gulp' : 'chomp', h, 0.8); if (!it.def.drink) this.N.g.crumbs.burst(h, ['#d9a35c', '#fff1cf'], 8, 0.8); } if (H.t > (H.eat ? 3.2 : 4.5)) this.N.finish(this); }
   }
   // the cue: stood on its end in the hand, or along both hands over the table
@@ -133,9 +136,14 @@ const NEAR = [1.9, 5.5, 13], _L = [];
 export class Neighbours {
   constructor(g, o) {
     this.g = g; this.o = o; this.t = 0; this.on = []; this.all = []; this.mem = new Map(); this.shapes = new Map(); this.due = this.lodDue = 0; this.inT = 0; this.busy = null; this.run = {}; this.quiet = 0; this.talkDue = 12; this.scare = 0; this.scene2 = null; this.shots = 1e9; this.was = V(); this.speed = 0; this.ctx = { head: null, mouth: null, fwd: null };
-    const park = g.room.park, b = g.room.bounds; this.bounds = park && park.outer ? { ...b, x0: park.outer.x0, x1: park.outer.x1, z0: park.outer.z0, z1: park.outer.z1 } : b; this.who = (park ? PEOPLE : STREET).map(P => ({ P, spot: this.spotOf(P), about: Math.random() < (P.odds ?? 1), roll: rnd(120, 260), wait: 0 }));
+    const park = g.room.park, b = g.room.bounds; this.bounds = park && park.outer ? { ...b, x0: park.outer.x0, x1: park.outer.x1, z0: park.outer.z0, z1: park.outer.z1 } : b; if (park) this.fences();
+    this.who = (park ? PEOPLE : STREET).map(P => ({ P, spot: this.spotOf(P), about: Math.random() < (P.odds ?? 1), roll: rnd(120, 260), wait: 0 }));
     const me = FAMILY[g.me]; this.you = me ? (g.me === 'joan' ? 'Joan' : me.name) : 'you'; LIVE = this;
   }
+  // The house's physics has a wall right round Nan's plot, going on for ever each way: two hundred metres off, by the pool, somebody falling over would be on the wrong side of
+  // it, and thrown back towards the house. So those walls (not the ground) are nothing to do with the neighbours
+  fences() { const w = this.g.physics.world, B = w.broadphase, was = B.needBroadphaseCollision, n = new CANNON.Vec3(); if (B.fences) return; B.fences = true; for (const b of w.bodies) if (b.type === CANNON.Body.STATIC && b.shapes[0] instanceof CANNON.Plane) { b.quaternion.vmult(new CANNON.Vec3(0, 0, 1), n); if (n.y < 0.5) b.fence = true; }
+    B.needBroadphaseCollision = function (a, b) { if (a.fence ? b.local : b.fence && a.local) return false; return was.call(this, a, b); }; }
   memory(id) { let m = this.mem.get(id); if (!m) this.mem.set(id, m = { met: false, sore: 0, soreT: 0, gifts: 0, seen: -999, warned: false }); return m; }
   // where somebody's place is, in the game's metres
   spotOf(P) { const A = P.at; if (A.club !== undefined) { const s = CLUBSPOTS[A.club], [x, z] = clubWorld(s.x, s.z); return { x, z, yaw: s.ry + CLUB.ry, h: s.h || 0, club: true }; }
