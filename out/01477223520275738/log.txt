@@ -1,0 +1,3 @@
+jukeph 15s SAYS sharper: strips could not be checked
+jukeph 16s SAYS sharper: strips could not be checked
+jukeph 24s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":10540}
