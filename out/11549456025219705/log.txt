@@ -1,2 +1,7 @@
 md-iphone-tewkes-6 11s SAYS sharper: strips could not be checked
 md-iphone-tewkes-6 16s in; surprises sugar party globe wardrobe telly cheats scanner wrap shiny suitcase selfie dig statues scooter plug stars
+md-iphone-tewkes-6 17s == mid:boxed {"did":{"boxed":"paul 1"},"bad":[],"on":["wrap"]}
+md-iphone-tewkes-6 19s == mid:gleam+boxed+party {"did":{"gleam":"went over 1, sliding 0","boxed":"charli 1","party":true},"bad":[],"on":["shiny","wrap","party"]}
+md-iphone-tewkes-6 21s == mid:scan+wrapping {"did":{"scan":0,"wrapping":"michael"},"bad":[],"on":[]}
+md-iphone-tewkes-6 22s == mid:gleam+fight {"did":{"gleam":"went over 1, sliding 0","fight":7},"bad":[],"on":["shiny"]}
+md-iphone-tewkes-6 22s PROBLEMS 1 warning sharper: strips could not be checked
