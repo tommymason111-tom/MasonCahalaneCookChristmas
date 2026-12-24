@@ -1,0 +1,5 @@
+Etewkes 9s FAILED page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')
+    at Sprite.raycast (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:32483:43)
+    at intersect (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:52452:25)
+    at intersect (https://cd
+Etewkes 9s PROBLEMS 1 error THREE.Sprite: "Raycaster.camera" needs to be set in order to raycast against sprites.
