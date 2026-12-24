@@ -1,0 +1,3 @@
+const L = require('./jc_lib.js');
+module.exports = async (o) => { const { log } = o; const pg = await L.open(o, { place: 'sandybay', mode: 'roam' }); pg.on('console', m => log('SAYS', m.text().slice(0, 300))); pg.on('requestfailed', r => log('failed', r.url().slice(0, 150)));
+  for (let k = 0; k < 14; k++) { log(k, JSON.stringify(await pg.evaluate(async () => { await J.run(2); await J.w(2500); const E = XM.game.extras, s = E && E.by.scooter; return s ? { going: !!s.going, K: !!s.K, list: s.list.length, dead: s.dead, D: !!s.D, cars: XM.driving.cars.length, mode: E.g.modeId, park: !!E.g.room.park, all: E.all.map(e => e.id).join(' ') } : E && E.all.map(e => e.id).join(' '); }))); } };

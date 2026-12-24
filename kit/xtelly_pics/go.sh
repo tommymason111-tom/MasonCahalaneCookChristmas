@@ -1,0 +1,3 @@
+#!/bin/bash
+# go.sh OUT DEV draw|nodraw test LABEL args...
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; O=$S/xtelly_pics/$1.txt; export DEV=$2; K=$3; shift 3; : > $O; TO=${TO:-500} bash $S/crew.sh $K $S/t/xtelly "$@" >> $O 2>&1; echo "[done $?]" >> $O

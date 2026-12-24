@@ -1,0 +1,4 @@
+await sim(2);
+console.log('BIG', JSON.stringify(await ev(() => { const T = XM.THREE, out = []; XM.scene.traverse(o => { if (!o.isMesh) return; const b = new T.Box3().setFromObject(o); if (b.isEmpty()) return; const sz = b.getSize(new T.Vector3());
+  if (sz.y < 0.05 && sz.x * sz.z > 30) { const m = Array.isArray(o.material) ? o.material[0] : o.material; let p = o, path = []; while (p && path.length < 4) { path.push(p.name || p.type); p = p.parent; }
+    out.push([path.join('<'), o.geometry.type, b.min.toArray().map(v => +v.toFixed(2)), b.max.toArray().map(v => +v.toFixed(2)), m.type, m.map ? m.map.image && (m.map.image.width + 'x' + m.map.image.height) : '', m.polygonOffset ? m.polygonOffsetFactor + '/' + m.polygonOffsetUnits : '', o.renderOrder, m.depthWrite, o.userData.auditSite || '']); } }); return out; })));

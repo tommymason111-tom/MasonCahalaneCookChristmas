@@ -1,0 +1,5 @@
+const L = require('./t_an_lib.js');
+module.exports = async (o) => { const { log, args } = o, pg = await L.open(o, 'sandybay', 'roam', 'tommy'); const r = await pg.evaluate(() => { const A = AN, l = A.line(6), m = A.who('michael'), out = [], P = XM.player, T = XM.THREE, v = (a) => a.toArray().map(x => x.toFixed(3)).join(','); P.rig.position.set(l.x - Math.cos(l.an) * 2, 0, l.z + Math.sin(l.an) * 2);
+  for (const c of XM.cast) if (c !== m) c.rag.placeAt(l.x - 30, l.z, 0); m.rag.placeAt(l.x, l.z, l.an); A.quiet(); A.sim(40); m.goTo(l.bx, l.bz, 0.85); A.sim(110); const d = (n) => v(new T.Vector3().copy(m.rag.parts[n].def.dir).applyQuaternion(m.rag.pose[n]));
+    const s = m.stick, a0 = s.arm.bind(s), mp = m.motion.pose.bind(m.motion); let w = ''; s.arm = (dt) => { w = ' pre ' + d('uArmR'); a0(dt); w += ' arm ' + d('uArmR') + ' / ' + d('lArmR') + ' mv ' + v(m.rag.moveVel); }; m.motion.pose = (dt) => { w += ' b4motion ' + d('uArmR'); mp(dt); w += ' after ' + d('uArmR'); };
+    for (let i = 0; i < 8; i++) { A.sim(1); out.push(i + w + ' end ' + d('uArmR')); } return out; }); for (const x of r) log(x); };
