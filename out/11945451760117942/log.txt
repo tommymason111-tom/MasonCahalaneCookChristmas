@@ -1,2 +1,12 @@
 m20pc 33s SAYS sharper: strips could not be checked
 m20pc 46s 0 sandybay geo 310 tex 211 prog 84 heap 46.2 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 0 + 0)
+m20pc 107s 1 tewkes geo 315 tex 179 prog 138 heap 55.7 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 150 + 2)
+m20pc 168s 2 sandybay geo 276 tex 191 prog 144 heap 59.4 left from before 0 (forgotten 0), pictures 9 surfaces 0 (all noted: 161 + 3)
+m20pc 225s 3 tewkes geo 315 tex 197 prog 140 heap 48.6 left from before 0 (forgotten 0), pictures 18 surfaces 0 (all noted: 168 + 2)
+m20pc 286s 4 sandybay geo 276 tex 209 prog 144 heap 52.2 left from before 0 (forgotten 0), pictures 27 surfaces 0 (all noted: 179 + 3)
+m20pc 342s 5 tewkes geo 315 tex 215 prog 140 heap 62.3 left from before 0 (forgotten 0), pictures 36 surfaces 0 (all noted: 186 + 2)
+m20pc 401s 6 sandybay geo 276 tex 227 prog 144 heap 66.5 left from before 0 (forgotten 0), pictures 45 surfaces 0 (all noted: 197 + 3)
+m20pc 457s 7 tewkes geo 315 tex 233 prog 140 heap 50.7 left from before 0 (forgotten 0), pictures 54 surfaces 0 (all noted: 204 + 2)
+m20pc 516s 8 sandybay geo 276 tex 245 prog 144 heap 67.3 left from before 0 (forgotten 0), pictures 63 surfaces 0 (all noted: 215 + 3)
+m20pc 573s 9 tewkes geo 317 tex 251 prog 140 heap 51.1 left from before 0 (forgotten 0), pictures 72 surfaces 0 (all noted: 222 + 2)
+m20pc 633s 10 sandybay geo 276 tex 263 prog 144 heap 75.6 left from before 0 (forgotten 0), pictures 81 surfaces 0 (all noted: 233 + 3)
