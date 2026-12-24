@@ -1,0 +1,4 @@
+Ziphoneblock 69s ready true cops true in 30561 ms
+Ziphoneblock 90s ["block made true in 903 ms, tries 0",{"placed":[[67,0.7,-2.2,-8.1,1,false,true],[64,0.7,-2.2,-8.1,1,false,true]],"met":0,"worst":4.9,"mean":0.021,"say":["🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family","Want to go faster? Pull TURBO down to 2x or 3x","Ten seconds out of their sight and you've lost them","You can get out and run for it: GET OUT","Pull the stick back to reverse"]},"on again on",{"hw":3.7,"gap":0.7,"by":-8.100000000000001,"held":1,"spikes":null}]
+Ziphoneblock 94s [{"through":-40,"v":13.4,"flown":[]},"💥 BANG! That was your tyres: it’ll pull to one side for a bit",{"flat":11.6,"side":-1,"v":10.2,"st":-0.02},{"turned":0.22,"v":5},{"cars":3,"on":0,"state":"off","seen":false,"flat":0,"cops":0},{"kids":632,"after":574,"left":0}]
+Ziphoneblock 94s PROBLEMS 1 warning sharper: strips could not be checked
