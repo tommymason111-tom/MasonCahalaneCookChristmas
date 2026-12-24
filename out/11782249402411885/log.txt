@@ -1,0 +1,45 @@
+F3 13s joan stood  | heel 0.5 toe 0.3 (1)  heel 0.3 toe 0.4 (-0)
+F3 13s     joints (cm) hip 129.7/129.7 want 64.7 | knee 112.3/112.3 want 47.3 | ankle 71.6/71.6 want 6.5 | sole at rest 3.7 bob -0.135 rootFloor 0.660 rootpos 0.000
+F3 13s joan k2 h0.550 gap 1.3 tip 11 | heel 4.8 toe 1.8 (11)  heel 4.2 toe 1.5 (10)
+F3 13s     joints (cm) hip 59.8/59.8 want 59.8 | knee 47.0/47.0 want 47.0 | ankle 6.1/6.1 want 6.1 | sole at rest 3.7 bob -0.188 rootFloor 0.014 rootpos 0.000
+F3 13s joan k1 h0.483 gap 0.6 tip 5 | heel 3.6 toe 2.2 (5)  heel 3.2 toe 2.0 (6)
+F3 13s     joints (cm) hip 123.3/123.3 want 58.3 | knee 111.5/111.5 want 46.5 | ankle 70.6/70.6 want 5.5 | sole at rest 3.7 bob -0.199 rootFloor 0.660 rootpos 0.000
+F3 13s joan k5 h0.475 gap 0.5 tip 4 | heel 3.0 toe 1.9 (5)  heel 2.6 toe 1.7 (4)
+F3 13s     joints (cm) hip 153.7/153.7 want 88.7 | knee 141.9/141.9 want 76.9 | ankle 101.3/101.3 want 36.3 | sole at rest 3.7 bob 0.105 rootFloor 0.660 rootpos 0.000
+F3 13s joan k6 h0.765 gap 1.6 tip 2 | heel 33.4 toe 32.7 (3)  heel 33.0 toe 32.5 (2)
+F3 13s     joints (cm) hip 127.8/127.8 want 62.8 | knee 112.3/112.3 want 47.2 | ankle 71.5/71.5 want 6.4 | sole at rest 3.7 bob -0.154 rootFloor 0.660 rootpos 0.000
+F3 13s joan k7 h0.505 gap 1.2 tip 10 | heel 4.5 toe 1.8 (10)  heel 4.0 toe 1.5 (10)
+F3 13s sophie stood  | heel 0.4 toe 0.5 (-0)  heel 0.4 toe 0.4 (-0)
+F3 13s     joints (cm) hip 129.2/129.2 want 64.2 | knee 111.7/111.7 want 46.6 | ankle 70.5/70.5 want 5.5 | sole at rest 3.8 bob -0.171 rootFloor 0.660 rootpos 0.000
+F3 13s sophie k2 h0.550 gap 0.3 tip 4 | heel 2.4 toe 1.6 (3)  heel 2.4 toe 1.5 (4)
+F3 13s     joints (cm) hip 59.6/59.6 want 59.6 | knee 47.0/47.0 want 47.0 | ankle 5.8/5.8 want 5.8 | sole at rest 3.8 bob -0.221 rootFloor 0.014 rootpos 0.000
+F3 13s sophie k1 h0.483 gap 0.3 tip 4 | heel 2.7 toe 1.9 (3)  heel 2.8 toe 1.8 (4)
+F3 13s     joints (cm) hip 123.3/123.3 want 58.3 | knee 111.8/111.8 want 46.8 | ankle 70.7/70.7 want 5.6 | sole at rest 3.8 bob -0.230 rootFloor 0.660 rootpos 0.000
+F3 13s sophie k5 h0.475 gap 0.5 tip 6 | heel 2.8 toe 1.5 (5)  heel 2.8 toe 1.4 (5)
+F3 13s     joints (cm) hip 152.8/152.8 want 87.8 | knee 141.3/141.3 want 76.3 | ankle 101.1/101.1 want 36.0 | sole at rest 3.8 bob 0.065 rootFloor 0.660 rootpos 0.000
+F3 13s sophie k6 h0.765 gap 1.2 tip 2 | heel 32.4 toe 31.8 (2)  heel 32.5 toe 31.9 (2)
+F3 13s     joints (cm) hip 127.9/127.9 want 62.9 | knee 111.3/111.3 want 46.3 | ankle 70.2/70.2 want 5.1 | sole at rest 3.8 bob -0.184 rootFloor 0.660 rootpos 0.000
+F3 13s sophie k7 h0.505 gap 0.0 tip 0 | heel 1.8 toe 1.8 (0)  heel 1.9 toe 1.8 (0)
+F3 13s paul stood  | heel 0.8 toe 0.3 (2)  heel 0.5 toe 0.9 (-1)
+F3 13s     joints (cm) hip 129.8/129.8 want 64.8 | knee 116.3/116.3 want 51.3 | ankle 72.1/72.1 want 7.0 | sole at rest 4.0 bob -0.164 rootFloor 0.660 rootpos 0.000
+F3 13s paul k2 h0.550 gap 1.5 tip 8 | heel 3.5 toe 1.3 (10)  heel 3.5 toe 1.4 (8)
+F3 13s     joints (cm) hip 60.1/60.1 want 60.1 | knee 50.2/50.2 want 50.2 | ankle 5.7/5.7 want 5.7 | sole at rest 4.0 bob -0.214 rootFloor 0.014 rootpos 0.000
+F3 13s paul k1 h0.483 gap -0.0 tip 0 | heel 1.7 toe 1.6 (0)  heel 1.8 toe 1.7 (0)
+F3 13s     joints (cm) hip 124.0/124.0 want 59.0 | knee 115.0/115.0 want 50.0 | ankle 70.6/70.6 want 5.5 | sole at rest 4.0 bob -0.222 rootFloor 0.660 rootpos 0.000
+F3 13s paul k5 h0.475 gap 0.1 tip 1 | heel 1.5 toe 1.3 (1)  heel 1.7 toe 1.4 (1)
+F3 13s     joints (cm) hip 153.5/153.5 want 88.5 | knee 143.6/143.6 want 78.6 | ankle 100.7/100.7 want 35.7 | sole at rest 4.0 bob 0.073 rootFloor 0.660 rootpos 0.000
+F3 13s paul k6 h0.765 gap 0.7 tip 2 | heel 32.0 toe 31.2 (3)  heel 32.1 toe 31.3 (3)
+F3 13s     joints (cm) hip 127.8/127.8 want 62.8 | knee 116.1/116.1 want 51.1 | ankle 71.8/71.8 want 6.7 | sole at rest 4.0 bob -0.184 rootFloor 0.660 rootpos 0.000
+F3 13s paul k7 h0.505 gap 1.2 tip 6 | heel 3.2 toe 1.3 (7)  heel 3.2 toe 1.4 (7)
+F3 13s michael stood  | heel 0.4 toe 0.6 (-1)  heel 0.6 toe 0.3 (1)
+F3 13s     joints (cm) hip 131.8/131.8 want 66.8 | knee 118.4/118.4 want 53.4 | ankle 71.9/71.9 want 6.8 | sole at rest 4.4 bob -0.169 rootFloor 0.660 rootpos 0.000
+F3 13s michael k2 h0.550 gap 1.1 tip 5 | heel 3.5 toe 1.8 (5)  heel 3.5 toe 1.9 (5)
+F3 13s     joints (cm) hip 62.1/62.1 want 62.1 | knee 52.5/52.5 want 52.5 | ankle 6.0/6.0 want 6.0 | sole at rest 4.4 bob -0.219 rootFloor 0.014 rootpos 0.000
+F3 13s michael k1 h0.483 gap -0.2 tip 0 | heel 2.5 toe 2.4 (0)  heel 2.5 toe 2.5 (-0)
+F3 13s     joints (cm) hip 126.3/126.3 want 61.3 | knee 117.7/117.7 want 52.6 | ankle 71.1/71.1 want 6.0 | sole at rest 4.4 bob -0.224 rootFloor 0.660 rootpos 0.000
+F3 13s michael k5 h0.475 gap 0.3 tip 1 | heel 2.6 toe 2.1 (2)  heel 2.6 toe 2.2 (1)
+F3 13s     joints (cm) hip 155.8/155.8 want 90.8 | knee 145.2/145.2 want 80.2 | ankle 100.4/100.4 want 35.3 | sole at rest 4.4 bob 0.071 rootFloor 0.660 rootpos 0.000
+F3 13s michael k6 h0.765 gap -0.0 tip 0 | heel 31.2 toe 31.2 (0)  heel 31.2 toe 31.2 (-0)
+F3 13s     joints (cm) hip 129.8/129.8 want 64.8 | knee 118.3/118.3 want 53.3 | ankle 71.7/71.7 want 6.7 | sole at rest 4.4 bob -0.189 rootFloor 0.660 rootpos 0.000
+F3 13s michael k7 h0.505 gap 1.0 tip 5 | heel 3.4 toe 1.8 (5)  heel 3.3 toe 1.9 (4)
+F3 13s no errors
