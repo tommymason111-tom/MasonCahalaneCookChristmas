@@ -1,9 +1,0 @@
-ZS2 25s swing seats -0.82,-16.69 h0.452 | -0.82,-16.03 h0.452 | -0.82,-15.37 h0.452 | 2.81,-9.46 h0.585 | 2.81,-8.69 h0.585
-ZS2 25s joan SAT bob -0.216 shift 0.069 uLegL len 0.345 lLegL len 0.410
-ZS2 25s lisa SAT bob -0.313 shift 0.010 uLegL len 0.400 lLegL len 0.472
-ZS2 25s sophie SAT bob -0.250 shift 0.046 uLegL len 0.367 lLegL len 0.412
-ZS2 25s paul SAT bob -0.243 shift 0.098 uLegL len 0.316 lLegL len 0.445
-ZS2 25s jimmy SAT bob -0.293 shift 0.082 uLegL len 0.334 lLegL len 0.516
-ZS2 25s charli SAT bob -0.278 shift 0.042 uLegL len 0.368 lLegL len 0.451
-ZS2 25s 8 pictures
-ZS2 25s no errors

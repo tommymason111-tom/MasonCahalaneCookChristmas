@@ -1,5 +1,0 @@
-VAN 19s ready true cops true in 9400 ms
-VAN 26s FAILED page.evaluate: TypeError: Cannot set properties of null (setting 'v')
-    at eval (eval at evaluate (:311:30), <anonymous>:3:144)
-    at async <anonymous>:337:30
-VAN 26s PROBLEMS 1 warning sharper: strips could not be checked
