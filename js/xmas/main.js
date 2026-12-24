@@ -55,7 +55,8 @@ import * as famtex from '../famtex.js';      // (phones and headsets: the family
 import * as blackbox from './blackbox.js';      // (where it had got to, if it ever closes by itself)
 import { inStrips } from '../sharper.js';
 import { countOn, setCap, full, sent as handed, nextPicture } from '../chipload.js';
-import { step, setPace, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
+import { earlyFor } from '../early.js';
+import { step, setPace, whilePlaying, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
 import { sweep as clearChip, partsOf, onChip } from './ledger.js';
 import { Comfort } from './vrcomfort.js';
 import { floorTop } from './floortop.js';      // (the floor as it's drawn: its planks, carpet and rugs)
@@ -180,10 +181,11 @@ const CHOOSING = { sh: 1, mb: 2 }, COMING = { sh: 2, mb: 6 }, TITLE = { sh: 4, m
 setCap(() => (!APP.wait || !APP.wait.on || !renderer.xr.isPresenting ? (AHEAD && !APP.world ? TITLE : null) : APP.wait.choosing ? CHOOSING : COMING));
 const calm = async () => { do await chipRest(); while (APP.wait && APP.wait.on && renderer.xr.isPresenting && APP.wait.rest((APP.session && APP.session.frameRate) || 72)); };      // (and while you're choosing in the hallway, it leaves it alone when it needs it: vrwait.js)
 // (with the hallway up there's nothing to keep smooth but the hallway: as much as fits between two pictures of it, not one step a picture)
+let drawnAt = -1e9; whilePlaying(() => (looping && !APP.busy && window.XM && XM.allIn && performance.now() - drawnAt < 500 ? nextFrame : null));      // (and once you're in and playing, whatever's got ready on the side has a little of each picture; if none are being drawn, there's nothing to keep smooth)
 const waiting = () => !!(APP.wait && APP.wait.on), SLICE = () => (waiting() && renderer.xr.isPresenting ? APP.wait.spare((APP.session && APP.session.frameRate) || 72) : 14), pause = () => (waiting() ? step() : nextFrame());
 Ragdoll.pace = pause;
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-const wake = () => { nextPicture(); if (frameWaiters.length) { const w = frameWaiters.splice(0); setTimeout(() => { for (const f of w) f(); }, 0); } };      // (the bringing-in's steps: one a frame, just after it)
+const wake = () => { drawnAt = performance.now(); nextPicture(); if (frameWaiters.length) { const w = frameWaiters.splice(0); setTimeout(() => { for (const f of w) f(); }, 0); } };      // (the bringing-in's steps: one a frame, just after it)
 function tick() {
   wake();
   if (waiting()) { carols.update(); APP.wait.frame(); return; }
@@ -605,7 +607,7 @@ const isProp = (o) => o.isSkinnedMesh || o === player.rig || !!(o.userData && (o
 const _md = new THREE.Vector3(), DOORS = new Set((room.doors || []).map(d => d.group)), solid = game.solid = new Solid(scene, isProp);
 // THE FLOOR YOU SEE (floortop.js): what everybody stands, lies and drops things on. (room.floorAt is the boards under it: a centimetre or two lower)
 const floor = floorTop(room, solid); room.floorTop = floor.top; room.floorUnder = floor.under; if (room.park) room.park.pool.join(game); const bar = game.bar = room.park && SEL.mode !== 'fling' ? new Bar(game) : null;      // (making drinks at the clubhouse: bar.js)      // (the swimming pool: whose splashes they are. levels/park_pool.js)
-{ const on = room.park ? room.park.over(floor.on) : floor.on; room.drawnOn = driving ? driving.over(on) : on; } room.floorSeen = false; FLOOR.at = floor.top; FLOOR.up = 0.003; crumbs.floor = floor.under;
+earlyFor(game); { const on = room.park ? room.park.over(floor.on) : floor.on; room.drawnOn = driving ? driving.over(on) : on; } room.floorSeen = false; FLOOR.at = floor.top; FLOOR.up = 0.003; crumbs.floor = floor.under;
 const seenBlocked = (a, b) => { const d = a.distanceTo(b); return d >= 0.12 && solid.hits(a, b, d - 0.1); };
 // (a thing has size: if you can see any part of it (its middle, top, bottom or sides: a coat hanging in an open bay, under the
 // shelf above it), you can take it)
