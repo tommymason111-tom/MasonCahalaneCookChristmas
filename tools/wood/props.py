@@ -146,7 +146,7 @@ def fir(seed,H=7.,whorls=13,n0=9,n1=4,near=True):
                 for k in (-1,0,1): Ps.append(p+sd*k*wd-np.array([0,abs(k)*wd*.42,0])); Ns.append(unit(np.array([0,1.05,0])+o*.45+sd*k*.45)); Cs.append((sn,.25+.75*u,r.uniform(.8,1.1) if False else .9)); Fs.append((u,k,l))
             F=[]
             for j in range(S_):
-                for k in (0,1): A=j*3+k; F+=[(A,A+1,A+4),(A,A+4,A+3)]
+                for k in (0,1): A=j*3+k; F+=[(A,A+4,A+1),(A,A+3,A+4)]
             Ps=np.array(Ps); g.add(Ps,np.array(Ns),np.array(Cs),F,mat=7,ao=np.clip(.35+.65*np.linalg.norm(Ps[:,[0,2]],axis=1)/max(L,.3),0,1)); g.FL[-1]=np.array(Fs)
             if near and i%2==w%2 and l>.5: B_.append((o*(l*.62)+np.array([0,yy+l*(up*.62-droop*.62*.62*1.35)+.015,0]),o,sd,l*.17))
     for p,o,sd,s in B_:      # (snow lying in lumps along the boughs)
@@ -154,10 +154,41 @@ def fir(seed,H=7.,whorls=13,n0=9,n1=4,near=True):
         for i in range(m): a=i/m*6.283; P.append(p+o*math.cos(a)*s*1.45+sd*math.sin(a)*s*.85-c*s*(.22+.18*abs(math.sin(a)))-np.array([0,math.cos(a)*s*.25,0]))
         F=np.array([(0,i+1,(i+1)%m+1) for i in range(m)]); P=np.array(P); F=F if vnorm(P,F)[0][1]>0 else F[:,::-1]; g.add(P,vnorm(P,F)*.6+np.array([0,.5,0]),srgb(0xf4f8ff),F,mat=8,ao=np.array([1.]+[.75]*m))
     return one(g)
-ALL=dict(lamp=lamp,wardrobe=wardrobe,sledge=sledge,brolly=brolly,parcels=parcels,robin=robin,lodge=lodge,fir1=lambda:fir(1),fir2=lambda:fir(2,8.4,15,9,4),far1=lambda:fir(3,7.5,8,6,3,False))
+def fir0(seed=4,H=7.2,whorls=12,n0=8,n1=4):
+    # (one to stand beside: every bough has twigs of its own, both sides, and the snow lies along them)
+    r=np.random.default_rng(seed); g=Geo(); g.rod([(0,-.2,0),(.02,H*.3,0),(0,H*.97,0)],[.16,.11,.012],n=9,col=0x4a3424,mat=0); U=np.array([0,1.,0])
+    def strip(p0,d,l,w,segs,sn,A,drp,up,lk):      # a flat spray: needles both sides of a stalk (the needles themselves are drawn: wood_look.js)
+        sd=unit(np.cross(U,d)); Ps=[];Ns=[];Cs=[];Fs=[]
+        for j in range(segs+1):
+            u=j/segs; p=p0+d*l*u+U*(l*(up*u-drp*u*u)); wd=w*min(1.,.5+u*2.2)*(1-.82*max(0.,u-.5)/.5)
+            for k in (-1,0,1): Ps.append(p+sd*k*wd-U*abs(k)*wd*.38); Ns.append(unit(U*1.0+d*.35+sd*k*.55)); Cs.append((sn,.4+.6*u,.9)); Fs.append((u,k,lk))
+        F=[]
+        for j in range(segs):
+            for k in (0,1): a=j*3+k; F+=[(a,a+4,a+1),(a,a+3,a+4)]
+        g.add(np.array(Ps),np.array(Ns),np.array(Cs),F,mat=7,ao=np.clip(np.array(A(Ps)),0,1)); g.FL[-1]=np.array(Fs)
+    def lump(p,d,s,q):      # snow lying along a twig: a soft long heap
+        sd=unit(np.cross(U,d)); P=[p+U*s*.42]; m=6
+        for rr,h in ((.58,.27),(1.,-.16)):
+            for i in range(m): a=(i+.5*(rr>.9))/m*6.283; P.append(p+d*math.cos(a)*s*q*rr+sd*math.sin(a)*s*.72*rr+U*s*(h-.10*rr*math.cos(a))*r.uniform(.85,1.12))
+        F=[(0,i+1,(i+1)%m+1) for i in range(m)]
+        for i in range(m): a,b,c,e=i+1,(i+1)%m+1,i+1+m,(i+1)%m+1+m; F+=[(a,c,b),(b,c,e)]
+        P=np.array(P); F=np.array(F); n=vnorm(P,F); F=F if n[0][1]>0 else F[:,::-1]; g.add(P,vnorm(P,F),srgb(0xf4f8ff),F,mat=8,ao=np.array([1.]+[.95]*m+[.66]*m))
+    for w in range(whorls):
+        t=w/(whorls-1); y=H*(.115+.865*t**.92); n=int(round(n0+(n1-n0)*t)); L=(H*.29*(1-t)**.85+.20)
+        for i in range(n):
+            a=(i+.5*(w&1)+r.normal(0,.13))/n*6.283+w*.4; l=L*r.uniform(.82,1.12); o=np.array([math.sin(a),0,math.cos(a)]); sd=np.array([o[2],0,-o[0]]); up=.30+.55*t; drp=(.62-.25*t)*1.2; p0=np.array([0,y+r.normal(0,.05),0]); sn=r.uniform(.45,1.); A=lambda P:.30+.72*np.linalg.norm(np.array(P)[:,[0,2]],axis=1)/max(L,.3)
+            strip(p0,o,l,.10+.045*l,4,sn,A,drp,up,min(4,l*3)); N=4 if l>1.1 else 3 if l>.55 else 2
+            for j in range(N):
+                u=.22+.62*j/max(1,N-1) if N>2 else .35+.35*j
+                for m in (-1,1):
+                    v=min(.95,u+m*.045+r.normal(0,.02)); q=p0+o*l*v+U*l*(up*v-drp*v*v); th=math.radians(r.uniform(44,60)); d=unit(o*math.cos(th)+sd*m*math.sin(th)+U*(up*.45-drp*v*.9)); tl=l*(.52*(1-v)+.17)*r.uniform(.85,1.15); strip(q,d,tl,.075+.085*tl,2,min(1,sn*r.uniform(.8,1.15)),A,.24,.02,min(4,tl*4))
+                    if tl>.24 and r.random()<.30*sn+.08: lump(q+d*tl*.52+U*(tl*(.01-.065)+.012),d,.045+.10*tl,r.uniform(1.6,2.3))
+            if l>.4 and r.random()<.8: v=.62; lump(p0+o*l*v+U*(l*(up*v-drp*v*v)+.015),unit(o+U*(up-2*drp*v)),.05+.055*l,r.uniform(1.6,2.2))
+    return one(g)
+ALL=dict(lamp=lamp,wardrobe=wardrobe,sledge=sledge,brolly=brolly,parcels=parcels,robin=robin,lodge=lodge,fir0=fir0,fir1=lambda:fir(1),fir2=lambda:fir(2,8.4,15,9,4),far1=lambda:fir(3,7.5,8,6,3,False))
 if __name__=='__main__':
     import sys; I=[]
-    for n,(e,a,f) in dict(lamp=((2.2,2.6,4.2),(0,1.55,0),40),wardrobe=((1.2,1.6,4.6),(0,1.15,0),36),sledge=((3.2,1.8,3.0),(0,.75,.6),36),brolly=((.9,.9,1.5),(0,.35,0),36),parcels=((.4,.5,.7),(0,.12,0),30),robin=((.25,.2,.35),(0,.09,0),25),lodge=((1.2,1.4,5.),(0,.55,0),32),fir1=((2,2.4,10.),(0,3.4,0),44)).items():
+    for n,(e,a,f) in dict(lamp=((2.2,2.6,4.2),(0,1.55,0),40),wardrobe=((1.2,1.6,4.6),(0,1.15,0),36),sledge=((3.2,1.8,3.0),(0,.75,.6),36),brolly=((.9,.9,1.5),(0,.35,0),36),parcels=((.4,.5,.7),(0,.12,0),30),robin=((.25,.2,.35),(0,.09,0),25),lodge=((1.2,1.4,5.),(0,.55,0),32),fir0=((2,2.0,7.),(0,2.6,0),50),fir1=((2,2.4,10.),(0,3.4,0),44)).items():
         if len(sys.argv)>1 and n not in sys.argv[1:]: continue
         M=ALL[n](); print(n,info(M)); I.append(shot(M,e,a,f,430,480))
     k=4; I=[np.concatenate(I[i:i+k]+[np.zeros_like(I[0])]*(k-len(I[i:i+k])),1) for i in range(0,len(I),k)]; from PIL import Image; Image.fromarray(np.concatenate(I,0)).save(HERE+'/props.jpg',quality=92)

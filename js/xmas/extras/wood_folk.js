@@ -218,7 +218,7 @@ export class Folks {
   come(c, side, dist, v = 1.1) { const s = this.spot(side, dist, {}, c); c.side = side; c.dist = dist; c.go(s.x, s.z, v, this.you); return c; }
   say(who, text, act, secs) { if (act) who.do(act, secs || (act === 'bow' ? 1.8 : act === 'slap' ? 0.9 : 1.4)); return this.bub.say(who, text); }
   // the light round the lion, and the winter giving way to it
-  warm(k) { const U = this.W.U, L = this.lion; if (!L) return; U.uGold.value.w = k * 1.5; if (L.G.visible) { U.uGold.value.x = L.x + sin(L.yaw) * 0.5 + this.W.at.x; U.uGold.value.y = L.dy + 1.9; U.uGold.value.z = L.z + cos(L.yaw) * 0.5 + this.W.at.z; } const d = this.dawn || 0; this.W.dawn(d); this.W.halo(5, L.x, L.dy + 1.25, L.z, L.G.visible ? 5.2 : 0, 0.34 * k, 0.20 * k, 0.07 * k); }
+  warm(k) { const U = this.W.U, L = this.lion; if (!L) return; U.uGold.value.w = k * 0.85; if (L.G.visible) { U.uGold.value.x = L.x + sin(L.yaw) * 0.5 + this.W.at.x; U.uGold.value.y = L.dy + 1.9; U.uGold.value.z = L.z + cos(L.yaw) * 0.5 + this.W.at.z; } const d = this.dawn || 0; this.W.dawn(d); this.W.halo(5, L.x, L.dy + 1.25, L.z, L.G.visible ? 4.6 : 0, 0.20 * k, 0.125 * k, 0.05 * k); }
 
   // ---- what happens the first time. (It waits at each yield: so many seconds, or till something's so)
   *tale() {
@@ -239,7 +239,7 @@ export class Folks {
     yield 16; sled.come(); this.gust = 1; yield () => sled.here; queen.eyeOn = this.head; yield talk(queen, 'YOU again. FEET.', 'point', 2.2); talk(queen, 'Oh, he\'s STILL here. Drive on!', 'drive', 2.6); yield 1.4; sled.leave(); this.gust = 0; yield 8; this.idle();
   }
   idle() { this.rest = true; }
-  bloom() { const L = this.lion, x = L.x + sin(L.yaw) * 0.5, z = L.z + cos(L.yaw) * 0.5; for (const m of this.W.bloom) { m.position.set(x, ground(x, z), z); m.visible = true; } this.bl = 0; this.bx = x; this.bz = z; this.blooming = true; _u.set(x + this.W.at.x, 1.2, z + this.W.at.z); snd('windchime', _u, 0.8); sfx('powerup', _u, 0.12); }
+  bloom() { const L = this.lion, x = L.x + sin(L.yaw) * 0.5, z = L.z + cos(L.yaw) * 0.5; this.W.flower(x, z); this.bl = 0; this.bx = x; this.bz = z; this.blooming = true; _u.set(x + this.W.at.x, 1.2, z + this.W.at.z); snd('windchime', _u, 0.8); sfx('powerup', _u, 0.12); }
 
   // somebody's been tapped, or stroked
   touch(who) {
@@ -265,7 +265,7 @@ export class Folks {
     // the weather: her gust, his light
     this.gustK = near(this.gustK, this.gust || 0, this.gust ? 1.2 : 0.7, dt); this.glow = near(this.glow, this.glowTo, 0.7, dt); this.dawn = near(this.dawn, this.dawnTo, 0.25, dt); const F = W.fall.U; F.uGust.value = this.gustK; F.uK.value = clamp(0.8 + 0.3 * this.gustK - 0.55 * this.dawn, 0, 1); this.warm(this.glow); if (this.blooming) { this.bl += dt; W.U.uBloom.value = this.bl * 1.3; W.green(this.bx, this.bz, ease(this.bl / 5)); if (this.bl > 6) this.blooming = false; }
     // shadows under everybody, and your own footprints
-    const sh = (i, on, x, z, size, k, yaw = 0, long = 1) => W.shade(i, x, z, size, on ? k : 0, yaw, long); const f = this.faun, S = this.sled; sh(0, f.G.visible, f.x, f.z, 0.9, 0.55); [this.bert, this.bramble].forEach((c, i) => sh(1 + i, c.G.visible, c.x - sin(c.yaw) * 0.08, c.z - cos(c.yaw) * 0.08, 1.0, 0.65)); sh(3, L.G.visible, L.x + sin(L.yaw) * 0.45, L.z + cos(L.yaw) * 0.45, 1.5, 0.6); sh(4, L.G.visible, L.x - sin(L.yaw) * 0.5, L.z - cos(L.yaw) * 0.5, 1.25, 0.55); const on = S.G.visible, n = sin(S.yaw), c = cos(S.yaw); sh(5, on, S.x + n * 0.45, S.z + c * 0.45, 1.9, 0.6); sh(6, on, S.x - n * 0.55, S.z - c * 0.55, 1.9, 0.6); S.deer.forEach((q, i) => sh(7 + i, on, q.x, q.z, 1.5, 0.5)); const r = this.robin.p; sh(9, r.y < 2, r.x, r.z, 0.16, 0.4);
+    const sh = (i, on, x, z, size, k) => W.shade(i, x, z, size, on ? k : 0); const f = this.faun, S = this.sled; sh(0, f.G.visible, f.x, f.z, 0.9, 0.55); [this.bert, this.bramble].forEach((c, i) => sh(1 + i, c.G.visible, c.x - sin(c.yaw) * 0.08, c.z - cos(c.yaw) * 0.08, 1.0, 0.65)); sh(3, L.G.visible, L.x + sin(L.yaw) * 0.45, L.z + cos(L.yaw) * 0.45, 1.5, 0.6); sh(4, L.G.visible, L.x - sin(L.yaw) * 0.5, L.z - cos(L.yaw) * 0.5, 1.25, 0.55); const on = S.G.visible, n = sin(S.yaw), c = cos(S.yaw); sh(5, on, S.x + n * 0.45, S.z + c * 0.45, 1.9, 0.6); sh(6, on, S.x - n * 0.55, S.z - c * 0.55, 1.9, 0.6); S.deer.forEach((q, i) => sh(7 + i, on, q.x, q.z, 1.5, 0.5)); const r = this.robin.p; sh(9, r.y < 2, r.x, r.z, 0.16, 0.4);
     { const l = this.last, dx = head.x - l.x, dz = head.z - l.z, d = hypot(dx, dz); if (d > 0.62) { if (d < 3) { const s = this.boot = -(this.boot || 1), X = head.x + dz / d * 0.09 * s, Z = head.z - dx / d * 0.09 * s; W.print(X, Z, atan2(dx, dz), 0.29, 1); _u.set(X + W.at.x, ground(X, Z), Z + W.at.z); sfx('sd_step', _u, 0.2); snd('brush', _u, 0.12); } l.set(head.x, 0, head.z); } }
   }
   dispose() { if (this.bub) this.bub.dispose(); this.play = null; }
