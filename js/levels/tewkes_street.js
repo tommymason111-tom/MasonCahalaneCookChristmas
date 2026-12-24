@@ -94,7 +94,7 @@ export async function buildStreet(C, H) {
   const ACROSS = [[-37.5, -28.5, 'left', 0, false], [-21.5, -12.5, 'right', 1, true], [-6.5, 2.5, 'left', 2, false], [9.0, 18.0, 'right', 3, true], [24.5, 33.5, 'left', 4, false]];
   await step();
   for (const [x0, x1, gable, i, ch] of ACROSS) await neighbour(x0, x1, FRONT2, -1, { v: i + 2, chimney: ch, gable, door: i % 2 ? 'left' : 'right', win: i % 2 ? 0x3a3d42 : 0xf4f2ec, lights: [L1, L2, L4][i % 3], drive: i % 2 ? 'left' : 'right', car: i % 2 ? [0xf4f4f0, 0x2a2a2a][i % 2] : null, model: i === 1 ? 'pc-car-4' : 'pc-car-1' }); await step();
-  car(k, -10.0, ZROAD + 1.1, PI / 2, 0xc8c8cc, { kind: 'hatch', frost: false, model: 'pc-car-4' }); await step(); car(k, 21.0, ZROAD2 - 1.1, -PI / 2, 0x3a5a8a, { kind: 'saloon', frost: false, model: 'pc-car-2' });
+  car(k, -16.5, ZROAD + 1.1, PI / 2, 0xc8c8cc, { kind: 'hatch', frost: false, model: 'pc-car-4' }); await step(); car(k, 21.0, ZROAD2 - 1.1, -PI / 2, 0x3a5a8a, { kind: 'saloon', frost: false, model: 'pc-car-2' });
 
   // ======================================================== THE REST OF THE ROAD (cheap: instanced bungalows into the fog), the backs behind the garden
   { const bodies = [], roofs = [], wins = [];

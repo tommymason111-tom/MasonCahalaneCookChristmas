@@ -1,4 +1,4 @@
-// SUGAR RUSH: eat three sweet things in a row (Heroes, Quality Street, any of the chocolates, a mince pie; a whole tub counts as three) and everything speeds up: everybody, the clock, the carols,
+// SUGAR RUSH: eat three sweet things in a row (Heroes, Quality Street, any of the chocolates, a mince pie, one out of a tub) and everything speeds up: everybody, the clock, the carols,
 // and they all talk in squeaky little voices till it wears off. In a row: with nothing savoury in between, and not too long about it. In a headset it's the house that goes
 // faster, not your view of it: you only walk a bit quicker. Free Roam (in Nan's Hangry the food's all for Nan, and in Fling a faster run would be cheating)
 import { rush, sfx } from '../../audio.js';
@@ -16,7 +16,7 @@ const DONE = ['Phew. I need a sit down.', 'Ooh. That\'s better.', 'No more sweet
 export default class Sugar {
   constructor(E) { this.E = E; this.n = 0; this.at = 0; this.t = 0; this.k = 0; this.to = 0; this.sayT = 0; this.last = null; this.after = 0; }
   ate(def, it) {
-    if (this.E.g.modeId !== 'roam' || this.E.calm || def.drink || def.prop || it.tiny) return; const n = it.type === 'selectbox' ? 3 : def.sweet || it.type === 'choc' || it.type === 'mincepie' ? 1 : 0; if (!n || this.t - this.at > GAP) this.n = 0; if (!n) return;
+    if (this.E.g.modeId !== 'roam' || this.E.calm || def.drink || def.prop || it.tiny) return; const n = def.sweet || it.type === 'choc' || it.type === 'mincepie' ? 1 : 0; if (!n || this.t - this.at > GAP) this.n = 0; if (!n) return;
     this.n += n; this.at = this.t; if (this.n >= 3) { this.n = 0; this.go(); } }
   go() { const fresh = !this.E.left(this); this.to = 1; this.after = 0; if (fresh) this.sayT = 1.2; this.E.run(this, SECS, { icon: '🍬', title: 'Sugar rush!', line: 'Three sweet things in a row! Hold on tight!', over: 'It\'s wearing off...', fade: 6, kind: 'speed', sfx: 'powerup' }); }
   fading(k) { this.to = k; }
