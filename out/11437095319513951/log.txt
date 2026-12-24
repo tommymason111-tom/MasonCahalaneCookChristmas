@@ -1,3 +1,0 @@
-pics 35s in true
-pics 38s {"man":true,"turn":0,"rim":0,"st":0,"v":0,"holds":"left+right","horns":0}
-pics 54s PROBLEMS 1 warning sharper: strips could not be checked
