@@ -31,7 +31,7 @@ export class Cops {
   mayShoot(c) { let n = 0; for (const o of this.cops) if (o !== c && o.mode === 'foot' && o.job === 'shoot') n++; return n < 4; }
   // (how good they are goes up the longer it's gone on: cops_foot.js fire(). But it's never all over in the first minute: nearly done for that soon, and everything misses)
   kind() { return this.d.t < 50 && this.d.health < 0.35; }
-  shoot(a, b) { const G = this.d.guns; if (G && G.shot) G.shot(a, b, 'pistol', 0.8); }
+  shoot(a, b) { const G = this.d.guns; if (G && G.shot) G.shot(a, b, 'pistol', 0.8); if (this.d.wreck) this.d.wreck.shot(a, b); }
   spotted(who, d) { this.seen = 0; this.last.x = this.you.x; this.last.z = this.you.z; if (this.d.spotted) this.d.spotted(); }
 
   // ---------------------------------------------------------------- what's where

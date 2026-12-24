@@ -1,5 +1,5 @@
 // THE BIGGER TROUBLE'S SOUNDS, all made up as they're needed: the helicopter's blades (a chop that thumps the air when it's over you and is only a mutter a long way off), tyres going bang, cones and
-// barriers knocked flying, a parachute opening, a splash.
+// barriers knocked flying, a parachute opening, a splash. And for a car that's had it (wreck.js): the engine coughing, steam, flames.
 import { fxBus } from '../../audio.js';
 
 const put = (p, x, y, z, t) => { if (p.positionX) { p.positionX.setTargetAtTime(x, t, 0.05); p.positionY.setTargetAtTime(y, t, 0.05); p.positionZ.setTargetAtTime(z, t, 0.05); } else p.setPosition(x, y, z); };
@@ -24,6 +24,9 @@ const MAKE = {
   cone(c, n, o, t, k) { const f = 300 + Math.random() * 120; note(c, o, t, 0.5 * k, 'triangle', f, f * 0.55, 0.16); puff(c, n, o, t, 0.3 * k, 'bandpass', 900, 400, 0.08); return 0.2; },
   clatter(c, n, o, t, k) { for (let i = 0; i < 4; i++) { const a = t + i * (0.05 + Math.random() * 0.07), q = k * (1 - i * 0.2); note(c, o, a, 0.14 * q, 'square', 620 + Math.random() * 900, 420, 0.09); puff(c, n, o, a, 0.4 * q, 'bandpass', 2300, 900, 0.09, 1.4); } return 0.6; },
   fwump(c, n, o, t, k) { puff(c, n, o, t, 0.9 * k, 'lowpass', 260, 1500, 0.30); note(c, o, t + 0.05, 0.6 * k, 'sine', 120, 46, 0.32); return 0.5; },
+  cough(c, n, o, t, k) { for (const [a, f] of [[0, 1], [0.13, 0.8], [0.31, 0.66]]) { note(c, o, t + a, 0.55 * k * f, 'sawtooth', 88 * f, 40, 0.10); puff(c, n, o, t + a, 0.45 * k * f, 'lowpass', 900, 200, 0.10); } if (Math.random() < 0.5) { puff(c, n, o, t + 0.46, 0.9 * k, 'lowpass', 2600, 240, 0.12); note(c, o, t + 0.46, 0.5 * k, 'triangle', 150, 60, 0.12); } return 0.7; },      // (an engine that won't: and now and then a pop out of the back of it)
+  hiss(c, n, o, t, k) { puff(c, n, o, t, 0.5 * k, 'highpass', 2600, 5200, 1.3, 0.6); return 1.4; },
+  crackle(c, n, o, t, k) { for (let i = 0; i < 3; i++) puff(c, n, o, t + Math.random() * 0.22, 0.5 * k * Math.random(), 'bandpass', 1400 + Math.random() * 2600, 900, 0.025, 1.2); puff(c, n, o, t, 0.16 * k, 'lowpass', 420, 180, 0.4); return 0.45; },
   splash(c, n, o, t, k) { puff(c, n, o, t, 0.9 * k, 'bandpass', 700, 2600, 0.5, 0.6); puff(c, n, o, t + 0.22, 0.6 * k, 'bandpass', 2400, 700, 1.0, 0.6); return 1.4; },
 };
 let busy = 0;
