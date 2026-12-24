@@ -1,0 +1,59 @@
+qf 8s key 57.13xaikj.rxp4iz at 1.13 s after the button map 786 ms
+qf 8s M 2327 ; 6528 ; 0,0,1,0,-0.002,1.13,0,0,-1,-0.0014,0,0,-0.88,1.78,-16.027,1 ; ffffff ; false|0|1 ; -163.743 ; Mesh0<Group0<Group188<Group1
+qf 8s M 13332 ; -1 ; 1.1,0,0,0,0,1,0,0,0,0,1.1,0,0,0,0,1 ; ffffff ; false|0|1 ; 538.051 ; Mesh204<Group1<Scene
+qf 8s M 7890 ; -1 ; 1.1,0,0,0,0,1,0,0,0,0,1.1,0,0,0,0,1 ; ffffff ; false|0|1 ; 294.387 ; tewkes out0,0<Group1<Scene
+qf 8s M 6216 ; -1 ; 1.1,0,0,0,0,1,0,0,0,0,1.1,0,0,0,0,1 ; ffffff ; false|0|1 ; -225.876 ; tewkes kitchen<Group1<Scene
+qf 8s M 2628 ; -1 ; 1.1,0,0,0,0,1,0,0,0,0,1.1,0,0,0,0,1 ; ffffff ; false|0|1 ; -408.034 ; tewkes util<Group1<Scene
+qf 8s M 5148 ; -1 ; 1.1,0,0,0,0,1,0,0,0,0,1.1,0,0,0,0,1 ; ffffff ; false|0|1 ; 305.760 ; tewkes nan<Group1<Scene
+qf 8s M 2256 ; -1 ; 1.1,0,0,0,0,1,0,0,0,0,1.1,0,0,0,0,1 ; ffffff ; false|0|1 ; 283.718 ; tewkes bed2<Group1<Scene
+qf 8s M 2904 ; -1 ; 1.1,0,0,0,0,1,0,0,0,0,1.1,0,0,0,0,1 ; ffffff ; false|0|1 ; 191.590 ; tewkes hall<Group1<Scene
+qf 8s M 17736 ; -1 ; 1.1,0,0,0,0,1,0,0,0,0,1.1,0,0,0,0,1 ; ffffff ; false|0|1 ; -137.874 ; tewkes living<Group1<Scene
+qf 8s M 1980 ; -1 ; 1.1,0,0,0,0,1,0,0,0,0,1.1,0,0,0,0,1 ; ffffff ; false|0|1 ; -437.520 ; tewkes dining<Group1<Scene
+qf 8s M 1728 ; -1 ; 1.1,0,0,0,0,1,0,0,0,0,1.1,0,0,0,0,1 ; ffffff ; false|0|1 ; -163.207 ; tewkes out0,-1<Group1<Scene
+qf 8s M 1944 ; -1 ; 1.1,0,0,0,0,1,0,0,0,0,1.1,0,0,0,0,1 ; ffffff ; false|0|1 ; 1603.246 ; tewkes out1,-1<Group1<Scene
+qf 8s M 4068 ; -1 ; 1.1,0,0,0,0,1,0,0,0,0,1.1,0,0,0,0,1 ; ffffff ; false|0|1 ; 2369.973 ; tewkes out1,0<Group1<Scene
+qf 8s M 3276 ; -1 ; 1.1,0,0,0,0,1,0,0,0,0,1.1,0,0,0,0,1 ; ffffff ; false|0|1 ; -1221.925 ; tewkes out-1,0<Group1<Scene
+qf 8s M 2844 ; -1 ; 1.1,0,0,0,0,1,0,0,0,0,1.1,0,0,0,0,1 ; ffffff ; false|0|1 ; -476.629 ; tewkes out-1,1<Group1<Scene
+qf 8s M 2232 ; -1 ; 1.1,0,0,0,0,1,0,0,0,0,1.1,0,0,0,0,1 ; ffffff ; false|0|1 ; 955.762 ; tewkes out0,1<Group1<Scene
+qf 8s M 2844 ; -1 ; 1.1,0,0,0,0,1,0,0,0,0,1.1,0,0,0,0,1 ; ffffff ; false|0|1 ; 2849.947 ; tewkes out1,1<Group1<Scene
+qf 8s M 1548 ; -1 ; 1.1,0,0,0,0,1,0,0,0,0,1.1,0,0,0,0,1 ; ffffff ; false|0|1 ; -1962.784 ; tewkes out-1,-1<Group1<Scene
+qf 8s M 3024 ; -1 ; 1.1,0,0,0,0,1,0,0,0,0,1.1,0,0,0,0,1 ; ffffff ; false|0|1 ; 91.316 ; Mesh300<Group1<Scene
+qf 8s M 26633 ; 69780 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; 310.208 ; stood<Scene
+qf 8s M 129667 ; 317607 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; -297.427 ; stood<Scene
+qf 8s M 6717 ; 13425 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; -260.811 ; stood<Scene
+qf 8s M 15261 ; 30000 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; 510.209 ; stood<Scene
+qf 8s M 2890 ; 5586 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; 491.421 ; stood<Scene
+qf 8s M 10129 ; 25098 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; -297.005 ; stood<Scene
+qf 8s M 57291 ; 87867 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; -82.199 ; stood<Scene
+qf 8s M 3656 ; 11397 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; true|0|1 ; -454.533 ; stood<Scene
+qf 8s M 4518 ; 5286 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; true|0|1 ; 304.850 ; stood<Scene
+qf 8s M 21280 ; 21786 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; 380.541 ; stood<Scene
+qf 8s M 26515 ; 61734 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; -639.778 ; stood<Scene
+qf 8s M 5948 ; 16050 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; -659.264 ; stood<Scene
+qf 8s M 2424 ; 7938 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; true|0|1 ; -696.558 ; stood<Scene
+qf 8s M 9231 ; 19002 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; -86.630 ; stood<Scene
+qf 8s M 3907 ; 7938 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; 289.163 ; stood<Scene
+qf 8s M 1962 ; 3258 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; 1798.232 ; stood<Scene
+qf 8s M 2111 ; 3900 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; 2894.913 ; stood<Scene
+qf 8s M 107992 ; 161262 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; 538.539 ; windy stood<Scene
+qf 8s M 1924 ; 3474 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; 2862.048 ; stood<Scene
+qf 8s M 1839 ; 3654 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; -3410.961 ; stood<Scene
+qf 8s M 2659 ; 5406 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; -1398.511 ; stood<Scene
+qf 8s M 3399 ; 6204 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; 2125.382 ; stood<Scene
+qf 8s M 1999 ; 3942 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; 4452.600 ; stood<Scene
+qf 8s M 3319 ; 5874 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; -780.827 ; stood<Scene
+qf 8s M 3327 ; 10776 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; -734.980 ; stood<Scene
+qf 8s M 2594 ; 4224 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; -1904.616 ; stood<Scene
+qf 8s M 1674 ; 2826 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; -848.379 ; stood<Scene
+qf 8s M 2239 ; 4188 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; 221.220 ; stood<Scene
+qf 8s M 1560 ; 2550 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; -501.903 ; stood<Scene
+qf 8s M 3162 ; 10530 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; -1045.196 ; stood<Scene
+qf 8s M 1674 ; 2826 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; 1074.597 ; stood<Scene
+qf 8s M 2079 ; 3900 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; 2796.925 ; stood<Scene
+qf 8s M 3327 ; 10776 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; 1480.282 ; stood<Scene
+qf 8s M 1834 ; 3114 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; 3676.888 ; stood<Scene
+qf 8s M 1560 ; 2550 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; 3183.820 ; stood<Scene
+qf 8s M 3162 ; 10530 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; -1036.094 ; stood<Scene
+qf 8s M 3392 ; 10917 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; 2214.859 ; stood<Scene
+qf 8s M 1514 ; 2538 ; 1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1 ; ffffff ; false|0|1 ; 2221.765 ; stood<Scene
+qf 8s no errors
