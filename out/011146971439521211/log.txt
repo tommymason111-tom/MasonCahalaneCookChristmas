@@ -1,1 +1,4 @@
 STORYVR 15s in
+STORYVR 29s {"phase":"on","stage":"collect"}
+STORYVR 33s {"stage":"run","in":8,"up":true,"risen":true,"w":0}
+STORYVR 46s {"tr":["run s-48 y0.0 v0.0 head 1.21","run s-48 y0.0 v0.1 head 1.21","run s-46 y0.0 v4.1 head 1.21","run s-41 y0.0 v7.7 head 1.21","run s-35 y0.0 v10.7 head 1.21","run s-25 y0.0 v13.4 head 1.21","run s-16 y0.0 v13.4 head 1.21","run s-6 y0.0 v13.4 head 1.21","ramp s-3 y0.0 v13.4 head 1.21","ramp s6 y0.1 v18.8 head 1.18","ramp s20 y1.2 v20.7 head 1.13","ramp s36 y3.8 v20.7 head 1.12","ramp s49 y7.0 v20.7 head 1.09","ramp s61 y11.0 v20.7 head 1.09","air s62 y11.0 v20.7 head 1.22","air s75 y14.2 v19.5 head 1.12","air s83 y14.7 v19.5 head 1.22","air s89 y14.3 v19.5 head 1.23","air s96 y13.1 v19.5 head 1.27","air s104 y10.7 v19.5 head 1.30","air s113 y6.5 v19.5 head 1.35","air s123 y0.7 v19.5 head 1.43"],"worst":111,"landed":{"ring":0,"x":15.717058853611078,"z":-147.56116292872755}}
