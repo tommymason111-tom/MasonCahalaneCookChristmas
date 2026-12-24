@@ -1,0 +1,35 @@
+ck-d9 55s ready true cops true in 29437 ms
+ck-d9 55s as it was {"phase":"off","stage":"off","inCar":"no","cars":"captur -12.1,3.9,0 v0 b1 ridefalse airfalse vistrue; ecosport -3.7,8.56,1.57 v0 b1 ridefalse airfalse vistrue; juke 4.7,8.56,1.57 v0 b1 ridefalse airfalse vistrue","cops":0,"copRun":false,"patrols":0,"stolen":0,"takenParked":0,"guns":",0","family":"charli home acttrue autotrue drawnhere pichere headok tagtrue nextok lifeok habitok\njimmy home acttrue autotrue drawnhere pichere headok tagtrue nextok lifeok habitok\njoan home acttrue autotrue drawnhere pichere headok tagtrue nextok lifeok habitok\nkaren home acttrue autotrue drawnhere pichere headok tagtrue nextok lifeok habitok\nlisa home acttrue autotrue drawnhere pichere headok tagtrue nextok lifeok habitok\nmichael home acttrue autotrue drawnhere pichere headok tagtrue nextok lifeok habitok\npaul home acttrue autotrue drawnhere pichere headok tagtrue nextok lifeok habitok\nsophie home acttrue autotrue drawnhere pichere headok tagtrue nextok lifeok habitok","player":"seatfalse drivefalse seatedfalse handsfalse posefalse rigtip0,0 knockfalse","at":"start","eye":2.22,"paused":false,"slow":1,"chase":false,"places":"Nan's house,Clubhouse","body":"ui-grabmode ui-noeat ui-nothrow","todo":"","stars":false,"veil":false,"card":false,"tag":false,"glove":false,"sun":"ffdcb0","carols":0,"blockers":438,"colliders":313,"bodies":97,"kids":410,"movers":0,"more":0,"free":26526}
+ck-d9 56s go got to {"phase":"on","stage":"go","in":0,"of":0,"drag":null,"inCar":"st-2","cops":1,"ms":1217}
+ck-d9 57s go ended {"took":"over","card":"😴\nWHAT A WEIRD DREAM\n20\n🏆 Your best yet!\n\nThat's the last time you have cheese before bed.\n\n🏡 GO BACK TO NAN'S"}
+ck-d9 57s go not as it was {"bodies":[97,185],"kids":[410,581]}
+ck-d9 58s collect got to {"phase":"on","stage":"collect","in":0,"of":8,"drag":null,"inCar":"st-2","cops":1,"ms":1358}
+ck-d9 59s collect ended {"took":"over","card":"😴\nWHAT A WEIRD DREAM\n0\nBest 20\n\nThat's the last time you have cheese before bed.\n\n🏡 GO BACK TO NAN'S"}
+ck-d9 59s collect not as it was {"bodies":[97,185],"kids":[410,581]}
+ck-d9 60s half got to {"phase":"on","stage":"collect","in":4,"of":8,"drag":null,"inCar":"st-2","cops":1,"ms":1013}
+ck-d9 60s half ended {"took":"over","card":"😴\nWHAT A WEIRD DREAM\n1,000\n🏆 Your best yet!\n\nThat's the last time you have cheese before bed.\n\n🏡 GO BACK TO NAN'S"}
+ck-d9 60s half not as it was {"family":["lisa home actfalse autotrue drawnhere pichere headok tagtrue nextok lifeok habitok"],"bodies":[97,185],"kids":[410,581]}
+ck-d9 62s drag got to {"phase":"on","stage":"collect","in":0,"of":8,"drag":"charli","inCar":null,"cops":1,"ms":1582}
+ck-d9 63s drag ended {"took":"over","card":"😴\nWHAT A WEIRD DREAM\n0\nBest 1,000\n\nThat's the last time you have cheese before bed.\n\n🏡 GO BACK TO NAN'S"}
+ck-d9 63s drag not as it was {"bodies":[97,186],"kids":[410,581]}
+ck-d9 65s run got to {"phase":"on","stage":"run","in":8,"of":8,"drag":"charli","inCar":"st-2","cops":1,"ms":2166}
+ck-d9 66s run ended {"took":"over","card":"😴\nWHAT A WEIRD DREAM\n2,020\n🏆 Your best yet!\n\nThat's the last time you have cheese before bed.\n\n🏡 GO BACK TO NAN'S"}
+ck-d9 66s run not as it was {"bodies":[97,186],"kids":[410,581]}
+ck-d9 69s ramp got to {"phase":"on","stage":"ramp","in":8,"of":8,"drag":"charli","inCar":"st-2","cops":1,"ms":3604}
+ck-d9 70s ramp ended {"took":"on","safe":true,"card":"😴\nWHAT A WEIRD DREAM\n2,110\n🏆 Your best yet!\n\nThat's the last time you have cheese before bed.\n\n🏡 GO BACK TO NAN'S"}
+ck-d9 70s ramp not as it was {"bodies":[97,186],"kids":[410,581]}
+ck-d9 74s air got to {"phase":"on","stage":"air","in":8,"of":8,"drag":"charli","inCar":"st-2","cops":1,"ms":3774}
+ck-d9 75s air ended {"took":"on","safe":true,"card":"😴\nWHAT A WEIRD DREAM\n2,110\nBest 2,110\n\nThat's the last time you have cheese before bed.\n\n🏡 GO BACK TO NAN'S"}
+ck-d9 75s air not as it was {"family":["lisa home actfalse autotrue drawnhere pichere headok tagtrue nextok lifeok habitok"],"bodies":[97,186],"kids":[410,581]}
+ck-d9 79s slide got to {"phase":"on","stage":"slide","in":8,"of":8,"drag":"charli","inCar":"st-2","cops":0,"ms":3628}
+ck-d9 79s slide ended {"took":"on","safe":true,"card":"😴\nWHAT A WEIRD DREAM\n11,120\n🏆 Your best yet!\n\nThat's the last time you have cheese before bed.\n\n🏡 GO BACK TO NAN'S"}
+ck-d9 79s slide not as it was {"bodies":[97,186],"kids":[410,581]}
+ck-d9 83s done got to {"phase":"on","stage":"done","in":8,"of":8,"drag":"charli","inCar":"st-2","cops":0,"ms":4294}
+ck-d9 84s done ended {"took":"on","safe":true,"card":"😴\nWHAT A WEIRD DREAM\n11,070\nBest 11,120\n\nThat's the last time you have cheese before bed.\n\n🏡 GO BACK TO NAN'S"}
+ck-d9 84s done not as it was {"bodies":[97,186],"kids":[410,581]}
+ck-d9 88s card got to {"phase":"over","stage":"done","in":8,"of":8,"drag":"charli","inCar":"st-2","cops":0,"ms":4705}
+ck-d9 89s card ended {}
+ck-d9 89s card not as it was {"family":["lisa home actfalse autotrue drawnhere pichere headok tagtrue nextok lifeok habitok"],"bodies":[97,186],"kids":[410,581]}
+ck-d9 93s after got to {"phase":"free","stage":"after","in":8,"of":8,"drag":"charli","inCar":null,"cops":0,"ms":3608}
+ck-d9 93s after ended {"btn":"↻ Restart"}
+ck-d9 93s after not as it was {"bodies":[97,186],"kids":[410,582]}

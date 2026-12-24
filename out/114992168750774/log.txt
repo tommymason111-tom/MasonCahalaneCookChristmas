@@ -1,4 +1,0 @@
-ST 35s 0 {"who":"lisa,jimmy,charli","at":["michael","walk","sit",32.3,null],"min":[1.46,1.19],"headNearerThan11":"0s","rootUnder1":"0s","by":{},"jumps":0,"secs":60,"you":"0m","throws":23,"res":"Top shot: Charli, 8 hits. Charli got you 6 times!","bads":0,"left":0,"maxms":"16.2","byS":""}
-ST 48s 1 {"who":"lisa,charli,paul","at":["lisa","walk","follow",40.8,null],"min":[2.74,2.77],"headNearerThan11":"0s","rootUnder1":"0s","by":{},"jumps":0,"secs":56,"you":"0m","throws":0,"res":"Everybody missed!","bads":55,"left":0,"maxms":"7.3","byS":""}
-ST 60s 2 {"who":"lisa,charli,paul","at":["karen","walk","fight",0,null],"jump":"karen 4.2 idle","min":[1.58,1.54],"headNearerThan11":"0s","rootUnder1":"0s","by":{},"jumps":2,"secs":52,"you":"0m","throws":27,"res":"Top shot: Lisa, 9 hits. Lisa got Charli 5 times!","bads":55,"left":0,"maxms":"8.3","byS":""}
-ST 61s no errors
