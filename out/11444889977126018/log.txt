@@ -9,3 +9,7 @@ sb-tap | the kitchen | sb-sink | mix:27 | 2.2,1.84,-4.55
 basin-top | the en-suite basin | basin-top | mix:44 | -1.05,1.58,-4.22
 sb-basin | the bathroom basin | sb-basin | mix:32 | -4.08,1.75,2.1
 tpA 25s off {"k":0,"heat":0,"drop":0,"land":null,"lv":0,"film":0,"live":false,"u":"0/0.00"} sa_the-kitchen_1off.jpg
+tpA 28s cold {"k":1,"heat":0.01,"drop":0.426,"land":0.211,"lv":0.0047,"film":1,"live":true,"u":"1/-1.00"} sa_the-kitchen_2cold.jpg
+tpA 32s hot {"k":1,"heat":1,"drop":0.426,"land":0.206,"lv":0.0196,"film":1,"live":true,"u":"1/1.00"} sa_the-kitchen_3hot.jpg
+tpA 35s drain {"k":0,"heat":0.91,"drop":0.426,"land":0.243,"lv":0.0072,"film":1,"live":true,"u":"0/0.00"} sa_the-kitchen_4drain.jpg
+tpA 35s no errors
