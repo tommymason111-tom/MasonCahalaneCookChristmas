@@ -1,0 +1,4 @@
+k_barph 13s by it {"st":"here","near":true,"act":"🍸 MAKE A DRINK","cls":"menu","card":null,"M":null,"menu":false}
+k_barph 18s pressed {"st":"here","near":true,"act":"🍸 MAKE A DRINK","cls":"","card":null,"M":null,"menu":true}
+k_barph 19s chosen {"st":"here","near":true,"act":"4 steps away","cls":"far","card":"Come round behind the bar","M":"espressomartini","menu":false}
+k_barph 20s behind {"st":"here","near":true,"act":"PICK IT UP","cls":"","card":"Get a cocktail glass","M":"espressomartini","menu":false}
