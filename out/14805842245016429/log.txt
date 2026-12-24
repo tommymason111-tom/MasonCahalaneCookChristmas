@@ -1,0 +1,17 @@
+mem3 35s 0 {"MB":55.6,"buf":276.4,"els":4165,"jsl":87,"geo":429,"tex":267,"bodies":97,"joints":0,"items":34,"nodes":2531,"ls":37,"iv":3,"prog":128}
+mem3 56s 1 tewkes {"MB":76.3,"buf":341.5,"els":4351,"jsl":89,"geo":334,"tex":179,"bodies":108,"joints":0,"items":30,"nodes":2624,"ls":37,"iv":3,"prog":167}
+mem3 72s 2 sandybay {"MB":73.4,"buf":363.3,"els":4353,"jsl":88,"geo":244,"tex":174,"bodies":108,"joints":0,"items":37,"nodes":2559,"ls":37,"iv":3,"prog":194}
+mem3 89s 3 tewkes {"MB":75.7,"buf":334.6,"els":4358,"jsl":88,"geo":301,"tex":169,"bodies":97,"joints":0,"items":30,"nodes":2612,"ls":37,"iv":3,"prog":191}
+mem3 105s 4 sandybay {"MB":76.7,"buf":362.5,"els":4354,"jsl":88,"geo":244,"tex":174,"bodies":119,"joints":0,"items":37,"nodes":2689,"ls":37,"iv":3,"prog":198}
+mem3 121s 5 tewkes {"MB":73.3,"buf":290.3,"els":4332,"jsl":88,"geo":299,"tex":169,"bodies":108,"joints":0,"items":30,"nodes":2739,"ls":37,"iv":3,"prog":195}
+mem3 136s 6 sandybay {"MB":78.2,"buf":362.6,"els":4354,"jsl":88,"geo":244,"tex":174,"bodies":119,"joints":0,"items":37,"nodes":2689,"ls":37,"iv":3,"prog":198}
+mem3 152s 7 tewkes {"MB":79.1,"buf":338.5,"els":4362,"jsl":88,"geo":301,"tex":169,"bodies":108,"joints":0,"items":30,"nodes":2735,"ls":37,"iv":3,"prog":195}
+mem3 167s 8 sandybay {"MB":79,"buf":362.7,"els":4355,"jsl":88,"geo":244,"tex":174,"bodies":108,"joints":0,"items":37,"nodes":2558,"ls":37,"iv":3,"prog":198}
+mem3 183s 9 tewkes {"MB":80.6,"buf":336.9,"els":4360,"jsl":88,"geo":299,"tex":169,"bodies":108,"joints":0,"items":30,"nodes":2736,"ls":37,"iv":3,"prog":195}
+mem3 198s 10 sandybay {"MB":80.2,"buf":365.9,"els":4361,"jsl":88,"geo":244,"tex":174,"bodies":119,"joints":0,"items":37,"nodes":2689,"ls":37,"iv":3,"prog":199}
+mem3 215s 11 tewkes {"MB":81.4,"buf":338.5,"els":4364,"jsl":88,"geo":299,"tex":169,"bodies":108,"joints":0,"items":30,"nodes":2733,"ls":37,"iv":3,"prog":196}
+mem3 232s 12 sandybay {"MB":84.4,"buf":404.5,"els":4380,"jsl":88,"geo":244,"tex":174,"bodies":97,"joints":0,"items":37,"nodes":2435,"ls":37,"iv":3,"prog":198}
+mem3 232s broke 374
+mem3 232s house: heap 73.4 > 84.4 MB, buffers 363.3 > 404.5, geo 244 > 244, tex 174 > 174, bodies 108 > 97, listeners 88 > 88, elements 4353 > 4380, over 5
+mem3 232s scene: Group 164>163, Sprite (hid) 56>50, Sprite 4>5, Group (hid) 51>50
+mem3 232s PROBLEMS 1 heap grows 2.2 MB a time
