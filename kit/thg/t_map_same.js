@@ -1,9 +1,9 @@
-// THE LITTLE DETAILS, BEFORE AND AFTER: is everything put down in the same place as it was with the map worked out the old way (thg/old_b9: details.js and main.js at b9b296de)?
+// THE LITTLE DETAILS, BEFORE AND AFTER: is everything put down in the same place as it was with the map worked out the old way (thg/old_b9_*: details.js and main.js at b9b296de)?
 //   t_map_same.js LABEL place mode me        And then: does the key change when the house has really changed (one thing moved 2 cm, one chair's points, one colour, the ground 3 cm up)?  And is a kept map used the second time?
-const fs = require('fs'), path = require('path'), OLD = path.join(__dirname, 'old_b9');
+const fs = require('fs'), path = require('path'), OLD = path.join(__dirname, 'old_b9_');
 module.exports = async ({ fresh, url, log, args }) => { const [place = 'tewkes', mode = 'roam', me = 'tommy'] = args, quest = process.env.DEV === 'quest', out = {};
   const go = async (what, how) => { const pg = await fresh(); pg.on('pageerror', e => log('NOT: PAGE ERROR', what, String(e.stack || e).slice(0, 300)));
-    if (what === 'before') for (const f of ['details', 'main']) await pg.route(new RegExp('/js/xmas/' + f + '\\.js'), r => r.fulfill({ body: fs.readFileSync(path.join(OLD, f + '.js'), 'utf8'), contentType: 'text/javascript' }));
+    if (what === 'before') for (const f of ['details', 'main']) await pg.route(new RegExp('/js/xmas/' + f + '\\.js'), r => r.fulfill({ body: fs.readFileSync(OLD + f + '.js', 'utf8'), contentType: 'text/javascript' }));
     if (how) await pg.route(/\/js\/xmas\/main\.js/, async r => { let t = await (await r.fetch()).text(); if (!t.includes('room.built = await asBuilt(scene);')) log('NOT: nowhere to change the house'); r.fulfill({ body: t.replace('room.built = await asBuilt(scene);', `room.built = await asBuilt(scene); { const L = room.built, big = L.filter(q => q[2].attributes.position.count > 200 && q[2].boundingSphere.radius < 4); ${how} }`), contentType: 'text/javascript' }); });
     if (what !== 'again') { await pg.goto(url('version.json')); await pg.evaluate(() => new Promise(r => { const q = indexedDB.deleteDatabase('xm-pics'); q.onsuccess = q.onerror = q.onblocked = r; })); }
     await pg.goto(url(`?go=1&q=${process.env.Q || (quest ? 'medium' : 'high')}&me=${me}&place=${place}&mode=${mode}`)); await pg.waitForFunction((q) => { const b = document.getElementById(q ? 'enter-vr' : 'play-flat'); return b && !b.hidden && document.body.classList.contains('ready'); }, quest, { timeout: 200000, polling: 50 });
