@@ -1,0 +1,5 @@
+const kit = require('/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/floorw/kit2.js');
+module.exports = async (o) => { const { log } = o; const pg = await kit.open({ ...o, place: 'sandybay', mode: 'roam', extra: '&tex=webp' });
+  const r = await pg.evaluate(async () => { const X = XM, out = [], seen = new Set(); for (let i = 0; i < 6; i++) X.sim(1 / 30);
+    X.scene.traverse(o => { const m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m || seen.has(m) || !m.envMap) return; seen.add(m); const e = m.envMap, im = e.image; out.push([m.type, m.name, m.color && m.color.getHexString(), 'refl', m.reflectivity, 'comb', m.combine, 'env', e.uuid.slice(0, 5), e.constructor.name, 'map', e.mapping, 'img', im && (im.length ? 'cube' + im.length : im.width + 'x' + im.height), 'v', e.version, e.isRenderTargetTexture, o.geometry.attributes.normal ? 'n' : 'NO NORMALS', 'tris', o.geometry.index ? o.geometry.index.count / 3 : o.geometry.attributes.position.count / 3].join(' ')); });
+    out.push('env on scene ' + (X.scene.environment ? 1 : 0)); return out; }); for (const l of r) log(l); };

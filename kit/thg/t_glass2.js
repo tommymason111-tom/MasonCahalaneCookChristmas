@@ -1,0 +1,5 @@
+const kit = require('../floorw/kit2.js');
+module.exports = async (o) => { const { log, args } = o, pg = await kit.open({ ...o, place: args[0] });
+  const r = await pg.evaluate(async () => { for (let i = 0; i < 5; i++) XM.sim(1 / 30); XM.renderer.render(XM.scene, XM.camera); const out = []; for (const it of XM.items.items) { let g = null; it.obj.traverse(q => { if (q.userData.glass) g = q; }); if (!g || out.length > 3) continue; const p = g.parent; let i = 0; const ch = it.obj.children.map(c => c.type + (c.isLOD ? 'LOD' : '') + ' vis ' + c.visible + ' same ' + (c === p) + ' kids ' + c.children.length); let hid = []; for (let q = it.obj; q; q = q.parent) if (!q.visible) hid.push(q.name || q.type);
+      const B = XM.items.batches, b = B.get(p.geometry), bg = B.get(g.geometry); out.push(JSON.stringify({ keys: Object.keys(it).slice(0, 14).join(), dead: it.dead, parent: it.obj.parent && (it.obj.parent.name || it.obj.parent.type), ch, hid, batch: b && b.n, glassBatch: bg && bg.n, mat: g.material.name, pmat: p.material.name, at: it.obj.position.toArray().map(v => +v.toFixed(2)) })); }
+    return out; }); for (const l of r) log(l); };
