@@ -1,1 +1,2 @@
 rss-new 51s 0 sandybay heap 54 buffers 238 geo/tex/prog 541/328/145 now {"browser":271,"zygote":84,"gpu-process":2627,"utility":184,"renderer":2122} most {"browser":271,"zygote":84,"gpu-process":2627,"utility":184,"renderer":2252} free 5099 of 16087
+rss-new 126s 1 tewkes heap 57 buffers 201 geo/tex/prog 617/304/233 now {"browser":311,"zygote":84,"gpu-process":2220,"utility":185,"renderer":2029} most {"browser":314,"zygote":84,"gpu-process":2627,"utility":190,"renderer":2879} free 5579 of 16087
