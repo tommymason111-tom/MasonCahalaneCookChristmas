@@ -501,7 +501,7 @@ const touch = useTouch({
     if (bar && bar.tap(raycaster.ray)) return;
     if (dream && SEL.mode === 'roam' && dream.tap(raycaster.ray)) return;
     if (driving && driving.driving) { driving.nav.tap(raycaster.ray) || driving.turbo.tap(raycaster.ray); return; }      // (sat in a car: its sat nav)
-    const ray = raycaster.ray, reach = 3; if (tubs && tubs.tap(ray)) return;      // (the tub in your hand, or an open one: choctub.js)
+    if (extras && extras.tap(raycaster.ray)) return; const ray = raycaster.ray, reach = 3; if (tubs && tubs.tap(ray)) return;      // (the tub in your hand, or an open one: choctub.js)
     if (mode && mode.onTapRay && mode.onTapRay(ray)) return;      // (Nan's Hangry, lending someone a hand: favours.js)
     let best = null, bd = Infinity;
     for (const it of items.items) { if (it.heldBy || it.dead) continue;
@@ -557,7 +557,7 @@ function nearSeat() {
 }
 function lifeSeat(s) { const ls = game.life && game.life.seats; return ls ? ls.find(o => Math.hypot(o.x - s.x, o.z - s.z) < 0.15) : null; }
 function toggleSit() {
-  if (G.over || SEL.mode === 'fling') return; if (dream && SEL.mode === 'roam' && dream.button('sit')) return;
+  if (G.over || SEL.mode === 'fling') return; if (dream && SEL.mode === 'roam' && dream.button('sit')) return; if (extras && !(driving && driving.driving) && !player.seated && extras.sit()) return;
   if (driving && driving.driving) { driving.getOut(); return; }
   { const c = driving && canDrive() === true && driving.by(); if (c && !player.seated) { driving.getIn(c); return; } }
   if (player.seated) { player.standUp(); return; }
@@ -648,7 +648,7 @@ function updateTouchUI() {
   if (!eat) return;
   // (driving: the horn, and getting out. Nothing else)
   if (driving && driving.driving !== !!driving.shown) { driving.shown = driving.driving; document.body.classList.toggle('ui-drive', driving.shown); }
-  if (driving && driving.driving) { const Q = document.body.classList; if (Q.contains('ui-noeat')) Q.remove('ui-noeat'); touch.setEatLabel('HORN', true); touch.setSit(true, false, 'GET OUT'); return; }
+  if (driving && driving.driving) { const Q = document.body.classList; if (Q.contains('ui-noeat')) Q.remove('ui-noeat'); touch.setEatLabel('HORN', true); touch.setSit(true, false, driving.now.C.hop ? 'GET OFF' : 'GET OUT'); return; }
   if (SEL.mode !== 'fling') {
     const lh = loose && loose.held, pic = !!(lh && loose.isPicture(lh)), ted = !!(teddy && teddy.play.holding), holding = !!(held || lh || ted || (carrier && carrier.who)), B = document.body.classList;
     // the one GRAB button: dimmed until you're aiming at someone (or something) in reach; THROW while you're holding anything
@@ -657,7 +657,7 @@ function updateTouchUI() {
     touch.setZoomLabel(pic ? '🖼️ LOOK' : '🔍 ZOOM', pic ? '🖼️ LOWER' : '🔍 ZOOMED', pic ? !!loose.looking : zoom.goal > 1.05);
     if (lh) { document.getElementById('btn-throw')?.classList.remove('off'); if (!B.contains('ui-noeat')) B.add('ui-noeat'); if (B.contains('ui-nothrow')) B.remove('ui-nothrow'); touch.setSit(!!nearSeat(), player.seated); return; }
   }
-  if (SEL.mode !== 'fling') { const c = driving && !player.seated && canDrive() === true && driving.by(), s = !!nearSeat(), w = !c && !s && dream && dream.steal && dream.steal.word; touch.setSit(!!c || s || !!w, player.seated, c ? 'DRIVE' : w || ''); }      // (w: the dream)
+  if (SEL.mode !== 'fling') { const c = driving && !player.seated && canDrive() === true && driving.by(), s = !!nearSeat(), w = (!c && !player.seated && extras && extras.word) || (!c && !s && dream && dream.steal && dream.steal.word); touch.setSit(!!c || s || !!w, player.seated, c ? c.C.word || 'DRIVE' : w || ''); }      // (w: the dream)
   const give = held && (mode && mode.canGive && mode.canGive(held) || npc && npc.canGive(held));
   const tub = tubs && !give ? tubs.word(held) : '';      // (OPEN, TAKE ONE)
   const label = tub || (!held ? 'EAT' : give ? 'GIVE' : held.def.cracker ? 'PULL' : held.def.drink ? 'DRINK' : held.def.prop ? '—' : 'EAT');

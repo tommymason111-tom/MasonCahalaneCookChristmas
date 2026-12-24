@@ -6,6 +6,7 @@
 //     async load()          its models and pictures, if it's any (made ahead with E.ready(mesh), so nothing hitches when it's first seen)
 //     update(dt)            every picture. Keep it next to nothing till something's going on
 //     ate(def, item)        something's been eaten or drunk (its FOODS entry)     press(hand, key) the use button: true if it was yours
+//     tap(ray)              a screen: somebody's tapped or clicked: true if it was yours     word, sit()   what the SIT button's to say while it's yours (null: it isn't), and it's been pressed
 //     off()                 stop, and put everything back exactly as it was (its time's up, a new game, the secret mode starting, leaving the headset)
 //     dispose()             the house is closing
 //
@@ -43,6 +44,9 @@ export class Extras {
     this.pop.update(this.on); }
   ate(def, item) { for (const it of this.all) if (it.ate) it.ate(def, item); }
   press(h, k) { for (const it of this.all) if (it.press && it.press(h, k)) return true; return false; }
+  tap(ray) { for (const it of this.all) if (it.tap && it.tap(ray)) return true; return false; }
+  get word() { for (const it of this.all) if (it.word) return it.word; return null; }
+  sit() { for (const it of this.all) if (it.word && it.sit && it.sit()) return true; return false; }
   // a new game, the secret mode, out of the headset: everything back as it was
   clear() { this.pop.clear(); for (const it of [...this.on.keys()]) this.stop(it); for (const it of this.all) if (it.reset) try { it.reset(); } catch (e) { console.warn('extras ' + it.id, e); } }
   async ready(o) { const R = this.o.renderer; if (R.compileAsync) await R.compileAsync(o, this.o.camera, this.g.scene).catch(() => {}); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap']) if (x[k] && x[k].image) R.initTexture(x[k]); }); }
