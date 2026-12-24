@@ -1,7 +1,0 @@
-h1 16s club 5.50x0.23 h1.60 at -246.7,60.1: GAVE snap bits 11 far 6 kg 420 brick speed 5.9 -> 4.6 past it 0.8 m, over 2, step 25.7 ms, most 0.001, moving 0 heap 5946/16944 hit_ceramic,crash thud,crash crash,sd_glass
-h1 16s no way at it: club 4.60x0.23 h1.60 at -245.7,69.7
-h1 18s club 0.10x6.64 h1.25 at -194.5,83.9: GAVE snap bits 8 far 5 kg 95 clank speed 3.8 -> 3.5 past it 0.2 m, over 1, step 11.7 ms, most 0.000, moving 0 heap 6756/18768 hit_metal,crash crash
-h1 18s no way at it: club 1.55x1.45 h0.80 at -256.6,87.2
-h1 19s club 0.30x0.30 h2.45 at -245.1,94.5: GAVE snap bits 11 far 4 kg 28 pot speed 5.9 -> 4.5 past it 0.3 m, over 2, step 4.4 ms, most 0.000, moving 0 heap 7864/20364 hit_ceramic,crash crash,sd_glass,hit_metal
-h1 19s no way at it: club 0.70x2.00 h0.75 at -236.8,72.4
-h1 19s no errors
