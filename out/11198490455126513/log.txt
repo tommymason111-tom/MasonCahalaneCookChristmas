@@ -1,2 +1,0 @@
-NXT 72s {"ms":28.5,"ms2":9,"cast":"lisa -5.5,-11.8 | joan 4.7,-15.2 | charli -0.9,-16.0 | karen -4.1,-5.3 | paul 1.3,-13.8 | michael -3.2,-5.3 | sophie -5.5,-12.4 | jimmy -2.6,-6.0","extras":null,"again":5.1}
-NXT 72s no errors

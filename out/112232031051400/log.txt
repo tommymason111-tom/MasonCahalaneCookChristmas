@@ -4,3 +4,7 @@ scanS 79s {"held":true,"word":"BEEP","noeat":false,"t":[[6.2,34],[1.4,110],[0.9,
 scanS 96s {"walls":["miss -21.7,0.0,-24.2 n0.0,1.0,0.0","miss -21.8,0.0,-21.5 n0.0,1.0,0.0","miss -19.5,0.0,-20.2 n0.0,1.0,0.0","wall -16.8,0.0,-21.2 n0.0,1.0,0.0","wall -17.5,0.0,-23.8 n0.0,1.0,0.0"],"dog":[[-19.45,0.32,-24.24]]}
 scanS 98s {"thrown":[-17.97,0.03,-23.89],"hand":[0,0,0],"beam":false,"home":[1.43,1.613,-4.6],"left":[0,0,0,0,1],"again":[null,null,[1.43,1.613,-4.6],true,"EAT",false]}
 scanS 99s {"home":[7.44,0.7,-3.72],"stuck":true,"word":"WRAP","half":["3.01",true,false,"idle","0.00"],"worst":"10"}
+scanS 104s {"on":["paul"],"said":["WRAPPING PAPER! | Run round somebody with it, or click them.","ALL WRAPPED UP! | Paul's a present!"],"hidden":true,"active":false,"at":"4.9"}
+scanS 111s {"go0":false,"go1":true,"go2":true,"go3":true,"on":["paul 15","joan 20"],"path":["-19.6,-24.6","-19.4,-24.2","-19.2,-23.9","-19.1,-23.5","-19.1,-23.5","-20.2,-23.2","-19.7,-23.3","-18.7,-24.3","-18.3,-24.1","-19.5,-22.9","-19.5,-22.9"],"left":"20","secs":"19.7","back":[[true,true,"idle",null],[true,true,"idle",null]],"boxes":0,"said":["WRAPPING PAPER! | Run round somebody with it, or click them.","ALL WRAPPED UP! | Paul's a present!","ALL WRAPPED UP! | Nan's a present!"]}
+scanS 111s {"wrapped":1,"who":["paul"],"koBurst":[0,true,0],"stuckLisa":"lisa","clear":[null,false,true,null,null,[7.44,0.7,-3.72]]}
+scanS 111s PROBLEMS 2 warning sharper: strips could not be checked
