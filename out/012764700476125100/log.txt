@@ -1,0 +1,9 @@
+PN_is 19s visit 1: ready at 5524 ms, pressed 1045 ms on, everybody in at 1610 (from the press), sent before ready 86 MB, between ready and the press 12 MB, in the 12 s after 109 MB, longest step 86 ms, over 60: 2, longest task 116
+PN_is 19s    +52 ms: 86 ms step, sent nothing big
+PN_is 19s    +5065 ms: 61 ms step, sent 1MB 768x384 HTMLCanvasElement 2ms [go details_25b.js 493 < Object.fn details_25b.js 491 < Object.update details.js 157 < Object.frame main.js 975 < tick main.js 195]
+PN_is 19s    marks {"photos":3073,"ready":5524,"family":5636,"in-lisa":5637,"in-joan":6046,"in-charli":6400,"in-karen":6544,"in-paul":6974,"in-michael":7309,"in-sophie":7578,"in-jimmy":7828,"photos-late":8089,"details":8172,"all-in":8179}
+PN_is 37s visit 2: ready at 4000 ms, pressed 1075 ms on, everybody in at 754 (from the press), sent before ready 86 MB, between ready and the press 12 MB, in the 12 s after 121 MB, longest step 54 ms, over 60: 0, longest task 74
+PN_is 54s visit 3: ready at 4045 ms, pressed 1122 ms on, everybody in at 721 (from the press), sent before ready 86 MB, between ready and the press 12 MB, in the 12 s after 109 MB, longest step 62 ms, over 60: 1, longest task 108
+PN_is 54s    +15 ms: 62 ms step, sent nothing big
+PN_is 54s    marks {"photos":2866,"ready":4045,"family":4122,"in-lisa":4127,"in-joan":4384,"in-charli":4659,"in-karen":4809,"in-paul":4978,"in-michael":5139,"in-sophie":5349,"in-jimmy":5545,"photos-late":5730,"details":5879,"all-in":5887}
+PN_is 54s PROBLEMS 1 warning sharper: strips could not be checked
