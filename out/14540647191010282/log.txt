@@ -1,0 +1,11 @@
+q2 25s random walks 252 jumps 952 stuck 0 ended up stood on a table 1
+q2 25s jolt random [0.65,-119.66,-46.52,-119.27,-45.99,"jump 0.37","floor 0.00","random 230","","",[["home","",3.07,0.22],["home","",3,0.22]]]
+q2 25s NOT: random in something tall (home, 3.07 high) by 0.22 at -121.42,-46.85 (jump 0.00, random 230)[["home","",3.07,-0.22],["home","",3,0.22]]
+q2 25s NOT: random in something tall (home, 3.07 high) by 0.22 at -121.38,-46.84 (jump 0.00, random 230)
+q2 25s NOT: random in something tall (home, 3.07 high) by 0.22 at -121.34,-46.83 (jump 0.00, random 230)
+q2 25s NOT: random in something tall (home, 3.07 high) by 0.22 at -121.30,-46.83 (jump 0.00, random 230)
+q2 25s kinds {"in something tall (home, # high) by #":43}
+q2 25s random worst {"side":0.653,"up":0.16,"at":["-116.1","-47.6","0.00","0.21","-0.160"],"sat":["-119.27","-45.99","0.37","0.00","random 230"]}
+q2 25s NOT smooth: random 0.653 sideways in a picture
+q2 25s finished random
+q2 25s no errors

@@ -1,4 +1,0 @@
-VRS 15s in
-VRS 20s start {"vels":[[7.8,true,1,null],[7.8,true,3,null],[7.8,true,5,null],[7.8,true,7,null]],"on":true,"who":"jimmy,paul,tommy,sophie","toasts":["FOOD FIGHT! Grab some food and throw it back!","You can stroke Teddy: put your hand on him"],"n0":[0,4]}
-VRS 79s fight {"pics":["vr_view1","vr_view2","vr_wide1","vr_wide2","vr_end"],"hits":11,"pulses":[11,15],"lastP":0.55,"took":39.4,"res":"Top shot: Jimmy, 10 hits. Jimmy got you 4 times!","toasts":["FOOD FIGHT! Grab some food and throw it back!","You can stroke Teddy: put your hand on him","Food fight over! Top shot: Jimmy, 10 hits. Jimmy got you 4 times!"],"ms":"60,47,47,46,43","own":"12.5 on,hide,arm,arm,arm avg 0.207","loose":0,"jump":true}
-VRS 79s PROBLEMS 1 warning sharper: strips could not be checked
