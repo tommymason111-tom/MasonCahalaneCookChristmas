@@ -1,0 +1,10 @@
+psmichael,lisa 90s michael ready 7.88,6.08
+michael 0 L -0.28,0.046 R -1.09,0.067 gap 0.00 head 1.46
+michael 1 L -0.48,0.058 R -1.17,0.014 gap 0.00 head 1.45
+michael 2 L -0.3,0.051 R -1.06,0.084 gap 0.00 head 1.46
+lisa ready 9.79,9.97
+lisa 0 L -0.27,0.025 R -1.17,0.059 gap 0.00 head 1.43
+lisa 1 L -0.59,0.011 R -1.22,0.028 gap 0.00 head 1.44
+lisa 2 L -0.27,0.005 R -1.09,0.055 gap 0.00 head 1.45
+psmichael,lisa 90s errors 0
+psmichael,lisa 90s no errors
