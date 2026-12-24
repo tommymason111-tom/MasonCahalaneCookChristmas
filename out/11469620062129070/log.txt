@@ -1,0 +1,1 @@
+wheel 23s in [true,{"man":false,"turn":0,"rim":0,"st":0,"v":0,"holds":"","horns":0},"card",true,"a"]
