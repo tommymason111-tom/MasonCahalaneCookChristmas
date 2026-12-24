@@ -23,3 +23,4 @@ ui3-insets 103s   390x844 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn
 ui3-insets 105s   375x667 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
 ui3-insets 107s   667x375 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
 ui3-insets 109s   844x390 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
+ui3-insets 127s in sandybayhangry
