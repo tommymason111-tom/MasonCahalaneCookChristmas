@@ -2,7 +2,7 @@
 const fs = require('fs'), O = '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/jmp/';
 module.exports = async ({ fresh, url, log, ready, allIn }) => { const pg = await fresh(); pg.on('pageerror', e => log('NOT', String(e).slice(0, 300))); await pg.setViewportSize({ width: 844, height: 390 });
   await pg.goto(url('?go=1&q=medium&me=tommy&place=sandybay&mode=roam')); await ready(pg); await pg.evaluate(() => { const f = document.getElementById('play-flat'); f && f.click(); }); await allIn(pg);
-  const r = await pg.evaluate(async () => { const X = XM, P = X.player, R = X.renderer, T = X.THREE, park = X.room.park, w8 = (ms) => new Promise(r => setTimeout(r, ms)); R.setAnimationLoop(null); const wx = -249.967, wz = 92.226, ry = 1.3838, n = [Math.sin(ry), Math.cos(ry)], pics = [], say = [];
+  const r = await pg.evaluate(async () => { const X = XM, P = X.player, R = X.renderer, T = X.THREE, park = X.room.park, w8 = (ms) => new Promise(r => setTimeout(r, ms)); R.setAnimationLoop(null); const wx = -254.798, wz = 58.591, ry = -0.187, n = [Math.sin(ry), Math.cos(ry)], pics = [], say = [];
     const at = (d) => { P.rig.position.x += wx + n[0] * d - P.head.x; P.rig.position.z += wz + n[1] * d - P.head.z; }; await park.near(wx, wz, 60); for (let i = 0; i < 20; i++) { at(2.2); X.sim(1 / 30); await w8(20); } P.flatYaw = Math.atan2(n[0], n[1]) - P.rig.rotation.y; P.flatPitch = -0.25;
     for (let i = 0; i < 150; i++) { X.sim(1 / 30); if (i % 5 === 0) await w8(20); } window.__draw && (window.__draw.on = true);
     const rt = new T.WebGLRenderTarget(844, 475, { colorSpace: T.SRGBColorSpace, samples: 4 }), px = new Uint8Array(844 * 475 * 4), cam = new T.PerspectiveCamera(50, 844 / 475, 0.05, 400);
