@@ -1,0 +1,24 @@
+nv_r_tapt 9s captur in: to 0 You're here Nan's house []
+nv_r_tapt 9s   strip null
+nv_r_tapt 10s   dash button 0 at 317,543 to 0 You're here Nan's house []
+nv_r_tapt 11s   dash map at 314,460 to 0 You're here Nan's house []
+nv_r_tapt 12s   a tap on the windscreen to 0 You're here Nan's house []
+nv_r_tapt 12s   out [true,true,true]
+nv_r_tapt 13s ecosport in: to 0 You're here Nan's house []
+nv_r_tapt 13s   strip null
+nv_r_tapt 14s   dash button 0 at 377,424 to 0 You're here Nan's house []
+nv_r_tapt 15s   dash map at 309,414 to 0 You're here Nan's house []
+nv_r_tapt 16s   a tap on the windscreen to 0 You're here Nan's house []
+nv_r_tapt 16s   out [true,true,true]
+nv_r_tapt 17s juke in: to 0 You're here Nan's house []
+nv_r_tapt 18s   strip null
+nv_r_tapt 18s   dash button 0 at 393,417 to 0 You're here Nan's house []
+nv_r_tapt 19s   dash map at 313,400 to 0 You're here Nan's house []
+nv_r_tapt 20s   a tap on the windscreen to 0 You're here Nan's house []
+nv_r_tapt 20s   out [true,true,true]
+nv_r_tapt 28s geometries, textures, page things: 437,244,2271 then after 30 more goes 438,246,2272
+nv_r_tapt 30s a redraw: 0.30 ms usually, 0.40 ms at worst
+nv_r_tapt 31s paused no strip
+nv_r_tapt 33s restarted [false,0,false]
+nv_r_tapt 37s menu {"strip":false,"canvas":true,"texture":true,"map":true}
+nv_r_tapt 37s PROBLEMS 1 warning sharper: strips could not be checked
