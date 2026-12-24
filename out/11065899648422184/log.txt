@@ -1,0 +1,28 @@
+perfIS 53s 
+stage 9 xr false
+runs 14 | pictures with a knock: n 36 middle 8.8 95% 43.9 most 97.8 | the rest: n 1084 middle 6.4 95% 17.3 most 133.1
+{"fence":{"n":6,"most":2.5,"first":2.5},"things":{"n":9,"most":1.5,"first":1.1},"lamp":{"n":1,"most":0.8000000000465661,"first":0.8},"hedge":{"n":4,"most":2.0999999998603016,"first":2.1}}
+slow ones [[1,22,"fence",97.8,89.4],[1,24,"things",41.5,27.6]]
+fence | 98 | 89 | D.update 5, park.look 2, park.update 2, O.split 2, thump 2, meet 5
+things | 42 | 28 | update 2, D.update 4, park.update 1, meet 1
+things | 22 | 15 | D.update 2, park.look 1, park.update 1
+things | 19 | 10 | D.update 3, park.look 2, park.update 2, O.rec 1, meet 2
+things | 10 | 5 | D.update 1, park.look 1, park.update 1
+fence | 13 | 6 | D.update 2, park.look 1, park.update 1, meet 2
+things | 9 | 5 | park.look 1, park.update 1
+fence | 8 | 5 | park.look 1, park.update 1
+things | 6 | 4 | 
+things | 7 | 4 | D.update 1, park.look 1, park.update 1, meet 1
+fence+fence | 9 | 6 | D.update 2, meet 2
+lamp | 22 | 13 | D.update 2, park.look 2, park.update 2, meet 1
+fence | 6 | 4 | D.update 1, park.look 1, park.update 1, meet 1
+things | 6 | 4 | D.update 2
+hedge | 11 | 5 | D.update 3, meet 3, O.flatten 2
+things | 8 | 3 | 
+hedge | 10 | 5 | D.update 2, park.look 1, park.update 1, meet 2, O.flatten 1
+hedge | 14 | 8 | D.update 5, O.gives 3, meet 5, O.hedge 3, O.flatten 2
+hedge | 7 | 4 | D.update 1
+new shaders: park: pool signs/park: signs+park: sales signs/park: signs+park: reception signs/park: signs ; Mesh/MeshLambertMaterial+details tx:all/MeshLambertMaterial ; Mesh/MeshLambertMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshLambertMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshPhongMaterial ; knocked over/things ; Mesh/snow lying ; Mesh/snowing ; Mesh/ShaderMaterial ; Mesh/ShaderMaterial
+shaders made 15 textures 28 over 20
+draws 117, without what is down 110, kinds down 10
+perfIS 53s PROBLEMS 1 warning sharper: strips could not be checked
