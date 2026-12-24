@@ -19,3 +19,17 @@ PO_s1 49s    +4413 ms: 188 ms step, sent nothing big
 PO_s1 49s    +6507 ms: 166 ms step, sent 32MB 4096x2048 ImageBitmap 48ms, 32MB 4096x2048 ImageBitmap 49ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:37337/js/xmas main.js 199]
 PO_s1 49s    +6781 ms: 253 ms step, sent nothing big
 PO_s1 49s    +8522 ms: 91 ms step, sent nothing big
+PO_s1 72s visit 3: ready at 10241 ms, pressed 1187 ms on, everybody in at 4341 (from the press), sent before ready 618 MB, between ready and the press 177 MB, in the 12 s after 784 MB, longest step 155 ms, over 60: 11, longest task 407
+PO_s1 72s    +8 ms: 69 ms step, sent nothing big
+PO_s1 72s    +312 ms: 155 ms step, sent 48MB 4096x3072 ImageBitmap 61ms, 48MB 4096x3072 ImageBitmap 63ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:37337/js/xmas main.js 199]
+PO_s1 72s    +744 ms: 94 ms step, sent 32MB 4096x2048 ImageBitmap 40ms, 32MB 4096x2048 ImageBitmap 40ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:37337/js/xmas main.js 199]
+PO_s1 72s    +1042 ms: 116 ms step, sent 32MB 4096x2048 ImageBitmap 41ms, 32MB 4096x2048 ImageBitmap 41ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:37337/js/xmas main.js 199]
+PO_s1 72s    +1371 ms: 102 ms step, sent 32MB 4096x2048 ImageBitmap 40ms, 32MB 4096x2048 ImageBitmap 41ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:37337/js/xmas main.js 199]
+PO_s1 72s    +6356 ms: 63 ms step, sent nothing big
+PO_s1 72s    +6843 ms: 65 ms step, sent nothing big
+PO_s1 72s    +8306 ms: 123 ms step, sent nothing big
+PO_s1 72s    +11042 ms: 87 ms step, sent nothing big
+PO_s1 72s    +11414 ms: 72 ms step, sent 16MB 2048x2048 ImageBitmap 22ms, 16MB 2048x2048 ImageBitmap 22ms [go details_25b.js 493 < Object.fn details_25b.js 491 < Object.update details.js 157 < Object.frame main.js 975 < tick main.js 195]
+PO_s1 72s    +11659 ms: 91 ms step, sent 16MB 2048x2048 ImageBitmap 24ms, 16MB 2048x2048 ImageBitmap 26ms [go details_25b.js 493 < Object.fn details_25b.js 491 < Object.update details.js 157 < Object.frame main.js 975 < tick main.js 195]
+PO_s1 72s    marks {"photos":7619,"ready":10241,"family":10406,"in-lisa":10407,"in-joan":10819,"in-charli":10987,"in-karen":11078,"in-paul":11578,"in-michael":11731,"in-sophie":12359,"in-jimmy":12681,"photos-late":13019,"details":15758,"all-in":15768}
+PO_s1 72s no errors
