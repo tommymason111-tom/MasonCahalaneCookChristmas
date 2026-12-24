@@ -30,7 +30,8 @@ export class Bar {
   dispose() { this.dead = true; if (this.kit || this.ui) this.drop(); this.gen++; }
 
   update(dt) {
-    const g = this.g, p = g.player, club = this.club; if (!club || this.dead || this.state === 'broken') return; if ((this.due -= dt) <= 0) { this.due = 0.3; [_p.x, _p.z] = clubLocal(p.head.x, p.head.z); this.d = gap(_p.x, _p.z); this.near = this.d < 2.3 && !p.drive && _p.x < CLUB.room.x1; }
+    const g = this.g, p = g.player, club = this.club; if (!club || this.dead || this.state === 'broken') return; if (g.modeId !== 'roam') { if (this.state === 'here') this.drop(); return; }      // (Free Roam only. The same house does for Nan's Hangry: it's put away while that's on, and there again after)
+    if ((this.due -= dt) <= 0) { this.due = 0.3; [_p.x, _p.z] = clubLocal(p.head.x, p.head.z); this.d = gap(_p.x, _p.z); this.near = this.d < 2.3 && !p.drive && _p.x < CLUB.room.x1; }
     if (this.state === 'away') { if (this.d < IN && !p.drive && (club.near !== false || this.d < 6)) this.build(); return; } if (this.state !== 'here') return;
     if (this.d > OUT && !this.M && !this.done.some(D => D.it.heldBy)) { this.awayT += dt; if (this.awayT > 4) { this.awayT = 0; this.drop(); return; } } else this.awayT = 0;
     this.kit.update(dt); if (this.M) this.M.update(dt); if (!this.kit) return; this.cold(dt); if (this.done.length) this.mine(dt); if (this.cardT > 0 && (this.cardT -= dt) <= 0 && !this.M) this.ui.card(null); this.ui.update(dt, this.M || (this.cardT > 0 ? this.last : null), this.near);
