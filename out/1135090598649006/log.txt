@@ -1,5 +1,0 @@
-SEsandybay 1s SAYS Failed to load resource: the server responded with a status of 404 (Not Found)
-SEsandybay 5s {"cls":"keys","xm":true}
-SEsandybay 6s SAYS THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
-SEsandybay 9s {"cls":"keys ready","xm":true}
-SEsandybay 9s no errors
