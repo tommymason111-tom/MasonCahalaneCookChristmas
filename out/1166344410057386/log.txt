@@ -1,0 +1,1 @@
+v4 26s console sharper: strips could not be checked

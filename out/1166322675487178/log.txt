@@ -1,0 +1,2 @@
+e_signs0 50s {"signs":59,"falls":109,"left standing (car stopped or missed)":5,"not lying down":0,"through a wall":5,"bad":["Elmside -91.53,-29.19 way 5 garden","Neptune Way 125.88,443.18 way 4 garden","Seafarer Drive -86.34,251.61 way 3 garden","Shore Drive 309.43,411.5 way 5 garden","Waters Edge 182.57,80.37 way 5 garden"]}
+e_signs0 50s PROBLEMS 2 warning sharper: strips could not be checked

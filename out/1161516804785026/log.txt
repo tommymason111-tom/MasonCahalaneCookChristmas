@@ -1,6 +1,0 @@
-SHOVE 52s ready true cops true in 29834 ms
-SHOVE 57s shove side {"carried":3.66,"fastest":7.2,"mostInOnePicture":1.74,"viewTurned":"0 deg","fastestTurn":"0 deg/s","speed":"0.0 0.0 0.0 0.0 0.0 0.0 0.0 1.7 4.8 6.7 5.9 5.0 4.2 3.5 2.9 1.5 0.5 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0","into":0}
-SHOVE 59s shove side off-centre {"carried":2.13,"fastest":5,"mostInOnePicture":1.74,"viewTurned":"-43.2 deg","fastestTurn":"86 deg/s","speed":"0.0 0.0 0.0 0.0 0.0 0.0 0.0 1.7 4.1 4.1 3.4 2.7 2.2 1.6 1.2 0.6 0.5 0.3 0.1 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0","into":0}
-SHOVE 60s shove behind {"carried":12.53,"fastest":7.6,"mostInOnePicture":2.21,"viewTurned":"0 deg","fastestTurn":"0 deg/s","speed":"0.0 0.0 0.0 0.0 0.0 0.6 5.0 7.6 7.3 7.1 6.9 6.7 6.5 6.2 6.0 5.8 5.6 5.4 5.1 4.9 4.7 4.5 4.3 4.0 3.8 3.6 3.4 3.2 2.9 2.7","into":0}
-SHOVE 61s shove front {"carried":12.53,"fastest":7.6,"mostInOnePicture":2.21,"viewTurned":"0 deg","fastestTurn":"0 deg/s","speed":"0.0 0.0 0.0 0.0 0.0 0.6 5.0 7.6 7.3 7.1 6.9 6.7 6.5 6.2 6.0 5.8 5.6 5.4 5.1 4.9 4.7 4.5 4.3 4.0 3.8 3.6 3.4 3.2 2.9 2.7","into":0}
-SHOVE 61s PROBLEMS 1 warning sharper: strips could not be checked
