@@ -1,0 +1,3 @@
+vrS3 42s ready {"at":[0.14999999999999858,8.25],"cast":"lisa,joan,tommy,karen,paul,michael,sophie,jimmy","sc":[1.43,1.613,-4.6],"wr":[7.444193743586329,0.697,-3.7184176268659743]}
+vrS3 52s wrap OK {"out":[["michael",14.7,false,"anim","walk",true],["joan",19.7,false,"anim","walk",true]],"lit":"loose","took":true,"stuck":"michael","active":false,"a":5.04,"on":["michael"],"presses":3,"two":["michael","joan"],"kept":true,"clear":[0,null,null,true,true,true,0,0,0],"ok":true} SAID ["WRAPPING PAPER! | Go round somebody with it, or pull the trigger.","ALL WRAPPED UP! | Michael's a present!","ALL WRAPPED UP! | Nan's a present!"]
+vrS3 52s PROBLEMS 1 warning sharper: strips could not be checked
