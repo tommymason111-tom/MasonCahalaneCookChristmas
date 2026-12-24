@@ -1,3 +1,169 @@
 pgA 17s {"game":true,"hooked":true,"d":"1.15","button":false,"npc":[]}
 pgA 17s card ["Who are you playing?","","Lisa","Nan","Charli","Karen","Paul","Michael","Sophie","Jimmy","Two of us, taking turns","Just knocking about"]
 pgA 17s SAYS sharper: strips could not be checked
+pgA 45s 0s TOAST Jimmy's on the way over. You break!
+0s    jimmy rest 15.40,1.80 want 7.30,10.00
+0s OBJ You break. Hit it hard!
+7s jimmy SAYS I've got the reach. It's basically cheating.
+7s SHOT me first red potted red 
+7s TOAST You're reds! Another shot. Pot the rest of your reds, then the black.
+7s   turn 0 shots 1 cols red/yellow left {"red":6,"yellow":7} win 
+9s OBJ Your go. You're reds, 6 left.
+13s SHOT me first red potted - 
+13s TOAST Jimmy's go.
+13s   turn 1 shots 1 cols red/yellow left {"red":6,"yellow":7} win 
+14s OBJ Jimmy's go: yellows, 7 left.
+15s    jimmy walk 7.27,10.11 want 4.62,9.84
+21s    jimmy aim 4.62,9.84 want 4.62,9.84
+25s    jimmy stood 4.62,9.84 want 4.62,9.84
+27s SHOT jimmy first yellow potted yellow 
+27s TOAST Jimmy pots one. Jimmy goes again.
+27s   turn 1 shots 1 cols red/yellow left {"red":6,"yellow":6} win 
+28s OBJ Jimmy's go: yellows, 6 left.
+29s    jimmy walk 4.62,9.84 want 6.26,9.64
+34s    jimmy aim 6.26,9.64 want 6.26,9.64
+38s    jimmy stood 6.26,9.64 want 6.26,9.64
+39s SHOT jimmy first yellow potted yellow 
+39s TOAST Jimmy pots one. Jimmy goes again.
+39s   turn 1 shots 1 cols red/yellow left {"red":6,"yellow":5} win 
+39s jimmy SAYS Combo!
+40s OBJ Jimmy's go: yellows, 5 left.
+41s    jimmy walk 6.26,9.64 want 4.72,10.00
+46s    jimmy aim 4.64,10.00 want 4.72,10.00
+50s    jimmy stood 4.64,10.00 want 4.72,10.00
+52s SHOT jimmy first yellow potted - 
+52s TOAST Your go.
+52s   turn 0 shots 1 cols red/yellow left {"red":6,"yellow":5} win 
+52s    jimmy rest 4.64,10.00 want 4.72,10.00
+52s jimmy SAYS Who's got player two's controller?
+53s OBJ Your go. You're reds, 6 left.
+56s SHOT me first red potted - 
+56s TOAST Jimmy's go.
+56s   turn 1 shots 1 cols red/yellow left {"red":6,"yellow":5} win 
+57s OBJ Jimmy's go: yellows, 5 left.
+58s    jimmy walk 5.26,8.32 want 4.48,11.01
+62s    jimmy aim 4.48,11.01 want 4.48,11.01
+65s    jimmy stood 4.48,11.01 want 4.48,11.01
+68s SHOT jimmy first yellow potted yellow WHITE IN
+68s TOAST Foul! The white went in. You get two shots.
+68s   turn 0 shots 2 cols red/yellow left {"red":6,"yellow":4} win 
+68s    jimmy rest 4.48,11.01 want 4.48,11.01
+70s OBJ Your go. You're reds, 6 left. Two shots. Put the white where you like behind the line.
+71s white put down -0.35 -0.63
+75s SHOT me first red potted red 
+75s TOAST Good pot! Another shot.
+75s   turn 0 shots 2 cols red/yellow left {"red":5,"yellow":4} win 
+76s OBJ Your go. You're reds, 5 left. Two shots.
+80s SHOT me first red potted - 
+80s TOAST One more shot.
+80s   turn 0 shots 1 cols red/yellow left {"red":5,"yellow":4} win 
+81s OBJ Your go. You're reds, 5 left.
+84s SHOT me first red potted red 
+84s TOAST Good pot! Another shot.
+84s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+85s OBJ Your go. You're reds, 4 left.
+88s SHOT me first red potted - 
+88s TOAST Jimmy's go.
+88s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+89s OBJ Jimmy's go: yellows, 4 left.
+90s    jimmy walk 4.97,12.26 want 4.96,11.53
+92s    jimmy aim 4.96,11.53 want 4.96,11.53
+95s    jimmy stood 4.96,11.53 want 4.96,11.53
+98s SHOT jimmy first yellow potted - 
+98s TOAST Your go.
+98s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+98s    jimmy rest 4.96,11.53 want 4.96,11.53
+99s OBJ Your go. You're reds, 4 left.
+102s SHOT me first red potted red 
+102s TOAST Good pot! Another shot.
+102s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":4} win 
+102s OBJ Your go. You're reds, 3 left.
+107s SHOT me first red potted - 
+107s TOAST Jimmy's go.
+107s   turn 1 shots 1 cols red/yellow left {"red":3,"yellow":4} win 
+108s OBJ Jimmy's go: yellows, 4 left.
+120s SHOT jimmy first black potted - 
+120s TOAST Foul! Jimmy hit the black first. You get two shots.
+120s   turn 0 shots 2 cols red/yellow left {"red":3,"yellow":4} win 
+121s jimmy SAYS My bad. Two to you.
+122s OBJ Your go. You're reds, 3 left. Two shots.
+125s SHOT me first red potted red 
+125s TOAST Good pot! Another shot.
+125s   turn 0 shots 2 cols red/yellow left {"red":2,"yellow":4} win 
+126s jimmy SAYS That was filthy. Well played.
+126s OBJ Your go. You're reds, 2 left. Two shots.
+131s SHOT me first red potted - 
+131s TOAST One more shot.
+131s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":4} win 
+132s OBJ Your go. You're reds, 2 left.
+135s SHOT me first red potted red 
+135s TOAST Good pot! Another shot.
+135s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":4} win 
+136s OBJ Your go. You're reds, 1 left.
+141s jimmy SAYS floss
+141s SHOT me first red potted - 
+141s TOAST Jimmy's go.
+141s   turn 1 shots 1 cols red/yellow left {"red":1,"yellow":4} win 
+142s OBJ Jimmy's go: yellows, 4 left.
+155s SHOT jimmy first  potted - 
+155s TOAST Foul! Jimmy didn't hit anything. You get two shots.
+155s   turn 0 shots 2 cols red/yellow left {"red":1,"yellow":4} win 
+155s jimmy SAYS My bad. Two to you.
+157s OBJ Your go. You're reds, 1 left. Two shots.
+158s SHOT me first red potted red 
+158s TOAST Just the black now! Pot it to win.
+158s   turn 0 shots 2 cols red/yellow left {"red":0,"yellow":4} win 
+159s OBJ Your go. Pot the black to win! Two shots.
+162s SHOT me first black potted black 
+162s   turn 0 shots 2 cols red/yellow left {"red":0,"yellow":4} win 0
+163s TOAST You win! You potted the black. Get in!
+163s OBJ 
+164s jimmy SAYS Good game. The kids at school can't hear about this.
+167s jimmy SAYS duck
+167s jimmy SAYS duck
+167s jimmy SAYS duck
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+167s jimmy SAYS chatter
+pgA 45s {"frames":1,"shots":22,"mine":15,"picked":true,"t":166.53333333332645,"inTable":0,"farOff":0.08,"longest":12.3,"slowest":236.2,"name":"jimmy","after":{"on":false,"leaving":0,"game":false,"turn":null,"shut":true,"obj":"","ladder":"{\"Tommy\":1}","skill":"{\"tommy\":{\"at\":1.21,\"n\":1}}","who":{"at":["8.0","0.7"],"state":"idle","own":["room","personalityPose","walkMul"],"stick":false,"shot":false,"inside":true,"later":"12.56"}}}
+pgA 45s page errors 0
+pgA 45s PROBLEMS 1 warning sharper: strips could not be checked
