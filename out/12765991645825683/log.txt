@@ -1,0 +1,2 @@
+nv_r_nav_captur 15s captur {"driving":true,"at":[-12.1,3.9,0],"here":true,"now":{"turn":null,"icon":"flag","dist":"","does":"You're here","road":"Nan's house","then":"","left":"","time":"","on":"","said":false},"to":0}
+nv_r_nav_captur 15s club {"to":1,"len":294.2,"turns":["right - 81","left Oakside 89","left - 221"],"now":{"turn":{"at":81.0933110727131,"kind":"right","name":-1,"x":-93.3,"z":9.6,"rung":false},"icon":"right","dist":"80 m","does":"Turn right","road":"for Oakside","then":"left","left":"290 m","time":"1 min","on":"","said":false}}
