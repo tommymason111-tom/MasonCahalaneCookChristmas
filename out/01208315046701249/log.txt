@@ -1,0 +1,2 @@
+sb 95s {"slow":["1 0 120.7 family 18.3","80 1 52.4 family 2","90 1 81.4 family 2","92 1 98.1 family 3","142 2 72.4 family 1.4 park 1.3"],"first":{"n":61,"game":13.5,"draw":7.1,"cars":1.1,"nextDraw":7.4},"early":true,"worst":{"standing":120.7,"off to it":98.1,"round it":11.6,"beside it":9.2},"most":{"standing":211,"off to it":18553,"round it":1479,"beside it":218},"shown":{"shown":4,"whole":1},"n":292}
+sb 95s PROBLEMS 2 warning sharper: strips could not be checked
