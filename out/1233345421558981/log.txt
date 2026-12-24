@@ -1,8 +1,0 @@
-hZ_tkx1 8s HOP parked T1 72Hz: runs 13, 1.7 min, 0.29 km | over 5 cm 0, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.039 at -20.18,21.48,-0.78,0.63 | yaw 0.4 up 0.000 | deepest 0  null (its own measure 0.020 at -15.92,1.39,-3.1) | held 13 times, longest to get out 0.46 s at -17.542,1.563,-2.739, over 2 s 0 (straight back: longest 1.00, no good 0), lifted out 0 | you against the car, most in a picture 0.004 | scraping at 6.53 m/s | knocks 65 fell 14 | most probes 44, mean ms 0.118, over 1 ms 119, over 3 15
-hZ_tkx1 9s HOP kerb T1 72Hz: runs 11, 1.4 min, 0.26 km | over 5 cm 0, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.030 at -6.03,8.02,-1.71,0.4 | yaw 0.1 up 0.000 | deepest 0  null (its own measure 0.020 at -13.78,9.77,-1.88) | held 11 times, longest to get out 0.50 s at -11.794,9.998,-1.576, over 2 s 0 (straight back: longest 0.75, no good 0), lifted out 0 | you against the car, most in a picture 0.004 | scraping at 7.64 m/s | knocks 29 fell 7 | most probes 18, mean ms 0.064, over 1 ms 28, over 3 0
-hZ_tkx1 13s HOP about T1 72Hz: runs 20, 8.8 min, 2.13 km | over 5 cm 0, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.038 at -33.42,1.87,-2.61,13.08 | yaw 0.4 up 0.000 | deepest 0  null (its own measure 0.020 at 20.86,21.69,-0.87) | held 22 times, longest to get out 0.46 s at 20.39,8.714,-2.279, over 2 s 0 (straight back: longest 0.47, no good 0), lifted out 2 | you against the car, most in a picture 0.005 | scraping at NaN m/s | knocks 277 fell 105 | most probes 31, mean ms 0.076, over 1 ms 65, over 3 4
-hZ_tkx1 13s 
-END tewkes 3
-trap LIFT from -87.849,14.193,-2.100,13.400 stick 0.4 1
-trap LIFT from -87.911,18.058,-1.669,10.144 stick -0.5 1
-hZ_tkx1 13s no errors
