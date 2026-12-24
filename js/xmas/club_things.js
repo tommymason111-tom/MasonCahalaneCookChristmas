@@ -63,8 +63,8 @@ export class ClubThings {
   // (ray: a real one. Somebody nearer than it, and it's them you tapped)
   tap(ray) { if (this.calm) return false; for (const it of this.parts) if (it.tap && it.tap(ray)) return true; const A = this.ray(ray.origin, ray.direction).pick(0.012); if (!A) return false; const s = A.s, at = A.at.clone(); if (this.someone(this.local(ray.origin, V()), at, 0.02)) return false; return this.use(s, at, null, 'tap'); }
   seatBy() { const h = this.g.player.head; for (const s of this.club.seats()) if (Math.hypot(s.x - h.x, s.z - h.z) < 1.25) return true; return false; }
-  get word() { if (this.calm || this.xr) return null; for (const it of this.parts) { const w = it.word; if (w) return w; } const s = this.look; return s && (!s.on || s.on()) && !this.seatBy() ? (typeof s.word === 'function' ? s.word() : s.word) : null; }
-  sit() { if (!this.word) return false; for (const it of this.parts) if (it.word) return it.sit(); return this.use(this.look, this.lookAt, null, 'button'); }
+  get word() { if (this.calm || this.xr) return null; for (const it of this.parts) { const w = it.word; if (typeof w === 'string' && w) return w; } const s = this.look; return s && (!s.on || s.on()) && !this.seatBy() ? (typeof s.word === 'function' ? s.word() : s.word) : null; }
+  sit() { if (!this.word) return false; for (const it of this.parts) if (typeof it.word === 'string' && it.word) return it.sit(); return this.use(this.look, this.lookAt, null, 'button'); }
   reset() { for (const it of this.parts) if (it.reset) try { it.reset(); } catch (e) { console.warn('clubhouse', e); } this.over = [null, null]; this.look = null; }
   dispose() { this.dead = true; for (const it of this.parts) try { it.dispose && it.dispose(); } catch (e) { console.warn('clubhouse', e); } this.parts.length = 0; this.spots.length = 0; this.lift.dispose(); }
 }

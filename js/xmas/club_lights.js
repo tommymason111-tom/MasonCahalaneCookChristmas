@@ -20,9 +20,9 @@ export default class {
     const m = this.mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false })); m.name = 'clubhouse: light switches'; m.userData.live = m.userData.park = true; m.raycast = () => {}; m.matrixAutoUpdate = false; this.C.group.add(m); m.updateMatrixWorld(true);
     const word = () => this.on ? 'LIGHTS OFF' : 'LIGHTS ON', use = () => { this.flip(); }; for (const [x, y, z, ry] of PLATES) this.C.spot({ key: 'lights', at: [x, y, z], half: [0.055, 0.055, 0.03], ry, far: 3.5, size: 0.055, word, hint: 'The lights: press for on and off', use }); for (const [x, y, z] of LAMPS) this.C.spot({ key: 'lamp', at: [x, y, z], half: [0.09, 0.11, 0.09], far: 3, size: 0.1, word, use });
   }
-  flip(quiet) { this.on = !this.on; this.make(this.on); const C = this.C, me = C.me; if (!quiet) { C.say('lightswitch', me.x, me.y - 0.3, me.z, 0.9); if (!this.on) this.word(); } }
+  flip(quiet) { this.on = !this.on; this.make(this.on); const C = this.C, me = C.me; if (!quiet) { C.say('lightswitch', me.x, me.y - 0.3, me.z, 0.9); if (!this.on) this.remark(); } }
   // somebody'll have something to say about it, once in a while
-  word() { const C = this.C, N = C.g.npc && C.g.npc.on; if (!N || C.t < this.quiet) return; let b = null, bd = 9; const h = C.g.player.head; for (const c of N) { const d = Math.hypot(c.pos.x - h.x, c.pos.z - h.z); if (d < bd && !c.down && c.faded === 1) { bd = d; b = c; } } if (b) { this.quiet = C.t + 20; b.say(SAY[this.n++ % SAY.length], 3); } }
+  remark() { const C = this.C, N = C.g.npc && C.g.npc.on; if (!N || C.t < this.quiet) return; let b = null, bd = 9; const h = C.g.player.head; for (const c of N) { const d = Math.hypot(c.pos.x - h.x, c.pos.z - h.z); if (d < bd && !c.down && c.faded === 1) { bd = d; b = c; } } if (b) { this.quiet = C.t + 20; b.say(SAY[this.n++ % SAY.length], 3); } }
   update(dt) { const to = this.on ? 1 : 0; if (this.k === to) return; this.k = to > this.k ? Math.min(1, this.k + dt * 9) : Math.max(0, this.k - dt * 7); const c = 0.4 + 0.6 * this.k; this.C.club.lights(this.k); this.mesh.material.color.setScalar(c); for (const it of this.C.parts) if (it.dim) it.dim(c); }
   // (whatever's drawn by one of us, not by the room, goes down with it: dim(k) in the other club_*.js)
   reset() { if (!this.on) this.flip(true); }
