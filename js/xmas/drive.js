@@ -58,6 +58,7 @@ export class Car {
   // (stood on the ground at its four wheels: up on the hill, nose down the bank. floor: how high the ground is, Driving gives it one)
   set(dt = 0) { const G = this.group, C = this.C, s = Math.sin(this.ry), c = Math.cos(this.ry); let y = 0, tip = 0, lean = 0;
     if (this.floor) { const h = (lx, lz) => this.floor(this.x + lx * c + lz * s, this.z - lx * s + lz * c), a = h(-C.track, C.front), b = h(C.track, C.front), d = h(-C.track, C.rear), e = h(C.track, C.rear); y = (a + b + d + e) / 4; tip = -Math.atan2((a + b - d - e) / 2, C.front - C.rear); lean = Math.atan2((b + e - a - d) / 2, 2 * C.track); y += Math.tan(tip) * (C.front + C.rear) / 2; }
+    if (this.air) { this.y = this.air.y; this.tip = this.air.tip * (this.calm ? 0.55 : 1); this.lean = this.air.lean * (this.calm ? 0.55 : 1); G.position.set(this.x, this.y, this.z); G.rotation.set(this.tip, this.ry, this.lean, 'YXZ'); G.updateMatrixWorld(true); this.turnWheels(); return; }      // (up a ramp, or off the end of it: dream/story.js)
     if (this.calm) { tip *= 0.55; lean *= 0.55; } const k = dt ? 1 - Math.exp(-12 * dt) : 1;      // (calm: with somebody in it in a headset it tips about half as far: they're sat level, so the wheel would swing away from their hands)
     this.y = (this.y || 0) + (y - (this.y || 0)) * (dt ? 1 - Math.exp(-22 * dt) : 1); this.tip = (this.tip || 0) + (tip - (this.tip || 0)) * k; this.lean = (this.lean || 0) + (lean - (this.lean || 0)) * k;
     G.position.set(this.x, this.y, this.z); G.rotation.set(this.tip, this.ry, this.lean, 'YXZ'); G.updateMatrixWorld(true); this.turnWheels(); }
@@ -127,7 +128,7 @@ export class Driving {
       if (xr) this.wheel.into(car); else if (!this.told) { this.told = true; this.say('Forward to go, back to stop, sideways to steer'); } else this.say('🚗 ' + car.C.own); });
   }
   getOut() {
-    const car = this.now; if (!car || this.busy) return; if (Math.abs(car.v) > 0.6) { this.brake = true; return; }      // (it stops first)
+    const car = this.now; if (!car || this.busy || car.ride) return; if (Math.abs(car.v) > 0.6) { this.brake = true; return; }      // (it stops first)
     this.brake = false; this.busy = true; const p = this.g.player, B = this.g.room.outer || this.g.room.bounds;
     this.fade(() => { this.busy = false; if (this.now !== car) return; let far = false;
       let at = this.beside(car); if (!at) { far = true; car.x = car.home.x; car.z = car.home.z; car.ry = car.home.ry; car.st = 0; car.set(); at = this.beside(car) || { x: clamp(car.x, B.x0 + 0.5, B.x1 - 0.5), z: clamp(car.z, B.z0 + 0.5, B.z1 - 0.5) }; }      // (too far from home to walk back: the car's put back where it lives, and you with it)
@@ -189,22 +190,24 @@ export class Driving {
     me.v += clamp((slow ? 0 : want) - me.v, -rate * dt, rate * dt); if (Math.abs(me.v) < 0.02 && Math.abs(want) < 0.05) me.v = 0;
     // (tight at a crawl, so you can turn round in the road; gentle once you're moving)
     const q0 = C.front - C.rear, grip = Math.max(T, Math.min(3, Math.abs(me.v) / FAST)), most = Math.min(0.93, Math.atan(GRIP * Math.pow(grip, 1.35) * q0 / Math.max(1, me.v * me.v)), grip > 1 ? Math.atan(1.5 * q0 / Math.max(1, Math.abs(me.v))) : 9), st0 = me.st; { const q = (man ? 6 : 1.9) * dt; me.st += clamp(x * most - me.st, -q, q); } void st0;
+    // (on rails: the dream's ramp. It says where it goes)
+    const ride = !!me.ride; if (ride) me.ride(dt, x, y);
     // people first
-    const who = Math.abs(me.v) > 0.01 || Math.abs(want) > 0.05 ? this.someone(me, me.v < 0 || (me.v === 0 && want < 0)) : null; if (who) { const can = Math.sqrt(Math.max(0, 2 * 5.5 * grip * (who.d - 0.35))); if (Math.abs(me.v) > can) { me.v = Math.sign(me.v) * can; if (can < 0.05) { this.hold(me, who, dt); if (this.t - this.saidT > 4) { this.saidT = this.t; this.snd.beep(3); this.say(`✋ Mind ${who.who}!`); } } } }
+    const who = !ride && (Math.abs(me.v) > 0.01 || Math.abs(want) > 0.05) ? this.someone(me, me.v < 0 || (me.v === 0 && want < 0)) : null; if (who) { const can = Math.sqrt(Math.max(0, 2 * 5.5 * grip * (who.d - 0.35))); if (Math.abs(me.v) > can) { me.v = Math.sign(me.v) * can; if (can < 0.05) { this.hold(me, who, dt); if (this.t - this.saidT > 4) { this.saidT = this.t; this.snd.beep(3); this.say(`✋ Mind ${who.who}!`); } } } }
     // (and what's coming: along the way it's turning, as far as it'd take to stop. A hedge or a kerb there and it's already slowing, so it eases up to things instead of banging into them)
-    if (Math.abs(me.v) > 1.5 && this.crash.eases(want, me.v)) { const can = this.clear(me, grip); if (Math.abs(me.v) > can) me.v = Math.sign(me.v) * Math.max(can, Math.abs(me.v) - 11 * grip * dt); }
-    for (let go = me.v ? Math.min(5, Math.ceil(Math.abs(me.v) * dt / 0.32)) : 0, D = dt / go; go > 0 && me.v; go--) { const f = me.v * D, b = C.front - C.rear, back = -C.rear, s = Math.sin(me.ry), k = Math.cos(me.ry), rx = me.x - s * back + s * f, rz = me.z - k * back + k * f, ry = me.ry - f / b * Math.tan(me.st), nx = rx + Math.sin(ry) * back, nz = rz + Math.cos(ry) * back, was = this.into(me, me.x, me.z, me.ry), now = this.into(me, nx, nz, ry);
+    if (!ride && Math.abs(me.v) > 1.5 && this.crash.eases(want, me.v)) { const can = this.clear(me, grip); if (Math.abs(me.v) > can) me.v = Math.sign(me.v) * Math.max(can, Math.abs(me.v) - 11 * grip * dt); }
+    for (let go = me.v && !ride ? Math.min(5, Math.ceil(Math.abs(me.v) * dt / 0.32)) : 0, D = dt / go; go > 0 && me.v; go--) { const f = me.v * D, b = C.front - C.rear, back = -C.rear, s = Math.sin(me.ry), k = Math.cos(me.ry), rx = me.x - s * back + s * f, rz = me.z - k * back + k * f, ry = me.ry - f / b * Math.tan(me.st), nx = rx + Math.sin(ry) * back, nz = rz + Math.cos(ry) * back, was = this.into(me, me.x, me.z, me.ry), now = this.into(me, nx, nz, ry);
       const ok = now < 0.02 || now < was - 1e-5;
       // (something's there: crash.js has the knock. It bounces off, scrapes along or shoves it, and it's never left inside anything)
       if (ok) { me.x = nx; me.z = nz; me.ry = turnTo(ry); me.spin += f / C.r; this.stuck = 0; } else { const px = me.x, pz = me.z; this.crash.meet(me, nx, nz, ry, D); me.spin += f / C.r * 0.5; if (Math.hypot(me.x - px, me.z - pz) > Math.abs(f) * 0.2 || Math.abs(me.v) > 0.8) this.stuck = 0; else { this.stuck = (this.stuck || 0) + D; if (this.stuck > 1.6 && Math.abs(want) > 0.5 && this.t - this.saidT > 6) { this.saidT = this.t; this.say(this.wheel.stuck(want > 0, man)); } } }
       // the end of the road: round you go
       for (const e of this.ends) { const q = me[e.ax]; if ((e.dir > 0 ? q > e.at : q < e.at) && !this.busy && Math.sign(me.dir(_v)[e.ax]) === e.dir) { this.busy = true; this.fade(() => { this.busy = false; if (this.now !== me) return; me.v = 0; me.ry = turnTo(me.ry + Math.PI); if (e.ax === 'x') { me.ry = e.dir > 0 ? -Math.PI / 2 : Math.PI / 2; me.z = e.dir > 0 ? e.far : e.near; } me[e.ax] = e.at - e.dir * 0.5; me.st = 0; me.set(); this.place(xr); this.say('End of the road! Turned you round'); }); } }
     }
-    this.crash.slide(me, dt);
+    if (!ride) this.crash.slide(me, dt);
     me.roll += (clamp(me.v * me.v * Math.tan(me.st) * 0.006, -0.03, 0.03) - me.roll) * Math.min(1, dt * 5); if (!xr) me.body.rotation.z = -me.roll; else me.body.rotation.z = 0;
     if (P) { const U = P.under || (P.under = {}); U.x = me.x; U.z = me.z; U.s = Math.sin(me.ry); U.c = Math.cos(me.ry); U.w = C.W / 2 + 0.25; U.l = C.L / 2 + 0.15; (P.movers[0] || (P.movers[0] = {})).x = me.x; P.movers[0].z = me.z; }
     if (!xr && soft && me.v) me.body.position.y = Math.sin(this.t * 23) * Math.sin(this.t * 9.1) * 0.011 * Math.min(1, Math.abs(me.v) / 5); else me.body.position.y = 0;      // (jogged about a bit over the grass. Never in the headset)
-    this.crash.rock(me, xr); me.calm = xr; me.set(dt); if (me.rim) me.rim.rotation.z = this.wheel.rim(me, dt); me.speedo(Math.round(Math.abs(me.v) * MPH)); { const k = Math.min(1, Math.abs(me.v) / FAST), r = 850 + (k > 0.02 ? 900 + 1900 * ((k * 2.6) % 1) : 0) + 700 * Math.min(1, Math.abs(y)); me.rpm = (me.rpm || 850) + (r - (me.rpm || 850)) * Math.min(1, dt * 7); me.point(Math.abs(me.v) * MPH, me.rpm); } this.place(xr); this.nav.update(dt, xr, lock); this.wheel.update(dt, lock); this.turbo.update(dt, lock); this.snd.set(me.v, Math.max(0, Math.abs(y)), soft, T, this.pull);
+    if (!ride) this.crash.rock(me, xr); me.calm = xr; me.set(dt); if (me.rim) me.rim.rotation.z = this.wheel.rim(me, dt); me.speedo(Math.round(Math.abs(me.v) * MPH)); { const k = Math.min(1, Math.abs(me.v) / FAST), r = 850 + (k > 0.02 ? 900 + 1900 * ((k * 2.6) % 1) : 0) + 700 * Math.min(1, Math.abs(y)); me.rpm = (me.rpm || 850) + (r - (me.rpm || 850)) * Math.min(1, dt * 7); me.point(Math.abs(me.v) * MPH, me.rpm); } this.place(xr); this.nav.update(dt, xr, lock); this.wheel.update(dt, lock); this.turbo.update(dt, lock); this.snd.set(me.v, Math.max(0, Math.abs(y)), soft, T, this.pull);
     if (P) { const A = P.ahead || (P.ahead = { x: 0, z: 0 }), k = Math.abs(me.v) > 12 ? me.v * 0.9 : 0; A.x = Math.sin(me.ry) * k; A.z = Math.cos(me.ry) * k; }      // (going fast, the park's told where you'll be in a second, so it's ready)
     if (this.brake && Math.abs(me.v) < 0.1) this.getOut();
   }

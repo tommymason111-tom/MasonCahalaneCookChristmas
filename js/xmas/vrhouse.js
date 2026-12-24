@@ -188,6 +188,7 @@ export class HouseUi {
     const t = performance.now(), dt = Math.min(0.1, (t - this.last) / 1000); this.last = t; const w = this.W; if (!this.made || !w) return; const p = w.player;
     // Y: the menu, and away again
     const L = controllerOf('left'), gp = L && !L.data.hand && L.data.gamepad, y = !!(gp && gp.buttons[5] && gp.buttons[5].pressed); if (y && !this.y && !(this.open && this.open.stay)) { if (this.open && this.open !== this.board) this.resume(); else if (!this.open) this.pauseNow(); } this.y = y;      // (stay: one with only its own button to get rid of it. The dream)
+    if (this.open && this.open.onB) { const R = controllerOf('right'), rp = R && !R.data.hand && R.data.gamepad, b = !!(rp && rp.buttons[5] && rp.buttons[5].pressed); if (b && !this.b) this.open.onB(); this.b = b; }      // (a card B puts away as well: the dream's)
     if (this.soon && !w.placing()) { this.soon = false; if (!this.open && !(this.later > 0)) this.pauseNow(); }      // (the headset's just gone back on)
     if (this.again > 0 && (this.again -= dt) <= 0 && this.open) { const P = this.open; this.open = null; this.show(P); }      // (they're a different height now: the card comes with them)
     if (this.later > 0 && (this.later -= dt) <= 0 && !this.open) this.show(this.board);

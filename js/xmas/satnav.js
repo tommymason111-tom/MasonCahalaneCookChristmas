@@ -32,7 +32,7 @@ const _v = new THREE.Vector3(), _m = new THREE.Matrix4(), _ray = new THREE.Ray()
 // the pictures on it, drawn in a 100 x 100 box with a thick round pen
 const ICON = {
   on: 'M50 92V22M26 45L50 19L74 45', left: 'M68 92V54Q68 40 54 40H20M42 16L17 40L42 64', right: 'M32 92V54Q32 40 46 40H80M58 16L83 40L58 64', bearleft: 'M62 92V62L30 26M28 58V23H62', bearright: 'M38 92V62L70 26M72 58V23H38',
-  sharpleft: 'M70 92V26L30 66M27 34V69H61', sharpright: 'M30 92V26L70 66M73 34V69H39', round: 'M72 92V44A21 21 0 0 0 30 44V78M11 58L30 80L49 58', flag: 'M26 92V12H80L66 31L80 50H26', home: 'M12 50L50 16L88 50M25 42V86H75V42', club: 'M22 22H78L50 54ZM50 54V84M32 86H68M58 40L74 8',
+  sharpleft: 'M70 92V26L30 66M27 34V69H61', sharpright: 'M30 92V26L70 66M73 34V69H39', round: 'M72 92V44A21 21 0 0 0 30 44V78M11 58L30 80L49 58', flag: 'M26 92V12H80L66 31L80 50H26', home: 'M12 50L50 16L88 50M25 42V86H75V42', ramp: 'M10 86H90V30Q66 74 10 86ZM58 34L84 12M84 12H64M84 12V32', club: 'M22 22H78L50 54ZM50 54V84M32 86H68M58 40L74 8',
 };
 const WORDS = { on: 'Carry on', left: 'Turn left', right: 'Turn right', bearleft: 'Bear left', bearright: 'Bear right', sharpleft: 'Sharp left', sharpright: 'Sharp right', round: 'Turn round' };
 const far = (d) => d < 12 ? 'Now' : d < 200 ? Math.max(10, Math.round(d / 10) * 10) + ' m' : d < 975 ? Math.round(d / 50) * 50 + ' m' : (d / 1000).toFixed(1) + ' km';

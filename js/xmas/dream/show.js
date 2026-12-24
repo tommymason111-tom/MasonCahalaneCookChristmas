@@ -44,11 +44,15 @@ export class Show {
   draw(dt) { const S = this.S; S.pop = Math.max(0, S.pop - dt * 1.4); if (this.xr) { this.page.hide(); this.worn.update(dt, S); } else { this.worn.hide(); this.page.update(dt, S); } }
 
   // ---- the end: it all slows down and goes red, the music runs down like a record with the plug pulled out, and there's the card
-  over(back) { this.backTo = back; this.endT = 0; this.S.side = Math.max(this.S.side, 0.5); this.music.fall(FALL - 0.1); this.d.slow = 0.8; }
-  ending(dt) { const S = this.S, t = this.endT += dt, k = clamp(t / FALL, 0, 1); this.d.slow = Math.max(0.1, 0.8 - t * 0.62); S.side = Math.max(0, S.side - dt * 0.9); S.red += (0.12 + 0.42 * k * k * (3 - 2 * k) - S.red) * Math.min(1, dt * 8);
+  over(back, tally = null) { this.tally = tally; this.win = false; this.backTo = back; this.endT = 0; this.S.side = Math.max(this.S.side, 0.5); this.music.fall(FALL - 0.1); this.d.slow = 0.8; }
+  // you got away with it: no red, no slowing down, just the card. It can be put away (its own button, or Y or B), and you're left on the beach
+  won(back, tally) { this.tally = tally; this.win = true; this.up = false; this.backTo = back; this.S.red = this.S.side = 0; this.S.on = false; this.music.fall(FALL - 0.1); this.endT = 0; }
+  close() { const W = this.d.o.app.world; if (W && W.isPaused()) W.setPaused(false); this.backTo = null; this.up = false; this.worn.shut(); this.d.free(); }
+  winning(dt) { this.dusk.update(dt); if ((this.endT += dt) < FALL * 0.7) return; const W = this.d.o.app.world; if (this.up && W && !W.isPaused()) { this.close(); return; } this.card(); this.up = !!(W && W.isPaused()); }
+  ending(dt) { if (this.win) return this.winning(dt); const S = this.S, t = this.endT += dt, k = clamp(t / FALL, 0, 1); this.d.slow = Math.max(0.1, 0.8 - t * 0.62); S.side = Math.max(0, S.side - dt * 0.9); S.red += (0.12 + 0.42 * k * k * (3 - 2 * k) - S.red) * Math.min(1, dt * 8);
     if ((this.beatT -= dt) <= 0 && t < FALL) { this.beatT = 0.7 + t * 0.35; this.heart(0.9 - t * 0.3); } this.dusk.update(dt); if (t >= FALL) this.card(); }
   // (it's asked for again at every picture that isn't paused: so whatever shuts it, the headset coming off or going on, it's back in the right form)
-  card() { const W = this.d.o.app.world; if (!W || !this.backTo) return; if (this.xr && !this.worn.canShow()) return; this.music.stop(); this.S.red = 0.5; this.S.side = 0; if (!W.isPaused()) W.setPaused(true); this.page.card(); if (this.xr) { this.worn.update(0, this.S); this.worn.show(); } else { this.worn.hide(); this.page.update(0, this.S); } }
+  card() { const W = this.d.o.app.world; if (!W || !this.backTo) return; if (this.xr && !this.worn.canShow()) return; this.music.stop(); this.S.red = this.win ? 0 : 0.5; this.S.side = 0; if (!W.isPaused()) W.setPaused(true); this.page.card(); if (this.xr) { this.worn.update(0, this.S); this.worn.show(); } else { this.worn.hide(); this.page.update(0, this.S); } }
   // GO BACK TO NAN'S
   wake() { const f = this.backTo; if (!f) return; this.backTo = null; this.worn.shut(); this.d.o.app.comfort.blink(f); }
 

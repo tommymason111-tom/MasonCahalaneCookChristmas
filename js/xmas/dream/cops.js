@@ -27,7 +27,7 @@ export class Cops {
 
   start() { if (!this.isReady) return; this.stop(); this.running = true; this.t = 0; this.sendT = 0.3; this.seen = 0; this.lostT = 0; this.slowT = 0; const a = this.d.at; this.last.x = a.x; this.last.z = a.z; this.sent = 0; this.ramT = 0; }
   get fx() { const G = this.d.guns; return G && G.fx; }
-  get live() { return this.d.on; }      // (shooting, and sending more: not once you're down)
+  get live() { return this.d.on && !this.d.away; }      // (shooting, and sending more: not once you're down)
   mayShoot(c) { let n = 0; for (const o of this.cops) if (o !== c && o.mode === 'foot' && o.job === 'shoot') n++; return n < 4; }
   // (how good they are goes up the longer it's gone on: cops_foot.js fire(). But it's never all over in the first minute: nearly done for that soon, and everything misses)
   kind() { return this.d.t < 50 && this.d.health < 0.35; }
