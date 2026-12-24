@@ -1,0 +1,11 @@
+fx_tk 11s in
+fx_tk 11s start [-1.85,1.6,-3.85]
+fx_tk 13s lid {"tilt":0.82,"at":"lid","dist":0.064,"stuck":true,"lidHeld":"chlid","popAtMm":60,"pulses":4,"lidOff":0.267,"n":76}
+fx_tk 14s lid back on {"over":true,"shut":true,"lidGone":true,"lids":0}
+fx_tk 15s squeeze + twist {"stuck":true,"twistRad":0.72,"held":null,"lids":1}
+fx_tk 17s a sweet {"n":76,"at":"sweet","held":"minihero","n2":75,"eaten":true,"after":0,"wrap":1}
+fx_tk 18s several [["minihero","minihero","minihero"],72]
+fx_tk 21s tip it up {"was":72,"left":28,"bits":26}
+fx_tk 22s table {"far":0.98,"alone":null,"steady":"lid","open":true,"lid":"chlid"}
+fx_tk 35s radar {"asks":["ask","9.5","1.04"],"taken":[true,"ta","nibble","0.7"],"after":["",null,"wander"],"said":["tommy: She's good, Nan. She says Merry Christmas.","joan: That's MY tin, darling! I'd know that pop anywhere.","🍫📡 Nan heard that from 9 metres away","lisa: Not the chocolate, Teddy! Chocolate's bad for dogs!","sophie: Mum. Mum. You can't let Teddy drink your Baileys.","michael: Lisa says I wind her up. I say I keep her young.","joan: You wouldn't have one going spare, would you, darling?","lisa: Teddy, leave it! That's got raisins in!","joan: That's my favourite! They're all my favourite.","paul: I fixed our boiler myself. It mostly works. We've got jumpers.","michael: I've told Paul we'll have that other dog.","lisa: Not the chocolate, Teddy! Chocolate's bad for dogs!"]}
+fx_tk 35s PROBLEMS 1 warning sharper: strips could not be checked
