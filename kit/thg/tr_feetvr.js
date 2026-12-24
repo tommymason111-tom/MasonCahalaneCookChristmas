@@ -1,0 +1,9 @@
+// tr_feetvr.js: tr_feet's scenes in the pretend headset. args: which
+const K = require('./tr_vr_kit.js'); module.exports = async (o) => { const { log, args } = o, pg = await K.open(o), only = args[0];
+  log(await pg.evaluate(async () => { const X = XM, d = X.dream, D = X.driving; const c = await REALCAR(); D.getIn(c); for (let i = 0; i < 300 && !D.now; i++) await FR(2); d.stolen(c); await d.loading; d.start(); d.hurt = () => {}; const H = d.heavy; for (let i = 0; i < 900 && !(H.van && H.heli && H.block); i++) { d.heat = 15; d.spotted(); await FR(2); await w(15); } return 'started ' + [!!H.van, !!H.heli, !!H.block, X.renderer.xr.isPresenting]; }));
+  await pg.evaluate(require('./tr_feet_lib.js')); log('on foot ' + await pg.evaluate(async () => { const r = await onFoot(step, w); REST('left'); REST('right'); return r; }));
+  const run = async (name, f, a) => { if (only && !only.split(',').includes(name.split(' ')[0]) && !only.split(',').includes(name.replace(/ /g, '_'))) return; log(name + ' ' + JSON.stringify(await pg.evaluate(f, a))); };
+  await require('./tr_feet_sc.js')(run);
+  // leaning over with your own head: you go where you lean, and no further
+  await run('lean', async () => { const d = XM.dream, C = d.cops, q = SC.road(3), P = XM.player; noCops(); d.heavy.van.clear(); d.heavy.van.wait = 99; putMe(q.x, q.z); await step(0.3, () => { C.sendT = 999; }); const f = P.fwd, l = Math.hypot(f.x, f.z), c = C.cars[0]; c.put(q.x + f.x / l * 1.6, q.z + f.z / l * 1.6, Math.atan2(f.x, f.z) + 1.57, 0); const cm = C.command; C.command = (c, dt) => { c.want = 0; c.move(dt); }; FT.begin(); const z0 = xrd.position.z; let i = 0; await step(1, () => { C.sendT = 999; d.spotted(); xrd.position.z = z0 - 0.6 * Math.min(1, ++i / 50); }); const a = FT.end(); FT.begin(); await step(2, () => { C.sendT = 999; d.spotted(); }); const b = FT.end(); xrd.position.z = z0; await step(0.2); C.command = cm; return { leaning: a, still: b }; });
+  await pg.close(); };
