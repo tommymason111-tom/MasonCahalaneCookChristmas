@@ -28,3 +28,33 @@ raw20 962s 13 tewkes geo 577 tex 340 prog 261 heap 68.9 left from before 0 (forg
 raw20 962s    weighs (MB): browser 278, zygote 136, gpu-process 2306, utility 345, renderer 2307, free 10895
 raw20 1028s 14 sandybay geo 531 tex 350 prog 267 heap 71.7 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 235 + 5)
 raw20 1028s    weighs (MB): browser 280, zygote 136, gpu-process 2725, utility 347, renderer 2444, free 10300
+raw20 1105s 15 tewkes geo 577 tex 339 prog 261 heap 69.1 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 225 + 4)
+raw20 1105s    weighs (MB): browser 278, zygote 136, gpu-process 2308, utility 345, renderer 2322, free 10866
+raw20 1172s 16 sandybay geo 528 tex 350 prog 268 heap 72.8 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 235 + 5)
+raw20 1172s    weighs (MB): browser 279, zygote 136, gpu-process 2725, utility 347, renderer 2481, free 10318
+raw20 1254s 17 tewkes geo 574 tex 338 prog 261 heap 69.6 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 224 + 4)
+raw20 1254s    weighs (MB): browser 277, zygote 136, gpu-process 2307, utility 345, renderer 2322, free 10874
+raw20 1326s 18 sandybay geo 531 tex 353 prog 267 heap 72.9 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 238 + 5)
+raw20 1326s    weighs (MB): browser 278, zygote 136, gpu-process 2727, utility 345, renderer 2441, free 10320
+raw20 1404s 19 tewkes geo 575 tex 336 prog 261 heap 70.0 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 222 + 4)
+raw20 1404s    weighs (MB): browser 280, zygote 136, gpu-process 2311, utility 347, renderer 2285, free 10895
+raw20 1474s 20 sandybay geo 531 tex 352 prog 267 heap 72.5 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 237 + 5)
+raw20 1474s    weighs (MB): browser 279, zygote 136, gpu-process 2727, utility 349, renderer 2414, free 10303
+raw20 1474s    DIFF 1 > 0 shape  BufferGeometry 72 | shape@things.js:83:5 < parts@things.js:118:35 < Module.build@things.js:130:44 < lost@xmas/extras/mincepie_shapes.js:51:80 < MincePie.load@xmas/extras/mincepie.js:40:127
+raw20 1474s    DIFF 1 > 3 shape  BufferGeometry 310 | Builder.thing@xmas/details_core.js:264:256 < phones@xmas/details_25.js:520:37 < at@xmas/details_25.js:36:50 < J@xmas/details.js:95:162 < work2@xmas/details.js:109:111
+raw20 1474s    DIFF 1 > 3 shape  PlaneGeometry 4 | phones@xmas/details_25.js:524:35 < at@xmas/details_25.js:36:50 < J@xmas/details.js:95:162 < work2@xmas/details.js:109:111 < work@xmas/details.js:106:92
+raw20 1474s    DIFF 1 > 0 shape  BufferGeometry 246 | at@xmas/details_more3.js:153:45 < J@xmas/details.js:95:162 < work2@xmas/details.js:109:111 < work@xmas/details.js:106:92 < Object.build@xmas/details.js:121:55
+raw20 1474s    DIFF 1 > 0 shape  BufferGeometry 24660 | thingMesh@xmas/details_core.js:292:107 < Statics.steps@xmas/details_core.js:317:87 < at@xmas/details.js:99:47 < work2@xmas/details.js:110:35 < work@xmas/details.js:106:92
+raw20 1474s    DIFF 1 > 0 shape  BufferGeometry 14108 | thingMesh@xmas/details_core.js:292:107 < Statics.steps@xmas/details_core.js:317:87 < at@xmas/details.js:99:47 < work2@xmas/details.js:110:35 < work@xmas/details.js:106:92
+raw20 1474s    DIFF 1 > 0 shape  BufferGeometry 5055 | thingMesh@xmas/details_core.js:292:107 < Statics.steps@xmas/details_core.js:317:87 < at@xmas/details.js:99:47 < work2@xmas/details.js:110:35 < work@xmas/details.js:106:92
+raw20 1474s    DIFF 1 > 3 picture  CanvasTexture 128x256 | ownTex@xmas/details_core.js:357:151 < phones@xmas/details_25.js:519:17 < at@xmas/details_25.js:36:50 < J@xmas/details.js:95:162 < work2@xmas/details.js:109:111
+raw20 1474s    DIFF 4 > 6 picture  CanvasTexture 256x64 | makeTag@xmas/main.js:308:15 < arrive@xmas/main.js:1031:3 < async@xmas/main.js:1057:71
+raw20 1474s    DIFF 0 > 1 shape  BufferGeometry 72 | shape@things.js:83:5 < Module.parts@things.js:118:35 < at@xmas/details_more2.js:160:23 < J@xmas/details.js:95:162 < work2@xmas/details.js:109:111
+raw20 1474s    DIFF 0 > 1 shape  BufferGeometry 1385 | thingMesh@xmas/details_core.js:292:107 < Builder.mesh@xmas/details_core.js:286:50 < obj@xmas/details_25.js:45:107 < at@xmas/details_more2.js:215:15 < J@xmas/details.js:95:162
+raw20 1474s    DIFF 0 > 1 shape  BufferGeometry 210 | at@xmas/details_more3.js:153:45 < J@xmas/details.js:95:162 < work2@xmas/details.js:109:111 < work@xmas/details.js:106:92 < Object.build@xmas/details.js:121:55
+raw20 1474s    DIFF 0 > 1 shape  BufferGeometry 23672 | thingMesh@xmas/details_core.js:292:107 < Statics.steps@xmas/details_core.js:317:87 < at@xmas/details.js:99:47 < work2@xmas/details.js:110:35 < work@xmas/details.js:106:92
+raw20 1474s    DIFF 0 > 1 shape  BufferGeometry 14128 | thingMesh@xmas/details_core.js:292:107 < Statics.steps@xmas/details_core.js:317:87 < at@xmas/details.js:99:47 < work2@xmas/details.js:110:35 < work@xmas/details.js:106:92
+raw20 1474s    DIFF 0 > 1 shape  BufferGeometry 6405 | thingMesh@xmas/details_core.js:292:107 < Statics.steps@xmas/details_core.js:317:87 < at@xmas/details.js:99:47 < work2@xmas/details.js:110:35 < work@xmas/details.js:106:92
+raw20 1474s per round: geo 0.6 tex 0.4
+raw20 1476s the browser is storing 61 files, 25 MB
+raw20 1477s no errors
