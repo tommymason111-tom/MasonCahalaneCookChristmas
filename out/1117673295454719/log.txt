@@ -1,0 +1,6 @@
+ck-Q844 37s 844x390 own car {"to":"Nan's house","over":{"bad":[],"at":["stick 24,232 130x130","btn-sit 618,254 96x96","btn-eat 724,254 96x96","satnav 10,12 176x48","hud-toast 224,58 395x45","SATNAV 164,245 125x124","WHEEL 296,251 250x282"]}}
+ck-Q844 44s 844x390 tag tapped {"to":"Clubhouse","says":"80 m\nClubhouse\n⇄","over":{"bad":[],"at":["stick 24,232 130x130","btn-sit 618,254 96x96","btn-eat 724,254 96x96","satnav 10,12 145x48","SATNAV 164,245 125x124","WHEEL 296,251 250x282"]}}
+ck-Q844 48s 844x390 big one tapped {"to":"Nan's house"}
+ck-Q844 48s 844x390 GET OUT tapped {"out":true,"tag":false,"over":{"bad":[],"at":["stick 24,232 130x130","btn-sit 723,143 93x41","btn-grab 628,284 84x84","btn-jump 638,208 64x64","btn-sprint 166,318 100x44","btn-zoom 720,196 100x44"]}}
+ck-Q844 81s ready true cops true in 31772 ms
+ck-Q844 81s 844x390 sat in it {"over":{"bad":[],"at":["stick 24,232 130x130","btn-sit 618,254 96x96","satnav 10,12 155x48","glovebox 634,64 100x44","SATNAV 164,245 125x124","WHEEL 296,251 250x282"]}}
