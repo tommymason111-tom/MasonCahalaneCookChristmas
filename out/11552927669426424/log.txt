@@ -1,1 +1,3 @@
 pvtwo:lisa 2s ERR SyntaxError: Unexpected token '<<'
+pvtwo:lisa 122s FAILED page.waitForFunction: Timeout 120000ms exceeded.
+pvtwo:lisa 122s PROBLEMS 1 PAGEERR Unexpected token '<<'
