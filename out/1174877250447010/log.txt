@@ -1,0 +1,5 @@
+l1 13s 
+on 7 of 0; every one on costs 0.067 ms a picture
+meshes 23, after leaving 0
+screen taps handed back true
+l1 13s no errors
