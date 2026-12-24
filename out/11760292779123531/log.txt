@@ -1,0 +1,369 @@
+pgH 43s {"game":true,"hooked":true,"d":"1.15","button":false,"npc":["clive","norman"]}
+pgH 43s card ["Who are you playing?","","Clivehere already","Normanhere already","Lisa","Nan","Charli","Karen","Paul","Michael","Sophie","Jimmy","Two of us, taking turns","Just knocking about"]
+pgH 90s 0s    norman rest 4.15,11.79 want 4.15,11.79
+0s OBJ You break. Hit it hard!
+2s norman SAYS Merry Christmas, Tommy. Don't mind Clive. Nobody does.
+7s SHOT me first red potted yellow 
+7s TOAST You're yellows! Another shot. Pot the rest of your yellows, then the black.
+7s   turn 0 shots 1 cols yellow/red left {"red":7,"yellow":6} win 
+9s OBJ Your go. You're yellows, 6 left.
+10s norman SAYS Your nan gave me a chocolate once. An orange one. I've never forgotten it.
+13s SHOT me first yellow potted - 
+13s TOAST Norman's go.
+13s   turn 1 shots 1 cols yellow/red left {"red":7,"yellow":6} win 
+14s OBJ Norman's go: reds, 7 left.
+15s    norman walk 4.15,11.79 want 6.00,8.79
+16s norman SAYS Joan clapped when I missed. She said it was for trying.
+20s    norman aim 6.00,8.79 want 6.00,8.79
+23s    norman stood 6.00,8.79 want 6.00,8.79
+25s SHOT norman first red potted red 
+25s TOAST Norman pots one. Norman goes again.
+25s   turn 1 shots 1 cols yellow/red left {"red":6,"yellow":6} win 
+26s OBJ Norman's go: reds, 6 left.
+27s    norman walk 6.00,8.79 want 5.38,11.58
+28s norman SAYS I'm waiting for the weather to change.
+31s    norman aim 5.38,11.58 want 5.38,11.58
+34s    norman stood 5.38,11.58 want 5.38,11.58
+35s norman SAYS You say that.
+36s SHOT norman first red potted - 
+36s TOAST Your go.
+36s   turn 0 shots 1 cols yellow/red left {"red":6,"yellow":6} win 
+36s    norman rest 5.38,11.58 want 5.38,11.58
+37s norman SAYS Sorry. Sorry, everyone.
+38s OBJ Your go. You're yellows, 6 left.
+41s SHOT me first yellow potted - 
+41s TOAST Norman's go.
+41s   turn 1 shots 1 cols yellow/red left {"red":6,"yellow":6} win 
+42s OBJ Norman's go: reds, 6 left.
+43s norman SAYS I grow leeks. I brought photos. No? Another time.
+43s    norman walk 4.17,11.79 want 5.09,11.54
+45s    norman aim 5.09,11.54 want 5.09,11.54
+48s    norman stood 5.09,11.54 want 5.09,11.54
+51s SHOT norman first yellow potted - 
+51s TOAST Foul! Norman hit a yellow first. You get two shots.
+51s   turn 0 shots 2 cols yellow/red left {"red":6,"yellow":6} win 
+51s    norman rest 5.09,11.54 want 5.09,11.54
+51s norman SAYS Oh dear. After you. Twice.
+53s OBJ Your go. You're yellows, 6 left. Two shots.
+58s SHOT me first yellow potted yellow 
+58s TOAST Good pot! Another shot.
+58s   turn 0 shots 2 cols yellow/red left {"red":6,"yellow":5} win 
+58s norman SAYS Oh, that was a good one.
+58s OBJ Your go. You're yellows, 5 left. Two shots.
+61s SHOT me first yellow potted yellow WHITE IN
+61s TOAST Foul! The white went in. Norman gets two shots.
+61s   turn 1 shots 2 cols yellow/red left {"red":6,"yellow":4} win 
+61s norman SAYS Two? Well, if you're sure.
+63s OBJ Norman's go: reds, 6 left. Two shots.
+64s    norman walk 4.19,11.80 want 5.51,8.76
+65s norman SAYS Your nan gave me a chocolate once. An orange one. I've never forgotten it.
+67s    norman aim 5.51,8.76 want 5.51,8.76
+71s    norman stood 5.51,8.76 want 5.51,8.76
+72s norman SAYS I won once. Third of May, 1994. A Tuesday.
+72s SHOT norman first red potted red 
+72s TOAST Norman pots one. Norman goes again.
+72s   turn 1 shots 2 cols yellow/red left {"red":5,"yellow":4} win 
+73s norman SAYS Was that meant to happen?
+73s OBJ Norman's go: reds, 5 left. Two shots.
+74s    norman walk 5.51,8.76 want 5.82,8.86
+76s    norman aim 5.82,8.86 want 5.82,8.86
+79s    norman stood 5.82,8.86 want 5.82,8.86
+80s norman SAYS Nil nil.
+82s SHOT norman first red potted - 
+82s TOAST Norman has one more shot.
+82s   turn 1 shots 1 cols yellow/red left {"red":5,"yellow":4} win 
+82s norman SAYS Close! Well. It moved.
+83s OBJ Norman's go: reds, 5 left.
+84s    norman walk 5.82,8.86 want 4.68,11.57
+85s norman SAYS The table.
+88s    norman aim 4.68,11.57 want 4.68,11.57
+88s norman SAYS Your nan gave me a chocolate once. An orange one. I've never forgotten it.
+91s    norman stood 4.68,11.57 want 4.68,11.57
+94s SHOT norman first red potted - 
+94s TOAST Your go.
+94s   turn 0 shots 1 cols yellow/red left {"red":5,"yellow":4} win 
+94s    norman rest 4.68,11.57 want 4.68,11.57
+95s OBJ Your go. You're yellows, 4 left.
+99s SHOT me first yellow potted - 
+99s TOAST Norman's go.
+99s   turn 1 shots 1 cols yellow/red left {"red":5,"yellow":4} win 
+100s OBJ Norman's go: reds, 5 left.
+101s    norman walk 4.19,11.76 want 4.63,9.54
+101s norman SAYS Clive says it's the angles. I just hit it and say sorry.
+103s    norman aim 4.62,9.54 want 4.63,9.54
+106s    norman stood 4.62,9.54 want 4.63,9.54
+108s SHOT norman first red potted - 
+108s TOAST Your go.
+108s   turn 0 shots 1 cols yellow/red left {"red":5,"yellow":4} win 
+108s    norman rest 4.62,9.54 want 4.63,9.54
+108s norman SAYS I like the clicky noise. I don't really mind who wins.
+108s norman SAYS Close! Well. It moved.
+109s OBJ Your go. You're yellows, 4 left.
+111s SHOT me first yellow potted yellow 
+111s TOAST Good pot! Another shot.
+111s   turn 0 shots 1 cols yellow/red left {"red":5,"yellow":3} win 
+112s OBJ Your go. You're yellows, 3 left.
+115s SHOT me first yellow potted - 
+115s TOAST Norman's go.
+115s   turn 1 shots 1 cols yellow/red left {"red":5,"yellow":3} win 
+116s OBJ Norman's go: reds, 5 left.
+121s norman SAYS I'm waiting for the weather to change.
+127s SHOT norman first red potted - 
+127s TOAST Your go.
+127s   turn 0 shots 1 cols yellow/red left {"red":5,"yellow":3} win 
+127s norman SAYS You say that.
+128s OBJ Your go. You're yellows, 3 left.
+132s SHOT me first yellow potted yellow 
+132s TOAST Good pot! Another shot.
+132s   turn 0 shots 1 cols yellow/red left {"red":5,"yellow":2} win 
+132s OBJ Your go. You're yellows, 2 left.
+136s SHOT me first yellow potted yellow 
+136s TOAST Good pot! Another shot.
+136s   turn 0 shots 1 cols yellow/red left {"red":5,"yellow":1} win 
+136s OBJ Your go. You're yellows, 1 left.
+136s norman SAYS I was a weatherman. It'll be dark later.
+141s SHOT me first yellow potted yellow 
+141s TOAST Just the black now! Pot it to win.
+141s   turn 0 shots 1 cols yellow/red left {"red":5,"yellow":0} win 
+142s OBJ Your go. Pot the black to win!
+142s norman SAYS I like the clicky noise. I don't really mind who wins.
+146s SHOT me first black potted - 
+146s TOAST Norman's go.
+146s   turn 1 shots 1 cols yellow/red left {"red":5,"yellow":0} win 
+147s OBJ Norman's go: reds, 5 left.
+147s norman SAYS Clive says it's the angles. I just hit it and say sorry.
+154s norman SAYS I grow leeks. I brought photos. No? Another time.
+157s SHOT norman first red potted - 
+157s TOAST Your go.
+157s   turn 0 shots 1 cols yellow/red left {"red":5,"yellow":0} win 
+159s OBJ Your go. Pot the black to win!
+162s norman SAYS Nil nil.
+162s SHOT me first black potted - 
+162s TOAST Norman's go.
+162s   turn 1 shots 1 cols yellow/red left {"red":5,"yellow":0} win 
+163s OBJ Norman's go: reds, 5 left.
+167s norman SAYS The table.
+173s norman SAYS Clive says it's the angles. I just hit it and say sorry.
+175s SHOT norman first red potted - 
+175s TOAST Your go.
+175s   turn 0 shots 1 cols yellow/red left {"red":5,"yellow":0} win 
+176s OBJ Your go. Pot the black to win!
+180s SHOT me first black potted black 
+180s   turn 0 shots 1 cols yellow/red left {"red":5,"yellow":0} win 0
+180s norman SAYS I won once. Third of May, 1994. A Tuesday.
+180s TOAST You win! You potted the black. Get in!
+180s OBJ 
+181s norman SAYS Well played. Outlook: very good.
+184s OBJ Norman breaks.
+186s norman SAYS Clive says it's the angles. I just hit it and say sorry.
+197s SHOT norman first red potted - 
+197s TOAST Your go.
+197s   turn 0 shots 1 cols / left {"red":7,"yellow":7} win 
+197s norman SAYS Close! Well. It moved.
+198s OBJ Your go. Pot a red or a yellow.
+198s norman SAYS I'm waiting for the weather to change.
+201s SHOT me first yellow potted yellow 
+201s TOAST You're yellows! Another shot. Pot the rest of your yellows, then the black.
+201s   turn 0 shots 1 cols yellow/red left {"red":7,"yellow":6} win 
+203s OBJ Your go. You're yellows, 6 left.
+203s norman SAYS Clive says it's the angles. I just hit it and say sorry.
+207s SHOT me first yellow potted yellow 
+207s TOAST Good pot! Another shot.
+207s   turn 0 shots 1 cols yellow/red left {"red":7,"yellow":5} win 
+207s OBJ Your go. You're yellows, 5 left.
+209s SHOT me first yellow potted yellow 
+209s TOAST Good pot! Another shot.
+209s   turn 0 shots 1 cols yellow/red left {"red":7,"yellow":4} win 
+209s OBJ Your go. You're yellows, 4 left.
+214s SHOT me first yellow potted yellow 
+214s TOAST Good pot! Another shot.
+214s   turn 0 shots 1 cols yellow/red left {"red":7,"yellow":3} win 
+215s OBJ Your go. You're yellows, 3 left.
+215s norman SAYS I won once. Third of May, 1994. A Tuesday.
+219s SHOT me first yellow potted - 
+219s TOAST Norman's go.
+219s   turn 1 shots 1 cols yellow/red left {"red":7,"yellow":3} win 
+220s OBJ Norman's go: reds, 7 left.
+223s norman SAYS I was a weatherman. It'll be dark later.
+230s SHOT norman first red potted red 
+230s TOAST Norman pots one. Norman goes again.
+230s   turn 1 shots 1 cols yellow/red left {"red":6,"yellow":3} win 
+230s norman SAYS Oh! It went in! Sorry.
+231s OBJ Norman's go: reds, 6 left.
+231s norman SAYS Nil nil.
+241s SHOT norman first red potted - 
+241s TOAST Your go.
+241s   turn 0 shots 1 cols yellow/red left {"red":6,"yellow":3} win 
+242s OBJ Your go. You're yellows, 3 left.
+243s norman SAYS Your nan gave me a chocolate once. An orange one. I've never forgotten it.
+245s SHOT me first yellow potted yellow 
+245s TOAST Good pot! Another shot.
+245s   turn 0 shots 1 cols yellow/red left {"red":6,"yellow":2} win 
+245s OBJ Your go. You're yellows, 2 left.
+250s SHOT me first yellow potted - WHITE IN
+250s TOAST Foul! The white went in. Norman gets two shots.
+250s   turn 1 shots 2 cols yellow/red left {"red":6,"yellow":2} win 
+250s norman SAYS Two? Well, if you're sure.
+252s OBJ Norman's go: reds, 6 left. Two shots.
+254s norman SAYS I like the clicky noise. I don't really mind who wins.
+259s norman SAYS Joan clapped when I missed. She said it was for trying.
+261s SHOT norman first red potted red 
+261s TOAST Norman pots one. Norman goes again.
+261s   turn 1 shots 2 cols yellow/red left {"red":5,"yellow":2} win 
+261s norman SAYS Goodness. Somebody write that down.
+262s OBJ Norman's go: reds, 5 left. Two shots.
+266s norman SAYS Joan clapped when I missed. She said it was for trying.
+271s norman SAYS Your nan gave me a chocolate once. An orange one. I've never forgotten it.
+272s SHOT norman first red potted red 
+272s TOAST Norman pots one. Norman goes again.
+272s   turn 1 shots 2 cols yellow/red left {"red":4,"yellow":2} win 
+273s OBJ Norman's go: reds, 4 left. Two shots.
+286s SHOT norman first  potted - 
+286s TOAST Foul! Norman didn't hit anything. You get two shots.
+286s   turn 0 shots 2 cols yellow/red left {"red":4,"yellow":2} win 
+286s norman SAYS Oh dear. After you. Twice.
+288s OBJ Your go. You're yellows, 2 left. Two shots.
+290s norman SAYS I grow leeks. I brought photos. No? Another time.
+293s SHOT me first yellow potted yellow 
+293s TOAST Good pot! Another shot.
+293s   turn 0 shots 2 cols yellow/red left {"red":4,"yellow":1} win 
+294s OBJ Your go. You're yellows, 1 left. Two shots.
+299s SHOT me first yellow potted - 
+299s TOAST One more shot.
+299s   turn 0 shots 1 cols yellow/red left {"red":4,"yellow":1} win 
+300s OBJ Your go. You're yellows, 1 left.
+300s norman SAYS Clive says it's the angles. I just hit it and say sorry.
+305s SHOT me first yellow potted yellow 
+305s TOAST Just the black now! Pot it to win.
+305s   turn 0 shots 1 cols yellow/red left {"red":4,"yellow":0} win 
+305s norman SAYS Joan clapped when I missed. She said it was for trying.
+305s OBJ Your go. Pot the black to win!
+310s SHOT me first red potted - 
+310s TOAST Foul! You hit a red first. Norman gets two shots.
+310s   turn 1 shots 2 cols yellow/red left {"red":4,"yellow":0} win 
+311s norman SAYS Two? Well, if you're sure.
+312s OBJ Norman's go: reds, 4 left. Two shots.
+316s norman SAYS I was a weatherman. It'll be dark later.
+320s SHOT norman first red potted red WHITE IN
+320s TOAST Foul! The white went in. You get two shots.
+320s   turn 0 shots 2 cols yellow/red left {"red":3,"yellow":0} win 
+320s norman SAYS Oh dear. After you. Twice.
+322s OBJ Your go. Pot the black to win! Two shots. Move the white if you like: behind the line.
+322s white put down 0.31 -0.60
+326s SHOT me first black potted - 
+326s TOAST One more shot.
+326s   turn 0 shots 1 cols yellow/red left {"red":3,"yellow":0} win 
+327s OBJ Your go. Pot the black to win!
+327s norman SAYS Joan clapped when I missed. She said it was for trying.
+331s SHOT me first black potted - 
+331s TOAST Norman's go.
+331s   turn 1 shots 1 cols yellow/red left {"red":3,"yellow":0} win 
+332s OBJ Norman's go: reds, 3 left.
+338s norman SAYS It was in the air, Clive. Then it was in the tree.
+342s SHOT norman first red potted - 
+342s TOAST Your go.
+342s   turn 0 shots 1 cols yellow/red left {"red":3,"yellow":0} win 
+342s norman SAYS Close! Well. It moved.
+343s OBJ Your go. Pot the black to win!
+347s SHOT me first black potted black 
+347s   turn 0 shots 1 cols yellow/red left {"red":3,"yellow":0} win 0
+347s TOAST You win! You potted the black. Get in!
+347s OBJ 
+348s norman SAYS Joan clapped when I missed. She said it was for trying.
+348s norman SAYS Well played. Outlook: very good.
+351s OBJ Norman breaks.
+364s SHOT norman first red potted yellow 
+364s TOAST Norman's yellows! So you're reds. Norman's go, still.
+364s   turn 1 shots 1 cols red/yellow left {"red":7,"yellow":6} win 
+366s OBJ Norman's go: yellows, 6 left.
+367s norman SAYS I'm waiting for the weather to change.
+373s SHOT norman first yellow potted yellow 
+373s TOAST Norman pots one. Norman goes again.
+373s   turn 1 shots 1 cols red/yellow left {"red":7,"yellow":5} win 
+374s norman SAYS You say that.
+374s OBJ Norman's go: yellows, 5 left.
+383s SHOT norman first yellow potted - 
+383s TOAST Your go.
+383s   turn 0 shots 1 cols red/yellow left {"red":7,"yellow":5} win 
+383s norman SAYS Close! Well. It moved.
+384s OBJ Your go. You're reds, 7 left.
+389s SHOT me first red potted - 
+389s TOAST Norman's go.
+389s   turn 1 shots 1 cols red/yellow left {"red":7,"yellow":5} win 
+390s OBJ Norman's go: yellows, 5 left.
+390s norman SAYS I won once. Third of May, 1994. A Tuesday.
+401s SHOT norman first yellow potted yellow 
+401s TOAST Norman pots one. Norman goes again.
+401s   turn 1 shots 1 cols red/yellow left {"red":7,"yellow":4} win 
+401s norman SAYS Was that meant to happen?
+402s OBJ Norman's go: yellows, 4 left.
+403s norman SAYS Nil nil.
+405s norman SAYS I like the clicky noise. I don't really mind who wins.
+410s SHOT norman first yellow potted yellow 
+410s TOAST Norman pots one. Norman goes again.
+410s   turn 1 shots 1 cols red/yellow left {"red":7,"yellow":3} win 
+410s norman SAYS Oh! It went in! Sorry.
+411s OBJ Norman's go: yellows, 3 left.
+418s SHOT norman first yellow potted yellow 
+418s TOAST Norman pots one. Norman goes again.
+418s   turn 1 shots 1 cols red/yellow left {"red":7,"yellow":2} win 
+420s OBJ Norman's go: yellows, 2 left.
+421s norman SAYS I won once. Third of May, 1994. A Tuesday.
+430s SHOT norman first yellow potted - 
+430s TOAST Your go.
+430s   turn 0 shots 1 cols red/yellow left {"red":7,"yellow":2} win 
+430s norman SAYS It was in the air, Clive. Then it was in the tree.
+431s OBJ Your go. You're reds, 7 left.
+434s SHOT me first red potted red 
+434s TOAST Good pot! Another shot.
+434s   turn 0 shots 1 cols red/yellow left {"red":6,"yellow":2} win 
+434s OBJ Your go. You're reds, 6 left.
+439s SHOT me first red potted red 
+439s TOAST Good pot! Another shot.
+439s   turn 0 shots 1 cols red/yellow left {"red":5,"yellow":2} win 
+439s norman SAYS Sunny spells for you, I think.
+440s OBJ Your go. You're reds, 5 left.
+443s SHOT me first red potted red 
+443s TOAST Good pot! Another shot.
+443s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":2} win 
+443s norman SAYS Oh, that was a good one.
+443s OBJ Your go. You're reds, 4 left.
+447s norman SAYS I grow leeks. I brought photos. No? Another time.
+448s SHOT me first yellow potted red 
+448s TOAST Foul! You hit a yellow first. Norman gets two shots.
+448s   turn 1 shots 2 cols red/yellow left {"red":3,"yellow":2} win 
+450s OBJ Norman's go: yellows, 2 left. Two shots.
+456s SHOT norman first yellow potted yellow 
+456s TOAST Norman pots one. Norman goes again.
+456s   turn 1 shots 2 cols red/yellow left {"red":3,"yellow":1} win 
+458s OBJ Norman's go: yellows, 1 left. Two shots.
+459s norman SAYS Your nan gave me a chocolate once. An orange one. I've never forgotten it.
+465s norman SAYS Your nan gave me a chocolate once. An orange one. I've never forgotten it.
+466s SHOT norman first yellow potted - 
+466s TOAST Norman has one more shot.
+466s   turn 1 shots 1 cols red/yellow left {"red":3,"yellow":1} win 
+466s norman SAYS Sorry. Sorry, everyone.
+467s OBJ Norman's go: yellows, 1 left.
+475s SHOT norman first yellow potted yellow 
+475s TOAST Just the black now! Norman's on the black.
+475s   turn 1 shots 1 cols red/yellow left {"red":3,"yellow":0} win 
+476s OBJ Norman's go: on the black.
+486s SHOT norman first black potted - 
+486s TOAST Your go.
+486s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":0} win 
+486s norman SAYS Sorry. Sorry, everyone.
+487s OBJ Your go. You're reds, 3 left.
+490s SHOT me first red potted red WHITE IN
+490s TOAST Foul! The white went in. Norman gets two shots.
+490s   turn 1 shots 2 cols red/yellow left {"red":2,"yellow":0} win 
+492s OBJ Norman's go: on the black. Two shots.
+495s norman SAYS Joan clapped when I missed. She said it was for trying.
+500s SHOT norman first black potted black 
+500s   turn 1 shots 2 cols red/yellow left {"red":2,"yellow":0} win 1
+501s TOAST Norman wins! The black's down.
+501s OBJ 
+501s norman SAYS I was a weatherman. It'll be dark later.
+501s norman SAYS I won? I'll have to write down the date.
+pgH 90s {"frames":3,"shots":64,"mine":34,"picked":true,"t":504.2000000001855,"inTable":0,"farOff":0.02,"longest":12.3,"slowest":222.1,"name":"norman","after":{"on":false,"leaving":0,"game":false,"turn":null,"shut":true,"obj":"","ladder":"{\"Tommy\":2,\"Norman\":1}","skill":"{\"tommy\":{\"at\":1.39,\"n\":3}}"}}
+pgH 90s page errors 0
+pgH 90s PROBLEMS 1 warning sharper: strips could not be checked
