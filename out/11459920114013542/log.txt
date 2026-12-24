@@ -1,0 +1,13 @@
+HOLES 4s CON THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+HOLES 32s {"ms":13136,"phase":"on","holding":"pistol","driving":false,"at":[20.4,1.2,51.4],"lying":30,"geos":[265,384]}
+HOLES 60s the stolen car, shut: 29 holes, 0 with nothing behind, on it 28, windows broken false,false
+HOLES 60s its doors opened: 29 holes, 0 with nothing behind
+HOLES 60s shot at with them open: 57 holes, 0 with nothing behind, on it 54
+HOLES 60s shut again: 57 holes, 0 with nothing behind
+HOLES 60s driven 0.3: 57 holes, 0 with nothing behind, on it 54
+HOLES 60s driven 3: 57 holes, 0 with nothing behind, on it 54
+HOLES 60s driven 9: 57 holes, 0 with nothing behind, on it 54
+HOLES 60s a parked car: 45 holes, 0 with nothing behind, on it 40
+HOLES 60s it's been laid hands on, door open: 42 holes, 0 with nothing behind, on it before 40 after 37
+HOLES 60s and moved off: 42 holes, 0 with nothing behind
+HOLES 60s and put back: 5 holes, 0 with nothing behind, on it 0
