@@ -42,8 +42,8 @@ const DYE = `{ vec3 dk = vColor.rgb * vColor.rgb * ${(1 / PALE).toFixed(3)}; dif
 function dyed(m) { const was = m.onBeforeCompile, key = m.customProgramCacheKey.call(m); m.vertexColors = true; m.onBeforeCompile = function (s, r) { was.call(this, s, r); s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', DYE); }; m.customProgramCacheKey = () => key + '|neighbours'; return m; }
 
 // ---------------------------------------------------------------- the cues, and the tags over their heads
-let CUE = null; const cueShape = () => CUE || (CUE = (() => { const g = new THREE.CylinderGeometry(0.006, 0.0145, 1.45, 10, 1); g.translate(0, 0.725, 0); const p = g.attributes.position, c = new Float32Array(p.count * 3), k = new THREE.Color(); for (let i = 0; i < p.count; i++) { k.set(p.getY(i) > 0.7 ? 0xd8b27a : 0x3a2018); c.set([k.r, k.g, k.b], i * 3); } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return g; })());
-let CUEMAT = null; const cueMat = () => CUEMAT || (CUEMAT = new THREE.MeshLambertMaterial({ vertexColors: true }));
+let CUE = null; export const cueShape = () => CUE || (CUE = (() => { const g = new THREE.CylinderGeometry(0.006, 0.0145, 1.45, 10, 1); g.translate(0, 0.725, 0); const p = g.attributes.position, c = new Float32Array(p.count * 3), k = new THREE.Color(); for (let i = 0; i < p.count; i++) { k.set(p.getY(i) > 0.7 ? 0xd8b27a : 0x3a2018); c.set([k.r, k.g, k.b], i * 3); } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return g; })());
+let CUEMAT = null; export const cueMat = () => CUEMAT || (CUEMAT = new THREE.MeshLambertMaterial({ vertexColors: true }));
 function tagOf(name, col) { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; const g = cv.getContext('2d'); g.font = '900 34px Arial Black, Arial'; const w = Math.min(244, g.measureText(name).width + 40); g.fillStyle = 'rgba(20,4,8,0.78)'; g.strokeStyle = col; g.lineWidth = 6; g.beginPath(); g.roundRect((256 - w) / 2, 8, w, 48, 24); g.fill(); g.stroke();
   g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(name, 128, 33); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false })); s.scale.set(0.42, 0.105, 1); s.renderOrder = 11; s.userData.live = true; s.visible = false; return s; }
 
@@ -186,7 +186,7 @@ export class Neighbours {
       this.seat(w.spot); c = new Local(this, P, this.bodies[P.m], w.spot); c.rag.group.visible = false; c.fx.visible = false; await c.coming; await pace(); if (gone() || !c.rag.mesh) throw null; await this.dress(c, G, url); if (gone()) throw null;
       if (!this.warm && g.renderer.compileAsync) { const m = c.rag.mesh; for (const q of [c.solid, c.see]) { m.material = q; c.rag.group.visible = true; const p = g.renderer.compileAsync(c.rag.group, g.camera, g.scene).catch(() => {}); c.rag.group.visible = false; await p; if (gone()) throw null; } this.warm = true; }
       c.faded = 0.99; c.fade(0); c.fadeTo = 1; c.skip = 0; c.rag.group.visible = c.fx.visible = true; w.c = c; c.w = w; this.on.push(c); famtex.settle(url, g.renderer, pace).catch(() => {});
-    } catch (e) { if (c) c.dispose(); this.release(P.m); w.wait = 30; if (e && !gone()) console.warn('neighbour', P.id, e); } finally { if (this.run === run) this.busy = null; }
+    } catch (e) { if (this.run === run) this.busy = null; if (c) c.dispose(); this.release(P.m); w.wait = 30; if (e && !gone()) console.warn('neighbour', P.id, e); } finally { if (this.run === run) this.busy = null; }
   }
   async dress(c, G, url) {
     const m = c.rag.mesh, id = c.P.m, R = regions(G); let S = this.shapes.get(id);
@@ -198,7 +198,8 @@ export class Neighbours {
   }
   // gone: and if nobody else has that model, the model too
   drop1(c) { const i = this.on.indexOf(c); if (i >= 0) this.on.splice(i, 1); const j = this.all.indexOf(c); if (j >= 0) this.all.splice(j, 1); if (this.scene2 && this.scene2.who.includes(c)) this.scene2 = null; if (c.w) { c.w.c = null; c.w = null; } const m = c.P.m; c.dispose(); this.release(m); }
-  release(m) { const S = this.shapes.get(m); if (!S || this.on.some(c => c.P.m === m)) return; this.shapes.delete(m); S.g0.userData.keep = false; S.g0.dispose(); forgetModel(S.url); }
+  release(m) { const S = this.shapes.get(m); if (!S || this.on.some(c => c.P.m === m) || (this.busy && this.busy.m === m)) return;      // (nor while somebody else who has it is on their way in: they'd arrive with no pictures, and nothing else could be drawn)
+    this.shapes.delete(m); S.g0.userData.keep = false; S.g0.dispose(); forgetModel(S.url); }
   // (you've been indoors a while: everybody outside's let go. Not anybody you've brought in with you)
   tidy(R) { this.run = {}; this.busy = null; for (let i = this.on.length - 1; i >= 0; i--) { const c = this.on[i]; if (!c.down && !R.indoors(c.pos.x, c.pos.z)) this.drop1(c); } for (const m of [...this.shapes.keys()]) this.release(m); }
   clear() { this.run = {}; this.busy = null; while (this.on.length) this.drop1(this.on[0]); for (const m of [...this.shapes.keys()]) this.release(m); this.all.length = 0; const p = this.g.player; if (p.cast === this.all) p.cast = this.g.cast; }

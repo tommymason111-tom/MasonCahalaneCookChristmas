@@ -11,14 +11,14 @@ import { MAT } from './favprops.js';
 const TAU = Math.PI * 2, H = Math.PI / 2, V3 = THREE.Vector3, clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 const STEEL = 0xd8dce0, GOLD = 0xe8c050, BLACK = 0x17181c, WHITE = 0xffffff, OAK = 0xb98a54;
 
-// ---------------------------------------------------------------- the labels: one sheet, 4 across and 5 down
-const CW = 256, CH = 200, COLS = 4, ROWS = 5, SW = CW * COLS, SH = CH * ROWS;
+// ---------------------------------------------------------------- the labels: one sheet, 4 across and 6 down
+const CW = 256, CH = 200, COLS = 4, ROWS = 6, SW = CW * COLS, SH = CH * ROWS;
 const LABELS = {
   coffeeliq: ['#1c0f0a', '#e8c98a', 'Midnight', 'COFFEE LIQUEUR'], advocaat: ['#fff3cf', '#a8590c', 'Old Hen', 'ADVOCAAT'], coconut: ['#e9f7fb', '#0f6f8f', 'Palm Cove', 'COCONUT CREAM'], syrup: ['#ffffff', '#2a5a8c', 'Sweet & Simple', 'SUGAR SYRUP'],
   grenadine: ['#fbe3e6', '#a80f2c', 'Ruby', 'GRENADINE'], redwine: ['#f4ead6', '#5a1020', 'Château Canvey', 'RED WINE'], limejuice: ['#eaf6cf', '#3f7a14', 'Zingy', 'LIME JUICE'], cocoa: ['#5a2a14', '#ffe2b0', 'Fireside', 'HOT CHOCOLATE'],
   tonic: ['#fdf6d8', '#1a4f8c', 'Bay & Co', 'TONIC WATER'], lemonade: ['#fff8c8', '#2f7d2a', 'Cloudy Day', 'LEMONADE'], soda: ['#e6f2fa', '#22608f', 'Bay & Co', 'SODA WATER'], ginger: ['#fbe6c4', '#9a4d0c', 'Bay & Co', 'GINGER ALE'],
   pineapple: ['#ffe45c', '#2f7d2a', 'Sunny', 'PINEAPPLE JUICE'], orange: ['#ffb03a', '#ffffff', 'Sunny', 'ORANGE JUICE'], milk: ['#ffffff', '#2a6ec4', 'Farm Lane', 'FRESH MILK'], cream: ['#d3161c', '#ffffff', 'Swoosh', 'WHIPPED CREAM'],
-  tea: ['#8c1a1a', '#ffe9b8', 'Proper', 'TEA'], mallow: ['#f7c6d6', '#8a2a52', 'Fluffy', 'MARSHMALLOWS'], beans: ['#2a160c', '#e8c98a', 'Slow Roast', 'COFFEE BEANS'], spice: ['#7a3a14', '#ffe2b0', 'Christmas', 'CINNAMON'] };
+  tea: ['#8c1a1a', '#ffe9b8', 'Proper', 'TEA'], mallow: ['#f7c6d6', '#8a2a52', 'Fluffy', 'MARSHMALLOWS'], beans: ['#2a160c', '#e8c98a', 'Slow Roast', 'COFFEE BEANS'], spice: ['#7a3a14', '#ffe2b0', 'Christmas', 'CINNAMON'], cola: ['#a81019', '#ffffff', 'Fizzy Lizzy', 'COLA'] };
 const CELL = Object.fromEntries(Object.keys(LABELS).map((k, i) => [k, [i % COLS, Math.floor(i / COLS)]])), PAPER = [(CELL.milk[0] * CW + 4) / SW, 1 - (CELL.milk[1] * CH + 4) / SH];      // (what isn't a label wears a bit of white paper)
 let TEX = null; const blank = () => { const t = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
 function sheet() { const cv = document.createElement('canvas'); cv.width = SW; cv.height = SH; const g = cv.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, SW, SH); g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -129,6 +129,7 @@ export const KIND = {
   tin: { h: 0.134, in: [[0, 0.004], [0.031, 0.005], [0.0345, 0.02], [0.0425, 0.133]], out: [[0, 0], [0.032, 0], [0.035, 0.003], [0.0375, 0.03], [0.0445, 0.134]], grip: 0.06, r: 0.04, steel: true, ice: 5 },
   pot: { h: 0.11, in: [[0, 0.004], [0.034, 0.005], [0.039, 0.016], [0.0385, 0.045], [0.032, 0.085], [0.0335, 0.109]], out: [[0, 0], [0.036, 0], [0.0405, 0.004], [0.0415, 0.02], [0.0405, 0.045], [0.034, 0.085], [0.0355, 0.11]], grip: 0.05, r: 0.04, steel: true, ice: 0, shandle: [0.039, 0.025, 0.088, 0.03, 0.0048], lip: true },
   pint: { h: 0.152, in: [[0, 0.01], [0.0258, 0.0105], [0.0282, 0.016], [0.0352, 0.098], [0.039, 0.1165], [0.04, 0.122], [0.0388, 0.13], [0.0383, 0.139], [0.0402, 0.1515]], out: [[0, 0], [0.0288, 0], [0.0304, 0.003], [0.0372, 0.098], [0.041, 0.116], [0.042, 0.122], [0.0408, 0.13], [0.0403, 0.139], [0.042, 0.152]], grip: 0.062, r: 0.036, ice: 0 },      // (a nonic: the bulge is what stops them sticking together)
+  tumbler: { h: 0.09, in: [[0, 0.013], [0.031, 0.0135], [0.0345, 0.019], [0.0385, 0.089]], out: [[0, 0], [0.0345, 0], [0.0362, 0.003], [0.0402, 0.09]], grip: 0.046, r: 0.039, ice: 5 },      // (a short one, for under the bottles on the wall)
   jug: { h: 0.215, in: [[0, 0.01], [0.044, 0.012], [0.05, 0.03], [0.072, 0.214]], out: [[0, 0], [0.047, 0], [0.05, 0.004], [0.053, 0.03], [0.075, 0.215]], grip: 0.11, r: 0.011, ice: 7, glassHandle: [0.066, 0.05, 0.18, 0.045, 0.009], jug: true },
 };
 for (const k in KIND) { const d = KIND[k]; d.y0 = d.in[0][1]; d.y1 = d.in[d.in.length - 1][1]; d.rim = d.in[d.in.length - 1][0]; d.R = d.out[d.out.length - 1][0]; d.id = k; }
