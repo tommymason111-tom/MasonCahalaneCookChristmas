@@ -1,3 +1,0 @@
-VS 23s in
-VS 34s stat OK {"presenting":true,"seen0":26,"moved":[14,19,20,20],"seenMoving":0,"road":true,"home":true,"ok":true} SAID ["🗿 Did those statues just move? They only do it when you're not looking..."]
-VS 34s PROBLEMS 2 warning sharper: strips could not be checked
