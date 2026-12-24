@@ -1,3 +1,5 @@
 cost-iphone-2 21s SAYS sharper: strips could not be checked
 cost-iphone-2 88s lounge drawing (ms: middle, mean of quickest 90%) off 6.30 6.359 | on 6.00 6.003 | moving it on 2.60 2.581 ["away",0,1]
 cost-iphone-2 148s park drawing (ms: middle, mean of quickest 90%) off 6.30 6.227 | on 5.90 5.869 | moving it on 2.60 2.605 ["away",2,1]
+cost-iphone-2 202s club drawing (ms: middle, mean of quickest 90%) off 4.90 4.931 | on 4.60 4.582 | moving it on 2.50 2.502 ["here",6,1]
+cost-iphone-2 202s PROBLEMS 1 warning sharper: strips could not be checked
