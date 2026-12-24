@@ -2,7 +2,7 @@
 // Every tune's an old one that belongs to nobody, played by a little band made up on the spot (nothing recorded): the tune on an accordion, a bass, the chords, and a brush on a drum.
 // The music box that plays round the house waits while it's on (carols.js). It fades as you walk away from it, and stops when the song's done.
 import * as THREE from 'three';
-import { fxBus } from '../audio.js';
+import { musicBus } from '../audio.js';
 import { hushCarols } from './carols.js';
 
 // a tune: how fast, beats in a bar, a chord a bar (or two, with a dot between), and the notes: name, octave, how many beats ('.' is a rest)
@@ -25,6 +25,7 @@ export function parts(S) {
 // the screen's corners in the room (the building's metres), as you look at it: bottom left, bottom right, top right, top left
 const Q = [[7.811, 1.38, -1.539], [8.015, 1.38, -1.811], [8.015, 1.82, -1.811], [7.811, 1.82, -1.539]], W = 256, H = 332, TOP = 62, ROW = 30, V = () => new THREE.Vector3(), FONT = '"Arial Rounded MT Bold", "Trebuchet MS", Arial, sans-serif';
 const LIKE = ['Ooh, I love this one!', 'Turn it up, darling!', 'This takes me back.', 'Go on, have a dance.', 'Now THIS is music.'];
+export { SONGS };
 export default class {
   constructor(C) { this.C = C; this.now = -1; this.last = -1; this.t = 0; this.wait = 0; this.said = 0; this.bars = new Float32Array(16); }
   load() {
@@ -38,7 +39,7 @@ export default class {
     SONGS.forEach((S, i) => { const y = TOP + i * ROW; g.fillStyle = i === on ? '#ff6aa8' : i % 2 ? '#241a5c' : '#2f2270'; g.beginPath(); g.roundRect(8, y + 2, W - 16, ROW - 4, 7); g.fill(); g.textAlign = 'left'; g.fillStyle = i === on ? '#fff' : '#ffe9b0'; let px = 16; g.font = `700 ${px}px ${FONT}`; const w = g.measureText(S.name).width; if (w > W - 56) { px *= (W - 56) / w; g.font = `700 ${px}px ${FONT}`; } g.fillText(S.name, 40, y + ROW / 2 + 1); g.fillStyle = i === on ? '#fff' : '#ffd45a'; g.font = `900 15px ${FONT}`; g.fillText(i === on ? '■' : '▶', 17, y + ROW / 2 + 1); });
     const y = H - 8; for (let i = 0; i < 16; i++) { const h = on < 0 ? 3 : 3 + this.bars[i] * 30, x = 14 + i * 14.4; g.fillStyle = ['#5ad0ff', '#6affa0', '#ffd45a', '#ff6aa8'][i % 4]; g.fillRect(x, y - h, 11, h); } this.tex.needsUpdate = true; }
   play(i) {
-    const b = fxBus(); this.stop(true); this.now = this.last = i; this.C.say('coin', this.at.x, this.at.y, this.at.z, 0.5); this.paint(); this.song = parts(SONGS[i]); this.k = 0; this.t0 = null; if (!b) return; const c = this.ctx = b.ctx, g = this.gain = c.createGain(); g.gain.value = this.loud(); const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5200; g.connect(lp).connect(b.out); this.tail = lp;
+    const b = musicBus(); this.stop(true); this.now = this.last = i; this.C.say('coin', this.at.x, this.at.y, this.at.z, 0.5); this.paint(); this.song = parts(SONGS[i]); this.k = 0; this.t0 = null; if (!b) return; const c = this.ctx = b.ctx, g = this.gain = c.createGain(); g.gain.value = this.loud(); const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5200; g.connect(lp).connect(b.out); this.tail = lp;
     if (!this.hiss) { const n = this.hiss = c.createBuffer(1, c.sampleRate * 0.12, c.sampleRate), d = n.getChannelData(0); for (let j = 0; j < d.length; j++) d[j] = (Math.random() * 2 - 1) * (1 - j / d.length); } this.like = 5;
   }
   stop(quiet) { if (this.now < 0) return; this.now = -1; if (this.gain) { const g = this.gain, l = this.tail, c = this.ctx; g.gain.cancelScheduledValues(c.currentTime); g.gain.setTargetAtTime(0, c.currentTime, 0.05); setTimeout(() => { g.disconnect(); l.disconnect(); }, 500); this.gain = null; } this.song = null; hushCarols(0.5); if (!quiet) { this.C.say('click', this.at.x, this.at.y, this.at.z, 0.6); } this.bars.fill(0); this.paint(); }
@@ -46,8 +47,9 @@ export default class {
   // one note, by one of the band
   note(p, m, t, d) {
     const c = this.ctx, g = c.createGain(); g.connect(this.gain); if (p > 2) { const s = c.createBufferSource(), f = c.createBiquadFilter(); s.buffer = this.hiss; f.type = p === 3 ? 'lowpass' : 'highpass'; f.frequency.value = p === 3 ? 420 : 5200; g.gain.value = p === 3 ? 0.5 : 0.09; s.connect(f).connect(g); s.start(t); s.onended = () => g.disconnect(); return; }
-    const e = g.gain, top = [0.13, 0.3, 0.05][p]; e.setValueAtTime(0.0001, t); e.linearRampToValueAtTime(top, t + (p ? 0.012 : 0.03)); if (p === 1) e.exponentialRampToValueAtTime(0.02, t + d); else e.setValueAtTime(top, t + Math.max(0.04, d * 0.82)); e.linearRampToValueAtTime(0.0001, t + d + 0.03);
-    let o; for (const [ty, k, cents] of [[['sawtooth', 'triangle', 'triangle'][p], 1, -5], ...(p === 0 ? [['sawtooth', 1, 6], ['square', 0.5, 0]] : p === 2 ? [['sawtooth', 1, 4]] : [])]) { o = c.createOscillator(); o.type = ty; o.frequency.value = hz(m) * k; o.detune.value = cents; o.connect(g); o.start(t); o.stop(t + d + 0.06); } o.onended = () => g.disconnect(); }
+    const e = g.gain, top = [0.13, 0.3, 0.05][p]; e.setValueAtTime(0.0001, t); e.linearRampToValueAtTime(top, t + (p ? 0.012 : 0.03)); if (p === 1) e.exponentialRampToValueAtTime(0.02, t + d); else e.setValueAtTime(top, t + Math.max(0.035, d * 0.78)); e.linearRampToValueAtTime(0.0001, t + d + (p ? 0.03 : -0.012));      // (the tune: each note's let go before the next, or the same one three times over is one long one)
+   
+    let o; for (const [ty, k, cents, v] of [[['sawtooth', 'triangle', 'triangle'][p], 1, -5, 1], ...(p === 0 ? [['sawtooth', 1, 7, 0.3], ['square', 0.5, 0, 0.25]] : p === 2 ? [['sawtooth', 1, 4, 1]] : [])]) { o = c.createOscillator(); o.type = ty; o.frequency.value = hz(m) * k; o.detune.value = cents; if (v === 1) o.connect(g); else { const q = c.createGain(); q.gain.value = v; o.connect(q).connect(g); } o.start(t); o.stop(t + d + 0.06); } o.onended = () => g.disconnect(); }
   update(dt) {
     if (this.now < 0) return; const S = SONGS[this.now], c = this.ctx, B = 60 / S.bpm; this.t += dt; if (this.like > 0 && (this.like -= dt) <= 0) this.fond();
     if (c && this.gain && c.state === 'running') { if (this.t0 === null || c.currentTime > this.t0 + (this.song.end + 2) * B + 4) this.t0 = c.currentTime + 0.35 - (this.k ? this.song.list[Math.min(this.k, this.song.list.length - 1)][0] * B : 0); const L = this.song.list, now = c.currentTime; hushCarols(1.2);
