@@ -11,3 +11,10 @@ XTAP 19s SELFIE tapped {"x":358,"y":651}
 XTAP 20s come ["come","count",149,true]
 XTAP 21s snap ["done",56,true]
 XTAP 21s selfie again [true,"come"]
+XTAP 22s restart in selfie {"before":{"away":false,"selfie":"come","case":"shut"},"ms":14,"away":false,"case":"shut","selfie":"off","held":null,"home":[-3.13,0.53,-3.38],"cast":[],"out":[],"me":[0,1.72,1.16],"start":[0,1.1550000000000002]}
+XTAP 23s beach again true
+XTAP 24s restart at beach {"before":{"away":true,"selfie":"off","case":"there"},"ms":11,"away":false,"case":"shut","selfie":"off","held":null,"home":[-3.13,0.53,-3.38],"cast":[],"out":[],"me":[0,1.72,1.16],"start":[0,1.1550000000000002]}
+XTAP 24s mid fade [false,true,"going"]
+XTAP 25s restart mid fade {"before":{"away":false,"selfie":"off","case":"going"},"ms":2,"away":false,"case":"shut","selfie":"off","held":null,"home":[-3.13,0.53,-3.38],"cast":[],"out":[],"me":[0,1.72,1.16],"start":[0,1.1550000000000002]}
+XTAP 26s closing {"on":true,"after":false,"dark":null,"mine":null,"loose":false,"tap":"(ray, reach = 3) => { if (this.can() && "}
+XTAP 26s PROBLEMS 1 warning sharper: strips could not be checked
