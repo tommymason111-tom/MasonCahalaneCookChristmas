@@ -1,4 +1,0 @@
-NB 17s {"id":"queenie","floor":0.02,"h":0,"seated":false,"feet":"lowest skin -0.1 cm off floor"}
-NB 25s {"id":"len","floor":0,"h":0,"seated":false,"feet":"lowest skin -0.1 cm off floor"}
-NB 31s {"id":"reg","floor":0,"h":0,"seated":false,"feet":"lowest skin -0.9 cm off park: pool near"}
-NB 31s PROBLEMS 1 warning sharper: strips could not be checked
