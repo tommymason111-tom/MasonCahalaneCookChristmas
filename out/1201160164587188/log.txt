@@ -1,2 +1,0 @@
-L1 18s 10 kinds of seat, 30 sittings, 7 s
-L1 18s PROBLEMS 1 warning sharper: strips could not be checked
