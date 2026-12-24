@@ -58,6 +58,16 @@ TO=400 DEV=iphone t xparty $S/thg/t_xtall.js XT sandybay party,telly
 TO=400 DEV=quest t xtellyvr $S/thg/t_xtvr.js XTV tewkes 0
 TO=330 DEV=iphone t xsugar $S/thg/t_food_sugar.js XS sandybay
 TO=330 DEV=quest t xsugarvr $S/thg/t_food_vr.js XSV tewkes
+TO=400 DEV=quest t xscanvr $S/thg/t_bp_vr.js XBV - scanner,wrap sandybay
+TO=400 DEV=iphone t xscanph $S/thg/t_bp_tap.js XBT tewkes 0
+TO=400 DEV=pc t xshiny $S/thg/t_xf.js XFS shiny sandybay 0
+TO=400 DEV=iphone t xshinyph $S/thg/t_xf.js XFT shiny tewkes 0
+TO=400 DEV=pc t xdig $S/thg/t_xf.js XFD dig tewkes 0
+TO=400 DEV=quest t xmopvr $S/thg/t_xfl_vr.js XFV sandybay 0
+TO=400 DEV=quest t xparkvr $S/thg/t_xpk_vr.js XPV
+TO=400 DEV=iphone t xparkph $S/thg/t_xpk_phone.js XPP roam
+TO=400 DEV=pc t xparkpool $S/thg/t_xpk_pool.js XPO stars,pool sandybay
+TO=400 DEV=pc t xride $S/thg/t_xpk_ride.js XPR 0
 for d in iphone quest; do
 TO=700 DEV=$d t mix0$d $S/thg/t_jc_clash.js mix0$d sandybay mix:party+fight,mix:selfie+beach,mix:sugar+party+moon+steal,mid:telly
 TO=700 DEV=$d t mix1$d $S/thg/t_jc_clash.js mix1$d tewkes mix:party+wood,mix:beer+beach,mix:sit+beach,mid:selfie
