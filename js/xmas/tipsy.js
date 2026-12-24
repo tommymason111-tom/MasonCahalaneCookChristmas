@@ -14,8 +14,8 @@ import { fxBus } from '../audio.js';
 import { WIND } from '../wind.js';
 import { postOn } from '../quality.js';
 
-const HOW = [0, 0.11, 0.25, 0.42, 0.6, 0.8, 1], LAST = (n) => 26 + n * 2, FADE = 6;      // (28 seconds after one, 38 after six: the last six of them fading)
-const clamp = THREE.MathUtils.clamp, smooth = THREE.MathUtils.smoothstep, sin = Math.sin, any = (a) => a[Math.floor(Math.random() * a.length)];
+const HOW = [0, 0.11, 0.25, 0.42, 0.6, 0.8, 1], LAST = (n) => 26 + n * 2, fade = (left) => THREE.MathUtils.smoothstep(left, 0, 6);      // (28 seconds after one, 38 after six: the last six of them fading)
+const smooth = THREE.MathUtils.smoothstep, sin = Math.sin, any = (a) => a[Math.floor(Math.random() * a.length)];
 const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.Vector3(), _w = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0), _s = new THREE.Vector3();
 // the house as it'd be turned a touch about your head (yaw, and tipped about _w, the line through your ears), and s times as far off
 const round = (H, yaw, tip, s, o) => { _q.setFromAxisAngle(_up, yaw).multiply(_q2.setFromAxisAngle(_w, tip)); _v.copy(H).applyQuaternion(_q).multiplyScalar(-s).add(H); return o.makeRotationFromQuaternion(_q).scale(_s.setScalar(s)).setPosition(_v); };
@@ -55,6 +55,8 @@ const PASS = {
   live: false, rt: null, t: 0, k: 0,
   mat: new THREE.ShaderMaterial({ vertexShader: PASS_VS, fragmentShader: PASS_FS, depthTest: false, depthWrite: false, toneMapped: false,
     uniforms: { tPic: { value: null }, uT: { value: 0 }, uK: { value: 0 }, uAspect: { value: 1 }, uLid: { value: 0 }, uApart: { value: new THREE.Vector2() }, uTwo: { value: 0 } } }),
+  ready: false,
+  warm(r, look) { if (this.ready || this.busy) return; this.busy = true; const rt = r.getRenderTarget(), on = look.quad.material, go = () => { this.ready = true; }; r.setRenderTarget(null); look.quad.material = this.mat; r.compileAsync(look.scene, look.cam).then(go, go); look.quad.material = on; r.setRenderTarget(rt); },
   pic(w, h) {
     if (this.rt && (this.rt.width !== w || this.rt.height !== h)) this.free();
     if (!this.rt) { const rt = this.rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.UnsignedByteType, depthBuffer: false, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, wrapS: THREE.MirroredRepeatWrapping, wrapT: THREE.MirroredRepeatWrapping });
@@ -101,41 +103,43 @@ const PEOPLE = 3;      // (how many are seen double at once, at most: whoever's 
 export class Tipsy {
   // look: the finishing touches (look.js)
   constructor(game, look) {
-    this.g = game; this.look = look; this.r = game.renderer; this.level = 0; this.left = 0; this.k = 0; this.up = 0; this.t = 0; this.on = false; this.fast = 0; this.hicT = 0; this.jolt = 0; this.sayT = 0; this.lidT = 5; this.lid = 0; this.at = 0;
-    this.softened = new Set(); this.who = []; this.whoT = 0; this.kitOn = false; this.kit = null; this.hx = this.hz = null; look.after = PASS; look.m.tipsy = PASS.mat; PASS.live = false;
+    this.g = game; this.look = look; this.r = game.renderer; this.level = 0; this.left = 0; this.k = 0; this.up = 0; this.t = 0; this.on = false; this.hicT = 0; this.jolt = 0; this.sayT = 0; this.lidT = 5; this.lid = 0; this.at = 0;
+    this.softened = new Set(); this.who = []; this.whoT = 0; this.kitOn = false; this.kit = null; this.hx = this.hz = this.rz = null; look.after = PASS; look.m.tipsy = PASS.mat; PASS.live = false;
     // (on a screen with the finishing touches, the last pass's shader's ready before it's wanted. Everywhere else it's the things below, built and drawn with the house)
-    if (postOn()) { try { const rt = this.r.getRenderTarget(); this.r.setRenderTarget(null); look.quad.material = PASS.mat; this.r.compile(look.scene, look.cam); this.r.setRenderTarget(rt); } catch (e) { console.warn('tipsy', e); } } else this.build();
+    if (postOn()) PASS.warm(this.r, look); else this.build();
   }
 
   // YOU'VE FINISHED A DRINK. def: what it was (config.js FOODS): booze: true counts
   drink(def) {
     if (!def || !(def.drink || def.booze)) return; const P = this.g.player; if (P.drive) return;
-    if (def.booze || def.spirit) { this.level = Math.min(6, this.level + 1); this.left = LAST(this.level); this.fast = 0; if (!this.on) { this.on = true; this.t = Math.random() * 20; this.sayT = 6; this.hx = null; } this.hicT = 2.2 + Math.random() * 1.5; if (this.level > 1) this.sayT = Math.min(this.sayT, 3.5 + Math.random() * 3); return; }
+    if (def.booze || def.spirit) { this.level = Math.min(6, this.level + 1); this.left = LAST(this.level); this.up = this.k; if (!this.on) { this.on = true; this.t = Math.random() * 20; this.sayT = 6; this.hx = null; } this.hicT = 2.2 + Math.random() * 1.5; if (this.level > 1) this.sayT = Math.min(this.sayT, 3.5 + Math.random() * 3); return; }
     if (!this.on || !this.level) return;
-    this.better = 1.6; if (--this.level <= 0) this.left = Math.min(this.left, 3);
+    this.better = 1.6; if (--this.level <= 0) this.soon(3);
   }
   // sober, at once (another game, another house, a start again)
   clear() { this.level = 0; this.left = 0; this.k = this.up = 0; if (this.on) this.off(); }
-  get strong() { return this.k; }
+  // (n seconds left, at most: from however strong it is now, without a jump)
+  soon(n) { if (this.left <= n) return; this.left = n; this.up = this.k / fade(n); }
 
   // (once a picture, last of all. Nothing whatever while you've had none)
   update(dt) {
     if (!this.on) return; const g = this.g, P = g.player, r = this.r, xr = r.xr.isPresenting, post = !xr && this.look.enabled;
-    if (P.drive) this.left = Math.min(this.left, 1.2);      // (never at the wheel: a lungful of fresh air)
-    this.t += dt; this.left -= dt; const goal = HOW[this.level]; this.up += (goal - this.up) * Math.min(1, dt * (goal > this.up ? 0.9 : 0.7)); const f = clamp(this.left / FADE, 0, 1), k = this.k = this.up * f * f * (3 - 2 * f);
+    if (P.drive) this.soon(1.2);      // (never at the wheel: a lungful of fresh air)
+    this.t += dt; this.left -= dt; const goal = HOW[this.level]; this.up += (goal - this.up) * Math.min(1, dt * (goal > this.up ? 0.9 : 0.7)); const k = this.k = this.up * fade(this.left);
     if (this.left <= 0) { this.clear(); return; }
     const t = this.t; WIND.strength.value *= 1 + 1.5 * k;      // (the trees join in)
     this.hiccup(dt, k, xr); this.talk(dt, k);
     this.jelly(dt, k, xr, post);
     if (!xr) this.view(dt, k, t, post);
-    if (post) { const u = PASS.mat.uniforms, apart = 0.35 + 0.65 * (0.5 + 0.5 * sin(t * 0.62)); PASS.live = k > 0.004; u.uT.value = t; u.uK.value = k; u.uLid.value = this.lid; u.uTwo.value = 0.46 * smooth(k, 0.16, 0.5); u.uApart.value.set((0.018 + 0.062 * k) * apart * Math.cos(t * 0.21), (0.018 + 0.062 * k) * apart * 0.45 * sin(t * 0.33)); if (this.kitOn) this.hide(); }
+    if (post) { const u = PASS.mat.uniforms, apart = 0.35 + 0.65 * (0.5 + 0.5 * sin(t * 0.62)); if (!PASS.ready) PASS.warm(r, this.look); PASS.live = PASS.ready && k > 0.004; u.uT.value = t; u.uK.value = k; u.uLid.value = this.lid; u.uTwo.value = 0.46 * smooth(k, 0.16, 0.5); u.uApart.value.set((0.018 + 0.062 * k) * apart * Math.cos(t * 0.21), (0.018 + 0.062 * k) * apart * 0.45 * sin(t * 0.33)); if (this.kitOn) this.hide(); }
     else { if (PASS.live) { PASS.live = false; PASS.free(); } this.world(dt, k, t, xr); }
   }
 
   // on a screen: the camera rolls and comes in and out, slowly; your feet wander as you walk; your eyelids go
   view(dt, k, t, post) {
     const P = this.g.player, c = this.g.camera; if (!P.flatMode) return;
-    this.jolt *= Math.exp(-dt * 11); c.rotation.z += (0.03 * k + 0.15 * k * k) * (sin(t * 0.53) + 0.35 * sin(t * 0.91 + 1)); c.rotation.x += this.jolt;
+    this.jolt *= Math.exp(-dt * 11); if (c.rotation.z === this.rz) { c.rotation.z -= this.roll; c.rotation.x -= this.nod; }      // (still as it was left: nothing's set it afresh, so the last one comes off first)
+    this.roll = (0.03 * k + 0.15 * k * k) * (sin(t * 0.53) + 0.35 * sin(t * 0.91 + 1)); this.nod = this.jolt; c.rotation.z += this.roll; c.rotation.x += this.nod; this.rz = c.rotation.z;
     c.zoom = 1 + (post ? 0.05 : 0.09) * k * (0.6 + sin(t * 0.37)); c.updateProjectionMatrix();
     if (this.hx != null && dt > 0 && !P.seat && !P.seatAnim && !P.stunned) { const dx = P.head.x - this.hx, dz = P.head.z - this.hz, d = Math.hypot(dx, dz); if (d / dt > 0.4 && d / dt < 12) { const s = 0.24 * k * sin(t * 0.8); P.rig.position.x += -dz * s; P.rig.position.z += dx * s; } }
     this.hx = P.head.x; this.hz = P.head.z;
@@ -163,12 +167,12 @@ export class Tipsy {
   // where they are, and what you can take hold of, doesn't change. One small sum each, put in where their shape's already placed in the house: no new shader
   jelly(dt, k, xr, post) {
     if ((this.whoT -= dt) <= 0) { this.whoT = 0.5; this.gather(); } const H = this.g.player.head, t = this.t, much = post ? 0.6 : 1;
-    for (const w of this.who) { const o = w.root(), f = w.floor(), d = Math.min(7, Math.hypot(o.x - H.x, o.z - H.z)), a = Math.min(0.17, k * (0.028 + 0.022 * d)) * much * w.much(), p = w.ph;
-      const lx = a * (sin(t * 1.13 + p) * 0.7 + sin(t * 0.51 + p * 2.3) * 0.5), lz = a * (sin(t * 0.97 + p * 1.7) * 0.6 + sin(t * 0.43 + p) * 0.5), sy = 1 + 0.055 * k * much * sin(t * 1.9 + p * 3), s = 1 - (sy - 1) * 0.6;
+    for (const w of this.who) { const o = w.root(), f = w.floor(), d = Math.min(7, Math.hypot(o.x - H.x, o.z - H.z)), a = Math.min(0.25, k * (0.03 + 0.03 * k + (0.017 + 0.014 * k) * d)) * much * (w.s += (w.much() - w.s) * Math.min(1, dt * 4)), p = w.ph;
+      const lx = a * (sin(t * 1.13 + p) * 0.7 + sin(t * 0.51 + p * 2.3) * 0.5), lz = a * (sin(t * 0.97 + p * 1.7) * 0.6 + sin(t * 0.43 + p) * 0.5), sy = 1 + (0.035 + 0.045 * k) * k * much * sin(t * 1.9 + p * 3), s = 1 - (sy - 1) * 0.6;
       w.A.set(s, lx, 0, o.x - s * o.x - lx * f, 0, sy, 0, f - sy * f, 0, lz, s, o.z - s * o.z - lz * f, 0, 0, 0, 1); }
   }
   gather() {
-    const add = (key, rag, meshes, root, floor, much, small) => { let w = this.who.find(q => q.key === key); if (!w) this.who.push(w = { key, rag, A: new THREE.Matrix4(), ph: Math.random() * 6.28, meshes: [], root, floor, much, small }); w.seen = true;
+    const add = (key, rag, meshes, root, floor, much, small) => { let w = this.who.find(q => q.key === key); if (!w) this.who.push(w = { key, rag, A: new THREE.Matrix4(), ph: Math.random() * 6.28, meshes: [], root, floor, much, small, s: 0 }); w.seen = true;
       for (const m of meshes) if (!w.meshes.includes(m)) { w.meshes.push(m); const A = w.A; m.updateMatrixWorld = function (f) { THREE.SkinnedMesh.prototype.updateMatrixWorld.call(this, f); this.bindMatrixInverse.multiply(A); }; } };
     for (const w of this.who) w.seen = false;
     for (const c of this.g.cast) { const R = c.rag; if (!R || !R.mesh || !R._skin) continue; const u = R.paint && R.paint.uFloor; add(c, R, R._skin, () => R.root, () => u && u.value > -1e3 ? u.value : 0, () => R.mode === 'anim' ? c.seated ? 0.6 : 1 : 0.25); }
@@ -188,7 +192,7 @@ export class Tipsy {
         const m = own(new THREE.Mesh(G, m0.material.clone()), 3); K.lights.push(m); R.add(m); } }
     // whoever's near you, again: their own shape, bones and picture, seen through. (A scrap of nothing till then, so its shader's ready)
     const G = new THREE.BufferGeometry(); for (const [n, s, a] of [['position', 3, [0, -60, 0, 0, -60, 0.01, 0.01, -60, 0]], ['uv', 2, [0, 0, 0, 1, 1, 0]], ['skinWeight', 4, [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]]]) G.setAttribute(n, new THREE.Float32BufferAttribute(a, s)); G.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(new Uint16Array(12), 4)); G.setIndex([0, 1, 2]);
-    const map = K.map = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); map.colorSpace = THREE.SRGBColorSpace; map.needsUpdate = true; const bones = new THREE.Skeleton([new THREE.Bone()]); K.none = { G, bones }; K.people = [];
+    const map = K.map = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); map.colorSpace = THREE.SRGBColorSpace; map.needsUpdate = true; const bones = new THREE.Skeleton([new THREE.Bone()]); K.none = { G, bones }; K.people = []; K.shapes = new Map();
     for (let i = 0; i < PEOPLE; i++) { const m = own(new THREE.SkinnedMesh(G, new THREE.MeshBasicMaterial({ map, transparent: true, opacity: 0.3, depthWrite: false })), 2); m.skeleton = bones; m.updateMatrixWorld = () => {}; K.people.push({ m, w: null, k: 0, bones }); R.add(m); }
     // the glow round the edges: goes about with your head
     const E = K.ring = own(new THREE.Mesh(new THREE.RingGeometry(0.80, 2.7, 48, 4), new THREE.ShaderMaterial({ vertexShader: RING_VS, fragmentShader: RING_FS, transparent: true, depthTest: false, depthWrite: false, toneMapped: false, uniforms: { uT: { value: 0 }, uA: { value: 0 } } })), 9000); E.userData.withEye = true; E.matrixAutoUpdate = E.matrixWorldAutoUpdate = true; E.position.z = -1; E.visible = false; g.camera.add(E);
@@ -202,7 +206,7 @@ export class Tipsy {
     const th = (0.006 + 0.026 * k) * apart, lit = smooth(k, 0.13, 0.55), src = K.src && K.src.material.uniforms;
     for (let i = 0; i < K.lights.length; i++) { const m = K.lights[i]; m.visible = lit > 0.01 && K.src.visible; if (!m.visible) continue; round(H, i ? -th : th, (0.002 + 0.010 * k) * sin(t * 0.41 + i * 2.2), 0.995, m.matrixWorld); const u = m.material.uniforms; u.uIntensity.value = src.uIntensity.value * 1.5 * lit; u.uFlicker.value = src.uFlicker.value; }
     this.double(dt, k, t, apart);
-    const E = K.ring, a = E.material.uniforms, c = g.camera, h = xr ? 1 : Math.tan(c.fov * Math.PI / 360) / c.zoom; a.uT.value = t; a.uA.value = (0.10 + 0.40 * k) * smooth(k, 0, 0.1); const b = 1.0 - 0.10 * k + 0.05 * k * sin(t * 1.3); if (xr) E.scale.set(b, b, 1); else E.scale.set(h * c.aspect * b, h * b, 1);
+    const E = K.ring, a = E.material.uniforms, c = g.camera, h = xr ? 1 : Math.tan(c.fov * Math.PI / 360) / c.zoom; a.uT.value = t; a.uA.value = (0.16 + 0.34 * k) * smooth(k, 0, 0.1); const b = 1.0 - 0.10 * k + 0.05 * k * sin(t * 1.3); if (xr) E.scale.set(b, b, 1); else E.scale.set(h * c.aspect * b, h * b, 1);
     this.soften(k < 0.12 ? 0 : 3.1 * k * (0.72 + 0.28 * sin(t * 0.71)));
   }
   double(dt, k, t, apart) {
@@ -210,9 +214,11 @@ export class Tipsy {
     for (const w of this.who) { w.d = 99; if (w.small || !w.rag || !w.rag.mesh || !w.rag.mesh.visible || !w.rag.mesh.material.map) continue; const dx = w.root().x - H.x, dz = w.root().z - H.z, d = Math.hypot(dx, dz); if (d < 0.7 || d > 7 || dx * F.x + dz * F.z < d * 0.45 * Math.hypot(F.x, F.z)) continue; if (xr && W && W.ready && W.hides(w.rag.mesh, w.rag.mesh.material)) continue; w.d = d - (w.has ? 0.6 : 0); }      // (whoever's got one already keeps it, unless somebody's properly nearer)
     for (let i = 0; i < this.who.length; i++) { const w = this.who[i]; let nearer = 0; for (const o of this.who) if (o.d < w.d) nearer++; w.two = w.d < 90 && nearer < n; }
     for (const p of K.people) { if (!p.w) continue; if (p.w.gone) this.lone(p); else if (!p.w.two) { p.k -= dt * 3; if (p.k <= 0) this.lone(p); } else p.k = Math.min(1, p.k + dt * 2); }
-    for (const w of this.who) if (w.two && !w.has) { let p = null; for (const q of K.people) if (!q.w) { p = q; break; } if (!p) break; p.w = w; w.has = true; p.k = 0; const R = w.rag, L = R.qlod && R.qlod.levels; p.m.geometry = L && L.length ? L[Math.min(1, L.length - 1)].geo : R.mesh.geometry; p.m.skeleton = R.mesh.skeleton; p.m.bindMatrix.copy(R.mesh.bindMatrix); p.m.bindMatrixInverse.identity(); p.m.material.map = R.mesh.material.map; p.side = K.people.indexOf(p) % 2 ? -1 : 1; }
-    for (const p of K.people) { p.m.visible = !!p.w && p.k > 0.01; if (!p.m.visible) continue; round(H, (0.010 + 0.038 * k) * apart * p.side, 0.008 * k * sin(t * 0.41), 1.012, p.m.matrixWorld).multiply(p.w.A); p.m.material.opacity = p.k * (0.16 + 0.30 * k); p.m.material.color.setRGB(0.70 + 0.10 * sin(t * 0.5) * k, 0.64, 0.64 - 0.10 * sin(t * 0.5) * k); }
+    for (const w of this.who) if (w.two && !w.has) { let p = null; for (const q of K.people) if (!q.w) { p = q; break; } if (!p) break; p.w = w; w.has = true; p.k = 0; const R = w.rag, L = R.qlod && R.qlod.levels; p.m.geometry = this.shape(L && L.length ? L[Math.min(1, L.length - 1)].geo : R.mesh.geometry); p.m.skeleton = R.mesh.skeleton; p.m.bindMatrix.copy(R.mesh.bindMatrix); p.m.bindMatrixInverse.identity(); p.m.material.map = R.mesh.material.map; p.side = K.people.indexOf(p) % 2 ? -1 : 1; }
+    for (const p of K.people) { p.m.visible = !!p.w && p.k > 0.01; if (!p.m.visible) continue; round(H, (0.010 + 0.030 * k + 0.020 * k * k) * apart * p.side, 0.008 * k * sin(t * 0.41), 1.012, p.m.matrixWorld).multiply(p.w.A); p.m.material.opacity = p.k * (0.16 + 0.30 * k); p.m.material.color.setRGB(0.70 + 0.10 * sin(t * 0.5) * k, 0.64, 0.64 - 0.10 * sin(t * 0.5) * k); }
   }
+  // somebody's shape again, plain: the very same numbers on the graphics card, without the belly's (the shader that's been made ready does without)
+  shape(G) { const K = this.kit; let g = K.shapes.get(G); if (!g) { g = new THREE.BufferGeometry(); g.index = G.index; for (const n of ['position', 'uv', 'skinIndex', 'skinWeight']) g.setAttribute(n, G.attributes[n]); K.shapes.set(G, g); } return g; }
   lone(p) { if (p.w) p.w.has = false; p.w = null; p.k = 0; p.m.visible = false; p.m.geometry = this.kit.none.G; p.m.skeleton = p.bones; p.m.material.map = this.kit.map; }      // (nobody's shape or picture kept hold of)
   hide() { this.kitOn = false; const K = this.kit; if (!K) return; K.root.visible = K.ring.visible = false; for (const p of K.people) this.lone(p); this.soften(0, true); }
 
@@ -227,7 +233,7 @@ export class Tipsy {
   // all of it away, and everything exactly as it was
   off() {
     this.on = false; this.k = this.up = this.lid = this.jolt = 0; this.better = 0; this.offered = false; for (const w of this.who) this.still(w); this.who.length = 0; this.whoT = 0; this.hx = null;
-    const c = this.g.camera; if (c.zoom !== 1 && !this.r.xr.isPresenting) { c.zoom = 1; c.updateProjectionMatrix(); } PASS.live = false; PASS.free(); this.hide();
+    const c = this.g.camera; if (c.rotation.z === this.rz && !this.r.xr.isPresenting) { c.rotation.z -= this.roll; c.rotation.x -= this.nod; } this.rz = null; if (c.zoom !== 1 && !this.r.xr.isPresenting) { c.zoom = 1; c.updateProjectionMatrix(); } PASS.live = false; PASS.free(); this.hide();
   }
-  dispose() { this.clear(); const K = this.kit; if (K) { K.root.removeFromParent(); K.ring.removeFromParent(); } this.kit = null; }
+  dispose() { this.clear(); const K = this.kit; if (K) { K.root.removeFromParent(); K.ring.removeFromParent(); for (const g of K.shapes.values()) g.dispose(); K.shapes.clear(); } this.kit = null; }
 }
