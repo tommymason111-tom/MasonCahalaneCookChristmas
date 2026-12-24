@@ -1,3 +1,0 @@
-ck-hg 36s start 390x844 {"bad":[],"at":["stick 12,686 130x130","btn-grab 190,738 84x84","btn-jump 194,570 64x64","btn-sprint 26,600 100x44","nh-act 161,637 212x67"],"jump":true,"cls":"hangry-on ready flat playing ui-grabmode ui-noeat ui-nothrow nh-on nh-job"}
-ck-hg 49s FAILED ENOENT: no such file or directory, open '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/ckw/hg_sandybay_start_390x844.jpg'
-ck-hg 49s PROBLEMS 1 warning sharper: strips could not be checked
