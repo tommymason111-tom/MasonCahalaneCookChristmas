@@ -1,0 +1,46 @@
+O1 22s ready true cops true in 11046 ms
+O1 85s [
+ {
+  "mins": 10,
+  "pictures": 18000,
+  "jumps": {
+   "garden|meet,D.update": {
+    "n": 1,
+    "worst": 0.27,
+    "at": "-31.9 ; 42.9 ; 1.9 ; garden 0.04 f 2.7 ; meet 0.14 / D.update 0.33"
+   },
+   "parked|meet,D.update": {
+    "n": 1,
+    "worst": 0.18,
+    "at": "-97.1 ; 121.7 ; 5.1 ; parked 0.02 f 2.1 ; meet 0.16 / D.update 0.35"
+   },
+   "ground|meet,slide,D.update": {
+    "n": 4,
+    "worst": 0.2,
+    "at": "-104.1 ; 181.5 ; 2.4 ; ground 0.31 f 1.9 ; meet 0.20 / slide 0.09 / D.update 0.28"
+   },
+   "home|meet,slide,D.update": {
+    "n": 1,
+    "worst": 0.24,
+    "at": "-171.2 ; 105.7 ; 2.9 ; home 0.05 f 1.9 ; meet 0.13 / slide 0.12 / D.update 0.34"
+   },
+   "ground|meet,D.update": {
+    "n": 1,
+    "worst": 0.21,
+    "at": "-7.0 ; -24.6 ; 8.5 ; ground 0.18 f 1.0 ; meet 0.50 / D.update 0.50"
+   },
+   "home|D.update": {
+    "n": 1,
+    "worst": 0.17,
+    "at": "323.8 ; 376.3 ; -1.0 ; home 0.17 f 2.3 ; D.update 0.20"
+   }
+  },
+  "longestInOneSpot": 31,
+  "spots": [
+   "0,-4 v 0.1"
+  ],
+  "km": 4.79,
+  "still": true
+ }
+]
+O1 86s PROBLEMS 1 warning sharper: strips could not be checked
