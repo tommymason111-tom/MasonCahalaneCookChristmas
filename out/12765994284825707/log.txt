@@ -1,4 +1,0 @@
-nv_r_tap 18s captur in: to 0 You're here Nan's house []
-nv_r_tap 18s   strip []
-nv_r_tap 18s FAILED Cannot read properties of undefined (reading '0')
-nv_r_tap 18s no errors
