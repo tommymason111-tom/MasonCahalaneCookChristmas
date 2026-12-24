@@ -1,2 +1,7 @@
 h2-iphone 12s old in
 h2-iphone 15s SAYS sharper: strips could not be checked
+h2-iphone 38s new in
+h2-iphone 47s lounge {"old":{"x":8.57,"z":-3.18,"npc":null,"cast":8,"bar":null,"tris":2,"calls":1},"new":{"x":8.57,"z":-3.18,"npc":["len"],"cast":8,"bar":"away","tris":2,"calls":1}}
+h2-iphone 167s lounge old moving it on: middle 4.80 mean of quickest 90% 4.82 95th 10.60 99th 14.50 most 19.80 | drawing: middle 12.20 mean of quickest 90% 12.28 95th 23.70 99th 32.70 most 43.60
+h2-iphone 167s lounge new moving it on: middle 5.60 mean of quickest 90% 5.56 95th 11.50 99th 16.00 most 24.50 | drawing: middle 12.70 mean of quickest 90% 12.87 95th 25.30 99th 31.20 most 63.10
+h2-iphone 167s PROBLEMS 1 warning sharper: strips could not be checked
