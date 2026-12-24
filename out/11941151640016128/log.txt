@@ -1,0 +1,14 @@
+CTB1 7s SAYS sharper: strips could not be checked
+CTB1 13s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds"],"ms":6771}
+CTB1 40s 
+blinds 10
+tap true null
+half way 0.36
+down 1
+tap true null
+up 0 other 1 true
+reset true false
+all ten at once, a picture 0.085 ms
+left 0
+CTB1 40s errors 0
+CTB1 40s PROBLEMS 1 warning sharper: strips could not be checked
