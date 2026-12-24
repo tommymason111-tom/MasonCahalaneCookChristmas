@@ -1,0 +1,2 @@
+hsquest 18s {"before":{"geo":362,"tex":281},"wait":327,"done":true,"after":{"geo":362,"tex":288},"on":[["hung-robe",-9.065,2.37,-4.297,7471,true,"in the wardrobe",true,true]],"pic":[[1024,1024,621378],[1024,1024,621378]],"kept":[11,11],"geo":230682}
+hsquest 18s PROBLEMS 1 warning sharper: strips could not be checked
