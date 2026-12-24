@@ -320,8 +320,11 @@ export function eyeShapes(r, E, ov) {
 // (worked out once for each person's picture, then kept: the next house has the same faces, and on the device for next time: piccache.js)
 const EYES = new WeakMap(), icy = (v) => (v == null || typeof v !== 'object' ? v : v.isVector3 ? { $3: [v.x, v.y, v.z] } : v.isVector2 ? { $2: [v.x, v.y] } : v.isColor ? { $c: [v.r, v.g, v.b] } : Array.isArray(v) ? v.map(icy) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, icy(x)]))),
   warm = (v) => (v == null || typeof v !== 'object' ? v : v.$3 ? new THREE.Vector3(+v.$3[0], +v.$3[1], +v.$3[2]) : v.$2 ? new THREE.Vector2(+v.$2[0], +v.$2[1]) : v.$c ? new THREE.Color().setRGB(+v.$c[0], +v.$c[1], +v.$c[2], THREE.LinearSRGBColorSpace) : Array.isArray(v) ? v.map(warm) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, warm(x)])));
-const eyesOnce = (r, k, f) => { const m = r.mesh.material.map, grp = r.finKey && 'eyes|' + r.finKey.split('|')[1], key = r.finKey && 'eyes|' + r.finKey; let e = EYES.get(m); if (!e) EYES.set(m, e = (key && warm(takeData(key))) || {});
-  if (e[k]) return e[k]; const v = e[k] = f(); if (v && key && e.at && e.shape) keepData(key, grp, icy(e)); return v; };
+// (and in hand as plain numbers, once they've been worked out or fetched: somebody let go and brought back (the neighbours, the dream's people) comes with a new picture, and was measured
+// all over again in the middle of playing, a fifth of a second each)
+const SEEN = new Map();
+const eyesOnce = (r, k, f) => { const m = r.mesh.material.map, grp = r.finKey && 'eyes|' + r.finKey.split('|')[1], key = r.finKey && 'eyes|' + r.finKey; let e = EYES.get(m); if (!e) { const was = key && (takeData(key) || SEEN.get(key)); if (was) SEEN.set(key, was); EYES.set(m, e = (was && warm(was)) || {}); }
+  if (e[k]) return e[k]; const v = e[k] = f(); if (v && key && e.at && e.shape) { const was = icy(e); SEEN.set(key, was); keepData(key, grp, was); } return v; };
 function lidsFor(r) {
   const o = { v: 0, eyes: undefined, tries: 0,
     set(b) { const P = r.paint; if (!P || !P.uBlink) return;
