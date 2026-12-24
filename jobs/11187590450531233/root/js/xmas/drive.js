@@ -95,8 +95,8 @@ export class Driving {
   }
   get driving() { return !!this.now; }
   // the one you're stood by (its nearest side), if there is one
-  by(max = 1.15) { const h = this.g.player.head; let best = null, bd = max; for (const c of this.cars) { const s = Math.sin(c.ry), k = Math.cos(c.ry), dx = h.x - c.x, dz = h.z - c.z, lx = dx * k - dz * s, lz = dx * s + dz * k, d = Math.hypot(Math.max(0, Math.abs(lx) - c.C.W / 2), Math.max(0, Math.abs(lz) - c.C.L / 2)); if (d < bd) { bd = d; best = c; } } return best; }
-  tap(ray, reach) { if (this.now) return false; let best = null, bd = reach; for (const c of this.cars) { const d = c.rayHit(ray); if (d < bd) { bd = d; best = c; } } if (!best) return false; this.getIn(best); return true; }
+  by(max = 1.15) { const h = this.g.player.head; let best = null, bd = max; for (const c of this.cars) { if (c.wreck) continue; const s = Math.sin(c.ry), k = Math.cos(c.ry), dx = h.x - c.x, dz = h.z - c.z, lx = dx * k - dz * s, lz = dx * s + dz * k, d = Math.hypot(Math.max(0, Math.abs(lx) - c.C.W / 2), Math.max(0, Math.abs(lz) - c.C.L / 2)); if (d < bd) { bd = d; best = c; } } return best; }
+  tap(ray, reach) { if (this.now) return false; let best = null, bd = reach; for (const c of this.cars) { const d = c.wreck ? Infinity : c.rayHit(ray); if (d < bd) { bd = d; best = c; } } if (!best) return false; this.getIn(best); return true; }
 
   // what's in the way of a car: everything solid near a road that isn't one of ours (worked out once: nothing else out there moves)
   solid() { if (this.walls) return this.walls; const near = (b) => this.roads.some(r => b.x1 > r.x0 - 1 && b.x0 < r.x1 + 1 && b.z1 > r.z0 - 1 && b.z0 < r.z1 + 1), mine = new Set(this.cars.flatMap(c => c.blocks || [])), P = this.g.room.park; return this.walls = (this.g.room.blockers || []).filter(b => !b.door && !b.pocket && !b.park && !mine.has(b) && (b.y1 ?? 1) > 0.25 && b.x0 > -9000 && (near(b) || (P && P.road((b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2) > -1 - Math.max(b.x1 - b.x0, b.z1 - b.z0) / 2))); }      // (the park's own homes, cars and posts are in its own map of where a car can go)
@@ -119,7 +119,7 @@ export class Driving {
 
   // ---------------------------------------------------------------- in and out
   getIn(car) {
-    if (this.now || this.dead || this.busy) return; const why = this.o.allowed ? this.o.allowed() : true; if (why !== true) { this.say(why); return; }
+    if (this.now || this.dead || this.busy || car.wreck) return; const why = this.o.allowed ? this.o.allowed() : true; if (why !== true) { this.say(why); return; }
     const p = this.g.player, xr = this.g.renderer.xr.isPresenting; this.busy = true; if (p.seated) p.standUp(); this.o.empty && this.o.empty();
     this.fade(() => { this.busy = false; if (this.dead || !this.cars.includes(car)) return; this.now = car; car.v = 0; car.near(0); car.sign.visible = false; this.take(car);
       p.seatAnim = null; p.seat = { car: true, x: car.x, z: car.z, yaw: car.ry, h: 0.66 }; p.drive = this; this.was = { y: p.rig.position.y - (p.floorY || 0), yaw: p.rig.rotation.y };
@@ -184,6 +184,8 @@ export class Driving {
     if (man) { const gun = p.hands.some(q => this.g.dream && this.g.dream.busy(q)); if (!gun || man.x) x = man.x; if (!gun || man.y) y = man.y; }      // (the dream: a gun in the right hand has the trigger, so the left stick's the pedals, and steers if nobody's holding the wheel)
     if (lock || this.brake || this.crash.dazed) { x = 0; y = 0; } const shape = (v, d) => Math.sign(v) * Math.pow(clamp((Math.abs(v) - d) / (1 - d), 0, 1), 1.35); if (!man) { x = shape(x, 0.14); y = shape(y, 0.12); }
     // go, stop, back
+    if (me.flat > 0) { me.flat = Math.max(0, me.flat - dt); if (y > 0) y *= 0.55; x = clamp(x + (me.flatSide || 1) * 0.16 * Math.min(1, Math.abs(me.v) / 4), -1, 1); }      // (no air in its tyres for that many seconds: slow, and it pulls to one side. dream/heat_block.js)
+    if (me.weak < 1) y *= me.weak;      // (how much of the engine's left: dream/wreck.js)
     const P = this.g.room.park, soft = this.soft = !!(P && P.grassy(me.x, me.z)), want = y > 0 ? y * (soft ? GRASS : FAST) * T : y * BACK * B, slow = this.brake || (Math.sign(want) !== Math.sign(me.v) && Math.abs(me.v) > 0.05 && Math.abs(want) > 0.05); let rate = slow ? STOP * T : Math.abs(want) > Math.abs(me.v) ? PULL * T * (soft ? 0.75 : 1) : EASE * T + (Math.abs(want) < 0.05 ? 0.8 : 0); if (Math.abs(want) < 0.05 && !this.brake) rate = 2.2 * T; if (T === 1 && !slow && Math.abs(me.v) > FAST) rate = 7;      // (T: what the turbo lever's in. Out of turbo, it comes down quickly)
     this.pull = !slow && Math.abs(want) > Math.abs(me.v) + 0.3 ? 1 : 0;
     me.v += clamp((slow ? 0 : want) - me.v, -rate * dt, rate * dt); if (Math.abs(me.v) < 0.02 && Math.abs(want) < 0.05) me.v = 0;
