@@ -4,6 +4,7 @@
 # NOTHING IS PAINTED HERE: the outside wears the parked car's own picture (parked.py's three straight views fit a shape with any number of triangles, so when the parked one
 # is swapped for this there's no jump in size, place or colour), and the inside is one of the family's (carsin.py, its shape and picture), moved and squeezed to fit under this
 # car's glass, less its roof and pillars: those are the inside of this car's own shell, so they fit its windows to the millimetre. Both pictures are in the game already.
+#   run.sh stolen.py finish        (only the last touches again, on the files that are there: its slopes and its daylight. Then seein.py)
 #   the pieces, each its own shape:  body  door (its outside)  card (the door's inside)  in  lid (the glove box's)  steer  wheel  glass  win (the driver's window)
 # (door / card / win are the driver's; the passenger's are the same ones the other way round: the holes in body and in are both there)
 # Its parts are in the game's own axes about the car's middle on the road (x, up, front +z), but door / card / win about the door's hinge, and lid about its own.
@@ -264,6 +265,46 @@ def save(n, out, info):
     os.makedirs(OUT, exist_ok=True); f = os.path.join(OUT, f'car{n}.tex'); size = write(f, dict(car=info, things=things), blobs); print(f, round(size / 1024), 'KB', {k: t['t'] for k, t in things.items()}, 'triangles in all', sum(t['t'] * (4 if k == 'wheel' else 1) for k, t in things.items()), flush=True)
 
 
+# .. and two things done to what's in the files (stolen.py finish: does them to the files that are there)
+def opened(f):
+    import gzip, struct; d = bytearray(gzip.open(f).read()); k = struct.unpack('<I', d[:4])[0]; return json.loads(d[4:4 + k]), d[4 + k:]
+def corners(r, d): g = lambda o, t, c: np.frombuffer(bytes(d[o:o + c * np.dtype(t).itemsize]), t); return np.array(r['lo']) + g(r['p'], '<u2', r['n'] * 3).reshape(-1, 3) / 65535 * np.array(r['d']), g(r['k'], 'i1', r['n'] * 3).reshape(-1, 3) / 127, g(r['i'], '<u2', r['t'] * 3).reshape(-1, 3).astype(int)
+def smooth(n):
+    """its bodywork's slopes, taken from the parked one's as it is in the house's set (the nearest spot that faces the same way): so its shine is the same to look at. (Worked out afresh at this many
+    corners, some near a crease caught the crease, and shone brown from the road: smudges along the back of the roof, and over the wheels)"""
+    from mathutils import Vector; from mathutils.bvhtree import BVHTree
+    f = os.path.join(OUT, f'car{n}.tex'); S, d = opened(os.path.join(OUT, '../things/sandybay.geo.tex')); V, K, I = corners(S['things'][f'pc-car-{n}']['s'], d); P, N = V[I], K[I]; face = lambda p: unit(np.cross(p[:, 1] - p[:, 0], p[:, 2] - p[:, 0])); F = face(P); tree = BVHTree.FromPolygons(V.tolist(), I.tolist(), all_triangles=True); H, d = opened(f)
+    for k, off in (('body', (0, 0, 0)), ('door', H['car']['hinge'])):
+        r = H['things'][k]; v, q, i = corners(r, d); p = v[i] + np.array(off); fl = face(p); got = np.zeros_like(v); mid = p.mean(1)
+        for t in range(len(i)):
+            for j in range(3):
+                best = None
+                for co, _, ix, ds in tree.find_nearest_range(Vector(p[t, j] * .97 + mid[t] * .03), .008):
+                    a = float(F[ix] @ fl[t])
+                    if a > .6 and (best is None or ds + (1 - a) * .02 < best[0]): best = (ds + (1 - a) * .02, ix, np.array(co))
+                if best:
+                    A, B, C = P[best[1]]; u, w, e = B - A, C - A, best[2] - A; m = np.array([[u @ u, u @ w], [u @ w, w @ w]])
+                    if abs(np.linalg.det(m)) > 1e-16: b, c = np.clip(np.linalg.solve(m, [e @ u, e @ w]), 0, 1); got[i[t, j]] += unit(N[best[1], 0] * (1 - b - c) + N[best[1], 1] * b + N[best[1], 2] * c)
+        l = np.linalg.norm(got, axis=1); on = l > .5; q = q.copy(); q[on] = got[on] / l[on, None]; d[r['k']:r['k'] + r['n'] * 3] = np.round(q * 127).astype('i1').tobytes(); print('  ', k, 'slopes from the parked one:', int(on.sum()), 'of', len(on), flush=True)
+    write(f, H, [bytes(d)])
+def daylight(n):
+    """how much daylight gets to each corner of its inside: how much it can see out of the windows (the sky's worth more than the road), and what's bounced about. The roof lining and the floor come out
+    darkest, the tops of the seats and the dashboard lightest. things.js, inside() draws it by that, with no sun through the roof"""
+    import seein; from mathutils import Vector; from mathutils.bvhtree import BVHTree
+    f = os.path.join(OUT, f'car{n}.tex'); I, A = seein.read(f); P = np.concatenate([q['P'] for _, k, q in seein.whole(I, A)[0] if k != 'wheel']); tree = BVHTree.FromPolygons(P.reshape(-1, 3).tolist(), np.arange(len(P) * 3).reshape(-1, 3).tolist(), all_triangles=True); H, d = opened(f); t = math.radians(I['tilt'])
+    m = 220; z = 1 - (np.arange(m) + .5) / m * 2; a = np.arange(m) * math.pi * (3 - math.sqrt(5)); D = np.stack([np.sqrt(1 - z * z) * np.cos(a), z, np.sqrt(1 - z * z) * np.sin(a)], 1); worth = np.where(z > 0, .85 + .15 * z, .38); tip = np.array([[1, 0, 0], [0, math.cos(t), -math.sin(t)], [0, math.sin(t), math.cos(t)]])
+    for k, R, at in (('in', np.eye(3), (0, 0, 0)), ('card', np.eye(3), I['hinge']), ('lid', np.eye(3), I['lid']), ('steer', tip, I['steer'])):
+        r = H['things'][k]; v, q, _ = corners(r, d); v, q = v @ R.T + np.array(at), unit(q @ R.T); out = np.empty(len(v))
+        for i in range(len(v)):
+            c = D @ q[i]; J = np.flatnonzero(c > .05); o = Vector(v[i] + q[i] * .006); s = sum(c[j] * worth[j] for j in J if tree.ray_cast(o, Vector(D[j]), 6)[0] is None); out[i] = s / c[J].sum()
+        x = np.clip(.26 + .95 * out ** .62, 0, 1); b = np.round(x * 255).astype('u1').tobytes(); b += b'\0' * ((4 - len(b) % 4) % 4)
+        if 'l' in r: d[r['l']:r['l'] + len(b)] = b
+        else: r['l'] = len(d); d += b
+        print('  ', k, 'daylight: darkest, middling, lightest', np.percentile(x, [5, 50, 95]).round(2), flush=True)
+    write(f, H, [bytes(d)])
+def finish(n): smooth(n); daylight(n)
+
+
 def stamp():
     """the files' own fingerprint into the game's code, so a device only fetches them again if they've changed"""
     import hashlib, glob; h = hashlib.sha1(b''.join(open(f, 'rb').read() for f in sorted(glob.glob(os.path.join(OUT, 'car*.tex'))))).hexdigest()[:10]; p = os.path.join(JS, 'dream', 'steal_car.js'); t = open(p).read(); open(p, 'w').write(re.sub(r"const FILES = '[^']*'", f"const FILES = '{h}'", t))
@@ -271,5 +312,6 @@ def stamp():
 
 if __name__ == '__main__':
     listen()
-    for n in [int(a) for a in sys.argv[1:]] or [1, 2, 3, 4]: pk.bpy.ops.wm.read_factory_settings(use_empty=True); out, info, *_ = make(n); save(n, out, info); print({k: v for k, v in info.items() if k not in ('outline', 'edge', 'top')}, flush=True)
+    if sys.argv[1:] == ['finish']: [finish(n) for n in (1, 2, 3, 4)]; stamp(); sys.exit()
+    for n in [int(a) for a in sys.argv[1:]] or [1, 2, 3, 4]: pk.bpy.ops.wm.read_factory_settings(use_empty=True); out, info, *_ = make(n); save(n, out, info); finish(n); print({k: v for k, v in info.items() if k not in ('outline', 'edge', 'top')}, flush=True)
     stamp()
