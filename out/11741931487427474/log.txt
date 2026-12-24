@@ -1,0 +1,6 @@
+uin-insets 15s in sandybayroam
+uin-insets 18s SAYS sharper: strips could not be checked
+uin-insets 18s SAYS sharper: strips could not be checked
+uin-insets 19s SAYS sharper: strips could not be checked
+uin-insets 22s gun:toast SIT|BEEP
+uin-insets 23s   390x844 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-grab btn-jump
