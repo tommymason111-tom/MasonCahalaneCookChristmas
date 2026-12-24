@@ -1,0 +1,86 @@
+b_q1 11s in
+b_q1 21s 10 1559 13927 -3 -4
+b_q1 31s 20 2627 23786 2 -9
+b_q1 41s 30 3719 34248 0 9
+b_q1 51s 40 4739 42727 -10 7
+b_q1 61s 50 5867 51112 -14 14
+b_q1 71s 60 6959 59819 3 14
+b_q1 72s profile 58578 6449
+b_q1 74s got 6968 59892
+b_q1 74s computer 107.7 ms, tewkes, in after 4.6 s, pictures 6210 in 60 s, everyone in true, steps over 50: 18, over 100: 0, longest 87, longest gap 112, ended at 3,14
+b_q1 74s +0s 76ms sent 0.2MB shaders 0
+b_q1 74s      26 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q1 74s      14 (program) :0
+b_q1 74s      12 onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902 > render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998
+b_q1 74s +0.3s 58ms sent 0.1MB shaders 0
+b_q1 74s      12 (program) :0
+b_q1 74s      9 render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998 > renderScene three.module.js:30298 > renderObjects three.module.js:30446 > renderObject three.module.js:30469
+b_q1 74s      9 onAnimationFrame three.module.js:13612 > onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902 > updateCast main.js:879 > update character.js:480
+b_q1 74s +0.4s 76ms sent 1.9MB shaders 0
+b_q1 74s      30 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q1 74s      20 onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902 > render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998
+b_q1 74s      15 (program) :0
+b_q1 74s +1.1s 69ms sent 0.1MB shaders 0
+b_q1 74s      21 onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902 > render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998
+b_q1 74s      14 (program) :0
+b_q1 74s      10 frame main.js:902 > updateCast main.js:879 > update character.js:480 > sync ragdoll.js:1919 > F.update motion.js:282 > update rig.js:916
+b_q1 74s      10 frame main.js:902 > updateCast main.js:879 > update character.js:480 > setIdlePose character.js:321 > update gait.js:176 > solve gait.js:525
+b_q1 74s +2s 56ms sent 0.1MB shaders 0
+b_q1 74s      9 WebGLRenderer.render three.module.js:29998 > renderScene three.module.js:30298 > renderObjects three.module.js:30446 > renderObject three.module.js:30469 > renderer.renderBufferDirect stereo.js:69 > WebGLRenderer.renderBufferDirect three.module.js:29609
+b_q1 74s      9 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q1 74s +2.1s 56ms sent 0.1MB shaders 0
+b_q1 74s      30 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q1 74s      10 (program) :0
+b_q1 74s      9 onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902 > render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998
+b_q1 74s +3.1s 52ms sent 0.1MB shaders 0
+b_q1 74s      27 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q1 74s      15 onDeviceFrame __iwer.js:6134 > onAnimationFrame three.module.js:13612 > onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902
+b_q1 74s      13 (program) :0
+b_q1 74s +3.8s 59ms sent 0.2MB shaders 0
+b_q1 74s      23 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q1 74s      13 (program) :0
+b_q1 74s      9 WebGLRenderer.render three.module.js:29998 > renderScene three.module.js:30298 > renderObjects three.module.js:30446 > renderObject three.module.js:30469 > renderer.renderBufferDirect stereo.js:69 > WebGLRenderer.renderBufferDirect three.module.js:29609
+b_q1 74s +4.5s 71ms sent 0.1MB shaders 0
+b_q1 74s      26 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q1 74s      10 renderScene three.module.js:30298 > renderObjects three.module.js:30446 > renderObject three.module.js:30469 > renderer.renderBufferDirect stereo.js:69 > WebGLRenderer.renderBufferDirect three.module.js:29609 > setProgram three.module.js:30647
+b_q1 74s +4.6s 51ms sent 0.1MB shaders 0
+b_q1 74s      25 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q1 74s      10 (program) :0
+b_q1 74s      9 onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902 > render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998
+b_q1 74s +5.1s 87ms sent 0.1MB shaders 6
+b_q1 74s      65 (program) :0
+b_q1 74s      14 onDeviceFrame __iwer.js:6134 > onAnimationFrame three.module.js:13612 > onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902
+b_q1 74s +6.2s 50ms sent 2.6MB shaders 1
+b_q1 74s      15 renderScene three.module.js:30298 > renderObjects three.module.js:30446 > renderObject three.module.js:30469 > renderer.renderBufferDirect stereo.js:69 > WebGLRenderer.renderBufferDirect three.module.js:29609 > setProgram three.module.js:30647
+b_q1 74s      14 (program) :0
+b_q1 74s      sent: texSubImage2D 2.5MB 4ms [gl.<computed> chipload.js 18 < Object.texSubImage2D three.module.js 23738 < uploadTexture three.module.js 25404 < WebGLTextures.setTexture2D three.module.js 24790 < SingleUniform.setValueT1 three.module.js 18819 < WebGLUniforms.upload three.module.js 19376 < setProgram three.module.js 31008]
+b_q1 74s +7.2s 68ms sent 0.1MB shaders 0
+b_q1 74s      37 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q1 74s      16 onDeviceFrame __iwer.js:6134 > onAnimationFrame three.module.js:13612 > onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902
+b_q1 74s      11 (program) :0
+b_q1 74s +7.2s 58ms sent 0.1MB shaders 0
+b_q1 74s      11 renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998 > projectObject three.module.js:30184 > projectObject three.module.js:30184 > computeBoundingSphere three.module.js:34019 > getBoundingSphereAt three.module.js:34453
+b_q1 74s      10 (program) :0
+b_q1 74s      9 renderScene three.module.js:30298 > renderObjects three.module.js:30446 > renderObject three.module.js:30469 > renderer.renderBufferDirect stereo.js:69 > WebGLRenderer.renderBufferDirect three.module.js:29609 > setProgram three.module.js:30647
+b_q1 74s +7.9s 55ms sent 0.1MB shaders 0
+b_q1 74s      23 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q1 74s      14 (program) :0
+b_q1 74s      10 onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902 > render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998
+b_q1 74s +8s 65ms sent 0.1MB shaders 0
+b_q1 74s      35 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q1 74s      15 onDeviceFrame __iwer.js:6134 > onAnimationFrame three.module.js:13612 > onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902
+b_q1 74s      11 (program) :0
+b_q1 74s +8.7s 60ms sent 0.1MB shaders 0
+b_q1 74s      22 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q1 74s      14 (program) :0
+b_q1 74s      11 onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902 > render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998
+b_q1 74s +36.1s 51ms sent 0.1MB shaders 0
+b_q1 74s      24 onDeviceFrame __iwer.js:6134 > getParameter :0
+b_q1 74s      10 onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902 > render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998
+b_q1 74s      10 (program) :0
+b_q1 74s +58.6s 59ms sent 0.1MB shaders 0
+b_q1 74s      9 tick main.js:190 > frame main.js:902 > updateCast main.js:879 > update character.js:480 > sync ragdoll.js:1919 > F.update motion.js:282
+b_q1 74s      9 (program) :0
+b_q1 74s      8 renderObjects three.module.js:30446 > renderObject three.module.js:30469 > renderer.renderBufferDirect stereo.js:69 > WebGLRenderer.renderBufferDirect three.module.js:29609 > setProgram three.module.js:30647 > upload three.module.js:19366
+b_q1 74s JSON {"place":"tewkes","dev":"quest","bench":107.7,"steps":[[0,76,0.2,0,"26 onDeviceFrame __iwer.js:6134 > getParameter :0"],[0.3,58,0.1,0,"12 (program) :0"],[0.4,76,1.9,0,"30 onDeviceFrame __iwer.js:6134 > getParameter :0"],[1.1,69,0.1,0,"21 onAnimationFrame three.module.js:27797 > tick main.js:190 > frame main.js:902 > render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998"],[2,56,0.1,0,"9 WebGLRenderer.render three.module.js:29998 > renderScene three.module.js:30298 > renderObjects three.module.js:30446 > renderObject three.module.js:30469 > renderer.renderBufferDirect stereo.js:69 > WebGLRenderer.renderBufferDirect three.module.js:29609"],[2.1,56,0.1,0,"30 onDeviceFrame __iwer.js:6134 > getParameter :0"],[3.1,52,0.1,0,"27 onDeviceFrame __iwer.js:6134 > getParameter :0"],[3.8,59,0.2,0,"23 onDeviceFrame __iwer.js:6134 > getParameter :0"],[4.5,71,0.1,0,"26 onDeviceFrame __iwer.js:6134 > getParameter :0"],[4.6,51,0.1,0,"25 onDeviceFrame __iwer.js:6134 > getParameter :0"],[5.1,87,0.1,6,"65 (program) :0"],[6.2,50,2.6,1,"15 renderScene three.module.js:30298 > renderObjects three.module.js:30446 > renderObject three.module.js:30469 > renderer.renderBufferDirect stereo.js:69 > WebGLRenderer.renderBufferDirect three.module.js:29609 > setProgram three.module.js:30647"],[7.2,68,0.1,0,"37 onDeviceFrame __iwer.js:6134 > getParameter :0"],[7.2,58,0.1,0,"11 renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998 > projectObject three.module.js:30184 > projectObject three.module.js:30184 > computeBoundingSphere three.module.js:34019 > getBoundingSphereAt three.module.js:34453"],[7.9,55,0.1,0,"23 onDeviceFrame __iwer.js:6134 > getParameter :0"],[8,65,0.1,0,"35 onDeviceFrame __iwer.js:6134 > getParameter :0"],[8.7,60,0.1,0,"22 onDeviceFrame __iwer.js:6134 > getParameter :0"],[36.1,51,0.1,0,"24 onDeviceFrame __iwer.js:6134 > getParameter :0"],[58.6,59,0.1,0,"9 tick main.js:190 > frame main.js:902 > updateCast main.js:879 > update character.js:480 > sync ragdoll.js:1919 > F.update motion.js:282"]]}
+b_q1 74s PROBLEMS 2 warning sharper: strips could not be checked
