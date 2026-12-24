@@ -256,7 +256,7 @@ export class Loose {
     // thrown or dropped: falls, bounces off walls, lands and settles
     for (const f of this.flying) {
       const c = this.centreOf(f, _fc);
-      f.vel.y -= 9.8 * dt; if (f.vel.lengthSq() > 16 * 16) f.vel.setLength(16);
+      f.vel.y -= (this.grav || 9.8) * dt; if (f.vel.lengthSq() > 16 * 16) f.vel.setLength(16);
       // the whole move is tested against the walls and furniture (sweep.js): a hit bounces off, damped; never through
       const c0 = _fc0.copy(c); _fs.copy(c); c.addScaledVector(f.vel, dt); if (f.top && !over(f.top, c, 0.1)) f.top = null;
       for (let k = 0; k < 3 && sweep(g.room, c0, c, Math.min(0.12, f.size * 0.35), _sw, true, null, f.top && f.top.b); k++) { if (_sw.n.y > 0.7 && _sw.b.wall) { f.top = ontoTop(g.room, _sw, f.vel, f.halfY || 0.1); continue; } const vn = f.vel.dot(_sw.n); if (vn < 0) f.vel.addScaledVector(_sw.n, -vn * (f.kind === 'soft' ? 1.1 : 1.35)).multiplyScalar(0.55);
