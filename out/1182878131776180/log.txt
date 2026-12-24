@@ -1,2 +1,18 @@
 J1 16s SAYS sharper: strips could not be checked
 J1 23s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke"],"ms":8360}
+J1 43s 
+over ["juke","juke"]
+playing 5 gain true ctx running k 7
+notes 22 said 0
+over ["juke","juke"]
+another 1
+over ["juke","juke"]
+same again stops -1
+over ["juke","juke"]
+paints in 2s looking 18
+looking away 0 loud 0.151
+reset -1
+left 0 -1
+SAID Telly: trigger for on, and the next channel. Grip for off / The jukebox: point at a song and press
+J1 43s errors 0
+J1 43s PROBLEMS 1 warning sharper: strips could not be checked
