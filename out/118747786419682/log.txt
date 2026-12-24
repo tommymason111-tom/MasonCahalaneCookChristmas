@@ -1,0 +1,26 @@
+CTS2 15s SAYS sharper: strips could not be checked
+CTS2 21s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway"],"ms":7328}
+CTS2 76s 
+things 19 flag:2/2 flag:2/2 flag:2/2 flag:2/2 flag:2/2 flag:2/2 flag:2/2 flag:2/2 flag:2/2 flag:2/2 lamp:1380/760 lamp:1380/760 lamp:1380/760 lamp:1380/760 plant:1952/640 spider:686/366 merry:18/18 sea:180/180 huts:180/180
+flag over [null,"lamp"]
+flag furthest 0.00 still after 0.0 s; at rest 0.000 out false
+plant over ["telly",null]
+plant furthest 0.00 still after 0.0 s; at rest 0.000 out false
+spider over ["sway spider","sway spider"]
+spider furthest 0.09 still after 3.7 s; at rest 0.000 out false
+merry over ["sway sea","sway merry"]
+merry furthest 0.44 still after 2.2 s; at rest 0.000 out false
+sea over ["sway sea","sway sea"]
+sea furthest 0.17 still after 3.3 s; at rest 0.082 out false
+straight 0 0
+huts over ["sway huts","sway huts"]
+huts furthest 0.16 still after 3.1 s; at rest -0.071 out false
+straight 0 0
+lamp: lights true swings true -0.21
+caught by a hand true -0.132 -0.148
+reset 0 0 true
+all of them at once, a picture 0.11 ms
+left 0
+SAID Telly: trigger for on, and the next channel. Grip for off / Point at the pool table and squeeze: the cue comes to your hand
+CTS2 76s errors 0
+CTS2 76s PROBLEMS 1 warning sharper: strips could not be checked
