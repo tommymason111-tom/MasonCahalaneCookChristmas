@@ -1,0 +1,2 @@
+iphone-sandybay-fling 41s {"ms":19.4,"ms2":3.9,"cast":"lisa 25.3,-16.1 | joan 4.6,-8.4 | charli 12.2,-6.8 | karen 12.0,-14.3 | paul 31.6,-19.0 | michael 8.3,0.9 | sophie 32.3,-11.6 | jimmy 9.9,-2.1","extras":null,"again":4.7}
+iphone-sandybay-fling 41s PROBLEMS 1 warning sharper: strips could not be checked
