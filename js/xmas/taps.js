@@ -185,7 +185,7 @@ export class Taps {
     this.wake(); H.U.t = 0; h.pulse(0.6, 40); if (!near) { this.press(H, true); return; }
     h.door = { tap: true, H, t: 0, p0: h.pos.clone(), q0: h.quat.clone(), u0: H.tu, v0: H.tv, far: 0, last: H.tu, on: this.running(H.U) }; H.U.held++; this.tell('vr', H.as === 'mix' ? 'Lift it for more, turn it for hot' : H.twist ? 'Twist it, or just press' : 'Turn it, or just press'); }
   hold(h, dt, off) {
-    const o = h.door, H = o.H; o.t += dt; H.U.t = 0; _a.subVectors(h.pos, o.p0); const go = _a.length(); o.far = Math.max(o.far, go);
+    const o = h.door, H = o.H; o.t += dt; H.U.t = 0; _a.subVectors(h.pos, o.p0); const go = _a.length(); o.far = Math.max(o.far, go); if (H.twist && !o.moved && h.quat.angleTo(o.q0) > 0.22) o.moved = true;
     // which way the handle's end would go, and how far your hand has gone that way
     if (o.far > 0.018 || o.moved) { o.moved = true; const r = _b.copy(H.tip); if (H.heatAxis) r.applyQuaternion(_q.setFromAxisAngle(H.heatAxis, o.v0 * H.heatMax)); const ax = _c.copy(H.axis).multiplyScalar(Math.sign(H.max)); let du;
       if (H.twist) { _q.copy(h.quat).multiply(_q2.copy(o.q0).invert()); const tw = 2 * Math.atan2(_q.x * ax.x + _q.y * ax.y + _q.z * ax.z, _q.w), turn = tw > Math.PI ? tw - 2 * Math.PI : tw < -Math.PI ? tw + 2 * Math.PI : tw; _d.crossVectors(ax, r).normalize(); const s = _a.dot(_d) / 0.07; du = Math.abs(turn / 1.2) > Math.abs(s) ? turn / 1.2 : s; }
