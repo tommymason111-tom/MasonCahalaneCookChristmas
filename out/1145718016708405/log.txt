@@ -2,3 +2,5 @@ XPO 16s open
 XPO 19s CON sharper: strips could not be checked
 XPO 38s STARS out true kit false not today -1 luck 0.2 rest 15.53 still looking: no second go -1 on 0.33 S 1 over -1 things in the scene 282 on 0 rest 259.47 again 0.93 stopped, going 0.63 -1 282 cleared from 2.43 -1 282 ["⭐ | Max and Archie | Good boys, both of them. Still keeping an eye on everybody. | 7"]
 XPO 40s CON sharper: strips could not be checked
+XPO 63s PLUG stood -1.3 0.27 word  wet true pu 0.55 btn word(id, text, pri = 3) { const c = this.g.who(id); if (!c || c.down || !c.rag.mesh) return false; return c.headPos(_a).distanceTo(this.g.player.head) < 12 && c.say(text, pri); } choc afloat 1 -0.06 dive eye -0.71 blue true phase drain lift 0 level -1.2 pu 0.96 choc -1.2  up up -1.3 wet false choc -1.2  0 hello coins 9 coin heights -1.26,-1.26,-1.26,-1.26 end  level -0.1 word  afloat 11 on 0 coins -0.12,-0.1,-0.12 stopped from drain,-0.37 ->  -0.1 sheet -0.1 true lift 0 octo false plug y -1.3 coins 0 items 1 word  mid dive lift 0 eye 0.27
+XPO 63s PROBLEMS 2 warning sharper: strips could not be checked
