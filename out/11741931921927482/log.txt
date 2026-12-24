@@ -1,2 +1,18 @@
 ui0-insets 13s in sandybayroam
 ui0-insets 15s SAYS sharper: strips could not be checked
+ui0-insets 20s roam:pop:toast:ask:hint 
+ui0-insets 21s   390x844 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump hint ask-yes ask-no
+ui0-insets 27s   375x667 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump hint ask-yes ask-no
+ui0-insets 31s   667x375 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump hint ask-yes ask-no
+ui0-insets 33s   844x390 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump hint ask-yes ask-no
+ui0-insets 36s roam:sat:ask:dials:toast:mug 
+ui0-insets 37s   390x844 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-insets 41s   375x667 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-insets 43s   667x375 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-insets 46s   844x390 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-insets 49s person:ask:pop:dials 
+ui0-insets 50s   390x844 hud-pause stick btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-insets 52s   375x667 hud-pause stick btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-insets 54s   667x375 hud-pause stick btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-insets 57s   844x390 hud-pause stick btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-insets 59s PROBLEMS 1 warning sharper: strips could not be checked
