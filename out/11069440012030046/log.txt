@@ -1,0 +1,5 @@
+npcerr1 1s SAYS Failed to load resource: the server responded with a status of 404 (Not Found)
+npcerr1 4s SAYS THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+npcerr1 5s {"cls":"","xm":true}
+npcerr1 9s {"cls":"ready","xm":true}
+npcerr1 9s no errors
