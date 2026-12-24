@@ -1,5 +1,0 @@
-TIPPH 12s in
-TIPPH 12s drunk by hand {"on":true,"level":1,"left":27.966666666666665,"frames":7,"held":false}
-TIPPH 18s {"spot":{"x":-1.8500000000000014,"z":-6.2500000000000036,"yaw":5.759586531581287,"s":33},"at6":[6,0.99,35],"afterWater":5,"wornOffAfter":35,"said":["[hic!]","lisa: How many's that? Actually, don't tell me.","michael: wobble","[hic!]","lisa: Right, that's you on the squash.","[Pardon!]","karen: plump","lisa: Sensible. Finally.","[HIC!]","sophie: chatter","joan: sigh","[HIC!]","michael: You still the tallest one at that school, son?","jimmy: Someone's frame rate's gone.","[HIC!]","jimmy: Dad, they're seven.","lisa: teddyCheck","[HIC!]","michael: Still counts.","lisa: teddyKiss","jimmy: I did the egg and spoon race on my knees. To be fair to them.","[HIC-UP!]","charli: chatter","michael: Did you win?","[HIC!]","karen: chatter","jimmy: Fourth.","[HIC!]","[HIC-UP!]","[HIC-UP!]","[Pardon!]","sophie: chatter"]}
-TIPPH 34s same as before to the dot true and different in between true [true,true,false,1.0666083612715593,0.1520295549071853] {"zoom":1,"softened":0,"live":false,"rt":false,"own":0,"soft":0}
-TIPPH 34s no errors
