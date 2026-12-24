@@ -1,0 +1,4 @@
+chhand2 33s ryan -> ryan: joan, sophie
+  meeting 2 s: joan 0.00 m off, idle, yaw -0.11 want -0.57, glide -, faceYaw -0.5707963267948968, shifts 1, stick -, habit - | sophie 0.01 m off, idle, yaw 2.57 want 2.57, glide 0.53/0.64, faceYaw 2.5707963267948966, shifts 1, stick -, habit -
+ryan took 48.8 s, pictures 48
+chhand2 33s no errors
