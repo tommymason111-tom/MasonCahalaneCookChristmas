@@ -42,6 +42,7 @@ import { Look, richMaterials } from '../look.js';      // (HIGH / ULTRA: soft sh
 import { roomEnvTex } from '../levels/sandybay_tex.js';
 import { grassTufts } from '../levels/outdoor.js';      // (the breeze in the bushes, hedges and trees: all in the shader)
 import { Driving } from './drive.js';      // (the family's cars, and driving them)
+import { Tubs } from './choctub.js';      // (the tubs of chocolates that open)
 import { initDetails } from './details.js';      // (the little details: steam, the tree's lights, the clocks, the cat, the post... details.js)
 import { hitWord, showHit } from './hitwords.js';      // (BOP! THWACK! WALLOP!: a different word each time)
 import { SMALL_DEVICE, letGo } from '../letgo.js';
@@ -369,6 +370,7 @@ if (loose) {
 const carrier = SEL.mode === 'fling' ? null : new Carry(game);      // (Free Roam, Feed Nan: GRAB someone, like in Fling)
 game.carrier = carrier;
 player.releaseExtra = (h) => h.extra && h.extra.teddy ? teddy.play.letGo(h) : loose && loose.releaseVR(h);
+let tubs = null; try { tubs = game.tubs = await Tubs.make(game); } catch (e) { console.warn('tubs', e); }
 game.modeNow = () => mode;
 game.life = life;
 let tipsy = null; try { tipsy = game.tipsy = new Tipsy(game, look); } catch (e) { console.warn('tipsy', e); }      // (what a few drinks do to you: tipsy.js)
@@ -412,7 +414,7 @@ function bite(it, hand) {
   lastBite = G.time;
   const at = _b.copy(player.head).addScaledVector(player.fwd, 0.7);
   if (it.def.cracker) { pullCracker(it); return; }
-  if (it.def.prop) return;
+  if (it.def.prop || (tubs && tubs.bite(it, hand))) return;
   it.bitesLeft--;
   const fx = _a.copy(player.mouth).addScaledVector(player.fwd, 0.12);
   sfx(it.def.drink ? 'slurp' : 'chomp', fx, 1);
@@ -454,7 +456,7 @@ function hits() {
     let part = null, c = null;
     for (const x of everyone()) { part = x.partAt(it.pos, it.radius + 0.04) || x.partAt(_b, it.radius + 0.04); if (part) { c = x; break; } }
     if (!part) continue;
-    if (mode && mode.onHitWith && mode.onHitWith(c, it)) continue;      // (Feed Nan: she catches it)
+    if ((mode && mode.onHitWith && mode.onHitWith(c, it)) || (tubs && tubs.radar.caught(c, it))) continue;      // (Feed Nan: she catches it)
     _a.copy(it.vel).multiplyScalar(it.def.mass * 6 * (c.id === 'michael' ? 0.6 : 1));      // (Michael's wobbly: only a proper whack knocks him down)
     const res = c.hitBy(part, it.pos, _a, false);
     { const hw = hitWord(res === 'ko' ? 'heavy' : it.vel.length() * it.def.mass > 1.5 ? 'medium' : 'light', it.type); sfx(hw.sfx, it.pos, hw.vol); showHit(words, hw, it.pos.clone().add({ x: 0, y: 0.25, z: 0 }), c.id); }
@@ -478,7 +480,7 @@ const touch = useTouch({
   onMove: (x, z) => { if (player.flatMode) { player.flatMove.x = x; player.flatMove.z = z; } },
   onLook: (dx, dy) => { if (!player.flatMode || G.over) return; if (loose && loose.looking) { loose.turn(dx, dy); return; }      // (looking at a picture: drag turns it)
     const k = 1 / zoom.k; player.flatYaw -= dx * k; player.flatPitch = THREE.MathUtils.clamp(player.flatPitch - dy * k, -1.35, 1.35); },      // (zoomed in: finer looking)
-  onEat: () => { if (dream && dream.button('eat')) return; if (driving && driving.driving) { driving.horn(); return; } const h = player.flatHolder?.held; if (!h) return; if (mode && mode.give && mode.give(h) || npc && npc.give(h)) return; if (mode && mode.noEat) { touch.hint('No eating! Give it to Nan'); return; }      // (Nan's Hangry: it's all for Nan)
+  onEat: () => { if (dream && dream.button('eat')) return; if (driving && driving.driving) { driving.horn(); return; } const h = player.flatHolder?.held; if (tubs && !(h && mode && mode.canGive && mode.canGive(h)) && tubs.act()) return; if (!h) return; if (mode && mode.give && mode.give(h) || npc && npc.give(h)) return; if (mode && mode.noEat) { touch.hint('No eating! Give it to Nan'); return; }      // (Nan's Hangry: it's all for Nan)
     if (h.def.cracker) { pullCracker(h); return; } player.flatEat(); },      // (Feed Nan: GIVE, by Nan)
   onTurbo: () => { if (driving && driving.driving && !player.menuLock) driving.turbo.next(); },
   onThrow: () => { if (dream && dream.button('grab')) return; if (driving && driving.driving) return; if (SEL.mode === 'fling') { mode && mode.onGrabButton(); return; } grabOrThrow(); },
@@ -497,7 +499,7 @@ const touch = useTouch({
     if (bar && bar.tap(raycaster.ray)) return;
     if (dream && SEL.mode === 'roam' && dream.tap(raycaster.ray)) return;
     if (driving && driving.driving) { driving.nav.tap(raycaster.ray) || driving.turbo.tap(raycaster.ray); return; }      // (sat in a car: its sat nav)
-    const ray = raycaster.ray, reach = 3;
+    const ray = raycaster.ray, reach = 3; if (tubs && tubs.tap(ray)) return;      // (the tub in your hand, or an open one: choctub.js)
     if (mode && mode.onTapRay && mode.onTapRay(ray)) return;      // (Nan's Hangry, lending someone a hand: favours.js)
     let best = null, bd = Infinity;
     for (const it of items.items) { if (it.heldBy || it.dead) continue;
@@ -654,13 +656,14 @@ function updateTouchUI() {
   }
   if (SEL.mode !== 'fling') { const c = driving && !player.seated && canDrive() === true && driving.by(), s = !!nearSeat(), w = !c && !s && dream && dream.steal && dream.steal.word; touch.setSit(!!c || s || !!w, player.seated, c ? 'DRIVE' : w || ''); }      // (w: the dream)
   const give = held && (mode && mode.canGive && mode.canGive(held) || npc && npc.canGive(held));
-  const label = !held ? 'EAT' : give ? 'GIVE' : held.def.cracker ? 'PULL' : held.def.drink ? 'DRINK' : held.def.prop ? '—' : 'EAT';
+  const tub = tubs && !give ? tubs.word(held) : '';      // (OPEN, TAKE ONE)
+  const label = tub || (!held ? 'EAT' : give ? 'GIVE' : held.def.cracker ? 'PULL' : held.def.drink ? 'DRINK' : held.def.prop ? '—' : 'EAT');
   if (eat.textContent !== label) eat.textContent = label;
-  const off = !held || (!!held.def.prop && !held.def.cracker) || (!!(mode && mode.noEat) && !give);      // (a real true/false: toggle('off', undefined) flips the class every frame, which made EAT flicker. Nan's Hangry: only GIVE, by Nan)
+  const off = tub ? tub === 'EMPTY' : !held || (!!held.def.prop && !held.def.cracker) || (!!(mode && mode.noEat) && !give);      // (a real true/false: toggle('off', undefined) flips the class every frame, which made EAT flicker. Nan's Hangry: only GIVE, by Nan)
   if (eat.classList.contains('off') !== off) eat.classList.toggle('off', off);
   document.getElementById('btn-throw')?.classList.toggle('off', !held);
   // EAT only when you're holding something you can eat (or drink, or pull); THROW only when you're holding something
-  const noEat = off || !!held.def.veg, noThrow = !held, B = document.body.classList;
+  const noEat = tub ? false : off || !!held.def.veg, noThrow = !held, B = document.body.classList;
   if (B.contains('ui-noeat') !== noEat) B.toggle('ui-noeat', noEat); if (B.contains('ui-nothrow') !== noThrow) B.toggle('ui-nothrow', noThrow);
 }
 // keyboard on a computer: WASD / arrows to walk (touch.js), E eat, F / space throw, mouse drag to look
@@ -916,6 +919,7 @@ function frame(simDt) {
   if (npc) npc.update(dt); else if (!npcAsked && XM.allIn && SEL.mode === 'roam') wakeNpc();
   if (life) life.update(dt);
   if (loose) loose.update(dt);
+  if (tubs) tubs.update(dt);
   if (carrier) carrier.update(dt);
   if (dt > 0) { runSpeed += (Math.min(8, Math.hypot(player.head.x - _lastHead.x, player.head.z - _lastHead.z) / dt) - runSpeed) * Math.min(1, dt * 6); _lastHead.copy(player.head); }
   // nobody walks through anybody (or you). Whoever's in the middle of something with you stands their ground: it's the other one goes round,

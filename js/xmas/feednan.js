@@ -873,6 +873,7 @@ export class Hangry {
       if (h.v > 0.001) this.pickWant();
       return true;
     }
+    if (g.tubs && g.tubs.radar.nanHas(it, this)) return true;      // (any chocolate's welcome: chocradar.js)
     // the wrong thing: crosser, and she gives it back
     h.v = Math.min(1, h.v + T.wrongUp); this.wrong++;
     this.letGo(it); it.nhNo = this.age + 2.5; it.thrownByPlayer = false; it.resting = false; it.heldBy = null;

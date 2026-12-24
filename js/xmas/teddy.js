@@ -28,7 +28,7 @@ const wrap = (a) => { while (a > Math.PI) a -= TAU; while (a < -Math.PI) a += TA
 const floorAt = (x, z) => (FLOOR.at ? FLOOR.at(x, z) : 0);
 const rnd = (a, b) => a + Math.random() * (b - a);
 // what a dog mustn't have (chocolate, and anything with raisins in), and what isn't food at all
-const NOT_FOR_DOGS = new Set(['qstreet', 'celebration', 'choc', 'selectbox', 'mincepie', 'pudding']);
+const NOT_FOR_DOGS = new Set(['qstreet', 'celebration', 'choc', 'selectbox', 'minihero', 'nantub', 'celebtub', 'mincepie', 'pudding']);
 
 // a heart that pops up (a petting, a kiss)
 let heartTex = null;
