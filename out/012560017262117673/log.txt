@@ -1,0 +1,6 @@
+n1 9s {"at":49,"who":["Mesh<PerspectiveCamera:MeshBasicMaterial"],"name":"","near":["45:4->0"]}
+n1 9s {"at":310,"who":[],"name":"","near":null}
+n1 9s {"at":417,"who":[],"name":"","near":["31:0->1","50:144384->142432"]}
+n1 9s {"at":2245,"who":["Mesh<Group:MeshPhongMaterial"],"name":"","near":["0:lambert->phong"]}
+n1 9s pictures (ms, MB): [[44,0.8]]
+n1 9s no errors
