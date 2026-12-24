@@ -1,0 +1,4 @@
+HELI 28s ready true cops true in 12687 ms
+HELI 36s ["sea spots 734",{"mode":"fly","off":18,"up":33,"v":21,"lean":0.25,"tip":-0.02,"lit":1,"lock":true,"spot":0.9},{"lockedShare":0.76,"near":11,"far":27,"lo":26,"hi":33,"worst":2.8,"mean":0.051,"say":["🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family","🚁 A helicopter! Keep out of its light","Want to go faster? Press T for TURBO","🔦 It’s got its light on you! Shake it off, or get indoors","Ten seconds out of their sight and you've lost them"]},{"mode":"fly","off":19,"up":27,"v":13,"lean":-0.41,"tip":0.02,"lit":1,"lock":false,"spot":1.5}]
+HELI 38s [{"d":31,"who":"the helicopter"},"sore","🚁 It’s backing off!","six seconds on, off 120","fly",24,"rocket: down after 0.9","🚁 It’s backing off!|🚁💥 Mayday! Mayday!",{"x":-77.42332194670927,"z":153.34047817420836,"wet":false}]
+HELI 39s ["down in 7.1","lies",[-77.7,0,154],"clear 6.4","police down"]
