@@ -4,3 +4,8 @@ nx_vr 20s lid {"tilt":0.82,"at":"lid","dist":0.064,"stuck":true,"lidHeld":"chlid
 nx_vr 21s lid back on {"over":true,"shut":true,"lidGone":true,"lids":0}
 nx_vr 22s squeeze + twist {"stuck":true,"twistRad":0.72,"held":null,"lids":1}
 nx_vr 24s a sweet {"n":82,"at":"sweet","held":"minihero","n2":81,"eaten":true,"after":0,"wrap":1}
+nx_vr 26s several [["minihero","minihero","minihero"],78]
+nx_vr 28s tip it up {"was":78,"left":34,"bits":26}
+nx_vr 30s table {"far":0.67,"alone":null,"steady":"lid","open":true,"lid":"chlid"}
+nx_vr 40s radar {"asks":["ask","5.7","0.90"],"taken":[true,"ta","nibble","0.4"],"after":["",null,"talk"],"said":["lisa: Sophie, Brenda's nephew is single. He works at the Asda in Basildon. Management.","joan: That's MY tin, darling! I'd know that pop anywhere.","joan: I shouldn't, really. But I will, if you're offering.","joan: You're an angel, darling. Don't tell Lisa.","tommy: I've put the big text on for you, Nan. Bigger. Bigger. Okay, that's one word a screen.","sophie: Mum. Mum. You can't let Teddy drink your Baileys.","joan: Sophie, darling, come and look. This is Pat's youngest, Ryan.","lisa: Not the chocolate, Teddy! Chocolate's bad for dogs!"]}
+nx_vr 40s PROBLEMS 1 warning sharper: strips could not be checked
