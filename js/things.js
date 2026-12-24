@@ -56,12 +56,15 @@ function solid(map, nrm, car = false, dyed = false) {
   if (car) m.shadowSide = THREE.BackSide;      // (no ripples of its own shadow on its smooth sides)
   m.customProgramCacheKey = () => dyed ? 'thing-dyed' : car ? 'thing-car' : 'thing'; return m;
 }
-let CLEAR = null, PANE = null;      // (PANE: a car's windows)
-function clear(car = false) { if (car ? PANE : CLEAR) return car ? PANE : CLEAR;
-  const m = new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }); m.name = 'things: glass'; if (car) PANE = m; else CLEAR = m;
-  m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + (car ? SKY : ROOM))
+let CLEAR = null, PANE = null, DARK = null;      // (PANE: a car's windows. DARK: a lot of cars', each lot as black as it's told to be: levels/seein.js)
+function clear(car = false, dark = false) { const had = dark ? DARK : car ? PANE : CLEAR; if (had) return had;
+  const m = new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, forceSinglePass: true, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor }); m.name = 'things: glass'; if (dark) DARK = m; else if (car) PANE = m; else CLEAR = m;
+  m.onBeforeCompile = (sh) => { if (dark) { sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float away; varying float vAway;').replace('#include <color_vertex>', 'vAway = away; vColor = color;\n#ifdef USE_BATCHING_COLOR\n  vColor.a = mix( 0.985, vColor.a, getBatchingColor( getIndirectIndex( gl_DrawID ) ).x );\n#endif');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vAway;').replace('#include <clipping_planes_fragment>', 'if ( ( vAway > 0.5 ) == gl_FrontFacing ) discard;\n#include <clipping_planes_fragment>'); }
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\n' + (car ? SKY : ROOM))
     .replace('#include <envmap_fragment>', LIT + ` float thA = diffuseColor.a; outgoingLight = outgoingLight * thA + ${car ? 'thSky' : 'thRoom'}( thR, 0.96 ) * thLit * ( 0.05 + 0.75 * thF ); diffuseColor.a = saturate( thA + 0.45 * thF );`); };
-  m.customProgramCacheKey = () => car ? 'thing-pane' : 'thing-glass'; return m; }
+  m.customProgramCacheKey = () => dark ? 'thing-pane-dark' : car ? 'thing-pane' : 'thing-glass'; return m; }
+export const panes = (dark = true) => clear(true, dark);
 const OWN = new Set();
 // (one the game draws for itself: the Heroes tub. k: how much bigger it's stood about the house)
 export function add(id, mesh, k = 1) { const g = mesh.geometry.clone(); g.computeBoundingBox(); const b = g.boundingBox; g.translate(-(b.min.x + b.max.x) / 2, -b.min.y, -(b.min.z + b.max.z) / 2); g.scale(k, k, k); g.computeBoundingBox(); g.computeBoundingSphere(); const s = g.boundingBox.getSize(new THREE.Vector3()); OWN.add(mesh.material); T.set(id, { set: null, raw: [[g, mesh.material]], r: { size: s.toArray() } }); }
@@ -71,7 +74,7 @@ export function swaying(mat) { for (const S of SETS.values()) if (S.mat === mat 
 export function painted(mat) { for (const S of SETS.values()) if (S.mat === mat) return S.paint || (S.paint = solid(S.c, S.n, true, true)); return mat; }
 // (and the same for ones merged into a street, each with its colour in its corners: stand.js, how: { paint })
 export function paintedIn(mat) { for (const S of SETS.values()) if (S.mat === mat) { if (!S.painted) { S.painted = solid(S.c, S.n, true, true); S.painted.vertexColors = true; } return S.painted; } return mat; }
-export const isThing = (m0) => { const m = m0 && firstOf(m0); return !!m && (m === CLEAR || m === PANE || OWN.has(m) || [...SETS.values()].some(s => s.mat === m || s.blown === m || s.paint === m || s.painted === m)); };
+export const isThing = (m0) => { const m = m0 && firstOf(m0); return !!m && (m === CLEAR || m === PANE || m === DARK || OWN.has(m) || [...SETS.values()].some(s => s.mat === m || s.blown === m || s.paint === m || s.painted === m)); };
 
 // ---------------------------------------------------------------- fetching and unpacking
 const at = (f) => BASE + f + (PACKS[f] ? '?v=' + PACKS[f] : '');      // (each by its own fingerprint: the shapes never come with an older pack's pictures)
