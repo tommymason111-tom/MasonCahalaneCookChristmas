@@ -1,3 +1,7 @@
 rss276-3 36s first load: most 1281 MB at 8.5s (page 564, gpu 536, net 69, browser 96); page alone most 612, gpu 536; at the end 1281 (page 564)
 rss276-3 36s first play: most 3530 MB at 23.8s (page 865, gpu 2288, net 81, browser 280); page alone most 882, gpu 2288; at the end 3238 (page 633)
 rss276-3 36s ready 8711 all in 10468
+rss276-3 70s second load: most 1370 MB at 4.6s (page 632, gpu 521, net 85, browser 117); page alone most 787, gpu 521; at the end 1370 (page 632)
+rss276-3 70s second play: most 3269 MB at 18.7s (page 693, gpu 2223, net 76, browser 264); page alone most 826, gpu 2243; at the end 3242 (page 687)
+rss276-3 70s ready 4590 all in 5731
+rss276-3 70s PROBLEMS 1 warning sharper: strips could not be checked
