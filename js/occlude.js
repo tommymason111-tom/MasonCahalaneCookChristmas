@@ -10,6 +10,9 @@
 //    worked out here, not by the chip). A square counts only if walls cover the whole of it, so the edge of a doorway never does
 //  - a thing's left out only if every square the box it fits in could touch, for both eyes, has a wall nearer than it
 //  - a wall that's moved, hidden or turned see-through stops counting that instant
+//  - from far off the house is only a square or two of that chart, and nothing in it was ever left out (from the way in, half a kilometre
+//    away, five in every six things drawn were indoors at Nan's). So once it's all in front of you the chart's made of just the bit of the
+//    view the house takes up: closeUp()
 import * as THREE from 'three';
 
 const TINY = 0.004, GAP = 0.0035;      // (how far inside a face's edges a line of sight has to pass; how far apart two faces can be and still be one wall: kit.js pulls touching boxes 1.5 mm apart)
@@ -72,13 +75,17 @@ const shown = (o) => { for (; o; o = o.parent) { if (!o.visible) return false; i
 const onSent = (a, f) => { const was = a.onUploadCallback; a.onUploadCallback = function () { was.call(this); f(); }; };
 export class Walls {
   constructor() { this.walls = []; this.srcs = []; this.near = []; this.job = null; this.done = false; this.at = new THREE.Vector3(1e9, 0, 0); this.n = 0; this.on = true; this.ready = false; this.hid = 0; this.asked = 0; this.boxes = new WeakMap(); this.sent = new WeakMap(); this.inst = null; this.instN = 0; this.nw = 0.1;
-    this.eye = [0, 1].map(() => ({ m: new Float64Array(16), at: [0, 0, 0], far: new Float32Array(N * N) })); }
+    this.eye = [0, 1].map(() => ({ m: new Float64Array(16), at: [0, 0, 0], far: new Float32Array(N * N), v0: -1, v1: 1, v2: -1, v3: 1 })); this.box = null; }
   *find(scene) {
     const planes = new Map(), list = [], all = [];
     for (const o of scene.children) if (o.isGroup && o.children.length > 40 && !o.children.some(c => c.isSkinnedMesh || c.isBone)) all.push(...o.children); else all.push(o);      // (a house that's all in one group: Tewkes Road)
     for (const o of all) if (o.isMesh && !o.isInstancedMesh && !o.isSkinnedMesh && !o.isBatchedMesh && !o.children.length && !o.userData.live && !/batch|wind|food/i.test(o.name) && o.geometry && o.geometry.attributes.position && !Object.keys(o.geometry.morphAttributes).length && plain(o.material)) list.push(o);
     for (const o of list) { if (!shown(o)) continue; const s = { o, m: o.material, g: o.geometry, v: o.geometry.attributes.position.version, e: o.matrixWorld.elements.slice(), ok: true }; yield; yield* faces(o, s, planes); this.srcs.push(s); }
     const out = []; yield* join(planes, out); const used = new Set(out.flatMap(w => w.srcs)); this.srcs = this.srcs.filter(s => used.has(s)); yield* corners(out); this.walls = out;
+    // (the house itself, not its fences: scene.userData.home, [x0, x1, z0, z1], from main.js)
+    const H = scene.userData.home, B = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity]; if (H) for (const w of out) { const p = (w.x + 1) % 3, q = (w.x + 2) % 3, l = [0, 0, 0], h = [0, 0, 0]; l[w.x] = h[w.x] = w.c; l[p] = w.u0; h[p] = w.u1; l[q] = w.w0; h[q] = w.w1;
+      w.home = l[0] > H[0] && h[0] < H[1] && l[2] > H[2] && h[2] < H[3] && l[1] > -0.5; if (w.home) for (let a = 0; a < 3; a++) { if (l[a] < B[a]) B[a] = l[a]; if (h[a] > B[a + 3]) B[a + 3] = h[a]; } }
+    this.box = B[0] < B[3] ? B : null;
   }
   // a little more of the finding (ms: how long it may take this picture)
   work(scene, ms) { if (this.done) return; const t = performance.now(); if (!this.job) this.job = this.find(scene); while (performance.now() - t < ms) if (this.job.next().done) { this.done = true; this.job = null; break; } }
@@ -91,10 +98,19 @@ export class Walls {
     // (the walls that take up most of the view from about here: looked out again as you move. Only which are asked, never what the answer is)
     if (this.at.distanceToSquared(a) > 0.09 || ++this.n > 200) { this.n = 0; this.at.copy(a); const E = [a.x, a.y, a.z]; for (const w of this.walls) { const d = (E[w.x] - w.c) * w.d; if (d < -0.3 || (w.x === 1 && w.d > 0 && w.c < 1.2)) { w.k = 0; continue; }      // (nothing's under the ground floor)
         const p = (w.x + 1) % 3, q = (w.x + 2) % 3, u = E[p], v = E[q], du = Math.max(0, w.u0 - u, u - w.u1), dv = Math.max(0, w.w0 - v, v - w.w1), D = Math.max(0.4, d); const r = D * D + du * du + dv * dv; w.k = Math.min(9, w.u1 - w.u0) * Math.min(9, w.w1 - w.w0) * D / (r * Math.sqrt(r)); }
-      this.near = this.walls.filter(w => w.k > 0.01).sort((x, y) => y.k - x.k).slice(0, 48); }
+      const B = this.box; if (B && Math.hypot(Math.max(0, B[0] - a.x, a.x - B[3]), Math.max(0, B[2] - a.z, a.z - B[5])) > 12) for (const w of this.walls) if (w.home) w.k *= 8;      // (well away from the house: its own walls first)
+      let top = 0; for (const w of this.walls) if (w.k > top) top = w.k; const least = Math.min(0.01, top * 0.02); this.near = this.walls.filter(w => w.k > least).sort((x, y) => y.k - x.k).slice(0, 48); }
     for (let k = 0; k < 2; k++) { const e = this.eye[k], A = eyes[k].proj.elements, B = eyes[k].view.elements; e.at[0] = eyes[k].at.x; e.at[1] = eyes[k].at.y; e.at[2] = eyes[k].at.z;
       for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) e.m[c * 4 + r] = A[r] * B[c * 4] + A[4 + r] * B[c * 4 + 1] + A[8 + r] * B[c * 4 + 2] + A[12 + r] * B[c * 4 + 3];
-      e.far.fill(0); for (const w of this.near) this.lay(w, e); }
+      this.closeUp(e); e.far.fill(0); for (const w of this.near) this.lay(w, e); }
+  }
+  // (the house all in front of you, and not filling the view: this eye's chart is made of just where it is. v0..v3: the edges of the view, on that chart)
+  closeUp(e) {
+    e.v0 = e.v2 = -1; e.v1 = e.v3 = 1; const m = e.m, B = this.box; let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; if (!B) return;
+    for (let i = 0; i < 8; i++) { const x = B[i & 1 ? 3 : 0], y = B[i & 2 ? 4 : 1], z = B[i & 4 ? 5 : 2], w = m[3] * x + m[7] * y + m[11] * z + m[15]; if (w < this.nw) return; const u = (m[0] * x + m[4] * y + m[8] * z + m[12]) / w, v = (m[1] * x + m[5] * y + m[9] * z + m[13]) / w; if (u < x0) x0 = u; if (u > x1) x1 = u; if (v < y0) y0 = v; if (v > y1) y1 = v; }
+    if (x0 < -1) x0 = -1; if (x1 > 1) x1 = 1; if (y0 < -1) y0 = -1; if (y1 > 1) y1 = 1; if (x1 - x0 < 1e-5 || y1 - y0 < 1e-5 || x1 - x0 > 1) return;
+    const sx = 2 / (x1 - x0), sy = 2 / (y1 - y0), ox = -(x0 + x1) / 2 * sx, oy = -(y0 + y1) / 2 * sy; for (let c = 0; c < 16; c += 4) { m[c] = m[c] * sx + m[c + 3] * ox; m[c + 1] = m[c + 1] * sy + m[c + 3] * oy; }
+    e.v0 = ox - sx; e.v1 = ox + sx; e.v2 = oy - sy; e.v3 = oy + sy;
   }
   faces(w, e) { if ((e.at[w.x] - w.c) * w.d < 0.01) return false; for (const s of w.srcs) if (!s.ok) return false; return true; }
   // one wall on to one eye's chart: each square it covers all of gets how far away it is there (1 / distance, the furthest in that square)
@@ -120,10 +136,11 @@ export class Walls {
   // is this box wholly behind walls, from both eyes?
   hidesBox(b) {
     const a = b.min, c = b.max, nw = this.nw;
-    for (let k = 0; k < 2; k++) { const m = this.eye[k].m, far = this.eye[k].far; let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, near = 0, infront = 0;
+    for (let k = 0; k < 2; k++) { const E = this.eye[k], m = E.m, far = E.far; let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, near = 0, infront = 0;
       for (let i = 0; i < 8; i++) { const x = i & 1 ? c.x : a.x, y = i & 2 ? c.y : a.y, z = i & 4 ? c.z : a.z, w = m[3] * x + m[7] * y + m[11] * z + m[15]; if (w < nw) continue; infront++; const iw = 1 / w, u = (m[0] * x + m[4] * y + m[8] * z + m[12]) * iw, v = (m[1] * x + m[5] * y + m[9] * z + m[13]) * iw; if (iw > near) near = iw; if (u < x0) x0 = u; if (u > x1) x1 = u; if (v < y0) y0 = v; if (v > y1) y1 = v; }
       if (!infront) continue; if (infront < 8) return false;
-      if (x1 < -1 || y1 < -1 || x0 > 1 || y0 > 1) continue;      // (not in this eye's view at all)
+      if (x1 < E.v0 || y1 < E.v2 || x0 > E.v1 || y0 > E.v3) continue;      // (not in this eye's view at all)
+      if (x0 < E.v0) x0 = E.v0; if (x1 > E.v1) x1 = E.v1; if (y0 < E.v2) y0 = E.v2; if (y1 > E.v3) y1 = E.v3; if (x0 < -1.0001 || x1 > 1.0001 || y0 < -1.0001 || y1 > 1.0001) return false;      // (some of it's in view past the edge of the chart, where there's no wall to be behind)
       const l = Math.max(0, Math.floor((x0 * 0.5 + 0.5) * N - 0.01)), r = Math.min(N - 1, Math.floor((x1 * 0.5 + 0.5) * N + 0.01)), t = Math.max(0, Math.floor((y0 * 0.5 + 0.5) * N - 0.01)), d = Math.min(N - 1, Math.floor((y1 * 0.5 + 0.5) * N + 0.01)); near *= 1.0005;
       for (let y = t; y <= d; y++) for (let o = y * N + l, z = y * N + r; o <= z; o++) if (far[o] < near) return false; }
     return true;
