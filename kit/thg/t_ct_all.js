@@ -1,0 +1,9 @@
+module.exports = async (o) => { const vr0 = (o.args || [])[0] === 'vr', { run, errors } = await require('./ct_kit.js')(o, { vr: vr0, tag: vr0 ? 'zv' : 'za' });
+  await run(async (vr) => { const C = CT.C, S = CT.say, st = () => [CT.by.bingo.state, CT.by.tree.mode, CT.by.blinds.all.filter(b => b.k || b.to).length, CT.by.juke.on ? 1 : 0].join(); S('at rest', st(), 'parts', C.parts.length, 'spots', C.spots.length);
+    const keys = {}; C.spots.forEach(s => keys[s.key || '?'] = (keys[s.key || '?'] || 0) + 1); S(JSON.stringify(keys));
+    // triggers pulled at nothing, in four places: nothing should start
+    if (vr) for (const [x, z, a, b, y] of [[9.25, 7.8, 9.25, 12, 0.05], [10.8, 11.2, 9, 11.5, 0.05], [9.6, 0.5, 10.4, 1.4, 0.05], [10.6, -5, 10.2, -4, 0.05]]) { await CT.to(x, z, [a, b]); await CT.fr(10); await CT.H.right.aim(a, y, b); await CT.fr(3); const over = C.over.map(s => s && s.key).join(); await CT.H.right.tap(); await CT.fr(4); S('pulled at the floor from', x, z, 'over', over, '->', st()); }
+    await CT.to(9.6, 0.5, [8, 4]); await CT.fr(20); const I = XM.renderer.info, d0 = I.render.calls, tx = I.memory.textures, ge = I.memory.geometries; let u = performance.now(); for (let i = 0; i < 600; i++) C.update(1 / 72); S('a picture at rest', ((performance.now() - u) / 600).toFixed(4), 'ms; draws', d0, 'textures', tx, 'shapes', ge);
+    // everything going at once
+    CT.by.bingo.start(); CT.by.tree.next(); CT.by.blinds.all.forEach(b => CT.by.blinds.flip(b)); u = performance.now(); for (let i = 0; i < 100; i++) C.update(1 / 72); S('all at once', ((performance.now() - u) / 100).toFixed(4), 'ms'); await CT.fr(4); S('draws', I.render.calls); C.reset(); await CT.fr(4); S('reset', st(), 'draws', I.render.calls); const own = CT.club.group.children.length; C.dispose(); S('children', own, '->', CT.club.group.children.length); }, vr0);
+  o.log('errors', errors()); };
