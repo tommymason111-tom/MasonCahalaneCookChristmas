@@ -1,0 +1,18 @@
+// THE FOOD FIGHT'S LINES (foodfight.js): what they shout as it starts, when they throw, when they get somebody, when they're got, and when it's over.
+// Affectionate, all of it; Nan's always kind, and nobody's ever cross with her
+export const SAY = {
+  in: { _: ['Oh, it is ON.', 'Right. RIGHT. You asked for it.', 'Everyone for themselves!'], tommy: ['Oh, it is ON.', 'Roasties at dawn, then.'], charli: ['Oh, you are ALL getting it.', 'I have waited all year for this.'], paul: ['Finally, a use for the cheap mince pies!', 'Right, sleeves up!'],
+    lisa: ["I've done a week of Christmas on the tills. Come ON then.", 'Oh, I am SO ready for this.'], sophie: ['Not the outfit. Okay. RIGHT.', 'Oh, you want to go? Let\'s go.'], jimmy: ["I've trained for this my whole life.", 'Ready, player one!'], michael: ['Ooh, go on then!'] },
+  throw: { _: ['Incoming!', 'Have that!', 'Special delivery!', 'Catch!', 'Heads up!'], tommy: ['Cop that!', "That's what I call targeted marketing!"], charli: ["You're not insured for this!", 'Bon voyage!'], paul: ['Two for one!', 'Buy one, get one free!', "And that's a bargain!"],
+    lisa: ['Unexpected item in the face area!', 'Clean-up on aisle three!'], sophie: ['Oops! Not sorry!', "That's going in the group chat!"], jimmy: ['Power up!', 'Special move!', 'Tall person advantage!'] },
+  got: { _: ['Got you!', 'Get IN!', 'Direct hit!', 'Ha! Right in the jumper!'], tommy: ['BOOM. Have it!'], charli: ['Literally perfect.'], paul: ['Still got it!', 'Straight down the line!'], lisa: ['Thank you, please come again!'], sophie: ['Tell me someone filmed that!'], jimmy: ['Critical hit!', 'Combo!'] },
+  hit: { _: ['Oi! Who threw that?', "It's gone down my BACK!", 'Right, who was that?!'], tommy: ["It's in my EAR.", "I've got gravy on my good trainers!"], charli: ['My HAIR!', 'I literally just washed this.'], paul: ["Don't waste it! That's good food, that.", 'Mmm. Still warm.'],
+    lisa: ['That had better not be gravy.', 'I have to WEAR this home!'], sophie: ['This is DRY CLEAN!', 'The LASHES!'], jimmy: ['Lag! That was lag!', 'I should have ducked. I never duck.'], karen: ['Not on the JUMPER!', 'Oh, you have NOT.'], michael: ['Ooh! Is that a roastie? Lovely.', 'Good shot, that!'] },
+  duck: { _: ['Missed!', 'Ha! Too slow!', 'Nowhere NEAR!'] },
+  karen: ['Not on the CARPET!', "I've JUST done that floor!", 'Mind the CURTAINS!', 'Who is going to clean this up? Me. ME, that\'s who.', "That'll stain. That WILL stain.", 'There are children in the park better behaved than you lot!'],
+  cloth: ['Right. Where\'s my cloth?', 'Look at the STATE of it. Out of my way, please.', 'Nobody move. NOBODY. Cloth.'], done: ['There. Like it never happened.', 'That\'s better. Now, who wants pudding? On a PLATE.'],
+  nan: ["Ooh, I haven't laughed like this in years!", 'Good arm, my darling!', "Don't you mind the mess, my loves!", 'Oh, look at you all. This is what Christmas is for.', 'Ooh, you do make me laugh!'],
+  nanEat: ['Ooh, is that one for me? Lovely.', 'Thank you, darling. Still warm!', "Well, we don't want it going to waste, do we?"],
+  watch: { _: ['Good shot!', 'Ooh, that was close!', "I'm staying well out of this!"], michael: ['Good shot!', 'Ten points for that one!', "This is better than what's on the telly!"], lisa: ['Mind Teddy!'], karen: ['Not on the CARPET!'] },
+  end: { _: ['Truce! TRUCE!', 'Okay, okay! I give in!', "I'm out of roasties. I'm OUT.", 'Same again next year?'], paul: ['Right, stop. That\'s about £4 of food on that floor.', 'Truce! I want some left for tea!'], jimmy: ['Game over! Good game, everyone.'], lisa: ['Stop, stop! I can\'t breathe for laughing!'], sophie: ['Truce! I\'m still going out later!'] },
+};
