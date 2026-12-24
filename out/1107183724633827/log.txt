@@ -1,2 +1,0 @@
-iphone-tewkes-roam 51s {"ms":15.3,"ms2":6.4,"cast":"lisa 0.9,-1.8 | joan -5.5,-12.4 | charli 0.1,-2.3 | karen 1.7,-12.3 | paul -2.7,-12.8 | michael 0.1,-1.3 | sophie 6.3,-12.6 | jimmy -5.5,-11.2","extras":null,"again":6.2}
-iphone-tewkes-roam 51s PROBLEMS 1 warning sharper: strips could not be checked
