@@ -1,0 +1,10 @@
+psjimmy,joan 63s jimmy ready 7.88,6.04
+jimmy 0 NEVER: stage gone at 254.29821202600334,-123.14394177574258 want 5.536984014293196,8.776432314578827 state idle st off glide false t 0 down false
+jimmy 1 NEVER: stage walk at 247.9093677546777,-115.7675821613112 want 6.421378081304137,10.606798418425853 state idle st x glide false t 0 down false
+jimmy 2 NEVER: stage walk at 247.8229319280767,-115.58431774065133 want 5.788977493710051,11.620516162098816 state walk st x glide false t 0 down false
+joan ready 7.85,6.07
+joan 0 NEVER: stage gone at 253.21461814715752,-120.48615379614874 want 5.588409014293196,8.776432314578827 state idle st off glide false t 0 down false
+joan 1 NEVER: stage walk at 227.52200397074864,-103.29898913579153 want 6.421378081304137,10.661514130893082 state walk st x glide false t 0 down false
+joan 2 NEVER: stage walk at 228.08961633174474,-100.29909284567026 want 5.976727568585514,11.620516162098816 state idle st x glide false t 0 down false
+psjimmy,joan 63s errors 0
+psjimmy,joan 63s no errors
