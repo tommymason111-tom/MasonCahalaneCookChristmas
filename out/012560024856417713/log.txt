@@ -1,0 +1,9 @@
+h1 18s {"who":"park: street names,park: numbers","size":"2048x1024","full":1,"colours":72,"letGo":false}
+h1 18s {"who":"park: the park's gates, signs","size":"1024x1024","full":1,"colours":59,"letGo":false}
+h1 18s {"who":"Mesh,details tx:all","size":"2048x2048","full":0.261,"colours":352,"letGo":true}
+h1 18s {"who":"signs","size":"2048x1344","full":0.709,"colours":181,"letGo":true}
+h1 18s {"who":"signs","size":"2048x1868","full":0.748,"colours":310,"letGo":true}
+h1 18s {"who":"signs","size":"2048x1840","full":0.773,"colours":308,"letGo":true}
+h1 18s {"who":"Mesh,food batch","size":"1024x1024","full":1,"colours":513,"letGo":false}
+h1 18s 7 sheets, all with their pictures in
+h1 18s PROBLEMS 1 warning sharper: strips could not be checked
