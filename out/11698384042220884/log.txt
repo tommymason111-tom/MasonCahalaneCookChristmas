@@ -1,1 +1,16 @@
 CTJ1 54s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke"],"ms":13240}
+CTJ1 83s 
+tap true
+playing 5 gain true ctx running k 7
+notes 18 said 0
+tap true
+another 1
+tap true
+same again stops -1
+tap true
+paints in 2s looking 17
+looking away 0 loud 0.209
+reset -1
+left 0 -1
+CTJ1 83s errors 0
+CTJ1 83s PROBLEMS 1 warning sharper: strips could not be checked
