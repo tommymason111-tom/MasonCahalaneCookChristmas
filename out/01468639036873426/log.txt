@@ -3,3 +3,9 @@ nx_vr 16s start [2.85,2.25,-0.75]
 nx_vr 19s lid {"tilt":0.82,"at":"lid","dist":0.064,"stuck":true,"lidHeld":"chlid","popAtMm":60,"pulses":4,"lidOff":0.267,"n":79}
 nx_vr 20s lid back on {"over":true,"shut":true,"lidGone":true,"lids":0}
 nx_vr 22s squeeze + twist {"stuck":true,"twistRad":0.72,"held":null,"lids":1}
+nx_vr 24s a sweet {"n":79,"at":"sweet","held":"minihero","n2":78,"eaten":true,"after":0,"wrap":1}
+nx_vr 26s several [["minihero","minihero","minihero"],75]
+nx_vr 28s tip it up {"was":75,"left":31,"bits":26}
+nx_vr 30s table {"far":0.67,"alone":null,"steady":"lid","open":true,"lid":"chlid"}
+nx_vr 39s radar {"asks":["ask","4.9","0.87"],"taken":[true,"ta","nibble","0.4"],"after":["",null,"wander"],"said":["joan: That's MY tin, darling! I'd know that pop anywhere.","That's Teddy's ball: pick it up and throw it for him!","karen: Crumbs! Honestly. Plates, people.","joan: Is there a Fudge in there? No rush. Well, a bit of a rush.","joan: Ooh, you ARE good to me.","paul: The BT van's outside if anyone needs a ladder. I'm not supposed to. I'm off.","tommy: Slow down, Nan, you're like a whippet!"]}
+nx_vr 39s PROBLEMS 1 warning sharper: strips could not be checked
