@@ -1,0 +1,11 @@
+real_tk 19s in
+real_tk 20s start [-1.85,1.6,-3.85]
+real_tk 22s lid {"tilt":0.82,"at":"lid","dist":0.064,"stuck":true,"lidHeld":"chlid","popAtMm":60,"pulses":4,"lidOff":0.267,"n":72}
+real_tk 22s lid back on {"over":true,"shut":true,"lidGone":true,"lids":0}
+real_tk 24s squeeze + twist {"stuck":true,"twistRad":0.72,"held":null,"lids":1}
+real_tk 25s a sweet {"n":72,"at":"sweet","held":"minihero","n2":71,"eaten":true,"after":0,"wrap":1}
+real_tk 27s several [["minihero","minihero","minihero"],68]
+real_tk 29s tip it up {"was":68,"left":24,"bits":26}
+real_tk 31s table {"far":0.98,"alone":null,"steady":"lid","open":true,"lid":"chlid"}
+real_tk 40s radar {"asks":["ask","5.1","1.05"],"taken":[true,"ta","nibble","0.4"],"after":["",null,"talk"],"said":["joan: Is that my tin? Wait for me!","🍫📡 Nan heard that from 4 metres away","joan: Are you eating properly up there, darling? Proper dinners?","That's Teddy's ball: pick it up and throw it for him!","jimmy: Mum, I'm not on my phone, it's a handheld. It's completely different.","joan: You wouldn't have one going spare, would you, darling?","joan: Ooh, you ARE good to me.","michael: Sophie's single, you know. Lisa's got a list. I've seen the list.","tommy: Dad's been on BT hold music since the Queen's speech. He WORKS there.","You can stroke Teddy: put your hand on him"]}
+real_tk 40s PROBLEMS 1 warning sharper: strips could not be checked
