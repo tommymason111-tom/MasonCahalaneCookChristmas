@@ -231,7 +231,6 @@ room.start = room.start || { x: 0, z: 0, yaw: 0 };
 
 // ---------------- you ----------------
 const player = new Player(renderer, scene, camera);
-if (first && !APP.xr) APP.canVR().then(vr => { if (!vr) player.flatHand(); });      // (a phone or computer: the hand you'll see, asked for now)
 player.rig.position.set(room.start.x, 0, room.start.z);
 player.rig.rotation.y = room.start.yaw;
 // your eyes at your own height (on a screen: the headset sets its own): the character's height less ~11 cm (Tommy 1.68 -> 1.57,
@@ -836,8 +835,6 @@ await (async () => {
   try { settleMaterials(scene); } catch (e) { console.warn('warm: kinds', e); }      // (each kind of thing its own copy of a shared material: perf.js. Before the shaders are built)
   // (your VR hands aren't in the house until you're in the headset: their shader's built now, so entering VR builds nothing)
   try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready && !ch.root.parent) { const v = ch.root.visible; ch.root.visible = true; renderer.compile(ch.root, camera, scene); ch.root.visible = v; } } catch (e) { console.warn('warm: hands', e); }
-  // (and on a phone or computer, the one you'll see is in with the rest till this is done. Its shaders and its 12 MB of pictures used to go to the chip all at once, just after you were in)
-  let mine = null; if (player.flatHere && !hid()) { await Promise.race([player.flatHere, sleep(1500)]); const h = player.flatHandModel; if (h.ready && !h.root.parent) camera.add(mine = h.root); }
   try { player.rig.updateMatrixWorld(true);
     // (a piece of the scene at a time, with the scene's own lights, so the loading screen keeps moving between shaders)
     const bits = (o) => { let lit = false; o.traverse(x => { if (x.isLight) lit = true; }); return lit ? o.children.flatMap(bits) : [o]; };      // (anything with a light in it: the pieces it's made of)
@@ -859,7 +856,6 @@ await (async () => {
   // frame for the loading screen between batches, instead of all of it at once in the first frame)
   PM('warm-geo'); await drawAside(warmDraw, long, yieldF);
   PM('warm-frame'); if (first && !renderer.xr.isPresenting) try { look.setEnabled(quality.postOn()); look.render(scene, camera); } catch (e) { console.warn('warm: frame', e); }
-  if (mine && mine.parent === camera) camera.remove(mine);
   if (aside) aside.dispose();
   lp(99); await yieldF();
 })();
