@@ -1,0 +1,35 @@
+nv_a_sd 27s 4 places: Nan's house 0,9 | Clubhouse -252,43 | Escape ramp 189,14 | Escape ramp (its foot) 84,-40; 91 roads; the widest car 1.90 x 5.09 m; cars at captur -12.1,3.9 ecosport -3.7,8.6 juke 4.7,8.6 bmw 10.7,8.6
+nv_a_sd 33s ok DRIVE to Nan's house from 241,243: 408 m in 39 s, longest stood still 0.5 s, stopped at -2.4,12.5
+nv_a_sd 46s NOT right: DRIVE to Nan's house from -461,-238: 972 m in 94 s, longest stood still 0.3 s, stopped at 2.7,12.6 ### no room for the door (house 0.44 m)
+nv_a_sd 67s NOT right: DRIVE to Nan's house from -576,265: 814 m in 311 s, longest stood still 6.6 s, backed up 36 times, stopped at -89.7,9.8 ### never got there (at -90,10); held up 6.6 s at -544.8,241.3
+nv_a_sd 69s NOT right: DRIVE to Nan's house from -157,75: 221 m in 21 s, longest stood still 0.2 s, stopped at 0.9,12.6 ### no room for the door (house 0.57 m)
+nv_a_sd 75s NOT right: DRIVE to Nan's house from -67,411: 558 m in 50 s, longest stood still 0.2 s, stopped at 2.1,12.6 ### no room for the door (house 0.52 m)
+nv_a_sd 78s ok DRIVE to Nan's house from 114,-25: 337 m in 31 s, longest stood still 0.2 s, stopped at -2.8,12.7
+nv_a_sd 87s NOT right: DRIVE to Nan's house from -476,26: 708 m in 74 s, longest stood still 0.2 s, stopped at 1.2,12.6 ### no room for the door (house 0.54 m)
+nv_a_sd 94s ok DRIVE to Nan's house from 322,483: 695 m in 61 s, longest stood still 0.2 s, stopped at -3.4,12.7
+nv_a_sd 101s ok DRIVE to Clubhouse from 241,243: 671 m in 61 s, longest stood still 0.2 s, stopped at -250.5,40.2
+nv_a_sd 109s ok DRIVE to Clubhouse from -461,-238: 667 m in 61 s, longest stood still 0.2 s, stopped at -250.0,40.2
+nv_a_sd 119s NOT right: DRIVE to Clubhouse from -576,265: 508 m in 209 s, longest stood still 6.6 s, backed up 32 times, stopped at -545.3,241.2 ### never got there (at -545,241); held up 6.6 s at -544.8,241.3
+nv_a_sd 123s ok DRIVE to Clubhouse from -157,75: 340 m in 33 s, longest stood still 0.2 s, stopped at -246.0,39.7
+nv_a_sd 131s ok DRIVE to Clubhouse from -67,411: 619 m in 61 s, longest stood still 0.2 s, stopped at -249.2,40.1
+nv_a_sd 135s ok DRIVE to Clubhouse from 114,-25: 483 m in 44 s, longest stood still 0.2 s, stopped at -246.2,40.0
+nv_a_sd 141s ok DRIVE to Clubhouse from -476,26: 403 m in 41 s, longest stood still 0.2 s, stopped at -248.9,40.1
+nv_a_sd 150s ok DRIVE to Clubhouse from 322,483: 1016 m in 91 s, longest stood still 0.2 s, stopped at -248.3,40.1
+nv_a_sd 154s ok DRIVE to Escape ramp from 241,243: 275 m in 30 s, longest stood still 0.5 s, stopped at 191.1,12.4
+nv_a_sd 166s ok DRIVE to Escape ramp from -461,-238: 1178 m in 114 s, longest stood still 0.2 s, stopped at 192.9,13.4
+nv_a_sd 184s NOT right: DRIVE to Escape ramp from -576,265: 1019 m in 380 s, longest stood still 3.9 s, backed up 53 times, stopped at -555.0,234.6 ### never got there (at -555,235); held up 3.9 s at -558.6,265.6
+nv_a_sd 189s ok DRIVE to Escape ramp from -157,75: 426 m in 40 s, longest stood still 0.2 s, stopped at 191.7,12.7
+nv_a_sd 197s ok DRIVE to Escape ramp from -67,411: 763 m in 71 s, longest stood still 0.2 s, stopped at 192.3,13.2
+nv_a_sd 197s ok DRIVE to Escape ramp from 114,-25: 85 m in 7 s, longest stood still 0.1 s, stopped at 192.7,15.1
+nv_a_sd 207s ok DRIVE to Escape ramp from -476,26: 914 m in 95 s, longest stood still 0.2 s, stopped at 192.3,13.2
+nv_a_sd 213s ok DRIVE to Escape ramp from 322,483: 562 m in 52 s, longest stood still 0.2 s, stopped at 192.8,13.4
+nv_a_sd 217s ok DRIVE to Escape ramp (its foot) from 241,243: 393 m in 40 s, longest stood still 0.5 s, stopped at 80.8,-41.9
+nv_a_sd 227s ok DRIVE to Escape ramp (its foot) from -461,-238: 1117 m in 103 s, longest stood still 0.2 s, stopped at 88.3,-40.1
+nv_a_sd 249s NOT right: DRIVE to Escape ramp (its foot) from -576,265: 958 m in 327 s, longest stood still 6.6 s, backed up 36 times, stopped at 88.2,-40.3 ### held up 6.6 s at -544.8,241.3
+nv_a_sd 253s ok DRIVE to Escape ramp (its foot) from -157,75: 381 m in 34 s, longest stood still 0.2 s, stopped at 85.9,-41.5
+nv_a_sd 261s ok DRIVE to Escape ramp (its foot) from -67,411: 718 m in 63 s, longest stood still 0.2 s, stopped at 88.1,-40.2
+nv_a_sd 270s ok DRIVE to Escape ramp (its foot) from -476,26: 853 m in 83 s, longest stood still 0.2 s, stopped at 88.2,-40.3
+nv_a_sd 277s ok DRIVE to Escape ramp (its foot) from 322,483: 680 m in 61 s, longest stood still 0.2 s, stopped at 82.9,-40.7
+nv_a_sd 282s ok DRIVE to Escape ramp (its foot) from -253,-138: 447 m in 38 s, longest stood still 0.2 s, stopped at 86.2,-41.4
+nv_a_sd 282s NAVCLEAR NOT RIGHT: 8 things (sandybay)
+nv_a_sd 282s no errors
