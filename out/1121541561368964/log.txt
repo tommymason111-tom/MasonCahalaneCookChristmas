@@ -1,0 +1,2 @@
+mem-quest-roam-house 36s 0 {"MB":54.7,"buf":266.2,"els":4102,"jsl":127,"geo":536,"tex":330,"bodies":108,"joints":0,"items":36,"nodes":2701,"ls":38,"iv":3,"prog":147}
+mem-quest-roam-house 100s 1 tewkes {"MB":57,"buf":188.5,"els":4095,"jsl":127,"geo":624,"tex":307,"bodies":108,"joints":0,"items":30,"nodes":2921,"ls":38,"iv":3,"prog":235}
