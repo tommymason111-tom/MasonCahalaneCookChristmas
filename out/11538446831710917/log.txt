@@ -1,0 +1,23 @@
+f2 40s 
+OK  the kitchen hot true true true 1.00 falls 0.44 u 1.00 cut 36 true
+OK  the kitchen cold true true true 1.00 falls 0.44 u 1.00 cut 36 true
+OK  the shower room basin mix true true true 1.00 falls 0.18 u 1.00 cut 44 true
+NOT the shower flow false false  0.00 falls 0.00 u 0.00 cut 98 false
+NOT the shower temp false false  0.00 falls 0.00 u 0.00 cut 98 false
+NOT the bath's cold tap cold false false  0.00 falls 0.00 u 0.00 cut 100 false
+NOT the bath's hot tap hot false false  0.00 falls 0.00 u 0.00 cut 100 false
+OK  the bathroom basin mix true true true 1.00 falls 0.17 u 1.00 cut 32 true
+OK  the outside tap cold true true true 1.00 falls 0.10 u 1.00 cut 32 true
+OK  the room put back exactly: 4 meshes, corners different 0 live false things in the scene 393 401 showing 0 0
+NOT TypeError: The provided float value is non-finite.
+    at out (http://localhost:41393/js/audio.js?v=d8ccef5fef:115:42)
+    at sfx (http://localhost:41393/js/audio.js?v=d8ccef5fef:782:30)
+    at Teddy.g.sfx (http://localhost:41393/js/xmas/teddy.js?v=4a50b8cf17:75:353)
+    at Teddy.think (http://localhost:41393/js/xmas/teddy.js?v=4a50b8cf17:186:122)
+    at Teddy.update (http://localhost:41393/js/xmas/teddy.js?v=4a50b8cf17:387:10)
+    at frame (http://localhost:41393/js/xmas/main.js?v=c26be7a90a:946:22)
+    at Object.sim (http://localhost:41393/js/xmas/main.js?v=c26be7a90a:379:359)
+    at n (eval at evaluate (:311:30), <anonymous>:1:358)
+    at eval (eval at evaluate (:311:30), <anonymous>:9:450)
+    at async <anonymous>:337:30
+f2 40s PROBLEMS 1 see above
