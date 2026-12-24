@@ -44,7 +44,6 @@ export class Extras {
   stop(it) { if (!this.on.delete(it)) return; try { it.off && it.off(); } catch (e) { console.warn('extras ' + it.id, e); } }
   update(dt) {
     if (this.away) this.away.update(dt);
-    const d = this.g.dream, away = !!(d && d.phase !== 'off'); if (away !== this.away) { this.away = away; if (away) this.clear(); }      // (the secret mode's starting: whatever's on is over, there and then)
     this.guard();
     for (const [it, s] of this.on) { s.t -= dt; if (s.t <= 0) { this.stop(it); continue; } if (s.t < s.fade) { if (!s.told) { s.told = true; if (s.over) this.pop.tell(s.icon || '⏳', s.over, '', 2.5, it); } if (it.fading) it.fading(s.t / s.fade); } }
     for (const it of this.all) if (it.update) try { it.update(dt); } catch (e) { if (!it.bad) { it.bad = true; console.warn('extras ' + it.id, e); } }
