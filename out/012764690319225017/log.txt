@@ -1,0 +1,20 @@
+PN_t1 21s visit 1: ready at 7753 ms, pressed 1082 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 12 MB, in the 12 s after 418 MB, longest step 159 ms, over 60: 8, longest task 346
+PN_t1 21s    +1920 ms: 106 ms step, sent nothing big
+PN_t1 21s    +2046 ms: 159 ms step, sent nothing big
+PN_t1 21s    +4389 ms: 62 ms step, sent nothing big
+PN_t1 21s    +4470 ms: 116 ms step, sent nothing big
+PN_t1 21s    +7046 ms: 79 ms step, sent nothing big
+PN_t1 21s    +9216 ms: 75 ms step, sent nothing big
+PN_t1 21s    +11749 ms: 66 ms step, sent nothing big
+PN_t1 21s    +11833 ms: 108 ms step, sent nothing big
+PN_t1 21s    marks {"photos":4106,"ready":7753,"family":7869,"in-lisa":7872,"in-joan":10876,"in-charli":13301,"in-karen":15875,"in-paul":18046,"in-michael":20662}
+PN_t1 41s visit 2: ready at 6776 ms, pressed 1007 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 108 MB, in the 12 s after 518 MB, longest step 150 ms, over 60: 4, longest task 318
+PN_t1 41s    +4954 ms: 149 ms step, sent nothing big
+PN_t1 41s    +7493 ms: 150 ms step, sent nothing big
+PN_t1 41s    +9605 ms: 64 ms step, sent nothing big
+PN_t1 41s    +10274 ms: 111 ms step, sent nothing big
+PN_t1 65s visit 3: ready at 9639 ms, pressed 1013 ms on, everybody in at 10700 (from the press), sent before ready 554 MB, between ready and the press 76 MB, in the 12 s after 646 MB, longest step 82 ms, over 60: 2, longest task 262
+PN_t1 65s    +24 ms: 82 ms step, sent nothing big
+PN_t1 65s    +11864 ms: 65 ms step, sent nothing big
+PN_t1 65s    marks {"photos":6697,"ready":9639,"family":9702,"in-lisa":9703,"in-joan":11082,"in-charli":11784,"in-karen":12632,"in-paul":13311,"in-michael":14164,"in-sophie":14896,"in-jimmy":15600,"photos-late":16300,"details":21342,"all-in":21352}
+PN_t1 65s no errors
