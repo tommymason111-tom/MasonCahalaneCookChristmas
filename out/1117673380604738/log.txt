@@ -1,2 +1,5 @@
 ck-vr4 31s ready [true,true]
 ck-vr4 97s start OK {"side":-1,"punches":1,"open":true,"in":true,"ready":true,"phase":"on","ok":true} SAID ["🔒 Locked. Punch the window, or grab the handle and yank it","There's a glove box. Point at it and pull the trigger","Get everyone in the car! They'll come out to you, or grab hold of them and drag them"]
+ck-vr4 195s home NOT {"drove":0,"at":[8.4,11.4],"stage":"run","cops":2,"ok":false} SAID ["🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family","Ten seconds out of their sight and you've lost them","You can get out and run for it: A or X","✋ Mind Michael!","That's everybody! NOW ESCAPE! Get to the escape ramp: follow the sat nav"]
+ck-vr4 202s fetch NOT {"in0":8,"out":true,"walked":["joan IN","jimmy IN","tommy IN","paul IN","karen IN","lisa IN","sophie IN","michael IN"],"wait":0,"in":8,"stage":"run","left":[]} SAID ["🚓 Nobody's in it. Get in!"]
+ck-vr4 206s passenger OK {"driver":[true,true,true,0],"passenger":[true,true,true,0],"ok":true}
