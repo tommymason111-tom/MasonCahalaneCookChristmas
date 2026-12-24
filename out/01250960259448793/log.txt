@@ -1,0 +1,67 @@
+c1 5s in
+c1 14s computer 156.6 ms, q high, map 2878 ms, details 1057 ms, tewkes, in after 0.2 s, pictures 544 in 8 s, everyone in true, steps over 50: 17, over 100: 2, longest 139, longest gap 144, ended at -1,-2
+c1 14s +0.2s 78ms sent 12.5MB shaders 2
+c1 14s      30 setProgram three.module.js:30647 > WebGLProgram.getUniforms three.module.js:20414 > onFirstUse three.module.js:20319 > WebGLUniforms three.module.js:19332 > P.<computed> :3 > getProgramParameter :0
+c1 14s      20 (program) :0
+c1 14s      sent: getProgramParameter 0.0MB 15ms [new three.module.js 19337 < onFirstUse three.module.js 20405 < WebGLProgram.getUniforms three.module.js 20419 < setProgram three.module.js 30825 < WebGLRenderer.renderBufferDirect three.module.js 29615 < renderer.renderBufferDirect stereo.js 72 < renderObject three.module.js 30492]
+c1 14s      sent: getProgramParameter 0.0MB 13ms [new three.module.js 19337 < onFirstUse three.module.js 20405 < WebGLProgram.getUniforms three.module.js 20419 < setProgram three.module.js 30825 < WebGLRenderer.renderBufferDirect three.module.js 29615 < renderer.renderBufferDirect stereo.js 72 < renderObject three.module.js 30492]
+c1 14s      sent: texSubImage2D 4.0MB 2ms [gl.<computed> chipload.js 18 < Object.texSubImage2D three.module.js 23738 < uploadTexture three.module.js 25404 < WebGLTextures.setTexture2D three.module.js 24790 < SingleUniform.setValueT1 three.module.js 18819 < WebGLUniforms.upload three.module.js 19376 < setProgram three.module.js 31008]
+c1 14s +3.7s 52ms sent 0.2MB shaders 0
+c1 14s      33 (program) :0
+c1 14s      9 WebGLRenderer.render three.module.js:29998 > sm.render quality.js:503 > base quality.js:502 > WebGLShadowMap.render three.module.js:22381 > WebGLRenderer.clear three.module.js:29401 > clear :0
+c1 14s +3.9s 52ms sent 0.2MB shaders 0
+c1 14s      22 (program) :0
+c1 14s      12 frame main.js:905 > update details.js:145 > work details.js:129 > work2 details.js:130 > steps details_core.js:44 > pass details_core.js:80
+c1 14s +4.5s 52ms sent 0.2MB shaders 0
+c1 14s      9 frame main.js:905 > update details.js:145 > work details.js:129 > work2 details.js:130 > steps details_core.js:44 > pass details_core.js:80
+c1 14s      9 onAnimationFrame three.module.js:13612 > onAnimationFrame three.module.js:29961 > tick main.js:190 > frame main.js:905 > updateCast main.js:882
+c1 14s +5.1s 62ms sent 0.2MB shaders 0
+c1 14s      16 frame main.js:905 > update details.js:145 > work details.js:129 > work2 details.js:130 > steps details_core.js:44 > index details_core.js:120
+c1 14s      15 (program) :0
+c1 14s +5.2s 90ms sent 0.2MB shaders 6
+c1 14s      59 (program) :0
+c1 14s      22 onAnimationFrame three.module.js:13612 > onAnimationFrame three.module.js:29961 > tick main.js:190 > frame main.js:905
+c1 14s +5.4s 139ms sent 0.4MB shaders 0
+c1 14s      56 work details.js:129 > work2 details.js:130 > buildMore3 details_more3.js:26 > ledges details_find.js:96 > D.kept details.js:91 > findLedges details_find.js:97
+c1 14s +5.6s 56ms sent 0.4MB shaders 0
+c1 14s      13 work details.js:129 > work2 details.js:130 > J details.js:118 > spot details_more1.js:47 > spot details_more1.js:47 > place details_core.js:154
+c1 14s      10 update details.js:145 > work details.js:129 > work2 details.js:130 > J details.js:118 > spot details_more1.js:47 > place details_core.js:154
+c1 14s      10 (program) :0
+c1 14s      8 onAnimationFrame three.module.js:13612 > onAnimationFrame three.module.js:29961 > tick main.js:190 > frame main.js:905 > render look.js:136
+c1 14s +5.7s 71ms sent 0.3MB shaders 1
+c1 14s      16 work details.js:129 > work2 details.js:130 > J details.js:118 > spot details_more1.js:47 > spot details_more1.js:47 > place details_core.js:154
+c1 14s      13 renderScene three.module.js:30298 > renderObjects three.module.js:30446 > renderObject three.module.js:30469 > renderer.renderBufferDirect stereo.js:69 > WebGLRenderer.renderBufferDirect three.module.js:29609 > setProgram three.module.js:30647
+c1 14s      10 (program) :0
+c1 14s +5.9s 73ms sent 0.5MB shaders 2
+c1 14s      24 work2 details.js:130 > J details.js:118 > condensation details_25.js:283 > mistTex details_25.js:316 > ownTex details_core.js:357 > · details_25.js:318
+c1 14s      15 (program) :0
+c1 14s      13 setProgram three.module.js:30647 > WebGLProgram.getUniforms three.module.js:20414 > onFirstUse three.module.js:20319 > WebGLUniforms three.module.js:19332 > P.<computed> :3 > getProgramParameter :0
+c1 14s +6s 54ms sent 0.3MB shaders 1
+c1 14s      14 setProgram three.module.js:30647 > WebGLProgram.getUniforms three.module.js:20414 > onFirstUse three.module.js:20319 > WebGLUniforms three.module.js:19332 > P.<computed> :3 > getProgramParameter :0
+c1 14s      10 onAnimationFrame three.module.js:13612 > onAnimationFrame three.module.js:29961 > tick main.js:190 > frame main.js:905 > update details.js:145
+c1 14s      10 (program) :0
+c1 14s      sent: getProgramParameter 0.0MB 12ms [new three.module.js 19337 < onFirstUse three.module.js 20405 < WebGLProgram.getUniforms three.module.js 20419 < setProgram three.module.js 30825 < WebGLRenderer.renderBufferDirect three.module.js 29615 < renderer.renderBufferDirect stereo.js 72 < renderObject three.module.js 30492]
+c1 14s +6.1s 56ms sent 0.3MB shaders 0
+c1 14s      12 (program) :0
+c1 14s      10 work details.js:129 > work2 details.js:130 > J details.js:118 > cardStrings details_25b.js:66 > wallClear details_core.js:181 > wallRay details_core.js:167
+c1 14s      9 onAnimationFrame three.module.js:29961 > tick main.js:190 > frame main.js:905 > render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998
+c1 14s +6.2s 73ms sent 0.5MB shaders 0
+c1 14s      40 work2 details.js:130 > J details.js:118 > cat details_25b.js:142 > ledges details_find.js:96 > D.kept details.js:91 > findLedges details_find.js:97
+c1 14s      11 (program) :0
+c1 14s +6.3s 93ms sent 0.3MB shaders 0
+c1 14s      33 skyline details_find.js:161 > D.kept details.js:91 > findSkyline details_find.js:166 > traverse three.module.js:7759 > traverse three.module.js:7759 > · details_find.js:169
+c1 14s      22 D.kept details.js:91 > findSkyline details_find.js:166 > traverse three.module.js:7759 > traverse three.module.js:7759 > traverse three.module.js:7759 > traverse three.module.js:7759
+c1 14s +6.6s 52ms sent 0.4MB shaders 0
+c1 14s      12 onAnimationFrame three.module.js:29961 > tick main.js:190 > frame main.js:905 > render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998
+c1 14s      12 (program) :0
+c1 14s      9 work details.js:129 > work2 details.js:130 > J details.js:118 > spot details_more1.js:47 > spot details_more1.js:47 > place details_core.js:154
+c1 14s +7.2s 116ms sent 16.6MB shaders 0
+c1 14s      52 (program) :0
+c1 14s      34 setTexture2D three.module.js:24770 > uploadTexture three.module.js:25000 > texSubImage2D three.module.js:23734 > gl.<computed> chipload.js:18 > P.<computed> :3 > texSubImage2D :0
+c1 14s      sent: texSubImage2D 16.0MB 34ms [gl.<computed> chipload.js 18 < Object.texSubImage2D three.module.js 23738 < uploadTexture three.module.js 25404 < WebGLTextures.setTexture2D three.module.js 24790 < SingleUniform.setValueT1 three.module.js 18819 < WebGLUniforms.upload three.module.js 19376 < setProgram three.module.js 31008]
+c1 14s +7.5s 54ms sent 0.3MB shaders 1
+c1 14s      11 (program) :0
+c1 14s      10 WebGLRenderer.render three.module.js:29998 > projectObject three.module.js:30184 > projectObject three.module.js:30184 > computeBoundingSphere three.module.js:34019 > getBoundingSphereAt three.module.js:34453 > getBoundingBoxAt three.module.js:34414
+c1 14s      9 WebGLRenderer.renderBufferDirect three.module.js:29609 > setProgram three.module.js:30647 > WebGLProgram.getUniforms three.module.js:20414 > onFirstUse three.module.js:20319 > WebGLUniforms three.module.js:19332 > P.<computed> :3
+c1 14s JSON {"place":"tewkes","dev":"iphone","bench":156.6,"steps":[[0.2,78,12.5,2,"30 setProgram three.module.js:30647 > WebGLProgram.getUniforms three.module.js:20414 > onFirstUse three.module.js:20319 > WebGLUniforms three.module.js:19332 > P.<computed> :3 > getProgramParameter :0"],[3.7,52,0.2,0,"33 (program) :0"],[3.9,52,0.2,0,"22 (program) :0"],[4.5,52,0.2,0,"9 frame main.js:905 > update details.js:145 > work details.js:129 > work2 details.js:130 > steps details_core.js:44 > pass details_core.js:80"],[5.1,62,0.2,0,"16 frame main.js:905 > update details.js:145 > work details.js:129 > work2 details.js:130 > steps details_core.js:44 > index details_core.js:120"],[5.2,90,0.2,6,"59 (program) :0"],[5.4,139,0.4,0,"56 work details.js:129 > work2 details.js:130 > buildMore3 details_more3.js:26 > ledges details_find.js:96 > D.kept details.js:91 > findLedges details_find.js:97"],[5.6,56,0.4,0,"13 work details.js:129 > work2 details.js:130 > J details.js:118 > spot details_more1.js:47 > spot details_more1.js:47 > place details_core.js:154"],[5.7,71,0.3,1,"16 work details.js:129 > work2 details.js:130 > J details.js:118 > spot details_more1.js:47 > spot details_more1.js:47 > place details_core.js:154"],[5.9,73,0.5,2,"24 work2 details.js:130 > J details.js:118 > condensation details_25.js:283 > mistTex details_25.js:316 > ownTex details_core.js:357 > · details_25.js:318"],[6,54,0.3,1,"14 setProgram three.module.js:30647 > WebGLProgram.getUniforms three.module.js:20414 > onFirstUse three.module.js:20319 > WebGLUniforms three.module.js:19332 > P.<computed> :3 > getProgramParameter :0"],[6.1,56,0.3,0,"12 (program) :0"],[6.2,73,0.5,0,"40 work2 details.js:130 > J details.js:118 > cat details_25b.js:142 > ledges details_find.js:96 > D.kept details.js:91 > findLedges details_find.js:97"],[6.3,93,0.3,0,"33 skyline details_find.js:161 > D.kept details.js:91 > findSkyline details_find.js:166 > traverse three.module.js:7759 > traverse three.module.js:7759 > · details_find.js:169"],[6.6,52,0.4,0,"12 onAnimationFrame three.module.js:29961 > tick main.js:190 > frame main.js:905 > render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998"],[7.2,116,16.6,0,"52 (program) :0"],[7.5,54,0.3,1,"11 (program) :0"]]}
+c1 14s PROBLEMS 1 warning sharper: strips could not be checked
