@@ -1,0 +1,2 @@
+crasht 33s {"by":"bmw","in":"bmw","stolen":[false,false,false,false,false],"dream":"none","stealable":"no list","runs":[{"top":6.89,"hit":null,"gap":3.69,"jukeMoved":0},{"top":6.13,"hit":null,"gap":6.13,"jukeMoved":0},{"top":12.61,"hit":[86,12.61,2.22],"gap":5.98,"jukeMoved":0},{"top":12.61,"hit":[86,12.61,2.22],"gap":5.98,"jukeMoved":0}],"said":["Mind my alloys!"],"paulNear":18.22,"vAtOut":0,"braking":false,"out":false,"dreamAfter":"none"}
+crasht 33s PROBLEMS 1 warning sharper: strips could not be checked
