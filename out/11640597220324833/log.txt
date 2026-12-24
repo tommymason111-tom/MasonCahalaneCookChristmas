@@ -1,0 +1,16 @@
+cw2 23s on michael
+cw2 30s 0 michael idle d 1.99 head 1.98 dy -0.12   
+cw2 32s 1 michael idle d 1.99 head 1.98 dy -0.13   
+cw2 34s 2 michael idle d 1.99 head 1.96 dy -0.14   
+cw2 35s 3 michael idle d 1.99 head 1.98 dy -0.14   
+cw2 36s 4 michael idle d 1.99 head 1.97 dy -0.14   
+cw2 38s 5 michael idle d 1.99 head 1.98 dy -0.13   
+cw2 39s 6 michael idle d 1.99 head 1.97 dy -0.12   
+cw2 40s 7 michael idle d 1.99 head 1.98 dy -0.09   
+cw2 41s 8 michael idle d 1.99 head 1.96 dy -0.11   
+cw2 42s 9 michael idle d 1.99 head 1.96 dy -0.11   
+cw2 43s 10 michael idle d 1.99 head 1.92 dy -0.09   clap
+cw2 44s 11 michael idle d 1.99 head 1.93 dy -0.10   clap
+cw2 45s 12 michael idle d 1.99 head 1.95 dy -0.10   clap
+cw2 47s 13 michael idle d 1.99 head 1.94 dy -0.10   clap
+cw2 47s no errors
