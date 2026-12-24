@@ -1,0 +1,20 @@
+sot 139s standing | 29 | - | 11.8 | 76.5 | 626K | shape by itself 355K; picture Mesh 256K | 
+sot 139s off to it | 41 | - | 7.2 | 16.7 | 2703K | shape by itself 573K; picture Sprite 2048K | 
+sot 139s off to it | 77 | - | 17.6 | 30.6 | 153K |  | MADE Mesh (MeshLambertMaterial)
+sot 139s off to it | 81 | - | 29.8 | 17.5 | 452K | shape by itself 189K; picture Mesh 256K | MADE Mesh (MeshLambertMaterial), Mesh (ShaderMaterial)
+sot 139s off to it | 82 | - | 11.4 | 21.6 | 225K | shape by itself 153K | MADE Mesh (MeshBasicMaterial), Mesh (ShaderMaterial)
+sot 139s off to it | 83 | - | 31.1 | 21.7 | 181K | shape by itself 172K | MADE Mesh (things)
+sot 139s off to it | 84 | - | 31.1 | 19.7 | 465K | shape by itself 198K; picture Mesh 256K | MADE Mesh (MeshBasicMaterial), Mesh (MeshLambertMaterial)
+sot 139s off to it | 88 | - | 20.2 | 15.5 | 194K | shape by itself 187K | MADE Mesh (MeshLambertMaterial)
+sot 139s off to it | 90 | - | 14.7 | 21.1 | 162K | shape by itself 155K | MADE Mesh (MeshPhongMaterial)
+sot 139s off to it | 95 | - | 18.7 | 7.2 | 458K | shape by itself 451K | 
+sot 139s off to it | 98 | - | 12.1 | 20.4 | 333K | shape by itself 294K | MADE Points (PointsMaterial)
+sot 139s off to it | 104 | - | 17.4 | 8.1 | 813K | shape by itself 758K | 
+sot 139s off to it | 105 | - | 19.4 | 62 | 17924K | shape by itself 1320K; shape details things 214K; picture details tx:all 16384K | 
+sot 139s off to it | 123 | - | 5.2 | 7.3 | 839K | shape by itself 831K | 
+sot 139s off to it | 124 | - | 6.6 | 23.7 | 2690K | picture extra Lisa's scanner 2534K | MADE extra Lisa's scanner (MeshStandardMaterial)
+sot 139s off to it | 144 | - | 7.6 | 28.3 | 1817K | shape by itself 273K; picture extra wrapping paper 1536K | MADE extra wrapping paper (MeshStandardMaterial)
+sot 139s off to it | 153 | - | 7.8 | 9.6 | 1928K | shape by itself 1920K | 
+sot 139s off to it | 154 | - | 5.2 | 56.6 | 149K |  | MADE loose-batch (MeshPhongMaterial)
+sot 139s {"early":"street","worst":{"standing":27.2,"off to it":57.1,"round it":10.7,"beside it":11.1},"most":{"standing":626,"off to it":17924,"round it":208,"beside it":178},"n":399}
+sot 139s PROBLEMS 2 warning sharper: strips could not be checked
