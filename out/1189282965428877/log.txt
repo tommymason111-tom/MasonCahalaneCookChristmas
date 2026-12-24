@@ -1,0 +1,26 @@
+J3 22s ready true cops true in 10413 ms
+J3 122s [
+ {
+  "mins": 10,
+  "pictures": 18000,
+  "jumps": {
+   "|D.update,cops.clash,cops.update": {
+    "n": 1,
+    "worst": 0.27,
+    "at": "-39.9 ; 44.7 ; 2.5 ;  ; D.update 0.38 / cops.clash 0.03 / cops.update 0.03"
+   },
+   "edge|meet,D.update": {
+    "n": 2,
+    "worst": 1,
+    "at": "-95.4 ; 117.3 ; 0.0 ; edge 0.50 f NaN ; meet 1.00 / D.update 1.00"
+   }
+  },
+  "longestInOneSpot": 537,
+  "spots": [
+   "-12,14 v 5.5"
+  ],
+  "km": 0.39,
+  "still": true
+ }
+]
+J3 122s PROBLEMS 1 warning sharper: strips could not be checked
