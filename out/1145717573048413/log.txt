@@ -1,0 +1,14 @@
+XG 17s surprises {"loaded":["sugar","party","globe","wardrobe","telly","cheats","scanner","wrap","shiny","suitcase","selfie","dig","statues","scooter","plug","stars"],"calls":["wardrobe","suitcase"],"other":["party"]}
+XG 21s right squeeze mincepie yes true let go
+XG 21s right squeeze cracker yes true let go
+XG 21s right squeeze mug yes true let go
+XG 21s right trigger mincepie yes true let go
+XG 21s right trigger cracker yes true let go
+XG 21s right trigger mug yes true let go
+XG 21s left squeeze mincepie yes true let go
+XG 21s left squeeze cracker yes true let go
+XG 21s left squeeze mug yes true let go
+XG 21s left trigger mincepie yes true let go
+XG 21s left trigger cracker yes true let go
+XG 21s left trigger mug yes true let go
+XG 21s PROBLEMS 1 warning sharper: strips could not be checked
