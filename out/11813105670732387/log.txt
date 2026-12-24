@@ -1,0 +1,2 @@
+sq 53s done g1_mine g1_noin g1_nosh g1_painted g1_stolen g2_mine g2_noin g2_nosh g2_painted g2_stolen g3_mine g3_noin g3_nosh g3_painted g3_stolen
+sq 53s no errors

@@ -1,0 +1,4 @@
+XSVb 18s [false,"eyeY","1.750",[true,1],[true,5],[true,10],1,true,"1.58","eyeY","1.750"]
+XSVb 39s ["card",true,true]
+XSVb 105s [1,1,0]
+XSVb 105s pie ready [0,21,true,"{\"sc\":1,\"rs\":1,\"eye\":1.6,\"near\":0.05,\"eyes\":[\"1,1,0.05\",\"1,1,0.05\"],\"user\":[1,1],\"own\":[],\"ng\":false,\"st\":true,\"rush\":{\"voice\":1,\"beat\":1,\"giant\":1},\"hop\":0,\"lift\":0}"]
