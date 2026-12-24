@@ -1,0 +1,27 @@
+nv_b6_ramp 26s 4 places: Nan's house 0,9 | Clubhouse -245,46 | Escape ramp 189,14 | Escape ramp (its foot) 84,-40; 91 roads; the widest car 1.90 x 5.09 m; cars at captur -12.1,3.9 ecosport -3.7,8.6 juke 4.7,8.6 bmw 10.7,8.6
+nv_b6_ramp 40s ok DRIVE to Escape ramp from -549,217: 963 m in 99 s, longest stood still 0.3 s, stopped at 190.1,13.0
+nv_b6_ramp 47s ok DRIVE to Escape ramp from 326,473 keeping left: 551 m in 51 s, longest stood still 0.2 s, stopped at 191.4,14.2
+nv_b6_ramp 49s ok DRIVE to Escape ramp from 11,-61: 195 m in 16 s, longest stood still 0.1 s, stopped at 191.1,14.3
+nv_b6_ramp 63s ok DRIVE to Escape ramp from -461,-238 keeping left: 1177 m in 114 s, longest stood still 0.3 s, stopped at 190.3,13.6
+nv_b6_ramp 69s ok DRIVE to Escape ramp from -114,375: 687 m in 64 s, longest stood still 0.2 s, stopped at 192.0,14.0
+nv_b6_ramp 72s ok DRIVE to Escape ramp from 256,154 keeping left: 214 m in 25 s, longest stood still 0.2 s, stopped at 191.0,14.0
+nv_b6_ramp 87s NOT right: DRIVE to Escape ramp from -281,48: 593 m in 147 s, longest stood still 5.6 s, backed up 17 times, stopped at 189.9,12.9 ### held up 5.6 s at 4.5,13.7
+nv_b6_ramp 93s ok DRIVE to Escape ramp from 115,370 keeping left: 522 m in 54 s, longest stood still 0.2 s, stopped at 190.3,13.7
+nv_b6_ramp 98s ok DRIVE to Escape ramp from -73,149: 454 m in 44 s, longest stood still 0.3 s, stopped at 192.0,14.0
+nv_b6_ramp 109s ok DRIVE to Escape ramp from -473,-29 keeping left: 968 m in 98 s, longest stood still 0.3 s, stopped at 192.8,14.9
+nv_b6_ramp 115s ok DRIVE to Escape ramp from -178,-124: 642 m in 53 s, longest stood still 0.2 s, stopped at 191.2,14.3
+nv_b6_ramp 120s ok DRIVE to Escape ramp from 319,308 keeping left: 380 m in 38 s, longest stood still 0.2 s, stopped at 191.0,14.0
+nv_b6_ramp 147s NOT right: DRIVE to Escape ramp (its foot) from -549,217: 892 m in 337 s, longest stood still 3.6 s, backed up 55 times, stopped at -255.6,91.2 ### never got there (at -256,91); held up 3.6 s at -255.0,93.6
+nv_b6_ramp 154s ok DRIVE to Escape ramp (its foot) from 326,473 keeping left: 669 m in 60 s, longest stood still 0.2 s, stopped at 81.8,-41.4
+nv_b6_ramp 155s ok DRIVE to Escape ramp (its foot) from 11,-61: 77 m in 7 s, longest stood still 0.1 s, stopped at 87.7,-39.3
+nv_b6_ramp 183s NOT right: DRIVE to Escape ramp (its foot) from -461,-238 keeping left: 1105 m in 408 s, longest stood still 347.6 s, backed up 231 times, stopped at -246.5,62.7 ### never got there (at -246,63); held up 347.6 s at -246.5,62.7; no room for the door (club 0.12 m)
+nv_b6_ramp 189s ok DRIVE to Escape ramp (its foot) from -114,375: 642 m in 57 s, longest stood still 1.5 s, stopped at 85.7,-40.4
+nv_b6_ramp 193s ok DRIVE to Escape ramp (its foot) from 256,154 keeping left: 332 m in 34 s, longest stood still 0.2 s, stopped at 82.2,-41.2
+nv_b6_ramp 198s ok DRIVE to Escape ramp (its foot) from -281,48: 485 m in 46 s, longest stood still 0.2 s, stopped at 85.5,-40.5
+nv_b6_ramp 206s ok DRIVE to Escape ramp (its foot) from 115,370 keeping left: 640 m in 63 s, longest stood still 0.2 s, stopped at 82.9,-40.9
+nv_b6_ramp 210s ok DRIVE to Escape ramp (its foot) from -73,149: 421 m in 37 s, longest stood still 0.2 s, stopped at 85.7,-40.4
+nv_b6_ramp 229s NOT right: DRIVE to Escape ramp (its foot) from -473,-29 keeping left: 896 m in 339 s, longest stood still 275.3 s, backed up 190 times, stopped at -246.5,62.7 ### never got there (at -246,63); held up 275.3 s at -246.5,62.7; no room for the door (club 0.11 m)
+nv_b6_ramp 234s ok DRIVE to Escape ramp (its foot) from -178,-124: 524 m in 44 s, longest stood still 0.2 s, stopped at 85.7,-40.3
+nv_b6_ramp 235s ok DRIVE to Escape ramp (its foot) from 172,5 keeping left: 99 m in 8 s, longest stood still 0.1 s, stopped at 81.3,-41.7
+nv_b6_ramp 235s NAVCLEAR NOT RIGHT: 4 things (sandybay)
+nv_b6_ramp 235s no errors
