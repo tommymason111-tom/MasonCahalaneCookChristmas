@@ -3,3 +3,16 @@ ui2-insets 29s SAYS sharper: strips could not be checked
 ui2-insets 32s SAYS sharper: strips could not be checked
 ui2-insets 81s dream:guns:stars:toast:hint on guns 6 cls ready flat playing ui-grabmode ui-nothrow ui-drive ui-gun ui-guns ui-guns2
 ui2-insets 82s   390x844 dream-stars hud-obj hud-pause hud-toast stick btn-eat btn-sit hint btn-fire btn-swap btn-away glovebox satnav
+ui2-insets 97s   375x667 dream-stars hud-obj hud-pause hud-toast stick btn-eat btn-sit hint btn-fire btn-swap btn-away glovebox satnav
+ui2-insets 99s   667x375 dream-stars hud-obj hud-pause hud-toast stick btn-eat btn-sit hint btn-fire btn-swap btn-away glovebox satnav
+ui2-insets 99s     OVER: hud-obj x glovebox* 100x41 [226,51,593,105] [457,64,557,108] ; hud-toast x btn-eat* 27x41 [217,113,594,194] [567,153,643,229] ; hud-toast x btn-sit* 76x41 [217,113,594,194] [483,153,559,229] ; hud-toast x btn-away* 100x25 [217,113,594,194] [375,169,475,213] ; hint x btn-away* 39x11 [253,202,414,233] [375,169,475,213]
+ui2-insets 101s   844x390 dream-stars hud-obj hud-pause hud-toast stick btn-eat btn-sit hint btn-fire btn-swap btn-away glovebox satnav
+ui2-insets 101s     OVER: hud-obj x glovebox* 24x22 [233,51,611,86] [587,64,687,108] ; hud-toast x btn-sit* 76x2 [286,94,702,153] [625,151,701,227] ; hud-toast x glovebox* 100x14 [286,94,702,153] [587,64,687,108]
+ui2-insets 104s dream:guns:foot:stars:toast:dials on guns 6 cls ready flat playing ui-grabmode ui-nothrow ui-gun ui-guns ui-guns2 ui-noeat
+ui2-insets 105s   390x844 dream-stars hud-obj hud-pause hud-toast stick btn-sprint btn-zoom btn-sit btn-jump btn-fire btn-swap btn-away
+ui2-insets 106s   375x667 dream-stars hud-obj hud-pause hud-toast stick btn-sprint btn-zoom btn-sit btn-jump btn-fire btn-swap btn-away
+ui2-insets 108s   667x375 dream-stars hud-obj hud-pause hud-toast stick btn-sprint btn-zoom btn-sit btn-jump btn-fire btn-swap btn-away
+ui2-insets 109s   844x390 dream-stars hud-obj hud-pause hud-toast stick btn-sprint btn-zoom btn-sit btn-jump btn-fire btn-swap btn-away
+ui2-insets 111s PROBLEMS 4 warning sharper: strips could not be checked
+   dream:guns:stars:toast:hint 667x375 5 over
+   dream:guns:stars:toast:hint 844x390 3 over
