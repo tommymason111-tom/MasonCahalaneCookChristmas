@@ -1,9 +1,0 @@
-RIDE 21s ready true cops true in 9487 ms
-RIDE 21s {"NS":[],"cars":[["captur",-12.1,3.9],["ecosport",-3.7,8.6],["juke",4.7,8.6]]}
-RIDE 24s {"car":[1,8.6],"in":8}
-RIDE 24s [{"id":"joan","at":[17.3,-1.1],"car":[1,8.6],"gv":true,"mv":true,"auto":false,"bind":"attached","root":[17.3,-1.1],"G":[1.8,0.3,25.5],"M":[1.8,0.3,25.5],"par":"Scene","mpar":true,"fc":true,"count":null,"lay":1,"v":[0.72,0.8,8.6]},{"id":"jimmy","at":[19.1,-1.1],"car":[1,8.6],"gv":true,"mv":true,"auto":false,"bind":"attached","root":[19.1,-1.1],"G":[3.3,0.3,27.8],"M":[3.3,0.3,27.8],"par":"Scene","mpar":true,"fc":true,"count":null,"lay":1,"v":[-0.21,0.7,9.23]},{"id":"lisa","at":[20.9,-1.1],"car":[1,8.6],"gv":true,"mv":true,"auto":false,"bind":"attached","root":[20.9,-1.1],"G":[1,0.4,29.5],"M":[1,0.4,29.5],"par":"Scene","mpar":true,"fc":true,"count":null,"lay":1,"v":[0.61,0.4,8.81]}]
-RIDE 55s 1
-RIDE 59s {"n0":14,"wait":true,"stage":"run","todo":"FIND ANOTHER CAR","car":[32,8.6],"me":[31.8,10.1],"at":["joan 26.8,9.4","jimmy 26,8.5","lisa 24.8,9.4","sophie 23.9,8.5","michael 22.8,9.4","charli 21.9,8.5","karen 20.8,9.4","paul 13.9,8.5"]}
-RIDE 61s {"into":["captur",-12.1,3.9],"stage":"run","todo":"ESCAPE! · get to the ramp","family":{"Getting away":107.66666666666622,"Family":2000},"in":[["joan","0.36/0.6/-0.36",false],["jimmy","-0.37/0.6/-1.12",false],["lisa","0/0.63/-1.1",false],["sophie","0.02/0.66/-0.7",false],["michael","0.37/0.6/-1.12",false],["charli","0.16/0.86/-0.9",false],["karen","-0.24/0.6/-1.46",false],["paul","-0.18/0.92/-1.32",false]],"tags":[false,false,false,false,false,false,false,false]}
-RIDE 62s saved /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/vrwork/../nav/ridedraw.jpg
-RIDE 62s PROBLEMS 1 warning sharper: strips could not be checked
