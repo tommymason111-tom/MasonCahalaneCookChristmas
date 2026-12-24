@@ -33,11 +33,11 @@ export default class Suitcase {
   }
   // a bit of sand's got out: a small heap on the floor under one corner
   spill(G) {
-    const N = 26, R = 9, P = [0, 0.05, 0], I = [], K = [0.80, 0.63, 0.38], w = (a, k) => k * (1 + 0.20 * Math.sin(a * 3 + 1) + 0.12 * Math.sin(a * 7) + 0.05 * Math.sin(a * 13 + 2)); let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, grain = (j) => { const d = 0.86 + rnd() * 0.22; return [0.80 * d - j * 0.006, 0.63 * d - j * 0.006, 0.38 * d - j * 0.004]; };
+    const N = 26, R = 9, P = [0, 0.05, 0], I = [], K = [0.60, 0.41, 0.19], w = (a, k) => k * (1 + 0.20 * Math.sin(a * 3 + 1) + 0.12 * Math.sin(a * 7) + 0.05 * Math.sin(a * 13 + 2)); let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, grain = (j) => { const d = 0.74 + rnd() * 0.40 - j * 0.012; return [0.60 * d, 0.41 * d, 0.19 * d]; };
     for (let j = 1; j <= R; j++) for (let i = 0; i < N; i++) { const a = i / N * 6.283 + (j & 1) * 0.12, u = j / R, q = w(a, 0.19 * u); P.push(Math.sin(a) * q, j === R ? 0.0012 : 0.05 * Math.pow(1 - u, 1.35) + 0.0022 + 0.003 * rnd() * (1 - u), Math.cos(a) * q); K.push(...grain(j)); }
     for (let i = 0; i < N; i++) { const n = (i + 1) % N; I.push(0, 1 + i, 1 + n); for (let j = 0; j < R - 1; j++) { const a = 1 + j * N; I.push(a + i, a + N + i, a + N + n, a + i, a + N + n, a + n); } }
     // (and odd grains thrown out round it)
-    for (let i = 0; i < 46; i++) { const a = rnd() * 6.283, q = w(a, 0.19 + rnd() * rnd() * 0.17), x = Math.sin(a) * q, z = Math.cos(a) * q, l = 0.0025 + rnd() * 0.004, b = rnd() * 6.283, k = P.length / 3; for (let e = 0; e < 3; e++) { P.push(x + Math.sin(b + e * 2.094) * l, 0.0016, z + Math.cos(b + e * 2.094) * l); K.push(0.78, 0.61, 0.37); } I.push(k, k + 1, k + 2); }
+    for (let i = 0; i < 46; i++) { const a = rnd() * 6.283, q = w(a, 0.19 + rnd() * rnd() * 0.17), x = Math.sin(a) * q, z = Math.cos(a) * q, l = 0.0025 + rnd() * 0.004, b = rnd() * 6.283, k = P.length / 3; for (let e = 0; e < 3; e++) { P.push(x + Math.sin(b + e * 2.094) * l, 0.0016, z + Math.cos(b + e * 2.094) * l); K.push(0.55, 0.37, 0.17); } I.push(k, k + 1, k + 2); }
     const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); q.setAttribute('color', new THREE.Float32BufferAttribute(K, 3)); q.setIndex(I); q.computeVertexNormals(); const m = new THREE.Mesh(q, this.lit); m.position.set(0.33, 0.002, 0.2); m.receiveShadow = true; m.name = 'spilt sand'; G.add(m);
   }
   // you can't walk through it, and nobody plans to
