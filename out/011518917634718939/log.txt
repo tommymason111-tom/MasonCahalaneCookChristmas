@@ -1,0 +1,10 @@
+PH 15s by it {"st":"here","near":true,"act":"🍸 MAKE A DRINK","cls":"menu","card":null,"M":null,"menu":false}
+PH 20s pressed {"st":"here","near":true,"act":"🍸 MAKE A DRINK","cls":"","card":null,"M":null,"menu":true}
+PH 22s chosen {"st":"here","near":true,"act":"4 steps away","cls":"far","card":"Come round behind the bar","M":"espressomartini","menu":false}
+PH 24s behind {"st":"here","near":true,"act":"PICK IT UP","cls":"","card":"Get a cocktail glass","M":"espressomartini","menu":false}
+PH 25s got it {"st":"here","near":true,"act":"PUT IT DOWN","cls":"","card":"Stand it on the black mat","M":"espressomartini","menu":false}
+PH 30s shaking {"st":"here","near":true,"act":"SHAKE!","cls":"big","card":"SHAKE IT!","M":"espressomartini","menu":false}
+PH 33s shaken {"st":"here","near":true,"act":"POUR IT OUT","cls":"","card":"Pour it into the glass","M":"espressomartini","menu":false}
+PH 33s made {"st":"here","near":true,"act":"PICK IT UP","cls":"","card":"Shaken, strained, and three beans on top for luck.","M":null,"menu":false}
+PH 36s put away {"st":"here","near":true,"act":"🍸 MAKE A DRINK","cls":"menu","card":null,"M":null,"menu":false}
+PH 36s PROBLEMS 1 warning sharper: strips could not be checked
