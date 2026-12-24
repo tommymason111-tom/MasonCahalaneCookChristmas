@@ -56,6 +56,8 @@ export class Comfort {
     if (this.todo && this.todo.fn) this.todo.fn();      // (one was on its way already: do it now)
     this.todo = { fn, t: 0, out: out * (1 - this.dark), hold, back };
   }
+  // dark this very picture, and softly back: when what moves you has had to happen already
+  cut({ hold = 0.08, back = 0.35 } = {}) { if (!this.r.xr.isPresenting || !this.on) return; if (this.todo && this.todo.fn) this.todo.fn(); this.dark = 1; this.todo = { fn: null, t: 0, out: 0, hold, back }; this.fade.visible = true; this.fade.material.uniforms.uK.value = 1; }
   // (each picture, in real time)
   update(dt) {
     if (!this.on) return;

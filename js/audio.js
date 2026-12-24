@@ -349,6 +349,8 @@ const SOUNDS = {
   error(d, t) { tone(d, t, 'square', 180, 180, 0.12, 0.2, 0.003); tone(d, t + 0.15, 'square', 140, 140, 0.18, 0.2, 0.003); },
   // ---- power-ups
   powerup(d, t) { [392, 523, 659, 784, 1047].forEach((f, i) => tone(d, t + i * 0.05, 'square', f, f * 1.02, 0.09, 0.1, 0.003)); bell(d, t + 0.27, 2093, 0.5, 0.25); },
+  magic_down(d, t) { tone(d, t, 'sine', 1500, 130, 0.85, 0.3, 0.01); tone(d, t + 0.02, 'triangle', 2250, 195, 0.8, 0.08, 0.01); [2637, 2093, 1568, 1175, 880].forEach((f, i) => bell(d, t + i * 0.13, f, 0.3, 0.14)); },      // (down to the size of a toy, and back up)
+  magic_up(d, t) { tone(d, t, 'sine', 130, 1500, 0.6, 0.3, 0.01); tone(d, t + 0.02, 'triangle', 195, 2250, 0.55, 0.08, 0.01); [880, 1175, 1568, 2093, 2637].forEach((f, i) => bell(d, t + 0.05 + i * 0.09, f, 0.35, 0.14)); },
   powerdown(d, t) { [784, 659, 523, 392].forEach((f, i) => tone(d, t + i * 0.07, 'triangle', f, f * 0.97, 0.1, 0.16, 0.003)); },
   hoover(d, t) { const o = tone(d, t, 'sawtooth', 90, 240, 0.8, 0.12, 0.2); wobble(o, t, 1.6, 60, 4); noise(d, t, 1.4, 'bandpass', 1400, 1, 0.5, 0.3); },
   suck(d, t) { const f = noise(d, t, 0.25, 'bandpass', 400, 3, 0.4, 0.05); f.frequency.exponentialRampToValueAtTime(3000, t + 0.25); tone(d, t + 0.2, 'sine', 600, 1500, 0.05, 0.25, 0.002); },
@@ -808,19 +810,22 @@ export function renderSound(name, { seconds = 4, rate = 22050, pitch = 1 } = {})
 }
 const NOVARY = new Set(['whistleTune', 'fanfare', 'sadviolin', 'trumpet', 'siu', 'jackpot', 'crewmate', 'anthem', 'combo', 'stageup', 'countdown', 'go', 'gamestart', 'award', 'victory', 'oneeighty', 'join', 'leave', 'ready', 'game_on', 'point', 'point_lose', 'cherry', 'keypad', 'jb_c', 'jb_d', 'jb_e', 'jb_g', 'jb_end']);
 
+// (a sugar rush, xmas/extras/sugar.js: how much higher and quicker everybody's voice is, Teddy's as well, and how much quicker the carols go. 1 is as usual. giant: how they all sound when
+// you're the size of a toy, xmas/extras/mincepie.js)
+export const rush = { voice: 1, beat: 1, giant: 1 };
 // Tommy "speaks" in a smooth little babble while his speech bubble is up.
 export function babble(pos, syllables = 8, pitch = 1) {
   if (!ctx || ctx.state !== 'running') return; if (hush) return;
-  const d = out(pos, 0.25, true);
+  const d = out(pos, 0.25, true), up = rush.voice * rush.giant, q = 1 + (up - 1) * 0.55;
   let t = ctx.currentTime + 0.02;
   for (let i = 0; i < syllables; i++) {
-    const f = (140 + Math.random() * 60) * pitch;
+    const f = (140 + Math.random() * 60) * pitch * up;
     const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(f, t);
-    o.frequency.linearRampToValueAtTime(f * (0.85 + Math.random() * 0.3), t + 0.09);
-    const flt = ctx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = 900;
-    const g = ctx.createGain(); env(g, t, 0.015, 0.6, 0.08);
+    o.frequency.linearRampToValueAtTime(f * (0.85 + Math.random() * 0.3), t + 0.09 / q);
+    const flt = ctx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = 900 * up;
+    const g = ctx.createGain(); env(g, t, 0.015 / q, 0.6, 0.08 / q);
     o.connect(flt); flt.connect(g); g.connect(d); o.start(t); o.stop(t + 0.15);
-    t += 0.09 + Math.random() * 0.06 + (Math.random() < 0.15 ? 0.12 : 0);
+    t += (0.09 + Math.random() * 0.06 + (Math.random() < 0.15 ? 0.12 : 0)) / q;
   }
   _endT = t + 0.2; release(d);
 }
