@@ -25,3 +25,9 @@ bartex 109s blender before {"do":"🌀 WHIZZ THE BLENDER","at":"515,550,250,52",
 bartex 110s blender after {"do":"🌀 WHIZZ THE BLENDER","at":"515,550,250,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 6
 bartex 110s towel before {"do":"🧽 WIPE THE BAR","at":"543,550,193,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
 bartex 113s towel after {"do":"🧽 WIPE THE BAR","at":"543,550,193,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 11
+bartex 114s bell before {"do":"🔔 RING THE BELL","at":"542,550,196,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+bartex 114s bell after {"do":"🔔 RING THE BELL","at":"542,550,196,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 4
+bartex 115s handles {"arms":[32,32],"near":true}
+bartex 117s away and back [["here",true,49],"here",true,49,"🥃 ADD GIN"]
+bartex 117s PROBLEMS 2 warning EMPTY PICTURE watch put on at 7 s
+   soda: White rum and cola
