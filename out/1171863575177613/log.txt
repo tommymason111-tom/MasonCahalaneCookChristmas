@@ -1,0 +1,20 @@
+f2 72s 
+OK  the kitchen hot stood -4.30,-10.56 true true true 1.00 falls 0.44 u 1.00 cut 36 true
+OK  the kitchen cold stood -4.16,-10.56 true true true 1.00 falls 0.44 u 1.00 cut 36 true
+OK  the shower room basin mix stood -0.59,-9.34 true true true 1.00 falls 0.18 u 1.00 cut 44 true
+OK  the shower flow stood -0.62,-7.60 true true true 1.00 falls 1.76 u 1.00 cut 98 true
+OK  the shower temp stood -0.62,-7.60 true true true 1.00 falls 1.76 u 1.00 cut 98 true
+OK  the bath's cold tap cold stood 3.75,-1.93 (over it) true true true 1.00 falls 0.44 u 1.00 cut 100 true
+OK  the bath's hot tap hot stood 3.67,-2.20 (over it) true true true 1.00 falls 0.44 u 1.00 cut 100 true
+OK  the bathroom basin mix stood 2.78,-1.73 true true true 1.00 falls 0.17 u 1.00 cut 32 true
+OK  the outside tap cold stood 5.39,-8.71 true true true 1.00 falls 0.10 u 1.00 cut 32 true
+OK  the room put back exactly: 4 meshes, corners different 0 live false things in the scene 391 405 showing 0 0
+OK  went off by itself after 45.5 s; steam 49 hot 1.00
+cost a picture (ms): off 0.0001 one on 0.0057
+cups about: the kettle 0.22x0.24x0.19, a mug 0.14x0.10x0.10, a mug 0.14x0.10x0.10, a mug 0.14x0.10x0.10, Grandad's mug 0.14x0.10x0.10
+OK  the kettle filled 1.00 water in it false runs over 1 falls 0.111 not 0.215
+OK  a mug filled 1.00 water in it true runs over 1 falls 0.171 not 0.111
+OK  a mug filled 1.00 water in it true runs over 1 falls 0.171 not 0.171
+LINES lisa: Did you get home all right last Saturday? You never texted. / michael: wobble / paul: chatter / sophie: I did, Mum! I sent you a thumbs up. / joan: chatter / lisa: A THUMB? That could've been anybody's thumb! / sophie: Whose thumb would it BE? / karen: chatter / lisa: I don't know, do I? I was up till two. TEDDY was up till two. / charli: chatter / sophie: Next time I'll send a whole hand. / lisa: teddyKiss / jimmy: chatter / michael: chatter / paul: chatter / joan: choc / karen: chatter / michael: Eight pound a pint, in London! What do they do, post it to you? / charli: chatter / sophie: Nearly, Dad. You order it on your phone and it just turns up. / jimmy: duck / jimmy: duck / lisa: chatter / michael: And nobody SIGNS for it? / charli: So I'm thinking Peru, Mum. In the spring. / sophie: Nobody signs for it. / paul: chatter / karen: Peru? Is it clean? / michael: It's gone downhill since I left. / charli: It's a mountain, Mum. It's outside.
+all right
+f2 72s no errors
