@@ -1,0 +1,2 @@
+HUM 15s ready [true,true]
+HUM 18s slow OK {"id":"pc-car-3","hold":true,"open":true,"ok":true} SAID ["🔒 Locked. Grab the handle and pull, punch the window, or keep pressing A"]
