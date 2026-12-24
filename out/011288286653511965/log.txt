@@ -1,0 +1,90 @@
+CHASE 50s on ready true police on foot 8 cars 5
+CHASE 50s 1 stolen: 40 pictures, own middle 20.5 1in20 76 worst 161; gap worst 244, over 50: 22
+CHASE 50s 2 driving: 152 pictures, own middle 21.5 1in20 64 worst 94; gap worst 199, over 50: 74
+CHASE 50s 2b chase on: 290 pictures, own middle 16.5 1in20 32 worst 69; gap worst 110, over 50: 28
+CHASE 50s 3 five stars: 215 pictures, own middle 14.9 1in20 29 worst 60; gap worst 87, over 50: 14
+CHASE 50s in 698 pictures, own work by self time:
+    1296 updateMatrixWorld three.module.js:7811
+    638 texSubImage2D :0
+    453 projectObject three.module.js:30184
+    395 uniformMatrix4fv :0
+    384 multiplyMatrices three.module.js:6301
+    278 bindVertexArray :0
+    213 setProgram three.module.js:30647
+    208 traverseVisible three.module.js:7773
+    205 update three.module.js:13833
+    192 (garbage collector) :0
+    154 update character.js:480
+    147 setFromRotationMatrix three.module.js:6967
+    146 needsUpdate three.module.js:15387
+    136 setValue three.module.js:19240
+    134 getParameters three.module.js:20650
+    129 frame main.js:888
+    124 build guns_true.js:19
+    119 copyArray three.module.js:18358
+    115 Rig.hemStep rig.js:957
+    113 uniform3f :0
+    105 arraysEqual three.module.js:18344
+    101 getProgram three.module.js:30500
+    100 bindTexture :0
+    100 WebGLRenderer.renderBufferDirect three.module.js:29609
+    98 update gait.js:175
+    98 (anon) ragdoll.js:1942
+    98 update rig.js:912
+    95 refreshUniformsCommon three.module.js:28060
+CHASE 50s between pictures:
+    10773 (program) :0
+    1552 getParameter :0
+    279 getBufferSubData :0
+    266 mend folk.js:126
+    253 (idle) :0
+    153 compressedTexSubImage2D :0
+    78 (anon) :0
+    72 (garbage collector) :0
+    64 list park_builds.js:53
+    44 shape park_builds.js:54
+    40 thin guns_look.js:72
+    29 setTimeout :0
+    28 requestAnimationFrame :0
+    26 postMessage :0
+    25 addBellyMorph ragdoll.js:1429
+    25 onDeviceFrame __iwer.js:6134
+    24 lpTick menu.js:617
+    22 copyToChannel :0
+    22 fetch :0
+    22 wasm-function[1] 00012d0e:1
+    21 heights steal_police.js:41
+    18 start guns_lie.js:17
+    18 traverseVisible three.module.js:7773
+    17 blob :0
+    17 texSubImage2D :0
+    17 flush :0
+    16 (anon) park_builds.js:41
+    16 put :0
+    16 setComponent three.module.js:10180
+    15 get famtex.js:39
+    14 ready guns.js:56
+    13 (anon) :1
+    13 sharper sharper.js:20
+    13 clear :0
+    13 rightly sharper.js:48
+    13 wasm-function[12] 00012d0e:1
+    12 (anon) piccache.js:107
+    12 set rig.js:327
+    12 projectObject three.module.js:30184
+    12 nextFrame main.js:171
+CHASE 50s gap 244 (own 161) +4.1: 175 onDeviceFrame __iwer.js:6134 | 153 frame main.js:888 | 153 tick main.js:186 | 153 onAnimationFrame three.module.js:27797 | 153 onAnimationFrame three.module.js:13612 | 60 update vrcomfort.js:60 | 60 comfortTick main.js:1089 | 42 update steal.js:30 | 42 update dream.js:52
+CHASE 50s gap 221 (own 35) +5.7: 108 shape park_builds.js:54 | 64 list park_builds.js:53 | 40 onDeviceFrame __iwer.js:6134 | 39 tick main.js:186 | 39 onAnimationFrame three.module.js:27797 | 39 onAnimationFrame three.module.js:13612 | 39 frame main.js:888 | 38 (program) :0 | 25 WebGLRenderer.render three.module.js:29998
+CHASE 50s gap 199 (own 48) +7.1: 111 onDeviceFrame __iwer.js:6134 | 59 getParameter :0 | 48 gl.<computed> chipload.js:18 | 48 sharper sharper.js:20 | 48 onAnimationFrame three.module.js:27797 | 48 onAnimationFrame three.module.js:13612 | 48 compressedTexSubImage2D :0 | 47 frame main.js:888 | 47 tick main.js:186
+CHASE 50s gap 169 (own 47) +7.9: 71 getBufferSubData :0 | 71 WebGLRenderer.readRenderTargetPixelsAsync three.module.js:31328 | 44 onDeviceFrame __iwer.js:6134 | 40 tick main.js:186 | 40 onAnimationFrame three.module.js:27797 | 40 onAnimationFrame three.module.js:13612 | 39 frame main.js:888 | 29 (program) :0 | 26 WebGLRenderer.render three.module.js:29998
+CHASE 50s gap 163 (own 94) +9.8: 59 (program) :0 | 50 onDeviceFrame __iwer.js:6134 | 47 (garbage collector) :0 | 46 frame main.js:888 | 46 tick main.js:186 | 46 onAnimationFrame three.module.js:27797 | 46 onAnimationFrame three.module.js:13612 | 13 update character.js:480 | 13 WebGLRenderer.render three.module.js:29998
+CHASE 50s gap 163 (own 86) +10.2: 107 onDeviceFrame __iwer.js:6134 | 87 frame main.js:888 | 87 tick main.js:186 | 87 onAnimationFrame three.module.js:27797 | 87 onAnimationFrame three.module.js:13612 | 39 (program) :0 | 34 WebGLRenderer.render three.module.js:29998 | 34 renderer.render stereo.js:87 | 34 render look.js:136
+CHASE 50s gap 156 (own 34) +8.6: 49 (program) :0 | 48 onDeviceFrame __iwer.js:6134 | 37 mend folk.js:126 | 34 frame main.js:888 | 34 tick main.js:186 | 34 onAnimationFrame three.module.js:27797 | 34 onAnimationFrame three.module.js:13612 | 17 WebGLRenderer.render three.module.js:29998 | 17 renderer.render stereo.js:87
+CHASE 50s gap 148 (own 37) +10.4: 79 onDeviceFrame __iwer.js:6134 | 40 getParameter :0 | 39 frame main.js:888 | 39 tick main.js:186 | 39 onAnimationFrame three.module.js:27797 | 39 onAnimationFrame three.module.js:13612 | 28 (program) :0 | 23 _loadModel ragdoll.js:487 | 20 WebGLRenderer.render three.module.js:29998
+CHASE 50s gap 145 (own 17) +15.8: 60 make steal_police.js:18 | 41 start dream.js:33 | 33 start guns.js:72 | 29 heights steal_police.js:41 | 18 start guns_lie.js:17 | 15 split steal_police.js:33 | 13 (program) :0 | 12 onDeviceFrame __iwer.js:6134 | 12 WebGLRenderer.render three.module.js:29998
+CHASE 50s gap 142 (own 64) +8.1: 80 onDeviceFrame __iwer.js:6134 | 59 tick main.js:186 | 59 onAnimationFrame three.module.js:27797 | 59 onAnimationFrame three.module.js:13612 | 58 frame main.js:888 | 39 (program) :0 | 35 WebGLRenderer.render three.module.js:29998 | 35 renderer.render stereo.js:87 | 35 render look.js:136
+CHASE 50s gap 137 (own 32) +7.5: 48 onDeviceFrame __iwer.js:6134 | 42 (program) :0 | 31 frame main.js:888 | 31 tick main.js:186 | 31 onAnimationFrame three.module.js:27797 | 31 onAnimationFrame three.module.js:13612 | 17 _loadModel ragdoll.js:487 | 16 getParameter :0 | 16 set rig.js:327
+CHASE 50s gap 135 (own 72) +9.1: 81 onDeviceFrame __iwer.js:6134 | 73 frame main.js:888 | 73 tick main.js:186 | 73 onAnimationFrame three.module.js:27797 | 73 onAnimationFrame three.module.js:13612 | 44 (program) :0 | 36 WebGLRenderer.render three.module.js:29998 | 36 renderer.render stereo.js:87 | 36 render look.js:136
+CHASE 50s gap 135 (own 25) +7.3: 70 (program) :0 | 23 onDeviceFrame __iwer.js:6134 | 22 frame main.js:888 | 22 tick main.js:186 | 22 onAnimationFrame three.module.js:27797 | 22 onAnimationFrame three.module.js:13612 | 18 (idle) :0 | 12 getBufferSubData :0 | 12 WebGLRenderer.readRenderTargetPixelsAsync three.module.js:31328
+CHASE 50s gap 133 (own 88) +8.7: 88 frame main.js:888 | 88 tick main.js:186 | 88 onAnimationFrame three.module.js:27797 | 88 onAnimationFrame three.module.js:13612 | 88 onDeviceFrame __iwer.js:6134 | 44 WebGLRenderer.render three.module.js:29998 | 44 renderer.render stereo.js:87 | 44 render look.js:136 | 40 renderObjects three.module.js:30446
+CHASE 50s PROBLEMS 1 warning sharper: strips could not be checked
