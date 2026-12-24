@@ -31,7 +31,7 @@ const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
 export class Away {
   static of(E) { return E.away || (E.away = new Away(E)); }
-  constructor(E) { this.E = E; this.g = E.g; this.on = null; this.busy = false; this.n = 0; this.x = this.z = 0; this.log = null; this.folk = []; this.hid = []; this.keep = new Set(); this.before = new Set(); this.todo = null; this.k = 0; this.sheet = null; this.places = []; }
+  constructor(E) { this.E = E; this.g = E.g; this.on = null; this.busy = false; this.n = 0; this.x = this.z = 0; this.log = null; this.folk = []; this.hid = []; this.keep = new Set(); this.before = new Set(); this.house = []; this.todo = null; this.k = 0; this.sheet = null; this.places = []; }
   get xr() { return this.g.renderer.xr.isPresenting; }
 
   // ---------------------------------------------------------------- ahead of time
@@ -87,7 +87,7 @@ export class Away {
     const P = this.on, g = this.g, I = g.items, W = this.was, log = this.log || []; try { this.empty(); } catch (e) { console.warn('away', e); } this.unhide(); try { if (P && P.left) P.left(this); } catch (e) { console.warn('away', e); }
     if (P && I) for (const it of I.items.slice()) I.remove(it);      // (anything of the place's own; the house's is all still waiting)
     this.log = null; this.on = null; for (let i = log.length - 1; i >= 0; i--) try { log[i](); } catch (e) { console.warn('away', e); }
-    this.keep.clear(); this.before.clear(); if (!W) return; this.was = null;
+    this.keep.clear(); this.before.clear(); this.house = []; if (!W) return; this.was = null;
     this.stand1(W.x, W.z, null, W); const nav = g.room.nav;
     for (const f of this.folk) { let { x, z } = f; if (f.sat && nav) { const k = nav.nearestFree(x, z); if (k >= 0) { const c = nav.center(k); x = c.x; z = c.y; } } delete f.c.stayPut; f.c._seat = null; g.onFeet(f.c, x, z, f.yaw); } this.folk = [];
     const td = g.teddy; if (td && this.dog) { td.carriedBy = null; td.place(this.dog.x, this.dog.z); td.yaw = this.dog.yaw; td.setMode('follow'); } this.dog = null;
@@ -118,22 +118,24 @@ export class Away {
 
   // ---------------------------------------------------------------- the light. (Sandy Bay's sun is stronger out of doors than its lamp says, and its shade has a light of its own: levels/outsun.js. So the place looks the same whichever house you've come from)
   light(l) {
-    if (!l) return; const S = this.g.scene, sun = this.g.room.sun, hemis = S.children.filter(o => o.isHemisphereLight), two = hemis.length === 2, col = (c, a) => { const r = c.r, g = c.g, b = c.b; this.undo(() => c.setRGB(r, g, b)); c.setRGB(...a); };
-    for (const o of S.children) if (o.isAmbientLight) this.put(o, 'intensity', 0); for (const h of hemis) { this.put(h, 'intensity', 1); col(h.color, l.sky); col(h.groundColor, l.under); }
+    if (!l) return; const S = this.g.scene, sun = this.g.room.sun, L = []; for (const o of this.before) o.traverse(q => { if (q.isHemisphereLight || q.isAmbientLight) L.push(q); }); const hemis = L.filter(o => o.isHemisphereLight), two = hemis.length === 2, to = (o, v) => { if (o.parent) { o.parent.updateWorldMatrix(true, false); o.parent.worldToLocal(v); } o.position.copy(v); o.updateMatrixWorld(); }, col = (c, a) => { const r = c.r, g = c.g, b = c.b; this.undo(() => c.setRGB(r, g, b)); c.setRGB(...a); };
+    for (const o of L) if (o.isAmbientLight) this.put(o, 'intensity', 0); for (const h of hemis) { this.put(h, 'intensity', 1); col(h.color, l.sky); col(h.groundColor, l.under); }
     if (sun) { const a = sun.position.clone(), b = sun.target.position.clone(); this.undo(() => { sun.position.copy(a); sun.target.position.copy(b); sun.updateMatrixWorld(); sun.target.updateMatrixWorld(); }); this.put(sun, 'intensity', 1); col(sun.color, two ? l.sun.map((v, i) => v / SUNNY[i]) : l.sun);
-      const c = l.at || [0, 0]; sun.target.position.set(this.x + c[0], 1, this.z + c[1]); _v.set(...l.dir).normalize(); sun.position.copy(sun.target.position).addScaledVector(_v, 34); sun.updateMatrixWorld(); sun.target.updateMatrixWorld(); }
+      const c = l.at || [0, 0]; to(sun.target, _w.set(this.x + c[0], 1, this.z + c[1])); _v.set(...l.dir).normalize(); to(sun, _w.set(this.x + c[0], 1, this.z + c[1]).addScaledVector(_v, 34)); }      // (Tewkes Road's sun is inside the street, which is made bigger: `to`)
     if (S.fog) { const h = _c.set(l.haze ?? 0xdfeef6); col(S.fog.color, [h.r, h.g, h.b]); this.put(S.fog, 'near', 400); this.put(S.fog, 'far', 9000); } if (S.background && S.background.isColor) { const h = _c.set(l.haze ?? 0xdfeef6); col(S.background, [h.r, h.g, h.b]); }
   }
 
   // ---------------------------------------------------------------- the house isn't drawn. (Only while the picture's being made: the game itself never sees anything hidden)
   hides() {
-    const g = this.g, S = g.scene, K = this.keep, me = this; K.clear(); this.before.clear(); for (const o of S.children) this.before.add(o);
-    const mine = (x, deep = 1) => { if (!x || typeof x !== 'object') return; if (x.isObject3D) { let o = x; while (o.parent && o.parent !== S) o = o.parent; if (o.parent === S) K.add(o); return; } if (deep < 0 || x === g || x === S || x.scene === S && deep < 1) return; const list = Array.isArray(x) || x instanceof Map || x instanceof Set ? [...x.values()] : Object.values(x); if (list.length > 400) return; for (const v of list) if (v && typeof v === 'object') { if (v.isObject3D) mine(v); else if (Array.isArray(v) || v instanceof Map || v instanceof Set) mine(v, deep - 1); } };
+    const g = this.g, S = g.scene, K = this.keep, me = this; K.clear(); this.before.clear(); const street = new Set(); for (const o of S.children) { this.before.add(o); if (!o.isLight && o !== g.player.rig) o.traverse(q => { if (q.isLight) street.add(o); }); }
+    const mine = (x, deep = 1) => { if (!x || typeof x !== 'object') return; if (x.isObject3D) { let o = x; while (o.parent && o.parent !== S) o = o.parent; if (o.parent === S) K.add(street.has(o) ? x : o); return; } if (deep < 0 || x === g || x === S || x.scene === S && deep < 1) return; const list = Array.isArray(x) || x instanceof Map || x instanceof Set ? [...x.values()] : Object.values(x); if (list.length > 400) return; for (const v of list) if (v && typeof v === 'object') { if (v.isObject3D) mine(v); else if (Array.isArray(v) || v instanceof Map || v instanceof Set) mine(v, deep - 1); } };
     for (const o of S.children) if (o.isLight || o.isCamera || /^food batch$|^headset|^comfort|pop-up|^item halos|contact/.test(o.name)) K.add(o); K.add(g.player.rig); if (g.room.sun) K.add(g.room.sun.target);
-    for (const c of g.cast) { mine(c); mine(c.rag); mine(c.stick); mine(c.props); mine(c.motion); } for (const x of [g.words, g.crumbs, g.tint, g.items, g.carrier, g.teddy, g.teddy && g.teddy.body, g.teddy && g.teddy.play, g.player, g.player.reach, g.hud, this.E.pop, this.E.o.app && this.E.o.app.ui, this.E.o.zoom, g.life, g.life && g.life.habits, ...(this.E.keeps || [])]) mine(x);
+    for (const c of g.cast) { mine(c); mine(c.rag); mine(c.stick); mine(c.props); mine(c.motion); } for (const x of [g.words, g.crumbs, g.tint, g.items, g.carrier, g.teddy, g.teddy && g.teddy.body, g.teddy && g.teddy.play, g.player, g.player.reach, g.hud, this.E.pop, this.E.o.app && this.E.o.app.ui, this.E.o.zoom, g.life, g.life && g.life.habits, ...(this.E.keeps || [])]) mine(x); this.sort();
     const b0 = S.onBeforeRender, a0 = S.onAfterRender; this.put(S, 'onBeforeRender', function (...a) { b0.apply(S, a); me.hide(); }); this.put(S, 'onAfterRender', function (...a) { me.unhide(); a0.apply(S, a); });
   }
-  hide() { const H = this.hid; if (H.length) this.unhide(); if (!this.on) return; for (const o of this.g.scene.children) if (o.visible && this.before.has(o) && !this.keep.has(o)) { o.visible = false; H.push(o); } }
+  // (Tewkes Road's lights are inside the street itself, so it's the rest of the street that's hidden, thing by thing: the lights stay, the same number of them, or every shader in the game would be built again)
+  sort() { const H = this.house = [], lit = (o) => { let y = false; o.traverse(q => { if (q.isLight || this.keep.has(q)) y = true; }); return y; }, one = (o) => { if (o.isLight || this.keep.has(o)) return; if (o.children.length && lit(o)) for (const q of o.children) one(q); else H.push(o); }; for (const o of this.before) one(o); }
+  hide() { const H = this.hid; if (H.length) this.unhide(); if (!this.on) return; for (const o of this.house) if (o.visible) { o.visible = false; H.push(o); } }
   unhide() { const H = this.hid; for (const o of H) o.visible = true; H.length = 0; }
 
   // ---------------------------------------------------------------- the dark
@@ -146,6 +148,6 @@ export class Away {
     const T = this.todo; if (T && T.t !== undefined) { T.t += dt; if (T.t < OUT) this.dim(T.t / OUT); else if (T.fn) { this.dim(1); const f = T.fn; T.fn = null; T.t = OUT; f(); } else if (T.t > OUT + HOLD) { const k = 1 - (T.t - OUT - HOLD) / BACK; this.dim(Math.max(0, k)); if (k <= 0) this.todo = null; } }
     if (this.on && this.E.calm) this.home({ now: true });
   }
-  dispose() { this.home({ now: true }); if (this.sheet) { this.sheet.remove(); this.sheet = null; } this.places.length = 0; this.keep.clear(); this.before.clear(); }
+  dispose() { this.home({ now: true }); if (this.sheet) { this.sheet.remove(); this.sheet = null; } this.places.length = 0; this.keep.clear(); this.before.clear(); this.house = []; }
 }
 const _c = new THREE.Color();
