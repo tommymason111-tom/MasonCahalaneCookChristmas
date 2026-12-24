@@ -1,0 +1,9 @@
+TIPVS 11s in
+TIPVS 30s none {"drawMs":7.4,"draws":404,"tris":2235334,"updateMs":0,"worst":0.1,"k":0,"two":0,"lights":2,"softened":0}
+TIPVS 30s six {"drawMs":6.6,"draws":410,"tris":2423718,"updateMs":0.1,"worst":1.9,"k":0.99,"two":3,"lights":2,"softened":31}
+TIPVS 30s none again {"drawMs":7.6,"draws":402,"tris":2230416,"updateMs":0,"worst":0.1,"k":0,"two":0,"lights":2,"softened":0}
+TIPVS 30s six again {"drawMs":6.1,"draws":410,"tris":2423974,"updateMs":0.1,"worst":0.2,"k":0.99,"two":3,"lights":2,"softened":31}
+TIPVS 30s after {"softened":0,"root":false,"ring":false,"late":{"sofar":10,"waiting":0,"missed":["MeshStandardMaterial Mesh","MeshStandardMaterial Mesh","MeshBasicMaterial Mesh","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","MeshBasicMaterial Mesh","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite"]}}
+TIPVS 51s e0 true true [ null, null, null ]
+TIPVS 58s e6 true true [ 'lisa', 'joan', 'tommy' ]
+TIPVS 58s PROBLEMS 1 warning sharper: strips could not be checked
