@@ -1,7 +1,0 @@
-mk_iphone_tewkes 11s tommy roam: worked out here, 2938 ms, key fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
-mk_iphone_tewkes 21s karen hangry: worked out here, 2660 ms, key fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
-mk_iphone_tewkes 30s joan roam: worked out here, 2363 ms, key fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
-mk_iphone_tewkes 39s jimmy fling: worked out here, 2755 ms, key fin|map tewkes fling|165.1jb2b8e1ga78fs|a900865828.6b399e5c37.d07e221164
-mk_iphone_tewkes 48s lisa fling: worked out here, 2584 ms, key fin|map tewkes fling|165.1jb2b8e1ga78fs|a900865828.6b399e5c37.d07e221164
-mk_iphone_tewkes 48s the key is the same every time
-mk_iphone_tewkes 48s PROBLEMS 1 warning sharper: strips could not be checked
