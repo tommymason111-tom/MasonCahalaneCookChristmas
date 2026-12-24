@@ -1,5 +1,5 @@
 // park helper: the pool, start to finish, on a screen, with a sheet of pictures. (called with an open page)
-const fs = require('fs');
+const fs = require('fs'); fs.mkdirSync(process.env.WORK + '/../scw/pics', { recursive: true });
 module.exports = async (pg, log, S, name = 'plug') => {
   const r = await pg.evaluate(async () => { const T = XM.THREE, P = XM.player, D = XM.driving, K = XM.room.park, pool = K.pool, out = [], f = (n) => +(+n).toFixed(2); if (window.__draw) window.__draw.on = false; const E = D.g.extras, wait = (ms) => new Promise(r => setTimeout(r, ms));
     for (let i = 0; i < 400 && !E.by.plug; i++) await wait(100); const X = E.by.plug; if (!X) return { err: 'no plug' }; const w = pool.world(-0.2, -2.2, {}); const go = (x, z) => { P.rig.position.x += x - P.head.x; P.rig.position.z += z - P.head.z; }; const sim = (s, dt = 1 / 30) => { for (let t = 0; t < s; t += dt) XM.sim(dt); };
