@@ -1,9 +1,0 @@
-XFD 12s in
-XFD 17s extras 1
-XFD 17s == dig
-XFD 17s {"area":{"x0":6.072,"x1":9.174000000000001,"z0":-10.846,"z1":-4.9719999999999995},"wait":58,"left":14,"mode":"follow","spots":[[7.5,-6.4],[7,-6],[7.7,-6.7]]}
-XFD 22s {"st":[[0,"go/sniff",14.3],[11,"look/sniff",8.6],[0,"look/stand",8.6],[0,"go/stand",8.6],[1.9,"go/sniff",7.1],[11.1,"sniff/sniff",0.4],[12.4,"dig/sniff",0.3]],"started":["go","dig",["🐾 | Teddy's onto something! | Follow his nose..."]],"waits":11,"dug":12.4,"far":7,"end":"dig","H":[6.96,0,-8.69]}
-XFD 22s {"t":1.4,"name":"Old phone","told":["📱 | Somebody's old phone! | 47 missed calls. All from Lisa"],"top":0.65,"fromTeddy":0.28,"land":[2.04,0.01],"still":true,"after":[null,"follow",144,false]}
-XFD 23s {"names":["Lipstick 0.10","Present 0.47","Old phone 0.16","Squeaky pudding 0.12","Welly boots 0.37","Dinosaur bone 0.77","Toaster 0.31","Pirate's treasure 0.30","Game controller 0.19","Jar of nails 0.13","Enormous sprout 0.14","Screwdriver 0.25","Football 0.29","Egg timer 0.12"],"rest":[0,0,0.007,0,-0.002,-0.002,0,0.002,0,0,-0.001,0.017,-0.001,0],"n":14,"fly":0}
-XFD 26s {"clear":{"found":0,"list":15,"had":15,"n":[90,90],"held":false,"hole":false,"scene":16,"mode":"follow","st":null},"go":"go","how":[5.1],"dig":["dig",true],"mid":[null,false,"follow",false,0],"go2":"go","taken":[null,"follow",false],"go3":"go","never":[28,null,"follow"]}
-XFD 26s PROBLEMS 2 warning sharper: strips could not be checked
