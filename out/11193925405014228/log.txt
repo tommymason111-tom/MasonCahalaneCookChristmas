@@ -1,2 +1,5 @@
 ui3-insets 41s SAYS sharper: strips could not be checked
 ui3-insets 46s in tewkeshangry
+ui3-insets 79s hangry:job:pop:toast:ask:hold:hint 
+ui3-insets 80s   390x844 tr nh-gps nh-dzb hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump hint ask-yes ask-no
+ui3-insets 80s     OVER: hud-toast x hint 162x31 [16,307,374,391] [114,307,276,338]
