@@ -16,8 +16,7 @@ import { ballistic } from '../character.js';
 import { sweep } from '../sweep.js';
 import { hitWord, showHit } from './hitwords.js';
 import { fingersTo } from './handto.js';
-import { Splats } from './splats.js';
-import { front } from './moves.js';
+import { Splats, measure } from './splats.js';
 import { SAY } from './foodfight_say.js';
 import { FAMILY } from './family.js';
 
@@ -74,7 +73,7 @@ HABITS.foodfight = { dur: 1e5, hand: true, start(c, h) { h.dur = 1e5; }, end(c) 
     if (f.got > 0.001) { const w = f.got * e, la = Math.sin(t * 21) * 0.045 * f.got; aimMix(r, 'uArmR', -0.62, -0.62, 0.35, w); aimMix(r, 'lArmR', -0.55, 0.1 + la, 0.8, w); aimMix(r, 'uArmL', 0.62, -0.62, 0.35, w); aimMix(r, 'lArmL', 0.55, 0.1 - la, 0.8, w); lean += (-0.06 - lean) * f.got + la; pitch += (0.42 - pitch) * f.got; drop *= 1 - 0.8 * f.got; roll += Math.sin(t * 6) * 0.08 * f.got; }
     // something coming: right down, arms over their head
     if (f.duck > 0.001) { const w = f.duck * e; aimMix(r, 'uArmR', -0.55, 0.35, 0.75, w); aimMix(r, 'lArmR', 0.75, 0.6, -0.1, w); aimMix(r, 'uArmL', 0.55, 0.35, 0.75, w); aimMix(r, 'lArmL', -0.75, 0.6, -0.1, w); drop += (1 - drop) * f.duck; lean += (0.6 - lean) * f.duck; pitch += (0.35 - pitch) * f.duck; }
-    c.crouchK = drop * e; chestTurn(r, _X, lean * e); chestTurn(r, _Y, yaw * e); r.shiftZ = (r.shiftZ || 0) + sh * e; const x = f.head; x.yaw = turnH * e; x.pitch = pitch * e; x.roll = roll * e; c.headExtra = x;
+    if (drop > f.deep) { lean += (drop - f.deep) * 0.35; drop = f.deep; } c.crouchK = drop * e; chestTurn(r, _X, lean * e);      // (deep: as far down as what they're wearing lets them) chestTurn(r, _Y, yaw * e); r.shiftZ = (r.shiftZ || 0) + sh * e; const x = f.head; x.yaw = turnH * e; x.pitch = pitch * e; x.roll = roll * e; c.headExtra = x;
     // the fingers round it, and open as it goes
     fing.curl = f.food ? 0.62 : f.T > GO && f.wt > 0.3 ? 0.06 : 0.25; fing.thumb = f.food ? 0.5 : 0.12; fingersTo(r, 'R', fing, 0.016, f.food ? 12 : 30); } };
 // Karen: hands on her head, watching it happen to a clean floor
@@ -113,11 +112,12 @@ export class FoodFight {
     // (a bit of it a picture, so nothing stops: the shout, the big words, the pop-up, then a look at the shape of each of them, for the food to stick to)
     this.soon(() => { s.say('FOOD FIGHT!', 6); }); this.soon(() => { s.headPos(_a); const P = g.player.head; _b.subVectors(_a, P); _b.y *= 0.3; const d = _b.length(); if (d > 2.4) _b.multiplyScalar(2.4 / d); _b.add(P); _b.y = Math.max(_b.y, P.y) + 0.32; g.words.show('FOOD FIGHT!', _b, '#ffd400', 0.34, 2.2); });
     this.soon(() => g.sfx('cheer', null, 0.55)); this.soon(() => { g.hud.toast(g.vr ? 'FOOD FIGHT! Grab some food and throw it back!' : '🥧 FOOD FIGHT! Grab some food and throw it back. Mind your head!', 4); if (!this.fling) g.hud.objective('🥧 FOOD FIGHT!'); });
-    for (const c of L) this.soon(() => front(c.rag, 0, 1));
+    for (const c of L) this.size(c); for (const c of g.cast) if (!L.includes(c) && c.id !== 'joan' && c.rag.mesh) this.size(c);
     this.K = null; this.soon(() => { const k = g.who('karen'); if (k && !k.down && k.rag.mesh && (k.active || this.fling) && !k.birdPair && !(this.fling && g.modeNow().cur === k)) { this.K = this.hold(k); this.K.t = 0.8; this.K.st = 'away'; } });
     this.soon(() => { const n = g.who('joan'), H = g.life.habits; if (!n || n.down || !n.rag.mesh || this.fling) return; if (n.seated && n.life && n.life.k === 'sit') n.life.until = Math.max(n.life.until || 0, g.life.t + this.len + 25); else if (n.active && n.state === 'idle') { H.stop(n); g.life.release(n); if (g.life.goSit(n)) n.life.until = g.life.t + this.len + 40; } });
     return true;
   }
+  size(c) { if (c.rag.mesh && !measure(c.rag)) this.soon(() => this.size(c)); }      // (the shape of them, a slice at a time)
   // (one of these a picture, in turn)
   soon(fn) { this.todo.push(fn); }
   // what there is to throw: the kinds that are already lying about (nothing new to make), and one or two that always are
@@ -127,7 +127,7 @@ export class FoodFight {
 
   // ---------------- taking somebody over, and giving them back exactly as they were ----------------
   hold(c) { const H = this.g.life.habits, o = { c, active: c.active, face: c.faceYaw, t: 0 }; H.stop(c); this.g.life.release(c); c.mvNext = c.mvO = null; c.trip = null; c.waveTo = null; if (c.state === 'walk') { c.state = 'idle'; c.stateT = 0; c.path = null; c.walkGoal = null; } c.active = false; c.life = { k: 'fight', until: 0 }; c.habitT = 1e4; return o; }
-  take(c, i) { const f = this.hold(c), A = ARM[c.id]; Object.assign(f, { st: 'go', spot: null, food: null, wait: 0, T: 0, wt: 0, low: 0, reach: 0, rx: 0, ry: 0, cheer: 0, cheerT: 0, got: 0, gotT: 0, duck: 0, duckT: 0, ph: i * 1.7, head: { yaw: 0, pitch: 0, roll: 0 }, aim: v3(), to: null, throws: 0, hide: 0, skill: A[0], quick: A[1], joinT: 0.35 + i * rnd(0.25, 0.5), t: 0, blind: 0, lastTo: null, by: null, byT: 0 }); c.startleT = 1e9; return f; }
+  take(c, i) { const f = this.hold(c), A = ARM[c.id]; Object.assign(f, { st: 'go', spot: null, food: null, wait: 0, T: 0, wt: 0, low: 0, reach: 0, rx: 0, ry: 0, cheer: 0, cheerT: 0, got: 0, gotT: 0, duck: 0, duckT: 0, ph: i * 1.7, head: { yaw: 0, pitch: 0, roll: 0 }, aim: v3(), to: null, throws: 0, hide: 0, deep: c.id === 'sophie' ? 0.36 : 1, skill: A[0], quick: A[1], joinT: 0.35 + i * rnd(0.25, 0.5), t: 0, blind: 0, lastTo: null, by: null, byT: 0 }); c.startleT = 1e9; return f; }
   give(o, hard) {
     const c = o.c, H = this.g.life && this.g.life.habits; if (o.food) this.drop(o, hard); c.startleT = 0; c.habitT = rnd(5, 12); c.crouchK = 0; c.lookAt = null; c.lookPri = 0; c.lookUntil = 0; c.waveCool = Math.max(c.waveCool || 0, c.t + 10);
     // (the pose let go of over half a second, not dropped)
@@ -168,7 +168,7 @@ export class FoodFight {
     const g = this.g, p = f.c.rag.root, y = f.c.rag.rootFloor() + f.c.rag.height * 0.98, P = g.player.head, nan = g.who('joan'), n = nan && nan.rag.root; let tot = 0; const L = TG; L.length = 0;
     const past = (x, z) => { if (!n) return false; const dx = x - p.x, dz = z - p.z, l = dx * dx + dz * dz || 1, k = clamp(((n.x - p.x) * dx + (n.z - p.z) * dz) / l, 0, 1.25); return Math.hypot(p.x + dx * k - n.x, p.z + dz * k - n.z) < 0.75; };
     const add = (who, x, h, z, w) => { const d = Math.hypot(x - p.x, z - p.z); if (d > 9.5 || d < 0.8 || past(x, z) || !this.sees(p.x, y, p.z, x, h, z)) return; if (d < 1.4) w *= 0.4; if (f.lastTo === who) w *= 0.55; if (f.by === who && f.byT > 0) w *= 2.4; tot += w; L.push([who, w]); };
-    if (g.me !== 'joan') add('me', P.x, P.y - 0.2, P.z, 1.25);
+    if (g.me !== 'joan') add('me', P.x, P.y - 0.2, P.z, this.t - (this.hitT || -9) < 2.5 ? 0.35 : 1.1);      // (a breather, when you've just had one)
     for (const q of this.F) { if (q === f || q.c.down || q.c.rag.mode !== 'anim' || q.gotT > 0.4) continue; const r = q.c.rag; add(q.c.id, r.root.x, r.rootFloor() + r.height * 0.85, r.root.z, 0.5); }
     let x = Math.random() * tot; for (const q of L) if ((x -= q[1]) <= 0) return q[0]; return null; }
   // where they are just now: about the chest
@@ -192,7 +192,7 @@ export class FoodFight {
   splash(it, c) { const g = this.g; g.crumbs.burst(it.pos, COL[it.type] || COL.roastie, 16, 1.5); const w = hitWord('light', it.type); if (Math.random() < 0.5) { w.text = 'SPLAT!'; } g.sfx('splat', it.pos, 0.7); const at = it.pos.clone().add(_up); this.soon(() => showHit(g.words, w, at, c.id)); }
   // you: a splat, a buzz, and a bit of it at the edge of your view for a moment
   hitYou(q) {
-    const it = q.it, g = this.g, p = g.player; q.hit = true; this.soon(() => this.point(q.by, 'me')); g.sfx('splat', null, 0.9); if (g.renderer.xr.isPresenting) for (const h of p.hands) h.pulse && h.pulse(0.55, 70); p.shake && p.shake(0.3);
+    const it = q.it, g = this.g, p = g.player; q.hit = true; this.hitT = this.t; this.soon(() => this.point(q.by, 'me')); g.sfx('splat', null, 0.9); if (g.renderer.xr.isPresenting) for (const h of p.hands) h.pulse && h.pulse(0.55, 70); p.shake && p.shake(0.3);
     _b.copy(p.fwd); _b.y = 0; _b.normalize(); const s = (it.vel.x * _b.z - it.vel.z * _b.x) > 0 ? -1 : 1; this.bits.view(COL[it.type] || COL.roastie, s); it.vel.multiplyScalar(-0.25); it.vel.y = -1.6; if (q.f && this.F.includes(q.f) && q.f.st !== 'throw') { q.f.cheerT = rnd(0.8, 1.1); if (Math.random() < 0.6) this.soon(() => this.say(q.f.c, 'got')); } }
 
   // ---------------- a picture's worth ----------------
@@ -205,7 +205,7 @@ export class FoodFight {
     if (this.was && dt > 0) { const k = 1 - Math.exp(-dt * 8); this.v.x += (clamp((P.x - this.was.x) / dt, -6, 6) - this.v.x) * k; this.v.z += (clamp((P.z - this.was.z) / dt, -6, 6) - this.v.z) * k; } (this.was || (this.was = v3())).copy(P);
     this.sayT -= dt; this.busyT -= dt; this.looked = false; const T = this.t - this.t0;
     if (this.phase === 'on') { let far = 1e9; for (const f of this.F) far = Math.min(far, Math.hypot(f.c.rag.root.x - P.x, f.c.rag.root.z - P.z)); this.farT = far > 11 ? this.farT + dt : 0; if (T > this.len || this.farT > 4 && T > 9 || !this.F.length) this.wind();
-      if (this.F.length < 3 && T < this.len - 12 && (this.joinT -= dt) <= 0) { this.joinT = 2; const c = this.who(1)[0]; if (c) { this.F.push(this.take(c, 0)); this.soon(() => front(c.rag, 0, 1)); } } }      // (somebody else comes to see what the noise is, and joins in)
+      if (this.F.length < 3 && T < this.len - 12 && (this.joinT -= dt) <= 0) { this.joinT = 2; const c = this.who(1)[0]; if (c) { this.F.push(this.take(c, 0)); } } }      // (somebody else comes to see what the noise is, and joins in)
     for (let i = this.F.length - 1; i >= 0; i--) { const f = this.F[i]; if (this.fling && f.c === g.modeNow().cur) { this.give(f); this.F.splice(i, 1); continue; } this.one(f, dt); }
     this.flying(dt); if (this.K) this.karen(this.K, dt); if (this.phase === 'on') { this.nan(dt); this.watchers(dt); } this.nanFood(dt);
     if (this.phase === 'end' && T > this.endAt) this.over();
