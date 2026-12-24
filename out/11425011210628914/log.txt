@@ -1,4 +1,0 @@
-ck-snow 64s ready true cops true in 30592 ms
-ck-snow 65s {"found":0,"of":0,"out":[]}
-ck-snow 65s PROBLEMS 2 warning sharper: strips could not be checked
-   none found
