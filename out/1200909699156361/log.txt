@@ -12,3 +12,4 @@ p20pc 561s 9 tewkes geo 315 tex 170 prog 140 heap 50.3 left from before 0 (forgo
 p20pc 621s 10 sandybay geo 276 tex 173 prog 144 heap 67.7 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 152 + 3)
 p20pc 677s 11 tewkes geo 315 tex 170 prog 140 heap 51.6 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 150 + 2)
 p20pc 737s 12 sandybay geo 276 tex 173 prog 144 heap 69.0 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 152 + 3)
+p20pc 795s 13 tewkes geo 317 tex 170 prog 140 heap 59.2 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 150 + 2)
