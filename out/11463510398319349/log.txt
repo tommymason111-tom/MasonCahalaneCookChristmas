@@ -1,0 +1,60 @@
+ab-quest 29s old in
+ab-quest 53s new in
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 69s ERR TypeError: Cannot read properties of null (reading '0')
+    at onDeviceFrame (http://localhost:38621/__iwer.js:6192:57)
+ab-quest 106s park {"old":{"x":0,"z":9.5,"npc":["len"],"cast":8,"bar":"away","tris":0,"calls":0},"new":{"x":0,"z":9.5,"npc":["hettie"],"cast":8,"bar":"away","tris":0,"calls":0}}
+ab-quest 116s FAILED page.evaluate: Target crashed 
+ab-quest 116s PROBLEMS 169 PAGEERR Cannot read properties of null (reading '0')
+   warning [.WebGL-0x3714029b1a00] GL_INVALID_VALUE: glTexSubImage3DRobustANGLE: Offset overflows texture dimensions.
+   warning WebGL: INVALID_OPERATION: bindTexture: object does not belong to this context
+   warning WebGL: INVALID_OPERATION: texSubImage3D: no texture bound to target
+   warning WebGL: INVALID_OPERATION: generateMipmap: no texture bound to target
+   warning WebGL: INVALID_OPERATION: delete: object does not belong to this context
+   warning WebGL: INVALID_OPERATION: deleteVertexArray: object does not belong to this context
+   warning WebGL: INVALID_VALUE: texSubImage2D: The source data has been detached.
