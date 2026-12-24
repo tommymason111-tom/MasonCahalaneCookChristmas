@@ -1,1 +1,25 @@
 poolphl 30s {"me":true,"view":true,"d":0.582500000000004,"button":true}
+poolphl 36s pic 0_near
+poolphl 37s down {"on":true,"mine":true,"mode":"hand","yaw":"-0.053","hit":0}
+poolphl 38s pic 1_aim
+poolphl 41s 80 px quickly turns -7.05 deg; 20 px slowly 0.32
+poolphl 42s pic 2_spin
+poolphl 42s spin {"s":"0.19","t":"-0.80"}
+poolphl 42s shade gone true
+poolphl 45s pic 3_above
+poolphl 45s tapped a ball: aims at it {"yaw":"0.024","to":"0.024","shut":true}
+poolphl 46s pulled {"pow":"1.00"}
+poolphl 48s pic 4_pulled
+poolphl 48s let go {"moving":true,"v":"4.32"}
+poolphl 50s pic 5_break
+poolphl 55s shot {"by":"me","first":"red","potted":[],"ids":[],"white":true,"cushion":11,"off":[],"time":4.850000000000058}
+poolphl 55s after {"still":true,"mine":true,"yaw":"2.31","fresh":false}
+poolphl 61s pic 6_next
+poolphl 62s their go {"pow":true,"can":false,"strike":false}
+poolphl 63s pic 7_theirs
+poolphl 63s the white moved from 0.000,-0.579 ["0.181","-0.548"]
+poolphl 65s pic 8_hand
+poolphl 65s back {"on":false,"mode":"rest","cls":"ready flat playing ui-grabmode ui-noeat ui-nothrow","near":0.05,"pos":[0,1.57,0]}
+poolphl 67s pic 9_back
+poolphl 67s page errors 0
+poolphl 67s no errors
