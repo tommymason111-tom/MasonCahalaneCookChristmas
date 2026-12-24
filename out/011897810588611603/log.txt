@@ -25,3 +25,6 @@ mph 47s towel before {"do":"🧽 WIPE THE BAR","at":"118,357,193,52","act":"🍸
 mph 56s towel after {"do":"🧽 WIPE THE BAR","at":"118,357,193,52","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 13
 mph 58s bell before {"do":"🔔 RING THE BELL","at":"117,357,196,52","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1}
 mph 58s bell after {"do":"🔔 RING THE BELL","at":"122,358,186,49","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 11
+mph 60s handles {"arms":[32,32],"near":true}
+mph 61s away and back [["here",true,49],"here",true,49,"🌀 WHIZZ THE BLENDER"]
+mph 61s PROBLEMS 1 warning sharper: strips could not be checked
