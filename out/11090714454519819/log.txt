@@ -1,0 +1,29 @@
+tear 1s CON Failed to load resource: the server responded with a status of 404 (Not Found)
+tear 10s CON THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+tear 11s 
+potts down span -0.31,0.35: 0
+potts back span -0.41,0.44: 0
+potts fwd span -0.29,0.31: 0
+potts up span -0.45,0.47: 0
+potts out span -0.78,0.79: 0
+mensah down span -0.39,0.35: 0
+mensah back span -0.50,0.47: 0
+mensah fwd span -0.36,0.33: 0
+mensah up span -0.53,0.51: 0
+mensah out span -0.90,0.88: 0
+rao down span -0.28,0.30: 0
+rao back span -0.37,0.39: 0
+rao fwd span -0.25,0.26: 0
+rao up span -0.40,0.41: 0
+rao out span -0.71,0.71: 0
+small down span -0.29,0.26: 0
+small back span -0.37,0.35: 0
+small fwd span -0.26,0.23: 0
+small up span -0.40,0.38: 0
+small out span -0.69,0.67: 0
+tan down span -0.31,0.35: 0
+tan back span -0.42,0.45: 0
+tan fwd span -0.30,0.32: 0
+tan up span -0.46,0.48: 0
+tan out span -0.79,0.80: 0
+tear 11s no errors
