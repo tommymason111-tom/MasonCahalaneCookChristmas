@@ -1,0 +1,6 @@
+TIPVS 16s in
+TIPVS 37s none {"drawMs":6.9,"draws":412,"tris":2244614,"updateMs":0,"worst":0.1,"k":0,"two":0,"lights":2,"softened":0}
+TIPVS 37s six {"drawMs":9.3,"draws":420,"tris":2433258,"updateMs":0.1,"worst":5,"k":0.99,"two":3,"lights":2,"softened":33}
+TIPVS 37s none again {"drawMs":9.4,"draws":408,"tris":2239020,"updateMs":0,"worst":0.1,"k":0,"two":0,"lights":2,"softened":0}
+TIPVS 37s six again {"drawMs":7.6,"draws":420,"tris":2433254,"updateMs":0.1,"worst":0.8,"k":0.99,"two":3,"lights":2,"softened":31}
+TIPVS 37s after {"softened":0,"root":false,"ring":false,"late":{"sofar":11,"waiting":0,"missed":["MeshStandardMaterial Mesh","MeshStandardMaterial Mesh","MeshBasicMaterial Mesh","MeshBasicMaterial Mesh","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite"]}}
