@@ -1,0 +1,11 @@
+pool 35s open
+pool 36s CON sharper: strips could not be checked
+pool 37s CON scooter TypeError: Cannot read properties of undefined (reading 'deg')
+    at Scooter.point (http://localhost:32841/js/xmas/drive.js?v=13749dd4dd:70:69)
+    at Driving.leave (http://localhost:32841/js/xmas/drive.js?v=13749dd4dd:156:142)
+    at Scooters.bring (http://localhost:32841/js/xmas/extras/scooter.js?v=d9c99668e3:94:271)
+pool 65s PLUG stood -1.3 0.27 word DIVE wet true pu 0.55 btn DIVE choc afloat 1 -0.09 dive eye -0.71 blue true phase drain lift 0 level -1.2 pu 0.96 choc -1.2  up up -1.3 wet false choc 1.51  0 hello coins 9 coin heights 1.64,1.64,1.64,1.64 end  level -0.1 word DIVE afloat 0 on 0 coins 1.64,1.64,1.64 stopped from drain,-0.37 ->  -0.1 sheet -0.1 true lift 0 octo false plug y -1.3 coins 0 items 1 word DIVE mid dive lift 0 eye 0.27
+pool 65s PROBLEMS 3 warning sharper: strips could not be checked
+   warning scooter TypeError: Cannot read properties of undefined (reading 'deg')
+    at Scooter.point (http://localhost:32841/js/xmas/drive.js?v=13749dd4dd:70:69)
+    at Driving.leave (http://localhost:32841/js/xmas/drive.js?v=137
