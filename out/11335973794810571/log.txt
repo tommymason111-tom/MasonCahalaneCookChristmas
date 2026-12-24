@@ -1,0 +1,4 @@
+wheel 32s in [true,{"man":false,"turn":0,"rim":0,"st":0,"v":0,"holds":"","horns":0},"card",true,"a"]
+wheel 35s automatic: stick [{"man":false,"turn":0.53,"rim":0.53,"st":0.202,"v":4.55,"holds":"","horns":0},{"man":false,"turn":0,"rim":0,"st":0,"v":0,"holds":"","horns":1},"horn",1,"rim=st*2.6",true,"card gone",true]
+wheel 36s automatic: squeezing the rim does nothing [{"man":false,"turn":0,"rim":0,"st":0,"v":0,"holds":"","horns":1},["Want to steer with the wheel? Press MANUAL, on your right"]]
+wheel 39s switch by touch (right hand) → manual [0,{"man":true,"turn":0,"rim":0,"st":0,"v":0,"holds":"","horns":1},"manual","m",true]
