@@ -1,0 +1,9 @@
+SW 25s swing seats -0.82,-16.69 h0.452 | -0.82,-16.03 h0.452 | -0.82,-15.37 h0.452 | 2.81,-9.46 h0.585 | 2.81,-8.69 h0.585
+SW 25s joan SAT bob -0.217 shift 0.105 uLegL len 0.345 lLegL len 0.410
+SW 25s sophie SAT bob -0.249 shift 0.067 uLegL len 0.367 lLegL len 0.412
+SW 25s jimmy SAT bob -0.291 shift 0.082 uLegL len 0.334 lLegL len 0.516
+SW 25s karen SAT bob -0.269 shift 0.079 uLegL len 0.334 lLegL len 0.451
+SW 25s michael SAT bob -0.243 shift 0.085 uLegL len 0.337 lLegL len 0.467
+SW 25s lisa SAT bob -0.311 shift 0.010 uLegL len 0.400 lLegL len 0.472
+SW 25s 8 pictures
+SW 25s no errors
