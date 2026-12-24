@@ -1,2 +1,0 @@
-cost-quest-t 98s lounge drawing (ms: middle, mean of quickest 90%) off 8.20 8.123 | on 7.00 6.934 | moving it on 3.30 3.238 [null,0,362]
-cost-quest-t 98s no errors
