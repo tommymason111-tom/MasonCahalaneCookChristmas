@@ -1,0 +1,6 @@
+VO_is3 21s visit 1: ready at 7135 ms, pressed 1175 ms on, everybody in at 2174 (from the press), sent before ready 86 MB, between ready and the press 12 MB, in the 12 s after 73 MB, longest step 118 ms, over 60: 3, longest task 146
+VO_is3 21s    +54 ms: 118 ms step, sent nothing big
+VO_is3 21s    +4106 ms: 63 ms step, sent nothing big
+VO_is3 21s    +6966 ms: 65 ms step, sent nothing big
+VO_is3 21s    came in, after the press: lisa -0.5, joan -0.2, charli 0.3, karen 0.5, paul 0.9, michael 1.3, sophie 1.7, jimmy 2.0
+VO_is3 21s    marks {"photos":3611,"ready":7135,"family":7209,"in-lisa":7211,"in-joan":7710,"in-charli":8142,"in-karen":8567,"in-paul":8791,"in-michael":9195,"in-sophie":9601,"in-jimmy":9968,"photos-late":10294,"details":10477,"all-in":10484}
