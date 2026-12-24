@@ -1,8 +1,0 @@
-pgK_fling 41s 
-MODE  fling PLAY POOL there false
-pressed it: card true Two of us, taking turns|Just knocking about playing false view false
-two: Charli|Karen|Paul|Lisa|Michael|Sophie|Jimmy|Nan|Somebody else
-on true Tommy,Lisa st you my shots 5 st you turn 0 hud says GRAB Lisa! (1 of 8)
-stopped false 
-pgK_fling 41s page errors 0
-pgK_fling 41s PROBLEMS 1 warning sharper: strips could not be checked

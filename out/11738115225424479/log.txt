@@ -1,3 +1,368 @@
 pgG 25s {"game":true,"hooked":true,"d":"1.15","button":false,"npc":[]}
 pgG 26s SAYS sharper: strips could not be checked
 pgG 26s card ["Who are you playing?","","Lisa","Nan","Charli","Karen","Paul","Michael","Sophie","Jimmy","Two of us, taking turns","Just knocking about"]
+pgG 101s 0s TOAST Karen's on the way over. You break!
+0s    karen rest 15.40,1.80 want 7.30,10.00
+0s OBJ You break. Hit it hard!
+7s karen SAYS Let me just wipe the table down. There.
+7s SHOT me first yellow potted - 
+7s TOAST Karen's go.
+7s   turn 1 shots 1 cols / left {"red":7,"yellow":7} win 
+8s OBJ Karen's go.
+8s    karen walk 7.54,10.09 want 4.64,9.90
+12s    karen aim 4.64,9.90 want 4.64,9.90
+15s    karen stood 4.64,9.90 want 4.64,9.90
+16s SHOT karen first yellow potted - 
+16s TOAST Your go.
+16s   turn 0 shots 1 cols / left {"red":7,"yellow":7} win 
+16s    karen rest 4.64,9.90 want 4.64,9.90
+16s karen SAYS Who's got chalk on this cushion?
+17s OBJ Your go. Pot a red or a yellow.
+20s SHOT me first yellow potted - 
+20s TOAST Karen's go.
+20s   turn 1 shots 1 cols / left {"red":7,"yellow":7} win 
+21s OBJ Karen's go.
+22s    karen walk 5.27,8.29 want 4.51,10.83
+24s    karen aim 4.51,10.80 want 4.51,10.83
+29s    karen stood 4.50,10.94 want 4.51,10.83
+30s SHOT karen first yellow potted yellow 
+30s TOAST Karen's yellows! So you're reds. Karen's go, still.
+30s   turn 1 shots 1 cols red/yellow left {"red":7,"yellow":6} win 
+32s OBJ Karen's go: yellows, 6 left.
+33s    karen walk 4.50,10.94 want 6.41,11.01
+36s    karen aim 6.41,11.01 want 6.41,11.01
+40s    karen stood 6.41,11.01 want 6.41,11.01
+41s SHOT karen first yellow potted - 
+41s TOAST Your go.
+41s   turn 0 shots 1 cols red/yellow left {"red":7,"yellow":6} win 
+41s    karen rest 6.41,11.01 want 6.41,11.01
+42s karen SAYS Well, that's left it untidy.
+42s OBJ Your go. You're reds, 7 left.
+49s SHOT me first red potted - 
+49s TOAST Karen's go.
+49s   turn 1 shots 1 cols red/yellow left {"red":7,"yellow":6} win 
+50s OBJ Karen's go: yellows, 6 left.
+51s    karen walk 6.88,11.70 want 4.64,9.79
+54s    karen aim 4.64,9.79 want 4.64,9.79
+58s    karen stood 4.64,9.79 want 4.64,9.79
+58s SHOT karen first yellow potted yellow 
+58s TOAST Karen pots one. Karen goes again.
+58s   turn 1 shots 1 cols red/yellow left {"red":7,"yellow":5} win 
+58s karen SAYS Lovely. Nice and tidy.
+59s OBJ Karen's go: yellows, 5 left.
+60s    karen walk 4.64,9.79 want 4.62,11.49
+62s    karen aim 4.62,11.49 want 4.62,11.49
+65s    karen stood 4.62,11.49 want 4.62,11.49
+68s SHOT karen first red potted - 
+68s TOAST Foul! Karen hit a red first. You get two shots.
+68s   turn 0 shots 2 cols red/yellow left {"red":7,"yellow":5} win 
+68s    karen rest 4.62,11.49 want 4.62,11.49
+68s karen SAYS Oh, sorry! Two to you.
+70s OBJ Your go. You're reds, 7 left. Two shots.
+72s SHOT me first red potted red 
+72s TOAST Good pot! Another shot.
+72s   turn 0 shots 2 cols red/yellow left {"red":6,"yellow":5} win 
+73s OBJ Your go. You're reds, 6 left. Two shots.
+74s SHOT me first red potted red 
+74s TOAST Good pot! Another shot.
+74s   turn 0 shots 2 cols red/yellow left {"red":5,"yellow":5} win 
+75s OBJ Your go. You're reds, 5 left. Two shots.
+75s karen SAYS survey
+78s SHOT me first red potted - 
+78s TOAST One more shot.
+78s   turn 0 shots 1 cols red/yellow left {"red":5,"yellow":5} win 
+79s OBJ Your go. You're reds, 5 left.
+83s SHOT me first red potted - WHITE IN
+83s TOAST Foul! The white went in. Karen gets two shots.
+83s   turn 1 shots 2 cols red/yellow left {"red":5,"yellow":5} win 
+83s karen SAYS Two? Ooh, thank you.
+85s OBJ Karen's go: yellows, 5 left. Two shots.
+86s    karen walk 4.95,12.28 want 6.42,9.42
+89s    karen aim 6.42,9.42 want 6.42,9.42
+92s    karen stood 6.42,9.42 want 6.42,9.42
+94s karen SAYS clean
+95s SHOT karen first yellow potted yellow 
+95s TOAST Karen pots one. Karen goes again.
+95s   turn 1 shots 2 cols red/yellow left {"red":5,"yellow":4} win 
+96s karen SAYS Straight in, no mess.
+96s OBJ Karen's go: yellows, 4 left. Two shots.
+97s    karen walk 6.42,9.42 want 4.88,9.20
+123s    karen rest 4.64,9.20 want 4.88,9.20
+126s SHOT karen first yellow potted - WHITE IN
+126s TOAST Foul! The white went in. You get two shots.
+126s   turn 0 shots 2 cols red/yellow left {"red":5,"yellow":4} win 
+126s LONG them 28.8 rest
+126s karen SAYS Oh, sorry! Two to you.
+128s OBJ Your go. You're reds, 5 left. Two shots. Move the white if you like: behind the line.
+128s white put down 0.17 -0.57
+132s SHOT me first red potted red 
+132s TOAST Good pot! Another shot.
+132s   turn 0 shots 2 cols red/yellow left {"red":4,"yellow":4} win 
+133s OBJ Your go. You're reds, 4 left. Two shots.
+136s SHOT me first red potted - 
+136s TOAST One more shot.
+136s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+136s OBJ Your go. You're reds, 4 left.
+139s karen SAYS plump
+141s SHOT me first red potted red 
+141s TOAST Good pot! Another shot.
+141s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":4} win 
+141s OBJ Your go. You're reds, 3 left.
+145s SHOT me first red potted - 
+145s TOAST Karen's go.
+145s   turn 1 shots 1 cols red/yellow left {"red":3,"yellow":4} win 
+146s OBJ Karen's go: yellows, 4 left.
+155s SHOT karen first yellow potted - 
+155s TOAST Your go.
+155s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":4} win 
+156s OBJ Your go. You're reds, 3 left.
+161s SHOT me first red potted - 
+161s TOAST Karen's go.
+161s   turn 1 shots 1 cols red/yellow left {"red":3,"yellow":4} win 
+162s OBJ Karen's go: yellows, 4 left.
+169s SHOT karen first yellow potted - WHITE IN
+169s TOAST Foul! The white went in. You get two shots.
+169s   turn 0 shots 2 cols red/yellow left {"red":3,"yellow":4} win 
+171s OBJ Your go. You're reds, 3 left. Two shots. Move the white if you like: behind the line.
+172s white put down -0.11 -0.58
+177s SHOT me first red potted red 
+177s TOAST Good pot! Another shot.
+177s   turn 0 shots 2 cols red/yellow left {"red":2,"yellow":4} win 
+178s OBJ Your go. You're reds, 2 left. Two shots.
+184s SHOT me first red potted red 
+184s TOAST Good pot! Another shot.
+184s   turn 0 shots 2 cols red/yellow left {"red":1,"yellow":4} win 
+184s karen SAYS That was ever so neat.
+184s OBJ Your go. You're reds, 1 left. Two shots.
+187s SHOT me first red potted - 
+187s TOAST One more shot.
+187s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":4} win 
+187s OBJ Your go. You're reds, 1 left.
+190s SHOT me first red potted - 
+190s TOAST Karen's go.
+190s   turn 1 shots 1 cols red/yellow left {"red":1,"yellow":4} win 
+191s OBJ Karen's go: yellows, 4 left.
+198s SHOT karen first yellow potted yellow 
+198s TOAST Karen pots one. Karen goes again.
+198s   turn 1 shots 1 cols red/yellow left {"red":1,"yellow":3} win 
+199s karen SAYS Lovely. Nice and tidy.
+200s OBJ Karen's go: yellows, 3 left.
+210s SHOT karen first yellow potted - 
+210s TOAST Your go.
+210s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":3} win 
+211s OBJ Your go. You're reds, 1 left.
+214s SHOT me first red potted - 
+214s TOAST Karen's go.
+214s   turn 1 shots 1 cols red/yellow left {"red":1,"yellow":3} win 
+215s OBJ Karen's go: yellows, 3 left.
+228s SHOT karen first yellow potted - WHITE IN
+228s TOAST Foul! The white went in. You get two shots.
+228s   turn 0 shots 2 cols red/yellow left {"red":1,"yellow":3} win 
+228s karen SAYS Oh, sorry! Two to you.
+230s OBJ Your go. You're reds, 1 left. Two shots. Move the white if you like: behind the line.
+230s white put down 0.05 -0.72
+231s SHOT me first red potted red 
+231s TOAST Just the black now! Pot it to win.
+231s   turn 0 shots 2 cols red/yellow left {"red":0,"yellow":3} win 
+231s karen SAYS Oh, well done you!
+232s OBJ Your go. Pot the black to win! Two shots.
+235s SHOT me first black potted - 
+235s TOAST One more shot.
+235s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":3} win 
+236s OBJ Your go. Pot the black to win!
+239s SHOT me first black potted black 
+239s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":3} win 0
+239s TOAST You win! You potted the black. Get in!
+239s OBJ 
+239s karen SAYS clean
+240s karen SAYS Well played. Now put your chalk away.
+243s OBJ Karen breaks.
+254s SHOT karen first red potted - 
+254s TOAST Your go.
+254s   turn 0 shots 1 cols / left {"red":7,"yellow":7} win 
+255s OBJ Your go. Pot a red or a yellow.
+259s SHOT me first yellow potted yellow 
+259s TOAST You're yellows! Another shot. Pot the rest of your yellows, then the black.
+259s   turn 0 shots 1 cols yellow/red left {"red":7,"yellow":6} win 
+260s karen SAYS Oh, well done you!
+261s OBJ Your go. You're yellows, 6 left.
+263s SHOT me first yellow potted yellow 
+263s TOAST Good pot! Another shot.
+263s   turn 0 shots 1 cols yellow/red left {"red":7,"yellow":5} win 
+264s OBJ Your go. You're yellows, 5 left.
+270s SHOT me first yellow potted - 
+270s TOAST Karen's go.
+270s   turn 1 shots 1 cols yellow/red left {"red":7,"yellow":5} win 
+271s OBJ Karen's go: reds, 7 left.
+281s SHOT karen first red potted - 
+281s TOAST Your go.
+281s   turn 0 shots 1 cols yellow/red left {"red":7,"yellow":5} win 
+282s karen SAYS Who's got chalk on this cushion?
+282s OBJ Your go. You're yellows, 5 left.
+287s SHOT me first yellow potted - 
+287s TOAST Karen's go.
+287s   turn 1 shots 1 cols yellow/red left {"red":7,"yellow":5} win 
+288s OBJ Karen's go: reds, 7 left.
+297s SHOT karen first red potted - 
+297s TOAST Your go.
+297s   turn 0 shots 1 cols yellow/red left {"red":7,"yellow":5} win 
+297s karen SAYS Well, that's left it untidy.
+298s OBJ Your go. You're yellows, 5 left.
+302s SHOT me first red potted - 
+302s TOAST Foul! You hit a red first. Karen gets two shots.
+302s   turn 1 shots 2 cols yellow/red left {"red":7,"yellow":5} win 
+303s karen SAYS Two? Ooh, thank you.
+304s OBJ Karen's go: reds, 7 left. Two shots.
+312s SHOT karen first red potted red 
+312s TOAST Karen pots one. Karen goes again.
+312s   turn 1 shots 2 cols yellow/red left {"red":6,"yellow":5} win 
+313s OBJ Karen's go: reds, 6 left. Two shots.
+324s SHOT karen first red potted - 
+324s TOAST Karen has one more shot.
+324s   turn 1 shots 1 cols yellow/red left {"red":6,"yellow":5} win 
+325s karen SAYS Who's got chalk on this cushion?
+326s OBJ Karen's go: reds, 6 left.
+336s SHOT karen first  potted - 
+336s TOAST Foul! Karen didn't hit anything. You get two shots.
+336s   turn 0 shots 2 cols yellow/red left {"red":6,"yellow":5} win 
+336s karen SAYS Oh, sorry! Two to you.
+338s OBJ Your go. You're yellows, 5 left. Two shots.
+340s SHOT me first yellow potted yellow 
+340s TOAST Good pot! Another shot.
+340s   turn 0 shots 2 cols yellow/red left {"red":6,"yellow":4} win 
+340s OBJ Your go. You're yellows, 4 left. Two shots.
+344s SHOT me first yellow potted - 
+344s TOAST One more shot.
+344s   turn 0 shots 1 cols yellow/red left {"red":6,"yellow":4} win 
+345s OBJ Your go. You're yellows, 4 left.
+345s karen SAYS plump
+350s SHOT me first yellow potted yellow 
+350s TOAST Good pot! Another shot.
+350s   turn 0 shots 1 cols yellow/red left {"red":6,"yellow":3} win 
+350s OBJ Your go. You're yellows, 3 left.
+354s SHOT me first yellow potted - 
+354s TOAST Karen's go.
+354s   turn 1 shots 1 cols yellow/red left {"red":6,"yellow":3} win 
+355s OBJ Karen's go: reds, 6 left.
+364s SHOT karen first red potted red 
+364s TOAST Karen pots one. Karen goes again.
+364s   turn 1 shots 1 cols yellow/red left {"red":5,"yellow":3} win 
+364s karen SAYS Straight in, no mess.
+365s OBJ Karen's go: reds, 5 left.
+375s SHOT karen first yellow potted - 
+375s TOAST Foul! Karen hit a yellow first. You get two shots.
+375s   turn 0 shots 2 cols yellow/red left {"red":5,"yellow":3} win 
+375s karen SAYS Oh, sorry! Two to you.
+377s OBJ Your go. You're yellows, 3 left. Two shots.
+380s SHOT me first yellow potted - 
+380s TOAST One more shot.
+380s   turn 0 shots 1 cols yellow/red left {"red":5,"yellow":3} win 
+380s OBJ Your go. You're yellows, 3 left.
+385s SHOT me first yellow potted - 
+385s TOAST Karen's go.
+385s   turn 1 shots 1 cols yellow/red left {"red":5,"yellow":3} win 
+386s OBJ Karen's go: reds, 5 left.
+395s SHOT karen first red potted red 
+395s TOAST Karen pots one. Karen goes again.
+395s   turn 1 shots 1 cols yellow/red left {"red":4,"yellow":3} win 
+395s karen SAYS Straight in, no mess.
+396s OBJ Karen's go: reds, 4 left.
+405s SHOT karen first red potted - 
+405s TOAST Your go.
+405s   turn 0 shots 1 cols yellow/red left {"red":4,"yellow":3} win 
+405s karen SAYS Who's got chalk on this cushion?
+406s OBJ Your go. You're yellows, 3 left.
+412s SHOT me first yellow potted yellow 
+412s TOAST Good pot! Another shot.
+412s   turn 0 shots 1 cols yellow/red left {"red":4,"yellow":2} win 
+412s karen SAYS dust
+412s OBJ Your go. You're yellows, 2 left.
+418s SHOT me first black potted - 
+418s TOAST Foul! You hit the black first. Karen gets two shots.
+418s   turn 1 shots 2 cols yellow/red left {"red":4,"yellow":2} win 
+420s OBJ Karen's go: reds, 4 left. Two shots.
+427s SHOT karen first red potted red 
+427s TOAST Karen pots one. Karen goes again.
+427s   turn 1 shots 2 cols yellow/red left {"red":3,"yellow":2} win 
+427s karen SAYS Straight in, no mess.
+428s OBJ Karen's go: reds, 3 left. Two shots.
+438s SHOT karen first red potted - 
+438s TOAST Karen has one more shot.
+438s   turn 1 shots 1 cols yellow/red left {"red":3,"yellow":2} win 
+439s karen SAYS Who's got chalk on this cushion?
+440s OBJ Karen's go: reds, 3 left.
+448s karen SAYS plump
+450s SHOT karen first red potted - 
+450s TOAST Your go.
+450s   turn 0 shots 1 cols yellow/red left {"red":3,"yellow":2} win 
+451s OBJ Your go. You're yellows, 2 left.
+455s SHOT me first yellow potted - 
+455s TOAST Karen's go.
+455s   turn 1 shots 1 cols yellow/red left {"red":3,"yellow":2} win 
+456s OBJ Karen's go: reds, 3 left.
+465s SHOT karen first red potted red 
+465s TOAST Karen pots one. Karen goes again.
+465s   turn 1 shots 1 cols yellow/red left {"red":2,"yellow":2} win 
+465s karen SAYS Lovely. Nice and tidy.
+466s OBJ Karen's go: reds, 2 left.
+476s SHOT karen first red potted - 
+476s TOAST Your go.
+476s   turn 0 shots 1 cols yellow/red left {"red":2,"yellow":2} win 
+477s karen SAYS Well, that's left it untidy.
+477s OBJ Your go. You're yellows, 2 left.
+482s SHOT me first yellow potted - 
+482s TOAST Karen's go.
+482s   turn 1 shots 1 cols yellow/red left {"red":2,"yellow":2} win 
+483s OBJ Karen's go: reds, 2 left.
+491s SHOT karen first red potted red 
+491s TOAST Karen pots one. Karen goes again.
+491s   turn 1 shots 1 cols yellow/red left {"red":1,"yellow":2} win 
+492s OBJ Karen's go: reds, 1 left.
+503s SHOT karen first red potted - 
+503s TOAST Your go.
+503s   turn 0 shots 1 cols yellow/red left {"red":1,"yellow":2} win 
+504s OBJ Your go. You're yellows, 2 left.
+509s SHOT me first yellow potted - 
+509s TOAST Karen's go.
+509s   turn 1 shots 1 cols yellow/red left {"red":1,"yellow":2} win 
+510s OBJ Karen's go: reds, 1 left.
+511s karen SAYS clean
+519s SHOT karen first red potted - 
+519s TOAST Your go.
+519s   turn 0 shots 1 cols yellow/red left {"red":1,"yellow":2} win 
+520s OBJ Your go. You're yellows, 2 left.
+526s SHOT me first yellow potted yellow 
+526s TOAST Good pot! Another shot.
+526s   turn 0 shots 1 cols yellow/red left {"red":1,"yellow":1} win 
+526s OBJ Your go. You're yellows, 1 left.
+531s SHOT me first black potted - WHITE IN
+531s TOAST Foul! The white went in. Karen gets two shots.
+531s   turn 1 shots 2 cols yellow/red left {"red":1,"yellow":1} win 
+531s karen SAYS Two? Ooh, thank you.
+533s OBJ Karen's go: reds, 1 left. Two shots.
+541s SHOT karen first red potted - 
+541s TOAST Karen has one more shot.
+541s   turn 1 shots 1 cols yellow/red left {"red":1,"yellow":1} win 
+542s OBJ Karen's go: reds, 1 left.
+549s SHOT karen first red potted red 
+549s TOAST Just the black now! Karen's on the black.
+549s   turn 1 shots 1 cols yellow/red left {"red":0,"yellow":1} win 
+551s OBJ Karen's go: on the black.
+560s karen SAYS plump
+561s SHOT karen first black potted - 
+561s TOAST Your go.
+561s   turn 0 shots 1 cols yellow/red left {"red":0,"yellow":1} win 
+562s karen SAYS Who's got chalk on this cushion?
+562s OBJ Your go. You're yellows, 1 left.
+568s SHOT me first yellow potted - 
+568s TOAST Karen's go.
+568s   turn 1 shots 1 cols yellow/red left {"red":0,"yellow":1} win 
+569s OBJ Karen's go: on the black.
+574s SHOT karen first black potted black 
+574s   turn 1 shots 1 cols yellow/red left {"red":0,"yellow":1} win 1
+575s TOAST Karen wins! The black's down.
+575s OBJ 
+576s karen SAYS I won? I've only just got it straight!
+pgG 101s {"frames":2,"shots":73,"mine":39,"picked":true,"t":578.366666666798,"inTable":0,"farOff":0.11,"longest":28.8,"slowest":145.3,"name":"karen","after":{"on":false,"leaving":0,"game":false,"turn":null,"shut":true,"obj":"","ladder":"{\"Tommy\":1,\"Karen\":1}","skill":"{\"tommy\":{\"at\":0.68,\"n\":2}}","who":{"at":["-2.9","-1.7"],"state":"walk","own":["room","personalityPose","walkMul"],"stick":false,"shot":false,"inside":true,"later":"4.92"}}}
+pgG 101s page errors 0
+pgG 101s PROBLEMS 1 warning sharper: strips could not be checked
