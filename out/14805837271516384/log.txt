@@ -1,0 +1,11 @@
+posts 11s r0.30 op-tree: 797  -486,-147 -489,-129 -492,-113
+posts 11s r0.30 pk-willow: 97  21,58 -1,55 -10,65
+posts 11s r0.25 op-tree: 39  -9,23 -19,-21 -63,16
+posts 11s r0.35 pk-poplar: 11  -202,66 -203,68 -201,70
+posts 11s r0.30 pk-ash: 10  -32,53 12,55 8,53
+posts 11s r0.30 pk-gold: 8  23,55 27,54 57,56
+posts 11s r0.35 pk-weep: 5  -282,100 -281,112 -277,92
+posts 11s r0.35 pk-willow: 2  -244,21 -252,94
+posts 11s r0.25 pk-sage: 1  -292,57
+posts 11s r0.35 pk-birch: 1  -260,55
+posts 11s no errors
