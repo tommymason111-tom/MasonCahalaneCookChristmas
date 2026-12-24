@@ -1,3 +1,0 @@
-cl-pc-3 57s in; surprises globe statues scooter plug
-cl-pc-3 64s == bar {"bad":[],"state":"here","near":true,"making":true,"inCar":true,"makingInCar":false,"again":true,"end":"away"}
-cl-pc-3 64s no errors
