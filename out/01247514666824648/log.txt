@@ -1,0 +1,7 @@
+yqs 8s tommy roam: worked out here, 773 ms, 0 shapes, key fin|map sandybay|109.1y9w3j61hpszfs|a900865828.6b399e5c37.13133cd049
+yqs 16s karen hangry: worked out here, 849 ms, 0 shapes, key fin|map sandybay|109.1y9w3j61hpszfs|a900865828.6b399e5c37.13133cd049
+yqs 23s joan roam: worked out here, 734 ms, 0 shapes, key fin|map sandybay|109.1y9w3j61hpszfs|a900865828.6b399e5c37.13133cd049
+yqs 30s jimmy fling: worked out here, 723 ms, 0 shapes, key fin|map sandybay fling|116.10dyx611m0r448|a900865828.6b399e5c37.13133cd049
+yqs 37s lisa fling: worked out here, 702 ms, 0 shapes, key fin|map sandybay fling|116.10dyx611m0r448|a900865828.6b399e5c37.13133cd049
+yqs 37s the key is the same every time
+yqs 37s no errors
