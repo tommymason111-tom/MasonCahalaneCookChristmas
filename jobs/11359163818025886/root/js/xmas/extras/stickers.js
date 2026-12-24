@@ -1,11 +1,12 @@
 // STICKERS THAT STAY ON PEOPLE (Lisa's scanner: scanner.js). One person's stickers are one little skin of their own, on the same bones as the rest of them: laid
 // on the shape of their clothes where they land, and then the graphics chip moves them with whatever they're stuck to, and it costs nothing else.
-// They go on the top of the chest, the tummy, the back, the arms and the legs, and never anywhere you'd not put one on your own nan (or anybody's face).
+// They go either side of a shirt's collar, on the tummy, the back, the arms and the legs, and never anywhere you'd not put one on your own nan (or anybody's face).
 import * as THREE from 'three';
 import { shellGeo } from '../../quality.js';
 import { uvOf } from './scanner_prices.js';
 
 const V = () => new THREE.Vector3(), _a = V(), _b = V(), _n = V(), _u = V(), _r = V(), _p = V(), _q = V(), _m = new THREE.Matrix4(), NX = 5, NY = 4, PER = NX * NY, MAX = 9, SPOTS = 420;
+const DRESS = new Set(['joan', 'karen', 'charli', 'lisa', 'sophie']);      // (whoever's in a dress)
 export const WIDE = 0.146, TALL = 0.091;
 export class Stickers {
   constructor(c, mat) {
@@ -16,16 +17,16 @@ export class Stickers {
   }
   // where on them a sticker could go: a few hundred points of their own clothes, picked out once, all over. (S: where they are on them, which way they face, which way's up there)
   find() {
-    const r = this.rag, G = shellGeo(r), P = G.attributes.position, N = G.attributes.normal, I = G.attributes.skinIndex, W = G.attributes.skinWeight, D = r.defs, K = r.height / 1.7, by = {}; D.forEach(d => { by[d.name] = d; }); const nb = D.length, own = nb + (r.extraBones ? r.extraBones.length : 0), sh = Math.min(by.uArmL.a.y, by.uArmR.a.y), hip = by.uLegL.a.y, knee = by.lLegL.a.y, cloth = !!(r.cloth || r.clothObj || r.underlay);
+    const r = this.rag, G = shellGeo(r), P = G.attributes.position, N = G.attributes.normal, I = G.attributes.skinIndex, W = G.attributes.skinWeight, D = r.defs, K = r.height / 1.7, by = {}; D.forEach(d => { by[d.name] = d; }); const nb = D.length, own = nb + (r.extraBones ? r.extraBones.length : 0), sh = Math.min(by.uArmL.a.y, by.uArmR.a.y), hip = by.uLegL.a.y, knee = by.lLegL.a.y, dress = DRESS.has(this.c.id) || !!(r.cloth || r.clothObj || r.underlay);
     const seg = (d, v) => { const L = d.a.distanceTo(d.b) || 1, t = _b.subVectors(d.b, d.a).normalize().dot(_a.subVectors(v, d.a)) / L, k = Math.max(0, Math.min(1, t)); return [t, _a.copy(d.a).lerp(d.b, k).distanceTo(v)]; };
     const L = [], n = P.count, step = Math.max(1, Math.floor(n / 9000)); let q = 0;
     for (let i = 0; i < n; i += step) { let b = 0, w = -1; for (let k = 0; k < 4; k++) if (W.getComponent(i, k) > w) { w = W.getComponent(i, k); b = I.getComponent(i, k); } if (b >= nb && b < own) continue;      // (hands, feet, the hang of a dress)
       _p.fromBufferAttribute(P, i); let nm = b < nb ? D[b].name : ''; if (!nm) { let bd = 1e9; for (const d of D) { const s = seg(d, _p)[1] - (d.name === 'chest' || d.name === 'pelvis' ? 0.09 * K : 0); if (s < bd) { bd = s; nm = d.name; } } } if (nm === 'head') continue; _n.fromBufferAttribute(N, i);
       let k = 1; const y = _p.y;
-      if (nm === 'chest' || nm === 'pelvis') { if (y > sh + 0.005 * K || Math.abs(_p.x - by.chest.center.x) > 0.17 * K) continue; if (_n.z < -0.35) { if (y < hip + 0.17 * K || y > sh - 0.05 * K) continue; } else if (y > sh - 0.10 * K && y < sh - 0.045 * K && Math.abs(_p.x - by.head.a.x) > 0.075 * K && Math.abs(_p.x - by.head.a.x) < 0.135 * K) k = 1.05;      // (either side of the collar)
+      if (nm === 'chest' || nm === 'pelvis') { if (y > sh + 0.005 * K || Math.abs(_p.x - by.chest.center.x) > 0.17 * K) continue; if (_n.z < -0.35) { if (y < hip + 0.17 * K || y > sh - 0.05 * K) continue; } else if (!dress && y > sh - 0.10 * K && y < sh - 0.045 * K && Math.abs(_p.x - by.head.a.x) > 0.075 * K && Math.abs(_p.x - by.head.a.x) < 0.135 * K) k = 1.05;      // (either side of a shirt's collar. In a dress: the tummy, the sleeves and the back)
         else if (!(y > hip + 0.115 * K && y < sh - 0.29 * K)) continue; if (Math.abs(_n.y) > 0.75) continue; }
-      else if (/Arm/.test(nm)) { const t = seg(by[nm], _p)[0]; if (nm[0] === 'u' ? t < 0.22 || t > 0.86 : t < 0.12 || t > 0.62) continue; k = 0.74; }
-      else { if (cloth) continue; const t = seg(by[nm], _p)[0]; if (nm[0] === 'u' ? t < 0.42 || t > 0.86 : t < 0.18 || t > 0.62) continue; if ((_p.x - by[nm].a.x) * (by[nm].a.x - by.pelvis.center.x) * _n.x < 0 && Math.abs(_n.x) > 0.6) continue; k = 0.92; }      // (not the insides of their legs)
+      else if (/Arm/.test(nm)) { const t = seg(by[nm], _p)[0]; if (nm[0] === 'u' ? t < 0.22 || t > 0.86 : t < 0.12 || t > 0.48) continue; k = 0.74; }
+      else { if (dress) continue; const t = seg(by[nm], _p)[0]; if (nm[0] === 'u' ? t < 0.42 || t > 0.86 : t < 0.18 || t > 0.62) continue; if ((_p.x - by[nm].a.x) * (by[nm].a.x - by.pelvis.center.x) * _n.x < 0 && Math.abs(_n.x) > 0.6) continue; k = 0.92; }      // (not the insides of their legs)
       L.push([i, nm, k]); }
     while (L.length > SPOTS) { q = (q + 7919) % L.length; L[q] = L[L.length - 1]; L.pop(); } this.spots = L; this.src = G; return this;
   }
@@ -35,8 +36,9 @@ export class Stickers {
     return out.set(x, y, z); }
   fresh() { this.rag.group.updateMatrixWorld(true); this.rag.mesh.skeleton.update(); }
   // the best place for one fired along this line: near where it's pointed, facing you, and not on top of the others. Its number, or -1
-  aim(o, d, avoid) { if (!this.spots || this.src !== shellGeo(this.rag)) this.find(); this.fresh(); let best = -1, bs = 1e9; const pos = this.src.attributes.position;
-    for (let k = 0; k < this.spots.length; k++) { const [i, nm] = this.spots[k]; this.now(i, _p); this.now(i, _n, true).normalize(); const f = -_n.dot(d); if (f < 0.4) continue; _q.subVectors(_p, o); const t = _q.dot(d), off = _q.addScaledVector(d, -t).length(); let s = off + (1 - f) * 0.22 + (/Leg/.test(nm) ? 0.03 : 0);
+  aim(o, d, avoid) { if (!this.spots || this.src !== shellGeo(this.rag)) this.find(); this.fresh(); let best = -1, bs = 1e9; const pos = this.src.attributes.position, C = this.rag.parts.chest.body.position;
+    for (let k = 0; k < this.spots.length; k++) { const [i, nm] = this.spots[k]; this.now(i, _p); this.now(i, _n, true).normalize(); const f = -_n.dot(d), arm = nm[1] === 'A'; if (f < (arm ? 0.6 : 0.4) || arm && (_p.x - C.x) * _n.x + (_p.z - C.z) * _n.z < 0.02) continue;      // (not the inside of an arm, where nobody'd see it)
+      _q.subVectors(_p, o); const t = _q.dot(d), off = _q.addScaledVector(d, -t).length(); let s = off + (1 - f) * 0.22 + (arm ? 0.07 : nm[1] === 'L' ? 0.03 : 0);
       if (avoid) for (const e of this.on) { const l = _a.fromBufferAttribute(pos, i).distanceTo(e.at); if (l < 0.15) s += (0.15 - l) * 6; } if (s < bs) { bs = s; best = k; } } return best; }
   // on it goes: laid on their clothes a bit at a time from its middle outwards, so it bends round an arm and never sinks in
   stick(k, cell, tilt) {
