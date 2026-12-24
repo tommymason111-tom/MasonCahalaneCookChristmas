@@ -1,0 +1,19 @@
+so 157s off to it | 40 | - | 12.2 | 10.9 | 1768K | shape by itself 1558K | 
+so 157s off to it | 41 | - | 8.2 | 16.9 | 2720K | shape by itself 1453K; picture SkinnedMesh 1232K | 
+so 157s off to it | 91 | - | 12.7 | 35.2 | 243K | shape by itself 172K | MADE Mesh (ShaderMaterial)
+so 157s off to it | 96 | - | 16.3 | 7.1 | 498K | shape by itself 491K | 
+so 157s off to it | 118 | - | 13.1 | 5.5 | 430K | shape by itself 424K | 
+so 157s off to it | 130 | - | 21.2 | 8.1 | 817K | shape by itself 810K | 
+so 157s off to it | 149 | - | 75.5 | 4.5 | 18281K | shape by itself 1348K; shape details things 210K; picture details tx:all 16384K; picture Mesh 320K | MADE Mesh (MeshLambertMaterial)
+so 157s off to it | 152 | - | 10.9 | 9.4 | 603K | shape by itself 565K | 
+so 157s off to it | 153 | - | 36.2 | 4.9 | 3213K | shape by itself 2320K; picture SkinnedMesh 621K | 
+so 157s off to it | 164 | - | 8.1 | 8.3 | 1973K | shape by itself 1966K | 
+so 157s off to it | 165 | - | 22.4 | 5.2 | 761K | shape by itself 697K | 
+so 157s off to it | 169 | - | 37.2 | 6.4 | 260K | shape by itself 238K | MADE loose-batch (MeshPhongMaterial)
+so 157s off to it | 173 | - | 33.2 | 4.6 | 261K | shape by itself 239K | MADE Charli's suitcase (MeshLambertMaterial)
+so 157s off to it | 241 | - | 9.1 | 6.5 | 965K | shape by itself 841K | 
+so 157s round it | 327 | - | 6 | 8.3 | 466K | shape by itself 418K | 
+so 157s round it | 333 | - | 7.8 | 12.7 | 659K | shape by itself 594K | 
+so 157s round it | 334 | - | 7.3 | 24.4 | 1479K | shape by itself 546K; picture park: entrance signs<park: entrance far<park 879K | MADE park: entrance signs<park: entrance far<park (park: signs)
+so 157s {"early":true,"worst":{"standing":55.9,"off to it":117.8,"round it":19.5,"beside it":8.7},"most":{"standing":234,"off to it":18281,"round it":1479,"beside it":248},"n":399}
+so 157s PROBLEMS 2 warning sharper: strips could not be checked
