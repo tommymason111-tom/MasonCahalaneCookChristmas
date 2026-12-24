@@ -350,6 +350,8 @@ const SOUNDS = {
   error(d, t) { tone(d, t, 'square', 180, 180, 0.12, 0.2, 0.003); tone(d, t + 0.15, 'square', 140, 140, 0.18, 0.2, 0.003); },
   // ---- power-ups
   powerup(d, t) { [392, 523, 659, 784, 1047].forEach((f, i) => tone(d, t + i * 0.05, 'square', f, f * 1.02, 0.09, 0.1, 0.003)); bell(d, t + 0.27, 2093, 0.5, 0.25); },
+  magic_down(d, t) { tone(d, t, 'sine', 1500, 130, 0.85, 0.3, 0.01); tone(d, t + 0.02, 'triangle', 2250, 195, 0.8, 0.08, 0.01); [2637, 2093, 1568, 1175, 880].forEach((f, i) => bell(d, t + i * 0.13, f, 0.3, 0.14)); },      // (down to the size of a toy, and back up)
+  magic_up(d, t) { tone(d, t, 'sine', 130, 1500, 0.6, 0.3, 0.01); tone(d, t + 0.02, 'triangle', 195, 2250, 0.55, 0.08, 0.01); [880, 1175, 1568, 2093, 2637].forEach((f, i) => bell(d, t + 0.05 + i * 0.09, f, 0.35, 0.14)); },
   powerdown(d, t) { [784, 659, 523, 392].forEach((f, i) => tone(d, t + i * 0.07, 'triangle', f, f * 0.97, 0.1, 0.16, 0.003)); },
   hoover(d, t) { const o = tone(d, t, 'sawtooth', 90, 240, 0.8, 0.12, 0.2); wobble(o, t, 1.6, 60, 4); noise(d, t, 1.4, 'bandpass', 1400, 1, 0.5, 0.3); },
   suck(d, t) { const f = noise(d, t, 0.25, 'bandpass', 400, 3, 0.4, 0.05); f.frequency.exponentialRampToValueAtTime(3000, t + 0.25); tone(d, t + 0.2, 'sine', 600, 1500, 0.05, 0.25, 0.002); },
@@ -518,6 +520,7 @@ const SOUNDS = {
   },
   wipe(d, t) { const o = tone(d, t, 'sine', 1700 + Math.random() * 300, 2300, 0.11, 0.12, 0.02); wobble(o, t, 0.15, 32, 90); noise(d, t, 0.12, 'bandpass', 3000, 2, 0.18, 0.03); },      // a cloth squeaking across a table
   broom(d, t) { noise(d, t, 0.18, 'highpass', 1800, 0.5, 0.35, 0.06); noise(d, t + 0.04, 0.08, 'bandpass', 5200, 1.5, 0.12, 0.01); },      // a broom's bristles: shhk
+  stone_shuffle(d, t) { for (let i = 0; i < 3; i++) { const f = noise(d, t + i * 0.13, 0.14, 'bandpass', 420 + i * 60, 3, 0.55, 0.02); f.frequency.linearRampToValueAtTime(300, t + i * 0.13 + 0.13); } noise(d, t, 0.42, 'highpass', 2600, 1, 0.06, 0.05); tone(d, t + 0.4, 'sine', 78, 46, 0.1, 0.4); },      // something heavy and stone, shuffled along the ground a little way
   mop(d, t) { const f = noise(d, t, 0.25, 'lowpass', 700, 2, 0.5, 0.03); f.frequency.setValueAtTime(700, t); f.frequency.exponentialRampToValueAtTime(1200, t + 0.2); tone(d, t + 0.05, 'sine', 320, 200, 0.12, 0.12, 0.01); },      // a wet mop going round
   keypad(d, t) { const lo = [697, 770, 852, 941][Math.floor(Math.random() * 4)]; tone(d, t, 'sine', 1209, 1209, 0.07, 0.16, 0.002); tone(d, t, 'sine', lo, lo, 0.07, 0.16, 0.002); },      // a keypad key: a phone-style double tone
   unlock(d, t) { [1000, 1333, 2000].forEach((f, i) => tone(d, t + i * 0.06, 'triangle', f, f, 0.05, 0.2, 0.002)); click(d, t + 0.22, 900, 0.5); tone(d, t + 0.22, 'sine', 180, 110, 0.06, 0.3, 0.002); },      // code accepted: bleep bleep bleep, clunk
@@ -809,19 +812,22 @@ export function renderSound(name, { seconds = 4, rate = 22050, pitch = 1 } = {})
 }
 const NOVARY = new Set(['whistleTune', 'fanfare', 'sadviolin', 'trumpet', 'siu', 'jackpot', 'crewmate', 'anthem', 'combo', 'stageup', 'countdown', 'go', 'gamestart', 'award', 'victory', 'oneeighty', 'join', 'leave', 'ready', 'game_on', 'point', 'point_lose', 'cherry', 'keypad', 'jb_c', 'jb_d', 'jb_e', 'jb_g', 'jb_end']);
 
+// (a sugar rush, xmas/extras/sugar.js: how much higher and quicker everybody's voice is, Teddy's as well, and how much quicker the carols go. 1 is as usual. giant: how they all sound when
+// you're the size of a toy, xmas/extras/mincepie.js)
+export const rush = { voice: 1, beat: 1, giant: 1 };
 // Tommy "speaks" in a smooth little babble while his speech bubble is up.
 export function babble(pos, syllables = 8, pitch = 1) {
   if (!ctx || ctx.state !== 'running') return; if (hush) return;
-  const d = out(pos, 0.25, true);
+  const d = out(pos, 0.25, true), up = rush.voice * rush.giant, q = 1 + (up - 1) * 0.55;
   let t = ctx.currentTime + 0.02;
   for (let i = 0; i < syllables; i++) {
-    const f = (140 + Math.random() * 60) * pitch;
+    const f = (140 + Math.random() * 60) * pitch * up;
     const o = ctx.createOscillator(); o.type = 'triangle'; o.frequency.setValueAtTime(f, t);
-    o.frequency.linearRampToValueAtTime(f * (0.85 + Math.random() * 0.3), t + 0.09);
-    const flt = ctx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = 900;
-    const g = ctx.createGain(); env(g, t, 0.015, 0.6, 0.08);
+    o.frequency.linearRampToValueAtTime(f * (0.85 + Math.random() * 0.3), t + 0.09 / q);
+    const flt = ctx.createBiquadFilter(); flt.type = 'lowpass'; flt.frequency.value = 900 * up;
+    const g = ctx.createGain(); env(g, t, 0.015 / q, 0.6, 0.08 / q);
     o.connect(flt); flt.connect(g); g.connect(d); o.start(t); o.stop(t + 0.15);
-    t += 0.09 + Math.random() * 0.06 + (Math.random() < 0.15 ? 0.12 : 0);
+    t += (0.09 + Math.random() * 0.06 + (Math.random() < 0.15 ? 0.12 : 0)) / q;
   }
   _endT = t + 0.2; release(d);
 }

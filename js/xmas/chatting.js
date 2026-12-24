@@ -25,7 +25,8 @@ const LOOK = `#chat-ask { position: fixed; left: 50%; bottom: max(262px, calc(en
 #chat-ask button { min-width: 96px; height: 54px; padding: 0 18px; border-radius: 27px; border: 2px solid rgba(255,255,255,0.8); color: #fff; font: 900 18px/1 var(--fh); letter-spacing: 0.02em; text-shadow: 0 1px 2px rgba(0,0,0,0.5); background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0) 55%), rgba(31,138,98,0.94); box-shadow: 0 8px 20px rgba(0,0,0,0.4); touch-action: none; }
 #chat-ask button[data-a=no] { background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0) 55%), rgba(184,34,61,0.94); } #chat-ask button:active { transform: scale(0.93); }
 #chat-ask kbd { display: none; font: 800 12px/1 var(--fh); margin-left: 8px; padding: 3px 7px; border-radius: 6px; background: rgba(0,0,0,0.3); } body.keys #chat-ask kbd { display: inline-block; } body.keys #chat-ask { bottom: 120px; }
-@media (orientation: landscape) and (max-height: 540px) { #chat-ask { bottom: max(22px, env(safe-area-inset-bottom)); } #chat-ask button { height: 48px; min-width: 84px; } }`;
+body:has(#bar-act:not([hidden])) #chat-ask { bottom: max(334px, calc(env(safe-area-inset-bottom) + 326px)); }      /* (over the bar's own button, and SPRINT) */
+@media (orientation: landscape) and (max-height: 540px) { #chat-ask { bottom: max(84px, calc(env(safe-area-inset-bottom) + 64px)); } body:has(#bar-act:not([hidden])) #chat-ask { bottom: max(146px, calc(env(safe-area-inset-bottom) + 126px)); } #chat-ask button { height: 48px; min-width: 84px; } }`;
 let CARD = null; onLeave(() => { if (CARD) { CARD.remove(); CARD = null; } });
 
 export class Chatting {
@@ -37,12 +38,14 @@ export class Chatting {
   // the ones that could come up just now (not whoever you are; and in Feed Nan, Nan's busy being fed)
   all() { const n = this.g.cast.length, m = this.g.modeId; if (this._all && this._n === n && this._m === m) return this._all; this._n = n; this._m = m; return (this._all = CHATS.filter(d => d.who.every(id => id !== this.me && this.life.who(id) && !(id === 'joan' && m === 'hangry')))); }
   // nothing on, up on their feet, and not on their way to anything that matters?
-  free(c) { const L = c.life && c.life.k; return c.active && !c.talkIn && !c.down && (!c.seated || this.upSoon(c)) && !c.glide && c.rag.mode === 'anim' && !!c.rag.mesh && (c.state === 'idle' || c.state === 'walk') && !c.emote && !(c.stoopK > 0.05) && !(c.gait && c.gait.nf > 0) && !c.birdPair && !c.mvNext && !(c.asideCool > 5)
-    && (!c.habit || !/^(fv_|nh_|hug|cuddle|doze|teddy|helpNan|nanPhone|patted|takeChoc|whisper|offerChoc|patArm)/.test(c.habit.kind)) && (!L || (c.seated ? L === 'sit' : ['none', 'start', 'wander', 'chat', 'follow'].includes(L))) && !(c.stick && !['hand', 'parked'].includes(c.stick.mode)); }
+  free(c) { const L = c.life && c.life.k; return c.active && !c.talkIn && !c.down && (!c.seated || this.upSoon(c)) && !c.glide && c.rag.mode === 'anim' && !!c.rag.mesh && (c.state === 'idle' || c.state === 'walk') && !c.emote && !(c.stoopK > 0.05) && !(c.gait && c.gait.nf > 0) && !c.birdPair && !c.mvNext && !((c.asideCool || 0) > this.life.t)
+    && (!c.habit || !/^(fv_|nh_|hug|cuddle|doze|teddy|helpNan|nanPhone|patted|takeChoc|whisper|offerChoc|patArm)/.test(c.habit.kind)) && (!L || (c.seated ? L === 'sit' : ['none', 'start', 'wander', 'chat', 'follow'].includes(L))) && !(c.stick && c.stick.mode !== 'hand' && c.stick.mode !== 'parked' && !(c.seated && c.stick.mode === 'lean')); }
   // (sat down a while, and about ready to get up)
   upSoon(c) { const L = c.life; return !!L && L.k === 'sit' && L.sat && this.life.t > L.until - 32; }
   // is there something on that wants everybody? (one of Nan's jobs, Fling, the end of a game)
   busy() { const m = this.g.modeNow && this.g.modeNow(); if (this.g.modeId === 'fling' || (this.g.dream && this.g.dream.on)) return true; if (!m) return false; return !!(m.ended || m.over || (m.dz && !m.dz.ended)); }
+  // (Feed Nan: one of them's about to want a hand, and there'd be no time to finish)
+  soon() { const m = this.g.modeNow && this.g.modeNow(); return !!m && m.dzNext < 12; }
   want(d) { const c = d.who.map(id => this.life.who(id)); return c.some(o => !o) ? null : c; }
   pick() {
     const P = this.g.player && this.g.player.head, A = this.all(); if (!P || !A.length) return null; if (A.filter(d => this.heard.has(d.id)).length >= Math.max(1, Math.round(A.length * 0.72))) this.forget(A);
@@ -69,18 +72,18 @@ export class Chatting {
     return null; }
 
   start(d, now = false, where = null) {
-    const cs = this.want(d); if (!cs) return false; if (now) for (const c of cs) { if (c.talkIn) this.stop(c.talkIn); if (c.down || c.rag.mode !== 'anim' || !c.rag.mesh) return false; if (c.life) this.life.release(c); c.glide = null; if (c.habit) this.life.habits.stop(c); c.state = 'idle'; c.stateT = 0; c.path = c.chase = c.walkGoal = null; c.active = true; c.seated = false; }
+    const cs = this.want(d); if (!cs) return false; if (now) for (const c of cs) { if (c.talkIn) this.stop(c.talkIn); if (c.birdPair) this.life.bird.stop(); if (c.down || c.rag.mode !== 'anim' || !c.rag.mesh) return false; if (c.life) this.life.release(c); c.glide = null; if (c.habit) this.life.habits.stop(c); c.state = 'idle'; c.stateT = 0; c.path = c.chase = c.walkGoal = null; c.active = true; c.seated = false; }
     const p = cs[0].rag.root, q = cs[1].rag.root; let x = 0, z = 0; for (const c of cs) { x += c.rag.root.x / cs.length; z += c.rag.root.z / cs.length; } if (where) { x = where.x; z = where.z; }
     const S = this.spot(cs, x, z, where && where.an != null ? where.an : Math.atan2(q.x - p.x, q.z - p.z), where ? 230 : 90); if (!S) return false;
     const T = { d, cs, at: S.at, x: S.x, z: S.z, k: 'meet', t: 0, i: -1, lt: 0, len: 0, gap: 0, q: [], shifts: 0, eyes: rnd(1, 4), eyeT: 0, tries: cs.map(() => 0), ask: null };
-    cs.forEach((c, i) => { if (c.habit) this.life.habits.stop(c); this.life.release(c); c.life = { k: 'talk', until: this.life.t + 90 }; c.talkIn = T; c.nextMove = 60; c.mvNext = null; c.waveTo = null; if (now) this.near(c, T.at[i], cs); if (c.glide) T.tries[i] = 1.25; else if (Math.hypot(c.rag.root.x - T.at[i].x, c.rag.root.z - T.at[i].z) > 0.45) c.goTo(T.at[i].x, T.at[i].z, 0.9 + 0.12 * i); else if (c.state === 'walk') { c.state = 'idle'; c.stateT = 0; c.path = null; c.curSp = 0; } });
+    cs.forEach((c, i) => { if (c.habit) this.life.habits.stop(c); this.life.release(c); c.life = { k: 'talk', until: this.life.t + 90 }; c.talkIn = T; c.nextMove = 60; c.mvNext = null; c.waveTo = null; if (now) this.near(c, T.at[i], cs); if (c.glide) T.tries[i] = c.stick && c.stick.mode === 'lean' ? 2.2 : 1.25; else if (Math.hypot(c.rag.root.x - T.at[i].x, c.rag.root.z - T.at[i].z) > 0.45) c.goTo(T.at[i].x, T.at[i].z, 0.9 + 0.12 * i); else if (c.state === 'walk') { c.state = 'idle'; c.stateT = 0; c.path = null; c.curSp = 0; } });
     this.on.push(T); this.last = d.who.slice(); return true; }
 
   // (the developer panel: a step back from where they'll stand, so they walk up to each other)
   near(c, s, cs) { const nav = this.g.room.nav, F = this.g.room.floorAt; for (let d = 0.9; d > 0; d -= 0.3) { const x = s.x - Math.sin(s.yaw) * d, z = s.z - Math.cos(s.yaw) * d, k = nav ? nav.idx(x, z) : 0; if ((!nav || (k >= 0 && nav.free[k] && (!nav.clear || nav.clear(_v2.set(x, z), { x: s.x, y: s.z })))) && (!F || Math.abs((F.call(this.g.room, x, z) || 0) - (F.call(this.g.room, s.x, s.z) || 0)) < 0.02) && !this.g.cast.some(o => !cs.includes(o) && Math.hypot(o.rag.root.x - x, o.rag.root.z - z) < 0.5)) { c.rag.placeAt(x, z, s.yaw); return; } } c.rag.placeAt(s.x, s.z, s.yaw); }
   update(dt) {
     this.t += dt; for (let i = this.on.length - 1; i >= 0; i--) { const T = this.on[i]; try { this.step(T, dt); } catch (e) { console.error('chat', e); this.stop(T); } }
-    this.answers(); this.tail(); if (this.t < this.next || (this.look -= dt) > 0 || !this.enabled) return; this.look = 0.6; if (this.on.length > 1 || this.busy()) return;
+    this.answers(); this.tail(); if (this.t < this.next || (this.look -= dt) > 0 || !this.enabled) return; this.look = 0.6; if (this.on.length > 1 || this.busy() || this.soon()) return;
     if (this.on.length && this.t < (this.second || 0)) return; const d = this.pick(); if (d && this.start(d)) { this.next = this.t + 6; this.second = this.t + rnd(14, 34); } }
   // still in it?
   off(T, c) { return c.down || c.rag.mode !== 'anim' || c.talkIn !== T || !c.life || c.life.k !== 'talk' || !c.active || c.seated || !['idle', 'walk'].includes(c.state); }
@@ -98,8 +101,8 @@ export class Chatting {
   poked(T) { if (T.k !== 'talk' || T.t < (T.pokeT || 0)) return; const c = T.cs.find(q => q.slapCool > 0.27); if (!c) return; const s = some(T.cs.filter(q => q !== c)), P = this.g.player && this.g.player.head; T.pokeT = T.t + 7; T.q.length = 0; for (const q of T.cs) finish(q); this.speak(T, s, some(CUT.poke[s.id])); this.ask(T, s, some(['wag', 'why']), 0.35, c); if (P) { T.eye = s; T.eyeT = 2; } }
   // walking up to each other, and the last shuffle in
   meet(T) {
-    const cs = T.cs; if (T.t > 15) { this.stop(T); return; } let there = 0;
-    cs.forEach((c, i) => { const s = T.at[i], d = Math.hypot(c.rag.root.x - s.x, c.rag.root.z - s.z), o = cs[(i + 1) % cs.length]; o.headPos(_h); this.see(c, _h, 0.6); if (c.state !== 'idle') return; if (d > 0.5 && !c.glide) { c.faceYaw = Math.atan2(o.rag.root.x - c.rag.root.x, o.rag.root.z - c.rag.root.z); if (T.t > T.tries[i]) { T.tries[i] = T.t + 2; c.goTo(s.x, s.z, 0.9); } return; }
+    const cs = T.cs; if (T.t > 17) { this.stop(T); return; } let there = 0;
+    cs.forEach((c, i) => { const s = T.at[i], d = Math.hypot(c.rag.root.x - s.x, c.rag.root.z - s.z), o = cs[(i + 1) % cs.length]; o.headPos(_h); this.see(c, _h, 0.6); if (c.state !== 'idle' || c.stoopK > 0.05) return; if (d > 0.5 && !c.glide) { c.faceYaw = Math.atan2(o.rag.root.x - c.rag.root.x, o.rag.root.z - c.rag.root.z); if (T.t > T.tries[i]) { T.tries[i] = T.t + 2; c.goTo(s.x, s.z, 0.9); } return; }
       const da = Math.abs(Math.atan2(Math.sin(s.yaw - c.rag.yaw), Math.cos(s.yaw - c.rag.yaw))); if (!c.glide && d > 0.05 && T.shifts < 8) { T.shifts++; c.glide = { x0: c.rag.root.x, z0: c.rag.root.z, x: s.x, z: s.z, y0: c.rag.yaw, yaw: c.rag.yaw + Math.atan2(Math.sin(s.yaw - c.rag.yaw), Math.cos(s.yaw - c.rag.yaw)), t: 0, dur: 0.45 + d * 1.2 + da * 0.3 }; return; } if (!c.glide) { c.faceYaw = s.yaw; if (da < 0.5) there++; } });
     if (there === cs.length && T.t > 0.8) { T.k = 'talk'; T.tries.fill(T.t + 1); T.lt = 0; T.len = 0; T.gap = 0.2; } }
 

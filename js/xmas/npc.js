@@ -67,9 +67,9 @@ class Local extends SquadMember {
   line(bank) { const L = this.P.lines[bank]; if (!L || !L.length) return super.line(bank); return this.fill(this.pickFrom(L)); }
   fill(t, who = '') { return t.replace(/\{you\}/g, this.N.you).replace(/\{who\}/g, who); }
   speak(bank, pri = 3, who = '') { const L = this.P.lines[bank]; if (!L || !L.length) return false; const ok = this.say(this.fill(this.pickFrom(L), who), pri); if (ok) this.saidT = this.N.t; return ok; }
-  // ---- sat down: the clubhouse's seats aren't the house's, so how high they are comes with the place
+  // ---- sat down: the clubhouse's seats aren't the house's, so how high they are comes with the place (Neighbours.seat)
   sitAt(s) { this.rag.placeAt(s.x, s.z, s.yaw); this.seated = true; this.faceYaw = s.yaw; this.life = { k: 'npc', seat: { x: s.x, z: s.z, who: this } }; }
-  seatHere() { const s = this.home; return s.info || (s.info = { h: s.h, table: s.h > 0.7 ? 1.08 : s.h > 0.48 ? 0.74 : 0, seat: null, front: 0.2 }); }
+  seatHere() { const s = this.home; return s.info || (s.info = { h: s.h, table: s.h > 0.7 ? 1.08 : s.h > 0.48 ? 0.74 : 0, seat: null, front: s.front || 0.2 }); }
   get atHome() { const r = this.rag.root, s = this.home; return Math.hypot(r.x - s.x, r.z - s.z) < 0.25; }
   // ---- what they do with themselves. (pickSpot: character.js asks where to wander to)
   pickSpot() { const P = this.P; this.nextMove = rnd(7, 16); if (this.shot || this.seated || this.have || this.N.scene2 && this.N.scene2.who.includes(this)) return; const you = this.distToPlayer < 3.6 || this.speakT > 0;
@@ -173,12 +173,14 @@ export class Neighbours {
     _L.forEach((w, i) => { const c = w.c; if (c) { if (i >= most && !c.down && !c.have && (c.off > 5 || inClub)) c.fadeTo = 0; else if (i < most && c.fadeTo === 0 && c.faded > 0) c.fadeTo = 1; } });
     if (!this.busy && this.speed < 9) for (let i = 0; i < Math.min(most, _L.length); i++) if (!_L[i].c) { if (this.on.length < most) this.bring(_L[i]); break; }
   }
+  // sat at the clubhouse: on the very chair or stool that's there, at its measured height (the clubhouse's own list: levels/clubin.js), so nobody floats over it or sinks in
+  seat(s) { if (!s.club || !s.h || s.real) return; const K = this.g.room.park && this.g.room.park.club; let b = null, bd = 0.45; for (const q of K ? K.seats() : []) { const d = Math.hypot(q.x - s.x, q.z - s.z); if (d < bd) { bd = d; b = q; } } if (b) { s.x = b.x; s.z = b.z; s.yaw = b.yaw; s.h = b.h; s.front = b.front; s.info = null; s.real = true; } }
   // fetched, skinned a step at a time, coloured, its shader made off to one side, and then in it comes
   async bring(w) {
     const run = this.run, g = this.g, P = w.P, url = AT + P.m + '.glb', gone = () => this.run !== run; this.busy = P; let c = null;
     try {
       if (!this.bodies) this.bodies = await (await fetch(AT + 'folk.json')).json(); const G = await fetchModel(url); if (gone()) return; regions(G); await pace(); if (gone()) return;
-      c = new Local(this, P, this.bodies[P.m], w.spot); c.rag.group.visible = false; c.fx.visible = false; await c.coming; await pace(); if (gone() || !c.rag.mesh) throw null; await this.dress(c, G, url); if (gone()) throw null;
+      this.seat(w.spot); c = new Local(this, P, this.bodies[P.m], w.spot); c.rag.group.visible = false; c.fx.visible = false; await c.coming; await pace(); if (gone() || !c.rag.mesh) throw null; await this.dress(c, G, url); if (gone()) throw null;
       if (!this.warm && g.renderer.compileAsync) { const m = c.rag.mesh; for (const q of [c.solid, c.see]) { m.material = q; c.rag.group.visible = true; const p = g.renderer.compileAsync(c.rag.group, g.camera, g.scene).catch(() => {}); c.rag.group.visible = false; await p; if (gone()) throw null; } this.warm = true; }
       c.faded = 0.99; c.fade(0); c.fadeTo = 1; c.skip = 0; c.rag.group.visible = c.fx.visible = true; w.c = c; c.w = w; this.on.push(c); famtex.settle(url, g.renderer, pace).catch(() => {});
     } catch (e) { if (c) c.dispose(); this.release(P.m); w.wait = 30; if (e && !gone()) console.warn('neighbour', P.id, e); } finally { if (this.run === run) this.busy = null; }

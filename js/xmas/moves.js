@@ -55,6 +55,7 @@ const clock = (c) => (LIFE.t != null ? LIFE.t : c.t), LIFE = { t: null };      /
 export const movesClock = (t) => { LIFE.t = t; };
 const hips = (r, roll, side = 0, fwd = 0, down = 0) => { if (roll) r.pose.pelvis.premultiply(_q2.setFromAxisAngle(_Z, roll)); r.swayX = (r.swayX || 0) + side; r.shiftZ = (r.shiftZ || 0) + fwd; r.bob -= down; };
 const feet = (c, l, r) => { const g = c.gait; if (g) { g.footUp[0] = l; g.footUp[1] = r; g.footF = c.rag.frameNo; } };      // (radians: heels up +, toes up -)
+export { mv, arm, palm, wrist, fing, flat, head, hips };      // (the poses for Sophie's group selfie: extras/selfie_poses.js)
 const talkTo = (c, bank) => sayB(c, bank);
 
 // ---- the shape of them: how far forward and how far out their clothes come at each height, off their own model, once ----

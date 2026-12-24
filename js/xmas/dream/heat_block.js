@@ -25,7 +25,7 @@ export default class Block {
 
   start() { this.clear(); this.next = this.d.stars >= 3 ? 3 : 1.5; this.count = 0; this.told = false; }
   stop() { this.clear(); this.finding = null; const D = this.d.o.driving; for (const c of D ? D.cars : []) c.flat = 0; if (this.lastCar) { this.lastCar.flat = 0; this.lastCar = null; } for (const c of this.C ? this.C.cars : []) c.flatT = 0; }
-  dispose() { this.stop(); for (const c of this.cars || []) c.dispose(); this.cars = []; }
+  dispose() { try { this.stop(); } catch (e) {} for (const c of this.cars || []) c.dispose(); this.cars = []; }      // (it may be only half made)
   // all of it taken up
   clear() { this.state = 'off'; const L = this.C && this.C.cars; for (const c of this.cars || []) { if (c.on) c.off(); const k = L ? L.indexOf(c) : -1; if (k >= 0) L.splice(k, 1); } this.held.length = 0; if (this.mesh) this.mesh.visible = false; }
 

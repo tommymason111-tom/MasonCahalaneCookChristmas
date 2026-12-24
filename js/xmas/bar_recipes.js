@@ -40,7 +40,7 @@ export const RECIPES = [
     { t: 'Whizz it up', ops: [{ k: 'lid', on: 'jug' }, { k: 'blend', c: 0xfff0b4, foam: 0xfffbe2 }] },
     { t: 'Pour it out', ops: [{ k: 'strain', from: 'jug', into: 'glass' }] },
     { t: 'Pineapple and an umbrella', ops: [{ k: 'drop', what: 'pinewedge', into: 'glass', how: 'rim' }, { k: 'drop', what: 'umbrella', into: 'glass', how: 'in' }] }] },
-  { id: 'daiquiri', booze: true, name: 'Strawberry daiquiri', col: '#c81e3a', art: 'martini', kind: 'cocktail', end: 'One of your five a day. Probably.', steps: [
+  { id: 'daiquiri', booze: true, name: 'Strawberry daiquiri', col: '#c81e3a', art: 'hurricane', kind: 'cocktail', end: 'One of your five a day. Probably.', steps: [
     { t: 'The glass', ops: [{ k: 'glass', v: 'hurricane' }] },
     { t: 'Ice in the blender', ops: [{ k: 'ice', into: 'jug', n: 6 }] },
     { t: 'Strawberries', ops: [{ k: 'drop', what: 'berries', into: 'jug', how: 'low' }] },

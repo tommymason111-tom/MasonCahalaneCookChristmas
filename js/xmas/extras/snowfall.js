@@ -17,7 +17,8 @@ const VERT = `
     float s = mix( 0.016, 0.032, b * b ) * uBox.z * on, was = s; s = max( s, d * 0.0062 * on ); float t = uT * ( a - 0.5 ) * 2.4 + b * 6.28; m.xy += mat2( cos( t ), sin( t ), - sin( t ), cos( t ) ) * position.xy * s;
     vU = position.xy * 2.0; vK = vec3( 1.0 - smoothstep( 0.9, 2.0, d ), clamp( was / max( s, 1e-5 ), 0.0, 1.0 ), b ); gl_Position = projectionMatrix * m; if ( on < 0.01 ) gl_Position = vec4( 2.0, 2.0, 2.0, 1.0 );
   }`;
-const FRAG = `
+// (one flake: vK.x how near you are, so how much of a star it is; vK.y how much of the square it fills)
+export const FLAKE = `
   varying vec2 vU; varying vec3 vK;
   void main() {
     float r = length( vU ), dot1 = 1.0 - smoothstep( 0.35, 1.0, r ), t = atan( vU.y, vU.x ), k = abs( cos( t * 3.0 ) ), arm = ( 1.0 - smoothstep( 0.0, 0.14, abs( sin( t * 3.0 ) ) * r * 0.42 ) ) * ( 1.0 - smoothstep( 0.86, 0.98, r ) );
@@ -31,5 +32,5 @@ export function plain(m, order) { m.frustumCulled = false; m.raycast = () => {};
 export function snowfall({ n, wide, high, big = 1, indoors = false }) {
   const S = new Float32Array(n * 4); for (let i = 0; i < n * 4; i++) S[i] = i % 4 === 3 ? (i >> 2) / n : Math.random();
   const U = { uT: { value: 0 }, uK: { value: indoors ? 0 : 1 }, uAge: { value: indoors ? 0 : 99 }, uGust: { value: 0 }, uAt: { value: new THREE.Vector3() }, uBox: { value: new THREE.Vector3(wide, high, big) } };
-  const mesh = plain(new THREE.Mesh(squares([['iS', S]], n), new THREE.ShaderMaterial({ name: 'snowing', uniforms: U, vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide })), 7); return { mesh, U };
+  const mesh = plain(new THREE.Mesh(squares([['iS', S]], n), new THREE.ShaderMaterial({ name: 'snowing', uniforms: U, vertexShader: VERT, fragmentShader: FLAKE, transparent: true, depthWrite: false, toneMapped: false, side: THREE.DoubleSide })), 7); return { mesh, U };
 }

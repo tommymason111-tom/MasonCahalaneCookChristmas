@@ -5,7 +5,7 @@
 //   a surprise is a class:  constructor(E)   E is this: E.g the game (main.js's `game`: player, cast, items, room, life, scene...), E.o { driving, camera, renderer, hud, app, touch, loose, carols }
 //     async load()          its models and pictures, if it's any (made ahead with E.ready(mesh), so nothing hitches when it's first seen)
 //     update(dt)            every picture. Keep it next to nothing till something's going on
-//     ate(def, item)        something's been eaten or drunk (its FOODS entry)     press(hand, key) the use button: true if it was yours
+//     ate(def, item)        something's been eaten or drunk (its FOODS entry)     press(hand, key) in the headset, the trigger ('sel') or the grip ('sq') going down: true if it was yours, and nothing else hears of it
 //     tap(ray)              a screen: somebody's tapped or clicked: true if it was yours     word, sit()   what the SIT button's to say while it's yours (null: it isn't), and it's been pressed
 //     off()                 stop, and put everything back exactly as it was (its time's up, a new game, the secret mode starting, leaving the headset)
 //     dispose()             the house is closing
@@ -17,13 +17,17 @@
 //                         (icon: an emoji, or your own picture: an image, a canvas, or a drawing (g, S) => {} in a square S across. The pop-up: popup.js. A ring round the picture runs down
 //                         for as long as the thing's on; over 600 seconds, none)
 //   E.near(x, z, r)       are you within r of there?
+//   E.away                going somewhere else altogether, and home again: away.js (Away.of(E))
+//   E.pace                how fast everything goes (1; a sugar rush: 1.6. The clocks here don't change with it)
+//   Getting in a car stops whatever's going on (off), unless it was started with drive: true; the secret mode stops everything (off, then reset). Both just before they happen.
+//   sfx: the sound it comes up with. card()  a menu's come up in the headset (Y): for the one that's changed your size
 import * as THREE from 'three';
 import { Popup } from './popup.js';
 const WHICH = ['sugar', 'mincepie', 'party', 'globe', 'wardrobe', 'telly', 'cheats', 'scanner', 'wrap', 'shiny', 'suitcase', 'selfie', 'dig', 'statues', 'scooter', 'plug', 'stars'];
 
 export class Extras {
   static async open(g, o) { const E = new Extras(g, o); await E.load(); return E; }
-  constructor(g, o) { this.g = g; this.o = o; this.all = []; this.by = {}; this.on = new Map(); this.dead = false; this.pop = new Popup(this); }
+  constructor(g, o) { this.g = g; this.o = o; this.all = []; this.by = {}; this.on = new Map(); this.dead = false; this.pace = 1; this.pop = new Popup(this); g.player.mine = this.mine = (h, k) => this.press(h, k); }
   async load() {
     if (this.o.app && this.o.app.ui) try { await this.ready(this.pop.make()); } catch (e) { console.warn('extras pop-up', e); }      // (the headset's card: made and sent to the chip now, not the moment it's wanted)
     for (const n of WHICH) { if (this.dead) return; try { const m = await import(`./${n}.js`); if (this.dead) return; if (!m.default) continue; const it = new m.default(this); it.id = n; if (it.load) await it.load(); if (this.dead) { it.dispose && it.dispose(); return; } this.all.push(it); this.by[n] = it; } catch (e) { console.warn('extras ' + n, e); }
@@ -34,21 +38,30 @@ export class Extras {
   // a pop-up: the same words on a screen and in the headset
   tell(icon, title, line = '', secs = 4) { this.pop.tell(icon, title, line, secs); }
   run(it, secs, say = {}) {
-    const was = this.on.get(it); if (was) { was.t = Math.max(was.t, secs); was.all = was.t; was.told = false; if (it.fading) it.fading(1); } else { if (say.kind) for (const [o, s] of this.on) if (s.kind === say.kind) this.stop(o); this.on.set(it, { t: secs, all: secs, fade: say.fade || 5, kind: say.kind, over: say.over, icon: say.icon, told: false }); }
-    if (say.title) this.pop.tell(say.icon || '✨', say.title, say.line, say.secs, it); }
+    const was = this.on.get(it); if (was) { was.t = Math.max(was.t, secs); was.all = was.t; was.told = false; if (it.fading) it.fading(1); } else { if (say.kind) for (const [o, s] of this.on) if (s.kind === say.kind) this.stop(o); this.on.set(it, { t: secs, all: secs, fade: say.fade || 5, kind: say.kind, over: say.over, icon: say.icon, drive: !!say.drive, told: false }); }
+    if (say.title) this.pop.tell(say.icon || '✨', say.title, say.line, say.secs, it, say.sfx); }
   left(it) { const s = this.on.get(it); return s ? s.t : 0; }
   stop(it) { if (!this.on.delete(it)) return; try { it.off && it.off(); } catch (e) { console.warn('extras ' + it.id, e); } }
   update(dt) {
+    if (this.away) this.away.update(dt);
+    this.guard();
     for (const [it, s] of this.on) { s.t -= dt; if (s.t <= 0) { this.stop(it); continue; } if (s.t < s.fade) { if (!s.told) { s.told = true; if (s.over) this.pop.tell(s.icon || '⏳', s.over, '', 2.5, it); } if (it.fading) it.fading(s.t / s.fade); } }
     for (const it of this.all) if (it.update) try { it.update(dt); } catch (e) { if (!it.bad) { it.bad = true; console.warn('extras ' + it.id, e); } }
     this.pop.update(this.on); }
-  ate(def, item) { for (const it of this.all) if (it.ate) it.ate(def, item); }
-  press(h, k) { for (const it of this.all) if (it.press && it.press(h, k)) return true; return false; }
-  tap(ray) { for (const it of this.all) if (it.tap && it.tap(ray)) return true; return false; }
+  // (each asked on its own: one that goes wrong never stops the next, or your hands from picking things up)
+  ask(it, what, a, b) { if (typeof it[what] !== 'function') return false; try { return it[what](a, b); } catch (e) { if (!it.bad) { it.bad = true; console.warn('extras ' + it.id + ' ' + what, e); } return false; } }
+  ate(def, item) { for (const it of this.all) this.ask(it, 'ate', def, item); }
+  card() { for (const it of this.all) if (it.card) try { it.card(); } catch (e) { console.warn('extras ' + it.id, e); } }
+  // (the secret mode's about to start, or you're getting in a car: put back FIRST, so neither ever starts with you tiny, or on a beach)
+  guard() {
+    const d = this.g.dream, D = this.o.driving, E = this; if (d && this.dreams !== d) { this.dreams = d; const go = d.start; d.start = function (...a) { if (!E.dead && this.phase !== 'on' && this.isReady) E.clear(); return go.apply(this, a); }; }
+    if (D && this.drives !== D) { this.drives = D; const go = D.getIn; D.getIn = function (...a) { if (!E.dead) for (const [it, s] of [...E.on]) if (!s.drive) E.stop(it); return go.apply(this, a); }; } }
+  press(h, k) { for (const it of this.all) if (this.ask(it, 'press', h, k)) return true; return false; }
+  tap(ray) { for (const it of this.all) if (this.ask(it, 'tap', ray)) return true; return false; }
   get word() { for (const it of this.all) if (it.word) return it.word; return null; }
-  sit() { for (const it of this.all) if (it.word && it.sit && it.sit()) return true; return false; }
+  sit() { for (const it of this.all) if (it.word && this.ask(it, 'sit')) return true; return false; }
   // a new game, the secret mode, out of the headset: everything back as it was
-  clear() { this.pop.clear(); for (const it of [...this.on.keys()]) this.stop(it); for (const it of this.all) if (it.reset) try { it.reset(); } catch (e) { console.warn('extras ' + it.id, e); } }
+  clear() { if (this.away) this.away.home({ now: true }); this.pop.clear(); for (const it of [...this.on.keys()]) this.stop(it); for (const it of this.all) if (it.reset) try { it.reset(); } catch (e) { console.warn('extras ' + it.id, e); } }
   async ready(o) { const R = this.o.renderer; if (R.compileAsync) await R.compileAsync(o, this.o.camera, this.g.scene).catch(() => {}); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap']) if (x[k] && x[k].image) R.initTexture(x[k]); }); }
-  dispose() { this.clear(); this.pop.dispose(); this.dead = true; for (const it of this.all) try { it.off && it.off(); it.dispose && it.dispose(); } catch (e) { console.warn('extras ' + it.id, e); } this.all = []; this.by = {}; }
+  dispose() { this.clear(); if (this.away) this.away.dispose(); this.away = null; if (this.g.player.mine === this.mine) this.g.player.mine = null; this.pop.dispose(); this.dead = true; for (const it of this.all) try { it.off && it.off(); it.dispose && it.dispose(); } catch (e) { console.warn('extras ' + it.id, e); } this.all = []; this.by = {}; }
 }
