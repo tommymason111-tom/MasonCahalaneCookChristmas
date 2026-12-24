@@ -1,0 +1,9 @@
+M4 10s kind 3 joan: down: 22.8mm@3 44, 22.4mm@15 skirt5_4, 20.4mm@17 skirt3_4 | sat: 15.4mm@148 33, 15.1mm@149 33, 15.1mm@147 33 | up: 78.3mm@50 43, 72.5mm@49 43, 51.3mm@1 skirt5_1
+M4 11s kind 3 sophie: down: 35.9mm@3 skirt9_4, 30.8mm@4 skirt0_2, 20.9mm@13 skirt4_2 | sat: 3.6mm@123 2, 3.3mm@239 2, 1.9mm@96 2 | up: 160.9mm@48 toesL, 133.5mm@49 toesL, 64.4mm@67 kneeR2
+M4 12s kind 3 lisa: down: 37.3mm@12 skirt1_4, 33.4mm@3 skirt0_4, 29.5mm@14 skirt8_4 | sat: 5.4mm@114 20, 5.3mm@102 20, 5.2mm@101 20 | up: 86.8mm@71 skirt3_4, 82.4mm@56 43, 74.9mm@143 43
+M4 14s kind 3 karen: down: 46.9mm@12 skirt10_0, 38.3mm@13 skirt10_0, 28.1mm@15 skirt0_0 | sat: 10.7mm@59 36, 10.7mm@60 36, 10.5mm@58 36 | up: 97.7mm@56 toesL, 92.1mm@55 43, 74.5mm@143 toesL
+M4 15s kind 7 joan: down: 26.7mm@25 skirt4_3, 25.9mm@24 skirt4_3, 25.3mm@21 skirt8_3 | sat: 7.1mm@143 33, 7.0mm@144 33, 6.8mm@142 33 | up: 190.7mm@50 skirt5_4, 161.5mm@51 skirt5_3, 62.7mm@55 skirt9_3
+M4 17s kind 7 sophie: down: 50.0mm@4 skirt1_4, 46.2mm@3 skirt1_4, 19.0mm@0 skirt5_3 | sat: 7.1mm@53 21, 7.1mm@54 21, 7.0mm@52 21 | up: 164.5mm@48 skirt4_4, 162.8mm@47 skirt4_4, 75.2mm@55 skirt4_3
+M4 18s kind 7 lisa: down: 45.6mm@12 skirt4_4, 43.4mm@15 skirt9_4, 31.3mm@17 skirt3_4 | sat: 11.5mm@97 20, 11.5mm@96 20, 11.2mm@98 20 | up: 284.0mm@54 skirt3_4, 247.6mm@53 skirt4_4, 92.8mm@92 skirt7_4
+M4 19s kind 7 karen: down: 50.0mm@13 skirt10_0, 37.0mm@14 skirt10_0, 30.7mm@15 skirt0_0 | sat: 5.8mm@221 33, 5.5mm@220 33, 5.5mm@209 33 | up: 195.8mm@54 43, 186.2mm@53 43, 88.3mm@55 skirt6_2
+M4 19s PROBLEMS 2 warning sharper: strips could not be checked
