@@ -1,0 +1,39 @@
+q1 42s 
+stage 9 xr true
+quit called: at putAt (js/xmas/main.js?v=f70e990f28:1109:43) < at W.place (js/xmas/main.js?v=f70e990f28:1106:128) < at frame (js/xmas/main.js?v=f70e990f28:919:24) < at Object.sim (js/xmas/main.js?v=f70e990f28:385:359)
+runs 14 | pictures with a knock: n 48 middle 16.2 95% 22.0 most 31.5 | the rest: n 1072 middle 8.0 95% 17.1 most 37.0
+{"things clank":{"n":5,"most":3.199999999953434,"first":3.2,"at":" stage 9 recs 1"},"snap brick":{"n":3,"most":7.100000000093132,"first":7.1,"at":"9 bits 37 tris stage 9 recs 2"},"snap timber":{"n":9,"most":2.8999999999068677,"first":1.8,"at":"49 bits 314 tris stage 9 recs 21"},"things pot":{"n":3,"most":1.5,"first":0.6,"at":" stage 9 recs 17"},"hedge leaves":{"n":16,"most":3.2999999998137355,"first":2.4,"at":" stage 9 recs 14"},"things leaves":{"n":1,"most":1.1000000000931323,"first":1.1,"at":" stage 9 recs 25"}}
+slow ones [[12,38,"hedge",31.5,18.5]]
+things | 21 | 13 | D.update 8, park.look 2, park.update 2, O.rec 2, thump 2, meet 7
+snap | 18 | 13 | D.update 9, park.update 1, thump 1, meet 9, O.apart 1, O.snap 7
+snap | 22 | 16 | update 7, D.update 11, park.look 1, park.update 1, meet 4, dents.dent 6, O.snap 3
+snap | 16 | 11 | O.update 2, update 2, D.update 8, O.draw 1, meet 2, O.snap 2
+snap | 17 | 10 | D.update 3, park.look 3, park.update 3, meet 3, O.snap 2
+snap | 11 | 7 | D.update 3, meet 2
+things | 8 | 5 | 
+things | 11 | 6 | D.update 2, park.look 2, park.update 3, meet 2
+hedge | 16 | 11 | update 5, slide 3, D.update 6, meet 3, dents.dent 1, O.flatten 2
+hedge | 13 | 8 | update 3, slide 3, D.update 3, meet 3, O.flatten 2
+hedge | 20 | 12 | update 7, slide 4, D.update 7, park.look 1, park.update 1, meet 4, O.flatten 3
+hedge | 12 | 7 | update 1, slide 2, D.update 2, meet 1
+things | 16 | 11 | D.update 3, park.look 2, park.update 2, meet 3
+hedge | 22 | 10 | D.update 4, park.look 2, park.update 2, meet 3, O.flatten 2
+hedge | 16 | 7 | D.update 2, park.look 1, park.update 2, meet 1
+things | 19 | 9 | D.update 3, park.look 2, park.update 2
+snap | 23 | 11 | D.update 5, park.look 2, park.update 2, thump 2, meet 4, O.snap 3
+snap | 19 | 8 | D.update 2, meet 1, O.snap 1
+snap | 20 | 8 | D.update 2, park.look 1, park.update 1
+snap | 17 | 8 | D.update 2, park.look 1, park.update 1
+things | 19 | 9 | D.update 3, park.look 1, park.update 1, meet 2
+hedge | 19 | 9 | D.update 3, park.look 2, park.update 2, meet 2, O.flatten 1
+hedge | 19 | 9 | D.update 2, park.look 1, park.update 2, meet 2, O.flatten 2
+hedge | 20 | 8 | D.update 2, park.look 1, park.update 1, meet 2, O.flatten 1
+hedge | 18 | 8 | slide 2, D.update 2, park.look 1, park.update 1, meet 2, O.flatten 1
+hedge | 21 | 9 | D.update 4, park.look 1, park.update 1, meet 3, O.flatten 2
+new shaders: park: pool signs/park: signs+park: sales signs/park: signs+park: reception signs/park: signs ; Mesh/MeshLambertMaterial ; windy stood/things+knocked over/things ; sat nav/MeshBasicMaterial+Mesh/MeshBasicMaterial ; Mesh/MeshStandardMaterial ; SkinnedMesh/MeshLambertMaterial ; stickers/MeshLambertMaterial ; Mesh/MeshPhongMaterial+Karen's mop/MeshPhongMaterial+Bucket of suds/MeshPhongMaterial ; extras clock/ShaderMaterial ; pie dust/PointsMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshPhongMaterial ; Points/PointsMaterial ; Mesh/MeshBasicMaterial ; Mesh/snow lying ; Mesh/snowing ; Mesh/draught ; extra Lisa's scanner/MeshStandardMaterial+Mesh/MeshStandardMaterial ; Mesh/MeshBasicMaterial ; extra wrapping paper/MeshStandardMaterial+Mesh/MeshStandardMaterial ; Mesh/MeshStandardMaterial ; parked cars: insides/things+knocked car/things ; parked cars: glass/things: glass ; Mesh/MeshBasicMaterial ; shiny floor/ShaderMaterial ; Mesh/MeshLambertMaterial+spilt sand/MeshLambertMaterial+extra Sophie's phone/MeshLambertMaterial ; Mesh/MeshBasicMaterial ; knocked car/things: glass
+3 4 - ms 12 draw 5 textures 0 shapes 0 shaders things159 : 
+6 14 - ms 17 draw 7 textures 0 shapes 0 shaders 174 : 
+7 1 - ms 21 draw 6 textures 0 shapes 1 shaders things177 : windy stood/things
+shaders made 49 textures 88 over 37
+draws 302, without what is down 294, kinds down 12
+q1 42s no errors
