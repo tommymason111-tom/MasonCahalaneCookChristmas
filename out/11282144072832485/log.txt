@@ -24,3 +24,13 @@ ui3-insets 110s   844x390 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn
 ui3-insets 129s in sandybayhangry
 ui3-insets 155s hangryS:job:toast:hold job michael
 ui3-insets 155s   390x844 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick
+ui3-insets 168s   375x667 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick
+ui3-insets 172s   667x375 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick
+ui3-insets 177s   844x390 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick
+ui3-insets 180s PROBLEMS 7 warning sharper: strips could not be checked
+   hangry:job:pop:toast:ask:hold:hint 390x844 1 over
+   hangry:job:pop:toast:ask:hold:hint 375x667 2 over
+   hangry:job:pop:toast:ask:hold:hint 667x375 6 over
+   hangry:job:pop:toast:ask:hold:hint 844x390 6 over
+   hangry:hold:dials:ask:toast 390x844 1 over
+   hangry:hold:dials:ask:toast 375x667 1 over
