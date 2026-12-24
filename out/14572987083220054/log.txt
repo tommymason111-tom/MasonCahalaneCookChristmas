@@ -1,5 +1,0 @@
-h3 11s house 0.05x6.60 h1.20 at -27.1,3.3: GAVE snap bits 1 far 0 kg 55 timber speed 5.9 -> 5.7 past it 1.2 m, over 4, step 7.8 ms, most 0.000, moving 0 heap 234/522 crash timber,crash leaves
-h3 14s house 0.17x0.16 h5.20 at 4.6,17.8: GAVE drawn kg 75 clank speed 5.9 -> 5.6 past it 1.8 m, over 1, step 3.0 ms, most 0.000, moving 0 heap 234/522 hit_metal,crash crash,crash thud
-h3 15s house 1.43x0.13 h1.10 at -7.5,7.0: STOPPED IT kg -  speed 9.1 -> 5.4 past it -4.8 m, over 0, step 3.3 ms, most 0.020, moving 0 heap 234/522 crash crash,alarm,sd_glass
-h3 16s house 1.30x1.30 h1.18 at -17.6,2.4: GAVE drawn kg 22 leaves speed 6.1 -> 5.9 past it -0.5 m, over 2, step 1.1 ms, most 0.000, moving 0 heap 234/522 alarm,crash leaves
-h3 17s no errors
