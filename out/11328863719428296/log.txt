@@ -1,0 +1,13 @@
+sc 42s 0 "sugar party globe wardrobe"
+sc 46s 1 {"going":false,"K":false,"list":0,"dead":false,"D":true,"cars":3,"mode":"roam","park":true,"all":"sugar party globe wardrobe telly cheats suitcase selfie statues scooter plug"}
+sc 49s 2 {"going":false,"K":false,"list":0,"dead":false,"D":true,"cars":3,"mode":"roam","park":true,"all":"sugar party globe wardrobe telly cheats suitcase selfie statues scooter plug"}
+sc 52s 3 {"going":false,"K":false,"list":0,"dead":false,"D":true,"cars":3,"mode":"roam","park":true,"all":"sugar party globe wardrobe telly cheats suitcase selfie statues scooter plug"}
+sc 55s 4 {"going":false,"K":false,"list":0,"dead":false,"D":true,"cars":3,"mode":"roam","park":true,"all":"sugar party globe wardrobe telly cheats suitcase selfie statues scooter plug"}
+sc 58s 5 {"going":false,"K":false,"list":0,"dead":false,"D":true,"cars":3,"mode":"roam","park":true,"all":"sugar party globe wardrobe telly cheats suitcase selfie statues scooter plug"}
+sc 60s 6 {"going":false,"K":false,"list":0,"dead":false,"D":true,"cars":3,"mode":"roam","park":true,"all":"sugar party globe wardrobe telly cheats suitcase selfie statues scooter plug"}
+sc 63s 7 {"going":false,"K":false,"list":0,"dead":false,"D":true,"cars":3,"mode":"roam","park":true,"all":"sugar party globe wardrobe telly cheats suitcase selfie statues scooter plug"}
+sc 66s 8 {"going":false,"K":false,"list":0,"dead":false,"D":true,"cars":3,"mode":"roam","park":true,"all":"sugar party globe wardrobe telly cheats suitcase selfie statues scooter plug"}
+sc 68s 9 {"going":false,"K":false,"list":0,"dead":false,"D":true,"cars":3,"mode":"roam","park":true,"all":"sugar party globe wardrobe telly cheats suitcase selfie statues scooter plug"}
+sc 71s 10 {"going":false,"K":false,"list":0,"dead":false,"D":true,"cars":3,"mode":"roam","park":true,"all":"sugar party globe wardrobe telly cheats suitcase selfie statues scooter plug"}
+sc 72s FAILED page.evaluate: Target crashed 
+sc 72s PROBLEMS 1 CRASH
