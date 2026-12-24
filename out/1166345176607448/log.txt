@@ -1,0 +1,2 @@
+STEPS 25s ready [true,true]
+STEPS 61s in {"phase":"on","was":"collect","stage":"run","aboard":["joan","tommy","jimmy","lisa","sophie","karen","paul","michael"],"made":[true,true,true]}
