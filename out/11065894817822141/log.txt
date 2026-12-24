@@ -1,1 +1,7 @@
 block 62s ready true cops true in 30031 ms
+block 99s ["block made true in 583 ms, tries 0",{"placed":[[126,2.9,1.1,1.1,2,false,true]],"met":1,"worst":15.1,"mean":0.028,"say":["🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family","Want to go faster? Press T for TURBO","🚧 ROADBLOCK! Smash through the middle, or go round on the grass","⚠️ Your car's taking a beating!","Ten seconds out of their sight and you've lost them","💨 The engine's smoking! It won't take much more","🔥 Your car's on FIRE!","You can get out and run for it: C","🔥 That's it, your car's had it!","🔥 Your car's had it! Get out and find another one","💥 Stand back, it's going to BLOW!","There's a AK-47! Click it to pick it up","🚗 Find another car! There's one 30 metres off, with a light on it","🚗 Find another car! There's one 35 metres off, with a light on it","🚗 Find another car! There's one 20 metres off, with a light on it","🚗 Find another car! There's one 70 metres off, with a light on it"]},"on again off"]
+block 100s FAILED page.evaluate: ReferenceError: B is not defined
+    at eval (eval at evaluate (:311:30), <anonymous>:1:95)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+block 100s PROBLEMS 1 warning sharper: strips could not be checked
