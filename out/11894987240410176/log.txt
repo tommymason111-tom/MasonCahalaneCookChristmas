@@ -1,2 +1,4 @@
 q2B 23s first ready 9116 in 13995 MB by then 1.9 MB after 9 s 1.9 337 files [] {"three.module.js":1.3}
 q2B 23s heap 449
+q2B 47s second ready 9489 in 15074 MB by then 1.9 MB after 9 s 1.9 316 files [] 
+q2B 47s heap 543
