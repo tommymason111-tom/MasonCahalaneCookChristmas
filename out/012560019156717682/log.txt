@@ -1,9 +1,0 @@
-n2 8s {"at":55,"who":["Mesh<PerspectiveCamera:MeshBasicMaterial"],"name":"","near":["45:4->0"]}
-n2 8s {"at":246,"who":[],"name":"","near":null}
-n2 8s {"at":305,"who":[],"name":"","near":["31:0->1","50:144416->142432"]}
-n2 8s {"at":1817,"who":["Mesh<Scene:ShaderMaterial"],"name":"","near":["0:11->19","1:12->20"]}
-n2 8s {"at":2443,"who":[],"name":"","near":null}
-n2 8s {"at":2611,"who":["SkinnedMesh<Group:MeshLambertMaterial"],"name":"","near":null}
-n2 8s {"at":2640,"who":["SkinnedMesh<Group:MeshLambertMaterial"],"name":"","near":null}
-n2 8s pictures (ms, MB): [[51,0.8]]
-n2 8s PROBLEMS 1 warning sharper: strips could not be checked

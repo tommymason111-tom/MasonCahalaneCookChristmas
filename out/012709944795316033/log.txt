@@ -1,0 +1,2 @@
+sg4 13s {"strips":16,"longestStrip":"3.5","smallerCopies":[[0,0],[537,0]],"pictures":"0 45 0 0 25 0 0 32 0 0 30 0 0 S26 0 0 20 0 0 16 0 0 16 0 0 13 0 0 16 0 0 15 0 0 15 0 0 18 0 0 S17 0 0 13 0 0 S12 0 0 13 0 0 S16 0 0 S19 0 0 15 0 0 22 0 0 16 0 14 0 15 0 13 0 16 0 14 0 13 0 15 0 14 0 16"}
+sg4 13s PROBLEMS 1 warning sharper: strips could not be checked
