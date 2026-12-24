@@ -1,7 +1,0 @@
-h2-iphone 9s old in
-h2-iphone 12s SAYS sharper: strips could not be checked
-h2-iphone 32s new in
-h2-iphone 71s park {"old":{"x":0,"z":9.5,"npc":null,"cast":8,"bar":null,"tris":2,"calls":1},"new":{"x":0,"z":9.5,"npc":["hettie","len","ivy"],"cast":8,"bar":"away","tris":2,"calls":1}}
-h2-iphone 141s park old moving it on: middle 2.40 mean of quickest 90% 2.37 95th 4.40 99th 7.50 most 57.40 | drawing: middle 6.40 mean of quickest 90% 6.30 95th 11.20 99th 15.90 most 81.90
-h2-iphone 141s park new moving it on: middle 3.20 mean of quickest 90% 3.17 95th 6.60 99th 9.60 most 38.00 | drawing: middle 6.70 mean of quickest 90% 6.65 95th 13.20 99th 19.90 most 60.50
-h2-iphone 141s PROBLEMS 1 warning sharper: strips could not be checked
