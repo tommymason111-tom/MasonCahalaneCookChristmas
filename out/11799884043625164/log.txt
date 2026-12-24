@@ -1,0 +1,29 @@
+pgcard 27s [true,true,true]
+pgcard 32s who 390x844 {"title":"Who are you playing?","lines":1,"clear":7.7,"shut":16,"scrolls":0,"card":[187,657,844],"n":10,"cut":[]}
+pgcard 33s who 375x667 {"title":"Who are you playing?","lines":1,"clear":9.1,"shut":13,"scrolls":0,"card":[99,568,667],"n":10,"cut":[]}
+pgcard 34s who 844x390 {"title":"Who are you playing?","lines":1,"clear":8.1,"shut":159,"scrolls":0,"card":[39,351,390],"n":10,"cut":[]}
+pgcard 35s who 667x375 {"title":"Who are you playing?","lines":1,"clear":8.1,"shut":159,"scrolls":0,"card":[31,344,375],"n":10,"cut":[]}
+pgcard 36s whofull 390x844 {"title":"Who are you playing?","lines":1,"clear":7.7,"shut":16,"scrolls":0,"card":[153,691,844],"n":12,"cut":[]}
+pgcard 37s whofull 375x667 {"title":"Who are you playing?","lines":1,"clear":9.1,"shut":13,"scrolls":0,"card":[65,602,667],"n":12,"cut":[]}
+pgcard 38s whofull 844x390 {"title":"Who are you playing?","lines":1,"clear":8.1,"shut":159,"scrolls":0,"card":[10,380,390],"n":12,"cut":[]}
+pgcard 39s whofull 667x375 {"title":"Who are you playing?","lines":1,"clear":8.1,"shut":159,"scrolls":15,"card":[10,365,375],"n":12,"cut":[]}
+pgcard 40s pair 390x844 {"title":"Who's the other one?","lines":1,"clear":10.7,"shut":21,"scrolls":0,"card":[206,638,844],"n":9,"cut":[]}
+pgcard 41s pair 375x667 {"title":"Who's the other one?","lines":1,"clear":11.1,"shut":18,"scrolls":0,"card":[118,549,667],"n":9,"cut":[]}
+pgcard 42s pair 844x390 {"title":"Who's the other one?","lines":1,"clear":10.1,"shut":163,"scrolls":0,"card":[62,328,390],"n":9,"cut":[]}
+pgcard 43s pair 667x375 {"title":"Who's the other one?","lines":1,"clear":10.1,"shut":163,"scrolls":0,"card":[54,321,375],"n":9,"cut":[]}
+pgcard 44s yours 390x844 {"title":"Your game of pool","lines":1,"clear":3.7,"shut":35,"scrolls":0,"card":[278,566,844],"n":3,"cut":[]}
+pgcard 45s yours 375x667 {"title":"Your game of pool","lines":1,"clear":5.1,"shut":31,"scrolls":0,"card":[190,477,667],"n":3,"cut":[]}
+pgcard 46s yours 844x390 {"title":"Your game of pool","lines":1,"clear":4.1,"shut":176,"scrolls":0,"card":[56,334,390],"n":3,"cut":[]}
+pgcard 47s yours 667x375 {"title":"Your game of pool","lines":1,"clear":4.1,"shut":176,"scrolls":0,"card":[48,327,375],"n":3,"cut":[]}
+pgcard 51s swap 390x844 {"title":"Your game of pool","lines":0,"clear":-11,"shut":0,"scrolls":0,"card":[0,0,844],"n":3,"cut":[]}
+pgcard 52s swap 375x667 {"title":"Your game of pool","lines":0,"clear":-10,"shut":0,"scrolls":0,"card":[0,0,667],"n":3,"cut":[]}
+pgcard 53s swap 844x390 {"title":"Your game of pool","lines":0,"clear":-10,"shut":0,"scrolls":0,"card":[0,0,390],"n":3,"cut":[]}
+pgcard 54s swap 667x375 {"title":"Your game of pool","lines":0,"clear":-10,"shut":0,"scrolls":0,"card":[0,0,375],"n":3,"cut":[]}
+pgcard 55s over 390x844 {"title":"Sophie won!","lines":1,"clear":4.7,"shut":68,"scrolls":0,"card":[278,566,844],"n":3,"cut":[]}
+pgcard 55s over 375x667 {"title":"Sophie won!","lines":1,"clear":5.1,"shut":63,"scrolls":0,"card":[190,477,667],"n":3,"cut":[]}
+pgcard 56s over 844x390 {"title":"Sophie won!","lines":1,"clear":5.1,"shut":207,"scrolls":0,"card":[56,334,390],"n":3,"cut":[]}
+pgcard 57s over 667x375 {"title":"Sophie won!","lines":1,"clear":5.1,"shut":207,"scrolls":0,"card":[48,327,375],"n":3,"cut":[]}
+pgcard 57s PROBLEMS 4 swap 390
+   swap 375
+   swap 844
+   swap 667
