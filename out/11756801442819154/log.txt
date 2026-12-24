@@ -1,0 +1,7 @@
+poolph 27s {"me":true,"view":true,"d":0.582500000000004,"button":true}
+poolph 32s pic 0_near
+poolph 33s down {"on":false,"mine":false,"mode":"rest","yaw":"0.000","hit":1}
+poolph 34s pic 1_aim
+poolph 37s 80 px quickly turns 0.00 deg; 20 px slowly 0.00
+poolph 37s FAILED Cannot read properties of null (reading '0')
+poolph 37s no errors
