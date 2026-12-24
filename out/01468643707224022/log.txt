@@ -1,0 +1,18 @@
+bingoph 8s SAYS sharper: strips could not be checked
+bingoph 15s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":7301}
+bingoph 46s 
+word null
+tap true word null
+state play against Clive
+a wrong one false true
+a late one true
+over: won true after 24 calls 77 s; a line at 12 dabs 9 paints 35
+20 One score / 32 Buckle my shoe / 75 Strive and strive / 50 Half a century / 47 Four and seven / 11 Legs eleven / 16 Sweet sixteen / 51 Tweak of the thumb / 67 Made in heaven / 23 The Lord's my shepherd / 72 Six dozen / 1 Kelly's eye
+again play 0
+a thousand games: won 608 calls each 21.6 about 71 s
+lost over false
+walked off poster false
+reset poster false
+left 0
+bingoph 46s errors 0
+bingoph 46s PROBLEMS 1 warning sharper: strips could not be checked
