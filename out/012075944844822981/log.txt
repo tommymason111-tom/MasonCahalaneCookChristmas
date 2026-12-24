@@ -1,2 +1,11 @@
 nx_vr 18s in
 nx_vr 19s start [2.85,2.25,-0.75]
+nx_vr 22s lid {"tilt":0.82,"at":"lid","dist":0.064,"stuck":true,"lidHeld":"chlid","popAtMm":60,"pulses":4,"lidOff":0.267,"n":74}
+nx_vr 23s lid back on {"over":true,"shut":true,"lidGone":true,"lids":0}
+nx_vr 28s squeeze + twist {"stuck":true,"twistRad":0.72,"held":null,"lids":1}
+nx_vr 30s a sweet {"n":74,"at":"sweet","held":"minihero","n2":73,"eaten":true,"after":0,"wrap":1}
+nx_vr 32s several [["minihero","minihero","minihero"],70]
+nx_vr 36s tip it up {"was":70,"left":26,"bits":26}
+nx_vr 38s table {"far":0.67,"alone":null,"steady":"lid","open":true,"lid":"chlid"}
+nx_vr 51s radar {"asks":["ask","6.1","0.88"],"taken":[true,"ta","nibble","0.4"],"after":["",null,"wander"],"said":["joan: Is that my tin? Wait for me!","🍫📡 Nan heard that from 6 metres away","paul: That computer of yours. I could've made you one. Couple of bits off Marketplace.","That's Teddy's ball: pick it up and throw it for him!","joan: I shouldn't, really. But I will, if you're offering.","joan: Ooh, you ARE good to me.","sophie: Holiday with the girls, then I'll think about boys. Then another holiday.","jimmy: It's got water cooling, Uncle Paul.","karen: Lisa, our girls are single. We should do something. We're doing something.","paul: I've got a washing-up bowl.","karen: There. Was that so hard?","michael: I'm not annoying, I'm enthusiastic.","jimmy: ...That's not the worst idea I've heard."]}
+nx_vr 51s PROBLEMS 1 warning sharper: strips could not be checked
