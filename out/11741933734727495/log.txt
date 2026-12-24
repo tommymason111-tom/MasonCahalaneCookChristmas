@@ -14,3 +14,23 @@ ui3-insets 49s   390x844 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-s
 ui3-insets 49s     OVER: btn-jump* x ask-no* 56x6 [194,550,258,614] [202,502,298,556]
 ui3-insets 52s   375x667 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump ask-yes ask-no
 ui3-insets 52s     OVER: btn-jump* x ask-no* 49x12 [179,393,243,457] [195,351,291,405]
+ui3-insets 55s   667x375 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump ask-yes ask-no
+ui3-insets 58s   844x390 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump ask-yes ask-no
+ui3-insets 65s hangry:job:dials job paul
+ui3-insets 66s   390x844 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
+ui3-insets 73s   375x667 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
+ui3-insets 76s   667x375 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
+ui3-insets 79s   844x390 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
+ui3-insets 97s in sandybayhangry
+ui3-insets 113s hangryS:job:toast:hold job lisa
+ui3-insets 114s   390x844 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump
+ui3-insets 135s   375x667 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump
+ui3-insets 140s   667x375 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump
+ui3-insets 146s   844x390 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump
+ui3-insets 151s PROBLEMS 7 warning sharper: strips could not be checked
+   hangry:job:pop:toast:ask:hold:hint 390x844 1 over
+   hangry:job:pop:toast:ask:hold:hint 375x667 2 over
+   hangry:job:pop:toast:ask:hold:hint 667x375 8 over
+   hangry:job:pop:toast:ask:hold:hint 844x390 3 over
+   hangry:hold:dials:ask:toast 390x844 1 over
+   hangry:hold:dials:ask:toast 375x667 1 over
