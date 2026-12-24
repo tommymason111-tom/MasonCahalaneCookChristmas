@@ -1,0 +1,28 @@
+BV 9s console sharper: strips could not be checked
+BV 10s up {"state":"here","ms":1646,"worst":5.7,"over40":0}
+BV 11s console sharper: strips could not be checked
+BV 11s espressomartini menu {"pose":true,"ng":true,"picked":"espressomartini","noGrabAfter":false}
+BV 12s    {"i":1,"text":"Get a cocktail glass","secs":0.7,"moved":true}
+BV 12s    {"i":1,"text":"Stand it on the black mat","secs":0.7,"moved":true}
+BV 13s    {"i":2,"text":"Get some ice with the ice scoop","secs":0.7,"moved":true}
+BV 14s    {"i":2,"text":"Tip the ice into the shaker","secs":1.2,"moved":true}
+BV 14s    {"i":3,"text":"Pick up the shaker","secs":0.7,"moved":true}
+BV 16s    {"i":3,"text":"Hold it up under the vodka","secs":2.3,"moved":true}
+BV 16s    {"i":4,"text":"Pick up the coffee liqueur","secs":0.7,"moved":true}
+BV 17s    {"i":4,"text":"Pour it into the shaker","secs":2,"moved":true}
+BV 18s    {"i":5,"text":"Get the little coffee cup","secs":0.7,"moved":true}
+BV 18s    {"i":5,"text":"Stand it under the left-hand spout","secs":0.7,"moved":true}
+BV 20s    {"i":5,"text":"Here it comes...","secs":2.8,"moved":true}
+BV 20s    {"i":6,"text":"Pick up the little coffee cup","secs":0.7,"moved":true}
+BV 22s    {"i":6,"text":"Pour it into the shaker","secs":2.5,"moved":true}
+BV 22s    {"i":7,"text":"Pick up the shaker's lid","secs":0.7,"moved":true}
+BV 23s    {"i":7,"text":"Put the lid on","secs":0.7,"moved":true}
+BV 23s    {"i":7,"text":"Pick up the shaker","secs":0.7,"moved":true}
+BV 25s    {"i":7,"text":"SHAKE IT!","secs":3.1,"moved":true}
+BV 26s    {"i":8,"text":"Pour it into the glass","secs":2.5,"moved":true}
+BV 27s    {"i":8,"text":"Pick up three coffee beans","secs":0.7,"moved":true}
+BV 27s    {"i":8,"text":"Float them on the top","secs":0.8,"moved":true}
+BV 28s    {"i":9,"text":"There you are: an espresso martini!","secs":0.7,"moved":true}
+BV 31s espressomartini end {"id":"espressomartini","held":true,"full":0.86,"on":["beans"],"lev":[0.86,0.86,0.86],"dead":true,"sips":6}
+BV 32s frames {"max":19.799999999813735,"over":0,"n":2626}
+BV 32s PROBLEMS 2 warning sharper: strips could not be checked
