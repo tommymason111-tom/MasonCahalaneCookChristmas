@@ -1,5 +1,0 @@
-TIPPH 9s in
-TIPPH 9s drunk by hand {"on":true,"level":1,"left":27.966666666666665,"frames":7,"held":false}
-TIPPH 15s {"spot":{"x":-1.8500000000000014,"z":-6.2500000000000036,"yaw":5.759586531581287,"s":33},"at6":[6,0.99,35],"afterWater":5,"wornOffAfter":35,"said":["[hic!]","lisa: Easy, tiger. There's a whole dinner to come.","sophie: selfie","lisa: Right, that's you on the squash.","[HIC-UP!]","[HIC!]","paul: chatter","[HIC!]","joan: Shall I pop the kettle on, love? A nice coffee'll sort you out.","[Pardon!]","[Pardon!]","michael: chatter","sophie: selfie","[HIC-UP!]","karen: chatter","[HIC-UP!]","lisa: chatter","[Pardon!]","[HIC-UP!]","joan: choc","charli: chatter","[HIC-UP!]","joan: Come and sit by me, sweetheart, before you topple over.","lisa: chatter","[HIC-UP!]","michael: wobble","[HIC-UP!]","[HIC-UP!]"]}
-TIPPH 26s same as before to the dot true and different in between true [true,true,false,1.0666083612715593,0.1520295549071853] {"zoom":1,"softened":0,"live":false,"rt":false,"own":0,"soft":0}
-TIPPH 26s no errors
