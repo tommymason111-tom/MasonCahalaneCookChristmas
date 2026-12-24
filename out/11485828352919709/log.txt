@@ -1,4 +1,0 @@
-poolph 31s {"me":true,"view":true,"d":0.582500000000004,"button":true}
-poolph 36s pic 0_near
-poolph 36s FAILED touchscreen.tap: hasTouch must be enabled on the browser context before using the touchscreen.
-poolph 36s no errors
