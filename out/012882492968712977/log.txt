@@ -1,0 +1,25 @@
+SM_t1 18s visit 1: ready at 6236 ms, pressed 1023 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 12 MB, in the 10 s after 484 MB, longest step 211 ms, over 60: 8, longest task 295
+SM_t1 18s    +1322 ms: 79 ms step, sent nothing big
+SM_t1 18s    +1434 ms: 119 ms step, sent nothing big
+SM_t1 18s    +2987 ms: 123 ms step, sent nothing big
+SM_t1 18s    +4629 ms: 96 ms step, sent nothing big
+SM_t1 18s    +6011 ms: 91 ms step, sent nothing big
+SM_t1 18s    +7659 ms: 211 ms step, sent nothing big
+SM_t1 18s    +7883 ms: 62 ms step, sent nothing big
+SM_t1 18s    +9535 ms: 127 ms step, sent nothing big
+SM_t1 18s    came in, after the press: lisa 1.4, joan 3.1, charli 4.6, karen 6.0, paul 7.9, michael 9.5
+SM_t1 18s    marks {"photos":3857,"ready":6236,"family":6331,"in-lisa":6332,"in-joan":8094,"in-charli":9785,"in-karen":11423,"in-paul":12826,"in-michael":14377,"in-sophie":16249}
+SM_t1 35s visit 2: ready at 5397 ms, pressed 1095 ms on, everybody in at 7056 (from the press), sent before ready 554 MB, between ready and the press 268 MB, in the 10 s after 468 MB, longest step 147 ms, over 60: 5, longest task 360
+SM_t1 35s    +43 ms: 70 ms step, sent nothing big
+SM_t1 35s    +2049 ms: 70 ms step, sent nothing big
+SM_t1 35s    +2381 ms: 147 ms step, sent nothing big
+SM_t1 35s    +3854 ms: 84 ms step, sent nothing big
+SM_t1 35s    +9977 ms: 65 ms step, sent nothing big
+SM_t1 35s    came in, after the press: lisa -0.6, joan -0.5, charli -0.3, karen 0.6, paul 1.1, michael 1.6, sophie 2.4, jimmy 4.0
+SM_t1 51s visit 3: ready at 5450 ms, pressed 1033 ms on, everybody in at 919 (from the press), sent before ready 554 MB, between ready and the press 428 MB, in the 10 s after 300 MB, longest step 62 ms, over 60: 2, longest task 78
+SM_t1 51s    +6 ms: 60 ms step, sent nothing big
+SM_t1 51s    +1581 ms: 62 ms step, sent nothing big
+SM_t1 51s    came in, after the press: lisa -0.6, joan -0.4, charli -0.3, karen -0.2, paul 0.1, michael 0.3, sophie 0.6, jimmy 0.7
+SM_t1 51s    marks {"photos":3651,"ready":5450,"family":5531,"in-lisa":5533,"in-joan":5624,"in-charli":5733,"in-karen":5867,"in-paul":5942,"in-michael":6028,"in-sophie":6141,"in-jimmy":6231,"photos-late":7210,"details":7397,"all-in":7402}
+SM_t1 51s PROBLEMS 30 warning [.WebGL-0x39ec020a0e00] GL_INVALID_VALUE: glTexSubImage2DRobustANGLE: Offset overflows texture dimensions.
+   warning [.WebGL-0x39ec0250ae00] GL_INVALID_VALUE: glTexSubImage2DRobustANGLE: Offset overflows texture dimensions.
