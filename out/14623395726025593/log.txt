@@ -1,8 +1,0 @@
-bt 12s -27.1,3.3: gave 11, put back 11, all as it was
-bt 12s 27.1,3.3: gave 8, put back 8, NOT AS IT WAS: boxes
-bt 12s 4.6,17.8: gave 6, put back 6, NOT AS IT WAS: boxes
-bt 12s -26.4,7.3: gave 10, put back 10, all as it was
-bt 12s -17.6,2.4: gave 4, put back 4, NOT AS IT WAS: boxes
-bt 12s about: 5 more gave, heaps 0/0 moving 1 recs 5
-bt 12s 39 hits gave; drove 96 s; in what's solid: {}; walked through 0, not 0
-bt 12s no errors
