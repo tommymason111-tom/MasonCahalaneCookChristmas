@@ -1,0 +1,37 @@
+F2 14s karen stood  | heel 1.3 toe 1.8 (-1)  heel 1.4 toe 1.3 (1)
+F2 14s     joints (cm) hip 61.9/61.9 want 61.9 | knee 50.5/50.5 want 50.5 | ankle 5.5/5.5 want 5.4 | sole at rest 4.0 bob -0.209 rootFloor 0.009 rootpos 0.000
+F2 14s karen k7 h0.515 gap 0.1 tip 1 | heel 2.2 toe 2.1 (0)  heel 2.0 toe 1.9 (1)
+F2 14s     joints (cm) hip 66.9/66.9 want 66.9 | knee 50.9/50.9 want 50.9 | ankle 5.9/5.9 want 5.8 | sole at rest 4.0 bob -0.159 rootFloor 0.009 rootpos 0.000
+F2 14s karen k3 h0.585 gap 0.5 tip 3 | heel 2.3 toe 1.8 (3)  heel 2.2 toe 1.5 (3)
+F2 14s     joints (cm) hip 68.4/68.4 want 68.4 | knee 52.4/52.4 want 52.4 | ankle 7.5/7.5 want 7.4 | sole at rest 4.0 bob -0.153 rootFloor 0.018 rootpos 0.000
+F2 14s karen k4 h0.600 gap 1.2 tip 8 | heel 4.3 toe 2.4 (7)  heel 4.0 toe 2.2 (7)
+F2 14s     joints (cm) hip 60.4/60.4 want 60.4 | knee 49.9/49.9 want 49.9 | ankle 5.3/5.3 want 5.2 | sole at rest 4.0 bob -0.224 rootFloor 0.009 rootpos 0.000
+F2 14s karen k0 h0.520 gap -0.5 tip 0 | heel 2.1 toe 2.2 (-0)  heel 2.0 toe 2.0 (0)
+F2 14s charli stood  | heel 1.7 toe 1.2 (2)  heel 10.2 toe 1.6 (26)
+F2 14s     joints (cm) hip 62.3/62.3 want 62.3 | knee 50.7/50.7 want 50.7 | ankle 5.7/5.7 want 5.6 | sole at rest 4.0 bob -0.212 rootFloor 0.009 rootpos 0.000
+F2 14s charli k7 h0.515 gap 0.4 tip 2 | heel 2.3 toe 1.7 (2)  heel 2.4 toe 1.9 (2)
+F2 14s     joints (cm) hip 66.9/66.9 want 66.9 | knee 51.2/51.2 want 51.2 | ankle 6.2/6.2 want 6.2 | sole at rest 4.0 bob -0.166 rootFloor 0.009 rootpos 0.000
+F2 14s charli k3 h0.585 gap 0.9 tip 5 | heel 2.8 toe 1.5 (6)  heel 2.9 toe 1.8 (4)
+F2 14s     joints (cm) hip 68.8/68.8 want 68.8 | knee 51.2/51.2 want 51.2 | ankle 6.1/6.1 want 6.0 | sole at rest 4.0 bob -0.155 rootFloor 0.018 rootpos 0.000
+F2 14s charli k4 h0.600 gap -0.0 tip 0 | heel 2.6 toe 2.5 (0)  heel 2.8 toe 2.7 (0)
+F2 14s     joints (cm) hip 60.4/60.4 want 60.4 | knee 49.9/49.9 want 49.9 | ankle 5.2/5.2 want 5.2 | sole at rest 4.0 bob -0.231 rootFloor 0.009 rootpos 0.000
+F2 14s charli k0 h0.520 gap -0.4 tip 0 | heel 1.7 toe 1.6 (0)  heel 1.9 toe 1.8 (0)
+F2 14s lisa stood  | heel 1.2 toe 1.2 (0)  heel 11.0 toe 16.6 (-12)
+F2 14s     joints (cm) hip 62.8/62.8 want 62.8 | knee 52.5/52.5 want 52.5 | ankle 5.5/5.5 want 5.3 | sole at rest 4.0 bob -0.251 rootFloor 0.009 rootpos 0.000
+F2 14s lisa k7 h0.515 gap 0.1 tip 0 | heel 2.1 toe 2.0 (0)  heel 2.8 toe 2.7 (0)
+F2 14s     joints (cm) hip 68.0/68.0 want 68.0 | knee 53.2/53.2 want 53.1 | ankle 6.1/6.1 want 6.0 | sole at rest 4.0 bob -0.199 rootFloor 0.009 rootpos 0.000
+F2 14s lisa k3 h0.585 gap 0.7 tip 3 | heel 2.5 toe 1.4 (3)  heel 3.3 toe 2.2 (3)
+F2 14s     joints (cm) hip 69.5/69.5 want 69.5 | knee 54.7/54.7 want 54.6 | ankle 7.7/7.7 want 7.7 | sole at rest 4.0 bob -0.193 rootFloor 0.018 rootpos 0.000
+F2 14s lisa k4 h0.600 gap 1.4 tip 6 | heel 4.2 toe 2.0 (6)  heel 4.9 toe 2.7 (6)
+F2 14s     joints (cm) hip 61.3/61.3 want 61.3 | knee 52.2/52.2 want 52.2 | ankle 5.3/5.3 want 5.2 | sole at rest 4.0 bob -0.266 rootFloor 0.009 rootpos 0.000
+F2 14s lisa k0 h0.520 gap -0.2 tip 0 | heel 2.0 toe 2.0 (0)  heel 2.6 toe 2.7 (-0)
+F2 14s jimmy stood  | heel 12.1 toe 4.3 (27)  heel 3.1 toe 1.2 (5)
+F2 14s     joints (cm) hip 63.6/63.6 want 63.6 | knee 57.0/57.0 want 57.0 | ankle 5.7/5.7 want 5.7 | sole at rest 4.5 bob -0.231 rootFloor 0.009 rootpos 0.000
+F2 14s jimmy k7 h0.515 gap -0.3 tip 0 | heel 3.0 toe 1.0 (5)  heel 2.9 toe 1.0 (5)
+F2 14s     joints (cm) hip 68.6/68.6 want 68.6 | knee 57.2/57.2 want 57.1 | ankle 5.7/5.7 want 5.7 | sole at rest 4.5 bob -0.181 rootFloor 0.009 rootpos 0.000
+F2 14s jimmy k3 h0.585 gap -0.1 tip 0 | heel 3.1 toe 1.0 (5)  heel 2.9 toe 1.1 (5)
+F2 14s     joints (cm) hip 70.1/70.1 want 70.1 | knee 57.7/57.7 want 57.7 | ankle 6.6/6.6 want 6.5 | sole at rest 4.5 bob -0.175 rootFloor 0.018 rootpos 0.000
+F2 14s jimmy k4 h0.600 gap -0.4 tip 0 | heel 3.9 toe 1.8 (5)  heel 3.7 toe 1.8 (5)
+F2 14s     joints (cm) hip 62.1/62.1 want 62.1 | knee 57.4/57.4 want 57.4 | ankle 6.0/6.0 want 5.9 | sole at rest 4.5 bob -0.246 rootFloor 0.009 rootpos 0.000
+F2 14s jimmy k0 h0.520 gap 0.2 tip 1 | heel 3.4 toe 1.0 (6)  heel 3.5 toe 1.0 (6)
+F2 14s no errors
