@@ -24,7 +24,7 @@ export default class Scanner {
   async load() {
     const E = this.E, g = this.g, S = SPOT[g.room.placeId] || SPOT.sandybay, rest = () => new Promise(r => setTimeout(r, 30));
     const tex = this.tex = new THREE.CanvasTexture(await drawSheet(rest)); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; await rest();
-    this.mat = new THREE.MeshStandardMaterial({ vertexColors: true, map: tex, roughness: 0.52, metalness: 0.02 }); const geo = await gun(); showOn(geo, cellOf.tape); const m = this.mesh = new THREE.Mesh(geo, this.mat); m.castShadow = true; m.receiveShadow = true; await rest();
+    this.mat = new THREE.MeshStandardMaterial({ vertexColors: true, map: tex, roughness: 0.52, metalness: 0.02 }); const geo = gun(); showOn(geo, cellOf.tape); const m = this.mesh = new THREE.Mesh(geo, this.mat); m.castShadow = true; m.receiveShadow = true; await rest();
     // lying on its side where she left it
     const q = new THREE.Quaternion().setFromAxisAngle(UP, S[3]).multiply(new THREE.Quaternion().setFromAxisAngle(V(0, 0, 1), Math.PI / 2)); this.held = new Held(E, { name: 'Lisa\'s scanner', mesh: m, mass: 0.35, at: [S[0], S[1] + 0.0335, S[2]], quat: q, lean: LEAN, thumb: true, word: () => (this.mode ? 'BEEP' : ''), go: (r, h) => this.pull(r, h), took: (h) => this.took(h), left: () => this.left() });
     // the beam: a thin fan of red from its window, and the line it draws on whatever it's pointed at
