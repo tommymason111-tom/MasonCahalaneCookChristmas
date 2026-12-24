@@ -661,7 +661,7 @@ export async function buildSandyBay(scene, sel = {}) {
 
   await step();
   // ======================================================== INSIDE (built at floor level, lifted on to the floor)
-  let hostSeat, quizSeats = [], dinnerSeats = [], STASH, TREE, DOGBED, KETTLE, TVINFO, FRIDGE, ISLAND, LARDER, KCOUNTER, flame = null, flameY = 0;
+  let hostSeat, quizSeats = [], dinnerSeats = [], STASH, COATS = null, TREE, DOGBED, KETTLE, TVINFO, FRIDGE, ISLAND, LARDER, KCOUNTER, flame = null, flameY = 0;
   const NAMES = ['NAN', 'KAREN', 'PAUL', 'TOMMY', 'CHARLI', 'LISA', 'MICHAEL', 'SOPHIE', 'JIMMY'];
   const TBL = { x: (XK + 0.05 + P1 - 0.06) / 2, z: 1.3, w: 0.95, d: 1.9, h: 0.76 };          // the kitchen table: running front to back (along z), six chairs, three a side
   await lift(FL, async () => {
@@ -1220,7 +1220,7 @@ export async function buildSandyBay(scene, sel = {}) {
       RM.slidingCupboard(X, CB.xw, CB.xf, CB.z0, CB.z1, IH, PAINT.hall, { open: true }); await step();
       // (its front door slid OPEN by the front door: coats on the rail, scarves and hats on the shelf, shoes and boots on
       // the floor, a bag, an umbrella; Nan's leaflets on the shelf and a bundle of post SORTED BY MICHAEL)
-      { const bay = await RM.cupboardOpenBay(X, CB.xw, CB.xf, CB.z0, CB.z1, IH, rnd), sx = (CB.xw + CB.xf) / 2; await step();
+      { const bay = await RM.cupboardOpenBay(X, CB.xw, CB.xf, CB.z0, CB.z1, IH, rnd), sx = (CB.xw + CB.xf) / 2; COATS = [{ x: CB.xf, z: (bay.z0 + bay.z1) / 2, nx: 1, nz: 0, w: bay.z1 - bay.z0, d: 0.42, y0: 0.55, y1: 1.7 }]; await step();
         note('SORTED BY MICHAEL (ALL THE SAME POSTCODE)', 0.2, 0.08, CB.xf - 0.01, 1.83, bay.z0 + 0.32, Math.PI / 2, '#ffffff', '#c8102e', 30); await step();
         note('LEAFLETS: 200 TO DO. (BINGO FIRST.)', 0.16, 0.08, CB.xf - 0.01, 1.83, bay.z1 - 0.18, Math.PI / 2, '#fff3c0', '#c8102e', 34, '#c8102e');
         k.spawns.push(new THREE.Vector3(sx, 1.8, bay.z0 + 0.3)); }
@@ -1467,7 +1467,7 @@ export async function buildSandyBay(scene, sel = {}) {
   room.dinner = { seats: dinnerSeats, table: { x: TBL.x, z: TBL.z, w: TBL.w, d: TBL.d, h: TBL.h, y: FL + TBL.h } };
   room.kitchen = { kettle: KETTLE, fridge: FRIDGE, counter: { x: KCOUNTER.x, y: FL + 0.93, z: KCOUNTER.z }, island: { x: ISLAND.x, y: FL + 0.93, z: ISLAND.z }, larder: LARDER };
   await step();
-  room.stash = STASH;
+  room.stash = STASH; room.coats = COATS;      // (coats: where they hang in the open, their front, the way they face: extras/wardrobe.js)
   room.tree = { x: TREE.x, z: TREE.z };
   room.drinks = drinksSpot;      // (the drinks fridge in shed 1: go out and fetch them)
   room.loose = looseList;      // the things you can pick up (separate meshes): [{ mesh, kind: 'picture' | 'object' | 'soft' | 'furniture', name, mass (kg), seatId? (its entry in room.seats) }]
