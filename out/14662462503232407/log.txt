@@ -1,0 +1,38 @@
+c6 37s 
+stage 9 xr true
+quit called: at putAt (js/xmas/main.js?v=f70e990f28:1109:43) < at W.place (js/xmas/main.js?v=f70e990f28:1106:128) < at frame (js/xmas/main.js?v=f70e990f28:919:24) < at Object.sim (js/xmas/main.js?v=f70e990f28:385:359)
+runs 14 | pictures with a knock: n 37 middle 7.8 95% 14.5 most 18.3 | the rest: n 1083 middle 5.1 95% 9.4 most 21.9
+{"sign clank":{"n":1,"most":2.199999999953434,"first":2.2,"at":" stage 9 recs 1"},"snap timber":{"n":5,"most":3.1000000000931323,"first":3.1,"at":"27 bits 177 tris stage 9 recs 2"},"snap clank":{"n":10,"most":5.600000000093132,"first":0.7,"at":"128 bits 1780 tris stage 9 recs 13"},"snap brick":{"n":8,"most":4.100000000093132,"first":2.9,"at":"4 bits 519 tris stage 9 recs 11"}}
+slow ones []
+sign | 10 | 7 | O.update 1, update 1, D.update 5, O.ask 1, meet 3, O.club 1, O.gives 1
+snap | 8 | 5 | D.update 3, meet 3, O.snap 3
+snap | 7 | 5 | D.update 3, meet 2, O.snap 1
+snap | 6 | 4 | D.update 1
+snap | 6 | 4 | D.update 2, meet 1
+snap | 5 | 3 | 
+snap | 8 | 5 | D.update 3, meet 1, O.club 1, O.gives 1
+snap | 11 | 8 | O.update 1, update 1, D.update 5, park.look 1, park.update 1, O.ask 1, O.club 2, O.gives 2
+snap | 7 | 5 | O.update 1, update 1, D.update 3, O.ask 1, O.club 2, O.gives 2
+snap | 11 | 8 | O.update 1, update 1, slide 5, D.update 6, O.ask 1, meet 5, O.club 2, O.gives 2, O.snap 3
+snap | 11 | 9 | O.update 2, update 2, D.update 6, O.ask 1, meet 4, O.club 1, O.gives 1, O.snap 4
+snap | 10 | 7 | D.update 5, meet 4, O.snap 3
+snap | 14 | 10 | update 1, D.update 8, park.look 1, park.update 1, meet 6, O.draw 1, O.snap 6
+snap | 8 | 5 | D.update 2, meet 2, O.snap 1
+snap | 15 | 5 | D.update 3
+snap | 11 | 7 | D.update 3, meet 2
+snap | 7 | 4 | D.update 2, meet 2, O.snap 2
+snap | 8 | 6 | D.update 4, meet 4, O.snap 3
+snap | 10 | 7 | D.update 5, meet 2, O.snap 2
+snap | 7 | 5 | slide 2, D.update 3, meet 2, O.snap 2
+snap | 9 | 7 | D.update 5, meet 4, O.snap 3
+snap | 10 | 6 | D.update 5, meet 3, O.snap 3
+snap | 7 | 4 | D.update 3, meet 2
+snap | 9 | 6 | update 1, D.update 4
+new shaders: park: clubhouse glass/park: terrace windows+park: door glass/park: terrace windows ; park: pool signs/park: signs+park: sales signs/park: signs+park: reception signs/park: signs ; park: pool water/park: pool water ; clubhouse: room, near/clubhouse+clubhouse: room, far/clubhouse+clubhouse: bar, near/clubhouse ; clubhouse: under, near/clubhouse: in the polish ; SkinnedMesh/MeshLambertMaterial ; Mesh/MeshBasicMaterial ; parked cars: insides/things ; parked cars: glass/things: glass
+1 16 - ms 18 draw 8 textures 0 shapes 2 shaders 175 : 
+6 5 - ms 8 draw 3 textures 0 shapes 0 shaders things178 : 
+8 21 - ms 9 draw 3 textures 0 shapes -1 shaders 186 : 
+8 27 snap ms 15 draw 5 textures 0 shapes 0 shaders park: terrace windows187 : park: clubhouse glass/park: terrace windows
+shaders made 13 textures 15 over 24
+draws 236, without what is down 236, kinds down 2
+c6 37s no errors
