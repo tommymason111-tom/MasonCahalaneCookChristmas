@@ -1,0 +1,5 @@
+const K = require('./wl_kit.js');
+module.exports = async (o) => { const { log, args } = o, place = args[0] || 'sandybay', pg = await K.open(o, place);
+  const r = await pg.evaluate(async () => { const E = XM.game.extras, w = E.by.wardrobe, R = XM.room, nav = R.nav, out = []; for (let i = 0; i < 900 && !(w && w.P && w.P.ready); i++) await new Promise(r => setTimeout(r, 100));
+    for (const c of w.ways) { const L = []; for (const s of [1, -1]) { let l = s + ': '; for (let d = 0.2; d < 2; d += 0.15) { const i = nav.idx(c.x + (c.nx ? s * d : 0), c.z + (c.nz ? s * d : 0)); l += i >= 0 && nav.free[i] ? '.' : '#'; } L.push(l); } out.push([c.door ? c.door.name : 'coats', c.x, c.z, c.nx, c.nz, c.w, L, (R.blockers || []).filter(b => c.x > b.x0 - 1 && c.x < b.x1 + 1 && c.z > b.z0 - 0.3 && c.z < b.z1 + 0.3).map(b => [b.x0, b.x1, b.z0, b.z1, b.y1].map(v => +(v || 0).toFixed(2)).join())]); }
+    out.push((R.doors || []).filter(d => /wardrobe/.test(d.name || '')).map(d => [d.name, d.isOpen, d.group && d.group.position.toArray().map(v => +v.toFixed(2)), d.w, d.h])); return out; }); for (const l of r) log(JSON.stringify(l)); };
