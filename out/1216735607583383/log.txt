@@ -1,9 +1,0 @@
-raw1 30s 0 sandybay geo 547 tex 333 prog 150 heap 56.7 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 1 + 0)
-raw1 30s    weighs (MB): browser 231, zygote 135, gpu-process 2580, utility 260, renderer 2437, free 10484
-raw1 119s 1 tewkes geo 610 tex 333 prog 257 heap 59.6 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 219 + 4)
-raw1 119s    weighs (MB): browser 245, zygote 135, gpu-process 2311, utility 277, renderer 2243, free 11038
-raw1 119s FAILED Cannot read properties of undefined (reading 'every')
-raw1 119s    weighs (MB): browser 245, zygote 135, gpu-process 2311, utility 277, renderer 2243, free 11038
-raw1 119s    the browser said [17869:17878:1224/141600.436917:ERROR:net/socket/socket_posix.cc:121] CreatePlatformSocket() failed: Address family not supported by protocol (97) / [17869:17878:1224/141600.437015:ERROR:net/socket/socket_posix.cc:121] CreatePlatformSocket() failed: Address family not supported by protocol (97) / [17869:17878:1224/141623.582627:ERROR:net/socket/socket_posix.cc:121] CreatePlatformSocket() failed: Address family not supported by protocol (97) / [17869:17878:1224/141624.580600:ERROR:net/socket/socket_posix.cc:121] CreatePlatformSocket() failed: Address family not supported by protocol (97) / [17869:17878:1224/141624.581193:ERROR:net/socket/socket_posix.cc:121] CreatePlatformSocket() failed: Address family not supported by protocol (97) / [17869:17878:1224/141624.581810:ERROR:net/socket/socket_posix.cc:121] CreatePlatformSocket() failed: Address family not supported by protocol (97)
-raw1 121s the browser is storing 59 files, 24 MB
-raw1 122s PROBLEMS 1 FAILED Cannot read properties of undefined (reading 'every')
