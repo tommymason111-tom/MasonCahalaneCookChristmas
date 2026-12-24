@@ -251,8 +251,8 @@ export class FoodFight {
     const to = this.where(f.to || 'me', f.aim) || this.where('me', f.aim), yaw = Math.atan2(to.x - r.root.x, to.z - r.root.z); if (!walking && !f.cower) c.faceYaw = yaw; c.lookAt = f.aim; c.lookUntil = Math.max(c.t, g.life.t) + 1; c.lookPri = 3;
     if (!walking && f.st !== 'go' && f.st !== 'done' && !c.habit && c.state === 'idle') H.start(c, 'foodfight', { f });
     if (f.cower) f.duckT = Math.max(f.duckT, 0.35);
-    // (you've walked at them and they've got out of your way: somewhere else, then)
-    if (!this.fling && !done && !f.cower && f.spot && (f.st === 'arm' || f.st === 'hide') && Math.hypot(f.spot.x - r.root.x, f.spot.z - r.root.z) > 0.6) { f.old = f.spot; f.spot = null; f.hide = 0; f.st = 'go'; }
+    // (you've walked at them and they've got out of your way: they'll do it from here, or somewhere else if that's still right by you)
+    if (!this.fling && !done && !f.cower && f.spot && (f.st === 'arm' || f.st === 'hide') && Math.hypot(f.spot.x - r.root.x, f.spot.z - r.root.z) > 0.6) { const P = g.player.head, d = Math.hypot(P.x - r.root.x, P.z - r.root.z); f.old = f.spot; f.hide = 0; if (d > 1.55 && d < 6) f.spot = { x: r.root.x, z: r.root.z, hide: 0 }; else { f.spot = null; f.st = 'go'; } }
     switch (f.st) {
       case 'go': {
         if (done) break; if (!f.spot) { if (this.fling) { f.spot = { x: r.root.x, z: r.root.z, hide: 0 }; f.st = 'arm'; f.wait = rnd(0.1, 0.6); break; } if (this.looked) break; this.looked = true; f.spot = this.look(f) || null; if (!f.spot) break; f.goT = 0; f.hide = 0; if (Math.hypot(f.spot.x - r.root.x, f.spot.z - r.root.z) > 0.35) { f.off = true; } if (!f.shouted) { f.shouted = true; this.say(c, 'in', 3); } }
