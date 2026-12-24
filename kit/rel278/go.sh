@@ -76,6 +76,12 @@ TO=300 DEV=quest t dartsvr $S/thg/t_ct_dvr.js CTV1
 TO=300 DEV=iphone t dartsph $S/thg/t_ct_darts.js CTD2
 TO=300 DEV=quest t clubtvvr $S/thg/t_ct_telly.js CTT3 vr
 TO=300 DEV=iphone t clubtvph $S/thg/t_ct_telly.js CTT2
+TO=560 DEV=quest t morevr $S/thg/t_dk_morevr.js mvr - 1
+TO=560 DEV=iphone t moreph $S/thg/t_dk_moreph.js mph
+TO=300 DEV=quest t chairsvr $S/thg/t_ct_chairs.js CTC2 vr
+TO=300 DEV=iphone t chairsph $S/thg/t_ct_chairs.js CTC3
+TO=450 DEV=quest t poolvr $S/thg/t_poolvr.js poolvrn 0
+TO=450 DEV=iphone t poolph $S/thg/t_poolph.js poolph 1
 TO=600 DEV=iphone t pieph $S/thg/t_food_pie.js ypie sandybay
 TO=600 DEV=pc t piemix $S/thg/t_food_mix.js ymix sandybay
 TO=600 DEV=quest t pievr $S/thg/t_food_vr.js PVS sandybay
