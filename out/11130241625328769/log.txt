@@ -1,0 +1,9 @@
+mx_vr_tk 29s in
+mx_vr_tk 30s start [-1.85,1.6,-3.85]
+mx_vr_tk 33s lid {"tilt":0.82,"at":"lid","dist":0.064,"stuck":true,"lidHeld":"chlid","popAtMm":60,"pulses":4,"lidOff":0.267,"n":81}
+mx_vr_tk 34s lid back on {"over":true,"shut":true,"lidGone":true,"lids":0}
+mx_vr_tk 36s squeeze + twist {"stuck":true,"twistRad":0.72,"held":null,"lids":1}
+mx_vr_tk 38s a sweet {"n":81,"at":"sweet","held":"minihero","n2":80,"eaten":true,"after":0,"wrap":1}
+mx_vr_tk 40s several [["minihero","minihero","minihero"],77]
+mx_vr_tk 43s tip it up {"was":77,"left":33,"bits":26}
+mx_vr_tk 45s table {"far":0.98,"alone":null,"steady":"lid","open":true,"lid":"chlid"}
