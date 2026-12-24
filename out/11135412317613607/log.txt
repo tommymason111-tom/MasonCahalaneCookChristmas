@@ -1,4 +1,0 @@
-PICP 12s start ["on","lisa,charli,paul","lisa 0.4,joan 1.4,charli 1.8,karen 3.2,paul 2.9,michael 12.0,sophie 14.6,jimmy 2.8","6.60,2.22,-2.40"]
-PICP 40s pics paul_thr0 paul_thr1 paul_thr2 paul_thr3 charli_thr0 paul_thr4 paul_thr5 charli_thr1 lisa_thr0 paul_thr6 got_charli lisa_thr1 charli_thr2 charli_thr3 lisa_thr2 wide1 view1 view2 wide2 duck_lisa wide3 karen_wipe
-PICP 40s res {"info":"lisa throw hide1 [\"6.6\",\"-0.4\",false] | charli throw hide0 [\"8.5\",\"-0.1\",false] | paul hide hide0 [\"5.1\",\"0.7\",false]","throws":24,"res":"Top shot: Lisa, 9 hits. Paul got Charli 6 times!","maxLoose":5,"max":"14.5 on,go,go,go","avg":"0.081","on":false}
-PICP 40s no errors
