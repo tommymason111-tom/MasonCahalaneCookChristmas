@@ -1,0 +1,2 @@
+h_xrsandybay 36s ["xr true",{"n":40,"tilt":0,"yawPerSec":1.15,"nudgeCm":2,"nudgeStepCm":0.53,"worstIn":0,"stuck":0,"msMean":0.23,"msMost":15.6,"over8":5,"of":4040,"knocks":514,"live":9,"pulses":0},"after 0"]
+h_xrsandybay 36s no errors
