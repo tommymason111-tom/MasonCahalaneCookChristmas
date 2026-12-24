@@ -1,4 +1,0 @@
-cl-pc-sc 48s in; surprises globe statues scooter plug
-cl-pc-sc 408s == scooter {"bad":["no scooter"]}
-cl-pc-sc 408s    !! no scooter
-cl-pc-sc 408s PROBLEMS 1 scooter: no scooter

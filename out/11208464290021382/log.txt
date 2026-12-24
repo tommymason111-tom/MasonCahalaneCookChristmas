@@ -1,5 +1,0 @@
-mx_chat_tk 28s in
-mx_chat_tk 32s joan ["ryan: joan, sophie","talk","joan:talk sophie:talk","perk 0.0s 2.8m","up 2.0s 2.8m"," 7.0s 2.8m","others: sophie:wander","25 s on: joan:follow/walk sophie:chat/idle","radar: done","Is that my tin? Wait for me!"]
-mx_chat_tk 37s michael ["telly: paul, michael","talk","paul:talk michael:talk","perk 0.0s 3.2m","up 2.2s 3.2m"," 7.3s 3.2m","others: paul:wander","25 s on: michael:sit/idle/capTip paul:wander/walk","radar: done","Don't start without me! / There he goes, look! / wobble"]
-mx_chat_tk 42s paul ["letterbox: michael, paul","talk","michael:talk paul:talk","priced mid chat: 0","perk 0.0s 2.8m","up 2.1s 2.8m"," 7.1s 2.7m","others: michael:wander","25 s on: paul:wander/walk michael:chat/walk","radar: done","That's about 8p a sweet, that! I'm having mine!"]
-mx_chat_tk 42s no errors
