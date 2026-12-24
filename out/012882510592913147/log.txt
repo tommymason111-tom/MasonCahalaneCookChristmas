@@ -1,0 +1,16 @@
+PM_qs 24s visit 1: ready at 12363 ms, pressed -847 ms on, everybody in at 845 (from the press), sent before ready 174 MB, between ready and the press 0 MB, in the 12 s after 164 MB, longest step 99 ms, over 60: 4, longest task 111
+PM_qs 24s    +7359 ms: 99 ms step, sent nothing big
+PM_qs 24s    +8098 ms: 61 ms step, sent nothing big
+PM_qs 24s    +8421 ms: 69 ms step, sent nothing big
+PM_qs 24s    +8552 ms: 71 ms step, sent nothing big
+PM_qs 24s    came in, after the press: lisa -0.5, joan -0.2, charli 0.1, karen 0.3, paul 0.4, michael 0.6, sophie 0.7, jimmy 0.9
+PM_qs 24s    marks {"photos":5101,"ready":12363,"family":10625,"in-lisa":10627,"in-joan":10969,"in-charli":11284,"in-karen":11631,"in-paul":11797,"in-michael":11944,"in-sophie":12086,"in-jimmy":12195,"photos-late":12349,"details":12353,"all-in":12361}
+PM_qs 43s visit 2: ready at 6910 ms, pressed -321 ms on, everybody in at 321 (from the press), sent before ready 174 MB, between ready and the press 0 MB, in the 12 s after 183 MB, longest step 112 ms, over 60: 2, longest task 126
+PM_qs 43s    +7382 ms: 88 ms step, sent nothing big
+PM_qs 43s    +8381 ms: 112 ms step, sent nothing big
+PM_qs 43s    came in, after the press: lisa -0.6, joan -0.4, charli -0.3, karen -0.1, paul 0.1, michael 0.2, sophie 0.2, jimmy 0.3
+PM_qs 62s visit 3: ready at 6974 ms, pressed -375 ms on, everybody in at 374 (from the press), sent before ready 174 MB, between ready and the press 0 MB, in the 12 s after 183 MB, longest step 91 ms, over 60: 1, longest task 102
+PM_qs 62s    +6073 ms: 91 ms step, sent nothing big
+PM_qs 62s    came in, after the press: lisa -0.7, joan -0.4, charli -0.2, karen -0.0, paul 0.1, michael 0.2, sophie 0.3, jimmy 0.4
+PM_qs 62s    marks {"photos":3142,"ready":6974,"family":5584,"in-lisa":5585,"in-joan":5927,"in-charli":6162,"in-karen":6397,"in-paul":6550,"in-michael":6713,"in-sophie":6817,"in-jimmy":6899,"photos-late":6965,"details":6967,"all-in":6973}
+PM_qs 62s PROBLEMS 1 warning sharper: strips could not be checked
