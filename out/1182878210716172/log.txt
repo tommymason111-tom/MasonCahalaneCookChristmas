@@ -1,0 +1,11 @@
+L2 15s SAYS sharper: strips could not be checked
+L2 22s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke"],"ms":8659}
+L2 53s 
+word null null
+on false 0
+true
+back on true 1
+reset true 1
+left 0
+L2 53s errors 0
+L2 53s PROBLEMS 1 warning sharper: strips could not be checked
