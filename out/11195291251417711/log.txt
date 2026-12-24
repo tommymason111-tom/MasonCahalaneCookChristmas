@@ -1,2 +1,0 @@
-npc 43s bmw ["Turn right","for Oakside","40 m",11]
-npc 53s PROBLEMS 1 warning sharper: strips could not be checked
