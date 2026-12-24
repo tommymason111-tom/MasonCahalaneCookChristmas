@@ -1,1 +1,3 @@
 pvjimmy 1s ERR SyntaxError: Unexpected token '<<'
+pvjimmy 121s FAILED page.waitForFunction: Timeout 120000ms exceeded.
+pvjimmy 121s PROBLEMS 1 PAGEERR Unexpected token '<<'
