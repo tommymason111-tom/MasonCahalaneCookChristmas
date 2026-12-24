@@ -49,3 +49,7 @@ nv_j_s 325s NOT right: AND ON to Nan's house from Escape ramp: 251 m in 30 s, lo
 nv_j_s 331s ok AND ON to Clubhouse from Escape ramp: 576 m in 52 s, longest stood still 0.2 s, stopped at -251.1,42.1
 nv_j_s 333s ok AND ON to Escape ramp (its foot) from Escape ramp: 119 m in 10 s, longest stood still 0.1 s, stopped at 82.6,-41.4
 nv_j_s 337s ok AND ON to Nan's house from Escape ramp (its foot): 345 m in 31 s, longest stood still 0.2 s, stopped at 2.1,11.6
+nv_j_s 341s ok AND ON to Clubhouse from Escape ramp (its foot): 455 m in 43 s, longest stood still 0.2 s, stopped at -251.0,42.1
+nv_j_s 343s ok AND ON to Escape ramp from Escape ramp (its foot): 120 m in 14 s, longest stood still 0.5 s, stopped at 192.6,15.1
+nv_j_s 343s NAVCLEAR NOT RIGHT: 2 things (sandybay)
+nv_j_s 343s no errors
