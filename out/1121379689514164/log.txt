@@ -1,0 +1,7 @@
+chof6 42s 28 START pedalo
+95 START washbowl
+123 START peru
+{"looks":3,"chose":3,"started":3}
+sat 50% of the time
+
+chof6 42s no errors

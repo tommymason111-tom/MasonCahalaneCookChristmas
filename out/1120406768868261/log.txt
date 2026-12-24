@@ -1,3 +1,5 @@
 ui2-insets 27s in sandybayroam
 ui2-insets 29s SAYS sharper: strips could not be checked
 ui2-insets 32s SAYS sharper: strips could not be checked
+ui2-insets 81s dream:guns:stars:toast:hint on guns 6 cls ready flat playing ui-grabmode ui-nothrow ui-drive ui-gun ui-guns ui-guns2
+ui2-insets 82s   390x844 dream-stars hud-obj hud-pause hud-toast stick btn-eat btn-sit hint btn-fire btn-swap btn-away glovebox satnav
