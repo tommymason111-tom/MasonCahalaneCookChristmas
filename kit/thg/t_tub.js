@@ -1,0 +1,11 @@
+// drop food and loose things into the baths, and see where they come to rest. args: place x0,x1,z0,z1 (world)
+const kit = require('../floorw/kit2.js'), bat = require('../floorw/battery.js');
+module.exports = async (o) => { const { log, args } = o, pg = await kit.open({ ...o, place: args[0], mode: 'roam' }); await kit.floor(pg, 0.05); await bat.put(pg);
+  const r = await pg.evaluate(async () => { XM.game.__nhRescue = { t: 1e9 }; XM.items.minFood = 0; for (const c of XM.cast) c.update = () => {}; const { THREE: T, room, items } = XM, V = T.Vector3, L = XM.game.loose, out = [];
+    const st = (room.stood || []).filter(s => /^(sb|tk)-bath$/.test(s.id)), SC = room.scale || 1, types = ['mincepie', 'roastie', 'pudding', 'orange', 'cracker', 'cokezero', 'sprout', 'sausageroll'];
+    const go = async (secs) => { let t = 0, i = 0; while (t < secs) { XM.sim(1 / 60); t += 1 / 60; if (++i % 40 === 0) await new Promise(r => setTimeout(r)); } };
+    for (const s of st) { const cx = s.x * SC, cz = s.z * SC, c = Math.cos(s.ry), sn = Math.sin(s.ry), W = [], fl = room.floorAt(cx, cz) || 0, at = (lx, lz) => new V(cx + lx * c + lz * sn, s.y + 1.1, cz - lx * sn + lz * c);
+      types.forEach((ty, i) => { const it = items.spawn(ty, at(-0.8 + i * 0.13, (i % 3 - 1) * 0.09)); it.obj.scale.setScalar(1); it.spawnScale = 1; it.temp = false; it.shelf = true; it.vel.set(0, -0.5, 0); W.push({ n: ty, p: () => it.pos, r: () => it.resting }); });
+      L.list.filter(e => !e.keepsake).slice(0, 5).forEach((e, i) => { L.take(e); L.place(e, at(-0.7 + i * 0.22, 0.02), e.restQ); L.held = e; L.drop(new V(0, -0.5, 0)); W.push({ n: 'loose ' + e.name, p: () => L.centreOf(e, new V()), r: () => !L.flying.has(e) }); });
+      await go(5); out.push(s.id + ' at ' + [cx, s.y, cz].map(q => q.toFixed(2)) + ' ry ' + s.ry.toFixed(2)); for (const w of W) { const p = w.p(), dx = p.x - cx, dz = p.z - cz; out.push(`   ${w.n} ${w.r() ? 'still' : 'MOVING'} ${(p.y - s.y).toFixed(3)} up, at ${(dx * c - dz * sn).toFixed(2)},${(dx * sn + dz * c).toFixed(2)}; drawn under: ${(F.list(p.x, p.z).map(q => (q[0] - s.y).toFixed(3)).filter(q => +q < p.y - s.y + 0.03).slice(0, 2)).join()}`); } }
+    return out; }); r.forEach(l => log(l)); };

@@ -1,0 +1,3 @@
+// what's stood in the roads at Sandy Bay
+module.exports = async ({ fresh, url, log, play }) => { const pg = await fresh(); await pg.addInitScript(() => { window.__RD = []; }); await pg.goto(url('?go=1&me=tommy&place=sandybay&mode=roam')); await pg.waitForFunction(() => document.body.classList.contains('ready') && window.XM, null, { timeout: 90000 });
+  log(JSON.stringify(await pg.evaluate(() => ({ rd: window.__RD, inRoad: XM.room.blockers.filter(b => !b.car && b.y1 > 0.2 && ((b.x1 > -36 && b.x0 < 46 && b.z1 > 7.6 && b.z0 < 12.9) || (b.x1 > 5.3 && b.x0 < 11.1 && b.z1 > 13 && b.z0 < 60) || (b.x1 > -31 && b.x0 < 46 && b.z1 > -26 && b.z0 < -20.8))).map(b => [b.x0, b.x1, b.z0, b.z1, b.y0 || 0, b.y1].map(v => +v.toFixed(2)).concat(b.what || '')) })))); };

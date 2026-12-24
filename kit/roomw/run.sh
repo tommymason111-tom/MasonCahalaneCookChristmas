@@ -1,0 +1,3 @@
+#!/bin/bash
+# run.sh <test.js> LABEL args...
+cd /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/vrwork; NODE_PATH=$(npm root -g) WORK=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/vrwork ROOT=${ROOT:-/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/pth} DEV=${DEV:-quest} NODRAW=${NODRAW-1} NOTRACK=${NOTRACK-1} timeout ${T:-58} node run.cjs "$@"

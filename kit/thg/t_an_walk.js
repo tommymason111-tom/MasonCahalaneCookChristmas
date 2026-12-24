@@ -1,0 +1,8 @@
+// strips of people walking, side and front: t_an_walk.js LABEL tag id,id... [n frames] [views s,f,b]
+const L = require('./t_an_lib.js');
+module.exports = async (o) => { const { log, args } = o, [tag, ids = 'tommy,joan', n = '12', views = 's,f'] = args, pg = await L.open(o, 'sandybay', 'roam', ids.split(',').includes('tommy') ? 'lisa' : 'tommy');
+  const ln = await pg.evaluate(() => { AN.ln = AN.line(6); AN.gy = AN.ln.y; const p = XM.player; if (p.rig) p.rig.position.set(AN.ln.x, 0, AN.ln.z); return AN.ln; }); log(JSON.stringify(ln));
+  for (const id of ids.split(',')) { const u = await pg.evaluate(async ([id, n, views]) => { const A = AN, c = A.who(id), l = A.ln, V = views.split(','); A.only = [id]; c.rag.placeAt(l.x, l.z, l.an); c.state = 'idle'; for (const o of XM.cast) if (o !== c) { o.rag.placeAt(l.x - 30, l.z, 0); }
+      A.quiet(); A.sim(40); c.goTo(l.bx, l.bz, 0.85); A.sim(110); A.sheet(170, 300, n, V.length); const g = c.gait, f = g.f || 1, ph0 = g.ph; const T = 1 / f / n, sub = Math.max(1, Math.round(T * 60));
+      const row = V.map(() => []); const S = A.S; for (let i = 0; i < n; i++) { V.forEach((v, k) => { S.i = k * n + i; if (v === 'R' || v === 'C') return A.view(c, v === 'R' ? -90 : 0, 2.7, c.rag.height * 0.66, 26, k === 0 ? g.ph.toFixed(2) : ''); A.view(c, v === 's' ? 90 : v === 'f' ? 0 : v === 'b' ? 180 : 45, 4.6, c.rag.height * 0.5, 26, k === 0 ? (g.ph.toFixed(2) + ' v' + (g.vb || 0).toFixed(2)) : ''); }); A.sim(sub); await new Promise(r => setTimeout(r)); } return A.done(); }, [id, +n, views]); L.save(tag + '_' + id, u); log(id, JSON.stringify(await pg.evaluate(() => AN.dbg))); }
+};

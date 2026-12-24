@@ -1,0 +1,6 @@
+// the longest pieces of work between pauses while a house is being changed. args: me:place:mode ... (the last visit to each is reported)
+module.exports = async ({ fresh, url, log, bad, args }) => {
+  const pg = await fresh(); await pg.goto(url('?go=1&q=medium&me=tommy&place=sandybay&mode=hangry')); await pg.waitForFunction(() => { const v = document.getElementById('enter-vr'); return v && !v.hidden && document.body.classList.contains('ready'); }, null, { timeout: 120000, polling: 50 });
+  await pg.evaluate(() => document.getElementById('enter-vr').click()); const inn = () => pg.waitForFunction(() => window.XM && XM.renderer.xr.isPresenting && !XM.app.busy && !XM.app.waiting && XM.allIn, null, { timeout: 300000, polling: 100 }); await inn();
+  for (const a of args) { const [me, place, mode] = a.split(':'); await pg.evaluate(() => { window.__slow && (window.__slow.length = 0); performance.clearMarks(); }); await pg.evaluate((p) => XM.app.switchTo(p), { me, place, mode }); const r = await pg.evaluate(() => ({ t: XM.app.times().at(-1), marks: XM.loadTimes().map(([n, a, d]) => n + ' ' + d).join(', '), slow: (window.__slow || []).sort((a, b) => b[0] - a[0]).slice(0, 26) })); log(a, JSON.stringify(r.t)); log('  ', r.marks); for (const s of r.slow) log('     ', s[0], 'ms, before', s[1], ' ## since', s[2]); await inn(); }
+};

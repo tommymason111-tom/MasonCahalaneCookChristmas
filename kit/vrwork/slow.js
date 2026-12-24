@@ -1,0 +1,3 @@
+// pace.js with a note kept of every piece of work longer than SLOW ms between pauses, and where it was
+module.exports = (src, ms) => src.replace('export async function step() {', `const __at = () => (new Error().stack || '').split('\\n').slice(3, 7).map(x => x.trim().replace(/^at (async )?/, '').replace(/http:\\/\\/localhost:\\d+\\/js\\//, '').replace(/\\?v=\\w+/, '')).join(' < '); let __pl = ''; window.__slow = [];
+export async function step() { if (next) { const piece = performance.now() - Math.max(window.__prevStep || 0, t0); if (piece > ${ms}) window.__slow.push([Math.round(piece), __at(), __pl]); __pl = __at(); window.__prevStep = performance.now(); }`);

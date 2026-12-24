@@ -1,0 +1,13 @@
+// names used but never declared (acorn scope check, rough): node undef.cjs file
+const acorn = require(process.env.ACORN), fs = require('fs'); const src = fs.readFileSync(process.argv[2], 'utf8'), ast = acorn.parse(src, { ecmaVersion: 2023, sourceType: 'module', locations: true });
+const G = new Set([...Object.getOwnPropertyNames(globalThis), 'window', 'document', 'location', 'navigator', 'localStorage', 'sessionStorage', 'innerWidth', 'innerHeight', 'requestAnimationFrame', 'addEventListener', 'XM', 'self', 'screen', 'arguments']); const bad = new Map();
+const pat = (p, f) => { if (!p) return; if (p.type === 'Identifier') f(p.name); else if (p.type === 'ObjectPattern') p.properties.forEach(q => pat(q.value || q.argument, f)); else if (p.type === 'ArrayPattern') p.elements.forEach(q => pat(q, f)); else if (p.type === 'AssignmentPattern') pat(p.left, f); else if (p.type === 'RestElement') pat(p.argument, f); };
+const decl = (n, S) => { if (!n || typeof n !== 'object') return; if (Array.isArray(n)) return n.forEach(x => decl(x, S)); if (n.type === 'VariableDeclaration') n.declarations.forEach(d => pat(d.id, x => S.add(x))); if (/^(Function|Class)Declaration$/.test(n.type)) { S.add(n.id.name); return; } if (/Function|Class/.test(n.type || '')) return; if (n.type === 'ImportDeclaration') n.specifiers.forEach(s => S.add(s.local.name)); for (const k in n) if (k !== 'loc') decl(n[k], S); };
+const go = (n, sc) => { if (!n || typeof n !== 'object') return; if (Array.isArray(n)) return n.forEach(x => go(x, sc)); if (!n.type) return;
+  if (/Function/.test(n.type)) { const S = new Set(); n.params.forEach(p => pat(p, x => S.add(x))); if (n.id) S.add(n.id.name); decl(n.body.type === 'BlockStatement' ? n.body.body : [], S); n.params.forEach(p => go(p, [...sc, S])); go(n.body, [...sc, S]); return; }
+  if (n.type === 'CatchClause') { const S = new Set(); pat(n.param, x => S.add(x)); go(n.body, [...sc, S]); return; }
+  if (n.type === 'Identifier') { if (!G.has(n.name) && !sc.some(s => s.has(n.name))) bad.set(n.name, n.loc.start.line); return; }
+  if (n.type === 'MemberExpression') { go(n.object, sc); if (n.computed) go(n.property, sc); return; } if (n.type === 'Property' || n.type === 'MethodDefinition' || n.type === 'PropertyDefinition') { if (n.computed) go(n.key, sc); go(n.value, sc); return; }
+  if (/Import|Export.*Specifier|LabeledStatement|BreakStatement|ContinueStatement|MetaProperty/.test(n.type)) { if (n.type === 'ImportExpression') go(n.source, sc); if (n.type === 'LabeledStatement') go(n.body, sc); return; }
+  for (const k in n) if (k !== 'loc') go(n[k], sc); };
+const T = new Set(); decl(ast.body, T); go(ast.body, [T]); console.log(process.argv[2], [...bad].map(([k, l]) => k + ':' + l).join(' ') || 'ok');

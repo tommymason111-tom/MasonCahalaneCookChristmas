@@ -1,0 +1,5 @@
+const kit = require('../floorw/kit2.js');
+module.exports = async (o) => { const { log, args } = o, pg = await kit.open({ ...o, place: args[0] });
+  const r = await pg.evaluate(async (P) => { const D0 = XM.details, t0 = performance.now(); for (let i = 0; i < 9000 && !D0.ready && performance.now() - t0 < 60000; i++) { D0.update(1 / 60); if (i % 20 === 0) await new Promise(r => setTimeout(r)); } const D = D0.D, M = D.map, R = XM.room, out = [];
+    for (const [x, z] of P) { const i = M.idx(x, z), fy = R.floorAt(x, z) || 0; out.push([x, z, 'top', M.top[i].toFixed(3), 'above', M.above[i].toFixed(2), 'used', M.used[i], 'wall', M.wall[i], 'pick', M.pick && M.pick[i], 'in', R.indoors(x, z), 'bed', M.bed && M.bed[i], 'fits', M.fits(x, z, 0.2, 0.2, 0, 0.2, { notFloor: true, lo: fy + 0.3, hi: fy + 1.5, margin: 0.01, tol: 0.01 }), M.fits(x, z, 0.3, 0.2, 0, 0.32, { notFloor: true, lo: fy + 0.3, hi: fy + 1.5, margin: 0.01, tol: 0.01 })].join(' ')); }
+    out.push(D0.skipped.map(s => s.split(' ')[0]).join(' ')); return out; }, JSON.parse(args[1])); r.forEach(s => log(s)); };
