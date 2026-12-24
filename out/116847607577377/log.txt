@@ -8,3 +8,12 @@ ck-five3 142s round 3 ["run",8] ["🏠 Menu",false,"off",0,3,false] errors 0
 ck-five3 143s after 3 {"heap":542,"geo":514,"tex":245,"prog":170,"kids":579,"dom":2398,"bodies":185}
 ck-five3 183s round 4 ["air",8] ["🏠 Menu",false,"off",0,3,false] errors 0
 ck-five3 185s after 4 {"heap":536,"geo":543,"tex":239,"prog":169,"kids":579,"dom":2398,"bodies":185}
+ck-five3 218s round 5 ["done",8] ["🏠 Menu",false,"off",0,3,false] errors 0
+ck-five3 219s after 5 {"heap":543,"geo":579,"tex":247,"prog":170,"kids":579,"dom":2398,"bodies":185}
+ck-five3 248s round 6 ["collect",4] ["🏠 Menu",false,"off",0,3,false] errors 0
+ck-five3 249s after 6 {"heap":544,"geo":618,"tex":267,"prog":170,"kids":580,"dom":2398,"bodies":185}
+ck-five3 249s from round 2 to the last: heap 4 MB, geometries 137, pictures 24, page 0
+ck-five3 249s PROBLEMS 2 warning sharper: strips could not be checked
+   memory climbing
+
+THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
