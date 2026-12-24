@@ -1,0 +1,5 @@
+ST 35s in
+ST 38s extras 1
+ST 38s == shiny
+ST 38s {"mop":[-1.555,0.134,-6.64],"up":[0.125,0.002],"batched":1,"grip":{"two":false},"n":638,"base":0.009000000000000001}
+ST 53s {"log":[],"held":true,"told":["🧽 | Karen's mop! | Go over the kitchen floor with it till it gleams"],"scrub0":false,"free":15,"pitch":"flatPitch","high":1,"half":{"t":2.8,"at":[-2.5500000000000007,-10.327000000000002,8.929326159220862],"scrub":true},"face":6,"t":6.4,"shut":5,"scale":["0.81","1.44"],"done":0.57,"on":true,"told2":["🧽 | Karen's mop! | Go over the kitchen floor with it till it gleams","✨ | You could eat your dinner off that! | Mind how you go, though: it's SLIPPY"]}
