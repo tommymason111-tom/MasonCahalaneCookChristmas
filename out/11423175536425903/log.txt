@@ -4,3 +4,7 @@ ck-six 110s round 1 ["air",8] ["🏠 Menu",null,"off",0,3,false] errors 0
 ck-six 111s after 1 {"heap":543,"geo":448,"tex":241,"prog":165,"kids":579,"dom":2398,"bodies":185}
 ck-six 158s round 2 ["air",8] ["🏠 Menu",false,"off",0,3,false] errors 0
 ck-six 158s after 2 {"heap":545,"geo":484,"tex":249,"prog":169,"kids":580,"dom":2398,"bodies":185}
+ck-six 204s round 3 ["air",8] ["🏠 Menu",false,"off",0,3,false] errors 0
+ck-six 205s after 3 {"heap":541,"geo":482,"tex":245,"prog":170,"kids":580,"dom":2398,"bodies":185}
+ck-six 246s round 4 ["air",8] ["🏠 Menu",false,"off",0,3,false] errors 0
+ck-six 247s after 4 {"heap":547,"geo":520,"tex":259,"prog":170,"kids":579,"dom":2398,"bodies":185}
