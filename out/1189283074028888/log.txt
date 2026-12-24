@@ -1,1 +1,26 @@
 J5 25s ready true cops true in 12650 ms
+J5 155s [
+ {
+  "mins": 10,
+  "pictures": 18000,
+  "jumps": {
+   "home|meet,D.update": {
+    "n": 1,
+    "worst": 0.25,
+    "at": "76.3 ; 41.9 ; 2.2 ; home 0.05 f 2.2 ; meet 0.13 / D.update 0.32"
+   },
+   "edge|meet,slide,D.update": {
+    "n": 2,
+    "worst": 0.23,
+    "at": "159.9 ; 37.6 ; 0.2 ; edge 0.50 f NaN ; meet 0.23 / slide 0.05 / D.update 0.26"
+   }
+  },
+  "longestInOneSpot": 571,
+  "spots": [
+   "19,4 v -0.7"
+  ],
+  "km": 0.16,
+  "still": true
+ }
+]
+J5 156s PROBLEMS 1 warning sharper: strips could not be checked
