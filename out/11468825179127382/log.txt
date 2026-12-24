@@ -5,3 +5,91 @@ pgE 42s pic 1_pair
 pgE 44s pic 2_break
 pgE 51s pic 4_yourgo
 pgE 57s pic 6_swap
+pgE 75s pic 7_over
+pgE 76s pic 8_ladder
+pgE 76s 0s OBJ Tommy breaks.
+7s SHOT me first red potted red 
+7s TOAST Tommy's reds! So Lisa's yellows. Tommy's go, still.
+7s   turn 0 shots 1 cols red/yellow left {"red":6,"yellow":7} win 
+9s OBJ Tommy's go: reds, 6 left.
+13s SHOT me first red potted red 
+13s TOAST Tommy pots one. Tommy goes again.
+13s   turn 0 shots 1 cols red/yellow left {"red":5,"yellow":7} win 
+13s OBJ Tommy's go: reds, 5 left.
+15s SHOT me first red potted red 
+15s TOAST Tommy pots one. Tommy goes again.
+15s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":7} win 
+15s OBJ Tommy's go: reds, 4 left.
+19s SHOT me first red potted - 
+19s TOAST Lisa's go.
+19s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":7} win 
+20s OBJ Lisa's go
+21s OBJ Lisa's go: yellows, 7 left.
+24s SHOT me first yellow potted yellow 
+24s TOAST Lisa pots one. Lisa goes again.
+24s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":6} win 
+24s OBJ Lisa's go: yellows, 6 left.
+27s SHOT me first yellow potted yellow 
+27s TOAST Lisa pots one. Lisa goes again.
+27s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":5} win 
+28s OBJ Lisa's go: yellows, 5 left.
+30s SHOT me first yellow potted yellow 
+30s TOAST Lisa pots one. Lisa goes again.
+30s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+31s OBJ Lisa's go: yellows, 4 left.
+36s SHOT me first yellow potted yellow 
+36s TOAST Lisa pots one. Lisa goes again.
+36s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":3} win 
+36s OBJ Lisa's go: yellows, 3 left.
+41s SHOT me first yellow potted - 
+41s TOAST Tommy's go.
+41s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":3} win 
+42s OBJ Tommy's go
+43s OBJ Tommy's go: reds, 4 left.
+47s SHOT me first red potted red 
+47s TOAST Tommy pots one. Tommy goes again.
+47s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":3} win 
+48s OBJ Tommy's go: reds, 3 left.
+51s SHOT me first red potted red 
+51s TOAST Tommy pots one. Tommy goes again.
+51s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":3} win 
+52s OBJ Tommy's go: reds, 2 left.
+55s SHOT me first red potted red 
+55s TOAST Tommy pots one. Tommy goes again.
+55s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":3} win 
+55s OBJ Tommy's go: reds, 1 left.
+58s SHOT me first red potted red 
+58s TOAST Just the black now! Tommy's on the black.
+58s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":3} win 
+58s OBJ Tommy's go: on the black.
+64s SHOT me first black potted - 
+64s TOAST Lisa's go.
+64s   turn 1 shots 1 cols red/yellow left {"red":0,"yellow":3} win 
+65s OBJ Lisa's go
+65s OBJ Lisa's go: yellows, 3 left.
+68s SHOT me first yellow potted - 
+68s TOAST Tommy's go.
+68s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":3} win 
+69s OBJ Tommy's go
+70s OBJ Tommy's go: on the black.
+76s SHOT me first black potted - 
+76s TOAST Lisa's go.
+76s   turn 1 shots 1 cols red/yellow left {"red":0,"yellow":3} win 
+77s OBJ Lisa's go
+78s OBJ Lisa's go: yellows, 3 left.
+81s SHOT me first yellow potted yellow 
+81s TOAST Lisa pots one. Lisa goes again.
+81s   turn 1 shots 1 cols red/yellow left {"red":0,"yellow":2} win 
+82s OBJ Lisa's go: yellows, 2 left.
+88s SHOT me first yellow potted - 
+88s TOAST Tommy's go.
+88s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":2} win 
+89s OBJ Tommy's go
+90s OBJ Tommy's go: on the black.
+96s SHOT me first black potted black 
+96s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":2} win 0
+96s TOAST Tommy wins! The black's down.
+96s OBJ 
+pgE 76s {"frames":1,"shots":19,"mine":19,"picked":true,"t":99.96666666666356,"inTable":0,"farOff":0,"longest":6.9,"slowest":147.3,"name":null,"after":{"on":false,"leaving":0,"game":false,"turn":null,"shut":true,"obj":"","ladder":"{\"Tommy\":1}"}}
+pgE 76s page errors 0
+pgE 76s no errors
