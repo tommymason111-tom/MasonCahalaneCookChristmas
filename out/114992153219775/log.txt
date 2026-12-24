@@ -1,0 +1,1 @@
+WSold 41s 0 {"who":"paul,jimmy,lisa","at":["paul","walk","go",11.6,null],"jump":"sophie 5.2 idle","min":[0.45,0.06],"headNearerThan11":"54.1s","rootUnder1":"50.4s","by":{"paul":418,"jimmy":159,"lisa":793,"charli":580,"sophie":1297},"jumps":9,"secs":63,"you":"42m","throws":25,"res":"Top shot: Lisa, 9 hits. Lisa got Paul 4 times!","bads":1,"left":0,"maxms":"15.4","byS":""}
