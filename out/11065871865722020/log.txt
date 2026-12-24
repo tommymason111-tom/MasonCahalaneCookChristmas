@@ -1,2 +1,0 @@
-GV 24s {"steps":38,"on":true,"n":0,"said":[],"after":[false,false]}
-GV 24s no errors
