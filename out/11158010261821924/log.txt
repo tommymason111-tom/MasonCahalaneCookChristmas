@@ -1,3 +1,0 @@
-TIPWsandybay 10s {"walk0":{"forward":4.95,"sideways":0.35,"k":0},"walk6":{"forward":4.75,"sideways":0.31,"k":1},"canHold":true}
-TIPWsandybay 10s start again {"before":[true,6,true],"after":[false,0,false,1]}
-TIPWsandybay 10s no errors
