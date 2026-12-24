@@ -1,0 +1,20 @@
+tex 30s up {"near":true,"state":"here","ms":864,"meshes":49,"at":[9,0],"y":1.57}
+tex 31s console sharper: strips could not be checked
+tex 51s console sharper: strips could not be checked
+tex 105s 0 bad 0 err null
+tex 105s 1 bad 0 err null
+tex 105s 2 bad 0 err null
+tex 105s 3 bad 0 err null
+tex 105s 4 bad 0 err null
+tex 105s 5 bad 0 err null
+tex 105s 6 bad 0 err null
+tex 105s 7 bad 0 err null
+tex 105s 8 bad 0 err null
+tex 105s 9 bad 0 err null
+tex 105s 10 bad 0 err null
+tex 105s 11 bad 0 err null
+tex 105s 12 bad 0 err null
+tex 105s 13 bad 0 err null
+tex 105s 14 bad 0 err null
+tex 105s 15 bad 0 err null
+tex 105s PROBLEMS 2 warning sharper: strips could not be checked

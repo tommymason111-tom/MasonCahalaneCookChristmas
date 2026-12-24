@@ -1,0 +1,5 @@
+tapsph 18s OK  the garden hose finger at 215 358 on CANVAS then on true 1  off true
+tapsph 28s OK  the kitchen finger at 215 372 on CANVAS then on true 1 hot 0.64 off true
+tapsph 30s OK  the en-suite basin finger at 215 369 on CANVAS then on true 1 hot 0.64 off true
+tapsph 31s OK  the en-suite shower finger at 215 370 on CANVAS then on true 1  off true
+tapsph 32s NOT the bath finger at 215 370 on CANVAS then on false 0  off true
