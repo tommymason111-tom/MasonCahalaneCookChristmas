@@ -100,7 +100,8 @@ export class ClubPool {
   click(name, v, i) { if (v < 0.03 || this.t - (this.clicked || 0) < 0.03 && v < (this.hard || 0)) return; this.clicked = this.t; this.hard = v; this.say(name, Math.min(1, 0.12 + v * 0.35), this.x[i], this.z[i]); }
 
   // lying across the end they break from, on the two long rails
-  restCue(now) { const c = this.cue; c.mode = 'rest'; c.hand = null; c.t = 0; const x0 = -0.66, z0 = HEAD - 0.155, x1 = 0.77, z1 = HEAD - 0.245; c.tod.set(x1 - x0, -0.0045, z1 - z0).normalize(); c.to.set(x0, RAIL + 0.0135, z0); if (now) { c.at.copy(c.to); c.dir.copy(c.tod); c.t = 1; this.setCue(); } }
+  restCue(now) { const c = this.cue; c.mode = 'rest'; c.hand = null; c.t = 0; this.home(); if (now) { c.at.copy(c.to); c.dir.copy(c.tod); c.t = 1; this.setCue(); } }
+  home() { const c = this.cue, x0 = -0.66, z0 = HEAD - 0.155, x1 = 0.77, z1 = HEAD - 0.245; c.tod.set(x1 - x0, -0.0045, z1 - z0).normalize(); c.to.set(x0, RAIL + 0.0135, z0); }
   setCue() { const c = this.cue; _q.setFromUnitVectors(UP, c.dir); _m.compose(_p.set(c.at.x + POOL.x, c.at.y, c.at.z + POOL.z), _q, _one); this.stick.setMatrixAt(0, _m); this.stick.instanceMatrix.needsUpdate = true; }
   draw() { this.dirty = false; const e = this.acc; for (let i = 0; i < N; i++) { const s = i === WHITE ? POOL.white / POOL.ball : 1; if (this.up[i]) _m.compose(_p.set(POOL.x + this.x[i] + this.vx[i] * e, BED + POOL.ball * s + this.y[i], POOL.z + this.z[i] + this.vz[i] * e), this.q[i], _a.setScalar(s)); else _m.makeScale(0, 0, 0).setPosition(POOL.x, 0.3, POOL.z); this.balls.setMatrixAt(i, _m); } this.balls.instanceMatrix.needsUpdate = true; this.white.x = POOL.x + this.x[WHITE]; this.white.z = POOL.z + this.z[WHITE]; }
   say(name, vol, x, z) { this.group.localToWorld(_s.set(POOL.x + x, BED, POOL.z + z)); sfx(name, _s, vol); }
