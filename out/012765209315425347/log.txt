@@ -9,3 +9,20 @@ PO_s2 26s    +9486 ms: 120 ms step, sent nothing big
 PO_s2 26s    +11652 ms: 106 ms step, sent nothing big
 PO_s2 26s    +11786 ms: 317 ms step, sent 48MB 4096x3072 ImageBitmap 99ms, 48MB 4096x3072 ImageBitmap 95ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:33363/js/xmas main.js 199]
 PO_s2 26s    marks {"photos":6909,"ready":12342,"family":12541,"in-lisa":12549,"in-joan":15746,"in-charli":18269,"in-karen":20930,"in-paul":22819,"in-michael":25144}
+PO_s2 48s visit 2: ready at 8272 ms, pressed 1376 ms on, everybody in at NaN (from the press), sent before ready 618 MB, between ready and the press 177 MB, in the 12 s after 562 MB, longest step 156 ms, over 60: 7, longest task 374
+PO_s2 48s    +34 ms: 156 ms step, sent 48MB 4096x3072 ImageBitmap 83ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:33363/js/xmas main.js 199]
+PO_s2 48s    +305 ms: 139 ms step, sent 32MB 4096x2048 ImageBitmap 53ms, 32MB 4096x2048 ImageBitmap 55ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:33363/js/xmas main.js 199]
+PO_s2 48s    +674 ms: 153 ms step, sent nothing big
+PO_s2 48s    +2683 ms: 93 ms step, sent 32MB 4096x2048 ImageBitmap 57ms [WebGLShadowMap.base quality.js 502 < sm.render quality.js 508 < Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195]
+PO_s2 48s    +2863 ms: 134 ms step, sent nothing big
+PO_s2 48s    +5055 ms: 111 ms step, sent nothing big
+PO_s2 48s    +6941 ms: 87 ms step, sent nothing big
+PO_s2 69s visit 3: ready at 7341 ms, pressed 1167 ms on, everybody in at 3546 (from the press), sent before ready 618 MB, between ready and the press 81 MB, in the 12 s after 930 MB, longest step 806 ms, over 60: 6, longest task 958
+PO_s2 69s    +9 ms: 806 ms step, sent 32MB 4096x2048 ImageBitmap 59ms, 32MB 4096x2048 ImageBitmap 53ms, 32MB 4096x2048 ImageBitmap 51ms, 48MB 4096x3072 ImageBitmap 81ms, 48MB 4096x3072 ImageBitmap 89ms, 32MB 4096x2048 ImageBitmap 55ms, 32MB 4096x2048 ImageBitmap 56ms, 48MB 4096x3072 ImageBitmap 84ms, 48MB 4096x3072 ImageBitmap 107ms, 32MB 4096x2048 ImageBitmap 71ms [WebGLShadowMap.base quality.js 502 < sm.render quality.js 508 < Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 | Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:33363/js/xmas main.js 199]
+PO_s2 69s    +5649 ms: 60 ms step, sent nothing big
+PO_s2 69s    +7264 ms: 82 ms step, sent nothing big
+PO_s2 69s    +9490 ms: 79 ms step, sent 16MB 2048x2048 ImageBitmap 27ms, 16MB 2048x2048 ImageBitmap 26ms [go details_25b.js 493 < Object.fn details_25b.js 491 < Object.update details.js 157 < Object.frame main.js 975 < tick main.js 195]
+PO_s2 69s    +9956 ms: 103 ms step, sent nothing big
+PO_s2 69s    +10892 ms: 106 ms step, sent 16MB 2048x2048 ImageBitmap 48ms, 16MB 2048x2048 ImageBitmap 29ms [go details_25b.js 493 < Object.fn details_25b.js 491 < Object.update details.js 157 < Object.frame main.js 975 < tick main.js 195]
+PO_s2 69s    marks {"photos":4886,"ready":7341,"family":7441,"in-lisa":7442,"in-joan":7830,"in-charli":7987,"in-karen":8099,"in-paul":8275,"in-michael":8383,"in-sophie":8505,"in-jimmy":9583,"photos-late":9735,"details":12046,"all-in":12053}
+PO_s2 69s no errors

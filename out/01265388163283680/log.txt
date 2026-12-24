@@ -1,4 +1,0 @@
-hw2 6s pressed 0 ms after it could be: {"behindTheCard":{"mb":0,"shaders":0,"longest":19},"pressed":100,"press":32,"firstSecond":{"mb":13.1,"shaders":5,"longest":60},"bigPicturesAt":[578,581,584],"hand":true,"inYourHand":true,"drawn":["Infinity","Infinity"]}
-hw2 11s pressed 300 ms after it could be: {"behindTheCard":{"mb":12,"shaders":2,"longest":28},"pressed":431,"press":9,"firstSecond":{"mb":1.5,"shaders":3,"longest":61},"bigPicturesAt":[317,370,396],"hand":true,"inYourHand":true,"drawn":["Infinity","Infinity"]}
-hw2 17s pressed 1000 ms after it could be: {"behindTheCard":{"mb":12.2,"shaders":4,"longest":55},"pressed":1066,"press":7,"firstSecond":{"mb":1.8,"shaders":2,"longest":65},"bigPicturesAt":[242,279,307],"hand":true,"inYourHand":true,"drawn":["Infinity","Infinity"]}
-hw2 17s no errors
