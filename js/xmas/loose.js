@@ -135,7 +135,7 @@ export class Loose {
     const pl = this.g.player; if (pl.flatMode) { if (vel && vel.lengthSq() > 4) pl.swingHand && pl.swingHand(vel.length()); else pl.lowerHand && pl.lowerHand(); }      // (a throw's follow-through, or a put-down)
   }
   throw() {
-    if (!this.held) return false; if (this.held.keepsake) { this.putBack(); return true; }      // (a keepsake: PLACE, back where it was)
+    if (!this.held) return false; if (this.held.scrub && this.held.scrub()) return true; if (this.held.keepsake) { this.putBack(); return true; }      // (scrub: something to do with it, there and then: Karen's mop. A keepsake: PLACE, back where it was)
     const c = this.g.camera, d = c.getWorldDirection(new THREE.Vector3()); const m = THREE.MathUtils.clamp(1.2 / Math.sqrt(this.held.mass || 0.3), 0.35, 1.4);      // (a chair goes a couple of metres; a mug flies)
     this.drop(d.multiplyScalar(7 * m).add({ x: 0, y: 1.2 + 0.6 * m, z: 0 })); this.g.sfx('throw', null, 0.6); return true;
   }
