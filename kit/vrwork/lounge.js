@@ -1,0 +1,12 @@
+// stands you at the edge of the lounge with everyone in the middle of it, in the emulated headset, and keeps them there. pg: a page already in the headset
+module.exports = async (pg) => {
+  return pg.evaluate(() => { const R = XM.room, H = R.quiz && R.quiz.host, st = R.quiz && R.quiz.stand, seats = (R.quiz && R.quiz.seats) || []; let cx = 0, cz = 0, n = 0; for (const s of seats) { cx += s.x; cz += s.z; n++; } cx /= n; cz /= n;
+    // everyone within a couple of metres of the middle of the lounge, you at the edge of it looking in
+    let far = seats.slice().sort((a, b) => Math.hypot(b.x - cx, b.z - cz) - Math.hypot(a.x - cx, a.z - cz))[0]; let px = cx, pz = cz, best = -1; for (let a = 0; a < 6.28; a += 0.2) for (const r of [1.6, 2.2, 2.8, 3.4]) { const x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r; if (R.nav && R.nav.nearestFree(x, z) >= 0) { const c = R.nav.center(R.nav.nearestFree(x, z)); if (Math.hypot(c.x - x, c.y - z) < 0.2 && (!R.indoors || R.indoors(x, z)) && r > best) { best = r; px = c.x; pz = c.y; } } }
+    window.__pin = () => { const L = XM.cast.length; XM.cast.forEach((c, i) => { if (c.__p) { c.rag.root.x = c.__p.x; c.rag.root.z = c.__p.z; return; } const a = i / L * 6.28, r = 0.9 + (i % 2) * 0.5; c.__p = { x: cx + Math.cos(a) * r, z: cz + Math.sin(a) * r }; c.rag.placeAt(c.__p.x, c.__p.z, a + 3.14); }); };
+    const P = XM.player; P.rig.position.x = px; P.rig.position.z = pz; P.rig.rotation.y = Math.atan2(-(cx - px), -(cz - pz)); __pin(); return { cast: XM.cast.length, mid: [cx.toFixed(1), cz.toFixed(1)], you: [px.toFixed(1), pz.toFixed(1)] }; });
+};
+module.exports.enter = async (pg, url, q) => { await pg.goto(url(q)); await pg.waitForFunction(() => { const v = document.getElementById('enter-vr'); return v && !v.hidden && document.body.classList.contains('ready'); }, null, { timeout: 400000 });
+  await pg.evaluate(() => document.getElementById('enter-vr').click()); await pg.waitForFunction(() => XM.allIn && XM.details && XM.details.ready && !XM.app.waiting, null, { timeout: 400000, polling: 300 }); await pg.waitForTimeout(4000); await module.exports.awake(pg); };
+// clothes only swing on people drawn in the last 600 ms (rig.drawnAt): a test that steps without drawing, or looks away, would freeze the hems. So everyone always counts as just drawn
+module.exports.awake = (pg) => pg.evaluate(() => { let n = 0; for (const c of XM.cast) { const r = c.rag && c.rag.rig; if (!r) continue; Object.defineProperty(r, 'drawnAt', { get: () => performance.now(), set() {}, configurable: true }); n++; } return n; });

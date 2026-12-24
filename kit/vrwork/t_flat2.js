@@ -1,0 +1,9 @@
+// phones and computers: start, play, pause, restart, menu, as now
+const fs = require('fs');
+module.exports = async ({ fresh, url, ready, allIn, log, bad, args, stat }) => {
+  const DEV = process.env.DEV; const pg = await fresh();
+  const play = () => pg.evaluate(() => { window.__draw && (window.__draw.on = false); document.getElementById('play-flat').click(); });
+  const see = () => pg.evaluate(() => ({ tier: window.__quality.tier || (window.__quality.quality && window.__quality.quality.tier), t: +XM.game.G.time.toFixed(1), mode: XM.game.modeId, started: XM.mode && XM.mode.started, cast: XM.cast.length, head: XM.player.head.toArray().map(v => +v.toFixed(2)), flat: XM.player.flatMode, hud: document.querySelector('#hud').className, paused: document.body.classList.contains('paused'), ready: document.getElementById('ready-screen').hidden, items: XM.items.items.length }));
+  await pg.goto(url(`?go=1&me=lisa&place=tewkes&mode=fling`)); await ready(pg); await play(); await allIn(pg); log('Fling', JSON.stringify(await see())); await pg.evaluate(() => { window.__old = 1; }); await pg.click('#hud-pause'); await pg.click('[data-p="restart"]'); await pg.waitForTimeout(1500); log('Fling restarted in place', await pg.evaluate(() => window.__old === 1), await pg.evaluate(() => Math.round(window.__restartMs)) + ' ms', JSON.stringify(await see()));
+  await play(); await pg.waitForTimeout(1500); await pg.evaluate(() => { window.__old = 1; }); await pg.click('#hud-pause'); await pg.click('[data-p="menu"]'); await pg.waitForFunction(() => { const m = document.getElementById("menu"); return m && !m.hidden; }, null, { timeout: 60000, polling: 50 }); await pg.waitForTimeout(800); log('menu', await pg.evaluate(() => location.search + ' ' + [...document.querySelectorAll('#menu .screen, #menu section, #menu > div')].filter(e => e.offsetParent).map(e => e.id).join(',')));
+};

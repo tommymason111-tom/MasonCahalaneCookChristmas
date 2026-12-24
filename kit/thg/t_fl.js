@@ -1,0 +1,4 @@
+const kit = require('../floorw/kit2.js');
+module.exports = async (o) => { const { log, args } = o; const pg = await kit.open({ ...o, place: args[0] });
+  const r = await pg.evaluate((L) => { const T = XM.THREE, out = []; const rc = new T.Raycaster(); rc.camera = XM.camera; for (const [x, z, y] of L) { rc.set(new T.Vector3(x, y, z), new T.Vector3(0, -1, 0)); rc.far = 1.5; const h = rc.intersectObjects(XM.scene.children, true).filter(q => q.object.visible).slice(0, 5); out.push([x, z, 'floor()', XM.loose && XM.loose.floor ? XM.loose.floor(x, z) : null, h.map(q => q.point.y.toFixed(4) + ' ' + (q.object.name || q.object.type) + (q.object.material.map ? ' map' : '')).join(' | ')]); } return out; }, args[1].split(';').map(s => s.split(',').map(Number)));
+  r.forEach(x => log(JSON.stringify(x))); };

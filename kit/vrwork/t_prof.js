@@ -1,0 +1,5 @@
+// where building a house goes, statement by statement (second visit). args: place mode me min-ms
+module.exports = async ({ fresh, url, log, args }) => { const [place = 'sandybay', mode = 'hangry', me = 'tommy', min = '8'] = args;
+  for (const n of [1, 2]) { const pg = await fresh(); await pg.goto(url(`?go=1&q=medium&me=${me}&place=${place}&mode=${mode}`)); await pg.waitForFunction(() => document.body.classList.contains('ready'), null, { timeout: 400000 }); if (n === 1) await pg.waitForTimeout(4000);
+    if (n === 2) { const l = await pg.evaluate((m) => Object.entries(__T.list).filter(([k, v]) => v[2] > m).map(([k, v]) => [k, Math.round(v[0]), v[1], Math.round(v[2])]), +min); log(await pg.evaluate(() => XM.loadTimes().map(([n, a, d]) => n + ' ' + d).join(', '))); const by = {}; for (const e of l) (by[e[0].split(':')[0]] ||= []).push(e); for (const f in by) { log('--', f); by[f].sort((a, b) => +a[0].split(':')[1] - +b[0].split(':')[1]); console.log(by[f].map(e => '   line ' + e[0].split(':')[1] + ': longest ' + e[3] + ' ms, total ' + e[1] + ', times ' + e[2]).join('\n')); } }
+    await pg.close(); } };

@@ -1,0 +1,6 @@
+// t_pf_feet.js : where their ankles, knees and hips really are, front to back, stood still
+const P = require('./t_pf_pose.js');
+module.exports = async (o) => { const { log } = o, pg = await P.open(o, 300, 300);
+  log(JSON.stringify(await pg.evaluate(() => { const T = F.THREE, out = []; for (let i = 0; i < 3; i++) { const c = F.get(i), r = c.rag; F.put(c, 0, 0, 0); for (const t of [0.02, 0.4, 0.8, 2]) { F.go(c, t); const G = c.gait || r.gait, L = (n, l) => { const p = r.parts[n], b = p.body, q = new T.Quaternion(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w); const v = new T.Vector3(...l).applyQuaternion(q); return [b.position.y + v.y, b.position.z + v.z].map(x => +x.toFixed(3)); };
+      const ends = (n) => { const d = r.parts[n].def, h = d.a.clone().sub(d.center), k = d.b.clone().sub(d.center); return [L(n, h.toArray()), L(n, k.toArray())]; };
+      out.push([c.P.id, t, 'root', +r.root.z.toFixed(3), 'pos', +c.pos.z.toFixed(3), 'yaw', +r.yaw.toFixed(2), 'feet', G && G.feet.map(f => [+f.px.toFixed(3), +f.pz.toFixed(3), +f.az.toFixed(3), f.stance]), 'ank', G && G.leg[0].ank.toArray().map(x => +x.toFixed(3)), 'uLeg', ends('uLegL'), 'lLeg', ends('lLegL'), 'pel', ends('pelvis'), 'chest', ends('chest'), 'rise', G && G.rise, 'drop', G && G.drop]); } } return out; }), null, 0).replace(/\],\["/g, '],\n["')); };
