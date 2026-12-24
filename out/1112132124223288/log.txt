@@ -1,0 +1,4 @@
+SPsandybay9,10,11 37s no kind 9
+SPsandybay9,10,11 37s no kind 10
+SPsandybay9,10,11 37s no kind 11
+SPsandybay9,10,11 37s PROBLEMS 1 warning sharper: strips could not be checked
