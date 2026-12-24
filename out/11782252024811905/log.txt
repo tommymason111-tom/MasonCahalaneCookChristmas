@@ -1,0 +1,10 @@
+F5 8s tommy stood  | heel 1.8 toe 1.2 (2)  heel 1.5 toe 2.3 (-3)
+F5 8s     joints (cm) hip 63.2/63.2 want 63.2 | knee 50.1/50.1 want 50.1 | ankle 5.9/5.9 want 5.9 | sole at rest 4.0 bob -0.186 rootFloor 0.009 rootpos 0.000
+F5 8s tommy k7 h0.515 gap 0.6 tip 3 | heel 2.1 toe 1.2 (3)  heel 1.9 toe 1.2 (2)
+F5 8s     joints (cm) hip 68.0/68.0 want 68.0 | knee 50.6/50.6 want 50.6 | ankle 6.5/6.5 want 6.5 | sole at rest 4.0 bob -0.138 rootFloor 0.009 rootpos 0.000
+F5 8s tommy k3 h0.585 gap 1.1 tip 6 | heel 2.7 toe 1.2 (6)  heel 2.6 toe 1.2 (4)
+F5 8s     joints (cm) hip 69.5/69.5 want 69.5 | knee 52.1/52.1 want 52.1 | ankle 8.2/8.2 want 8.2 | sole at rest 4.0 bob -0.132 rootFloor 0.018 rootpos 0.000
+F5 8s tommy k4 h0.600 gap 1.8 tip 10 | heel 4.5 toe 2.1 (9)  heel 4.4 toe 2.1 (7)
+F5 8s     joints (cm) hip 61.5/61.5 want 61.5 | knee 49.3/49.3 want 49.3 | ankle 5.2/5.2 want 5.2 | sole at rest 4.0 bob -0.203 rootFloor 0.009 rootpos 0.000
+F5 8s tommy k0 h0.520 gap -0.1 tip 0 | heel 1.4 toe 1.2 (1)  heel 1.2 toe 1.2 (-0)
+F5 8s no errors
