@@ -80,6 +80,7 @@ export function initDetails(game) {
     for (const it of (game.items && game.items.items) || []) if (it.pos) { const r = Math.max(0.08, (it.radius || 0.06) + 0.03); D.map.markBox(new THREE.Box3(new THREE.Vector3(it.pos.x - r, 0, it.pos.z - r), new THREE.Vector3(it.pos.x + r, 0, it.pos.z + r)), true); }      // (the food, likewise)
     if (room.stash) D.map.mark(room.stash.x, room.stash.z, 0.4, 0.4);
     for (const [, [x, , z, ry, w, d]] of Object.entries(D.homes)) D.map.mark(x, z, w, d, ry);      // (kept for what lives there)
+    { const q = { sandybay: [8.974, -0.29], tewkes: [-1.12, -5.606] }[D.place]; if (q && game.modeId !== 'fling') D.map.mark(q[0], q[1], 0.34, 0.34, 0, 2); }      // (the party button's bit of wall: extras/party.js AT)
     // the level's keep-clear boxes (a fly screen, a doorway, inside the fridges): nothing on the floor there, nothing hung there
     for (const b of (room.anchors && room.anchors.noDetail) || []) { const q = b.min && b.max ? { x0: b.min.x, x1: b.max.x, z0: b.min.z, z1: b.max.z } : b; if (!isFinite(q.x0) || !isFinite(q.x1)) continue;
       for (let z = Math.min(q.z0, q.z1); z <= Math.max(q.z0, q.z1) + 0.025; z += D.map.cell) for (let x = Math.min(q.x0, q.x1); x <= Math.max(q.x0, q.x1) + 0.025; x += D.map.cell) { const i = D.map.idx(x, z); if (i >= 0) D.map.used[i] = 2; } }
