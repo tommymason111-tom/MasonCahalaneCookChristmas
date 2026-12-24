@@ -20,7 +20,7 @@ const _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _v = new THREE.
 // the house as it'd be turned a touch about your head (yaw, and tipped about _w, the line through your ears), and s times as far off
 const round = (H, yaw, tip, s, o) => { _q.setFromAxisAngle(_up, yaw).multiply(_q2.setFromAxisAngle(_w, tip)); _v.copy(H).applyQuaternion(_q).multiplyScalar(-s).add(H); return o.makeRotationFromQuaternion(_q).scale(_s.setScalar(s)).setPosition(_v); };
 
-// GOING SOFT: every picture on a matt or shiny thing (walls, floors, furniture, faces) is read from its smaller copies, which is a blur that costs
+// GOING SOFT: every picture on a matt or shiny thing (walls, floors, furniture) is read from its smaller copies, which is a blur that costs
 // nothing. A number in the shaders they already have (nought, which is just as they always were, unless you've had a few)
 { const C = THREE.ShaderChunk, own = '\n#ifndef XM_SOFT\n#define XM_SOFT\nuniform float xmSoft;\n#endif\n';
   const put = (k, a, b) => { if (C[k].includes(a)) C[k] = C[k].replace(a, b); else console.warn('tipsy: no ' + a); };
@@ -222,12 +222,13 @@ export class Tipsy {
   lone(p) { if (p.w) p.w.has = false; p.w = null; p.k = 0; p.m.visible = false; p.m.geometry = this.kit.none.G; p.m.skeleton = p.bones; p.m.material.map = this.kit.map; }      // (nobody's shape or picture kept hold of)
   hide() { this.kitOn = false; const K = this.kit; if (!K) return; K.root.visible = K.ring.visible = false; for (const p of K.people) this.lone(p); this.soften(0, true); }
 
-  // how soft (0: as it always is). A few shaders a picture, going round, so it's never a wait
+  // how soft (0: as it always is). A few shaders a picture, going round, so it's never a wait. People hardly at all: their picture's in pieces, and
+  // its smaller copies run one piece's colour into the next (blotchy faces)
   soften(v, now = false) {
     const r = this.r, gl = r.getContext(), S = this.softened, q = Math.round(v * 16) / 16; if (!q && !S.size) return;
-    const set = (p) => { try { r.state.useProgram(p.program); p.getUniforms().map.xmSoft.setValue(gl, q); } catch (e) {} if (q) S.add(p); else S.delete(p); p.xmSoft = q; };
+    const set = (p) => { try { r.state.useProgram(p.program); p.getUniforms().map.xmSoft.setValue(gl, p.xmFolk ? Math.min(q, 0.6) : q); } catch (e) {} if (q) S.add(p); else S.delete(p); p.xmSoft = q; };
     if (!q) { let n = 0; for (const p of S) { if (p.program) set(p); else S.delete(p); if (!now && ++n >= 12) break; } return; }
-    const L = r.info.programs; for (let i = 0, n = 0; i < 40 && n < 6 && i < L.length; i++) { const p = L[this.at = (this.at + 1) % L.length]; if (p.xmSoft === q || p.xmSoft === null || !p.program || (p.isReady && !p.isReady())) continue; if (p.xmSoft === undefined && (!SOFTENS.has(p.type) || !p.getUniforms().map.xmSoft)) { p.xmSoft = null; continue; } set(p); n++; }
+    const L = r.info.programs; for (let i = 0, n = 0; i < 40 && n < 6 && i < L.length; i++) { const p = L[this.at = (this.at + 1) % L.length]; if (p.xmSoft === q || p.xmSoft === null || !p.program || (p.isReady && !p.isReady())) continue; if (p.xmSoft === undefined && (!SOFTENS.has(p.type) || !p.getUniforms().map.xmSoft)) { p.xmSoft = null; continue; } if (p.xmSoft === undefined) p.xmFolk = !!p.getUniforms().map.boneTexture; set(p); n++; }
   }
 
   // all of it away, and everything exactly as it was
