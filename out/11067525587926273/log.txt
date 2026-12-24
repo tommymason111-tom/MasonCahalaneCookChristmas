@@ -1,3 +1,0 @@
-xv 31s in
-xv 59s party {"tip":[-0.028,-0.037,-0.071],"hint":0,"poked":[32,0.74,1],"on":true,"trigger":false,"left":7,"told":["Party time! | Everybody dance! Press the button again to stop."]}
-xv 59s PROBLEMS 1 warning sharper: strips could not be checked
