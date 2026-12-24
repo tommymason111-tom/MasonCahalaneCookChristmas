@@ -1,0 +1,12 @@
+VN_is1 19s visit 1: ready at 5045 ms, pressed 1041 ms on, everybody in at 1276 (from the press), sent before ready 86 MB, between ready and the press 12 MB, in the 12 s after 109 MB, longest step 68 ms, over 60: 1, longest task 94
+VN_is1 19s    +44 ms: 68 ms step, sent nothing big
+VN_is1 19s    came in, after the press: lisa -0.5, joan -0.3, charli -0.1, karen 0.2, paul 0.4, michael 0.7, sophie 0.9, jimmy 1.1
+VN_is1 19s    marks {"photos":2922,"ready":5045,"family":5108,"in-lisa":5109,"in-joan":5559,"in-charli":5755,"in-karen":5982,"in-paul":6265,"in-michael":6509,"in-sophie":6718,"in-jimmy":6942,"photos-late":7194,"details":7352,"all-in":7361}
+VN_is1 36s visit 2: ready at 3956 ms, pressed 1082 ms on, everybody in at 671 (from the press), sent before ready 86 MB, between ready and the press 12 MB, in the 12 s after 122 MB, longest step 52 ms, over 60: 0, longest task 80
+VN_is1 36s    came in, after the press: lisa -0.7, joan -0.5, charli -0.4, karen -0.2, paul -0.0, michael 0.2, sophie 0.4, jimmy 0.5
+VN_is1 55s visit 3: ready at 5393 ms, pressed 1096 ms on, everybody in at 949 (from the press), sent before ready 86 MB, between ready and the press 12 MB, in the 12 s after 112 MB, longest step 92 ms, over 60: 2, longest task 115
+VN_is1 55s    +10 ms: 92 ms step, sent nothing big
+VN_is1 55s    +4898 ms: 65 ms step, sent 1MB 768x384 HTMLCanvasElement 1ms [go details_25b.js 493 < Object.fn details_25b.js 491 < Object.update details.js 157 < Object.frame main.js 975 < tick main.js 195]
+VN_is1 55s    came in, after the press: lisa -0.7, joan -0.4, charli -0.2, karen -0.0, paul 0.3, michael 0.5, sophie 0.7, jimmy 0.9
+VN_is1 55s    marks {"photos":3867,"ready":5393,"family":5457,"in-lisa":5460,"in-joan":5744,"in-charli":6051,"in-karen":6285,"in-paul":6486,"in-michael":6759,"in-sophie":6940,"in-jimmy":7159,"photos-late":7388,"details":7430,"all-in":7438}
+VN_is1 55s PROBLEMS 1 warning sharper: strips could not be checked
