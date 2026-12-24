@@ -1,0 +1,57 @@
+pvsoph 83s 
+game there true table true d 0.83
+squeezed: cue hand card true in front true
+buttons Lisa | Nan | Tommy | Karen | Paul | Michael | Sophie | Jimmy | Two of us, taking turns | Just knocking about
+hit anything pointing at the card? false
+picked true
+state told on true cue still in hand hand card gone true true handsOff false
+mine true turn me handsOff false
+drawn 0.90
+hit: moving true v 6.0
+slowest picture so far 31 mean 4.3
+over true my shots 11 swaps 0 won 1,0 loops 1143
+end card Rack them up again | Play somebody else | That'll do
+that'll do true
+after: on false card false open true game false turn 
+walked off: cue rest mean 3.4
+TOAST Sophie's on the way over. You break!
+OBJ You break. Hit it hard!
+TOAST Sophie's go.
+OBJ Sophie's go.
+TOAST Your go.
+OBJ Your go. Pot a red or a yellow.
+TOAST You're reds! Another shot. Pot the rest of your reds, then the black.
+OBJ Your go. You're reds, 6 left.
+TOAST Foul! The white went in. Sophie gets two shots.
+OBJ Sophie's go: yellows, 7 left. Two shots.
+TOAST Sophie has one more shot.
+OBJ Sophie's go: yellows, 7 left.
+TOAST Sophie pots one. Sophie goes again.
+OBJ Sophie's go: yellows, 6 left.
+TOAST Your go.
+OBJ Your go. You're reds, 5 left.
+TOAST Good pot! Another shot.
+OBJ Your go. You're reds, 4 left.
+TOAST Good pot! Another shot.
+OBJ Your go. You're reds, 3 left.
+TOAST Foul! You hit the black first. Sophie gets two shots.
+OBJ Sophie's go: yellows, 6 left. Two shots.
+TOAST Sophie pots one. Sophie goes again.
+OBJ Sophie's go: yellows, 5 left. Two shots.
+TOAST Sophie has one more shot.
+OBJ Sophie's go: yellows, 5 left.
+TOAST Your go.
+OBJ Your go. You're reds, 3 left.
+TOAST Sophie's go.
+OBJ Sophie's go: yellows, 5 left.
+TOAST Your go.
+OBJ Your go. You're reds, 3 left.
+TOAST Sophie's go.
+OBJ Sophie's go: yellows, 5 left.
+TOAST Sophie pots one. Sophie goes again.
+OBJ Sophie's go: yellows, 4 left.
+TOAST Your go.
+OBJ Your go. You're reds, 2 left.
+TOAST Good pot! Another shot.
+OBJ Your go. You're reds, 1 left.
+pvsoph 83s PROBLEMS 1 warning sharper: strips could not be checked
