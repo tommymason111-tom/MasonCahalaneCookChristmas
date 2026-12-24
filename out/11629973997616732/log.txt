@@ -1,0 +1,27 @@
+find 15s console sharper: strips could not be checked
+find 16s up {"near":true,"state":"here","ms":2334,"meshes":48,"at":[9,0],"y":1.57}
+find 17s clubhouse: room, near [near] Float32Array 4132 in 0
+find 17s clubhouse: room, far [far] Float32Array 2222 in 0
+find 17s clubhouse: bar, near [near] Float32Array 32640 in 0
+find 17s clubhouse: bar, far [far] Float32Array 15165 in 0
+find 17s clubhouse: back, near [near] Float32Array 30473 in 284
+find 17s    52 3.989,1.330,-7.751 > 4.051,1.380,-7.689
+find 17s    36 4.049,1.307,-7.733 > 4.191,1.345,-7.707
+find 17s    52 3.989,1.330,-8.111 > 4.051,1.380,-8.049
+find 17s    36 4.049,1.307,-8.093 > 4.191,1.345,-8.067
+find 17s    49 4.077,1.195,-7.575 > 4.136,1.380,-7.558
+find 17s    49 4.077,1.195,-8.242 > 4.136,1.380,-8.225
+find 17s clubhouse: back, far [far] Float32Array 12707 in 10
+find 17s clubhouse: bits, near [near] Float32Array 22519 in 0
+find 17s clubhouse: bits, far [far] Float32Array 13201 in 0
+find 17s clubhouse: north, near [near] Float32Array 29030 in 0
+find 17s clubhouse: north, far [far] Float32Array 6068 in 0
+find 17s clubhouse: south, near [near] Float32Array 18708 in 0
+find 17s clubhouse: south, far [far] Float32Array 3360 in 0
+find 17s clubhouse: end, near [near] Float32Array 19299 in 0
+find 17s clubhouse: end, far [far] Float32Array 4185 in 0
+find 17s clubhouse: pool, near [near] Float32Array 14935 in 0
+find 17s clubhouse: pool, far [far] Float32Array 8489 in 0
+find 17s clubhouse: work, near [near] Float32Array 1771 in 0
+find 17s clubhouse: work, far [far] Float32Array 794 in 0
+find 17s clubhouse: under, near [near] Float32Array 7147 in 0
