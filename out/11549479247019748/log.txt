@@ -1,0 +1,7 @@
+md-pc-sandybay-6 54s in; surprises sugar party globe wardrobe telly cheats scanner wrap shiny suitcase selfie dig statues scooter plug
+md-pc-sandybay-6 56s == mid:boxed {"did":{"boxed":"karen 1"},"bad":["different after a restart: blk 440 > 453"],"on":["wrap"]}
+md-pc-sandybay-6 56s    !! different after a restart: blk 440 > 453
+md-pc-sandybay-6 59s == mid:gleam+boxed+party {"did":{"gleam":"went over 0, sliding 1","boxed":"sophie 1","party":true},"bad":[],"on":["shiny","wrap","party"]}
+md-pc-sandybay-6 62s == mid:scan+wrapping {"did":{"scan":0,"wrapping":"joan"},"bad":[],"on":[]}
+md-pc-sandybay-6 65s == mid:gleam+fight {"did":{"gleam":"went over 3, sliding 4","fight":8},"bad":[],"on":["shiny"]}
+md-pc-sandybay-6 65s PROBLEMS 1 mid:boxed: different after a restart: blk 440 > 453
