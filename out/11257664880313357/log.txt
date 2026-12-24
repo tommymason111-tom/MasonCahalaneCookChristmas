@@ -1,8 +1,0 @@
-nt 12s in {"mode":"hangry","made":false,"phone":false,"ok":true}
-nt 14s on to Free Roam {"up":true,"still":false,"mode":"roam","n":0,"away":false,"case":"shut","can":true,"selfie":"off","phone":[true,true,1],"held":null,"far":[],"stuck":[],"me":[0,1.7,1.2],"start":[0,1.2],"b":true,"ok":true}
-nt 15s menu at the beach, same again {"up":true,"still":true,"mode":"roam","away":false,"case":"shut","can":true,"selfie":"off","phone":[true,true,1],"held":null,"far":[],"stuck":[],"me":[0,1.7,1.2],"start":[0,1.2],"ok":true}
-nt 17s menu at the beach, on to Nan's Hangry {"b":true,"up":true,"still":true,"mode":"hangry","away":false,"case":"shut","can":false,"selfie":"off","phone":[false,false,0],"held":null,"far":[],"stuck":[],"me":[0,1.7,1.2],"start":[0,1.2],"ok":true}
-nt 18s and back to Free Roam {"up":true,"still":false,"mode":"roam","away":false,"case":"shut","can":true,"selfie":"off","phone":[true,true,1],"held":null,"far":[],"stuck":[],"me":[0,1.7,1.2],"start":[0,1.2],"ok":true}
-nt 19s a selfie, menu, Nan's Hangry {"took":"Sophie's phone","w":true,"st":"count","up":true,"still":false,"mode":"hangry","away":false,"case":"shut","can":false,"selfie":"off","phone":[false,false,0],"held":null,"far":[],"stuck":[],"me":[0,1.7,1.2],"start":[0,1.2],"ok":true}
-nt 19s closing {"ok":true}
-nt 19s PROBLEMS 1 warning sharper: strips could not be checked

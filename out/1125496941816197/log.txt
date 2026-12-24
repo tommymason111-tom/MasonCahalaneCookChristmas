@@ -1,4 +1,0 @@
-VD 38s in
-VD 78s dig NOT {"spot":true,"st":"look","dig":"look","fail":"nothing up"} SAID ["🐾 Teddy's onto something! Follow his nose..."]
-VD 78s PROBLEMS 2 warning sharper: strips could not be checked
-   dig
