@@ -7,7 +7,6 @@
 import * as THREE from 'three';
 import { feelFor } from './foods.js';
 import { nearBlockers, NEAR_SAFE } from './perf.js';
-import { Leap } from './jump.js';
 import { Belly } from './belly.js';
 import * as CANNON from 'cannon-es';
 import { XRHandModelFactory } from 'three/addons/webxr/XRHandModelFactory.js';
@@ -91,7 +90,6 @@ export class Player {
     this.renderer = renderer;
     this.scene = scene;
     this.camera = camera;
-    this.leap = new Leap(this);      // (jumping, and what you can jump over: jump.js)
     this.rig = new THREE.Group();
     this.rig.position.set(0.05, 0, 0.45);
     this.rig.add(camera);
@@ -285,7 +283,6 @@ export class Player {
     _v.set(0, -1, 0).applyQuaternion(this.camera.getWorldQuaternion(_q));
     this.mouth.copy(this.head).addScaledVector(_v, 0.075 * this.scale).addScaledVector(this.fwd, 0.06 * this.scale);
 
-    this.leap.step(dt);
     if (xr) {
       for (const h of this.hands) this.updateHand(h, dt, t);
       if (this.reach) this.reach.update(dt);      // (what each hand's pointing at or touching: lit up, and what a press takes)
@@ -341,10 +338,10 @@ export class Player {
   }
 
   // (moon { g, up(player) }: on the moon, for a minute. Down slower, and how hard you push off. xmas/extras/cheats.js)
-  // JUMP: up, and over whatever's low enough (jump.js). On a screen it's the view that goes up; in a headset it's you and your room (hop(), and not as high, with your feet on the carpet)
-  jump() { if (!this.leap.canJump || this.seat || this.seatAnim || this.drive || this.menuLock || this.stunned) return false; const v = this.leap.up(); this.jumpV = this.moon ? this.moon.up(this) : v; this.jumpY = Math.max(this.jumpY || 0, 0.0001); return true; }
+  // JUMP: a little hop. On a screen it's the view that goes up; in a headset it's you and your room (hop(), and not as high: 40 cm is plenty with your feet on the carpet)
+  jump() { if (this.jumpY > 0 || this.seat || this.seatAnim || this.drive || this.menuLock || this.stunned) return false; this.jumpV = this.moon ? this.moon.up(this) : this.flatMode ? 3.3 : 2.8; this.jumpY = 0.0001; return true; }
   hop(dt) {
-    if (!(this.jumpY > 0) && !this.hopY) return; if (this.jumpY > 0) { const was = this.jumpY; this.jumpV -= (this.moon ? this.moon.g : 9.8) * dt; this.jumpY = this.seat || this.seatAnim || this.drive ? 0 : Math.max(0, this.jumpY + this.jumpV * dt); this.leap.roof(was); if (!this.jumpY) { this.jumpV = 0; for (const h of this.hands) h.pulse && h.pulse(0.35, 40); this.onLand && this.onLand(); } }
+    if (!(this.jumpY > 0) && !this.hopY) return; if (this.jumpY > 0) { this.jumpV -= (this.moon ? this.moon.g : 9.8) * dt; this.jumpY = this.seat || this.seatAnim || this.drive ? 0 : Math.max(0, this.jumpY + this.jumpV * dt); if (!this.jumpY) { this.jumpV = 0; for (const h of this.hands) h.pulse && h.pulse(0.35, 40); this.onLand && this.onLand(); } }
     const y = (this.jumpY || 0) * this.scale; this.rig.position.y += y - (this.hopY || 0); this.hopY = y; }
 
   updateHand(h, dt, t) {
@@ -542,7 +539,7 @@ export class Player {
     if (this.zoomLean > 0.001) { const f = new THREE.Vector3(0, 0, -1).applyQuaternion(this.camera.getWorldQuaternion(new THREE.Quaternion())); _v.addScaledVector(f, -this.zoomLean); }   // (ignore the darts lean-in)
     const m = 0.2, B = this.room ? this.room.outer || this.room.bounds : { x0: -ROOM.w / 2, x1: ROOM.w / 2, z0: -ROOM.d / 2, z1: ROOM.d / 2 };
     let cx = THREE.MathUtils.clamp(_v.x, B.x0 + m, B.x1 - m), cz = THREE.MathUtils.clamp(_v.z, B.z0 + m, B.z1 - m);
-    const r0 = 0.22, sx = cx, sz = cz, over = this.leap.on ? this.leap : null;      // (over: in the air, and what's lower than your feet's not in the way: jump.js)
+    const r = 0.22, sx = cx, sz = cz;
     // (a ghost (Imposter, once you're dead) floats straight through walls and furniture, anywhere in the map)
     if (this.ghost) { this.rig.position.x += cx - _v.x; this.rig.position.z += cz - _v.z; return; }
     const push = (list) => { for (let pass = 0; pass < 2; pass++) for (const b of list) {     // (twice: pushed out of one thing into the next, in a corner, settles)
@@ -551,17 +548,16 @@ export class Player {
       if (b.door) { const dd = this.room && this.room.doors && this.room.doors.find(x => x.blk === b); if (dd && /fridge|freezer|oven|dishwasher|washer|microwave|cupboard|drawer|wardrobe|larder|cabinet|unit/i.test(dd.name || '')) continue; }      // (an open appliance or cupboard door's clear space: you stand in front of it to get things out)
       if (!this.flatMode && !((b.y1 ?? 1) > 1.6)) continue;   // in VR only walls stop you (you can lean over tables)
       const nx = THREE.MathUtils.clamp(cx, b.x0, b.x1), nz = THREE.MathUtils.clamp(cz, b.z0, b.z1);
-      const dx = cx - nx, dz = cz - nz, d = Math.hypot(dx, dz), r = d < r0 && over ? over.near(b, r0, cx, cz, 'house') : r0;
+      const dx = cx - nx, dz = cz - nz, d = Math.hypot(dx, dz);
       if (d < r) { if (d < 1e-4) { cz = b.z1 + r; } else { cx = nx + dx / d * r; cz = nz + dz / d * r; } if (Math.abs(cx - sx) > NEAR_SAFE || Math.abs(cz - sz) > NEAR_SAFE) far = true; }
     } };
     let far = false;
     if (this.room) { push(nearBlockers(this.room, sx, sz));      // (only the furniture near you: perf.js; the whole lot if you were ever pushed further than that covers)
       if (far) { cx = sx; cz = sz; push(this.room.blockers || []); } }
-    if (this.room && this.room.park) { const P = this.parkAt || (this.parkAt = { x: 0, z: 0 }); P.x = cx; P.z = cz; if (this.room.park.push(P, r0, this.floorY || 0, this.flatMode ? 0.2 : 0.12, over)) { cx = P.x; cz = P.z; } }      // (out in the park: the homes, the wall, the water: levels/park.js)
+    if (this.room && this.room.park) { const P = this.parkAt || (this.parkAt = { x: 0, z: 0 }); P.x = cx; P.z = cz; if (this.room.park.push(P, r, this.floorY || 0, this.flatMode ? 0.2 : 0.12)) { cx = P.x; cz = P.z; } }      // (out in the park: the homes, the wall, the water: levels/park.js)
     this.rig.position.x += cx - _v.x; this.rig.position.z += cz - _v.z;
     // raised floors (the Oysterfleet's top-left seating area): step up and down smoothly
-    const fy = this.room?.floorAt ? this.room.floorAt(cx, cz) : 0; if (over) { if (this.room?.park?.pool?.near(cx, cz, 1.4)) over.perch = over.held = null; else if (over.settle(cx, cz, fy)) return; }      // (in the air, or stood on a table. By the pool, its own way in and out)
-    const f0 = this.floorY || 0, pool = this.room?.park?.pool?.foot(f0, fy) ?? null, f1 = pool !== null ? pool : Math.abs(fy - f0) < 0.005 ? fy : f0 + (fy - f0) * 0.25;      // (pool: in and out of the water, gently: levels/park_pool.js)
+    const fy = this.room?.floorAt ? this.room.floorAt(cx, cz) : 0, f0 = this.floorY || 0, pool = this.room?.park?.pool?.foot(f0, fy) ?? null, f1 = pool !== null ? pool : Math.abs(fy - f0) < 0.005 ? fy : f0 + (fy - f0) * 0.25;      // (pool: in and out of the water, gently: levels/park_pool.js)
     if (f1 !== f0) { this.rig.position.y += f1 - f0; this.floorY = f1; }
   }
 
@@ -664,7 +660,7 @@ export class Player {
     if (this.zoomLean > 0.001) { const f = new THREE.Vector3(0, 0, -1).applyEuler(this.camera.rotation); this.camera.position.addScaledVector(f, this.zoomLean); }
     const mx = this.flatMove.x, mz = this.flatMove.z, moving = Math.abs(mx) > 0.05 || Math.abs(mz) > 0.05;
     if (this.seat && !this.drive && Math.hypot(mx, mz) > 0.35) this.standUp();      // (walk off: up out of the seat)
-    if (this.jumpY > 0) { const was = this.jumpY; this.jumpV -= (this.moon ? this.moon.g : 9.8) * dt; this.jumpY += this.jumpV * dt; this.leap.roof(was); if (this.jumpY <= 0) { this.jumpY = 0; this.jumpV = 0; this.landK = 1; this.onLand && this.onLand(); } this.camera.position.y += this.jumpY; }
+    if (this.jumpY > 0) { this.jumpV -= (this.moon ? this.moon.g : 9.8) * dt; this.jumpY += this.jumpV * dt; if (this.jumpY <= 0) { this.jumpY = 0; this.jumpV = 0; this.landK = 1; this.onLand && this.onLand(); } this.camera.position.y += this.jumpY; }
     if (this.landK > 0.002) { this.landK *= Math.exp(-dt * 7); if (this.headBob !== false) this.camera.position.y -= 0.045 * this.landK * Math.min(1, (1 - this.landK) * 6 + 0.3); } else this.landK = 0;      // (landing: the knees give, the view dips and settles)
     if (this.windup) { this.windup.t += dt; if (this.windup.t >= 0.1) this.releaseThrow(this.windup.power); }
     if (this.seat || this.seatAnim) { this.viewBob(dt, 0); this.placeFlatHand(dt, t); return; }

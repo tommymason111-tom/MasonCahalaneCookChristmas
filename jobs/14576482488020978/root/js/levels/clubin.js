@@ -142,7 +142,6 @@ export class ClubInside {
     else { if (p.a > R.x1 - r) { p.a = R.x1 - r; n(-1, 0); } if (p.b < R.z0 + r) { p.b = R.z0 + r; n(0, 1); } if (p.b > R.z1 - r) { p.b = R.z1 - r; n(0, -1); }
       if (p.a < BACK + r) { p.a = BACK + r; n(1, 0); } }
     return hit; }
-  roof(x, z) { const a = this.local(x, z)[0], H = CLUB.ceil; return a > H.beam[0] - 0.15 && a < H.beam[1] + 0.15 ? H.beamY : Math.min(H.joist, a < H.beam[0] ? H.back : H.front); }      // (what's over your head when you jump: ../jump.js)
   push(at, r = 0.22) { const [a, b] = this.local(at.x, at.z), p = { a, b }; let hit = false; for (let i = 0; i < 3 && this.out(p, r, 0.3); i++) hit = true; if (hit) { at.x = CLUB.x + p.a * C + p.b * N; at.z = CLUB.z - p.a * N + p.b * C; } return hit; }
   bounce(q, v, r) { const [a, b] = this.local(q.x, q.z), p = { a, b, nx: 0, nz: 0 }; if (!this.out(p, r, q.y)) return false; q.x = CLUB.x + p.a * C + p.b * N; q.z = CLUB.z - p.a * N + p.b * C; const nx = p.nx * C + p.nz * N, nz = -p.nx * N + p.nz * C, n = v.x * nx + v.z * nz; if (n < 0) { v.x -= nx * n * 1.4; v.z -= nz * n * 1.4; } return true; }
   top(x, z, y = 9) { const [a, b] = this.local(x, z); let h = R.floor; for (const q of this.things) { if (q.y1 <= h || q.y1 > y) continue; const dx = a - q.x, dz = b - q.z; if (Math.abs(dx * q.c - dz * q.s) < q.hw && Math.abs(dx * q.s + dz * q.c) < q.hd) h = q.y1; } return h; }
