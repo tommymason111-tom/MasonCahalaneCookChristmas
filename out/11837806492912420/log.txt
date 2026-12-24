@@ -1,0 +1,196 @@
+pgB 24s {"game":true,"hooked":true,"d":"1.15","button":false,"npc":[]}
+pgB 28s pic 0_ask
+pgB 28s card ["Who are you playing?","","Lisa","Nan","Charli","Karen","Paul","Michael","Sophie","Jimmy","Two of us, taking turns","Just knocking about"]
+pgB 30s pic 2_break
+pgB 34s pic 4_yourgo
+pgB 38s pic 3_theirgo
+pgB 40s pic 5_hand
+pgB 69s pic 7_over
+pgB 71s pic 8_ladder
+pgB 73s 0s TOAST Sophie's on the way over. You break!
+0s    sophie rest 15.40,1.80 want 7.30,10.00
+0s OBJ You break. Hit it hard!
+6s SHOT me first red potted red 
+6s TOAST You're reds! Another shot. Pot the rest of your reds, then the black.
+6s   turn 0 shots 1 cols red/yellow left {"red":6,"yellow":7} win 
+7s sophie SAYS One game, then you're getting me a spritz.
+8s OBJ Your go. You're reds, 6 left.
+11s SHOT me first red potted red 
+11s TOAST Good pot! Another shot.
+11s   turn 0 shots 1 cols red/yellow left {"red":5,"yellow":7} win 
+11s sophie SAYS Okay, wow!
+11s OBJ Your go. You're reds, 5 left.
+15s SHOT me first red potted - 
+15s TOAST Sophie's go.
+15s   turn 1 shots 1 cols red/yellow left {"red":5,"yellow":7} win 
+16s OBJ Sophie's go: yellows, 7 left.
+17s    sophie walk 7.27,10.14 want 4.63,9.51
+21s    sophie aim 4.63,9.51 want 4.63,9.51
+24s    sophie stood 4.63,9.51 want 4.63,9.51
+26s SHOT sophie first yellow potted - WHITE IN
+26s TOAST Foul! The white went in. You get two shots.
+26s   turn 0 shots 2 cols red/yellow left {"red":5,"yellow":7} win 
+27s    sophie rest 4.63,9.51 want 4.63,9.51
+28s OBJ Your go. You're reds, 5 left. Two shots. Move the white if you like: behind the line.
+29s white put down 0.34 -0.75
+33s SHOT me first red potted red 
+33s TOAST Good pot! Another shot.
+33s   turn 0 shots 2 cols red/yellow left {"red":4,"yellow":7} win 
+34s sophie SAYS Go ON!
+34s OBJ Your go. You're reds, 4 left. Two shots.
+37s SHOT me first red potted red 
+37s TOAST Good pot! Another shot.
+37s   turn 0 shots 2 cols red/yellow left {"red":3,"yellow":7} win 
+37s sophie SAYS Go ON!
+37s OBJ Your go. You're reds, 3 left. Two shots.
+41s SHOT me first red potted - 
+41s TOAST One more shot.
+41s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":7} win 
+42s OBJ Your go. You're reds, 3 left.
+45s SHOT me first red potted - 
+45s TOAST Sophie's go.
+45s   turn 1 shots 1 cols red/yellow left {"red":3,"yellow":7} win 
+46s OBJ Sophie's go: yellows, 7 left.
+47s    sophie walk 5.26,8.31 want 4.63,9.43
+49s    sophie aim 4.63,9.43 want 4.63,9.43
+52s    sophie stood 4.63,9.43 want 4.63,9.43
+55s sophie SAYS selfie
+56s SHOT sophie first yellow potted - 
+56s TOAST Your go.
+56s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":7} win 
+56s    sophie rest 4.63,9.43 want 4.63,9.43
+57s OBJ Your go. You're reds, 3 left.
+60s SHOT me first red potted red 
+60s TOAST Good pot! Another shot.
+60s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":7} win 
+60s sophie SAYS Okay, wow!
+60s OBJ Your go. You're reds, 2 left.
+65s SHOT me first red potted red 
+65s TOAST Good pot! Another shot.
+65s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":7} win 
+65s sophie SAYS Okay, wow!
+65s OBJ Your go. You're reds, 1 left.
+70s SHOT me first yellow potted - 
+70s TOAST Foul! You hit a yellow first. Sophie gets two shots.
+70s   turn 1 shots 2 cols red/yellow left {"red":1,"yellow":7} win 
+72s OBJ Sophie's go: yellows, 7 left. Two shots.
+72s    sophie walk 5.27,8.29 want 6.42,9.34
+75s    sophie aim 6.42,9.34 want 6.42,9.34
+78s    sophie stood 6.42,9.34 want 6.42,9.34
+80s SHOT sophie first yellow potted - 
+80s TOAST Sophie has one more shot.
+80s   turn 1 shots 1 cols red/yellow left {"red":1,"yellow":7} win 
+81s sophie SAYS We don't talk about that one.
+81s OBJ Sophie's go: yellows, 7 left.
+82s    sophie walk 6.42,9.34 want 5.92,8.85
+84s    sophie aim 5.92,8.85 want 5.92,8.85
+87s    sophie stood 5.92,8.85 want 5.92,8.85
+90s SHOT sophie first yellow potted - 
+90s TOAST Your go.
+90s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":7} win 
+90s sophie SAYS I was looking at my nails.
+91s OBJ Your go. You're reds, 1 left.
+94s SHOT me first red potted red 
+94s TOAST Just the black now! Pot it to win.
+94s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":7} win 
+95s OBJ Your go. Pot the black to win!
+96s SHOT me first  potted - WHITE IN
+96s TOAST Foul! The white went in. Sophie gets two shots.
+96s   turn 1 shots 2 cols red/yellow left {"red":0,"yellow":7} win 
+98s OBJ Sophie's go: yellows, 7 left. Two shots.
+106s SHOT sophie first yellow potted yellow 
+106s TOAST Sophie pots one. Sophie goes again.
+106s   turn 1 shots 2 cols red/yellow left {"red":0,"yellow":6} win 
+107s OBJ Sophie's go: yellows, 6 left. Two shots.
+113s SHOT sophie first yellow potted yellow 
+113s TOAST Sophie pots one. Sophie goes again.
+113s   turn 1 shots 2 cols red/yellow left {"red":0,"yellow":5} win 
+114s sophie SAYS And THAT is how we do it in London.
+115s OBJ Sophie's go: yellows, 5 left. Two shots.
+125s SHOT sophie first yellow potted - 
+125s TOAST Sophie has one more shot.
+125s   turn 1 shots 1 cols red/yellow left {"red":0,"yellow":5} win 
+125s sophie SAYS We don't talk about that one.
+126s OBJ Sophie's go: yellows, 5 left.
+135s SHOT sophie first yellow potted - 
+135s TOAST Your go.
+135s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":5} win 
+136s sophie SAYS We don't talk about that one.
+136s OBJ Your go. Pot the black to win!
+141s SHOT me first black potted - 
+141s TOAST Sophie's go.
+141s   turn 1 shots 1 cols red/yellow left {"red":0,"yellow":5} win 
+142s OBJ Sophie's go: yellows, 5 left.
+150s sophie SAYS dance
+150s SHOT sophie first yellow potted - 
+150s TOAST Your go.
+150s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":5} win 
+151s sophie SAYS I was looking at my nails.
+152s OBJ Your go. Pot the black to win!
+157s SHOT me first yellow potted yellow 
+157s TOAST Foul! You hit a yellow first. Sophie gets two shots.
+157s   turn 1 shots 2 cols red/yellow left {"red":0,"yellow":4} win 
+159s OBJ Sophie's go: yellows, 4 left. Two shots.
+167s SHOT sophie first yellow potted yellow 
+167s TOAST Sophie pots one. Sophie goes again.
+167s   turn 1 shots 2 cols red/yellow left {"red":0,"yellow":3} win 
+169s OBJ Sophie's go: yellows, 3 left. Two shots.
+180s SHOT sophie first  potted - 
+180s TOAST Foul! Sophie didn't hit anything. You get two shots.
+180s   turn 0 shots 2 cols red/yellow left {"red":0,"yellow":3} win 
+181s sophie SAYS Oops. Two for you. You're welcome.
+182s OBJ Your go. Pot the black to win! Two shots.
+188s SHOT me first yellow potted - 
+188s TOAST Foul! You hit a yellow first. Sophie gets two shots.
+188s   turn 1 shots 2 cols red/yellow left {"red":0,"yellow":3} win 
+190s OBJ Sophie's go: yellows, 3 left. Two shots.
+201s SHOT sophie first yellow potted - WHITE IN
+201s TOAST Foul! The white went in. You get two shots.
+201s   turn 0 shots 2 cols red/yellow left {"red":0,"yellow":3} win 
+201s sophie SAYS Oops. Two for you. You're welcome.
+203s OBJ Your go. Pot the black to win! Two shots. Move the white if you like: behind the line.
+203s white put down -0.10 -0.61
+207s SHOT me first yellow potted - 
+207s TOAST Foul! You hit a yellow first. Sophie gets two shots.
+207s   turn 1 shots 2 cols red/yellow left {"red":0,"yellow":3} win 
+209s OBJ Sophie's go: yellows, 3 left. Two shots.
+221s SHOT sophie first yellow potted - 
+221s TOAST Sophie has one more shot.
+221s   turn 1 shots 1 cols red/yellow left {"red":0,"yellow":3} win 
+222s OBJ Sophie's go: yellows, 3 left.
+231s SHOT sophie first yellow potted yellow 
+231s TOAST Sophie pots one. Sophie goes again.
+231s   turn 1 shots 1 cols red/yellow left {"red":0,"yellow":2} win 
+232s OBJ Sophie's go: yellows, 2 left.
+241s SHOT sophie first yellow potted - 
+241s TOAST Your go.
+241s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":2} win 
+241s sophie SAYS I was looking at my nails.
+242s OBJ Your go. Pot the black to win!
+245s sophie SAYS selfie
+247s SHOT me first black potted - 
+247s TOAST Sophie's go.
+247s   turn 1 shots 1 cols red/yellow left {"red":0,"yellow":2} win 
+249s OBJ Sophie's go: yellows, 2 left.
+259s SHOT sophie first yellow potted - 
+259s TOAST Your go.
+259s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":2} win 
+259s sophie SAYS I was looking at my nails.
+260s OBJ Your go. Pot the black to win!
+263s SHOT me first black potted - 
+263s TOAST Sophie's go.
+263s   turn 1 shots 1 cols red/yellow left {"red":0,"yellow":2} win 
+264s OBJ Sophie's go: yellows, 2 left.
+276s SHOT sophie first yellow potted - 
+276s TOAST Your go.
+276s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":2} win 
+276s sophie SAYS I was looking at my nails.
+277s OBJ Your go. Pot the black to win!
+281s SHOT me first black potted black 
+281s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":2} win 0
+282s TOAST You win! You potted the black. Get in!
+282s OBJ 
+282s sophie SAYS Fine. Drinks are on me. ONE drink.
+pgB 73s {"frames":1,"shots":36,"mine":19,"picked":true,"t":285.20000000001124,"inTable":0,"farOff":0,"longest":11.2,"slowest":95.8,"name":"sophie","after":{"on":false,"leaving":0,"game":false,"turn":null,"shut":true,"obj":"","ladder":"{\"Tommy\":1}","skill":"{\"tommy\":{\"at\":1.03,\"n\":1}}","who":{"at":["-4.4","-0.2"],"state":"walk","own":["room","personalityPose","walkMul"],"stick":false,"shot":false,"inside":true,"later":"12.02"}}}
+pgB 73s page errors 0
+pgB 73s no errors
