@@ -1,0 +1,43 @@
+J5 22s ready true cops true in 11002 ms
+J5 82s [
+ {
+  "mins": 10,
+  "pictures": 18000,
+  "jumps": {
+   "home|meet,slide,D.update": {
+    "n": 1,
+    "worst": 0.33,
+    "at": "78.0 ; 42.0 ; 0.4 ; home 0.14 f 1.1 ; meet 0.15 / meet 0.14 / slide 0.14 / D.update 0.37"
+   },
+   "edge|meet,slide,D.update": {
+    "n": 102,
+    "worst": 3.31,
+    "at": "-93.6 ; 6.2 ; -0.1 ; edge 0.50 f 3.1 ; meet 3.31 / slide 3.31 / D.update 3.31"
+   },
+   "edge|meet,D.update": {
+    "n": 104,
+    "worst": 3.34,
+    "at": "-93.7 ; 6.0 ; -0.2 ; edge 0.50 f 3.0 ; meet 3.34 / D.update 3.35"
+   },
+   "edge|D.update,cops.clash,cops.update": {
+    "n": 1,
+    "worst": 0.41,
+    "at": "93.1 ; -39.0 ; 0.1 ; edge 0.50 f 1.9 ; slide 0.02 / D.update 0.45 / cops.clash 0.03 / cops.update 0.03"
+   },
+   "edge|meet,meet,D.update": {
+    "n": 2,
+    "worst": 0.98,
+    "at": "-96.0 ; 51.3 ; 11.4 ; edge 0.50 f NaN ; meet 0.68 / meet 0.68 / D.update 1.36"
+   }
+  },
+  "longestInOneSpot": 310,
+  "spots": [
+   "-12,0 v 0.8",
+   "-12,0 v 0.3",
+   "-12,6 v 11.4"
+  ],
+  "km": 1.41,
+  "still": true
+ }
+]
+J5 82s PROBLEMS 1 warning sharper: strips could not be checked
