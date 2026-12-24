@@ -29,6 +29,8 @@ export const TUNE = { window: 25, need: 4.3, hit: 0.35, len: [32, 43], cool: [13
 const ARM = { tommy: [0.8, 1], jimmy: [0.6, 1.1], charli: [1, 1.05], sophie: [1.15, 0.95], paul: [1.3, 0.95], lisa: [0.9, 1] };
 // what they throw, and the colours it leaves behind
 const COL = { roastie: ['#d89a3a', '#f0cd7a', '#8a5a20'], sprout: ['#5c9a34', '#8fc45a', '#3c6a20'], mincepie: ['#d99a4e', '#5a1e10', '#f2cf8a'], pigblanket: ['#b0603a', '#e08a6a', '#7a3a20'], sausageroll: ['#d9a05b', '#b0603a', '#f2d8a0'], pudding: ['#3a1e10', '#f6efe2', '#7a2a1a'], turkeyleg: ['#b8763a', '#f0e6d2', '#8a5a2a'], celebration: ['#7a4020', '#d4a21a', '#c81e2a'], qstreet: ['#7a2a9a', '#d4a21a', '#6a3a1a'] };
+// ...and what it leaves on their clothes, and at the edge of your view: mustard, custard, gravy and sprout. (Nothing pink or red: that would look like skin, or worse)
+const STAIN = { sprout: ['#5c9a34', '#8fc45a', '#3c6a20'], pudding: ['#4a2a14', '#ffe680', '#ffe680'], celebration: ['#5a3418', '#7a4a24', '#ffe680'], qstreet: ['#5a3418', '#7a4a24', '#ffe680'] }, MUSTARD = ['#e6bd1e', '#ffe680', '#6a4420'];
 const THROWS = ['roastie', 'roastie', 'mincepie', 'sprout', 'pigblanket', 'sausageroll', 'pudding', 'turkeyleg', 'mincepie'];
 const HELD = { npc: true };      // (whose hand it's in, as far as the food's concerned: not yours, so nothing you do picks it out of their hand)
 
@@ -98,7 +100,7 @@ export class FoodFight {
 
   // ---------------- what sets it off ----------------
   threw(it, sp) { if (!this.food(it) || !(sp > 2)) return; if (this.on) { let real = true; const a = this.air.findIndex(q => q.it === it && it.thrower === q); if (a >= 0) { real = this.air[a].real; this.air.splice(a, 1); it.thrower = null; } if (!this.yours.some(y => y.it === it)) this.yours.push({ it, real, t: 0, seen: new Set() }); return; } this.count(1); }      // (real: it came off a table, so it goes back on one after)
-  landed(c, it) { if (!this.food(it)) return; if (this.on) { this.point('me', c.id); const f = this.F.find(q => q.c === c); if (f) this.gotOne(f, 'me'); this.bits.on(c, it.pos, COL[it.type] || COL.roastie); return; } if (c.id !== 'joan') this.last = c; this.count(TUNE.hit); }
+  landed(c, it) { if (!this.food(it)) return; if (this.on) { this.point('me', c.id); const f = this.F.find(q => q.c === c); if (f) this.gotOne(f, 'me'); this.bits.on(c, it.pos, STAIN[it.type] || MUSTARD); return; } if (c.id !== 'joan') this.last = c; this.count(TUNE.hit); }
   count(w) { this.log.push([this.t, w]); while (this.log.length && this.t - this.log[0][0] > TUNE.window) this.log.shift(); let n = 0; for (const q of this.log) n += q[1]; if (n >= TUNE.need && !(this.cool > 0) && !this.on && !(this.brew > 0) && this.can()) this.brew = rnd(0.35, 0.7); }
   // who's up for it: the nearest three or four who aren't in the middle of something else
   free(c) { const m = this.g.modeId === 'fling' ? this.g.modeNow() : null; return !!ARM[c.id] && !c.down && c.rag.mesh && c.rag.mode === 'anim' && (c.state === 'idle' || c.state === 'walk') && !c.birdPair && !c.emote && !c.netDriven && (m ? c !== m.cur && !(c.popAt > 0) && !!c.spot : c.active); }
@@ -187,13 +189,13 @@ export class FoodFight {
   say(c, k, pri = 3) { if (this.sayT > 0 || !c || c.down) return false; const S = SAY[k], L = Array.isArray(S) ? S : S[c.id] && (!S._ || Math.random() < 0.7) ? S[c.id] : S._; if (!L) return false; let l = pick(L); if (l === this.lastLine) l = pick(L); if (!c.say(l, pri)) return false; this.lastLine = l; this.sayT = rnd(1.4, 2.4); return true; }
   gotOne(f, by) { f.gotT = rnd(0.9, 1.3); f.by = by; f.byT = 9; f.duckT = 0; f.cheerT = 0; if (f.st === 'throw' && f.T < GO) { f.st = 'arm'; f.wt = Math.min(f.wt, 0.6); if (f.food && Math.random() < 0.6) this.drop(f); } this.soon(() => this.say(f.c, 'hit', 4)); }
   hitSomebody(q, c, part) {
-    const it = q.it, g = this.g; q.hit = true; const f = this.F.find(x => x.c === c); _b.copy(it.vel); c.flinch && c.flinch(_b, part.name === 'head' ? 0.95 : 0.65); this.splash(it, c); this.bits.on(c, it.pos, COL[it.type] || COL.roastie); it.vel.multiplyScalar(-0.14); it.vel.y = 0.4; if (!f) { if (c.id === 'karen' || c.id === 'michael') this.say(c, 'hit', 4); return; }
+    const it = q.it, g = this.g; q.hit = true; const f = this.F.find(x => x.c === c); _b.copy(it.vel); c.flinch && c.flinch(_b, part.name === 'head' ? 0.95 : 0.65); this.splash(it, c); this.bits.on(c, it.pos, STAIN[it.type] || MUSTARD); it.vel.multiplyScalar(-0.14); it.vel.y = 0.4; if (!f) { if (c.id === 'karen' || c.id === 'michael') this.say(c, 'hit', 4); return; }
     this.soon(() => this.point(q.by, c.id)); this.gotOne(f, q.by); if (q.f && this.F.includes(q.f) && q.f.st !== 'throw') { q.f.cheerT = rnd(0.7, 1); if (Math.random() < 0.5) this.soon(() => this.say(q.f.c, 'got')); } }
   splash(it, c) { const g = this.g; g.crumbs.burst(it.pos, COL[it.type] || COL.roastie, 16, 1.5); const w = hitWord('light', it.type); if (Math.random() < 0.5) { w.text = 'SPLAT!'; } g.sfx('splat', it.pos, 0.7); const at = it.pos.clone().add(_up); this.soon(() => showHit(g.words, w, at, c.id)); }
   // you: a splat, a buzz, and a bit of it at the edge of your view for a moment
   hitYou(q) {
     const it = q.it, g = this.g, p = g.player; q.hit = true; this.hitT = this.t; this.soon(() => this.point(q.by, 'me')); g.sfx('splat', null, 0.9); if (g.renderer.xr.isPresenting) for (const h of p.hands) h.pulse && h.pulse(0.55, 70); p.shake && p.shake(0.3);
-    _b.copy(p.fwd); _b.y = 0; _b.normalize(); const s = (it.vel.x * _b.z - it.vel.z * _b.x) > 0 ? -1 : 1; this.bits.view(COL[it.type] || COL.roastie, s); it.vel.multiplyScalar(-0.25); it.vel.y = -1.6; if (q.f && this.F.includes(q.f) && q.f.st !== 'throw') { q.f.cheerT = rnd(0.8, 1.1); if (Math.random() < 0.6) this.soon(() => this.say(q.f.c, 'got')); } }
+    _b.copy(p.fwd); _b.y = 0; _b.normalize(); const s = (it.vel.x * _b.z - it.vel.z * _b.x) > 0 ? -1 : 1; this.bits.view(STAIN[it.type] || MUSTARD, s); it.vel.multiplyScalar(-0.25); it.vel.y = -1.6; if (q.f && this.F.includes(q.f) && q.f.st !== 'throw') { q.f.cheerT = rnd(0.8, 1.1); if (Math.random() < 0.6) this.soon(() => this.say(q.f.c, 'got')); } }
 
   // ---------------- a picture's worth ----------------
   update(dt) { if (this.broken) return; try { this.tick(dt); } catch (e) { console.warn('food fight', e); try { this.stop(true); } catch (x) {} this.broken = true; } }      // (it's a bit of fun: if it ever goes wrong, it packs up and the game carries on)
