@@ -1,0 +1,7 @@
+PCM 34s by it {"st":"here","near":true,"act":"🍸 MAKE A DRINK","cls":"menu","card":null,"M":null,"menu":false}
+PCM 35s pressed {"st":"here","near":true,"act":"🍸 MAKE A DRINK","cls":"","card":null,"M":null,"menu":true}
+PCM 36s chosen {"st":"here","near":true,"act":"4 steps away","cls":"far","card":"Come round behind the bar","M":"espressomartini","menu":false}
+PCM 37s behind {"st":"here","near":true,"act":"PICK IT UP","cls":"","card":"Get a cocktail glass","M":"espressomartini","menu":false}
+PCM 39s got it {"st":"here","near":true,"act":"PUT IT DOWN","cls":"","card":"Stand it on the black mat","M":"espressomartini","menu":false}
+PCM 43s shaking {"st":"here","near":true,"act":"SHAKE!","cls":"big","card":"SHAKE IT!","M":"espressomartini","menu":false}
+PCM 44s shaken {"st":"here","near":true,"act":"POUR IT OUT","cls":"","card":"Pour it into the glass","M":"espressomartini","menu":false}
