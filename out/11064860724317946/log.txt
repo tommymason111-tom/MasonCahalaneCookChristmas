@@ -1,0 +1,1 @@
+TENS 21s 0 {"k":0,"tosses":"4 btn-grab THROW","who":"paul,charli,sophie,jimmy","did":"","took":45,"throws":32,"loose":7,"ms":"0.17 max 15.9 (on,go,go,go,go)","res":"Top shot: Jimmy, 10 hits. Jimmy got you 4 times!","bads":0,"st":"{\"go\":707,\"arm\":500,\"reach\":608,\"hide\":1344,\"throw\":1609}","nan":false,"items":33,"info":"369/208","bad":""}

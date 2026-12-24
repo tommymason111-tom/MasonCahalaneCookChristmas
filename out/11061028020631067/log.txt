@@ -9,3 +9,10 @@ CASEt 41s   b2: 21/254845
 CASEt 41s   b3: 15/167253
 CASEt 42s   b4: 23/189071
 CASEt 43s   b5: 46/407905
+CASEt 44s play {"castle":[8,7],"pic":null,"ballTap":true,"ball":[-0.6,1.2,-6.1],"ballEnd":[-0.6,0.7,-13.3],"wade":["1.74","-14.7",5],"rope":"-15.60","ice":["2.06"],"seats":7}
+CASEt 45s   castle: 24/219314
+CASEt 45s   bar: 13/136202
+CASEt 46s home {"tap":true,"n":10,"on":false,"state":"shut","moved":"0.00","yaw":"0.000","y":"1.57","cast":["lisa 1.1","joan 1.4","charli 0.8","karen 1.2","paul 0.0","michael 1.2","sophie 0.0","jimmy 0.0"],"food":[28,28],"same":[true,true,true,true,true],"pop":"WHAT A CASTLE!Fit for a king. Or a crab.","left":0}
+CASEt 48s   after: 168/547455
+CASEt 49s again {"went":true,"clear":[false,"shut","0.00"],"went2":true,"timeup":[false,"shut",17],"went3":true,"hasRestart":false,"midhome":[false,false,"shut"],"cast":"lisa out,joan out,charli out,karen in,paul in,michael in,sophie in,jimmy out"}
+CASEt 49s cost of making it {"words":3,"beach":234,"stops":[]}
