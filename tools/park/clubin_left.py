@@ -413,6 +413,13 @@ def front(h):
     h.group = 'bits'; e = SOFFIT + .03; garland(h, MID + .06, 1.17, BEAM - .035, e, 4, .11, 2); garland(h, -8.39, -4.83, BEAM - .035, e, 3, .1, 3); garland(h, -13.55, -8.96, BEAM - .035, e, 4, .1, 4)
 def left(h): drinks(h); lounge(h); front(h)
 
+def table_side(M):
+    """which corners are the pool table's own sides and legs (under its rail, not its top)"""
+    x, z = 11.65 - TW, -.76 - TU; P = M['P']; return (P[:, 1] < RAIL - .004) & (np.abs(P[:, 0] - x) < OUT[1] + .01) & (np.abs(P[:, 2] - z) < OUT[0] + .01) & (M['N'][:, 1] < .7)
+def mend(M, L):
+    """the table's big plain sides have all their corners tucked in behind its mouldings, where no light gets: they're given what falls on the middle of them, less of it up under the rail"""
+    y = M['P'][:, 1]; q = table_side(M) & (y > .5) & (y < .8) & (np.abs(M['N'][:, 1]) < .5) & (L.sum(1) < .3); L[q] = np.array([[1, .93, .8]]) * np.interp(y[q], [.53, .78], [.8, .38])[:, None]; return L
+
 def lamps(light, aim, spot, pt, pf, kin, math):
     """its light, worked out on its own (clubin.py's MIX: left)"""
     kin[0] = 'left'
