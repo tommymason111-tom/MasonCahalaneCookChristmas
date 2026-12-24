@@ -1,0 +1,2 @@
+bingovr 18s SAYS sharper: strips could not be checked
+bingovr 32s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":14085}
