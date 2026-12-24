@@ -1,0 +1,17 @@
+dcph 7s by pc-car-3
+dcph 17s by a car [["hud-pause","330,10,378,58","❚❚"],["btn-sprint","26,600,126,644","🏃 SPRINT"],["btn-zoom","266,650,366,694","🔍 ZOOM"],["btn-sit","266,596,366,640","BREAK IN"],["btn-grab","190,738,274,822","GRAB"],["btn-jump","200,662,264,726","JUMP"]]
+dcph 17s tap 211,341
+dcph 17s ok a tap cracks it
+dcph 20s cracked [["hud-pause","330,10,378,58","❚❚"],["btn-sprint","26,600,126,644","🏃 SPRINT"],["btn-zoom","266,650,366,694","🔍 ZOOM"],["btn-sit","266,596,366,640","BREAK IN"],["btn-grab","190,738,274,822","GRAB"],["btn-jump","200,662,264,726","JUMP"]]
+dcph 22s ok another breaks it, and the door opens
+dcph 25s broken, open [["hud-pause","330,10,378,58","❚❚"],["btn-sprint","26,600,126,644","🏃 SPRINT"],["btn-zoom","266,650,366,694","🔍 ZOOM"],["btn-sit","266,596,366,640","DRIVE"],["btn-grab","190,738,274,822","GRAB"],["btn-jump","200,662,264,726","JUMP"]]
+dcph 27s ok DRIVE gets in
+dcph 37s in it, upright [["hud-pause","330,10,378,58","❚❚"],["btn-eat","280,708,376,804","HORN"],["btn-sit","176,708,272,804","GET OUT"],["glovebox","12,457,90,509","#glovebox{position:fixed"]]
+dcph 38s ok GLOVE BOX opens it
+dcph 44s glove box, upright [["hud-pause","330,10,378,58","❚❚"],["btn-eat","280,708,376,804","HORN"],["btn-sit","176,708,272,804","GET OUT"],["glovebox","12,457,90,509","#glovebox{position:fixed"]]
+dcph 44s tap in 269,427
+dcph 45s ok a tap on the pistol takes it
+dcph 46s ok and looks back
+dcph 50s taken, upright [["hud-pause","330,10,378,58","❚❚"],["btn-eat","290,622,366,698","HORN"],["btn-sit","206,622,282,698","GET OUT"],["btn-fire","270,708,366,804","FIRE"],["btn-swap","182,746,258,822","SWAP"],["btn-away","182,570,282,614","PUT AWAY"]]
+dcph 51s by pc-car-1
+dcph 63s by another, on its side [["hud-pause","784,10,832,58","❚❚"],["btn-sprint","166,318,266,362","🏃 SPRINT"],["btn-zoom","720,196,820,240","🔍 ZOOM"],["btn-sit","720,142,820,186","BREAK IN"],["btn-jump","638,208,702,272","JUMP"],["btn-fire","724,254,820,350","FIRE"],["btn-swap","636,292,712,368","SWAP"],["btn-away","720,92,820,136","PUT AWAY"]]
