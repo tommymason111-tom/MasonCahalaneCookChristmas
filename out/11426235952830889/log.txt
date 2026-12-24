@@ -1,1 +1,4 @@
 before 24s in
+before 59s all NOT {"walks":[[3.2,"hand said 3.2","ko",["KO","hand on them at 3.2: ko","hand on them at 3.2: null","hand on them at 3.2: null"]],[4.16,"hand said 4.2","ko",["KO","hand on them at 4.2: ko","hand on them at 4.2: null","hand on them at 4.2: null"]],[4.8,"hand said 4.8","ko",["KO","hand on them at 4.8: ko","hand on them at 4.8: null","hand on them at 4.8: null"]]],"punches":[[2.2,0,"ko",[]],[4.5,0,"ko",["KO","hand on them at 5.3: ko","hand on them at 3.5: null"]],[4.5,3,"idle",["hand on them at 1.8: slap","hand on them at 1.9: null","hand on them at 3.5: null"]]],"turn":["ko",[]],"nan":["joan","walk",4.19,[]],"ok":false}
+before 59s PROBLEMS 2 warning sharper: strips could not be checked
+   all
