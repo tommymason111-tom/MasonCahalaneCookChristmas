@@ -1,0 +1,4 @@
+IBLOCK 16s ready true cops true in 3730 ms
+IBLOCK 33s ["block made true in 644 ms, tries 0",{"placed":[[64,0.7,-2.2,-8.1,2,false,true],[84,2.9,-1.1,-1.1,2,false,true]],"met":1,"worst":6.1,"mean":0.026,"say":["That wasn't your car! Here come the police…","The sat nav: tap Nan's house or Clubhouse","Want to go faster? Pull TURBO down to 2x or 3x","Ten seconds out of their sight and you've lost them","🚧 ROADBLOCK! Go round it, on the grass","You can get out and run for it: GET OUT","Pull the stick back to reverse"]},"on again on",{"hw":2.6,"gap":2.9,"by":-1.1,"held":0,"spikes":null}]
+IBLOCK 35s [{"through":24.7,"v":13.1,"flown":["bar:fly:0.57"]},"💥 BANG! That was your tyres: it’ll pull to one side for a bit",{"flat":11.6,"side":-1,"v":10.2,"st":-0.02},{"turned":0.2,"v":1.4},{"cars":3,"on":0,"state":"off","seen":false,"flat":0,"cops":0},{"kids":582,"after":525,"left":0}]
+IBLOCK 35s PROBLEMS 1 warning sharper: strips could not be checked
