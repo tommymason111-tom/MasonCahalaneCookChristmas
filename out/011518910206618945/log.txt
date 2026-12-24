@@ -17,3 +17,6 @@ ryan: joan, sophie: ask, you 1.30 m off
    look (the game saw the head go 34 deg side to side, 9 up and down): said nothing yet; line ""
    finished: true, answer hmm
 toasts: Nod, or shake your head | You can stroke Teddy: put your hand on him
+chvr 71s ryan: joan, sophie
+grabbed sophie: on 0, state grabbed; said joan: Sophie, darling, come and look. This is Pat's youngest, Ryan. | sophie: grabbed | joan: Ooh! Bring them back, darling, we were having a lovely chat!
+chvr 71s PROBLEMS 1 warning sharper: strips could not be checked
