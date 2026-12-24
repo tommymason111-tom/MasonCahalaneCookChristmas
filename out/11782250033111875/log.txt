@@ -1,0 +1,37 @@
+F1 12s joan stood  | heel 1.4 toe 1.4 (-0)  heel 1.4 toe 1.3 (1)
+F1 12s     joints (cm) hip 64.4/64.4 want 64.4 | knee 47.9/47.9 want 47.9 | ankle 7.4/7.4 want 7.3 | sole at rest 3.7 bob -0.137 rootFloor 0.009 rootpos 0.000
+F1 12s joan k7 h0.515 gap 2.0 tip 18 | heel 6.4 toe 1.8 (21)  heel 4.8 toe 1.4 (29)
+F1 12s     joints (cm) hip 69.8/69.8 want 69.8 | knee 47.4/47.4 want 47.3 | ankle 6.6/6.6 want 6.6 | sole at rest 3.7 bob -0.083 rootFloor 0.009 rootpos 0.000
+F1 12s joan k3 h0.585 gap 1.4 tip 12 | heel 4.9 toe 1.7 (12)  heel 4.4 toe 1.4 (11)
+F1 12s     joints (cm) hip 71.3/71.3 want 71.3 | knee 48.9/48.9 want 48.8 | ankle 8.4/8.4 want 8.3 | sole at rest 3.7 bob -0.077 rootFloor 0.018 rootpos 0.000
+F1 12s joan k4 h0.600 gap 2.1 tip 19 | heel 7.5 toe 2.7 (22)  heel 5.3 toe 2.3 (27)
+F1 12s     joints (cm) hip 61.1/61.1 want 61.1 | knee 46.5/46.5 want 46.4 | ankle 5.5/5.5 want 5.5 | sole at rest 3.7 bob -0.170 rootFloor 0.009 rootpos 0.000
+F1 12s joan k0 h0.520 gap 0.5 tip 4 | heel 3.0 toe 1.8 (5)  heel 2.6 toe 1.6 (5)
+F1 12s sophie stood  | heel 1.3 toe 1.2 (0)  heel 1.3 toe 1.4 (-0)
+F1 12s     joints (cm) hip 64.5/64.5 want 64.5 | knee 47.0/47.0 want 46.9 | ankle 5.9/5.9 want 5.8 | sole at rest 3.8 bob -0.167 rootFloor 0.009 rootpos 0.000
+F1 12s sophie k7 h0.515 gap 0.7 tip 8 | heel 3.3 toe 1.4 (9)  heel 3.2 toe 1.2 (8)
+F1 12s     joints (cm) hip 68.4/68.4 want 68.4 | knee 46.3/46.3 want 46.2 | ankle 5.2/5.2 want 5.0 | sole at rest 3.8 bob -0.128 rootFloor 0.009 rootpos 0.000
+F1 12s sophie k3 h0.585 gap 0.0 tip 0 | heel 1.8 toe 1.7 (0)  heel 1.8 toe 1.7 (1)
+F1 12s     joints (cm) hip 69.9/69.9 want 69.9 | knee 47.8/47.8 want 47.7 | ankle 6.6/6.6 want 6.6 | sole at rest 3.8 bob -0.121 rootFloor 0.018 rootpos 0.000
+F1 12s sophie k4 h0.600 gap 0.7 tip 7 | heel 4.0 toe 2.2 (8)  heel 3.9 toe 2.1 (7)
+F1 12s     joints (cm) hip 61.0/61.0 want 61.0 | knee 46.4/46.4 want 46.4 | ankle 5.3/5.3 want 5.2 | sole at rest 3.8 bob -0.202 rootFloor 0.009 rootpos 0.000
+F1 12s sophie k0 h0.520 gap 0.2 tip 2 | heel 2.2 toe 1.7 (2)  heel 2.2 toe 1.5 (2)
+F1 12s paul stood  | heel 1.3 toe 1.2 (0)  heel 13.4 toe 3.7 (28)
+F1 12s     joints (cm) hip 64.4/64.4 want 64.4 | knee 51.8/51.8 want 51.8 | ankle 7.7/7.7 want 7.7 | sole at rest 4.0 bob -0.167 rootFloor 0.009 rootpos 0.000
+F1 12s paul k7 h0.515 gap 2.0 tip 11 | heel 4.2 toe 1.2 (11)  heel 4.2 toe 1.3 (11)
+F1 12s     joints (cm) hip 68.6/68.6 want 68.6 | knee 52.6/52.6 want 52.6 | ankle 8.8/8.8 want 8.7 | sole at rest 4.0 bob -0.125 rootFloor 0.009 rootpos 0.000
+F1 12s paul k3 h0.585 gap 2.8 tip 16 | heel 4.9 toe 1.3 (14)  heel 5.0 toe 1.3 (14)
+F1 12s     joints (cm) hip 70.1/70.1 want 70.1 | knee 54.1/54.1 want 54.1 | ankle 10.3/10.3 want 10.2 | sole at rest 4.0 bob -0.119 rootFloor 0.018 rootpos 0.000
+F1 12s paul k4 h0.600 gap 3.5 tip 19 | heel 6.5 toe 2.2 (20)  heel 7.3 toe 2.2 (19)
+F1 12s     joints (cm) hip 61.8/61.8 want 61.8 | knee 50.1/50.1 want 50.1 | ankle 5.7/5.7 want 5.6 | sole at rest 4.0 bob -0.193 rootFloor 0.009 rootpos 0.000
+F1 12s paul k0 h0.520 gap 0.3 tip 2 | heel 1.7 toe 1.2 (2)  heel 1.9 toe 1.3 (2)
+F1 12s michael stood  | heel 1.2 toe 1.2 (0)  heel 9.7 toe 3.1 (29)
+F1 12s     joints (cm) hip 65.5/65.5 want 65.5 | knee 54.0/54.0 want 53.9 | ankle 7.6/7.6 want 7.6 | sole at rest 4.4 bob -0.181 rootFloor 0.009 rootpos 0.000
+F1 12s michael k7 h0.515 gap 1.7 tip 9 | heel 4.4 toe 1.6 (9)  heel 4.3 toe 1.7 (8)
+F1 12s     joints (cm) hip 70.4/70.4 want 70.4 | knee 54.3/54.3 want 54.3 | ankle 8.1/8.1 want 8.0 | sole at rest 4.4 bob -0.132 rootFloor 0.009 rootpos 0.000
+F1 12s michael k3 h0.585 gap 2.1 tip 11 | heel 4.7 toe 1.6 (10)  heel 4.8 toe 1.7 (10)
+F1 12s     joints (cm) hip 71.9/71.9 want 71.9 | knee 55.8/55.8 want 55.8 | ankle 9.6/9.6 want 9.5 | sole at rest 4.4 bob -0.125 rootFloor 0.018 rootpos 0.000
+F1 12s michael k4 h0.600 gap 2.7 tip 14 | heel 6.3 toe 2.5 (14)  heel 6.5 toe 2.6 (15)
+F1 12s     joints (cm) hip 63.8/63.8 want 63.8 | knee 52.3/52.3 want 52.3 | ankle 5.7/5.7 want 5.6 | sole at rest 4.4 bob -0.198 rootFloor 0.009 rootpos 0.000
+F1 12s michael k0 h0.520 gap 0.0 tip 0 | heel 2.1 toe 2.0 (0)  heel 2.1 toe 2.1 (0)
+F1 12s no errors
