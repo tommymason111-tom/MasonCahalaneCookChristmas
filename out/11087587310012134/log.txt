@@ -1,0 +1,3 @@
+ck-picbeach 58s ready true cops true in 31062 ms
+ck-picbeach 61s {"stage":"run","in":8}
+ck-picbeach 62s {"up":true,"risen":true,"stage":"run"}

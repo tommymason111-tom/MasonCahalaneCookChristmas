@@ -1,0 +1,41 @@
+g2 13s {"before":{"geo":351,"tex":261,"bodies":97,"scene":411,"heap":264,"all":8}}
+g2 43s first 49 slices over 30 ms
+   463 ms: run 317, (garbage collector) 144, (:1) 58, (:335) 1, safeJson 1, jsonValue 1, serializeAsCallArgument 1
+   339 ms: _loadModel 250, (program) 81, mergeVertices 65, segDist 19, toFloat 12, key 11, computeVertexNormals 10
+   295 ms: _loadModel 237, mergeVertices 77, (garbage collector) 34, (program) 23, segDist 18, getX 10, getY 9
+   281 ms: _loadModel 244, mergeVertices 76, (program) 29, toFloat 18, segDist 14, computeVertexNormals 13, getZ 7
+   279 ms: _loadModel 246, mergeVertices 92, (program) 24, key 10, segDist 10, getX 8, toFloat 8
+   231 ms: _loadModel 190, mergeVertices 54, (garbage collector) 24, (program) 14, segDist 10, getX 8, computeVertexNormals 8
+   228 ms: loadModel 105, set 105, eyesOnce 105, (rig.js:329) 61, naturalShoulders 47, (rig.js:332) 44, _loadModel 44
+   205 ms: loadModel 96, set 96, eyesOnce 96, (rig.js:332) 49, (rig.js:329) 47, eyeShapes 44, (program) 40
+   197 ms: loadModel 133, set 133, eyesOnce 133, (rig.js:332) 83, (rig.js:329) 50, eyeShapes 37, measureEyes 34
+   196 ms: loadModel 84, set 84, eyesOnce 84, _loadModel 59, (rig.js:332) 47, eyeShapes 39, (rig.js:329) 37
+   177 ms: loadModel 84, set 84, eyesOnce 84, (rig.js:332) 43, (rig.js:329) 40, _loadModel 38, eyeShapes 34
+   171 ms: _loadModel 108, refineSkin 66, (garbage collector) 38, fine 28, underMarks 22, sharper 20, gl.<computed> 19
+   161 ms: _loadModel 129, refineSkin 86, fine 40, underMarks 30, (garbage collector) 29, share 9, measureFace 8
+   152 ms: (program) 72, (park_builds.js:40) 72, shape 71, list 48, (:-1) 6, generateUUID 3, BufferGeometry 2
+   126 ms: _loadModel 99, refineSkin 69, fine 25, (garbage collector) 22, underMarks 13, (program) 5, share 4
+   116 ms: _loadModel 83, refineSkin 59, fine 30, (garbage collector) 24, underMarks 18, (program) 8, share 6
+g2 43s {"ms":28707,"longest":[321,279,260,240,225,218,192,192,174,160,156,149,122,107],"over8":85}
+g2 43s all close: 98357 triangles, levels 02333333, 1.67 ms a picture for eight
+   a chase: 69996 triangles, levels 12233333, 0.76 ms a picture for eight
+   far: 38393 triangles, levels 33333333, 0.63 ms a picture for eight
+   draws 16
+   a second of falling 100 ms
+g2 44s {"before":{"geo":351,"tex":261,"bodies":97,"scene":411,"heap":264,"all":8},"now":{"geo":352,"tex":271,"bodies":97,"scene":411,"heap":308}}
+g2 52s again 12 slices over 30 ms
+   158 ms: loadModel 110, set 110, eyesOnce 110, (rig.js:329) 70, measureEyes 45, (rig.js:332) 39, eyeShapes 36
+   146 ms: loadModel 105, set 105, eyesOnce 105, (rig.js:332) 70, eyeShapes 64, (rig.js:329) 35, measureEyes 25
+   127 ms: loadModel 98, set 98, eyesOnce 98, (rig.js:332) 74, eyeShapes 42, (rig.js:329) 24, measureEyes 14
+   91 ms: loadModel 42, set 42, eyesOnce 42, (rig.js:332) 23, eyeShapes 22, (program) 21, (garbage collector) 21
+   87 ms: run 82, (:1) 26, (program) 2, (:335) 1, safeJson 1, jsonValue 1, serializeAsCallArgument 1
+   82 ms: loadModel 57, set 57, eyesOnce 57, (rig.js:332) 30, eyeShapes 29, (rig.js:329) 27, measureEyes 21
+   56 ms: (program) 35, (meshopt_decoder.module.js:168) 8, decode 8, js-to-wasm:i:i 6, resolve 4, (GLTFLoader.js:3770) 4, wasm-function[4] 3
+   48 ms: (program) 45, mend 3, getComponent 1
+   44 ms: (garbage collector) 24, (program) 10, _loadModel 6, addBellyMorph 5, torsoShare 5, rq.onsuccess 3, get result 3
+   41 ms: (garbage collector) 36, (program) 4, build 1, Folk 1, Character 1, setIdlePose 1, Stood 1
+   33 ms: (program) 26, loadModel 5, openPic 5, createImageBitmap 5, build 1, Folk 1, Character 1
+   31 ms: (garbage collector) 22, (program) 9
+g2 52s {"ms":7908,"longest":[156,137,115,78,73,43,36,17,14,12,11,10,8,8],"over8":13}
+g2 52s {"got":8,"end":{"geo":352,"tex":271,"bodies":97,"scene":411,"heap":311}}
+g2 52s PROBLEMS 2 warning sharper: strips could not be checked
