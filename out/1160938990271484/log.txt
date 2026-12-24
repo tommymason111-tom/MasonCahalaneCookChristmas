@@ -1,0 +1,7 @@
+h1-iphone 9s old in
+h1-iphone 13s SAYS sharper: strips could not be checked
+h1-iphone 33s new in
+h1-iphone 71s club {"old":{"x":-263.9310470393515,"z":72.43484532853527,"npc":null,"cast":8,"bar":null,"tris":2,"calls":1},"new":{"x":-263.9310470393515,"z":72.43484532853527,"npc":["cyril","queenie","olive","marge","clive","norman"],"cast":8,"bar":"here","tris":2,"calls":1}}
+h1-iphone 123s club old moving it on: middle 1.80 mean of quickest 90% 1.73 95th 2.70 99th 3.30 most 8.60 | drawing: middle 4.00 mean of quickest 90% 3.93 95th 6.20 99th 7.00 most 19.20
+h1-iphone 123s club new moving it on: middle 2.90 mean of quickest 90% 2.86 95th 4.50 99th 4.90 most 10.90 | drawing: middle 5.30 mean of quickest 90% 5.02 95th 7.60 99th 8.30 most 12.60
+h1-iphone 123s PROBLEMS 1 warning sharper: strips could not be checked
