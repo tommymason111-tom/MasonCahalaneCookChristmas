@@ -26,7 +26,6 @@ const LOOK = `#chat-ask { position: fixed; left: 50%; bottom: max(262px, calc(en
 #chat-ask button[data-a=no] { background: linear-gradient(180deg, rgba(255,255,255,0.28), rgba(255,255,255,0) 55%), rgba(184,34,61,0.94); } #chat-ask button:active { transform: scale(0.93); }
 #chat-ask kbd { display: none; font: 800 12px/1 var(--fh); margin-left: 8px; padding: 3px 7px; border-radius: 6px; background: rgba(0,0,0,0.3); } body.keys #chat-ask kbd { display: inline-block; } body.keys #chat-ask { bottom: 120px; }
 body:has(#bar-act:not([hidden])) #chat-ask { bottom: max(334px, calc(env(safe-area-inset-bottom) + 326px)); }      /* (over the bar's own button, and SPRINT) */
-@media (orientation: portrait) { body.nh-job:not(.keys) #chat-ask { bottom: max(288px, calc(env(safe-area-inset-bottom) + 274px)); } }      /* (JUMP sits higher while there's a job on: feednan.js) */
 @media (orientation: landscape) and (max-height: 540px) { #chat-ask { bottom: max(84px, calc(env(safe-area-inset-bottom) + 64px)); } body:has(#bar-act:not([hidden])) #chat-ask { bottom: max(146px, calc(env(safe-area-inset-bottom) + 126px)); } #chat-ask button { height: 48px; min-width: 84px; } }`;
 let CARD = null; onLeave(() => { if (CARD) { CARD.remove(); CARD = null; } });
 
