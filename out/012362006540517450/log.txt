@@ -1,0 +1,814 @@
+yqt 8s tommy roam: worked out here, 933 ms, 360 shapes, key fin|map tewkes|360.1pvogq23vd1bj|a900865828.6b399e5c37.d07e221164
+yqt 8s   since then: 4 ; Mesh0<teddy<Scene ; -6.85 0.01 -15.58 -6.45 0.02 -14.93 ; MeshBasicMaterial ; true
+yqt 8s   since then: 4 ; Mesh0<Group175<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 8s   since then: 4 ; Mesh0<Group182<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 8s   since then: 4 ; Mesh0<Group189<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 8s   since then: 4 ; Mesh0<Group196<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 8s   since then: 4 ; Mesh0<Group203<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 8s   since then: 4 ; Mesh0<Group210<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 8s   since then: 4 ; Mesh0<Group218<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 8s   since then: 4 ; Mesh0<Group225<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 8s   since then: 72 ; Mesh234<Scene ; -0.01 -0.01 -0.01 0.01 0.01 0.01 ; MeshLambertMaterial ; true
+yqt 8s   since then: 869 ; Mesh0<Group0<Group235<Scene ; -0.13 0.00 -0.08 0.15 0.18 0.08 ; MeshLambertMaterial ; true
+yqt 8s   since then: 120 ; Mesh0<Group1<Group235<Scene ; -0.02 0.00 -0.01 0.02 0.01 0.01 ; MeshLambertMaterial ; true
+yqt 8s   since then: 24 ; Mesh3<Group235<Scene ; -0.05 -0.05 -0.01 0.05 0.05 0.01 ; MeshLambertMaterial ; true
+yqt 8s   since then: 24 ; Mesh4<Group235<Scene ; -0.05 -0.05 -0.01 0.05 0.05 0.01 ; MeshLambertMaterial ; true
+yqt 8s   since then: 1567 ; Mesh0<Group0<Group236<Scene ; -0.08 0.00 -0.08 0.08 0.50 0.08 ; MeshLambertMaterial ; true
+yqt 8s   since then: 427 ; Mesh0<Group1<Group236<Scene ; -0.17 0.00 -0.17 0.17 0.22 0.17 ; MeshLambertMaterial ; true
+yqt 8s   since then: 99 ; Mesh2<Group236<Scene ; -0.03 -0.03 -0.03 0.03 0.03 0.03 ; MeshBasicMaterial ; true
+yqt 8s   since then: 50 ; Mesh3<Group236<Scene ; -0.15 -0.10 -0.15 0.15 0.10 0.15 ; MeshBasicMaterial ; true
+yqt 8s   since then: 36 ; Mesh0<Group0<Group0<Group0 ; -0.10 0.00 -0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 8s   since then: 6 ; Mesh1<Group0<Group0<Group0 ; -0.10 0.00 0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 8s   since then: 12 ; Mesh0<Group0<Group1<Group0 ; -0.00 0.00 -0.00 0.10 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 8s   since then: 36 ; Mesh0<Group0<Group0<Group1 ; -0.10 0.00 -0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 8s   since then: 6 ; Mesh1<Group0<Group0<Group1 ; -0.10 0.00 0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 8s   since then: 12 ; Mesh0<Group0<Group1<Group1 ; -0.00 0.00 -0.00 0.10 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 8s   since then: 36 ; Mesh0<Group0<Group0<Group2 ; -0.10 0.00 -0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 8s   since then: 6 ; Mesh1<Group0<Group0<Group2 ; -0.10 0.00 0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 8s   since then: 12 ; Mesh0<Group0<Group1<Group2 ; -0.00 0.00 -0.00 0.10 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 8s   not there now: 1566 ; Mesh0<Group8<Group1<Scene ; 1.32 0.01 -2.32 2.52 1.99 -2.26 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 361 ; Mesh1<Group8<Group1<Scene ; 2.33 0.93 -2.36 2.46 1.09 -2.21 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 1566 ; Mesh0<Group9<Group1<Scene ; -0.26 0.01 -3.83 -0.20 1.99 -2.60 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 361 ; Mesh1<Group9<Group1<Scene ; -0.31 0.93 -3.77 -0.15 1.09 -3.64 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 1566 ; Mesh0<Group10<Group1<Scene ; -6.67 0.01 -6.80 -5.46 1.99 -6.75 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 361 ; Mesh1<Group10<Group1<Scene ; -6.61 0.93 -6.85 -6.48 1.09 -6.70 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 1566 ; Mesh0<Group11<Group1<Scene ; -0.88 0.01 -10.85 0.24 1.99 -10.80 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 361 ; Mesh1<Group11<Group1<Scene ; -0.82 0.93 -10.90 -0.69 1.09 -10.75 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 1566 ; Mesh0<Group12<Group1<Scene ; -8.15 0.01 -9.34 -8.09 1.99 -8.22 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 361 ; Mesh1<Group12<Group1<Scene ; -8.19 0.93 -8.41 -8.04 1.09 -8.27 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 2280 ; Mesh0<Group13<Group1<Scene ; -7.09 0.02 -14.21 -6.40 2.02 -14.04 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 2280 ; Mesh0<Group14<Group1<Scene ; -6.38 0.02 -14.21 -5.69 2.02 -14.04 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 976 ; Mesh0<Group0<Group16<Group1 ; -4.33 0.21 -17.46 -2.33 2.31 -17.18 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 259 ; Mesh0<Group18<Group1<Scene ; -4.60 0.10 -6.42 -4.14 0.72 -6.38 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 259 ; Mesh0<Group19<Group1<Scene ; -3.56 0.10 -6.42 -3.10 0.72 -6.38 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 144 ; Mesh0<Group20<Group1<Scene ; -4.09 0.14 -6.81 -3.61 0.25 -6.42 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 252 ; Mesh1<Group20<Group1<Scene ; -4.12 0.12 -6.42 -3.58 0.28 -6.38 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 612 ; Mesh2<Group20<Group1<Scene ; -4.05 0.15 -6.75 -3.65 0.22 -6.48 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 144 ; Mesh0<Group21<Group1<Scene ; -4.09 0.32 -6.81 -3.61 0.43 -6.42 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 252 ; Mesh1<Group21<Group1<Scene ; -4.12 0.30 -6.42 -3.58 0.46 -6.38 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 336 ; Mesh2<Group21<Group1<Scene ; -4.05 0.33 -6.76 -3.66 0.40 -6.48 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 144 ; Mesh0<Group22<Group1<Scene ; -4.09 0.50 -6.81 -3.61 0.61 -6.42 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 252 ; Mesh1<Group22<Group1<Scene ; -4.12 0.48 -6.42 -3.58 0.64 -6.38 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 140 ; Mesh2<Group22<Group1<Scene ; -4.06 0.51 -6.76 -3.66 0.56 -6.46 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 720 ; Mesh0<Group58<Group1<Scene ; -3.67 0.10 -8.39 -3.60 0.80 -7.76 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 720 ; Mesh0<Group59<Group1<Scene ; -3.67 1.90 -8.39 -3.60 2.20 -7.76 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 216 ; Mesh0<Group60<Group1<Scene ; -3.67 0.83 -8.39 -3.58 1.36 -7.76 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 108 ; Mesh0<Group61<Group1<Scene ; -3.67 1.46 -8.39 -3.61 1.86 -7.92 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 1872 ; Mesh0<Group62<Group1<Scene ; -3.79 0.06 -7.73 -3.57 2.22 -7.07 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 488 ; Mesh1<Group62<Group1<Scene ; -3.78 1.49 -7.62 -3.72 1.72 -7.17 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 610 ; Mesh2<Group62<Group1<Scene ; -3.78 1.04 -7.61 -3.72 1.29 -7.19 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 576 ; Mesh0<Group63<Group1<Scene ; -4.19 0.12 -8.95 -3.60 0.31 -8.41 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 156 ; Mesh1<Group63<Group1<Scene ; -4.19 0.15 -8.90 -3.68 0.23 -8.45 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 576 ; Mesh0<Group64<Group1<Scene ; -4.19 0.31 -8.95 -3.60 0.50 -8.41 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 239 ; Mesh1<Group64<Group1<Scene ; -4.19 0.34 -8.90 -3.68 0.41 -8.45 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 576 ; Mesh0<Group65<Group1<Scene ; -4.19 0.50 -8.95 -3.60 0.69 -8.41 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 1116 ; Mesh1<Group65<Group1<Scene ; -4.19 0.53 -8.90 -3.68 0.58 -8.45 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 576 ; Mesh0<Group66<Group1<Scene ; -4.19 0.69 -8.95 -3.60 0.88 -8.41 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 728 ; Mesh1<Group66<Group1<Scene ; -4.06 0.72 -8.89 -3.69 0.78 -8.47 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 576 ; Mesh0<Group67<Group1<Scene ; -3.67 0.12 -9.34 -3.60 0.88 -8.96 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 648 ; Mesh0<Group68<Group1<Scene ; -3.98 1.45 -9.34 -3.91 2.20 -8.88 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 648 ; Mesh0<Group69<Group1<Scene ; -3.98 1.45 -8.86 -3.91 2.20 -8.41 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 828 ; Mesh0<Group70<Group1<Scene ; -3.98 0.12 -10.28 -3.19 0.88 -10.20 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 576 ; Mesh0<Group71<Group1<Scene ; -2.24 0.12 -8.14 -1.65 0.31 -7.59 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 156 ; Mesh1<Group71<Group1<Scene ; -2.16 0.15 -8.09 -1.65 0.23 -7.64 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 576 ; Mesh0<Group72<Group1<Scene ; -2.24 0.31 -8.14 -1.65 0.50 -7.59 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 239 ; Mesh1<Group72<Group1<Scene ; -2.16 0.34 -8.09 -1.65 0.41 -7.64 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 576 ; Mesh0<Group73<Group1<Scene ; -2.24 0.50 -8.14 -1.65 0.69 -7.59 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 841 ; Mesh1<Group73<Group1<Scene ; -2.16 0.53 -8.09 -1.65 0.60 -7.64 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 576 ; Mesh0<Group74<Group1<Scene ; -2.24 0.69 -8.14 -1.65 0.88 -7.59 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 728 ; Mesh1<Group74<Group1<Scene ; -2.15 0.72 -8.07 -1.78 0.78 -7.66 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 684 ; Mesh0<Group75<Group1<Scene ; -2.24 0.12 -10.28 -2.17 0.88 -9.76 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 684 ; Mesh0<Group76<Group1<Scene ; -2.24 0.12 -9.74 -2.17 0.88 -9.21 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 684 ; Mesh0<Group77<Group1<Scene ; -2.24 0.12 -9.21 -2.17 0.88 -8.68 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 684 ; Mesh0<Group78<Group1<Scene ; -2.24 0.12 -8.67 -2.17 0.88 -8.14 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 648 ; Mesh0<Group79<Group1<Scene ; -1.94 1.45 -10.28 -1.86 2.20 -9.78 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 648 ; Mesh0<Group80<Group1<Scene ; -1.94 1.45 -9.77 -1.86 2.20 -9.27 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 648 ; Mesh0<Group81<Group1<Scene ; -1.94 1.45 -9.27 -1.86 2.20 -8.77 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 648 ; Mesh0<Group82<Group1<Scene ; -1.94 1.45 -8.75 -1.86 2.20 -8.25 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 236 ; Mesh0<Group87<Group1<Scene ; 4.08 0.08 -10.94 4.15 2.03 -10.41 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 236 ; Mesh0<Group88<Group1<Scene ; 4.08 0.08 -10.41 4.15 2.03 -9.88 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 236 ; Mesh0<Group89<Group1<Scene ; 4.08 0.08 -8.27 4.15 2.03 -7.80 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 236 ; Mesh0<Group90<Group1<Scene ; 4.08 0.08 -7.80 4.15 2.03 -7.33 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 236 ; Mesh0<Group91<Group1<Scene ; 4.08 0.08 -7.32 4.15 2.03 -6.85 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 236 ; Mesh0<Group92<Group1<Scene ; 4.35 1.80 -9.88 4.41 2.31 -9.08 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 236 ; Mesh0<Group93<Group1<Scene ; 4.35 1.80 -9.07 4.41 2.31 -8.27 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 236 ; Mesh0<Group95<Group1<Scene ; 1.21 0.08 -7.58 1.80 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 236 ; Mesh0<Group96<Group1<Scene ; 1.80 0.08 -7.58 2.38 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 236 ; Mesh0<Group97<Group1<Scene ; 2.39 0.08 -7.58 2.97 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 236 ; Mesh0<Group98<Group1<Scene ; 2.98 0.08 -7.58 3.56 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 236 ; Mesh0<Group99<Group1<Scene ; 3.57 0.08 -7.58 4.15 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 185 ; Mesh0<Group101<Group1<Scene ; 0.31 0.12 -6.72 0.38 2.22 -6.06 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 185 ; Mesh0<Group102<Group1<Scene ; 0.31 0.12 -6.06 0.38 2.22 -5.41 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 185 ; Mesh0<Group103<Group1<Scene ; 0.31 0.12 -5.40 0.38 2.22 -4.75 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 185 ; Mesh0<Group104<Group1<Scene ; 0.31 0.12 -4.75 0.38 2.22 -4.09 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 144 ; Mesh0<Group108<Group1<Scene ; 1.64 0.10 -6.45 2.09 0.21 -6.08 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 107 ; Mesh1<Group108<Group1<Scene ; 1.61 0.08 -6.07 2.12 0.24 -6.01 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 60 ; Mesh2<Group108<Group1<Scene ; 1.66 0.11 -6.41 2.07 0.18 -6.12 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 144 ; Mesh0<Group109<Group1<Scene ; 1.64 0.28 -6.45 2.09 0.39 -6.08 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 107 ; Mesh1<Group109<Group1<Scene ; 1.61 0.26 -6.07 2.12 0.42 -6.01 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 180 ; Mesh2<Group109<Group1<Scene ; 1.67 0.29 -6.41 2.07 0.35 -6.12 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 144 ; Mesh0<Group110<Group1<Scene ; 1.64 0.46 -6.45 2.09 0.57 -6.08 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 107 ; Mesh1<Group110<Group1<Scene ; 1.61 0.44 -6.07 2.12 0.60 -6.01 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 60 ; Mesh2<Group110<Group1<Scene ; 1.66 0.47 -6.41 2.07 0.54 -6.12 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 144 ; Mesh0<Group111<Group1<Scene ; 4.07 0.10 -6.45 4.52 0.21 -6.08 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 107 ; Mesh1<Group111<Group1<Scene ; 4.04 0.08 -6.07 4.55 0.24 -6.01 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 60 ; Mesh2<Group111<Group1<Scene ; 4.09 0.11 -6.41 4.50 0.18 -6.12 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 144 ; Mesh0<Group112<Group1<Scene ; 4.07 0.28 -6.45 4.52 0.39 -6.08 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 107 ; Mesh1<Group112<Group1<Scene ; 4.04 0.26 -6.07 4.55 0.42 -6.01 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 180 ; Mesh2<Group112<Group1<Scene ; 4.10 0.29 -6.41 4.50 0.35 -6.12 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 144 ; Mesh0<Group113<Group1<Scene ; 4.07 0.46 -6.45 4.52 0.57 -6.08 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 107 ; Mesh1<Group113<Group1<Scene ; 4.04 0.44 -6.07 4.55 0.60 -6.01 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 60 ; Mesh2<Group113<Group1<Scene ; 4.09 0.47 -6.41 4.50 0.54 -6.12 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 144 ; Mesh0<Group116<Group1<Scene ; 2.00 0.09 -3.13 3.28 0.31 -2.66 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 194 ; Mesh1<Group116<Group1<Scene ; 1.97 0.08 -3.19 3.31 0.34 -3.14 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 60 ; Mesh2<Group116<Group1<Scene ; 2.88 0.11 -3.04 3.29 0.18 -2.75 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 180 ; Mesh3<Group116<Group1<Scene ; 2.44 0.11 -3.04 2.84 0.17 -2.75 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 60 ; Mesh4<Group116<Group1<Scene ; 1.99 0.11 -3.04 2.40 0.18 -2.75 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 144 ; Mesh0<Group117<Group1<Scene ; 2.00 0.37 -3.13 3.28 0.58 -2.66 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 194 ; Mesh1<Group117<Group1<Scene ; 1.97 0.35 -3.19 3.31 0.61 -3.14 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 180 ; Mesh2<Group117<Group1<Scene ; 2.88 0.38 -3.04 3.28 0.44 -2.75 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 60 ; Mesh3<Group117<Group1<Scene ; 2.43 0.38 -3.04 2.84 0.45 -2.75 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 180 ; Mesh4<Group117<Group1<Scene ; 2.00 0.38 -3.04 2.40 0.44 -2.75 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 144 ; Mesh0<Group118<Group1<Scene ; 2.00 0.64 -3.13 3.28 0.85 -2.66 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 194 ; Mesh1<Group118<Group1<Scene ; 1.97 0.62 -3.19 3.31 0.88 -3.14 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 60 ; Mesh2<Group118<Group1<Scene ; 2.87 0.65 -3.04 3.28 0.73 -2.75 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 180 ; Mesh3<Group118<Group1<Scene ; 2.44 0.65 -3.04 2.84 0.72 -2.75 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 60 ; Mesh4<Group118<Group1<Scene ; 2.00 0.65 -3.04 2.41 0.73 -2.75 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 200 ; Mesh0<Group123<Group1<Scene ; 4.29 0.59 -0.63 4.36 1.37 -0.14 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 200 ; Mesh0<Group124<Group1<Scene ; 4.29 1.47 -0.63 4.36 2.25 -0.14 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 756 ; Mesh0<Group131<Group1<Scene ; -8.24 0.12 -7.80 -7.55 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 720 ; Mesh0<Group132<Group1<Scene ; -6.86 0.12 -7.80 -6.27 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 720 ; Mesh0<Group133<Group1<Scene ; -6.25 0.12 -7.80 -5.66 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 720 ; Mesh0<Group134<Group1<Scene ; -5.66 0.12 -7.80 -5.07 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 720 ; Mesh0<Group135<Group1<Scene ; -5.06 0.12 -7.80 -4.47 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 756 ; Mesh0<Group136<Group1<Scene ; -7.58 0.12 -8.38 -7.51 0.88 -7.73 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 612 ; Mesh0<Group137<Group1<Scene ; -5.20 0.12 -8.63 -5.13 0.88 -8.19 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 612 ; Mesh0<Group138<Group1<Scene ; -5.20 0.12 -8.17 -5.13 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 648 ; Mesh0<Group139<Group1<Scene ; -7.56 1.45 -7.49 -7.05 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 648 ; Mesh0<Group140<Group1<Scene ; -7.04 1.45 -7.49 -6.53 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 648 ; Mesh0<Group141<Group1<Scene ; -6.53 1.45 -7.49 -6.02 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 648 ; Mesh0<Group142<Group1<Scene ; -6.01 1.45 -7.49 -5.50 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 648 ; Mesh0<Group143<Group1<Scene ; -5.50 1.45 -7.49 -4.99 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 648 ; Mesh0<Group144<Group1<Scene ; -4.98 1.45 -7.49 -4.47 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 648 ; Mesh0<Group145<Group1<Scene ; -4.89 1.45 -9.36 -4.82 2.20 -8.88 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 648 ; Mesh0<Group146<Group1<Scene ; -4.89 1.45 -8.87 -4.82 2.20 -8.39 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 648 ; Mesh0<Group147<Group1<Scene ; -4.89 1.45 -8.39 -4.82 2.20 -7.91 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 648 ; Mesh0<Group148<Group1<Scene ; -4.89 1.45 -7.89 -4.82 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 856 ; Mesh0<Group0<Group149<Group1 ; -5.23 0.22 -9.20 -5.18 0.62 -8.77 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 858 ; Mesh0<Group0<Group150<Group1 ; -7.42 0.22 -7.82 -6.99 0.62 -7.77 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 271 ; Mesh0<Group178<Group1<Scene ; -7.80 0.06 -16.33 -7.74 0.84 -15.73 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 271 ; Mesh0<Group179<Group1<Scene ; -7.80 0.06 -15.73 -7.74 0.84 -15.13 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 180 ; Mesh0<Group181<Group1<Scene ; -7.64 0.04 -15.08 -7.58 0.84 -14.44 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 232 ; Mesh0<Group0<Group0<Group207 ; 8.44 1.08 -17.01 8.94 1.17 -16.75 ; MeshLambertMaterial ; false
+yqt 8s   not there now: 460 ; Mesh0<Group0<Group212<Group1 ; 6.84 0.02 -14.02 7.11 1.87 -13.03 ; MeshLambertMaterial ; false
+yqt 15s karen hangry: worked out here, 925 ms, 360 shapes, key fin|map tewkes|360.1pvogq23vd1bj|a900865828.6b399e5c37.d07e221164
+yqt 15s   since then: 4 ; Mesh6<Nan's glow<Scene ; -0.50 -60.50 0.00 0.50 -59.50 0.00 ; MeshBasicMaterial ; true
+yqt 15s   since then: 4 ; Mesh0<teddy<Scene ; -6.85 0.01 -15.56 -6.45 0.02 -14.91 ; MeshBasicMaterial ; true
+yqt 15s   since then: 4 ; Mesh0<Group177<Scene ; -0.40 0.00 -0.40 0.40 0.00 0.40 ; MeshBasicMaterial ; true
+yqt 15s   since then: 4 ; Mesh0<Group184<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 15s   since then: 4 ; Mesh0<Group191<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 15s   since then: 4 ; Mesh0<Group198<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 15s   since then: 4 ; Mesh0<Group205<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 15s   since then: 4 ; Mesh0<Group212<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 15s   since then: 4 ; Mesh0<Group220<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 15s   since then: 4 ; Mesh0<Group227<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 15s   since then: 72 ; Mesh236<Scene ; -0.01 -0.01 -0.01 0.01 0.01 0.01 ; MeshLambertMaterial ; true
+yqt 15s   since then: 869 ; Mesh0<Group0<Group237<Scene ; -0.13 0.00 -0.08 0.15 0.18 0.08 ; MeshLambertMaterial ; true
+yqt 15s   since then: 120 ; Mesh0<Group1<Group237<Scene ; -0.02 0.00 -0.01 0.02 0.01 0.01 ; MeshLambertMaterial ; true
+yqt 15s   since then: 24 ; Mesh3<Group237<Scene ; -0.05 -0.05 -0.01 0.05 0.05 0.01 ; MeshLambertMaterial ; true
+yqt 15s   since then: 24 ; Mesh4<Group237<Scene ; -0.05 -0.05 -0.01 0.05 0.05 0.01 ; MeshLambertMaterial ; true
+yqt 15s   since then: 1567 ; Mesh0<Group0<Group238<Scene ; -0.08 0.00 -0.08 0.08 0.50 0.08 ; MeshLambertMaterial ; true
+yqt 15s   since then: 427 ; Mesh0<Group1<Group238<Scene ; -0.17 0.00 -0.17 0.17 0.22 0.17 ; MeshLambertMaterial ; true
+yqt 15s   since then: 99 ; Mesh2<Group238<Scene ; -0.03 -0.03 -0.03 0.03 0.03 0.03 ; MeshBasicMaterial ; true
+yqt 15s   since then: 50 ; Mesh3<Group238<Scene ; -0.15 -0.10 -0.15 0.15 0.10 0.15 ; MeshBasicMaterial ; true
+yqt 15s   since then: 36 ; Mesh0<Group0<Group0<Group0 ; -0.10 0.00 -0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 15s   since then: 6 ; Mesh1<Group0<Group0<Group0 ; -0.10 0.00 0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 15s   since then: 12 ; Mesh0<Group0<Group1<Group0 ; -0.00 0.00 -0.00 0.10 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 15s   since then: 36 ; Mesh0<Group0<Group0<Group1 ; -0.10 0.00 -0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 15s   since then: 6 ; Mesh1<Group0<Group0<Group1 ; -0.10 0.00 0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 15s   since then: 12 ; Mesh0<Group0<Group1<Group1 ; -0.00 0.00 -0.00 0.10 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 15s   since then: 36 ; Mesh0<Group0<Group0<Group2 ; -0.10 0.00 -0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 15s   since then: 6 ; Mesh1<Group0<Group0<Group2 ; -0.10 0.00 0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 15s   since then: 12 ; Mesh0<Group0<Group1<Group2 ; -0.00 0.00 -0.00 0.10 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 15s   not there now: 1566 ; Mesh0<Group8<Group1<Scene ; 1.32 0.01 -2.32 2.52 1.99 -2.26 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 361 ; Mesh1<Group8<Group1<Scene ; 2.33 0.93 -2.36 2.46 1.09 -2.21 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 1566 ; Mesh0<Group9<Group1<Scene ; -0.26 0.01 -3.83 -0.20 1.99 -2.60 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 361 ; Mesh1<Group9<Group1<Scene ; -0.31 0.93 -3.77 -0.15 1.09 -3.64 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 1566 ; Mesh0<Group10<Group1<Scene ; -6.67 0.01 -6.80 -5.46 1.99 -6.75 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 361 ; Mesh1<Group10<Group1<Scene ; -6.61 0.93 -6.85 -6.48 1.09 -6.70 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 1566 ; Mesh0<Group11<Group1<Scene ; -0.88 0.01 -10.85 0.24 1.99 -10.80 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 361 ; Mesh1<Group11<Group1<Scene ; -0.82 0.93 -10.90 -0.69 1.09 -10.75 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 1566 ; Mesh0<Group12<Group1<Scene ; -8.15 0.01 -9.34 -8.09 1.99 -8.22 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 361 ; Mesh1<Group12<Group1<Scene ; -8.19 0.93 -8.41 -8.04 1.09 -8.27 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 2280 ; Mesh0<Group13<Group1<Scene ; -7.09 0.02 -14.21 -6.40 2.02 -14.04 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 2280 ; Mesh0<Group14<Group1<Scene ; -6.38 0.02 -14.21 -5.69 2.02 -14.04 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 976 ; Mesh0<Group0<Group16<Group1 ; -4.33 0.21 -17.46 -2.33 2.31 -17.18 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 259 ; Mesh0<Group18<Group1<Scene ; -4.60 0.10 -6.42 -4.14 0.72 -6.38 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 259 ; Mesh0<Group19<Group1<Scene ; -3.56 0.10 -6.42 -3.10 0.72 -6.38 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 144 ; Mesh0<Group20<Group1<Scene ; -4.09 0.14 -6.81 -3.61 0.25 -6.42 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 252 ; Mesh1<Group20<Group1<Scene ; -4.12 0.12 -6.42 -3.58 0.28 -6.38 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 612 ; Mesh2<Group20<Group1<Scene ; -4.05 0.15 -6.75 -3.65 0.22 -6.48 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 144 ; Mesh0<Group21<Group1<Scene ; -4.09 0.32 -6.81 -3.61 0.43 -6.42 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 252 ; Mesh1<Group21<Group1<Scene ; -4.12 0.30 -6.42 -3.58 0.46 -6.38 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 336 ; Mesh2<Group21<Group1<Scene ; -4.05 0.33 -6.76 -3.66 0.40 -6.48 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 144 ; Mesh0<Group22<Group1<Scene ; -4.09 0.50 -6.81 -3.61 0.61 -6.42 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 252 ; Mesh1<Group22<Group1<Scene ; -4.12 0.48 -6.42 -3.58 0.64 -6.38 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 140 ; Mesh2<Group22<Group1<Scene ; -4.06 0.51 -6.76 -3.66 0.56 -6.46 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 720 ; Mesh0<Group58<Group1<Scene ; -3.67 0.10 -8.39 -3.60 0.80 -7.76 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 720 ; Mesh0<Group59<Group1<Scene ; -3.67 1.90 -8.39 -3.60 2.20 -7.76 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 216 ; Mesh0<Group60<Group1<Scene ; -3.67 0.83 -8.39 -3.58 1.36 -7.76 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 108 ; Mesh0<Group61<Group1<Scene ; -3.67 1.46 -8.39 -3.61 1.86 -7.92 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 1872 ; Mesh0<Group62<Group1<Scene ; -3.79 0.06 -7.73 -3.57 2.22 -7.07 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 488 ; Mesh1<Group62<Group1<Scene ; -3.78 1.49 -7.62 -3.72 1.72 -7.17 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 610 ; Mesh2<Group62<Group1<Scene ; -3.78 1.04 -7.61 -3.72 1.29 -7.19 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 576 ; Mesh0<Group63<Group1<Scene ; -4.19 0.12 -8.95 -3.60 0.31 -8.41 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 156 ; Mesh1<Group63<Group1<Scene ; -4.19 0.15 -8.90 -3.68 0.23 -8.45 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 576 ; Mesh0<Group64<Group1<Scene ; -4.19 0.31 -8.95 -3.60 0.50 -8.41 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 239 ; Mesh1<Group64<Group1<Scene ; -4.19 0.34 -8.90 -3.68 0.41 -8.45 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 576 ; Mesh0<Group65<Group1<Scene ; -4.19 0.50 -8.95 -3.60 0.69 -8.41 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 1116 ; Mesh1<Group65<Group1<Scene ; -4.19 0.53 -8.90 -3.68 0.58 -8.45 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 576 ; Mesh0<Group66<Group1<Scene ; -4.19 0.69 -8.95 -3.60 0.88 -8.41 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 728 ; Mesh1<Group66<Group1<Scene ; -4.06 0.72 -8.89 -3.69 0.78 -8.47 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 576 ; Mesh0<Group67<Group1<Scene ; -3.67 0.12 -9.34 -3.60 0.88 -8.96 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 648 ; Mesh0<Group68<Group1<Scene ; -3.98 1.45 -9.34 -3.91 2.20 -8.88 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 648 ; Mesh0<Group69<Group1<Scene ; -3.98 1.45 -8.86 -3.91 2.20 -8.41 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 828 ; Mesh0<Group70<Group1<Scene ; -3.98 0.12 -10.28 -3.19 0.88 -10.20 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 576 ; Mesh0<Group71<Group1<Scene ; -2.24 0.12 -8.14 -1.65 0.31 -7.59 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 156 ; Mesh1<Group71<Group1<Scene ; -2.16 0.15 -8.09 -1.65 0.23 -7.64 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 576 ; Mesh0<Group72<Group1<Scene ; -2.24 0.31 -8.14 -1.65 0.50 -7.59 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 239 ; Mesh1<Group72<Group1<Scene ; -2.16 0.34 -8.09 -1.65 0.41 -7.64 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 576 ; Mesh0<Group73<Group1<Scene ; -2.24 0.50 -8.14 -1.65 0.69 -7.59 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 841 ; Mesh1<Group73<Group1<Scene ; -2.16 0.53 -8.09 -1.65 0.60 -7.64 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 576 ; Mesh0<Group74<Group1<Scene ; -2.24 0.69 -8.14 -1.65 0.88 -7.59 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 728 ; Mesh1<Group74<Group1<Scene ; -2.15 0.72 -8.07 -1.78 0.78 -7.66 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 684 ; Mesh0<Group75<Group1<Scene ; -2.24 0.12 -10.28 -2.17 0.88 -9.76 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 684 ; Mesh0<Group76<Group1<Scene ; -2.24 0.12 -9.74 -2.17 0.88 -9.21 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 684 ; Mesh0<Group77<Group1<Scene ; -2.24 0.12 -9.21 -2.17 0.88 -8.68 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 684 ; Mesh0<Group78<Group1<Scene ; -2.24 0.12 -8.67 -2.17 0.88 -8.14 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 648 ; Mesh0<Group79<Group1<Scene ; -1.94 1.45 -10.28 -1.86 2.20 -9.78 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 648 ; Mesh0<Group80<Group1<Scene ; -1.94 1.45 -9.77 -1.86 2.20 -9.27 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 648 ; Mesh0<Group81<Group1<Scene ; -1.94 1.45 -9.27 -1.86 2.20 -8.77 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 648 ; Mesh0<Group82<Group1<Scene ; -1.94 1.45 -8.75 -1.86 2.20 -8.25 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 236 ; Mesh0<Group87<Group1<Scene ; 4.08 0.08 -10.94 4.15 2.03 -10.41 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 236 ; Mesh0<Group88<Group1<Scene ; 4.08 0.08 -10.41 4.15 2.03 -9.88 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 236 ; Mesh0<Group89<Group1<Scene ; 4.08 0.08 -8.27 4.15 2.03 -7.80 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 236 ; Mesh0<Group90<Group1<Scene ; 4.08 0.08 -7.80 4.15 2.03 -7.33 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 236 ; Mesh0<Group91<Group1<Scene ; 4.08 0.08 -7.32 4.15 2.03 -6.85 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 236 ; Mesh0<Group92<Group1<Scene ; 4.35 1.80 -9.88 4.41 2.31 -9.08 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 236 ; Mesh0<Group93<Group1<Scene ; 4.35 1.80 -9.07 4.41 2.31 -8.27 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 236 ; Mesh0<Group95<Group1<Scene ; 1.21 0.08 -7.58 1.80 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 236 ; Mesh0<Group96<Group1<Scene ; 1.80 0.08 -7.58 2.38 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 236 ; Mesh0<Group97<Group1<Scene ; 2.39 0.08 -7.58 2.97 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 236 ; Mesh0<Group98<Group1<Scene ; 2.98 0.08 -7.58 3.56 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 236 ; Mesh0<Group99<Group1<Scene ; 3.57 0.08 -7.58 4.15 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 185 ; Mesh0<Group101<Group1<Scene ; 0.31 0.12 -6.72 0.38 2.22 -6.06 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 185 ; Mesh0<Group102<Group1<Scene ; 0.31 0.12 -6.06 0.38 2.22 -5.41 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 185 ; Mesh0<Group103<Group1<Scene ; 0.31 0.12 -5.40 0.38 2.22 -4.75 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 185 ; Mesh0<Group104<Group1<Scene ; 0.31 0.12 -4.75 0.38 2.22 -4.09 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 144 ; Mesh0<Group108<Group1<Scene ; 1.64 0.10 -6.45 2.09 0.21 -6.08 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 107 ; Mesh1<Group108<Group1<Scene ; 1.61 0.08 -6.07 2.12 0.24 -6.01 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 60 ; Mesh2<Group108<Group1<Scene ; 1.66 0.11 -6.41 2.07 0.18 -6.12 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 144 ; Mesh0<Group109<Group1<Scene ; 1.64 0.28 -6.45 2.09 0.39 -6.08 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 107 ; Mesh1<Group109<Group1<Scene ; 1.61 0.26 -6.07 2.12 0.42 -6.01 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 180 ; Mesh2<Group109<Group1<Scene ; 1.67 0.29 -6.41 2.07 0.35 -6.12 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 144 ; Mesh0<Group110<Group1<Scene ; 1.64 0.46 -6.45 2.09 0.57 -6.08 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 107 ; Mesh1<Group110<Group1<Scene ; 1.61 0.44 -6.07 2.12 0.60 -6.01 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 60 ; Mesh2<Group110<Group1<Scene ; 1.66 0.47 -6.41 2.07 0.54 -6.12 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 144 ; Mesh0<Group111<Group1<Scene ; 4.07 0.10 -6.45 4.52 0.21 -6.08 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 107 ; Mesh1<Group111<Group1<Scene ; 4.04 0.08 -6.07 4.55 0.24 -6.01 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 60 ; Mesh2<Group111<Group1<Scene ; 4.09 0.11 -6.41 4.50 0.18 -6.12 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 144 ; Mesh0<Group112<Group1<Scene ; 4.07 0.28 -6.45 4.52 0.39 -6.08 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 107 ; Mesh1<Group112<Group1<Scene ; 4.04 0.26 -6.07 4.55 0.42 -6.01 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 180 ; Mesh2<Group112<Group1<Scene ; 4.10 0.29 -6.41 4.50 0.35 -6.12 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 144 ; Mesh0<Group113<Group1<Scene ; 4.07 0.46 -6.45 4.52 0.57 -6.08 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 107 ; Mesh1<Group113<Group1<Scene ; 4.04 0.44 -6.07 4.55 0.60 -6.01 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 60 ; Mesh2<Group113<Group1<Scene ; 4.09 0.47 -6.41 4.50 0.54 -6.12 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 144 ; Mesh0<Group116<Group1<Scene ; 2.00 0.09 -3.13 3.28 0.31 -2.66 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 194 ; Mesh1<Group116<Group1<Scene ; 1.97 0.08 -3.19 3.31 0.34 -3.14 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 60 ; Mesh2<Group116<Group1<Scene ; 2.88 0.11 -3.04 3.29 0.18 -2.75 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 180 ; Mesh3<Group116<Group1<Scene ; 2.44 0.11 -3.04 2.84 0.17 -2.75 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 60 ; Mesh4<Group116<Group1<Scene ; 1.99 0.11 -3.04 2.40 0.18 -2.75 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 144 ; Mesh0<Group117<Group1<Scene ; 2.00 0.37 -3.13 3.28 0.58 -2.66 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 194 ; Mesh1<Group117<Group1<Scene ; 1.97 0.35 -3.19 3.31 0.61 -3.14 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 180 ; Mesh2<Group117<Group1<Scene ; 2.88 0.38 -3.04 3.28 0.44 -2.75 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 60 ; Mesh3<Group117<Group1<Scene ; 2.43 0.38 -3.04 2.84 0.45 -2.75 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 180 ; Mesh4<Group117<Group1<Scene ; 2.00 0.38 -3.04 2.40 0.44 -2.75 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 144 ; Mesh0<Group118<Group1<Scene ; 2.00 0.64 -3.13 3.28 0.85 -2.66 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 194 ; Mesh1<Group118<Group1<Scene ; 1.97 0.62 -3.19 3.31 0.88 -3.14 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 60 ; Mesh2<Group118<Group1<Scene ; 2.87 0.65 -3.04 3.28 0.73 -2.75 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 180 ; Mesh3<Group118<Group1<Scene ; 2.44 0.65 -3.04 2.84 0.72 -2.75 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 60 ; Mesh4<Group118<Group1<Scene ; 2.00 0.65 -3.04 2.41 0.73 -2.75 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 200 ; Mesh0<Group123<Group1<Scene ; 4.29 0.59 -0.63 4.36 1.37 -0.14 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 200 ; Mesh0<Group124<Group1<Scene ; 4.29 1.47 -0.63 4.36 2.25 -0.14 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 756 ; Mesh0<Group131<Group1<Scene ; -8.24 0.12 -7.80 -7.55 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 720 ; Mesh0<Group132<Group1<Scene ; -6.86 0.12 -7.80 -6.27 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 720 ; Mesh0<Group133<Group1<Scene ; -6.25 0.12 -7.80 -5.66 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 720 ; Mesh0<Group134<Group1<Scene ; -5.66 0.12 -7.80 -5.07 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 720 ; Mesh0<Group135<Group1<Scene ; -5.06 0.12 -7.80 -4.47 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 756 ; Mesh0<Group136<Group1<Scene ; -7.58 0.12 -8.38 -7.51 0.88 -7.73 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 612 ; Mesh0<Group137<Group1<Scene ; -5.20 0.12 -8.63 -5.13 0.88 -8.19 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 612 ; Mesh0<Group138<Group1<Scene ; -5.20 0.12 -8.17 -5.13 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 648 ; Mesh0<Group139<Group1<Scene ; -7.56 1.45 -7.49 -7.05 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 648 ; Mesh0<Group140<Group1<Scene ; -7.04 1.45 -7.49 -6.53 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 648 ; Mesh0<Group141<Group1<Scene ; -6.53 1.45 -7.49 -6.02 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 648 ; Mesh0<Group142<Group1<Scene ; -6.01 1.45 -7.49 -5.50 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 648 ; Mesh0<Group143<Group1<Scene ; -5.50 1.45 -7.49 -4.99 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 648 ; Mesh0<Group144<Group1<Scene ; -4.98 1.45 -7.49 -4.47 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 648 ; Mesh0<Group145<Group1<Scene ; -4.89 1.45 -9.36 -4.82 2.20 -8.88 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 648 ; Mesh0<Group146<Group1<Scene ; -4.89 1.45 -8.87 -4.82 2.20 -8.39 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 648 ; Mesh0<Group147<Group1<Scene ; -4.89 1.45 -8.39 -4.82 2.20 -7.91 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 648 ; Mesh0<Group148<Group1<Scene ; -4.89 1.45 -7.89 -4.82 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 856 ; Mesh0<Group0<Group149<Group1 ; -5.23 0.22 -9.20 -5.18 0.62 -8.77 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 858 ; Mesh0<Group0<Group150<Group1 ; -7.42 0.22 -7.82 -6.99 0.62 -7.77 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 271 ; Mesh0<Group178<Group1<Scene ; -7.80 0.06 -16.33 -7.74 0.84 -15.73 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 271 ; Mesh0<Group179<Group1<Scene ; -7.80 0.06 -15.73 -7.74 0.84 -15.13 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 180 ; Mesh0<Group181<Group1<Scene ; -7.64 0.04 -15.08 -7.58 0.84 -14.44 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 232 ; Mesh0<Group0<Group0<Group207 ; 8.44 1.08 -17.01 8.94 1.17 -16.75 ; MeshLambertMaterial ; false
+yqt 15s   not there now: 460 ; Mesh0<Group0<Group212<Group1 ; 6.84 0.02 -14.02 7.11 1.87 -13.03 ; MeshLambertMaterial ; false
+yqt 21s joan roam: worked out here, 962 ms, 360 shapes, key fin|map tewkes|360.1pvogq23vd1bj|a900865828.6b399e5c37.d07e221164
+yqt 21s   since then: 4 ; Mesh0<teddy<Scene ; -6.55 0.01 -15.58 -6.15 0.02 -14.93 ; MeshBasicMaterial ; true
+yqt 21s   since then: 4 ; Mesh0<Group175<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 21s   since then: 4 ; Mesh0<Group182<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 21s   since then: 4 ; Mesh0<Group189<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 21s   since then: 4 ; Mesh0<Group196<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 21s   since then: 4 ; Mesh0<Group203<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 21s   since then: 4 ; Mesh0<Group210<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 21s   since then: 4 ; Mesh0<Group218<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 21s   since then: 4 ; Mesh0<Group225<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 21s   since then: 72 ; Mesh234<Scene ; -0.01 -0.01 -0.01 0.01 0.01 0.01 ; MeshLambertMaterial ; true
+yqt 21s   since then: 869 ; Mesh0<Group0<Group235<Scene ; -0.13 0.00 -0.08 0.15 0.18 0.08 ; MeshLambertMaterial ; true
+yqt 21s   since then: 120 ; Mesh0<Group1<Group235<Scene ; -0.02 0.00 -0.01 0.02 0.01 0.01 ; MeshLambertMaterial ; true
+yqt 21s   since then: 24 ; Mesh3<Group235<Scene ; -0.05 -0.05 -0.01 0.05 0.05 0.01 ; MeshLambertMaterial ; true
+yqt 21s   since then: 24 ; Mesh4<Group235<Scene ; -0.05 -0.05 -0.01 0.05 0.05 0.01 ; MeshLambertMaterial ; true
+yqt 21s   since then: 1567 ; Mesh0<Group0<Group236<Scene ; -0.08 0.00 -0.08 0.08 0.50 0.08 ; MeshLambertMaterial ; true
+yqt 21s   since then: 427 ; Mesh0<Group1<Group236<Scene ; -0.17 0.00 -0.17 0.17 0.22 0.17 ; MeshLambertMaterial ; true
+yqt 21s   since then: 99 ; Mesh2<Group236<Scene ; -0.03 -0.03 -0.03 0.03 0.03 0.03 ; MeshBasicMaterial ; true
+yqt 21s   since then: 50 ; Mesh3<Group236<Scene ; -0.15 -0.10 -0.15 0.15 0.10 0.15 ; MeshBasicMaterial ; true
+yqt 21s   since then: 36 ; Mesh0<Group0<Group0<Group0 ; -0.10 0.00 -0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 21s   since then: 6 ; Mesh1<Group0<Group0<Group0 ; -0.10 0.00 0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 21s   since then: 12 ; Mesh0<Group0<Group1<Group0 ; -0.00 0.00 -0.00 0.10 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 21s   since then: 36 ; Mesh0<Group0<Group0<Group1 ; -0.10 0.00 -0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 21s   since then: 6 ; Mesh1<Group0<Group0<Group1 ; -0.10 0.00 0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 21s   since then: 12 ; Mesh0<Group0<Group1<Group1 ; -0.00 0.00 -0.00 0.10 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 21s   since then: 36 ; Mesh0<Group0<Group0<Group2 ; -0.10 0.00 -0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 21s   since then: 6 ; Mesh1<Group0<Group0<Group2 ; -0.10 0.00 0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 21s   since then: 12 ; Mesh0<Group0<Group1<Group2 ; -0.00 0.00 -0.00 0.10 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 21s   not there now: 1566 ; Mesh0<Group8<Group1<Scene ; 1.32 0.01 -2.32 2.52 1.99 -2.26 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 361 ; Mesh1<Group8<Group1<Scene ; 2.33 0.93 -2.36 2.46 1.09 -2.21 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 1566 ; Mesh0<Group9<Group1<Scene ; -0.26 0.01 -3.83 -0.20 1.99 -2.60 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 361 ; Mesh1<Group9<Group1<Scene ; -0.31 0.93 -3.77 -0.15 1.09 -3.64 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 1566 ; Mesh0<Group10<Group1<Scene ; -6.67 0.01 -6.80 -5.46 1.99 -6.75 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 361 ; Mesh1<Group10<Group1<Scene ; -6.61 0.93 -6.85 -6.48 1.09 -6.70 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 1566 ; Mesh0<Group11<Group1<Scene ; -0.88 0.01 -10.85 0.24 1.99 -10.80 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 361 ; Mesh1<Group11<Group1<Scene ; -0.82 0.93 -10.90 -0.69 1.09 -10.75 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 1566 ; Mesh0<Group12<Group1<Scene ; -8.15 0.01 -9.34 -8.09 1.99 -8.22 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 361 ; Mesh1<Group12<Group1<Scene ; -8.19 0.93 -8.41 -8.04 1.09 -8.27 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 2280 ; Mesh0<Group13<Group1<Scene ; -7.09 0.02 -14.21 -6.40 2.02 -14.04 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 2280 ; Mesh0<Group14<Group1<Scene ; -6.38 0.02 -14.21 -5.69 2.02 -14.04 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 976 ; Mesh0<Group0<Group16<Group1 ; -4.33 0.21 -17.46 -2.33 2.31 -17.18 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 259 ; Mesh0<Group18<Group1<Scene ; -4.60 0.10 -6.42 -4.14 0.72 -6.38 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 259 ; Mesh0<Group19<Group1<Scene ; -3.56 0.10 -6.42 -3.10 0.72 -6.38 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 144 ; Mesh0<Group20<Group1<Scene ; -4.09 0.14 -6.81 -3.61 0.25 -6.42 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 252 ; Mesh1<Group20<Group1<Scene ; -4.12 0.12 -6.42 -3.58 0.28 -6.38 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 612 ; Mesh2<Group20<Group1<Scene ; -4.05 0.15 -6.75 -3.65 0.22 -6.48 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 144 ; Mesh0<Group21<Group1<Scene ; -4.09 0.32 -6.81 -3.61 0.43 -6.42 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 252 ; Mesh1<Group21<Group1<Scene ; -4.12 0.30 -6.42 -3.58 0.46 -6.38 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 336 ; Mesh2<Group21<Group1<Scene ; -4.05 0.33 -6.76 -3.66 0.40 -6.48 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 144 ; Mesh0<Group22<Group1<Scene ; -4.09 0.50 -6.81 -3.61 0.61 -6.42 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 252 ; Mesh1<Group22<Group1<Scene ; -4.12 0.48 -6.42 -3.58 0.64 -6.38 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 140 ; Mesh2<Group22<Group1<Scene ; -4.06 0.51 -6.76 -3.66 0.56 -6.46 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 720 ; Mesh0<Group58<Group1<Scene ; -3.67 0.10 -8.39 -3.60 0.80 -7.76 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 720 ; Mesh0<Group59<Group1<Scene ; -3.67 1.90 -8.39 -3.60 2.20 -7.76 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 216 ; Mesh0<Group60<Group1<Scene ; -3.67 0.83 -8.39 -3.58 1.36 -7.76 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 108 ; Mesh0<Group61<Group1<Scene ; -3.67 1.46 -8.39 -3.61 1.86 -7.92 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 1872 ; Mesh0<Group62<Group1<Scene ; -3.79 0.06 -7.73 -3.57 2.22 -7.07 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 488 ; Mesh1<Group62<Group1<Scene ; -3.78 1.49 -7.62 -3.72 1.72 -7.17 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 610 ; Mesh2<Group62<Group1<Scene ; -3.78 1.04 -7.61 -3.72 1.29 -7.19 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 576 ; Mesh0<Group63<Group1<Scene ; -4.19 0.12 -8.95 -3.60 0.31 -8.41 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 156 ; Mesh1<Group63<Group1<Scene ; -4.19 0.15 -8.90 -3.68 0.23 -8.45 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 576 ; Mesh0<Group64<Group1<Scene ; -4.19 0.31 -8.95 -3.60 0.50 -8.41 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 239 ; Mesh1<Group64<Group1<Scene ; -4.19 0.34 -8.90 -3.68 0.41 -8.45 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 576 ; Mesh0<Group65<Group1<Scene ; -4.19 0.50 -8.95 -3.60 0.69 -8.41 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 1116 ; Mesh1<Group65<Group1<Scene ; -4.19 0.53 -8.90 -3.68 0.58 -8.45 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 576 ; Mesh0<Group66<Group1<Scene ; -4.19 0.69 -8.95 -3.60 0.88 -8.41 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 728 ; Mesh1<Group66<Group1<Scene ; -4.06 0.72 -8.89 -3.69 0.78 -8.47 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 576 ; Mesh0<Group67<Group1<Scene ; -3.67 0.12 -9.34 -3.60 0.88 -8.96 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 648 ; Mesh0<Group68<Group1<Scene ; -3.98 1.45 -9.34 -3.91 2.20 -8.88 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 648 ; Mesh0<Group69<Group1<Scene ; -3.98 1.45 -8.86 -3.91 2.20 -8.41 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 828 ; Mesh0<Group70<Group1<Scene ; -3.98 0.12 -10.28 -3.19 0.88 -10.20 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 576 ; Mesh0<Group71<Group1<Scene ; -2.24 0.12 -8.14 -1.65 0.31 -7.59 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 156 ; Mesh1<Group71<Group1<Scene ; -2.16 0.15 -8.09 -1.65 0.23 -7.64 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 576 ; Mesh0<Group72<Group1<Scene ; -2.24 0.31 -8.14 -1.65 0.50 -7.59 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 239 ; Mesh1<Group72<Group1<Scene ; -2.16 0.34 -8.09 -1.65 0.41 -7.64 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 576 ; Mesh0<Group73<Group1<Scene ; -2.24 0.50 -8.14 -1.65 0.69 -7.59 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 841 ; Mesh1<Group73<Group1<Scene ; -2.16 0.53 -8.09 -1.65 0.60 -7.64 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 576 ; Mesh0<Group74<Group1<Scene ; -2.24 0.69 -8.14 -1.65 0.88 -7.59 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 728 ; Mesh1<Group74<Group1<Scene ; -2.15 0.72 -8.07 -1.78 0.78 -7.66 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 684 ; Mesh0<Group75<Group1<Scene ; -2.24 0.12 -10.28 -2.17 0.88 -9.76 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 684 ; Mesh0<Group76<Group1<Scene ; -2.24 0.12 -9.74 -2.17 0.88 -9.21 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 684 ; Mesh0<Group77<Group1<Scene ; -2.24 0.12 -9.21 -2.17 0.88 -8.68 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 684 ; Mesh0<Group78<Group1<Scene ; -2.24 0.12 -8.67 -2.17 0.88 -8.14 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 648 ; Mesh0<Group79<Group1<Scene ; -1.94 1.45 -10.28 -1.86 2.20 -9.78 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 648 ; Mesh0<Group80<Group1<Scene ; -1.94 1.45 -9.77 -1.86 2.20 -9.27 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 648 ; Mesh0<Group81<Group1<Scene ; -1.94 1.45 -9.27 -1.86 2.20 -8.77 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 648 ; Mesh0<Group82<Group1<Scene ; -1.94 1.45 -8.75 -1.86 2.20 -8.25 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 236 ; Mesh0<Group87<Group1<Scene ; 4.08 0.08 -10.94 4.15 2.03 -10.41 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 236 ; Mesh0<Group88<Group1<Scene ; 4.08 0.08 -10.41 4.15 2.03 -9.88 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 236 ; Mesh0<Group89<Group1<Scene ; 4.08 0.08 -8.27 4.15 2.03 -7.80 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 236 ; Mesh0<Group90<Group1<Scene ; 4.08 0.08 -7.80 4.15 2.03 -7.33 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 236 ; Mesh0<Group91<Group1<Scene ; 4.08 0.08 -7.32 4.15 2.03 -6.85 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 236 ; Mesh0<Group92<Group1<Scene ; 4.35 1.80 -9.88 4.41 2.31 -9.08 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 236 ; Mesh0<Group93<Group1<Scene ; 4.35 1.80 -9.07 4.41 2.31 -8.27 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 236 ; Mesh0<Group95<Group1<Scene ; 1.21 0.08 -7.58 1.80 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 236 ; Mesh0<Group96<Group1<Scene ; 1.80 0.08 -7.58 2.38 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 236 ; Mesh0<Group97<Group1<Scene ; 2.39 0.08 -7.58 2.97 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 236 ; Mesh0<Group98<Group1<Scene ; 2.98 0.08 -7.58 3.56 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 236 ; Mesh0<Group99<Group1<Scene ; 3.57 0.08 -7.58 4.15 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 185 ; Mesh0<Group101<Group1<Scene ; 0.31 0.12 -6.72 0.38 2.22 -6.06 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 185 ; Mesh0<Group102<Group1<Scene ; 0.31 0.12 -6.06 0.38 2.22 -5.41 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 185 ; Mesh0<Group103<Group1<Scene ; 0.31 0.12 -5.40 0.38 2.22 -4.75 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 185 ; Mesh0<Group104<Group1<Scene ; 0.31 0.12 -4.75 0.38 2.22 -4.09 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 144 ; Mesh0<Group108<Group1<Scene ; 1.64 0.10 -6.45 2.09 0.21 -6.08 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 107 ; Mesh1<Group108<Group1<Scene ; 1.61 0.08 -6.07 2.12 0.24 -6.01 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 60 ; Mesh2<Group108<Group1<Scene ; 1.66 0.11 -6.41 2.07 0.18 -6.12 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 144 ; Mesh0<Group109<Group1<Scene ; 1.64 0.28 -6.45 2.09 0.39 -6.08 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 107 ; Mesh1<Group109<Group1<Scene ; 1.61 0.26 -6.07 2.12 0.42 -6.01 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 180 ; Mesh2<Group109<Group1<Scene ; 1.67 0.29 -6.41 2.07 0.35 -6.12 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 144 ; Mesh0<Group110<Group1<Scene ; 1.64 0.46 -6.45 2.09 0.57 -6.08 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 107 ; Mesh1<Group110<Group1<Scene ; 1.61 0.44 -6.07 2.12 0.60 -6.01 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 60 ; Mesh2<Group110<Group1<Scene ; 1.66 0.47 -6.41 2.07 0.54 -6.12 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 144 ; Mesh0<Group111<Group1<Scene ; 4.07 0.10 -6.45 4.52 0.21 -6.08 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 107 ; Mesh1<Group111<Group1<Scene ; 4.04 0.08 -6.07 4.55 0.24 -6.01 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 60 ; Mesh2<Group111<Group1<Scene ; 4.09 0.11 -6.41 4.50 0.18 -6.12 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 144 ; Mesh0<Group112<Group1<Scene ; 4.07 0.28 -6.45 4.52 0.39 -6.08 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 107 ; Mesh1<Group112<Group1<Scene ; 4.04 0.26 -6.07 4.55 0.42 -6.01 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 180 ; Mesh2<Group112<Group1<Scene ; 4.10 0.29 -6.41 4.50 0.35 -6.12 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 144 ; Mesh0<Group113<Group1<Scene ; 4.07 0.46 -6.45 4.52 0.57 -6.08 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 107 ; Mesh1<Group113<Group1<Scene ; 4.04 0.44 -6.07 4.55 0.60 -6.01 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 60 ; Mesh2<Group113<Group1<Scene ; 4.09 0.47 -6.41 4.50 0.54 -6.12 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 144 ; Mesh0<Group116<Group1<Scene ; 2.00 0.09 -3.13 3.28 0.31 -2.66 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 194 ; Mesh1<Group116<Group1<Scene ; 1.97 0.08 -3.19 3.31 0.34 -3.14 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 60 ; Mesh2<Group116<Group1<Scene ; 2.88 0.11 -3.04 3.29 0.18 -2.75 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 180 ; Mesh3<Group116<Group1<Scene ; 2.44 0.11 -3.04 2.84 0.17 -2.75 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 60 ; Mesh4<Group116<Group1<Scene ; 1.99 0.11 -3.04 2.40 0.18 -2.75 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 144 ; Mesh0<Group117<Group1<Scene ; 2.00 0.37 -3.13 3.28 0.58 -2.66 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 194 ; Mesh1<Group117<Group1<Scene ; 1.97 0.35 -3.19 3.31 0.61 -3.14 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 180 ; Mesh2<Group117<Group1<Scene ; 2.88 0.38 -3.04 3.28 0.44 -2.75 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 60 ; Mesh3<Group117<Group1<Scene ; 2.43 0.38 -3.04 2.84 0.45 -2.75 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 180 ; Mesh4<Group117<Group1<Scene ; 2.00 0.38 -3.04 2.40 0.44 -2.75 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 144 ; Mesh0<Group118<Group1<Scene ; 2.00 0.64 -3.13 3.28 0.85 -2.66 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 194 ; Mesh1<Group118<Group1<Scene ; 1.97 0.62 -3.19 3.31 0.88 -3.14 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 60 ; Mesh2<Group118<Group1<Scene ; 2.87 0.65 -3.04 3.28 0.73 -2.75 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 180 ; Mesh3<Group118<Group1<Scene ; 2.44 0.65 -3.04 2.84 0.72 -2.75 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 60 ; Mesh4<Group118<Group1<Scene ; 2.00 0.65 -3.04 2.41 0.73 -2.75 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 200 ; Mesh0<Group123<Group1<Scene ; 4.29 0.59 -0.63 4.36 1.37 -0.14 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 200 ; Mesh0<Group124<Group1<Scene ; 4.29 1.47 -0.63 4.36 2.25 -0.14 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 756 ; Mesh0<Group131<Group1<Scene ; -8.24 0.12 -7.80 -7.55 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 720 ; Mesh0<Group132<Group1<Scene ; -6.86 0.12 -7.80 -6.27 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 720 ; Mesh0<Group133<Group1<Scene ; -6.25 0.12 -7.80 -5.66 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 720 ; Mesh0<Group134<Group1<Scene ; -5.66 0.12 -7.80 -5.07 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 720 ; Mesh0<Group135<Group1<Scene ; -5.06 0.12 -7.80 -4.47 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 756 ; Mesh0<Group136<Group1<Scene ; -7.58 0.12 -8.38 -7.51 0.88 -7.73 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 612 ; Mesh0<Group137<Group1<Scene ; -5.20 0.12 -8.63 -5.13 0.88 -8.19 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 612 ; Mesh0<Group138<Group1<Scene ; -5.20 0.12 -8.17 -5.13 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 648 ; Mesh0<Group139<Group1<Scene ; -7.56 1.45 -7.49 -7.05 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 648 ; Mesh0<Group140<Group1<Scene ; -7.04 1.45 -7.49 -6.53 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 648 ; Mesh0<Group141<Group1<Scene ; -6.53 1.45 -7.49 -6.02 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 648 ; Mesh0<Group142<Group1<Scene ; -6.01 1.45 -7.49 -5.50 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 648 ; Mesh0<Group143<Group1<Scene ; -5.50 1.45 -7.49 -4.99 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 648 ; Mesh0<Group144<Group1<Scene ; -4.98 1.45 -7.49 -4.47 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 648 ; Mesh0<Group145<Group1<Scene ; -4.89 1.45 -9.36 -4.82 2.20 -8.88 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 648 ; Mesh0<Group146<Group1<Scene ; -4.89 1.45 -8.87 -4.82 2.20 -8.39 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 648 ; Mesh0<Group147<Group1<Scene ; -4.89 1.45 -8.39 -4.82 2.20 -7.91 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 648 ; Mesh0<Group148<Group1<Scene ; -4.89 1.45 -7.89 -4.82 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 856 ; Mesh0<Group0<Group149<Group1 ; -5.23 0.22 -9.20 -5.18 0.62 -8.77 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 858 ; Mesh0<Group0<Group150<Group1 ; -7.42 0.22 -7.82 -6.99 0.62 -7.77 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 271 ; Mesh0<Group178<Group1<Scene ; -7.80 0.06 -16.33 -7.74 0.84 -15.73 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 271 ; Mesh0<Group179<Group1<Scene ; -7.80 0.06 -15.73 -7.74 0.84 -15.13 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 180 ; Mesh0<Group181<Group1<Scene ; -7.64 0.04 -15.08 -7.58 0.84 -14.44 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 232 ; Mesh0<Group0<Group0<Group207 ; 8.44 1.08 -17.01 8.94 1.17 -16.75 ; MeshLambertMaterial ; false
+yqt 21s   not there now: 460 ; Mesh0<Group0<Group212<Group1 ; 6.84 0.02 -14.02 7.11 1.87 -13.03 ; MeshLambertMaterial ; false
+yqt 28s jimmy fling: worked out here, 1086 ms, 358 shapes, key fin|map tewkes fling|358.vj577iojhp7d|a900865828.6b399e5c37.d07e221164
+yqt 28s   since then: 4 ; Mesh0<teddy<Scene ; 7.12 0.01 -15.62 7.77 0.02 -14.86 ; MeshBasicMaterial ; true
+yqt 28s   since then: 4 ; Mesh0<Group169<Scene ; -0.40 0.00 -0.40 0.40 0.00 0.40 ; MeshBasicMaterial ; true
+yqt 28s   since then: 4 ; Mesh0<Group176<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 28s   since then: 4 ; Mesh0<Group183<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 28s   since then: 4 ; Mesh0<Group190<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 28s   since then: 4 ; Mesh0<Group197<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 28s   since then: 4 ; Mesh0<Group204<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 28s   since then: 4 ; Mesh0<Group211<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 28s   since then: 4 ; Mesh0<Group219<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 28s   since then: 72 ; Mesh228<Scene ; -0.01 -0.01 -0.01 0.01 0.01 0.01 ; MeshLambertMaterial ; true
+yqt 28s   since then: 869 ; Mesh0<Group0<Group229<Scene ; -0.13 0.00 -0.08 0.15 0.18 0.08 ; MeshLambertMaterial ; true
+yqt 28s   since then: 120 ; Mesh0<Group1<Group229<Scene ; -0.02 0.00 -0.01 0.02 0.01 0.01 ; MeshLambertMaterial ; true
+yqt 28s   since then: 24 ; Mesh3<Group229<Scene ; -0.05 -0.05 -0.01 0.05 0.05 0.01 ; MeshLambertMaterial ; true
+yqt 28s   since then: 24 ; Mesh4<Group229<Scene ; -0.05 -0.05 -0.01 0.05 0.05 0.01 ; MeshLambertMaterial ; true
+yqt 28s   since then: 1567 ; Mesh0<Group0<Group230<Scene ; -0.08 0.00 -0.08 0.08 0.50 0.08 ; MeshLambertMaterial ; true
+yqt 28s   since then: 427 ; Mesh0<Group1<Group230<Scene ; -0.17 0.00 -0.17 0.17 0.22 0.17 ; MeshLambertMaterial ; true
+yqt 28s   since then: 99 ; Mesh2<Group230<Scene ; -0.03 -0.03 -0.03 0.03 0.03 0.03 ; MeshBasicMaterial ; true
+yqt 28s   since then: 50 ; Mesh3<Group230<Scene ; -0.15 -0.10 -0.15 0.15 0.10 0.15 ; MeshBasicMaterial ; true
+yqt 28s   since then: 36 ; Mesh0<Group0<Group0<Group0 ; -0.10 0.00 -0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 28s   since then: 6 ; Mesh1<Group0<Group0<Group0 ; -0.10 0.00 0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 28s   since then: 12 ; Mesh0<Group0<Group1<Group0 ; -0.00 0.00 -0.00 0.10 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 28s   since then: 36 ; Mesh0<Group0<Group0<Group1 ; -0.10 0.00 -0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 28s   since then: 6 ; Mesh1<Group0<Group0<Group1 ; -0.10 0.00 0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 28s   since then: 12 ; Mesh0<Group0<Group1<Group1 ; -0.00 0.00 -0.00 0.10 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 28s   since then: 36 ; Mesh0<Group0<Group0<Group2 ; -0.10 0.00 -0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 28s   since then: 6 ; Mesh1<Group0<Group0<Group2 ; -0.10 0.00 0.00 0.00 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 28s   since then: 12 ; Mesh0<Group0<Group1<Group2 ; -0.00 0.00 -0.00 0.10 0.13 0.00 ; MeshLambertMaterial ; true
+yqt 28s   since then: 99 ; Mesh232<Scene ; -0.01 -0.01 -0.01 0.01 0.01 0.01 ; MeshPhongMaterial ; true
+yqt 28s   not there now: 1566 ; Mesh0<Group8<Group1<Scene ; 1.32 0.01 -2.32 2.52 1.99 -2.26 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 361 ; Mesh1<Group8<Group1<Scene ; 2.33 0.93 -2.36 2.46 1.09 -2.21 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 1566 ; Mesh0<Group9<Group1<Scene ; -0.26 0.01 -3.83 -0.20 1.99 -2.60 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 361 ; Mesh1<Group9<Group1<Scene ; -0.31 0.93 -3.77 -0.15 1.09 -3.64 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 1566 ; Mesh0<Group10<Group1<Scene ; -6.67 0.01 -6.80 -5.46 1.99 -6.75 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 361 ; Mesh1<Group10<Group1<Scene ; -6.61 0.93 -6.85 -6.48 1.09 -6.70 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 1566 ; Mesh0<Group11<Group1<Scene ; -0.88 0.01 -10.85 0.24 1.99 -10.80 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 361 ; Mesh1<Group11<Group1<Scene ; -0.82 0.93 -10.90 -0.69 1.09 -10.75 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 1566 ; Mesh0<Group12<Group1<Scene ; -8.15 0.01 -9.34 -8.09 1.99 -8.22 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 361 ; Mesh1<Group12<Group1<Scene ; -8.19 0.93 -8.41 -8.04 1.09 -8.27 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 2280 ; Mesh0<Group13<Group1<Scene ; -7.09 0.02 -14.21 -6.40 2.02 -14.04 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 2280 ; Mesh0<Group14<Group1<Scene ; -6.38 0.02 -14.21 -5.69 2.02 -14.04 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 976 ; Mesh0<Group0<Group16<Group1 ; -4.33 0.21 -17.46 -2.33 2.31 -17.18 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 259 ; Mesh0<Group18<Group1<Scene ; -4.60 0.10 -6.42 -4.14 0.72 -6.38 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 259 ; Mesh0<Group19<Group1<Scene ; -3.56 0.10 -6.42 -3.10 0.72 -6.38 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 144 ; Mesh0<Group20<Group1<Scene ; -4.09 0.14 -6.81 -3.61 0.25 -6.42 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 252 ; Mesh1<Group20<Group1<Scene ; -4.12 0.12 -6.42 -3.58 0.28 -6.38 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 612 ; Mesh2<Group20<Group1<Scene ; -4.05 0.15 -6.75 -3.65 0.22 -6.48 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 144 ; Mesh0<Group21<Group1<Scene ; -4.09 0.32 -6.81 -3.61 0.43 -6.42 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 252 ; Mesh1<Group21<Group1<Scene ; -4.12 0.30 -6.42 -3.58 0.46 -6.38 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 336 ; Mesh2<Group21<Group1<Scene ; -4.05 0.33 -6.76 -3.66 0.40 -6.48 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 144 ; Mesh0<Group22<Group1<Scene ; -4.09 0.50 -6.81 -3.61 0.61 -6.42 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 252 ; Mesh1<Group22<Group1<Scene ; -4.12 0.48 -6.42 -3.58 0.64 -6.38 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 140 ; Mesh2<Group22<Group1<Scene ; -4.06 0.51 -6.76 -3.66 0.56 -6.46 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 4 ; Mesh27<Group1<Scene ; -4.93 1.93 -4.33 -4.93 2.11 -4.04 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 4 ; Mesh28<Group1<Scene ; -4.93 1.93 -3.97 -4.93 2.11 -3.68 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 4 ; Mesh29<Group1<Scene ; -4.93 1.93 -3.60 -4.93 2.11 -3.32 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 4 ; Mesh30<Group1<Scene ; -4.93 1.69 -4.31 -4.93 1.87 -4.02 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 4 ; Mesh31<Group1<Scene ; -4.93 1.69 -3.94 -4.93 1.87 -3.66 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 4 ; Mesh32<Group1<Scene ; -4.93 1.69 -3.58 -4.93 1.87 -3.29 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 4 ; Mesh33<Group1<Scene ; -4.93 1.45 -4.33 -4.93 1.63 -4.04 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 4 ; Mesh34<Group1<Scene ; -4.93 1.45 -3.97 -4.93 1.63 -3.68 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 4 ; Mesh35<Group1<Scene ; -4.93 1.45 -3.60 -4.93 1.63 -3.32 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 720 ; Mesh0<Group58<Group1<Scene ; -3.67 0.10 -8.39 -3.60 0.80 -7.76 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 720 ; Mesh0<Group59<Group1<Scene ; -3.67 1.90 -8.39 -3.60 2.20 -7.76 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 216 ; Mesh0<Group60<Group1<Scene ; -3.67 0.83 -8.39 -3.58 1.36 -7.76 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 4 ; Mesh1<Group60<Group1<Scene ; -3.63 0.88 -8.24 -3.63 0.98 -7.91 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 108 ; Mesh0<Group61<Group1<Scene ; -3.67 1.46 -8.39 -3.61 1.86 -7.92 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 1872 ; Mesh0<Group62<Group1<Scene ; -3.79 0.06 -7.73 -3.57 2.22 -7.07 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 488 ; Mesh1<Group62<Group1<Scene ; -3.78 1.49 -7.62 -3.72 1.72 -7.17 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 610 ; Mesh2<Group62<Group1<Scene ; -3.78 1.04 -7.61 -3.72 1.29 -7.19 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 576 ; Mesh0<Group63<Group1<Scene ; -4.19 0.12 -8.95 -3.60 0.31 -8.41 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 156 ; Mesh1<Group63<Group1<Scene ; -4.19 0.15 -8.90 -3.68 0.23 -8.45 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 576 ; Mesh0<Group64<Group1<Scene ; -4.19 0.31 -8.95 -3.60 0.50 -8.41 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 239 ; Mesh1<Group64<Group1<Scene ; -4.19 0.34 -8.90 -3.68 0.41 -8.45 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 576 ; Mesh0<Group65<Group1<Scene ; -4.19 0.50 -8.95 -3.60 0.69 -8.41 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 1116 ; Mesh1<Group65<Group1<Scene ; -4.19 0.53 -8.90 -3.68 0.58 -8.45 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 576 ; Mesh0<Group66<Group1<Scene ; -4.19 0.69 -8.95 -3.60 0.88 -8.41 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 728 ; Mesh1<Group66<Group1<Scene ; -4.06 0.72 -8.89 -3.69 0.78 -8.47 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 576 ; Mesh0<Group67<Group1<Scene ; -3.67 0.12 -9.34 -3.60 0.88 -8.96 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 648 ; Mesh0<Group68<Group1<Scene ; -3.98 1.45 -9.34 -3.91 2.20 -8.88 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 648 ; Mesh0<Group69<Group1<Scene ; -3.98 1.45 -8.86 -3.91 2.20 -8.41 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 828 ; Mesh0<Group70<Group1<Scene ; -3.98 0.12 -10.28 -3.19 0.88 -10.20 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 576 ; Mesh0<Group71<Group1<Scene ; -2.24 0.12 -8.14 -1.65 0.31 -7.59 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 156 ; Mesh1<Group71<Group1<Scene ; -2.16 0.15 -8.09 -1.65 0.23 -7.64 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 576 ; Mesh0<Group72<Group1<Scene ; -2.24 0.31 -8.14 -1.65 0.50 -7.59 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 239 ; Mesh1<Group72<Group1<Scene ; -2.16 0.34 -8.09 -1.65 0.41 -7.64 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 576 ; Mesh0<Group73<Group1<Scene ; -2.24 0.50 -8.14 -1.65 0.69 -7.59 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 841 ; Mesh1<Group73<Group1<Scene ; -2.16 0.53 -8.09 -1.65 0.60 -7.64 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 576 ; Mesh0<Group74<Group1<Scene ; -2.24 0.69 -8.14 -1.65 0.88 -7.59 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 728 ; Mesh1<Group74<Group1<Scene ; -2.15 0.72 -8.07 -1.78 0.78 -7.66 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 684 ; Mesh0<Group75<Group1<Scene ; -2.24 0.12 -10.28 -2.17 0.88 -9.76 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 684 ; Mesh0<Group76<Group1<Scene ; -2.24 0.12 -9.74 -2.17 0.88 -9.21 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 684 ; Mesh0<Group77<Group1<Scene ; -2.24 0.12 -9.21 -2.17 0.88 -8.68 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 684 ; Mesh0<Group78<Group1<Scene ; -2.24 0.12 -8.67 -2.17 0.88 -8.14 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 648 ; Mesh0<Group79<Group1<Scene ; -1.94 1.45 -10.28 -1.86 2.20 -9.78 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 648 ; Mesh0<Group80<Group1<Scene ; -1.94 1.45 -9.77 -1.86 2.20 -9.27 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 648 ; Mesh0<Group81<Group1<Scene ; -1.94 1.45 -9.27 -1.86 2.20 -8.77 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 648 ; Mesh0<Group82<Group1<Scene ; -1.94 1.45 -8.75 -1.86 2.20 -8.25 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 236 ; Mesh0<Group87<Group1<Scene ; 4.08 0.08 -10.94 4.15 2.03 -10.41 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 236 ; Mesh0<Group88<Group1<Scene ; 4.08 0.08 -10.41 4.15 2.03 -9.88 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 236 ; Mesh0<Group89<Group1<Scene ; 4.08 0.08 -8.27 4.15 2.03 -7.80 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 236 ; Mesh0<Group90<Group1<Scene ; 4.08 0.08 -7.80 4.15 2.03 -7.33 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 236 ; Mesh0<Group91<Group1<Scene ; 4.08 0.08 -7.32 4.15 2.03 -6.85 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 236 ; Mesh0<Group92<Group1<Scene ; 4.35 1.80 -9.88 4.41 2.31 -9.08 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 236 ; Mesh0<Group93<Group1<Scene ; 4.35 1.80 -9.07 4.41 2.31 -8.27 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 236 ; Mesh0<Group95<Group1<Scene ; 1.21 0.08 -7.58 1.80 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 236 ; Mesh0<Group96<Group1<Scene ; 1.80 0.08 -7.58 2.38 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 236 ; Mesh0<Group97<Group1<Scene ; 2.39 0.08 -7.58 2.97 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 236 ; Mesh0<Group98<Group1<Scene ; 2.98 0.08 -7.58 3.56 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 236 ; Mesh0<Group99<Group1<Scene ; 3.57 0.08 -7.58 4.15 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 185 ; Mesh0<Group101<Group1<Scene ; 0.31 0.12 -6.72 0.38 2.22 -6.06 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 185 ; Mesh0<Group102<Group1<Scene ; 0.31 0.12 -6.06 0.38 2.22 -5.41 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 185 ; Mesh0<Group103<Group1<Scene ; 0.31 0.12 -5.40 0.38 2.22 -4.75 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 185 ; Mesh0<Group104<Group1<Scene ; 0.31 0.12 -4.75 0.38 2.22 -4.09 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 144 ; Mesh0<Group108<Group1<Scene ; 1.64 0.10 -6.45 2.09 0.21 -6.08 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 107 ; Mesh1<Group108<Group1<Scene ; 1.61 0.08 -6.07 2.12 0.24 -6.01 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 60 ; Mesh2<Group108<Group1<Scene ; 1.66 0.11 -6.41 2.07 0.18 -6.12 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 144 ; Mesh0<Group109<Group1<Scene ; 1.64 0.28 -6.45 2.09 0.39 -6.08 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 107 ; Mesh1<Group109<Group1<Scene ; 1.61 0.26 -6.07 2.12 0.42 -6.01 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 180 ; Mesh2<Group109<Group1<Scene ; 1.67 0.29 -6.41 2.07 0.35 -6.12 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 144 ; Mesh0<Group110<Group1<Scene ; 1.64 0.46 -6.45 2.09 0.57 -6.08 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 107 ; Mesh1<Group110<Group1<Scene ; 1.61 0.44 -6.07 2.12 0.60 -6.01 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 60 ; Mesh2<Group110<Group1<Scene ; 1.66 0.47 -6.41 2.07 0.54 -6.12 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 144 ; Mesh0<Group111<Group1<Scene ; 4.07 0.10 -6.45 4.52 0.21 -6.08 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 107 ; Mesh1<Group111<Group1<Scene ; 4.04 0.08 -6.07 4.55 0.24 -6.01 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 60 ; Mesh2<Group111<Group1<Scene ; 4.09 0.11 -6.41 4.50 0.18 -6.12 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 144 ; Mesh0<Group112<Group1<Scene ; 4.07 0.28 -6.45 4.52 0.39 -6.08 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 107 ; Mesh1<Group112<Group1<Scene ; 4.04 0.26 -6.07 4.55 0.42 -6.01 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 180 ; Mesh2<Group112<Group1<Scene ; 4.10 0.29 -6.41 4.50 0.35 -6.12 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 144 ; Mesh0<Group113<Group1<Scene ; 4.07 0.46 -6.45 4.52 0.57 -6.08 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 107 ; Mesh1<Group113<Group1<Scene ; 4.04 0.44 -6.07 4.55 0.60 -6.01 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 60 ; Mesh2<Group113<Group1<Scene ; 4.09 0.47 -6.41 4.50 0.54 -6.12 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 144 ; Mesh0<Group116<Group1<Scene ; 2.00 0.09 -3.13 3.28 0.31 -2.66 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 194 ; Mesh1<Group116<Group1<Scene ; 1.97 0.08 -3.19 3.31 0.34 -3.14 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 60 ; Mesh2<Group116<Group1<Scene ; 2.88 0.11 -3.04 3.29 0.18 -2.75 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 180 ; Mesh3<Group116<Group1<Scene ; 2.44 0.11 -3.04 2.84 0.17 -2.75 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 60 ; Mesh4<Group116<Group1<Scene ; 1.99 0.11 -3.04 2.40 0.18 -2.75 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 144 ; Mesh0<Group117<Group1<Scene ; 2.00 0.37 -3.13 3.28 0.58 -2.66 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 194 ; Mesh1<Group117<Group1<Scene ; 1.97 0.35 -3.19 3.31 0.61 -3.14 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 180 ; Mesh2<Group117<Group1<Scene ; 2.88 0.38 -3.04 3.28 0.44 -2.75 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 60 ; Mesh3<Group117<Group1<Scene ; 2.43 0.38 -3.04 2.84 0.45 -2.75 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 180 ; Mesh4<Group117<Group1<Scene ; 2.00 0.38 -3.04 2.40 0.44 -2.75 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 144 ; Mesh0<Group118<Group1<Scene ; 2.00 0.64 -3.13 3.28 0.85 -2.66 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 194 ; Mesh1<Group118<Group1<Scene ; 1.97 0.62 -3.19 3.31 0.88 -3.14 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 60 ; Mesh2<Group118<Group1<Scene ; 2.87 0.65 -3.04 3.28 0.73 -2.75 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 180 ; Mesh3<Group118<Group1<Scene ; 2.44 0.65 -3.04 2.84 0.72 -2.75 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 60 ; Mesh4<Group118<Group1<Scene ; 2.00 0.65 -3.04 2.41 0.73 -2.75 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 4 ; Mesh121<Group1<Scene ; -0.98 1.40 -0.18 -0.72 1.60 -0.18 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 4 ; Mesh122<Group1<Scene ; -0.88 1.47 -2.40 -0.53 1.73 -2.40 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 200 ; Mesh0<Group123<Group1<Scene ; 4.29 0.59 -0.63 4.36 1.37 -0.14 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 200 ; Mesh0<Group124<Group1<Scene ; 4.29 1.47 -0.63 4.36 2.25 -0.14 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 756 ; Mesh0<Group131<Group1<Scene ; -8.24 0.12 -7.80 -7.55 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 720 ; Mesh0<Group132<Group1<Scene ; -6.86 0.12 -7.80 -6.27 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 720 ; Mesh0<Group133<Group1<Scene ; -6.25 0.12 -7.80 -5.66 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 720 ; Mesh0<Group134<Group1<Scene ; -5.66 0.12 -7.80 -5.07 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 720 ; Mesh0<Group135<Group1<Scene ; -5.06 0.12 -7.80 -4.47 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 756 ; Mesh0<Group136<Group1<Scene ; -7.58 0.12 -8.38 -7.51 0.88 -7.73 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 612 ; Mesh0<Group137<Group1<Scene ; -5.20 0.12 -8.63 -5.13 0.88 -8.19 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 612 ; Mesh0<Group138<Group1<Scene ; -5.20 0.12 -8.17 -5.13 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 648 ; Mesh0<Group139<Group1<Scene ; -7.56 1.45 -7.49 -7.05 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 648 ; Mesh0<Group140<Group1<Scene ; -7.04 1.45 -7.49 -6.53 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 648 ; Mesh0<Group141<Group1<Scene ; -6.53 1.45 -7.49 -6.02 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 648 ; Mesh0<Group142<Group1<Scene ; -6.01 1.45 -7.49 -5.50 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 648 ; Mesh0<Group143<Group1<Scene ; -5.50 1.45 -7.49 -4.99 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 648 ; Mesh0<Group144<Group1<Scene ; -4.98 1.45 -7.49 -4.47 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 648 ; Mesh0<Group145<Group1<Scene ; -4.89 1.45 -9.36 -4.82 2.20 -8.88 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 648 ; Mesh0<Group146<Group1<Scene ; -4.89 1.45 -8.87 -4.82 2.20 -8.39 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 648 ; Mesh0<Group147<Group1<Scene ; -4.89 1.45 -8.39 -4.82 2.20 -7.91 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 648 ; Mesh0<Group148<Group1<Scene ; -4.89 1.45 -7.89 -4.82 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 856 ; Mesh0<Group0<Group149<Group1 ; -5.23 0.22 -9.20 -5.18 0.62 -8.77 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 858 ; Mesh0<Group0<Group150<Group1 ; -7.42 0.22 -7.82 -6.99 0.62 -7.77 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 271 ; Mesh0<Group178<Group1<Scene ; -7.80 0.06 -16.33 -7.74 0.84 -15.73 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 271 ; Mesh0<Group179<Group1<Scene ; -7.80 0.06 -15.73 -7.74 0.84 -15.13 ; MeshLambertMaterial ; false
+yqt 28s   not there now: 180 ; Mesh0<Group181<Group1<Scene ; -7.64 0.04 -15.08 -7.58 0.84 -14.44 ; MeshLambertMaterial ; false
+yqt 34s lisa fling: worked out here, 973 ms, 358 shapes, key fin|map tewkes fling|358.vj577iojhp7d|a900865828.6b399e5c37.d07e221164
+yqt 34s   since then: 4 ; Mesh0<teddy<Scene ; 8.15 0.01 -15.58 8.55 0.02 -14.93 ; MeshBasicMaterial ; true
+yqt 34s   since then: 4 ; Mesh0<Group169<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 34s   since then: 4 ; Mesh0<Group176<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 34s   since then: 4 ; Mesh0<Group183<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 34s   since then: 4 ; Mesh0<Group190<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 34s   since then: 4 ; Mesh0<Group197<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 34s   since then: 4 ; Mesh0<Group204<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 34s   since then: 4 ; Mesh0<Group212<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 34s   since then: 4 ; Mesh0<Group219<Scene ; -0.40 -0.40 0.00 0.40 0.40 0.00 ; MeshBasicMaterial ; true
+yqt 34s   since then: 72 ; Mesh228<Scene ; -0.01 -0.01 -0.01 0.01 0.01 0.01 ; MeshLambertMaterial ; true
+yqt 34s   since then: 1385 ; Mesh0<Group229<Scene ; -0.10 0.00 -0.10 0.10 0.14 0.10 ; MeshLambertMaterial ; true
+yqt 34s   since then: 36 ; Mesh0<Group230<Scene ; -0.04 -0.00 0.05 0.04 0.00 0.07 ; MeshLambertMaterial ; true
+yqt 34s   since then: 6 ; Mesh1<Group230<Scene ; -0.03 0.00 0.05 0.03 0.00 0.07 ; MeshLambertMaterial ; true
+yqt 34s   since then: 1275 ; Mesh2<Group230<Scene ; -0.04 0.00 -0.04 0.04 0.09 0.04 ; MeshLambertMaterial ; true
+yqt 34s   not there now: 1566 ; Mesh0<Group8<Group1<Scene ; 1.32 0.01 -2.32 2.52 1.99 -2.26 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 361 ; Mesh1<Group8<Group1<Scene ; 2.33 0.93 -2.36 2.46 1.09 -2.21 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 1566 ; Mesh0<Group9<Group1<Scene ; -0.26 0.01 -3.83 -0.20 1.99 -2.60 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 361 ; Mesh1<Group9<Group1<Scene ; -0.31 0.93 -3.77 -0.15 1.09 -3.64 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 1566 ; Mesh0<Group10<Group1<Scene ; -6.67 0.01 -6.80 -5.46 1.99 -6.75 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 361 ; Mesh1<Group10<Group1<Scene ; -6.61 0.93 -6.85 -6.48 1.09 -6.70 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 1566 ; Mesh0<Group11<Group1<Scene ; -0.88 0.01 -10.85 0.24 1.99 -10.80 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 361 ; Mesh1<Group11<Group1<Scene ; -0.82 0.93 -10.90 -0.69 1.09 -10.75 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 1566 ; Mesh0<Group12<Group1<Scene ; -8.15 0.01 -9.34 -8.09 1.99 -8.22 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 361 ; Mesh1<Group12<Group1<Scene ; -8.19 0.93 -8.41 -8.04 1.09 -8.27 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 2280 ; Mesh0<Group13<Group1<Scene ; -7.09 0.02 -14.21 -6.40 2.02 -14.04 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 2280 ; Mesh0<Group14<Group1<Scene ; -6.38 0.02 -14.21 -5.69 2.02 -14.04 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 976 ; Mesh0<Group0<Group16<Group1 ; -4.33 0.21 -17.46 -2.33 2.31 -17.18 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 259 ; Mesh0<Group18<Group1<Scene ; -4.60 0.10 -6.42 -4.14 0.72 -6.38 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 259 ; Mesh0<Group19<Group1<Scene ; -3.56 0.10 -6.42 -3.10 0.72 -6.38 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 144 ; Mesh0<Group20<Group1<Scene ; -4.09 0.14 -6.81 -3.61 0.25 -6.42 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 252 ; Mesh1<Group20<Group1<Scene ; -4.12 0.12 -6.42 -3.58 0.28 -6.38 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 612 ; Mesh2<Group20<Group1<Scene ; -4.05 0.15 -6.75 -3.65 0.22 -6.48 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 144 ; Mesh0<Group21<Group1<Scene ; -4.09 0.32 -6.81 -3.61 0.43 -6.42 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 252 ; Mesh1<Group21<Group1<Scene ; -4.12 0.30 -6.42 -3.58 0.46 -6.38 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 336 ; Mesh2<Group21<Group1<Scene ; -4.05 0.33 -6.76 -3.66 0.40 -6.48 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 144 ; Mesh0<Group22<Group1<Scene ; -4.09 0.50 -6.81 -3.61 0.61 -6.42 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 252 ; Mesh1<Group22<Group1<Scene ; -4.12 0.48 -6.42 -3.58 0.64 -6.38 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 140 ; Mesh2<Group22<Group1<Scene ; -4.06 0.51 -6.76 -3.66 0.56 -6.46 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 720 ; Mesh0<Group58<Group1<Scene ; -3.67 0.10 -8.39 -3.60 0.80 -7.76 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 720 ; Mesh0<Group59<Group1<Scene ; -3.67 1.90 -8.39 -3.60 2.20 -7.76 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 216 ; Mesh0<Group60<Group1<Scene ; -3.67 0.83 -8.39 -3.58 1.36 -7.76 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 108 ; Mesh0<Group61<Group1<Scene ; -3.67 1.46 -8.39 -3.61 1.86 -7.92 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 1872 ; Mesh0<Group62<Group1<Scene ; -3.79 0.06 -7.73 -3.57 2.22 -7.07 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 488 ; Mesh1<Group62<Group1<Scene ; -3.78 1.49 -7.62 -3.72 1.72 -7.17 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 610 ; Mesh2<Group62<Group1<Scene ; -3.78 1.04 -7.61 -3.72 1.29 -7.19 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 576 ; Mesh0<Group63<Group1<Scene ; -4.19 0.12 -8.95 -3.60 0.31 -8.41 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 156 ; Mesh1<Group63<Group1<Scene ; -4.19 0.15 -8.90 -3.68 0.23 -8.45 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 576 ; Mesh0<Group64<Group1<Scene ; -4.19 0.31 -8.95 -3.60 0.50 -8.41 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 239 ; Mesh1<Group64<Group1<Scene ; -4.19 0.34 -8.90 -3.68 0.41 -8.45 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 576 ; Mesh0<Group65<Group1<Scene ; -4.19 0.50 -8.95 -3.60 0.69 -8.41 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 1116 ; Mesh1<Group65<Group1<Scene ; -4.19 0.53 -8.90 -3.68 0.58 -8.45 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 576 ; Mesh0<Group66<Group1<Scene ; -4.19 0.69 -8.95 -3.60 0.88 -8.41 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 728 ; Mesh1<Group66<Group1<Scene ; -4.06 0.72 -8.89 -3.69 0.78 -8.47 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 576 ; Mesh0<Group67<Group1<Scene ; -3.67 0.12 -9.34 -3.60 0.88 -8.96 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 648 ; Mesh0<Group68<Group1<Scene ; -3.98 1.45 -9.34 -3.91 2.20 -8.88 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 648 ; Mesh0<Group69<Group1<Scene ; -3.98 1.45 -8.86 -3.91 2.20 -8.41 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 828 ; Mesh0<Group70<Group1<Scene ; -3.98 0.12 -10.28 -3.19 0.88 -10.20 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 576 ; Mesh0<Group71<Group1<Scene ; -2.24 0.12 -8.14 -1.65 0.31 -7.59 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 156 ; Mesh1<Group71<Group1<Scene ; -2.16 0.15 -8.09 -1.65 0.23 -7.64 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 576 ; Mesh0<Group72<Group1<Scene ; -2.24 0.31 -8.14 -1.65 0.50 -7.59 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 239 ; Mesh1<Group72<Group1<Scene ; -2.16 0.34 -8.09 -1.65 0.41 -7.64 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 576 ; Mesh0<Group73<Group1<Scene ; -2.24 0.50 -8.14 -1.65 0.69 -7.59 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 841 ; Mesh1<Group73<Group1<Scene ; -2.16 0.53 -8.09 -1.65 0.60 -7.64 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 576 ; Mesh0<Group74<Group1<Scene ; -2.24 0.69 -8.14 -1.65 0.88 -7.59 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 728 ; Mesh1<Group74<Group1<Scene ; -2.15 0.72 -8.07 -1.78 0.78 -7.66 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 684 ; Mesh0<Group75<Group1<Scene ; -2.24 0.12 -10.28 -2.17 0.88 -9.76 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 684 ; Mesh0<Group76<Group1<Scene ; -2.24 0.12 -9.74 -2.17 0.88 -9.21 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 684 ; Mesh0<Group77<Group1<Scene ; -2.24 0.12 -9.21 -2.17 0.88 -8.68 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 684 ; Mesh0<Group78<Group1<Scene ; -2.24 0.12 -8.67 -2.17 0.88 -8.14 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 648 ; Mesh0<Group79<Group1<Scene ; -1.94 1.45 -10.28 -1.86 2.20 -9.78 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 648 ; Mesh0<Group80<Group1<Scene ; -1.94 1.45 -9.77 -1.86 2.20 -9.27 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 648 ; Mesh0<Group81<Group1<Scene ; -1.94 1.45 -9.27 -1.86 2.20 -8.77 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 648 ; Mesh0<Group82<Group1<Scene ; -1.94 1.45 -8.75 -1.86 2.20 -8.25 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 236 ; Mesh0<Group87<Group1<Scene ; 4.08 0.08 -10.94 4.15 2.03 -10.41 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 236 ; Mesh0<Group88<Group1<Scene ; 4.08 0.08 -10.41 4.15 2.03 -9.88 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 236 ; Mesh0<Group89<Group1<Scene ; 4.08 0.08 -8.27 4.15 2.03 -7.80 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 236 ; Mesh0<Group90<Group1<Scene ; 4.08 0.08 -7.80 4.15 2.03 -7.33 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 236 ; Mesh0<Group91<Group1<Scene ; 4.08 0.08 -7.32 4.15 2.03 -6.85 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 236 ; Mesh0<Group92<Group1<Scene ; 4.35 1.80 -9.88 4.41 2.31 -9.08 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 236 ; Mesh0<Group93<Group1<Scene ; 4.35 1.80 -9.07 4.41 2.31 -8.27 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 236 ; Mesh0<Group95<Group1<Scene ; 1.21 0.08 -7.58 1.80 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 236 ; Mesh0<Group96<Group1<Scene ; 1.80 0.08 -7.58 2.38 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 236 ; Mesh0<Group97<Group1<Scene ; 2.39 0.08 -7.58 2.97 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 236 ; Mesh0<Group98<Group1<Scene ; 2.98 0.08 -7.58 3.56 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 236 ; Mesh0<Group99<Group1<Scene ; 3.57 0.08 -7.58 4.15 2.03 -7.52 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 185 ; Mesh0<Group101<Group1<Scene ; 0.31 0.12 -6.72 0.38 2.22 -6.06 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 185 ; Mesh0<Group102<Group1<Scene ; 0.31 0.12 -6.06 0.38 2.22 -5.41 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 185 ; Mesh0<Group103<Group1<Scene ; 0.31 0.12 -5.40 0.38 2.22 -4.75 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 185 ; Mesh0<Group104<Group1<Scene ; 0.31 0.12 -4.75 0.38 2.22 -4.09 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 144 ; Mesh0<Group108<Group1<Scene ; 1.64 0.10 -6.45 2.09 0.21 -6.08 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 107 ; Mesh1<Group108<Group1<Scene ; 1.61 0.08 -6.07 2.12 0.24 -6.01 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 60 ; Mesh2<Group108<Group1<Scene ; 1.66 0.11 -6.41 2.07 0.18 -6.12 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 144 ; Mesh0<Group109<Group1<Scene ; 1.64 0.28 -6.45 2.09 0.39 -6.08 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 107 ; Mesh1<Group109<Group1<Scene ; 1.61 0.26 -6.07 2.12 0.42 -6.01 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 180 ; Mesh2<Group109<Group1<Scene ; 1.67 0.29 -6.41 2.07 0.35 -6.12 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 144 ; Mesh0<Group110<Group1<Scene ; 1.64 0.46 -6.45 2.09 0.57 -6.08 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 107 ; Mesh1<Group110<Group1<Scene ; 1.61 0.44 -6.07 2.12 0.60 -6.01 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 60 ; Mesh2<Group110<Group1<Scene ; 1.66 0.47 -6.41 2.07 0.54 -6.12 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 144 ; Mesh0<Group111<Group1<Scene ; 4.07 0.10 -6.45 4.52 0.21 -6.08 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 107 ; Mesh1<Group111<Group1<Scene ; 4.04 0.08 -6.07 4.55 0.24 -6.01 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 60 ; Mesh2<Group111<Group1<Scene ; 4.09 0.11 -6.41 4.50 0.18 -6.12 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 144 ; Mesh0<Group112<Group1<Scene ; 4.07 0.28 -6.45 4.52 0.39 -6.08 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 107 ; Mesh1<Group112<Group1<Scene ; 4.04 0.26 -6.07 4.55 0.42 -6.01 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 180 ; Mesh2<Group112<Group1<Scene ; 4.10 0.29 -6.41 4.50 0.35 -6.12 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 144 ; Mesh0<Group113<Group1<Scene ; 4.07 0.46 -6.45 4.52 0.57 -6.08 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 107 ; Mesh1<Group113<Group1<Scene ; 4.04 0.44 -6.07 4.55 0.60 -6.01 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 60 ; Mesh2<Group113<Group1<Scene ; 4.09 0.47 -6.41 4.50 0.54 -6.12 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 144 ; Mesh0<Group116<Group1<Scene ; 2.00 0.09 -3.13 3.28 0.31 -2.66 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 194 ; Mesh1<Group116<Group1<Scene ; 1.97 0.08 -3.19 3.31 0.34 -3.14 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 60 ; Mesh2<Group116<Group1<Scene ; 2.88 0.11 -3.04 3.29 0.18 -2.75 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 180 ; Mesh3<Group116<Group1<Scene ; 2.44 0.11 -3.04 2.84 0.17 -2.75 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 60 ; Mesh4<Group116<Group1<Scene ; 1.99 0.11 -3.04 2.40 0.18 -2.75 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 144 ; Mesh0<Group117<Group1<Scene ; 2.00 0.37 -3.13 3.28 0.58 -2.66 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 194 ; Mesh1<Group117<Group1<Scene ; 1.97 0.35 -3.19 3.31 0.61 -3.14 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 180 ; Mesh2<Group117<Group1<Scene ; 2.88 0.38 -3.04 3.28 0.44 -2.75 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 60 ; Mesh3<Group117<Group1<Scene ; 2.43 0.38 -3.04 2.84 0.45 -2.75 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 180 ; Mesh4<Group117<Group1<Scene ; 2.00 0.38 -3.04 2.40 0.44 -2.75 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 144 ; Mesh0<Group118<Group1<Scene ; 2.00 0.64 -3.13 3.28 0.85 -2.66 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 194 ; Mesh1<Group118<Group1<Scene ; 1.97 0.62 -3.19 3.31 0.88 -3.14 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 60 ; Mesh2<Group118<Group1<Scene ; 2.87 0.65 -3.04 3.28 0.73 -2.75 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 180 ; Mesh3<Group118<Group1<Scene ; 2.44 0.65 -3.04 2.84 0.72 -2.75 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 60 ; Mesh4<Group118<Group1<Scene ; 2.00 0.65 -3.04 2.41 0.73 -2.75 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 200 ; Mesh0<Group123<Group1<Scene ; 4.29 0.59 -0.63 4.36 1.37 -0.14 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 200 ; Mesh0<Group124<Group1<Scene ; 4.29 1.47 -0.63 4.36 2.25 -0.14 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 756 ; Mesh0<Group131<Group1<Scene ; -8.24 0.12 -7.80 -7.55 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 720 ; Mesh0<Group132<Group1<Scene ; -6.86 0.12 -7.80 -6.27 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 720 ; Mesh0<Group133<Group1<Scene ; -6.25 0.12 -7.80 -5.66 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 720 ; Mesh0<Group134<Group1<Scene ; -5.66 0.12 -7.80 -5.07 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 720 ; Mesh0<Group135<Group1<Scene ; -5.06 0.12 -7.80 -4.47 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 756 ; Mesh0<Group136<Group1<Scene ; -7.58 0.12 -8.38 -7.51 0.88 -7.73 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 612 ; Mesh0<Group137<Group1<Scene ; -5.20 0.12 -8.63 -5.13 0.88 -8.19 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 612 ; Mesh0<Group138<Group1<Scene ; -5.20 0.12 -8.17 -5.13 0.88 -7.72 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 648 ; Mesh0<Group139<Group1<Scene ; -7.56 1.45 -7.49 -7.05 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 648 ; Mesh0<Group140<Group1<Scene ; -7.04 1.45 -7.49 -6.53 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 648 ; Mesh0<Group141<Group1<Scene ; -6.53 1.45 -7.49 -6.02 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 648 ; Mesh0<Group142<Group1<Scene ; -6.01 1.45 -7.49 -5.50 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 648 ; Mesh0<Group143<Group1<Scene ; -5.50 1.45 -7.49 -4.99 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 648 ; Mesh0<Group144<Group1<Scene ; -4.98 1.45 -7.49 -4.47 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 648 ; Mesh0<Group145<Group1<Scene ; -4.89 1.45 -9.36 -4.82 2.20 -8.88 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 648 ; Mesh0<Group146<Group1<Scene ; -4.89 1.45 -8.87 -4.82 2.20 -8.39 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 648 ; Mesh0<Group147<Group1<Scene ; -4.89 1.45 -8.39 -4.82 2.20 -7.91 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 648 ; Mesh0<Group148<Group1<Scene ; -4.89 1.45 -7.89 -4.82 2.20 -7.42 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 856 ; Mesh0<Group0<Group149<Group1 ; -5.23 0.22 -9.20 -5.18 0.62 -8.77 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 858 ; Mesh0<Group0<Group150<Group1 ; -7.42 0.22 -7.82 -6.99 0.62 -7.77 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 271 ; Mesh0<Group178<Group1<Scene ; -7.80 0.06 -16.33 -7.74 0.84 -15.73 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 271 ; Mesh0<Group179<Group1<Scene ; -7.80 0.06 -15.73 -7.74 0.84 -15.13 ; MeshLambertMaterial ; false
+yqt 34s   not there now: 180 ; Mesh0<Group181<Group1<Scene ; -7.64 0.04 -15.08 -7.58 0.84 -14.44 ; MeshLambertMaterial ; false
+yqt 34s the key is the same every time
+yqt 34s no errors
