@@ -1,0 +1,2 @@
+palm 11s in
+palm 11s joan ["ask","chocask","palm faces 0.31,0.87,-0.38"]
