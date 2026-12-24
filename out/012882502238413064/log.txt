@@ -1,0 +1,10 @@
+SM_t3 22s visit 1: ready at 10265 ms, pressed 1167 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 12 MB, in the 10 s after 356 MB, longest step 184 ms, over 60: 7, longest task 362
+SM_t3 22s    +127 ms: 64 ms step, sent nothing big
+SM_t3 22s    +1898 ms: 109 ms step, sent nothing big
+SM_t3 22s    +2027 ms: 170 ms step, sent nothing big
+SM_t3 22s    +4059 ms: 93 ms step, sent nothing big
+SM_t3 22s    +4168 ms: 131 ms step, sent nothing big
+SM_t3 22s    +6421 ms: 184 ms step, sent nothing big
+SM_t3 22s    +8479 ms: 176 ms step, sent 2MB 1024x512 HTMLCanvasElement 9ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:34309/js/xmas main.js 199]
+SM_t3 22s    came in, after the press: lisa 2.2, joan 4.3, charli 6.7, karen 8.7
+SM_t3 22s    marks {"photos":6143,"ready":10265,"family":10330,"in-lisa":10334,"in-joan":12741,"in-charli":15031,"in-karen":17315,"in-paul":19411,"in-michael":21589}

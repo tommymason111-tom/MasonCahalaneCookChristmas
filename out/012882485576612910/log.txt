@@ -1,0 +1,21 @@
+sw2 16s left after 1500 ms, 0 in when you left; now a new house: true
+sw2 23s left after 300 ms, 0 in when you left; now a new house: true
+sw2 44s all in: joan, lisa, charli, karen, paul, michael, sophie, jimmy; still to come: 0
+sw2 52s joan map 4096x2048 flipY false: full size same, a quarter same, tiny same
+sw2 52s joan normalMap 4096x2048 flipY false: full size same, a quarter same, tiny same
+sw2 52s lisa map 4096x3072 flipY false: full size same, a quarter same, tiny same
+sw2 52s lisa normalMap 4096x3072 flipY false: full size same, a quarter same, tiny same
+sw2 52s charli map 4096x3072 flipY false: full size same, a quarter same, tiny same
+sw2 52s charli normalMap 4096x3072 flipY false: full size same, a quarter same, tiny same
+sw2 52s karen map 4096x2048 flipY false: full size same, a quarter same, tiny same
+sw2 52s karen normalMap 4096x2048 flipY false: full size same, a quarter same, tiny same
+sw2 52s paul map 4096x3072 flipY false: full size same, a quarter same, tiny same
+sw2 52s paul normalMap 4096x3072 flipY false: full size same, a quarter same, tiny same
+sw2 52s michael map 4096x2048 flipY false: full size same, a quarter same, tiny same
+sw2 52s michael normalMap 4096x2048 flipY false: full size same, a quarter same, tiny same
+sw2 52s sophie map 4096x2048 flipY false: full size same, a quarter same, tiny same
+sw2 52s sophie normalMap 4096x2048 flipY false: full size same, a quarter same, tiny same
+sw2 52s jimmy map 4096x2048 flipY false: full size same, a quarter same, tiny same
+sw2 52s jimmy normalMap 4096x2048 flipY false: full size same, a quarter same, tiny same
+sw2 52s chip errors 0
+sw2 52s no errors
