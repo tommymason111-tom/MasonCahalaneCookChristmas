@@ -67,7 +67,7 @@ export class CopCar {
   into(x, z, ry) { const A = this.all, P = A.park, s = Math.sin(ry), c = Math.cos(ry), hw = PC.W / 2 + 0.05, hl = PC.L / 2 + 0.05; let worst = 0;
     for (let i = 0; i < 8; i++) { const lx = (i < 3 ? -1 : i < 6 ? 1 : 0) * hw, lz = (i < 6 ? (i % 3) - 1 : i === 6 ? 1 : -1) * hl, px = x + lx * c + lz * s, pz = z - lx * s + lz * c; let o = -P.road(px, pz); if (o >= 9 || o <= 0) continue; for (const r of A.roads) { const d = Math.max(r.x0 - px, px - r.x1, r.z0 - pz, pz - r.z1); if (d < o) o = d; } if (o > worst) worst = o; }
     if (A.homely(x, z)) for (const b of A.walls()) { const bx = (b.x0 + b.x1) / 2, bz = (b.z0 + b.z1) / 2, ex = (b.x1 - b.x0) / 2, ez = (b.z1 - b.z0) / 2, dx = bx - x, dz = bz - z, ac = Math.abs(c), as = Math.abs(s), q = Math.min(hw * ac + hl * as + ex - Math.abs(dx), hw * as + hl * ac + ez - Math.abs(dz), hw + ex * ac + ez * as - Math.abs(dx * c - dz * s), hl + ex * as + ez * ac - Math.abs(dx * s + dz * c)); if (q > worst) worst = q; }
-    for (const L of [A.cars, A.driving.cars]) for (const o of L) if (o !== this && o !== A.driving.now && (L !== A.cars || o.on && !(this.shove > 0)) && (o.x - x) ** 2 + (o.z - z) ** 2 < 26) { const d = A.driving.touch(x, z, s, c, hw, hl, o); if (d > worst) worst = d; }
+    for (const L of [A.cars, A.driving.cars]) for (const o of L) if (o !== this && !o.of && o !== A.driving.now && (L !== A.cars || o.on && !(this.shove > 0)) && (o.x - x) ** 2 + (o.z - z) ** 2 < 26) { const d = A.driving.touch(x, z, s, c, hw, hl, o); if (d > worst) worst = d; }
     return worst; }
 
   // ---- where it's going: g { x, z, v: how fast to be going by then, direct: straight at it, stop: pull up this far short (0: don't) }

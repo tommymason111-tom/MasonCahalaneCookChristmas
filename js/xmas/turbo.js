@@ -59,12 +59,15 @@ export class Turbo {
 
   // ---------------------------------------------------------------- a phone: on the dash, turned to you, and a thumb pulls it
   stand() {
-    const p = this.D.g.player, V = new Seat(p, this.car.C), out = Seat.box('btn-sit'), horn = Seat.box('btn-eat'), [, wr] = V.wheel(), FAR = 0.44, m = V.size(FAR); let w, x, y;
-    if (V.up) { w = Math.min(96, V.W * 0.225); const low = (out ? out.top : V.H * 0.66) - 8, h = w * 1.86; x = V.W - 8 - w / 2; y = low - h / 2; }
-    else { w = Math.min(92, V.H * 0.21); const right = Math.min(out ? out.left : V.W, horn ? horn.left : V.W, V.W * 0.88) - 10, h = w * 1.86; x = Math.min(right - w / 2, Math.max(wr + 14, right - 190) + w / 2 + 8); y = V.H * 0.5 + h * 0.42; }
-    const G = this.G, k = w * m / W; G.scale.setScalar(k); V.at(x, y, FAR, G.position);
+    const p = this.D.g.player, V = new Seat(p, this.car), R = V.wheel(), FAR = 0.44, m = V.size(FAR); let w, h, x, y;
+    // (on the dash the other side of the wheel from the sat nav: as low as it'll go without touching the wheel or a button. TALL: the lever sticks up past the top of its plate)
+    if (V.up) { w = clamp(V.W * 0.21, 70, 92); h = w * 1.84; x = V.W - 6 - w / 2; y = V.H * 0.95 - h / 2; } else { w = clamp(V.H * 0.2, 70, 90); h = w * 1.84; x = Math.min(V.W * 0.86, R.right + 12 + w / 2); y = V.H * 0.5 + h * 0.42; }
+    for (let i = 0; i < 160 && !V.clear(x, y, w, h); i++) y -= 4;
+    const G = this.G, k = w * m / W; G.scale.setScalar(k); const X = x, Y = y;
+    for (let i = 0; i < 3; i++) { V.at(x, y, FAR, G.position);
     // (its plate faces you, tipped back just enough to see it's a lever; and 1x is up the screen, 3x is down it)
-    _a.copy(V.eye).sub(G.position).normalize(); _a.y += 0.16; _a.normalize(); _b.set(0, 1, 0).addScaledVector(_a, -_a.y).normalize(); _p.crossVectors(_a, _b); G.quaternion.setFromRotationMatrix(_m.makeBasis(_p, _a, _b)); G.updateMatrixWorld(true);
+    _a.copy(V.eye).sub(G.position).normalize(); _a.y += 0.16; _a.normalize(); _b.set(0, 1, 0).addScaledVector(_a, -_a.y).normalize(); _p.crossVectors(_a, _b); G.quaternion.setFromRotationMatrix(_m.makeBasis(_p, _a, _b)); const [l, t, r, b] = V.round(G, PLATE); x += X - (l + r) / 2; y += Y - (t + b) / 2; }      // (stood so that it's the middle of what you see that's there)
+    G.updateMatrixWorld(true);
   }
   // where each notch's number is on the screen, and whether a finger's on the lever itself
   notch(n) { const c = this.D.g.player.camera; _v.set(0, 0.01, (2 - n) * 0.045 - 0.008).applyMatrix4(this.G.matrixWorld).project(c); return (1 - _v.y) / 2 * innerHeight; }
@@ -72,10 +75,11 @@ export class Turbo {
   listen(on) {
     if (!on) { if (this.ears) { for (const [k, f] of this.ears) document.removeEventListener(k, f, true); this.ears = null; } return; } if (this.ears) return;
     const mine = (e) => this.drag && this.drag.id === e.pointerId, down = (e) => {
-      if (this.drag || !this.car || this.D.g.player.menuLock || !e.target || e.target.tagName !== 'CANVAS') return; this.G.updateWorldMatrix(true, true); const r = this.ray(e).clone(); if (!this.hit(r)) return; e.preventDefault(); e.stopPropagation(); const q = r.clone().applyMatrix4(_m.copy(this.lever.matrixWorld).invert()), knob = !!q.intersectBox(KNOB, _v);
-      this.drag = { id: e.pointerId, y: e.clientY, off: knob ? this.notch(this.n) - e.clientY : 0, knob, moved: false }; this.pull = this.a; }, move = (e) => {
+      if (this.drag || !this.car || this.D.g.player.menuLock || !e.target || e.target.tagName !== 'CANVAS') return; this.G.updateWorldMatrix(true, true); const r = this.ray(e).clone(); if (!this.hit(r)) return; e.preventDefault(); e.stopPropagation(); const q = r.clone().applyMatrix4(_m.copy(this.lever.matrixWorld).invert()), knob = !!q.intersectBox(KNOB, _v), f = r.clone().applyMatrix4(_m.copy(this.G.matrixWorld).invert()), t = -f.origin.y / (f.direction.y || 1e-6), fx = f.origin.x + f.direction.x * t, fz = f.origin.z + f.direction.z * t, num = t > 0 && Math.abs(fx) > 0.017 && Math.abs(fx) < W / 2 + 0.008 && Math.abs(fz + 0.008) < 0.07;      // (num: on one of the numbers, whatever the lever's in front of)
+     
+      this.drag = { id: e.pointerId, y: e.clientY, off: knob ? this.notch(this.n) - e.clientY : 0, knob, num, moved: false }; this.pull = this.a; }, move = (e) => {
       if (!mine(e)) return; e.preventDefault(); e.stopPropagation(); const d = this.drag; if (Math.abs(e.clientY - d.y) > 7) d.moved = true; if (d.moved) this.to(e.clientY + d.off); }, up = (e) => {
-      if (!mine(e)) return; e.preventDefault(); e.stopPropagation(); const d = this.drag; this.drag = null; if (e.type === 'pointercancel' || d.moved) return; if (d.knob) this.next(); else { let b = 1; for (const n of [2, 3]) if (Math.abs(this.notch(n) - e.clientY) < Math.abs(this.notch(b) - e.clientY)) b = n; this.set(b); } };
+      if (!mine(e)) return; e.preventDefault(); e.stopPropagation(); const d = this.drag; this.drag = null; if (e.type === 'pointercancel' || d.moved) return; if (d.knob && !d.num) this.next(); else { let b = 1; for (const n of [2, 3]) if (Math.abs(this.notch(n) - e.clientY) < Math.abs(this.notch(b) - e.clientY)) b = n; this.set(b); } };
     this.ears = [['pointerdown', down], ['pointermove', move], ['pointerup', up], ['pointercancel', up]]; for (const [k, f] of this.ears) document.addEventListener(k, f, true);
   }
   // a finger's pulled it to there, down the screen
@@ -142,4 +146,4 @@ export class Turbo {
     const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noise; s.loop = true; f.type = 'bandpass'; f.Q.value = up ? 7 : 1.2; if (up) { f.frequency.setValueAtTime(700, t + 0.05); f.frequency.exponentialRampToValueAtTime(this.n === 3 ? 5200 : 3400, t + 0.6); g.gain.setValueAtTime(0.0001, t + 0.05); g.gain.exponentialRampToValueAtTime(0.16, t + 0.45); g.gain.exponentialRampToValueAtTime(0.001, t + 0.85); } else { f.frequency.setValueAtTime(3800, t + 0.05); f.frequency.exponentialRampToValueAtTime(900, t + 0.4); g.gain.setValueAtTime(0.13, t + 0.05); g.gain.exponentialRampToValueAtTime(0.001, t + 0.42); } s.connect(f); f.connect(g); g.connect(out); s.start(t + 0.04); s.stop(t + 0.95); }
 }
 const BOXES = [new THREE.Box3(new THREE.Vector3(-W / 2, -0.05, -L / 2), new THREE.Vector3(W / 2, 0.012, L / 2)), new THREE.Box3(new THREE.Vector3(-0.03, 0, -0.1), new THREE.Vector3(0.03, TALL + 0.01, 0.1))];
-const KNOB = new THREE.Box3(new THREE.Vector3(-0.034, DEEP + 0.05, -0.034), new THREE.Vector3(0.034, DEEP + TALL + 0.012, 0.034));      // (the lever's grip, in its own frame)
+const PLATE = [-1, 1].flatMap(a => [-1, 1].map(b => [a * W / 2, 0, b * L / 2])), KNOB = new THREE.Box3(new THREE.Vector3(-0.034, DEEP + 0.05, -0.034), new THREE.Vector3(0.034, DEEP + TALL + 0.012, 0.034));      // (the lever's grip, in its own frame)

@@ -136,6 +136,9 @@ export class Cops {
   blast(point, r, power, kind = 'blast') { if (!this.running) return; for (const c of this.cops) { if (!c.on || c.mode === 'car' || c.gone > 0) continue; const b = c.c.rag.parts.pelvis.body.position, dx = b.x - point.x, dz = b.z - point.z, d = Math.hypot(dx, b.y - point.y, dz); if (d > r) continue; const k = 1 - 0.75 * d / r, l = Math.hypot(dx, dz), a = Math.random() * 6.28; c.hit({ point: null, dir: new THREE.Vector3(l > 0.05 ? dx / l : Math.sin(a), 0.5, l > 0.05 ? dz / l : Math.cos(a)), power: Math.max(kind === 'bounce' ? 0.7 : 0.6, power * k), kind }); }
     for (const c of this.cars) { if (!c.on) continue; const dx = c.x - point.x, dz = c.z - point.z, d = Math.max(0, Math.hypot(dx, dz) - 1.4); if (d > r) continue; const l = Math.hypot(dx, dz) || 1; c.hit({ point, dir: _n.set(dx / l, 0, dz / l), power: power * (1 - 0.8 * d / r), kind }); } }
 
+  // (where their cars are, for the sat nav)
+  about() { const L = this.seenAt || (this.seenAt = []); L.length = 0; for (const c of this.cars) if (c.on && c.mode === 'drive' && (c.crew.length || c.waiting > 0)) L.push(c); return L; }
+
   stop() { this.running = false; for (const c of this.cops) c.off(); for (const c of this.cars) c.off(); const M = this.park && this.park.movers; if (M) M.length = this.driving.now ? Math.min(1, M.length) : 0; }
   dispose() { this.stop(); this.dead = true; this.isReady = false; for (const c of this.cops) c.dispose(); for (const c of this.cars) c.dispose(); this.cops.length = this.cars.length = 0; if (this.kit) this.kit.dispose(); if (this.folk) this.folk.dispose(); this.kit = this.folk = null; }
 }

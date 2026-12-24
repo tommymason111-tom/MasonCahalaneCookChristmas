@@ -2,7 +2,7 @@
 // how far there is to go and how long it'll take. Two places to go: Nan's house (what it's set to) and the clubhouse.
 //
 //   IN A HEADSET    reach out and touch a button with your finger (it clicks, and you feel it); or point at it and pull the trigger
-//   ON A PHONE      a bigger one, on an arm by the wheel where the phone can see it (dashkit.js), in big plain letters; and a small tag in the top corner of the screen. Tap either one: the other place
+//   ON A PHONE      one stood on top of the dash just left of the wheel, where a phone can see it (dashkit.js), in big plain letters; and a small tag in the top corner of the screen. Tap either one: the other place
 //   ON A COMPUTER   click it
 //   THE CHASE       in the secret mode (dream/) it goes dark, red and blue, with the police on the map: hunt(true, { places, police() }) and hunt(false)
 //
@@ -12,7 +12,7 @@ import * as THREE from 'three';
 import PARK from '../levels/parkroads.js';
 import { fxBus } from '../audio.js';
 import { fingerTip } from '../player.js';
-import { phone, Seat, Again } from './dashkit.js';
+import { phone, Seat, Again, dashOf } from './dashkit.js';
 
 // where each car's screen is, in the car's own frame (carsin.py: the picture's middle, how far it leans back and turns to the driver, how big it is)
 export const SCREENS = {
@@ -27,6 +27,7 @@ const DAY = { sand: '#f0e3b0', water: '#a5d3ea', cars: '#cfd3da', building: '#d9
 const NIGHT = { sand: '#3a3222', water: '#0c2036', cars: '#1d2029', building: '#3b2328', land: '#12141b', homes: '#232733', kerb: '#07080b', road: '#454c5e', way0: '#7a0710', way: '#ff2b3a', turn: '#fff', word: '#ffd9d2', halo: 'rgba(8,9,13,0.95)', case: '#07080b', bar: '#b3101c', bar2: '#0f36b8', done: '#12803c', soft: '#ffd9d2', then: '#ffe27a', eta: '#0d0f15', time: '#ff5a4c', on: '#b3101c', ring: '#ff8f86', off: '#1b1e28', rim: '#4a3036', you: '#ffb224', pin: '#ff2b3a' };
 const RATE = 0.22, PACE = 7.5, THERE = 9, LEFT = 32;      // seconds between redraws; metres a second it reckons on; how near is "arrived", and how far off before it sets off again
 const FONT = 'ui-rounded, "SF Pro Rounded", Nunito, Roboto, system-ui, sans-serif', DEG = Math.PI / 180;
+const _o = new THREE.Object3D();
 const _v = new THREE.Vector3(), _m = new THREE.Matrix4(), _ray = new THREE.Ray(), clamp = THREE.MathUtils.clamp;
 // the pictures on it, drawn in a 100 x 100 box with a thick round pen
 const ICON = {
@@ -81,10 +82,15 @@ export class SatNav {
   }
   // ---- a phone's: as big as there's room for between your thumb and the wheel, turned to face you, and drawn as sharp as the phone can show it
   stand() {
-    const p = this.D.g.player, car = this.car, V = new Seat(p, car.C), st = Seat.box('stick'), [wl] = V.wheel(), FAR = 0.415, m = V.size(FAR); let w, h, x, y;
-    if (V.up) { w = Math.min(230, V.W * 0.44); h = w * 1.2; x = 5 + w / 2; y = Math.min(V.H * 0.505 + h / 2, (st ? st.top : V.H * 0.78) - 10 - h / 2); }
-    else { const x0 = (st ? st.right : 156) + 12; w = Math.min(230, V.H * 0.47, Math.max(148, wl - x0 + 24)); h = w * 1.14; x = x0 + w / 2; y = V.H - 8 - h / 2; }
-    const at = V.at(x, y, FAR), dx = at.x - V.eye.x, dy = V.eye.y - at.y, dz = at.z - V.eye.z, S = this.S = { at: at.toArray(), yaw: Math.atan2(dx, dz) / DEG * 0.9, tilt: Math.atan2(dy, Math.hypot(dx, dz)) / DEG * 0.9, w: w * m, h: h * m, off: 0.0006, px: [360, Math.round(360 * h / w)], bare: true };
+    const p = this.D.g.player, car = this.car, V = new Seat(p, car), st = Seat.box('stick'), R = V.wheel(), top = dashOf(car); let w, h, x, y, FAR = 0.80, m;
+    // (on the left of the dashboard: as low as it'll go without touching the wheel or your thumb)
+    if (V.up) { w = clamp(V.W * 0.36, 124, 160); h = w * 0.95; x = 4 + w / 2; } else { const x0 = (st ? st.right : 156) + 8; w = clamp(R.left - x0 - 4, 118, Math.min(160, V.H * 0.4)); h = w * 0.95; x = x0 + w / 2; }
+    y = (V.up ? (st ? st.top : V.H * 0.78) : V.H) - 8 - h / 2; for (let i = 0; i < 120 && !V.clear(x, y, w, h); i++) y -= 4;
+    // stood on top of the dash itself: as far off as it'll go with the whole of it in front of the dash and above it, on a stand that reaches down to it
+    const X = x, Y = y; let S, foot = -1; for (; ; FAR -= 0.03) { m = V.size(FAR); x = X; y = Y; for (let i = 0; i < 3; i++) { const at = V.at(x, y, FAR), dx = at.x - V.eye.x, dy = V.eye.y - at.y, dz = at.z - V.eye.z; S = this.S = { at: at.toArray(), yaw: Math.atan2(dx, dz) / DEG * 0.9, tilt: Math.atan2(dy, Math.hypot(dx, dz)) / DEG * 0.9, w: w * m, h: h * m, off: 0.0006, px: [360, Math.round(360 * h / w)], bare: true };
+        _o.position.set(...S.at); _o.rotation.set(-S.tilt * DEG, Math.PI + S.yaw * DEG, 0, 'YXZ'); const [l, t, r, b] = V.round(_o, [-1, 1].flatMap(a => [-1, 1].map(c => [a * S.w / 2, c * S.h / 2, 0]))); x += X - (l + r) / 2; y += Y - (t + b) / 2; }
+      if (FAR < 0.44) break; let ok = true; for (const a of [-0.5, 0, 0.5]) { _v.set(a * S.w, -S.h / 2 - 0.012, -0.022).applyMatrix4(_o.matrix); for (let k = 1; k > 0.45 && ok; k -= 0.12) { const y = V.eye.y + (_v.y - V.eye.y) * k, z = V.eye.z + (_v.z - V.eye.z) * k; if (top(V.eye.x + (_v.x - V.eye.x) * k, z) > y) ok = false; } } if (ok) break; }
+    { _v.set(0, -S.h * 0.2, -0.05).applyMatrix4(_o.matrix); foot = top(_v.x, _v.z); S.foot = foot > 0.6 && foot < _v.y ? [_v.x, foot, _v.z] : null; }
     this.k = clamp(w * this.D.g.renderer.getPixelRatio() * 1.2 / 360, 1, 3); const cw = Math.round(360 * this.k), ch = Math.round(S.px[1] * this.k); if (this.cv.width !== cw || this.cv.height !== ch) { this.tex.dispose(); this.cv.width = cw; this.cv.height = ch; } this.tex.generateMipmaps = false; this.tex.minFilter = THREE.LinearFilter;
     this.m.geometry.dispose(); this.m.geometry = rounded(S.w, S.h, S.w * 0.022); this.m.rotation.set(-S.tilt * DEG, Math.PI + S.yaw * DEG, 0, 'YXZ'); this.m.position.set(...S.at).addScaledVector(_v.set(0, 0, 1).applyEuler(this.m.rotation), S.off);
     this.drop(); this.case = portable(S); car.body.add(this.case); if (car.unit) car.unit.visible = false; this.lay = bigLayout(...S.px); this.dirty = true;
@@ -180,8 +186,8 @@ export class SatNav {
     const g = this.g, K = this.C, P = this.place; g.fillStyle = K.case; g.fillRect(0, 0, W, H); this.chart(L.map);
     { const [x, y, w, h] = L.top, again = this.again && !this.here, wide = w - 24; g.fillStyle = bar; g.fillRect(x, y, w, h); if (again) this.text('Finding the way…', W / 2, y + h / 2, 36, '#fff', wide, 'center'); else {
       this.icon(N.icon, x + 46, y + 42, 62, '#fff', 14); if (N.dist) { this.text(N.dist, x + 92, y + 44, 56, '#fff', N.then ? 176 : w - 104, 'left', 900); if (N.then) { g.fillStyle = 'rgba(0,0,0,0.28)'; g.beginPath(); g.roundRect(x + w - 74, y + 12, 62, 60, 12); g.fill(); this.icon(N.then, x + w - 43, y + 42, 42, K.then, 15); } } else this.text(N.does, x + 92, y + 44, 44, '#fff', w - 104, 'left', 900);
-      this.text(N.road || N.does, W / 2, y + h - 25, 34, '#fff', wide, 'center'); } }
-    { const [x, y, w, h] = L.eta, m = y + h / 2 + 1, down = this.press_ >= 0; g.fillStyle = down ? '#ffd84a' : K.eta; g.fillRect(x, y, w, h); const c = down ? '#10151d' : '#fff'; this.icon(P.icon, x + 29, m, 34, c, 12); const r = this.here ? 0 : 104; this.text(P.name, x + 54, m, 31, c, w - 66 - r); if (r) this.text(N.left, x + w - 12, m, 29, down ? c : K.time, r - 8, 'right'); }
+      this.text(N.road || N.does, W / 2, y + h - 25, 38, '#fff', wide, 'center'); } }
+    { const [x, y, w, h] = L.eta, m = y + h / 2 + 1, down = this.press_ >= 0; g.fillStyle = down ? '#ffd84a' : K.eta; g.fillRect(x, y, w, h); const c = down ? '#10151d' : '#fff'; this.icon(P.icon, x + 29, m, 34, c, 12); const r = this.here ? 0 : 104; this.text(P.name, x + 54, m, 34, c, w - 66 - r); if (r) this.text(N.left, x + w - 12, m, 32, down ? c : K.time, r - 8, 'right'); }
   }
   // the roads round you as if you were looking down on them from just behind, the way you're going at the top
   chart([X, Y, W, H]) {
@@ -243,9 +249,12 @@ function portable(S) {
   const slab = (w, h, r, d, bev) => { const s = new THREE.Shape(), x = w / 2 - bev, y = h / 2 - bev; s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.quadraticCurveTo(x, -y, x, -y + r); s.lineTo(x, y - r); s.quadraticCurveTo(x, y, x - r, y); s.lineTo(-x + r, y); s.quadraticCurveTo(-x, y, -x, y - r); s.lineTo(-x, -y + r); s.quadraticCurveTo(-x, -y, -x + r, -y); return new THREE.ExtrudeGeometry(s, { depth: d - bev * 2, bevelEnabled: true, bevelSize: bev, bevelThickness: bev, bevelSegments: 4, curveSegments: 8 }); };
   add(slab(S.w + 0.02, S.h + 0.02, 0.009, 0.016, 0.0035), 0x17191c, 0, 0, -0.0165); add(slab(S.w + 0.0215, S.h + 0.0215, 0.0095, 0.0032, 0.0012), 0x80868d, 0, 0, -0.0112); add(rounded(S.w + 0.0085, S.h + 0.0085, 0.005), 0x050607, 0, 0, 0.00005);      // (its case, the silver band round it, the glass)
   { const b = slab(0.026, 0.0045, 0.0018, 0.004, 0.0008); b.rotateX(-Math.PI / 2); add(b, 0x2a2d31, S.w / 2 - 0.03, S.h / 2 + 0.0098, -0.006); } for (const i of [-1, 0, 1]) add(new THREE.CylinderGeometry(0.0011, 0.0011, 0.001, 10), 0x0a0b0c, -S.w / 2 + 0.03 + i * 0.004, S.h / 2 + 0.0101, -0.0085);      // (its on and off, its speaker)
-  // the arm behind it, down to a round foot on the dash
+  // the arm behind it, down to a round foot on the dash (a phone's: a stand of its own, off the back of it down to wherever the top of the dash is)
+  if (S.foot) { _o.position.set(...S.at); _o.rotation.set(-S.tilt * DEG, Math.PI + S.yaw * DEG, 0, 'YXZ'); _o.updateMatrix(); const M = _o.matrix.clone().invert(), at = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(M), [fx, fy, fz] = S.foot, up = new THREE.Quaternion().setFromRotationMatrix(M), put = (g, col, y) => { g.applyQuaternion(up); const p = at(fx, y, fz); add(g, col, p.x, p.y, p.z); };
+    const back = new THREE.Vector3(0, -S.h * 0.1, -0.018), ball = new THREE.SphereGeometry(0.014, 18, 12); add(ball, 0x24272b, 0, -S.h * 0.1, -0.024); add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([back, back.clone().add(new THREE.Vector3(0, -0.008, -0.026)), at(fx, fy + 0.03, fz), at(fx, fy + 0.006, fz)]), 18, 0.0095, 12), 0x1d2023); put(new THREE.CylinderGeometry(0.030, 0.038, 0.012, 36), 0x1d2023, fy + 0.008); put(new THREE.CylinderGeometry(0.0395, 0.0395, 0.003, 36), 0x3a3e44, fy + 0.0025); }
+  else {
   add(new THREE.SphereGeometry(0.0105, 18, 12), 0x24272b, 0, -0.006, -0.024); const T = -S.tilt * DEG, arm = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([new THREE.Vector3(0, -0.006, -0.026), new THREE.Vector3(0, -0.018, -0.043), new THREE.Vector3(0, -0.042, -0.05), new THREE.Vector3(0, -0.066, -0.05)]), 14, 0.0062, 10); add(arm, 0x1d2023);
-  { const f = new THREE.CylinderGeometry(0.021, 0.0275, 0.009, 32); f.rotateX(-T); add(f, 0x1d2023, 0, -0.069, -0.05); const q = new THREE.CylinderGeometry(0.0285, 0.0285, 0.0022, 32); q.rotateX(-T); add(q, 0x3a3e44, 0, -0.0742, -0.0487); }
+  { const f = new THREE.CylinderGeometry(0.021, 0.0275, 0.009, 32); f.rotateX(-T); add(f, 0x1d2023, 0, -0.069, -0.05); const q = new THREE.CylinderGeometry(0.0285, 0.0285, 0.0022, 32); q.rotateX(-T); add(q, 0x3a3e44, 0, -0.0742, -0.0487); } }
   // its lead, away down the dash
   if (!S.bare) add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-0.052, -S.h / 2 - 0.006, -0.0085], [-0.054, -S.h / 2 - 0.018, -0.012], [-0.05, -S.h / 2 - 0.036, -0.012], [-0.046, -S.h / 2 - 0.075, 0.0], [-0.05, -S.h / 2 - 0.13, 0.004], [-0.04, -S.h / 2 - 0.19, -0.006]].map(p => new THREE.Vector3(...p))), 40, 0.0017, 7), 0x101113); if (!S.bare) add(new THREE.BoxGeometry(0.0085, 0.011, 0.0065), 0x101113, -0.052, -S.h / 2 - 0.0135, -0.0085);
   let n = 0; for (const g of parts) n += g.attributes.position.count; const P = new Float32Array(n * 3), Q = new Float32Array(n * 3), C = new Float32Array(n * 3); let o = 0; for (const g of parts) { P.set(g.attributes.position.array, o); Q.set(g.attributes.normal.array, o); C.set(g.attributes.color.array, o); o += g.attributes.position.count * 3; g.dispose(); }

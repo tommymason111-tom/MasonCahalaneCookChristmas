@@ -140,7 +140,7 @@ export class Driving {
       car.v = 0; this.now = null; p.drive = null; p.seat = null; p.seatAnim = null; p.sitY = 0; const yaw = car.ry + Math.PI, fl = this.g.room.floorAt ? this.g.room.floorAt(at.x, at.z) || 0 : 0;
       if (p.flatMode) { p.flatYaw = turnTo(yaw - this.was.yaw); p.flatPitch = -0.1; if (p.flatGrip) p.flatGrip.visible = true; } p.rig.rotation.set(0, this.g.renderer.xr.isPresenting ? p.rig.rotation.y : this.was.yaw, 0); p.rig.position.y = this.was.y + fl; p.floorY = fl; p.handsOff = false;
       p.rig.updateMatrixWorld(true); p.camera.getWorldPosition(_v); p.rig.position.x += at.x - _v.x; p.rig.position.z += at.z - _v.z; p.rig.updateMatrixWorld(true); p.resetHandHistory && p.resetHandHistory();
-      this.nav.out(); this.turbo.out(); this.wheel.out(); this.leave(car); this.snd.stop(); this.door(); this.o.onChange && this.o.onChange(false); if (far) this.say(car.stolen ? 'Put back where it was' : 'Parked back at Nan\'s'); });
+      this.nav.out(); this.turbo.out(); this.wheel.out(); this.leave(car); this.snd.stop(); this.door(); this.o.onChange && this.o.onChange(false); if (far) this.say(car.stolen || car.police ? 'Put back where it was' : 'Parked back at Nan\'s'); });
   }
   // out this instant, whatever it's doing (the game's started again, you're being put somewhere else): home: the cars go back where they live, too
   // (so far up the road you couldn't walk back to it: parked where it lives, and you by it, as when you get out)
@@ -172,7 +172,7 @@ export class Driving {
   // ---------------------------------------------------------------- each picture
   // (player.js: the headset's walking stick, while you're driving)
   stick(x, y) { this.inp.x = x; this.inp.y = y; }
-  horn() { const c = this.now; if (!c || this.t - (this.hornT || -9) < 0.25) return; this.hornT = this.t; this.snd.horn(c.id); for (const h of this.g.player.hands) h.pulse && h.pulse(0.3, 60); this.o.onHorn && this.o.onHorn(c); }
+  horn() { const c = this.now; if (!c || this.t - (this.hornT || -9) < 0.25) return; this.hornT = this.t; if (!(c.horn && c.horn() === true)) this.snd.horn(c.id); for (const h of this.g.player.hands) h.pulse && h.pulse(0.3, 60); this.o.onHorn && this.o.onHorn(c); }
   place(xr, first = false) {
     const c = this.now, p = this.g.player, R = p.rig; _w.set(...c.C.eye).applyMatrix4(c.group.matrixWorld); p.seat.x = c.x; p.seat.z = c.z; p.seat.yaw = c.ry;
     if (!xr) { R.rotation.set(-c.tip || 0, c.ry + Math.PI, -c.lean || 0, 'YXZ'); R.position.copy(_w).sub(_v.set(0, p.eyeH ?? 1.6, 0).applyQuaternion(R.quaternion)); if (first) { p.flatYaw = 0; p.flatPitch = p.camera.aspect < 1 ? -0.2 : -0.1; } if (p.flatGrip) p.flatGrip.visible = false; R.updateMatrixWorld(true); return; }
