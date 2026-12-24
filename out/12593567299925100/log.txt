@@ -1,0 +1,13 @@
+nv_b_t 28s 1 places: Nan's house 3,12; 3 roads; the widest car 1.90 x 5.09 m; cars at captur 5.0,3.5 ecosport -4.0,10.0 juke 10.3,10.0 bmw -9.4,10.0
+nv_b_t 28s NOT clear: LINES to Nan's house: 2 of 6 cross something: house by 3.3,6.8 0.47 m in, 3.0 m of it
+nv_b_t 28s NOT enough room: DOOR at Nan's house: car by 12.3,12.1 0.74 m in, 5.5 m of it; house by 3.3,6.8 1.31 m in, 1.5 m of it
+nv_b_t 31s ok DRIVE to Nan's house from -80,12: 83 m in 7 s, longest stood still 0.1 s, stopped at 7.0,12.1
+nv_b_t 32s ok DRIVE to Nan's house from 84,12: 81 m in 7 s, longest stood still 0.1 s, stopped at 0.9,12.1
+nv_b_t 32s ok DRIVE to Nan's house from -58,12: 61 m in 6 s, longest stood still 0.1 s, stopped at 7.1,12.1
+nv_b_t 33s ok DRIVE to Nan's house from 62,12: 59 m in 5 s, longest stood still 0.1 s, stopped at 0.7,12.1
+nv_b_t 34s ok DRIVE to Nan's house from -69,12: 72 m in 6 s, longest stood still 0.1 s, stopped at 5.5,12.1
+nv_b_t 35s ok DRIVE to Nan's house from -80,12: 83 m in 7 s, longest stood still 0.1 s, stopped at 7.0,12.1
+nv_b_t 36s ok DRIVE to Nan's house from 84,12: 81 m in 7 s, longest stood still 0.1 s, stopped at 0.9,12.1
+nv_b_t 37s ok DRIVE to Nan's house from -58,12: 61 m in 6 s, longest stood still 0.1 s, stopped at 7.1,12.1
+nv_b_t 37s NAVCLEAR NOT RIGHT: 2 things (tewkes)
+nv_b_t 37s no errors
