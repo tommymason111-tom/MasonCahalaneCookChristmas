@@ -16,7 +16,7 @@ import { shapeOf } from '../../levels/carshape.js';
 import { Car, CARS } from '../drive.js';
 
 // where they stand (metres, the park's own map), and which way they face
-export const SPOTS = [];
+export const SPOTS = [{ x: 17.2, z: 4.6, ry: 0 }, { x: -28, z: -22.6, ry: Math.PI }, { x: -123.6, z: 27.6, ry: -0.187 }, { x: -254.3, z: 70.46, ry: 1.384 }, { x: -254.53, z: 71.69, ry: 1.384 }];      // (next door's drive, one behind, one down towards the clubhouse; and two by the terrace's way in)
 const QUICK = 1.5, TOP = 3.22, SEEN = 75, SHADOW = 26, PIVOT = [0, 0.375, 0.375], LEAN = 20 * Math.PI / 180, FRONT = { x: 0.225, r: 0.127 }, REAR = { x: 0.245, r: 0.150 };      // (QUICK, TOP: how many times a car's ordinary flat out, 13.4 metres a second. The rest: the model's own measurements)
 CARS.scooter = { who: 'nobody', own: 'THE SCOOTER', hop: 'HOP ON', word: 'RIDE', L: 1.46, W: 0.64, H: 1.1, front: 0.46, rear: -0.38, track: 0.235, r: REAR.r, eye: [0, 1.31, -0.17], steer: [0, 0.88, 0.19], kg: 260, bonnet: 0.5 };
 // (how high it is all along, so what's dropped on it lies on it: the floor, the front, the seat and its back. One row every 5 cm, from the back; a number every 10 cm out)
