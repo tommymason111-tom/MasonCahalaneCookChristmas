@@ -1,0 +1,2 @@
+RIDE 23s ready true cops true in 11670 ms
+RIDE 23s {"NS":[],"cars":[["captur",-12.1,3.9],["ecosport",-3.7,8.6],["juke",4.7,8.6]]}
