@@ -1,2 +1,18 @@
 bingoph 16s SAYS sharper: strips could not be checked
 bingoph 28s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":13187}
+bingoph 72s 
+word null
+tap true word null
+state play against Clive
+a wrong one false true
+a late one true
+over: won false after 19 calls 64 s; a line at 17 dabs 7 paints 29
+65 Old age pension / 38 Christmas cake / 72 Six dozen / 22 Two little ducks / 7 Lucky seven / 9 Doctor's orders / 73 Queen bee / 34 Ask for more / 59 Brighton line / 48 Four dozen / 71 Bang on the drum / 62 Tickety-boo
+again play 0
+a thousand games: won 640 calls each 21.6 about 71 s
+lost over false
+walked off poster false
+reset poster false
+left 0
+bingoph 72s errors 0
+bingoph 72s PROBLEMS 1 warning sharper: strips could not be checked
