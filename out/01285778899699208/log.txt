@@ -1,0 +1,12 @@
+QO_s2 23s visit 1: ready at 11190 ms, pressed 1021 ms on, everybody in at NaN (from the press), sent before ready 618 MB, between ready and the press 33 MB, in the 10 s after 96 MB, longest step 295 ms, over 60: 9, longest task 481
+QO_s2 23s    +64 ms: 72 ms step, sent nothing big
+QO_s2 23s    +1839 ms: 295 ms step, sent 48MB 4096x3072 ImageBitmap 92ms, 48MB 4096x3072 ImageBitmap 73ms [WebGLShadowMap.base quality.js 502 < sm.render quality.js 508 < Look.render look.js 142 < Object.frame main.js 984 | Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:42457/js/xmas main.js 199]
+QO_s2 23s    +2207 ms: 180 ms step, sent nothing big
+QO_s2 23s    +4537 ms: 81 ms step, sent nothing big
+QO_s2 23s    +4671 ms: 218 ms step, sent nothing big
+QO_s2 23s    +7112 ms: 82 ms step, sent nothing big
+QO_s2 23s    +7274 ms: 137 ms step, sent nothing big
+QO_s2 23s    +9280 ms: 64 ms step, sent nothing big
+QO_s2 23s    +9420 ms: 92 ms step, sent nothing big
+QO_s2 23s    came in, after the press: lisa 2.2, joan 4.7, charli 7.4, karen 9.5
+QO_s2 23s    marks {"photos":7052,"ready":11190,"family":11413,"in-lisa":11415,"in-joan":14379,"in-charli":16840,"in-karen":19482,"in-paul":21623}

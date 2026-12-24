@@ -1,0 +1,30 @@
+QM_t1 19s visit 1: ready at 7431 ms, pressed 1046 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 12 MB, in the 10 s after 452 MB, longest step 148 ms, over 60: 8, longest task 479
+QM_t1 19s    +1726 ms: 119 ms step, sent nothing big
+QM_t1 19s    +1885 ms: 148 ms step, sent nothing big
+QM_t1 19s    +3517 ms: 77 ms step, sent nothing big
+QM_t1 19s    +3865 ms: 120 ms step, sent nothing big
+QM_t1 19s    +5559 ms: 112 ms step, sent nothing big
+QM_t1 19s    +7280 ms: 108 ms step, sent nothing big
+QM_t1 19s    +9048 ms: 91 ms step, sent nothing big
+QM_t1 19s    +9152 ms: 105 ms step, sent nothing big
+QM_t1 19s    came in, after the press: lisa 2.0, joan 3.9, charli 5.7, karen 7.3, paul 9.3
+QM_t1 19s    marks {"photos":4348,"ready":7431,"family":7508,"in-lisa":7509,"in-joan":9603,"in-charli":11805,"in-karen":13588,"in-paul":15174,"in-michael":16946,"in-sophie":18645}
+QM_t1 39s visit 2: ready at 8140 ms, pressed 1066 ms on, everybody in at 10238 (from the press), sent before ready 554 MB, between ready and the press 172 MB, in the 10 s after 550 MB, longest step 169 ms, over 60: 7, longest task 386
+QM_t1 39s    +11 ms: 127 ms step, sent nothing big
+QM_t1 39s    +407 ms: 72 ms step, sent nothing big
+QM_t1 39s    +2655 ms: 65 ms step, sent nothing big
+QM_t1 39s    +3014 ms: 169 ms step, sent nothing big
+QM_t1 39s    +3864 ms: 70 ms step, sent nothing big
+QM_t1 39s    +3952 ms: 150 ms step, sent nothing big
+QM_t1 39s    +5943 ms: 88 ms step, sent nothing big
+QM_t1 39s    came in, after the press: lisa -0.3, joan 0.0, charli 1.1, karen 1.8, paul 2.6, michael 3.2, sophie 4.0, jimmy 6.0
+QM_t1 59s visit 3: ready at 9066 ms, pressed 1016 ms on, everybody in at 4747 (from the press), sent before ready 554 MB, between ready and the press 108 MB, in the 10 s after 678 MB, longest step 153 ms, over 60: 6, longest task 186
+QM_t1 59s    +59 ms: 153 ms step, sent nothing big
+QM_t1 59s    +6091 ms: 68 ms step, sent nothing big
+QM_t1 59s    +6383 ms: 68 ms step, sent nothing big
+QM_t1 59s    +6466 ms: 80 ms step, sent nothing big
+QM_t1 59s    +6666 ms: 62 ms step, sent nothing big
+QM_t1 59s    +6751 ms: 82 ms step, sent nothing big
+QM_t1 59s    came in, after the press: lisa -0.0, joan 0.6, charli 1.1, karen 1.4, paul 1.9, michael 2.2, sophie 2.6, jimmy 2.8
+QM_t1 59s    marks {"photos":5705,"ready":9066,"family":9160,"in-lisa":9161,"in-joan":9400,"in-charli":9970,"in-karen":10362,"in-paul":10479,"in-michael":10589,"in-sophie":10681,"in-jimmy":10810,"photos-late":12876,"details":14808,"all-in":14829}
+QM_t1 59s PROBLEMS 15 warning [.WebGL-0x1954003c3600] GL_INVALID_VALUE: glTexSubImage2DRobustANGLE: Offset overflows texture dimensions.
