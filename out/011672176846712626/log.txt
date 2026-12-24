@@ -1,0 +1,10 @@
+Piphone 11s by it {"act":"🍺 PULL A PINT","pad":false,"card":"","tilt":null,"pull":null,"tap":null,"held":null,"eat":"EAT","handles":23}
+Piphone 20s pressed {"act":"","pad":true,"card":"Press and hold the tilted glass / It tilts the glass and pulls the handle.","beer":0,"foam":0,"tilt":0,"pull":0,"tap":"ale","held":null,"eat":"EAT","handles":23}
+Piphone 24s pad {"x":48,"y":385,"width":334,"height":96}
+Piphone 25s tilted {"act":"","pad":true,"card":"That's it. Keep holding... / When it's over half full, slide across.","beer":0.32,"foam":0.03,"tilt":47,"pull":1,"tap":"ale","held":null,"eat":"EAT","handles":23}
+Piphone 28s straight {"act":"","pad":true,"card":"Lovely head on that. Keep going... / ","beer":0.74,"foam":0.13,"tilt":0,"pull":1,"tap":"ale","held":null,"eat":"EAT","handles":23}
+Piphone 29s full {"act":"","pad":true,"card":"Let go! It's full / ","beer":0.8,"foam":0.17,"tilt":0,"pull":1,"tap":"ale","held":null,"eat":"EAT","handles":23}
+Piphone 30s let go {"act":"DRINK IT","pad":false,"card":"The perfect pint! / DRINK it, or go up to somebody and give it to them.","beer":0.82,"foam":0.17,"tilt":null,"pull":null,"tap":null,"held":"bar_w36","done":"Pint of ale","eat":"GIVE","handles":23}
+Piphone 32s two sips [[0,1]]
+Piphone 35s drunk {"act":"🍺 PULL A PINT","pad":false,"card":"","tilt":null,"pull":null,"tap":null,"held":null,"eat":"EAT","handles":23} {"left":0,"live":0}
+Piphone 35s PROBLEMS 1 warning sharper: strips could not be checked
