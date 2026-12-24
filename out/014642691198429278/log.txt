@@ -1,0 +1,6 @@
+tall 20s tall things 280 run and jumped at 1830 times {"club":133,"home":18,"garden":7,"house":122}
+tall 20s jolt tall [0.34,-232.1,102.11,-231.76,102.08,"jump 0.57","floor 0.00","at a club 2.32","","",[["club","",2.2,0.22],["club","",1.6,0.34],["club","",1.6,0.34],["club","",2.32,0.22]]]
+tall 20s jolt tall [0.22,-267.24,181.97,-267.1,182.14,"jump 0.53","floor 0.00","at a club 1.75","","",[["club","",1.75,0.18],["club","",3.3,0.21]]]
+tall 20s tall worst {"side":0.337,"up":0.111,"at":["-7.2","-5.3","0.00","0.00","-0.111"],"sat":["-231.76","102.08","0.57","0.00","at a club 2.32"]}
+tall 20s finished tall
+tall 20s no errors
