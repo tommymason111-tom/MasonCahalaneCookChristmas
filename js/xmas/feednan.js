@@ -356,8 +356,9 @@ export function rescueFood(game, dt) {
   const s = game.__nhRescue || (game.__nhRescue = { t: 2 }); if ((s.t -= dt) > 0) return 0; s.t = 2;
   const items = game.items, room = game.room; if (!room.spawns || !room.spawns.length) return 0;
   let n = 0;
-  for (let i = items.items.length - 1; i >= 0; i--) { const it = items.items[i]; if (it.dead || it.heldBy || !it.resting || it.def.prop || game.teddy && game.teddy.play.F.keeps(it)) continue;      // (Teddy's fetching it)
+  for (let i = items.items.length - 1; i >= 0; i--) { const it = items.items[i]; if (it.dead || it.heldBy || !it.resting || it.def.prop || it.tiny || game.teddy && game.teddy.play.F.keeps(it)) continue;      // (Teddy's fetching it)
     if (room.park && room.park.club && room.park.club.near && room.park.club.inside(it.pos.x, it.pos.z)) continue;      // (in the clubhouse, with you there: it stays where it landed till you've gone)
+    if (room.park && room.park.pool && room.park.pool.keeps(it.pos.x, it.pos.z)) continue;      // (on the bottom of the pool with the plug out)
     // put on a spot that turned out not to hold anything (it fell through to the floor): that spot's dropped, and it's put elsewhere
     if (it.nhFromY != null && it.age < 10 && !it.thrownByPlayer && it.pos.y < it.nhFromY - 0.3) { const sp = room.spawns, k = it.nhSpot ? sp.indexOf(it.nhSpot) : -1; if (k >= 0 && sp.length > 6) sp.splice(k, 1); it.nhFromY = null;
       const type = it.type; items.remove(it); items.spawn(type, items.freeSpawn()); n++; continue; }
@@ -531,7 +532,7 @@ body.nh-do #nh-act { bottom: max(36px, calc(env(safe-area-inset-bottom) + 14px))
 body.nh-job #btn-jump { right: max(132px, calc(env(safe-area-inset-right) + 108px)); bottom: max(210px, calc(env(safe-area-inset-bottom) + 196px)); } body.nh-job:not(.ui-drive) #btn-sit { bottom: max(210px, calc(env(safe-area-inset-bottom) + 206px)); }
 body.nh-do #btn-jump, body.nh-job #btn-zoom, body.nh-do #btn-zoom, body.nh-do #btn-grab, body.nh-do #btn-eat, body.nh-do #btn-throw, body.nh-do #btn-sit, body.nh-do:not(.nh-roam) #btn-sprint { display: none !important; }
 /* (a phone on its side: the words keep to the left, so whoever's talking to you is clear of them) */
-@media (orientation: landscape) and (max-height: 540px) { #nh-gps, #nh-want, #nh-gps.mini + #nh-want + #nh-dzb, #nh-dzb { width: min(440px, calc(50% - 92px - env(safe-area-inset-left))); } }
+@media (orientation: landscape) and (max-height: 540px) { body.nh-job #btn-jump { right: max(226px, calc(env(safe-area-inset-right) + 202px)); bottom: max(18px, env(safe-area-inset-bottom)); } #nh-gps, #nh-want, #nh-gps.mini + #nh-want + #nh-dzb, #nh-dzb { width: min(440px, calc(50% - 92px - env(safe-area-inset-left))); } }
 @media (orientation: landscape) and (max-height: 380px) { #nh-gps:not(.mini):has(~ #nh-dzb:not([hidden])) .l3 { display: none; } }
 @keyframes nhpulse { 50% { transform: scale(1.05); } }
 @keyframes nhup { from { transform: translateY(0) scale(0.6); opacity: 1; } to { transform: translateY(-120px) scale(1.2); opacity: 0; } }
@@ -873,6 +874,7 @@ export class Hangry {
       if (h.v > 0.001) this.pickWant();
       return true;
     }
+    if (g.tubs && g.tubs.radar.nanHas(it, this)) return true;      // (any chocolate's welcome: chocradar.js)
     // the wrong thing: crosser, and she gives it back
     h.v = Math.min(1, h.v + T.wrongUp); this.wrong++;
     this.letGo(it); it.nhNo = this.age + 2.5; it.thrownByPlayer = false; it.resting = false; it.heldBy = null;

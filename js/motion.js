@@ -391,6 +391,7 @@ export class Motion {
     }
     if (k === 'wave' || k === 'cheers' || k === 'clap' || k === 'selfie' || k === 'hug' || k === 'cuddle' || this.happyT > 0) smile = Math.max(smile, 0.7);
     if (h && h.d.smile) smile = Math.max(smile, h.d.smile * Math.min(1, u * 6, (1 - u) * 6));
+    if (h && h.shr) shr += h.shr;      // (gestures.js: a shrug)
     if (k === 'sigh') { smile = 0; shr -= 0.06 * Math.sin(Math.PI * clamp((u - 0.4) / 0.55, 0, 1)); }
     // (Nan's face with her hunger, kindly: a warm smile while she's content, just a little one when she's peckish, none once
     //  she's hangry till she's had something, and her shoulders a touch up and tight with it; her happy moves smile)

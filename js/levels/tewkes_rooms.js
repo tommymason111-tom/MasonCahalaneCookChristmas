@@ -182,7 +182,8 @@ export async function buildRooms(C, H) {
   const ST = { x: RS.x + 0.12, z: RS.z - RS.len / 2 - 0.207 };      // (between the sofa's arm and the little wall, not in either)
   instead(k, 'tl-wine-table', [ST.x, 0, ST.z, 0, { k: [0.94, 1, 0.94] }], () => { k.cyl(0.19, 0.19, 0.03, ST.x, 0.58, ST.z, MAHOG, 18, { collide: true }); k.cyl(0.025, 0.035, 0.56, ST.x, 0.29, ST.z, MAHOG, 8); k.cyl(0.15, 0.17, 0.03, ST.x, 0.015, ST.z, MAHOG, 12); }); k.blockers.push({ x0: ST.x - 0.19, x1: ST.x + 0.19, z0: ST.z - 0.19, z1: ST.z + 0.19, y1: 0.6, soft: true });
   const stash = { x: ST.x - 0.02, y: 0.69, z: ST.z + 0.03 };
-  if (!stand(k, 'heroes', stash.x + 0.03, 0.595, stash.z, 0.5, { k: 0.84 })) { const tin = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.09, 24, 1, true), new THREE.MeshLambertMaterial({ map: TX.tinTex() })); await step(); tin.position.set(stash.x, 0.64, stash.z); tin.rotation.y = -0.8; C.scene.add(tin);
+  if (has('heroes')) stash.tin = { dx: 0.033, top: 0.595, ry: 0.5, k: 0.84 };      // (it opens: xmas/choctub.js stands it there)
+  else { const tin = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.09, 24, 1, true), new THREE.MeshLambertMaterial({ map: TX.tinTex() })); await step(); tin.position.set(stash.x, 0.64, stash.z); tin.rotation.y = -0.8; C.scene.add(tin);
     k.cyl(0.103, 0.103, 0.015, stash.x, 0.69, stash.z, 0x5a1a8a, 24); k.cyl(0.07, 0.07, 0.004, stash.x, 0.699, stash.z, 0xd4af37, 18); }
   await step();
   k.label("NAN'S CHOCOLATE. NOT YOURS. NOT EVEN AT CHRISTMAS.", 0.12, 0.085, [ST.x + 0.05, 0.6, ST.z - 0.08], [-PI / 2, 0, 0.9], { bg: '#fffbe8', fg: '#1a3aa8', border: null, size: 48 }); await step();
@@ -514,7 +515,7 @@ export async function buildRooms(C, H) {
     // coat hooks by the front door, the shoe cabinet with the post on it, a mirror, the doormat
     instead(k, 'tl-coats', [x0 + 0.1 / 1.1, 0.74, -0.5, PI / 2], () => { k.box(0.025, 0.08, 0.6, x0 + 0.012, 1.72, -0.5, 0xd8d8d0); const COATS = [0x1a2a4a, 0x6a3a1a, 0x2a2a2a, 0x7a1a2a];
     COATS.forEach((col, i) => { const z = -0.74 + i * 0.16, L = 0.8 + (i % 2) * 0.12; const g = new THREE.CylinderGeometry(0.07, 0.13, L, 8); g.scale(0.7, 1, 1.2); k.parts.push(part(g, col, [x0 + 0.1, 1.66 - L / 2, z])); k.parts.push(part(sph(0.06, 8, 6), col, [x0 + 0.09, 1.68, z], [0, 0, 0], [1, 0.8, 1.3])); }); });
-    k.blockers.push({ x0, x1: x0 + 0.24, z0: -0.84, z1: -0.22, y1: 1.8, hard: true });      // (the coats: you don't walk, or look, through them)
+    k.blockers.push({ x0, x1: x0 + 0.24, z0: -0.84, z1: -0.22, y1: 1.8, hard: true }); out.coats = [{ x: x0 + 0.24, z: -0.53, nx: 1, nz: 0, w: 0.66, d: 0.24, y0: 0.72, y1: 1.72 }];      // (the coats: you don't walk, or look, through them... mostly: extras/wardrobe.js)
     { const cx = x1 - 0.26, cz = -0.62, F = frame(k, cx, cz, -PI / 2), OAKC = 0x6a4a2a, FAB = 0xc8bca8; await step();
       fixed('furniture', 'the hall stool', 4, () => {                      // the padded hall stool: sit on it to put your shoes on
       instead(k, 'tl-stool', [cx, 0, cz, -PI / 2], () => { for (const [lx, lz] of [[-0.24, -0.15], [0.24, -0.15], [-0.24, 0.15], [0.24, 0.15]]) { F.cy(0.022, 0.016, 0.16, lx, 0.08, lz, OAKC, 8); F.ball(0.025, lx, 0.16, lz, OAKC); }
@@ -741,7 +742,7 @@ export async function buildRooms(C, H) {
     { x: -2.2, z: -7.2, yaw: -PI / 2, pose: 'phone' }, { x: 0.0, z: -1.5, yaw: PI, pose: 'chat' }, { x: -1.6, z: -12.0, yaw: PI, pose: 'phone' }, { x: 0.0, z: 2.3, yaw: 0, pose: 'phone' },
     { x: 2.2, z: -4.4, yaw: PI / 2, pose: 'chat' }, { x: -6.4, z: -13.6, yaw: 0, pose: 'drink' },
   ];
-  return { noDetail: [out.fridgeBox, out.drinksBox, out.sideboardTop].filter(Boolean), curtains: out.curtains || [], kettleMesh: out.kettleMesh, sinkTap: out.sinkTap, coffee: out.coffee, update: (dt) => { if (out.clockTick && (out._ct = (out._ct || 0) + dt) > 0.25) { out._ct = 0; out.clockTick(); } }, doors: out.doors || [], fixedSpawns: out.fixedSpawns || [], quizSeats, STAND, tv: { x: scr.x, y: scr.y, z: scr.z, ry: 0, w: TVW, h: TVH }, dinnerSeats, table: TB, kitchen: { kettle, fridge: out.fridge, counter }, stash, tree: TREE, drinks: out.drinksAt, activities, fire: { x: BX, z: FZ } };
+  return { noDetail: [out.fridgeBox, out.drinksBox, out.sideboardTop].filter(Boolean), curtains: out.curtains || [], kettleMesh: out.kettleMesh, sinkTap: out.sinkTap, coffee: out.coffee, update: (dt) => { if (out.clockTick && (out._ct = (out._ct || 0) + dt) > 0.25) { out._ct = 0; out.clockTick(); } }, doors: out.doors || [], coats: out.coats, fixedSpawns: out.fixedSpawns || [], quizSeats, STAND, tv: { x: scr.x, y: scr.y, z: scr.z, ry: 0, w: TVW, h: TVH }, dinnerSeats, table: TB, kitchen: { kettle, fridge: out.fridge, counter }, stash, tree: TREE, drinks: out.drinksAt, activities, fire: { x: BX, z: FZ } };
 }
 
 // a desk lamp (a black anglepoise): base, two arms, the shade with a warm glow

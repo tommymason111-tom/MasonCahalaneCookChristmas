@@ -301,7 +301,7 @@ export class Fling {
     const holding = !!(this.carry || this.vrHeld); g.hud.meter(holding ? Math.min(1, this.speed / 5) : null, gap > -0.12 && gap < 1.2);      // (the speed bar: a real bar under the objective)
     if (holding) g.hud.objective(`🚀 ${called((this.carry || { c: this.vrHeld }).c)} · ${gap > 0.12 ? `line in ${gap.toFixed(1)} m` : gap > -0.12 ? 'THROW NOW!' : 'OVER THE LINE!'}`);
     else if (c && !this.flying) g.hud.objective(`${xr ? `${called(c)}'s up: squeeze the side button to grab them` : `GRAB ${called(c)}!`} (${this.thrown.size + 1} of ${this.queue.length})`);
-    if (!xr) g.touch && g.touch.setGrab(this.carry ? 'THROW' : 'GRAB', !!this.carry && (this.speed > 3.6 || (gap < 1.2 && gap > -0.12)));
+    if (!xr) g.touch && g.touch.setGrab(this.carry || g.player.flatHolder?.held ? 'THROW' : 'GRAB', !!this.carry && (this.speed > 3.6 || (gap < 1.2 && gap > -0.12)));
     // in the air: when they've come to rest, measure from the line and plant their sign
     if (this.flying) {
       const f = this.flying, fc = f.c; f.t += dt;

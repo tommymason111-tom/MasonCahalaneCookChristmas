@@ -125,10 +125,11 @@ export class HouseUi {
   // how far it's clear that way (dx, dz) before a wall, a cupboard or a shut door, up to `far`: for something `half` wide each side at `far`, all
   // of it seen from where you are, so nothing it's stood in front of cuts into it, and nothing's between you and it
   gap(eye, dx, dz, far, half = 0) {
-    const S = this.solids(), lo = eye.y - 0.5, hi = eye.y + 0.36; let best = far; const n = half ? 2 : 0;
+    const S = this.solids(), K = this.W.player.scale || 1, lo = eye.y - 0.5 * K, hi = eye.y + 0.36 * K; let best = far;      // (K: how big you are. Tiny, everything floats that much nearer: extras/mincepie.js)
+    const n = half ? 2 : 0;
     for (let k = -n; k <= n; k++) { const o = n ? half * k / n : 0, X = dx * far - dz * o, Z = dz * far + dx * o;      // (to that much of its edge)
       for (const b of S) { if (b.y1 < lo || b.y0 > hi) continue; const t = cross(eye.x, eye.z, X, Z, b); if (t * far < best) best = t * far; } }
-    return best < far ? Math.max(0.25, best - 0.07) : far;
+    return best < far ? Math.max(0.25 * K, best - 0.07 * K) : far;
   }
   // (everything that's solid: the walls and furniture, once for each house, and the doors, wherever they've been left)
   solids() {
@@ -161,13 +162,14 @@ export class HouseUi {
   // what you're doing now, for your wrist (and said once, when it changes)
   doing(text) { if (!this.made) return; const s = plain(text).replace(/\bJoan\b/g, 'Nan').replace(/\s*·\s*/g, ' · ').replace(/^FLING THE FAMILY · /, '').replace(/ \((\d+) of (\d+)\)$/, ' · $1 of $2'); if (s === this.task) return; this.task = s; const k = s.replace(/[\d.]+/g, ''); if (k === this.taskK) return; this.taskK = k; if (s && !/ in [\d.]+ m$/.test(s) && !(this.H && this.open)) { this.notes = []; this.note.t = Math.min(this.note.t, 0.01); this.say(s.replace(/ · \d+ of \d+$/, ''), 3); } }
   tick(dt) {
-    const N = this.note; if (N.t > 0) { N.t -= dt; const k = clamp(Math.min(N.t / 0.3, (N.all - N.t) / 0.2), 0, 1); N.m.material.opacity = k; if (N.t <= 0) N.m.visible = false; }
-    if (N.t <= 0 && this.notes.length && !this.open) { const [s, secs] = this.notes.shift(); N.t = N.all = secs; again(N.tex, N.w, N.h, 1200, (g, W, H) => { V.paper(g, W, H, { r: 20, inset: 5 }); g.fillStyle = V.INK; lines(g, s, W / 2, H * 0.52, W - 56, H - 22, 42); }); N.m.visible = true; N.m.material.opacity = 0; this.hang.fresh(); }
+    const N = this.note; if (N.t > 0) { if (this.pop && this.pop.up) N.t = Math.min(N.t, 0.3); N.t -= dt; const k = clamp(Math.min(N.t / 0.3, (N.all - N.t) / 0.2), 0, 1); N.m.material.opacity = k; if (N.t <= 0) N.m.visible = false; }
+    if (N.t <= 0 && this.notes.length && !this.open && !(this.pop && this.pop.up)) { const [s, secs] = this.notes.shift(); N.t = N.all = secs; again(N.tex, N.w, N.h, 1200, (g, W, H) => { V.paper(g, W, H, { r: 20, inset: 5 }); g.fillStyle = V.INK; lines(g, s, W / 2, H * 0.52, W - 56, H - 22, 42); }); N.m.visible = true; N.m.material.opacity = 0; if (!(this.pop && this.pop.here)) this.hang.fresh(); }
   }
   // the last thing before the picture, when you and the car have moved: what floats goes with you (follow.js)
   late() {
     const w = this.W; if (!this.made || !w || !w.player) return; const t = performance.now(), dt = Math.min(0.1, (t - (this.lateT || t)) / 1000), p = w.player, N = this.note; this.lateT = t;
-    if (N.m.visible) { let d = 1.6; if (!p.drive) { const e = this.eye(_v); d = this.gap(e, _u.x, _u.z, 1.6, 0.33); } N.m.scale.setScalar(this.hang.step(N.m, w.camera, p.rig, dt, d, -0.34) / 1.6); }
+    const X = this.pop, xs = !!X && X.here; if (xs && !this.xs && !N.m.visible) this.hang.fresh(); this.xs = xs;      // (pop: a surprise's card, extras/popup.js. It goes where these do)
+    if (N.m.visible || xs) { const K = p.scale || 1; let d = 1.6 * K; if (!p.drive) { const e = this.eye(_v); d = this.gap(e, _u.x, _u.z, 1.6 * K, 0.33 * K); } N.m.scale.setScalar(this.hang.step(N.m, w.camera, p.rig, dt, d, -0.34) / 1.6); } if (X) X.at(N.m, N.m.scale.x, !!this.open);
     // (a card that's up while things are still going on, the car still rolling: it's carried along as well)
     const P = this.open; if (!P || P === this.board || w.isPaused()) { this.heldP = null; return; } p.rig.updateMatrixWorld(true); if (this.heldP !== P) { this.heldP = P; P.root.updateMatrix(); this.heldM = (this.heldM || new THREE.Matrix4()).copy(p.rig.matrixWorld).invert().multiply(P.root.matrix); return; }
     _hm.multiplyMatrices(p.rig.matrixWorld, this.heldM).decompose(P.root.position, P.root.quaternion, P.root.scale);

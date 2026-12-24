@@ -50,7 +50,7 @@ export class True {
   thing(id, soon) { const L = HARD.test(id) && things.parts(id); return L ? this.tree(L[0][0], 0, Infinity, soon) : null; }
   tick(at) {
     const t0 = performance.now(); if (this.park && --this.lookT <= 0) { this.lookT = 24; const P = this.park, x = at.x, z = at.z; for (const s of P.sq.values()) { if (Math.max(Math.abs(s.x - x), Math.abs(s.z - z)) < 62) this.square(s); for (const h of s.homes) if (h.d.near && Math.hypot(h.x - x, h.z - z) < 60) this.tree(h.d.near); } for (const id of KINDS) this.thing(id); if (P.built) for (const b of P.built) if (Math.hypot(b.x - x, b.z - z) < b.r + 40) this.each(b.m[0], (m) => { this.tree(m.geometry); });
-      for (const L of [this.d.o.driving && this.d.o.driving.cars, this.d.cops && this.d.cops.cars]) if (L) for (const c of L) if ((c.stolen || c.isCar) && Math.hypot(c.x - x, c.z - z) < 45) { for (const m of this.bits(c)) this.tree(m.geometry); if (c.isCar) this.tree(c.shut.geometry); } }
+      for (const L of [this.d.o.driving && this.d.o.driving.cars, this.d.cops && this.d.cops.cars]) if (L) for (const c of L) if ((c.stolen || c.isCar) && Math.hypot(c.x - x, c.z - z) < 45) { for (const m of this.bits(c)) this.tree(m.geometry); if (c.isCar && !c.big) this.tree(c.shut.geometry); } }
     while (this.todo.length) { const T = this.todo[0]; let k = 999; while (!T.done) { if (k > 500) { if (performance.now() - t0 > SLICE) break; k = 0; } const w = T.work.next(); if (w.done) break; k += w.value; } if (!T.done) return; T.work = null; this.todo.shift(); if (performance.now() - t0 > SLICE) return; } }
   each(o, fn) { if (o.isMesh && !Array.isArray(o.material) && !o.material.transparent) fn(o); for (const c of o.children) this.each(c, fn); }
   // the pieces of a car that a shot can meet, found once: [mesh, ...]. (What's only a picture or a light is left out)
@@ -58,7 +58,7 @@ export class True {
 
   // ---------------------------------------------------------------- a line
   // one shape in its place (M: how it's put there; its size the same every way). True if it's nearer than what's in W
-  one(T, M, o, d, W, both) { _i.copy(M).invert(); _o.copy(o).applyMatrix4(_i); _d.copy(d).transformDirection(_i); const k = _v.setFromMatrixColumn(M, 0).length(), t = T.ray(_o.x, _o.y, _o.z, _d.x, _d.y, _d.z, W.d / k, both); if (t === Infinity) return false; W.d = t * k; T.face(W.normal).transformDirection(M); if (both && W.normal.dot(d) > 0) W.normal.negate(); return true; }
+  one(T, M, o, d, W, both) { _i.copy(M).invert(); _o.copy(o).applyMatrix4(_i); _d.copy(d).transformDirection(_i); const k = _v.setFromMatrixColumn(M, 0).length(), t = T.ray(_o.x, _o.y, _o.z, _d.x, _d.y, _d.z, W.d / k, both); if (t === Infinity) return false; W.d = t * k; W.tri = T.tri; T.face(W.normal).transformDirection(M); if (both && W.normal.dot(d) > 0) W.normal.negate(); return true; }
   by(x, y, z, r, o, d, max) { const dx = x - o.x, dy = y - o.y, dz = z - o.z, k = dx * d.x + dy * d.y + dz * d.z; if (k < -r || k > max + r) return false; return dx * dx + dy * dy + dz * dz - k * k < r * r; }
   cast(o, d, max, skip = null) {
     const W = this.W, P = this.park; W.d = max; W.what = ''; W.on = null; W.glass = W.wheel = false; if (!P) return null;
@@ -75,7 +75,7 @@ export class True {
   // every parked car there is (the whole park's list once it's in, the squares' own till then)
   parked() { const P = this.park; if (P.cars) return P.cars; const L = this.few || (this.few = []); L.length = 0; for (const s of P.sq.values()) for (const t of s.things) if (t.big && /^pc-car/.test(t.id)) L.push(t); return L; }
   // a real one, that's been touched (or the police's): each of its pieces wherever it is now, its doors open or shut
-  car(c, o, d, W) { if (!this.by(c.x, (c.y || 0) + 0.8, c.z, 3.2, o, d, W.d)) return false; let any = false; for (const m of this.bits(c)) { if (!(c.isCar || shown(m, c.group))) continue; const T = this.tree(m.geometry, 0, Infinity, true); if (!T) continue; const glass = m.material.transparent; for (let i = 0, n = m.isInstancedMesh ? m.count : 1; i < n; i++) { let M = m.matrixWorld; if (m.isInstancedMesh) { m.getMatrixAt(i, _t2); M = _t2.premultiply(m.matrixWorld); } if (this.one(T, M, o, d, W, glass)) { any = true; W.what = 'car'; W.on = m; W.glass = glass; W.wheel = m.isInstancedMesh && m.count > 1; } } } return any; }
+  car(c, o, d, W) { if (c.big || !this.by(c.x, (c.y || 0) + 0.8, c.z, 3.2, o, d, W.d)) return false; let any = false; for (const m of this.bits(c)) { if (!(c.isCar || shown(m, c.group))) continue; const T = this.tree(m.geometry, 0, Infinity, true); if (!T) continue; const glass = m.material.transparent; for (let i = 0, n = m.isInstancedMesh ? m.count : 1; i < n; i++) { let M = m.matrixWorld; if (m.isInstancedMesh) { m.getMatrixAt(i, _t2); M = _t2.premultiply(m.matrixWorld); } if (this.one(T, M, o, d, W, glass)) { any = true; W.what = 'car'; W.on = m; W.glass = glass; W.wheel = m.isInstancedMesh && m.count > 1; } } } return any; }
   // is what's drawn there sorted yet? (then what cast() said about it is all there is to say)
   has(s) { const [f, c, n] = s.n, T = this.trees.get(s.mesh.geometry); void f; void c; void n; return !!(T && T.done); }
   hasHome(h) { const T = h.d.near && this.trees.get(h.d.near); return !!(T && T.done); }

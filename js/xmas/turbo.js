@@ -37,7 +37,7 @@ export class Turbo {
 
   // into 1, 2 or 3: a clunk, a click in the hand, and (up) the turbo winding up
   set(n, hand) { n = clamp(n, 1, 3); if (n === this.n) return; const up = n > this.n; this.n = n; this.used = true; this.paint(); this.clunk(up); if (hand && hand.pulse) hand.pulse(0.9, 55); if (this.D.g.player.flatMode) this.D.say(n > 1 ? `🔥 TURBO ${n}x` : '1x: back to normal'); }
-  next(hand) { this.set(this.n % 3 + 1, hand); }
+  next(hand) { if (this.car) this.set(this.n % 3 + 1, hand); }
 
   // ---------------------------------------------------------------- a headset: whose hand's on it, and where they've pulled it to
   reach(h) { fist(h, _v); _v.applyMatrix4(_inv.copy(this.lever.matrixWorld).invert()); const y = clamp(_v.y, GRIP - 0.03, TALL); return Math.hypot(_v.x, _v.y - y, _v.z); }      // (how far the middle of a fist is off the grip)

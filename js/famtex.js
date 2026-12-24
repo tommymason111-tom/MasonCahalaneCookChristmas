@@ -31,7 +31,7 @@ function usable() {
   return can;
 }
 export const canAstc = () => usable();      // (things.js: the same for the things you pick up)
-const idOf = (url) => { const m = /assets\/(?:family|dream)\/([a-z]+)\.glb$/.exec(url); return m && m[1]; }, astcOf = (url) => url.replace(/[a-z]+\.glb$/, 'astc/');      // (assets/dream: the dream's people, made the same way)
+const idOf = (url) => { const m = /assets\/(?:family|dream|folk)\/([a-z]+)\.glb$/.exec(url); return m && m[1]; }, astcOf = (url) => url.replace(/[a-z]+\.glb$/, 'astc/');      // (assets/dream: the dream's people, made the same way)
 const SETS = new Map();      // url -> { id, map, nrm, pic (a file), hi (a promise of the big levels, still packed), hiIn, full }
 export const ready = (url) => !!idOf(url) && usable();
 export const setOf = (url) => SETS.get(url) || null;

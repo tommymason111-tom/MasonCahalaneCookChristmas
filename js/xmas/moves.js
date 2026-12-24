@@ -55,6 +55,7 @@ const clock = (c) => (LIFE.t != null ? LIFE.t : c.t), LIFE = { t: null };      /
 export const movesClock = (t) => { LIFE.t = t; };
 const hips = (r, roll, side = 0, fwd = 0, down = 0) => { if (roll) r.pose.pelvis.premultiply(_q2.setFromAxisAngle(_Z, roll)); r.swayX = (r.swayX || 0) + side; r.shiftZ = (r.shiftZ || 0) + fwd; r.bob -= down; };
 const feet = (c, l, r) => { const g = c.gait; if (g) { g.footUp[0] = l; g.footUp[1] = r; g.footF = c.rag.frameNo; } };      // (radians: heels up +, toes up -)
+export { mv, arm, palm, wrist, fing, flat, head, hips };      // (the poses for Sophie's group selfie: extras/selfie_poses.js)
 const talkTo = (c, bank) => sayB(c, bank);
 
 // ---- the shape of them: how far forward and how far out their clothes come at each height, off their own model, once ----
@@ -416,3 +417,4 @@ export function findWall(c, life) {
     const X = x + nx * (0.45 - g0), Z = z + nz * (0.45 - g0), sx = X + nx * 0.4 * k, sz = Z + nz * 0.4 * k; if (g.cast.some(o => o !== c && Math.hypot(o.rag.root.x - sx, o.rag.root.z - sz) < 0.6)) continue;
     bs = D; best = { x: X, z: Z, nx, nz, sx, sz, yaw: Math.atan2(-nx, -nz) }; }
   return best; }
+export const kit = { arm, palm, wrist, fing, flat, head, look, hips, feet, touch, raise, onHip, eye, palms, headWide, stickIn, hold, sm, G, partAt };      // (for gestures.js: what their hands do in a conversation)

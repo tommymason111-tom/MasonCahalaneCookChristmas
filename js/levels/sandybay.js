@@ -662,7 +662,7 @@ export async function buildSandyBay(scene, sel = {}) {
 
   await step();
   // ======================================================== INSIDE (built at floor level, lifted on to the floor)
-  let hostSeat, quizSeats = [], dinnerSeats = [], STASH, TREE, DOGBED, KETTLE, TVINFO, FRIDGE, ISLAND, LARDER, KCOUNTER, flame = null, flameY = 0;
+  let hostSeat, quizSeats = [], dinnerSeats = [], STASH, COATS = null, TREE, DOGBED, KETTLE, TVINFO, FRIDGE, ISLAND, LARDER, KCOUNTER, flame = null, flameY = 0;
   const NAMES = ['NAN', 'KAREN', 'PAUL', 'TOMMY', 'CHARLI', 'LISA', 'MICHAEL', 'SOPHIE', 'JIMMY'];
   const TBL = { x: (XK + 0.05 + P1 - 0.06) / 2, z: 1.3, w: 0.95, d: 1.9, h: 0.76 };          // the kitchen table: running front to back (along z), six chairs, three a side
   await lift(FL, async () => {
@@ -819,13 +819,13 @@ export async function buildSandyBay(scene, sel = {}) {
     { const cx = WL.a[0] - 0.2, cz = ZI1 - 0.95; n0 = k.seats.length; loose('furniture', 'a dining chair', 6, () => KR2.greyChair(X, cx, cz, Math.atan2(XI1 - cx, TVZ - cz))); await step(); take(n0); }
     // her side table at the sofa's end, with THE TIN
     { const sx = P1 + 0.4, sz = KWS.z - KWS.len / 2 - 0.36, h = F.sideTable(k, sx, sz, { r: 0.22 });
-      const tub = stand(k, 'heroes', sx + 0.03, h, sz + 0.02, 0, { k: 0.95 }), ty = tub ? h + sizeOf('heroes')[1] * 0.95 + 0.0015 : h + 0.097;
+      const tub = has('heroes'), ty = h + 0.097;      // (it opens: xmas/choctub.js stands it here)
       if (!tub) { k.cyl(0.12, 0.12, 0.08, sx + 0.03, h + 0.04, sz + 0.02, 0x6a1aa0, 20); k.cyl(0.125, 0.125, 0.02, sx + 0.03, h + 0.085, sz + 0.02, 0xd4af37, 20); } await step();   // THE TIN
-      k.label("NAN'S", tub ? 0.1 : 0.16, tub ? 0.0375 : 0.06, [sx + 0.03, ty, sz + 0.02], [-Math.PI / 2, 0, 0], { bg: '#6a1aa0', fg: '#ffd84a', border: null, size: 60 }); await step();
+      if (!tub) k.label("NAN'S", 0.16, 0.06, [sx + 0.03, ty, sz + 0.02], [-Math.PI / 2, 0, 0], { bg: '#6a1aa0', fg: '#ffd84a', border: null, size: 60 }); await step();
       note("NAN'S CHOCOLATE. NOT YOURS. NOT EVEN AT CHRISTMAS.", 0.2, 0.11, sx + 0.06, h + 0.004, sz - 0.14, [-Math.PI / 2, 0, -0.3], '#ffffff', '#c8102e', 30, '#c8102e'); await step();
       if (!stand(k, 'mug', sx - 0.12, h, sz + 0.08, 1.2)) { k.cyl(0.04, 0.035, 0.09, sx - 0.12, h + 0.045, sz + 0.1, 0xf4f4f4, 10); k.cyl(0.034, 0.034, 0.005, sx - 0.12, h + 0.088, sz + 0.1, 0x8a5a3a, 10); }
       if (!stand(k, 'sb-sweets', sx + 0.05, h, sz + 0.175, 0.1)) for (let i = 0; i < 4; i++) k.box(0.05, 0.02, 0.03, sx + 0.12 - i * 0.04, h + 0.01, sz + 0.19, [0x8a1aa0, 0xffd84a, 0x2a8a4a, 0xc8102e][i], { rot: [0, i, 0] });
-      STASH = { x: sx + 0.03, y: h + 0.1 + FL, z: sz + 0.02 }; }
+      STASH = { x: sx + 0.03, y: h + 0.1 + FL, z: sz + 0.02, tin: tub ? { top: h + FL, ry: 0, k: 0.95 } : null }; }
     await step();
     // Nan's place: the sofa seat nearest her chocolate (taken out of the others' seats)
     { let bi = 0, bd = Infinity; quizSeats.forEach((q, i) => { const d = Math.hypot(q.x - STASH.x, q.z - STASH.z); if (d < bd) { bd = d; bi = i; } }); hostSeat = quizSeats.splice(bi, 1)[0]; }
@@ -1221,7 +1221,7 @@ export async function buildSandyBay(scene, sel = {}) {
       RM.slidingCupboard(X, CB.xw, CB.xf, CB.z0, CB.z1, IH, PAINT.hall, { open: true }); await step();
       // (its front door slid OPEN by the front door: coats on the rail, scarves and hats on the shelf, shoes and boots on
       // the floor, a bag, an umbrella; Nan's leaflets on the shelf and a bundle of post SORTED BY MICHAEL)
-      { const bay = await RM.cupboardOpenBay(X, CB.xw, CB.xf, CB.z0, CB.z1, IH, rnd), sx = (CB.xw + CB.xf) / 2; await step();
+      { const bay = await RM.cupboardOpenBay(X, CB.xw, CB.xf, CB.z0, CB.z1, IH, rnd), sx = (CB.xw + CB.xf) / 2; COATS = [{ x: CB.xf, z: (bay.z0 + bay.z1) / 2, nx: 1, nz: 0, w: bay.z1 - bay.z0, d: 0.42, y0: 0.55, y1: 1.7 }]; await step();
         note('SORTED BY MICHAEL (ALL THE SAME POSTCODE)', 0.2, 0.08, CB.xf - 0.01, 1.83, bay.z0 + 0.32, Math.PI / 2, '#ffffff', '#c8102e', 30); await step();
         note('LEAFLETS: 200 TO DO. (BINGO FIRST.)', 0.16, 0.08, CB.xf - 0.01, 1.83, bay.z1 - 0.18, Math.PI / 2, '#fff3c0', '#c8102e', 34, '#c8102e');
         k.spawns.push(new THREE.Vector3(sx, 1.8, bay.z0 + 0.3)); }
@@ -1468,7 +1468,7 @@ export async function buildSandyBay(scene, sel = {}) {
   room.dinner = { seats: dinnerSeats, table: { x: TBL.x, z: TBL.z, w: TBL.w, d: TBL.d, h: TBL.h, y: FL + TBL.h } };
   room.kitchen = { kettle: KETTLE, fridge: FRIDGE, counter: { x: KCOUNTER.x, y: FL + 0.93, z: KCOUNTER.z }, island: { x: ISLAND.x, y: FL + 0.93, z: ISLAND.z }, larder: LARDER };
   await step();
-  room.stash = STASH;
+  room.stash = STASH; room.coats = COATS;      // (coats: where they hang in the open, their front, the way they face: extras/wardrobe.js)
   room.tree = { x: TREE.x, z: TREE.z };
   room.drinks = drinksSpot;      // (the drinks fridge in shed 1: go out and fetch them)
   room.loose = looseList;      // the things you can pick up (separate meshes): [{ mesh, kind: 'picture' | 'object' | 'soft' | 'furniture', name, mass (kg), seatId? (its entry in room.seats) }]

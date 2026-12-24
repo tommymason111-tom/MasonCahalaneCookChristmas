@@ -41,7 +41,7 @@ export class Wheel {
   arm(h) { return this.arms[h.handedness] || null; }
   holds(h) { const A = this.arm(h); return !!(A && A.hold) || this.D.turbo.holds(h); }      // (busy: with the wheel or the turbo lever)
   // what's on your wrist, while you're driving (vrhouse.js)
-  get keys() { return this.manual ? [['Squeeze the wheel', 'steer'], ['Right trigger', 'go'], ['Left trigger', 'brake, back'], ['Middle of wheel', 'horn'], ['Turbo lever', 'pull: 2x, 3x'], ['A or X', 'get out'], ['Y', 'menu']] : [['Left stick forward', 'go'], ['Left stick back', 'stop, reverse'], ['Left stick sideways', 'steer'], ['Trigger', 'horn'], ['Turbo lever', 'pull: 2x, 3x'], ['A or X', 'get out'], ['Y', 'menu']]; }
+  get keys() { const c = this.D.now; return c && c.keys ? c.keys : this.manual ? [['Squeeze the wheel', 'steer'], ['Right trigger', 'go'], ['Left trigger', 'brake, back'], ['Middle of wheel', 'horn'], ['Turbo lever', 'pull: 2x, 3x'], ['A or X', 'get out'], ['Y', 'menu']] : [['Left stick forward', 'go'], ['Left stick back', 'stop, reverse'], ['Left stick sideways', 'steer'], ['Trigger', 'horn'], ['Turbo lever', 'pull: 2x, 3x'], ['A or X', 'get out'], ['Y', 'menu']]; }
   // (nose up against something: how to get off it)
   stuck(ahead, man) { return man ? (ahead ? 'Pull the left trigger to go back' : 'Pull the right trigger to go forward') : ahead ? 'Pull the stick back to reverse' : 'Push the stick forward'; }
 
