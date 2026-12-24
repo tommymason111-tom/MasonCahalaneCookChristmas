@@ -1,0 +1,2 @@
+sp 43s done in_mine in_noin in_nosh in_painted in_stolen ws_mine ws_noin ws_nosh ws_painted ws_stolen
+sp 43s no errors
