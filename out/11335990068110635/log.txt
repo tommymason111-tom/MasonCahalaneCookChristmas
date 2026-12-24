@@ -1,3 +1,0 @@
-navtw 27s bmw {"in":true,"to":0,"here":true,"eyeToScreen":0.83}
-navtw 39s    {"nanLeftHand":"left 0 1 to 0","roundTheWheel":0,"triggerElsewhere":"horns 1, presses 0","out":true,"poseWas":true,"poseNow":null,"screenGone":true}
-navtw 39s PROBLEMS 1 warning sharper: strips could not be checked
