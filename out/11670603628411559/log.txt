@@ -19,3 +19,4 @@ mvr 84s 16latte ms 17  {"held":"bar_w41","tap":null,"ty":null,"w":0,"full":0.98,
 mvr 85s 17handle ms 23  {"own":true,"k":-0.6320205496966046,"vis":true}
 mvr 87s 18home ms 18  {"k":[0,0],"vis":[false,null]}
 mvr 89s 19till ms 11  {"t":1}
+mvr 91s 20washer ms 58  {"door":false,"held":true,"t":0.9774282723715723}
