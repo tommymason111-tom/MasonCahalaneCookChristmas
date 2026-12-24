@@ -1,0 +1,3 @@
+nx_sw 32s in
+nx_sw 33s sandybay [["nantub",84,"qstreet","corners in lid 874",true],["selectbox",75,"minihero","corners in lid 864",true],["celebtub",42,"celebration","corners in lid 532",true]]
+nx_sw 43s tewkes [["nantub",88,"qstreet","corners in lid 874",true]]

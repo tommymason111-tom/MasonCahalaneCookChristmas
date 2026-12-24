@@ -11,3 +11,49 @@ ph_tk 28s heroes ["selectbox","1.00"]
 ph_tk 28s  held {"btn":"OPEN","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["nantub:94"],"lids":1,"bits":1,"toast":["OPEN takes the lid off"]}
 ph_tk 32s pic held_shut
 ph_tk 32s  open {"btn":"TAKE ONE","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["nantub:94","selectbox:84"],"lids":2,"bits":1,"toast":[]}
+ph_tk 33s pic held_pop
+ph_tk 36s pic held_open
+ph_tk 36s  one {"btn":"EAT","off":false,"hidden":false,"held":"minihero","arm":"selectbox","open":["nantub:94","selectbox:83"],"lids":2,"bits":1,"toast":[]}
+ph_tk 37s pic held_one
+ph_tk 38s  eat {"btn":"TAKE ONE","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["nantub:94","selectbox:83"],"lids":2,"bits":2,"toast":[]}
+ph_tk 38s  one {"btn":"EAT","off":false,"hidden":false,"held":"minihero","arm":"selectbox","open":["nantub:94","selectbox:82"],"lids":2,"bits":1,"toast":[]}
+ph_tk 38s  eat {"btn":"TAKE ONE","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["nantub:94","selectbox:82+1"],"lids":2,"bits":1,"toast":["You put the empty wrapper back in the tub. Monster."]}
+ph_tk 38s  one {"btn":"TAKE ONE","off":false,"hidden":false,"held":"sweetwrap","arm":"selectbox","open":["nantub:94","selectbox:82"],"lids":2,"bits":1,"toast":["Empty. Someone in this house is a monster.","charli: Dad, sit DOWN."]}
+ph_tk 38s  eat {"btn":"EAT","off":false,"hidden":false,"held":"minihero","arm":"selectbox","open":["nantub:94","selectbox:81"],"lids":2,"bits":2,"toast":[]}
+ph_tk 39s  one {"btn":"EAT","off":true,"hidden":true,"held":null,"arm":"selectbox","open":["nantub:94","selectbox:81"],"lids":2,"bits":2,"toast":[]}
+ph_tk 39s  eat {"btn":"TAKE ONE","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["nantub:94","selectbox:81"],"lids":2,"bits":2,"toast":[]}
+ph_tk 39s  one {"btn":"EAT","off":false,"hidden":false,"held":"minihero","arm":"selectbox","open":["nantub:94","selectbox:80"],"lids":2,"bits":2,"toast":[]}
+ph_tk 39s  dropped sweet {"btn":"TAKE ONE","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["nantub:94","selectbox:80"],"lids":2,"bits":2,"toast":["charli: Passport, phone, keys... passport? PASSPORT? ...Got it.","paul: Go on. It's free if somebody else opened it."]}
+ph_tk 39s  thrown {"btn":"EAT","off":true,"hidden":true,"held":null,"arm":null,"open":["nantub:94","selectbox:73"],"lids":2,"bits":9,"toast":[]}
+ph_tk 41s pic thrown
+ph_tk 42s  landed {"btn":"EAT","off":true,"hidden":true,"held":null,"arm":null,"open":["nantub:94","selectbox:65"],"lids":2,"bits":16,"toast":[]}
+ph_tk 43s pic landed
+ph_tk 43s items {"turkeyleg":1,"choc":1,"selectbox":1,"cracker":1,"sausageroll":1,"pudding":2,"mincepie":2,"pigblanket":2,"roastie":1,"celebration":1,"qstreet":4,"prosecco":2,"baileys":1,"beer":1,"cokezero":2,"lemonade":2,"beercan":2,"j20":2,"nantub":1,"chlid":2,"minihero":17,"sweetwrap":1}
+ph_tk 43s loose ["the mantel clock","Grandad","Max","Archie","the fruit bowl","a satsuma","the newspaper","Nan's remote","a chocolate coin off the tree","a chocolate snowman off the tree","a chocolate star off the tree","a chocolate bell off the tree","a chocolate Santa off the tree","a present","the kettle","a mug","photo: Joan","photo: All of them","a folded towel","a vase of winter flowers","Nan's shoes","the shampoo","the bubble bath","Nan's Oil of Olay","the Radox","the Head & Shoulders","the pin cushion","a cotton reel","the sewing scissors","the tape measure","a folded shirt","a pair of jeans","a folded jumper","a cardigan","Grandad's desk lamp","Grandad's mug","photo: Joan · Canvey, 1972 (on his desk for fifty years)","a jar of screws","a jar of nails","Grandad's drill","the spirit level","a clamp","the red toolbox"]
+ph_tk 44s RADAR joan ["nantub","1.36"]
+ph_tk 44s   {"out":[["before","sit","walk",false,"1.8"],["word","OPEN"],["0.0","perk","1.75"],["1.9","up","1.79"],["2.0","come","1.82"],["2.8","ask","1.33"]],"said":["joan: That's MY tin, darling! I'd know that pop anywhere.","karen: Mum, where do you keep your bleach? I'm only going to do the sink.","karen: Crumbs! Honestly. Plates, people.","joan: Just a little one. Go on, sweetheart.","lisa: Not the chocolate, Teddy! Chocolate's bad for dogs!"],"worst":[6.7,6,5.5]}
+ph_tk 46s pic ask_joan
+ph_tk 47s  btn {"btn":"GIVE","off":false,"hidden":false,"held":"qstreet","arm":null,"open":["nantub:49"],"lids":1,"bits":15,"toast":[]}
+ph_tk 47s  given {"btn":"EAT","off":true,"hidden":true,"held":null,"arm":null,"open":["nantub:49"],"lids":1,"bits":15,"toast":["joan: Lovely. That'll keep me going till dinner."]} ["ta","nibble"]
+ph_tk 49s pic ta_joan
+ph_tk 49s  after ["",null,"chat","walk","1.9","58"]
+ph_tk 50s RADAR michael ["nantub","1.36"]
+ph_tk 51s   {"out":[["before","none","walk",false,"5.8"],["word","OPEN"],["0.0","perk","5.85"],["2.3","up","6.13"],["2.3","come","6.13"],["9.5","ask","1.05"]],"said":["michael: My mum rang this morning. I let it ring. Merry Christmas, Mum.","michael: Don't start without me!","🍫📡 Michael heard that from 6 metres away","lisa: NO, Teddy. That's Nan's.","jimmy: I built my gaming PC myself. It cost more than my car. My car's worse.","michael: I'll sign for it.","lisa: NO, Teddy. That's Nan's."],"worst":[6.6,6.4,6.4]}
+ph_tk 53s pic ask_michael
+ph_tk 53s  btn {"btn":"GIVE","off":false,"hidden":false,"held":"qstreet","arm":null,"open":["nantub:48"],"lids":1,"bits":15,"toast":[]}
+ph_tk 53s  given {"btn":"EAT","off":true,"hidden":true,"held":null,"arm":null,"open":["nantub:48"],"lids":1,"bits":15,"toast":["michael: Signed, sealed, eaten."]} ["ta","nibble"]
+ph_tk 55s pic ta_michael
+ph_tk 57s  after ["",null,"chat","walk","1.9","79"]
+ph_tk 57s RADAR paul ["nantub","1.36"]
+ph_tk 59s   {"out":[["before","wander","walk",false,"8.6"],["word","OPEN"],["0.0","perk","8.57"],["2.2","up","8.53"],["2.2","come","8.53"],["19.6","ask","1.04"]],"said":["paul: Sophie, London prices! Eight pound for a pint! I'd move back.","paul: I heard that! I chipped in for them!","🍫📡 Paul heard that from 9 metres away","charli: I went on a girls' trip with twelve women I'd never met. Now I've got twelve best friends and a tattoo.","joan: They've barred me from the club bar. All I had was a little bottle of Baileys in my handbag. Well. Two.","lisa: NO, Teddy. That's Nan's.","sophie: Tommy, we work in London and we've never once met up. Iconic.","lisa: NO, Teddy. That's Nan's.","michael: Paul, do you want to hear about the Tuesday round? Course you do.","michael: Whoa! ...I'm alright. I'm alright!","paul: I'm not greedy. I just want my share."],"worst":[21.2,20.6,16.1]}
+ph_tk 62s pic ask_paul
+ph_tk 62s  btn {"btn":"EAT","off":true,"hidden":true,"held":null,"arm":null,"open":["nantub:48"],"lids":2,"bits":0,"toast":[]}
+ph_tk 63s  given {"btn":"EAT","off":true,"hidden":true,"held":null,"arm":null,"open":["nantub:47"],"lids":2,"bits":0,"toast":["paul: Tastes better when it's free."]} ["ta","nibble"]
+ph_tk 65s pic ta_paul
+ph_tk 66s  after ["",null,"wander","walk","3.1","76"]
+ph_tk 75s PRICE [["turkeyleg","1.9","priceup","karen: Who's moved the cushions? They go diamond way up. / michael: Woah-oh-oh! ...Nobody saw that. / paul: Thirty-eight pounds, that turkey! That leg's a tenner on its own."],"paul: Michael! Come here, you know what's coming. / charli: Nan's friends have a better social life than me.",["sprout","4.2","priceup","joan: I don't mind not winning at bingo, darling. It's the company. ...I'd like to win once. / paul: 4p each, and nobody even wants them. That's the economy for you."],"sophie: Mum, stop. I can find my own boyfriend. ...Who were you going to say?",["baileys","1.6","priceup","lisa: Jimmy, sit down, the kids at school aren't watching. / paul: Nine pound on offer. I got four. That's not drinking, that's investing."],"",["nantub","2.5","priceup","lisa: Go on, have a bit of Mummy's turkey. And a bit more. / karen: Coaster. COASTER. / paul: Nan's own tin? You're braver than me."],"michael: My mum sent a card. Addressed to Teddy. Not us. Teddy. / jimmy: Can we do a quiz round on games? We'd win. I'd win.",["pizza","2.5","priceup","paul: One pound twenty? Fair play. Get me one."],"charli: Nan, I'm not going on a date with Brenda's grandson. ...Is he tall?",["mincepie","2.1","priceup","jimmy: Who builds doors this small? / paul: Finest range? Three pound? It's the same pie in a nicer coat."],"joan: Tommy, I tell all my friends about your job in London. I don't know what it is, but I tell them."]
+ph_tk 75s CAR ["0.1",["paul: Nice motor. What's he paying for insurance? Don't tell me. Tell me."]]
+ph_tk 76s Max ["max","6.6",["sophie: Charli, send me that video. No, the OTHER one.","lisa: Michael, leave it.","paul: Ah, little Max. He barked at everything, bless him. We all loved that dog.","michael: First class, this turkey.","lisa: Who's left a door open? TEDDY!"],null]
+ph_tk 76s lines [["the tripod floor lamp","Mind the bulb. Is that an LED? Good. 3p an hour otherwise."],["nan's remote","Fifteen quid for a new remote? It just wants the batteries rolling. Give it here."],["grandad's drill","That was Robert's. Look after it. He looked after everything."],["a mosaic candle lamp","Twenty-two pounds to sit in the dark slightly less?"],["a widget","Don't buy a new one of them. I'll fix the old one. Gaffer tape. Done."],["the pedal bin","Don't bin that! That's got years in it. I'll do the handle."],["a pink corduroy cushion","Is that feather? Six pound in the sale. I respect that."],["jimmy's games machine","Car boot. Fiver. Bit of jam on it, works perfect."],["the lawnmower","Twenty-five quid? There's one in a skip on the way home. I've been watching it."]]
+ph_tk 79s pic price
+ph_tk 79s no errors

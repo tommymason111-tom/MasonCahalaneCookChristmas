@@ -1,3 +1,0 @@
-VT 23s in
-VT 38s mop OK {"held":true,"away":0.525,"y":0.004,"scale":1.6,"done":0.56,"on":true,"off":0.036,"pulses":21,"spots":5,"still":0,"after":{"extra":false,"on":false,"vis":false,"home":[0,0],"curl":null},"home":[0,0],"ok":true} SAID ["🧽 Karen's mop! Go over the kitchen floor with it till it gleams","✨ You could eat your dinner off that! Mind how you go, though: it's SLIPPY"]
-VT 38s PROBLEMS 1 warning sharper: strips could not be checked
