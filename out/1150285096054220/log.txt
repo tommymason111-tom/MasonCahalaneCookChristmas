@@ -1,1 +1,3 @@
 lapS 22s ready {"at":[0.14999999999999858,8.25],"cast":"lisa,joan,tommy,karen,paul,michael,sophie,jimmy","sc":[1.43,1.613,-4.6],"wr":[7.444193743586329,0.697,-3.7184176268659743]}
+lapS 49s laps OK {"yes":["done","done","done","done","done","done","done","done"],"no":["done","done","done","done","done","done","done","done"],"hits":{"yes":{"light ignored":230},"no":{"light slap":20,"light ignored":460}},"ok":true} SAID ["WRAPPING PAPER! | Go round somebody with it, or pull the trigger."]
+lapS 49s PROBLEMS 2 warning sharper: strips could not be checked
