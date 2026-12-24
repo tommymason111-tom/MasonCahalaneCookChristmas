@@ -20,3 +20,10 @@ PO_qs 49s    +9646 ms: 78 ms step, sent nothing big
 PO_qs 49s    +9645 ms: 78 ms step, sent nothing big
 PO_qs 49s    +10147 ms: 62 ms step, sent nothing big
 PO_qs 49s    +10146 ms: 62 ms step, sent nothing big
+PO_qs 69s visit 3: ready at 7923 ms, pressed -575 ms on, everybody in at 574 (from the press), sent before ready 174 MB, between ready and the press 0 MB, in the 12 s after 168 MB, longest step 88 ms, over 60: 4, longest task 99
+PO_qs 69s    +5976 ms: 88 ms step, sent nothing big
+PO_qs 69s    +6820 ms: 71 ms step, sent nothing big
+PO_qs 69s    +7078 ms: 77 ms step, sent nothing big
+PO_qs 69s    +7904 ms: 70 ms step, sent nothing big
+PO_qs 69s    marks {"photos":3611,"ready":7923,"family":6405,"in-lisa":6407,"in-joan":6755,"in-charli":7090,"in-karen":7436,"in-paul":7543,"in-michael":7630,"in-sophie":7743,"in-jimmy":7826,"photos-late":7909,"details":7911,"all-in":7922}
+PO_qs 69s PROBLEMS 1 warning sharper: strips could not be checked
