@@ -1,0 +1,23 @@
+PV 13s console sharper: strips could not be checked
+PV 15s up {"state":"here","ms":2535,"worst":9.1,"over40":0}
+PV 16s 1there {"live":0,"held":null,"card":"Take a clean glass","pull":"","done":[],"racks":[true,true,false],"handles":"30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,104,104,104,104,104,104,104"}
+PV 17s console WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+PV 28s 2glass {"live":1,"held":"bar_w36","tilt":90,"w":0,"tap":null,"beer":0,"foam":0,"full":1,"over":0,"card":"Hold it up under a tap","pull":"","done":[]}
+PV 31s 3under {"live":1,"held":"bar_w36","tilt":90,"w":0,"tap":null,"beer":0,"foam":0,"full":1,"over":0,"card":"Hold it up under a tap","pull":"","done":[]}
+PV 35s 4tilt {"live":1,"held":"bar_w36","tilt":90,"w":0,"tap":null,"beer":0,"foam":0,"full":1,"over":0,"card":"Hold it up under a tap","pull":"","done":[]}
+PV 38s 5hand {"live":1,"held":"bar_w36","tilt":90,"w":0,"tap":null,"beer":0,"foam":0,"full":1,"over":0,"card":"Hold it up under a tap","pull":"","done":[],"own":true,"lit":null}
+PV 38s console WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+PV 41s 6pull {"live":1,"held":"bar_w36","tilt":90,"w":0,"tap":null,"beer":0,"foam":0,"full":1,"over":0,"card":"Hold it up under a tap","pull":"cider 1.00","done":[],"hold":true}
+PV 41s console WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+PV 47s 7more {"live":1,"held":"bar_w36","tilt":90,"w":0,"tap":null,"beer":0,"foam":0,"full":1,"over":0,"card":"Hold it up under a tap","pull":"cider 1.00","done":[]}
+PV 49s 8straight {"live":1,"held":"bar_w36","tilt":90,"w":0,"tap":null,"beer":0,"foam":0,"full":1,"over":0,"card":"Hold it up under a tap","pull":"cider 1.00","done":[]}
+PV 54s 9full {"live":1,"held":"bar_w36","tilt":90,"w":0,"tap":null,"beer":0,"foam":0,"full":1,"over":0,"card":"Hold it up under a tap","pull":"","done":[]}
+PV 56s 10mine {"live":1,"held":"bar_w36","tilt":90,"w":0,"tap":null,"beer":0,"foam":0,"full":1,"over":0,"card":"Hold it up under a tap","pull":"","done":[]}
+PV 57s 11drunk "none"
+PV 60s 12one {"live":2,"held":null,"tilt":90,"w":0,"tap":null,"beer":0,"foam":0,"full":1,"over":0,"card":"Take a clean glass","pull":"","done":[],"stood":null}
+PV 70s 13bitter {"live":2,"held":null,"tilt":90,"w":0,"tap":null,"beer":0,"foam":0,"full":1,"over":0,"card":"Take a clean glass","pull":"bitter 1.00","done":[]}
+PV 72s 14took {"live":2,"held":"bar_w36","tilt":90,"w":0,"tap":null,"beer":0,"foam":0,"full":1,"over":0,"card":"Hold it up under a tap","pull":"","done":[]}
+PV 74s frames {"max":32.300000000046566,"over":0,"n":2854}
+PV 74s PROBLEMS 5 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+   no bitter
