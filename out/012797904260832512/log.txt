@@ -1,0 +1,27 @@
+PN_t2 23s visit 1: ready at 7789 ms, pressed 1100 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 12 MB, in the 14 s after 486 MB, longest step 203 ms, over 60: 9, longest task 460
+PN_t2 23s    +2196 ms: 107 ms step, sent nothing big
+PN_t2 23s    +2361 ms: 167 ms step, sent nothing big
+PN_t2 23s    +4316 ms: 64 ms step, sent nothing big
+PN_t2 23s    +4702 ms: 123 ms step, sent nothing big
+PN_t2 23s    +7170 ms: 203 ms step, sent nothing big
+PN_t2 23s    +9297 ms: 115 ms step, sent nothing big
+PN_t2 23s    +11840 ms: 68 ms step, sent nothing big
+PN_t2 23s    +11934 ms: 93 ms step, sent nothing big
+PN_t2 23s    +14043 ms: 196 ms step, sent nothing big
+PN_t2 23s    came in, after the press: lisa 2.5, joan 4.7, charli 7.4, karen 9.3, paul 11.9, michael 14.0
+PN_t2 23s    marks {"photos":4561,"ready":7789,"family":7845,"in-lisa":7845,"in-joan":10091,"in-charli":12758,"in-karen":15161,"in-paul":17300,"in-michael":19725,"in-sophie":22016}
+PN_t2 46s visit 2: ready at 7465 ms, pressed 1391 ms on, everybody in at 10313 (from the press), sent before ready 554 MB, between ready and the press 108 MB, in the 14 s after 646 MB, longest step 145 ms, over 60: 8, longest task 504
+PN_t2 46s    +30 ms: 108 ms step, sent nothing big
+PN_t2 46s    +3200 ms: 97 ms step, sent nothing big
+PN_t2 46s    +5052 ms: 145 ms step, sent nothing big
+PN_t2 46s    +6358 ms: 68 ms step, sent nothing big
+PN_t2 46s    +6445 ms: 134 ms step, sent nothing big
+PN_t2 46s    +11059 ms: 72 ms step, sent nothing big
+PN_t2 46s    +11641 ms: 63 ms step, sent nothing big
+PN_t2 46s    +11972 ms: 64 ms step, sent nothing big
+PN_t2 46s    came in, after the press: lisa 0.0, joan 1.2, charli 1.7, karen 2.8, paul 3.4, michael 4.3, sophie 5.0, jimmy 6.6
+PN_t2 69s visit 3: ready at 7118 ms, pressed 1156 ms on, everybody in at 3471 (from the press), sent before ready 554 MB, between ready and the press 108 MB, in the 14 s after 620 MB, longest step 72 ms, over 60: 1, longest task 177
+PN_t2 69s    +4233 ms: 72 ms step, sent nothing big
+PN_t2 69s    came in, after the press: lisa -0.0, joan 0.6, charli 1.0, karen 1.4, paul 2.0, michael 2.6, sophie 2.9, jimmy 3.3
+PN_t2 69s    marks {"photos":4528,"ready":7118,"family":7179,"in-lisa":7179,"in-joan":7291,"in-charli":7581,"in-karen":7668,"in-paul":7924,"in-michael":7991,"in-sophie":8057,"in-jimmy":8299,"photos-late":11598,"details":11737,"all-in":11745}
+PN_t2 69s no errors
