@@ -1,1 +1,7 @@
 viI 18s SAYS sharper: strips could not be checked
+viI 99s visit 1 to sandybay: 932 things, 1905976 triangles, 155 pictures worn, shapes on the chip 438, pictures 270
+viI 180s visit 1 to tewkes: 1041 things, 1487878 triangles, 167 pictures worn, shapes on the chip 465, pictures 254 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+viI 257s visit 2 to sandybay: 928 things, 1905330 triangles, 153 pictures worn, shapes on the chip 434, pictures 269
+viI 257s    against the first visit, bits of 256 gone dark / changed: lounge-4.2 0/10, kitchen-0 0/7, lounge-0 0/5, hall-2.1 0/2, yellowBedroom-2.1 0/2, lounge-2.1 0/0
+viI 324s visit 2 to tewkes: 1034 things, 1484761 triangles, 162 pictures worn, shapes on the chip 462, pictures 250 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+viI 324s    against the first visit, bits of 256 gone dark / changed: kitchen-4.2 1/5, study-2.1 0/9, kitchen-0 0/5, kitchen-2.1 0/5, study-4.2 0/5, dining-0 0/4
