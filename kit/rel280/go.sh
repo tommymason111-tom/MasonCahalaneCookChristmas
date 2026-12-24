@@ -103,4 +103,17 @@ TO=600 DEV=pc t tapsS $S/thg/t_tp_flat.js tapsS sandybay
 TO=600 DEV=pc t tapsT $S/thg/t_tp_flat.js tapsT tewkes
 TO=600 DEV=quest t tapsvr $S/thg/t_tp_vr.js tapsvr sandybay
 TO=600 DEV=iphone t tapsph $S/thg/t_tp_ph.js tapsph sandybay
+# new in 2.80.0: the neighbours who share a model, the clubhouse doors, lights and jukebox, the food fight's space
+for d in iphone quest pc; do
+TO=400 DEV=$d t share$d $S/thg/t_npc_share.js share$d
+done
+TO=600 DEV=quest t doorsvr $S/thg/t_ct_doors.js doorsvr vr
+TO=600 DEV=iphone t doorsph $S/thg/t_ct_doors.js doorsph
+TO=600 DEV=quest t lightsvr $S/thg/t_ct_lights.js lightsvr vr
+TO=600 DEV=iphone t lightsph $S/thg/t_ct_lights.js lightsph
+TO=600 DEV=quest t jukevr $S/thg/t_ct_juke.js jukevr vr
+TO=600 DEV=iphone t jukeph $S/thg/t_ct_juke.js jukeph
+TO=600 DEV=pc t bartex $S/thg/t_dk_tex6.js bartex
+TO=500 DEV=quest t fanvr $S/thg/t_ct_fan.js fanvr vr
+TO=500 DEV=iphone t fanph $S/thg/t_ct_fan.js fanph
 wait; echo done > $O/all.txt
