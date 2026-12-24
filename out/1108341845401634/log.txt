@@ -1,0 +1,18 @@
+case_t 41s in {"found":27,"best":["-4.52 -3.95 1.571 2.4 lounge 1.9 6.8","-0.82 -6.15 -1.571 1.9 lounge 1.1 7.3","-0.82 -6.25 -1.571 1.9 lounge 1.1 7.4","-0.92 -6.05 3.142 1.7 lounge 1.2 7.3","-0.82 -6.35 -1.571 1.9 lounge 1.1 7.5","-0.82 -6.45 -1.571 1.9 lounge 1.2 7.6","-6.13 -4.65 -1.571 1.8 study 1.9 8.4","-6.13 -4.75 -1.571 1.8 study 1.8 8.5","1.58 -7.83 3.142 2.4 bed 1.1 9.1","1.68 -7.83 3.142 2.4 bed 1.1 9.1","1.78 -7.83 3.142 2.4 bed 1.1 9.2","1.88 -7.83 3.142 2.4 bed 1 9.2","-6.13 -4.85 -1.571 1.8 study 1.8 8.6","1.98 -7.83 3.142 2.4 bed 1 9.2","2.08 -7.83 3.142 2.4 bed 1 9.2","2.18 -7.83 3.142 2.4 bed 1 9.2","-6.13 -4.95 -1.571 1 study 1.7 8.7","-7.93 -4.65 1.571 1.8 study 2.4 9.8","-7.93 -4.75 1.571 1.8 study 2.3 9.9","0.68 -8.43 1.571 1.5 bed 1.5 9.6","0.68 -8.53 1.571 1.5 bed 1.4 9.7","0.68 -8.63 1.571 1.5 bed 1.3 9.8","0.68 -8.73 1.571 1.5 bed 1.2 9.9","0.68 -8.83 1.571 1.5 bed 1.1 10","0.68 -8.93 1.571 1.5 bed 1 10.1","0.88 -10.63 0 2.4 bed 1 11.8"],"spot":[1.47,-2.82,3.141592653589793],"at":[1.47,0.64,-2.82],"ready":true,"others":["suitcase","selfie"]}
+case_t 52s   spot: 155/476111
+case_t 58s   room: 215/735407
+case_t 59s open {"me":["1.47","-3.92"],"can":true,"tap":true,"k":["opening",1.88]}
+case_t 62s   lid: 154/474182
+case_t 63s there {"on":true,"state":"there","left":297,"n":17,"dark":0,"me":["0.00","2.57","4.00"],"cast":["lisa -5.0,0.00,-1.1 sat","joan -3.5,0.00,-1.2 sat","charli 0.8,0.00,1.0","karen -2.5,0.00,2.0","paul 5.6,0.00,4.0","michael -2.6,0.00,-10.5","sophie 4.9,0.00,-3.9","jimmy -1.7,0.00,-4.3"],"items":["icecream 2.14","icecream 2.14","icecream 2.14"],"ms":["4.0","13.5"],"pop":"CHARLI'S SUITCASE!Paddle, kick the ball, build a castle, grab an ice cream. Go home through the case.","hidden":446,"kept":{"food batch":25,"Group":53,"Object3D":1,"Sprite":52,"Mesh":3,"food halos":1,"teddy":1,"Line":2},"streetKept":false}
+case_t 66s   b1: 47/368864
+case_t 66s   b2: 20/253945
+case_t 68s   b3: 15/136206
+case_t 68s   b4: 22/158097
+case_t 69s   b5: 45/375958
+case_t 71s play {"castle":[8,7],"pic":null,"ballTap":true,"ball":[-0.6,1.2,-6.1],"ballEnd":[-0.6,0.7,-13.3],"wade":["1.74","-14.7",5],"rope":"-15.60","ice":["2.06"],"seats":7}
+case_t 72s   castle: 24/219314
+case_t 72s   bar: 13/136202
+case_t 73s home {"tap":true,"n":10,"on":false,"state":"shut","moved":"0.00","yaw":"0.000","y":"1.57","cast":["lisa 0.0 INACTIVE","joan 0.8","charli 0.3","karen 1.3","paul 1.1","michael 0.0","sophie 1.0","jimmy 0.0"],"food":[28,28],"same":[true,true,true,true,true],"pop":"HOME AGAIN!Shake the sand out of your shoes","left":0}
+case_t 75s   after: 146/508239
+case_t 77s again {"went":true,"clear":[false,"shut","0.00"],"went2":true,"timeup":[false,"shut",17],"went3":true,"hasRestart":false,"midhome":[false,false,"shut"],"cast":"lisa out,joan in,charli in,karen in,paul in,michael in,sophie in,jimmy in"}
+case_t 77s cost of making it {"words":19,"beach":269,"stops":[]}
