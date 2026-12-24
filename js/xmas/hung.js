@@ -31,7 +31,7 @@ function putAway(g, from, n) { const I = g.index, x = I.array; let a = -1, b = 0
 export class Hung {
   constructor(game, { renderer, camera, details }) { this.g = game; this.R = renderer; this.cam = camera; this.details = details; this.on = []; this.dead = false; this.done = false; }
   async load() {
-    const set = SET[this.g.room.placeId || 'sandybay']; if (!set || (PHONE && careful())) return; for (let i = 0; i < 90; i++) { const d = this.details(); if (this.dead) return; if (d && d.ready) break; await rest(500); }
+    const set = SET[this.g.room.placeId || 'sandybay']; if (!set || (PHONE && careful())) return; for (let i = 0; i < 90;) { const d = this.details(); if (this.dead) return; if (d && d.ready) break; if (!d) i++; await rest(500); }      // (however long they take: they're worked out from the house as it was built)
     await things.extra(set, PHONE); if (this.dead) return; await rest(); const mat = Object.values(FOR).filter(id => things.has(id)).map(id => things.parts(id)[0][1])[0]; if (!mat) return;
     for (const t of [mat.map, mat.normalMap]) { this.R.initTexture(t); await rest(); if (this.dead) return; }
     // where the plain ones are
