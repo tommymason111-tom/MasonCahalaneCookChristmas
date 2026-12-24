@@ -17,7 +17,7 @@ import { RAMP, LAND, G, at, near, heading, height, slope } from './leap_path.js'
 const V = () => new THREE.Vector3(), clamp = THREE.MathUtils.clamp, turnTo = (a) => Math.atan2(Math.sin(a), Math.cos(a)), KEEP = 'xm_dream_best', HOME = { name: "Nan's house", icon: 'home', emoji: '🏠', x: 0, z: 9.4, at: [0, 0] };
 const FROM = -124, STRAIGHT = at(FROM, 0, {}), UP = { name: 'Escape ramp', icon: 'ramp', emoji: '🚀', x: STRAIGHT.x, z: STRAIGHT.z, at: [STRAIGHT.x, STRAIGHT.z] }, FOOT = { ...UP, x: at(-6, 0, {}).x, z: at(-6, 0, {}).z, at: [RAMP.x, RAMP.z] };      // (UP: a good way back up the straight, so you've a run at it)
 const RINGS = [[2.6, 5000, 'BULLSEYE!'], [5.5, 3000, 'WHAT A LANDING!'], [9, 1500, 'NICE ONE!'], [LAND.r, 750, 'ON TARGET!'], [1e9, 300, 'YOU MADE IT!']], PTS = { second: 10, cop: 150, one: 250 };
-const _o = {}, _n = {}, _v = V(), rest = () => new Promise(r => setTimeout(r, 0));
+const _o = {}, _n = {}, _v = V(), _b = V(), rest = () => new Promise(r => setTimeout(r, 0));
 
 export class Story {
   constructor(d) { this.d = d; this.riders = new Riders(d); this.riders.onIn = (n, of) => this.inn(n, of); this.stage = 'off'; this.t = 0; this.set = null; this.loading = null; this.score = 0; this.parts = {}; try { this.best = Math.max(0, parseInt(localStorage.getItem(KEEP)) || 0); } catch (e) { this.best = 0; } }
@@ -34,7 +34,7 @@ export class Story {
   start() { this.stage = 'go'; this.t = this.T = 0; this.score = 0; this.parts = {}; this.place = this.did = null; this.car = this.D.now || this.d.car; this.R = null; this.d.ease = 1; this.up = false; this.told = {}; this.late = 0;
     this.nav(HOME); this.first = 0.9; this.todo('GET THE FAMILY · follow the sat nav to Nan\'s'); }
   // (what the ramp and the beach are made of: fetched and built out of sight, a bit at a time, while they're all getting in)
-  load() { return this.loading || (this.loading = import('./leap_set.js').then(async ({ LeapSet }) => { if (this.stage === 'off') return; const s = new LeapSet(this.d); await s.ready(rest); if (this.stage === 'off') { s.dispose(); return; } this.set = s; if (this.up) this.rise(); }).catch(e => { this.loading = null; console.warn('dream: the ramp', e); })); }
+  load() { return this.loading || (this.loading = import('./leap_set.js').then(async ({ LeapSet }) => { if (this.stage === 'off') return; const s = new LeapSet(this.d); await s.ready(rest); if (this.stage === 'off') { s.dispose(); return; } this.set = s; s.onBang = (x, y, z, big) => this.bang(x, y, z, big); if (this.up) this.rise(); }).catch(e => { this.loading = null; console.warn('dream: the ramp', e); })); }
   got() { this.add('Police', PTS.cop); }
 
   collect() { this.stage = 'collect'; this.T = 0; this.d.ease = 0.35; this.say(this.xr ? "Get everyone in the car! They'll come out to you, or grab hold of them and drag them" : "Get everyone in the car! They'll come out to you, or GRAB them and drag them", 7); this.riders.gather(this.car); this.riders.go = true; this.count(); this.load(); }
@@ -62,6 +62,8 @@ export class Story {
 
   // ---------------------------------------------------------------- up it, off it, and down
   mount(me, p) { const y0 = this.y0 = this.d.g.room.park.ground(RAMP.x, RAMP.z); this.stage = 'ramp'; this.T = 0; this.d.ease = 0; this.R = { s: p.s, u: p.u, v: Math.max(5, me.v), dy: turnTo(me.ry - heading(p.s)), y: me.y || 0, yaw: 0, y0 }; this.D.brake = false; me.ride = (dt, x, y) => this.ride(me, dt, x, y); this.todo('HOLD ON!'); this.whoosh(3.2); }
+  // a firework (the guns' own bang, thinner and further off)
+  bang(x, y, z, big) { const X = this.d.guns && this.d.guns.sfx, t = performance.now(); if (!X || t - (this.bangT || 0) < 130) return; this.bangT = t; X.play('boom', _b.set(x, y, z), big ? 0.75 : 0.5, 1.25 + Math.random() * 0.7, 0.9); }
   whoosh(s) { const B = fxBus(); if (!B) return; const { ctx, out, noise } = B, t = ctx.currentTime, n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); n.buffer = noise; n.loop = true; f.type = 'bandpass'; f.Q.value = 0.8; f.frequency.setValueAtTime(260, t); f.frequency.exponentialRampToValueAtTime(1500, t + s); g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.30, t + s * 0.8); g.gain.linearRampToValueAtTime(0.001, t + s * 1.15); n.connect(f); f.connect(g); g.connect(out); n.start(t); n.stop(t + s * 1.2); }
   ride(me, dt, x, y) {
     const R = this.R, d = this.d, P = d.g.room.park, C = me.C; this.D.brake = false; if (!R || !(dt > 0)) return; const air = me.air || (me.air = { y: me.y || 0, tip: me.tip || 0, lean: 0 });
