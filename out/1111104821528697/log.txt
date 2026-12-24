@@ -1,0 +1,3 @@
+ui0-no 30s in sandybayroam
+ui0-no 33s SAYS sharper: strips could not be checked
+ui0-no 35s SAYS sharper: strips could not be checked
