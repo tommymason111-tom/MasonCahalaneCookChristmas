@@ -1,0 +1,2 @@
+crasht 22s {"by":"bmw","in":"bmw","stolen":[false,false,false,false,false],"dream":"none","stealable":"no list","runs":[{"top":6.89,"hit":null,"gap":3.69,"jukeMoved":0},{"top":6.89,"hit":null,"gap":3.69,"jukeMoved":0},{"top":6.86,"hit":null,"gap":4.58,"jukeMoved":0},{"top":12.61,"hit":[86,12.61,2.22],"gap":5.98,"jukeMoved":0}],"said":["That's MY car! Best deal I ever did, that. Mind the leather.","Mind my alloys!"],"paulNear":12.65,"vAtOut":0,"braking":false,"out":true,"dreamAfter":"none"}
+crasht 22s PROBLEMS 2 warning sharper: strips could not be checked
