@@ -1,0 +1,2 @@
+sp 41s done f1_mine f1_noin f1_nosh f1_painted f1_stolen f2_mine f2_noin f2_nosh f2_painted f2_stolen f3_mine f3_noin f3_nosh f3_painted f3_stolen
+sp 41s no errors
