@@ -26,7 +26,7 @@ export class Alive {
     if (this.mat) { this.glow = Math.max(0, this.glow - dt / 0.075); const g = this.glow; if (this.cold) this.mat.color.setRGB(1 + g * 0.2, 1 + g * 0.8, 1 + g * 0.6); else this.mat.color.setRGB(1 + g * 1.0, 1 + g * 0.62, 1 + g * 0.24); if (g === 0) this.mat = null; }
     const M = o.G && o.G.minigun; if (M && M.parts.hot) { M.parts.hot.visible = this.red > 0.02; M.uR.value = this.red; }
     // a thread of smoke off the end of it, once it's stopped
-    if (seen && this.since > 0.12 && this.since < 4 && this.hot[id] > 0.16 && (this.next -= dt) <= 0) { const h = this.hot[id], fx = o.fx; this.next = 0.055; const k = fx.one(2, muz, 0.012 + 0.012 * h, rnd(1.1, 0.7)); k.v.set(Math.sin(fx.t * 2.3) * 0.05, rnd(0.34, 0.24), Math.cos(fx.t * 1.9) * 0.05).add(fx.carry); k.grow = 0.055 + 0.05 * h; k.spin = rnd(1, -1); fx.col(k, 0.88, 0.88, 0.90, 0.10 + 0.16 * h); }
+    if (seen && this.since > 0.12 && this.since < 4 && this.hot[id] > 0.16 && (this.next -= dt) <= 0) { const h = this.hot[id], fx = o.fx; this.next = 0.055; const k = fx.one(2, muz, 0.018 + 0.016 * h, rnd(1.3, 0.9)); k.v.set(Math.sin(fx.t * 2.3) * 0.05, rnd(0.34, 0.24), Math.cos(fx.t * 1.9) * 0.05).add(fx.carry); k.grow = 0.07 + 0.07 * h; k.spin = rnd(1, -1); fx.col(k, 0.88, 0.88, 0.90, 0.18 + 0.26 * h); }
   }
   stop() { if (this.mat) this.mat.color.setRGB(1, 1, 1); this.mat = null; this.glow = this.red = 0; for (const k in this.hot) this.hot[k] = 0; }
 }
@@ -34,6 +34,6 @@ export class Alive {
 export function redHot(barrels) {
   const u = { value: 0 }, m = new THREE.ShaderMaterial({ uniforms: { uR: u }, transparent: true, depthWrite: false, toneMapped: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1,
     vertexShader: 'varying float vZ; varying vec3 vN; varying vec3 vP; void main() { vZ = - position.z; vec4 p = modelViewMatrix * vec4( position, 1.0 ); vP = p.xyz; vN = normalMatrix * normal; gl_Position = projectionMatrix * p; }',
-    fragmentShader: 'uniform float uR; varying float vZ; varying vec3 vN; varying vec3 vP; void main() { float k = uR * uR * smoothstep( 0.36 - 0.10 * uR, 0.74, vZ ), f = 0.55 + 0.45 * abs( dot( normalize( vN ), normalize( vP ) ) ); gl_FragColor = vec4( vec3( 1.0, 0.16 + 0.34 * k * k, 0.02 + 0.10 * k * k * k ) * k * f, 1.0 );\n#include <colorspace_fragment>\n}' });
+    fragmentShader: 'uniform float uR; varying float vZ; varying vec3 vN; varying vec3 vP; void main() { float e = smoothstep( 0.60 - 0.14 * uR, 0.78, vZ ), k = uR * uR * e * e, f = 0.55 + 0.45 * abs( dot( normalize( vN ), normalize( vP ) ) ); gl_FragColor = vec4( vec3( 0.85, 0.07 + 0.20 * k * k, 0.01 + 0.03 * k * k ) * k * f, 1.0 );\n#include <colorspace_fragment>\n}' });
   const o = new THREE.Mesh(barrels.geometry, m); o.frustumCulled = false; o.visible = false; o.name = 'gun red hot'; barrels.add(o); return [o, u];
 }
