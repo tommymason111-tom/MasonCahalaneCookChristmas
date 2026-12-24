@@ -1,1 +1,287 @@
 AQS3 172s round 1: took 136 s, out of the car 0, knocks 17
+AQS3 305s round 2: took 133 s, out of the car 0, knocks 30
+AQS3 305s 
+way round 3818 m, xr true, knocking things off so nothing's in the way
+the suitcase ready 9.7 s after the timing began, in the stood part
+stood: pictures 796 middle 18.8 95% 47.0 99% 72.8 over 20: 351 over 40: 68 over 100: 3 LONGEST 132 110 104 86 83 75
+getting in: pictures 100 middle 17.5 95% 62.8 99% 154.5 over 20: 42 over 40: 10 over 100: 2 LONGEST 155 100 79 78 63 57
+round 1: pictures 5739 middle 18.1 95% 46.4 99% 70.8 over 20: 2413 over 40: 467 over 100: 6 LONGEST 164 130 126 121 110 108
+round 2: pictures 6181 middle 16.6 95% 39.0 99% 54.2 over 20: 2232 over 40: 276 over 100: 5 LONGEST 153 115 115 104 102 99
+LATE stood: nearest bit of park missing 92 m off, at 0,4; buildings missing within 100 m 0.0 s; the clubhouse inside missing while it could be seen 0.0 s  (there 0.0 s)
+LATE getting in: nearest bit of park missing none within 100 m; buildings missing within 100 m 0.0 s; the clubhouse inside missing while it could be seen 0.0 s  (there 0.0 s)
+LATE round 1: nearest bit of park missing none within 100 m; buildings missing within 100 m 0.0 s; the clubhouse inside missing while it could be seen 0.0 s  (there 4.5 s)
+LATE round 2: nearest bit of park missing none within 100 m; buildings missing within 100 m 0.0 s; the clubhouse inside missing while it could be seen 0.0 s  (there 4.5 s)
+longest pieces between two step()s:
+  269 ms (1) Ragdoll.pause main.js 185:202 < pace npc.js 28:86
+  38 ms (1) sand beach_shapes.js 134:48 < Module.beach beach_shapes.js 218:28
+  15 ms (1) shape clubin.js 93:9 < ClubInside.fetch clubin.js 120:136
+  11 ms (2) shape park_builds.js 60:9 < async park_builds.js 44:146
+  11 ms (1) shape park_builds.js 61:9 < async park_builds.js 44:146
+  9 ms (1) cells beach_shapes.js 27:188 < seaPicture beach_shapes.js 29:109
+  8 ms (1) bumps beach_shapes.js 25:180 < sandPicture beach_shapes.js 28:110
+  8 ms (1) cells beach_shapes.js 27:188 < seaPicture beach_shapes.js 29:129
+  6 ms (1) shape park_builds.js 62:9 < async park_builds.js 44:146
+  6 ms (1) shape clubin.js 94:9 < ClubInside.fetch clubin.js 120:136
+  5 ms (1) things beach_shapes.js 125:9 < Module.beach beach_shapes.js 218:164
+  5 ms (1) further beach_shapes.js 110:350 < Module.beach beach_shapes.js 218:245
+  5 ms (1) further beach_shapes.js 112:359 < Module.beach beach_shapes.js 218:245
+  5 ms (1) things beach_shapes.js 116:119 < Module.beach beach_shapes.js 218:170
+AQS3 306s stood #53  104 ms (game 32, drawing 39, on the side 33) textures 0 shapes 0 shaders 4 heap 3.4 
+      handed over: 5 shader by drawing; 12 astc by sharper sharper.js 32 < sharpen famtex.js 84 5.67 MB; 11 shape again by drawing 1.38 MB; 2 picture by drawing 0.31 MB  
+      itself: 10 sm.render quality.js:503, 10 placeProp squad.js:830, 6 updateMatrixWorld three.module.js:7811, 5 tick solid.js:16, 4 (anon) character.js:414, 4 shaderSource, 4 begin occlude.js:93, 3 lay occlude.js:117, 3 syncDraw foods.js:594
+      in all: 71 tick main.js:189, 40 render look.js:136, 40 X.look.render, 23 updateCast main.js:873, 23 update character.js:480, 11 sm.render quality.js:503, 11 afterUpdate squad.js:807, 11 c.afterUpdate habits.js:571, 10 placeProp squad.js:830, 10 R.renderBufferDirect, 9 load party.js:29, 8 renderer.compileAsync main.js:125, 8 ready extras.js:66, 7 begin occlude.js:93, 5 tick solid.js:16, 4 talkPose character.js:408
+AQS3 306s stood #178  132 ms (game 4, drawing 8, on the side 120) textures 0 shapes 0 shaders 0 heap 28 
+      handed over: 10 astc by sharper sharper.js 32 < Module.sharpen things.js 111 5.00 MB; 12 astc by Module.sharpen surfaces.js 104 1.66 MB  
+      itself: 4 (anon) quality.js:461
+      in all: 12 tick main.js:189, 8 render look.js:136, 8 X.look.render, 4 sortCasters quality.js:459, 4 sm.render quality.js:503
+AQS3 306s stood #181  83 ms (game 5, drawing 78, on the side 0) textures 1 shapes 0 shaders 1 heap 18.4 
+      handed over: 1 shader by drawing; 9 astc by sharper sharper.js 32 < Module.sharpen things.js 111 4.50 MB; 1 picture by drawing 2.47 MB; 13 astc by Module.sharpen surfaces.js 104 2.44 MB; 4 astc by Module.sharpen park_mat.js 189 < Park.sharpen park.js 287 1.12 MB; 4 shape by drawing 0.65 MB; 3 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.63 MB  
+      itself: 58 getProgramParameter, 6 texSubImage2D, 5 find stickers.js:19, 3 load scanner.js:24, 3 setValue three.module.js:19350, 2 seg stickers.js:21, 2 distanceTo three.module.js:4507
+      in all: 81 tick main.js:189, 78 render look.js:136, 78 X.look.render, 70 R.renderBufferDirect, 58 getProgramParameter, 15 load scanner.js:24, 12 find stickers.js:19, 9 P.<computed>, 8 gl.<computed> chipload.js:18, 6 texSubImage2D, 6 seg stickers.js:21
+AQS3 306s stood #354  110 ms (game 80, drawing 24, on the side 7) textures 0 shapes 0 shaders 0 heap -23.3 
+      handed over: 6 astc by sharper sharper.js 32 < sharpen famtex.js 84 2.75 MB; 5 astc by sharper sharper.js 32 < Module.sharpen things.js 111 2.25 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.40 MB; 2 astc by sharper sharper.js 31 < Module.sharpen things.js 111 0.39 MB  
+      itself: 36 flats solid.js:58, 14 top park_near.js:32, 9 make floortop.js:12, 6 bindVertexArray, 6 room.floorAt sandybay.js:1413, 5 setFromRotationMatrix three.module.js:6967, 5 (garbage collector), 3 thick floortop.js:22, 2 (program)
+      in all: 98 tick main.js:189, 73 thick floortop.js:22, 70 make floortop.js:12, 41 under floortop.js:31, 40 keepUp loose.js:219, 39 Loose.floor loose.js:20, 39 floorBy loose.js:214, 38 flats solid.js:58, 37 update character.js:480, 33 top floortop.js:31, 23 room.floorAt sandybay.js:1413, 22 update npc.js:112, 22 update npc.js:156, 18 easeFloor ragdoll.js:1731, 18 animate ragdoll.js:1800, 17 height park.js:269
+AQS3 306s stood #383  86 ms (game 14, drawing 17, on the side 56) textures 0 shapes 0 shaders 0 heap 0.7 
+      handed over: 13 astc by sharper sharper.js 32 < Module.sharpen things.js 111 6.50 MB; 1 shader by drawing; 2 astc by sharper sharper.js 32 < sharpen famtex.js 84 0.89 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.28 MB; 1 picture by drawing 0.25 MB  
+      itself: 4 update three.module.js:18104, 3 useProgram, 2 update three.module.js:13833, 2 update rig.js:916, 2 updateMatrixWorld three.module.js:7811
+      in all: 31 tick main.js:189, 18 render look.js:136, 18 X.look.render, 11 update character.js:480, 9 updateCast main.js:873, 6 R.renderBufferDirect, 6 sync ragdoll.js:1919, 5 update rig.js:916, 5 F.update motion.js:282, 3 useProgram
+AQS3 306s getting in #6  155 ms (game 77, drawing 59, on the side 19) textures 0 shapes 20 shaders 0 heap 7.8 
+      handed over: 1 shader by drawing; 3 picture by drawing 3.16 MB; 27 shape by drawing 2.29 MB 
+      first drawn 35: 18.2 S car captur>turbo lever> Mesh/MeshBasicMaterial ; 8.7 SM car captur>sat nav Mesh/MeshBasicMaterial tex+1 ; 5.5 SM car captur> Mesh/MeshBasicMaterial ; 0.3 S park>park: mown grass Mesh/park ; 0.2 S car captur> Mesh/things ; 0.1 S park>park: green1 mid Mesh/park ; 0.1 S park>park: lights Mesh/park 
+      itself: 26 texSubImage2D, 21 (idle), 11 who, 6 (anon) drive.js:128, 5 measureText, 4 near scooter.js:73, 4 set details_sound.js:151, 3 applyNormalMatrix three.module.js:10129, 3 getParameters three.module.js:20650
+      in all: 136 tick main.js:189, 56 render look.js:136, 56 X.look.render, 40 update vrcomfort.js:62, 40 comfortTick main.js:1097, 39 gl.<computed> chipload.js:18, 38 R.renderBufferDirect, 38 P.<computed>, 26 texSubImage2D, 23 update drive.js:184, 23 D.update, 16 into wheel.js:49, 13 into satnav.js:79, 13 update crash.js:191, 12 draw satnav.js:177, 11 make wheel.js:117
+AQS3 306s getting in #7  100 ms (game 29, drawing 71, on the side 0) textures 3 shapes 0 shaders 1 heap 2.7 
+      handed over: 2 shader by drawing; 3 picture by drawing 3.16 MB; 27 shape by drawing 2.29 MB; 4 astc by drawing 1.12 MB  
+      itself: 36 getProgramParameter, 9 (program), 7 isEmpty three.module.js:4799, 6 blitFramebuffer, 4 (anon) choctub.js:115, 4 copy three.module.js:6013, 4 replaceLightNums three.module.js:19633, 3 update three.module.js:18104, 3 setProgram three.module.js:30647
+      in all: 100 tick main.js:189, 91 updateActiveInputSources __iwer.js:6300, 71 render look.js:136, 71 X.look.render, 51 R.renderBufferDirect, 36 getProgramParameter, 12 update character.js:480, 10 updateCast main.js:873, 7 look occlude.js:173, 7 hides occlude.js:168, 7 sm.render quality.js:503, 6 blitFramebuffer, 6 copySurface quality.js:477, 5 update drive.js:184, 5 D.update, 4 Bits crash_fx.js:12
+AQS3 306s getting in #10  78 ms (game 55, drawing 22, on the side 0) textures 0 shapes 1 shaders 4 heap 5.5 
+      handed over: 5 shader by drawing; 6 picture by drawing 6.58 MB; 35 shape by drawing 3.00 MB; 4 astc by drawing 1.12 MB 
+      first drawn 1: 0.4 S park hedges Mesh/park 
+      itself: 14 WebGLProgram three.module.js:19876, 11 pick crash_fx.js:96, 9 refreshTransformUniform three.module.js:27951, 9 update gait.js:176, 5 shaderSource, 5 needsUpdate three.module.js:15387, 4 step chatting.js:93, 3 lampPool crash_over.js:146, 3 bindTexture
+      in all: 87 tick main.js:189, 38 update drive.js:184, 38 D.update, 37 update crash.js:191, 29 render look.js:136, 29 X.look.render, 25 warm crash.js:204, 22 R.renderBufferDirect, 22 renderer.compileAsync main.js:125, 15 update character.js:480, 11 pick crash_fx.js:96, 11 ahead crash_over.js:156, 11 update crash_over.js:149, 10 updateCast main.js:873, 10 update gait.js:176, 9 setIdlePose character.js:321
+AQS3 306s getting in #12  79 ms (game 9, drawing 70, on the side 0) textures 0 shapes 2 shaders 0 heap 0.7 
+      handed over: 4 shader by drawing; 4 picture by drawing 4.68 MB; 4 astc by drawing 1.12 MB; 8 shape by drawing 0.71 MB 
+      first drawn 2: 26.5 SM knocked over Mesh/park: lamp glass ; 0.2 S knocked over Mesh/park 
+      itself: 23 getProgramParameter, 19 projectObject three.module.js:30184, 10 setValueM4 three.module.js:18564, 5 (program), 5 copyArray three.module.js:18358, 3 bindVertexArray, 3 updateMatrixWorld three.module.js:7811, 3 arraysEqual three.module.js:18344, 3 up gait.js:392
+      in all: 72 tick main.js:189, 70 render look.js:136, 70 X.look.render, 45 R.renderBufferDirect, 23 getProgramParameter, 3 bindVertexArray
+AQS3 306s round 1 #3 -3,10 v 40 coming 1/0 164 ms (game 40, drawing 117, on the side 7) textures 1 shapes 2 shaders 2 heap 5.5 
+      handed over: 2 shader by drawing; 3 astc by drawing 0.84 MB; 15 shape by drawing 0.74 MB; 2 picture by drawing 0.06 MB 
+      first drawn 3: 49.8 S knocked over Mesh/things SHADER ; 0.1 S park>park: numbers Mesh/MeshDepthMaterial ; 0.1 S park>park: mown grass Mesh/park 
+      itself: 72 getProgramParameter, 10 update three.module.js:18104, 9 update three.module.js:13833, 7 about crash_over.js:79, 7 traverseVisible three.module.js:7773, 7 begin occlude.js:93, 5 who, 4 updateMatrixWorld three.module.js:7811, 4 (program)
+      in all: 167 tick main.js:189, 126 render look.js:136, 126 X.look.render, 74 R.renderBufferDirect, 72 getProgramParameter, 27 update drive.js:184, 27 D.update, 15 update crash_over.js:149, 15 update crash.js:191, 13 sm.render quality.js:503, 9 base quality.js:502, 9 drawCasters quality.js:471, 9 ask crash_over.js:154, 7 update character.js:480, 7 about crash_over.js:79, 7 begin occlude.js:93
+AQS3 306s round 1 #4 -5,10 v 40 coming 1/1 76 ms (game 37, drawing 39, on the side 0) textures 0 shapes 1 shaders 0 heap 3.2 
+      handed over: 2 shader by drawing; 17 shape by drawing 0.85 MB; 3 astc by drawing 0.84 MB; 2 picture by drawing 0.06 MB 
+      first drawn 2: 0.2 S park>park: numbers Mesh/MeshDepthMaterial ; 0.1 S park>park ground Mesh/park 
+      itself: 11 tub crash_over.js:80, 6 (program), 5 Square park.js:60, 4 uniformMatrix4fv, 4 uniform3f, 4 updateMatrix three.module.js:7803, 3 look park.js:206, 3 R.renderBufferDirect, 3 uniform1f
+      in all: 75 tick main.js:189, 39 render look.js:136, 39 X.look.render, 26 R.renderBufferDirect, 16 ask crash_over.js:154, 16 update crash_over.js:149, 16 update crash.js:191, 16 update drive.js:184, 16 D.update, 15 update park.js:193, 15 P.update, 15 room.update sandybay.js:1434, 15 room.update sandybay_garden.js:121, 12 tub crash_over.js:80, 12 post crash_over.js:77, 12 gives crash_over.js:69
+AQS3 306s round 1 #5 -7,10 v 40 coming 0/0 86 ms (game 54, drawing 32, on the side 0) textures 0 shapes 0 shaders 0 heap -28 
+      handed over: 2 shader by drawing; 17 shape by drawing 0.85 MB; 3 astc by drawing 0.84 MB; 2 picture by drawing 0.06 MB  
+      itself: 8 probe crash.js:78, 6 uniformMatrix4fv, 5 (garbage collector), 4 gather crash.js:67, 3 uniform3f, 3 (program), 3 setFromRotationMatrix three.module.js:6967, 3 look park.js:206, 2 update satnav.js:169
+      in all: 76 tick main.js:189, 31 render look.js:136, 31 X.look.render, 17 R.renderBufferDirect, 15 update drive.js:184, 15 D.update, 14 update character.js:480, 13 probe crash.js:78, 13 into crash.js:99, 13 into drive.js:108, 11 clear drive.js:116, 10 updateCast main.js:873, 10 update npc.js:156, 7 look park.js:206, 7 update park.js:193, 7 P.update
+AQS3 306s round 1 #6 -9,10 v 40 coming 0/0 126 ms (game 84, drawing 42, on the side 0) textures 1 shapes 0 shaders 0 heap 3.2 
+      handed over: 2 shader by drawing; 2 picture by drawing 1.30 MB; 3 astc by drawing 0.84 MB; 2 shape by drawing 0.11 MB  
+      itself: 9 grass park.js:225, 9 texSubImage2D, 8 closePath, 6 updateMatrixWorld three.module.js:7811, 5 frame main.js:896, 4 update three.module.js:13833, 4 homes park.js:210, 4 solveLegs gait.js:577, 3 ellipse
+      in all: 124 tick main.js:189, 41 render look.js:136, 41 X.look.render, 29 update drive.js:184, 29 D.update, 26 R.renderBufferDirect, 24 update character.js:480, 20 chart satnav.js:198, 20 draw satnav.js:177, 20 update satnav.js:169, 19 look park.js:206, 19 update park.js:193, 19 P.update, 19 room.update sandybay.js:1434, 19 room.update sandybay_garden.js:121, 13 updateCast main.js:873
+AQS3 306s round 1 #432 -247,50 v 36 coming 0/0 77 ms (game 44, drawing 34, on the side 0) textures 0 shapes 2 shaders 1 heap 1.6 
+      handed over: 1 shader by drawing; 11 picture by drawing 1.58 MB 
+      first drawn 3: 10.2 M knocked car>knocked car Mesh/MeshDepthMaterial SHADER ; 1.2 SM sparks and dust Points/ShaderMaterial ; 0.0 SM bits off a car Mesh/MeshLambertMaterial 
+      itself: 11 getProgramParameter, 9 thump crash.js:143, 7 wake crash.js:166, 4 slerp three.module.js:3805, 3 projectObject three.module.js:30184, 3 update extras.js:45, 3 clamp motion.js:26, 2 createBiquadFilter, 2 lods park.js:213
+      in all: 76 tick main.js:189, 31 render look.js:136, 31 X.look.render, 25 update drive.js:184, 25 D.update, 24 meet crash.js:103, 23 knock crash.js:119, 20 R.renderBufferDirect, 16 sm.render quality.js:503, 15 drawCasters quality.js:471, 14 base quality.js:502, 14 thump crash.js:143, 12 update character.js:480, 12 updateCast main.js:873, 11 getProgramParameter, 8 wake crash.js:166
+AQS3 306s round 1 #433 -247,52 v 34 coming 0/0 82 ms (game 32, drawing 50, on the side 0) textures 2 shapes 3 shaders 0 heap 7.7 
+      handed over: 1 shader by drawing; 11 picture by drawing 2.55 MB; 2 shape again by drawing 0.21 MB; 3 shape by drawing 0.14 MB 
+      first drawn 3: 8.7 SM car captur>scrapes Mesh/MeshLambertMaterial tex+1 ; 1.2 SM knocked car>indicators Mesh/MeshBasicMaterial tex+1 ; 0.2 S car captur>indicators Mesh/MeshBasicMaterial 
+      itself: 7 getProgramParameter, 6 road park.js:258, 5 projectObject three.module.js:30184, 4 who, 4 getBindingState three.module.js:15320, 4 bindTexture, 3 getProgram three.module.js:30500, 3 bindVertexArray, 3 uniform1iv
+      in all: 85 tick main.js:189, 51 render look.js:136, 51 X.look.render, 38 R.renderBufferDirect, 26 update drive.js:184, 26 D.update, 23 update crash.js:191, 10 meet crash.js:103, 9 sm.render quality.js:503, 8 slide crash.js:133, 8 probe crash.js:78, 8 dent crash_fx.js:45, 8 base quality.js:502, 8 drawCasters quality.js:471, 7 getProgramParameter, 6 road park.js:258
+AQS3 306s round 1 #446 -249,65 v 21 coming 0/0 93 ms (game 35, drawing 53, on the side 5) textures 0 shapes 0 shaders 0 heap 1.6 
+      handed over: 33 shape again by drawing 1.89 MB; 10 picture by drawing 1.55 MB; 8 shape by drawing 0.38 MB; 4 shape again by WebGLShadowMap.base quality.js 502 0.14 MB  
+      itself: 17 update three.module.js:18104, 15 traverseVisible three.module.js:7773, 13 multiplyMatrices three.module.js:6301, 13 renderObjects three.module.js:30446, 13 (program), 10 off park_gate.js:223, 9 road park.js:258, 2 (garbage collector), 2 get pos foods.js:572
+      in all: 90 tick main.js:189, 63 render look.js:136, 63 X.look.render, 29 sm.render quality.js:503, 15 sortCasters quality.js:459, 14 base quality.js:502, 14 drawCasters quality.js:471, 13 room.update sandybay_garden.js:121, 12 update park.js:193, 12 P.update, 12 room.update sandybay.js:1434, 10 off park_gate.js:223, 10 update park_gate.js:224, 10 update drive.js:184, 10 D.update, 10 probe crash.js:78
+AQS3 306s round 1 #447 -249,66 v 19 coming 0/0 121 ms (game 85, drawing 22, on the side 15) textures 0 shapes 0 shaders 0 heap -241.3 
+      handed over: 10 picture by drawing 2.78 MB; 26 shape again by drawing 1.44 MB; 8 shape by drawing 0.38 MB; 4 shape again by WebGLShadowMap.base quality.js 502 0.14 MB  
+      itself: 35 (garbage collector), 9 chart satnav.js:198, 9 texSubImage2D, 8 (program), 7 meet crash.js:103, 6 update details.js:122, 5 draw satnav.js:177, 5 slope park.js:245, 4 closePath
+      in all: 69 tick main.js:189, 35 (garbage collector), 35 update drive.js:184, 35 D.update, 23 update satnav.js:169, 20 draw satnav.js:177, 17 render look.js:136, 17 X.look.render, 14 chart satnav.js:198, 13 R.renderBufferDirect, 11 slide crash.js:133, 11 update crash.js:191, 10 P.<computed>, 10 gl.<computed> chipload.js:18, 9 texSubImage2D, 7 meet crash.js:103
+AQS3 306s round 1 #462 -251,72 v 8 coming 0/0 99 ms (game 19, drawing 15, on the side 66) textures 1 shapes 0 shaders 1 heap 0.9 
+      handed over: 1 shader by drawing; 1 picture by Extras.ready extras.js 66 3.00 MB; 12 picture by drawing 1.61 MB  
+      itself: 9 update park_trees.js:119, 8 update drive.js:184, 6 texSubImage2D, 4 update three.module.js:18104, 3 test three.module.js:7221, 2 setValue three.module.js:19350, 2 who
+      in all: 33 tick main.js:189, 13 render look.js:136, 13 X.look.render, 9 update park_trees.js:119, 9 look park.js:206, 9 update park.js:193, 9 P.update, 9 room.update sandybay.js:1434, 9 room.update sandybay_garden.js:121, 8 update drive.js:184, 8 D.update, 7 P.<computed>, 7 gl.<computed> chipload.js:18, 7 ready extras.js:66, 6 texSubImage2D, 5 R.renderBufferDirect
+AQS3 306s round 1 #900 -319,-3 v 23 coming 0/0 79 ms (game 21, drawing 58, on the side 0) textures 0 shapes 0 shaders 0 heap 1.7 
+      handed over: 1 shader by drawing; 9 picture by drawing 1.52 MB; 7 shape by drawing 0.43 MB  
+      itself: 8 setValueAtTime, 8 compose three.module.js:6648, 5 uniformMatrix4fv, 5 hidesBox occlude.js:137, 5 qspring motion.js:43, 5 multiplyMatrices three.module.js:6301, 3 setProgram three.module.js:30647, 3 setValue three.module.js:19350, 3 copyArray three.module.js:18358
+      in all: 80 tick main.js:189, 56 render look.js:136, 56 X.look.render, 35 R.renderBufferDirect, 8 setValueAtTime, 8 setListener audio.js:91, 8 update character.js:480, 8 updateCast main.js:873, 8 syncDraw foods.js:594, 8 scene.onBeforeRender main.js:243, 7 hides occlude.js:168, 6 look occlude.js:173, 5 look park.js:206, 5 update park.js:193, 5 P.update, 5 room.update sandybay.js:1434
+AQS3 306s round 1 #1207 -278,-31 v 36 coming 2/0 79 ms (game 23, drawing 50, on the side 5) textures 0 shapes 0 shaders 0 heap 1.9 
+      handed over: 11 picture by drawing 1.58 MB; 8 shape by drawing 0.44 MB  
+      itself: 13 uniformMatrix4fv, 6 bindTexture, 6 (program), 6 update three.module.js:13833, 5 update park_trees.js:119, 4 disable, 4 compose three.module.js:6648, 4 car crash.js:90, 3 updateMatrixWorld three.module.js:7811
+      in all: 75 tick main.js:189, 53 render look.js:136, 53 X.look.render, 37 R.renderBufferDirect, 13 uniformMatrix4fv, 10 update character.js:480, 10 updateCast main.js:873, 9 sync ragdoll.js:1919, 8 look park.js:206, 8 update park.js:193, 8 P.update, 8 room.update sandybay.js:1434, 8 room.update sandybay_garden.js:121, 6 bindTexture, 5 update park_trees.js:119, 4 disable
+AQS3 306s round 1 #1266 -198,-17 v 40 coming 0/0 83 ms (game 25, drawing 58, on the side 0) textures 0 shapes 0 shaders 0 heap 1.5 
+      handed over: 4 picture by drawing 2.59 MB 
+      first drawn 1: 0.2 S park>park: numbers Mesh/MeshDepthMaterial 
+      itself: 10 updateMatrixWorld three.module.js:7811, 10 texSubImage2D, 8 update park_trees.js:119, 3 disable three.module.js:23208, 3 projectObject three.module.js:30184, 3 clearForces cannon-es.js:12944, 2 arraysEqual three.module.js:18344, 2 ellipse, 2 update three.module.js:13833
+      in all: 81 tick main.js:189, 55 render look.js:136, 55 X.look.render, 31 R.renderBufferDirect, 11 P.<computed>, 10 gl.<computed> chipload.js:18, 10 texSubImage2D, 8 look park.js:206, 8 update park.js:193, 8 P.update, 8 room.update sandybay.js:1434, 8 room.update sandybay_garden.js:121, 8 updateCast main.js:873, 8 update park_trees.js:119, 7 update character.js:480, 5 sync ragdoll.js:1919
+AQS3 306s round 1 #1352 -114,-2 v 36 coming 1/0 79 ms (game 22, drawing 58, on the side 0) textures 0 shapes 0 shaders 0 heap -30.1 
+      handed over: 8 picture by drawing 2.72 MB; 1 shape again by WebGLShadowMap.base quality.js 502 0.04 MB  
+      itself: 15 texSubImage2D, 11 update teddy.js:376, 3 multiplyMatrices three.module.js:6301, 3 (garbage collector), 3 setValue three.module.js:19240, 3 projectObject three.module.js:30184, 2 renderObject three.module.js:22640, 2 copyArray three.module.js:18358, 2 setProgram three.module.js:30647
+      in all: 75 tick main.js:189, 49 render look.js:136, 49 X.look.render, 35 R.renderBufferDirect, 17 P.<computed>, 17 gl.<computed> chipload.js:18, 15 texSubImage2D, 11 update teddy.js:376, 10 update character.js:480, 10 updateCast main.js:873, 7 sm.render quality.js:503, 6 sync ragdoll.js:1919, 5 base quality.js:502, 5 drawCasters quality.js:471, 4 draw satnav.js:177, 4 update satnav.js:169
+AQS3 306s round 1 #1354 -111,-1 v 33 coming 1/1 76 ms (game 21, drawing 55, on the side 0) textures 0 shapes 1 shaders 0 heap 1.4 
+      handed over: 7 picture by drawing 1.45 MB; 2 shape by drawing 0.13 MB; 1 shape again by WebGLShadowMap.base quality.js 502 0.04 MB 
+      first drawn 1: 0.1 S park>park ground Mesh/park 
+      itself: 6 uniformMatrix3fv, 6 putHome park_homes.js:75, 4 uniformMatrix4fv, 4 setValueV1i three.module.js:18593, 4 look park.js:206, 3 setProgram three.module.js:30647, 3 updateMatrixWorld three.module.js:7811, 3 (program), 3 hidesBox occlude.js:137
+      in all: 73 tick main.js:189, 50 render look.js:136, 50 X.look.render, 35 R.renderBufferDirect, 11 update park.js:193, 11 P.update, 11 room.update sandybay.js:1434, 11 room.update sandybay_garden.js:121, 10 look park.js:206, 10 update character.js:480, 10 updateCast main.js:873, 7 sync ragdoll.js:1919, 6 uniformMatrix3fv, 6 putHome park_homes.js:75, 6 show park.js:117, 5 F.update motion.js:282
+AQS3 306s round 1 #1649 -138,-81 v 24 coming 0/0 77 ms (game 53, drawing 23, on the side 0) textures 0 shapes 0 shaders 0 heap -91.5 
+      handed over: 10 picture by drawing 1.55 MB  
+      itself: 40 (garbage collector), 26 updateMatrixWorld three.module.js:7811, 12 (program), 10 move physfast.js:100
+      in all: 40 (garbage collector), 38 tick main.js:189, 25 render look.js:136, 25 X.look.render, 10 move physfast.js:100, 10 internalStep cannon-es.js:12553, 10 step cannon-es.js:12508, 10 step physics.js:115
+AQS3 306s round 1 #1742 -131,-80 v 23 coming 0/0 83 ms (game 37, drawing 46, on the side 0) textures 0 shapes 0 shaders 0 heap 1.8 
+      handed over: 12 picture by drawing 2.84 MB  
+      itself: 12 rootFloor ragdoll.js:1738, 11 texSubImage2D, 4 WebGLRenderer.renderBufferDirect three.module.js:29609, 4 fillText, 4 (idle), 3 Rig.hemStep rig.js:961, 3 updateMatrixWorld three.module.js:7811, 3 lay occlude.js:117, 2 compose three.module.js:6648
+      in all: 82 tick main.js:189, 45 render look.js:136, 45 X.look.render, 28 R.renderBufferDirect, 25 update character.js:480, 25 updateCast main.js:873, 13 P.<computed>, 12 setIdlePose character.js:321, 12 sync ragdoll.js:1919, 12 update gait.js:176, 12 rootFloor ragdoll.js:1738, 12 solveLegs gait.js:577, 12 solve gait.js:522, 11 texSubImage2D, 11 gl.<computed> chipload.js:18, 8 update drive.js:184
+AQS3 306s round 1 #2414 -148,151 v 26 coming 0/0 86 ms (game 24, drawing 54, on the side 8) textures 0 shapes 0 shaders 0 heap 1.1 
+      handed over: 10 picture by drawing 2.78 MB; 8 shape by drawing 0.50 MB  
+      itself: 29 texSubImage2D, 9 farSee park.js:183, 9 update three.module.js:13833, 8 look stereo.js:30, 6 traverseVisible three.module.js:7773, 5 closePath, 3 text satnav.js:176
+      in all: 85 tick main.js:189, 62 render look.js:136, 62 X.look.render, 43 R.renderBufferDirect, 29 texSubImage2D, 29 P.<computed>, 29 gl.<computed> chipload.js:18, 10 look park.js:206, 10 update park.js:193, 10 P.update, 10 room.update sandybay.js:1434, 10 room.update sandybay_garden.js:121, 9 farSee park.js:183, 9 update drive.js:184, 9 D.update, 8 draw satnav.js:177
+AQS3 306s round 1 #2805 -104,322 v 40 coming 0/0 99 ms (game 65, drawing 35, on the side 0) textures 0 shapes 0 shaders 0 heap -62.3 
+      handed over: 3 picture by drawing 1.33 MB; 1 shape by drawing 0.03 MB; 1 shape again by WebGLShadowMap.base quality.js 502 0.03 MB  
+      itself: 55 (garbage collector), 16 updateMatrixWorld three.module.js:7811, 10 refreshUniformsCommon three.module.js:28060, 10 (program), 8 copyArray three.module.js:18358, 4 uniformMatrix4fv, 4 (anon) ragdoll.js:1921, 2 P.update
+      in all: 55 (garbage collector), 48 tick main.js:189, 41 render look.js:136, 41 X.look.render, 25 R.renderBufferDirect, 5 sync ragdoll.js:1919, 5 update character.js:480, 5 updateCast main.js:873, 4 uniformMatrix4fv
+AQS3 306s round 1 #2843 -110,352 v 28 coming 0/0 76 ms (game 5, drawing 71, on the side 0) textures 0 shapes 0 shaders 0 heap 0.3 
+      handed over: 18 picture by drawing 3.03 MB; 1 shape by drawing 0.03 MB  
+      itself: 48 traverseVisible three.module.js:7773, 10 fillText, 7 setValueM4 three.module.js:18564, 4 uniform3f, 2 multiplyMatrices three.module.js:6301
+      in all: 76 tick main.js:189, 66 render look.js:136, 66 X.look.render, 49 sm.render quality.js:503, 48 sortCasters quality.js:459, 15 R.renderBufferDirect, 10 update drive.js:184, 10 D.update, 10 fillText, 10 speedo drive.js:72, 4 uniform3f
+AQS3 306s round 1 #2847 -111,357 v 24 coming 0/0 80 ms (game 35, drawing 45, on the side 0) textures 0 shapes -1 shaders 0 heap 0.9 
+      handed over: 13 picture by drawing 2.88 MB  
+      itself: 16 texSubImage2D, 12 at choctub.js:114, 6 WebGLRenderer.renderBufferDirect three.module.js:29609, 6 (program), 4 hits main.js:456, 3 setFromRotationMatrix three.module.js:6967, 3 top floortop.js:31, 3 setValue three.module.js:19350, 2 bufferSubData
+      in all: 80 tick main.js:189, 44 render look.js:136, 44 X.look.render, 29 R.renderBufferDirect, 18 P.<computed>, 16 gl.<computed> chipload.js:18, 16 texSubImage2D, 12 at choctub.js:114, 12 update choctub.js:182, 8 update character.js:480, 8 updateCast main.js:873, 7 room.update sandybay.js:1434, 7 room.update sandybay_garden.js:121, 5 update park.js:193, 5 P.update, 5 look park.js:206
+AQS3 306s round 1 #2891 -98,368 v 23 coming 0/0 92 ms (game 15, drawing 76, on the side 0) textures 0 shapes 0 shaders 0 heap 1 
+      handed over: 10 picture by drawing 2.78 MB; 1 shape again by WebGLShadowMap.base quality.js 502 0.03 MB  
+      itself: 18 bindTexture three.module.js:23648, 13 copies occlude.js:154, 11 texSubImage2D, 7 traverseVisible three.module.js:7773, 7 uniformMatrix4fv, 6 updateMatrixWorld three.module.js:7811, 3 setFromRotationMatrix three.module.js:6967, 3 allocateTextureUnit three.module.js:24729, 3 draw satnav.js:177
+      in all: 91 tick main.js:189, 74 render look.js:136, 74 X.look.render, 43 R.renderBufferDirect, 25 sm.render quality.js:503, 18 base quality.js:502, 18 drawCasters quality.js:471, 14 begin occlude.js:93, 13 copies occlude.js:154, 12 P.<computed>, 11 texSubImage2D, 11 gl.<computed> chipload.js:18, 8 update character.js:480, 8 updateCast main.js:873, 7 sortCasters quality.js:459, 7 uniformMatrix4fv
+AQS3 306s round 1 #2894 -95,369 v 25 coming 0/0 85 ms (game 24, drawing 61, on the side 0) textures 0 shapes 1 shaders 0 heap 0.7 
+      handed over: 7 picture by drawing 1.45 MB; 1 shape again by WebGLShadowMap.base quality.js 502 0.03 MB 
+      first drawn 1: 0.2 S park>park: numbers Mesh/MeshDepthMaterial 
+      itself: 15 updateMatrixWorld three.module.js:7811, 7 R.renderBufferDirect, 6 setBlending three.module.js:23345, 6 requestAnimationFrame, 4 uniformMatrix3fv, 4 applyMatrix4 three.module.js:4207, 4 update gait.js:176, 4 bindVertexArray, 3 getBoundingSphereAt three.module.js:34453
+      in all: 79 tick main.js:189, 60 render look.js:136, 60 X.look.render, 35 R.renderBufferDirect, 10 sm.render quality.js:503, 8 base quality.js:502, 8 drawCasters quality.js:471, 6 look park.js:206, 6 update park.js:193, 6 P.update, 6 room.update sandybay.js:1434, 6 room.update sandybay_garden.js:121, 6 requestAnimationFrame, 6 window.requestAnimationFrame, 6 lpTick menu.js:619, 4 update player.js:273
+AQS3 306s round 1 #2896 -93,369 v 26 coming 2/0 91 ms (game 29, drawing 55, on the side 7) textures 0 shapes 0 shaders 0 heap 1.2 
+      handed over: 8 picture by drawing 2.72 MB  
+      itself: 9 chart satnav.js:198, 9 updateMatrixWorld three.module.js:7811, 7 texSubImage2D, 6 look stereo.js:30, 5 projectObject three.module.js:30184, 4 update park_trees.js:119, 4 homes park.js:210, 3 traverseVisible three.module.js:7773, 3 bell carols.js:34
+      in all: 84 tick main.js:189, 53 render look.js:136, 53 X.look.render, 30 R.renderBufferDirect, 12 look park.js:206, 12 update park.js:193, 12 P.update, 12 room.update sandybay.js:1434, 12 room.update sandybay_garden.js:121, 10 update drive.js:184, 10 D.update, 10 update satnav.js:169, 9 chart satnav.js:198, 9 draw satnav.js:177, 7 texSubImage2D, 7 P.<computed>
+AQS3 306s round 1 #2947 -40,379 v 40 coming 0/0 95 ms (game 23, drawing 35, on the side 36) textures 0 shapes -1 shaders 0 heap 0.7 
+      handed over: 5 picture by drawing 1.39 MB; 6 shape by drawing 0.32 MB  
+      itself: 6 updateMatrixWorld three.module.js:7811, 4 sync ragdoll.js:1919, 4 renderObject three.module.js:22640, 4 fidget character.js:355, 4 applyMatrix4 three.module.js:5129, 4 think teddy.js:109, 3 who, 3 update rig.js:916, 2 uniformMatrix4fv
+      in all: 58 tick main.js:189, 36 render look.js:136, 36 X.look.render, 19 R.renderBufferDirect, 11 update character.js:480, 11 updateCast main.js:873, 7 sync ragdoll.js:1919, 5 look park.js:206, 5 update park.js:193, 5 P.update, 5 room.update sandybay.js:1434, 5 room.update sandybay_garden.js:121, 4 base quality.js:502, 4 drawCasters quality.js:471, 4 sm.render quality.js:503, 4 fidget character.js:355
+AQS3 306s round 1 #3165 127,407 v 15 coming 0/0 78 ms (game 17, drawing 61, on the side 0) textures 0 shapes 0 shaders 0 heap 1.4 
+      handed over: 10 picture by drawing 2.78 MB; 2 shape by drawing 0.09 MB  
+      itself: 14 texSubImage2D, 9 copy three.module.js:4066, 9 look occlude.js:173, 5 markUniformsLightsNeedsUpdate three.module.js:31054, 4 setFromAxisAngle three.module.js:3563, 4 arraysEqual three.module.js:18344, 4 reset three.module.js:33725, 2 updateMatrixWorld three.module.js:7811
+      in all: 70 tick main.js:189, 61 render look.js:136, 61 X.look.render, 42 R.renderBufferDirect, 15 P.<computed>, 15 gl.<computed> chipload.js:18, 14 texSubImage2D, 9 look occlude.js:173, 9 hides occlude.js:168, 5 update rig.js:916, 5 F.update motion.js:282, 5 sync ragdoll.js:1919, 5 update character.js:480, 5 updateCast main.js:873, 3 update drive.js:184, 3 D.update
+AQS3 306s round 1 #3195 134,374 v 34 coming 0/0 110 ms (game 57, drawing 54, on the side 0) textures 0 shapes 0 shaders 0 heap 1.8 
+      handed over: 7 picture by drawing 1.45 MB; 6 shape by drawing 0.31 MB 
+      first drawn 1: 0.1 S park>park: numbers Mesh/MeshDepthMaterial 
+      itself: 14 pop nav.js:64, 13 applyQuaternion three.module.js:4222, 10 path1 nav.js:51, 8 projectObject three.module.js:30184, 7 Rig.hemStep rig.js:961, 6 flatten three.module.js:18309, 6 applyMatrix4 three.module.js:4207, 5 hidesBox occlude.js:137, 5 setTexture2D three.module.js:24770
+      in all: 110 tick main.js:189, 55 update character.js:480, 55 updateCast main.js:873, 49 render look.js:136, 49 X.look.render, 33 R.renderBufferDirect, 27 c.idleTick life.js:57, 26 stick life.js:215, 26 tick life.js:157, 26 sync ragdoll.js:1919, 26 goTo character.js:874, 26 sideTrip character.js:852, 25 path1 nav.js:51, 25 path nav.js:50, 21 F.update motion.js:282, 20 update rig.js:916
+AQS3 306s round 1 #3196 134,372 v 34 coming 0/0 95 ms (game 34, drawing 60, on the side 0) textures 0 shapes 0 shaders 0 heap 2.2 
+      handed over: 6 picture by drawing 1.42 MB; 6 shape by drawing 0.31 MB 
+      first drawn 1: 0.2 S park>park: numbers Mesh/MeshDepthMaterial 
+      itself: 9 who, 9 updateMatrixWorld three.module.js:7811, 7 uniformMatrix4fv, 7 lods park.js:213, 6 fill, 5 texSubImage2D, 5 getParameters three.module.js:20650, 4 setValue three.module.js:19240, 4 hides occlude.js:168
+      in all: 95 tick main.js:189, 55 render look.js:136, 55 X.look.render, 44 R.renderBufferDirect, 19 update character.js:480, 19 updateCast main.js:873, 14 P.<computed>, 14 gl.<computed> chipload.js:18, 11 update drive.js:184, 11 D.update, 10 sync ragdoll.js:1919, 9 who, 9 look park.js:206, 9 update park.js:193, 9 P.update, 9 room.update sandybay.js:1434
+AQS3 306s round 1 #3210 139,347 v 40 coming 1/0 79 ms (game 38, drawing 41, on the side 0) textures 0 shapes 0 shaders 0 heap 1.3 
+      handed over: 4 picture by drawing 1.36 MB; 12 shape by drawing 0.64 MB  
+      itself: 14 multiplyMatrices three.module.js:6301, 14 updateMatrixWorld three.module.js:7811, 11 lay occlude.js:117, 10 frame main.js:896, 8 grass park.js:225, 5 set three.module.js:1138, 3 traverseVisible three.module.js:7773, 2 renderObjects three.module.js:30446
+      in all: 77 tick main.js:189, 41 render look.js:136, 41 X.look.render, 12 update drive.js:184, 12 D.update, 12 place drive.js:174, 11 lay occlude.js:117, 11 begin occlude.js:93, 10 look park.js:206, 10 update park.js:193, 10 P.update, 10 room.update sandybay.js:1434, 10 room.update sandybay_garden.js:121, 9 R.renderBufferDirect, 8 grass park.js:225, 3 sortCasters quality.js:459
+AQS3 306s round 1 #3212 139,343 v 40 coming 0/0 89 ms (game 24, drawing 65, on the side 0) textures 0 shapes 0 shaders 0 heap 1.2 
+      handed over: 1 picture by drawing 1.27 MB; 12 shape by drawing 0.64 MB 
+      first drawn 1: 0.2 S park>park: numbers Mesh/MeshDepthMaterial 
+      itself: 8 lay occlude.js:117, 6 updateMatrixWorld three.module.js:7811, 6 activeTexture, 4 copy three.module.js:3476, 3 refreshFogUniforms three.module.js:27963, 3 WebGLRenderer.renderBufferDirect three.module.js:29609, 3 multiplyMatrices three.module.js:6301, 3 projectObject three.module.js:30184, 3 getProgram three.module.js:30500
+      in all: 85 tick main.js:189, 64 render look.js:136, 64 X.look.render, 40 R.renderBufferDirect, 11 updateCast main.js:873, 11 update character.js:480, 8 lay occlude.js:117, 8 begin occlude.js:93, 7 sync ragdoll.js:1919, 7 F.update motion.js:282, 6 update rig.js:916, 6 activeTexture, 6 look park.js:206, 6 update park.js:193, 6 P.update, 6 room.update sandybay.js:1434
+AQS3 306s round 1 #3249 149,290 v 40 coming 0/0 77 ms (game 36, drawing 41, on the side 0) textures 0 shapes -1 shaders 0 heap 2.2 
+      handed over: 2 picture by drawing 2.53 MB; 8 shape by drawing 0.43 MB  
+      itself: 11 texSubImage2D, 6 fillText, 4 aim ragdoll.js:1870, 4 update park.js:193, 3 updateMatrixWorld three.module.js:7811, 3 pose teddy.js:310, 3 setValueV1f three.module.js:18398, 3 update details_fx.js:53, 2 (program)
+      in all: 74 tick main.js:189, 41 render look.js:136, 41 X.look.render, 31 R.renderBufferDirect, 13 updateCast main.js:873, 12 update character.js:480, 11 texSubImage2D, 11 P.<computed>, 11 gl.<computed> chipload.js:18, 9 draw satnav.js:177, 9 update satnav.js:169, 9 update drive.js:184, 9 D.update, 6 fillText, 6 text satnav.js:176, 6 sync ragdoll.js:1919
+AQS3 306s round 1 #3710 333,423 v 35 coming 0/0 77 ms (game 28, drawing 50, on the side 0) textures 0 shapes -1 shaders 0 heap 0.9 
+      handed over: 7 picture by drawing 2.69 MB  
+      itself: 15 (garbage collector), 11 texSubImage2D, 10 P.<computed>, 10 look park.js:206, 6 begin occlude.js:93, 4 enable three.module.js:23197
+      in all: 53 tick main.js:189, 40 render look.js:136, 40 X.look.render, 22 P.<computed>, 19 R.renderBufferDirect, 15 (garbage collector), 12 gl.<computed> chipload.js:18, 11 texSubImage2D, 10 look park.js:206, 10 update park.js:193, 10 P.update, 10 room.update sandybay.js:1434, 10 room.update sandybay_garden.js:121, 6 begin occlude.js:93
+AQS3 306s round 1 #3711 333,425 v 34 coming 0/0 85 ms (game 53, drawing 31, on the side 0) textures 0 shapes 0 shaders 0 heap -69.2 
+      handed over: 7 picture by drawing 1.45 MB  
+      itself: 40 (garbage collector), 15 update park_trees.js:119, 10 setValue three.module.js:19240, 9 updateMatrixWorld three.module.js:7811, 4 (program)
+      in all: 44 tick main.js:189, 40 (garbage collector), 18 render look.js:136, 18 X.look.render, 15 update park_trees.js:119, 15 look park.js:206, 15 update park.js:193, 15 P.update, 15 room.update sandybay.js:1434, 15 room.update sandybay_garden.js:121, 14 R.renderBufferDirect, 9 update drive.js:184, 9 D.update, 9 place drive.js:174
+AQS3 306s round 1 #3918 333,343 v 40 coming 0/0 99 ms (game 43, drawing 56, on the side 0) textures 0 shapes 0 shaders 0 heap 1 
+      handed over: 9 picture by drawing 1.52 MB; 3 shape by drawing 0.16 MB; 1 shape again by WebGLShadowMap.base quality.js 502 0.04 MB  
+      itself: 16 setFromRotationMatrix three.module.js:6967, 10 copyArray three.module.js:18358, 10 look occlude.js:173, 10 grass park.js:225, 8 pose motion.js:166, 6 lay occlude.js:117, 5 projectObject three.module.js:30184, 5 updateMatrix three.module.js:7803, 5 row park.js:238
+      in all: 99 tick main.js:189, 56 render look.js:136, 56 X.look.render, 29 R.renderBufferDirect, 25 update character.js:480, 25 updateCast main.js:873, 17 room.update sandybay.js:1434, 17 room.update sandybay_garden.js:121, 16 update rig.js:916, 16 F.update motion.js:282, 16 sync ragdoll.js:1919, 15 look park.js:206, 15 update park.js:193, 15 P.update, 10 look occlude.js:173, 10 hides occlude.js:168
+AQS3 306s round 1 #3921 331,338 v 40 coming 0/0 87 ms (game 46, drawing 41, on the side 0) textures 0 shapes 0 shaders 0 heap 1.3 
+      handed over: 4 picture by drawing 2.59 MB; 2 shape again by WebGLShadowMap.base quality.js 502 0.08 MB  
+      itself: 13 pop nav.js:64, 12 texSubImage2D, 10 update three.module.js:13833, 7 setFromRotationMatrix three.module.js:6967, 5 path1 nav.js:51, 5 bindTexture, 4 sort three.module.js:21464, 4 updateCast main.js:873, 4 get nav.js:61
+      in all: 87 tick main.js:189, 41 render look.js:136, 41 X.look.render, 39 updateCast main.js:873, 34 update character.js:480, 22 path1 nav.js:51, 22 path nav.js:50, 22 goTo character.js:874, 22 R.renderBufferDirect, 13 pop nav.js:64, 12 texSubImage2D, 12 P.<computed>, 12 gl.<computed> chipload.js:18, 11 sync ragdoll.js:1919, 5 bindTexture, 5 update satnav.js:169
+AQS3 306s round 1 #3922 330,336 v 40 coming 0/0 86 ms (game 40, drawing 46, on the side 0) textures 0 shapes 0 shaders 0 heap 1.2 
+      handed over: 1 picture by drawing 1.27 MB; 1 shape again by WebGLShadowMap.base quality.js 502 0.03 MB  
+      itself: 16 sort three.module.js:21464, 15 update gait.js:176, 11 lay occlude.js:117, 10 createGain, 7 multiplyMatrices three.module.js:6301, 7 look park.js:206, 5 updateMatrixWorld three.module.js:7811, 2 setProgram three.module.js:30647
+      in all: 87 tick main.js:189, 46 render look.js:136, 46 X.look.render, 19 updateCast main.js:873, 18 update character.js:480, 16 update gait.js:176, 15 setIdlePose character.js:321, 11 begin occlude.js:93, 11 lay occlude.js:117, 10 createGain, 10 bell carols.js:34, 10 update carols.js:23, 9 look park.js:206, 9 update park.js:193, 9 P.update, 9 room.update sandybay.js:1434
+AQS3 306s round 1 #4193 231,189 v 40 coming 0/0 108 ms (game 17, drawing 90, on the side 0) textures 0 shapes 0 shaders 0 heap 0.8 
+      handed over: 11 picture by drawing 2.81 MB  
+      itself: 15 update three.module.js:13833, 12 setProgram three.module.js:30647, 11 R.renderBufferDirect, 9 renderObjects three.module.js:30446, 7 bindVertexArray, 7 uniformMatrix4fv, 7 WebGLRenderer.renderBufferDirect three.module.js:29609, 5 copyArray three.module.js:18358, 5 vertexAttribPointer
+      in all: 107 tick main.js:189, 89 render look.js:136, 89 X.look.render, 74 R.renderBufferDirect, 17 update character.js:480, 17 updateCast main.js:873, 9 path1 nav.js:51, 9 path nav.js:50, 9 goTo character.js:874, 9 sideTrip character.js:852, 9 stick life.js:215, 9 tick life.js:157, 9 c.idleTick life.js:57, 7 bindVertexArray, 7 update rig.js:916, 7 F.update motion.js:282
+AQS3 306s round 1 #4212 218,162 v 28 coming 1/0 78 ms (game 19, drawing 47, on the side 11) textures 0 shapes -1 shaders 0 heap 1.4 
+      handed over: 8 picture by drawing 1.48 MB  
+      itself: 6 uniform3f, 5 cell crash.js:63, 4 (anon) s0:-1, 3 renderObject three.module.js:22640, 3 begin occlude.js:93, 3 setup three.module.js:15263, 3 multiplyMatrices three.module.js:6301, 3 uniformMatrix4fv, 3 traverseVisible three.module.js:7773
+      in all: 66 tick main.js:189, 47 render look.js:136, 47 X.look.render, 27 R.renderBufferDirect, 7 updateCast main.js:873, 7 update character.js:480, 6 sync ragdoll.js:1919, 6 uniform3f, 6 sm.render quality.js:503, 5 cell crash.js:63, 5 ahead crash_over.js:156, 5 update crash_over.js:149, 5 update crash.js:191, 5 update drive.js:184, 5 D.update, 4 begin occlude.js:93
+AQS3 306s round 1 #4213 217,161 v 27 coming 2/0 87 ms (game 23, drawing 64, on the side 0) textures 0 shapes 0 shaders 0 heap 1.7 
+      handed over: 8 picture by drawing 2.72 MB 
+      first drawn 1: 0.1 S park>park: numbers Mesh/MeshDepthMaterial 
+      itself: 13 texSubImage2D, 6 uniform4f, 5 get memory, 4 bindVertexArray, 4 update three.module.js:18104, 3 Rig.hemStep rig.js:961, 3 hidesBox occlude.js:137, 3 lay occlude.js:117, 3 updateMatrixWorld three.module.js:7811
+      in all: 83 tick main.js:189, 65 render look.js:136, 65 X.look.render, 45 R.renderBufferDirect, 14 P.<computed>, 13 texSubImage2D, 13 gl.<computed> chipload.js:18, 10 updateCast main.js:873, 10 update character.js:480, 8 sm.render quality.js:503, 7 sync ragdoll.js:1919, 6 base quality.js:502, 6 drawCasters quality.js:471, 6 uniform4f, 5 update rig.js:916, 5 F.update motion.js:282
+AQS3 306s round 1 #4327 190,84 v 26 coming 1/1 79 ms (game 19, drawing 60, on the side 0) textures 0 shapes 1 shaders 0 heap 1.3 
+      handed over: 11 picture by drawing 2.81 MB; 1 shape again by WebGLShadowMap.base quality.js 502 0.05 MB 
+      first drawn 2: 0.3 S park>park: numbers Mesh/MeshDepthMaterial ; 0.1 S park>park ground Mesh/park 
+      itself: 16 texSubImage2D, 15 update drive.js:184, 13 get three.module.js:17626, 10 update park_trees.js:119, 8 traverseVisible three.module.js:7773, 7 getParameters three.module.js:20650, 2 updateMatrixWorld three.module.js:7811, 2 F.update motion.js:282
+      in all: 78 tick main.js:189, 51 render look.js:136, 51 X.look.render, 26 R.renderBufferDirect, 16 P.<computed>, 16 gl.<computed> chipload.js:18, 16 texSubImage2D, 15 update drive.js:184, 15 D.update, 10 update park_trees.js:119, 10 look park.js:206, 10 update park.js:193, 10 P.update, 10 room.update sandybay.js:1434, 10 room.update sandybay_garden.js:121, 9 sortCasters quality.js:459
+AQS3 306s round 1 #5716 -37,10 v 40 coming 1/1 130 ms (game 25, drawing 100, on the side 5) textures 0 shapes 1 shaders 0 heap 2.1 
+      handed over: 8 picture by drawing 2.72 MB; 12 shape by drawing 0.61 MB 
+      first drawn 2: 0.2 S park>park ground Mesh/park ; 0.1 S park>park: numbers Mesh/MeshDepthMaterial 
+      itself: 17 texSubImage2D, 16 renderObject three.module.js:30469, 12 setMaterial three.module.js:23490, 12 row park.js:238, 8 hidesBox occlude.js:137, 6 P.addEventListener ledger.js:9, 6 setProgram three.module.js:30647, 6 fill, 5 put park.js:189
+      in all: 127 tick main.js:189, 93 render look.js:136, 93 X.look.render, 60 R.renderBufferDirect, 18 P.<computed>, 18 update park.js:193, 18 P.update, 18 room.update sandybay.js:1434, 18 room.update sandybay_garden.js:121, 18 gl.<computed> chipload.js:18, 17 texSubImage2D, 12 look park.js:206, 12 sm.render quality.js:503, 12 row park.js:238, 12 homes park.js:210, 11 base quality.js:502
+AQS3 306s round 1 #5717 -35,10 v 40 coming 0/0 80 ms (game 24, drawing 56, on the side 0) textures 0 shapes -1 shaders 0 heap 1.4 
+      handed over: 5 picture by drawing 1.39 MB; 12 shape by drawing 0.61 MB  
+      itself: 7 updateMatrixWorld three.module.js:7811, 6 look park.js:206, 6 advance gait.js:238, 6 projectObject three.module.js:30184, 5 uniformMatrix4fv, 5 setProgram three.module.js:30647, 5 setValue three.module.js:19240, 5 refreshUniformsCommon three.module.js:28060, 4 update park_trees.js:119
+      in all: 77 tick main.js:189, 56 render look.js:136, 56 X.look.render, 34 R.renderBufferDirect, 12 P.update, 12 room.update sandybay.js:1434, 12 room.update sandybay_garden.js:121, 11 look park.js:206, 11 update park.js:193, 10 sm.render quality.js:503, 10 drawCasters quality.js:471, 9 base quality.js:502, 8 update character.js:480, 8 updateCast main.js:873, 7 P.<computed>, 6 update gait.js:176
+AQS3 306s round 1 #5736 -5,10 v 40 coming 0/0 97 ms (game 54, drawing 44, on the side 0) textures 0 shapes 3 shaders 0 heap 3.7 
+      handed over: 10 picture by drawing 2.78 MB; 5 shape by drawing 0.34 MB; 5 shape again by drawing 0.24 MB; 2 shape again by WebGLShadowMap.base quality.js 502 0.21 MB 
+      first drawn 3: 0.2 S car ecosport>scrapes Mesh/MeshLambertMaterial ; 0.1 S car ecosport> Mesh/MeshDepthMaterial ; 0.0 S car ecosport> Mesh/things: glass 
+      itself: 20 fingers motion.js:309, 18 dent crash_fx.js:45, 11 P.update, 9 createVertexArray, 7 setProgram three.module.js:30647, 6 updateMatrixWorld three.module.js:7811, 3 setComponents three.module.js:13251, 3 copyArray three.module.js:18358, 3 getY three.module.js:10210
+      in all: 92 tick main.js:189, 34 render look.js:136, 34 X.look.render, 26 update character.js:480, 26 updateCast main.js:873, 22 R.renderBufferDirect, 22 pose motion.js:166, 20 D.update, 20 fingers motion.js:309, 19 update drive.js:184, 19 update crash.js:191, 18 dent crash_fx.js:45, 11 P.update, 11 room.update sandybay.js:1434, 11 room.update sandybay_garden.js:121, 9 createVertexArray
+AQS3 306s round 2 #363 -222,-18 v 15 coming 0/0 102 ms (game 29, drawing 68, on the side 5) textures 0 shapes 0 shaders 0 heap 1 
+      handed over: 11 picture by drawing 2.81 MB  
+      itself: 24 (garbage collector), 15 texSubImage2D, 10 standOn foods.js:924, 10 getBindingState three.module.js:15320, 5 farSee park.js:183, 5 update three.module.js:13833, 4 setValue three.module.js:19350, 3 flatten three.module.js:18309, 3 seqWithValue three.module.js:19384
+      in all: 76 tick main.js:189, 54 render look.js:136, 54 X.look.render, 45 R.renderBufferDirect, 24 (garbage collector), 16 P.<computed>, 16 gl.<computed> chipload.js:18, 15 texSubImage2D, 10 standOn foods.js:924, 10 update1 foods.js:730, 10 update foods.js:714, 5 farSee park.js:183, 5 look park.js:206, 5 update park.js:193, 5 P.update, 5 room.update sandybay.js:1434
+AQS3 306s round 2 #364 -222,-17 v 16 coming 0/0 115 ms (game 17, drawing 75, on the side 23) textures 0 shapes 0 shaders 0 heap -68 
+      handed over: 7 picture by drawing 1.45 MB  
+      itself: 42 (garbage collector), 25 (program), 11 wrap gait.js:56, 7 WebGLRenderer.renderBufferDirect three.module.js:29609, 5 setProgram three.module.js:30647, 4 begin occlude.js:93, 4 events audio.js:948, 4 updateMatrixWorld three.module.js:7811, 3 sort three.module.js:21464
+      in all: 51 tick main.js:189, 42 (garbage collector), 34 render look.js:136, 34 X.look.render, 20 R.renderBufferDirect, 14 update character.js:480, 14 updateCast main.js:873, 12 setIdlePose character.js:321, 11 wrap gait.js:56, 11 advance gait.js:238, 11 update gait.js:176, 4 begin occlude.js:93, 4 events audio.js:948, 4 tick audio.js:898, 4 sm.render quality.js:503, 3 base quality.js:502
+AQS3 306s round 2 #514 -250,71 v 10 coming 0/0 83 ms (game 31, drawing 15, on the side 37) textures 0 shapes 0 shaders 0 heap 1.6 
+      handed over: 16 picture by drawing 1.73 MB  
+      itself: 26 (idle), 8 get memory, 7 step teddybody.js:166, 6 clearRect, 2 fillRect, 2 getBindingState three.module.js:15320, 2 uniform1f, 2 update park_trees.js:119
+      in all: 37 tick main.js:189, 15 render look.js:136, 15 X.look.render, 10 R.renderBufferDirect, 9 step teddybody.js:166, 9 pose teddy.js:310, 9 update teddy.js:376, 8 W.on, 8 get memory, 8 mem, 7 update drive.js:184, 7 D.update, 6 clearRect, 6 speedo drive.js:72, 6 load club_darts.js:101, 5 draw club_darts.js:80
+AQS3 306s round 2 #1148 -325,-15 v 24 coming 0/0 104 ms (game 37, drawing 67, on the side 0) textures 0 shapes 0 shaders 0 heap 0.6 
+      handed over: 12 picture by drawing 2.84 MB  
+      itself: 40 texSubImage2D, 17 getParameters three.module.js:20650, 11 top floortop.js:31, 7 (program), 2 updateMatrixWorld three.module.js:7811
+      in all: 82 tick main.js:189, 67 render look.js:136, 67 X.look.render, 62 R.renderBufferDirect, 41 P.<computed>, 41 gl.<computed> chipload.js:18, 40 texSubImage2D, 14 updateCast main.js:873, 11 top floortop.js:31
+AQS3 306s round 2 #1254 -259,-28 v 40 coming 0/0 99 ms (game 26, drawing 73, on the side 0) textures 0 shapes 0 shaders 0 heap 1.4 
+      handed over: 4 picture by drawing 2.59 MB; 1 shape again by WebGLShadowMap.base quality.js 502 0.04 MB  
+      itself: 17 texSubImage2D, 8 renderObjects three.module.js:30446, 8 hidesBox occlude.js:137, 8 fill, 7 WebGLRenderer.renderBufferDirect three.module.js:29609, 7 uniformMatrix4fv, 4 show park.js:101, 4 projectObject three.module.js:30184, 4 copy three.module.js:4066
+      in all: 99 tick main.js:189, 73 render look.js:136, 73 X.look.render, 49 R.renderBufferDirect, 19 P.<computed>, 18 gl.<computed> chipload.js:18, 17 texSubImage2D, 10 update drive.js:184, 10 D.update, 9 update character.js:480, 9 updateCast main.js:873, 8 hidesBox occlude.js:137, 8 look occlude.js:173, 8 hides occlude.js:168, 8 chart satnav.js:198, 8 draw satnav.js:177
+AQS3 306s round 2 #3747 161,232 v 16 coming 0/0 88 ms (game 45, drawing 43, on the side 0) textures 0 shapes 0 shaders 0 heap 0.7 
+      handed over: 10 picture by drawing 1.55 MB 
+      first drawn 1: 0.1 S park>park: numbers Mesh/MeshDepthMaterial 
+      itself: 12 bufferSubData, 10 path1 nav.js:51, 8 (garbage collector), 7 pop nav.js:64, 7 projectObject three.module.js:30184, 5 updateHand player.js:347, 4 multiplyMatrices three.module.js:6301, 4 h nav.js:75, 4 setTexture2DArray three.module.js:24801
+      in all: 79 tick main.js:189, 35 render look.js:136, 35 X.look.render, 31 update character.js:480, 31 updateCast main.js:873, 25 path1 nav.js:51, 25 path nav.js:50, 25 goTo character.js:874, 13 P.<computed>, 13 R.renderBufferDirect, 12 bufferSubData, 8 (garbage collector), 7 pop nav.js:64, 5 update player.js:273, 5 updateHand player.js:347, 4 sync ragdoll.js:1919
+AQS3 306s round 2 #3748 161,231 v 15 coming 0/0 115 ms (game 87, drawing 28, on the side 0) textures 0 shapes -1 shaders 0 heap -54.7 
+      handed over: 9 picture by drawing 2.75 MB  
+      itself: 58 (garbage collector), 8 chart satnav.js:198, 7 texSubImage2D, 5 lods park.js:213, 5 (program), 3 multiplyMatrices three.module.js:6301, 2 applyAxisAngle three.module.js:4182, 2 applyMatrix4 three.module.js:4207, 2 getBindingState three.module.js:15320
+      in all: 58 (garbage collector), 57 tick main.js:189, 28 render look.js:136, 28 X.look.render, 18 R.renderBufferDirect, 12 update drive.js:184, 12 D.update, 9 draw satnav.js:177, 9 update satnav.js:169, 8 chart satnav.js:198, 8 P.<computed>, 8 gl.<computed> chipload.js:18, 7 update park.js:193, 7 P.update, 7 room.update sandybay.js:1434, 7 room.update sandybay_garden.js:121
+AQS3 306s round 2 #4987 173,46 v 24 coming 0/0 82 ms (game 19, drawing 60, on the side 3) textures 0 shapes 0 shaders 0 heap 0.7 
+      handed over: 9 picture by drawing 1.52 MB  
+      itself: 8 viewport, 3 updateMatrixWorld three.module.js:7811, 3 Rig.hemStep rig.js:961, 3 lay occlude.js:117, 3 WebGLRenderer.renderBufferDirect three.module.js:29609, 3 (garbage collector), 3 copy three.module.js:2480, 3 uniformMatrix4fv, 3 (anon) ragdoll.js:1747
+      in all: 77 tick main.js:189, 58 render look.js:136, 58 X.look.render, 40 R.renderBufferDirect, 15 update character.js:480, 15 updateCast main.js:873, 8 viewport, 8 update rig.js:916, 8 F.update motion.js:282, 8 sync ragdoll.js:1919, 4 Rig.hemStep rig.js:961, 4 sm.render quality.js:503
+AQS3 306s round 2 #4988 171,45 v 24 coming 0/0 153 ms (game 46, drawing 76, on the side 31) textures 0 shapes 0 shaders 0 heap -67 
+      handed over: 8 picture by drawing 1.48 MB  
+      itself: 45 (garbage collector), 22 (program), 12 frame main.js:896, 9 setFromRotationMatrix three.module.js:6967, 8 hidesBox occlude.js:137, 6 pose motion.js:166, 5 lighter quality.js:483, 5 multiplyMatrices three.module.js:6301, 5 update park_trees.js:119
+      in all: 87 tick main.js:189, 45 (garbage collector), 36 render look.js:136, 36 X.look.render, 24 update character.js:480, 24 updateCast main.js:873, 14 R.renderBufferDirect, 12 sync ragdoll.js:1919, 8 hidesBox occlude.js:137, 8 look occlude.js:173, 8 hides occlude.js:168, 7 pose motion.js:166, 6 update park.js:193, 6 P.update, 6 room.update sandybay.js:1434, 6 room.update sandybay_garden.js:121
+AQS3 306s no errors

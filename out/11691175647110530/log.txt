@@ -1,1 +1,13 @@
 Ziphonefeet 89s ready true cops true in 35516 ms
+Ziphonefeet 92s on foot true
+Ziphonefeet 101s road 1 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":6.43,"who":"the police car","inside":0,"pictures":900,"shots":27,"knocks":[]}
+Ziphonefeet 106s road 2 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":6.07,"who":"the police car","inside":0,"pictures":900,"shots":37,"knocks":[]}
+Ziphonefeet 110s road 3 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":6.41,"who":"the police car","inside":0,"pictures":900,"shots":45,"knocks":[]}
+Ziphonefeet 116s road 4 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":6.43,"who":"the police car","inside":0,"pictures":900,"shots":49,"knocks":[]}
+Ziphonefeet 121s road 5 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":6.29,"who":"the police car","inside":0,"pictures":900,"shots":62,"knocks":[]}
+Ziphonefeet 126s road 6 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":6.44,"who":"the police car","inside":0,"pictures":900,"shots":46,"knocks":[]}
+Ziphonefeet 135s van 7 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":5.58,"who":"the armoured van","inside":0,"pictures":1200,"shots":103,"knocks":[],"vanAbout":1193}
+Ziphonefeet 141s van 8 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":5.58,"who":"the armoured van","inside":0,"pictures":1200,"shots":123,"knocks":[],"vanAbout":1200}
+Ziphonefeet 147s van 9 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":5.61,"who":"the armoured van","inside":0,"pictures":1200,"shots":111,"knocks":[],"vanAbout":1200}
+Ziphonefeet 148s stepout car 5 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":1.07,"who":"the police car","inside":0,"pictures":120,"shots":5,"knocks":[],"v":"11.0 8.9 6.9 4.8 2.8 0.8 0.0 0.0 0.0 0.0 0.0 0.0"}
+Ziphonefeet 148s stepout car 2 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":1.22,"who":"the police car","inside":0,"pictures":120,"shots":4,"knocks":[],"v":"4.0 1.9 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0"}
