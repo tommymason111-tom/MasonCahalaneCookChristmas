@@ -153,7 +153,7 @@ export class FoodFight {
   spot(f) {
     const g = this.g, nav = g.room.nav, P = g.player.head, c = f.c, p = c.rag.root, y = this.floor(P.x, P.z), life = g.life, L = [], plot = life.allowed(p.x, p.z), far = Math.max(9, Math.hypot(P.x - p.x, P.z - p.z) + 3); if (!nav) return [{ x: p.x, z: p.z, hide: 0 }]; const ok = (x, z) => { const i = nav.idx(x, z); return i >= 0 && nav.free[i] && (!plot || life.allowed(x, z)); };
     const add = (x, z, hide, b) => { if (!ok(x, z)) return; const d = Math.hypot(P.x - x, P.z - z), w = Math.hypot(p.x - x, p.z - z); if (d < 1.9 || d > 7.8 || w > far || !this.clear(x, z, c, 1)) return; let row = 0; for (const q of this.F) if (q !== f && q.spot) { const o = Math.abs(turn(Math.atan2(x - P.x, z - P.z) - Math.atan2(q.spot.x - P.x, q.spot.z - P.z))); if (o < 0.38) row = Math.max(row, 1.3 * (1 - o / 0.38)); }      // (not one behind the other, from where you are)
-      L.push({ x, z, hide, b, s: -row + hide * 1.6 - w * 0.22 - Math.abs(d - 3.8) * 0.2 + Math.random() * 0.9 - (f.old && Math.hypot(f.old.x - x, f.old.z - z) < 0.8 ? 1.2 : 0) }); };
+      L.push({ x, z, hide, b, s: -row + hide * 2 - w * 0.22 - Math.abs(d - 3.8) * 0.2 + Math.random() * 0.9 - (f.old && Math.hypot(f.old.x - x, f.old.z - z) < 0.8 ? 1.2 : 0) }); };
     for (const b of this.low) for (let s = 0; s < 4; s++) { const nx = s === 0 ? -1 : s === 1 ? 1 : 0, nz = s === 2 ? -1 : s === 3 ? 1 : 0, mx = nx ? (nx < 0 ? b.x0 : b.x1) : 0, mz = nz ? (nz < 0 ? b.z0 : b.z1) : 0, len = nx ? b.z1 - b.z0 : b.x1 - b.x0; if (len < 0.6) continue;
       for (const o of [0, -0.3, 0.3]) { const x = nx ? mx + nx * 0.44 : (b.x0 + b.x1) / 2 + o * len, z = nz ? mz + nz * 0.44 : (b.z0 + b.z1) / 2 + o * len, dx = P.x - x, dz = P.z - z, d = Math.hypot(dx, dz) || 1; if ((dx * nx + dz * nz) / d < -0.55) add(x, z, 1, b); } }
     for (let i = 0; i < 26; i++) { const a = Math.random() * 6.283, d = rnd(2, 4.6); add(P.x + Math.sin(a) * d, P.z + Math.cos(a) * d, 0, null); }
@@ -289,7 +289,7 @@ export class FoodFight {
   sweepUp(q) { const i = this.yours.indexOf(q); if (i >= 0) { this.yours.splice(i, 1); q.it.thrower = q; q.f = null; q.hit = true; this.air.push(q); } q.fade = 0.001; }
 
   // ---------------- and it dies down ----------------
-  wind() { if (this.phase !== 'on') return; this.phase = 'end'; this.endAt = this.t - this.t0 + 3; this.sayT = 0; const L = this.F.filter(f => !f.c.down); if (L.length) this.say(pick(L).c, 'end', 5); for (const f of this.F) if (!f.c.down && f.st !== 'throw') f.gotT = rnd(1.2, 2.2); }
+  wind() { if (this.phase !== 'on') return; this.phase = 'end'; this.endAt = this.t - this.t0 + 3; this.sayT = 0; const L = this.F.filter(f => !f.c.down); if (L.length) this.say(pick(L).c, 'end', 5); this.soon(() => this.g.sfx('crowd_laugh', null, 0.4)); for (const f of this.F) if (!f.c.down && f.st !== 'throw') f.gotT = rnd(1.2, 2.2); }
   over() {
     const g = this.g, S = [...this.score].sort((a, b) => b[1].n - a[1].n), nm = (id) => (id === 'me' ? 'You' : this.name(id)); for (const f of this.F) this.give(f); this.F.length = 0; this.cool = rnd(...TUNE.cool); if (!this.fling) this.soon(() => g.hud.objective(''));
     // (who hit the most, and who had it in for whom)
@@ -297,10 +297,11 @@ export class FoodFight {
     const line = !S.length ? 'Everybody missed!' : `Top shot: ${nm(S[0][0])}, ${S[0][1].n} hit${S[0][1].n > 1 ? 's' : ''}.` + (top && top.n > 1 ? ` ${nm(top.by)} got ${top.on === 'me' ? 'you' : this.name(top.on)} ${times(top.n)}!` : ''); this.result = line; this.soon(() => g.hud.toast((g.vr ? 'Food fight over! ' : '🏆 Food fight over! ') + line, 6)); this.soon(() => g.sfx('victory', null, 0.5)); this.phase = 'tidy'; this.bits.dry();
   }
   // (Karen's done, or there isn't a Karen: anything left goes by itself)
-  finish() { for (const q of this.mess()) this.sweepUp(q); if (this.air.length) { return; } this.yours.length = 0; this.phase = null; }
+  finish() { for (const q of this.mess()) this.sweepUp(q); if (this.air.length) { return; } this.yours.length = TG.length = 0; this.phase = null; }
   // all of it away at once
   stop(hard) { this.brew = 0; this.log.length = 0; const g = this.g; if (this.nanIt) { const e = this.nanIt; this.nanIt = null; if (e.food && !e.food.dead) { e.food.heldBy = null; g.items.remove(e.food); } if (e.c.habit && e.c.habit.d === HABITS.ffNibble) g.life.habits.stop(e.c); }
     if (this.on) { for (const f of this.F) this.give(f, true); if (this.K) this.give(this.K, true); for (const q of this.air) if (!q.it.dead && q.it.thrower === q && (!q.it.heldBy || q.it.heldBy === HELD)) { q.it.thrower = null; g.items.remove(q.it); if (q.real) g.items.queueRespawn(q.it.type, rnd(3, 9)); } if (!this.fling && g.hud) g.hud.objective(''); }
-    this.F.length = this.air.length = this.yours.length = this.todo.length = 0; this.K = null; this.phase = null; if (hard) this.bits.clear(); this.cool = Math.max(this.cool, 30); }
+    this.F.length = this.air.length = this.yours.length = this.todo.length = 0; this.K = null; this.last = null; TG.length = 0; this.phase = null; if (hard) this.bits.clear(); this.cool = Math.max(this.cool, 30); }
+  dispose() { this.stop(true); this.bits.dispose(); this.broken = true; }
 }
 const TG = [], _q = new THREE.Quaternion(), _up = new THREE.Vector3(0, 0.22, 0);

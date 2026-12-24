@@ -1,7 +1,7 @@
 // THE FOOD FIGHT'S LINES (foodfight.js): what they shout as it starts, when they throw, when they get somebody, when they're got, and when it's over.
 // Affectionate, all of it; Nan's always kind, and nobody's ever cross with her
 export const SAY = {
-  in: { _: ['Oh, it is ON.', 'Right. RIGHT. You asked for it.', 'Every man for himself!'], tommy: ['Oh, it is ON.', 'Roasties at dawn, then.'], charli: ['Oh, you are ALL getting it.', 'I have waited all year for this.'], paul: ['Finally, a use for the cheap mince pies!', 'Right, sleeves up!'],
+  in: { _: ['Oh, it is ON.', 'Right. RIGHT. You asked for it.', 'Everyone for themselves!'], tommy: ['Oh, it is ON.', 'Roasties at dawn, then.'], charli: ['Oh, you are ALL getting it.', 'I have waited all year for this.'], paul: ['Finally, a use for the cheap mince pies!', 'Right, sleeves up!'],
     lisa: ["I've done a week of Christmas on the tills. Come ON then.", 'Oh, I am SO ready for this.'], sophie: ['Not the outfit. Okay. RIGHT.', 'Oh, you want to go? Let\'s go.'], jimmy: ["I've trained for this my whole life.", 'Ready, player one!'], michael: ['Ooh, go on then!'] },
   throw: { _: ['Incoming!', 'Have that!', 'Special delivery!', 'Catch!', 'Heads up!'], tommy: ['Cop that!', "That's what I call targeted marketing!"], charli: ["You're not insured for this!", 'Bon voyage!'], paul: ['Two for one!', 'Buy one, get one free!', "And that's a bargain!"],
     lisa: ['Unexpected item in the face area!', 'Clean-up on aisle three!'], sophie: ['Oops! Not sorry!', "That's going in the group chat!"], jimmy: ['Power up!', 'Special move!', 'Tall person advantage!'] },
