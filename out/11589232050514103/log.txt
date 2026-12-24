@@ -1,0 +1,58 @@
+pvtwo:lisa 61s 
+game there true table true d 0.83
+squeezed: cue hand card true in front true
+buttons Lisa | Nan | Tommy | Karen | Paul | Michael | Sophie | Jimmy | Two of us, taking turns | Just knocking about
+hit anything pointing at the card? false
+two of us true
+picked true
+state told on true cue still in hand hand card gone true true handsOff true
+mine true turn me handsOff false
+drawn 0.90
+hit: moving true v 6.0
+slowest picture so far 25 mean 4.0
+over true my shots 25 swaps 9 won 0,1 loops 867
+end card Rack them up again | Play somebody else | That'll do
+that'll do true
+after: on false card false open true game false turn 
+walked off: cue rest mean 2.6
+OBJ Charli breaks.
+TOAST Foul! The white went in. Lisa gets two shots.
+OBJ Lisa's go
+OBJ Lisa's go. Two shots. Move the white if you like: behind the line.
+TOAST The white's yours to put down behind the line: point at it, hold the trigger and move it
+TOAST Lisa's reds! So Charli's yellows. Lisa's go, still.
+OBJ Lisa's go: reds, 6 left. Two shots.
+TOAST Lisa pots one. Lisa goes again.
+OBJ Lisa's go: reds, 5 left. Two shots.
+TOAST Lisa has one more shot.
+OBJ Lisa's go: reds, 5 left.
+TOAST Charli's go.
+OBJ Charli's go
+OBJ Charli's go: yellows, 7 left.
+TOAST Charli pots one. Charli goes again.
+OBJ Charli's go: yellows, 6 left.
+TOAST Lisa's go.
+OBJ Lisa's go
+OBJ Lisa's go: reds, 5 left.
+TOAST Lisa pots one. Lisa goes again.
+OBJ Lisa's go: reds, 4 left.
+TOAST Lisa pots one. Lisa goes again.
+OBJ Lisa's go: reds, 3 left.
+TOAST Foul! The white went in. Charli gets two shots.
+OBJ Charli's go
+OBJ Charli's go: yellows, 6 left. Two shots. Move the white if you like: behind the line.
+TOAST Charli has one more shot.
+OBJ Charli's go: yellows, 6 left.
+TOAST Charli pots one. Charli goes again.
+OBJ Charli's go: yellows, 5 left.
+TOAST Lisa's go.
+OBJ Lisa's go
+OBJ Lisa's go: reds, 2 left.
+TOAST Lisa pots one. Lisa goes again.
+OBJ Lisa's go: reds, 1 left.
+TOAST Foul! Lisa hit a yellow first. Charli gets two shots.
+OBJ Charli's go
+OBJ Charli's go: yellows, 5 left. Two shots.
+TOAST Charli pots one. Charli goes again.
+OBJ Charli's go: yellows, 4 left. Two shots.
+pvtwo:lisa 61s PROBLEMS 1 warning sharper: strips could not be checked
