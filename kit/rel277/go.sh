@@ -60,8 +60,9 @@ TO=330 DEV=iphone t xsugar $S/thg/t_food_sugar.js XS sandybay
 TO=330 DEV=quest t xsugarvr $S/thg/t_food_vr.js XSV tewkes
 TO=400 DEV=quest t xscanvr $S/thg/t_bp_vr.js XBV - scanner,wrap sandybay
 TO=400 DEV=iphone t xscanph $S/thg/t_bp_tap.js XBT tewkes 0
-TO=400 DEV=pc t xshiny $S/thg/t_xf.js XFS sandybay shiny 0
-TO=400 DEV=iphone t xshinyph $S/thg/t_xf.js XFT tewkes shiny,dig 0
+TO=400 DEV=pc t xshiny $S/thg/t_xf.js XFS shiny sandybay 0
+TO=400 DEV=iphone t xshinyph $S/thg/t_xf.js XFT shiny tewkes 0
+TO=400 DEV=pc t xdig $S/thg/t_xf.js XFD dig tewkes 0
 TO=400 DEV=quest t xmopvr $S/thg/t_xfl_vr.js XFV sandybay 0
 TO=400 DEV=quest t xparkvr $S/thg/t_xpk_vr.js XPV
 TO=400 DEV=iphone t xparkph $S/thg/t_xpk_phone.js XPP roam
