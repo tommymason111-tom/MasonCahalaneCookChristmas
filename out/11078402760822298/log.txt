@@ -1,3 +1,5 @@
 TIPPC 36s in
 TIPPC 37s drunk by hand {"on":true,"level":1,"left":27.966666666666665,"frames":8,"held":false}
 TIPPC 41s {"spot":{"x":4.649999999999999,"z":0.75,"yaw":2.0943951023931953,"s":29},"at6":[6,0.99,35],"afterWater":5,"wornOffAfter":35,"said":["michael: wobble","[hic!]","[hic!]","joan: There's coffee in the kitchen, sweetheart. Have one for me.","paul: tinker","sophie: chatter","lisa: teddyKiss","[Pardon!]","karen: chatter","joan: Hold on to me, love. I've got you.","[HIC-UP!]","jimmy: chatter","[HIC!]","[HIC-UP!]","charli: chatter","michael: chatter","[Pardon!]","[Pardon!]","[HIC!]","joan: chatter","[HIC!]","paul: chatter","[Pardon!]","[HIC!]","sophie: chatter","[HIC-UP!]","lisa: chatter","[HIC!]","[Pardon!]","[Pardon!]","jimmy: Your ping is terrible right now.","paul: deal"]}
+TIPPC 67s same as before to the dot true and different in between true [true,true,false,1.0666083612715593,0.1520295549071853] {"zoom":1,"softened":0,"live":false,"rt":false,"own":0,"soft":0}
+TIPPC 67s no errors
