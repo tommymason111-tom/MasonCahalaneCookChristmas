@@ -1,8 +1,0 @@
-tkB1 20s ready true cops true in 9564 ms
-tkB1 35s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'toFixed')
-    at eval (eval at evaluate (:311:30), <anonymous>:4:1664)
-    at Array.map (<anonymous>)
-    at eval (eval at evaluate (:311:30), <anonymous>:4:1653)
-    at T.step (eval at evaluate (:311:30), <anonymous>:4:98)
-    
-tkB1 35s PROBLEMS 1 warning sharper: strips could not be checked

@@ -1,0 +1,18 @@
+N_is2 6s in
+N_is2 74s loaded in 4.2 s, computer 107.6 ms, q high, map 453 ms, details 292 ms all in place 2.4 s after they were started, sandybay, in after 0.2 s, pictures 5748 in 60 s, everyone in true, steps over 50: 4, over 100: 0, longest 66, longest gap 78, ended at -25,17
+N_is2 74s +2.3s 58ms sent 0.3MB shaders 0
+N_is2 74s      19 work details.js:133 > work2 details.js:134 > J details.js:119 > cardStrings details_25b.js:66 > wallClear details_core.js:181 > wallRay details_core.js:167
+N_is2 74s      9 (program) :0
+N_is2 74s +3s 66ms sent 1.3MB shaders 0
+N_is2 74s      36 (program) :0
+N_is2 74s      11 onAnimationFrame three.module.js:29961 > tick main.js:190 > frame main.js:913 > render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998
+N_is2 74s      sent: texSubImage2D 1.0MB 2ms [gl.<computed> chipload.js 18 < Object.texSubImage2D three.module.js 23738 < inStrips sharper.js 77 < D.sheet details.js 126 < http://localhost:38099/js/xmas details.js 124]
+N_is2 74s +13.3s 55ms sent 0.3MB shaders 0
+N_is2 74s      38 (program) :0
+N_is2 74s      10 onAnimationFrame three.module.js:29961 > tick main.js:190 > frame main.js:913 > render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998
+N_is2 74s +58.7s 52ms sent 0.2MB shaders 0
+N_is2 74s      23 (garbage collector) :0
+N_is2 74s      15 onAnimationFrame three.module.js:29961 > tick main.js:190 > frame main.js:913 > render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998
+N_is2 74s      15 (program) :0
+N_is2 74s JSON {"place":"sandybay","dev":"iphone","bench":107.6,"steps":[[2.3,58,0.3,0,"19 work details.js:133 > work2 details.js:134 > J details.js:119 > cardStrings details_25b.js:66 > wallClear details_core.js:181 > wallRay details_core.js:167"],[3,66,1.3,0,"36 (program) :0"],[13.3,55,0.3,0,"38 (program) :0"],[58.7,52,0.2,0,"23 (garbage collector) :0"]]}
+N_is2 74s PROBLEMS 1 warning sharper: strips could not be checked
