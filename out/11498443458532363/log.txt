@@ -1,9 +1,0 @@
-FEETr 55s ready true cops true in 30534 ms
-FEETr 58s on foot true
-FEETr 64s road 1 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":6.41,"who":"the police car","inside":0,"pictures":900,"shots":33,"knocks":[]}
-FEETr 67s road 2 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":6.33,"who":"the police car","inside":0,"pictures":900,"shots":26,"knocks":[]}
-FEETr 71s road 3 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":2.62,"who":"the police car","inside":0,"pictures":900,"shots":39,"knocks":[]}
-FEETr 74s road 4 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":6.43,"who":"the police car","inside":0,"pictures":900,"shots":38,"knocks":[]}
-FEETr 77s road 5 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":6.34,"who":"the police car","inside":0,"pictures":900,"shots":73,"knocks":[]}
-FEETr 80s road 6 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":6.45,"who":"the police car","inside":0,"pictures":900,"shots":50,"knocks":[]}
-FEETr 80s PROBLEMS 1 warning sharper: strips could not be checked
