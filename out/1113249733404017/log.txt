@@ -1,4 +1,0 @@
-eatpc 40s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'clear')
-    at eval (eval at evaluate (:311:30), <anonymous>:1:845)
-    at async <anonymous>:337:30
-eatpc 40s PROBLEMS 1 warning sharper: strips could not be checked
