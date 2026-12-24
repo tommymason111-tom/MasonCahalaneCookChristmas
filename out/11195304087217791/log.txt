@@ -1,0 +1,10 @@
+cartw 47s parked captur turned 0: 70 dropped, 66 on it, 4 fell off, 0 still moving; off by more than 3 up / 8 down: 0 
+cartw 47s parked ecosport turned 90: 65 dropped, 63 on it, 2 fell off, 0 still moving; off by more than 3 up / 8 down: 11 sprout -8cm at y 1.38, mincepie -8cm at y 1.39, cokezero -8cm at y 1.36, orange -8cm at y 1.39, mincepie -9cm at y 1.39, roastie -9cm at y 1.39, orange -8cm at y 1.34, cokezero -39cm at y 1.63
+cartw 47s parked juke turned 90: 70 dropped, 66 on it, 4 fell off, 0 still moving; off by more than 3 up / 8 down: 0 
+cartw 47s parked bmw turned 90: 80 dropped, 78 on it, 2 fell off, 0 still moving; off by more than 3 up / 8 down: 0 
+cartw 47s at an angle captur turned 34: 70 dropped, 66 on it, 4 fell off, 0 still moving; off by more than 3 up / 8 down: 5 mincepie -27cm at y 1.04, orange -37cm at y 1.04, mincepie -29cm at y 1.04, roastie -38cm at y 1.04, orange -28cm at y 1.04
+cartw 47s at an angle ecosport turned 124: 65 dropped, 63 on it, 2 fell off, 0 still moving; off by more than 3 up / 8 down: 6 mincepie -39cm at y 1.07, orange -29cm at y 1.07, mincepie -58cm at y 0.72, roastie -20cm at y 1.24, orange -34cm at y 1.07, cokezero -39cm at y 1.63
+cartw 47s at an angle juke turned 124: 70 dropped, 66 on it, 4 fell off, 0 still moving; off by more than 3 up / 8 down: 4 orange -28cm at y 1.05, mincepie -37cm at y 1.05, roastie -73cm at y 0.64, orange -34cm at y 1.05
+cartw 47s at an angle bmw turned 124: 80 dropped, 79 on it, 1 fell off, 0 still moving; off by more than 3 up / 8 down: 1 orange -29cm at y 0.79
+cartw 47s colliders 582, per car 78,75,76,81
+cartw 47s PROBLEMS 1 warning sharper: strips could not be checked
