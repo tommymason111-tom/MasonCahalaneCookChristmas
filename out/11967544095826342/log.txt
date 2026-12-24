@@ -1,0 +1,15 @@
+viQ2 45s visit 1 to sandybay: 1034 things, 1935418 triangles, 154 pictures worn, shapes on the chip 588, pictures 362
+viQ2 110s visit 1 to tewkes: 1192 things, 1537315 triangles, 170 pictures worn, shapes on the chip 622, pictures 338 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+viQ2 173s visit 2 to sandybay: 1114 things, 2198612 triangles, 158 pictures worn, shapes on the chip 572, pictures 354
+viQ2 173s    new: park: clubhouse near, park: clubhouse glass, park: door, park: door glass, park: clubhouse far, park: terrace near, park: terrace far, park: annexe near, park: annexe far, park: changing near, park: changing far, park: pool near
+viQ2 173s    against the first visit, bits of 256 gone dark / changed: kitchen-4.2 0/9, lounge-0 0/8, kitchen-0 0/7, kitchen-2.1 0/2, redBedroom-0 0/2, hall-4.2 0/1
+viQ2 223s visit 2 to tewkes: 1190 things, 1534849 triangles, 167 pictures worn, shapes on the chip 585, pictures 339 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+viQ2 223s    against the first visit, bits of 256 gone dark / changed: kitchen-0 3/7, kitchen-2.1 0/7, bed-2.1 0/7, study-0 0/5, lounge-0 0/4, kitchen-4.2 0/4
+viQ2 278s visit 3 to sandybay: 1103 things, 2206321 triangles, 157 pictures worn, shapes on the chip 566, pictures 353
+viQ2 278s    new: park: clubhouse near, park: clubhouse glass, park: door, park: door glass, park: clubhouse far, park: terrace near, park: terrace far, park: annexe near, park: annexe far, park: changing near, park: changing far, park: pool near
+viQ2 278s    against the first visit, bits of 256 gone dark / changed: kitchen-4.2 0/13, kitchen-0 0/2, redBedroom-0 0/2, bathroom-4.2 0/1, lounge-0 0/0, lounge-2.1 0/0
+viQ2 326s visit 3 to tewkes: 1184 things, 1529959 triangles, 167 pictures worn, shapes on the chip 585, pictures 337 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+viQ2 326s    against the first visit, bits of 256 gone dark / changed: kitchen-0 2/5, kitchen-4.2 1/7, bed-2.1 0/7, kitchen-2.1 0/6, study-0 0/5, hall-0 0/3
+viQ2 326s PROBLEMS 12 visit 1 tewkes: no shape 
+   visit 2 tewkes: no shape 
+   visit 3 tewkes: no shape 
