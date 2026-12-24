@@ -974,7 +974,7 @@ Rig.prototype.hemStep = function (dt, seen) {
           C.d0[m * nc + ci] = Math.hypot(x - c.a[0] - ax * t, y - c.a[1] - ay * t, z - c.a[2] - az * t); }); } }
     C.sit = new Float32Array(2); C.hx = Math.abs(this.r.defs[H.legs ? H.legs[0] : 0].a.x) || 0.1; C.ld = H.legs ? H.legs.map(i => { const d = this.r.defs[i]; return d.b.clone().sub(d.a).normalize(); }) : null; }
   // (how far each thigh is lifted from the hips: sitting, the dress goes with the legs instead (w2); walking, as it hangs)
-  if (C.wm2) for (let s = 0; s < 2; s++) { _v.copy(C.ld[s]).applyQuaternion(this.Q[H.legs[s]]); _v2.set(0, -1, 0).applyQuaternion(this.Q[this.spec.pelvis]); const a = Math.acos(Math.max(-1, Math.min(1, _v.dot(_v2)))), t = Math.min(1, Math.max(0, (a - 0.8) / 0.5)); C.sit[s] = t * t * (3 - 2 * t); }
+  if (C.wm2) for (let s = 0; s < 2; s++) { _v.copy(C.ld[s]).applyQuaternion(this.Q[H.legs[s]]); _v2.set(0, -1, 0).applyQuaternion(this.Q[this.spec.pelvis]); const a = Math.acos(Math.max(-1, Math.min(1, _v.dot(_v2)))), t = Math.min(1, Math.max(0, (a - 0.8) / 0.5)); C.sit[s] = Math.max(t * t * (3 - 2 * t), C.sitK || 0); }      // (sat on something high their thighs slope down, and the dress still goes with them: Sophie's stuck out in front of her off the beds)
   const M = C.M, Q = this.Q, S = this.S, P = this.P, R = this.spec.rest;
   H.caps.forEach((c, ci) => { const A = C.cap[ci][0], B = C.cap[ci][1]; this.D(c.i, pt.set(c.a[0], c.a[1], c.a[2]), A); this.D(c.i, pt.set(c.b[0], c.b[1], c.b[2]), B); });
   if (C.seg) H.segs.forEach((c, ci) => { this.D(c.i, pt.set(c.a[0], c.a[1], c.a[2]), C.seg[ci][0]); this.D(c.i, pt.set(c.b[0], c.b[1], c.b[2]), C.seg[ci][1]); });
