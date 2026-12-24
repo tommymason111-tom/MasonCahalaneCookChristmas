@@ -15,4 +15,8 @@ r jumph iphone nodraw t_jump.js JH phone tewkes hangry
 r dpool iphone nodraw t_dk_pool.js POOL
 r smokt iphone nodraw t_smoke.js SMT tewkes hangry
 r ride pc draw t_ridedraw.js RIDE
+r storyvr quest nodraw t_story_vr.js STORYVR
+r smoks iphone nodraw t_smoke.js SMS sandybay roam
+r smokq quest nodraw t_smoke.js SMQ sandybay hangry
+r swing pc draw t_swing.js SWR rel joan,paul,jimmy
 wait; echo done > $O/all.txt
