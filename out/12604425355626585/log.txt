@@ -1,0 +1,2 @@
+p4seestop 81s {"slow":["88 0 63.9 family 1.7","100 0 85.2 family 1.7"],"first":{"n":152,"game":6,"draw":5.6,"cars":0.7,"nextDraw":5},"early":true,"worst":{"standing":29.2,"off to it":85.2,"round it":12.7,"beside it":15.4},"most":{"standing":211,"off to it":5438,"round it":964,"beside it":218},"shown":{"shown":4,"whole":1},"n":292}
+p4seestop 81s PROBLEMS 1 warning sharper: strips could not be checked
