@@ -1,2 +1,0 @@
-npcsit3 48s {"id":"winnie","floor":0,"h":0,"seated":false,"feet":"lowest skin -0.1 cm off floor"}
-npcsit3 48s PROBLEMS 1 warning sharper: strips could not be checked
