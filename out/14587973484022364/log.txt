@@ -1,7 +1,0 @@
-h5 9s no way at it: house 0.40x20.70 h0.95 at -14.2,-3.5
-h5 17s house 25.82x0.70 h1.60 at -1.1,-13.4: GAVE crush kg 117 leaves speed 3.8 -> 3.4 past it -1.4 m, over 1, step 9.6 ms, most 0.022, moving 0 heap 0/0 0/0 1560/1560 18/18 crash leaves,crash thud
-h5 18s house 0.35x9.80 h1.90 at 13.5,-8.2: GAVE crush kg 131 leaves speed 5.9 -> 5.4 past it -1.6 m, over 1, step 4.5 ms, most 0.022, moving 0 heap 0/0 0/0 3090/3090 36/36 crash leaves,crash thud
-h5 20s house 0.30x0.30 h2.40 at 10.2,6.2: STOPPED IT kg -  speed 8.6 -> 3.3 past it -5.4 m, over 0, step 6.5 ms, most 0.025, moving 0 heap 0/0 0/0 3090/3090 36/36 crash crash,alarm,sd_glass
-h5 21s house 0.60x1.70 h0.90 at 25.1,-17.4: GAVE drawn kg 30 pot speed 3.8 -> 3.7 past it 0.0 m, over 1, step 4.3 ms, most 0.000, moving 0 heap 0/0 0/0 3090/3090 36/36 alarm,hit_ceramic,crash crash
-h5 23s house 0.30x0.30 h2.10 at -9.0,5.5: GAVE  kg -  speed 12.5 -> 12.2 past it -3.9 m, over 1, step 7.9 ms, most 0.017, moving 0 heap 0/0 18/18 3876/3876 36/36 alarm,crash leaves
-h5 23s no errors
