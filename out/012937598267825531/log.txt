@@ -1,0 +1,24 @@
+XN_t2 23s visit 1: ready at 7049 ms, pressed 1049 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 12 MB, in the 14 s after 518 MB, longest step 186 ms, over 60: 8, longest task 347
+XN_t2 23s    +1844 ms: 105 ms step, sent nothing big
+XN_t2 23s    +1979 ms: 149 ms step, sent nothing big
+XN_t2 23s    +3832 ms: 62 ms step, sent nothing big
+XN_t2 23s    +4148 ms: 186 ms step, sent nothing big
+XN_t2 23s    +6431 ms: 90 ms step, sent nothing big
+XN_t2 23s    +8377 ms: 75 ms step, sent nothing big
+XN_t2 23s    +10603 ms: 116 ms step, sent nothing big
+XN_t2 23s    +12621 ms: 142 ms step, sent nothing big
+XN_t2 23s    came in, after the press: lisa 2.1, joan 4.1, charli 6.5, karen 8.4, paul 10.7, michael 12.8
+XN_t2 23s    marks {"photos":3693,"ready":7049,"family":7162,"in-lisa":7162,"in-joan":9156,"in-charli":11563,"in-karen":13655,"in-paul":15749,"in-michael":17807,"in-sophie":20001,"in-jimmy":22195}
+XN_t2 45s visit 2: ready at 6604 ms, pressed 1061 ms on, everybody in at 9612 (from the press), sent before ready 554 MB, between ready and the press 168 MB, in the 14 s after 584 MB, longest step 131 ms, over 60: 7, longest task 314
+XN_t2 45s    +6 ms: 82 ms step, sent 4MB 1024x1024 ImageBitmap 3ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:43079/js/xmas main.js 199]
+XN_t2 45s    +2984 ms: 81 ms step, sent nothing big
+XN_t2 45s    +3434 ms: 121 ms step, sent nothing big
+XN_t2 45s    +5214 ms: 65 ms step, sent nothing big
+XN_t2 45s    +5301 ms: 131 ms step, sent nothing big
+XN_t2 45s    +11183 ms: 75 ms step, sent nothing big
+XN_t2 45s    +12793 ms: 106 ms step, sent nothing big
+XN_t2 45s    came in, after the press: lisa -0.4, joan 0.1, charli 0.7, karen 1.6, paul 2.1, michael 2.6, sophie 3.4, jimmy 5.3
+XN_t2 67s visit 3: ready at 6519 ms, pressed 1075 ms on, everybody in at 3230 (from the press), sent before ready 554 MB, between ready and the press 172 MB, in the 14 s after 526 MB, longest step 53 ms, over 60: 0, longest task 180
+XN_t2 67s    came in, after the press: lisa -0.3, joan 0.1, charli 0.8, karen 1.1, paul 1.7, michael 2.1, sophie 2.6, jimmy 3.0
+XN_t2 67s    marks {"photos":4122,"ready":6519,"family":6614,"in-lisa":6615,"in-joan":6733,"in-charli":7217,"in-karen":7287,"in-paul":7591,"in-michael":7693,"in-sophie":7876,"in-jimmy":7950,"photos-late":10558,"details":10817,"all-in":10824}
+XN_t2 67s no errors
