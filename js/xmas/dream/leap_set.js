@@ -19,13 +19,14 @@ import { RAMP, LAND, near, height } from './leap_path.js';
 import { Shape, Shine, Boards, Shade } from './leap_shape.js';
 import { shineMat, uniforms, Bits, Fireworks } from './leap_glow.js';
 import { sheet, Screen } from './leap_signs.js';
+import { land } from './leap_land.js';
 import * as ramp from './leap_ramp.js';
 import * as beach from './leap_beach.js';
 const clamp = THREE.MathUtils.clamp, F = [Math.sin(RAMP.ry1), Math.cos(RAMP.ry1)], R = [-Math.cos(RAMP.ry1), Math.sin(RAMP.ry1)];
 
 export class LeapSet {
   constructor(d) { this.d = d; this.U = uniforms(); this.root = null; this.up = false; this.t = 0; this.riseT = 0; this.riseFor = 1; this.hitT = 99; this.dead = false; this.jet = 0; this.next = 0; this.seen = new WeakSet(); this.hid = []; this.banged = []; this.onBang = null; }
-  ground(x, z) { return this.d.g.room.park.ground(x, z); }
+  ground(x, z) { return land(x, z); }
 
   // ---- built once, a slice at a time
   async ready(rest = () => new Promise(r => setTimeout(r))) { return this.making || (this.making = this.make(rest)); }
@@ -34,24 +35,24 @@ export class LeapSet {
     const root = this.root = new THREE.Group(); root.name = 'the leap'; root.visible = false; root.userData.live = true; const A = this.rampG = new THREE.Group(), Bc = this.beachG = new THREE.Group(); root.add(A, Bc);
     const put = (m, to, name, order = 0) => { m.name = 'leap: ' + name; m.userData.live = true; m.raycast = () => {}; m.matrixAutoUpdate = false; m.renderOrder = order; m.castShadow = false; to.add(m); return m; }, own = (g) => { g.userData.keep = true; return g; };
     // two sheets of paint: the signs, and the screen
-    const pics = sheet(); await breathe(); this.pics = pics; this.screen = new Screen(); if (await breathe()) return this.dispose();
-    const signs = new THREE.MeshBasicMaterial({ map: pics, toneMapped: false }), shine = this.shine = shineMat(U), dark = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -6 }); this.mats = [signs, shine, dark, this.screen.mat];
+    this._now = 'signs'; for (const _ of sheet(t => { this.pics = t; })) if (await breathe()) return this.dispose(); await breathe(); this.screen = new Screen(); if (await breathe()) return this.dispose();
+    const signs = new THREE.MeshBasicMaterial({ map: this.pics, toneMapped: false }), shine = this.shine = shineMat(U), dark = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, toneMapped: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -6 }); this.mats = [signs, shine, dark, this.screen.mat];
     const bits = new Bits(), W = new Boards(1024, 1024), D = new Shade(G, SUN);
-    for (const [src, to, n] of [[ramp, A, 'the ramp'], [beach, Bc, 'the beach']]) { const S = new Shape(n === 'the ramp' ? 20000 : 40000), L = new Shine(n === 'the ramp' ? 6000 : 9000); for (const _ of src.build(S, L, bits, W, D, G)) if (await breathe()) return this.dispose();
-      const solid = put(new THREE.Mesh(own(S.geo('leap: ' + n)), PM.material()), to, n); solid.receiveShadow = true; await breathe(); const l = put(new THREE.Mesh(own(L.geo('leap: lights of ' + n)), shine), to, 'lights of ' + n, 5); if (to === Bc) l.geometry.boundingSphere.radius += 70; if (await breathe()) return this.dispose(); }
-    put(new THREE.Mesh(own(W.geo('leap: signs')), signs), root, 'signs'); put(new THREE.Mesh(own(D.geo('leap: shadows')), dark), root, 'shadows', 1); if (await breathe()) return this.dispose();
+    for (const [src, to, n] of [[ramp, A, 'the ramp'], [beach, Bc, 'the beach']]) { const S = new Shape(n === 'the ramp' ? 20000 : 40000), L = new Shine(n === 'the ramp' ? 6000 : 9000); for (const _ of src.build(S, L, bits, W, D, G)) if (this._now = n, await breathe()) return this.dispose();
+      this._now = n + ' put'; const solid = put(new THREE.Mesh(own(S.geo('leap: ' + n)), PM.material()), to, n); solid.receiveShadow = true; await breathe(); const l = put(new THREE.Mesh(own(L.geo('leap: lights of ' + n)), shine), to, 'lights of ' + n, 5); l.geometry.boundingSphere.radius += 80; if (await breathe()) return this.dispose(); }
+    this._now = 'bits'; put(new THREE.Mesh(own(W.geo('leap: signs')), signs), root, 'signs'); put(new THREE.Mesh(own(D.geo('leap: shadows')), dark), root, 'shadows', 1); if (await breathe()) return this.dispose();
     this.bits = put(bits.mesh(U, 'leap: glows'), root, 'glows', 6); this.bits.frustumCulled = false; own(this.bits.geometry); this.mats.push(this.bits.material); await breathe();
     this.fire = new Fireworks(U.uT); put(this.fire.mesh, root, 'fireworks', 6); own(this.fire.mesh.geometry); this.mats.push(this.fire.mesh.material); if (await breathe()) return this.dispose();
     put(new THREE.Mesh(own(beach.screenShape(G)), this.screen.mat), Bc, 'the screen');
-    this.heap = new beach.Heap(G, dyedMesh); for (const m of this.heap.meshes) put(m, Bc, 'presents'); if (await breathe()) return this.dispose();
+    this._now = 'heap'; this.heap = new beach.Heap(G, dyedMesh); for (const m of this.heap.meshes) put(m, Bc, 'presents'); if (await breathe()) return this.dispose();
     this.birds = beach.flamingos(G, dyedMesh); put(this.birds.mesh, Bc, 'flamingos'); if (await breathe()) return this.dispose();
     await this.warm(rest); if (this.dead) return this.dispose(); this.isReady = true;
   }
   // its shaders made while nothing's waiting for them, then each shape sent to the graphics chip in a picture of its own (drawn as three corners all in one spot, under the ground, so there's nothing to see)
   async warm(rest) {
     const o = this.d.o, r = o.renderer, sc = this.d.g.scene, L = []; this.root.traverse(m => { if (m.isMesh || m.isPoints) L.push(m); }); sc.add(this.root); this.root.visible = true; for (const m of L) m.visible = false; this.root.updateMatrixWorld(true);
-    try { for (const m of L) { m.visible = true; if (r && r.compileAsync) await Promise.race([r.compileAsync(m, o.camera, sc), new Promise(q => setTimeout(q, 1500))]); m.visible = false; if (this.dead) return; await rest(); } } catch (e) { console.warn('leap, its shaders', e); }
-    for (const m of L) { if (this.dead) return; const g = m.geometry, was = [g.drawRange.start, g.drawRange.count, m.frustumCulled, m.count], inst = m.isInstancedMesh, far = m.position.y; let done = false; m.position.y = -900; m.updateMatrix(); m.updateMatrixWorld(true); if (inst) m.count = 1; else g.setDrawRange(0, 3); m.frustumCulled = false; m.onAfterRender = () => { done = true; }; m.visible = true;
+    try { for (const m of L) { this._now = 'compile ' + m.name; m.visible = true; if (r && r.compileAsync) await Promise.race([r.compileAsync(m, o.camera, sc), new Promise(q => setTimeout(q, 1500))]); m.visible = false; if (this.dead) return; await rest(); } } catch (e) { console.warn('leap, its shaders', e); }
+    for (const m of L) { this._now = 'send ' + m.name; if (this.dead) return; const g = m.geometry, was = [g.drawRange.start, g.drawRange.count, m.frustumCulled, m.count], inst = m.isInstancedMesh, far = m.position.y; let done = false; m.position.y = -900; m.updateMatrix(); m.updateMatrixWorld(true); if (inst) m.count = 1; else g.setDrawRange(0, 3); m.frustumCulled = false; m.onAfterRender = () => { done = true; }; m.visible = true;
       for (let i = 0; i < 6 && !done && !this.dead; i++) await rest(); m.visible = false; m.onAfterRender = () => {}; g.setDrawRange(was[0], was[1]); m.frustumCulled = was[2]; if (inst) m.count = was[3]; m.position.y = far; m.updateMatrix(); m.updateMatrixWorld(true); await rest(); }
     this.root.visible = false; for (const m of L) m.visible = true;
   }
