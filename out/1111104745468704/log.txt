@@ -1,0 +1,5 @@
+ui3-no 30s in tewkeshangry
+ui3-no 31s SAYS sharper: strips could not be checked
+ui3-no 59s hangry:job:pop:toast:ask:hold:hint 
+ui3-no 60s   390x844 tr nh-gps nh-dzb hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump hint ask-yes ask-no
+ui3-no 60s     OVER: nh-gps x hint 162x18 [10,52,316,78] [114,60,276,91] ; nh-dzb x hint 162x5 [10,86,316,140] [114,60,276,91]

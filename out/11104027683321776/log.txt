@@ -1,2 +1,4 @@
 iphone-park 34s SAYS sharper: strips could not be checked
 iphone-park 36s old in
+iphone-park 63s new in
+iphone-park 112s park {"old":{"x":0,"z":9.5,"npc":null,"cast":8,"club":false},"new":{"x":0,"z":9.5,"npc":["hettie","len"],"cast":8,"club":false}}
