@@ -54,7 +54,7 @@ import { dressFood, dressHouse } from './remade.js';
 import { standAll } from '../levels/stand.js'; const TAPPED = /^(sb-(tap|basin|bath|shower)|basin-top|tk-(sink|bath|basin)|tl-shower-kit|out-tap|op-hose)$/;      // (the taps: which corners of the room are theirs is noted, for turning their handles. taps.js)
 import * as famtex from '../famtex.js';      // (phones and headsets: the family's pictures ready-made for the graphics chip)
 import * as blackbox from './blackbox.js';      // (where it had got to, if it ever closes by itself)
-import { inStrips } from '../sharper.js';
+import { inStrips, picInStrips } from '../sharper.js';
 import { countOn, setCap, full, sent as handed, nextPicture } from '../chipload.js';
 import { earlyFor } from '../early.js';
 import { step, setPace, whilePlaying, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
@@ -1037,6 +1037,9 @@ async function arrive(id) {
   try { await Promise.race([famtex.settle(FAMILY[id].model, renderer, pause), sleep(1500)]); } catch (e) {}      // (at full size straight away, if the big pictures are here; but nobody's kept outside for it)
   scene.remove(c.rag.group); stage.add(c.rag.group); c.rag.group.visible = true; settleMaterials(c.rag.group);
   c.rag.group.traverse(o => { if (o.isBone && !o.children.length) o.visible = false; });      // (a bone's never drawn, and there are over a thousand of them between everyone: three.js needn't look through them for something to draw. They still move)
+  // (a computer: their pictures aren't packed for the chip as a phone's are, and there's up to 96 MB of them each. They went when somebody was first in view: a stop for each of them, and if they
+  // were all in before you'd pressed PLAY, a stop of up to a second for the lot as you first saw the room)
+  { const pics = new Set(); c.rag.group.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) for (const k of ['map', 'normalMap']) if (m[k]) pics.add(m[k]); }); for (const t of pics) try { await picInStrips(renderer, t, pause); } catch (e) { if (!W.dead) console.warn('pictures ' + id, e); } }
   try { await renderer.compileAsync(stage, camera, scene); } catch (e) {}
   stage.remove(c.rag.group); scene.add(c.rag.group);
   await pause(); if (W.dead) { c.dispose(); return; }
