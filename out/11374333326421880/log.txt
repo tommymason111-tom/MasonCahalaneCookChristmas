@@ -1,0 +1,4 @@
+xv 25s in
+xv 62s cheats {"kept":true,"card":true,"point":[[0,true,false,false],[1,true,false,false],[2,true,false,false]],"g":-1.62,"after":[-9.81,0,false,false,false],"home":true,"right":true,"home2":true,"told":["Jimmy's controller! | Point at a cheat with your other hand, and pull the trigger.","Big heads! | Everybody! Even you, probably.","Moon gravity! | Have a jump. And throw something!","Everybody bouncy! | Boing! Boing! Boing!","Jimmy's controller! | Point at a cheat with your other hand, and pull the trigger."]}
+xv 62s PROBLEMS 2 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
