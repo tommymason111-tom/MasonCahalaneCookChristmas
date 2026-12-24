@@ -1,0 +1,86 @@
+// rig sheets: exploded parts, bind/stress poses, joint close-ups, stretch numbers. env IDS, TAG
+const IDS = (process.env.IDS || 'joan').split(','), TAG = process.env.TAG || 'R';
+for (let k = 0; k < 80; k++) { await sim(0.3); await new Promise(r => setTimeout(r, 1500)); const ok = await ev((ids) => ids.every(id => (XM.cast || []).some(c => c.id === id && c.rag.modelLoaded)), IDS); if (ok) break; }
+await ev(() => { for (const id of ['touch', 'hud']) { const e = document.getElementById(id); if (e) e.style.display = 'none'; } });
+await ev(() => {
+  const T = XM.THREE;
+  const PART_OF = (nm) => { const s = /[LR]\d?$/.test(nm) ? nm.replace(/^.*?([LR])\d?$/, '$1') : '';
+    if (/^(head|jaw|cheek)/.test(nm)) return 'head'; if (/^neck/.test(nm)) return 'neck'; if (/^(chest|breath|clavicle)/.test(nm)) return 'upper torso';
+    if (/^(spine|belly)/.test(nm)) return 'lower torso'; if (/^(pelvis|hip)/.test(nm)) return 'pelvis'; if (/^skirt/.test(nm)) return 'skirt panel';
+    if (/^(uArm|shoulder)/.test(nm)) return 'upper arm ' + s; if (/^(lArm|elbow|forearm|wristRoll)/.test(nm)) return 'forearm ' + s; if (/^(hand|wrist\d|meta)/.test(nm)) return 'hand ' + s; if (/^thumb/.test(nm)) return 'thumb ' + s;
+    if (/^(index|middle)/.test(nm)) return 'fingers ' + s; if (/^ring/.test(nm)) return 'ring ' + s; if (/^pinky/.test(nm)) return 'pinky ' + s; if (/^(uLeg|thigh)/.test(nm)) return 'thigh ' + s; if (/^(lLeg|knee|patella|shin|ankleRoll)/.test(nm)) return 'shin ' + s;
+    if (/^(foot|ankle\d)/.test(nm)) return 'foot ' + s; if (/^toes/.test(nm)) return 'toes ' + s; return 'other'; };
+  const COL = { head: 0xf2c94c, neck: 0xf2994a, 'upper torso': 0xeb5757, 'lower torso': 0xbb6bd9, pelvis: 0x9b51e0, 'skirt panel': 0xff7eb6, 'upper arm': 0x2f80ed, forearm: 0x56ccf2, hand: 0x27ae60, fingers: 0x6fcf97, thumb: 0xf2994a, ring: 0xeb5757, pinky: 0x9b51e0, thigh: 0x219653, shin: 0x2d9cdb, foot: 0x828282, toes: 0x333333, other: 0xffffff };
+  const colOf = (lab) => { const base = lab.replace(/ [LR]$/, ''); const c = new T.Color(COL[base] ?? 0xffffff); if (/ R$/.test(lab)) c.offsetHSL(0.04, 0, -0.12); return c; };
+  const S = { scene: new T.Scene(), cam: new T.PerspectiveCamera(28, 1, 0.02, 50) };
+  S.scene.background = new T.Color(0xf3f1ec); S.scene.add(new T.HemisphereLight(0xffffff, 0x8a8070, 2.2)); const dl = new T.DirectionalLight(0xffffff, 2.2); dl.position.set(1.5, 3, 4); S.scene.add(dl); const dl2 = new T.DirectionalLight(0xffffff, 0.9); dl2.position.set(-3, 2, -2); S.scene.add(dl2);
+  const names = (r) => r.rig ? r.rig.spec.names : r.defs.map(d => d.name).concat((r.extraBones || []).map(e => ({ hand: 'hand', foot: 'foot', dress: 'skirt', fingers: 'fingers', middle: 'middle' }[e.kind] || e.kind) + (e.kind === 'dress' ? '' : e.name.slice(-1)) + (e.seg != null ? e.seg : '')));
+  // a pose: local turns per part (relative to the parent part), hand/foot turns
+  const setPose = (r, L = {}, hand = {}, foot = {}) => {
+    const Q = {}, Dp = (nm, x, out) => { const d = r.parts[nm].def; return out.copy(x).sub(d.center).applyQuaternion(Q[nm]).add(r.parts[nm].__p); };
+    for (const d of r.defs) { const nm = d.name, l = L[nm] || new T.Quaternion(); const p = r.parts[nm];
+      if (!d.parent) { Q[nm] = l.clone(); p.__p = d.center.clone().sub(d.center).applyQuaternion(l).add(d.center); }
+      else { Q[nm] = Q[d.parent].clone().multiply(l); const J = Dp(d.parent, d.a, new T.Vector3()); p.__p = d.center.clone().sub(d.a).applyQuaternion(Q[nm]).add(J); }
+      p.body.position.set(p.__p.x, p.__p.y, p.__p.z); p.body.quaternion.set(Q[nm].x, Q[nm].y, Q[nm].z, Q[nm].w); }
+    for (const nm in r.handPose || {}) { r.handPose[nm].q.copy(hand[nm] || new T.Quaternion()); r.handPose[nm].curl = 0; r.handPose[nm].mid = 0; }
+    for (const nm in r.footPose || {}) r.footPose[nm].q.copy(foot[nm] || new T.Quaternion());
+    if (r.rig) { r.rig.params.breath = 0.5; r.rig.belly.last = null; }
+    r.sync(); if (r.rig) r.rig.update(0); r.group.updateMatrixWorld(true);
+  };
+  const qa = (x, y, z, a) => new T.Quaternion().setFromAxisAngle(new T.Vector3(x, y, z).normalize(), a);
+  const STRESS = (r) => { const L = {
+      chest: qa(1, 0, 0, 0.35).multiply(qa(0, 1, 0, 0.3)), head: qa(0, 1, 0, 0.6).multiply(qa(1, 0, 0, 0.25)),
+      uArmL: qa(0, 0, 1, 1.25).multiply(qa(1, 0, 0, 0.5)), lArmL: qa(0, 1, 0, -1.75), uArmR: qa(0, 0, 1, 0.9).multiply(qa(0, 1, 0, 0.9)), lArmR: qa(0, 1, 0, 1.4),
+      uLegL: qa(1, 0, 0, -1.3), lLegL: qa(1, 0, 0, 1.7), uLegR: qa(1, 0, 0, 0.35).multiply(qa(0, 0, 1, -0.3)), lLegR: qa(1, 0, 0, 0.4) };
+    return [L, { lArmL: qa(1, 0, 0, 1.5), lArmR: qa(1, 0, 0, -1.4) }, { lLegL: qa(1, 0, 0, 0.4), lLegR: qa(1, 0, 0, -0.5) }]; };
+  const RAISE = () => [{ uArmL: qa(0, 0, 1, 1.4), uArmR: qa(0, 0, 1, -1.4), lArmL: qa(0, 0, 1, 0.25), lArmR: qa(0, 0, 1, -0.25) }, {}, {}];
+  const DOWN = () => [{ uArmL: qa(0, 0, 1, -1.3), uArmR: qa(0, 0, 1, 1.3), lArmL: qa(0, 1, 0, -0.3), lArmR: qa(0, 1, 0, 0.3) }, {}, {}];
+  // the stretch: skinned edge length / rest length, per label (99th percentile of the worse of stretch and squash)
+  const stretch = (r, geo) => { const m = r.mesh, pos = geo.attributes.position, idx = geo.index.array, h = r.height, d = (n) => r.parts[n].def;
+    const J = { shoulder: [d('uArmL').a, d('uArmR').a], elbow: [d('lArmL').a, d('lArmR').a], wrist: r.handAxes ? [r.handAxes.lArmL.wrist, r.handAxes.lArmR.wrist] : [], waist: [d('chest').a], neck: [d('head').a], hip: [d('uLegL').a, d('uLegR').a], knee: [d('lLegL').a, d('lLegR').a], ankle: r.footAxes ? [r.footAxes.lLegL.ankle, r.footAxes.lLegR.ankle] : [] };
+    const P = []; const cur = (i) => P[i] || (P[i] = m.getVertexPosition(i, new T.Vector3()).applyMatrix4(m.matrixWorld)); const mid = new T.Vector3();
+    const per = {}; for (let f = 0; f < idx.length; f += 3) for (let e = 0; e < 3; e++) { const a = idx[f + e], b = idx[f + (e + 1) % 3]; const r0 = Math.hypot(pos.getX(a) - pos.getX(b), pos.getY(a) - pos.getY(b), pos.getZ(a) - pos.getZ(b)); if (r0 < 0.006 * h) continue;
+      mid.set((pos.getX(a) + pos.getX(b)) / 2, (pos.getY(a) + pos.getY(b)) / 2, (pos.getZ(a) + pos.getZ(b)) / 2); let L = null; for (const k in J) for (const p of J[k]) if (p && mid.distanceTo(p) < 0.09 * h) L = k; if (!L) continue;
+      const k = cur(a).distanceTo(cur(b)) / r0, bad = Math.max(k, 1 / Math.max(k, 1e-3)); (per[L] || (per[L] = [])).push(bad); if (L === 'elbow' && bad > 2 && window.__dbgE) { const si = geo.attributes.skinIndex, sw = geo.attributes.skinWeight, N = names(r), nm = (v) => [0,1,2,3].filter(j => sw.getComponent(v, j) > 0.05).map(j => N[si.getComponent(v, j)] + sw.getComponent(v, j).toFixed(2)).join(','); window.__dbgE.push(bad.toFixed(1) + ' ' + nm(a) + ' | ' + nm(b) + ' @' + [pos.getX(a), pos.getY(a), pos.getZ(a)].map(x => x.toFixed(2)).join(',')); } }
+    const out = {}; for (const L in per) { const a = per[L].sort((x, y) => x - y); out[L] = +a[Math.floor(a.length * 0.98)].toFixed(2) + '/' + (100 * a.filter(x => x > 1.5).length / a.length).toFixed(1) + '%'; } return out; };
+  window.__RS = { T, S, setPose, STRESS, RAISE, DOWN, stretch, names, PART_OF, colOf,
+    enter(id) { const c = XM.cast.find(c => c.id === id), r = c.rag; c.active = false; this.c = c; this.r = r; this.home = r.group.parent; S.scene.add(r.group); if (r.qlod) r.mesh.geometry = r.qlod.levels[0].geo; for (const sh of [r.shoes, r.uniform]) if (sh) sh.visible = true;
+      const geo = r.mesh.geometry, si = geo.attributes.skinIndex, sw = geo.attributes.skinWeight, N = names(r), lab = [];
+      for (let i = 0; i < si.count; i++) { let b = 0, w = -1; for (let j = 0; j < 4; j++) if (sw.getComponent(i, j) > w) { w = sw.getComponent(i, j); b = si.getComponent(i, j); } lab.push(PART_OF(N[b] || '')); }
+      this.lab = lab; const col = new Float32Array(si.count * 3); lab.forEach((L, i) => { const c = colOf(L); col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b; });
+      const g2 = geo.clone(); g2.setAttribute('color', new T.BufferAttribute(col, 3)); g2.morphAttributes = {};
+      const cm = new T.SkinnedMesh(g2, new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide })); cm.frustumCulled = false; r.group.add(cm); cm.bind(r.mesh.skeleton, r.mesh.bindMatrix); cm.visible = false; this.cm = cm;
+      // the exploded parts: each triangle with its part, the parts pushed out from the middle of the body
+      const ng = geo.index ? geo.toNonIndexed() : geo.clone(), P = ng.attributes.position, n = P.count, tl = []; const ix = geo.index ? geo.index.array : null;
+      const groups = {}; for (let t = 0; t < n / 3; t++) { const vs = ix ? [ix[t * 3], ix[t * 3 + 1], ix[t * 3 + 2]] : [t * 3, t * 3 + 1, t * 3 + 2]; const L = lab[vs[0]] === lab[vs[1]] || lab[vs[0]] === lab[vs[2]] ? lab[vs[0]] : lab[vs[1]]; tl.push(L);
+        const g = groups[L] || (groups[L] = new T.Vector3()); g.w = (g.w || 0) + 3; for (let e = 0; e < 3; e++) g.add(new T.Vector3(P.getX(t * 3 + e), P.getY(t * 3 + e), P.getZ(t * 3 + e))); }
+      const mid = r.parts.chest.def.a.clone(); for (const L in groups) groups[L].divideScalar(groups[L].w);
+      const ec = new Float32Array(n * 3); const ex = (k) => { const g = ng.clone(); const Q = g.attributes.position; for (let t = 0; t < n / 3; t++) { const L = tl[t], o = groups[L].clone().sub(mid).multiplyScalar(k); o.y *= 1.1;
+          for (let e = 0; e < 3; e++) { const v = t * 3 + e; Q.setXYZ(v, Q.getX(v) + o.x, Q.getY(v) + o.y, Q.getZ(v) + o.z); const c = colOf(L); ec[v * 3] = c.r; ec[v * 3 + 1] = c.g; ec[v * 3 + 2] = c.b; } }
+        g.setAttribute('color', new T.BufferAttribute(ec.slice(), 3)); g.deleteAttribute('skinIndex'); g.deleteAttribute('skinWeight'); g.morphAttributes = {}; g.computeVertexNormals(); return g; };
+      const eg = ex(0.55); this.exC = new T.Mesh(eg, new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide })); this.exT = new T.Mesh(eg, new T.MeshStandardMaterial({ map: r.mesh.material.map || null, roughness: 0.8, side: T.DoubleSide }));
+      this.exC.visible = this.exT.visible = false; S.scene.add(this.exC, this.exT);
+      this.labs = Object.keys(groups).sort(); return { h: r.height, labs: this.labs }; },
+    leave() { const r = this.r; this.home.add(r.group); r.group.remove(this.cm); S.scene.remove(this.exC, this.exT); },
+    show(what) { const r = this.r; r.mesh.visible = what === 'tex'; this.cm.visible = what === 'col'; this.exC.visible = what === 'exC'; this.exT.visible = what === 'exT'; for (const sh of [r.shoes, r.uniform]) if (sh) sh.visible = what === 'tex'; },
+    view(eye, at, fov = 28) { S.cam.fov = fov; S.cam.aspect = 1; S.cam.updateProjectionMatrix(); S.cam.position.set(...eye); S.cam.lookAt(...at); XM.renderer.setRenderTarget(null); XM.renderer.render(S.scene, S.cam); },
+    joint(nm, end) { const r = this.r, p = r.parts[nm], d = p.def, b = p.body; return d[end].clone().sub(d.center).applyQuaternion(new T.Quaternion(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w)).add(new T.Vector3(b.position.x, b.position.y, b.position.z)).toArray(); },
+  };
+});
+for (const id of IDS) {
+  await ev((id) => __RS.enter(id), id);
+  for (const [pn, a] of [['sit', 1]]) {
+    const st = await ev(([a]) => { const R = __RS, T = R.T, r = R.r, qa = (x, y, z, an) => new T.Quaternion().setFromAxisAngle(new T.Vector3(x, y, z).normalize(), an);
+      R.setPose(r, { uLegL: qa(1, 0, 0, -1.45), uLegR: qa(1, 0, 0, -1.45), lLegL: qa(1, 0, 0, 1.5), lLegR: qa(1, 0, 0, 1.5) });
+      const m = r.mesh, geo = m.geometry, pos = geo.attributes.position, idx = geo.index.array, si = geo.attributes.skinIndex, sw = geo.attributes.skinWeight, N = R.names(r), hipY = r.parts.uLegL.def.a.y;
+      const sk = (v) => { for (let j = 0; j < 4; j++) if (sw.getComponent(v, j) > 0.05 && /^skirt/.test(N[si.getComponent(v, j)] || '')) return true; return false; };
+      const P = []; const cur = (i) => P[i] || (P[i] = m.getVertexPosition(i, new T.Vector3()).applyMatrix4(m.matrixWorld)); const L = [];
+      for (let f = 0; f < idx.length; f += 3) for (let e = 0; e < 3; e++) { const p = idx[f + e], q = idx[f + (e + 1) % 3]; if (!sk(p) && !sk(q)) continue; if (pos.getY(p) > hipY) continue;
+        const r0 = Math.hypot(pos.getX(p) - pos.getX(q), pos.getY(p) - pos.getY(q), pos.getZ(p) - pos.getZ(q)); if (r0 < 0.002) continue; const k = cur(p).distanceTo(cur(q)) / r0; L.push(Math.max(k, 1 / Math.max(k, 1e-3))); }
+      L.sort((x, y) => x - y); return L.length ? [L.length, L[Math.floor(L.length * 0.5)].toFixed(3), L[Math.floor(L.length * 0.98)].toFixed(2), L[L.length - 1].toFixed(2), (100 * L.filter(x => x > 1.5).length / L.length).toFixed(2) + '%'].join(' ') : 'none'; }, [a]);
+    console.log('SK', id, pn, st);
+    const h = await ev(() => __RS.r.height);
+    for (const [vn, z] of [['back', -1], ['side', 0], ['front', 1]]) { await ev(([z, h]) => { __RS.show('tex'); __RS.view(z === 0 ? [1.6 * h, 0.3 * h, 0] : [0, 0.3 * h, z * 1.6 * h], [0, 0.3 * h, 0], 30); }, [z, h]); await shot(`${TAG}_${id}_${pn}_${vn}`); }
+  }
+  await ev(() => __RS.leave());
+}

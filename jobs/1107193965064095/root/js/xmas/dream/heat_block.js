@@ -1,0 +1,94 @@
+// ROADBLOCKS (three stars and up): two police cars nose to nose across the road you're on, cones, a barrier and officers behind them. Some have a strip of spikes across the road before them.
+//
+//   WHERE        70 to 190 metres on, the way you're going, and never where you can see it being put: round a bend, or behind the homes. Only one at a time
+//   A WAY PAST   there always is one: either a gap between the two cars (with a barrier across it: go straight through that), or room on the grass at one side. It's tried first, a
+//                car's width and a bit, all the way by. Nowhere to get past, and it isn't put there
+//   KNOCKED      the cars are the police's own sort (cops_car.js), so they're shoved, shot and blown up as those are. The cones and barriers fly
+//   SPIKES       over a strip with your wheels and the tyres go bang: slower, and pulling to one side, for twelve seconds (drive.js: car.flat). The police's as well
+//   GONE         once it's behind you, or you've gone another way, and it's out of sight
+import * as THREE from 'three';
+import { CopCar, PC } from './cops_car.js';
+import { noise } from './heat_sound.js';
+import { pace } from './heat_kit.js';
+
+const clamp = THREE.MathUtils.clamp, CONES = 8, BARS = 2, STRIPS = 3, FLAT = 12, HY = PC.L / 2, UP = new THREE.Vector3(0, 1, 0);
+const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _c = new THREE.Vector3(), _q = new THREE.Quaternion(), _w = new THREE.Vector3();
+// (the ways it can be laid out: how wide a gap between the two noses, and how far over to one side the pair of them are)
+const STYLES = [[2.9, 0], [0.7, 2.2], [0.7, -2.2], [2.9, 1.1], [2.9, -1.1], [0.7, 3.4], [0.7, -3.4]];
+const PROBE = { C: { ...PC, W: 2.25, L: 4.6 }, crew: [], on: false, x: 0, z: 0, ry: 0 };
+
+export default class Block {
+  constructor(heat) { this.heat = heat; this.d = heat.d; this.C = heat.cops; this.state = 'off'; this.t = 0; this.next = 0; this.count = 0; this.held = []; this.P = new THREE.Vector3(); this.T = new THREE.Vector3(); this.N = new THREE.Vector3(); }
+  async ready() { const g = this.d.g, C = this.C; this.cars = []; for (let i = 0; i < 2; i++) { this.cars.push(new CopCar(C, 3 + i)); await pace(); }
+    const K = this.heat.kit, m = this.mesh = await K.rig([...Array(CONES).fill('heat-cone'), ...Array(BARS).fill('heat-barrier'), 'heat-sign', ...Array(STRIPS).fill('heat-spikes')], 26); if (!m) return; m.castShadow = true;
+    this.bits = m.bones.map((bone, i) => ({ bone, kind: i < CONES ? 'cone' : i < CONES + BARS ? 'bar' : i === CONES + BARS ? 'sign' : 'spikes', x: 0, y: 0, z: 0, ry: 0, vx: 0, vy: 0, vz: 0, ax: 0, ay: 0, az: 0, mode: 'off', q: new THREE.Quaternion() })); await K.warm(m, this.d.o.camera, g.scene); if (this.heat.dead) return; g.scene.add(m); }
+
+  start() { this.clear(); this.next = this.d.stars >= 3 ? 3 : 1.5; this.count = 0; this.told = false; }
+  stop() { this.clear(); this.finding = null; const D = this.d.o.driving; for (const c of D ? D.cars : []) c.flat = 0; if (this.lastCar) { this.lastCar.flat = 0; this.lastCar = null; } for (const c of this.C ? this.C.cars : []) c.flatT = 0; }
+  dispose() { this.stop(); for (const c of this.cars || []) c.dispose(); this.cars = []; }
+  // all of it taken up
+  clear() { this.state = 'off'; const L = this.C && this.C.cars; for (const c of this.cars || []) { if (c.on) c.off(); const k = L ? L.indexOf(c) : -1; if (k >= 0) L.splice(k, 1); } this.held.length = 0; if (this.mesh) this.mesh.visible = false; }
+
+  // ---------------------------------------------------------------- finding somewhere
+  // along the road you're on, straight over at the turnings, a spot every seven metres
+  *ahead() { const M = this.C.map, y = this.C.you, v = this.d.vel, me = y.car, quick = Math.hypot(v.x, v.z) > 2; let dx = quick ? v.x : me ? Math.sin(me.ry) : this.d.g.player.fwd.x, dz = quick ? v.z : me ? Math.cos(me.ry) : this.d.g.player.fwd.z; const l = Math.hypot(dx, dz) || 1; dx /= l; dz /= l; const at = M.nearest(y.x, y.z, dx, dz); if (!at || at.d > 16) return;
+    let e = at.e, s = at.s, far = 0, next = 70; M.point(e, clamp(s - 0.6, 0, e.len), _a); M.point(e, clamp(s + 0.6, 0, e.len), _b); let way = (_b.x - _a.x) * dx + (_b.z - _a.z) * dz >= 0 ? 1 : -1;
+    for (let legs = 0; legs < 14; legs++) { const left = way > 0 ? e.len - s : s; while (next < far + left) { const k = s + way * (next - far), end = Math.min(k, e.len - k); if (end > 9) { M.point(e, k, _a); M.point(e, clamp(k + way * 1.2, 0, e.len), _b); M.point(e, clamp(k - way * 1.2, 0, e.len), _c); const tx = _b.x - _c.x, tz = _b.z - _c.z, q = Math.hypot(tx, tz) || 1; yield { x: _a.x, z: _a.z, tx: tx / q, tz: tz / q, hw: e.hw, far: next }; } next += 7; if (next > 190) return; }
+      far += left; const node = way > 0 ? e.b : e.a, E = M.edges; let best = null, bc = -2, bw = 1; M.point(e, way > 0 ? e.len : 0, _a); M.point(e, way > 0 ? e.len - Math.min(4, e.len) : Math.min(4, e.len), _b); const ux = _a.x - _b.x, uz = _a.z - _b.z, ul = Math.hypot(ux, uz) || 1;
+      for (const i of M.at[node]) { const o = E[i]; if (o === e) continue; const w = o.a === node ? 1 : -1; M.point(o, w > 0 ? 0 : o.len, _a); M.point(o, w > 0 ? Math.min(5, o.len) : Math.max(0, o.len - 5), _b); const vx = _b.x - _a.x, vz = _b.z - _a.z, c = (vx * ux + vz * uz) / (ul * (Math.hypot(vx, vz) || 1)); if (c > bc) { bc = c; best = o; bw = w; } } if (!best || bc < -0.3) return; e = best; way = bw; s = way > 0 ? 0 : e.len; } }
+  // a bit at a time, a few thousandths of a second a picture: true once there's one
+  *find() { const C = this.C, car = this.cars[0], y = C.you; for (const p of this.ahead()) { yield; if (C.homely(p.x, p.z) || C.inside(p.x, p.z) || Math.hypot(p.x - y.x, p.z - y.z) < 62 || !C.hidden(p.x, p.z)) continue; if (C.cars.some(o => o.on && Math.hypot(o.x - p.x, o.z - p.z) < 13)) continue;
+      const nx = p.tz, nz = -p.tx, along = Math.atan2(p.tx, p.tz), first = Math.random() < 0.55 ? 0 : 1 + Math.floor(Math.random() * 2);
+      for (let j = 0; j < STYLES.length; j++) { const [gap, off] = STYLES[(j + first) % STYLES.length], put = []; let ok = true; for (const g of [-1, 1]) { const u = off + g * (gap / 2 + HY - 0.12), x = p.x + nx * u, z = p.z + nz * u, ry = Math.atan2(-nx * g, -nz * g) + g * 0.24; if (car.into(x, z, ry) > 0.04) { ok = false; break; } put.push([x, z, ry]); } yield; if (!ok) continue;
+        // (and is there a way by? as you'd drive it, a line at a time)
+        let by = null; const H = Math.max(p.hw + 4.6, 6), t = gap > 2 ? off : null, tryU = t !== null ? [t] : []; for (let u = 0; u <= H; u += 0.45) tryU.push(u, -u); let n = 0;
+        for (const u of tryU) { let clear = true; for (let s = -9; s <= 9 && clear; s += 1.1) { const x = p.x + nx * u + p.tx * s, z = p.z + nz * u + p.tz * s; if (PROBE_into(car, x, z, along) > 0.03 || put.some(q => meets(q, x, z, along))) clear = false; } if (clear) { by = u; break; } if (++n % 4 === 0) yield; }
+        if (by === null) { yield; continue; } return { ...p, nx, nz, along, gap, off, put, by }; } } return null; }
+
+  // ---------------------------------------------------------------- putting it there
+  place(f) { const C = this.C, g = C.ground; this.P.set(f.x, 0, f.z); this.T.set(f.tx, 0, f.tz); this.N.set(f.nx, 0, f.nz); this.f = f; this.state = 'on'; this.t = 0; this.met = false; this.count++; this.next = 0;
+    f.put.forEach(([x, z, ry], i) => { const c = this.cars[i]; c.put(x, z, ry, 0); c.siren = false; c.snd.stop(); c.blink = i * 0.5; C.cars.push(c); });
+    const at = (b, u, s, ry) => { b.x = f.x + f.nx * u + f.tx * s; b.z = f.z + f.nz * u + f.tz * s; b.y = g(b.x, b.z); b.ry = f.along + ry; b.vx = b.vy = b.vz = b.ax = b.ay = b.az = b.wait = 0; b.mode = C.park.road(b.x, b.z) < 0.15 && C.park.clear(b.x, b.z) < 0.35 ? 'off' : 'up'; b.q.setFromAxisAngle(UP, b.ry); this.stood(b); }, B = this.bits;
+    // the cones: a funnel to the way through; or, with no gap, a row before the cars. The barriers: across the gap, or in front of the cars
+    const wide = f.gap > 2; for (let i = 0; i < CONES; i++) { const g2 = i % 2 ? 1 : -1, k = i >> 1; if (wide) at(B[i], f.off + g2 * (1.75 + k * 0.55), -3.4 - k * 2.1, Math.random()); else at(B[i], f.off + (i - (CONES - 1) / 2) * 0.95, -3.9 - 0.5 * Math.abs(i - (CONES - 1) / 2), Math.random()); }
+    for (let i = 0; i < BARS; i++) { const b = B[CONES + i]; if (wide) { if (i) { at(b, f.off + (f.by >= f.off ? -1 : 1) * (f.gap / 2 + 2.6), -2.3, Math.PI + 0.12); } else at(b, f.off, 0.2, Math.PI); } else at(b, f.off + (i ? 1.25 : -1.25), -2.6, Math.PI + (i ? -0.1 : 0.1)); }
+    at(B[CONES + BARS], f.off + (f.by > f.off ? -1 : 1) * Math.min(f.hw, 2.6), -9.5, Math.PI);
+    const spikes = this.count > 1 ? Math.random() < 0.65 : false; this.spikes = spikes ? -21 : null; for (let i = 0; i < STRIPS; i++) { const b = B[CONES + BARS + 1 + i]; if (spikes) { at(b, (i - (STRIPS - 1) / 2) * 1.76, -21, 0); b.mode = 'flat'; this.stood(b); } else { b.mode = 'off'; this.stood(b); } }
+    const m = this.mesh; m.visible = true; m.boundingSphere.center.set(f.x - f.tx * 9, g(f.x, f.z) + 1, f.z - f.tz * 9); m.boundingSphere.radius = 26;
+    // whoever's free, behind the cars (two are kept back for the big van, if that's still to come)
+    const V = this.heat.van, keep = this.d.stars >= 5 && !(V && V.v && V.v.on) ? 2 : 0, spare = C.cops.filter(c => !c.on).slice(keep, keep + 2); this.held.length = 0; spare.forEach((c, i) => { const [x, z] = f.put[i]; for (const s of [1.75, 2.3, 3]) { const px = x + f.tx * s + f.nx * (i ? 0.3 : -0.3), pz = z + f.tz * s + f.nz * (i ? 0.3 : -0.3); if (!C.free(px, pz)) continue; c.stand(px, pz, Math.atan2(-f.tx, -f.tz)); this.held.push({ c, x: px, z: pz, t: 1 + Math.random() }); break; } }); }
+  stood(b) { b.bone.position.set(b.x, b.mode === 'off' ? -50 : b.y, b.z); b.bone.quaternion.copy(b.q); }
+
+  // ---------------------------------------------------------------- each picture
+  update(dt) { const d = this.d, C = this.C; if (!this.mesh) return; this.tyres(dt); if (this.state === 'off') { if (!d.on || d.stars < 3 || d.lost || (this.next -= dt) > 0) return; if (!C.you.car && C.you.v < 1) { this.next = 1; return; }
+      if (!this.finding) this.finding = this.find(); const t0 = performance.now(); let r; do r = this.finding.next(); while (!r.done && performance.now() - t0 < 1.4); if (r.done) { this.finding = null; if (r.value && C.hidden(r.value.x, r.value.z) && Math.hypot(r.value.x - C.you.x, r.value.z - C.you.z) > 45) this.place(r.value); else this.next = 1.5; } return; }
+    this.t += dt; const f = this.f, y = C.you, dx = y.x - f.x, dz = y.z - f.z, s = dx * f.tx + dz * f.tz, far = Math.hypot(dx, dz);
+    for (const c of this.cars) if (c.on && c.mode === 'drive') c.goneT = 0;      // (cops.js clears away a car with nobody in it: not these, while they're wanted)
+    if (!this.met && far < 60 && !C.hidden(f.x, f.z)) { this.met = true; this.heat.say(this.told ? '🚧 Roadblock!' : f.gap > 2 ? '🚧 ROADBLOCK! Smash through the middle, or go round on the grass' : '🚧 ROADBLOCK! Go round it, on the grass', this.told ? 2.5 : 5); this.told = true; }
+    this.officers(dt, s, far); this.fly(dt); if (this.spikes !== null) this.spiked(f);
+    // done with: it's behind you, or you went another way
+    if ((this.lookT = (this.lookT || 0) - dt) <= 0) { this.lookT = 0.4; const past = s > 12 || !d.on; if ((past && far > 45 || far > 175 || (d.lost || d.stars < 3) && far > 30 || this.t > 75 && far > 40) && C.hidden(f.x, f.z)) { for (const h of this.held) if (h.c.on && h.c.mode === 'foot' && Math.hypot(h.c.pos.x - f.x, h.c.pos.z - f.z) < 14) h.c.off(); const met = this.met; this.clear(); this.next = met ? 16 + Math.random() * 10 : 3; } } }
+  // behind the cars till you're near: then up they get for a shot or two and down again. You're by, and they're like any others
+  officers(dt, s, far) { const C = this.C; for (let i = this.held.length - 1; i >= 0; i--) { const h = this.held[i], c = h.c; if (!c.on || c.mode !== 'foot' || s > 9 || C.lost && far < 60) { this.held.splice(i, 1); continue; } c.strayT = 0; if (c.job === 'shoot') { h.t = 1.2 + Math.random() * 1.4; continue; } h.t -= dt; if (c.sees && far < 34 && h.t <= 0 && C.live && C.mayShoot(c)) { c.job = 'shoot'; c.aimT = 0.3; c.shots = 2; if (Math.random() < 0.6) c.say('shoot'); continue; } c.job = 'cover'; c.jobT = 2; c.cx = h.x; c.cz = h.z; } }
+
+  // ---- the cones and the barriers: knocked flying by whatever's going fast enough
+  fly(dt) { const C = this.C, me = C.driving.now, L = this.hitters || (this.hitters = []); L.length = 0; if (me && Math.abs(me.v) > 1) L.push(me); for (const c of C.cars) if (c.on && Math.abs(c.v) > 1) L.push(c);
+    for (const b of this.bits) { if (b.mode === 'off' || b.kind === 'spikes') continue; const r = b.kind === 'cone' ? 0.17 : b.kind === 'bar' ? 0.55 : 0.32;
+      if (b.wait > 0) b.wait -= dt; else for (const c of L) { const x = b.x - c.x, z = b.z - c.z; if (x * x + z * z > 16 || b.mode === 'fly' && b.y > 1) continue; const S = Math.sin(c.ry), K = Math.cos(c.ry), lx = x * K - z * S, lz = x * S + z * K; if (Math.abs(lx) > c.C.W / 2 + r || Math.abs(lz) > c.C.L / 2 + r || lz * c.v < 0) continue; const v = Math.abs(c.v), g = Math.sign(lx) || 1, vx = S * c.v, vz = K * c.v; if (b.mode !== 'fly') { noise(b.kind === 'cone' ? 'cone' : 'clatter', b, clamp(0.35 + v * 0.06, 0, 1.2)); if (c === me && b.kind === 'bar') { this.d.g.player.shake && this.d.g.player.shake(0.15); if (C.fx && C.fx.sparks) C.fx.sparks(_a.set(b.x, b.y + 0.7, b.z), _b.set(-S, 0.5, -K)); } }
+        const k = b.kind === 'cone' ? 1.15 + Math.random() * 0.35 : 1.0 + Math.random() * 0.2; b.mode = 'fly'; b.wait = 0.7; b.y += 0.04; b.vx = vx * k + K * g * (0.9 + v * 0.22); b.vz = vz * k - S * g * (0.9 + v * 0.22); b.vy = 1.2 + Math.min(5.2, v * (b.kind === 'cone' ? 0.34 : 0.22)) * (0.7 + Math.random() * 0.6); const w = clamp(v * 0.9, 2, 11); b.ax = K * w + (Math.random() - 0.5) * 4; b.az = -S * w + (Math.random() - 0.5) * 4; b.ay = (Math.random() - 0.5) * 7; break; }
+      if (b.mode !== 'fly') continue; const n = dt > 0.02 ? 2 : 1, h = dt / n; for (let i = 0; i < n; i++) { b.vy -= 9.8 * h; b.x += b.vx * h; b.y += b.vy * h; b.z += b.vz * h; } const w = Math.hypot(b.ax, b.ay, b.az); if (w > 0.01) { _q.setFromAxisAngle(_a.set(b.ax / w, b.ay / w, b.az / w), w * dt); b.q.premultiply(_q); }
+      // (on the ground: how high its middle has to be for the way it's lying; rolled over on to its side, not left stood on its edge)
+      _a.set(0, 1, 0).applyQuaternion(b.q); const up = _a.y, half = b.kind === 'cone' ? 0.36 : 0.52, thick = b.kind === 'cone' ? 0.15 : b.kind === 'bar' ? 0.05 : 0.1, floor = C.ground(b.x, b.z) - Math.min(0, up) * half * 2 + thick * (1 - Math.abs(up)); if (b.y <= floor) { b.y = floor; if (b.vy < -1.6) { if (b.vy < -2.4) noise(b.kind === 'cone' ? 'cone' : 'clatter', b, 0.3); b.vy *= -0.34; b.ax *= 0.7; b.az *= 0.7; b.ay *= 0.7; } else b.vy = 0; const e = Math.exp(-dt * 3.2); b.vx *= e; b.vz *= e;
+        const v = Math.hypot(b.vx, b.vz); if (v < 2.2) { const e2 = Math.exp(-dt * 6); b.ax *= e2; b.ay *= e2; b.az *= e2; if (Math.abs(up) > 0.02) { _b.set(_a.x, 0, _a.z); if (_b.lengthSq() < 1e-4) _b.set(1, 0, 0); _b.normalize(); _q.setFromUnitVectors(_a, _b); _q.slerp(QI, Math.exp(-dt * 7)); b.q.premultiply(_q); } if (b.kind !== 'cone') { _w.set(0, 0, 1).applyQuaternion(b.q); _b.set(0, Math.sign(_w.y) || 1, 0); _q.setFromUnitVectors(_w, _b); _q.slerp(QI, Math.exp(-dt * 5)); b.q.premultiply(_q); } if (v < 0.12 && Math.abs(up) < 0.05) { b.mode = 'lies'; b.vx = b.vz = 0; } } } this.stood(b); } }
+
+  // ---- the spikes, and tyres with no air in them
+  spiked(f) { const C = this.C, me = C.driving.now, L = this.over || (this.over = []); L.length = 0; if (me) L.push(me); for (const c of C.cars) if (c.on && c.mode === 'drive') L.push(c);
+    for (const c of L) { const S = Math.sin(c.ry), K = Math.cos(c.ry); let k = 0; for (const z of [c.C.front, c.C.rear]) for (const x of [-c.C.track, c.C.track]) { const wx = c.x + x * K + z * S - f.x, wz = c.z - x * S + z * K - f.z, a = wx * f.tx + wz * f.tz - this.spikes, u = wx * f.nx + wz * f.nz, W = c.spk || (c.spk = [99, 99, 99, 99]), was = W[k]; W[k++] = a; if (Math.abs(u) > STRIPS * 0.9 || Math.abs(a) > 3 || Math.abs(was) > 3 || Math.sign(a) === Math.sign(was) && Math.abs(a) > 0.2 || Math.abs(c.v) < 0.4) continue; if (c === me) this.burst(me, x); else if (!(c.flatT > 0)) { c.flatT = FLAT; c.pull = Math.sign(x); noise('bang', c.pos, 1); } } } }
+  burst(me, x) { if (me.flat > FLAT - 1.5) return; const fresh = !(me.flat > 0), p = this.d.g.player; me.flat = FLAT; me.flatSide = Math.sign(x) || 1; this.lastCar = me; _a.set(me.x, (me.y || 0) + 0.3, me.z); noise('bang', _a, 1.2, 9); setTimeout(() => { if (me.flat > 0) noise('bang', { x: me.x, y: 0.3, z: me.z }, 1.1, 9); }, 90); p.shake && p.shake(0.3); for (const h of p.hands || []) h.pulse && h.pulse(0.9, 160); if (fresh) this.heat.say('💥 BANG! That was your tyres: it’ll pull to one side for a bit', 4); }
+  tyres(dt) { const C = this.C, D = C.driving, me = D.now, fx = C.fx; for (const c of C.cars) if (c.on && c.flatT > 0) { c.flatT -= dt; c.v = clamp(c.v, -3, 7.5); if (Math.abs(c.v) > 3) { c.ry += c.pull * 0.05 * dt; if ((c.flapT = (c.flapT || 0) - dt) <= 0) { c.flapT = 0.14; c.spot(c.pull * PC.track, PC.front, _b); _a.set(_b.x, c.y + 0.12, _b.z); if (fx && fx.sparks) fx.sparks(_a, UP); } } }
+    if (this.lastCar && this.lastCar !== me && this.lastCar.flat > 0) this.lastCar.flat = Math.max(0, this.lastCar.flat - dt); if (!me || !this.lastCar) return; if (me.flat > 0) { const v = Math.abs(me.v); if ((this.flapT = (this.flapT || 0) - dt * v) <= 0 && v > 0.8) { this.flapT = 2.2; const S = Math.sin(me.ry), K = Math.cos(me.ry), g = this.flapK = -(this.flapK || 1), z = g > 0 ? me.C.front : me.C.rear, x = me.flatSide * me.C.track; _a.set(me.x + x * K + z * S, (me.y || 0) + 0.14, me.z - x * S + z * K); noise('flap', _a, clamp(0.4 + v * 0.05, 0, 1), 6); if (v > 5 && fx && fx.sparks) fx.sparks(_a, _b.set(-S * Math.sign(me.v), 0.6, -K * Math.sign(me.v))); } } else if (this.lastCar === me) { this.lastCar = null; this.heat.say('🛞 Tyres sorted!', 2.5); } }
+}
+const QI = new THREE.Quaternion();
+// (room for a car to get by: your sort of width and a bit, against everything that isn't a car of the police's. And against the two that'd be stood there)
+const PROBE_into = (car, x, z, ry) => { PROBE.x = x; PROBE.z = z; PROBE.ry = ry; return car.all.driving.crash.into(PROBE, x, z, ry); };
+const meets = ([x, z, ry], px, pz, pr) => { const s = Math.sin(pr), c = Math.cos(pr), S = Math.sin(ry), K = Math.cos(ry), dx = x - px, dz = z - pz, hw = 1.12, hl = 2.3, HW = PC.W / 2, HL = PC.L / 2; for (const [ax, az] of [[c, -s], [s, c], [K, -S], [S, K]]) if (hw * Math.abs(c * ax - s * az) + hl * Math.abs(s * ax + c * az) + HW * Math.abs(K * ax - S * az) + HL * Math.abs(S * ax + K * az) < Math.abs(dx * ax + dz * az)) return false; return true; };
