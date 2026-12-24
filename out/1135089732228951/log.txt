@@ -1,0 +1,1 @@
+SPtewkes3,4,5 43s kind 3 h0.585 (2.81, -9.46) yaw -1.57 lip 0.26 | lisa bob -0.191 shift -0.038 | joan bob -0.102 shift -0.002 | charli bob -0.156 shift -0.005 | karen bob -0.150 shift 0.051 | paul bob -0.117 shift 0.052 | michael bob -0.127 shift 0.017 | sophie bob -0.133 shift -0.007 | jimmy bob -0.175 shift 0.021

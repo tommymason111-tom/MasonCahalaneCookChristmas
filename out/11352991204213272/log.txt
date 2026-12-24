@@ -1,0 +1,9 @@
+SM_next 15s kind 2 joan: down: 0.0mm@3 33, 0.0mm@4 33, 0.0mm@5 33 | sat: 4795.3mm@143 shoulderL1, 4795.3mm@144 shoulderL1, 51.9mm@151 skirt1_3 | up: 0.0mm@0 33, 0.0mm@1 33, 0.0mm@2 33
+SM_next 17s kind 2 lisa: down: 0.0mm@3 33, 0.0mm@4 33, 0.0mm@5 33 | sat: 0.0mm@40 33, 0.0mm@41 33, 0.0mm@42 33 | up: 0.0mm@0 33, 0.0mm@1 33, 0.0mm@2 33
+SM_next 18s kind 2 paul: down: 0.0mm@3 33, 0.0mm@4 33, 0.0mm@5 33 | sat: 0.0mm@40 33, 0.0mm@41 33, 0.0mm@42 33 | up: 0.0mm@0 33, 0.0mm@1 33, 0.0mm@2 33
+SM_next 19s kind 2 jimmy: down: 0.0mm@3 33, 0.0mm@4 33, 0.0mm@5 33 | sat: 0.0mm@40 33, 0.0mm@41 33, 0.0mm@42 33 | up: 0.0mm@0 33, 0.0mm@1 33, 0.0mm@2 33
+SM_next 20s kind 6 joan: down: 0.0mm@3 33, 0.0mm@4 33, 0.0mm@5 33 | sat: 0.0mm@40 33, 0.0mm@41 33, 0.0mm@42 33 | up: 0.0mm@0 33, 0.0mm@1 33, 0.0mm@2 33
+SM_next 21s kind 6 lisa: never sat
+SM_next 23s kind 6 paul: never sat
+SM_next 24s kind 6 jimmy: down: 0.0mm@3 33, 0.0mm@4 33, 0.0mm@5 33 | sat: 0.0mm@40 33, 0.0mm@41 33, 0.0mm@42 33 | up: 0.0mm@0 33, 0.0mm@1 33, 0.0mm@2 33
+SM_next 24s PROBLEMS 1 warning sharper: strips could not be checked
