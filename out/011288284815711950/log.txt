@@ -1,0 +1,2 @@
+SMT 16s {"ms":10.9,"ms2":2.8,"cast":"joan -4.6,-2.3 | lisa 0.3,-13.4 | charli -1.2,-12.9 | karen 5.0,-13.5 | paul -4.8,-9.9 | michael 6.6,-11.7 | sophie -5.2,-16.3 | jimmy 0.1,-7.4","extras":null,"again":3.5}
+SMT 16s PROBLEMS 1 warning sharper: strips could not be checked
