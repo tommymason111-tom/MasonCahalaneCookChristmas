@@ -1,0 +1,11 @@
+x1 83s optic before {"do":"🥃 POUR WHITE RUM","at":"529,550,223,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","job":false,"held":null,"live":0,"done":0}
+x1 89s optic after {"do":"🥃 ADD WHITE RUM","at":"534,550,213,52","act":"","at2":"","made":"White rum","booze":true,"full":0.18,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 406
+x1 97s double before {"do":"🥃 ADD WHITE RUM","at":"534,550,213,52","act":"","at2":"","made":"White rum","booze":true,"full":0.18,"job":false,"held":"bar_w41","live":1,"done":1}
+x1 98s double after {"do":"🥃 ADD WHITE RUM","at":"534,550,213,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.35,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 18
+x1 98s ice before {"do":"🧊 ADD ICE","at":"570,550,141,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.35,"job":false,"held":"bar_w41","live":1,"done":1}
+x1 99s ice after {"do":"🧊 ADD ICE","at":"570,550,141,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.21,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 28
+x1 100s soda before {"do":"🥤 ADD COLA","at":"559,550,161,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.14,"job":false,"held":"bar_w41","live":1,"done":1}
+x1 103s soda after {"do":"🫧 OPEN THE GLASSWASHER","at":"494,550,292,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"White rum and cola","booze":true,"full":0.94,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 88
+x1 106s drunk {"do":"🥤 POUR COLA","at":"555,550,171,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","job":false,"held":null,"live":0,"done":0}
+x1 106s coffee before {"do":"☕ MAKE A COFFEE","at":"535,550,210,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","job":false,"held":null,"live":0,"done":0}
+x1 109s coffee after {"do":"🥛 ADD FROTHY MILK","at":"525,550,230,52","act":"","at2":"","made":"Black coffee","booze":false,"full":0.58,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 34

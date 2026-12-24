@@ -1,0 +1,3 @@
+SL1 22s seat 9 h0.452 (-0.8, -16.7) paul: shinL@0.39 swing-bench y0.52; shinR@0.39 swing-bench y0.52
+SL1 22s 10 kinds of seat, 30 sittings, 9 s
+SL1 22s PROBLEMS 1 warning sharper: strips could not be checked
