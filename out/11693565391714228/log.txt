@@ -1,0 +1,6 @@
+mvr 31s console sharper: strips could not be checked
+mvr 32s up {"state":"here","ms":2648,"worst":11.8,"over40":0}
+mvr 35s 1optic ms 17 {"more":1.4,"ui":0.7,"bar":5.1,"pumps":3.7,"kit":0.1} {"rack":true,"held":"bar_w41","tap":null,"ty":null,"w":0,"full":0,"foam":0,"parts":"{}","card":"Hold it up under a bottle","live":1,"done":"","dose":""}
+mvr 42s 2under ms 36 {"pumps":3.6,"ui":0.5,"bar":4.2,"more":0.3,"kit":0.1} {"t":"whisky","y0":1.358457064957321,"push":0,"held":"bar_w41","tap":"whisky","ty":"optic","w":1,"full":0,"foam":0,"parts":"{}","card":"Push it up!","live":1,"done":"","dose":""}
+mvr 48s 3push ms 12 {"pumps":6.3,"more":3.1,"ui":0.3,"bar":6.6,"kit":0.1} {"held":"bar_w41","tap":"whisky","ty":"optic","w":1,"full":0.08,"foam":0,"parts":"{\"whisky\":0.06623931623931624}","card":"One measure...","live":1,"done":"","dose":"whisky"}
+mvr 53s 4once ms 49 {"pumps":40.9,"more":1.7,"ui":0.4,"bar":41.2,"kit":0.1} {"held":"bar_w41","tap":"whisky","ty":"optic","w":1,"full":0.18,"foam":0,"parts":"{\"whisky\":0.16798196898183299}","card":"Down a bit and up again for another","live":1,"done":"","dose":""}
