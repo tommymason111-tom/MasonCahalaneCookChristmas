@@ -1,3 +1,0 @@
-npchando 40s {"id":"olive","prop":"tea","state":"idle"}
-npchando 52s {"id":"marge","prop":"tea","state":"idle"}
-npchando 52s PROBLEMS 1 warning sharper: strips could not be checked
