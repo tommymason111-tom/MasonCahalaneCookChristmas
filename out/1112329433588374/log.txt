@@ -1,0 +1,1 @@
+ck-Ph390 34s 390x844 own car {"to":"Nan's house","over":{"bad":["OFF SATNAV"],"at":["stick 12,686 130x130","btn-sit 176,708 96x96","btn-eat 280,708 96x96","satnav 10,12 176x48","hud-toast 16,206 358x63","SATNAV -4,312 156x141","WHEEL 70,445 248x266"]}}

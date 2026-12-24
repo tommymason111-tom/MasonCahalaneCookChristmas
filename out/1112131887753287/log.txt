@@ -1,0 +1,1 @@
+SPsandybay3,4,5 57s kind 3 h0.545 (6.27, 1.93) yaw 3.14 lip 0.245 | lisa bob -0.212 shift -0.080 | joan bob -0.141 shift -0.032 | charli bob -0.195 shift -0.051 | karen bob -0.182 shift -0.017 | paul bob -0.152 shift -0.000 | michael bob -0.172 shift -0.016 | sophie bob -0.178 shift -0.052 | jimmy bob -0.227 shift -0.019
