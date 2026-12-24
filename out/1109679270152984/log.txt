@@ -1,0 +1,3 @@
+turbo 30s in true
+turbo 32s squeeze and pull: 1 → 2 → 3 [true,{"n":1,"a":0.4,"held":"left grip","v":0,"horns":0},{"n":2,"a":0,"held":"left grip","v":0,"horns":0},{"n":3,"a":-0.4,"held":"left grip","v":0,"horns":0},["hand drawn off the grip by (m)",[0,0.121,0]]]
+turbo 33s let go: stays [{"n":3,"a":-0.4,"held":"","v":0,"horns":0},"hand home",0]
