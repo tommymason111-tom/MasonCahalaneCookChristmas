@@ -1,7 +1,0 @@
-RSS 34s first load: most 1261 MB at 7.4s (page 544, gpu 537, net 69, browser 96); page alone most 615, gpu 537; at the end 1261 (page 544)
-RSS 34s first play: most 3467 MB at 23.3s (page 778, gpu 2280, net 94, browser 294); page alone most 799, gpu 2290; at the end 3372 (page 751)
-RSS 34s ready 7385 all in 9326
-RSS 70s second load: most 1381 MB at 1.7s (page 848, gpu 121, net 88, browser 310); page alone most 848, gpu 473; at the end 1297 (page 605)
-RSS 70s second play: most 3483 MB at 21.4s (page 892, gpu 2233, net 78, browser 265); page alone most 892, gpu 2236; at the end 3446 (page 889)
-RSS 70s ready 5940 all in 7278
-RSS 70s PROBLEMS 1 warning sharper: strips could not be checked
