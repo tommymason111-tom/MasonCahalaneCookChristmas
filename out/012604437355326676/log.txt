@@ -1,2 +1,0 @@
-es_it 80s {"slow":["85 0 52 family 2.4","98 0 70.5 family 3.3"],"first":{"n":130,"game":7.2,"draw":9.7,"cars":0.7,"nextDraw":9.1},"early":"street","worst":{"standing":24.3,"off to it":70.5,"round it":12.9,"beside it":8},"most":{"standing":1351,"off to it":4087,"round it":341,"beside it":497},"shown":{"shown":3,"whole":2},"n":292}
-es_it 80s PROBLEMS 1 warning sharper: strips could not be checked
