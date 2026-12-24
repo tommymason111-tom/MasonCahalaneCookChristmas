@@ -1,0 +1,52 @@
+nvA 40s cars captur -12.10,3.90 0.00 into 0.00 blocks 1 | ecosport -3.70,8.56 1.57 into 0.00 blocks 1 | juke 4.70,8.56 1.57 into 0.00 blocks 1 | bmw 10.65,8.56 1.57 into 0.00 blocks 1
+nvA 40s captur stood at -13.55 3.70 by captur button DRIVE
+nvA 40s   in true eye -12.46 1.26 3.69 blockers -1
+nvA 40s   ahead 2s at -12.10,12.85 facing 0.00 v 8.80 into 0.00
+nvA 40s   ahead+right 3s at -12.79,14.40 facing -0.21 v 0.16 into 0.02
+nvA 40s   ahead 6s at -13.19,14.41 facing -0.21 v 0.27 into 0.01
+nvA 40s   back+left 3s at -7.81,14.38 facing 2.39 v -3.60 into 0.01
+nvA 40s   ahead+right 5s at -5.39,16.59 facing 0.56 v 0.11 into 0.02
+nvA 40s   ahead 8s at -5.12,16.59 facing 0.53 v 0.21 into 0.02
+nvA 40s   left hand down 6s at -5.55,16.98 facing 1.01 v 0.11 into 0.02
+nvA 40s   let go 3s at -5.55,16.98 facing 1.01 v 0.00 into 0.00
+nvA 40s   out true at -6.49 1.57 18.10 car -5.55 16.98 from -12.10 3.90 blockers 3 colliders 53 bodies 0 free cells 47
+nvA 40s   can walk after 1.94 m
+nvA 40s ecosport stood at -3.90 10.04 by ecosport button DRIVE
+nvA 40s   in true eye -3.94 1.31 8.91 blockers 2
+nvA 40s   ahead 2s at 1.88,8.56 facing 1.57 v 1.44 into 0.00
+nvA 40s   ahead+right 3s at 1.61,13.68 facing -0.14 v 0.00 into 0.02
+nvA 40s   ahead 6s at 1.47,13.85 facing -0.04 v 0.31 into 0.02
+nvA 40s   back+left 3s at 4.09,10.80 facing -2.91 v -3.58 into 0.02
+nvA 40s   ahead+right 5s at 5.31,12.09 facing 0.69 v 0.37 into 0.02
+nvA 40s   ahead 8s at 8.52,13.94 facing 0.51 v 0.14 into 0.02
+nvA 40s   left hand down 6s at 14.31,13.70 facing 1.76 v 4.90 into 0.02
+nvA 40s   let go 3s at 19.55,12.52 facing 1.79 v 0.00 into 0.00
+nvA 40s   out true at 19.66 1.57 13.96 car 19.55 12.52 from -3.70 8.56 blockers -35 colliders 102 bodies 0 free cells 279
+nvA 40s   can walk after 2.88 m
+nvA 40s juke stood at 6.95 9.53 by juke button DRIVE
+nvA 40s   in true eye 6.85 1.28 8.47 blockers -36
+nvA 40s   ahead 2s at 7.47,8.13 facing 1.55 v 0.28 into 0.02
+nvA 40s   ahead+right 3s at 7.80,10.97 facing 0.28 v 3.74 into 0.02
+nvA 40s   ahead 6s at 7.66,12.09 facing -0.08 v 0.00 into 0.01
+nvA 40s   back+left 3s at 10.55,9.77 facing -2.80 v -3.42 into 0.02
+nvA 40s   ahead+right 5s at 9.44,9.39 facing 2.45 v 0.43 into 0.02
+nvA 40s   ahead 8s at 9.77,9.34 facing 2.39 v 0.51 into 0.02
+nvA 40s   left hand down 6s at 10.18,9.44 facing 2.91 v 0.35 into 0.01
+nvA 40s   let go 3s at 10.18,9.46 facing 2.91 v 0.00 into 0.00
+nvA 40s   out true at 11.54 1.57 9.98 car 10.18 9.46 from 7.08 8.10 blockers -32 colliders 148 bodies 0 free cells 236
+nvA 40s   can walk after 2.71 m
+nvA 40s bmw stood at 14.24 9.93 by bmw button DRIVE
+nvA 40s   in true eye 14.29 1.24 8.89 blockers -33
+nvA 40s   ahead 2s at 23.40,8.75 facing 1.54 v 8.80 into 0.00
+nvA 40s   ahead+right 3s at 41.61,13.63 facing 0.68 v 0.23 into 0.02
+nvA 40s   ahead 6s at 46.26,20.27 facing 0.51 v 1.26 into 0.02
+nvA 40s   back+left 3s at 49.86,14.10 facing -2.36 v -0.56 into 0.02
+nvA 40s   ahead+right 5s at 50.35,7.87 facing 2.78 v 0.27 into 0.02
+nvA 40s   ahead 8s at 51.42,6.11 facing 2.77 v 0.12 into 0.02
+nvA 40s   left hand down 6s at 51.64,6.17 facing 3.05 v 0.13 into 0.02
+nvA 40s   let go 3s at 51.64,6.17 facing 3.05 v 0.00 into 0.00
+nvA 40s   out true at 50.13 1.57 6.24 car 51.64 6.17 from 14.45 8.52 blockers -29 colliders 200 bodies 0 free cells 346
+nvA 40s   can walk after 2.88 m
+nvA 40s random 2.5 min: drove 254.72 m, worst into 0.02 longest still 0.33 s, ended -16.83 13.94
+nvA 40s out true -16.22 15.42
+nvA 40s no errors

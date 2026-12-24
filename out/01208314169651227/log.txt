@@ -1,2 +1,0 @@
-si1 98s {"slow":["0 0 54 dream 0.6 family 9.7","1 0 91.3 family 9.5","83 0 91.5 family 2.3","87 0 71.4 family 1.8","99 1 74.4 family 2.2","101 1 157.2 family 1.8","152 2 71.4 family 1.6 park 1","156 2 52.8 family 1.4 park 0.7"],"first":{"n":95,"game":16.6,"draw":4.1,"cars":0.7,"nextDraw":32.5},"early":true,"worst":{"standing":91.3,"off to it":157.2,"round it":9.7,"beside it":8.5},"most":{"standing":211,"off to it":18610,"round it":962,"beside it":223},"shown":{"shown":4,"whole":1},"n":292}
-si1 98s PROBLEMS 2 warning sharper: strips could not be checked
