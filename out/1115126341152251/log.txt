@@ -1,0 +1,5 @@
+f2 10s in
+f2 40s tier medium sets 8 | paul tris 62092 map 4096 nrm 2048 MeshLambertMaterial rough undefined h 1.70
+   pc-mensah1 tris 11000 levels 56515/24000/11000/4800 map 2048 nrm 1024 MeshLambertMaterial rough undefined h 1.90
+   sophie tris 30974 map 4096 nrm 2048 MeshLambertMaterial rough undefined h 1.60
+   pc-tan4 tris 10999 levels 56971/23999/10999/4800 map 1024 nrm 1024 MeshLambertMaterial rough undefined h 1.73
