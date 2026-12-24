@@ -1,0 +1,28 @@
+PN_s1 24s visit 1: ready at 7956 ms, pressed 1205 ms on, everybody in at NaN (from the press), sent before ready 618 MB, between ready and the press 33 MB, in the 14 s after 546 MB, longest step 158 ms, over 60: 10, longest task 388
+PN_s1 24s    +1782 ms: 113 ms step, sent nothing big
+PN_s1 24s    +1947 ms: 158 ms step, sent nothing big
+PN_s1 24s    +3918 ms: 121 ms step, sent nothing big
+PN_s1 24s    +6292 ms: 114 ms step, sent nothing big
+PN_s1 24s    +7963 ms: 78 ms step, sent nothing big
+PN_s1 24s    +9800 ms: 69 ms step, sent nothing big
+PN_s1 24s    +9914 ms: 87 ms step, sent nothing big
+PN_s1 24s    +11562 ms: 124 ms step, sent nothing big
+PN_s1 24s    +13717 ms: 62 ms step, sent nothing big
+PN_s1 24s    +13802 ms: 94 ms step, sent nothing big
+PN_s1 24s    came in, after the press: lisa 1.9, joan 3.9, charli 6.4, karen 8.0, paul 10.0, michael 11.6, sophie 13.8
+PN_s1 24s    marks {"photos":4494,"ready":7956,"family":8052,"in-lisa":8053,"in-joan":10128,"in-charli":12398,"in-karen":14663,"in-paul":16467,"in-michael":18191,"in-sophie":20034,"in-jimmy":22177}
+PN_s1 46s visit 2: ready at 7088 ms, pressed 1181 ms on, everybody in at 7927 (from the press), sent before ready 618 MB, between ready and the press 145 MB, in the 14 s after 818 MB, longest step 128 ms, over 60: 6, longest task 315
+PN_s1 46s    +2834 ms: 80 ms step, sent nothing big
+PN_s1 46s    +4056 ms: 128 ms step, sent nothing big
+PN_s1 46s    +11149 ms: 98 ms step, sent nothing big
+PN_s1 46s    +13281 ms: 80 ms step, sent 16MB 2048x2048 ImageBitmap 27ms, 16MB 2048x2048 ImageBitmap 22ms [go details_25b.js 493 < Object.fn details_25b.js 491 < Object.update details.js 157 < Object.frame main.js 975 < tick main.js 195]
+PN_s1 46s    +13494 ms: 77 ms step, sent 16MB 2048x2048 ImageBitmap 22ms, 16MB 2048x2048 ImageBitmap 24ms [go details_25b.js 493 < Object.fn details_25b.js 491 < Object.update details.js 157 < Object.frame main.js 975 < tick main.js 195]
+PN_s1 46s    +13626 ms: 83 ms step, sent nothing big
+PN_s1 46s    came in, after the press: lisa -0.2, joan 0.9, charli 1.6, karen 2.2, paul 2.8, michael 3.4, sophie 3.7, jimmy 4.2
+PN_s1 69s visit 3: ready at 7076 ms, pressed 1132 ms on, everybody in at 3195 (from the press), sent before ready 618 MB, between ready and the press 145 MB, in the 14 s after 786 MB, longest step 121 ms, over 60: 3, longest task 341
+PN_s1 69s    +7 ms: 73 ms step, sent nothing big
+PN_s1 69s    +6203 ms: 121 ms step, sent nothing big
+PN_s1 69s    +7305 ms: 81 ms step, sent 16MB 2048x2048 ImageBitmap 21ms, 16MB 2048x2048 ImageBitmap 25ms, 2MB 1024x512 HTMLCanvasElement 3ms [go details_25b.js 493 < Object.fn details_25b.js 491 < Object.update details.js 157 < Object.frame main.js 975 < tick main.js 195]
+PN_s1 69s    came in, after the press: lisa -0.2, joan 0.4, charli 1.0, karen 1.4, paul 1.9, michael 2.3, sophie 2.8, jimmy 3.1
+PN_s1 69s    marks {"photos":4730,"ready":7076,"family":7189,"in-lisa":7190,"in-joan":7302,"in-charli":7568,"in-karen":7627,"in-paul":7855,"in-michael":7933,"in-sophie":8032,"in-jimmy":8325,"photos-late":11261,"details":11397,"all-in":11403}
+PN_s1 69s no errors
