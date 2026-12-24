@@ -22,7 +22,7 @@ def send():
         if git('push', '-q', 'origin', f'{c}:refs/heads/far-out-{N}', ok=True) == 0: outtip = c; return
         time.sleep(3 * (k + 1))
     say('could not send')
-if git('fetch', '-q', '--depth', '1', 'origin', f'far-out-{N}', ok=True) == 0: outtip = git('rev-parse', 'FETCH_HEAD'); done = set(x.split('/')[-1] for x in git('ls-tree', '--name-only', outtip, 'out/').split('\n'))
+if git('fetch', '-q', '--depth', '1', 'origin', f'far-out-{N}', ok=True) == 0: outtip = git('rev-parse', 'FETCH_HEAD'); done = set(x.split('/')[1] for x in git('ls-tree', '-r', '--name-only', outtip, 'out/').split('\n') if x.endswith('/code'))      # (only the finished ones)
 say('ready', 'cores', os.cpu_count(), 'memory', mem())
 while True:
     try:
