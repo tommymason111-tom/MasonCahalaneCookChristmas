@@ -1,0 +1,2 @@
+ck-vr4 31s ready [true,true]
+ck-vr4 97s start OK {"side":-1,"punches":1,"open":true,"in":true,"ready":true,"phase":"on","ok":true} SAID ["🔒 Locked. Punch the window, or grab the handle and yank it","There's a glove box. Point at it and pull the trigger","Get everyone in the car! They'll come out to you, or grab hold of them and drag them"]
