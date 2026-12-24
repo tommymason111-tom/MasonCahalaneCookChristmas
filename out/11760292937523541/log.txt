@@ -1,0 +1,3 @@
+pgI 31s SAYS sharper: strips could not be checked
+pgI 33s {"game":true,"hooked":true,"d":"1.15","button":false,"npc":["clive"]}
+pgI 34s card ["Who are you playing?","","Clivehere already","Lisa","Nan","Charli","Karen","Paul","Michael","Sophie","Jimmy","Two of us, taking turns","Just knocking about"]
