@@ -1,0 +1,7 @@
+hit 17s {"who":"signs","size":"2048x400","full":0.666,"colours":106,"letGo":true}
+hit 17s {"who":"signs","size":"2048x1776","full":0.717,"colours":360,"letGo":true}
+hit 17s {"who":"signs","size":"2048x1936","full":0.658,"colours":283,"letGo":true}
+hit 17s {"who":"Mesh,food batch","size":"1024x1024","full":1,"colours":513,"letGo":false}
+hit 17s {"who":"Mesh,details tx:all","size":"2048x2048","full":0.266,"colours":267,"letGo":true}
+hit 17s 5 sheets, all with their pictures in
+hit 17s PROBLEMS 1 warning sharper: strips could not be checked
