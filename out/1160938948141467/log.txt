@@ -1,6 +1,0 @@
-h1-quest 26s old in
-h1-quest 70s new in
-h1-quest 81s lounge {"old":{"x":8.57,"z":-3.18,"npc":null,"cast":8,"bar":null,"tris":1704044,"calls":398},"new":{"x":8.57,"z":-3.18,"npc":["hettie","ivy"],"cast":8,"bar":"away","tris":1725502,"calls":404}}
-h1-quest 138s lounge old moving it on: middle 3.20 mean of quickest 90% 3.21 95th 5.30 99th 8.00 most 19.10 | drawing: middle 7.20 mean of quickest 90% 7.36 95th 12.50 99th 17.00 most 93.40
-h1-quest 138s lounge new moving it on: middle 2.90 mean of quickest 90% 2.93 95th 5.20 99th 7.70 most 13.30 | drawing: middle 7.20 mean of quickest 90% 7.32 95th 11.90 99th 15.40 most 31.30
-h1-quest 138s no errors
