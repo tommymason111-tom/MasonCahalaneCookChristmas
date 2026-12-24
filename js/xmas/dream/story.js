@@ -19,6 +19,8 @@ const FROM = -124, STRAIGHT = at(FROM, 0, {}), UP = { name: 'Escape ramp', icon:
 const RINGS = [[2.6, 5000, 'BULLSEYE!'], [5.5, 3000, 'WHAT A LANDING!'], [9, 1500, 'NICE ONE!'], [LAND.r, 750, 'ON TARGET!'], [1e9, 300, 'YOU MADE IT!']], PTS = { second: 10, cop: 150, one: 250 };
 const _o = {}, _n = {}, _v = V(), _b = V(), rest = () => new Promise(r => setTimeout(r, 0));
 
+const SATNAV = { ramp: ['HOLD ON!', 'Straight up, flat out'], air: ['Recalculating…', 'Where\'s the road gone?'], slide: ['You have landed', 'Well done, everybody'] };      // (what the sat nav makes of it)
+
 export class Story {
   constructor(d) { this.d = d; this.riders = new Riders(d); this.riders.onIn = (n, of) => this.inn(n, of); this.stage = 'off'; this.t = 0; this.set = null; this.loading = null; this.score = 0; this.parts = {}; try { this.best = Math.max(0, parseInt(localStorage.getItem(KEEP)) || 0); } catch (e) { this.best = 0; } }
   get D() { return this.d.o.driving; }
@@ -28,7 +30,7 @@ export class Story {
   // ---------------------------------------------------------------- telling you
   say(t, secs = 6) { const H = this.d.o.hud; if (H && H.toast) H.toast(t, secs); if (this.d.show) this.d.show.wordT = Math.max(this.d.show.wordT, secs + 1.5); }
   todo(t) { const H = this.d.o.hud; if (H && H.objective && this.did !== t) { this.did = t; H.objective(t); } }
-  nav(p) { const N = this.D.nav; if (N && N.hunt && this.place !== p) { this.place = p; N.hunt(true, { places: [p], police: () => this.d.cops && this.d.cops.running ? this.d.cops.about() : [] }); } }
+  nav(p) { const N = this.D.nav; if (N && N.hunt && this.place !== p) { this.place = p; N.hunt(true, { places: [p], police: () => this.d.cops && this.d.cops.running ? this.d.cops.about() : [], say: () => SATNAV[this.stage] || null }); } }
   add(k, n) { if (!(n > 0)) return; this.parts[k] = (this.parts[k] || 0) + n; this.score += n; }
 
   // ---------------------------------------------------------------- it begins
@@ -51,7 +53,7 @@ export class Story {
 
   // ---------------------------------------------------------------- each picture
   update(dt) {
-    if (this.stage === 'off') return; const d = this.d, me = this.D.now; this.t += dt; this.T += dt; if (me && !me.of && !me.wreck) { if (this.lost) this.newCar(me); this.car = me; } const c = this.car, h = d.at;
+    if (this.stage === 'after') this.leaving(dt); if (this.stage === 'off') return; const d = this.d, me = this.D.now; this.t += dt; this.T += dt; if (me && !me.of && !me.wreck) { if (this.lost) this.newCar(me); this.car = me; } const c = this.car, h = d.at;
     if (this.first > 0 && (this.first -= dt) <= 0) this.say("🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family", 7);
     if (d.on && (this.stage === 'go' || this.stage === 'run')) this.add('Getting away', dt * PTS.second); this.riders.update(dt, this.lost ? null : c); if (this.set) this.set.update(dt, { t: this.t, car: c ? { x: c.x, y: (c.air ? c.air.y : c.y) || 0, z: c.z, ry: c.ry, v: c.v } : null, air: this.stage === 'air', landed: this.landed || null });
     if (this.stage === 'go') { if (Math.hypot(h.x - HOME.x, h.z - 8) < 27) this.collect(); return; }
@@ -92,7 +94,11 @@ export class Story {
   tally() { const quick = Math.max(0, Math.round((420 - this.t) * 10)); if (this.landed && !this.parts.Quick) this.add('Quick', quick); const s = Math.round(this.score / 10) * 10, rec = s > this.best; if (rec) { this.best = s; try { localStorage.setItem(KEEP, String(s)); } catch (e) {} } return { score: s, best: this.best, rec, won: !!this.landed, lines: Object.entries(this.parts).map(([k, n]) => [k, Math.round(n / 10) * 10]) }; }
   finish() { this.d.win(); }
   // the card's been put away: the beach is yours, and home's on the sat nav. They all go back to Nan's once you've gone
-  stay() { this.stage = 'after'; this.place = null; const N = this.D.nav; if (N && N.hunt) N.hunt(false); this.todo(''); }
+  stay() { this.stage = 'after'; this.late = 0; this.place = null; const N = this.D.nav; if (N && N.hunt) N.hunt(false); this.todo(''); }
+
+  // (twice a second: well away from it, and not looking back at them, they're at Nan's again. Further still, with the ramp behind you as well, and all of it's gone: it could begin again)
+  leaving(dt) { if ((this.late -= dt) > 0) return; this.late = 0.5; const p = this.d.g.player, h = p.head, f = p.fwd, off = (x, z, near, far) => { const dx = x - h.x, dz = z - h.z, r = Math.hypot(dx, dz) || 1; return r > near && (r > far || (dx * f.x + dz * f.z) / r < 0.3); }, m = this.landed || LAND;
+    if (!off(m.x, m.z, 48, 170)) return; if (this.riders.on) this.riders.home(); const e = at(RAMP.L, 0, _o); if (off(m.x, m.z, 100, 230) && off(e.x, e.z, 60, 200)) this.d.wake(); }
 
   stop() { const D = this.D; if (this.stage === 'off') return; if (this.car) { this.car.ride = this.car.air = null; this.car.up = 0; } this.stage = 'off'; this.todo(''); this.riders.stop(); if (D && D.crash && D.crash.more) D.crash.more([]); if (this.set) { this.set.stop && this.set.stop(); this.set.dispose(); this.set = null; } this.loading = null; this.risen = this.up = this.out = this.over = false; this.landed = null; this.R = null; this.d.ease = 1; this.d.away = false; this.place = null; }
   dispose() { this.stop(); }
