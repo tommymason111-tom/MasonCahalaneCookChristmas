@@ -12,6 +12,7 @@
 //   can(by)               whose go it is: 'me' is whoever's in the headset or on the screen; anybody else's hit doesn't count. null: anybody's
 //   onShot(s)             { by, first: 'red' | 'yellow' | 'black' | null, potted: ['red', ...] in order, ids, white: it went in, cushion: how many balls touched one after the first hit, off: [], time }
 //   onPot(kind, i)        the moment one goes down
+//   wrong(i), who()       (yours to set, if you like) a ball you're not to hit first: the line goes red on it; where whoever's go it is is stood, [x, z] in the table's own metres: the view on a screen keeps clear of them
 //   rack(), place(x, z), hand(on)      set up; the white put down there (the table's own metres), or as near as it fits; the white's yours to put down behind the line till you hit it
 //   shoot(x, z, v, spin, by)           a shot from the white towards x, z (the BUILDING's metres), v metres a second (0.8 soft, 2, 4 hard, 6.5 to break), spin { side, top } -1 to 1. The cue comes off the rails and plays it. False if it can't
 //   strike(nx, nz, v, spin, by)        the same, now, with no cue shown: for somebody who's got their own in their hands
@@ -77,7 +78,7 @@ export class ClubPool {
     const bg = ballShape(), dye = new Float32Array(N * 4), cg = cueShape(); for (let i = 0; i < N; i++) dye.set([...(i === WHITE ? TINT.white : i === BLACK ? TINT.black : i < BLACK ? TINT.red : TINT.yellow), i === BLACK ? 1 : 0], i * 4);
     bg.setAttribute('dye', new THREE.InstancedBufferAttribute(dye, 4)); cg.setAttribute('dye', new THREE.InstancedBufferAttribute(new Float32Array([1, 1, 1, 0]), 4)); this.balls = inst(bg, N, 'clubhouse: the pool balls'); this.stick = inst(cg, 1, 'clubhouse: the cue'); this.stick.frustumCulled = false;
     const t = this.sums = new Balls(); for (const k of ['x', 'z', 'y', 'vx', 'vz', 'up']) this[k] = t[k]; t.hear = (what, w, i) => this.heard(what, w, i); this.q = Array.from({ length: N }, () => new THREE.Quaternion()); this.white = { x: 0, z: 0 }; this.acc = 0;
-    this.game = null; this.turn = null; this.by = null; this.live = false; this.inHand = false; this.onShot = this.onPot = this.onPlay = this.onBack = this.onCue = null; this.me = null; this.asked = false; this.over = 0;
+    this.game = null; this.turn = null; this.by = null; this.live = false; this.inHand = false; this.onShot = this.onPot = this.onPlay = this.onBack = this.onCue = this.wrong = this.who = null; this.me = null; this.asked = false; this.over = 0;
     this.cue = { at: V(), dir: V(), to: V(), tod: V(), mode: 'rest', t: 0, hand: null }; this.t = 0; this.d = 99; this.rack(); this.restCue(true); this.draw();
   }
   get still() { return !this.sums.moving; }
@@ -103,7 +104,7 @@ export class ClubPool {
   restCue(now) { const c = this.cue; c.mode = 'rest'; c.hand = null; c.t = 0; this.home(); if (now) { c.at.copy(c.to); c.dir.copy(c.tod); c.t = 1; this.setCue(); } }
   home() { const c = this.cue, x0 = -0.66, z0 = HEAD - 0.155, x1 = 0.77, z1 = HEAD - 0.245; c.tod.set(x1 - x0, -0.0045, z1 - z0).normalize(); c.to.set(x0, RAIL + 0.0135, z0); }
   setCue() { const c = this.cue; _q.setFromUnitVectors(UP, c.dir); _m.compose(_p.set(c.at.x + POOL.x, c.at.y, c.at.z + POOL.z), _q, _one); this.stick.setMatrixAt(0, _m); this.stick.instanceMatrix.needsUpdate = true; }
-  draw() { this.dirty = false; const e = this.acc; for (let i = 0; i < N; i++) { const s = i === WHITE ? POOL.white / POOL.ball : 1; if (this.up[i]) _m.compose(_p.set(POOL.x + this.x[i] + this.vx[i] * e, BED + POOL.ball * s + this.y[i], POOL.z + this.z[i] + this.vz[i] * e), this.q[i], _a.setScalar(s)); else _m.makeScale(0, 0, 0).setPosition(POOL.x, 0.3, POOL.z); this.balls.setMatrixAt(i, _m); } this.balls.instanceMatrix.needsUpdate = true; this.white.x = POOL.x + this.x[WHITE]; this.white.z = POOL.z + this.z[WHITE]; }
+  draw() { this.dirty = false; const e = this.acc; for (let i = 0; i < N; i++) { const s = i === WHITE ? POOL.white / POOL.ball : 1; if (this.up[i]) _m.compose(_p.set(POOL.x + this.x[i] + this.vx[i] * e, BED + POOL.ball * s + this.y[i], POOL.z + this.z[i] + this.vz[i] * e), this.q[i], _a.setScalar(s)); else _m.makeScale(0, 0, 0).setPosition(POOL.x + 3, 0.3, POOL.z); this.balls.setMatrixAt(i, _m); } this.balls.instanceMatrix.needsUpdate = true; this.white.x = POOL.x + this.x[WHITE]; this.white.z = POOL.z + this.z[WHITE]; }
   say(name, vol, x, z) { this.group.localToWorld(_s.set(POOL.x + x, BED, POOL.z + z)); sfx(name, _s, vol); }
 
   update(dt, a, b) {
