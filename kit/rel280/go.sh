@@ -114,4 +114,6 @@ TO=600 DEV=iphone t lightsph $S/thg/t_ct_lights.js lightsph
 TO=600 DEV=quest t jukevr $S/thg/t_ct_juke.js jukevr vr
 TO=600 DEV=iphone t jukeph $S/thg/t_ct_juke.js jukeph
 TO=600 DEV=pc t bartex $S/thg/t_dk_tex6.js bartex
+TO=500 DEV=quest t fanvr $S/thg/t_ct_fan.js fanvr vr
+TO=500 DEV=iphone t fanph $S/thg/t_ct_fan.js fanph
 wait; echo done > $O/all.txt
