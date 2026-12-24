@@ -1,0 +1,4 @@
+ck-R667 35s 667x375 own car {"to":"Nan's house","over":{"bad":[],"at":["stick 24,217 130x130","btn-sit 441,239 96x96","btn-eat 547,239 96x96","satnav 10,12 176x48","hud-toast 116,58 335x67","SATNAV 161,126 128x118","WHEEL 213,241 240x271"]}}
+ck-R667 43s 667x375 tag tapped {"to":"Clubhouse","says":"80 m\nClubhouse\n⇄","over":{"bad":[],"at":["stick 24,217 130x130","btn-sit 441,239 96x96","btn-eat 547,239 96x96","satnav 10,12 145x48","SATNAV 161,126 128x118","WHEEL 213,241 240x271"]}}
+ck-R667 45s 667x375 big one tapped {"to":"Nan's house"}
+ck-R667 46s 667x375 GET OUT tapped {"out":true,"tag":false,"over":{"bad":[],"at":["stick 24,217 130x130","btn-sit 543,127 100x44","btn-grab 451,269 84x84","btn-jump 461,193 64x64","btn-sprint 166,303 100x44","btn-zoom 543,181 100x44"]}}

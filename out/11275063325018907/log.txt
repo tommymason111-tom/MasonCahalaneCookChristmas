@@ -1,0 +1,4 @@
+eqph 31s screen 430 739 0.58 100 true
+eqph 32s pitch 0 ["choc EATEN in 24 held true bites 0/2","selectbox NOT EATEN in 240 held true bites 4/4","mincepie EATEN in 29 held true bites 0/2","qstreet EATEN in 18 held true bites 0/1","sprout EATEN in 18 held true bites 0/1","celebration EATEN in 18 held true bites 0/1"]
+eqph 34s pitch -0.7 ["choc EATEN in 24 held true bites 0/2","selectbox NOT EATEN in 240 held true bites 4/4","mincepie EATEN in 29 held true bites 0/2","qstreet EATEN in 18 held true bites 0/1","sprout EATEN in 18 held true bites 0/1","celebration EATEN in 18 held true bites 0/1"]
+eqph 34s no errors
