@@ -54,7 +54,7 @@ import { dressFood, dressHouse } from './remade.js';
 import { standAll } from '../levels/stand.js'; const TAPPED = /^(sb-(tap|basin|bath|shower)|basin-top|tk-(sink|bath|basin)|tl-shower-kit|out-tap|op-hose)$/;      // (the taps: which corners of the room are theirs is noted, for turning their handles. taps.js)
 import * as famtex from '../famtex.js';      // (phones and headsets: the family's pictures ready-made for the graphics chip)
 import * as blackbox from './blackbox.js';      // (where it had got to, if it ever closes by itself)
-import { inStrips } from '../sharper.js';
+import { inStrips, picInStrips, bigPic } from '../sharper.js';
 import { countOn, setCap, full, sent as handed, nextPicture } from '../chipload.js';
 import { earlyFor } from '../early.js';
 import { step, setPace, whilePlaying, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
@@ -1035,10 +1035,20 @@ async function arrive(id) {
   for (let t = 0; !c.rag.mesh && t < 2400; t++) { if (W.dead) { c.dispose(); return; } await nextFrame(); }      // (their model downloaded and skinned)
   shadowOn(c);
   try { await Promise.race([famtex.settle(FAMILY[id].model, renderer, pause), sleep(1500)]); } catch (e) {}      // (at full size straight away, if the big pictures are here; but nobody's kept outside for it)
+  // (a computer: their pictures aren't packed for the chip as a phone's are, and there's up to 96 MB of them each. They went when somebody was first in view: a stop for each of them, and if they
+  // were all in before you'd pressed PLAY, a stop of up to a second for the lot as you first saw the room. So they're sent first, a strip a picture
+  // (a whole one while it's still the ready screen), and whoever's next is got on with meanwhile)
+  const pics = new Set(); c.rag.group.traverse(o => { if (o.isMesh) for (const m of [].concat(o.material)) for (const k of ['map', 'normalMap']) if (m[k] && bigPic(renderer, m[k])) pics.add(m[k]); });
   scene.remove(c.rag.group); stage.add(c.rag.group); c.rag.group.visible = true; settleMaterials(c.rag.group);
   c.rag.group.traverse(o => { if (o.isBone && !o.children.length) o.visible = false; });      // (a bone's never drawn, and there are over a thousand of them between everyone: three.js needn't look through them for something to draw. They still move)
-  try { await renderer.compileAsync(stage, camera, scene); } catch (e) {}
-  stage.remove(c.rag.group); scene.add(c.rag.group);
+  const made = renderer.compileAsync(stage, camera, scene).catch(() => {}), come = () => comeInto(c, id, held, pics, made); if (!pics.size && !comers) return come();
+  comers = (comers || Promise.resolve()).then(come).catch(e => { console.warn('arrive ' + id, e); pending.delete(id); }).then(inAt);
+}
+let comers = null;
+async function comeInto(c, id, held, pics, made) {
+  if (W.dead) { c.dispose(); return; }
+  for (const t of pics) try { await picInStrips(renderer, t, pause, () => (player.flatMode || waiting() || renderer.xr.isPresenting ? 16 : Infinity)); } catch (e) { if (!W.dead) console.warn('pictures ' + id, e); }
+  await made; stage.remove(c.rag.group); scene.add(c.rag.group);
   await pause(); if (W.dead) { c.dispose(); return; }
   const s = freeSpot(); c.rag.placeAt(s.x, s.y, Math.random() * 6); try { c.rag.sync(); } catch (e) {}
   makeTag(c); for (const o of held) o.visible = true;
@@ -1068,7 +1078,7 @@ const bringing = (async () => {
   const nearest = (id) => { if (id === ME) return 1000; if (SEL.mode === 'hangry' && id === 'joan') return -1; const c = cast.find(c => c.id === id); if (!c) return 100 + ORDER.indexOf(id); const x = c.rag.root.x - player.head.x, z = c.rag.root.z - player.head.z, m = camera.matrixWorld.elements; return Math.hypot(x, z) + (-m[8] * x - m[10] * z < 0 ? 5 : 0); };
   const faces = famtex.sharpenAll(renderer, ORDER.map(id => FAMILY[id].model), pause, fetchModel, nearest); const shapes = Promise.resolve(things.sharpen(renderer, { after: faces, pace: pause })).catch(() => {}), fine = Promise.resolve(surfaces.sharpen(renderer, { after: shapes, pace: pause })).catch(() => {}); shapes.then(() => W.dead || sharpenTeddy(renderer, pause)).catch(e => console.warn('teddy, full size', e)); if (room.sharpen) room.sharpen(renderer, { after: fine, pace: pause });      // (and whoever's came later: as it comes in)
   for (const id of ORDER) { if (W.dead) return; PM('in-' + id); try { await arrive(id); } catch (e) { console.warn('arrive ' + id, e); pending.delete(id); } inAt(); }
-  if (W.dead) return; if (wantStart) startMode();
+  if (comers) await comers; if (W.dead) return; if (wantStart) startMode();
   // (the family photos still to take. Behind the headset's hallway, where nobody's looking, the family pose for them themselves;
   //  otherwise they're in the room with you by now, so each is loaded a second time for the studio)
   const photos = async (rags) => { if (!room.familyPhotos) return; PM('photos-late'); try { const { paintPhotos } = await import('../portraits.js'); await paintPhotos(renderer, photosLeft.splice(0), { pause, rags, stop: () => W.dead }); } catch (e) { console.warn('photos', e); } };
