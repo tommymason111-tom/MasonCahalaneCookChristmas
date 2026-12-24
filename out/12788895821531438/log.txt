@@ -1,0 +1,50 @@
+nv_q_nav_ecosport 11s ecosport {"driving":true,"at":[-3.7,8.56,1.57],"here":true,"now":{"turn":null,"icon":"flag","dist":"","does":"You're here","road":"Nan's house","then":"","left":"","time":"","on":"Wave Road","said":false},"to":0}
+nv_q_nav_ecosport 12s club {"to":1,"len":309.2,"turns":["right - 90","left Oakside 98","left - 229"],"now":{"turn":{"at":89.62140910723896,"kind":"right","name":-1,"x":-93.3,"z":9.6,"rung":false},"icon":"round","dist":"","does":"Turn round","road":"when you can","then":"","left":"310 m","time":"1 min","on":"Wave Road","said":false}}
+nv_q_nav_ecosport 19s {
+ "ARRIVED": true,
+ "secs": 53,
+ "drove": 298,
+ "at": [
+  -250.1,
+  42.2
+ ],
+ "offLine": 2.8,
+ "stuck": 0,
+ "replanned": 0,
+ "drawsASecond": 4.1,
+ "now": "You've arrived Clubhouse",
+ "said": [
+  "0s  Turn round when you can [on Wave Road; 310 m 1 min]",
+  "1s 90 m Turn right for Oakside then left [on Wave Road; 310 m 1 min]",
+  "16s Now Turn left onto Oakside [on Wave Road; 220 m 1 min]",
+  "18s 130 m Turn left at the junction [on Oakside; 210 m 1 min]",
+  "38s 80 m Carry on to the clubhouse [on Oakside; 80 m 1 min]",
+  "41s 60 m Nearly there the clubhouse [on ; 60 m 1 min]",
+  "53s  You've arrived Clubhouse [on ;  ]"
+ ]
+}
+nv_q_nav_ecosport 19s nan {"to":0,"len":312.5,"turns":["right Oakside 80","right - 211","left Wave Road 219"],"now":{"turn":{"at":79.60299071459391,"kind":"right","name":13,"x":-221.5,"z":-21,"rung":false},"icon":"round","dist":"","does":"Turn round","road":"when you can","then":"","left":"310 m","time":"1 min","on":"","said":false}}
+nv_q_nav_ecosport 24s {
+ "ARRIVED": true,
+ "secs": 48,
+ "drove": 303,
+ "at": [
+  -8.6,
+  11.2
+ ],
+ "offLine": 3.6,
+ "stuck": 0,
+ "replanned": 0,
+ "drawsASecond": 4.3,
+ "now": "You've arrived Nan's house",
+ "said": [
+  "0s  Turn round when you can [on ; 310 m 1 min]",
+  "1s 80 m Turn right onto Oakside [on ; 310 m 1 min]",
+  "15s 130 m Turn right for Wave Road then left [on Oakside; 230 m 1 min]",
+  "35s Now Turn left onto Wave Road [on Oakside; 100 m 1 min]",
+  "37s 90 m Carry on to Nan's house [on Wave Road; 90 m 1 min]",
+  "41s 60 m Nearly there Nan's house [on Wave Road; 60 m 1 min]",
+  "48s  You've arrived Nan's house [on Wave Road;  ]"
+ ]
+}
+nv_q_nav_ecosport 24s no errors
