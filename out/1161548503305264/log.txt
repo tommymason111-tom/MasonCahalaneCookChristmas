@@ -1,0 +1,2 @@
+v3 64s console WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+v3 71s console WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
