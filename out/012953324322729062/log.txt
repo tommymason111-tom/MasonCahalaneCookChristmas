@@ -1,0 +1,2 @@
+stopiphone 98s {"slow":["0 0 49.2 family 11.9","31 0 51.7 family 3.4","36 0 45.7 family 2.9"],"first":{"n":110,"game":6.1,"draw":7.9,"cars":0.8,"nextDraw":7},"early":true,"worst":{"standing":51.7,"off to it":34.6,"round it":18.8,"beside it":21.2},"most":{"standing":431,"off to it":5673,"round it":466,"beside it":964},"shown":{"shown":4,"whole":1},"n":292}
+stopiphone 98s PROBLEMS 1 warning sharper: strips could not be checked
