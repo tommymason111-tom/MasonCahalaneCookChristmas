@@ -9,3 +9,14 @@ uiy-no 73s telly
 uiy-no 74s   390x844 hud-pause xpop stick btn-sprint btn-zoom btn-grab btn-jump
 uiy-no 77s   375x667 hud-pause xpop stick btn-sprint btn-zoom btn-grab btn-jump
 uiy-no 83s   667x375 hud-pause xpop stick btn-sprint btn-zoom btn-grab btn-jump
+uiy-no 84s   844x390 hud-pause xpop stick btn-sprint btn-zoom btn-grab btn-jump
+uiy-no 86s roam:sat:pop 
+uiy-no 87s   390x844 hud-pause xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uiy-no 89s   375x667 hud-pause xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uiy-no 90s   667x375 hud-pause xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uiy-no 93s   844x390 hud-pause xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uiy-no 95s drive:pop:toast driving true
+uiy-no 96s   390x844 hud-pause hud-toast xpop stick btn-eat btn-sit satnav
+uiy-no 98s   375x667 hud-pause hud-toast xpop stick btn-eat btn-sit satnav
+uiy-no 100s   667x375 hud-pause hud-toast xpop stick btn-eat btn-sit satnav
+uiy-no 102s   844x390 hud-pause hud-toast xpop stick btn-eat btn-sit satnav
