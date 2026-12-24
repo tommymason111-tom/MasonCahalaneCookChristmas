@@ -1,0 +1,41 @@
+AIS3 163s round 1: took 132 s, out of the car 0, knocks 18
+AIS3 295s round 2: took 132 s, out of the car 0, knocks 37
+AIS3 295s 
+way round 3818 m, flat, knocking things off so nothing's in the way
+the suitcase ready 4.6 s after the timing began, in the stood part
+stood: pictures 1196 middle 8.9 95% 13.9 99% 23.9 over 20: 15 over 40: 1 over 100: 0 LONGEST 47 38 37 37 36 32
+getting in: pictures 143 middle 8.9 95% 14.7 99% 41.9 over 20: 6 over 40: 2 over 100: 1 LONGEST 108 42 34 28 26 22
+round 1: pictures 7903 middle 8.9 95% 14.8 99% 18.0 over 20: 39 over 40: 2 over 100: 0 LONGEST 62 40 37 32 31 28
+round 2: pictures 7907 middle 8.7 95% 14.1 99% 16.8 over 20: 17 over 40: 0 over 100: 0 LONGEST 37 32 28 28 27 27
+LATE stood: nearest bit of park missing none within 100 m; buildings missing within 100 m 0.0 s; the clubhouse inside missing while it could be seen 0.0 s  (there 0.0 s)
+LATE getting in: nearest bit of park missing none within 100 m; buildings missing within 100 m 0.0 s; the clubhouse inside missing while it could be seen 0.0 s  (there 0.0 s)
+LATE round 1: nearest bit of park missing none within 100 m; buildings missing within 100 m 0.0 s; the clubhouse inside missing while it could be seen 0.0 s  (there 4.5 s)
+LATE round 2: nearest bit of park missing none within 100 m; buildings missing within 100 m 0.0 s; the clubhouse inside missing while it could be seen 0.0 s  (there 4.5 s)
+longest pieces between two step()s:
+  8 ms (1) bumps beach_shapes.js 25:180 < sandPicture beach_shapes.js 28:110
+  6 ms (1) sandPicture beach_shapes.js 28:243 < Module.beach beach_shapes.js 218:73
+  5 ms (1) cells beach_shapes.js 27:188 < seaPicture beach_shapes.js 29:109
+AIS3 295s stood #155  47 ms (game 4, drawing 11, on the side 32) textures 0 shapes 0 shaders 0 heap 0.6 
+      handed over: 17 shape again by drawing 2.13 MB; 2 astc by sharper sharper.js 32 < sharpen famtex.js 84 0.89 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.28 MB  
+      itself: 2 bufferSubData
+      in all: 15 tick main.js:189, 11 render look.js:136, 11 X.look.render, 5 R.renderBufferDirect, 4 base quality.js:502, 4 sm.render quality.js:503, 3 P.<computed>
+AIS3 295s getting in #11  108 ms (game 28, drawing 13, on the side 66) textures 1 shapes 14 shaders 0 heap 10.5 
+      handed over: 3 picture by drawing 2.37 MB; 15 shape again by drawing 1.88 MB; 11 shape by drawing 0.96 MB 
+      first drawn 31: 2.5 S car captur>turbo lever> Mesh/MeshBasicMaterial ; 1.7 SM car captur>sat nav Mesh/MeshBasicMaterial tex+1 ; 0.6 SM car captur> Mesh/MeshBasicMaterial ; 0.2 S park>park: mown grass Mesh/park ; 0.1 SM car captur>sat nav case Mesh/MeshStandardMaterial ; 0.1 S park>park: green1 mid Mesh/park ; 0.1 S park>park: lights Mesh/park 
+      itself: 4 texSubImage2D, 2 (idle), 2 who, 2 update drive.js:184, 2 closePath
+      in all: 42 tick main.js:189, 18 update drive.js:184, 18 D.update, 14 render look.js:136, 14 X.look.render, 9 R.renderBufferDirect, 8 P.<computed>, 7 update satnav.js:169, 7 update crash.js:191, 7 gl.<computed> chipload.js:18, 6 stand satnav.js:87, 5 room.update sandybay.js:1434, 5 room.update sandybay_garden.js:121, 4 ahead crash_over.js:156, 4 update crash_over.js:149, 4 texSubImage2D
+AIS3 295s getting in #17  42 ms (game 4, drawing 38, on the side 0) textures 0 shapes 2 shaders 0 heap 0.5 
+      handed over: 4 shader by drawing; 3 picture by drawing 2.37 MB; 19 shape by drawing 1.67 MB; 13 shape again by drawing 1.63 MB 
+      first drawn 2: 18.6 SM knocked over Mesh/park: lamp glass ; 0.1 S knocked over Mesh/park 
+      itself: 18 getProgramParameter, 9 test three.module.js:7221, 4 WebGLRenderer.renderBufferDirect three.module.js:29609, 4 (program), 2 needsUpdate three.module.js:15387
+      in all: 42 tick main.js:189, 37 render look.js:136, 37 X.look.render, 26 R.renderBufferDirect, 18 getProgramParameter
+AIS3 295s round 1 #2200 -102,-76 v 27 coming 0/0 62 ms (game 7, drawing 13, on the side 42) textures 0 shapes -1 shaders 0 heap 1.6 
+      handed over: 16 shape again by drawing 2.00 MB; 9 picture by drawing 0.72 MB; 3 shape by drawing 0.17 MB 
+      first drawn 1: 0.2 S park>park: numbers Mesh/MeshDepthMaterial 
+      itself: 5 (program), 5 multiplyMatrices three.module.js:6301, 5 (anon) ragdoll.js:1942
+      in all: 20 tick main.js:189, 13 render look.js:136, 13 X.look.render, 7 sm.render quality.js:503, 6 update character.js:480, 6 updateCast main.js:877, 6 base quality.js:502, 6 sync ragdoll.js:1919, 3 R.renderBufferDirect
+AIS3 295s round 1 #4153 95,404 v 40 coming 0/0 40 ms (game 15, drawing 26, on the side 0) textures 0 shapes -1 shaders 0 heap 0.6 
+      handed over: 19 shape again by drawing 2.38 MB; 14 shape by drawing 1.00 MB; 2 picture by drawing 0.94 MB  
+      itself: 10 updateMatrixWorld three.module.js:7811, 6 Rig.hemStep rig.js:961, 3 copy three.module.js:4066, 2 grass park.js:225, 2 bufferSubData, 2 test three.module.js:7221, 2 update three.module.js:13833, 2 bindVertexArray
+      in all: 40 tick main.js:189, 26 render look.js:136, 26 X.look.render, 9 update rig.js:916, 9 F.update motion.js:282, 9 sync ragdoll.js:1919, 9 update character.js:480, 9 updateCast main.js:877, 8 sm.render quality.js:503, 7 base quality.js:502, 6 Rig.hemStep rig.js:961, 6 R.renderBufferDirect, 4 update park.js:193, 4 P.update, 4 room.update sandybay.js:1434, 4 room.update sandybay_garden.js:121
+AIS3 295s no errors
