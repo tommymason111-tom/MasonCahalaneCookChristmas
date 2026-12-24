@@ -1,0 +1,4 @@
+pgE 34s {"game":true,"hooked":true,"d":"1.15","button":false,"npc":[]}
+pgE 40s pic 0_ask
+pgE 40s card ["Who are you playing?","","Lisa","Nan","Charli","Karen","Paul","Michael","Sophie","Jimmy","Two of us, taking turns","Just knocking about"]
+pgE 42s pic 1_pair
