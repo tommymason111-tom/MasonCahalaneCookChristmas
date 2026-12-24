@@ -1,0 +1,34 @@
+hedge 11s 
+hedge corners 996
+tried 30 through 25 deep 0 ms 16.4
+9 hedge1.6,hedge1.6 went 7.4 now 12.0
+22 hedge1.3,hedge1.3 went 17.0 now 25.5
+36 NOT  went 22.6 now 25.1
+9 hedge1.4,hedge1.3 went 7.9 now 13.4
+22 hedge0.7,hedge0.6,hedge0.7,things,hedge0.7 went 6.8 now 0.0
+36 things,hedge1.3 went 19.8 now 21.3
+9 hedge0.9,hedge0.8,hedge0.9,hedge0.9 went 7.7 now 12.0
+22 hedge1.6,hedge1.5,hedge1.5 went 16.9 now 25.5
+36 hedge0.9,hedge0.8,hedge0.9 went 9.2 now 3.0
+9 hedge1.4,hedge1.3 went 7.9 now 13.1
+22 things,hedge0.6,things went 17.0 now 25.5
+36 hedge1.3,things,hedge1.3 went 19.1 now 24.3
+9 hedge1.3,hedge1.3 went 7.9 now 13.2
+22 hedge1.3,hedge1.3 went 16.8 now 25.5
+36 hedge0.7,hedge0.7,hedge0.7,hedge0.7 went 6.6 now 0.1
+9 NOT  went 8.4 now 14.8
+22 things,hedge0.9,hedge0.5,hedge0.6,hedge0.6,things went 12.9 now 11.0
+36 hedge1.3,hedge1.3,things,snap,snap,snap went 15.8 now 13.0
+9 hedge0.6,hedge0.6 went 7.1 now 1.8
+22 hedge0.6 went 9.0 now 0.0
+36 hedge1.3,hedge1.3,hedge1.3,hedge1.3 went 14.0 now 11.8
+9 hedge0.9,hedge0.9,hedge0.9,hedge0.9 went 7.7 now 12.0
+22 hedge0.7,things,hedge0.7,hedge0.7,hedge0.7 went 13.9 now 15.4
+36 hedge1.3,hedge1.3 went 19.2 now 24.3
+9 hedge0.9,hedge0.9,hedge0.9 went 6.1 now 1.0
+22 hedge1.3,hedge1.3,lamp went 16.0 now 26.3
+36 hedge0.7,hedge0.7,hedge0.7,hedge0.7,hedge0.7,hedge0.7,hedge0.7,things went 12.3 now 0.0
+9 NOT  went 8.0 now 13.9
+22 hedge1.5,hedge1.6 went 16.0 now -0.7
+36 hedge1.3,hedge1.3,hedge1.3 went 16.4 now 15.1
+hedge 11s no errors
