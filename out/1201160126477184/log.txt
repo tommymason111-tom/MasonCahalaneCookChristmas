@@ -1,5 +1,0 @@
-C1 11s stood: 1.70 ms middle, 3.00 ms 95%
-C1 11s all sat: 1.40 ms middle, 2.50 ms 95%; sitPose 0.0047 ms each, 1440 calls
-C1 11s stood: 1.70 ms middle, 2.80 ms 95%
-C1 11s all sat: 1.40 ms middle, 2.50 ms 95%; sitPose 0.0038 ms each, 1440 calls
-C1 11s no errors
