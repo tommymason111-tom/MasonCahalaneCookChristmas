@@ -1,0 +1,43 @@
+pa1 32s 
+stage 9 xr false
+runs 14 | pictures with a knock: n 50 middle 9.5 95% 16.5 most 32.9 | the rest: n 1070 middle 6.1 95% 13.9 most 135.0
+{"snap clank":{"n":16,"most":11.600000000093132,"first":11.6,"at":"81 bits 658 tris stage 9 recs 1"},"sign clank":{"n":1,"most":2,"first":2,"at":" stage 9 recs 6"},"snap timber":{"n":7,"most":3.199999999953434,"first":1.3,"at":"38 bits 262 tris stage 9 recs 12"},"snap brick":{"n":9,"most":6.899999999906868,"first":3.2,"at":"75 bits 1076 tris stage 9 recs 25"},"snap pot":{"n":1,"most":0.5,"first":0.5,"at":"13 bits 116 tris stage 9 recs 32"}}
+slow ones [[1,48,"snap",32.9,24.6]]
+snap | 33 | 25 | update 3, slide 14, D.update 17, park.look 2, park.update 3, meet 14, O.rec 1, O.apart 2, O.snap 11
+snap | 8 | 6 | D.update 3, meet 2
+snap | 9 | 7 | update 1, D.update 4, meet 3, O.snap 2
+snap+snap | 9 | 6 | D.update 4, meet 3, O.snap 2
+sign | 13 | 8 | D.update 4, park.look 1, park.update 1, meet 3
+snap | 6 | 4 | D.update 2, meet 1, O.snap 1
+snap | 7 | 4 | D.update 1
+snap | 8 | 5 | D.update 2, meet 2
+snap+snap | 6 | 4 | D.update 1
+snap | 11 | 8 | D.update 4, park.look 1, park.update 1, meet 3, O.snap 3
+snap | 8 | 6 | O.update 1, update 1, D.update 3, meet 2, O.gives 2, O.club 2
+snap | 10 | 7 | O.update 2, update 2, D.update 4, O.ask 2, thump 2, meet 2, O.gives 2, O.club 2
+snap | 8 | 5 | O.update 1, update 1, D.update 2, O.ask 1, O.gives 1, O.club 1
+snap | 14 | 11 | O.update 2, update 2, D.update 8, O.ask 2, meet 5, O.gives 2, O.club 2, O.snap 3
+snap | 12 | 10 | O.update 2, update 3, D.update 7, O.ask 1, meet 4, O.gives 1, O.club 1, O.snap 3
+snap | 10 | 7 | O.update 2, update 2, D.update 5, O.ask 1, meet 3, O.gives 1, O.club 1, O.snap 2
+snap | 15 | 12 | O.update 2, update 2, D.update 9, meet 8, O.draw 1, O.snap 7
+snap | 10 | 6 | D.update 3, meet 2, O.snap 1
+snap | 7 | 5 | update 2, D.update 2
+snap | 9 | 6 | O.update 1, update 1, D.update 3, meet 1
+snap | 6 | 4 | slide 1, D.update 1, meet 1
+snap | 13 | 9 | D.update 6, park.look 1, park.update 1, thump 1, meet 4, O.snap 3
+snap | 17 | 13 | D.update 9, park.look 1, park.update 1, thump 1, meet 8, O.draw 1, O.snap 7
+snap | 11 | 8 | update 1, slide 3, D.update 5, park.update 1, meet 3, O.draw 1, O.snap 3
+snap | 10 | 8 | D.update 5, meet 4, O.snap 3
+snap | 10 | 7 | slide 3, D.update 4, meet 3, O.snap 3
+new shaders: park: clubhouse glass/park: terrace windows+park: door glass/park: terrace windows ; park: pool signs/park: signs+park: sales signs/park: signs+park: reception signs/park: signs ; park: pool water/park: pool water ; clubhouse: room, near/clubhouse+clubhouse: room, far/clubhouse+clubhouse: bar, near/clubhouse ; clubhouse: under, near/clubhouse: in the polish ; Mesh/MeshLambertMaterial ; Mesh/MeshLambertMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshPhongMaterial ; Sprite/SpriteMaterial ; Mesh/snow lying ; Mesh/snowing ; Mesh/draught ; parked cars: outsides/things ; parked cars: insides/things ; parked cars: glass/things: glass ; Mesh/ShaderMaterial ; Mesh/MeshBasicMaterial
+1 15 knocked, nothing broke at -236,55 {D.update 9, park.look 1, park.update 1, thump 4, meet 7} ms 24 own 14 drawing 10 textures 0 shapes 2 shaders 105 : park: gate signs/park: gate signs ; Mesh/MeshBasicMaterial ; Mesh/MeshBasicMaterial ; park: trees, near/park: trees
+1 43 no knock at -235,58 {D.update 1} ms 83 own 77 drawing 6 textures 11 shapes 8 shaders 106,107,108 : Mesh/MeshLambertMaterial ; Mesh/MeshBasicMaterial ; Mesh/ShaderMaterial
+1 47 no knock at -235,59 {O.update 1, update 2, slide 1, D.update 3, O.ask 1, O.gives 1, O.club 1} ms 135 own 125 drawing 10 textures 23 shapes 60 shaders 109,110,111,112 : Mesh/MeshBasicMaterial ; Sprite/SpriteMaterial ; Mesh/MeshBasicMaterial ; park: streams/ShaderMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshLambertMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshPhongMaterial
+1 48 snap at -235,59 {update 3, slide 14, D.update 17, park.look 2, park.update 3, meet 14, O.rec 1, O.apart 2, O.snap 11} ms 33 own 25 drawing 8 textures 0 shapes 0 shaders  : park: streams/ShaderMaterial ; park: op-bollard-far/things ; Mesh/MeshLambertMaterial ; Sprite/SpriteMaterial ; park: streams/ShaderMaterial ; park: op-bollard-far/things ; Mesh/MeshBasicMaterial ; Sprite/SpriteMaterial
+6 2 no knock at -103,180 {O.update 4, update 4, D.update 5, park.look 2, park.update 2, O.ask 4, O.gives 4, O.club 4} ms 25 own 12 drawing 14 textures 0 shapes 0 shaders  : park: pool signs/park: signs ; park: trees, near/park: trees ; park: trees, near/park: trees ; park: trees, far/park: far trees ; Sprite/SpriteMaterial ; Sprite/SpriteMaterial ; park: trees, near/park: trees ; park: trees, near/park: trees
+6 5 no knock at -103,179 {D.update 3, park.look 2, park.update 2} ms 22 own 9 drawing 14 textures 0 shapes 0 shaders things119 : park: pool signs/park: signs ; park: streams/ShaderMaterial ; Sprite/SpriteMaterial ; parked cars: outsides/things
+8 20 no knock at -222,108 {O.update 2, update 2, D.update 3, O.draw 2} ms 14 own 7 drawing 7 textures 0 shapes 0 shaders 125 : Sprite/SpriteMaterial ; Sprite/SpriteMaterial ; park: streams/ShaderMaterial
+13 1 no knock at -254,60 {} ms 14 own 3 drawing 12 textures 0 shapes 0 shaders park: terrace windows128 : park: clubhouse glass/park: terrace windows
+shaders made 22 textures 59 over 34
+draws 125, without what is down 125, kinds down 2
+pa1 32s PROBLEMS 1 warning sharper: strips could not be checked
