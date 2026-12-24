@@ -1,5 +1,0 @@
-ph2 6s pressed 700 ms after it could be: {"behindTheCard":{"mb":12.2,"shaders":4,"longest":43},"pressed":804,"press":25,"firstSecond":{"mb":3.1,"shaders":2,"longest":75},"bigPicturesAt":[206,239,286],"hand":true,"inYourHand":true,"drawn":["Infinity","Infinity"]}
-ph2 11s pressed 700 ms after it could be: {"behindTheCard":{"mb":12.6,"shaders":4,"longest":19},"pressed":823,"press":6,"firstSecond":{"mb":2,"shaders":2,"longest":61},"bigPicturesAt":[239,284,305],"hand":true,"inYourHand":true,"drawn":["Infinity","Infinity"]}
-ph2 16s pressed 700 ms after it could be: {"behindTheCard":{"mb":12.2,"shaders":4,"longest":19},"pressed":785,"press":5,"firstSecond":{"mb":2.1,"shaders":3,"longest":68},"bigPicturesAt":[286,323,344],"hand":true,"inYourHand":true,"drawn":["Infinity","Infinity"]}
-ph2 21s pressed 700 ms after it could be: {"behindTheCard":{"mb":12.2,"shaders":4,"longest":24},"pressed":807,"press":9,"firstSecond":{"mb":2.1,"shaders":3,"longest":59},"bigPicturesAt":[306,337,365],"hand":true,"inYourHand":true,"drawn":["Infinity","Infinity"]}
-ph2 21s no errors

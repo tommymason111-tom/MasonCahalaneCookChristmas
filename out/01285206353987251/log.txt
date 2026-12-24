@@ -1,0 +1,10 @@
+PN_t3 23s visit 1: ready at 11004 ms, pressed 1280 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 12 MB, in the 10 s after 320 MB, longest step 169 ms, over 60: 7, longest task 496
+PN_t3 23s    +233 ms: 84 ms step, sent nothing big
+PN_t3 23s    +1964 ms: 96 ms step, sent nothing big
+PN_t3 23s    +3181 ms: 169 ms step, sent nothing big
+PN_t3 23s    +3974 ms: 61 ms step, sent nothing big
+PN_t3 23s    +5224 ms: 80 ms step, sent nothing big
+PN_t3 23s    +6064 ms: 129 ms step, sent nothing big
+PN_t3 23s    +8459 ms: 147 ms step, sent nothing big
+PN_t3 23s    came in, after the press: lisa 3.4, joan 6.1, charli 8.7
+PN_t3 23s    marks {"photos":6411,"ready":11004,"family":11085,"in-lisa":11085,"in-joan":14357,"in-charli":17604,"in-karen":19884,"in-paul":22031}
