@@ -11,7 +11,7 @@ for p in sys.argv[1:]:
         n+=1; heads.append(f'run {k}: computer {m[1]}, over 50: {m[2]}, over 100: {m[3]}, longest {m[4]}, gap {m[5]}')
         cur=None; steps=[]
         for l in t.split('\n'):
-            l=re.sub(r'^\S+ \d+s ','',l,1); a=re.match(r'\+([\d.]+)s (\d+)ms sent ([\d.]+)MB shaders (\d+)',l)
+            l=re.sub(r'^\S+ \d+s ','',l,count=1); a=re.match(r'\+([\d.]+)s (\d+)ms sent ([\d.]+)MB shaders (\d+)',l)
             if a: cur=dict(at=float(a[1]),ms=int(a[2]),mb=float(a[3]),sh=int(a[4]),p=[]); steps.append(cur); continue
             b=re.match(r'\s+(\d+) (.*)',l)
             if b and cur is not None: cur['p'].append((int(b[1]),b[2]))
