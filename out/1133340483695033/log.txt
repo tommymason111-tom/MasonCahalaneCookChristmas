@@ -1,1 +1,16 @@
 DBG 5s CON THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+DBG 66s {"ms":30373,"phase":"on","holding":"pistol","driving":false,"at":[20.4,1.2,51.4],"lying":30,"geos":[293,401]}
+DBG 67s new sheets 292,214,39,39 holes  of undefined
+DBG 67s front 0 sheets 292,214,39,39 holes  of undefined
+DBG 67s front 1 sheets 292,214,39,39 holes  of undefined
+DBG 67s front 2 sheets 292,214,39,39 holes  of undefined
+DBG 67s front 3 sheets 292,214,39,39 holes  of undefined
+DBG 67s front 4 sheets 292,214,39,39 holes  of undefined
+DBG 67s a frame on sheets 292,214,39,39 holes  of undefined
+DBG 67s side 0 sheets 292,214,39,39 holes 39:7:45.0:1.0 39:6:45.0:1.0 of [{"6":1,"7":1},[]]
+DBG 67s side 1 sheets 292,214,39,39 holes 39:7:45.0:1.0 39:6:45.0:1.0 39:7:45.0:1.0 39:6:45.0:1.0 of [{"6":2,"7":2},[]]
+DBG 67s side 2 sheets 253,214,39,1 holes 1:7:0.0:1.0 39:6:45.0:1.0 1:7:0.0:1.0 39:6:45.0:1.0 1:7:0.0:1.0 of [{"6":2,"7":3},[7]]
+DBG 67s side 3 sheets 214,214,1,1 holes 1:7:0.0:1.0 1:6:0.0:1.0 1:7:0.0:1.0 1:6:0.0:1.0 1:7:0.0:1.0 1:6:0.0:1.0 of [{"6":3,"7":3},[7,6]]
+DBG 67s side 4 sheets 214,214,1,1 holes 1:7:0.0:1.0 1:6:0.0:1.0 1:7:0.0:1.0 1:6:0.0:1.0 1:7:0.0:1.0 1:6:0.0:1.0 of [{"6":3,"7":3},[7,6]]
+DBG 67s a frame on sheets 214,214,1,1 holes  of [{"6":3,"7":3},[7,6]]
+DBG 67s PROBLEMS 1 warning sharper: strips could not be checked
