@@ -1,6 +1,0 @@
-xsb 105s not all in
-xsb 107s FAILED page.evaluate: TypeError: Failed to execute 'setValueAtTime' on 'AudioParam': The provided float value is non-finite.
-    at setListener (http://localhost:40951/js/audio.js?v=d8ccef5fef:95:17)
-    at frame (http://localhost:40951/js/xmas/main.js?v=c26be7a90a:957:3)
-    at Object.sim (http://localhos
-xsb 107s PROBLEMS 2 warning sharper: strips could not be checked
