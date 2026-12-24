@@ -65,7 +65,7 @@ export class Leap {
   room(x, z) {
     const R = this.p.room, B = R.outer || R.bounds; if (B && (x < B.x0 + 0.2 || x > B.x1 - 0.2 || z < B.z0 + 0.2 || z > B.z1 - 0.2)) return false;
     for (const b of nearBlockers(R, x, z)) { if (b.park || b.soft || (!this.p.flatMode && !((b.y1 ?? 1) > 1.6))) continue; if (x > b.x0 - 0.16 && x < b.x1 + 0.16 && z > b.z0 - 0.16 && z < b.z1 + 0.16) return false; }
-    const P = R.park; if (P) { const f = P.field('rest', x, z); if (f !== null && f < 0.15 && !P.pool.near(x, z, 1) && !(P.club && P.club.inside(x, z))) return false; const g = P.good && { ...P.good }; _p.x = x; _p.z = z; P.push(_p, 0.18, 0, 0.12); P.good = g; if (Math.hypot(_p.x - x, _p.z - z) > 0.06) return false; } return true; }
+    const P = R.park; if (P) { const f = P.field('rest', x, z); if (f !== null && f < 0.15 && !P.pool.near(x, z, 1) && !(P.club && P.club.inside(x, z))) return false; for (const b of P.stops.at(x, z)) if (!b.floor && !b.steps && !b.car && off(b, x, z) < 0.16) return false; const g = P.good && { ...P.good }; _p.x = x; _p.z = z; P.push(_p, 0.18, 0, 0.12); P.good = g; if (Math.hypot(_p.x - x, _p.z - z) > 0.06) return false; } return true; }
 
   // the floor's gone up by this much under you (or down), and you haven't moved
   shift(df) { const p = this.p, s = p.scale || 1; p.floorY = (p.floorY || 0) + df; p.jumpY -= df / s; if (p.flatMode) { p.rig.position.y += df; p.camera.position.y -= df / s; } else p.hopY = (p.hopY || 0) - df; }
