@@ -1,0 +1,32 @@
+RM_s1 24s visit 1: ready at 8423 ms, pressed 1033 ms on, everybody in at NaN (from the press), sent before ready 618 MB, between ready and the press 33 MB, in the 14 s after 548 MB, longest step 178 ms, over 60: 10, longest task 374
+RM_s1 24s    +1934 ms: 108 ms step, sent nothing big
+RM_s1 24s    +2145 ms: 178 ms step, sent nothing big
+RM_s1 24s    +3478 ms: 66 ms step, sent nothing big
+RM_s1 24s    +4124 ms: 121 ms step, sent nothing big
+RM_s1 24s    +6171 ms: 140 ms step, sent nothing big
+RM_s1 24s    +7877 ms: 100 ms step, sent nothing big
+RM_s1 24s    +9835 ms: 101 ms step, sent nothing big
+RM_s1 24s    +11465 ms: 87 ms step, sent nothing big
+RM_s1 24s    +13108 ms: 61 ms step, sent nothing big
+RM_s1 24s    +13473 ms: 152 ms step, sent nothing big
+RM_s1 24s    came in, after the press: lisa 2.1, joan 4.1, charli 6.2, karen 7.9, paul 9.8, michael 11.5, sophie 13.5
+RM_s1 24s    marks {"photos":4843,"ready":8423,"family":8533,"in-lisa":8536,"in-joan":10803,"in-charli":13011,"in-karen":15098,"in-paul":16731,"in-michael":18681,"in-sophie":20419,"in-jimmy":22288}
+RM_s1 46s visit 2: ready at 7102 ms, pressed 1046 ms on, everybody in at 7496 (from the press), sent before ready 618 MB, between ready and the press 289 MB, in the 14 s after 638 MB, longest step 126 ms, over 60: 7, longest task 369
+RM_s1 46s    +9 ms: 61 ms step, sent nothing big
+RM_s1 46s    +2705 ms: 81 ms step, sent nothing big
+RM_s1 46s    +2799 ms: 126 ms step, sent nothing big
+RM_s1 46s    +9828 ms: 66 ms step, sent nothing big
+RM_s1 46s    +11370 ms: 75 ms step, sent nothing big
+RM_s1 46s    +13359 ms: 61 ms step, sent 16MB 2048x2048 ImageBitmap 14ms, 16MB 2048x2048 ImageBitmap 18ms [go details_25b.js 493 < Object.fn details_25b.js 491 < Object.update details.js 157 < Object.frame main.js 975]
+RM_s1 46s    +13902 ms: 110 ms step, sent nothing big
+RM_s1 46s    came in, after the press: lisa -0.5, joan -0.2, charli 0.1, karen 0.8, paul 1.4, michael 1.9, sophie 2.2, jimmy 2.8
+RM_s1 70s visit 3: ready at 7991 ms, pressed 1233 ms on, everybody in at 1518 (from the press), sent before ready 618 MB, between ready and the press 353 MB, in the 14 s after 640 MB, longest step 127 ms, over 60: 2, longest task 327
+RM_s1 70s    +42 ms: 67 ms step, sent nothing big
+RM_s1 70s    +5086 ms: 127 ms step, sent nothing big
+RM_s1 70s    came in, after the press: lisa -0.7, joan -0.4, charli -0.2, karen 0.0, paul 0.5, michael 0.8, sophie 1.0, jimmy 1.3
+RM_s1 70s    marks {"photos":5543,"ready":7991,"family":8114,"in-lisa":8115,"in-joan":8248,"in-charli":8472,"in-karen":8600,"in-paul":8709,"in-michael":8769,"in-sophie":8898,"in-jimmy":9040,"photos-late":10537,"details":10732,"all-in":10742}
+RM_s1 70s PROBLEMS 57 warning [.WebGL-0x4640328a000] GL_INVALID_OPERATION: glTexSubImage2DRobustANGLE: Level of detail outside of range.
+   warning [.WebGL-0x46402986400] GL_INVALID_OPERATION: glTexSubImage2DRobustANGLE: Level of detail outside of range.
+   warning [.WebGL-0x46402986400] GL_INVALID_VALUE: glTexSubImage2DRobustANGLE: Offset overflows texture dimensions.
+   warning [.WebGL-0x46403b26800] GL_INVALID_OPERATION: glTexSubImage2DRobustANGLE: Level of detail outside of range.
+   warning [.WebGL-0x46403b26800] GL_INVALID_VALUE: glTexSubImage2DRobustANGLE: Offset overflows texture dimensions.
