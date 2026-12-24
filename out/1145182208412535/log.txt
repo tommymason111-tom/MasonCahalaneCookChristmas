@@ -1,4 +1,0 @@
-before 19s in
-before 46s all NOT {"walks":[[3.2,"hand said 3.2","ko",["KO","hand on them at 3.2: ko","hand on them at 3.2: null","hand on them at 3.2: null"]],[4.16,"hand said 4.2","ko",["KO","hand on them at 4.2: ko","hand on them at 4.2: null","hand on them at 4.2: null"]],[4.8,"hand said 4.8","ko",["KO","hand on them at 4.8: ko","hand on them at 4.8: null","hand on them at 4.8: null"]]],"punches":[[2.2,0,"ko",[]],[4.5,0,"ko",[]],[4.5,3,"ko",[]]],"turn":["ko",[]],"nan":["joan","ko",0.45,["KO","hand on them at 4.2: ko","hand on them at 4.2: null","hand on them at 4.2: null"]],"ok":false}
-before 46s PROBLEMS 2 warning sharper: strips could not be checked
-   all
