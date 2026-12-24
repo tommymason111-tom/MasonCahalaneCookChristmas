@@ -477,7 +477,7 @@ const touch = useTouch({
   onTurbo: () => { if (driving && driving.driving && !player.menuLock) driving.turbo.next(); },
   onThrow: () => { if (dream && dream.button('grab')) return; if (driving && driving.driving) return; if (SEL.mode === 'fling') { mode && mode.onGrabButton(); return; } grabOrThrow(); },
   onGrab: () => { if (dream && dream.button('grab')) return; if (driving && driving.driving) return; if (SEL.mode === 'fling') { mode && mode.onGrabButton && mode.onGrabButton(); return; } grabOrThrow(); },
-  onJump: () => { if (player.jump()) sfx('boing', null, 0.4); },
+  onJump: () => jump(),
   onSit: () => toggleSit(),
   onPinch: (k) => { zoom.goal = THREE.MathUtils.clamp(zoom.goal * k, 1, ZOOM_MAX); return zoom.goal > 1.05; },
   onEmote: () => {},
@@ -554,7 +554,9 @@ function toggleSit() {
   player.sitAt(s); sfx('thud', null, 0.3);
 }
 player.onStand = (s) => { seats.release('me'); const ls = lifeSeat(s); if (ls && ls.who === 'me') ls.who = null; };
-player.onSitButton = () => toggleSit();
+player.onSitButton = () => toggleSit(); player.onJumpButton = () => jump();
+// JUMP: a hop. Sat down, it gets you up
+function jump() { if (G.over || player.drive) return; if (player.seat) { toggleSit(); return; } if (player.jump()) sfx(SEL.mode === 'fling' ? 'boing' : 'whoosh', null, SEL.mode === 'fling' ? 0.4 : 0.22); }
 // the family's cars (Free Roam: in Nan's Hangry there's no time for a drive)
 const canDrive = () => SEL.mode !== 'roam' ? 'Not now: Nan\'s hungry!' : (carrier && carrier.who) || (mode && mode.busy) ? 'Hands full!' : true;
 await step(); let driving = null; if (room.cars && room.cars.length) try { driving = new Driving(game, { allowed: canDrive, hint: (t) => touch.hint(t), fade: (fn) => APP.comfort.blink(fn), empty: () => { if (loose && loose.held) loose.drop(); player.flatDrop && player.flatDrop(); }, shake: (on) => { for (const e of room.loose || []) if (e.mesh && !e.held && on(e.mesh.position)) loose && loose.wake && loose.wake(e); } }); } catch (e) { console.warn('cars', e); }

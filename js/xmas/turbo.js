@@ -4,7 +4,7 @@
 //
 //   IN A HEADSET    reach down beside you, squeeze (or pull the trigger) with your hand by it, and pull it towards you. It clicks into each and you feel it.
 //                   Or, stopped, point at it and pull the trigger: the next one up
-//   ON A PHONE      the same lever down the side of the screen: drag it, or tap 1x, 2x or 3x
+//   ON A PHONE      the same lever, stood on the dash the other side of the wheel where the phone can see it (dashkit.js): pull it down, or tap 1x, 2x or 3x
 //   ON A COMPUTER   T: the next one up (or click it)
 //
 // Driving (drive.js) owns it: into(car), out(); hands(dt, lock) before the wheel's read, update(dt, lock) once the car's moved. n is what it's in (1, 2 or 3)
@@ -13,6 +13,7 @@ import * as V from './vrcards.js';
 import { quiet } from './vrparts.js';
 import { fxBus } from '../audio.js';
 import { fist, HOLD, padOf, val } from './wheel.js';
+import { phone, Seat, Again } from './dashkit.js';
 
 // where the pod stands in each car (its own frame): the middle of its top, over the gear knob that's there (carsin.py)
 export const AT = { captur: [0, 0.872, 0.214], ecosport: [-0.004, 0.902, 0.232], juke: [0, 0.89, 0.214] }, FOOT = 0.19;      // (FOOT: how far down it goes, into the middle of the car)
@@ -27,8 +28,8 @@ export class Turbo {
   holds(h) { const A = this.arm(h); return !!(A && A.hold); }
   by(h) { const A = this.arm(h); return A && A.hold ? A.how : ''; }      // ('grip' or 'trigger': what took hold of it)
 
-  into(car) { this.out(); this.car = car; if (!this.G) this.make(); const s = car.C.turbo || AT[car.id] || AT.captur; this.G.position.set(...s); this.G.rotation.set(TIP, 0, LEAN, 'ZXY'); car.body.add(this.G); this.n = 1; this.a = this.was = angleOf(1); this.lever.rotation.x = this.a; this.paint(); this.driven = 0; if (this.D.g.player.flatMode) this.strip(); }
-  out() { if (!this.car) return; for (const h of this.D.g.player.hands) { const A = this.arm(h); if (A) A.root = h.ctrlHand && h.ctrlHand.root; } this.letGo(true); this.car = null; this.n = 1; this.G.removeFromParent(); if (this.dom) { this.dom.remove(); this.dom = null; } }
+  into(car) { this.out(); this.car = car; if (!this.G) this.make(); const s = car.C.turbo || AT[car.id] || AT.captur; this.G.position.set(...s); this.G.rotation.set(TIP, 0, LEAN, 'ZXY'); this.G.scale.setScalar(1); car.body.add(this.G); this.n = 1; this.a = this.was = angleOf(1); this.lever.rotation.x = this.a; this.paint(); this.driven = 0; const p = this.D.g.player; this.again = phone(p) ? new Again() : null; if (this.again) { this.stand(); this.listen(true); } else if (p.flatMode) this.strip(); }
+  out() { if (!this.car) return; for (const h of this.D.g.player.hands) { const A = this.arm(h); if (A) A.root = h.ctrlHand && h.ctrlHand.root; } this.letGo(true); this.listen(false); this.drag = null; this.again = null; this.car = null; this.n = 1; this.G.removeFromParent(); if (this.dom) { this.dom.remove(); this.dom = null; } }
   dispose() { this.out(); if (!this.G) return; this.G.traverse(q => { if (q.isMesh) { q.geometry.dispose(); if (q.material.map) q.material.map.dispose(); q.material.dispose(); } }); this.G = null; }
   letGo(now) { for (const A of Object.values(this.arms)) { this.drop(A); if (now && A.k) { A.k = 0; this.home(A); } } }
   drop(A) { if (!A.hold) return; A.hold = false; const P = this.D.g.player.handPose; if (P && P[A.side] === HOLD) P[A.side] = null; }
@@ -56,10 +57,35 @@ export class Turbo {
   takes(h) { if (!this.car) return false; if (this.holds(h)) return true; const A = this.arm(h); if (A && A.near) return true; if (!this.point(h)) return false; this.next(h); return true; }
   tap(ray) { if (!this.car || !this.hit(ray)) return false; this.next(); return true; }
 
+  // ---------------------------------------------------------------- a phone: on the dash, turned to you, and a thumb pulls it
+  stand() {
+    const p = this.D.g.player, V = new Seat(p, this.car.C), out = Seat.box('btn-sit'), horn = Seat.box('btn-eat'), [, wr] = V.wheel(), FAR = 0.44, m = V.size(FAR); let w, x, y;
+    if (V.up) { w = Math.min(96, V.W * 0.225); const low = (out ? out.top : V.H * 0.66) - 8, h = w * 1.86; x = V.W - 8 - w / 2; y = low - h / 2; }
+    else { w = Math.min(92, V.H * 0.21); const right = Math.min(out ? out.left : V.W, horn ? horn.left : V.W, V.W * 0.88) - 10, h = w * 1.86; x = Math.min(right - w / 2, Math.max(wr + 14, right - 190) + w / 2 + 8); y = V.H * 0.5 + h * 0.42; }
+    const G = this.G, k = w * m / W; G.scale.setScalar(k); V.at(x, y, FAR, G.position);
+    // (its plate faces you, tipped back just enough to see it's a lever; and 1x is up the screen, 3x is down it)
+    _a.copy(V.eye).sub(G.position).normalize(); _a.y += 0.16; _a.normalize(); _b.set(0, 1, 0).addScaledVector(_a, -_a.y).normalize(); _p.crossVectors(_a, _b); G.quaternion.setFromRotationMatrix(_m.makeBasis(_p, _a, _b)); G.updateMatrixWorld(true);
+  }
+  // where each notch's number is on the screen, and whether a finger's on the lever itself
+  notch(n) { const c = this.D.g.player.camera; _v.set(0, 0.01, (2 - n) * 0.045 - 0.008).applyMatrix4(this.G.matrixWorld).project(c); return (1 - _v.y) / 2 * innerHeight; }
+  ray(e) { const c = this.D.g.player.camera; _ray.origin.setFromMatrixPosition(c.matrixWorld); _ray.direction.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2, 0.5).unproject(c).sub(_ray.origin).normalize(); return _ray; }
+  listen(on) {
+    if (!on) { if (this.ears) { for (const [k, f] of this.ears) document.removeEventListener(k, f, true); this.ears = null; } return; } if (this.ears) return;
+    const mine = (e) => this.drag && this.drag.id === e.pointerId, down = (e) => {
+      if (this.drag || !this.car || this.D.g.player.menuLock || !e.target || e.target.tagName !== 'CANVAS') return; this.G.updateWorldMatrix(true, true); const r = this.ray(e).clone(); if (!this.hit(r)) return; e.preventDefault(); e.stopPropagation(); const q = r.clone().applyMatrix4(_m.copy(this.lever.matrixWorld).invert()), knob = !!q.intersectBox(KNOB, _v);
+      this.drag = { id: e.pointerId, y: e.clientY, off: knob ? this.notch(this.n) - e.clientY : 0, knob, moved: false }; this.pull = this.a; }, move = (e) => {
+      if (!mine(e)) return; e.preventDefault(); e.stopPropagation(); const d = this.drag; if (Math.abs(e.clientY - d.y) > 7) d.moved = true; if (d.moved) this.to(e.clientY + d.off); }, up = (e) => {
+      if (!mine(e)) return; e.preventDefault(); e.stopPropagation(); const d = this.drag; this.drag = null; if (e.type === 'pointercancel' || d.moved) return; if (d.knob) this.next(); else { let b = 1; for (const n of [2, 3]) if (Math.abs(this.notch(n) - e.clientY) < Math.abs(this.notch(b) - e.clientY)) b = n; this.set(b); } };
+    this.ears = [['pointerdown', down], ['pointermove', move], ['pointerup', up], ['pointercancel', up]]; for (const [k, f] of this.ears) document.addEventListener(k, f, true);
+  }
+  // a finger's pulled it to there, down the screen
+  to(y) { const a = this.notch(1), b = this.notch(3), t = clamp((y - a) / ((b - a) || 1), 0, 1); this.pull = SWING * (1 - 2 * t); let n = this.n; for (const m of [1, 2, 3]) if (Math.abs(this.pull - angleOf(m)) < SWING * 0.42) n = m; this.set(n); }
+
   update(dt, lock) {
-    if (!this.car) return; this.t += dt; const p = this.D.g.player, held = Object.values(this.arms).find(A => A.hold), xr = !p.flatMode, rest = angleOf(this.n);
+    if (!this.car) return; this.t += dt; const p = this.D.g.player, held = Object.values(this.arms).find(A => A.hold) || (this.drag && this.drag.moved), xr = !p.flatMode, rest = angleOf(this.n);
     // where it's drawn: with the hand, tugged into each notch as it gets there; let go of, it drops into the one it's in
     let to = rest; if (held) { const d = this.pull - rest; to = Math.abs(d) < SWING * 0.42 ? rest + d * Math.min(1, Math.abs(d) / (SWING * 0.3)) * 0.8 : this.pull; } this.a += (to - this.a) * Math.min(1, dt * (held ? 26 : 15)); if (Math.abs(this.a - this.was) > 1e-4) { this.lever.rotation.x = this.was = this.a; }
+    if (this.again && this.again.due(dt, p.camera)) this.stand();
     if (this.dom) { const y = (1 - this.a / SWING) / 2; if (Math.abs(y - (this.y ?? -1)) > 0.002) { this.y = y; this.knob.style.transform = `translateY(${(y * 100).toFixed(1)}%)`; } }
     if (this.flash > 0) this.flash -= dt;
     if (!xr) { if (Math.abs(this.car.v) > 4) this.driven += dt; if (!this.used && !this.told && this.driven > 5 && !lock) { this.told = true; this.D.say(matchMedia('(pointer: coarse)').matches ? 'Want to go faster? Pull TURBO down to 2x or 3x' : 'Want to go faster? Press T for TURBO'); } return; }
@@ -101,7 +127,7 @@ export class Turbo {
     for (const m of [1, 2, 3]) { const on = m === n, y = mid + (m - 2) * 45; for (const s of [-1, 1]) { const X = s < 0 ? 5 : w - 38; g.fillStyle = on ? COL[m - 1] : '#2a2e35'; V.rr(g, X, y - 16, 33, 32, 7); g.fill(); g.lineWidth = 1.2; g.strokeStyle = on ? '#fff' : '#565d68'; g.stroke(); g.fillStyle = on ? '#0c0d0f' : '#c3c9d2'; V.fit(g, m + 'x', X + 16.5, y + 0.8, 29, 21, V.TEXT, 800); } }
     t.needsUpdate = true;
   }
-  // ---------------------------------------------------------------- on a screen: the lever down the side
+  // ---------------------------------------------------------------- on a computer: the lever down the side
   strip() {
     const d = this.dom = document.createElement('div'); d.id = 'turbo'; d.innerHTML = `<style>#turbo{position:fixed;z-index:6;right:max(12px,env(safe-area-inset-right));top:max(168px,calc(env(safe-area-inset-top) + 156px));width:74px;padding:7px 6px 6px;border-radius:18px;background:linear-gradient(135deg,#2c3037,#14161a);border:2px solid #c4161c;box-shadow:0 6px 18px rgba(0,0,0,.45);color:#fff;font:900 15px/1 var(--fh);text-align:center;-webkit-user-select:none;user-select:none;touch-action:none;cursor:pointer}
 #turbo b{display:block;font-style:italic;letter-spacing:.2px;margin:1px 0 7px;color:#ff5b4e}#turbo[data-n="2"] b{color:#ffb224}#turbo[data-n="3"] b{color:#ff5b4e;text-shadow:0 0 9px #ff3b30}#turbo .g{position:relative;display:flex;flex-direction:column;gap:5px}#turbo button{height:48px;border-radius:11px;border:1.5px solid #565d68;background:#2a2e35;color:#c3c9d2;font:900 19px/1 var(--fh);padding:0 0 0 26px;touch-action:none;pointer-events:none}
@@ -116,3 +142,4 @@ export class Turbo {
     const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); s.buffer = noise; s.loop = true; f.type = 'bandpass'; f.Q.value = up ? 7 : 1.2; if (up) { f.frequency.setValueAtTime(700, t + 0.05); f.frequency.exponentialRampToValueAtTime(this.n === 3 ? 5200 : 3400, t + 0.6); g.gain.setValueAtTime(0.0001, t + 0.05); g.gain.exponentialRampToValueAtTime(0.16, t + 0.45); g.gain.exponentialRampToValueAtTime(0.001, t + 0.85); } else { f.frequency.setValueAtTime(3800, t + 0.05); f.frequency.exponentialRampToValueAtTime(900, t + 0.4); g.gain.setValueAtTime(0.13, t + 0.05); g.gain.exponentialRampToValueAtTime(0.001, t + 0.42); } s.connect(f); f.connect(g); g.connect(out); s.start(t + 0.04); s.stop(t + 0.95); }
 }
 const BOXES = [new THREE.Box3(new THREE.Vector3(-W / 2, -0.05, -L / 2), new THREE.Vector3(W / 2, 0.012, L / 2)), new THREE.Box3(new THREE.Vector3(-0.03, 0, -0.1), new THREE.Vector3(0.03, TALL + 0.01, 0.1))];
+const KNOB = new THREE.Box3(new THREE.Vector3(-0.034, DEEP + 0.05, -0.034), new THREE.Vector3(0.034, DEEP + TALL + 0.012, 0.034));      // (the lever's grip, in its own frame)

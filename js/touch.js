@@ -3,7 +3,7 @@
 //   Right thumb: drag anywhere to look around.
 //   Tap:         grab food / swat broccoli / slap Tommy.
 //   Buttons:     EAT (or DRINK / GIVE) and THROW, SPRINT, 🔍 ZOOM (and pinch / the mouse wheel), 🪑 SIT (by a seat).
-//   Fling the Family: just GRAB (THROW once you've got someone), JUMP and SPRINT.
+//   JUMP is in every game. Fling the Family: just GRAB (THROW once you've got someone), JUMP and SPRINT.
 import { KEYS, mine } from './xmas/hud.js';
 export function setupTouch(cb) {
   const root = document.createElement('div');
@@ -147,7 +147,7 @@ export function setupTouch(cb) {
     else if (e.code === 'KeyT' && cb.onTurbo && !e.repeat) cb.onTurbo();
     else if (e.code === 'KeyC' && sit.classList.contains('show')) cb.onSit && cb.onSit();
     else if (e.code === 'KeyQ' && document.body.classList.contains('ui-fling')) cb.onGrab && cb.onGrab();
-    else if (e.code === 'Space' && document.body.classList.contains('ui-fling')) { e.preventDefault(); cb.onJump && cb.onJump(); }
+    else if (e.code === 'Space' && !e.repeat && !document.body.classList.contains('ui-drive')) { e.preventDefault(); cb.onJump && cb.onJump(); }
     else if (e.code === 'Space' || e.code === 'KeyF') { e.preventDefault(); cb.onThrow(); }
     else if (e.code === 'KeyZ' && zm.classList.contains('show')) showZoom(cb.onZoom());
     else if (e.code === 'KeyG' && emb.classList.contains('show')) openWheel(!wheel.classList.contains('open'));
