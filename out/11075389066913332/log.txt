@@ -1,0 +1,11 @@
+ph_tk 14s in
+ph_tk 14s homes [[["nantub","-0.87","0.595","-5.36","0.633"]],[["selectbox","-1.67,1.05,-9.59",true],["qstreet","-6.6,0.8,-11.53",true],["qstreet","-0.95,0.69,-5.36",true],["qstreet","-0.86,0.69,-5.36",true],["nantub","-0.87,0.63,-5.36",true]]]
+ph_tk 14s at ["nantub","1.36"] {"btn":"OPEN","off":false,"hidden":false,"held":null,"arm":null,"open":[],"lids":0,"bits":0,"toast":["michael: Joan! Signed for, first class. Give us a kiss."]}
+ph_tk 22s pic nantub_shut
+ph_tk 22s  E {"btn":"TAKE ONE","off":false,"hidden":false,"held":null,"arm":null,"open":["nantub:95"],"lids":1,"bits":0,"toast":[]}
+ph_tk 24s pic nantub_pop
+ph_tk 24s  E {"btn":"EAT","off":false,"hidden":false,"held":"qstreet","arm":null,"open":["nantub:94"],"lids":1,"bits":0,"toast":["jimmy: Merry Christmas, Nan. *ducks under the door frame* Every year. Every single year."]}
+ph_tk 26s pic nantub_one
+ph_tk 27s  E (eat) {"btn":"TAKE ONE","off":false,"hidden":false,"held":null,"arm":null,"open":["nantub:94"],"lids":1,"bits":1,"toast":["paul: Is that a Creme Egg? What did that cost?","🍫📡 Paul heard that from 14 metres away"]}
+ph_tk 28s heroes ["selectbox","1.00"]
+ph_tk 28s  held {"btn":"OPEN","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["nantub:94"],"lids":1,"bits":1,"toast":["OPEN takes the lid off"]}
