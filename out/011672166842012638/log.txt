@@ -17,3 +17,10 @@ mph 57s till2 before {"do":"SHUT THE TILL","at":"129,357,172,52","act":"","at2":
 mph 57s till2 after {"do":"💷 OPEN THE TILL","at":"117,357,196,52","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 9
 mph 58s wash before {"do":"🫧 OPEN THE GLASSWASHER","at":"108,352,215,57","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1}
 mph 58s wash after {"do":"🫧 SHUT IT: WASH THEM","at":"108,352,215,57","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 8
+mph 60s wash2 before {"do":"🫧 SHUT IT: WASH THEM","at":"108,352,215,57","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1}
+mph 63s wash2 after {"do":"🫧 OPEN THE GLASSWASHER","at":"108,352,215,57","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 18
+mph 64s bell before {"do":"🔔 RING THE BELL","at":"117,357,196,52","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1}
+mph 64s bell after {"do":"🔔 RING THE BELL","at":"122,358,186,49","act":"🍸 MAKE A DRINK","at2":"109,419,212,58","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 14
+mph 66s handles {"arms":[32,32],"near":true}
+mph 68s away and back [["here",true,49],"here",true,49,"🔔 RING THE BELL"]
+mph 68s PROBLEMS 1 warning sharper: strips could not be checked

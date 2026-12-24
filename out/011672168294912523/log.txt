@@ -1,1 +1,4 @@
 XFS 16s in
+XFS 21s extras 1
+XFS 21s == shiny
+XFS 21s {"mop":[3.825,0.785,-1.12],"up":[0.125,0.002],"batched":1,"grip":{"two":false},"n":1512,"base":0.66}
