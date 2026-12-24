@@ -1,0 +1,52 @@
+qt2 52s 
+stage 9 xr true
+quit called: at putAt (js/xmas/main.js?v=f70e990f28:1109:43) < at W.place (js/xmas/main.js?v=f70e990f28:1106:128) < at frame (js/xmas/main.js?v=f70e990f28:919:24) < at Object.sim (js/xmas/main.js?v=f70e990f28:385:359)
+runs 14 | pictures with a knock: n 31 middle 13.0 95% 22.9 most 24.1 | the rest: n 1089 middle 11.1 95% 17.9 most 34.7
+{"drawn clank":{"n":2,"most":4.300000000279397,"first":4.3,"at":" stage 9 recs 1"},"drawn leaves":{"n":21,"most":6.900000000372529,"first":1,"at":" stage 9 recs 14"}}
+slow ones []
+drawn | 24 | 12 | D.update 8, thump 2, knock 7, meet 7
+drawn | 12 | 7 | D.update 2, knock 2, meet 2
+drawn | 14 | 6 | D.update 2
+drawn | 11 | 5 | D.update 2, knock 1, meet 1
+drawn | 12 | 6 | D.update 2, knock 1, meet 1
+drawn | 16 | 8 | D.update 3, knock 2, meet 2
+drawn | 15 | 8 | D.update 3, knock 2, meet 2
+drawn | 11 | 6 | D.update 2
+drawn | 10 | 5 | D.update 2
+drawn | 10 | 5 | D.update 2, meet 1
+drawn | 17 | 7 | D.update 2, knock 2, meet 2
+drawn | 22 | 8 | D.update 2, knock 2, meet 2
+drawn | 16 | 7 | D.update 1
+drawn | 23 | 13 | D.update 8, knock 7, meet 7
+drawn | 12 | 6 | D.update 2
+drawn | 9 | 4 | D.update 1
+drawn | 9 | 4 | 
+drawn | 17 | 9 | update 2, slide 2, D.update 4, knock 2, meet 2
+drawn | 9 | 5 | update 1, D.update 1
+drawn | 16 | 7 | update 2, slide 2, D.update 2, knock 1, meet 2
+drawn | 22 | 10 | O.update 1, update 2, D.update 4, O.draw 1
+drawn | 11 | 5 | slide 1, D.update 2, knock 1, meet 1
+new shaders: Mesh/MeshLambertMaterial ; stood/parked car: its shadow ; sat nav/MeshBasicMaterial+Mesh/MeshBasicMaterial ; Mesh/MeshStandardMaterial ; stickers/MeshLambertMaterial ; Mesh/MeshPhongMaterial ; extras clock/ShaderMaterial ; pie dust/PointsMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshPhongMaterial ; Points/PointsMaterial ; Mesh/MeshBasicMaterial ; Mesh/snow lying ; Mesh/snowing ; Mesh/draught ; extra Lisa's scanner/MeshStandardMaterial+Mesh/MeshStandardMaterial ; Mesh/MeshBasicMaterial ; extra wrapping paper/MeshStandardMaterial+Mesh/MeshStandardMaterial ; Mesh/MeshStandardMaterial ; Mesh/MeshBasicMaterial ; Karen's mop/MeshPhongMaterial+Bucket of suds/MeshPhongMaterial+loose-batch/MeshPhongMaterial ; shiny floor/ShaderMaterial ; Mesh/MeshLambertMaterial+spilt sand/MeshLambertMaterial+extra Sophie's phone/MeshLambertMaterial ; Mesh/MeshLambertMaterial ; parked cars: outsides/things+knocked car/things ; parked cars: insides/things+knocked car/things ; parked cars: glass/things: glass ; Mesh/MeshBasicMaterial ; knocked car/things: glass
+1 4 no knock at -6,14 {} ms 12 own 6 drawing 7 textures 1 shapes 3 shaders 122 phong,highp,srgb,false,,=Mesh/Mesh/MeshPhongMaterial : 
+1 5 no knock at -5,13 {O.ahead 1, O.update 1, update 1, D.update 2} ms 25 own 16 drawing 9 textures 0 shapes 0 shaders  : 
+1 6 no knock at -5,12 {D.update 1} ms 17 own 10 drawing 7 textures 0 shapes 0 shaders 123 basic,highp,srgb,301,,fa=Mesh/Mesh/MeshBasicMaterial,124 phong,highp,srgb,false,,=Mesh/Mesh/MeshPhongMaterial+Mesh/Mesh/MeshPhongMaterial+Mesh/Mesh/MeshPhongMaterial,125 phong,highp,srgb,false,,=Mesh/Mesh/MeshPhongMaterial,126 points,highp,srgb,false,=Points/Points/PointsMaterial : 
+1 7 no knock at -4,12 {} ms 13 own 7 drawing 6 textures 1 shapes 0 shaders 127 basic,highp,srgb,false,,=Mesh/Mesh/MeshBasicMaterial : 
+1 13 no knock at -1,9 {O.ahead 5, O.update 5, update 5, D.update 6} ms 18 own 11 drawing 7 textures -1 shapes 2 shaders snow lying128 23,24,highp,srgb,false,,=,snowing129 25,26,highp,srgb,false,,= : Mesh/SkyShader ; Mesh/MeshBasicMaterial ; Sprite/SpriteMaterial
+1 22 no knock at -0,9 {} ms 16 own 7 drawing 10 textures 0 shapes 0 shaders draught130 27,26,highp,srgb,false,,=Mesh/Mesh/draught : Mesh/MeshLambertMaterial ; Sprite/SpriteMaterial
+1 30 no knock at 1,9 {} ms 35 own 27 drawing 8 textures 0 shapes 0 shaders  : 
+1 35 no knock at 1,10 {D.update 8} ms 18 own 12 drawing 6 textures 0 shapes 0 shaders 131 28,29,onBeforeCompile( /= : Mesh/MeshLambertMaterial ; Mesh/MeshLambertMaterial
+1 73 no knock at 1,10 {} ms 9 own 3 drawing 6 textures 0 shapes 0 shaders wood132 30,31,highp,srgb,false,,=,wood firs133 30,31,TREES,1,highp,srgb=,wood snow134 32,33,highp,srgb,false,,=,wood sky135 34,35,highp,srgb,false,,=,wood marks136 36,37,highp,srgb,false,,=,wood halos137 38,39,highp,srgb,false,,=,wood flowers138 30,31,BLOOM,1,highp,srgb=,wood folk139 30,31,highp,srgb,false,,= : Mesh/things ; Mesh/MeshLambertMaterial ; Mesh/things ; Mesh/MeshLambertMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshLambertMaterial ; Mesh/MeshLambertMaterial ; Mesh/things: glass ; Mesh/MeshLambertMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshLambertMaterial ; Mesh/MeshLambertMaterial ; Mesh/things ; Mesh/MeshLambertMaterial ; Mesh/things ; Mesh/MeshLambertMaterial
+2 28 no knock at -44,16 {O.ahead 2, O.update 3, update 11, D.update 12, dents.dent 8} ms 33 own 17 drawing 17 textures 1 shapes 1 shaders  : Mesh/MeshBasicMaterial
+2 32 no knock at -44,17 {} ms 11 own 5 drawing 6 textures 0 shapes 0 shaders 140 physical,STANDARD,,highp=extra Lisa's scanner/Mesh/MeshStandardMaterial,141 basic,highp,srgb,false,,=Mesh/Mesh/MeshBasicMaterial,142 basic,highp,srgb,false,,=Mesh/Mesh/MeshBasicMaterial,143 lambert,highp,srgb,false=stickers/SkinnedMesh/MeshLambertMaterial+stickers/SkinnedMesh/MeshLambertMaterial+stickers/SkinnedMesh/MeshLambertMaterial : Mesh/MeshBasicMaterial
+2 61 no knock at -43,22 {} ms 10 own 5 drawing 5 textures 1 shapes 0 shaders 144 physical,STANDARD,,highp=extra wrapping paper/Mesh/MeshStandardMaterial+Mesh/Mesh/MeshStandardMaterial+Mesh/Mesh/MeshStandardMaterial,145 physical,STANDARD,,highp=Mesh/Mesh/MeshStandardMaterial,146 basic,highp,srgb,false,,=Mesh/Mesh/MeshBasicMaterial+Mesh/Mesh/MeshBasicMaterial+Mesh/Mesh/MeshBasicMaterial : Mesh/MeshLambertMaterial
+2 68 no knock at -43,23 {} ms 9 own 4 drawing 5 textures -1 shapes 0 shaders 147 40,41,highp,srgb,false,,=shiny floor/Mesh/ShaderMaterial : Mesh/MeshLambertMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshLambertMaterial
+2 75 no knock at -43,23 {D.update 1} ms 13 own 8 drawing 5 textures 0 shapes 0 shaders things148 lambert,highp,srgb,false= : Mesh/MeshLambertMaterial
+2 76 no knock at -43,23 {} ms 7 own 3 drawing 5 textures 0 shapes 0 shaders things149 lambert,highp,srgb,false= : Mesh/MeshLambertMaterial
+2 78 no knock at -43,23 {} ms 11 own 5 drawing 6 textures 0 shapes 0 shaders 150 lambert,highp,srgb,false=Mesh/Mesh/MeshLambertMaterial+Mesh/Mesh/MeshLambertMaterial+Mesh/Mesh/MeshLambertMaterial,151 lambert,highp,srgb,false=Mesh/Mesh/MeshLambertMaterial+Mesh/Mesh/MeshLambertMaterial,152 lambert,highp,srgb,false=Mesh/Mesh/MeshLambertMaterial+Mesh/Mesh/MeshLambertMaterial,things153 lambert,highp,srgb,false= : Mesh/MeshLambertMaterial
+3 57 no knock at -40,19 {} ms 28 own 5 drawing 23 textures 8 shapes 3 shaders  : Mesh/MeshBasicMaterial
+3 77 no knock at -39,20 {update 3, D.update 3} ms 14 own 7 drawing 7 textures 1 shapes 0 shaders things158 lambert,highp,srgb,false=parked cars: outsides/Mesh/things : Mesh/MeshLambertMaterial
+4 24 no knock at -5,19 {} ms 10 own 4 drawing 7 textures 0 shapes 0 shaders 160 lambert,highp,srgb,false=,161 42,43,highp,srgb,false,,=,162 44,45,highp,srgb,false,,= : Mesh/MeshBasicMaterial ; Mesh/MeshLambertMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshLambertMaterial
+4 35 no knock at -3,21 {} ms 9 own 4 drawing 5 textures 0 shapes 0 shaders 163 basic,highp,srgb,false,,=Mesh/Mesh/MeshBasicMaterial : 
+shaders made 50 textures 88 over 23
+draws 594, without what is down 594, kinds down 0
+qt2 52s PROBLEMS 1 warning sharper: strips could not be checked
