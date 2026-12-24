@@ -2,3 +2,27 @@ uin-no 9s in sandybayroam
 uin-no 11s SAYS sharper: strips could not be checked
 uin-no 16s gun:toast SIT|BEEP
 uin-no 17s   390x844 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-grab btn-jump
+uin-no 24s   375x667 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-grab btn-jump
+uin-no 26s   667x375 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-grab btn-jump
+uin-no 28s   844x390 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-grab btn-jump
+uin-no 30s paper:pop SIT|WRAP
+uin-no 31s   390x844 hud-pause xpop stick btn-eat btn-sprint btn-zoom btn-grab btn-jump
+uin-no 34s   375x667 hud-pause xpop stick btn-eat btn-sprint btn-zoom btn-grab btn-jump
+uin-no 36s   667x375 hud-pause xpop stick btn-eat btn-sprint btn-zoom btn-grab btn-jump
+uin-no 38s   844x390 hud-pause xpop stick btn-eat btn-sprint btn-zoom btn-grab btn-jump
+uin-no 40s mop:pop SIT|WRAP
+uin-no 41s   390x844 hud-pause xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uin-no 43s   375x667 hud-pause xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uin-no 45s   667x375 hud-pause xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uin-no 46s   844x390 hud-pause xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uin-no 50s darts:toast:pop CHANGE GAME|EAT
+uin-no 50s   390x844 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uin-no 53s   375x667 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uin-no 54s   667x375 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uin-no 55s   844x390 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-sit btn-grab btn-jump
+uin-no 57s pie:toast:pop SIT|EAT
+uin-no 58s   390x844 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump
+uin-no 60s   375x667 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump
+uin-no 63s   667x375 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump
+uin-no 65s   844x390 hud-pause hud-toast xpop stick btn-sprint btn-zoom btn-grab btn-jump
+uin-no 65s PROBLEMS 1 warning sharper: strips could not be checked
