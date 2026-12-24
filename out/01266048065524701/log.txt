@@ -1,0 +1,33 @@
+O_is1 6s in
+O_is1 75s loaded in 4.7 s, computer 138.7 ms, q high, map 429 ms, details 344 ms all in place 1.9 s after they were started, sandybay, in after 0.2 s, pictures 6540 in 60 s, everyone in true, steps over 50: 8, over 100: 1, longest 103, longest gap 109, ended at -25,17
+O_is1 75s +0.2s 70ms sent 12.5MB shaders 2
+O_is1 75s      24 setProgram three.module.js:30647 > WebGLProgram.getUniforms three.module.js:20414 > onFirstUse three.module.js:20319 > WebGLUniforms three.module.js:19332 > P.<computed> :3 > getProgramParameter :0
+O_is1 75s      16 (program) :0
+O_is1 75s      sent: getProgramParameter 0.0MB 13ms [new three.module.js 19337 < onFirstUse three.module.js 20405 < WebGLProgram.getUniforms three.module.js 20419 < setProgram three.module.js 30825 < WebGLRenderer.renderBufferDirect three.module.js 29615 < renderer.renderBufferDirect stereo.js 72 < renderObject three.module.js 30492]
+O_is1 75s      sent: getProgramParameter 0.0MB 11ms [new three.module.js 19337 < onFirstUse three.module.js 20405 < WebGLProgram.getUniforms three.module.js 20419 < setProgram three.module.js 30825 < WebGLRenderer.renderBufferDirect three.module.js 29615 < renderer.renderBufferDirect stereo.js 72 < renderObject three.module.js 30492]
+O_is1 75s      sent: texSubImage2D 4.0MB 3ms [gl.<computed> chipload.js 18 < Object.texSubImage2D three.module.js 23738 < uploadTexture three.module.js 25404 < WebGLTextures.setTexture2D three.module.js 24790 < SingleUniform.setValueT1 three.module.js 18819 < WebGLUniforms.upload three.module.js 19376 < setProgram three.module.js 31008]
+O_is1 75s +1.8s 55ms sent 0.2MB shaders 0
+O_is1 75s      18 work details.js:129 > work2 details.js:130 > J details.js:118 > cardStrings details_25b.js:66 > wallClear details_core.js:181 > wallRay details_core.js:167
+O_is1 75s      13 (program) :0
+O_is1 75s +2.7s 103ms sent 18.1MB shaders 0
+O_is1 75s      45 (program) :0
+O_is1 75s      32 setTexture2D three.module.js:24770 > uploadTexture three.module.js:25000 > texSubImage2D three.module.js:23734 > gl.<computed> chipload.js:18 > P.<computed> :3 > texSubImage2D :0
+O_is1 75s      sent: texSubImage2D 16.0MB 32ms [gl.<computed> chipload.js 18 < Object.texSubImage2D three.module.js 23738 < uploadTexture three.module.js 25404 < WebGLTextures.setTexture2D three.module.js 24790 < SingleUniform.setValueT1 three.module.js 18819 < WebGLUniforms.upload three.module.js 19376 < setProgram three.module.js 31008]
+O_is1 75s +4.9s 67ms sent 0.2MB shaders 5
+O_is1 75s      53 (program) :0
+O_is1 75s +12.5s 53ms sent 0.3MB shaders 0
+O_is1 75s      15 WebGLRenderer.render three.module.js:29998 > renderScene three.module.js:30298 > renderObjects three.module.js:30446 > renderObject three.module.js:30469 > renderer.renderBufferDirect stereo.js:69 > WebGLRenderer.renderBufferDirect three.module.js:29609
+O_is1 75s      14 renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998 > projectObject three.module.js:30184 > projectObject three.module.js:30184 > update three.module.js:18104 > get three.module.js:17626
+O_is1 75s      10 (program) :0
+O_is1 75s +12.6s 53ms sent 0.2MB shaders 0
+O_is1 75s      47 (program) :0
+O_is1 75s +14.9s 63ms sent 0.3MB shaders 0
+O_is1 75s      57 (program) :0
+O_is1 75s +15.4s 65ms sent 0.3MB shaders 0
+O_is1 75s      58 (program) :0
+O_is1 75s +20.6s 50ms sent 0.2MB shaders 0
+O_is1 75s      20 (program) :0
+O_is1 75s      9 frame main.js:905 > render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998 > projectObject three.module.js:30184 > projectObject three.module.js:30184
+O_is1 75s      9 onAnimationFrame three.module.js:13612 > onAnimationFrame three.module.js:29961 > tick main.js:190 > frame main.js:905 > updateCast main.js:882 > update character.js:480
+O_is1 75s JSON {"place":"sandybay","dev":"iphone","bench":138.7,"steps":[[0.2,70,12.5,2,"24 setProgram three.module.js:30647 > WebGLProgram.getUniforms three.module.js:20414 > onFirstUse three.module.js:20319 > WebGLUniforms three.module.js:19332 > P.<computed> :3 > getProgramParameter :0"],[1.8,55,0.2,0,"18 work details.js:129 > work2 details.js:130 > J details.js:118 > cardStrings details_25b.js:66 > wallClear details_core.js:181 > wallRay details_core.js:167"],[2.7,103,18.1,0,"45 (program) :0"],[4.9,67,0.2,5,"53 (program) :0"],[12.5,53,0.3,0,"15 WebGLRenderer.render three.module.js:29998 > renderScene three.module.js:30298 > renderObjects three.module.js:30446 > renderObject three.module.js:30469 > renderer.renderBufferDirect stereo.js:69 > WebGLRenderer.renderBufferDirect three.module.js:29609"],[12.6,53,0.2,0,"47 (program) :0"],[14.9,63,0.3,0,"57 (program) :0"],[15.4,65,0.3,0,"58 (program) :0"],[20.6,50,0.2,0,"20 (program) :0"]]}
+O_is1 75s PROBLEMS 1 warning sharper: strips could not be checked
