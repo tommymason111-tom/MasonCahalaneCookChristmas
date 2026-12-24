@@ -1,0 +1,36 @@
+O_it1 6s in
+O_it1 72s loaded in 3.9 s, computer 150.9 ms, q high, map 447 ms, details 369 ms all in place 2.0 s after they were started, tewkes, in after 0.2 s, pictures 6561 in 60 s, everyone in true, steps over 50: 8, over 100: 1, longest 123, longest gap 125, ended at 3,14
+O_it1 72s +0.2s 79ms sent 12.5MB shaders 2
+O_it1 72s      27 setProgram three.module.js:30647 > WebGLProgram.getUniforms three.module.js:20414 > onFirstUse three.module.js:20319 > WebGLUniforms three.module.js:19332 > P.<computed> :3 > getProgramParameter :0
+O_it1 72s      12 renderObjects three.module.js:30446 > renderObject three.module.js:30469 > renderer.renderBufferDirect stereo.js:69 > WebGLRenderer.renderBufferDirect three.module.js:29609 > setProgram three.module.js:30647 > upload three.module.js:19366
+O_it1 72s      12 tick main.js:190 > frame main.js:905 > render look.js:136 > renderer.render stereo.js:87 > WebGLRenderer.render three.module.js:29998 > projectObject three.module.js:30184
+O_it1 72s      11 (program) :0
+O_it1 72s      sent: getProgramParameter 0.0MB 15ms [new three.module.js 19337 < onFirstUse three.module.js 20405 < WebGLProgram.getUniforms three.module.js 20419 < setProgram three.module.js 30825 < WebGLRenderer.renderBufferDirect three.module.js 29615 < renderer.renderBufferDirect stereo.js 72 < renderObject three.module.js 30492]
+O_it1 72s      sent: getProgramParameter 0.0MB 12ms [new three.module.js 19337 < onFirstUse three.module.js 20405 < WebGLProgram.getUniforms three.module.js 20419 < setProgram three.module.js 30825 < WebGLRenderer.renderBufferDirect three.module.js 29615 < renderer.renderBufferDirect stereo.js 72 < renderObject three.module.js 30492]
+O_it1 72s      sent: texSubImage2D 4.0MB 5ms [gl.<computed> chipload.js 18 < Object.texSubImage2D three.module.js 23738 < uploadTexture three.module.js 25404 < WebGLTextures.setTexture2D three.module.js 24790 < SingleUniform.setValueT1 three.module.js 18819 < WebGLUniforms.upload three.module.js 19376 < setProgram three.module.js 31008]
+O_it1 72s +1.7s 63ms sent 0.5MB shaders 2
+O_it1 72s      21 work2 details.js:130 > J details.js:118 > condensation details_25.js:283 > mistTex details_25.js:316 > ownTex details_core.js:357 > · details_25.js:318
+O_it1 72s      13 renderScene three.module.js:30298 > renderObjects three.module.js:30446 > renderObject three.module.js:30469 > renderer.renderBufferDirect stereo.js:69 > WebGLRenderer.renderBufferDirect three.module.js:29609 > setProgram three.module.js:30647
+O_it1 72s +1.9s 71ms sent 0.2MB shaders 1
+O_it1 72s      25 frame main.js:905 > update details.js:145 > work details.js:129 > work2 details.js:130 > J details.js:118 > cardStrings details_25b.js:66
+O_it1 72s      13 renderScene three.module.js:30298 > renderObjects three.module.js:30446 > renderObject three.module.js:30469 > renderer.renderBufferDirect stereo.js:69 > WebGLRenderer.renderBufferDirect three.module.js:29609 > setProgram three.module.js:30647
+O_it1 72s      11 (program) :0
+O_it1 72s      sent: getProgramParameter 0.0MB 9ms [new three.module.js 19337 < onFirstUse three.module.js 20405 < WebGLProgram.getUniforms three.module.js 20419 < setProgram three.module.js 30825 < WebGLRenderer.renderBufferDirect three.module.js 29615 < renderer.renderBufferDirect stereo.js 72 < renderObject three.module.js 30492]
+O_it1 72s +2.5s 62ms sent 0.3MB shaders 0
+O_it1 72s      15 frame main.js:905 > update details.js:145 > work details.js:129 > work2 details.js:130 > J details.js:118 > spot details_more1.js:47
+O_it1 72s      13 (program) :0
+O_it1 72s      9 onAnimationFrame three.module.js:13612 > onAnimationFrame three.module.js:29961 > tick main.js:190 > frame main.js:905 > render look.js:136
+O_it1 72s      9 onAnimationFrame three.module.js:13612 > onAnimationFrame three.module.js:29961 > tick main.js:190 > frame main.js:905 > update taps.js:204 > find taps.js:124
+O_it1 72s +2.8s 123ms sent 19.9MB shaders 0
+O_it1 72s      47 (program) :0
+O_it1 72s      35 setTexture2D three.module.js:24770 > uploadTexture three.module.js:25000 > texSubImage2D three.module.js:23734 > gl.<computed> chipload.js:18 > P.<computed> :3 > texSubImage2D :0
+O_it1 72s      sent: texSubImage2D 16.0MB 37ms [gl.<computed> chipload.js 18 < Object.texSubImage2D three.module.js 23738 < uploadTexture three.module.js 25404 < WebGLTextures.setTexture2D three.module.js 24790 < SingleUniform.setValueT1 three.module.js 18819 < WebGLUniforms.upload three.module.js 19376 < setProgram three.module.js 31008]
+O_it1 72s +5s 85ms sent 0.3MB shaders 6
+O_it1 72s      72 (program) :0
+O_it1 72s +14.4s 59ms sent 0.2MB shaders 0
+O_it1 72s      50 (program) :0
+O_it1 72s      9 F.update motion.js:282 > update rig.js:916 > copy three.module.js:3476 > onQuaternionChange three.module.js:7287 > setFromQuaternion three.module.js:7100 > setFromRotationMatrix three.module.js:6967
+O_it1 72s +14.9s 64ms sent 0.3MB shaders 0
+O_it1 72s      56 (program) :0
+O_it1 72s JSON {"place":"tewkes","dev":"iphone","bench":150.9,"steps":[[0.2,79,12.5,2,"27 setProgram three.module.js:30647 > WebGLProgram.getUniforms three.module.js:20414 > onFirstUse three.module.js:20319 > WebGLUniforms three.module.js:19332 > P.<computed> :3 > getProgramParameter :0"],[1.7,63,0.5,2,"21 work2 details.js:130 > J details.js:118 > condensation details_25.js:283 > mistTex details_25.js:316 > ownTex details_core.js:357 > · details_25.js:318"],[1.9,71,0.2,1,"25 frame main.js:905 > update details.js:145 > work details.js:129 > work2 details.js:130 > J details.js:118 > cardStrings details_25b.js:66"],[2.5,62,0.3,0,"15 frame main.js:905 > update details.js:145 > work details.js:129 > work2 details.js:130 > J details.js:118 > spot details_more1.js:47"],[2.8,123,19.9,0,"47 (program) :0"],[5,85,0.3,6,"72 (program) :0"],[14.4,59,0.2,0,"50 (program) :0"],[14.9,64,0.3,0,"56 (program) :0"]]}
+O_it1 72s PROBLEMS 1 warning sharper: strips could not be checked
