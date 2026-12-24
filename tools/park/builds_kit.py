@@ -6,10 +6,10 @@ import os, json, math
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); T = json.load(open(os.environ.get('PARK_LAYERS') or os.path.join(HERE, 'layers.json'))); LAY = {t['n']: i for i, t in enumerate(T)}; M = {t['n']: t['m'] for t in T}
 _s = os.path.join(HERE, 'builds_sheet.json'); SHEET = json.load(open(_s)) if os.path.exists(_s) else {}
-OWN, GLASS, METAL, GLOW, SIGN = 0, 5, 6, 7, 9
+OWN, GLASS, METAL, GLOW, BRIGHT, SIGN = 0, 5, 6, 7, 8, 9
 def lin(h): f = lambda s: s / 12.92 if s <= .04045 else ((s + .055) / 1.055) ** 2.4; h = h.lstrip('#'); return tuple(f(int(h[i:i + 2], 16) / 255) for i in (0, 2, 4))
 WHITE = (1, 1, 1); BLACK = lin('1f2123'); ANTH = lin('33373b'); STEEL = lin('c4c8cb'); GREY = lin('8a8c8e'); BRICK = lin('9a5a44'); RENDER = lin('f2efe6'); SLATE = lin('5d626b'); STONE = lin('d6d1c5'); BOARD = lin('f3f2ed'); OAK = lin('2a2320'); LEAD = lin('6f7479'); GREEN = lin('3d6b34'); WARM = lin('ffd9a0'); TURQ = lin('7ac6cc'); GOLD = lin('d9a93a'); RED = lin('b3202a')
-v3 = lambda *a: np.array(a, 'f8'); nrm = lambda a: a / (np.linalg.norm(a) + 1e-12); UP = v3(0, 1, 0); dim = lambda c, k: tuple(min(1, v * k) for v in c)
+v3 = lambda *a: np.array(a, 'f8'); nrm = lambda a: a / (np.linalg.norm(a) + 1e-12); UP = v3(0, 1, 0); dim = lambda c, k: tuple(min(max(1, 4 if max(c) > 1 else 1), v * k) for v in c)
 
 class Shape:
     def __init__(s, far): s.far = far; s.P, s.N, s.UV, s.C, s.L, s.K, s.I, s.F = [], [], [], [], [], [], [], []; s.panes = 0      # (F: which corners belong to one flat piece)
@@ -85,8 +85,8 @@ def wall(F, u0, u1, y0, y1, holes, lay='render', tint=RENDER, rows=(), d=0.0):
         if s < u1 - 1e-4: segs.append((s, u1))
         for c0, c1 in segs: F.quad(c0, c1, a, b, d, lay, tint)
 def pane(F, u0, u1, y0, y1, d, kind=0, pts=None, no=None):
-    """window glass. kind 0: a window with something hung in it; 1: curtains drawn back, down to the floor; 2: obscure; 4: bare"""
-    S = F.S; w, h = u1 - u0, y1 - y0; n = S.panes if no is None else no; S.panes += no is None; s = 255 if kind == 4 else kind * 64 + n % 63; tint = (min(1, w / 4), min(1, h / 4), s / 255); pts = pts or [(u0, y0), (u1, y0), (u1, y1), (u0, y1)]; F.S.poly([F.p(u, y, d) for u, y in pts], 'plain', [((u - u0) / w, (y - y0) / h) for u, y in pts], tint, GLASS)
+    """window glass. kind 0: a window with something hung in it; 1: curtains drawn back, down to the floor; 2: obscure; 4: bare; 5: dark, the street in it"""
+    S = F.S; w, h = u1 - u0, y1 - y0; n = S.panes if no is None else no; S.panes += no is None; s = 255 if kind == 4 else 254 if kind == 5 else kind * 64 + n % 63; tint = (min(1, w / 4), min(1, h / 4), s / 255); pts = pts or [(u0, y0), (u1, y0), (u1, y1), (u0, y1)]; F.S.poly([F.p(u, y, d) for u, y in pts], 'plain', [((u - u0) / w, (y - y0) / h) for u, y in pts], tint, GLASS)
 def frame(F, us, ys, d0, d1, fw, tint, bars=.05, part=OWN, foot=None):
     """a frame round the outside (us[0]..us[-1], ys[0]..ys[-1]) with bars at the ones between; foot: how deep its bottom rail is"""
     a, b, y0, y1 = us[0], us[-1], ys[0], ys[-1]; E = lambda *q, **k: F.box(*q, d0, d1, 'upvc', tint, part, **k); ft = foot or fw; E(a, b, y1 - fw, y1, faces='fb'); E(a, b, y0, y0 + ft, faces='ft'); E(a, a + fw, y0 + ft, y1 - fw, faces='fr'); E(b - fw, b, y0 + ft, y1 - fw, faces='fl')
@@ -246,8 +246,10 @@ def roof(S, parts, lay='tiles', tint=SLATE, gut=ANTH, fas=BOARD, soff=None, ridg
             c, d = np.array(inner[s]), np.array(inner[(s + 1) % n]); ka, kb = (c - a) @ t, (d - a) @ t
             for u0, u1 in iv: eaves(S, a + t * u0, a + t * u1, o, A.y, A.ov[s], (0 if A.tans[s - 1] is None else ka) if u0 < .01 else -A.ov[s], (0 if A.tans[(s + 1) % n] is None else kb - L) if u1 > L - .01 else A.ov[s], gut if gutters else None, fas, soff or fas, drop)
     return out
+ROWS = dict(edge=.8, thick=.028)      # (how dark the edge of each row of tiles is, and how thick)
 def slope(S, o, e, up, poly, lay, tint=WHITE, thick=.028, verge=(None, None)):
-    n = nrm(np.cross(e, up)); m = M[lay]; P = lambda a, b, d=0.0: o + e * a + up * b + n * d; uv = lambda a, b: (a / m, b / m)
+    thick = thick and ROWS['thick']
+    n = nrm(np.cross(e, up)); m = M[lay]; warm = ROWS.get('warm'); tint = tuple(min(4, v * q) for v, q in zip(tint, warm)) if warm and n @ ROWS['sun'] < .2 else tint; P = lambda a, b, d=0.0: o + e * a + up * b + n * d; uv = lambda a, b: (a / m, b / m)
     if S.far or not thick: S.poly([P(a, b, .012) for a, b in poly], lay, [uv(a, b) for a, b in poly], dim(tint, .72), OWN, n); return      # (as dark as the near one's rows of tiles look from here)
     bs = [b for _, b in poly]; lo, hi = min(bs), max(bs); cuts = sorted({lo, hi} | set(bs) | {TC * k for k in range(120) if lo + .02 < TC * k < hi - .02}); cuts = [c for i, c in enumerate(cuts) if i == 0 or c - cuts[i - 1] > 1e-3]
     def span(b):
@@ -259,7 +261,7 @@ def slope(S, o, e, up, poly, lay, tint=WHITE, thick=.028, verge=(None, None)):
     for b0, b1 in zip(cuts, cuts[1:]):
         k = math.floor((b0 + 1e-6) / TC); f = lambda b: thick * (1 - (b / TC - k)); l0, r0 = span(b0 + 1e-7); l1, r1 = span(b1 - 1e-7); d0, d1 = f(b0), max(0, f(b1)); pts = ([(l0, b0, d0), (r0, b0, d0)] if r0 - l0 > 1e-3 else [((l0 + r0) / 2, b0, d0)]) + ([(r1, b1, d1), (l1, b1, d1)] if r1 - l1 > 1e-3 else [((l1 + r1) / 2, b1, d1)])
         if len(pts) > 2: S.poly([P(*q) for q in pts], lay, [uv(q[0], q[1]) for q in pts], tint, OWN, n)
-        if (b0 / TC - k < .02 or b0 == lo) and r0 - l0 > 1e-3: z = -.02 if b0 < .01 else 0.0; S.poly([P(l0, b0, z), P(r0, b0, z), P(r0, b0, d0), P(l0, b0, d0)], lay, [uv(l0, b0 + .006), uv(r0, b0 + .006), uv(r0, b0 + .016), uv(l0, b0 + .016)], dim(tint, .8))
+        if (b0 / TC - k < .02 or b0 == lo) and r0 - l0 > 1e-3: z = -.02 if b0 < .01 else 0.0; S.poly([P(l0, b0, z), P(r0, b0, z), P(r0, b0, d0), P(l0, b0, d0)], lay, [uv(l0, b0 + .006), uv(r0, b0 + .006), uv(r0, b0 + .016), uv(l0, b0 + .016)], dim(tint, ROWS['edge']), OWN, n if ROWS.get('flat') else None)      # (flat: lit as the slope is, so a low sun doesn't pick each row out in white)
         for on, x0, x1, sg in ((verge[0], l0, l1, -1), (verge[1], r0, r1, 1)):
             if on is not None and abs(x0 - on) < 2e-3 and abs(x1 - on) < 2e-3: q = [P(x0, b0, -.02), P(x0, b0, d0), P(x1, b1, d1), P(x1, b1, -.02)]; S.poly(q if sg > 0 else q[::-1], lay, [uv(0, 0)] * 4, dim(tint, .62))
 def ridge(S, a, b, n1, n2, tint, r=.13, step=.6):
@@ -303,14 +305,14 @@ def gablewall(S, A, s, y0, lay='render', tint=RENDER, holes=(), rows=()):
     F, pr = profile(A, s, A.ov[s]); n = len(A.P); a, b = np.array(A.P[s]), np.array(A.P[(s + 1) % n]); t = (b - a) / np.linalg.norm(b - a); c, d = np.array(A.W[s]), np.array(A.W[(s + 1) % n]); u0, u1 = (c - a) @ t, (d - a) @ t; f = lambda u: next(p[1] + (q[1] - p[1]) * (u - p[0]) / (q[0] - p[0]) for p, q in zip(pr, pr[1:]) if p[0] - 1e-6 <= u <= q[0] + 1e-6) - .03
     top = [(u0, f(u0))] + [(u, y - .03) for u, y in pr if u0 + 1e-3 < u < u1 - 1e-3] + [(u1, f(u1))]; G = Face(S, v3(c[0], 0, c[1]), v3(t[0], 0, t[1])); G.L = u1 - u0; top = [(u - u0, y) for u, y in top]; pts = [(0, y0), (G.L, y0)] + top[::-1]
     G.shape(pts, 0, lay, tint); return G, top
-def hang(S, A, i, c, up, w, h, tint=ANTH):
+def hang(S, A, i, c, up, w, h, tint=ANTH, glass=None):
     """a window flush in the slope i of the roof part A: c along it, up it"""
     p = A.planes[i]; e = v3(p['e'][0], 0, p['e'][1]); u = nrm(v3(-p['out'][0], p['t'], -p['out'][1])); o = v3(p['o'][0], A.y, p['o'][1]) + e * c + u * up; n = np.cross(e, u); w, h = w / 2, h / 2; P = lambda a, b, d: o + e * a + u * b + n * d; Q = lambda pts, t, part=OWN: S.poly(pts, 'plain', [(0, 0)] * len(pts), t, part); d = .06
-    if S.far: Q([P(-w, -h, .05), P(w, -h, .05), P(w, h, .05), P(-w, h, .05)], lin('7f93a8'), METAL); return
+    if S.far: Q([P(-w, -h, .05), P(w, -h, .05), P(w, h, .05), P(-w, h, .05)], glass or lin('7f93a8'), METAL); return
     for a, b, a1, b1 in ((-w, -h, w, -h), (w, -h, w, h), (w, h, -w, h), (-w, h, -w, -h)): Q([P(a, b, -.03), P(a1, b1, -.03), P(a1, b1, d), P(a, b, d)], tint)
     i = .06
     for a in ([(-w, -h), (w, -h), (w - i, -h + i), (-w + i, -h + i)], [(w, -h), (w, h), (w - i, h - i), (w - i, -h + i)], [(w, h), (-w, h), (-w + i, h - i), (w - i, h - i)], [(-w, h), (-w, -h), (-w + i, -h + i), (-w + i, h - i)]): Q([P(*k, d) for k in a], tint)
-    Q([P(-w + i, -h + i, d - .012), P(w - i, -h + i, d - .012), P(w - i, h - i, d - .012), P(-w + i, h - i, d - .012)], lin('6d8096'), METAL)
+    Q([P(-w + i, -h + i, d - .012), P(w - i, -h + i, d - .012), P(w - i, h - i, d - .012), P(-w + i, h - i, d - .012)], glass or lin('6d8096'), METAL)
 def pipe(F, u, y, ov, drop=.22, gut=ANTH, off=0.05, hopper=False):
     """a downpipe on the wall F at u from a gutter y high, swan-necked in under the eaves, a shoe at its foot"""
     S = F.S; r = .038

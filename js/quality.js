@@ -93,6 +93,7 @@ export function pixelRatio(t = S.live) { const [lo, hi] = spec(t).pr, d = (typeo
 // the level for how far away it is (the same material: no new shader, ever).
 const RAGS = new Set(), TIMES = { sub: 0, dec: 0, detail: 0 };
 export function charGeo(rag, geo) {
+  if (rag.ownLevels) return geo;      // (the dream: the police come with their lighter copies already made: folk.js)
   const q = rag.qlod = { base: geo, sub: null, dec: new Map(), levels: null, cur: 0, tier: null };
   if (S.build === 'ultra') { const t0 = performance.now(); try { q.sub = subdividePN(geo); } catch (e) { console.warn('quality: smoothing', e); } TIMES.sub += performance.now() - t0; }
   setLevels(rag, S.live);
@@ -123,13 +124,18 @@ function updateLods(camPos) {
     if (!rag.group.parent || !q) { RAGS.delete(rag); if (q) for (const g of [q.base, q.sub, ...q.dec.values()]) if (g) { g.userData.keep = false; g.dispose(); } continue; }      // (gone: let its shapes go)
     if (q.tier !== S.live && !q.pending) continue;
     if (!rag.mesh || q.levels.length < 2) continue;
-    const pb = rag.parts && rag.parts.pelvis && rag.parts.pelvis.body; if (!pb) continue;
-    const d = Math.hypot(pb.position.x - camPos.x, pb.position.y - camPos.y, pb.position.z - camPos.z) / Math.max(0.6, (rag.height || 1.75) / 1.75);
+    const pb = rag.parts && rag.parts.pelvis && rag.parts.pelvis.body; if (!pb) continue; const at = rag.drawnAt || pb.position;      // (drawnAt: their picture's somewhere else, sat in a car: dream/riders.js)
+    const d = Math.hypot(at.x - camPos.x, at.y - camPos.y, at.z - camPos.z) / Math.max(0.6, (rag.height || 1.75) / 1.75);
     let i = q.cur;
     while (i < q.levels.length - 1 && d > q.levels[i].far * 1.08) i++;      // (a little either way of the line: no flicking back and forth on it)
     while (i > 0 && d < q.levels[i - 1].far * 0.92) i--;
     if (i !== q.cur) { q.cur = i; rag.mesh.geometry = q.levels[i].geo; }
   }
+}
+// somebody's lighter shape for a long way off, and how far off that is (farcopy.js). A change of tier makes their levels again: it's put back the next time it's asked
+export function farShape(rag, base, geo, far) {
+  const q = rag.qlod; if (!q || q.base !== base || !q.levels || !q.levels.length) return; const L = q.levels, end = L[L.length - 1]; if (end.kind === 'far') { L[L.length - 2].far = far; return; }
+  if (end.geo.index.count <= geo.index.count) return; geo.userData.keep = true; end.far = far; L.push({ kind: 'far', far: Infinity, geo });
 }
 // leaving a house (main.js): nobody in it is anybody's any more
 export function detach() { for (const rag of RAGS) { const q = rag.qlod; if (q) for (const g of [q.base, q.sub, q.shadow, ...q.dec.values()]) if (g) g.userData.keep = false; } RAGS.clear(); relevel = []; SHADOW_SIG = SH.sig = NaN; SH.still.length = SH.moving.length = 0; if (SH.kept) { SH.kept.dispose(); SH.kept = null; } if (BLOB) { BLOB.removeFromParent(); BLOB = null; } R = null; W.last = 0; W.list.length = 0; W.sum = 0; }
@@ -162,11 +168,14 @@ export function subdividePN(geo, curve = 0.75) {
   const M = mids.length / 2, total = n + M, g = new THREE.BufferGeometry();
   const lerpAttr = (at, normalize) => {
     const k = at.itemSize, arr = new at.array.constructor(total * k);
-    for (let v = 0; v < n; v++) for (let c = 0; c < k; c++) arr[v * k + c] = at.getComponent(v, c);
+    // (some are kept as whole numbers standing for 0 to 1, like the mark that tucks legs in under the clothes (legs.js): put back with
+    //  setComponent, which knows. Written straight in, they all came out as nothing, and Sophie's leg showed through her dress)
+    const out = new THREE.BufferAttribute(arr, k, at.normalized);
+    for (let v = 0; v < n; v++) for (let c = 0; c < k; c++) out.setComponent(v, c, at.getComponent(v, c));
     for (let m = 0; m < M; m++) { const a = mids[m * 2], b = mids[m * 2 + 1]; let l = 0;
-      for (let c = 0; c < k; c++) { const x = (at.getComponent(a, c) + at.getComponent(b, c)) * 0.5; arr[(n + m) * k + c] = x; l += x * x; }
+      for (let c = 0; c < k; c++) { const x = (at.getComponent(a, c) + at.getComponent(b, c)) * 0.5; out.setComponent(n + m, c, x); l += x * x; }
       if (normalize && l > 0) { l = Math.sqrt(l); for (let c = 0; c < k; c++) arr[(n + m) * k + c] /= l; } }
-    return new THREE.BufferAttribute(arr, k, at.normalized);
+    return out;
   };
   for (const name of Object.keys(geo.attributes)) {
     if (name === 'skinIndex' || name === 'skinWeight' || name === 'position') continue;
@@ -271,8 +280,8 @@ export function decimate(geo, share) {
   const g = new THREE.BufferGeometry();
   for (const name of Object.keys(geo.attributes)) {
     const at = geo.attributes[name], k = at.itemSize, arr = new at.array.constructor(NA * k);
-    for (let a = 0; a < NA; a++) for (let c = 0; c < k; c++) arr[a * k + c] = at.getComponent(rep[a], c);
-    g.setAttribute(name, new THREE.BufferAttribute(arr, k, at.normalized));
+    const to = new THREE.BufferAttribute(arr, k, at.normalized); for (let a = 0; a < NA; a++) for (let c = 0; c < k; c++) to.setComponent(a, c, at.getComponent(rep[a], c));
+    g.setAttribute(name, to);
   }
   { const p = g.attributes.position; for (let a = 0; a < NA; a++) { const s = sid[rep[a]] * 4, k = sum[s + 3]; p.setXYZ(a, sum[s] / k, sum[s + 1] / k, sum[s + 2] / k); } }
   for (const name of Object.keys(geo.morphAttributes)) g.morphAttributes[name] = geo.morphAttributes[name].map(at => {
@@ -298,8 +307,8 @@ const DETAIL = { value: null }, DET_STR = { value: 0 };
 const DETAIL_GLSL = `
   float rsDetShade = 1.0;
   #ifdef USE_NORMALMAP_TANGENTSPACE
-  if (uDetStr > 0.0) {
-    vec4 rsD = texture2D(uDetail, vNormalMapUv);
+  vec4 rsD = texture2D(uDetail, vNormalMapUv);
+  if (uDetStr > 0.0 && rsD.r + rsD.g + rsD.b + rsD.a > 0.01) {      // (blank if the graphics chip has lost it: that leant every piece of cloth and skin its own way, in dark patches)
     vec3 rsC = diffuseColor.rgb; float rsL = dot(rsC, vec3(0.299, 0.587, 0.114));
     float rsSkin = smoothstep(0.03, 0.1, rsC.r - rsC.b) * step(rsC.g, rsC.r) * smoothstep(0.12, 0.25, rsL);
     vec2 rsN = mix(rsD.ba, rsD.rg, rsSkin) * 2.0 - 1.0;
@@ -426,9 +435,10 @@ const _sm = [], STILL = 45;      // (a thing's part of the house again once it's
 const SH = { still: [], moving: [], kept: null, sig: NaN, was: new WeakMap(), n: 0 }, NONE = [];
 const kindRank = (o) => (o.isBatchedMesh ? 3 : o.isInstancedMesh ? 2 : o.isSkinnedMesh ? 1 : 0);
 // where a caster is, as a number: any move, turn, new shape, or a copy moved within it, changes it
+// (its lighter copy for a long way off (farcopy.js) counts as the same shape: finer than the shadow's own dots, so the house's part isn't drawn again for it)
 function whereIs(o) {
   const e = o.matrixWorld.elements, g = o.geometry, p = g.attributes.position;
-  let h = e[0] * 1.3 + e[1] * 1.7 + e[2] * 2.3 + e[5] * 2.9 + e[9] * 3.1 + e[12] * 3.7 + e[13] * 4.1 + e[14] * 4.7 + g.id * 0.37 + (p ? p.version || 0 : 0) * 5.9;
+  let h = e[0] * 1.3 + e[1] * 1.7 + e[2] * 2.3 + e[5] * 2.9 + e[9] * 3.1 + e[12] * 3.7 + e[13] * 4.1 + e[14] * 4.7 + (g.userData.as || g.id) * 0.37 + (p ? p.version || 0 : 0) * 5.9;
   if (o.isSkinnedMesh && o.skeleton) { const b = o.skeleton.bones; for (let i = 0; i < b.length; i++) { const m = b[i].matrixWorld.elements; h += m[0] * 0.7 + m[4] * 1.1 + m[9] * 1.9 + m[12] * 2.3 + m[13] * 2.7 + m[14] * 3.3; } }
   if (o.morphTargetInfluences) for (const v of o.morphTargetInfluences) h += v * 5.3;
   if (o.isInstancedMesh) h += o.instanceMatrix.version * 7.7 + o.count * 0.53;
@@ -474,9 +484,22 @@ function lighter() { _sm.length = 0;
   for (const rag of RAGS) { const m = rag.mesh, q = rag.qlod; if (m && q && q.shadow && m.geometry === q.base && m.castShadow) { _sm.push(m); m.geometry = q.shadow; } }
   SHADOW_SWAPS += _sm.length; }
 function fuller() { for (const m of _sm) m.geometry = m.userData.rag.qlod.base; }
+// WHICH PROGRAM IT NEEDS, WORKED OUT ONCE. Thirty times a picture three.js was working out all over again which program on the chip a thing's drawn with, and
+// getting the same answer. For two reasons:
+//  - every shadow's drawn in one and the same material, whatever's casting it, so each time it went from a batch to a person to a plain shape it was asked again.
+//    Here a batch, a lot of copies and a person each have one of their own, just the same in every way (only while the shadows are being drawn: nothing else sees it)
+//  - a slip in this version of it (r170): it looks for a batch's colours under the wrong name (colorTexture), so a batch with none was asked about at every drawing
+let casting = false; const DEPTHS = new Map();
+const depthOf = (k) => { let m = DEPTHS.get(k); if (!m) DEPTHS.set(k, m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking })); return m; };
+const holed = (m) => (Array.isArray(m) ? m.some(holed) : m.alphaTest > 0 || !!m.clippingPlanes || !!m.displacementMap);      // (three.js makes these one each itself)
+const long = (a) => (a ? a.length : 0);
+for (const [C, kind] of [[THREE.BatchedMesh, (o) => 'batch' + !!o._colorsTexture], [THREE.InstancedMesh, (o) => 'copies' + !!o.instanceColor + !!o.morphTexture + long(o.geometry.morphAttributes.position)],
+  [THREE.SkinnedMesh, (o) => { const a = o.geometry.morphAttributes; return 'person' + long(a.position) + '.' + long(a.normal) + '.' + long(a.color); }]])
+  Object.defineProperty(C.prototype, 'customDepthMaterial', { configurable: true, get() { return this.__depth || (casting && !holed(this.material) ? depthOf(kind(this)) : undefined); }, set(m) { this.__depth = m; } });
+if (!('colorTexture' in THREE.BatchedMesh.prototype)) Object.defineProperty(THREE.BatchedMesh.prototype, 'colorTexture', { configurable: true, get() { return this._colorsTexture; } });
 function wrapShadows(renderer, scene) {
   const sm = renderer && renderer.shadowMap; if (!sm || sm.__xmWrapped) return; sm.__xmWrapped = true;
-  const base = sm.render;
+  const base0 = sm.render, base = function (...a) { casting = true; try { return base0.apply(this, a); } finally { casting = false; } };
   sm.render = function (lights, sc, cam) {
     if (!sm.enabled || !lights || !lights.length) return base.call(this, lights, sc, cam);
     if (SH.off || lights.length > 1 || !lights[0].isDirectionalLight || !lights[0].shadow) return base.call(this, lights, sc, cam);      // (only ever the sun here)

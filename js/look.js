@@ -158,7 +158,7 @@ export class Look {
     }
     const f = m.final.uniforms; f.tScene.value = this.rt.texture; f.tAO.value = o.ao > 0 ? this.aoB.texture : null; f.uAO.value = o.ao; f.tBloom.value = o.bloom > 0 ? this.up[0].texture : null; f.uBloom.value = o.bloom;
     f.uAspect.value = w / h; f.uVig.value = o.vignette; f.uGrade.value = o.grade; f.uDebug.value = o.debug || 0;
-    this.pass(m.final, prevRT); r.autoClear = auto;
+    const T = this.after && this.after.live ? this.after : null; this.pass(m.final, T ? T.pic(w, h) : prevRT); if (T) T.draw(this, prevRT); r.autoClear = auto;      // (after: one more go over the finished picture, only when there's one wanted: xmas/tipsy.js)
     this.stats.ms += performance.now() - t0; this.stats.frames++;
   }
 }

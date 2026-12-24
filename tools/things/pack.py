@@ -36,9 +36,9 @@ def write(path, head, blobs):
 
 
 def main():
-    os.makedirs(OUT, exist_ok=True); src = os.path.join(WORK, 'out'); ids = sorted(f[:-4] for f in os.listdir(src) if f.endswith('.npz')); where = {i: s for s, l in SETS.items() for i in l}; total = 0
+    os.makedirs(OUT, exist_ok=True); src = os.path.join(WORK, 'out'); ids = sorted(f[:-4] for f in os.listdir(src) if f.endswith('.npz')); where = {}; [where.setdefault(i, set()).add(s) for s, l in SETS.items() if s != 'skip' for i in l]; where = {i: {'both'} if 'both' in s else s for i, s in where.items()}      # (one that's on each house's list goes in each one's file: the parked cars)
     for S in [s for s in os.environ.get('ONLY', 'both sandybay tewkes cars').split()]:
-        L = [i for i in ids if where.get(i, 'both') == S and i not in SETS.get('skip', [])]
+        L = [i for i in ids if S in where.get(i, {'both'}) and i not in SETS.get('skip', [])]
         L = [i for i in L if 'v' in np.load(os.path.join(src, i + '.npz')).files]      # (a shared picture, like the plants' leaves, has no shape of its own)
         if not L: continue
         D = {i: np.load(os.path.join(src, i + '.npz')) for i in L}; M = {i: json.loads(str(D[i]['meta'])) for i in L}
@@ -69,7 +69,7 @@ def main():
             for f in ('.geo.tex', '_c.webp', '_n.webp'): shutil.move(os.path.join(new, S + f), os.path.join(OUT, S + f))
             print(S, len(L), 'things', f'{W}x{H}', 'QUICK: computers only', flush=True); continue
         C.save(os.path.join(WORK, S + '_c.png')); N.save(os.path.join(WORK, S + '_n.png'))
-        r = subprocess.run([os.environ.get('ASTC', sys.executable), os.path.join(HERE, 'astc.py'), os.path.join(WORK, S), os.path.join(new, S), str(1024 * (512 if S == 'cars' else 1300))], capture_output=True, text=True)
+        r = subprocess.run([os.environ.get('ASTC', sys.executable), os.path.join(HERE, 'astc.py'), os.path.join(WORK, S), os.path.join(new, S), str(1024 * int(os.environ.get('LO', 640 if S == 'cars' else 1300)))], capture_output=True, text=True)
         if r.returncode: print(S, 'FAILED, left as it was: no phone pictures:', r.stderr[-300:], flush=True); continue
         for f in ('.geo.tex', '.lo.tex', '.hi.tex', '_c.webp', '_n.webp'): shutil.move(os.path.join(new, S + f), os.path.join(OUT, S + f))
         sz = {f: round(os.path.getsize(os.path.join(OUT, f)) / 1e6, 2) for f in sorted(os.listdir(OUT)) if f.startswith(S)}; print(S, len(L), 'things', f'{W}x{H}', sum(t['s']['t'] + t.get('g', {}).get('t', 0) for t in things.values()), 'triangles', sz, flush=True)

@@ -40,8 +40,8 @@ def chain(im, name, b, srgb):
 
 c, n = Image.open(tmp + '/c.webp').convert('RGB'), Image.open(tmp + '/n.webp').convert('RGB')
 chain(c, 'map', blk, True)
-k = min(1, 2048 / max(n.size)); chain(n.resize((round(n.width * k), round(n.height * k)), Image.BOX), 'nrm', 6, False)
-bio = io.BytesIO(); c.resize((1024, 1024), Image.BOX).save(bio, 'WEBP', quality=92, method=6); d = bio.getvalue()
+k = min(1, int(os.environ.get('NRM', 2048)) / max(n.size)); chain(n.resize((round(n.width * k), round(n.height * k)), Image.BOX), 'nrm', 6, False)
+bio = io.BytesIO(); c.resize((1024, 1024), Image.BOX).save(bio, 'WEBP', quality=int(os.environ.get('PICQ', 92)), method=6); d = bio.getvalue()
 F['lo']['meta']['pic'] = [put('lo', d), len(d)]; say = []
 for k, f in F.items():
     js = json.dumps(f['meta'], separators=(',', ':')).encode(); js += b' ' * ((16 - (4 + len(js)) % 16) % 16)

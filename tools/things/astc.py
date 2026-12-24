@@ -7,7 +7,8 @@ lin = lambda s: np.where(s <= 0.04045, s / 12.92, ((s + 0.055) / 1.055) ** 2.4);
 def enc(px, b, srgb):
     h, w = px.shape[:2]; cx = A.ASTCContext(A.ASTCConfig(A.ASTCProfile.LDR_SRGB if srgb else A.ASTCProfile.LDR, b, b, 1, Q)); return bytes(cx.compress(A.ASTCImage(A.ASTCType.U8, w, h, 1, np.dstack([px, np.full((h, w), 255, np.uint8)]).tobytes()), A.ASTCSwizzle.from_str('RGBA')))
 F = {k: [[], 0, {}] for k in ('lo', 'hi')}
-for nm, b, srgb in (('c', 4, True), ('n', 5, False)):
+BK = [int(x) for x in os.environ.get('ASTC_BLOCKS', '4,5').split(',')]      # (a small set that's to stay small to fetch: '6,6')
+for nm, b, srgb in (('c', BK[0], True), ('n', BK[1], False)):
     f = np.asarray(Image.open(f'{src}_{nm}.png').convert('RGB')) / 255.0; f = (lin(f) if srgb else f).astype('f4'); lv = {'lo': [], 'hi': []}
     while True:
         h, w = f.shape[:2]; d = enc(np.clip((gam(f) if srgb else f) * 255 + 0.5, 0, 255).astype('u1'), b, srgb); k = 'hi' if w * h > LO else 'lo'; q = F[k]; lv[k].append([w, h, q[1], len(d)]); d += b'\0' * ((16 - len(d) % 16) % 16); q[0].append(d); q[1] += len(d)

@@ -33,8 +33,9 @@ def layout(mpath, bbox):
         if k == 'lawn': plots.append(g)
         if k == 'drive': drives.append(g)
         for q in L:
-            if q != k and L[q].intersects(g): L[q] = L[q].difference(g)
+            if q != k and L[q].intersects(g) and not (k == 'drive' and q == 'road'): L[q] = L[q].difference(g)      # (the plan draws its drives over the edge of the road: the road's whole underneath)
         L[k] = L[k].union(g)
+    L['drive'] = L['drive'].difference(L['road'])
     # the homes: middle, length by its colour, the way its front faces (the nearest road), its number
     words = [(float(a), float(b), float(c), float(e), t) for a, b, c, e, t in re.findall(r'<word xMin="([\d.-]+)" yMin="([\d.-]+)" xMax="([\d.-]+)" yMax="([\d.-]+)">([^<]*)</word>', open(bbox).read())]
     homes = []; road = L['road']

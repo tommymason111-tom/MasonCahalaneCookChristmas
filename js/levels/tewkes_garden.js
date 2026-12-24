@@ -25,7 +25,7 @@ import { LidHinge } from './tewkes_open.js';
 import { stick, rnd, BULBS, backing } from './tewkes_props.js';
 import { part, sph, merge, vcLambert, windy, WIND_TAG } from '../geo.js';
 import { LEAFY_HI } from './outdoor.js';
-import { DECKH, W, XDK, E, ZPN, ZDN, ZN, ZST, ZLF, ZF, XHW, LW, XPE, XPW, ZPAVE, ZROAD, ZROAD2, LAWN, POND, BBQ, WOOD, STRIP, MSHED, GATEZ, STEPS, FLANE } from './tewkes_plan.js';
+import { DECKH, W, XDK, E, ZPN, ZDN, ZN, ZST, ZLF, ZF, XHW, LW, XPE, XPW, ZPAVE, ZROAD, ZROAD2, ZPAVE2, LAWN, POND, BBQ, WOOD, STRIP, MSHED, GATEZ, STEPS, FLANE } from './tewkes_plan.js';
 
 const CHROME_ = () => 0xd4d8dc;
 const PINE = 0xa0582a, PINED = 0x7a4020, BLACK = 0x161618, CONC = 0xa8a49c;
@@ -125,13 +125,15 @@ export async function buildGarden(C, H) {
     for (const dz of [-0.95, 0.95]) { add(new THREE.BoxGeometry(0.52, 0.03, 0.05), CH, [-0.02, seatY + 0.24, dz]); add(new THREE.BoxGeometry(0.03, 0.24, 0.03), CH, [-0.26, seatY + 0.12, dz]); }
     for (let i = 0; i < 3; i++) { const dz = -0.6 + i * 0.6; add(new THREE.BoxGeometry(0.5, 0.11, 0.58), CUSH, [-0.02, seatY + 0.045, dz]); add(new THREE.BoxGeometry(0.13, 0.56, 0.58), CUSH, [0.22, seatY + 0.36, dz], [0, 0, -0.18]);
       for (const [bx, by] of [[-0.12, 0.1], [0.08, 0.1]]) add(new THREE.SphereGeometry(0.012, 6, 4), 0x5a5c62, [bx, seatY + by, dz]); for (const by of [0.25, 0.45]) add(new THREE.SphereGeometry(0.012, 6, 4), 0x5a5c62, [0.15 - (by - 0.25) * 0.18, seatY + by + 0.1, dz]); }
-    const bench = SM ? build('swing-bench', { at: [0, -1.155, 0] }) : new THREE.Mesh(merge(parts), vcLambert); const pivot = new THREE.Group();
-    if (SM) { bench.rotation.y = -PI / 2; bench.scale.set(1 / 1.1, 1, 1 / 1.1); for (const m of bench.children) { m.castShadow = m.receiveShadow = true; m.userData.keep = true; } }      // (the garden's a tenth bigger across the ground than the plan: the model's its real size already)
+    const LOW = 1.13, bench = SM ? build('swing-bench', { at: [0, -1.155, 0] }) : new THREE.Mesh(merge(parts), vcLambert); const pivot = new THREE.Group();
+    if (SM) { bench.rotation.y = -PI / 2; bench.scale.set(1 / 1.1, LOW, 1 / 1.1); for (const m of bench.children) { m.castShadow = m.receiveShadow = true; m.userData.keep = true; } }      // (the garden's a tenth bigger across the ground than the plan: the model's its real size already. LOW: it hangs that much longer than it came, which puts the cushions a sofa's height off the deck, so feet reach it)
     pivot.position.set(sx, TOPY, sz); pivot.add(bench); C.scene.add(pivot); bench.castShadow = true; bench.userData.keep = true; pivot.userData.keep = true;
     out.swing = pivot;
     k.blockers.push({ x0: sx - 0.7, x1: sx + 0.7, z0: sz - HL - 0.06, z1: sz + HL + 0.06, y1: 2.0 });
-    out.swingSeats = []; out.swingL = TOPY - (Y + 0.585);      // (the seats sit on the cushions, and move with the swing as it sways: see out.update)
-    for (let i = 0; i < 3; i++) { const st = { x: sx + 0.03, z: sz - 0.6 + i * 0.6, yaw: -PI / 2, h: 0.585 }; k.seats.push(st); out.swingSeats.push(st); } }      // (h is above the floor there: the deck's already 0.2 up)
+    // (the seats sit on the cushions, and move with the swing as it sways: see out.update. h is above the floor there: the deck's already 0.2 up.
+    //  edge: how far in front of the seat its cushion stops, so everyone's knees are past it and their legs hang down in front, not through it: seating.js)
+    const H = SM ? 1.58 - 0.998 * LOW : 0.585; out.swingSeats = []; out.swingL = TOPY - (Y + H);
+    for (let i = 0; i < 3; i++) { const st = { x: sx + 0.03, z: sz - 0.6 + i * 0.6, yaw: -PI / 2, h: H, edge: SM ? 0.337 : 0.303 }; k.seats.push(st); out.swingSeats.push(st); } }
   await step();
   // THE SHELTER: the awning pulled out from the garden room over the back of the deck (grey canvas, two arms, a front bar)
   // (its front bar, valance and arms are all 2 m up or more, a little over 1.8 m above the deck: a tall head in a headset goes under them, not into them)
@@ -334,9 +336,9 @@ export async function buildGarden(C, H) {
     const HN = 7, HL = 7.4 / HN; await instead(k, [0, 1, 0, 1, 1, 0, 1].map(i => 'out-privet-' + (1 + i)), Array.from({ length: HN }, (_, i) => grow((x0 + x1) / 2, 0.4, -1.6 + HL * (i + 0.5), -PI / 2, [HL * 1.1 / 1.18, 1 + (i % 3 - 1) * 0.02, 1], { by: 0.035 })), async () => { for (let z = -1.3; z < 5.8; z += 0.55) { bush((x0 + x1) / 2, 1.1 + rnd() * 0.15, z, 0.55, [0xa89a3a, 0x8a8a2a, 0x6a7a26, 0xb0a040, 0x5a6e24], 30, 1.4); await step(); await step(); } });
     k.blockers.push({ x0, x1: XPE + 0.3, z0: -1.6, z1: 5.8, y1: 2, hard: true }); }
   // Nan's car: a silver little hatchback (taller and shorter than Sandy Bay's Micra), nose to the house, on the drive
-  // (the remade ones, which you can drive: hers nose to the road so it can get away, Karen's and Jimmy's at the kerb outside)
-  if (!C.fling && has(['captur', 'captur-in', 'ecosport', 'ecosport-in', 'juke', 'juke-in'])) { const RZ = ZROAD + 1.06; k.sc = 1.1; park(k, 'captur', FAMCARS.captur, 4.55, 3.2, 0); park(k, 'ecosport', FAMCARS.ecosport, -4.2, RZ, PI / 2); park(k, 'juke', FAMCARS.juke, 9.4, RZ, PI / 2);
-    k.roads = [{ x0: XHW + 0.05, x1: XPE - 1.45, z0: 0.4, z1: ZROAD + 1 }, { x0: -86, x1: 86, z0: ZROAD - 0.02, z1: ZROAD2 + 0.02 }]; k.ends = [{ ax: 'x', dir: -1, at: -80, near: ZROAD + 1.4, far: ZROAD2 - 1.4 }, { ax: 'x', dir: 1, at: 80, near: ZROAD + 1.4, far: ZROAD2 - 1.4 }];
+  // (the remade ones, which you can drive: hers nose to the road so it can get away, Karen's, Jimmy's and Paul's at the kerb outside)
+  if (!C.fling && has(['captur', 'captur-in', 'ecosport', 'ecosport-in', 'juke', 'juke-in'])) { const RZ = ZROAD + 1.06; k.sc = 1.1; park(k, 'captur', FAMCARS.captur, 4.55, 3.2, 0); const PA = has(['bmw', 'bmw-in']); park(k, 'ecosport', FAMCARS.ecosport, PA ? -3.6 : -4.2, RZ, PI / 2); park(k, 'juke', FAMCARS.juke, 9.4, RZ, PI / 2); if (PA) park(k, 'bmw', FAMCARS.bmw, -8.55, RZ, PI / 2);      // (Paul's: behind Karen's, short of next door's drive)
+    k.roads = [{ x0: XHW + 0.05, x1: XPE - 1.45, z0: 0.4, z1: ZROAD + 1 }, { x0: -86, x1: 86, z0: ZROAD - 0.02, z1: ZROAD2 + 0.02 }, ...[[ZPAVE + 0.05, ZROAD], [ZROAD2, ZPAVE2 - 0.05]].map(([z0, z1]) => ({ x0: -86, x1: 86, z0, z1, pave: true }))]; k.ends = [{ ax: 'x', dir: -1, at: -80, near: ZROAD + 1.4, far: ZROAD2 - 1.4 }, { ax: 'x', dir: 1, at: 80, near: ZROAD + 1.4, far: ZROAD2 - 1.4 }];
     { const sx = XPE - 1.0; instead(k, 'out-sign-car', set(sx, 0, 4.6), () => { backing(k, 0.5, 0.12, [sx, 0.75, 4.6], [0, 0, 0], 0xf4f0e6, 0.02, 0.02); k.box(0.04, 0.7, 0.04, sx, 0.35, 4.57, 0x6a4a2a); }); k.label("NAN'S LITTLE GREY CAR. 30 MPH, ALWAYS. EVEN ON THE A130.", 0.5, 0.12, [sx, 0.75, 4.6], [0, 0, 0], { bg: '#fffaf0', fg: '#222', border: null, size: 44 }); await step(); } }
   else { const n0 = C.scene.children.length, cx = 4.55, cz = 3.4; nissan(C.scene, k, cx, cz, PI, { color: 0xb8bcc2, plate: 'NAN 1' }); await step();
     const M = new THREE.Matrix4().makeTranslation(cx, 0, cz).multiply(new THREE.Matrix4().makeScale(1.03, 1.12, 0.92)).multiply(new THREE.Matrix4().makeTranslation(-cx, 0, -cz));

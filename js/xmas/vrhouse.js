@@ -7,6 +7,7 @@
 //   - in the test room: its board (testroom.js), and a button for it on Y's card
 // One set for as long as the page is open: whichever house you're in borrows it (join), so nothing's made again
 import * as THREE from 'three';
+import { Follow } from './follow.js';
 import * as V from './vrcards.js';
 import { box, merged, fairy } from './vrhall.js';
 import { FAMILY } from './family.js';
@@ -18,9 +19,43 @@ const _v = new THREE.Vector3(), _w = new THREE.Vector3(), _u = new THREE.Vector3
 // (how far off the cards are, when there's room: two metres, where they're easy on the eyes and you can see all of one without moving your head)
 const AWAY = 2;
 const again = (t, w, h, px, draw) => { const c = t.image, g = c.getContext('2d'), k = px / 1000; g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); g.scale(k, k); draw(g, w * 1000, h * 1000); t.needsUpdate = true; };
-// Nan's face: happy, peckish, hangry (never nasty)
-function smiley(g, x, y, r, v) { const f = g.createRadialGradient(x - r * 0.3, y - r * 0.35, r * 0.1, x, y, r); f.addColorStop(0, '#ffe9a0'); f.addColorStop(1, v > 0.6 ? '#f0913a' : '#f4bf3a'); g.fillStyle = f; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); g.strokeStyle = g.fillStyle = '#5a2f12'; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(x + s * r * 0.34, y - r * 0.14, r * 0.1, r * 0.15, 0, 0, 7); g.fill(); } g.lineWidth = r * 0.12; g.lineCap = 'round'; g.beginPath(); if (v < 0.33) g.arc(x, y + r * 0.08, r * 0.46, 0.35, Math.PI - 0.35); else if (v < 0.62) { g.moveTo(x - r * 0.3, y + r * 0.42); g.lineTo(x + r * 0.3, y + r * 0.40); } else g.arc(x, y + r * 0.72, r * 0.36, Math.PI + 0.5, -0.5); g.stroke(); }
-function bar(g, x, y, w, h, k) { V.rr(g, x, y, w, h, h / 2); g.fillStyle = '#e4d3b6'; g.fill(); g.save(); g.clip(); const f = g.createLinearGradient(x, 0, x + w, 0); f.addColorStop(0, '#2f9a55'); f.addColorStop(0.5, '#f0b02e'); f.addColorStop(1, '#d3202f'); g.fillStyle = f; V.rr(g, x, y, Math.max(h, w * k), h, h / 2); g.fill(); g.fillStyle = 'rgba(255,255,255,0.28)'; g.fillRect(x, y + h * 0.12, w * k, h * 0.26); g.restore(); V.foil(g, () => V.rr(g, x, y, w, h, h / 2), w, h, h * 0.07); }
+// Nan's face, drawn like the enamel ones on her hangry-o-meter (her own short fair crop, hoops and shell necklace): happy, peckish, hangry (never nasty)
+function smiley(g, x, y, r, v) {
+  const m = v < 0.33 ? 0 : v < 0.62 ? 1 : v < 0.86 ? 2 : 3, k = r / 58, INK = '#4a2610', ring = (cx, cy, q, fill, line, w) => { g.beginPath(); g.arc(cx, cy, q, 0, 7); if (fill) { g.fillStyle = fill; g.fill(); } if (line) { g.strokeStyle = line; g.lineWidth = w; g.stroke(); } };
+  const shape = (d, fill, line, w) => { const p = new Path2D(d); if (fill) { g.fillStyle = fill; g.fill(p); } if (line) { g.strokeStyle = line; g.lineWidth = w; g.stroke(p); } };
+  g.save(); g.translate(x, y); g.scale(k, k); g.lineCap = g.lineJoin = 'round';
+  // the enamel button she's painted on, with a brass rim
+  const b = g.createLinearGradient(0, -58, 0, 58); b.addColorStop(0, '#fff0b8'); b.addColorStop(0.35, '#e2b752'); b.addColorStop(0.7, '#8a5d18'); b.addColorStop(1, '#d9a945'); ring(0, 0, 57, b, '#5a3a0c', 1.5); const e = g.createRadialGradient(-14, -18, 4, 0, 0, 52); [['#eafbe6', '#58b45c'], ['#fdfbd6', '#c9cf3c'], ['#fff0d6', '#f39a2c'], ['#ffe2da', '#d8352c']][m].forEach((c, i) => e.addColorStop(i, c)); ring(0, 0, 50.5, e, '#5a3a0c', 1.6);
+  g.beginPath(); g.arc(0, 0, 49, 0, 7); g.clip();
+  // a puff of steam from each ear when she really needs it
+  if (m === 3) for (const s of [-1, 1]) for (const [a, c, q] of [[40, -8, 5.5], [43, -19, 7.5], [37, -29, 5.5]]) ring(s * a, c, q, '#ffffff', '#b9bec4', 1.4);
+  const sk = [['#ffe3c8', '#eab98f'], ['#ffdfc2', '#e8b288'], ['#ffcdab', '#e2946a'], ['#ffb393', '#d87252']][m], f = g.createRadialGradient(-9, -8, 4, 0, 4, 34); f.addColorStop(0, sk[0]); f.addColorStop(1, sk[1]);
+  shape('M-10 26 V41 Q-34 42 -44 56 H44 Q34 42 10 41 V26 Z', sk[1], INK, 1.6); shape('M-21 44 Q-38 46 -48 58 H-16 Z M21 44 Q38 46 48 58 H16 Z', '#fdf6f0', '#b98a7a', 1.4); for (const [a, c] of [[-28, 49], [-22, 54], [28, 49], [23, 55]]) ring(a, c, 1.9, '#d8434a');
+  for (let i = -3; i <= 3; i++) ring(i * 4.4, 47 - i * i * 0.75, 1.7, '#fffaf0', '#b9a58c', 0.7);
+  for (const s of [-1, 1]) { ring(s * 28.5, 6, 5, sk[1], INK, 1.4); ring(s * 29.5, 14.5, 3.6, null, '#e9ecef', 1.8); }
+  shape('M-28 -4 Q-30 22 -16 31 Q0 40 16 31 Q30 22 28 -4 Q24 -28 0 -28 Q-24 -28 -28 -4 Z', f, INK, 1.8);
+  // the hair: a short crop, brushed over to one side
+  const h = g.createLinearGradient(-20, -44, 16, 0); h.addColorStop(0, '#d9a864'); h.addColorStop(0.5, '#b17a3c'); h.addColorStop(1, '#7d4f22');
+  shape('M-27 8 Q-36 -2 -34 -20 Q-31 -42 -4 -44 Q26 -46 33 -22 Q37 -4 28 8 Q28 -4 23 -14 Q10 -10 3 -21 Q-4 -9 -19 -13 Q-25 -4 -27 8 Z', h, '#5a3614', 1.8); g.globalAlpha = 0.75; for (const d of ['M-29 -8 Q-28 -28 -10 -39', 'M-22 -15 Q-17 -31 0 -40', 'M-8 -14 Q-1 -22 3 -38', 'M8 -17 Q14 -26 10 -39', 'M18 -15 Q24 -25 18 -35', 'M28 -4 Q31 -16 26 -28']) shape(d, null, '#f0cc8c', 1.8); g.globalAlpha = 1;
+  for (const s of [-1, 1]) { ring(s * 17, 14, 6, `rgba(226,84,60,${[0.32, 0.24, 0.42, 0.66][m]})`); g.beginPath(); g.ellipse(s * 11, 2, 6.2, m > 1 ? 4.4 : 5.6, 0, 0, 7); g.fillStyle = '#ffffff'; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.4; g.stroke(); ring(s * 11 + 0.6, 2.4, 3.3, '#3a4a4e'); ring(s * 11 - 0.6, 1, 1.1, '#ffffff'); }
+  g.strokeStyle = '#7d4f22'; g.lineWidth = 3; for (const s of [-1, 1]) { g.beginPath(); if (m > 1) { g.moveTo(s * 18, m === 3 ? -9 : -7); g.lineTo(s * 5, m === 3 ? -2.5 : -3.6); } else { g.moveTo(s * 18, -5.5); g.quadraticCurveTo(s * 11, m ? -8 : -10.5, s * 5, m ? -6 : -7.5); } g.stroke(); }
+  shape('M-2.5 12 Q0 14 2.5 12', null, '#a8683f', 1.7); const L = '#c23a4e';
+  if (m === 0) { shape('M-12 18 Q0 34 12 18 Q0 21 -12 18 Z', L, '#7a1c2a', 1.5); shape('M-9 19.5 Q0 22.4 9 19.5 L7 22.5 Q0 25 -7 22.5 Z', '#ffffff'); } else if (m === 1) shape('M-8 23.500 Q1 20 9 22', null, L, 3); else if (m === 2) shape('M-9.500 26 Q0 17 9.500 26', null, L, 3.2); else shape('M-10 28 Q0 12 10 28 Q0 23.500 -10 28 Z', '#6a1019', L, 2.2);
+  g.restore();
+}
+// her hangry-o-meter: a glass tube bound in brass, a cap at each end, an engraved scale along it
+function bar(g, x, y, w, h, k) {
+  const t = h * 0.14, c = h * 0.36, brass = g.createLinearGradient(0, y, 0, y + h); for (const [p, q] of [[0, '#fff0b8'], [0.22, '#e2b752'], [0.55, '#a87420'], [0.8, '#6d4710'], [1, '#d9a945']]) brass.addColorStop(p, q);
+  const X = x + c * 0.7, W = w - c * 1.4, ix = X + t, iy = y + h * 0.1 + t, iw = W - t * 2, ih = h * 0.8 - t * 2, zone = (a) => { const f = g.createLinearGradient(ix, 0, ix + iw, 0); for (const [p, q] of [[0, '47,154,85'], [0.36, '190,196,48'], [0.63, '240,150,40'], [0.9, '211,32,47']]) f.addColorStop(p, `rgba(${q},${a})`); return f; };
+  V.rr(g, X, y + h * 0.1, W, h * 0.8, h * 0.4); g.fillStyle = brass; g.fill();
+  g.save(); V.rr(g, ix, iy, iw, ih, ih / 2); g.fillStyle = '#efe2c2'; g.fill(); g.clip(); g.fillStyle = zone(0.42); g.fillRect(ix, iy, iw, ih);
+  const L = Math.max(ih, iw * k); g.fillStyle = zone(1); V.rr(g, ix, iy, L, ih, ih / 2); g.fill(); const sh = g.createLinearGradient(0, iy, 0, iy + ih); sh.addColorStop(0, 'rgba(255,255,255,0.4)'); sh.addColorStop(0.45, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(0,0,0,0.3)'); g.fillStyle = sh; V.rr(g, ix, iy, L, ih, ih / 2); g.fill();
+  g.fillStyle = 'rgba(255,255,255,0.5)'; for (let i = 0; i < 40; i++) { const bx = ix + ((i * 0.618) % 1) * iw, by = iy + ih * (0.3 + ((i * 0.377) % 1) * 0.45); if (bx < ix + L - ih * 0.3) { g.beginPath(); g.arc(bx, by, ih * (0.02 + (i % 4) * 0.012), 0, 7); g.fill(); } }
+  g.fillStyle = 'rgba(38,18,4,0.8)'; for (let i = 1; i < 50; i++) { const big = i % 5 === 0; g.fillRect(ix + iw * i / 50 - ih * (big ? 0.03 : 0.016), iy + ih * (big ? 0.58 : 0.78), ih * (big ? 0.06 : 0.032), ih); }
+  g.fillStyle = 'rgba(255,255,255,0.5)'; V.rr(g, ix + ih * 0.3, iy + ih * 0.1, iw - ih * 0.6, ih * 0.16, ih * 0.08); g.fill(); g.restore();
+  g.fillStyle = brass; g.strokeStyle = 'rgba(70,42,6,0.85)'; g.lineWidth = Math.max(0.4, h * 0.02); for (const p of [0.35, 0.62, 0.86]) { g.fillRect(ix + iw * p - h * 0.03, iy, h * 0.06, ih); g.strokeRect(ix + iw * p - h * 0.03, iy, h * 0.06, ih); }
+  for (const cx of [x, x + w - c]) { V.rr(g, cx, y, c, h, c * 0.3); g.fillStyle = brass; g.fill(); g.stroke(); g.fillStyle = 'rgba(60,34,4,0.35)'; for (let i = 1; i < 9; i++) g.fillRect(cx, y + h * i / 9, c, h * 0.025); g.beginPath(); g.arc(cx + c / 2, y + h / 2, c * 0.3, 0, 7); g.fillStyle = '#f7dd92'; g.fill(); g.stroke(); g.fillStyle = '#5a3a0c'; g.fillRect(cx + c * 0.26, y + h / 2 - h * 0.015, c * 0.48, h * 0.03); }
+}
 const FEELS = ['Nan is happy', 'Nan is peckish', 'Nan is hangry', 'Nan needs it now'], FACE = [0.1, 0.46, 0.72, 0.95];
 const mmss = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
 
@@ -33,10 +68,11 @@ export function best(key, me, s, t, low) { let B = {}; try { B = JSON.parse(loca
   if (s != null && (!mine || (low ? s < mine.s : s > mine.s))) { if (mine) Object.assign(mine, { s, t }); else L.push({ me, s, t }); L.sort((a, b) => (low ? a.s - b.s : b.s - a.s)); try { localStorage.setItem(BOARD, JSON.stringify(B)); } catch (e) {} } return L.map((r, i) => ({ ...r, n: i + 1 })); }
 
 const btns = (list, x, y, w, h, gap) => list.map(([name, icon, color, fn], i) => ({ x, y: y + i * (h + gap), w, h, it: { name, icon, color }, fn }));
+const _hm = new THREE.Matrix4();
 export class HouseUi {
   // A: { comfort, music(on?), resume(), next(), change(), back(), again(), height() }
   constructor(renderer, A) {
-    this.r = renderer; this.A = A; this.root = new THREE.Group(); this.root.name = 'headset cards'; this.wrist = new THREE.Group(); this.parts = [this.root, this.wrist]; this.W = null; this.open = null; this.made = false; this.test = null; this.y = true; this.notes = []; this.last = performance.now(); this.task = ''; this.H = null;
+    this.r = renderer; this.A = A; this.root = new THREE.Group(); this.root.name = 'headset cards'; this.wrist = new THREE.Group(); this.parts = [this.root, this.wrist]; this.W = null; this.open = null; this.made = false; this.test = null; this.y = true; this.notes = []; this.hang = new Follow(); this.last = performance.now(); this.task = ''; this.H = null;
     this.here = art().then(() => this.make()).catch(e => console.warn('headset cards', e));
   }
   // Y's card. extra: one more button on it, under Resume
@@ -89,10 +125,11 @@ export class HouseUi {
   // how far it's clear that way (dx, dz) before a wall, a cupboard or a shut door, up to `far`: for something `half` wide each side at `far`, all
   // of it seen from where you are, so nothing it's stood in front of cuts into it, and nothing's between you and it
   gap(eye, dx, dz, far, half = 0) {
-    const S = this.solids(), lo = eye.y - 0.5, hi = eye.y + 0.36; let best = far; const n = half ? 2 : 0;
+    const S = this.solids(), K = this.W.player.scale || 1, lo = eye.y - 0.5 * K, hi = eye.y + 0.36 * K; let best = far;      // (K: how big you are. Tiny, everything floats that much nearer: extras/mincepie.js)
+    const n = half ? 2 : 0;
     for (let k = -n; k <= n; k++) { const o = n ? half * k / n : 0, X = dx * far - dz * o, Z = dz * far + dx * o;      // (to that much of its edge)
       for (const b of S) { if (b.y1 < lo || b.y0 > hi) continue; const t = cross(eye.x, eye.z, X, Z, b); if (t * far < best) best = t * far; } }
-    return best < far ? Math.max(0.25, best - 0.07) : far;
+    return best < far ? Math.max(0.25 * K, best - 0.07 * K) : far;
   }
   // (everything that's solid: the walls and furniture, once for each house, and the doors, wherever they've been left)
   solids() {
@@ -125,31 +162,42 @@ export class HouseUi {
   // what you're doing now, for your wrist (and said once, when it changes)
   doing(text) { if (!this.made) return; const s = plain(text).replace(/\bJoan\b/g, 'Nan').replace(/\s*·\s*/g, ' · ').replace(/^FLING THE FAMILY · /, '').replace(/ \((\d+) of (\d+)\)$/, ' · $1 of $2'); if (s === this.task) return; this.task = s; const k = s.replace(/[\d.]+/g, ''); if (k === this.taskK) return; this.taskK = k; if (s && !/ in [\d.]+ m$/.test(s) && !(this.H && this.open)) { this.notes = []; this.note.t = Math.min(this.note.t, 0.01); this.say(s.replace(/ · \d+ of \d+$/, ''), 3); } }
   tick(dt) {
-    const N = this.note; if (N.t > 0) { N.t -= dt; const k = clamp(Math.min(N.t / 0.3, (N.all - N.t) / 0.2), 0, 1); N.m.material.opacity = k; if (N.t <= 0) N.m.visible = false; }
-    if (N.t <= 0 && this.notes.length && !this.open) { const [s, secs] = this.notes.shift(); N.t = N.all = secs; again(N.tex, N.w, N.h, 1200, (g, W, H) => { V.paper(g, W, H, { r: 20, inset: 5 }); g.fillStyle = V.INK; lines(g, s, W / 2, H * 0.52, W - 56, H - 22, 42); }); N.m.visible = true; N.m.material.opacity = 0; N.fresh = true; }
-    if (N.m.visible) { const e = this.eye(_v), d = this.gap(e, _u.x, _u.z, 1.6, 0.33); _w.set(e.x + _u.x * d, e.y - 0.34 * d, e.z + _u.z * d); if (N.fresh || N.m.position.distanceTo(_w) > 1.5) { N.fresh = false; N.m.position.copy(_w); } else N.m.position.lerp(_w, Math.min(1, dt * 3)); N.m.scale.setScalar(d / 1.6); N.m.up.set(0, 1, 0); N.m.lookAt(e.x, e.y, e.z); }
+    const N = this.note; if (N.t > 0) { if (this.pop && this.pop.up) N.t = Math.min(N.t, 0.3); N.t -= dt; const k = clamp(Math.min(N.t / 0.3, (N.all - N.t) / 0.2), 0, 1); N.m.material.opacity = k; if (N.t <= 0) N.m.visible = false; }
+    if (N.t <= 0 && this.notes.length && !this.open && !(this.pop && this.pop.up)) { const [s, secs] = this.notes.shift(); N.t = N.all = secs; again(N.tex, N.w, N.h, 1200, (g, W, H) => { V.paper(g, W, H, { r: 20, inset: 5 }); g.fillStyle = V.INK; lines(g, s, W / 2, H * 0.52, W - 56, H - 22, 42); }); N.m.visible = true; N.m.material.opacity = 0; if (!(this.pop && this.pop.here)) this.hang.fresh(); }
   }
+  // the last thing before the picture, when you and the car have moved: what floats goes with you (follow.js)
+  late() {
+    const w = this.W; if (!this.made || !w || !w.player) return; const t = performance.now(), dt = Math.min(0.1, (t - (this.lateT || t)) / 1000), p = w.player, N = this.note; this.lateT = t;
+    const X = this.pop, xs = !!X && X.here; if (xs && !this.xs && !N.m.visible) this.hang.fresh(); this.xs = xs;      // (pop: a surprise's card, extras/popup.js. It goes where these do)
+    if (N.m.visible || xs) { const K = p.scale || 1; let d = 1.6 * K; if (!p.drive) { const e = this.eye(_v); d = this.gap(e, _u.x, _u.z, 1.6 * K, 0.33 * K); } N.m.scale.setScalar(this.hang.step(N.m, w.camera, p.rig, dt, d, -0.34) / 1.6); } if (X) X.at(N.m, N.m.scale.x, !!this.open);
+    // (a card that's up while things are still going on, the car still rolling: it's carried along as well)
+    const P = this.open; if (!P || P === this.board || w.isPaused()) { this.heldP = null; return; } p.rig.updateMatrixWorld(true); if (this.heldP !== P) { this.heldP = P; P.root.updateMatrix(); this.heldM = (this.heldM || new THREE.Matrix4()).copy(p.rig.matrixWorld).invert().multiply(P.root.matrix); return; }
+    _hm.multiplyMatrices(p.rig.matrixWorld, this.heldM).decompose(P.root.position, P.root.quaternion, P.root.scale);
+  }
+  // (mine: { key, top(g, W), keys }: the dream's own few lines at the top of it, and its buttons)
   wristTick() {
-    const T = this.tag, L = controllerOf('left'), on = L && !L.data.hand && L.grip.visible; if (!on) { T.m.visible = false; return; } if (this.wrist.parent !== L.grip) L.grip.add(this.wrist);
+    const T = this.tag, L = controllerOf('left'), at = this.W.player && this.W.player.drive, on = L && !L.data.hand && L.grip.visible && !(at && at.wheel.arms.left.hold);      // (not while that hand's got hold of a steering wheel: it'd be over it, and the sat nav)
+    if (!on) { T.m.visible = false; return; } if (this.wrist.parent !== L.grip) L.grip.add(this.wrist);
     // (only when you look at it, and it's turned to you, so it's never in the way)
     T.m.updateWorldMatrix(true, false); _w.setFromMatrixPosition(T.m.matrixWorld); this.W.camera.getWorldPosition(_v); _v.sub(_w); const far = _v.length(); _u.set(0, 0, 1).transformDirection(T.m.matrixWorld); const f = _u.dot(_v) / (far || 1), look = -_w.set(0, 0, -1).transformDirection(this.W.camera.matrixWorld).dot(_v) / (far || 1), k = clamp((f - 0.45) / 0.15, 0, 1) * clamp((look - 0.80) / 0.08, 0, 1) * (far < 0.75 ? 1 : 0); T.m.visible = k > 0.02 && !this.open; T.m.material.opacity = k; if (!T.m.visible) return;
-    const D = this.W.player && this.W.player.drive, car = D && D.now, H = car ? null : this.H, key = car ? 'car ' + car.id : `${this.task}|${H ? H.st + ' ' + Math.round(H.v * 40) + H.what + H.where : ''}`; if (key === T.key) return; T.key = key;
-    again(T.tex, T.w, T.h, 3000, (g, W, Hh) => { V.paper(g, W, Hh, { r: 6, inset: 3 }); let y = 9; if (car) { g.fillStyle = V.RED; V.fit(g, plain(car.C.own).replace(/^(\w)(.*?)'S CAR$/, (m, a, b) => a + b.toLowerCase() + "'s car"), W / 2, 16, W - 20, 14, V.TITLE, 700); y = 28; } else if (H) { smiley(g, 16, 18, 8.5, FACE[H.st]); g.fillStyle = V.INK; V.fit(g, FEELS[H.st], 29, 13.5, W - 38, 9, V.TEXT, 600, 'left'); bar(g, 29, 19, W - 39, 6.4, H.v); g.fillStyle = V.RED; V.fit(g, H.what, W / 2, 36, W - 16, 12, V.TITLE, 700); g.fillStyle = SOFT; V.fit(g, H.where, W / 2, 46.5, W - 16, 7.4, V.TEXT, 600); y = 54; } else if (this.task) { g.fillStyle = V.INK; const p = this.task.split(' · '); V.fit(g, p[0], W / 2, 15, W - 16, 10, V.TEXT, 600); if (p[1]) { g.fillStyle = SOFT; V.fit(g, p.slice(1).join(' · '), W / 2, 28, W - 16, 8.4, V.TEXT, 600); } y = 38; } else { g.fillStyle = V.RED; V.fit(g, 'Merry Christmas', W / 2, 17, W - 20, 15, V.TITLE, 700); y = 30; }
-      g.strokeStyle = 'rgba(120,80,40,0.28)'; g.lineWidth = 0.5; g.beginPath(); g.moveTo(8, y); g.lineTo(W - 8, y); g.stroke(); const keys = car ? [['Left stick forward', 'go'], ['Left stick back', 'stop, reverse'], ['Left stick sideways', 'steer'], ['Trigger', 'horn'], ['A or X', 'get out'], ['Y', 'menu']] : [['Left stick', 'walk'], ['Right stick', 'turn'], ['Side button', 'pick up'], ['Y', 'menu']], gap = (Hh - y - 6) / keys.length; keys.forEach(([a, b], i) => { const q = y + gap * (i + 0.5) + 1; g.fillStyle = SOFT; V.fit(g, a, 10, q, W * 0.55, Math.min(8.6, gap * 0.72), V.TEXT, 500, 'left'); g.fillStyle = V.INK; V.fit(g, b, W - 10, q, W * 0.4, Math.min(8.6, gap * 0.72), V.TEXT, 600, 'right'); }); });
+    const D = this.W.player && this.W.player.drive, car = D && D.now, H = car ? null : this.H, M = this.mine, key = (M ? M.key : '') + (car ? `car ${car.id} ${D.wheel.manual}` : `${this.task}|${H ? H.st + ' ' + Math.round(H.v * 40) + H.what + H.where : ''}`); if (key === T.key) return; T.key = key;
+    again(T.tex, T.w, T.h, 3000, (g, W, Hh) => { V.paper(g, W, Hh, { r: 6, inset: 3 }); let y = 9; if (M) y = M.top(g, W); else if (car) { g.fillStyle = V.RED; V.fit(g, plain(car.C.own).replace(/^(\w)(.*?)'S CAR$/, (m, a, b) => a + b.toLowerCase() + "'s car"), W / 2, 16, W - 20, 14, V.TITLE, 700); y = 28; } else if (H) { smiley(g, 16, 18, 8.5, FACE[H.st]); g.fillStyle = V.INK; V.fit(g, FEELS[H.st], 29, 13.5, W - 38, 9, V.TEXT, 600, 'left'); bar(g, 29, 19, W - 39, 6.4, H.v); g.fillStyle = V.RED; V.fit(g, H.what, W / 2, 36, W - 16, 12, V.TITLE, 700); g.fillStyle = SOFT; V.fit(g, H.where, W / 2, 46.5, W - 16, 7.4, V.TEXT, 600); y = 54; } else if (this.task) { g.fillStyle = V.INK; const p = this.task.split(' · '); V.fit(g, p[0], W / 2, 15, W - 16, 10, V.TEXT, 600); if (p[1]) { g.fillStyle = SOFT; V.fit(g, p.slice(1).join(' · '), W / 2, 28, W - 16, 8.4, V.TEXT, 600); } y = 38; } else { g.fillStyle = V.RED; V.fit(g, 'Merry Christmas', W / 2, 17, W - 20, 15, V.TITLE, 700); y = 30; }
+      g.strokeStyle = 'rgba(120,80,40,0.28)'; g.lineWidth = 0.5; g.beginPath(); g.moveTo(8, y); g.lineTo(W - 8, y); g.stroke(); const keys = M && M.keys ? M.keys : car ? D.wheel.keys : [['Left stick', 'walk'], ['Right stick', 'turn'], ['Side button', 'pick up'], ['A', 'jump'], ['X', 'sit, or drive'], ['Y', 'menu']], gap = (Hh - y - 6) / keys.length; keys.forEach(([a, b], i) => { const q = y + gap * (i + 0.5) + 1; g.fillStyle = SOFT; V.fit(g, a, 10, q, W * 0.55, Math.min(8.6, gap * 0.72), V.TEXT, 500, 'left'); g.fillStyle = V.INK; V.fit(g, b, W - 10, q, W * 0.4, Math.min(8.6, gap * 0.72), V.TEXT, 600, 'right'); }); });
   }
 
   // ---------------- each picture, before the house's own ----------------
   update() {
     const t = performance.now(), dt = Math.min(0.1, (t - this.last) / 1000); this.last = t; const w = this.W; if (!this.made || !w) return; const p = w.player;
     // Y: the menu, and away again
-    const L = controllerOf('left'), gp = L && !L.data.hand && L.data.gamepad, y = !!(gp && gp.buttons[5] && gp.buttons[5].pressed); if (y && !this.y) { if (this.open && this.open !== this.board) this.resume(); else if (!this.open) this.pauseNow(); } this.y = y;
+    const L = controllerOf('left'), gp = L && !L.data.hand && L.data.gamepad, y = !!(gp && gp.buttons[5] && gp.buttons[5].pressed); if (y && !this.y && !(this.open && this.open.stay)) { if (this.open && this.open !== this.board) this.resume(); else if (!this.open) this.pauseNow(); } this.y = y;      // (stay: one with only its own button to get rid of it. The dream)
+    if (this.open && this.open.onB) { const R = controllerOf('right'), rp = R && !R.data.hand && R.data.gamepad, b = !!(rp && rp.buttons[5] && rp.buttons[5].pressed); if (b && !this.b) this.open.onB(); this.b = b; }      // (a card B puts away as well: the dream's)
     if (this.soon && !w.placing()) { this.soon = false; if (!this.open && !(this.later > 0)) this.pauseNow(); }      // (the headset's just gone back on)
     if (this.again > 0 && (this.again -= dt) <= 0 && this.open) { const P = this.open; this.open = null; this.show(P); }      // (they're a different height now: the card comes with them)
     if (this.later > 0 && (this.later -= dt) <= 0 && !this.open) this.show(this.board);
     if (this.offT > 0 && (this.offT -= dt) <= 0 && !this.open) p.handsOff = false;
     const P = this.open; if (P) { this.t += dt; const r = this.pt.update(P.things); P.point(r.hot, dt); p.handsOff = true; p.handPose = this.pt.poses; if (w.isPaused()) handsIdle(this.pt.poses); if (r.pressed && this.t > 0.2) r.pressed.fn(); }
     this.tick(dt); this.wristTick(); if (this.test) this.test.tick(dt, w);
-    const C = this.A.comfort; if (C.hop && !P && !w.isPaused()) this.hop.update(this, dt); else this.hop.hide(); p.noWalk = !!C.hop;
+    const C = this.A.comfort; if (C.hop && !P && !p.drive && !w.isPaused()) this.hop.update(this, dt); else this.hop.hide(); p.noWalk = !!C.hop;
     if (w.isPaused()) return; if (!this.fed) this.H = null, this.nan.hide(); this.fed = false;
   }
   // Nan's Hangry, each picture it's going on (feednan.js)
@@ -162,7 +210,7 @@ class NanCards {
   constructor(R) {
     const G = this.root = new THREE.Group(); R.add(G); const w = 0.80, h = 0.27; this.t = 0;
     this.faces = FEELS.map((s, i) => { const m = sheet(V.paint(w, h, (g, W, H) => { V.paper(g, W, H, { r: 26 }); smiley(g, 98, H / 2, 70, FACE[i]); g.fillStyle = V.INK; V.fit(g, s, 192, 84, W - 220, 78, V.TEXT, 600, 'left'); }, 900), w, h, { r: 0.02, order: 13, over: false }); return m; });
-    this.bw = w - 0.232; this.bh = 0.072; this.bar = sheet(this.btex = V.paint(this.bw, this.bh, (g, W, H) => bar(g, 1, 1, W - 2, H - 2, 0.02), 900), this.bw, this.bh, { r: this.bh / 2, order: 14, over: false }); this.bar.position.set((192 + (w * 1000 - 232) / 2) / 1000 - w / 2, h / 2 - (142 + 36) / 1000, 0.004); this.meter = new THREE.Group(); this.meter.add(...this.faces, this.bar); G.add(this.meter); this.v = -1;
+    this.bw = w - 0.232; this.bh = 0.072; this.bar = sheet(this.btex = V.paint(this.bw, this.bh, (g, W, H) => bar(g, 1, 1, W - 2, H - 2, 0.02), 900), this.bw, this.bh, { r: 0.003, order: 14, over: false }); this.bar.position.set((192 + (w * 1000 - 232) / 2) / 1000 - w / 2, h / 2 - (142 + 36) / 1000, 0.004); this.meter = new THREE.Group(); this.meter.add(...this.faces, this.bar); G.add(this.meter); this.v = -1;
     // the sign
     this.sw = 0.46; this.sh = 0.40; this.stex = V.paint(this.sw, this.sh, () => {}, 1000); this.sign = new THREE.Group(); this.sm = sheet(this.stex, this.sw, this.sh, { order: 12, over: false }); this.sign.add(this.sm); G.add(this.sign); this.skey = ''; this.pop = 0; this.sat = new THREE.Vector3(1e6, 0, 0);
     // the lights along the floor, the glow under each, and their wire

@@ -1,12 +1,16 @@
 // WHAT'S ON THE GRAPHICS CHIP: a list of every picture, shape, material and drawing surface three.js has put there (it asks
 // each one to say when it's finished with: that's when it's noted), so a house can be cleared away completely when you leave
 // it: whatever isn't kept on purpose goes, whether anybody still remembers it or not. The list only points at things weakly:
-// it never keeps anything alive itself.
+// it never keeps anything alive itself. All but the shapes: one that's been drawn and then forgotten, without anybody saying it's
+// finished with, never leaves the chip (three.js goes on holding its points), and there'd be nothing left to ask. So a shape's held
+// here, which costs nothing it wasn't costing already, till it's put away or you leave the house. And a drawing surface, the same:
+// often only the picture on it's remembered (the soft room everything shiny reflects). And where somebody's bones are, which is tiny.
 import * as THREE from 'three';
 
-const live = new Set(), refs = new WeakMap();
-{ const P = THREE.EventDispatcher.prototype, add = P.addEventListener;
-  P.addEventListener = function (type, fn) { if (type === 'dispose' && !refs.has(this)) { const r = new WeakRef(this); refs.set(this, r); live.add(r); } return add.call(this, type, fn); }; }
+const live = new Set(), refs = new WeakMap(), HELD = (o) => o.isBufferGeometry || o.isRenderTarget || (o.isDataTexture && o.image && o.image.width <= 64);
+{ const P = THREE.EventDispatcher.prototype, add = P.addEventListener, off = P.removeEventListener;
+  P.addEventListener = function (type, fn) { if (type === 'dispose' && !refs.has(this)) { const r = new WeakRef(this); if (HELD(this)) r.held = this; refs.set(this, r); live.add(r); } return add.call(this, type, fn); };
+  P.removeEventListener = function (type, fn) { if (type === 'dispose') { const r = refs.get(this); if (r && r.held) { r.held = null; live.delete(r); refs.delete(this); } } return off.call(this, type, fn); }; }      // (it's off the chip)
 
 const PICS = ['map', 'normalMap', 'emissiveMap', 'alphaMap', 'aoMap', 'bumpMap', 'roughnessMap', 'metalnessMap', 'specularMap', 'lightMap', 'envMap', 'matcap', 'gradientMap', 'displacementMap'];
 // everything a thing in a scene is drawn with, added to a set
@@ -34,10 +38,12 @@ function keepSample(renderer, m) {
 // clear away everything on the chip that isn't in `keep` (a Set), a slice at a time. Says how much went
 export async function sweep(renderer, keep, pause = async () => {}) {
   keepShaders(renderer); const n = { pictures: 0, shapes: 0, materials: 0, other: 0 };
-  for (const r of [...live]) { const o = r.deref(); if (!o) { live.delete(r); continue; } if (keep.has(o)) continue;
+  for (const r of [...live]) { const o = r.deref(); if (!o) { live.delete(r); continue; } if (keep.has(o) || (o.isRenderTarget && keep.has(o.texture))) continue;      // (or its picture's one that's kept)
     if (o.isShaderMaterial && keepSample(renderer, o)) continue;
     live.delete(r); refs.delete(o); try { o.dispose(); } catch (e) { console.warn('sweep', e); }
     n[o.isTexture || o.isRenderTarget ? 'pictures' : o.isBufferGeometry ? 'shapes' : o.isMaterial ? 'materials' : 'other']++; await pause(); }
   return n;
 }
+// (the chip was taken away and everything on it with it: nothing to put away, so nothing to hold)
+export const lost = () => { for (const r of live) r.held = null; };
 export const onChip = () => { const n = { pictures: 0, shapes: 0, materials: 0, other: 0 }; for (const r of live) { const o = r.deref(); if (o) n[o.isTexture || o.isRenderTarget ? 'pictures' : o.isBufferGeometry ? 'shapes' : o.isMaterial ? 'materials' : 'other']++; } return n; };

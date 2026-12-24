@@ -37,7 +37,7 @@ Local test: `python3 -m http.server 8000` in this folder, then open `http://loca
 |---|---|
 | 🍫 Nan's Hangry | Nan's Hangry-o-Meter runs across the top of the screen. She says what she wants (Quality Street, a Baileys, a J2O from the outside fridge...), a pop-up says where it is and the GPS takes you there. Give it to her or throw it (she catches it); the wrong thing makes her crosser. Fill her right up to win (the clock is your score); max her out and she has to have a sit down. Every 15-30 s one of the family stops you: Nan's phone, Teddy's run off, Michael's stick, Teddy bowls you over, Karen's floor, Paul's telly, Charli's photos, Sophie's selfie, Jimmy's level. No eating, no grabbing Nan. (`js/xmas/feednan.js`) |
 | 🚀 Fling the Family | Out in the garden. Everyone's lined up beside a long-jump run-up. GRAB whoever's up, SPRINT down the run-up and THROW at the white line: the faster your run-up the further they go, plus a bit for letting go right at the line (a foot over it is a NO THROW: one more go). A measuring tape runs down the lawn and a sign goes in the grass where each person lands, with their name and the distance. Furthest fling wins. In VR: grip, run, swing and let go. |
-| 🎁 Free Roam | No timer. Eat everything, pull crackers (a BANG and a terrible joke), sit on any sofa or chair, pick people up and carry them about, pick up the odds and ends (and have a proper look at the photos), drive the three family cars, annoy Michael. |
+| 🎁 Free Roam | No timer. Eat everything, pull crackers (a BANG and a terrible joke), sit on any sofa or chair, pick people up and carry them about, pick up the odds and ends (and have a proper look at the photos), drive the four family cars, annoy Michael. |
 
 ## The family
 
@@ -59,7 +59,7 @@ Their lines, heights and models are in `js/xmas/family.js`. Change anything to m
 
 | | |
 |---|---|
-| **Quest (controllers)** | Grip: grab food, things or people. Let go mid-swing: throw. Bring food to your mouth to eat. Swing into someone: slap. Left stick: walk (click it to sprint). Right stick: turn. A / X: sit down in the seat you're by (move to stand up). **Y: the menu** (next player, change game, comfort, take me back). Point the gold beam and pull the trigger to choose from a card. Look at your left wrist for what Nan wants. |
+| **Quest (controllers)** | Grip: grab food, things or people. Let go mid-swing: throw. Bring food to your mouth to eat. Swing into someone: slap. Left stick: walk (click it to sprint). Right stick: turn. A: jump. X: sit down in the seat you're by (move to stand up). Either one: get in the car you're by. **Y: the menu** (next player, change game, comfort, take me back). Point the gold beam and pull the trigger to choose from a card. Look at your left wrist for what Nan wants. |
 | **Quest (hands)** | Pinch to grab, the rest as above. |
 | **Phone / tablet** | Joystick: walk. Drag: look. Tap food or a thing: pick it up. GRAB (lights up when you aim at someone or something in reach; turns into THROW while you're holding something). EAT / PULL / DRINK / GIVE only when you're holding something to eat. SPRINT. 🔍 ZOOM (or pinch); holding a photo it's LOOK. SIT by a seat. Tap a person: nudge them (in Feed Nan, with food in your hand: give it to Nan). Fling the Family has just GRAB / THROW, JUMP and SPRINT. |
 | **Computer** | WASD / arrows, drag to look, click to pick up, E to eat, F to grab / throw, Shift to sprint, Z or the mouse wheel to zoom, C to sit. Fling: Q to grab / throw, Space to jump. |
@@ -88,11 +88,24 @@ The floors, walls, brick, paving and grass are seamless pictures made the same w
 map cut into squares that load as you come near, are in `assets/park/` (`js/levels/park.js`, `park_homes.js`, `park_builds.js`,
 `parkmap.js`; made by `tools/parkmap/` and `tools/things/`).
 
+## The clubhouse, and things that work by hand
+
+At Sandy Bay you can walk into the clubhouse, where the regulars are. Point and press in the headset (or use your hands), tap on
+a phone or computer. `js/xmas/club_things.js` holds the list and `js/levels/clubin.js` builds the room.
+
+- **Pool**: a whole game against one of the family, a regular or whoever's next to you, with fouls, turns and a winner
+  (`pool*.js`).
+- **The bar**: pull a pint, or make a drink from the menu a step at a time (`bar*.js`).
+- **Darts, the tellies, the chairs, the doors, the lights, the jukebox and the fan heater** (`club_*.js`). The jukebox's songs are
+  all long out of copyright and played by the game itself: there are no recordings.
+- **Taps** run in both houses as well as behind the bar (`taps*.js`).
+
 ## The cars
 
-Nan's Captur, Karen's EcoSport and Jimmy's Juke are parked outside both houses and can be driven in Free Roam (`js/xmas/drive.js`):
+Nan's Captur, Karen's EcoSport, Jimmy's Juke and Paul's BMW 630d GT are parked outside both houses and can be driven in Free Roam (`js/xmas/drive.js`):
 walk up to one and press DRIVE (headset: A or X by the door). Forward to go, back to stop and reverse, sideways to steer, and the
-same button gets you out. The car stops for people.
+same button gets you out. The sat nav takes you to Nan's or the clubhouse. Knock into
+things and they move. The car stops for people, and goes straight through Teddy.
 
 ## Code map
 
