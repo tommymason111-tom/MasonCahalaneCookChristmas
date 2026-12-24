@@ -1,0 +1,48 @@
+tkB3 20s ready true cops true in 9752 ms
+tkB3 93s [
+ {
+  "mins": 10,
+  "pictures": 18000,
+  "jumps": {
+   "|D.update,cops.clash,cops.update": {
+    "n": 4,
+    "worst": 0.3,
+    "at": "-25.0 ; 45.6 ; 1.6 ;  ; D.update 0.38 / cops.clash 0.03 / cops.update 0.03"
+   },
+   "ground|meet,slide,D.update": {
+    "n": 2,
+    "worst": 0.22,
+    "at": "-91.5 ; 183.8 ; 3.6 ; ground 0.16 f 2.2 ; meet 0.12 / slide 0.12 / D.update 0.34"
+   },
+   "ground|meet,D.update": {
+    "n": 1,
+    "worst": 0.13,
+    "at": "-105.1 ; 170.4 ; 2.3 ; ground 0.03 f 3.2 ; meet 0.21 / D.update 0.21"
+   },
+   "ground|D.update,cops.clash,cops.update": {
+    "n": 1,
+    "worst": 0.2,
+    "at": "-104.2 ; 170.3 ; 2.9 ; ground 0.28 f 3.4 ; meet 0.32 / D.update 0.32 / cops.clash 0.03 / cops.update 0.03"
+   },
+   "club|D.update,cops.clash,cops.update": {
+    "n": 2,
+    "worst": 1.14,
+    "at": "-101.3 ; 168.2 ; 5.2 ; club 1.31 f 3.3 ; meet 1.32 / D.update 1.32 / cops.clash 0.03 / cops.update 0.03"
+   },
+   "club|meet,D.update": {
+    "n": 2,
+    "worst": 1.36,
+    "at": "-101.4 ; 168.4 ; 4.1 ; club 1.49 f 3.4 ; meet 1.50 / D.update 1.50"
+   }
+  },
+  "longestInOneSpot": 12,
+  "spots": [],
+  "backs": 12,
+  "longestToGetOut": 2.73,
+  "jumpsAll": 0,
+  "R": [],
+  "km": 4.06,
+  "still": true
+ }
+]
+tkB3 93s PROBLEMS 1 warning sharper: strips could not be checked
