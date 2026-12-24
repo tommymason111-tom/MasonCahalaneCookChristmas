@@ -136,4 +136,6 @@ TO=600 DEV=quest t bingovr $S/thg/t_ct_bingo.js bingovr vr
 TO=600 DEV=iphone t bingoph $S/thg/t_ct_bingo.js bingoph
 # new in 2.82.0: the coats and the wardrobe clothes (the car hops and the smoother first minute go in here when they come)
 for d in quest iphone; do for h in tewkes sandybay; do TO=600 DEV=$d t hung_${h}_$d $S/thg/t_hung.js hung_${h}_$d $h; done; done
+for d in quest iphone; do for h in tewkes sandybay; do TO=1700 DEV=$d t hop_${h}_$d $S/thg/crw_hop.js hop_${h}_$d $h 3 11 30 72 all; done; TO=900 DEV=$d t hits_$d $S/thg/crw_hits.js hits_$d tewkes; done
+TO=900 DEV=iphone t shove $S/thg/crw_shove.js shove
 wait; echo done > $O/all.txt
