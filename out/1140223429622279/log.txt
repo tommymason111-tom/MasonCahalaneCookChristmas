@@ -1,0 +1,11 @@
+real_sb 20s in
+real_sb 21s start [2.85,2.25,-0.75]
+real_sb 23s lid {"tilt":0.82,"at":"lid","dist":0.064,"stuck":true,"lidHeld":"chlid","popAtMm":60,"pulses":4,"lidOff":0.267,"n":77}
+real_sb 24s lid back on {"over":true,"shut":true,"lidGone":true,"lids":0}
+real_sb 25s squeeze + twist {"stuck":true,"twistRad":0.72,"held":null,"lids":1}
+real_sb 27s a sweet {"n":77,"at":"sweet","held":"minihero","n2":76,"eaten":true,"after":0,"wrap":1}
+real_sb 28s several [["minihero","minihero","minihero"],73]
+real_sb 30s tip it up {"was":73,"left":29,"bits":26}
+real_sb 32s table {"far":0.67,"alone":null,"steady":"lid","open":true,"lid":"chlid"}
+real_sb 41s radar {"asks":["ask","5.1","0.91"],"taken":[true,"ta","nibble","0.4"],"after":["",null,"talk"],"said":["joan: Can you get that big dish down for me later, darling? It's up there.","joan: Is that my tin? Wait for me!","tommy: Tasha says Merry Christmas, everyone. She's at her mum's. She says sorry about Dad in advance.","That's Teddy's ball: pick it up and throw it for him!","sophie: Dad. Stop. Stop telling the postman story.","joan: You wouldn't have one going spare, would you, darling?","joan: Mmm! Merry Christmas, sweetheart.","karen: Who's moved the cushions? They go diamond way up.","You can stroke Teddy: put your hand on him","paul: Sophie, London prices! Eight pound for a pint! I'd move back."]}
+real_sb 41s PROBLEMS 1 warning sharper: strips could not be checked
