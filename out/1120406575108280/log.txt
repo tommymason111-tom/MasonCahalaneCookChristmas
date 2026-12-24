@@ -1,0 +1,2 @@
+cl-iphone-0 31s SAYS sharper: strips could not be checked
+cl-iphone-0 33s SAYS sharper: strips could not be checked
