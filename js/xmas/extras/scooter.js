@@ -57,14 +57,14 @@ export class Scooter extends Car {
     super('scooter', at, E.g.scene, false); this.K = K; this.E = E; this.who = who; this.T = QUICK; this.t = 0; this.engine = new Whirr(); this.fresh = true; if (E.g.room.park) this.floor = (x, z) => E.g.room.park.ground(x, z);
     const put = (g, to) => { const o = new THREE.Mesh(g, K.mat); o.castShadow = o.receiveShadow = true; to.add(o); return o; }; this.group.name = 'scooter'; this.main = put(K.body, this.body);
     // the tiller: it turns about its own post, and the post leans back to you
-    const lean = new THREE.Group(); lean.position.set(...PIVOT); lean.rotation.x = -LEAN; this.bars = new THREE.Group(); lean.add(this.bars); this.body.add(lean); this.top = put(K.tiller, this.bars);
-    this.face = new THREE.Mesh(K.round, K.glow); this.face.position.set(0, 0.5642, -0.0322); this.face.quaternion.setFromRotationMatrix(_m.makeBasis(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0.4695, 0.8829), new THREE.Vector3(0, 0.8829, -0.4695))); this.face.visible = false; this.bars.add(this.face);
+    const lean = new THREE.Group(); lean.position.set(...PIVOT); lean.rotation.x = -LEAN; this.till = new THREE.Group(); lean.add(this.till); this.body.add(lean); this.top = put(K.tiller, this.till);
+    this.face = new THREE.Mesh(K.round, K.glow); this.face.position.set(0, 0.5642, -0.0322); this.face.quaternion.setFromRotationMatrix(_m.makeBasis(new THREE.Vector3(-1, 0, 0), new THREE.Vector3(0, 0.4695, 0.8829), new THREE.Vector3(0, 0.8829, -0.4695))); this.face.visible = false; this.till.add(this.face);
     this.wheels = new THREE.InstancedMesh(K.wheel, K.mat, 4); this.wheels.castShadow = this.wheels.receiveShadow = true; this.wheels.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 0.15, 0), 0.8); this.group.add(this.wheels);
     this.fl = new THREE.Mesh(K.flame, K.fire); this.fl.position.set(0, 0.168, -0.745); this.fl.rotation.x = 0.35; this.fl.renderOrder = 6; this.fl.visible = false; this.body.add(this.fl);
     this.set(); this.far = null; this.near(1e9);
   }
   // (four wheels, a size smaller at the front. The tyres only turn so far, or they'd be through the mudguards)
-  turnWheels() { const W = this.wheels; if (!this.K || !W) return; const C = this.C, st = clamp(this.st, -0.45, 0.45); this.bars.rotation.y = -st * 1.25; let i = 0; for (const [z, w, k] of [[C.front, FRONT, 1], [C.rear, REAR, 0]]) for (const s of [-1, 1]) { _q.setFromAxisAngle(Y, (s > 0 ? Math.PI : 0) - (k ? st : 0)); _t.setFromAxisAngle(X, (s > 0 ? -1 : 1) * this.spin * (k ? REAR.r / FRONT.r : 1)); W.setMatrixAt(i++, _m.compose(_p.set(s * w.x, w.r, z), _q.multiply(_t), _s.setScalar(w.r / REAR.r))); } W.instanceMatrix.needsUpdate = true; }
+  turnWheels() { const W = this.wheels; if (!this.K || !W) return; const C = this.C, st = clamp(this.st, -0.45, 0.45); this.till.rotation.y = -st * 1.25; let i = 0; for (const [z, w, k] of [[C.front, FRONT, 1], [C.rear, REAR, 0]]) for (const s of [-1, 1]) { _q.setFromAxisAngle(Y, (s > 0 ? Math.PI : 0) - (k ? st : 0)); _t.setFromAxisAngle(X, (s > 0 ? -1 : 1) * this.spin * (k ? REAR.r / FRONT.r : 1)); W.setMatrixAt(i++, _m.compose(_p.set(s * w.x, w.r, z), _q.multiply(_t), _s.setScalar(w.r / REAR.r))); } W.instanceMatrix.needsUpdate = true; }
   // (a long way off it isn't drawn, and a fair way off it has no shadow)
   near(d) { if (!this.K) return; const on = d < SEEN, sh = d < SHADOW; if (this.group.visible !== on) this.group.visible = on; if (on && this.fresh) { this.fresh = false; this.set(); } if (this.main.castShadow !== sh) this.main.castShadow = this.top.castShadow = this.wheels.castShadow = sh; }      // (fresh: the ground under it's only known once you're near)
   // ---- drive.js: somebody's got on, and off again (or been taken off it)
@@ -73,7 +73,7 @@ export class Scooter extends Car {
   // how many times a car's flat out it'll do just now: held right over and going straight enough, it goes on climbing; ease off and it sinks back
   gear(dt, y) { this.t += dt; const hard = y > 0.82 && this.v > 9; this.T = clamp(this.T + (hard ? 0.42 : -1.3) * dt, QUICK, TOP); const k = clamp((this.T - 2) / 1, 0, 1) * (hard && this.v > 22 ? 1 : 0), F = this.fl; this.hot = (this.hot || 0) + (k - (this.hot || 0)) * Math.min(1, dt * 6); if (F.visible !== this.hot > 0.05) F.visible = this.hot > 0.05; if (F.visible) F.scale.set(0.8 + 0.3 * this.hot + 0.08 * Math.sin(this.t * 61), 0.8 + 0.3 * this.hot + 0.08 * Math.sin(this.t * 53 + 1), this.hot * (0.85 + 0.14 * Math.sin(this.t * 47) + 0.1 * Math.sin(this.t * 83 + 2)));
     if (!this.topped && this.v > 40.6) { this.topped = true; this.who.flatOut(); } return this.T; }
-  hands() { return null; }      // (a headset: it's the stick, there's no wheel to hold)
+  bars() { return null; }      // (a headset: it's the stick, there's no wheel to hold)
   speedo(mph) { if (this.K) this.K.speed(mph); }
   horn() { parp(); return true; }
   get keys() { return KEYS; }

@@ -29,6 +29,7 @@ B.solids = B.solids.filter(s => { const dx = s.x - B.x, dz = s.z - B.z, a = Math
 export class Pool {
   constructor() { this.v = 0; this.dt = 0; this.wet = false; this.g = null; this.afloat = new Set(); this.rings = null; this.list = []; this.t = 0; this.stepT = 0; this.sank = new WeakSet(); this.level = WET; }
   // how high the water is (somebody can pull the plug: xmas/extras/plug.js). null: as it always is
+  keeps(x, z) { return this.level !== WET && this.near(x, z); }      // (the plug's out: what's lying on the tiles stays there till the water's back)
   fill(y = null) { this.level = y === null ? WET : clamp(y, DEEP, WET); this.lower(); }
   lower() { const g = this.g; if (!g) return; let w = this.sheet; if (!w || !w.parent || !w.parent.parent) w = this.sheet = g.scene.getObjectByName('park: pool water') || null; if (!w || w.position.y === this.level) return; w.position.y = this.level; w.visible = this.level > DEEP + 0.012; w.updateMatrix(); w.matrixWorld.multiplyMatrices(w.parent.matrixWorld, w.matrix); }
   local(x, z) { x -= B.x; z -= B.z; _l[0] = x * C - z * N; _l[1] = x * N + z * C; return _l; }
