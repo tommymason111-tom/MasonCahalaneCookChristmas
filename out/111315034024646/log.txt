@@ -1,0 +1,1 @@
+mem-pc-tewkes-roam-house 37s 0 {"MB":45.8,"buf":175.6,"els":3956,"jsl":86,"geo":447,"tex":233,"bodies":108,"joints":0,"items":30,"nodes":2734,"ls":37,"iv":3,"prog":101}

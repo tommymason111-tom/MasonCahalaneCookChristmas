@@ -1,0 +1,66 @@
+rssp275-2 36s first ready 8.7 all in 10.7 MOST 831 at 21.6 end 681 extras 
+rssp275-2 70s second ready 5.0 all in 6.2 MOST 827 at 1.6 end 752 extras 
+rssp275-2 70s   0.0   659 anon 599 sh 21  +184 (5.2 MB) js/levels/sandybay.js 0.2, js/ragdoll.js 0.2, js/levels/tewkes_rooms.js 0.1, js/xmas/menu.js 0.1, js/xmas/main.js 0.1, js/rig.js 0.1, js/audio.js 0.1
+rssp275-2 70s   0.5   672 anon 606 sh 27  +21 (19.6 MB) things/sandybay.geo.tex 2.8, things/sandybay.lo.tex 2.4, things/both.geo.tex 1.9, things/both.lo.tex 1.7, park/park.lo.tex 1.6, surfaces/sandybay.lo.tex 1.5, park/near.sqs 1.3  BM 320x250
+rssp275-2 70s   1.0   779 anon 713 sh 28  +10 (11.0 MB) park/trees.tex 4.7, family/astc/lisa.lo.tex 1.2, family/astc/paul.lo.tex 1.0, family/astc/karen.lo.tex 1.0, family/astc/charli.lo.tex 0.9, park/far.sqs 0.8, park/shade.bin 0.5  BM 240x320 320x250 320x250 320x250 320x250 240x320 320x250 240x320
+rssp275-2 70s   1.5   827 anon 761 sh 28  +8 (4.2 MB) family/astc/sophie.lo.tex 0.8, family/astc/michael.lo.tex 0.8, family/astc/jimmy.lo.tex 0.7, family/astc/lisa.glb 0.5, family/astc/jimmy.glb 0.5, family/astc/sophie.glb 0.5, family/astc/michael.glb 0.3  BM 512x512
+rssp275-2 70s   2.0   485 anon 418 sh 28  
+rssp275-2 70s   2.5   548 anon 482 sh 28  
+rssp275-2 70s   3.0   630 anon 558 sh 34  +5 (6.2 MB) park/rest.sqs 5.1, hands/left.glb 0.5, hands/right.glb 0.5, photos/max.jpg 0.1, photos/archie.jpg 0.1  BM 2048x512
+rssp275-2 70s   3.5   647 anon 575 sh 34    BM 1024x1024 1024x1024 1024x1024 1024x1024 1024x1024 1024x1024
+rssp275-2 70s   4.0   602 anon 524 sh 40  
+rssp275-2 70s   4.5   562 anon 481 sh 43  +1 (0.1 MB) faces/tommy.png 0.1
+rssp275-2 70s   5.0   620 anon 535 sh 46  +2 (0.9 MB) hands/left.glb 0.5, hands/right.glb 0.5  BM 1024x1024 1024x1024 1024x1024 1024x1024 1024x1024 1024x1024 1024x1024 1024x1024
+rssp275-2 70s   5.5   637 anon 554 sh 44    BM 1024x1024 1024x1024 1024x1024 1024x1024 1024x1024
+rssp275-2 70s   6.0   729 anon 647 sh 44  +6 (26.0 MB) family/astc/charli.hi.tex 7.3, family/astc/paul.hi.tex 6.8, family/astc/joan.hi.tex 6.4, family/astc/sophie.hi.tex 5.5, js/xmas/dream/steal.js 0.0, js/xmas/dream/dream.js 0.0
+rssp275-2 70s   6.5   735 anon 653 sh 44  +4 (24.4 MB) family/astc/lisa.hi.tex 7.9, family/astc/karen.hi.tex 6.1, family/astc/jimmy.hi.tex 5.6, family/astc/michael.hi.tex 4.9
+rssp275-2 70s   7.0   746 anon 663 sh 45  
+rssp275-2 70s   7.5   770 anon 687 sh 45  
+rssp275-2 70s   8.0   765 anon 687 sh 45  
+rssp275-2 70s   8.5   783 anon 709 sh 45  +22 (0.1 MB) fonts/mountains.woff2 0.1, fonts/fredoka600.woff2 0.0, js/xmas/extras/popup.js 0.0, fonts/fredoka500.woff2 0.0, js/xmas/extras/extras.js 0.0, js/xmas/extras/sugar.js 0.0, js/xmas/extras/mincepie.js 0.0
+rssp275-2 70s   9.0   787 anon 714 sh 46  
+rssp275-2 70s   9.5   750 anon 678 sh 45  
+rssp275-2 70s  10.0   759 anon 699 sh 33  
+rssp275-2 70s  10.5   753 anon 693 sh 33  
+rssp275-2 70s  11.0   771 anon 711 sh 33  
+rssp275-2 70s  11.5   761 anon 701 sh 33  
+rssp275-2 70s  12.0   767 anon 708 sh 33  
+rssp275-2 70s  12.5   657 anon 598 sh 33  
+rssp275-2 70s  13.0   651 anon 591 sh 33  
+rssp275-2 70s  13.5   651 anon 591 sh 33  +1 (21.3 MB) things/both.hi.tex 21.3
+rssp275-2 70s  14.0   746 anon 687 sh 33  
+rssp275-2 70s  14.5   680 anon 621 sh 33  
+rssp275-2 70s  15.0   696 anon 636 sh 34  +1 (8.9 MB) things/cars.hi.tex 8.9
+rssp275-2 70s  15.5   697 anon 639 sh 33  
+rssp275-2 70s  16.0   745 anon 685 sh 34  +1 (29.5 MB) things/sandybay.hi.tex 29.5
+rssp275-2 70s  16.5   683 anon 625 sh 33  
+rssp275-2 70s  17.0   694 anon 636 sh 33  +3 (16.2 MB) surfaces/sandybay.hi.tex 11.4, teddy/teddy.hi.tex 3.4, surfaces/both.hi.tex 1.4
+rssp275-2 70s  17.5   720 anon 662 sh 33  
+rssp275-2 70s  18.0   721 anon 663 sh 33  +1 (23.9 MB) park/park.hi.tex 23.9
+rssp275-2 70s  18.5   752 anon 693 sh 34  
+rssp275-2 70s  19.0   734 anon 675 sh 33  
+rssp275-2 70s  19.5   760 anon 701 sh 33  +2 (1.1 MB) park/builds.tex 0.9, park/builds.sheet.tex 0.2
+rssp275-2 70s  20.0   760 anon 701 sh 33  
+rssp275-2 70s  20.5   758 anon 700 sh 33  
+rssp275-2 70s  21.0   752 anon 694 sh 33  
+rssp275-2 70s  21.5   755 anon 697 sh 33  
+rssp275-2 70s  22.0   749 anon 691 sh 33  
+rssp275-2 70s  22.5   750 anon 691 sh 33  
+rssp275-2 70s  23.0   750 anon 692 sh 33  
+rssp275-2 70s  23.5   750 anon 692 sh 33  
+rssp275-2 70s  24.0   751 anon 693 sh 33  
+rssp275-2 70s  24.5   751 anon 692 sh 33  
+rssp275-2 70s  25.0   751 anon 693 sh 33  
+rssp275-2 70s  25.5   749 anon 691 sh 33  
+rssp275-2 70s  26.0   749 anon 691 sh 33  
+rssp275-2 70s  26.5   750 anon 692 sh 33  
+rssp275-2 70s  27.0   750 anon 692 sh 33  
+rssp275-2 70s  27.5   750 anon 692 sh 33  
+rssp275-2 70s  28.0   750 anon 692 sh 33  
+rssp275-2 70s  28.5   750 anon 692 sh 33  
+rssp275-2 70s  29.0   750 anon 692 sh 33  
+rssp275-2 70s  29.5   752 anon 694 sh 33  
+rssp275-2 70s  30.0   752 anon 694 sh 33  
+rssp275-2 70s  30.5   752 anon 694 sh 33  
+rssp275-2 70s  31.0   752 anon 694 sh 33  
+rssp275-2 70s PROBLEMS 1 warning sharper: strips could not be checked
