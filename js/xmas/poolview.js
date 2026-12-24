@@ -11,12 +11,13 @@ import { WHITE, HA, HB, HEAD } from '../levels/clubballs.js';
 import { speed } from './poolshot.js';
 import { KEYS, mine } from './hud.js';
 
+// (all of it's under the game's own words, its pause button and its menus: #hud is 20)
 const V = () => new THREE.Vector3(), _p = V(), _l = V(), _u = V(), _a = V(), _d = V(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _m = new THREE.Matrix4(), BED = POOL.bed, clamp = THREE.MathUtils.clamp;
-const CSS = `#pool-ui{position:fixed;inset:0;z-index:23;touch-action:none;font-family:var(--fb,sans-serif);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}#pool-ui[hidden],#pool-ui [hidden],#pool-go[hidden]{display:none!important}
+const CSS = `#pool-ui{position:fixed;inset:0;z-index:19;touch-action:none;font-family:var(--fb,sans-serif);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}#pool-ui[hidden],#pool-ui [hidden],#pool-go[hidden]{display:none!important}
 body.ui-pool #touch>*:not(#hint){visibility:hidden!important;pointer-events:none!important}body.ui-pool #hud-obj{display:none}
 #pool-ui button,#pool-go{font:900 14px/1 var(--fh,sans-serif);letter-spacing:.03em;color:#fff7e6;background:linear-gradient(#1c6b42,#0f4429);border:2px solid #e8c475;border-radius:999px;box-shadow:0 4px 14px rgba(0,0,0,.4);padding:0 18px;height:46px;cursor:pointer;touch-action:manipulation}
 #pool-ui button:active,#pool-go:active{transform:scale(.96)}
-#pool-go{position:fixed;left:50%;transform:translateX(-50%);bottom:max(268px,calc(env(safe-area-inset-bottom) + 258px));z-index:22;height:52px;font-size:17px;padding:0 26px}#pool-go:active{transform:translateX(-50%) scale(.96)}body.keys #pool-go{bottom:96px!important}
+#pool-go{position:fixed;left:50%;transform:translateX(-50%);bottom:max(268px,calc(env(safe-area-inset-bottom) + 258px));z-index:19;height:52px;font-size:17px;padding:0 26px}#pool-go:active{transform:translateX(-50%) scale(.96)}body.keys #pool-go{bottom:96px!important}
 #pool-back{position:absolute;left:max(14px,env(safe-area-inset-left));top:max(14px,calc(env(safe-area-inset-top) + 8px))}#pool-top{position:absolute;left:max(14px,env(safe-area-inset-left));bottom:max(32px,calc(env(safe-area-inset-bottom) + 24px))}@media (orientation:landscape){#pool-top{bottom:auto;top:max(70px,calc(env(safe-area-inset-top) + 64px))}#pool-go{bottom:max(76px,calc(env(safe-area-inset-bottom) + 66px))}}
 #pool-pow{position:absolute;right:max(16px,calc(env(safe-area-inset-right) + 10px));top:50%;transform:translateY(-46%);width:58px;height:min(46vh,340px);border-radius:29px;border:2px solid #e8c475;background:linear-gradient(rgba(16,22,30,.72),rgba(16,22,30,.86));box-shadow:0 4px 16px rgba(0,0,0,.4);touch-action:none;cursor:grab}
 #pool-pow i{position:absolute;left:7px;right:7px;top:7px;height:calc((100% - 14px)*var(--k,0));border-radius:22px;background:linear-gradient(#43d36b,#ffd400 55%,#ff3b30);background-size:100% calc(var(--h,300px));min-height:0}
@@ -82,7 +83,7 @@ export class PoolView {
   // ---- every picture
   update(dt) {
     const T = this.T, S = this.S, p = this.p, on = this.on; if (!on) { this.button(T.d < 0.95 && !p.menuLock && !p.drive && !p.seat && T.balls.visible && T.cue.mode !== 'shot' && (!S.g.bar || !S.g.bar.M) && !document.body.classList.contains('ui-drive')); return; }
-    if (T.d > 3 || p.drive || p.stunned) { this.show(false); return; } p.flatMove.x = p.flatMove.z = 0; if (p.flatGrip && p.flatGrip.visible) p.flatGrip.visible = false; if (this.sayT > 0 && (this.sayT -= dt) <= 0) this.E.say.classList.add('off');
+    S.local(p.rig.position, _a); if (T.d > 3 || Math.abs(_a.x) > HA + 4 || Math.abs(_a.z) > HB + 4 || p.drive || p.stunned) { this.show(false); return; } p.flatMove.x = p.flatMove.z = 0; if (p.flatGrip && p.flatGrip.visible) p.flatGrip.visible = false; if (this.sayT > 0 && (this.sayT -= dt) <= 0) this.E.say.classList.add('off');
     const my = S.mine, c = T.cue, pull = innerHeight > innerWidth ? 0.3 : 0.2; if (this.E.pow.hidden === my) { this.E.pow.hidden = this.E.spin.hidden = !my; if (!my) this.E.shade.hidden = true; }
     if (my && this.fresh) { this.fresh = false; S.suggest(); this.raw = S.yaw; this.setSpin(0, 0); this.setPow(0); if (T.inHand && !this.toldW) { this.toldW = true; this.say('The white\'s yours to put down: drag it, behind the line', 6); } }
     if (my) {

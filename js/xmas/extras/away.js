@@ -58,8 +58,8 @@ export class Away {
   undo(fn) { this.log.push(fn); }
   leave(P) {
     const g = this.g, p = g.player, R = g.room, S = g.scene, I = g.items, L = g.loose, X = this.x = P.x, Z = this.z = P.z; this.empty(); this.log = [];
-    // (whatever they were all in the middle of at home is over first: a food fight, a party, squeezing in for a picture)
-    if (g.fight) g.fight.stop(true); for (const n of ['party', 'selfie']) { const it = this.E.by[n]; if (it && this.E.on.has(it)) this.E.stop(it); }
+    // (whatever they were all in the middle of at home is over first: a food fight, a party, squeezing in for a picture, being wrapped up)
+    if (g.fight) g.fight.stop(true); for (const n of ['party', 'selfie']) { const it = this.E.by[n]; if (it && this.E.on.has(it)) this.E.stop(it); } { const w = this.E.by.wrap; if (w && w.held) { w.letGo(true); for (const p of [...w.on]) w.unbox(p, true); } }
     this.was = { x: p.head.x, z: p.head.z, rot: p.rig.rotation.y, yaw: p.flatYaw, pitch: p.flatPitch };
     this.folk = g.cast.map(c => { const q = c.rag.mode === 'anim' ? c.rag.root : c.pos, L = c.life, s = c.seated && !c.down && c.rag.mode === 'anim' ? (L && L.seat) || c.glide || q : null; return s ? { c, x: s.x, z: s.z, yaw: s.yaw ?? c.rag.yaw, sat: true, life: L, left: L && g.life ? L.until - g.life.t : 0, active: c.active, next: c.nextMove, on: c._seat } : { c, x: q.x, z: q.z, yaw: c.rag.yaw }; });      // (sat down: which seat, and how much longer they'd have stopped there)
     const td = g.teddy; this.dog = td ? { x: td.x, z: td.z, yaw: td.yaw } : null; this.hides();

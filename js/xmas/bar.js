@@ -18,15 +18,15 @@ const NICE = { joan: ['Ooh, is that for me? You are good.', "That's lovely, darl
 const pick = (L) => L[Math.floor(Math.random() * L.length)];
 
 export class Bar {
-  constructor(g) { this.g = g; this.kit = this.ui = this.M = this.pumps = null; this.state = 'away'; this.gen = 0; this.done = []; this.shop = []; this.due = 0; this.awayT = 0; this.cardT = 0; this.near = false; this.giving = null; this.giveT = 0; }
+  constructor(g) { this.g = g; this.kit = this.ui = this.M = this.pumps = this.more = null; this.state = 'away'; this.gen = 0; this.done = []; this.shop = []; this.due = 0; this.awayT = 0; this.cardT = 0; this.near = false; this.giving = null; this.giveT = 0; }
   get club() { const P = this.g.room.park; return P && P.club; }
   // come up to it: everything, a bit at a time
   async build() {
     this.state = 'making'; const gen = ++this.gen, step = async () => { await breather(); if (gen !== this.gen || this.dead) throw null; }; let kit = null, ui = null;
-    try { const [S, N, K, T] = await Promise.all([import('./bar_set.js'), import('./bar_menu.js'), import('./bar_make.js'), import('./bar_pint.js')]); await step(); this.Make = K.Make; kit = this.kit = new S.Kit(this.g); this.g.scene.add(kit.root); kit.root.visible = false; await kit.build(step); ui = this.ui = new N.Ui(this); await ui.build(step); await this.stock(step); const T0 = new T.Pumps(this); this.pumps = T0; await T0.build(step); kit.root.visible = true; if (this.club && this.club.work) this.club.work(false); this.state = 'here'; }
+    try { const [S, N, K, T, X] = await Promise.all([import('./bar_set.js'), import('./bar_menu.js'), import('./bar_make.js'), import('./bar_pint.js'), import('./bar_more.js')]); await step(); this.Make = K.Make; kit = this.kit = new S.Kit(this.g); this.g.scene.add(kit.root); kit.root.visible = false; await kit.build(step); ui = this.ui = new N.Ui(this); await ui.build(step); await this.stock(step); const T0 = new T.Pumps(this); this.pumps = T0; await T0.build(step); const X0 = new X.More(T0); await X0.build(step); this.more = X0; kit.root.visible = true; if (this.club && this.club.work) this.club.work(false); this.state = 'here'; }
     catch (e) { if (e) console.warn('the bar', e); if (kit && this.kit === kit || !e) this.drop(); if (e && !this.dead) this.state = 'broken'; }
   }
-  drop() { this.gen++; if (this.M) { this.M.quit(null); this.M = null; } if (this.pumps) { this.pumps.dispose(); this.pumps = null; } for (const s of this.shop) { const it = s.it; if (it && !it.dead && !it.heldBy && it.remoteOwner === 'bar') this.g.items.remove(it); } this.shop = []; for (const D of this.done.splice(0)) this.gone(D); if (this.ui) this.ui.dispose(); if (this.kit) this.kit.dispose(); this.ui = this.kit = null; if (this.club && this.club.work) this.club.work(true); this.state = 'away'; }
+  drop() { this.gen++; if (this.M) { this.M.quit(null); this.M = null; } if (this.pumps) { this.pumps.dispose(); this.pumps = this.more = null; } for (const s of this.shop) { const it = s.it; if (it && !it.dead && !it.heldBy && it.remoteOwner === 'bar') this.g.items.remove(it); } this.shop = []; for (const D of this.done.splice(0)) this.gone(D); if (this.ui) this.ui.dispose(); if (this.kit) this.kit.dispose(); this.ui = this.kit = null; if (this.club && this.club.work) this.club.work(true); this.state = 'away'; }
   dispose() { this.dead = true; if (this.kit || this.ui) this.drop(); this.gen++; }
 
   update(dt) {
@@ -34,7 +34,7 @@ export class Bar {
     if ((this.due -= dt) <= 0) { this.due = 0.3; [_p.x, _p.z] = clubLocal(p.head.x, p.head.z); this.d = gap(_p.x, _p.z); this.near = this.d < 2.3 && !p.drive && _p.x < CLUB.room.x1; }
     if (this.state === 'away') { if (this.d < IN && !p.drive && (club.near !== false || this.d < 6)) this.build(); return; } if (this.state !== 'here') return;
     if (this.d > OUT && !this.M && !this.done.some(D => D.it.heldBy)) { this.awayT += dt; if (this.awayT > 4) { this.awayT = 0; this.drop(); return; } } else this.awayT = 0;
-    this.kit.update(dt); if (this.M) this.M.update(dt); if (!this.kit) return; this.cold(dt); this.pumps.update(dt); if (this.done.length) this.mine(dt); if (this.cardT > 0 && (this.cardT -= dt) <= 0 && !this.M && !this.pumps.M) this.ui.card(null); this.ui.update(dt, this.M || this.pumps.M || (this.cardT > 0 ? this.last : null), this.near);
+    this.kit.update(dt); if (this.M) this.M.update(dt); if (!this.kit) return; this.cold(dt); this.pumps.update(dt); this.more.update(dt); if (this.done.length) this.mine(dt); if (this.cardT > 0 && (this.cardT -= dt) <= 0 && !this.M && !this.pumps.M) this.ui.card(null); this.ui.update(dt, this.M || this.pumps.M || (this.cardT > 0 ? this.last : null), this.near);
   }
   // ---------------------------------------------------------------- the menu
   pick(R) { if (this.state !== 'here') return; this.cardT = 0; this.pumps.away(); if (this.M) this.M.quit(null); this.M = null; const p = this.g.player; if (this.g.loose && this.g.loose.held) this.g.loose.drop(); this.M = new this.Make(this, R); this.g.sfx('ding', null, 0.6); if (p.flatHolder && p.flatHolder.held && !p.flatHolder.held.bar) p.flatDrop(); }
