@@ -1,0 +1,69 @@
+// THE ARMOURED VAN (five stars): big, black and boxy (tools/dream/heat.py), and it means it. It's one of the police's cars (cops_car.js) in all but what it looks like and what it weighs, so cops.js
+// sends it after you, stops it and starts it as it does the others: once you're stopped, two of them are out of the BACK of it, through its own two doors.
+//
+//   HEAVY     four or five tons: into you, and it's you that goes. crash.js has the weights; clash() here is its own way of meeting your car
+//   TOUGH     guns do next to nothing; three rockets. Then it's smoke and a bang like any of them
+//   DRAWN     near: all of it in one (its wheels and doors move by themselves in it), its lights, their glow. Further off: one plain shape
+import * as THREE from 'three';
+import { CopCar, Way } from './cops_car.js';
+import { CarSound, noise } from './cops_sound.js';
+import { noise as low } from './heat_sound.js';
+import { pace } from './heat_kit.js';
+
+const C5 = { L: 6.05, W: 2.2, H: 2.5, front: 1.86, rear: -1.72, track: 0.93, r: 0.47, kg: 4800, seats: [[-0.5, -1.7], [0.5, -1.7]], hinge: [0.82, -2.93] }, HP = 17, FAR = 34, clamp = THREE.MathUtils.clamp;
+const _v = new THREE.Vector3(), _p = new THREE.Vector3(), _n = new THREE.Vector3(), _b = new THREE.Box3(), _hit = new THREE.Vector3(), _inv = new THREE.Matrix4(), _ray = new THREE.Ray(), SA = { ux: 0, uz: 0, w: 0 }, SB = { ux: 0, uz: 0, w: 0 };
+
+class Van extends CopCar {
+  // (not by way of CopCar's own making, which would build a police car: all its driving, and none of its shapes)
+  static async make(C, kit, scene) { const v = Object.create(Van.prototype), K = C.kit; Object.assign(v, { C: C5, all: C, i: 1, big: true, crew: [], on: false, way: new Way(), aim: { x: 0, z: 0 }, snd: new CarSound(), isCar: true, pos: new THREE.Vector3(), name: 'the armoured van', doorsAt: null, doorsTo: [0, 0], ajar: [0, 0], paint: kit, wheels: { material: null }, shut: { material: null }, apart: { children: [] }, hinges: [] });
+    const G = v.group = new THREE.Group(); G.name = 'armoured van'; G.userData.live = true; G.visible = false; const body = v.body = new THREE.Group(); G.add(body); const m = v.near = await kit.rig(['van', 'van-door', 'van-door-2', 'van-wheel', 'van-wheel', 'van-wheel', 'van-wheel'], 4.4); if (!m) return null; m.castShadow = true; m.boundingSphere.center.set(0, 1.3, 0); G.add(m); v.shell = m.bones[0]; v.leaves = [m.bones[1], m.bones[2]]; v.rims = m.bones.slice(3); v.leaves.forEach((b, i) => { b.position.set((i ? 1 : -1) * C5.hinge[0], 0, C5.hinge[1]); v.shell.add(b); }); v.farM = new THREE.Mesh(kit.shape('van-far'), kit.mat); v.farM.userData.live = true; v.farM.raycast = () => {}; v.farM.visible = false; G.add(v.farM); await pace();
+    // (its lights: the same paint as theirs, over its own bar, the two little ones in its grille, and the headlamps by turns)
+    const bit = (w, h, d, x, y, z, c, L) => { const g = new THREE.BoxGeometry(w, h, d).translate(x, y, z), n = g.attributes.position.count; for (let i = 0; i < n; i++) L.c.push(...c); const b = L.p.length / 3; L.p.push(...g.attributes.position.array); for (const i of g.index.array) L.i.push(i + b); g.dispose(); }, blue = [0.05, 0.22, 1], white = [0.9, 0.9, 1];
+    v.lampG = []; v.lamps = [1, -1].map(s => { const L = { p: [], c: [], i: [] }; bit(0.51, 0.11, 0.31, s * 0.4615, 2.475, 0.92, blue, L); bit(0.16, 0.055, 0.05, s * 0.30, 0.795, 2.92, blue, L); bit(0.17, 0.17, 0.04, -s * 0.72, 1.05, 2.905, white, L); bit(0.12, 0.10, 0.05, s * 0.965, 1.72, -2.96, blue, L); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(L.p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(L.c, 3)); g.setIndex(L.i); g.userData.keep = true; v.lampG.push(g); const o = new THREE.Mesh(g, K.lit); o.renderOrder = 5; o.visible = false; o.raycast = () => {}; o.userData.live = true; body.add(o); return o; }); v.glow = new THREE.Sprite(K.glow); v.glow.renderOrder = 6; v.glow.raycast = () => {}; body.add(v.glow); await kit.warm(G, C.d.o.camera, scene); if (kit.dead) return null; scene.add(G); return v; }
+  put(x, z, ry, v = 0) { this.doorsAt = [0, 0]; super.put(x, z, ry, v); this.doorsAt = null; this.doorsTo[0] = this.doorsTo[1] = this.ajar[0] = this.ajar[1] = 0; this.hp = HP; this.sideT = 0; this.near.material = this.farM.material = this.paint.mat; this.isNear = false; this.close = null; }
+  off() { this.on = false; this.group.visible = false; this.crew.length = 0; this.snd.stop(); }
+  // (its people get out of the back: where a police car's two are put down by its front doors, these are down behind it. There's no seeing in, so nobody's drawn till they're out)
+  spot(x, z, out) { if (Math.abs(x) === 1.42 && z === -0.05) { x = Math.sign(x) * 0.52; z = -C5.L / 2 - 1.0; } else if (Math.abs(x) === 0.39 && z === -0.06) { x = Math.sign(x) * 0.42; z = -2.1; } return super.spot(x, z, out); }
+  drive(dt, g) { if (g) g.v = Math.min(g.v, 20); super.drive(dt, g); }
+  draw(dt, head) { this.stand(dt); const d = Math.hypot(this.x - head.x, this.z - head.z), near = this.close ? d < FAR + 3 : d < FAR; if (this.close !== near) { this.close = near; this.near.visible = near; this.farM.visible = !near; } 
+    for (const i of [0, 1]) { const to = this.doorsTo[0] || this.doorsTo[1] ? 1 : 0, was = this.ajar[i]; if (was !== to) { const q = dt * 3; this.ajar[i] = Math.abs(to - was) < q ? to : was + Math.sign(to - was) * q; if (this.ajar[i] === to && near && !i) noise('door', this.pos, 1.1); } this.leaves[i].rotation.y = (i ? -1 : 1) * 1.75 * this.ajar[i]; }
+    if (near) { this.shell.rotation.copy(this.body.rotation); let i = 0; for (const z of [C5.front, C5.rear]) for (const s of [-1, 1]) { const b = this.rims[i++]; b.position.set(s * C5.track, C5.r, z); b.rotation.set(s > 0 ? -this.spin : this.spin, (s > 0 ? Math.PI : 0) + (z > 0 ? -this.st : 0), 0, 'YXZ'); } } else this.farM.rotation.copy(this.body.rotation);
+    this.blink = (this.blink + dt * 1.75) % 1; const u = this.blink * 2, half = u < 1 ? 0 : 1, f = (u % 1) * 10, lit = this.blues && (f < 1.5 || (f > 2.7 && f < 4.2) || (f > 5.4 && f < 6.9)); this.lamps[0].visible = lit && half === 0; this.lamps[1].visible = lit && half === 1; this.glow.visible = lit; if (lit) { this.glow.position.set((half ? -1 : 1) * 0.46, 2.53, 0.92); const k = 1.3 + Math.min(1.8, d * 0.02); this.glow.scale.set(k, k, 1); }
+    if (!this.crew.some(o => o.mode === 'car') && this.mode === 'drive' && Math.abs(this.v) < 0.5) this.up = Math.max(this.up, 0.021); }      // (up on its springs with nobody in it. steal_police.js: a thing that's off the ground isn't one you can get in, and this one's locked)
+  ray(ray, max) { const g = this.group; if (_v.subVectors(this.pos, ray.origin).lengthSq() > (max + 4.5) ** 2) return null; g.updateMatrixWorld(); _inv.copy(g.matrixWorld).invert(); _ray.copy(ray).applyMatrix4(_inv); let best = Infinity, n = null; for (const [y0, y1, w, z0, z1] of [[0.35, 1.45, 1.1, -3.02, 3.02], [1.45, 2.52, 1.0, -2.92, 1.35]]) { _b.min.set(-w, y0, z0); _b.max.set(w, y1, z1); const h = _ray.intersectBox(_b, _hit); if (!h) continue; const d = h.distanceTo(_ray.origin); if (d < best && d <= max) { best = d; const e = 1e-3; n = Math.abs(h.x - w) < e ? [1, 0, 0] : Math.abs(h.x + w) < e ? [-1, 0, 0] : Math.abs(h.y - y1) < e ? [0, 1, 0] : Math.abs(h.y - y0) < e ? [0, -1, 0] : h.z > 0 ? [0, 0, 1] : [0, 0, -1]; } }
+    if (!n) return null; return { d: best, point: ray.origin.clone().addScaledVector(ray.direction, best), normal: new THREE.Vector3(...n).transformDirection(g.matrixWorld), who: this, part: 'car' }; }
+  hit(o) { const k = o.kind === 'bullet' ? 0.3 : o.kind === 'bounce' ? 0.45 : 0.8, hop = this.hop; super.hit({ ...o, power: (o.power ?? 1) * k }); if (o.kind !== 'bullet' && this.hop > hop) { this.hop = Math.min(this.hop, 1.7); this.pw *= 0.4; } }
+  ail(dt, fx) { const was = this.mode, bang = super.ail(dt, fx); if (bang && was === 'dying') { this.near.material = this.farM.material = this.paint.soot; if (fx && fx.boom) fx.boom(this.pos, 5); } return bang; }
+  dispose() { this.off(); this.group.removeFromParent(); for (const g of this.lampG) g.dispose(); }
+}
+
+export default class Vans {
+  constructor(heat) { this.heat = heat; this.d = heat.d; this.A = heat.cops; this.wait = 0; this.v = null; }
+  async ready() { this.v = await Van.make(this.A, this.heat.kit, this.d.g.scene); }
+  start() { this.clear(); this.wait = 1; this.told = false; this.ramT = 0; this.sh = null; }
+  stop() { this.clear(); }
+  clear() { const v = this.v, L = this.A && this.A.cars; if (!v) return; if (v.on) v.off(); const k = L ? L.indexOf(v) : -1; if (k >= 0) L.splice(k, 1); }
+  dispose() { this.stop(); if (this.v) this.v.dispose(); this.v = null; }
+  update(dt) { const d = this.d, A = this.A, v = this.v; if (!v) return; const listed = A.cars.includes(v);
+    if (!v.on) { if (listed) { this.clear(); this.wait = 30; } if (d.on && d.stars >= 5 && !d.lost && (this.wait -= dt) <= 0) this.send(); return; }
+    // (they've lost you, or it's not that bad any more: off it goes, once you can't see it)
+    if (d.on && (d.stars < 4 || d.lost) && A.hidden(v.x, v.z)) { this.hideT = (this.hideT || 0) + dt; if (this.hideT > 3) { for (const c of A.cops) if (c.car === v) c.off(); this.clear(); this.wait = 6; return; } } else this.hideT = 0;
+    if (v.mode === 'drive' && v.crew.length) v.siren = v.siren && !A.lost; this.clash(dt); }
+  // from round a corner, like the rest of them, with two in the back
+  send() { const A = this.A, v = this.v, crew = A.cops.filter(c => !c.on); A.sendT = Math.max(A.sendT, 1.5); if (crew.length < 2) { this.wait = 0.5; return; } if (!A.spawn(95)) { if (!A.sp.n) this.wait = 1; return; } const p = A.sp; v.x = p.x; v.z = p.z; if (v.into(p.x, p.z, p.a) > 0.05) { this.wait = 0.2; return; } v.put(p.x, p.z, p.a, 8); for (let s = 0; s < 2; s++) { crew[s].sitIn(v, s); v.crew.push(crew[s]); } v.role = 0; v.ry0 = v.ry; A.cars.push(v); this.heat.say(this.told ? '🚨 The big van’s back!' : '🚨 They’ve sent the BIG van! Mind out for it', this.told ? 2.5 : 4); this.told = true; }
+
+  // the shove itself, spread over a sixth of a second: a great big push and not a jump. You're carried off sideways with your tyres letting go, and in the headset you're hardly turned at all
+  carry(me, K, dt) { const h = this.sh, m = 1280, xr = K.xr(), q = Math.min(dt, h.t) / 0.16, M = K.load(me, SA), w = xr ? 0.3 : 1.5, was = M.w; K.push(M, m, m * 1.75, h.x * q, h.z * q, h.rx, h.rz, xr ? 0.12 : 0.9); if (Math.abs(M.w) > w) M.w = Math.abs(was) > w ? was : clamp(M.w, -w, w); K.save(me, M); me.slip = 0.5; if ((h.t -= dt) <= 0) this.sh = null; }
+  // it and your car. Whichever way they meet, what each one weighs settles who goes where
+  clash(dt) { const A = this.A, c = this.v, D = A.driving, me = D.now, K = D.crash; this.ramT -= dt; if (!me || !A.live || me.ride) { this.sh = null; return; } if (this.sh) this.carry(me, K, dt); if (c.up > 0.8) return; const dx = c.x - me.x, dz = c.z - me.z; if (dx * dx + dz * dz > 32) return; const s = Math.sin(me.ry), k = Math.cos(me.ry), S = Math.sin(c.ry), Q = Math.cos(c.ry), hw = me.C.W / 2, hl = me.C.L / 2, HW = C5.W / 2, HL = C5.L / 2; let least = Infinity, nx = 0, nz = 0;
+    for (const [ax, az] of [[k, -s], [s, k], [Q, -S], [S, Q]]) { const p = dx * ax + dz * az, r = hw * Math.abs(k * ax - s * az) + hl * Math.abs(s * ax + k * az) + HW * Math.abs(Q * ax - S * az) + HL * Math.abs(S * ax + Q * az) - Math.abs(p); if (r <= 0) return; if (r < least) { least = r; const g = Math.sign(p) || 1; nx = ax * g; nz = az * g; } } c.shove = 0.35;
+    // (apart: yours is what's moved, unless there's something solid behind you)
+    { let q = Math.min(least, 1.2 * dt), x = me.x - nx * q, z = me.z - nz * q, r = least; if (D.into(me, x, z, me.ry) < 0.03) { me.x = x; me.z = z; r -= q; } if (r > 0.001) { const X = c.x + nx * r, Z = c.z + nz * r; if (c.into(X, Z, c.ry) < Math.max(0.05, c.into(c.x, c.z, c.ry))) { c.x = X; c.z = Z; } else { q = Math.min(0.08, r); if (D.into(me, me.x - nx * q, me.z - nz * q, me.ry) < 0.08) { me.x -= nx * q; me.z -= nz * q; } } } }
+    // where they touch: the spot on yours nearest it and the spot on it nearest yours, half way
+    const near = (ox, oz, si, co, w, l, tx, tz, out) => { const X = tx - ox, Z = tz - oz, lx = clamp(X * co - Z * si, -w, w), lz = clamp(X * si + Z * co, -l, l); out.x = ox + lx * co + lz * si; out.z = oz - lx * si + lz * co; return out; }; near(me.x, me.z, s, k, hw, hl, c.x, c.z, _v); near(c.x, c.z, S, Q, HW, HL, _v.x, _v.z, _p); const px = (_v.x + _p.x) / 2, pz = (_v.z + _p.z) / 2, M = K.load(me, SA), V = K.load(c, SB), m1 = 1280, m2 = C5.kg, I1 = m1 * 1.75, I2 = m2 * 2.6, rx = px - me.x, rz = pz - me.z, qx = px - c.x, qz = pz - c.z, rel = (M.ux + M.w * rz - V.ux - V.w * qz) * nx + (M.uz - M.w * rx - V.uz + V.w * qx) * nz; if (rel <= 0) return;
+    const ra = rz * nx - rx * nz, qa = qz * nx - qx * nz, hit = rel > 1.4 && this.ramT <= 0, xr = K.xr(), J = rel * (hit ? 1.5 : 1.03) / (1 / m1 + 1 / m2 + ra * ra / I1 + qa * qa / I2); K.push(V, m2, I2, nx * J, nz * J, qx, qz, 1); K.save(c, V); c.coolT = Math.max(c.coolT, 0.7);
+    if (!hit) { if (this.sh) return; K.push(M, m1, I1, -nx * J, -nz * J, rx, rz, xr ? 0.12 : 0.8); const w = xr ? 0.3 : 1.5; M.w = clamp(M.w, -w, w); K.save(me, M); return; }      // (only leant on)
+    // (never less than a good push, and never so much that it'd be sickening)
+    const j = clamp(J, 2.6 * m1, (xr ? 5 : 8) * m1); this.sh = { x: -nx * j, z: -nz * j, rx, rz, t: 0.16 }; if (this.d.wreck) this.d.wreck.knock(j / m1);
+    this.ramT = 0.45; D.bump(rel * 0.7); _v.set(px, me.y + 0.8, pz); noise('crunch', _v, 0.8 + rel * 0.08); low('fwump', _v, 0.5 + rel * 0.06); if (A.fx && A.fx.sparks) A.fx.sparks(_v, _n.set(-nx, 0.4, -nz), 10); const w = -(S * c.v * nx + Q * c.v * nz); if (w > 2 && !A.kind()) this.d.hurt(Math.min(0.08, w * 0.011), c.pos.clone()); }
+}
