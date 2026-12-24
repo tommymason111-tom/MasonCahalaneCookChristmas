@@ -2,3 +2,9 @@ k_barph 13s by it {"st":"here","near":true,"act":"🍸 MAKE A DRINK","cls":"menu
 k_barph 18s pressed {"st":"here","near":true,"act":"🍸 MAKE A DRINK","cls":"","card":null,"M":null,"menu":true}
 k_barph 19s chosen {"st":"here","near":true,"act":"4 steps away","cls":"far","card":"Come round behind the bar","M":"espressomartini","menu":false}
 k_barph 20s behind {"st":"here","near":true,"act":"PICK IT UP","cls":"","card":"Get a cocktail glass","M":"espressomartini","menu":false}
+k_barph 22s got it {"st":"here","near":true,"act":"PUT IT DOWN","cls":"","card":"Stand it on the black mat","M":"espressomartini","menu":false}
+k_barph 25s shaking {"st":"here","near":true,"act":"SHAKE!","cls":"big","card":"SHAKE IT!","M":"espressomartini","menu":false}
+k_barph 28s shaken {"st":"here","near":true,"act":"POUR IT OUT","cls":"","card":"Pour it into the glass","M":"espressomartini","menu":false}
+k_barph 29s made {"st":"here","near":true,"act":"PICK IT UP","cls":"","card":"Shaken, strained, and three beans on top for luck.","M":null,"menu":false}
+k_barph 31s put away {"st":"here","near":true,"act":"🍸 MAKE A DRINK","cls":"menu","card":null,"M":null,"menu":false}
+k_barph 31s PROBLEMS 1 warning sharper: strips could not be checked
