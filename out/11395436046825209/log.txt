@@ -1,0 +1,3 @@
+xv 24s in
+xv 32s pick {"errs":[],"got":[["right","squeeze",null,"food",true],["right","trigger",null,"food",true],["left","squeeze",null,"food",true],["left","trigger",null,"food",true],["right","squeeze","the remote","Nan's remote",true]],"loaded":"sugar party globe wardrobe telly cheats suitcase selfie statues scooter plug","things":"party:object wardrobe:function suitcase:function","food":3,"pass":true}
+xv 32s PROBLEMS 1 warning sharper: strips could not be checked
