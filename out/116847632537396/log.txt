@@ -1,0 +1,3 @@
+ck-sty-vr3 26s in
+ck-sty-vr3 44s {"phase":"on","stage":"collect"}
+ck-sty-vr3 48s {"stage":"run","in":8,"up":true,"risen":true,"w":0}
