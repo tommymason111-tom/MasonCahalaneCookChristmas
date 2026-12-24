@@ -28,8 +28,8 @@ export default class Statues {
     this.t += this.going ? dt : 0; if ((this.wait -= dt) > 0) return; const step = 0.12 - this.wait; this.wait = 0.12;
     if (this.E.calm) return; const d = this.off2();
     if (!this.going) { if (d > NEAR) { this.wait = 0.7; return; } } else if (!this.homing && (this.t > LASTS || d > NEAR + 15)) this.homing = true;
-    this.look(); let back = 0, out = 0;
-    for (const a of this.all) { if (this.sees(a)) { a.seen += step; a.away = 0; if (a.steps && a.seen > 0.45) back++; } else a.away += step; if (a.out) out++; }
+    const R = this.g.room, h = this.g.player.head, inn = !!(R.indoors && R.indoors(h.x, h.z)); this.look(); let back = 0, out = 0;      // (inn: from in the house the walls are in the way, whichever way you face: you've not looked at them)
+    for (const a of this.all) { if (this.sees(a)) { if (!inn) a.seen += step; a.away = 0; if (a.steps && !inn && a.seen > 0.45) back++; } else a.away += step; if (a.out) out++; }
     if (this.homing) { if (!out) { let n = 0; for (const a of this.all) if (a.seen > 0.6) n++; if (n > 4 || d > NEAR || (this.after += step) > 20) this.end(n > 4 && this.told); return; } if (!this.todo.length) for (const a of this.all) if (a.out && a.away > 0.6 && !this.sees(a, a.s.x, a.s.z)) this.todo.push(a); return; }
     // (they've been seen to have moved)
     if (this.going && !this.told && back >= 3) { this.told = true; this.E.tell('🗿', 'Did those statues just move?', "They only do it when you're not looking...", 4.5); }
