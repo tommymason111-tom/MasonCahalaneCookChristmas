@@ -1,5 +1,0 @@
-SMseats2 27s kind 2 joan: down: 301.8mm@3 skirt4_4, 174.4mm@16 skirt9_3, 148.4mm@17 skirt9_3 | sat: 7.1mm@237 2, 7.1mm@284 33, 6.8mm@283 33 | up: 405.5mm@5 skirt5_4, 371.6mm@6 skirt6_4, 254.2mm@3 skirt3_3
-SMseats2 28s kind 2 lisa: down: 643.7mm@3 skirt7_4, 508.2mm@4 skirt8_4, 227.0mm@13 skirt8_4 | sat: 2.5mm@69 2, 2.0mm@226 2, 1.4mm@139 2 | up: 473.4mm@5 skirt7_4, 450.8mm@6 skirt7_4, 270.2mm@13 44
-SMseats2 30s kind 2 paul: down: 36.7mm@3 39, 22.2mm@4 33, 20.0mm@18 toesL | sat: 4.5mm@42 2, 3.0mm@43 2, 2.4mm@53 2 | up: 178.3mm@13 toesR, 173.3mm@12 toesR, 115.1mm@1 toesL
-SMseats2 31s kind 2 jimmy: down: 22.4mm@3 39, 13.2mm@28 2, 11.8mm@4 33 | sat: 6.7mm@223 24, 6.4mm@211 24, 6.4mm@212 24 | up: 243.1mm@12 ankleL2, 242.6mm@13 ankleL2, 102.9mm@70 toesL
-SMseats2 31s PROBLEMS 1 warning sharper: strips could not be checked
