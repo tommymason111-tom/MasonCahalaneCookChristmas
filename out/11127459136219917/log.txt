@@ -1,0 +1,12 @@
+MISC 13s fight 1 [5,"on","charli:throw,lisa:hide,sophie:hide,jimmy:throw",5]
+MISC 14s played again {"phase":null,"F":0,"air":0,"held":0,"thr":0,"bad":"","off":"","obj":"","bits":0}
+MISC 17s fight 2 [5,"on","paul:hide,charli:reach,sophie:throw,lisa:reach",5]
+MISC 17s in a car {"phase":null,"F":0,"air":0,"held":0,"thr":0,"bad":"","off":"","obj":"","bits":0}
+MISC 18s fight 3 [5,"on","lisa:hide,paul:throw,sophie:hide,charli:reach",5]
+MISC 24s carried ["lisa","grabbed",null,true,"walk",true,"follow"]
+MISC 24s after {"phase":null,"F":0,"air":0,"held":0,"thr":0,"bad":"","off":"","obj":"","bits":0}
+MISC 24s by goTo 40x 0.14 max 0.9, begin 3x 2.87 max 7.5, nan 1567x 0.00 max 0.1, watchers 1567x 0.00 max 0.3, spot 15x 0.30 max 0.9, sees 243x 0.01 max 0.1, look 62x 0.10 max 0.9, say 79x 0.32 max 2.1, karen 2036x 0.01 max 2.1, grab 48x 0.01 max 0.2, inHand 46x 0.41 max 2.0, target 43x 0.06 max 0.4, letGo 37x 0.55 max 7.0, hitSomebody 21x 1.09 max 5.9, hitYou 14x 0.42 max 1.7, give 15x 0.03 max 0.2, over 1x 0.80 max 0.8
+MISC 40s other house ["joan","lisa,tommy,charli,karen,paul,michael,sophie,jimmy",true,false]
+MISC 45s as nan [5,"Top shot: Charli, 5 hits. Charli got Paul 3 times!","at you 0","hit you 0",17,["charli: FOOD FIGHT!","karen: That'll stain. That WILL stain.","karen: Not on the CARPET!","paul: Don't waste it! That's good food, that.","paul: Mmm. Still warm.","lisa: chatter","sophie: The LASHES!","lisa: teddyAte","charli: I literally just washed this.","charli: Oi! Who threw that?","tommy: chatter","paul: It's gone down my BACK!"]]
+MISC 45s errors 0
+MISC 46s PROBLEMS 1 warning sharper: strips could not be checked
