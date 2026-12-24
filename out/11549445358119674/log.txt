@@ -1,0 +1,9 @@
+md-iphone-sandybay-6 13s SAYS sharper: strips could not be checked
+md-iphone-sandybay-6 18s in; surprises sugar party globe wardrobe telly cheats scanner wrap shiny suitcase selfie dig statues scooter plug stars
+md-iphone-sandybay-6 19s == mid:boxed {"did":{"boxed":"sophie 1"},"bad":["different after a restart: blk 449 > 453"],"on":["wrap"]}
+md-iphone-sandybay-6 19s    !! different after a restart: blk 449 > 453
+md-iphone-sandybay-6 21s == mid:gleam+boxed+party {"did":{"gleam":"went over 3, sliding 2","boxed":"charli 1","party":true},"bad":[],"on":["shiny","wrap","party"]}
+md-iphone-sandybay-6 23s == mid:scan+wrapping {"did":{"scan":0,"wrapping":"paul"},"bad":[],"on":[]}
+md-iphone-sandybay-6 26s == mid:gleam+fight {"did":{"gleam":"went over 1, sliding 0","fight":8},"bad":[],"on":["shiny"]}
+md-iphone-sandybay-6 26s PROBLEMS 2 warning sharper: strips could not be checked
+   mid:boxed: different after a restart: blk 449 > 453
