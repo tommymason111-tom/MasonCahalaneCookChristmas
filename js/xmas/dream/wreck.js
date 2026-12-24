@@ -18,7 +18,7 @@ import { noise } from './heat_sound.js';
 
 const V = () => new THREE.Vector3(), clamp = THREE.MathUtils.clamp, rnd = (a, b) => a + Math.random() * (b - a);
 const _v = V(), _p = V(), _a = V(), _n = V(), _m = new THREE.Matrix4(), _ray = new THREE.Ray(), _box = new THREE.Box3(), _hit = V(), UP = new THREE.Vector3(0, 1, 0), cast = new THREE.Raycaster();
-const SHOT = 0.0155, KNOCK = 0.0115, SPIKES = 0.07, SOAK = [0, 1 / 55, 1 / 50, 1 / 46, 1 / 38, 1 / 29], HELD = 0.17, SMOKE = 0.5, FIRE = 0.2, HOLES = 26, STALE = 3;      // (what a shot costs it, each metre a second knocked off it, a strip of spikes; how much it can lose a second, by stars, and all at once)
+const SHOT = 0.0235, KNOCK = 0.016, SPIKES = 0.07, SOAK = [0, 1 / 55, 1 / 50, 1 / 46, 1 / 38, 1 / 29], HELD = 0.17, SMOKE = 0.5, FIRE = 0.2, HOLES = 26, STALE = 3;      // (what a shot costs it, each metre a second knocked off it, a strip of spikes; how much it can lose a second, by stars, and all at once)
 const EASY = /^pc-car-[1-4]/;
 
 export class Wreck {
