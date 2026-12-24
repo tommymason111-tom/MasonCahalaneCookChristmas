@@ -1,1 +1,28 @@
 k_barvr 17s console sharper: strips could not be checked
+k_barvr 29s up {"state":"here","ms":12688,"worst":34,"over40":0}
+k_barvr 30s espressomartini menu {"pose":true,"ng":true,"picked":"espressomartini","noGrabAfter":false}
+k_barvr 50s espressomartini end {"id":"espressomartini","held":true,"full":0.86,"on":["beans"],"lev":[0.86,0.86,0.86],"dead":true,"sips":6}
+k_barvr 51s mojito menu {"pose":true,"ng":true,"picked":"mojito","noGrabAfter":false}
+k_barvr 70s mojito end {"id":"mojito","held":true,"full":0.77,"on":["mint","limewedge","straw"],"lev":[0.77,0.77,0.77],"dead":true,"sips":6}
+k_barvr 72s snowball menu {"pose":true,"ng":true,"picked":"snowball","noGrabAfter":false}
+k_barvr 86s snowball end {"id":"snowball","held":true,"full":0.8,"on":["cherry"],"lev":[0.8,0.8,0.8],"dead":true,"sips":6}
+k_barvr 88s pinacolada menu {"pose":true,"ng":true,"picked":"pinacolada","noGrabAfter":false}
+k_barvr 106s pinacolada end {"id":"pinacolada","held":true,"full":0.86,"on":["pinewedge","umbrella"],"lev":[0.86,0.86,0.86],"dead":true,"sips":6}
+k_barvr 108s daiquiri menu {"pose":true,"ng":true,"picked":"daiquiri","noGrabAfter":false}
+k_barvr 125s daiquiri end {"id":"daiquiri","held":true,"full":0.86,"on":["strawberry"],"lev":[0.86,0.86,0.86],"dead":true,"sips":6}
+k_barvr 127s sunrise menu {"pose":true,"ng":true,"picked":"sunrise","noGrabAfter":false}
+k_barvr 141s sunrise end {"id":"sunrise","held":true,"full":0.91,"on":["orangeslice","cherry"],"lev":[0.91,0.91,0.91],"dead":true,"sips":6}
+k_barvr 143s gandt menu {"pose":true,"ng":true,"picked":"gandt","noGrabAfter":false}
+k_barvr 156s gandt end {"id":"gandt","held":true,"full":0.66,"on":["lemonslice"],"lev":[0.66,0.66,0.66],"dead":true,"sips":6}
+k_barvr 157s shirley menu {"pose":true,"ng":true,"picked":"shirley","noGrabAfter":false}
+k_barvr 171s shirley end {"id":"shirley","held":true,"full":0.74,"on":["limeslice","cherry"],"lev":[0.74,0.74,0.74],"dead":true,"sips":6}
+k_barvr 173s latte menu {"pose":true,"ng":true,"picked":"latte","noGrabAfter":false}
+k_barvr 189s latte end {"id":"latte","held":true,"full":0.86,"on":[],"lev":[0.86,0.86,0.86],"dead":true,"sips":6}
+k_barvr 190s hotchocolate menu {"pose":true,"ng":true,"picked":"hotchocolate","noGrabAfter":false}
+k_barvr 207s hotchocolate end {"id":"hotchocolate","held":true,"full":0.8,"on":["whip","mallows"],"lev":[0.8,0.8,0.8],"dead":true,"sips":6}
+k_barvr 208s tea menu {"pose":true,"ng":true,"picked":"tea","noGrabAfter":false}
+k_barvr 223s tea end {"id":"tea","held":true,"full":0.77,"on":[],"lev":[0.77,0.77,0.77],"dead":true,"sips":6}
+k_barvr 225s mulledwine menu {"pose":true,"ng":true,"picked":"mulledwine","noGrabAfter":false}
+k_barvr 239s mulledwine end {"id":"mulledwine","held":true,"full":0.84,"on":["orangeslice","cinnamon"],"lev":[0.84,0.84,0.84],"dead":true,"sips":6}
+k_barvr 239s frames {"max":47.700000000186265,"over":1,"n":25672}
+k_barvr 239s PROBLEMS 1 warning sharper: strips could not be checked
