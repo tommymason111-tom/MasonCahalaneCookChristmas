@@ -1,0 +1,1 @@
+AQS3 172s round 1: took 136 s, out of the car 0, knocks 17
