@@ -1,0 +1,13 @@
+f4 13s in
+f4 46s tier medium sets 8 | paul tris 31045 map 4096 nrm 2048 MeshLambertMaterial rough undefined h 1.70
+   pc-rao2 tris 11000 levels 58237/24000/11000/4799 map 1024 nrm 1024 MeshLambertMaterial rough undefined h 1.68
+   sophie tris 30974 map 4096 nrm 2048 MeshLambertMaterial rough undefined h 1.60
+   pc-small3 tris 10999 levels 57331/23999/10999/4799 map 1024 nrm 1024 MeshLambertMaterial rough undefined h 1.62
+f4 58s stand ,0,,1
+f4 60s walk 
+f4 61s aim 
+f4 62s face ,1,,1
+f4 63s hand ,1,,1
+f4 65s back ,0,,1
+f4 65s saved /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/peo/pics/f4.jpg
+f4 65s PROBLEMS 2 warning sharper: strips could not be checked
