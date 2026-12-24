@@ -80,7 +80,7 @@ Every update bumps the version (like Ronnie Simulator).
   `park_homes.js`, `park_builds.js` (the clubhouse and the rest), `park_bits.js` (flowers, grass, far-off trees and cars), `park_mat.js` (its one
   material), `parkmap.js` and `parkroads.js` (written by tools). It's made from the plan by `tools/parkmap/` (`make.py`, then `bundle.py`; `roads.py`
   for the sat navs' road map) into `assets/park/`.
-- `js/xmas/drive.js`: driving the family's four cars. `js/xmas/satnav.js`: their sat navs (Nan's house or the clubhouse).
+- `js/xmas/drive.js`: driving the three cars. `js/xmas/satnav.js`: their sat navs (Nan's house or the clubhouse).
 - `assets/ready/`: ready-made files that make loading quick. Run `node tools/ready.mjs <folder with three and cannon-es>` last, after any change to
   js/ or assets/, then commit what it writes.
 - Engine (from Ronnie Simulator): `ragdoll.js` (models skinned onto 11 bodies; `rigMap` maps a rigged model's bones by name),
