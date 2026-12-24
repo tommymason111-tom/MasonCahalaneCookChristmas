@@ -1,0 +1,3 @@
+cl-quest-3 45s in; surprises globe statues scooter plug
+cl-quest-3 50s == bar {"bad":[],"state":"here","near":true,"making":true,"inCar":true,"makingInCar":false,"again":true,"end":"away"}
+cl-quest-3 50s no errors
