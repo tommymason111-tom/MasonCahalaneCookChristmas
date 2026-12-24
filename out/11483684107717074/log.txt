@@ -1,1 +1,2 @@
 yvr 20s [false,"eyeY","1.750",[true,1],[true,5],[true,10],1,true,"1.58","eyeY","1.750"]
+yvr 41s ["card",true,true]
