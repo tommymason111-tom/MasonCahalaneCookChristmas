@@ -1,3 +1,5 @@
 ch2_tk 25s in
 ch2_tk 31s joan ["at -0.7,-7.2,true","talk","joan:talk charli:talk","perk 0.0s 10.1m","up 2.3s 10.1m","come 2.4s 10.1m","ask 19.6s 0.5m","others: charli:sit","25 s on: joan:wander/walk charli:sit/idle","radar: done","Is that my tin? Wait for me! / I shouldn't, really. But I will, if you're offering. / You're an angel, darling. Don't tell Lisa."]
 ch2_tk 38s michael ["at -0.7,-7.2,true","talk","michael:talk sophie:talk","perk 0.0s 6.7m","up 2.3s 6.7m","come 2.3s 6.7m","ask 18.6s 0.8m","others: sophie:sit","25 s on: michael:none/idle sophie:sit/idle/scroll","radar: done","And nobody SIGNS for it? / I heard that wrapper! / I'll sign for it. / Fair enough. I know where they live now. / I've told Paul we'll have that other dog. / stickGet / stick"]
+ch2_tk 41s paul ["at -0.7,-7.2,true","sprouts: joan, paul","meet","joan:talk paul:talk","priced mid chat: 0"]
+ch2_tk 41s no errors
