@@ -1,2 +1,0 @@
-iphone-tewkes-hangry 45s {"ms":19.7,"ms2":3.6,"cast":"joan -2.8,-15.5 | lisa 5.6,-12.9 | charli -2.3,-16.2 | karen -2.0,-5.4 | paul -2.5,-4.0 | michael -2.9,-4.6 | sophie -2.2,-6.3 | jimmy -2.3,-4.5","extras":null,"again":4.3}
-iphone-tewkes-hangry 45s PROBLEMS 1 warning sharper: strips could not be checked
