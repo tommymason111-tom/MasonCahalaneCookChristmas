@@ -1,0 +1,29 @@
+poolvrn 62s 
+table true d 0.68
+squeezed: cue hand in the hand true
+pointing: aiming true yaw -3.28 line hits 0
+pointed at ball 4: aim 1.26 should be about 1.39
+a shaky hand (1.5 mm, 0.35 deg each way) wobbles the line 0.13 deg
+one hand behind it: on it true cue off the hand by 0.000 aim 8.36
+waved about for 7 s: hit it? false
+pushed with one hand: v 3.53
+held 0.8 s: drawn 0.48
+let go: moving true v 2.63 cue hand
+still true aiming again true
+walked 0.8 m at the table: hit it? false
+other hand down: two true aim 0.24 spin 0.00 0.00 gap 0.035 cue off the hand by 0.000
+drawn back 20 cm (hand strayed 1 cm): aim moved -0.03 back 0.20
+pushed at 1.3 m/s: white true 3.12 way 0.21
+before 0.00,0.00 cue off the hand by 0.000
+front hand 4 cm up and 2.5 cm right (-x): spin 0.37 0.83
+white moved from -0.00,-0.58 to 0.20 -0.55 moving true
+put down; hit it? false
+picked up and put at -0.20 -0.62
+his go: aiming false cue hand
+let go: cue rest false
+left hand, by the trigger: cue hand still held true hit it? false aiming true
+and a shot with it true true
+walked off: cue rest hand false
+bare hand: the white goes at 1.11
+slowest picture 40.7 over 40 ms 1
+poolvrn 62s PROBLEMS 1 warning sharper: strips could not be checked
