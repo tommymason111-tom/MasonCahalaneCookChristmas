@@ -1,1 +1,4 @@
 PICB 11s start ["on","lisa,jimmy,sophie,paul","lisa 2.3,joan 3.4,charli 12.1,karen 10.0,paul 5.8,michael 1.1,sophie 3.2,jimmy 2.1","6.60,2.22,-2.40"]
+PICB 38s pics jimmy_thr0 jimmy_thr1 jimmy_thr2 jimmy_thr3 jimmy_thr4 jimmy_thr5 lisa_thr0 jimmy_thr6 lisa_thr1 lisa_thr2 lisa_thr3 got_sophie lisa_thr4 lisa_thr5 lisa_thr6 view1 wide1 view2 wide2 duck_jimmy wide3 hide_lisa
+PICB 38s res {"info":"lisa reach hide1 [\"6.9\",\"-0.4\",false] | jimmy go hide0 [\"4.8\",\"0.7\",false] | sophie hide hide0 [\"6.6\",\"1.0\",false] | paul throw hide0 [\"7.8\",\"-4.1\",false]","throws":33,"res":"Top shot: Jimmy, 8 hits. Jimmy got Sophie 6 times!","maxLoose":8,"max":"11.5 on,go,go,go,go","avg":"0.096","on":false}
+PICB 38s no errors
