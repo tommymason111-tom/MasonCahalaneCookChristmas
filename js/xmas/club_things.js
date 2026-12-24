@@ -9,12 +9,12 @@
 //   C.floor(x, z, y)               the highest thing under a place
 // IN THE HEADSET whatever your empty hand points at is lit the way everything else is (reach.js's ring and line), and the trigger or the grip uses it. Food, loose things, doors and
 // Teddy come first. ON A SCREEN it's a tap (or the button, while you're looking at it).
-//   each class: constructor(C), async load(), update(dt), and if it wants them press(h, k), tap(ray), word, sit(), reset(), dispose()
+//   each class: constructor(C), async load(), update(dt), and if it wants them press(h, k), tap(ray), word, sit(), dim(k) (the lights: 1 on, less off), reset(), dispose()
 import * as THREE from 'three';
 import { sfx } from '../audio.js';
 import { Lift } from './club_lift.js';
 
-const WHAT = ['darts', 'telly', 'chairs'];
+const WHAT = ['darts', 'telly', 'chairs', 'doors', 'lights'];
 const V = () => new THREE.Vector3(), _o = V(), _d = V(), _p = V(), _q = V(), _w = V(), _c = V(), _quat = new THREE.Quaternion(), AIM = { s: null, t: 0, at: V() };
 const free = (h) => h.tracked && !h.isHand && h.ctrl && !h.held && !h.heldPart && !h.remoteGrab && !h.extra && !h.door;
 export { free };
