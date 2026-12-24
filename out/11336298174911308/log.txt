@@ -1,0 +1,3 @@
+rss275q-3 33s first load: most 1269 MB at 6.4s (page 553, gpu 537, net 69, browser 95); page alone most 616, gpu 537; at the end 1269 (page 553)
+rss275q-3 33s first play: most 3345 MB at 20.5s (page 755, gpu 2228, net 81, browser 266); page alone most 805, gpu 2228; at the end 3153 (page 607)
+rss275q-3 33s ready 6543 all in 7971
