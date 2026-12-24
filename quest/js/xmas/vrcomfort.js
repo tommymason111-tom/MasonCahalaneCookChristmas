@@ -9,7 +9,7 @@
 import * as THREE from 'three';
 
 export const FEEL = {
-  // (speed: times player.js's 2.6 metres a second. run: times that again, with the left stick clicked. The owner found the first ones slow: 0.7, 0.85 and 1)
+  // (speed: times config.js's 3.2 metres a second. run: times that again, with the left stick clicked. The owner found the first ones slow: 0.7, 0.85 and 1)
   gentle: { name: 'Gentle', speed: 1.1, run: 1.6 },
   middle: { name: 'Middle', speed: 1.3, run: 1.65 },
   quick: { name: 'Quick', speed: 1.5, run: 1.7 },

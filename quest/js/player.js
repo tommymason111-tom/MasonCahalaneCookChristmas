@@ -539,6 +539,7 @@ export class Player {
     // (a ghost (Imposter, once you're dead) floats straight through walls and furniture, anywhere in the map)
     if (this.ghost) { this.rig.position.x += cx - _v.x; this.rig.position.z += cz - _v.z; return; }
     const push = (list) => { for (let pass = 0; pass < 2; pass++) for (const b of list) {     // (twice: pushed out of one thing into the next, in a corner, settles)
+      if (b.park) continue;                                     // (out in the park, further down: these are only near enough for the family's own way about)
       if (b.soft) continue;                                     // small things (chairs, lamps, plants, decorations) never stop you: you slide past
       if (b.door) { const dd = this.room && this.room.doors && this.room.doors.find(x => x.blk === b); if (dd && /fridge|freezer|oven|dishwasher|washer|microwave|cupboard|drawer|wardrobe|larder|cabinet|unit/i.test(dd.name || '')) continue; }      // (an open appliance or cupboard door's clear space: you stand in front of it to get things out)
       if (!this.flatMode && !((b.y1 ?? 1) > 1.6)) continue;   // in VR only walls stop you (you can lean over tables)
@@ -549,7 +550,7 @@ export class Player {
     let far = false;
     if (this.room) { push(nearBlockers(this.room, sx, sz));      // (only the furniture near you: perf.js; the whole lot if you were ever pushed further than that covers)
       if (far) { cx = sx; cz = sz; push(this.room.blockers || []); } }
-    if (this.room && this.room.park) { const P = this.parkAt || (this.parkAt = { x: 0, z: 0 }); P.x = cx; P.z = cz; if (this.room.park.push(P, r)) { cx = P.x; cz = P.z; } }      // (out in the park: the homes, the wall, the water: levels/park.js)
+    if (this.room && this.room.park) { const P = this.parkAt || (this.parkAt = { x: 0, z: 0 }); P.x = cx; P.z = cz; if (this.room.park.push(P, r, this.floorY || 0, this.flatMode ? 0.2 : 0.12)) { cx = P.x; cz = P.z; } }      // (out in the park: the homes, the wall, the water: levels/park.js)
     this.rig.position.x += cx - _v.x; this.rig.position.z += cz - _v.z;
     // raised floors (the Oysterfleet's top-left seating area): step up and down smoothly
     const fy = this.room?.floorAt ? this.room.floorAt(cx, cz) : 0, f0 = this.floorY || 0, f1 = Math.abs(fy - f0) < 0.005 ? fy : f0 + (fy - f0) * 0.25;

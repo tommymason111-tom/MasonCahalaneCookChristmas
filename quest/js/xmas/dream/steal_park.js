@@ -20,9 +20,9 @@ export class Gaps {
   // (it's a real one now, stood in the same place: still as solid as it was)
   hide(T) { T.gone = false; T.was = []; this.all.push(T); this.mark(T, this.park.sq.values(), true); }
   // it's being driven off: nothing's left there
-  open(T) { if (T.gone) return; T.gone = true; this.lift(T, [...this.park.sq.values()]); this.sun(T);
+  open(T) { if (T.gone) return; T.gone = true; if (T.far) T.far.gone = true; this.lift(T, [...this.park.sq.values()]); this.sun(T);
     const R = this.g.room, B = R.blockers || []; T.blocks = B.filter(b => b.park && b.y1 === 1.5 && off(T, (b.x0 + b.x1) / 2, (b.z0 + b.z1) / 2) < -0.2); for (const b of T.blocks) B.splice(B.indexOf(b), 1); if (T.blocks.length) this.D.map(T.blocks); }
-  back(T) { const i = this.all.indexOf(T); if (i < 0) return; this.all.splice(i, 1); this.mark(T, this.park.sq.values(), false); for (const [A, k, v] of T.was) A[k] = v; T.was.length = 0; if (!T.gone) return; T.gone = false; this.sun(T, true); if (T.blocks.length) { this.g.room.blockers.push(...T.blocks); this.D.map(T.blocks); T.blocks = []; } }
+  back(T) { const i = this.all.indexOf(T); if (i < 0) return; if (T.far) { T.far.gone = false; T.far.ajar = 0; } this.all.splice(i, 1); this.mark(T, this.park.sq.values(), false); for (const [A, k, v] of T.was) A[k] = v; T.was.length = 0; if (!T.gone) return; T.gone = false; this.sun(T, true); if (T.blocks.length) { this.g.room.blockers.push(...T.blocks); this.D.map(T.blocks); T.blocks = []; } }
   // everything back, the last one taken first
   stop() { for (const T of [...this.all].reverse()) this.back(T); }
   dispose() { this.stop(); if (this.park) this.park.onSquare = null; }

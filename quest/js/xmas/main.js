@@ -878,7 +878,7 @@ function frame(simDt) {
   else if (opening && !(paused || held) && !waiting()) openTick();
   look.setEnabled(quality.postOn());
   // (paused: nothing moves. In a headset you can still look round and see your hands: the picture always follows your head)
-  if ((paused || held) && simDt == null) { look.render(scene, camera); return; }
+  if ((paused || held) && simDt == null) { if (xr && APP.ui) APP.ui.late(); look.render(scene, camera); return; }
   G.time += dt;
   // waiting on the ready screen: a slow look round the house
   if (!xr && !player.flatMode && simDt == null) {
@@ -936,6 +936,7 @@ function frame(simDt) {
   hud.update(dt, mode);
   quality.frame && quality.frame(simDt, false, camera);
   if (stereo && renderer.xr.isPresenting && scene.userData.home) (farCopies || (farCopies = new Far(renderer, scene))).step(player.head, cast);      // (lighter copies of what's in the house, for when you're right across the park: farcopy.js)
+  if (xr && APP.ui) APP.ui.late();
   if (simDt == null) look.render(scene, camera);
 }
 
