@@ -1,1 +1,23 @@
 flip-iphone 44s SAYS sharper: strips could not be checked
+flip-iphone 82s lounge 33 looked up again a picture, of 486 draws, bar away 
+   21.0 MeshDepthMaterial ""  <- 5.0 batched "door-batch", 4.0 plain "", 2.0 skinned "", 1.0 plain "park: streams", 1.0 plain "park: trees", 1.0 plain "park: the estuary"
+   4.0 MeshLambertMaterial "things"  <- 2.0 batched "loose-batch", 1.0 batched "door-batch", 1.0 batched "mover-batch"
+   4.0 MeshLambertMaterial ""  <- 3.0 batched "door-batch", 1.0 batched "loose-batch"
+   2.0 MeshLambertMaterial "park"  <- 1.0 instanced "park: blue2 mid", 1.0 plain "park ground"
+   1.0 MeshPhongMaterial ""  <- 1.0 batched "door-batch"
+   1.0 MeshLambertMaterial "things: glass"  <- 1.0 batched "loose-batch"
+   0.0 RawShaderMaterial ""  <- 0.0 plain ""
+flip-iphone 82s park 29 looked up again a picture, of 272 draws, bar away 
+   21.0 MeshDepthMaterial ""  <- 5.0 batched "door-batch", 4.0 plain "", 2.0 skinned "", 1.0 plain "park: streams", 1.0 plain "park: trees", 1.0 plain "park: the estuary"
+   3.0 MeshLambertMaterial ""  <- 3.0 batched "door-batch"
+   2.0 MeshLambertMaterial "park"  <- 1.0 instanced "park: mown grass", 1.0 plain "park ground"
+   2.0 MeshLambertMaterial "things"  <- 1.0 batched "mover-batch", 1.0 batched "door-batch"
+   1.0 MeshPhongMaterial ""  <- 1.0 batched "door-batch"
+flip-iphone 82s club 30.1 looked up again a picture, of 263 draws, bar here 
+   21.0 MeshDepthMaterial ""  <- 5.0 batched "door-batch", 4.0 plain "", 2.0 skinned "", 1.0 plain "park: streams", 1.0 plain "park: trees, near", 1.0 plain "park: the estuary"
+   6.0 MeshLambertMaterial ""  <- 3.0 batched "door-batch", 2.0 plain "bar glass jug", 1.0 batched "bar things"
+   2.0 MeshLambertMaterial "things"  <- 1.0 batched "door-batch", 1.0 batched "mover-batch"
+   1.0 MeshPhongMaterial ""  <- 1.0 batched "door-batch"
+   0.0 RawShaderMaterial "" (other) <- 0.0 plain ""
+   0.0 RawShaderMaterial ""  <- 0.0 plain ""
+flip-iphone 82s PROBLEMS 1 warning sharper: strips could not be checked
