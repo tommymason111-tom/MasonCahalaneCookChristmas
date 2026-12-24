@@ -1,0 +1,2 @@
+cost-iphone-2 21s SAYS sharper: strips could not be checked
+cost-iphone-2 88s lounge drawing (ms: middle, mean of quickest 90%) off 6.30 6.359 | on 6.00 6.003 | moving it on 2.60 2.581 ["away",0,1]
