@@ -1,0 +1,2 @@
+iphone-tewkes-fling 33s {"ms":13,"ms2":3,"cast":"lisa 25.0,-15.0 | joan 18.8,-13.9 | charli 2.9,-1.2 | karen 18.5,-15.0 | paul -2.4,-10.5 | michael 5.3,-14.1 | sophie 15.1,-14.1 | jimmy 19.4,-14.7","extras":null,"again":3.5}
+iphone-tewkes-fling 33s PROBLEMS 1 warning sharper: strips could not be checked

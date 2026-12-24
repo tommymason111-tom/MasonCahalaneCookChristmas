@@ -1,0 +1,7 @@
+VRC 22s console sharper: strips could not be checked
+VRC 23s up {"state":"here","ms":1873,"worst":0,"over40":0}
+VRC 24s console sharper: strips could not be checked
+VRC 24s console sharper: strips could not be checked
+VRC 25s hotchocolate menu {"pose":true,"ng":true,"picked":"hotchocolate","noGrabAfter":false}
+VRC 46s hotchocolate end {"id":"hotchocolate","held":true,"full":0.8,"on":["whip","mallows"],"lev":[0.8,0.8,0.8],"dead":true,"sips":6}
+VRC 47s tea menu {"pose":true,"ng":true,"picked":"tea","noGrabAfter":false}
