@@ -1,2 +1,17 @@
 CTT3 15s SAYS sharper: strips could not be checked
 CTT3 21s in {"club":"here","C":true,"parts":["darts","telly","chairs"],"ms":7686}
+CTT3 53s 
+sets [[[5.76,1.92,-9.74],[0,0,1],1.64,0.91],[[6.52,1.86,13.34],[0,0,-1],1.6,0.89],[[4.79,2.02,-4.07],[0.91,-0.1,0.4],0.79,0.35],[[3.79,2.15,-6.72],[0.81,-0.1,0.58],0.7,0.39]]
+lit ["telly","telly"]
+on [true,false,false,false] ch 0 
+ch 1
+ch 4 Michael and the Weather
+bar [4,false,1,2]
+painted in 2 s, three on 21
+looking away 0
+off [false,false,true,true]
+on again, same one 4
+reset [false,false,false,false]
+SAID Telly: trigger for on, and the next channel. Grip for off / Point at the pool table and squeeze: the cue comes to your hand
+CTT3 53s errors 0
+CTT3 53s PROBLEMS 1 warning sharper: strips could not be checked
