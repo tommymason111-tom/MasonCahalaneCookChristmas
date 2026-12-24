@@ -4,3 +4,4 @@ TIPVS 41s six {"drawMs":11.2,"draws":441,"tris":2504384,"updateMs":0.1,"worst":4
 TIPVS 41s none again {"drawMs":9.5,"draws":428,"tris":2293502,"updateMs":0,"worst":0,"k":0,"two":0,"lights":2,"softened":0}
 TIPVS 41s six again {"drawMs":8.7,"draws":440,"tris":2487720,"updateMs":0.1,"worst":0.3,"k":0.99,"two":3,"lights":2,"softened":41}
 TIPVS 41s after {"softened":0,"root":false,"ring":false,"late":{"sofar":11,"waiting":0,"missed":["MeshStandardMaterial Mesh","MeshStandardMaterial Mesh","SpriteMaterial Sprite","MeshBasicMaterial Mesh","MeshBasicMaterial Mesh","MeshLambertMaterial SkinnedMesh","MeshBasicMaterial Mesh","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite","SpriteMaterial Sprite"]}}
+TIPVS 71s e0 true true [ null, null, null ]
