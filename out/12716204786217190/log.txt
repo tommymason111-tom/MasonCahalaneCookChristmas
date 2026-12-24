@@ -1,0 +1,13 @@
+p6again 12s SAYS sharper: strips could not be checked
+p6again 14s 0 {"MB":49.5,"buf":283.8,"els":4266,"jsl":97,"geo":399,"tex":245,"bodies":97,"joints":0,"items":36,"nodes":2623,"ls":40,"iv":3,"prog":125}
+p6again 17s 1 {"MB":51.7,"buf":285.3,"els":4298,"jsl":97,"geo":399,"tex":251,"bodies":97,"joints":0,"items":36,"nodes":2678,"ls":40,"iv":3,"prog":131}
+p6again 20s 2 {"MB":52.8,"buf":282.9,"els":4275,"jsl":97,"geo":399,"tex":251,"bodies":97,"joints":0,"items":36,"nodes":2678,"ls":40,"iv":3,"prog":133}
+p6again 22s 3 {"MB":53.6,"buf":283.5,"els":4275,"jsl":97,"geo":399,"tex":251,"bodies":97,"joints":0,"items":34,"nodes":2675,"ls":40,"iv":3,"prog":133}
+p6again 25s 4 {"MB":53.2,"buf":287.2,"els":4351,"jsl":102,"geo":399,"tex":252,"bodies":97,"joints":0,"items":36,"nodes":2680,"ls":40,"iv":3,"prog":133}
+p6again 27s 5 {"MB":53.7,"buf":299.8,"els":4276,"jsl":97,"geo":399,"tex":251,"bodies":97,"joints":0,"items":36,"nodes":2680,"ls":40,"iv":3,"prog":133}
+p6again 29s 6 {"MB":54.1,"buf":330.9,"els":4276,"jsl":97,"geo":399,"tex":251,"bodies":97,"joints":0,"items":34,"nodes":2675,"ls":40,"iv":3,"prog":133}
+p6again 32s 7 {"MB":54.7,"buf":283.1,"els":4276,"jsl":97,"geo":399,"tex":251,"bodies":97,"joints":0,"items":36,"nodes":2680,"ls":40,"iv":3,"prog":133}
+p6again 34s 8 {"MB":55,"buf":288.2,"els":4276,"jsl":97,"geo":399,"tex":252,"bodies":97,"joints":0,"items":36,"nodes":2680,"ls":40,"iv":3,"prog":133}
+p6again 34s again: heap 51.7 > 55 MB, buffers 285.3 > 288.2, geo 399 > 399, tex 251 > 252, bodies 97 > 97, listeners 97 > 97, elements 4298 > 4276, over 7
+p6again 34s scene: Group 166>168, Sprite (hid) 48>47, Sprite 7>8, Group (hid) 57>56, parked cars: outsides 1>0, parked cars: outsides (hid) 0>1
+p6again 34s PROBLEMS 1 warning sharper: strips could not be checked
