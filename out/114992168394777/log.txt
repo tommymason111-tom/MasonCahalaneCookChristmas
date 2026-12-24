@@ -1,2 +1,4 @@
 SSold 36s 0 {"who":"paul,sophie,lisa,jimmy","at":["michael","walk","chat",3.5,null],"min":[0.45,0.37],"headNearerThan11":"5.2s","rootUnder1":"4.6s","by":{"michael":310},"jumps":0,"secs":45,"you":"0m","throws":37,"res":"Top shot: Lisa, 10 hits. Sophie got you 5 times!","bads":1,"left":0,"maxms":"17.5","byS":""}
 SSold 51s 1 {"who":"lisa,sophie,charli","at":["jimmy","idle","none",2.4,null],"jump":"charli 4.2 walk","min":[0.64,0.54],"headNearerThan11":"4s","rootUnder1":"3.6s","by":{"paul":62,"jimmy":127,"sophie":53},"jumps":5,"secs":54,"you":"0m","throws":28,"res":"Top shot: Charli, 9 hits. Lisa got you 5 times!","bads":1,"left":0,"maxms":"14.4","byS":""}
+SSold 63s 2 {"who":"jimmy,charli,paul","at":["michael","walk","talk",14.4,null],"min":[1.62,1.58],"headNearerThan11":"0s","rootUnder1":"0s","by":{},"jumps":0,"secs":55,"you":"0m","throws":10,"res":"Top shot: Jimmy, 5 hits. Jimmy got Charli 5 times!","bads":1,"left":0,"maxms":"5.6","byS":""}
+SSold 63s no errors
