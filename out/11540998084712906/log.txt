@@ -1,0 +1,36 @@
+pvtwo:lisa 15s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:39311/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:39311/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:39311/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:39311/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at We
+pvtwo:lisa 30s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:39311/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:39311/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:39311/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:39311/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at We
+pvtwo:lisa 59s 
+game there true table true d 0.83
+squeezed: cue rest card false in front false
+buttons 
+hit anything pointing at the card? false
+two of us false
+picked false
+state off on false cue still in hand rest card gone true true handsOff false
+mine true turn  handsOff false
+drawn -1.00
+hit: moving false v 0.0
+slowest picture so far 27 mean 5.9
+STUCK off 
+over false my shots 0 swaps 0 won 0,0 loops 401
+end card 
+that'll do false
+after: on false card false open true game false turn 
+walked off: cue rest mean 5.0
+
+pvtwo:lisa 59s PROBLEMS 4 warning sharper: strips could not be checked
+   PAGEERR it.press is not a function
+   failed
