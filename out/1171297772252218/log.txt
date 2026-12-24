@@ -1,0 +1,2 @@
+sp 57s done other_mine other_noin other_nosh other_painted other_stolen back_mine back_noin back_nosh back_painted back_stolen
+sp 57s no errors
