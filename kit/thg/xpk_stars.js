@@ -1,5 +1,5 @@
 // park helper: Max and Archie. (called with an open page; at: somewhere outdoors)
-const fs = require('fs');
+const fs = require('fs'); fs.mkdirSync(process.env.WORK + '/../scw/pics', { recursive: true });
 module.exports = async (pg, log, S, at, name = 'stars') => {
   const r = await pg.evaluate(async (at) => { const T = XM.THREE, P = XM.player, D = XM.driving, out = [], f = (n) => +(+n).toFixed(2), wait = (ms) => new Promise(r => setTimeout(r, ms)), E = D.g.extras, sim = (s, dt = 1 / 30) => { for (let t = 0; t < s; t += dt) XM.sim(dt); }; if (window.__draw) window.__draw.on = false;
     for (let i = 0; i < 400 && !E.by.stars; i++) await wait(100); const X = E.by.stars; if (!X) return { err: 'no stars' }; E.clear(); const said = []; const tell = E.tell; E.tell = function (...a) { said.push(a.join(' | ')); return tell.apply(E, a); };
