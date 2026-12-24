@@ -926,7 +926,7 @@ function frame(simDt) {
   if (npc) npc.update(dt); else if (!npcAsked && XM.allIn && SEL.mode === 'roam') wakeNpc();
   if (life) life.update(dt);
   if (loose) loose.update(dt);
-  if (tubs) tubs.update(dt); if (fight) fight.update(dt); if (room.park && room.park.club && room.park.club.pool) room.park.club.pool.play(dt, player, touch.hint);
+  if (tubs) tubs.update(dt); if (fight) fight.update(dt); if (room.park && room.park.club && room.park.club.pool) room.park.club.pool.play(dt, game, touch.hint);
   if (carrier) carrier.update(dt);
   if (dt > 0) { runSpeed += (Math.min(8, Math.hypot(player.head.x - _lastHead.x, player.head.z - _lastHead.z) / dt) - runSpeed) * Math.min(1, dt * 6); _lastHead.copy(player.head); }
   // nobody walks through anybody (or you). Whoever's in the middle of something with you stands their ground: it's the other one goes round,

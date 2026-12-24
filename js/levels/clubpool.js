@@ -1,26 +1,35 @@
-// THE BALLS AND THE CUE on the clubhouse's pool table (clubin.js draws the table). A pub's set: seven reds, seven yellows, the black and the white.
+// THE POOL TABLE at the clubhouse: its balls, its cue and whose go it is (clubin.js draws the table itself; clubballs.js does the sums; your own shot's in xmas/poolshot.js). A pub's set: seven reds, seven yellows, the black, the white.
 //
-//   new ClubPool(group, uniforms, room)   group: the clubhouse's (everything here's in the building's own metres); room: the piece of shader that shows the room in what shines
-//   update(dt, a, b)      every picture you're in the clubhouse for, with where you are (its metres): rolls them, and shows them if you're near enough to see
-//   play(dt, p, hint)     p: the player. In a headset your hands knock the balls about, and the cue comes off the table in one hand (the other steadies it)
-//   tap(ray, reach)       phone and mouse: a shot. The white goes where you tapped, harder the further off it is. True if it was the table you tapped
-//   shoot(x, z, v)        a shot from the white towards x, z (the building's metres), v metres a second: for anybody else who's playing
-//   still, white          nothing's rolling; where the white is ({ x, z })
+//   new ClubPool(group, uniforms, room)   group: the clubhouse's; room: the piece of shader that shows the room in what shines
+//   update(dt, a, b)      every picture you're in the clubhouse for, with where you are (the building's metres): rolls them, and shows them if you're near enough to see
+//   play(dt, game, hint)  you at the table: hands, cue, the view over the white (poolshot.js, fetched when you first come near)
+//   tap(ray, reach)       phone and mouse: a tap on the table gets you down to it. True if it was the table
+//   still, d, over        nothing's rolling; how far off you are; it's about to be set up again
+//   x, z, vx, vz, up      every ball's (the table's own metres, from its middle: x across, z along; up: 2 on the table, 1 dropping, 0 gone). 0-6 red, 7 the black, 8-14 yellow, 15 the white. sums: the lot (clubballs.js)
+//
+// A PROPER GAME (xmas/poolgame.js). Till game's set the table looks after itself: the white comes back, it racks up again when it's over, and anybody can have a go
+//   game = anything       it does nothing by itself from now on: onShot is told once everything's stopped, and that's it
+//   can(by)               whose go it is: 'me' is whoever's in the headset or on the screen; anybody else's hit doesn't count. null: anybody's
+//   onShot(s)             { by, first: 'red' | 'yellow' | 'black' | null, potted: ['red', ...] in order, ids, white: it went in, cushion: how many balls touched one after the first hit, off: [], time }
+//   onPot(kind, i)        the moment one goes down
+//   rack(), place(x, z), hand(on)      set up; the white put down there (the table's own metres), or as near as it fits; the white's yours to put down behind the line till you hit it
+//   shoot(x, z, v, spin, by)           a shot from the white towards x, z (the BUILDING's metres), v metres a second (0.8 soft, 2, 4 hard, 6.5 to break), spin { side, top } -1 to 1. The cue comes off the rails and plays it. False if it can't
+//   strike(nx, nz, v, spin, by)        the same, now, with no cue shown: for somebody who's got their own in their hands
+//   view(on), onPlay(), onBack(), onCue()      down over the white, or stood up again; PLAY POOL and BACK were pressed (if you've set them: otherwise they just happen); you've picked the cue up
+//   aiming                you're lining one up
 //   dispose()
 //
-// The sums are the simplest that look right: balls that slow as they roll, knock each other square on, come off the cushions a bit slower, and drop when they're over a hole.
 // Nothing's worked out while they're still, and none of it's in the physics.
 import * as THREE from 'three';
 import { POOL } from './clubspec.js';
 import { sfx } from '../audio.js';
+import { Balls, N, WHITE, BLACK, H, HA, HB, HEAD, TOP, kindOf } from './clubballs.js';
 
-const N = 16, WHITE = 15, BLACK = 7, HA = POOL.play[0] / 2, HB = POOL.play[1] / 2, BED = POOL.bed, RAIL = POOL.rail, LONG = 1.45, FOOT = HB / 2, HEAD = -(HB - 0.366), DEEP = 0.085;
-const HOLES = [-1, 1].flatMap(z => [-1, 1].map(x => [x * (HA + 0.012), z * (HB + 0.012), 0.052])).concat([-1, 1].map(x => [x * (HA + 0.043), 0, 0.049]));      // (as clubin_left.py cuts them)
-const JAW = 0.048, JAWS = [-1, 1].flatMap(x => [-1, 1].flatMap(z => [[x * (HA + JAW), z * (0.049 + JAW)], [x * (HA + JAW), z * (HB - 0.06 - JAW)], [x * (HA - 0.06 - JAW), z * (HB + JAW)]]));      // the rounded ends of the cushions
+const BED = POOL.bed, RAIL = POOL.rail, LONG = 1.45;
 const LAMPS = [-0.52, 0, 0.52], LAMPY = 1.86;      // (the three shades over it, along the table; where the light in them is)
 const LIT = { top: [2.7, 2.42, 1.86], low: [0.03, 0.26, 0.1], day: [0.3, 0.29, 0.27] };      // (how bright it is on the cloth, as the light worked out for the room has it: under the lamps, off the cloth, from everywhere else)
-const TINT = { red: [0.62, 0.02, 0.018], yellow: [0.86, 0.5, 0.02], black: [0.012, 0.012, 0.014], white: [0.86, 0.82, 0.7] }, TAG = { teddy: true, cue: true };      // (TAG: what a hand with the cue in is holding, as far as the rest of the game's concerned)
-const FIST = 0.9, V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _d = V(), _n = V(), _p = V(), _s = V(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _m = new THREE.Matrix4(), _one = V().setScalar(1), UP = new THREE.Vector3(0, 1, 0), num = (v) => (+v).toFixed(4);
+const TINT = { red: [0.62, 0.02, 0.018], yellow: [0.86, 0.5, 0.02], black: [0.012, 0.012, 0.014], white: [0.86, 0.82, 0.7] };
+const V = () => new THREE.Vector3(), _a = V(), _c = V(), _d = V(), _p = V(), _s = V(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4(), _one = V().setScalar(1), UP = new THREE.Vector3(0, 1, 0), num = (v) => (+v).toFixed(4);
 
 const VERT = `
 attribute vec3 tint; attribute float part; attribute vec4 dye; varying vec2 vUv; varying vec3 vTint, vN, vO, vAt, vEye; flat varying float vPart, vKind;
@@ -60,100 +69,74 @@ const cueShape = () => shape((add, I) => { const A = 14, col = new THREE.Color()
   const t = add([0, LONG + 0.001, 0], [0, 1, 0], [0.05, 0.16, 0.42], 0, [0, 0]), last = q0 + (CUE.length - 1) * (A + 1); for (let i = 0; i < A; i++) I.push(t, last + i + 1, last + i); },
   (add, I) => { const w = 0.03, q = [[-1, 0], [1, 0], [1, 1], [-1, 1]].map(([x, y]) => add([x * w, y * LONG, 0], [0, 1, 0], [0, 0, 0], 2, [x, y])); I.push(q[0], q[2], q[1], q[0], q[3], q[2], q[0], q[1], q[2], q[0], q[2], q[3]); });
 
+const SHOT = { at: V(), dir: V() };
 export class ClubPool {
   constructor(group, uniforms, room) {
     const m = this.mat = new THREE.ShaderMaterial({ uniforms: { tRound: uniforms.tRound, uShow: uniforms.uShow }, vertexShader: VERT, fragmentShader: FRAG(room), toneMapped: false, transparent: true }); m.name = 'clubhouse: pool balls'; m.userData.eyeOwn = m.userData.keep = true; this.group = group;
     const inst = (g, n, name) => { const o = new THREE.InstancedMesh(g, m, n); o.name = name; o.userData.live = o.userData.park = true; o.frustumCulled = true; o.raycast = () => {}; o.matrixAutoUpdate = false; o.visible = false; o.renderOrder = 1; o.boundingSphere = g.boundingSphere; g.userData.keep = true; group.add(o); o.updateMatrixWorld(true); return o; };
     const bg = ballShape(), dye = new Float32Array(N * 4), cg = cueShape(); for (let i = 0; i < N; i++) dye.set([...(i === WHITE ? TINT.white : i === BLACK ? TINT.black : i < BLACK ? TINT.red : TINT.yellow), i === BLACK ? 1 : 0], i * 4);
     bg.setAttribute('dye', new THREE.InstancedBufferAttribute(dye, 4)); cg.setAttribute('dye', new THREE.InstancedBufferAttribute(new Float32Array([1, 1, 1, 0]), 4)); this.balls = inst(bg, N, 'clubhouse: the pool balls'); this.stick = inst(cg, 1, 'clubhouse: the cue'); this.stick.frustumCulled = false;
-    this.x = new Float32Array(N); this.z = new Float32Array(N); this.vx = new Float32Array(N); this.vz = new Float32Array(N); this.y = new Float32Array(N); this.up = new Uint8Array(N); this.q = Array.from({ length: N }, () => new THREE.Quaternion()); this.white = { x: 0, z: 0 };      // (up: 2 on the table, 1 dropping, 0 gone. x is across the table and z along it, from its middle)
-    this.cue = { at: V(), dir: V(), to: V(), tod: V(), mode: 'rest', t: 0, tip: V(), w: V(), hand: null, cool: 0 }; this.was = [false, false]; this.t = 0; this.told = false; this.rack(); this.restCue(true); this.draw();
+    const t = this.sums = new Balls(); for (const k of ['x', 'z', 'y', 'vx', 'vz', 'up']) this[k] = t[k]; t.hear = (what, w, i) => this.heard(what, w, i); this.q = Array.from({ length: N }, () => new THREE.Quaternion()); this.white = { x: 0, z: 0 }; this.acc = 0;
+    this.game = null; this.turn = null; this.by = null; this.live = false; this.inHand = false; this.onShot = this.onPot = this.onPlay = this.onBack = this.onCue = null; this.me = null; this.asked = false; this.over = 0;
+    this.cue = { at: V(), dir: V(), to: V(), tod: V(), mode: 'rest', t: 0, hand: null }; this.t = 0; this.d = 99; this.rack(); this.restCue(true); this.draw();
   }
-  get still() { return !this.moving; }
+  get still() { return !this.sums.moving; }
+  get moving() { return this.sums.moving; }
+  get aiming() { return !!(this.me && this.me.aiming); }
+  // ---- whose go it is, and what happened
+  can(by) { this.turn = by == null ? null : by; if (this.me) this.me.turned(); }
+  mayI(by = 'me') { return this.turn === null || this.turn === by; }
   // set up for a new game: the triangle with its black on the spot, the white just behind the line
-  rack() {
-    const r = POOL.ball, D = [0, 8, 1, 2, BLACK, 9, 10, 3, 11, 4, 5, 12, 6, 13, 14]; let k = 0;
-    for (let row = 0; row < 5; row++) for (let i = 0; i <= row; i++) { const b = D[k++]; this.x[b] = (i - row / 2) * (r * 2 + 0.0004); this.z[b] = FOOT + (row - 2) * (r * 1.7321 + 0.0004); this.q[b].setFromEuler(new THREE.Euler(k * 2.1 - (b === BLACK ? k * 2.1 + 1.1 : 0), k * 1.3, b === BLACK ? 0.3 : k)); }
-    this.x[WHITE] = 0.05; this.z[WHITE] = HEAD - 0.03; this.vx.fill(0); this.vz.fill(0); this.y.fill(0); this.up.fill(2); this.moving = false; this.over = 0; this.dirty = true;
-  }
+  rack() { this.sums.rack(); for (let b = 0; b < N; b++) this.q[b].setFromEuler(new THREE.Euler(b === BLACK ? -1.1 : b * 2.1, b * 1.3, b === BLACK ? 0.3 : b)); this.over = 0; this.live = false; this.acc = 0; this.dirty = true; }
+  place(x, z) { const p = this.sums.place(x, z, this.inHand ? HEAD : HB); this.dirty = true; return p; }
+  hand(on = true) { this.inHand = !!on; if (on) this.place(0, HEAD - 0.03); }
+  strike(nx, nz, v, spin, by) { if (!this.still || this.over || this.up[WHITE] !== 2 || by !== undefined && !this.mayI(by)) return false; this.by = by !== undefined ? by : this.turn; this.inHand = false; this.live = true; this.acc = 0; this.sums.strike(nx, nz, v, spin); this.say('poolball', Math.min(1, 0.25 + v * 0.2), this.x[WHITE], this.z[WHITE]); return true; }
+  knock(i, vx, vz) { const v = Math.hypot(vx, vz); if (i === WHITE && this.still && v > 0.05) this.strike(vx / v, vz / v, v, null); else this.sums.push(i, vx, vz); }
+  // they've all stopped. In a proper game that's for whoever's running it; otherwise the white comes back if it went down, and it's set up again once the black's gone (or everything else has)
+  settle() {
+    this.dirty = true; const s = this.sums.shot; if (this.live && s) { this.live = false; if (this.onShot) this.onShot({ by: this.by, ...s }); } if (this.game) return;
+    let left = 0; for (let i = 0; i < WHITE; i++) if (this.up[i] && i !== BLACK) left++; if (!this.up[BLACK] || (!left && !this.up[WHITE])) { this.over = 2.5; return; } if (!this.up[WHITE]) { this.hand(true); this.say('clack', 0.3, this.x[WHITE], this.z[WHITE]); } }
+  heard(what, w, i) { if (what === 'ball') this.click('poolball', w, i); else if (what === 'cushion') this.click('hit_soft', w * 0.6, i); else if (what === 'pot') { this.say('hit_soft', Math.min(0.8, 0.3 + w * 0.15), this.x[i], this.z[i]); if (this.onPot && this.live) this.onPot(kindOf(i), i); } else this.say('thud', 0.35, this.x[i], this.z[i]); }
+  click(name, v, i) { if (v < 0.03 || this.t - (this.clicked || 0) < 0.03 && v < (this.hard || 0)) return; this.clicked = this.t; this.hard = v; this.say(name, Math.min(1, 0.12 + v * 0.35), this.x[i], this.z[i]); }
+
   // lying across the end they break from, on the two long rails
   restCue(now) { const c = this.cue; c.mode = 'rest'; c.hand = null; c.t = 0; const x0 = -0.66, z0 = HEAD - 0.155, x1 = 0.77, z1 = HEAD - 0.245; c.tod.set(x1 - x0, -0.0045, z1 - z0).normalize(); c.to.set(x0, RAIL + 0.0135, z0); if (now) { c.at.copy(c.to); c.dir.copy(c.tod); c.t = 1; this.setCue(); } }
-  letGo() { const h = this.cue.hand; if (h && h.extra === TAG) { h.extra = null; h.extraCurl = null; } this.cue.lost = 0; this.restCue(); }
   setCue() { const c = this.cue; _q.setFromUnitVectors(UP, c.dir); _m.compose(_p.set(c.at.x + POOL.x, c.at.y, c.at.z + POOL.z), _q, _one); this.stick.setMatrixAt(0, _m); this.stick.instanceMatrix.needsUpdate = true; }
-  draw() { this.dirty = false; for (let i = 0; i < N; i++) { const s = i === WHITE ? POOL.white / POOL.ball : 1; if (this.up[i]) _m.compose(_p.set(POOL.x + this.x[i], BED + POOL.ball * s + this.y[i], POOL.z + this.z[i]), this.q[i], _a.setScalar(s)); else _m.makeScale(0, 0, 0).setPosition(POOL.x, 0.3, POOL.z); this.balls.setMatrixAt(i, _m); } this.balls.instanceMatrix.needsUpdate = true; this.white.x = POOL.x + this.x[WHITE]; this.white.z = POOL.z + this.z[WHITE]; }
+  draw() { this.dirty = false; const e = this.acc; for (let i = 0; i < N; i++) { const s = i === WHITE ? POOL.white / POOL.ball : 1; if (this.up[i]) _m.compose(_p.set(POOL.x + this.x[i] + this.vx[i] * e, BED + POOL.ball * s + this.y[i], POOL.z + this.z[i] + this.vz[i] * e), this.q[i], _a.setScalar(s)); else _m.makeScale(0, 0, 0).setPosition(POOL.x, 0.3, POOL.z); this.balls.setMatrixAt(i, _m); } this.balls.instanceMatrix.needsUpdate = true; this.white.x = POOL.x + this.x[WHITE]; this.white.z = POOL.z + this.z[WHITE]; }
   say(name, vol, x, z) { this.group.localToWorld(_s.set(POOL.x + x, BED, POOL.z + z)); sfx(name, _s, vol); }
 
   update(dt, a, b) {
-    const d = Math.hypot(Math.max(0, Math.abs(a - POOL.x) - POOL.size[0] / 2), Math.max(0, Math.abs(b - POOL.z) - POOL.size[1] / 2)), on = d < 10; this.d = d; if (this.balls.visible !== on) this.balls.visible = this.stick.visible = on; if (!on) { if (this.moving || this.over) this.rack(); if (this.cue.hand) this.letGo(); this.told = false; return; }
-    this.t += dt; if (this.moving) this.roll(Math.min(dt, 0.05)); else if (this.over && (this.over -= dt) <= 0) this.rack(); if (this.dirty) this.draw(); this.cueing(dt);
+    const d = Math.hypot(Math.max(0, Math.abs(a - POOL.x) - POOL.size[0] / 2), Math.max(0, Math.abs(b - POOL.z) - POOL.size[1] / 2)), on = d < 10; this.d = d; if (this.balls.visible !== on) this.balls.visible = this.stick.visible = on; if (!on) { if (!this.game && (!this.still || this.over)) this.rack(); if (this.me) this.me.away(); return; }
+    this.t += dt; if (!this.still) this.roll(Math.min(dt, 0.05)); else if (this.over && (this.over -= dt) <= 0) { this.over = 0; this.rack(); } if (this.dirty) this.draw(); this.cueing(dt);
   }
-  // ---- the balls rolling
+  // ---- the balls rolling: so many small steps, the same ones however fast the pictures come
   roll(dt) {
-    const { x, z, vx, vz, up } = this; let top = 0; for (let i = 0; i < N; i++) if (up[i] === 2) top = Math.max(top, Math.abs(vx[i]) + Math.abs(vz[i])); const n = Math.max(1, Math.min(24, Math.ceil(top * dt / 0.012))), h = dt / n;
-    for (let s = 0; s < n; s++) {
-      for (let i = 0; i < N; i++) { if (up[i] !== 2) continue; const v = Math.hypot(vx[i], vz[i]); if (!v) continue; const k = Math.max(0, v - (0.2 + v * 0.14) * h) / v; vx[i] *= k; vz[i] *= k; x[i] += vx[i] * h; z[i] += vz[i] * h; this.edges(i); }
-      for (let i = 0; i < N; i++) if (up[i] === 2) for (let j = i + 1; j < N; j++) { if (up[j] !== 2 || !(vx[i] || vz[i] || vx[j] || vz[j])) continue; const dx = x[j] - x[i], dz = z[j] - z[i], R = this.r(i) + this.r(j), q = dx * dx + dz * dz; if (q >= R * R || q < 1e-9) continue;
-        const l = Math.sqrt(q), nx = dx / l, nz = dz / l, m = (R - l) / 2; x[i] -= nx * m; z[i] -= nz * m; x[j] += nx * m; z[j] += nz * m; const w = (vx[i] - vx[j]) * nx + (vz[i] - vz[j]) * nz; if (w <= 0) continue; const p = w * 0.965; vx[i] -= nx * p; vz[i] -= nz * p; vx[j] += nx * p; vz[j] += nz * p; this.click('poolball', w, x[i], z[i]); }
-    }
-    let going = false;
-    for (let i = 0; i < N; i++) { if (up[i] === 2) { const v = Math.hypot(vx[i], vz[i]); if (v > 0.004) { going = true; _q.setFromAxisAngle(_a.set(vz[i] / v, 0, -vx[i] / v), v * dt / this.r(i)); this.q[i].premultiply(_q); } else vx[i] = vz[i] = 0; }
-      else if (up[i] === 1) { this.y[i] -= dt * (0.25 - this.y[i] * 9); const H = this.hole(i, 9); if (H) { x[i] += (H[0] - x[i]) * Math.min(1, dt * 14); z[i] += (H[1] - z[i]) * Math.min(1, dt * 14); } if (this.y[i] < -DEEP - 0.05) { up[i] = 0; this.say('thud', 0.35, x[i], z[i]); } else going = true; } }
-    this.dirty = true; if (!going) { this.moving = false; this.settle(); }
+    const t = this.sums; this.acc += dt; while (this.acc >= H && t.moving) { this.acc -= H; t.step(); } if (!t.moving) this.acc = 0;
+    for (let i = 0; i < N; i++) { const w = Math.hypot(t.wx[i], t.wy[i], t.wz[i]); if (this.up[i] && w > 0.05) this.q[i].premultiply(_q.setFromAxisAngle(_a.set(t.wx[i] / w, t.wy[i] / w, t.wz[i] / w), w * dt)); }
+    this.dirty = true; if (!t.moving) this.settle();
   }
-  r(i) { return i === WHITE ? POOL.white : POOL.ball; }
-  click(name, v, x, z) { if (v < 0.03 || this.t - (this.clicked || 0) < 0.03 && v < (this.hard || 0)) return; this.clicked = this.t; this.hard = v; this.say(name, Math.min(1, 0.12 + v * 0.35), x, z); }
-  hole(i, much = 1) { for (let k = 0; k < HOLES.length; k++) if (Math.hypot(this.x[i] - HOLES[k][0], this.z[i] - HOLES[k][1]) < HOLES[k][2] * 0.86 * much) return HOLES[k]; return null; }
-  off(i, nx, nz, m) { const { x, z, vx, vz } = this; x[i] += nx * m; z[i] += nz * m; const w = vx[i] * nx + vz[i] * nz; if (w < 0) { vx[i] -= nx * w * 1.74; vz[i] -= nz * w * 1.74; this.click('hit_soft', -w * 0.6, x[i], z[i]); } }      // (back off a cushion)
-  edges(i) {
-    const { x, z, vx, vz } = this, r = this.r(i); if (Math.abs(x[i]) < HA - 0.06 && Math.abs(z[i]) < HB - 0.06) return; if (this.hole(i)) { this.up[i] = 1; vx[i] = vz[i] = 0; this.say('hit_soft', 0.4, x[i], z[i]); return; }
-    const sx = Math.sign(x[i]), sz = Math.sign(z[i]), az = Math.abs(z[i]); if (Math.abs(x[i]) > HA - r && az > 0.049 + JAW && az < HB - 0.06 - JAW) this.off(i, -sx, 0, Math.abs(x[i]) - HA + r); if (az > HB - r && Math.abs(x[i]) < HA - 0.06 - JAW) this.off(i, 0, -sz, az - HB + r);
-    for (let k = 0; k < JAWS.length; k++) { const dx = x[i] - JAWS[k][0], dz = z[i] - JAWS[k][1], l = Math.hypot(dx, dz); if (l < JAW + r && l > 1e-6) this.off(i, dx / l, dz / l, JAW + r - l); }
-    if (Math.abs(x[i]) > HA + 0.075 || az > HB + 0.05) { x[i] = Math.max(-HA + r, Math.min(HA - r, x[i])); z[i] = Math.max(-HB + r, Math.min(HB - r, z[i])); vx[i] = vz[i] = 0; }      // (never off the table, whatever hit it)
-  }
-  // they've all stopped: the white comes back if it went down; the table's set up again once the black's gone (or everything else has)
-  settle() { let left = 0; for (let i = 0; i < WHITE; i++) if (this.up[i] && i !== BLACK) left++; if (!this.up[BLACK] || (!left && !this.up[WHITE])) { this.over = 2.5; return; }
-    if (!this.up[WHITE]) { this.up[WHITE] = 2; this.y[WHITE] = 0; this.vx[WHITE] = this.vz[WHITE] = 0; this.z[WHITE] = HEAD - 0.03; let x = 0; for (let k = 0; k < 16; k++) { x = (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.052; let ok = true; for (let i = 0; i < WHITE; i++) if (this.up[i] === 2 && Math.hypot(this.x[i] - x, this.z[i] - this.z[WHITE]) < POOL.ball * 2.05) ok = false; if (ok) break; } this.x[WHITE] = x; this.dirty = true; this.say('clack', 0.3, x, this.z[WHITE]); } }
-  knock(i, vx, vz) { this.vx[i] = vx; this.vz[i] = vz; this.moving = true; }
 
-  // ---- a shot without holding the cue: it comes off the rails, draws back and plays it
-  shoot(x, z, v = 2) { const c = this.cue; if (!this.still || this.over || !this.up[WHITE] || c.mode === 'shot' && c.t < 0.75 || c.mode === 'hand') return false; const dx = x - POOL.x - this.x[WHITE], dz = z - POOL.z - this.z[WHITE], l = Math.hypot(dx, dz); if (l < 0.012) return false;
-    const nx = dx / l, nz = dz / l; let e = 9; if (nx) e = Math.min(e, (HA + (nx > 0 ? this.x[WHITE] : -this.x[WHITE])) / Math.abs(nx)); if (nz) e = Math.min(e, (HB + (nz > 0 ? this.z[WHITE] : -this.z[WHITE])) / Math.abs(nz)); const tilt = Math.min(0.6, Math.max(0.05, Math.atan2(RAIL + 0.02 - BED - POOL.white, Math.max(0.03, e))));      // (up over the cushion behind it)
-    c.mode = 'shot'; c.t = 0; c.v = v; c.nx = nx; c.nz = nz; c.hit = false; c.tod.set(nx * Math.cos(tilt), -Math.sin(tilt), nz * Math.cos(tilt)); return true; }
+  // ---- how the cue lies for a shot along nx, nz: up over the cushion (or a ball) that's behind the white, its tip where the spin wants it. back: how far off the white it is. (Into out.at and out.dir, the table's own metres)
+  lie(nx, nz, back, spin, out) {
+    const x = this.x[WHITE], z = this.z[WHITE], r = POOL.white, a = spin ? spin.side * 0.5 * r : 0, b = spin ? spin.top * 0.5 * r : 0; let e = 9; if (nx) e = Math.min(e, (HA + (nx > 0 ? x : -x)) / Math.abs(nx)); if (nz) e = Math.min(e, (HB + (nz > 0 ? z : -z)) / Math.abs(nz)); let t = Math.max(0.05, Math.atan2(RAIL + 0.022 - BED - r - b, Math.max(0.03, e)));
+    for (let i = 0; i < WHITE; i++) { if (this.up[i] !== 2) continue; const dx = this.x[i] - x, dz = this.z[i] - z, l = -(dx * nx + dz * nz); if (l > 0.02 && l < 1.3 && Math.abs(dx * nz - dz * nx) < POOL.ball + 0.012) t = Math.max(t, Math.atan2(POOL.ball * 2 + 0.014 - r - b, l)); }
+    t = Math.min(0.62, t); const c = Math.cos(t), s = Math.sin(t), f = Math.sqrt(Math.max(0, r * r - a * a - b * b)) + back + LONG; out.dir.set(nx * c, -s, nz * c); out.at.set(x - nz * a + nx * s * b, BED + r + c * b, z + nx * a + nz * s * b).addScaledVector(out.dir, -f); return out; }
+  // ---- a shot by somebody who's not holding it: the cue comes off the rails, draws back and plays it
+  shoot(x, z, v = 2, spin = null, by = undefined) { const c = this.cue; if (!this.still || this.over || this.up[WHITE] !== 2 || c.mode === 'hand' || c.mode === 'shot' && c.t < 0.75 || by !== undefined && !this.mayI(by)) return false; const dx = x - POOL.x - this.x[WHITE], dz = z - POOL.z - this.z[WHITE], l = Math.hypot(dx, dz); if (l < 0.012) return false;
+    c.mode = 'shot'; c.t = 0; c.v = Math.min(TOP, v); c.nx = dx / l; c.nz = dz / l; c.spin = spin; c.by = by; c.hit = false; return true; }
   tap(ray, reach) {
-    this.group.worldToLocal(_c.copy(ray.origin)); const e = this.group.matrixWorld.elements; _d.set(ray.direction.x * e[0] + ray.direction.z * e[2], ray.direction.y, ray.direction.x * e[8] + ray.direction.z * e[10]); if (!this.balls.visible || _d.y > -0.02) return false; const t = (BED + POOL.ball - _c.y) / _d.y; if (t < 0 || t > reach) return false;
-    let x = _c.x + _d.x * t - POOL.x, z = _c.z + _d.z * t - POOL.z; if (Math.abs(x) > HA + 0.1 || Math.abs(z) > HB + 0.1 || this.d > 1.3) return false; const w = Math.hypot(x - this.x[WHITE], z - this.z[WHITE]); let v = 0.9 + Math.min(1.8, w) * 2.3;
-    if (w < POOL.white * 1.5) { const l = Math.hypot(_d.x, _d.z) || 1; x = this.x[WHITE] + _d.x / l; z = this.z[WHITE] + _d.z / l; v = 2.2; }      // (the white itself: away from you)
-    this.shoot(x + POOL.x, z + POOL.z, v); return true;
-  }
+    this.group.worldToLocal(_c.copy(ray.origin)); this.turnIn(_d.copy(ray.direction)); if (!this.balls.visible || _d.y > -0.02) return false; const t = (BED + POOL.ball - _c.y) / _d.y; if (t < 0 || t > reach || this.d > 1.3) return false; if (Math.abs(_c.x + _d.x * t - POOL.x) > HA + 0.12 || Math.abs(_c.z + _d.z * t - POOL.z) > HB + 0.12) return false; if (this.me) this.me.start(); return true; }
+  view(on) { if (this.me) this.me.view(on); }
   cueing(dt) {
-    const c = this.cue; c.cool -= dt;
+    const c = this.cue;
     if (c.mode === 'shot') { c.t += dt; const T = c.t, back = T < 0.42 ? 0.05 + 0.17 * Math.sin(Math.min(1, T / 0.42) * Math.PI / 2) : T < 0.5 ? 0.22 - 0.22 * ((T - 0.42) / 0.08) ** 2 : -0.05 * Math.min(1, (T - 0.5) / 0.08);
-      if (!c.hit) c.w.set(this.x[WHITE], BED + POOL.white, this.z[WHITE]); c.to.copy(c.w).addScaledVector(c.tod, -LONG - POOL.white - back); const k = T < 0.42 ? 1 - Math.exp(-dt * 14) : 1; c.at.lerp(c.to, k); c.dir.lerp(c.tod, k).normalize(); this.setCue();
-      if (!c.hit && T >= 0.5) { c.hit = true; this.knock(WHITE, c.nx * c.v, c.nz * c.v); this.say('poolball', Math.min(1, 0.25 + c.v * 0.2), c.w.x, c.w.z); } if (T > 0.75 && (!this.moving || T > 1.6)) this.restCue(); return; }
+      if (!c.hit) { this.lie(c.nx, c.nz, Math.max(0, back), c.spin, SHOT); c.to.copy(SHOT.at); c.tod.copy(SHOT.dir); } else c.to.copy(SHOT.at).addScaledVector(SHOT.dir, -back); const k = T < 0.42 ? 1 - Math.exp(-dt * 14) : 1; c.at.lerp(c.to, k); c.dir.lerp(c.tod, k).normalize(); this.setCue();
+      if (!c.hit && T >= 0.5) { this.lie(c.nx, c.nz, 0, c.spin, SHOT); c.hit = true; this.strike(c.nx, c.nz, c.v, c.spin, c.by); } if (T > 0.75 && (this.still || T > 1.6)) this.restCue(); return; }
     if (c.mode === 'rest' && c.t < 1) { c.t += dt; const k = c.t >= 1 ? 1 : 1 - Math.exp(-dt * 7); c.at.lerp(c.to, k); c.dir.lerp(c.tod, k).normalize(); if (c.t < 0.5) c.at.y += dt * 0.5; this.setCue(); }
   }
-  // ---- in a headset
-  play(dt, p, hint) {
-    if (!this.balls.visible || !(dt > 0)) return; if (p.flatMode) { if (!this.told && this.d < 1.1) { this.told = true; if (hint) hint('Tap the pool table to play a shot'); } return; }
-    const c = this.cue;
-    for (let i = 0; i < 2; i++) { const h = p.hands[i], g = !!h.grabbing, fresh = g && !this.was[i]; this.was[i] = g; if (!h.tracked) continue; this.group.worldToLocal(_a.copy(h.pos)); _a.x -= POOL.x; _a.z -= POOL.z;
-      if (fresh && !c.hand && c.mode === 'rest' && !h.held && !h.heldPart && !h.remoteGrab && !h.extra && !h.door && !p.menuLock) { const t = Math.max(0, Math.min(LONG, _b.subVectors(_a, c.at).dot(c.dir))); if (_b.copy(c.at).addScaledVector(c.dir, t).distanceTo(_a) < 0.13) { c.hand = h; c.mode = 'hand'; c.t = 0; h.extra = TAG; h.extraCurl = FIST; if (h.pulse) h.pulse(0.4, 30); } }
-      if (c.hand === h || h.held || h.heldPart || h.extra || this.over) continue;
-      // a hand among the balls: whatever it touches is shoved out of its way
-      const y = _a.y - BED; if (y < -0.03 || y > 0.13 || Math.abs(_a.x) > HA + 0.08 || Math.abs(_a.z) > HB + 0.08) continue; this.turn(_c.copy(h.vel)); for (let k = 0; k < N; k++) { if (this.up[k] !== 2) continue; const dx = this.x[k] - _a.x, dz = this.z[k] - _a.z, l = Math.hypot(dx, dz), R = 0.045 + this.r(k); if (l >= R || l < 1e-5) continue; const nx = dx / l, nz = dz / l, w = _c.x * nx + _c.z * nz; this.x[k] += nx * (R - l); this.z[k] += nz * (R - l); const go = Math.min(3, Math.max(w, 0) * 1.05 + 0.02), had = this.vx[k] * nx + this.vz[k] * nz; if (go > had) this.knock(k, this.vx[k] + nx * (go - had), this.vz[k] + nz * (go - had)); this.edges(k); this.dirty = true; if (w > 0.15 && h.pulse) h.pulse(0.2, 15); }
-    }
-    const h = c.hand; if (!h) return; if (h.extra !== TAG || !h.tracked && (c.lost = (c.lost || 0) + dt) > 0.6 || this.d > 3.5) { this.letGo(); return; } if (!h.tracked) return; c.lost = 0; c.t += dt;
-    // the cue: held near its fat end, along to your other hand if that's down on the table steadying it (or right by it), or else the way you're pointing
-    const o = p.hands[h === p.hands[0] ? 1 : 0]; this.group.worldToLocal(_a.copy(h.pos)); _a.x -= POOL.x; _a.z -= POOL.z; h.ctrl.getWorldQuaternion(_q2); this.turn(_d.set(0, 0, -1).applyQuaternion(_q2)); let two = false;
-    if (o.tracked && !o.held && !o.heldPart) { this.group.worldToLocal(_b.copy(o.pos)); _b.x -= POOL.x; _b.z -= POOL.z; _b.y += 0.015; const down = Math.abs(_b.x) < HA + 0.35 && Math.abs(_b.z) < HB + 0.35 && _b.y > BED - 0.1 && _b.y < BED + 0.28, l = _b.sub(_a).length(); if (l > 0.2 && l < 1.15 && _b.dot(_d) > l * (down ? 0.6 : 0.95)) { _d.copy(_b).normalize(); two = true; } }
-    const k = c.t < 0.25 ? 1 - Math.exp(-dt * 16) : two ? 1 : 1 - Math.exp(-dt * 30); c.dir.lerp(_d, k).normalize(); _b.copy(_a).addScaledVector(c.dir, -0.3); c.at.lerp(_b, c.t < 0.25 ? k : 1);
-    const over = (q) => Math.abs(q.x) < HA && Math.abs(q.z) < HB; _n.copy(c.at).addScaledVector(c.dir, LONG); if (over(_n) && _n.y < BED + 0.012) { _n.y = BED + 0.012; c.dir.subVectors(_n, c.at).normalize(); } this.setCue();      // (its tip never goes through the cloth)
-    // its tip, and what it's gone through since last time
-    if (c.t > 0.3 && c.cool <= 0 && !this.over) { const s = _b.subVectors(_n, c.tip).dot(c.dir) / dt, f = Math.hypot(c.dir.x, c.dir.z); if (s > 0.12 && s < 14 && f > 0.4) { let best = -1, bt = 9; const L = _b.length() || 1e-6; for (let i = 0; i < N; i++) { if (this.up[i] !== 2) continue; const r = this.r(i); _p.set(this.x[i], BED + r, this.z[i]).sub(c.tip); const t = Math.max(0, Math.min(L, _p.dot(_b) / L)); _p.addScaledVector(_b, -t / L); if (Math.hypot(_p.x, _p.z) < r + 0.004 && Math.abs(_p.y) < r + 0.03 && t < bt) { bt = t; best = i; } }
-      if (best >= 0) { const v = Math.min(5.5, s * 1.55); this.knock(best, c.dir.x / f * v, c.dir.z / f * v); c.cool = 0.35; this.say('poolball', Math.min(1, 0.25 + v * 0.2), this.x[best], this.z[best]); if (h.pulse) h.pulse(Math.min(1, 0.3 + v * 0.15), 30); if (two && o.pulse) o.pulse(0.2, 20); } } }
-    c.tip.copy(_n);
-  }
+  // ---- you: fetched when you first come near
+  play(dt, game, hint) { if (this.me) { this.me.update(dt); return; } if (this.asked || !(this.d < 6) || !this.balls.visible) return; this.asked = true; import('../xmas/poolshot.js').then(m => { if (!this.gone) this.me = new m.PoolShot(this, game, hint); }).catch(e => console.warn('the pool table', e)); }
   // (a direction in the game's metres, as the building has it)
-  turn(v) { const e = this.group.matrixWorld.elements, x = v.x * e[0] + v.z * e[2], z = v.x * e[8] + v.z * e[10]; v.x = x; v.z = z; return v; }
-  dispose() { this.letGo(); for (const o of [this.balls, this.stick]) { o.removeFromParent(); o.geometry.dispose(); o.dispose(); } this.mat.dispose(); }
+  turnIn(v) { const e = this.group.matrixWorld.elements, x = v.x * e[0] + v.z * e[2], z = v.x * e[8] + v.z * e[10]; v.x = x; v.z = z; return v; }
+  dispose() { this.gone = true; if (this.me) this.me.dispose(); this.me = null; for (const o of [this.balls, this.stick]) { o.removeFromParent(); o.geometry.dispose(); o.dispose(); } this.mat.dispose(); }
 }
