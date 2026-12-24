@@ -7,7 +7,7 @@ import numpy as np
 from clubin_kit import LAMP, LAYERS, REG, Heap, smooth, rounded, v3, nrm, lin, PLAIN, METAL, GLOW
 import clubin_parts as P
 from clubin_parts import FLOOR, W3, U3, MID, SOFFIT, LOW, BEAM, JOIST, BLUE, BRASS, CHROME, DARK, TAN, bottle, glass, stool
-CT, BLUE2 = 1.035, (32, 124, 200); LEATHER, MAHOG, BAIZE = (206, 104, 56), (104, 52, 32), (30, 150, 84)
+CT, BLUE2 = 1.035, (32, 124, 200); LEATHER, MAHOG, BAIZE = (206, 104, 56), (104, 52, 32), (16, 108, 58)
 TU, TW, BED, A, B, OUT, RAIL, BALL = -10.95, 6.2, .79, .457, .9145, (1.0675, .61), .832, .0254      # (the pool table: its middle; its cloth; half what there is to play on, across and along; half its outside; its rail; a ball)
 
 def strip(h, name, x0, y0, x1, y1, z, i=0, n=1, gloss=.2, kind=PLAIN, tint=(255, 255, 255), back=False):
@@ -190,14 +190,14 @@ def pooltable(h):
     """a pub's pool table, its long way along x, its middle at nought, heights from the terrace: green cloth, dark polished wood, black pockets, a slot for the money"""
     from shapely.geometry import Point, box as sq
     from shapely.ops import unary_union
-    far = h.far; n = 6 if far else 16; pk = pocketspots(); holes = unary_union([Point(x, z).buffer(r, n // 4 if far else 5) for x, z, r, _ in pk]); h.wear('cloth', BAIZE, 0, m=.05)
+    far = h.far; n = 6 if far else 16; pk = pocketspots(); holes = unary_union([Point(x, z).buffer(r, n // 4 if far else 5) for x, z, r, _ in pk]); h.wear('cloth', BAIZE, 0, m=.03)
     plate(h, sq(-B - .03, -A - .03, B + .03, A + .03).difference(holes), BED - .02, BED, 26 if far else 120, 0, None)
     # the lines on the cloth: the one you break from, its half circle, the spot for the black
     h.wear('plaster', (206, 224, 206), 0); x = B - .366; y = BED + .0006; q = .0016
     h.quad((x - q, y, A), (x + q, y, A), (x + q, y, -A), (x - q, y, -A), n=(0, 1, 0)); a = np.linspace(-math.pi / 2, math.pi / 2, 8 if far else 24); h.grid([[(x + math.cos(t) * r, y, math.sin(t) * r) for t in a] for r in (.1525 - q, .1525 + q)], face=(0, 1, 0))
     with h.at(-B / 2, y, 0): h.wear('plaster', (20, 24, 22), 0); h.lathe([(.006, 0), (.0001, .0002)], 8)
     # the cushions
-    h.wear('cloth', BAIZE, 0, m=.05); e = .0495
+    h.wear('cloth', BAIZE, 0, m=.03); e = .0495
     for run, inn in cushions(far):
         rows = []
         for y, off in ((.0015, .016), (.029, .0), (.034, .0008), (.0395, .012)): rows.append([(p[0] - d[0] * off, BED + y, p[1] - d[1] * off) for p, d in run])
