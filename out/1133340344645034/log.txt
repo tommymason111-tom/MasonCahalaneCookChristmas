@@ -1,0 +1,1 @@
+HOLES 7s CON THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
