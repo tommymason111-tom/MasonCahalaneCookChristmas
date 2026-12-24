@@ -1,0 +1,7 @@
+mk_iphone_sandybay 11s tommy roam: worked out here, 2638 ms, key fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+mk_iphone_sandybay 21s karen hangry: worked out here, 2714 ms, key fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+mk_iphone_sandybay 31s joan roam: worked out here, 2684 ms, key fin|map sandybay|112.1k25jmu1x3glr9|a900865828.6b399e5c37.13133cd049
+mk_iphone_sandybay 40s jimmy fling: worked out here, 2513 ms, key fin|map sandybay fling|119.1n875a7jayqul|a900865828.6b399e5c37.13133cd049
+mk_iphone_sandybay 50s lisa fling: worked out here, 2733 ms, key fin|map sandybay fling|119.1n875a7jayqul|a900865828.6b399e5c37.13133cd049
+mk_iphone_sandybay 50s the key is the same every time
+mk_iphone_sandybay 50s PROBLEMS 1 warning sharper: strips could not be checked
