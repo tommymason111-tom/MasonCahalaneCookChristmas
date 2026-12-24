@@ -192,7 +192,7 @@ export class Park {
 
   update(dt, cam) {
     if (this.dead) return; this.t += dt; PM.water.set(this.t * 0.02, this.t * 0.013); cam.getWorldPosition(_w); cam.getWorldDirection(_d); const x = _w.x, z = _w.z; if (this.waiting) this.waiting(x, z); this.forest.tick(dt, cam); for (const g of this.gates) g.update(dt, x, z, this.movers, this.under); if (this.built) doors(_w, dt); this.pool.update(dt, x, z);
-    if (this.built) { if (!this.club) this.club = new ClubInside(this.root); this.club.update(dt, x, z); }      // (the inside of the clubhouse: clubin.js)
+    if (this.built) { if (!this.club) this.club = new ClubInside(this.root); this.club.update(dt, x, z, this.ahead ? Math.hypot(this.ahead.x, this.ahead.z) * 1.5 : 0); }      // (the inside of the clubhouse: clubin.js)
     if (this.ready.length) this.put(...this.ready.shift());
     if (!HOMES[0].near && !(this.again > this.t)) { this.again = this.t + 6; loadHomes().then(() => { this.dirty = true; }, () => {}); }      // (they didn't come the first time: the network)
     if (!this.farM && this.farNext < this.t) { this.farNext = this.t + 8; this.distance().catch(() => {}); }
@@ -210,9 +210,9 @@ export class Park {
     const homes = (L, lim) => { for (const h of L) { const dx = h.x - x, dz = h.z - z, d = Math.hypot(dx, dz) - h.r; if (d > lim || !seen(dx, dz, h.r + 1)) continue; const v = h.lv; h.lv = d < 20 + (v === 0 ? LAG : 0) ? 0 : d < 52 + (v <= 1 ? LAG : 0) ? 1 : 2; ST.homes++;
       if (d < 62 && LIT(h.id) && !h.d.colours) this.lights(h, d);
       this.row(h.d, h.lv).list.push(h); if (h.lv === 0 && h.d.glass) this.row(h.d, 3).list.push(h); if (d < 22 && h.num !== '?' && plates.length < 24) plates.push(h); } };
-    const lods = (L, F, far) => { for (const t of L) { const dx = t.x - x, dz = t.z - z, d = Math.hypot(dx, dz); if (t.taken || !seen(dx, dz, 4)) continue; t.lv = d < F[0] + (t.lv === 0 ? LAG : 0) ? 0 : d < F[1] + (t.lv <= 1 ? LAG * 2 : 0) ? 1 : 2; ST.things++; if (t.lv === 2) { far(t, d).list.push(t); continue; } const q = this.lot(t.id, t.lv === 1); if (q) for (const m of q) m.list.push(t); } };
+    const S = this.seein; const lods = (L, F, far) => { for (const t of L) { const dx = t.x - x, dz = t.z - z, d = Math.hypot(dx, dz); if (t.taken || !seen(dx, dz, 4) || (S && S.take(t, d))) continue; t.lv = d < F[0] + (t.lv === 0 ? LAG : 0) ? 0 : d < F[1] + (t.lv <= 1 ? LAG * 2 : 0) ? 1 : 2; ST.things++; if (t.lv === 2) { far(t, d).list.push(t); continue; } const q = this.lot(t.id, t.lv === 1); if (q) for (const m of q) m.list.push(t); } };
     if (this.farM) this.farSee(seen, x, z); this.forest.update(x, z, seen, this.under && ((u, v) => this.pressed(u, v)));
-    if (this.homes) { homes(this.homes, 1e9); lods(this.cars, CAR, () => D.car); }
+    if (this.homes) { homes(this.homes, 1e9); lods(this.cars, CAR, () => D.car); if (S) S.show(); }      // (S: the ones near you have windows you can see through, seein.js)
     for (const s of this.sq.values()) { const sx = s.x - x, sz = s.z - z, near = Math.hypot(Math.max(0, Math.abs(sx) - HALF), Math.max(0, Math.abs(sz) - HALF)); s.fine(near < (s.close ? 48 : 42)); if (near > SEE + 16 || !seen(sx, sz, 46)) continue; if (!this.homes) homes(s.homes, SEE);
       for (const t of s.things) { if (t.taken || (this.homes && t.big) || (t.tree && (!this.homes || this.away.has(t.sort)))) continue; const dx = t.x - x, dz = t.z - z, q = dx * dx + dz * dz, F = t.F || (t.F = FAR[t.id.replace(/-\d+$/, '')] || [30, SEE]); if (q > F[1] * F[1] || !seen(dx, dz, 3)) continue; t.g = Math.min(1, Math.max(0.02, (F[1] - Math.sqrt(q)) / GROW)); if (this.under && q < 60 && SOFT.test(t.id) && this.pressed(t.x, t.z)) t.g *= 0.16; if (t.id === 'posy') { if (D) { ST.things++; D.posy.list.push(t); } continue; } const lim = F[0] + (t.far ? 0 : LAG); t.far = q > lim * lim; const L = this.lot(t.id, t.far); if (L) { ST.things++; for (const m of L) m.list.push(t); } } }
     if (D) { this.grass(x, z, seen, D.tuft.list, D.mown.list); for (const m of Object.values(D)) m.show(); }

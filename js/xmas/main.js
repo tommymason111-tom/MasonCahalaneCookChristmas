@@ -42,6 +42,7 @@ import { Tipsy } from './tipsy.js';      // (a few beers. Before anything's draw
 import { Look, richMaterials } from '../look.js';      // (HIGH / ULTRA: soft shading in the corners, the glow on the lights, the grade; richer materials)
 import { roomEnvTex } from '../levels/sandybay_tex.js';
 import { grassTufts } from '../levels/outdoor.js';      // (the breeze in the bushes, hedges and trees: all in the shader)
+import { SeeIn } from '../levels/seein.js';      // (the neighbours' parked cars: windows you can see through, when you're near)
 import { Driving } from './drive.js';      // (the family's cars, and driving them)
 import { Tubs } from './choctub.js';      // (the tubs of chocolates that open)
 import { initDetails } from './details.js';      // (the little details: steam, the tree's lights, the clocks, the cat, the post... details.js)
@@ -55,8 +56,9 @@ import * as famtex from '../famtex.js';      // (phones and headsets: the family
 import * as blackbox from './blackbox.js';      // (where it had got to, if it ever closes by itself)
 import { inStrips } from '../sharper.js';
 import { countOn, setCap, full, sent as handed, nextPicture } from '../chipload.js';
-import { step, setPace, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
-import { sweep as clearChip, partsOf, onChip } from './ledger.js';
+import { earlyFor } from '../early.js';
+import { step, setPace, whilePlaying, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
+import { sweep as clearChip, partsOf, onChip, lost as forgetChip } from './ledger.js';
 import { Comfort } from './vrcomfort.js';
 import { floorTop } from './floortop.js';      // (the floor as it's drawn: its planks, carpet and rugs)
 import { Solid } from './solid.js';      // (is there anything in the way of your hand?)
@@ -180,10 +182,11 @@ const CHOOSING = { sh: 1, mb: 2 }, COMING = { sh: 2, mb: 6 }, TITLE = { sh: 4, m
 setCap(() => (!APP.wait || !APP.wait.on || !renderer.xr.isPresenting ? (AHEAD && !APP.world ? TITLE : null) : APP.wait.choosing ? CHOOSING : COMING));
 const calm = async () => { do await chipRest(); while (APP.wait && APP.wait.on && renderer.xr.isPresenting && APP.wait.rest((APP.session && APP.session.frameRate) || 72)); };      // (and while you're choosing in the hallway, it leaves it alone when it needs it: vrwait.js)
 // (with the hallway up there's nothing to keep smooth but the hallway: as much as fits between two pictures of it, not one step a picture)
+let drawnAt = -1e9; whilePlaying(() => (looping && !APP.busy && window.XM && XM.allIn && performance.now() - drawnAt < 500 ? nextFrame : null));      // (and once you're in and playing, whatever's got ready on the side has a little of each picture; if none are being drawn, there's nothing to keep smooth)
 const waiting = () => !!(APP.wait && APP.wait.on), SLICE = () => (waiting() && renderer.xr.isPresenting ? APP.wait.spare((APP.session && APP.session.frameRate) || 72) : 14), pause = () => (waiting() ? step() : nextFrame());
 Ragdoll.pace = pause;
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
-const wake = () => { nextPicture(); if (frameWaiters.length) { const w = frameWaiters.splice(0); setTimeout(() => { for (const f of w) f(); }, 0); } };      // (the bringing-in's steps: one a frame, just after it)
+const wake = () => { drawnAt = performance.now(); nextPicture(); if (frameWaiters.length) { const w = frameWaiters.splice(0); setTimeout(() => { for (const f of w) f(); }, 0); } };      // (the bringing-in's steps: one a frame, just after it)
 function tick() {
   wake();
   if (waiting()) { carols.update(); APP.wait.frame(); return; }
@@ -579,6 +582,7 @@ function jump() { if (G.over || player.drive) return; if (player.seat) { toggleS
 // the family's cars (Free Roam: in Nan's Hangry there's no time for a drive)
 const canDrive = () => SEL.mode !== 'roam' ? 'Not now: Nan\'s hungry!' : (carrier && carrier.who) || (mode && mode.busy) ? 'Hands full!' : true;
 await step(); let driving = null; if (room.cars && room.cars.length) try { driving = new Driving(game, { allowed: canDrive, hint: (t) => touch.hint(t), fade: (fn) => APP.comfort.blink(fn), empty: () => { if (loose && loose.held) loose.drop(); player.flatDrop && player.flatDrop(); }, shake: (on) => { for (const e of room.loose || []) if (e.mesh && !e.held && on(e.mesh.position)) loose && loose.wake && loose.wake(e); } }); } catch (e) { console.warn('cars', e); }
+const seein = room.seein = room.park || room.parked ? new SeeIn({ scene, renderer, camera, room }) : null;
 // (a secret, at Sandy Bay: dream/dream.js)
 let farCopies = null; let dream = null; player.claim = (h, k) => !!(dream && SEL.mode === 'roam' && dream.press(h, k));      // (here before any of the surprises put themselves in front of it, whichever of them's in first)
 const wakeDream = () => { if (dream || W.dead || SEL.place !== 'sandybay' || SEL.mode === 'fling' || !driving || !room.park) return; import('./dream/dream.js').then(m => m.Dream.open(game, { driving, zoom, camera, renderer, hud, app: APP, touch, carols, loose, hint: (t) => touch.hint(t), hold: (on) => hold(on), restart: () => replay(), xr: () => renderer.xr.isPresenting })).then(d => { if (W.dead) return d.dispose(); dream = game.dream = d; }).catch(e => console.warn('dream', e)); };
@@ -606,7 +610,7 @@ const isProp = (o) => o.isSkinnedMesh || o === player.rig || !!(o.userData && (o
 const _md = new THREE.Vector3(), DOORS = new Set((room.doors || []).map(d => d.group)), solid = game.solid = new Solid(scene, isProp);
 // THE FLOOR YOU SEE (floortop.js): what everybody stands, lies and drops things on. (room.floorAt is the boards under it: a centimetre or two lower)
 const floor = floorTop(room, solid); room.floorTop = floor.top; room.floorUnder = floor.under; if (room.park) room.park.pool.join(game); const bar = game.bar = room.park && SEL.mode !== 'fling' ? new Bar(game) : null;      // (making drinks at the clubhouse: bar.js)      // (the swimming pool: whose splashes they are. levels/park_pool.js)
-{ const on = room.park ? room.park.over(floor.on) : floor.on; room.drawnOn = driving ? driving.over(on) : on; } room.floorSeen = false; FLOOR.at = floor.top; FLOOR.up = 0.003; crumbs.floor = floor.under;
+earlyFor(game); { const on = room.park ? room.park.over(floor.on) : floor.on; room.drawnOn = driving ? driving.over(on) : on; } room.floorSeen = false; FLOOR.at = floor.top; FLOOR.up = 0.003; crumbs.floor = floor.under;
 const seenBlocked = (a, b) => { const d = a.distanceTo(b); return d >= 0.12 && solid.hits(a, b, d - 0.1); };
 // (a thing has size: if you can see any part of it (its middle, top, bottom or sides: a coat hanging in an open bay, under the
 // shelf above it), you can take it)
@@ -920,7 +924,7 @@ function frame(simDt) {
     look.render(scene, menuCam); return;
   }
   if (player.flatMode) updateZoom(dt);
-  player.update(xr ? dt0 : dt, G.time); if (driving) driving.update(dt); if (dream && SEL.mode === 'roam') dream.update(dt); player.updateFace(dt);
+  player.update(xr ? dt0 : dt, G.time); if (driving) driving.update(dt); if (dream && SEL.mode === 'roam') dream.update(dt); if (seein) seein.update(dt, XM.allIn); player.updateFace(dt);
   if (!(mode && mode.noEat)) for (const h of player.flatMode ? [player.flatHolder] : player.hands) { const it = h && h.held; if (!it || it.dead) continue; if (mouthGap(it) < TUNING.mouthRadius) bite(it, h); }
   if (!room.floorSeen && XM.allIn) room.floorSeen = solid.tick(xr ? 0.7 : 2);      // (sorting the house's shapes, for reaching: solid.js)
   rescueFood(game, dt);      // (anything that's ended up where you can't get to it goes back on a proper spot)
@@ -1116,7 +1120,8 @@ async function dispose() {
   tidy('pool', () => { if (pool) pool.dispose(); pool = game.pool = null; });
   tidy('neighbours', () => { if (npc) npc.dispose(); npc = game.npc = null; });
   tidy('people', () => { for (const c of cast.splice(0)) tidy(c.id, () => c.dispose()); }); tidy('teddy', () => teddy && teddy.dispose());
-  tidy('hung', () => { if (hung) hung.dispose(); hung = null; }); tidy('taps', () => { if (taps) taps.dispose(); taps = game.taps = null; }); tidy('extras', () => { if (extras) extras.dispose(); extras = game.extras = null; }); tidy('tipsy', () => tipsy && tipsy.dispose()); tidy('comfort', () => { if (APP.comfort.on === camera) APP.comfort.takeOff(); }); tidy('bar', () => { if (bar) bar.dispose(); }); tidy('dream', () => { if (dream) dream.dispose(); dream = game.dream = player.claim = null; }); tidy('cars', () => { if (driving) driving.dispose(); document.body.classList.remove('ui-drive'); }); tidy('loose', () => loose && loose.dispose()); tidy('reach', () => player.reach && player.reach.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());
+  tidy('hung', () => { if (hung) hung.dispose(); hung = null; });
+  tidy('taps', () => { if (taps) taps.dispose(); taps = game.taps = null; }); tidy('extras', () => { if (extras) extras.dispose(); extras = game.extras = null; }); tidy('tipsy', () => tipsy && tipsy.dispose()); tidy('comfort', () => { if (APP.comfort.on === camera) APP.comfort.takeOff(); }); tidy('bar', () => { if (bar) bar.dispose(); }); tidy('dream', () => { if (dream) dream.dispose(); dream = game.dream = player.claim = null; }); tidy('cars', () => { if (driving) driving.dispose(); document.body.classList.remove('ui-drive'); }); tidy('see in', () => { if (seein) seein.dispose(); room.seein = null; }); tidy('loose', () => loose && loose.dispose()); tidy('reach', () => player.reach && player.reach.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());
   tidy('physics', () => { const w = physics.world; for (const c of w.constraints.slice()) w.removeConstraint(c); for (const b of w.bodies.slice()) w.removeBody(b); forget(w); });
   tidy('far', () => { if (farCopies) farCopies.dispose(); farCopies = null; });
   quality.detach(); nextHouse();
@@ -1159,7 +1164,7 @@ async function switchTo(pick = {}, { fresh = false } = {}) {
     blackbox.begin([to.me, to.place, to.mode].join(' ')); PM('switch'); line.hurry(true);
     const page = !renderer.xr.isPresenting && !waiting(), hall = page ? PAGE : hallNow(); if (!hall.on) hall.show(sayWait(to)); else hall.wait(sayWait(to)); setPace(page ? null : calm, SLICE); await nextFrame(); await nextFrame();      // (it's on screen before anything's touched)
     const old = APP.world; APP.world = null; if (old) await old.dispose(); lap('out');
-    if (!fresh) T.cleared = await clearHouse(APP.wait); if (page) { window.__ls('house'); await sleep(0); } lap('clear');
+    if (!fresh) T.cleared = await clearHouse(APP.wait); else forgetChip(); if (page) { window.__ls('house'); await sleep(0); } lap('clear');
     hall.at(0.05); APP.pick = to;
     const world = await buildWorld(to, page ? { first: true, again: true } : { at: (k) => hall.at(k > 0.72 ? k : 0.05 + 0.67 * k), waited: true }); piccache.release(); lap('house');      // (on a screen: just as the first one's built)
     if (!page) { await world.peopleIn; await world.ready(); } lap('people');      // (on a screen they come in once you're in, as ever)
