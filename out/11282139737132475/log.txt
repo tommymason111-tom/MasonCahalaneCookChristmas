@@ -1,2 +1,149 @@
 ui2-no 24s in sandybayroam
 ui2-no 27s SAYS sharper: strips could not be checked
+ui2-no 81s SAYS SIM TypeError: this.away.home is not a function
+    at Extras.clear (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:63:38)
+    at Extras.update (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:47:123)
+    at frame (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:953:36)
+    at Object.sim (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:379:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/thre
+ui2-no 81s SAYS SIM TypeError: this.away.update is not a function
+    at Extras.update (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:46:30)
+    at frame (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:953:36)
+    at Object.sim (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:379:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+ui2-no 81s SAYS SIM TypeError: this.away.update is not a function
+    at Extras.update (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:46:30)
+    at frame (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:953:36)
+    at Object.sim (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:379:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+ui2-no 81s SAYS SIM TypeError: this.away.update is not a function
+    at Extras.update (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:46:30)
+    at frame (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:953:36)
+    at Object.sim (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:379:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+ui2-no 81s SAYS SIM TypeError: this.away.update is not a function
+    at Extras.update (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:46:30)
+    at frame (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:953:36)
+    at Object.sim (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:379:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+ui2-no 81s SAYS SIM TypeError: this.away.update is not a function
+    at Extras.update (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:46:30)
+    at frame (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:953:36)
+    at Object.sim (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:379:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+ui2-no 81s SAYS SIM TypeError: this.away.update is not a function
+    at Extras.update (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:46:30)
+    at frame (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:953:36)
+    at Object.sim (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:379:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+ui2-no 81s SAYS SIM TypeError: this.away.update is not a function
+    at Extras.update (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:46:30)
+    at frame (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:953:36)
+    at Object.sim (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:379:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:29963:36)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:13614:3)
+ui2-no 81s SAYS SIM TypeError: this.away.home is not a function
+    at Extras.clear (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:63:38)
+    at d.start (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:56:208)
+    at Dream.update (http://localhost:39211/js/xmas/dream/dream.js?v=7293529313:53:85)
+    at frame (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:916:114)
+    at Object.sim (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:379:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/th
+ui2-no 81s SAYS SIM TypeError: this.away.home is not a function
+    at Extras.clear (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:63:38)
+    at d.start (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:56:208)
+    at Dream.update (http://localhost:39211/js/xmas/dream/dream.js?v=7293529313:53:85)
+    at frame (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:916:114)
+    at Object.sim (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:379:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/th
+ui2-no 81s SAYS SIM TypeError: this.away.home is not a function
+    at Extras.clear (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:63:38)
+    at d.start (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:56:208)
+    at Dream.update (http://localhost:39211/js/xmas/dream/dream.js?v=7293529313:53:85)
+    at frame (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:916:114)
+    at Object.sim (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:379:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/th
+ui2-no 81s SAYS SIM TypeError: this.away.home is not a function
+    at Extras.clear (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:63:38)
+    at d.start (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:56:208)
+    at Dream.update (http://localhost:39211/js/xmas/dream/dream.js?v=7293529313:53:85)
+    at frame (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:916:114)
+    at Object.sim (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:379:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/th
+ui2-no 81s SAYS SIM TypeError: this.away.home is not a function
+    at Extras.clear (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:63:38)
+    at d.start (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:56:208)
+    at Dream.update (http://localhost:39211/js/xmas/dream/dream.js?v=7293529313:53:85)
+    at frame (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:916:114)
+    at Object.sim (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:379:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/th
+ui2-no 81s SAYS SIM TypeError: this.away.home is not a function
+    at Extras.clear (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:63:38)
+    at d.start (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:56:208)
+    at Dream.update (http://localhost:39211/js/xmas/dream/dream.js?v=7293529313:53:85)
+    at frame (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:916:114)
+    at Object.sim (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:379:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/th
+ui2-no 81s SAYS SIM TypeError: this.away.home is not a function
+    at Extras.clear (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:63:38)
+    at d.start (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:56:208)
+    at Dream.update (http://localhost:39211/js/xmas/dream/dream.js?v=7293529313:53:85)
+    at frame (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:916:114)
+    at Object.sim (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:379:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/th
+ui2-no 81s SAYS SIM TypeError: this.away.home is not a function
+    at Extras.clear (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:63:38)
+    at d.start (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:56:208)
+    at Dream.update (http://localhost:39211/js/xmas/dream/dream.js?v=7293529313:53:85)
+    at frame (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:916:114)
+    at Object.sim (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:379:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/th
+ui2-no 81s SAYS SIM TypeError: this.away.home is not a function
+    at Extras.clear (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:63:38)
+    at d.start (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:56:208)
+    at Dream.update (http://localhost:39211/js/xmas/dream/dream.js?v=7293529313:53:85)
+    at frame (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:916:114)
+    at Object.sim (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:379:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/th
+ui2-no 81s SAYS SIM TypeError: this.away.home is not a function
+    at Extras.clear (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:63:38)
+    at d.start (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:56:208)
+    at Dream.update (http://localhost:39211/js/xmas/dream/dream.js?v=7293529313:53:85)
+    at frame (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:916:114)
+    at Object.sim (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:379:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/th
+ui2-no 81s SAYS SIM TypeError: this.away.home is not a function
+    at Extras.clear (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:63:38)
+    at d.start (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:56:208)
+    at Dream.update (http://localhost:39211/js/xmas/dream/dream.js?v=7293529313:53:85)
+    at frame (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:916:114)
+    at Object.sim (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:379:359)
+    at loop (eval at evaluate (:311:30), <anonymous>:2:131)
+    at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/th
+ui2-no 83s dream:guns:stars:toast:hint stolen guns 6 cls ready flat playing ui-grabmode ui-noeat ui-nothrow ui-gun ui-guns ui-guns2
+ui2-no 84s   390x844 hud-pause hud-toast stick btn-sprint btn-zoom btn-sit btn-jump hint btn-fire btn-swap btn-away satnav glovebox
