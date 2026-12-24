@@ -1,0 +1,2 @@
+smf 17s {"ms":6.7,"ms2":3.7,"cast":"lisa 8.4,0.1 | joan 26.0,-16.1 | charli 7.8,-14.6 | karen -9.7,7.7 | paul -14.5,7.5 | michael 10.0,-4.8 | sophie 39.5,-12.7 | jimmy 7.4,-3.2","extras":null,"again":3.5}
+smf 17s PROBLEMS 1 warning sharper: strips could not be checked
