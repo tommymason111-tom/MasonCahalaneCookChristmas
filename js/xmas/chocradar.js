@@ -56,7 +56,8 @@ export class Radar {
   heard(what, it) {
     if (this.off()) return;
     if (this.c) { if (what === 'eat' && this.phase === 'ask' && !this.seen && this.dist(this.c) < 2.6) { this.seen = true; this.say(this.c, 'seen'); } return; }
-    if (this.cool > 0) return; const odds = what === 'open' ? (this.n ? 0.8 : 1) : what === 'spill' ? 0.9 : what === 'eat' ? (it.type === 'choc' ? 0.7 : 0.4) : 0.1; if (Math.random() > odds * (this.hangry ? 0.4 : 1)) { this.cool = 8; return; }
+    if (this.cool > 0) return; if (this.g.life && !this.g.life.allowed(this.p.head.x, this.p.head.z)) return;      // (out the front, where none of them go: nobody gets up for nothing)
+    const odds = what === 'open' ? (this.n ? 0.8 : 1) : what === 'spill' ? 0.9 : what === 'eat' ? (it.type === 'choc' ? 0.7 : 0.4) : 0.1; if (Math.random() > odds * (this.hangry ? 0.4 : 1)) { this.cool = 8; return; }
     if (this.hangry && what !== 'open' && what !== 'spill') return;      // (Nan's Hangry: they'll have one out of an open tub, never what's in your hand)
     const L = ['joan', 'michael', 'paul'].map(id => this.g.who(id)).filter(c => c && this.can(c) && this.dist(c) < 26), M = L.length > 1 ? L.filter(c => c !== this.last) : L; if (!M.length) { this.cool = 12; return; }
     const far = (c) => 1 + Math.min(1.5, this.dist(c) / 6) + (c.id === 'joan' && it.type === 'nantub' ? 1.5 : 0); let tot = 0; for (const c of M) tot += far(c); let x = Math.random() * tot, c = M[0]; for (const q of M) if ((x -= far(q)) <= 0) { c = q; break; }
