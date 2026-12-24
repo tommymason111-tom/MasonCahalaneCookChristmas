@@ -483,7 +483,7 @@ export class Player {
   }
 
   release(h, silent = false) {
-    if (h.extra && h.extra.gun) return;      // (the dream: a gun's not dropped when a button comes up. dream/guns.js)
+    if (h.extra && (h.extra.gun || (h.extra.keep && h.extra.keep(h)))) return;      // (the dream: a gun's not dropped when a button comes up. dream/guns.js. Nor's a thing you've to press the trigger to use: xmas/extras/held.js)
     if (h.extra) { this.releaseExtra && this.releaseExtra(h); h.extra = null; return; }
     if (h.heldPart || h.remoteGrab) { this.releaseTommy(h); return; }
     const it = h.held;
