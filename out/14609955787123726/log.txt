@@ -1,0 +1,7 @@
+h1 16s club 0.14x0.14 h4.00 at -250.8,95.4: STOPPED IT kg 60 clank speed 5.9 -> 1.1 past it -3.3 m, over 0, step 5.7 ms, most 0.014, moving 0 heap 0/0 0/0 0/0 crash crash,sd_glass MET 
+h1 16s no way at it: club 0.70x2.00 h0.75 at -230.9,67.8
+h1 20s club 1.70x1.70 h0.90 at -243.8,80.8: GAVE snap bits 27 far 13 kg 420 pot speed 12.5 -> 9.4 past it -0.8 m, over 2, step 14.0 ms, most 0.000, moving 0 heap 1666/2412 0/0 0/0 hit_ceramic,crash crash,sd_glass MET 
+h1 22s club 0.70x2.00 h0.75 at -230.9,67.8: STOPPED IT kg 273 pot speed 12.9 -> 0.5 past it -3.9 m, over 0, step 2.3 ms, most 0.046, moving 0 heap 1666/2412 0/0 0/0 crash thud MET 
+h1 22s no way at it: garden 0.70x1.40 h1.10 at -144.0,-59.4
+h1 23s club 1.35x0.15 h1.87 at -160.7,127.0: GAVE snap bits 3 far 3 signs 2 kg 24 clank speed 0.0 -> 0.0 past it 7.5 m, over 2, step 0.0 ms, most 0.001, moving 0 heap 2307/3159 0/0 0/0 crash timber,crash thud,hit_wood MET 
+h1 23s no errors
