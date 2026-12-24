@@ -1,0 +1,4 @@
+ck-five2 66s ready true cops true in 30708 ms
+ck-five2 66s shots,loadMs,way,auto,step,pic
+ck-five2 109s round 1 ["collect",4] ["🏠 Menu",null,"off",0,3,false] errors 0
+ck-five2 110s after 1 {"heap":532,"geo":442,"tex":224,"prog":165,"kids":580,"dom":2398,"bodies":185}
