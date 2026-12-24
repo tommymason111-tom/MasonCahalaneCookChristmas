@@ -1,3 +1,8 @@
 turbo 30s in true
 turbo 32s squeeze and pull: 1 → 2 → 3 [true,{"n":1,"a":0.4,"held":"left grip","v":0,"horns":0},{"n":2,"a":0,"held":"left grip","v":0,"horns":0},{"n":3,"a":-0.4,"held":"left grip","v":0,"horns":0},["hand drawn off the grip by (m)",[0,0.121,0]]]
 turbo 33s let go: stays [{"n":3,"a":-0.4,"held":"","v":0,"horns":0},"hand home",0]
+turbo 35s pushed back to 1 with the other hand and a trigger: no horn [{"n":3,"a":-0.4,"held":"right trigger","v":0,"horns":0},{"n":1,"a":0.4,"held":"right trigger","v":0,"horns":0},{"n":1,"a":0.4,"held":"","v":0,"horns":0},"horns 0"]
+turbo 36s pointed at, stopped [[2,3,1],"horn still works",1]
+turbo 39s manual: point and grab while the other hand steers [{"n":2,"a":0,"held":"left grip","v":0,"horns":1},{"man":true,"turn":0,"rim":0,"st":0,"v":0,"holds":"right","horns":1},"left trigger still brakes/back",-2.9]
+turbo 40s out and in: back to 1x [[1,false],1,true,[]]
+turbo 40s PROBLEMS 1 warning sharper: strips could not be checked
