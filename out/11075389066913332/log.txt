@@ -9,3 +9,5 @@ ph_tk 26s pic nantub_one
 ph_tk 27s  E (eat) {"btn":"TAKE ONE","off":false,"hidden":false,"held":null,"arm":null,"open":["nantub:94"],"lids":1,"bits":1,"toast":["paul: Is that a Creme Egg? What did that cost?","🍫📡 Paul heard that from 14 metres away"]}
 ph_tk 28s heroes ["selectbox","1.00"]
 ph_tk 28s  held {"btn":"OPEN","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["nantub:94"],"lids":1,"bits":1,"toast":["OPEN takes the lid off"]}
+ph_tk 32s pic held_shut
+ph_tk 32s  open {"btn":"TAKE ONE","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["nantub:94","selectbox:84"],"lids":2,"bits":1,"toast":[]}

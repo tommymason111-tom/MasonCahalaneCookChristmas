@@ -1,1 +1,5 @@
 SPsandybay 65s kind 0 h0.505 (9.71, 4.71) yaw 3.14 lip 0.24 | lisa bob -0.258 shift -0.091 | joan bob -0.181 shift -0.037 | charli bob -0.239 shift -0.059 | karen bob -0.222 shift -0.022 | paul bob -0.192 shift -0.005 | michael bob -0.212 shift -0.021 | sophie bob -0.218 shift -0.057 | jimmy bob -0.283 shift -0.031
+SPsandybay 76s kind 1 h0.470 (1.83, -6.31) yaw 1.57 | lisa bob -0.308 shift -0.046 | joan bob -0.216 shift -0.042 | charli bob -0.289 shift -0.045 | karen bob -0.270 shift -0.046 | paul bob -0.228 shift -0.042 | michael bob -0.260 shift -0.049 | sophie bob -0.256 shift -0.043 | jimmy bob -0.318 shift -0.050
+SPsandybay 77s kind 2 h0.545 (4.83, -2.50) yaw 1.57 lip 0.245 | lisa bob -0.212 shift -0.080 | joan bob -0.141 shift -0.032 | charli bob -0.195 shift -0.051 | karen bob -0.182 shift -0.017 | paul bob -0.152 shift -0.000 | michael bob -0.172 shift -0.016 | sophie bob -0.178 shift -0.052 | jimmy bob -0.227 shift -0.019
+SPsandybay 77s PROBLEMS 43 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
