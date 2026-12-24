@@ -1,0 +1,16 @@
+BARPIC2 31s console sharper: strips could not be checked
+BARPIC2 32s up {"near":true,"state":"here","ms":2808,"meshes":37,"at":[9,0],"y":1.57}
+BARPIC2 40s console sharper: strips could not be checked
+BARPIC2 41s gandt {"secs":11,"steps":6,"jobs":14,"done":true,"held":"barDrink_stem","full":0.66,"on":["lemonslice"],"cubes":true,"layers":["#f0f7f2"]}
+BARPIC2 53s   drunk {"lev":[0.66,0.66,0.66,0.66,0.66,0.66],"dead":true,"left":0,"hand":null}
+BARPIC2 58s latte {"secs":16.9,"steps":6,"jobs":15,"done":true,"held":"barDrink_w36","full":0.86,"on":[],"cubes":false,"layers":["#c08c60","#fff3ddf"]}
+BARPIC2 65s   drunk {"lev":[0.86,0.86,0.86,0.86,0.86,0.86],"dead":true,"left":0,"hand":null}
+BARPIC2 69s hotchocolate {"secs":16.8,"steps":7,"jobs":17,"done":true,"held":"barDrink_w41","full":0.8,"on":["whip","mallows"],"cubes":false,"layers":["#6a3a20","#9a6a4af"]}
+BARPIC2 72s   drunk {"lev":[0.8,0.8,0.8,0.8,0.8,0.8],"dead":true,"left":0,"hand":null}
+BARPIC2 74s tea {"secs":13.5,"steps":6,"jobs":17,"done":true,"held":"barDrink_w41","full":0.77,"on":[],"cubes":false,"layers":["#c98a52"]}
+BARPIC2 77s   drunk {"lev":[0.77,0.77,0.77,0.77,0.77,0.77],"dead":true,"left":0,"hand":null}
+BARPIC2 79s mulledwine {"secs":12.6,"steps":6,"jobs":13,"done":true,"held":"barDrink_w36","full":0.84,"on":["orangeslice","cinnamon"],"cubes":false,"layers":["#5e0a1c"]}
+BARPIC2 81s   drunk {"lev":[0.84,0.84,0.84,0.84,0.84,0.84],"dead":true,"left":0,"hand":null}
+BARPIC2 84s pinacolada {"secs":18.3,"steps":8,"jobs":22,"done":true,"held":"barDrink_w36","full":0.86,"on":["pinewedge","umbrella"],"cubes":false,"layers":["#fff0b4","#fffbe2f"]}
+BARPIC2 86s   drunk {"lev":[0.86,0.86,0.86,0.86,0.86,0.86],"dead":true,"left":0,"hand":null}
+BARPIC2 86s PROBLEMS 2 warning sharper: strips could not be checked
