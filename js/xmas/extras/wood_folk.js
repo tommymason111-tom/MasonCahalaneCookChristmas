@@ -218,7 +218,7 @@ export class Folks {
   come(c, side, dist, v = 1.1) { const s = this.spot(side, dist, {}, c); c.side = side; c.dist = dist; c.go(s.x, s.z, v, this.you); return c; }
   say(who, text, act, secs) { if (act) who.do(act, secs || (act === 'bow' ? 1.8 : act === 'slap' ? 0.9 : 1.4)); return this.bub.say(who, text); }
   // the light round the lion, and the winter giving way to it
-  warm(k) { const U = this.W.U, L = this.lion; if (!L) return; U.uGold.value.w = k * 0.85; if (L.G.visible) { U.uGold.value.x = L.x + sin(L.yaw) * 0.5 + this.W.at.x; U.uGold.value.y = L.dy + 1.9; U.uGold.value.z = L.z + cos(L.yaw) * 0.5 + this.W.at.z; } const d = this.dawn || 0; this.W.dawn(d); this.W.halo(5, L.x, L.dy + 1.25, L.z, L.G.visible ? 4.6 : 0, 0.20 * k, 0.125 * k, 0.05 * k); }
+  warm(k) { const U = this.W.U, L = this.lion; if (!L) return; U.uGold.value.w = k * 0.85; if (L.G.visible) { U.uGold.value.x = L.x + sin(L.yaw) * 0.5 + this.W.at.x; U.uGold.value.y = L.dy + 1.9; U.uGold.value.z = L.z + cos(L.yaw) * 0.5 + this.W.at.z; } const d = this.dawn || 0; this.W.dawn(d); this.W.halo(5, L.x, L.dy + 1.6, L.z, L.G.visible ? 3.1 : 0, 0.20 * k, 0.125 * k, 0.05 * k); }
 
   // ---- what happens the first time. (It waits at each yield: so many seconds, or till something's so)
   *tale() {
