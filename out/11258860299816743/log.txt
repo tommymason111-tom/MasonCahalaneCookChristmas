@@ -1,0 +1,6 @@
+wreck 76s ready true cops true in 31416 ms
+wreck 76s FAILED page.evaluate: TypeError: this.away.home is not a function
+    at Extras.clear (http://localhost:41041/js/xmas/extras/extras.js?v=7fa968ccea:54:38)
+    at Extras.update (http://localhost:41041/js/xmas/extras/extras.js?v=7fa968ccea:44:123)
+    at frame (http://localhost:41041/js/xmas/main.js?v=dbc1bc
+wreck 76s PROBLEMS 1 warning sharper: strips could not be checked
