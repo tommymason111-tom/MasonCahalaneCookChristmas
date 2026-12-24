@@ -1,0 +1,4 @@
+x3 0s PAGE LOADED 1/index.html?go=1&q=medium&me=tommy&place=sandybay&mode=roam
+x3 3s EMPTY PICTURE watch put on at 3 s
+x3 44s optic before {"do":"🥃 POUR WHITE RUM","at":"529,550,223,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","job":false,"held":null,"live":0,"done":0}
+x3 48s optic after {"do":"🥃 ADD WHITE RUM","at":"534,550,213,52","act":"","at2":"","made":"White rum","booze":true,"full":0.18,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 162
