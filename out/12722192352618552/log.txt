@@ -1,0 +1,24 @@
+nv_rob1 24s ready true cops true in 11500 ms
+nv_rob1 114s [
+ {
+  "mins": 10,
+  "pictures": 18000,
+  "jumps": {},
+  "longestInOneSpot": 12,
+  "spots": [],
+  "backs": 12,
+  "longestToGetOut": 0.73,
+  "hops": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "big": 0.036,
+  "lifts": 0,
+  "R": [],
+  "km": 4.61,
+  "still": true
+ }
+]
+nv_rob1 115s PROBLEMS 1 warning sharper: strips could not be checked
