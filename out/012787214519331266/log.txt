@@ -1,0 +1,22 @@
+PP_t2 23s visit 1: ready at 7253 ms, pressed 1037 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 12 MB, in the 14 s after 556 MB, longest step 123 ms, over 60: 9, longest task 335
+PP_t2 23s    +1042 ms: 82 ms step, sent nothing big
+PP_t2 23s    +2187 ms: 123 ms step, sent nothing big
+PP_t2 23s    +3746 ms: 68 ms step, sent nothing big
+PP_t2 23s    +3921 ms: 109 ms step, sent nothing big
+PP_t2 23s    +5967 ms: 83 ms step, sent nothing big
+PP_t2 23s    +7400 ms: 69 ms step, sent nothing big
+PP_t2 23s    +9666 ms: 108 ms step, sent nothing big
+PP_t2 23s    +11256 ms: 92 ms step, sent nothing big
+PP_t2 23s    +12820 ms: 78 ms step, sent nothing big
+PP_t2 23s    came in, after the press: lisa 2.2, joan 3.9, charli 6.0, karen 7.5, paul 9.8, michael 11.4, sophie 12.8
+PP_t2 23s    marks {"photos":4224,"ready":7253,"family":7300,"in-lisa":7300,"in-joan":9426,"in-charli":11365,"in-karen":13274,"in-paul":14933,"in-michael":16809,"in-sophie":18701,"in-jimmy":20605}
+PP_t2 45s visit 2: ready at 6617 ms, pressed 1016 ms on, everybody in at 7116 (from the press), sent before ready 554 MB, between ready and the press 108 MB, in the 14 s after 714 MB, longest step 148 ms, over 60: 3, longest task 247
+PP_t2 45s    +31 ms: 61 ms step, sent nothing big
+PP_t2 45s    +401 ms: 62 ms step, sent nothing big
+PP_t2 45s    +3708 ms: 148 ms step, sent nothing big
+PP_t2 45s    came in, after the press: lisa 0.1, joan 0.7, charli 1.5, karen 1.8, paul 2.4, michael 2.8, sophie 3.3, jimmy 3.7
+PP_t2 66s visit 3: ready at 6330 ms, pressed 1083 ms on, everybody in at 3752 (from the press), sent before ready 554 MB, between ready and the press 108 MB, in the 14 s after 622 MB, longest step 104 ms, over 60: 1, longest task 223
+PP_t2 66s    +22 ms: 104 ms step, sent nothing big
+PP_t2 66s    came in, after the press: lisa -0.0, joan 0.6, charli 1.4, karen 1.7, paul 2.4, michael 2.7, sophie 3.2, jimmy 3.6
+PP_t2 66s    marks {"photos":3820,"ready":6330,"family":6381,"in-lisa":6382,"in-joan":6490,"in-charli":6741,"in-karen":6810,"in-paul":6888,"in-michael":6932,"in-sophie":7158,"in-jimmy":7216,"photos-late":11011,"details":11157,"all-in":11165}
+PP_t2 66s no errors
