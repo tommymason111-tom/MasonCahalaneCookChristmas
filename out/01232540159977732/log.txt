@@ -1,0 +1,18 @@
+jui0i 7s in tewkeshangry
+jui0i 9s SAYS sharper: strips could not be checked
+jui0i 14s hangry:ask 
+jui0i 15s   390x844 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump ask-yes ask-no
+jui0i 15s     OVER: btn-jump* x ask-no* 56x6 [194,550,258,614] [202,502,298,556]
+jui0i 16s   375x667 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump ask-yes ask-no
+jui0i 16s     OVER: btn-jump* x ask-no* 49x12 [179,393,243,457] [195,351,291,405]
+jui0i 17s   667x375 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump ask-yes ask-no
+jui0i 18s   844x390 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump ask-yes ask-no
+jui0i 25s in sandybayroam
+jui0i 35s roam:ask 
+jui0i 35s   390x844 hud-pause stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+jui0i 36s   375x667 hud-pause stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+jui0i 37s   667x375 hud-pause stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+jui0i 38s   844x390 hud-pause stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+jui0i 38s PROBLEMS 3 warning sharper: strips could not be checked
+   hangry:ask 390x844 1 over
+   hangry:ask 375x667 1 over
