@@ -1,0 +1,6 @@
+FEETv 47s ready true cops true in 27892 ms
+FEETv 48s on foot true
+FEETv 52s van 7 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":5.6,"who":"the armoured van","inside":0,"pictures":1200,"shots":62,"knocks":[],"vanAbout":1200}
+FEETv 55s van 8 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":5.58,"who":"the armoured van","inside":0,"pictures":1200,"shots":47,"knocks":[],"vanAbout":1200}
+FEETv 57s van 9 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":5.58,"who":"the armoured van","inside":0,"pictures":1200,"shots":65,"knocks":[],"vanAbout":1200}
+FEETv 58s PROBLEMS 1 warning sharper: strips could not be checked
