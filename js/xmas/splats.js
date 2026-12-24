@@ -2,13 +2,21 @@
 // One shape and the crumbs' own material (fx.js), so it's one more thing to draw for all of them, and nothing new to build. Nothing's drawn when there's none about.
 //   on(c, at, colours)    somebody's got it down their front         view(colours, side)    you have (side: -1 left, 1 right)
 import * as THREE from 'three';
-import { front, back } from './moves.js';      // (where their clothes come to, measured off their own model)
 
 const MANY = 18, VIEW = 5, _m = new THREE.Matrix4(), _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _t = new THREE.Quaternion(), _s = new THREE.Vector3(), _c = new THREE.Color(), _Z = new THREE.Vector3(0, 0, 1), sm = (x) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); }, rnd = (a, b) => a + Math.random() * (b - a);
 let SHAPE = null;      // (a flat lumpy dollop with a couple of drips running down out of it)
 function shape() {
   if (SHAPE) return SHAPE; const g = new THREE.SphereGeometry(1, 22, 9), P = g.attributes.position, v = new THREE.Vector3(); for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); const a = Math.atan2(v.y, v.x), e = 1 + 0.13 * Math.sin(a * 2 + 0.7) + 0.09 * Math.sin(a * 3 + 2) + 0.06 * Math.sin(a * 7 + 1); v.x *= e; v.y *= e; if (v.y < 0) v.y *= 1 + 0.55 * Math.exp(-((v.x - 0.35) * (v.x - 0.35)) * 40) + 0.35 * Math.exp(-((v.x + 0.4) * (v.x + 0.4)) * 60); v.z *= 0.34 * (1 + 0.25 * Math.sin(v.x * 6) * Math.cos(v.y * 5)); P.setXYZ(i, v.x, v.y, v.z); }
   g.deleteAttribute('uv'); g.computeVertexNormals(); return (SHAPE = g); }
+// how far forward and back their clothes come, square by square, off their own model: a few thousand points a picture (true once it's done), as there are too many of
+// them to go through in one
+const NX = 20, NY = 48;
+export function measure(r, many = 4000) {
+  let S = r._splat; if (!S) { const H = r.height, sh = r.parts.uArmL.def.a; S = r._splat = { H, at: 0, f: new Float32Array(NX * NY).fill(-9), b: new Float32Array(NY).fill(9), top: sh.y - 0.09 * H / 1.68, wx: Math.abs(sh.x) }; }
+  const P = r.mesh.geometry.attributes.position, H = S.H, end = Math.min(P.count, S.at + many); for (let i = S.at; i < end; i++) { const x = P.getX(i), y = P.getY(i), ax = Math.abs(x); if (ax > 0.25 || y < 0 || (y > S.top && ax > S.wx * 0.75)) continue; const z = P.getZ(i), j = Math.min(NY - 1, (y / H * NY) | 0), k = Math.min(NX - 1, ((x + 0.25) / 0.5 * NX) | 0); if (z > S.f[j * NX + k]) S.f[j * NX + k] = z; if (z < S.b[j] && ax < 0.06) S.b[j] = z; }
+  S.at = end; return end >= P.count; }
+function front(r, x, y) { const S = r._splat, j = (y / S.H * NY) | 0, k = Math.min(NX - 1, Math.max(0, ((x + 0.25) / 0.5 * NX) | 0)); let z = -9; for (let a = -1; a <= 1; a++) for (let d = -1; d <= 1; d++) { const q = S.f[Math.min(NY - 1, Math.max(0, j + a)) * NX + Math.min(NX - 1, Math.max(0, k + d))]; if (q > z) z = q - (a || d ? 0.006 : 0); } return z < -5 ? 0.1 : z; }
+function back(r, y) { const S = r._splat, v = S.b[Math.min(NY - 1, Math.max(0, (y / S.H * NY) | 0))]; return v > 5 ? -0.1 : v; }
 export class Splats {
   constructor(g) {
     this.g = g; const mk = (n, name) => { const m = new THREE.InstancedMesh(shape(), g.crumbs.mesh.material, n); m.name = name; m.instanceMatrix.setUsage(THREE.DynamicDrawUsage); m.frustumCulled = false; m.castShadow = m.receiveShadow = false; m.raycast = () => {}; for (let i = 0; i < n; i++) m.setColorAt(i, _c.set(0xffffff)); m.count = 0; m.visible = false; return m; };
@@ -16,7 +24,7 @@ export class Splats {
   }
   // (on their chest or their middle, wherever it hit, laid on their clothes. An arm or a leg only gets the crumbs)
   on(c, at, cols) {
-    const r = c.rag, head = r.parts.head, P = r.parts.chest; if (!r.mesh || r.mode !== 'anim') return; const b = P.body, D = P.def, k = r.height / 1.68; _q.set(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w).invert(); _p.copy(at).sub(b.position).applyQuaternion(_q).add(D.center);
+    const r = c.rag, head = r.parts.head, P = r.parts.chest; if (!r.mesh || r.mode !== 'anim' || !r._splat) return; const b = P.body, D = P.def, k = r.height / 1.68; _q.set(b.quaternion.x, b.quaternion.y, b.quaternion.z, b.quaternion.w).invert(); _p.copy(at).sub(b.position).applyQuaternion(_q).add(D.center);
     const lo = r.height * 0.61, hi = r.height * 0.79; if (_p.y < lo - 0.25) return; for (let i = 0; i < 3 && this.L.length < MANY; i++) { const x = Math.max(-0.1, Math.min(0.1, _p.x + (i ? rnd(-0.07, 0.07) : 0))) * k, y = Math.max(lo, Math.min(hi, _p.y + (i ? rnd(-0.08, 0.05) : 0))), f = _p.z > -0.02, z = f ? front(r, x, y) : back(r, y), s = (i ? rnd(0.012, 0.02) : rnd(0.03, 0.042)) * k; this.L.push({ c, x: x - D.center.x, y: y - D.center.y, z: z - D.center.z, f, s, a: rnd(-0.5, 0.5), t: 0, end: rnd(13, 20), col: cols[i % cols.length] }); }
     this.paint(); }
   paint() { const m = this.m; for (let i = 0; i < this.L.length; i++) m.setColorAt(i, _c.set(this.L[i].col)); m.instanceColor.needsUpdate = true; }
