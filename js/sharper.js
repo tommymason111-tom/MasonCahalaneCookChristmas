@@ -21,8 +21,7 @@ export async function sharper(renderer, t, hi, lo, { block, pace = null, fade = 
   const gl = renderer.getContext(), st = renderer.state, P = renderer.properties, ext = gl.getExtension('WEBGL_compressed_texture_astc'), fmt = ext[`COMPRESSED_${t.colorSpace === THREE.SRGBColorSpace ? 'SRGB8_ALPHA8' : 'RGBA'}_ASTC_${block}x${block}_KHR`], n = hi.length, all = hi.concat(lo);
   // (called off halfway, say, and pace won't wait any more: it's still a strip at a time)
   const rest = async () => { if (!pace) return; try { await pace(); } catch (e) { await new Promise(r => setTimeout(r, 14)); } };
-  if (!alive()) return false;      // (you've left that house since: it's not put back on the chip)
-  if (!P.get(t).__webglTexture) renderer.initTexture(t); const was = P.get(t).__webglTexture, ok = () => alive() && !!was && P.get(t).__webglTexture === was;
+  if (!alive()) return false; if (!P.get(t).__webglTexture) renderer.initTexture(t); const was = P.get(t).__webglTexture, ok = () => alive() && !!was && P.get(t).__webglTexture === was;
   for (const strips of whole ? [false] : [true, false]) {
     if (!ok()) return false; const tex = gl.createTexture(), on = () => { st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, tex); }, off = () => { st.unbindTexture(); gl.deleteTexture(tex); };
     const wrap = (w) => (w === THREE.RepeatWrapping ? gl.REPEAT : w === THREE.MirroredRepeatWrapping ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE), fine = gl.getExtension('EXT_texture_filter_anisotropic');

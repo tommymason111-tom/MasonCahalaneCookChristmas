@@ -186,7 +186,7 @@ export class Neighbours {
       this.seat(w.spot); c = new Local(this, P, this.bodies[P.m], w.spot); c.rag.group.visible = false; c.fx.visible = false; await c.coming; await pace(); if (gone() || !c.rag.mesh) throw null; await this.dress(c, G, url); if (gone()) throw null;
       if (!this.warm && g.renderer.compileAsync) { const m = c.rag.mesh; for (const q of [c.solid, c.see]) { m.material = q; c.rag.group.visible = true; const p = g.renderer.compileAsync(c.rag.group, g.camera, g.scene).catch(() => {}); c.rag.group.visible = false; await p; if (gone()) throw null; } this.warm = true; }
       c.faded = 0.99; c.fade(0); c.fadeTo = 1; c.skip = 0; c.rag.group.visible = c.fx.visible = true; w.c = c; c.w = w; this.on.push(c); famtex.settle(url, g.renderer, pace).catch(() => {});
-    } catch (e) { if (c) c.dispose(); this.release(P.m); w.wait = 30; if (e && !gone()) console.warn('neighbour', P.id, e); } finally { if (this.run === run) this.busy = null; }
+    } catch (e) { if (this.run === run) this.busy = null; if (c) c.dispose(); this.release(P.m); w.wait = 30; if (e && !gone()) console.warn('neighbour', P.id, e); } finally { if (this.run === run) this.busy = null; }
   }
   async dress(c, G, url) {
     const m = c.rag.mesh, id = c.P.m, R = regions(G); let S = this.shapes.get(id);
@@ -198,7 +198,8 @@ export class Neighbours {
   }
   // gone: and if nobody else has that model, the model too
   drop1(c) { const i = this.on.indexOf(c); if (i >= 0) this.on.splice(i, 1); const j = this.all.indexOf(c); if (j >= 0) this.all.splice(j, 1); if (this.scene2 && this.scene2.who.includes(c)) this.scene2 = null; if (c.w) { c.w.c = null; c.w = null; } const m = c.P.m; c.dispose(); this.release(m); }
-  release(m) { const S = this.shapes.get(m); if (!S || this.on.some(c => c.P.m === m)) return; this.shapes.delete(m); S.g0.userData.keep = false; S.g0.dispose(); forgetModel(S.url); }
+  release(m) { const S = this.shapes.get(m); if (!S || this.on.some(c => c.P.m === m) || (this.busy && this.busy.m === m)) return;      // (nor while somebody else who has it is on their way in: they'd arrive with no pictures, and nothing else could be drawn)
+    this.shapes.delete(m); S.g0.userData.keep = false; S.g0.dispose(); forgetModel(S.url); }
   // (you've been indoors a while: everybody outside's let go. Not anybody you've brought in with you)
   tidy(R) { this.run = {}; this.busy = null; for (let i = this.on.length - 1; i >= 0; i--) { const c = this.on[i]; if (!c.down && !R.indoors(c.pos.x, c.pos.z)) this.drop1(c); } for (const m of [...this.shapes.keys()]) this.release(m); }
   clear() { this.run = {}; this.busy = null; while (this.on.length) this.drop1(this.on[0]); for (const m of [...this.shapes.keys()]) this.release(m); this.all.length = 0; const p = this.g.player; if (p.cast === this.all) p.cast = this.g.cast; }
