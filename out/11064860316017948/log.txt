@@ -1,0 +1,8 @@
+MISC 16s fight 1 [6,"on","sophie:throw,jimmy:arm,lisa:throw,paul:arm",6]
+MISC 16s played again {"phase":null,"F":0,"air":0,"held":0,"thr":0,"bad":"","off":"","obj":"","bits":0}
+MISC 18s fight 2 [5,"on","sophie:hide,paul:throw,jimmy:hide,charli:throw",3]
+MISC 18s in a car {"phase":null,"F":0,"air":0,"held":0,"thr":0,"bad":"","off":"","obj":"","bits":0}
+MISC 19s fight 3 [6,"on","sophie:throw,charli:throw,jimmy:throw,lisa:hide",1]
+MISC 25s carried ["sophie","grabbed",null,true,"walk",true,"sit"]
+MISC 25s after {"phase":null,"F":0,"air":0,"held":0,"thr":0,"bad":"","off":"","obj":"","bits":0}
+MISC 25s by goTo 74x 0.08 max 0.8, begin 3x 1.40 max 2.6, nan 1645x 0.00 max 0.9, watchers 1645x 0.01 max 4.1, karen 2103x 0.01 max 1.8, spot 18x 0.23 max 0.8, sees 263x 0.01 max 0.1, look 73x 0.10 max 0.8, say 68x 0.46 max 10.1, grab 43x 0.02 max 0.4, inHand 42x 0.71 max 6.6, target 46x 0.05 max 0.3, letGo 35x 0.33 max 2.4, hitSomebody 18x 0.67 max 1.5, hitYou 14x 0.31 max 0.6, aside 2x 0.10 max 0.2, give 15x 0.12 max 1.5, over 1x 0.50 max 0.5
