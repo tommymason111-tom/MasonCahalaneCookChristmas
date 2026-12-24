@@ -1,0 +1,2 @@
+jumpQ 10s {"xr":true,"a":[0.51,0,29],"b":[0.51,0,32]}
+jumpQ 10s PROBLEMS 2 warning sharper: strips could not be checked
