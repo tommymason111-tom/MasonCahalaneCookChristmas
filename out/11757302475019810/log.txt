@@ -1,0 +1,4 @@
+mpc 33s optic before {"do":"🥃 POUR WHITE RUM","at":"529,550,223,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","job":false,"held":null,"live":0,"done":0}
+mpc 39s optic after {"do":"🥃 ADD WHITE RUM","at":"534,550,213,52","act":"","at2":"","made":"White rum","booze":true,"full":0.18,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 202
+mpc 40s double before {"do":"🥃 ADD WHITE RUM","at":"534,550,213,52","act":"","at2":"","made":"White rum","booze":true,"full":0.18,"job":false,"held":"bar_w41","live":1,"done":1}
+mpc 41s double after {"do":"🥃 ADD WHITE RUM","at":"534,550,213,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.35,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 57
