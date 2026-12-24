@@ -1,4 +1,0 @@
-nv_draw 8s never {"pictures":24000,"draws":1533,"mean":0.25,"most":218,"uploads":0,"mostUpload":0,"slow":["draw 802 at picture 12559: 218 ms"],"nSlow":1,"wholeMost":218.1,"slowPictures":1,"heap":263}
-nv_draw 19s pause {"pictures":24000,"draws":1533,"mean":0.18,"most":6.9,"uploads":0,"mostUpload":0,"slow":[],"nSlow":0,"wholeMost":12.5,"slowPictures":0,"heap":266}
-nv_draw 36s shown {"pictures":24000,"draws":1533,"mean":0.22,"most":4.7,"uploads":1533,"mostUpload":5.9,"slow":[],"nSlow":0,"wholeMost":12,"slowPictures":0,"heap":325}
-nv_draw 36s no errors
