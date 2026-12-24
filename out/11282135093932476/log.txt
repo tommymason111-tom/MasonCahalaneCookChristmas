@@ -151,3 +151,23 @@ ui2-insets 87s   375x667 hud-pause hud-toast stick btn-sprint btn-zoom btn-sit b
 ui2-insets 87s     OVER: btn-sit* x glovebox* 66x14 [251,419,351,463] [285,381,363,433] ; btn-away* x glovebox* 66x32 [251,369,351,413] [285,381,363,433]
 ui2-insets 88s   667x375 hud-pause hud-toast stick btn-sprint btn-zoom btn-sit btn-jump hint btn-fire btn-swap btn-away satnav glovebox
 ui2-insets 88s     OVER: btn-sprint* x glovebox* 100x44 [166,303,266,347] [166,303,266,347]
+ui2-insets 90s   844x390 hud-pause hud-toast stick btn-sprint btn-zoom btn-sit btn-jump hint btn-fire btn-swap btn-away satnav glovebox
+ui2-insets 90s     OVER: btn-sprint* x glovebox* 100x44 [201,318,301,362] [201,318,301,362]
+ui2-insets 92s FAILED page.evaluate: Execution context was destroyed, most likely because of a navigation.
+ui2-insets 92s PROBLEMS 114 warning sharper: strips could not be checked
+   error SIM TypeError: this.away.home is not a function
+    at Extras.clear (http://localhost:45905/js/xmas/extras/extras.js?v=7fa968ccea:63:38)
+    at Extras.update (http://localhost:45905/js/xmas/extras/extras.js?v=7fa968ccea:
+   error SIM TypeError: this.away.update is not a function
+    at Extras.update (http://localhost:45905/js/xmas/extras/extras.js?v=7fa968ccea:46:30)
+    at frame (http://localhost:45905/js/xmas/main.js?v=dbc1bc9add:953:36)
+    at
+   error SIM TypeError: this.away.home is not a function
+    at Extras.clear (http://localhost:45905/js/xmas/extras/extras.js?v=7fa968ccea:63:38)
+    at d.start (http://localhost:45905/js/xmas/extras/extras.js?v=7fa968ccea:56:208
+   dream:guns:stars:toast:hint 375x667 2 over
+   dream:guns:stars:toast:hint 667x375 1 over
+   dream:guns:stars:toast:hint 844x390 1 over
+   warning restart TypeError: this.away.home is not a function
+    at Extras.clear (http://localhost:45905/js/xmas/extras/extras.js?v=7fa968ccea:63:38)
+    at restartInPlace (http://localhost:45905/js/xmas/main.js?v=dbc1bc9add:716:
