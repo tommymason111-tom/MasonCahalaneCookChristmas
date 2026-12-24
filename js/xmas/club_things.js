@@ -14,7 +14,7 @@ import * as THREE from 'three';
 import { sfx } from '../audio.js';
 import { Lift } from './club_lift.js';
 
-const WHAT = ['darts', 'telly', 'chairs', 'doors', 'lights'];
+const WHAT = ['darts', 'telly', 'chairs', 'doors', 'lights', 'juke'];
 const V = () => new THREE.Vector3(), _o = V(), _d = V(), _p = V(), _q = V(), _w = V(), _c = V(), _quat = new THREE.Quaternion(), AIM = { s: null, t: 0, at: V() };
 const free = (h) => h.tracked && !h.isHand && h.ctrl && !h.held && !h.heldPart && !h.remoteGrab && !h.extra && !h.door;
 export { free };
