@@ -31,7 +31,7 @@ export class PoolGame {
   stop() { const c = this.who; this.who = null; if (c) { c.shot = null; c.crouchK = 0; } this.wait = 2.5; }
   yours(pool) { return pool.cue.mode === 'hand' || pool.d < 0.75; }
   update(dt, pool) {
-    const c = this.who; if (!pool || !pool.balls.visible) { if (c) this.stop(); return; }
+    const c = this.who; if (!pool || !pool.balls.visible || this.off) { if (c) this.stop(); return; }      // (off: you're having a proper game: poolgame.js)
     if (c) { const s = c.shot; if (c.gone || c.down || c.have || !s || c.faded < 1 || (s.stage !== 'back' && s.u < HIT && this.yours(pool)) || (s.t += dt) > 22) { this.stop(); return; }
       if (s.stage === 'walk') { if (c.state === 'walk') return; const p = this.at(c.pos); if (far(p, s.stand) > 0.22) { if (++s.tries > 2) { this.stop(); return; } this.go(c, s.stand); return; } s.stage = 'aim'; s.u = 0; }
       if (s.stage === 'aim') { c.faceYaw = s.yaw; c.nextMove = 9; if (Math.abs(Math.atan2(Math.sin(s.yaw - c.rag.yaw), Math.cos(s.yaw - c.rag.yaw))) > 0.2 && s.u < 0.05) return; const was = s.u; s.u += dt;
