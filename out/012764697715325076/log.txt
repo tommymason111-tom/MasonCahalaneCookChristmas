@@ -1,0 +1,8 @@
+PN_it 17s visit 1: ready at 3791 ms, pressed 1083 ms on, everybody in at 1498 (from the press), sent before ready 51 MB, between ready and the press 12 MB, in the 12 s after 92 MB, longest step 67 ms, over 60: 1, longest task 98
+PN_it 17s    +28 ms: 67 ms step, sent nothing big
+PN_it 17s    marks {"photos":2137,"ready":3791,"family":3844,"in-lisa":3845,"in-joan":4089,"in-charli":4441,"in-karen":4636,"in-paul":4809,"in-michael":5189,"in-sophie":5538,"in-jimmy":5908,"photos-late":6225,"details":6365,"all-in":6372}
+PN_it 34s visit 2: ready at 3326 ms, pressed 1105 ms on, everybody in at 625 (from the press), sent before ready 51 MB, between ready and the press 12 MB, in the 12 s after 109 MB, longest step 74 ms, over 60: 1, longest task 101
+PN_it 34s    +14 ms: 74 ms step, sent nothing big
+PN_it 51s visit 3: ready at 3379 ms, pressed 1109 ms on, everybody in at 916 (from the press), sent before ready 51 MB, between ready and the press 12 MB, in the 12 s after 79 MB, longest step 57 ms, over 60: 0, longest task 76
+PN_it 51s    marks {"photos":2395,"ready":3379,"family":3428,"in-lisa":3429,"in-joan":3687,"in-charli":3902,"in-karen":4115,"in-paul":4285,"in-michael":4481,"in-sophie":4750,"in-jimmy":4959,"photos-late":5182,"details":5397,"all-in":5404}
+PN_it 51s PROBLEMS 1 warning sharper: strips could not be checked
