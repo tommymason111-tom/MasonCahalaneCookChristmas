@@ -1,0 +1,5 @@
+att 10s kind 0 h0.520 (-1.28, -4.62) yaw -1.57 lip 0.24 | tommy bob -0.197 shift 0.002
+att 11s kind 3 h0.585 (2.81, -9.46) yaw -1.57 lip 0.26 | tommy bob -0.129 shift 0.025
+att 12s kind 7 h0.515 (-7.27, -12.94) yaw 1.57 | tommy bob -0.168 shift -0.012
+att 12s kind 9 h0.452 (-0.89, -16.69) yaw -1.57 edge 0.337 | tommy bob -0.250 shift 0.085
+att 12s no errors
