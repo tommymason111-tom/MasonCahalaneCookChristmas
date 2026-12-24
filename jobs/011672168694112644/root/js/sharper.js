@@ -1,0 +1,91 @@
+// A FULL-SIZE PICTURE IN PLACE OF ITS SMALL ONE, WITH NOBODY SEEING IT HAPPEN (phones and headsets: famtex.js, things.js, xmas/teddybody.js)
+//
+// All at once it held up the picture (the things' is 26 MB on its own), and a face went from soft to sharp in one jump. So the full-size one is made
+// on the graphics chip on its own, where nothing's drawn with it, a strip at a time, one strip a picture. Once it's all there it takes the small one's place,
+// and how sharp the chip's allowed to go slides up over a quarter of a second: it blends from each level to the next anyway, for anything getting nearer.
+//
+// (IT'S NEVER SHOWN TILL IT'S BEEN LOOKED AT. It used to be filled in while it was on show, with the chip told to look no further than the levels that were
+// there (TEXTURE_BASE_LEVEL). Fine here; on Tommy's own device every object came out black and purple, which is what a chip shows for a picture with nothing in it.
+// So nothing's asked of the chip now that every game doesn't ask of it, and 4096 spots of the new picture are held up against the small one by the device itself.
+// If they don't match, it's sent again a whole level at a time, the way it always was before; if that's no good either, the small one stays: soft, but right)
+//
+//   await unzip(blob)      its bytes, unzipped off to one side (at the bottom)
+//   await sharper(renderer, t, hi, lo, { block, pace, fade, alive })
+//     t: the texture (CompressedTexture); hi, lo: its levels, biggest first ({ width, height, data }); block: how many dots across an ASTC block is
+//     pace: the wait for the next picture; fade: seconds (0: nobody's looking); alive(): is it still wanted? Says true if it got there
+import * as THREE from 'three';
+const STRIP = 524288;      // (half a megabyte a picture: 8 MB is in within a quarter of a second at 72 a second)
+const WHOLE = 'xm_whole'; let whole = false; try { whole = localStorage.getItem(WHOLE) === '1'; } catch (e) {}      // (this device doesn't take strips: found out once, remembered)
+export const how = { strips: 0, whole: 0, soft: 0, why: [], most: [0, 0, 0] }; try { window.__sharp = how; } catch (e) {}      // (how each one went, for the test report)
+export async function sharper(renderer, t, hi, lo, { block, pace = null, fade = 0.25, alive = () => true } = {}) {
+  const gl = renderer.getContext(), st = renderer.state, P = renderer.properties, ext = gl.getExtension('WEBGL_compressed_texture_astc'), fmt = ext[`COMPRESSED_${t.colorSpace === THREE.SRGBColorSpace ? 'SRGB8_ALPHA8' : 'RGBA'}_ASTC_${block}x${block}_KHR`], n = hi.length, all = hi.concat(lo);
+  // (called off halfway, say, and pace won't wait any more: it's still a strip at a time)
+  const rest = async () => { if (!pace) return; try { await pace(); } catch (e) { await new Promise(r => setTimeout(r, 14)); } };
+  if (!P.get(t).__webglTexture) renderer.initTexture(t); const was = P.get(t).__webglTexture, ok = () => alive() && !!was && P.get(t).__webglTexture === was;
+  for (const strips of whole ? [false] : [true, false]) {
+    if (!ok()) return false; const tex = gl.createTexture(), on = () => { st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, tex); }, off = () => { st.unbindTexture(); gl.deleteTexture(tex); };
+    const wrap = (w) => (w === THREE.RepeatWrapping ? gl.REPEAT : w === THREE.MirroredRepeatWrapping ? gl.MIRRORED_REPEAT : gl.CLAMP_TO_EDGE), fine = gl.getExtension('EXT_texture_filter_anisotropic');
+    on(); gl.texStorage2D(gl.TEXTURE_2D, all.length, fmt, hi[0].width, hi[0].height); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap(t.wrapS)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap(t.wrapT));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); if (fine && t.anisotropy > 1) gl.texParameterf(gl.TEXTURE_2D, fine.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(t.anisotropy, renderer.capabilities.getMaxAnisotropy()));
+    for (let k = all.length - 1; k >= 0; k--) { const m = all[k], row = Math.ceil(m.width / block) * 16, rows = Math.ceil(m.height / block), each = strips ? Math.max(1, Math.floor(STRIP / row)) : rows;
+      if (each >= rows) { if (k < n) { await rest(); if (!ok()) { off(); return false; } } on(); gl.compressedTexSubImage2D(gl.TEXTURE_2D, k, 0, 0, m.width, m.height, fmt, m.data); continue; }
+      for (let y = 0; y < rows; y += each) { await rest(); if (!ok()) { off(); return false; } on(); const to = Math.min(rows, y + each); gl.compressedTexSubImage2D(gl.TEXTURE_2D, k, 0, y * block, m.width, Math.min(m.height, to * block) - y * block, fmt, m.data.subarray(y * row, to * row)); } }
+    let good = null; try { good = await rightly(renderer, tex, t, n, rest); } catch (e) { how.why.push(String(e.message || e).slice(0, 80)); } if (!ok()) { off(); return false; }
+    // (it couldn't be told: strips aren't to be trusted then, but whole levels are how it always went)
+    if (good === false || (good === null && strips)) { off(); console.warn('sharper: ' + (strips ? 'strips' : 'whole') + (good === false ? ' came out wrong' : ' could not be checked')); continue; }
+    const sharp = (l) => { st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, tex); gl.texParameterf(gl.TEXTURE_2D, gl.TEXTURE_MIN_LOD, l); }, mine = () => alive() && P.get(t).__webglTexture === tex;
+    if (fade && pace) sharp(n); P.get(t).__webglTexture = tex; st.unbindTexture(); gl.deleteTexture(was); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = []; how[strips ? 'strips' : 'whole']++;
+    if (!strips && !whole) { whole = true; try { localStorage.setItem(WHOLE, '1'); } catch (e) {} }
+    if (fade && pace) for (const t0 = performance.now(); ;) { await rest(); if (!mine()) return false; const k = (performance.now() - t0) / 1000 / fade; if (k >= 1) { sharp(-1000); break; } sharp(n * (1 - k)); }
+    return true;
+  }
+  how.soft++; return false;
+}
+// IS IT REALLY THERE? 4096 spots of each of its big levels next to the same spots of the small picture that's on show: purple (what a chip gives back for a block that isn't one),
+// black where there's something, or simply nothing like it. Drawn into a little 64 x 64 of its own and read back without holding anything up. true, false, or null: couldn't tell
+// (FAR: how many of the spots may be a quarter out; OFF: how far out they may be on the whole. A right one's nowhere near either)
+let LOOK = null; const FAR = 800, OFF = 0.13;
+async function rightly(renderer, tex, t, n, rest) {
+  if (!LOOK) { const m = new THREE.RawShaderMaterial({ glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, blending: THREE.NoBlending, uniforms: { hi: { value: null }, lo: { value: null }, n: { value: 1 } }, vertexShader: 'in vec3 position; void main() { gl_Position = vec4( position.xy, 0.0, 1.0 ); }',
+      fragmentShader: `precision highp float; precision highp int; precision highp sampler2D; uniform sampler2D hi; uniform sampler2D lo; uniform int n; out vec4 col;
+void main() { vec2 uv = gl_FragCoord.xy / 64.0; float purple = 0.0, dark = 0.0, off = 0.0; vec3 b = textureLod( lo, uv, 0.0 ).rgb;
+  for ( int l = 0; l < n; l ++ ) { ivec2 s = textureSize( hi, l ); vec3 a = texelFetch( hi, min( ivec2( uv * vec2( s ) ), s - 1 ), l ).rgb;
+    if ( a.r > 0.97 && a.b > 0.97 && a.g < 0.03 && ! ( b.r > 0.6 && b.b > 0.6 && b.g < 0.4 ) ) purple = 1.0; if ( max( a.r, max( a.g, a.b ) ) < 0.004 && max( b.r, max( b.g, b.b ) ) > 0.3 ) dark = 1.0; off = max( off, dot( abs( a - b ), vec3( 0.3333 ) ) ); }
+  col = vec4( purple, dark, off, 0.5 ); }` }), q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), m), s = new THREE.Scene(); q.frustumCulled = false; s.add(q); for (const o of [q.geometry, m]) o.userData.keep = true;
+    LOOK = { s, m, hi: new THREE.Texture(), cam: new THREE.Camera() }; }
+  const L = LOOK, rt = new THREE.WebGLRenderTarget(64, 64, { depthBuffer: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter }), px = new Uint8Array(64 * 64 * 4), P = renderer.properties;
+  try { try { await renderer.compileAsync(L.s, L.cam); } catch (e) {}
+    for (let go = 0; go < 4; go++) { await rest(); const o = renderer.getRenderTarget(), xr = renderer.xr.enabled, hi = L.hi; if (!P.get(t).__webglTexture) return null; P.get(hi).__webglTexture = tex; L.m.uniforms.hi.value = hi; L.m.uniforms.lo.value = t; L.m.uniforms.n.value = n;
+      renderer.xr.enabled = false; renderer.setRenderTarget(rt); try { renderer.render(L.s, L.cam); } finally { renderer.setRenderTarget(o); renderer.xr.enabled = xr; P.get(hi).__webglTexture = undefined; L.m.uniforms.hi.value = L.m.uniforms.lo.value = null; }
+      const read = await Promise.race([renderer.readRenderTargetPixelsAsync(rt, 0, 0, 64, 64, px), new Promise(r => setTimeout(r, 4000, 'late'))]); if (read === 'late') return null;
+      let drawn = 0, purple = 0, dark = 0, off = 0, far = 0; for (let i = 0; i < px.length; i += 4) { if (px[i + 3] > 100 && px[i + 3] < 155) drawn++; if (px[i] > 127) purple++; if (px[i + 1] > 127) dark++; off += px[i + 2] / 255; if (px[i + 2] > 64) far++; } if (drawn < 4096) continue;
+      off /= 4096; const right = purple <= 4 && dark < 200 && far < FAR && off < OFF; if (right) { how.most[0] = Math.max(how.most[0], far); how.most[1] = Math.max(how.most[1], +off.toFixed(3)); how.most[2] = Math.max(how.most[2], dark); } else how.why.push(`${t.image && t.image.width} purple ${purple} dark ${dark} far ${far} off ${off.toFixed(3)}`); return right; }
+    return null; } finally { rt.dispose(); }
+}
+
+// A BIG PAINTED PICTURE (a canvas: a photo wall, a sign), A STRIP AT A TIME. One can be 15 MB, and the chip took it all between two pictures of the hallway.
+// Its place is made first, empty, then each strip's copied into a little canvas and sent, one a rest. Says false if it isn't one (or it's small): send it as usual
+let strip = null;
+export async function inStrips(renderer, t, pace) {
+  const c = t.image, gl = renderer.getContext(), st = renderer.state, P = renderer.properties; if (typeof HTMLCanvasElement === 'undefined' || !(c instanceof HTMLCanvasElement) || c.width * c.height < 786432 || c.width > 2048 || c.height > 4096 || t.format !== THREE.RGBAFormat || t.type !== THREE.UnsignedByteType || t.isCubeTexture || P.get(t).__webglTexture || !t.source.dataReady || !t.version) return false;
+  const v = t.version; t.source.dataReady = false; try { renderer.initTexture(t); } finally { t.source.dataReady = true; } const at = P.get(t).__webglTexture; if (!at) return false;
+  if (!strip) strip = document.createElement('canvas').getContext('2d'); const W = c.width, H = c.height, each = Math.max(64, Math.floor(524288 / W)), mine = () => P.get(t).__webglTexture === at && t.version === v;
+  for (let y = 0; y < H; y += each) { if (y) await pace(); if (!mine()) return true; const h = Math.min(each, H - y), s = strip; if (s.canvas.width !== W || s.canvas.height !== h) { s.canvas.width = W; s.canvas.height = h; } s.globalCompositeOperation = 'copy'; s.drawImage(c, 0, y, W, h, 0, 0, W, h);
+    st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, at); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, t.flipY); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, t.premultiplyAlpha); gl.pixelStorei(gl.UNPACK_ALIGNMENT, t.unpackAlignment); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_ROW_LENGTH, 0); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, 0);
+    st.texSubImage2D(gl.TEXTURE_2D, 0, 0, t.flipY ? H - y - h : y, gl.RGBA, gl.UNSIGNED_BYTE, s.canvas); }
+  if (t.generateMipmaps && t.minFilter !== THREE.NearestFilter && t.minFilter !== THREE.LinearFilter) { st.bindTexture(gl.TEXTURE_2D, at); gl.generateMipmap(gl.TEXTURE_2D); } return true;
+}
+
+// AND UNZIPPED OUT OF THE WAY: unzip(blob) gives back its bytes (an ArrayBuffer), as new Response(stream).arrayBuffer() would. On the page the biggest
+// (43 MB) held up a picture for over a tenth of a second; a worker does it instead and hands the memory over as it is, with no copy made. It's let go of
+// once there's been nothing for it to do for a bit. (No workers to be had, or one that's gone wrong or gone quiet: done here, as it always was)
+const here = (blob) => new Response(blob.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+const WORK = "onmessage = async (e) => { const [n, b] = e.data; try { const a = await new Response(b.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); postMessage([n, a], [a]); } catch (x) { postMessage([n, null]); } }";
+let W = null, count = 0, idle = 0; const asked = new Map();
+const letGo = () => { if (W) W.terminate(); W = null; for (const [, no] of asked.values()) no(); asked.clear(); };
+export async function unzip(blob) {
+  try { return await new Promise((done, no) => {
+    clearTimeout(idle); if (!W) { const u = URL.createObjectURL(new Blob([WORK], { type: 'text/javascript' })); W = new Worker(u); setTimeout(() => URL.revokeObjectURL(u), 5000); W.onerror = letGo;
+      W.onmessage = (e) => { const [n, a] = e.data, q = asked.get(n); asked.delete(n); if (!asked.size) { clearTimeout(idle); idle = setTimeout(letGo, 3000); } if (q) a ? q[0](a) : q[1](); }; }
+    const n = ++count, late = setTimeout(() => asked.has(n) && letGo(), 8000); asked.set(n, [(a) => { clearTimeout(late); done(a); }, () => { clearTimeout(late); no(); }]); W.postMessage([n, blob]); }); } catch (e) { return here(blob); }
+}
