@@ -16,6 +16,7 @@ import { takeData, keepData } from './piccache.js';
 import { picOf } from './famtex.js';
 import { letGo } from './letgo.js';
 import { partsIn } from './legs.js';      // (legs and clothes marked in the model's own file: legs.js)
+import { seatCloth } from './seating.js';      // (sat down, a dress lies on the seat)
 import { buildCloth, clothStep, onFloor } from './skirt.js';      // (a long dress rebuilt as cloth, with legs under it: skirt.js)
 
 const SLICES = { waist: 5, neck: 3, shoulder: 3, wrist: 2, hip: 3, knee: 3, ankle: 2 };
@@ -1011,6 +1012,7 @@ Rig.prototype.hemStep = function (dt, seen) {
       for (let k = 0; k < K; k++) PU[k * J1 + j] = Math.max(PU[k * J1 + j], 0.9 * (j > 1 ? PU[k * J1 + j - 1] : 0));
       for (let it = 0; it < 2; it++) { for (let k = 0; k < K; k++) PT2[k] = Math.max(PU[k * J1 + j], 0.5 * PU[k * J1 + j] + 0.27 * (PU[((k + 1) % K) * J1 + j] + PU[((k + K - 1) % K) * J1 + j])); for (let k = 0; k < K; k++) PU[k * J1 + j] = PT2[k]; }
       for (let k = 0; k < K; k++) { const o = (k * J1 + j) * 3, th = 2 * Math.PI * k / K + yaw, q = PU[k * J1 + j]; if (q > 0) { T[o] += Math.sin(th) * q; T[o + 2] += Math.cos(th) * q; } } } }
+  const sat = this.r.seatOn && this.r.seatOn.on > 0; if (sat) { this.r.seatOn.on--; seatCloth(this.r, T, N, J1, C.rest); }      // (and sat down, on the seat and over its front edge, not down through it)
   onFloor(T, N, P[0].x, P[0].z, 0.008);      // (where it should hang, where that's down through the floor: lying on it)
   const h = Math.min(dt, 1 / 20);
   let snap = !seen || !C.live || !(h > 0);
@@ -1054,7 +1056,7 @@ Rig.prototype.hemStep = function (dt, seen) {
       if (d > mx) { const k = 0.5 * (d - mx) / d; X[a] += dx * k; X[a + 1] += dy * k; X[a + 2] += dz * k; X[b] -= dx * k; X[b + 1] -= dy * k; X[b + 2] -= dz * k; } }
     for (let m = 0; m < N; m++) { if (!(m % J1)) continue; const o = m * 3, dx = X[o] - T[o], dy = X[o + 1] - T[o + 1], dz = X[o + 2] - T[o + 2], e = Math.hypot(dx, dy, dz), lj = C.lj[m];
       if (e > lj) { const k = lj / e; X[o] = T[o] + dx * k; X[o + 1] = T[o + 1] + dy * k; X[o + 2] = T[o + 2] + dz * k; } }
-    PT.set(T); onFloor(X, N, P[0].x, P[0].z, 0.008);
+    PT.set(T); if (sat) seatCloth(this.r, X, N, J1, null); onFloor(X, N, P[0].x, P[0].z, 0.008);
   }
   // each point's turn: the dress's, swung so its rest line down the chain lies along where the chain should hang (the top
   // ring half of the way, so the waist above it turns smoothly into the cloth). The spring's own lag and swing only shift the

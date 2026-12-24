@@ -47,6 +47,7 @@
 //    most procedural locomotion write-ups.
 import * as THREE from 'three';
 import { FLOOR } from './ragdoll.js';
+import { seatFeet } from './seating.js';
 
 const D = Math.PI / 180, TAU = Math.PI * 2;
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
@@ -649,6 +650,7 @@ export class Gait {
   owns(name) { const i = LEG.indexOf(name); if (i < 0 || !this.written || this.frame !== this.r.frameNo) return false; const a = this.r.pose[name], b = this.wq[i]; return a.x === b.x && a.y === b.y && a.z === b.z && a.w === b.w; }
   relax() {
     const r = this.r; if (r.swayX) r.swayX *= 0.8; if (Math.abs(r.swayX) < 1e-4) r.swayX = 0; r.jiggle = 0;
+    if (this.c.seated && !this.c.down && r.mode === 'anim' && this.c._sit) { seatFeet(this.c); return; }      // (sat down: flat on the floor)
     if (r.footPose) for (const n in r.footPose) { const q = r.footPose[n].q; if (q.w < 0.99999) q.slerp(_qi.identity(), 0.2); }
   }
 }
