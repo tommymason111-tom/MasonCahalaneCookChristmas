@@ -1,3 +1,0 @@
-VD 22s in
-VD 53s dig OK {"spot":true,"st":"go","dig":"dig","found":"Old phone","flying":false,"y":0.01,"moved":0,"held":true,"after":{"extra":false,"found":0,"hole":false,"st":null,"there":false},"ok":true} SAID ["🐾 Teddy's onto something! Follow his nose...","📱 Somebody's old phone! 47 missed calls. All from Lisa","You can stroke Teddy: put your hand on him"]
-VD 53s PROBLEMS 1 warning sharper: strips could not be checked

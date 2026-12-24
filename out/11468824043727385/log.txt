@@ -1,1 +1,8 @@
 pgB 29s {"game":true,"hooked":true,"d":"1.15","button":false,"npc":[]}
+pgB 34s pic 0_ask
+pgB 34s card ["Who are you playing?","","Lisa","Nan","Charli","Karen","Paul","Michael","Sophie","Jimmy","Two of us, taking turns","Just knocking about"]
+pgB 36s pic 2_break
+pgB 42s pic 3_theirgo
+pgB 51s pic 4_yourgo
+pgB 53s pic 5_hand
+pgB 76s pic 7_over
