@@ -11,3 +11,6 @@ XC 22s go {"went":true,"who":["charli 6.8,1.3","sophie 7.1,0.8","lisa 7.4,0.3","
 XC 22s come {"state":"count","n":203,"worst":"9","at":{"lisa":0.6,"charli":0.7,"joan":1.6,"jimmy":1.9,"michael":2.8,"karen":6.6,"paul":6.6,"sophie":6.7},"who":["charli in 0.00 idle xsPeace","sophie in 0.00 idle xsPeace2","lisa in 0.01 idle xsYou","joan in 0.01 idle xsMe","paul in 0.00 idle xsThumbs","karen in 0.00 idle xsWaves","jimmy in 0.01 idle xsStrong","michael in 0.00 idle xsSalute"],"framed":true,"fov":59.99999999999999,"shown":"2:g"}
 XC 23s snap {"state":"done","n":47,"film":true,"shown":"none","fov":"46"}
 XC 23s after {"col":1}
+XC 24s done {"state":"off","on":0,"cast":["lisa on idle face cg_hip nm20","joan on idle face  nm7","charli on idle face  nm2","karen on walk  nm40","paul on idle face bird nm12","michael on idle face bird nm5","sophie on idle face  nm20","jimmy on idle face  nm2"],"word":"SELFIE","look":"-0.0"}
+XC 26s second {"went":true,"freed":true,"dropped":["off",0,false,0,"love"],"cast":"lisa,joan,charli,karen,paul,michael,sophie,jimmy","went2":true,"clear":["off",null,[6.46,1.19,-1.31],true,false]}
+XC 26s PROBLEMS 2 warning sharper: strips could not be checked
