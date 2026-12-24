@@ -1,7 +1,0 @@
-PICS 5s CON THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
-PICS 68s {"ms":29353,"phase":"on","holding":"pistol","driving":false,"at":[20.4,1.2,51.4],"lying":30,"geos":[294,404]}
-PICS 112s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'sq')
-    at ground (http://localhost:40619/js/levels/park.js?v=87f991ef98:272:33)
-    at eval (eval at evaluate (:311:30), <anonymous>:7:728)
-    at async <anonymous>:337:30
-PICS 112s PROBLEMS 1 warning sharper: strips could not be checked

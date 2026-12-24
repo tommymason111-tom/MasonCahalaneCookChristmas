@@ -1,4 +1,0 @@
-SPtewkes9,10,11 43s kind 9 h0.452 (-0.81, -16.69) yaw -1.57 edge 0.337 | lisa bob -0.317 shift 0.015 | joan bob -0.244 shift 0.064 | charli bob -0.299 shift 0.045 | karen bob -0.285 shift 0.081 | paul bob -0.254 shift 0.098 | michael bob -0.275 shift 0.084 | sophie bob -0.282 shift 0.043 | jimmy bob -0.321 shift 0.088
-SPtewkes9,10,11 43s no kind 10
-SPtewkes9,10,11 43s no kind 11
-SPtewkes9,10,11 43s PROBLEMS 1 warning sharper: strips could not be checked
