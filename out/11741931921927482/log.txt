@@ -1,0 +1,2 @@
+ui0-insets 13s in sandybayroam
+ui0-insets 15s SAYS sharper: strips could not be checked
