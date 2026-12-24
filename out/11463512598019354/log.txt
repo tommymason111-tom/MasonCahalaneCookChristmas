@@ -1,0 +1,6 @@
+ab-iphone 27s old in
+ab-iphone 31s SAYS sharper: strips could not be checked
+ab-iphone 42s new in
+ab-iphone 54s lounge {"old":{"x":8.57,"z":-3.18,"npc":["hettie","len"],"cast":8,"bar":"away","tris":2,"calls":1},"new":{"x":8.57,"z":-3.18,"npc":["hettie","len","ivy"],"cast":8,"bar":"away","tris":2,"calls":1}}
+ab-iphone 176s FAILED page.evaluate: Execution context was destroyed, most likely because of a navigation.
+ab-iphone 176s PROBLEMS 1 warning sharper: strips could not be checked
