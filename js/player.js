@@ -116,7 +116,7 @@ export class Player {
           h.sel = h.sq = false;
           if (!h.isHand) this.attachControllerHand(h); },
         off: () => { this.release(h, true); h.source = null; h.tracked = false; },
-        down: (k) => { if (this.claim && this.claim(h, k)) { h[k] = true; return; } if (this.handsOff) return; const was = h.grabbing; h[k] = true; if (!was) this.grab(h); },      // (handsOff: they're pointing at a card, not picking things up)
+        down: (k) => { if ((this.claim && this.claim(h, k)) || (this.mine && this.mine(h, k))) { h[k] = true; return; } if (this.handsOff) return; const was = h.grabbing; h[k] = true; if (!was) this.grab(h); },      // (handsOff: they're pointing at a card, not picking things up)
         up: (k) => { h[k] = false; if (!h.grabbing) this.release(h); },
       };
     });
@@ -337,11 +337,12 @@ export class Player {
     if (k >= 1) { this.seatAnim = null; if (a.up) this.clampHead(); }
   }
 
+  // (moon { g, up(player) }: on the moon, for a minute. Down slower, and how hard you push off. xmas/extras/cheats.js)
   // JUMP: a little hop. On a screen it's the view that goes up; in a headset it's you and your room (hop(), and not as high: 40 cm is plenty with your feet on the carpet)
-  jump() { if (this.jumpY > 0 || this.seat || this.seatAnim || this.drive || this.menuLock || this.stunned) return false; this.jumpV = this.flatMode ? 3.3 : 2.8; this.jumpY = 0.0001; return true; }
+  jump() { if (this.jumpY > 0 || this.seat || this.seatAnim || this.drive || this.menuLock || this.stunned) return false; this.jumpV = this.moon ? this.moon.up(this) : this.flatMode ? 3.3 : 2.8; this.jumpY = 0.0001; return true; }
   hop(dt) {
-    if (!(this.jumpY > 0) && !this.hopY) return; if (this.jumpY > 0) { this.jumpV -= 9.8 * dt; this.jumpY = this.seat || this.seatAnim || this.drive ? 0 : Math.max(0, this.jumpY + this.jumpV * dt); if (!this.jumpY) { this.jumpV = 0; for (const h of this.hands) h.pulse && h.pulse(0.35, 40); this.onLand && this.onLand(); } }
-    const y = this.jumpY || 0; this.rig.position.y += y - (this.hopY || 0); this.hopY = y; }
+    if (!(this.jumpY > 0) && !this.hopY) return; if (this.jumpY > 0) { this.jumpV -= (this.moon ? this.moon.g : 9.8) * dt; this.jumpY = this.seat || this.seatAnim || this.drive ? 0 : Math.max(0, this.jumpY + this.jumpV * dt); if (!this.jumpY) { this.jumpV = 0; for (const h of this.hands) h.pulse && h.pulse(0.35, 40); this.onLand && this.onLand(); } }
+    const y = (this.jumpY || 0) * this.scale; this.rig.position.y += y - (this.hopY || 0); this.hopY = y; }
 
   updateHand(h, dt, t) {
     h.tracked = false;
@@ -520,7 +521,7 @@ export class Player {
     if (Math.abs(mx) > 0.15 || Math.abs(mz) > 0.15) {
       _v.set(this.fwd.x, 0, this.fwd.z).normalize();
       _v2.crossVectors(_v, UP);       // right
-      const sp = TUNING.moveSpeed * dt * mul * (this.speedMul || 1) * (this.puSpeed || 1) * (this.sprint ? (F ? F.run : 2.1) : 1) * (this.ghost ? 1.25 : 1) * (F ? F.speed : 1);
+      const sp = TUNING.moveSpeed * dt * mul * (this.speedMul || 1) * (this.puSpeed || 1) * (this.pace || 1) * (this.stride || 1) * (this.sprint ? (F ? F.run : 2.1) : 1) * (this.ghost ? 1.25 : 1) * (F ? F.speed : 1);
       this.rig.position.addScaledVector(_v, -mz * sp).addScaledVector(_v2, mx * sp);
     }
     if (this.snapReady && Math.abs(turn) > 0.7) {
@@ -659,13 +660,13 @@ export class Player {
     if (this.zoomLean > 0.001) { const f = new THREE.Vector3(0, 0, -1).applyEuler(this.camera.rotation); this.camera.position.addScaledVector(f, this.zoomLean); }
     const mx = this.flatMove.x, mz = this.flatMove.z, moving = Math.abs(mx) > 0.05 || Math.abs(mz) > 0.05;
     if (this.seat && !this.drive && Math.hypot(mx, mz) > 0.35) this.standUp();      // (walk off: up out of the seat)
-    if (this.jumpY > 0) { this.jumpV -= 9.8 * dt; this.jumpY += this.jumpV * dt; if (this.jumpY <= 0) { this.jumpY = 0; this.jumpV = 0; this.landK = 1; this.onLand && this.onLand(); } this.camera.position.y += this.jumpY; }
+    if (this.jumpY > 0) { this.jumpV -= (this.moon ? this.moon.g : 9.8) * dt; this.jumpY += this.jumpV * dt; if (this.jumpY <= 0) { this.jumpY = 0; this.jumpV = 0; this.landK = 1; this.onLand && this.onLand(); } this.camera.position.y += this.jumpY; }
     if (this.landK > 0.002) { this.landK *= Math.exp(-dt * 7); if (this.headBob !== false) this.camera.position.y -= 0.045 * this.landK * Math.min(1, (1 - this.landK) * 6 + 0.3); } else this.landK = 0;      // (landing: the knees give, the view dips and settles)
     if (this.windup) { this.windup.t += dt; if (this.windup.t >= 0.1) this.releaseThrow(this.windup.power); }
     if (this.seat || this.seatAnim) { this.viewBob(dt, 0); this.placeFlatHand(dt, t); return; }
-    this.viewBob(dt, moving ? TUNING.moveSpeed * 0.9 * Math.min(1, Math.hypot(mx, mz)) * (this.speedMul || 1) * (this.puSpeed || 1) * (this.sprint ? 2.1 : 1) / (this.scale || 1) : 0);
+    this.viewBob(dt, moving ? TUNING.moveSpeed * 0.9 * Math.min(1, Math.hypot(mx, mz)) * (this.speedMul || 1) * (this.puSpeed || 1) * (this.stride || 1) * (this.sprint ? 2.1 : 1) / (this.scale || 1) : 0);
     if (moving) {
-      const sp = TUNING.moveSpeed * dt * 0.9 * (this.speedMul || 1) * (this.puSpeed || 1) * (this.sprint ? 2.1 : 1) * (this.ghost ? 1.25 : 1);
+      const sp = TUNING.moveSpeed * dt * 0.9 * (this.speedMul || 1) * (this.puSpeed || 1) * (this.stride || 1) * (this.sprint ? 2.1 : 1) * (this.ghost ? 1.25 : 1);
       const yw = this.flatYaw + this.rig.rotation.y, sy = Math.sin(yw), cy = Math.cos(yw);
       this.rig.position.x += (-sy * -mz + cy * mx) * sp;
       this.rig.position.z += (-cy * -mz - sy * mx) * sp;
@@ -697,7 +698,9 @@ export class Player {
     // zoomed in (the magnifier): the hand drops down out of the picture, so it isn't a giant hand filling the view
     if (this.zoomK > 1.02) g.position.y -= 0.3 * Math.min(1, (this.zoomK - 1) / 0.8);
     const hs = f.held ? (((f.held.def && f.held.def.radius) || f.held.radius || 0) >= 0.055 && f.held.type !== 'turkeyleg' ? (f.held.radius || 0.06) * 3.2 : 0) : (this.holdSize || 0);      // (a big bit of food too: further out and lower, so the hand under it shows)
-    if (hs > 0.12) { const k = Math.min(0.35, hs - 0.12); g.position.z -= k * 1.6; g.position.y -= k * 0.6; g.position.x += k * 0.5; }      // (a bigger thing held further out, lower and to the side: in view, not in your face)
+    if (hs > 0.12) { const o = Math.min(0.35, hs - 0.12) * (1 - k); g.position.z -= o * 1.6; g.position.y -= o * 0.6; g.position.x += o * 0.5; }      // (a bigger thing held further out, lower and to the side: in view, not in your face. But all the way in to be eaten: a chocolate bar or a tub never reached your mouth)
+    // (and whatever it is, it does get there: where the hand stops, a mince pie sat on the palm was still a few centimetres short on a wide screen, and nothing happened)
+    if (k > 0 && f.held && !f.held.def.drink) { _v2.set(0, -0.075, -0.06).sub(_v.copy(holdTransform(f.held.type, 'right').p).applyEuler(g.rotation).add(g.position)); const d = _v2.length(), short = d - (f.held.radius || 0.04) * 0.8 - 0.07; if (short > 0) g.position.addScaledVector(_v2, short / d * k); }
     if (this.handAway && !this.twoHands) g.position.y -= 0.3;      // (something big held in both arms: the hand's out of the way under it)
     this.handFeel(dt, g);
     // holding someone (or something heavy by a point on it): the hand's AT that point, closed round it, not down by your side

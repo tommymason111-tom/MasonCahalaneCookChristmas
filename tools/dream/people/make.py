@@ -4,7 +4,7 @@ import numpy as np, mh, person, paint, atlas, peek
 from geo import *; from person import *; from paint import *; from atlas import *; from kit import *; from cast import CAST
 def dressed(id, base, rig):
     """everything they've got on, in order: skin, shirt, vest, belt, collar and tie, kit, hair, hat"""
-    o = CAST[id]; p = Person(base, rig, o); p.clothes(); p.eyes_ = p.eyes(); p.skull(); p.face(); k = p.k; head, hands = p.body(); head.at['share'] = p.share(head); vest = p.vest(**o.get('cut', {})); belt = p.belt(); yk = yoke(p, o.get('vee'))
+    o = CAST[id]; p = Person(base, rig, o); p.clothes(); p.eyes_ = p.eyes(); p.skull(); p.face(); k = p.k; head, hands = p.body(); head.at['share'] = p.share(head); vest = p.vest(**o.get('cut', {})); belt = p.belt(); yk = yoke(p, o.get('vee')); yk, p.sleeves = (p.press(tidy(q, ~p.under_vest(q, .30))) for q in (yk, p.sleeves))      # (the vest's always over them)
     sh, legs = p.cinch(tail(p), p.legs); L = [head, hands, vest, belt, yk, sh, p.sleeves, legs, p.boots] + p.eyes_
     if o.get('collar', 1): L.append(collar(p, **o.get('collarcut', {})))
     if o.get('tie'): t = tie(p); L.append(tidy(t, ~p.hidden(t, .30)))
@@ -18,8 +18,12 @@ def dressed(id, base, rig):
     else: L.append(p.hair(th))
     return p, L
 def boots(D, P): c, h, _ = plain((.016, .015, .015), grain=.12, size=.05, bump=.0008, wear=.5)(D, P); n = X + '/clothes/shoes03/shoes03'; t = lum(lin(look(pic(n + '_diffuse.png'), D.s))); c = c * np.clip(.55 + 2.2 * t, .5, 1.8)[:, None]; sole = step(D.p[:, 1], D.p[:, 1].min() + .24 * P.k, D.p[:, 1].min() + .20 * P.k); c = mix(c, np.array([.010, .010, .010]), sole); return c, h, srcnormal(D, pic(n + '_normal.png'), D.p) if os.path.exists(n + '_normal.png') else None
-def top_(D, P): return cloth(D, P.o['top'], dict(fold=.16, bump=1.0, seam=.5))
-def trousers(D, P): return cloth(D, P.o.get('legs', (.020, .021, .027)), dict(fold=.42, bump=1.15, seam=.22, weave=.10))
+def top_(D, P): return cloth(D, P.o['top'], dict(fold=.36, bump=1.25, seam=.5, ao=.6))
+def trousers(D, P):
+    """thick dark cotton: the folds they're made with (person.py's heap) lit and shaded, a pocket on each thigh with its flap and stitching, a seam down the outside, the knees and the seat worn a touch paler"""
+    k = P.k; c, h, n = cloth(D, P.o.get('legs', (.027, .031, .045)), dict(fold=.50, bump=1.2, seam=.18, weave=.12, ao=.6)); e = P.heap(D.p); c = c * np.clip(1 + 3.3 * e, .55, 1.5)[:, None]; h = h + .55 * e * k; K = P.J['lowerleg01.L'][0]; pale = np.exp(-((D.p[:, 1] - K[1]) / (.9 * k)) ** 2) * np.clip(D.n[:, 2], 0, 1); c = c * (1 + .22 * pale * (1 + noise(D.p, .4, 33, 3)))[:, None]
+    on_, u, v = P.pocket(D.p, k); fr = np.minimum(1 - np.abs(u), (1 - np.abs(v)) * 1.2); fl = v > .34; ed = np.exp(-(np.minimum(np.abs(fr), np.where(np.abs(u) < 1, np.abs(v - .34) * 1.2, 9)) / .05) ** 2); st = np.exp(-(np.abs(fr - .13) / .022) ** 2) * (noise(D.p, .035, 9, 1) > -.4); q = on_ > .5; h = h + .030 * k * (on_ + .6 * (on_ * fl)) - .010 * st * q; c = c * (1 - .45 * ed * (on_ > .05))[:, None] * (1 + .25 * st * q)[:, None] * (1 + .10 * q)[:, None]; mid = np.abs(u) < .10; bt = np.exp(-((u / .075) ** 2 + ((v - .52) / .06) ** 2) ** 2) * q; c = mix(c, np.array([.012, .012, .014]), bt); h = h + .012 * bt
+    az = np.interp(D.p[:, 1], [P.J['foot.L'][0][1], K[1], P.J['upperleg01.L'][0][1]], [P.J['foot.L'][0][2], K[2], P.J['upperleg01.L'][0][2]]); s_ = np.exp(-((D.p[:, 2] - az) / (.022 * k)) ** 2) * (np.abs(D.n[:, 0]) > .6) * (1 - on_); c = c * (1 - .40 * s_)[:, None]; h = h - .008 * s_; return c, h, n
 def sleeves(D, P):
     c, h, n = top_(D, P); st = P.o.get('stripes')
     if st:      # (a sergeant's three stripes, the point of each towards the hand)
@@ -27,7 +31,7 @@ def sleeves(D, P):
     return c, h, n
 def linen(D, P):
     """the plain cloth of what's made here (the shirt's front, the collar): the same as the rest of the shirt, with soft creases and a line of stitching along the edges"""
-    k = P.k; q = D.p.copy(); w = noise(q, (.55, .26, .55), 91, 3); w2 = noise(q + .3 * w[:, None], (.20, .11, .20), 92, 2); c = np.asarray(P.o['top'], float)[None] * (1 + .07 * w + .04 * w2 + .05 * noise(q, .012, 3, 1))[:, None]; h = (.020 * w + .006 * w2) * (.25 if D.name == 'collar' else 1.0) + .0006 * noise(q, .02, 3, 1)
+    k = P.k; q = D.p.copy(); w = noise(q, (.55, .26, .55), 91, 3); w2 = noise(q + .3 * w[:, None], (.20, .11, .20), 92, 2); c = np.asarray(P.o['top'], float)[None] * (1 + .13 * w + .10 * w2 + .05 * noise(q, .012, 3, 1))[:, None]; h = (.026 * w + .012 * w2) * (.25 if D.name == 'collar' else 1.0) + .0006 * noise(q, .02, 3, 1)
     if 'ed' in D.at: e = D.at['ed']; l = np.exp(-((e - .055) / .012) ** 2); h = h - .004 * l; c = c * (1 - .16 * l * (noise(q, .03, 9, 1) > -.5))[:, None] * (1 - .10 * step(e, .02, 0))[:, None]
     return c, h, None
 def silk(D, P):
@@ -42,7 +46,7 @@ def felt(D, P):
 def stab(D, P):
     """the vest: black, or hi-vis yellow with silver bands; POLICE on the front and the back"""
     k = P.k; x, y = D.p[:, 0] / k, (D.p[:, 1] - P.waist) / k; back = D.n[:, 2] < 0; hv = P.o['vest'] == 'hivis'; g = noise(D.p, .8, 17, 3); fine = noise(D.p, .02, 18, 2); w = np.sin(D.p[:, 0] / (.016 * k) * np.pi) * np.sin(D.p[:, 1] / (.016 * k) * np.pi)
-    c = np.asarray((.60, .74, .035) if hv else (.017, .018, .021), float)[None] * (1 + .07 * g + .06 * fine + (.05 if hv else .16) * w)[:, None]; h = .0010 * w + .010 * noise(D.p, (.7, .35, .7), 19, 2)
+    c = np.asarray((.52, .66, .030) if hv else (.028, .030, .036), float)[None] * (1 + .12 * g + .06 * fine + (.05 if hv else .16) * w)[:, None]; cr = noise(D.p, (.9, .30, .9), 19, 3); h = .0010 * w + .022 * cr; c = c * (1 + .16 * cr)[:, None]
     def bandat(d, wide, col, trim=True):      # (a stitched-on band: d how far from its middle)
         nonlocal c, h; m = step(np.abs(d), wide / 2, wide / 2 - .012); sh = 1 + .05 * g + .10 * w; c = mix(c, np.asarray(col, float)[None] * sh[:, None], m); h = h + .006 * m; e = np.exp(-((np.abs(d) - wide / 2 + .035) / .010) ** 2); c = c * (1 - .25 * e * m)[:, None]; h = h - .003 * e
     S = P.J['upperarm01.L'][0]; sx = np.abs(x) - .72 * S[0] / (1.88 * k)
@@ -52,6 +56,10 @@ def stab(D, P):
         # (no wider than there's vest between the armholes)
         ax, ay, rx, ry = P.cutas[1]; sy = (S[1] - P.waist) / k - ay; dy = max(-1, min(0, y0 + hh / 2 - sy)) / ry; room = 2 * (ax * S[0] / (1.88 * k) - rx * np.sqrt(1 - dy * dy) - .16); hh, w_ = hh * min(1, room / w_), min(w_, room)
         m = back == side; u = np.where(back, -x, x) / w_ + .5; v = (y - y0) / hh + .5; pat = step(np.abs(u - .5), .5, .492) * step(np.abs(v - .5), .5, .47) * m; t = decal(words('POLICE', 1024, int(1024 * hh / w_), size=.72, track=.02), u, v) * m; c = mix(c, np.array([.012, .013, .024]), pat); c = mix(c, np.array([.72, .74, .76])[None] * (1 + .04 * w)[:, None], t); h = h * (1 - .7 * pat) + .012 * pat + .004 * t; ed = pat * (1 - step(np.abs(u - .5), .492, .478) * step(np.abs(v - .5), .46, .42)); c = c * (1 - .35 * ed)[:, None]
+    # (made up of panels: the sides strapped across with wide bands, a seam across the shoulders and down each side of the front)
+    side = step(np.abs(D.n[:, 0]), .70, .76)
+    for yy in (.95, 1.75): b = step(np.abs(y - yy), .25, .235) * side; e = np.exp(-((np.abs(y - yy) - .235) / .014) ** 2) * side; c = mix(c, np.array([.020, .021, .025])[None] * (1 + .3 * w)[:, None], b * (.85 if hv else .55)); c = c * (1 - .4 * e)[:, None]; h = h + .020 * b
+    for q_ in (y - 3.96, np.abs(x) - 1.18 * S[0] / (1.88 * k) - .10 * (y - 2)): e = np.exp(-(q_ / .013) ** 2) * (1 - side); c = c * (1 - .38 * e)[:, None]; h = h - .008 * e
     # (along its edge, a bound rim)
     d, _ = P.vrim.query(D.p); d = d / k; e = step(d, .115, .100); c = mix(c, np.array([.014, .015, .018])[None] * (1 + .2 * w)[:, None], e * (.96 if hv else .6)); h = h + .006 * e - .004 * np.exp(-((d - .115) / .012) ** 2); return c, h, None
 PLASTIC = plain((.014, .014, .015), grain=.10, size=.03, bump=.0004, wear=.35)

@@ -8,7 +8,7 @@
 //   c.tick(dt)                       once a picture, after rag.sync()
 import * as THREE from 'three';
 import { Character } from '../../character.js';
-import { Gait } from '../../gait.js';
+import { Gait, WALK } from '../../gait.js';
 import { Ragdoll, FLOOR, fetchModel, forgetModel } from '../../ragdoll.js';
 import { quality } from '../../quality.js';
 import * as famtex from '../../famtex.js';
@@ -16,14 +16,14 @@ import { babble } from '../../audio.js';
 import { onLeave } from '../../pace.js';
 
 const V = () => new THREE.Vector3(), Qt = () => new THREE.Quaternion(), clamp = THREE.MathUtils.clamp, UP = new THREE.Vector3(0, 1, 0), X1 = new THREE.Vector3(1, 0, 0);
-const _a = V(), _b = V(), _c = V(), _d = V(), _e = V(), _f = V(), _p = V(), _s = V(), _q = Qt(), _q2 = Qt(), _q3 = Qt(), _qy = Qt(), _m = new THREE.Matrix4(), _h = V();
+const _a = V(), _b = V(), _c = V(), _d = V(), _e = V(), _f = V(), _p = V(), _s = V(), _s2 = V(), _q = Qt(), _q2 = Qt(), _q3 = Qt(), _qy = Qt(), _m = new THREE.Matrix4(), _h = V();
 const AT = './assets/dream/', HOW_MANY = 8, pace = () => (Ragdoll.pace ? Ragdoll.pace() : null);      // (pace: a breath till the next picture, main.js's)
 const PEOPLE = [
-  { id: 'potts', name: 'Sergeant Potts', pitch: 0.72, color: '#3b5b8c' },
-  { id: 'mensah', name: 'PC Mensah', pitch: 0.80, color: '#8a7a2c' },
-  { id: 'rao', name: 'PC Rao', pitch: 1.18, color: '#6b4c86' },
-  { id: 'small', name: 'PC Small', pitch: 1.34, color: '#a8562a' },
-  { id: 'tan', name: 'PC Tan', pitch: 0.92, color: '#2f6b62' },
+  { id: 'potts', name: 'Sergeant Potts', pitch: 0.72, color: '#3b5b8c', walk: { cad: 0.94, sway: 1.35, chest: 1.15, roll: 1.8, out: 11, elbow: 16, drag: 0.07, lean: 0.5, chin: -0.03, toe: 0.13, wide: 0.012 } },      // unhurried, leaning back behind his belt
+  { id: 'mensah', name: 'PC Mensah', pitch: 0.80, color: '#8a7a2c', walk: { cad: 0.97, chest: 1.2, roll: 1.2, arm: 1.05, armL: 0.92, out: 13, elbow: 18, drag: 0.075, wrist: 10, lean: 2.5, bounce: 1.15, toe: 0.08, wide: 0.01 } },      // big and easy, arms out round his shoulders
+  { id: 'rao', name: 'PC Rao', pitch: 1.18, color: '#6b4c86', walk: { cad: 1.08, hip: 1.2, chest: 1.1, arm: 1.1, armR: 0.92, elbow: 27, drag: 0.045, wrist: 7, curl: 0.3, lean: 4, wide: 0.002 } },      // brisk, always about to catch somebody
+  { id: 'small', name: 'PC Small', pitch: 1.34, color: '#a8562a', walk: { cad: 1.12, hip: 1.25, twist: 1.2, arm: 1.12, armL: 0.9, elbow: 24, wrist: 12, bounce: 1.35, lean: 3, wide: 0 } },      // quick and springy, keeping up
+  { id: 'tan', name: 'PC Tan', pitch: 0.92, color: '#2f6b62', walk: { cad: 1.0, sway: 1.3, roll: 1.4, armR: 0.88, out: 11, elbow: 20, drag: 0.06, lean: 1.5, toe: 0.12, wide: 0.012 } },      // round and cheerful, rolling along
 ];
 const LINES = {
   spot: ['Oi! That\'s not your car!', 'There they are! Blue one! No, the OTHER one!', 'Control, I\'ve got eyes on them. Both eyes.', 'Stop! In the name of the, er, police!', 'That\'s them! That\'s the one with the driving!'],
@@ -39,15 +39,18 @@ let quietTill = 0, clock = 0;      // (only one of them at a time has something 
 // (a bend of two bones: from s to t, l1 then l2, the joint out towards `pole`. a, b: which way each one points)
 function twoBone(s, t, l1, l2, pole, a, b) { _d.subVectors(t, s); const d = clamp(_d.length(), Math.abs(l1 - l2) + 0.02, (l1 + l2) * 0.985); _d.normalize(); const k = (d * d + l1 * l1 - l2 * l2) / (2 * d), h = Math.sqrt(Math.max(0, l1 * l1 - k * k)); _e.copy(pole).addScaledVector(_d, -pole.dot(_d)).normalize();
   a.copy(_d).multiplyScalar(k).addScaledVector(_e, h); b.copy(_d).multiplyScalar(d).sub(a).normalize(); a.normalize(); }
-// stood on parade: ankles, hips, shoulders and ears over each other and the knees all but straight (the family stand easier, their feet a hand's breadth further back)
+// how a police officer stands: upright, the feet planted a bit wider than the hips with the toes turned out. When they're aiming it's a proper stance: wider still, the left foot
+// half a pace in front, the knees soft (soft: how much, 0 to 1). Stood to attention with their feet together they looked like toy soldiers next to the family
 class Stood extends Gait {
-  geom() { super.geom(); const l = this.leg[0], kH = this.kH, L = l.LM * 0.9985, dx = 0.04 * kH, dz = Math.max(l.ank.z, -0.05 * kH) + 0.035 * kH; this.rise = clamp(Math.sqrt(L * L - dx * dx - dz * dz) - this.V, 0, 0.045 * kH); }
-  neutral(foot, x, z, yaw, out) { super.neutral(foot, x, z, yaw, out); const k = 0.035 * this.kH * (1 - this.moveW) * this._s[0]; out.x += Math.sin(yaw) * k; out.z += Math.cos(yaw) * k; return out; }
+  geom() { super.geom(); const l = this.leg[0], kH = this.kH, L = l.LM * 0.997, dx = 0.055 * kH, dz = Math.max(l.ank.z, -0.05 * kH) + 0.025 * kH; this.rise = clamp(Math.sqrt(L * L - dx * dx - dz * dz) - this.V, -0.01 * kH, 0.045 * kH); }
+  neutral(foot, x, z, yaw, out) { super.neutral(foot, x, z, yaw, out); const m = (1 - this.moveW) * this._s[0] * this.kH, a = this.c.ak || 0, s = foot.side, f = (0.025 + a * (s > 0 ? 0.10 : -0.10)) * m, w = s * (0.006 + 0.022 * a) * m, sn = Math.sin(yaw), cs = Math.cos(yaw);
+    out.x += sn * f + cs * w; out.z += cs * f - sn * w; out.yaw += s * 0.07 * (1 - this.moveW); return out; }
 }
+const SLOPE = { R: 0.30, L: 0.38 }, TH = { R: 0.45, L: 0.30, r: 0.35, l: 0.35 };      // (how far down from the barrel each hand's fingers point, and how its thumb lies)
 class Folk extends Character {
   constructor(g, P, n) {
     super(g.scene, g.room, g.physics, { id: 'pc-' + P.id + n, name: P.name, color: P.color, voicePitch: P.pitch, body: P.body, spawn: [0, 0, 0], motion: false }); Character.ALL.delete(this);      // (the family don't steer round them, or chat to them)
-    this.P = P; this.bank = LINES; this.g = g; this.onAim = 0; this.aimK = 0; this.hands = 1; this.gripK = 0; this.look = null; this.hy = this.hp = 0; this.faded = 1; this.blinkT = 1 + Math.random() * 4; this.shown = true; this._at = V(); this._looked = V(); this.jolt = 0; this.cs = V(); this.lod = 0;
+    this.P = P; this.walk = Object.assign({}, WALK, P.walk); this.bank = LINES; this.g = g; this.onAim = 0; this.aimK = 0; this.hands = 1; this.gripK = 0; this.look = null; this.hy = this.hp = 0; this.faded = 1; this.blinkT = 1 + Math.random() * 4; this.shown = true; this._at = V(); this._looked = V(); this.jolt = 0; this.cs = V(); this.lod = 0;
     this.gait = new Stood(this); this.rag.ownLevels = true; const r = this.rag, D = (n) => r.parts[n].def; this.len = { u: D('uArmR').a.distanceTo(D('uArmR').b), l: D('lArmR').a.distanceTo(D('lArmR').b) };
     // (what they're doing with their arms and head goes in between the walk and the body being put where it says)
     r.animate = (dt) => { if (r.mode !== 'ragdoll') this.upper(dt); Ragdoll.prototype.animate.call(r, dt); }; r.armLate = (dt) => this.arms(dt);
@@ -58,7 +61,7 @@ class Folk extends Character {
     let ty = 0, tp = 0; if (at) { const hy = r.root.y + FLOOR.up + r.parts.head.def.center.y, dx = at.x - r.root.x, dz = at.z - r.root.z; ty = Math.atan2(dx, dz) - r.yaw; ty = clamp(Math.atan2(Math.sin(ty), Math.cos(ty)), -1.3, 1.3); tp = clamp(-Math.atan2(at.y - hy, Math.hypot(dx, dz) || 1), -0.5, 0.55); }
     const e = Math.min(1, dt * 9); this.hy += (ty - this.hy) * e; this.hp += (tp - this.hp) * e; const w = clamp(Math.abs(this.hy) * 2 + Math.abs(this.hp) * 3 + k, 0, 1);
     // (side on to it, as you'd stand: the right shoulder forward for one hand, square for two)
-    if (k > 0) { const lean = this.hands > 1 ? 0.12 : 0.30; _q.setFromAxisAngle(UP, k * (clamp(this.hy, -0.7, 0.7) * 0.85 + lean)); r.pose.chest.premultiply(_q); }
+    if (k > 0) { const lean = this.hands > 1 ? 0.05 : 0.30; _q.setFromAxisAngle(UP, k * (clamp(this.hy, -0.7, 0.7) * 0.85 + lean)); r.pose.chest.premultiply(_q); }
     if (w > 0.01) { _q.setFromAxisAngle(UP, this.hy).multiply(_q2.setFromAxisAngle(X1, this.hp)); r.pose.head.slerp(_q, w); }
     this.applyFlinch(dt); this.jolt = Math.max(0, this.jolt - dt * 7); this.gripK += ((on ? 1 : 0) - this.gripK) * Math.min(1, dt * 10);
   }
@@ -70,21 +73,27 @@ class Folk extends Character {
     const base = _b.set(r.root.x, FLOOR.up + r.bob + r.rootFloor(), r.root.z), to = _a.copy(this._at).sub(base).applyQuaternion(yq);      // (the point, from their feet, the way they're facing)
     const S0 = sh('R', _s), two = this.hands > 1, eye = this.eyeY || (this.eyeY = D('head').center.y - 0.02), L = this.len;
     // the fist: out along the line from between the eyes and the shoulder to the point
-    const from = _f.set(S0.x * (two ? 0.35 : 0.72), S0.y + (eye - S0.y) * 0.42, S0.z), dir = _h.subVectors(to, from).normalize(), reach = (L.u + this.wristL()) * (two ? 0.84 : 0.96) + this.palmL() - this.jolt * 0.07, fist = _p.copy(from).addScaledVector(dir, reach); fist.y += this.jolt * 0.035;
-    const A = this.va || (this.va = V()), B = this.vb || (this.vb = V()), F = this.vf || (this.vf = V()), W = this.vw || (this.vw = V()); F.copy(dir); const wrist = W.copy(fist).addScaledVector(F, -this.palmL());
-    twoBone(S0, wrist, L.u, this.wristL(), _c.set(-0.55, -1, -0.15), A, B); this.aimTo('uArmR', A, k); this.aimTo('lArmR', B, k);
+    // (two hands: in the middle of the chest and below the chin, both arms nearly straight and the elbows down, a V from the shoulders to the gun. Held up at the face with the
+    //  elbows out, the two forearms made one flat bar across it)
+    const mid = two ? S0.x + (sh('L', _s2).x - S0.x) * 0.44 : 0, from = _f.set(two ? mid : S0.x * 0.72, S0.y + (eye - S0.y) * (two ? 0.22 : 0.36), two ? (S0.z + _s2.z) / 2 : S0.z), dir = _h.subVectors(to, from).normalize(), reach = (L.u + this.wristL()) * (two ? 0.86 : 0.93) + this.palmL() - this.jolt * 0.07, fist = _p.copy(from).addScaledVector(dir, reach); fist.y += this.jolt * 0.035;
+    const A = this.va || (this.va = V()), B = this.vb || (this.vb = V()), F = this.vf || (this.vf = V()), W = this.vw || (this.vw = V()); F.copy(dir);
+    // (each hand's middle beside the grip and its fingers a bit downhill, as a grip slopes; the forearm rolled some of the way round, so it isn't all wrung out of the wrist)
+    const hk = r.height / 1.75, pl = this.palmL(), aR = SLOPE.R, aL = SLOPE.L; W.copy(fist).addScaledVector(F, -pl * Math.cos(aR)); W.x -= F.z * 0.030 * hk; W.z += F.x * 0.030 * hk; W.y += pl * Math.sin(aR);
+    twoBone(S0, W, L.u, this.wristL(), _c.set(two ? -0.30 : -0.35, -1, -0.10), A, B); this.aimTo('uArmR', A, k); this.aimTo('lArmR', B, k, 0.6);
     if (HP) { this.wr = true; this.wristTo('R', F, k); }
-    if (two) { const S1 = sh('L', _s); twoBone(S1, _p.copy(fist).addScaledVector(F, -this.palmL() * 0.7).add(_c.set(0.035, -0.045, 0)), L.u, this.wristL(), _c.set(0.6, -1, -0.1), A, B); this.aimTo('uArmL', A, k); this.aimTo('lArmL', B, k); }
+    if (two) { const S1 = sh('L', _s); W.copy(fist).addScaledVector(F, -pl * Math.cos(aL)); W.x += F.z * 0.048 * hk; W.z -= F.x * 0.048 * hk; W.y += pl * Math.sin(aL) - 0.014 * hk; twoBone(S1, W, L.u, this.wristL(), _c.set(0.38, -1, -0.1), A, B); this.aimTo('uArmL', A, k); this.aimTo('lArmL', B, k, -0.6); if (HP) this.wristTo('L', F, k); }      // (round the first, palm to palm, thumb up. Left as it came, it was flat under the gun with its thumb hanging down)
   }
   // a hand hanging loose is never flat: each finger curled a little more than the last; closed round the gun, the first finger on the trigger
   fingers(HP) { const g = this.gripK; for (const s of ['R', 'L']) { const h = HP['lArm' + s]; if (!h) continue; const c = clamp(h.curl || 0, 0, 1), k = s === 'R' || this.hands > 1 ? g : 0, m = (a, b) => { const l = a + (1 - a) * c * 0.8; return l + (b - l) * k; };
-    h.index = m(0.20, s === 'R' ? 0.48 : 0.80); h.mid = m(0.27, 0.92); h.ring = m(0.32, 0.95); h.pinky = m(0.38, 0.98); h.thumb = m(0.24, 0.62); } }
-  aimTo(n, v, k) { const d = this.rag.parts[n].def; _q.setFromUnitVectors(d.dir, v); this.rag.pose[n].slerp(_q, k); }
+    h.index = m(0.20, s === 'R' ? 0.48 : 0.80); h.mid = m(0.27, 0.92); h.ring = m(0.32, 0.95); h.pinky = m(0.38, 0.98); h.thumb = m(0.24, s === 'R' ? TH.R : TH.L); h.swing = (s === 'R' ? TH.r : TH.l) * k; } }
+  aimTo(n, v, k, roll = 0) { const d = this.rag.parts[n].def; _q.setFromUnitVectors(d.dir, v); if (roll) _q.premultiply(_q2.setFromAxisAngle(v, roll)); this.rag.pose[n].slerp(_q, k); }
   wristL() { const r = this.rag, x = r.handAxes && r.handAxes.lArmR; return this._wl || (this._wl = x ? r.parts.lArmR.def.a.distanceTo(x.wrist) : this.len.l * 0.62); }
   palmL() { return 0.085 * this.rag.height / 1.75; }
-  // which way the gun points in the hand, as it was scanned: the barrel along the fingers' line, the top of it on the thumb's side
-  fist(s) { const c = this.cs['f' + s]; if (c) return c; const r = this.rag, x = r.handAxes['lArm' + s], f = x.along.clone().normalize(), p = x.palm.clone().normalize(), u = V().crossVectors(p, f).normalize(); if (u.z < 0) u.negate(); const right = V().crossVectors(f, u), q = Qt().setFromRotationMatrix(_m.makeBasis(right, u, f.clone().negate()));
-    return (this.cs['f' + s] = { q, inv: q.clone().invert(), pos: x.wrist.clone().addScaledVector(f, this.palmL()).addScaledVector(p, 0.030 * r.height / 1.75).sub(r.parts['lArm' + s].def.center) }); }
+  // which way the gun points in the hand, as it was scanned: the barrel along the fingers' line and a bit up from it, the top of it on the thumb's side; its grip level with the
+  // middle of the four fingers (not of the whole hand: with the thumb in it too that's higher, and the gun stood up out of the fist)
+  fist(s) { const c = this.cs['f' + s]; if (c) return c; const r = this.rag, x = r.handAxes['lArm' + s], f = x.along.clone().normalize(), p = x.palm.clone().normalize(), u = V().crossVectors(p, f).normalize(); if (u.z < 0) u.negate();
+    const at = x.wrist.clone().addScaledVector(f, this.palmL()).addScaledVector(p, 0.030 * r.height / 1.75); if (x.f) { let y = 0, n = 0; for (const j in x.f) { y += x.f[j].k.clone().sub(at).dot(u); n++; } at.addScaledVector(u, y / n); } const t = SLOPE[s], f0 = f.clone(); f.multiplyScalar(Math.cos(t)).addScaledVector(u, Math.sin(t)); u.multiplyScalar(Math.cos(t)).addScaledVector(f0, -Math.sin(t)); const right = V().crossVectors(f, u), q = Qt().setFromRotationMatrix(_m.makeBasis(right, u, f.clone().negate()));
+    return (this.cs['f' + s] = { q, inv: q.clone().invert(), pos: at.sub(r.parts['lArm' + s].def.center) }); }
   wristTo(s, dir, k) { const n = 'lArm' + s, G = this.fist(s), h = this.rag.handPose[n]; _m.lookAt(_e.set(0, 0, 0), dir, UP); _q.setFromRotationMatrix(_m);      // (barrel, -Z, along dir; +Y up)
     _q2.copy(this.rag.pose[n]).invert().multiply(_q).multiply(G.inv); const a = 2 * Math.acos(Math.min(1, Math.abs(_q2.w))); if (a > 1.35) _q2.slerp(_q3.identity(), 1 - 1.35 / a); h.q.identity().slerp(_q2, k); }
 
@@ -111,6 +120,31 @@ class Folk extends Character {
     if (r.mesh) { r.mesh.skeleton.dispose(); for (const m of [this.solid, this.see]) if (m) m.dispose(); } const i = folk.all.indexOf(this); if (i >= 0) folk.all.splice(i, 1); }
 }
 
+// THE ARMPITS MENDED: under a broad chest a few points of the shirt, a finger's breadth from the arm's own, were left all the chest's; the arm came down and pulled the triangles between
+// them out into spikes. Where two neighbours go such different ways, they and those round about them are evened out. A few thousand points, once for each person, while they load
+// (a few thousandths of a second at a time, resting in between (Ragdoll.pace), so nothing stops for it)
+async function mend(r, g) {
+  let t0 = performance.now(); const rest = async () => { if (performance.now() - t0 > 4) { await pace(); t0 = performance.now(); } };
+  const P = g.attributes.position, SI = g.attributes.skinIndex, SW = g.attributes.skinWeight, I = g.index.array, n = P.count, R = 0.15 * r.height / 1.68, J = ['L', 'R'].map(s => r.parts['uArm' + s].def.a), at = new Int32Array(n).fill(-1), key = new Map(), one = []; let m = 0;
+  for (let i = 0; i < n; i++) { if (!(i & 1023)) await rest(); const x = P.getX(i), a = J[x > 0 ? 0 : 1]; if (Math.abs(x) < Math.abs(a.x) - 0.6 * R) continue; const y = P.getY(i), z = P.getZ(i), dy = y - a.y + 0.6 * R; if ((x - a.x) ** 2 + dy * dy + (z - a.z) ** 2 > R * R) continue;
+    const k = ((Math.round(x * 4e3) + 16384) * 32768 + Math.round(y * 4e3) + 16384) * 32768 + Math.round(z * 4e3) + 16384; let q = key.get(k); if (q === undefined) { key.set(k, q = m++); one.push(i); } at[i] = q; }
+  if (!m) return 0; await rest();
+  // (who's next to whom, each pair once)
+  const E = [], had = new Set(); for (let t = 0; t < I.length; t += 3) { if (!(t % 1536)) await rest(); for (let c = 0; c < 3; c++) { const a = at[I[t + c]], b = at[I[t + (c + 1) % 3]]; if (a < 0 || b < 0 || a === b) continue; const k = a < b ? a * m + b : b * m + a; if (!had.has(k)) { had.add(k); E.push(a, b); } } } await rest();
+  // (how much of each bone each has, in a row: there are only a handful of bones round a shoulder)
+  const bone = [], col = new Map(); for (const i of one) for (let j = 0; j < 4; j++) if (SW.getComponent(i, j) > 0) { const b = SI.getComponent(i, j); if (!col.has(b)) { col.set(b, bone.length); bone.push(b); } } const B = bone.length;
+  let W = new Float32Array(m * B); await rest(); for (let q = 0; q < m; q++) { if (!(q & 1023)) await rest(); for (let j = 0; j < 4; j++) { const v = SW.getComponent(one[q], j); if (v > 0) W[q * B + col.get(SI.getComponent(one[q], j))] = v; } } await rest();
+  const k = new Float32Array(m), o = new Float32Array(m); let bad = 0;
+  for (let e = 0; e < E.length; e += 2) { let d = 0; const a = E[e] * B, b = E[e + 1] * B; for (let j = 0; j < B; j++) d += Math.abs(W[a + j] - W[b + j]); if (d > 0.84) { k[E[e]] = k[E[e + 1]] = 1; bad++; } } if (!bad) return 0;
+  for (let q = 0; q < 6; q++) { o.set(k); for (let e = 0; e < E.length; e += 2) { const a = E[e], b = E[e + 1]; if (o[b] * 0.85 > k[a]) k[a] = o[b] * 0.85; if (o[a] * 0.85 > k[b]) k[b] = o[a] * 0.85; } await rest(); }
+  const L = []; for (let i = 0; i < m; i++) if (k[i] > 0.05) L.push(i); const from = new Int32Array(m + 1), N = new Int32Array(E.length); for (const a of E) from[a + 1]++; for (let i = 0; i < m; i++) from[i + 1] += from[i]; const fill = from.slice(0, m); for (let e = 0; e < E.length; e += 2) { N[fill[E[e]]++] = E[e + 1]; N[fill[E[e + 1]]++] = E[e]; }
+  let X = W.slice(); for (let q = 0; q < 16; q++) { await rest(); for (const i of L) { const h = 0.7 * k[i], c = h / (from[i + 1] - from[i]), w = i * B; for (let j = 0; j < B; j++) { let v = 0; for (let e = from[i]; e < from[i + 1]; e++) v += W[N[e] * B + j]; X[w + j] = W[w + j] * (1 - h) + v * c; } } const s = W; W = X; X = s; }
+  // (the four that count most: as many as a point can have)
+  const T = new Map(); let c = 0; for (const i of L) { if (!(c++ & 255)) await rest(); let t = []; for (let j = 0; j < B; j++) { const v = W[i * B + j]; if (v > 0) t.push([bone[j], v]); } t.sort((a, b) => b[1] - a[1]); t = t.slice(0, 4); const s = t.reduce((x, y) => x + y[1], 0); T.set(i, t.map(([b, v]) => [b, v / s])); }
+  for (let i = 0; i < n; i++) { if (!(i & 4095)) await rest(); const t = at[i] < 0 ? null : T.get(at[i]); if (t) for (let j = 0; j < 4; j++) { SI.setComponent(i, j, t[j] ? t[j][0] : 0); SW.setComponent(i, j, t[j] ? t[j][1] : 0); } }
+  SI.needsUpdate = SW.needsUpdate = true; return bad;
+}
+
 // HOW MUCH OF EACH IS DRAWN. Only one of them is ever near enough to see every stitch; the rest are drawn with fewer triangles the further off they are, the furthest giving
 // theirs up first if there'd be too many altogether (a headset: under 100,000 for all of them)
 const NEAR = [1.9, 5.5, 13], _L = [], _cam = V();
@@ -128,7 +162,7 @@ export const folk = {
   // its shape, shared by everybody who's the same person, with the lighter copies out of its file; and its two looks: solid, and going (thinned out dot by dot: nothing to sort)
   async dress(c, url) {
     const m = c.rag.mesh, id = c.P.id; let far = this.shapes.get(id);
-    if (!far) { const G = await fetchModel(url), g0 = m.geometry; far = [g0]; for (let i = 1; i < 4; i++) { const o = G.scene.getObjectByName('far' + i); if (!o) break; const x = new THREE.BufferGeometry(); for (const k in g0.attributes) x.setAttribute(k, g0.attributes[k]); x.setIndex(o.geometry.index); x.boundingSphere = g0.boundingSphere; x.boundingBox = g0.boundingBox; far.push(x); } for (const x of far) x.userData.keep = true; this.shapes.set(id, far); }
+    if (!far) { const G = await fetchModel(url), g0 = m.geometry; await pace(); await mend(c.rag, g0); await pace(); far = [g0]; for (let i = 1; i < 4; i++) { const o = G.scene.getObjectByName('far' + i); if (!o) break; const x = new THREE.BufferGeometry(); for (const k in g0.attributes) x.setAttribute(k, g0.attributes[k]); x.setIndex(o.geometry.index); x.boundingSphere = g0.boundingSphere; x.boundingBox = g0.boundingBox; far.push(x); } for (const x of far) x.userData.keep = true; this.shapes.set(id, far); }
     m.geometry = far[0]; c.far = far; c.level(Math.min(2, far.length - 1));
     const f = m.material.clone(); f.onBeforeCompile = m.material.onBeforeCompile; f.customProgramCacheKey = m.material.customProgramCacheKey; f.alphaHash = true; c.solid = m.material; c.see = f; m.userData.folk = true;
   },

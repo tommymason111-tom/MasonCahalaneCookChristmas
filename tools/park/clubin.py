@@ -10,10 +10,10 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); WORK = os.environ.get('PARK_WORK') or os.path.join(HERE, 'work'); OUT = os.path.normpath(os.path.join(HERE, '../../assets/park')); JS = os.path.normpath(os.path.join(HERE, '../../js/levels/clubin.js'))
 import clubin_art as A, clubspec as CS
 PICS = A.art()
-import clubin_kit as K, clubin_parts as P
-LM = 1024; HDR, ENV = 12.0, 10.0      # (the light picture's size; how bright its brightest is, and the all-round pictures': kept as square roots)
-MIX = dict(day=1.14, up=1.0, lamps=.93, bar=1.0, sun=.95, bounce=.62)      # (how much of each kind of light: each is worked out on its own, so they can be balanced against the photos without doing it all again)
-EYES = [(1.4, 1.3, .6), (6.0, 1.45, 5.0)]      # (the two places it's seen all round from: over the tables, over the bar: u, y, w)
+import clubin_kit as K, clubin_parts as P, clubin_left as LEFT
+LM, LH = 1024, 1536; HDR, ENV = 12.0, 10.0      # (the light picture's size; how bright its brightest is, and the all-round pictures': kept as square roots)
+MIX = dict(day=1.14, up=1.0, lamps=.93, bar=1.0, left=1.0, sun=.95, bounce=.62)      # (how much of each kind of light: each is worked out on its own, so they can be balanced against the photos without doing it all again)
+EYES = [(1.4, 1.3, .6), (6.0, 1.45, 5.0), (-10.4, 1.35, 5.3)]      # (the three places it's seen all round from: over the tables, over the bar, by the pool table: u, y, w)
 
 def heap(far):
     h = P.build(far); g = {}; o = 0
@@ -26,11 +26,11 @@ def shelve(rects):
     for turned in [0]:
         for w, h, i in sorted(R, key=lambda r: (-r[1], -r[0])):
             if x + w > LM: x = 0; y += row; row = 0
-            at[i] = (x + 1, y + 1, w - 2, h - 2); x += w; row = max(row, h); assert w <= LM and y + h <= LM, ('no room for the light', w, h, y)
-    print('light picture used to', y + row, 'of', LM); return at
+            at[i] = (x + 1, y + 1, w - 2, h - 2); x += w; row = max(row, h); assert w <= LM and y + h <= LH, ('no room for the light', w, h, y)
+    print('light picture used to', y + row, 'of', LH); return at
 def settle(M, at):
     """each corner's place in the light picture: 0..1, or -1 if it carries its own light"""
-    q = M['LM']; on = q[:, 0] >= 0; k = (q[on, 0] // 1000).astype(int); fx = (q[on, 0] % 1000 - 100) / 100; fy = q[on, 1]; r = np.array([at[i] for i in k], 'f8'); q = q.copy(); q[on, 0] = (r[:, 0] + .5 + fx * (r[:, 2] - 1)) / LM; q[on, 1] = (r[:, 1] + .5 + fy * (r[:, 3] - 1)) / LM; return q, on
+    q = M['LM']; on = q[:, 0] >= 0; k = (q[on, 0] // 1000).astype(int); fx = (q[on, 0] % 1000 - 100) / 100; fy = q[on, 1]; r = np.array([at[i] for i in k], 'f8'); q = q.copy(); q[on, 0] = (r[:, 0] + .5 + fx * (r[:, 2] - 1)) / LM; q[on, 1] = (r[:, 1] + .5 + fy * (r[:, 3] - 1)) / LH; return q, on
 
 def still(a):
     """a picture of light with the speckle taken off it (Blender's own denoiser)"""
@@ -74,8 +74,8 @@ def bake(quick):
     from shapely.geometry import Polygon, box as sq
     from shapely.ops import unary_union, triangulate
     slats = lambda u0, u1, w0, w1, pitch, gap: [Polygon([(u0, w), (u1, w - .376 * (u1 - u0)), (u1, w - .376 * (u1 - u0) + gap), (u0, w + gap)]).intersection(sq(u0, w0, u1, w1)) for w in np.arange(w0 - .3, w1 + .4 * (u1 - u0) + .3, pitch)]
-    lit = [Polygon([(.55, 1.13), (.72, 1.075), (1.0, .985), (1.5, .79), (1.5, .72), (1.06, .803), (1.5, .655), (1.5, .4), (1.12, .63), (1.04, .69), (.73, .82), (.55, .89)]), Polygon([(1.06, 1.075), (1.24, 1.055), (1.5, .925), (1.5, .87), (1.09, 1.005)])] + [sq(.4, .3, 1.5, .642)] + slats(1.62, 9.2, -1.7, 2.15, .165, .1) + slats(-13, -.4, .0, 2.1, .165, .1)
-    shade = sq(-16, -3, 14, 12).difference(unary_union(lit)); gp, gi = [], []
+    lit = [Polygon([(.55, 1.13), (.72, 1.075), (1.0, .985), (1.5, .79), (1.5, .72), (1.06, .803), (1.5, .655), (1.5, .4), (1.12, .63), (1.04, .69), (.73, .82), (.55, .89)]), Polygon([(1.06, 1.075), (1.24, 1.055), (1.5, .925), (1.5, .87), (1.09, 1.005)])] + [sq(.4, .3, 1.5, .642)] + slats(1.62, 9.2, -1.7, 2.15, .165, .1) + slats(-12.2, -.4, .0, 2.1, .165, .1)
+    shade = sq(-26, -8, 16, 16).difference(unary_union(lit)); gp, gi = [], []
     for T in triangulate(shade):
         T = T.intersection(shade)
         for q in getattr(T, 'geoms', [T]):
@@ -91,21 +91,22 @@ def bake(quick):
         col = bpy.data.collections.new('blocks'); [col.objects.link(o) for o in (objs['flats'], objs['stuff'], *([gob] if l == sun else [objs['shell'], objs['shellv']]))]; l.light_linking.blocker_collection = col
     o = light('SPOT', pf(1.62, 1.35, -.05), 2400, (1, .9, .72), spot_size=math.radians(30), spot_blend=.35, shadow_soft_size=.04); aim(o, (-(1.02 + .05), 1.53 - 1.62, .5 - 1.35))      # (a patch of it past the table's edge, on the nearest cushion)
     kin[0] = 'lamps'; warm = (1, .76, .48); pt = lambda u, y, w, e, r=.035, c=warm: light('POINT', pf(u, y, w), e, c, shadow_soft_size=r)
-    for u in (2.27, 3.70): pt(u, P.SOFFIT - .31, 3.88, 7)
-    for u, w, y, du, dw in ((P.UN, 3.35, 2.12, -1, 0), (P.UN, .4, 2.12, -1, 0), (3.2, P.W3, 2.18, 0, -1), (.75, P.W3, 2.18, 0, -1), (P.U3, 6.28, 2.03, 1, 0), (P.U3, 7.76, 2.03, 1, 0), (-4.2, P.BEAM, 2.0, 0, -1), (-7.4, P.BEAM, 2.0, 0, -1), (-10.6, P.BEAM, 2.0, 0, -1), (P.Z0 - P.ZB, 2.6, 2.0, 1, 0), (P.Z0 - P.ZB, .2, 2.0, 1, 0)): pt(u + du * .175, y - .04, w + dw * .175, 5.5, .04)
+    for u in P.PENDANTS: pt(u, P.SOFFIT - .31, 3.88, 7)
+    for u, w, y, ry in P.WALLLAMPS: pt(u + math.sin(ry) * .175, y - .04, w - math.cos(ry) * .175, 5.5, .04)
     def spot(u, y, w, e, d=(0, -1, 0), ang=80, c=(1, .90, .75)): o = light('SPOT', pf(u, y, w), e, c, spot_size=math.radians(ang), spot_blend=.8, shadow_soft_size=.03); aim(o, (-d[2], d[0], d[1]))
     for u, w in ((3.0, 3.84), (5.58, 3.82), (7.62, 3.83)): spot(u, P.SOFFIT - .01, w, 14)
     for u, w in [(a, 2.44) for a in (1.55, 2.9, 4.24, 5.9, 7.16, 8.45)] + [(a, .2) for a in (1, 3, 5, 7)] + [(-4 - k * 1.8, q) for k in range(5) for q in (2.44, .2)]: spot(u, P.JOIST - .0, w, 11, (.2, -1, .1), 90)
-    kin[0] = 'bar'; pt(P.U3 + .175, 1.99, 6.28, 9, .04); pt(P.U3 + .175, 1.99, 7.76, 9, .04)
-    for u, w in ((5.2, 5.9), (6.45, 6.6), (2.2, 6.4)): spot(u, P.LOW - .1, w, 12, (0, -1, .15), 95)
+    kin[0] = 'bar'
+    for u, w in ((5.2, 5.9), (6.45, 6.6), (2.2, 6.4), (-3.2, 5.3)): spot(u, P.LOW - .1, w, 12, (0, -1, .15), 95)
     aim(light('AREA', pf(8.3, 1.95, 5.1), 26, (1, .95, .88), shape='RECTANGLE', size=1.6, size_y=.8), (0, -1, -.28))      # (from the corner by the big television, down the bar)
-    aim(light('AREA', pf(.6, 2.2, 6.3), 70, (1, .95, .88), shape='RECTANGLE', size=3.6, size_y=2.4), (0, 0, -1)); aim(light('AREA', pf(.4, 1.2, 6.6), 75, (1, .95, .88), shape='RECTANGLE', size=3.2, size_y=2.4), (0, 0, 1)); aim(light('AREA', pf(1.7, 1.7, 6.9), 42, (1, .95, .88), shape='RECTANGLE', size=2.2, size_y=.9), (-1, 0, 0))
-    for u, w in ((.3, 5.2), (.3, 6.6), (-.9, 5.6), (-.9, 7.1)): spot(u, P.LOW - .1, w, 24, (0, -1, 0), 130)
+    aim(light('AREA', pf(-1.2, 2.2, 6.3), 62, (1, .95, .88), shape='RECTANGLE', size=2.4, size_y=6.2), (0, 0, -1)); aim(light('AREA', pf(-1.2, 1.2, 6.6), 46, (1, .95, .88), shape='RECTANGLE', size=2.0, size_y=5.4), (0, 0, 1)); aim(light('AREA', pf(1.0, 1.7, 6.9), 40, (1, .95, .88), shape='RECTANGLE', size=4.4, size_y=.9), (-1, 0, 0))
+    for u, w in ((.3, 5.2), (.3, 6.6), (-1.5, 5.5), (-1.5, 7.1)): spot(u, P.LOW - .1, w, 20, (0, -1, 0), 130)
+    LEFT.lamps(light, aim, spot, pt, pf, kin, math)
     for a, b, e in ((4.43, 5.197, 7), (5.29, 6.083, 7), (6.782, 7.342, 4)): o = light('AREA', pf((a + b) / 2, 2.03, 8.09), e, (.86, .97, 1), shape='RECTANGLE', size=b - a - .1, size_y=.1); aim(o, (-.0, 0, -1)); o.rotation_euler[2] = math.pi / 2
     for a, b in ((4.43, 5.197), (5.29, 6.083), (6.782, 7.342)):
         for y in (1.78, 1.42): o = light('AREA', pf((a + b) / 2, y, 8.12), 1.6, (.86, .97, 1), shape='RECTANGLE', size=b - a - .1, size_y=.06); aim(o, (0, 0, -1)); o.rotation_euler[2] = math.pi / 2
     for u in (4.55, 5.35, 6.2, 7.1): o = light('AREA', pf(u, 2.24, 8.12), 1.1, (.94, .98, 1), shape='RECTANGLE', size=.3, size_y=.1); o.data.energy *= .55; aim(o, (0, 0, 1)); o.rotation_euler[2] += math.pi / 2      # (the strip on top of the shelving, on to the ceiling)
-    pt(3.985, 1.32, 7.5, .5, .1, (.3, .55, 1)); pt(-.14, 2.05, 8.15, 2.5, .05, (.9, .95, 1)); pt(-.14, 1.68, 8.15, 2, .05, (.9, .95, 1))
+    pt(3.985, 1.32, 7.5, .5, .1, (.3, .55, 1))
     w = bpy.data.worlds.new('w'); s.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs[0].default_value = (.9, .95, 1, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 0.0
     # ---- the light at each corner: a tiny flat dot there, nudged off its corner and out of whatever it's touching, each with one dot of a picture to itself
     def dots(m):
@@ -131,10 +132,10 @@ def bake(quick):
         return a
     only = os.environ.get('ONLY', '').split(',') if os.environ.get('ONLY') else None; F0 = os.path.join(WORK, 'clubin_light.npz')
     if only: old = np.load(F0); out = {k: old[k] for k in old.files if k[2:] in MIX}
-    for kind in ('day', 'up', 'lamps', 'bar', 'sun', 'bounce'):
+    for kind in ('day', 'up', 'lamps', 'bar', 'left', 'sun', 'bounce'):
         if only and kind not in only: continue
         for l in lamps: l.hide_render = l['kin'] != ('sun' if kind == 'bounce' else kind)
-        parts = {'DIRECT'} if kind == 'sun' else {'INDIRECT'} if kind == 'bounce' else {'DIRECT', 'INDIRECT'}; q = max(8, Q // 4) if kind == 'sun' else Q; v = go(['dots'], WID, HEI, q, 0, parts).reshape(-1, 3)[:n]; p = go(['shell', 'flats'], LM, LM, q, 4, parts); out['v_' + kind], out['p_' + kind] = (v, p) if kind == 'sun' else (share(v), still(p)); print(kind, 'middling', v.mean(0).round(3), 'after', round(time.time() - T0), 's', flush=True)
+        parts = {'DIRECT'} if kind == 'sun' else {'INDIRECT'} if kind == 'bounce' else {'DIRECT', 'INDIRECT'}; q = max(8, Q // 4) if kind == 'sun' else Q; v = go(['dots'], WID, HEI, q, 0, parts).reshape(-1, 3)[:n]; p = go(['shell', 'flats'], LM, LH, q, 4, parts); out['v_' + kind], out['p_' + kind] = (v, p) if kind == 'sun' else (share(v), still(p)); print(kind, 'middling', v.mean(0).round(3), 'after', round(time.time() - T0), 's', flush=True)
     for l in lamps: l.hide_render = False
     # ---- what it looks like all round: from over the tables, from over the bar
     em = bpy.data.materials.new('sky'); em.use_nodes = True; e_ = em.node_tree; e_.nodes.clear(); g = e_.nodes.new('ShaderNodeEmission'); o_ = e_.nodes.new('ShaderNodeOutputMaterial'); e_.links.new(g.outputs[0], o_.inputs[0]); g.inputs[0].default_value = (.86, .94, 1, 1); g.inputs[1].default_value = 5.5
@@ -149,7 +150,7 @@ def bake(quick):
     except Exception: cam.cycles.panorama_type = 'EQUIRECTANGULAR'
     co = bpy.data.objects.new('c', cam); s.collection.objects.link(co); s.camera = co; co.rotation_euler = (math.pi / 2, 0, 0); s.render.resolution_x, s.render.resolution_y = 512, 256; c.samples = 24 if quick else 160; c.use_denoising = True; s.view_settings.view_transform = 'Raw' if 'Raw' in [q.identifier for q in s.view_settings.bl_rna.properties['view_transform'].enum_items] else 'Standard'; s.render.image_settings.file_format = 'OPEN_EXR'; s.render.image_settings.color_depth = '32'
     for i, e in enumerate(EYES):
-        g.inputs[1].default_value = (5.5, 16)[i]; co.location = pf(*e); s.render.filepath = os.path.join(WORK, f'env{i}.exr'); t = time.time(); bpy.ops.render.render(write_still=True); im = bpy.data.images.load(s.render.filepath); a_ = np.empty(512 * 256 * 4, 'f4'); im.colorspace_settings.name = 'Non-Color'; im.pixels.foreach_get(a_); env.append(a_.reshape(256, 512, 4)[..., :3]); print('all round', i, round(time.time() - t, 1), 's', flush=True)
+        g.inputs[1].default_value = (5.5, 16, 8)[i]; co.location = pf(*e); s.render.filepath = os.path.join(WORK, f'env{i}.exr'); t = time.time(); bpy.ops.render.render(write_still=True); im = bpy.data.images.load(s.render.filepath); a_ = np.empty(512 * 256 * 4, 'f4'); im.colorspace_settings.name = 'Non-Color'; im.pixels.foreach_get(a_); env.append(a_.reshape(256, 512, 4)[..., :3]); print('all round', i, round(time.time() - t, 1), 's', flush=True)
     np.savez(F0, env=np.array(env), n=NV, **out); print('light done in', round(time.time() - T0), 's')
 
 if __name__ == '__main__':

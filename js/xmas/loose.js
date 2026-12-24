@@ -135,7 +135,7 @@ export class Loose {
     const pl = this.g.player; if (pl.flatMode) { if (vel && vel.lengthSq() > 4) pl.swingHand && pl.swingHand(vel.length()); else pl.lowerHand && pl.lowerHand(); }      // (a throw's follow-through, or a put-down)
   }
   throw() {
-    if (!this.held) return false; if (this.held.keepsake) { this.putBack(); return true; }      // (a keepsake: PLACE, back where it was)
+    if (!this.held) return false; if (this.held.scrub && this.held.scrub()) return true; if (this.held.keepsake) { this.putBack(); return true; }      // (scrub: something to do with it, there and then: Karen's mop. A keepsake: PLACE, back where it was)
     const c = this.g.camera, d = c.getWorldDirection(new THREE.Vector3()); const m = THREE.MathUtils.clamp(1.2 / Math.sqrt(this.held.mass || 0.3), 0.35, 1.4);      // (a chair goes a couple of metres; a mug flies)
     this.drop(d.multiplyScalar(7 * m).add({ x: 0, y: 1.2 + 0.6 * m, z: 0 })); this.g.sfx('throw', null, 0.6); return true;
   }
@@ -256,7 +256,7 @@ export class Loose {
     // thrown or dropped: falls, bounces off walls, lands and settles
     for (const f of this.flying) {
       const c = this.centreOf(f, _fc);
-      f.vel.y -= 9.8 * dt; if (f.vel.lengthSq() > 16 * 16) f.vel.setLength(16);
+      f.vel.y -= (this.grav || 9.8) * dt; if (f.vel.lengthSq() > 16 * 16) f.vel.setLength(16);
       // the whole move is tested against the walls and furniture (sweep.js): a hit bounces off, damped; never through
       const c0 = _fc0.copy(c); _fs.copy(c); c.addScaledVector(f.vel, dt); if (f.top && !over(f.top, c, 0.1)) f.top = null;
       for (let k = 0; k < 3 && sweep(g.room, c0, c, Math.min(0.12, f.size * 0.35), _sw, true, null, f.top && f.top.b); k++) { if (_sw.n.y > 0.7 && _sw.b.wall) { f.top = ontoTop(g.room, _sw, f.vel, f.halfY || 0.1); continue; } const vn = f.vel.dot(_sw.n); if (vn < 0) f.vel.addScaledVector(_sw.n, -vn * (f.kind === 'soft' ? 1.1 : 1.35)).multiplyScalar(0.55);

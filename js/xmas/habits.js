@@ -587,7 +587,7 @@ export class Habits {
     if (this.prewarm && this.prewarm.length) { const i = this.prewarm.findIndex(o => o.rag.mesh); if (i >= 0) { const [o] = this.prewarm.splice(i, 1); this.warm(o); return true; } }
     if (FITQ.length || fitCur) { pumpT = -1; pumpFits(ms); return true; } return false;
   }
-  free(c) { return c.state === 'idle' && !c.down && c.rag.mode === 'anim' && !c.glide && !(c.stoopK > 0.05) && !(c.speakT > 0.3) && !(c.gait && c.gait.nf > 0) && !c.emote; }
+  free(c) { return c.state === 'idle' && !c.down && c.rag.mode === 'anim' && !c.glide && !(c.stoopK > 0.05) && !(c.speakT > 0.3) && !(c.gait && c.gait.nf > 0) && !c.emote && !c.talkIn; }
   // start one (life.js starts the paired ones: hug, helping Nan): false if they can't just now
   start(c, kind, opts = {}) {
     const d = HABITS[kind]; if (!d || !c.rag.mesh) return false;
@@ -656,7 +656,7 @@ export class Habits {
     if (this.prewarm && this.prewarm.length) this.prewarm = this.prewarm.filter(o => !this.warm(o));
     pumpFits();
     const h = c.habit; if (!h || !c.rag.mesh) { if (c.props) for (const k in c.props) c.props[k].visible = false; return; }
-    const d = h.d, r = c.rag;
+    const d = h.d, r = c.rag; if (d.after) d.after(c, h);      // (gestures.js: what they're showing somebody)
     const pk = h.prop || d.prop;
     for (const k in c.props) if (k !== pk && k !== d.prop2) c.props[k].visible = false;
     const u = (c.t - h.t0) / h.dur, vis = u > 0.06 && u < 0.94 && !h.hide;

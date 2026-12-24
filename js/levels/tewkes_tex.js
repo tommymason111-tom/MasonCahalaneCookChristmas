@@ -8,7 +8,7 @@ import { canvasTex } from '../textures.js';
 let _seed = 12345;
 onLeave(() => { _seed = 12345; });      // (the same house comes out just the same every time)
 const rnd = () => (_seed = (_seed * 16807) % 2147483647) / 2147483647;
-const once = (f) => { let t = null; return () => t || (t = f()); };
+const once = (f) => { let t = null; return () => { if (!t) { t = f(); if (t && t.isTexture) t.userData.keep = true; } return t; }; };      // (keep: it's wanted again next time you come to this house, so perf.js mustn't let its picture go. The gas fire was black the second time)
 const grassy = (t) => { t.userData.grass = true; return t; };      // (real grass: tufts grow on it on HIGH / ULTRA, outdoor.js grassTufts)
 
 // cream wallpaper with trailing pink cabbage roses and gold pinstripes (the front room)
