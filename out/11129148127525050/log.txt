@@ -1,0 +1,4 @@
+cl-quest-3 43s in; surprises globe statues scooter plug
+cl-quest-3 49s == bar {"bad":["after restart: bar still making snowball"],"state":"here","near":true,"making":true,"inCar":true,"makingInCar":false,"again":true,"end":"here"}
+cl-quest-3 49s    !! after restart: bar still making snowball
+cl-quest-3 49s PROBLEMS 1 bar: after restart: bar still making snowball
