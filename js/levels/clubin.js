@@ -103,7 +103,7 @@ export class ClubInside {
   }
   local(x, z) { x -= CLUB.x; z -= CLUB.z; return [x * C - z * N, x * N + z * C]; }
   // in the room (or its walls, to half way through them), the porch, or the doorway itself
-  inside(x, z) { const [a, b] = this.local(x, z), m = 0.1; return (a > BACK - m && a < R.x1 + m && b > R.z0 - m && b < R.z1 + m) || (a >= R.x1 && a < P.x1 + m && b > P.z0 - m && b < P.z1 + m) || (a >= P.x1 && a < D.x + 0.2 && Math.abs(b - D.z) < D.w / 2); }
+  inside(x, z) { const [a, b] = this.local(x, z), m = 0.1; return (a > BACK - m && a < R.x1 + m && b > R.z0 - m && b < R.z1 + m) || (a >= R.x1 && a < P.x1 + m && b > P.z0 - m && b < P.z1 + m) || (a >= P.x1 && a < D.x + 0.2 && Math.abs(b - D.z) < D.w / 2 && !!DOORS.length && DOORS[0].open > 0.3); }      // (the doorway's in while the doors are open. Shut, you're outside them)
   // (soon: how much further off it's sent for when you're coming at it fast. It's a second's work, done a bit a picture)
   update(dt, x, z, soon = 0) {
     this.t += dt; const [a, b] = this.local(x, z), d = Math.hypot(Math.max(0, R.x0 - a, a - P.x1), Math.max(0, R.z0 - b, b - R.z1)), here = a > 12.6 || this.inside(x, z);      // (you only see in from the front)
