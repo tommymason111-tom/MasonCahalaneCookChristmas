@@ -1,0 +1,3 @@
+chhand1 38s ryan -> ryan: joan, sophie
+ryan took 48.5 s, pictures 48
+chhand1 38s no errors
