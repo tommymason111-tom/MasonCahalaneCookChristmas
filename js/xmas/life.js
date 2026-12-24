@@ -14,6 +14,7 @@
 import * as THREE from 'three';
 import { Habits } from './habits.js';
 import { BirdPair } from './birdpair.js';
+import { Chatting } from './chatting.js';      // (them talking to each other)
 import { findWall, movesClock } from './moves.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
@@ -38,6 +39,7 @@ export class Life {
     this.seats = (room.seats || []).filter(s => ok(s.x, s.z)); for (const s of this.seats) s.who = null;      // (the level's own seat objects: one that moves (the swing) carries whoever's on it)
     for (const c of g.cast) this.attach(c);
     this.bird = new BirdPair(this);      // (Paul and Michael's handshake)
+    this.talks = new Chatting(this);
     window.__onSnd = (name, pos) => { if (/doorbell|bang|smash|crash|boom|pop\b|knock/i.test(name)) this.startle(pos, /doorbell|knock/.test(name) ? 1.4 : 1); };      // (details_sound.js: a sound that makes people jump)
   }
   allowed(x, z) { if (!this.zones.length) return true; for (const z0 of this.zones) if (x > z0.x0 && x < z0.x1 && z > z0.z0 && z < z0.z1) return true; return false; }
@@ -57,7 +59,7 @@ export class Life {
   }
   who(id) { return this.g.cast.find(c => c.id === id) || null; }
   // can they be asked to do something (stood about, theirs to move)?
-  ready(c) { return c.active && c.state === 'idle' && !c.down && c.rag.mode === 'anim' && !c.glide && !c.habit && !(c.stoopK > 0.05) && c.rag.mesh; }
+  ready(c) { return c.active && c.state === 'idle' && !c.down && c.rag.mode === 'anim' && !c.glide && !c.habit && !c.talkIn && !(c.stoopK > 0.05) && c.rag.mesh; }
   release(c) {      // whatever they were doing's over: a seat freed, a group left
     const L = c.life; if (!L) return;
     if (L.seat && L.seat.who === c) L.seat.who = null;
@@ -75,7 +77,7 @@ export class Life {
   choose(c, head, fwd) {
     const L = c.life || {};
     // still in the middle of something (a walk's end resets their timer): carry on
-    if (L.until && this.t < L.until && ['sit', 'chat', 'hug', 'hugged', 'helpNan', 'phone', 'getStick', 'bird', 'wall'].includes(L.k)) { c.nextMove = Math.min(6, L.until - this.t); return; }
+    if (L.until && this.t < L.until && ['sit', 'chat', 'hug', 'hugged', 'helpNan', 'phone', 'getStick', 'bird', 'wall', 'talk'].includes(L.k)) { c.nextMove = Math.min(6, L.until - this.t); return; }
     if (L.k === 'follow' && this.t < L.until) { this.follow(c, head, fwd); return; }
     if (L.k === 'sit' && c.seated) { this.release(c); c.nextMove = rnd(2, 4); return; }
     this.release(c);
@@ -139,7 +141,7 @@ export class Life {
     return true;
   }
   goHelpNan(c) {
-    const n = this.who('joan'); if (!n || n.down || n.rag.mode !== 'anim' || n.habit || (n.state !== 'idle')) return false;
+    const n = this.who('joan'); if (!n || n.down || n.rag.mode !== 'anim' || n.habit || n.talkIn || (n.state !== 'idle')) return false;
     if (n.active) this.release(n);
     const nr = n.rag.root, y = n.rag.yaw, s = Math.sin(y), co = Math.cos(y);
     // beside her, a little in front, on her right (his left hand to her phone)
@@ -228,7 +230,7 @@ export class Life {
   update(dt) {
     this.t += dt; movesClock(this.t);
     for (const c of this.g.cast) if (!c.active || !this.on) this.habits.tick(c, dt);
-    this.habits.greet(dt); this.bird.update(dt); this.react(dt);
+    this.habits.greet(dt); this.bird.update(dt); this.talks.update(dt); this.react(dt);
     for (const c of this.g.cast) if (this.t > c.lookNext) this.look(c);
     if ((this.asideT = (this.asideT || 0) - dt) <= 0) { this.asideT = 0.3; this.stepAside(); }
   }
