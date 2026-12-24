@@ -1,0 +1,23 @@
+RUN 18s fight object true
+RUN 21s before lisa 1.9, joan 3.1, charli 12.1, karen 1.5, paul 5.7, michael 0.8, sophie 4.2, jimmy 3.6
+RUN 21s tosses [[12.1,"1",null,0],[13.6,"1+1+0.35",null,0],[15.1,"1+1+0.35+1",null,0],[16.5,"","on",0]]
+RUN 21s who lisa,jimmy,sophie
+RUN 21s len 40.532711835086815
+RUN 21s took 43.6333333333325
+RUN 21s phases {"on":40,"end":3,"tidy":0.6,"null":0}
+RUN 21s st {"lisa":{"go":138,"arm":240,"reach":160,"hide":307,"throw":398,"done":47},"jimmy":{"go":118,"arm":99,"reach":182,"hide":280,"throw":520,"done":91},"sophie":{"go":146,"arm":105,"reach":160,"hide":348,"throw":440,"done":91}}
+RUN 21s spots lisa 8.5,1.0 hide0 | jimmy 5.9,-0.1 hide0 | sophie 2.4,-0.2 hide0 BAD | lisa 6.4,0.8 hide0 | jimmy 8.0,-0.0 hide0 | lisa 5.8,0.7 hide0 | sophie 7.0,0.7 hide0 | lisa 5.9,0.1 hide0 BAD
+RUN 21s throws 27
+RUN 21s result Top shot: Jimmy, 11 hits. Jimmy got you 7 times!
+RUN 21s maxLoose 6
+RUN 21s avg 0.111
+RUN 21s max 11.5 on,go,go,go
+RUN 21s nanTarget false
+RUN 21s says lisa: FOOD FIGHT! | karen: hit | joan: Ooh, I haven't laughed like this in years! | lisa: teddyAte | jimmy: Lag! That was lag! | paul: Nineteen quid to Krakow! I've found you one. | lisa: I have to WEAR this home! | charli: Dad, that takes off at four in the morning. | lisa: That had better not be gravy. | paul: You're not paying for the SLEEP, are you? | joan: Don't you mind the mess, my loves! | charli: It goes from Aberdeen. | lisa: That had better not be gravy. | lisa: It's gone down my BACK! | paul: I'll drive you. ...How far's Aberdeen? | karen: chatter | charli: Further than Krakow, Dad. | lisa: That had better not be gravy. | lisa: That had better not be gravy. | sophie: The LASHES! | joan: Oh, look at you all. This is what Christmas is for. | sophie: Oi! Who threw that? | jimmy: Game over! Good game, everyone.
+RUN 21s log 19.6 sophie>lisa | 20.2 jimmy>me | 23 sophie>jimmy | 23.5 jimmy>me | 24.4 lisa>sophie | 26.4 jimmy>me | 27.3 sophie>lisa | 30.1 jimmy>lisa | 31.2 sophie>lisa | 34 lisa>me | 34.7 sophie>lisa | 35.5 jimmy>lisa | 37.7 sophie>lisa | 38.5 jimmy>me | 40 lisa>jimmy | 40.7 sophie>lisa | 42 jimmy>me | 43.3 lisa>me | 43.9 sophie>lisa | 45.9 jimmy>lisa | 48.3 sophie>lisa | 49.3 jimmy>me | 50.2 lisa>sophie | 51.9 jimmy>me | 54.3 lisa>sophie | 55.5 jimmy>sophie | 57.3 lisa>me
+RUN 21s score [["sophie",{"n":8,"on":{"lisa":7,"jimmy":1}}],["jimmy",{"n":11,"on":{"me":7,"lisa":3,"sophie":1}}],["lisa",{"n":7,"on":{"sophie":3,"me":3,"jimmy":1}}]]
+RUN 21s after [{"id":"lisa","state":"idle","active":true,"stay":false,"seated":false,"face":1.827062659986801,"crouch":0,"habit":null,"life":"chat","pri":2,"startle":false,"habT":false,"mode":"anim","up":0},{"id":"joan","state":"idle","active":true,"stay":false,"seated":true,"face":1.5707963267948966,"crouch":0,"habit":null,"life":"sit","pri":2,"startle":false,"habT":false,"mode":"anim","up":0},{"id":"charli","state":"walk","active":true,"stay":false,"seated":false,"face":null,"crouch":0,"habit":null,"life":"wander","pri":2,"startle":false,"habT":false,"mode":"anim","up":0},{"id":"karen","state":"walk","active":true,"stay":false,"seated":false,"face":null,"crouch":0,"habit":null,"life":"sit","pri":2,"startle":false,"habT":false,"mode":"anim","up":0},{"id":"paul","state":"walk","active":true,"stay":false,"seated":false,"face":null,"crouch":0,"habit":null,"life":"follow","pri":2,"startle":false,"habT":false,"mode":"anim","up":0},{"id":"michael","state":"idle","active":true,"stay":false,"seated":false,"face":1.6494831988069594,"crouch":0,"habit":null,"life":"wander","pri":2,"startle":false,"habT":false,"mode":"anim","up":0},{"id":"sophie","state":"walk","active":true,"stay":false,"seated":false,"face":null,"crouch":0,"habit":null,"life":"chat","pri":2,"startle":false,"habT":false,"mode":"anim","up":0},{"id":"jimmy","state":"walk","active":true,"stay":false,"seated":false,"face":null,"crouch":0,"habit":null,"life":"wander","pri":2,"startle":false,"habT":false,"mode":"anim","up":0}]
+RUN 21s air 0
+RUN 21s items 37
+RUN 21s cool 146.33533543337217
+RUN 21s no errors
