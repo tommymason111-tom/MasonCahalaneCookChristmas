@@ -1,0 +1,4 @@
+p-iphone 10s old in
+p-iphone 14s SAYS sharper: strips could not be checked
+p-iphone 34s new in
+p-iphone 75s club {"old":{"x":-263.9310470393515,"z":72.43484532853527,"npc":null,"cast":8,"bar":null,"tris":2,"calls":1},"new":{"x":-263.9310470393515,"z":72.43484532853527,"npc":["cyril","queenie","olive","marge","clive","norman"],"cast":8,"bar":"here","tris":2,"calls":1}}

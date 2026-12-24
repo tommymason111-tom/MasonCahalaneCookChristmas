@@ -1,8 +1,0 @@
-md-quest-tewkes-6 45s in; surprises sugar party globe wardrobe telly cheats scanner wrap shiny suitcase selfie dig statues scooter plug stars
-md-quest-tewkes-6 46s == mid:boxed {"did":{"boxed":"lisa 1"},"bad":[],"on":["wrap"]}
-md-quest-tewkes-6 50s == mid:gleam+boxed+party {"did":{"gleam":"went over 1, sliding 0","boxed":"karen 1","party":true},"bad":[],"on":["shiny","wrap","party"]}
-md-quest-tewkes-6 52s == mid:scan+wrapping {"did":{"scan":0,"wrapping":"karen"},"bad":[],"on":[]}
-md-quest-tewkes-6 55s == mid:gleam+fight {"did":{"gleam":"went over 0, sliding 0","fight":7},"bad":[],"on":["shiny"]}
-md-quest-tewkes-6 55s no errors
-
-THIS COMPUTER RAN OUT OF MEMORY 1 time(s) while this ran
