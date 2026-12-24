@@ -45,7 +45,6 @@ export class Leap {
     const q = this.thing(b, sort); if (!q) return r; if (q.deck) q.top = top;
     const d = off(q, x, z), m = this.m.get(q), clear = q === this.perch || this.feet >= q.top - 0.03;
     if (!m) { if (!clear || !this.free) return r; if (d < r) this.m.set(q, { r: d }); return 0; }
-    if (q.deck && d < 1e-4) { m.r = 0; return 0; }      // (come down on somebody's deck or its steps: you're stood on it, and the floor's on its way up to your feet. Not slid out at the side)
     // (nearly: a hand on the top and over. Or on it already: settle holds you up)
     if (clear || (!q.deck && ((d < 0.12 && this.feet > q.top - 0.2 && this.free) || (d <= EDGE && this.feet >= (q.stand ? q.stand(_u[0], _u[1]) : q.top) - REACH)))) { m.r = Math.min(r, d); return 0; }
     return Math.min(r, m.r); }
