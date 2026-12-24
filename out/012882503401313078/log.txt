@@ -1,0 +1,24 @@
+SN_t3 19s visit 1: ready at 7293 ms, pressed 1022 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 12 MB, in the 10 s after 420 MB, longest step 127 ms, over 60: 7, longest task 347
+SN_t3 19s    +1761 ms: 94 ms step, sent nothing big
+SN_t3 19s    +1905 ms: 123 ms step, sent nothing big
+SN_t3 19s    +3485 ms: 72 ms step, sent nothing big
+SN_t3 19s    +3782 ms: 112 ms step, sent nothing big
+SN_t3 19s    +5878 ms: 127 ms step, sent nothing big
+SN_t3 19s    +7653 ms: 80 ms step, sent nothing big
+SN_t3 19s    +9623 ms: 69 ms step, sent nothing big
+SN_t3 19s    came in, after the press: lisa 2.0, joan 3.8, charli 5.9, karen 7.7, paul 9.6
+SN_t3 19s    marks {"photos":4162,"ready":7293,"family":7356,"in-lisa":7357,"in-joan":9302,"in-charli":11417,"in-karen":13428,"in-paul":15230,"in-michael":17069}
+SN_t3 37s visit 2: ready at 6204 ms, pressed 1120 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 172 MB, in the 10 s after 550 MB, longest step 127 ms, over 60: 4, longest task 371
+SN_t3 37s    +7 ms: 99 ms step, sent nothing big
+SN_t3 37s    +2855 ms: 127 ms step, sent nothing big
+SN_t3 37s    +4798 ms: 111 ms step, sent nothing big
+SN_t3 37s    +6790 ms: 81 ms step, sent nothing big
+SN_t3 37s    came in, after the press: lisa -0.4, joan 0.3, charli 0.9, karen 1.5, paul 1.9, michael 3.0, sophie 4.8, jimmy 6.8
+SN_t3 55s visit 3: ready at 6465 ms, pressed 1123 ms on, everybody in at 4810 (from the press), sent before ready 554 MB, between ready and the press 172 MB, in the 10 s after 644 MB, longest step 85 ms, over 60: 4, longest task 188
+SN_t3 55s    +8 ms: 71 ms step, sent nothing big
+SN_t3 55s    +8004 ms: 85 ms step, sent nothing big
+SN_t3 55s    +9377 ms: 63 ms step, sent nothing big
+SN_t3 55s    +9546 ms: 70 ms step, sent nothing big
+SN_t3 55s    came in, after the press: lisa -0.2, joan 0.3, charli 1.0, karen 1.3, paul 1.9, michael 2.3, sophie 2.9, jimmy 3.2
+SN_t3 55s    marks {"photos":3709,"ready":6465,"family":6574,"in-lisa":6575,"in-joan":6705,"in-charli":6923,"in-karen":7230,"in-paul":7584,"in-michael":7720,"in-sophie":7984,"in-jimmy":8068,"photos-late":10760,"details":12389,"all-in":12397}
+SN_t3 55s no errors
