@@ -1,0 +1,1 @@
+AT2 26s kind 4 h0.600 (2.45, -5.35) yaw -1.57 lip 0.25 | lisa bob -0.175 shift -0.021 | joan bob -0.077 shift 0.134 | charli bob -0.144 shift 0.012 | karen bob -0.135 shift 0.053 | paul bob -0.101 shift 0.108 | michael bob -0.112 shift 0.071 | sophie bob -0.118 shift 0.135 | jimmy bob -0.160 shift 0.018
