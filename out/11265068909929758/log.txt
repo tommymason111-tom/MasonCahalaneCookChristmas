@@ -1,0 +1,41 @@
+perfIS 37s 
+stage 9 xr false
+runs 14 | pictures with a knock: n 35 middle 9.5 95% 46.4 most 48.2 | the rest: n 1085 middle 7.4 95% 19.0 most 151.7
+{"fence":{"n":6,"most":3.7000000000116415,"first":2.5},"things":{"n":9,"most":5.899999999965075,"first":5.7},"hedge":{"n":4,"most":1.400000000023283,"first":1.4}}
+slow ones [[1,22,"fence",43.8,26.6],[1,24,"things",48.2,34.4],[1,26,"things",29.3,23.6],[12,21,"fence",46.4,19.8]]
+fence | 44 | 27 | slide 1, D.update 11, park.look 2, park.update 2, O.split 2, thump 2, meet 5
+things | 48 | 34 | update 5, D.update 12, park.look 1, park.update 1, O.rec 5, meet 6
+things | 29 | 24 | D.update 7, park.look 3, park.update 3, meet 6
+things | 15 | 8 | D.update 3, park.look 2, park.update 2, meet 2
+things | 10 | 6 | D.update 2, park.look 1, park.update 1, meet 1
+things | 12 | 6 | D.update 2, park.look 1, park.update 1, meet 1
+fence | 14 | 6 | D.update 2, park.look 1, park.update 1, meet 1
+things | 15 | 8 | D.update 3, park.look 1, park.update 1, O.rec 2, meet 3
+fence | 8 | 4 | D.update 1, park.look 1, park.update 1, meet 1
+fence+fence | 20 | 12 | D.update 4, park.look 2, park.update 2, thump 3, meet 3
+fence | 46 | 20 | D.update 9, park.look 8, park.update 8, O.split 4, meet 5
+things | 14 | 7 | D.update 2, park.look 1, park.update 1
+hedge | 10 | 5 | D.update 2, park.look 1, park.update 1, meet 2, O.flatten 1
+things | 11 | 6 | D.update 1, park.look 2, park.update 2
+hedge | 9 | 5 | D.update 2, park.look 1, park.update 1, meet 2, O.flatten 1
+hedge | 9 | 5 | D.update 2, meet 2
+hedge | 8 | 4 | D.update 1
+things | 8 | 4 | D.update 2, park.look 1, park.update 1, meet 1
+new shaders: park: pool signs/park: signs+park: sales signs/park: signs+park: reception signs/park: signs ; Mesh/MeshLambertMaterial+details tx:all/MeshLambertMaterial ; Mesh/MeshLambertMaterial ; Mesh/MeshLambertMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshPhongMaterial ; knocked over/things ; Mesh/MeshBasicMaterial ; Mesh/ShaderMaterial ; Mesh/ShaderMaterial
+1 2 - ms 45 draw 38 textures 0 shapes 0 shaders  : 
+1 6 - ms 93 draw 87 textures 0 shapes 0 shaders  : 
+1 14 - ms 41 draw 36 textures 0 shapes 1 shaders  : 
+1 15 - ms 46 draw 11 textures 1 shapes 1 shaders 90 : Mesh/ShaderMaterial
+1 18 - ms 52 draw 44 textures 0 shapes 1 shaders  : 
+1 19 - ms 63 draw 55 textures 0 shapes 0 shaders  : 
+1 21 - ms 133 draw 126 textures 0 shapes 2 shaders  : 
+1 22 fence ms 44 draw 27 textures 0 shapes 2 shaders  : 
+1 24 things ms 48 draw 34 textures 0 shapes 2 shaders  : 
+1 28 - ms 44 draw 34 textures 0 shapes 0 shaders  : 
+1 71 - ms 141 draw 133 textures 8 shapes 8 shaders 91,92,93,94 : Mesh/MeshLambertMaterial ; Mesh/MeshLambertMaterial ; Mesh/MeshBasicMaterial ; Mesh/ShaderMaterial
+1 75 - ms 152 draw 141 textures 28 shapes 59 shaders 95,96,97,98 : Mesh/MeshLambertMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshPhongMaterial
+4 4 - ms 43 draw 14 textures 0 shapes 1 shaders things100 : knocked over/things
+12 21 fence ms 46 draw 20 textures 0 shapes 0 shaders  : 
+shaders made 12 textures 42 over 19
+draws 139, without what is down 135, kinds down 10
+perfIS 37s no errors
