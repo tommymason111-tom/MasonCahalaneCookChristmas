@@ -28,3 +28,11 @@ n20pc 1026s REQFAIL p://localhost:44915/assets/things/tewkes.lo.tex?v=db70f087f4
 n20pc 1026s REQFAIL ://localhost:44915/assets/things/tewkes.geo.tex?v=62d1b8eb8f net::ERR_FAILED
 n20pc 1027s REQFAIL ://localhost:44915/assets/things/tewkes.geo.tex?v=62d1b8eb8f net::ERR_FAILED
 n20pc 1028s REQFAIL ://localhost:44915/assets/things/tewkes.geo.tex?v=62d1b8eb8f net::ERR_FAILED
+n20pc 1031s SAYS things both TypeError: Failed to fetch
+n20pc 1031s SAYS things cars TypeError: Failed to fetch
+n20pc 1031s SAYS things tewkes TypeError: Failed to fetch
+n20pc 1031s SAYS surfaces tewkes TypeError: Failed to fetch
+n20pc 1043s SAYS teddy TypeError: Failed to fetch
+n20pc 1061s SAYS surfaces both TypeError: Failed to fetch
+n20pc 1086s SAYS shoulders TypeError: Failed to fetch
+n20pc 1088s SAYS shoulders TypeError: Failed to fetch
