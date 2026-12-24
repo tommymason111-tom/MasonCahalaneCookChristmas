@@ -1,0 +1,44 @@
+rvr 12s console sharper: strips could not be checked
+rvr 14s up {"state":"here","ms":2108,"worst":7.5,"over40":0}
+rvr 16s mojito menu {"pose":true,"ng":true,"picked":"mojito","noGrabAfter":false}
+rvr 17s    {"i":1,"text":"Get a tall glass","secs":0.7,"moved":true}
+rvr 17s    {"i":1,"text":"Stand it on the black mat","secs":0.7,"moved":true}
+rvr 18s    {"i":2,"text":"Pick up a sprig of mint","secs":0.7,"moved":true}
+rvr 19s    {"i":2,"text":"Drop it into the glass","secs":0.8,"moved":true}
+rvr 19s    {"i":2,"text":"Pick up a wedge of lime","secs":0.7,"moved":true}
+rvr 20s    {"i":2,"text":"Drop it into the glass","secs":0.8,"moved":true}
+rvr 21s    {"i":3,"text":"Pick up the sugar syrup","secs":0.7,"moved":true}
+rvr 22s    {"i":3,"text":"Pour it into the glass","secs":1.5,"moved":true}
+rvr 22s    {"i":4,"text":"Pick up the wooden masher","secs":0.7,"moved":true}
+rvr 24s    {"i":4,"text":"Squash it: up and down","secs":3.3,"moved":true}
+rvr 25s    {"i":5,"text":"Get some ice with the ice scoop","secs":0.7,"moved":true}
+rvr 25s    {"i":5,"text":"Tip the ice into the glass","secs":1.2,"moved":true}
+rvr 26s    {"i":6,"text":"Pick up the glass","secs":0.7,"moved":true}
+rvr 27s    {"i":6,"text":"Hold it up under the white rum","secs":2.3,"moved":true}
+rvr 28s    {"i":7,"text":"Open the tall fridge","secs":1.3,"moved":true}
+rvr 28s    {"i":7,"text":"Pick up the soda water","secs":0.7,"moved":true}
+rvr 30s    {"i":7,"text":"Pour it into the glass","secs":2,"moved":true}
+rvr 30s    {"i":8,"text":"Pick up the long spoon","secs":0.7,"moved":true}
+rvr 31s    {"i":8,"text":"Stir it round","secs":2.5,"moved":true}
+rvr 32s    {"i":8,"text":"Pick up a stripy straw","secs":0.7,"moved":true}
+rvr 32s    {"i":8,"text":"Pop it in the glass","secs":0.8,"moved":true}
+rvr 33s    {"i":9,"text":"There you are: a mojito!","secs":0.7,"moved":true}
+rvr 37s mojito end {"id":"mojito","held":true,"full":0.77,"on":["mint","limewedge","straw"],"lev":[0.77,0.77,0.77],"dead":true,"sips":6}
+rvr 38s latte menu {"pose":true,"ng":true,"picked":"latte","noGrabAfter":false}
+rvr 39s    {"i":1,"text":"Get a tall latte glass","secs":0.7,"moved":true}
+rvr 39s    {"i":1,"text":"Stand it under the left-hand spout","secs":0.7,"moved":true}
+rvr 41s    {"i":1,"text":"Here it comes...","secs":2.8,"moved":true}
+rvr 41s    {"i":2,"text":"Pick up the milk","secs":0.7,"moved":true}
+rvr 42s    {"i":2,"text":"Pour it into the steel milk jug","secs":2,"moved":true}
+rvr 43s    {"i":3,"text":"Pick up the steel milk jug","secs":0.7,"moved":true}
+rvr 45s    {"i":3,"text":"Hold it up to the steam pipe","secs":3.9,"moved":true}
+rvr 46s    {"i":4,"text":"Pick up the steel milk jug","secs":0.7,"moved":true}
+rvr 47s    {"i":4,"text":"Pour it into the glass","secs":2.5,"moved":true}
+rvr 48s    {"i":5,"text":"Pick up a spoon of sugar","secs":0.7,"moved":true}
+rvr 48s    {"i":5,"text":"Tip it into the glass","secs":0.8,"moved":true}
+rvr 49s    {"i":6,"text":"Pick up the spoon","secs":0.7,"moved":true}
+rvr 50s    {"i":6,"text":"Stir it round","secs":2.5,"moved":true}
+rvr 51s    {"i":7,"text":"There you are: a latte!","secs":0.7,"moved":true}
+rvr 54s latte end {"id":"latte","held":true,"full":0.86,"on":[],"lev":[0.86,0.86,0.86],"dead":true,"sips":6}
+rvr 55s frames {"max":36.799999999813735,"over":0,"n":4607}
+rvr 55s PROBLEMS 1 warning sharper: strips could not be checked
