@@ -1,0 +1,26 @@
+hY_tki3 9s HOP parked T3 60Hz: runs 16, 2.4 min, 0.34 km | over 5 cm 1, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.086 at -2.92,21.4,0.7,26.96 | yaw 2.7 up 0.000 | deepest 0  null (its own measure 0.020 at 1.26,21.59,0.9) | held 16 times, longest to get out 0.47 s at 19.419,11.602,0.366, over 2 s 0 (straight back: longest 0.48, no good 0), lifted out 0 | scraping at 7.77 m/s | knocks 111 fell 19 | most probes 16, mean ms 0.116, over 1 ms 133, over 3 13
+hY_tki3 10s HOP kerb T3 60Hz: runs 13, 1.8 min, 0.34 km | over 5 cm 1, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.089 at -14.08,8.4,-1.58,30.81 | yaw 2.1 up 0.000 | deepest 0  null (its own measure 0.020 at -6.09,8.18,-1.79) | held 13 times, longest to get out 0.47 s at -32.94,7.771,-2.067, over 2 s 0 (straight back: longest 0.75, no good 0), lifted out 0 | scraping at 8.80 m/s | knocks 70 fell 8 | most probes 16, mean ms 0.073, over 1 ms 26, over 3 2
+hY_tki3 17s HOP about T3 60Hz: runs 30, 14.3 min, 4.73 km | over 5 cm 18, 15 cm 2, 30 cm 0, 1 m 0, biggest 0.156 at 48.69,31.93,0.77,40.2 | yaw 2.3 up 0.000 | deepest 0.024 house -11.95,6.72,1.91 (its own measure 0.020 at -9.18,25.26,1.54) | held 37 times, longest to get out 0.47 s at 16.695,8.519,1.774, over 2 s 0 (straight back: longest 0.60, no good 0), lifted out 8 | scraping at NaN m/s | knocks 852 fell 186 | most probes 26, mean ms 0.107, over 1 ms 209, over 3 8
+hY_tki3 18s 
+END tewkes 3
+trap LIFT from 87.835,0.752,1.642,29.669 stick -0.9 1
+trap LIFT from 87.712,6.559,1.404,40.200 stick 1.0 1
+trap LIFT from 87.970,23.231,0.952,7.051 stick -1.0 1
+trap LIFT from -87.711,11.426,-1.620,40.200 stick -0.8 1
+trap LIFT from 87.880,16.395,1.716,40.200 stick -0.6 1
+trap LIFT from -87.745,5.828,-1.606,40.200 stick 0.1 1
+trap LIFT from 87.438,1.191,1.884,40.200 stick -1.0 1
+trap LIFT from -87.814,0.445,-2.088,16.961 stick 0.4 1
+tr 0.086 D 0.312 -0.091 k0 0.290 0.343 k1 0.202 0.015 v 27.0 8.6 k 0.0 0.0 6.5 -5.7 w 0.0 0.6 give 0.000
+tr 0.089 D -0.516 -0.236 k0 -0.514 -0.003 k1 -0.517 -0.003 v 30.8 31.0 k 0.0 -0.0 0.0 0.0 w -0.1 -0.1 give 0.000
+tr 0.064 D 0.248 0.044 k0 0.201 -0.157 k1 0.139 -0.032 v 15.2 7.5 k 0.0 0.0 2.4 2.7 w 0.0 -0.3 give 0.000
+tr 0.078 D -0.205 -0.049 k0 -0.143 0.145 k1 -0.087 -0.008 v 12.1 2.7 k 0.0 0.0 -3.3 -2.4 w 0.0 -0.2 give 0.000
+tr 0.060 D 0.054 0.197 k0 -0.118 0.165 k1 -0.039 0.131 v 12.2 7.7 k 0.0 0.0 2.1 1.6 w 0.0 0.6 give 0.000
+tr 0.152 D -0.214 -0.242 k0 -0.210 -0.012 k1 -0.213 -0.012 v 12.6 12.8 k 0.0 0.0 0.0 0.0 w 0.0 -0.0 give 0.000
+tr 0.065 D -0.015 0.284 k0 -0.242 0.187 k1 0.022 0.118 v 18.3 2.8 k 0.0 0.0 3.5 5.4 w 0.0 0.1 give 0.000
+tr 0.058 D -0.123 -0.031 k0 -0.063 0.164 k1 -0.062 -0.014 v 10.3 1.2 k 0.0 0.0 -3.3 -2.0 w 0.0 0.2 give 0.000
+tr 0.056 D -0.177 -0.022 k0 -0.120 0.144 k1 -0.081 -0.001 v 11.2 2.9 k 0.0 0.0 -3.0 -2.3 w 0.0 -0.2 give 0.000
+tr 0.156 D 0.483 -0.187 k0 0.472 0.475 k1 0.364 0.056 v 40.2 18.3 k 0.0 0.0 8.9 -9.6 w 0.0 2.6 give 0.000
+tr 0.073 D 0.360 0.063 k0 0.321 -0.363 k1 0.238 -0.027 v 29.0 10.8 k 0.0 0.0 7.2 6.5 w 0.0 -1.5 give 0.000
+tr 0.104 D 0.229 -0.078 k0 0.161 0.195 k1 0.115 0.013 v 15.2 5.1 k 0.0 0.0 3.6 -3.1 w 0.0 0.3 give 0.000
+hY_tki3 18s no errors
