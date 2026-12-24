@@ -1,7 +1,0 @@
-h2 16s club 1.50x0.12 h2.10 at -95.1,168.1: GAVE snap bits 26 far 10 signs 1 kg 95 timber speed 4.4 -> 4.2 past it -2.1 m, over 2, step 12.2 ms, most 0.015, moving 0 heap 1307/2538 0/0 0/0 crash timber,crash crash,sd_glass,hit_wood,crash thud MET 
-h2 18s club 1.08x0.12 h2.10 at -101.6,167.7: STOPPED IT kg 95 timber speed 5.9 -> -0.0 past it -2.7 m, over 0, step 1.6 ms, most 0.031, moving 0 heap 1307/2538 0/0 0/0 crash crash,sd_glass MET 
-h2 19s garden 0.70x1.40 h1.10 at -267.1,-89.3: GAVE snap bits 7 far 0 kg 59 timber speed 14.0 -> -1.8 past it -8.6 m, over 1, step 5.8 ms, most 0.042, moving 0 heap 1307/2538 0/0 0/0 crash leaves,crash crash MET 
-h2 20s garden 0.70x1.40 h1.10 at -267.1,-89.3: GAVE snap bits 7 far 0 kg 59 timber speed 9.1 -> 8.5 past it 0.4 m, over 1, step 1.8 ms, most 0.003, moving 0 heap 1407/2688 0/0 0/0 crash timber,crash crash MET 
-h2 20s nothing there -222,93
-h2 21s club 0.46x0.46 h2.35 at -237.8,60.8: STOPPED IT kg -  speed 5.9 -> 0.6 past it -2.0 m, over 0, step 1.0 ms, most 0.012, moving 0 heap 1407/2688 0/0 0/0 crash crash MET 
-h2 21s no errors
