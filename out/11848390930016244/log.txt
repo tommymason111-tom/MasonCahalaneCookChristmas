@@ -1,0 +1,14 @@
+CTF2 14s SAYS sharper: strips could not be checked
+CTF2 20s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan"],"ms":7366}
+CTF2 47s 
+word null
+over [null,"fan"]
+on true 1 0.91 sound true
+over [null,"fan"]
+off false 0 sound false face true
+reset false 0 false
+away false false
+left 0 false
+SAID The fan: press for on and off
+CTF2 47s errors 0
+CTF2 47s PROBLEMS 1 warning sharper: strips could not be checked
