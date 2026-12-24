@@ -1,5 +1,5 @@
 // the food fight in the pretend headset: t_ff_vr.js LABEL place
-const fs = require('fs'), O = require('../whl/open.js'), DIR = '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/t/ffp'; fs.mkdirSync(DIR, { recursive: true });
+const fs = require('fs'), O = require('../whl/open.js'), DIR = '/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/ffp'; fs.mkdirSync(DIR, { recursive: true });
 module.exports = async (o) => { const { log, args } = o, place = args[0] || 'sandybay', pg = await O.open(o, place, null); log('in'); pg.on('console', m => { if (/food fight/.test(m.text())) log('CONSOLE', m.text().slice(0, 600)); });
   await pg.waitForFunction(() => XM.allIn, null, { timeout: 100000 });
   await pg.evaluate(async () => { const P = XM.player, T = XM.THREE, V = T.Vector3, Q = T.Quaternion; K.hands(); let n = 0, wake = null; XM.renderer.setAnimationLoop(() => { if (wake) { XM.sim(1 / 72); if (--n <= 0) { const w = wake; wake = null; w(); } } }); const fr = window.FR = (k = 1) => new Promise(r => { n = k; wake = r; });

@@ -308,7 +308,6 @@ const SOUNDS = {
   dart(d, t) { click(d, t, 3200, 0.45); tone(d, t, 'sine', 300, 180, 0.06, 0.4, 0.001); noise(d, t + 0.005, 0.04, 'lowpass', 1200, 1, 0.25, 0.001); },   // a dart hitting the board: thunk
   paddle(d, t) { bell(d, t, 540, 0.09, 0.55); click(d, t, 4200, 0.4); noise(d, t, 0.02, 'bandpass', 1100, 3, 0.3, 0.001); },                          // the ping pong bat: tock
   bounce(d, t) { tone(d, t, 'sine', 2350, 2200, 0.025, 0.3, 0.001); tone(d, t, 'sine', 3720, 3600, 0.015, 0.12, 0.001); tone(d, t, 'triangle', 900, 800, 0.02, 0.12, 0.001); click(d, t, 5000, 0.15); },      // the ball on the table: a hollow celluloid pik
-  poolball(d, t) { click(d, t, 2600, 0.7); tone(d, t, 'sine', 2050, 1980, 0.03, 0.5, 0.0006); tone(d, t, 'sine', 3400, 3300, 0.018, 0.2, 0.0006); tone(d, t, 'triangle', 620, 560, 0.025, 0.22, 0.001); },      // one pool ball on another: a hard, round clack
   // ---- the voice of things: a dog, a grunt, a buzzer, an engine
   bark(d, t) { for (const dt of [0, 0.26]) { tone(d, t + dt, 'sawtooth', 520, 300, 0.12, 0.3, 0.008); noise(d, t + dt, 0.1, 'bandpass', 1100, 2, 0.35, 0.005); } },
   grunt(d, t) { const o = tone(d, t, 'sawtooth', 110, 85, 0.45, 0.35, 0.04); wobble(o, t, 0.5, 9, 8); noise(d, t, 0.4, 'bandpass', 500, 2, 0.25, 0.04); },
@@ -779,7 +778,7 @@ export const SOUND_GROUPS = [
   ['CROWDS', ['crowd_ooh', 'crowd_laugh', 'cheer', 'aww', 'brawl', 'oneeighty', 'anthem', 'siu']],
   ['IMPOSTER JOBS', ['guinness', 'spill', 'ratchet', 'gas_hiss', 'card_beep', 'receipt', 'plug_in', 'decks_on', 'coins', 'reel_stop', 'cherry', 'plunger', 'flush', 'loo_catch', 'soggy', 'page_flip', 'stamp', 'wipe', 'broom', 'mop', 'keypad', 'unlock', 'breaker', 'gas_tap', 'coupler', 'keg_roll', 'pulley', 'parasol', 'fry', 'flare', 'dish_splash', 'glass_stack', 'shard', 'pipe_turn', 'barrier', 'corkscrew', 'cork', 'wine_glass', 'wine_pour', 'napkin', 'fold_done', 'lightswitch', 'bulbs_on', 'shock', 'bulb_in', 'bulb_twist', 'bulb_out', 'grill', 'flip', 'plate_down', 'bin', 'tap_fill', 'watering', 'bloom', 'plop', 'net_scoop', 'quack', 'litter_bin', 'clock_beep', 'punch_clock', 'cutlery', 'match', 'gust', 'fixed']],
   ['IMPOSTER', ['vote', 'alarm', 'emergency', 'kill', 'vent', 'sinister', 'crewmate', 'lightsout', 'eject', 'ghost', 'crt_on']],
-  ['PUB & GAMES', ['game_on', 'point', 'point_lose', 'darts_reset', 'dart', 'paddle', 'bounce', 'poolball', 'bell', 'ding', 'coin', 'jackpot', 'reels', 'glasswasher', 'hatch', 'record_scratch', 'roast', 'warn', 'bubble', 'popout', 'blink', 'cast', 'attack_in', 'pour', 'glass', 'clink', 'can', 'clack', 'clog']],
+  ['PUB & GAMES', ['game_on', 'point', 'point_lose', 'darts_reset', 'dart', 'paddle', 'bounce', 'bell', 'ding', 'coin', 'jackpot', 'reels', 'glasswasher', 'hatch', 'record_scratch', 'roast', 'warn', 'bubble', 'popout', 'blink', 'cast', 'attack_in', 'pour', 'glass', 'clink', 'can', 'clack', 'clog']],
 ];
 // a sound rendered to a buffer offline (the tests): through the same compressor as the speakers. Channel 0 is what
 // comes out of the speakers, channel 1 the mix before the compressor

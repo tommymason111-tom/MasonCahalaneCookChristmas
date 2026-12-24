@@ -5,7 +5,7 @@ import math
 import numpy as np
 from clubin_art import LAYERS, REG
 LAY = {k: i for i, k in enumerate(LAYERS)}; PLAIN, METAL, GLOW, LAMP = 0, 1, 2, 3
-MEAN = dict(plaster=(246,) * 3, oak=(196, 126, 64), wood=(182, 174, 166), leather=(200, 197, 193), cloth=(212,) * 3, boards=(170, 160, 152), carpet=(58, 66, 92))
+MEAN = dict(plaster=(246,) * 3, oak=(196, 126, 64), wood=(182, 174, 166), leather=(200, 197, 193), cloth=(212,) * 3, boards=(170, 160, 152))
 lin = lambda c: tuple((v / 255 / 12.92 if v / 255 <= .04045 else ((v / 255 + .055) / 1.055) ** 2.4) for v in c)
 v3 = lambda *a: np.array(a, 'f8'); nrm = lambda v: v / max(1e-12, np.linalg.norm(v))
 def turn(ry=0, rx=0, rz=0):
@@ -24,7 +24,7 @@ class Heap:
         P, N, UV, I = np.asarray(P, 'f8').reshape(-1, 3), np.asarray(N, 'f8').reshape(-1, 3), np.asarray(UV, 'f8').reshape(-1, 2), np.asarray(I, 'i8').reshape(-1, 3); R, t = s.R[-1]; P = P @ R.T + t; N = N @ R.T; N /= np.maximum(1e-12, np.linalg.norm(N, axis=1, keepdims=True))
         g = np.cross(P[I[:, 1]] - P[I[:, 0]], P[I[:, 2]] - P[I[:, 0]]); ok = np.linalg.norm(g, axis=1) > 1e-10; I, g = I[ok], g[ok]; f = (g * (N[I[:, 0]] + N[I[:, 1]] + N[I[:, 2]])).sum(1) < 0; I = I.copy(); I[f] = I[f][:, ::-1]
         lay, tint, gloss, kind, m, nm = s.st; n = len(P); C = np.tile(np.r_[tint, gloss], (n, 1)) if col is None else np.c_[np.asarray(col), np.full(n, gloss)]
-        if lm is None and lay < 7 and len(UV): UV = UV - np.floor(UV.mean(0))
+        if lm is None and lay < 6 and len(UV): UV = UV - np.floor(UV.mean(0))
         s.B.append(dict(P=P, N=N, UV=UV, C=C, L=np.full(n, lay), K=np.full(n, kind), LM=np.full((n, 2), -1.0) if lm is None else lm, I=I, g=s.group))
     def quad(s, a, b, c, d, uv=None, n=None):
         a, b, c, d = (np.asarray(q, 'f8') for q in (a, b, c, d)); m = s.st[4]; w, h = np.linalg.norm(b - a), np.linalg.norm(d - a); n = nrm(np.cross(b - a, d - a)) if n is None else np.asarray(n, 'f8'); s.add([a, b, c, d], [n] * 4, uv or [(0, 0), (w / m, 0), (w / m, h / m), (0, h / m)], [(0, 1, 2), (0, 2, 3)])
