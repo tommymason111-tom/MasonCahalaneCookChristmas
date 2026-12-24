@@ -1,9 +1,0 @@
-v3 64s console WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
-v3 71s console WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
-v3 83s 
-NOT the bar sink hot | lit tap true held true press on true 1.00 off true | moved 0.00 hot  stays 1.00 | hand in it true | from back tap true true | told: Twist it, or just press
-NOT the bar sink cold | lit tap true held true press on true 1.00 off true | moved 0.00 hot  stays 1.00 | hand in it true | from back tap true true 
-slowest picture 38.5 over 40 ms 0 of 1212
-v3 83s PROBLEMS 4 warning sharper: strips could not be checked
-   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
-   see above
