@@ -1,0 +1,3 @@
+RSS 37s first load: most 1274 MB at 9.9s (page 556, gpu 537, net 69, browser 96); page alone most 590, gpu 538; at the end 1271 (page 552)
+RSS 37s first play: most 3310 MB at 26.0s (page 731, gpu 2225, net 77, browser 264); page alone most 763, gpu 2236; at the end 3286 (page 735)
+RSS 37s ready 10186 all in 12032
