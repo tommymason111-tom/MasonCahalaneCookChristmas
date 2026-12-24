@@ -125,13 +125,15 @@ export async function buildGarden(C, H) {
     for (const dz of [-0.95, 0.95]) { add(new THREE.BoxGeometry(0.52, 0.03, 0.05), CH, [-0.02, seatY + 0.24, dz]); add(new THREE.BoxGeometry(0.03, 0.24, 0.03), CH, [-0.26, seatY + 0.12, dz]); }
     for (let i = 0; i < 3; i++) { const dz = -0.6 + i * 0.6; add(new THREE.BoxGeometry(0.5, 0.11, 0.58), CUSH, [-0.02, seatY + 0.045, dz]); add(new THREE.BoxGeometry(0.13, 0.56, 0.58), CUSH, [0.22, seatY + 0.36, dz], [0, 0, -0.18]);
       for (const [bx, by] of [[-0.12, 0.1], [0.08, 0.1]]) add(new THREE.SphereGeometry(0.012, 6, 4), 0x5a5c62, [bx, seatY + by, dz]); for (const by of [0.25, 0.45]) add(new THREE.SphereGeometry(0.012, 6, 4), 0x5a5c62, [0.15 - (by - 0.25) * 0.18, seatY + by + 0.1, dz]); }
-    const bench = SM ? build('swing-bench', { at: [0, -1.155, 0] }) : new THREE.Mesh(merge(parts), vcLambert); const pivot = new THREE.Group();
-    if (SM) { bench.rotation.y = -PI / 2; bench.scale.set(1 / 1.1, 1, 1 / 1.1); for (const m of bench.children) { m.castShadow = m.receiveShadow = true; m.userData.keep = true; } }      // (the garden's a tenth bigger across the ground than the plan: the model's its real size already)
+    const LOW = 1.13, bench = SM ? build('swing-bench', { at: [0, -1.155 * LOW, 0] }) : new THREE.Mesh(merge(parts), vcLambert); const pivot = new THREE.Group();
+    if (SM) { bench.rotation.y = -PI / 2; bench.scale.set(1 / 1.1, LOW, 1 / 1.1); for (const m of bench.children) { m.castShadow = m.receiveShadow = true; m.userData.keep = true; } }      // (the garden's a tenth bigger across the ground than the plan: the model's its real size already. LOW: it hangs that much longer than it came, which puts the cushions a sofa's height off the deck, so feet reach it)
     pivot.position.set(sx, TOPY, sz); pivot.add(bench); C.scene.add(pivot); bench.castShadow = true; bench.userData.keep = true; pivot.userData.keep = true;
     out.swing = pivot;
     k.blockers.push({ x0: sx - 0.7, x1: sx + 0.7, z0: sz - HL - 0.06, z1: sz + HL + 0.06, y1: 2.0 });
-    out.swingSeats = []; out.swingL = TOPY - (Y + 0.585);      // (the seats sit on the cushions, and move with the swing as it sways: see out.update)
-    for (let i = 0; i < 3; i++) { const st = { x: sx + 0.03, z: sz - 0.6 + i * 0.6, yaw: -PI / 2, h: 0.585 }; k.seats.push(st); out.swingSeats.push(st); } }      // (h is above the floor there: the deck's already 0.2 up)
+    // (the seats sit on the cushions, and move with the swing as it sways: see out.update. h is above the floor there: the deck's already 0.2 up.
+    //  edge: how far in front of the seat its cushion stops, so everyone's knees are past it and their legs hang down in front, not through it: seating.js)
+    const H = SM ? 1.58 - 0.998 * LOW : 0.585; out.swingSeats = []; out.swingL = TOPY - (Y + H);
+    for (let i = 0; i < 3; i++) { const st = { x: sx + 0.03, z: sz - 0.6 + i * 0.6, yaw: -PI / 2, h: H, edge: SM ? 0.337 : 0.303 }; k.seats.push(st); out.swingSeats.push(st); } }
   await step();
   // THE SHELTER: the awning pulled out from the garden room over the back of the deck (grey canvas, two arms, a front bar)
   // (its front bar, valance and arms are all 2 m up or more, a little over 1.8 m above the deck: a tall head in a headset goes under them, not into them)
