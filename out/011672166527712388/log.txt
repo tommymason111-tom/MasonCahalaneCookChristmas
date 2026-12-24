@@ -1,0 +1,2 @@
+SMS 26s {"ms":19,"ms2":6.6,"cast":"lisa 8.3,-0.3 | joan 7.0,-3.8 | charli 2.2,-7.4 | karen -4.0,-2.2 | paul 6.1,-2.9 | michael 5.8,-3.6 | sophie 7.6,0.4 | jimmy 5.5,-2.9","extras":null,"again":4}
+SMS 26s PROBLEMS 1 warning sharper: strips could not be checked
