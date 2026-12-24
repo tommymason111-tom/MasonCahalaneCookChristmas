@@ -64,6 +64,7 @@ const FRAG = LIGHT + `
   void main() {
     vec3 n = normalize( vN ), v = cameraPosition - vW, c = vC; float d = length( v ), ao = vA; v /= d; float soft = 0.10, shine = 0.03, pw = 14.0, rim = 0.16, self = 0.0;
     #ifdef TREES
+      if ( d < 0.55 ) discard;      // (never a bough right in your eyes)
       if ( vM > 6.5 && vM < 7.5 ) {      // (a bough: needles along it, and the snow it's holding)
         float u = vF.x, k = abs( vF.y ), l = vF.z * 4.0, s = ( u * l * 9.0 + k * 1.9 ), px = fwidth( s ), tw = abs( fract( s ) - 0.5 ) * 2.0, fine = clamp( px * 1.4, 0.0, 1.0 ), need = mix( smoothstep( 0.10, 0.34, 1.0 - tw * ( 0.55 + 0.62 * k ) ), 1.0, fine );
         if ( need < 0.35 && k > 0.10 ) discard; float edge = 1.0 - 0.30 * abs( fract( s * 0.5 ) - 0.5 ) * 2.0; if ( k > edge && fine < 0.8 ) discard;
@@ -160,7 +161,7 @@ export class Wood {
     const r = seeded(77), T = { fir0: [], fir1: [], fir2: [], far1: [] }, had = []; this.blocks = []; const tr = [...TRACK, ...OFF], clear = (x, z) => Math.hypot(x / 8.3, (z + 4.6) / 8.6) > 1 && toLine(x, z, tr) > 2.7 && toLine(x, z, LIONS) > 1.9 && Math.hypot(x - LODGE[0], z - LODGE[1]) > 3.4 && pond(x, z) > 1.35 && !(z > 1.5 && Math.abs(x) < 2.1 && z < 6);
     for (const [x, z, s] of [[-3.4, 4.6, 0.85], [3.3, 4.9, 0.95], [-5.6, 1.6, 0.8], [5.8, 0.4, 0.9], [7.4, -4.4, 1.05], [-7.9, -2.6, 0.95], [-1.9, 7.2, 1.1], [1.7, 7.6, 1.0], [5.9, 4.2, 1.15], [-6.6, 5.2, 1.1]]) { had.push([x, z]); T.fir0.push([x, z, s]); }
     for (let i = 0; i < 2600 && had.length < 190; i++) { const a = r() * TAU, d = 8 + Math.pow(r(), 0.8) * 42, x = Math.sin(a) * d, z = -4.5 + Math.cos(a) * d; if (!clear(x, z)) continue; const gap = d < 20 ? 2.3 : 2.9; let ok = true; for (const [p, q] of had) if (Math.hypot(p - x, q - z) < gap) { ok = false; break; } if (!ok) continue; had.push([x, z]); T[d > 20 ? 'far1' : T.fir0.length < 18 && d < 13.5 ? 'fir0' : r() < 0.55 ? 'fir1' : 'fir2'].push([x, z, 0.75 + r() * 0.55]); }
-    this.spots = had; for (const k in T) { const m = new THREE.InstancedMesh(this.geo(this.M[k]), this.matTree, T[k].length); T[k].forEach(([x, z, s], i) => { dummy.position.set(x, ground(x, z) - 0.04, z); dummy.rotation.set((r() - 0.5) * 0.05, r() * TAU, (r() - 0.5) * 0.05); dummy.scale.set(s, s * (0.92 + r() * 0.2), s); dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix); if (x > EDGE.x0 - 2 && x < EDGE.x1 + 2 && z > EDGE.z0 - 2 && z < EDGE.z1 + 2) for (const [a, b] of [[1.6, 0.8], [0.8, 1.6]]) this.blocks.push({ x0: x - a * s, x1: x + a * s, z0: z - b * s, z1: z + b * s, y1: 6 }); }); m.frustumCulled = false; this.add(m); }
+    this.spots = had; for (const k in T) { const m = new THREE.InstancedMesh(this.geo(this.M[k]), this.matTree, T[k].length); T[k].forEach(([x, z, s], i) => { dummy.position.set(x, ground(x, z) - 0.04, z); dummy.rotation.set((r() - 0.5) * 0.05, r() * TAU, (r() - 0.5) * 0.05); dummy.scale.set(s, s * (0.92 + r() * 0.2), s); dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix); if (x > EDGE.x0 - 2 && x < EDGE.x1 + 2 && z > EDGE.z0 - 2 && z < EDGE.z1 + 2) for (const [a, b] of [[2.05, 1.0], [1.0, 2.05], [1.55, 1.55]]) this.blocks.push({ x0: x - a * s, x1: x + a * s, z0: z - b * s, z1: z + b * s, y1: 6 }); }); m.frustumCulled = false; this.add(m); }
     // (its lean, for the same trees every time)
   }
   async floor() {
