@@ -10,7 +10,7 @@ import { fxBus } from '../../audio.js';
 const FAR = 9, RATE = 0.095, _v = new THREE.Vector3(), _d = new THREE.Vector3();
 
 export default class Telly {
-  constructor(E) { this.E = E; this.g = E.g; this.tv = E.g.room.quiz && E.g.room.quiz.tv; this.n = -1; this.t = 0; this.wait = 0; this.snow = 0; this.k = 0; this.off0 = 0; this.F = {}; this.hooks = []; this.told = false; this.seen = new Set(); this.sayT = 0; }
+  constructor(E) { this.E = E; this.g = E.g; this.tv = E.g.room.quiz && E.g.room.quiz.tv; this.n = -1; this.t = 0; this.wait = 0; this.snow = 0; this.k = 0; this.off0 = 0; this.F = {}; this.hooks = []; this.told = false; this.seen = new Set(); this.sayT = 0; this.tellT = 0; }
   async load() {
     const T = this.tv; if (!T) return; const nx = Math.sin(T.ry || 0), nz = Math.cos(T.ry || 0); this.at = new THREE.Vector3(T.x + nx * 0.003, T.y, T.z + nz * 0.003); this.out = new THREE.Vector3(nx, 0, nz);
     const c = this.c = document.createElement('canvas'); c.width = W; c.height = H; this.q = c.getContext('2d'); this.b = document.createElement('canvas'); this.b.width = W; this.b.height = H; const t = this.tex = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; this.q.fillRect(0, 0, W, H);
@@ -29,7 +29,8 @@ export default class Telly {
     if (!this.can()) { this.g.sfx('click', null, 0.4); return; } if (this.k > 0) return; this.k = 0.28; this.D = this.g.details && this.g.details.D; const D = this.D; if (D && D.tvOn === false) { const t = D.taps && D.taps.list.find(q => q.pos && q.reach === 6 && q.pos.distanceTo && q.pos.distanceTo(this.at) < 0.1); if (t) t.onTap(); }      // (it's been switched off at the set: on it comes)
     this.g.sfx('click', this.at, 0.7); this.n++; if (this.n >= SHOWS.length) { this.dark(); this.E.tell('🎬', 'The Christmas film', "Still paused. Nan's still looking for the chocolates.", 3); return; }
     const s = this.s = SHOWS[this.n]; this.t = 0; this.wait = 0; this.snow = 0.28; this.f = 0; this.away = 0; this.bg = false; this.m.visible = true; for (const id of s.who) this.pic(id); { const q = SHOWS[(this.n + 1) % SHOWS.length]; for (const id of q.who) this.pic(id); }
-    this.E.tell(s.who.length === 1 && this.F[s.who[0]].width ? this.F[s.who[0]] : '📺', s.name, this.told ? s.line : s.line + ' Press again for the next channel.', 3.4); this.told = true; this.tune(s.jingle); this.sayT = 2.2; }
+    this.tellT = this.told ? 0.9 : 0.05; this.tune(s.jingle); this.sayT = 2.2; }      // (flicking through: only the one you stop at gets a pop-up)
+  tell() { const s = this.s; this.E.tell(s.who.length === 1 && this.F[s.who[0]].width ? this.F[s.who[0]] : '📺', s.name, this.told ? s.line : s.line + ' Press again for the next channel.', 3.4); this.told = true; }
   pic(id) { if (!this.F[id]) { const i = this.F[id] = new Image(); i.decoding = 'async'; i.src = `./assets/faces/${id}.png`; } return this.F[id]; }
   // its few notes, out of the set
   tune(N) { const b = fxBus(); if (!b || b.ctx.state !== 'running') return; const c = b.ctx, h = this.g.player.head, v = 0.075 / (1 + Math.max(0, h.distanceTo(this.at) - 1.5) * 0.35), o = c.createGain(); o.gain.value = v; o.connect(b.out); let t = c.currentTime + 0.3; for (const [m, d] of N) { if (m) for (const [k, a, ty] of [[1, 1, 'triangle'], [2, 0.3, 'sine']]) { const s = c.createOscillator(), g = c.createGain(); s.type = ty; s.frequency.value = 440 * Math.pow(2, (m - 69) / 12) * k; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(a, t + 0.008); g.gain.setTargetAtTime(0, t + d * 0.7, 0.05); s.connect(g).connect(o); s.start(t); s.stop(t + d + 0.35); } t += d; } setTimeout(() => o.disconnect(), 3000); }
@@ -41,7 +42,7 @@ export default class Telly {
     if (!this.m) return; if (this.k > 0) this.k -= dt;
     // the remote in a headset hand: the trigger changes channel (and it's the grip that lets go of it)
     for (const R of this.hooks) { const h = R.e.heldBy || (this.L.held === R.e ? 1 : null); if (h !== R.h) { R.h = h; if (h) { R.was = h !== 1 && !!h.sel; if (!this.hinted && this.can(false)) { this.hinted = true; this.E.tell('📺', 'The remote!', h === 1 ? 'Press CHANNEL and see what\'s on.' : 'Pull the trigger and see what\'s on.', 3.5); } } } if (!h || h === 1) continue; R.sq = !!h.sq; const d = !!h.sel; if (d && !R.was && !h.isHand) { this.next(); if (h.pulse) h.pulse(0.4, 30); } R.was = d; }
-    if (!this.s) return; if (this.E.calm) { this.dark(); return; } const P = this.g.player, h = P.head, d = Math.hypot(h.x - this.at.x, h.z - this.at.z); if (this.sayT > 0 && (this.sayT -= dt) <= 0) this.spot();
+    if (!this.s) return; if (this.E.calm) { this.dark(); return; } const P = this.g.player, h = P.head, d = Math.hypot(h.x - this.at.x, h.z - this.at.z); if (this.tellT > 0 && (this.tellT -= dt) <= 0) this.tell(); if (this.sayT > 0 && (this.sayT -= dt) <= 0) this.spot();
     this.t += dt; if (d > FAR + 4) { if ((this.away += dt) > 25) this.dark(); return; } this.away = 0; if ((this.wait -= dt) > 0) return; this.wait = RATE; if (this.D && this.D.tvOn === false) return;      // (switched off at the set: the black glass is in front of it)
     // in front of you?
     _d.subVectors(this.at, h); if (_d.dot(this.out) > 0 || _d.normalize().dot(P.fwd) < 0.25) return; this.paint(); }
