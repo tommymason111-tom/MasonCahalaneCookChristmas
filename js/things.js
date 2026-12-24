@@ -93,7 +93,7 @@ function open(name) {
   S.in = (async () => { const [geo, a, b] = await Promise.all(S.fetch), F = await unpack(geo);
     if (small) { const L = S.lo = await unpack(a), tex = (k) => { const lv = levels(L, k), t = new THREE.CompressedTexture(lv, lv[0].width, lv[0].height, FORMAT[L.list[k].block]); return setUp(t, k === 'c'); }; S.c = tex('c'); S.n = tex('n'); if (!careful()) { S.hi = PHONE ? 'later' : get(at(name + '.hi.tex')); if (!PHONE) S.hi.catch(() => {}); } }      // (a phone has little to spare while the family are coming in: its sharp pictures are fetched after, one lot at a time (sharpen))
     else { const pic = (q) => createImageBitmap(q, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), [c, n] = await Promise.all([pic(a), pic(b)]); S.c = setUp(new THREE.Texture(c), true); S.n = setUp(new THREE.Texture(n), false); }
-    S.car = name === 'cars' || name === 'police' || name === 'scooter'; S.mat = solid(S.c, S.n, S.car); for (const [id, r] of Object.entries(F.list.things)) T.set(id, { set: S, F, r }); S.fetch = null; })();
+    S.car = name === 'cars' || name === 'police' || name === 'scooter' || name === 'heat'; S.mat = solid(S.c, S.n, S.car); for (const [id, r] of Object.entries(F.list.things)) T.set(id, { set: S, F, r }); S.fetch = null; })();
   S.in.catch(e => { SETS.delete(name); console.warn('things', name, e); }); return S;
 }
 const names = (place) => ['both', ...(HAVE.includes('cars') ? ['cars'] : []), ...(place ? [place] : [])];
