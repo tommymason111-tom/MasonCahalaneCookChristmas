@@ -1,0 +1,6 @@
+const kit = require('/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/floorw/kit2.js');
+module.exports = async (o) => { const { log } = o, pg = await kit.open({ ...o, place: 'sandybay', extra: '&tex=webp' }); const r = await pg.evaluate(async () => { const P = XM.room.park, g = { x: -110.8, z: 176.8, ry: -1.758 }, L = (a, b) => [g.x + a * Math.cos(g.ry) + b * Math.sin(g.ry), g.z - a * Math.sin(g.ry) + b * Math.cos(g.ry)]; await P.near(g.x, g.z, 80); const out = [];
+  for (let b = 24; b >= -60; b -= 3) { let s = ''; for (let a = -16; a <= 16; a += 0.5) s += P.road(...L(a, b)) > 0 ? '#' : '.'; out.push(String(b).padStart(4) + ' ' + s); }
+  const inv = (x, z) => { const dx = x - g.x, dz = z - g.z; return [(dx * Math.cos(g.ry) - dz * Math.sin(g.ry)).toFixed(1), (dx * Math.sin(g.ry) + dz * Math.cos(g.ry)).toFixed(1)]; };
+  for (const h of P.homesNear(g.x, g.z, 45)) out.push('home ' + inv(h.x, h.z) + ' ' + (h.id || h.name || ''));
+  const seen = {}; for (const s of P.sq.values()) for (const t of s.things) { const q = inv(t.x, t.z); if (Math.abs(q[0]) < 14 && q[1] > -45 && q[1] < 14) (seen[t.id] = seen[t.id] || []).push(q.join(',')); } for (const k in seen) out.push(k + ': ' + seen[k].join('  ')); return out; }); log('\n' + r.join('\n')); };

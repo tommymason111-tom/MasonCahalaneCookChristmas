@@ -1,0 +1,3 @@
+#!/bin/bash
+# go.sh PART out.png views...
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; source $S/bl/env.sh; export SCR=$S THINGS_WORK=$S/scw PART=$1; shift; cd $S/scw; nice -n 5 $THINGS_PY look.py "$@" 2>&1 | grep -v "^Fra\|Saved\|^$\|cycles\|render  " | tail -20

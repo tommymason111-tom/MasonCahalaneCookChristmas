@@ -1,0 +1,23 @@
+import sys; sys.path.insert(0,'/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/clubin'); from at import *
+p=lambda n,v:print(f'{n:44s} u {v[0]:6.2f}  y {v[1]:5.2f}  w {v[2]:5.2f}')
+for x,y in [(390,60),(1180,235)]: p('beam front low edge (y 2.2)',on(*z1(x,y),y=2.2))
+for x,y in [(440,325),(750,385),(1060,470),(1300,495)]: p('beam front low (w3.70)',on(*z2(x,y),w=3.70))
+for x,y in [(230,100),(640,215),(1030,300),(1230,385)]: p('beam top/joist (w3.70)',on(*z2(x,y),w=3.70))
+for x,y in [(190,100),(350,143),(480,180),(620,215),(730,245),(830,272),(925,300),(1010,318),(1095,342)]: p('joist ends (w3.70)',on(*z2(x,y),w=3.70))
+p('end wall top right (u9.04)',on(*z2(1650,350),u=9.04)); p('end wall top at beam',on(*z2(1310,385),u=9.04))
+p('end wall window frame left top',on(*z2(1640,440),u=9.04)); p('  bottom',on(*z2(1640,940),u=9.04))
+p('wall lamp',on(*z2(1410,530),u=9.0)); p('exit sign',on(*z2(1080,370),w=3.68)); p('  left',on(*z2(1045,365),w=3.68)); p('  right',on(*z2(1110,378),w=3.68))
+p('emergency light L',on(*z1(1095,70),w=3.68)); p('  R',on(*z1(1285,120),w=3.68))
+for n,q in [('spot 1',(850,40)),('spot 2',(1288,202)),('spot 3',(1515,288))]: p(n+' (y2.45)',on(*z2(*q),y=2.45))
+p('soffit spot',on(*z1(1163,260),y=2.2)); p('soffit spot r',on(*z2(630,388),y=2.2)); p('soffit spot r2',on(*z2(1042,474),y=2.2)); p('alarm',on(*z2(853,440),y=2.2))
+p('pendant1 rose',on(*z1(783,190),y=2.2)); p('pendant2 rose',on(*z1(1440,322),y=2.2))
+q=on(*z1(783,190),y=2.2); p('pendant1 bulb bottom',on(*z1(783,435),w=q[2])); p('pendant1 shade y',on(*z1(783,350),w=q[2])); 
+L=on(*z1(672,360),w=q[2]);R=on(*z1(888,360),w=q[2]); print('shade width across',np.hypot(*(np.array(z1(672,0))-np.array(z1(888,0))))/C['f']*np.dot(q-[0,1.09,0],axes()[0]))
+# counter (front top)
+for x,y in [(80,62),(560,62),(1140,70),(1430,70)]: p('counter top front edge upper (w3.4)',on(*z3(x,y),w=3.4))
+p('panel foot R corner (floor)',on(*z3(450,785),y=0)); p('panel foot at skirting left',on(*z3(120,850),y=0))
+p('table near-left corner(.76)',on(*z3(495,640),y=.76)); p('table far-left',on(*z3(200,520),y=.76)); p('table back corner',on(*z3(830,420),y=.76)); p('join far',on(*z3(1330,495),y=.76)); p('table right near corner',on(*z4(1220,715),y=.76)); p('table nearest corner',on(*z4(210,1040),y=.76)); p('table right far',on(*z4(190,570),y=.76))
+for n,q in [('stool1 foot front',(600,755)),('post1 foot',(840,415)),('stool foot2',(1120,455))]: p(n,on(*z3(*q),y=0))
+p('post1 (w3.7)',on(*z3(840,115),w=3.7)); p('post2 (w3.7)',on(*z3(1180,115),w=3.7))
+p('end counter top L',on(*z2(965,890),u=8.3)); p('fan',on(*z2(1262,880),w=3.6)); p('spider',on(*z2(1040,880),w=3.7))
+p('counter right end corner',on(*z4(628,90),w=3.4)); 

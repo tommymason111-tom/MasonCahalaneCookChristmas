@@ -1,0 +1,6 @@
+// crw_pic.js place: pictures of a spot: args "x,y,z,lx,ly,lz" ... -> $S/t/crash_pic.jpg
+const fs = require('fs');
+module.exports = async ({ fresh, url, log, args }) => { const place = args[0], pg = await require('../floorw/kit2.js').open({ fresh, url, place });
+  const L = args.slice(1).map(a => a.split(',').map(Number)); const b = await pg.evaluate(async (L) => { const X = XM, T = X.THREE; window.__draw && (__draw.on = true); const W = 640, H = 400, cv = document.createElement('canvas'); cv.width = W * 2; cv.height = H * Math.ceil(L.length / 2); const g = cv.getContext('2d'); let i = 0; X.renderer.setAnimationLoop(null);
+    for (const [x, y, z, lx, ly, lz] of L) { const c = new T.PerspectiveCamera(70, W / H, 0.05, 900); c.position.set(x, y, z); c.lookAt(lx, ly, lz); c.updateMatrixWorld(); const P = X.room.park; if (P) { await P.near(x, z, 60); P.dirty = true; P.update(0.01, c); } X.renderer.setRenderTarget(null); X.renderer.setSize(W, H, false); X.renderer.render(X.scene, c); g.drawImage(X.renderer.domElement, (i % 2) * W, Math.floor(i / 2) * H, W, H); i++; } return cv.toDataURL('image/jpeg', 0.8); }, L);
+  fs.writeFileSync('/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/t/crash_pic.jpg', Buffer.from(b.split(',')[1], 'base64')); };
