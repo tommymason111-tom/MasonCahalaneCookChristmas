@@ -9,7 +9,7 @@
 import * as THREE from 'three';
 import { rush, sfx } from './audio.mjs';
 import { stand } from './feednan.mjs';
-import { plate, note, dust, lost, PLATE, DUST } from './shapes.mjs';
+import { plate, note, dust, lost, sacking, PLATE, DUST } from './shapes.mjs';
 
 const SECS = 20, LAST = 5, EYE = 0.052, ROUND = 0.012, AGAIN = 60, NEAR = 0.004, TAU = Math.PI * 2, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), pick = (L) => L[Math.floor(Math.random() * L.length)];
 //    (how high your eyes are: the sofas are 7 and 8 cm off the floor. How far you keep from things. How long till there's another pie)
@@ -36,7 +36,7 @@ export default class MincePie {
   async load() {
     const g = this.E.g, at = g.room.anchors && g.room.anchors.pie; if (!at) return; this.at = { x: at.cx, y: at.y, z: at.cz };
     try { await Promise.all([document.fonts.load('700 60px "Mountains of Christmas"', "DON'T EAT!"), document.fonts.load('500 40px Fredoka', 'yes')]); } catch (e) {}
-    const G = this.group = new THREE.Group(); G.name = 'the tiny mince pie'; const P = this.plate = plate(); P.position.set(at.cx, at.y, at.cz); const N = this.card = note(); N.position.set(at.nx, at.y, at.nz); N.rotation.y = at.ry; G.add(P, N);
+    const G = this.group = new THREE.Group(); G.name = 'the tiny mince pie'; const P = this.plate = plate(); P.position.set(at.cx, at.y, at.cz); const N = this.sign = note(); N.position.set(at.nx, at.y, at.nz); N.rotation.y = at.ry; G.add(P, N);
     const D = dust(); this.dust = D.p; this.glint = D.glint; this.glint.position.set(at.cx, at.y + 0.055, at.cz); this.lost = lost(); G.add(this.dust, this.glint, this.lost); G.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = true; } });
     await this.E.ready(G); g.scene.add(G); G.updateMatrixWorld(true); this.scan = this.look(); }
   get P() { return this.E.g.player; }
@@ -78,7 +78,7 @@ export default class MincePie {
     if (this.xr) E.o.app.comfort.cut({ hold: 0.1, back: 0.4 }); else { const P = this.P, H = P.eyeH ?? 1.6; this.grew = { t: 0, from: H * (v - 1) }; P.camLift = H * (v - 1); E.o.camera.position.y = H * v; } sfx('magic_up', null, 0.6); this.puff = 1.1; this.homeT = 1.4; }
   card() { if (!this.phase) return; const U = this.E.o.app && this.E.o.app.ui; this.E.stop(this); if (U && U.open) U.again = 0.05; }      // (Y: the menu's for a full-size person, so that's what you are again, and it comes up to meet you)
   reset() { this.gone = 99; this.t = 0; this.puff = 0; this.homeT = 0; if (this.grew) { this.grew = null; this.P.camLift = 0; } if (this.dust) this.dust.visible = false; }
-  dispose() { this.off(); this.reset(); const G = this.group; if (G) { G.removeFromParent(); for (const o of [this.card, this.dust]) if (o) { o.geometry.dispose(); if (o.material.map) o.material.map.dispose(); o.material.dispose(); } this.glint.material.dispose(); } this.group = this.pie = this.scan = null; this.at = null; this.doors = []; this.boxes = []; this.nb = 0; }
+  dispose() { this.off(); this.reset(); const G = this.group; if (G) { G.removeFromParent(); for (const o of [this.sign, this.dust]) if (o) { o.geometry.dispose(); if (o.material.map) o.material.map.dispose(); o.material.dispose(); } this.glint.material.dispose(); } this.group = this.pie = this.scan = null; this.at = null; this.doors = []; this.boxes = []; this.nb = 0; }
 
   // ---------------- getting about down there ----------------
   // is there anything within `far` of (x, y, z), that way? (the house's own shapes, and whichever doors are shut)
@@ -103,7 +103,7 @@ export default class MincePie {
 
   // ---------------- each picture ----------------
   update(dt) {
-    this.t += dt; const E = this.E, g = E.g, P = this.P; if (!this.at) return; const roam = g.modeId === 'roam'; this.plate.visible = this.card.visible = roam; if (roam) this.mind(dt);
+    this.t += dt; const E = this.E, g = E.g, P = this.P; if (!this.at) return; const roam = g.modeId === 'roam'; this.plate.visible = this.sign.visible = roam; if (roam) this.mind(dt);
     // (a glint over it now and then, if you're near enough to see)
     { const k = roam && this.home && !this.phase && E.near(this.at.x, this.at.z, 4.5) ? Math.max(0, Math.sin((this.t % 2.6) / 0.7 * Math.PI)) * (this.t % 2.6 < 0.7 ? 1 : 0) : 0; this.glint.visible = k > 0.01; if (k) { this.glint.material.opacity = k; this.glint.material.rotation = this.t * 0.8; this.glint.scale.setScalar(0.03 + 0.05 * k); } }
     if (this.scan && !this.phase && this.scan.next().done) this.scan = null;
@@ -134,6 +134,12 @@ export default class MincePie {
     const near = (q) => Math.hypot(q[0] - c.cx, q[1] - c.cz); spots.sort((a, b) => near(a) - near(b)); const rnd = (i) => { const v = Math.sin(i * 91.7) * 43758.5; return v - Math.floor(v); }; each.push(...each.filter(([o]) => o.name !== 'pound').map(([o, r]) => { const n = o.clone(); this.lost.add(n); return [n, r]; }));
     const good = []; for (const [x, z] of spots) { yield; if (low(x, z)) good.push([x, z]); } let n = 0; const under = good.filter(q => Math.abs(q[0] - c.cx) > 0.56 || Math.abs(q[1] - c.cz) > 0.32), L = [...under, ...good.filter(q => !under.includes(q))];
     for (const [o, r] of each) { if (!L.length) break; const q = o.name === 'pound' ? L.shift() : L.splice(Math.floor(rnd(n + 3) * Math.min(5, L.length)), 1)[0]; yield; if (!clear(q[0], q[1], r)) continue; o.position.set(q[0], this.floor(...q) + 0.0004, q[1]); o.rotation.y = rnd(n) * TAU; o.visible = true; if (o.name === 'pound') this.coin = { x: q[0], z: q[1] }; n++; }
+    // (and the bottom of each sofa: felt for from the middle of a seat, out to either end and front and back. One each, however many it seats)
+    const top = (x, z) => { const f = this.floor(x, z); _a.set(x, f + 0.004, z); _b.set(x, f + 1, z); if (!S.hits(_a, _b, 0.16)) return 0; let lo = 0, hi = 0.16; for (let i = 0; i < 9; i++) { const m = (lo + hi) / 2; if (S.hits(_a, _b, m)) hi = m; else lo = m; } return hi < 0.04 ? 0 : f + 0.004 + lo; }; this.sofas = [];
+    for (const s of seats) {
+      const ux = Math.cos(s.yaw), uz = -Math.sin(s.yaw), vx = -uz, vz = ux; if (this.sofas.some(q => { const x = s.x - q.x, z = s.z - q.z; return Math.abs(x * q.ux + z * q.uz) < q.w / 2 && Math.abs(z * q.ux - x * q.uz) < q.d / 2; })) continue;
+      yield; const h = top(s.x, s.z); if (!h) continue; let low = h; const out = function* (dx, dz, far) { let d = 0; for (; d < far; d += 0.03) { yield; const y = top(s.x + dx * (d + 0.03), s.z + dz * (d + 0.03)); if (!y || Math.abs(y - h) > 0.02) break; low = Math.min(low, y); } return d; }, a = yield* out(ux, uz, 2.4), b = yield* out(-ux, -uz, 2.4), e = yield* out(vx, vz, 0.8), f = yield* out(-vx, -vz, 0.8); if (a + b < 0.3 || e + f < 0.3) continue;
+      const m = sacking(a + b, e + f), x = s.x + ux * (a - b) / 2 + vx * (e - f) / 2, z = s.z + uz * (a - b) / 2 + vz * (e - f) / 2; m.position.set(x, low - 0.002, z); m.rotation.y = s.yaw; this.lost.add(m); this.sofas.push({ x, z, ux, uz, w: a + b, d: e + f, y: low }); }
     this.lost.updateMatrixWorld(true); this.found = n; }
 }
 const DUCK = [0.025, 0.035, 0.045, 0.055, 0.065, 0.075, 0.09, 0.11, 0.13], HICS = [4.7, 3.8, 2.95, 2.15, 1.4, 0.7];
