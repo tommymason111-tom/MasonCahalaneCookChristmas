@@ -67,9 +67,9 @@ class Local extends SquadMember {
   line(bank) { const L = this.P.lines[bank]; if (!L || !L.length) return super.line(bank); return this.fill(this.pickFrom(L)); }
   fill(t, who = '') { return t.replace(/\{you\}/g, this.N.you).replace(/\{who\}/g, who); }
   speak(bank, pri = 3, who = '') { const L = this.P.lines[bank]; if (!L || !L.length) return false; const ok = this.say(this.fill(this.pickFrom(L), who), pri); if (ok) this.saidT = this.N.t; return ok; }
-  // ---- sat down: the clubhouse's seats aren't the house's, so how high they are comes with the place
+  // ---- sat down: the clubhouse's seats aren't the house's, so how high they are comes with the place (Neighbours.seat)
   sitAt(s) { this.rag.placeAt(s.x, s.z, s.yaw); this.seated = true; this.faceYaw = s.yaw; this.life = { k: 'npc', seat: { x: s.x, z: s.z, who: this } }; }
-  seatHere() { const s = this.home; return s.info || (s.info = { h: s.h, table: s.h > 0.7 ? 1.08 : s.h > 0.48 ? 0.74 : 0, seat: null, front: 0.2 }); }
+  seatHere() { const s = this.home; return s.info || (s.info = { h: s.h, table: s.h > 0.7 ? 1.08 : s.h > 0.48 ? 0.74 : 0, seat: null, front: s.front || 0.2 }); }
   get atHome() { const r = this.rag.root, s = this.home; return Math.hypot(r.x - s.x, r.z - s.z) < 0.25; }
   // ---- what they do with themselves. (pickSpot: character.js asks where to wander to)
   pickSpot() { const P = this.P; this.nextMove = rnd(7, 16); if (this.shot || this.seated || this.have || this.N.scene2 && this.N.scene2.who.includes(this)) return; const you = this.distToPlayer < 3.6 || this.speakT > 0;
@@ -90,13 +90,16 @@ class Local extends SquadMember {
   personalityPose(t) {
     super.personalityPose(t); const r = this.rag, w = Math.min(1, this.waveT * 4, (1.9 - this.waveT) * 4 + 0.05);
     if (this.P.does === 'serve' && this.activity === null && !this.waveT && !(this.speakT > 0) && !this.have && this.atHome) { const k = Math.sin(t * 7) * (((t + 2) % 9) < 6 ? 1 : 0); r.aim('uArmL', 0.18, -0.85, 0.5); r.aim('lArmL', -0.42, 0.18, 0.9); r.aim('uArmR', -0.2, -0.8, 0.55); r.aim('lArmR', 0.42 + k * 0.12, 0.26 + k * 0.05, 0.86); }      // (polishing a glass)
-    if (this.waveT > 0 && w > 0.05) { r.aim('uArmL', 0.62, 0.05, 0.45); r.aim('lArmL', 0.12 + Math.sin(t * 9.5) * 0.42, 1, 0.22); }
+    if (this.waveT > 0) this.mug(); if (this.waveT > 0 && w > 0.05) { r.aim('uArmL', 0.62, 0.05, 0.45); r.aim('lArmL', 0.12 + Math.sin(t * 9.5) * 0.42, 1, 0.22); }
     if (this.cue && !this.seated) { r.aim('uArmR', -0.28, -0.8, 0.5); r.aim('lArmR', -0.12, 0.42, 0.9); if (this.shot) over(this, this.shot); }
     // taking something off you, and having it
     const H = this.have; if (H) { const u = H.t; if (u < 1.2) { r.aim('uArmR', -0.12, -0.55, 0.75); r.aim('lArmR', -0.02, 0.12, 1); } else if (H.eat && u < 3.4) { r.aim('uArmR', -0.18, -0.28, 1); r.aim('lArmR', 0.36, 1, -0.22); } else { r.aim('uArmR', -0.2, -0.95, 0.3); r.aim('lArmR', -0.05, 0.1, 1); } }
     else if (this.holdT > 0.02) { const k = Math.min(1, this.holdT * 3); r.aim('uArmR', -0.12, -1 + 0.42 * k, 0.15 + 0.6 * k); r.aim('lArmR', -0.02, -0.6 + 0.72 * k, 1); }
     if (this.jumpT > 0) { const k = Math.sin(Math.min(1, this.jumpT / 0.5) * Math.PI); r.bob += 0.07 * k * (this.seated ? 0.3 : 1); r.aim('uArmL', 0.55, 0.1, 0.5); r.aim('lArmL', -0.1, 1, 0.15); r.aim('uArmR', -0.55, 0.1, 0.5); r.aim('lArmR', 0.1, 1, 0.15); }
   }
+  // (talking or waving with a mug or a pint in the other hand: it stays up in front of them, over the table, not down through it)
+  mug() { if (!this.prop || this.P.prop === 'glass' || this.have || this.holdT > 0.02) return; const r = this.rag; r.aim('uArmR', -0.15, -1, 0.3); r.aim('lArmR', -0.05, 0.1, 1); }
+  talkPose(t) { super.talkPose(t); this.mug(); }
   wave() { this.waveT = 1.9; }
   // ---- knocked about: remembered (and told to the others: Neighbours.happened)
   knockOut(line) { super.knockOut(line); this.pendingLine = 'up'; this.lost(); }
@@ -173,12 +176,14 @@ export class Neighbours {
     _L.forEach((w, i) => { const c = w.c; if (c) { if (i >= most && !c.down && !c.have && (c.off > 5 || inClub)) c.fadeTo = 0; else if (i < most && c.fadeTo === 0 && c.faded > 0) c.fadeTo = 1; } });
     if (!this.busy && this.speed < 9) for (let i = 0; i < Math.min(most, _L.length); i++) if (!_L[i].c) { if (this.on.length < most) this.bring(_L[i]); break; }
   }
+  // sat at the clubhouse: on the very chair or stool that's there, at its measured height (the clubhouse's own list: levels/clubin.js), so nobody floats over it or sinks in
+  seat(s) { if (!s.club || !s.h || s.real) return; const K = this.g.room.park && this.g.room.park.club; let b = null, bd = 0.45; for (const q of K ? K.seats() : []) { const d = Math.hypot(q.x - s.x, q.z - s.z); if (d < bd) { bd = d; b = q; } } if (b) { s.x = b.x; s.z = b.z; s.yaw = b.yaw; s.h = b.h; s.front = b.front; s.info = null; s.real = true; } }
   // fetched, skinned a step at a time, coloured, its shader made off to one side, and then in it comes
   async bring(w) {
     const run = this.run, g = this.g, P = w.P, url = AT + P.m + '.glb', gone = () => this.run !== run; this.busy = P; let c = null;
     try {
       if (!this.bodies) this.bodies = await (await fetch(AT + 'folk.json')).json(); const G = await fetchModel(url); if (gone()) return; regions(G); await pace(); if (gone()) return;
-      c = new Local(this, P, this.bodies[P.m], w.spot); c.rag.group.visible = false; c.fx.visible = false; await c.coming; await pace(); if (gone() || !c.rag.mesh) throw null; await this.dress(c, G, url); if (gone()) throw null;
+      this.seat(w.spot); c = new Local(this, P, this.bodies[P.m], w.spot); c.rag.group.visible = false; c.fx.visible = false; await c.coming; await pace(); if (gone() || !c.rag.mesh) throw null; await this.dress(c, G, url); if (gone()) throw null;
       if (!this.warm && g.renderer.compileAsync) { const m = c.rag.mesh; for (const q of [c.solid, c.see]) { m.material = q; c.rag.group.visible = true; const p = g.renderer.compileAsync(c.rag.group, g.camera, g.scene).catch(() => {}); c.rag.group.visible = false; await p; if (gone()) throw null; } this.warm = true; }
       c.faded = 0.99; c.fade(0); c.fadeTo = 1; c.skip = 0; c.rag.group.visible = c.fx.visible = true; w.c = c; c.w = w; this.on.push(c); famtex.settle(url, g.renderer, pace).catch(() => {});
     } catch (e) { if (c) c.dispose(); this.release(P.m); w.wait = 30; if (e && !gone()) console.warn('neighbour', P.id, e); } finally { if (this.run === run) this.busy = null; }

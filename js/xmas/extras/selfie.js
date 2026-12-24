@@ -55,7 +55,7 @@ export default class Selfie {
   clearShot() { this.shot.material.map = this.blank; this.shot.visible = false; if (this.film) { this.film.dispose(); this.film = null; } }
 
   // ---------------------------------------------------------------- everybody in!
-  free(c) { const m = this.g.mode, dz = m && m.dz; return !!(c.rag && c.rag.mesh) && !c.down && c.rag.mode === 'anim' && !(this.g.carrier && this.g.carrier.who === c) && !(dz && dz.busy && dz.busy(c)) && !c.birdPair && !c.emote && !c.wrapped; }
+  free(c) { const m = this.g.mode, dz = m && m.dz; return !!(c.rag && c.rag.mesh) && !c.down && c.rag.mode === 'anim' && !(this.g.carrier && this.g.carrier.who === c) && !(dz && dz.busy && dz.busy(c)) && !c.birdPair && !c.emote && !(c.life && c.life.k === 'fight') && !c.wrapped; }
   start() {
     if (this.state !== 'off' || !this.held || !this.held.ready || this.E.calm) return false; const g = this.g, L = g.cast.filter(c => this.free(c)); if (!L.length || !g.life) return false; this.clearShot(); this.film0(); this.state = 'come'; this.t = 0; this.who = []; this.n = 0; this.taken++;
     const boss = L.find(c => c.id === 'sophie') || L.find(c => c.id === 'charli') || L[0]; this.boss = boss; boss.say(pick(SHOUT), 5); sfx('notify', this.mesh.position, 0.8);

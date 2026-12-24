@@ -69,7 +69,7 @@ def main():
             for f in ('.geo.tex', '_c.webp', '_n.webp'): shutil.move(os.path.join(new, S + f), os.path.join(OUT, S + f))
             print(S, len(L), 'things', f'{W}x{H}', 'QUICK: computers only', flush=True); continue
         C.save(os.path.join(WORK, S + '_c.png')); N.save(os.path.join(WORK, S + '_n.png'))
-        r = subprocess.run([os.environ.get('ASTC', sys.executable), os.path.join(HERE, 'astc.py'), os.path.join(WORK, S), os.path.join(new, S), str(1024 * (512 if S == 'cars' else 1300))], capture_output=True, text=True)
+        r = subprocess.run([os.environ.get('ASTC', sys.executable), os.path.join(HERE, 'astc.py'), os.path.join(WORK, S), os.path.join(new, S), str(1024 * (640 if S == 'cars' else 1300))], capture_output=True, text=True)
         if r.returncode: print(S, 'FAILED, left as it was: no phone pictures:', r.stderr[-300:], flush=True); continue
         for f in ('.geo.tex', '.lo.tex', '.hi.tex', '_c.webp', '_n.webp'): shutil.move(os.path.join(new, S + f), os.path.join(OUT, S + f))
         sz = {f: round(os.path.getsize(os.path.join(OUT, f)) / 1e6, 2) for f in sorted(os.listdir(OUT)) if f.startswith(S)}; print(S, len(L), 'things', f'{W}x{H}', sum(t['s']['t'] + t.get('g', {}).get('t', 0) for t in things.values()), 'triangles', sz, flush=True)
