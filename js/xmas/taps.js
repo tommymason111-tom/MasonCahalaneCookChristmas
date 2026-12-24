@@ -16,15 +16,15 @@ const V = () => new THREE.Vector3(), clamp = (v, a, b) => v < a ? a : v > b ? b 
 const _a = V(), _b = V(), _c = V(), _d = V(), _e = V(), _n = V(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _ray = new THREE.Ray(), DOWN = [0, -1, 0], UP = new THREE.Vector3(0, 1, 0);
 
 // ---------------------------------------------------------------- the bowls
-// c: its middle (across, forward); y: its bottom; lo, hi: half its width and depth at the bottom and h higher; n: how square its corners are; plug; max: how deep it gets with the tap full on; fill: about how many seconds that takes; drain: m a second
+// c: its middle (across, forward); y: its bottom; lo, hi: half its width and depth at the bottom and h higher; n: how square its corners are; plug; max: how deep it gets with the tap full on; fill: about how many seconds that takes; drain: m a second. (A bit too big does no harm: the sides hide it)
 const BOWLS = {
   'sb-sink': { c: [-0.205, 0.053], y: 0.0012, lo: [0.202, 0.132], hi: [0.224, 0.154], h: 0.03, n: 3.6, plug: [-0.205, 0.053], max: 0.03, fill: 9, drain: 0.0065 },
   'sb-basin': { c: [0, 0.0175], y: 0.0385, lo: [0.112, 0.076], hi: [0.204, 0.137], h: 0.042, n: 2.1, plug: [0, 0.0175], max: 0.03, fill: 8, drain: 0.0065 },
   'basin-top': { c: [0, 0.034], y: -0.0315, lo: [0.146, 0.092], hi: [0.186, 0.132], h: 0.046, n: 3.4, plug: [0, 0.04], max: 0.026, fill: 8, drain: 0.006 },
   'tk-sink': { c: [0, 0], y: -0.148, lo: [0.16, 0.11], hi: [0.206, 0.14], h: 0.03, n: 2.3, plug: [0, 0], max: 0.035, fill: 9, drain: 0.0065 },
   'tk-basin': { c: [0, 0.02], y: 0.334, lo: [0.112, 0.03], hi: [0.175, 0.06], h: 0.046, n: 2.1, plug: [0, 0.013], max: 0.03, fill: 7, drain: 0.007 },
-  'sb-bath': { c: [-0.33, 0], y: 0.153, lo: [0.61, 0.174], hi: [0.81, 0.253], h: 0.12, n: 2.5, plug: [-0.9625, 0], max: 0.085, fill: 34, drain: 0.0055, big: true },
-  'tk-bath': { c: [-0.3, 0.027], y: 0.143, lo: [0.476, 0.138], hi: [0.62, 0.222], h: 0.12, n: 2.4, plug: [-0.8, 0.03], max: 0.085, fill: 34, drain: 0.0055, big: true },
+  'sb-bath': { c: [-0.36, 0], y: 0.153, lo: [0.68, 0.185], hi: [0.81, 0.265], h: 0.12, n: 8, plug: [-0.9625, 0], max: 0.085, fill: 34, drain: 0.0055 },
+  'tk-bath': { c: [-0.3, 0.025], y: 0.143, lo: [0.53, 0.165], hi: [0.68, 0.24], h: 0.12, n: 5, plug: [-0.8, 0.03], max: 0.085, fill: 34, drain: 0.0055 },
   'sc-enstray': { c: [0, 0], y: 0.0255, lo: [0.49, 0.8], hi: [0.49, 0.8], h: 1, n: 9, plug: [0, 0], max: 0.0035, fill: 5, drain: 0.0015, tray: true },
   'tl-shower-tray': { c: [0, 0], y: 0.022, lo: [0.755, 0.386], hi: [0.755, 0.386], h: 1, n: 9, plug: [0, 0], max: 0.0035, fill: 5, drain: 0.0015, tray: true },
 };
@@ -45,12 +45,12 @@ const TAPS = {
     H: [{ as: 'mix', box: box6(-0.0076, 0.5593, -0.0998, 0.0368, 0.5885, -0.0308), at: [0, 0.562, -0.0915], tip: [0.029, 0.586, -0.036], turn: [-0.886, 0, 0.463, 0.42], heat: [0, 1, 0, -0.6] }] },
   'sb-bath': { into: 'sb-bath', out: [-1.0575, 0.6443, -0.215], dir: [0.42, -1, 0.12], v: 1.15, r: 0.0098, air: 0.35, loud: 1.25, body: [[-1.2, 0.656, -0.3], [-1.2, 0.656, -0.215], [-1.055, 0.656, -0.215]],
     H: [{ as: 'hot', box: box6(-1.2285, 0.652, -0.151, -1.1632, 0.6857, -0.119), at: [-1.2125, 0.66, -0.135], tip: [-1.168, 0.68, -0.135], turn: [0, 1, 0, -1.3] }, { as: 'cold', box: box6(-1.2285, 0.652, -0.311, -1.1632, 0.6857, -0.279), at: [-1.2125, 0.66, -0.295], tip: [-1.168, 0.68, -0.295], turn: [0, 1, 0, 1.3] }] },
-  // (Nan's old bath has a pair of taps, each with its own spout)
-  'tk-bath': [[-0.9306, 'cold', 'the bath\'s cold tap', 0.24], [-0.8306, 'hot', 'the bath\'s hot tap', 0.06]].map(([x, as, name, in1]) => ({ name, kind: 'bath', into: 'tk-bath', round: [0.15, 1.1, 0], out: [x, 0.5862, -0.187], dir: [in1, -0.5, 0.87], v: 1.2, r: 0.0085, air: 0.12, loud: 1.2, body: [[x, 0.58, -0.275], [x, 0.655, -0.275], [x, 0.6, -0.19]],
+  // (Nan's old bath has a pair of taps, each with its own spout. The cold one's over the corner of the rim, so it's thrown clear of it)
+  'tk-bath': [[-0.9306, 'cold', 'the bath\'s cold tap', [0.536, -0.174, 0.826]], [-0.8306, 'hot', 'the bath\'s hot tap', [0.06, -0.5, 0.86]]].map(([x, as, name, dir]) => ({ name, kind: 'bath', into: 'tk-bath', round: [[0.15, 1.1, 0], [-0.85, 1.1, 0.5]], out: [x, 0.5872, -0.185], dir, v: 1.2, r: 0.0085, air: 0.12, loud: 1.2, body: [[x, 0.58, -0.275], [x, 0.655, -0.275], [x, 0.6, -0.19]],
     H: [{ as, twist: true, box: box6(x - 0.0294, 0.6564, -0.305, x + 0.0306, 0.671, -0.245), at: [x + 0.0006, 0.662, -0.275], tip: [x + 0.0006, 0.664, -0.25], turn: [0, 1, 0, 4.4] }] })),
   'sb-shower': { into: ['sb-bath', 'sc-enstray'], out: [-0.1, 1.078, 0.13], dir: DOWN, v: 1.3, r: 0.0012, spread: 0.1, axes: [[1, 0, 0], [0, 0, 1]], body: [[-0.27, 0.16, -0.145], [0.07, 0.16, -0.145]],
     H: [{ as: 'flow', twist: true, box: box6(0.058, 0.1322, -0.1735, 0.1065, 0.1878, -0.1165), at: [0.082, 0.16, -0.145], tip: [0.088, 0.177, -0.127], turn: [1, 0, 0, 1.9] }, { as: 'temp', twist: true, box: box6(-0.3065, 0.1322, -0.1735, -0.258, 0.1878, -0.1165), at: [-0.282, 0.16, -0.145], tip: [-0.288, 0.177, -0.127], turn: [1, 0, 0, 1.5] }] },
-  'tl-shower-kit': { into: 'tl-shower-tray', out: [-0.33, 0.779, 0.144], dir: [0, -0.645, 0.764], v: 1.25, r: 0.0011, spread: 0.036, axes: [[1, 0, 0], [0, 0.764, 0.645]], body: [[0, 0.05, 0.03], [0, 0.25, 0.03]],
+  'tl-shower-kit': { into: 'tl-shower-tray', round: [[0, 0.35, 0.95]], out: [-0.33, 0.779, 0.144], dir: [0, -0.645, 0.764], v: 1.25, r: 0.0011, spread: 0.036, axes: [[1, 0, 0], [0, 0.764, 0.645]], body: [[0, 0.05, 0.03], [0, 0.25, 0.03]],
     H: [{ as: 'flow', twist: true, box: box6(-0.0351, 0.214, 0.01, 0.0351, 0.286, 0.052), at: [0, 0.25, 0.03], tip: [0, 0.268, 0.052], turn: [0, 0, 1, 1.9] }, { as: 'temp', twist: true, box: box6(-0.0351, 0.014, 0.01, 0.0351, 0.086, 0.052), at: [0, 0.05, 0.03], tip: [0, 0.068, 0.052], turn: [0, 0, 1, 1.5] }] },
   // (outside: the tap's on the wall, the water comes out of the end of the hose that's on it, onto the ground)
   'out-tap': { out: [0.28, -0.5, 0.094], dir: [0, -1, 0.12], v: 1.6, r: 0.0088, air: 0.1, lasts: 60, body: [[0, 0, 0.04], [0, 0.04, 0.068], [0, 0.056, 0.068]], H: [{ as: 'cold', twist: true, box: box6(-0.0274, 0.0448, 0.0595, 0.0274, 0.0635, 0.0765), at: [0, 0.05, 0.068], tip: [0.022, 0.056, 0.068], turn: [0, 1, 0, 3.6] }] },
@@ -174,11 +174,11 @@ export class Taps {
     if (U.H.length === 1 || U.H[0].as === 'flow') this.press(U.H[0]); else if (this.running(U)) { this.off(U); this.squeak(U.H[0]); } else this.press(U.H.find(h => h.as === 'cold')); return true; }
 
   // can you get at it? (its handle, the tap it's on, or just over it: one down in the corner of a bath is behind the rim as the walls and furniture go)
-  // (round: behind the bath's glass screen. You lean round the end of it: from over the bath there)
-  can(H, ok) { if (H.U.T.round && ok(H.U.round || (H.U.round = V().fromArray(H.U.T.round).applyMatrix4(H.U.M)))) return true; return ok(H.w) || ok(H.U.mid) || ok(_e.copy(H.w).setY(H.w.y + 0.12)) || ok(_e.copy(H.w).setY(H.w.y + 0.25)); }
+  // (round: behind a sheet of glass, a bath's screen or a shower's. You reach round the end of it: so if you can get to one of these spots, by the end of it or right in front, you can)
+  can(H, ok) { const U = H.U; if (U.T.round) for (const p of U.round || (U.round = U.T.round.map(q => V().fromArray(q).applyMatrix4(U.M)))) if (ok(p)) return true; return ok(H.w) || ok(H.U.mid) || ok(_e.copy(H.w).setY(H.w.y + 0.12)) || ok(_e.copy(H.w).setY(H.w.y + 0.25)); }
   // ---------------------------------------------------------------- hands, in a headset (reach.js asks)
   offer(R, h, ptr, o, d, wall, was) {
-    for (const U of this.all) { if (U.away || U.mid.distanceToSquared(o) > 12) continue; for (const H of U.H) { const gap = H.w.distanceTo(h.pos); let c = 1e9, near = false; if (gap < NEAR) { c = gap / NEAR * 0.5; near = true; }
+    for (const U of this.all) { if (U.away || U.mid.distanceToSquared(o) > 12) continue; for (const H of U.H) { const gap = H.w.distanceTo(h.pos); let c = 1e9, near = false; if (gap < NEAR) { c = gap / NEAR * 0.42; near = true; }
       if (ptr) { _a.subVectors(H.w, o); const al = _a.dot(d); if (al > 0.05 && al < 2.6 && (al < wall + 0.05 || U.T.round)) { const off = Math.sqrt(Math.max(0, _a.lengthSq() - al * al)), tol = 0.07 + al * 0.035; if (off < tol) c = Math.min(c, off / tol * 0.45 + al * 0.06); } }
       if (c > 1e8) continue; if (H === was) c -= 0.12; R.put('tap', H, H, c, gap, near); } } }
   take(h, H, near) {
@@ -191,7 +191,9 @@ export class Taps {
       if (H.twist) { _q.copy(h.quat).multiply(_q2.copy(o.q0).invert()); const tw = 2 * Math.atan2(_q.x * ax.x + _q.y * ax.y + _q.z * ax.z, _q.w), turn = tw > Math.PI ? tw - 2 * Math.PI : tw < -Math.PI ? tw + 2 * Math.PI : tw; _d.crossVectors(ax, r).normalize(); const s = _a.dot(_d) / 0.07; du = Math.abs(turn / 1.2) > Math.abs(s) ? turn / 1.2 : s; }
       else { const L = Math.max(0.05, r.length() * Math.min(1, Math.abs(H.max))); _d.crossVectors(ax, r.applyAxisAngle(ax, Math.abs(H.max) * 0.5)).normalize(); du = _a.dot(_d) / L * 0.8; }
       H.tu = clamp(o.u0 + du, 0, 1); if (H.heatAxis) { _d.crossVectors(H.heatAxis, H.tip).normalize().multiplyScalar(Math.sign(H.heatMax)); H.tv = clamp(o.v0 + _a.dot(_d) / 0.045, -1, 1); if (o.u0 < 0.05 && H.tu < 0.2 && Math.abs(H.tv) > 0.5) H.tu = 0.6; }      // (turned sideways without lifting it: on it comes)
-      if (Math.abs(H.tu - o.last) > 0.12) { o.last = H.tu; h.pulse(0.25, 14); this.squeak(H); } if (!o.on && this.running(H.U)) { o.on = true; this.started(H.U); } H.u = H.tu; H.v = H.tv; }
+      if (Math.abs(H.tu - o.last) > 0.12) { o.last = H.tu; h.pulse(0.25, 14); this.squeak(H); } 
+      // (the hot knob on its own brings it on: nobody turns that and wants nothing)
+      if (H.as === 'temp' && !o.on && H.tu > 0.15) { const F = H.U.H.find(q => q.as === 'flow'); if (F && F.tu < 0.05) F.tu = 1; } if (!o.on && this.running(H.U)) { o.on = true; this.started(H.U); } H.u = H.tu; H.v = H.tv; }
     if (h.grabbing && h.tracked && !off && h.pos.distanceTo(H.w) < 0.6) return;
     h.door = null; H.U.held = Math.max(0, H.U.held - 1); h.pulse(0.3, 25); if (!o.moved || (o.t < 0.3 && o.far < 0.03)) { H.tu = o.u0; H.tv = o.v0; this.press(H, true); } else if (H.tu < 0.12) { H.tu = 0; H.tv = 0; } }
   unlit() { for (const U of this.all) for (const H of U.H) if (H.lit) { H.lit = 0; if (H.cut) H.cut.over.visible = false; } }
@@ -243,11 +245,11 @@ export class Taps {
 
   // ---- the water in a bowl: up while it's running, away down the plughole when it's off
   lie(B, dt) {
-    const T = B.T; if (!B.in && B.film <= 0) return false; if (!B.mesh) { B.mesh = new Pool(this.g.scene, { n: T.n }); const p = _a.set(T.plug[0], T.y, T.plug[1]).applyMatrix4(B.M).sub(B.at), c = Math.cos(B.ry), s = Math.sin(B.ry); B.mesh.U.uPlug.value.set(p.x * c - p.z * s, p.x * s + p.z * c); }
+    const T = B.T; if (!B.in && B.film <= 0) return false; if (!B.mesh) { B.mesh = new Pool(this.g.scene, { n: T.n, wet: B.s.id ? 0 : 1 }); const p = _a.set(T.plug[0], T.y, T.plug[1]).applyMatrix4(B.M).sub(B.at), c = Math.cos(B.ry), s = Math.sin(B.ry); B.mesh.U.uPlug.value.set(p.x * c - p.z * s, p.x * s + p.z * c); }
     if (B.in) { B.film = Math.min(1, B.film + dt * 3); B.level += (T.max * Math.min(1, B.in) - B.level) * ease(1 / T.fill * 1.6, dt); B.swirl *= 1 - ease(4, dt); B.ran = true; }
     else { const was = B.level; B.level = Math.max(0, B.level - T.drain * dt); B.swirl += ((B.level > 0.0015 && !T.tray ? 1 : 0) - B.swirl) * ease(1.6, dt); if (was > 0 && B.level <= 0 && B.ran && !T.tray) { B.ran = false; snd('gurgle', B.at, 0.55); } if (B.level <= 0) B.film = Math.max(0, B.film - dt * 0.4); }
     const u = clamp(B.level / T.h, 0, 1), k = u * (2 - u), hx = (T.lo[0] + (T.hi[0] - T.lo[0]) * k) * B.k[0], hz = (T.lo[1] + (T.hi[1] - T.lo[1]) * k) * B.k[2], c = Math.cos(B.ry), s = Math.sin(B.ry), M = B.mesh;
-    for (let i = 0; i < 2; i++) { if (i < B.n) { const q = B.hits[i], dx = q.x - B.at.x, dz = q.y - B.at.z; M.hit(i, dx * c - dz * s, dx * s + dz * c, q.z, q.w); } else if (i === 0 && B.ring) { const R = B.ring, dx = R.x - B.at.x, dz = R.z - B.at.z; B.film = Math.max(B.film, 0.3); M.hit(0, dx * c - dz * s, dx * s + dz * c, 0.4 * R.t / 0.5, 0.01); if ((R.t -= dt) <= 0) B.ring = null; } else M.hit(i, 0, 0, 0, 0); }
+    for (let i = 0; i < 2; i++) { if (i < B.n) { const q = B.hits[i], dx = q.x - B.at.x, dz = q.y - B.at.z; M.hit(i, dx * c - dz * s, dx * s + dz * c, B.s.id ? q.z : q.z * 0.4, q.w); } else if (i === 0 && B.ring) { const R = B.ring, dx = R.x - B.at.x, dz = R.z - B.at.z; B.film = Math.max(B.film, 0.3); M.hit(0, dx * c - dz * s, dx * s + dz * c, 0.4 * R.t / 0.5, 0.01); if ((R.t -= dt) <= 0) B.ring = null; } else M.hit(i, 0, 0, 0, 0); }
     M.put(dt, B.at.x, B.at.y + 0.0022 + B.level, B.at.z, B.ry, hx, hz, B.level, B.film, B.swirl); return B.film > 0; }
 
   dispose() {

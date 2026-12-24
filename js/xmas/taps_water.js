@@ -115,13 +115,13 @@ const PV = `
   uniform vec2 uHalf; uniform float uN; varying vec2 vL; varying vec3 vP; varying float vRho; varying vec2 vWX;
   void main() { float c = position.x, s = position.y, l = max(1e-5, length(position.xy)), a = abs(c / l), b = abs(s / l), k = pow(pow(max(a, 1e-4), uN) + pow(max(b, 1e-4), uN), -1.0 / uN); vec2 q = position.xy * k * uHalf; vRho = l; vL = q; vec4 w = modelMatrix * vec4(q.x, 0.0, q.y, 1.0); vP = w.xyz; vWX = normalize((modelMatrix * vec4(1.0, 0.0, 0.0, 0.0)).xz); gl_Position = projectionMatrix * viewMatrix * w; }`;
 const PF = `
-  uniform float uT, uDeep, uFilm, uSwirl, uWide; uniform vec4 uHit[2]; uniform vec2 uPlug; varying vec2 vL; varying vec3 vP; varying float vRho; varying vec2 vWX;
+  uniform float uT, uDeep, uFilm, uSwirl, uWide, uWet; uniform vec4 uHit[2]; uniform vec2 uPlug, uHalf; varying vec2 vL; varying vec3 vP; varying float vRho; varying vec2 vWX;
   ${ENV}
   float h2(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   float nz(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h2(i), h2(i + vec2(1.0, 0.0)), f.x), mix(h2(i + vec2(0.0, 1.0)), h2(i + vec2(1.0, 1.0)), f.x), f.y); }
   void main() {
-    if (vRho > 1.0) discard; vec2 g = vec2(0.0); float bend = 0.0, foam = 0.0, thin = 1.0 - smoothstep(0.004, 0.014, uDeep), wet = 0.0;
-    for (int i = 0; i < 2; i++) { vec4 H = uHit[i]; if (H.z <= 0.0) continue; vec2 d = vL - H.xy; float l = max(1e-4, length(d)), R = H.w; vec2 u = d / l; l *= 1.0 + (nz(u * 2.0 + uT * 1.1 + 7.0) - 0.5) * 0.2 + (nz(d * 26.0 - uT * 0.9) - 0.5) * 0.1;
+    float edge = 1.0; if (uWet > 0.0) { vec2 q = vL / uHalf; edge = 0.62 + 0.38 * nz(normalize(q + 1e-5) * 1.7 + 4.0) - 0.16 * nz(vL * 23.0); } if (vRho > edge) discard; vec2 g = vec2(0.0); float bend = 0.0, foam = 0.0, thin = 1.0 - smoothstep(0.004, 0.014, uDeep), wet = 0.0;
+    for (int i = 0; i < 2; i++) { vec4 H = uHit[i]; if (H.z <= 0.0) continue; vec2 d = vL - H.xy; float l = max(1e-4, length(d)), R = H.w; vec2 u = d / l; l *= 1.0 + 0.03 * sin(u.x * 2.6 + uT * 2.3) * cos(u.y * 2.1 - uT * 1.7) + (nz(d * 26.0 - uT * 0.9) - 0.5) * 0.1;
       if (R > 0.05) {      // (a shower: rain on it, all over that much of it)
         vec2 q = vL * 46.0; for (int k = 0; k < 2; k++) { vec2 c = floor(q) + 0.5; float s = h2(c + float(k) * 17.0), t = fract(uT * (1.1 + s) + s * 9.0), n = floor(uT * (1.1 + s) + s * 9.0); vec2 o = c + (vec2(h2(c + n), h2(c + n + 5.0)) - 0.5) * 0.5, e = q - o; float r = length(e), w = r - t * 0.75, a = exp(-w * w * 90.0) * (1.0 - t) * smoothstep(R * 1.15, R * 0.8, l) * H.z; g += e / max(r, 1e-3) * a * (w > 0.0 ? 0.5 : -0.5); bend += a * 0.8; q = q * 0.8 + 3.7; } }
       else { float jump = (0.03 + 0.016 * H.z) * (1.0 + 0.04 * sin(uT * 7.0)), ph = l * 330.0 - uT * 25.0, fade = exp(-l * 20.0) * H.z * (0.3 + 1.2 * nz(d * 24.0 + uT * 0.9)), out1 = smoothstep(jump * mix(0.35, 1.0, thin), jump * mix(0.7, 1.25, thin), l);
@@ -130,21 +130,22 @@ const PF = `
     float q1 = sin(vL.x * 61.0 + uT * 2.1) + sin(vL.y * 77.0 - uT * 1.7), q2 = sin(vL.x * 43.0 - vL.y * 58.0 + uT * 2.6); g += vec2(cos(vL.x * 61.0 + uT * 2.1) + cos(vL.x * 43.0 - vL.y * 58.0 + uT * 2.6), cos(vL.y * 77.0 - uT * 1.7) - cos(vL.x * 43.0 - vL.y * 58.0 + uT * 2.6)) * 0.03 * uWide; bend += (q1 + q2) * 0.03 * uWide;
     if (uSwirl > 0.0) { vec2 d = vL - uPlug; float l = max(0.002, length(d)), a = atan(d.y, d.x), w = sin(a * 2.0 + log(l) * 7.0 + uT * 13.0) * exp(-l * 17.0) * uSwirl; g += vec2(-d.y, d.x) / l * w * 0.5 + d / l * exp(-l * 60.0) * uSwirl * 1.6; bend += w * 0.7; wet += smoothstep(0.014, 0.005, l) * uSwirl; }
     vec3 N = normalize(vec3(-(g.x * vWX.x - g.y * vWX.y), 1.0, -(g.x * vWX.y + g.y * vWX.x))), V = normalize(cameraPosition - vP); if (V.y < 0.0) discard; float e = max(0.0, dot(N, V)), f = 0.03 + 0.97 * pow(1.0 - e, 5.0); vec3 R = reflect(-V, N);
-    float deep = 1.0 - exp(-uDeep * 7.0), hi = pow(max(0.0, dot(R, normalize(vec3(0.35, 0.8, 0.5)))), 70.0) + pow(max(0.0, dot(R, normalize(vec3(-0.6, 0.55, 0.45)))), 90.0);
-    vec3 tint = vec3(0.5, 0.67, 0.7) * uLit; vec3 c = mix(tint, vec3(1.0, 1.04, 1.06) * uLit, clamp(bend * 0.8 + 0.25, 0.0, 1.0)); float a = 0.07 + deep * 0.34 + abs(bend) * 0.42; c = mix(c, roundIt(R), clamp(f / max(0.08, a), 0.0, 1.0) * 0.9); a = max(a, f); c += vec3(1.3) * hi * uLit; a += hi * 0.7;
-    c = mix(c, vec3(0.12, 0.15, 0.16) * uLit, clamp(wet, 0.0, 1.0) * 0.7); a = max(a, wet * 0.6); c = mix(c, vec3(0.94, 0.97, 0.98) * uLit, clamp(foam, 0.0, 1.0)); a = max(a, foam * 0.85);
-    gl_FragColor = vec4(c, clamp(a, 0.0, 0.95) * uFilm * smoothstep(1.0, 0.93, vRho));
+    float deep = 1.0 - exp(-uDeep * 11.0), hi = pow(max(0.0, dot(R, normalize(vec3(0.35, 0.8, 0.5)))), 70.0) + pow(max(0.0, dot(R, normalize(vec3(-0.6, 0.55, 0.45)))), 90.0);
+    hi *= 1.0 - 0.85 * uWet; vec3 tint = vec3(0.5, 0.67, 0.7) * uLit; vec3 c = mix(tint, vec3(1.0, 1.04, 1.06) * uLit, clamp(bend * 0.8 + 0.25, 0.0, 1.0)); float a = 0.08 + deep * 0.36 + abs(bend) * 0.42; c = mix(c, roundIt(R), clamp(f / max(0.08, a), 0.0, 1.0) * 0.9); a = max(a, f); c += vec3(1.3) * hi * uLit; a += hi * 0.7;
+    c = mix(c, vec3(0.12, 0.15, 0.16) * uLit, clamp(wet, 0.0, 1.0) * 0.7); a = max(a, wet * 0.6); c = mix(c, vec3(0.94, 0.97, 0.98) * uLit, clamp(foam, 0.0, 1.0)); a = max(a, foam * 0.85); if (uWet > 0.0) { float k = clamp(1.0 - a, 0.0, 1.0) * 0.42; c = c * (a / (a + k)); a += k; }      // (on the ground: it goes dark where it's wet)
+   
+    gl_FragColor = vec4(c, clamp(a, 0.0, 0.95) * uFilm * smoothstep(edge, edge - 0.07, vRho));
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }`;
 const lying = () => POOL || (POOL = new THREE.ShaderMaterial({ name: 'water in the sink', vertexShader: PV, fragmentShader: PF, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2,
-  uniforms: { uT: { value: 0 }, uDeep: { value: 0 }, uFilm: { value: 0 }, uSwirl: { value: 0 }, uWide: { value: 1 }, uLit: { value: 1 }, uN: { value: 2.2 }, uHalf: { value: new THREE.Vector2(0.2, 0.14) }, uPlug: { value: new THREE.Vector2() }, uHit: { value: [new THREE.Vector4(), new THREE.Vector4()] } } }));
+  uniforms: { uT: { value: 0 }, uDeep: { value: 0 }, uFilm: { value: 0 }, uSwirl: { value: 0 }, uWide: { value: 1 }, uWet: { value: 0 }, uLit: { value: 1 }, uN: { value: 2.2 }, uHalf: { value: new THREE.Vector2(0.2, 0.14) }, uPlug: { value: new THREE.Vector2() }, uHit: { value: [new THREE.Vector4(), new THREE.Vector4()] } } }));
 function disc() { const P = [0, 0, 0], I = [], R = [0.3, 0.6, 0.85, 1], N = 40; for (const r of R) for (let i = 0; i < N; i++) P.push(Math.cos(i / N * TAU) * r, Math.sin(i / N * TAU) * r, 0); for (let i = 0; i < N; i++) { const j = (i + 1) % N; I.push(0, 1 + j, 1 + i); for (let k = 0; k < R.length - 1; k++) { const a = 1 + k * N + i, b = 1 + k * N + j; I.push(a, b, a + N, b, b + N, a + N); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); g.setIndex(I); return g; }
 export class Pool {
-  constructor(scene, { lit = 1, n = 2.2 } = {}) {
+  constructor(scene, { lit = 1, n = 2.2, wet = 0 } = {}) {
     const g = DISC || (DISC = disc()); this.geo = new THREE.BufferGeometry(); this.geo.index = g.index; this.geo.setAttribute('position', g.attributes.position); this.geo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1); this.geo.boundingBox = new THREE.Box3(new THREE.Vector3(-1, -0.02, -1), new THREE.Vector3(1, 0.02, 1));
-    this.mat = lying().clone(); this.U = this.mat.uniforms; this.U.uLit.value = lit; this.U.uN.value = n; const o = this.mesh = new THREE.Mesh(this.geo, this.mat); o.name = 'water in the sink'; o.renderOrder = 4; o.visible = false; o.raycast = bare; o.userData.live = o.userData.details = true; scene.add(o); }
+    this.mat = lying().clone(); this.U = this.mat.uniforms; this.U.uLit.value = lit; this.U.uN.value = n; this.U.uWet.value = wet; const o = this.mesh = new THREE.Mesh(this.geo, this.mat); o.name = 'water in the sink'; o.renderOrder = 4; o.visible = false; o.raycast = bare; o.userData.live = o.userData.details = true; scene.add(o); }
   put(dt, x, y, z, ry, hx, hz, deep, film, swirl) { const U = this.U, o = this.mesh; o.visible = film > 0.01; U.uT.value = (U.uT.value + dt) % 600; if (!o.visible) return; o.position.set(x, y, z); o.rotation.y = ry; o.updateMatrixWorld(); U.uHalf.value.set(hx, hz); U.uDeep.value = deep; U.uFilm.value = film; U.uSwirl.value = swirl; U.uWide.value = Math.min(1, 0.25 + deep * 20); this.geo.boundingSphere.radius = Math.hypot(hx, hz) + 0.05; }
   hit(i, x, z, k, r) { this.U.uHit.value[i].set(x, z, k, r); }
   dispose() { this.mesh.removeFromParent(); this.geo.dispose(); this.mat.dispose(); }
