@@ -44,7 +44,7 @@ const TAPS = {
   'tk-basin': { into: 'tk-basin', out: [0, 0.502, 0.021], dir: [0, -1, 0.1], v: 0.85, r: 0.0066, air: 0.4, body: [[0, 0.46, -0.092], [0, 0.56, -0.092], [0, 0.53, 0.02]],
     H: [{ as: 'mix', box: box6(-0.0076, 0.5593, -0.0998, 0.0368, 0.5885, -0.0308), at: [0, 0.562, -0.0915], tip: [0.029, 0.586, -0.036], turn: [-0.886, 0, 0.463, 0.42], heat: [0, 1, 0, -0.6] }] },
   'sb-bath': { into: 'sb-bath', out: [-1.0575, 0.6443, -0.215], dir: [0.42, -1, 0.12], v: 1.15, r: 0.0098, air: 0.35, loud: 1.25, body: [[-1.2, 0.656, -0.3], [-1.2, 0.656, -0.215], [-1.055, 0.656, -0.215]],
-    H: [{ as: 'hot', box: box6(-1.2285, 0.652, -0.151, -1.1632, 0.6857, -0.119), at: [-1.2125, 0.66, -0.135], tip: [-1.168, 0.68, -0.135], turn: [0, 1, 0, -1.3] }, { as: 'cold', box: box6(-1.2285, 0.652, -0.311, -1.1632, 0.6857, -0.279), at: [-1.2125, 0.66, -0.295], tip: [-1.168, 0.68, -0.295], turn: [0, 1, 0, -1.3] }] },
+    H: [{ as: 'hot', box: box6(-1.2285, 0.652, -0.151, -1.1632, 0.6857, -0.119), at: [-1.2125, 0.66, -0.135], tip: [-1.168, 0.68, -0.135], turn: [0, 1, 0, -1.3] }, { as: 'cold', box: box6(-1.2285, 0.652, -0.311, -1.1632, 0.6857, -0.279), at: [-1.2125, 0.66, -0.295], tip: [-1.168, 0.68, -0.295], turn: [0, 1, 0, 1.3] }] },
   // (Nan's old bath has a pair of taps, each with its own spout. The cold one's over the corner of the rim, so it's thrown clear of it)
   'tk-bath': [[-0.9306, 'cold', 'the bath\'s cold tap', [0.536, -0.174, 0.826]], [-0.8306, 'hot', 'the bath\'s hot tap', [0.06, -0.5, 0.86]]].map(([x, as, name, dir]) => ({ name, kind: 'bath', into: 'tk-bath', round: [[0.15, 1.1, 0], [-0.85, 1.1, 0.5]], out: [x, 0.5872, -0.185], dir, v: 1.2, r: 0.0085, air: 0.12, loud: 1.2, body: [[x, 0.58, -0.275], [x, 0.655, -0.275], [x, 0.6, -0.19]],
     H: [{ as, twist: true, box: box6(x - 0.0294, 0.6564, -0.305, x + 0.0306, 0.671, -0.245), at: [x + 0.0006, 0.662, -0.275], tip: [x + 0.0006, 0.664, -0.25], turn: [0, 1, 0, 4.4] }] })),
@@ -167,8 +167,8 @@ export class Taps {
     let best = null, bd = max; for (const U of this.all) { if (U.away || ray.distanceSqToPoint(U.mid) > 0.36) continue; let hb = null, h1 = 1e9, d0 = 1e9;
       for (const H of U.H) { const al = _a.subVectors(H.w, ray.origin).dot(ray.direction), off = Math.sqrt(ray.distanceSqToPoint(H.w)); if (al > 0 && al < max && off < 0.03 + al * 0.016 && off < h1) { h1 = off; hb = H; d0 = al; } }
       if (!hb) { for (let i = 0; i + 1 < U.body.length; i++) if (ray.distanceSqToSegment(U.body[i], U.body[i + 1], _a) < 0.0011) { const al = _a.sub(ray.origin).dot(ray.direction); if (al > 0 && al < d0) d0 = al; } if (this.running(U) && ray.distanceSqToSegment(U.out, _c.copy(U.out).setY(U.out.y - U.drop), _a) < 0.0006 + (U.T.spread || 0) ** 2 * 0.6) { const al = _a.sub(ray.origin).dot(ray.direction); if (al > 0 && al < d0) d0 = al; } }
-      if (d0 < bd) { bd = d0; best = { U, H: hb, off: h1 }; } }
-    if (!best) return false; const L = this.o.loose && this.o.loose(); if (L && L.rayHit) { const h = L.rayHit(ray, bd); if (h && h.d < bd - (best.H && best.off < 0.02 ? 0.06 : 0.02)) return false; }      // (a bottle stood right by its lever: your finger's on the lever)
+      if (d0 < bd) { bd = d0; best = { U, H: hb }; } }
+    if (!best) return false; const L = this.o.loose && this.o.loose(); if (L && L.rayHit) { const h = L.rayHit(ray, bd); if (h && h.d < bd - 0.02) return false; }
     const { U } = best, can = this.g.player.canReach; if (can && !this.can(best.H || U.H[0], (p) => can(p))) return false; if (best.H) { this.press(best.H); return true; }
     // (the tap itself, not a handle: a mixer's lever; of two, whichever's on goes off, or the cold comes on)
     if (U.H.length === 1 || U.H[0].as === 'flow') this.press(U.H[0]); else if (this.running(U)) { this.off(U); this.squeak(U.H[0]); } else this.press(U.H.find(h => h.as === 'cold')); return true; }
