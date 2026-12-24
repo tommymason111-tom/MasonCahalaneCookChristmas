@@ -1,0 +1,4 @@
+C2 27s on charli
+C2 33s 0 charli idle d 1.65 head 1.71 dy 0.09   foodfight
+C2 36s 1 charli idle d 1.38 head 1.26 dy 0.11   foodfight
+C2 38s 2 charli walk d 1.11 head 1.14 dy 0.20  OUT 

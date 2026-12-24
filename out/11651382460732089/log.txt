@@ -1,0 +1,194 @@
+pgE 33s {"game":true,"hooked":true,"d":"1.15","button":false,"npc":[]}
+pgE 38s pic 0_ask
+pgE 38s card ["Who are you playing?","","Lisa","Nan","Charli","Karen","Paul","Michael","Sophie","Jimmy","Two of us, taking turns","Just knocking about"]
+pgE 39s pic 2_break
+pgE 45s pic 3_theirgo
+pgE 52s pic 4_yourgo
+pgE 70s pic 5_hand
+pgE 88s pic 7_over
+pgE 89s pic 8_ladder
+pgE 92s 0s TOAST Charli's on the way over. You break!
+0s    charli rest 15.40,1.80 want 7.30,10.00
+0s OBJ You break. Hit it hard!
+6s SHOT me first red potted - 
+6s TOAST Charli's go.
+6s   turn 1 shots 1 cols / left {"red":7,"yellow":7} win 
+7s OBJ Charli's go.
+7s charli SAYS Go on then! Which end do I hold? Joking.
+8s    charli walk 9.78,10.00 want 5.32,11.55
+12s    charli aim 5.32,11.55 want 5.32,11.55
+15s    charli stood 5.32,11.55 want 5.32,11.55
+17s SHOT charli first yellow potted yellow 
+17s TOAST Charli's yellows! So you're reds. Charli's go, still.
+17s   turn 1 shots 1 cols red/yellow left {"red":7,"yellow":6} win 
+19s OBJ Charli's go: yellows, 6 left.
+20s    charli walk 5.32,11.55 want 6.41,9.82
+23s    charli aim 6.41,9.82 want 6.41,9.82
+26s    charli stood 6.41,9.82 want 6.41,9.82
+29s SHOT charli first yellow potted - 
+29s TOAST Your go.
+29s   turn 0 shots 1 cols red/yellow left {"red":7,"yellow":6} win 
+29s    charli rest 6.41,9.82 want 6.41,9.82
+30s charli SAYS It was going in! It WAS!
+30s OBJ Your go. You're reds, 7 left.
+34s SHOT me first red potted red 
+34s TOAST Good pot! Another shot.
+34s   turn 0 shots 1 cols red/yellow left {"red":6,"yellow":6} win 
+35s OBJ Your go. You're reds, 6 left.
+39s SHOT me first red potted - 
+39s TOAST Charli's go.
+39s   turn 1 shots 1 cols red/yellow left {"red":6,"yellow":6} win 
+40s OBJ Charli's go: yellows, 6 left.
+41s    charli walk 7.27,10.00 want 5.67,11.62
+44s    charli aim 5.67,11.62 want 5.67,11.62
+47s    charli stood 5.67,11.62 want 5.67,11.62
+51s SHOT charli first yellow potted - 
+51s TOAST Your go.
+51s   turn 0 shots 1 cols red/yellow left {"red":6,"yellow":6} win 
+51s    charli rest 5.67,11.62 want 5.67,11.62
+51s charli SAYS The table moved. I felt it.
+52s OBJ Your go. You're reds, 6 left.
+56s SHOT me first red potted - 
+56s TOAST Charli's go.
+56s   turn 1 shots 1 cols red/yellow left {"red":6,"yellow":6} win 
+58s OBJ Charli's go: yellows, 6 left.
+58s    charli walk 5.08,12.27 want 4.50,10.75
+60s    charli aim 4.50,10.75 want 4.50,10.75
+64s    charli stood 4.50,10.75 want 4.50,10.75
+66s SHOT charli first yellow potted yellow 
+66s TOAST Charli pots one. Charli goes again.
+66s   turn 1 shots 1 cols red/yellow left {"red":6,"yellow":5} win 
+66s charli SAYS I am SO good at this.
+67s OBJ Charli's go: yellows, 5 left.
+67s    charli walk 4.50,10.75 want 6.26,9.65
+72s    charli aim 6.26,9.65 want 6.26,9.65
+75s    charli stood 6.26,9.65 want 6.26,9.65
+77s SHOT charli first yellow potted yellow 
+77s TOAST Charli pots one. Charli goes again.
+77s   turn 1 shots 1 cols red/yellow left {"red":6,"yellow":4} win 
+77s charli SAYS Oh my god, YES!
+78s OBJ Charli's go: yellows, 4 left.
+79s    charli walk 6.26,9.65 want 5.39,11.62
+82s    charli aim 5.39,11.62 want 5.39,11.62
+85s    charli stood 5.39,11.62 want 5.39,11.62
+88s SHOT charli first yellow potted - 
+88s TOAST Your go.
+88s   turn 0 shots 1 cols red/yellow left {"red":6,"yellow":4} win 
+88s    charli rest 5.39,11.62 want 5.39,11.62
+88s charli SAYS The table moved. I felt it.
+89s OBJ Your go. You're reds, 6 left.
+92s SHOT me first red potted red 
+92s TOAST Good pot! Another shot.
+92s   turn 0 shots 1 cols red/yellow left {"red":5,"yellow":4} win 
+93s OBJ Your go. You're reds, 5 left.
+96s SHOT me first red potted red 
+96s TOAST Good pot! Another shot.
+96s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+97s charli SAYS Okay, who taught you that?
+97s OBJ Your go. You're reds, 4 left.
+101s SHOT me first red potted - 
+101s TOAST Charli's go.
+101s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+102s OBJ Charli's go: yellows, 4 left.
+103s    charli walk 5.08,12.28 want 4.55,11.36
+104s    charli aim 4.59,11.38 want 4.55,11.36
+109s    charli stood 4.52,11.29 want 4.55,11.36
+112s SHOT charli first yellow potted - 
+112s TOAST Your go.
+112s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+113s OBJ Your go. You're reds, 4 left.
+117s SHOT me first red potted - 
+117s TOAST Charli's go.
+117s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+118s OBJ Charli's go: yellows, 4 left.
+128s SHOT charli first yellow potted yellow 
+128s TOAST Charli pots one. Charli goes again.
+128s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":3} win 
+128s charli SAYS Oh my god, YES!
+129s OBJ Charli's go: yellows, 3 left.
+138s SHOT charli first yellow potted - 
+138s TOAST Your go.
+138s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":3} win 
+139s OBJ Your go. You're reds, 4 left.
+144s SHOT me first red potted - 
+144s TOAST Charli's go.
+144s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":3} win 
+145s OBJ Charli's go: yellows, 3 left.
+154s SHOT charli first yellow potted - WHITE IN
+154s TOAST Foul! The white went in. You get two shots.
+154s   turn 0 shots 2 cols red/yellow left {"red":4,"yellow":3} win 
+154s charli SAYS Is that bad? That's bad, isn't it.
+156s OBJ Your go. You're reds, 4 left. Two shots. Move the white if you like: behind the line.
+156s white put down 0.17 -0.64
+161s SHOT me first red potted - 
+161s TOAST One more shot.
+161s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":3} win 
+161s OBJ Your go. You're reds, 4 left.
+163s SHOT me first red potted red 
+163s TOAST Good pot! Another shot.
+163s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":3} win 
+164s OBJ Your go. You're reds, 3 left.
+168s SHOT me first red potted red 
+168s TOAST Good pot! Another shot.
+168s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":3} win 
+168s charli SAYS Stop it, that was amazing!
+169s OBJ Your go. You're reds, 2 left.
+174s SHOT me first red potted - WHITE IN
+174s TOAST Foul! The white went in. Charli gets two shots.
+174s   turn 1 shots 2 cols red/yellow left {"red":2,"yellow":3} win 
+175s charli SAYS Two shots? Love that for me.
+176s OBJ Charli's go: yellows, 3 left. Two shots.
+187s SHOT charli first yellow potted - 
+187s TOAST Charli has one more shot.
+187s   turn 1 shots 1 cols red/yellow left {"red":2,"yellow":3} win 
+188s OBJ Charli's go: yellows, 3 left.
+197s SHOT charli first yellow potted yellow 
+197s TOAST Charli pots one. Charli goes again.
+197s   turn 1 shots 1 cols red/yellow left {"red":2,"yellow":2} win 
+198s OBJ Charli's go: yellows, 2 left.
+208s SHOT charli first yellow potted yellow 
+208s TOAST Charli pots one. Charli goes again.
+208s   turn 1 shots 1 cols red/yellow left {"red":2,"yellow":1} win 
+208s charli SAYS Oh my god, YES!
+209s OBJ Charli's go: yellows, 1 left.
+229s SHOT charli first yellow potted - WHITE IN
+229s TOAST Foul! The white went in. You get two shots.
+229s   turn 0 shots 2 cols red/yellow left {"red":2,"yellow":1} win 
+230s LONG them 19.5 stood
+230s charli SAYS Is that bad? That's bad, isn't it.
+231s OBJ Your go. You're reds, 2 left. Two shots. Move the white if you like: behind the line.
+232s white put down 0.28 -0.71
+235s SHOT me first red potted red 
+235s TOAST Good pot! Another shot.
+235s   turn 0 shots 2 cols red/yellow left {"red":1,"yellow":1} win 
+236s OBJ Your go. You're reds, 1 left. Two shots.
+243s SHOT me first red potted - 
+243s TOAST One more shot.
+243s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":1} win 
+244s OBJ Your go. You're reds, 1 left.
+247s SHOT me first red potted red 
+247s TOAST Just the black now! Pot it to win.
+247s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":1} win 
+248s OBJ Your go. Pot the black to win!
+255s SHOT me first  potted - 
+255s TOAST Foul! You didn't hit anything. Charli gets two shots.
+255s   turn 1 shots 2 cols red/yellow left {"red":0,"yellow":1} win 
+255s charli SAYS Two shots? Love that for me.
+257s OBJ Charli's go: yellows, 1 left. Two shots.
+265s SHOT charli first yellow potted - 
+265s TOAST Charli has one more shot.
+265s   turn 1 shots 1 cols red/yellow left {"red":0,"yellow":1} win 
+266s charli SAYS It was going in! It WAS!
+266s OBJ Charli's go: yellows, 1 left.
+276s SHOT charli first yellow potted - 
+276s TOAST Your go.
+276s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":1} win 
+278s OBJ Your go. Pot the black to win!
+280s SHOT me first black potted black 
+280s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":1} win 0
+280s TOAST You win! You potted the black. Get in!
+280s OBJ 
+281s charli SAYS I want it noted that I had fun.
+pgE 92s {"frames":1,"shots":34,"mine":18,"picked":true,"t":283.8333333333435,"inTable":3,"farOff":0.25,"longest":19.5,"slowest":107.6,"name":"charli","after":{"on":false,"leaving":0,"game":false,"turn":null,"shut":true,"obj":"","ladder":"{\"Tommy\":1}","skill":"{\"tommy\":{\"at\":0.94,\"n\":1}}","who":{"at":["8.0","-1.9"],"state":"idle","own":["room","personalityPose","walkMul"],"stick":false,"shot":false,"inside":true,"later":"6.46"}}}
+pgE 92s page errors 0
+pgE 92s no errors
