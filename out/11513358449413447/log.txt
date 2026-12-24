@@ -1,6 +1,0 @@
-vrT1 12s ready {"at":[-4.550000000000001,2.4499999999999957],"cast":"lisa,joan,tommy,karen,paul,michael,sophie,jimmy","sc":[-1.83,0.9532999999999999,-7.9],"wr":[-3.6378815473298407,0.045999999999999965,-2.1154232850307917]}
-vrT1 31s scan OK {"lit":["loose","Lisa's scanner"],"took":true,"kept":true,"count0":0,"along":0.034,"fistGap":0,"count":[["paul",2],["joan",2]],"pulses":9,"still":true,"sq":true,"gone":true,"hand":0,"lies":[-4.36,0.04,2.07],"beam":false,"took2":true,"fired2":1,"held2":true,"gone2":true,"ok":true} SAID ["LISA'S SCANNER! | Pull the trigger to see what somebody costs."]
-vrT1 50s wrap OK {"out":[["michael",14.7,false,"anim","walk",true],["joan",19.7,false,"anim","walk",true]],"lit":"loose","took":true,"stuck":"michael","active":false,"a":5.04,"on":["michael"],"presses":3,"two":["michael","joan"],"kept":true,"clear":[0,null,null,true,true,true,0,0,0],"ok":true} SAID ["WRAPPING PAPER! | Go round somebody with it, or pull the trigger."]
-vrT1 51s saved /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/bp/vm_t1.jpg
-vrT1 51s PROBLEMS 3 warning sharper: strips could not be checked
-   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
