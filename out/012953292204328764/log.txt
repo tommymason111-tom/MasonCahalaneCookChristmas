@@ -1,0 +1,3 @@
+mvr 22s console sharper: strips could not be checked
+mvr 37s up {"state":"here","ms":16211,"worst":31,"over40":0}
+mvr 38s 1optic ms 31 {"ui":2.2,"bar":7.2,"more":1.7,"pumps":6.5} {"rack":true,"held":"bar_w41","tap":null,"ty":null,"w":0,"full":0,"foam":0,"parts":"{}","card":"Hold it up under a bottle","live":1,"done":"","dose":""}
