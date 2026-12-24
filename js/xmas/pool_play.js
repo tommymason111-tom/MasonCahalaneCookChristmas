@@ -8,12 +8,12 @@
 //
 // Like a person, they go for the one they think they'll get, not always the best one; if there's nothing on they just try to hit one of theirs; and how straight they hit it is a wobble, not a
 // miss on purpose. So a poor player leaves you easy ones, and now and then pots a corker.
-export const WHITE = 15, BLACK = 7, SPEC = { a: 0.457, b: 0.9145, r: 0.0254, w: 0.0238, line: -(0.9145 - 0.366), slow: 0.32 };      // (half across, half along, a ball, the white, the line they break from; slow: how quickly a ball rolling along loses its speed)
+export const WHITE = 15, BLACK = 7, SPEC = { a: 0.457, b: 0.9145, r: 0.0254, w: 0.0238, line: -(0.9145 - 0.366), slow: 0.2 };      // (half across, half along, a ball, the white, the line they break from; slow: how quickly a ball rolling along loses its speed)
 const { a: A, b: B, r: R, w: W } = SPEC, G = R + W, MOUTHS = [-1, 1].flatMap(z => [-1, 1].map(x => [x * (A - 0.006), z * (B - 0.006), 0, 0.024])).concat([-1, 1].map(x => [x * (A + 0.012), 0, x, 0.021]));      // (x, z; a middle one: which way it faces; how much room there is either side of a ball going in)
 export const colour = (i) => (i === WHITE ? 'white' : i === BLACK ? 'black' : i < BLACK ? 'red' : 'yellow');
 const good = (on) => (i) => (on === 'any' ? i !== BLACK : colour(i) === on), gauss = (rng) => { let s = 0; for (let i = 0; i < 6; i++) s += rng(); return (s - 3) * 1.414; };
 // how sure of hand each is: how far out they are (radians), and how steady their speed is
-export const WOBBLE = (l) => ({ aim: 0.0155 * Math.pow(0.2, l), pace: 0.16 - 0.1 * l });
+export const WOBBLE = (l) => ({ aim: 0.034 * Math.pow(0.12, l), pace: 0.16 - 0.1 * l });
 
 // is there a ball in the way of one that wide going from one place to another? (skip: not that one)
 function clear(T, x0, z0, x1, z1, wide, skip) { const dx = x1 - x0, dz = z1 - z0, l2 = dx * dx + dz * dz || 1e-9; for (let i = 0; i < WHITE; i++) { if (i === skip || T.up[i] !== 2) continue; const px = T.x[i] - x0, pz = T.z[i] - z0, t = Math.max(0, Math.min(1, (px * dx + pz * dz) / l2)), ex = px - dx * t, ez = pz - dz * t; if (ex * ex + ez * ez < wide * wide) return false; } return true; }
@@ -21,8 +21,8 @@ function clear(T, x0, z0, x1, z1, wide, skip) { const dx = x1 - x0, dz = z1 - z0
 export function meets(T, x, z, nx, nz) { let l = Infinity; if (nx) l = Math.min(l, ((nx > 0 ? A - W : W - A) - x) / nx); if (nz) l = Math.min(l, ((nz > 0 ? B - W : W - B) - z) / nz); let best = null; for (let i = 0; i < WHITE; i++) { if (T.up[i] !== 2) continue; const px = T.x[i] - x, pz = T.z[i] - z, along = px * nx + pz * nz, off2 = px * px + pz * pz - along * along; if (along <= 0 || off2 >= G * G) continue; const d = along - Math.sqrt(G * G - off2); if (d < l) { l = d; best = i; } } return best === null ? null : { i: best, l: Math.max(0, l) }; }
 // can whoever's on `on` see any of theirs straight? (if not they're snookered)
 export function sees(T, on) { const x = T.x[WHITE], z = T.z[WHITE], ok = good(on); for (let i = 0; i < WHITE; i++) { if (T.up[i] !== 2 || !ok(i)) continue; const dx = T.x[i] - x, dz = T.z[i] - z, l = Math.hypot(dx, dz) || 1e-6; for (const o of [0, 0.7, -0.7]) { const px = dx - dz / l * o * G, pz = dz + dx / l * o * G, m = Math.hypot(px, pz), h = meets(T, x, z, px / m, pz / m); if (h && ok(h.i)) return true; } } return false; }
-// fast enough to go that far (rolling, with a bit of speed left over)
-const pace = (d, left = 0.35) => Math.sqrt(left * left + 2 * SPEC.slow * d);
+// how hard: a ball skids off, then rolls at five sevenths of the speed, then slows bit by bit. start: how fast to set one off to be doing v when it's gone d; reach that far with `left` to spare
+const SKID = 1.96, start = (v, d) => { const a = Math.sqrt(v * v + 2 * SKID * d); return 12 * a * a / (49 * SKID) >= d ? a : 1.4 * Math.sqrt(v * v + 2 * SPEC.slow * d); }, pace = (d, left = 0.5) => start(left, d);
 // the pots there are from where the white is: each with how much it can be out and still go in
 export function pots(T, on, reach) {
   const x = T.x[WHITE], z = T.z[WHITE], ok = good(on), L = [];
@@ -33,7 +33,7 @@ export function pots(T, on, reach) {
       const give = Math.atan(room * (face ? ox * face : 1) / Math.max(0.05, d2)) * G * cut / Math.max(0.05, d1);
       // where the white goes on to after: off along the side of it, bent forwards as it's rolling. Not down a hole, if it can be helped
       const s = Math.sqrt(Math.max(0, 1 - cut * cut)), tx = nx - ox * cut, tz = nz - oz * cut, tl = Math.hypot(tx, tz) || 1; let fx = nx * 0.286 + tx / tl * s * 0.714, fz = nz * 0.286 + tz / tl * s * 0.714; const fl = Math.hypot(fx, fz) || 1; fx /= fl; fz /= fl; let risk = 0; for (const [px, pz] of MOUTHS) { const ax = px - gx, az = pz - gz, al = ax * fx + az * fz; if (al > 0 && Math.abs(ax * fz - az * fx) < 0.045) risk = Math.max(risk, 1 - al / 2.2); }
-      const v2 = pace(d2) * 1.42 / 0.95, v = Math.min(4.2, Math.sqrt((v2 / Math.max(0.3, cut)) ** 2 + 2 * SPEC.slow * d1)); L.push({ nx, nz, v, ball: i, hole: h, give, awk, risk: s < 0.12 ? risk * 0.8 : risk * 0.55, straight: s < 0.2, d1, d2, cut }); } }
+      const v = Math.min(4.5, start(pace(d2) / (0.88 * Math.max(0.3, cut)), d1)); L.push({ nx, nz, v, ball: i, hole: h, give, awk, risk: s < 0.12 ? risk * 0.8 : risk * 0.55, straight: s < 0.2, d1, d2, cut }); } }
   return L;
 }
 // nothing on: just hit one of theirs, straight or off a cushion
@@ -47,6 +47,10 @@ function touches(T, on, reach) {
 // roughly how awkward a shot is to reach: how far it is from the white back to the table's edge
 export const nearly = (x, z, nx, nz) => { const e = Math.min(nx ? (0.61 + Math.sign(nx) * x) / Math.abs(nx) : 9, nz ? (1.0675 + Math.sign(nz) * z) / Math.abs(nz) : 9); return e < 0.98 ? Math.max(0, e - 0.6) * 0.3 : e < 1.3 ? 0.3 + (e - 0.98) * 3 : 9 + e; };
 
+// (a ball hit thinly is dragged a little off line by the white: anybody who plays knows to allow for it. T.look: the table's own sums for where one'd go)
+const _l = {}; export function allow(T, s) { if (!T.look || s.kind || s.ball == null) return; const [mx, mz] = MOUTHS[s.hole], bx = T.x[s.ball], bz = T.z[s.ball], want = Math.atan2(mx - bx, mz - bz); let a = Math.atan2(s.nx, s.nz); const off = (q) => { const L = T.look(Math.sin(q), Math.cos(q), s.v, s.spin, _l); if (L.hit !== s.ball) return null; const e = Math.atan2(L.ox, L.oz) - want; return Math.atan2(Math.sin(e), Math.cos(e)); };
+  let e = off(a); for (let i = 0; i < 4 && e !== null && Math.abs(e) > 0.002; i++) { const h = 0.0008, e1 = off(a + h); if (e1 === null || Math.abs(e1 - e) < 1e-6) break; const b = a - Math.max(-0.02, Math.min(0.02, e * h / (e1 - e))), eb = off(b); if (eb === null || Math.abs(eb) >= Math.abs(e)) break; a = b; e = eb; } s.nx = Math.sin(a); s.nz = Math.cos(a); }
+
 export function choose(T, { on = 'any', level = 0.5, hand = false, breaking = false, reach = nearly, kind = 1, rng = Math.random } = {}) {
   const w = WOBBLE(level), aim = w.aim * kind, put = (s, place = null) => { const a = gauss(rng) * aim, c = Math.cos(a), k = Math.sin(a), nx = s.nx * c - s.nz * k, nz = s.nx * k + s.nz * c; return { kind: s.kind || 'pot', ball: s.ball ?? null, hole: s.hole ?? null, odds: s.odds || 0, spin: s.spin || { side: 0, top: 0 }, v: Math.max(0.35, Math.min(6.5, s.v * (1 + gauss(rng) * w.pace))), nx, nz, place }; };
   if (breaking) { const x = (rng() - 0.5) * 0.16, z = SPEC.line - 0.02 - rng() * 0.03, hx = (rng() - 0.5) * 0.012, hz = B / 2 - 2 * (R * 1.7321), l = Math.hypot(hx - x, hz - z); return put({ nx: (hx - x) / l, nz: (hz - z) / l, v: 4.6 + level * 1.6, kind: 'break' }, [x, z]); }
@@ -54,7 +58,7 @@ export function choose(T, { on = 'any', level = 0.5, hand = false, breaking = fa
   const x0 = T.x[WHITE], z0 = T.z[WHITE], set = (p) => { T.x[WHITE] = p ? p[0] : x0; T.z[WHITE] = p ? p[1] : z0; }, where = hand ? Array.from({ length: 5 + Math.round(level * 9) }, () => [(rng() * 2 - 1) * (A - 0.1), SPEC.line - 0.015 - rng() * 0.24]).filter(([x, z]) => clear(T, x, z, x, z, G + 0.004, -1)) : [null]; if (!where.length) where.push([0.1, SPEC.line - 0.1]);
   let best = null, bs = -1, at = where[0];
   for (const p of where) { set(p); for (const s of pots(T, on, reach)) { if (s.awk >= 9) continue; s.odds = 1 - Math.exp(-Math.pow(s.give / (aim * 1.15), 1.35)); const sc = (s.odds * (1 - s.risk * 0.45) + 0.04 / (1 + s.d1 + s.d2)) * (1 - Math.min(0.6, s.awk * 0.5)) * (1 + (rng() - 0.5) * (0.7 - 0.6 * level)); if (sc > bs) { bs = sc; best = s; at = p; } } }
-  if (best && bs > 0.035) { set(null); best.spin = { side: 0, top: best.straight && best.d1 < 0.8 && level > 0.3 ? -0.45 : 0 }; return put(best, at); }
+  if (best && bs > 0.035) { set(at); best.spin = { side: 0, top: best.straight && best.d1 < 0.8 && level > 0.3 ? -0.45 : 0 }; allow(T, best); set(null); return put(best, at); }
   set(at); let t = null, ts = 1e9; for (const s of touches(T, on, reach)) { const q = s.bad + Math.min(6, s.awk) + rng() * 0.5; if (q < ts) { ts = q; t = s; } }
   // (can't see one any way at all: have a go at the nearest and hope)
   if (!t) { const ok = good(on); let d = 9; for (let i = 0; i < WHITE; i++) if (T.up[i] === 2 && ok(i)) { const dx = T.x[i] - T.x[WHITE], dz = T.z[i] - T.z[WHITE], l = Math.hypot(dx, dz) || 1e-6; if (l < d) { d = l; t = { nx: dx / l, nz: dz / l, v: 2.2, kind: 'touch', ball: i }; } } if (!t) t = { nx: 0, nz: 1, v: 1.5, kind: 'touch' }; }
