@@ -1,2 +1,0 @@
-nph 13s bmw ["Turn right","for Oakside","40 m",14]
-nph 20s PROBLEMS 1 warning sharper: strips could not be checked

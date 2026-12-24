@@ -1,5 +1,0 @@
-XBV 28s ready {"at":[0.14999999999999858,8.25],"cast":"lisa,joan,tommy,karen,paul,michael,sophie,jimmy","sc":[1.43,1.613,-4.6],"wr":[7.444193743586329,0.697,-3.7184176268659743]}
-XBV 35s scan OK {"lit":["loose","Lisa's scanner"],"took":true,"kept":true,"count0":0,"along":0.023,"fistGap":0,"count":[["paul",2],["joan",2]],"pulses":9,"still":true,"sq":true,"gone":true,"hand":0,"lies":[0.34,0.04,7.87],"beam":false,"took2":true,"fired2":1,"held2":true,"gone2":true,"ok":true} SAID ["LISA'S SCANNER! | Pull the trigger to see what somebody costs."]
-XBV 39s wrap NOT {"out":[["joan",19.7,false,"anim","walk",true]],"lit":"loose","took":true,"stuck":false,"active":true,"a":0,"on":[],"presses":3,"two":["joan"],"kept":true,"clear":[0,null,null,true,true,true,0,0,0],"ok":false} SAID ["WRAPPING PAPER! | Go round somebody with it, or pull the trigger."]
-XBV 39s PROBLEMS 3 warning sharper: strips could not be checked
-   wrap
