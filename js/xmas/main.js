@@ -641,7 +641,7 @@ function updateTouchUI() {
     const lh = loose && loose.held, pic = !!(lh && loose.isPicture(lh)), ted = !!(teddy && teddy.play.holding), holding = !!(held || lh || ted || (carrier && carrier.who)), B = document.body.classList;
     // the one GRAB button: dimmed until you're aiming at someone (or something) in reach; THROW while you're holding anything
     if (!B.contains('ui-grabmode')) B.add('ui-grabmode');
-    touch.setGrab(holding ? (ted ? 'PUT DOWN' : lh && lh.keepsake ? 'PLACE' : 'THROW') : 'GRAB', false); const gb = document.getElementById('btn-grab'), off = !holding && !aimTarget() && !(teddy && teddy.play.aimed(camera)); if (gb && gb.classList.contains('off') !== off) gb.classList.toggle('off', off);
+    touch.setGrab(holding ? (ted ? 'PUT DOWN' : lh && lh.keepsake ? 'PLACE' : lh && lh.use && lh.use(true) ? 'SCRUB' : 'THROW') : 'GRAB', false); const gb = document.getElementById('btn-grab'), off = !holding && !aimTarget() && !(teddy && teddy.play.aimed(camera)); if (gb && gb.classList.contains('off') !== off) gb.classList.toggle('off', off);
     touch.setZoomLabel(pic ? '🖼️ LOOK' : '🔍 ZOOM', pic ? '🖼️ LOWER' : '🔍 ZOOMED', pic ? !!loose.looking : zoom.goal > 1.05);
     if (lh) { document.getElementById('btn-throw')?.classList.remove('off'); if (!B.contains('ui-noeat')) B.add('ui-noeat'); if (B.contains('ui-nothrow')) B.remove('ui-nothrow'); touch.setSit(!!nearSeat(), player.seated); return; }
   }
