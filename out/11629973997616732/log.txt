@@ -25,3 +25,4 @@ find 17s clubhouse: pool, far [far] Float32Array 8489 in 0
 find 17s clubhouse: work, near [near] Float32Array 1771 in 0
 find 17s clubhouse: work, far [far] Float32Array 794 in 0
 find 17s clubhouse: under, near [near] Float32Array 7147 in 0
+find 22s PROBLEMS 1 warning sharper: strips could not be checked
