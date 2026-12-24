@@ -29,6 +29,7 @@ B.solids = B.solids.filter(s => { const dx = s.x - B.x, dz = s.z - B.z, a = Math
 export class Pool {
   constructor() { this.v = 0; this.dt = 0; this.wet = false; this.g = null; this.afloat = new Set(); this.rings = null; this.list = []; this.t = 0; this.stepT = 0; this.sank = new WeakSet(); this.level = WET; }
   // how high the water is (somebody can pull the plug: xmas/extras/plug.js). null: as it always is
+  keeps(x, z) { return this.level !== WET && this.near(x, z); }      // (the plug's out: what's lying on the tiles stays there till the water's back)
   fill(y = null) { this.level = y === null ? WET : clamp(y, DEEP, WET); this.lower(); }
   lower() { const g = this.g; if (!g) return; let w = this.sheet; if (!w || !w.parent || !w.parent.parent) w = this.sheet = g.scene.getObjectByName('park: pool water') || null; if (!w || w.position.y === this.level) return; w.position.y = this.level; w.visible = this.level > DEEP + 0.012; w.updateMatrix(); w.matrixWorld.multiplyMatrices(w.parent.matrixWorld, w.matrix); }
   local(x, z) { x -= B.x; z -= B.z; _l[0] = x * C - z * N; _l[1] = x * N + z * C; return _l; }
@@ -61,11 +62,17 @@ export class Pool {
       this.afloat.add(it); it.remoteOwner = 'pool'; it.resting = false; it.thrownByPlayer = false; it.top = null; it.vel.y *= 0.35; it.vel.x *= 0.4; it.vel.z *= 0.4; it._bob = Math.random() * 6; }
     for (const it of this.afloat) this.float(it, dt);
     // whoever's been flung in: up they come (it's water, not the floor, that holds them), over to the nearest side as they float, and out
-    for (const c of (g.npc && g.npc.all && g.npc.all.length ? g.npc.all : g.cast) || []) { const r = c.rag, S = this.sank; if (!r || !r.list) continue; const o = r.root, inn = this.near(o.x, o.z, 0.02); if (r.mode !== 'ragdoll') { if (S.has(c)) { S.delete(c); this.solid(r, true); } if (inn && !c.netDriven) { const [a, b] = this.local(o.x, o.z); this.out(a, b, _v); const q = Math.min(1, 1.7 * dt); o.x += _v.x * q; o.z += _v.z * q; } continue; }
+    for (const c of (g.npc && g.npc.all && g.npc.all.length ? g.npc.all : g.cast) || []) { const r = c.rag, S = this.sank; if (!r || !r.list) continue; const o = r.root, inn = this.near(o.x, o.z, 0.02); if (r.mode !== 'ragdoll') { if (S.has(c)) { S.delete(c); this.solid(r, true); } if (!c.netDriven) this.skirt(c, o, dt); continue; }
       const top = Math.max(WL, DEEP + 0.2); let under = false; for (const pt of r.list) { const b = pt.body, q = b.position; if (q.y > WET + 0.3 || !this.near(q.x, q.z, -0.05)) continue; under = true; const k = clamp((top + 0.04 - q.y) / 0.22, 0, 1), v = b.velocity; if (!k) continue; v.y += 14 * k * dt; const [la, lb] = this.local(q.x, q.z); this.out(la, lb, _v); v.x += _v.x * 1.6 * k * dt; v.z += _v.z * 1.6 * k * dt; const s = Math.exp(-dt * 1.6 * k); v.x *= s; v.y *= Math.exp(-dt * 3.2 * k); v.z *= s; b.angularVelocity.scale(s, b.angularVelocity); }
       if (under !== S.has(c)) { if (under) { S.add(c); this.splash(o.x, o.z, 1); } else S.delete(c); this.solid(r, !under); } }
     this.ripple(dt);
   }
+  // somebody on their feet who's walked up to the edge (their place is over the other side): round it they go, along the side and past the corner, never in and straight out again
+  skirt(c, o, dt) {
+    const m = 0.46, [a, b] = this.local(o.x, o.z), da = HX + m - Math.abs(a), db = HZ + m - Math.abs(b); if (da <= 0 || db <= 0) { if (c._skirt && (da < -0.5 || db < -0.5)) c._skirt = 0; return; } const T = c.walkGoal || c.home, side = da < db; this.out(a, b, _v); let q = Math.min(Math.min(da, db), 1.7 * dt); o.x += _v.x * q; o.z += _v.z * q;
+    if (Math.min(da, db) > m + 0.1 || !T) return; const [ta, tb] = this.local(T.x, T.z), go = side ? tb - b : ta - a, over = side ? ta * a < 0 || Math.abs(ta) < HX : tb * b < 0 || Math.abs(tb) < HZ; if (!over) { c._skirt = 0; return; }      // (theirs is on this side already)
+    if (!c._skirt || c._skirtS !== side) { c._skirtS = side; const h = side ? tb : ta, e = side ? HZ : HX, me = side ? b : a; c._skirt = Math.abs(h) > e ? Math.sign(go) : Math.sign(me + h) || 1; }      // (whichever way round's the shorter)
+    q = c._skirt * 1.1 * dt; if (side) { o.x += N * q; o.z += C * q; } else { o.x += C * q; o.z -= N * q; } }
   // which way the nearest side is
   out(a, b, v) { const da = HX - Math.abs(a), db = HZ - Math.abs(b); if (da < db) { const q = a < 0 ? -1 : 1; v.set(q * C, 0, -q * N); } else { const q = b < 0 ? -1 : 1; v.set(q * N, 0, q * C); } return v; }
   solid(r, on) { for (const pt of r.list) { const b = pt.body; b.collisionFilterMask = on ? b.collisionFilterMask | GROUP.STATIC : b.collisionFilterMask & ~GROUP.STATIC; } }
