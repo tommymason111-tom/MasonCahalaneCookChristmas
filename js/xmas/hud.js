@@ -59,7 +59,7 @@ export class Hud {
   placeToast() { const t = $('#hud-toast'); if (t.classList.contains('on')) this.clearOf(t, $('#xpop.on')); }
   // (t moved down below any of them it'd be over. also: one more to keep clear of: a toast goes under a surprise's pop-up, extras/popup.js)
   clearOf(t, also) { t.style.top = ''; const r0 = t.getBoundingClientRect(); let top = r0.top;
-    for (const el of [$('#hud-top'), $('#hud-hangry'), $('#hud-board'), $('#nh-gps'), $('#nh-want.on'), $('#nh-dzb'), $('#satnav'), also]) { if (!el || el.hidden || !el.getClientRects().length) continue; const r = el.getBoundingClientRect(); if (r.height && r.left < r0.right && r.right > r0.left && r.bottom + 8 > top && r.top < top + r0.height) top = r.bottom + 8; }
+    for (const el of [$('#hud-top'), $('#hud-hangry'), $('#hud-board'), $('#nh-gps'), $('#nh-want.on'), $('#nh-dzb'), $('#satnav'), $('#hint.on'), also]) { if (!el || el.hidden || !el.getClientRects().length) continue; const r = el.getBoundingClientRect(); if (r.height && r.left < r0.right && r.right > r0.left && r.bottom + 8 > top && r.top < top + r0.height) top = r.bottom + 8; }
     if (top !== r0.top) t.style.top = Math.round(top) + 'px'; }
   // the lowest edge of the words along the top, as the view counts it (1 the top, -1 the bottom): the big words in the world keep under it (fx.js). null in the headset.
   // (measured at most every third of a second: only when a word pops up)
