@@ -1,2 +1,0 @@
-mc-quest-sandybay-4 52s FAILED page.evaluate: Target crashed 
-mc-quest-sandybay-4 52s PROBLEMS 1 CRASH
