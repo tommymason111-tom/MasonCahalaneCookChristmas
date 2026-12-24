@@ -1,0 +1,7 @@
+# average colours at matching spots, photo against mine (1000-wide pixels)
+import sys, numpy as np; from PIL import Image
+S='/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad'
+P=dict(bar=dict(pierA=(95,150),pierAlow=(60,240),pierB=(560,190),beam=(280,55),beamR=(760,175),soffit=(330,95),ceil=(620,30),ceilR=(930,75),north=(880,270),northLamp=(925,235),tvwall=(690,310),boxA=(100,430),boxB=(585,420),oak=(400,332),stool=(262,385),stool2=(400,370),tableSun=(520,540),tableDim=(330,500),tableL=(200,490),chairRail=(730,415),rail3=(880,398),cushion=(910,528),floor=(230,620),slats=(420,185),unit=(300,300),cushFront=(700,640),counterC=(850,355)),
+ bingo=dict(farwall=(200,200),farL=(30,130),wallR=(600,60),ceilTop=(200,20),beam=(300,60),board=(480,470),pimms=(430,480),blue=(850,40),bar=(700,560),barFar=(180,340),barMid=(350,390),rail=(300,560),railFar=(100,390),edge=(420,520),blueside=(170,480),counter=(700,350),bucket=(940,300),column=(700,320)))
+w,src=sys.argv[1:3]; a=np.asarray(Image.open(f'{S}/photos/club_{w}.webp').convert('RGB').resize((1000,667),Image.LANCZOS)).astype(float); b=np.asarray(Image.open(src).convert('RGB').resize((1000,667),Image.LANCZOS)).astype(float)
+for n,(x,y) in P[w].items(): A=a[y-5:y+6,x-5:x+6].mean((0,1)).round().astype(int); B=b[y-5:y+6,x-5:x+6].mean((0,1)).round().astype(int); print(f'{n:10} photo {A}  mine {B}  diff {B-A}')

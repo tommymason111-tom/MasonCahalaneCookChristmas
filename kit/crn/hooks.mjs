@@ -1,0 +1,4 @@
+import { pathToFileURL, fileURLToPath } from 'node:url'; import fs from 'node:fs';
+const L = '/tmp/claude-0/-home-user/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/libs/';
+export async function resolve(s, c, n) { if (s === 'three') return { url: pathToFileURL(L + 'three-0.170.0/package/build/three.module.js').href, shortCircuit: true }; if (s.startsWith('three/addons/')) return { url: pathToFileURL(L + 'three-0.170.0/package/examples/jsm/' + s.slice(13)).href, shortCircuit: true }; if (s === 'cannon-es') return { url: pathToFileURL(L + 'cannon-es-0.20.0/package/dist/cannon-es.js').href, shortCircuit: true }; return n(s, c); }
+export async function load(u, c, n) { if (u.startsWith('file:') && u.split('?')[0].endsWith('.js')) { let src = fs.readFileSync(fileURLToPath(u.split('?')[0]), 'utf8'); if (u.includes('/js/levels/park.js')) src += '\nexport { Square, unsqueeze, ALL, K };'; return { format: 'module', source: src, shortCircuit: true }; } return n(u, c); }

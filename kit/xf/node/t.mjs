@@ -1,0 +1,2 @@
+import * as THREE from 'three'; import { lost, plate } from './shapes.mjs';
+const G = lost(); let n = 0; for (const [o, r] of G.userData.each) { const b = new THREE.Box3().setFromObject(o), s = b.getSize(new THREE.Vector3()); console.log(o.name || '-', r, s.toArray().map(v => (v * 1000).toFixed(1)).join(' x '), 'low', (b.min.y * 1000).toFixed(2), 'centre', ((b.min.x + b.max.x) / 2 * 1000).toFixed(1), o.geometry.attributes.position.count / 3 + ' tris'); } plate();
