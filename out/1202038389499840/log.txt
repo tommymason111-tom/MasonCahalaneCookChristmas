@@ -1,0 +1,7 @@
+MZ 11s kind 3 joan: down: 22.7mm@3 44, 22.4mm@15 skirt5_4, 20.4mm@17 skirt3_4 | sat: 7.4mm@153 33, 7.2mm@152 33, 6.8mm@154 33 | up: 45.7mm@1 skirt5_1, 41.1mm@72 ankleL2, 40.5mm@94 toesL
+MZ 13s kind 3 karen: down: 58.7mm@3 16, 43.6mm@12 skirt10_0, 37.4mm@13 skirt10_0 | sat: 3.3mm@189 2, 1.5mm@64 2, 1.4mm@143 2 | up: 101.2mm@54 toesR, 79.1mm@49 toesR, 78.4mm@124 toesR
+MZ 15s kind 3 jimmy: down: 17.3mm@3 toesL, 13.2mm@28 2, 10.8mm@4 thighRollR | sat: 2.7mm@294 2, 2.0mm@52 2, 2.0mm@255 2 | up: 83.7mm@69 44, 82.2mm@102 toesL, 75.1mm@70 44
+MZ 16s kind 7 joan: down: 28.1mm@3 skirt4_3, 26.5mm@25 skirt4_3, 26.4mm@24 skirt4_3 | sat: 3.2mm@69 2, 2.6mm@130 2, 1.9mm@289 2 | up: 78.5mm@41 kneeL2, 50.0mm@40 skirt3_3, 47.7mm@42 kneeL2
+MZ 17s kind 7 karen: down: 42.7mm@13 skirt10_0, 31.7mm@15 skirt0_0, 25.5mm@14 skirt10_0 | sat: 7.2mm@259 33, 6.9mm@258 36, 6.8mm@260 33 | up: 81.8mm@42 patellaL, 74.4mm@149 toesL, 70.6mm@150 toesL
+MZ 19s kind 7 jimmy: down: 16.4mm@3 uArmTwistR1, 13.4mm@23 2, 10.0mm@39 33 | sat: 10.3mm@40 33, 10.3mm@41 33, 9.9mm@42 33 | up: 84.0mm@44 kneeL3, 62.7mm@118 44, 60.5mm@119 44
+MZ 19s PROBLEMS 1 warning sharper: strips could not be checked
