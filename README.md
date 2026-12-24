@@ -88,11 +88,24 @@ The floors, walls, brick, paving and grass are seamless pictures made the same w
 map cut into squares that load as you come near, are in `assets/park/` (`js/levels/park.js`, `park_homes.js`, `park_builds.js`,
 `parkmap.js`; made by `tools/parkmap/` and `tools/things/`).
 
+## The clubhouse, and things that work by hand
+
+At Sandy Bay you can walk into the clubhouse, where the regulars are. Point and press in the headset (or use your hands), tap on
+a phone or computer. `js/xmas/club_things.js` holds the list and `js/levels/clubin.js` builds the room.
+
+- **Pool**: a whole game against one of the family, a regular or whoever's next to you, with fouls, turns and a winner
+  (`pool*.js`).
+- **The bar**: pull a pint, or make a drink from the menu a step at a time (`bar*.js`).
+- **Darts, the tellies, the chairs, the doors, the lights, the jukebox and the fan heater** (`club_*.js`). The jukebox's songs are
+  all long out of copyright and played by the game itself: there are no recordings.
+- **Taps** run in both houses as well as behind the bar (`taps*.js`).
+
 ## The cars
 
 Nan's Captur, Karen's EcoSport, Jimmy's Juke and Paul's BMW 630d GT are parked outside both houses and can be driven in Free Roam (`js/xmas/drive.js`):
 walk up to one and press DRIVE (headset: A or X by the door). Forward to go, back to stop and reverse, sideways to steer, and the
-same button gets you out. The car stops for people.
+same button gets you out. The sat nav takes you to Nan's or the clubhouse. Knock into
+things and they move. The car stops for people, and goes straight through Teddy.
 
 ## Code map
 
