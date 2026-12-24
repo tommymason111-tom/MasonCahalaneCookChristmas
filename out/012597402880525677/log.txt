@@ -1,0 +1,3 @@
+hp3 6s before: hand in the house? 0, hand ready false
+hp3 21s in: Group < Group < PerspectiveCamera < Group < Scene
+hp3 21s PROBLEMS 1 warning sharper: strips could not be checked
