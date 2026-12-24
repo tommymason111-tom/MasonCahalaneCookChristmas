@@ -27,7 +27,7 @@ export function seatInfo(room, x, z, yaw) {
   if (best) for (let d = 0.02; d < 0.8; d += 0.02) { const px = x + fx * d, pz = z + fz * d; let inside = false;
     for (const b of nearBlockers(room, px, pz)) if (px > b.x0 && px < b.x1 && pz > b.z0 && pz < b.z1 && (b.y1 == null || (b.y1 > h - 0.2 && b.y1 < h + 0.9))) { inside = true; break; }
     if (!inside) { front = d; break; } }
-  return { h, table, seat: best, front };
+  return { h, table, seat: best, front: best && best.edge || front, edge: best && best.edge || 0 };
 }
 
 // the legs (and hips) for sitting on a seat of height h: returns the bob (hip height) and how far back the hips sit
@@ -38,8 +38,8 @@ export function sitLegs(c, info, t) {
   const footY = 0.055 * k, out = 0.07;
   // the thighs slope down a little to the knee (more for short legs, to get the feet to the floor; a kid's can't), and
   // the hips sit up by enough that the thigh rests ON the seat along its length, not just at the back
-  const sinD = r.height < 1.4 ? 0.06 : Math.min(0.3, Math.max(0.05, (info.h + thick - shinLen - footY) / (0.7 * thighLen)));
-  const hipY = info.h + thick + 0.3 * thighLen * sinD;
+  const sinD = info.edge ? 0.07 : r.height < 1.4 ? 0.06 : Math.min(0.3, Math.max(0.05, (info.h + thick - shinLen - footY) / (0.7 * thighLen)));
+  const hipY = info.h + thick + (info.edge ? 0.85 : 0.3) * thighLen * sinD;      // (a seat that says just where its cushion stops (edge): along the top of it all the way to the front, nothing sinking in)
   const drop = sinD / Math.sqrt(1 - sinD * sinD), n = Math.hypot(out, drop, 1);
   const kneeY = hipY - thighLen * drop / n;
   const need = kneeY - footY;
@@ -52,7 +52,7 @@ export function sitLegs(c, info, t) {
   // (sat right back in it: a sofa or an armchair (nothing in front) deeper than a dining chair, the back of the hips against the backrest)
   let back = (info.table ? -0.045 : -0.1) * k - (P.pelvis.def.center.z || 0);
   // (knees past the seat's front edge: sat further forward if they wouldn't be, up to 18 cm)
-  if (info.front) { const kneeZ = (ul.a.z || 0) + back + thighLen / n; if (kneeZ < info.front + 0.06 * k) back += Math.min(0.04, info.front + 0.06 * k - kneeZ); }
+  if (info.front) { const kneeZ = (ul.a.z || 0) + back + thighLen / n; if (kneeZ < info.front + (info.edge ? 0.075 : 0.06) * k) back += Math.min(info.edge ? 0.2 : 0.04, info.front + (info.edge ? 0.075 : 0.06) * k - kneeZ); }
   return { bob: hipY - ul.a.y - 0.02, back };      // (sat back in the seat; a model whose hips aren't over its feet is put right)
 }
 
