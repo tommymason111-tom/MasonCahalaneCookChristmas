@@ -26,3 +26,5 @@ raw20 881s 12 sandybay geo 527 tex 351 prog 267 heap 71.7 left from before 0 (fo
 raw20 881s    weighs (MB): browser 280, zygote 136, gpu-process 2726, utility 346, renderer 2432, free 10317
 raw20 962s 13 tewkes geo 577 tex 340 prog 261 heap 68.9 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 226 + 4)
 raw20 962s    weighs (MB): browser 278, zygote 136, gpu-process 2306, utility 345, renderer 2307, free 10895
+raw20 1028s 14 sandybay geo 531 tex 350 prog 267 heap 71.7 left from before 0 (forgotten 0), pictures 0 surfaces 0 (all noted: 235 + 5)
+raw20 1028s    weighs (MB): browser 280, zygote 136, gpu-process 2725, utility 347, renderer 2444, free 10300
