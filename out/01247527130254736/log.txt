@@ -1,7 +1,0 @@
-yit 13s tommy roam: worked out here, 3332 ms, 0 shapes, key fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
-yit 25s karen hangry: worked out here, 4009 ms, 0 shapes, key fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
-yit 36s joan roam: worked out here, 3250 ms, 0 shapes, key fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
-yit 47s jimmy fling: worked out here, 3208 ms, 0 shapes, key fin|map tewkes fling|165.1jb2b8e1ga78fs|a900865828.6b399e5c37.d07e221164
-yit 57s lisa fling: worked out here, 3251 ms, 0 shapes, key fin|map tewkes fling|165.1jb2b8e1ga78fs|a900865828.6b399e5c37.d07e221164
-yit 57s the key is the same every time
-yit 57s PROBLEMS 1 warning sharper: strips could not be checked

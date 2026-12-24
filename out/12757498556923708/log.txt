@@ -1,0 +1,52 @@
+nv_r_drt 42s cars captur 5.00,3.52 0.00 into 0.00 blocks 1 | ecosport -3.96,9.97 1.57 into 0.00 blocks 1 | juke 10.34,9.97 1.57 into 0.00 blocks 1 | bmw -9.41,9.97 1.57 into 0.00 blocks 1
+nv_r_drt 42s captur stood at 3.56 3.32 by captur button DRIVE
+nv_r_drt 42s   in true eye 4.64 1.26 3.31 blockers -1
+nv_r_drt 42s   ahead 2s at 5.00,12.47 facing 0.00 v 8.80 into 0.00
+nv_r_drt 42s   ahead+right 3s at 0.64,21.39 facing -0.83 v 1.91 into 0.02
+nv_r_drt 42s   ahead 6s at -11.61,23.45 facing -1.51 v 0.15 into 0.01
+nv_r_drt 42s   back+left 3s at -10.67,27.78 facing 1.56 v -3.60 into 0.02
+nv_r_drt 42s   ahead+right 5s at -10.60,31.67 facing -0.40 v 0.05 into 0.02
+nv_r_drt 42s   ahead 8s at -11.84,31.68 facing -0.43 v 0.21 into 0.01
+nv_r_drt 42s   left hand down 6s at -11.65,31.81 facing 0.06 v 0.13 into 0.02
+nv_r_drt 42s   let go 3s at -11.65,31.81 facing 0.06 v 0.00 into 0.00
+nv_r_drt 42s   out true at 3.56 1.57 3.32 car 5.00 3.52 from 5.00 3.52 blockers -4 colliders 0 bodies 0 free cells 0
+nv_r_drt 42s   can walk after 2.88 m
+nv_r_drt 42s ecosport stood at -4.16 11.49 by ecosport button DRIVE
+nv_r_drt 42s   in true eye -4.20 1.31 10.32 blockers -5
+nv_r_drt 42s   ahead 2s at 4.99,9.97 facing 1.57 v 8.80 into 0.00
+nv_r_drt 42s   ahead+right 3s at 10.45,17.40 facing -0.15 v 0.16 into 0.02
+nv_r_drt 42s   ahead 6s at 9.45,21.52 facing 0.03 v 0.06 into 0.02
+nv_r_drt 42s   back+left 3s at 14.76,20.57 facing 2.48 v -2.65 into 0.00
+nv_r_drt 42s   ahead+right 5s at 25.24,31.82 facing -0.22 v 0.06 into 0.02
+nv_r_drt 42s   ahead 8s at 24.60,31.86 facing -0.15 v 0.24 into 0.02
+nv_r_drt 42s   left hand down 6s at 25.32,31.81 facing 0.27 v 0.20 into 0.02
+nv_r_drt 42s   let go 3s at 25.33,31.81 facing 0.27 v 0.00 into 0.01
+nv_r_drt 42s   out true at -4.16 1.57 11.40 car -3.96 9.97 from -3.96 9.97 blockers -6 colliders 46 bodies 0 free cells 35
+nv_r_drt 42s   can walk after 2.88 m
+nv_r_drt 42s juke stood at 14.04 12.11 by juke button DRIVE
+nv_r_drt 42s   in true eye 14.11 1.28 11.04 blockers -10
+nv_r_drt 42s   ahead 2s at 23.14,12.13 facing 1.42 v 8.29 into 0.01
+nv_r_drt 42s   ahead+right 3s at 44.24,31.59 facing 0.21 v 0.44 into 0.02
+nv_r_drt 42s   ahead 6s at 44.58,31.80 facing 0.10 v 0.21 into 0.02
+nv_r_drt 42s   back+left 3s at 49.72,30.37 facing 2.57 v -3.60 into 0.00
+nv_r_drt 42s   ahead+right 5s at 56.16,31.68 facing 0.38 v 0.06 into 0.02
+nv_r_drt 42s   ahead 8s at 56.83,31.69 facing 0.34 v 0.19 into 0.02
+nv_r_drt 42s   left hand down 6s at 56.24,31.86 facing 0.80 v 0.20 into 0.02
+nv_r_drt 42s   let go 3s at 56.25,31.86 facing 0.80 v 0.00 into 0.01
+nv_r_drt 42s   out true at 10.14 1.57 11.42 car 10.34 9.97 from 14.39 10.72 blockers -6 colliders 0 bodies 0 free cells 0
+nv_r_drt 42s   can walk after 2.88 m
+nv_r_drt 42s bmw stood at -9.51 11.47 by bmw button DRIVE
+nv_r_drt 42s   in true eye -9.56 1.24 10.34 blockers -7
+nv_r_drt 42s   ahead 2s at -5.58,9.97 facing 1.57 v 2.99 into 0.02
+nv_r_drt 42s   ahead+right 3s at -1.12,20.63 facing -0.06 v 1.61 into 0.02
+nv_r_drt 42s   ahead 6s at -1.42,20.94 facing -0.03 v 0.09 into 0.02
+nv_r_drt 42s   back+left 3s at 3.98,19.73 facing 2.52 v -3.60 into 0.00
+nv_r_drt 42s   ahead+right 5s at 9.03,21.12 facing 0.35 v 0.00 into 0.02
+nv_r_drt 42s   ahead 8s at 9.00,21.14 facing 0.33 v 0.15 into 0.01
+nv_r_drt 42s   left hand down 6s at 9.63,20.94 facing 0.68 v 0.36 into 0.02
+nv_r_drt 42s   let go 3s at 9.62,20.94 facing 0.69 v 0.00 into 0.01
+nv_r_drt 42s   out true at -9.61 1.57 11.47 car -9.41 9.97 from -9.41 9.97 blockers -7 colliders 0 bodies 0 free cells 0
+nv_r_drt 42s   can walk after 2.88 m
+nv_r_drt 42s random 2.5 min: drove 364.00 m, worst into 0.02 longest still 0.13 s, ended -66.98 11.11
+nv_r_drt 42s out true 3.56 3.32
+nv_r_drt 42s no errors
