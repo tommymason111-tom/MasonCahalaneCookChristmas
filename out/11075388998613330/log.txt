@@ -1,0 +1,18 @@
+pc_sb 14s in
+pc_sb 14s homes [[["nantub","4.50","1.210","-3.40","1.253"],["selectbox","6.32","1.100","-1.14","1.145"],["celebtub","6.59","1.100","-1.00","1.148"]],[["selectbox","2.52,1.54,1.33",true],["qstreet","2.58,1.45,0.67",true],["qstreet","4.46,1.32,-3.4",true],["qstreet","4.55,1.32,-3.4",true],["nantub","4.5,1.25,-3.4",true],["selectbox","6.32,1.14,-1.14",true],["celebtub","6.59,1.15,-1",true]]]
+pc_sb 14s at ["celebtub","1.41"] {"btn":"OPEN","off":false,"hidden":false,"held":null,"arm":null,"open":[],"lids":0,"bits":0,"toast":[]}
+pc_sb 22s pic celebtub_shut
+pc_sb 22s  E {"btn":"TAKE ONE","off":false,"hidden":false,"held":null,"arm":null,"open":["celebtub:39"],"lids":1,"bits":0,"toast":[]}
+pc_sb 25s pic celebtub_pop
+pc_sb 25s  E {"btn":"EAT","off":false,"hidden":false,"held":"celebration","arm":null,"open":["celebtub:38"],"lids":1,"bits":0,"toast":[]}
+pc_sb 28s pic celebtub_one
+pc_sb 29s  E (eat) {"btn":"TAKE ONE","off":false,"hidden":false,"held":null,"arm":null,"open":["celebtub:38"],"lids":1,"bits":1,"toast":[]}
+pc_sb 30s at ["nantub","1.27"] {"btn":"OPEN","off":false,"hidden":false,"held":null,"arm":null,"open":["celebtub:38"],"lids":1,"bits":1,"toast":[]}
+pc_sb 34s pic nantub_shut
+pc_sb 34s  E {"btn":"TAKE ONE","off":false,"hidden":false,"held":null,"arm":null,"open":["celebtub:38","nantub:95"],"lids":2,"bits":1,"toast":[]}
+pc_sb 36s pic nantub_pop
+pc_sb 37s  E {"btn":"EAT","off":false,"hidden":false,"held":"qstreet","arm":null,"open":["celebtub:38","nantub:94"],"lids":2,"bits":1,"toast":[]}
+pc_sb 39s pic nantub_one
+pc_sb 40s  E (eat) {"btn":"TAKE ONE","off":false,"hidden":false,"held":null,"arm":null,"open":["celebtub:38","nantub:94"],"lids":2,"bits":2,"toast":[]}
+pc_sb 40s heroes ["selectbox","1.41"]
+pc_sb 40s  held {"btn":"OPEN","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["celebtub:38","nantub:94"],"lids":2,"bits":1,"toast":["E (or click the tub) to open it"]}
