@@ -12,3 +12,5 @@ cartaps 57s glove box, upright [["hud-pause","330,10,378,58","❚❚"],["btn-eat
 cartaps 57s tap in 269,427
 cartaps 58s ok a tap on the pistol takes it
 cartaps 59s ok and looks back
+cartaps 63s taken, upright [["hud-pause","330,10,378,58","❚❚"],["btn-eat","290,622,366,698","HORN"],["btn-sit","206,622,282,698","GET OUT"],["btn-fire","270,708,366,804","FIRE"],["btn-swap","182,746,258,822","SWAP"],["btn-away","182,570,282,614","PUT AWAY"]]
+cartaps 64s by pc-car-1
