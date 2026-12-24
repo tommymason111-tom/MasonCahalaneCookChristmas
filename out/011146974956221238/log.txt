@@ -1,6 +1,0 @@
-SWR 20s swing seats -0.83,-16.69 h0.452 | -0.83,-16.03 h0.452 | -0.83,-15.37 h0.452
-SWR 20s joan SAT bob -0.244 shift 0.064 uLegL len 0.345 lLegL len 0.410
-SWR 20s paul SAT bob -0.254 shift 0.098 uLegL len 0.316 lLegL len 0.445
-SWR 20s jimmy SAT bob -0.321 shift 0.088 uLegL len 0.334 lLegL len 0.516
-SWR 20s 4 pictures
-SWR 20s no errors
