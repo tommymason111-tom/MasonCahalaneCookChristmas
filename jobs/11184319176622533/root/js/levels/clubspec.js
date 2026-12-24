@@ -52,7 +52,7 @@ export const BAR = {
 };
 // THE POOL TABLE: its middle, how high its cloth is, how much there is to play on (across, along: along is z), how big it is outside and how big its balls are
 export const POOL = { ...at(-10.95, 6.2), bed: 0.79, play: [0.914, 1.829], size: [1.22, 2.135], rail: 0.832, ball: 0.0254, white: 0.0238 };
-// WHERE PEOPLE COULD BE. does: 'serve' behind the bar; 'lean' stood at the bar; 'sit' (h: how high the seat is; stools 0.75); 'shot' stood to play a shot; 'cue' stood by the table, waiting their go; 'throw' at the
+// WHERE PEOPLE COULD BE. does: 'serve' behind the bar; 'lean' stood at the bar; 'sit' (h: how high the seat is; stools 0.75, the chairs' cushions 0.535 and they squash); 'shot' stood to play a shot; 'cue' stood by the table, waiting their go; 'throw' at the
 // line for darts (the board's at DARTS); 'watch'; 'chat' (stood, in twos that face each other)
 export const DARTS = { ...at(-14.13, 1.4, 1.75) };
 export const PEOPLE = [
@@ -60,7 +60,7 @@ export const PEOPLE = [
   does(0.42, 5.02, [-0.1, 6.6], 'lean'), does(-1.55, 5.0, [-0.6, 6.6], 'lean'),
   does(-3.05, 5.14, IN, 'sit', 0.75), does(-2.3, 5.14, IN, 'sit', 0.75), does(5.2, 5.16, IN, 'sit', 0.75), does(4.55, 5.16, IN, 'sit', 0.75),
   does(-5.66, 7.92, OUT, 'sit', 0.46), does(-6.55, 7.92, OUT, 'sit', 0.46), does(-7.44, 7.92, OUT, 'sit', 0.46),
-  does(-5.51, 1.09, RIGHT, 'sit', 0.5), does(-4.38, 1.79, LEFT, 'sit', 0.5), does(-7.37, 1.74, RIGHT, 'sit', 0.5), does(-6.24, 1.09, LEFT, 'sit', 0.5),
+  does(-5.51, 1.09, RIGHT, 'sit', 0.52), does(-4.38, 1.79, LEFT, 'sit', 0.52), does(-7.37, 1.74, RIGHT, 'sit', 0.52), does(-6.24, 1.09, LEFT, 'sit', 0.52),
   does(-9.42, 6.35, LEFT, 'shot'), does(-10.6, 5.1, IN, 'shot'), does(-12.55, 7.5, [-10.95, 6.2], 'cue'), does(-9.3, 7.65, [-10.95, 6.2], 'cue'), does(-12.7, 4.95, [-10.95, 6.2], 'watch'),
   does(-11.76, 1.4, LEFT, 'throw'), does(-11.2, 2.35, [-14.1, 1.4], 'watch'),
   does(-3.4, 2.2, [-3.75, 2.95], 'chat'), does(-3.75, 2.95, [-3.4, 2.2], 'chat'),
