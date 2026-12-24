@@ -1,0 +1,2 @@
+es_qt 89s {"slow":["0 0 47.3 family 17","31 0 46.7 family 4.5"],"first":{"n":94,"game":5.6,"draw":43.9,"cars":0.6,"nextDraw":51.9},"early":"street","worst":{"standing":47.3,"off to it":36,"round it":7.2,"beside it":12.6},"most":{"standing":2195,"off to it":4015,"round it":187,"beside it":488},"shown":{"shown":3,"whole":2},"n":292}
+es_qt 89s PROBLEMS 1 warning sharper: strips could not be checked
