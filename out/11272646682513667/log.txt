@@ -1,0 +1,5 @@
+ch2_sb 28s in
+ch2_sb 31s joan ["at 5.5,-1.9,true","talk","joan:talk charli:talk","perk 0.0s 2.7m","up 2.4s 2.7m","come 2.4s 2.7m","ask 5.2s 0.9m","others: charli:chat","25 s on: joan:wander/idle charli:chat/idle","radar: done","Is that my tin? Wait for me! / I shouldn't, really. But I will, if you're offering. / You're an angel, darling. Don't tell Lisa."]
+ch2_sb 35s michael ["at 5.5,-1.9,true","bestpost: joan, michael","talk","joan:talk michael:talk","perk 0.0s 1.4m","up 1.9s 1.4m","come 1.9s 1.4m","ask 3.0s 1.1m","others: joan:none","25 s on: michael:sit/idle/doze joan:wander/idle/choc","radar: done","Don't start without me! / Special delivery for Michael? / Signed, sealed, eaten."]
+ch2_sb 41s paul ["at 5.5,-1.9,true","telly: paul, michael","talk","paul:talk michael:talk","priced mid chat: 0","perk 0.0s 2.0m","up 2.1s 2.0m","come 2.1s 2.0m","ask 3.3s 1.3m","others: michael:wander","25 s on: paul:sit/walk michael:sit/idle","radar: done","Were they on offer? I'm coming to look. / The tubs get smaller every year, you know. I need to inspect one. / Daylight robbery, that is."]
+ch2_sb 41s no errors
