@@ -82,11 +82,12 @@ export function sitLegs(c, info, t) {
   const T = r.seatOn || (r.seatOn = { top: 0, front: 0, on: 0 }); T.top = W.h; T.front = W.F + 0.035; T.on = W.F ? 6 : 0;
   return { bob: W.hip - P.uLegL.def.a.y - FLOOR.up, back: W.z - (P.pelvis.def.center.z || 0) };
 }
-// THE FEET OF SOMEBODY SAT DOWN, flat on the floor (or a stool's rail) whichever way the shin leans, turned at the ankle and eased (gait.js relax)
+// THE FEET OF SOMEBODY SAT DOWN, flat on the floor (or a stool's rail) whichever way the shin leans, turned at the ankle, eased from however they were when they sat (gait.js relax: once a frame; the
+// walk's still working out feet of its own underneath, so these are kept here)
 const _f1 = new THREE.Quaternion(), _f2 = new THREE.Quaternion(), _fx = new THREE.Vector3(1, 0, 0);
 export function seatFeet(c) {
-  const r = c.rag, W = c._sit; if (!r.footPose || !W || !W.r) return;
-  for (let i = 0; i < 2; i++) { const n = i ? 'lLegR' : 'lLegL', fp = r.footPose[n]; if (!fp) continue; _f1.copy(r.pose[n]).invert().multiply(_f2.setFromAxisAngle(_fx, W.tip)); const a = 2 * Math.acos(Math.min(1, Math.abs(_f1.w))); if (a > 0.85) _f1.slerp(_f2.identity(), 1 - 0.85 / a); fp.q.slerp(_f1, 0.2); }
+  const r = c.rag, W = c._sit; if (!r.footPose || !W || !W.r) return; const Q = W.feet || (W.feet = [new THREE.Quaternion(), new THREE.Quaternion()]), on = r.frameNo - W.last < 4, k = 1 - Math.exp(-11 * (r._dt || 0.016)); W.last = r.frameNo;
+  for (let i = 0; i < 2; i++) { const n = i ? 'lLegR' : 'lLegL', fp = r.footPose[n]; if (!fp) continue; if (!on) Q[i].copy(fp.q); _f1.copy(r.pose[n]).invert().multiply(_f2.setFromAxisAngle(_fx, W.tip)); const a = 2 * Math.acos(Math.min(1, Math.abs(_f1.w))); if (a > 0.85) _f1.slerp(_f2.identity(), 1 - 0.85 / a); fp.q.copy(Q[i].slerp(_f1, k)); }
 }
 // A SKIRT OR A DRESS LIES ON THE SEAT and hangs down over the front of it, never down through it. A: its points (x, y, z, ...), J of them down each line of it from the top one, which stays with the body.
 // Any that are inside what they're sat on are laid along the top of it from the one before, as far as the cloth between them is long (len), and what's left over the front edge hangs down there; and a line
