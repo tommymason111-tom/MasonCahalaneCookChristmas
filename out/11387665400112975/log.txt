@@ -1,6 +1,0 @@
-te2 1s SAYS Failed to load resource: the server responded with a status of 404 (Not Found)
-te2 6s {"cls":"","xm":false}
-te2 6s SAYS THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
-te2 10s {"cls":"","xm":true}
-te2 14s {"cls":"ready","xm":true}
-te2 14s no errors
