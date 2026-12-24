@@ -1,0 +1,25 @@
+Dsandybay 14s 9.71,4.71 h0.51 gets up 1.00 m: ahead 0.96 side 0.26  | free within: front 0.37, fr.5 0.30, fL 0.51, fR 0.94, left 0.51, right 1.22, bL 0.47, bR 1.19, back 0.84, back.7 0.51
+Dsandybay 14s 10.15,4.71 h0.51 gets up 1.45 m: ahead 1.26 side 0.70 THROUGH h1.07 | free within: front 0.90, fr.5 0.84, fL 0.40, fR 1.67, left 0.83, right 1.74, bL 1.22, bR 1.26, back 0.95, back.7 0.59
+Dsandybay 14s 10.60,4.71 h0.51 gets up 1.78 m: ahead 1.56 side 0.85 THROUGH h1.07 | free within: front 1.21, fr.5 1.57, fL 0.93, fR 1.78, left 0.93, right 1.64, bL 1.32, bR 0.90, back 0.73, back.7 0.56
+Dsandybay 14s 11.06,4.10 h0.51 gets up 1.87 m: ahead 1.61 side -0.95 THROUGH h1.07 | free within: front 1.32, fr.5 1.25, fL 1.68, fR 0.83, left 1.59, right 0.84, bL 1.20, bR 0.80, back 0.88, back.7 0.52
+Dsandybay 14s 1.83,-6.31 h0.48 gets up 0.74 m: ahead 0.12 side 0.74  | free within: front 0.94, fr.5 1.00, fL 0.37, fR 0.39, left 0.30, right 0.32, bL 0.33, bR 0.27, back 0.94, back.7 0.58
+Dsandybay 14s 2.83,-6.31 h0.48 gets up 1.39 m: ahead 1.18 side -0.74 THROUGH h0.75 | free within: front 0.88, fr.5 1.00, fL 0.39, fR 0.37, left 0.39, right 0.37, bL 0.50, bR 0.33, back 0.18, back.7 0.16
+Dsandybay 14s 4.83,-2.50 h0.55 gets up 0.72 m: ahead 0.72 side 0.05  | free within: front 0.06, fr.5 0.42, fL 0.42, fR 0.42, left 0.62, right 0.91, bL 0.81, bR 1.29, back 1.32, back.7 1.30
+Dsandybay 14s 4.83,-1.86 h0.55 gets up 0.73 m: ahead 0.72 side 0.09  | free within: front 0.09, fr.5 0.45, fL 0.44, fR 0.44, left 0.87, right 0.93, bL 1.25, bR 1.32, back 1.78, back.7 1.00
+Dsandybay 14s 4.83,-1.22 h0.55 gets up 0.73 m: ahead 0.72 side 0.13  | free within: front 0.13, fr.5 0.48, fL 0.47, fR 0.47, left 0.90, right 0.96, bL 1.28, bR 0.88, back 1.00, back.7 0.83
+Dsandybay 14s 6.27,1.93 h0.55 gets up 0.59 m: ahead 0.58 side 0.12  | free within: front 0.17, fr.5 0.14, fL 0.23, fR 0.35, left 0.59, right 0.85, bL 0.83, bR 1.24, back 1.02, back.7 0.89
+Dsandybay 14s 6.88,1.93 h0.55 gets up 0.59 m: ahead 0.58 side 0.13  | free within: front 0.17, fr.5 0.15, fL 0.36, fR 0.36, left 0.78, right 0.85, bL 0.98, bR 1.24, back 1.02, back.7 0.89
+Dsandybay 14s 7.48,1.93 h0.55 gets up 0.59 m: ahead 0.58 side 0.13  | free within: front 0.18, fr.5 0.15, fL 0.36, fR 0.36, left 0.79, right 0.86, bL 1.17, bR 1.25, back 1.03, back.7 0.90
+Dsandybay 14s 5.20,1.77 h0.51 gets up 0.78 m: ahead 0.77 side -0.08  | free within: front 0.11, fr.5 0.53, fL 0.28, fR 0.56, left 0.41, right 1.19, bL 0.11, bR 0.95, back 0.47, back.7 0.03
+Dsandybay 14s 7.38,-3.21 h0.47 gets up 0.71 m: ahead 0.70 side -0.10  | free within: front 0.10, fr.5 0.49, fL 0.02, fR 0.18, left 0.14, right 0.28, bL 0.09, bR 0.08, back 0.14, back.7 0.07
+Dsandybay 14s 1.25,-2.06 h0.77 gets up 1.86 m: ahead 1.69 side 0.80 THROUGH h1.58,h1.57,h1.60 | free within: front 1.27, fr.5 0.79, fL 0.37, fR 1.05, left 0.12, right 1.00, bL 0.14, bR 0.84, back 0.29, back.7 0.11
+Dsandybay 14s 2.01,-2.06 h0.77 gets up 1.94 m: ahead 1.69 side 0.96 THROUGH h1.58,h1.57 | free within: front 1.37, fr.5 0.82, fL 0.93, fR 0.43, left 0.85, right 0.12, bL 0.65, bR 0.14, back 0.42, back.7 0.06
+Dsandybay 14s 0.61,-3.02 h0.77 gets up 0.74 m: ahead 0.14 side 0.73  | free within: front 0.91, fr.5 0.98, fL 0.34, fR 0.51, left 0.27, right 0.16, bL 0.30, bR 0.10, back 0.13, back.7 0.49
+Dsandybay 14s 2.75,-2.76 h0.77 gets up 1.96 m: ahead 1.70 side -0.99 THROUGH h1.58,h1.57 | free within: front 1.40, fr.5 0.91, fL 0.40, fR 0.92, left 0.11, right 0.21, bL 0.15, bR 0.24, back 0.79, back.7 0.91
+Dsandybay 14s 3.35,1.90 h0.51 gets up 2.11 m: ahead 1.70 side 1.25 THROUGH h2.65 | free within: front 1.60, fr.5 1.66, fL 1.10, fR 1.45, left 0.85, right 0.96, bL 0.76, bR 0.79, back 1.17, back.7 0.81
+Dsandybay 14s 1.74,1.90 h0.51 gets up 1.25 m: ahead -0.09 side -1.25 THROUGH h3.07 | free within: front 1.48, fr.5 1.38, fL 1.87, fR 0.91, left 1.80, right 0.76, bL 1.41, bR 0.77, back 1.16, back.7 0.81
+Dsandybay 14s 3.35,1.30 h0.51 gets up 2.31 m: ahead 2.00 side -1.15 THROUGH h1.41,h1.20 | free within: front 1.74, fr.5 1.66, fL 1.45, fR 0.83, left 1.26, right 0.66, bL 1.29, bR 0.57, back 0.59, back.7 0.55
+Dsandybay 14s 1.74,1.30 h0.51 gets up 1.21 m: ahead -0.39 side 1.15 THROUGH h1.20 | free within: front 1.58, fr.5 1.65, fL 1.02, fR 2.29, left 0.95, right 1.66, bL 0.98, bR 1.28, back 1.16, back.7 0.81
+Dsandybay 14s 3.35,0.70 h0.51 gets up 1.90 m: ahead 1.70 side -0.85 THROUGH h1.41 | free within: front 1.31, fr.5 0.81, fL 1.10, fR 0.43, left 0.83, right 0.11, bL 0.64, bR 0.16, back 0.32, back.7 0.05
+Dsandybay 14s 1.74,0.70 h0.51 gets up 0.85 m: ahead -0.09 side 0.85  | free within: front 1.16, fr.5 0.81, fL 0.59, fR 1.44, left 0.10, right 1.66, bL 0.15, bR 1.28, back 0.74, back.7 0.81
+Dsandybay 14s no errors
