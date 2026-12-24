@@ -1,1 +1,15 @@
 PAGE 5s CON THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+PAGE 29s {"ms":12114,"phase":"on","holding":"pistol","driving":false,"at":[20.4,1.2,51.4],"lying":30,"geos":[263,389]}
+PAGE 29s ok six guns {"open":false,"hot":-1,"hold":"pistol","have":6,"on":false}
+PAGE 29s ok SWAP there 260,679,76
+PAGE 30s ok a tap: the next one ak
+PAGE 30s ok held: the wheel 
+PAGE 30s ok slid up: one of them 3
+PAGE 31s ok let go: taken rpg
+PAGE 31s ok let go on the spot: it stays 
+PAGE 31s ok a tap takes the ray gun raygun
+PAGE 31s ok nothing fired 
+PAGE 31s ok fits the screen 45,199,385,540,430,739
+PAGE 33s said ["Hold SWAP for the weapon wheel: all six guns are in it","Hold FIRE to shoot, and drag it to aim"]
+PAGE 33s ok driving: the AK fires, the minigun not to be had [true,"ak",5,"ak"]
+PAGE 33s PROBLEMS 1 warning sharper: strips could not be checked
