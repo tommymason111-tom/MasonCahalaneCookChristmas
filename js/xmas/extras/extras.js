@@ -5,7 +5,7 @@
 //   a surprise is a class:  constructor(E)   E is this: E.g the game (main.js's `game`: player, cast, items, room, life, scene...), E.o { driving, camera, renderer, hud, app, touch, loose, carols }
 //     async load()          its models and pictures, if it's any (made ahead with E.ready(mesh), so nothing hitches when it's first seen)
 //     update(dt)            every picture. Keep it next to nothing till something's going on
-//     ate(def, item)        something's been eaten or drunk (its FOODS entry)     press(hand, key) the use button: true if it was yours
+//     ate(def, item)        something's been eaten or drunk (its FOODS entry)     press(hand, key) in the headset, the trigger ('sel') or the grip ('sq') going down: true if it was yours, and nothing else hears of it
 //     tap(ray)              a screen: somebody's tapped or clicked: true if it was yours     word, sit()   what the SIT button's to say while it's yours (null: it isn't), and it's been pressed
 //     off()                 stop, and put everything back exactly as it was (its time's up, a new game, the secret mode starting, leaving the headset)
 //     dispose()             the house is closing
@@ -17,13 +17,14 @@
 //                         (icon: an emoji, or your own picture: an image, a canvas, or a drawing (g, S) => {} in a square S across. The pop-up: popup.js. A ring round the picture runs down
 //                         for as long as the thing's on; over 600 seconds, none)
 //   E.near(x, z, r)       are you within r of there?
+//   E.away                going somewhere else altogether, and home again: away.js (Away.of(E))
 import * as THREE from 'three';
 import { Popup } from './popup.js';
 const WHICH = ['sugar', 'mincepie', 'party', 'globe', 'wardrobe', 'telly', 'cheats', 'scanner', 'wrap', 'shiny', 'suitcase', 'selfie', 'dig', 'statues', 'scooter', 'plug', 'stars'];
 
 export class Extras {
   static async open(g, o) { const E = new Extras(g, o); await E.load(); return E; }
-  constructor(g, o) { this.g = g; this.o = o; this.all = []; this.by = {}; this.on = new Map(); this.dead = false; this.pop = new Popup(this); }
+  constructor(g, o) { this.g = g; this.o = o; this.all = []; this.by = {}; this.on = new Map(); this.dead = false; this.pop = new Popup(this); g.player.mine = this.mine = (h, k) => this.press(h, k); }
   async load() {
     if (this.o.app && this.o.app.ui) try { await this.ready(this.pop.make()); } catch (e) { console.warn('extras pop-up', e); }      // (the headset's card: made and sent to the chip now, not the moment it's wanted)
     for (const n of WHICH) { if (this.dead) return; try { const m = await import(`./${n}.js`); if (this.dead) return; if (!m.default) continue; const it = new m.default(this); it.id = n; if (it.load) await it.load(); if (this.dead) { it.dispose && it.dispose(); return; } this.all.push(it); this.by[n] = it; } catch (e) { console.warn('extras ' + n, e); }
@@ -39,6 +40,7 @@ export class Extras {
   left(it) { const s = this.on.get(it); return s ? s.t : 0; }
   stop(it) { if (!this.on.delete(it)) return; try { it.off && it.off(); } catch (e) { console.warn('extras ' + it.id, e); } }
   update(dt) {
+    if (this.away) this.away.update(dt);
     for (const [it, s] of this.on) { s.t -= dt; if (s.t <= 0) { this.stop(it); continue; } if (s.t < s.fade) { if (!s.told) { s.told = true; if (s.over) this.pop.tell(s.icon || '⏳', s.over, '', 2.5, it); } if (it.fading) it.fading(s.t / s.fade); } }
     for (const it of this.all) if (it.update) try { it.update(dt); } catch (e) { if (!it.bad) { it.bad = true; console.warn('extras ' + it.id, e); } }
     this.pop.update(this.on); }
@@ -48,7 +50,7 @@ export class Extras {
   get word() { for (const it of this.all) if (it.word) return it.word; return null; }
   sit() { for (const it of this.all) if (it.word && it.sit && it.sit()) return true; return false; }
   // a new game, the secret mode, out of the headset: everything back as it was
-  clear() { this.pop.clear(); for (const it of [...this.on.keys()]) this.stop(it); for (const it of this.all) if (it.reset) try { it.reset(); } catch (e) { console.warn('extras ' + it.id, e); } }
+  clear() { if (this.away) this.away.home({ now: true }); this.pop.clear(); for (const it of [...this.on.keys()]) this.stop(it); for (const it of this.all) if (it.reset) try { it.reset(); } catch (e) { console.warn('extras ' + it.id, e); } }
   async ready(o) { const R = this.o.renderer; if (R.compileAsync) await R.compileAsync(o, this.o.camera, this.g.scene).catch(() => {}); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap']) if (x[k] && x[k].image) R.initTexture(x[k]); }); }
-  dispose() { this.clear(); this.pop.dispose(); this.dead = true; for (const it of this.all) try { it.off && it.off(); it.dispose && it.dispose(); } catch (e) { console.warn('extras ' + it.id, e); } this.all = []; this.by = {}; }
+  dispose() { this.clear(); if (this.away) this.away.dispose(); this.away = null; if (this.g.player.mine === this.mine) this.g.player.mine = null; this.pop.dispose(); this.dead = true; for (const it of this.all) try { it.off && it.off(); it.dispose && it.dispose(); } catch (e) { console.warn('extras ' + it.id, e); } this.all = []; this.by = {}; }
 }
