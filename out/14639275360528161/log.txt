@@ -1,0 +1,43 @@
+pi 39s 
+stage 9 xr false
+runs 14 | pictures with a knock: n 51 middle 13.8 95% 28.9 most 56.1 | the rest: n 1069 middle 9.6 95% 20.5 most 89.7
+{"snap clank":{"n":15,"most":8.300000000046566,"first":4.7,"at":"128 bits 1780 tris stage 9 recs 18"},"sign clank":{"n":1,"most":1.2999999999301508,"first":1.3,"at":" stage 9 recs 5"},"snap timber":{"n":7,"most":2.400000000023283,"first":1.8,"at":"38 bits 262 tris stage 9 recs 11"},"snap brick":{"n":9,"most":6.199999999953434,"first":4.7,"at":"75 bits 1076 tris stage 9 recs 24"},"snap pot":{"n":1,"most":1.2000000000698492,"first":1.2,"at":"13 bits 116 tris stage 9 recs 31"}}
+slow ones [[1,48,"snap",56.1,50],[7,77,"snap",26.1,12.5],[8,27,"snap",30.5,8.8]]
+snap | 56 | 50 | update 1, slide 6, D.update 7, park.update 1, meet 6, O.snap 4
+snap | 24 | 18 | D.update 4, park.look 1, park.update 1, meet 3, O.snap 1
+snap+snap | 14 | 8 | D.update 4, park.look 1, park.update 1, meet 4, O.snap 3
+sign | 11 | 6 | D.update 3, park.look 1, park.update 1, meet 2
+snap | 12 | 7 | D.update 3, meet 2, O.snap 2
+snap | 13 | 7 | D.update 2, park.look 1, park.update 1, meet 1
+snap | 11 | 5 | D.update 2, meet 1
+snap+snap | 10 | 6 | D.update 2, meet 1
+snap | 12 | 7 | D.update 3, park.update 1, meet 2, O.snap 2
+snap | 13 | 8 | O.update 1, update 1, D.update 4, park.look 1, park.update 1, O.ask 1, meet 2, O.gives 2, O.club 2
+snap | 12 | 8 | O.update 2, update 2, D.update 4, park.update 1, O.ask 2, meet 2, O.gives 2, O.club 2
+snap | 14 | 8 | O.update 2, update 2, D.update 4, park.look 1, park.update 1, O.ask 2, meet 1, O.gives 2, O.club 2
+snap | 22 | 16 | O.update 2, update 2, D.update 11, park.update 1, O.ask 2, meet 8, O.gives 3, O.club 3, O.snap 5
+snap | 18 | 11 | O.update 2, update 3, slide 3, D.update 7, park.look 1, park.update 1, O.ask 2, meet 3, O.gives 2, O.club 2, O.snap 3
+snap | 14 | 8 | O.update 2, update 2, D.update 5, O.ask 1, meet 3, O.gives 1, O.club 1, O.snap 3
+snap | 23 | 15 | O.update 1, update 1, D.update 11, park.look 1, park.update 2, meet 9, O.draw 2, O.snap 8
+snap | 26 | 13 | O.update 3, update 3, D.update 7, park.look 2, park.update 2, meet 2, O.draw 2, O.snap 2
+snap | 13 | 8 | D.update 3, meet 2, O.snap 1
+snap | 31 | 9 | O.update 1, update 2, D.update 3, park.update 1, meet 1, O.draw 1, O.snap 1
+snap | 23 | 13 | O.update 2, update 3, slide 2, D.update 5, park.look 3, park.update 3, meet 2, O.draw 2, O.snap 2
+snap | 20 | 11 | slide 2, D.update 3, park.look 1, park.update 1, meet 2, O.snap 2
+snap | 17 | 12 | D.update 8, meet 8, O.snap 6
+snap | 12 | 7 | slide 3, D.update 4, meet 3, O.snap 2
+snap | 16 | 10 | D.update 6, park.look 1, park.update 1, meet 5, O.snap 4
+snap | 18 | 10 | slide 4, D.update 5, park.look 1, park.update 1, meet 4, O.snap 4
+snap | 15 | 9 | update 1, D.update 6, park.update 1, meet 4, O.draw 1, O.snap 4
+new shaders: park: clubhouse glass/park: terrace windows+park: door glass/park: terrace windows ; park: pool signs/park: signs+park: sales signs/park: signs+park: reception signs/park: signs ; park: pool water/park: pool water ; clubhouse: room, near/clubhouse+clubhouse: room, far/clubhouse+clubhouse: bar, near/clubhouse ; clubhouse: under, near/clubhouse: in the polish ; Mesh/MeshLambertMaterial+details tx:all/MeshLambertMaterial ; Mesh/MeshLambertMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshLambertMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshPhongMaterial ; parked cars: outsides/things ; parked cars: insides/things ; parked cars: glass/things: glass ; Mesh/ShaderMaterial
+1 5 - ms 14 draw 7 textures 0 shapes 0 shaders things107 : parked cars: outsides/things
+1 15 - ms 29 draw 14 textures 0 shapes 2 shaders 108 : 
+1 16 - ms 32 draw 12 textures 2 shapes 2 shaders 109 : 
+1 48 snap ms 56 draw 50 textures 5 shapes 8 shaders 110,111,112 : Mesh/MeshLambertMaterial ; Mesh/MeshBasicMaterial ; Mesh/ShaderMaterial
+1 52 - ms 90 draw 85 textures 24 shapes 50 shaders 113,114,115,116 : Mesh/MeshLambertMaterial ; Mesh/MeshPhongMaterial ; Mesh/MeshBasicMaterial ; Mesh/MeshPhongMaterial
+8 20 - ms 15 draw 6 textures 0 shapes 0 shaders 125 : 
+10 28 - ms 41 draw 14 textures 0 shapes 0 shaders  : 
+12 27 - ms 22 draw 4 textures 0 shapes 2 shaders park: terrace windows128 : park: clubhouse glass/park: terrace windows
+shaders made 20 textures 53 over 33
+draws 124, without what is down 124, kinds down 2
+pi 39s PROBLEMS 1 warning sharper: strips could not be checked
