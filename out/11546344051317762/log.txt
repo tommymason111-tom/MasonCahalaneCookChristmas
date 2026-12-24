@@ -1,9 +1,0 @@
-FEETs 49s ready true cops true in 27642 ms
-FEETs 51s on foot true
-FEETs 52s stepout car 5 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":1.04,"who":"the police car","inside":0,"pictures":120,"shots":0,"knocks":[],"v":"11.0 8.9 6.9 4.8 2.8 0.8 0.0 0.0 0.0 0.0 0.0 0.0"}
-FEETs 52s stepout car 2 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":1.22,"who":"the police car","inside":0,"pictures":120,"shots":0,"knocks":[],"v":"4.0 1.9 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0"}
-FEETs 53s stepout van 5 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":1.07,"who":"the armoured van","inside":0,"pictures":120,"shots":1,"knocks":[],"v":"11.0 8.9 6.9 4.8 2.8 0.8 0.0 0.0 0.0 0.0 0.0 0.0"}
-FEETs 53s stepout van 1.5 {"moved":0,"slid":0,"worst":0,"by":{},"max":{},"nearest":0.72,"who":"the armoured van","inside":0,"pictures":120,"shots":1,"knocks":[],"v":"4.0 1.9 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0"}
-FEETs 54s parked [{"by":{"solid things":0.175},"moved":0.18,"slid":0.18,"worst":0.175,"max":{"solid things":0.175},"nearest":4.55,"who":"the police car","inside":0,"pictures":90,"shots":0,"knocks":[0.119],"itWent":1.29,"offIt":[-0.9,0.24]},{"by":{"solid things":0.174},"moved":0.17,"slid":0.17,"worst":0.174,"max":{"solid things":0.174},"nearest":4.56,"who":"the armoured van","inside":0,"pictures":90,"shots":0,"knocks":[0.14],"itWent":1.46,"offIt":[-0.9,0.24]}]
-FEETs 54s walk {"moved":7.67,"slid":9.01,"worst":0.096,"by":{"police cars":7.311,"solid things":0.423},"max":{"police cars":0.09,"solid things":0.094},"nearest":0.21,"who":"the police car","inside":0,"pictures":150,"shots":0,"knocks":[],"from":8.79}
-FEETs 54s PROBLEMS 1 warning sharper: strips could not be checked
