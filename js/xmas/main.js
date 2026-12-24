@@ -559,14 +559,14 @@ function lifeSeat(s) { const ls = game.life && game.life.seats; return ls ? ls.f
 function toggleSit() {
   if (G.over || SEL.mode === 'fling') return; if (dream && SEL.mode === 'roam' && dream.button('sit')) return; if (extras && !(driving && driving.driving) && !player.seated && extras.sit()) return;
   if (driving && driving.driving) { driving.getOut(); return; }
-  { const c = driving && canDrive() === true && driving.by(); if (c && !player.seated) { driving.getIn(c); return; } }
+  { const c = driving && canDrive() === true && driving.by(renderer.xr.isPresenting ? 1.6 : undefined); if (c && !player.seated) { driving.getIn(c); return; } }
   if (player.seated) { player.standUp(); return; }
   const s = nearSeat(); if (!s) { touch.hint('No free seat here'); return; }
   seats.claim(s, 'me'); const ls = lifeSeat(s); if (ls && !ls.who) ls.who = 'me';
   player.sitAt(s); sfx('thud', null, 0.3);
 }
 player.onStand = (s) => { seats.release('me'); const ls = lifeSeat(s); if (ls && ls.who === 'me') ls.who = null; };
-player.onSitButton = () => toggleSit(); player.onJumpButton = () => jump();
+player.onSitButton = () => toggleSit(); player.onJumpButton = () => { if (driving && driving.cars.some(c => c.sign.visible)) toggleSit(); else jump(); };      // (stood by a car in the headset, its sign says A or X: so A gets you in as well, not a hop on the spot)
 // JUMP: a hop. Sat down, it gets you up
 function jump() { if (G.over || player.drive) return; if (player.seat) { toggleSit(); return; } if (player.jump()) sfx(SEL.mode === 'fling' ? 'boing' : 'whoosh', null, SEL.mode === 'fling' ? 0.4 : 0.22); }
 // the family's cars (Free Roam: in Nan's Hangry there's no time for a drive)
