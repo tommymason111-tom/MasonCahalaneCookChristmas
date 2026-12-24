@@ -1,0 +1,4 @@
+an_quest_tewkes 6s FAILED page.evaluate: TypeError: Cannot read properties of null (reading 'x')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:265)
+    at async <anonymous>:337:30
+an_quest_tewkes 6s no errors
