@@ -1,0 +1,23 @@
+// walk in through the doors, round the room and out; throw things; land things
+const kit = require('/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/floorw/kit2.js');
+module.exports = async (o) => { const { log } = o, pg = await kit.open({ ...o, place: 'sandybay', extra: (process.env.TEX === '0' ? '' : '&tex=webp') + (process.env.XTRA || '') }); const errs = []; pg.on('pageerror', e => { errs.push(e.message); log('ERR ' + e.message + ' ' + (e.stack || '').split('\n')[1]); });
+  const r = await pg.evaluate(async () => { const P = XM.room.park, { CLUB, clubWorld, clubLocal } = await import('./js/levels/clubspec.js'), { DOORS } = await import('./js/levels/park_builds.js'), out = []; const go = clubWorld(20, 1.8); await P.near(go[0], go[1], 126); const pl = XM.player;
+    const put = (a, b) => { const [x, z] = clubWorld(a, b); pl.rig.position.x += x - pl.head.x; pl.rig.position.z += z - pl.head.z; pl.head.x = x; pl.head.z = z; };
+    put(20, 1.8); for (let i = 0; i < 3000 && !(P.club && P.club.near); i++) { XM.sim(1 / 30); await new Promise(r => setTimeout(r, 4)); } out.push('here: ' + (P.club && P.club.state) + ' near ' + P.club.near);
+    // where you get to, pushed along a line of places a step at a time (3.5 cm a go)
+    const walk = async (name, pts, r = 0.25) => { let at = { x: 0, z: 0 }; [at.x, at.z] = clubWorld(...pts[0]); let stuck = ''; for (let i = 1; i < pts.length; i++) { const T = clubWorld(...pts[i]); let best = 1e9, n = 0; for (let k = 0; k < 1500; k++) { const dx = T[0] - at.x, dz = T[1] - at.z, d = Math.hypot(dx, dz); if (d < 0.06) { best = 0; break; } if (d < best - 0.002) { best = d; n = 0; } else if (++n > 60) break; const s = Math.min(0.035, d); at.x += dx / d * s; at.z += dz / d * s; P.update && 0; doorsAt(at); P.push(at, r); } if (best > 0) { const q = clubLocal(at.x, at.z); stuck += ` [to ${pts[i]}: stopped at ${q.map(v => v.toFixed(2))}]`; } } const q = clubLocal(at.x, at.z); out.push(`${name}: ends ${q.map(v => v.toFixed(2))}${stuck || ' ok'}`); return at; };
+    const B = await import('./js/levels/park_builds.js'), doorsAt = (at) => B.doors({ x: at.x, z: at.z }, 1 / 72);
+    await walk('in by the doors, to the bar', [[20, 1.8], [15, 1.8], [12.5, 1.8], [9.4, .3], [8.6, -.6]]);
+    await walk('in by the doors at a slant', [[19, 5], [15, 2.6], [13, 1.2], [9.3, .6]]);
+    await walk('along between the bar and the tables', [[9.2, .5], [9.0, -4], [9.0, -7.5]]);
+    await walk('round to the big television', [[9.2, .5], [9.0, -5.5], [7.7, -7.4], [6.9, -7.6]]);
+    await walk('down the other end', [[9.3, 1], [9.3, 6], [9.3, 12.8], [12.9, 12.8]]);
+    await walk('at the bar wall', [[9.2, -1], [3, -1]]); await walk('at a window', [[12.5, 0.1], [16, .1]]); await walk('at a window from outside', [[16.5, -2], [11, -2]]); await walk('out again', [[9.4, .3], [12.4, 1.6], [15, 1.8], [19, 1.8]]);
+    // thrown: a ball through the room, a step at a time
+    const ball = (name, from, dir, y = 1.2) => { const [x, z] = clubWorld(...from), t = clubWorld(from[0] + dir[0], from[1] + dir[1]), p = { x, y, z }, v = { x: (t[0] - x), y: 0, z: (t[1] - z) }; let hits = 0; for (let i = 0; i < 200; i++) { p.x += v.x / 72; p.z += v.z / 72; if (P.bounce(p, v, 0.05)) hits++; } const q = clubLocal(p.x, p.z); out.push(`ball ${name}: ${hits} knocks, ends ${q.map(v => v.toFixed(2))}`); };
+    B.doors({ x: 0, z: 0 }, 9); for (const q of DOORS) q.open = 0; ball('at the window from inside', [11, -4], [9, 0]); ball('at the window from outside', [17, -4], [-9, 0]); ball('at the shut doors from inside', [11, 1.8], [9, 0]); for (const q of DOORS) q.open = 1.5; ball('out of the open doors', [11, 1.8], [9, 0]); ball('at the far wall', [9.3, 5], [0, 9]); ball('at the wall behind the bar, high', [9, -4], [-9, 0], 2.3);
+    if (P.club.over) { const f = P.club.over(XM.room.drawnOn), at = (u, w, y) => { const [x, z] = clubWorld(11.65 - w, -0.76 - u); return f(x, z, y, 6).toFixed(3); }; out.push('on top of: table ' + at(1.07, .98, 2) + ' bar ' + at(5, 5.7, 2) + ' front bar ' + at(3, 4, 2) + ' floor ' + at(5.8, 3, 2) + ' under the table ' + at(1.3, 1.2, .5)); }
+    out.push('floor height as the park has it: ' + clubWorld(9, 0).map(v => v.toFixed(1)) + ' ' + XM.room.floorAt(...clubWorld(9, 0)).toFixed(3));
+    // and let go of
+    const g0 = XM.renderer.info.memory.textures; put(120, 1.8); { const [x, z] = clubWorld(120, 1.8); await P.near(x, z, 60); } for (let i = 0; i < 20; i++) XM.sim(1 / 30); out.push(`well away: ${P.club.state}, pictures ${g0} -> ${XM.renderer.info.memory.textures}, clear glass ${P.club.clear}`); return out; });
+  log('\n' + r.join('\n') + '\n' + (errs.length ? errs.length + ' ERRORS' : 'no errors')); };

@@ -1,0 +1,7 @@
+// setting off, stopping, turning round: a strip each: t_an_ss.js LABEL tag ids
+const L = require('./t_an_lib.js');
+module.exports = async (o) => { const { log, args } = o, [tag, ids] = args, pg = await L.open(o, 'sandybay', 'roam', ids.split(',').includes('tommy') ? 'lisa' : 'tommy');
+  for (const id of ids.split(',')) { const u = await pg.evaluate((id) => { const A = AN, l = A.line(4), c = A.who(id), P = XM.player, q = c.rag, N = 11; A.gy = l.y; A.only = [id]; for (const o of XM.cast) if (o !== c) o.rag.placeAt(l.x - 30, l.z, 0); c.rag.placeAt(l.x, l.z, l.an); c.state = 'idle'; A.quiet(); P.rig.position.set(l.x + Math.sin(l.an) * 2 + Math.cos(l.an) * 2.5, 0, l.z + Math.cos(l.an) * 2 - Math.sin(l.an) * 2.5); c.faceYaw = l.an; A.sim(80);
+    A.sheet(150, 270, N, 3); const S = A.S, h = q.height * 0.5; c.goTo(l.bx, l.bz, 0.85); for (let i = 0; i < N; i++) { S.i = i; A.view(c, 90, 4.6, h, 24, (i * 0.13).toFixed(2)); A.sim(8); }
+    let n = 0; while (Math.hypot(q.root.x - l.bx, q.root.z - l.bz) > 0.75 && n++ < 500) A.sim(1); c.faceYaw = l.an; for (let i = 0; i < N; i++) { S.i = N + i; A.view(c, 90, 4.6, h, 24, c.state + ' ' + (c.gait.vb || 0).toFixed(1)); A.sim(8); }
+    A.sim(60); c.faceYaw = l.an + 2.4; for (let i = 0; i < N; i++) { S.i = 2 * N + i; const y = q.yaw; q.yaw = l.an; A.view(c, 20, 4.6, h, 24, ((y - l.an) * 57).toFixed(0)); q.yaw = y; A.sim(8); } return A.done(); }, id); L.save(tag + '_' + id, u); } };

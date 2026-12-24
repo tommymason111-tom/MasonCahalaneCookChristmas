@@ -1,0 +1,4 @@
+// a mode played for a while at a house, every error with where it came from. args: place mode seconds
+const kit = require('../floorw/kit2.js');
+module.exports = async (o) => { const { log, args } = o, pg = await kit.open({ ...o, place: args[0], mode: args[1] }); const seen = {}; pg.on('pageerror', e => { const k = (e.stack || String(e)).split('\n').slice(0, 5).join(' | ').replace(/http:\/\/[^/]*\//g, '').slice(0, 700); seen[k] = (seen[k] || 0) + 1; });
+  const r = await pg.evaluate(async (secs) => { const X = XM, E = {}; let n = 0; for (let i = 0; i < 30 * secs; i++) { try { X.sim(1 / 30); n++; } catch (e) { const k = (e.stack || String(e)).split('\n').slice(0, 6).join(' | ').replace(/http:\/\/[^/]*\//g, ''); E[k] = (E[k] || 0) + 1; } if (i % 30 === 0) await new Promise(r => setTimeout(r)); } return { n, E }; }, +args[2] || 40); log(JSON.stringify(r).slice(0, 2500)); log(JSON.stringify(seen).slice(0, 2500)); };

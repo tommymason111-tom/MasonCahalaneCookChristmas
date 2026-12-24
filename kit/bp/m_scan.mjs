@@ -1,0 +1,9 @@
+import { MINI } from '/__mini.mjs';
+export default async (T) => { const M = await MINI(['paul', 'joan', 'charli'], ['scanner']), { sim, aim, go, pic, eye, who, chest, g, E } = M, SC = E.by.scanner, pics = [], info = { log: M.log, spots: [...SC.sets.values()].map(s => s.c.id + s.spots.length) };
+  const row = ['paul', 'joan', 'charli'].map(who), put = () => row.forEach((c, i) => c.rag.placeAt((i - 1) * 0.7, -2, 0)); put(); go(0, 0.2); sim(4); put(); g.loose.grab(g.loose.list[0]); for (let i = 0; i < 12; i++) { sim(); put(); } info.ready = SC.held.ready; const at = [];
+  for (let k = 0; k < 4; k++) for (const c of row) { const q = chest(c); q.y += [0.12, -0.16, -0.1, -0.5][k]; q.x += [0.05, -0.04, 0.2, 0.07][k]; aim(q); sim(); put(); sim(); g.loose.held.use.go(null); for (let i = 0; i < 11; i++) { sim(); put(); } }
+  info.on = [...SC.sets.values()].map(s => s.c.id + ':' + s.on.map(o => o.nm)); info.count = [...SC.count]; for (let i = 0; i < 40; i++) { sim(); put(); } info.tells = M.tells;
+  pics.push(['m_row', pic([0, 1.35, 0.2], [0, 1.0, -2], 50)]); { const q = chest(row[1]); pics.push(['m_joan', pic([q.x + 0.2, q.y + 0.1, q.z + 0.85], [q.x, q.y - 0.12, q.z], 45)]); } { const q = chest(row[0]); pics.push(['m_paul', pic([q.x - 0.7, q.y + 0.1, q.z + 0.75], [q.x, q.y - 0.1, q.z], 45)]); }
+  aim(chest(row[2])); sim(3); pics.push(['m_eye', eye()]); g.loose.held.use.go(null); sim(3, 1 / 60); pics.push(['m_fire', eye()]);
+  sim(20); aim(new M.V(1.6, 1.6, -4.9)); sim(12); g.loose.held.use.go(null); sim(20); aim(new M.V(-1.3, 0, -0.6)); sim(12); g.loose.held.use.go(null); sim(20); info.air = SC.air.map(a => [a.kind, a.done, a.pos.toArray().map(v => +v.toFixed(2)), a.nn.toArray().map(v => +v.toFixed(1))]); pics.push(['m_wall', pic([1.2, 1.7, -3.9], [1.6, 1.6, -4.9], 45)]);
+  E.clear(); sim(3); info.clear = [SC.air.length, [...SC.sets.values()].map(s => s.mesh.visible), !!g.loose.held, SC.mesh.position.toArray()]; return { pics, info }; };

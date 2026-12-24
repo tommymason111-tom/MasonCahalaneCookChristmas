@@ -1,0 +1,8 @@
+// a little page with just our own shapes in it: node (small.sh) t_bp_look.js LABEL file.js(exports show(T) -> [{obj, cams}]) out
+const fs = require('fs'), path = require('path');
+module.exports = async (o) => { const { log, args, fresh, url } = o, pg = await fresh(), base = url('').replace('/index.html', ''); pg.on('pageerror', e => log('PAGE ERROR', String(e.stack).slice(0, 600)));
+  await pg.route('**/__bp.html', r => r.fulfill({ contentType: 'text/html', body: `<html><body style="margin:0"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/","meshoptimizer/simplifier":"https://cdn.jsdelivr.net/npm/meshoptimizer@0.22.0/meshopt_simplifier.module.js","cannon-es":"https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"}}</script></body></html>` }));
+  await pg.route('**/__bp.mjs', r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(args[0], 'utf8') }));
+  await pg.route('**/__mini.mjs', r => r.fulfill({ contentType: 'text/javascript', body: fs.readFileSync(process.env.SX + '/mini.mjs', 'utf8') })); pg.on('console', m => /warn|error/.test(m.type()) && log(m.text().slice(0, 300)));
+  await pg.goto(base + '/__bp.html'); const r = await pg.evaluate(async () => { const m = await import('/__bp.mjs'); const T = await import('three'); const L = await m.default(T); return L; });
+  for (const [n, d] of r.pics || []) fs.writeFileSync(process.env.SX + '/' + n + '.jpg', Buffer.from(d.split(',')[1], 'base64')); log(JSON.stringify(r.info || {})); };

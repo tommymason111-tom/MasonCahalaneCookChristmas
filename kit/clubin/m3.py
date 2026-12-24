@@ -1,0 +1,6 @@
+import sys; sys.argv=['x']; exec(open('/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/clubin/at.py').read())
+P=lambda n,*a,**k: print(n, on(*a,**k))
+for n,px,py in [('table left',90,975),('table far left',630,922),('table right corner',1716,1085),('front corner',1040,1300),('join near',385,1100),('join far',1010,985),('right corner top',1716,1075)]: P(n,px,py,y=.75)
+for n,px,py in [('box a bottom right',350,1212),('box a bottom left?',0,1290),('box b bottom right',1262,1000),('hc foot L',1185,1005),('hc foot',1370,1000)]: P(n,px,py,y=.02)
+for n,px,py in [('chair3 rail L',1568,790),('chair3 rail R',1962,800),('chair2 rail L',1262,800),('chair2 rail R',1700,830),('chair1 L',950,790),('chair1 R',1225,800),('chairs at right R',2000,775)]: P(n,px,py,y=.93)
+for n,px,py in [('hc top L',1230,690),('hc top R',1370,705)]: P(n,px,py,y=.92)
