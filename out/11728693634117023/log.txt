@@ -1,0 +1,13 @@
+pgK_h2 39s opened
+pgK_h2 40s PG here true true
+pgK_h2 40s PG MODE  hangry PLAY POOL there true
+pgK_h2 40s PG pressed it: card false  playing false view true
+pgK_h2 45s PG knocked them: still true on false game  score false
+pgK_h2 45s PG BACK: view false card false on false obj 
+pgK_h2 45s 
+MODE  hangry PLAY POOL there true
+pressed it: card false  playing false view true
+knocked them: still true on false game  score false
+BACK: view false card false on false obj 
+pgK_h2 45s page errors 0
+pgK_h2 45s PROBLEMS 1 warning sharper: strips could not be checked
