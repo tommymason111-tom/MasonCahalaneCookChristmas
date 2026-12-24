@@ -1,0 +1,4 @@
+pr_t 52s NOT LINKED | things | lambert,highp,srgb,false,,uv,false,false,false,false,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,,false,0,,1,5,0,0,1,0,1,0,0,0,0,2,4,0,0, | Fragment shader is not compiled.
+
+pr_t 52s {"L":1,"built":true,"n":82}
+pr_t 52s PROBLEMS 1 warning sharper: strips could not be checked
