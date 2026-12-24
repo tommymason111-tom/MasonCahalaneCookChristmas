@@ -24,7 +24,7 @@ const RS = Float64Array.from({ length: N }, (_, i) => R(i)), MS = Float64Array.f
 export class Balls {
   constructor() { for (const k of ['x', 'z', 'y', 'vx', 'vz', 'vy', 'wx', 'wy', 'wz']) this[k] = F(); this.up = new Uint8Array(N); this.felt = new Uint8Array(N); this.moving = false; this.shot = null; this.hear = null; this.seen = {}; this.rack(); }      // (up: 2 on the table, 1 dropping, 0 gone)
   rack() {
-    const r = POOL.ball, D = [0, 8, 1, 2, BLACK, 9, 10, 3, 11, 4, 5, 12, 6, 13, 14]; let k = 0; this.clear(); for (let row = 0; row < 5; row++) for (let i = 0; i <= row; i++) { const b = D[k++]; this.x[b] = (i - row / 2) * (r * 2 + 0.0002) + (Math.random() - 0.5) * 0.0002; this.z[b] = FOOT + (row - 2) * (r * 1.7321 + 0.0002) + (Math.random() - 0.5) * 0.0002; }
+    const r = POOL.ball, D = [0, 8, 1, 2, BLACK, 9, 10, 3, 11, 4, 5, 12, 6, 13, 14]; let k = 0; this.clear(); for (let row = 0; row < 5; row++) for (let i = 0; i <= row; i++) { const b = D[k++]; this.x[b] = (i - row / 2) * (r * 2 + 0.0001) + (Math.random() - 0.5) * 0.0003; this.z[b] = FOOT + (row - 2) * (r * 1.7321 + 0.0001) + (Math.random() - 0.5) * 0.0003; }
     this.x[WHITE] = 0.05; this.z[WHITE] = HEAD - 0.03; this.y.fill(0); this.up.fill(2); this.shot = null;
   }
   clear() { for (const k of ['vx', 'vz', 'vy', 'wx', 'wy', 'wz']) this[k].fill(0); this.moving = false; }
@@ -76,10 +76,10 @@ export class Balls {
   }
   // a ball hit into others it's touching (the break, most of all): they all push on each other at once, as springy as real ones are, a few millionths of a second at a time. (One knock after another would send it all out through a single ball)
   crowd(a, b) {
-    const { x, z, vx, vz, up } = this, C = PACK, near = 0.0009; let n = 0; C[n++] = a; C[n++] = b; for (let k = 0; k < n; k++) for (let j = 0; j < N; j++) { if (up[j] !== 2) continue; let had = false; for (let q = 0; q < n; q++) if (C[q] === j) had = true; if (had) continue; const i = C[k], dx = x[j] - x[i], dz = z[j] - z[i], S = RS[i] + RS[j] + near; if (dx * dx + dz * dz < S * S) C[n++] = j; } if (n < 3) return false;
-    if (this.hear) this.hear('ball', Math.hypot(vx[a] - vx[b], vz[a] - vz[b]), a); const dt = 6e-6; let quiet = 0;
-    for (let s = 0; s < 900 && quiet < 40; s++) { let any = false;
-      for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) { const i = C[p], j = C[q], dx = x[j] - x[i], dz = z[j] - z[i], S = RS[i] + RS[j], d2 = dx * dx + dz * dz; if (d2 >= S * S) continue; const l = Math.sqrt(d2), nx = dx / l, nz = dz / l, d = S - l, w = (vx[i] - vx[j]) * nx + (vz[i] - vz[j]) * nz, f = 9.4e9 * d * Math.sqrt(d) * (w > 0 ? 1 : BOUNCE * BOUNCE) * dt; any = true; vx[i] -= nx * f / MS[i]; vz[i] -= nz * f / MS[i]; vx[j] += nx * f / MS[j]; vz[j] += nz * f / MS[j]; }
+    const { x, z, vx, vz, up } = this, C = PACK, near = 0.0012; let n = 0; C[n++] = a; C[n++] = b; for (let k = 0; k < n; k++) for (let j = 0; j < N; j++) { if (up[j] !== 2) continue; let had = false; for (let q = 0; q < n; q++) if (C[q] === j) had = true; if (had) continue; const i = C[k], dx = x[j] - x[i], dz = z[j] - z[i], S = RS[i] + RS[j] + near; if (dx * dx + dz * dz < S * S) C[n++] = j; } if (n < 3) return false;
+    if (this.hear) this.hear('ball', Math.hypot(vx[a] - vx[b], vz[a] - vz[b]), a); const dt = 1.2e-5; let quiet = 0;
+    for (let s = 0; s < 700 && quiet < 40; s++) { let any = false;
+      for (let p = 0; p < n; p++) for (let q = p + 1; q < n; q++) { const i = C[p], j = C[q], dx = x[j] - x[i], dz = z[j] - z[i], S = RS[i] + RS[j], d2 = dx * dx + dz * dz; if (d2 >= S * S) continue; const l = Math.sqrt(d2), nx = dx / l, nz = dz / l, d = S - l, w = (vx[i] - vx[j]) * nx + (vz[i] - vz[j]) * nz, f = 9.4e8 * d * Math.sqrt(d) * (w > 0 ? 1 : BOUNCE * BOUNCE) * dt; any = true; vx[i] -= nx * f / MS[i]; vz[i] -= nz * f / MS[i]; vx[j] += nx * f / MS[j]; vz[j] += nz * f / MS[j]; }
       for (let p = 0; p < n; p++) { const i = C[p]; x[i] += vx[i] * dt; z[i] += vz[i] * dt; } quiet = any ? 0 : quiet + 1; }
     return true;
   }
