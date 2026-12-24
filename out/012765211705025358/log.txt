@@ -1,0 +1,15 @@
+PO_t3 24s visit 1: ready at 10169 ms, pressed 1061 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 12 MB, in the 12 s after 482 MB, longest step 212 ms, over 60: 13, longest task 351
+PO_t3 24s    +1417 ms: 104 ms step, sent nothing big
+PO_t3 24s    +1588 ms: 208 ms step, sent 48MB 4096x3072 ImageBitmap 88ms, 48MB 4096x3072 ImageBitmap 68ms [WebGLShadowMap.base quality.js 502 < sm.render quality.js 508 < Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 | Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:38279/js/xmas main.js 199]
+PO_t3 24s    +1947 ms: 139 ms step, sent nothing big
+PO_t3 24s    +3597 ms: 62 ms step, sent nothing big
+PO_t3 24s    +3685 ms: 118 ms step, sent 32MB 4096x2048 ImageBitmap 52ms, 32MB 4096x2048 ImageBitmap 48ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:38279/js/xmas main.js 199]
+PO_t3 24s    +3931 ms: 166 ms step, sent nothing big
+PO_t3 24s    +5944 ms: 212 ms step, sent 48MB 4096x3072 ImageBitmap 75ms, 48MB 4096x3072 ImageBitmap 80ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:38279/js/xmas main.js 199]
+PO_t3 24s    +6301 ms: 103 ms step, sent nothing big
+PO_t3 24s    +7938 ms: 148 ms step, sent 32MB 4096x2048 ImageBitmap 49ms, 32MB 4096x2048 ImageBitmap 49ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:38279/js/xmas main.js 199]
+PO_t3 24s    +8197 ms: 82 ms step, sent nothing big
+PO_t3 24s    +10099 ms: 203 ms step, sent 48MB 4096x3072 ImageBitmap 72ms, 48MB 4096x3072 ImageBitmap 68ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:38279/js/xmas main.js 199]
+PO_t3 24s    +10457 ms: 92 ms step, sent nothing big
+PO_t3 24s    +12276 ms: 137 ms step, sent 32MB 4096x2048 ImageBitmap 42ms, 32MB 4096x2048 ImageBitmap 57ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:38279/js/xmas main.js 199]
+PO_t3 24s    marks {"photos":5324,"ready":10169,"family":10268,"in-lisa":10268,"in-joan":13173,"in-charli":15156,"in-karen":17527,"in-paul":19421,"in-michael":21676,"in-sophie":23738}

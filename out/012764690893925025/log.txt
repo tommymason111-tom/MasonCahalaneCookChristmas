@@ -1,0 +1,21 @@
+PN_s1 21s visit 1: ready at 7699 ms, pressed 1119 ms on, everybody in at NaN (from the press), sent before ready 618 MB, between ready and the press 33 MB, in the 12 s after 494 MB, longest step 129 ms, over 60: 7, longest task 310
+PN_s1 21s    +1258 ms: 84 ms step, sent nothing big
+PN_s1 21s    +1358 ms: 129 ms step, sent nothing big
+PN_s1 21s    +3250 ms: 101 ms step, sent nothing big
+PN_s1 21s    +5440 ms: 119 ms step, sent nothing big
+PN_s1 21s    +7130 ms: 84 ms step, sent nothing big
+PN_s1 21s    +9123 ms: 75 ms step, sent nothing big
+PN_s1 21s    +10616 ms: 81 ms step, sent nothing big
+PN_s1 21s    marks {"photos":4427,"ready":7699,"family":7782,"in-lisa":7787,"in-joan":10173,"in-charli":12065,"in-karen":14240,"in-paul":15945,"in-michael":17935,"in-sophie":19431}
+PN_s1 41s visit 2: ready at 6263 ms, pressed 1137 ms on, everybody in at 7924 (from the press), sent before ready 618 MB, between ready and the press 137 MB, in the 12 s after 680 MB, longest step 127 ms, over 60: 3, longest task 323
+PN_s1 41s    +2899 ms: 119 ms step, sent nothing big
+PN_s1 41s    +4816 ms: 104 ms step, sent nothing big
+PN_s1 41s    +10518 ms: 127 ms step, sent nothing big
+PN_s1 64s visit 3: ready at 10234 ms, pressed 1050 ms on, everybody in at 4660 (from the press), sent before ready 618 MB, between ready and the press 89 MB, in the 12 s after 778 MB, longest step 133 ms, over 60: 5, longest task 324
+PN_s1 64s    +5691 ms: 70 ms step, sent nothing big
+PN_s1 64s    +5815 ms: 63 ms step, sent nothing big
+PN_s1 64s    +9144 ms: 133 ms step, sent nothing big
+PN_s1 64s    +10103 ms: 73 ms step, sent 16MB 2048x2048 ImageBitmap 21ms, 16MB 2048x2048 ImageBitmap 26ms [go details_25b.js 493 < Object.fn details_25b.js 491 < Object.update details.js 157 < Object.frame main.js 975 < tick main.js 195]
+PN_s1 64s    +10959 ms: 100 ms step, sent 16MB 2048x2048 ImageBitmap 28ms, 16MB 2048x2048 ImageBitmap 29ms [go details_25b.js 493 < Object.fn details_25b.js 491 < Object.update details.js 157 < Object.frame main.js 975 < tick main.js 195]
+PN_s1 64s    marks {"photos":7457,"ready":10234,"family":10350,"in-lisa":10352,"in-joan":11599,"in-charli":12140,"in-karen":12820,"in-paul":13334,"in-michael":14066,"in-sophie":14606,"in-jimmy":15211,"photos-late":15777,"details":15935,"all-in":15944}
+PN_s1 64s no errors
