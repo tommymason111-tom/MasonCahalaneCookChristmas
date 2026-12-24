@@ -18,6 +18,7 @@ export const DOES = [
   { k: 'bring', icon: '🧲', name: 'Bring here', can: (g, id) => (id === 'teddy' ? !!g.teddy : !!them(g, id) && !nansGame(id)) },
   { k: 'talk', icon: '💬', name: (id) => (id === 'teddy' ? 'Bark' : 'Say something'), can: (g, id) => (id === 'teddy' ? !!g.teddy : !!them(g, id)) },
   { k: 'move', icon: '🎭', name: 'Next move', can: (g, id) => id !== 'teddy' && !!them(g, id) && !nansGame(id) && !!(g.life && g.life.habits) },
+  { k: 'chat', icon: '🗣️', name: 'Have a chat', can: (g, id) => id !== 'teddy' && !!them(g, id) && !nansGame(id) && !!(g.life && g.life.talks) },
   { k: 'fling', icon: '🚀', name: 'Fling', can: (g, id) => id !== 'teddy' && !!them(g, id) && !nansGame(id) }];
 export const doesName = (d, id) => (typeof d.name === 'function' ? d.name(id) : d.name);
 
@@ -32,6 +33,7 @@ export function doTo(g, id, what) {
   if (what === 'move') { const B = g.life.bird, two = (id === 'paul' || id === 'michael') && them(g, 'paul') && them(g, 'michael') && B, far = inFront(g, 2.2), k = c.devN = (c.devN ?? -1) + 1;
     if (two && k % 8 === 0) { const f = g.player.fwd; if (B.show(far.x, far.z, Math.atan2(-f.z, f.x))) return 'Paul and Michael\'s handshake'; }
     if (g.onFeet) g.onFeet(c, far.x, far.z, far.yaw); else c.rag.placeAt(far.x, far.z, far.yaw); c.faceYaw = far.yaw; return n + ': ' + g.life.habits.show(c); }
+  if (what === 'chat') return n + ': ' + g.life.talks.show(null, id);      // (the next of their conversations, two steps in front of you)
   if (what === 'talk') { const B = Object.keys(c.banks || {}), b = B[Math.floor(Math.random() * B.length)]; if (b) c.say(b, 5); return n; }
   c.knockOut('launched'); const f = g.player.fwd; for (const pt of c.rag.list) pt.body.velocity.set(f.x * 9, 6, f.z * 9); sfx('punch', c.pos, 1); return n;
 }

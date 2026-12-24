@@ -546,7 +546,7 @@ export class Item {
     if (m) m.scale.setScalar(b * k); this.radius = this.def.radius * b * k; if (this.halo) this.halo.size = this.radius * 7; this.sizeK = k; this.reach = 0;
   }
   reset() {
-    this.bitesLeft = this.def.bites;
+    this.bitesLeft = this.def.bites; this.tiny = false;      // (tiny: THE mince pie, xmas/extras/mincepie.js)
     this.heldBy = null;
     this.resting = false;
     this.dead = false;

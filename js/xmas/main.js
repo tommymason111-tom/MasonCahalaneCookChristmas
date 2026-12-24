@@ -3,6 +3,7 @@
 // and runs the loop. The engine underneath (ragdolls, gait, physics, hands, food, level kit) is Ronnie Simulator's.
 import './ledger.js';      // (first: it lists whatever goes on the graphics chip, so a house can be cleared away completely)
 import * as THREE from 'three';
+import { Bar } from './bar.js';
 import { TUNING } from '../config.js';
 import { ItemManager, foodSize } from '../foods.js';
 import { Character } from '../character.js';
@@ -34,12 +35,15 @@ import { Teddy } from './teddy.js';
 import { sharpenTeddy, forgetTeddy } from './teddybody.js';
 import { Life } from './life.js';      // (the family getting on with their own day, and their everyday habits)
 import { Loose } from './loose.js';      // (the little things you can pick up: mugs, frames, cushions... room.loose)
+import { FoodFight } from './foodfight.js';      // (throw a few too many bits of food and three or four of them throw it back)
 import { sweep } from '../sweep.js';
 import { updateWind } from '../wind.js';
+import { Tipsy } from './tipsy.js';      // (a few beers. Before anything's drawn: it puts one number in the shaders)
 import { Look, richMaterials } from '../look.js';      // (HIGH / ULTRA: soft shading in the corners, the glow on the lights, the grade; richer materials)
 import { roomEnvTex } from '../levels/sandybay_tex.js';
 import { grassTufts } from '../levels/outdoor.js';      // (the breeze in the bushes, hedges and trees: all in the shader)
 import { Driving } from './drive.js';      // (the family's cars, and driving them)
+import { Tubs } from './choctub.js';      // (the tubs of chocolates that open)
 import { initDetails } from './details.js';      // (the little details: steam, the tree's lights, the clocks, the cat, the post... details.js)
 import { hitWord, showHit } from './hitwords.js';      // (BOP! THWACK! WALLOP!: a different word each time)
 import { SMALL_DEVICE, letGo } from '../letgo.js';
@@ -354,6 +358,7 @@ game.teddy = teddy;
 let life = null; try { life = new Life(game); } catch (e) { console.warn('life', e); }
 let loose = null; try { loose = new Loose(game); } catch (e) { console.warn('loose', e); }
 game.loose = loose; spawnGuard.loose = loose;
+let fight = null; try { fight = new FoodFight(game); } catch (e) { console.warn('food fight', e); } game.fight = fight;
 if (loose && room.doors && room.doors.length) try { loose.batchMovers(room.doors.map(d => d.group)); } catch (e) { console.warn('door batch', e); }      // (the doors, drawers and cupboard fronts: a few draw calls, not one each)
 // a chair (or stool) that's picked up stops being a seat till it's put down again, the right way up, wherever it lands
 if (loose) {
@@ -367,9 +372,11 @@ if (loose) {
 const carrier = SEL.mode === 'fling' ? null : new Carry(game);      // (Free Roam, Feed Nan: GRAB someone, like in Fling)
 game.carrier = carrier;
 player.releaseExtra = (h) => h.extra && h.extra.teddy ? teddy.play.letGo(h) : loose && loose.releaseVR(h);
+let tubs = null; try { tubs = game.tubs = await Tubs.make(game); } catch (e) { console.warn('tubs', e); }
 game.modeNow = () => mode;
 game.life = life;
-window.XM = { stereo, physics, get far() { return farCopies; }, get driving() { return driving; }, get dream() { return dream; }, get solid() { return solid; }, loadTimes: () => window.__xmLoadTimes(), pics: piccache.stats, look, THREE, game, mode, cast, player, room, scene, renderer, camera, items, teddy, sim: (dt) => { wake(); frame(dt); }, app: APP_API };
+let tipsy = null; try { tipsy = game.tipsy = new Tipsy(game, look); } catch (e) { console.warn('tipsy', e); }      // (what a few drinks do to you: tipsy.js)
+window.XM = { stereo, physics, get far() { return farCopies; }, get driving() { return driving; }, get dream() { return dream; }, get bar() { return bar; }, get solid() { return solid; }, loadTimes: () => window.__xmLoadTimes(), pics: piccache.stats, look, THREE, game, mode, cast, player, room, scene, renderer, camera, items, teddy, sim: (dt) => { wake(); frame(dt); }, app: APP_API };
 let details = null;      // (the little details: built once everyone's here, a few milliseconds a frame while you play: bringIn() below)
 
 // Michael has a sit down now and then (Free Roam, Feed Nan): a free seat in the lounge (not Nan's), his stick leant on it
@@ -379,7 +386,7 @@ function michaelSits(dt) {
   if (m.down) { if (sitter.seat) { sitter.seat = null; seats.release('michael'); m.seated = false; m.active = true; m.faceYaw = null; sitter.t = 40; } return; }
   if (m.birdPair && sitter.seat) { sitter.seat = null; seats.release('michael'); sitter.t = 40; }      // (up for the handshake with Paul: birdpair.js)
   if (!sitter.seat) {
-    if ((sitter.t -= dt) > 0 || m.state !== 'idle' || !m.active || m.seated || m.birdPair) return;
+    if ((sitter.t -= dt) > 0 || m.state !== 'idle' || !m.active || m.seated || m.birdPair || m.talkIn) return;
     const h = room.quiz.host, free = room.quiz.seats.filter(s => !(h && Math.hypot(s.x - h.x, s.z - h.z) < 0.2) && !seats.taken(s, 'michael'));
     if (!free.length) { sitter.t = 15; return; }
     sitter.seat = free[Math.floor(Math.random() * free.length)]; seats.claim(sitter.seat, 'michael'); sitter.sat = 0; sitter.go = 0; sitter.for = 25 + Math.random() * 20; m.active = false; return;
@@ -409,7 +416,7 @@ function bite(it, hand) {
   lastBite = G.time;
   const at = _b.copy(player.head).addScaledVector(player.fwd, 0.7);
   if (it.def.cracker) { pullCracker(it); return; }
-  if (it.def.prop) return;
+  if (it.def.prop || (tubs && tubs.bite(it, hand))) return;
   it.bitesLeft--;
   const fx = _a.copy(player.mouth).addScaledVector(player.fwd, 0.12);
   sfx(it.def.drink ? 'slurp' : 'chomp', fx, 1);
@@ -422,7 +429,7 @@ function bite(it, hand) {
   if (it.bitesLeft <= 0) {
     later(() => sfx('gulp', null, 1), 220);
     for (const h of player.hands) if (h.held === it) h.held = null; if (player.flatHolder && player.flatHolder.held === it) player.flatHolder.held = null;
-    items.remove(it); items.queueRespawn(it.type); if (extras) extras.ate(it.def, it);
+    items.remove(it); if (!it.tiny) items.queueRespawn(it.type); if (extras) extras.ate(it.def, it); if (tipsy) tipsy.drink(it.def);
   } else it.obj.scale.setScalar(0.55 + 0.45 * it.eatFraction);
 }
 // a cracker: pull it (EAT with it in your hand, or bring it to your mouth in VR): BANG, a hat, a joke
@@ -439,6 +446,9 @@ function pullCracker(it) {
   const near = cast.filter(c => c.pos.distanceTo(player.head) < 5); if (near.length) later(() => near[0].say(['Groan.', 'That is TERRIBLE.', 'Hahaha! No.', 'Put your hat on!'][Math.floor(Math.random() * 4)], 3), 1200);
 }
 
+// THE NEIGHBOURS (npc.js): fetched the first time you're out of doors in Free Roam, and nothing at all till then
+let npc = null, npcAsked = false; const everyone = () => (npc && npc.all.length ? npc.all : cast);
+function wakeNpc() { if (room.indoors && room.indoors(player.head.x, player.head.z)) return; npcAsked = true; import('./npc.js').then(m => { if (!W.dead) npc = game.npc = XM.npc = new m.Neighbours(game, { mode: () => SEL.mode, car: () => driving && driving.driving ? driving.now : null }); }).catch(e => console.warn('neighbours', e)); }
 // thrown things hit people (light ones shove, hard ones knock them flat); sweets thrown to Nan are caught and eaten
 function hits() {
   for (let i = items.items.length - 1; i >= 0; i--) {
@@ -446,20 +456,20 @@ function hits() {
     if (it.dead || it.heldBy || it.resting || !it.thrownByPlayer || it.vel.lengthSq() < 1.2) continue;
     _b.addVectors(it.prev, it.pos).multiplyScalar(0.5);
     let part = null, c = null;
-    for (const x of cast) { part = x.partAt(it.pos, it.radius + 0.04) || x.partAt(_b, it.radius + 0.04); if (part) { c = x; break; } }
+    for (const x of everyone()) { part = x.partAt(it.pos, it.radius + 0.04) || x.partAt(_b, it.radius + 0.04); if (part) { c = x; break; } }
     if (!part) continue;
-    if (mode && mode.onHitWith && mode.onHitWith(c, it)) continue;      // (Feed Nan: she catches it)
+    if ((mode && mode.onHitWith && mode.onHitWith(c, it)) || (tubs && tubs.radar.caught(c, it))) continue;      // (Feed Nan: she catches it)
     _a.copy(it.vel).multiplyScalar(it.def.mass * 6 * (c.id === 'michael' ? 0.6 : 1));      // (Michael's wobbly: only a proper whack knocks him down)
     const res = c.hitBy(part, it.pos, _a, false);
     { const hw = hitWord(res === 'ko' ? 'heavy' : it.vel.length() * it.def.mass > 1.5 ? 'medium' : 'light', it.type); sfx(hw.sfx, it.pos, hw.vol); showHit(words, hw, it.pos.clone().add({ x: 0, y: 0.25, z: 0 }), c.id); }
-    it.vel.multiplyScalar(-0.25); it.thrownByPlayer = false;
+    if (fight) fight.landed(c, it); it.vel.multiplyScalar(-0.25); it.thrownByPlayer = false;
   }
 }
 // VR: swinging a hand into someone
 function slaps() {
   for (const h of player.hands) {
     if (!h.tracked || h.held || h.heldPart || h.speed < 1.4) continue;
-    for (const c of cast) { if (mode && mode.noGrab && mode.noGrab(c)) continue; const part = c.partAt(h.pos, 0.09); if (!part) continue;      // (Nan's Hangry: no slapping Nan)
+    for (const c of everyone()) { if (mode && mode.noGrab && mode.noGrab(c)) continue; const part = c.partAt(h.pos, 0.09); if (!part) continue;      // (Nan's Hangry: no slapping Nan)
       const res = c.slap(part, h.pos, h.vel); if (res) { const hw = hitWord(res === 'ko' ? 'heavy' : h.speed > 2.5 ? 'medium' : 'light', 'hand'); sfx(hw.sfx, h.pos, hw.vol); showHit(words, hw, h.pos.clone().add({ x: 0, y: 0.25, z: 0 }), c.id); h.pulse(1, 80); }
       break; }
   }
@@ -473,11 +483,11 @@ const touch = useTouch({
   onLook: (dx, dy) => { if (!player.flatMode || G.over) return; if (loose && loose.looking) { loose.turn(dx, dy); return; }      // (looking at a picture: drag turns it)
     const k = 1 / zoom.k; player.flatYaw -= dx * k; player.flatPitch = THREE.MathUtils.clamp(player.flatPitch - dy * k, -1.35, 1.35); },      // (zoomed in: finer looking)
   onEat: () => { if (dream && dream.button('eat')) return; if (driving && driving.driving) { driving.horn(); return; } if (loose && loose.held && loose.held.use) { loose.held.use.go(null); return; }      // (a thing that does something: Lisa's scanner. extras/held.js)
-    const h = player.flatHolder?.held; if (!h) return; if (mode && mode.give && mode.give(h)) return; if (mode && mode.noEat) { touch.hint('No eating! Give it to Nan'); return; }      // (Nan's Hangry: it's all for Nan)
+    const h = player.flatHolder?.held; if (tubs && !(h && mode && mode.canGive && mode.canGive(h)) && tubs.act()) return; if (!h) return; if (mode && mode.give && mode.give(h) || npc && npc.give(h)) return; if (mode && mode.noEat) { touch.hint('No eating! Give it to Nan'); return; }      // (Nan's Hangry: it's all for Nan)
     if (h.def.cracker) { pullCracker(h); return; } player.flatEat(); },      // (Feed Nan: GIVE, by Nan)
   onTurbo: () => { if (driving && driving.driving && !player.menuLock) driving.turbo.next(); },
-  onThrow: () => { if (dream && dream.button('grab')) return; if (driving && driving.driving) return; if (SEL.mode === 'fling') { mode && mode.onGrabButton(); return; } grabOrThrow(); },
-  onGrab: () => { if (dream && dream.button('grab')) return; if (driving && driving.driving) return; if (SEL.mode === 'fling') { mode && mode.onGrabButton && mode.onGrabButton(); return; } grabOrThrow(); },
+  onThrow: () => { if (dream && dream.button('grab')) return; if (driving && driving.driving) return; if (SEL.mode === 'fling' && !player.flatHolder?.held) { mode && mode.onGrabButton(); return; } grabOrThrow(); },
+  onGrab: () => { if (dream && dream.button('grab')) return; if (driving && driving.driving) return; if (SEL.mode === 'fling' && !player.flatHolder?.held) { mode && mode.onGrabButton && mode.onGrabButton(); return; } grabOrThrow(); },      // (food in your hand in Fling: you throw that)
   onJump: () => jump(),
   onSit: () => toggleSit(),
   onPinch: (k) => { zoom.goal = THREE.MathUtils.clamp(zoom.goal * k, 1, ZOOM_MAX); return zoom.goal > 1.05; },
@@ -489,9 +499,10 @@ const touch = useTouch({
     if (!player.flatMode || G.over) return;
     ndc.set((x / window.innerWidth) * 2 - 1, -(y / window.innerHeight) * 2 + 1);
     raycaster.setFromCamera(ndc, camera);
+    if (bar && bar.tap(raycaster.ray)) return;
     if (dream && SEL.mode === 'roam' && dream.tap(raycaster.ray)) return;
     if (driving && driving.driving) { driving.nav.tap(raycaster.ray) || driving.turbo.tap(raycaster.ray); return; }      // (sat in a car: its sat nav)
-    const ray = raycaster.ray, reach = 3;
+    if (extras && extras.tap(raycaster.ray)) return; if (tiny()) return; const ray = raycaster.ray, reach = 3; if (tubs && tubs.tap(ray)) return;      // (the tub in your hand, or an open one: choctub.js)
     if (mode && mode.onTapRay && mode.onTapRay(ray)) return;      // (Nan's Hangry, lending someone a hand: favours.js)
     if (loose && loose.held && loose.held.use && loose.held.use.go(ray)) return;      // (something in your hand that you point and press. false: this tap's not for it, a door say)
     let best = null, bd = Infinity;
@@ -499,13 +510,14 @@ const touch = useTouch({
       const along = _a.subVectors(it.pos, ray.origin).dot(ray.direction);
       if (along > 0 && along < bd && ray.distanceSqToPoint(it.pos) < (it.radius + 0.07) ** 2) { bd = along; best = it; } }
     let part = null, c = null;
-    for (const x2 of cast) for (const p of x2.rag.list) { const b = p.body.position; _b.set(b.x, b.y, b.z);
+    for (const x2 of everyone()) for (const p of x2.rag.list) { const b = p.body.position; _b.set(b.x, b.y, b.z);
       const along = _a.subVectors(_b, ray.origin).dot(ray.direction);
       if (along > 0 && along < bd && ray.distanceSqToPoint(_b) < (p.radius + 0.05) ** 2) { bd = along; part = p; c = x2; best = null; } }
     // Teddy: a tap on him is always a pet (never a slap, never a fling)
     const td = teddy ? teddy.rayHit(ray) : Infinity;
     if (td < bd) { if (!teddy.play.tap(td > reach)) touch.hint('Get closer to Teddy!'); return; }
     if (room.doorTap && room.doorTap(ray, Math.min(bd, reach))) return;      // (a door you can open: the sheds', the fridge's)
+    if (room.park && room.park.club && room.park.club.pool && room.park.club.pool.tap(ray, Math.min(bd, reach + 1.6))) return;      // (a shot at the clubhouse's pool table: levels/clubpool.js)
     if (driving && canDrive() === true && driving.tap(ray, Math.min(bd, reach))) return;      // (one of the family's cars: in you get)
     // a loose prop (a mug, a photo frame, a cushion) nearer than anything else: pick it up
     const lh = loose && SEL.mode !== 'fling' ? loose.rayHit(ray, Math.min(bd, 6)) : null;
@@ -541,22 +553,23 @@ function updateZoom(dt) {
 }
 // ---------------- sitting down: any free seat near you (SIT on a screen, A / X in VR); moving stands you up ----------------
 function nearSeat() {
-  let best = null, bd = 1.25;
+  if (player.scale < 0.5) return null; let best = null, bd = 1.25;
   for (const s of room.park && room.park.club && room.park.club.near ? room.park.seats() : SEATS) { const d = Math.hypot(s.x - player.head.x, s.z - player.head.z); if (d < bd && Math.abs((room.floorAt ? room.floorAt(s.x, s.z) || 0 : 0) - (player.floorY || 0)) < 0.4 && !seats.taken(s, 'me')) { bd = d; best = s; } }
   return best;
 }
 function lifeSeat(s) { const ls = game.life && game.life.seats; return ls ? ls.find(o => Math.hypot(o.x - s.x, o.z - s.z) < 0.15) : null; }
+const tiny = () => player.scale < 0.5 && (touch.hint('You\'re far too small for that!'), true);      // (extras/mincepie.js)
 function toggleSit() {
-  if (G.over || SEL.mode === 'fling') return; if (dream && SEL.mode === 'roam' && dream.button('sit')) return;
+  if (G.over || SEL.mode === 'fling') return; if (dream && SEL.mode === 'roam' && dream.button('sit')) return; if (extras && !(driving && driving.driving) && !player.seated && extras.sit()) return;
   if (driving && driving.driving) { driving.getOut(); return; }
-  { const c = driving && canDrive() === true && driving.by(); if (c && !player.seated) { driving.getIn(c); return; } }
-  if (player.seated) { player.standUp(); return; }
+  { const c = driving && canDrive() === true && driving.by(renderer.xr.isPresenting ? 1.6 : undefined); if (c && !player.seated) { driving.getIn(c); return; } }
+  if (player.seated) { player.standUp(); return; } if (tiny()) return;
   const s = nearSeat(); if (!s) { touch.hint('No free seat here'); return; }
   seats.claim(s, 'me'); const ls = lifeSeat(s); if (ls && !ls.who) ls.who = 'me';
   player.sitAt(s); sfx('thud', null, 0.3);
 }
 player.onStand = (s) => { seats.release('me'); const ls = lifeSeat(s); if (ls && ls.who === 'me') ls.who = null; };
-player.onSitButton = () => toggleSit(); player.onJumpButton = () => jump();
+player.onSitButton = () => toggleSit(); player.onJumpButton = () => { if (driving && driving.cars.some(c => c.sign.visible)) toggleSit(); else jump(); };      // (stood by a car in the headset, its sign says A or X: so A gets you in as well, not a hop on the spot)
 // JUMP: a hop. Sat down, it gets you up
 function jump() { if (G.over || player.drive) return; if (player.seat) { toggleSit(); return; } if (player.jump()) sfx(SEL.mode === 'fling' ? 'boing' : 'whoosh', null, SEL.mode === 'fling' ? 0.4 : 0.22); }
 // the family's cars (Free Roam: in Nan's Hangry there's no time for a drive)
@@ -585,7 +598,7 @@ function reachable(a, b) { if (!lineBlocked(a, b)) return true; for (const o of 
 const isProp = (o) => o.isSkinnedMesh || o === player.rig || !!(o.userData && (o.userData.loose || o.userData.item || o.userData.live)) || /^windy|^door-batch$|^loose-batch$|^mover-batch$/.test(o.name) || DOORS.has(o) || (o.parent === scene && items.items.some(i => i.obj === o));
 const _md = new THREE.Vector3(), DOORS = new Set((room.doors || []).map(d => d.group)), solid = game.solid = new Solid(scene, isProp);
 // THE FLOOR YOU SEE (floortop.js): what everybody stands, lies and drops things on. (room.floorAt is the boards under it: a centimetre or two lower)
-const floor = floorTop(room, solid); room.floorTop = floor.top; room.floorUnder = floor.under; if (room.park) room.park.pool.join(game);      // (the swimming pool: whose splashes they are. levels/park_pool.js)
+const floor = floorTop(room, solid); room.floorTop = floor.top; room.floorUnder = floor.under; if (room.park) room.park.pool.join(game); const bar = game.bar = room.park && SEL.mode !== 'fling' ? new Bar(game) : null;      // (making drinks at the clubhouse: bar.js)      // (the swimming pool: whose splashes they are. levels/park_pool.js)
 { const on = room.park ? room.park.over(floor.on) : floor.on; room.drawnOn = driving ? driving.over(on) : on; } room.floorSeen = false; FLOOR.at = floor.top; FLOOR.up = 0.003; crumbs.floor = floor.under;
 const seenBlocked = (a, b) => { const d = a.distanceTo(b); return d >= 0.12 && solid.hits(a, b, d - 0.1); };
 // (a thing has size: if you can see any part of it (its middle, top, bottom or sides: a coat hanging in an open bay, under the
@@ -614,14 +627,15 @@ function inReach() {
 }
 // what GRAB would take: whoever you're looking at, close (they're picked up like in Fling), or else food or a loose prop in reach
 function aimTarget() {
+  if (player.scale < 0.5) return null;      // (the size of a toy: extras/mincepie.js)
   if (carrier && !carrier.who) { let best = null, bd = 2.1; camera.getWorldPosition(_a); camera.getWorldDirection(_b);
-    for (const c of cast) { if (c.down || c.seated && c === null || (mode && mode.noGrab && mode.noGrab(c))) continue; for (const pt of c.rag.list) { const p = pt.body.position; const vx = p.x - _a.x, vy = p.y - _a.y, vz = p.z - _a.z, along = vx * _b.x + vy * _b.y + vz * _b.z;
+    for (const c of everyone()) { if (c.down || c.seated && c === null || (mode && mode.noGrab && mode.noGrab(c))) continue; for (const pt of c.rag.list) { const p = pt.body.position; const vx = p.x - _a.x, vy = p.y - _a.y, vz = p.z - _a.z, along = vx * _b.x + vy * _b.y + vz * _b.z;
       if (along <= 0 || along > bd) continue; const dx = vx - _b.x * along, dy = vy - _b.y * along, dz = vz - _b.z * along; if (dx * dx + dy * dy + dz * dz < (pt.radius + 0.14) ** 2 && !lineBlocked(_a, _p0.set(p.x, p.y, p.z))) { bd = along; best = { c }; } } }
     if (best) return best; }
   return inReach();
 }
 function grabOrThrow() {
-  if (G.over) return;
+  if (G.over || tiny()) return;
   if (mode && mode.onThrow && mode.onThrow()) return;      // (the mop's a scrub, the phone's a snap: favours.js)
   if (teddy && teddy.play.holding) { teddy.play.grab(camera); return; }      // (Teddy's in your arms: he's put down, on his feet)
   if (carrier && carrier.who) { camera.getWorldDirection(_b); _b.y = 0; _b.normalize(); const v = 3 + Math.min(5, runSpeed) * 1.1; const c = carrier.launch(_b.x, _b.z, v, 3.2);
@@ -638,7 +652,7 @@ function updateTouchUI() {
   if (!eat) return;
   // (driving: the horn, and getting out. Nothing else)
   if (driving && driving.driving !== !!driving.shown) { driving.shown = driving.driving; document.body.classList.toggle('ui-drive', driving.shown); }
-  if (driving && driving.driving) { const Q = document.body.classList; if (Q.contains('ui-noeat')) Q.remove('ui-noeat'); touch.setEatLabel('HORN', true); touch.setSit(true, false, 'GET OUT'); return; }
+  if (driving && driving.driving) { const Q = document.body.classList; if (Q.contains('ui-noeat')) Q.remove('ui-noeat'); touch.setEatLabel('HORN', true); touch.setSit(true, false, driving.now.C.hop ? 'GET OFF' : 'GET OUT'); return; }
   if (SEL.mode !== 'fling') {
     const lh = loose && loose.held, pic = !!(lh && loose.isPicture(lh)), ted = !!(teddy && teddy.play.holding), holding = !!(held || lh || ted || (carrier && carrier.who)), B = document.body.classList;
     // the one GRAB button: dimmed until you're aiming at someone (or something) in reach; THROW while you're holding anything
@@ -647,15 +661,16 @@ function updateTouchUI() {
     touch.setZoomLabel(pic ? '🖼️ LOOK' : '🔍 ZOOM', pic ? '🖼️ LOWER' : '🔍 ZOOMED', pic ? !!loose.looking : zoom.goal > 1.05);
     if (lh) { document.getElementById('btn-throw')?.classList.remove('off'); const w = lh.use && lh.use.word; if (w) { if (eat.textContent !== w || eat.classList.contains('off')) touch.setEatLabel(w, true); } if (B.contains('ui-noeat') !== !w) B.toggle('ui-noeat', !w); if (B.contains('ui-nothrow')) B.remove('ui-nothrow'); touch.setSit(!!nearSeat(), player.seated); return; }
   }
-  if (SEL.mode !== 'fling') { const c = driving && !player.seated && canDrive() === true && driving.by(), s = !!nearSeat(), w = !c && !s && dream && dream.steal && dream.steal.word; touch.setSit(!!c || s || !!w, player.seated, c ? 'DRIVE' : w || ''); }      // (w: the dream)
-  const give = held && mode && mode.canGive && mode.canGive(held);
-  const label = !held ? 'EAT' : give ? 'GIVE' : held.def.cracker ? 'PULL' : held.def.drink ? 'DRINK' : held.def.prop ? '—' : 'EAT';
+  if (SEL.mode !== 'fling') { const c = driving && !player.seated && canDrive() === true && driving.by(), s = !!nearSeat(), w = (!c && !player.seated && extras && extras.word) || (!c && !s && dream && dream.steal && dream.steal.word); touch.setSit(!!c || s || !!w, player.seated, c ? c.C.word || 'DRIVE' : w || ''); }      // (w: the dream)
+  const give = held && (mode && mode.canGive && mode.canGive(held) || npc && npc.canGive(held));
+  const tub = tubs && !give ? tubs.word(held) : '';      // (OPEN, TAKE ONE)
+  const label = tub || (!held ? 'EAT' : give ? 'GIVE' : held.def.cracker ? 'PULL' : held.def.drink ? 'DRINK' : held.def.prop ? '—' : 'EAT');
   if (eat.textContent !== label) eat.textContent = label;
-  const off = !held || (!!held.def.prop && !held.def.cracker) || (!!(mode && mode.noEat) && !give);      // (a real true/false: toggle('off', undefined) flips the class every frame, which made EAT flicker. Nan's Hangry: only GIVE, by Nan)
+  const off = tub ? tub === 'EMPTY' : !held || (!!held.def.prop && !held.def.cracker) || (!!(mode && mode.noEat) && !give);      // (a real true/false: toggle('off', undefined) flips the class every frame, which made EAT flicker. Nan's Hangry: only GIVE, by Nan)
   if (eat.classList.contains('off') !== off) eat.classList.toggle('off', off);
   document.getElementById('btn-throw')?.classList.toggle('off', !held);
   // EAT only when you're holding something you can eat (or drink, or pull); THROW only when you're holding something
-  const noEat = off || !!held.def.veg, noThrow = !held, B = document.body.classList;
+  const noEat = tub ? false : off || !!held.def.veg, noThrow = !held, B = document.body.classList;
   if (B.contains('ui-noeat') !== noEat) B.toggle('ui-noeat', noEat); if (B.contains('ui-nothrow') !== noThrow) B.toggle('ui-nothrow', noThrow);
 }
 // keyboard on a computer: WASD / arrows to walk (touch.js), E eat, F / space throw, mouse drag to look
@@ -692,13 +707,13 @@ function playHere(m) { SEL.test = false; SEL.mode = game.modeId = m; replay(); i
 // (developer mode on a phone or computer: the test room's Nan's Hangry, begun where you're stood. Already in Nan's Hangry: that one does)
 function testHere() { if (SEL.mode === 'hangry') return true; if (SEL.mode === 'fling' || ME === 'joan') return false; if (mode && mode.dispose) mode.dispose(); SEL.test = true; SEL.mode = game.modeId = 'hangry'; mode = window.XM.mode = new Hangry(game); hud.setMode('hangry'); wantStart = false; startMode(); return true; }
 function setPaused(on) { paused = on; if (on && player.reach) player.reach.hide(); if (on && driving) driving.wheel.letGo(true); document.body.classList.toggle('paused', on); hud.pause(on, { where: () => (SEL.test ? '🧪 Test room' : ({ hangry: "🍫 Nan's Hangry", fling: '🚀 Fling the Family', roam: '🎁 Free Roam' })[SEL.mode]) + ' · ' + (SEL.place === 'tewkes' ? "🏠 Nan's old house" : '🏡 Sandy Bay'), music: () => { const v = carols.toggle(); try { localStorage.setItem('xm_music', v ? '1' : '0'); } catch (e) {} return v; }, musicOn: () => carols.on, headBob: (v) => { if (v != null) { player.headBob = !!v; try { localStorage.setItem('xm_headbob', v ? '1' : '0'); } catch (e) {} } return player.headBob !== false; }, restart: () => replay(), menu: () => toMenu(), mute: (m) => setMuted(m) }); }
-function restartInPlace() { if (dream) dream.stop(); if (driving) driving.quit(true);      // (out of the car, and all three back where they live)
+function restartInPlace() { if (fight) fight.stop(true); if (dream) dream.stop(); if (driving) driving.quit(true);      // (out of the car, and all three back where they live)
   const t0 = performance.now();
   const xr = renderer.xr.isPresenting; if (mode) mode.dispose(); if (paused) setPaused(false);
   if (xr) for (const h of player.hands) { if (h.heldPart) player.releaseTommy(h); if (h.held) player.release(h, true); } document.getElementById('hud-result').hidden = true;
   // you: back at the door, nothing in your hands
   player.flatDrop && player.flatDrop(); if (carrier && carrier.who) carrier.drop(); if (loose && loose.held) loose.drop(); if (player.seated) player.standUp();
-  player.knock = null; player.throwAnim = null; player.clearEffects && player.clearEffects(); if (extras) extras.clear();
+  player.knock = null; player.throwAnim = null; player.clearEffects && player.clearEffects(); if (extras) extras.clear(); if (tipsy) tipsy.clear(); if (bar && bar.M) bar.M.quit(null);
   { const f0 = room.floorAt ? room.floorAt(room.start.x, room.start.z) || 0 : 0; player.rig.position.set(room.start.x, f0, room.start.z); player.floorY = f0; } player.rig.rotation.set(0, room.start.yaw, 0); player.flatYaw = 0; player.flatPitch = -0.22; player.sitY = 0; player.seat = player.seatAnim = null;
   player.sprint = false; if (xr) W.place = () => { W.place = null; putAt({ x: room.start.x, z: room.start.z, yaw: room.start.yaw }); if (mode && mode.toStart) mode.toStart(true); };      // (in the headset: at the next picture)
   // the food: all put out fresh
@@ -708,7 +723,7 @@ function restartInPlace() { if (dream) dream.stop(); if (driving) driving.quit(t
   cast.forEach((c, i) => { const s = sp[i % Math.max(1, sp.length)] || { x: room.start.x + i * 0.6, y: room.start.z - 2 };
     onFeet(c, s.x, s.y, Math.random() * 6);
   });
-  if (teddy) { teddy.carriedBy = null; const l = who('lisa'); teddy.place(l ? l.rag.root.x + 0.6 : room.start.x, l ? l.rag.root.z + 0.4 : room.start.z - 1); teddy.setMode('follow'); }
+  sitter.seat = null; sitter.t = 30 + Math.random() * 25; if (teddy) { teddy.carriedBy = null; teddy.searching = null; teddy.freeLisa(); const l = who('lisa'); teddy.place(l ? l.rag.root.x + 0.6 : room.start.x, l ? l.rag.root.z + 0.4 : room.start.z - 1); teddy.setMode('follow'); }
   G.over = false; clock.getDelta();
   mode = SEL.mode === 'hangry' ? new Hangry(game) : SEL.mode === 'fling' ? new Fling(game) : null; window.XM.mode = mode; hud.setMode(SEL.mode); if (!mode) hud.objective(''); wantStart = false; startMode();      // (as soon as whoever it needs is in)
   if (detKnown) for (const o of scene.children) detKnown.add(o);      // (all of this goes straight in: the shaders are the ones it had before)
@@ -841,7 +856,7 @@ const menuCam = new THREE.PerspectiveCamera(60, 1, 0.05, room.far || 120); let m
 // tall boxes (sweep.js), and one that would cross is put back at the wall and bounced off it
 const _sw = {}, _p0 = new THREE.Vector3(), _p1 = new THREE.Vector3();
 function keepInside() {
-  for (const c of cast) { const r = c.rag; if (r.mode !== 'ragdoll') { c._prevParts = null; continue; }
+  for (const c of everyone()) { const r = c.rag; if (r.mode !== 'ragdoll') { c._prevParts = null; continue; }
     const prev = c._prevParts || (c._prevParts = r.list.map(pt => new THREE.Vector3(pt.body.position.x, pt.body.position.y, pt.body.position.z)));
     r.list.forEach((pt, i) => { const b = pt.body, q = b.position; _p1.set(q.x, q.y, q.z);
       if (sweep(room, prev[i], _p1, Math.min(0.12, (pt.radius || 0.08) * 0.7), _sw, true)) { q.set(_sw.p.x, _sw.p.y, _sw.p.z); const v = b.velocity, vn = v.x * _sw.n.x + v.y * _sw.n.y + v.z * _sw.n.z; if (vn < 0) { v.x -= _sw.n.x * vn * 1.3; v.y -= _sw.n.y * vn * 1.3; v.z -= _sw.n.z * vn * 1.3; v.x *= 0.5; v.z *= 0.5; } }
@@ -875,11 +890,11 @@ function windTick(dt) {
   _tn.k = nk; updateWind(dt, { draught, nudge: tr ? _tn : null });
 }
 function frame(simDt) {
-  const dt = (simDt ?? Math.min(clock.getDelta(), 0.05)) * (window.__timeScale || 1) * (dream ? dream.slow : 1);      // (developer mode's slow motion; the dream's)
+  const dt0 = (simDt ?? Math.min(clock.getDelta(), 0.05)) * (window.__timeScale || 1) * (dream ? dream.slow : 1), pace = extras ? extras.pace : 1, dt = pace === 1 ? dt0 : Math.min(0.06, dt0 * pace);      // (developer mode's slow motion; the dream's. pace: a sugar rush, everything going faster but the clock on it, and you in a headset: extras/sugar.js)
   carols.update();
   const xr = renderer.xr.isPresenting;
   if (xr && vrFirst) { vrFirst = false; PM('vr-frame'); }
-  if (xr) comfortTick(simDt == null ? Math.min(0.05, dt) : dt);
+  if (xr) comfortTick(simDt == null ? Math.min(0.05, dt0) : dt0);
   if (xr && W.place) W.place();      // (just come in: stood on the start spot, facing the right way)
   else if (opening && !(paused || held) && !waiting()) openTick();
   look.setEnabled(quality.postOn());
@@ -898,7 +913,7 @@ function frame(simDt) {
     look.render(scene, menuCam); return;
   }
   if (player.flatMode) updateZoom(dt);
-  player.update(dt, G.time); if (driving) driving.update(dt); if (dream && SEL.mode === 'roam') dream.update(dt); player.updateFace(dt);
+  player.update(xr ? dt0 : dt, G.time); if (driving) driving.update(dt); if (dream && SEL.mode === 'roam') dream.update(dt); player.updateFace(dt);
   if (!(mode && mode.noEat)) for (const h of player.flatMode ? [player.flatHolder] : player.hands) { const it = h && h.held; if (!it || it.dead) continue; if (mouthGap(it) < TUNING.mouthRadius) bite(it, h); }
   if (!room.floorSeen && XM.allIn) room.floorSeen = solid.tick(xr ? 0.7 : 2);      // (sorting the house's shapes, for reaching: solid.js)
   rescueFood(game, dt);      // (anything that's ended up where you can't get to it goes back on a proper spot)
@@ -908,8 +923,10 @@ function frame(simDt) {
   keepInside();
   if (room.nav) room.nav.spent = 0;
   updateCast(dt);
+  if (npc) npc.update(dt); else if (!npcAsked && XM.allIn && SEL.mode === 'roam') wakeNpc();
   if (life) life.update(dt);
   if (loose) loose.update(dt);
+  if (tubs) tubs.update(dt); if (fight) fight.update(dt); if (room.park && room.park.club && room.park.club.pool) room.park.club.pool.play(dt, player, touch.hint);
   if (carrier) carrier.update(dt);
   if (dt > 0) { runSpeed += (Math.min(8, Math.hypot(player.head.x - _lastHead.x, player.head.z - _lastHead.z) / dt) - runSpeed) * Math.min(1, dt * 6); _lastHead.copy(player.head); }
   // nobody walks through anybody (or you). Whoever's in the middle of something with you stands their ground: it's the other one goes round,
@@ -933,13 +950,13 @@ function frame(simDt) {
   placeTags();
   asideTick(renderer, xr); crumbs.update(dt); words.update(dt); tint.update(dt);
   room.update && room.update(dt);
-  windTick(dt); if (extras) extras.update(dt);
+  windTick(dt); if (extras) extras.update(dt0); if (tipsy) tipsy.update(dt);
   if (details) details.update(dt);
   if (detKnown) stageDetails();
   items.keepUp(); if (loose) loose.keepUp();      // (last of all: nothing's left in the floor)
   setListener(player.head, player.fwd, _b.set(0, 1, 0).applyQuaternion(camera.getWorldQuaternion(_q)));
   if (player.flatMode && (++uiTick % 3 === 0 || simDt != null)) updateTouchUI();      // (the buttons' labels and states: ten-odd times a second is plenty)
-  hud.update(dt, mode);
+  hud.update(dt, mode); if (bar) bar.update(dt);
   quality.frame && quality.frame(simDt, false, camera);
   if (stereo && renderer.xr.isPresenting && scene.userData.home) (farCopies || (farCopies = new Far(renderer, scene))).step(player.head, cast);      // (lighter copies of what's in the house, for when you're right across the park: farcopy.js)
   if (xr && APP.ui) APP.ui.late();
@@ -1072,9 +1089,9 @@ function takeMeBack() {
 // (the headset's own "recentre" button moved the middle of your room: you stay just where you were in the house)
 function recentred() { if (driving && driving.driving) { driving.place(true, true); return; } if (!W.place && W.stood) { const at = { x: player.head.x, z: player.head.z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }; W.place = () => { W.place = null; putAt(at); }; } }
 // (sat or stood, changed in the menu, or someone else has the headset on: measured again)
-function heightAgain() { if (!renderer.xr.isPresenting) return; APP.comfort.blink(() => { const was = APP.comfort.lift; player.rig.position.y += APP.comfort.measure(renderer.xr.getCamera().position.y) - was; player.resetHandHistory(); }); }
+function heightAgain() { if (!renderer.xr.isPresenting) return; APP.comfort.blink(() => { const was = APP.comfort.lift; player.rig.position.y += (APP.comfort.measure(renderer.xr.getCamera().position.y) - was) * player.scale; player.resetHandHistory(); }); }
 function comfortTick(dt) { const C = APP.comfort; C.update(dt); if (!paused && !held && !W.place && C.stood(renderer.xr.getCamera().position.y, dt)) heightAgain(); }
-function outOfVR() { if (extras) extras.clear(); const car = driving && driving.driving ? driving.quit() : null; hud.vr = game.vr = null; if (APP.ui) APP.ui.hideAll(); player.rig.position.y -= APP.comfort.lift; APP.comfort.lift = 0; APP.comfort.takeOff(); if (W.stood && !W.place) been = car || { x: player.head.x, z: player.head.z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }; hold(false); }
+function outOfVR() { if (extras) extras.clear(); if (tipsy) tipsy.clear(); const car = driving && driving.driving ? driving.quit() : null; hud.vr = game.vr = null; if (APP.ui) APP.ui.hideAll(); player.rig.position.y -= APP.comfort.lift; APP.comfort.lift = 0; APP.comfort.takeOff(); if (W.stood && !W.place) been = car || { x: player.head.x, z: player.head.z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }; hold(false); }
 // the headset's come off for a moment (or its own menu's up): everything stops just as it is, and carries on when it's back
 let held = false;
 function hold(on) { if (held === on) return; held = on; if (on && driving) driving.wheel.letGo(true); if (!on) { clock.getDelta(); player.syncHands(); } }
@@ -1088,9 +1105,10 @@ async function dispose() {
   try { await Promise.race([bringing, sleep(10000)]); } catch (e) {}
   tidy('cards', () => { hud.vr = game.vr = null; if (APP.ui && APP.ui.W && APP.ui.W.scene === scene) APP.ui.leave(); });
   tidy('hands', () => { if (carrier && carrier.who) carrier.drop(); if (loose && loose.held) loose.drop(); });
-  tidy('game', () => mode && mode.dispose && mode.dispose());
+  tidy('fight', () => { if (fight) fight.dispose(); fight = game.fight = null; }); tidy('game', () => mode && mode.dispose && mode.dispose());
+  tidy('neighbours', () => { if (npc) npc.dispose(); npc = game.npc = null; });
   tidy('people', () => { for (const c of cast.splice(0)) tidy(c.id, () => c.dispose()); }); tidy('teddy', () => teddy && teddy.dispose());
-  tidy('extras', () => { if (extras) extras.dispose(); extras = game.extras = null; }); tidy('comfort', () => { if (APP.comfort.on === camera) APP.comfort.takeOff(); }); tidy('dream', () => { if (dream) dream.dispose(); dream = game.dream = player.claim = null; }); tidy('cars', () => { if (driving) driving.dispose(); document.body.classList.remove('ui-drive'); }); tidy('loose', () => loose && loose.dispose()); tidy('reach', () => player.reach && player.reach.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());
+  tidy('extras', () => { if (extras) extras.dispose(); extras = game.extras = null; }); tidy('tipsy', () => tipsy && tipsy.dispose()); tidy('comfort', () => { if (APP.comfort.on === camera) APP.comfort.takeOff(); }); tidy('bar', () => { if (bar) bar.dispose(); }); tidy('dream', () => { if (dream) dream.dispose(); dream = game.dream = player.claim = null; }); tidy('cars', () => { if (driving) driving.dispose(); document.body.classList.remove('ui-drive'); }); tidy('loose', () => loose && loose.dispose()); tidy('reach', () => player.reach && player.reach.dispose()); tidy('player', () => player.dispose()); tidy('hud', () => hud.dispose());
   tidy('physics', () => { const w = physics.world; for (const c of w.constraints.slice()) w.removeConstraint(c); for (const b of w.bodies.slice()) w.removeBody(b); forget(w); });
   tidy('far', () => { if (farCopies) farCopies.dispose(); farCopies = null; });
   quality.detach(); nextHouse();

@@ -214,7 +214,7 @@ export class Reach {
 
   // ---- the trigger (or the grip) goes down: true if it's dealt with
   press(h) {
-    const p = this.p, A = h.aim; if (!A || !h.tracked || h.held || h.heldPart || h.remoteGrab || h.extra || h.door) return false;
+    const p = this.p, A = h.aim; if (!A || !h.tracked || h.held || h.heldPart || h.remoteGrab || h.extra || h.door) return false; if (this.g.tubs && this.g.tubs.press(h)) return true;      // (the lid of the tub in your other hand, or a sweet out of one: choctub.js)
     // somebody your hand's right on (in Fling, always; anywhere else, unless something further off is lit up)
     const wanted = A.k === 'item' && (this.g.offered === A.x || (this.o.mode && this.o.mode() && this.o.mode().wantsItem && this.o.mode().wantsItem(A.x)));
     if (!A.k || this.o.fling || (h.sq && !h.sel && !A.near && !wanted)) { p.grabTommy(h); if (h.heldPart || h.heldWho || h.remoteGrab || h.joint) return true; }

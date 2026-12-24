@@ -125,10 +125,11 @@ export class HouseUi {
   // how far it's clear that way (dx, dz) before a wall, a cupboard or a shut door, up to `far`: for something `half` wide each side at `far`, all
   // of it seen from where you are, so nothing it's stood in front of cuts into it, and nothing's between you and it
   gap(eye, dx, dz, far, half = 0) {
-    const S = this.solids(), lo = eye.y - 0.5, hi = eye.y + 0.36; let best = far; const n = half ? 2 : 0;
+    const S = this.solids(), K = this.W.player.scale || 1, lo = eye.y - 0.5 * K, hi = eye.y + 0.36 * K; let best = far;      // (K: how big you are. Tiny, everything floats that much nearer: extras/mincepie.js)
+    const n = half ? 2 : 0;
     for (let k = -n; k <= n; k++) { const o = n ? half * k / n : 0, X = dx * far - dz * o, Z = dz * far + dx * o;      // (to that much of its edge)
       for (const b of S) { if (b.y1 < lo || b.y0 > hi) continue; const t = cross(eye.x, eye.z, X, Z, b); if (t * far < best) best = t * far; } }
-    return best < far ? Math.max(0.25, best - 0.07) : far;
+    return best < far ? Math.max(0.25 * K, best - 0.07 * K) : far;
   }
   // (everything that's solid: the walls and furniture, once for each house, and the doors, wherever they've been left)
   solids() {
@@ -168,7 +169,7 @@ export class HouseUi {
   late() {
     const w = this.W; if (!this.made || !w || !w.player) return; const t = performance.now(), dt = Math.min(0.1, (t - (this.lateT || t)) / 1000), p = w.player, N = this.note; this.lateT = t;
     const X = this.pop, xs = !!X && X.here; if (xs && !this.xs && !N.m.visible) this.hang.fresh(); this.xs = xs;      // (pop: a surprise's card, extras/popup.js. It goes where these do)
-    if (N.m.visible || xs) { let d = 1.6; if (!p.drive) { const e = this.eye(_v); d = this.gap(e, _u.x, _u.z, 1.6, 0.33); } N.m.scale.setScalar(this.hang.step(N.m, w.camera, p.rig, dt, d, -0.34) / 1.6); } if (X) X.at(N.m, N.m.scale.x, !!this.open);
+    if (N.m.visible || xs) { const K = p.scale || 1; let d = 1.6 * K; if (!p.drive) { const e = this.eye(_v); d = this.gap(e, _u.x, _u.z, 1.6 * K, 0.33 * K); } N.m.scale.setScalar(this.hang.step(N.m, w.camera, p.rig, dt, d, -0.34) / 1.6); } if (X) X.at(N.m, N.m.scale.x, !!this.open);
     // (a card that's up while things are still going on, the car still rolling: it's carried along as well)
     const P = this.open; if (!P || P === this.board || w.isPaused()) { this.heldP = null; return; } p.rig.updateMatrixWorld(true); if (this.heldP !== P) { this.heldP = P; P.root.updateMatrix(); this.heldM = (this.heldM || new THREE.Matrix4()).copy(p.rig.matrixWorld).invert().multiply(P.root.matrix); return; }
     _hm.multiplyMatrices(p.rig.matrixWorld, this.heldM).decompose(P.root.position, P.root.quaternion, P.root.scale);
