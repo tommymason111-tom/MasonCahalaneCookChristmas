@@ -1,3 +1,4 @@
 iphone-club 29s old in
 iphone-club 33s SAYS sharper: strips could not be checked
 iphone-club 55s new in
+iphone-club 107s club {"old":{"x":-273.56826570435084,"z":75.49654688208152,"npc":null,"cast":8,"club":false},"new":{"x":-273.56826570435084,"z":75.49654688208152,"npc":["harold"],"cast":8,"club":false}}
