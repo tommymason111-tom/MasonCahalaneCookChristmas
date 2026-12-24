@@ -73,10 +73,12 @@ export class SatNav {
   fit(c) { const S = c.C.screen || SCREENS[c.id]; if (!this.map || !c.in || !S || !S.unit) return; const u = c.unit = portable(S); u.visible = !!c.by; c.body.add(u); this.units.push(u); }
   get place() { return this.places[this.to]; }
 
+  // its screen (made ahead, so there's that much less to do as you get in)
+  make() { if (!this.cv) { this.cv = document.createElement('canvas'); this.g = this.cv.getContext('2d'); this.tex = new THREE.CanvasTexture(this.cv); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 8; this.m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ map: this.tex, toneMapped: false, fog: false })); this.m.name = 'sat nav'; } return this.m; }
   // ---------------------------------------------------------------- in and out of a car
   into(car) {
     const S = car.C.screen || SCREENS[car.id]; if (!this.map || !S || !car.in) return; if (this.car) this.out(); this.car = car; this.S = S;
-    if (!this.cv) { this.cv = document.createElement('canvas'); this.g = this.cv.getContext('2d'); this.tex = new THREE.CanvasTexture(this.cv); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 8; this.m = new THREE.Mesh(new THREE.BufferGeometry(), new THREE.MeshBasicMaterial({ map: this.tex, toneMapped: false, fog: false })); this.m.name = 'sat nav'; }
+    this.make();
     const [W, H] = S.px, r = S.w * 0.022; if (this.cv.width !== W || this.cv.height !== H) { this.tex.dispose(); this.cv.width = W; this.cv.height = H; }
     this.m.geometry.dispose(); this.m.geometry = rounded(S.w, S.h, r); this.m.rotation.set(-S.tilt * DEG, Math.PI + S.yaw * DEG, 0, 'YXZ'); this.m.position.set(...S.at).addScaledVector(_v.set(0, 0, 1).applyEuler(this.m.rotation), S.off); car.body.add(this.m);
     this.k = 1; this.lay = layout(W, H, this.places.length); this.press_ = this.hot = -1; this.arm = {}; this.again_ = phone(this.D.g.player) ? new Again() : null; if (this.again_) { this.stand(); this.tag(); } this.go(true); this.track(0); this.draw();
