@@ -1,0 +1,2 @@
+tb 10s {"L":[],"info":{"frame":182,"calls":233,"triangles":747329,"points":0,"lines":0}}
+tb 10s no errors
