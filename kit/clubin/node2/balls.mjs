@@ -14,11 +14,11 @@
 // come off a cushion slower, side turning the angle. Each knock's worked out at the moment it happens, however far they'd go in a step, so nothing goes through anything.
 import { POOL } from './spec.mjs';
 
-export const N = 16, WHITE = 15, BLACK = 7, H = 1 / 400, HA = POOL.play[0] / 2, HB = POOL.play[1] / 2, FOOT = HB / 2, HEAD = -(HB - 0.366), TOP = 6.8;
+export const N = 16, WHITE = 15, BLACK = 7, H = 1 / 400, HA = POOL.play[0] / 2, HB = POOL.play[1] / 2, FOOT = HB / 2, HEAD = -(HB - 0.366), TOP = 8;
 export const kindOf = (i) => (i === WHITE ? 'white' : i === BLACK ? 'black' : i < BLACK ? 'red' : 'yellow');
 export const HOLES = [-1, 1].flatMap(z => [-1, 1].map(x => [x * (HA + 0.012), z * (HB + 0.012), 0.052])).concat([-1, 1].map(x => [x * (HA + 0.043), 0, 0.049]));      // (as clubin_left.py cuts them)
 const JAW = 0.048, JAWS = [-1, 1].flatMap(x => [-1, 1].flatMap(z => [[x * (HA + JAW), z * (0.049 + JAW)], [x * (HA + JAW), z * (HB - 0.06 - JAW)], [x * (HA - 0.06 - JAW), z * (HB + JAW)]]));      // the rounded ends of the cushions
-const G = 9.81, SLIDE = 0.2 * G, ROLL = 0.19, DRAG = 0.035, TWIST = 11, BOUNCE = 0.95, GRIP = 0.045, RUBBER = 0.8, RUB = 0.17, NOSE = 0.24, IN = 0.87, DROP = 0.13, R = (i) => (i === WHITE ? POOL.white : POOL.ball), M = (i) => (i === WHITE ? (POOL.white / POOL.ball) ** 3 : 1);
+const G = 9.81, SLIDE = 0.2 * G, ROLL = 0.15, DRAG = 0.035, TWIST = 11, BOUNCE = 0.95, GRIP = 0.045, RUBBER = 0.8, RUB = 0.17, NOSE = 0.24, IN = 0.87, DROP = 0.13, R = (i) => (i === WHITE ? POOL.white : POOL.ball), M = (i) => (i === WHITE ? (POOL.white / POOL.ball) ** 3 : 1);
 const RS = Float64Array.from({ length: N }, (_, i) => R(i)), MS = Float64Array.from({ length: N }, (_, i) => M(i)), F = () => new Float64Array(N);
 
 export class Balls {
