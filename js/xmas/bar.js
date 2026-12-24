@@ -49,7 +49,7 @@ export class Bar {
   mine(dt) {
     const p = this.g.player; for (let i = this.done.length - 1; i >= 0; i--) { const D = this.done[i], it = D.it; D.t += dt; if (it.dead || it.bar !== D.P) { this.done.splice(i, 1); this.gone(D); continue; }
       // a sip: it goes down a fifth
-      const sips = 99 - it.bitesLeft; if (sips > D.sips) { D.sips = sips; it.obj.scale.setScalar(1); D.P.v.level(1 - Math.min(5, sips) / 5); if (sips >= 5) { D.end = 1.1; this.g.sfx('gulp', null, 0.8); } } if (D.end > 0 && (D.end -= dt) <= 0) { this.done.splice(i, 1); this.kit.free(D.P); this.g.sfx('clink', null, 0.4); this.gone(D); if (this.g.tipsy) this.g.tipsy.drink({ drink: true, booze: !!D.R.booze }); continue; }      // (one more: tipsy.js counts them)
+      const sips = 99 - it.bitesLeft; if (sips > D.sips) { D.sips = sips; it.obj.scale.setScalar(1); D.P.v.level(1 - Math.min(5, sips) / 5); if (sips >= 5 && !D.end) { D.end = 1.1; this.g.sfx('gulp', null, 0.8); } } if (D.end > 0 && (D.end -= dt) <= 0) { this.done.splice(i, 1); this.kit.free(D.P); this.g.sfx('clink', null, 0.4); this.gone(D); if (this.g.tipsy) this.g.tipsy.drink({ drink: true, booze: !!D.R.booze }); continue; }      // (one more: tipsy.js counts them)
       D.loose = it.heldBy ? 0 : D.loose + dt; if (D.loose > 90) { this.done.splice(i, 1); this.kit.free(D.P); this.gone(D); }
     }
     // held out to somebody (in the headset): near enough to them for a moment, and it's theirs
