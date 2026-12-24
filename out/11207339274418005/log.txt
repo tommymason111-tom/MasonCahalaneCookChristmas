@@ -1,8 +1,0 @@
-rss-new 51s 0 sandybay heap 54 buffers 238 geo/tex/prog 541/328/145 now {"browser":271,"zygote":84,"gpu-process":2627,"utility":184,"renderer":2122} most {"browser":271,"zygote":84,"gpu-process":2627,"utility":184,"renderer":2252} free 5099 of 16087
-rss-new 126s 1 tewkes heap 57 buffers 201 geo/tex/prog 617/304/233 now {"browser":311,"zygote":84,"gpu-process":2220,"utility":185,"renderer":2029} most {"browser":314,"zygote":84,"gpu-process":2627,"utility":190,"renderer":2879} free 5579 of 16087
-rss-new 200s 2 sandybay heap 62 buffers 246 geo/tex/prog 570/315/237 now {"browser":326,"zygote":22,"gpu-process":2538,"utility":99,"renderer":2154} most {"browser":353,"zygote":84,"gpu-process":2537,"utility":185,"renderer":2946} free 7861 of 16087
-rss-new 263s 3 tewkes heap 59 buffers 205 geo/tex/prog 623/307/233 now {"browser":363,"zygote":22,"gpu-process":2148,"utility":103,"renderer":2034} most {"browser":365,"zygote":22,"gpu-process":2538,"utility":106,"renderer":2819} free 6990 of 16087
-rss-new 322s 4 sandybay heap 63 buffers 244 geo/tex/prog 573/316/237 now {"browser":428,"zygote":22,"gpu-process":2545,"utility":103,"renderer":2171} most {"browser":437,"zygote":22,"gpu-process":2545,"utility":103,"renderer":2970} free 5007 of 16087
-rss-new 375s 5 tewkes heap 60 buffers 205 geo/tex/prog 622/310/233 now {"browser":460,"zygote":22,"gpu-process":2152,"utility":103,"renderer":2006} most {"browser":463,"zygote":22,"gpu-process":2545,"utility":106,"renderer":2813} free 6011 of 16087
-rss-new 432s 6 sandybay heap 64 buffers 244 geo/tex/prog 574/319/237 now {"browser":527,"zygote":22,"gpu-process":2538,"utility":99,"renderer":2154} most {"browser":537,"zygote":22,"gpu-process":2538,"utility":115,"renderer":2953} free 6560 of 16087
-rss-new 432s no errors
