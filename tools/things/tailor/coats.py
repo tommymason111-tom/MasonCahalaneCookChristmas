@@ -1,6 +1,6 @@
 # THE COATS IN THE HALL AT TEWKES ROAD (tc-hall): Nan's navy wool one, a waxed jacket, a charcoal duffle and a quilted jacket, on their board of brass hooks.
 from tailor import *
-HOOKS, RAIL, WALL = (-0.27, -0.09, 0.09, 0.27), 0.980, -0.10
+HOOKS, RAIL, WALL = (-0.27, -0.09, 0.09, 0.27), 0.980, -0.10; FACE = -0.092
 def narrow(L): return [(0.055, 0.78), (0.15, 0.66), (0.28, 0.47), (0.45, 0.44), (L - 0.02, 0.42)]
 def navy(x): g = top(L=0.697, chest=0.262, hem=0.280, sw=0.192, vee=0.23, left=True, stiff=0.74, ahead=0.035, bicep=0.315, cuff=0.245, sleeve=0.455, at=(x, RAIL - 0.02, 0), seed=1); buttoned(g, (0.250, 0.380, 0.510)); framed(g, narrow(0.697)); return g
 def waxed(x): g = top(L=0.625, chest=0.275, hem=0.285, sw=0.200, nf=0.075, over=0.014, stiff=0.66, ahead=0.035, bicep=0.325, cuff=0.255, sleeve=0.465, at=(x, RAIL - 0.02, 0), seed=2); framed(g, narrow(0.66)); buttoned(g, (0.36, 0.48, 0.60)); return g
@@ -19,6 +19,43 @@ def hung(secs=1.6):
     for g, x, s, o in zip(gs, HOOKS, (0.50, 0.50, 0.54, 0.50), (0.0, 0.028, 0.060, 0.004)): settle(g, x - x * 4, Z, s, o, RAIL - 0.02)
     for g in gs: tidy(g)
     behind(gs[1], [gs[2]], 0.022); behind(gs[0], [gs[1], gs[2]], 0.012); behind(gs[3], [gs[2]], 0.010); return gs
+BUMP, EDGE, SIDE = -0.020, -0.102, -0.372      # (the wall there isn't flat: left of EDGE it's nearer by a hand's thickness, and at SIDE there's another wall, with a photo on it)
+def walled(gs):
+    """to the wall as it really is: Nan's out on the nearer part, squeezed up from the photo; the waxed one half over the corner; each still in front of the one it covers"""
+    n, w, d, q = gs
+    for g, x, z, k in zip(gs, HOOKS, (-0.036, -0.012, 0.030, -0.028), (1, 2, 3, 4)): unfold(g); arms(g, RAIL - 0.02, 0.036, 0.170, k, x, z); tidy(g)
+    x = n.x[:, 0]; n.x[:, 0] = np.where(x < HOOKS[0], HOOKS[0] + (x - HOOKS[0]) * (SIDE - HOOKS[0]) / (x.min() - HOOKS[0]), x); n.x[:, 2] = 0.032 + (n.x[:, 2] - WALL - 0.058) * 0.8
+    w.x[:, 2] += 0.032 * (1 - 0.7 * sm(-0.06, 0.06, w.x[:, 0])); [g.normals() for g in (n, w)]; behind(w, [d], 0.030); behind(n, [w, d], 0.010); behind(q, [d], 0.010)
+    for g in (n, w): g.x[:, 2] = np.where(g.x[:, 0] < EDGE + 0.004, np.maximum(g.x[:, 2], BUMP + 0.004), g.x[:, 2]); g.normals()
+    return gs
+def unfold(g):
+    """wherever a front or a back has got turned inside out in the squash, it's laid out smooth again, the way the pieces round it go"""
+    for nm in ('B', 'F', 'FL', 'FR'):
+        if nm not in g.panels: continue
+        p = g.panels[nm]; P, G, T = p.P, p.G, p.T; s = -1 if nm == 'B' else 1; d2 = ((P[:, None] - P[None]) ** 2).sum(-1); A = np.c_[np.ones(len(P)), P]
+        area = lambda Q, T=T: (Q[T[:, 1], 0] - Q[T[:, 0], 0]) * (Q[T[:, 2], 1] - Q[T[:, 0], 1]) - (Q[T[:, 1], 1] - Q[T[:, 0], 1]) * (Q[T[:, 2], 0] - Q[T[:, 0], 0]); rest = area(P); up = np.sign(np.median(area(g.x[G]) / rest))
+        for sig in (0.018, 0.026, 0.036, 0.050, 0.065):
+            X = g.x[G]; bad = np.unique(T[area(X) / rest * up < 0.22])
+            if len(bad) < 2: break
+            w = np.exp(-d2[:, bad].min(1) / (0.55 * sig) ** 2); k = np.flatnonzero(w > 0.02); K = np.exp(-d2[k] / (2 * sig * sig)); M = np.einsum('ij,jk,jl->ikl', K, A, A) + np.eye(3) * 1e-7; R = np.einsum('ij,jk,jl->ikl', K, A, X); S = np.einsum('ik,ikl->il', A[k], np.linalg.solve(M, R)); g.x[G[k]] = X[k] + (S - X[k]) * w[k, None]
+    g.normals()
+def eased(v, m): return m * np.tanh(v / m)
+def arms(g, y0, half, out, seed, x0=0.0, z0=0.0):
+    """pressed flat, its sleeves get through themselves and through its own sides. So: each sleeve hung afresh from its armhole, straight down the side, a flat tube with a few creases across the elbow; and its sides folded in behind"""
+    R0, r = g.par, np.random.default_rng(seed); g.x = g.x - (x0, 0, z0); sides = [n for n in g.panels if n[0] != 'S']; body = np.unique(np.concatenate([g.panels[n].G for n in sides])); drop, sl = R0['drop'], R0['sleeve']
+    for s, nm in ((1, 'SL'), (-1, 'SR')):
+        if nm not in g.panels: continue
+        p = g.panels[nm]; n = len(p.edges['cap']) - 1; R = p.G.reshape(-1, n + 1); m = len(R) - 1; P = p.P.reshape(m + 1, n + 1, 2); a, b = np.meshgrid(np.linspace(0, 1, n + 1), np.linspace(0, 1, m + 1)); wd = np.abs(P[:, -1, 0] - P[:, 0, 0]); bz = np.minimum(half * 0.90, wd / TAU * 1.05); lo, hi = np.full(m + 1, 0.004), wd / 4
+        for _ in range(30): ax = (lo + hi) / 2; h = ((ax - bz) / (ax + bz)) ** 2; per = PI * (ax + bz) * (1 + 3 * h / (10 + np.sqrt(4 - 3 * h))); lo, hi = np.where(per < wd * 0.97, ax, lo), np.where(per < wd * 0.97, hi, ax)      # (as wide as its cloth goes round)
+        v = b[:, 0]; tip = abs(g.x[R[0, n // 2], 0]); oe = np.minimum(out, tip + 0.012 + 0.030 * sm(0, 0.22, v) - 0.016 * sm(0.45, 1.0, v)); cx = oe - ax; low = g.x[R[0, n // 2], 1] - (y0 - drop); y = y0 + low - drop - 0.012 + P[..., 1]; cz = 0.10 * half * np.sin(v * 4 + r.uniform(0, 6)); f1, f2 = r.uniform(0, 6, 2)
+        # its sides first: thin where the sleeve hangs over them, and no wider than its middle
+        yr = y.mean(1); o = np.argsort(yr); at = lambda k, Y: np.interp(Y, yr[o], k[o]); X = g.x[body]; Y = X[:, 1]; under = y0 + low - drop - R0['arm']; w = sm(yr.min() - 0.075, yr.min() - 0.004, Y) * (1 - sm(under + 0.01, under + 0.08, Y)); u = np.abs(X[:, 0]); mine = (X[:, 0] * s > 0) & (w > 0); C, A, Bz, Zc = at(cx, Y), at(ax, Y), at(bz, Y), at(cz, Y)
+        t = sm(C - A - 0.055, C - 0.5 * A, u); e = half * 0.95 * (1 - t) + 0.50 * Bz * t; z = Zc * t + eased(X[:, 2] - Zc * t, e); xi = C - A; ux = np.where(u > xi, xi + eased(u - xi, np.maximum(0.004, 1.1 * A)), u)
+        X[:, 2] = np.where(mine, X[:, 2] + (z - X[:, 2]) * w * sm(C - A - 0.08, C - A - 0.03, u), X[:, 2]); X[:, 0] = np.where(mine, s * (u + (ux - u) * w), X[:, 0]); g.x[body] = X
+        # then the sleeve
+        c, sn = np.cos(TAU * a), np.sin(TAU * a); el = np.exp(-((b - 0.46) / 0.20) ** 2) + 0.35 * np.exp(-((b - 0.93) / 0.07) ** 2); cr = el * (0.0032 * np.sin(TAU * (b * 5.5 + 0.30 * np.sin(TAU * a + f1)) + f2) + 0.0018 * np.sin(TAU * (b * 9.0 - 0.45 * np.sin(TAU * a + f2)) + f1)) + 0.0016 * np.sin(TAU * a * 2 + f1 + b * 7) * sm(0.1, 0.4, b)
+        E = np.stack([s * (cx[:, None] - np.sign(c) * np.abs(c) ** 0.86 * (ax[:, None] + cr)), y, cz[:, None] + np.sign(sn) * np.abs(sn) ** 0.80 * (bz[:, None] + cr * 0.6)], -1); K = sm(0, 0.24, b)[..., None]; ring = g.x[R[0]][None]; N = ring + (E - ring) * K; N[..., 2] = np.clip(N[..., 2], -half, half); g.x[R[1:, :n].ravel()] = N[1:, :n].reshape(-1, 3)
+    g.x = g.x + (x0, 0, z0); g.normals()
 def settle(g, dx, z0, s, o, top_):
     """moved along to its place and flattened back (each stays as it hung: nothing's pushed through anything), its loop still on its hook"""
     g.x = g.x + (dx, 0, 0); g.x[:, 2] = z0 + (g.x[:, 2] - z0) * s + o * sm(0.02, 0.20, top_ - g.x[:, 1]); g.normals()
@@ -120,16 +157,20 @@ def make_quilted(g):
 def board():
     """the board and its four brass double hooks"""
     def wood(X, Y): g_ = noise(X, Y, 0.010, 11, 14, 0.5); q = fbm(X, Y, 0.05, 12, 3, 5, 0.6); return mix('#b9a98c', '#e0d4bc', 0.55 + 0.14 * g_ + 0.25 * q), 0.0002 * g_, 0.28 + 0 * X
-    W, B = Chart('board', wood), Chart('brass', metal('#c99a3c'), 1.0); Y0 = 1.000; L = [slab(0.70, 0.085, 0.020, 0.006, W, (0, Y0, WALL))]
-    for x in HOOKS:
-        z = WALL + 0.020; L.append(slab(0.024, 0.060, 0.005, 0.002, B, (x, Y0 + 0.002, z)))
+    W, B = Chart('board', wood), Chart('brass', metal('#c99a3c'), 1.0); Y0 = 1.000; L = [slab(0.35 - EDGE - 0.001, 0.085, 0.020, 0.006, W, ((0.35 + EDGE + 0.001) / 2, Y0, FACE)), slab(0.35 + EDGE - 0.001, 0.085, 0.020, 0.006, W, ((-0.35 + EDGE - 0.001) / 2, Y0, BUMP))]
+    for x, on_, far in zip(HOOKS, (BUMP, FACE, FACE, FACE), (1, 1.4, 1, 1)):
+        z = on_ + 0.020; L.append(slab(0.024, 0.060, 0.005, 0.002, B, (x, Y0 + 0.002, z)))
         for dy in (0.024, -0.020): L.append(moved(spun([(0.0034, 0), (0.0030, 0.0014), (0, 0.0018)], 8, B), (x, Y0 + 0.002 + dy, z + 0.005)))
         a = [(x, Y0 - 0.014, z + 0.004), (x, Y0 - 0.040, z + 0.012), (x, RAIL - 0.028 - 0.004, z + 0.030), (x, RAIL - 0.030, z + 0.046), (x, RAIL - 0.016, z + 0.054)]; b = [(x, Y0 + 0.020, z + 0.004), (x, Y0 + 0.028, z + 0.030), (x, Y0 + 0.046, z + 0.054)]
-        for q, r in ((a, 0.0078), (b, 0.0088)): q = np.array(q); s = spaced(q, n=8); s[1:-1] = s[1:-1] * 0.5 + (s[:-2] + s[2:]) * 0.25; L.append(cord(s, np.linspace(0.0050, 0.0042, 8), 7, B, up=(1, 0, 0))); L.append(moved(spun([(0.35 * r, -0.9 * r), (0.86 * r, -0.5 * r), (r, 0), (0.86 * r, 0.5 * r), (0.5 * r, 0.86 * r), (0, r)], 9, B), s[-1], s[-1] - s[-2]))
+        for q, r in ((a, 0.0078), (b, 0.0088)): q = np.array(q); q[:, 2] = z + (q[:, 2] - z) * far; s = spaced(q, n=8); s[1:-1] = s[1:-1] * 0.5 + (s[:-2] + s[2:]) * 0.25; L.append(cord(s, np.linspace(0.0050, 0.0042, 8), 7, B, up=(1, 0, 0))); L.append(moved(spun([(0.35 * r, -0.9 * r), (0.86 * r, -0.5 * r), (r, 0), (0.86 * r, 0.5 * r), (0.5 * r, 0.86 * r), (0, r)], 9, B), s[-1], s[-1] - s[-2]))
     return L
 def hall(gs):
     bits = []; ds = ball_of(1300); ds = ds[(ds[:, 2] > 0.10) & (ds[:, 1] > -0.62) & (ds[:, 1] < 0.62)]; mk = (make_navy, make_waxed, make_duffle, make_quilted)
     V = np.concatenate([h.x for h in gs]); o = np.cumsum([0] + [len(h.x) for h in gs]); tr = np.concatenate([h.tris() + k for h, k in zip(gs, o)])
-    for g, f, nm, deep in zip(gs, mk, ('navy ', 'waxed ', 'duffle ', 'quilted '), (0.32, 0.17, 0.17, 0.19)):
+    for g, f, nm, deep in zip(gs, mk, ('navy ', 'waxed ', 'duffle ', 'quilted '), (0.27, 0.17, 0.17, 0.19)):
         g.over = []; T, L = f(g); bits += cloth_bits(g, nm, T, dict(FL=620, FR=620, B=260, SL=420, SR=420, HL=420, HR=420), seen_both(g, V, tr, ds), lining=L, near=dict(B=0.7), deep=deep)
     return bits + board(), ds
+def made(gs, size=2048):
+    lo, hi, e = -0.2, 1.3, EDGE; step = (np.array([(-0.40, lo, BUMP), (e, lo, BUMP), (e, hi, BUMP), (-0.40, hi, BUMP), (e, lo, FACE), (e, hi, FACE), (-0.392, lo, BUMP), (-0.392, hi, BUMP), (-0.392, hi, 0.44), (-0.392, lo, 0.44)]), np.array([(0, 1, 2), (0, 2, 3), (1, 4, 5), (1, 5, 2), (6, 7, 8), (6, 8, 9)]))
+    bits, ds = hall(walled(gs)); finish('hung-hall', bits, size, ds, wall=FACE, blocks=[step])
+if __name__ == '__main__': made(hung())

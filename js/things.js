@@ -91,7 +91,7 @@ function open(name) {
   let S = SETS.get(name); if (S) return S; S = { name, mat: null }; SETS.set(name, S); const small = canAstc();
   S.fetch = [get(at(name + '.geo.tex')), ...(small ? [get(at(name + '.lo.tex'))] : [get(at(name + '_c.webp')), get(at(name + '_n.webp'))])]; for (const p of S.fetch) p.catch(() => {});
   S.in = (async () => { const [geo, a, b] = await Promise.all(S.fetch), F = await unpack(geo);
-    if (small) { const L = S.lo = await unpack(a), tex = (k) => { const lv = levels(L, k), t = new THREE.CompressedTexture(lv, lv[0].width, lv[0].height, FORMAT[L.list[k].block]); return setUp(t, k === 'c'); }; S.c = tex('c'); S.n = tex('n'); if (!careful()) { S.hi = PHONE ? 'later' : get(at(name + '.hi.tex')); if (!PHONE) S.hi.catch(() => {}); } }      // (a phone has little to spare while the family are coming in: its sharp pictures are fetched after, one lot at a time (sharpen))
+    if (small) { const L = S.lo = await unpack(a), tex = (k) => { const lv = levels(L, k), t = new THREE.CompressedTexture(lv, lv[0].width, lv[0].height, FORMAT[L.list[k].block]); return setUp(t, k === 'c'); }; S.c = tex('c'); S.n = tex('n'); if (S.small) { S.lo = null; for (const t of [S.c, S.n]) t.onUpdate = () => { t.mipmaps = []; }; } else if (!careful()) { S.hi = PHONE ? 'later' : get(at(name + '.hi.tex')); if (!PHONE) S.hi.catch(() => {}); } }      // (a phone has little to spare while the family are coming in: its sharp pictures are fetched after, one lot at a time (sharpen))
     else { const pic = (q) => createImageBitmap(q, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }), [c, n] = await Promise.all([pic(a), pic(b)]); S.c = setUp(new THREE.Texture(c), true); S.n = setUp(new THREE.Texture(n), false); }
     S.car = name === 'cars' || name === 'police' || name === 'scooter' || name === 'heat'; S.mat = solid(S.c, S.n, S.car); for (const [id, r] of Object.entries(F.list.things)) T.set(id, { set: S, F, r }); S.fetch = null; })();
   S.in.catch(e => { SETS.delete(name); console.warn('things', name, e); }); return S;
@@ -99,7 +99,7 @@ function open(name) {
 const names = (place) => ['both', ...(HAVE.includes('cars') ? ['cars'] : []), ...(place ? [place] : [])];
 export function start(place) { try { for (const n of names(place)) open(n); } catch (e) { console.warn('things', e); } }
 // (the dream: a file for one part of the game, fetched when that begins and let go of when it's over)
-export const extra = (name) => open(name).in;
+export const extra = (name, small = false) => { const S = open(name); if (small) S.small = true; return S.in; };      // (small: its half-size pictures will do, here: never the full ones, and the page's own copy goes once they're on the chip)
 export function drop(n) { const S = SETS.get(n); if (!S) return; for (const [id, t] of T) if (t.set && t.set === S) T.delete(id); for (const [k, g] of MADE) if (g.set === S) { g.list.forEach(([q]) => q.dispose()); MADE.delete(k); } if (S.c) { S.c.dispose(); S.n.dispose(); S.mat.dispose(); if (S.blown) S.blown.dispose(); if (S.paint) S.paint.dispose(); if (S.painted) S.painted.dispose(); } SETS.delete(n); }
 // (another house: the last one's own pictures and shapes are let go of)
 export async function load(place) { for (const n of [...SETS.keys()]) if (n !== 'both' && n !== 'cars' && n !== place) drop(n);

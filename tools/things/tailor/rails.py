@@ -8,7 +8,7 @@ PLASTIC = lambda c, r=0.006: Chart('button ' + c, button(c, 4, r, 0.0014), 1.5)
 class Item: pass
 def cloth(name, L, w, paint, front='whole', sleeve=0.5, flare=1.0, waist=None, neck='round', y0=-0.070, slot=0.030, out=0.226, stiff=0.45, seed=0, h=0.0135, thick=0.006, buttons=(), bic=0.26, cuf=0.195, **kw):
     """L: from the rail to its hem; w: half as wide as its hanger"""
-    q = Item(); q.name, q.kw, q.paint = name, kw, paint; sw = w - 0.018; ch = w * 1.13; g = q.g = top(L=L + y0, chest=ch, hem=ch * flare, sw=sw, drop=0.050, nw=0.070, nf=0.075 if neck == 'round' else 0.06, vee=None if neck in ('round', 'shirt') else neck, nb=0.012, arm=0.175, sleeve=sleeve, bicep=bic, cuff=cuf, front=front, over=0.012, waist=ch * waist if waist else None, h=h, stiff=stiff, thick=thick, seed=seed, squash=0.93, depth=0.026, cap=0.09, ahead=0.0, at=(0, y0, 0)); q.y0 = y0; q.w = w
+    q = Item(); q.name, q.kw, q.paint = name, kw, paint; q.L, q.slot, q.out, q.seed = L, slot, out, seed; sw = w - 0.018; ch = w * 1.13; g = q.g = top(L=L + y0, chest=ch, hem=ch * flare, sw=sw, drop=0.050, nw=0.070, nf=0.075 if neck == 'round' else 0.06, vee=None if neck in ('round', 'shirt') else neck, nb=0.012, arm=0.175, sleeve=sleeve, bicep=bic, cuff=cuf, front=front, over=0.012, waist=ch * waist if waist else None, h=h, stiff=stiff, thick=thick, seed=seed, squash=0.93, depth=0.026, cap=0.09, ahead=0.0, at=(0, y0, 0)); q.y0 = y0; q.w = w
     for nm in (('FL', 'FR') if front == 'open' else ('F',)):
         p = g.panels[nm]
         for e in p.edges:
@@ -18,6 +18,9 @@ def cloth(name, L, w, paint, front='whole', sleeve=0.5, flare=1.0, waist=None, n
     for k, u in enumerate((1, 0.8, 0.6, 0.42, 0.28, 0.16, 0.07, 0)): b = slot + (0.105 - slot) * u; g.box = ((-out - 0.05 * u, out + 0.05 * u), (-2, 0.2), (-b, b)); hang([g], secs=1.0 if k == 0 else 0.3, sub=12, soft=2)      # (let hang first, then pressed in with the rest a little at a time)
     tidy_flat(g, slot); return q
 def tidy_flat(g, slot): g.normals()
+def long(q):
+    """as long as it always was: what the cloth's given, hanging, taken up again"""
+    g = q.g; top_ = q.y0 - 0.10; k = (q.L - abs(top_)) / (abs(g.x[:, 1].min()) - abs(top_)); g.x[:, 1] = np.where(g.x[:, 1] < top_, top_ + (g.x[:, 1] - top_) * k, g.x[:, 1]); g.normals()
 def hanger(q, wood=True, trouser=False):
     y, w = q.y0, q.w; a = np.radians([-60, -20, 25, 70, 120, 170, 215]); hk = [(0, y + 0.004, 0), (0, -0.030, 0)] + [(0.0145 * math.cos(t) * 1.0, 0.0145 * math.sin(t), 0) for t in a]; hk = [(0, y + 0.004, 0), (0, -0.032, 0), (0.0100, -0.0190, 0), (0.0150, -0.004, 0), (0.0110, 0.0100, 0), (0, 0.0150, 0), (-0.0110, 0.0100, 0), (-0.0145, -0.001, 0)]; L = [cord(hk, 0.0017, 5, CR, up=(0, 0, 1))]
     if trouser: L.append(cord([(0, y + 0.006, 0), (-w * 0.5, y - 0.012, 0), (-w, y - 0.045, 0), (-w * 0.98, y - 0.056, 0), (0, y - 0.056, 0), (w * 0.98, y - 0.056, 0), (w, y - 0.045, 0), (w * 0.5, y - 0.012, 0), (0, y + 0.006, 0)], 0.0055 if wood else 0.0018, 5, WD if wood else CR, up=(0, 0, 1)))
@@ -115,12 +118,12 @@ RAILS = dict(nan=(nan, [-0.262 + i * 0.075 for i in range(8)]), mix=(mixed, [-0.
 YAW = dict(nan=(3, -2, 2, -3, 1, 2, -3, -2), mix=(2, -3, 1, 3, -2, -2, 3, -1), robe=(4, -3, 2, -5, 3, -2, 5, -4, 3))
 if __name__ == '__main__':
     k = sys.argv[1]; size = int(sys.argv[2]); keep = os.path.join(WORK, f'rail-{k}.pkl'); mk, X = RAILS[k]; P = [f for f in mk()]
-    old = pickle.load(open(keep, 'rb')) if len(sys.argv) > 3 and os.path.exists(keep) else {}; Q = []
+    old = pickle.load(open(keep, 'rb')) if len(sys.argv) > 3 and os.path.exists(keep) else {}; Q, raw = [], dict(old)
     for i, f in enumerate(P):      # (4th word: which to hang again; the rest as they were)
         if i in old and str(i) not in sys.argv[3].split(','):
-            real = hang; globals()['hang'] = lambda *a, **b: None; q = f(); globals()['hang'] = real
+            real = hang; globals()['hang'] = lambda gs, *a, **b: [setattr(z, 'x', np.array(z.X)) for z in gs]; q = f(); globals()['hang'] = real
             if q.g: q.g.X, q.g.x = old[i]; q.g.normals()
         else: q = f()
-        if q.g: trims(q)
+        if q.g: raw[i] = (q.g.X, q.g.x.copy()); pickle.dump(raw, open(keep, 'wb')); unfold(q.g); arms(q.g, q.y0, q.slot, q.out - 0.003, q.seed + 40); tidy(q.g, 0.011); long(q); trims(q)
         Q.append(q)
-    pickle.dump({i: (q.g.X, q.g.x) if q.g else None for i, q in enumerate(Q)}, open(keep, 'wb')); rail('hung-' + k, Q, X, size, YAW[k])
+    rail('hung-' + k, Q, X, size, YAW[k])
