@@ -247,7 +247,7 @@ export class Gait {
     // (GETTING UP: the feet are drawn back under them from where they were as they sat, not there all at once)
     if (c.seated) this.wasSat = true; else if (this.wasSat) { this.wasSat = false; if (r.mode === 'anim' && c._sit) this.drawFeet(); } else if (this.draw > 0) this.draw = r.mode === 'anim' ? Math.max(0, this.draw - dt / 0.42) : 0;
     // (and where the way up's straight ahead, their feet stay where they're planted till the hips have come out over them)
-    if (this.up) { const sn = Math.sin(r.yaw), cs = Math.cos(r.yaw); this.up = !!c.glide && r.mode === 'anim' && !c.down && !c.seated && Math.max(...this.feet.map(f => (root.x - f.px) * sn + (root.z - f.pz) * cs)) < 0; }
+    if (this.up) { const sn = Math.sin(r.yaw), cs = Math.cos(r.yaw); this.up = !!c.glide && r.mode === 'anim' && !c.down && !c.seated && (root.x - this.feet[0].px) * sn + (root.z - this.feet[0].pz) * cs < 0 && (root.x - this.feet[1].px) * sn + (root.z - this.feet[1].pz) * cs < 0; }
     // how fast and which way: what they're asked to walk at (the squad), or else how far they really went (other players)
     // (what they're asked to walk at is exact, unless they're not really getting there: walking into a wall or a table,
     // where the feet would otherwise stride along on the spot)
