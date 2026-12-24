@@ -1,0 +1,13 @@
+CTF3 11s SAYS sharper: strips could not be checked
+CTF3 18s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan"],"ms":7814}
+CTF3 37s 
+word null
+tap true
+on true 1 0.90 sound true
+tap true
+off false 0 sound false face true
+reset false 0 false
+away false false
+left 0 false
+CTF3 37s errors 0
+CTF3 37s PROBLEMS 1 warning sharper: strips could not be checked
