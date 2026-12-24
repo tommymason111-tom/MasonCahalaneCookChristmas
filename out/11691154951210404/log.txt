@@ -1,1 +1,4 @@
 Zpcblock 86s ready true cops true in 35637 ms
+Zpcblock 104s ["block made true in 854 ms, tries 0",{"placed":[[126,2.9,1.1,1.1,2,false,true],[98,2.9,0,0,2,true,true]],"met":1,"worst":6.7,"mean":0.017,"say":["🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family","Want to go faster? Press T for TURBO","🚧 ROADBLOCK! Smash through the middle, or go round on the grass","Ten seconds out of their sight and you've lost them","You can get out and run for it: C","Pull the stick back to reverse"]},"on again on",{"hw":3.7,"gap":2.9,"by":0,"held":1,"spikes":-21}]
+Zpcblock 106s [{"through":1.6,"v":6.1,"flown":["cone:fly:0.05","bar:fly:0.39"]},{"flat":11.8,"side":-1,"v":7.4,"st":-0.04},{"turned":0.25,"v":4.7},{"cars":3,"on":0,"state":"off","seen":false,"flat":0,"cops":0},{"kids":640,"after":582,"left":0}]
+Zpcblock 106s PROBLEMS 2 warning sharper: strips could not be checked
