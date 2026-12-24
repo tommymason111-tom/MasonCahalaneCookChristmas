@@ -16,3 +16,39 @@ pc_sb 39s pic nantub_one
 pc_sb 40s  E (eat) {"btn":"TAKE ONE","off":false,"hidden":false,"held":null,"arm":null,"open":["celebtub:38","nantub:94"],"lids":2,"bits":2,"toast":[]}
 pc_sb 40s heroes ["selectbox","1.41"]
 pc_sb 40s  held {"btn":"OPEN","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["celebtub:38","nantub:94"],"lids":2,"bits":1,"toast":["E (or click the tub) to open it"]}
+pc_sb 43s pic held_shut
+pc_sb 43s  open {"btn":"TAKE ONE","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["celebtub:38","nantub:94","selectbox:75"],"lids":3,"bits":1,"toast":["paul: I'm not arguing, I'm explaining why I'm right."]}
+pc_sb 45s pic held_pop
+pc_sb 48s pic held_open
+pc_sb 48s  one {"btn":"EAT","off":false,"hidden":false,"held":"minihero","arm":"selectbox","open":["celebtub:38","nantub:94","selectbox:74"],"lids":3,"bits":1,"toast":["michael: I heard that wrapper!"]}
+pc_sb 50s pic held_one
+pc_sb 50s  eat {"btn":"TAKE ONE","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["celebtub:38","nantub:94","selectbox:74"],"lids":3,"bits":2,"toast":[]}
+pc_sb 50s  one {"btn":"EAT","off":false,"hidden":false,"held":"minihero","arm":"selectbox","open":["celebtub:38","nantub:94","selectbox:73"],"lids":3,"bits":1,"toast":[]}
+pc_sb 50s  eat {"btn":"TAKE ONE","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["celebtub:38","nantub:94","selectbox:73"],"lids":3,"bits":2,"toast":["charli: Back from Lisbon on Tuesday, off to Prague in March. I live out of a suitcase."]}
+pc_sb 50s  one {"btn":"EAT","off":false,"hidden":false,"held":"minihero","arm":"selectbox","open":["celebtub:38","nantub:94","selectbox:72"],"lids":3,"bits":2,"toast":["joan: I was one number off a line on Thursday. ONE. Pat had it. Good for Pat."]}
+pc_sb 51s  eat {"btn":"TAKE ONE","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["celebtub:38","nantub:94","selectbox:72+1"],"lids":3,"bits":2,"toast":["You put the empty wrapper back in the tub. Monster."]}
+pc_sb 51s  one {"btn":"EAT","off":false,"hidden":false,"held":"minihero","arm":"selectbox","open":["celebtub:38","nantub:94","selectbox:71+1"],"lids":3,"bits":1,"toast":[]}
+pc_sb 51s  eat {"btn":"TAKE ONE","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["celebtub:38","nantub:94","selectbox:71+1"],"lids":3,"bits":2,"toast":["michael: Quick, before Lisa sees!"]}
+pc_sb 51s  one {"btn":"EAT","off":false,"hidden":false,"held":"minihero","arm":"selectbox","open":["celebtub:38","nantub:94","selectbox:70+1"],"lids":3,"bits":1,"toast":[]}
+pc_sb 51s  dropped sweet {"btn":"TAKE ONE","off":false,"hidden":false,"held":"selectbox","arm":null,"open":["celebtub:37","nantub:94","selectbox:70+1"],"lids":3,"bits":1,"toast":["michael: Signed, sealed, eaten."]}
+pc_sb 51s  thrown {"btn":"EAT","off":true,"hidden":true,"held":null,"arm":null,"open":["celebtub:37","nantub:94","selectbox:63"],"lids":3,"bits":8,"toast":["jimmy: Dad, that story was eleven minutes long."]}
+pc_sb 56s pic thrown
+pc_sb 56s  landed {"btn":"EAT","off":true,"hidden":true,"held":null,"arm":null,"open":["celebtub:37","nantub:94","selectbox:51"],"lids":3,"bits":20,"toast":[]}
+pc_sb 60s pic landed
+pc_sb 60s items {"turkeyleg":1,"choc":1,"selectbox":2,"cracker":1,"sausageroll":1,"pudding":1,"mincepie":3,"pigblanket":1,"roastie":1,"celebration":2,"qstreet":3,"prosecco":1,"cokezero":4,"beercan":4,"j20":5,"lemonade":4,"nantub":1,"celebtub":1,"chlid":3,"sweetwrap":2,"minihero":20}
+pc_sb 60s loose ["a cushion","a spade","a rake","a garden fork","the carriage clock","a little snowman","a little Santa","a pillar candle","a vase of flowers","Max (photo)","Grandad (photo)","Archie (photo)","a mug","a bottle","a glass","the TV remote","the other remote","a phone","a mosaic candle lamp","a present","Nan's kettle","a bottle of cola","the washing-up liquid","a bottle of milk","a carton of orange juice","the leftover turkey","the chopping board","a slice of cake","Jimmy's trainers (size 13)","Nan's black puffer coat","a red mac","a camel coat","a grey jacket","a navy coat","a pair of UGG-style boots","a pair of white trainers","a cream sherpa jacket","a bottle of shampoo","a bottle of conditioner","a bottle of bubble bath","a bottle of body wash","a candle in a jar","a pink corduroy cushion","a book","Sophie's hairdryer"]
+pc_sb 60s RADAR joan ["nantub","1.27"]
+pc_sb 61s   {"out":[["before","chat","idle",false,"4.4"],["word","OPEN"],["0.0","perk","4.42"],["2.3","up","4.42"],["2.3","come","4.42"],["7.6","ask","1.18"]],"said":["joan: That's MY tin, darling! I'd know that pop anywhere.","🍫📡 Nan heard that from 4 metres away","karen: Don't mind me. I'll just do it.","lisa: Karen, you broke that greenhouse and you know it.","joan: You wouldn't have one going spare, would you, darling?"],"worst":[13,12.6,11]}
+pc_sb 66s pic ask_joan
+pc_sb 66s  btn {"btn":"GIVE","off":false,"hidden":false,"held":"qstreet","arm":null,"open":["nantub:49"],"lids":1,"bits":19,"toast":[]}
+pc_sb 66s  given {"btn":"EAT","off":true,"hidden":true,"held":null,"arm":null,"open":["nantub:49"],"lids":1,"bits":19,"toast":["joan: Ooh, you ARE good to me."]} ["ta","nibble"]
+pc_sb 72s pic ta_joan
+pc_sb 73s  after ["",null,"wander","walk","3.4","75"]
+pc_sb 73s RADAR michael ["nantub","1.27"]
+pc_sb 75s   {"out":[["before","none","idle",false,"4.6"],["word","OPEN"],["0.0","perk","4.58"],["2.3","up","4.58"],["2.3","come","4.58"],["7.8","ask","1.47"]],"said":["lisa: Teddy, leave it! That's got raisins in!","michael: Don't start without me!","jimmy: The kids asked what I want for Christmas. I said a new graphics card. They made me a card. Close enough.","charli: Mum, stop setting me up. I'm not meeting Jean's son. I don't care that he's got a van.","lisa: NO, Teddy. That's Nan's.","michael: Special delivery for Michael?"],"worst":[18.4,17.5,11.1]}
+pc_sb 80s pic ask_michael
+pc_sb 80s  btn {"btn":"GIVE","off":false,"hidden":false,"held":"qstreet","arm":null,"open":["nantub:48"],"lids":1,"bits":19,"toast":[]}
+pc_sb 80s  given {"btn":"EAT","off":true,"hidden":true,"held":null,"arm":null,"open":["nantub:48"],"lids":1,"bits":19,"toast":["michael: Cheers! I was never here."]} ["ta","nibble"]
+pc_sb 85s pic ta_michael
+pc_sb 85s  after ["",null,"wander","walk","3.4","47"]
+pc_sb 86s RADAR paul ["nantub","1.27"]
