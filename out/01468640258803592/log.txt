@@ -1,0 +1,9 @@
+XFD 12s in
+XFD 18s extras 1
+XFD 18s == dig
+XFD 18s {"area":{"x0":6.072,"x1":9.174000000000001,"z0":-10.846,"z1":-4.9719999999999995},"wait":73,"left":14,"mode":"follow","spots":[[6.8,-6.3],[6.9,-5.7],[7.1,-6.1]]}
+XFD 28s {"st":[[0,"go/sniff",8.9],[6.2,"look/sniff",10.8],[0,"look/stand",10.6],[0,"go/stand",10.6],[1.3,"go/sniff",10.5],[20.4,"null/sniff",10.6],[40.4,"go/sniff",9.5],[51.2,"sniff/sniff",0.4],[52.5,"dig/sniff",0.3]],"started":["go","dig",["🐾 | Teddy's onto something! | Follow his nose..."]],"waits":6.2,"dug":52.5,"far":7.4,"end":"dig","H":[7.39,0,-9.29]}
+XFD 29s {"t":1.4,"name":"Squeaky pudding","told":["🐾 | His squeaky pudding! | So THAT'S where it went"],"top":0.63,"fromTeddy":0.27,"land":[2.04,0],"still":true,"after":[null,"follow",144,false]}
+XFD 30s {"names":["Old phone 0.16","Jar of nails 0.13","Toaster 0.31","Lipstick 0.10","Enormous sprout 0.12","Game controller 0.19","Welly boots 0.36","Dinosaur bone 0.76","Pirate's treasure 0.33","Present 0.42","Egg timer 0.11","Screwdriver 0.25","Football 0.31","Squeaky pudding 0.15"],"rest":[0.007,0,0,0,-0.001,0,-0.002,-0.002,0.002,0,0,0.017,-0.001,0],"n":14,"fly":0}
+XFD 35s {"clear":{"found":0,"list":15,"had":15,"n":[90,90],"held":false,"hole":false,"scene":15,"mode":"follow","st":null},"go":"go","how":[5.2],"dig":["dig",true],"mid":[null,false,"follow",false,0],"go2":"go","taken":[null,"follow",false],"go3":"go","never":[28,null,"follow"]}
+XFD 35s PROBLEMS 2 warning sharper: strips could not be checked
