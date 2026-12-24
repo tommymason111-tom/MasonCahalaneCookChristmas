@@ -11,7 +11,7 @@ import { pose, cue as along, down } from './npc_pool.js';
 import { FLOOR } from '../ragdoll.js';
 
 const OA = POOL.size[0] / 2, OB = POOL.size[1] / 2, HA = POOL.play[0] / 2, HB = POOL.play[1] / 2, X1 = new THREE.Vector3(1, 0, 0), _a = new THREE.Vector3(), _b = new THREE.Vector3(), _q = new THREE.Quaternion(), clamp = THREE.MathUtils.clamp, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
-const HIT = 3.1, OVER = 4.5, QUICK = 1.2;      // (npc_pool.js's own: when it's hit, and when they're stood up again; and a bit quicker about it, as you're waiting)
+const HIT = 3.1, OVER = 4.4, QUICK = 1.35;      // (npc_pool.js's own: when it's hit, and when they're stood up again; and a bit quicker about it, as you're waiting)
 const edge = (x, z, nx, nz, a, b) => { let e = 9; if (nx) e = Math.min(e, (a + Math.sign(nx) * x) / Math.abs(nx)); if (nz) e = Math.min(e, (b + Math.sign(nz) * z) / Math.abs(nz)); return e; };
 
 // ---------------------------------------------------------------- the way about. A grid of the room, from what's solid in it, worked out the once
@@ -56,10 +56,11 @@ export class Rival {
     const P = c.pos; this.from = { x: P.x, z: P.z, yaw: c.rag.yaw }; this.wait = 0; this.stage = 'due';
   }
   take(x, z, yaw) {
-    const g = this.g, c = this.c, room = g.room, park = room.park, r = c.rag; g.onFeet(c, x, z, yaw); c.active = false; c.life = { k: 'none', until: 1e12 }; c.nextMove = 1e9; c.stayPut = true; c.trip = null; c.say && (c.quietT = 0);
+    const g = this.g, c = this.c, room = g.room, park = room.park, r = c.rag;
     const own = (o, k) => { const d = Object.getOwnPropertyDescriptor(o, k); return () => { if (d) Object.defineProperty(o, k, d); else delete o[k]; }; }, back = this.keep = [own(c, 'room'), own(c, 'personalityPose'), own(r, 'constrain'), own(c, 'walkMul')];
     // (the house's own way about, its walls and its furniture stop at Nan's fence: here it's the clubhouse's that keep them out of things, as the neighbours are kept. npc.js)
     const R = c.room = Object.create(room); R.nav = null; if (park.outer) R.bounds = { ...room.bounds, x0: park.outer.x0, x1: park.outer.x1, z0: park.outer.z0, z1: park.outer.z1 }; const me = { x, z }; r.constrain = (root) => { if (c.seated || c.glide) return; const q = park.good; park.good = me; park.push(root, 0.2); park.good = q; };
+    g.onFeet(c, x, z, yaw); c.active = false; c.life = { k: 'none', until: 1e12 }; c.nextMove = 1e9; c.stayPut = true;
     for (const q of r.list) { const was = q.body.local; q.body.local = true; back.push(() => { q.body.local = was; }); }
     const st = c.stick; if (st) { c.stick = null; st.mesh.visible = false; back.push(() => { c.stick = st; st.mesh.visible = true; st.mode = 'hand'; st.tipSet = false; }); }      // (he's got a cue to lean on)
     const pp = c.personalityPose; c.personalityPose = (t) => { pp.call(c, t); if (c.seated || c.down) return; r.aim('uArmR', -0.28, -0.8, 0.5); r.aim('lArmR', -0.12, 0.42, 0.9); if (c.shot) pose(c, c.shot); };
@@ -70,7 +71,7 @@ export class Rival {
     const L = [[15.4, CLUB.zc], [13.5, CLUB.zc], [9.2, -9], [8.7, -7.2]]; this.wait += dt; for (const [x, z] of L) { const [a, b] = clubWorld(x, z); if (!this.M.unseen(a, b)) continue; this.take(a, b, Math.atan2(...((p) => [p[0] - a, p[1] - b])(clubWorld(8, 5)))); this.stage = 'come'; this.rest(1.5); return; }
     if (this.wait > 3) { const [a, b] = clubWorld(15.4, CLUB.zc); this.take(a, b, -Math.PI / 2 + CLUB.ry); this.stage = 'come'; this.rest(1.5); } }
   // ---- out of the way: the nearest place to stand that nobody's in, and not right by you
-  rest(speed = 0.95) {
+  rest(speed = 1.25) {
     const h = this.M.you(), me = this.at(), others = this.M.folk(this.c); let b = null, bs = 1e9; if (this.kind === 'npc') b = clubLocal(this.c.home.x, this.c.home.z); else for (const p of REST) { if (!this.M.ways.free(p[0], p[1]) || others.some(o => Math.hypot(o[0] - p[0], o[1] - p[1]) < 0.65)) continue; const d = Math.hypot(p[0] - h[0], p[1] - h[1]), s = Math.hypot(p[0] - me[0], p[1] - me[1]) * 0.6 + Math.max(0, 1.5 - d) * 5; if (s < bs) { bs = s; b = p; } }
     this.spot = b || REST[0]; this.sh = null; const c = this.c; c.shot = this.kind === 'npc' ? { stage: 'back', u: 0 } : null; c.crouchK = 0; this.stage = 'rest'; if (this.gap(this.spot) > 0.2) this.go(this.spot, speed); }
 
@@ -84,7 +85,7 @@ export class Rival {
   play(sh) {
     const T = this.M.T, x = T.x[15], z = T.z[15], { nx, nz } = sh, S = this.stand(x, z, nx, nz), e = edge(x, z, nx, nz, HA, HB), O = { at: _a, dir: _b }; let tilt = clamp(Math.atan2(POOL.rail + 0.02 - POOL.bed - POOL.white, Math.max(0.03, e)), 0.05, 0.6); if (T.lie) { T.lie(nx, nz, 0, sh.spin, O); tilt = Math.max(0.03, Math.asin(-_b.y)); }
     const yaw = Math.atan2(nx, nz) + CLUB.ry, w = clubWorld(x + POOL.x, z + POOL.z); this.sh = sh; this.p = [S.p[0] + POOL.x, S.p[1] + POOL.z]; this.tries = 0; this.t = 0; this.hit = false; this.stage = 'walk';
-    this.c.shot = { stage: 'walk', t: 0, u: 0, tries: 0, n: [nx, nz], stand: S.p, yaw, v: sh.v, w: new THREE.Vector3(w[0], POOL.bed + POOL.white, w[1]), dir: new THREE.Vector3(Math.sin(yaw) * Math.cos(tilt), -Math.sin(tilt), Math.cos(yaw) * Math.cos(tilt)) }; this.go(this.p, 1.15); }
+    this.c.shot = { stage: 'walk', t: 0, u: 0, tries: 0, n: [nx, nz], stand: S.p, yaw, v: sh.v, w: new THREE.Vector3(w[0], POOL.bed + POOL.white, w[1]), dir: new THREE.Vector3(Math.sin(yaw) * Math.cos(tilt), -Math.sin(tilt), Math.cos(yaw) * Math.cos(tilt)) }; this.go(this.p, 1.4); }
 
   update(dt) {
     const c = this.c, M = this.M; this.t += dt; this.goT = (this.goT || 0) + dt; if (this.stage === 'due') { this.arrive(dt); return; } if (this.stage === 'gone') return;
@@ -93,7 +94,7 @@ export class Rival {
     if (c.down) { this.was = true; if (c.shot) { c.shot = null; c.crouchK = 0; } this.cue(); return; }
     if (this.was) { this.was = false; if (this.sh && !this.hit) this.play(this.sh); else this.rest(); }
     const s = c.shot;
-    if (this.stage === 'walk') { if (c.state === 'walk' && this.goT < 14) { this.cue(); return; } const d = this.gap(this.p); if (d > 0.2 && this.tries < 2) { this.tries++; this.go(this.p, 1.1); this.cue(); return; } if (d > 0.05 && d < 1.6 && c.state === 'idle' && !c.glide && !this.slid) { this.slid = true; const [x, z] = clubWorld(...this.p); c.glide = { x0: c.rag.root.x, z0: c.rag.root.z, x, z, y0: c.rag.yaw, yaw: c.rag.yaw + wrap(s.yaw - c.rag.yaw), t: 0, dur: Math.max(0.4, d * 0.9) }; this.cue(); return; } if (c.glide) { this.cue(); return; } this.slid = false; this.stage = 'aim'; s.stage = 'aim'; s.u = 0; this.t = 0; }
+    if (this.stage === 'walk') { if (c.state === 'walk' && this.goT < 14) { this.cue(); return; } const d = this.gap(this.p); if (d > 0.2 && this.tries < 2) { this.tries++; this.go(this.p, 1.3); this.cue(); return; } if (d > 0.05 && d < 1.6 && c.state === 'idle' && !c.glide && !this.slid) { this.slid = true; const [x, z] = clubWorld(...this.p); c.glide = { x0: c.rag.root.x, z0: c.rag.root.z, x, z, y0: c.rag.yaw, yaw: c.rag.yaw + wrap(s.yaw - c.rag.yaw), t: 0, dur: Math.max(0.4, d * 0.9) }; this.cue(); return; } if (c.glide) { this.cue(); return; } this.slid = false; this.stage = 'aim'; s.stage = 'aim'; s.u = 0; this.t = 0; }
     if (this.stage === 'aim') { c.faceYaw = s.yaw; if (Math.abs(wrap(s.yaw - c.rag.yaw)) > 0.2 && s.u < 0.05 && this.t < 3) { this.cue(); return; } const was = s.u; s.u += dt * QUICK;
       if (was < HIT && s.u >= HIT) { this.hit = true; if (!M.struck(this, this.sh)) { this.sh = null; } } if (s.u > OVER) { s.stage = 'back'; c.crouchK = 0; c.faceYaw = null; this.sh = null; this.stage = 'stood'; this.t = 0; if (this.kind === 'family') c.shot = null; } }
     // stood about, waiting: facing the table (or you)

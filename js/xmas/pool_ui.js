@@ -2,6 +2,7 @@
 // page on a phone or a computer; in the headset one of its own cards, in front of you (vrhouse.js), pointed at with the trigger.
 //
 //   cards = new Cards(g)       cards.show({ title, sub, cols, items: [{ name, sub, face, ball, color, fn, wide }], cancel })     cards.hide()     cards.update() every picture     cards.on
+//   strip = new Strip()        the score in the corner of a screen: strip.set(S), or null
 //   board = new Board(group)   the chalkboard on the wall by the table: board.ladder(rows), board.score(S)     board.dispose()
 import * as THREE from 'three';
 import { Panel, picture } from './vrparts.js';
@@ -52,6 +53,19 @@ export class Cards {
     E.hidden = false; if (document.pointerLockElement) try { document.exitPointerLock(); } catch (e) { /* fine */ }
   }
   dispose() { this.hide(); if (this.old) { this.old.dispose(); this.old = null; } if (this.esc) window.removeEventListener('keydown', this.esc, true); if (this.el) this.el.remove(); if (this.css) this.css.remove(); this.el = this.css = null; }
+}
+
+// ---------------------------------------------------------------- the score, up in the corner of a screen while you're playing (in the headset it's the chalkboard's, and your wrist's)
+const STRIP = `#pg-score{position:fixed;right:max(68px,calc(env(safe-area-inset-right) + 66px));top:max(12px,calc(env(safe-area-inset-top) + 4px));z-index:24;pointer-events:none;width:min(190px,calc(100vw - 196px));box-sizing:border-box;padding:5px 10px 6px;border-radius:14px;background:rgba(10,16,22,.72);border:1px solid rgba(232,196,117,.55);color:#fff;font:800 13px/1.2 var(--fh,sans-serif);-webkit-user-select:none;user-select:none}#pg-score[hidden]{display:none}
+#pg-score div{display:flex;align-items:center;gap:6px;height:21px;opacity:.62;white-space:nowrap}#pg-score div.up{opacity:1;color:#ffd86a}#pg-score div::before{content:'';width:0;height:0;border:5px solid transparent;border-left:7px solid transparent;border-right:0}#pg-score div.up::before{border-left-color:#ffd86a}#pg-score b{flex:1;overflow:hidden;text-overflow:ellipsis;max-width:92px}#pg-score span{display:flex;gap:2px}#pg-score i{width:9px;height:9px;border-radius:50%;box-sizing:border-box;border:1px solid rgba(255,255,255,.35)}#pg-score em{font-style:normal;opacity:.85;min-width:10px;text-align:right}
+#pg-score p{margin:3px 0 0;font:700 12px/1.25 var(--fb,sans-serif);color:#fff;text-align:center;text-wrap:balance}#pg-score p:empty{display:none}body.ui-pool #hud-toast{top:max(128px,calc(env(safe-area-inset-top) + 118px))}@media(orientation:landscape) and (max-height:500px){body.ui-pool #hud-toast{top:auto;bottom:70px}}`;
+export class Strip {
+  constructor() { this.k = ''; this.el = null; }
+  // S: as the board's, and line: what you're on. null: put away
+  set(S) {
+    const k = S ? JSON.stringify(S) : ''; if (k === this.k) return; this.k = k; if (!S) { if (this.el) this.el.hidden = true; return; } if (!this.el) { const st = this.css = document.createElement('style'); st.textContent = STRIP; document.head.append(st); this.el = document.createElement('div'); this.el.id = 'pg-score'; document.body.append(this.el); }
+    this.el.hidden = false; this.el.replaceChildren(...[0, 1].map(i => { const d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'), e = document.createElement('em'), c = S.col[i]; if (S.turn === i) d.className = 'up'; b.textContent = S.names[i]; e.textContent = S.won[i]; for (let q = 0; q < 7; q++) { const o = document.createElement('i'); if (c && q < S.left[c]) o.style.background = DARK[c][0]; else if (c && !S.left[c] && !q) o.style.background = '#111'; s.append(o); } d.append(b, s, e); return d; }), Object.assign(document.createElement('p'), { textContent: S.line || '' })); }
+  dispose() { if (this.el) this.el.remove(); if (this.css) this.css.remove(); this.el = this.css = null; this.k = ''; }
 }
 
 // ---------------------------------------------------------------- THE CHALKBOARD. It's drawn on the wall already, with last year's ladder on (tools/park/clubin_art.py): this one hangs in front of it, and can be chalked on
