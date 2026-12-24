@@ -1,0 +1,26 @@
+PP_s1 25s visit 1: ready at 8953 ms, pressed 1138 ms on, everybody in at NaN (from the press), sent before ready 618 MB, between ready and the press 33 MB, in the 14 s after 546 MB, longest step 139 ms, over 60: 9, longest task 328
+PP_s1 25s    +2167 ms: 90 ms step, sent nothing big
+PP_s1 25s    +2286 ms: 139 ms step, sent nothing big
+PP_s1 25s    +3951 ms: 114 ms step, sent nothing big
+PP_s1 25s    +6270 ms: 86 ms step, sent nothing big
+PP_s1 25s    +7865 ms: 102 ms step, sent nothing big
+PP_s1 25s    +10109 ms: 115 ms step, sent nothing big
+PP_s1 25s    +11705 ms: 113 ms step, sent nothing big
+PP_s1 25s    +13483 ms: 91 ms step, sent nothing big
+PP_s1 25s    +13654 ms: 91 ms step, sent nothing big
+PP_s1 25s    came in, after the press: lisa 2.4, joan 4.0, charli 6.3, karen 7.7, paul 10.2, michael 11.8, sophie 13.6
+PP_s1 25s    marks {"photos":4975,"ready":8953,"family":9045,"in-lisa":9046,"in-joan":11182,"in-charli":13299,"in-karen":15177,"in-paul":17063,"in-michael":19061,"in-sophie":20920,"in-jimmy":22917}
+PP_s1 48s visit 2: ready at 8043 ms, pressed 1281 ms on, everybody in at 9312 (from the press), sent before ready 618 MB, between ready and the press 121 MB, in the 14 s after 670 MB, longest step 139 ms, over 60: 4, longest task 361
+PP_s1 48s    +1438 ms: 64 ms step, sent nothing big
+PP_s1 48s    +4562 ms: 139 ms step, sent nothing big
+PP_s1 48s    +11974 ms: 83 ms step, sent nothing big
+PP_s1 48s    +13321 ms: 92 ms step, sent nothing big
+PP_s1 48s    came in, after the press: lisa 0.2, joan 1.0, charli 2.0, karen 2.4, paul 3.1, michael 3.6, sophie 4.1, jimmy 4.6
+PP_s1 71s visit 3: ready at 7452 ms, pressed 1129 ms on, everybody in at 3843 (from the press), sent before ready 618 MB, between ready and the press 113 MB, in the 14 s after 844 MB, longest step 96 ms, over 60: 4, longest task 280
+PP_s1 71s    +8138 ms: 96 ms step, sent nothing big
+PP_s1 71s    +8695 ms: 78 ms step, sent 16MB 2048x2048 ImageBitmap 25ms, 16MB 2048x2048 ImageBitmap 24ms [go details_25b.js 493 < Object.fn details_25b.js 491 < Object.update details.js 157 < Object.frame main.js 975 < tick main.js 195]
+PP_s1 71s    +9408 ms: 86 ms step, sent 16MB 2048x2048 ImageBitmap 31ms, 16MB 2048x2048 ImageBitmap 29ms [go details_25b.js 493 < Object.fn details_25b.js 491 < Object.update details.js 157 < Object.frame main.js 975 < tick main.js 195]
+PP_s1 71s    +11342 ms: 84 ms step, sent nothing big
+PP_s1 71s    came in, after the press: lisa 0.2, joan 0.9, charli 1.3, karen 1.9, paul 2.4, michael 2.8, sophie 3.2, jimmy 3.7
+PP_s1 71s    marks {"photos":4857,"ready":7452,"family":7531,"in-lisa":7533,"in-joan":7647,"in-charli":7885,"in-karen":7997,"in-paul":8073,"in-michael":8148,"in-sophie":8455,"in-jimmy":8533,"photos-late":12269,"details":12415,"all-in":12424}
+PP_s1 71s no errors
