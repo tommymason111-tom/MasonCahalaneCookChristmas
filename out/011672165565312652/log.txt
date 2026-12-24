@@ -20,3 +20,8 @@ poolph 46s pic 7_theirs
 poolph 48s pic 7b_away
 poolph 48s watching from ["0.00","-1.00"]
 poolph 48s the white moved from 0.000,-0.579 ["-0.165","-0.548"]
+poolph 49s pic 8_hand
+poolph 50s back {"on":false,"mode":"rest","cls":"ready flat playing ui-grabmode ui-noeat ui-nothrow","near":0.05,"pos":[0,1.57,0]}
+poolph 51s pic 9_back
+poolph 51s page errors 0
+poolph 51s no errors
