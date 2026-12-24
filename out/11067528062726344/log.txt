@@ -1,0 +1,1 @@
+xt 35s telly {"remotes":[["Nan's remote",-1.01,0.6,-5.46]],"fwd":[0,-0.22,-0.98],"can":false}
