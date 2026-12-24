@@ -57,7 +57,7 @@ import { inStrips } from '../sharper.js';
 import { countOn, setCap, full, sent as handed, nextPicture } from '../chipload.js';
 import { earlyFor } from '../early.js';
 import { step, setPace, whilePlaying, callOff, later, nextHouse } from '../pace.js';      // (a house built a little at a time, timers that belong to one house)
-import { sweep as clearChip, partsOf, onChip, lost as forgetChip } from './ledger.js';
+import { sweep as clearChip, partsOf, onChip } from './ledger.js';
 import { Comfort } from './vrcomfort.js';
 import { floorTop } from './floortop.js';      // (the floor as it's drawn: its planks, carpet and rugs)
 import { Solid } from './solid.js';      // (is there anything in the way of your hand?)
@@ -1160,7 +1160,7 @@ async function switchTo(pick = {}, { fresh = false } = {}) {
     blackbox.begin([to.me, to.place, to.mode].join(' ')); PM('switch'); line.hurry(true);
     const page = !renderer.xr.isPresenting && !waiting(), hall = page ? PAGE : hallNow(); if (!hall.on) hall.show(sayWait(to)); else hall.wait(sayWait(to)); setPace(page ? null : calm, SLICE); await nextFrame(); await nextFrame();      // (it's on screen before anything's touched)
     const old = APP.world; APP.world = null; if (old) await old.dispose(); lap('out');
-    if (!fresh) T.cleared = await clearHouse(APP.wait); else forgetChip(); if (page) { window.__ls('house'); await sleep(0); } lap('clear');
+    if (!fresh) T.cleared = await clearHouse(APP.wait); if (page) { window.__ls('house'); await sleep(0); } lap('clear');
     hall.at(0.05); APP.pick = to;
     const world = await buildWorld(to, page ? { first: true, again: true } : { at: (k) => hall.at(k > 0.72 ? k : 0.05 + 0.67 * k), waited: true }); piccache.release(); lap('house');      // (on a screen: just as the first one's built)
     if (!page) { await world.peopleIn; await world.ready(); } lap('people');      // (on a screen they come in once you're in, as ever)

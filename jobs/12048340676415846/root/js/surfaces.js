@@ -101,7 +101,7 @@ const drop = (S) => { for (const [, , t] of S.pics) t.dispose(); for (const [n, 
 export async function load(place) { if (OFF) return; const want = names(place); for (const [n, S] of SETS) if (!want.includes(n)) drop(S); LOOKS.clear(); await Promise.all(want.map(n => open(n).in.catch(() => {}))); }
 export function forget() { for (const S of [...SETS.values()]) drop(S); LOOKS.clear(); }
 export async function sharpen(renderer, { after = null, pace = null } = {}) { if (PHONE && after) await after; for (const S of [...SETS.values()]) { if (!S.hi || S.sharp) continue; S.sharp = true; try { let F = await unpack(await (S.hi === 'later' ? get(at(S.name + '.hi.tex')) : S.hi), true); S.hi = null;
-  for (const [n, k, t] of S.pics) { if (SETS.get(S.name) !== S) break; const hi = levels(F, n, k); if (!hi.length) continue; if (pace) { await pace(); if (SETS.get(S.name) !== S) break; } t.dispose(); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = hi.concat(levels(S.lo, n, k)); t.needsUpdate = true; renderer.initTexture(t); t.mipmaps = []; } S.lo = F = null; } catch (e) { console.warn('surfaces', S.name, e); } } }
+  for (const [n, k, t] of S.pics) { if (SETS.get(S.name) !== S) break; const hi = levels(F, n, k); if (!hi.length) continue; if (pace) await pace(); t.dispose(); t.image = { width: hi[0].width, height: hi[0].height }; t.mipmaps = hi.concat(levels(S.lo, n, k)); t.needsUpdate = true; renderer.initTexture(t); t.mipmaps = []; } S.lo = F = null; } catch (e) { console.warn('surfaces', S.name, e); } } }
 
 // ---------------------------------------------------------------- wearing them
 export const has = (name) => T.has(name);
