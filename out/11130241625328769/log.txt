@@ -7,3 +7,5 @@ mx_vr_tk 38s a sweet {"n":81,"at":"sweet","held":"minihero","n2":80,"eaten":true
 mx_vr_tk 40s several [["minihero","minihero","minihero"],77]
 mx_vr_tk 43s tip it up {"was":77,"left":33,"bits":26}
 mx_vr_tk 45s table {"far":0.98,"alone":null,"steady":"lid","open":true,"lid":"chlid"}
+mx_vr_tk 58s radar {"asks":["ask","11.7","0.45"],"taken":[true,"ta","nibble","0.2"],"after":["",null,"wander"],"said":["joan: Is that my tin? Wait for me!","🍫📡 Nan heard that from 6 metres away","karen: What have you bought?","lisa: Not the chocolate, Teddy! Chocolate's bad for dogs!","paul: It's only a shed. Twelve quid!","michael: Did I tell you what my mum said to me in 1994? I'll tell you anyway.","lisa: Teddy, leave it! That's got raisins in!","karen: We've GOT a shed, Paul.","joan: I shouldn't, really. But I will, if you're offering.","joan: Ooh, you ARE good to me.","paul: This one's to keep the other shed's bits in.","jimmy: Mum, I'm not on my phone, it's a handheld. It's completely different.","lisa: Not the chocolate, Teddy! Chocolate's bad for dogs!","karen: ...Has it got a floor?"]}
+mx_vr_tk 58s PROBLEMS 1 warning sharper: strips could not be checked
