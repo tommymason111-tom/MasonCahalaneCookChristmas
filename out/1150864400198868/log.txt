@@ -1,0 +1,25 @@
+CTD2 21s SAYS sharper: strips could not be checked
+CTD2 25s in {"club":"here","C":true,"parts":["darts","telly"],"ms":5634}
+CTD2 47s 
+left [["clubhouse: end, near",264,294,1]]
+bull Bullseye! 25 25 T20 Treble 20 D1 Double 1 6 6 3 3 11 11 D20 Double 20 T5 Treble 5 out Just outside Off the board
+word at 5.8 m null
+word at the line DARTS me [10.25,1.59,11]
+tap the board true on true
+states ["you","you","you"] zoom 1.45 word CHANGE GAME
+throw true
+after one ["in","you","you"] ["Treble 20"] 441
+true
+true
+three ["Treble 20","5","10"] 426 wait 1.47
+tap while waiting true
+back ["you","you","you"]
+501 after 7 goes 26 [426,326,226,166,26,26,26] [75,100,100,60,140,"bust","bust"]
+list: the clock true clock
+clock at 2 ["4","13","6"]
+button true free
+SAID [🎯 Darts | Tap the board where you want it to go] / Treble 20! / 5 / 75. 426 to go / Treble 20! / 20 / 100. 326 to go / 20 / 20 / 100. 226 to go / 20 / 20 / 60. 166 to go / Treble 20! / Treble 20! / 140. 26 to go / 20 / Bust! Back to 26 / 20 / Bust! Back to 26 / Round the clock: hit 1, then 2, up to 20, then the bull / 20 / Yes! Now 2 / 18. Still after 2 / 4 / 13 / 6. Still after 2 / Just a throw: three darts, best score you can
+CTD2 55s 
+walked off: on false baked back true zoom 1
+CTD2 55s errors 0
+CTD2 55s PROBLEMS 1 warning sharper: strips could not be checked
