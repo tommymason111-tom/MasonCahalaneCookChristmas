@@ -1,0 +1,10 @@
+chof3 40s 28 START washing
+34 GAVE UP washing karen 0.36 off walk shifts 1, lisa 0.00 off idle shifts 1
+58 START greenhouse
+63 GAVE UP greenhouse karen 2.39 off walk shifts 0, lisa 2.67 off walk shifts 0
+86 START pedalo
+89 GAVE UP pedalo sophie 0.12 off idle shifts 2, charli 0.00 off idle shifts 2
+{"looks":16,"chose":3,"started":3}
+sat 42% of the time
+joan sat life none inactive 13; charli  idle life none aside 6; michael FREE 6; lisa  idle life none aside 6; paul  idle life none aside 5; michael sat(soon) life sit 5; jimmy  idle life chat aside 5; paul priceUp idle life none aside 5; lisa FREE 4; karen sat life sit 4; sophie FREE 4; jimmy handheld idle life follow aside 4; karen  idle life chat aside 4; sophie  idle life none aside 4; jimmy  walk life chat aside 4; karen dustHands idle life chat aside 4; sophie  walk life wander aside 4; charli too far off 3; paul  walk life none aside 3; charli FREE 2; lisa yawn idle life none aside 2; charli sip idle life none aside 2; michael  walk life wander 2; lisa  walk life none inactive aside 1; karen FREE 1; sophie  idle life chat glide 1
+chof3 40s no errors
