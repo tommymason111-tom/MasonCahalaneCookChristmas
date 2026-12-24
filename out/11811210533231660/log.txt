@@ -1,0 +1,7 @@
+ldBiphone 17s first ready 5488 in 8076 MB by then 1.9 MB after 9 s 1.9 317 files [] {"three.module.js":1.3}
+ldBiphone 17s heap 395
+ldBiphone 32s second ready 4335 in 5848 MB by then 1.9 MB after 9 s 1.9 312 files [] 
+ldBiphone 32s heap 361
+ldBiphone 47s third ready 3978 in 5528 MB by then 1.9 MB after 9 s 1.9 310 files [] 
+ldBiphone 47s heap 428
+ldBiphone 47s PROBLEMS 1 warning sharper: strips could not be checked
