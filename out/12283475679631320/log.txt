@@ -1,0 +1,28 @@
+hD_tkq3 14s HOP parked T3 72Hz: runs 27, 3.5 min, 0.79 km | over 5 cm 1, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.054 at -13.7,8.45,-0.28,20.55 | yaw 0.8 up 0.000 | deepest 0.648 car -13.59,8.45,-0.27 (its own measure 0.674 at -13.59,8.45,-0.27) | held 27 times, longest to get out 0.47 s at 3.602,2.46,-3.131, over 2 s 0 (straight back: longest 0.54, no good 0), lifted out 1 | scraping at 11.26 m/s | knocks 193 fell 58 | most probes 81, mean ms 0.161, over 1 ms 222, over 3 28
+hD_tkq3 16s HOP kerb T3 72Hz: runs 15, 1.9 min, 0.52 km | over 5 cm 0, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.047 at -13.2,11.65,-1.41,13.24 | yaw 0.4 up 0.000 | deepest 0.79 car -13.15,11.66,-1.44 (its own measure 0.814 at -13.15,11.66,-1.44) | held 15 times, longest to get out 0.46 s at 26.178,21.65,0.265, over 2 s 0 (straight back: longest 0.68, no good 0), lifted out 0 | scraping at 12.60 m/s | knocks 73 fell 11 | most probes 23, mean ms 0.132, over 1 ms 51, over 3 1
+hD_tkq3 27s HOP about T3 72Hz: runs 30, 15.0 min, 4.96 km | over 5 cm 2, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.062 at 86.51,1.84,2.55,21.5 | yaw 0.6 up 0.000 | deepest 0.154 house 17.67,5.44,1.46 (its own measure 0.799 at 25.71,1.25,-2.29) | held 45 times, longest to get out 0.46 s at 80.744,21.413,0.12, over 2 s 0 (straight back: longest 0.47, no good 0), lifted out 15 | scraping at NaN m/s | knocks 749 fell 160 | most probes 36, mean ms 0.122, over 1 ms 298, over 3 10
+hD_tkq3 27s 
+END tewkes 3
+trap DEEP 0.674 from 0.000 -0.05 pics since put 4 was -13.70,8.45,-0.28,20.55 now -13.59,8.45,-0.27,19.27 knocks 58 gone 0
+trap LIFT from 87.960,3.592,1.701,8.220 stick 0.0 -1
+trap DEEP 0.814 from 0.000 -0.18 pics since put 53 was -13.20,11.65,-1.41,13.24 now -13.15,11.66,-1.44,11.07 knocks 202 gone 0
+trap DEEP 0.206 from 0.000 0.29 pics since put 1 was 16.77,5.34,1.47,21.23 now 17.07,5.37,1.47,21.41 knocks 294 gone 0
+trap LIFT from 87.739,22.587,1.551,25.160 stick -0.5 1
+trap LIFT from 87.865,7.874,2.360,17.050 stick 0.4 1
+trap LIFT from 87.879,15.926,1.918,23.283 stick 0.3 1
+trap LIFT from -87.731,9.867,-1.276,40.200 stick -0.6 1
+trap LIFT from 87.985,9.739,1.084,40.200 stick 0.9 1
+trap LIFT from 87.901,14.973,2.289,19.433 stick -1.0 1
+trap LIFT from 87.936,22.711,1.519,14.649 stick 1.0 1
+trap LIFT from 87.982,5.956,1.972,24.750 stick -0.8 1
+trap LIFT from -87.807,7.110,-1.968,37.671 stick 0.3 1
+trap LIFT from -87.616,9.958,-1.850,31.359 stick 0.3 1
+trap LIFT from 87.933,17.475,0.836,40.018 stick 0.6 1
+trap DEEP 0.799 from 0.000 -0.35 pics since put 1 was 25.99,1.50,3.99,33.15 now 25.71,1.25,-2.29,27.01 knocks 922 gone 0
+trap LIFT from 88.222,2.532,2.546,0.000 stick 0.0 1
+trap LIFT from 87.854,11.899,1.545,16.387 stick 0.1 1
+trap LIFT from 93.509,12.795,-0.009,4.400 stick -1.0 1
+trap LIFT from 87.859,15.654,1.134,22.183 stick -0.1 1
+tr 0.057 D 0.164 -0.036 k0 0.111 0.263 k1 0.078 -0.043 v 20.5 -0.8 k 0.0 0.0 5.9 -2.4 w 0.0 -1.9 give 0.027
+tr 0.062 D 0.209 0.045 k0 0.167 -0.248 k1 0.119 0.017 v 21.5 3.7 k 0.0 0.0 6.4 4.3 w 0.0 -0.1 give 0.025
+hD_tkq3 27s no errors
