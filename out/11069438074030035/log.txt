@@ -1,4 +1,0 @@
-npcvr 34s in
-npcvr 63s all NOT {"came":9,"hello":[],"tag":false,"lod":["hettie 1","ivy 3"],"tris":28800,"held":true,"gave":false,"steps":200,"have":false,"eaten":[false,false],"fed":["And me with my hair just set!"],"slap":["ko",2],"afterSlap":["idle",["I'll be telling your nan about that!"]],"grab":["ko",false,[]],"moved":0.14,"free":"ko","upAfter":2.8,"said":["Well! In my own front garden!","I've written that down. I've got a little book."],"end":["idle",0.95,3],"feet":0.22,"ok":false}
-npcvr 63s PROBLEMS 2 warning sharper: strips could not be checked
-   all

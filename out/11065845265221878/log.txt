@@ -1,0 +1,22 @@
+chtalk 48s 13.9 START peru at -2.1,-2.3 you 4.0 m
+18.7 [peru] charli: So I'm thinking Peru, Mum. In the spring. (4.5s)
+18.9      charli cg_plane
+21.5      karen cg_gasp
+23.2 [peru] karen: Peru? Is it clean? (3.2s)
+23.8      karen cg_hip
+24.6      charli laugh
+26.4 [peru] charli: It's a mountain, Mum. It's outside. (4.1s)
+26.9      charli cg_pointup
+27.1      karen cg_chin
+30.6 [peru] karen: I'll pack you some wipes. (3.6s)
+30.7      karen cg_count 3
+32.4      charli cg_facepalm
+34.2 [peru] charli: I'm only allowed ten kilos! (3.7s)
+35.2      charli cg_fingers 5
+35.8      karen cg_nod
+37.8 [peru] karen: Nine of wipes and a jumper, then. And ring me when you land. (5.5s)
+38.0      karen cg_wag
+41.1      charli cg_aww
+44.8 END peru done
+chtalk 48s {"ev":[],"max":1,"bad":[],"wk":0,"n":1,"doors":0,"all":32,"bagUsed":0,"k":"lisa:sit* joan:sit* charli:sit* karen:sit* paul:sit* michael:sit* sophie:sit* jimmy:sit*"}
+chtalk 48s PROBLEMS 1 warning sharper: strips could not be checked
