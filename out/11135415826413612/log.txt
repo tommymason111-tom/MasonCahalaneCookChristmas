@@ -1,0 +1,1 @@
+TENT 23s 0 {"k":0,"tosses":"5 F","who":"sophie,charli,jimmy","did":"","took":43.4,"throws":21,"loose":7,"ms":"0.21 max 18.2 (on,go,go,go)","res":"Top shot: Charli, 8 hits. Charli got you 5 times!","bads":2,"st":"{\"go\":790,\"arm\":335,\"reach\":412,\"hide\":837,\"throw\":1031}","nan":false,"items":28,"info":"398/203","bad":""}
