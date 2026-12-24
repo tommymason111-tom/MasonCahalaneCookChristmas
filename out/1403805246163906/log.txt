@@ -1,2 +1,0 @@
-LCS 42s {"ms":7.4,"ms2":8.2,"cast":"lisa 7.7,0.0 | joan 8.0,-0.5 | charli 4.8,-1.9 | karen 6.3,0.5 | paul 6.1,-0.4 | michael 2.0,-2.1 | sophie 7.5,-0.4 | jimmy 5.3,0.3","extras":null,"again":6.8}
-LCS 42s no errors
