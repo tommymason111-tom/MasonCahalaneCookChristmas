@@ -2,3 +2,15 @@ C2 27s on charli
 C2 33s 0 charli idle d 1.65 head 1.71 dy 0.09   foodfight
 C2 36s 1 charli idle d 1.38 head 1.26 dy 0.11   foodfight
 C2 38s 2 charli walk d 1.11 head 1.14 dy 0.20  OUT 
+C2 39s 3 charli idle d 0.63 head 0.59 dy 0.02 LOW  foodfight
+C2 41s 4 charli idle d 0.49 head 0.72 dy 0.36 LOW  foodfight
+C2 42s 5 charli idle d 0.49 head 0.78 dy 0.35 LOW  foodfight
+C2 42s 6 charli idle d 0.55 head 0.85 dy 0.36 LOW  foodfight
+C2 43s 7 charli idle d 0.91 head 1.18 dy 0.36 LOW  foodfight
+C2 45s 8 charli idle d 1.29 head 1.56 dy 0.37 LOW  foodfight
+C2 46s 9 charli idle d 1.49 head 1.82 dy 0.24 LOW  foodfight
+C2 47s 10 charli walk d 1.53 head 1.52 dy -0.15  OUT 
+C2 48s 11 charli walk d 1.98 head 1.98 dy -0.10  OUT 
+C2 49s 12 charli idle d 2.38 head 2.32 dy -0.14   foodfight
+C2 50s 13 charli idle d 2.39 head 2.36 dy -0.11   foodfight
+C2 50s no errors
