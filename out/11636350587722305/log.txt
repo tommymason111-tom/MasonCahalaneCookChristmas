@@ -1,0 +1,20 @@
+poolnb 77s 
+at 0 s: shots 0 potted 0 left 15 who 
+at 40 s: shots 0 potted 0 left 15 who 
+at 80 s: shots 2 potted 0 left 15 who 
+at 120 s: shots 5 potted 2 left 13 who 
+at 160 s: shots 7 potted 3 left 12 who 
+at 200 s: shots 9 potted 4 left 11 who 
+shots 12 potted 5 hardest 3.57 white went down false picture mean 2.22 worst 119.4
+poolnb 80s last ball potted: on the table now 16 white 2
+poolnb 80s button true
+poolnb 80s P: {"on":true,"yaw":"-0.053","lock":false}
+poolnb 81s drag 80: -0.310
+poolnb 81s left arrow half a second: -0.195
+poolnb 81s pulled 0.64
+poolnb 81s moving true
+poolnb 84s space held: pow 0.39
+poolnb 84s moving true
+poolnb 86s out false paused false
+poolnb 86s page errors 0
+poolnb 86s no errors
