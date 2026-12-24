@@ -16,3 +16,10 @@ PN_s3 48s    +5897 ms: 161 ms step, sent nothing big
 PN_s3 48s    +8283 ms: 198 ms step, sent nothing big
 PN_s3 48s    +11334 ms: 117 ms step, sent nothing big
 PN_s3 48s    +11480 ms: 164 ms step, sent nothing big
+PN_s3 75s visit 3: ready at 13606 ms, pressed 1190 ms on, everybody in at NaN (from the press), sent before ready 618 MB, between ready and the press 89 MB, in the 12 s after 650 MB, longest step 132 ms, over 60: 4, longest task 447
+PN_s3 75s    +14 ms: 66 ms step, sent nothing big
+PN_s3 75s    +7735 ms: 93 ms step, sent nothing big
+PN_s3 75s    +7843 ms: 132 ms step, sent nothing big
+PN_s3 75s    +8918 ms: 70 ms step, sent nothing big
+PN_s3 75s    marks {"photos":9746,"ready":13606,"family":13762,"in-lisa":13763,"in-joan":15277,"in-charli":16029,"in-karen":16926,"in-paul":17507,"in-michael":18433,"in-sophie":19044,"in-jimmy":19713,"photos-late":22638}
+PN_s3 75s no errors
