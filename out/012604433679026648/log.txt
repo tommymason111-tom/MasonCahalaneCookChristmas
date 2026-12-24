@@ -1,2 +1,0 @@
-es_is 69s {"slow":["86 0 62 family 1.3 park 1.8","87 0 78 family 0.8"],"first":{"n":157,"game":4,"draw":3.9,"cars":0.4,"nextDraw":4},"early":true,"worst":{"standing":30.5,"off to it":78,"round it":8.2,"beside it":6.1},"most":{"standing":210,"off to it":4723,"round it":650,"beside it":957},"shown":{"shown":4,"whole":1},"n":292}
-es_is 69s PROBLEMS 1 warning sharper: strips could not be checked
