@@ -1,0 +1,7 @@
+VRB 12s console sharper: strips could not be checked
+VRB 13s up {"state":"here","ms":1993,"worst":0,"over40":0}
+VRB 15s sunrise menu {"pose":true,"ng":true,"picked":"sunrise","noGrabAfter":false}
+VRB 32s sunrise end {"id":"sunrise","held":true,"full":0.91,"on":["orangeslice","cherry"],"lev":[0.91,0.91,0.91],"dead":true,"sips":6}
+VRB 33s gandt menu {"pose":true,"ng":true,"picked":"gandt","noGrabAfter":false}
+VRB 48s gandt end {"id":"gandt","held":true,"full":0.66,"on":["lemonslice"],"lev":[0.66,0.66,0.66],"dead":true,"sips":6}
+VRB 49s shirley menu {"pose":true,"ng":true,"picked":"shirley","noGrabAfter":false}
