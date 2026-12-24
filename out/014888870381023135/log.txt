@@ -1,1 +1,11 @@
 cartaps 11s by pc-car-3
+cartaps 25s by a car [["hud-pause","330,10,378,58","❚❚"],["btn-sprint","26,600,126,644","🏃 SPRINT"],["btn-zoom","266,650,366,694","🔍 ZOOM"],["btn-sit","266,596,366,640","BREAK IN"],["btn-grab","190,738,274,822","GRAB"],["btn-jump","200,662,264,726","JUMP"]]
+cartaps 25s tap 211,341
+cartaps 25s ok a tap cracks it
+cartaps 29s cracked [["hud-pause","330,10,378,58","❚❚"],["btn-sprint","26,600,126,644","🏃 SPRINT"],["btn-zoom","266,650,366,694","🔍 ZOOM"],["btn-sit","266,596,366,640","BREAK IN"],["btn-grab","190,738,274,822","GRAB"],["btn-jump","200,662,264,726","JUMP"]]
+cartaps 31s ok another breaks it, and the door opens
+cartaps 34s broken, open [["hud-pause","330,10,378,58","❚❚"],["btn-sprint","26,600,126,644","🏃 SPRINT"],["btn-zoom","266,650,366,694","🔍 ZOOM"],["btn-sit","266,596,366,640","DRIVE"],["btn-grab","190,738,274,822","GRAB"],["btn-jump","200,662,264,726","JUMP"]]
+cartaps 36s ok DRIVE gets in
+cartaps 49s in it, upright [["hud-pause","330,10,378,58","❚❚"],["btn-eat","280,708,376,804","HORN"],["btn-sit","176,708,272,804","GET OUT"],["glovebox","12,457,90,509","#glovebox{position:fixed"]]
+cartaps 50s ok GLOVE BOX opens it
+cartaps 58s glove box, upright [["hud-pause","330,10,378,58","❚❚"],["btn-eat","280,708,376,804","HORN"],["btn-sit","176,708,272,804","GET OUT"],["glovebox","12,457,90,509","#glovebox{position:fixed"]]
