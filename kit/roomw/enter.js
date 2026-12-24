@@ -1,0 +1,6 @@
+// straight into the test room with the address, in the headset
+const L = require('./lib.js');
+module.exports = async ({ ctx, fresh, url, log }, place, me = 'tommy') => { await ctx.addInitScript(() => { try { localStorage.setItem('xm_dev_ok', '1'); } catch (e) {} }); const pg = await fresh(); await pg.goto(url(`?go=1&q=medium&me=${me}&place=${place}&mode=hangry&test=1`));
+  await pg.waitForFunction(() => { const v = document.getElementById('enter-vr'); return v && !v.hidden && document.body.classList.contains('ready'); }, null, { timeout: 90000 }); await pg.evaluate(() => document.getElementById('enter-vr').click()); await pg.waitForFunction(() => window.XM && XM.renderer.xr.isPresenting && __app.ui && __app.ui.made, null, { timeout: 60000 }); await L.kit.put(pg); await pg.evaluate(() => { K.hands(); }); await L.board(pg); log('in');
+  await pg.evaluate(() => { K.y = async () => { const c = xrd.controllers.left; c.updateButtonValue('y-button', 1); await K.w(120); c.updateButtonValue('y-button', 0); await K.w(150); }; K.brd = async (i) => { K.hands(); if (__app.ui.open !== __app.ui.test) { if (!__app.ui.open) await K.y(); await K.press(1); await K.w(250); } if (i != null) await K.press(i); }; });
+  return { pg, say: async (n, f, a) => { const r = await pg.evaluate(f, a); log(n, typeof r === 'string' ? r : JSON.stringify(r)); return r; } }; };

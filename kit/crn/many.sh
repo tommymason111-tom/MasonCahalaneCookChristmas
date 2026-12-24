@@ -1,0 +1,1 @@
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; cd $S/crn; for s in "$@"; do echo "seed $s"; ROOT=${RT:-$S/t/crash} TH=$S/thg N=${N:-200} SEED=$s nice -n 5 timeout 170 node --import ./reg.mjs shove.mjs 2>&1 | grep "round\|still\|STUCK\|RESC\|rror\|^IN" | grep -v meshopt | cut -c1-500; done

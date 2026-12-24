@@ -1,0 +1,3 @@
+# run3.sh TAG SCEN VIEWS ids...
+T=$1; S=$2; V=$3; shift 3
+for p in "$@"; do (ROOT=../wt IDS=$p SCEN=$S TAG=${T}_$p VIEWS=$V node ../me/game.cjs '/index.html?go=1&me=tommy&place=sandybay&mode=roam' '' 640 640 qa.js > ${T}_$p.log 2>&1 &); done

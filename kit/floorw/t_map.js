@@ -1,0 +1,6 @@
+const kit = require('./kit.js');
+module.exports = async (o) => { const { log, args } = o, place = args[0]; const pg = await kit.open({ ...o, place }); log('in'); log(JSON.stringify(await kit.floor(pg, 0.05)));
+  log(await pg.evaluate(() => { const R = XM.room, out = [], F = window.F; out.push('bounds ' + JSON.stringify(R.bounds) + ' floor ' + R.floor); const zones = Object.entries(R.zones); const zone = (x, z) => { for (const [n, q] of zones) if (n !== 'bedrooms' && x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1) return n; return 'other'; };
+    // top drawn floor within 6 cm above / anything below, against floorAt
+    const H = {}; let miss = 0; for (let b = 0; b < F.nz; b++) for (let a = 0; a < F.nx; a++) { const x = F.x0 + (a + 0.5) * F.CELL, z = F.z0 + (b + 0.5) * F.CELL, f = R.floorAt(x, z) || 0; const L = F.list(x, z).filter(q => q[0] < f + 0.09); if (!L.length) { miss++; continue; } const d = Math.round((L[0][0] - f) * 1000), zn = zone(x, z); const k = zn; const h = H[k] || (H[k] = {}); const kk = d + ' ' + F.names[L[0][1]].slice(0, 60); h[kk] = (h[kk] || 0) + 1; }
+    out.push('nothing drawn in ' + miss); for (const k in H) { const e = Object.entries(H[k]).sort((p, q) => q[1] - p[1]), t = e.reduce((s, q) => s + q[1], 0); out.push(k + ' (' + t + '): ' + e.slice(0, 14).map(q => q[0] + ' x' + q[1]).join(' | ')); } return out.join('\n'); })); };

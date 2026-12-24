@@ -1,0 +1,16 @@
+// t_dc_near.js LABEL (cars): the parked cars of every kind, stood 5, 20 and 40 m from them, in Wave Road and in the clubhouse's car park -> dcars/near_*.jpg
+const kit = require('../floorw/kit2.js'), fs = require('fs');
+module.exports = async (o) => { const { log, args } = o, S = process.env.WORK + '/../dcars/', pg = await kit.open({ ...o, place: 'sandybay' }); pg.on('pageerror', e => log('PAGE ERROR', String(e).slice(0, 300)));
+  const r = await pg.evaluate(async () => { const T = XM.THREE, P = XM.player, R = XM.room, park = R.park, B = XM.renderer; if (window.__draw) window.__draw.on = false; const TH = await import('./js/things.js'), have = {}; for (const n of [1, 2, 3, 4]) for (const f of ['', '-far']) have[n + f] = TH.has('pc-car-' + n + f);
+    const W = 640, H = 360, cv = document.createElement('canvas'); cv.width = W * 3; cv.height = H * 2; const g = cv.getContext('2d'), seen = []; const clubs = park.cars.map((c, i) => [c, i]).filter(([c]) => Math.hypot(c.x + 269, c.z - 72) < 70);
+    const near0 = park.cars.map((c, i) => [Math.hypot(c.x - 0, c.z - 21), c]).sort((a, b) => a[0] - b[0]);
+    // (row 1: Wave Road, looking along the cars nearest Nan's; row 2: the clubhouse's car park)
+    const four = near0.find(([d, c]) => c.id === 'pc-car-4')[1], club = clubs.length ? clubs[Math.floor(clubs.length / 2)][0] : near0[30][1];
+    const shots = []; for (const [row, c] of [[0, four], [1, club]]) for (const [col, d] of [[0, 5], [1, 20], [2, 40]]) shots.push([row, col, c, d]);
+    B.setSize(W, H, false); B.setPixelRatio(1); const C = new T.PerspectiveCamera(50, W / H, 0.05, 900);
+    for (const [row, col, c, d] of shots) { let best = null, bs = -1e9; for (let a = 0; a < 6.28; a += 0.26) { const x = c.x + Math.sin(a) * d, z = c.z + Math.cos(a) * d; await park.near(x, z, 20); let s = Math.min(1, park.clear(x, z)); for (let k = 0.15; k < 0.95; k += 0.05) { const q = park.clear(c.x + Math.sin(a) * d * k, c.z + Math.cos(a) * d * k); s += Math.min(0, q) * 0.5; } s -= Math.abs(Math.sin(a - Math.atan2(c.s, c.c))) > 0.9 ? 0 : 0.3; if (s > bs) { bs = s; best = [x, z]; } }
+      const [x, z] = best; await park.near(x, z, 60); 
+      const y = park.ground(x, z), y1 = park.ground(c.x, c.z); C.fov = d > 30 ? 14 : d > 10 ? 26 : 50; C.position.set(x, y + 1.6, z); C.lookAt(c.x, y1 + 0.7, c.z); C.updateProjectionMatrix(); C.updateMatrixWorld(true); for (let i = 0; i < 40; i++) { park.dirty = true; park.update(0.3, C); await new Promise(r => setTimeout(r, i < 25 ? 25 : 5)); } if (window.__draw) window.__draw.on = true; B.setRenderTarget(null); B.render(XM.scene, C); g.drawImage(B.domElement, col * W, row * H, W, H); if (window.__draw) window.__draw.on = false;
+      g.fillStyle = '#fff'; g.font = '700 22px sans-serif'; g.fillText(c.id + '  ' + d + ' m', col * W + 12, row * H + 28); seen.push([c.id, d, [...park.many.entries()].filter(([k]) => /pc-car/.test(k)).map(([k, m]) => k + '=' + m.list.length).join(' ')]); }
+    return { have, n: clubs.length, seen, u: cv.toDataURL('image/jpeg', 0.88) }; }).catch(e => ({ err: String(e.stack || e).slice(0, 700) }));
+  if (r.err) { log(r.err); return; } fs.writeFileSync(S + 'near_' + (args[0] || 'x') + '.jpg', Buffer.from(r.u.split(',')[1], 'base64')); log(JSON.stringify(r.have), r.n, '\n' + r.seen.map(q => q.join(' ')).join('\n')); };

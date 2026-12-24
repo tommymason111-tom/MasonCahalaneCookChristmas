@@ -1,0 +1,2 @@
+for (let k = 0; k < 80; k++) { await sim(0.3); await new Promise(r => setTimeout(r, 1500)); const ok = await ev(() => ['lisa', 'joan', 'sophie'].every(id => (XM.cast || []).some(c => c.id === id && c.rag.modelLoaded))); if (ok) break; }
+console.log('CAPS', JSON.stringify(await ev(() => ['lisa', 'joan', 'sophie'].map(id => { const r = XM.cast.find(c => c.id === id).rag; return id + ' ' + r.rig.spec.hem.caps.map(c => r.defs[c.i].name + ':' + c.r.toFixed(3) + '/' + (r.defs[c.i].r || 0).toFixed(3)).join(' '); }))));

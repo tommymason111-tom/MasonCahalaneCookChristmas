@@ -1,0 +1,5 @@
+// the real lights: how many, and which are lit, in the lounge, the hallway, the end bedroom and the shed
+const kit = require('../floorw/kit2.js');
+module.exports = async (o) => { const { log } = o, pg = await kit.open({ ...o, place: 'sandybay' }); pg.on('pageerror', e => log('ERR ' + e.message));
+  log(JSON.stringify(await pg.evaluate(() => { const X = XM, p = X.player, P = []; X.scene.traverse(l => { if (l.isPointLight) P.push(l); }); const at = (x, z) => { p.teleport ? p.teleport(x, z) : p.rig.position.set(x, 0, z); for (let i = 0; i < 90; i++) X.sim(1 / 30); return [p.head.x.toFixed(1), p.head.z.toFixed(1), P.filter(l => l.intensity > 0.01).map(l => l.position.x.toFixed(1) + ',' + l.position.z.toFixed(1) + ' i' + l.intensity.toFixed(1) + ' r' + l.distance).join(' | ')]; };
+    const s = X.room.start, out = { points: P.length, zones: Object.keys(X.room.zones || {}).join(' ').slice(0, 300) }; out.start = at(s.x, s.z ?? s.y); for (const [n, z] of Object.entries(X.room.zones || {})) if (/shed|bed|garden|lounge/i.test(n + (z.name || ''))) out[z.name || n] = at(z.x ?? z.pos?.x ?? z[0], z.z ?? z.pos?.z ?? z[1]); return out; }), null, 0)); };

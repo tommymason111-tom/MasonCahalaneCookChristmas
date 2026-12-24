@@ -1,0 +1,31 @@
+import * as THREE from 'three'; import Pie from './pie.mjs'; import { Solid } from './solid.mjs'; import { rush, LOG } from './audio.mjs';
+const ctx = new Proxy({}, { get: (t, k) => k in t ? t[k] : k === 'measureText' ? () => ({ width: 300 }) : k === 'createRadialGradient' ? () => ({ addColorStop() {} }) : () => {}, set: (t, k, v) => (t[k] = v, true) });
+globalThis.document = { createElement: () => ({ getContext: () => ctx, width: 0, height: 0 }), fonts: { load: async () => {} } };
+const V = THREE.Vector3, scene = new THREE.Scene(), box = (w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshLambertMaterial()); m.position.set(x, y, z); scene.add(m); };
+box(8, 0.1, 8, 0, -0.05, 0); for (const [w, d, x, z] of [[8, 0.1, 0, -4], [8, 0.1, 0, 4], [0.1, 8, -4, 0], [0.1, 8, 4, 0]]) box(w, 2.5, d, x, 1.25, z);
+box(2.3, 0.6, 0.95, 0, 0.075 + 0.3, -3.4); for (const x of [-1.1, 1.1]) for (const z of [-3.85, -2.95]) box(0.05, 0.08, 0.05, x, 0.04, z);      // a sofa against the back wall, 7.5 cm off the floor
+box(1.1, 0.03, 0.6, 0, 0.435, -2); box(0.96, 0.03, 0.46, 0, 0.12, -2);
+scene.updateMatrixWorld(true); const solid = new Solid(scene, () => false); while (!solid.tick(50));
+const rig = new THREE.Group(), cam = new THREE.PerspectiveCamera(70, 1.6, 0.05, 120); rig.add(cam); scene.add(rig); const XR = process.argv[2] === 'xr'; cam.position.set(0, 1.55, 0);
+const xr = { isPresenting: XR, updateCamera(c) {}, getCamera: () => ({ matrixWorld: new THREE.Matrix4(), matrixWorldInverse: new THREE.Matrix4(), cameras: [] }) };
+const nav = { n: 80, free: [], idx: (x, z) => { const i = Math.floor((x + 4) * 10), j = Math.floor((z + 4) * 10); return i < 0 || j < 0 || i > 79 || j > 79 ? -1 : j * 80 + i; } }; for (let j = 0; j < 80; j++) for (let i = 0; i < 80; i++) { const x = -4 + (i + 0.5) / 10, z = -4 + (j + 0.5) / 10; nav.free.push(Math.abs(x) < 3.7 && z > -2.65 && z < 3.7 && !(Math.abs(x) < 0.8 && Math.abs(z + 2) < 0.55) ? 1 : 0); }
+const proto = { clampHead() { this.old = (this.old || 0) + 1; }, setScale(s) { this.rig.updateMatrixWorld(true); const a = cam.getWorldPosition(new V()); this.scale = s; this.rig.scale.setScalar(s); this.rig.updateMatrixWorld(true); const b = cam.getWorldPosition(new V()); this.rig.position.x += a.x - b.x; this.rig.position.z += a.z - b.z; }, resetHandHistory() {}, release() {}, standUp() {}, flatDrop() {} };
+const P = Object.assign(Object.create(proto), { rig, scale: 1, eyeH: 1.55, head: new V(), hands: [], flatMode: !XR, seat: null }), hits = [];
+const items = { list: [], spawn(t, p) { const it = { type: t, pos: p.clone(), radius: 0.04, def: {} }; this.list.push(it); return it; }, remove(it) { it.dead = true; } };
+const comfort = { lift: XR ? 0.2 : 0, dark: 0, blink(fn) { if (fn) fn(); }, cut() { this.dark = 1; } };
+const g = { player: P, room: { anchors: { coffeeTable: { cx: 0, cz: -2, y: 0.45 }, pie: { cx: -0.4, cz: -1.9, y: 0.45, nx: -0.2, nz: -1.85, ry: 0 } }, bounds: { x0: -4, x1: 4, z0: -4, z1: 4 }, floorTop: () => 0, floorAt: () => 0, nav, quiz: { host: { x: -0.7, z: -3.3, yaw: 0 }, seats: [{ x: 0, z: -3.3, yaw: 0 }, { x: 0.7, z: -3.3, yaw: 0 }] }, loose: [], doors: [] }, items, scene, solid, cast: [], modeId: 'roam' };
+const on = new Map(), E = { g, on, calm: false, dead: false, o: { camera: cam, renderer: { xr }, app: { comfort }, loose: null, touch: { hint: (t) => LOG.push(t) } }, near: () => false, ready: async () => {}, tell: (...a) => LOG.push('tell ' + a[1]), run(it, s) { on.set(it, s); }, left: (it) => on.get(it) || 0, stop(it) { if (on.delete(it)) it.off(); } };
+const M = new Pie(E); await M.load(); if (XR) P.rig.position.y = 0.2; P.rig.position.set(1.0, P.rig.position.y, -1.9);
+const dt = 1 / 60; let jy = 0; const step = (mx = 0, mz = 0, yaw = 0) => { for (const [it, s] of on) { on.set(it, s - dt); if (s - dt <= 0) { on.delete(it); it.off(); } }
+  if (!XR) { cam.position.set(0, P.eyeH + (P.camLift || 0), 0); } const sp = 3.2 * dt * (P.stride || 1); rig.position.x += Math.sin(yaw) * mz * sp; rig.position.z += Math.cos(yaw) * mz * sp; P.clampHead(); rig.updateMatrixWorld(true); cam.getWorldPosition(P.head); M.update(dt); };
+const snap = () => JSON.stringify([P.scale, rig.scale.x, +rig.position.y.toFixed(6), +P.head.y.toFixed(4), cam.near, P.stride ?? 1, !!P.noGrab, Object.hasOwn(P, 'clampHead'), Object.hasOwn(cam, 'updateMatrixWorld'), P.camLift || 0, rush.giant, M.lost.visible, M.dust.visible]);
+let n = 0; while (M.scan && n++ < 500) step(); console.log('scan', n, 'found', M.found, 'coin', M.coin, 'pie', !!M.pie); step(); const B4 = snap(); console.log(B4);
+const go = () => { const it = M.pie || (M.put(), M.pie); it.dead = true; M.ate({}, it); };
+go(); for (let i = 0; i < 70; i++) step(); console.log('small', snap());
+const yaw = (x, z) => Math.atan2(x - P.head.x, z - P.head.z); let t = M.coin || { x: 0, z: -3.3 }, k = 0, worst = 0, t0 = performance.now(), hy = [9, 0], out = 0;
+while (Math.hypot(P.head.x - t.x, P.head.z - t.z) > 0.03 && k++ < 700) { step(0, 1, yaw(t.x, t.z)); if (P.head.z < -2.95 && P.head.z > -3.85 && Math.abs(P.head.x) < 1.1) { hy = [Math.min(hy[0], P.head.y), Math.max(hy[1], P.head.y)]; if (P.head.y > 0.0745) out++; } }
+console.log('to the coin', k, 'steps', ((performance.now() - t0) / k).toFixed(3) + ' ms each', P.head.toArray().map(v => +v.toFixed(3)), 'eyes under the sofa', hy.map(v => v.toFixed(4)), 'through it', out, LOG.splice(0));
+// on into the wall, and a leg
+for (let i = 0; i < 200; i++) step(0, 1, Math.PI); console.log('against the wall z', P.head.z.toFixed(3)); let mx = 0; while (E.left(M) > 0.05) { step(0, 0); mx = Math.max(mx, P.head.y); if (P.head.y > 0.0745) out++; } console.log('wearing off: highest', mx.toFixed(4), 'through it', out, 'dust', M.dust.visible, LOG.splice(0));
+for (let i = 0; i < 6; i++) step(); console.log('just after', snap(), 'at', P.head.x.toFixed(2), P.head.z.toFixed(2), 'free', nav.free[nav.idx(P.head.x, P.head.z)]); for (let i = 0; i < 80; i++) step(); console.log('same as before:', snap() === B4, snap(), LOG.splice(0));
+go(); for (let i = 0; i < 30; i++) step(); E.stop(M); M.reset(); step(); console.log('cut short, then reset:', snap() === B4, snap()); go(); E.stop(M); M.reset(); step(); console.log('cut at once:', snap() === B4);
