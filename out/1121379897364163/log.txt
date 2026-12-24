@@ -1,0 +1,31 @@
+chof5 58s 12 START washing
+39 END washing
+62 START sprouts
+84 START shoe
+88 END sprouts
+110 END shoe
+151 START ryan
+184 START telly
+186 END ryan
+199 GAVE UP telly paul 4.81 off walk shifts 2, michael 0.00 off idle shifts 2
+209 START kitchen
+227 START windup
+233 CUT windup at talk 0 by michael: down false mode anim talkIn true life getStick active true seated false state walk habit null
+250 END kitchen
+281 START howmuch
+301 START greenhouse
+316 GAVE UP greenhouse karen 0.51 off walk shifts 1, lisa 0.00 off idle shifts 1
+317 END howmuch
+345 START sportsday
+360 GAVE UP sportsday michael 0.08 off idle shifts 4, jimmy 0.00 off idle shifts 4
+369 START shed
+396 START nansgame
+404 END shed
+422 START gloss
+428 END nansgame
+446 END gloss
+490 START norway
+{"looks":57,"chose":38,"started":14,"no spot":24}
+sat 39% of the time
+jimmy FREE 14; joan sat life sit 11; sophie FREE 11; tommy FREE 11; michael FREE 10; paul sat life sit 9; michael too far off 9; tommy sat life sit 6; lisa  idle life talk 6; karen  idle life talk 5; paul FREE 5; jimmy  walk life sit 5; karen cg_facepalm idle life talk 4; lisa  idle life none aside 4; karen  idle life chat aside 4; sophie  idle life none aside 4; lisa cg_why idle life talk 3; joan  walk life chat aside 3; lisa sat life sit 3; karen too far off 3; paul wallTap idle life wall 3; joan  idle life chat aside 2; sophie cg_fingers idle life talk 2; joan cg_aww idle life talk 2; tommy cg_notme idle life talk 2; karen FREE 2; paul cg_wag idle life talk 2; lisa  walk life none aside 1; karen  walk life chat aside 1; sophie  walk life none aside 1
+chof5 58s no errors
