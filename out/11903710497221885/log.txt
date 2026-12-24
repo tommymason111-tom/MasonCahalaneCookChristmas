@@ -1,6 +1,0 @@
-mo 48s FAILED Converting circular structure to JSON
-    --> starting at object with constructor 'Object'
-    |     property 'children' -> object with constructor 'Array'
-    |     index 0 -> object with constructor 'Object'
-    --- property 'parent' closes the circle
-mo 48s PROBLEMS 1 warning sharper: strips could not be checked
