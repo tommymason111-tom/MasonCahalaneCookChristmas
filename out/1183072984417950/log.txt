@@ -1,2 +1,19 @@
 vg 12s console sharper: strips could not be checked
 vg 14s up {"near":true,"state":"here","ms":2138,"meshes":49,"at":[9,0],"y":1.57}
+vg 24s start {"k":0,"lv":0}
+vg 24s cola button 🥤 POUR COLA
+vg 24s cola got Glass of cola booze false
+vg 24s cola drunk {"k":0,"lv":0}
+vg 24s vodka button 🥃 POUR VODKA
+vg 24s vodka got Vodka booze true
+vg 24s vodka drunk {"k":0.016848206581221846,"lv":1}
+vg 24s vodka button 🥃 POUR VODKA
+vg 24s vodka got Vodka booze true
+vg 24s vodka drunk {"k":0.13137927885942718,"lv":2}
+vg 24s rum button 🥃 POUR WHITE RUM
+vg 24s rum got White rum booze true
+vg 24s people Cyril@6.5,-5.9 Olive@9.9,3.6 Marge@10.5,4.8
+vg 24s offer to Cyril DRINK IT
+vg 24s GIVE buttons btn-eat:GIVE
+vg 24s given: held null done 1
+vg 24s PROBLEMS 1 warning sharper: strips could not be checked
