@@ -1,2 +1,0 @@
-iphone-sandybay-hangry 53s {"ms":18.4,"ms2":5.8,"cast":"joan 2.3,-0.5 | lisa 1.7,-1.1 | charli -2.7,-0.8 | karen 1.1,-0.4 | paul 8.0,-1.2 | michael 7.8,-1.9 | sophie 10.3,-11.2 | jimmy 7.0,-2.0","extras":null,"again":6.4}
-iphone-sandybay-hangry 53s PROBLEMS 1 warning sharper: strips could not be checked
