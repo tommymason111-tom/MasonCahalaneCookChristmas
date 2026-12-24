@@ -1,2 +1,0 @@
-xrt2 10s ["xr true",{"n":40,"tilt":0,"yawPerSec":170.71,"nudgeCm":1.2,"nudgeStepCm":0.42,"worstIn":0,"stuck":0,"msMean":0.21,"msMost":225.2,"over8":2,"of":4040,"knocks":372,"live":0,"pulses":0},"after 0",["D.nav.icon 224","D.nav.draw 225","D.nav.update 225","D.update 225","PIC 14704 225 at 56.2,26.1,2.6 knocks 272>272 live 0 heap 292>292"]]
-xrt2 10s no errors
