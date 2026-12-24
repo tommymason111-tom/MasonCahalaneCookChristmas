@@ -9,11 +9,11 @@
 // Like a person, they go for the one they think they'll get, not always the best one; if there's nothing on they just try to hit one of theirs; and how straight they hit it is a wobble, not a
 // miss on purpose. So a poor player leaves you easy ones, and now and then pots a corker.
 export const WHITE = 15, BLACK = 7, SPEC = { a: 0.457, b: 0.9145, r: 0.0254, w: 0.0238, line: -(0.9145 - 0.366), slow: 0.2 };      // (half across, half along, a ball, the white, the line they break from; slow: how quickly a ball rolling along loses its speed)
-const { a: A, b: B, r: R, w: W } = SPEC, G = R + W, MOUTHS = [-1, 1].flatMap(z => [-1, 1].map(x => [x * (A - 0.006), z * (B - 0.006), 0, 0.024])).concat([-1, 1].map(x => [x * (A + 0.012), 0, x, 0.021]));      // (x, z; a middle one: which way it faces; how much room there is either side of a ball going in)
+const { a: A, b: B, r: R, w: W } = SPEC, G = R + W, MOUTHS = [-1, 1].flatMap(z => [-1, 1].map(x => [x * (A - 0.006), z * (B - 0.006), 0, 0.034])).concat([-1, 1].map(x => [x * (A + 0.012), 0, x, 0.029]));      // (x, z; a middle one: which way it faces; how much room there is either side of a ball going in)
 export const colour = (i) => (i === WHITE ? 'white' : i === BLACK ? 'black' : i < BLACK ? 'red' : 'yellow');
 const good = (on) => (i) => (on === 'any' ? i !== BLACK : colour(i) === on), gauss = (rng) => { let s = 0; for (let i = 0; i < 6; i++) s += rng(); return (s - 3) * 1.414; };
 // how sure of hand each is: how far out they are (radians), and how steady their speed is
-export const WOBBLE = (l) => ({ aim: 0.034 * Math.pow(0.12, l), pace: 0.16 - 0.1 * l });
+export const WOBBLE = (l) => ({ aim: 0.062 * Math.pow(0.11, l), pace: 0.16 - 0.1 * l });
 
 // is there a ball in the way of one that wide going from one place to another? (skip: not that one)
 function clear(T, x0, z0, x1, z1, wide, skip) { const dx = x1 - x0, dz = z1 - z0, l2 = dx * dx + dz * dz || 1e-9; for (let i = 0; i < WHITE; i++) { if (i === skip || T.up[i] !== 2) continue; const px = T.x[i] - x0, pz = T.z[i] - z0, t = Math.max(0, Math.min(1, (px * dx + pz * dz) / l2)), ex = px - dx * t, ez = pz - dz * t; if (ex * ex + ez * ez < wide * wide) return false; } return true; }
