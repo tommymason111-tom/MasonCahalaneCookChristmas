@@ -1,0 +1,33 @@
+ss_iphone 73s off to it | 40 | 0 | game 13 | draw 10.8 | 936K | shape by itself 768K | 
+ss_iphone 73s off to it | 41 | 0 | game 13.4 | draw 8.4 | 1768K | shape by itself 1558K | 
+ss_iphone 73s off to it | 42 | 0 | game 11.8 | draw 12.6 | 2777K | shape by itself 1454K; picture SkinnedMesh 1232K | 
+ss_iphone 73s off to it | 73 | 0 | game 31.8 | draw 7.4 | 505K | shape by itself 489K | 
+ss_iphone 73s off to it | 78 | 0 | game 29 | draw 7.4 | 381K | shape getting ready 235K | 
+ss_iphone 73s off to it | 80 | 0 | game 12.5 | draw 4.8 | 759K | shape by itself 752K | 
+ss_iphone 73s off to it | 81 | 0 | game 10.9 | draw 4.9 | 453K | shape by itself 446K | 
+ss_iphone 73s off to it | 83 | 0 | game 13.4 | draw 4.9 | 478K | shape by itself 472K | 
+ss_iphone 73s off to it | 84 | 0 | game 11.9 | draw 9.7 | 230K | shape by itself 158K | MADE Mesh (ShaderMaterial)
+ss_iphone 73s off to it | 85 | 0 | game 30.4 | draw 4.9 | 453K | shape by itself 446K | 
+ss_iphone 73s off to it | 87 | 0 | game 13 | draw 5.3 | 1113K | shape by itself 308K; shape getting ready 777K | 
+ss_iphone 73s off to it | 106 | 0 | game 7.5 | draw 7.7 | 431K | shape by itself 424K | 
+ss_iphone 73s off to it | 109 | 1 | game 6.9 | draw 6.8 | 148K |  | 
+ss_iphone 73s off to it | 110 | 1 | game 7.4 | draw 8.6 | 825K | shape by itself 787K | 
+ss_iphone 73s off to it | 120 | 1 | game 5.1 | draw 9.3 | 446K | shape by itself 381K; shape parked cars: outsides 58K | 
+ss_iphone 73s off to it | 125 | 1 | game 4.6 | draw 7.1 | 891K | shape by itself 884K | 
+ss_iphone 73s off to it | 136 | 1 | game 70.9 | draw 5.5 | 21104K | shape by itself 2856K; picture SkinnedMesh 1232K; shape details things 206K; picture details tx:all 16384K; picture Mesh 384K | MADE Mesh (MeshLambertMaterial), Mesh (MeshBasicMaterial)
+ss_iphone 73s off to it | 140 | 1 | game 42.1 | draw 5.8 | 4718K | shape by itself 2660K; picture SkinnedMesh 621K; picture Sprite 1152K | MADE Mesh (MeshPhongMaterial)
+ss_iphone 73s off to it | 141 | 1 | game 4.2 | draw 6.6 | 396K | shape by itself 257K; shape parked cars: insides 136K | 
+ss_iphone 73s off to it | 144 | 2 | game 12 | draw 6.6 | 461K | shape by itself 443K | 
+ss_iphone 73s off to it | 148 | 2 | game 12.4 | draw 6.2 | 497K | shape by itself 483K | 
+ss_iphone 73s off to it | 152 | 2 | game 16.1 | draw 5.6 | 2144K | shape by itself 915K; picture Sprite 1152K | 
+ss_iphone 73s off to it | 156 | 2 | game 20.7 | draw 7.9 | 708K | shape by itself 624K; shape parked cars: outsides 57K | 
+ss_iphone 73s off to it | 158 | 2 | game 5.9 | draw 8 | 1983K | shape by itself 1976K | 
+ss_iphone 73s off to it | 160 | 2 | game 11.2 | draw 6.3 | 486K | shape by itself 463K | 
+ss_iphone 73s off to it | 164 | 2 | game 17.5 | draw 6.2 | 454K | shape by itself 440K | MADE loose-batch (MeshPhongMaterial)
+ss_iphone 73s off to it | 177 | 2 | game 3.3 | draw 6.4 | 437K | shape by itself 284K; shape parked cars: insides 150K | 
+ss_iphone 73s round it | 207 | 3 | game 5.2 | draw 12.1 | 276K |  | MADE a light on it (MeshBasicMaterial)
+ss_iphone 73s round it | 220 | 2 | game 6.5 | draw 19.2 | 242K | shape by itself 224K | MADE Charli's suitcase (MeshLambertMaterial)
+ss_iphone 73s round it | 223 | 2 | game 6.5 | draw 9.6 | 466K | shape by itself 418K | 
+ss_iphone 73s beside it | 273 | 4 | game 6.5 | draw 14.3 | 958K | shape by itself 833K | 
+ss_iphone 73s {"early":true,"worst":{"standing":58.6,"off to it":106.9,"round it":9.9,"beside it":14},"most":{"standing":211,"off to it":21104,"round it":466,"beside it":958},"shown":{"shown":4,"whole":1},"n":292}
+ss_iphone 73s PROBLEMS 1 warning sharper: strips could not be checked
