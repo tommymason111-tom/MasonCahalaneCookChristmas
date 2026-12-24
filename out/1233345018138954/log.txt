@@ -1,0 +1,12 @@
+hZ_tki1 10s HOP parked T1 60Hz: runs 16, 1.7 min, 0.39 km | over 5 cm 0, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.039 at 5.66,6.24,2.31,0.6 | yaw 0.1 up 0.000 | deepest 0  null (its own measure 0.020 at -21.98,0.7,-2.77) | held 16 times, longest to get out 0.72 s at -22.777,0.689,-2.571, over 2 s 0 (straight back: longest 0.83, no good 0), lifted out 0 | scraping at 7.45 m/s | knocks 63 fell 19 | most probes 16, mean ms 0.140, over 1 ms 119, over 3 19
+hZ_tki1 11s HOP kerb T1 60Hz: runs 22, 2.4 min, 0.59 km | over 5 cm 0, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.032 at -6.06,8.09,-1.74,0.4 | yaw 0.2 up 0.000 | deepest 0  null (its own measure 0.020 at 16.49,7.31,1.46) | held 22 times, longest to get out 0.47 s at 10.191,8.109,1.737, over 2 s 0 (straight back: longest 0.98, no good 0), lifted out 0 | scraping at 8.34 m/s | knocks 60 fell 15 | most probes 13, mean ms 0.082, over 1 ms 47, over 3 2
+hZ_tki1 18s HOP about T1 60Hz: runs 30, 13.7 min, 3.35 km | over 5 cm 0, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.040 at -11.64,31.81,-0.5,8.64 | yaw 0.5 up 0.000 | deepest 0.026 house 12.12,6.68,-1.9 (its own measure 0.020 at 38.88,33,-1.55) | held 40 times, longest to get out 0.47 s at 4.968,28.399,-1.221, over 2 s 0 (straight back: longest 0.48, no good 0), lifted out 6 | scraping at NaN m/s | knocks 429 fell 132 | most probes 82, mean ms 0.097, over 1 ms 156, over 3 7
+hZ_tki1 18s 
+END tewkes 3
+trap LIFT from -87.936,8.729,-1.131,13.400 stick -0.6 1
+trap LIFT from 87.921,13.000,0.682,10.047 stick -0.6 1
+trap LIFT from -87.869,18.596,-0.731,13.400 stick -0.9 1
+trap LIFT from 87.847,2.748,1.723,13.400 stick 0.6 1
+trap LIFT from 87.789,20.961,1.746,13.400 stick -0.9 1
+trap LIFT from -87.845,2.037,-1.799,13.400 stick -0.1 1
+hZ_tki1 18s no errors
