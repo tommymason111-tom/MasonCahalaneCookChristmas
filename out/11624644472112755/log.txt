@@ -1,4 +1,0 @@
-ast 20s kind 5 h0.475 (7.38, -3.21) yaw 0.52 | tommy bob -0.214 shift -0.062
-ast 21s kind 6 h0.765 (1.25, -2.06) yaw 3.14 | tommy bob 0.079 shift -0.055
-ast 25s kind 1 h0.483 (1.83, -6.31) yaw 1.57 | tommy bob -0.203 shift -0.045
-ast 25s no errors
