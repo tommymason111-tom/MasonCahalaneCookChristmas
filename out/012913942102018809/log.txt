@@ -1,0 +1,5 @@
+VO_qs2 24s visit 1: ready at 12004 ms, pressed -846 ms on, everybody in at 844 (from the press), sent before ready 174 MB, between ready and the press 0 MB, in the 12 s after 64 MB, longest step 107 ms, over 60: 2, longest task 125
+VO_qs2 24s    +4926 ms: 107 ms step, sent nothing big
+VO_qs2 24s    +8436 ms: 69 ms step, sent nothing big
+VO_qs2 24s    came in, after the press: lisa -0.4, joan -0.2, charli 0.2, karen 0.3, paul 0.4, michael 0.6, sophie 0.7, jimmy 0.8
+VO_qs2 24s    marks {"photos":5214,"ready":12004,"family":10264,"in-lisa":10267,"in-joan":10769,"in-charli":10979,"in-karen":11339,"in-paul":11482,"in-michael":11598,"in-sophie":11716,"in-jimmy":11854,"photos-late":11983,"details":11987,"all-in":12002}
