@@ -356,7 +356,7 @@ export function rescueFood(game, dt) {
   const s = game.__nhRescue || (game.__nhRescue = { t: 2 }); if ((s.t -= dt) > 0) return 0; s.t = 2;
   const items = game.items, room = game.room; if (!room.spawns || !room.spawns.length) return 0;
   let n = 0;
-  for (let i = items.items.length - 1; i >= 0; i--) { const it = items.items[i]; if (it.dead || it.heldBy || !it.resting || it.def.prop || game.teddy && game.teddy.play.F.keeps(it)) continue;      // (Teddy's fetching it)
+  for (let i = items.items.length - 1; i >= 0; i--) { const it = items.items[i]; if (it.dead || it.heldBy || !it.resting || it.def.prop || it.tiny || game.teddy && game.teddy.play.F.keeps(it)) continue;      // (Teddy's fetching it)
     if (room.park && room.park.club && room.park.club.near && room.park.club.inside(it.pos.x, it.pos.z)) continue;      // (in the clubhouse, with you there: it stays where it landed till you've gone)
     // put on a spot that turned out not to hold anything (it fell through to the floor): that spot's dropped, and it's put elsewhere
     if (it.nhFromY != null && it.age < 10 && !it.thrownByPlayer && it.pos.y < it.nhFromY - 0.3) { const sp = room.spawns, k = it.nhSpot ? sp.indexOf(it.nhSpot) : -1; if (k >= 0 && sp.length > 6) sp.splice(k, 1); it.nhFromY = null;
@@ -528,9 +528,10 @@ body.nh-on #hud-toast { top: calc(max(6px, env(safe-area-inset-top)) + 46px); } 
 #nh-act { position: absolute; right: max(16px, env(safe-area-inset-right)); bottom: max(140px, calc(env(safe-area-inset-bottom) + 126px)); transform-origin: 100% 50%; box-sizing: border-box; max-width: calc(100% - 184px - env(safe-area-inset-left) - env(safe-area-inset-right)); pointer-events: auto; touch-action: manipulation; min-height: 54px; padding: 10px 20px; border-radius: 34px; border: 3px solid #fff;
   background: linear-gradient(180deg, #ff6b8a, #d42a52); color: #fff; font: 900 17px/1.15 var(--fh); letter-spacing: 0.02em; text-wrap: balance; box-shadow: 0 8px 22px rgba(0,0,0,0.45), 0 0 22px rgba(255,90,130,0.6); animation: nhpulse 0.9s ease-in-out infinite; }
 body.nh-do #nh-act { bottom: max(36px, calc(env(safe-area-inset-bottom) + 14px)); min-width: 130px; min-height: 92px; border-radius: 46px; font-size: 19px; }
-body.nh-job #btn-zoom, body.nh-do #btn-zoom, body.nh-do #btn-grab, body.nh-do #btn-eat, body.nh-do #btn-throw, body.nh-do #btn-sit, body.nh-do:not(.nh-roam) #btn-sprint { display: none !important; }
+body.nh-job #btn-jump { right: max(132px, calc(env(safe-area-inset-right) + 108px)); bottom: max(210px, calc(env(safe-area-inset-bottom) + 196px)); } body.nh-job:not(.ui-drive) #btn-sit { bottom: max(210px, calc(env(safe-area-inset-bottom) + 206px)); }
+body.nh-do #btn-jump, body.nh-job #btn-zoom, body.nh-do #btn-zoom, body.nh-do #btn-grab, body.nh-do #btn-eat, body.nh-do #btn-throw, body.nh-do #btn-sit, body.nh-do:not(.nh-roam) #btn-sprint { display: none !important; }
 /* (a phone on its side: the words keep to the left, so whoever's talking to you is clear of them) */
-@media (orientation: landscape) and (max-height: 540px) { #nh-gps, #nh-want, #nh-gps.mini + #nh-want + #nh-dzb, #nh-dzb { width: min(440px, calc(50% - 92px - env(safe-area-inset-left))); } }
+@media (orientation: landscape) and (max-height: 540px) { body.nh-job #btn-jump { right: max(226px, calc(env(safe-area-inset-right) + 202px)); bottom: max(18px, env(safe-area-inset-bottom)); } #nh-gps, #nh-want, #nh-gps.mini + #nh-want + #nh-dzb, #nh-dzb { width: min(440px, calc(50% - 92px - env(safe-area-inset-left))); } }
 @media (orientation: landscape) and (max-height: 380px) { #nh-gps:not(.mini):has(~ #nh-dzb:not([hidden])) .l3 { display: none; } }
 @keyframes nhpulse { 50% { transform: scale(1.05); } }
 @keyframes nhup { from { transform: translateY(0) scale(0.6); opacity: 1; } to { transform: translateY(-120px) scale(1.2); opacity: 0; } }
@@ -872,6 +873,7 @@ export class Hangry {
       if (h.v > 0.001) this.pickWant();
       return true;
     }
+    if (g.tubs && g.tubs.radar.nanHas(it, this)) return true;      // (any chocolate's welcome: chocradar.js)
     // the wrong thing: crosser, and she gives it back
     h.v = Math.min(1, h.v + T.wrongUp); this.wrong++;
     this.letGo(it); it.nhNo = this.age + 2.5; it.thrownByPlayer = false; it.resting = false; it.heldBy = null;

@@ -54,6 +54,17 @@ def cut(o, *L):
         bpy.data.objects.remove(c)
     return o
 
+def dent(o, *L):
+    """pressed or milled a little way in: only in the detailed one, so it's all in the bumps and costs nothing"""
+    low = LOW.pop(o.name, None); cut(o, *L)
+    if low is not None: LOW[o.name] = low
+    return o
+def WORN(): return mat('worn', make=lambda n: dict(col=n.mix('#b9bec8', '#5b606a', n.map(n.noise(0.003, 4, 0.7), 0.45, 0.62, 0, 0.75)), gloss=0.5))      # (what's cut into it, the edges of it rubbed bright)
+def stamp(name, s, size, x, y, z, side=1, m=None, lean=0, deep=0.12):
+    """letters cut in its side (side 1: its right), to be read stood on that side of it; (y, z) their middle"""
+    return onto(text(name, s, size * MM, deep * MM, m or WORN(), (x * MM, y * MM, z * MM), (90 , 0, 90 * side)))
+def paintmark(name, s, size, x, y, z, side=1, col='#d8cfa0'): return stamp(name, s, size, x, y, z, side, mat('mark' + col[1:], make=lambda n: dict(col=n.mix(col, '#55584a', n.map(n.noise(0.004, 4, 0.7), 0.52, 0.66, 0, 0.8)), gloss=0.25)), deep=0.06)
+
 
 # ---- what they're made of. (the edges that rub are worn bright: how far the corner's own normal is from a rounded one)
 def edge(n, r=1.1):
@@ -62,8 +73,8 @@ def steel(name, col, dark, worn='#a9adb3', gloss=0.55, wear=0.8, grit=0.0005, de
     """blued or bare steel, cloudy, fine scratches along it, its edges rubbed. ribs: (y from, y to, how far apart, how deep, lean) grip cuts across it"""
     def mk(n):
         big = n.noise(0.03, 5, 0.65); fine = n.noise(grit, 2, at=n.scale(n.obj(), (1, 0.12, 1))); e = n.mul(edge(n), n.mul(n.map(n.noise(0.004, 4, 0.7), 0.30, 0.62, 0.15, 1), wear)); h = n.mul(fine, 1); c = n.mix(n.mix(col, dark, n.map(big, 0.35, 0.7, 0, 0.55)), worn, e); b = n.bump(fine, depth)
-        if ribs:
-            x, y, z = n.xyz(); y0, y1, d, dp, lean = ribs; u = n.add(y, n.mul(z, lean)); on = n.mul(n.math('GREATER_THAN', u, y0 * MM), n.math('LESS_THAN', u, y1 * MM)); saw = n.math('PINGPONG', u, d * MM / 2); w = n.map(saw, d * MM * 0.13, d * MM * 0.30, 0, 1); g = n.add(n.mul(on, w), n.math('SUBTRACT', 1.0, on)); c = n.mix(n.mix(c, '#0c0d0f', 0.75), c, g); b = n.bump(g, dp * MM, b)
+        for y0, y1, d, dp, lean in ([] if not ribs else [ribs] if not isinstance(ribs[0], tuple) else ribs):
+            x, y, z = n.xyz(); u = n.add(y, n.mul(z, lean)); on = n.mul(n.math('GREATER_THAN', u, y0 * MM), n.math('LESS_THAN', u, y1 * MM)); saw = n.math('PINGPONG', u, d * MM / 2); w = n.map(saw, d * MM * 0.13, d * MM * 0.30, 0, 1); g = n.add(n.mul(on, w), n.math('SUBTRACT', 1.0, on)); c = n.mix(n.mix(c, '#0c0d0f', 0.75), c, g); b = n.bump(g, dp * MM, b)
         return dict(col=c, gloss=n.map(n.noise(0.012, 4), 0.3, 0.7, gloss * 0.7, gloss), bump=b)
     return mat(name, metal=True, make=mk, texel=texel)
 def BLUE(): return steel('blue', '#646a76', '#474c56', '#b9bdc4', 0.60)
@@ -88,7 +99,7 @@ def LAMI(axis='Y'):
     """the AK's: birch glued up in layers and stained orange-red"""
     def mk(n):
         x, y, z = n.xyz(); at = n.scale(n.obj(), (1, 0.05, 1)); w = n.add(n.add(z, n.mul(y, 0.08)), n.mul(n.noise(0.05, 3), 0.006)); ply = n.map(n.math('PINGPONG', w, 0.0016), 0.0001, 0.0014, 0, 1); g = n.noise(0.004, 4, 0.6, at=at); f = n.noise(0.0012, 3, 0.6, at=at)
-        col = n.mix(n.ramp(n.add(n.mul(ply, 0.30), n.mul(g, 0.70)), [(0.2, '#8a3412'), (0.5, '#b4551e'), (0.8, '#cf7a36')]), '#5c1d08', n.mul(n.map(f, 0.3, 0.42, 1, 0), 0.5)); return dict(col=n.mix(col, '#efb06a', n.mul(edge(n, 1.8), 0.45)), gloss=0.62, bump=n.bump(n.add(g, f), 0.0001))
+        col = n.mix(n.ramp(n.add(n.mul(ply, 0.30), n.mul(g, 0.70)), [(0.2, '#6e2a10'), (0.5, '#96451b'), (0.8, '#b5652d')]), '#451607', n.mul(n.map(f, 0.3, 0.42, 1, 0), 0.5)); return dict(col=n.mix(col, '#d69a5c', n.mul(edge(n, 1.8), 0.40)), gloss=0.62, bump=n.bump(n.add(g, f), 0.0001))
     return mat('lami', make=mk)
 def paint(name, col, gloss=0.35, chips=0.6, under='#8c8f94', metal=False):
     """painted metal, chipped along its edges"""
@@ -124,7 +135,7 @@ def guard(name, y0, y1, z0, z1, m, w=11, t=3.4, r=9, front=0):
 
 # ================================================================ THE PISTOL (its slide, hammer and trigger move)
 PR = rake(17)
-@thing('gn_pistol', set='guns', tex=512, tris=2600, ao=0.75, cage=0.0022, origin=Z0, view=(60, 10))
+@thing('gn_pistol', set='guns', tex=768, tris=2600, ao=0.75, cage=0.0022, origin=Z0, view=(60, 10))
 def pistol():
     f = BLACK(); g = poly(); b = GREY()
     prof('frame', [(-39, 53, 3), (-39, 59, 1), (134, 59, 1), (134, 47, 4), (80, 45, 2), (22, 42, 2), (-12, 42, 8), (-30, 49, 6)], 24, f, bevel=1.4)
@@ -138,11 +149,18 @@ def pistol():
     # the rail under the front of it, and all the little levers
     for i in range(3): onto(blk('slot%d' % i, (25.5, 3.4, 5), (0, 96 + i * 11, 46.5), DARK(), 0.4))
     prof('stop', [(12, 53, 2), (44, 55, 2), (45, 59, 1.5), (30, 60, 1), (12, 58, 2)], 3, b, x=-13, bevel=0.6); prof('safety', [(-34, 52, 2), (-14, 51, 2), (-13, 56, 2), (-34, 58, 2)], 3.4, b, x=-13.2, bevel=0.7); onto(across('pinA', 2.2, 11.6, 12.6, 40, 52, b), across('pinB', 2.6, 11.6, 12.7, -22, 53, b), across('pinC', 2.2, -12.7, -11.6, 60, 51, b))
+    # its frame: a milled line along it, the number, the maker's name; a cross-cut magazine button; the front of the grip cut for fingers
+    for s in (-1, 1): onto(blk('line%d' % s, (0.5, 92, 0.9), (s * 12.05, 84, 55.5), DARK(), 0))
+    stamp('serial', 'No. 251224', 3.6, 12.02, 98, 51.6, 1); stamp('maker', 'NIGHTCAP ARMS', 3.4, -12.02, 98, 51.6, -1); onto(across('pinD', 1.8, 11.6, 12.7, 6, 50, b), across('pinE', 1.8, -12.7, -11.6, 6, 50, b))
     across('magbtn', 4.2, -16.0, -10, 26, 36, b, 0.8, lo=8)
-@thing('gn_pistol_slide', set='guns', tex=384, tris=900, ao=0.7, cage=0.0016, origin=Z0, view=(60, 14))
+@thing('gn_pistol_slide', set='guns', tex=512, tris=1150, ao=0.7, cage=0.0016, origin=Z0, view=(60, 14))
 def pistol_slide():
-    m = steel('slide', '#646a76', '#4b505b', '#c3c7ce', 0.62, ribs=(-24, 8, 4.6, 0.9, -0.12))
-    o = bar('slide', [(-12.6, 59, 0.6), (12.6, 59, 0.6), (13, 76, 2), (8.6, 87, 1.6), (-8.6, 87, 1.6), (-13, 76, 2)], -44, 158, m, bevel=0.9, n=2)
+    m = steel('slide', '#646a76', '#4b505b', '#c3c7ce', 0.66, ribs=((-38, 0, 3.6, 0.8, -0.12), (118, 142, 3.6, 0.8, -0.12)), wear=0.9)
+    # (its top's rounded over, with a flat along the middle cut fine so it doesn't shine in your eye)
+    o = bar('slide', [(-12.6, 59, 0.6), (12.6, 59, 0.6), (13, 73.5, 2), (11.6, 80.5, 5), (7.6, 86.2, 4), (3.4, 87.4, 1), (-3.4, 87.4, 1), (-7.6, 86.2, 4), (-11.6, 80.5, 5), (-13, 73.5, 2)], -44, 158, m, bevel=0.9, n=3)
+    for i in range(3): onto(blk('fine%d' % i, (0.5, 150, 0.5), (-2 + i * 2, 62, 87.35), DARK(), 0))
+    for s in (-1, 1): onto(blk('groove%d' % s, (0.7, 96, 1.1), (s * 13.0, 60, 65.2), DARK(), 0))
+    stamp('model', 'MODEL 25', 6.0, -13.03, 70, 71.4, -1); stamp('bore', '9 mm', 4.2, -13.03, 34, 71.2, -1); stamp('no', '251224', 4.0, 13.03, 100, 70.6, 1)
     cut(o, blk('port', (22, 38, 22), (9.5, 57, 82.5), m, 0, lo=0), rod('mouth', 8.2, 112, 170, m, 0, 73, 0, 40, 14)); 
     onto(blk('extract', (1.6, 24, 4), (12.6, 24, 73), GREY(), 0.4))
     prof('fsight', [(140, 86), (141, 92.5, 1), (149, 92.5, 1), (155, 86)], 3.6, BLACK(), bevel=0.4); prof('rsight', [(-40, 86), (-39, 93.5, 1), (-30, 93, 1), (-24, 86)], 17, BLACK(), bevel=0.6); onto(blk('notch', (3.8, 14, 5), (0, -36, 93.4), DARK(), 0)); w = mat('dot', '#eef0ea', 0.3)
@@ -155,7 +173,7 @@ def pistol_trig(): trigger(y=50, z=43, drop=24)
 
 # ================================================================ THE SHOTGUN (the pump, the bolt in its window and the trigger move)
 SR = rake(22)
-@thing('gn_shotgun', set='guns', tex=768, tris=3500, ao=0.8, cage=0.0025, origin=Z0, view=(60, 10))
+@thing('gn_shotgun', set='guns', tex=1024, tris=3500, ao=0.8, cage=0.0025, origin=Z0, view=(60, 10))
 def shotgun():
     m = BLUE(); k = BLACK(); w = WALNUT(check=3.0, gloss=0.55)
     o = prof('receiver', [(1, 44, 4), (1, 66, 6), (-9, 88, 4), (4, 97, 9), (206, 97, 2), (206, 40, 2), (150, 38, 6), (22, 38, 3)], 35, m, bevel=3.2, seg=4, lo=1)
@@ -163,6 +181,12 @@ def shotgun():
     onto(blk('lifter', (15, 70, 2), (0, 146, 43.5), GREY(), 0.6)); prof('tang', [(-8, 86, 2), (4, 92, 2), (6, 60), (-1, 60, 4)], 24, m, bevel=3)
     grip('grip', SR, w, w=31, top=52, bot=-54, f0=-25, f1=21, foot=(7, 8)); prof('cap', [SR(27, -53, 2), SR(28, -58, 3), SR(-32, -58, 3), SR(-32, -53, 2)], 27, k, bevel=2.4); onto(place(cyl('capscrew', 3 * MM, 3 * MM, 1 * MM, BRASS()), tuple(q * MM for q in (0, *SR(-2, -59))), (158, 0, 0)))
     guard('guard', 24, 93, 6, 41, k, w=13, r=11, front=3); across('safe', 4.4, -9, 9, 97, 33, GREY(), 0.8); onto(across('p1', 3, 17, 18.2, 40, 52, GREY()), across('p2', 3, 17, 18.2, 186, 52, GREY()), across('p3', 3, -18.2, -17, 40, 52, GREY()), across('p4', 3, -18.2, -17, 186, 52, GREY()))
+    # its sides: a border line cut round them, corners turned in; the name, the bore; its action button
+    for s in (-1, 1):
+        x = s * 17.52
+        for nm, w0, h0, y, z in (('t', 176, 0.8, 104, 92), ('b', 150, 0.8, 117, 47), ('f', 0.8, 45, 195, 69.5), ('k', 0.8, 32, 13, 74)): onto(blk('bord%s%d' % (nm, s), (0.4, w0, h0 * 1.15), (x, y, z), WORN(), 0))
+        for y, z in ((195, 92), (195, 47), (15, 92)): onto(across('cnr%d%d%d' % (s, y, z), 3.4, s * 17.3, s * 17.74, y, z, WORN(), 0.05), across('cnt%d%d%d' % (s, y, z), 2.3, s * 17.3, s * 17.82, y, z, DARK(), 0.05))
+    stamp('maker', 'NIGHTCAP', 8.4, 17.53, 54, 74, 1); stamp('maker2', 'ARMS', 6.4, 17.53, 54, 64, 1); stamp('gauge', '12 GAUGE', 6.0, -17.53, 40, 62, -1); stamp('gaugeR', '12 GAUGE   No. 251224', 4.6, 17.53, 126, 56, 1); onto(across('release', 3.6, 17.4, 19.2, 112, 39.8 + 4, GREY(), 0.7))
     # the barrel, the rib along the top of it, the bead; the tube the shells wait in
     pipe('barrel', 11.6, 9.2, 200, 566, m, DARK(), 0, 80, deep=60, lo=14); prof('rib', [(206, 91), (206, 98.5), (560, 98.5), (560, 91)], 6.5, m, bevel=0.3, holes=[[(a, 92), (a, 95.8), (a + 34, 95.8), (a + 34, 92)] for a in range(216, 540, 44)], n=1); LOW['rib'] = prof('rib_l', [(206, 90), (206, 98.5), (560, 98.5), (560, 90)], 6.5, m, bevel=0); LOW.pop('rib_l', None)
     ball('bead', 2.6 * MM, BRASS(), (0, 553 * MM, 100.6 * MM), sub=3, lo=1); rod('tube', 12.8, 200, 498, m, 0, 50, 0.6, lo=12)
@@ -187,13 +211,19 @@ def shotgun_trig(): trigger(y=52, z=37, drop=24, m=BRASS(), w=8)
 
 # ================================================================ THE AK-47 (bolt and its handle, magazine, selector and trigger move)
 AR = rake(20)
-@thing('gn_ak', set='guns', tex=768, tris=3900, ao=0.8, cage=0.0028, origin=Z0, view=(60, 8))
+@thing('gn_ak', set='guns', tex=1024, tris=3900, ao=0.8, cage=0.0028, origin=Z0, view=(60, 8))
 def ak():
     m = BLUE(); k = BLACK(); w = LAMI()
     o = prof('receiver', [(-38, 58, 2), (-38, 99, 2), (214, 99, 1), (214, 58, 1)], 31, m, bevel=1.5); cut(o, blk('slot', (12, 92, 13), (14, 140, 96), m, 0, lo=0), blk('well', (24, 66, 16), (0, 134, 58), m, 0, lo=0))
+    # pressed out of sheet: the dimple over the magazine, the step along its top edge, the line of the steel block riveted in its front and its back
+    dent(o, *[prof('dimple%d' % s, [(120, 66, 5), (120, 82, 5), (176, 82, 5), (176, 66, 5)], 3.0, m, x=s * 16.2, bevel=0.6) for s in (-1, 1)])
+    for s in (-1, 1):
+        x = s * 15.52; onto(blk('step%d' % s, (0.6, 250, 1.0), (x, 88, 92.6), DARK(), 0)); onto(blk('trf%d' % s, (0.4, 0.8, 34), (x, 182, 76), DARK(), 0)); onto(blk('trb%d' % s, (0.4, 0.8, 30), (x, -10, 76), DARK(), 0))
+        for i, (y, z) in enumerate(((205, 88), (190, 88), (-30, 88), (134, 62), (112, 70))): onto(across('rw%d%d' % (i, s), 2.7, s * 15.2, s * 16.3, y, z, GREY(), 0.8))
+    stamp('maker', 'NIGHTCAP ARMS', 5.0, -15.54, 62, 84, -1); stamp('serial', 'No. 251224', 4.6, -15.54, 62, 76, -1); stamp('one', '1', 5.4, 15.54, 128, 88.4, 1); stamp('all', 'ALL', 4.2, 15.54, 128, 99.5 - 17, 1) if False else None
     # the ribbed cover over the top, the block with the back sight on it
     o = bar('cover', [(-15, 97), (15, 97), (15, 104, 7), (9, 114, 6), (-9, 114, 6), (-15, 104, 7)], -34, 205, m, bevel=1.6, n=3); cut(o, blk('slot2', (12, 92, 13), (15.5, 140, 98), m, 0, lo=0))
-    for i in range(5): onto(bar('crib%d' % i, [(-15.6, 97), (15.6, 97), (15.6, 104, 7), (9.4, 114.8, 6), (-9.4, 114.8, 6), (-15.6, 104, 7)], 20 + i * 14 - 2.4, 20 + i * 14 + 2.4, m, bevel=1, n=3))
+    for i in range(8): c = 2 + i * 22; onto(bar('crib%d' % i, [(-16.2, 99), (16.2, 99), (16.2, 104.4, 7), (9.9, 115.6, 6), (-9.9, 115.6, 6), (-16.2, 104.4, 7)], c - 3.6, c + 3.6, m, bevel=1.5, seg=4, n=4))
     prof('block', [(204, 60, 2), (204, 112, 3), (212, 125, 3), (246, 125, 3), (256, 108, 4), (256, 74, 3)], 27, m, bevel=2); prof('leaf', [(204, 124), (205, 129.5, 1), (256, 127, 1), (256, 124)], 13, k, bevel=0.6); blk('slider', (19, 8, 7), (0, 236, 127), k, 1); blk('notch', (11, 3, 5), (0, 206.5, 131), k, 0.5)
     # the wood: grip, stock, and round the barrel
     grip('grip', AR, w, w=31, top=54, bot=-60, f0=-23, f1=20, foot=(3, 6), up=4); loft('stock', [(-293, 3, 84, 17), (-240, 17, 87, 17.4), (-160, 38, 91, 17), (-95, 56, 94.5, 16.4), (-62, 61, 95.5, 15.6), (-32, 63, 96, 15)], w, 3.2); prof('butt', [(-290, 85, 3), (-290, 3, 3), (-299, 5, 4), (-300, 83, 4)], 32, k, bevel=2.4)
@@ -208,12 +238,13 @@ def ak():
     torus('ring', 8 * MM, 1.7 * MM, k, (-22 * MM, -30 * MM, 74 * MM), (0, 0, 0), 32, 10, (10, 5))
 @thing('gn_ak_bolt', set='guns', tex=128, tris=260, ao=0.5, cage=0.0014, origin=Z0)
 def ak_bolt(): m = BRIGHT(); blk('carrier', (11, 118, 14), (7.5, 148, 97.5), m, 1.6); place(lathe('knob', [(0, 0), (3.6 * MM, 0), (3.6 * MM, 14 * MM), (5.6 * MM, 18 * MM), (6.2 * MM, 24 * MM), (4 * MM, 27.5 * MM), (0, 28 * MM)], m, 32, 9), (11 * MM, 166 * MM, 97 * MM), (0, 82, 0))
-@thing('gn_ak_mag', set='guns', tex=384, tris=620, ao=0.7, cage=0.002, origin=Z0, view=(60, 8))
+@thing('gn_ak_mag', set='guns', tex=512, tris=620, ao=0.7, cage=0.002, origin=Z0, view=(60, 8))
 def ak_mag():
     m = steel('mag', '#5d626c', '#40444d', '#b9bdc4', 0.5); C = lambda t: (134 + 74 * t ** 1.85, 74 - 192 * t); n = 9; F, B = [], []
     for i in range(n):
         t = i / (n - 1); y, z = C(t); a = math.atan2(74 * 1.85 * t ** 0.85, 192); hw = 31 - 1.5 * t; F.append((y + math.cos(a) * hw, z + math.sin(a) * hw)); B.append((y - math.cos(a) * hw, z - math.sin(a) * hw))
     prof('mag', F + B[::-1], 24, m, bevel=2.4, seg=3)
+    for i in range(2, n - 1): a, b = F[i], B[i]; tube('front%d' % i, [(q * 9.5 * MM, (a[0] + 0.6) * MM, a[1] * MM) for q in (-1, 0, 1)], 0.8 * MM, m, 8, 4, 2, 1); onto(bpy.data.objects['front%d' % i])      # (the little steps up its front)
     for s in (-1, 1):
         for q in (-0.42, 0.42): tube('rib%d%g' % (s, q), [(s * 12.0 * MM, (F[i][0] * (0.5 + q / 2) + B[i][0] * (0.5 - q / 2)) * MM, (F[i][1] * (0.5 + q / 2) + B[i][1] * (0.5 - q / 2)) * MM) for i in range(2, n)], 2.6 * MM, m, 10, 4, 4, 1); onto(bpy.data.objects['rib%d%g' % (s, q)])
     a, b = F[-1], B[-1]; prof('foot', [(a[0] + 2, a[1] + 3, 2), (a[0] + 4, a[1] - 5, 2), (b[0] - 2, b[1] - 5, 2), (b[0] - 3, b[1] + 3, 2)], 27, m, bevel=1.4)
@@ -225,7 +256,7 @@ def ak_trig(): trigger(y=51, z=52, drop=33)
 
 # ================================================================ THE RPG (the rocket comes out of it, the trigger and hammer move)
 GR = rake(15)
-@thing('gn_rpg', set='guns', tex=768, tris=3900, ao=0.8, cage=0.0035, origin=Z0, view=(60, 8))
+@thing('gn_rpg', set='guns', tex=1024, tris=3900, ao=0.8, cage=0.0035, origin=Z0, view=(60, 8))
 def rpg():
     m = paint('olive', '#5c6244', 0.35); k = BLACK(); w = WALNUT(gloss=0.5)
     # the tube, open at both ends; its bell at the back; the wood round the hot part of it
@@ -238,14 +269,22 @@ def rpg():
     for s in (-1, 1): onto(across('r%d' % s, 3.4, s * 13, s * 14.6, 78, 74, GREY()), across('q%d' % s, 3.4, s * 13, s * 14.6, -6, 76, GREY()))
     # the front handle, for the other hand
     lathe_ = lathe('fgrip', [(0, -14 * MM), (13 * MM, -14 * MM), (17 * MM, -10 * MM), (16 * MM, 4 * MM), (14.2 * MM, 26 * MM), (15 * MM, 48 * MM), (16.4 * MM, 66 * MM), (14 * MM, 72 * MM), (0, 72 * MM)], w, 48, 11); place(lathe_, (0, 175 * MM, 12 * MM)); prof('yoke', [(150, 80, 4), (150, 94), (200, 94), (200, 80, 4)], 26, k, bevel=2); onto(turn('band', [(24, 152), (26.4, 153), (26.4, 197), (24, 198)], k, 0, 112, 64, None))
+    # painted on the tube, stencilled by hand; its welds; the screws through the bands; the pins and the safety in its housing
+    paintmark('mark1', 'STAND CLEAR', 9, 23.62, 70, 116, 1, '#d9c65a'); paintmark('mark2', 'BEHIND IT', 9, 23.62, 70, 105, 1, '#d9c65a'); paintmark('mark3', 'No. 251224', 7, 23.60, 226, 112, 1); paintmark('mark4', 'ROCKETS GO IN HERE  >', 7, -23.60, 196, 112, -1)
+    for y in (24, 148, 200, 262, -302): onto(turn('weld%d' % y, [(23, y - 1.6), (24.2, y - 0.8), (24.4, y), (24.2, y + 0.8), (23, y + 1.6)], m, 0, 112, 64, None))
+    for y in (-184, -92, 6):
+        for a in (0, 180): q = across('bs%d%d' % (y, a), 2.8, 34.8, 36.2, y, 0, GREY(), 0.5); place(q, (0, 0, 0), (0, a + 20, 0)); place(q, (0, 0, 0.112)); onto(q)
+    for s in (-1, 1): onto(blk('hl%d' % s, (0.5, 100, 0.8), (s * 13.5, 36, 84), DARK(), 0)); onto(across('sf%d' % s, 4.4, s * 13, s * 15.6, 8, 66, BRIGHT(), 0.7), across('sg%d' % s, 2.2, s * 13, s * 14.4, 40, 80, GREY()))
+    stamp('hs', 'SAFE', 4.0, 13.55, 26, 66, 1); stamp('hm', 'NIGHTCAP ARMS', 5.2, -13.55, 38, 74, -1)
     # sights: the irons on top, and the glass one on its left
     prof('fs', [(232, 134), (234, 176, 2), (242, 176, 2), (248, 134)], 7, k, bevel=1); onto(blk('fe', (3.4, 30, 10), (0, 238, 167), DARK(), 0)); prof('rs', [(66, 134), (68, 170, 2), (76, 170, 2), (82, 134)], 13, k, bevel=1); 
     blk('mount', (24, 60, 10), (-33, 78, 118), k, 1.5); prof('optic', [(30, 112, 4), (30, 156, 6), (104, 164, 6), (128, 158, 4), (128, 128, 4), (104, 112, 6)], 32, m, x=-52, bevel=3); rod('ocular', 13, 0, 34, k, -52, 140, 1.5, lo=10); turn('cup', [(12, -18), (17, -16), (15, 4), (12, 6)], rubber(), -52, 140, 40, 10); rod('objective', 14.5, 122, 146, k, -52, 144, 1.5, lo=10)
     g = mat('lens', '#23406b', 0.95); onto(rod('l1', 10.5, 146, 147.2, g, -52, 144, 0.3)); onto(across('dial', 9, -72, -67, 84, 146, k, 1.5))
-@thing('gn_rpg_rocket', set='guns', tex=384, tris=900, ao=0.7, cage=0.002, origin=Z0, view=(60, 8))
+@thing('gn_rpg_rocket', set='guns', tex=512, tris=900, ao=0.7, cage=0.002, origin=Z0, view=(60, 8))
 def rocket():
     o = paint('warhead', '#68714a', 0.45, 0.35); y = mat('stripe', '#e2b32c', 0.4); r = mat('nosered', '#b3261d', 0.5); k = BLACK()
     turn('head', [(0, 268), (18.6, 268), (18.6, 300), (22, 304), (24, 318), (36, 372), (42.6, 396), (43.4, 410), (42.6, 420), (36, 470), (24, 548), (19, 572), (16, 574), (16, 586), (11, 604), (6.5, 612), (0, 613)], [o, y, r, k], 0, 112, 72, 18, mats=[3, 3, 3, 0, 0, 0, 1, 1, 0, 0, 0, 2, 2, 3, 3, 3])
+    for y in (330, 440, 500): onto(turn('seam%d' % y, [(20, y - 0.6), ({330: 25.7, 440: 40.0, 500: 31.5}[y], y - 0.6), ({330: 25.7, 440: 40.0, 500: 31.5}[y], y + 0.6), (20, y + 0.6)], DARK(), 0, 112, 72, None))
     rod('stem', 13, 88, 270, k, 0, 112, 1, lo=8); turn('nozzle', [(0, 70), (11, 70), (17, 74), (17, 92), (13, 96)], GREY(), 0, 112, 40, 9)
 @thing('gn_rpg_fins', set='guns', tex=128, tris=80, ao=0.4, cage=0.002, origin=Z0)
 def fins():
@@ -258,14 +297,19 @@ def rpg_hammer(): prof('ham', [(-30, 66, 2), (-20, 66, 2), (-22, 82, 3), (-34, 9
 
 # ================================================================ THE MINIGUN (the six barrels, the belt and the trigger move)
 MR = rake(12)
-@thing('gn_mini', set='guns', tex=768, tris=4300, ao=0.8, cage=0.0035, origin=Z0, view=(60, 14))
+@thing('gn_mini', set='guns', tex=1024, tris=4300, ao=0.8, cage=0.0035, origin=Z0, view=(60, 14))
 def mini():
     m = paint('gunmetal', '#4b515a', 0.4, 0.7, '#c3c7cd'); k = BLACK(); b = GREY(); g = poly()
     grip('grip', MR, g, w=31, top=52, bot=-54, f0=-24, f1=20, foot=(2, 4), up=6); prof('arm', [(-24, 52, 5), (-26, 70, 8), (-8, 82, 8), (100, 82, 2), (100, 56, 2), (20, 50, 4)], 26, m, bevel=2.4); guard('guard', 22, 84, 8, 56, k, w=13, t=3, r=11, front=2); prof('strut', [(4, -57, 3), (4, -47, 3), (100, 4, 4), (100, -12, 4)], 14, m, bevel=1.6)
     # the drum the barrels turn in, its motor, the plate behind with its bolts
     turn('drum', [(0, 92), (50, 92), (54, 96), (54, 112), (49, 116), (49, 190), (55, 195), (55, 214), (49, 220), (49, 236), (44, 242), (40, 242), (40, 236), (0, 236)], [m, DARK()], 0, 40, 72, 20, mats=[0] * 11 + [1] * 2)
-    for i in range(10): a = i / 10 * TAU; onto(rod('bolt%d' % i, 3.4, 90.4, 93, b, math.cos(a) * 43, 40 + math.sin(a) * 43, 0.6)); onto(blk('vent%d' % i, (4, 44, 14), (0, 0, 0), DARK(), 1.6)); place(bpy.data.objects['vent%d' % i], (0, 0, 0.0487)); place(bpy.data.objects['vent%d' % i], (0, 0.152, 0.040), (0, i * 36 + 18, 0))
+    for i in range(10): a = i / 10 * TAU; onto(rod('bolt%d' % i, 3.4, 90.4, 93, b, math.cos(a) * 43, 40 + math.sin(a) * 43, 0.6), turn('nut%d' % i, [(0, 214), (4.2, 214), (4.2, 217.4), (3.4, 218), (0, 218)], b, math.cos(a) * 51.6, 40 + math.sin(a) * 51.6, 6, None))
+    # cooling fins all round it, the dark in between them; and the four long bolts that hold it together
+    onto(turn('between', [(48, 119), (49.25, 119), (49.25, 187), (48, 187)], DARK(), 0, 40, 72, None), *[turn('fin%d' % i, [(48, 120 + i * 7.4), (51.4, 120.6 + i * 7.4), (51.8, 121.4 + i * 7.4), (51.8, 123.4 + i * 7.4), (51.4, 124.2 + i * 7.4), (48, 124.8 + i * 7.4)], m, 0, 40, 72, None) for i in range(9)])
+    for i in range(4): a = (i + 0.5) / 4 * TAU; onto(rod('long%d' % i, 3.0, 112, 196, b, math.cos(a) * 50.6, 40 + math.sin(a) * 50.6, 0.6, 24))
     rod('motor', 23, 96, 196, k, 46, 0, 3, lo=12); rod('motorcap', 18, 86, 98, b, 46, 0, 2, lo=10); prof('motorleg', [(110, -6, 3), (110, 26, 3), (180, 26, 3), (180, -6, 3)], 18, m, x=38, bevel=1.5); tube('cable', [(46 * MM, 90 * MM, 0), (46 * MM, 66 * MM, 4 * MM), (30 * MM, 60 * MM, 30 * MM), (12 * MM, 74 * MM, 66 * MM)], 4 * MM, rubber(), 12, 6, 8, 3)
+    paintmark('warn', 'MIND YOUR FINGERS', 6.6, 13.1, 46, 69, 1, '#e2b32c'); stamp('maker', 'NIGHTCAP ARMS', 6.4, -13.1, 46, 69, -1); stamp('serial', 'No. 251224', 4.6, -13.1, 46, 61, -1)
+    for y in (112, 124, 136, 148, 160, 172, 184): onto(turn('mf%d' % y, [(22, y), (24.4, y + 0.5), (24.4, y + 2.6), (22, y + 3.1)], k, 46, 0, 48, None))
     # the handle on top
     for y in (112, 226): prof('post%d' % y, [(y - 9, 84, 2), (y - 5, 138, 5), (y + 5, 138, 5), (y + 9, 84, 2)], 13, m, bevel=2)
     rod('bar', 7, 104, 234, b, 0, 138, 1, lo=8); turn('sleeve', [(7, 122), (14, 123), (15.4, 127), (14.6, 145), (15.6, 169), (14.6, 193), (15.4, 211), (14, 215), (7, 216)], rubber(), 0, 138, 40, 11)
@@ -274,7 +318,7 @@ def mini():
     s = svg('gn_ammo', 200, 120, '<rect width="200" height="120" fill="none"/><text x="100" y="48" font-family="Oswald" font-weight="600" font-size="38" fill="#e8dfa8" text-anchor="middle">LOTS OF</text><text x="100" y="98" font-family="Oswald" font-weight="600" font-size="46" fill="#e8dfa8" text-anchor="middle">AMMO</text>')
     lm = mat('ammolabel', texel=1.6, make=lambda n: (lambda c: dict(col=n.mix('#56603c', c[0], c[1]), gloss=0.35))(n.img(s))); q = slab('label', [(-0.034, -0.022), (0.034, -0.022), (0.034, 0.022), (-0.034, 0.022)], 0.0012, lm); place(q, (-0.1032, 0.158, -0.080), (0, 0, -90)); onto(q)
     for (x, z, y0, y1) in ((-60, -20, 128, 132), (-60, -20, 184, 188)): pass
-@thing('gn_mini_barrels', set='guns', tex=512, tris=1700, ao=0.7, cage=0.002, origin=Z0, view=(60, 14))
+@thing('gn_mini_barrels', set='guns', tex=768, tris=1700, ao=0.7, cage=0.002, origin=Z0, view=(60, 14))
 def mini_barrels():
     m = BLUE(); k = BLACK(); b = GREY()
     for i in range(6): a = i / 6 * TAU; pipe('b%d' % i, 8.2, 5, 226, 742, m, DARK(), math.cos(a) * 29, 40 + math.sin(a) * 29, 0.8, 26, 28, 8)
