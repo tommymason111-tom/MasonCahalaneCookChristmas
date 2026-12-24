@@ -1,0 +1,12 @@
+vcI 10s SAYS sharper: strips could not be checked
+vcI 42s visit 1 to sandybay: 930 things, 1905675 triangles, 168 pictures worn, shapes on the chip 491, pictures 300
+vcI 80s visit 1 to tewkes: 1037 things, 1487312 triangles, 157 pictures worn, shapes on the chip 441, pictures 247 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+vcI 120s visit 2 to sandybay: 938 things, 1912252 triangles, 166 pictures worn, shapes on the chip 510, pictures 298
+vcI 120s    against the first visit, bits of 256 gone dark / changed: club-0 4/9, gardenStart-0 0/0, gardenStart-2.1 0/0, gardenStart-4.2 0/0, club-2.1 0/0, club-4.2 0/0
+vcI 153s visit 2 to tewkes: 1039 things, 1487494 triangles, 158 pictures worn, shapes on the chip 443, pictures 246 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+vcI 153s    against the first visit, bits of 256 gone dark / changed: gardenStart-4.2 0/2, front-0 0/0, front-2.1 0/0, front-4.2 0/0, road-0 0/0, road-2.1 0/0
+vcI 194s visit 3 to sandybay: 945 things, 1911926 triangles, 168 pictures worn, shapes on the chip 516, pictures 303
+vcI 194s    against the first visit, bits of 256 gone dark / changed: club-0 4/5, gardenStart-0 0/0, gardenStart-2.1 0/0, gardenStart-4.2 0/0, club-2.1 0/0, club-4.2 0/0
+vcI 194s PROBLEMS 9 warning sharper: strips could not be checked
+   visit 1 tewkes: no shape 
+   visit 2 tewkes: no shape 
