@@ -1,0 +1,6 @@
+vis 25s noticed: one thing 2 cm along  112.mzjyy919jeb62
+vis 34s noticed: one thing a different shape  112.1r6xxno2kehnd
+vis 42s NOT noticed: one colour  112.1k25jmu1x3glr9
+vis 51s noticed: one small thing gone  111.19uopul1w2uekh
+vis 60s noticed: the ground 3 cm up  112.y42442hs25ta
+vis 60s PROBLEMS 1 warning sharper: strips could not be checked
