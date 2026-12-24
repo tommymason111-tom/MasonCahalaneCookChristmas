@@ -76,7 +76,8 @@ export class Chatting {
     const S = this.spot(cs, x, z, where && where.an != null ? where.an : Math.atan2(q.x - p.x, q.z - p.z), where ? 230 : 90); if (!S) return false;
     const T = { d, cs, at: S.at, x: S.x, z: S.z, k: 'meet', t: 0, i: -1, lt: 0, len: 0, gap: 0, q: [], shifts: 0, eyes: rnd(1, 4), eyeT: 0, tries: cs.map(() => 0), ask: null };
     cs.forEach((c, i) => { if (c.habit) this.life.habits.stop(c); this.life.release(c); c.life = { k: 'talk', until: this.life.t + 90 }; c.talkIn = T; if (c.stick) c.stickT = Math.max(c.stickT || 0, 3);      // (his stick can wait where he left it)
-      c.nextMove = 60; c.mvNext = null; c.waveTo = null; if (now) this.near(c, T.at[i], cs); if (c.glide) T.tries[i] = c.stick && c.stick.mode === 'lean' ? 2.2 : 1.25; else if (Math.hypot(c.rag.root.x - T.at[i].x, c.rag.root.z - T.at[i].z) > 0.45) c.goTo(T.at[i].x, T.at[i].z, 0.9 + 0.12 * i); else if (c.state === 'walk') { c.state = 'idle'; c.stateT = 0; c.path = null; c.curSp = 0; } });
+      c.nextMove = 60; c.mvNext = null; c.waveTo = null; if (now) { this.near(c, T.at[i], cs); T.tries[i] = 0.12; }      // (they set off in a moment, from where they've been put)
+      else if (c.glide) T.tries[i] = c.stick && c.stick.mode === 'lean' ? 2.2 : 1.25; else if (Math.hypot(c.rag.root.x - T.at[i].x, c.rag.root.z - T.at[i].z) > 0.45) c.goTo(T.at[i].x, T.at[i].z, 0.9 + 0.12 * i); else if (c.state === 'walk') { c.state = 'idle'; c.stateT = 0; c.path = null; c.curSp = 0; } });
     this.on.push(T); this.last = d.who.slice(); return true; }
 
   // (the developer panel: a step back from where they'll stand, so they walk up to each other)
