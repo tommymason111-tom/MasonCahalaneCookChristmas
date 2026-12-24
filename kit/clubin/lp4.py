@@ -1,0 +1,22 @@
+B='/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/t/club/'
+p=B+'tools/park/clubin_left.py'; s=open(p).read()
+def r(a,b,n=1):
+    global s
+    assert s.count(a)==n,(s.count(a),a[:90]); s=s.replace(a,b)
+r("    h.wear('plaster', (20, 21, 24), .5)      # (the doors: thin dark frames, long steel handles by the middle)\n","    h.group = 'work'; h.wear('plaster', (20, 21, 24), .5)      # (the doors: thin dark frames, long steel handles by the middle. 'work': what someone making a drink picks up or opens, in a piece of its own, so the game can put working ones in its place)\n")
+r("(s * .033, 1.3, .052), (s * .033, 1.32, .03)], .0075, 5 if far else 8)","(s * .033, 1.3, .052), (s * .033, 1.32, .03)], .0075, 5 if far else 8)\n    h.group = 'back'")
+r("        h.wear('plaster', S, .8, METAL)\n        with h.at(.05, .11, .02, ry=.7, rx=-.5):","        h.group = 'work'; h.wear('plaster', S, .8, METAL)\n        with h.at(.05, .11, .02, ry=.7, rx=-.5):")
+r("h.tube([(0, 0, 0), (0, .012, .05), (0, .012, .11)], .007, 6)\n","h.tube([(0, 0, 0), (0, .012, .05), (0, .012, .11)], .007, 6)\n")
+r("    with h.at(1.6, y, -7.72):      # the cock","    h.group = 'back'\n    with h.at(1.6, y, -7.72):      # the cock")
+r("        h.wear('plaster', (206, 208, 212), .92, METAL); n = 8 if far else 18\n","        h.group = 'work'; h.wear('plaster', (206, 208, 212), .92, METAL); n = 8 if far else 18\n")
+r("    with h.at(2.12, y, -7.74, ry=-.08):","    h.group = 'back'\n    with h.at(2.12, y, -7.74, ry=-.08):")
+open(p,'w').write(s)
+p=B+'tools/park/clubin_pack.py'; s=open(p).read()
+r("'south', 'pool', 'under']","'south', 'pool', 'work', 'under']"); r("('bar', 'back', 'under')","('bar', 'back', 'work', 'under')")
+open(p,'w').write(s)
+p=B+'js/levels/clubin.js'; s=open(p).read()
+r("if (q.near) q.near.visible = f === 0; if (q.far) q.far.visible = f === 1; }\n  }","if (q.near) q.near.visible = f === 0 && !q.off; if (q.far) q.far.visible = f === 1 && !q.off; }\n  }\n  // what someone making a drink picks up or opens (the tall fridge's doors, the blender, the shaker and what's with it, the ice scoop): work(false) takes it away while there are working ones in its place\n  work(on = true) { this.idle = !on; for (const q of this.pieces) if (q.off !== undefined) { q.off = !on; q.lv = -1; } }")
+r("k === 'pool' ? 5.5 :","k === 'pool' ? 5.5 : k === 'work' ? 6 :")
+r("q.fine = k === 'room'","if (k === 'work') q.off = !!this.idle; q.fine = k === 'room'")
+r("//   solids()                     the same","//   work(on)                     shows or hides what a drink's made with (the fridge's doors, the blender, the shaker, the scoop): someone else has working ones\n//   solids()                     the same")
+open(p,'w').write(s)

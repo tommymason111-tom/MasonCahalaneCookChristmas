@@ -1,0 +1,128 @@
+// THE FAMILY IN THE GETAWAY CAR (the dream). They've plenty to say about it, they come out to it in their own time, or you can go and fetch them
+// (grab hold and drag: near the car's near enough), and all eight of them go in one little car: Nan in the front, three across the back, and the rest on top.
+//
+//   gather(car)    they've seen what you've turned up in: one after another, a word about it, and off to the car
+//   update(dt, car)  each picture: walking, getting in, and everybody in it going where it goes
+//   aboard, all    how many are in, and how many there are to get
+//   tell(k)        a couple of them say something: 'ride', 'police', 'ramp', 'air', 'land'
+//   party(place)   out they all get, and dance: place(i, how many) says where
+//   stop()         everyone's back to how they were
+//
+// HOW THEY'RE SAT: a person in the game's a body stood on the ground, and nothing about it likes going at forty miles an hour up a ramp. So whoever's in the car is really
+// sat quite still, in an ordinary seat, inside a home nobody can get into, and it's only the picture of them that's put in the car: turned, tipped, laid across somebody's lap. They
+// talk, blink and look about as ever. (The beach is a long way off their map as well: there they're really dancing in Nan's front room.) Where they say things from goes with the picture (headPos), so the words and the voice come out of the car.
+import * as THREE from 'three';
+import { fxBus } from '../../audio.js';
+import PARK from '../../levels/parkroads.js';
+
+const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), rnd = (a, b) => a + Math.random() * (b - a), pick = (L) => L[Math.floor(Math.random() * L.length)], clamp = THREE.MathUtils.clamp;
+const _v = V(), _a = V(), _m = new THREE.Matrix4(), _n = new THREE.Matrix4(), _q = new THREE.Quaternion(), SEAT = 0.42, HIP = 0.53;
+const turn = (y, x = 0, z = 0) => new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z, 'YXZ')), laid = (s) => new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(V(0, 0, s), V(s, 0.10, 0).normalize(), V(-0.10 * s, 1, 0).normalize()));      // (laid: on their back, their head to one side: s 1 the left, -1 the right)
+// where: their hips, in the car (x to its left, y up, z ahead), and which way up they are. top: how near the roof their head may come
+const FRONT = { at: [0.365, 0.60, -0.36], q: turn(0, -0.10), top: 1.40 }, BACK = [[0.41, 0.60, -1.12], [-0.41, 0.60, -1.12], [0, 0.63, -1.10]].map((at, i) => ({ at, q: turn([-0.12, 0.12, 0][i], -0.12), top: 1.36 }));
+const PILE = [{ at: [0.02, 0.66, -0.70], q: turn(0.25, 0.16), top: 1.33, k: 'wedge' }, { at: [0.16, 0.86, -0.90], lie: -1, k: 'lap' }, { at: [-0.24, 0.62, -1.62], q: turn(Math.PI / 2, -0.05), top: 1.28, k: 'boot' }, { at: [-0.12, 0.93, -1.34], lie: 1, k: 'top' }];
+
+// what they say. see: you've pulled up in it. off: on their way. in: getting in. on top: getting in on top of somebody. drag: you've got hold of them. ride, police, ramp, air, land
+const SAY = {
+  joan: { see: ["Ooh, is that a new car? Isn't it lovely!", "Whose car's that, darling? It's very nice."], off: ["Hold on, I'll just get my bag!", "Coming, my darling! Shall I bring the chocolates?"], in: ["Ooh, comfy! I'll sit in the front, I get to do the music.", "Budge up! Has everybody been to the toilet?"], ride: ["Isn't this lovely, all of us out together!", "Anyone want a Roses? I've got the tin on my lap.", "Ooh, that's Jean's house! Wave, everybody!"], police: ["What nice police officers. They're waving at us!", "Go a bit faster, my darling, they're ever so keen."], ramp: ["Ooh, what's that big thing? Is it a slide?"], air: ["WHEEEEEE!", "Ooh, I can see Sandy Bay from up here!"], land: ["AGAIN! AGAIN!", "Best Christmas ever, that was!"] },
+  karen: { see: ["That is NOT our car.", "Oh my God. What have you DONE?"], off: ["Let me just turn the oven off!", "Shoes! Everyone get your shoes on!"], in: ["Has anyone hoovered in here? EVER?", "There's crumbs in this car. CRUMBS."], ride: ["I'm wiping this dashboard down whether you like it or not.", "Whose elbow is that?"], police: ["Drive! I am NOT being on the news in this top!"], ramp: ["No. No no no. NO."], air: ["MY HAIR!", "I'VE LEFT THE IRON ON!"], land: ["Right. Who's got a dustpan?", "There's sand in EVERYTHING."] },
+  paul: { see: ["What did that cost you? Nothing? BARGAIN.", "Nice motor! What's it do to the gallon?"], off: ["I'll bring the toolbox, just in case.", "Hang on, is there a queue? I love a deal."], in: ["I could've fixed that window for a fiver.", "Free lift? Don't mind if I do."], ride: ["Next left's cheaper on petrol.", "Is that rattle normal? I've got a bit of tape."], police: ["Tell them it was in the sale!"], ramp: ["That's never got planning permission."], air: ["NO REFUUUUNDS!", "THIS IS SAVING US A FORTUNE!"], land: ["That suspension'll buff out.", "And not a penny spent!"] },
+  lisa: { see: ["Michael! MICHAEL! Come and look at this!", "I've only just sat down!"], off: ["All right, all right, I'm coming!", "If this makes me late for work…"], in: ["Unexpected item in the bagging area.", "Michael, that's my foot!"], ride: ["Clean-up on aisle EVERYWHERE.", "Is everybody's seatbelt on? What seatbelt? Exactly."], police: ["I've dealt with worse at the Christmas Eve tills."], ramp: ["Oh, you are JOKING."], air: ["AAAAAAGH, MICHAEL!", "I WANT TO SPEAK TO A MANAGER!"], land: ["I need a cup of tea.", "Is Teddy all right?!"] },
+  michael: { see: ["Special delivery! What've you got there?", "Now THAT'S what I call first class."], off: ["Wait for me! Shotgun!", "I'm coming, don't leave without the good-looking one!"], in: ["Room for a little one?", "Ooh, Lisa, isn't this cosy?"], ride: ["Return to sender! Return to sender!", "Beep beep! Coming through!"], police: ["I used to outrun dogs, this is nothing!"], ramp: ["AIR MAIL! It's AIR MAIL!"], air: ["AIR MAAAAAIL!", "WAHEEEEY!"], land: ["Delivered! Sign here, please!", "Signed, sealed, DELIVERED!"] },
+  tommy: { see: ["Is that… stolen? That is SO cool.", "Mate. MATE. What have you done?"], off: ["Say no more. Let's GO!", "Two seconds, I'm filming this!"], in: ["Tasha is never going to believe this.", "I called the front! …Fine."], ride: ["This is going straight in the group chat.", "Turbo! Pull the TURBO!"], police: ["They're right behind us! FLOOR IT!"], ramp: ["Oh, we are SO doing that."], air: ["OI OIIIIIIII!", "THIS IS CINEMAAAA!"], land: ["TEN OUT OF TEN!", "Someone tell me they filmed that!"] },
+  charli: { see: ["You know I work in insurance, right?", "I'm going to pretend I didn't see this."], off: ["I've been on worse transfers than this.", "Is this like a group trip? I love a group trip."], in: ["I am NOT signing anything.", "I once did nine hours on a bus like this. With a goat."], ride: ["This'll be a very long claim form.", "Technically, none of us are covered."], police: ["Your premium's going up as we speak!"], ramp: ["That's DEFINITELY not covered."], air: ["NOT COVERED! NOT COVERED!", "BEST TRIP EVERRRR!"], land: ["Five stars. Would travel again.", "I need a really long holiday."] },
+  sophie: { see: ["Oh my God, are we going OUT out?", "Is this our Uber?"], off: ["Let me just get my bag!", "Wait, I need to do my lippy!"], in: ["It's giving hen do.", "I've been in busier taxis. Just."], ride: ["Turn it up! This is my SONG!", "The girls are going to DIE when I tell them."], police: ["Is that one single? Asking for Nan."], ramp: ["Hold my drink. Actually, don't."], air: ["WOOOOOOOO!", "GIRLS' HOLIDAAAAY!"], land: ["Is that a BEACH BAR?", "Right, who's getting the drinks in?"] },
+  jimmy: { see: ["No way. This is literally the game.", "Three stars already? Respect."], off: ["Saving first. Always save first.", "Coming! Mind the door frame. Ow."], in: ["My knees are in my ears.", "I'll fold up. I'm used to it."], ride: ["On my PC this runs at 200 frames.", "The kids at school are going to love this."], police: ["Lose them, then hide. That's how it works in the games!"], ramp: ["That's the final mission!"], air: ["ACHIEVEMENT UNLOOOOCKED!", "I CAN'T EVEN SIT UPPPP!"], land: ["GG. Good game, everyone.", "New high score!"] },
+};
+const TOP = ["Sorry! Sorry! Was that your ear?", "Don't mind me, I'll go on top!", "Breathe IN, everyone!", "Whose knee is this?", "Is there a seat? No? Lap it is, then."], DRAG = ["All right, all right, I'm COMING!", "I can walk, you know!", "Oi! Mind the jumper!", "Is this how you treat your family?"], DRAG_NAN = ["Ooh, a lift! Thank you, my darling.", "You are strong, aren't you?"];
+
+const MOVES = { joan: ['shimmy', 'conduct', 'clap'], michael: ['shimmy', 'wave', 'clap'], jimmy: ['floss', 'shimmy'], sophie: ['shimmy', 'shimmy', 'clap'], charli: ['shimmy', 'clap'], tommy: ['floss', 'jabs', 'shimmy'], paul: ['clap', 'shimmy'], karen: ['clap', 'shimmy', 'laugh'], lisa: ['laugh', 'shimmy', 'clap'] };
+// a quiet spot for each of them: down the middle of a home that's well out of the way
+function spots() { const [x, z, ry, L] = PARK.homes[0], out = [], n = 9; for (let i = 0; i < n; i++) { const d = (i / (n - 1) - 0.5) * (L - 4); out.push([x + Math.cos(ry) * d, z - Math.sin(ry) * d]); } return out; }
+
+export class Riders {
+  constructor(d) { this.d = d; this.g = d.g; this.L = []; this.t = 0; this.car = null; this.on = false; this.sayT = 0; this.said = {}; this.spots = null; this.go = false; }
+  get all() { return this.L.length; }
+  get aboard() { let n = 0; for (const r of this.L) if (r.in) n++; return n; }
+  get life() { return this.g.life; }
+
+  // ---------------------------------------------------------------- the words: nobody says the same thing twice till they've said the lot
+  line(id, k) { const B = SAY[id] && SAY[id][k]; if (!B) return null; const u = this.said[id + k] || (this.said[id + k] = []); if (u.length >= B.length) u.length = 0; const left = B.filter(q => !u.includes(q)), q = pick(left); u.push(q); return q; }
+  speak(r, k, text = null) { const q = text || this.line(r.c.id, k); if (q) { r.c.speakT = 0; r.c.say(q, 5); this.sayT = this.t; } }
+  // (n of them, one after another)
+  tell(k, n = 2, gap = 1.1) { const L = this.L.filter(r => r.in || k === 'land').sort(() => Math.random() - 0.5).slice(0, n); (this.q || (this.q = [])).length = 0; L.forEach((r, i) => this.q.push({ r, k, t: this.t + i * gap })); }
+
+  // ---------------------------------------------------------------- fetching them
+  gather(car) {
+    if (this.on) return; this.on = true; this.spots = spots(); this.t = 0; this.q = []; const h = this.g.player.head;
+    // (whoever's nearest you first; Nan's never the last)
+    const L = this.g.cast.filter(c => c.rag && c.rag.mesh && SAY[c.id]).map(c => ({ c, d: Math.hypot(c.rag.root.x - h.x, c.rag.root.z - h.z) - (c.id === 'joan' ? 6 : 0) })).sort((a, b) => a.d - b.d);
+    this.L = L.map(({ c }, i) => ({ c, i, in: null, t0: 0.6 + i * 1.5, st: 'wait', x: 0, z: 0, askT: 0, stuck: 0, px: c.rag.root.x, pz: c.rag.root.z, was: { x: c.rag.root.x, z: c.rag.root.z, yaw: c.rag.yaw } })); void car;
+  }
+  // somewhere to stand by the car, their side of it: as near as they can get if it's not near enough (then they wait there, and wave)
+  door(car, r) {
+    const N = this.g.room.nav, C = car.C, P = r.c.rag.root; let best = null, bd = 1e9;
+    for (const sx of [-1, 1]) for (const lz of [-0.95, -0.1, 0.7]) { const p = car.local(sx * (C.W / 2 + 0.42), 0, lz + (r.i % 3 - 1) * 0.12, _v), k = N ? N.idx(p.x, p.z) : 0; if (N && (k < 0 || !N.free[k])) continue; const e = Math.hypot(p.x - P.x, p.z - P.z); if (e < bd) { bd = e; best = { x: p.x, z: p.z, near: true }; } }
+    if (best) return best; if (!N) return { x: car.x, z: car.z, near: false };
+    // (it's off their map: out to the front, spread along the pavement)
+    const x = clamp(car.x, -9, 14) + (r.i - 3.5) * 0.8, k = N.nearestFree(x, clamp(car.z, 7.4, 16)); if (k >= 0) { const p = N.center(k, new THREE.Vector2()); return { x: p.x, z: p.y, near: Math.hypot(p.x - car.x, p.y - car.z) < 2.6 }; } return { x: 0, z: 7.5, near: false };
+  }
+  // how far somebody is from its sides
+  gap(car, x, z) { const s = Math.sin(car.ry), c = Math.cos(car.ry), dx = x - car.x, dz = z - car.z; return Math.hypot(Math.max(0, Math.abs(dx * c - dz * s) - car.C.W / 2), Math.max(0, Math.abs(dx * s + dz * c) - car.C.L / 2)); }
+  held(c) { const p = this.g.player, k = this.g.carrier; return (k && k.who === c) || p.hands.some(h => h.heldWho === c); }
+  letGo(c) { const p = this.g.player, k = this.g.carrier; if (k && k.who === c) k.drop(); for (const h of p.hands) if (h.heldWho === c) p.releaseTommy(h); }
+  walk(r, car) {
+    const c = r.c, R = c.rag, x = R.root.x, z = R.root.z, still = Math.abs(car.v) < 1.5;
+    if (r.st === 'wait') { if (this.t < r.t0) return; r.st = 'come'; if (this.life) { this.life.habits.stop(c); this.life.release(c); } if (r.i < 5) this.speak(r, 'see'); r.askT = 0.9; return; }
+    const mine = this.held(c); if (mine) { if (!r.drag) { r.drag = true; this.speak(r, '', pick(c.id === 'joan' ? DRAG_NAN : DRAG)); } }
+    // (near enough: in. Dragged, thrown or on their own two feet)
+    const b = R.mode === 'ragdoll' ? R.parts.chest.body.position : R.root, near = this.gap(car, b.x, b.z); if (still && near < (mine || r.drag ? 0.95 : 0.62)) { this.letGo(c); this.board(r, car); return; }
+    if (mine || c.down || R.mode !== 'anim' || c.glide) { r.stuck = 0; return; }
+    if ((r.askT -= 0.25) > 0) return; r.askT = 0.75;
+    const far = Math.hypot(car.x - r.x, car.z - r.z) > 2.2 || c.state !== 'walk'; if (!far) return; const to = this.door(car, r); r.x = car.x; r.z = car.z;
+    if (Math.hypot(to.x - x, to.z - z) < 0.5) { if (to.near && still) { this.board(r, car); return; } c.faceYaw = Math.atan2(car.x - x, car.z - z); return; }      // (as near as they can get. And if that's right by it, that'll do)
+    c.state = 'idle'; c.seated = false; c.life = { k: 'none', until: (this.life ? this.life.t : 0) + 30 }; c.nextMove = 30; c.faceYaw = null; c.goTo(to.x, to.z, c.id === 'joan' || c.id === 'michael' ? 1.15 : 1.4 + (r.i % 3) * 0.12); if (!r.offed) { r.offed = true; if (r.i % 2 === 0 || r.i > 5) this.speak(r, 'off'); }
+    // (got nowhere for a while: out of the front door by themselves, if you're not looking)
+    if (Math.hypot(x - r.px, z - r.pz) < 0.35) { if ((r.stuck += 1) > 9 && !this.seen(x, z)) { r.stuck = 0; const k = this.g.room.nav ? this.g.room.nav.nearestFree(rnd(-1.5, 1.5), 7.2) : -1; if (k >= 0) { const p = this.g.room.nav.center(k, new THREE.Vector2()); this.g.onFeet(c, p.x, p.y, 0); } } } else { r.stuck = 0; r.px = x; r.pz = z; }
+  }
+  seen(x, z) { const p = this.g.player, dx = x - p.head.x, dz = z - p.head.z, d = Math.hypot(dx, dz) || 1; if (d < 3) return true; if ((dx * p.fwd.x + dz * p.fwd.z) / d < 0.4) return false; const R = this.g.room; return !(R.indoors && R.indoors(x, z) && !R.indoors(p.head.x, p.head.z)); }
+
+  // ---------------------------------------------------------------- in they get
+  seat(r) { const taken = (s) => this.L.some(o => o.in === s), id = r.c.id, has = (q) => this.L.some(o => o.c.id === q && !o.in); if (id === 'joan' && !taken(FRONT)) return FRONT; if (!has('joan') && !taken(FRONT)) return FRONT; if (id === 'michael' && !taken(BACK[0])) return BACK[0]; for (const s of BACK) if (!taken(s) && !(s === BACK[0] && id !== 'michael' && has('michael'))) return s; for (const s of PILE) if (!taken(s)) return s; return BACK[0]; }
+  board(r, car) {
+    const c = r.c, s = this.seat(r), [x, z] = this.spots[r.i], R = c.rag; this.letGo(c); this.g.onFeet(c, x, z, 0); r.in = s; r.st = 'in'; this.car = car; r.at = [x, z];
+    c.active = false; c.seated = true; c.faceYaw = 0; c.nextMove = 1e9; c.life = { k: 'sit', seat: { x, z, yaw: 0, h: SEAT, who: c }, sat: true, go: 0, until: 1e12 }; c._seat = { x, z, info: { h: SEAT, table: 0, seat: null, front: 0 } };
+    r.tag = c.tag; if (c.tag) { c.tag.visible = false; c.tag = null; } this.away(c); R.drawnAt = new THREE.Vector3(); const base = Object.getPrototypeOf(c).headPos; c.headPos = (out) => base.call(c, out).applyMatrix4(R.group.matrix);
+    // (how tall they are sat down: so nobody's head's through the roof. Jimmy goes down in the seat till he fits)
+    const tall = (R.height || 1.7) * 0.50 + 0.03; r.low = s.lie ? 0 : Math.max(0, s.at[1] + tall - s.top); r.q = s.lie ? laid(s.lie) : s.q; r.bob = Math.random() * 9;
+    car.group.updateWorldMatrix(true, false); this.put(r, car); this.thunk();      // (where the car is now, not where it was last drawn: or they'd trail along behind it) this.speak(r, 'in', s.k && Math.random() < 0.55 ? pick(TOP) : null); if (this.onIn) this.onIn(this.aboard, this.all, c);
+  }
+  // from now on their picture's put where we say
+  away(c) { c.rag.group.matrixAutoUpdate = false; }
+  // the picture of them, where the car is. (They jiggle about a bit over the bumps, each in their own time)
+  put(r, car) { const s = r.in; if (s.dance) return; const G = r.c.rag.group, fy = this.g.room.floorAt ? this.g.room.floorAt(r.at[0], r.at[1]) || 0 : 0, k = Math.min(1, Math.abs(car.v) / 13), j = k * 0.008 * Math.sin(this.t * 17 + r.bob) + this.jolt * 0.05 * Math.sin(this.t * 31 + r.bob);
+    _m.compose(_a.set(s.at[0], s.at[1] - r.low + j, s.at[2]), r.q, _v.set(1, 1, 1)); _n.makeTranslation(-r.at[0], -(fy + HIP), -r.at[1]); G.matrix.multiplyMatrices(car.group.matrixWorld, _m).multiply(_n); G.matrixWorldNeedsUpdate = true; r.c.rag.drawnAt.set(car.x, (car.y || 0) + 1, car.z); }
+  thunk() { const B = fxBus(); if (!B) return; const { ctx, out, noise } = B, t = ctx.currentTime, n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); n.buffer = noise; f.type = 'lowpass'; f.frequency.value = 300; g.gain.setValueAtTime(0.45, t); g.gain.exponentialRampToValueAtTime(0.002, t + 0.16); n.connect(f); f.connect(g); g.connect(out); n.start(t); n.stop(t + 0.2); }
+  // changed cars: they all come with you
+  swap(car) { this.car = car; this.thunk(); }
+  bump(k = 1) { this.jolt = Math.max(this.jolt, k); }
+
+  update(dt, car) {
+    if (!this.on) return; this.t += dt; this.jolt = Math.max(0, (this.jolt || 0) - dt * 2.2); while (this.q.length && this.q[0].t <= this.t) { const { r, k } = this.q.shift(); this.speak(r, k); }
+    if (car && this.aboard && this.car !== car) this.swap(car); const C = this.car || car; this.tick = (this.tick || 0) + dt; const slow = this.tick >= 0.25; if (slow) this.tick -= 0.25;
+    if (this.dancing) this.dance(); if (C && C.group) C.group.updateWorldMatrix(true, false); for (const r of this.L) { if (r.in) this.put(r, C); else if (slow && this.go && car && r.st !== 'out') this.walk(r, car); }
+    // (chatter on the way)
+    if (this.quiet !== true && this.aboard >= 3 && this.t - this.sayT > 7) { const L = this.L.filter(r => r.in); this.speak(pick(L), this.d.lost || Math.random() < 0.6 ? 'ride' : 'police'); }
+  }
+
+  // ---------------------------------------------------------------- and out
+  out(r, x, z, yaw) { const c = r.c, R = c.rag; R.group.matrixAutoUpdate = true; R.group.matrix.identity(); R.group.position.set(0, 0, 0); R.group.rotation.set(0, 0, 0); R.group.scale.set(1, 1, 1); R.group.matrixWorldNeedsUpdate = true; R.drawnAt = null; delete c.headPos; if (c.habit && this.life) this.life.habits.stop(c); if (r.tag) { c.tag = r.tag; r.tag = null; } c._seat = null; r.in = null; r.st = 'out'; this.g.onFeet(c, x, z, yaw); }
+  // out on the sand, spread about, and dancing. place(i, n): where
+  party(place) { const L = this.L.filter(r => r.in), y = (x, z) => this.g.room.park ? this.g.room.park.ground(x, z) : 0; L.forEach((r, i) => { const p = place(i, L.length), c = r.c, tag = r.tag; r.tag = null; this.out(r, r.was.x, r.was.z, 0); r.tag = tag; const G = c.rag.group, fy = this.g.room.floorAt ? this.g.room.floorAt(r.was.x, r.was.z) || 0 : 0; this.away(c); r.in = { dance: true }; r.st = 'in'; r.dance = p; r.danceT = this.t + i * 0.35; c.active = false; c.nextMove = 1e9; c.faceYaw = 0; c.habitT = 1e9; c.life = { k: 'none', until: 1e12 };
+      _m.compose(_a.set(p.x, y(p.x, p.z), p.z), turn(p.yaw), _v.set(1, 1, 1)); G.matrix.copy(_m).multiply(_n.makeTranslation(-r.was.x, -fy, -r.was.z)); G.matrixWorldNeedsUpdate = true; c.rag.drawnAt = new THREE.Vector3(p.x, 1, p.z); const base = Object.getPrototypeOf(c).headPos; c.headPos = (out) => base.call(c, out).applyMatrix4(G.matrix); }); this.dancing = true; this.tell('land', 3, 1.3); }
+  // one move after another, everybody with their own favourites
+  dance() { const H = this.life && this.life.habits; if (!H) return; for (const r of this.L) { const c = r.c; if (!r.dance || c.habit || this.t < r.danceT || c.down) continue; r.danceT = this.t + 0.15 + Math.random() * 0.5; const L = MOVES[c.id] || ['shimmy', 'clap']; H.start(c, L[r.n = ((r.n ?? r.i) + 1) % L.length]); c.habitT = 1e9; } }
+  // everybody back where they were at Nan's
+  home() { for (const r of this.L) { if (r.in) this.out(r, r.was.x, r.was.z, r.was.yaw); else this.g.onFeet(r.c, r.was.x, r.was.z, r.was.yaw); } this.stop(); }
+  stop() { for (const r of this.L) { if (r.in) this.out(r, r.was.x, r.was.z, r.was.yaw); r.c.active = true; r.c.habitT = 3 + Math.random() * 6; r.c.nextMove = 2 + Math.random() * 3; } this.L = []; this.on = this.go = this.dancing = false; this.car = null; this.q = []; this.quiet = false; this.jolt = 0; }
+}

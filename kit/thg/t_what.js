@@ -1,0 +1,8 @@
+// what's being drawn of the park from a few places, by name: draws and triangles
+const kit = require('../floorw/kit2.js');
+module.exports = async (o) => { const { log, args } = o, pg = await kit.open({ ...o, place: 'sandybay' });
+  const r = await pg.evaluate(async () => { const T = XM.THREE, R = XM.room, P = R.park, cam = new T.PerspectiveCamera(95, 1, 0.05, 1100), out = {}; const roots = []; XM.scene.traverse(q => { if (q.userData && q.userData.park) roots.push(q); }); out.found = roots.length;
+    for (const [n, x, z] of [['lawn', (R.zones.lawn.x0 + R.zones.lawn.x1) / 2, (R.zones.lawn.z0 + R.zones.lawn.z1) / 2], ['green', (R.zones.green.x0 + R.zones.green.x1) / 2, (R.zones.green.z0 + R.zones.green.z1) / 2]]) { const S = {}; for (let k = 0; k < 4; k++) { cam.position.set(x, 1.6, z); cam.rotation.set(0, k * Math.PI / 2, 0); cam.updateMatrixWorld(true); if (P) { const f = new T.Vector3(); cam.getWorldDirection(f); P.look(x, z, f.x, f.z, false); } const L = []; XM.scene.traverseVisible(q => { if (q.isMesh && q.userData.park) L.push(q); });
+        for (const q of L) { const g = q.geometry, c = Array.isArray(q.material) ? g.groups.reduce((a, b) => a + b.count, 0) / 3 : Math.min(g.drawRange.count, g.index ? g.index.count : g.attributes.position.count) / 3 * (q.isInstancedMesh ? q.count : 1); const nme = (q.name || '?').replace(/ -?\d.*$/, ''); (S[nme] = S[nme] || [0, 0]); S[nme][0] += 0.25 * (Array.isArray(q.material) ? g.groups.length : 1); S[nme][1] += c / 4; } }
+      out[n] = Object.entries(S).sort((a, b) => b[1][1] - a[1][1]).slice(0, 26).map(([a, b]) => a + ' ' + b[0].toFixed(1) + '/' + Math.round(b[1] / 100) / 10 + 'k').join(', '); }
+    return out; }); log(JSON.stringify(r, null, 1)); };

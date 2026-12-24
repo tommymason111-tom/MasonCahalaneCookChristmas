@@ -1,0 +1,9 @@
+// G.shot, G.by: pictures on one sheet
+module.exports = async (pg, cols = 3, rows = 4) => {
+  await pg.evaluate(([COLS, ROWS]) => { const X = XM, T = X.THREE, D = X.driving, P = X.room.park, G = CR, W = 640, H = 400; window.__draw && (__draw.on = true); const cv = document.createElement('canvas'); cv.width = W * COLS; cv.height = H * ROWS; const g = cv.getContext('2d'); let n = 0; G.cv = cv;
+    G.shot = (text, px, py, pz, lx, ly, lz, fov = 60) => { let c; if (px === 'eye') { c = X.camera || X.player.camera; X.player.rig.updateMatrixWorld(true); c.updateMatrixWorld(true); const k = new T.PerspectiveCamera(70, W / H, 0.05, 900); c.getWorldPosition(k.position); c.getWorldQuaternion(k.quaternion); k.updateMatrixWorld(true); c = k; } else { c = new T.PerspectiveCamera(fov, W / H, 0.05, 900); c.position.set(px, py, pz); c.lookAt(lx, ly, lz); c.updateMatrixWorld(true); } if (P) { P.dirty = true; P.update(0.001, c); } if (D.now) D.now.near(0); X.renderer.setRenderTarget(null); X.renderer.setSize(W, H, false); X.renderer.render(X.scene, c); g.drawImage(X.renderer.domElement, (n % COLS) * W, Math.floor(n / COLS) * H, W, H); g.fillStyle = '#000a'; g.fillRect((n % COLS) * W, Math.floor(n / COLS) * H, 8 + text.length * 9, 24); g.fillStyle = '#fff'; g.font = '16px Arial'; g.fillText(text, (n % COLS) * W + 5, Math.floor(n / COLS) * H + 17); n++; };
+    // a camera by a car: out to its side/front in its own frame
+    G.by = (text, m, u, y, v, tu = 0, ty = 0.7, tv = 0, fov) => { const s = Math.sin(m.ry), c = Math.cos(m.ry), at = (a, b) => [m.x + a * c + b * s, m.z - a * s + b * c], p = at(u, v), q = at(tu, tv), h = m.y || 0; G.shot(text, p[0], h + y, p[1], q[0], h + ty, q[1], fov); };
+    G.settle = (k = 12) => { for (let i = 0; i < k; i++) D.crash.update(1 / 60); };
+  }, [cols, rows]);
+};
