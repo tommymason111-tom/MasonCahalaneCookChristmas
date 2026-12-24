@@ -1,0 +1,7 @@
+mx-pc-sandybay-4 52s in; surprises sugar party globe wardrobe telly cheats suitcase selfie statues scooter plug
+mx-pc-sandybay-4 53s == mid:beach {"did":{"beach":"there"},"bad":[],"on":["suitcase"]}
+mx-pc-sandybay-4 53s == mid:wood {"did":{"wood":true},"bad":[],"on":[]}
+mx-pc-sandybay-4 54s == mid:party+selfie {"did":{"party":true,"selfie":false},"bad":[],"on":["party"]}
+mx-pc-sandybay-4 57s == mid:sugar+moon+bounce+big {"did":{"sugar":1,"moon":"-","bounce":"-","big":"-"},"bad":[],"on":["sugar","cheat moon","cheat bounce","cheat big"]}
+mx-pc-sandybay-4 58s == mid:telly+globe+party {"did":{"telly":0,"globe":"-","party":true},"bad":[],"on":["globe","party"]}
+mx-pc-sandybay-4 58s no errors
