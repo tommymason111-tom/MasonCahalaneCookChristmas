@@ -4,3 +4,4 @@ ck-R375 44s 375x667 big one tapped {"to":"Nan's house"}
 ck-R375 44s 375x667 GET OUT tapped {"out":true,"tag":false,"over":{"bad":[],"at":["stick 12,509 130x130","btn-sit 251,419 100x44","btn-grab 175,561 84x84","btn-jump 185,485 64x64","btn-sprint 26,423 100x44","btn-zoom 251,473 100x44"]}}
 ck-R375 76s ready true cops true in 30829 ms
 ck-R375 76s 375x667 sat in it {"over":{"bad":[],"at":["stick 12,509 130x130","btn-sit 161,531 96x96","satnav 10,12 155x48","glovebox 12,361 78x52","SATNAV 4,209 149x136","WHEEL 89,352 196x210"]}}
+ck-R375 86s 375x667 off you go {"phase":"on","stage":"go","to":"Nan's house","tag":"chase","over":{"bad":["hud-toast+SATNAV"],"at":["stick 12,509 130x130","btn-sit 161,531 96x96","btn-eat 265,531 96x96","satnav 10,12 132x48","glovebox 12,361 78x52","dream-stars 12,68 222x35","hud-obj 12,109 291x49","hud-toast 16,167 343x62","SATNAV 4,209 149x136","WHEEL 89,352 196x210"]}}
