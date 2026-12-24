@@ -1,0 +1,9 @@
+XFD 13s in
+XFD 19s extras 1
+XFD 19s == dig
+XFD 19s {"area":{"x0":6.072,"x1":9.174000000000001,"z0":-10.846,"z1":-4.9719999999999995},"wait":78,"left":14,"mode":"follow","spots":[[7,-6.3],[7,-6],[7.6,-6.1]]}
+XFD 26s {"st":[[0,"go/sniff",14.8],[7.8,"look/sniff",8.5],[0,"look/stand",8.5],[0,"go/stand",8.5],[1.2,"go/sniff",7.3],[10.7,"sniff/sniff",0.4],[12,"dig/sniff",0.3]],"started":["go","dig",["🐾 | Teddy's onto something! | Follow his nose..."]],"waits":7.8,"dug":12,"far":7.3,"end":"dig","H":[7.28,0,-9.41]}
+XFD 28s {"t":1.4,"name":"Welly boots","told":["🥾 | A pair of wellies! | Somebody got VERY stuck"],"top":0.69,"fromTeddy":0.3,"land":[2.1,0],"still":true,"after":[null,"follow",143,false]}
+XFD 28s {"names":["Egg timer 0.14","Squeaky pudding 0.14","Jar of nails 0.13","Dinosaur bone 0.68","Pirate's treasure 0.37","Old phone 0.16","Toaster 0.31","Welly boots 0.38","Present 0.42","Lipstick 0.10","Game controller 0.17","Screwdriver 0.25","Football 0.25","Enormous sprout 0.13"],"rest":[0,0,0,-0.002,0.002,0.007,0,-0.002,0,0,0,0.017,-0.001,-0.001],"n":14,"fly":0}
+XFD 36s {"clear":{"found":0,"list":15,"had":15,"n":[90,90],"held":false,"hole":false,"scene":16,"mode":"follow","st":null},"go":"go","how":[6.3],"dig":["dig",true],"mid":[null,false,"follow",false,0],"go2":"go","taken":[null,"follow",false],"go3":"go","never":[28,null,"follow"]}
+XFD 36s PROBLEMS 2 warning sharper: strips could not be checked
