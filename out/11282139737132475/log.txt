@@ -147,3 +147,27 @@ ui2-no 81s SAYS SIM TypeError: this.away.home is not a function
     at onAnimationFrame (https://cdn.jsdelivr.net/npm/three@0.170.0/build/th
 ui2-no 83s dream:guns:stars:toast:hint stolen guns 6 cls ready flat playing ui-grabmode ui-noeat ui-nothrow ui-gun ui-guns ui-guns2
 ui2-no 84s   390x844 hud-pause hud-toast stick btn-sprint btn-zoom btn-sit btn-jump hint btn-fire btn-swap btn-away satnav glovebox
+ui2-no 102s   375x667 hud-pause hud-toast stick btn-sprint btn-zoom btn-sit btn-jump hint btn-fire btn-swap btn-away satnav glovebox
+ui2-no 102s     OVER: btn-sit* x glovebox* 66x14 [251,419,351,463] [285,381,363,433] ; btn-away* x glovebox* 66x32 [251,369,351,413] [285,381,363,433]
+ui2-no 104s   667x375 hud-pause hud-toast stick btn-sprint btn-zoom btn-sit btn-jump hint btn-fire btn-swap btn-away satnav glovebox
+ui2-no 104s     OVER: btn-sprint* x glovebox* 100x44 [166,303,266,347] [166,303,266,347]
+ui2-no 105s   844x390 hud-pause hud-toast stick btn-sprint btn-zoom btn-sit btn-jump hint btn-fire btn-swap btn-away satnav glovebox
+ui2-no 105s     OVER: btn-sprint* x glovebox* 100x44 [166,318,266,362] [166,318,266,362]
+ui2-no 107s FAILED page.evaluate: Execution context was destroyed, most likely because of a navigation.
+ui2-no 107s PROBLEMS 114 warning sharper: strips could not be checked
+   error SIM TypeError: this.away.home is not a function
+    at Extras.clear (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:63:38)
+    at Extras.update (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:
+   error SIM TypeError: this.away.update is not a function
+    at Extras.update (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:46:30)
+    at frame (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:953:36)
+    at
+   error SIM TypeError: this.away.home is not a function
+    at Extras.clear (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:63:38)
+    at d.start (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:56:208
+   dream:guns:stars:toast:hint 375x667 2 over
+   dream:guns:stars:toast:hint 667x375 1 over
+   dream:guns:stars:toast:hint 844x390 1 over
+   warning restart TypeError: this.away.home is not a function
+    at Extras.clear (http://localhost:39211/js/xmas/extras/extras.js?v=7fa968ccea:63:38)
+    at restartInPlace (http://localhost:39211/js/xmas/main.js?v=dbc1bc9add:716:
