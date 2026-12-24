@@ -1,0 +1,7 @@
+p3 25s wall [["slid off",0,null],["slid off",0,null],["slid off",0,null],["slid off",0,null],["slid off",0,null],["slid off",0,null],["slid off",0,null],["slid off",0,null],["slid off",0,null],["slid off",0,null],["slid off",0,null]]
+p3 25s table [["stood 0.76",0,true],["stood 0.76",0,true],["stood 0.76",0,true],["stood 0.46",0,true],["stood 0.46",0,true],["stood 0.76",0,true],["stood 0.76",0,true],["stood 0.46",0,true]]
+p3 25s lounger [["slid off",8,null],["slid off",7,null],["slid off",8,null],["slid off",7,null],["slid off",7,null],["slid off",7,null],["slid off",8,null],["slid off",7,null]]
+p3 25s cafe table [["slid off",8,null],["slid off",8,null],["slid off",8,null],["slid off",8,null],["slid off",7,null],["slid off",8,null],["slid off",8,null],["slid off",8,null],["slid off",8,null],["slid off",8,null],["slid off",6,null],["slid off",8,null]]
+p3 25s on top worst {"side":0.058,"up":0.087,"at":["-255.3","59.4","0.00","0.00","-0.087"],"sat":["-254.53","58.56","0.32","0.00","wall 9"]}
+p3 25s finished on
+p3 25s no errors
