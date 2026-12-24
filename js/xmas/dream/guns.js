@@ -3,10 +3,12 @@
 // that; and nothing at all happens to the family, to Teddy, or to Nan's: a gun won't even stay out in her house.
 //
 //   always in your RIGHT hand, and the RIGHT trigger fires, whichever it is. Your left hand helps with the long ones when it's by them; the minigun needs it.
-//   On a phone FIRE, SWAP and PUT AWAY (show.js draws them) call trigger(), next() and away(); on a computer it's the mouse. In a car, only the ones for one hand
+//   On a phone FIRE, SWAP and PUT AWAY (show.js draws them) call trigger(), next() and away(); on a computer it's the mouse. In a car, all but the minigun: that needs both hands
+//   As soon as you've one you've all six: B (a headset), or SWAP or Q held down, opens the weapon wheel to choose from
 //
 //   guns_look.js  what they're like, and hands on them       guns_fx.js   flashes, streaks, puffs, bangs, shells     guns_sfx.js  every sound, made here
 //   guns_hits.js  what a shot comes up against               guns_lie.js  the ones lying about                      guns_keys.js  the mouse and keys, and the cross in the middle
+//   guns_true.js  what's really drawn there, and the holes    guns_aim.js  the line and the ring where it's pointing    guns_wheel.js  the weapon wheel
 //   give(id)  model(id)  shot(from, to)  fx.boom / puff / smoke / stars / sparks  pistol (a promise: model('pistol') works)      for steal.js and cops.js
 import * as THREE from 'three';
 import * as LOOK from './guns_look.js';
@@ -15,18 +17,21 @@ import { Sfx } from './guns_sfx.js';
 import { Hits } from './guns_hits.js';
 import { Lying } from './guns_lie.js';
 import { Keys } from './guns_keys.js';
+import { Aim, WIDE } from './guns_aim.js';
+import { Wheel, ORDER } from './guns_wheel.js';
+import { Alive } from './guns_alive.js';
 import { fist } from '../wheel.js';
 import { haptics } from '../../haptics.js';
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = THREE.MathUtils.clamp, ease = (k) => 1 - Math.pow(1 - clamp(k, 0, 1), 3), rnd = (a = 1, b = 0) => b + Math.random() * (a - b), UP = V(0, 1, 0), X = V(1, 0, 0);
 const TAG = { teddy: true, gun: true };      // (what a hand with a gun in it is holding, as far as the rest of the game's concerned: teddy: loose.js leaves it be; gun: player.js doesn't let go of it when a button comes up)
 // every: the least time between shots; held: how often it goes off with the trigger held; power: how much of a policeman one of them is; up, back: how it kicks; at: where it sits in the picture on a screen (from your eye: right, up, ahead), tall: the same on a phone held upright (a fourth number: how far it's turned in); aim, aimTall: aiming, if not just its sights under the cross (and how far its back end's dropped); zoom: aiming
 export const RULES = {
-  pistol: { every: 0.15, held: 0.27, power: 0.55, up: 0.17, back: 0.026, shake: 0.10, buzz: [0.55, 45], flash: 0.13, one: true, at: [0.135, -0.150, -0.43], zoom: 1.5 },
+  pistol: { every: 0.15, held: 0.27, power: 0.55, up: 0.17, back: 0.026, shake: 0.10, buzz: [0.55, 45], flash: 0.13, at: [0.135, -0.150, -0.43], zoom: 1.5 },
   shotgun: { every: 0.80, held: 0.80, power: 0.25, up: 0.20, back: 0.060, shake: 0.34, buzz: [1, 95], flash: 0.21, at: [0.140, -0.165, -0.30], zoom: 1.4 },
   ak: { every: 0.105, held: 0.105, power: 0.45, up: 0.045, back: 0.024, shake: 0.10, buzz: [0.6, 40], flash: 0.15, at: [0.135, -0.170, -0.29], aim: [0, -0.185, -0.42, 0.10], aimTall: [0, -0.225, -0.46, 0.17], zoom: 1.7 },
   rpg: { every: 1.45, held: 1.45, power: 2, up: 0.10, back: 0.070, shake: 0.40, buzz: [1, 160], flash: 0.26, at: [0.185, -0.190, -0.36], aim: [0.085, -0.190, -0.42, 0.08], aimTall: [0.075, -0.185, -0.40, 0.09], zoom: 1.4 },
   minigun: { every: 0.055, held: 0.055, power: 0.35, up: 0.016, back: 0.010, shake: 0.09, buzz: [0.55, 30], flash: 0.15, at: [0.220, -0.230, -0.42, 0.20], tall: [0.115, -0.200, -0.44, 0.42], zoom: 1.3 },
-  raygun: { every: 0.42, held: 0.42, power: 1, up: 0.13, back: 0.022, shake: 0.12, buzz: [0.7, 90], flash: 0.16, one: true, at: [0.135, -0.165, -0.40], zoom: 1.4 },
+  raygun: { every: 0.42, held: 0.42, power: 1, up: 0.13, back: 0.022, shake: 0.12, buzz: [0.7, 90], flash: 0.16, at: [0.135, -0.165, -0.40], zoom: 1.4 },
 };
 const buzz = (p) => { if (haptics.on) try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };      // (a phone's own: Android's, that is)
 const NEAR = 0.17, LET = 0.30, RANGE = 170;      // (how near its place on a long gun your left hand helps from, and how far off it lets go again)
@@ -38,7 +43,7 @@ export class Guns {
     this.pistol = new Promise((ok, no) => { this.gotPistol = ok; this.noPistol = no; }); this.pistol.catch(() => {});      // (the police's: once it's here model('pistol') works)
     this.kick = V(); this.kickV = V(); this.away_ = null; this.reset();
   }
-  reset() { this.trig = this.aiming = this.tapped = false; this.pull = 0; this.cool = 0; this.shots = 0; this.fresh = false; this.draw = 1; this.fly = 1; this.two = 0; this.left = false; this.ads = 0; this.w = 0; this.act = -1; this.racked = 0; this.kick.set(0, 0, 0); this.kickV.set(0, 0, 0); this.side = { left: null, right: null }; this.spot = null; this.stowed = false; this.hitT = 0; this.b5 = this.sy = true; this.tick = 0; this.on = null; this.lean = 0; this.tipY = 0; this.climb = 0; this.rumble = 0; this.said = this.said || {}; }
+  reset() { this.trig = this.aiming = this.tapped = false; this.pull = 0; this.cool = 0; this.shots = 0; this.fresh = false; this.draw = 1; this.fly = 1; this.two = 0; this.left = false; this.ads = 0; this.w = 0; this.act = -1; this.racked = 0; this.kick.set(0, 0, 0); this.kickV.set(0, 0, 0); this.side = { left: null, right: null }; this.spot = null; this.stowed = false; this.hitT = 0; this.b5 = this.sy = true; this.tick = 0; this.lean = 0; this.tipY = 0; this.climb = 0; this.rumble = 0; this.said = this.said || {}; }
   get p() { return this.d.g.player; }
   get xr() { return !this.p.flatMode; }
   get near() { return this.lying && this.live ? this.lying.near : null; }
@@ -52,10 +57,10 @@ export class Guns {
       this.sfx = new Sfx(() => this.ear()); const noise = this.sfx.ready(breathe); await LOOK.load(R, breathe); await LOOK.thin('pistol', 800); await LOOK.thin('pistol', 0); await breathe();
       const P = this.d.g.room.park; this.fx = new Fx(scene, { ground: (x, z) => P ? P.ground(x, z) : 0, sound: (n, p, v) => this.sfx.play(n, p, v * (n === 'boom' ? 1 : 0.5), 1, n === 'boom' ? 0.8 : 0.1) }); this.fx.felt = (p, s) => this.felt(p, s); this.gotPistol(); await breathe();
       this.G = {}; for (const id of LOOK.IDS) { const g = this.G[LOOK.outer(id)] = LOOK.make(LOOK.outer(id)); g.root.visible = false; await breathe(); }
-      this.hits = new Hits(this.d); this.lying = new Lying(this.d, this.fx); await this.lying.ready(breathe); this.rockets(); this.keys = new Keys(this); await noise; await breathe();
+      this.hits = new Hits(this.d); this.fx.then = () => this.hits.true.follow(this.fx); this.fx.scorch = (p, n, size) => { _ray.origin.copy(p).addScaledVector(n, 0.35); _ray.direction.copy(n).negate(); const A = this.hits.cast(_ray.origin, _ray.direction, n.y > 0.7 ? 2.8 : 1.3); if (A.on && !A.wheel && A.what !== 'car') this.hits.true.hole(this.fx, _to2.copy(A.point), _n2.copy(A.normal), A.on, size, 12, SOOT, 40); }; this.sight = new Aim(this); this.alive = new Alive(this); this.wheel = new Wheel(this); this.lying = new Lying(this.d, this.fx); await this.lying.ready(breathe); this.rockets(); this.keys = new Keys(this); await noise; await breathe(); if (this.xr) { this.wheel.make(); await breathe(); R.initTexture(this.wheel.tex); await breathe(); R.initTexture(this.wheel.tagT); } else this.wheel.paper(); await breathe();
       // (everything drawn once, out of sight, so nothing's made while you're playing)
       // (one kind of thing at a time and a picture or two between, none of it put in the scene: a dozen shaders at once is a stop)
-      const all = [this.fx.mesh, this.fx.shells], seen = new Set(), made = R.info.programs; for (const g of [this.lying.g, ...Object.values(this.G).map(G => G.root)]) g.traverse(o => { if (o.material) all.push(o); });
+      const all = [this.fx.mesh, this.fx.shells], seen = new Set(), made = R.info.programs; for (const g of [this.lying.g, ...Object.values(this.G).map(G => G.root), ...(this.wheel.g ? [this.wheel.g] : [])]) g.traverse(o => { if (o.material) all.push(o); });
       for (const o of all) { const k = [o.material].flat().map(m => m.uuid).join() + (o.isInstancedMesh ? 'i' : '') + Object.keys(o.geometry.attributes).join(); if (seen.has(k)) continue; seen.add(k); const n = made.length, q = Object.create(o); q.children = []; try { R.compile(q, this.d.o.camera, scene); } catch (e) { console.warn('guns', e); } if (made.length > n) await new Promise(r => setTimeout(r, 30)); if (this.dead) throw new Error('left'); }
       this.fx.clear();
     } catch (e) { this.noPistol(e); if (!this.dead) throw e; return; }
@@ -66,31 +71,35 @@ export class Guns {
 
   // ---------------------------------------------------------------- having them
   change() { if (this.onChange) try { this.onChange(); } catch (e) { console.warn('guns', e); } }
-  can(id) { return !this.driving || RULES[id].one; }      // (at the wheel: the ones for one hand)
-  give(id, h = null) { if (!RULES[id]) return; if (!this.isReady) { (this.want = this.want || []).push(id); return; } if (!this.have.includes(id)) this.have.push(id); if (this.can(id)) this.hold(id); else { this.away_ = id; this.change(); } }
+  can(id) { return !this.driving || id !== 'minigun'; }      // (at the wheel of a car: it needs both hands)
+  all() { if (this.have.length < ORDER.length) this.have = ORDER.slice(); }      // (one's as good as six)
+  give(id, h = null) { if (!RULES[id]) return; if (!this.isReady) { (this.want = this.want || []).push(id); return; } this.all(); if (this.can(id)) this.hold(id); else { this.away_ = id; this.change(); } }
   hold(id, from = null) {
     const p = this.p; if (this.holding === id) { this.sfx.play('take', null, 0.4); return; } if (this.holding) this.put(this.holding); this.empty(); const G = this.G[id]; G.rest(); G.root.visible = true; this.holding = this.last = id; this.trig = false; this.wait = true; this.pull = 0; this.cool = 0.22; this.shots = 0; this.act = -1; this.w = 0; this.draw = from ? 1 : 0; this.fly = from ? 0 : 1; if (!this.driving) this.away_ = null; if (from) { this.from = this.from || { p: V(), q: new THREE.Quaternion() }; this.from.p.copy(from.p); this.from.q.copy(from.q); }
-    this.aiming = false; this.kick.set(0, 0, 0); this.kickV.set(0, 0, 0); this.hello = 0.30; this.sfx.play('take', null, 0.55); const h = this.hand('right'); if (h && h.pulse) h.pulse(0.6, 70); this.fresh = true; this.change();
+    this.aiming = false; this.kick.set(0, 0, 0); this.kickV.set(0, 0, 0); this.hello = id === 'ak' ? 0.62 : 0.30; this.sight.fresh = true; this.sfx.play('take', null, 0.55); const h = this.hand('right'); if (h && h.pulse) h.pulse(0.6, 70); this.fresh = true; if (this.hintT === undefined) this.hintT = 6; this.change();
   }
   // (whatever was in that hand: put down first)
   empty() { const p = this.p, L = this.d.o.loose; if (this.xr) { const h = this.hand('right'); if (h && (h.held || h.heldPart || h.remoteGrab || (h.extra && !h.extra.gun))) { p.release(h, true); h.extra = null; } } else { if (p.flatHolder && p.flatHolder.held) p.flatDrop(); if (L && L.held) L.drop(); const T = this.d.g.teddy; if (T && T.play && T.play.holding && T.play.hold.flat && T.play.putDown) T.play.putDown(); } }
   put(id) { const G = this.G[id]; G.root.visible = false; G.root.removeFromParent(); this.sfx.spin(0); }
-  none() { if (!this.holding) return; this.put(this.holding); this.holding = null; this.trig = false; this.aim(false); this.free('right'); this.free('left'); this.left = false; this.two = 0; if (this.on) this.on = this.fx.free(this.on); this.change(); }
+  none() { if (!this.holding) return; this.put(this.holding); this.holding = null; this.trig = false; this.aim(false); this.free('right'); this.free('left'); this.left = false; this.two = 0; this.sight.none(); this.change(); }
   // put away, or out again
   away() { if (!this.live) return; if (this.holding) { this.last = this.holding; this.sfx.play('take', null, 0.3); this.none(); this.away_ = null; } else this.next(0); }
   next(d = 1) { if (!this.live || !this.have.length) return; if (this.stowed) { this.no(); return; } const L = this.have.filter(id => this.can(id)); if (!L.length) { this.say('two', "That one needs both hands: not while you're driving", 6); return; } let i = L.indexOf(this.holding); if (i < 0) { i = L.indexOf(this.last); if (i < 0) i = L.length - 1; } else i = (i + d + L.length) % L.length; if (L[i] !== this.holding) this.hold(L[i]); }
   pick(id) { if (this.live && this.have.includes(id) && id !== this.holding) { if (this.stowed) this.no(); else if (this.can(id)) this.hold(id); } }
+  // from the wheel: that one, or none
+  choose(id) { if (!this.live) return; if (this.stowed) { this.no(); return; } if (id === 'away') { if (this.holding) this.away(); } else if (id !== this.holding && this.can(id)) this.hold(id); }
+  buzz(ms) { buzz(ms); }
   no() { this.say('nan', "Not in Nan's house!", 5); }
-  say(k, text, every) { if (this.t - (this.said[k] ?? -99) < every) return; this.said[k] = this.t; const H = this.d.o.hud; if (H && H.toast) H.toast(text, 2.6); }
+  say(k, text, every) { if (this.said[k] !== undefined && this.t - this.said[k] < every) return; this.said[k] = this.t; const H = this.d.o.hud; if (H && H.toast) H.toast(text, 2.6); }
   aim(on) { on = !!on && !!this.holding && this.live && !this.xr; if (on === this.aiming) return; this.aiming = on; const Z = this.d.o.zoom; if (Z) Z.goal = on ? RULES[this.holding].zoom : 1; }
   trigger(on) { on = !!on && !!this.holding && this.live; if (on && !this.trig) this.fresh = true; this.trig = on; }
 
   // ---------------------------------------------------------------- what the rest of the game asks
   hand(side) { return this.p.hands.find(h => h.handedness === side && h.source) || null; }
-  busy(h) { return !!(this.holding && h && this.xr && (h.handedness === 'right' || this.left)); }
+  busy(h) { return !!(h && this.xr && ((this.holding && (h.handedness === 'right' || this.left)) || (h.handedness === 'right' && this.wheel && this.wheel.open))); }
   // (one of the ones lying about, pointed at)
   pointed(ray) { return this.lying && this.d.on && !this.stowed ? this.lying.at(ray.origin, ray.direction, this.driving ? 7 : 6) : null; }
-  grab(q) { const id = q.id; FROM.p.copy(q.p); FROM.q.setFromEuler(_eu.set(0, this.lying.t * 0.9 + q.ph, 0.16, 'YXZ')); const got = this.have.includes(id); this.lying.take(q); this.fx.ring(FROM.p, UP, 0.9, 0.3, 1, 0.9, 0.6, 0.6, true); if (!got) this.have.push(id); if (!this.can(id)) { this.sfx.play('take', null, 0.55); this.say('car', `${LOOK.NAMES[id]}: it's yours when you get out`, 4); this.change(); return; } if (this.holding === id) { this.sfx.play('take', null, 0.55); return; } this.hold(id, FROM); }
+  grab(q) { const id = q.id; FROM.p.copy(q.p); FROM.q.setFromEuler(_eu.set(0, this.lying.t * 0.9 + q.ph, 0.16, 'YXZ')); this.lying.take(q); this.fx.ring(FROM.p, UP, 0.9, 0.3, 1, 0.9, 0.6, 0.6, true); this.all(); if (!this.can(id)) { this.sfx.play('take', null, 0.55); this.say('car', `${LOOK.NAMES[id]}: it's yours when you get out`, 4); this.change(); return; } if (this.holding === id) { this.sfx.play('take', null, 0.55); return; } this.hold(id, FROM); }
   press(h, k) {
     if (!this.live || !this.xr || this.p.menuLock || !h) return false; const mine = this.busy(h) && h.handedness === 'right'; if (h.ctrl && !(mine && k === 'sel')) { const q = this.pointed(this.ray(h)); if (q) { this.grab(q); return true; } } if (mine) return true;
     if (h.handedness === 'left' && this.holding) { if (this.left) return true; if (this.near2(h) < NEAR + 0.05) { this.help(h); return true; } if (h.isHand && k === 'sel') { this.next(1); return true; } } return false;
@@ -109,23 +118,27 @@ export class Guns {
     if (!this.isReady) return; this.t += dt; const p = this.p, xr = this.xr, at = this.d.at, live = this.live, lock = p.menuLock || !live; this.tick++; if (this.cool > 0) this.cool -= dt; this.hitT = Math.max(0, this.hitT - dt); const car = this.driving;
     // indoors at Nan's, or at the wheel with a big one: it's put by, and comes out again after
     const inn = !!(this.d.g.room.indoors && !car && this.d.g.room.indoors(at.x, at.z)); if (inn !== this.stowed) { this.stowed = inn; if (inn && this.holding) { const id = this.holding; this.none(); this.away_ = id; this.no(); } } const hid = (inn && 'in') || (car ? 'car' : null);
+    if (this.hintT > 0 && this.holding && !lock && !this.wheel.open && (this.hintT -= dt) <= 0) { const h = xr && this.hand('right'); this.say('wheel', xr ? (h && h.isHand ? 'Pinch with your left hand to change guns' : 'Press B for the weapon wheel: all six guns are in it') : this.keys.mouse ? 'Hold Q for the weapon wheel: all six guns are in it' : 'Hold SWAP for the weapon wheel: all six guns are in it', 1e9); }
     if (this.holding && !this.can(this.holding)) { const id = this.holding; this.none(); const o = this.have.find(q => this.can(q)); if (o && live) this.hold(o); this.away_ = id; } if (this.away_ && !hid && live && !p.menuLock) { const id = this.away_; if (this.have.includes(id) && id !== this.holding) this.hold(id); this.away_ = null; }
-    const G = this.holding ? this.G[this.holding] : null, h = xr ? this.hand('right') : null, seen = !!G && !(xr && (!h || !h.tracked || p.menuLock));
-    if (G) { G.root.visible = seen; if (xr) this.pad(h, dt, lock); else if (lock) { this.trig = false; if (this.aiming) this.aim(false); } if (!live) this.trig = false; if (car) this.pedals(); }
+    if (this.isReady) this.wheel.update(dt, live && !p.menuLock && !this.stowed && xr !== this.wheel.flat && !(xr && !(this.hand('right') || {}).tracked)); const G = this.holding ? this.G[this.holding] : null, h = xr ? this.hand('right') : null, choosing = this.wheel.open && xr, seen = !!G && !(xr && (!h || !h.tracked || p.menuLock));
+    if (G) { G.root.visible = seen && !choosing; if (xr) this.pad(h, dt, lock); else if (lock) { this.trig = false; if (this.aiming) this.aim(false); } if (!live) this.trig = false; if (car) this.pedals(); }
     else if (xr) this.idle(h);
-    if (seen) { this.place(G, h, dt); this.fire(G, h, dt, lock); this.move(G, dt); this.grip(G, h, dt); } else { this.free('right'); this.free('left'); this.left = false; this.sfx.spin(0); this.w = 0; if (this.on) this.on = this.fx.free(this.on); }
+    if (seen) { this.place(G, h, dt); this.fire(G, h, dt, lock); this.move(G, dt); this.grip(G, h, dt); } else { this.free('right'); this.free('left'); this.left = false; this.sfx.spin(0); this.w = 0; this.sight.none(); this.sight.fresh = true; }
     // the ones lying about: which is pointed at
     if (this.d.on || this.d.phase === 'over') { if (this.d.on && (this.tick & 1)) { let hot = null; if (!lock) { if (xr) { for (const q of p.hands) if (q.tracked && q.ctrl) { hot = this.pointed(this.ray(q)); if (hot) break; } } else hot = this.pointed(this.middle()); } if (hot !== this.lying.hot) { this.lying.hot = hot; if (hot && xr) for (const q of p.hands) if (q.tracked && q.pulse && this.pointed(this.ray(q)) === hot) q.pulse(0.25, 20); } } this.lying.update(dt, at); }
-    this.fly3(dt); this.rumbles(dt); this.fx.carry.copy(car ? this.d.vel : ZERO); if (this.fx.shake > 0.01 && !xr) p.shake(this.fx.shake * 0.5 * Math.min(1, 14 / Math.max(1, this.fx.boomAt ? this.fx.boomAt.distanceTo(at) : 8))); this.fx.update(dt); this.keys.update(seen && !lock);
+    this.fx.carry.copy(car ? this.d.vel : ZERO); this.alive.update(dt, G, this.holding, seen && !choosing, G ? G.root.localToWorld(MUZ.copy(G.spec.muzzle)) : null); this.fly3(dt); this.rumbles(dt); if (this.fx.shake > 0.01 && !xr) p.shake(this.fx.shake * 0.5 * Math.min(1, 14 / Math.max(1, this.fx.boomAt ? this.fx.boomAt.distanceTo(at) : 8))); this.hits.true.tick(at); this.hits.true.update(dt, this.fx, at); this.fx.update(dt); this.keys.update(seen && !lock);
   }
-  // the headset's right hand: the trigger, B (away and out again), the stick up and down (swaps)
+  // the headset's right hand: the trigger, B (the weapon wheel), the stick up and down (the next one, and the one before)
   pad(h, dt, lock) {
-    const g = h && h.source && !h.isHand && h.source.gamepad, b = g && g.buttons; if (!h || !h.tracked || lock) { this.trig = false; this.pull = 0; this.b5 = this.sy = true; return; } const v = Math.max(b && b[0] ? Math.max(b[0].value || 0, b[0].pressed && !b[0].value ? 1 : 0) : 0, h.isHand && h.sel ? 1 : 0); this.pull = v;
+    const g = h && h.source && !h.isHand && h.source.gamepad, b = g && g.buttons; if (!h || !h.tracked || lock) { this.trig = false; this.pull = 0; this.wait = this.b5 = this.sy = true; return; } const v = Math.max(b && b[0] ? Math.max(b[0].value || 0, b[0].pressed && !b[0].value ? 1 : 0) : 0, h.isHand && h.sel ? 1 : 0);
+    if (this.round(h, b, v)) { this.trig = false; this.pull = 0; this.wait = this.sy = true; return; } this.pull = v;
     if (v > 0.42 && !this.trig) { if (!this.wait) this.trigger(true); } else if (v < 0.30) { this.trig = false; this.wait = false; }
-    if (!b) return; const five = !!(b[5] && b[5].pressed); if (five && !this.b5) { this.b5 = true; this.away(); return; } this.b5 = five; const ax = g.axes.length >= 4 ? g.axes[2] : g.axes[0] || 0, ay = g.axes.length >= 4 ? g.axes[3] : g.axes[1] || 0, y = Math.abs(ay) > 0.72 && Math.abs(ax) < 0.45 ? Math.sign(ay) : 0; if (y && !this.sy && !this.p.emoteLock) this.next(y < 0 ? 1 : -1); this.sy = !!y || (this.sy && Math.abs(ay) > 0.35);
+    if (!b) return; const ax = g.axes.length >= 4 ? g.axes[2] : g.axes[0] || 0, ay = g.axes.length >= 4 ? g.axes[3] : g.axes[1] || 0, y = Math.abs(ay) > 0.72 && Math.abs(ax) < 0.45 ? Math.sign(ay) : 0; if (y && !this.sy && !this.p.emoteLock) this.next(y < 0 ? 1 : -1); this.sy = !!y || (this.sy && Math.abs(ay) > 0.35);
   }
-  // (nothing in it, but B pressed: out it comes. The hand's not ours then, so it's watched for here)
-  idle(h) { const g = h && h.source && !h.isHand && h.source.gamepad, b = g && g.buttons, five = !!(b && b[5] && b[5].pressed); if (five && !this.b5 && !this.p.menuLock && this.live && this.have.length) this.away(); this.b5 = five; }
+  // B, and all that hand does while the wheel's open (true: it's the wheel's)
+  round(h, b, v) { const W = this.wheel, five = !!(b && b[5] && b[5].pressed), was = this.b5; this.b5 = five; if (W.open) { const a = h.source.gamepad.axes, i = a.length >= 4 ? 2 : 0; W.pad(h, v, five, a[i] || 0, a[i + 1] || 0, was); return true; } if (five && !was && this.live && !this.p.emoteLock && this.have.length) { if (this.stowed) this.no(); else { W.wait = true; W.show(h); return true; } } return false; }
+  // (nothing in it: B opens the wheel all the same. The hand's not ours then, so it's watched for here)
+  idle(h) { const g = h && h.source && !h.isHand && h.source.gamepad; if (!g || !h.tracked || this.p.menuLock) { this.b5 = true; return; } this.round(h, g.buttons, g.buttons[0] ? g.buttons[0].value || (g.buttons[0].pressed ? 1 : 0) : 0); }
   // MANUAL steering, with a gun out: the right trigger's the gun's, so the left stick's the pedals (drive.js does it). Said, once
   pedals() { const W = this.d.o.driving.wheel; if (this.xr && W && W.manual) this.say('pedals', 'Right trigger fires now: the left stick is go and stop', 600); }
 
@@ -142,11 +155,11 @@ export class Guns {
       const H = LOOK.HOLD[G.id].left, L = H && this.hand('left'), ok = L && L.tracked && !L.held && !L.heldPart && !L.door && (!L.extra || L.extra.gun) && !this.driving; if (!ok && this.left) this.free('left'), this.left = false;
       if (ok) { root.position.copy(_a); root.quaternion.copy(_q); root.scale.setScalar(1); root.updateMatrixWorld(true); if (L.isHand) _f.copy(L.palm); else fist(L, _f); _e.copy(H.at).applyMatrix4(root.matrixWorld); const d = _f.distanceTo(_e); _b.copy(H.at).applyQuaternion(_q).normalize(); _c.subVectors(_f, _a); const far = _c.length(); _c.normalize(); if (!this.left) { if (d < NEAR) this.help(L); } else if (_b.dot(_c) < 0.62 || far > H.at.length() + LET || far < 0.08) { this.left = false; this.free('left'); } if (this.left) L.extra = TAG; }
       this.two += ((this.left ? 1 : 0) - this.two) * Math.min(1, dt * 14); if (this.two > 0.01 && ok) { _q2.setFromUnitVectors(_b, _c); _q3.identity().slerp(_q2, this.two); _q.premultiply(_q3); }
-      this.aimQ = (this.aimQ || new THREE.Quaternion()).copy(_q); root.quaternion.copy(_q).multiply(_q2.setFromAxisAngle(X, K.y * (this.left ? 0.6 : 1))); root.position.copy(_a).add(_c.set(0, 0, K.z).applyQuaternion(_q)); root.scale.setScalar(1);
+      this.sight.steady(_q, dt, this.holding); (this.aimP = this.aimP || V()).copy(_a); this.aimQ = (this.aimQ || new THREE.Quaternion()).copy(_q); root.quaternion.copy(_q).multiply(_q2.setFromAxisAngle(X, K.y * (this.left ? 0.6 : 1))); root.position.copy(_a).add(_c.set(0, 0, K.z).applyQuaternion(_q)); root.scale.setScalar(1);
       if (this.fly < 1) { const k = ease(this.fly); root.position.lerpVectors(this.from.p, root.position, k); root.quaternion.slerpQuaternions(this.from.q, root.quaternion, k); }
     } else {
       const c = p.camera; if (root.parent !== c) c.add(root); if (this.climb > 0 && !(this.trig && this.since < 0.2)) { const u = Math.min(this.climb, dt * 0.16); this.climb -= u; p.flatPitch -= u; }      // (it climbs as it fires, and comes back down)
-      this.left = !!LOOK.HOLD[G.id].left; this.two = this.left ? 1 : 0; this.ads += ((this.aiming ? 1 : 0) - this.ads) * Math.min(1, dt * 11); const tall = c.aspect < 1, up = tall ? R.tall : null, A = up || R.at, S = G.spec, z = A[2] - (tall && !up ? 0.05 : 0), hw = -z * Math.tan(c.fov * Math.PI / 360) * c.aspect;
+      this.left = !!LOOK.HOLD[G.id].left && !this.driving; this.two = this.left ? 1 : 0; this.ads += ((this.aiming ? 1 : 0) - this.ads) * Math.min(1, dt * 11); const tall = c.aspect < 1, up = tall ? R.tall : null, A = up || R.at, S = G.spec, z = A[2] - (tall && !up ? 0.05 : 0), hw = -z * Math.tan(c.fov * Math.PI / 360) * c.aspect;
       // where it's held: down on the right, further in on a narrow screen; aiming, up in the middle with its sights under the cross
       const x = up ? A[0] : Math.min(A[0], Math.max(0.055, hw * 0.62)), y = A[1] * (tall && !up ? 0.80 : 1), M = (tall && R.aimTall) || R.aim, mv = Math.min(1, (this.driving ? 0 : Math.hypot(this.d.vel.x, this.d.vel.z)) / 3); this.step = (this.step || 0) + dt * (5 + 4 * mv) * (mv > 0.05 ? 1 : 0); this.lean += ((p.lagY || 0) - this.lean) * Math.min(1, dt * 12); this.tipY += ((p.lagP || 0) - this.tipY) * Math.min(1, dt * 12); const soft = 1 - this.ads * 0.8;
       _a.set(x + (Math.sin(this.step) * 0.010 * mv + this.lean * 0.006) * soft, y + (Math.sin(this.t * 1.9) * 0.0022 + Math.abs(Math.cos(this.step)) * 0.010 * mv - this.tipY * 0.005) * soft, z); _b.set(0, -(S.sight.y + (G.id === 'shotgun' ? 0.034 : 0.012)), S.sight.z > 0.0 ? -0.30 - S.sight.z : -0.30 - S.sight.z * 0.2); if (M) _b.set(M[0], M[1], M[2]);
@@ -160,24 +173,26 @@ export class Guns {
 
   // ---------------------------------------------------------------- firing
   fire(G, h, dt, lock) {
-    const id = this.holding, R = RULES[id], xr = this.xr, on = this.trig && !lock && this.fly >= 1; if (!xr) this.pull += ((on || this.tapped ? 1 : 0) - this.pull) * Math.min(1, dt * 30);
+    const id = this.holding, R = RULES[id], xr = this.xr, on = this.trig && !lock && this.fly >= 1 && !(xr && this.wheel.open); if (!xr) this.pull += ((on || this.tapped ? 1 : 0) - this.pull) * Math.min(1, dt * 30);
     if (id === 'minigun') { const both = !xr || this.left; if (on && !both && this.fresh) { this.fresh = false; this.say('both', 'Both hands! Hold its top handle with your left', 5); } const up = on && both; this.w = clamp(this.w + (up ? dt / 0.55 : -dt / 1.1), 0, 1); this.sfx.spin(this.w); if (xr && this.w > 0.05 && (this.tick & 3) === 0) for (const q of [h, this.left && this.hand('left')]) if (q && q.pulse) q.pulse(0.12 + 0.15 * this.w, 25); if (up && this.w > 0.86 && this.cool <= 0) this.shoot(G, h); if (this.tapped) { this.tapped = false; } }
     else if ((on || this.tapped) && this.cool <= 0 && this.act < 0) { if (this.fresh || this.tapped || this.since >= R.held) this.shoot(G, h); }
     this.since = (this.since || 0) + dt;
-    // the dot where you're pointing (a headset), and whether that's on one of them
-    if (xr && !lock && (this.tick % 3 === 0 || !this.on)) { G.root.localToWorld(_o.copy(G.spec.muzzle)); _d.set(0, 0, -1).applyQuaternion(this.aimQ); const A = this.hits.aim(_o, _d, RANGE, 0.05), far = A.d >= RANGE - 1; if (!this.on) this.on = this.fx.hold(1, A.point, 0.02); this.on.p.copy(A.point).addScaledVector(_d, -Math.min(0.06, A.d * 0.1)); this.on.s = far ? 0 : 0.012 + A.d * 0.012; this.on.add = 0.7; this.on.pull = 0.08; if (A.who) this.fx.col(this.on, 1, 0.25, 0.15, 1); else this.fx.col(this.on, 1, 0.95, 0.8, 0.75); if (this.fly < 1) this.on.a = 0; }
-    if (!xr && this.tick % 4 === 0 && !lock) { const r = this.middle(); this.keys.mark(!!this.hits.aim(r.origin, r.direction, RANGE, this.keys.wide).who); }
+    // the ring where you're pointing, and the line there; and on a screen, whether the cross is on one of them
+    if (lock || this.fly < 1 || this.stowed || this.wheel.open) this.sight.none(); else { let o, d; if (xr) { o = this.from_(G, _o); d = _d.set(0, 0, -1).applyQuaternion(this.aimQ); } else { const r = this.middle(); o = _o.copy(r.origin); d = _d.copy(r.direction); } G.root.localToWorld(MUZ.copy(G.spec.muzzle)); this.sight.update(o, d, MUZ, dt, xr, xr ? WIDE : this.keys.wide, RANGE); if (!xr) this.keys.mark(this.sight.who ? 2 : this.sight.car ? 1 : 0); }
   }
+  // (the end of the gun, as it is when it's not kicking: a shot starts from there, and goes where the ring is)
+  from_(G, out) { return out.copy(G.spec.muzzle).applyQuaternion(this.aimQ).add(this.aimP); }
   shoot(G, h) {
-    const id = this.holding, R = RULES[id], xr = this.xr, fx = this.fx, S = G.spec, touch = !xr && !this.keys.mouse, wide = xr ? 0.075 : touch ? 0.075 : 0.022; this.cool = R.every; this.since = 0; this.fresh = false; this.shots++; this.fired++;
-    G.root.updateWorldMatrix(true, true); const muz = G.root.localToWorld(MUZ.copy(S.muzzle)); let o, d; if (xr) { o = muz; d = _d.set(0, 0, -1).applyQuaternion(this.aimQ); } else { const r = this.tapped ? TAP : this.middle(); o = _o.copy(r.origin); d = _d.copy(r.direction); } this.tapped = false; const spread = id === 'ak' ? Math.min(0.012, 0.003 + this.shots * 0.0004) : id === 'minigun' ? 0.013 : 0; if (!this.trig) this.shots = 0;
+    const id = this.holding, R = RULES[id], xr = this.xr, fx = this.fx, S = G.spec, touch = !xr && !this.keys.mouse, wide = xr ? WIDE : touch ? 0.075 : 0.022; this.cool = R.every; this.since = 0; this.fresh = false; this.shots++; this.fired++;
+    G.root.updateWorldMatrix(true, true); const muz = G.root.localToWorld(MUZ.copy(S.muzzle)); let o, d; if (xr) { o = this.from_(G, _o); d = _d.set(0, 0, -1).applyQuaternion(this.aimQ); } else { const r = this.tapped ? TAP : this.middle(); o = _o.copy(r.origin); d = _d.copy(r.direction); } this.tapped = false; const spread = id === 'ak' ? Math.min(0.012, 0.003 + this.shots * 0.0004) : id === 'minigun' ? 0.013 : 0; if (!this.trig) this.shots = 0;
     if (id !== 'rpg' && id !== 'raygun') this.sfx.play(id === 'minigun' ? 'mini' : id, null, { pistol: 0.75, shotgun: 1, ak: 0.72, minigun: 0.5 }[id], 1, id === 'minigun' ? 0.25 : 0.55);
     const dir = DIR.copy(d); if (id !== 'raygun') fx.flash(muz, dir, R.flash); else fx.flash(muz, dir, R.flash, 0.15, 1, 0.75);
-    if (id === 'shotgun') { const A = this.hits.aim(o, dir, RANGE, wide * 1.2); if (A.helped) dir.copy(A.dir); for (const q of PEL) q.who = null; for (let i = 0; i < 9; i++) { SP.copy(dir); this.scatter(SP, 0.046 * Math.sqrt((i + 0.3) / 9), i * 2.4 + 1); this.land(o, SP, muz, 'pellet', R.power, 0, i < 6); } for (const q of PEL) if (q.who) { HIT.point.copy(q.point); HIT.dir.copy(q.dir); HIT.power = q.power; HIT.kind = 'pellet'; if (q.who.hit) q.who.hit(HIT); q.who = null; } }
-    else if (id === 'rpg') { const A = this.hits.aim(o, dir, RANGE, wide); this.launch(muz, A.d < 2 ? dir : _to.subVectors(A.point, muz).normalize()); this.sfx.play('rpg', null, 0.95, 1, 0.7); if (S.back) { G.root.localToWorld(_a.copy(S.back)); _b.copy(dir).negate(); for (let i = 0; i < 4; i++) { const k = fx.smoke(_a, 0.26, 0.72, 0.8); k.v.copy(_b).multiplyScalar(rnd(6, 2.5)); k.drag = 3.5; } } }
-    else if (id === 'raygun') { const A = this.hits.aim(o, dir, RANGE, wide * 1.3), P = _to.copy(A.point), n = A.d < RANGE - 1 ? _c.copy(A.normal) : null, quiet = A.what === 'nans'; fx.ray(muz, P); this.sfx.play('ray', null, 0.7, 1, 0.5); if (n && !quiet) { fx.boing(P, n); this.sfx.play('boing', P, 0.9, 1, 0.4); const C = this.d.cops; if (C && C.blast && !this.hits.nans(P)) C.blast(P, 4, 1, 'bounce'); this.knock(P, 3, 5); if (A.who) this.got(); } }
+    if (id === 'shotgun') { const A = this.hits.aim(o, dir, RANGE, wide); if (A.helped) dir.copy(A.dir); for (const q of PEL) q.who = null; for (let i = 0; i < 9; i++) { SP.copy(dir); this.scatter(SP, 0.046 * Math.sqrt((i + 0.3) / 9), i * 2.4 + 1); this.land(o, SP, muz, 'pellet', R.power, 0, i < 6); } for (const q of PEL) if (q.who) { HIT.point.copy(q.point); HIT.dir.copy(q.dir); HIT.power = q.power; HIT.kind = 'pellet'; if (q.who.hit) q.who.hit(HIT); q.who = null; } }
+    else if (id === 'rpg') { const A = this.hits.aim(o, dir, RANGE, wide); this.launch(muz, A.d < 2 ? dir : _to.subVectors(A.point, muz).normalize()); this.sfx.play('rpg', null, 0.95, 1, 0.7); if (S.back) { G.root.localToWorld(_a.copy(S.back)); _b.copy(dir).negate(); for (let i = 0; i < 6; i++) { const k = fx.smoke(_a, 0.26, 0.72, 0.8); k.v.copy(_b).multiplyScalar(rnd(6, 2.5)); k.drag = 3.5; } } }
+    else if (id === 'raygun') { const A = this.hits.aim(o, dir, RANGE, wide), P = _to.copy(A.point), n = A.d < RANGE - 1 ? _c.copy(A.normal) : null, quiet = A.what === 'nans'; fx.ray(muz, P); this.sfx.play('ray', null, 0.7, 1, 0.5); if (n && !quiet) { fx.boing(P, n); this.sfx.play('boing', P, 0.9, 1, 0.4); const C = this.d.cops; if (C && C.blast && !this.hits.nans(P)) C.blast(P, 4, 1, 'bounce'); this.knock(P, 3, 5); if (A.who) this.got(); } }
     else { if (spread) this.scatter(dir, spread * Math.sqrt(Math.random()), Math.random() * 6.28); this.land(o, dir, muz, 'bullet', R.power, wide, id !== 'minigun' || this.shots % 2 === 0); }
-    if (S.eject && id !== 'shotgun') this.eject(G, id === 'pistol' ? 1 : id === 'ak' ? 1.5 : 1.25);
+    this.alive.shot(G, id, G.root.localToWorld(MUZ.copy(S.muzzle)), dir);
+    if (S.eject && id !== 'shotgun' && (id !== 'minigun' || this.fired % 2 === 0)) this.eject(G, id === 'pistol' ? 1 : id === 'ak' ? 1.5 : 1.25);
     // how it kicks (less with both hands on it, or aiming)
     const k = (this.left && this.xr ? 0.6 : 1) * (this.aiming ? 0.6 : 1); this.kickV.y += R.up * 32 * k; this.kickV.z += R.back * 34 * k; this.kickV.x += rnd(1, -1) * R.up * 6 * k; if (!xr) { this.p.shake(R.shake); if (id === 'ak' || id === 'minigun') { { const u = Math.min(0.0024 * k, Math.max(0, 0.05 - this.climb)); this.climb += u; this.p.flatPitch = Math.min(1.35, this.p.flatPitch + u); } this.p.flatYaw += rnd(0.0016, -0.0016) * k; } }
     if (xr) { if (h && h.pulse) h.pulse(...R.buzz); if (this.left) { const L = this.hand('left'); if (L && L.pulse) L.pulse(R.buzz[0] * 0.7, R.buzz[1]); } } else buzz(Math.round(R.buzz[1] * 0.3));
@@ -187,12 +202,16 @@ export class Guns {
   scatter(d, k, a) { _e.crossVectors(d, UP); if (_e.lengthSq() < 1e-4) _e.set(1, 0, 0); _e.normalize(); _f.crossVectors(_e, d); d.addScaledVector(_e, Math.cos(a) * k).addScaledVector(_f, Math.sin(a) * k).normalize(); }
   // one bullet (or one pellet): where it goes, what it does there
   land(o, d, muz, kind, power, wide, see) {
-    const A = this.hits.aim(o, d, RANGE, wide), P = LAND.copy(A.point), fx = this.fx, n = A.normal; if (see) fx.streak(muz, P, kind === 'pellet' ? { w: 0.010, a: 0.55 } : { w: 0.016 }); const w = A.what; if (w === 'who') { const who = A.who; if (kind === 'pellet') { const q = PEL.find(q => q.who === who) || PEL.find(q => !q.who); if (q) { if (!q.who) { q.who = who; q.power = 0; q.point.copy(P); q.dir.copy(A.dir); } q.power += power; } } else { HIT.point.copy(P); HIT.dir.copy(A.dir); HIT.power = power; HIT.kind = kind; if (who && who.hit) who.hit(HIT); } if (kind !== 'pellet' || Math.random() < 0.5) fx.puff(P, 0.16, 0.95, 0.93, 0.88, 1); if (this.hitT <= 0.11) this.sfx.play('thud', P, 0.8, 1.2, 0); this.got(); return; }
+    const A = this.hits.aim(o, d, RANGE, wide), P = LAND.copy(A.point), fx = this.fx, n = A.normal; if (A.what && A.what !== 'who' && A.d < 3.2 && (kind !== 'pellet' || Math.random() < 0.34)) this.alive.near(P, n, A.d, this.holding); if (see) fx.streak(muz, P, kind === 'pellet' ? { w: 0.010, a: 0.55 } : { w: 0.016 }); const w = A.what; if (w === 'who') { const who = A.who; if (who && who.isCar) { this.dent(A, P, kind === 'pellet' ? 0.62 : 1, kind !== 'pellet' || Math.random() < 0.6, d); } if (kind === 'pellet') { const q = PEL.find(q => q.who === who) || PEL.find(q => !q.who); if (q) { if (!q.who) { q.who = who; q.power = 0; q.point.copy(P); q.dir.copy(A.dir); } q.power += power; } } else { HIT.point.copy(P); HIT.dir.copy(A.dir); HIT.power = power; HIT.kind = kind; if (who && who.hit) who.hit(HIT); } if (!who || !who.isCar) { if (kind !== 'pellet' || Math.random() < 0.5) fx.puff(P, 0.16, 0.95, 0.93, 0.88, 1); if (this.hitT <= 0.11) this.sfx.play('thud', P, 0.8, 1.2, 0); } this.got(); return; }
     if (!w || w === 'nans') return;      // (Nan's: it stops there, and that's all)
-    const some = kind !== 'pellet' || Math.random() < 0.6; if (w === 'ground') { const g = this.d.g.room.park, soft = g && g.grassy(P.x, P.z); if (some) fx.puff(P, 0.24, soft ? 0.42 : 0.66, soft ? 0.36 : 0.64, soft ? 0.26 : 0.60, 1); if (soft) fx.bits(P, n, 2, 0.20, 0.26, 0.09); else { fx.bits(P, n, 1, 0.3, 0.3, 0.3); fx.mark(P, n, 0.075); } if (some) this.sfx.play('thud', P, 0.45, 1, 0.1); }
-    else if (w === 'car') { fx.sparks(P, n, some ? 4 : 2); if (some) this.sfx.play('clang', P, 0.6, 1, 0.2); } else { fx.mark(P, n, 0.085); if (some) { fx.puff(P, 0.22, 0.80, 0.77, 0.72, 1); this.sfx.play(Math.random() < 0.18 ? 'ping' : 'thud', P, 0.5, 1, 0.15); } fx.bits(P, n, 1, 0.55, 0.5, 0.44); }
+    const T = this.hits.true, on = A.on, big = kind === 'pellet' ? 0.62 : 1;      // (on: what's really drawn there. Without it there's a puff and no hole)
+    const some = kind !== 'pellet' || Math.random() < 0.6; if (w === 'ground') { const g = this.d.g.room.park, soft = g && g.grassy(P.x, P.z); if (some) fx.puff(P, 0.24, soft ? 0.42 : 0.66, soft ? 0.36 : 0.64, soft ? 0.26 : 0.60, 1); if (soft) fx.bits(P, n, 2, 0.20, 0.26, 0.09); else { fx.bits(P, n, 2, 0.3, 0.3, 0.3); if (on) T.hole(fx, P, n, on, 0.10 * big, 6, WHITE); } if (some) this.sfx.play('thud', P, 0.45, 1, 0.1); }
+    else if (w === 'car') this.dent(A, P, big, some, d); else { if (on) T.hole(fx, P, n, on, 0.115 * big, 9, WHITE); if (some) { fx.puff(P, 0.22, 0.80, 0.77, 0.72, 1); this.sfx.play(Math.random() < 0.18 ? 'ping' : 'thud', P, 0.5, 1, 0.15); } if (w === 'post') fx.bits(P, n, 2, 0.34, 0.25, 0.16); else fx.bits(P, n, 2, 0.62, 0.58, 0.52); }
     this.knock(P, 0.3, 2.4, d);
   }
+  // a car: sparks and a hole punched in it, or its window's gone (or starred, if it's one that doesn't break)
+  dent(A, P, big, some, d) { const fx = this.fx, n = A.normal, S = this.d.steal; if (A.glass) { if (!(A.who && A.who.isCar) && S && S.shot) { _ray.origin.copy(P).addScaledVector(d, -0.25); _ray.direction.copy(d); if (S.shot(_ray, 0.6)) return; } fx.bits(P, n, 3, 0.75, 0.85, 0.86); if (A.on) this.hits.true.hole(fx, P, n, A.on, 0.30 * big, 10, WHITE); if (some) this.sfx.play('ping', P, 0.5, 1.25, 0.1); return; }
+    if (A.wheel) { fx.puff(P, 0.16, 0.25, 0.25, 0.25, 1); if (some) this.sfx.play('thud', P, 0.5, 1, 0.1); return; } fx.sparks(P, n, some ? 5 : 2); if (some) this.sfx.play('clang', P, 0.6, 1, 0.2); if (A.on) this.hits.true.hole(fx, P, n, A.on, 0.105 * big, 8, WHITE); }
   got() { this.hitT = 0.16; this.keys.got(); }
   // little things that somebody's carried out into the park: a knock. (Never at Nan's, and never a keepsake)
   knock(P, r, v, d = null) { const L = this.d.o.loose; if (!L || !L.list || this.hits.nans(P)) return; for (const e of L.list) { if (e.keepsake || e.heldBy || e === L.held || !e.mesh) continue; const m = e.mesh.position; if (Math.abs(m.x - P.x) > r + 0.4 || Math.abs(m.z - P.z) > r + 0.4 || Math.abs(m.y - P.y) > r + 0.5 || this.hits.nans(m)) continue; const k = v / Math.max(0.5, Math.sqrt(e.mass || 0.3)); e.vel = e.vel || V(); if (d) e.vel.copy(d).multiplyScalar(k); else e.vel.subVectors(m, P).normalize().multiplyScalar(k); e.vel.y += 1.6; e.spin = V(rnd(6, -6), rnd(6, -6), rnd(6, -6)); L.flying.add(e); } }
@@ -204,7 +223,7 @@ export class Guns {
     // (just out: it's worked once, so it's ready)
     if (this.hello > 0 && this.fly >= 1 && this.draw >= 1) { const was = this.hello; this.hello -= dt; if (was > 0.24 && this.hello <= 0.24 && (id === 'ak' || id === 'pistol')) this.sfx.play('bolt', null, 0.4); }
     if (id === 'pistol') G.slide = this.back > 0 ? quick(0.12) : this.hello > 0 && this.hello < 0.24 ? Math.sin(this.hello / 0.24 * Math.PI) : 0;
-    else if (id === 'ak') { G.slide = this.back > 0 ? quick(0.095) : this.hello > 0 && this.hello < 0.24 ? Math.sin(this.hello / 0.24 * Math.PI) : 0; G.sel += ((this.hello > 0.1 ? 0 : 1) - G.sel) * Math.min(1, dt * 18); }
+    else if (id === 'ak') { G.slide = this.back > 0 ? quick(0.095) : this.hello > 0 && this.hello < 0.24 ? Math.sin(this.hello / 0.24 * Math.PI) : 0; G.sel += ((this.hello > 0.1 ? 0 : 1) - G.sel) * Math.min(1, dt * 18); const m = G.mag; G.mag = this.back > 0 ? 0 : clamp((this.hello - 0.34) / 0.2, 0, 1); if (m > 0 && G.mag === 0 && this.back <= 0) { this.sfx.play('rack2', null, 0.3, 1.2); const h = this.xr && this.hand('right'); if (h && h.pulse) h.pulse(0.35, 25); } }
     else if (id === 'shotgun') { if (this.act >= 0) this.rack(G, dt); else G.slide *= Math.exp(-dt * 20); }
     else if (id === 'rpg') { G.ham = this.pull > 0.2 && G.load === 0 ? this.pull : G.ham * Math.exp(-dt * 12); if (this.act >= 0) { this.act += dt; if (this.act > 0.55) { if (!this.racked) { this.racked = 1; this.sfx.play('rack', null, 0.4, 0.8); } G.load = clamp(1 - (this.act - 0.55) / 0.5, 0, 0.998); G.load = G.load * G.load; if (this.act > 1.06) { G.load = 0; this.act = -1; this.sfx.play('rack2', null, 0.5, 0.75); if (this.xr) { const h = this.hand('right'); if (h && h.pulse) h.pulse(0.4, 35); } } } } }
     else if (id === 'minigun') { G.spin += dt * this.w * this.w * 4.6; if (this.w > 0.86 && this.trig) G.belt += dt * 9; }
@@ -221,7 +240,7 @@ export class Guns {
   // ---------------------------------------------------------------- hands on it
   grip(G, h, dt) {
     const p = this.p; if (this.xr) { if (h.ctrlHand && !h.isHand) this.wrap(h.ctrlHand, 'right', G, dt); const L = this.left && this.hand('left'); if (L && L.ctrlHand && !L.isHand) this.wrap(L.ctrlHand, 'left', G, dt); else if (!this.left) this.free('left'); return; }
-    const g = p.flatGrip; if (!g) return; g.visible = true; this.wrap(p.flatHandModel, 'right', G, dt); const L = p.flatGripL; if (LOOK.HOLD[G.id].left) { L.visible = true; this.wrap(p.flatHandL, 'left', G, dt); } else this.free('left');
+    const g = p.flatGrip; if (!g) return; g.visible = true; this.wrap(p.flatHandModel, 'right', G, dt); const L = p.flatGripL; if (LOOK.HOLD[G.id].left && !this.driving) { L.visible = true; this.wrap(p.flatHandL, 'left', G, dt); } else this.free('left');
   }
   wrap(m, side, G, dt) { if (!m || !m.ready) return; let S = this.side[side]; if (!S || S.m !== m) { this.free(side); S = this.side[side] = { m, k: this.fly < 1 || this.xr ? 0 : 1, curl: { ...m.curl } }; } S.k = Math.min(1, S.k + dt / 0.12); const P = LOOK.poseOf(G.id, side, G.trig), e = 1 - Math.exp(-dt / 0.035); for (const f in P) S.curl[f] = (S.curl[f] ?? 0.3) + (P[f] - (S.curl[f] ?? 0.3)) * e; Object.assign(m.curl, S.curl); m.update();
     if (G.id === 'shotgun' && side === 'left' && G.slide > 0) { const r = G.root; _m.copy(r.matrixWorld); r.matrixWorld.multiply(SHIFT.makeTranslation(0, 0, 0.074 * G.slide)); LOOK.handOn(m.root, side, G, ease(S.k)); r.matrixWorld.copy(_m); } else LOOK.handOn(m.root, side, G, ease(S.k)); LOOK.thumb(m, side); }
@@ -248,8 +267,8 @@ export class Guns {
 
   // ---------------------------------------------------------------- put away
   stop() {
-    this.want = null; if (!this.isReady) { this.have.length = 0; this.holding = null; return; } this.aim(false); this.none(); this.have.length = 0; this.last = this.away_ = null; this.free('left'); this.free('right'); this.reset(); this.said = {}; this.lying.stop(); for (const r of this.R) { r.on = false; r.g.visible = false; r.g.removeFromParent(); } this.fx.clear(); this.fx.boomAt = null; this.sfx.stop(); this.keys.stop(); for (const h of this.p.hands) if (h.extra && h.extra.gun) h.extra = null; this.change();
+    this.want = null; if (!this.isReady) { this.have.length = 0; this.holding = null; return; } this.aim(false); this.none(); this.have.length = 0; this.last = this.away_ = null; this.free('left'); this.free('right'); this.reset(); this.said = {}; this.hintT = undefined; this.wheel.shut(); this.lying.stop(); for (const r of this.R) { r.on = false; r.g.visible = false; r.g.removeFromParent(); } this.alive.stop(); this.hits.true.clear(this.fx); this.fx.clear(); this.fx.boomAt = null; this.sfx.stop(); this.keys.stop(); for (const h of this.p.hands) if (h.extra && h.extra.gun) h.extra = null; this.change();
   }
-  dispose() { this.stop(); this.dead = true; this.isReady = false; if (this.keys) this.keys.dispose(); if (this.lying) this.lying.dispose(); if (this.G) for (const k in this.G) this.G[k].gone(); this.G = null; if (this.fx) this.fx.dispose(); if (this.sfx) this.sfx.dispose(); LOOK.unload(); }
+  dispose() { this.stop(); this.dead = true; this.isReady = false; if (this.keys) this.keys.dispose(); if (this.wheel) this.wheel.dispose(); if (this.lying) this.lying.dispose(); if (this.hits) this.hits.true.dispose(); if (this.G) for (const k in this.G) this.G[k].gone(); this.G = null; if (this.fx) this.fx.dispose(); if (this.sfx) this.sfx.dispose(); LOOK.unload(); }
 }
-const EAR = { p: V(), r: V() }, RAY = new THREE.Ray(), TAP = new THREE.Ray(), FROM = { p: V(), q: new THREE.Quaternion() }, MUZ = V(), DIR = V(), SP = V(), LAND = V(), SHIFT = new THREE.Matrix4();
+const WHITE = [1, 1, 1, 1], SOOT = [0.010, 0.008, 0.006, 0.85], _ray = new THREE.Ray(), _to2 = V(), _n2 = V(), EAR = { p: V(), r: V() }, RAY = new THREE.Ray(), TAP = new THREE.Ray(), FROM = { p: V(), q: new THREE.Quaternion() }, MUZ = V(), DIR = V(), SP = V(), LAND = V(), SHIFT = new THREE.Matrix4();
