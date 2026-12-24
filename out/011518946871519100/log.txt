@@ -1,2 +1,4 @@
 XFV 10s in
 XFV 41s mop OK {"held":true,"away":0.525,"y":0.004,"scale":1.5,"done":0.57,"on":true,"off":0.036,"pulses":32,"spots":7,"still":0,"after":{"extra":false,"on":false,"vis":false,"home":[0,0],"curl":null},"home":[0,0],"ok":true}
+XFV 51s stat OK {"presenting":true,"seen0":26,"moved":[14,18,18,20],"seenMoving":0,"road":true,"home":true,"ok":true}
+XFV 51s PROBLEMS 2 warning sharper: strips could not be checked
