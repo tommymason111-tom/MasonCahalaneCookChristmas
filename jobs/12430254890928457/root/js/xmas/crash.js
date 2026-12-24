@@ -21,7 +21,7 @@ import { shade, SUN } from '../levels/outsun.js';
 
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = THREE.MathUtils.clamp, turnTo = (a) => Math.atan2(Math.sin(a), Math.cos(a)), rnd = (a, b) => a + Math.random() * (b - a);
 const _a = V(), _b = V(), _m = new THREE.Matrix4(), SA = { ux: 0, uz: 0, w: 0 }, SB = { ux: 0, uz: 0, w: 0 };
-const CELL = 8, REACH = CELL * 0.7072 + 3.3, LIVE = 9, HOP = 0.3;
+const CELL = 8, REACH = CELL * 0.7072 + 3.3, LIVE = 9, HOP = 0.3, SQ = 64, GIVE = 0.04, S2 = [0, 0];      // (SQ: one square of the park. GIVE: the most your own car's put right by in one picture, over and above how it's going)
 // the neighbours' cars (their size: dream/stolen.py), and how heavy everybody's is
 const PARKED = { 'pc-car-1': { W: 1.725, L: 3.98, H: 1.455, kg: 1080 }, 'pc-car-2': { W: 1.8, L: 4.5, H: 1.44, kg: 1350 }, 'pc-car-3': { W: 1.86, L: 4.34, H: 1.625, kg: 1550 }, 'pc-car-4': { W: 1.63, L: 3.54, H: 1.495, kg: 940 } }, KG = { captur: 1280, ecosport: 1300, juke: 1250, bmw: 1850 };
 const kindOf = (id) => PARKED[(id || '').replace('-far', '')] || PARKED['pc-car-1'];
@@ -33,7 +33,7 @@ const LINES = { joan: ['Ooh! Mind the gnomes!', 'Are you all right, my darling?'
   HIS = ['Not the Beemer!', 'Mind my alloys!', 'That\'ll buff out. It\'ll HAVE to buff out.', 'I got a good deal on that car!'];      // (Paul, when it's his own you're in)
 
 // ---- one car against one box, each turned its own way: how far in, and into H the shortest way out and where they touch
-const H = { d: 0, nx: 0, nz: 0, px: 0, pz: 0, t: null, o: null, kind: '' };
+const H = { d: 0, nx: 0, nz: 0, px: 0, pz: 0, t: null, o: null, kind: '' }, AT = { x: 0, z: 0 };
 function lap(x, z, s, c, hw, hl, t, X, Z, S, K, HW, HL) {
   const dx = X - x, dz = Z - z, ca = Math.abs(c * K + s * S), sa = Math.abs(s * K - c * S);
   const a = dx * c - dz * s, r0 = hw + HW * ca + HL * sa - Math.abs(a); if (r0 <= H.d) return false; const b = dx * s + dz * c, r1 = hl + HW * sa + HL * ca - Math.abs(b); if (r1 <= H.d) return false;
@@ -44,6 +44,8 @@ function lap(x, z, s, c, hw, hl, t, X, Z, S, K, HW, HL) {
 function round(x, z, s, c, hw, hl, t, X, Z, R) { const dx = X - x, dz = Z - z, a = dx * c - dz * s, b = dx * s + dz * c, u = clamp(a, -hw, hw), v = clamp(b, -hl, hl), e = a - u, f = b - v, q = e * e + f * f; let d, nu, nv; if (q > 1e-9) { const l = Math.sqrt(q); d = R - l; nu = -e / l; nv = -f / l; } else { const i = hw - Math.abs(a), j = hl - Math.abs(b); if (i < j) { d = R + i; nu = a > 0 ? -1 : 1; nv = 0; } else { d = R + j; nu = 0; nv = b > 0 ? -1 : 1; } } if (d <= H.d) return false; H.d = d; H.nx = nu * c + nv * s; H.nz = -nu * s + nv * c; H.px = x + u * c + v * s; H.pz = z - u * s + v * c; H.t = t; return true; }
 const away = (t, x, z) => { const dx = x - t.x, dz = z - t.z; return t.r !== undefined ? Math.max(0, Math.hypot(dx, dz) - t.r) : Math.hypot(Math.max(0, Math.abs(dx * t.c - dz * t.s) - t.hw), Math.max(0, Math.abs(dx * t.s + dz * t.c) - t.hl)); };
 
+const lessen = (t, fat, x, z, f) => { if (f <= 0) return 0; const a = away(t, x, z); return a < fat + f + 0.1 ? Math.max(0, Math.min(f, 1.5 * (a - 0.42), 1.5 * (a + f - fat))) : f; };      // (left(), below)
+
 // ---- a neighbour's parked car once it's been hit: a real one of its own from then on
 class Loose {
   constructor(id, x, y, z, ry, C = kindOf(id)) { this.id = id; this.C = { ...C }; this.C.front = this.C.L * 0.3; this.C.rear = -this.C.L * 0.3; this.C.track = this.C.W * 0.43; this.x = x; this.z = z; this.ry = ry; this.y = y; this.v = this.kx = this.kz = this.kw = 0; this.adrift = true; this.loose = true; this.far = 0; const G = this.group = new THREE.Group(); G.name = 'knocked car'; G.userData.live = true; this.body = new THREE.Group(); G.add(this.body); this.out = new THREE.Group(); this.body.add(this.out); this.tip = this.lean = 0; }
@@ -52,7 +54,7 @@ class Loose {
 
 export class Crash {
   constructor(D) {
-    this.D = D; this.g = D.g; const R = this.R = D.g.room, P = this.P = R.park || null; this.ground = P ? (x, z) => P.ground(x, z) : () => 0; this.cells = new Map(); this.sig = -1; this.solidOf = undefined; this.boxes = []; this.live = []; this.todo = []; this.t = 0; this.daze = 0; this.lineT = 0; this.scr = { p: V(), k: 0 }; this.scrape = new Scrape(); this.kick = V(); this.kickV = V(); this.dead = false; this.stage = 0; this.on = false; this.L = []; this.count = { knocks: 0, over: 0 };
+    this.D = D; this.g = D.g; const R = this.R = D.g.room, P = this.P = R.park || null; this.ground = P ? (x, z) => P.ground(x, z) : () => 0; this.cells = new Map(); this.sig = -1; this.solidOf = undefined; this.boxes = []; this.live = []; this.todo = []; this.t = 0; this.daze = 0; this.lineT = 0; this.scr = { p: V(), k: 0 }; this.scrape = new Scrape(); this.kick = V(); this.kickV = V(); this.dead = false; this.stage = 0; this.on = false; this.L = []; this.count = { knocks: 0, over: 0 }; this.give = GIVE; this.dry = this.miss = 0; this.side = { x: 0, z: 0, t: -9 }; this.trip = { x: 0, z: 0, r: 0 }; this.k0 = { x: 0, z: 0, w: 0 }; this.rest = -1; this.touchT = -9; this.touchG = 0;
     this.rects = D.roads.slice(); if (!P) for (const [x0, x1, z0, z1] of GARDENS) this.rects.push({ x0, x1, z0, z1 }); this.over = new Over(this);
   }
 
@@ -76,8 +78,8 @@ export class Crash {
     return out; }
   // how deep it'd be, into H
   probe(b, x, z, ry) {
-    const s = Math.sin(ry), c = Math.cos(ry), C = b.C, hw = C.W / 2 + 0.02, hl = C.L / 2 + 0.02, P = this.P, D = this.D, up = b.up || 0; H.d = b.slack || 0; H.t = null; H.o = null; H.kind = ''; let f0 = 9; if (P) { f0 = P.field('drive', x, z); if (f0 === null) f0 = -9; }
-    const near = f0 < 3.4 || !P || this.home(x, z), Q = near ? this.cell(x, z) : null;
+    const s = Math.sin(ry), c = Math.cos(ry), C = b.C, hw = C.W / 2 + 0.02, hl = C.L / 2 + 0.02, P = this.P, D = this.D, up = b.up || 0; H.d = b.slack || 0; H.t = null; H.o = null; H.kind = ''; this.miss = 0; let f0 = 9; if (P) { f0 = P.field('drive', x, z); if (f0 === null) f0 = -9; }
+    const near = f0 < 3.4 || !P || b === D.now || this.home(x, z), Q = near ? this.cell(x, z) : null;
     if (near) { for (const t of Q.L) if (!t.gone && t.y1 > up && !(t.door && t.door.open > 0.3) && lap(x, z, s, c, hw, hl, t, t.x, t.z, t.s, t.c, t.hw, t.hl)) { H.kind = t.kind; H.o = null; } for (const t of Q.O) if (!t.gone && t.y1 > up && round(x, z, s, c, hw, hl, t, t.x, t.z, t.r)) { H.kind = 'post'; H.o = null; }
       if (up < 1.4) for (const e of Q.C) if (!e.taken && !e.live && !e.gone) { const K = kindOf(e.id); if (lap(x, z, s, c, hw, hl, e, e.x, e.z, e.s, e.c, K.W / 2, K.L / 2)) { H.kind = 'parked'; H.o = null; } } }
     if (up < 1.4) { for (const o of this.live) this.car(b, o, 'loose', x, z, s, c, hw, hl); const me = b.crew ? D.now : null; for (const o of D.cars) if (o !== me && !o.of) this.car(b, o, 'car', x, z, s, c, hw, hl); if (b !== D.now) { const K = this.police(); if (K) for (const o of K) if (o.on && !(b.shove > 0)) this.car(b, o, 'police', x, z, s, c, hw, hl); } }
@@ -86,28 +88,59 @@ export class Crash {
     if (up < 1.4 && !D.now && b !== D.now) { const p = this.g.player, h = p.head; if (!p.seat && (h.x - x) ** 2 + (h.z - z) ** 2 < 16 && round(x, z, s, c, hw, hl, YOU, h.x, h.z, 0.28 + (b.slack || 0))) { H.kind = 'person'; H.o = null; } }
     // (and any that's been shoved out into the open, where the map says there's nothing near)
     if (!near && up < 1.4 && this.shifts) for (const e of this.shifts) if (!e.live && !e.taken && Math.abs(e.x - x) < 5.5 && Math.abs(e.z - z) < 5.5) { const K = kindOf(e.id); if (lap(x, z, s, c, hw, hl, e, e.x, e.z, e.s, e.c, K.W / 2, K.L / 2)) { H.kind = 'parked'; H.o = null; } }
-    if (!P || f0 < 3.4 && up < 0.5) this.other(x, z, s, c, hw, hl, Q); return H.kind ? H : null; }
+    // (your own, always looked at: the clubhouse's walls and fences aren't on that map, nor's the edge of it, so nothing near on it isn't nothing near)
+    if (!P || (f0 < 3.4 || b === D.now) && up < 0.5) this.other(x, z, s, c, hw, hl, Q, b === D.now); return H.kind ? H : null; }
   car(b, o, kind, x, z, s, c, hw, hl) { const dx = o.x - x, dz = o.z - z; if (o === b || dx * dx + dz * dz > 38 || o.hid) return; if (lap(x, z, s, c, hw, hl, o, o.x, o.z, Math.sin(o.ry), Math.cos(o.ry), o.C.W / 2, o.C.L / 2)) { H.kind = kind; H.o = o; } }
   home(x, z) { for (const r of this.D.roads) if (x > r.x0 - 9 && x < r.x1 + 9 && z > r.z0 - 14 && z < r.z1 + 14) return true; return false; }
   // hedges, water, the sea wall, the clubhouse, the edge of what there is: where the map says it's solid and it's no box we know of
-  other(x, z, s, c, hw, hl, Q) { const P = this.P; for (let i = 0; i < 8; i++) { const u = i < 3 ? -1 : i < 6 ? 1 : 0, v = i < 6 ? (i % 3) - 1 : i === 6 ? 1 : -1, px = x + u * hw * c + v * hl * s, pz = z - u * hw * s + v * hl * c; let f = P ? P.road(px, pz) : -1e9; if (f >= -0.02) continue; let inn = false, off = 1e9, wx = 0, wz = 0; for (const r of this.rects) { const ex = px < r.x0 ? r.x0 - px : px > r.x1 ? r.x1 - px : 0, ez = pz < r.z0 ? r.z0 - pz : pz > r.z1 ? r.z1 - pz : 0; if (!ex && !ez) { inn = true; break; } const d = Math.hypot(ex, ez); if (d < off) { off = d; wx = ex / d; wz = ez / d; } } if (inn) continue;
+  other(x, z, s, c, hw, hl, Q, mine = false) { const P = this.P; for (let i = 0; i < 8; i++) { const u = i < 3 ? -1 : i < 6 ? 1 : 0, v = i < 6 ? (i % 3) - 1 : i === 6 ? 1 : -1, px = x + u * hw * c + v * hl * s, pz = z - u * hw * s + v * hl * c; let f = P ? mine ? this.roomy(px, pz) : P.road(px, pz) : -1e9; if (f >= -0.02) continue; let inn = false, off = 1e9, wx = 0, wz = 0; for (const r of this.rects) { const ex = px < r.x0 ? r.x0 - px : px > r.x1 ? r.x1 - px : 0, ez = pz < r.z0 ? r.z0 - pz : pz > r.z1 ? r.z1 - pz : 0; if (!ex && !ez) { inn = true; break; } const d = Math.hypot(ex, ez); if (d < off) { off = d; wx = ex / d; wz = ez / d; } } if (inn) continue;
       if (!P) { if (off > H.d) { H.d = off; H.nx = wx; H.nz = wz; H.px = px; H.pz = pz; H.t = null; H.o = null; H.kind = 'edge'; } continue; }
-      const l = Math.hypot(x - px, z - pz) || 1, cx = (x - px) / l, cz = (z - pz) / l; if (f <= -8.9) { if (H.d < 0.5) { H.d = 0.5; H.nx = cx; H.nz = cz; H.px = px; H.pz = pz; H.t = null; H.o = null; H.kind = 'edge'; } continue; }
-      f = Math.min(-f, off); if (f <= H.d || Q && this.known(Q, px, pz)) continue; const g = P.slope('drive', px, pz); H.d = f; if (g && g[0] * cx + g[1] * cz > -0.2) { H.nx = g[0]; H.nz = g[1]; } else { H.nx = cx; H.nz = cz; } H.px = px; H.pz = pz; H.t = null; H.o = null; H.kind = 'ground'; } }
+      const l = Math.hypot(x - px, z - pz) || 1, cx = (x - px) / l, cz = (z - pz) / l; if (f === -9 && mine) { const q = this.short(px, pz, cx, cz), g = q - this.dry; if (q > this.miss) this.miss = q; if (g > 1e-5 && H.d < (H.kind === 'wait' ? g : Math.max(g, 0.004))) { H.d = g; H.nx = S2[0]; H.nz = S2[1]; H.px = px; H.pz = pz; H.t = null; H.o = null; H.kind = 'wait'; } continue; } if (f <= -8.9) { if (H.d < 0.5) { H.d = 0.5; H.nx = cx; H.nz = cz; H.px = px; H.pz = pz; H.t = null; H.o = null; H.kind = 'edge'; } continue; }
+      f = Math.min(-f, off); if (f <= H.d || f < 0.004 && H.kind === 'wait') continue; if (Q) { if (mine) { f = this.left(Q, px, pz, f); if (f <= H.d || f < 0.004 && H.kind === 'wait') continue; } else if (this.known(Q, px, pz)) continue; } const g = P.slope('drive', px, pz); H.d = f; if (g && g[0] * cx + g[1] * cz > -0.2) { H.nx = g[0]; H.nz = g[1]; } else { H.nx = cx; H.nz = cz; } H.px = px; H.pz = pz; H.t = null; H.o = null; H.kind = 'ground'; } }
+  // P.road, for your own car: that's a third of a metre fat round the clubhouse's walls, and we've those as they are (Q.L)
+  roomy(x, z) { const P = this.P, f = P.road(x, z), B = P.outer; if (f >= -0.02 || f <= -8.9 || x < B.x0 || x > B.x1 || z < B.z0 || z > B.z1) return f; let q = P.field('drive', x, z); if (q === null || q <= f) return f; for (const b of P.last.s.boxes) if (!b.soft && (b.door && b.door.open > 0.3 || (b.y1 || 1) < 0.2)) { const dx = x - b.x, dz = z - b.z; q = Math.min(q, Math.hypot(Math.max(0, Math.abs(dx * b.c - dz * b.s) - b.w / 2), Math.max(0, Math.abs(dx * b.s + dz * b.c) - b.d / 2)) - 0.35); } return q; }
+  // how far over a square of the park that hasn't come yet a spot is, and into S2 the way back out of it: to the nearest side there's something past
+  short(x, z, cx, cz) { const P = this.P, i = Math.floor(x / SQ + 0.5) * SQ, j = Math.floor(z / SQ + 0.5) * SQ, h = SQ / 2; let d = 1e9; S2[0] = cx; S2[1] = cz; const a = x - i + h, b = i + h - x, c = z - j + h, e = j + h - z; if (a < d && P.field('drive', i - h - 0.5, z) !== null) { d = a; S2[0] = -1; S2[1] = 0; } if (b < d && P.field('drive', i + h + 0.5, z) !== null) { d = b; S2[0] = 1; S2[1] = 0; } if (c < d && P.field('drive', x, j - h - 0.5) !== null) { d = c; S2[0] = 0; S2[1] = -1; } if (e < d && P.field('drive', x, j + h + 0.5) !== null) { d = e; S2[0] = 0; S2[1] = 1; } return d < 1e8 ? d : 0.5; }
   known(Q, x, z) { const m = 0.42; for (const t of Q.L) if (t.kind !== 'club' && away(t, x, z) < m) return true; for (const t of Q.O) if (away(t, x, z) < m) return true; for (const e of Q.C) if (away(e.was0, x, z) < m) return true; for (const t of this.over.gone) if (away(t, x, z) < m) return true; return false; }
+  // the same for your own car, but it comes on by degrees as you leave the thing: f, how deep the map says, and how much of that's really something else. (All or nothing, the car's clear one picture and a foot deep in a hedge the next. The map's drawn a bit fat
+  // round what it knows about, too, the parked cars most of all: what's no more than that is nothing that's there)
+  left(Q, x, z, f) { for (const t of Q.L) if (t.kind !== 'club') f = lessen(t, 0.62, x, z, f); for (const t of Q.O) f = lessen(t, 0.62, x, z, f); for (const e of Q.C) f = lessen(e.was0, 0.85, x, z, f); for (const t of this.over.gone) f = lessen(t, 0.42, x, z, f); return f; }
   police() { const M = this.g.dream, C = M && M.cops; return C && C.cars && C.cars.length && C.cars[0].crew ? C.cars : null; }
   into(b, x, z, ry) { return this.probe(b, x, z, ry) ? H.d - (b.slack || 0) : 0; }
 
   // ---------------------------------------------------------------- the knock
   // it wants to be at (x, z) turned ry and there's something there: true, it got somewhere
-  meet(b, x, z, ry, dt) {
-    const X = b.x, Z = b.z, A = b.ry, was = this.into(b, X, Z, A); let ok = false;
-    for (let i = 0; i < 7; i++) { const h = this.probe(b, x, z, ry); if (!h || h.d - (b.slack || 0) < 0.004) { ok = true; break; } const nx = h.nx, nz = h.nz, d = h.d - (b.slack || 0); if (this.knock(b, x, z, ry, dt)) continue; x += nx * (d + 0.003); z += nz * (d + 0.003); }
-    if (!ok) { const now = this.into(b, x, z, ry); ok = now < 0.02 || now < was - 1e-4; }
+  meet(b, x, z, ry, dt, left = 0) {
+    const X = b.x, Z = b.z, A = b.ry, KX = b.kx, KZ = b.kz, KW = b.kw, V = b.v, mine = b === this.D.now, mx = x - X, mz = z - Z; let was = this.into(b, X, Z, A), ok = false; const on = H.o;
+    if (mine && this.miss > 0) { this.dry = this.miss; was = this.into(b, X, Z, A); }      // (some of it's over a square that hasn't come: that stops it going any further in, and nothing more)
+    for (let i = 0; i < 7; i++) { const h = this.probe(b, x, z, ry), w = h && h.kind === 'wait'; if (!h || h.d - (b.slack || 0) < 0.004 && !w) { ok = true; break; } const nx = h.nx, nz = h.nz, d = h.d - (b.slack || 0) + (w ? 0 : 0.003); if (this.knock(b, x, z, ry, dt)) continue; x += nx * d; z += nz * d; }
+    if (!ok) { const now = this.into(b, x, z, ry); ok = (now < 0.02 || now < was - 1e-4) && this.miss < this.dry + 1e-5; if (!mine && now > 0.02 && H.o === this.D.now && on !== H.o) ok = false; }      // (out of whatever it was in, but never out and into you)
+    if (mine) { ok = this.settle(b, X, Z, A, mx, mz, ry, x, z, ok, was); this.dry = 0; const l = Math.hypot(mx, mz), far = Math.hypot(b.x - X, b.z - Z);
+      if (far < l * 0.3 && b.v === V && b.kx === KX && b.kz === KZ && b.kw === KW) { b.v *= 0.7; b.kx *= 0.7; b.kz *= 0.7; b.kw *= 0.7; }      // (held where it is with nothing square in front of it: it doesn't sit there at thirty miles an hour)
+      if (this.rest < 0 && (b.kx !== KX || b.kz !== KZ || b.kw !== KW)) this.rest = left + dt * (1 - (l > 1e-6 ? Math.min(1, far / l) : 0));      // (when in the picture the knock came: slide() has only what's left of it to carry it off in)
+      this.touchT = this.t; this.touchG = Math.sign(this.D.goes || 0); return ok; }
     if (!ok) { x = X; z = Z; ry = A; }      // (wedged: it stays where it was, which was clear)
-    b.x = x; b.z = z; b.ry = turnTo(ry); if (b === this.D.now) this.wedged(b); return ok; }
-  // something right in front of you and something right behind, and you've been at it for a few seconds: lifted out, to the nearest place with room to drive off from
-  wedged(b) { const W = this.wedge || (this.wedge = { x: 1e9, z: 0, t: 0, f: 0, r: 0 }); if (Math.hypot(b.x - W.x, b.z - W.z) > 0.6 || this.t - W.last > 4) { W.x = b.x; W.z = b.z; W.t = this.t; W.f = W.r = 0; } W.last = this.t; if (b.v > 0) W.f++; else if (b.v < 0) W.r++; if (this.t - W.t < 5 || W.f < 12 || W.r < 12 || this.D.busy || b.up > 0.2) return; W.x = 1e9; const D = this.D, to = this.room(b); if (!to) return; D.busy = true;
+    b.x = x; b.z = z; b.ry = turnTo(ry); return ok; }
+  // YOUR OWN CAR NEVER JUMPS. (x, z): where it's come out clear. If that's somewhere it could have slid to by itself (stopped short, or carried along the wall: anywhere in the circle its own step's across), or a few centimetres off, there it goes. Further, and
+  // it's the short way out of something being a long way round it (the end of a wall, the clubhouse's corners): it goes as much of its own way as it can and no more, and the rest is left for the pictures after. (give: the few centimetres, for the whole of one picture)
+  settle(b, X, Z, A, mx, mz, ry, x, z, ok, was) {
+    const da = turnTo(ry - A), give = this.give, T = this.trip; T.x = X + mx / 2; T.z = Z + mz / 2; T.r = Math.hypot(mx, mz) / 2;
+    // (it's in something already: pushed there, or that bit of the map's only just come. Out of it, a bit at a time, and never further in)
+    if (was > 0.02) { const dx = x - X, dz = z - Z, q = Math.hypot(dx, dz); if (ok && q > 1e-4) { const w = Math.min(1, (give + Math.max(0, (mx * dx + mz * dz) / q)) / q), px = X + dx * w, pz = Z + dz * w; if (this.less(b, px, pz, ry, was)) return this.put(b, px, pz, ry); if (this.less(b, px, pz, A, was)) return this.put(b, px, pz, A); }
+      const h = this.probe(b, X, Z, A), g = Math.min(was + 0.003, give); if (!h || g < 1e-4) return false; const px = X + h.nx * g, pz = Z + h.nz * g; return this.less(b, px, pz, A, was) && this.put(b, px, pz, A); }
+    const q = this.past(x, z); if (ok && q <= give) return this.put(b, x, z, ry);
+    // (and over towards where it'd have come out, by the few centimetres: that's what gets it round the corner of something, a picture at a time. Never one way and then the other: that's a gap it doesn't fit)
+    let ex = 0, ez = 0; if (q > 0 && give > 1e-3) { const l = Math.hypot(x - T.x, z - T.z), S = this.side; ex = (x - T.x) / l; ez = (z - T.z) / l; if (this.t - S.t < 0.25 && ex * S.x + ez * S.z < -0.3) ex = ez = 0; else { S.x = ex; S.z = ez; S.t = this.t; ex *= give * 0.96; ez *= give * 0.96; } }
+    for (let i = 0; i < 3; i++) { const k = i ? i > 1 ? 0 : 0.15 : 0.5; if ((k || ex || ez) && this.out(b, X + mx * k + ex, Z + mz * k + ez, A + da * k) && this.past(AT.x, AT.z) <= give) return this.put(b, AT.x, AT.z, A + da * k); }
+    if (Math.abs(da) > 1e-5) for (let i = 0; i < 2; i++) { const k = i ? 0.3 : 1; if (this.out(b, X + mx * k, Z + mz * k, A) && this.past(AT.x, AT.z) <= give) return this.put(b, AT.x, AT.z, A); }      // (no room to turn: along, then)
+    return false; }
+  past(x, z) { const T = this.trip; return Math.max(0, Math.hypot(x - T.x, z - T.z) - T.r); }
+  put(b, x, z, ry) { this.give = Math.max(0, this.give - this.past(x, z)); b.x = x; b.z = z; b.ry = turnTo(ry); return true; }
+  less(b, x, z, ry, was) { return this.into(b, x, z, ry) < was - 1e-4 && this.miss < this.dry + 1e-5; }
+  // the nearest clear place to (x, z), into AT. (Only looking: nothing's knocked)
+  out(b, x, z, ry) { const sl = b.slack || 0; let ok = false; for (let i = 0; i < 4; i++) { const h = this.probe(b, x, z, ry), w = h && h.kind === 'wait'; if (!h || h.d - sl < 0.004 && !w) { ok = true; break; } const d = h.d - sl + (w ? 0 : 0.003); x += h.nx * d; z += h.nz * d; } AT.x = x; AT.z = z; return ok || this.into(b, x, z, ry) < 0.02 && this.miss < this.dry + 1e-5; }
+  // no way on and no way back: it's been up against something at one spot for a second and a half, foot down both ways. Lifted out, to the nearest place with room to drive off from
+  wedged(b, dt) { const W = this.wedge || (this.wedge = { x: 1e9, z: 0, t: 0, f: 0, r: 0, n: 0, d: 0, last: -9 }), g = Math.sign(this.D.goes || 0); if (this.t - this.touchT > 0.5 || b.ride) return; if (Math.hypot(b.x - W.x, b.z - W.z) > 0.6 || this.t - W.last > 4) { W.x = b.x; W.z = b.z; W.t = this.t; W.f = W.r = W.n = 0; } W.last = this.t; if (!g) return; if (g !== W.d) { W.d = g; W.n = 0; } W.n += dt; if (this.touchG !== g) return; if (g > 0) W.f += dt; else W.r += dt; if (this.t - W.t < 1.5 || W.n < 0.7 || W.f < 0.3 || W.r < 0.3 || this.D.busy || b.up > 0.2) return; W.x = 1e9; const D = this.D, to = this.room(b); if (!to) return; D.busy = true;
     D.fade(() => { D.busy = false; if (D.now !== b || this.dead) return; b.x = to[0]; b.z = to[1]; b.ry = to[2]; b.v = b.st = b.kx = b.kz = b.kw = 0; b.rk = null; b.set(); D.place(this.xr()); D.say('Wedged in! Gave you a push out'); }); }
   room(b) { const P = this.P, ok = (x, z, a) => { const s = Math.sin(a), c = Math.cos(a); for (const u of [0, 1.2, 2.4, 3.6]) if (this.into(b, x + s * u, z + c * u, a) > 0) return false; for (const p of this.g.cast) { const r = p.rag && p.rag.root; if (r && p.active !== false && Math.hypot(r.x - x, r.z - z) < 3) return false; } return true; }; for (const road of P ? [true, false] : [false]) for (let r = 1; r < 22; r += 1) for (let i = 0; i < 12; i++) { const q = i * Math.PI / 6 + r, x = b.x + Math.sin(q) * r, z = b.z + Math.cos(q) * r; if (road && P.grassy(x, z)) continue; for (const k of [0, 4, 2, 6, 1, 3, 5, 7]) { const a = turnTo(b.ry + k * Math.PI / 4); if (ok(x, z, a)) return [x, z, a]; } } return null; }
   // how it's moving, taken apart (all of it together) and put back again: along the way it points, and what it's been knocked into doing
@@ -124,13 +157,13 @@ export class Crash {
     const rn = rz * nx - rx * nz, qn = qz * nx - qx * nz, rt = rz * tx - rx * tz, qt = qz * tx - qx * tz;
     if (!o) { const g = this.over.gives(kind, t, px, pz); if (g) { const j = Math.max(0, sp) / (1 / m + rn * rn / I + 1 / g.kg); this.push(A, m, I, nx * j, nz * j, rx, rz, 0.5); this.save(b, A); this.over.fell(g, t, px, pz, nx, nz, A, b); if (sp > 0.4 && g.how !== 'nothing') this.thump(b, g.sound, Math.max(j / m, Math.min(1.7, sp * 0.13)), 0, px, pz, nx, nz, x, z, ry, null, sp); return true; } }
     if (t === YOU && this.hitYou) this.hitYou(b, sp);      // (cops.js: a knock on your health)
-    if (vn >= -1e-4) return false; const K = 1 / m + rn * rn / I + (B ? 1 / M + qn * qn / J : 0), T = 1 / m + rt * rt / I + (B ? 1 / M + qt * qt / J : 0), soft = kind === 'edge' || kind === 'ground', e = sp < 0.9 || kind === 'person' ? 0 : soft ? 0.07 : 0.17, j = Math.min((1 + e) * sp, sp + 4) / K, mu = soft ? 0.2 : B ? 0.32 : 0.38, jt = clamp(-vt / T, -mu * j, mu * j), jx = nx * j + tx * jt, jz = nz * j + tz * jt;
+    if (vn >= -1e-4) return false; const K = 1 / m + rn * rn / I + (B ? 1 / M + qn * qn / J : 0), T = 1 / m + rt * rt / I + (B ? 1 / M + qt * qt / J : 0), soft = kind === 'edge' || kind === 'ground' || kind === 'wait', e = sp < 0.9 || kind === 'person' || kind === 'wait' ? 0 : soft ? 0.07 : 0.17, j = Math.min((1 + e) * sp, sp + 4) / K, mu = soft || me && kind === 'club' ? 0.2 : B ? 0.32 : 0.38, jt = clamp(-vt / T, -mu * j, mu * j), jx = nx * j + tx * jt, jz = nz * j + tz * jt;
     this.push(A, m, I, jx, jz, rx, rz, xr ? 0.3 : me ? 0.62 : 0.85); { const q = xr ? 0.85 : 2.8; A.w = clamp(A.w, -q, q); } this.save(b, A); if (B) { this.push(B, M, J, -jx, -jz, qx, qz, 0.85); B.w = clamp(B.w, -3.2, 3.2); this.drift(o); this.save(o, B); }
-    if (kind !== 'person') this.thump(b, soft ? 'soft' : kind, j / m, vt, px, pz, nx, nz, x, z, ry, o, sp); return false; }
+    if (kind !== 'person' && kind !== 'wait') this.thump(b, soft ? 'soft' : kind, j / m, vt, px, pz, nx, nz, x, z, ry, o, sp); return false; }
   // one of the family's (or the police's) that's been hit: it's loose till it's stopped
   drift(o) { if (o === this.D.now || o.crew) return; if (!o.adrift) { o.adrift = true; if (!o.loose) this.D.take(o); } o.restT = 0; if (!this.L.includes(o)) this.L.push(o); }
   // carried on by a knock: across the way it's pointing, and round
-  slide(b, dt) { if (b.crew || !(b.kx || b.kz || b.kw)) return; const free = !!b.adrift, sp = Math.hypot(b.kx, b.kz), n = Math.min(5, Math.max(1, Math.ceil(Math.max(sp, Math.abs(b.kw || 0) * 2) * dt / HOP))), d = dt / n; for (let i = 0; i < n; i++) { if (!(b.kx || b.kz || b.kw)) break; const x = b.x + b.kx * d, z = b.z + b.kz * d, ry = b.ry + b.kw * d; if (!free && b.v && b.kw) { const A = this.load(b, SA); b.ry += b.kw * d; this.save(b, A); b.ry -= b.kw * d; }      // (turned round while it's going: it carries on the way it was going, not the way it points)
+  slide(b, dt) { if (b.crew || !(b.kx || b.kz || b.kw)) return; const free = !!b.adrift, sp = Math.hypot(b.kx, b.kz), n = Math.min(5, Math.max(1, Math.ceil(Math.max(sp, Math.abs(b.kw || 0) * 2) * dt / HOP))), d = dt / n, K = this.k0, on = b === this.D.now && this.rest >= 0 ? Math.min(1, this.rest / dt) : 1, was = 1 - on; for (let i = 0; i < n; i++) { if (!(b.kx || b.kz || b.kw)) break; const w = b.kw * on + (was ? K.w * was : 0), x = b.x + (b.kx * on + (was ? K.x * was : 0)) * d, z = b.z + (b.kz * on + (was ? K.z * was : 0)) * d, ry = b.ry + w * d; if (!free && b.v && w) { const A = this.load(b, SA); b.ry += w * d; this.save(b, A); b.ry -= w * d; }      // (turned round while it's going: it carries on the way it was going, not the way it points)
         if (this.into(b, x, z, ry) < 0.004) { b.x = x; b.z = z; b.ry = turnTo(ry); } else this.meet(b, x, z, ry, d); }
     // the tyres: they grip across, and (with nobody in it, the handbrake's on) drag along
     // (slip: seconds of hardly any grip, after something a lot heavier than you: dream/heat_van.js)
@@ -194,7 +227,7 @@ export class Crash {
 
   // ---------------------------------------------------------------- each picture
   update(dt) {
-    if (this.dead) return; this.t += dt; if (this.D.now) this.warm(); if (this.daze > 0) this.daze -= dt;
+    if (this.dead) return; this.t += dt; this.give = GIVE; this.rest = -1; { const b = this.D.now, K = this.k0; if (b) { K.x = b.kx || 0; K.z = b.kz || 0; K.w = b.kw || 0; } } if (this.D.now) { this.warm(); this.wedged(this.D.now, dt); } if (this.daze > 0) this.daze -= dt;
     for (let i = this.L.length - 1; i >= 0; i--) { const o = this.L[i]; if (o.e && o.e.taken) { this.drop(o); continue; } if (o === this.D.now || !this.live.includes(o) && !this.D.cars.includes(o)) { o.adrift = false; this.L.splice(i, 1); continue; } let on = false; if (o.adrift) { if (o.kx || o.kz || o.kw) { on = true; this.slide(o, dt); if (o.e) { this.wrote(o); } } else if ((o.restT = (o.restT || 0) + dt) > 0.12) this.stood(o); else on = true; o.set(dt); } if (o.rk && this.rock(o)) on = true; if (!on && !o.adrift) this.L.splice(i, 1); }
     if (this.live.length) for (const L of this.live) if (L.e && L.e.taken) { this.drop(L); break; }      // (somebody's driven off in it: the dream)
     if (this.suns) for (const q of this.suns) if (q.job) { if (q.job.next().done) q.job = null; break; }
