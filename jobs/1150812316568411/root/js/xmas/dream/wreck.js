@@ -42,8 +42,6 @@ export class Wreck {
   feel(c, dt) {
     const s = Math.sin(c.ry), k = Math.cos(c.ry), x = s * c.v + (c.kx || 0), z = k * c.v + (c.kz || 0), V = this.vel || (this.vel = { x, z, ok: false }), was = V.ok; V.ok = !this.D.busy && !this.safe && !c.air; if (was && V.ok) { const j = Math.hypot(x - V.x, z - V.z) - 32 * dt - 0.7; if (j > 0.6) this.hurt(c, j * KNOCK); } V.x = x; V.z = z;
     if (c.flat > (c.flatWas || 0) + 1) this.hurt(c, SPIKES); c.flatWas = c.flat || 0; if (c.life < FIRE) this.hurt(c, dt / 85, true); }      // (on fire it's going by itself)
-  // (heat_van.js: a knock that's spread over a moment, so it doesn't show up above. j: metres a second)
-  knock(j) { const c = this.now; if (this.on && c && c.life !== undefined) this.hurt(c, j * KNOCK); }
   hurt(c, n, free = false) { if (c.wreck || this.safe || this.d.phase !== 'on') return; if (!free) { n = Math.min(n, this.room); this.room -= n; } const was = c.life; c.life = Math.max(0, was - n); const past = (v) => was > v && c.life <= v;
     if (past(0.75)) this.say('⚠️ Your car\'s taking a beating!', 3.5); else if (past(SMOKE)) { this.say('💨 The engine\'s smoking! It won\'t take much more', 4); noise('hiss', this.nose(c, _p), 0.8); } else if (past(FIRE)) { this.say('🔥 Your car\'s on FIRE!', 4); noise('fwump', this.nose(c, _p), 0.8); } }
   nose(c, out) { return c.local(0, 0, c.C.L * 0.34, out).setY((c.y || 0) + (c.C.H || 1.45) * 0.66); }
