@@ -1,0 +1,20 @@
+CTX1 12s SAYS sharper: strips could not be checked
+CTX1 19s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":7539}
+CTX1 19s SAYS extras clubhouse press TypeError: Cannot read properties of undefined (reading 'toFixed')
+    at A.press (eval at evaluate (:311:30), <anonymous>:2:175)
+    at ClubThings.press (http://localhost:43505/js/xmas/club_things.js?v=53fe5ba751:62:106)
+    at C.press (eval at evaluate (:311:30), <anonymous>:2:37)
+    at default.press (http://localhost:43505/js/xmas/extras/clubhouse.js?v=412b055533:13:43)
+    at Extras.ask (http://localhost:43505/js/xmas/extras/extras.js?v=8ebc77e4da:52:96)
+    at Extras
+CTX1 20s 
+7.950,1.600,7.915 [] poster bad  held false extra null door false remote false n 1
+7.960,1.488,8.047 [] poster bad  held false extra null door false remote false n 1
+7.960,1.393,7.915 [] poster bad  held false extra null door false remote false n 1
+7.960,1.298,7.783 [] poster bad  held false extra null door false remote false n 1
+SAID Bingo! Press to play
+CTX1 20s errors 0
+CTX1 20s PROBLEMS 2 warning sharper: strips could not be checked
+   warning extras clubhouse press TypeError: Cannot read properties of undefined (reading 'toFixed')
+    at A.press (eval at evaluate (:311:30), <anonymous>:2:175)
+    at ClubThings.press (http://localhost:43505/js/xmas/club_things
