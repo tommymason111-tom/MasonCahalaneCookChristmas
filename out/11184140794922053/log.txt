@@ -1,0 +1,7 @@
+xnew-roam 38s in
+xnew-roam 60s page {"again":"function","world":true,"keys":["switchTo","busy","waiting","hall","pick","times","pause","onChip","setPiece","readout","takeMeBack","again","comfort","ui","renderer","world","menu"]}
+xnew-roam 61s cast lisa joan charli karen paul michael sophie jimmy 
+xnew-roam 73s   drove juke 0 m, faults so far none
+xnew-roam 73s   did picked up 1, to the mouth 1, door 3, grabbed joan 1, thing picked up 1, no fight 1, grabbed michael 1
+xnew-roam 73s   said You can stroke Teddy: put your hand on him / That's Teddy's ball: pick it up and throw it for him! / Stroke Teddy, or hold a hand out low for his paw. He'll fetc / The sat nav: touch Nan's house or Clubhouse with a finger
+xnew-roam 73s   most items 36
