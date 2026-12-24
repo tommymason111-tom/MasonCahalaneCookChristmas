@@ -1,0 +1,2 @@
+iphone-sandybay-roam 53s {"ms":14.2,"ms2":11.3,"cast":"lisa 6.7,-0.2 | joan 4.8,-1.2 | charli 0.3,-6.4 | karen 9.9,-4.2 | paul 6.3,-3.0 | michael 6.6,0.7 | sophie 4.6,0.9 | jimmy 1.7,0.7","extras":null,"again":9.8}
+iphone-sandybay-roam 53s PROBLEMS 1 warning sharper: strips could not be checked
