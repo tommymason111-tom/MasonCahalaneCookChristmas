@@ -1,0 +1,2 @@
+clubpics 36s FAILED ENOENT: no such file or directory, open 'undefined/00_door.png'
+clubpics 36s no errors
