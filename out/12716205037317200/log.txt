@@ -1,0 +1,2 @@
+p6stop 71s {"slow":[],"first":{"n":139,"game":5.7,"draw":4.5,"cars":0.4,"nextDraw":5.4},"early":true,"worst":{"standing":40.3,"off to it":30.8,"round it":19,"beside it":13.3},"most":{"standing":431,"off to it":3199,"round it":968,"beside it":223},"shown":{"shown":4,"whole":1},"n":292}
+p6stop 71s PROBLEMS 1 warning sharper: strips could not be checked
