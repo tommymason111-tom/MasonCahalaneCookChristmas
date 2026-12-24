@@ -1,0 +1,8 @@
+v2 32s console sharper: strips could not be checked
+v2 66s console WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+v2 77s 
+OK  the kitchen hot | lit tap true held true press on true 1.00 off true | moved 0.82 hot  stays 0.82 | hand in it true | from back tap true true | told: Turn it, or just press
+OK  the kitchen cold | lit tap true held true press on true 1.00 off true | moved 0.82 hot  stays 0.82 | hand in it true | from back tap true true 
+slowest picture 47.9 over 40 ms 1 of 1164
+v2 77s PROBLEMS 2 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
