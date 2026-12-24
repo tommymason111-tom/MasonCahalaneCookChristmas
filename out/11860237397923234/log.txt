@@ -28,3 +28,6 @@ x4 63s towel after {"do":"🧽 WIPE THE BAR","at":"543,550,193,52","act":"🍸 M
 x4 64s bell before {"do":"🔔 RING THE BELL","at":"542,550,196,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
 x4 64s bell after {"do":"🔔 RING THE BELL","at":"542,550,196,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 5
 x4 66s handles {"arms":[32,32],"near":true}
+x4 66s away and back [["here",true,49],"here",true,49,"🥃 ADD GIN"]
+x4 66s PROBLEMS 2 warning EMPTY PICTURE watch put on at 3 s
+   soda: White rum and cola
