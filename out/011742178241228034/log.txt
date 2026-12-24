@@ -1,0 +1,20 @@
+tapsT 87s 
+OK  the kitchen hot stood -4.30,-10.56 true true true 1.00 falls 0.44 u 1.00 cut 36 true
+OK  the kitchen cold stood -4.16,-10.56 true true true 1.00 falls 0.44 u 1.00 cut 36 true
+OK  the shower room basin mix stood -0.59,-9.34 true true true 1.00 falls 0.18 u 1.00 cut 44 true
+OK  the shower flow stood -0.62,-7.60 true true true 1.00 falls 1.76 u 1.00 cut 98 true
+OK  the shower temp stood -0.62,-7.60 true true true 1.00 falls 1.76 u 1.00 cut 98 true
+OK  the bath's cold tap cold stood 3.75,-1.93 (over it) true true true 1.00 falls 0.44 u 1.00 cut 100 true
+OK  the bath's hot tap hot stood 3.67,-2.20 (over it) true true true 1.00 falls 0.44 u 1.00 cut 100 true
+OK  the bathroom basin mix stood 2.78,-1.73 true true true 1.00 falls 0.17 u 1.00 cut 32 true
+OK  the outside tap cold stood 5.39,-8.71 true true true 1.00 falls 0.10 u 1.00 cut 32 true
+OK  the room put back exactly: 4 meshes, corners different 0 live false things in the scene 395 408 showing 0 0
+OK  went off by itself after 45.5 s; steam 52 hot 1.00
+cost a picture (ms): off 0.0001 one on 0.0065
+cups about: the kettle 0.22x0.24x0.19, a mug 0.14x0.10x0.10, a mug 0.14x0.10x0.10, a mug 0.14x0.10x0.10, Grandad's mug 0.14x0.10x0.10
+OK  the kettle filled 1.00 water in it false runs over 1 falls 0.111 not 0.215
+OK  a mug filled 1.00 water in it true runs over 1 falls 0.171 not 0.111
+OK  a mug filled 1.00 water in it true runs over 1 falls 0.171 not 0.171
+LINES lisa: chatter / lisa: teddyKiss / michael: chatter / joan: chatter / jimmy: chatter / paul: How much are nails like that, then? / charli: chatter / sophie: You don't want to know, Uncle Paul. / lisa: chatter / paul: I've got a tin of gloss in the van. Same red. Ten-year guarantee. / karen: chatter / sophie: ...Do you do gel? / paul: I do radiators. / michael: chatter / karen: Look what Mum's found. You, me and the greenhouse. / lisa: Aww! Look at my little sandals. / sophie: chatter / karen: That's the day before you put a football through it. / jimmy: chatter / joan: chatter / lisa: It was YOUR football! / karen: It was your FOOT, Lisa. / charli: chatter / lisa: I was seven! ...It was a good shot, though. / michael: wobble / joan: lovely / jimmy: chatter / lisa: teddyLost / karen: Mum, will you sit down a minute? You've not stopped. / michael: wobble
+all right
+tapsT 87s no errors
