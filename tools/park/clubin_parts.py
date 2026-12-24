@@ -469,7 +469,7 @@ def furniture(h):
     n = [0]
     def sit(u, w, ry, g, cushion=True):
         h.group = g
-        with h.at(u, FLOOR, -w, ry=ry + (((n[0] * 53) % 11) - 5) * .012): chair(h, cushion, n[0]); h.seat(.5)
+        with h.at(u, FLOOR, -w, ry=ry + (((n[0] * 53) % 11) - 5) * .012): chair(h, cushion, n[0]); h.seat(.535 if cushion else .42)
         n[0] += 1; h.solid(u, -w, .44, .44, .47); h.solid(u - .24 * math.sin(ry), -w - .24 * math.cos(ry), .48 if abs(math.cos(ry)) > .5 else .08, .08 if abs(math.cos(ry)) > .5 else .48, .9)
     def tab(u, w, g):
         h.group = g
@@ -487,7 +487,7 @@ def furniture(h):
         for w in (1.09, 1.74): sit(u - .56 - .04 * (k % 2), w, E, 'south'); sit(u + .57, w + .02 * k, F, 'south')
     for u, w in ((2.08, 3.71), (2.84, 3.71), (3.60, 3.71), (-3.05, 5.14), (-2.3, 5.14), (2.45, 5.2), (3.42, 4.98), (4.55, 5.17), (5.2, 5.16)):
         h.group = 'bar'
-        with h.at(u, FLOOR, -w, ry=math.pi + .1 * math.sin(u * 7)): stool(h); h.seat(.75)
+        with h.at(u, FLOOR, -w, ry=math.pi + .1 * math.sin(u * 7)): stool(h); h.seat(.76)
         h.solid(u, -w, .44, .44, .75); h.solid(u, -w + .25, .4, .08, 1.06)
     h.group = 'north'
     with h.at(4.12, FLOOR, -2.98, ry=.32): highchair(h)
