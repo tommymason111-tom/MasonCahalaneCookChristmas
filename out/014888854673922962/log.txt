@@ -1,0 +1,11 @@
+nx_vr 10s in
+nx_vr 11s start [2.85,2.25,-0.75]
+nx_vr 12s lid {"tilt":0.82,"at":"lid","dist":0.064,"stuck":true,"lidHeld":"chlid","popAtMm":60,"pulses":4,"lidOff":0.267,"n":73}
+nx_vr 13s lid back on {"over":true,"shut":true,"lidGone":true,"lids":0}
+nx_vr 15s squeeze + twist {"stuck":true,"twistRad":0.72,"held":null,"lids":1}
+nx_vr 16s a sweet {"n":73,"at":"sweet","held":"minihero","n2":72,"eaten":true,"after":0,"wrap":1}
+nx_vr 18s several [["minihero","minihero","minihero"],69]
+nx_vr 20s tip it up {"was":69,"left":25,"bits":26}
+nx_vr 22s table {"far":0.67,"alone":null,"steady":"lid","open":true,"lid":"chlid"}
+nx_vr 31s radar {"asks":["ask","5.1","0.92"],"taken":[true,"ta","nibble","0.4"],"after":["",null,"wander"],"said":["joan: Is that my tin? Wait for me!","🍫📡 Nan heard that from 5 metres away","joan: Sophie, darling, come and look. This is Pat's youngest, Ryan.","That's Teddy's ball: pick it up and throw it for him!","joan: Is there a Double Decker in there? No rush. Well, a bit of a rush.","lisa: He can have a bit of my turkey. It's Christmas. And some gravy. And a roastie.","joan: Mmm! Merry Christmas, sweetheart.","tommy: Nan, you've sent the whole family a voice note of your pocket. Again.","You can stroke Teddy: put your hand on him","michael: Did I tell you what my mum said to me in 1994? I'll tell you anyway.","paul: That's a new phone. How much was that?"]}
+nx_vr 31s PROBLEMS 1 warning sharper: strips could not be checked
