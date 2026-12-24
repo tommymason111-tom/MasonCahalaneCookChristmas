@@ -1,0 +1,6 @@
+k_doors 12s SAYS sharper: strips could not be checked
+k_doors 21s in {"club":"here","C":true,"parts":["darts","telly","chairs"],"ms":9198}
+k_doors 21s 
+no doors
+k_doors 21s errors 0
+k_doors 21s PROBLEMS 1 warning sharper: strips could not be checked
