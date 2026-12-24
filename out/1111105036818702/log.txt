@@ -1,3 +1,6 @@
 ui2-no 29s in sandybayroam
 ui2-no 34s SAYS sharper: strips could not be checked
 ui2-no 36s SAYS sharper: strips could not be checked
+ui2-no 88s dream:guns:stars:toast:hint on guns 6 cls ready flat playing ui-grabmode ui-nothrow ui-drive ui-gun ui-guns ui-guns2
+ui2-no 89s   390x844 dream-stars hud-obj hud-pause hud-toast stick btn-eat btn-sit hint btn-fire btn-swap btn-away glovebox satnav
+ui2-no 89s     OVER: hud-toast x hint 162x31 [16,244,374,328] [114,244,276,275] ; btn-eat* x btn-sit* 76x58 [182,746,258,822] [176,708,272,804]
