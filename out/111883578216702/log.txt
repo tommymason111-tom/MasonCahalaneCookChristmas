@@ -16,3 +16,10 @@ ui3-insets 93s   375x667 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-s
 ui3-insets 93s     OVER: btn-jump* x ask-no* 49x12 [179,393,243,457] [195,351,291,405]
 ui3-insets 95s   667x375 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump ask-yes ask-no
 ui3-insets 95s     OVER: hud-toast x btn-jump* 64x40 [260,52,595,141] [471,101,535,165]
+ui3-insets 97s   844x390 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump ask-yes ask-no
+ui3-insets 97s     OVER: hud-toast x btn-jump* 64x32 [348,52,725,141] [613,109,677,173]
+ui3-insets 102s hangry:job:dials job paul
+ui3-insets 103s   390x844 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
+ui3-insets 105s   375x667 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
+ui3-insets 107s   667x375 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
+ui3-insets 109s   844x390 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
