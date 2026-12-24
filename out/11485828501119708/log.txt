@@ -1,0 +1,1 @@
+poolvr 46s console WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
