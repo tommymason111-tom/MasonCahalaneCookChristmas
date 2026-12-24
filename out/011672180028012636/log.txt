@@ -1,0 +1,29 @@
+mvr 15s console sharper: strips could not be checked
+mvr 16s up {"state":"here","ms":2062,"worst":0,"over40":0}
+mvr 18s 1optic ms 21  {"rack":true,"held":"bar_w41","tap":null,"ty":null,"w":0,"full":0,"foam":0,"parts":"{}","card":"Hold it up under a bottle","live":1,"done":"","dose":""}
+mvr 24s 2under ms 52  {"t":"whisky","y0":1.358457064957321,"push":0,"held":"bar_w41","tap":"whisky","ty":"optic","w":1,"full":0,"foam":0,"parts":"{}","card":"Push it up!","live":1,"done":"","dose":""}
+mvr 31s 3push ms 21  {"held":"bar_w41","tap":"whisky","ty":"optic","w":1,"full":0.08,"foam":0,"parts":"{\"whisky\":0.06623931623931624}","card":"One measure...","live":1,"done":"","dose":"whisky"}
+mvr 34s 4once ms 16  {"held":"bar_w41","tap":"whisky","ty":"optic","w":1,"full":0.18,"foam":0,"parts":"{\"whisky\":0.16798196898183299}","card":"Down a bit and up again for another","live":1,"done":"","dose":""}
+mvr 39s 5double ms 26  {"held":"bar_w41","tap":"whisky","ty":"optic","w":1,"full":0.36,"foam":0,"parts":"{\"whisky\":0.3457785577213466}","card":"Down a bit and up again for another","live":1,"done":"","dose":""}
+mvr 42s 6soda ms 27  {"after":"","card0":"Push it up!","held":"bar_w41","tap":"cola","ty":"soda","w":1,"full":0.87,"foam":0.01,"parts":"{\"whisky\":0.3457785577213466,\"cola\":0.5106476605053133}","card":"That's it...","live":1,"done":"Double whisky","dose":""}
+mvr 47s 7full ms 25  {"a":{"held":"bar_w41","tap":"cola","ty":"soda","w":1,"full":0.96,"foam":0.01,"parts":"{\"whisky\":0.3457785577213466,\"cola\":0.6047478821051945}","card":"That's full","live":1,"done":"Double whisky","dose":""},"held":"bar_w41","tap":"cola","ty":"soda","w":1,"full":0.96,"foam":0.01,"parts":"{\"whisky\":0.3457785577213466,\"cola\":0.6047478821051945}","card":"That's full","live":1,"done":"Double whisky","dose":""}
+mvr 49s 8ice ms 14  {"l":"bar_lay","stick":false,"r":{"held":"bar_w41","tap":null,"ty":null,"w":0,"full":0.96,"foam":0.01,"parts":"{\"whisky\":0.3457785577213466,\"cola\":0.6047478821051945}","card":"Lovely!","live":1,"done":"Double whisky and cola","dose":""}}
+mvr 51s 9tip ms 19  {"cubes":[null,5],"iceIn":false,"r":{"held":"bar_w41","tap":null,"ty":null,"w":0,"full":0.96,"foam":0.01,"parts":"{\"whisky\":0.3457785577213466,\"cola\":0.6047478821051945}","card":"Lovely!","live":1,"done":"Double whisky and cola","dose":""}}
+mvr 55s 10drop ms 24  {"held":null,"tap":null,"ty":null,"w":null,"full":null,"foam":null,"parts":null,"card":null,"live":1,"done":"Double whisky and cola","dose":"","scoop":"4.25"}
+mvr 58s 11mug ms 15  {"o0":true,"a":{"held":"bar_w41","tap":null,"ty":null,"w":0,"full":0,"foam":0,"parts":"{}","card":"Stand it under a spout","live":2,"done":"Double whisky and cola","dose":""},"b":{"held":"bar_w41","tap":"coffee","ty":"coffee","w":1,"full":0,"foam":0,"parts":"{}","card":"Press the orange button","live":2,"done":"Double whisky and cola","dose":""},"stood":[null,"coffee"],"card":"Press the orange button"}
+mvr 60s 12press ms 18  {"dose":1.1972222222222255,"stood":["tumbler,0.96","mug,0.23"],"card":"Here it comes..."}
+mvr 65s 13jug ms 22  {"o0":true,"stood":["tumbler,0.96,","mug,0.58,coffee","pot,0.83,"],"held":"bar_w41","tap":"milk","ty":"steam","w":1,"full":0.83,"foam":0.13,"parts":"{\"milk\":0.7}","card":"Froth it up...","live":3,"done":"Double whisky and cola","dose":""}
+mvr 67s 14take ms 34  {"held":"bar_w41","tap":null,"ty":null,"w":0,"full":0.58,"foam":0.01,"parts":"{\"coffee\":0.569801230150454}","card":"That's lovely and frothy","live":3,"done":"Double whisky and cola,Black coffee","dose":""}
+mvr 70s 15pour ms 22  {"a":[0,0.985],"b":[0,0.985],"up":0.10880614182547821,"spill":false,"r":{"held":"bar_w41","tap":null,"ty":null,"w":0,"full":0.98,"foam":0.02,"parts":"{\"coffee\":0.569801230150454,\"milk\":1.0228908956005762}","card":null,"live":3,"done":"Double whisky and cola,Latte","dose":""}}
+mvr 72s 16latte ms 19  {"held":"bar_w41","tap":null,"ty":null,"w":0,"full":0.98,"foam":0.02,"parts":"{\"coffee\":0.569801230150454,\"milk\":1.0228908956005762}","card":null,"live":3,"done":"Double whisky and cola,Latte","dose":""}
+mvr 74s 17handle ms 15  {"own":true,"k":-0.6320205496966046,"vis":true}
+mvr 76s 18home ms 13  {"k":[0,0],"vis":[false,null]}
+mvr 78s 19till ms 14  {"t":1}
+mvr 80s 20washer ms 17  {"door":false,"held":true,"t":0.9774282723715723}
+mvr 88s 21shut ms 51  {"t0":1,"w":{"on":5.06944444444439,"hot":0,"was":0,"n":0,"open":false,"go":53.09444444444069},"after":{"on":-7.262940249219696e-14,"hot":58.40277777777814,"was":0,"n":1,"open":false,"go":57.70555555555075}}
+mvr 90s 22bell ms 12  {"own":true,"rings":1,"a":0.3270607666761424,"q":3}
+mvr 93s 23after ms 15  {"rings":1,"a":0.06,"q":2}
+mvr 94s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'it')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:167)
+    at async <anonymous>:337:30
+mvr 94s PROBLEMS 1 warning sharper: strips could not be checked
