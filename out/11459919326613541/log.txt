@@ -59,3 +59,13 @@ GP 33s tyre parked: tyre -1, flat 1,0,0,0, the rim's at 0.275 and the lowest of 
 GP 36s burst at 14 tyre 0 spun false
 GP 36s burst at 14 0s 0m v0.1 1° cc, 0.5s 0.1m v0 10° cc, 1s 0.1m v0.1 11° cc, 1.5s 0m v0.1 16° cc, 2s 0.1m v0.1 19° cc, 2.5s 0.1m v0.1 19° cc, 3s 0.4m v2.2 27° cc, 3.5s 2m v3 55° cc, 4s 3.5m v3 82° cc, 4.5s 3.9m v1.3 90° cc, 5s 3.1m v4.9 96° cc, 5.5s 3.5m v7.5 107° cc, 6s 6.2m v7.5 115° cc, 6.5s 9.4m v7.5 122° cc, 7s 12.9m v7.5 126° cc, 7.5s 16.4m v7.5 129° cc, 8s 19.9m v7.5 132° cc, 8.5s 23.5m v7.5 133° cc
 GP 36s burst at 14 end: drive up 0 v 6.48 crew 2 car/car their car true/true, own drive true, off by -6.61 m
+GP 38s two gone tyre 0 spun true
+GP 38s two gone 0s 0.2m v13.7 4° cc, 0.5s 5.3m v7.1 90° cc, 1s 8.1m v3.9 115° cc, 1.5s 9.2m v0.8 119° cc, 2s 9.2m v0 120° cc, 2.5s 9.2m v0 120° cc, 3s 9.2m v0.7 120° cc, 3.5s 9.3m v4.3 147° cc, 4s 10.8m v7.5 171° cc, 4.5s 14.1m v7.5 197° cc, SECOND: n 2, 5s 17.9m v7.5 220° cc, 5.5s 20m v0 271° cc, 6s 20m v0 271° cc, 6.5s 20m v0 271° oo, 7s 20m v0 271° ff, 7.5s 20m v0 271° ff, 8s 20m v0 271° ff, 8.5s 20m v0 271° ff
+GP 38s two gone end: drive up 0.021 v 0 crew 0 foot/foot their car false/false, own drive true, off by 7.62 m
+GP 40s driver out driver limp 0.01 v 14
+GP 40s driver out 0s 0.2m v13.9 0° cc, 0.5s 6.8m v12.4 1° cc, 1s 12.7m v10.9 3° cc, 1.5s 17.7m v9.1 6° cc, 2s 21.7m v7.4 9° cc, 2.5s 25m v5.9 10° cc, 3s 27.6m v4.4 12° cc, 3.5s 29.4m v2.9 13° cc, 4s 30.4m v1.4 14° cc, 4.5s 30.7m v0 14° cc, 5s 30.7m v0 14° co, 5.5s 31.6m v3.5 24° co, 6s 34.1m v7.1 31° cf, 6.5s 38.5m v10.7 37° cf, 7s 44.7m v14 47° cf, 7.5s 51.6m v14 56° cf, 8s 58.6m v14 61° cf, 8.5s 65.6m v14 64° cf
+GP 40s driver out end: drive up 0 v 14 crew 1 car/foot their car true/true, own drive true, off by 9.27 m
+GP 48s chase {"body":82,"tyre":6,"glass":14,"home":3,"ground":3} downed 5, cars hurt now 2, score {"Getting away":801.8333333332906,"Police":1050,"Tyres":500}
+GP 48s chase cops off off foot car foot foot car off; cars drive0 dead0 drive2
+GP 48s chase put away: 0 ok whole true drive,ok whole true dead,ok whole true drive
+GP 48s PROBLEMS 1 warning sharper: strips could not be checked
