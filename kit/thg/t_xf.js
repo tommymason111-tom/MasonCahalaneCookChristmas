@@ -1,6 +1,6 @@
 // the floor helper's surprises: t_xf.js LABEL which place [pics]
-const kit = require('../floorw/kit2.js'), fs = require('fs'), OUT = process.env.WORK + '/../sw/xf_';
-fs.mkdirSync(process.env.WORK + '/../sw', { recursive: true });
+const kit = require('../floorw/kit2.js'), fs = require('fs'), OUT = process.env.WORK + '/../xfpics/xf_';
+fs.mkdirSync(process.env.WORK + '/../xfpics', { recursive: true });
 module.exports = async (o) => { const { log, args } = o, which = args[0], place = args[1] || 'sandybay', pics = args[2] === '1'; const pg = await kit.open({ ...o, place }); log('in');
   const ok = await pg.waitForFunction(w => { const E = window.XM && XM.game.extras; return E && E.by[w]; }, which === 'plan' ? 'statues' : 'statues', { timeout: 150000 }).then(() => 1).catch(() => 0); log('extras', ok); if (!ok) return;
   await pg.evaluate(() => { const P = XM.player, T = XM.THREE, V = T.Vector3; window.TOLD = []; const E = XM.game.extras, t0 = E.tell.bind(E); E.tell = (...a) => { TOLD.push(a.slice(0, 3).join(' | ')); return t0(...a); };
