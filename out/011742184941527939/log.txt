@@ -1,0 +1,23 @@
+spin 4s CON THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+spin 25s {"ms":10921,"phase":"on","holding":"pistol","driving":true,"at":[21.8,0.9,51.5],"lying":30,"geos":[269,392]}
+spin 35s seat 0 uLegL -0.24,0.53,0.11 | lLegL -0.21,0.43,0.48 | lLegR -0.57,0.43,0.48 parts pelvis,chest,head,uArmL,lArmL,uArmR,lArmR,uLegL,lLegL,uLegR,lLegR
+spin 35s seat 1 uLegL 0.54,0.53,0.12 | lLegL 0.58,0.42,0.53 | lLegR 0.2,0.42,0.53 parts pelvis,chest,head,uArmL,lArmL,uArmR,lArmR,uLegL,lLegL,uLegR,lLegR
+spin 35s meshes 
+spin 35s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 35s v 10: 7.5 m, 168 deg, 1.5 s, against {"car":1}
+spin 35s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 35s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 35s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 35s v 10: 7.5 m, 168 deg, 1.5 s, against {}
+spin 35s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 35s v 11.6: 10 m, 210 deg, 1.7 s, against {}
+spin 35s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 35s v 10.1: 6.3 m, 165 deg, 1.2 s, against {"post":2,"home":8}
+spin 35s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 35s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 35s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 35s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 35s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 35s v 10.1: 7.5 m, 168 deg, 1.5 s, against {}
+spin 35s bursts 16 you in true
+spin 35s PROBLEMS 1 warning sharper: strips could not be checked
