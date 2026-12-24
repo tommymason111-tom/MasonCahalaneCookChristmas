@@ -1,2 +1,0 @@
-ptw 55s {"cars":[["captur",5,3.52],["ecosport",-3.96,9.97],["juke",10.34,9.97],["bmw",-9.41,9.97]],"pics":["photo","front","rear","other","kerb","street","seat"],"inside":[],"touch":[0,0,0],"into":0,"hit":[]}
-ptw 55s no errors
