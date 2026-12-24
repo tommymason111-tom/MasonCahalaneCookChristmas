@@ -1,0 +1,20 @@
+gtt 12s in {"at":[1.47,0.64,-2.82],"phone":[-3.13,0.5275,-3.38]}
+gtt 16s case tapped {"x":215,"y":360,"over":"CANVAS"}
+gtt 17s went [true,"there",32]
+gtt 18s walk 2.78
+gtt 19s home tapped {"x":215,"y":363,"over":"CANVAS"}
+gtt 20s back [false,"shut","0.00",true]
+gtt 21s to phone ["0.52",null]
+gtt 22s phone tapped {"x":215,"y":373,"over":"CANVAS"}
+gtt 22s got ["Sophie's phone","SELFIE",339,632,38,"flex"]
+gtt 22s SELFIE tapped {"x":358,"y":651}
+gtt 24s come ["come","count",241,true]
+gtt 26s snap ["done",55,true]
+gtt 29s selfie again [true,"come"]
+gtt 30s restart in selfie {"before":{"away":false,"selfie":"come","case":"shut"},"ms":13,"away":false,"case":"shut","selfie":"off","held":null,"home":[-3.13,0.53,-3.38],"cast":[],"out":[],"me":[0,1.72,1.16],"start":[0,1.1550000000000002]}
+gtt 30s beach again true
+gtt 31s restart at beach {"before":{"away":true,"selfie":"off","case":"there"},"ms":10,"away":false,"case":"shut","selfie":"off","held":null,"home":[-3.13,0.53,-3.38],"cast":[],"out":[],"me":[0,1.72,1.16],"start":[0,1.1550000000000002]}
+gtt 31s mid fade [false,true,"going"]
+gtt 33s restart mid fade {"before":{"away":false,"selfie":"off","case":"going"},"ms":2,"away":false,"case":"shut","selfie":"off","held":null,"home":[-3.13,0.53,-3.38],"cast":[],"out":[],"me":[0,1.72,1.16],"start":[0,1.1550000000000002]}
+gtt 35s closing {"on":true,"after":false,"dark":null,"mine":null,"loose":false,"tap":"(ray, maxDist = 3) => {\n      let best ="}
+gtt 36s PROBLEMS 1 warning sharper: strips could not be checked
