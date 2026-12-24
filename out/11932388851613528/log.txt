@@ -1,0 +1,53 @@
+O5 19s ready true cops true in 10108 ms
+O5 82s [
+ {
+  "mins": 10,
+  "pictures": 18000,
+  "jumps": {
+   "|D.update,cops.clash,cops.update": {
+    "n": 2,
+    "worst": 0.3,
+    "at": "-95.1 ; 272.9 ; 1.6 ;  ; D.update 0.38 / cops.clash 0.03 / cops.update 0.03"
+   },
+   "ground|meet,slide,D.update": {
+    "n": 2,
+    "worst": 0.13,
+    "at": "-107.8 ; 88.2 ; 5.1 ; ground 0.17 f 0.9 ; meet 0.25 / slide 0.06 / D.update 0.30"
+   },
+   "ground|meet,D.update": {
+    "n": 2,
+    "worst": 0.22,
+    "at": "-110.8 ; 180.5 ; -2.3 ; ground 0.22 f 0.8 ; meet 0.30 / D.update 0.30"
+   },
+   "ground|meet,D.update,van.clash": {
+    "n": 3,
+    "worst": 0.27,
+    "at": "-152.7 ; 127.3 ; 0.1 ; ground 0.32 f 1.6 ; meet 0.28 / D.update 0.29 / van.clash 0.04"
+   },
+   "home|meet,D.update": {
+    "n": 2,
+    "worst": 0.29,
+    "at": "-112.1 ; -4.6 ; -1.9 ; home 0.02 f 1.9 ; meet 0.16 / D.update 0.35"
+   },
+   "club|meet,D.update": {
+    "n": 2,
+    "worst": 1.14,
+    "at": "-101.3 ; 168.3 ; 5.1 ; club 1.30 f 3.4 ; meet 1.31 / D.update 1.31"
+   },
+   "club|D.update,cops.clash,cops.update": {
+    "n": 1,
+    "worst": 1.01,
+    "at": "-99.9 ; 166.5 ; 6.7 ; club 1.20 f 3.3 ; meet 1.23 / D.update 1.23 / cops.clash 0.03 / cops.update 0.03"
+   }
+  },
+  "longestInOneSpot": 74,
+  "spots": [
+   "-15,11 v 0.3",
+   "-14,10 v 0.0",
+   "-16,4 v 0.0"
+  ],
+  "km": 2.71,
+  "still": true
+ }
+]
+O5 82s PROBLEMS 1 warning sharper: strips could not be checked
