@@ -1,0 +1,33 @@
+QO_s3 19s visit 1: ready at 7617 ms, pressed 1100 ms on, everybody in at NaN (from the press), sent before ready 618 MB, between ready and the press 33 MB, in the 10 s after 258 MB, longest step 181 ms, over 60: 9, longest task 372
+QO_s3 19s    +1199 ms: 72 ms step, sent nothing big
+QO_s3 19s    +1307 ms: 160 ms step, sent 48MB 4096x3072 ImageBitmap 74ms, 48MB 4096x3072 ImageBitmap 60ms [WebGLShadowMap.base quality.js 502 < sm.render quality.js 508 < Look.render look.js 142 < Object.frame main.js 984 | Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:36755/js/xmas main.js 199]
+QO_s3 19s    +1496 ms: 179 ms step, sent nothing big
+QO_s3 19s    +3367 ms: 102 ms step, sent nothing big
+QO_s3 19s    +5133 ms: 118 ms step, sent nothing big
+QO_s3 19s    +6652 ms: 61 ms step, sent nothing big
+QO_s3 19s    +6731 ms: 99 ms step, sent nothing big
+QO_s3 19s    +8475 ms: 181 ms step, sent 48MB 4096x3072 ImageBitmap 40ms, 48MB 4096x3072 ImageBitmap 33ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:36755/js/xmas main.js 199]
+QO_s3 19s    +9909 ms: 146 ms step, sent 32MB 4096x2048 ImageBitmap 25ms, 32MB 4096x2048 ImageBitmap 31ms [WebGLShadowMap.base quality.js 502 < sm.render quality.js 508 < Look.render look.js 142 < Object.frame main.js 984 | Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:36755/js/xmas main.js 199]
+QO_s3 19s    came in, after the press: lisa 1.5, joan 3.4, charli 5.3, karen 6.8, paul 8.5, michael 9.9
+QO_s3 19s    marks {"photos":4511,"ready":7617,"family":7756,"in-lisa":7757,"in-joan":10209,"in-charli":12065,"in-karen":13847,"in-paul":15445,"in-michael":17186,"in-sophie":18623}
+QO_s3 38s visit 2: ready at 6779 ms, pressed 1187 ms on, everybody in at 8593 (from the press), sent before ready 618 MB, between ready and the press 113 MB, in the 10 s after 656 MB, longest step 253 ms, over 60: 5, longest task 383
+QO_s3 38s    +8 ms: 253 ms step, sent 48MB 4096x3072 ImageBitmap 48ms, 48MB 4096x3072 ImageBitmap 45ms, 48MB 4096x3072 ImageBitmap 49ms, 32MB 4096x2048 ImageBitmap 29ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:36755/js/xmas main.js 199]
+QO_s3 38s    +2355 ms: 139 ms step, sent 32MB 4096x2048 ImageBitmap 28ms, 32MB 4096x2048 ImageBitmap 28ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:36755/js/xmas main.js 199]
+QO_s3 38s    +2508 ms: 138 ms step, sent nothing big
+QO_s3 38s    +4196 ms: 61 ms step, sent nothing big
+QO_s3 38s    +4270 ms: 171 ms step, sent 32MB 4096x2048 ImageBitmap 28ms, 32MB 4096x2048 ImageBitmap 31ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:36755/js/xmas main.js 199]
+QO_s3 38s    came in, after the press: lisa -0.7, joan -0.6, charli -0.4, karen -0.3, paul -0.2, michael -0.1, sophie 2.7, jimmy 4.5
+QO_s3 56s visit 3: ready at 7006 ms, pressed 1029 ms on, everybody in at 892 (from the press), sent before ready 618 MB, between ready and the press 81 MB, in the 10 s after 816 MB, longest step 423 ms, over 60: 7, longest task 442
+QO_s3 56s    +16 ms: 423 ms step, sent 32MB 4096x2048 ImageBitmap 27ms, 32MB 4096x2048 ImageBitmap 27ms, 32MB 4096x2048 ImageBitmap 34ms, 48MB 4096x3072 ImageBitmap 49ms, 48MB 4096x3072 ImageBitmap 46ms, 32MB 4096x2048 ImageBitmap 26ms, 32MB 4096x2048 ImageBitmap 26ms, 48MB 4096x3072 ImageBitmap 38ms, 48MB 4096x3072 ImageBitmap 37ms, 32MB 4096x2048 ImageBitmap 31ms [WebGLShadowMap.base quality.js 502 < sm.render quality.js 508 < Look.render look.js 142 < Object.frame main.js 984 | Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:36755/js/xmas main.js 199]
+QO_s3 56s    +474 ms: 86 ms step, sent 32MB 4096x2048 ImageBitmap 29ms, 32MB 4096x2048 ImageBitmap 31ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:36755/js/xmas main.js 199]
+QO_s3 56s    +4081 ms: 116 ms step, sent nothing big
+QO_s3 56s    +5548 ms: 76 ms step, sent 32MB 4096x2048 ImageBitmap 30ms, 32MB 4096x2048 ImageBitmap 26ms [go details_25b.js 493 < Object.fn details_25b.js 491 < Object.update details.js 157 < Object.frame main.js 975]
+QO_s3 56s    +5834 ms: 70 ms step, sent 48MB 4096x3072 ImageBitmap 38ms, 2MB 1024x512 HTMLCanvasElement 3ms [go details_25b.js 493 < Object.fn details_25b.js 491 < Object.update details.js 157 < Object.frame main.js 975]
+QO_s3 56s    +6667 ms: 86 ms step, sent nothing big
+QO_s3 56s    +9264 ms: 82 ms step, sent nothing big
+QO_s3 56s    came in, after the press: lisa -0.6, joan -0.4, charli -0.4, karen -0.2, paul -0.1, michael -0.0, sophie 0.6, jimmy 0.8
+QO_s3 56s    marks {"photos":4854,"ready":7006,"family":7152,"in-lisa":7153,"in-joan":7455,"in-charli":7599,"in-karen":7678,"in-paul":7791,"in-michael":7911,"in-sophie":8020,"in-jimmy":8609,"photos-late":8762,"details":8918,"all-in":8927}
+QO_s3 57s PROBLEMS 42 warning [.WebGL-0x251401acf400] GL_INVALID_OPERATION: glTexSubImage2DRobustANGLE: Level of detail outside of range.
+   warning [.WebGL-0x25140037b600] GL_INVALID_OPERATION: glTexSubImage2DRobustANGLE: Level of detail outside of range.
+   warning [.WebGL-0x25140222f400] GL_INVALID_OPERATION: glTexSubImage2DRobustANGLE: Level of detail outside of range.
+   warning [.WebGL-0x25140222f400] GL_INVALID_VALUE: glTexSubImage2DRobustANGLE: Offset overflows texture dimensions.
