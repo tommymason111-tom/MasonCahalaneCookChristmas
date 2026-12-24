@@ -1,0 +1,2 @@
+D2 13s SAYS sharper: strips could not be checked
+D2 20s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke"],"ms":8219}
