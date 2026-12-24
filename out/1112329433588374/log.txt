@@ -2,3 +2,16 @@ ck-Ph390 34s 390x844 own car {"to":"Nan's house","over":{"bad":["OFF SATNAV"],"a
 ck-Ph390 41s 390x844 tag tapped {"to":"Clubhouse","says":"80 m\nClubhouse\n⇄","over":{"bad":["OFF SATNAV"],"at":["stick 12,686 130x130","btn-sit 176,708 96x96","btn-eat 280,708 96x96","satnav 10,12 145x48","SATNAV -4,312 156x141","WHEEL 70,445 248x266"]}}
 ck-Ph390 43s 390x844 big one tapped {"to":"Nan's house"}
 ck-Ph390 43s 390x844 GET OUT tapped {"out":true,"tag":false,"over":{"bad":[],"at":["stick 12,686 130x130","btn-sit 266,596 100x44","btn-grab 190,738 84x84","btn-jump 200,662 64x64","btn-sprint 26,600 100x44","btn-zoom 266,650 100x44"]}}
+ck-Ph390 74s ready true cops true in 30443 ms
+ck-Ph390 75s 390x844 sat in it {"over":{"bad":["OFF SATNAV"],"at":["stick 12,686 130x130","btn-sit 176,708 96x96","satnav 10,12 155x48","glovebox 300,392 78x52","SATNAV -4,312 156x141","WHEEL 70,445 248x266"]}}
+ck-Ph390 84s 390x844 off you go {"phase":"on","stage":"go","to":"Nan's house","tag":"chase","over":{"bad":["OFF SATNAV"],"at":["stick 12,686 130x130","btn-sit 176,708 96x96","btn-eat 280,708 96x96","satnav 10,12 132x48","glovebox 300,392 78x52","dream-stars 12,144 222x35","hud-obj 12,185 306x51","hud-toast 16,244 358x63","SATNAV -4,312 156x141","WHEEL 70,445 248x266"]}}
+ck-Ph390 91s 390x844 a gun {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"pistol","cls":"ready flat playing ui-grabmode ui-nothrow ui-drive ui-gun ui-guns ui-guns2","over":{"bad":["OFF SATNAV"],"at":["stick 12,686 130x130","btn-sit 206,622 76x76","btn-eat 290,622 76x76","btn-fire 270,708 96x96","btn-swap 182,746 76x76","btn-away 182,570 100x44","satnav 10,12 132x48","glovebox 300,392 78x52","dream-stars 12,144 222x35","hud-obj 12,185 306x51","hud-toast 21,236 347x62","SATNAV -4,312 156x141","WHEEL 70,445 248x266"]}}
+ck-Ph390 94s 390x844 two guns {"have":["pistol","ak","shotgun","rpg","minigun","raygun"],"holding":"raygun","over":{"bad":["OFF SATNAV"],"at":["stick 12,686 130x130","btn-sit 206,622 76x76","btn-eat 290,622 76x76","btn-fire 270,708 96x96","btn-swap 182,746 76x76","btn-away 182,570 100x44","satnav 10,12 132x48","glovebox 300,392 78x52","dream-stars 12,144 222x35","hud-obj 12,185 306x51","SATNAV -4,312 156x141","WHEEL 70,445 248x266"]}}
+ck-Ph390 96s 390x844 on foot with them {"out":true,"cls":"ready flat playing ui-grabmode ui-nothrow ui-gun ui-guns ui-guns2 ui-noeat","over":{"bad":[],"at":["stick 12,686 130x130","btn-sit 266,596 100x44","btn-jump 200,662 64x64","btn-sprint 26,600 100x44","btn-zoom 266,650 100x44","btn-fire 270,708 96x96","btn-swap 182,746 76x76","btn-away 266,546 100x44","dream-stars 12,10 222x35","hud-obj 12,51 306x51"]}}
+ck-Ph390 98s PROBLEMS 7 warning sharper: strips could not be checked
+   390x844 own car: OFF SATNAV
+   390x844 tag tapped: OFF SATNAV
+   390x844 sat in it: OFF SATNAV
+   390x844 off you go: OFF SATNAV
+   390x844 a gun: OFF SATNAV
+   390x844 two guns: OFF SATNAV
