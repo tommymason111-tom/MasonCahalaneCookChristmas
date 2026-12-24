@@ -338,7 +338,7 @@ class Build:
             for k in sorted([k for k in F.holes if k[2] < h - .02]) + [(L + e, L + e, 0, 0)]:
                 if k[0] - s > .01: F.box(s, k[0], 0, h, 0, e, lay, t, faces='flr'); (F.S.poly([F.p(s, h, e), F.p(k[0], h, e), F.p(k[0], h + .03, 0), F.p(s, h + .03, 0)], lay, [(0, 0), ((k[0] - s) / 1.8, 0), ((k[0] - s) / 1.8, .06), (0, .06)], dim(t, 1.1)) if cap else F.box(s, k[0], h, h, 0, e, lay, t, faces='t'))
                 s = max(s, k[1])
-    def solid(b, x, z, w, d, y1, ry=0.0): X, Z = b.world(x, z); b.solids.append(dict(x=round(X, 3), z=round(Z, 3), w=round(w, 3), d=round(d, 3), ry=round(b.ry + ry, 4), y1=round(y1, 2)))
+    def solid(b, x, z, w, d, y1, ry=0.0, top=None): X, Z = b.world(x, z); b.solids.append(dict(x=round(X, 3), z=round(Z, 3), w=round(w, 3), d=round(d, 3), ry=round(b.ry + ry, 4), y1=round(y1, 2), **({'top': top} if top else {})))      # (top: how high it really is, where that's less: for jumping it, js/jump.js)
     def block(b, F, u0, u1, d0, d1, y1): p = F.p((u0 + u1) / 2, 0, (d0 + d1) / 2); b.solid(p[0], p[2], u1 - u0, d1 - d0, y1, math.atan2(-F.U[2], F.U[0]))
 
 exec(open(os.path.join(HERE, 'builds_bits.py')).read())
