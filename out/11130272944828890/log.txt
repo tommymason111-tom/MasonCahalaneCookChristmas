@@ -1,1 +1,5 @@
 VRCOP 68s ready [true,true]
+VRCOP 101s cop NOT {"d":7.3,"tyre, from the seat":false,"driver, from the seat":false,"crew":[2,2,null],"tyre, on foot":false,"shots":5,"driver out":false,"rolled out":false,"mode":"car","ok":false,"bad":["tyre, from the seat","driver, from the seat","tyre, on foot","driver out","rolled out"]} SAID ["🔒 Locked. Punch the window, or grab the handle and yank it","There's a glove box. Point at it and pull the trigger","Press B for the weapon wheel: all six guns are in it"]
+VRCOP 102s saved /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/gg/vr_cop.jpg
+VRCOP 102s PROBLEMS 2 warning sharper: strips could not be checked
+   cop
