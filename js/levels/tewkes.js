@@ -413,6 +413,7 @@ export async function buildTewkesRoad(scene, sel = {}) {
     // places the little details must leave alone: the back door's fly screen and the front door (world coordinates)
     A.noDetail = [[D.back.a0 - 0.1, D.back.a1 + 0.1, ZN - 0.35, ZN + 0.35], [D.front.a0 - 0.1, D.front.a1 + 0.1, ZF - 0.35, ZF + 0.35]].map(([x0, x1, z0, z1]) => ({ x0: x0 * SC, x1: x1 * SC, z0: z0 * SC, z1: z1 * SC, y0: 0, y1: 2.2, why: 'a doorway' }));
     for (const b of RM.noDetail || []) A.noDetail.push({ x0: b.x0 * SC, x1: b.x1 * SC, z0: b.z0 * SC, z1: b.z1 * SC, y0: b.y0, y1: b.y1, why: b.y1 - b.y0 < 0.5 ? 'the sideboard (the memorial photos)' : 'inside a fridge (it has real things in it)' });
+    if (ct) { const cx = (ct.x0 + ct.x1) / 2 * SC, cz = (ct.z0 + ct.z1) / 2 * SC; A.pie = { cx: cx - 0.01, cz: cz + 0.13, y: ct.y, nx: cx - 0.02, nz: cz - 0.04, ry: 0.3 }; A.noDetail.push({ x0: cx - 0.1, x1: cx + 0.08, z0: cz - 0.09, z1: cz + 0.22, y0: ct.y - 0.02, y1: ct.y + 0.25, why: 'the mince pie nobody\'s to eat' }); }      // (extras/mincepie.js)
     A.kettle = RM.kettleMesh ? looseList.find(e => e.mesh === RM.kettleMesh) || null : null; }
   await step();
   for (const e of looseList) if (/^(Max|Archie|Grandad)$/.test(e.name)) e.keepsake = true;      // (the memorial frames: PLACE, never thrown; they go back home)

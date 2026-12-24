@@ -1,4 +1,4 @@
-// THE TURBO LEVER, in all three cars: a sports-car gear shift stood up between the seats, over the ordinary one. 1x is how the car's always gone; pull it
+// THE TURBO LEVER, in all the family's cars: a sports-car gear shift stood up between the seats, over the ordinary one. 1x is how the car's always gone; pull it
 // back to 2x and it goes twice as fast, right back to 3x and it's three times as fast. It picks up, stops and holds the road that much harder too, so it can
 // still be driven. It goes back to 1x when you get out.
 //
@@ -16,7 +16,7 @@ import { fist, HOLD, padOf, val } from './wheel.js';
 import { phone, Seat, Again } from './dashkit.js';
 
 // where the pod stands in each car (its own frame): the middle of its top, over the gear knob that's there (carsin.py)
-export const AT = { captur: [0, 0.872, 0.214], ecosport: [-0.004, 0.902, 0.232], juke: [0, 0.89, 0.214] }, FOOT = 0.19;      // (FOOT: how far down it goes, into the middle of the car)
+export const AT = { captur: [0, 0.872, 0.214], ecosport: [-0.004, 0.902, 0.232], juke: [0, 0.89, 0.214], bmw: [0, 0.868, 0.274] }, FOOT = 0.19;      // (FOOT: how far down it goes, into the middle of the car)
 const W = 0.112, L = 0.206, ROUND = 0.018, LEAN = 0.24, TIP = -0.3;      // its top; how far that's leant over to the driver, and tipped back
 const DEEP = 0.085, SWING = 0.4, GRIP = 0.121, TALL = 0.172, NEAR = 0.105, FAR = 0.3;      // the lever: how far under the top it turns, how far it goes either way (radians), the middle of the grip and the top of it over the plate; how near a hand has to be, and when it's gone
 const COL = ['#35d06a', '#ffb224', '#ff3b30'], clamp = THREE.MathUtils.clamp, angleOf = (n) => (2 - n) * SWING;

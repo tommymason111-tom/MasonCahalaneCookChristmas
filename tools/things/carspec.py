@@ -7,6 +7,9 @@ import numpy as np
 
 def _t(*p): a = np.array(p, float); return lambda y, a=a: np.interp(y, a[:, 0], a[:, 1])
 
+# the round badge on the BMW, 512 across (on its nose, its boot, its wheels and its steering wheel)
+ROUND = '<circle cx="256" cy="256" r="256" fill="#d3d6d9"/><circle cx="256" cy="256" r="240" fill="#0b0c0e"/><circle cx="256" cy="256" r="158" fill="#d3d6d9"/><g transform="translate(256 256)"><circle r="150" fill="#f4f6f8"/><path d="M0 0H-150A150 150 0 0 1 0 -150ZM0 0H150A150 150 0 0 1 0 150Z" fill="#1c7ec4"/></g><path id="a" d="M75 256A181 181 0 0 1 437 256" fill="none"/><text font-family="Montserrat" font-weight="800" font-size="72" letter-spacing="34" fill="#f4f6f8"><textPath href="#a" startOffset="52.5%" text-anchor="middle">BMW</textPath></text>'
+
 CARS = {
  'captur': dict(name='Renault Captur (new shape, 2024 on)', owner='NAN', plate='NAN', paint='mid grey metallic (as the photo), BLACK roof, black mirrors, roof rails', L=4.239, W=1.797, H=1.576,
    front=-2.12, back=2.119, axle=(-1.262, 1.377), track=0.785, wheel_r=0.343, wheel_w=0.225, clear=0.17,
@@ -29,4 +32,11 @@ CARS = {
    belt=_t((-1.0, 1.03), (0.0, 1.06), (0.8, 1.10), (1.5, 1.21)), belt_w=_t((-1.0, 0.79), (-0.5, 0.835), (0.5, 0.85), (1.3, 0.80), (1.8, 0.70)),
    roof_z=_t((-0.24, 1.505), (0.1, 1.55), (0.5, 1.565), (1.0, 1.53), (1.65, 1.445)), rail_z=_t((-0.2, 1.47), (0.3, 1.505), (1.0, 1.475), (1.6, 1.38)), rail_w=_t((-0.2, 0.60), (0.4, 0.64), (1.1, 0.60), (1.6, 0.54)),
    steer=dict(at=(-0.365, -0.255, 0.960), tilt=24, d=0.36), eye=(-0.365, 0.22, 1.280), seat_z=0.67, rear_seat=(1.05, 0.70)),
+ 'bmw': dict(name='BMW 630d M Sport Gran Turismo (G32, 2017 on)', owner='PAUL', plate='PAUL', paint='black with a lot of blue in it (as the photo), all the trim gloss black; blue brakes; ivory leather inside', L=5.091, W=1.902, H=1.538,
+   front=-2.546, back=2.545, axle=(-1.658, 1.412), track=0.800, wheel_r=0.350, wheel_w=0.250, clear=0.16,
+   screen=((-1.075, 1.045), (-0.205, 1.472)),
+   backglass=((1.42, 1.437), (2.25, 1.120)), pillars=dict(A=(-0.87, -0.05), B=0.285, C=1.10, end=1.60),
+   belt=_t((-1.0, 1.008), (0.0, 1.050), (1.0, 1.085), (1.4, 1.12), (1.9, 1.15)), belt_w=_t((-1.0, 0.855), (-0.5, 0.872), (0.5, 0.882), (1.2, 0.872), (1.9, 0.80)),
+   roof_z=_t((-0.215, 1.468), (0.1, 1.522), (0.45, 1.538), (0.8, 1.525), (1.1, 1.497), (1.5, 1.42)), rail_z=_t((-0.2, 1.425), (0.1, 1.462), (0.5, 1.478), (0.9, 1.462), (1.2, 1.425), (1.5, 1.365), (1.8, 1.28)), rail_w=_t((-0.2, 0.60), (0.4, 0.645), (0.9, 0.635), (1.3, 0.605), (1.8, 0.555)),
+   steer=dict(at=(-0.375, -0.320, 0.928), tilt=24, d=0.36), eye=(-0.375, 0.155, 1.235), seat_z=0.64, rear_seat=(1.08, 0.65)),
 }

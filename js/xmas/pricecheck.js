@@ -79,6 +79,7 @@ const CARS = {
   captur: [['4p A MILE', 'What\'s that doing to the gallon? Nan only drives it to the clubhouse!'], ['£9,000', 'One careful lady owner, that car. And now you.', 1]],
   ecosport: [['£60 TO FILL', 'That\'s OUR car! Did you put petrol in it? You did not.'], ['£11', 'I\'ve kept that running with a coat hanger and some gaffer tape. Eleven quid, all in.', 1]],
   juke: [['£13,000?!', 'What did Jimmy pay for that? I\'d have got two. And he\'d have fitted in one of them.'], ['£13,000', 'Nice motor. What\'s he paying for insurance? Don\'t tell me. Tell me.', 1]],
+  bmw: [['A BARGAIN', 'That\'s MY car! Best deal I ever did, that. Mind the leather.', 1], ['52.3 MPG', 'Go easy on the pedal. I\'m trying to beat my best miles to the gallon.']],
   any: [['£££', 'Very nice! What\'s that to insure?'], ['£££', 'I\'d have had a van off Marketplace for half that. Smells of fish. Drives lovely.', 1]],
 };
 // (whatever's not on the list)

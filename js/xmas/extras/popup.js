@@ -33,7 +33,8 @@ const CSS = `#xpop{position:absolute;left:50%;top:max(74px,calc(env(safe-area-in
 #xds .xd{width:56px;height:56px;animation:xdi .45s cubic-bezier(.2,1.6,.4,1)}#xds .xd canvas{inset:5px;width:calc(100% - 10px);height:calc(100% - 10px)}#xds .xd.end{animation:xde .7s ease-in-out infinite}@keyframes xdi{from{transform:scale(0)}}@keyframes xde{50%{transform:scale(1.14);box-shadow:0 0 16px 3px rgba(255,200,90,.9)}}
 @media (max-width:700px){#hud:has(#xpop.on) #xds{opacity:0}}
 @media (max-width:480px){#xpop{gap:12px;padding:10px 16px 10px 10px}#xpop .xd{width:78px;height:78px}#xpop b{font-size:26px}#xpop span{font-size:15px}}
-@media (max-height:500px){#xpop{padding:7px 16px 7px 8px}#xpop .xd{width:62px;height:62px}#xpop b{font-size:23px}#xpop span{font-size:14px;margin-top:2px}#xds{flex-direction:row-reverse;right:calc(max(12px,env(safe-area-inset-right)) + 58px);top:max(10px,env(safe-area-inset-top))}#xds .xd{width:46px;height:46px}}`;
+@media (max-height:500px){#xpop{padding:7px 16px 7px 8px}#xpop .xd{width:62px;height:62px}#xpop b{font-size:23px}#xpop span{font-size:14px;margin-top:2px}#xds{flex-direction:row-reverse;right:calc(max(12px,env(safe-area-inset-right)) + 58px);top:max(10px,env(safe-area-inset-top))}#xds .xd{width:46px;height:46px}}
+@media (max-height:500px) and (max-width:760px){body:not(.ui-drive):not(.ui-fling) #xpop{left:calc(50% - 30px)}}`;      // (the last one: a small phone on its side has SIT just to the right of it)
 const el = (tag, cls, up) => { const e = document.createElement(tag); if (cls) e.className = cls; if (up) up.appendChild(e); return e; };
 
 const vert = 'varying vec2 vP; void main() { vP = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
@@ -56,6 +57,8 @@ export class Popup {
     const T = { icon, title, line, secs: clamp(secs, 2, 8), who, snd }; if (N && this.t < 1.4) { this.next.push(T); if (this.next.length > 2) this.next.shift(); return; } this.show(T); }
   show(T) { this.now = T; this.t = 0; const vr = this.E.o.hud.vr; sfx(T.snd, null, 0.6); if (vr) this.print(T, vr); else this.page(T); }
   gone() { const N = this.now; this.now = null; if (this.box) this.box.classList.remove('on'); const T = this.next.shift(); if (T) this.show(T); return N; }
+  // (it's been stopped short: what it said about itself isn't so any more)
+  drop(it) { if (this.next.length) this.next = this.next.filter(T => T.who !== it); if (this.now && this.now.who === it) this.gone(); }
   clear() { this.next.length = 0; this.now = null; if (this.box) this.box.classList.remove('on'); for (const d of this.dials.splice(0)) this.off(d); if (this.G) { this.G.visible = false; for (const m of this.G.children) m.visible = false; } this.k = 0; }
   dispose() { this.clear(); const vr = this.vr; if (vr && vr.pop === this) vr.pop = null; this.vr = null; for (const e of [this.box, this.row, this.css]) if (e) e.remove(); this.box = this.row = null; if (this.G) { this.G.removeFromParent(); for (const m of this.G.children) { m.geometry.dispose(); const t = m.material.uniforms ? m.material.uniforms.map.value : m.material.map; t.dispose(); m.material.dispose(); } this.G = null; } }
 

@@ -42,8 +42,8 @@ const DYE = `{ vec3 dk = vColor.rgb * vColor.rgb * ${(1 / PALE).toFixed(3)}; dif
 function dyed(m) { const was = m.onBeforeCompile, key = m.customProgramCacheKey.call(m); m.vertexColors = true; m.onBeforeCompile = function (s, r) { was.call(this, s, r); s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', DYE); }; m.customProgramCacheKey = () => key + '|neighbours'; return m; }
 
 // ---------------------------------------------------------------- the cues, and the tags over their heads
-let CUE = null; const cueShape = () => CUE || (CUE = (() => { const g = new THREE.CylinderGeometry(0.006, 0.0145, 1.45, 10, 1); g.translate(0, 0.725, 0); const p = g.attributes.position, c = new Float32Array(p.count * 3), k = new THREE.Color(); for (let i = 0; i < p.count; i++) { k.set(p.getY(i) > 0.7 ? 0xd8b27a : 0x3a2018); c.set([k.r, k.g, k.b], i * 3); } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return g; })());
-let CUEMAT = null; const cueMat = () => CUEMAT || (CUEMAT = new THREE.MeshLambertMaterial({ vertexColors: true }));
+let CUE = null; export const cueShape = () => CUE || (CUE = (() => { const g = new THREE.CylinderGeometry(0.006, 0.0145, 1.45, 10, 1); g.translate(0, 0.725, 0); const p = g.attributes.position, c = new Float32Array(p.count * 3), k = new THREE.Color(); for (let i = 0; i < p.count; i++) { k.set(p.getY(i) > 0.7 ? 0xd8b27a : 0x3a2018); c.set([k.r, k.g, k.b], i * 3); } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); return g; })());
+let CUEMAT = null; export const cueMat = () => CUEMAT || (CUEMAT = new THREE.MeshLambertMaterial({ vertexColors: true }));
 function tagOf(name, col) { const cv = document.createElement('canvas'); cv.width = 256; cv.height = 64; const g = cv.getContext('2d'); g.font = '900 34px Arial Black, Arial'; const w = Math.min(244, g.measureText(name).width + 40); g.fillStyle = 'rgba(20,4,8,0.78)'; g.strokeStyle = col; g.lineWidth = 6; g.beginPath(); g.roundRect((256 - w) / 2, 8, w, 48, 24); g.fill(); g.stroke();
   g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(name, 128, 33); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false })); s.scale.set(0.42, 0.105, 1); s.renderOrder = 11; s.userData.live = true; s.visible = false; return s; }
 
@@ -90,13 +90,16 @@ class Local extends SquadMember {
   personalityPose(t) {
     super.personalityPose(t); const r = this.rag, w = Math.min(1, this.waveT * 4, (1.9 - this.waveT) * 4 + 0.05);
     if (this.P.does === 'serve' && this.activity === null && !this.waveT && !(this.speakT > 0) && !this.have && this.atHome) { const k = Math.sin(t * 7) * (((t + 2) % 9) < 6 ? 1 : 0); r.aim('uArmL', 0.18, -0.85, 0.5); r.aim('lArmL', -0.42, 0.18, 0.9); r.aim('uArmR', -0.2, -0.8, 0.55); r.aim('lArmR', 0.42 + k * 0.12, 0.26 + k * 0.05, 0.86); }      // (polishing a glass)
-    if (this.waveT > 0 && w > 0.05) { r.aim('uArmL', 0.62, 0.05, 0.45); r.aim('lArmL', 0.12 + Math.sin(t * 9.5) * 0.42, 1, 0.22); }
+    if (this.waveT > 0) this.mug(); if (this.waveT > 0 && w > 0.05) { r.aim('uArmL', 0.62, 0.05, 0.45); r.aim('lArmL', 0.12 + Math.sin(t * 9.5) * 0.42, 1, 0.22); }
     if (this.cue && !this.seated) { r.aim('uArmR', -0.28, -0.8, 0.5); r.aim('lArmR', -0.12, 0.42, 0.9); if (this.shot) over(this, this.shot); }
     // taking something off you, and having it
     const H = this.have; if (H) { const u = H.t; if (u < 1.2) { r.aim('uArmR', -0.12, -0.55, 0.75); r.aim('lArmR', -0.02, 0.12, 1); } else if (H.eat && u < 3.4) { r.aim('uArmR', -0.18, -0.28, 1); r.aim('lArmR', 0.36, 1, -0.22); } else { r.aim('uArmR', -0.2, -0.95, 0.3); r.aim('lArmR', -0.05, 0.1, 1); } }
     else if (this.holdT > 0.02) { const k = Math.min(1, this.holdT * 3); r.aim('uArmR', -0.12, -1 + 0.42 * k, 0.15 + 0.6 * k); r.aim('lArmR', -0.02, -0.6 + 0.72 * k, 1); }
     if (this.jumpT > 0) { const k = Math.sin(Math.min(1, this.jumpT / 0.5) * Math.PI); r.bob += 0.07 * k * (this.seated ? 0.3 : 1); r.aim('uArmL', 0.55, 0.1, 0.5); r.aim('lArmL', -0.1, 1, 0.15); r.aim('uArmR', -0.55, 0.1, 0.5); r.aim('lArmR', 0.1, 1, 0.15); }
   }
+  // (talking or waving with a mug or a pint in the other hand: it stays up in front of them, over the table, not down through it)
+  mug() { if (!this.prop || this.P.prop === 'glass' || this.have || this.holdT > 0.02) return; const r = this.rag; r.aim('uArmR', -0.15, -1, 0.3); r.aim('lArmR', -0.05, 0.1, 1); }
+  talkPose(t) { super.talkPose(t); this.mug(); }
   wave() { this.waveT = 1.9; }
   // ---- knocked about: remembered (and told to the others: Neighbours.happened)
   knockOut(line) { super.knockOut(line); this.pendingLine = 'up'; this.lost(); }

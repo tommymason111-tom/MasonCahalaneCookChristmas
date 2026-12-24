@@ -10,7 +10,7 @@ import { part, merge, cyl, sph, box, vcPhong, vcLambert } from '../../geo.js';
 import * as things from '../../things.js';
 
 const V3 = THREE.Vector3, _a = new V3(), _b = new V3(), _d = new V3(), rnd = (a, b) => a + Math.random() * (b - a), ease = (k) => { k = Math.min(1, Math.max(0, k)); return k * k * (3 - 2 * k); };
-const SOIL = ['#4b4034', '#3a3128', '#5b4e40', '#2d261f', '#4d7a2a'], GOLD = ['#ffd45a', '#ffc12e', '#ffdf80'], DIGS = 4.4, HOLE = 45;
+const SOIL = ['#8a6e4f', '#6f563b', '#a58663', '#634c34', '#5f8f2c'], GOLD = ['#ffd45a', '#ffc12e', '#ffdf80'], DIGS = 4.4, HOLE = 45;
 // what's down there. id: which of the house's models (or make: one of its own), k: how much bigger; flat: it lies down rather than standing on its end; mass: how heavy, kg
 const FINDS = [
   { make: bone, name: 'Dinosaur bone', mass: 1.8, icon: '🦴', title: 'A DINOSAUR BONE!', line: "It's bigger than he is! Somebody ring the museum" },
@@ -37,7 +37,7 @@ export default class Dig {
     const g = this.g, room = g.room; if (g.modeId !== 'roam' || !g.teddy || !this.E.o.loose || !room.nav) return;
     if ((room.placeId || 'sandybay') === 'tewkes') { const { STRIP } = await import('../../levels/tewkes_plan.js'); const k = room.scale || 1; this.area = { x0: STRIP.x0 * k, x1: STRIP.x1 * k, z0: STRIP.z0 * k, z1: STRIP.z1 * k }; } else      // (the garden's plan is a tenth smaller than the garden: tewkes.js, SC)
       this.area = room.lawn; if (!this.area) return;
-    const h = this.hole = new THREE.Mesh(holeGeo(), vcLambert); h.name = "Teddy's hole"; h.receiveShadow = true; h.visible = false; h.matrixAutoUpdate = false; g.scene.add(h); await this.E.ready(h); this.ready(); for (const m of [bone, chest]) { const o = this.model(FINDS.find(f => f.make === m)); await this.E.ready(o); } this.live = true;
+    const h = this.hole = new THREE.Mesh(holeGeo((room.placeId || 'sandybay') === 'tewkes' ? 0x4c7430 : 0x74a82c), vcLambert); h.name = "Teddy's hole"; h.receiveShadow = true; h.visible = false; h.matrixAutoUpdate = false; g.scene.add(h); await this.E.ready(h); this.ready(); for (const m of [bone, chest]) { const o = this.model(FINDS.find(f => f.make === m)); await this.E.ready(o); } this.live = true;
   }
   floor(x, z) { const r = this.g.room; return r.floorUnder ? r.floorUnder(x, z) : r.floorAt ? r.floorAt(x, z) || 0 : 0; }
   // (the next thing to find, picked and made ahead of time)
@@ -101,13 +101,20 @@ export default class Dig {
 }
 
 // ---------------------------------------------------------------- his hole: a dark middle, a rough ring of soil, and a heap of it out behind him
-function holeGeo() {
-  const N = 40, R = [0, 0.05, 0.09, 0.118, 0.145, 0.175, 0.21, 0.25, 0.30], p = [], c = [], ix = [], C = new THREE.Color(), A = new THREE.Color(0x0e0b08), B = new THREE.Color(0x5a4c3d), D = new THREE.Color(0x352b21); let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  for (let j = 0; j < R.length; j++) for (let i = 0; i < N; i++) { const a = i / N * 6.2832, back = Math.max(0, -Math.cos(a)), out = R[j] * (1 + (j > 3 ? back * back * 0.75 * (j - 3) / 5 : 0) + (r() - 0.5) * 0.10), hump = j < 3 ? 0 : j === 3 ? 0.018 : j === 4 ? 0.045 : j === 5 ? 0.050 : j === 6 ? 0.036 : j === 7 ? 0.014 : -0.004, y = 0.002 + hump * (0.75 + back * 0.9) * (0.65 + r() * 0.7);
-    p.push(Math.sin(a) * out, y, Math.cos(a) * out); if (j < 2) C.copy(A); else if (j === 2) C.copy(A).lerp(D, 0.45); else C.copy(D).lerp(B, r() * r() * 1.1); c.push(C.r, C.g, C.b); }
-  for (let j = 0; j < R.length - 1; j++) for (let i = 0; i < N; i++) { const a = j * N + i, b = j * N + (i + 1) % N, d = a + N, e = b + N; if (j) ix.push(a, d, b); ix.push(b, d, e); }
+function holeGeo(turf = 0x74a82c) {
+  const N = 56, R = [0, 0.045, 0.082, 0.112, 0.14, 0.17, 0.205, 0.245, 0.29, 0.325], p = [], c = [], ix = [], C = new THREE.Color(), A = new THREE.Color(0x1f1710), B = new THREE.Color(0x8f7151), D = new THREE.Color(0x624a31), T = new THREE.Color(turf); let s = 11; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, L = R.length - 1;
+  const rag = []; for (let i = 0; i < N; i++) rag.push(1 + 0.07 * Math.sin(i * 0.56 + 1) + 0.05 * Math.sin(i * 1.24) + (r() - 0.5) * 0.09);      // (how far out its edge comes, all the way round: ragged)
+  const at = (j, a, i) => { const back = Math.max(0, -Math.cos(a)); return R[j] * (1 + (j > 3 ? back * back * 0.75 * (j - 3) / 6 : 0)) * (j >= L - 1 ? rag[i % N] : 1 + (r() - 0.5) * 0.08); };
+  for (let j = 0; j <= L; j++) for (let i = 0; i < N; i++) { const a = i / N * 6.2832, back = Math.max(0, -Math.cos(a)), out = at(j, a, i), hump = [0, 0, 0, 0.020, 0.048, 0.058, 0.050, 0.032, 0.010, -0.004][j], y = 0.002 + hump * (0.7 + back * 1.15) * (0.6 + r() * 0.8);
+    p.push(Math.sin(a) * out, y, Math.cos(a) * out); if (j < 2) C.copy(A); else if (j === 2) C.copy(A).lerp(D, 0.55); else C.copy(D).lerp(B, r()); if (j >= L - 1) C.lerp(T, j === L ? 0.45 + r() * 0.4 : r() * 0.25); c.push(C.r, C.g, C.b); }
+  for (let j = 0; j < L; j++) for (let i = 0; i < N; i++) { const a = j * N + i, b = j * N + (i + 1) % N, d = a + N, e = b + N; if (j) ix.push(a, d, b); ix.push(b, d, e); }
   let g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.setIndex(ix); g.computeVertexNormals(); g = g.toNonIndexed(); const list = [g];
-  for (let i = 0; i < 150; i++) { const a = Math.PI + (r() - 0.5) * (i % 3 ? 3.2 : 6.2), back = Math.max(0, -Math.cos(a)), d = 0.135 + Math.pow(r(), 1.3) * (0.17 + back * 0.16), q = 0.005 + r() * r() * 0.019, h = d < 0.2 ? 0.040 : d < 0.25 ? 0.026 : d < 0.31 ? 0.010 : 0; list.push(part(new THREE.IcosahedronGeometry(q, 0), [0x443a2e, 0x55483a, 0x322a22, 0x625444][i % 4], [Math.sin(a) * d, h * (0.8 + back * 0.6) + q * 0.35, Math.cos(a) * d], [r() * 3, r() * 3, 0], [1, 0.78, 1.15])); }      // (crumbs of it)
+  // crumbs of it, most of them behind him, the odd one flung clear
+  for (let i = 0; i < 230; i++) { const a = Math.PI + (r() - 0.5) * (i % 4 ? 3.0 : 6.2), back = Math.max(0, -Math.cos(a)), d = 0.125 + Math.pow(r(), 1.2) * (0.19 + back * 0.24), q = 0.004 + r() * r() * 0.021, h = d < 0.2 ? 0.046 : d < 0.25 ? 0.034 : d < 0.31 ? 0.014 : 0; list.push(part(new THREE.IcosahedronGeometry(q, 0), [0x7d6246, 0x9a7c5a, 0x634c34, 0xb0906a, 0x8a6e4f][i % 5], [Math.sin(a) * d, h * (0.75 + back * 0.9) + q * 0.3, Math.cos(a) * d], [r() * 3, r() * 3, 0], [1, 0.78, 1.15])); }
+  // and the turf, torn all the way round: tufts of it bent back, and a few clods lying about, green side any way up
+  const g0 = new THREE.Color(turf), tint = () => C.copy(g0).multiplyScalar(0.62 + r() * 0.6).getHex();
+  for (let i = 0; i < 190; i++) { const a = r() * 6.2832, k = Math.floor(a / 6.2832 * N) % N, d = at(L, a, k) * (0.90 + r() * 0.16), h = 0.022 + r() * 0.034, tip = 0.35 + r() * 0.75; list.push(part(new THREE.ConeGeometry(0.0042, h, 3), tint(), [Math.sin(a) * d, h * 0.34, Math.cos(a) * d], [Math.cos(a) * tip, r() * 6, -Math.sin(a) * tip])); }
+  for (let i = 0; i < 9; i++) { const a = Math.PI + (r() - 0.5) * 4.6, d = 0.27 + r() * 0.15, x = Math.sin(a) * d, z = Math.cos(a) * d, q = 0.014 + r() * 0.012, y = q * 0.45; list.push(part(new THREE.IcosahedronGeometry(q, 1), 0x7d6246, [x, y, z], [r() * 3, r() * 3, 0], [1.2, 0.6, 1])); for (let b = 0; b < 9; b++) list.push(part(new THREE.ConeGeometry(0.0036, 0.03 + r() * 0.015, 3), tint(), [x + (r() - 0.5) * q * 1.5, y + q * 0.75, z + (r() - 0.5) * q * 1.5], [(r() - 0.5) * 1.3, 0, (r() - 0.5) * 1.3])); }
   return merge(list.map(o => { for (const k in o.attributes) if (!['position', 'normal', 'color'].includes(k)) o.deleteAttribute(k); return o; }));
 }
 // a bone, the sort in cartoons, only seventy centimetres long

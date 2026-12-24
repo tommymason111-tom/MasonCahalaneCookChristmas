@@ -135,7 +135,7 @@ export class Tubs {
   aimed(lidOnly = false) { const c = this.p.camera; c.getWorldPosition(_u); c.getWorldDirection(_w); let best = null, bs = 0.93; for (const it of this.g.items.items) { if (!TUB[it.type] || it.heldBy || it.dead || (lidOnly && !(this.on(it) && this.on(it).D.lid === lidOnly.variant))) continue; _v.subVectors(it.pos, _u); const d = _v.length(); if (d > 1.7) continue; const s = _v.dot(_w) / d; if (s > bs) { bs = s; best = it; } } return best && this.clear(best) ? best : null; }
   // (nothing in the way of it: its middle, or the lid)
   clear(it) { return this.p.canGrabNow(this.p.head, it.pos) || this.p.canGrabNow(this.p.head, _v.copy(it.pos).add({ x: 0, y: 0.09, z: 0 })); }
-  busy() { const g = this.g; return !!((g.loose && g.loose.held) || (g.carrier && g.carrier.who) || (g.teddy && g.teddy.play.holding) || this.p.drive); }
+  busy() { const g = this.g; return !!(this.p.scale < 0.5 || (g.loose && g.loose.held) || (g.carrier && g.carrier.who) || (g.teddy && g.teddy.play.holding) || this.p.drive); }
   // what the button says (main.js asks ten times a second): '' if it's nothing to do with a tub
   word(held) {
     if (!this.hand || this.g.modeId === 'fling' || this.busy()) return ''; const rw = this.radar.word(held); if (rw) return rw; if (held && held.type === 'chlid') return this.aimed(held) || (this.arm.held && this.on(this.arm.held)) ? 'LID ON' : ''; if (held && held.type === 'sweetwrap' && this.arm.held && this.on(this.arm.held)) return 'TAKE ONE'; const it = isTub(held) ? held : held ? null : this.aimed(); this.look = it; if (!it) return '';
@@ -168,7 +168,7 @@ export class Tubs {
   // ---------------------------------------------------------------- eating
   // main.js, every bite: true if it's dealt with here. (A tub isn't eaten whole: your face goes in, and one's gone)
   bite(it, hand) {
-    if (TUB[it.type]) { const T = this.on(it); if (!T || T.n < 1) return true; const s = this.take(T); if (s && !s.dead) this.g.items.remove(s); this.g.sfx('chomp', it.pos, 1); this.g.words.show(pick(['FACE IN THE TUB!', 'NOM!', 'NO HANDS!']), it.pos.clone().add({ x: 0, y: 0.2, z: 0 }), '#ffd400', 0.1, 1, 'eat'); hand && hand.pulse && hand.pulse(0.7, 60); this.tell('eat', it); return true; }
+    if (TUB[it.type]) { const T = this.on(it); if (!T || T.n < 1) return true; const s = this.take(T); if (s && !s.dead) this.g.items.remove(s); this.g.sfx('chomp', it.pos, 1); this.g.words.show(pick(['FACE IN THE TUB!', 'NOM!', 'NO HANDS!']), it.pos.clone().add({ x: 0, y: 0.2, z: 0 }), '#ffd400', 0.1, 1, 'eat'); if (s && !s.empties && this.g.extras) this.g.extras.ate(FOODS[TUB[it.type].gives], s); hand && hand.pulse && hand.pulse(0.7, 60); this.tell('eat', it); return true; }
     if (!CHOC.has(it.type)) return false; const last = it.bitesLeft <= 1; if (it.bitesLeft === it.def.bites) { this.rustle(1); this.tell('eat', it); }
     // the wrapper: dropped, or (we've all seen it done) straight back in the tub
     if (last && it.type !== 'choc') { const a = this.arm.held, T = a && this.on(a); if (T && Math.random() < 0.4) { T.wr++; this.said || (this.said = 1, this.g.hud.toast('You put the empty wrapper back in the tub. Monster.', 3.5)); } else { const w = this.spawn('sweetwrap', _v.copy(it.pos).addScaledVector(this.p.fwd, 0.06), _w.set(rnd(-0.5, 0.5), 0.6, rnd(-0.5, 0.5))); w.temp = true; w.spin.set(rnd(-6, 6), rnd(-6, 6), 0); this.bits.push({ it: w, t: 0, wr: true }); } }

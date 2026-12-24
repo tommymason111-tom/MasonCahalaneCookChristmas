@@ -19,7 +19,7 @@ export class Solid {
     while (work.length) { const o = work.pop(); if (!o.visible || (o !== this.scene && this.skip(o))) continue; for (const c of o.children) work.push(c); if (++n % 60 === 0) yield;
       if (!o.isMesh || o.isInstancedMesh || o.isBatchedMesh || o.isSkinnedMesh || !o.geometry || !o.geometry.attributes.position) continue;
       const m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m || m.visible === false || (m.transparent && (m.opacity < 0.04 || m.blending === THREE.AdditiveBlending || (m.isMeshBasicMaterial && m.opacity < 0.35)))) continue;
-      const g = o.geometry; if (!g.boundingBox) yield* boxOf(g); o.updateWorldMatrix(true, false); _box.copy(g.boundingBox).applyMatrix4(o.matrixWorld); if (_box.max.y < LOW || _box.min.y > TOP || _box.isEmpty() || (_box.max.x - _box.min.x > 90 && _box.max.y - _box.min.y > 1)) continue;      // (not the sky; the lawn and the road are flat)
+      const g = o.geometry; if (!g.boundingBox) yield* boxOf(g); o.updateWorldMatrix(true, false); _box.copy(g.boundingBox).applyMatrix4(o.matrixWorld); if (_box.max.y < LOW || _box.min.y > TOP || _box.isEmpty() || (_box.max.x - _box.min.x > (m.side === THREE.BackSide ? 24 : 90) && _box.max.y - _box.min.y > 1)) continue;      // (not the sky, which is seen from inside; the lawn and the road are flat)
       all.union(_box); list.push({ g, e: o.matrixWorld.clone().elements, side: m.side ?? 0, flip: o.matrixWorld.determinant() < 0 }); }
     const x0 = this.x0 = Math.max(-45, all.min.x) - 0.01, z0 = this.z0 = Math.max(-45, all.min.z) - 0.01, nx = this.nx = Math.max(1, Math.ceil((Math.min(45, all.max.x) - x0 + 0.02) / CELL)), nz = this.nz = Math.max(1, Math.ceil((Math.min(45, all.max.z) - z0 + 0.02) / CELL)), ny = this.ny = Math.ceil((TOP - LOW) / CELL);
     if (!Number.isFinite(nx * nz) || list.length === 0) { this.nx = this.nz = 0; return; }
@@ -39,9 +39,10 @@ export class Solid {
     this.nt = nt; this.used = used;
   }
   // does anything still cross the line from a towards b, in its first `far` metres? (until it's sorted: nothing it knows of)
-  hits(a, b, far) {
+  // (out, if you want to know what: out.d how far along the nearest is, out.nx .ny .nz the way it faces, not of any set length)
+  hits(a, b, far, out = null) {
     if (!this.done || !this.nx || far <= 0) return false; let dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z; const L = Math.hypot(dx, dy, dz); if (L < 1e-6) return false; dx /= L; dy /= L; dz /= L;
-    const { nx, ny, nz, x0, z0, cx, cz, head, next, tri, V, side, seen } = this, U = 1 / this.Q, mark = ++this.mark;
+    const { nx, ny, nz, x0, z0, cx, cz, head, next, tri, V, side, seen } = this, U = 1 / this.Q, mark = ++this.mark; let hit = false;
     let i = Math.floor((a.x - x0) / CELL), j = Math.floor((a.y - LOW) / CELL), k = Math.floor((a.z - z0) / CELL); const si = dx > 0 ? 1 : -1, sj = dy > 0 ? 1 : -1, sk = dz > 0 ? 1 : -1, big = 1e9;
     let tx = dx ? ((i + (dx > 0 ? 1 : 0)) * CELL + x0 - a.x) / dx : big, ty = dy ? ((j + (dy > 0 ? 1 : 0)) * CELL + LOW - a.y) / dy : big, tz = dz ? ((k + (dz > 0 ? 1 : 0)) * CELL + z0 - a.z) / dz : big; const ax = dx ? CELL / Math.abs(dx) : big, ay = dy ? CELL / Math.abs(dy) : big, az = dz ? CELL / Math.abs(dz) : big;
     for (let n = 0, t = 0; n < 400 && t <= far; n++) {
@@ -49,9 +50,9 @@ export class Solid {
         const o = T * 9, ex = (V[o + 3] - V[o]) * U, ey = (V[o + 4] - V[o + 1]) * U, ez = (V[o + 5] - V[o + 2]) * U, fx = (V[o + 6] - V[o]) * U, fy = (V[o + 7] - V[o + 1]) * U, fz = (V[o + 8] - V[o + 2]) * U;
         const px = dy * fz - dz * fy, py = dz * fx - dx * fz, pz = dx * fy - dy * fx, det = ex * px + ey * py + ez * pz; if (det > -1e-10 && det < 1e-10 || side[T] * det < 0) continue;      // (edge on, or the back of a one-sided face)
         const inv = 1 / det, qx = a.x - V[o] * U - cx, qy = a.y - V[o + 1] * U, qz = a.z - V[o + 2] * U - cz, u = (qx * px + qy * py + qz * pz) * inv; if (u < 0 || u > 1) continue;
-        const rx = qy * ez - qz * ey, ry = qz * ex - qx * ez, rz = qx * ey - qy * ex, w = (dx * rx + dy * ry + dz * rz) * inv; if (w < 0 || u + w > 1) continue; const d = (fx * rx + fy * ry + fz * rz) * inv; if (d >= 0 && d <= far) return true; }
+        const rx = qy * ez - qz * ey, ry = qz * ex - qx * ez, rz = qx * ey - qy * ex, w = (dx * rx + dy * ry + dz * rz) * inv; if (w < 0 || u + w > 1) continue; const d = (fx * rx + fy * ry + fz * rz) * inv; if (d >= 0 && d <= far) { if (!out) return true; far = out.d = d; hit = true; const g = det < 0 ? -1 : 1; out.nx = (ey * fz - ez * fy) * g; out.ny = (ez * fx - ex * fz) * g; out.nz = (ex * fy - ey * fx) * g; } }
       if (tx < ty && tx < tz) { t = tx; tx += ax; i += si; } else if (ty < tz) { t = ty; ty += ay; j += sj; } else { t = tz; tz += az; k += sk; } }
-    return false;
+    return hit;
   }
   // every still face that's flat and looking up, over x0..x1, z0..z1 and between those heights: f(its three corners). For the floor (floortop.js)
   flats(x0, z0, x1, z1, y0, y1, f) {

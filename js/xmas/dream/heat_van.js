@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import { CopCar, Way } from './cops_car.js';
 import { CarSound, noise } from './cops_sound.js';
+import { noise as low } from './heat_sound.js';
 import { pace } from './heat_kit.js';
 
 const C5 = { L: 6.05, W: 2.2, H: 2.5, front: 1.86, rear: -1.72, track: 0.93, r: 0.47, kg: 4800, seats: [[-0.5, -1.7], [0.5, -1.7]], hinge: [0.82, -2.93] }, HP = 17, FAR = 34, clamp = THREE.MathUtils.clamp;
@@ -39,7 +40,7 @@ class Van extends CopCar {
 export default class Vans {
   constructor(heat) { this.heat = heat; this.d = heat.d; this.A = heat.cops; this.wait = 0; this.v = null; }
   async ready() { this.v = await Van.make(this.A, this.heat.kit, this.d.g.scene); }
-  start() { this.clear(); this.wait = 1; this.told = false; this.ramT = 0; }
+  start() { this.clear(); this.wait = 1; this.told = false; this.ramT = 0; this.sh = null; }
   stop() { this.clear(); }
   clear() { const v = this.v, L = this.A && this.A.cars; if (!v) return; if (v.on) v.off(); const k = L ? L.indexOf(v) : -1; if (k >= 0) L.splice(k, 1); }
   dispose() { this.stop(); if (this.v) this.v.dispose(); this.v = null; }
@@ -51,13 +52,18 @@ export default class Vans {
   // from round a corner, like the rest of them, with two in the back
   send() { const A = this.A, v = this.v, crew = A.cops.filter(c => !c.on); A.sendT = Math.max(A.sendT, 1.5); if (crew.length < 2) { this.wait = 0.5; return; } if (!A.spawn(95)) { if (!A.sp.n) this.wait = 1; return; } const p = A.sp; v.x = p.x; v.z = p.z; if (v.into(p.x, p.z, p.a) > 0.05) { this.wait = 0.2; return; } v.put(p.x, p.z, p.a, 8); for (let s = 0; s < 2; s++) { crew[s].sitIn(v, s); v.crew.push(crew[s]); } v.role = 0; v.ry0 = v.ry; A.cars.push(v); this.heat.say(this.told ? '🚨 The big van’s back!' : '🚨 They’ve sent the BIG van! Mind out for it', this.told ? 2.5 : 4); this.told = true; }
 
+  // the shove itself, spread over a sixth of a second: a great big push and not a jump. You're carried off sideways with your tyres letting go, and in the headset you're hardly turned at all
+  carry(me, K, dt) { const h = this.sh, m = 1280, xr = K.xr(), q = Math.min(dt, h.t) / 0.16, M = K.load(me, SA), w = xr ? 0.3 : 1.5, was = M.w; K.push(M, m, m * 1.75, h.x * q, h.z * q, h.rx, h.rz, xr ? 0.12 : 0.9); if (Math.abs(M.w) > w) M.w = Math.abs(was) > w ? was : clamp(M.w, -w, w); K.save(me, M); me.slip = 0.5; if ((h.t -= dt) <= 0) this.sh = null; }
   // it and your car. Whichever way they meet, what each one weighs settles who goes where
-  clash(dt) { const A = this.A, c = this.v, D = A.driving, me = D.now, K = D.crash; this.ramT -= dt; if (!me || !A.live || c.up > 0.8) return; const dx = c.x - me.x, dz = c.z - me.z; if (dx * dx + dz * dz > 32) return; const s = Math.sin(me.ry), k = Math.cos(me.ry), S = Math.sin(c.ry), Q = Math.cos(c.ry), hw = me.C.W / 2, hl = me.C.L / 2, HW = C5.W / 2, HL = C5.L / 2; let least = Infinity, nx = 0, nz = 0;
+  clash(dt) { const A = this.A, c = this.v, D = A.driving, me = D.now, K = D.crash; this.ramT -= dt; if (!me || !A.live || me.ride) { this.sh = null; return; } if (this.sh) this.carry(me, K, dt); if (c.up > 0.8) return; const dx = c.x - me.x, dz = c.z - me.z; if (dx * dx + dz * dz > 32) return; const s = Math.sin(me.ry), k = Math.cos(me.ry), S = Math.sin(c.ry), Q = Math.cos(c.ry), hw = me.C.W / 2, hl = me.C.L / 2, HW = C5.W / 2, HL = C5.L / 2; let least = Infinity, nx = 0, nz = 0;
     for (const [ax, az] of [[k, -s], [s, k], [Q, -S], [S, Q]]) { const p = dx * ax + dz * az, r = hw * Math.abs(k * ax - s * az) + hl * Math.abs(s * ax + k * az) + HW * Math.abs(Q * ax - S * az) + HL * Math.abs(S * ax + Q * az) - Math.abs(p); if (r <= 0) return; if (r < least) { least = r; const g = Math.sign(p) || 1; nx = ax * g; nz = az * g; } } c.shove = 0.35;
     // (apart: yours is what's moved, unless there's something solid behind you)
-    { const x = me.x - nx * least, z = me.z - nz * least; if (D.into(me, x, z, me.ry) < 0.03) { me.x = x; me.z = z; } else { const X = c.x + nx * least, Z = c.z + nz * least; if (c.into(X, Z, c.ry) < Math.max(0.05, c.into(c.x, c.z, c.ry))) { c.x = X; c.z = Z; } else { const q = Math.min(0.08, least); if (D.into(me, me.x - nx * q, me.z - nz * q, me.ry) < 0.08) { me.x -= nx * q; me.z -= nz * q; } } } }
+    { let q = Math.min(least, 0.03 + 1.5 * dt), x = me.x - nx * q, z = me.z - nz * q, r = least; if (D.into(me, x, z, me.ry) < 0.03) { me.x = x; me.z = z; r -= q; } if (r > 0.001) { const X = c.x + nx * r, Z = c.z + nz * r; if (c.into(X, Z, c.ry) < Math.max(0.05, c.into(c.x, c.z, c.ry))) { c.x = X; c.z = Z; } else { q = Math.min(0.08, r); if (D.into(me, me.x - nx * q, me.z - nz * q, me.ry) < 0.08) { me.x -= nx * q; me.z -= nz * q; } } } }
     // where they touch: the spot on yours nearest it and the spot on it nearest yours, half way
     const near = (ox, oz, si, co, w, l, tx, tz, out) => { const X = tx - ox, Z = tz - oz, lx = clamp(X * co - Z * si, -w, w), lz = clamp(X * si + Z * co, -l, l); out.x = ox + lx * co + lz * si; out.z = oz - lx * si + lz * co; return out; }; near(me.x, me.z, s, k, hw, hl, c.x, c.z, _v); near(c.x, c.z, S, Q, HW, HL, _v.x, _v.z, _p); const px = (_v.x + _p.x) / 2, pz = (_v.z + _p.z) / 2, M = K.load(me, SA), V = K.load(c, SB), m1 = 1280, m2 = C5.kg, I1 = m1 * 1.75, I2 = m2 * 2.6, rx = px - me.x, rz = pz - me.z, qx = px - c.x, qz = pz - c.z, rel = (M.ux + M.w * rz - V.ux - V.w * qz) * nx + (M.uz - M.w * rx - V.uz + V.w * qx) * nz; if (rel <= 0) return;
-    const ra = rz * nx - rx * nz, qa = qz * nx - qx * nz, J = rel * 1.18 / (1 / m1 + 1 / m2 + ra * ra / I1 + qa * qa / I2), xr = this.d.o.xr && this.d.o.xr(); K.push(M, m1, I1, -nx * J, -nz * J, rx, rz, xr ? 0.3 : 1); K.push(V, m2, I2, nx * J, nz * J, qx, qz, 1); M.w = clamp(M.w, xr ? -0.85 : -2.6, xr ? 0.85 : 2.6); K.save(me, M); K.save(c, V); c.coolT = Math.max(c.coolT, 0.7);
-    if (rel > 1.4 && this.ramT <= 0) { this.ramT = 0.35; D.bump(rel * 0.42); _v.set(px, me.y + 0.8, pz); noise('crunch', _v, 0.5 + rel * 0.08); if (A.fx && A.fx.sparks) A.fx.sparks(_v, _n.set(-nx, 0.4, -nz), 7); const w = -(S * c.v * nx + Q * c.v * nz); if (w > 2 && !A.kind()) this.d.hurt(Math.min(0.08, w * 0.011), c.pos.clone()); } }
+    const ra = rz * nx - rx * nz, qa = qz * nx - qx * nz, hit = rel > 1.4 && this.ramT <= 0, xr = K.xr(), J = rel * (hit ? 1.5 : 1.03) / (1 / m1 + 1 / m2 + ra * ra / I1 + qa * qa / I2); K.push(V, m2, I2, nx * J, nz * J, qx, qz, 1); K.save(c, V); c.coolT = Math.max(c.coolT, 0.7);
+    if (!hit) { if (this.sh) return; K.push(M, m1, I1, -nx * J, -nz * J, rx, rz, xr ? 0.12 : 0.8); const w = xr ? 0.3 : 1.5; M.w = clamp(M.w, -w, w); K.save(me, M); return; }      // (only leant on)
+    // (never less than a good push, and never so much that it'd be sickening)
+    const j = clamp(J, 2.6 * m1, (xr ? 5 : 8) * m1); this.sh = { x: -nx * j, z: -nz * j, rx, rz, t: 0.16 }; if (this.d.wreck) this.d.wreck.knock(j / m1);
+    this.ramT = 0.45; D.bump(rel * 0.7); _v.set(px, me.y + 0.8, pz); noise('crunch', _v, 0.8 + rel * 0.08); low('fwump', _v, 0.5 + rel * 0.06); if (A.fx && A.fx.sparks) A.fx.sparks(_v, _n.set(-nx, 0.4, -nz), 10); const w = -(S * c.v * nx + Q * c.v * nz); if (w > 2 && !A.kind()) this.d.hurt(Math.min(0.08, w * 0.011), c.pos.clone()); }
 }

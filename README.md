@@ -37,7 +37,7 @@ Local test: `python3 -m http.server 8000` in this folder, then open `http://loca
 |---|---|
 | 🍫 Nan's Hangry | Nan's Hangry-o-Meter runs across the top of the screen. She says what she wants (Quality Street, a Baileys, a J2O from the outside fridge...), a pop-up says where it is and the GPS takes you there. Give it to her or throw it (she catches it); the wrong thing makes her crosser. Fill her right up to win (the clock is your score); max her out and she has to have a sit down. Every 15-30 s one of the family stops you: Nan's phone, Teddy's run off, Michael's stick, Teddy bowls you over, Karen's floor, Paul's telly, Charli's photos, Sophie's selfie, Jimmy's level. No eating, no grabbing Nan. (`js/xmas/feednan.js`) |
 | 🚀 Fling the Family | Out in the garden. Everyone's lined up beside a long-jump run-up. GRAB whoever's up, SPRINT down the run-up and THROW at the white line: the faster your run-up the further they go, plus a bit for letting go right at the line (a foot over it is a NO THROW: one more go). A measuring tape runs down the lawn and a sign goes in the grass where each person lands, with their name and the distance. Furthest fling wins. In VR: grip, run, swing and let go. |
-| 🎁 Free Roam | No timer. Eat everything, pull crackers (a BANG and a terrible joke), sit on any sofa or chair, pick people up and carry them about, pick up the odds and ends (and have a proper look at the photos), drive the three family cars, annoy Michael. |
+| 🎁 Free Roam | No timer. Eat everything, pull crackers (a BANG and a terrible joke), sit on any sofa or chair, pick people up and carry them about, pick up the odds and ends (and have a proper look at the photos), drive the four family cars, annoy Michael. |
 
 ## The family
 
@@ -90,7 +90,7 @@ map cut into squares that load as you come near, are in `assets/park/` (`js/leve
 
 ## The cars
 
-Nan's Captur, Karen's EcoSport and Jimmy's Juke are parked outside both houses and can be driven in Free Roam (`js/xmas/drive.js`):
+Nan's Captur, Karen's EcoSport, Jimmy's Juke and Paul's BMW 630d GT are parked outside both houses and can be driven in Free Roam (`js/xmas/drive.js`):
 walk up to one and press DRIVE (headset: A or X by the door). Forward to go, back to stop and reverse, sideways to steer, and the
 same button gets you out. The car stops for people.
 

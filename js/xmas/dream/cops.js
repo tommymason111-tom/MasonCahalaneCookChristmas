@@ -25,7 +25,7 @@ export class Cops {
   // a pistol in their right hand
   arm(c) { const G = this.d.guns; if (this.dead || c.gun || !G || !G.model) return; const g = G.model('pistol'); if (!g || !g.root) return; const { pos, quat } = c.c.gripAt('R'); g.root.position.copy(pos); g.root.quaternion.copy(quat); c.c.hand('R').add(g.root); c.gun = g; }
 
-  start() { if (!this.isReady) return; this.stop(); this.running = true; this.t = 0; this.sendT = 0.3; this.seen = 0; this.lostT = 0; this.slowT = 0; const a = this.d.at; this.last.x = a.x; this.last.z = a.z; this.sent = 0; this.ramT = 0; }
+  start() { if (!this.isReady) return; this.stop(); this.running = true; this.t = 0; this.sendT = 0.3; this.seen = 0; this.lostT = 0; this.slowT = 0; const a = this.d.at; this.last.x = a.x; this.last.z = a.z; this.sent = 0; this.ramT = 0; this.hitT = -9; this.driving.crash.hitYou = (c, v) => this.hitYou(c, v); }
   get fx() { const G = this.d.guns; return G && G.fx; }
   get live() { return this.d.on && !this.d.away; }      // (shooting, and sending more: not once you're down)
   mayShoot(c) { let n = 0; for (const o of this.cops) if (o !== c && o.mode === 'foot' && o.job === 'shoot') n++; return n < 4; }
@@ -59,8 +59,9 @@ export class Cops {
   // can a car go straight across there?
   open(x0, z0, x1, z1) { const dx = x1 - x0, dz = z1 - z0, L = Math.hypot(dx, dz), n = Math.ceil(L / 1.6); for (let i = 1; i <= n; i++) { const x = x0 + dx * i / n, z = z0 + dz * i / n, f = this.park.road(x, z); if (f < 0.95 && f > -9 && !this.roads.some(r => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1)) return false; } return true; }
   // how fast a car may go, for whoever's stood in front of it: you on foot, the family, one of their own
-  people(car) { const s = Math.sin(car.ry), c = Math.cos(car.ry), g = this.d.g; let v = 99; const see = (x, z, gap) => { const dx = x - car.x, dz = z - car.z; if (dx * dx + dz * dz > 625) return; const lx = dx * c - dz * s, lz = dx * s + dz * c; if (lz < 0 || Math.abs(lx) > 1.7) return; const q = Math.sqrt(2 * 8 * Math.max(0, lz - PC.L / 2 - gap)); if (q < v) { v = q; if (q < 0.5) car.held = 0.6; } };
-    if (!this.you.car) see(this.you.x, this.you.z, 3.4); for (const o of this.cops) if (o.up || o.mode === 'down' && !o.gone) see(o.pos.x, o.pos.z, 0.7); if (this.homely(car.x, car.z)) for (const p of g.cast) if (p.rag && p.active !== false) see(p.rag.root.x, p.rag.root.z, 1); return v; }
+  people(car) { const s = Math.sin(car.ry), c = Math.cos(car.ry), g = this.d.g; let v = 99; const see = (x, z, gap) => { const dx = x - car.x, dz = z - car.z; if (dx * dx + dz * dz > 625) return; const lx = dx * c - dz * s, lz = dx * s + dz * c; if (lz < 0 || Math.abs(lx) > car.C.W / 2 + 0.78) return; const q = Math.sqrt(2 * 8 * Math.max(0, lz - car.C.L / 2 - gap)); if (q < v) { v = q; if (q < 0.5) car.held = 0.6; } };
+    car.slam = false; if (!this.you.car) { see(this.you.x, this.you.z, 3.4); car.slam = car.v > v + 0.5; }      // (slam: you've stepped out, and it's everything on the brakes)
+    for (const o of this.cops) if (o.up || o.mode === 'down' && !o.gone) see(o.pos.x, o.pos.z, 0.7); if (this.homely(car.x, car.z)) for (const p of g.cast) if (p.rag && p.active !== false) see(p.rag.root.x, p.rag.root.z, 1); return v; }
 
   // ---------------------------------------------------------------- sending them
   // a bit of road you can't see, about `far` metres off as you'd drive it, facing the way it'll set out. A few pictures' work: true once there's a good one in this.sp
@@ -123,8 +124,12 @@ export class Cops {
       const go = (k, g) => { const x = k.x + dx / l * g, z = k.z + dz / l * g; if (k.into(x, z, k.ry) > Math.max(0.04, k.into(k.x, k.z, k.ry))) return false; k.x = x; k.z = z; return true; }; if (!go(o, m)) go(c, -m); else if (!(a > 0)) go(c, -m * 0.5); c.shove = a; o.shove = a > 0 ? Math.max(b, 0.2) : b; } }
   // whoever's in front of your car, when you're going any speed: over the bonnet
   over(dt) { const me = this.driving.now; if (!me || !this.live) return; const s = Math.sin(me.ry), k = Math.cos(me.ry), C = me.C, v = me.v, fast = Math.abs(v) > 3.2; for (const c of this.cops) { if (!c.up) continue; const dx = c.pos.x - me.x, dz = c.pos.z - me.z, lx = dx * k - dz * s, lz = dx * s + dz * k; if (Math.abs(lx) > C.W / 2 + 0.28 || Math.abs(lz) > C.L / 2 + 0.3) continue; if (fast && lz * v > 0) { const g = Math.sign(lx) || 1, w = Math.abs(v); c.hit({ point: _v.set(c.pos.x, c.pos.y + 0.8, c.pos.z), dir: _n.set(s * Math.sign(v) + k * g * 0.35, 0, k * Math.sign(v) - s * g * 0.35), power: Math.min(15, w * 0.82), kind: 'car' }); this.driving.bump(1.6); me.v *= 0.93; } else { _at.x = c.pos.x; _at.z = c.pos.z; this.around(me, _at, 0.32); c.c.rag.root.x = _at.x; c.c.rag.root.z = _at.z; } } }
-  // and you can't walk through theirs
-  keepOff() { const p = this.d.g.player; if (this.driving.now || p.seat) return; _at.x = p.head.x; _at.z = p.head.z; let on = false; for (const c of this.cars) if (c.on && this.around(c, _at, 0.24)) on = true; if (on) { p.rig.position.x += _at.x - p.head.x; p.rig.position.z += _at.z - p.head.z; p.rig.updateMatrixWorld(true); } }
+  // and you can't walk through theirs. It only ever takes back a step you've taken yourself: stood still, you're never moved, whatever they or their doors do (being slid along is horrible in a headset)
+  keepOff() { const p = this.d.g.player, h = p.head, W = this.foot || (this.foot = { x: h.x, z: h.z }); const mx = this.mx = h.x - W.x, mz = this.mz = h.z - W.z; this.own = Math.hypot(mx, mz); W.x = h.x; W.z = h.z; if (this.driving.now || p.seat || this.own < 1e-5) return; _at.x = h.x; _at.z = h.z; let on = false; for (const c of this.cars) if (c.on && this.around(c, _at, 0.3)) on = true; if (on) this.back(_at.x - h.x, _at.z - h.z); }
+  // (x, z: how far it'd take to be clear. Further than a step at once, and you've been put there, out of a car)
+  back(x, z) { const p = this.d.g.player, m = Math.hypot(x, z), put = this.own > 0.6; if (!(m > 0) || !put && x * this.mx + z * this.mz >= 0) return; const k = put ? 1 : Math.min(1, this.own / m); x *= k; z *= k; p.rig.position.x += x; p.rig.position.z += z; p.rig.updateMatrixWorld(true); this.foot.x += x; this.foot.z += z; }
+  // crash.js: one of them's run into you, on foot, at v. It's stopped against you, your feet stay where they are, and you've been hurt
+  hitYou(c, v) { if (!this.live || !this.running || v < 1.2 || this.t - this.hitT < 0.8) return; this.hitT = this.t; _v.set(c.x, this.you.y, c.z); noise('crunch', _v, 0.25 + Math.min(0.5, v * 0.04)); this.d.hurt(this.kind() ? 0.012 : Math.min(0.14, 0.03 + v * 0.011), _v.clone()); }
 
   // ---------------------------------------------------------------- shot at
   // the nearest of them (or their cars) along a ray: { d, point, normal, who, part } or null. who.hit({ point, dir, power, kind }) then does it
@@ -140,7 +145,7 @@ export class Cops {
   // (where their cars are, for the sat nav)
   about() { const L = this.seenAt || (this.seenAt = []); L.length = 0; for (const c of this.cars) if (c.on && c.mode === 'drive' && (c.crew.length || c.waiting > 0)) L.push(c); return L; }
 
-  stop() { this.running = false; for (const c of this.cops) c.off(); for (const c of this.cars) c.off(); const M = this.park && this.park.movers; if (M) M.length = this.driving.now ? Math.min(1, M.length) : 0; }
+  stop() { this.running = false; const X = this.driving && this.driving.crash; if (X) X.hitYou = null; for (const c of this.cops) c.off(); for (const c of this.cars) c.off(); const M = this.park && this.park.movers; if (M) M.length = this.driving.now ? Math.min(1, M.length) : 0; }
   dispose() { this.stop(); this.dead = true; this.isReady = false; for (const c of this.cops) c.dispose(); for (const c of this.cars) c.dispose(); this.cops.length = this.cars.length = 0; if (this.kit) this.kit.dispose(); if (this.folk) this.folk.dispose(); this.kit = this.folk = null; }
 }
 const HX = PC.W / 2, HZ = PC.L / 2;

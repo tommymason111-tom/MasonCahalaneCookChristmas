@@ -47,6 +47,7 @@
 //    most procedural locomotion write-ups.
 import * as THREE from 'three';
 import { FLOOR } from './ragdoll.js';
+import { seatFeet } from './seating.js';
 
 const D = Math.PI / 180, TAU = Math.PI * 2;
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
@@ -138,7 +139,7 @@ export class Gait {
     this.ph = 0.05; this.frame = -1; this.lastT = null; this.reset = true; this.hard = true;
     this.vx = 0; this.vz = 0; this.vb = 0; this.acc = 0; this.accL = 0; this.yawRate = 0; this.lastYaw = 0; this.lx = 0; this.lz = 0;
     this.run = 0; this.spr = 0; this.duty = 0.66; this.f = 0; this.moveW = 0; this.idleW = 1; this.heavy = 0; this.shift = 0; this.need = false;
-    this.thud = 0; this.thudV = 0; this.meas = 0; this.mvT = 0; this.lean = 0; this.bank = 0; this.dropS = 0;
+    this.draw = 0; this.tip0 = 0; this.wasSat = false; this.thud = 0; this.thudV = 0; this.meas = 0; this.mvT = 0; this.lean = 0; this.bank = 0; this.dropS = 0;
     this.feet = [makeFoot(1), makeFoot(-1)];
     this.wq = [new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion()];
     this.written = false; this.curlF = -1; this.footUp = [0, 0]; this.fUp = [0, 0]; this.footF = -9;      // (a foot tapping, up on their toes, back on their heels: a move's say (xmas/moves.js), radians, heels up +, toes up -)
@@ -243,6 +244,8 @@ export class Gait {
     // catching up after a stall) keeps how fast they were going)
     if (r.mode !== 'anim' || !r._lastP || c.seated) this.hard = true;
     if (this.reset || this.hard || jump > 1.2 * sx) this.doReset();
+    // (GETTING UP: the feet are drawn back under them from where they were as they sat, not there all at once)
+    if (c.seated) this.wasSat = true; else if (this.wasSat) { this.wasSat = false; if (r.mode === 'anim' && c._sit) this.drawFeet(); } else if (this.draw > 0) this.draw = r.mode === 'anim' ? Math.max(0, this.draw - dt / 0.42) : 0;
     // how fast and which way: what they're asked to walk at (the squad), or else how far they really went (other players)
     // (what they're asked to walk at is exact, unless they're not really getting there: walking into a wall or a table,
     // where the feet would otherwise stride along on the spot)
@@ -564,6 +567,12 @@ export class Gait {
       }
     }
   }
+  // how far each ankle is now from where it'll be stood (solveLegs brings it in as draw goes 1 to 0)
+  drawFeet() {
+    const r = this.r; this.draw = 1; this.tip0 = this.c._sit.tip || 0;
+    for (let i = 0; i < 2; i++) { const p = r.parts[i ? 'lLegR' : 'lLegL'], ft = this.feet[i], q = p.body.quaternion, b = p.body.position; _v.copy(this.leg[i].ank).sub(p.def.center).applyQuaternion(_q.set(q.x, q.y, q.z, q.w));
+      ft.dx = b.x + _v.x - ft.ax; ft.dy = b.y + _v.y - ft.ay; ft.dz = b.z + _v.z - ft.az; if (Math.hypot(ft.dx, ft.dy, ft.dz) > 0.9) this.draw = 0; }
+  }
   // two-bone IK for both legs from the ankle spots; lowers the hips if a leg can't reach (no stretched legs, no sliding)
   solveLegs(dropOk) {
     const r = this.r, P = r.pose, root = r.root, [sx] = this._s || this.scales();
@@ -603,16 +612,17 @@ export class Gait {
         if (d > 1e-4) { this.dropNow = d; r.bob -= d; by -= d; continue; } }
       break;
     }
+    const dw = this.draw > 0 ? sstep(0, 1, this.draw) : 0;
     for (let i = 0; i < 2; i++) {
       const ft = this.feet[i], leg = this.leg[i], S = i === 0 ? 'L' : 'R';
-      _H.set(ft.hx, ft.hy, ft.hz); _T.set(ft.lx, ft.ly, ft.lz);
+      _H.set(ft.hx, ft.hy, ft.hz); _T.set(ft.lx, ft.ly, ft.lz); if (dw) { _T.x += (ft.dx * cs - ft.dz * sn) * dw; _T.y += ft.dy * dw + 0.025 * Math.sin(Math.PI * dw); _T.z += (ft.dx * sn + ft.dz * cs) * dw; }
       const L1 = leg.L1, L2 = leg.L2;
       _n.subVectors(_T, _H); let d = _n.length(); if (d < 1e-6) { _n.set(0, -1, 0); d = 1e-6; } else _n.multiplyScalar(1 / d);
       d = clamp(d, Math.abs(L1 - L2) + 1e-3, leg.LM * 0.9995);
       const a = (L1 * L1 - L2 * L2 + d * d) / (2 * d), hh = Math.sqrt(Math.max(0, L1 * L1 - a * a));
       // the knee points where the foot does (out a little round a belly)
-      const fy = ft.fyaw - r.yaw;
-      _P.set(Math.sin(fy) + ft.side * 0.25 * this.heavy, 0, Math.cos(fy));
+      const fy = (ft.fyaw - r.yaw) * (1 - dw);
+      _P.set(Math.sin(fy) + ft.side * 0.25 * this.heavy * (1 - dw), 0, Math.cos(fy));
       _v3.copy(_P).addScaledVector(_n, -_P.dot(_n)); if (_v3.lengthSq() < 1e-6) _v3.set(0, 0, 1); _v3.normalize();
       _K.copy(_H).addScaledVector(_n, a).addScaledVector(_v3, hh);
       _u.subVectors(_K, _H).normalize(); _s.copy(_H).addScaledVector(_n, d).sub(_K).normalize();
@@ -627,7 +637,7 @@ export class Gait {
       }
       ft.ankRel = ft.pitch - rigid;
       const fp = r.footPose && r.footPose['lLeg' + S];
-      if (fp) { _F.setFromAxisAngle(_Y, fy).multiply(_q.setFromAxisAngle(_X, this.c.dress && !ft.stance ? 0 : ft.pitch));      // (a long dress: the swinging foot kept flat and pointing forward)
+      if (fp) { _F.setFromAxisAngle(_Y, fy).multiply(_q.setFromAxisAngle(_X, (this.c.dress && !ft.stance ? 0 : ft.pitch) + this.tip0 * dw));      // (a long dress: the swinging foot kept flat and pointing forward)
         fp.q.copy(P['lLeg' + S]).invert().multiply(_F);
         const amax = this.c.dress ? 1.6 : 0.85, ang = 2 * Math.acos(clamp(Math.abs(fp.q.w), 0, 1)); if (ang > amax) fp.q.slerp(_qi.identity(), 1 - amax / ang); }
     }
@@ -637,7 +647,7 @@ export class Gait {
   late() {
     const r = this.r;
     if (this.frame !== r.frameNo || !this.written) { this.relax(); return; }
-    const eye = Gait.eye; if (eye && (r.root.x - eye.x) ** 2 + (r.root.z - eye.z) ** 2 > 256) return;
+    const eye = Gait.eye; if (eye && !(this.draw > 0) && (r.root.x - eye.x) ** 2 + (r.root.z - eye.z) ** 2 > 256) return;
     const P = r.pose; for (let i = 0; i < 4; i++) { const a = P[LEG[i]], b = this.wq[i]; if (a.x !== b.x || a.y !== b.y || a.z !== b.z || a.w !== b.w) { this.relax(); return; } }
     // (nothing's moved since the legs were solved this frame (stood about, most of a crowd): they're right as they are)
     if (r.root.x === this.sx0 && r.root.z === this.sz0 && r.yaw === this.sy0 && r.bob === this.bob1 && (r.swayX || 0) === this.sw0 && (r.shiftZ || 0) === this.sh0 && r.pose.pelvis.equals(this.pq0)) return;
@@ -649,6 +659,7 @@ export class Gait {
   owns(name) { const i = LEG.indexOf(name); if (i < 0 || !this.written || this.frame !== this.r.frameNo) return false; const a = this.r.pose[name], b = this.wq[i]; return a.x === b.x && a.y === b.y && a.z === b.z && a.w === b.w; }
   relax() {
     const r = this.r; if (r.swayX) r.swayX *= 0.8; if (Math.abs(r.swayX) < 1e-4) r.swayX = 0; r.jiggle = 0;
+    if (this.c.seated && !this.c.down && r.mode === 'anim' && this.c._sit) { seatFeet(this.c); return; }      // (sat down: flat on the floor)
     if (r.footPose) for (const n in r.footPose) { const q = r.footPose[n].q; if (q.w < 0.99999) q.slerp(_qi.identity(), 0.2); }
   }
 }

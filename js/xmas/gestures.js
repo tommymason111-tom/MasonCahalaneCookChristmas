@@ -174,8 +174,8 @@ const heartPose = (c, r, T, h, k) => POSE.heart(c, r, T, h, k);
 const POSE = {}; for (const n of ['heart', 'fingers']) { const d = GEST[n]; POSE[n] = (c, r, T, h) => d.pose(c, r, 0, 1, h.t0 + T, h); }
 GEST.fingers.pose2 = (c, r, T, h, k) => POSE.fingers(c, r, T, h, k);
 // a hand out for it, in with it, a look; and held out again when it's given back
-function takePose(c, r, T, h, k) {
-  const sd = h.sd, s = G[sd], from = h.from, m = h.m || (from && from.habit && from.habit.m), got = !!h.m, cy = Math.cos(r.yaw), sy = Math.sin(r.yaw), at = 0.62;
+function takePose(c, r, T, h, k) {      // (h.gone: given back, and not to be taken straight off them again)
+  const sd = h.sd, s = G[sd], from = h.from, m = h.m || (!h.gone && from && from.habit && from.habit.m), got = !!h.m, cy = Math.cos(r.yaw), sy = Math.sin(r.yaw), at = 0.62;
   if (!got && T > at) { if (m && from.habit && from.habit.m === m) { h.m = m; const f = from.habit, U = m.userData; f.m = null; f.gone = true; U.p0.copy(m.position); U.q0.copy(m.quaternion); U.bl = 0; h.tg = T; } else if (T > 1.0) finish(c); }
   if (m && !got) (h.gp || (h.gp = v3())).copy(m.position);
   const tg = h.tg ?? 1e9, re = h.gp ? 1 - sm(tg + 0.04, tg + 0.55, T) : 0, w = S(h, T, 0.05, 0.52, 0.55), gv = h.give ? sm(h.give + 0.1, h.give + 0.6, T) : 0; h.vis = !!h.m && T < h.dur - (h.away ? 0.28 : 0.2); if (h.gone) finish(c);

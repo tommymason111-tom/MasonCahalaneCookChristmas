@@ -23,7 +23,7 @@
 //   sfx: the sound it comes up with. card()  a menu's come up in the headset (Y): for the one that's changed your size
 import * as THREE from 'three';
 import { Popup } from './popup.js';
-const WHICH = ['sugar', 'mincepie', 'party', 'globe', 'wardrobe', 'telly', 'cheats', 'scanner', 'wrap', 'shiny', 'suitcase', 'selfie', 'dig', 'statues', 'scooter', 'plug', 'stars'];
+const WHICH = ['sugar', 'mincepie', 'party', 'globe', 'wardrobe', 'telly', 'cheats', 'scanner', 'wrap', 'shiny', 'suitcase', 'selfie', 'dig', 'statues', 'scooter', 'plug', 'stars', 'clubhouse'];
 
 export class Extras {
   static async open(g, o) { const E = new Extras(g, o); await E.load(); return E; }
@@ -41,7 +41,7 @@ export class Extras {
     const was = this.on.get(it); if (was) { was.t = Math.max(was.t, secs); was.all = was.t; was.told = false; if (it.fading) it.fading(1); } else { if (say.kind) for (const [o, s] of this.on) if (s.kind === say.kind) this.stop(o); this.on.set(it, { t: secs, all: secs, fade: say.fade || 5, kind: say.kind, over: say.over, icon: say.icon, drive: !!say.drive, told: false }); }
     if (say.title) this.pop.tell(say.icon || '✨', say.title, say.line, say.secs, it, say.sfx); }
   left(it) { const s = this.on.get(it); return s ? s.t : 0; }
-  stop(it) { if (!this.on.delete(it)) return; try { it.off && it.off(); } catch (e) { console.warn('extras ' + it.id, e); } }
+  stop(it) { if (!this.on.delete(it)) return; this.pop.drop(it); try { it.off && it.off(); } catch (e) { console.warn('extras ' + it.id, e); } }
   update(dt) {
     if (this.away) this.away.update(dt);
     this.guard();
@@ -56,10 +56,11 @@ export class Extras {
   guard() {
     const d = this.g.dream, D = this.o.driving, E = this; if (d && this.dreams !== d) { this.dreams = d; const go = d.start; d.start = function (...a) { if (!E.dead && this.phase !== 'on' && this.isReady) E.clear(); return go.apply(this, a); }; }
     if (D && this.drives !== D) { this.drives = D; const go = D.getIn; D.getIn = function (...a) { if (!E.dead) for (const [it, s] of [...E.on]) if (!s.drive) E.stop(it); return go.apply(this, a); }; } }
-  press(h, k) { for (const it of this.all) if (this.ask(it, 'press', h, k)) return true; return false; }
-  tap(ray) { for (const it of this.all) if (this.ask(it, 'tap', ray)) return true; return false; }
-  get word() { for (const it of this.all) if (it.word) return it.word; return null; }
-  sit() { for (const it of this.all) if (it.word && this.ask(it, 'sit')) return true; return false; }
+  get small() { return this.g.player.scale < 0.5; }      // (the size of a toy, mincepie.js: you can't work any of the others from down there)
+  press(h, k) { if (this.small) return false; for (const it of this.all) if (this.ask(it, 'press', h, k)) return true; return false; }
+  tap(ray) { if (this.small) return false; for (const it of this.all) if (this.ask(it, 'tap', ray)) return true; return false; }
+  get word() { if (this.small) return null; for (const it of this.all) if (typeof it.word === 'string' && it.word) return it.word; return null; }
+  sit() { if (this.small) return false; for (const it of this.all) if (typeof it.word === 'string' && it.word && this.ask(it, 'sit')) return true; return false; }
   // a new game, the secret mode, out of the headset: everything back as it was
   clear() { if (this.away) this.away.home({ now: true }); this.pop.clear(); for (const it of [...this.on.keys()]) this.stop(it); for (const it of this.all) if (it.reset) try { it.reset(); } catch (e) { console.warn('extras ' + it.id, e); } }
   async ready(o) { const R = this.o.renderer; if (R.compileAsync) await R.compileAsync(o, this.o.camera, this.g.scene).catch(() => {}); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap']) if (x[k] && x[k].image) R.initTexture(x[k]); }); }
