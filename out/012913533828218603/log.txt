@@ -1,0 +1,21 @@
+VN_qs3 22s visit 1: ready at 9484 ms, pressed -585 ms on, everybody in at 584 (from the press), sent before ready 174 MB, between ready and the press 0 MB, in the 12 s after 175 MB, longest step 70 ms, over 60: 2, longest task 81
+VN_qs3 22s    +4742 ms: 66 ms step, sent nothing big
+VN_qs3 22s    +6573 ms: 70 ms step, sent nothing big
+VN_qs3 22s    came in, after the press: lisa -0.6, joan -0.4, charli -0.1, karen 0.2, paul 0.3, michael 0.4, sophie 0.5, jimmy 0.6
+VN_qs3 22s    marks {"photos":4565,"ready":9484,"family":7971,"in-lisa":7973,"in-joan":8290,"in-charli":8474,"in-karen":8781,"in-paul":9081,"in-michael":9194,"in-sophie":9291,"in-jimmy":9374,"photos-late":9474,"details":9475,"all-in":9483}
+VN_qs3 41s visit 2: ready at 7477 ms, pressed -339 ms on, everybody in at 339 (from the press), sent before ready 174 MB, between ready and the press 0 MB, in the 12 s after 173 MB, longest step 90 ms, over 60: 5, longest task 102
+VN_qs3 41s    +4440 ms: 72 ms step, sent nothing big
+VN_qs3 41s    +6542 ms: 76 ms step, sent nothing big
+VN_qs3 41s    +7596 ms: 90 ms step, sent nothing big
+VN_qs3 41s    +8097 ms: 74 ms step, sent nothing big
+VN_qs3 41s    +8853 ms: 61 ms step, sent nothing big
+VN_qs3 41s    came in, after the press: lisa -0.6, joan -0.4, charli -0.3, karen -0.1, paul 0.1, michael 0.2, sophie 0.2, jimmy 0.3
+VN_qs3 61s visit 3: ready at 7862 ms, pressed -410 ms on, everybody in at 409 (from the press), sent before ready 174 MB, between ready and the press 0 MB, in the 12 s after 182 MB, longest step 81 ms, over 60: 5, longest task 94
+VN_qs3 61s    +5865 ms: 71 ms step, sent nothing big
+VN_qs3 61s    +7526 ms: 75 ms step, sent nothing big
+VN_qs3 61s    +7940 ms: 72 ms step, sent nothing big
+VN_qs3 61s    +8659 ms: 78 ms step, sent nothing big
+VN_qs3 61s    +8848 ms: 81 ms step, sent nothing big
+VN_qs3 61s    came in, after the press: lisa -0.5, joan -0.2, charli -0.1, karen 0.1, paul 0.2, michael 0.2, sophie 0.3, jimmy 0.4
+VN_qs3 61s    marks {"photos":3734,"ready":7862,"family":6526,"in-lisa":6528,"in-joan":6968,"in-charli":7204,"in-karen":7342,"in-paul":7467,"in-michael":7617,"in-sophie":7682,"in-jimmy":7766,"photos-late":7850,"details":7852,"all-in":7861}
+VN_qs3 61s PROBLEMS 1 warning sharper: strips could not be checked
