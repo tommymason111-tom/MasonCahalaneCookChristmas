@@ -1,0 +1,113 @@
+quest-tewkes-hangry 26s in
+quest-tewkes-hangry 47s page {"again":"function","world":true,"keys":["switchTo","busy","waiting","hall","pick","times","pause","onChip","setPiece","readout","takeMeBack","again","comfort","ui","renderer","world","menu"]}
+quest-tewkes-hangry 48s cast joan lisa tommy charli paul michael sophie jimmy 
+quest-tewkes-hangry 48s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:43615/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:43615/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at WebXRController.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:26749:20)
+    at XRSession.onSessionEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.j
+quest-tewkes-hangry 48s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:43615/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:43615/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at WebXRController.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:26749:20)
+    at XRSession.onSessionEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.j
+quest-tewkes-hangry 49s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:43615/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:43615/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at WebXRController.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:26749:20)
+    at XRSession.onSessionEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.j
+quest-tewkes-hangry 49s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:43615/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:43615/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at WebXRController.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:26749:20)
+    at XRSession.onSessionEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.j
+quest-tewkes-hangry 50s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:43615/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:43615/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at WebXRController.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:26749:20)
+    at XRSession.onSessionEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.j
+quest-tewkes-hangry 51s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:43615/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:43615/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at WebXRController.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:26749:20)
+    at XRSession.onSessionEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.j
+quest-tewkes-hangry 51s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:43615/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:43615/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at WebXRController.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:26749:20)
+    at XRSession.onSessionEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.j
+quest-tewkes-hangry 51s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:43615/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:43615/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at WebXRController.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:26749:20)
+    at XRSession.onSessionEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.j
+quest-tewkes-hangry 52s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:43615/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:43615/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at WebXRController.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:26749:20)
+    at XRSession.onSessionEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.j
+quest-tewkes-hangry 53s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:43615/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:43615/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at WebXRController.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:26749:20)
+    at XRSession.onSessionEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.j
+quest-tewkes-hangry 55s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:43615/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:43615/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at WebXRController.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:26749:20)
+    at XRSession.onSessionEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.j
+quest-tewkes-hangry 55s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:43615/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:43615/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:43615/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at WebXRController.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:26749:20)
+    at XRSession.onSessionEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.j
+quest-tewkes-hangry 76s   it ended at 117 s: 🏆NAN GOT TOO HANGRY 😤Nan lasted 2:01 before she had to have a sit down.Treats delivered: 0Hands lent: 1 of 9Nan: "Never mind, darling. Pass me the Quality Str
+quest-tewkes-hangry 76s   did jump 8, door 8, nudge 4, picked up 1, to the mouth 1
+quest-tewkes-hangry 76s   said 🚨 NAN'S AT MELTDOWN! Get her some Celebrations in 8 seconds
+quest-tewkes-hangry 76s   most items 31
+quest-tewkes-hangry 82s picture played light 135 black 0
+quest-tewkes-hangry 83s again: nodes 2843 2850 bodies 97 97 joints 0 0 items 30 30 geo 560 596 tex 303 316 els 2248 2317 heap 298 285 | in the house: Group 59>60, Mesh 37>50, Mesh (hid) 50>37, Group (hid) 47>48, food batch (hid) 0>2 | page: same | listeners: same | timers: 0 | body same
+quest-tewkes-hangry 83s not as it was (156): scene.children x407>x411 | joan.sitT 0.92>50.47 | joan.nhStomp 7>20 | joan.nhBang 6>12 | joan.rag.turnAheadF 1125>4821 | joan.gait.frame 1125>4821 | joan.gait.curlF 1125>4821 | lisa.active false>true | lisa.sitT 3.64>159.22 | lisa.waveCool 13.06>88.3 | lisa.trip null>{} | lisa.rag.turnAheadF 1111>4683 | lisa.gait.frame 1111>4802 | lisa.gait.curlF 1111>4802 | tommy.sitT 9.84>119.29 | tommy.trip null>{} | tommy.rag.turnAheadF 1109>4683 | tommy.gait.frame 1109>4802 | tommy.gait.curlF 1109>4802 | charli.sitT 1.15>156.73 | charli.waveCool 35.73>125.54 | charli.rag.turnAheadF 1109>4802 | charli.gait.frame 1109>4802 | charli.gait.curlF 1109>4802 | paul.rag.turnAheadF 1086>4757 | paul.gait.frame 1109>4802 | paul.gait.curlF 1109>4802 | michael.stickT 35.09>90.55 | michael.sitT 37.3>160.27 | michael.rag.turnAheadF 989>4682 | michael.gait.frame 1108>4801 | michael.gait.curlF 1108>4801 | michael.gait.lurchT 0.65>4.79 | michael.gait.nfT 2.96>17.16 | sophie.gest null>{} | sophie.rag.turnAheadF 1109>4802 | sophie.gait.frame 1109>4802 | sophie.gait.curlF 1109>4802 | jimmy.sitT 0.95>156.54 | jimmy.trip null>{} | jimmy.waveCool 35.54>100.96 | jimmy.asideCool 34.3>53.3 | jimmy.rag.turnAheadF 1043>4681 | jimmy.gait.frame 1109>4800 | jimmy.gait.curlF 1109>4800 | teddy.x 5.61>-2.42 | teddy.z -14.65>-7.22 | teddy.yaw -9.35>3.26 | teddy.wagPh 154.02>581.04 | teddy.mode kiss>beg | teddy.idle up>stand | teddy.goal null>{} | teddy.path x1>x5 | teddy.face {}>null | teddy.kissT 72.31>12.15 | teddy.wanderT 20.13>39.14 | teddy.petCool -36.79>-159.76 | teddy.lineCool -0.03>-123 | teddy.happyT 2.93>-2.43 | teddy.petT -36.79>-159.76 | teddy.curPose up>move | teddy.claimed {}>null | teddy.play.off 45.79>168.76 | teddy.play.pawT -36.79>-159.76 | teddy.play.feedT -36.79>-159.76 | teddy.play.noT -36.79>-159.76 | teddy.play.sayT -36.79>-159.76 | teddy.play.tapT 45.79>168.76 | teddy.play.clapT -36.79>-159.76 | teddy.play.eyeing -36.79>-159.76 | habits.now 35.55>153.9 | talks.next 45.54>80.66 | talks.second 44.92>95.97 | loose.movers x133>x121 | x-party.bt 36.6>2.1 | x-party.step 28>47 | player.jumpV undefined>0 | player.jumpY undefined>0 | player.hopY undefined>0 | lisa.voicePending undefined>false | lisa.bubbleWait undefined>false | lisa.gest undefined>{} | lisa.flinchDir undefined>null | lisa.talkIn undefined>null | lisa.waveTo undefined>null | lisa.asideCool undefined>89.96607777777551 | lisa.keepTrip undefined>false | lisa.backTries undefined>0 | lisa.activity undefined>null | lisa.stallT undefined>3 | lisa.seatArmsAt undefined>lap | lisa.rag.armLate undefined>null | tommy.backTries undefined>0 | tommy.activity undefined>null | tommy.voicePending undefined>false | tommy.bubbleWait undefined>false | tommy.gest undefined>{} | tommy.seatArmsAt undefined>lap | tommy.keepTrip undefined>false | tommy.flinchDir undefined>null | tommy.rag.armLate undefined>null | charli.asideCool undefined>72.63274444444316 | charli.voicePending undefined>false | charli.bubbleWait undefined>false | charli.gest undefined>{} | charli.backTries undefined>0 | charli.seatArmsAt undefined>lap | charli.flinchDir undefined>null | charli.rag.armLate undefined>null | paul.waveTo undefined>null | paul.waveToT undefined>48.65631031169162 | paul.talkIn undefined>null | paul.waveCool undefined>116.25313735194041 | paul.coast undefined>0 | paul.coastX undefined>0.9884024079381105 | paul.coastZ undefined>-0.1518574330816404 | paul.asideCool undefined>78.2994111111095 | paul.keepTrip undefined>false | paul.birdPair undefined>null | paul.birdGo undefined>true | paul.busyHands undefined>false | paul.birdHead undefined>{} | paul.birdTry undefined>0 | paul.flinchDir undefined>null | michael.flinchDir undefined>null | michael.talkIn undefined>null | michael.waveTo undefined>null | michael.waveCool undefined>163.48554084853305 | michael.asideCool undefined>96.96607777777511 | michael.birdPair undefined>null | michael.birdGo undefined>true | michael.busyHands undefined>false | michael.birdHead undefined>{} | michael.birdTry undefined>0 | michael.steady0 undefined>1 | sophie.flinchDir undefined>null | sophie.waveCool undefined>108.95511072617205 | sophie.rag.armLate undefined>null | jimmy.flinchDir undefined>null | jimmy.gest undefined>{} | jimmy.backTries undefined>0 | jimmy.activity undefined>null | jimmy.seatArmsAt undefined>lap | jimmy.rag.favHands undefined>null | jimmy.rag.favSpots undefined>{} | teddy.wspot undefined>{} | teddy.atSpot undefined>false | teddy.sniffT undefined>0 | teddy.lostT undefined>0 | teddy.wleft undefined>0 | teddy.sniffFor undefined>8.405583280013126 | teddy.food undefined>{} | teddy.sniffedNo undefined>null | teddy.eatT undefined>null | teddy.mouthT undefined>161.53374475690438 | teddy.bspot undefined>{}
+quest-tewkes-hangry 83s picture again light 149 black 0
+quest-tewkes-hangry 96s player 13s jimmy tewkes hangry 8 everybody right nodes 2911 bodies 97 geo 560 tex 311 els 2247 heap 451 timers 3 listeners {"doc:touchend":1,"doc:gesturestart":1,"doc:gesturechange":1,"doc:gestureend":1,"doc:dblclick":1,"doc:touchmove":1,"win:load":2,"win:pageshow":2,"doc:DOMContentLoaded":1,"win:error":1,"win:pagehide":1,"doc:visibilitychange":2,"doc:click":1,"doc:animationend":1,"win:resize":1,"win:xm-pick":0,"win:__playwright_global_listeners_check__":1,"win:mousemove":1,"win:pointerdown":2,"win:pointerup":1,"win:touchstart":1,"win:touchend":2,"win:touchcancel":1,"win:mousedown":1,"win:mouseup":1,"win:click":1,"win:auxclick":1,"win:dblclick":1,"win:contextmenu":1,"win:wheel":1,"win:keydown":2,"win:keyup":1,"win:unhandledrejection":1}
+quest-tewkes-hangry 97s picture player light 144 black 0
+quest-tewkes-hangry 113s house 16s jimmy sandybay hangry 8 everybody right nodes 2693 bodies 97 geo 538 tex 319 els 2247 heap 689 timers 3 listeners {"doc:touchend":1,"doc:gesturestart":1,"doc:gesturechange":1,"doc:gestureend":1,"doc:dblclick":1,"doc:touchmove":1,"win:load":2,"win:pageshow":2,"doc:DOMContentLoaded":1,"win:error":1,"win:pagehide":1,"doc:visibilitychange":2,"doc:click":1,"doc:animationend":1,"win:resize":1,"win:xm-pick":0,"win:__playwright_global_listeners_check__":1,"win:mousemove":1,"win:pointerdown":2,"win:pointerup":1,"win:touchstart":1,"win:touchend":2,"win:touchcancel":1,"win:mousedown":1,"win:mouseup":1,"win:click":1,"win:auxclick":1,"win:dblclick":1,"win:contextmenu":1,"win:wheel":1,"win:keydown":2,"win:keyup":1,"win:unhandledrejection":1}
+quest-tewkes-hangry 119s picture house light 147 black 0
+quest-tewkes-hangry 119s done
+quest-tewkes-hangry 119s PROBLEMS 55 PAGEERR it.press is not a function
