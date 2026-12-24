@@ -1,5 +1,0 @@
-npchand2 57s {"id":"cyril","prop":"pint","state":"idle"}
-npchand2 74s {"id":"olive","prop":"tea","state":"idle"}
-npchand2 82s {"id":"norman","prop":"cue","state":"idle"}
-npchand2 88s {"id":"clive","prop":"cue","state":"idle"}
-npchand2 88s PROBLEMS 2 warning sharper: strips could not be checked
