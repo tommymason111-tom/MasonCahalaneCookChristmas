@@ -1,0 +1,17 @@
+q2 1s console Failed to load resource: the server responded with a status of 404 (Not Found)
+q2 1s console [.WebGL-0x37c016fc600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+q2 3s console THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+q2 4s console [.WebGL-0x37c016fc600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+q2 4s console [.WebGL-0x37c016fc600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+q2 4s console [.WebGL-0x37c016fc600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+q2 25s 
+tk-sink | the kitchen | tk-sink | hot:36 cold:36 | -3.67,1.21,-10.6
+basin-top | the shower room basin | basin-top | mix:44 | -1.06,0.95,-9.57
+tl-shower-kit | the shower | tl-shower-tray | flow:98 temp:98 | -0.29,1.78,-8.29
+tk-bath | the bath's cold tap | tk-bath | cold:100 | 4.6,0.59,-2.31
+tk-bath | the bath's hot tap | tk-bath | hot:100 | 4.6,0.59,-2.2
+tk-basin | the bathroom basin | tk-basin | mix:32 | 2.75,0.91,-2.27
+out-tap | the outside tap |  | cold:32 | 5.18,0.1,-9.52
+q2 32s cold {"k":1,"heat":0.33,"drop":1.757,"land":0.522,"lv":0.0007,"film":1,"live":true,"u":"1/0.00,0/0.00"} te_the-shower_1cold.jpg
+q2 38s long {"k":1,"heat":0.45,"drop":1.757,"land":0.521,"lv":0.0034,"film":1,"live":true,"u":"1/0.00,0/0.00"} te_the-shower_2long.jpg
+q2 38s no errors
