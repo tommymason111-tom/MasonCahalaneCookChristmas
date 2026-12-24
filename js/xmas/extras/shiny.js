@@ -65,7 +65,7 @@ export default class Shiny {
     for (const m of [mop, pail]) { m.castShadow = m.receiveShadow = true; g.scene.add(m); } mop.name = "Karen's mop"; pail.name = 'Bucket of suds';
     room.loose.push({ mesh: mop, kind: 'object', name: "Karen's mop", mass: 0.6 }, { mesh: pail, kind: 'object', name: 'Bucket of suds', mass: 0.9 }); L.refresh();
     this.things = [mop, pail].map(m => { const e = L.list.find(o => o.mesh === m); return e && { e, p: m.position.clone(), q: m.quaternion.clone(), up: m.position.y - y }; }).filter(Boolean); const e = this.e = this.things[0] && this.things[0].e; if (!e || !e.shape) return;
-    e.restQ = new THREE.Quaternion().setFromAxisAngle(X, 1.5); e.use = (ask) => this.scrub(ask); this.grip = e.shape.centre.clone(); this.grip.y += e.shape.size.y * 0.12;      // (put down, it lies on the floor; and how far up the pole your hand goes: grips.js)
+    e.restQ = new THREE.Quaternion().setFromAxisAngle(X, 1.5); e.scrub = (ask) => this.scrub(ask); this.grip = e.shape.centre.clone(); this.grip.y += e.shape.size.y * 0.12;      // (put down, it lies on the floor; and how far up the pole your hand goes: grips.js)
     this.sheet(z); await this.E.ready(this.mesh); this.live = true;
   }
   floor(x, z) { const r = this.g.room; return r.floorUnder ? r.floorUnder(x, z) : r.floorAt ? r.floorAt(x, z) || 0 : 0; }
