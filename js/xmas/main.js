@@ -686,6 +686,14 @@ function updateTouchUI() {
   const noEat = tub ? false : off || !!held.def.veg, noThrow = !held, B = document.body.classList;
   if (B.contains('ui-noeat') !== noEat) B.toggle('ui-noeat', noEat); if (B.contains('ui-nothrow') !== noThrow) B.toggle('ui-nothrow', noThrow);
 }
+// THE HAND YOU'LL SEE, made ready while you're looking at the ready screen: a picture of it to a frame, then its shaders. They all went to the chip at once, just after you were in (a stop of
+// up to a tenth of a second). Pressed play before it's done? What's left goes then, as it always did
+async function handAhead() {
+  await player.flatHand(); const h = player.flatHandModel, r = h.root, off = () => W.dead || player.flatMode || renderer.xr.isPresenting, pics = new Set(), shapes = []; if (!h.ready) return;
+  r.traverse(o => { if (o.isMesh) { shapes.push(o.geometry); for (const k of ['map', 'normalMap', 'roughnessMap']) if (o.material[k]) pics.add(o.material[k]); } });
+  for (const t of pics) { if (off()) return; renderer.initTexture(t); await nextFrame(); } if (off()) return;
+  for (const g of shapes) g.setDrawRange(0, 0); camera.add(r); try { await nextFrame(); await nextFrame(); } finally { for (const g of shapes) g.setDrawRange(0, Infinity); if (r.parent === camera) camera.remove(r); }      // (drawn, none of it, for a picture)
+}
 // keyboard on a computer: WASD / arrows to walk (touch.js), E eat, F / space throw, mouse drag to look
 function startFlat() {
   initAudio();
@@ -1130,7 +1138,7 @@ async function dispose() {
   Character.ALL.clear(); Character.sayGate = null; Character.hearers = null; Gait.eye = null; FLOOR.at = null; FLOOR.up = 0.02; window.__onSnd = null; look.rich = null;
   scene.onBeforeRender = () => {}; scene.clear(); tidy('stage', () => stage.clear());
 }
-return { replay, plays, playHere, testHere, takeMeBack, recentred, heightAgain, SEL, toast: (t, s) => hud.toast(t, s), scene, camera, player, frame, fit: fitCamera, startFlat, toVR, outOfVR, hold, peopleIn, ready, inAt, setPaused, isPaused: () => paused, dispose, W };
+return { replay, plays, playHere, testHere, takeMeBack, recentred, heightAgain, SEL, toast: (t, s) => hud.toast(t, s), scene, camera, player, frame, fit: fitCamera, startFlat, handAhead, toVR, outOfVR, hold, peopleIn, ready, inAt, setPaused, isPaused: () => paused, dispose, W };
 }
 
 // ================================================================ THE PAGE AND THE HEADSET
@@ -1278,6 +1286,7 @@ if (!looping) loopOn();
 if (renderer.xr.isPresenting && waiting()) { document.getElementById('ready-screen').hidden = true; enterVR().catch(e => console.warn('VR', e)); }
 // (a headset: the hallway's made ready while you're looking at the ready screen, so it's there the moment it's wanted)
 if (SMALL_DEVICE) hallReady();
+APP.canVR().then(vr => vr || APP.world.handAhead()).catch(e => console.warn('hand', e));      // (a phone or computer: the hand you'll see)
 async function hallReady() { for (let i = 0; i < 40 && !APP.xr; i++) await sleep(50); if (!APP.xr) return; if (APP.hallIs) return APP.hallIs; return (APP.hallIs = (async () => {
   PM('hall'); const hands = handsHere(); await Promise.race([piccache.hallPics, sleep(3000)]);      // (hands: fetched alongside)
   await nextFrame(); const h = hallNow(), M = h.menus, sent = new Set(), free = () => APP.wait === h && !h.on;
