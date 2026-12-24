@@ -1,0 +1,7 @@
+mk_it 12s tommy roam: worked out here, 3235 ms, key fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
+mk_it 23s karen hangry: worked out here, 3070 ms, key fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
+mk_it 32s joan roam: worked out here, 2622 ms, key fin|map tewkes|149.13g0c2h3e27qy|a900865828.6b399e5c37.d07e221164
+mk_it 41s jimmy fling: worked out here, 2827 ms, key fin|map tewkes fling|165.1jb2b8e1ga78fs|a900865828.6b399e5c37.d07e221164
+mk_it 50s lisa fling: worked out here, 2479 ms, key fin|map tewkes fling|165.1jb2b8e1ga78fs|a900865828.6b399e5c37.d07e221164
+mk_it 50s the key is the same every time
+mk_it 50s PROBLEMS 1 warning sharper: strips could not be checked
