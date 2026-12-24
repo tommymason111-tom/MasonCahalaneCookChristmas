@@ -1,2 +1,0 @@
-pssophie,paul 241s FAILED page.waitForFunction: Timeout 240000ms exceeded.
-pssophie,paul 241s PROBLEMS 1 PAGEERR Unexpected token '<<'
