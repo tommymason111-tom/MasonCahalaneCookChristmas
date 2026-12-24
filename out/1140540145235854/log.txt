@@ -1,0 +1,30 @@
+choff 41s 12 START pedalo
+30 START nansgame
+57 END pedalo
+65 END nansgame
+101 START badge
+123 START sportsday
+130 END badge
+149 START krakow
+153 END sportsday
+179 START shoe
+183 END krakow
+199 END shoe
+235 START letterbox
+253 START japan
+271 END letterbox
+282 END japan
+314 START howmuch
+344 END howmuch
+395 START sprouts
+428 END sprouts
+454 START hat
+486 END hat
+529 START washbowl
+553 START ryan
+576 END washbowl
+591 END ryan
+{"looks":118,"chose":13,"started":13}
+sat 46% of the time
+michael FREE 105; karen FREE 102; sophie FREE 102; tommy FREE 64; paul FREE 62; jimmy FREE 40; charli FREE 39; charli too far off 35; joan too far off 31; charli sat life sit 28; joan FREE 23; jimmy too far off 22; jimmy  walk life sit 22; tommy  idle life talk 19; paul  idle life talk 19; joan  idle life talk 16; joan  walk life sit 13; joan sat life sit 11; tommy sat life sit 10; tommy laugh idle life talk 7; paul cg_chin idle life talk 5; jimmy sat life sit 5; paul cg_nod idle life talk 5; jimmy  idle life talk 5; paul cg_size idle life talk 5; jimmy cg_chin idle life talk 5; paul cg_count idle life talk 4; paul cg_fingers idle life talk 4; joan cg_giggle idle life talk 4; jimmy cg_gasp idle life talk 4
+choff 41s no errors
