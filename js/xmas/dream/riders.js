@@ -37,8 +37,8 @@ const SAY = {
 const TOP = ["Sorry! Sorry! Was that your ear?", "Don't mind me, I'll go on top!", "Breathe IN, everyone!", "Whose knee is this?", "Is there a seat? No? Lap it is, then."], DRAG = ["All right, all right, I'm COMING!", "I can walk, you know!", "Oi! Mind the jumper!", "Is this how you treat your family?"], DRAG_NAN = ["Ooh, a lift! Thank you, my darling.", "You are strong, aren't you?"];
 
 const MOVES = { joan: ['shimmy', 'conduct', 'clap'], michael: ['shimmy', 'wave', 'clap'], jimmy: ['floss', 'shimmy'], sophie: ['shimmy', 'shimmy', 'clap'], charli: ['shimmy', 'clap'], tommy: ['floss', 'jabs', 'shimmy'], paul: ['clap', 'shimmy'], karen: ['clap', 'shimmy', 'laugh'], lisa: ['laugh', 'shimmy', 'clap'] };
-// a quiet spot for each of them: down the middle of a home that's well out of the way
-function spots() { const [x, z, ry, L] = PARK.homes[0], out = [], n = 9; for (let i = 0; i < n; i++) { const d = (i / (n - 1) - 0.5) * (L - 4); out.push([x + Math.cos(ry) * d, z - Math.sin(ry) * d]); } return out; }
+// a quiet spot for each of them: down the middle of a home near Nan's. (Inside where they're allowed to walk, B: any further off and they're fetched back, and the picture of them with them)
+function spots(B) { const inn = ([x, z, ry, L]) => [-1, 1].every(s => { const px = x + Math.cos(ry) * s * (L / 2 - 1), pz = z - Math.sin(ry) * s * (L / 2 - 1); return px > B.x0 + 1 && px < B.x1 - 1 && pz > B.z0 + 1 && pz < B.z1 - 1; }), [x, z, ry, L] = PARK.homes.find(h => Math.hypot(h[0], h[1]) > 14 && inn(h)) || PARK.homes[0], out = [], n = 9; for (let i = 0; i < n; i++) { const d = (i / (n - 1) - 0.5) * (L - 4); out.push([x + Math.cos(ry) * d, z - Math.sin(ry) * d]); } return out; }
 
 export class Riders {
   constructor(d) { this.d = d; this.g = d.g; this.L = []; this.t = 0; this.car = null; this.on = false; this.sayT = 0; this.said = {}; this.spots = null; this.go = false; }
@@ -54,7 +54,7 @@ export class Riders {
 
   // ---------------------------------------------------------------- fetching them
   gather(car) {
-    if (this.on) return; this.on = true; this.spots = spots(); this.t = 0; this.q = []; const h = this.g.player.head;
+    if (this.on) return; this.on = true; this.spots = spots(this.g.room.bounds); this.t = 0; this.q = []; const h = this.g.player.head;
     // (whoever's nearest you first; Nan's never the last)
     const L = this.g.cast.filter(c => c.rag && c.rag.mesh && SAY[c.id]).map(c => ({ c, d: Math.hypot(c.rag.root.x - h.x, c.rag.root.z - h.z) - (c.id === 'joan' ? 6 : 0) })).sort((a, b) => a.d - b.d);
     this.L = L.map(({ c }, i) => ({ c, i, in: null, t0: 0.6 + i * 1.5, st: 'wait', x: 0, z: 0, askT: 0, stuck: 0, px: c.rag.root.x, pz: c.rag.root.z, was: { x: c.rag.root.x, z: c.rag.root.z, yaw: c.rag.yaw } })); void car;
@@ -91,7 +91,7 @@ export class Riders {
   seat(r) { const taken = (s) => this.L.some(o => o.in === s), id = r.c.id, has = (q) => this.L.some(o => o.c.id === q && !o.in); if (id === 'joan' && !taken(FRONT)) return FRONT; if (!has('joan') && !taken(FRONT)) return FRONT; if (id === 'michael' && !taken(BACK[0])) return BACK[0]; for (const s of BACK) if (!taken(s) && !(s === BACK[0] && id !== 'michael' && has('michael'))) return s; for (const s of PILE) if (!taken(s)) return s; return BACK[0]; }
   board(r, car) {
     const c = r.c, s = this.seat(r), [x, z] = this.spots[r.i], R = c.rag; this.letGo(c); this.g.onFeet(c, x, z, 0); r.in = s; r.st = 'in'; this.car = car; r.at = [x, z];
-    c.active = false; c.seated = true; c.faceYaw = 0; c.nextMove = 1e9; c.life = { k: 'sit', seat: { x, z, yaw: 0, h: SEAT, who: c }, sat: true, go: 0, until: 1e12 }; c._seat = { x, z, info: { h: SEAT, table: 0, seat: null, front: 0 } };
+    c.active = false; c.seated = true; c.faceYaw = 0; c.nextMove = 1e9; c.life = { k: 'sit', seat: { x, z, yaw: 0, h: SEAT, who: c }, sat: true, go: 0, until: 1e12 }; c._seat = { x, z, info: { h: SEAT, table: 0, seat: null, front: 0 } }; R.placeAt(x, z, 0); r.at = [R.root.x, R.root.z];      // (put there again now they're sat: stood up, they're pushed out of whatever's in the way)
     r.tag = c.tag; if (c.tag) { c.tag.visible = false; c.tag = null; } this.away(c); R.drawnAt = new THREE.Vector3(); const base = Object.getPrototypeOf(c).headPos; c.headPos = (out) => base.call(c, out).applyMatrix4(R.group.matrix);
     // (how tall they are sat down: so nobody's head's through the roof. Jimmy goes down in the seat till he fits)
     const tall = (R.height || 1.7) * 0.50 + 0.03; r.low = s.lie ? 0 : Math.max(0, s.at[1] + tall - s.top); r.q = s.lie ? laid(s.lie) : s.q; r.bob = Math.random() * 9;
