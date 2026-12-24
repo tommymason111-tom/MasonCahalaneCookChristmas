@@ -1,2 +1,5 @@
 VRS 10s in
 VRS 15s start {"vels":[[7.8,true,1,null],[7.8,true,2,null],[7.8,true,3,null],[7.8,true,5,null]],"on":true,"who":"tommy,lisa,paul","toasts":["FOOD FIGHT! Grab some food and throw it back!"],"n0":[0,4]}
+VRS 70s fight {"pics":["vr_view1","vr_wide1","vr_view2","vr_wide2","vr_end"],"hits":10,"pulses":[10,14],"lastP":0.55,"took":43.6,"res":"Top shot: Tommy, 8 hits. Tommy got Lisa 4 times!","toasts":["FOOD FIGHT! Grab some food and throw it back!","You can stroke Teddy: put your hand on him","Food fight over! Top shot: Tommy, 8 hits. Tommy got Lisa 4 times!"],"ms":"1097,165,82,48,48","own":"9.2 on,hide,throw,throw avg 0.124","loose":0,"jump":true}
+VRS 70s PROBLEMS 2 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
