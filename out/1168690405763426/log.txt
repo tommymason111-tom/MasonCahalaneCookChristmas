@@ -1,0 +1,4 @@
+g_overT 13s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'sq')
+    at eval (eval at evaluate (:311:30), <anonymous>:10:164)
+    at async <anonymous>:337:30
+g_overT 13s no errors
