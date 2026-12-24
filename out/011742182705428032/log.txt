@@ -1,0 +1,33 @@
+pgback 10s opened
+pgback 10s PG here true true
+pgback 10s PG MODE  roam PLAY POOL there true
+pgback 11s PG pressed it: card true Lisa|Nan|Charli|Karen|Paul|Michael|Sophie|Jimmy|Two of us, taking turns|Just knocking about playing false view false
+pgback 11s PG against You,Sophie true view true
+pgback 16s PG shots 3 st you
+pgback 17s PG BACK: card true Carry on|Start this one again|Pack up view false
+pgback 26s PG carried on: card false view true same game true shots 2 st you
+pgback 26s PG shut: card false on true view false
+pgback 29s PG the bar: on true same true d 16.5 score up false stage rest
+pgback 30s PG   back: on true PLAY POOL true st you
+pgback 30s PG outside, 6 s: on true same true d 14.0 score up false stage rest
+pgback 31s PG   back: on true PLAY POOL true st you
+pgback 39s PG PLAY POOL again: card false view true same game true was [{"red":7,"yellow":5},0] shots 3 st you now [{"red":7,"yellow":4},0]
+pgback 42s PG start again: on true new true same person true left {"red":7,"yellow":7} view true shots 2
+pgback 42s PG stopped false
+pgback 42s 
+MODE  roam PLAY POOL there true
+pressed it: card true Lisa|Nan|Charli|Karen|Paul|Michael|Sophie|Jimmy|Two of us, taking turns|Just knocking about playing false view false
+against You,Sophie true view true
+shots 3 st you
+BACK: card true Carry on|Start this one again|Pack up view false
+carried on: card false view true same game true shots 2 st you
+shut: card false on true view false
+the bar: on true same true d 16.5 score up false stage rest
+  back: on true PLAY POOL true st you
+outside, 6 s: on true same true d 14.0 score up false stage rest
+  back: on true PLAY POOL true st you
+PLAY POOL again: card false view true same game true was [{"red":7,"yellow":5},0] shots 3 st you now [{"red":7,"yellow":4},0]
+start again: on true new true same person true left {"red":7,"yellow":7} view true shots 2
+stopped false
+pgback 42s page errors 0
+pgback 42s PROBLEMS 2 warning sharper: strips could not be checked
