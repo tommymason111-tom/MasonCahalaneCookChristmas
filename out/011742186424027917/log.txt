@@ -7,3 +7,12 @@ PV 30s 4tilt {"live":1,"held":"bar_w36","tilt":44,"w":1,"tap":"cider","beer":0,"
 PV 39s 5hand {"live":1,"held":"bar_w36","tilt":44,"w":1,"tap":"cider","beer":0,"foam":0,"full":1,"over":0,"card":"Pull the handle towards you","pull":"","done":[],"own":true,"lit":null}
 PV 43s 6pull {"live":1,"held":"bar_w36","tilt":44,"w":1,"tap":"cider","beer":0.3,"foam":0.01,"full":1,"over":0,"card":"That's it. Keep pulling...","pull":"cider 1.00","done":[],"hold":true}
 PV 48s 7more {"live":1,"held":"bar_w36","tilt":44,"w":1,"tap":"cider","beer":0.61,"foam":0.01,"full":1,"over":0,"card":"Now straighten it up","pull":"cider 1.00","done":[]}
+PV 50s 8straight {"live":1,"held":"bar_w36","tilt":0,"w":1,"tap":"cider","beer":0.8,"foam":0.04,"full":1,"over":0,"card":"Lovely head on that. Keep going...","pull":"cider 1.00","done":[]}
+PV 51s 9full {"live":1,"held":"bar_w36","tilt":0,"w":1,"tap":"cider","beer":0.91,"foam":0.06,"full":1,"over":0,"card":"Let go! It's full","pull":"","done":[]}
+PV 53s 10mine {"live":1,"held":"bar_w36","tilt":0,"w":0,"tap":null,"beer":0.91,"foam":0.06,"full":1,"over":0,"card":"Lovely!","pull":"","done":["Pint of cider 0"]}
+PV 58s 11drunk {"lev":[[2,0.6],[4,0.2],[6,0],[6,0]],"live":0,"held":null,"card":null,"pull":"","done":[]}
+PV 61s 12one {"live":1,"held":null,"tilt":0,"w":0,"tap":null,"beer":0,"foam":0,"full":1,"over":0,"card":"Pull the handle towards you","pull":"","done":[],"stood":"bitter"}
+PV 66s 13bitter {"live":1,"held":null,"tilt":0,"w":0,"tap":null,"beer":0.8,"foam":0.15,"full":1,"over":0,"card":"Let go! It's full","pull":"bitter 1.00","done":[]}
+PV 68s 14took {"live":1,"held":"bar_w36","tilt":0,"w":0,"tap":null,"beer":0.82,"foam":0.15,"full":1,"over":0,"card":"The perfect pint!","pull":"","done":["Pint of bitter 0"]}
+PV 69s frames {"max":30.399999999441206,"over":0,"n":2462}
+PV 69s PROBLEMS 1 warning sharper: strips could not be checked
