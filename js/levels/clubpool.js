@@ -18,7 +18,7 @@ const N = 16, WHITE = 15, BLACK = 7, HA = POOL.play[0] / 2, HB = POOL.play[1] / 
 const HOLES = [-1, 1].flatMap(z => [-1, 1].map(x => [x * (HA + 0.012), z * (HB + 0.012), 0.052])).concat([-1, 1].map(x => [x * (HA + 0.043), 0, 0.049]));      // (as clubin_left.py cuts them)
 const JAW = 0.048, JAWS = [-1, 1].flatMap(x => [-1, 1].flatMap(z => [[x * (HA + JAW), z * (0.049 + JAW)], [x * (HA + JAW), z * (HB - 0.06 - JAW)], [x * (HA - 0.06 - JAW), z * (HB + JAW)]]));      // the rounded ends of the cushions
 const LAMPS = [-0.52, 0, 0.52], LAMPY = 1.86;      // (the three shades over it, along the table; where the light in them is)
-const LIT = { top: [2.7, 2.42, 1.86], low: [0.05, 0.42, 0.14], day: [0.3, 0.29, 0.27] };      // (how bright it is on the cloth, as the light worked out for the room has it: under the lamps, off the cloth, from everywhere else)
+const LIT = { top: [2.7, 2.42, 1.86], low: [0.03, 0.26, 0.1], day: [0.3, 0.29, 0.27] };      // (how bright it is on the cloth, as the light worked out for the room has it: under the lamps, off the cloth, from everywhere else)
 const TINT = { red: [0.62, 0.02, 0.018], yellow: [0.86, 0.5, 0.02], black: [0.012, 0.012, 0.014], white: [0.86, 0.82, 0.7] }, TAG = { teddy: true, cue: true };      // (TAG: what a hand with the cue in is holding, as far as the rest of the game's concerned)
 const FIST = 0.9, V = () => new THREE.Vector3(), _a = V(), _b = V(), _c = V(), _d = V(), _n = V(), _p = V(), _s = V(), _q = new THREE.Quaternion(), _q2 = new THREE.Quaternion(), _m = new THREE.Matrix4(), _one = V().setScalar(1), UP = new THREE.Vector3(0, 1, 0), num = (v) => (+v).toFixed(4);
 
@@ -102,12 +102,12 @@ export class ClubPool {
   }
   r(i) { return i === WHITE ? POOL.white : POOL.ball; }
   click(name, v, x, z) { if (v < 0.03 || this.t - (this.clicked || 0) < 0.03 && v < (this.hard || 0)) return; this.clicked = this.t; this.hard = v; this.say(name, Math.min(1, 0.12 + v * 0.35), x, z); }
-  hole(i, much = 1) { for (const H of HOLES) if (Math.hypot(this.x[i] - H[0], this.z[i] - H[1]) < H[2] * 0.86 * much) return H; return null; }
+  hole(i, much = 1) { for (let k = 0; k < HOLES.length; k++) if (Math.hypot(this.x[i] - HOLES[k][0], this.z[i] - HOLES[k][1]) < HOLES[k][2] * 0.86 * much) return HOLES[k]; return null; }
+  off(i, nx, nz, m) { const { x, z, vx, vz } = this; x[i] += nx * m; z[i] += nz * m; const w = vx[i] * nx + vz[i] * nz; if (w < 0) { vx[i] -= nx * w * 1.74; vz[i] -= nz * w * 1.74; this.click('hit_soft', -w * 0.6, x[i], z[i]); } }      // (back off a cushion)
   edges(i) {
     const { x, z, vx, vz } = this, r = this.r(i); if (Math.abs(x[i]) < HA - 0.06 && Math.abs(z[i]) < HB - 0.06) return; if (this.hole(i)) { this.up[i] = 1; vx[i] = vz[i] = 0; this.say('hit_soft', 0.4, x[i], z[i]); return; }
-    const off = (nx, nz, m) => { x[i] += nx * m; z[i] += nz * m; const w = vx[i] * nx + vz[i] * nz; if (w < 0) { vx[i] -= nx * w * 1.74; vz[i] -= nz * w * 1.74; this.click('hit_soft', -w * 0.6, x[i], z[i]); } };
-    const sx = Math.sign(x[i]), sz = Math.sign(z[i]), az = Math.abs(z[i]); if (Math.abs(x[i]) > HA - r && az > 0.049 + JAW && az < HB - 0.06 - JAW) off(-sx, 0, Math.abs(x[i]) - HA + r); if (az > HB - r && Math.abs(x[i]) < HA - 0.06 - JAW) off(0, -sz, az - HB + r);
-    for (const [jx, jz] of JAWS) { const dx = x[i] - jx, dz = z[i] - jz, l = Math.hypot(dx, dz); if (l < JAW + r && l > 1e-6) off(dx / l, dz / l, JAW + r - l); }
+    const sx = Math.sign(x[i]), sz = Math.sign(z[i]), az = Math.abs(z[i]); if (Math.abs(x[i]) > HA - r && az > 0.049 + JAW && az < HB - 0.06 - JAW) this.off(i, -sx, 0, Math.abs(x[i]) - HA + r); if (az > HB - r && Math.abs(x[i]) < HA - 0.06 - JAW) this.off(i, 0, -sz, az - HB + r);
+    for (let k = 0; k < JAWS.length; k++) { const dx = x[i] - JAWS[k][0], dz = z[i] - JAWS[k][1], l = Math.hypot(dx, dz); if (l < JAW + r && l > 1e-6) this.off(i, dx / l, dz / l, JAW + r - l); }
     if (Math.abs(x[i]) > HA + 0.075 || az > HB + 0.05) { x[i] = Math.max(-HA + r, Math.min(HA - r, x[i])); z[i] = Math.max(-HB + r, Math.min(HB - r, z[i])); vx[i] = vz[i] = 0; }      // (never off the table, whatever hit it)
   }
   // they've all stopped: the white comes back if it went down; the table's set up again once the black's gone (or everything else has)
