@@ -1,0 +1,26 @@
+J5 23s ready true cops true in 11720 ms
+J5 90s [
+ {
+  "mins": 10,
+  "pictures": 18000,
+  "jumps": {
+   "|D.update,cops.clash,cops.update": {
+    "n": 1,
+    "worst": 0.27,
+    "at": "-37.8 ; 45.3 ; 2.5 ;  ; D.update 0.38 / cops.clash 0.03 / cops.update 0.03"
+   },
+   "edge|meet,meet,D.update": {
+    "n": 1,
+    "worst": 1.66,
+    "at": "-96.5 ; 95.9 ; 11.4 ; edge 0.50 f NaN ; meet 0.54 / meet 1.52 / D.update 2.04"
+   },
+   "edge|meet,D.update": {
+    "n": 8,
+    "worst": 0.49,
+    "at": "-95.8 ; 111.3 ; 10.6 ; edge 0.50 f NaN ; meet 0.67 / D.update 0.84"
+   }
+  },
+  "still": true
+ }
+]
+J5 91s PROBLEMS 1 warning sharper: strips could not be checked
