@@ -1,0 +1,35 @@
+QO_t1 24s visit 1: ready at 7822 ms, pressed 1129 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 12 MB, in the 14 s after 546 MB, longest step 234 ms, over 60: 15, longest task 382
+QO_t1 24s    +47 ms: 63 ms step, sent nothing big
+QO_t1 24s    +1237 ms: 234 ms step, sent 48MB 4096x3072 ImageBitmap 69ms, 48MB 4096x3072 ImageBitmap 60ms [WebGLShadowMap.base quality.js 502 < sm.render quality.js 508 < Look.render look.js 142 < Object.frame main.js 984 | Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:45619/js/xmas main.js 199]
+QO_t1 24s    +1504 ms: 154 ms step, sent nothing big
+QO_t1 24s    +3445 ms: 121 ms step, sent 32MB 4096x2048 ImageBitmap 28ms, 32MB 4096x2048 ImageBitmap 24ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:45619/js/xmas main.js 199]
+QO_t1 24s    +3583 ms: 113 ms step, sent nothing big
+QO_t1 24s    +5473 ms: 161 ms step, sent 48MB 4096x3072 ImageBitmap 44ms, 48MB 4096x3072 ImageBitmap 38ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:45619/js/xmas main.js 199]
+QO_t1 24s    +5651 ms: 164 ms step, sent nothing big
+QO_t1 24s    +7425 ms: 126 ms step, sent 32MB 4096x2048 ImageBitmap 36ms, 32MB 4096x2048 ImageBitmap 32ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:45619/js/xmas main.js 199]
+QO_t1 24s    +7569 ms: 128 ms step, sent nothing big
+QO_t1 24s    +9471 ms: 155 ms step, sent 48MB 4096x3072 ImageBitmap 45ms, 48MB 4096x3072 ImageBitmap 46ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:45619/js/xmas main.js 199]
+QO_t1 24s    +9649 ms: 87 ms step, sent nothing big
+QO_t1 24s    +11185 ms: 81 ms step, sent 32MB 4096x2048 ImageBitmap 33ms, 32MB 4096x2048 ImageBitmap 26ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:45619/js/xmas main.js 199]
+QO_t1 24s    +11279 ms: 115 ms step, sent nothing big
+QO_t1 24s    +13370 ms: 134 ms step, sent 32MB 4096x2048 ImageBitmap 29ms, 32MB 4096x2048 ImageBitmap 26ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:45619/js/xmas main.js 199]
+QO_t1 24s    came in, after the press: lisa 1.7, joan 3.7, charli 5.7, karen 7.6, paul 9.7, michael 11.3, sophie 13.7
+QO_t1 24s    marks {"photos":4530,"ready":7822,"family":7889,"in-lisa":7890,"in-joan":10450,"in-charli":12531,"in-karen":14598,"in-paul":16515,"in-michael":18591,"in-sophie":20228,"in-jimmy":22469}
+QO_t1 47s visit 2: ready at 6729 ms, pressed 1512 ms on, everybody in at 6194 (from the press), sent before ready 554 MB, between ready and the press 92 MB, in the 14 s after 730 MB, longest step 491 ms, over 60: 7, longest task 513
+QO_t1 47s    +9 ms: 491 ms step, sent 48MB 4096x3072 ImageBitmap 44ms, 32MB 4096x2048 ImageBitmap 25ms, 32MB 4096x2048 ImageBitmap 28ms, 48MB 4096x3072 ImageBitmap 40ms, 48MB 4096x3072 ImageBitmap 44ms, 32MB 4096x2048 ImageBitmap 33ms, 32MB 4096x2048 ImageBitmap 28ms, 48MB 4096x3072 ImageBitmap 42ms, 48MB 4096x3072 ImageBitmap 38ms, 32MB 4096x2048 ImageBitmap 27ms, 32MB 4096x2048 ImageBitmap 29ms, 32MB 4096x2048 ImageBitmap 32ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:45619/js/xmas main.js 199]
+QO_t1 47s    +2164 ms: 88 ms step, sent nothing big
+QO_t1 47s    +2292 ms: 81 ms step, sent 32MB 4096x2048 ImageBitmap 29ms, 32MB 4096x2048 ImageBitmap 29ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:45619/js/xmas main.js 199]
+QO_t1 47s    +2387 ms: 150 ms step, sent nothing big
+QO_t1 47s    +6936 ms: 68 ms step, sent nothing big
+QO_t1 47s    +7768 ms: 62 ms step, sent nothing big
+QO_t1 47s    +9432 ms: 84 ms step, sent nothing big
+QO_t1 47s    came in, after the press: lisa -1.1, joan -1.0, charli -0.9, karen -0.8, paul -0.7, michael -0.6, sophie -0.5, jimmy 2.4
+QO_t1 69s visit 3: ready at 6622 ms, pressed 1098 ms on, everybody in at 1131 (from the press), sent before ready 554 MB, between ready and the press 92 MB, in the 14 s after 640 MB, longest step 563 ms, over 60: 5, longest task 586
+QO_t1 69s    +14 ms: 563 ms step, sent 48MB 4096x3072 ImageBitmap 48ms, 32MB 4096x2048 ImageBitmap 28ms, 32MB 4096x2048 ImageBitmap 37ms, 48MB 4096x3072 ImageBitmap 41ms, 48MB 4096x3072 ImageBitmap 51ms, 32MB 4096x2048 ImageBitmap 31ms, 32MB 4096x2048 ImageBitmap 34ms, 48MB 4096x3072 ImageBitmap 41ms, 48MB 4096x3072 ImageBitmap 44ms, 32MB 4096x2048 ImageBitmap 36ms, 32MB 4096x2048 ImageBitmap 28ms, 32MB 4096x2048 ImageBitmap 33ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:45619/js/xmas main.js 199]
+QO_t1 69s    +738 ms: 86 ms step, sent 32MB 4096x2048 ImageBitmap 29ms, 32MB 4096x2048 ImageBitmap 31ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:45619/js/xmas main.js 199]
+QO_t1 69s    +2181 ms: 68 ms step, sent nothing big
+QO_t1 69s    +2478 ms: 72 ms step, sent nothing big
+QO_t1 69s    +2953 ms: 82 ms step, sent 16MB 2048x2048 ImageBitmap 35ms [WebGLShadowMap.base quality.js 502 < sm.render quality.js 508 < Look.render look.js 142 < Object.frame main.js 984]
+QO_t1 69s    came in, after the press: lisa -0.6, joan -0.6, charli -0.5, karen -0.3, paul -0.2, michael -0.1, sophie 0.6, jimmy 0.8
+QO_t1 69s    marks {"photos":4537,"ready":6622,"family":6676,"in-lisa":6677,"in-joan":6997,"in-charli":7162,"in-karen":7266,"in-paul":7382,"in-michael":7475,"in-sophie":7614,"in-jimmy":8322,"photos-late":8556,"details":8842,"all-in":8850}
+QO_t1 69s PROBLEMS 15 warning [.WebGL-0x1cd401199a00] GL_INVALID_VALUE: glTexSubImage2DRobustANGLE: Offset overflows texture dimensions.
