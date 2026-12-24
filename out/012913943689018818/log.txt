@@ -1,0 +1,12 @@
+VO_it3 20s visit 1: ready at 6495 ms, pressed 1161 ms on, everybody in at 2792 (from the press), sent before ready 51 MB, between ready and the press 12 MB, in the 12 s after 56 MB, longest step 107 ms, over 60: 9, longest task 148
+VO_it3 20s    +44 ms: 107 ms step, sent nothing big
+VO_it3 20s    +4552 ms: 74 ms step, sent nothing big
+VO_it3 20s    +4640 ms: 97 ms step, sent nothing big
+VO_it3 20s    +4753 ms: 69 ms step, sent nothing big
+VO_it3 20s    +4841 ms: 76 ms step, sent nothing big
+VO_it3 20s    +4958 ms: 79 ms step, sent nothing big
+VO_it3 20s    +5052 ms: 65 ms step, sent nothing big
+VO_it3 20s    +5529 ms: 61 ms step, sent nothing big
+VO_it3 20s    +6281 ms: 63 ms step, sent nothing big
+VO_it3 20s    came in, after the press: lisa -0.7, joan -0.3, charli -0.1, karen 0.4, paul 0.8, michael 1.4, sophie 1.9, jimmy 2.5
+VO_it3 20s    marks {"photos":3530,"ready":6495,"family":6571,"in-lisa":6572,"in-joan":6991,"in-charli":7323,"in-karen":7530,"in-paul":7988,"in-michael":8494,"in-sophie":8988,"in-jimmy":9556,"photos-late":10143,"details":10435,"all-in":10448}
