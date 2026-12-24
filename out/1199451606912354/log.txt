@@ -1,0 +1,3 @@
+R4 18s joan: sat sit 1.00/1.00 k 1.00 | +8 sit 1.00/1.00 k 1.00 | +7 sit 1.00/1.00 k 1.00 | +7 sit 0.99/0.99 k 0.99 | +7 sit 0.89/0.89 k 0.89 | +7 sit 0.72/0.72 k 0.72 | +7 sit 0.51/0.51 k 0.51 | +9 sit 0.28/0.28 k 0.28 | +12 sit 0.13/0.13 k 0.13 | +20 sit 0.00/0.00 k 0.00
+R4 32s jimmy: sat no hem | +8 no hem | +7 no hem | +7 no hem | +7 no hem | +7 no hem | +7 no hem | +9 no hem | +12 no hem | +20 no hem
+R4 32s no errors
