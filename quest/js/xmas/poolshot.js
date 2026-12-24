@@ -54,7 +54,7 @@ class Marks {
 const CUE = { at: V(), dir: V() };
 export class PoolShot {
   constructor(table, game, hint) {
-    this.T = table; this.g = game; this.p = game.player; this.hint = hint; this.marks = new Marks(table.group); this.yaw = 0; this.nx = 0; this.nz = 1; this.spin = { side: 0, top: 0 }; this.pull = 0; this.aiming = false; this.t = 0; this.told = {}; this.V = null; this.dead = false;
+    this.T = table; this.g = game; this.p = game.player; this.hint = hint; this.marks = new Marks(table.group); this.yaw = 0; this.nx = 0; this.nz = 1; this.spin = { side: 0, top: 0 }; this.pull = 0; this.aiming = false; this.t = 0; this.told = {}; this.V = null; this.dead = false; const R = game.renderer; if (R && R.compileAsync) R.compileAsync(this.marks.mesh, game.camera, game.scene).catch(() => {});      // (its shader made now, not the moment you take the cue)
     const me = this; this.tag = { teddy: true, cue: true, keep: (h) => !h.isHand && !me.sq }; this.h = null; this.sq = false; this.was = [false, false]; this.sel = false; this.draw = -1; this.hit = 0; this.ref = 0; this.back = 0; this.hist = Array.from({ length: 6 }, () => V()); this.hi = 0; this.carry = null; this.slow = 0; this.look = {}; this.front = V(); this.over = new THREE.Vector2(); this.f0 = false; this.spot = V(); this.pose = 0; this.thru = this.was2 = false; this.set = 0; this.top = 0; this.go = null; this.moving = false; this.off = 0;
   }
   get mine() { const T = this.T; return T.mayI('me') && T.still && !T.over && T.up[WHITE] === 2; }
