@@ -1,4 +1,0 @@
-starsph 30s open
-starsph 32s CON sharper: strips could not be checked
-starsph 44s STARS out true kit false not today -1 luck 0.2 rest 15.53 still looking: no second go -1 on 0.33 S 0.83 over -1 things in the scene 283 on 0 rest 259.47 again 0.93 stopped, going 0.63 -1 283 cleared from 2.43 -1 283 ["⭐ | Max and Archie | Good boys, both of them. Still keeping an eye on everybody. | 7"]
-starsph 44s PROBLEMS 1 warning sharper: strips could not be checked
