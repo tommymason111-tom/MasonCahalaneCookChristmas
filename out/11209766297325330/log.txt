@@ -2,3 +2,13 @@ ck-tex 67s ready true cops true in 28790 ms
 ck-tex 67s shots,loadMs,way,auto,step,pic
 ck-tex 115s round 1 ["collect",4] ["🏠 Menu",null,"off",0,3,false] errors 0
 ck-tex 116s after 1 {"heap":536,"geo":450,"tex":232,"prog":165,"kids":581,"dom":2398,"bodies":185}
+ck-tex 125s SPY {"im":{"w":128,"h":128,"k":"width,height","c":"Object"},"n":7,"who":["Mesh < Group mat:MeshBasicMaterial map tex:? [] CanvasTexture v1"],"stage":null,"stack":["at gl.<computed> (/js/chipload.js?v=e53cce886c:18:109)","at gl.texSubImage2D (eval at evaluate (:311:30), <anonymous>:1:171)","at /js/xmas/main.js?v=68267d6338:821:195","at async makeWorld (/js/xmas/main.js?v=68267d6338:803:1)","at async buildWorld (/js/xmas/main.js?v=68267d6338:196:50)","at async switchTo (/js/xmas/main.js?v=68267d6338:1136:19)","Error","at gl.texSubImage2D (eval at evaluate (:311:30), <anonymous>:1:1194)","at /js/xmas/main.js?v=68267d6338:821:195","at async makeWorld (/js/xmas/main.js?v=68267d6338:803:1)","at async buildWorld (/js/xmas/main.js?v=68267d6338:196:50)","at async switchTo (/js/xmas/main.js?v=68267d6338:1136:19)"]}
+ck-tex 125s CONSOLE THREE.WebGLState: TypeError: Failed to execute 'texSubImage2D' on 'WebGL2RenderingContext': Overload resolution failed.
+    at gl.<computed> (http://localhost:46177/js/chipload.js?v=e53cce886c:18:109)
+    at gl.texSubImage2D (eval at evaluate (:311:30), <anonymous>:1:171)
+    at Object.texSubImage2D
+ck-tex 159s round 2 ["ramp",8] ["🏠 Menu",false,"off",0,3,false] errors 1
+ck-tex 160s after 2 {"heap":540,"geo":484,"tex":243,"prog":169,"kids":581,"dom":2398,"bodies":185}
+ck-tex 160s from round 2 to the last: heap 0 MB, geometries 0, pictures 0, page 0
+ck-tex 160s PROBLEMS 2 warning sharper: strips could not be checked
+   1 errors
