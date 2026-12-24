@@ -63,6 +63,7 @@ import { Solid } from './solid.js';      // (is there anything in the way of you
 import { Reach } from './reach.js';      // (the headset: what each hand's pointing at or touching, lit up; doors by their handles)
 import { HouseUi } from './vrhouse.js';      // (the headset's cards inside a house: paused, the board at the end, over Nan's head, on your wrist)
 import { Waiting, standAt } from './vrwait.js';      // (the headset: Nan's hallway round you while a house is got ready)
+import { swing } from './swing.js';
 import * as line from '../line.js';      // (what's fetched first, and what waits)
 import * as piccache from '../piccache.js';      // (FASTER LOADING: the slow-to-paint pictures (floors, the family photos) kept on the device)
 
@@ -468,9 +469,9 @@ function hits() {
 // VR: swinging a hand into someone
 function slaps() {
   for (const h of player.hands) {
-    if (!h.tracked || h.held || h.heldPart || h.speed < 1.4) continue;
+    const sw = swing(h, player.rig, G.time); if (!h.tracked || h.held || h.heldPart || sw.speed < 1.4) continue;      // (your own swing, not your walking: swing.js)
     for (const c of everyone()) { if (mode && mode.noGrab && mode.noGrab(c)) continue; const part = c.partAt(h.pos, 0.09); if (!part) continue;      // (Nan's Hangry: no slapping Nan)
-      const res = c.slap(part, h.pos, h.vel); if (res) { const hw = hitWord(res === 'ko' ? 'heavy' : h.speed > 2.5 ? 'medium' : 'light', 'hand'); sfx(hw.sfx, h.pos, hw.vol); showHit(words, hw, h.pos.clone().add({ x: 0, y: 0.25, z: 0 }), c.id); h.pulse(1, 80); }
+      const res = c.slap(part, h.pos, sw.vel); if (res) { const hw = hitWord(res === 'ko' ? 'heavy' : sw.speed > 2.5 ? 'medium' : 'light', 'hand'); sfx(hw.sfx, h.pos, hw.vol); showHit(words, hw, h.pos.clone().add({ x: 0, y: 0.25, z: 0 }), c.id); h.pulse(1, 80); }
       break; }
   }
 }
