@@ -21,8 +21,13 @@ function seeThrough(geo) { const p = geo.attributes.position, I = geo.index.arra
 
 export default class Selfie {
   constructor(E) { this.E = E; this.g = E.g; this.state = 'off'; this.t = 0; this.who = []; this.taken = 0; this.raise = 0; this.up = 0; this.shown = null; }
+  get roam() { return this.g.modeId === 'roam'; }
+  // (the same house can go from one game to another without loading: begun in Nan's Hangry, it's made when you get to Free Roam)
+  async late() { if (this.made || !this.roam) return; this.made = true; try { await this.load(); } catch (e) { console.warn('extras ' + this.id, e); } if (this.E.dead) this.dispose(); }
+  // (and it's put away again if you go on to another game)
+  put(on) { const e = this.held.e, l = this.g.room.loose, L = this.held.L; this.gone = !on; if (on) l.push(e); else { if (this.state !== 'off') this.E.stop(this); this.held.home(); for (const a of [l, L.list]) { const i = a.indexOf(e); if (i >= 0) a.splice(i, 1); } } L.refresh(); this.mesh.visible = on; }
   async load() {
-    const g = this.g, s = SPOT[g.room.placeId]; if (!s || g.modeId !== 'roam' || !this.E.o.loose) return; poses();
+    const g = this.g, s = SPOT[g.room.placeId]; if (!s || !this.roam || !this.E.o.loose) return; this.made = true; poses();
     // the phone, held sideways: you see through the middle of it, till there's a picture on it. On a little stand you hold it by
     const S = new Shape(1400), PINK = 0xe8a0b4, DARK = 0x1d1e24, w = W + 0.014, h = H + 0.012, d = 0.0095, U = UP; S.wear('plain', DARK); for (const y of [-1, 1]) S.box(0, U + y * (H / 2 + 0.003), 0, w, 0.006, d); for (const x of [-1, 1]) S.box(x * (W / 2 + 0.0035), U, 0, 0.007, H, d);
     S.wear('plain', PINK); for (const y of [-1, 1]) { S.pipe([-w / 2, U + y * (h / 2 + 0.001), -0.0005], [w / 2, U + y * (h / 2 + 0.001), -0.0005], 0.0062, 0.0062, 8); } for (const x of [-1, 1]) S.pipe([x * (w / 2 + 0.001), U - h / 2, -0.0005], [x * (w / 2 + 0.001), U + h / 2, -0.0005], 0.0062, 0.0062, 8); for (const x of [-1, 1]) for (const y of [-1, 1]) S.ball(x * (w / 2 + 0.001), U + y * (h / 2 + 0.001), -0.0005, 0.0062, 0.0062, 0.0062, 8, 6);
@@ -36,7 +41,7 @@ export default class Selfie {
     this.draw('love'); const e = new THREE.Euler(0, s[3], 0), at = [s[0], s[1] + 0.0925, s[2]];
     this.held = new Held(this.E, { name: "Sophie's phone", mesh: m, mass: 0.25, at, quat: new THREE.Quaternion().setFromEuler(e), lean: 8, curl: { thumb: 0.62, index: 0.86, middle: 0.86, ring: 0.88, pinky: 0.9 }, word: () => (this.state === 'off' ? 'SELFIE' : ''), go: () => this.start(), took: (h) => this.took(h), left: () => this.left() });
     if (!document.getElementById('xs-css')) { const st = document.createElement('style'); st.id = 'xs-css'; st.textContent = '#btn-eat[data-l="SELFIE"] { --bc: rgba(214,70,120,0.92); --glow: #ff8ab8; } #btn-eat[data-l="SELFIE"]::before { content: "🤳"; }'; document.head.appendChild(st); }
-    await this.E.ready(m); shot.visible = false; this.film = null;
+    await this.E.ready(m); shot.visible = false; this.film = null; this.done0 = true;
   }
   // the little screen
   draw(what) { if (this.shown === what) return; this.shown = what; const c = this.cv, g = c.getContext('2d'), w = c.width, h = c.height; g.clearRect(0, 0, w, h); g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -72,7 +77,7 @@ export default class Selfie {
   letGo(r) { const c = r.c; if (r.gone) return; r.gone = true; const H = this.g.life && this.g.life.habits; if (c.habit && /^xs/.test(c.habit.kind) && H) H.stop(c); c.faceYaw = null; c.headExtra = null; if (c.down || c.rag.mode !== 'anim') { c.active = true; c.life = { k: 'none', until: 0 }; return; } c.active = true; c.life = { k: 'none', until: 0 }; c.nextMove = 0.4 + Math.random() * 2.5; c.path = null; if (c.state === 'walk') { c.state = 'idle'; c.stateT = 0; } }
 
   update(dt) {
-    const K = this.held; if (!K) return; K.update(dt); const g = this.g, m = this.mesh, h = K.h, S = this.state;
+    if (!this.made) this.late(); const K = this.held; if (!K || !this.done0) return; if (this.roam === !!this.gone) this.put(this.roam); if (this.gone) return; K.update(dt); const g = this.g, m = this.mesh, h = K.h, S = this.state;
     if (!h) { this.raise = 0; return; } this.t += dt; const p = g.player;
     // on a screen it's lifted up in front of you while it's being taken, and to look at
     if (K.flat) { const want = S !== 'off' || (this.look > 0); if (this.look > 0) this.look -= dt; this.raise = clamp(this.raise + (want ? dt / 0.4 : -dt / 0.35), 0, 1); if (this.raise > 0) this.lift(p, ease(this.raise)); }

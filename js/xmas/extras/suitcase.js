@@ -18,8 +18,10 @@ const ICON = (g, S) => { g.save(); g.beginPath(); g.arc(S / 2, S / 2, S * 0.5, 0
 export default class Suitcase {
   constructor(E) { this.E = E; this.g = E.g; this.k = 0; this.to = 0; this.v = 0; this.t = 0; this.jump = 4; this.hold = [null, null]; this.state = 'shut'; this.at = null; }
   get roam() { return this.g.modeId === 'roam'; }
+  // (the same house can go from one game to another without loading: begun in Nan's Hangry, it's made when you get to Free Roam)
+  async late() { if (this.made || !this.roam) return; this.made = true; try { await this.load(); } catch (e) { console.warn('extras ' + this.id, e); } if (this.E.dead) this.dispose(); }
   async load() {
-    const g = this.g, R = g.room, s = SPOT[R.placeId]; if (!s || !this.roam) return; const E = this.E, { words } = await B.pictures(), S = B.caseShapes(), lit = new THREE.MeshLambertMaterial({ vertexColors: true }), paint = new THREE.MeshLambertMaterial({ map: words, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide }); this.words = words; this.lit = lit; this.paint = paint;
+    const g = this.g, R = g.room, s = SPOT[R.placeId]; if (!s || !this.roam) return; this.made = true; const E = this.E, { words } = await B.pictures(), S = B.caseShapes(), lit = new THREE.MeshLambertMaterial({ vertexColors: true }), paint = new THREE.MeshLambertMaterial({ map: words, transparent: true, alphaTest: 0.4, side: THREE.DoubleSide }); this.words = words; this.lit = lit; this.paint = paint;
     // (light coming up out of it: a soft sheet of it stood in the case, and a glow lying round the lid)
     const gv = document.createElement('canvas'); gv.width = 4; gv.height = 64; { const q = gv.getContext('2d'), l = q.createLinearGradient(0, 64, 0, 0); l.addColorStop(0, 'rgba(255,240,190,1)'); l.addColorStop(0.35, 'rgba(255,226,150,0.45)'); l.addColorStop(1, 'rgba(255,214,120,0)'); q.fillStyle = l; q.fillRect(0, 0, 4, 64); } const gt = new THREE.CanvasTexture(gv); gt.colorSpace = THREE.SRGBColorSpace; this.glowMat = new THREE.MeshBasicMaterial({ map: gt, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, opacity: 0, fog: false, toneMapped: false });
     const beam = () => { const P = [], U = [], I = [], W = C.w / 2 - 0.03, D = C.d / 2 - 0.03, c = [[-W, -D], [W, -D], [W, D], [-W, D]]; for (let i = 0; i < 4; i++) { const a = c[i], b = c[(i + 1) % 4], n = P.length / 3; for (const [q, y, o] of [[a, 0, 1], [b, 0, 1], [b, 0.62, 1.5], [a, 0.62, 1.5]]) { P.push(q[0] * o, y, q[1] * o); U.push(0.5, y ? 1 : 0); } I.push(n, n + 1, n + 2, n, n + 2, n + 3); } const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); q.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); q.setIndex(I); return q; }, bg = beam();
@@ -42,7 +44,7 @@ export default class Suitcase {
   }
   // you can't walk through it, and nobody plans to
   block(x, z, yaw) { const R = this.g.room, c = Math.abs(Math.cos(yaw)), s = Math.abs(Math.sin(yaw)), w = (C.w * c + C.d * s) / 2, d = (C.w * s + C.d * c) / 2, b = { x0: x - w, x1: x + w, z0: z - d, z1: z + d, y1: this.f + C.stand + C.h + C.lid }; if (R.blockers) R.blockers.push(b); const n = R.nav; if (n && n.free) for (let X = b.x0 - 0.24; X <= b.x1 + 0.24; X += 0.1) for (let Z = b.z0 - 0.24; Z <= b.z1 + 0.24; Z += 0.1) { const k = n.idx(X, Z); if (k >= 0) n.free[k] = 0; } }
-  can() { return this.roam && !this.E.calm && !(this.g.G && this.g.G.over) && !!this.A && !this.A.on && !this.A.busy; }
+  can() { return this.roam && !this.E.calm && !(this.g.G && this.g.G.over) && !!this.A && !!this.beach && !!this.beach.P && !this.A.on && !this.A.busy; }
 
   // ---------------------------------------------------------------- in the headset: both hands
   press(h) {
@@ -68,7 +70,7 @@ export default class Suitcase {
   reset() { this.hold[0] = this.hold[1] = null; this.both = 0; if (this.A && this.A.on === (this.beach && this.beach.P)) this.A.home({ now: true }); this.state = 'shut'; this.jump = 8; this.shut(); }
 
   update(dt) {
-    if (!this.me || !this.A) return; this.t += dt; if (this.A.on) { if (this.state === 'there' && this.A.on === this.beach.P) this.glowMat.opacity = 0.5 + 0.1 * Math.sin(this.t * 2); return; }
+    if (!this.made) this.late(); if (!this.me || !this.beach || !this.beach.P) return; this.t += dt; if (this.A.on) { if (this.state === 'there' && this.A.on === this.beach.P) this.glowMat.opacity = 0.5 + 0.1 * Math.sin(this.t * 2); return; }
     const p = this.g.player.head, d = Math.hypot(p.x - this.at.x, p.z - this.at.z), S = this.state; if (S === 'there' || S === 'back') { if (!this.A.busy) this.state = 'shut'; return; }
     if (d > 13 && S === 'shut') { if (this.me.G.visible) this.me.G.visible = false; return; } this.me.G.visible = true;
     if (S === 'opening') { this.ot += dt; this.to = this.ot < 0.18 ? 0.2 : OPEN; if (this.ot > 0.3 && !this.puffed) { this.puffed = true; sfx('whoosh', this.at, 0.7); this.g.crumbs.burst(_v.copy(this.at).setY(this.at.y + 0.1), SANDY, 40, 1.7, _w.set(0, 0.8, 0)); } if (this.ot > 0.85) { this.puffed = false; this.go(); } }
