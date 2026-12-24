@@ -1,7 +1,7 @@
 // the tubs in the pretend headset: place shots(0|1)
 const fs = require('fs'), O = require('../whl/open.js');
 module.exports = async (o) => { const { log, args, bad } = o, place = args[0] || 'sandybay', shots = args[1] === '1', pg = await O.open(o, place, args[3] === 'told' ? { xm_teddy_told: '["hello","do","ball","cuddle","tummy","call","down"]' } : null); log('in');
-  if (shots) await pg.exposeFunction('__shot', async (name, d) => { fs.writeFileSync(`/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/radarw/vr_${name}.jpg`, Buffer.from(d.split(',')[1], 'base64')); });
+  if (shots) await pg.exposeFunction('__shot', async (name, d) => { fs.writeFileSync(`/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/radarw/vr_${place}_${name}.jpg`, Buffer.from(d.split(',')[1], 'base64')); });
   await pg.evaluate(async ([shots]) => { const P = XM.player, T = XM.THREE, V = T.Vector3, Q = T.Quaternion, td = XM.teddy, PL = td.play, B = td.body; K.hands(); let n = 0, wake = null; XM.renderer.setAnimationLoop(() => { if (wake) { XM.sim(1 / 72); if (--n <= 0) { const w = wake; wake = null; w(); } } }); const fr = window.FR = (k = 1) => new Promise(r => { n = k; wake = r; });
     const TO = window.TO = async (x, z, yaw) => { const r = K.rig(); for (let i = 0; i < 3; i++) { if (yaw != null) { const f = P.fwd, a = Math.atan2(f.x, f.z); r.rotation.y += yaw - a; r.updateMatrixWorld(true); await fr(1); } r.position.x += x - P.head.x; r.position.z += z - P.head.z; await fr(2); } };
     const rigq = () => { P.rig.updateMatrixWorld(true); return P.rig.getWorldQuaternion(new Q()); };
