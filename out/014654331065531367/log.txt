@@ -1,0 +1,2 @@
+smp 14s {"ms":5.4,"ms2":3.8,"cast":"lisa 7.6,-1.7 | joan 7.5,0.7 | charli 8.1,-0.2 | karen 6.6,1.0 | paul -1.1,-2.5 | michael 0.2,-3.1 | sophie 9.9,-4.4 | jimmy 6.4,0.3","extras":null,"again":3.4}
+smp 14s PROBLEMS 1 warning sharper: strips could not be checked
