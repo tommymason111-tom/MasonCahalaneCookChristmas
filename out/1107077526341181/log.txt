@@ -1,2 +1,16 @@
 ck-svr 29s in
 ck-svr 53s {"phase":"on","stage":"collect"}
+ck-svr 82s {"stage":"run","in":8,"up":true,"risen":true,"w":0}
+ck-svr 100s {"tr":["run s-48 y0.0 v0.0 head 1.21","run s-48 y0.0 v0.2 head 1.21","run s-46 y0.0 v4.3 head 1.21","run s-40 y0.0 v8.4 head 1.21","run s-33 y0.0 v11.2 head 1.21","run s-24 y0.0 v13.4 head 1.21","run s-16 y0.0 v13.4 head 1.21","run s-7 y0.0 v13.4 head 1.21","ramp s-3 y0.0 v13.4 head 1.21","ramp s7 y0.1 v18.9 head 1.18","ramp s23 y1.5 v20.7 head 1.16","ramp s35 y3.5 v20.7 head 1.13","ramp s47 y6.4 v20.7 head 1.10","ramp s59 y10.4 v20.7 head 1.07","air s62 y11.0 v20.7 head 1.21","air s74 y14.1 v19.5 head 1.17","air s85 y14.6 v19.5 head 1.23","air s93 y13.7 v19.5 head 1.26","air s101 y11.7 v19.5 head 1.32","air s111 y7.6 v19.5 head 1.35"],"worst":156,"landed":{"ring":0,"x":15.672494941660991,"z":-147.65849895445533}}
+ck-svr 112s CON frame TypeError: ICON[name] is not a function
+    at icon (http://localhost:38821/js/xmas/vrcards.js?v=93719a7a7f:47:224)
+    at Object.button (http://localhost:38821/js/xmas/vrcards.js?v=93719a7a7f:54:378)
+    at http://localhost:38821/js/xmas/vrparts.js?v=81c3e9249d:54:152
+    at Module.paint (htt
+ck-svr 113s {"ok":true,"card":false,"things":null,"tally":{"score":11030,"best":11030,"rec":false,"won":true,"lines":[["Getting away",90],["Family",2000],["Landing",5000],["Quick",3950]]}}
+ck-svr 119s {"phase":"over","stage":"done","paused":true,"open":false,"now":"st-2","said":["Get everyone in the car! They'll come out to you, or grab hold of them and drag ","🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the","That's everybody! NOW ESCAPE! Get to the escape ramp: follow the sat nav","🚀 THERE IT IS! Straight up it, and don't stop!","🎯 BULLSEYE! +5,000"],"out":false,"head":["10.0","0.88","-160.6"]}
+ck-svr 121s PROBLEMS 2 warning sharper: strips could not be checked
+   error frame TypeError: ICON[name] is not a function
+    at icon (http://localhost:38821/js/xmas/vrcards.js?v=93719a7a7f:47:224)
+    at Object.button (http://localhost:38821/js/xmas/vrcards.js?v=93719a7a7f:54:378)
+    at http:/
