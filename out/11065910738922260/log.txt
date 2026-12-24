@@ -1,0 +1,6 @@
+HELI 14s ready true cops true in 3473 ms
+HELI 19s ["sea spots 734",{"mode":"fly","off":18,"up":33,"v":21,"lean":0.25,"tip":-0.02,"lit":1,"lock":true,"spot":0.9},{"lockedShare":0.75,"near":13,"far":27,"lo":26,"hi":33,"worst":2.9,"mean":0.049,"say":["That wasn't your car! Here come the police…","🚁 A helicopter! Keep out of its light","The sat nav: tap Nan's house or Clubhouse","Want to go faster? Press T for TURBO","🔦 It’s got its light on you! Shake it off, or get indoors","Ten seconds out of their sight and you've lost them"]},{"mode":"fly","off":20,"up":27,"v":13,"lean":-0.39,"tip":-0.05,"lit":1,"lock":false,"spot":3.8}]
+HELI 21s [{"d":31,"who":"the helicopter"},"sore","🚁 It’s backing off!","six seconds on, off 117","leave",116,"rocket: leave after 0.0","🚁 It’s backing off!|You've lost them! For now…",null]
+HELI 21s ["down in 0.0","leave",[-200.7,44.8,-50.5],"clear -9.0","police "]
+HELI 24s ["off",null,"later off",8,"off",{"mode":"off","seen":[false,false,false],"snd":false,"cars":3},{"left":0}]
+HELI 24s PROBLEMS 1 warning sharper: strips could not be checked
