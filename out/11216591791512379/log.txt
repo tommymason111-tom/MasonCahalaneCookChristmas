@@ -1,2 +1,0 @@
-xw 51s {"btn":[-1.12,1.4,-5.606],"advent":{"x":-8.296199798583984,"y":1.45,"z":-11.775500000000001,"nx":1,"nz":0},"skipped":4,"pad":[-7.78,0.77,-5.39]}
-xw 51s PROBLEMS 1 warning sharper: strips could not be checked
