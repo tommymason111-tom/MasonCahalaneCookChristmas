@@ -1,0 +1,9 @@
+chsh5c 30s joan show photo: 4.0 s, hand max 11.0 m/s at 1.70, in body 1.3 cm R forearm at 0.2, start 2.1 7.3 2.1 5.4 1.6 4.0 1.2 3.3 1.1 2.9 1.0, after: - 58
+sophie take photo: 4.0 s, hand max 2.8 m/s at 0.23, in body 7.2 cm R forearm at 0.2, start 0.0 0.3 0.2 1.1 0.6 1.8 1.1 2.3 1.7 2.6 2.1, after: - 58
+joan have photo: 3.4 s, hand max 5.2 m/s at 0.23, in body 0.0 cm , start 0.0 0.4 0.1 1.8 0.3 3.0 0.6 4.0 1.0, after: - 16
+jimmy show phonePic: 4.0 s, hand max 10.7 m/s at 0.93, in body 0.0 cm , start 1.8 0.6 1.9 0.5 2.9 0.8 3.4 1.1 3.6 1.2 3.6 1.2, after: - 58
+charli point it: 1.9 s, hand max 4.7 m/s at 0.17, in body 0.0 cm , start 1.2 2.9 1.6 4.2 2.5 4.7 3.2 4.7 3.5 4.3 3.4, after: - 10
+jimmy phoneaway: 1.7 s, hand max 11.9 m/s at 0.07, in body 0.0 cm , start 0.0 11.9 3.0 6.9 2.4 6.3 2.2 4.5 1.6 3.0 1.1, after: - 10
+lisa bag: 3.6 s, hand max 3.1 m/s at 3.27, in body 0.0 cm , start 0.2 1.7 0.8 2.1 1.3 2.5 1.7 2.8 2.0 2.9 2.3, after: - 18
+michael sign: 2.7 s, hand max 5.6 m/s at 0.23, in body 0.0 cm , start 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0, after: - 14
+chsh5c 30s no errors
