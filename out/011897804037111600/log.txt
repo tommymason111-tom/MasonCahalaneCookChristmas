@@ -1,9 +1,0 @@
-HUM 15s ready [true,true]
-HUM 18s slow OK {"id":"pc-car-3","hold":true,"open":true,"ok":true} SAID ["🔒 Locked. Grab the handle and pull, punch the window, or keep pressing A"]
-HUM 21s tugs OK {"id":"pc-car-2","n":3,"hold":true,"open":true,"ok":true}
-HUM 23s punch OK {"id":"pc-car-2","n":2,"open":true,"ok":true}
-HUM 24s a OK {"id":"pc-car-2","n":3,"open":true,"in":true,"ok":true}
-HUM 26s x OK {"id":"pc-car-3","n":3,"open":true,"in":true,"ok":true}
-HUM 28s point OK {"id":"pc-car-1","n":2,"open":true,"ok":true}
-HUM 30s family OK {"NAN'S CAR":true,"KAREN'S CAR":true,"JIMMY'S CAR":true,"ok":true}
-HUM 30s PROBLEMS 1 warning sharper: strips could not be checked
