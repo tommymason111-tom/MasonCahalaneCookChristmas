@@ -1,0 +1,14 @@
+f2 41s 
+NOT the kitchen hot false false  0.00 falls 0.00 u 0.00 cut 36 false
+NOT the kitchen cold false false  0.00 falls 0.00 u 0.00 cut 36 false
+NOT the shower room basin mix false false  0.00 falls 0.00 u 0.00 cut 44 false
+OK  the room put back exactly: 2 meshes, corners different 0 live false things in the scene 382 381 showing 0 0
+OK  went off by itself after 45.5 s; steam 51 hot 1.00
+cost a picture (ms): off 0.0002 one on 0.0099
+cups about: the kettle 0.22x0.24x0.19, a mug 0.14x0.10x0.10, a mug 0.14x0.10x0.10, a mug 0.14x0.10x0.10, Grandad's mug 0.14x0.10x0.10
+NOT the kettle filled 0.00 water in it false runs over 0 falls 0.207 not 0.215
+NOT a mug filled 0.00 water in it false runs over 0 falls 0.205 not 0.207
+NOT a mug filled 0.00 water in it false runs over 0 falls 0.205 not 0.205
+LINES jimmy: duck / michael: chatter / sophie: chatter / karen: chatter / michael: chatter / michael: wobble / michael: wobble / karen: chatter / sophie: chatter / joan: chatter / michael: chatter / joan: leaflets / sophie: chatter / charli: chatter / karen: Kettle's on! / sophie: voiceNote / michael: chatter / karen: Off. And no drips on the side. Perfect. / karen: plump / michael: watch / sophie: chatter / karen: chatter / michael: chatter
+SOMETHING WRONG
+f2 41s PROBLEMS 1 see above
