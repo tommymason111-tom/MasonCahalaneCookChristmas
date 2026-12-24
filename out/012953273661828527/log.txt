@@ -1,0 +1,2 @@
+spin 4s CON THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+spin 24s {"ms":11135,"phase":"on","holding":"pistol","driving":true,"at":[21.8,0.9,51.5],"lying":30,"geos":[266,266]}
