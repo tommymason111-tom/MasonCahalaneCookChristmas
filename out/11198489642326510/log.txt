@@ -1,2 +1,0 @@
-NXS 59s {"ms":22.2,"ms2":9.7,"cast":"lisa -1.8,-7.5 | joan 5.9,-0.5 | charli 6.7,0.1 | karen 2.8,-0.7 | paul 0.4,0.3 | michael 0.1,-0.4 | sophie 1.6,-0.5 | jimmy 5.2,1.8","extras":null,"again":7.5}
-NXS 59s no errors
