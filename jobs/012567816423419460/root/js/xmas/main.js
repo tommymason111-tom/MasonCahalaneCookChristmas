@@ -837,8 +837,6 @@ await (async () => {
   try { settleMaterials(scene); } catch (e) { console.warn('warm: kinds', e); }      // (each kind of thing its own copy of a shared material: perf.js. Before the shaders are built)
   // (your VR hands aren't in the house until you're in the headset: their shader's built now, so entering VR builds nothing)
   try { for (const ch of Object.values(player.ctrlHands || {})) if (ch && ch.ready && !ch.root.parent) { const v = ch.root.visible; ch.root.visible = true; renderer.compile(ch.root, camera, scene); ch.root.visible = v; } } catch (e) { console.warn('warm: hands', e); }
-  // (and on a phone or computer, the one you'll see is in with the rest till this is done: its shader and its 12 MB of pictures used to be in your first picture of the house)
-  let mine = null; if (first && !APP.xr && !hid() && !await Promise.race([APP.canVR(), sleep(1500)])) { await Promise.race([player.flatHand(), sleep(3000)]); if (player.flatHandModel.ready && !player.flatHandModel.root.parent) camera.add(mine = player.flatHandModel.root); }
   try { player.rig.updateMatrixWorld(true);
     // (a piece of the scene at a time, with the scene's own lights, so the loading screen keeps moving between shaders)
     const bits = (o) => { let lit = false; o.traverse(x => { if (x.isLight) lit = true; }); return lit ? o.children.flatMap(bits) : [o]; };      // (anything with a light in it: the pieces it's made of)
@@ -860,7 +858,6 @@ await (async () => {
   // frame for the loading screen between batches, instead of all of it at once in the first frame)
   PM('warm-geo'); await drawAside(warmDraw, long, yieldF);
   PM('warm-frame'); if (first && !renderer.xr.isPresenting) try { look.setEnabled(quality.postOn()); look.render(scene, camera); } catch (e) { console.warn('warm: frame', e); }
-  if (mine && mine.parent === camera) camera.remove(mine);
   if (aside) aside.dispose();
   lp(99); await yieldF();
 })();
