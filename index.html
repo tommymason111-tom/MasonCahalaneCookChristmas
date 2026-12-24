@@ -194,10 +194,10 @@
     "./js/xmas/dream/show.js": "./js/xmas/dream/show.js?v=ae62cd07f3",
     "./js/xmas/dream/show_dusk.js": "./js/xmas/dream/show_dusk.js?v=5bebff1e35",
     "./js/xmas/dream/show_music.js": "./js/xmas/dream/show_music.js?v=bc5faffcb1",
-    "./js/xmas/dream/show_page.js": "./js/xmas/dream/show_page.js?v=cdab7c3ac1",
+    "./js/xmas/dream/show_page.js": "./js/xmas/dream/show_page.js?v=b037a8e1e0",
     "./js/xmas/dream/show_tune.js": "./js/xmas/dream/show_tune.js?v=78f6e911e3",
     "./js/xmas/dream/show_xr.js": "./js/xmas/dream/show_xr.js?v=8c3236e876",
-    "./js/xmas/dream/steal.js": "./js/xmas/dream/steal.js?v=8389c59fdb",
+    "./js/xmas/dream/steal.js": "./js/xmas/dream/steal.js?v=29dc3de891",
     "./js/xmas/dream/steal_bits.js": "./js/xmas/dream/steal_bits.js?v=37af825a43",
     "./js/xmas/dream/steal_car.js": "./js/xmas/dream/steal_car.js?v=920903adf6",
     "./js/xmas/dream/steal_park.js": "./js/xmas/dream/steal_park.js?v=9ae6597a99",
@@ -252,7 +252,7 @@
     "./js/xmas/handto.js": "./js/xmas/handto.js?v=ae3a803ce5",
     "./js/xmas/herotub.js": "./js/xmas/herotub.js?v=634d5405e6",
     "./js/xmas/hitwords.js": "./js/xmas/hitwords.js?v=dfd8c981d2",
-    "./js/xmas/hud.js": "./js/xmas/hud.js?v=962421e0ff",
+    "./js/xmas/hud.js": "./js/xmas/hud.js?v=67d128eb3a",
     "./js/xmas/ledger.js": "./js/xmas/ledger.js?v=1349f3b11d",
     "./js/xmas/life.js": "./js/xmas/life.js?v=3c1143bb6d",
     "./js/xmas/loose.js": "./js/xmas/loose.js?v=b8e96bc13e",
@@ -335,7 +335,7 @@
   <link rel="modulepreload" href="./js/xmas/games.js?v=9a0268c0cf">
   <link rel="modulepreload" href="./js/xmas/favprops.js?v=1067431e59">
   <link rel="modulepreload" href="./js/xmas/feednan.js?v=52702d89bb">
-  <link rel="modulepreload" href="./js/xmas/hud.js?v=962421e0ff">
+  <link rel="modulepreload" href="./js/xmas/hud.js?v=67d128eb3a">
   <link rel="modulepreload" href="./js/xmas/carols.js?v=06b64f939a">
   <link rel="modulepreload" href="./js/xmas/teddy.js?v=4a50b8cf17">
   <link rel="modulepreload" href="./js/xmas/teddybody.js?v=1030d4091c">
@@ -1081,7 +1081,8 @@
     @media (max-width: 480px) { body.keys.ui-drive #hud-toast { max-width: calc(100% - 210px); } }
     /* a phone on its side: what the game says goes along the top, no wider than the gap between the buttons. Driving, and in Fling the Family, it's between what's in the left corner (the sat nav, the board) and the pause button: so's a surprise's pop-up */
     @media (orientation: landscape) and (max-height: 500px) { body:not(.keys):not(.nh-on) #hud-toast { top: max(10px, env(safe-area-inset-top)); padding: 7px 14px; max-width: min(416px, calc(100% - 140px - env(safe-area-inset-left) - env(safe-area-inset-right))); }
-      body:not(.keys):not(.nh-on).ui-drive #hud-toast, body:not(.keys):not(.nh-on).ui-fling #hud-toast { left: calc(50% + 72px); max-width: min(416px, calc(100% - 290px - env(safe-area-inset-left) - env(safe-area-inset-right))); } body.ui-fling #xpop { left: calc(50% + 72px); max-width: calc(100% - 290px - env(safe-area-inset-left) - env(safe-area-inset-right)); } }
+      body:not(.keys):not(.nh-on).ui-drive #hud-toast, body:not(.keys):not(.nh-on).ui-fling #hud-toast { left: calc(50% + 72px); max-width: min(416px, calc(100% - 290px - env(safe-area-inset-left) - env(safe-area-inset-right))); } body:not(.keys).ui-drive #hud-toast { font-size: 13.5px; padding: 5px 12px; }
+      body:not(.keys):not(.nh-on):has(#bar-card:not([hidden])) #hud-toast { left: max(12px, env(safe-area-inset-left)); transform: none; max-width: min(400px, calc(100% - 392px - env(safe-area-inset-left) - env(safe-area-inset-right))); }      /* (beside the card for the drink you're making) */ body.ui-fling #xpop { left: calc(50% + 72px); max-width: calc(100% - 290px - env(safe-area-inset-left) - env(safe-area-inset-right)); } }
     /* Nan's Hangry on its side: a message goes in the gap between the panels and the pause button, not over the job's button; and there's no room for SIT while somebody's asking */
     @media (orientation: landscape) and (max-height: 540px) { body.nh-on #hud-toast { left: calc(50% - 74px); right: calc(max(12px, env(safe-area-inset-right)) + 60px); transform: none; width: auto; max-width: none; } }
     @media (orientation: landscape) and (max-height: 380px) { body.nh-job #btn-sit { display: none !important; } }
