@@ -1,0 +1,22 @@
+bs 24s -246.7,60.1: gave 13, put back 14, all as it was
+bs 24s -194.5,83.9: gave 6, put back 6, all as it was
+bs 24s -256,87: gave 6, put back 6, all as it was
+bs 24s -245.1,94.5: gave 8, put back 8, all as it was
+bs 24s -236.8,72.4: gave 18, put back 19, all as it was
+bs 24s -243.6,80: gave 12, put back 12, all as it was
+bs 24s -175.2,124.5: gave 6, put back 6, all as it was
+bs 24s -95.1,168.1: gave 2, put back 2, all as it was
+bs 24s -291.8,-103.5: gave 5, put back 10, all as it was
+bs 24s -116.8,87.3: gave 7, put back 7, all as it was
+bs 24s 3,-13.4: gave 4, put back 4, all as it was
+bs 24s 13.5,-8.2: gave 9, put back 9, all as it was
+bs 24s -227.4,60: gave 12, put back 13, all as it was
+bs 24s -222,103: gave 8, put back 8, all as it was
+bs 24s -205,88: gave 0, put back 0, all as it was
+bs 24s -104,139.9: gave 5, put back 5, all as it was
+bs 24s -381.2,132.6: gave 8, put back 9, all as it was
+bs 24s 54.7,-49.1: gave 12, put back 12, all as it was
+bs 24s 25.1,-17.4: gave 2, put back 2, all as it was
+bs 24s about: 35 more gave, heaps 37150/94398 0/0 0/0 0/0 moving 0 recs 35
+bs 24s 143 hits gave; drove 290 s; in what's solid: {"home":72,"home at 1":"-54.7,2.7,-2.83","home at 2":"-54.7,2.7,-2.83","home at 3":"-54.7,2.8,-2.83"}; walked through 35, not 4
+bs 24s no errors
