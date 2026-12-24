@@ -1,0 +1,22 @@
+QM_t3 22s visit 1: ready at 10341 ms, pressed 1134 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 12 MB, in the 10 s after 320 MB, longest step 177 ms, over 60: 7, longest task 382
+QM_t3 22s    +96 ms: 101 ms step, sent nothing big
+QM_t3 22s    +2004 ms: 90 ms step, sent nothing big
+QM_t3 22s    +2925 ms: 177 ms step, sent nothing big
+QM_t3 22s    +5036 ms: 86 ms step, sent nothing big
+QM_t3 22s    +5432 ms: 159 ms step, sent nothing big
+QM_t3 22s    +7852 ms: 96 ms step, sent nothing big
+QM_t3 22s    +9732 ms: 121 ms step, sent nothing big
+QM_t3 22s    came in, after the press: lisa 3.1, joan 5.4, charli 7.9, karen 9.9
+QM_t3 22s    marks {"photos":6315,"ready":10341,"family":10451,"in-lisa":10453,"in-joan":13582,"in-charli":16267,"in-karen":18612,"in-paul":20672}
+QM_t3 40s visit 2: ready at 6488 ms, pressed 1042 ms on, everybody in at NaN (from the press), sent before ready 554 MB, between ready and the press 268 MB, in the 10 s after 454 MB, longest step 138 ms, over 60: 6, longest task 376
+QM_t3 40s    +1500 ms: 74 ms step, sent nothing big
+QM_t3 40s    +1620 ms: 138 ms step, sent nothing big
+QM_t3 40s    +3261 ms: 132 ms step, sent nothing big
+QM_t3 40s    +5061 ms: 61 ms step, sent nothing big
+QM_t3 40s    +5384 ms: 124 ms step, sent nothing big
+QM_t3 40s    +7021 ms: 70 ms step, sent nothing big
+QM_t3 40s    came in, after the press: lisa -0.5, joan -0.4, charli 0.0, karen 0.4, paul 1.8, michael 3.3, sophie 5.4, jimmy 7.0
+QM_t3 58s visit 3: ready at 6239 ms, pressed 1064 ms on, everybody in at 3344 (from the press), sent before ready 554 MB, between ready and the press 300 MB, in the 10 s after 486 MB, longest step 60 ms, over 60: 0, longest task 100
+QM_t3 58s    came in, after the press: lisa -0.5, joan -0.3, charli -0.1, karen 0.3, paul 0.6, michael 0.9, sophie 1.1, jimmy 1.4
+QM_t3 58s    marks {"photos":4164,"ready":6239,"family":6353,"in-lisa":6353,"in-joan":6460,"in-charli":6621,"in-karen":6722,"in-paul":6859,"in-michael":6958,"in-sophie":7065,"in-jimmy":7180,"photos-late":8680,"details":10640,"all-in":10647}
+QM_t3 58s PROBLEMS 15 warning [.WebGL-0x32fc04260a00] GL_INVALID_VALUE: glTexSubImage2DRobustANGLE: Offset overflows texture dimensions.
