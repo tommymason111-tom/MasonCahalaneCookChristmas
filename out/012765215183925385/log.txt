@@ -1,0 +1,15 @@
+PO_is 22s visit 1: ready at 8197 ms, pressed 1051 ms on, everybody in at 2713 (from the press), sent before ready 86 MB, between ready and the press 12 MB, in the 12 s after 69 MB, longest step 105 ms, over 60: 7, longest task 146
+PO_is 22s    +35 ms: 105 ms step, sent nothing big
+PO_is 22s    +4129 ms: 85 ms step, sent nothing big
+PO_is 22s    +4228 ms: 67 ms step, sent nothing big
+PO_is 22s    +4329 ms: 78 ms step, sent nothing big
+PO_is 22s    +4543 ms: 69 ms step, sent nothing big
+PO_is 22s    +8357 ms: 78 ms step, sent 1MB 768x384 HTMLCanvasElement 3ms [go details_25b.js 493 < Object.fn details_25b.js 491 < Object.update details.js 157 < Object.frame main.js 975 < tick main.js 195]
+PO_is 22s    +10623 ms: 77 ms step, sent nothing big
+PO_is 22s    marks {"photos":4636,"ready":8197,"family":8362,"in-lisa":8365,"in-joan":8867,"in-charli":9244,"in-karen":9720,"in-paul":10141,"in-michael":10570,"in-sophie":10954,"in-jimmy":11358,"photos-late":11726,"details":11947,"all-in":11961}
+PO_is 40s visit 2: ready at 5046 ms, pressed 1103 ms on, everybody in at 1067 (from the press), sent before ready 86 MB, between ready and the press 12 MB, in the 12 s after 94 MB, longest step 68 ms, over 60: 1, longest task 89
+PO_is 40s    +8 ms: 68 ms step, sent nothing big
+PO_is 58s visit 3: ready at 4601 ms, pressed 1087 ms on, everybody in at 965 (from the press), sent before ready 86 MB, between ready and the press 12 MB, in the 12 s after 92 MB, longest step 78 ms, over 60: 1, longest task 103
+PO_is 58s    +7 ms: 78 ms step, sent nothing big
+PO_is 58s    marks {"photos":3135,"ready":4601,"family":4660,"in-lisa":4662,"in-joan":4972,"in-charli":5220,"in-karen":5377,"in-paul":5562,"in-michael":5802,"in-sophie":6018,"in-jimmy":6238,"photos-late":6481,"details":6645,"all-in":6653}
+PO_is 59s PROBLEMS 1 warning sharper: strips could not be checked
