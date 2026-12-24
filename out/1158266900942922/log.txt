@@ -1,0 +1,5 @@
+mt-iphone-sandybay-4 17s SAYS sharper: strips could not be checked
+mt-iphone-sandybay-4 22s in; surprises sugar mincepie party globe wardrobe telly cheats scanner wrap shiny suitcase selfie dig statues scooter plug stars clubhouse
+mt-iphone-sandybay-4 25s == mid:tiny {"did":{"tiny":"small 0.033"},"bad":[],"on":["mincepie"]}
+mt-iphone-sandybay-4 30s == mid:tiny+gleam+party {"did":{"tiny":"small 0.033","gleam":"went over 0, sliding 0","party":true},"bad":[],"on":["mincepie","shiny","party"]}
+mt-iphone-sandybay-4 32s == mid:tiny+begin {"did":{"tiny":"small 0.033","begin":true},"bad":[],"on":["mincepie"]}
