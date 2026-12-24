@@ -10,3 +10,8 @@ phS 26s lisa tapped {"x":357,"y":347,"over":"CANVAS"}
 phS 26s after [["joan",1],["paul",1],["lisa",1]]
 phS 26s joan tapped {"x":217,"y":330,"over":"CANVAS"}
 phS 26s after [["joan",2],["paul",1],["lisa",1]]
+phS 31s BEEP tapped {"x":358,"y":651}
+phS 32s beeped [["joan",3],["paul",1],["lisa",1],[1,3,0,0,1,0,0,0]]
+phS 33s restart with the scanner {"held":null,"sc":[1.43,1.61,-4.6],"stickers":0,"count":0,"wr":[7.44,0.7,-3.72],"on":0,"T":false,"boxes":0,"hidden":[],"idle":[],"btn":"EAT"}
+phS 33s people back 1
+phS 33s to the paper 0.61
