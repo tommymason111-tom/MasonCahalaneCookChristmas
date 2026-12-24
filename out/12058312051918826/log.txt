@@ -1,0 +1,7 @@
+vcQ 59s visit 1 to sandybay: 1043 things, 1934101 triangles, 168 pictures worn, shapes on the chip 739, pictures 401
+vcQ 130s visit 1 to tewkes: 1188 things, 1534565 triangles, 163 pictures worn, shapes on the chip 612, pictures 342 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+vcQ 201s visit 2 to sandybay: 1101 things, 2188727 triangles, 168 pictures worn, shapes on the chip 702, pictures 389
+vcQ 201s    new: park: clubhouse near, park: clubhouse glass, park: door, park: door glass, park: clubhouse far, park: terrace near, park: terrace far, park: annexe near, park: annexe far, park: changing near, park: changing far, park: pool near
+vcQ 201s    against the first visit, bits of 256 gone dark / changed: club-2.1 1/0, gardenStart-0 0/0, gardenStart-2.1 0/0, gardenStart-4.2 0/0, club-0 0/0, club-4.2 0/0
+vcQ 256s visit 2 to tewkes: 1182 things, 1528942 triangles, 162 pictures worn, shapes on the chip 575, pictures 335 BLANK no shape ; no shape ; no shape ; no shape ; no shape ; no shape 
+vcQ 256s    against the first visit, bits of 256 gone dark / changed: gardenStart-0 0/6, gardenStart-4.2 0/2, front-0 0/0, front-2.1 0/0, front-4.2 0/0, road-0 0/0
