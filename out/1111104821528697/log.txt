@@ -1,3 +1,16 @@
 ui0-no 30s in sandybayroam
 ui0-no 33s SAYS sharper: strips could not be checked
 ui0-no 35s SAYS sharper: strips could not be checked
+ui0-no 54s roam:pop:toast:ask:hint 
+ui0-no 55s   390x844 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump hint ask-yes ask-no
+ui0-no 63s   375x667 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump hint ask-yes ask-no
+ui0-no 65s   667x375 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump hint ask-yes ask-no
+ui0-no 65s     OVER: hud-toast x stick* 81x8 [74,158,594,225] [24,217,154,347] ; hud-toast x btn-zoom* 51x44 [74,158,594,225] [543,181,643,225] ; hud-toast x btn-sit* 51x13 [74,158,594,225] [543,127,643,171] ; hud-toast x btn-jump* 64x32 [74,158,594,225] [461,193,525,257] ; btn-sprint* x ask-yes* 24x42 [166,303,266,347] [243,305,327,353]
+ui0-no 67s   844x390 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump hint ask-yes ask-no
+ui0-no 67s     OVER: hud-toast x btn-jump* 44x17 [162,158,682,225] [638,208,702,272]
+ui0-no 70s roam:sat:ask:dials:toast:mug 
+ui0-no 71s   390x844 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-no 76s   375x667 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-no 78s   667x375 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-no 78s     OVER: btn-sprint* x ask-yes* 24x42 [166,303,266,347] [243,305,327,353]
+ui0-no 80s   844x390 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
