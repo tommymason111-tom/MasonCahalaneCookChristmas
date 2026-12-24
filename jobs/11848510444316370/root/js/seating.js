@@ -15,12 +15,12 @@ const _v = new THREE.Vector3(), _q = new THREE.Quaternion();
 // of the seat its front edge is]. Everybody's knees go that far forward, so their shins come down in front of it and not through it. (The garden swing says its own: edge)
 const LIPS = [[9.71, 4.71, 0.505, 0.24], [10.15, 4.71, 0.505, 0.24], [10.6, 4.71, 0.505, 0.24], [11.06, 4.1, 0.505, 0.24], [4.83, -2.5, 0.55, 0.245], [4.83, -1.86, 0.55, 0.245], [4.83, -1.22, 0.55, 0.245], [6.27, 1.93, 0.55, 0.245], [6.88, 1.93, 0.55, 0.245], [7.48, 1.93, 0.55, 0.245],
   [-1.28, -4.62, 0.52, 0.24], [-1.28, -3.96, 0.52, 0.24], [-1.28, -3.3, 0.52, 0.24], [-2.51, -1.47, 0.52, 0.24], [-3.14, -1.47, 0.52, 0.24], [-3.76, -1.47, 0.52, 0.24], [-4.6, -2.3, 0.55, 0.262], [2.81, -9.46, 0.585, 0.26], [2.81, -8.69, 0.585, 0.26], [2.45, -5.35, 0.6, 0.25], [3.71, -5.35, 0.6, 0.25]];
-// ... and the hard ones: the bistro chairs, the dining chairs, the folding one, the ottoman, the office chair (their tops, and where those stop: a chair at a table is pushed under it, so what's in front of it is no guide)
-const CHAIRS = [[1.83, -6.31, 0.483, 0.175], [2.83, -6.31, 0.484, 0.175], [5.2, 1.77, 0.505, 0.215], [7.38, -3.21, 0.475, 0.195], [3.35, 1.9, 0.505, 0.215], [1.74, 1.9, 0.505, 0.225], [3.35, 1.3, 0.505, 0.215], [1.74, 1.3, 0.505, 0.225], [3.35, 0.7, 0.505, 0.215], [1.74, 0.7, 0.505, 0.225], [3.08, -4.17, 0.475, 0.225],
-  [-7.18, -5.81, 0.496, 0.165], [-7.27, -12.94, 0.515, 0.225], [-5.51, -12.94, 0.515, 0.225], [-7.27, -12.36, 0.515, 0.225], [-5.51, -12.36, 0.515, 0.225], [-7.27, -11.79, 0.515, 0.225], [-5.51, -11.79, 0.515, 0.225], [-7.27, -11.22, 0.515, 0.225], [-5.51, -11.22, 0.515, 0.225], [-6.39, -10.52, 0.515, 0.225]];
+// ... and the hard ones: the bistro chairs, the dining chairs, the folding one, the ottoman, the office chair (their tops, and where those stop: a chair at a table is pushed under it, so what's in front of it is no guide; and how far in front of the seat its table starts)
+const CHAIRS = [[1.83, -6.31, 0.483, 0.175, 0.2], [2.83, -6.31, 0.484, 0.175, 0.2], [5.2, 1.77, 0.505, 0.215], [7.38, -3.21, 0.475, 0.195], [3.35, 1.9, 0.505, 0.215, 0.33], [1.74, 1.9, 0.505, 0.225, 0.33], [3.35, 1.3, 0.505, 0.215, 0.33], [1.74, 1.3, 0.505, 0.225, 0.33], [3.35, 0.7, 0.505, 0.215, 0.33], [1.74, 0.7, 0.505, 0.225, 0.33], [3.08, -4.17, 0.475, 0.225],
+  [-7.18, -5.81, 0.496, 0.165, 0.34], [-7.27, -12.94, 0.515, 0.225, 0.34], [-5.51, -12.94, 0.515, 0.225, 0.34], [-7.27, -12.36, 0.515, 0.225, 0.34], [-5.51, -12.36, 0.515, 0.225, 0.34], [-7.27, -11.79, 0.515, 0.225, 0.34], [-5.51, -11.79, 0.515, 0.225, 0.34], [-7.27, -11.22, 0.515, 0.225, 0.34], [-5.51, -11.22, 0.515, 0.225, 0.34], [-6.39, -10.52, 0.515, 0.225, 0.36]];
 const STOOL = [0.31, 0.17], RAIL = [0.28, 0.187];      // (the kitchen stools' rail, and the clubhouse's: how high its top is, how far in front of the middle)
 export function fitSeats(room) { const at = (s, A) => A.find(l => Math.abs(l[0] - s.x) < 0.06 && Math.abs(l[1] - s.z) < 0.06 && Math.abs(l[2] - s.h) < 0.06);
-  for (const s of room.seats || []) { if (s.edge || s.lip || s.front) continue; const l = at(s, LIPS), c = l ? null : at(s, CHAIRS); if (l) { s.h = l[2]; s.lip = l[3]; } else if (c) { s.h = c[2]; s.front = c[3]; } else if (s.h === 0.765) { s.front = 0.2; s.rung = STOOL; } } }
+  for (const s of room.seats || []) { if (s.edge || s.lip || s.front) continue; const l = at(s, LIPS), c = l ? null : at(s, CHAIRS); if (l) { s.h = l[2]; s.lip = l[3]; } else if (c) { s.h = c[2]; s.front = c[3]; s.desk = c[4]; } else if (s.h === 0.765) { s.front = 0.2; s.rung = STOOL; } } }
 
 // the seat at (x, z): its height and what's in front of it (a table's top, if there is one within reach)
 export function seatInfo(room, x, z, yaw) {
@@ -28,59 +28,64 @@ export function seatInfo(room, x, z, yaw) {
   for (const s of room.seats || []) { const d = Math.abs(s.x - x) + Math.abs(s.z - z); if (d < bd) { bd = d; best = s; } }
   const h = best ? best.h : SEAT_H;
   // a table in front: a blocker between ~0.6 and 0.9 high, 0.3-0.75m ahead of the hips
-  let table = 0;
+  const lift = best && FLOOR.at ? Math.min(0.05, Math.max(0, FLOOR.at(x, z) - (room.floorAt ? room.floorAt(x, z) || 0 : 0))) : 0;      // (what they stand on is the carpet you see, which is a bit over the floor the seats are measured from: without this everybody sat that much too high)
+  let table = 0, desk = best && best.desk || 0;
   const fx = Math.sin(yaw), fz = Math.cos(yaw);
-  for (const d of [0.35, 0.5, 0.65]) { const px = x + fx * d, pz = z + fz * d;
-    for (const b of nearBlockers(room, px, pz)) if (b.y1 > 0.6 && b.y1 < 0.92 && px > b.x0 && px < b.x1 && pz > b.z0 && pz < b.z1 && Math.abs(b.x1 - b.x0) < 4 && Math.abs(b.z1 - b.z0) < 4) { table = Math.max(table, b.y1); }
-    if (table) break; }
+  const topAt = (d) => { const px = x + fx * d, pz = z + fz * d; let y = 0; for (const b of nearBlockers(room, px, pz)) if (b.y1 > 0.6 && b.y1 < 0.92 && px > b.x0 && px < b.x1 && pz > b.z0 && pz < b.z1 && Math.abs(b.x1 - b.x0) < 4 && Math.abs(b.z1 - b.z0) < 4) y = Math.max(y, b.y1); return y; };
+  for (const d of [0.35, 0.5, 0.65]) { table = topAt(d); if (table) { if (!desk) for (desk = d; desk > 0.12 && topAt(desk - 0.02); desk -= 0.02); break; } }
   // how far in front of the hips the seat's front edge is (the seat's own furniture, from the level's blockers): the knees
   // go past it, so the lower legs hang down in front of the seat instead of inside it
   let front = 0;
   if (best) for (let d = 0.02; d < 0.8; d += 0.02) { const px = x + fx * d, pz = z + fz * d; let inside = false;
     for (const b of nearBlockers(room, px, pz)) if (px > b.x0 && px < b.x1 && pz > b.z0 && pz < b.z1 && (b.y1 == null || (b.y1 > h - 0.2 && b.y1 < h + 0.9))) { inside = true; break; }
     if (!inside) { front = d; break; } }
-  return { h, table, seat: best, front: best && (best.edge || best.lip || best.front) || front, edge: best && best.edge || 0, lip: best && best.lip || 0, rung: best && best.rung || null };
+  return { h, table, desk, lift, seat: best, front: best && (best.edge || best.lip || best.front) || front, edge: best && best.edge || 0, lip: best && best.lip || 0, rung: best && best.rung || null };
 }
 
 // EACH PERSON'S OWN SHAPE, SAT: how far their bottom, and the underside of their thigh 6, 10, 14, 18, 22 and 26 cm along it, are below the hip joint (metres), measured once off
-// each model's own skin sat down (not guessed: their joints say nothing about how deep they are). A dress counts as what's in it: the cloth itself lies on the seat (seatCloth). Anyone not here: by their height
-const SHAPE = { tommy: [0.137, 0.135, 0.121, 0.093, 0.089, 0.085, 0.082], charli: [0.126, 0.124, 0.115, 0.1, 0.092, 0.085, 0.08], karen: [0.126, 0.124, 0.112, 0.098, 0.088, 0.08, 0.075], paul: [0.137, 0.13, 0.127, 0.121, 0.1, 0.095, 0.09], lisa: [0.135, 0.132, 0.122, 0.11, 0.1, 0.095, 0.09], michael: [0.16, 0.158, 0.15, 0.141, 0.118, 0.113, 0.105], sophie: [0.13, 0.128, 0.115, 0.106, 0.1, 0.088, 0.08], jimmy: [0.143, 0.137, 0.116, 0.109, 0.09, 0.09, 0.085], joan: [0.13, 0.128, 0.115, 0.105, 0.095, 0.088, 0.08] };
+// each model's own skin sat down (not guessed: their joints say nothing about how deep they are). And how far their front comes ahead of the hip joint at a table's height (they're never slid into the table), and how much nearer the floor their toes get for each radian their foot's pitched down (heels hardly at all). A dress counts as what's in it: the cloth itself lies on the seat (seatCloth). Anyone not here: by their height
+const SHAPE = { tommy: [0.137, 0.135, 0.121, 0.093, 0.089, 0.085, 0.082, 0.16, 0.127], charli: [0.126, 0.124, 0.115, 0.1, 0.092, 0.085, 0.08, 0.145, 0.11], karen: [0.126, 0.124, 0.112, 0.098, 0.088, 0.08, 0.075, 0.155, 0.095], paul: [0.137, 0.13, 0.127, 0.121, 0.1, 0.095, 0.09, 0.185, 0.123], lisa: [0.135, 0.132, 0.122, 0.11, 0.1, 0.095, 0.09, 0.18, 0.15], michael: [0.16, 0.158, 0.15, 0.141, 0.118, 0.113, 0.105, 0.21, 0.125], sophie: [0.13, 0.128, 0.115, 0.106, 0.1, 0.088, 0.08, 0.125, 0.055], jimmy: [0.143, 0.137, 0.116, 0.109, 0.09, 0.09, 0.085, 0.17, 0.11], joan: [0.13, 0.128, 0.115, 0.105, 0.095, 0.088, 0.08, 0.17, 0.075] };
 const PLAIN = [0.103, 0.1, 0.088, 0.073, 0.063, 0.058, 0.053];      // (the neighbours: slighter under the hip than the family's scans, measured the same way sat at the clubhouse)
 const shapeOf = (c) => SHAPE[c.id] || (c._shape || (c._shape = PLAIN.map(v => v * (0.5 * c.rag.height / 1.68 + 0.5 * (c.rag.parts.uLegL.def.t || 0.078) / 0.078))));
 
 // HOW SOMEBODY SITS ON THIS SEAT, worked out once when they sit down (and kept till they sit on another): their bottom and the backs of their thighs resting on it (a little way into it, further
 // into a sofa or a bed), their knees out past its front and their feet on the floor. On a high seat that means the thighs sloping down, sitting further forward, or their heels coming up; whichever
 // of those bends them out of an ordinary seat least. It tries them all and keeps the best. (Feet used to hang well clear of the floor off anything over an ordinary chair's height)
-const TIP = 0.04;
+const TIP = 0.04;      // (radians toes down that nobody'd notice)
 function howToSit(c, info, W) {
   const r = c.rag, P = r.parts, ul = P.uLegL.def, ll = P.lLegL.def, k = r.height / 1.68, L = ul.a.distanceTo(ul.b), shin = ll.a.distanceTo(ll.b), S = shapeOf(c), H = info.h, F = info.front || 0.22, G = info.rung || (H > 0.7 ? RAIL : null), sole = ll.b.y;      // (G: a bar stool's rail. The neighbours' seats don't say, and it's always about there)
-  const soft = info.lip ? 0.045 : info.edge ? 0.03 : 0.02, lipSoft = info.lip ? 0.035 : 0.015, K = shin + sole, past = (info.edge || info.lip ? 0.07 : 0.06) * k, base = (info.table ? -0.045 : -0.1) * k;
-  Object.assign(W, { r, k, L, S, h: H, front: info.front, table: info.table, lip: info.lip, edge: info.edge, rung: info.rung, F, soft, sy: -1, sz: 0.06, tip: 0, dangle: false, fy: null });
+  const bed = info.lip && H > 0.57, ball = S[8] || 0.105 * k, heel = bed ? 0.38 : 0.28, soft = info.lip ? 0.042 : info.edge ? 0.027 : G ? 0.017 : 0.022, lipSoft = info.lip ? (bed ? 0.068 : 0.053) : 0.035, K = shin + sole + (info.lift || 0) + FLOOR.up, past = (info.edge || info.lip ? 0.07 : 0.06) * k, base = (info.table ? -0.045 : -0.1) * k;
+  // (as far forward as they'll go: still properly on it, not perched on its edge, and not into the table)
+  const most = Math.min(F - 0.09, info.desk ? info.desk - (S[7] || 0.17 * k) - 0.01 : 1);
+  Object.assign(W, { r, k, L, S, h: H, front: info.front, table: info.table, desk: info.desk, lift: info.lift || 0, lip: info.lip, edge: info.edge, rung: info.rung, F, soft, sy: -1, sz: 0.06, tip: 0, dangle: false, fy: null });
   // (a car's seat: down near the floor, their feet out in front of them: dream/riders.js says where all that goes)
   if (!info.front && !info.seat && H < 0.43) { W.a = 0.05; W.z = -0.1 * k; W.hip = H + (ul.t || 0.078 * k) * 1.02 + 0.015 * L - 0.017; const y = (W.hip - 0.05 * L - 0.055 * k) / shin; W.F = 0; if (y < 1) { W.sy = -y; W.sz = Math.sqrt(1 - y * y); } return W; }
   const thick = (d) => { const i = Math.min(4.999, Math.max(0, d / 0.04 - 1.5)), j = Math.floor(i); return S[1 + j] + (S[2 + j] - S[1 + j]) * (i - j); }; let best = Infinity;
-  for (let a = 0.05; a < 0.66; a += 0.03) { const co = Math.cos(a), si = Math.sin(a), ta = si / co, want = Math.max(base, F + past - L * co);
-    for (let z = want; z <= Math.max(want, F - 0.09) + 1e-6; z += 0.015) {
-      let hip = H + S[0] - soft; for (let d = 0.06; d < F - z && d < L * co; d += 0.03) hip = Math.max(hip, H + thick(d / co) / co + d * ta - soft - lipSoft);
-      const slid = (z - Math.max(base, F + past - L * 0.98)) / 0.09; let gap = hip - L * si - K, cost = 0.6 * (a / 0.35) ** 2 + (Math.max(0, a - 0.45) / 0.1) ** 2 + slid * slid + ((hip - H - S[0] + soft) / 0.02) ** 2;
-      // (a bar stool: their feet on its rail, by as near as their shins come to it)
-      if (G) { const dy = hip - L * si - G[0] - sole, dz = z + L * co - G[1] + 0.06 * k; gap = Math.hypot(dy, dz) - shin; cost += (gap / 0.02) ** 2; }
-      else { const up = Math.min(0.07 * k, Math.max(0, gap)), over = Math.max(0, gap - 0.07 * k); cost += 0.35 * (up / 0.03) ** 2 + 5 * over * over / (over * over + 0.0016); }
-      if (cost < best) { best = cost; W.a = a; W.z = z; W.hip = hip; W.gap = gap; } } }
-  // where the shins and feet go: straight down, or the shins sloping forward by as much as the knees are higher than that needs; their feet kept all but flat if they only just reach, or don't (TIP, radians toes down: any more and they all looked sat on tiptoe)
-  const g = W.gap; if (G) { const dy = W.hip - L * Math.sin(W.a) - G[0] - sole, dz = W.z + L * Math.cos(W.a) - G[1] + 0.06 * k, n = Math.hypot(dy, dz); W.sy = -dy / n; W.sz = -dz / n; W.tip = Math.max(0, Math.min(TIP, g / 0.14)); }
-  else if (g < 0) { W.sy = -(shin + g) / shin; W.sz = Math.sqrt(Math.max(0, 1 - W.sy * W.sy)); } else { W.tip = Math.min(TIP, Math.asin(Math.min(1, g / (0.16 * k)))); if (g > 0.08 * k) { W.sz = 0.12; W.dangle = true; } }
+  for (let a = 0.05; a < 0.72; a += 0.03) { const co = Math.cos(a), si = Math.sin(a), ta = si / co, want = Math.max(base, F + past - L * co);
+    for (let z = want; z <= Math.max(want, most) + 1e-6; z += 0.015) {
+      let hip = H + S[0] - soft; for (let e = Math.min(F - z, L * co), d = G ? 0.06 : Math.min(e, 0.06); G ? d < e : d <= e + 0.029; d += 0.03) hip = Math.max(hip, H + thick(d / co) / co + d * ta - soft - lipSoft);
+      const slid = (z - Math.max(base, F + past - L * 0.98)) / 0.09; let hook = 0, gap = hip - L * si - K, cost = 0.6 * (a / 0.35) ** 2 + (Math.max(0, a - 0.5) / 0.1) ** 2 + slid * slid + ((hip - H - S[0] + soft) / 0.02) ** 2;
+      // (a bar stool: their feet on its rail, the middle of the foot, or nearer the heel if that's what they can reach)
+      if (G) { const dy = hip - L * si - G[0] - sole, dz = z + L * co - G[1]; let b = Infinity; for (let o = -0.06; o < 0.035; o += 0.03) { const g = Math.hypot(dy, dz - o * k) - shin, q = (g / 0.015) ** 2 + (o + 0.06) * 9; if (q < b) { b = q; gap = g; hook = o; } } cost += b; }
+      else { const need = Math.max(0, gap) / ball; cost += (need / 0.13) ** 2 + (Math.max(0, need - heel) / 0.03) ** 2; }
+      if (cost < best) { best = cost; W.a = a; W.z = z; W.hip = hip; W.gap = gap; W.hook = hook; } } }
+  // where the shins and feet go: straight down, or the shins sloping forward by as much as the knees are higher than that needs, their feet flat on the floor
+  const g = W.gap; if (G) { const dy = W.hip - L * Math.sin(W.a) - G[0] - sole, dz = W.z + L * Math.cos(W.a) - G[1] - W.hook * k, n = Math.hypot(dy, dz); W.sy = -dy / n; W.sz = -dz / n; W.tip = Math.max(0, Math.min(TIP, g / 0.14)); }
+  else if (g < 0) { W.sy = -(shin + g) / shin; W.sz = Math.sqrt(Math.max(0, 1 - W.sy * W.sy)); } else if (g > ball * TIP) {
+    // (they still can't quite: their feet drawn back under their knees on the balls of them, heels up, as anybody does on a chair that's a bit too high. Never back into the front of the seat)
+    const t = Math.min(0.2, g * 7, Math.max(0, W.z + L * Math.cos(W.a) - F - past * 0.8) / shin); W.sy = -Math.cos(t); W.sz = -Math.sin(t); W.tip = Math.min(heel + 0.08, (g + shin * (1 - W.sy * W.sy) / 2) / ball); if (g > 0.08 * k) { W.sy = -1; W.sz = 0.12; W.tip = TIP; W.dangle = true; } }
+  else W.tip = g / ball;
   return W;
 }
 
 // the legs (and hips) for sitting on a seat: returns the bob (hip height) and how far back the hips sit
 export function sitLegs(c, info, t) {
   const r = c.rag, P = r.parts, kid = c.rp && c.rp.kind === 'kid', W0 = c._sit || (c._sit = {});
-  const W = W0.r === r && W0.h === info.h && W0.front === info.front && W0.table === info.table && W0.lip === info.lip && W0.edge === info.edge && W0.rung === info.rung ? W0 : howToSit(c, info, W0), si = Math.sin(W.a), co = Math.cos(W.a), out = 0.07;
+  const W = W0.r === r && W0.h === info.h && W0.front === info.front && W0.table === info.table && W0.desk === info.desk && W0.lift === info.lift && W0.lip === info.lip && W0.edge === info.edge && W0.rung === info.rung ? W0 : howToSit(c, info, W0), si = Math.sin(W.a), co = Math.cos(W.a), out = 0.07;
   r.aim('uLegL', out, -si, co); r.aim('uLegR', -out, -si, co); const sz = W.sz + (kid && W.dangle ? Math.sin(t * 3.1 + (c.idPhase || 0)) * 0.22 : 0);      // (a kid's legs swing)
   r.aim('lLegL', 0.02, W.sy, sz); r.aim('lLegR', -0.02, W.sy, sz * (kid ? 0.9 : 1)); r.pose.pelvis.identity();
   // (what their clothes lie on, and hang down in front of: seatCloth. It stays where it is for a moment when they get up)
-  const T = r.seatOn || (r.seatOn = { x: 0, z: 0, s: 0, c: 1, top: 0, front: 0, bob: 0, on: 0 }), bob = W.hip - P.uLegL.def.a.y - FLOOR.up; T.x = r.root.x; T.z = r.root.z; T.s = Math.sin(r.yaw); T.c = Math.cos(r.yaw); T.top = W.h; T.front = W.F + 0.035; T.bob = bob; T.on = W.F ? 120 : 0;
+  const T = r.seatOn || (r.seatOn = { x: 0, z: 0, s: 0, c: 1, top: 0, front: 0, bob: 0, on: 0 }), bob = W.hip - P.uLegL.def.a.y - FLOOR.up - W.lift; T.x = r.root.x; T.z = r.root.z; T.s = Math.sin(r.yaw); T.c = Math.cos(r.yaw); T.top = W.h; T.front = W.F + 0.035; T.bob = bob; T.on = W.F ? 120 : 0;
   return { bob, back: W.z - (P.pelvis.def.center.z || 0) };
 }
 // THE FEET OF SOMEBODY SAT DOWN, flat on the floor (or a stool's rail) whichever way the shin leans, turned at the ankle, eased from however they were when they sat (gait.js relax: once a frame; the
