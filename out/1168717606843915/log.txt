@@ -1,3 +1,0 @@
-AS2 34s kind 1 h0.483 (1.83, -6.31) yaw 1.57 | lisa bob -0.277 shift -0.046 | joan bob -0.179 shift 0.003 | charli bob -0.242 shift -0.045 | karen bob -0.235 shift -0.046 | paul bob -0.207 shift -0.046 | michael bob -0.209 shift -0.049 | sophie bob -0.213 shift -0.028 | jimmy bob -0.257 shift -0.050
-AS2 46s kind 7 h0.505 (1.74, 1.90) yaw 1.57 | lisa bob -0.255 shift -0.071 | joan bob -0.142 shift 0.074 | charli bob -0.220 shift -0.041 | karen bob -0.210 shift -0.034 | paul bob -0.182 shift 0.016 | michael bob -0.185 shift -0.014 | sophie bob -0.182 shift 0.076 | jimmy bob -0.235 shift -0.037
-AS2 46s PROBLEMS 2 warning sharper: strips could not be checked

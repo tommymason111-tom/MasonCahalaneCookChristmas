@@ -1,2 +1,5 @@
 ui4-no 11s in tewkesfling
 ui4-no 14s SAYS sharper: strips could not be checked
+ui4-no 18s fling:pop:toast:hold:hint 
+ui4-no 19s   390x844 hud-obj hud-board hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint
+ui4-no 31s   375x667 hud-obj hud-board hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint
