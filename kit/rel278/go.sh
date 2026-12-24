@@ -1,0 +1,96 @@
+#!/bin/bash
+# release checks on the laid-out test page: two that don't draw at a time (crew.sh does the queueing)
+S=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad; Q=$S/site/quest; O=$S/rel278; M=../mt
+N=0; export FIRST=1
+r() { local out=$1 dev=$2 kind=$3; shift 3; N=$((N + 1)); local lk=$((N % 3 + 1)); ( [ -n "$THR" ] && export THR; TO=${TO:-400} DEV=$dev LK=$lk bash $S/far/far.sh $kind $Q "$@" > $O/$out.txt 2>&1; echo "exit $?" >> $O/$out.txt ) & }
+THR=1 r strips quest nodraw $M/t_strips.js STRIPS
+THR=1 r quick quest nodraw $M/t_quick.js QUICK tommy:sandybay:roam
+THR=1 r chase quest nodraw $M/t_chase.js CHASE
+r rss iphone nodraw t_rss.js RSS
+r who pc nodraw t_dream_who.js WHO
+r merge3 pc nodraw $M/t_merge3.js M3 1 tommy:sandybay:roam
+r barrier pc nodraw $M/t_barrier.js BAR
+r story pc nodraw t_story.js STORY quick
+r jumph iphone nodraw t_jump.js JH phone tewkes hangry
+r dpool iphone nodraw t_dk_pool.js POOL
+r smokt iphone nodraw t_smoke.js SMT tewkes hangry
+r ride pc draw t_ridedraw.js RIDE
+r storyvr quest nodraw t_story_vr.js STORYVR
+r smoks iphone nodraw t_smoke.js SMS sandybay roam
+r smokq quest nodraw t_smoke.js SMQ sandybay hangry
+r swing pc draw t_swing.js SWR rel joan,paul,jimmy
+t() { local n=$1; shift; ( bash $S/far/far.sh nodraw $Q "$@" > $O/$n.txt 2>&1; echo "exit $?" >> $O/$n.txt ) & }
+TO=400 DEV=iphone t block /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/tr_block.js IBLOCK
+TO=400 DEV=pc t heli /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/tr_heli.js HELI
+TO=400 DEV=pc t van /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/tr_van.js VAN
+TO=330 DEV=pc t wreck /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/tr_wreck.js wreck
+TO=400 DEV=quest t troublevr /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/tr_xr.js XR
+TO=330 DEV=pc t over /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/crw_over.js over sandybay
+TO=330 DEV=quest t crashvr /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/crw_xr.js xrS sandybay
+SX=/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad TO=400 DEV=quest t npcvr /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/t_npc_vr.js npcvrb sandybay
+TO=330 DEV=iphone t npcph /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/t_npc_phone.js npcph sandybay hettie
+TO=330 DEV=quest t barvr /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/t_dk_barvr.js VRB sunrise,gandt,shirley 0
+TO=400 DEV=iphone t barph /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/t_dk_barph.js PH
+TO=400 DEV=iphone t pooltable /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/t_clubtap.js clubtap
+TO=600 DEV=quest t radarvr /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/t_radar_vr.js nx_vr sandybay 0
+TO=330 DEV=quest t fightvr /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/t_ff_vr.js VRS sandybay
+TO=330 DEV=iphone t fightph /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/t_ff_ten.js TENS sandybay roam 10
+TO=330 DEV=quest t chatvr /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/t_ch_vr.js chvr sandybay
+TO=330 DEV=iphone t chatph /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/t_ch_page.js chpagei sandybay ryan
+TO=330 DEV=quest t beervr /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/t_tip_vr.js TIPVS sandybay 0
+TO=420 DEV=iphone t beerph /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/t_tip_flat.js TIPPH tewkes - flat
+TO=300 DEV=pc t spin /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/t_gp_spin.js spin
+TO=320 DEV=iphone t gunsph /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/t_gg_page.js PAGE -
+TO=320 DEV=quest t gunsvr /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/t_gg_vr.js VRREST - wheel,ring,carwheel
+# the police's first and second going, everything eaten (as I ran them by hand for 2.76.0)
+TO=330 DEV=iphone t eatiphone $S/thg/t_food_eat.js EATiphone sandybay
+TO=330 DEV=pc t eatpc $S/thg/t_food_eat.js EATpc tewkes
+# the surprises, and hands with all of them loaded
+TO=260 DEV=quest t xgrabS $S/thg/t_xgrab.js XG sandybay
+TO=260 DEV=quest t xgrabT $S/thg/t_xgrab.js XG tewkes
+TO=330 DEV=pc t xcase $S/thg/t_xb_case.js XC sandybay 0
+TO=400 DEV=quest t xcasevr $S/thg/t_xb_vr.js XV tewkes 0
+TO=400 DEV=iphone t xtap $S/thg/t_xb_tap.js XTAP tewkes 0
+TO=400 DEV=pc t xwood $S/thg/t_wl_wood.js XW sandybay 0
+TO=400 DEV=quest t xwoodvr $S/thg/t_wl_woodvr.js XWV sandybay 0
+TO=330 DEV=iphone t xglobe $S/thg/t_wl_globe.js XGL tewkes 0
+TO=400 DEV=iphone t xparty $S/thg/t_xtall.js XT sandybay party,telly
+TO=400 DEV=quest t xtellyvr $S/thg/t_xtvr.js XTV tewkes 0
+TO=330 DEV=iphone t xsugar $S/thg/t_food_sugar.js XS sandybay
+TO=600 DEV=quest t xsugarvr $S/thg/t_food_vr.js XSV tewkes
+TO=400 DEV=quest t xscanvr $S/thg/t_bp_vr.js XBV - scan,wrap sandybay
+TO=400 DEV=iphone t xscanph $S/thg/t_bp_tap.js XBT tewkes 0
+TO=400 DEV=pc t xshiny $S/thg/t_xf.js XFS shiny sandybay 0
+TO=400 DEV=iphone t xshinyph $S/thg/t_xf.js XFT shiny tewkes 0
+TO=400 DEV=pc t xdig $S/thg/t_xf.js XFD dig tewkes 0
+TO=400 DEV=quest t xmopvr $S/thg/t_xfl_vr.js XFV sandybay 0
+TO=400 DEV=quest t xparkvr $S/thg/t_xpk_vr.js XPV
+TO=400 DEV=iphone t xparkph $S/thg/t_xpk_phone.js XPP roam
+TO=400 DEV=pc t xparkpool $S/thg/t_xpk_pool.js XPO stars,pool sandybay
+TO=400 DEV=pc t xride $S/thg/t_xpk_ride.js XPR 0
+TO=330 DEV=quest t xhuman $S/thg/t_human.js HUM
+# new in 2.78.0: the pint, the darts, the tellies, the mince pie, the cheats' new home, Paul's car
+TO=400 DEV=quest t pintvr $S/thg/t_dk_pintvr.js PV - 1
+TO=400 DEV=iphone t pintph $S/thg/t_dk_pintph.js Piphone -5.3
+TO=300 DEV=quest t dartsvr $S/thg/t_ct_dvr.js CTV1
+TO=300 DEV=iphone t dartsph $S/thg/t_ct_darts.js CTD2
+TO=300 DEV=quest t clubtvvr $S/thg/t_ct_telly.js CTT3 vr
+TO=300 DEV=iphone t clubtvph $S/thg/t_ct_telly.js CTT2
+TO=560 DEV=quest t morevr $S/thg/t_dk_morevr.js mvr - 1
+TO=560 DEV=iphone t moreph $S/thg/t_dk_moreph.js mph
+TO=300 DEV=quest t chairsvr $S/thg/t_ct_chairs.js CTC2 vr
+TO=300 DEV=iphone t chairsph $S/thg/t_ct_chairs.js CTC3
+TO=450 DEV=quest t poolvr $S/thg/t_poolvr.js poolvrn 0
+TO=450 DEV=iphone t poolph $S/thg/t_poolph.js poolph 1
+TO=600 DEV=iphone t pieph $S/thg/t_food_pie.js ypie sandybay
+TO=600 DEV=pc t piemix $S/thg/t_food_mix.js ymix sandybay
+TO=600 DEV=quest t pievr $S/thg/t_food_vr.js PVS sandybay
+TO=500 DEV=quest t cheatvr $S/thg/t_xtvr.js xv sandybay 1 cheats,pick
+TO=500 DEV=iphone t cheatph $S/thg/t_xtall.js xc tewkes telly,cheats roam
+TO=400 DEV=pc t bmws $S/thg/t_bmw_crash.js crash sandybay
+TO=400 DEV=pc t bmwt $S/thg/t_bmw_crash.js crasht tewkes
+for d in iphone quest; do
+TO=700 DEV=$d t mix0$d $S/thg/t_jc_clash.js mix0$d sandybay mix:party+fight,mix:selfie+beach,mix:sugar+party+moon+steal,mid:telly
+TO=700 DEV=$d t mix1$d $S/thg/t_jc_clash.js mix1$d tewkes mix:party+wood,mix:beer+beach,mix:sit+beach,mid:selfie
+done
+wait; echo done > $O/all.txt
