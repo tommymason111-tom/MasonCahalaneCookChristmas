@@ -1,0 +1,23 @@
+RUNT 8s fight object true
+RUNT 14s before lisa 13.4, joan 11.8, charli 2.5, karen 6.8, paul 2.2, michael 3.7, sophie 12.7, jimmy 15.4
+RUNT 14s tosses [[6.3,"1+0.35",null,0],[7.8,"1+0.35+1+0.35",null,0],[9.3,"1+0.35+1+0.35+1+0.35",null,0],[10.7,"","on",0]]
+RUNT 14s who paul,sophie,lisa
+RUNT 14s len 39.38902768412521
+RUNT 14s took 56.16666666666546
+RUNT 14s phases {"on":38.9,"end":3,"tidy":14.2,"null":0}
+RUNT 14s st {"paul":{"arm":111,"reach":144,"hide":293,"throw":559,"go":61,"done":91},"sophie":{"go":395,"arm":60,"reach":112,"hide":247,"throw":355,"done":90},"lisa":{"go":361,"arm":73,"reach":128,"hide":246,"throw":360,"done":91}}
+RUNT 14s spots paul -2.5,-6.6 hide0 | sophie -4.2,-5.7 hide0 | lisa -1.1,-7.3 hide0 | paul -3.1,-5.9 hide0 | lisa -5.7,-5.9 hide0 | sophie -0.2,-1.1 hide0 | paul -2.3,-6.4 hide0 | lisa -1.2,-1.6 hide0
+RUNT 14s throws 24
+RUNT 14s result Top shot: Paul, 7 hits. Paul got you 6 times!
+RUNT 14s maxLoose 6
+RUNT 14s avg 0.080
+RUNT 14s max 16.6 on,go,go,go
+RUNT 14s nanTarget false
+RUNT 14s says paul: FOOD FIGHT! | karen: Mind the CURTAINS! | joan: sigh | charli: hit | karen: Who is going to clean this up? Me. ME, that's who. | paul: Incoming! | joan: Ooh, I haven't laughed like this in years! | lisa: teddyNo | paul: Don't waste it! That's good food, that. | lisa: Oi! Who threw that? | jimmy: chatter | michael: chatter | paul: Don't waste it! That's good food, that. | paul: Mmm. Still warm. | michael: bigDog | paul: Don't waste it! That's good food, that. | karen: That'll stain. That WILL stain. | lisa: Heads up! | charli: chatter | paul: Right, stop. That's about £4 of food on that floor. | joan: chatter | karen: Nobody move. NOBODY. Cloth. | lisa: teddyKiss | joan: lovely | karen: That's better. Now, who wants pudding? On a PLATE.
+RUNT 14s log 12.8 paul>me | 17.4 paul>lisa | 20.6 paul>me | 21.3 lisa>me | 22 sophie>me | 23.8 paul>me | 24.3 lisa>me | 25.8 sophie>me | 27.3 lisa>sophie | 29 paul>lisa | 29.9 sophie>lisa | 32 lisa>paul | 32.7 paul>me | 33.2 sophie>me | 36.6 paul>me | 37 sophie>me | 38.4 lisa>sophie | 40.5 sophie>paul | 41.4 lisa>paul | 43 paul>me | 45.3 lisa>paul | 47 paul>me | 48.2 lisa>paul | 49 sophie>me
+RUNT 14s score [["paul",{"n":7,"on":{"me":6,"lisa":1}}],["lisa",{"n":3,"on":{"me":2,"sophie":1}}],["sophie",{"n":6,"on":{"paul":5,"lisa":1}}]]
+RUNT 14s after [{"id":"lisa","state":"walk","active":true,"stay":false,"seated":false,"face":null,"crouch":0,"stoop":0,"habit":null,"life":"wander","pri":2,"startle":false,"habT":false,"mode":"anim","up":0},{"id":"joan","state":"idle","active":true,"stay":false,"seated":true,"face":1.5707963267948966,"crouch":0,"habit":null,"life":"sit","pri":0,"startle":false,"habT":false,"mode":"anim","up":0},{"id":"charli","state":"idle","active":true,"stay":false,"seated":false,"face":null,"crouch":0,"habit":null,"life":"chat","pri":2,"startle":false,"habT":false,"mode":"anim","up":0},{"id":"karen","state":"idle","active":true,"stay":false,"seated":false,"face":null,"crouch":0,"habit":null,"life":"none","pri":0,"startle":false,"habT":false,"mode":"anim","up":0},{"id":"paul","state":"idle","active":true,"stay":false,"seated":false,"face":null,"crouch":0,"habit":"thumbUp","life":"follow","pri":1,"startle":false,"habT":false,"mode":"anim","up":0},{"id":"michael","state":"walk","active":true,"stay":false,"seated":false,"face":null,"crouch":0,"habit":null,"life":"getStick","pri":2,"startle":false,"habT":false,"mode":"anim","up":0},{"id":"sophie","state":"idle","active":true,"stay":false,"seated":false,"face":-0.13528402884325277,"crouch":0,"habit":null,"life":"wander","pri":2,"startle":false,"habT":false,"mode":"anim","up":0},{"id":"jimmy","state":"idle","active":true,"stay":false,"seated":true,"face":-1.5707963267948966,"crouch":0,"habit":null,"life":"sit","pri":0,"startle":false,"habT":false,"mode":"anim","up":0}]
+RUNT 14s air 0
+RUNT 14s items 29
+RUNT 14s cool 126.36741671616099
+RUNT 14s no errors
