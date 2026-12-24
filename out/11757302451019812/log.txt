@@ -15,3 +15,17 @@ mpd 104s till before {"do":"💷 OPEN THE TILL","at":"542,550,196,52","act":"","
 mpd 104s till after {"do":"💷 OPEN THE TILL","at":"542,550,196,52","act":"","at2":"","made":"Latte","booze":false,"full":0.57,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 16
 mpd 106s till2 before {"do":"💷 OPEN THE TILL","at":"542,550,196,52","act":"","at2":"","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
 mpd 106s till2 after {"do":"💷 OPEN THE TILL","at":"542,550,196,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 10
+mpd 108s wash before {"do":"🫧 OPEN THE GLASSWASHER","at":"494,550,292,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+mpd 108s wash after {"do":"🫧 SHUT IT: WASH THEM","at":"512,550,256,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 40
+mpd 110s wash2 before {"do":"🫧 SHUT IT: WASH THEM","at":"512,550,256,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+mpd 114s wash2 after {"do":"🫧 OPEN THE GLASSWASHER","at":"494,550,292,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 66
+mpd 115s blender before {"do":"🌀 WHIZZ THE BLENDER","at":"515,550,250,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+mpd 115s blender after {"do":"🌀 WHIZZ THE BLENDER","at":"515,550,250,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 6
+mpd 117s towel before {"do":"🧽 WIPE THE BAR","at":"543,550,193,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+mpd 129s towel after {"do":"🧽 WIPE THE BAR","at":"543,550,193,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 11
+mpd 131s bell before {"do":"🔔 RING THE BELL","at":"542,550,196,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+mpd 131s bell after {"do":"🔔 RING THE BELL","at":"542,550,196,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 12
+mpd 134s handles {"arms":[32,32],"near":true}
+mpd 136s away and back [["here",true,49],"here",true,49,"🥃 ADD GIN"]
+mpd 136s PROBLEMS 2 warning sharper: strips could not be checked
+   soda: White rum and cola
