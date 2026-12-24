@@ -1,0 +1,7 @@
+TT 31s in
+TT 34s extras 1
+TT 34s == touch
+TT 34s {"mop":[[-1.555,0.134,-6.64],[-1.555,0.011,-6.64]],"live":true}
+TT 44s "Error: page.evaluate: TypeError: Cannot read properties of null (reading 'matrixWorld')\n    at Sprite.raycast (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:32483:43)\n    at interse"
+TT 44s [7.005882173947981,-5.723252881219098]
+TT 45s PROBLEMS 1 error THREE.Sprite: "Raycaster.camera" needs to be set in order to raycast against sprites.

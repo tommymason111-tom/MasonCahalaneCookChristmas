@@ -1,0 +1,2 @@
+PICSOWN 3s CON THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
+PICSOWN 59s {"ms":30036,"phase":"on","holding":"pistol","driving":false,"at":[20.4,1.2,51.4],"lying":30,"geos":[290,398]}
