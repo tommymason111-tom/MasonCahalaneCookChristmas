@@ -1,2 +1,6 @@
 cl-iphone-sc 22s SAYS sharper: strips could not be checked
 cl-iphone-sc 28s in; surprises globe statues scooter plug
+cl-iphone-sc 383s == scooter {"bad":["no scooter"]}
+cl-iphone-sc 383s    !! no scooter
+cl-iphone-sc 383s PROBLEMS 2 warning sharper: strips could not be checked
+   scooter: no scooter
