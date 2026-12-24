@@ -1,0 +1,52 @@
+qv5 57s 
+stage 9 xr true
+quit called: at putAt (js/xmas/main.js?v=f70e990f28:1109:43) < at W.place (js/xmas/main.js?v=f70e990f28:1106:128) < at frame (js/xmas/main.js?v=f70e990f28:919:24) < at Object.sim (js/xmas/main.js?v=f70e990f28:385:359)
+runs 14 | pictures with a knock: n 39 middle 13.2 95% 24.3 most 30.0 | the rest: n 1081 middle 9.3 95% 16.0 most 38.9
+{"sign clank":{"n":1,"most":2,"first":2,"at":" stage 9 recs 1"},"snap timber":{"n":5,"most":5.699999999720603,"first":5.7,"at":"27 bits 177 tris stage 9 recs 2"},"snap clank":{"n":11,"most":9.299999999813735,"first":1,"at":"128 bits 1780 tris stage 9 recs 13"},"snap brick":{"n":8,"most":5.399999999906868,"first":5.4,"at":"2 bits 232 tris stage 9 recs 10"}}
+slow ones []
+sign | 17 | 10 | O.update 1, update 1, slide 2, D.update 6, park.update 1, O.ask 1, knock 3, meet 3, O.club 1, O.gives 1
+snap | 16 | 10 | D.update 7, knock 6, meet 6, O.snap 6
+snap | 10 | 6 | D.update 3, knock 2, meet 2, O.snap 1
+snap | 12 | 6 | D.update 2, knock 2, meet 2, O.snap 1
+snap | 12 | 7 | D.update 3, park.update 1, knock 2, meet 2
+snap | 11 | 6 | D.update 2
+snap | 15 | 8 | O.update 1, update 1, D.update 5, park.look 1, park.update 1, O.ask 1, knock 2, meet 2, O.club 2, O.gives 2
+snap | 13 | 8 | O.update 2, update 2, D.update 5, park.look 1, park.update 1, O.ask 2, O.club 2, O.gives 2
+snap | 14 | 8 | O.update 1, update 2, D.update 4, park.look 1, park.update 1, O.ask 1, meet 1, O.club 2, O.gives 2
+snap | 22 | 15 | O.update 2, update 2, slide 8, D.update 11, park.look 2, park.update 2, O.ask 2, thump 1, knock 8, meet 8, O.club 3, O.gives 3, O.snap 5
+snap | 18 | 12 | O.update 3, update 3, D.update 8, park.look 1, park.update 1, O.ask 2, knock 4, meet 4, O.club 2, O.gives 2, O.snap 4
+snap | 16 | 10 | update 1, D.update 6, park.look 1, park.update 1, knock 4, meet 4, O.draw 1, O.snap 4
+snap | 24 | 17 | O.update 2, update 2, D.update 13, park.look 1, park.update 1, knock 10, meet 10, O.draw 2, O.snap 9
+snap | 18 | 8 | D.update 5, park.look 1, park.update 1, knock 3, meet 3, O.snap 2
+snap | 12 | 7 | D.update 4
+snap | 14 | 7 | update 2, slide 2, D.update 4, park.update 1, knock 2, meet 2, O.snap 2
+snap | 9 | 5 | D.update 2, knock 2, meet 2, O.snap 2
+snap | 13 | 9 | D.update 6, knock 5, meet 6, O.snap 5
+snap | 13 | 8 | update 2, D.update 6, knock 2, meet 2, O.snap 2
+snap | 14 | 10 | update 1, slide 2, D.update 4, park.look 1, park.update 1, knock 2, meet 2, O.draw 1, O.snap 2
+snap | 14 | 9 | D.update 5, knock 3, meet 4, O.snap 3
+snap | 17 | 11 | O.update 1, update 2, D.update 7, knock 5, meet 5, O.draw 1, O.snap 4
+snap | 11 | 6 | D.update 3, knock 2, meet 2, O.snap 1
+snap | 10 | 6 | D.update 3
+snap | 9 | 5 | slide 1, D.update 2, knock 1, meet 1, O.snap 1
+new shaders: park: clubhouse glass/park: terrace windows+park: door glass/park: terrace windows ; park: pool signs/park: signs+park: sales signs/park: signs+park: reception signs/park: signs ; park: pool water/park: pool water ; clubhouse: room, near/clubhouse+clubhouse: room, far/clubhouse+clubhouse: bar, near/clubhouse ; clubhouse: under, near/clubhouse: in the polish ; where the dart's going/MeshBasicMaterial+Mesh/MeshBasicMaterial ; clubhouse: light switches/MeshBasicMaterial ; SkinnedMesh/MeshLambertMaterial ; Mesh/MeshBasicMaterial ; Mesh/ShaderMaterial ; whirlpool/MeshBasicMaterial ; Mesh/MeshBasicMaterial ; parked cars: insides/things ; parked cars: glass/things: glass ; SkinnedMesh/MeshLambertMaterial
+1 2 no knock at -237,49 {park.update 1} ms 12 own 6 drawing 5 textures 0 shapes 0 shaders clubhouse177 50,51,highp,srgb,false,,=clubhouse: room, near/Mesh/clubhouse+clubhouse: room, far/Mesh/clubhouse+clubhouse: bar, near/Mesh/clubhouse : Mesh/MeshPhongMaterial
+1 4 no knock at -237,50 {D.update 2} ms 13 own 6 drawing 6 textures 0 shapes 0 shaders clubhouse: in the polish178 50,51,UNDER,1,highp,srgb=clubhouse: under, near/Mesh/clubhouse: in the polish : Mesh/MeshPhongMaterial
+1 16 knocked, nothing broke at -236,55 {D.update 8, park.look 1, park.update 1, wake 2, thump 4, knock 6, meet 7} ms 30 own 14 drawing 16 textures 0 shapes 2 shaders 179 depth,highp,srgb-linear,= : 
+1 17 no knock at -236,55 {O.update 2, update 9, D.update 10, O.ask 2, O.seek 2, dents.dent 5} ms 30 own 15 drawing 15 textures 2 shapes 3 shaders  : 
+1 26 knocked, nothing broke at -235,57 {update 2, D.update 3, meet 1} ms 18 own 11 drawing 7 textures 0 shapes -1 shaders 180 52,53,highp,srgb,false,,=Mesh/Mesh/ShaderMaterial : Mesh/MeshBasicMaterial ; Mesh/MeshLambertMaterial
+1 32 no knock at -235,57 {D.update 1} ms 10 own 5 drawing 5 textures 0 shapes -1 shaders 181 basic,highp,srgb,false,,=,182 basic,highp,srgb,false,,=,things183 lambert,highp,srgb,false= : 
+1 52 no knock at -235,58 {other 1, probe 2, update 2, slide 2, D.update 2, meet 1} ms 16 own 6 drawing 11 textures 0 shapes 0 shaders park: terrace windows184 basic,highp,srgb,false,,=park: clubhouse glass/Mesh/park: terrace windows+park: door glass/Mesh/park: terrace windows+park: door glass/Mesh/park: terrace windows : 
+2 75 no knock at -217,102 {} ms 9 own 3 drawing 5 textures 0 shapes 0 shaders things185 lambert,highp,srgb,false=park: pc-car-4-far/Mesh/things+park: pc-car-2-far/Mesh/things+park: pc-car-1-far/Mesh/things : 
+2 76 no knock at -217,102 {} ms 17 own 8 drawing 9 textures 0 shapes 0 shaders things186 lambert,highp,srgb,false= : 
+2 78 no knock at -217,102 {} ms 11 own 4 drawing 7 textures 0 shapes 0 shaders things187 lambert,highp,srgb,false= : 
+3 14 no knock at -223,100 {update 2, D.update 2, park.look 2, park.update 2} ms 39 own 9 drawing 30 textures 8 shapes 3 shaders  : 
+5 28 no knock at -168,126 {D.update 1} ms 9 own 4 drawing 5 textures 0 shapes 0 shaders clubhouse190 54,55,highp,srgb,false,,=clubhouse: room, near/Mesh/clubhouse+clubhouse: room, far/Mesh/clubhouse+clubhouse: bar, near/Mesh/clubhouse : Mesh/MeshStandardMaterial ; Mesh/MeshLambertMaterial ; Mesh/MeshLambertMaterial
+5 30 no knock at -168,126 {} ms 9 own 4 drawing 5 textures 0 shapes 0 shaders clubhouse: in the polish191 54,55,UNDER,1,highp,srgb=clubhouse: under, near/Mesh/clubhouse: in the polish : Mesh/MeshStandardMaterial ; Mesh/MeshLambertMaterial ; Mesh/MeshLambertMaterial
+7 1 no knock at -260,47 {D.update 1} ms 11 own 4 drawing 7 textures 0 shapes 0 shaders clubhouse193 56,57,highp,srgb,false,,=clubhouse: room, near/Mesh/clubhouse+clubhouse: room, far/Mesh/clubhouse+clubhouse: bar, near/Mesh/clubhouse : Mesh/MeshLambertMaterial ; Mesh/MeshLambertMaterial
+7 5 no knock at -259,48 {} ms 8 own 4 drawing 4 textures 0 shapes 0 shaders clubhouse: in the polish194 56,57,UNDER,1,highp,srgb=clubhouse: under, near/Mesh/clubhouse: in the polish : Mesh/MeshLambertMaterial ; Mesh/MeshLambertMaterial
+8 78 no knock at -224,106 {} ms 14 own 4 drawing 10 textures 4 shapes 1 shaders 195 lambert,highp,srgb,false=SkinnedMesh/SkinnedMesh/MeshLambertMaterial : 
+12 59 no knock at -249,63 {D.update 2} ms 8 own 4 drawing 4 textures 1 shapes 0 shaders 196 basic,highp,srgb,false,,=where the dart's going/Mesh/MeshBasicMaterial+Mesh/Mesh/MeshBasicMaterial : 
+shaders made 21 textures 29 over 25
+draws 266, without what is down 266, kinds down 2
+qv5 57s PROBLEMS 1 warning sharper: strips could not be checked
