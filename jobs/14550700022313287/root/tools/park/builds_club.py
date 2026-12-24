@@ -56,13 +56,13 @@ def card(F, u0, u1, y0, y1, d, kind=0):
 def bpier(b, x, z, h=1.9, w=.45, light=True, ry=0.0, cap=CAPS, y0=0.0):
     """a red brick pier, a stone cap on it, a black lantern on that"""
     S = b.S; F = Face(S, v3(x, 0, z), v3(math.cos(ry), 0, -math.sin(ry))); r = w / 2; F.box(-r, r, y0, h, -r, r, 'brick', REDB, faces='flrk'); F.box(-r - .06, r + .06, h, h + .07, -r - .06, r + .06, 'render', cap, faces='flrkt' if S.far else 'flrktb'); (lamp(b, x, h + .07, z) if light else None); b.solid(x, z, w + .04, w + .04, h + .4, ry)
-def lowwall(b, p, q, h=.45, w=.23, light=True, plain=False):
+def lowwall(b, p, q, h=.45, w=.23, light=True):
     """a low brick wall from p to q, bricks on edge along its top"""
     S = b.S; a, c = v3(p[0], 0, p[1]), v3(q[0], 0, q[1]); L = np.linalg.norm(c - a); F = Face(S, a, c - a); k = 1 if S.far else max(1, round(L / 2.6))
     for i in range(k): F.box(L * i / k, L * (i + 1) / k, 0, h - (0 if S.far else .1), -w / 2, w / 2, 'brick', REDB, faces='fkt' if S.far else 'fk')
     if not S.far:
         for i in range(k): F.at(L * i / k).box(0, L / k, h - .1, h, -w / 2 - .008, w / 2 + .008, 'brick', dim(REDB, .92), faces='fktb', swap=True, vy=.02)
-    b.solid((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, L, w, max(h, 1.6), math.atan2(-F.U[2], F.U[0]), top=h if plain else None)      # (plain: no railings on it, so you can jump it)
+    b.solid((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, L, w, max(h, 1.6), math.atan2(-F.U[2], F.U[0]))
 def arches(b, p, q, y0, h, rise=.26, gap=.125, mid=True, spikes=True):
     """black railings from p to q: two arched panels with a post between, spear points along the top. h: how high they are at the ends"""
     S = b.S; a, c = v3(p[0], 0, p[1]), v3(q[0], 0, q[1]); L = np.linalg.norm(c - a); F = Face(S, a, c - a); G = Face(S, c, a - c); n = 2 if mid and L > 2.6 else 1; B_ = BLACK; top = lambda u: h + rise * math.sin(math.pi * ((u * n / L) % 1 if 0 < u < L else 0))
@@ -324,7 +324,7 @@ def terrace(far):
     # the dog's bowl by the door
     if not far: lathe(S, v3(15.35, 0, -.35), [(.15, 0), (.12, .06), (.11, .06), (.1, .02), (0, .02)], 'plain', lin('d3d3d0'), n=12)
     # the north end: a low brick wall each side of the way out to the cars, white posts, planters
-    for x0, x1 in ((9.4, 14.2), (17.3, WX)): lowwall(b, (x0, N0 + .2), (x1, N0 + .2), .62, plain=True)
+    for x0, x1 in ((9.4, 14.2), (17.3, WX)): lowwall(b, (x0, N0 + .2), (x1, N0 + .2), .62)
     for x in (14.35, 17.15): F = Sf(S, N0 + .2, x - .14); F.box(0, .28, 0, .72, -.14, .14, 'upvc', WHT, faces='flrkt')
     [grasspot(b, x, N0 + .75, .42, k=1.3, seed=8 + i) for i, x in enumerate((13.7, 17.8))]
     poolwall(b, (WX, -9.6), (WX, N0 + .2)); bpier(b, WX, N0 + .2, 2.0)
@@ -460,7 +460,7 @@ def pool(far):
     NW = [(WX, -9.6), (28.2, -11.4), (28.9, -17.5), (36.0, -18.35)]
     for a, q in zip(NW[1:], NW[2:]): poolwall(b, a, q, top=1.45)
     lowwall(b, NW[0], NW[1], .45); arches(b, (WX + .23, -9.7), (27.95, -11.3), .45, 1.45)
-    [bpier(b, *a, 1.95, .42) for a in NW[1:3]]; poolwall(b, (36.0, -18.35), (47.1, -19.65), top=1.0, h=.35); rail(b, [(47.1, -19.65), (48.9, -19.85)], 1.05); [bpier(b, *a, 1.7, .42, light=False) for a in ((50.8, -20.1), (60.9, -22.1))]; lowwall(b, (50.8, -20.1), (60.9, -22.1), .55, plain=True); lowwall(b, (60.9, -22.1), (64.6, -22.6), .55, plain=True)
+    [bpier(b, *a, 1.95, .42) for a in NW[1:3]]; poolwall(b, (36.0, -18.35), (47.1, -19.65), top=1.0, h=.35); rail(b, [(47.1, -19.65), (48.9, -19.85)], 1.05); [bpier(b, *a, 1.7, .42, light=False) for a in ((50.8, -20.1), (60.9, -22.1))]; lowwall(b, (50.8, -20.1), (60.9, -22.1), .55); lowwall(b, (60.9, -22.1), (64.6, -22.6), .55)
     # the gate at the south-west corner, stood open
     poolwall(b, (WX, 18.6), (25.6, 19.55), top=1.45); G0 = v3(25.75, 0, 19.6)
     for g, d in ((v3(28.6, 0, 20.75), v3(-.62, 0, -.95)),): d = nrm(d); q = g + d * 1.55; [bar(S, p_, p_ + UP * 1.5, .03, 'plain', BLACK, n=4, caps=True) for p_ in (g, q, G0)]; rail(b, [(g[0], g[2]), (q[0], q[2])], 1.35, y=.05, gap=.12, post=3)
