@@ -1,0 +1,12 @@
+hqt 13s NOT RIGHT, nothing in it: {"who":"signs","size":"2048x400","full":0,"colours":1,"letGo":true}
+hqt 13s NOT RIGHT, nothing in it: {"who":"signs","size":"2048x1776","full":0,"colours":1,"letGo":true}
+hqt 13s NOT RIGHT, nothing in it: {"who":"signs","size":"2048x1936","full":0,"colours":1,"letGo":true}
+hqt 13s NOT RIGHT, nothing in it: {"who":"Mesh,food batch","size":"1024x1024","full":0,"colours":1,"letGo":false}
+hqt 13s NOT RIGHT, nothing in it: {"who":"Mesh","size":"1092x1372","full":0,"colours":1,"letGo":false}
+hqt 13s NOT RIGHT, nothing in it: {"who":"Mesh","size":"1204x1394","full":0,"colours":1,"letGo":false}
+hqt 13s NOT RIGHT, nothing in it: {"who":"Mesh","size":"1176x1428","full":0,"colours":1,"letGo":false}
+hqt 13s NOT RIGHT, nothing in it: {"who":"Mesh,details tx:all","size":"2048x2048","full":0,"colours":1,"letGo":true}
+hqt 13s NOT RIGHT: 8 sheets with nothing in them
+hqt 13s PROBLEMS 254 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+   warning WebGL: too many errors, no more errors will be reported to the console for this context.
