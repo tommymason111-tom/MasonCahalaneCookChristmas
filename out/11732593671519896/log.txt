@@ -1,1 +1,6 @@
 v3 21s console sharper: strips could not be checked
+v3 35s 
+OK  the bar sink hot | lit tap true held true press on true 1.00 off true | moved 1.00 hot  stays 1.00 | hand in it true | from back tap true true | told: Twist it, or just press
+OK  the bar sink cold | lit tap true held true press on true 1.00 off true | moved 1.00 hot  stays 1.00 | hand in it true | from back tap true true 
+slowest picture 28.6 over 40 ms 0 of 1290
+v3 35s PROBLEMS 1 warning sharper: strips could not be checked
