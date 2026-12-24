@@ -1,0 +1,10 @@
+hitS 36s 
+ecosport T1 v9 went 5.13 turned 0.00 left 1.0 in 0  its 0  rest false blk -2 dents 4
+ecosport T2 v22 went 6.42 turned 0.71 left 1.2 in 0  its 0  rest false blk -2 dents 6
+ecosport T3 v36 went 12.93 turned 0.09 left 4.5 in 0  its 0  rest false blk -2 dents 6
+juke T1 v9 went 3.62 turned -0.59 left 0.8 in 0  its 0  rest false blk -1 dents 2
+juke T2 v22 went 14.50 turned 0.34 left 6.4 in 0  its 0  rest false blk -1 dents 3
+juke T3 v36 went 24.68 turned 0.01 left 16.8 in 0  its 0  rest false blk -1 dents 1
+homes runs 90 worst in 0   stuck 0 ms 47.4 live 0 knocks 441
+captur:0.000 ecosport:0.000 juke:0.000 live 0 dents 0
+hitS 36s no errors
