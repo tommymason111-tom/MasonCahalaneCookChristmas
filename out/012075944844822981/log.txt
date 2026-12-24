@@ -1,0 +1,2 @@
+nx_vr 18s in
+nx_vr 19s start [2.85,2.25,-0.75]
