@@ -1,0 +1,7 @@
+ldBquest 20s first ready 7064 in 10594 MB by then 1.9 MB after 9 s 1.9 346 files [] {"three.module.js":1.3}
+ldBquest 20s heap 398
+ldBquest 37s second ready 5511 in 8123 MB by then 1.9 MB after 9 s 1.9 336 files [] 
+ldBquest 37s heap 660
+ldBquest 53s third ready 4624 in 7167 MB by then 1.9 MB after 9 s 1.9 336 files [] 
+ldBquest 53s heap 600
+ldBquest 53s PROBLEMS 1 warning sharper: strips could not be checked
