@@ -41,14 +41,15 @@ export default class Wrap {
     const all = new THREE.Group(); for (let i = 0; i < PAPERS; i++) all.add(new THREE.Mesh(this.boxG, this.mats[i]), new THREE.Mesh(this.sg, this.sheetMat[i])); all.add(new THREE.Mesh(this.box[0].geo, this.kit), new THREE.Mesh(this.blobG, this.blobM)); for (const o of all.children) o.receiveShadow = true; await E.ready(all); all.clear(); }
   took() { if (!this.told && this.roam) { this.told = true; this.E.tell('🎁', 'WRAPPING PAPER!', this.g.player.flatMode ? (KEYS ? 'Run round somebody with it, or click them.' : 'Run round somebody with it, or press WRAP.') : 'Go round somebody with it, or pull the trigger.', 5); } }
   // ---------------- who
-  ok(c, now = true) { const r = c.rag; return !!r && !!r.mesh && r.group.visible && r.mode === 'anim' && !c.down && !c.hidden && c.state !== 'grabbed' && !this.on.some(p => p.c === c) && (!now || !(this.cool.get(c) > 0)) && !(this.g.solid && Math.abs(r.root.y) > 5); }
+  // (not anybody in a food fight, half way through a slide, or stood where they've been put on a day out. c.wrapped: it's got hold of them, so the party and the selfie leave them be)
+  ok(c, now = true) { const r = c.rag; return !!r && !(c.life && c.life.k === 'fight') && !c.slip && !c.stayPut && !!r.mesh && r.group.visible && r.mode === 'anim' && !c.down && !c.hidden && c.state !== 'grabbed' && !this.on.some(p => p.c === c) && (!now || !(this.cool.get(c) > 0)) && !(this.g.solid && Math.abs(r.root.y) > 5); }
   nearest(r = NEAR, now = true) { const h = this.g.player.head, f = this.g.player.fwd; let best = null, bs = r; for (const c of this.g.cast) { if (!this.ok(c, now)) continue; const R = c.rag.root, dx = R.x - h.x, dz = R.z - h.z, d = Math.hypot(dx, dz), a = (dx * f.x + dz * f.z) / (d || 1); if (d > r || a < 0.35 && d > 0.5) continue; const s = d - a * 0.3; if (s < bs) { bs = s; best = c; } } return best; }
   could() { return !!this.T || !!this.nearest(NEAR + 0.4, false); }
   // it's stuck to them: they stop where they are, wondering
   start(c) {
-    const g = this.g, L = g.life; if (L) { if (L.habits && c.habit) L.habits.stop(c); L.release(c); } this.T = { c, total: 0, last: null, dir: 0, spin: 0, idle: 0, said: 0, rust: 0, p0: 0, was: c.active, col: 0, best: 0 }; c.active = false; c.moveTarget = null; c.path = null; if (c.state === 'walk') { c.state = 'idle'; c.stateT = 0; } if (!c.glide) c.faceYaw = c.rag.yaw;
+    const g = this.g, L = g.life; if (L) { if (L.habits && c.habit) L.habits.stop(c); L.release(c); } this.T = { c, total: 0, last: null, dir: 0, spin: 0, idle: 0, said: 0, rust: 0, p0: 0, was: c.active, col: 0, best: 0 }; c.active = false; c.wrapped = true; c.moveTarget = null; c.path = null; if (c.state === 'walk') { c.state = 'idle'; c.stateT = 0; } if (!c.glide) c.faceYaw = c.rag.yaw;
     this.sheet.material = this.sheetMat[this.paper]; noise(_a.set(c.rag.root.x, 1.1, c.rag.root.z), SOUND.stuck); this.held.buzz(0.4, 30); c.say(pick(HM[c.id] || HM._), 4); }
-  free(c) { if (!c.rag) return; c.faceYaw = null; c.active = true; c.life = { k: 'none', until: 0 }; c.nextMove = rnd(1.5, 4); }
+  free(c) { c.wrapped = false; if (!c.rag) return; c.faceYaw = null; c.active = true; c.life = { k: 'none', until: 0 }; c.nextMove = rnd(1.5, 4); }
   // let go of them: the paper falls off
   letGo(quiet) { const T = this.T; if (!T) return; this.T = null; this.sheet.visible = false; const c = T.c; if (!quiet && this.sheetUp) { const R = c.rag.root; noise(_a.set(R.x, 0.8, R.z), SOUND.fall); if (T.best > 0.4) this.g.crumbs.burst(_a.set(R.x, 1.0, R.z), bitsOf(this.paper), 16, 0.8); } this.sheetUp = false; if (!this.on.some(p => p.c === c)) { this.free(c); this.cool.set(c, 7); } }
   // WRAP, or the trigger, or a tap on them: they go round instead of you
@@ -60,7 +61,7 @@ export default class Wrap {
   // how far out the paper goes on them, that way round (0 is straight in front of them): wider across than it's deep
   out(c, a) { const k = c.rag.height / 1.7; return 1 / Math.hypot(Math.sin(a) / (0.335 * k), Math.cos(a) / (0.285 * k)); }
   round(dt) {
-    const T = this.T, c = T.c, H = this.held, R = c.rag.root, h = this.g.player.head; if (!H.h || !this.ok(c, false) || this.E.calm) return this.letGo(!H.h && this.E.calm);
+    const T = this.T, c = T.c, H = this.held, R = c.rag.root, h = this.g.player.head; if (!H.h || !this.ok(c, false) || this.E.calm) return this.letGo(!H.h && this.E.calm); c.active = false;
     c.slapCool = 0.3;      // (your hands go by them as you go round, as fast as you're running: that's not a smack. character.js)
     // where the roll is from them. (a screen: where you are)
     const at = _a; if (H.flat) { at.copy(this.mesh.position); at.x += (h.x - at.x) * 0.7; at.z += (h.z - at.z) * 0.7; } else at.copy(this.mesh.position); const dx = at.x - R.x, dz = at.z - R.z, d = Math.hypot(dx, dz), away = Math.hypot(h.x - R.x, h.z - R.z); if (away > GONE) return this.letGo();
@@ -89,7 +90,7 @@ export default class Wrap {
     noise(_a.set(R.x, 1, R.z), SOUND.done); this.g.crumbs.burst(_a.set(R.x, f + 1.2 * k, R.z), [...bitsOf(n), '#ffd400'], 46, 2.2); this.held.buzz(0.9, 90); this.E.run(this, LASTS, { icon: '🎁', title: 'ALL WRAPPED UP!', line: `${called(c.id)}'s a present!`, secs: 3.5, fade: 3 });
     this.paper = (n + 1) % PAPERS; this.mesh.material = this.mats[this.paper]; }
   hops(p, dt) {
-    const { c, b } = p, r = c.rag; p.t -= dt; if (!r || !r.group.parent) { this.unbox(p, true); return; } if (p.t <= 0 || c.down || r.mode !== 'anim' || c.state === 'grabbed' || c.state === 'ko') { this.unbox(p); return; } r.group.visible = false; for (const o of p.props) o[0].visible = false;
+    const { c, b } = p, r = c.rag; p.t -= dt; c.active = false; if (!r || !r.group.parent) { this.unbox(p, true); return; } if (p.t <= 0 || c.down || r.mode !== 'anim' || c.state === 'grabbed' || c.state === 'ko') { this.unbox(p); return; } r.group.visible = false; for (const o of p.props) o[0].visible = false;
     c.slapCool = 0.3;      // (nor's a hand going past when they're a present. Squeezing to grab them is what lets them out)
     // off they go somewhere close by, in hops; a wait; off again
     p.up = Math.min(1, p.up + dt * 4); const R = r.root, sp = Math.hypot(R.x - p.lx, R.z - p.lz) / Math.max(dt, 1e-3), going = sp > 0.12; p.lx = R.x; p.lz = R.z; if ((p.go -= dt) <= 0 && c.state === 'idle') { p.go = rnd(1.6, 3); const nv = this.g.room.nav; for (let i = 0; i < 8; i++) { const a = rnd(0, TAU), d = rnd(0.7, 1.5), x = p.x0 + Math.cos(a) * d, z = p.z0 + Math.sin(a) * d; if (nv && (!nv.roomy ? !nv.free[nv.idx(x, z)] : !nv.roomy(x, z)) || nv && !nv.clear(_g.set(R.x, R.z), _h.set(x, z))) continue; c.goTo(x, z, 0.62); break; } }

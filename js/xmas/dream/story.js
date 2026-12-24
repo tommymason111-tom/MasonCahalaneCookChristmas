@@ -13,6 +13,7 @@ import * as THREE from 'three';
 import { fxBus } from '../../audio.js';
 import { Riders } from './riders.js';
 import { RAMP, LAND, G, at, near, heading, height, slope } from './leap_path.js';
+import { Shore } from './leap_shore.js';
 
 const V = () => new THREE.Vector3(), clamp = THREE.MathUtils.clamp, turnTo = (a) => Math.atan2(Math.sin(a), Math.cos(a)), KEEP = 'xm_dream_best', HOME = { name: "Nan's house", icon: 'home', emoji: '🏠', x: 0, z: 9.4, at: [0, 0] };
 const FROM = -124, STRAIGHT = at(FROM, 0, {}), UP = { name: 'Escape ramp', icon: 'ramp', emoji: '🚀', x: STRAIGHT.x, z: STRAIGHT.z, at: [STRAIGHT.x, STRAIGHT.z] }, FOOT = { ...UP, x: at(-6, 0, {}).x, z: at(-6, 0, {}).z, at: [RAMP.x, RAMP.z] };      // (UP: a good way back up the straight, so you've a run at it)
@@ -44,7 +45,7 @@ export class Story {
   count() { const R = this.riders; this.todo(`GET EVERYONE IN THE CAR · ${R.aboard} of ${R.all}`); }
   inn(n, of) { this.add('Family', PTS.one); this.d.g.sfx('ting', null, 0.3); if (this.stage === 'collect') this.count(); if (n >= of && this.stage === 'collect') this.run(); }
   run() { this.stage = 'run'; this.T = 0; this.d.ease = 1; this.d.g.sfx('stageup', null, 0.5); this.say(this.D.now ? "That's everybody! NOW ESCAPE! Get to the escape ramp: follow the sat nav" : "That's everybody! Get in and ESCAPE! Follow the sat nav to the ramp", 7); this.todo('ESCAPE! · get to the ramp'); this.nav(UP); this.load(); }
-  rise() { if (!this.set || this.risen) return; this.risen = true; this.set.rise(2.4); const C = this.D.crash; if (C && C.more) C.more(this.set.solids()); this.rumble(2.6); for (const h of this.d.g.player.hands) h.pulse && h.pulse(0.6, 400); this.riders.tell('ramp', 2, 1.4); this.say('🚀 THERE IT IS! Straight up it, and don\'t stop!', 5); }
+  rise() { if (!this.set || this.risen) return; this.risen = true; this.set.rise(2.4); const C = this.D.crash; { const L = this.set.solids(), P = this.d.g.room.park; if (C && C.more) C.more(L); if (P) P.shore = new Shore(P, L); } this.rumble(2.6); for (const h of this.d.g.player.hands) h.pulse && h.pulse(0.6, 400); this.riders.tell('ramp', 2, 1.4); this.say('🚀 THERE IT IS! Straight up it, and don\'t stop!', 5); }
   rumble(s) { const B = fxBus(); if (!B) return; const { ctx, out, noise } = B, t = ctx.currentTime, n = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); n.buffer = noise; n.loop = true; f.type = 'lowpass'; f.frequency.setValueAtTime(70, t); f.frequency.linearRampToValueAtTime(190, t + s); g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(0.7, t + s * 0.3); g.gain.linearRampToValueAtTime(0.001, t + s); n.connect(f); f.connect(g); g.connect(out); n.start(t); n.stop(t + s); }
 
   // ---------------------------------------------------------------- your car's had it (wreck.js says so): you need another, and so do they
@@ -100,6 +101,6 @@ export class Story {
   leaving(dt) { if ((this.late -= dt) > 0) return; this.late = 0.5; const p = this.d.g.player, h = p.head, f = p.fwd, off = (x, z, near, far) => { const dx = x - h.x, dz = z - h.z, r = Math.hypot(dx, dz) || 1; return r > near && (r > far || (dx * f.x + dz * f.z) / r < 0.3); }, m = this.landed || LAND;
     if (!off(m.x, m.z, 48, 170)) return; if (this.riders.on) this.riders.home(); const e = at(RAMP.L, 0, _o); if (off(m.x, m.z, 100, 230) && off(e.x, e.z, 60, 200)) this.d.wake(); }
 
-  stop() { const D = this.D; if (this.stage === 'off') return; if (this.car) { this.car.ride = this.car.air = null; this.car.up = 0; } this.stage = 'off'; this.todo(''); this.riders.stop(); if (D && D.crash && D.crash.more) D.crash.more([]); if (this.set) { this.set.stop && this.set.stop(); this.set.dispose(); this.set = null; } this.loading = null; this.risen = this.up = this.out = this.over = false; this.landed = null; this.R = null; this.d.ease = 1; this.d.away = false; this.place = null; }
+  stop() { const D = this.D; if (this.stage === 'off') return; if (this.car) { this.car.ride = this.car.air = null; this.car.up = 0; } this.stage = 'off'; this.todo(''); this.riders.stop(); if (D && D.crash && D.crash.more) D.crash.more([]); if (this.d.g.room.park) this.d.g.room.park.shore = null; if (this.set) { this.set.stop && this.set.stop(); this.set.dispose(); this.set = null; } this.loading = null; this.risen = this.up = this.out = this.over = false; this.landed = null; this.R = null; this.d.ease = 1; this.d.away = false; this.place = null; }
   dispose() { this.stop(); }
 }
