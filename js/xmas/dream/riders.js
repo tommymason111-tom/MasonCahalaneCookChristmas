@@ -95,7 +95,7 @@ export class Riders {
     r.tag = c.tag; if (c.tag) { c.tag.visible = false; c.tag = null; } this.away(c); R.drawnAt = new THREE.Vector3(); const base = Object.getPrototypeOf(c).headPos; c.headPos = (out) => base.call(c, out).applyMatrix4(R.group.matrix);
     // (how tall they are sat down: so nobody's head's through the roof. Jimmy goes down in the seat till he fits)
     const tall = (R.height || 1.7) * 0.50 + 0.03; r.low = s.lie ? 0 : Math.max(0, s.at[1] + tall - s.top); r.q = s.lie ? laid(s.lie) : s.q; r.bob = Math.random() * 9;
-    this.put(r, car); this.thunk(); this.speak(r, 'in', s.k && Math.random() < 0.55 ? pick(TOP) : null); if (this.onIn) this.onIn(this.aboard, this.all, c);
+    car.group.updateWorldMatrix(true, false); this.put(r, car); this.thunk();      // (where the car is now, not where it was last drawn: or they'd trail along behind it) this.speak(r, 'in', s.k && Math.random() < 0.55 ? pick(TOP) : null); if (this.onIn) this.onIn(this.aboard, this.all, c);
   }
   // from now on their picture's put where we say
   away(c) { c.rag.group.matrixAutoUpdate = false; }
@@ -110,7 +110,7 @@ export class Riders {
   update(dt, car) {
     if (!this.on) return; this.t += dt; this.jolt = Math.max(0, (this.jolt || 0) - dt * 2.2); while (this.q.length && this.q[0].t <= this.t) { const { r, k } = this.q.shift(); this.speak(r, k); }
     if (car && this.aboard && this.car !== car) this.swap(car); const C = this.car || car; this.tick = (this.tick || 0) + dt; const slow = this.tick >= 0.25; if (slow) this.tick -= 0.25;
-    if (this.dancing) this.dance(); for (const r of this.L) { if (r.in) this.put(r, C); else if (slow && this.go && car && r.st !== 'out') this.walk(r, car); }
+    if (this.dancing) this.dance(); if (C && C.group) C.group.updateWorldMatrix(true, false); for (const r of this.L) { if (r.in) this.put(r, C); else if (slow && this.go && car && r.st !== 'out') this.walk(r, car); }
     // (chatter on the way)
     if (this.quiet !== true && this.aboard >= 3 && this.t - this.sayT > 7) { const L = this.L.filter(r => r.in); this.speak(pick(L), this.d.lost || Math.random() < 0.6 ? 'ride' : 'police'); }
   }

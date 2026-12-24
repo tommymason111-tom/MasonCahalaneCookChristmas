@@ -23,6 +23,7 @@ export class Story {
   constructor(d) { this.d = d; this.riders = new Riders(d); this.riders.onIn = (n, of) => this.inn(n, of); this.stage = 'off'; this.t = 0; this.set = null; this.loading = null; this.score = 0; this.parts = {}; try { this.best = Math.max(0, parseInt(localStorage.getItem(KEEP)) || 0); } catch (e) { this.best = 0; } }
   get D() { return this.d.o.driving; }
   get xr() { return this.d.o.xr(); }
+  get flying() { return this.stage === 'ramp' || this.stage === 'air' || this.stage === 'slide' || this.stage === 'done'; }      // (show.js keeps its hints to itself)
 
   // ---------------------------------------------------------------- telling you
   say(t, secs = 6) { const H = this.d.o.hud; if (H && H.toast) H.toast(t, secs); if (this.d.show) this.d.show.wordT = Math.max(this.d.show.wordT, secs + 1.5); }
