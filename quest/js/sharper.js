@@ -66,14 +66,32 @@ void main() { vec2 uv = gl_FragCoord.xy / 64.0; float purple = 0.0, dark = 0.0, 
 // A BIG PAINTED PICTURE (a canvas: a photo wall, a sign), A STRIP AT A TIME. One can be 15 MB, and the chip took it all between two pictures of the hallway.
 // Its place is made first, empty, then each strip's copied into a little canvas and sent, one a rest. Says false if it isn't one (or it's small): send it as usual
 let strip = null;
-export async function inStrips(renderer, t, pace) {
+//   mb: how much at a time
+export async function inStrips(renderer, t, pace, mb = 2) {
   const c = t.image, gl = renderer.getContext(), st = renderer.state, P = renderer.properties; if (typeof HTMLCanvasElement === 'undefined' || !(c instanceof HTMLCanvasElement) || c.width * c.height < 786432 || c.width > 2048 || c.height > 4096 || t.format !== THREE.RGBAFormat || t.type !== THREE.UnsignedByteType || t.isCubeTexture || P.get(t).__webglTexture || !t.source.dataReady || !t.version) return false;
-  const v = t.version; t.source.dataReady = false; try { renderer.initTexture(t); } finally { t.source.dataReady = true; } const at = P.get(t).__webglTexture; if (!at) return false;
-  if (!strip) strip = document.createElement('canvas').getContext('2d'); const W = c.width, H = c.height, each = Math.max(64, Math.floor(524288 / W)), mine = () => P.get(t).__webglTexture === at && t.version === v;
+  // (what's to be done once it's on the chip waits till it is: letting its canvas go (letgo.js), done as its empty place was made, would leave nothing to send)
+  const v = t.version, W = c.width, H = c.height, after = t.onUpdate; t.onUpdate = null; t.source.dataReady = false; try { renderer.initTexture(t); } finally { t.source.dataReady = true; t.onUpdate = after; } const at = P.get(t).__webglTexture; if (!at) return false;
+  if (!strip) strip = document.createElement('canvas').getContext('2d'); const each = Math.max(64, Math.floor(mb * 262144 / W)), mine = () => P.get(t).__webglTexture === at && t.version === v;
   for (let y = 0; y < H; y += each) { if (y) await pace(); if (!mine()) return true; const h = Math.min(each, H - y), s = strip; if (s.canvas.width !== W || s.canvas.height !== h) { s.canvas.width = W; s.canvas.height = h; } s.globalCompositeOperation = 'copy'; s.drawImage(c, 0, y, W, h, 0, 0, W, h);
     st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, at); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, t.flipY); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, t.premultiplyAlpha); gl.pixelStorei(gl.UNPACK_ALIGNMENT, t.unpackAlignment); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_ROW_LENGTH, 0); gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, 0);
     st.texSubImage2D(gl.TEXTURE_2D, 0, 0, t.flipY ? H - y - h : y, gl.RGBA, gl.UNSIGNED_BYTE, s.canvas); }
-  if (t.generateMipmaps && t.minFilter !== THREE.NearestFilter && t.minFilter !== THREE.LinearFilter) { st.bindTexture(gl.TEXTURE_2D, at); gl.generateMipmap(gl.TEXTURE_2D); } return true;
+  if (t.generateMipmaps && t.minFilter !== THREE.NearestFilter && t.minFilter !== THREE.LinearFilter) { st.bindTexture(gl.TEXTURE_2D, at); gl.generateMipmap(gl.TEXTURE_2D); } if (after && t.onUpdate === after) after(t); return true;
+}
+
+// THE SAME FOR AN UNPACKED PICTURE FROM A FILE (a computer: the family's are 4096 dots wide, up to 48 MB each): straight out of the picture, a strip a rest, nothing copied in between.
+// Once it's begun it's always finished (even if pace says it's all called off): a picture half on the chip would be drawn that way by whoever used it next
+//   mb()                    how much can go in this picture (nobody playing yet: all of it, 'Infinity')
+//   bigPic(renderer, t)     is it one of those, and not on the chip yet?
+export const bigPic = (renderer, t) => { const c = t.image; return typeof ImageBitmap !== 'undefined' && c instanceof ImageBitmap && c.width * c.height >= 2e6 && !t.isCubeTexture && t.format === THREE.RGBAFormat && t.type === THREE.UnsignedByteType && !renderer.properties.get(t).__webglTexture && t.source.dataReady && t.version > 0; };
+export async function picInStrips(renderer, t, pace, mb = () => 16) {
+  if (!bigPic(renderer, t)) return false; const c = t.image, gl = renderer.getContext(), st = renderer.state, P = renderer.properties;
+  const v = t.version, W = c.width, H = c.height, after = t.onUpdate; t.onUpdate = null; t.source.dataReady = false; try { renderer.initTexture(t); } finally { t.source.dataReady = true; t.onUpdate = after; } const at = P.get(t).__webglTexture; if (!at) return false;
+  const mine = () => P.get(t).__webglTexture === at && t.version === v; let off = null, h = 0;
+  for (let y = 0; y < H; y += h) { if (!off) try { await pace(); } catch (e) { off = e; } if (!mine()) break; h = Math.min(off ? H : Math.max(64, Math.floor(mb() * 262144 / W)), H - y);
+    st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, at); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE); gl.pixelStorei(gl.UNPACK_ROW_LENGTH, 0); gl.pixelStorei(gl.UNPACK_SKIP_PIXELS, 0);
+    gl.pixelStorei(gl.UNPACK_SKIP_ROWS, y); try { st.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, W, h, gl.RGBA, gl.UNSIGNED_BYTE, c); } finally { gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0); } }
+  if (mine()) { if (t.generateMipmaps && t.minFilter !== THREE.NearestFilter && t.minFilter !== THREE.LinearFilter) { if (!off && h < H) try { await pace(); } catch (e) { off = e; } if (mine()) { st.activeTexture(gl.TEXTURE0); st.bindTexture(gl.TEXTURE_2D, at); gl.generateMipmap(gl.TEXTURE_2D); } } if (after && t.onUpdate === after) after(t); }
+  if (off) throw off; return true;
 }
 
 // AND UNZIPPED OUT OF THE WAY: unzip(blob) gives back its bytes (an ArrayBuffer), as new Response(stream).arrayBuffer() would. On the page the biggest
