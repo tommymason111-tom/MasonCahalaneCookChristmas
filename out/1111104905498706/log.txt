@@ -13,3 +13,7 @@ ui4-no 73s   375x667 hud-obj hud-board hud-pause hud-toast stick btn-sprint btn-
 ui4-no 75s   667x375 hud-obj hud-board hud-pause hud-toast stick btn-sprint btn-grab btn-jump ask-yes ask-no
 ui4-no 75s     OVER: hud-toast x stick* 81x40 [74,190,594,257] [24,217,154,347] ; hud-toast x btn-sprint* 49x25 [74,190,594,257] [545,123,637,215] ; hud-toast x btn-grab* 55x26 [74,190,594,257] [539,231,643,335]
 ui4-no 77s   844x390 hud-obj hud-board hud-pause hud-toast stick btn-sprint btn-grab btn-jump ask-yes ask-no
+ui4-no 79s PROBLEMS 4 warning sharper: strips could not be checked
+   fling:pop:toast:hold:hint 667x375 3 over
+   fling:pop:toast:hold:hint 844x390 1 over
+   fling:dials:ask:toast 667x375 3 over
