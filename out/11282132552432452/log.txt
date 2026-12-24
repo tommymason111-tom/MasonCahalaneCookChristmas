@@ -1,0 +1,20 @@
+ui0-no 22s in sandybayroam
+ui0-no 25s SAYS sharper: strips could not be checked
+ui0-no 46s roam:pop:toast:ask:hint 
+ui0-no 47s   390x844 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump hint ask-yes ask-no
+ui0-no 58s   375x667 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump hint ask-yes ask-no
+ui0-no 61s   667x375 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump hint ask-yes ask-no
+ui0-no 61s     OVER: hud-toast x btn-jump* 64x24 [126,158,542,217] [461,193,525,257]
+ui0-no 62s   844x390 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump hint ask-yes ask-no
+ui0-no 65s roam:sat:ask:dials:toast:mug 
+ui0-no 66s   390x844 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-no 72s   375x667 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-no 74s   667x375 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-no 78s   844x390 hud-pause hud-toast stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-no 81s person:ask:pop:dials 
+ui0-no 81s   390x844 hud-pause stick btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-no 85s   375x667 hud-pause stick btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-no 87s   667x375 hud-pause stick btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-no 89s   844x390 hud-pause stick btn-sprint btn-zoom btn-sit btn-grab btn-jump ask-yes ask-no
+ui0-no 91s PROBLEMS 2 warning sharper: strips could not be checked
+   roam:pop:toast:ask:hint 667x375 1 over

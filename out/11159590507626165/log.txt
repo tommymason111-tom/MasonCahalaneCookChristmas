@@ -1,3 +1,0 @@
-xv 32s in
-xv 53s cheats {"kept":true,"card":true,"point":[[0,true,false,false],[1,true,false,false],[2,true,false,false]],"g":-1.62,"after":[-9.81,0,false,false,false],"home":true,"told":["Jimmy's controller! | Point at a cheat with your other hand, and pull the trigger.","Big heads! | Everybody! Even you, probably.","Moon gravity! | Have a jump. And throw something!","Everybody bouncy! | Boing! Boing! Boing!"]}
-xv 53s PROBLEMS 1 warning sharper: strips could not be checked
