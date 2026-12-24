@@ -1,5 +1,0 @@
-ck-shore 68s ready true cops true in 31371 ms
-ck-shore 109s {"y":-0.17355555555555555,"tip":-0.12161902326134656,"wh":[[10.6,-162.1,0,-0.35],[9,-162.2,0,-0.33],[10.5,-159.5,-0.34,-0.34],[8.9,-159.6,-0.32,-0.33]],"fam":[["lisa",4.5,1,-165.1,0],["joan",14.4,1,-163.9,0],["charli",11.1,1,-167.4,0],["karen",7.4,1,-167.2,0],["paul",6.6,1,-165.5,0],["michael",9.4,1,-166.4,0],["sophie",12.3,1,-165.8,0],["jimmy",14.4,1,-165.8,0]]}
-ck-shore 110s saved /tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/../ckw/shore.jpg
-ck-shore 112s [[1,0,9.4,6.8,-169.7,0,13.4],[-1,0,0,6.8,-169.7,0,0],[1,1,0,6.8,-169.7,0,13.4],[1,0,0,6.8,-169.7,0,13.4]]
-ck-shore 112s PROBLEMS 1 warning sharper: strips could not be checked
