@@ -1,2 +1,19 @@
 CTO1 27s SAYS sharper: strips could not be checked
 CTO1 35s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors"],"ms":9497}
+CTO1 68s 
+doors [["toilets",[476,476]],["staff",[538,426]],["store",[132,132]]]
+toilets word OPEN
+toilets angle -0.15 of -0.14920367320510342
+toilets shut 1.5707963267948966 false
+staff word OPEN
+staff angle -0.15 of -0.14920367320510342
+staff shut 1.5707963267948966 false
+store word OPEN
+store angle 1.72 of 1.72
+somebody there: stopped at 1.72
+gone: shut 0 false false
+store shut 0 false
+reset [[1.5707963267948966,false,false],[1.5707963267948966,false,false],[0,false,false]]
+gone 0 0
+CTO1 68s errors 0
+CTO1 68s PROBLEMS 1 warning sharper: strips could not be checked
