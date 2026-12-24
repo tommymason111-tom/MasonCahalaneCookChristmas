@@ -1,0 +1,11 @@
+CTL4 10s SAYS sharper: strips could not be checked
+CTL4 16s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights"],"ms":6760}
+CTL4 44s 
+word null null
+on false 0
+true
+back on true 1
+reset true 1
+left 0
+CTL4 44s errors 0
+CTL4 44s PROBLEMS 1 warning sharper: strips could not be checked
