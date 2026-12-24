@@ -1,0 +1,5 @@
+VRA 21s console sharper: strips could not be checked
+VRA 22s up {"state":"here","ms":1709,"worst":0,"over40":0}
+VRA 24s snowball menu {"pose":true,"ng":true,"picked":"snowball","noGrabAfter":false}
+VRA 40s snowball end {"id":"snowball","held":true,"full":0.8,"on":["cherry"],"lev":[0.8,0.8,0.8],"dead":true,"sips":6}
+VRA 42s pinacolada menu {"pose":true,"ng":true,"picked":"pinacolada","noGrabAfter":false}
