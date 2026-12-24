@@ -1,0 +1,16 @@
+h12 26s 0 {"MB":58,"buf":277.2,"els":4216,"jsl":128,"geo":545,"tex":350,"bodies":108,"joints":0,"items":36,"nodes":2797,"ls":38,"iv":3,"prog":155}
+h12 78s 1 tewkes {"MB":62.5,"buf":208.9,"els":4229,"jsl":128,"geo":612,"tex":339,"bodies":108,"joints":0,"items":31,"nodes":3071,"ls":38,"iv":3,"prog":266}
+h12 128s 2 sandybay {"MB":67.9,"buf":265.6,"els":4257,"jsl":128,"geo":529,"tex":351,"bodies":119,"joints":0,"items":37,"nodes":2945,"ls":38,"iv":3,"prog":277}
+h12 172s 3 tewkes {"MB":65.6,"buf":216.7,"els":4230,"jsl":128,"geo":575,"tex":341,"bodies":108,"joints":0,"items":31,"nodes":3069,"ls":38,"iv":3,"prog":271}
+h12 219s 4 sandybay {"MB":70.3,"buf":264.6,"els":4256,"jsl":128,"geo":527,"tex":350,"bodies":119,"joints":0,"items":37,"nodes":3063,"ls":38,"iv":3,"prog":277}
+h12 264s 5 tewkes {"MB":67.3,"buf":219.3,"els":4229,"jsl":128,"geo":575,"tex":334,"bodies":108,"joints":0,"items":31,"nodes":3068,"ls":38,"iv":3,"prog":271}
+h12 309s 6 sandybay {"MB":71.3,"buf":266.6,"els":4261,"jsl":130,"geo":524,"tex":353,"bodies":130,"joints":0,"items":37,"nodes":3182,"ls":38,"iv":3,"prog":277}
+h12 352s 7 tewkes {"MB":68.2,"buf":215.9,"els":4229,"jsl":128,"geo":575,"tex":339,"bodies":108,"joints":0,"items":31,"nodes":3069,"ls":38,"iv":3,"prog":271}
+h12 394s 8 sandybay {"MB":73.1,"buf":295.6,"els":4256,"jsl":128,"geo":529,"tex":353,"bodies":119,"joints":0,"items":37,"nodes":3028,"ls":38,"iv":3,"prog":277}
+h12 438s 9 tewkes {"MB":70.2,"buf":215.7,"els":4227,"jsl":128,"geo":571,"tex":337,"bodies":108,"joints":0,"items":31,"nodes":3063,"ls":38,"iv":3,"prog":271}
+h12 484s 10 sandybay {"MB":73.3,"buf":264,"els":4256,"jsl":128,"geo":528,"tex":350,"bodies":119,"joints":0,"items":37,"nodes":3058,"ls":38,"iv":3,"prog":277}
+h12 530s 11 tewkes {"MB":70.5,"buf":215.8,"els":4228,"jsl":128,"geo":573,"tex":336,"bodies":108,"joints":0,"items":31,"nodes":3066,"ls":38,"iv":3,"prog":271}
+h12 578s 12 sandybay {"MB":74.4,"buf":263.6,"els":4257,"jsl":128,"geo":527,"tex":352,"bodies":119,"joints":0,"items":37,"nodes":3054,"ls":38,"iv":3,"prog":277}
+h12 578s house: heap 67.9 > 74.4 MB, buffers 265.6 > 263.6, geo 529 > 527, tex 351 > 352, bodies 119 > 119, listeners 128 > 128, elements 4257 > 4257, over 5
+h12 578s scene: Group 166>167, Sprite (hid) 58>59, Sprite 7>6, Group (hid) 61>59, details things 9>10
+h12 578s no errors
