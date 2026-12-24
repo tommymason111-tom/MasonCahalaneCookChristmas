@@ -24,6 +24,15 @@ export function dust() {
   const mat = (o) => ({ map, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false, fog: false, ...o }), p = new THREE.Points(g, new THREE.PointsMaterial(mat({ size: 0.02, sizeAttenuation: true }))); p.frustumCulled = false; p.visible = false; p.name = 'pie dust';
   const glint = new THREE.Sprite(new THREE.SpriteMaterial(mat({ opacity: 0 }))); glint.scale.setScalar(0.05); glint.visible = false; glint.name = 'pie glint'; return { p, glint, map }; }
 
+// the bottom of a sofa, as you'd only ever see it from down there: dark sacking, tacked on round the edge, a bit of daylight coming in at the sides (the sofas' own undersides have no light on them at
+// all, so they were solid black). One picture for however many there are
+let sack = null;
+export function sacking(w, d) {
+  if (!sack) sack = new THREE.MeshBasicMaterial({ map: tex(canvas(512, 256, (g, W, H) => { g.fillStyle = '#4d443b'; g.fillRect(0, 0, W, H); for (let i = 0; i < W; i += 3) { g.fillStyle = `rgba(${i % 2 ? '0,0,0' : '255,236,210'},${0.05 + 0.05 * Math.abs(Math.sin(i * 12.9))})`; g.fillRect(i, 0, 1.5, H); } for (let i = 0; i < H; i += 3) { g.fillStyle = `rgba(${i % 2 ? '0,0,0' : '255,236,210'},${0.05 + 0.05 * Math.abs(Math.sin(i * 7.3))})`; g.fillRect(0, i, W, 1.5); }
+    g.strokeStyle = 'rgba(20,14,10,0.5)'; g.lineWidth = 2; g.strokeRect(9, 9, W - 18, H - 18); g.fillStyle = '#b9b4aa'; for (let x = 20; x < W; x += 32) for (const y of [12, H - 14]) g.fillRect(x, y, 7, 2); for (let y = 24; y < H; y += 32) for (const x of [12, W - 14]) g.fillRect(x, y, 2, 7);
+    const r = g.createRadialGradient(0, 0, 0.1, 0, 0, 1); r.addColorStop(0, 'rgba(8,6,5,0.62)'); r.addColorStop(0.6, 'rgba(8,6,5,0.4)'); r.addColorStop(1, 'rgba(8,6,5,0)'); g.save(); g.translate(W / 2, H / 2); g.scale(W / 2, H / 2); g.fillStyle = r; g.fillRect(-1, -1, 2, 2); g.restore(); })) });
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d).rotateX(Math.PI / 2), sack); m.name = 'under the sofa'; return m; }
+
 // WHAT'S BEEN LOST UNDER THERE, each its real size (so a biro's as long as a car, to you): [what, how big round, how it lies]. The coin's the only one with a name: walk into it
 const tint = (g, hex) => { const c = new THREE.Color(hex), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) c.toArray(a, i * 3); g.setAttribute('color', new THREE.BufferAttribute(a, 3)); g.deleteAttribute('uv'); return g.index ? g.toNonIndexed() : g; };
 const cyl = (r, h, n, hex, x = 0, y = 0, z = 0, r2 = r) => tint(new THREE.CylinderGeometry(r2, r, h, n).translate(x, y + h / 2, z), hex);
