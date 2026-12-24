@@ -1,0 +1,19 @@
+ME 12s kind 6 joan: down: 41.5mm@7 skirt5_4, 39.9mm@6 skirt7_4, 32.0mm@5 skirt8_3 | sat: 16.4mm@134 33, 9.7mm@135 21, 8.9mm@145 33 | up: 109.8mm@20 44, 97.4mm@19 skirt5_4, 49.2mm@0 21
+ME 14s kind 6 sophie: down: 44.8mm@5 skirt6_3, 36.3mm@3 skirt1_4, 33.5mm@4 skirt7_3 | sat: 4.5mm@296 2, 4.2mm@285 2, 4.2mm@220 2 | up: 84.1mm@105 skirt7_3, 75.9mm@20 skirt7_3, 61.4mm@19 skirt6_4
+ME 15s kind 6 lisa: down: 57.7mm@3 skirt8_4, 37.5mm@5 skirt5_3, 32.7mm@4 skirt4_4 | sat: 4.2mm@267 2, 4.0mm@109 2, 3.1mm@268 2 | up: 67.3mm@114 44, 62.6mm@115 44, 48.9mm@81 43
+ME 17s kind 6 karen: down: 33.6mm@13 skirt0_0, 32.2mm@10 skirt10_0, 32.0mm@11 skirt10_0 | sat: 7.3mm@106 33, 6.8mm@105 33, 6.7mm@107 33 | up: 73.5mm@114 toesR, 69.2mm@115 toesR, 60.2mm@20 44
+ME 18s kind 6 jimmy: down: 14.2mm@3 ankleL2, 13.2mm@29 2, 9.5mm@0 24 | sat: 9.8mm@131 39, 9.7mm@132 39, 9.7mm@130 39 | up: 72.6mm@88 toesL, 66.3mm@113 44, 60.3mm@114 44
+ME 20s kind 6 michael: down: 79.8mm@3 toesR, 12.8mm@29 2, 10.0mm@0 18 | sat: 9.3mm@83 36, 9.2mm@82 36, 9.1mm@84 36 | up: 202.9mm@80 28, 191.4mm@79 28, 116.9mm@70 12
+ME 21s kind 2 joan: down: 27.3mm@0 33, 20.4mm@14 skirt5_4, 19.9mm@3 33 | sat: 15.9mm@134 21, 15.6mm@147 17, 13.3mm@148 17 | up: 43.3mm@70 ankleL2, 41.4mm@67 ankleL2, 36.9mm@101 toesL
+ME 23s kind 2 sophie: down: 43.5mm@3 skirt1_4, 39.9mm@4 skirt4_4, 24.5mm@1 skirt5_3 | sat: 7.2mm@167 21, 7.2mm@168 21, 6.9mm@166 21 | up: 69.2mm@68 43, 52.5mm@69 43, 46.1mm@99 ankleL2
+ME 24s kind 2 lisa: down: 36.6mm@3 skirt0_4, 34.7mm@12 skirt8_4, 30.6mm@17 skirt9_4 | sat: 7.4mm@244 20, 7.2mm@243 20, 7.1mm@238 20 | up: 118.9mm@60 skirt7_4, 85.2mm@117 skirt7_4, 79.0mm@118 skirt7_4
+ME 25s kind 2 karen: down: 43.9mm@12 skirt10_0, 36.7mm@13 skirt10_0, 24.2mm@14 skirt0_0 | sat: 6.7mm@164 36, 6.3mm@165 36, 6.3mm@163 36 | up: 78.5mm@47 toesR, 74.3mm@124 toesR, 70.5mm@125 toesR
+ME 27s kind 2 jimmy: down: 20.1mm@3 toesL, 13.2mm@28 2, 10.8mm@4 uArmRollR | sat: 13.0mm@257 39, 13.0mm@256 39, 12.6mm@258 39 | up: 78.0mm@104 toesL, 77.6mm@69 44, 70.9mm@105 toesL
+ME 28s kind 2 michael: never sat
+ME 29s kind 7 joan: down: 28.2mm@0 21, 23.1mm@5 skirt1_3, 19.2mm@3 44 | sat: 17.4mm@134 21, 10.8mm@135 21, 8.7mm@144 21 | up: 76.6mm@43 kneeL2, 47.9mm@80 44, 47.2mm@42 kneeL1
+ME 31s kind 7 sophie: down: 34.2mm@4 skirt4_4, 25.7mm@3 skirt5_3, 21.8mm@27 skirt6_3 | sat: 6.0mm@50 33, 5.7mm@49 33, 5.7mm@51 33 | up: 80.0mm@68 skirt9_4, 78.3mm@44 kneeL2, 72.6mm@69 skirt9_4
+ME 32s kind 7 lisa: never sat
+ME 33s kind 7 karen: down: 51.2mm@12 skirt10_0, 36.4mm@13 skirt10_0, 23.0mm@14 skirt0_0 | sat: 6.9mm@67 16, 6.7mm@66 16, 6.6mm@225 33 | up: 81.1mm@44 patellaL, 80.3mm@139 toesL, 67.7mm@140 toesL
+ME 34s kind 7 jimmy: down: 13.8mm@3 toesL, 13.6mm@23 2, 9.6mm@4 toesL | sat: 10.3mm@112 24, 10.1mm@113 24, 10.1mm@111 24 | up: 86.3mm@46 kneeL3, 85.0mm@150 toesL, 61.2mm@125 44
+ME 35s kind 7 michael: down: 17.4mm@3 43, 14.6mm@23 36, 12.0mm@26 18 | sat: 7.5mm@261 18, 7.2mm@249 18, 7.1mm@262 18 | up: 169.6mm@80 29, 168.4mm@79 36, 107.1mm@46 patellaL
+ME 35s PROBLEMS 2 warning sharper: strips could not be checked
