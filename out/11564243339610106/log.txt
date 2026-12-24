@@ -1,3 +1,6 @@
 quest-sandybay-hangry 51s in
 quest-sandybay-hangry 53s page {"again":"function","world":true,"keys":["switchTo","busy","waiting","hall","pick","times","pause","onChip","setPiece","readout","takeMeBack","again","comfort","ui","renderer","world","menu"]}
 quest-sandybay-hangry 54s cast joan lisa tommy charli karen michael sophie jimmy 
+quest-sandybay-hangry 86s   did picked up 14, to the mouth 6, jump 8, grabbed lisa 2, grabbed sophie 1, grabbed michael 2, thrown 8, door 8, nudge 4, grabbed charli 1, grabbed tommy 1
+quest-sandybay-hangry 86s   said Stroke Teddy, or hold a hand out low for his paw. He'll fetc / Take hold of the lid with your other hand, and pull
+quest-sandybay-hangry 86s   most items 36

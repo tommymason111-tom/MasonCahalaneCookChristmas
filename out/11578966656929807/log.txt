@@ -1,0 +1,4 @@
+NC 24s {"id":"pearl","floor":0,"h":0,"seated":false,"feet":"lowest skin -0.9 cm off park: pool near"}
+NC 35s {"id":"harold","floor":0,"h":0,"seated":false,"feet":"lowest skin -0.9 cm off park: pool near"}
+NC 35s {"id":"winnie","fail":"page.evaluate: TypeError: Cannot read properties of undefined (reading 'spot')\n    at eval (eval at evaluate (:311:30), <anonymous>:2:256)\n    at async <anonymous>:337:30\n    at module.exports (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/thg/t_npc_sit.js:4:61)\n    at async Server.<anonymous> (/tmp/claude-0/-home-user-masoncahalanecookchristmas/c7e1a543-27ef-5cd9-9ea0-0f12f7e30781/scratchpad/vrwork/run.cjs:16:23)"}
+NC 35s PROBLEMS 1 warning sharper: strips could not be checked
