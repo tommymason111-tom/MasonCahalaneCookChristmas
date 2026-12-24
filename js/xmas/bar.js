@@ -53,7 +53,7 @@ export class Bar {
       D.loose = it.heldBy ? 0 : D.loose + dt; if (D.loose > 90) { this.done.splice(i, 1); this.kit.free(D.P); this.gone(D); }
     }
     // held out to somebody (in the headset): near enough to them for a moment, and it's theirs
-    if (!this.ui.vr) return; let near = null; for (const D of this.done) { if (!D.it.heldBy || D.it.heldBy.isFlat || D.end) continue; for (const c of this.people()) { const b = c.rag.root; if (Math.hypot(b.x - D.it.pos.x, b.z - D.it.pos.z) < 0.5 && D.it.pos.distanceTo(p.head) > 0.38) { near = { D, c }; break; } } } if (near && this.giving && near.c === this.giving.c) { this.giveT += dt; if (this.giveT > 0.7) { this.giveT = 0; this.giving = null; this.give(near); } } else { this.giving = near; this.giveT = 0; } }
+    if (!this.ui.vr) return; let near = null; for (const D of this.done) { if (!p.hands.includes(D.it.heldBy) || D.end) continue; for (const c of this.people()) { const b = c.rag.root; if (Math.hypot(b.x - D.it.pos.x, b.z - D.it.pos.z) < 0.5 && D.it.pos.distanceTo(p.head) > 0.38) { near = { D, c }; break; } } } if (near && this.giving && near.c === this.giving.c) { this.giveT += dt; if (this.giveT > 0.7) { this.giveT = 0; this.giving = null; this.give(near); } } else { this.giving = near; this.giveT = 0; } }
   gone(D) { if (D.P.it && this.kit) this.kit.free(D.P); D.P.v.dispose(); const Q = this.g.items.respawnQueue; if (Q) for (let i = Q.length - 1; i >= 0; i--) if (/^bar(Drink)?_/.test(Q[i].type)) Q.splice(i, 1); }      // (somebody else finished it: it's not one of Nan's, to be put back on her side)
   people() { const N = this.g.npc; return N && N.all && N.all.length ? N.all : this.g.cast; }
   // somebody in front of you who'd take it (a few times a second)
