@@ -1,8 +1,0 @@
-chtalk3 46s 28.2 START japan at -3.3,-6.8 you 10.9 m
-30.1 [japan] charli: Do you actually fit on a plane? (3.9s)
-30.2      charli cg_plane
-31.9 END japan CUT at talk 0
-103.2 START washbowl at 5.5,-3.6 you 9.0 m
-108.9 END washbowl CUT at meet -1
-chtalk3 46s {"ev":[],"max":1,"bad":[],"wk":0,"n":2,"doors":42,"all":22,"bagUsed":0,"k":"joan:none* lisa:sit* charli:none karen:chat paul:sit* michael:sit* sophie:sit* jimmy:chat"}
-chtalk3 46s PROBLEMS 1 warning sharper: strips could not be checked
