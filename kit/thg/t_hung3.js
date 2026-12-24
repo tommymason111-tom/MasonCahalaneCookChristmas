@@ -1,0 +1,6 @@
+// the doors shut: nothing shows; the ready-made map still used; another house and back; t_hung3.js LABEL place
+const K = require('./wl_kit.js');
+module.exports = async (o) => { const { log, args } = o, place = args[0] || 'tewkes', pg = await K.open(o, place);
+  const r = await pg.evaluate(async () => { const out = {}; for (let i = 0; i < 1500 && !(XM.hung && XM.hung.done); i++) await new Promise(r => setTimeout(r, 100)); await new Promise(r => setTimeout(r, 8000));
+    const vis = () => XM.hung.on.filter(m => { for (let q = m; q; q = q.parent) if (!q.visible) return false; return true; }).map(m => m.geometry.userData.thing); out.shut = vis(); const D = (XM.room.doors || []).filter(d => /wardrobe/.test(d.name || '')); for (const d of D) if (!d.isOpen) d.toggle ? d.toggle() : d.open(); W.run(2); out.open = vis().length; for (const d of D) d.toggle ? d.toggle() : d.close(); W.run(3); out.shutAgain = vis();
+    const t = XM.hung.on[0].material.map; out.page = [t.image.width, t.image.height]; out.map = XM.details && XM.details.D && XM.details.D.map ? Object.keys(XM.details.D.map).slice(0, 12) : null; out.ready = performance.getEntriesByType('resource').filter(e => /assets\/ready\/map|hung/.test(e.name)).map(e => e.name.split('/').pop().slice(0, 60)); return out; }); log(JSON.stringify(r)); };
