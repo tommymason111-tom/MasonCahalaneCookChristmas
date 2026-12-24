@@ -1,0 +1,7 @@
+xt 38s pad {"at":[-7.762,0.767,-5.82],"size":[0.167,0.054,0.192],"zones":["study"],"aimed":true,"eye":[-7.76,1.57,-4.82]}
+xt 47s held {"up":true,"box":true,"eat":"EAT"}
+xt 48s card [30,246,330,302]
+xt 48s big {"big":["-9.81|0|0|0.05|FRFRFRFRFRFRFRFR|0|-9.81","1.8,1.8,1.8,1.8,1.8,1.8,1.8,1.8","card false","CHEATS"]}
+xt 53s moon and bouncy {"on":"-1.62|1.62|1|0.82|FRFRFRFRFRFRFRFR|0|-1.62","lifts":"lisa 0.29, joan 0.12, charli 0.00, karen 0.22, paul 0.29, michael 0.30, sophie 0.26, jimmy 0.35","jumped":true,"jump":[0.58,1.7],"item":[0.3124012328197472,0.88,true]}
+xt 62s back {"off":"-9.81|0|0|0.05|FRFRFRFRFRFRFRFR|0|-9.81 was -9.81|0|0|0.05||0|-9.81","later":["same",true,0],"mid":true,"clear":"same","heads":true,"held":false,"card":false,"home":true,"byItself":[60.03333333333333,"-9.81|0|0|0.05|FRFRFRFRFRFRFRFR|0|-9.81"],"end":["same",true],"told":["Jimmy's controller! | Pick a cheat. Any cheat.","Big heads! | Everybody! Even you, probably.","Moon gravity! | Have a jump. And throw something!","Everybody bouncy! | Boing! Boing! Boing!","Big heads! | Everybody! Even you, probably.","Moon gravity! | Have a jump. And throw something!","Everybody bouncy! | Boing! Boing! Boing!","Moon gravity! | Have a jump. And throw something!","Big heads! | Everybody! Even you, probably.","Coming back down to earth... | ","Heads going down... | "]}
+xt 62s PROBLEMS 2 warning sharper: strips could not be checked
