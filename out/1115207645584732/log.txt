@@ -1,3 +1,0 @@
-xt 27s SAYS sharper: strips could not be checked
-xt 29s {"asked":250,"was":[true,null,false,null],"said":"finished","i":255,"names":["http://localhost:42979/js/things.js?v=061a72d6a5"],"has":true,"one":true,"X":[true,true,true,null,true]}
-xt 29s PROBLEMS 1 warning sharper: strips could not be checked

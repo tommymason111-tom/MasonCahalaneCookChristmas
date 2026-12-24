@@ -1,0 +1,3 @@
+cl-iphone-5 34s SAYS sharper: strips could not be checked
+cl-iphone-5 40s in; surprises globe statues scooter plug
+cl-iphone-5 48s == popups {"one":"Onefirst","two":"Twosecond","left":false}
