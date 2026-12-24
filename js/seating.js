@@ -78,9 +78,9 @@ export function sitLegs(c, info, t) {
   const W = W0.r === r && W0.h === info.h && W0.front === info.front && W0.table === info.table && W0.lip === info.lip && W0.edge === info.edge && W0.rung === info.rung ? W0 : howToSit(c, info, W0), si = Math.sin(W.a), co = Math.cos(W.a), out = 0.07;
   r.aim('uLegL', out, -si, co); r.aim('uLegR', -out, -si, co); const sz = W.sz + (kid && W.dangle ? Math.sin(t * 3.1 + (c.idPhase || 0)) * 0.22 : 0);      // (a kid's legs swing)
   r.aim('lLegL', 0.02, W.sy, sz); r.aim('lLegR', -0.02, W.sy, sz * (kid ? 0.9 : 1)); r.pose.pelvis.identity();
-  // (what their clothes lie on, and hang down in front of: seatCloth)
-  const T = r.seatOn || (r.seatOn = { top: 0, front: 0, on: 0 }); T.top = W.h; T.front = W.F + 0.035; T.on = W.F ? 6 : 0;
-  return { bob: W.hip - P.uLegL.def.a.y - FLOOR.up, back: W.z - (P.pelvis.def.center.z || 0) };
+  // (what their clothes lie on, and hang down in front of: seatCloth. It stays where it is for a moment when they get up)
+  const T = r.seatOn || (r.seatOn = { x: 0, z: 0, s: 0, c: 1, top: 0, front: 0, bob: 0, on: 0 }), bob = W.hip - P.uLegL.def.a.y - FLOOR.up; T.x = r.root.x; T.z = r.root.z; T.s = Math.sin(r.yaw); T.c = Math.cos(r.yaw); T.top = W.h; T.front = W.F + 0.035; T.bob = bob; T.on = W.F ? 120 : 0;
+  return { bob, back: W.z - (P.pelvis.def.center.z || 0) };
 }
 // THE FEET OF SOMEBODY SAT DOWN, flat on the floor (or a stool's rail) whichever way the shin leans, turned at the ankle, eased from however they were when they sat (gait.js relax: once a frame; the
 // walk's still working out feet of its own underneath, so these are kept here)
@@ -91,15 +91,29 @@ export function seatFeet(c) {
 }
 // A SKIRT OR A DRESS LIES ON THE SEAT and hangs down over the front of it, never down through it. A: its points (x, y, z, ...), J of them down each line of it from the top one, which stays with the body.
 // Any that are inside what they're sat on are laid along the top of it from the one before, as far as the cloth between them is long (len), and what's left over the front edge hangs down there; and a line
-// that would cut the corner goes up over it. Without len: just out by the nearest way (rig.js hemStep: where the skirt should be, then where it's swung to)
-export function seatCloth(r, A, n, J, len) {
-  const T = r.seatOn, top = r.rootFloor() + T.top, s = Math.sin(r.yaw), co = Math.cos(r.yaw), x0 = r.root.x, z0 = r.root.z; let was = 0;
+// that would cut the corner goes up over it
+function onSeat(r, A, n, J, len) {
+  const T = r.seatOn, top = r.rootFloor() + T.top, s = T.s, co = T.c, x0 = T.x, z0 = T.z; let was = 0;
   for (let m = 0; m < n; m++) { const o = m * 3, dx = A[o] - x0, dz = A[o + 2] - z0; let f = T.front - (dx * s + dz * co); if (m % J === 0) { was = f; continue; } if (Math.abs(dx * co - dz * s) > 0.34 || f > 0.75) { was = -1; continue; }
     const up = top - A[o + 1]; if (up > 0 && f > 0) { let to = f, y = top;
-      if (!len) { if (up > f) { to = 0; y = A[o + 1]; } } else if (was <= 0) { to = 0; y = Math.min(top, A[o - 2] - len[m]); } else { const d = Math.max(0, A[o - 2] - top), L = Math.sqrt(Math.max(0, len[m] * len[m] - d * d)); to = Math.max(0, was - L); y = top - Math.max(0, L - was); }
+      if (was <= 0) { to = 0; y = Math.min(top, A[o - 2] - len[m]); } else { const d = Math.max(0, A[o - 2] - top), L = Math.sqrt(Math.max(0, len[m] * len[m] - d * d)); to = Math.max(0, was - L); y = top - Math.max(0, L - was); }
       A[o] += s * (f - to); A[o + 2] += co * (f - to); A[o + 1] = y; f = to; }
-    if (len && was > 0 && f <= 0) { const q = was / (was - f), e = top - (A[o - 2] + (A[o + 1] - A[o - 2]) * q); if (e > 0) { const g = e / (q * q + (1 - q) * (1 - q)); A[o + 1] += g * q; if (m % J > 1) A[o - 2] += g * (1 - q); } }
+    if (was > 0 && f <= 0) { const q = was / (was - f), e = top - (A[o - 2] + (A[o + 1] - A[o - 2]) * q); if (e > 0) { const g = e / (q * q + (1 - q) * (1 - q)); A[o + 1] += g * q; if (m % J > 1) A[o - 2] += g * (1 - q); } }
     was = f; }
+}
+// ... eased in as they come down on it, and out again as they get up: how far each point's moved (C.sitD, by way of C.sitE) follows where the seat puts it, so the skirt settles on the seat and slides off
+// it, and is never thrown there
+export function seatCloth(r, C, A, n, J, dt) {
+  const T = r.seatOn, t0 = T && T.on > 0 && r.mode !== 'ragdoll' ? Math.min(1, Math.max(0, 1 - (r.bob - T.bob - 0.02) / 0.23)) * Math.min(1, Math.max(0, 1 - (Math.hypot(r.root.x - T.x, r.root.z - T.z) - 0.1) / 0.3)) : 0; if (!t0 && !C.sitK) return;
+  const E = C.sitE || (C.sitE = new Float32Array(n * 3)), D = C.sitD || (C.sitD = new Float32Array(n * 3)), W = C.sitR || (C.sitR = new Float32Array(n * 3)), k = 1 - Math.exp(-15 * dt); let far = 0; W.set(A); if (t0) onSeat(r, A, n, J, C.rest); if (T.on > 0) T.on--;
+  for (let o = 0; o < n * 3; o++) { E[o] += ((A[o] - W[o]) * t0 - E[o]) * k; D[o] += (E[o] - D[o]) * k; A[o] = W[o] + D[o]; far = Math.max(far, Math.abs(E[o]), Math.abs(D[o])); }
+  C.sitK = t0 || far > 0.001 ? Math.max(1e-6, (C.sitK || 0) + (t0 - (C.sitK || 0)) * (1 - Math.exp(-4 * dt))) : 0;
+}
+// ... and where the cloth's swung to (X): never further into the seat than where it should be is (A), and out the same way as that: up on to the top of it, or forward off the front
+export function seatSwing(r, C, X, A, n, J) {
+  const T = r.seatOn, top = r.rootFloor() + T.top, w = C.sitK * C.sitK;
+  for (let m = 0; m < n; m++) { if (m % J === 0) continue; const o = m * 3, f = T.front - ((X[o] - T.x) * T.s + (X[o + 2] - T.z) * T.c), up = top - X[o + 1]; if (up <= 0 || f <= 0 || f > 0.75 || Math.abs((X[o] - T.x) * T.c - (X[o + 2] - T.z) * T.s) > 0.34) continue;
+    const g = T.front - ((A[o] - T.x) * T.s + (A[o + 2] - T.z) * T.c); if (g > 0.002) X[o + 1] += w * Math.max(0, up - Math.max(0, top - A[o + 1])); else { X[o] += T.s * f * w; X[o + 2] += T.c * f * w; } }
 }
 
 // the arms at rest: forearms on the table (when it's at a height they can reach), else hands in the lap

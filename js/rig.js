@@ -16,7 +16,7 @@ import { takeData, keepData } from './piccache.js';
 import { picOf } from './famtex.js';
 import { letGo } from './letgo.js';
 import { partsIn } from './legs.js';      // (legs and clothes marked in the model's own file: legs.js)
-import { seatCloth } from './seating.js';      // (sat down, a dress lies on the seat)
+import { seatCloth, seatSwing } from './seating.js';      // (sat down, a dress lies on the seat)
 import { buildCloth, clothStep, onFloor } from './skirt.js';      // (a long dress rebuilt as cloth, with legs under it: skirt.js)
 
 const SLICES = { waist: 5, neck: 3, shoulder: 3, wrist: 2, hip: 3, knee: 3, ankle: 2 };
@@ -1015,7 +1015,7 @@ Rig.prototype.hemStep = function (dt, seen) {
       for (let k = 0; k < K; k++) PU[k * J1 + j] = Math.max(PU[k * J1 + j], 0.9 * (j > 1 ? PU[k * J1 + j - 1] : 0));
       for (let it = 0; it < 2; it++) { for (let k = 0; k < K; k++) PT2[k] = Math.max(PU[k * J1 + j], 0.5 * PU[k * J1 + j] + 0.27 * (PU[((k + 1) % K) * J1 + j] + PU[((k + K - 1) % K) * J1 + j])); for (let k = 0; k < K; k++) PU[k * J1 + j] = PT2[k]; }
       for (let k = 0; k < K; k++) { const o = (k * J1 + j) * 3, th = 2 * Math.PI * k / K + yaw, q = PU[k * J1 + j]; if (q > 0) { T[o] += Math.sin(th) * q; T[o + 2] += Math.cos(th) * q; } } } }
-  const sat = this.r.seatOn && this.r.seatOn.on > 0; if (sat) { this.r.seatOn.on--; seatCloth(this.r, T, N, J1, C.rest); }      // (and sat down, on the seat and over its front edge, not down through it)
+  seatCloth(this.r, C, T, N, J1, seen ? Math.min(dt, 1 / 20) : 1);      // (and sat down, on the seat and over its front edge, not down through it)
   onFloor(T, N, P[0].x, P[0].z, 0.008);      // (where it should hang, where that's down through the floor: lying on it)
   const h = Math.min(dt, 1 / 20);
   let snap = !seen || !C.live || !(h > 0);
@@ -1059,16 +1059,17 @@ Rig.prototype.hemStep = function (dt, seen) {
       if (d > mx) { const k = 0.5 * (d - mx) / d; X[a] += dx * k; X[a + 1] += dy * k; X[a + 2] += dz * k; X[b] -= dx * k; X[b + 1] -= dy * k; X[b + 2] -= dz * k; } }
     for (let m = 0; m < N; m++) { if (!(m % J1)) continue; const o = m * 3, dx = X[o] - T[o], dy = X[o + 1] - T[o + 1], dz = X[o + 2] - T[o + 2], e = Math.hypot(dx, dy, dz), lj = C.lj[m];
       if (e > lj) { const k = lj / e; X[o] = T[o] + dx * k; X[o + 1] = T[o + 1] + dy * k; X[o + 2] = T[o + 2] + dz * k; } }
-    PT.set(T); if (sat) seatCloth(this.r, X, N, J1, null); onFloor(X, N, P[0].x, P[0].z, 0.008);
+    PT.set(T); if (C.sitK) seatSwing(this.r, C, X, T, N, J1); onFloor(X, N, P[0].x, P[0].z, 0.008);
   }
   // each point's turn: the dress's, swung so its rest line down the chain lies along where the chain should hang (the top
   // ring half of the way, so the waist above it turns smoothly into the cloth). The spring's own lag and swing only shift the
   // cloth, never turn it: turned about its chain on the outside, the dress's inside between the legs swung out through it)
-  const Qd = this.Q[H.db];
+  // (Folded right back on itself, as Karen's jumper is over her lap, that could turn over in a single frame as she got up: it goes round quickly instead, never at once)
+  const Qd = this.Q[H.db], SW = C.sw || (C.sw = Array.from({ length: N }, () => new THREE.Quaternion())), most = 20 * h;
   for (let m = 0; m < N; m++) { const j = m % J1, a = j ? m - 1 : m, b = j ? m : m + 1;
     _v.set(H.p[b * 3] - H.p[a * 3], H.p[b * 3 + 1] - H.p[a * 3 + 1], H.p[b * 3 + 2] - H.p[a * 3 + 2]).applyQuaternion(Qd).normalize();
     _v2.set(T[b * 3] - T[a * 3], T[b * 3 + 1] - T[a * 3 + 1], T[b * 3 + 2] - T[a * 3 + 2]).normalize();
-    _q.setFromUnitVectors(_v, _v2); if (!j) _q.slerp(_qI, 0.5); C.q[m].copy(_q).multiply(Qd); }
+    _q.setFromUnitVectors(_v, _v2); if (!j) _q.slerp(_qI, 0.5); const a2 = snap ? 0 : SW[m].angleTo(_q); if (a2 > most) SW[m].slerp(_q, most / a2); else SW[m].copy(_q); C.q[m].copy(SW[m]).multiply(Qd); }
 };
 const _qI = new THREE.Quaternion(), RINGMAX = 1.3, SITOFF = 0.015;
 // the twist of q about the axis ax (a unit vector), as a quaternion / an angle
