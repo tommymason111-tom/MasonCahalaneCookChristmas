@@ -1,0 +1,2 @@
+vrsb 45s [false,"eyeY","2.250",[true,1],[true,5],[true,10],1,true,"1.58","eyeY","2.250"]
+vrsb 81s ["card",true,true]
