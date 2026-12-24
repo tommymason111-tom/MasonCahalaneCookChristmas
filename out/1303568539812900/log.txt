@@ -1,0 +1,43 @@
+nv_e115 34s 4 places: Nan's house 0,9 | Clubhouse -258,43 | Escape ramp 189,14 | Escape ramp (its foot) 84,-40; 94 roads; the widest car 1.90 x 5.09 m; cars at captur -12.1,3.9 ecosport -3.7,8.6 juke 4.7,8.6 bmw 10.7,8.6
+nv_e115 44s ok DRIVE to Clubhouse from -550,220: 450 m in 44 s, longest stood still 0.2 s, stopped at -255.9,42.2
+nv_e115 62s ok DRIVE to Clubhouse from 326,473 keeping left: 954 m in 86 s, longest stood still 0.2 s, stopped at -256.1,41.7
+nv_e115 68s ok DRIVE to Clubhouse from 11,-61: 380 m in 37 s, longest stood still 0.2 s, stopped at -251.1,42.1
+nv_e115 78s ok DRIVE to Clubhouse from -462,-227 keeping left: 649 m in 60 s, longest stood still 0.2 s, stopped at -255.5,41.7
+nv_e115 86s ok DRIVE to Clubhouse from -114,375: 536 m in 52 s, longest stood still 0.2 s, stopped at -255.8,42.2
+nv_e115 98s NOT right: DRIVE to Clubhouse from 256,154 keeping left: 659 m in 67 s, longest stood still 2.2 s, stopped at -251.8,42.9 ### held up 2.2 s at 36.7,11.8
+nv_e115 98s W t29.4 60.38,10.84,-84 v 13.4 stick 0.20,-1.00 wants left 0.90 is left 0.57 room at 1.1: . . . . . . . . . . touching - | - | - | - | -
+nv_e115 98s W t29.6 57.71,11.10,-84 v 13.4 stick 0.25,-1.00 wants left 0.90 is left 0.75 room at 1.1: . . . . . . . . . . touching - | - | - | - | -
+nv_e115 98s W t29.8 55.04,11.34,-85 v 13.4 stick 0.29,-1.00 wants left 0.90 is left 0.91 room at 1.1: . . . . . . . . . . touching - | - | - | - | -
+nv_e115 98s W t30.0 52.37,11.56,-85 v 13.4 stick 0.30,-1.00 wants left 0.90 is left 1.06 room at 1.1: . . . . . . . . . . touching - | - | - | - | -
+nv_e115 98s W t30.2 49.70,11.76,-86 v 13.4 stick 0.31,-1.00 wants left 0.90 is left 1.17 room at 1.1: . . . . . . . . . . touching - | - | - | - | -
+nv_e115 98s W t30.4 47.03,11.93,-86 v 13.4 stick 0.31,-1.00 wants left 0.90 is left 1.27 room at 1.1: . . . . . . . . . . touching - | - | - | - | -
+nv_e115 98s W t30.6 44.35,12.07,-87 v 13.4 stick 0.34,-1.00 wants left 0.90 is left 1.34 room at 1.1: . . . . . . . . . . touching - | - | - | - | -
+nv_e115 98s W t30.8 41.67,12.19,-87 v 13.4 stick 0.33,-1.00 wants left 0.90 is left 1.38 room at 1.1: . . . . . . . . . . touching - | - | - | - | -
+nv_e115 98s W t31.0 38.99,12.29,-88 v 13.4 stick 0.32,-1.00 wants left 0.90 is left 1.39 room at 1.1: . . . . . . . . . . touching - | - | - | home 0.08 | home 0.11
+nv_e115 98s W t31.2 37.56,12.17,-79 v 0.9 stick 0.56,-1.00 wants left 0.90 is left 1.24 room at 1.1: . . . . . . . . . . touching - | home 0.27 | home 0.41 | home 0.53 | home 0.53
+nv_e115 98s W t31.4 37.46,12.11,-72 v 0.2 stick 0.68,-0.75 wants left 0.90 is left 1.17 room at 1.1: . . . . . . . . . . touching - | home 0.29 | home 0.67 | home 0.88 | home 0.88
+nv_e115 98s W t31.6 37.44,12.11,-71 v 0.1 stick 0.79,-0.75 wants left 0.65 is left 1.18 room at 1.1: . . . . g0.10 . . . . . touching - | home 0.29 | home 0.72 | home 0.93 | home 0.93
+nv_e115 98s W t31.8 37.42,12.11,-72 v 0.3 stick 0.88,-0.75 wants left 0.35 is left 1.17 room at 1.1: . . . . g0.10 . . . . . touching home 0.02 | home 0.32 | home 0.70 | home 0.90 | home 0.90
+nv_e115 98s W t32.0 37.44,12.08,-73 v 0.0 stick 0.94,-0.75 wants left 0.05 is left 1.14 room at 1.1: . . . . g0.10 . . . . . touching - | home 0.30 | home 0.62 | home 0.81 | home 0.81
+nv_e115 98s W t32.2 37.44,12.05,-74 v 0.2 stick 0.92,-0.75 wants left 0.00 is left 1.11 room at 1.1: . . . . g0.10 . . . . . touching home 0.01 | home 0.31 | home 0.52 | home 0.70 | home 0.70
+nv_e115 98s W t32.4 37.44,12.01,-75 v 0.2 stick 0.89,-0.75 wants left 0.00 is left 1.08 room at 1.1: . . . . g0.10 . . . . . touching home 0.01 | home 0.25 | home 0.44 | home 0.60 | home 0.60
+nv_e115 98s W t32.6 37.45,11.98,-76 v 0.2 stick 0.86,-0.75 wants left 0.00 is left 1.04 room at 1.1: . . . . g0.09 . . . . . touching home 0.01 | home 0.18 | home 0.35 | home 0.50 | home 0.50
+nv_e115 98s W t32.8 37.47,11.95,-77 v 0.1 stick 0.84,-0.75 wants left 0.00 is left 1.02 room at 1.1: . . . . g0.08 . . . . . touching - | home 0.12 | home 0.27 | home 0.41 | home 0.41
+nv_e115 98s W t33.0 37.43,11.93,-78 v 0.5 stick 0.81,-1.00 wants left 0.00 is left 1.00 room at 1.1: . . . . g0.08 . . . . . touching - | home 0.06 | home 0.20 | home 0.32 | home 0.32
+nv_e115 98s W t33.2 37.22,11.90,-81 v 1.4 stick 0.71,-1.00 wants left 0.03 is left 0.96 room at 1.1: . . . . . . . . . . touching - | - | home 0.02 | home 0.06 | home 0.06
+nv_e115 98s W t33.4 36.83,11.86,-85 v 2.3 stick 0.57,-1.00 wants left 0.19 is left 0.90 room at 1.1: . . . . . . . . . . touching - | - | - | - | -
+nv_e115 98s W t33.6 36.26,11.82,-88 v 3.2 stick 0.41,-1.00 wants left 0.35 is left 0.85 room at 1.1: . . . . . . . . . . touching - | - | - | - | -
+nv_e115 98s W t33.8 35.53,11.80,-90 v 4.0 stick 0.27,-1.00 wants left 0.51 is left 0.80 room at 1.1: . . . . . . . . . . touching - | - | - | - | -
+nv_e115 98s W t34.0 34.62,11.79,-90 v 4.9 stick -0.16,-1.00 wants left 0.67 is left 0.77 room at 1.1: . . . . . . . . . . touching - | - | - | - | -
+nv_e115 98s W t34.2 33.53,11.81,-90 v 5.8 stick -0.24,-1.00 wants left 0.83 is left 0.76 room at 1.1: . . . . . . . . . . touching - | - | - | - | -
+nv_e115 98s W t34.4 32.27,11.84,-89 v 6.7 stick -0.24,-1.00 wants left 0.90 is left 0.75 room at 1.1: . . . . . . . . . . touching - | - | - | - | -
+nv_e115 98s W t34.6 30.83,11.88,-89 v 7.6 stick -0.22,-1.00 wants left 0.90 is left 0.75 room at 1.1: . . . . . . . . . . touching - | - | - | - | -
+nv_e115 98s W t34.8 29.22,11.93,-88 v 8.4 stick -0.22,-1.00 wants left 0.90 is left 0.76 room at 1.1: . . . . . . . . . . touching - | - | - | - | -
+nv_e115 98s W t35.0 27.43,11.99,-88 v 9.3 stick -0.20,-1.00 wants left 0.90 is left 0.77 room at 1.1: . . . . . . . . . . touching - | - | - | - | -
+nv_e115 98s W t35.2 25.47,12.07,-88 v 10.2 stick -0.18,-1.00 wants left 0.90 is left 0.78 room at 1.1: . . . . . . . . . . touching - | - | - | - | -
+nv_e115 98s W t35.4 23.33,12.15,-88 v 11.1 stick 0.22,-1.00 wants left 0.70 is left 0.80 room at 1.1: . . . . . . . . . . touching - | - | - | - | -
+nv_e115 98s W t35.6 21.01,12.21,-88 v 12.0 stick 0.30,-1.00 wants left 0.40 is left 0.80 room at 1.1: . . . . . . . . . . touching - | - | - | - | -
+nv_e115 109s ok DRIVE to Clubhouse from 115,370: 713 m in 68 s, longest stood still 0.2 s, stopped at -257.9,42.3
+nv_e115 116s ok DRIVE to Clubhouse from -73,149 keeping left: 356 m in 45 s, longest stood still 0.5 s, stopped at -257.7,41.8
+nv_e115 116s NAVCLEAR NOT RIGHT: 1 things (sandybay)
+nv_e115 116s no errors
