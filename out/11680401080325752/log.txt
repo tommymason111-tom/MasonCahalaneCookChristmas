@@ -1,0 +1,276 @@
+AQT3 47s round 1: took 12 s, out of the car 0, knocks 0
+AQT3 59s round 2: took 12 s, out of the car 0, knocks 0
+AQT3 59s 
+way round 333 m, xr true, knocking things off so nothing's in the way
+the suitcase ready 11.4 s after the timing began, in the stood part
+stood: pictures 843 middle 14.3 95% 49.5 99% 83.2 over 20: 247 over 40: 74 over 100: 5 LONGEST 166 121 105 103 103 97
+getting in: pictures 118 middle 11.0 95% 46.1 99% 96.5 over 20: 14 over 40: 7 over 100: 1 LONGEST 203 97 83 59 51 46
+round 1: pictures 691 middle 12.0 95% 20.3 99% 30.4 over 20: 36 over 40: 0 over 100: 0 LONGEST 36 35 34 32 32 31
+round 2: pictures 668 middle 11.1 95% 25.2 99% 32.6 over 20: 63 over 40: 1 over 100: 0 LONGEST 40 38 37 34 33 33
+
+longest pieces between two step()s:
+  315 ms (1) Ragdoll.pause main.js 185:202 < pace npc.js 28:86
+  15 ms (1) things beach_shapes.js 125:9 < Module.beach beach_shapes.js 218:164
+  12 ms (1) further beach_shapes.js 110:350 < Module.beach beach_shapes.js 218:245
+  11 ms (1) further beach_shapes.js 111:265 < Module.beach beach_shapes.js 218:245
+  9 ms (1) things beach_shapes.js 117:560 < Module.beach beach_shapes.js 218:164
+  9 ms (1) things beach_shapes.js 117:538 < Module.beach beach_shapes.js 218:164
+  8 ms (1) sandPicture beach_shapes.js 28:243 < Module.beach beach_shapes.js 218:73
+  8 ms (1) bumps beach_shapes.js 25:180 < sandPicture beach_shapes.js 28:110
+  8 ms (1) cells beach_shapes.js 27:188 < seaPicture beach_shapes.js 29:109
+  7 ms (1) things beach_shapes.js 116:119 < Module.beach beach_shapes.js 218:170
+  7 ms (2) cells beach_shapes.js 27:188 < seaPicture beach_shapes.js 29:103
+  6 ms (1) Module.beach beach_shapes.js 219:259 < Beach.load beach.js 28:36
+  6 ms (1) sand beach_shapes.js 134:48 < Module.beach beach_shapes.js 218:22
+AQT3 59s stood #3  62 ms (game 2, drawing 0, on the side 60) textures 1 shapes 9 shaders 0 heap 0.2 
+      handed over: 6 picture by drawing 17.88 MB; 9 shape by drawing 3.67 MB; 4 astc by drawing 0.68 MB 
+      first drawn 9: 4.7 SM  Mesh/MeshLambertMaterial ; 3.1 SM  Mesh/ShaderMaterial tex+1 ; 0.1 S  Mesh/MeshLambertMaterial ; 0.1 SM  Mesh/MeshPhongMaterial ; 0.1 S  Mesh/things ; 0.0 S  Mesh/things ; 0.0 S  Mesh/things 
+      itself: 5 getProgramParameter, 3 setup three.module.js:21758, 2 set needsUpdate three.module.js:9722, 2 multiplyMatrices three.module.js:6301
+      in all: 15 drawAside main.js:759, 14 into main.js:144, 7 R.renderBufferDirect, 5 getProgramParameter
+AQT3 59s stood #18  166 ms (game 9, drawing 0, on the side 157) textures 6 shapes 5 shaders 0 heap 3.8 
+      handed over: 10 picture by drawing 3.44 MB; 28 shape by drawing 3.32 MB; 1 shape again by go details_25b.js 493 0.13 MB 
+      first drawn 145: 4.8 SM  SkinnedMesh/MeshLambertMaterial tex+1 ; 4.0 SM  SkinnedMesh/MeshLambertMaterial tex+1 ; 3.9 SM  SkinnedMesh/MeshLambertMaterial tex+1 ; 2.2 SM  SkinnedMesh/MeshLambertMaterial tex+1 ; 1.7 M  Sprite/SpriteMaterial tex+1 ; 0.9 SM food batch Mesh/MeshPhongMaterial ; 0.4 SM loose-batch Mesh/things: glass 
+      itself: 11 setProgram three.module.js:30647, 6 onDeviceFrame __iwer.js:6134, 3 WebGLRenderer.renderBufferDirect three.module.js:29609, 3 projectObject three.module.js:30184, 2 who, 2 (program), 2 Vector2 three.module.js:641
+      in all: 38 go details_25b.js:491, 38 face main.js:787, 38 rehearse main.js:786, 30 R.renderBufferDirect, 3 base quality.js:502, 3 drawCasters quality.js:471, 3 sm.render quality.js:503
+AQT3 59s stood #35  47 ms (game 2, drawing 0, on the side 46) textures 0 shapes 0 shaders 0 heap -18.3 
+      handed over: 1 shader by drawing; 4 picture by drawing 2.48 MB; 8 shape again by go details_25b.js 493 1.00 MB; 4 shape again by drawing 0.50 MB; 3 shape by drawing 0.43 MB  
+      itself: 6 world.solver.solve physfast.js:71, 5 update cannon-es.js:6304, 4 setValueM4 three.module.js:18564, 2 world.solver.solve physics.js:104, 2 lay occlude.js:117
+      in all: 34 rehearse main.js:786, 18 internalStep cannon-es.js:12553, 18 step cannon-es.js:12508, 18 step physics.js:115, 12 into main.js:144, 10 world.solver.solve physics.js:104, 7 R.renderBufferDirect, 7 world.solver.solve physfast.js:71, 5 update cannon-es.js:6304
+AQT3 59s stood #37  48 ms (game 2, drawing 0, on the side 46) textures 0 shapes 2 shaders 0 heap 3.9 
+      handed over: 1 shader by drawing; 6 shape again by drawing 0.75 MB; 1 picture by drawing 0.73 MB; 5 shape again by go details_25b.js 493 0.63 MB 
+      first drawn 3: 0.0 S tewkes out-2,0 Mesh/MeshLambertMaterial ; 0.0 S tewkes out-3,0 Mesh/MeshLambertMaterial ; 0.0 S stood Mesh/things 
+      itself: 2 tagOf npc.js:47, 2 world.solver.solve physfast.js:71, 2 (anon) things.js:74, 2 setProgram three.module.js:30647
+      in all: 19 rehearse main.js:786, 12 into main.js:144, 6 R.renderBufferDirect, 5 bring npc.js:182, 4 Local npc.js:52
+AQT3 59s stood #52  83 ms (game 44, drawing 40, on the side 0) textures 0 shapes 4 shaders 0 heap 1.7 
+      handed over: 3 shader by drawing; 1 picture by drawing 0.66 MB 
+      first drawn 4: 0.1 S the tiny mince pie> Mesh/things ; 0.1 SM the tiny mince pie>the note Mesh/MeshLambertMaterial ; 0.0 SM  Mesh/MeshBasicMaterial ; 0.0 SM  Mesh/MeshBasicMaterial 
+      itself: 18 hands gait.js:190, 12 update games.js:409, 11 wristFx player.js:823, 10 setValueM3 three.module.js:18537, 7 seqWithValue three.module.js:19384, 6 bindBuffer, 4 solve gait.js:522, 3 setValueM4 three.module.js:18564, 2 move physfast.js:100
+      in all: 82 tick main.js:189, 30 render look.js:136, 30 X.look.render, 24 update character.js:480, 24 updateCast main.js:873, 23 update gait.js:176, 23 setIdlePose character.js:321, 21 R.renderBufferDirect, 18 hands gait.js:190, 14 update player.js:273, 12 update games.js:409, 11 wristFx player.js:823, 6 bindBuffer, 4 solve gait.js:522
+AQT3 59s stood #53  50 ms (game 19, drawing 31, on the side 0) textures 2 shapes 0 shaders 0 heap 1.4 
+      handed over: 3 shader by drawing; 3 picture by drawing 1.47 MB; 1 shape again by drawing 0.13 MB  
+      itself: 6 setValueM4 three.module.js:18564, 6 get eatFraction foods.js:573, 6 (anon) details_25b.js:116, 5 copy three.module.js:4066, 5 texSubImage2D, 4 intersectsObject three.module.js:13499, 2 multiplyMatrices three.module.js:6301, 2 identity three.module.js:3703
+      in all: 50 tick main.js:189, 26 render look.js:136, 26 X.look.render, 17 R.renderBufferDirect, 9 update character.js:480, 9 updateCast main.js:873, 6 update1 foods.js:730, 6 update foods.js:714, 6 get eatFraction foods.js:573, 6 update details.js:122, 6 sync ragdoll.js:1919, 5 texSubImage2D, 5 P.<computed>, 5 gl.<computed> chipload.js:18, 4 update rig.js:916, 4 F.update motion.js:282
+AQT3 59s stood #57  77 ms (game 47, drawing 28, on the side 3) textures 0 shapes 0 shaders 1 heap 4.5 
+      handed over: 2 shader by drawing; 2 picture by drawing 0.81 MB; 5 shape again by drawing 0.63 MB  
+      itself: 10 update gait.js:176, 9 projectObject three.module.js:30184, 8 measureText, 8 build solid.js:17, 8 (idle), 8 multiplyMatrices three.module.js:6301, 6 getRGB three.module.js:8987, 5 pivotM ragdoll.js:21, 4 tint party.js:40
+      in all: 67 tick main.js:189, 27 render look.js:136, 27 X.look.render, 27 load party.js:29, 27 load extras.js:31, 25 update character.js:480, 22 updateCast main.js:873, 22 button party.js:38, 12 setIdlePose character.js:321, 11 word party.js:57, 11 face party.js:55, 10 sync ragdoll.js:1919, 10 update gait.js:176, 9 R.renderBufferDirect, 8 measureText, 8 build solid.js:17
+AQT3 59s stood #58  79 ms (game 16, drawing 24, on the side 39) textures 1 shapes 3 shaders 0 heap 6.6 
+      handed over: 1 shader by drawing; 3 picture by drawing 1.06 MB; 6 shape again by drawing 0.75 MB; 3 shape by drawing 0.19 MB 
+      first drawn 3: 8.6 SM  Mesh/MeshPhongMaterial tex+1 ; 0.2 SM  Mesh/MeshBasicMaterial ; 0.2 SM  Mesh/MeshPhongMaterial 
+      itself: 9 TorusGeometry three.module.js:41130, 6 makeBall party.js:61, 5 R.renderBufferDirect, 5 (program), 3 getProgramParameter, 3 BufferAttribute three.module.js:9992, 3 load party.js:29, 2 update rig.js:916, 2 set three.module.js:5979
+      in all: 39 tick main.js:189, 24 load party.js:29, 24 render look.js:136, 24 X.look.render, 21 makeBall party.js:61, 16 R.renderBufferDirect, 11 update character.js:480, 11 updateCast main.js:873, 4 sync ragdoll.js:1919, 3 getProgramParameter
+AQT3 59s stood #59  78 ms (game 28, drawing 25, on the side 25) textures 0 shapes 0 shaders 4 heap 5.1 
+      handed over: 5 shader by drawing; 5 shape again by drawing 0.63 MB; 1 picture by drawing 0.25 MB; 3 shape by drawing 0.19 MB  
+      itself: 5 multiply three.module.js:6289, 5 n.clear tewkes.js:390, 5 path1 nav.js:51, 3 updateWorldMatrix three.module.js:7851, 3 multiplyMatrices three.module.js:6301, 2 needsUpdate three.module.js:15387, 2 get nav.js:61, 2 (program), 2 WebGLRenderer.renderBufferDirect three.module.js:29609
+      in all: 53 tick main.js:189, 22 render look.js:136, 22 X.look.render, 15 R.renderBufferDirect, 13 update character.js:480, 13 updateCast main.js:873, 12 path1 nav.js:51, 12 path nav.js:50, 12 move teddy.js:258, 12 update teddy.js:376, 11 sync ragdoll.js:1919, 5 load party.js:29, 5 n.clear tewkes.js:390, 5 update rig.js:916, 5 F.update motion.js:282, 5 renderer.compileAsync main.js:125
+AQT3 59s stood #61  57 ms (game 11, drawing 46, on the side 0) textures 1 shapes 0 shaders 0 heap 1.5 
+      handed over: 6 shader by drawing; 1 picture by drawing 0.25 MB; 2 shape again by drawing 0.25 MB; 3 shape by drawing 0.19 MB  
+      itself: 10 setProgram three.module.js:30647, 6 renderObject three.module.js:22640, 6 whereIs quality.js:439, 5 pixelStorei, 4 update three.module.js:13833, 3 arraysEqual three.module.js:18344, 3 (program), 3 multiplyMatrices three.module.js:6301, 2 (idle)
+      in all: 55 tick main.js:189, 46 render look.js:136, 46 X.look.render, 25 R.renderBufferDirect, 17 sm.render quality.js:503, 11 base quality.js:502, 11 drawCasters quality.js:471, 6 whereIs quality.js:439, 6 sortCasters quality.js:459, 5 pixelStorei, 5 update character.js:480, 5 updateCast main.js:873
+AQT3 59s stood #62  50 ms (game 30, drawing 17, on the side 2) textures 0 shapes 0 shaders 0 heap 9.3 
+      handed over: 6 shader by drawing; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.40 MB; 1 picture by drawing 0.25 MB; 2 shape again by drawing 0.25 MB; 3 shape by drawing 0.19 MB  
+      itself: 12 createObjectURL, 8 update player.js:273, 6 tick solid.js:16, 3 multiplyMatrices three.module.js:6301, 2 update rig.js:916, 2 Rig.hemStep rig.js:961, 2 (program), 2 update extras.js:45, 2 between teddybody.js:83
+      in all: 46 tick main.js:189, 14 update extras.js:45, 13 ready party_music.js:83, 13 update party.js:134, 12 createObjectURL, 8 update player.js:273, 7 sync ragdoll.js:1919, 7 update character.js:480, 7 updateCast main.js:873, 7 render look.js:136, 7 X.look.render, 6 tick solid.js:16, 4 update rig.js:916, 4 F.update motion.js:282, 3 R.renderBufferDirect
+AQT3 59s stood #65  53 ms (game 21, drawing 29, on the side 3) textures 2 shapes 1 shaders 0 heap 1.3 
+      handed over: 5 shader by drawing; 3 astc by sharper sharper.js 32 < sharpen famtex.js 84 1.28 MB; 7 shape by drawing 1.14 MB; 2 astc by drawing 0.56 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.40 MB 
+      first drawn 1: 1.2 S  SkinnedMesh/MeshDepthMaterial tex+2 
+      itself: 6 (program), 4 onFrameStart __iwer.js:10140, 3 arraysEqual three.module.js:18344, 3 updateMatrix three.module.js:7803, 3 setValueAtTime, 2 refreshTransformUniform three.module.js:27951, 2 updateWristParent player.js:972, 2 (anon) tewkes.js:326, 2 build solid.js:17
+      in all: 45 tick main.js:189, 27 render look.js:136, 27 X.look.render, 16 R.renderBufferDirect, 5 sm.render quality.js:503, 5 base quality.js:502, 5 drawCasters quality.js:471, 4 onFrameStart __iwer.js:10140, 4 update character.js:480, 4 updateCast main.js:873, 4 room.update tewkes.js:325, 4 room.update sandybay_garden.js:121
+AQT3 59s stood #68  56 ms (game 36, drawing 20, on the side 0) textures 0 shapes 0 shaders 0 heap 3.3 
+      handed over: 2 shader by drawing; 6 astc by sharper sharper.js 32 < sharpen famtex.js 84 2.75 MB; 7 shape by drawing 1.14 MB; 2 astc by drawing 0.56 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.40 MB  
+      itself: 10 setFromAxisAngle three.module.js:3563, 5 updateCast main.js:873, 4 Rig.hemStep rig.js:961, 4 spring motion.js:34, 3 copy three.module.js:4066, 3 tick solid.js:16, 3 multiply three.module.js:6289, 2 look occlude.js:173, 2 lay occlude.js:117
+      in all: 56 tick main.js:189, 30 updateCast main.js:873, 25 update character.js:480, 20 X.look.render, 20 sync ragdoll.js:1919, 19 render look.js:136, 9 R.renderBufferDirect, 7 F.update motion.js:282, 4 Rig.hemStep rig.js:961, 4 update rig.js:916, 4 spring motion.js:34, 4 tick solid.js:16
+AQT3 59s stood #75  62 ms (game 41, drawing 21, on the side 0) textures 0 shapes 0 shaders 0 heap 1.6 
+      handed over: 2 shader by drawing; 9 astc by sharper sharper.js 32 < sharpen famtex.js 84 4.39 MB  
+      itself: 10 tick solid.js:16, 5 set three.module.js:5979, 5 late gait.js:647, 5 pose motion.js:166, 4 solveLegs gait.js:577, 4 multiplyMatrices three.module.js:6301, 4 onQuaternionChange three.module.js:7287, 4 setProgram three.module.js:30647, 3 isReady stereo.js:58
+      in all: 59 tick main.js:189, 26 update character.js:480, 26 updateCast main.js:873, 19 render look.js:136, 19 X.look.render, 10 R.renderBufferDirect, 10 sync ragdoll.js:1919, 10 tick solid.js:16, 9 late gait.js:647, 9 animate ragdoll.js:1800, 5 pose motion.js:166, 4 solveLegs gait.js:577, 4 update rig.js:916, 4 F.update motion.js:282, 3 base quality.js:502, 3 drawCasters quality.js:471
+AQT3 59s stood #78  60 ms (game 32, drawing 29, on the side 0) textures 0 shapes 1 shaders 2 heap 3.6 
+      handed over: 3 shader by drawing; 8 astc by sharper sharper.js 32 < sharpen famtex.js 84 3.67 MB 
+      first drawn 1: 28.3 SM  Mesh/RawShaderMaterial 
+      itself: 27 getProgramParameter, 6 setFromRotationMatrix three.module.js:6967, 6 update character.js:480, 6 copy three.module.js:8882, 5 applyMatrix4 three.module.js:5367, 5 multiplyMatrices three.module.js:6301, 3 updateMatrix three.module.js:7803, 3 update player.js:273, 3 Rig.hemStep rig.js:961
+      in all: 58 tick main.js:189, 39 R.renderBufferDirect, 30 rightly sharper.js:48, 27 getProgramParameter, 27 render look.js:136, 27 X.look.render, 17 update character.js:480, 17 updateCast main.js:873, 9 update rig.js:916, 9 F.update motion.js:282, 9 sync ragdoll.js:1919, 6 update tewkes_props.js:51, 6 fl.update details_25.js:155, 6 room.update tewkes.js:325, 6 room.update sandybay_garden.js:121, 4 update player.js:273
+AQT3 59s stood #79  121 ms (game 27, drawing 60, on the side 34) textures 2 shapes 0 shaders 0 heap 3.4 
+      handed over: 3 shader by drawing; 5 astc by sharper sharper.js 32 < sharpen famtex.js 84 2.20 MB  
+      itself: 18 multiplyMatrices three.module.js:6301, 12 talkPose character.js:408, 6 renderer.renderBufferDirect stereo.js:69, 5 updateMatrixWorld three.module.js:7811, 5 setValueV3f three.module.js:18439, 4 setFromRotationMatrix three.module.js:6967, 4 load wardrobe.js:27, 4 f stereo.js:41, 3 setValueV1f three.module.js:18398
+      in all: 78 tick main.js:189, 56 render look.js:136, 56 X.look.render, 29 R.renderBufferDirect, 21 updateCast main.js:873, 20 update character.js:480, 12 talkPose character.js:408, 7 update rig.js:916, 7 F.update motion.js:282, 7 sync ragdoll.js:1919, 4 load wardrobe.js:27
+AQT3 59s stood #85  61 ms (game 21, drawing 25, on the side 15) textures 0 shapes 0 shaders 0 heap 1.2 
+      handed over: 2 shader by drawing; 2 picture by asideTick paintaside.js 97 < Object.frame main.js 955 1.00 MB; 1 astc by sharper sharper.js 32 < sharpen famtex.js 84 0.50 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.28 MB  
+      itself: 10 bindVertexArray, 10 updateMatrix three.module.js:7803, 5 middle reach.js:86, 5 Rig.hemStep rig.js:961, 3 update npc.js:156, 2 isReady stereo.js:58, 2 multiplyMatrices three.module.js:6301
+      in all: 45 tick main.js:189, 19 render look.js:136, 19 X.look.render, 15 R.renderBufferDirect, 10 bindVertexArray, 10 updateMovers loose.js:93, 10 update loose.js:225, 7 update character.js:480, 7 updateCast main.js:873, 6 update rig.js:916, 6 F.update motion.js:282, 6 sync ragdoll.js:1919, 5 Rig.hemStep rig.js:961, 5 middle reach.js:86, 5 find reach.js:139, 5 update reach.js:184
+AQT3 59s stood #89  59 ms (game 14, drawing 20, on the side 25) textures 0 shapes 0 shaders 0 heap 1.2 
+      handed over: 2 picture by asideTick paintaside.js 97 < Object.frame main.js 955 1.00 MB; 2 astc by sharper sharper.js 32 < sharpen famtex.js 84 0.89 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.28 MB  
+      itself: 8 move teddy.js:258, 5 setValue three.module.js:19350, 5 uniformMatrix4fv, 4 onRotationChange three.module.js:7281
+      in all: 33 tick main.js:189, 16 render look.js:136, 16 X.look.render, 15 R.renderBufferDirect, 8 move teddy.js:258, 8 update teddy.js:376, 5 uniformMatrix4fv, 4 out.update tewkes_garden.js:359, 4 room.update tewkes.js:325, 4 room.update sandybay_garden.js:121, 4 updateCast main.js:873
+AQT3 59s stood #94  47 ms (game 18, drawing 29, on the side 0) textures 0 shapes 0 shaders 0 heap 1.8 
+      handed over: 2 astc by sharper sharper.js 32 < sharpen famtex.js 84 0.89 MB; 1 picture by asideTick paintaside.js 97 < Object.frame main.js 955 0.50 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.28 MB; 1 shape again by drawing 0.13 MB  
+      itself: 10 updateMatrix three.module.js:7803, 8 WebGLRenderer.renderBufferDirect three.module.js:29609, 7 projectObject three.module.js:30184, 6 turnSmooth character.js:772, 3 renderObjects three.module.js:30446, 3 tick main.js:189, 2 at teddybody.js:159, 2 update details.js:122
+      in all: 47 tick main.js:189, 30 render look.js:136, 30 X.look.render, 10 R.renderBufferDirect, 9 update character.js:480, 9 updateCast main.js:873, 6 turnSmooth character.js:772, 6 base quality.js:502, 6 drawCasters quality.js:471, 6 sm.render quality.js:503
+AQT3 59s stood #95  46 ms (game 19, drawing 28, on the side 0) textures 0 shapes 0 shaders 0 heap 1.1 
+      handed over: 2 astc by sharper sharper.js 32 < sharpen famtex.js 84 0.89 MB; 1 shape again by drawing 0.13 MB  
+      itself: 9 texSubImage2D, 6 updateMatrixWorld three.module.js:7811, 5 decompose three.module.js:6684, 4 hides occlude.js:168, 3 (anon) details_more2.js:131, 2 projectObject three.module.js:30184, 2 aim ragdoll.js:1870, 2 sub three.module.js:4116
+      in all: 43 tick main.js:189, 28 render look.js:136, 28 X.look.render, 17 R.renderBufferDirect, 10 update character.js:480, 10 updateCast main.js:873, 9 texSubImage2D, 9 P.<computed>, 9 gl.<computed> chipload.js:18, 8 sync ragdoll.js:1919, 5 Character.bub.userData.place character.js:74, 5 Character.bub.onBeforeRender character.js:76, 4 hides occlude.js:168, 3 update details.js:122
+AQT3 59s stood #96  50 ms (game 28, drawing 23, on the side 0) textures 0 shapes 0 shaders 0 heap 1.4 
+      handed over: 1 shape again by drawing 0.13 MB  
+      itself: 11 update gait.js:176, 8 build wood_look.js:138, 6 projectObject three.module.js:30184, 5 build solid.js:17, 4 disable three.module.js:23208, 4 P.<computed>, 3 look life.js:241, 3 setup three.module.js:15263, 3 Rig.hemStep rig.js:961
+      in all: 50 tick main.js:189, 23 render look.js:136, 23 X.look.render, 17 updateCast main.js:873, 15 update character.js:480, 14 R.renderBufferDirect, 11 update gait.js:176, 11 setIdlePose character.js:321, 8 build wood_look.js:138, 5 build solid.js:17, 5 tick solid.js:16, 4 P.<computed>, 4 update rig.js:916, 4 F.update motion.js:282, 4 sync ragdoll.js:1919, 3 look life.js:241
+AQT3 59s stood #100  49 ms (game 20, drawing 26, on the side 3) textures 0 shapes 0 shaders 0 heap 1.3 
+      handed over: 1 shape again by drawing 0.13 MB  
+      itself: 13 updateMatrix three.module.js:7803, 7 setProgram three.module.js:30647, 6 wrap gait.js:56, 4 (program), 3 update rig.js:916, 3 Rig.hemStep rig.js:961
+      in all: 45 tick main.js:189, 26 render look.js:136, 26 X.look.render, 18 update character.js:480, 18 updateCast main.js:873, 10 R.renderBufferDirect, 9 setIdlePose character.js:321, 8 update gait.js:176, 7 sync ragdoll.js:1919, 6 wrap gait.js:56, 6 update rig.js:916, 6 F.update motion.js:282
+AQT3 59s stood #104  65 ms (game 11, drawing 50, on the side 4) textures 0 shapes 0 shaders 0 heap 1.1 
+      handed over: 4 astc by Module.sharpen surfaces.js 104 1.12 MB; 2 astc by sharper sharper.js 32 < sharpen famtex.js 84 0.99 MB; 3 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.63 MB  
+      itself: 11 uniform1f, 8 renderObjects three.module.js:30446, 7 updateMatrixWorld three.module.js:7811, 6 update details.js:122, 5 bindVertexArray, 5 uniformMatrix4fv, 4 bindTexture, 4 uniformMatrix3fv, 3 squashBones motion.js:284
+      in all: 57 tick main.js:189, 48 render look.js:136, 48 X.look.render, 30 R.renderBufferDirect, 16 base quality.js:502, 16 drawCasters quality.js:471, 16 sm.render quality.js:503, 11 uniform1f, 6 update details.js:122, 5 bindVertexArray, 5 uniformMatrix4fv, 4 bindTexture, 4 uniformMatrix3fv, 3 squashBones motion.js:284, 3 F.update motion.js:282, 3 sync ragdoll.js:1919
+AQT3 59s stood #105  49 ms (game 22, drawing 27, on the side 0) textures 0 shapes 0 shaders 0 heap 1.5 
+      handed over: 3 astc by sharper sharper.js 32 < sharpen famtex.js 84 1.48 MB; 5 astc by Module.sharpen surfaces.js 104 1.23 MB; 3 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.63 MB  
+      itself: 13 updateMatrix three.module.js:7803, 8 toArray three.module.js:9158, 4 setValueV3f three.module.js:18439, 3 build solid.js:17, 3 texSubImage2D three.module.js:23734, 3 setProgram three.module.js:30647, 3 (anon) details_25.js:232, 2 (anon) s7:1, 2 setValueV1f three.module.js:18398
+      in all: 43 tick main.js:189, 27 render look.js:136, 27 X.look.render, 14 R.renderBufferDirect, 8 update tewkes_props.js:51, 8 fl.update details_25.js:155, 8 room.update tewkes.js:325, 8 room.update sandybay_garden.js:121, 3 update details.js:122, 3 base quality.js:502, 3 drawCasters quality.js:471, 3 sm.render quality.js:503
+AQT3 59s stood #110  65 ms (game 20, drawing 42, on the side 3) textures 0 shapes 0 shaders 0 heap 1.8 
+      handed over: 8 astc by sharper sharper.js 32 < sharpen famtex.js 84 3.88 MB; 7 astc by Module.sharpen surfaces.js 104 1.46 MB; 3 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.63 MB  
+      itself: 11 think npc.js:169, 11 reversePainterSortStable three.module.js:21344, 9 setProgram three.module.js:30647, 9 updateMatrixWorld three.module.js:7811, 9 build wood_look.js:138, 8 traverseVisible three.module.js:7773, 6 setValue three.module.js:19240, 3 noise wood_look.js:152, 3 (anon) details_more2.js:228
+      in all: 66 tick main.js:189, 47 render look.js:136, 47 X.look.render, 16 R.renderBufferDirect, 13 build wood_look.js:138, 11 think npc.js:169, 11 update npc.js:156, 8 sortCasters quality.js:459, 8 sm.render quality.js:503, 4 update details.js:122, 3 noise wood_look.js:152
+AQT3 59s stood #111  54 ms (game 9, drawing 31, on the side 14) textures 0 shapes 0 shaders 0 heap 3.6 
+      handed over: 8 astc by sharper sharper.js 32 < sharpen famtex.js 84 3.87 MB; 5 astc by Module.sharpen surfaces.js 104 0.90 MB  
+      itself: 18 build wood_look.js:138, 13 updateMatrixWorld three.module.js:7811, 12 disable three.module.js:23208, 8 arraysEqual three.module.js:18344, 2 toArray three.module.js:4635
+      in all: 44 tick main.js:189, 38 render look.js:136, 38 X.look.render, 23 build wood_look.js:138, 23 R.renderBufferDirect, 4 joined wood_look.js:158
+AQT3 59s stood #112  58 ms (game 17, drawing 21, on the side 19) textures 0 shapes 0 shaders 0 heap -26 
+      handed over: 7 astc by sharper sharper.js 32 < sharpen famtex.js 84 3.37 MB; 2 astc by Module.sharpen surfaces.js 104 0.23 MB  
+      itself: 12 updateMatrixWorld three.module.js:7811, 10 build solid.js:17, 8 toLine wood_look.js:18, 7 (garbage collector), 6 trees wood_look.js:160, 4 build wood_look.js:138, 3 get alphaTest three.module.js:9290, 3 slerp three.module.js:3805, 2 (program)
+      in all: 36 tick main.js:189, 20 render look.js:136, 20 X.look.render, 20 build wood_look.js:138, 15 trees wood_look.js:160, 10 build solid.js:17, 10 tick solid.js:16, 8 toLine wood_look.js:18, 7 (garbage collector), 7 R.renderBufferDirect, 6 updateCast main.js:873, 6 update character.js:480, 5 sync ragdoll.js:1919, 5 ground wood_look.js:22, 4 clear wood_look.js:161, 4 update rig.js:916
+AQT3 59s stood #113  66 ms (game 12, drawing 23, on the side 32) textures 0 shapes 0 shaders 0 heap 5.4 
+      handed over: 7 astc by sharper sharper.js 32 < sharpen famtex.js 84 3.42 MB; 1 astc by Module.sharpen surfaces.js 104 0.11 MB  
+      itself: 12 ground wood_look.js:22, 10 (program), 6 setValue three.module.js:19350, 5 uniformMatrix4fv, 5 floor wood_look.js:167, 4 path wood_look.js:19
+      in all: 22 floor wood_look.js:167, 22 build wood_look.js:138, 16 tick main.js:189, 15 render look.js:136, 15 X.look.render, 14 R.renderBufferDirect, 13 ground wood_look.js:22, 5 uniformMatrix4fv, 5 path wood_look.js:19
+AQT3 59s stood #114  63 ms (game 22, drawing 23, on the side 18) textures 0 shapes 0 shaders 0 heap 9.4 
+      handed over: 6 astc by sharper sharper.js 32 < sharpen famtex.js 84 2.93 MB  
+      itself: 25 floor wood_look.js:167, 10 floorDrawn ragdoll.js:1981, 9 uniformMatrix4fv, 7 Rig.hemStep rig.js:961, 6 lay occlude.js:117, 3 renderObjects three.module.js:30446, 2 (program), 2 has three.module.js:17531
+      in all: 46 tick main.js:189, 27 floor wood_look.js:167, 23 render look.js:136, 23 X.look.render, 20 update character.js:480, 20 updateCast main.js:873, 18 sync ragdoll.js:1919, 10 R.renderBufferDirect, 10 floorDrawn ragdoll.js:1981, 9 uniformMatrix4fv, 7 update rig.js:916, 7 F.update motion.js:282, 7 Rig.hemStep rig.js:961, 6 lay occlude.js:117, 6 begin occlude.js:93
+AQT3 59s stood #115  85 ms (game 30, drawing 29, on the side 26) textures 0 shapes 0 shaders 0 heap 9.5 
+      handed over: 6 astc by sharper sharper.js 32 < sharpen famtex.js 84 2.93 MB  
+      itself: 15 build solid.js:17, 9 updateMatrix three.module.js:7803, 9 update rig.js:916, 9 room.update sandybay_garden.js:121, 8 setValue three.module.js:19350, 7 floor wood_look.js:167, 4 (anon) perf.js:216, 4 sortCasters quality.js:459, 2 Rig.hemStep rig.js:961
+      in all: 65 tick main.js:189, 28 render look.js:136, 28 X.look.render, 16 build solid.js:17, 16 tick solid.js:16, 13 update character.js:480, 13 updateCast main.js:873, 11 sync ragdoll.js:1919, 10 update rig.js:916, 10 F.update motion.js:282, 9 syncDraw foods.js:594, 9 scene.onBeforeRender main.js:243, 9 room.update sandybay_garden.js:121, 8 R.renderBufferDirect, 7 floor wood_look.js:167, 4 sortCasters quality.js:459
+AQT3 59s stood #120  66 ms (game 28, drawing 26, on the side 11) textures 0 shapes 0 shaders 0 heap 43.5 
+      handed over: 7 astc by sharper sharper.js 32 < sharpen famtex.js 84 3.42 MB  
+      itself: 13 sync ragdoll.js:1919, 12 setFromRotationMatrix three.module.js:6967, 4 applyQuaternion three.module.js:4222, 4 update character.js:480, 3 whereIs quality.js:439, 2 copy three.module.js:4066, 2 (program), 2 bindTexture, 2 uniform1f
+      in all: 51 tick main.js:189, 33 update character.js:480, 33 updateCast main.js:873, 25 sync ragdoll.js:1919, 16 render look.js:136, 16 X.look.render, 12 update rig.js:916, 12 F.update motion.js:282, 7 R.renderBufferDirect, 6 sm.render quality.js:503, 5 solveLegs gait.js:577, 5 solve gait.js:522, 5 update gait.js:176, 5 setIdlePose character.js:321, 3 base quality.js:502, 3 drawCasters quality.js:471
+AQT3 59s stood #144  46 ms (game 14, drawing 23, on the side 9) textures 1 shapes 0 shaders 0 heap 1.2 
+      handed over: 8 shader by drawing; 14 astc by sharper sharper.js 32 < Module.sharpen things.js 111 7.00 MB; 25 astc by Module.sharpen surfaces.js 104 5.42 MB; 1 picture by drawing 2.00 MB; 3 astc by sharper sharper.js 32 < sharpen famtex.js 84 1.34 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.42 MB  
+      itself: 18 texSubImage2D, 13 isReady stereo.js:58, 8 updateCast main.js:873, 5 updateMatrixWorld three.module.js:7811
+      in all: 37 tick main.js:189, 24 render look.js:136, 24 X.look.render, 18 texSubImage2D, 18 P.<computed>, 18 gl.<computed> chipload.js:18, 18 ready extras.js:66, 16 R.renderBufferDirect, 12 updateCast main.js:873, 3 update character.js:480
+AQT3 59s stood #145  69 ms (game 29, drawing 27, on the side 13) textures 0 shapes 0 shaders 0 heap 1 
+      handed over: 8 shader by drawing; 14 astc by sharper sharper.js 32 < Module.sharpen things.js 111 7.00 MB; 25 astc by Module.sharpen surfaces.js 104 5.42 MB; 1 picture by drawing 2.00 MB; 3 astc by sharper sharper.js 32 < sharpen famtex.js 84 1.34 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.42 MB  
+      itself: 18 afterPose squad.js:655, 13 f stereo.js:41, 4 setFromRotationMatrix three.module.js:6967, 4 copy three.module.js:4066, 4 projectObject three.module.js:30184, 2 setValueV3f three.module.js:18439
+      in all: 55 tick main.js:189, 27 render look.js:136, 27 X.look.render, 25 update character.js:480, 25 updateCast main.js:873, 18 afterPose squad.js:655, 16 R.renderBufferDirect, 6 update rig.js:916, 6 F.update motion.js:282, 6 sync ragdoll.js:1919
+AQT3 59s stood #148  46 ms (game 22, drawing 24, on the side 0) textures 0 shapes 0 shaders 0 heap 1.1 
+      handed over: 8 shader by drawing; 10 astc by sharper sharper.js 32 < Module.sharpen things.js 111 5.00 MB; 18 astc by Module.sharpen surfaces.js 104 3.63 MB; 1 picture by drawing 2.00 MB  
+      itself: 14 updateMatrix three.module.js:7803, 7 multiplyQuaternions three.module.js:3787, 5 update three.module.js:18104, 5 copyArray three.module.js:18358, 2 getPose __iwer.js:3997, 2 drawCasters quality.js:471, 2 (program)
+      in all: 43 tick main.js:189, 24 render look.js:136, 24 X.look.render, 10 update character.js:480, 10 updateCast main.js:873, 9 updateMovers loose.js:93, 9 update loose.js:225, 8 R.renderBufferDirect, 7 pose motion.js:166, 3 drawCasters quality.js:471, 3 sm.render quality.js:503
+AQT3 59s stood #156  58 ms (game 23, drawing 36, on the side 0) textures 0 shapes 0 shaders 0 heap 1.1 
+      handed over: 11 astc by sharper sharper.js 32 < Module.sharpen things.js 111 5.50 MB; 20 astc by Module.sharpen surfaces.js 104 3.83 MB; 6 astc by sharper sharper.js 32 < sharpen famtex.js 84 2.90 MB; 3 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.63 MB; 1 picture by Extras.ready extras.js 66 0.32 MB  
+      itself: 15 bindTexture three.module.js:23648, 9 hipAt gait.js:345, 8 updateMatrix three.module.js:7803, 4 lay occlude.js:117, 2 renderObject three.module.js:30469, 2 (program)
+      in all: 50 tick main.js:189, 36 render look.js:136, 36 X.look.render, 16 R.renderBufferDirect, 12 updateCast main.js:873, 11 update character.js:480, 9 hipAt gait.js:345, 9 place gait.js:532, 9 solve gait.js:522, 9 update gait.js:176, 9 walkPose character.js:448, 9 walkPose squad.js:823, 9 c.walkPose habits.js:572, 4 lay occlude.js:117, 4 begin occlude.js:93
+AQT3 59s stood #181  97 ms (game 30, drawing 35, on the side 33) textures 0 shapes 0 shaders 0 heap 0.8 
+      handed over: 6 astc by sharper sharper.js 32 < sharpen famtex.js 84 2.82 MB; 7 astc by sharper sharper.js 32 < Module.sharpen things.js 111 2.81 MB; 6 astc by Module.sharpen surfaces.js 104 0.99 MB; 2 astc by sharper sharper.js 31 < Module.sharpen things.js 111 0.18 MB  
+      itself: 15 syncDraw foods.js:594, 14 advance gait.js:238, 6 (garbage collector), 5 updateMatrixWorld three.module.js:7811, 5 bindTexture, 4 e.<computed>, 4 afterUpdate squad.js:807
+      in all: 59 tick main.js:189, 35 render look.js:136, 35 X.look.render, 20 updateCast main.js:873, 20 update character.js:480, 15 syncDraw foods.js:594, 15 scene.onBeforeRender main.js:243, 14 advance gait.js:238, 14 update gait.js:176, 14 setIdlePose character.js:321, 13 R.renderBufferDirect, 6 (garbage collector), 5 bindTexture, 4 e.<computed>, 4 afterUpdate squad.js:807, 4 c.afterUpdate habits.js:571
+AQT3 59s stood #197  103 ms (game 13, drawing 10, on the side 80) textures 0 shapes 0 shaders 0 heap 0.9 
+      handed over: 15 astc by sharper sharper.js 32 < Module.sharpen things.js 111 7.32 MB; 3 astc by sharper sharper.js 32 < sharpen famtex.js 84 1.34 MB  
+      itself: 6 Rig.hemStep rig.js:961, 2 build solid.js:17, 2 projectObject three.module.js:30184
+      in all: 23 tick main.js:189, 10 render look.js:136, 10 X.look.render, 7 update character.js:480, 7 updateCast main.js:873, 7 sync ragdoll.js:1919, 6 Rig.hemStep rig.js:961, 6 update rig.js:916, 6 F.update motion.js:282, 5 R.renderBufferDirect
+AQT3 59s stood #203  103 ms (game 31, drawing 31, on the side 41) textures 0 shapes 0 shaders 0 heap 1.7 
+      handed over: 1 shader by drawing; 7 astc by sharper sharper.js 32 < Module.sharpen things.js 111 3.12 MB; 1 picture by drawing 2.47 MB; 4 shape by drawing 0.65 MB; 1 astc by sharper sharper.js 32 < sharpen famtex.js 84 0.49 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.40 MB  
+      itself: 18 Rig.hemStep rig.js:961, 11 uniformMatrix4fv, 9 sync ragdoll.js:1919, 6 copies occlude.js:154, 4 bindVertexArray, 4 setValueV3f three.module.js:18439, 4 getDimensions three.module.js:26399
+      in all: 63 tick main.js:189, 32 render look.js:136, 32 X.look.render, 28 update character.js:480, 28 updateCast main.js:873, 27 sync ragdoll.js:1919, 24 R.renderBufferDirect, 18 Rig.hemStep rig.js:961, 18 update rig.js:916, 18 F.update motion.js:282, 11 uniformMatrix4fv, 6 copies occlude.js:154, 6 begin occlude.js:93, 5 sm.render quality.js:503, 5 base quality.js:502, 5 drawCasters quality.js:471
+AQT3 59s stood #204  77 ms (game 12, drawing 29, on the side 37) textures 0 shapes 0 shaders 0 heap 5.9 
+      handed over: 1 shader by drawing; 1 picture by drawing 2.47 MB; 5 astc by sharper sharper.js 32 < Module.sharpen things.js 111 2.14 MB; 2 astc by sharper sharper.js 32 < sharpen famtex.js 84 0.99 MB; 4 shape by drawing 0.65 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.40 MB  
+      itself: 19 find stickers.js:19, 15 subVectors three.module.js:4136, 13 step teddybody.js:166, 6 slerp three.module.js:3805, 4 test three.module.js:7221, 4 bindVertexArray, 4 distanceTo three.module.js:4507, 3 WebGLRenderer.renderBufferDirect three.module.js:29609, 2 getComponent three.module.js:10170
+      in all: 40 load scanner.js:24, 40 find stickers.js:19, 39 tick main.js:189, 18 seg stickers.js:21, 16 render look.js:136, 16 X.look.render, 13 step teddybody.js:166, 13 pose teddy.js:310, 13 update teddy.js:376, 10 R.renderBufferDirect, 9 sm.render quality.js:503, 8 update character.js:480, 8 updateCast main.js:873, 8 drawCasters quality.js:471, 7 base quality.js:502, 7 sync ragdoll.js:1919
+AQT3 59s stood #205  47 ms (game 23, drawing 24, on the side 0) textures 0 shapes 0 shaders 0 heap 2.9 
+      handed over: 1 shader by drawing; 1 picture by drawing 2.47 MB; 3 astc by sharper sharper.js 32 < sharpen famtex.js 84 1.28 MB; 3 astc by sharper sharper.js 32 < Module.sharpen things.js 111 1.16 MB; 4 shape by drawing 0.65 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.40 MB  
+      itself: 12 lay occlude.js:117, 11 late gait.js:647, 9 out character.js:112, 6 updateMatrix three.module.js:7803, 6 divideScalar three.module.js:4281, 4 copy three.module.js:4066, 4 bindVertexArray, 3 who, 2 seg stickers.js:21
+      in all: 47 tick main.js:189, 24 render look.js:136, 24 X.look.render, 21 update character.js:480, 21 updateCast main.js:873, 20 animate ragdoll.js:1800, 15 find stickers.js:19, 15 load scanner.js:24, 15 seg stickers.js:21, 12 lay occlude.js:117, 12 begin occlude.js:93, 11 late gait.js:647, 9 Character.rag.constrain character.js:106, 9 out character.js:112, 6 R.renderBufferDirect, 4 bindVertexArray
+AQT3 59s stood #206  56 ms (game 23, drawing 21, on the side 13) textures 0 shapes 0 shaders 0 heap 1.3 
+      handed over: 1 picture by drawing 2.47 MB; 4 astc by sharper sharper.js 32 < sharpen famtex.js 84 1.77 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.40 MB  
+      itself: 10 projectObject three.module.js:30184, 8 build solid.js:17, 4 lay occlude.js:117, 3 qspring motion.js:43, 2 update character.js:480, 2 solveLegs gait.js:577
+      in all: 39 tick main.js:189, 21 render look.js:136, 21 X.look.render, 8 update character.js:480, 8 updateCast main.js:873, 8 build solid.js:17, 8 tick solid.js:16, 4 lay occlude.js:117, 4 begin occlude.js:93
+AQT3 59s stood #209  61 ms (game 18, drawing 24, on the side 20) textures 0 shapes 0 shaders 0 heap -26.9 
+      handed over: 7 astc by sharper sharper.js 32 < sharpen famtex.js 84 3.23 MB  
+      itself: 12 lay occlude.js:117, 9 find stickers.js:19, 6 look occlude.js:173, 6 ev gait.js:71, 5 late gait.js:647, 4 seg stickers.js:21, 4 (garbage collector), 4 load scanner.js:24, 3 update life.js:231
+      in all: 41 tick main.js:189, 24 render look.js:136, 24 X.look.render, 20 load scanner.js:24, 16 find stickers.js:19, 13 update character.js:480, 13 updateCast main.js:873, 12 lay occlude.js:117, 12 begin occlude.js:93, 11 late gait.js:647, 11 animate ragdoll.js:1800, 7 R.renderBufferDirect, 7 seg stickers.js:21, 6 look occlude.js:173, 6 hides occlude.js:168, 6 ev gait.js:71
+AQT3 59s stood #211  54 ms (game 22, drawing 23, on the side 9) textures 0 shapes 0 shaders 0 heap 1.8 
+      handed over: 7 astc by sharper sharper.js 32 < sharpen famtex.js 84 3.22 MB  
+      itself: 5 Rig.hemStep rig.js:961, 5 applyFlinch character.js:303, 4 lay occlude.js:117, 4 build solid.js:17, 4 render three.module.js:17791, 4 getDepthMaterial three.module.js:22552, 3 (anon) kit.js:343, 3 updateMatrixWorld three.module.js:7811, 3 hidesBox occlude.js:137
+      in all: 45 tick main.js:189, 23 render look.js:136, 23 X.look.render, 13 updateCast main.js:873, 13 update character.js:480, 10 R.renderBufferDirect, 7 sync ragdoll.js:1919, 6 update rig.js:916, 6 F.update motion.js:282, 5 Rig.hemStep rig.js:961, 5 applyFlinch character.js:303, 4 build solid.js:17, 4 tick solid.js:16, 4 lay occlude.js:117, 4 begin occlude.js:93, 4 load scanner.js:24
+AQT3 59s stood #216  50 ms (game 28, drawing 22, on the side 0) textures 0 shapes 0 shaders 0 heap 1 
+      handed over: 3 shader by drawing; 8 astc by sharper sharper.js 32 < sharpen famtex.js 84 3.67 MB; 2 astc by sharper sharper.js 31 < Module.sharpen things.js 111 0.20 MB  
+      itself: 11 find reach.js:139, 6 afterPose squad.js:655, 4 update three.module.js:13833, 4 projectObject three.module.js:30184, 3 setFromRotationMatrix three.module.js:6967, 3 Rig.hemStep rig.js:961, 2 (program), 2 activeTexture, 2 apply details_25.js:143
+      in all: 48 tick main.js:189, 20 render look.js:136, 20 X.look.render, 14 update character.js:480, 13 updateCast main.js:873, 11 find reach.js:139, 11 update reach.js:184, 11 update player.js:273, 7 R.renderBufferDirect, 7 update rig.js:916, 7 F.update motion.js:282, 7 sync ragdoll.js:1919, 6 afterPose squad.js:655
+AQT3 59s stood #219  46 ms (game 16, drawing 30, on the side 0) textures 0 shapes 0 shaders 0 heap 0.9 
+      handed over: 3 shader by drawing; 6 astc by sharper sharper.js 32 < sharpen famtex.js 84 2.69 MB; 3 astc by sharper sharper.js 32 < Module.sharpen things.js 111 1.13 MB; 2 astc by sharper sharper.js 31 < Module.sharpen things.js 111 0.20 MB  
+      itself: 6 updateMatrix three.module.js:7803, 5 lay occlude.js:117, 5 solve teddybody.js:232, 5 multiplyMatrices three.module.js:6301, 3 traverse three.module.js:7759, 3 refreshFogUniforms three.module.js:27963, 2 (anon) details_more2.js:127
+      in all: 45 tick main.js:189, 31 render look.js:136, 31 X.look.render, 8 R.renderBufferDirect, 8 begin occlude.js:93, 6 update character.js:480, 5 updateCast main.js:873, 5 lay occlude.js:117, 5 solve teddybody.js:232, 5 step teddybody.js:166, 5 pose teddy.js:310, 5 update teddy.js:376, 4 sync ragdoll.js:1919, 4 F.update motion.js:282, 3 copies occlude.js:154, 3 sm.render quality.js:503
+AQT3 59s stood #222  60 ms (game 16, drawing 13, on the side 31) textures 0 shapes 0 shaders 1 heap 4.7 
+      handed over: 4 shader by drawing; 6 astc by sharper sharper.js 32 < Module.sharpen things.js 111 2.63 MB; 4 astc by sharper sharper.js 32 < sharpen famtex.js 84 1.71 MB; 2 astc by sharper sharper.js 31 < Module.sharpen things.js 111 0.20 MB; 1 shape again by drawing 0.13 MB  
+      itself: 11 setValueM4 three.module.js:18564, 5 paint turbo.js:110, 4 multiplyMatrices three.module.js:6301, 4 ahead drive.js:183, 4 getParameters three.module.js:20650, 3 Rig.hemStep rig.js:961, 2 update drive.js:184, 2 now, 2 convertBufferAttribute three.module.js:11363
+      in all: 35 tick main.js:189, 25 ahead drive.js:183, 22 render look.js:136, 22 X.look.render, 17 make turbo.js:109, 14 R.renderBufferDirect, 7 update character.js:480, 6 updateCast main.js:873, 6 paint turbo.js:110, 6 sync ragdoll.js:1919, 5 update rig.js:916, 5 F.update motion.js:282, 5 renderer.compileAsync main.js:125, 5 early early.js:10, 4 base quality.js:502, 4 drawCasters quality.js:471
+AQT3 59s stood #256  61 ms (game 26, drawing 36, on the side 0) textures 0 shapes 0 shaders 0 heap 1.1 
+      handed over: 3 shader by drawing; 12 astc by sharper sharper.js 32 < sharpen famtex.js 84 5.67 MB; 5 picture by drawing 2.25 MB; 1 astc by sharper sharper.js 32 < Module.sharpen things.js 111 0.50 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.40 MB  
+      itself: 16 shiny stereo.js:27, 9 frame main.js:896, 6 basis teddybody.js:82, 5 (anon) ragdoll.js:1747, 5 traverseVisible three.module.js:7773, 3 wavePose moves.js:123, 2 (program)
+      in all: 54 tick main.js:189, 27 render look.js:136, 27 X.look.render, 18 R.renderBufferDirect, 11 updateCast main.js:873, 11 update character.js:480, 6 basis teddybody.js:82, 6 limb teddybody.js:257, 6 solve teddybody.js:232, 6 step teddybody.js:166, 6 pose teddy.js:310, 6 update teddy.js:376, 5 sm.render quality.js:503, 5 computeFK ragdoll.js:1742, 5 animate ragdoll.js:1800, 5 sortCasters quality.js:459
+AQT3 59s stood #260  50 ms (game 6, drawing 14, on the side 30) textures 2 shapes 1 shaders 0 heap 1.1 
+      handed over: 4 shader by drawing; 9 astc by sharper sharper.js 32 < sharpen famtex.js 84 4.15 MB; 5 picture by drawing 2.25 MB; 3 shape by drawing 1.72 MB; 3 astc by sharper sharper.js 32 < Module.sharpen things.js 111 1.48 MB; 2 astc by sharper sharper.js 31 < Module.sharpen things.js 111 0.50 MB 
+      first drawn 2: 0.1 S loose-batch Mesh/MeshDepthMaterial tex+2 ; 0.0 M loose-batch Mesh/MeshPhongMaterial 
+      itself: 4 distanceToPoint three.module.js:13311, 3 uniformMatrix4fv, 3 updateMatrixWorld three.module.js:7811, 3 toArray three.module.js:9158, 2 update gait.js:176
+      in all: 20 tick main.js:189, 16 render look.js:136, 16 X.look.render, 9 R.renderBufferDirect, 4 updateCast main.js:873, 3 uniformMatrix4fv
+AQT3 59s stood #261  68 ms (game 7, drawing 60, on the side 0) textures 0 shapes 0 shaders 1 heap -31.5 
+      handed over: 2 shader by drawing; 7 astc by sharper sharper.js 32 < sharpen famtex.js 84 3.18 MB; 5 picture by drawing 2.25 MB; 3 shape by drawing 1.72 MB; 4 astc by sharper sharper.js 32 < Module.sharpen things.js 111 1.60 MB; 2 astc by sharper sharper.js 31 < Module.sharpen things.js 111 0.50 MB  
+      itself: 9 getBindingState three.module.js:15320, 7 sort three.module.js:21464, 6 setValue three.module.js:19350, 6 who, 5 (garbage collector), 5 getProgramParameter, 3 updateMatrix three.module.js:7803, 3 replaceLightNums three.module.js:19633, 3 setFromProjectionMatrix three.module.js:13466
+      in all: 55 tick main.js:189, 55 render look.js:136, 55 X.look.render, 28 R.renderBufferDirect, 6 who, 6 P.<computed>, 6 gl.<computed> chipload.js:18, 5 (garbage collector), 5 getProgramParameter
+AQT3 59s stood #268  47 ms (game 8, drawing 16, on the side 23) textures 0 shapes 0 shaders 3 heap 6 
+      handed over: 5 shader by drawing; 11 astc by sharper sharper.js 32 < Module.sharpen things.js 111 5.02 MB; 3 shape by drawing 1.72 MB; 2 astc by sharper sharper.js 32 < sharpen famtex.js 84 0.74 MB; 2 astc by sharper sharper.js 31 < Module.sharpen things.js 111 0.50 MB  
+      itself: 8 multiplyMatrices three.module.js:6301, 7 (idle), 3 halfCase beach_shapes.js:189, 2 spill suitcase.js:37, 2 replaceLightNums three.module.js:19633, 2 (anon) ragdoll.js:1942, 2 load suitcase.js:23
+      in all: 25 tick main.js:189, 20 load suitcase.js:23, 15 render look.js:136, 15 X.look.render, 6 update character.js:480, 6 updateCast main.js:873, 6 caseShapes beach_shapes.js:204, 5 load extras.js:31, 5 renderer.compileAsync main.js:125, 5 ready extras.js:66, 5 sync ragdoll.js:1919, 4 pictures beach_shapes.js:215, 4 halfCase beach_shapes.js:189, 4 R.renderBufferDirect
+AQT3 59s stood #271  83 ms (game 24, drawing 54, on the side 6) textures 0 shapes 7 shaders 0 heap 6.4 
+      handed over: 4 shader by drawing; 11 astc by sharper sharper.js 32 < Module.sharpen things.js 111 5.00 MB; 1 picture by drawing 2.00 MB; 2 astc by sharper sharper.js 32 < sharpen famtex.js 84 0.89 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.28 MB 
+      first drawn 8: 7.5 M Charli's suitcase> Mesh/MeshLambertMaterial ; 6.5 SM Charli's suitcase> Mesh/MeshLambertMaterial ; 2.5 SM Charli's suitcase> Mesh/MeshBasicMaterial ; 0.2 S Charli's suitcase> Mesh/MeshLambertMaterial ; 0.1 S Charli's suitcase> Mesh/MeshDepthMaterial ; 0.0 S Charli's suitcase> Mesh/MeshDepthMaterial ; 0.0 S Charli's suitcase> Mesh/MeshDepthMaterial 
+      itself: 20 getProgramParameter, 13 getDepthMaterial three.module.js:22552, 8 updateMatrixWorld three.module.js:7811, 6 Rig.hemStep rig.js:961, 6 sand beach_shapes.js:129, 4 multiplyMatrices three.module.js:6301, 3 update character.js:480, 2 projectObject three.module.js:30184, 2 traverseVisible three.module.js:7773
+      in all: 76 tick main.js:189, 53 render look.js:136, 53 X.look.render, 23 R.renderBufferDirect, 20 getProgramParameter, 18 sm.render quality.js:503, 16 base quality.js:502, 16 drawCasters quality.js:471, 12 updateCast main.js:873, 11 update character.js:480, 9 sand beach_shapes.js:129, 8 update rig.js:916, 8 F.update motion.js:282, 8 sync ragdoll.js:1919, 6 Rig.hemStep rig.js:961, 4 update player.js:273
+AQT3 59s stood #297  52 ms (game 14, drawing 21, on the side 18) textures 0 shapes 0 shaders 0 heap 11.8 
+      handed over: 3 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.63 MB  
+      itself: 7 hidesBox occlude.js:137, 5 update rig.js:916, 5 updateMatrix three.module.js:7803, 4 traverseVisible three.module.js:7773, 2 (program), 2 test three.module.js:7221, 2 multiplyMatrices three.module.js:6301, 2 updateMatrixWorld three.module.js:7811
+      in all: 39 tick main.js:189, 25 render look.js:136, 25 X.look.render, 11 R.renderBufferDirect, 11 update character.js:480, 10 updateCast main.js:873, 7 sync ragdoll.js:1919, 7 look occlude.js:173, 7 hides occlude.js:168, 7 hidesBox occlude.js:137, 6 F.update motion.js:282, 5 update rig.js:916, 5 sm.render quality.js:503, 4 sortCasters quality.js:459
+AQT3 59s stood #298  49 ms (game 13, drawing 36, on the side 0) textures 0 shapes 0 shaders 0 heap 43.5 
+      handed over: 3 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.63 MB; 1 astc by sharper sharper.js 32 < sharpen famtex.js 84 0.49 MB  
+      itself: 13 projectObject three.module.js:30184, 9 copy three.module.js:4066, 9 multiplyMatrices three.module.js:6301, 4 side beach_shapes.js:83, 4 hides occlude.js:168, 2 (program), 2 lay occlude.js:117
+      in all: 48 tick main.js:189, 36 render look.js:136, 36 X.look.render, 10 update character.js:480, 10 updateCast main.js:873, 9 solveLegs gait.js:577, 9 solve gait.js:522, 9 update gait.js:176, 9 setIdlePose character.js:321, 9 R.renderBufferDirect, 9 things beach_shapes.js:115, 8 bar beach_shapes.js:77, 5 side beach_shapes.js:83, 4 hides occlude.js:168
+AQT3 59s stood #357  59 ms (game 18, drawing 21, on the side 20) textures 0 shapes 0 shaders 0 heap 0.7 
+      handed over: 3 shader by drawing; 7 astc by sharper sharper.js 32 < Module.sharpen things.js 111 3.50 MB; 6 astc by sharper sharper.js 32 < sharpen famtex.js 84 2.75 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.40 MB; 1 picture by drawing 0.25 MB  
+      itself: 16 bindTexture three.module.js:23648, 6 slerp three.module.js:3805, 4 intersectsSphere three.module.js:13531, 4 update extras.js:45, 3 updateMatrix three.module.js:7803, 3 bindVertexArray, 3 update suitcase.js:72, 2 getDepthMaterial three.module.js:22552, 2 (program)
+      in all: 52 tick main.js:189, 35 render look.js:136, 35 X.look.render, 21 R.renderBufferDirect, 10 base quality.js:502, 10 drawCasters quality.js:471, 10 sm.render quality.js:503, 9 update character.js:480, 9 updateCast main.js:873, 8 sync ragdoll.js:1919, 7 update rig.js:916, 7 F.update motion.js:282, 7 update extras.js:45, 3 bindVertexArray
+AQT3 59s stood #375  105 ms (game 10, drawing 12, on the side 84) textures 0 shapes 0 shaders 0 heap 3.5 
+      handed over: 8 astc by sharper sharper.js 32 < Module.sharpen things.js 111 3.68 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.28 MB; 1 picture by drawing 0.25 MB  
+      itself: 7 (program), 4 pose motion.js:166, 4 whereIs quality.js:439, 2 fastPart geo.js:32, 2 update tewkes_props.js:51
+      in all: 20 tick main.js:189, 10 render look.js:136, 10 X.look.render, 7 update character.js:480, 5 load dig.js:36, 4 pose motion.js:166, 4 update npc.js:112, 4 update npc.js:156, 4 sm.render quality.js:503, 4 R.renderBufferDirect, 4 whereIs quality.js:439, 4 sortCasters quality.js:459, 3 bone dig.js:121, 3 model dig.js:45
+AQT3 59s getting in #6  203 ms (game 111, drawing 92, on the side 0) textures 1 shapes 15 shaders 0 heap 6.3 
+      handed over: 1 shader by drawing; 3 picture by drawing 2.87 MB; 8 shape by drawing 0.92 MB; 2 astc by drawing 0.56 MB; 1 picture by asideTick paintaside.js 97 < Object.frame main.js 955 0.50 MB 
+      first drawn 16: 45.8 S car ecosport>turbo lever> Mesh/MeshBasicMaterial ; 9.3 SM car ecosport> Mesh/MeshBasicMaterial ; 7.0 M  SkinnedMesh/MeshLambertMaterial tex+1 ; 3.8 SM car ecosport>sat nav Mesh/MeshBasicMaterial tex+1 ; 1.0 S  SkinnedMesh/MeshDepthMaterial ; 0.9 SM car ecosport> Mesh/MeshBasicMaterial ; 0.4 S car ecosport> Mesh/things 
+      itself: 45 texSubImage2D, 24 (idle), 21 measureText, 12 getProgramParameter, 8 who, 7 go crash_over.js:156, 7 paper vrcards.js:19, 7 renderer.renderBufferDirect stereo.js:69, 6 traverse three.module.js:7759
+      in all: 203 tick main.js:189, 86 render look.js:136, 86 X.look.render, 75 R.renderBufferDirect, 64 update vrcomfort.js:62, 64 comfortTick main.js:1097, 53 P.<computed>, 53 gl.<computed> chipload.js:18, 45 texSubImage2D, 31 into satnav.js:79, 28 draw satnav.js:177, 21 measureText, 21 update drive.js:184, 21 D.update, 21 into wheel.js:49, 20 text satnav.js:176
+AQT3 59s getting in #7  83 ms (game 28, drawing 37, on the side 19) textures 0 shapes 0 shaders 1 heap 2.5 
+      handed over: 1 shader by drawing; 3 picture by drawing 2.87 MB; 8 shape by drawing 0.92 MB; 2 astc by drawing 0.56 MB; 1 picture by asideTick paintaside.js 97 < Object.frame main.js 955 0.50 MB  
+      itself: 17 getProgramParameter, 6 updateCast main.js:873, 5 A character.js:422, 4 loopReplacer three.module.js:19707, 3 updateMatrix three.module.js:7803, 3 Rig.hemStep rig.js:961, 2 traverseVisible three.module.js:7773, 2 Bits crash_fx.js:12, 2 shaderSource
+      in all: 64 tick main.js:189, 56 updateActiveInputSources __iwer.js:6300, 36 render look.js:136, 36 X.look.render, 20 R.renderBufferDirect, 17 getProgramParameter, 11 updateCast main.js:873, 10 update character.js:480, 6 update drive.js:184, 6 D.update, 5 A character.js:422, 5 talkPose character.js:408, 5 talkPose npc.js:102, 5 update npc.js:112, 5 update npc.js:156, 5 update crash.js:191
+AQT3 59s getting in #9  51 ms (game 21, drawing 27, on the side 3) textures 1 shapes 2 shaders 0 heap 0.9 
+      handed over: 6 picture by drawing 6.29 MB; 1 shader by drawing; 10 shape by drawing 1.12 MB; 2 astc by drawing 0.56 MB 
+      first drawn 2: 0.3 S car ecosport> Mesh/things: glass ; 0.0 S car ecosport> Mesh/MeshDepthMaterial 
+      itself: 7 inn crash_over.js:157, 5 (garbage collector), 3 get alphaTest three.module.js:9290, 3 upload three.module.js:19366, 2 updateWorldMatrix three.module.js:7851, 2 updateMatrix three.module.js:7803, 2 uniformMatrix4fv, 2 setTexture2D three.module.js:24770, 2 solveLegs gait.js:577
+      in all: 44 tick main.js:189, 27 render look.js:136, 27 X.look.render, 14 R.renderBufferDirect, 7 base quality.js:502, 7 drawCasters quality.js:471, 7 sm.render quality.js:503, 7 inn crash_over.js:157, 7 at crash_fx.js:97, 7 pick crash_fx.js:96, 7 ahead crash_over.js:156, 7 update crash_over.js:149, 7 update crash.js:191, 7 update drive.js:184, 7 D.update, 5 (garbage collector)
+AQT3 59s getting in #10  59 ms (game 38, drawing 21, on the side 0) textures 0 shapes 0 shaders 3 heap 2.3 
+      handed over: 4 shader by drawing; 6 picture by drawing 6.29 MB; 10 shape by drawing 1.12 MB; 2 astc by drawing 0.56 MB; 1 picture by asideTick paintaside.js 97 < Object.frame main.js 955 0.50 MB  
+      itself: 9 updateMatrixWorld three.module.js:7811, 9 (garbage collector), 6 Rig.hemStep rig.js:961, 3 (anon) details_more2.js:131, 3 unrollLoops three.module.js:19701, 2 standOn foods.js:924, 2 replaceLightNums three.module.js:19633, 2 WebGLProgram three.module.js:19876, 2 place drive.js:174
+      in all: 51 tick main.js:189, 20 render look.js:136, 20 X.look.render, 12 update drive.js:184, 12 D.update, 11 warm crash.js:204, 11 update crash.js:191, 9 renderer.compileAsync main.js:125, 9 (garbage collector), 8 R.renderBufferDirect, 8 update character.js:480, 7 updateCast main.js:873, 6 update rig.js:916, 6 F.update motion.js:282, 6 sync ragdoll.js:1919, 6 Rig.hemStep rig.js:961
+AQT3 59s getting in #11  97 ms (game 59, drawing 38, on the side 0) textures 0 shapes 0 shaders 0 heap -192.5 
+      handed over: 4 shader by drawing; 7 picture by drawing 7.26 MB; 2 astc by drawing 0.56 MB; 1 picture by asideTick paintaside.js 97 < Object.frame main.js 955 0.50 MB; 2 shape by drawing 0.20 MB  
+      itself: 37 (garbage collector), 10 texSubImage2D, 6 (program), 6 solveLegs gait.js:577, 6 uniformMatrix4fv, 5 dot three.module.js:3729, 4 updateMatrixWorld three.module.js:7811, 3 multiplyMatrices three.module.js:6301, 3 projectObject three.module.js:30184
+      in all: 60 tick main.js:189, 37 render look.js:136, 37 X.look.render, 37 (garbage collector), 23 R.renderBufferDirect, 14 update character.js:480, 12 updateCast main.js:873, 11 P.<computed>, 11 gl.<computed> chipload.js:18, 10 texSubImage2D, 6 sync ragdoll.js:1919, 6 solveLegs gait.js:577, 6 solve gait.js:522, 6 update gait.js:176, 6 setIdlePose character.js:321, 6 uniformMatrix4fv
+AQT3 59s no errors
