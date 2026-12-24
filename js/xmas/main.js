@@ -45,7 +45,7 @@ import { grassTufts } from '../levels/outdoor.js';      // (the breeze in the bu
 import { SeeIn } from '../levels/seein.js';      // (the neighbours' parked cars: windows you can see through, when you're near)
 import { Driving } from './drive.js';      // (the family's cars, and driving them)
 import { Tubs } from './choctub.js';      // (the tubs of chocolates that open)
-import { initDetails } from './details.js';      // (the little details: steam, the tree's lights, the clocks, the cat, the post... details.js)
+import { initDetails, asBuilt } from './details.js';      // (the little details: steam, the tree's lights, the clocks, the cat, the post... details.js)
 import { hitWord, showHit } from './hitwords.js';      // (BOP! THWACK! WALLOP!: a different word each time)
 import { SMALL_DEVICE, letGo } from '../letgo.js';
 import * as surfaces from '../surfaces.js';      // (the floors and walls, close up)
@@ -100,7 +100,7 @@ const PICS = piccache.preload({ skip: [otherHouse(PICK.place)], tier: PHOTOS });
 // (everything else it takes to be stood in the house with everybody there, asked for now: line.js puts it in order. So it comes down while you're choosing,
 // not a bit at a time as each piece of building gets to it)
 const comeIn = (p) => FAMILY_IDS.filter(id => id !== p.me).sort((a, b) => inOrder(a, p.mode) - inOrder(b, p.mode)), inOrder = (id, mode) => (mode === 'hangry' && id === 'joan' ? -10 : 0) + (id === 'lisa' ? -5 : 0) + (id === 'joan' ? -4 : 0);      // (who comes in first)
-const askAhead = (p) => { try { if (p.place === 'sandybay') startPark(); piccache.fetchReady(comeIn(p), p.place, quality.PHONE).catch(() => {}); } catch (e) { console.warn('ahead', e); } };
+const askAhead = (p) => { try { if (p.place === 'sandybay') startPark(); piccache.fetchReady(comeIn(p), p.place + (p.mode === 'fling' ? '-fling' : ''), quality.PHONE).catch(() => {}); } catch (e) { console.warn('ahead', e); } };
 askAhead(PICK);
 // (they're in, with everybody there: now the full-size pictures, then what this visit fetched kept for the next one, then what the other house needs at its
 //  door, put away on the device in case. Not on a phone: it may be out and about)
@@ -221,6 +221,7 @@ for (const e of room.loose || []) if (e && e.mesh) e.mesh.traverse(o => { o.user
 lp(58); await breath();      // (the loading screen gets a frame between the big steps)
 PM('atlas'); await atlasSigns(scene); mergeMaterialGroups(scene); await step();
 try { room.grass = grassTufts(scene, room); } catch (e) { console.warn('grass', e); }      // (HIGH / ULTRA: tufts of grass blowing about on the real grass) PM('player');
+room.built = await asBuilt(scene);      // (finished, and nobody in it yet: where everything stood)
 FLOOR.at = room.floorAt || null;
 if (room.shadows) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   // (HIGH / ULTRA: softer edges, seventeen filtered samples spread over a few texels of the sun's shadow map)
@@ -364,6 +365,7 @@ let loose = null; try { loose = new Loose(game); } catch (e) { console.warn('loo
 game.loose = loose; spawnGuard.loose = loose;
 let fight = null; try { fight = new FoodFight(game); } catch (e) { console.warn('food fight', e); } game.fight = fight;
 if (loose && room.doors && room.doors.length) try { loose.batchMovers(room.doors.map(d => d.group)); } catch (e) { console.warn('door batch', e); }      // (the doors, drawers and cupboard fronts: a few draw calls, not one each)
+room.built = room.built.filter(([m]) => m.visible);      // (and a front that's drawn with the rest has never been on the details' map)
 // a chair (or stool) that's picked up stops being a seat till it's put down again, the right way up, wherever it lands
 if (loose) {
   const seatRefs = (e) => { if (e.seatRefs) return e.seatRefs; const c = e.home || e.centre, r = (e.size || 0.5) * 0.6, ids = e.seatIds || (e.seatId ? [e.seatId] : null); return (e.seatRefs = (ids || e.kind === 'furniture') && c ? SEATS.filter(s => ids ? ids.includes(s.id) : Math.hypot(s.x - c.x, s.z - c.z) < r).map(s => { s.home = s.home || { x: s.x, z: s.z, yaw: s.yaw }; return { s, dx: s.home.x - c.x, dz: s.home.z - c.z, yaw: s.home.yaw }; }) : []); };
@@ -683,6 +685,14 @@ function updateTouchUI() {
   // EAT only when you're holding something you can eat (or drink, or pull); THROW only when you're holding something
   const noEat = tub ? false : off || !!held.def.veg, noThrow = !held, B = document.body.classList;
   if (B.contains('ui-noeat') !== noEat) B.toggle('ui-noeat', noEat); if (B.contains('ui-nothrow') !== noThrow) B.toggle('ui-nothrow', noThrow);
+}
+// THE HAND YOU'LL SEE, made ready while you're looking at the ready screen: a picture of it to a frame, then its shaders. They all went to the chip at once, just after you were in (a stop of
+// up to a tenth of a second). Pressed play before it's done? What's left goes then, as it always did
+async function handAhead() {
+  await player.flatHand(); const h = player.flatHandModel, r = h.root, off = () => W.dead || player.flatMode || renderer.xr.isPresenting, pics = new Set(), shapes = []; if (!h.ready) return;
+  r.traverse(o => { if (o.isMesh) { shapes.push(o.geometry); for (const k of ['map', 'normalMap', 'roughnessMap']) if (o.material[k]) pics.add(o.material[k]); } });
+  for (const t of pics) { if (off()) return; renderer.initTexture(t); await nextFrame(); } if (off()) return;
+  for (const g of shapes) g.setDrawRange(0, 0); camera.add(r); try { await nextFrame(); await nextFrame(); } finally { for (const g of shapes) g.setDrawRange(0, Infinity); if (r.parent === camera) camera.remove(r); }      // (drawn, none of it, for a picture)
 }
 // keyboard on a computer: WASD / arrows to walk (touch.js), E eat, F / space throw, mouse drag to look
 function startFlat() {
@@ -1128,7 +1138,7 @@ async function dispose() {
   Character.ALL.clear(); Character.sayGate = null; Character.hearers = null; Gait.eye = null; FLOOR.at = null; FLOOR.up = 0.02; window.__onSnd = null; look.rich = null;
   scene.onBeforeRender = () => {}; scene.clear(); tidy('stage', () => stage.clear());
 }
-return { replay, plays, playHere, testHere, takeMeBack, recentred, heightAgain, SEL, toast: (t, s) => hud.toast(t, s), scene, camera, player, frame, fit: fitCamera, startFlat, toVR, outOfVR, hold, peopleIn, ready, inAt, setPaused, isPaused: () => paused, dispose, W };
+return { replay, plays, playHere, testHere, takeMeBack, recentred, heightAgain, SEL, toast: (t, s) => hud.toast(t, s), scene, camera, player, frame, fit: fitCamera, startFlat, handAhead, toVR, outOfVR, hold, peopleIn, ready, inAt, setPaused, isPaused: () => paused, dispose, W };
 }
 
 // ================================================================ THE PAGE AND THE HEADSET
@@ -1276,6 +1286,7 @@ if (!looping) loopOn();
 if (renderer.xr.isPresenting && waiting()) { document.getElementById('ready-screen').hidden = true; enterVR().catch(e => console.warn('VR', e)); }
 // (a headset: the hallway's made ready while you're looking at the ready screen, so it's there the moment it's wanted)
 if (SMALL_DEVICE) hallReady();
+APP.canVR().then(vr => vr || APP.world.handAhead()).catch(e => console.warn('hand', e));      // (a phone or computer: the hand you'll see)
 async function hallReady() { for (let i = 0; i < 40 && !APP.xr; i++) await sleep(50); if (!APP.xr) return; if (APP.hallIs) return APP.hallIs; return (APP.hallIs = (async () => {
   PM('hall'); const hands = handsHere(); await Promise.race([piccache.hallPics, sleep(3000)]);      // (hands: fetched alongside)
   await nextFrame(); const h = hallNow(), M = h.menus, sent = new Set(), free = () => APP.wait === h && !h.on;
