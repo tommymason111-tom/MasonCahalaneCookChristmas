@@ -1,0 +1,6 @@
+modes-quest 48s {"mode":"hangry","bar":"away","near":false,"npc":null,"dream":"off","cars":["captur","ecosport","juke"],"ex":"globe statues scooter plug"}
+modes-quest 48s {"mode":"roam","bar":"here","near":true,"npc":0,"dream":"off","cars":["captur","ecosport","juke"],"ex":"globe statues scooter plug"}
+modes-quest 48s {"mode":"hangry","bar":"away","near":true,"npc":0,"dream":"off","cars":["captur","ecosport","juke"],"ex":"globe statues scooter plug"}
+modes-quest 48s {"mode":"roam","bar":"here","near":true,"npc":0,"dream":"off","cars":["captur","ecosport","juke"],"ex":"globe statues scooter plug"}
+modes-quest 48s {"plays":true,"making":true,"M":false,"same":true,"people":[]}
+modes-quest 48s no errors
