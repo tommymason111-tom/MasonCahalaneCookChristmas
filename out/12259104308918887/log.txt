@@ -1,0 +1,12 @@
+hA_tkq1 12s HOP parked T1 72Hz: runs 21, 2.6 min, 0.52 km | over 5 cm 0, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.040 at 5.6,6.39,2.21,0.53 | yaw 0.1 up 0.000 | deepest 0.285 house 14.67,4.09,-0.78 (its own measure 0.487 at 14.67,4.09,-0.78) | held 21 times, longest to get out 0.47 s at -6.095,8.59,-2.041, over 2 s 0 (straight back: longest 0.75, no good 0), lifted out 0 | scraping at 9.07 m/s | knocks 126 fell 53 | most probes 21, mean ms 0.128, over 1 ms 156, over 3 18
+hA_tkq1 13s HOP kerb T1 72Hz: runs 16, 1.8 min, 0.44 km | over 5 cm 0, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.024 at 16.42,7.62,1.43,0.39 | yaw 0.1 up 0.000 | deepest 0  null (its own measure 0.020 at 16.71,8.26,2.18) | held 16 times, longest to get out 0.60 s at -10.557,8.986,-1.424, over 2 s 0 (straight back: longest 0.72, no good 0), lifted out 0 | scraping at 8.81 m/s | knocks 38 fell 8 | most probes 17, mean ms 0.104, over 1 ms 31, over 3 2
+hA_tkq1 22s HOP about T1 72Hz: runs 30, 14.4 min, 3.20 km | over 5 cm 0, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.046 at -0.82,21.38,-0.62,13.4 | yaw 1.2 up 0.000 | deepest 0.461 house -17.37,2.34,1.95 (its own measure 1.737 at -18.28,2.71,1.96) | held 45 times, longest to get out 1.18 s at -12.112,1.251,0.935, over 2 s 0 (straight back: longest 1.01, no good 1), lifted out 6 | scraping at NaN m/s | knocks 449 fell 162 | most probes 75, mean ms 0.101, over 1 ms 215, over 3 7
+hA_tkq1 23s 
+END tewkes 3
+trap LIFT from -87.856,18.512,-0.920,13.400 stick -0.6 1
+trap LIFT from -87.905,15.965,-1.766,10.572 stick 0.5 1
+trap LIFT from 87.841,22.919,1.458,13.300 stick 0.7 1
+trap LIFT from 87.907,10.010,1.717,13.400 stick 0.8 1
+trap LIFT from -87.970,10.707,-1.036,11.183 stick 1.0 1
+trap LIFT from 87.999,20.634,1.594,13.400 stick -0.3 1
+hA_tkq1 23s no errors
