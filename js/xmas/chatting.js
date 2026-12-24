@@ -42,7 +42,7 @@ export class Chatting {
   // (sat down a while, and about ready to get up)
   upSoon(c) { const L = c.life; return !!L && L.k === 'sit' && L.sat && this.life.t > L.until - 32; }
   // is there something on that wants everybody? (one of Nan's jobs, Fling, the end of a game)
-  busy() { const m = this.g.modeNow && this.g.modeNow(); if (this.g.modeId === 'fling') return true; if (!m) return false; return !!(m.ended || m.over || (m.dz && !m.dz.ended)); }
+  busy() { const m = this.g.modeNow && this.g.modeNow(); if (this.g.modeId === 'fling' || (this.g.dream && this.g.dream.on)) return true; if (!m) return false; return !!(m.ended || m.over || (m.dz && !m.dz.ended)); }
   want(d) { const c = d.who.map(id => this.life.who(id)); return c.some(o => !o) ? null : c; }
   pick() {
     const P = this.g.player && this.g.player.head, A = this.all(); if (!P || !A.length) return null; if (A.filter(d => this.heard.has(d.id)).length >= Math.max(1, Math.round(A.length * 0.72))) this.forget(A);
