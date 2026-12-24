@@ -1,0 +1,33 @@
+PV 16s console sharper: strips could not be checked
+PV 17s up {"state":"here","ms":2122,"worst":10.2,"over40":0}
+PV 19s 1there {"live":0,"held":null,"card":"Take a clean glass","pull":"","done":[],"racks":[true,true,false],"handles":"30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,104,104,104,104,104,104,104"}
+PV 25s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:37419/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:37419/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:37419/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:37419/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at We
+PV 25s 2glass {"live":0,"held":null,"card":"Take a clean glass","pull":"","done":[]}
+PV 25s console WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+PV 27s 3under {"live":0,"held":null,"card":"Take a clean glass","pull":"","done":[]}
+PV 29s 4tilt {"live":0,"held":null,"card":"Take a clean glass","pull":"","done":[]}
+PV 29s console WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+PV 33s 5hand {"live":0,"held":null,"card":"Take a clean glass","pull":"","done":[],"own":true,"lit":null}
+PV 33s console WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+PV 34s ERR TypeError: it.press is not a function
+    at Extras.press (http://localhost:37419/js/xmas/extras/extras.js?v=0f65a49f28:57:63)
+    at Extras.g.player.mine.mine (http://localhost:37419/js/xmas/extras/extras.js?v=0f65a49f28:30:202)
+    at Object.down (http://localhost:37419/js/player.js?v=44b5efa82e:119:83)
+    at Group.<anonymous> (http://localhost:37419/js/player.js?v=44b5efa82e:70:186)
+    at Group.dispatchEvent (https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js:291:16)
+    at We
+PV 36s 6pull {"live":0,"held":null,"card":"Take a clean glass","pull":"","done":[],"hold":false}
+PV 36s console WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
+PV 38s FAILED page.evaluate: TypeError: Cannot read properties of undefined (reading 'v')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:56)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+PV 38s PROBLEMS 7 warning sharper: strips could not be checked
+   PAGEERR it.press is not a function
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
