@@ -1,0 +1,17 @@
+hY_tkx3 9s HOP parked T3 72Hz: runs 13, 1.6 min, 0.29 km | over 5 cm 2, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.055 at 10.41,7.65,-1.34,7.22 | yaw 0.4 up 0.000 | deepest 0  null (its own measure 0.020 at 16.69,8.46,2.46) | held 13 times, longest to get out 0.46 s at -15.039,1.433,3.068, over 2 s 0 (straight back: longest 0.74, no good 0), lifted out 0 | you against the car, most in a picture 0.005 | scraping at 8.30 m/s | knocks 93 fell 21 | most probes 26, mean ms 0.129, over 1 ms 131, over 3 17
+hY_tkx3 10s HOP kerb T3 72Hz: runs 10, 1.2 min, 0.35 km | over 5 cm 1, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.068 at 16.13,6.76,1.75,38.48 | yaw 0.2 up 0.000 | deepest 0  null (its own measure 0.020 at -14.33,10.31,-1.62) | held 10 times, longest to get out 0.46 s at -14.249,9.033,-1.589, over 2 s 0 (straight back: longest 0.83, no good 0), lifted out 0 | you against the car, most in a picture 0.005 | scraping at 12.71 m/s | knocks 53 fell 20 | most probes 11, mean ms 0.124, over 1 ms 41, over 3 2
+hY_tkx3 17s HOP about T3 72Hz: runs 20, 9.9 min, 2.95 km | over 5 cm 6, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.115 at 34.33,21.59,-0.92,38.5 | yaw 0.7 up 0.000 | deepest 0.027 house 12.11,6.7,-1.91 (its own measure 0.020 at -20.7,17.81,0.28) | held 31 times, longest to get out 0.46 s at -14.048,3.886,1.888, over 2 s 0 (straight back: longest 0.47, no good 0), lifted out 4 | you against the car, most in a picture 0.007 | scraping at NaN m/s | knocks 716 fell 139 | most probes 18, mean ms 0.116, over 1 ms 173, over 3 11
+hY_tkx3 18s 
+END tewkes 3
+trap LIFT from -87.617,6.892,-1.384,37.895 stick -0.5 1
+trap LIFT from 87.709,23.335,1.300,40.200 stick 0.3 1
+trap LIFT from -87.883,13.827,-1.748,40.200 stick 1.0 1
+trap LIFT from -87.785,21.119,-1.038,33.733 stick -1.0 1
+tr 0.055 D -0.097 0.104 k0 -0.098 0.020 k1 -0.097 0.022 v 7.2 7.1 k -0.1 -0.3 -0.0 -0.1 w -0.8 -0.7 give 0.000
+tr 0.068 D 0.492 -0.295 k0 0.526 -0.094 k1 0.529 -0.094 v 38.5 38.7 k 0.0 0.0 0.0 0.0 w 0.0 0.0 give 0.000
+tr 0.055 D 0.496 0.107 k0 0.358 0.428 k1 0.252 0.035 v 40.2 13.6 k 0.0 0.0 9.4 -8.0 w 0.0 0.3 give 0.000
+tr 0.081 D -0.258 -0.072 k0 -0.220 0.344 k1 -0.162 -0.019 v 29.4 5.4 k 0.0 0.0 -8.7 -5.9 w 0.0 -0.0 give 0.000
+tr 0.072 D 0.338 0.128 k0 0.334 -0.101 k1 0.314 -0.050 v 25.1 22.8 k 0.0 0.0 0.8 3.0 w 0.0 -0.7 give 0.000
+tr 0.115 D -0.437 -0.140 k0 -0.418 0.334 k1 -0.306 0.046 v 38.5 19.6 k 0.0 0.0 -6.7 -8.9 w 0.0 -0.8 give 0.000
+tr 0.079 D 0.407 0.100 k0 0.389 -0.262 k1 0.306 -0.053 v 33.8 20.6 k 0.0 0.0 4.9 7.7 w 0.0 -0.8 give 0.000
+hY_tkx3 18s no errors
