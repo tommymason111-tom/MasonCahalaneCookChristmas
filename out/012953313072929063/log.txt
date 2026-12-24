@@ -15,3 +15,11 @@ againiphone 55s 12 {"MB":63.4,"buf":281,"els":4175,"jsl":86,"geo":409,"tex":267,
 againiphone 59s 13 {"MB":63.1,"buf":281.1,"els":4175,"jsl":86,"geo":409,"tex":267,"bodies":130,"joints":0,"items":36,"nodes":3080,"ls":40,"iv":3,"prog":155}
 againiphone 62s 14 {"MB":63.3,"buf":281.2,"els":4175,"jsl":86,"geo":409,"tex":267,"bodies":130,"joints":0,"items":37,"nodes":3082,"ls":40,"iv":3,"prog":155}
 againiphone 64s 15 {"MB":63.4,"buf":281.2,"els":4176,"jsl":86,"geo":409,"tex":267,"bodies":130,"joints":0,"items":34,"nodes":3075,"ls":40,"iv":3,"prog":155}
+againiphone 67s 16 {"MB":63.5,"buf":281.2,"els":4177,"jsl":86,"geo":409,"tex":267,"bodies":130,"joints":0,"items":34,"nodes":3075,"ls":40,"iv":3,"prog":155}
+againiphone 70s 17 {"MB":63.7,"buf":281.2,"els":4177,"jsl":86,"geo":409,"tex":267,"bodies":130,"joints":0,"items":33,"nodes":3073,"ls":40,"iv":3,"prog":155}
+againiphone 73s 18 {"MB":64.1,"buf":281.2,"els":4187,"jsl":86,"geo":409,"tex":267,"bodies":130,"joints":0,"items":34,"nodes":3077,"ls":40,"iv":3,"prog":155}
+againiphone 76s 19 {"MB":64.1,"buf":281.2,"els":4188,"jsl":86,"geo":409,"tex":267,"bodies":130,"joints":0,"items":34,"nodes":3077,"ls":40,"iv":3,"prog":155}
+againiphone 79s 20 {"MB":64,"buf":281.2,"els":4188,"jsl":86,"geo":409,"tex":267,"bodies":130,"joints":0,"items":37,"nodes":3084,"ls":40,"iv":3,"prog":155}
+againiphone 79s again: heap 56.7 > 64 MB, buffers 290 > 281.2, geo 409 > 409, tex 258 > 267, bodies 130 > 130, listeners 88 > 86, elements 4158 > 4188, over 19
+againiphone 79s scene: Group 172>175, Mesh 97>101, Sprite (hid) 63>62, loose-batch 4>5, Mesh (hid) 59>55, Sprite 7>8, Group (hid) 57>58, Karen's mop (hid) 0>1, Bucket of suds (hid) 0>1, Charli's suitcase 0>1, shiny floor (hid) 0>1, extra Sophie's phone 0>1, Teddy's hole (hid) 0>1, scooter 0>2, scooter (hid) 0>3
+againiphone 79s PROBLEMS 1 warning sharper: strips could not be checked
