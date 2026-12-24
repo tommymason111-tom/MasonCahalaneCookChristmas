@@ -1,1 +1,5 @@
 vrsb 22s [false,"eyeY","2.250",[true,1],[true,5],[true,10],1,true,"1.58","eyeY","2.250"]
+vrsb 39s ["card",true,true]
+vrsb 63s [1,1,0]
+vrsb 63s pie ready [0,21,true,"{\"sc\":1,\"rs\":1,\"eye\":1.6,\"near\":0.05,\"eyes\":[\"1,1,0.05\",\"1,1,0.05\"],\"user\":[1,1],\"own\":[],\"ng\":false,\"st\":true,\"rush\":{\"voice\":1,\"beat\":1,\"giant\":1},\"hop\":0,\"lift\":0}"]
+vrsb 69s eaten [[true,2],"small","{\"sc\":0.032499999515712266,\"rs\":0.032499999515712266,\"eye\":0.065,\"near\":0.004,\"eyes\":[\"1,1,0.05\",\"1,1,0.05\"],\"user\":[0.0325,1],\"own\":[\"clampHead\"],\"ng\":true,\"st\":false,\"rush\":{\"voice\":1,\"beat\":1,\"giant\":0.72},\"hop\":0,\"lift\":0}",true]
