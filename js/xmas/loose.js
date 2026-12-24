@@ -206,6 +206,7 @@ export class Loose {
     const r = this.g.room, f = this.floor(x, z); let gy = f, on = false;
     for (const b of r.blockers || []) if (x > b.x0 && x < b.x1 && z > b.z0 && z < b.z1 && b.y1 != null && b.y1 > f + 0.03) { on = true; if (b.y1 < y + 0.05 && b.y1 > gy && b.y1 < 2.2) gy = b.y1; }
     if (!on) for (const c of r.colliders || []) if (x > c.min.x && x < c.max.x && z > c.min.z && z < c.max.z && c.max.y > f + 0.03) { on = true; break; }
+    const K = !on && r.park && r.park.club; if (K && K.near && K.inside(x, z)) { this.guess = false; return Math.max(f, K.top(x, z, y + 0.05)); }      // (the clubhouse's tables and bars: levels/clubin.js)
     // (on the furniture: what's drawn there, not the rough box round it, which stood well clear of some of it, so things lay on thin air)
     const s = on && r.drawnOn ? r.drawnOn(x, z, y + 0.05, Math.max(0.1, y + 0.05 - f)) : null; this.guess = on && s == null; return s == null ? gy : Math.max(f, s);
   }
