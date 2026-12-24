@@ -1,0 +1,15 @@
+nv_b6_club 32s 4 places: Nan's house 0,9 | Clubhouse -245,46 | Escape ramp 189,14 | Escape ramp (its foot) 84,-40; 91 roads; the widest car 1.90 x 5.09 m; cars at captur -12.1,3.9 ecosport -3.7,8.6 juke 4.7,8.6 bmw 10.7,8.6
+nv_b6_club 53s NOT right: DRIVE to Clubhouse from -549,217: 443 m in 188 s, longest stood still 3.8 s, backed up 27 times, stopped at -256.5,92.1 ### never got there (at -256,92); held up 3.8 s at -256.5,93.0
+nv_b6_club 94s NOT right: DRIVE to Clubhouse from 326,473 keeping left: 915 m in 345 s, longest stood still 3.8 s, backed up 51 times, stopped at -257.8,93.2 ### never got there (at -258,93); held up 3.8 s at -257.0,92.5
+nv_b6_club 99s ok DRIVE to Clubhouse from 11,-61: 372 m in 36 s, longest stood still 0.2 s, stopped at -245.7,44.1
+nv_b6_club 119s NOT right: DRIVE to Clubhouse from -461,-238 keeping left: 656 m in 259 s, longest stood still 197.7 s, backed up 132 times, stopped at -246.5,62.7 ### never got there (at -246,63); held up 197.7 s at -246.5,62.7; no room for the door (club 0.12 m)
+nv_b6_club 140s NOT right: DRIVE to Clubhouse from -114,375: 497 m in 206 s, longest stood still 3.8 s, backed up 29 times, stopped at -255.6,91.2 ### never got there (at -256,91); held up 3.8 s at -256.4,93.2; no room for the door (club 0.04 m)
+nv_b6_club 150s ok DRIVE to Clubhouse from 256,154 keeping left: 651 m in 62 s, longest stood still 0.4 s, stopped at -244.9,41.9
+nv_b6_club 177s NOT right: DRIVE to Clubhouse from 115,370: 674 m in 265 s, longest stood still 3.8 s, backed up 38 times, stopped at -257.5,93.1 ### never got there (at -258,93); held up 3.8 s at -256.4,93.1
+nv_b6_club 190s NOT right: DRIVE to Clubhouse from -73,149 keeping left: 318 m in 146 s, longest stood still 87.7 s, backed up 63 times, stopped at -246.5,62.7 ### never got there (at -246,63); held up 87.7 s at -246.5,62.7; no room for the door (club 0.11 m)
+nv_b6_club 209s NOT right: DRIVE to Clubhouse from -473,-29: 447 m in 189 s, longest stood still 3.8 s, backed up 27 times, stopped at -255.6,91.2 ### never got there (at -256,91); held up 3.8 s at -256.5,93.0
+nv_b6_club 218s ok DRIVE to Clubhouse from -178,-124 keeping left: 635 m in 60 s, longest stood still 0.2 s, stopped at -244.9,41.9
+nv_b6_club 224s ok DRIVE to Clubhouse from 172,5: 548 m in 49 s, longest stood still 0.2 s, stopped at -245.5,43.6
+nv_b6_club 249s NOT right: DRIVE to Clubhouse from 319,308 keeping left: 744 m in 288 s, longest stood still 219.4 s, backed up 146 times, stopped at -246.5,62.7 ### never got there (at -246,63); held up 219.4 s at -246.5,62.7; no room for the door (club 0.12 m)
+nv_b6_club 249s NAVCLEAR NOT RIGHT: 8 things (sandybay)
+nv_b6_club 249s no errors
