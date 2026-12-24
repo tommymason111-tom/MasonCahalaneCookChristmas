@@ -117,16 +117,26 @@ class Folk extends Character {
 
 // THE ARMPITS MENDED: under a broad chest a few points of the shirt, a finger's breadth from the arm's own, were left all the chest's; the arm came down and pulled the triangles between
 // them out into spikes. Where two neighbours go such different ways, they and those round about them are evened out. A few thousand points, once for each person, while they load
-function mend(r, g) {
+// (a few thousandths of a second at a time, resting in between (Ragdoll.pace), so nothing stops for it)
+async function mend(r, g) {
+  let t0 = performance.now(); const rest = async () => { if (performance.now() - t0 > 4) { await pace(); t0 = performance.now(); } };
   const P = g.attributes.position, SI = g.attributes.skinIndex, SW = g.attributes.skinWeight, I = g.index.array, n = P.count, R = 0.15 * r.height / 1.68, J = ['L', 'R'].map(s => r.parts['uArm' + s].def.a), at = new Int32Array(n).fill(-1), key = new Map(), one = []; let m = 0;
-  for (let i = 0; i < n; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), a = J[x > 0 ? 0 : 1], dy = y - a.y + 0.6 * R; if (Math.abs(x) < Math.abs(a.x) - 0.6 * R || (x - a.x) ** 2 + dy * dy + (z - a.z) ** 2 > R * R) continue; const k = Math.round(x * 4e3) + ',' + Math.round(y * 4e3) + ',' + Math.round(z * 4e3); let q = key.get(k); if (q === undefined) { key.set(k, q = m++); one.push(i); } at[i] = q; }
-  const E = []; for (let t = 0; t < I.length; t += 3) for (let c = 0; c < 3; c++) { const a = at[I[t + c]], b = at[I[t + (c + 1) % 3]]; if (a >= 0 && b >= 0 && a !== b) E.push(a, b); }
-  const W = one.map(i => { const w = new Map(); for (let j = 0; j < 4; j++) { const v = SW.getComponent(i, j); if (v > 0) w.set(SI.getComponent(i, j), v); } return w; }), k = new Float32Array(m), far = (a, b) => { let d = 0; for (const [q, v] of a) d += Math.abs(v - (b.get(q) || 0)); for (const [q, v] of b) if (!a.has(q)) d += v; return d / 2; };
-  let bad = 0; for (let e = 0; e < E.length; e += 2) if (far(W[E[e]], W[E[e + 1]]) > 0.42) { k[E[e]] = k[E[e + 1]] = 1; bad++; } if (!bad) return 0;
-  for (let q = 0; q < 6; q++) { const o = k.slice(); for (let e = 0; e < E.length; e += 2) { k[E[e]] = Math.max(k[E[e]], o[E[e + 1]] * 0.85); k[E[e + 1]] = Math.max(k[E[e + 1]], o[E[e]] * 0.85); } }
-  const L = []; for (let i = 0; i < m; i++) if (k[i] > 0.05) L.push(i); const near = new Map(L.map(i => [i, new Set()])); for (let e = 0; e < E.length; e += 2) { const a = near.get(E[e]), b = near.get(E[e + 1]); if (a) a.add(E[e + 1]); if (b) b.add(E[e]); }
-  for (let q = 0; q < 16; q++) { const N = L.map(i => { const w = new Map(), f = near.get(i), h = 0.7 * k[i]; for (const [b, v] of W[i]) w.set(b, v * (1 - h)); for (const o of f) for (const [b, v] of W[o]) w.set(b, (w.get(b) || 0) + v * h / f.size); return w; }); L.forEach((i, j) => { W[i] = N[j]; }); }
-  const T = new Map(L.map(i => { const t = [...W[i]].sort((a, b) => b[1] - a[1]).slice(0, 4), s = t.reduce((x, y) => x + y[1], 0); return [i, t.map(([b, v]) => [b, v / s])]; })); for (let i = 0; i < n; i++) { const t = T.get(at[i]); if (t) for (let j = 0; j < 4; j++) { SI.setComponent(i, j, t[j] ? t[j][0] : 0); SW.setComponent(i, j, t[j] ? t[j][1] : 0); } }
+  for (let i = 0; i < n; i++) { if (!(i & 1023)) await rest(); const x = P.getX(i), a = J[x > 0 ? 0 : 1]; if (Math.abs(x) < Math.abs(a.x) - 0.6 * R) continue; const y = P.getY(i), z = P.getZ(i), dy = y - a.y + 0.6 * R; if ((x - a.x) ** 2 + dy * dy + (z - a.z) ** 2 > R * R) continue;
+    const k = ((Math.round(x * 4e3) + 16384) * 32768 + Math.round(y * 4e3) + 16384) * 32768 + Math.round(z * 4e3) + 16384; let q = key.get(k); if (q === undefined) { key.set(k, q = m++); one.push(i); } at[i] = q; }
+  if (!m) return 0; await rest();
+  // (who's next to whom, each pair once)
+  const E = [], had = new Set(); for (let t = 0; t < I.length; t += 3) { if (!(t % 1536)) await rest(); for (let c = 0; c < 3; c++) { const a = at[I[t + c]], b = at[I[t + (c + 1) % 3]]; if (a < 0 || b < 0 || a === b) continue; const k = a < b ? a * m + b : b * m + a; if (!had.has(k)) { had.add(k); E.push(a, b); } } } await rest();
+  // (how much of each bone each has, in a row: there are only a handful of bones round a shoulder)
+  const bone = [], col = new Map(); for (const i of one) for (let j = 0; j < 4; j++) if (SW.getComponent(i, j) > 0) { const b = SI.getComponent(i, j); if (!col.has(b)) { col.set(b, bone.length); bone.push(b); } } const B = bone.length;
+  let W = new Float32Array(m * B); await rest(); for (let q = 0; q < m; q++) { if (!(q & 1023)) await rest(); for (let j = 0; j < 4; j++) { const v = SW.getComponent(one[q], j); if (v > 0) W[q * B + col.get(SI.getComponent(one[q], j))] = v; } } await rest();
+  const k = new Float32Array(m), o = new Float32Array(m); let bad = 0;
+  for (let e = 0; e < E.length; e += 2) { let d = 0; const a = E[e] * B, b = E[e + 1] * B; for (let j = 0; j < B; j++) d += Math.abs(W[a + j] - W[b + j]); if (d > 0.84) { k[E[e]] = k[E[e + 1]] = 1; bad++; } } if (!bad) return 0;
+  for (let q = 0; q < 6; q++) { o.set(k); for (let e = 0; e < E.length; e += 2) { const a = E[e], b = E[e + 1]; if (o[b] * 0.85 > k[a]) k[a] = o[b] * 0.85; if (o[a] * 0.85 > k[b]) k[b] = o[a] * 0.85; } await rest(); }
+  const L = []; for (let i = 0; i < m; i++) if (k[i] > 0.05) L.push(i); const from = new Int32Array(m + 1), N = new Int32Array(E.length); for (const a of E) from[a + 1]++; for (let i = 0; i < m; i++) from[i + 1] += from[i]; const fill = from.slice(0, m); for (let e = 0; e < E.length; e += 2) { N[fill[E[e]]++] = E[e + 1]; N[fill[E[e + 1]]++] = E[e]; }
+  let X = W.slice(); for (let q = 0; q < 16; q++) { await rest(); for (const i of L) { const h = 0.7 * k[i], c = h / (from[i + 1] - from[i]), w = i * B; for (let j = 0; j < B; j++) { let v = 0; for (let e = from[i]; e < from[i + 1]; e++) v += W[N[e] * B + j]; X[w + j] = W[w + j] * (1 - h) + v * c; } } const s = W; W = X; X = s; }
+  // (the four that count most: as many as a point can have)
+  const T = new Map(); let c = 0; for (const i of L) { if (!(c++ & 255)) await rest(); let t = []; for (let j = 0; j < B; j++) { const v = W[i * B + j]; if (v > 0) t.push([bone[j], v]); } t.sort((a, b) => b[1] - a[1]); t = t.slice(0, 4); const s = t.reduce((x, y) => x + y[1], 0); T.set(i, t.map(([b, v]) => [b, v / s])); }
+  for (let i = 0; i < n; i++) { if (!(i & 4095)) await rest(); const t = at[i] < 0 ? null : T.get(at[i]); if (t) for (let j = 0; j < 4; j++) { SI.setComponent(i, j, t[j] ? t[j][0] : 0); SW.setComponent(i, j, t[j] ? t[j][1] : 0); } }
   SI.needsUpdate = SW.needsUpdate = true; return bad;
 }
 
@@ -147,7 +157,7 @@ export const folk = {
   // its shape, shared by everybody who's the same person, with the lighter copies out of its file; and its two looks: solid, and going (thinned out dot by dot: nothing to sort)
   async dress(c, url) {
     const m = c.rag.mesh, id = c.P.id; let far = this.shapes.get(id);
-    if (!far) { const G = await fetchModel(url), g0 = m.geometry; await pace(); mend(c.rag, g0); await pace(); far = [g0]; for (let i = 1; i < 4; i++) { const o = G.scene.getObjectByName('far' + i); if (!o) break; const x = new THREE.BufferGeometry(); for (const k in g0.attributes) x.setAttribute(k, g0.attributes[k]); x.setIndex(o.geometry.index); x.boundingSphere = g0.boundingSphere; x.boundingBox = g0.boundingBox; far.push(x); } for (const x of far) x.userData.keep = true; this.shapes.set(id, far); }
+    if (!far) { const G = await fetchModel(url), g0 = m.geometry; await pace(); await mend(c.rag, g0); await pace(); far = [g0]; for (let i = 1; i < 4; i++) { const o = G.scene.getObjectByName('far' + i); if (!o) break; const x = new THREE.BufferGeometry(); for (const k in g0.attributes) x.setAttribute(k, g0.attributes[k]); x.setIndex(o.geometry.index); x.boundingSphere = g0.boundingSphere; x.boundingBox = g0.boundingBox; far.push(x); } for (const x of far) x.userData.keep = true; this.shapes.set(id, far); }
     m.geometry = far[0]; c.far = far; c.level(Math.min(2, far.length - 1));
     const f = m.material.clone(); f.onBeforeCompile = m.material.onBeforeCompile; f.customProgramCacheKey = m.material.customProgramCacheKey; f.alphaHash = true; c.solid = m.material; c.see = f; m.userData.folk = true;
   },
