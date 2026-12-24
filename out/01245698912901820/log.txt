@@ -1,0 +1,4 @@
+wit 10s in one go kept false; at: list 11.5, key 125.3, read 125.4, map done 510.8; work: list 2.2, key 116.1, read 116.1, done 501.5
+wit 20s kept kept true; at: list 17.2, key 1621.4, read 1711.7, map done 1759.4; work: list 1.2, key 118.1, read 118.1, done 125.7
+wit 30s kept again kept true; at: list 23.2, key 1599.5, read 1680.5, map done 1686.1; work: list 1.5, key 117.2, read 117.2, done 122.9
+wit 32s PROBLEMS 2 warning sharper: strips could not be checked
