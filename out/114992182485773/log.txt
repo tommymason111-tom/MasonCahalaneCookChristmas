@@ -1,2 +1,4 @@
 WT 41s 0 {"who":"paul,jimmy,lisa","at":["lisa","idle","talk",49,null],"jump":"lisa 52.6 idle","min":[0.42,0.01],"headNearerThan11":"26.5s","rootUnder1":"23.1s","by":{"paul":820,"jimmy":408,"lisa":55,"karen":305},"jumps":46,"secs":63,"you":"36m","throws":9,"res":"Top shot: Lisa, 5 hits. Lisa got Jimmy twice!","bads":2,"left":0,"maxms":"10.8","byS":""}
 WT 54s 1 {"who":"jimmy,paul,charli","at":["jimmy","idle","go",0.6,null],"min":[1.98,1.86],"headNearerThan11":"0s","rootUnder1":"0s","by":{},"jumps":0,"secs":56,"you":"1m","throws":0,"res":"Everybody missed!","bads":68,"left":0,"maxms":"4.4","byS":""}
+WT 62s 2 {"who":"jimmy,paul,charli","at":["jimmy","walk","go",14.5,null],"jump":"jimmy 6.3 idle","min":[0.45,0.21],"headNearerThan11":"18.4s","rootUnder1":"18.1s","by":{"jimmy":1105},"jumps":4,"secs":44,"you":"5m","throws":22,"res":"Top shot: Charli, 9 hits. Charli got Jimmy 4 times!","bads":68,"left":0,"maxms":"2.3","byS":""}
+WT 63s no errors
