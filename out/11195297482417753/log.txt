@@ -1,4 +1,0 @@
-turflat 39s [true,1,true,["stick 0,0,0,0","btn-eat 1160,584,1256,680","btn-sit 1053,584,1150,680","turbo 1178,168,1268,379"]]
-turflat 54s dragged 2/0 | to the end 3/-0.4 | tapped 1x 1/0.39 | T 2/0.01
-turflat 73s grey out: started 0.00 into anything, through in 2.5 s, 75 mph, grey gate 0.91 open | grey in: started 0.00 into anything, through in 2.5 s, 75 mph, grey gate 1.00 open | black out: started 0.00 into anything, through in 2.2 s, 66 mph, grey gate 0.64 open | black in: started 0.00 into anything, through in 1.2 s, 35 mph, grey gate 0.01 open
-turflat 73s no errors

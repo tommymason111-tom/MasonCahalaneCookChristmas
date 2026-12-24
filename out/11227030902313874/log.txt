@@ -1,1 +1,10 @@
 vr 33s in
+vr 75s kit true head 0.48 floor -1.13 word  hand off by 0.03 reach 0 held true phase drain camLift  head -0.16 level -0.8 moved the view -0.18 shook true tip off by 0.1 coins 9 phase hello cleared  -0.1 false 0 ducked 0.3 blue false blue false RIDE by true on true eye 1.31 v 0 wheel hands false rig tilt 0 0 quit false 17.2 4.6 STARS out true t -1 S  under  left the headset: t -1 there false SAID ["🛁 | You pulled the plug! | There goes the pool. Hang on, what's down there?","🫧 | Something's coming up! | Stand back a bit","🐙 | Merry Christmas! | Have some chocolate coins","🔥 | Souped-up scooter! | Keep going flat out: nothing in the park's faster"]
+vr 75s PROBLEMS 241 warning sharper: strips could not be checked
+   error .faceNormals[0] = Vec3(0,0,1) looks like it points into the shape? The vertices follow. Make sure they are ordered CCW around the normal, using the right hand rule.
+   warning .vertices[3] = Vec3(0.17999999999999972,1.27,-0.7249999999999999)
+   warning .vertices[2] = Vec3(-0.17999999999999972,1.27,-0.7249999999999999)
+   warning .vertices[1] = Vec3(-0.17999999999999972,-1.27,-0.7249999999999999)
+   warning .vertices[0] = Vec3(0.17999999999999972,-1.27,-0.7249999999999999)
+   error .faceNormals[1] = Vec3(0,0,-1) looks like it points into the shape? The vertices follow. Make sure they are ordered CCW around the normal, using the right hand rule.
+   warning .vertices[4] = Vec3(0.17999999999999972,-1.27,0.7249999999999999)
