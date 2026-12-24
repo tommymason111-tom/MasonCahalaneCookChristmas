@@ -1,0 +1,16 @@
+C1 28s on sophie
+C1 37s 0 sophie idle d 2.27 head 2.30 dy 0.14   foodfight
+C1 39s 1 sophie idle d 1.91 head 1.92 dy 0.12   foodfight
+C1 41s 2 sophie idle d 1.54 head 1.27 dy 0.14   foodfight
+C1 43s 3 sophie idle d 1.60 head 1.37 dy 0.24   foodfight
+C1 46s 4 sophie walk d 1.22 head 1.27 dy 0.08   
+C1 48s 5 sophie idle d 0.81 head 0.93 dy 0.13 LOW  foodfight
+C1 50s 6 sophie idle d 0.50 head 0.86 dy 0.30 LOW  foodfight
+C1 52s 7 sophie idle d 0.48 head 0.84 dy 0.30 LOW  foodfight
+C1 53s 8 sophie idle d 0.48 head 0.83 dy 0.29 LOW  foodfight
+C1 55s 9 sophie idle d 0.48 head 0.83 dy 0.29 LOW  foodfight
+C1 57s 10 sophie idle d 0.48 head 0.83 dy 0.30 LOW  foodfight
+C1 58s 11 sophie idle d 0.48 head 0.83 dy 0.30 LOW  foodfight
+C1 60s 12 sophie idle d 0.48 head 0.83 dy 0.30 LOW  foodfight
+C1 62s 13 sophie idle d 0.48 head 0.83 dy 0.30 LOW  foodfight
+C1 62s no errors
