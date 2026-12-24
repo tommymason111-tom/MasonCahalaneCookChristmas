@@ -1,2 +1,0 @@
-sfsV 37s {"signs":59,"falls":110,"left standing (car stopped or missed)":4,"not lying down":0,"through a wall":0,"bad":[]}
-sfsV 37s PROBLEMS 2 warning sharper: strips could not be checked
