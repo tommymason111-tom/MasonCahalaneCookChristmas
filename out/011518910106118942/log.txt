@@ -1,4 +1,0 @@
-VRS 11s in
-VRS 15s start {"vels":[[2,false,2,null],[2,false,4,null],[7.8,true,5,null],[7.8,true,6,null]],"on":true,"who":"tommy,paul,sophie","toasts":["FOOD FIGHT! Grab some food and throw it back!"],"n0":[0,6]}
-VRS 80s fight {"pics":["vr_wide1","vr_view1","vr_view2","vr_wide2","vr_end"],"hits":8,"pulses":[8,14],"lastP":0.55,"took":53.9,"res":"Top shot: Tommy, 8 hits. Tommy got you 5 times!","toasts":["FOOD FIGHT! Grab some food and throw it back!","You can stroke Teddy: put your hand on him","Food fight over! Top shot: Tommy, 8 hits. Tommy got you 5 times!"],"ms":"186,63,61,52,50","own":"6.5 on,go,go,go avg 0.074","loose":0,"jump":true}
-VRS 80s PROBLEMS 1 warning sharper: strips could not be checked
