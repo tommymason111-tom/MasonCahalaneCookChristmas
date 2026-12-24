@@ -1,0 +1,19 @@
+VO_it2 19s visit 1: ready at 5260 ms, pressed 1148 ms on, everybody in at 2137 (from the press), sent before ready 51 MB, between ready and the press 12 MB, in the 12 s after 75 MB, longest step 99 ms, over 60: 6, longest task 142
+VO_it2 19s    +37 ms: 99 ms step, sent nothing big
+VO_it2 19s    +3129 ms: 77 ms step, sent nothing big
+VO_it2 19s    +3464 ms: 60 ms step, sent nothing big
+VO_it2 19s    +3553 ms: 66 ms step, sent nothing big
+VO_it2 19s    +3689 ms: 65 ms step, sent nothing big
+VO_it2 19s    +4159 ms: 64 ms step, sent nothing big
+VO_it2 19s    came in, after the press: lisa -0.7, joan -0.4, charli -0.1, karen 0.4, paul 0.8, michael 1.1, sophie 1.5, jimmy 1.9
+VO_it2 19s    marks {"photos":2848,"ready":5260,"family":5320,"in-lisa":5321,"in-joan":5715,"in-charli":6011,"in-karen":6279,"in-paul":6768,"in-michael":7186,"in-sophie":7536,"in-jimmy":7913,"photos-late":8310,"details":8532,"all-in":8545}
+VO_it2 37s visit 2: ready at 4474 ms, pressed 1097 ms on, everybody in at 1165 (from the press), sent before ready 51 MB, between ready and the press 12 MB, in the 12 s after 90 MB, longest step 86 ms, over 60: 2, longest task 112
+VO_it2 37s    +14 ms: 86 ms step, sent nothing big
+VO_it2 37s    +2404 ms: 62 ms step, sent nothing big
+VO_it2 37s    came in, after the press: lisa -0.7, joan -0.4, charli -0.2, karen -0.1, paul 0.3, michael 0.5, sophie 0.8, jimmy 1.0
+VO_it2 55s visit 3: ready at 4513 ms, pressed 1109 ms on, everybody in at 1243 (from the press), sent before ready 51 MB, between ready and the press 12 MB, in the 12 s after 82 MB, longest step 112 ms, over 60: 2, longest task 142
+VO_it2 55s    +9 ms: 112 ms step, sent nothing big
+VO_it2 55s    +2316 ms: 63 ms step, sent nothing big
+VO_it2 55s    came in, after the press: lisa -0.7, joan -0.5, charli -0.4, karen -0.2, paul 0.0, michael 0.5, sophie 0.8, jimmy 1.1
+VO_it2 55s    marks {"photos":3184,"ready":4513,"family":4568,"in-lisa":4569,"in-joan":4866,"in-charli":5116,"in-karen":5261,"in-paul":5445,"in-michael":5608,"in-sophie":6113,"in-jimmy":6408,"photos-late":6700,"details":6856,"all-in":6865}
+VO_it2 55s PROBLEMS 1 warning sharper: strips could not be checked
