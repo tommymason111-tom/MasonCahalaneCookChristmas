@@ -1,0 +1,87 @@
+BQF 96s on foot 1: took 66 s
+BQF 163s on foot 2: took 66 s
+BQF 163s 
+way round 3818 m, xr true, knocking things off so nothing's in the way
+the suitcase ready 4.8 s after the timing began, in the stood part
+stood: pictures 1163 middle 11.1 95% 17.8 99% 32.2 over 20: 43 over 40: 7 over 100: 2 LONGEST 189 108 61 57 43 41
+on foot 1: pictures 3967 middle 7.2 95% 10.5 99% 14.2 over 20: 15 over 40: 6 over 100: 2 LONGEST 168 115 59 53 48 46
+on foot 2: pictures 3972 middle 7.4 95% 10.5 99% 12.3 over 20: 5 over 40: 2 over 100: 1 LONGEST 154 98 35 35 24 19
+LATE stood: nearest bit of park missing 98 m off, at 0,4; buildings missing within 100 m 0.0 s; the clubhouse inside missing while it could be seen 0.0 s  (there 0.0 s)
+LATE on foot 1: nearest bit of park missing 98 m off, at -190,40; buildings missing within 100 m 0.0 s; the clubhouse inside missing while it could be seen 0.0 s  (there 43.9 s)
+LATE on foot 2: nearest bit of park missing none within 100 m; buildings missing within 100 m 0.0 s; the clubhouse inside missing while it could be seen 0.0 s  (there 43.9 s)
+longest pieces between two step()s:
+  53 ms (2) step bar.js 25:79 < Bar.stock bar.js 71:217
+  43 ms (1) Module.beach beach_shapes.js 219:253 < Beach.load beach.js 28:36
+  28 ms (1) step bar.js 25:79 < Kit.build bar_set.js 34:50
+  16 ms (2) step bar.js 25:79 < More.build bar_more.js 35:642
+  11 ms (2) step bar.js 25:79 < More.build bar_more.js 41:55
+  11 ms (2) step bar.js 25:79 < Ui.build bar_menu.js 56:293
+  10 ms (6) step bar.js 25:79 < Pumps.build bar_pint.js 90:674
+  10 ms (2) step bar.js 25:79 < Pumps.build bar_pint.js 92:192
+  9 ms (2) step bar.js 25:79 < Kit.build bar_set.js 34:122
+  7 ms (1) things beach_shapes.js 117:538 < Module.beach beach_shapes.js 218:152
+  7 ms (1) step bar.js 25:79 < Kit.build bar_set.js 45:201
+  6 ms (1) step bar.js 25:79 < Kit.batch bar_set.js 52:327
+  6 ms (1) step bar.js 25:79 < Kit.build bar_set.js 35:165
+  5 ms (1) ClubInside.fetch clubin.js 117:488
+BQF 163s stood #181  108 ms (game 5, drawing 5, on the side 98) textures 0 shapes 0 shaders 0 heap 13.6 
+      handed over: 26 astc by Module.sharpen park_mat.js 189 < Park.sharpen park.js 287 7.27 MB; 12 astc by sharper sharper.js 32 < Module.sharpen things.js 111 5.25 MB; 3 astc by sharper sharper.js 32 < sharpen famtex.js 84 1.48 MB; 3 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.63 MB; 2 astc by sharper sharper.js 31 < Module.sharpen things.js 111 0.18 MB  
+      itself: 28 list park_builds.js:53, 17 shape park_builds.js:54, 13 dot three.module.js:4387, 9 toCreasedNormals BufferGeometryUtils.js:1257, 8 slab scanner_shapes.js:15, 4 fromBufferAttribute three.module.js:4645, 3 piece scanner_shapes.js:12, 3 addVertex three.module.js:40431, 3 (anon) park_builds.js:41
+      in all: 49 load scanner.js:24, 48 gun scanner_shapes.js:24, 46 shape park_builds.js:54, 44 slab scanner_shapes.js:15, 28 list park_builds.js:53, 24 toCreasedNormals BufferGeometryUtils.js:1257, 10 tick main.js:187, 5 render look.js:136, 5 X.look.render, 3 update character.js:480, 3 R.renderBufferDirect
+BQF 163s stood #258  57 ms (game 7, drawing 34, on the side 17) textures 2 shapes 7 shaders 3 heap 28.2 
+      handed over: 7 shader by drawing; 13 astc by sharper sharper.js 32 < sharpen famtex.js 84 5.92 MB; 7 picture by drawing 4.31 MB; 6 astc by sharper sharper.js 32 < Module.sharpen things.js 111 3.00 MB; 3 shape by drawing 1.72 MB 
+      first drawn 7: 7.1 SM Charli's suitcase> Mesh/MeshLambertMaterial tex+1 ; 1.7 SM Charli's suitcase> Mesh/MeshBasicMaterial tex+1 ; 0.1 SM Charli's suitcase>spilt sand Mesh/MeshLambertMaterial ; 0.1 S Charli's suitcase> Mesh/MeshLambertMaterial ; 0.0 S Charli's suitcase> Mesh/MeshDepthMaterial ; 0.0 S Charli's suitcase> Mesh/MeshDepthMaterial ; 0.0 S Charli's suitcase> Mesh/MeshDepthMaterial 
+      itself: 33 cells beach_shapes.js:27, 21 getProgramParameter, 14 v leap_shape.js:30, 13 (idle), 11 sand beach_shapes.js:129, 10 beach beach_shapes.js:216, 9 into leap_shape.js:14, 7 sandPicture beach_shapes.js:28, 7 row leap_shape.js:60
+      in all: 101 beach beach_shapes.js:216, 53 load beach.js:27, 49 load suitcase.js:23, 41 tick main.js:187, 38 seaPicture beach_shapes.js:29, 34 render look.js:136, 34 X.look.render, 33 cells beach_shapes.js:27, 30 further beach_shapes.js:109, 29 R.renderBufferDirect, 26 things beach_shapes.js:115, 25 sandPicture beach_shapes.js:28, 21 getProgramParameter, 19 sand beach_shapes.js:129, 18 palm beach_shapes.js:61, 18 bush beach_shapes.js:98
+BQF 163s stood #259  189 ms (game 7, drawing 10, on the side 173) textures 0 shapes 0 shaders 0 heap 1.2 
+      handed over: 5 shader by drawing; 2 picture by drawing 2.06 MB; 2 astc by sharper sharper.js 31 < Module.sharpen things.js 111 0.50 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.28 MB  
+      itself: 4 get alphaTest three.module.js:9290
+      in all: 16 tick main.js:187, 10 render look.js:136, 10 X.look.render, 4 base quality.js:502, 4 drawCasters quality.js:471, 4 sm.render quality.js:503
+BQF 163s stood #276  40 ms (game 6, drawing 7, on the side 28) textures 0 shapes 0 shaders 0 heap 3.9 
+      handed over: 15 astc by sharper sharper.js 32 < Module.sharpen things.js 111 6.96 MB; 1 shader by drawing; 1 picture by drawing 0.25 MB  
+      itself: 2 SphereGeometry three.module.js:40967, 2 updateMatrix three.module.js:7803, 2 look occlude.js:173
+      in all: 12 tick main.js:187, 6 render look.js:136, 6 X.look.render, 4 updateCast main.js:875, 3 R.renderBufferDirect, 3 update character.js:480
+BQF 163s stood #440  61 ms (game 50, drawing 11, on the side 0) textures 0 shapes 0 shaders 0 heap 0.7 
+      handed over: 3 astc by sharper sharper.js 32 < sharpen famtex.js 84 1.34 MB; 2 astc by sharper sharper.js 32 < sharpenTeddy teddybody.js 50 0.89 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.42 MB; 2 astc by sharper sharper.js 31 < sharpenTeddy teddybody.js 50 0.28 MB  
+      itself: 6 Rig.hemStep rig.js:961, 5 advance gait.js:238, 4 update character.js:480, 3 F.update motion.js:282, 3 c.personalityPose habits.js:570, 2 setFromQuaternion three.module.js:7100, 2 pose motion.js:166, 2 updateMatrixWorld three.module.js:7811, 2 update gait.js:176
+      in all: 61 tick main.js:187, 43 update character.js:480, 43 updateCast main.js:875, 21 sync ragdoll.js:1919, 16 F.update motion.js:282, 13 update rig.js:916, 12 render look.js:136, 12 X.look.render, 9 Rig.hemStep rig.js:961, 7 update gait.js:176, 6 setIdlePose character.js:321, 6 R.renderBufferDirect, 5 advance gait.js:238
+BQF 163s stood #442  43 ms (game 32, drawing 11, on the side 0) textures 0 shapes 0 shaders 0 heap 1.1 
+      handed over: 4 astc by sharper sharper.js 32 < sharpenTeddy teddybody.js 50 1.87 MB; 3 astc by sharper sharper.js 32 < sharpen famtex.js 84 1.34 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.42 MB; 2 astc by sharper sharper.js 31 < sharpenTeddy teddybody.js 50 0.28 MB  
+      itself: 7 sync ragdoll.js:1919, 5 Rig.hemStep rig.js:961, 4 tick habits.js:609, 3 (idle), 2 multiplyMatrices three.module.js:6301, 2 multiply three.module.js:3775
+      in all: 43 tick main.js:187, 26 update character.js:480, 25 updateCast main.js:875, 17 sync ragdoll.js:1919, 11 render look.js:136, 11 X.look.render, 8 F.update motion.js:282, 7 update rig.js:916, 6 R.renderBufferDirect, 5 Rig.hemStep rig.js:961, 4 tick habits.js:609, 4 c.idleTick life.js:57, 4 look mincepie.js:130, 4 update mincepie.js:105, 4 update extras.js:45
+BQF 163s stood #443  41 ms (game 11, drawing 30, on the side 0) textures 0 shapes 0 shaders 0 heap 0.7 
+      handed over: 5 astc by sharper sharper.js 32 < sharpenTeddy teddybody.js 50 2.36 MB; 3 astc by sharper sharper.js 32 < sharpen famtex.js 84 1.34 MB; 2 astc by sharper sharper.js 31 < sharpen famtex.js 84 0.42 MB; 2 astc by sharper sharper.js 31 < sharpenTeddy teddybody.js 50 0.28 MB  
+      itself: 6 texSubImage2D, 6 has three.module.js:17531, 4 bindTexture, 3 setValueT1Array three.module.js:19044, 2 Rig.hemStep rig.js:961
+      in all: 40 tick main.js:187, 30 render look.js:136, 30 X.look.render, 27 R.renderBufferDirect, 7 updateCast main.js:875, 6 update character.js:480, 6 texSubImage2D, 6 P.<computed>, 6 gl.<computed> chipload.js:18, 4 bindTexture, 4 sync ragdoll.js:1919
+BQF 163s on foot 1 #166 -196,44 on foot, club coming 53 ms (game 3, drawing 4, on the side 46) textures 0 shapes 0 shaders 0 heap 40.9 
+      handed over: 1 shape by drawing 0.03 MB; 1 shape again by drawing 0.03 MB  
+      itself: 15 shape clubin.js:89, 8 getBoundingSphere three.module.js:5090, 5 fetch clubin.js:114, 2 bytes clubin.js:90
+      in all: 33 fetch clubin.js:114, 26 shape clubin.js:89, 7 tick main.js:187, 4 render look.js:136, 4 X.look.render
+BQF 163s on foot 1 #1537 -247,75 on foot, club here seen 168 ms (game 6, drawing 6, on the side 156) textures 0 shapes 0 shaders 0 heap 0.7   
+      itself: 3 setProgram three.module.js:30647, 2 multiplyMatrices three.module.js:6301
+      in all: 12 tick main.js:187, 6 render look.js:136, 6 X.look.render, 3 update character.js:480
+BQF 163s on foot 1 #1539 -247,75 on foot, club here seen 115 ms (game 8, drawing 8, on the side 99) textures 0 shapes 6 shaders 0 heap 0.9 
+      handed over: 5 shape by drawing 2.11 MB 
+      first drawn 6: 0.1 S food batch Mesh/things: glass ; 0.0 SM behind the bar>bar things Mesh/MeshLambertMaterial ; 0.0 S behind the bar>clean glasses Mesh/MeshLambertMaterial ; 0.0 SM food batch Mesh/MeshLambertMaterial ; 0.0 S food batch Mesh/things ; 0.0 SM behind the bar>clean glasses Mesh/MeshLambertMaterial 
+      itself: 2 updateMatrixWorld three.module.js:7811
+      in all: 17 tick main.js:187, 9 render look.js:136, 9 X.look.render
+BQF 163s on foot 1 #1540 -247,75 on foot, club here seen 46 ms (game 10, drawing 36, on the side 0) textures 5 shapes 0 shaders 2 heap 2.9 
+      handed over: 2 shader by drawing; 1 picture by drawing 4.69 MB; 6 shape by drawing 2.43 MB  
+      itself: 14 getProgramParameter, 6 texSubImage2D, 3 who details_25.js:47, 3 WebGLRenderer.renderBufferDirect three.module.js:29609, 3 shaderSource, 2 traverseVisible three.module.js:7773, 2 renderObject three.module.js:30469
+      in all: 46 tick main.js:187, 36 render look.js:136, 36 X.look.render, 26 R.renderBufferDirect, 14 getProgramParameter, 7 gl.<computed> chipload.js:18, 6 texSubImage2D, 6 P.<computed>, 4 update details.js:122, 3 who details_25.js:47
+BQF 163s on foot 1 #1541 -247,75 on foot, club here seen 48 ms (game 4, drawing 43, on the side 0) textures 3 shapes 0 shaders 2 heap 2.2 
+      handed over: 4 shader by drawing; 1 picture by drawing 4.69 MB; 6 shape by drawing 2.43 MB  
+      itself: 32 getProgramParameter, 3 needsUpdate three.module.js:15387
+      in all: 48 tick main.js:187, 44 render look.js:136, 44 X.look.render, 38 R.renderBufferDirect, 32 getProgramParameter
+BQF 163s on foot 1 #1542 -247,75 on foot, club here seen 59 ms (game 37, drawing 22, on the side 0) textures 0 shapes 1 shaders 0 heap -35.6 
+      handed over: 4 shader by drawing; 1 picture by drawing 4.69 MB; 13 shape by drawing 3.35 MB 
+      first drawn 1: 0.8 S park>the clubhouse, inside>clubhouse: bits, near Mesh/clubhouse 
+      itself: 11 (anon) reach.js:36, 8 distanceToSquared three.module.js:4513, 5 bufferSubData, 4 getY three.module.js:10210, 4 who, 3 denormalize three.module.js:532, 2 setFromQuaternion three.module.js:7100, 2 setFromRotationMatrix three.module.js:6967, 2 (garbage collector)
+      in all: 57 tick main.js:187, 24 update reach.js:186, 24 update player.js:273, 23 handlesOf reach.js:50, 23 ready reach.js:111, 23 pieces reach.js:34, 15 render look.js:136, 15 X.look.render, 10 P.<computed>, 8 update details.js:122, 7 update character.js:480, 7 sync ragdoll.js:1919, 7 updateCast main.js:875, 6 F.update motion.js:282, 5 update rig.js:916, 5 bufferSubData
+BQF 163s on foot 2 #1534 -246,75 on foot, club here seen 154 ms (game 8, drawing 6, on the side 140) textures 0 shapes 0 shaders 0 heap 0.7   
+      itself: 2 updateMatrixWorld three.module.js:7811
+      in all: 14 tick main.js:187, 6 render look.js:136, 6 X.look.render, 4 update character.js:480, 3 updateCast main.js:875, 3 sync ragdoll.js:1919
+BQF 163s on foot 2 #1535 -247,75 on foot, club here seen 98 ms (game 7, drawing 5, on the side 86) textures 0 shapes 0 shaders 0 heap 35.4   
+      itself: 10 P bar_things.js:43, 7 getUv RoundedBoxGeometry.js:8, 6 convertBufferAttribute three.module.js:11363, 6 angleTo three.module.js:4493, 4 length three.module.js:4401, 4 applyMatrix4 three.module.js:10113, 4 Float32BufferAttribute three.module.js:10589, 3 RoundedBoxGeometry RoundedBoxGeometry.js:43, 3 setFromBufferAttribute three.module.js:4728
+      in all: 44 build bar_pint.js:88, 38 RoundedBoxGeometry RoundedBoxGeometry.js:43, 38 slab bar_things.js:52, 36 build bar_more.js:31, 22 build bar.js:24, 21 P bar_things.js:43, 18 getUv RoundedBoxGeometry.js:8, 12 join bar_things.js:48, 11 till bar_more.js:68, 11 tick main.js:187, 9 washer bar_more.js:74, 5 mergeGeometries BufferGeometryUtils.js:107, 5 render look.js:136, 5 X.look.render, 4 shellOf bar_things.js:139, 4 keep bar_things.js:38
+BQF 163s no errors
