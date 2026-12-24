@@ -1,1 +1,41 @@
 gb 15s {"before":{"geo":361,"tex":268,"bodies":97,"scene":420,"heap":267,"all":8}}
+gb 25s first 12 slices over 30 ms
+   348 ms: run 215, (garbage collector) 122, (:1) 43, (program) 10, (:335) 1, safeJson 1, jsonValue 1
+   95 ms: (park_builds.js:40) 66, shape 65, list 35, (program) 21, (:-1) 4, build 2, renderer.compileAsync 2
+   56 ms: (program) 31, (meshopt_decoder.module.js:168) 11, decode 11, js-to-wasm:i:i 9, wasm-function[4] 6, wasm-function[2] 3, (:-1) 3
+   52 ms: sharper 36, gl.<computed> 35, compressedTexSubImage2D 35, (program) 15, rightly 2, WebGLRenderTarget 1, WebGLRenderer.readRenderTargetPixelsAsync 1
+   45 ms: (garbage collector) 38, (program) 6
+   38 ms: (program) 37, mend 1
+   38 ms: (program) 38
+   37 ms: (program) 36, lpTick 1, requestAnimationFrame 1
+   37 ms: (garbage collector) 35, sharpen 1, WebGLRenderer.initTexture 1, setTexture2D 1, uploadTexture 1, compressedTexSubImage2D 1, gl.<computed> 1
+   36 ms: (program) 32, mend 4, getComponent 1
+   33 ms: (program) 31, WebGLRenderer.readRenderTargetPixelsAsync 1, getBufferSubData 1, rightly 1, renderer.render 1, WebGLRenderer.render 1, setFromProjectionMatrix 1
+   32 ms: (garbage collector) 32
+gb 25s {"ms":9158,"longest":[66,42,40,36,30,26,20,19,14,14,14,12,12,11],"over8":23}
+gb 26s all close: 98357 triangles, levels 02333333, 1.08 ms a picture for eight
+   a chase: 69996 triangles, levels 12233333, 0.75 ms a picture for eight
+   far: 38393 triangles, levels 33333333, 0.57 ms a picture for eight
+   draws 16
+   a second of falling 93 ms
+gb 26s {"before":{"geo":361,"tex":268,"bodies":97,"scene":420,"heap":267,"all":8},"now":{"geo":362,"tex":274,"bodies":108,"scene":429,"heap":346}}
+gb 35s again 19 slices over 30 ms
+   232 ms: run 144, (garbage collector) 84, (:1) 13, (program) 2, (:335) 1, safeJson 1, jsonValue 1
+   181 ms: loadModel 134, set 133, eyesOnce 133, (rig.js:332) 70, (rig.js:329) 63, eyeShapes 60, measureEyes 42
+   163 ms: loadModel 98, set 98, eyesOnce 98, (rig.js:332) 55, eyeShapes 49, (rig.js:329) 42, (garbage collector) 39
+   151 ms: loadModel 97, set 97, eyesOnce 97, (rig.js:329) 66, measureEyes 44, (rig.js:332) 31, eyeShapes 31
+   137 ms: loadModel 105, set 105, eyesOnce 105, (rig.js:332) 74, eyeShapes 51, (rig.js:329) 29, measureEyes 19
+   120 ms: loadModel 77, set 77, eyesOnce 77, (rig.js:332) 47, (garbage collector) 33, (rig.js:329) 30, measureEyes 27
+   102 ms: (program) 102
+   92 ms: (program) 92
+   56 ms: (program) 37, (meshopt_decoder.module.js:168) 12, decode 12, js-to-wasm:i:i 6, wasm-function[4] 4, resolve 3, openSet 3
+   54 ms: (program) 54
+   52 ms: sharper 51, gl.<computed> 51, compressedTexSubImage2D 51, (program) 1
+   51 ms: (program) 50, rightly 1, renderer.render 1, WebGLRenderer.render 1, setupLights 1, setup 1, set 1
+   45 ms: (program) 42, mend 3, getX 1
+   45 ms: WebGLRenderer.readRenderTargetPixelsAsync 31, getBufferSubData 31, (program) 8, bring 5, renderer.compileAsync 5, WebGLRenderer.compile 5, traverse 5
+   36 ms: (program) 33, lpTick 3, requestAnimationFrame 3
+   33 ms: (program) 32, sharpenTeddy 1, sharper 1, gl.<computed> 1, compressedTexSubImage2D 1
+gb 35s {"ms":8114,"longest":[147,144,133,123,118,51,28,20,16,14,14,12,12,10],"over8":22}
+gb 35s {"got":8,"end":{"geo":362,"tex":275,"bodies":108,"scene":429,"heap":319}}
+gb 35s PROBLEMS 2 warning sharper: strips could not be checked
