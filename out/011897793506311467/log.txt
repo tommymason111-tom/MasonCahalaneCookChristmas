@@ -1,0 +1,14 @@
+XG 24s surprises {"loaded":["sugar","mincepie","party","globe","wardrobe","telly","cheats","scanner","wrap","shiny","suitcase","selfie","dig","statues","scooter","plug","stars","clubhouse"],"calls":["wardrobe","suitcase","clubhouse"],"other":["party"]}
+XG 28s right squeeze mincepie yes true let go
+XG 28s right squeeze cracker yes true let go
+XG 28s right squeeze mug yes true let go
+XG 28s right trigger mincepie yes true let go
+XG 28s right trigger cracker yes true let go
+XG 28s right trigger mug yes true let go
+XG 28s left squeeze mincepie yes true let go
+XG 28s left squeeze cracker yes true let go
+XG 28s left squeeze mug yes true let go
+XG 28s left trigger mincepie yes true let go
+XG 28s left trigger cracker yes true let go
+XG 28s left trigger mug yes true let go
+XG 28s PROBLEMS 1 warning sharper: strips could not be checked
