@@ -1,0 +1,18 @@
+ss 34s lisa map 4096x3072 flipY false: full size same, a quarter same, tiny same
+ss 34s lisa normalMap 4096x3072 flipY false: full size same, a quarter same, tiny same
+ss 34s joan map 4096x2048 flipY false: full size same, a quarter same, tiny same
+ss 34s joan normalMap 4096x2048 flipY false: full size same, a quarter same, tiny same
+ss 34s charli map 4096x3072 flipY false: full size same, a quarter same, tiny same
+ss 34s charli normalMap 4096x3072 flipY false: full size same, a quarter same, tiny same
+ss 34s karen map 4096x2048 flipY false: full size same, a quarter same, tiny same
+ss 34s karen normalMap 4096x2048 flipY false: full size same, a quarter same, tiny same
+ss 34s paul map 4096x3072 flipY false: full size same, a quarter same, tiny same
+ss 34s paul normalMap 4096x3072 flipY false: full size same, a quarter same, tiny same
+ss 34s michael map 4096x2048 flipY false: full size same, a quarter same, tiny same
+ss 34s michael normalMap 4096x2048 flipY false: full size same, a quarter same, tiny same
+ss 34s sophie map 4096x2048 flipY false: full size same, a quarter same, tiny same
+ss 34s sophie normalMap 4096x2048 flipY false: full size same, a quarter same, tiny same
+ss 34s jimmy map 4096x2048 flipY false: full size same, a quarter same, tiny same
+ss 34s jimmy normalMap 4096x2048 flipY false: full size same, a quarter same, tiny same
+ss 34s chip errors 0
+ss 34s no errors
