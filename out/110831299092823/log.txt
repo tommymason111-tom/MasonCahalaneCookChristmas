@@ -1,4 +1,0 @@
-VRT 16s in
-VRT 21s start {"vels":[[7.8,true,1,null],[7.8,true,2,null],[7.8,true,3,null],[7.8,true,4,null],[7.8,true,5,null]],"on":true,"who":"tommy,sophie,paul","toasts":["FOOD FIGHT! Grab some food and throw it back!"],"n0":[0,5]}
-VRT 77s fight {"pics":["vr_wide1","vr_view1","vr_wide2","vr_view2","vr_end"],"hits":5,"pulses":[5,10],"lastP":0.55,"took":50.9,"res":"Top shot: Sophie, 7 hits. Sophie got you 4 times!","toasts":["FOOD FIGHT! Grab some food and throw it back!","Food fight over! Top shot: Sophie, 7 hits. Sophie got you 4 times!"],"ms":"53,51,45,42,40","own":"16.7 on,go,go,go avg 0.095","loose":0,"jump":true}
-VRT 77s PROBLEMS 1 warning sharper: strips could not be checked
