@@ -50,13 +50,16 @@ export async function asBuilt(scene) { const L = []; scene.traverse(o => { if (o
 const stoodAt = ([, at, g, look]) => { const o = new THREE.Mesh(g, look); o.matrixAutoUpdate = false; o.matrix.copy(at); o.matrixWorld.copy(at); return o; };
 // A FINGERPRINT OF THE HOUSE, a bit at a time: every point of every shape in it, where each is, its colour and whether you can see through it, and the ground and what's indoors, metre by metre.
 // Anything that's really changed changes it, and nothing else does: not who you are, nor what's been opened, nor what order things came in. (Points to the half millimetre: one browser's sums aren't quite another's)
+const H = new Int32Array(2), START = () => { H[0] = 0x811c9dc5; H[1] = 7; }, SAID = () => (H[0] >>> 0).toString(36) + (H[1] >>> 0).toString(36);
+const points = (A, i, e) => { let a = H[0], b = H[1]; for (; i < e; i++) { const v = (A[i] * 2000 + 500000.137) | 0; a = Math.imul(a ^ v, 0x01000193); b = Math.imul(b + v, 0x9E3779B1) ^ (b >>> 13); } H[0] = a; H[1] = b; };
+const whole = (A, i, e) => { let a = H[0], b = H[1]; for (; i < e; i++) { const v = A[i]; a = Math.imul(a ^ v, 0x01000193); b = Math.imul(b + v, 0x9E3779B1) ^ (b >>> 13); } H[0] = a; H[1] = b; };
 function* printHouse(meshes, room, R) {
-  const L = []; let h, h2; const num = (v) => { h = Math.imul(h ^ v, 0x01000193); h2 = Math.imul(h2 + v, 0x9E3779B1) ^ (h2 >>> 13); }, at = (v) => num(Math.round(v * 2000 + 0.137)), start = () => { h = 0x811c9dc5; h2 = 7; }, said = () => (h >>> 0).toString(36) + (h2 >>> 0).toString(36);
-  for (const m of meshes) { const g = m.geometry, mt = m.material; start(); for (const e of m.matrixWorld.elements) at(e); num(mt.color ? mt.color.getHex() : -1); num(mt.transparent || mt.alphaTest > 0 || (mt.opacity ?? 1) < 0.99 ? 1 : 0);
-    for (const a of [g.attributes.position, g.attributes.color, g.index]) { if (!a) { num(-1); continue; } num(a.count); const A = a.isInterleavedBufferAttribute ? a.data.array : a.array, f = A.BYTES_PER_ELEMENT === 4 && A instanceof Float32Array; for (let i = 0, n = A.length; i < n;) { const e = Math.min(n, i + 16384); if (f) for (; i < e; i++) at(A[i]); else for (; i < e; i++) num(A[i]); yield 1; } }
-    L.push(said()); }
-  start(); for (const k in R) at(R[k]); for (let z = R.z0 + 0.5; z < R.z1; z++) { for (let x = R.x0 + 0.5; x < R.x1; x++) { num(Math.round((room.floorAt ? room.floorAt(x, z) || 0 : 0) * 100 + 0.137)); num(room.indoors && room.indoors(x, z) ? 1 : 0); } yield 1; } L.push(said());
-  L.sort(); start(); for (const s of L) for (let i = 0; i < s.length; i++) num(s.charCodeAt(i)); return meshes.length + '.' + said(); }
+  const L = [];
+  for (const m of meshes) { const g = m.geometry, mt = m.material; START(); points(m.matrixWorld.elements, 0, 16); whole([mt.color ? mt.color.getHex() : -1, mt.transparent || mt.alphaTest > 0 || (mt.opacity ?? 1) < 0.99 ? 1 : 0], 0, 2);
+    for (const a of [g.attributes.position, g.attributes.color, g.index]) { whole([a ? a.count : -1], 0, 1); if (!a) continue; const A = a.isInterleavedBufferAttribute ? a.data.array : a.array, go = A instanceof Float32Array ? points : whole, n = A.length; for (let i = 0; i < n; i += 65536) { go(A, i, Math.min(n, i + 65536)); yield 1; } }
+    L.push(SAID()); }
+  const F = [], W = Math.ceil(R.x1 - R.x0); for (const k in R) F.push(R[k]); for (let z = R.z0 + 0.5; z < R.z1; z++) { for (let i = 0; i < W; i++) { const x = R.x0 + 0.5 + i; F.push(room.floorAt ? room.floorAt(x, z) || 0 : 0, room.indoors && room.indoors(x, z) ? 1 : 0); } yield 1; } START(); points(F, 0, F.length); L.push(SAID());
+  START(); const all = L.sort().join(); whole(Array.from(all, c => c.charCodeAt(0)), 0, all.length); return meshes.length + '.' + SAID(); }
 
 export function initDetails(game) {
   if (/[?&]nodetails/.test(location.search)) return null;      // (for comparing: the game without them)
