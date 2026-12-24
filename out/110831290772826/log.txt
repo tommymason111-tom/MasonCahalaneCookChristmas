@@ -1,0 +1,23 @@
+RUNT 9s fight object true
+RUNT 15s before lisa 13.3, joan 13.1, charli 12.6, karen 15.9, paul 11.7, michael 10.3, sophie 7.0, jimmy 12.6
+RUNT 15s tosses [[6.3,"1",null,0],[7.8,"1+1",null,0],[9.2,"1+1+1",null,0],[10.7,"1+1+1+1",null,0],[12.2,"","on",0]]
+RUNT 15s who sophie,paul,jimmy
+RUNT 15s len 36.7830173180979
+RUNT 15s took 65.76666666666485
+RUNT 15s phases {"on":36.3,"end":3,"tidy":26.4,"null":0}
+RUNT 15s st {"sophie":{"arm":76,"reach":144,"hide":237,"throw":474,"go":169,"done":79},"paul":{"go":317,"arm":83,"reach":96,"hide":217,"throw":429,"done":37},"jimmy":{"go":312,"arm":76,"reach":138,"hide":234,"throw":328,"done":91}}
+RUNT 15s spots sophie -1.6,-6.4 hide0 | paul -3.9,-6.0 hide0 | jimmy -2.7,-5.6 hide0 | sophie -1.4,-6.5 hide0 | jimmy -2.5,-8.0 hide0 | sophie -0.2,-1.1 hide0 | paul -3.3,-5.1 hide0
+RUNT 15s throws 23
+RUNT 15s result Top shot: Sophie, 7 hits. Sophie got you 5 times!
+RUNT 15s maxLoose 6
+RUNT 15s avg 0.065
+RUNT 15s max 12.4 on,go,go,go
+RUNT 15s nanTarget false
+RUNT 15s says sophie: FOOD FIGHT! | karen: Not on the CARPET! | sophie: Have that! | joan: chatter | sophie: Oops! Not sorry! | paul: And that's a bargain! | sophie: Oi! Who threw that? | jimmy: Special move! | sophie: That's going in the group chat! | paul: Right, who was that?! | paul: Buy one, get one free! | michael: Watch it! | jimmy: Game over! Good game, everyone. | karen: Right. Where's my cloth? | lisa: chatter | lisa: teddyNo | charli: chatter | lisa: teddyAte | charli: selfie | jimmy: chatter | karen: There. Like it never happened.
+RUNT 15s log 14.7 sophie>me | 17.5 sophie>me | 20.3 sophie>me | 23.4 paul>jimmy | 24.2 sophie>jimmy | 25.3 jimmy>sophie | 26.6 paul>me | 27.4 sophie>me | 28.2 jimmy>me | 30.6 paul>sophie | 30.6 sophie>me | 31.1 jimmy>paul | 34.7 jimmy>me | 34.8 sophie>paul | 35.3 paul>me | 37.4 jimmy>paul | 38.4 sophie>me | 40.5 jimmy>me | 42.1 paul>jimmy | 44.2 jimmy>paul | 47.2 jimmy>me | 48.1 sophie>me | 49.5 paul>jimmy
+RUNT 15s score [["sophie",{"n":7,"on":{"me":5,"paul":2}}],["paul",{"n":5,"on":{"jimmy":2,"me":2,"sophie":1}}],["jimmy",{"n":3,"on":{"sophie":1,"paul":2}}]]
+RUNT 15s after [{"id":"lisa","state":"idle","active":true,"stay":false,"seated":false,"face":-0.874552195634275,"crouch":0,"stoop":0,"habit":"sip","life":"chat","pri":2,"startle":false,"habT":false,"mode":"anim","up":0},{"id":"joan","state":"idle","active":true,"stay":false,"seated":true,"face":-1.5707963267948966,"crouch":0,"habit":null,"life":"sit","pri":2,"startle":false,"habT":false,"mode":"anim","up":0},{"id":"charli","state":"idle","active":true,"stay":false,"seated":false,"face":-0.6419843464431264,"crouch":0,"habit":null,"life":"wander","pri":2,"startle":false,"habT":false,"mode":"anim","up":0},{"id":"karen","state":"idle","active":true,"stay":false,"seated":false,"face":null,"crouch":0,"habit":null,"life":"sit","pri":1,"startle":false,"habT":false,"mode":"anim","up":0},{"id":"paul","state":"idle","active":true,"stay":false,"seated":false,"face":2.267040457955518,"crouch":0,"habit":"deals","life":"chat","pri":1,"startle":false,"habT":false,"mode":"anim","up":0},{"id":"michael","state":"idle","active":true,"stay":false,"seated":true,"face":-1.5707963267948966,"crouch":0,"habit":"fullUp","life":"sit","pri":2,"startle":false,"habT":false,"mode":"anim","up":0},{"id":"sophie","state":"idle","active":true,"stay":false,"seated":false,"face":-0.23285268468228404,"crouch":0,"habit":null,"life":"wander","pri":0,"startle":false,"habT":false,"mode":"anim","up":0},{"id":"jimmy","state":"idle","active":true,"stay":false,"seated":false,"face":-0.1097269211327816,"crouch":0,"habit":null,"life":"wander","pri":0,"startle":false,"habT":false,"mode":"anim","up":0}]
+RUNT 15s air 0
+RUNT 15s items 29
+RUNT 15s cool 111.04058707374949
+RUNT 15s no errors
