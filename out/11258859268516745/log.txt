@@ -1,0 +1,27 @@
+shoveI 21s 
+pc-car-1 end 1 at 6 left  its 0 went 0 turned 0 in 0  itsin 0  rest false ms 21.1
+pc-car-1 end 1 at 13 left 3.7 its 5 went 0.4 turned 0 in 0  itsin 0  rest true ms 13
+pc-car-1 side 2 at 24 left 8.1 its 11 went 0.8 turned 0 in 0  itsin 0  rest true ms 8.5
+pc-car-1 corner 3 at 38 left  its 0 went 0 turned 0 in 0  itsin 0  rest false ms 3.1
+pc-car-1 side 3 at 38 left 18.7 its 18.1 went 0.6 turned 0 in 0  itsin 0  rest true ms 3.7
+pc-car-1 end 1 at 2 left  its 0 went 0 turned 0 in 0  itsin 0  rest false ms 1.2
+pc-car-2 end 1 at 6 left  its 0 went 0 turned 0 in 0  itsin 0  rest false ms 2.9
+pc-car-2 end 1 at 13 left 3.3 its 4.8 went 1.73 turned 0.02 in 0  itsin 0  rest true ms 3.6
+pc-car-2 side 2 at 24 left 7 its 9.9 went 1.25 turned 0.04 in 0  itsin 0  rest true ms 3.8
+pc-car-2 corner 3 at 38 left 16.3 its 16.8 went 12.28 turned 0.12 in 0  itsin 0  rest true ms 2.3
+pc-car-2 side 3 at 38 left  its 0 went 0 turned 0 in 0  itsin 0  rest false ms 2.3
+pc-car-2 end 1 at 2 left  its 0 went 0 turned 0 in 0  itsin 0  rest false ms 1.4
+pc-car-3 end 1 at 6 left  its 0 went 0 turned 0 in 0  itsin 0  rest false ms 1.9
+pc-car-3 end 1 at 13 left 3.1 its 3.2 went 1.36 turned -0.1 in 0  itsin 0  rest true ms 4.9
+pc-car-3 side 2 at 24 left 6.2 its 9.2 went 2.08 turned -0.31 in 0  itsin 0  rest true ms 2
+pc-car-3 corner 3 at 38 left 15.4 its 15.4 went 4.05 turned 0.24 in 0  itsin 0  rest true ms 2.9
+pc-car-3 side 3 at 38 left  its 0 went 0 turned 0 in 0  itsin 0  rest false ms 1.5
+pc-car-3 end 1 at 2 left  its 0 went 0 turned 0 in 0  itsin 0  rest false ms 2.8
+pc-car-4 end 1 at 6 left  its 0 went 0 turned 0 in 0  itsin 0  rest false ms 2.3
+pc-car-4 end 1 at 13 left  its 0 went 0 turned 0 in 0  itsin 0  rest false ms 2
+pc-car-4 side 2 at 24 left 8.8 its 11.7 went 8.57 turned 0 in 0  itsin 0  rest true ms 2.3
+pc-car-4 corner 3 at 38 left  its 0 went 0 turned 0 in 0  itsin 0  rest false ms 1.3
+pc-car-4 side 3 at 38 left 16.8 its 20.8 went 9.89 turned -0.51 in 0  itsin 0  rest true ms 3.4
+pc-car-4 end 1 at 2 left  its 0 went 0 turned 0 in 0  itsin 0  rest false ms 0.9
+live 9 not back 0 tries 62 knocks 38
+shoveI 21s no errors
