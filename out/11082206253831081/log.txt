@@ -1,4 +1,0 @@
-VRT 14s in
-VRT 19s start {"vels":[[7.8,true,1,null],[7.8,true,2,null],[7.8,true,3,null],[7.8,true,4,null],[7.8,true,5,null]],"on":true,"who":"sophie,lisa,jimmy","toasts":["FOOD FIGHT! Grab some food and throw it back!"],"n0":[0,5]}
-VRT 58s fight {"pics":["vr_wide1","vr_view1","vr_view2","vr_wide2","vr_end"],"hits":9,"pulses":[9,14],"lastP":0.55,"took":37.9,"res":"Top shot: Jimmy, 7 hits. Jimmy got you 4 times!","toasts":["FOOD FIGHT! Grab some food and throw it back!","Food fight over! Top shot: Jimmy, 7 hits. Jimmy got you 4 times!"],"ms":"41,33,32,31,30","own":"4.7 on,hide,throw,throw avg 0.080","loose":0,"jump":true}
-VRT 58s PROBLEMS 1 warning sharper: strips could not be checked
