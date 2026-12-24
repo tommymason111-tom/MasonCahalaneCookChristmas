@@ -1,3 +1,205 @@
 pgA 10s {"game":true,"hooked":true,"d":"1.15","button":false,"npc":[]}
 pgA 10s card ["Who are you playing?","","Lisa","Nan","Charli","Karen","Paul","Michael","Sophie","Jimmy","Two of us, taking turns","Just knocking about"]
 pgA 11s SAYS sharper: strips could not be checked
+pgA 88s 0s TOAST Jimmy's on the way over. You break!
+0s    jimmy rest 228.09,-100.30 want 7.90,11.10
+0s OBJ You break. Hit it hard!
+6s SHOT me first red potted red WHITE IN
+6s TOAST Foul! The white went in. Jimmy gets two shots.
+6s   turn 1 shots 2 cols / left {"red":6,"yellow":7} win 
+6s jimmy SAYS Bonus round!
+8s OBJ Jimmy's go. Two shots.
+34s    jimmy walk 224.79,-97.17 want 6.35,8.92
+45s    jimmy aim 224.79,-97.17 want 6.35,8.92
+49s    jimmy stood 224.79,-97.17 want 6.35,8.92
+51s SHOT jimmy first yellow potted - 
+51s TOAST Jimmy has one more shot.
+51s   turn 1 shots 1 cols / left {"red":6,"yellow":7} win 
+52s jimmy SAYS Who's got player two's controller?
+52s OBJ Jimmy's go.
+53s    jimmy walk 224.79,-97.17 want 6.26,9.89
+64s    jimmy aim 224.79,-97.17 want 6.26,9.89
+69s    jimmy stood 224.79,-97.17 want 6.26,9.89
+71s SHOT jimmy first yellow potted yellow 
+71s TOAST Jimmy's yellows! So you're reds. Jimmy's go, still.
+71s   turn 1 shots 1 cols red/yellow left {"red":6,"yellow":6} win 
+71s jimmy SAYS Combo!
+73s OBJ Jimmy's go: yellows, 6 left.
+74s    jimmy walk 224.79,-97.17 want 4.48,10.70
+85s    jimmy aim 224.79,-97.17 want 4.48,10.70
+90s    jimmy stood 224.79,-97.17 want 4.48,10.70
+92s SHOT jimmy first yellow potted - 
+92s TOAST Your go.
+92s   turn 0 shots 1 cols red/yellow left {"red":6,"yellow":6} win 
+92s    jimmy rest 224.79,-97.17 want 4.48,10.70
+93s OBJ Your go. You're reds, 6 left.
+96s SHOT me first red potted red 
+96s TOAST Good pot! Another shot.
+96s   turn 0 shots 1 cols red/yellow left {"red":5,"yellow":6} win 
+96s OBJ Your go. You're reds, 5 left.
+101s SHOT me first red potted - 
+101s TOAST Jimmy's go.
+101s   turn 1 shots 1 cols red/yellow left {"red":5,"yellow":6} win 
+102s OBJ Jimmy's go: yellows, 6 left.
+103s    jimmy walk 224.79,-97.17 want 5.18,8.76
+110s    jimmy aim 224.79,-97.17 want 5.18,8.76
+115s    jimmy stood 224.79,-97.17 want 5.18,8.76
+116s SHOT jimmy first yellow potted yellow 
+116s TOAST Jimmy pots one. Jimmy goes again.
+116s   turn 1 shots 1 cols red/yellow left {"red":5,"yellow":5} win 
+117s OBJ Jimmy's go: yellows, 5 left.
+118s    jimmy walk 224.79,-97.17 want 6.25,11.44
+129s    jimmy aim 224.79,-97.17 want 6.25,11.44
+134s    jimmy stood 224.79,-97.17 want 6.25,11.44
+136s SHOT jimmy first yellow potted - 
+136s TOAST Your go.
+136s   turn 0 shots 1 cols red/yellow left {"red":5,"yellow":5} win 
+136s    jimmy rest 224.79,-97.17 want 6.25,11.44
+137s jimmy SAYS Lag. That was lag.
+137s OBJ Your go. You're reds, 5 left.
+141s SHOT me first red potted - 
+141s TOAST Jimmy's go.
+141s   turn 1 shots 1 cols red/yellow left {"red":5,"yellow":5} win 
+142s OBJ Jimmy's go: yellows, 5 left.
+143s    jimmy walk 224.79,-97.17 want 4.72,9.86
+151s    jimmy aim 224.79,-97.17 want 4.72,9.86
+156s    jimmy stood 224.79,-97.17 want 4.72,9.86
+159s SHOT jimmy first yellow potted yellow 
+159s TOAST Jimmy pots one. Jimmy goes again.
+159s   turn 1 shots 1 cols red/yellow left {"red":5,"yellow":4} win 
+160s OBJ Jimmy's go: yellows, 4 left.
+161s    jimmy walk 224.79,-97.17 want 6.31,10.54
+172s    jimmy aim 224.79,-97.17 want 6.31,10.54
+176s    jimmy stood 224.79,-97.17 want 6.31,10.54
+179s SHOT jimmy first yellow potted - 
+179s TOAST Your go.
+179s   turn 0 shots 1 cols red/yellow left {"red":5,"yellow":4} win 
+180s    jimmy rest 224.79,-97.17 want 6.31,10.54
+180s jimmy SAYS Who's got player two's controller?
+181s OBJ Your go. You're reds, 5 left.
+185s SHOT me first red potted red 
+185s TOAST Good pot! Another shot.
+185s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+186s jimmy SAYS That was filthy. Well played.
+186s OBJ Your go. You're reds, 4 left.
+191s SHOT me first red potted - 
+191s TOAST Jimmy's go.
+191s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":4} win 
+192s OBJ Jimmy's go: yellows, 4 left.
+193s    jimmy walk 224.79,-97.17 want 4.78,8.78
+202s    jimmy aim 224.79,-97.17 want 4.78,8.78
+207s    jimmy stood 224.79,-97.17 want 4.78,8.78
+211s SHOT jimmy first yellow potted yellow 
+211s TOAST Jimmy pots one. Jimmy goes again.
+211s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":3} win 
+212s OBJ Jimmy's go: yellows, 3 left.
+232s SHOT jimmy first yellow potted - 
+232s TOAST Your go.
+232s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":3} win 
+232s jimmy SAYS Who's got player two's controller?
+233s OBJ Your go. You're reds, 4 left.
+238s SHOT me first red potted - 
+238s TOAST Jimmy's go.
+238s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":3} win 
+239s OBJ Jimmy's go: yellows, 3 left.
+258s SHOT jimmy first yellow potted - 
+258s TOAST Your go.
+258s   turn 0 shots 1 cols red/yellow left {"red":4,"yellow":3} win 
+260s OBJ Your go. You're reds, 4 left.
+263s SHOT me first red potted - 
+263s TOAST Jimmy's go.
+263s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":3} win 
+264s OBJ Jimmy's go: yellows, 3 left.
+280s SHOT jimmy first yellow potted yellow 
+280s TOAST Jimmy pots one. Jimmy goes again.
+280s   turn 1 shots 1 cols red/yellow left {"red":4,"yellow":2} win 
+280s jimmy SAYS Easy points.
+281s OBJ Jimmy's go: yellows, 2 left.
+299s jimmy SAYS pad
+300s SHOT jimmy first yellow potted - WHITE IN
+300s TOAST Foul! The white went in. You get two shots.
+300s   turn 0 shots 2 cols red/yellow left {"red":4,"yellow":2} win 
+300s jimmy SAYS My bad. Two to you.
+302s OBJ Your go. You're reds, 4 left. Two shots. Put the white where you like behind the line.
+302s white put down -0.13 -0.63
+305s SHOT me first red potted red 
+305s TOAST Good pot! Another shot.
+305s   turn 0 shots 2 cols red/yellow left {"red":3,"yellow":2} win 
+305s jimmy SAYS Get in! Shot!
+305s OBJ Your go. You're reds, 3 left. Two shots.
+310s SHOT me first red potted - 
+310s TOAST One more shot.
+310s   turn 0 shots 1 cols red/yellow left {"red":3,"yellow":2} win 
+310s OBJ Your go. You're reds, 3 left.
+312s SHOT me first red potted red 
+312s TOAST Good pot! Another shot.
+312s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":2} win 
+313s OBJ Your go. You're reds, 2 left.
+316s SHOT me first red potted - 
+316s TOAST Jimmy's go.
+316s   turn 1 shots 1 cols red/yellow left {"red":2,"yellow":2} win 
+318s OBJ Jimmy's go: yellows, 2 left.
+334s SHOT jimmy first yellow potted - 
+334s TOAST Your go.
+334s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":2} win 
+335s OBJ Your go. You're reds, 2 left.
+340s SHOT me first red potted - 
+340s TOAST Jimmy's go.
+340s   turn 1 shots 1 cols red/yellow left {"red":2,"yellow":2} win 
+341s OBJ Jimmy's go: yellows, 2 left.
+358s SHOT jimmy first yellow potted yellow 
+358s TOAST Jimmy pots one. Jimmy goes again.
+358s   turn 1 shots 1 cols red/yellow left {"red":2,"yellow":1} win 
+359s jimmy SAYS Easy points.
+360s OBJ Jimmy's go: yellows, 1 left.
+378s SHOT jimmy first black potted - 
+378s TOAST Foul! Jimmy hit the black first. You get two shots.
+378s   turn 0 shots 2 cols red/yellow left {"red":2,"yellow":1} win 
+378s jimmy SAYS My bad. Two to you.
+380s OBJ Your go. You're reds, 2 left. Two shots.
+383s SHOT me first red potted - 
+383s TOAST One more shot.
+383s   turn 0 shots 1 cols red/yellow left {"red":2,"yellow":1} win 
+383s OBJ Your go. You're reds, 2 left.
+387s SHOT me first red potted red 
+387s TOAST Good pot! Another shot.
+387s   turn 0 shots 1 cols red/yellow left {"red":1,"yellow":1} win 
+388s OBJ Your go. You're reds, 1 left.
+393s SHOT me first red potted red 
+393s TOAST Just the black now! Pot it to win.
+393s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":1} win 
+393s OBJ Your go. Pot the black to win!
+396s SHOT me first black potted - WHITE IN
+396s TOAST Foul! The white went in. Jimmy gets two shots.
+396s   turn 1 shots 2 cols red/yellow left {"red":0,"yellow":1} win 
+396s jimmy SAYS Bonus round!
+398s OBJ Jimmy's go: yellows, 1 left. Two shots.
+415s SHOT jimmy first yellow potted - 
+415s TOAST Jimmy has one more shot.
+415s   turn 1 shots 1 cols red/yellow left {"red":0,"yellow":1} win 
+416s jimmy SAYS Who's got player two's controller?
+416s OBJ Jimmy's go: yellows, 1 left.
+435s SHOT jimmy first yellow potted - 
+435s TOAST Your go.
+435s   turn 0 shots 1 cols red/yellow left {"red":0,"yellow":1} win 
+436s OBJ Your go. Pot the black to win!
+443s SHOT me first black potted - 
+443s TOAST Jimmy's go.
+443s   turn 1 shots 1 cols red/yellow left {"red":0,"yellow":1} win 
+444s OBJ Jimmy's go: yellows, 1 left.
+465s SHOT jimmy first  potted - 
+465s TOAST Foul! Jimmy didn't hit anything. You get two shots.
+465s   turn 0 shots 2 cols red/yellow left {"red":0,"yellow":1} win 
+465s jimmy SAYS My bad. Two to you.
+466s OBJ Your go. Pot the black to win! Two shots.
+470s SHOT me first black potted black WHITE IN
+470s   turn 0 shots 2 cols red/yellow left {"red":0,"yellow":1} win 1
+470s TOAST Jimmy wins! The black and the white! Bad luck.
+470s OBJ 
+470s jimmy SAYS Good game! Rematch?
+pgA 88s FAILED Converting circular structure to JSON
+    --> starting at object with constructor 'Object'
+    |     property 'children' -> object with constructor 'Array'
+    |     index 0 -> object with constructor 'Object'
+    --- property 'parent' closes the circle
+pgA 88s PROBLEMS 1 warning sharper: strips could not be checked
