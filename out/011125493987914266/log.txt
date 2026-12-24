@@ -1,0 +1,7 @@
+AIsandybay 7s built
+AIsandybay 11s {"all":false,"wait":false,"cast":1,"marks":["xm:in-lisa","xm:in-joan"]}
+AIsandybay 15s {"all":false,"wait":false,"cast":3,"marks":["xm:in-charli","xm:in-karen"]}
+AIsandybay 19s {"all":false,"wait":false,"cast":6,"marks":["xm:in-michael","xm:in-sophie"]}
+AIsandybay 23s {"all":false,"wait":false,"cast":8,"marks":["xm:in-jimmy","xm:photos-late"]}
+AIsandybay 27s {"all":true,"wait":false,"cast":8,"det":false,"marks":["xm:details","xm:all-in"]}
+AIsandybay 27s PROBLEMS 1 warning sharper: strips could not be checked
