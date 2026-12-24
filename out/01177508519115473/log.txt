@@ -1,1 +1,15 @@
 e3 13s console sharper: strips could not be checked
+e3 62s 
+NOT the garden hose cold | lit tap true held true press on true 1.00 off true | moved 1.00 hot  stays 1.00 | hand in it false | from back tap true true | told: Twist it, or just press
+OK  the kitchen mix | lit tap true held true press on true 1.00 off true | moved 0.96 hot 1.00 stays 0.93 | hand in it true | from back tap true true 
+OK  the en-suite basin mix | lit tap true held true press on true 1.00 off true | moved 0.96 hot 1.00 stays 0.96 | hand in it true | from back tap true true 
+OK  the en-suite shower flow | lit tap true held true press on true 1.00 off true | moved 1.00 hot  stays 1.00 | hand in it true | from back tap true true 
+OK  the en-suite shower temp | lit tap true held true press on true 1.00 off true | moved 1.00 hot  stays 1.00 | hand in it true | from back tap true true 
+OK  the bath hot | lit tap true held true press on true 1.00 off true | moved 0.96 hot  stays 0.96 | hand in it true | from back tap true true | told: That's Teddy's ball: pick it up and throw it for him!
+NOT the bath cold | lit loose false held false press on false 0.00 off false | moved 0.96 hot  stays 0.96 | hand in it true | from back tap true true | told: You can stroke Teddy: put your hand on him
+OK  the bath's shower flow | lit tap true held true press on true 1.00 off true | moved 1.00 hot  stays 1.00 | hand in it true | from back tap true true 
+OK  the bath's shower temp | lit tap true held true press on true 1.00 off true | moved 1.00 hot  stays 1.00 | hand in it true | from back tap true true | told: Stroke Teddy, or hold a hand out low for his paw. He'll fetch his ball too!
+OK  the bathroom basin mix | lit tap true held true press on true 1.00 off true | moved 0.96 hot 1.00 stays 0.96 | hand in it true | from back tap true true 
+slowest picture 44.4 over 40 ms 1 of 5586
+e3 62s PROBLEMS 2 warning sharper: strips could not be checked
+   see above
