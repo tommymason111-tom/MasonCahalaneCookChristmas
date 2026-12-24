@@ -1,0 +1,2 @@
+fanph 19s SAYS sharper: strips could not be checked
+fanph 29s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":12016}
