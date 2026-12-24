@@ -1,0 +1,4 @@
+STRIPS 5s pressed 0 ms after the button: {"cur":"start","shown":"start","undress":false,"hands":2,"inGroup":0,"uncull":17}
+STRIPS 9s pressed 60 ms after the button: {"cur":"start","shown":"start","undress":false,"hands":2,"inGroup":0,"uncull":17}
+STRIPS 13s pressed 150 ms after the button: {"cur":"start","shown":"start","undress":false,"hands":2,"inGroup":0,"uncull":17}
+STRIPS 17s pressed 300 ms after the button: {"cur":"start","shown":"start","undress":false,"hands":2,"inGroup":0,"uncull":17}
