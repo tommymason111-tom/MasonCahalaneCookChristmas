@@ -27,7 +27,7 @@ export class Cops {
 
   start() { if (!this.isReady) return; this.stop(); this.running = true; this.t = 0; this.sendT = 0.3; this.seen = 0; this.lostT = 0; this.slowT = 0; const a = this.d.at; this.last.x = a.x; this.last.z = a.z; this.sent = 0; this.ramT = 0; }
   get fx() { const G = this.d.guns; return G && G.fx; }
-  get live() { return this.d.on; }      // (shooting, and sending more: not once you're down)
+  get live() { return this.d.on && !this.d.away; }      // (shooting, and sending more: not once you're down)
   mayShoot(c) { let n = 0; for (const o of this.cops) if (o !== c && o.mode === 'foot' && o.job === 'shoot') n++; return n < 4; }
   // (how good they are goes up the longer it's gone on: cops_foot.js fire(). But it's never all over in the first minute: nearly done for that soon, and everything misses)
   kind() { return this.d.t < 50 && this.d.health < 0.35; }
@@ -135,6 +135,9 @@ export class Cops {
   // an explosion (kind 'blast') or a ray gun's ripple (kind 'bounce'): everybody within r metres, thrown harder the nearer they are
   blast(point, r, power, kind = 'blast') { if (!this.running) return; for (const c of this.cops) { if (!c.on || c.mode === 'car' || c.gone > 0) continue; const b = c.c.rag.parts.pelvis.body.position, dx = b.x - point.x, dz = b.z - point.z, d = Math.hypot(dx, b.y - point.y, dz); if (d > r) continue; const k = 1 - 0.75 * d / r, l = Math.hypot(dx, dz), a = Math.random() * 6.28; c.hit({ point: null, dir: new THREE.Vector3(l > 0.05 ? dx / l : Math.sin(a), 0.5, l > 0.05 ? dz / l : Math.cos(a)), power: Math.max(kind === 'bounce' ? 0.7 : 0.6, power * k), kind }); }
     for (const c of this.cars) { if (!c.on) continue; const dx = c.x - point.x, dz = c.z - point.z, d = Math.max(0, Math.hypot(dx, dz) - 1.4); if (d > r) continue; const l = Math.hypot(dx, dz) || 1; c.hit({ point, dir: _n.set(dx / l, 0, dz / l), power: power * (1 - 0.8 * d / r), kind }); } }
+
+  // (where their cars are, for the sat nav)
+  about() { const L = this.seenAt || (this.seenAt = []); L.length = 0; for (const c of this.cars) if (c.on && c.mode === 'drive' && (c.crew.length || c.waiting > 0)) L.push(c); return L; }
 
   stop() { this.running = false; for (const c of this.cops) c.off(); for (const c of this.cars) c.off(); const M = this.park && this.park.movers; if (M) M.length = this.driving.now ? Math.min(1, M.length) : 0; }
   dispose() { this.stop(); this.dead = true; this.isReady = false; for (const c of this.cops) c.dispose(); for (const c of this.cars) c.dispose(); this.cops.length = this.cars.length = 0; if (this.kit) this.kit.dispose(); if (this.folk) this.folk.dispose(); this.kit = this.folk = null; }

@@ -286,7 +286,7 @@ export class Player {
     if (xr) {
       for (const h of this.hands) this.updateHand(h, dt, t);
       if (this.reach) this.reach.update(dt);      // (what each hand's pointing at or touching: lit up, and what a press takes)
-      if (!this.stunned && !this.menuLock && !this.emoteLock) this.locomotion(dt, this.fx.slow > 0 ? 0.45 : 1);     // (not while a menu's open)
+      this.hop(dt); if (!this.stunned && !this.menuLock && !this.emoteLock) this.locomotion(dt, this.fx.slow > 0 ? 0.45 : 1);     // (not while a menu's open)
     } else {
       for (const h of this.hands) { if (h.body) h.body.position.set(0, -10, 0); if (h.ctrlHand) h.ctrlHand.root.visible = false; }
       if (this.reach && this.reach.on) this.reach.update(dt);
@@ -337,8 +337,11 @@ export class Player {
     if (k >= 1) { this.seatAnim = null; if (a.up) this.clampHead(); }
   }
 
-  // JUMP (Fling the Family, on a screen): a little hop of the view
-  jump() { if (this.flatMode && !(this.jumpY > 0) && !this.seat) { this.jumpV = 3.3; this.jumpY = 0.0001; return true; } return false; }
+  // JUMP: a little hop. On a screen it's the view that goes up; in a headset it's you and your room (hop(), and not as high: 40 cm is plenty with your feet on the carpet)
+  jump() { if (this.jumpY > 0 || this.seat || this.seatAnim || this.drive || this.menuLock || this.stunned) return false; this.jumpV = this.flatMode ? 3.3 : 2.8; this.jumpY = 0.0001; return true; }
+  hop(dt) {
+    if (!(this.jumpY > 0) && !this.hopY) return; if (this.jumpY > 0) { this.jumpV -= 9.8 * dt; this.jumpY = this.seat || this.seatAnim || this.drive ? 0 : Math.max(0, this.jumpY + this.jumpV * dt); if (!this.jumpY) { this.jumpV = 0; for (const h of this.hands) h.pulse && h.pulse(0.35, 40); this.onLand && this.onLand(); } }
+    const y = this.jumpY || 0; this.rig.position.y += y - (this.hopY || 0); this.hopY = y; }
 
   updateHand(h, dt, t) {
     h.tracked = false;
@@ -507,8 +510,8 @@ export class Player {
       const ay = gp.axes.length >= 4 ? gp.axes[3] : gp.axes[1] || 0;
       if (h.handedness === 'left') { mx = ax; mz = ay; const click = !!(gp.buttons[3] && gp.buttons[3].pressed); if (click && !this.sprintHeld) { this.sprint = !this.sprint; h.pulse && h.pulse(0.5, 60); } this.sprintHeld = click; }   // click the left stick: sprint on / off
       else turn = (this.noTurn || this.emoteLock) ? 0 : ax;      // (not while the emote wheel is using the stick)
-      const ab = !!(gp.buttons[4] && gp.buttons[4].pressed), k = 'abHeld' + h.handedness;      // A (right) / X (left): sit down in the seat you're by, or stand up
-      if (ab && !this[k]) { this.onSitButton && this.onSitButton(); h.pulse && h.pulse(0.4, 50); } this[k] = ab;
+      const ab = !!(gp.buttons[4] && gp.buttons[4].pressed), k = 'abHeld' + h.handedness;      // X (left): sit down in the seat you're by, or get in the car. A (right): jump. Sat down or driving, either one's up and out
+      if (ab && !this[k]) { if (h.handedness === 'right' && !this.seat && !this.seatAnim && !this.drive) this.onJumpButton && this.onJumpButton(); else if (!(this.jumpY > 0)) this.onSitButton && this.onSitButton(); h.pulse && h.pulse(0.4, 50); } this[k] = ab;
     }
     if (this.drive) { this.drive.stick(mx, mz); this.snapReady = false; return; }      // (driving: xmas/drive.js)
     if (this.seat && (Math.abs(mx) > 0.5 || Math.abs(mz) > 0.5)) this.standUp(); if (this.noWalk) mx = mz = 0;      // (noWalk: hopping from spot to spot instead: xmas/vrhouse.js)
@@ -553,7 +556,7 @@ export class Player {
     if (this.room && this.room.park) { const P = this.parkAt || (this.parkAt = { x: 0, z: 0 }); P.x = cx; P.z = cz; if (this.room.park.push(P, r, this.floorY || 0, this.flatMode ? 0.2 : 0.12)) { cx = P.x; cz = P.z; } }      // (out in the park: the homes, the wall, the water: levels/park.js)
     this.rig.position.x += cx - _v.x; this.rig.position.z += cz - _v.z;
     // raised floors (the Oysterfleet's top-left seating area): step up and down smoothly
-    const fy = this.room?.floorAt ? this.room.floorAt(cx, cz) : 0, f0 = this.floorY || 0, f1 = Math.abs(fy - f0) < 0.005 ? fy : f0 + (fy - f0) * 0.25;
+    const fy = this.room?.floorAt ? this.room.floorAt(cx, cz) : 0, f0 = this.floorY || 0, pool = this.room?.park?.pool?.foot(f0, fy) ?? null, f1 = pool !== null ? pool : Math.abs(fy - f0) < 0.005 ? fy : f0 + (fy - f0) * 0.25;      // (pool: in and out of the water, gently: levels/park_pool.js)
     if (f1 !== f0) { this.rig.position.y += f1 - f0; this.floorY = f1; }
   }
 

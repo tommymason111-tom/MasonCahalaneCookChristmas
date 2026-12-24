@@ -185,7 +185,9 @@ export class Body {
     if (name === 'eat') { const q = sin(t * 13); O[C.hd] += 0.05 * q; O[C.jaw] += 0.16 + 0.16 * q; O[C.ny] += sin(t * 3.4) * 0.06; }
     // leaning in to a stroke, and a back leg that goes by itself when you've found the spot
     T[C.hr] += w.lean * 0.20; T[C.hx] += w.lean * 0.012; T[C.hr2] += w.lean * 0.30; T[C.ny] += w.lean * -0.10; T[C.hd] += w.leanY;
-    // ---- things he does once
+    // ---- things he does once. (a paw's only held up for as long as something's holding it up: every one's let go of first, so if he walks
+    // off half way through a scratch his back leg comes down with him, and doesn't stay up by his ear)
+    if (this.override) this.override.fill(null);
     for (let i = this.acts.length - 1; i >= 0; i--) { const a = this.acts[i]; a.t += dt; if (a.t >= a.dur || (mv > 0.6 && !a.D.moving)) { this.acts.splice(i, 1); if (a.end) a.end(); continue; } a.D.do(this, a.t / a.dur, a, T, O, dt); }
     // ---- the springs (in small enough steps to stay steady at any rate)
     const W = this.W, Z = this.Z, A = this.Vl, q = (w.quick || 1) * (mv > 0.5 ? 1.25 : 1); if (snap) { P.set(T); A.fill(0); } else for (let n = Math.ceil(dt / 0.012), h = dt / n; n > 0; n--) for (let i = 0; i < NC; i++) { const o = W[i] * q; A[i] += (o * o * (T[i] - P[i]) - 2 * Z[i] * o * A[i]) * h; P[i] += A[i] * h; }

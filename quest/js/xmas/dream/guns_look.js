@@ -7,6 +7,7 @@
 //   far(id, n)     [shape, material] of the whole thing in about n triangles, for one lying in the park, or in a policeman's hand
 //   handOn(root, side, gun)   a drawn hand (hands.js) put exactly on it, wherever the real one is;   poseOf(id, side, pull) its fingers;   finger(hand, side, id)   its thumb laid along the side
 import * as THREE from 'three';
+import { redHot } from './guns_alive.js';
 import * as things from '../../things.js';
 import { fist } from '../wheel.js';
 
@@ -77,27 +78,28 @@ export async function thin(id0, n) { const id = inner(id0), key = id + n; if (FA
 
 // ---------------------------------------------------------------- one of them, with everything that moves
 const pivoted = (o, c, ax, a) => { o.quaternion.setFromAxisAngle(ax, a); o.position.copy(c).sub(_v.copy(c).applyQuaternion(o.quaternion)); }, X = V(1, 0, 0), Z = V(0, 0, 1);
-const HAM = { pistol: at(-40, 57), rpg: at(-25, 68) }, SEL = at(18, 81);
+const HAM = { pistol: at(-40, 57), rpg: at(-25, 68) }, SEL = at(18, 81), MAG = at(176, 60);      // (MAG: the front of the AK's magazine, where it hooks in)
 export function make(id0) {
   const id = inner(id0), S = SPEC[id], root = new THREE.Group(), P = {}, add = (name, thing) => { const L = things.parts(thing); if (!L) return null; const o = new THREE.Mesh(L[0][0], L[0][1]); o.frustumCulled = false; o.name = 'gun ' + thing; root.add(o); return P[name] = o; };
   root.name = 'gun ' + id; add('body', 'gn_' + id); for (const p of S.parts) add(p, `gn_${id}_${p}`); if (P.fins) P.fins.visible = false;
   // (trig: how far the trigger's pulled; slide: the slide, the pump or the bolt, 0 forward to 1 right back; ham: 1 cocked; sel: the AK's lever; spin: turns of the barrels or the rings; belt: rounds gone up; load: 0 the rocket's in, 1 it's gone; heat: how brightly the coils are lit)
-  const G = { id, name: id0, root, parts: P, spec: S, trig: 0, slide: 0, ham: 0, sel: 1, spin: 0, belt: 0, load: 0, heat: 0.25, t: 0, tris: 0, draws: root.children.length };
+  const G = { id, name: id0, root, parts: P, spec: S, trig: 0, slide: 0, ham: 0, sel: 1, spin: 0, belt: 0, load: 0, mag: 0, heat: 0.25, t: 0, tris: 0, draws: root.children.length };
   if (id === 'ray') { const g = [], n = 6; for (let i = 0; i < n; i++) { const t = new THREE.TorusGeometry(0.0168 - Math.abs(i - 2.5) * 0.0008, 0.0030, 8, 20); t.translate(0, 0.092, -(0.121 + i * 0.0102)); g.push(t); } const b = new THREE.SphereGeometry(0.0085, 14, 10); b.translate(0, 0.092, -0.279); g.push(b);
     const nv = g.reduce((a, q) => a + q.attributes.position.count, 0), p = new Float32Array(nv * 3), c = new Float32Array(nv), ix = []; let v = 0; g.forEach((q, i) => { p.set(q.attributes.position.array, v * 3); c.fill(i / n, v, v + q.attributes.position.count); for (const j of q.index.array) ix.push(j + v); v += q.attributes.position.count; q.dispose(); }); const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(p, 3)); geo.setAttribute('at', new THREE.BufferAttribute(c, 1)); geo.setIndex(ix);
     const u = G.u = { uT: { value: 0 }, uH: { value: 0.25 } }, m = new THREE.ShaderMaterial({ uniforms: u, toneMapped: false, vertexShader: 'attribute float at; varying float vA; varying vec3 vN; void main() { vA = at; vec4 p = modelViewMatrix * vec4( position, 1.0 ); vN = p.xyz; gl_Position = projectionMatrix * p; }', fragmentShader: `uniform float uT; uniform float uH; varying float vA; varying vec3 vN;
       void main() { vec3 n = normalize( cross( dFdx( vN ), dFdy( vN ) ) ); float f = abs( dot( n, normalize( - vN ) ) ), w = 0.5 + 0.5 * sin( vA * 9.0 - uT * 9.0 ), k = uH * ( 0.65 + 0.55 * w ); vec3 c = mix( vec3( 0.02, 0.36, 0.30 ), mix( vec3( 0.10, 1.0, 0.75 ), vec3( 1.0, 0.45, 0.95 ), 0.5 + 0.5 * sin( vA * 5.0 + uT * 3.0 ) ), clamp( k, 0.0, 1.0 ) ); c = mix( c, vec3( 1.0 ), clamp( k * f * 1.1 - 0.35, 0.0, 0.92 ) ); gl_FragColor = vec4( c * ( 0.55 + 0.75 * clamp( k + 0.3, 0.0, 1.2 ) ) * mix( 0.22 + 0.78 * f * f, 1.0, clamp( k, 0.0, 1.0 ) ), 1.0 );
       #include <colorspace_fragment>
       }` }); const o = P.coils = new THREE.Mesh(geo, m); o.frustumCulled = false; root.add(o); LIT.push(o); G.draws++; }
+  if (id === 'mini') { const [o, u] = redHot(P.barrels); P.hot = o; G.uR = u; }
   for (const o of root.children) G.tris += (o.geometry.index || o.geometry.attributes.position).count / 3;
   G.pose = () => { if (P.trig) pivoted(P.trig, S.trig, X, -0.30 * G.trig);
     if (id === 'pistol') { P.slide.position.z = 0.040 * G.slide; pivoted(P.hammer, HAM.pistol, X, 0.62 * Math.max(G.ham, G.slide)); }
     else if (id === 'shotgun') { P.pump.position.z = 0.074 * G.slide; P.bolt.position.z = 0.064 * Math.max(0, Math.min(1, G.slide * 1.15)); }
-    else if (id === 'ak') { P.bolt.position.z = 0.078 * G.slide; pivoted(P.sel, SEL, X, 0.30 * (1 - G.sel)); }
+    else if (id === 'ak') { P.bolt.position.z = 0.078 * G.slide; pivoted(P.sel, SEL, X, 0.30 * (1 - G.sel)); pivoted(P.mag, MAG, X, 0.42 * G.mag); P.mag.position.y -= 0.022 * G.mag; }
     else if (id === 'rpg') { P.rocket.visible = G.load < 0.999; P.rocket.position.z = G.load > 0 && G.load < 0.999 ? -0.42 * G.load : 0; pivoted(P.hammer, HAM.rpg, X, 0.55 * G.ham); }
     else if (id === 'mini') { pivoted(P.barrels, _u.set(0, 0.040, 0), Z, G.spin * Math.PI * 2); P.belt.position.y = 0.015 * (G.belt - Math.floor(G.belt)); }
     else if (id === 'ray') { for (let i = 0; i < 3; i++) pivoted(P['ring' + (i + 1)], _u.set(0, 0.092, 0), Z, G.spin * Math.PI * 2 * (i % 2 ? -1.35 : 1) + i); G.u.uH.value = G.heat; G.u.uT.value = G.t; } };
-  G.rest = () => { G.trig = G.slide = G.ham = G.belt = G.load = 0; G.sel = 1; G.heat = 0.3; G.pose(); }; G.pose();
+  G.rest = () => { G.trig = G.slide = G.ham = G.belt = G.load = G.mag = 0; G.sel = 1; G.heat = 0.3; G.pose(); }; G.pose();
   G.gone = () => { root.removeFromParent(); };
   return G;
 }

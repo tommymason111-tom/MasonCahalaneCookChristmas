@@ -20,6 +20,7 @@ import * as THREE from 'three';
 import * as PM from './park_mat.js';
 import { ClubInside } from './clubin.js';
 import { HOMES, COLOURS, homeById, startHomes, loadHomes, homesMesh, putHome, glassMesh, dyedMesh } from './park_homes.js';
+import { Pool } from './park_pool.js';      // (in and out of the swimming pool)
 import { BUILDS, DOORS, doors, startBuilds, loadBuilds, buildMesh, forgetBuilds } from './park_builds.js';
 import * as things from '../things.js'; import { windWeights } from '../wind.js';
 import { step, onLeave } from '../pace.js'; import { PHONE } from '../quality.js';
@@ -143,7 +144,7 @@ class Quads { constructor(n) { this.p = []; this.n = []; this.u = []; this.i = [
 // ---------------------------------------------------------------- the park
 const _d = new THREE.Vector3(), _w = new THREE.Vector3(), G2 = [0, 0];
 export class Park {
-  constructor(scene) { this.stops = new Near(this);
+  constructor(scene) { this.stops = new Near(this); this.pool = new Pool();
     this.scene = scene; this.sq = new Map(); this.coming = new Map(); this.ready = []; this.rows = new Map(); this.many = new Map(); this.t = 0; this.at = { x: 1e9, z: 1e9, a: 99, up: false }; this.dead = false; this.dirty = false; this.own = []; this.built = null; this.stats = { homes: 0, things: 0, looks: 0 };
     const R = this.root = new THREE.Group(); R.name = 'park'; R.userData.live = true; R.matrixAutoUpdate = false; scene.add(R);
     const [a, b, c, d] = [0, 1, 2, 3].map(i => [MAP.page[i * 2], MAP.page[i * 2 + 1]]), xs = [a, b, c, d].map(p => p[0]), zs = [a, b, c, d].map(p => p[1]); this.outer = { x0: Math.min(...xs) + MAP.limit, x1: Math.max(...xs) - MAP.limit, z0: Math.min(...zs) + MAP.limit, z1: Math.max(...zs) - MAP.limit };
@@ -190,7 +191,7 @@ export class Park {
   async near(x, z, far) { if (!this.built && by(x, z, far)) await this.buildings().catch(e => console.warn('park buildings', e)); await Promise.all(this.want(x, z, far).map(([, i, j]) => this.fetch(i, j))); while (this.ready.length) { this.put(...this.ready.shift()); await step(); } }
 
   update(dt, cam) {
-    if (this.dead) return; this.t += dt; PM.water.set(this.t * 0.02, this.t * 0.013); cam.getWorldPosition(_w); cam.getWorldDirection(_d); const x = _w.x, z = _w.z; if (this.waiting) this.waiting(x, z); this.forest.tick(dt, cam); for (const g of this.gates) g.update(dt, x, z, this.movers, this.under); if (this.built) doors(_w, dt);
+    if (this.dead) return; this.t += dt; PM.water.set(this.t * 0.02, this.t * 0.013); cam.getWorldPosition(_w); cam.getWorldDirection(_d); const x = _w.x, z = _w.z; if (this.waiting) this.waiting(x, z); this.forest.tick(dt, cam); for (const g of this.gates) g.update(dt, x, z, this.movers, this.under); if (this.built) doors(_w, dt); this.pool.update(dt, x, z);
     if (this.built) { if (!this.club) this.club = new ClubInside(this.root); this.club.update(dt, x, z); }      // (the inside of the clubhouse: clubin.js)
     if (this.ready.length) this.put(...this.ready.shift());
     if (!HOMES[0].near && !(this.again > this.t)) { this.again = this.t + 6; loadHomes().then(() => { this.dirty = true; }, () => {}); }      // (they didn't come the first time: the network)
@@ -244,6 +245,7 @@ export class Park {
   slope(which, x, z) { const e = 0.3, a = this.field(which, x + e, z), b = this.field(which, x - e, z), c = this.field(which, x, z + e), d = this.field(which, x, z - e); if (a === null || b === null || c === null || d === null) return null; const gx = a - b, gz = c - d, l = Math.hypot(gx, gz); if (l < 1e-4) return null; G2[0] = gx / l; G2[1] = gz / l; return G2; }
   push(at, r = 0.22, up = 0, rc = r) { let moved = false; const B = this.outer; const cx = Math.min(B.x1, Math.max(B.x0, at.x)), cz = Math.min(B.z1, Math.max(B.z0, at.z)); if (cx !== at.x || cz !== at.z) { at.x = cx; at.z = cz; moved = true; }
     if (this.club && this.club.inside(at.x, at.z, 0.3)) { this.club.push(at, r); (this.good || (this.good = {})).x = at.x; this.good.z = at.z; return true; }
+    if (this.pool.near(at.x, at.z, 0.95)) { if (this.stops.push(at, r, up, rc)) moved = true; (this.good || (this.good = {})).x = at.x; this.good.z = at.z; return moved; }      // (the pool: you can walk straight in, and out again: park_pool.js)
     if (this.field('walk', at.x, at.z) === null) { const g = this.good; if (g && Math.hypot(at.x - g.x, at.z - g.z) < 3) { at.x = g.x; at.z = g.z; return true; } this.good = null; return this.stops.push(at, r, up, rc) || moved; }      // (that square's not here yet: a moment)
     for (let n = 0; n < 5; n++) { const f = this.field('rest', at.x, at.z); if (f === null || f >= r) break; const g = this.slope('rest', at.x, at.z); if (!g) break; const q = Math.min(1.5, r - f + 0.004); at.x += g[0] * q; at.z += g[1] * q; moved = true; }
     const s = this.last && this.last.s; if (s) for (const p of s.posts) { const dx = at.x - p.x, dz = at.z - p.z, R = r + p.r, q = dx * dx + dz * dz; if (q < R * R && q > 1e-8) { const d = Math.sqrt(q); at.x = p.x + dx / d * R; at.z = p.z + dz / d * R; moved = true; } }
@@ -254,7 +256,7 @@ export class Park {
   clear(x, z) { const f = this.field('walk', x, z); return f === null ? -9 : f; }
   road(x, z) { const B = this.outer, o = Math.max(B.x0 - x, x - B.x1, B.z0 - z, z - B.z1); if (o > 0) return -o; let f = this.field('drive', x, z); if (f === null) return -9; for (const b of this.last.s.boxes) { if (b.soft) continue; const dx = x - b.x, dz = z - b.z, d = Math.hypot(Math.max(0, Math.abs(dx * b.c - dz * b.s) - b.w / 2), Math.max(0, Math.abs(dx * b.s + dz * b.c) - b.d / 2)) - 0.35; if (d < f) f = d; } return f; }
   bounce(p, v, r) { const B = this.outer; let hit = false; for (const [a, lo, hi] of [['x', B.x0, B.x1], ['z', B.z0, B.z1]]) { if (p[a] < lo) { p[a] = lo; v[a] = Math.abs(v[a]) * 0.35; hit = true; } if (p[a] > hi) { p[a] = hi; v[a] = -Math.abs(v[a]) * 0.35; hit = true; } }
-    if (this.club && this.club.inside(p.x, p.z, 0.3)) return this.club.bounce(p, v, r) || hit;
+    if (this.club && this.club.inside(p.x, p.z, 0.3)) return this.club.bounce(p, v, r) || hit; if (this.pool.near(p.x, p.z, 0.7)) return hit;
     if (p.y < 3.3) { const f = this.field('walk', p.x, p.z); if (f !== null && f < r && f > -2.5) { const g = this.slope('walk', p.x, p.z); if (g) { p.x += g[0] * (r - f); p.z += g[1] * (r - f); const n = v.x * g[0] + v.z * g[1]; if (n < 0) { v.x -= g[0] * n * 1.4; v.z -= g[1] * n * 1.4; hit = true; } } }
       if (f !== null) for (const b of this.last.s.boxes) { if (p.y - r >= b.y1 || (b.door && b.door.open > 0.3)) continue; const dx = p.x - b.x, dz = p.z - b.z; if (dx * dx + dz * dz > (b.r + r) ** 2) continue; const lx = dx * b.c - dz * b.s, lz = dx * b.s + dz * b.c, ex = b.w / 2 + r - Math.abs(lx), ez = b.d / 2 + r - Math.abs(lz); if (ex <= 0 || ez <= 0) continue;      // (benches, walls, railings: off their sides, or onto their tops)
         if (p.y > b.y1 - 0.05 && v.y <= 0) { p.y = b.y1 + r; v.y = Math.abs(v.y) * 0.3; v.x *= 0.9; v.z *= 0.9; hit = true; continue; }
@@ -264,6 +266,7 @@ export class Park {
   seats() { return this.club ? this.club.seats() : []; }
   // how high you're stood: the ground, or the steps from the top of the bank, through the sea wall and down to the sand
   height(x, z) { if (this.club && this.club.near && this.club.inside(x, z)) return this.club.top(x, z, 0.1);      // (the clubhouse's floor)
+    const w = this.pool.floor(x, z); if (w !== null) return w;
     for (const [sx, sz, nx, nz] of MAP.steps) { const dx = x - sx, dz = z - sz, b = -(dx * nx + dz * nz), a = Math.abs(dx * -nz + dz * nx), S = MAP.stepsize; if (a > S.w + 0.02 || b < -S.top || b > S.top + S.n * S.tread) continue; return Math.max(b < S.top ? S.h : S.h - (S.h / S.n) * (Math.floor((b - S.top) / S.tread) + 1), this.ground(x, z)); }
     const d = this.stops.top(x, z); return d === null ? this.ground(x, z) : d; }      // (or a neighbour's deck)
   ground(x, z) { const s = this.sq.get(K(Math.floor(x / CELL + 0.5), Math.floor(z / CELL + 0.5))), P = MAP.pave, y = s && s.up ? s.high(x, z) : 0; return P && x > P.b[0] && x < P.b[2] && z > P.b[1] && z < P.b[3] && within(P.p, x, z) ? y + P.h : y; }      // (up on the pavement by the black gates)
@@ -284,7 +287,7 @@ export class Park {
   // places to be put down at (the dev panel)
   get places() { return PLACES; }
   homesNear(x, z, r) { const L = []; for (const s of this.sq.values()) for (const h of s.homes) if (Math.hypot(h.x - x, h.z - z) < r) L.push(h); return L; }
-  dispose() { this.dead = true; if (this.club) this.club.dispose(); this.forest.dispose(); for (const g of this.gates) g.dispose(); for (const s of this.sq.values()) s.dispose(); this.sq.clear(); for (const r of this.rows.values()) r.dispose(); for (const m of this.many.values()) m.dispose(); if (this.dyed) for (const m of Object.values(this.dyed)) m.dispose(); if (this.farM) this.farM.geometry.dispose(); for (const g of this.own) g.dispose(); for (const o of [...this.wet, this.nameM, this.postM, this.plates]) if (o) o.geometry.dispose(); for (const o of this.wet) o.material.dispose(); if (this.postM) { this.letMat.dispose(); this.let.t.dispose(); this.postMat.dispose(); this.postM.dispose(); } this.root.removeFromParent(); }
+  dispose() { this.dead = true; if (this.club) this.club.dispose(); this.pool.dispose(); this.forest.dispose(); for (const g of this.gates) g.dispose(); for (const s of this.sq.values()) s.dispose(); this.sq.clear(); for (const r of this.rows.values()) r.dispose(); for (const m of this.many.values()) m.dispose(); if (this.dyed) for (const m of Object.values(this.dyed)) m.dispose(); if (this.farM) this.farM.geometry.dispose(); for (const g of this.own) g.dispose(); for (const o of [...this.wet, this.nameM, this.postM, this.plates]) if (o) o.geometry.dispose(); for (const o of this.wet) o.material.dispose(); if (this.postM) { this.letMat.dispose(); this.let.t.dispose(); this.postMat.dispose(); this.postM.dispose(); } this.root.removeFromParent(); }
 }
 const by = (x, z, far) => BUILDS.some(b => Math.hypot(b.x - x, b.z - z) - b.r < far);      // (is one of them that near?)
 let CUR = null; onLeave(() => { if (!CUR) return; CUR.dispose(); CUR = null; PM.forget(); forgetBuilds(); for (const q of DOORS) { q.m = null; q.open = 0; } });
