@@ -1,0 +1,10 @@
+TW 31s tall things 280 run and jumped at 1835 times {"club":133,"home":18,"garden":7,"house":122}
+TW 31s NOT: tall in something tall (club, 1.60 high) by 0.08 at -220.65,104.48 (jump 0.00, at a club 1.60)
+TW 31s NOT: tall in something tall (club, 1.60 high) by 0.10 at -220.69,104.45 (jump 0.00, at a club 1.60)
+TW 31s NOT: tall in something tall (club, 1.60 high) by 0.10 at -220.72,104.41 (jump 0.00, at a club 1.60)
+TW 31s NOT: tall in something tall (club, 1.60 high) by 0.07 at -220.75,104.38 (jump 0.00, at a club 1.60)
+TW 31s kinds {"in something tall (club, # high) by #":13}
+TW 31s tall worst {"side":0.337,"up":0.074,"at":["-4.7","3.6","0.00","0.45","0.074"],"sat":["-231.76","102.08","0.00","0.00","at a club 2.32"]}
+TW 31s NOT smooth: tall 0.337 sideways in a picture
+TW 31s finished tallwalk
+TW 31s no errors
