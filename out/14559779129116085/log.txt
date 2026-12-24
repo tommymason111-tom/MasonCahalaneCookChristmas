@@ -1,0 +1,2 @@
+JQ 13s {"xr":true,"a":[0.5,0,18],"b":[0.5,0,21]}
+JQ 13s PROBLEMS 1 warning sharper: strips could not be checked
