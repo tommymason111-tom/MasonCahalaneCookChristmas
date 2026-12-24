@@ -1,0 +1,2 @@
+p4see 92s {"slow":["80 0 56.2 family 2.5","92 0 76 family 1.8","93 1 99.8 family 1.6 park 1.7"],"first":{"n":93,"game":99.8,"draw":5.2,"cars":0.5,"nextDraw":19.8},"early":true,"worst":{"standing":28.2,"off to it":99.8,"round it":17.2,"beside it":9.4},"most":{"standing":211,"off to it":4277,"round it":1479,"beside it":958},"shown":{"shown":4,"whole":1},"n":292}
+p4see 92s PROBLEMS 2 warning sharper: strips could not be checked
