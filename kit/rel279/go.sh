@@ -59,7 +59,7 @@ TO=400 DEV=iphone t xparty $S/thg/t_xtall.js XT sandybay party,telly
 TO=400 DEV=quest t xtellyvr $S/thg/t_xtvr.js XTV tewkes 0
 TO=330 DEV=iphone t xsugar $S/thg/t_food_sugar.js XS sandybay
 TO=600 DEV=quest t xsugarvr $S/thg/t_food_vr.js XSV tewkes
-TO=400 DEV=quest t xscanvr $S/thg/t_bp_vr.js XBV - scan,wrap sandybay
+TO=400 DEV=quest t xscanvr $S/thg/t_bp_vrw.js XBV - scan,wrap sandybay
 TO=400 DEV=iphone t xscanph $S/thg/t_bp_tap.js XBT tewkes 0
 TO=400 DEV=pc t xshiny $S/thg/t_xf.js XFS shiny sandybay 0
 TO=400 DEV=iphone t xshinyph $S/thg/t_xf.js XFT shiny tewkes 0
