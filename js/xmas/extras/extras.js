@@ -58,8 +58,8 @@ export class Extras {
     if (D && this.drives !== D) { this.drives = D; const go = D.getIn; D.getIn = function (...a) { if (!E.dead) for (const [it, s] of [...E.on]) if (!s.drive) E.stop(it); return go.apply(this, a); }; } }
   press(h, k) { for (const it of this.all) if (this.ask(it, 'press', h, k)) return true; return false; }
   tap(ray) { for (const it of this.all) if (this.ask(it, 'tap', ray)) return true; return false; }
-  get word() { for (const it of this.all) if (it.word) return it.word; return null; }
-  sit() { for (const it of this.all) if (it.word && this.ask(it, 'sit')) return true; return false; }
+  get word() { for (const it of this.all) if (typeof it.word === 'string' && it.word) return it.word; return null; }
+  sit() { for (const it of this.all) if (typeof it.word === 'string' && it.word && this.ask(it, 'sit')) return true; return false; }
   // a new game, the secret mode, out of the headset: everything back as it was
   clear() { if (this.away) this.away.home({ now: true }); this.pop.clear(); for (const it of [...this.on.keys()]) this.stop(it); for (const it of this.all) if (it.reset) try { it.reset(); } catch (e) { console.warn('extras ' + it.id, e); } }
   async ready(o) { const R = this.o.renderer; if (R.compileAsync) await R.compileAsync(o, this.o.camera, this.g.scene).catch(() => {}); o.traverse(m => { for (const x of [].concat(m.material || [])) for (const k of ['map', 'normalMap', 'roughnessMap', 'emissiveMap']) if (x[k] && x[k].image) R.initTexture(x[k]); }); }
