@@ -1,0 +1,26 @@
+QM_s1 19s visit 1: ready at 7689 ms, pressed 1063 ms on, everybody in at NaN (from the press), sent before ready 618 MB, between ready and the press 33 MB, in the 10 s after 482 MB, longest step 130 ms, over 60: 9, longest task 411
+QM_s1 19s    +1640 ms: 80 ms step, sent nothing big
+QM_s1 19s    +1797 ms: 130 ms step, sent nothing big
+QM_s1 19s    +3341 ms: 71 ms step, sent nothing big
+QM_s1 19s    +3425 ms: 98 ms step, sent nothing big
+QM_s1 19s    +5061 ms: 83 ms step, sent nothing big
+QM_s1 19s    +6688 ms: 79 ms step, sent nothing big
+QM_s1 19s    +8338 ms: 67 ms step, sent nothing big
+QM_s1 19s    +8420 ms: 107 ms step, sent nothing big
+QM_s1 19s    +9927 ms: 103 ms step, sent nothing big
+QM_s1 19s    came in, after the press: lisa 1.8, joan 3.4, charli 5.2, karen 6.8, paul 8.4, michael 9.9
+QM_s1 19s    marks {"photos":4651,"ready":7689,"family":7804,"in-lisa":7806,"in-joan":9848,"in-charli":11706,"in-karen":13368,"in-paul":14862,"in-michael":16574,"in-sophie":18202}
+QM_s1 38s visit 2: ready at 6587 ms, pressed 1181 ms on, everybody in at 8306 (from the press), sent before ready 618 MB, between ready and the press 353 MB, in the 10 s after 416 MB, longest step 140 ms, over 60: 4, longest task 325
+QM_s1 38s    +21 ms: 68 ms step, sent nothing big
+QM_s1 38s    +2616 ms: 78 ms step, sent 2MB 1024x512 HTMLCanvasElement 4ms [Look.render look.js 142 < Object.frame main.js 984 < tick main.js 195 < http://localhost:35389/js/xmas main.js 199]
+QM_s1 38s    +2707 ms: 140 ms step, sent nothing big
+QM_s1 38s    +4192 ms: 111 ms step, sent nothing big
+QM_s1 38s    came in, after the press: lisa -0.5, joan -0.4, charli -0.2, karen 0.0, paul 1.1, michael 1.8, sophie 2.9, jimmy 4.3
+QM_s1 56s visit 3: ready at 6419 ms, pressed 1165 ms on, everybody in at 1081 (from the press), sent before ready 618 MB, between ready and the press 353 MB, in the 10 s after 546 MB, longest step 65 ms, over 60: 1, longest task 342
+QM_s1 56s    +7 ms: 65 ms step, sent nothing big
+QM_s1 56s    came in, after the press: lisa -0.6, joan -0.4, charli -0.2, karen 0.1, paul 0.4, michael 0.6, sophie 0.8, jimmy 1.0
+QM_s1 56s    marks {"photos":4566,"ready":6419,"family":6512,"in-lisa":6514,"in-joan":6635,"in-charli":6813,"in-karen":6957,"in-paul":7064,"in-michael":7190,"in-sophie":7376,"in-jimmy":7482,"photos-late":8534,"details":8658,"all-in":8664}
+QM_s1 56s PROBLEMS 42 warning [.WebGL-0x27c40223c600] GL_INVALID_OPERATION: glTexSubImage2DRobustANGLE: Level of detail outside of range.
+   warning [.WebGL-0x27c402c14e00] GL_INVALID_OPERATION: glTexSubImage2DRobustANGLE: Level of detail outside of range.
+   warning [.WebGL-0x27c40300e800] GL_INVALID_OPERATION: glTexSubImage2DRobustANGLE: Level of detail outside of range.
+   warning [.WebGL-0x27c40300e800] GL_INVALID_VALUE: glTexSubImage2DRobustANGLE: Offset overflows texture dimensions.
