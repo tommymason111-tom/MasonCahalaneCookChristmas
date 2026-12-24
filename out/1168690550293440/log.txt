@@ -1,2 +1,0 @@
-g_signs 39s {"signs":59,"falls":109,"left standing (car stopped or missed)":5,"not lying down":0,"through a wall":0,"bad":[]}
-g_signs 39s PROBLEMS 2 warning sharper: strips could not be checked

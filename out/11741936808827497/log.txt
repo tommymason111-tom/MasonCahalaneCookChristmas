@@ -1,1 +1,19 @@
 ui4-insets 10s in tewkesfling
+ui4-insets 13s SAYS sharper: strips could not be checked
+ui4-insets 16s fling:pop:toast:hold:hint 
+ui4-insets 17s   390x844 hud-obj hud-board hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint
+ui4-insets 27s   375x667 hud-obj hud-board hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint
+ui4-insets 29s   667x375 hud-obj hud-board hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint
+ui4-insets 29s     OVER: hud-toast x btn-sprint* 49x39 [217,176,594,257] [545,123,637,215] ; hud-toast x btn-grab* 55x26 [217,176,594,257] [539,231,643,335] ; xpop x btn-sprint* 34x45 [232,92,579,168] [545,123,637,215]
+ui4-insets 32s   844x390 hud-obj hud-board hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint
+ui4-insets 32s     OVER: hud-toast x btn-sprint* 15x55 [286,158,702,217] [687,121,779,213] ; hud-toast x hint 162x31 [286,158,702,217] [341,158,503,189]
+ui4-insets 35s fling:dials:ask:toast 
+ui4-insets 35s   390x844 hud-obj hud-board hud-pause hud-toast stick btn-sprint btn-grab btn-jump ask-yes ask-no
+ui4-insets 38s   375x667 hud-obj hud-board hud-pause hud-toast stick btn-sprint btn-grab btn-jump ask-yes ask-no
+ui4-insets 41s   667x375 hud-obj hud-board hud-pause hud-toast stick btn-sprint btn-grab btn-jump ask-yes ask-no
+ui4-insets 41s     OVER: hud-toast x btn-sprint* 49x11 [217,53,594,134] [545,123,637,215]
+ui4-insets 43s   844x390 hud-obj hud-board hud-pause hud-toast stick btn-sprint btn-grab btn-jump ask-yes ask-no
+ui4-insets 45s PROBLEMS 4 warning sharper: strips could not be checked
+   fling:pop:toast:hold:hint 667x375 3 over
+   fling:pop:toast:hold:hint 844x390 2 over
+   fling:dials:ask:toast 667x375 1 over
