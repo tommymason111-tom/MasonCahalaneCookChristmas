@@ -1,0 +1,2 @@
+SA2 58s {"ms":23,"ms2":13.9,"cast":"lisa 4.8,-1.2 | joan 1.4,-0.2 | charli 1.7,-7.7 | karen 5.5,-2.1 | paul 6.3,1.9 | michael 7.4,-3.2 | sophie 0.7,-1.5 | jimmy 1.2,-1.2","extras":null,"again":7.2}
+SA2 58s PROBLEMS 1 warning sharper: strips could not be checked
