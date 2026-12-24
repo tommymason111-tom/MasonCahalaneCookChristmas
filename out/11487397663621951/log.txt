@@ -1,4 +1,0 @@
-cost-quest-1 105s lounge drawing (ms: middle, mean of quickest 90%) off 8.60 8.507 | on 7.60 7.524 | moving it on 3.60 3.560 ["away",0,484]
-cost-quest-1 144s park drawing (ms: middle, mean of quickest 90%) off 4.90 4.914 | on 4.70 4.545 | moving it on 2.30 2.246 ["away",2,224]
-cost-quest-1 191s club drawing (ms: middle, mean of quickest 90%) off 5.90 5.750 | on 5.40 5.240 | moving it on 3.10 2.981 ["here",6,214]
-cost-quest-1 191s no errors
