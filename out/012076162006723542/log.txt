@@ -1,0 +1,14 @@
+fanvr 14s SAYS sharper: strips could not be checked
+fanvr 23s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":9815}
+fanvr 45s 
+word null
+over [null,"fan"]
+on true 1 0.91 sound true
+over [null,"fan"]
+off false 0 sound false face true
+reset false 0 false
+away false false
+left 0 false
+SAID The fan: press for on and off
+fanvr 45s errors 0
+fanvr 45s PROBLEMS 1 warning sharper: strips could not be checked

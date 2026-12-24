@@ -44,3 +44,6 @@ n20pc 1090s SAYS THREE.GLTFLoader: Couldn't load texture blob:http://localhost:4
 n20pc 1090s SAYS THREE.GLTFLoader: Couldn't load texture blob:http://localhost:44915/e78d4015-30dc-4f9f-9851-2d1211c78fb3
 n20pc 1092s 19 tewkes geo 251 tex 308 prog 147 heap 65.6 left from before 0 (forgotten 0), pictures 162 surfaces 0 (all noted: 279 + 2)
 n20pc 1092s    162 PICTURE gone  DataTexture 24x24 | renderer.renderBufferDirect@stereo.js:72:16 < renderer.render@stereo.js:88:131 < paintPhotos@portraits.js:164:130 < async photos@xmas/main.js:1061:150 < async@xmas/main.js:1064:16
+n20pc 1097s SAYS things cars TypeError: Failed to fetch
+n20pc 1097s SAYS things both TypeError: Failed to fetch
+n20pc 1097s SAYS surfaces both TypeError: Failed to fetch
