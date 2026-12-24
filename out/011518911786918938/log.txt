@@ -1,0 +1,2 @@
+VRB 17s console sharper: strips could not be checked
+VRB 18s up {"state":"here","ms":2754,"worst":0,"over40":0}

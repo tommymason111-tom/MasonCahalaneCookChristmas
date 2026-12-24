@@ -1,9 +1,0 @@
-PH 4s CON THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported.
-PH 23s {"ms":10233,"phase":"on","holding":"pistol","driving":false,"at":[20.4,1.2,51.4],"lying":30,"geos":[259,383]}
-PH 23s {"hold":"pistol","d":11}
-PH 31s fired 1 who car helped false glass false tyre -1 d 9.1 -0.88,0.53,1.76 aim 2
-PH 31s a tyre {"n":1,"flat":"1000","hits":null,"crew":2}
-PH 33s shot 1 who car helped false glass false tyre -1 d 10.0 -0.78,1.19,0.67 aim 2
-PH 33s driver {"n":1,"flat":"1000","hits":null,"crew":1}
-PH 35s said ["Tyre's gone!","Hold SWAP for the weapon wheel: all six guns are in it"]
-PH 35s PROBLEMS 1 warning sharper: strips could not be checked
