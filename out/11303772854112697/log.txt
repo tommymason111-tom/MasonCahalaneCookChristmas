@@ -1,0 +1,4 @@
+SS 33s in
+SS 36s extras 1
+SS 36s == shiny
+SS 36s {"mop":[3.825,0.785,-1.12],"up":[0.125,0.002],"batched":1,"grip":{"two":false},"n":1512,"base":0.66}
