@@ -1,0 +1,9 @@
+blQ 42s 0 data held: 9 files 11 MB (of 206, 207 MB ever) | addresses not given back 3, 0 MB | kept on the device 37 MB
+blQ 42s    6.5 MB answer  | get@park.js:49 < async@park.js:51
+blQ 42s    1.1 MB answer  | get@park_homes.js:51
+blQ 42s    1.1 MB answer  | get@teddybody.js:33
+blQ 42s    1.0 MB answer  | get@park_builds.js:39
+blQ 42s    0.8 MB answer  | get@park.js:49
+blQ 42s    1 addresses encoder@piccache.js:96 < keep@piccache.js:103 < paintPhotos@portraits.js:178 < photos@main.js:1061 < async@main.js:1062
+blQ 42s    1 addresses painter@paintaside.js:56 < readyAside@paintaside.js:87 < Object.ready@main.js:822 < enterVR@main.js:1209 < HTMLButtonElement.press@main.js:1236
+blQ 42s    1 addresses at@sharper.js:88 < unzip@sharper.js:87 < open@park_builds.js:40 < at@park_builds.js:43 < Park.makeBuildings@park.js:234
