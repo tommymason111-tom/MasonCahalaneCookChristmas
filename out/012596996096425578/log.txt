@@ -1,0 +1,3 @@
+hp2 8s before: hand in the house? 0, hand ready true
+hp2 20s in: Group < Group < PerspectiveCamera < Group < Scene
+hp2 20s no errors
