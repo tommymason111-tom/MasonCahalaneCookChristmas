@@ -145,7 +145,7 @@ def sc_base():
     tube('pole', [(-0.215, 0.545, 0.36), (-0.218, 0.552, 0.80), (-0.222, 0.572, 1.18), (-0.228, 0.604, 1.52)], [0.0045, 0.0036, 0.0030, 0.0022], mat('pole', '#e8e8e4', 0.5), 12, 5, 8, 3); ball('knob', 0.0075, c, (-0.228, 0.605, 1.525), sub=3, lo=1); place(lathe('foot', [(0, 0), (0.016, 0), (0.014, 0.012), (0.007, 0.030), (0, 0.030)], c, 32, 10), (-0.215, 0.544, 0.348))
     fl = mat('chequers', make=lambda n: dict(col=n.mix('#f4f4f0', '#0c0c0e', _cheq(n)), gloss=0.12), texel=1.6)
     def flag(u, v): x = u * 0.30; return -0.226 + 0.014 * np.sin(u * 7.5) * u + 0 * v, 0.594 + x, 1.505 - 0.012 * u - (0.5 + (v - 0.5) * (1 - 0.55 * u)) * 0.185 - 0.05 * u * u
-    same(grid('flag', flag, 10, 4, fl, smooth=180))
+    same(grid('flag', flag, 10, 4, fl, smooth=180)); same(grid('flagb', lambda u, v: (lambda p: (p[0] + 0.0012, p[1], p[2]))(flag(u, 1 - v)), 10, 4, fl, smooth=180))      # (and its other side, chequered too)
 def _cheq(n):
     u, v, _ = n.xyz(n.uv()); a = n.math('FLOOR', n.mul(u, 8.0)); b = n.math('FLOOR', n.mul(v, 5.0)); return n.math('GREATER_THAN', n.math('FRACT', n.mul(n.add(a, b), 0.5)), 0.25)
 
