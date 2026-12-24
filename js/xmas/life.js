@@ -16,6 +16,7 @@ import { Habits } from './habits.js';
 import { BirdPair } from './birdpair.js';
 import { Chatting } from './chatting.js';      // (them talking to each other)
 import { findWall, movesClock } from './moves.js';
+import { fitSeats } from '../seating.js';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
@@ -36,7 +37,7 @@ export class Life {
     const nav = room.nav;
     this.spots = nav ? nav.sampleSpots(80, 1.3).filter(s => ok(s.x, s.y)) : [];
     if (this.spots.length < 6) this.spots = (room.tommySpots || []).filter(s => ok(s.x, s.y));
-    this.seats = (room.seats || []).filter(s => ok(s.x, s.z)); for (const s of this.seats) s.who = null;      // (the level's own seat objects: one that moves (the swing) carries whoever's on it)
+    fitSeats(room); this.seats = (room.seats || []).filter(s => ok(s.x, s.z)); for (const s of this.seats) s.who = null;      // (the level's own seat objects: one that moves (the swing) carries whoever's on it)
     for (const c of g.cast) this.attach(c);
     this.bird = new BirdPair(this);      // (Paul and Michael's handshake)
     this.talks = new Chatting(this);
