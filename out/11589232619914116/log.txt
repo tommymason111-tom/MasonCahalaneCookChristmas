@@ -1,3 +1,5 @@
 pgF 40s {"game":true,"hooked":true,"d":"1.15","button":false,"npc":[]}
 pgF 47s pic 0_ask
 pgF 47s card ["Who are you playing?","","Lisa","Nan","Charli","Karen","Paul","Michael","Sophie","Jimmy","Two of us, taking turns","Just knocking about"]
+pgF 50s pic 2_break
+pgF 57s pic 3_theirgo
