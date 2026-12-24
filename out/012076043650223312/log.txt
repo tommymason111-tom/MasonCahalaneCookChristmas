@@ -1,2 +1,21 @@
 CTD2 12s SAYS sharper: strips could not be checked
 CTD2 21s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights","juke","fan","sway","tree","blinds","bingo"],"ms":9646}
+CTD2 63s 
+left [["clubhouse: end, near",264,294,1]]
+bull Bullseye! 25 25 T20 Treble 20 D1 Double 1 6 6 3 3 11 11 D20 Double 20 T5 Treble 5 out Just outside Off the board
+word at 5.8 m null
+word at the line DARTS me [10.25,1.59,11]
+tap the board true on true
+states ["you","you","you"] zoom 1.45 word CHANGE GAME
+throw true
+after one ["in","you","you"] ["20"] 481
+true
+true
+three ["20","Treble 20","10"] 411 wait 1.47
+tap while waiting true
+back ["you","you","you"]
+501 after 7 goes 11 [411,351,211,71,71,71,11] [90,60,140,140,"bust","bust",60]
+list: the clock true clock
+clock at 2 ["4","13","6"]
+button true free
+SAID [🎯 Darts | Tap the board where you want it to go] / 20 / Treble 20! / 90. 411 to go / 20 / 20 / 60. 351 to go / Treble 20! / 20 / 140. 211 to go / 20 / Treble 20! / 140. 71 to go / Treble 20! / Bust! Back to 71 / 20 / Bust! Back to 71 / 20 / 20 / 60. 11 to go / Round the clock: hit 1, then 2, up to 20, then the bull / 20 / Yes! Now 2 / 18. Still after 2 / 4 / 13 / 6. Still after 2 / Just a throw: three darts, best score you can
