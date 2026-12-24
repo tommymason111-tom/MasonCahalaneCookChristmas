@@ -8,3 +8,8 @@ ck-five2 192s round 3 ["run",8] ["🏠 Menu",false,"off",0,3,false] errors 0
 ck-five2 193s after 3 {"heap":540,"geo":518,"tex":251,"prog":170,"kids":581,"dom":2398,"bodies":185}
 ck-five2 236s round 4 ["air",8] ["🏠 Menu",false,"off",0,3,false] errors 0
 ck-five2 237s after 4 {"heap":540,"geo":551,"tex":260,"prog":169,"kids":581,"dom":2398,"bodies":185}
+ck-five2 274s round 5 ["done",8] ["🏠 Menu",false,"off",0,3,false] errors 0
+ck-five2 275s after 5 {"heap":541,"geo":565,"tex":253,"prog":169,"kids":580,"dom":2398,"bodies":185}
+ck-five2 275s from round 2 to the last: heap 2 MB, geometries 83, pictures 13, page 0
+ck-five2 275s PROBLEMS 2 warning sharper: strips could not be checked
+   memory climbing
