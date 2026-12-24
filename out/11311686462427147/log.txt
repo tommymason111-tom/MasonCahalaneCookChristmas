@@ -1,0 +1,7 @@
+mx-pc-tewkes-4 52s in; surprises sugar party globe wardrobe telly cheats suitcase selfie statues scooter plug
+mx-pc-tewkes-4 53s == mid:beach {"did":{"beach":"there"},"bad":[],"on":["suitcase"]}
+mx-pc-tewkes-4 54s == mid:wood {"did":{"wood":true},"bad":[],"on":[]}
+mx-pc-tewkes-4 55s == mid:party+selfie {"did":{"party":true,"selfie":false},"bad":[],"on":["party"]}
+mx-pc-tewkes-4 56s == mid:sugar+moon+bounce+big {"did":{"sugar":1,"moon":"-","bounce":"-","big":"-"},"bad":[],"on":["sugar","cheat moon","cheat bounce","cheat big"]}
+mx-pc-tewkes-4 57s == mid:telly+globe+party {"did":{"telly":0,"globe":"-","party":true},"bad":[],"on":["globe","party"]}
+mx-pc-tewkes-4 57s no errors
