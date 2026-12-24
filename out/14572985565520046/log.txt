@@ -1,0 +1,7 @@
+h2 15s club 0.20x0.20 h5.60 at -175.2,124.5: GAVE snap bits 3 far 1 signs 2 kg 61 clank speed 5.9 -> 5.6 past it 1.4 m, over 2, step 7.7 ms, most 0.000, moving 0 heap 168/222 hit_metal,crash crash,crash thud
+h2 19s club 1.50x0.12 h2.10 at -95.1,168.1: GAVE snap bits 26 far 10 kg 95 timber speed 4.4 -> 4.2 past it -2.1 m, over 2, step 5.8 ms, most 0.015, moving 0 heap 1475/2760 crash timber,crash crash,sd_glass,hit_wood,crash thud
+h2 20s garden 0.32x10.00 h0.80 at -291.8,-103.5: GAVE  kg -  speed 5.9 -> 5.6 past it 0.5 m, over 1, step 4.1 ms, most 0.000, moving 0 heap 1475/2760 crash leaves,crash crash
+h2 21s garden 0.32x10.50 h0.80 at -116.8,87.3: GAVE snap bits 6 far 1 kg 288 brick speed 5.9 -> 4.8 past it 0.4 m, over 1, step 26.0 ms, most 0.000, moving 0 heap 4413/10806 hit_ceramic,crash thud,crash crash
+h2 21s no way at it: garden 0.70x1.40 h1.10 at -144.0,-59.4
+h2 22s club 1.35x0.15 h1.87 at -160.7,127.0: GAVE snap bits 3 far 3 signs 2 kg 24 clank speed 0.0 -> 0.0 past it 7.5 m, over 2, step 0.0 ms, most 0.001, moving 0 heap 5414/11913 crash timber,crash thud,hit_wood
+h2 23s no errors

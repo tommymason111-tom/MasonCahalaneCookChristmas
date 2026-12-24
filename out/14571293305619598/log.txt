@@ -1,0 +1,4 @@
+FXR 19s started
+FXR 25s 1 star: cars 1 calls 260 | 165 pictures, own middle 13.1 1in20 23 worst 31,27,25,24,24; gaps 73,65,56,54,50
+FXR 31s 2 stars: block off cars 2 calls 276 | 237 pictures, own middle 11.1 1in20 18 worst 28,25,24,23,22; gaps 46,46,44,40,39
+FXR 39s 3 stars: block on heli off cars 5 calls 274 | 310 pictures, own middle 11.9 1in20 20 worst 25,25,23,23,23; gaps 45,45,44,43,43
