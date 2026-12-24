@@ -38,6 +38,8 @@ export class Ways {
 
 // ---------------------------------------------------------------- one of them
 const REST = [[7.3, 10.0], [6.95, 8.35], [6.9, 11.75], [5.3, 8.3], [5.0, 12.25], [7.9, 11.1], [4.1, 8.4], [4.05, 11.9]];      // (out of the way, by the table: the building's metres)
+// (off the table by as much as they're kept off it: a slanted shot by a corner had them trying to stand in the corner of it, walking on the spot. The table's metres)
+const KEEP = 0.21, out = (x, z) => { const u = OA + KEEP - Math.abs(x), w = OB + KEEP - Math.abs(z); if (u <= 0 || w <= 0) return [x, z]; return u < w ? [(Math.sign(x) || 1) * (OA + KEEP), z] : [x, (Math.sign(z) || 1) * (OB + KEEP)]; };
 export class Rival {
   constructor(M, c, kind) { this.M = M; this.c = c; this.kind = kind; this.id = c.id; this.sh = null; this.s = null; this.stage = 'away'; this.t = 0; this.tries = 0; this.mesh = null; this.keep = null; }
   get g() { return this.M.g; }
@@ -47,6 +49,8 @@ export class Rival {
   at() { return clubLocal(this.c.rag.root.x, this.c.rag.root.z); }
   // ---- walking there
   go(to, speed = 1.05) { const c = this.c, L = this.M.ways.path(this.at(), to).map(p => { const [x, z] = clubWorld(p[0], p[1]); return new THREE.Vector2(x, z); }), e = L[L.length - 1]; let l = 0, q = c.rag.root; l += Math.hypot(L[0].x - q.x, L[0].y - q.z); for (let i = 1; i < L.length; i++) l += L[i].distanceTo(L[i - 1]); c.faceYaw = null; c.seated = false; c.goTo(e.x, e.y, speed); c.path = L; c.moveTarget = L.shift(); c.walkLimit = 5 + l * 1.7 / speed; this.goal = to; this.goT = 0; }
+  // (walking and not getting anywhere: something, or somebody, is in the way)
+  stuck(dt) { const q = this.c.rag.root; if (this.c.state !== 'walk' || this.goT < 0.9) { this.sx = q.x; this.sz = q.z; this.sT = 0; return false; } if ((this.sT += dt) < 1) return false; const m = Math.hypot(q.x - this.sx, q.z - this.sz); this.sx = q.x; this.sz = q.z; this.sT = 0; return m < 0.15; }
   gap(p) { const a = this.at(); return Math.hypot(a[0] - p[0], a[1] - p[1]); }
 
   // ---- over they come
@@ -77,7 +81,7 @@ export class Rival {
 
   // ---------------------------------------------------------------- a shot. Where they'd have to stand for one from x, z along nx, nz (the table's metres): { p, e }
   stand(x, z, nx, nz) {
-    const e = edge(x, z, nx, nz, OA, OB); if (e < 1.3) { const b = Math.min(e + 0.34, Math.max(e + 0.2, 1.3)); return { p: [x - nx * b + nz * 0.13, z - nz * b - nx * 0.13], e }; }
+    const e = edge(x, z, nx, nz, OA, OB); if (e < 1.3) { const b = Math.min(e + 0.34, Math.max(e + 0.2, 1.3)); return { p: out(x - nx * b + nz * 0.13, z - nz * b - nx * 0.13), e }; }
     // (too far to get behind it: at the long side, by where the butt of the cue is)
     const px = x - nx * 0.85, pz = clamp(z - nz * 0.85, -OB, OB), s = Math.sign(px) || 1; return { p: [s * (OA + 0.2), pz], e, side: s }; }
   // how awkward that is, for choosing (pool_play.js)
@@ -94,7 +98,7 @@ export class Rival {
     if (c.down) { this.was = true; if (c.shot) { c.shot = null; c.crouchK = 0; } this.cue(); return; }
     if (this.was) { this.was = false; if (this.sh && !this.hit) this.play(this.sh); else this.rest(); }
     const s = c.shot;
-    if (this.stage === 'walk') { if (c.state === 'walk' && this.goT < 14) { this.cue(); return; } const d = this.gap(this.p); if (d > 0.2 && this.tries < 2) { this.tries++; this.go(this.p, 1.3); this.cue(); return; } if (d > 0.05 && d < 1.6 && c.state === 'idle' && !c.glide && !this.slid) { this.slid = true; const [x, z] = clubWorld(...this.p); c.glide = { x0: c.rag.root.x, z0: c.rag.root.z, x, z, y0: c.rag.yaw, yaw: c.rag.yaw + wrap(s.yaw - c.rag.yaw), t: 0, dur: Math.max(0.4, d * 0.9) }; this.cue(); return; } if (c.glide) { this.cue(); return; } this.slid = false; this.stage = 'aim'; s.stage = 'aim'; s.u = 0; this.t = 0; }
+    if (this.stage === 'walk') { if (c.state === 'walk' && this.goT < 14) { if (this.stuck(dt)) { c.walkLimit = 1e-6; if (this.gap(this.p) < 0.7) this.tries = 2; } this.cue(); return; } const d = this.gap(this.p); if (d > 0.2 && this.tries < 2) { this.tries++; this.go(this.p, 1.3); this.cue(); return; } if (d > 0.05 && d < 1.6 && c.state === 'idle' && !c.glide && !this.slid) { this.slid = true; const [x, z] = clubWorld(...this.p); c.glide = { x0: c.rag.root.x, z0: c.rag.root.z, x, z, y0: c.rag.yaw, yaw: c.rag.yaw + wrap(s.yaw - c.rag.yaw), t: 0, dur: Math.max(0.4, d * 0.9) }; this.cue(); return; } if (c.glide) { this.cue(); return; } this.slid = false; this.stage = 'aim'; s.stage = 'aim'; s.u = 0; this.t = 0; }
     if (this.stage === 'aim') { c.faceYaw = s.yaw; if (Math.abs(wrap(s.yaw - c.rag.yaw)) > 0.2 && s.u < 0.05 && this.t < 3) { this.cue(); return; } const was = s.u; s.u += dt * QUICK;
       if (was < HIT && s.u >= HIT) { this.hit = true; if (!M.struck(this, this.sh)) { this.sh = null; } } if (s.u > OVER) { s.stage = 'back'; c.crouchK = 0; c.faceYaw = null; this.sh = null; this.stage = 'stood'; this.t = 0; if (this.kind === 'family') c.shot = null; } }
     // stood about, waiting: facing the table (or you)
