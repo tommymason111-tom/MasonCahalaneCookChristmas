@@ -12,7 +12,7 @@ const PRIZE = ['A TIN OF BISCUITS!', 'A BOX OF CHOCOLATES!', 'SOME LOVELY BATH S
 const mix = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export default class {
   constructor(C) { this.C = C; this.state = 'poster'; this.t = 0; this.n = 0; this.quiet = 0; this.wins = 0; }
-  load() { this.spot = this.C.spot({ key: 'bingo', at: [X, 1.513, Z], half: [0.02, 0.263, 0.19], far: 3, size: 0.045, follow: true, word: () => this.state === 'poster' || this.state === 'over' ? 'PLAY BINGO' : null, hint: 'Bingo! Press to play', use: (p, h, k) => this.press(p, k) }); this.wat = this.C.world(X, Y, Z); }
+  load() { this.spot = this.C.spot({ key: 'bingo', at: [X, 1.513, Z], half: [0.02, 0.263, 0.19], far: 3, size: 0.03, follow: true, word: () => this.state === 'poster' || this.state === 'over' ? 'PLAY BINGO' : null, hint: 'Bingo! Press to play', use: (p, h, k) => this.poke(p, k) }); this.wat = this.C.world(X, Y, Z); }
   make() {
     const c = this.cv = document.createElement('canvas'); c.width = W; c.height = H; this.g = c.getContext('2d'); const t = this.tex = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.userData.keep = true; const g = new THREE.PlaneGeometry(WD, HT); g.userData.keep = true; const m = this.mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, toneMapped: false })); m.name = 'clubhouse: bingo'; m.position.set(X, Y, Z); m.rotation.y = Math.PI / 2; m.userData.live = m.userData.park = true; m.raycast = () => {}; m.visible = false; m.material.color.setScalar(this.shade || 1); this.C.group.add(m); m.updateMatrixWorld(true); }
   // whoever's nearest plays you (nobody in? then it's the club's oldest member)
@@ -20,7 +20,7 @@ export default class {
   start() {
     if (!this.mesh) this.make(); this.rival(); const bag = mix([...Array(90)].map((_, i) => i + 1)).slice(0, BALLS), pick = () => { const q = mix(bag.slice()).slice(0, 9).sort((a, b) => a - b); return [0, 3, 6, 1, 4, 7, 2, 5, 8].map((k) => q[k]); };      // (up in tens from left to right, as a card is)
     this.bag = mix(bag); this.card = pick(); this.his = new Set(pick()); this.dabs = new Set(); this.out = []; this.line = 0; this.state = 'play'; this.t = -2.2; this.bad = -1; this.one = false; this.head = 'EYES DOWN!'; this.foot = 'Press your numbers as they come'; this.C.say('dice', X, Y, Z, 0.8); this.mesh.visible = true; this.spot.half.set(0.02, HT / 2, WD / 2); this.spot.at.y = Y; this.paint(); }
-  press(p, k) {
+  poke(p, k) {
     if (this.state !== 'play') { if (this.state === 'poster' || this.t > 1.2) this.start(); return true; } if (k === 'button') return true; const u = (0.5 - (p.z - Z) / WD) * W, v = (0.5 - (p.y - Y) / HT) * H, c = Math.floor((u - CARD.x) / CW), r = Math.floor((v - CARD.y) / CH); if (c < 0 || c > 2 || r < 0 || r > 2) return true; const i = r * 3 + c, n = this.card[i]; if (this.dabs.has(n)) return true;
     if (!this.out.includes(n)) { this.bad = i; this.badT = 0.5; this.C.say('jb_no', X, Y, Z, 0.5); this.paint(); return true; } this.dabs.add(n); this.C.say('stamp', X, Y, Z, 0.7); const left = 9 - this.dabs.size;
     if (!left) return this.end(true); if (!this.line) for (let q = 0; q < 3; q++) if ([0, 1, 2].every(j => this.dabs.has(this.card[q * 3 + j]))) { this.line = 1; this.head = 'A LINE! Well done!'; this.C.say('award', X, Y, Z, 0.7); break; } this.foot = left === 1 ? 'JUST ONE TO GO!' : `${left} to go for a full house`; this.paint(); return true; }
