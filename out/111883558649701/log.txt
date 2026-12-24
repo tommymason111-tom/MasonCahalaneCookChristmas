@@ -9,3 +9,17 @@ ui3-no 80s   667x375 tr nh-gps nh-dzb nh-act hud-pause hud-toast xpop stick btn-
 ui3-no 80s     OVER: nh-act* x xpop 67x44 [440,180,651,236] [160,148,507,224] ; hud-toast x btn-jump* 64x40 [260,52,595,141] [471,101,535,165] ; hud-toast x hint 155x31 [260,52,595,141] [253,60,414,91] ; xpop x btn-jump* 36x17 [160,148,507,224] [471,101,535,165]
 ui3-no 82s   844x390 tr nh-gps nh-dzb nh-act hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint ask-yes ask-no
 ui3-no 82s     OVER: hud-toast x btn-jump* 64x3 [348,52,772,119] [648,116,712,180] ; hud-toast x hint 155x31 [348,52,772,119] [341,60,503,91]
+ui3-no 83s hangry:hold:dials:ask:toast 
+ui3-no 84s   390x844 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump ask-yes ask-no
+ui3-no 84s     OVER: btn-jump* x ask-no* 56x12 [194,570,258,634] [202,528,298,582]
+ui3-no 86s   375x667 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump ask-yes ask-no
+ui3-no 86s     OVER: btn-jump* x ask-no* 49x12 [179,393,243,457] [195,351,291,405]
+ui3-no 88s   667x375 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump ask-yes ask-no
+ui3-no 88s     OVER: hud-toast x btn-jump* 64x40 [260,52,595,141] [471,101,535,165]
+ui3-no 90s   844x390 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump ask-yes ask-no
+ui3-no 90s     OVER: hud-toast x btn-jump* 64x3 [348,52,772,119] [648,116,712,180]
+ui3-no 95s hangry:job:dials job paul
+ui3-no 96s   390x844 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
+ui3-no 98s   375x667 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
+ui3-no 100s   667x375 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
+ui3-no 102s   844x390 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump

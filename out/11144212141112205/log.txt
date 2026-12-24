@@ -1,6 +1,0 @@
-IHELI 16s ready true cops true in 3368 ms
-IHELI 22s ["sea spots 734",{"mode":"fly","off":18,"up":33,"v":21,"lean":0.26,"tip":-0.02,"lit":1,"lock":true,"spot":0.9},{"lockedShare":0.64,"near":12,"far":30,"lo":26,"hi":33,"worst":5.2,"mean":0.051,"say":["That wasn't your car! Here come the police…","🚁 A helicopter! Keep out of its light","The sat nav: tap Nan's house or Clubhouse","Want to go faster? Pull TURBO down to 2x or 3x","🔦 It’s got its light on you! Shake it off, or get indoors","Ten seconds out of their sight and you've lost them"]},{"mode":"fly","off":19,"up":27,"v":13,"lean":-0.42,"tip":0.03,"lit":1,"lock":true,"spot":0}]
-IHELI 24s [{"d":31,"who":"the helicopter"},"sore","🚁 It’s backing off!","six seconds on, off 123","fly",26,"rocket: down after 0.9","🚁 It’s backing off!|🚁💥 Mayday! Mayday!",{"x":-91.9075866415883,"z":155.3505751787563,"wet":false}]
-IHELI 25s ["down in 7.1","lies",[-92.5,0,156.4],"clear 6.4","police down"]
-IHELI 29s ["lies",15.599999999999955,"later off",51.12593071931973,"off",{"mode":"off","seen":[false,false,false],"snd":false,"cars":3},{"left":0}]
-IHELI 30s PROBLEMS 1 warning sharper: strips could not be checked
