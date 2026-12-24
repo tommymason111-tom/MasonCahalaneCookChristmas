@@ -6,3 +6,4 @@ p4 10s console [.WebGL-0x28140390e600]GL Driver Message (OpenGL, Performance, GL
 p4 11s console [.WebGL-0x28140390e600]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
 p4 34s console sharper: strips could not be checked
 p4 37s console sharper: strips could not be checked
+p4 38s console sharper: strips could not be checked
