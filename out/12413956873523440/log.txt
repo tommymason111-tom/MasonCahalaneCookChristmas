@@ -1,0 +1,21 @@
+hW_tkq3 12s HOP parked T3 72Hz: runs 27, 3.6 min, 0.77 km | over 5 cm 0, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.040 at 10.05,21.45,0.75,0.52 | yaw 0.8 up 0.000 | deepest 0  null (its own measure 0.020 at -6.19,8.37,-1.9) | held 27 times, longest to get out 0.46 s at 5.914,6.912,2.007, over 2 s 0 (straight back: longest 0.54, no good 0), lifted out 1 | scraping at 11.04 m/s | knocks 191 fell 53 | most probes 76, mean ms 0.135, over 1 ms 150, over 3 18
+hW_tkq3 13s HOP kerb T3 72Hz: runs 15, 1.7 min, 0.61 km | over 5 cm 0, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.031 at -6.06,8.1,-1.75,0.4 | yaw 0.4 up 0.000 | deepest 0  null (its own measure 0.020 at 16.52,7.33,1.6) | held 15 times, longest to get out 0.46 s at 33.634,21.221,0.817, over 2 s 0 (straight back: longest 0.47, no good 0), lifted out 1 | scraping at 14.11 m/s | knocks 49 fell 7 | most probes 18, mean ms 0.061, over 1 ms 16, over 3 0
+hW_tkq3 22s HOP about T3 72Hz: runs 30, 15.7 min, 4.60 km | over 5 cm 3, 15 cm 0, 30 cm 0, 1 m 0, biggest 0.071 at 48.91,0.5,2.28,31.11 | yaw 1.2 up 0.000 | deepest 0.024 house -11.97,6.38,1.76 (its own measure 0.020 at -55.86,-0.02,-1.59) | held 53 times, longest to get out 1.43 s at 5.317,6.528,-1.66, over 2 s 0 (straight back: longest 0.96, no good 5), lifted out 10 | scraping at NaN m/s | knocks 875 fell 175 | most probes 51, mean ms 0.090, over 1 ms 135, over 3 8
+hW_tkq3 22s 
+END tewkes 3
+trap LIFT from 87.960,3.592,1.701,8.220 stick 0.0 -1
+trap LIFT from 87.614,10.451,1.633,31.950 stick 0.0 0
+trap LIFT from -87.802,20.372,-1.387,40.200 stick 0.0 1
+trap LIFT from 87.975,17.350,1.177,35.104 stick 0.2 1
+trap LIFT from 87.809,7.782,2.298,26.033 stick 0.0 1
+trap LIFT from 87.831,21.507,1.789,28.019 stick -1.0 1
+trap LIFT from -87.622,21.857,-1.224,32.555 stick -0.5 1
+trap LIFT from -90.898,6.393,0.006,-7.200 stick -1.0 -1
+trap LIFT from -90.107,12.081,0.009,13.933 stick 0.7 1
+trap LIFT from -87.821,7.381,-2.098,40.200 stick 0.9 1
+trap LIFT from 5.616,6.347,-1.713,-0.158 stick -1.0 -1
+trap LIFT from 87.711,19.811,1.182,35.383 stick 0.7 1
+tr 0.059 D -0.382 0.088 k0 -0.381 -0.259 k1 -0.341 -0.086 v 33.2 24.1 k 0.0 0.0 -4.6 7.3 w 0.0 2.7 give 0.026
+tr 0.071 D 0.320 0.089 k0 0.316 -0.295 k1 0.268 -0.063 v 31.1 17.7 k 0.0 0.0 6.3 7.5 w 0.0 -2.7 give 0.026
+tr 0.056 D 0.056 0.210 k0 -0.355 0.197 k1 0.035 0.149 v 29.3 3.3 k 0.0 0.0 5.4 9.1 w 0.0 -0.4 give 0.025
+hW_tkq3 22s no errors
