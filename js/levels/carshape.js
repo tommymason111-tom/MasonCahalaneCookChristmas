@@ -16,7 +16,8 @@ export function topOf(id, lx, lz) {
 }
 export function stepsOf(id, W) {
   if (STEPS[id]) return STEPS[id]; const M = mapOf(id), out = []; if (!M) return out; const edge = W / 2 - 0.08;
-  for (const [x0, x1] of [[0, 0.6], [0.6, edge]]) { const i0 = Math.round(x0 / DX), i1 = Math.min(NX - 1, Math.ceil(x1 / DX) - 1), low = []; for (let j = 0; j < M.nz; j++) { let m = 255; for (let i = i0; i <= i1; i++) m = Math.min(m, M.H[j * NX + i]); low.push(m); }
+  for (const [x0, x1] of edge > 0.6 ? [[0, 0.6], [0.6, edge]] : [[0, edge]]) {      // (a mobility scooter's no wider than its middle)
+    const i0 = Math.round(x0 / DX), i1 = Math.min(NX - 1, Math.ceil(x1 / DX) - 1), low = []; for (let j = 0; j < M.nz; j++) { let m = 255; for (let i = i0; i <= i1; i++) m = Math.min(m, M.H[j * NX + i]); low.push(m); }
     let j = 0; while (j < M.nz) { if (low[j] < 20) { j++; continue; } let e = j, lo = low[j], hi = low[j]; while (e + 1 < M.nz && low[e + 1] >= 20 && Math.max(hi, low[e + 1]) - Math.min(lo, low[e + 1]) <= 9) { e++; lo = Math.min(lo, low[e]); hi = Math.max(hi, low[e]); }
       const z0 = (j - M.nz / 2) * DZ, z1 = (e + 1 - M.nz / 2) * DZ, h = lo / 100 - 0.01; if (x0) out.push([x0, x1, z0, z1, h], [-x1, -x0, z0, z1, h]); else out.push([-x1, x1, z0, z1, h]); j = e + 1; } }
   return STEPS[id] = out;
