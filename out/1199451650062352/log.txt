@@ -1,4 +1,0 @@
-R3 17s joan: sat sit 1.00/1.00 k 1.00 | +8 sit 1.00/1.00 k 1.00 | +7 sit 1.00/1.00 k 1.00 | +7 sit 1.00/1.00 k 1.00 | +7 sit 1.00/1.00 k 1.00 | +7 sit 0.96/0.96 k 0.96 | +7 sit 0.83/0.83 k 0.83 | +9 sit 0.55/0.55 k 0.55 | +12 sit 0.25/0.25 k 0.25 | +20 sit 0.00/0.00 k 0.00
-R3 27s sophie: sat sit 1.00/1.00 k 1.00 | +8 sit 1.00/1.00 k 1.00 | +7 sit 1.00/1.00 k 1.00 | +7 sit 1.00/1.00 k 1.00 | +7 sit 1.00/1.00 k 1.00 | +7 sit 0.96/0.96 k 0.96 | +7 sit 0.83/0.83 k 0.83 | +9 sit 0.55/0.55 k 0.55 | +12 sit 0.25/0.25 k 0.25 | +20 sit 0.00/0.00 k 0.00
-R3 30s jimmy: sat no hem | +8 no hem | +7 no hem | +7 no hem | +7 no hem | +7 no hem | +7 no hem | +9 no hem | +12 no hem | +20 no hem
-R3 30s no errors
