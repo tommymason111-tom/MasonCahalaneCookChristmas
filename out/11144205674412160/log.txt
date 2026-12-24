@@ -1,4 +1,0 @@
-BLOCK 20s ready true cops true in 4321 ms
-BLOCK 44s ["block made true in 898 ms, tries 0",{"placed":[[127,2.9,0,0,2,false,true],[84,2.9,0,0,2,true,true]],"met":1,"worst":14.6,"mean":0.025,"say":["That wasn't your car! Here come the police…","The sat nav: tap Nan's house or Clubhouse","There's a AK-47! Click it to pick it up","Want to go faster? Press T for TURBO","Ten seconds out of their sight and you've lost them","You can get out and run for it: C","🚧 ROADBLOCK! Smash through the middle, or go round on the grass"]},"on again on",{"hw":3.5,"gap":2.9,"by":0,"held":2,"spikes":-21}]
-BLOCK 46s [{"through":8.1,"v":7.4,"flown":["cone:fly:0.12","bar:fly:0.09"]},{"flat":11.8,"side":-1,"v":7.4,"st":-0.04},{"turned":0.21,"v":0.1},{"cars":3,"on":0,"state":"off","seen":false,"flat":0,"cops":0},{"kids":581,"after":524,"left":0}]
-BLOCK 46s PROBLEMS 1 warning sharper: strips could not be checked
