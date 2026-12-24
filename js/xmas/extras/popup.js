@@ -33,7 +33,8 @@ const CSS = `#xpop{position:absolute;left:50%;top:max(74px,calc(env(safe-area-in
 #xds .xd{width:56px;height:56px;animation:xdi .45s cubic-bezier(.2,1.6,.4,1)}#xds .xd canvas{inset:5px;width:calc(100% - 10px);height:calc(100% - 10px)}#xds .xd.end{animation:xde .7s ease-in-out infinite}@keyframes xdi{from{transform:scale(0)}}@keyframes xde{50%{transform:scale(1.14);box-shadow:0 0 16px 3px rgba(255,200,90,.9)}}
 @media (max-width:700px){#hud:has(#xpop.on) #xds{opacity:0}}
 @media (max-width:480px){#xpop{gap:12px;padding:10px 16px 10px 10px}#xpop .xd{width:78px;height:78px}#xpop b{font-size:26px}#xpop span{font-size:15px}}
-@media (max-height:500px){#xpop{padding:7px 16px 7px 8px}#xpop .xd{width:62px;height:62px}#xpop b{font-size:23px}#xpop span{font-size:14px;margin-top:2px}#xds{flex-direction:row-reverse;right:calc(max(12px,env(safe-area-inset-right)) + 58px);top:max(10px,env(safe-area-inset-top))}#xds .xd{width:46px;height:46px}}`;
+@media (max-height:500px){#xpop{padding:7px 16px 7px 8px}#xpop .xd{width:62px;height:62px}#xpop b{font-size:23px}#xpop span{font-size:14px;margin-top:2px}#xds{flex-direction:row-reverse;right:calc(max(12px,env(safe-area-inset-right)) + 58px);top:max(10px,env(safe-area-inset-top))}#xds .xd{width:46px;height:46px}}
+@media (max-height:500px) and (max-width:760px){body:not(.ui-drive):not(.ui-fling) #xpop{left:calc(50% - 30px)}}`;      // (the last one: a small phone on its side has SIT just to the right of it)
 const el = (tag, cls, up) => { const e = document.createElement(tag); if (cls) e.className = cls; if (up) up.appendChild(e); return e; };
 
 const vert = 'varying vec2 vP; void main() { vP = uv * 2.0 - 1.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
