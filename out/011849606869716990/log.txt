@@ -1,0 +1,31 @@
+mpc 10s optic before {"do":"🥃 POUR WHITE RUM","at":"529,550,223,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","job":false,"held":null,"live":0,"done":0}
+mpc 17s optic after {"do":"🥃 ADD WHITE RUM","at":"534,550,213,52","act":"","at2":"","made":"White rum","booze":true,"full":0.18,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 1122
+mpc 18s double before {"do":"🥃 ADD WHITE RUM","at":"534,550,213,52","act":"","at2":"","made":"White rum","booze":true,"full":0.18,"job":false,"held":"bar_w41","live":1,"done":1}
+mpc 19s double after {"do":"🥃 ADD WHITE RUM","at":"534,550,213,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.35,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 26
+mpc 20s ice before {"do":"🧊 ADD ICE","at":"570,550,141,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.35,"job":false,"held":"bar_w41","live":1,"done":1}
+mpc 21s ice after {"do":"🧊 ADD ICE","at":"570,550,141,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.21,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 11
+mpc 26s soda before {"do":"🥤 ADD COLA","at":"559,550,161,52","act":"","at2":"","made":"Double white rum","booze":true,"full":0.14,"job":false,"held":"bar_w41","live":1,"done":1}
+mpc 30s soda after {"do":"🫧 OPEN THE GLASSWASHER","at":"494,550,292,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"White rum and cola","booze":true,"full":0.94,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 165
+mpc 34s drunk {"do":"🥤 POUR COLA","at":"555,550,171,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","job":false,"held":null,"live":0,"done":0}
+mpc 34s coffee before {"do":"☕ MAKE A COFFEE","at":"535,550,210,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","job":false,"held":null,"live":0,"done":0}
+mpc 36s coffee after {"do":"🥛 ADD FROTHY MILK","at":"525,550,230,52","act":"","at2":"","made":"Black coffee","booze":false,"full":0.58,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 16
+mpc 37s milk before {"do":"🥛 ADD FROTHY MILK","at":"525,550,230,52","act":"","at2":"","made":"Black coffee","booze":false,"full":0.58,"job":false,"held":"bar_w41","live":1,"done":1}
+mpc 40s milk after {"do":"","at":"","act":"","at2":"","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 28
+mpc 41s till before {"do":"💷 OPEN THE TILL","at":"542,550,196,52","act":"","at2":"","made":"Latte","booze":false,"full":0.95,"job":false,"held":"bar_w41","live":1,"done":1}
+mpc 41s till after {"do":"💷 OPEN THE TILL","at":"542,550,196,52","act":"","at2":"","made":"Latte","booze":false,"full":0.57,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 5
+mpc 42s till2 before {"do":"💷 OPEN THE TILL","at":"542,550,196,52","act":"","at2":"","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+mpc 42s till2 after {"do":"💷 OPEN THE TILL","at":"542,550,196,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 4
+mpc 43s wash before {"do":"🫧 OPEN THE GLASSWASHER","at":"494,550,292,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+mpc 44s wash after {"do":"🫧 SHUT IT: WASH THEM","at":"512,550,256,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 5
+mpc 45s wash2 before {"do":"🫧 SHUT IT: WASH THEM","at":"512,550,256,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+mpc 47s wash2 after {"do":"🫧 OPEN THE GLASSWASHER","at":"494,550,292,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 39
+mpc 48s blender before {"do":"🌀 WHIZZ THE BLENDER","at":"515,550,250,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+mpc 48s blender after {"do":"🌀 WHIZZ THE BLENDER","at":"515,550,250,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 4
+mpc 50s towel before {"do":"🧽 WIPE THE BAR","at":"543,550,193,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+mpc 57s towel after {"do":"🧽 WIPE THE BAR","at":"543,550,193,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 14
+mpc 58s bell before {"do":"🔔 RING THE BELL","at":"542,550,196,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1}
+mpc 59s bell after {"do":"🔔 RING THE BELL","at":"542,550,196,52","act":"🍸 MAKE A DRINK","at2":"534,614,212,58","made":"Latte","booze":false,"full":0.19,"job":false,"held":"bar_w41","live":1,"done":1} worst ms 7
+mpc 61s handles {"arms":[32,32],"near":true}
+mpc 62s away and back [["here",true,49],"here",true,49,"🥃 ADD GIN"]
+mpc 62s PROBLEMS 2 warning sharper: strips could not be checked
+   soda: White rum and cola
