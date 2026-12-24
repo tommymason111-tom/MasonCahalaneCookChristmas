@@ -1,0 +1,3 @@
+ck-picleap 65s ready true cops true in 30960 ms
+ck-picleap 68s {"stage":"run","in":8}
+ck-picleap 69s {"up":true,"risen":true,"stage":"run"}
