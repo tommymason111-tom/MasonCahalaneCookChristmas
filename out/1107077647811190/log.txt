@@ -1,7 +1,0 @@
-FLING 34s here ["Pearl 1 -9.3 6.7"]
-FLING 34s who ["Pearl",3.8]
-FLING 34s res "ko"
-FLING 34s lo 0.11
-FLING 34s sank false
-FLING 34s path ["0.92 r:ko -9.3 6.7 0","0.42 r:ko -9.3 6.7 0","0.13 r:ko -9.3 6.7 0","0.14 r:ko -9.3 6.7 0","0.64 b:recover -9.1 5.7 0","0.65 a:recover -9.1 5.7 0","0.88 a:recover -9.1 5.7 0","0.85 a:idle -9.1 5.7 0","0.85 a:idle -9.1 5.7 0","0.85 a:idle -9.1 5.7 0","0.85 a:idle -9.1 5.7 0","0.85 a:idle -9.1 5.7 0","0.85 a:idle -9.1 5.7 0","0.85 a:idle -9.1 5.7 0","0.85 a:idle -9.1 5.7 0","0.86 a:idle -9.1 5.7 0","0.85 a:walk -9.1 5.8 0","0.85 a:walk -9.2 6.3 0","0.85 a:idle -9.3 6.6 0","0.85 a:idle -9.3 6.6 0","0.85 a:idle -9.3 6.6 0","0.85 a:idle -9.3 6.6 0","0.85 a:idle -9.3 6.6 0","0.85 a:idle -9.3 6.6 0","0.85 a:idle -9.3 6.6 0","0.85 a:idle -9.3 6.6 0","0.85 a:idle -9.3 6.6 0","0.85 a:idle -9.3 6.6 0","0.86 a:idle -9.3 6.6 0","0.85 a:idle -9.3 6.6 0","0.85 a:idle -9.3 6.6 0","0.85 a:idle -9.3 6.6 0"]
-FLING 34s PROBLEMS 2 warning sharper: strips could not be checked
