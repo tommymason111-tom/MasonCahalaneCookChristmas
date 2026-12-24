@@ -5,3 +5,12 @@ ui3-insets 22s   390x844 tr nh-gps nh-dzb nh-act hud-pause hud-toast xpop stick 
 ui3-insets 22s     OVER: btn-jump* x ask-no* 56x6 [194,550,258,614] [202,502,298,556]
 ui3-insets 38s   375x667 tr nh-gps nh-dzb nh-act hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint ask-yes ask-no
 ui3-insets 38s     OVER: hud-toast x hint 162x31 [16,268,359,350] [107,268,268,299] ; btn-jump* x ask-no* 49x12 [179,393,243,457] [195,351,291,405]
+ui3-insets 41s   667x375 tr nh-gps nh-dzb nh-act hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint ask-yes ask-no
+ui3-insets 41s     OVER: nh-act* x hud-toast 197x3 [398,181,651,235] [260,232,595,321] ; nh-act* x xpop 80x43 [398,181,651,235] [130,148,477,224] ; hud-toast x btn-sprint* 7x18 [260,232,595,321] [166,303,266,347] ; hud-toast x btn-grab* 84x52 [260,232,595,321] [451,269,535,353] ; hud-toast x btn-jump* 64x28 [260,232,595,321] [377,293,441,357] ; hud-toast x ask-yes* 67x48 [260,232,595,321] [243,243,327,291] ; hud-toast x ask-no* 84x48 [260,232,595,321] [341,243,425,291] ; xpop x stick* 24x7 [130,148,477,224] [24,217,154,347]
+ui3-insets 44s   844x390 tr nh-gps nh-dzb nh-act hud-pause hud-toast xpop stick btn-sprint btn-grab btn-jump hint ask-yes ask-no
+ui3-insets 44s     OVER: nh-act* x xpop 72x36 [523,188,785,244] [248,148,596,224] ; hint x ask-yes* 74x6 [341,232,503,263] [331,257,415,305] ; hint x ask-no* 74x6 [341,232,503,263] [429,257,513,305]
+ui3-insets 48s hangry:hold:dials:ask:toast 
+ui3-insets 49s   390x844 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump ask-yes ask-no
+ui3-insets 49s     OVER: btn-jump* x ask-no* 56x6 [194,550,258,614] [202,502,298,556]
+ui3-insets 52s   375x667 tr nh-gps nh-dzb nh-act hud-pause hud-toast stick btn-sprint btn-grab btn-jump ask-yes ask-no
+ui3-insets 52s     OVER: btn-jump* x ask-no* 49x12 [179,393,243,457] [195,351,291,405]

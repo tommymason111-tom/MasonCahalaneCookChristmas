@@ -1,0 +1,17 @@
+CTW3 19s SAYS sharper: strips could not be checked
+CTW3 21s SAYS sharper: strips could not be checked
+CTW3 27s in {"club":"here","C":true,"parts":["darts","telly","chairs","doors","lights"],"ms":9907}
+CTW3 30s 
+toilets word OPEN look door toilets pick door toilets calm false seated false held false false seatBy false eye ["4.90","1.59","3.40"] dir -0.02
+store word OPEN look door store pick door store calm false seated false held false false seatBy false eye ["4.60","1.59","11.90"] dir -0.02
+button true 1.72
+door 1.72 word SHUT
+door 0.00
+plate word null look lights pick lights calm false seated false held false false seatBy true eye ["9.20","1.59","3.70"] dir -0.36
+juke word null look null pick null calm false seated false held false false seatBy true eye ["9.35","1.59","-0.90"] dir 0.01
+lamp word LIGHTS OFF look lamp pick lamp calm false seated false held false false seatBy false eye ["9.40","1.59","2.40"] dir 0.21
+button true false
+word LIGHTS ON extras LIGHTS ON
+true
+CTW3 30s errors 0
+CTW3 30s PROBLEMS 2 warning sharper: strips could not be checked
