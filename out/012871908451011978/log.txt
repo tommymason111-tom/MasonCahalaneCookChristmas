@@ -1,0 +1,28 @@
+RN_s1 25s visit 1: ready at 9519 ms, pressed 1064 ms on, everybody in at NaN (from the press), sent before ready 618 MB, between ready and the press 33 MB, in the 14 s after 482 MB, longest step 155 ms, over 60: 10, longest task 440
+RN_s1 25s    +42 ms: 66 ms step, sent nothing big
+RN_s1 25s    +2160 ms: 100 ms step, sent nothing big
+RN_s1 25s    +2294 ms: 155 ms step, sent nothing big
+RN_s1 25s    +3977 ms: 61 ms step, sent nothing big
+RN_s1 25s    +4346 ms: 111 ms step, sent nothing big
+RN_s1 25s    +6643 ms: 68 ms step, sent nothing big
+RN_s1 25s    +6773 ms: 133 ms step, sent nothing big
+RN_s1 25s    +8791 ms: 121 ms step, sent nothing big
+RN_s1 25s    +10987 ms: 91 ms step, sent nothing big
+RN_s1 25s    +12858 ms: 124 ms step, sent nothing big
+RN_s1 25s    came in, after the press: lisa 2.3, joan 4.3, charli 6.8, karen 8.8, paul 11.1, michael 12.9
+RN_s1 25s    marks {"photos":5692,"ready":9519,"family":9686,"in-lisa":9687,"in-joan":11784,"in-charli":14196,"in-karen":16442,"in-paul":18533,"in-michael":20657,"in-sophie":22620}
+RN_s1 49s visit 2: ready at 8406 ms, pressed 1324 ms on, everybody in at 10536 (from the press), sent before ready 618 MB, between ready and the press 161 MB, in the 14 s after 612 MB, longest step 169 ms, over 60: 4, longest task 469
+RN_s1 49s    +64 ms: 72 ms step, sent nothing big
+RN_s1 49s    +4043 ms: 101 ms step, sent nothing big
+RN_s1 49s    +4258 ms: 169 ms step, sent nothing big
+RN_s1 49s    +6005 ms: 150 ms step, sent nothing big
+RN_s1 49s    came in, after the press: lisa -0.4, joan 0.3, charli 1.3, karen 2.0, paul 2.5, michael 3.2, sophie 4.4, jimmy 6.0
+RN_s1 73s visit 3: ready at 8278 ms, pressed 1245 ms on, everybody in at 3442 (from the press), sent before ready 618 MB, between ready and the press 193 MB, in the 14 s after 764 MB, longest step 96 ms, over 60: 5, longest task 371
+RN_s1 73s    +4440 ms: 72 ms step, sent nothing big
+RN_s1 73s    +6874 ms: 92 ms step, sent nothing big
+RN_s1 73s    +8025 ms: 96 ms step, sent nothing big
+RN_s1 73s    +8550 ms: 85 ms step, sent 16MB 2048x2048 ImageBitmap 26ms, 16MB 2048x2048 ImageBitmap 28ms [go details_25b.js 493 < Object.fn details_25b.js 491 < Object.update details.js 157 < Object.frame main.js 975 < tick main.js 195]
+RN_s1 73s    +9209 ms: 92 ms step, sent 16MB 2048x2048 ImageBitmap 29ms, 16MB 2048x2048 ImageBitmap 30ms [go details_25b.js 493 < Object.fn details_25b.js 491 < Object.update details.js 157 < Object.frame main.js 975 < tick main.js 195]
+RN_s1 73s    came in, after the press: lisa -0.4, joan 0.1, charli 0.7, karen 1.2, paul 1.8, michael 2.4, sophie 2.8, jimmy 3.2
+RN_s1 73s    marks {"photos":5523,"ready":8278,"family":8381,"in-lisa":8383,"in-joan":8494,"in-charli":8818,"in-karen":9161,"in-paul":9346,"in-michael":9518,"in-sophie":9630,"in-jimmy":9878,"photos-late":12771,"details":12957,"all-in":12965}
+RN_s1 73s no errors
