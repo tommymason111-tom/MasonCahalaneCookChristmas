@@ -9,7 +9,7 @@ import { AT } from '../turbo.js';
 import { SWITCH } from '../wheel.js';
 import { shapeOf } from '../../levels/carshape.js';
 
-const FILES = 'e736b81872';      // (stolen.py writes this: the files' own fingerprint)
+const FILES = 'a3cd84d7e1';      // (stolen.py writes this: the files' own fingerprint)
 const WIDE = 1.2, _m = new THREE.Matrix4(), _c = new THREE.Color(), _v = new THREE.Vector3(), SHAPES = new Map(), clamp = THREE.MathUtils.clamp, rnd = (a, b) => a + Math.random() * (b - a);      // (WIDE: how far its door opens, radians)
 
 // ---- a shape, fetched and got ready: what's in the file, and its measurements written down where the family's are
@@ -18,7 +18,7 @@ async function get(n) {
   const { car: I, all } = await things.dress(`./assets/dream/car${n}.tex?v=${FILES}`), id = 'st-' + n, B = CARS[I.base], on = (p, k) => p && I.d[k] ? p.map((v, i) => v + I.d[k][i]) : p, w = all.wheel[0].boundingBox;
   CARS[id] = { who: 'Somebody', own: "SOMEBODY'S CAR", like: I.base, L: I.L, W: I.W, H: I.H, front: I.front, rear: I.rear, track: I.track - (w.min.x + w.max.x) / 2, r: I.r, eye: I.eye, steer: I.steer, tilt: I.tilt, bonnet: I.bonnet, dash: B.dash && { ...B.dash, at: on(B.dash.at, 'dash') }, hands: B.hands && { ...B.hands, mph: on(B.hands.mph, 'mph'), rpm: on(B.hands.rpm, 'rpm') },
     screen: { ...SCREENS[I.base], at: on(SCREENS[I.base].at, 'screen') }, turbo: on(AT[I.base], 'turbo'), switch: on(SWITCH[I.base], 'switch') };
-  shapeOf(id, I.top); all.body[1] = all.door[1] = all.wheel[1] = things.painted(all.body[1]); for (const k of ['in', 'steer', 'wheel']) things.put(id + '-' + k, ...all[k]);
+  shapeOf(id, I.top); all.body[1] = all.door[1] = all.wheel[1] = things.painted(all.body[1]); for (const k of ['in', 'card', 'lid', 'steer']) all[k][1] = things.inside(all[k][1]); for (const k of ['in', 'steer', 'wheel']) things.put(id + '-' + k, ...all[k]);
   return { n, id, I, all };
 }
 export async function letGo() { const L = [...SHAPES.values()]; SHAPES.clear(); for (const p of L) try { const M = await p; delete CARS[M.id]; for (const k of ['in', 'steer', 'wheel']) things.take(M.id + '-' + k); for (const [g] of Object.values(M.all)) g.dispose(); } catch (e) {} }
