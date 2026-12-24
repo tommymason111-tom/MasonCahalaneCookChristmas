@@ -1,1 +1,5 @@
 ck-vr9 24s ready [true,true]
+ck-vr9 58s start OK {"side":-1,"punches":1,"open":true,"in":true,"ready":true,"phase":"on","ok":true} SAID ["🔒 Locked. Punch the window, or grab the handle and yank it","There's a glove box. Point at it and pull the trigger","Get everyone in the car! They'll come out to you, or grab hold of them and drag them"]
+ck-vr9 79s home OK {"drove":0,"at":[1,11.4],"stage":"collect","cops":1,"ok":true} SAID ["🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family"]
+ck-vr9 114s fetch NOT {"in0":0,"out":true,"walked":["joan come walk 12.1,4.5","michael come walk 12.0,-5.1","paul come walk 12.1,0.0","karen come walk 10.3,-4.7","lisa come walk 10.4,-5.8","jimmy come walk 10.9,-6.9","tommy come walk 10.0,-3.0","sophie come walk 0.8,0.1"],"who":"joan","held":true,"secs":40,"dragged":false,"wait":5,"in":8,"stage":"run","left":[],"ok":false} SAID ["Ten seconds out of their sight and you've lost them","That's everybody! Get in and ESCAPE! Follow the sat nav to the ramp"]
+ck-vr9 118s passenger OK {"driver":[true,true,true,0],"passenger":[true,true,true,0],"ok":true}

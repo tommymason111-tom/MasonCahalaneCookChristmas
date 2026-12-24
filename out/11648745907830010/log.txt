@@ -1,2 +1,0 @@
-sm1 51s {"pics":["side_mine","side_stolen","side_family","front_mine","front_stolen","front_family","back_mine","back_stolen","six_mine","six_light","six_stolen","nine_mine","nine_stolen"],"diff":{"side":{"lod":true,"stolen":["0.259%",88,0.148]},"front":{"lod":true,"stolen":["0.584%",86,0.279]},"back":{"lod":true,"stolen":["0.454%",190,0.328]},"six":{"lod":true,"stolen":["0.319%",46,0.124],"light":["0.094%",73,0.059]},"nine":{"lod":false,"stolen":["0.002%",40,0.005]}},"dim":0}
-sm1 51s no errors
