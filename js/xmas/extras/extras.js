@@ -23,7 +23,7 @@
 //   sfx: the sound it comes up with. card()  a menu's come up in the headset (Y): for the one that's changed your size
 import * as THREE from 'three';
 import { Popup } from './popup.js';
-const WHICH = ['sugar', 'mincepie', 'party', 'globe', 'wardrobe', 'telly', 'cheats', 'scanner', 'wrap', 'shiny', 'suitcase', 'selfie', 'dig', 'statues', 'scooter', 'plug', 'stars'];
+const WHICH = ['sugar', 'mincepie', 'party', 'globe', 'wardrobe', 'telly', 'cheats', 'scanner', 'wrap', 'shiny', 'suitcase', 'selfie', 'dig', 'statues', 'scooter', 'plug', 'stars', 'clubhouse'];
 
 export class Extras {
   static async open(g, o) { const E = new Extras(g, o); await E.load(); return E; }

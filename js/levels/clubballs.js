@@ -22,16 +22,16 @@ const G = 9.81, SLIDE = 0.2 * G, ROLL = 0.15, DRAG = 0.035, TWIST = 11, BOUNCE =
 const RS = Float64Array.from({ length: N }, (_, i) => R(i)), MS = Float64Array.from({ length: N }, (_, i) => M(i)), F = () => new Float64Array(N), PACK = new Uint8Array(N * 2);
 
 export class Balls {
-  constructor() { for (const k of ['x', 'z', 'y', 'vx', 'vz', 'vy', 'wx', 'wy', 'wz']) this[k] = F(); this.up = new Uint8Array(N); this.felt = new Uint8Array(N); this.moving = false; this.shot = null; this.hear = null; this.seen = {}; this.rack(); }      // (up: 2 on the table, 1 dropping, 0 gone)
+  constructor() { for (const k of ['x', 'z', 'y', 'vx', 'vz', 'vy', 'wx', 'wy', 'wz']) this[k] = F(); this.up = new Uint8Array(N); this.felt = new Uint8Array(N); this.moving = this.pack = false; this.shot = null; this.hear = null; this.seen = {}; this.rack(); }      // (up: 2 on the table, 1 dropping, 0 gone)
   rack() {
     const r = POOL.ball, D = [0, 8, 1, 2, BLACK, 9, 10, 3, 11, 4, 5, 12, 6, 13, 14]; let k = 0; this.clear(); for (let row = 0; row < 5; row++) for (let i = 0; i <= row; i++) { const b = D[k++]; this.x[b] = (i - row / 2) * (r * 2 + 0.0001) + (Math.random() - 0.5) * 0.0003; this.z[b] = FOOT + (row - 2) * (r * 1.7321 + 0.0001) + (Math.random() - 0.5) * 0.0003; }
     this.x[WHITE] = 0.05; this.z[WHITE] = HEAD - 0.03; this.y.fill(0); this.up.fill(2); this.shot = null;
   }
   clear() { for (const k of ['vx', 'vz', 'vy', 'wx', 'wy', 'wz']) this[k].fill(0); this.moving = false; }
-  copy(o) { for (const k of ['x', 'z', 'y', 'vx', 'vz', 'vy', 'wx', 'wy', 'wz', 'up', 'felt']) this[k].set(o[k]); this.moving = o.moving; this.shot = o.shot && { ...o.shot, potted: [...o.shot.potted], ids: [...o.shot.ids], off: [] }; return this; }
+  copy(o) { for (const k of ['x', 'z', 'y', 'vx', 'vz', 'vy', 'wx', 'wy', 'wz', 'up', 'felt']) this[k].set(o[k]); this.moving = o.moving; this.pack = o.pack; this.shot = o.shot && { ...o.shot, potted: [...o.shot.potted], ids: [...o.shot.ids], off: [] }; return this; }
   fresh() { this.felt.fill(0); return (this.shot = { first: null, potted: [], ids: [], white: false, cushion: 0, off: [], time: 0 }); }
   strike(nx, nz, v, spin) {
-    const i = WHITE, s = spin || 0; let a = +s.side || 0, b = +s.top || 0; const l = Math.hypot(a, b); if (l > 1) { a /= l; b /= l; } v = Math.min(TOP, v); const w = 1.25 * v / RS[i]; this.fresh(); this.vx[i] = nx * v; this.vz[i] = nz * v; this.wx[i] = nz * b * w; this.wz[i] = -nx * b * w; this.wy[i] = a * w; this.moving = true; }
+    const i = WHITE, s = spin || 0; let a = +s.side || 0, b = +s.top || 0; const l = Math.hypot(a, b); if (l > 1) { a /= l; b /= l; } v = Math.min(TOP, v); const w = 1.25 * v / RS[i]; this.fresh(); this.pack = Math.hypot(this.x[BLACK], this.z[BLACK] - FOOT) < 0.002 && this.up.every(u => u === 2); this.vx[i] = nx * v; this.vz[i] = nz * v; this.wx[i] = nz * b * w; this.wz[i] = -nx * b * w; this.wy[i] = a * w; this.moving = true; }
   push(i, vx, vz) { this.vx[i] = vx; this.vz[i] = vz; this.moving = true; }      // (shoved by a hand)
   run(most = 30) { for (let k = 0; this.moving && k < most / H; k++) this.step(); return this.shot; }
   // the nearest place to x, z that the white fits (zMax: no further up the table than this)
@@ -49,7 +49,7 @@ export class Balls {
       if (u > 3.5 * SLIDE * H) { const ax = -SLIDE * H * ux / u, az = -SLIDE * H * uz / u; vx[i] += ax; vz[i] += az; wx[i] -= 2.5 * az / r; wz[i] += 2.5 * ax / r; }
       else { vx[i] -= ux * 2 / 7; vz[i] -= uz * 2 / 7; const v = Math.hypot(vx[i], vz[i]), k = v < 0.006 ? 0 : Math.max(0, 1 - (ROLL + DRAG * v) * H / v); vx[i] *= k; vz[i] *= k; wx[i] = vz[i] / r; wz[i] = -vx[i] / r; if (!k) wy[i] = 0; }
     }
-    if (!going) { this.moving = false; return; }
+    if (!going) { this.moving = false; return; } if (this.pack && this.shot && this.shot.first && up[WHITE] === 2) this.spare();
     let left = H; for (let n = 0; n < 90 && left > 0; n++) {      // (from one knock to the next)
       let t = left, a = -1, b = -1, nx = 0, nz = 0;
       for (let i = 0; i < N; i++) {
@@ -67,6 +67,10 @@ export class Balls {
     }
     this.apart();
   }
+  // the break's kind to you: coming back off the pack, the white bends a hair away from a pocket it'd have dropped in (it was going in off nearly every other break)
+  spare() {
+    const { x, z, vx, vz, wx, wz } = this, i = WHITE, v = Math.hypot(vx[i], vz[i]); if (v < 0.05) return; for (const h of HOLES) { const dx = h[0] - x[i], dz = h[1] - z[i], l = (dx * vx[i] + dz * vz[i]) / v; if (l < 0.02 || l > 0.55) continue; const s = (dx * vz[i] - dz * vx[i]) / v; if (Math.abs(s) > 0.075) continue;
+      const a = (s > 0 ? -1 : 1) * v * H * 0.7, c = Math.cos(a), n = Math.sin(a), X = vx[i], W = wx[i]; vx[i] = X * c + vz[i] * n; vz[i] = vz[i] * c - X * n; wx[i] = W * c + wz[i] * n; wz[i] = wz[i] * c - W * n; return; } }
   // two balls: along the line between their middles, with a bit of grip where they touch
   knock(i, j) {
     const { x, z, vx, vz, wx, wy, wz } = this; let nx = x[j] - x[i], nz = z[j] - z[i]; const l = Math.hypot(nx, nz) || 1; nx /= l; nz /= l; const w = (vx[i] - vx[j]) * nx + (vz[i] - vz[j]) * nz, im = 1 / MS[i] + 1 / MS[j]; if (this.shot && !this.shot.first && (i === WHITE || j === WHITE)) this.shot.first = kindOf(i === WHITE ? j : i); if (w <= 0) return; if (w > 0.25 && this.crowd(i, j)) return;
