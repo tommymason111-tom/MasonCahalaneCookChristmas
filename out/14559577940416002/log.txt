@@ -1,0 +1,6 @@
+QT 27s tall things 280 run and jumped at 1923 times {"club":133,"home":18,"garden":7,"house":122}
+QT 27s tall worst {"side":0.128,"up":0.13,"at":["-5.0","3.3","0.00","0.17","-0.130"],"sat":["-248.37","78.42","0.44","0.00","at a club 1.10"]}
+QT 28s indoors: jumps 80 highest 0.53 pictures 3448 with your eyes through a ceiling or a lintel 0
+QT 28s roof worst {"side":0.045,"up":0.059,"at":["-8.6","-2.6","0.01","0.65","-0.059"],"sat":["-0.17","-0.01","0.50","0.65","indoors"]}
+QT 28s finished tall,roof
+QT 28s no errors
