@@ -1,0 +1,4 @@
+ui0-no 33s SAYS sharper: strips could not be checked
+ui0-no 35s in sandybayroam
+ui0-no 58s roam:pop:toast:ask:hint 
+ui0-no 59s   390x844 hud-pause hud-toast xpop stick btn-eat btn-sprint btn-zoom btn-sit btn-grab btn-jump hint ask-yes ask-no
