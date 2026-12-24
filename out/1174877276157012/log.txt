@@ -1,0 +1,6 @@
+h3 15s console sharper: strips could not be checked
+h3 61s 
+OK  the bath's shower flow | lit tap true held true press on true 1.00 off true | moved 1.00 hot  stays 1.00 | hand in it true | from back tap true true | told: Twist it, or just press
+OK  the bath's shower temp | lit tap true held true press on true 1.00 off true | moved 1.00 hot  stays 1.00 | hand in it true | from back tap true true | told: That's Teddy's ball: pick it up and throw it for him!
+slowest picture 27.8 over 40 ms 0 of 1176
+h3 61s PROBLEMS 1 warning sharper: strips could not be checked
