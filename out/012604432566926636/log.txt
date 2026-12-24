@@ -1,0 +1,7 @@
+em 17s {"tag":"hangry sandybay","mode":"","dream":true,"car":"pc-car-3","shown":1,"whole":1,"frames":142,"batches":3,"geoms":370,"tex":240}
+em 32s {"tag":"fling sandybay","mode":"","dream":false,"car":"pc-car-3","shown":1,"whole":1,"frames":209,"batches":3,"geoms":269,"tex":181,"changed":true}
+em 46s {"tag":"hangry tewkes","mode":"","dream":false,"car":"pc-car-1","shown":1,"whole":1,"frames":216,"batches":3,"geoms":398,"tex":229,"changed":true}
+em 59s {"tag":"roam sandybay","mode":"","dream":false,"car":"pc-car-3","shown":1,"whole":1,"frames":210,"batches":3,"geoms":370,"tex":219,"changed":true}
+em 71s {"tag":"fling tewkes","mode":"","dream":false,"car":"pc-car-1","shown":1,"whole":1,"frames":209,"batches":3,"geoms":366,"tex":185,"changed":true}
+em 84s {"tag":"roam sandybay again","mode":"","dream":false,"car":"pc-car-3","shown":1,"whole":1,"frames":210,"batches":3,"geoms":370,"tex":219,"changed":true}
+em 84s PROBLEMS 1 warning sharper: strips could not be checked
