@@ -169,7 +169,7 @@ export function paperChain(k, a, b, { sag = 0.35, cols = [0xd32f2f, 0x2e7d32, 0x
 // windscreen, wheels with hubcaps, lights and number plates. Its length runs along its local z; ry turns it.
 // (the ones the neighbours really have are remade: tools/things/parked.py, model: which. The old shape's drawn only if they haven't come)
 export function car(k, x, z, ry, col, { kind = 'hatch', frost = true, model = null } = {}) {
-  const c = Math.cos(ry), s = Math.sin(ry), real = model && stand(k, model, x, 0, z, ry + Math.PI, { out: true, paint: col }), n0 = k.parts.length;
+  const c = Math.cos(ry), s = Math.sin(ry), moves = {}, real = model && stand(k, model, x, 0, z, ry + Math.PI, { out: true, paint: col, alone: true, moves }), n0 = k.parts.length;
   const P = (g, cl, lx, y, lz, rx = 0, rz = 0) => { g.rotateZ(rz); g.rotateX(rx); g.rotateY(ry); k.parts.push(part(g, cl, [x + lx * c + lz * s, y, z - lx * s + lz * c])); };
   const taper = (w, h, d, tw, td, shift = 0) => { const g = new THREE.BoxGeometry(w, h, d, 1, 1, 1), p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > 0) { p.setX(i, p.getX(i) * tw); p.setZ(i, p.getZ(i) * td + shift); } g.computeVertexNormals(); return g; };
   const L = kind === 'hatch' ? 3.95 : 4.6, W = 1.74, GL = 0x26303a, FR = 0xdfe8f0, dark = shade(col, 0.75);
@@ -185,7 +185,7 @@ export function car(k, x, z, ry, col, { kind = 'hatch', frost = true, model = nu
   for (const sx of [-1, 1]) { P(new THREE.BoxGeometry(0.34, 0.1, 0.04), 0xfff6d8, sx * 0.6, 0.62, -L / 2 + 0.01); P(new THREE.BoxGeometry(0.34, 0.1, 0.04), 0xc62828, sx * 0.6, 0.64, L / 2 - 0.01); P(new THREE.BoxGeometry(0.06, 0.05, 0.14), dark, sx * (W / 2 - 0.02), 0.95, cabZ - cabL / 2 + 0.25); }
   P(new THREE.BoxGeometry(0.52, 0.11, 0.02), 0xf4f4f0, 0, 0.42, -L / 2 - 0.02); P(new THREE.BoxGeometry(0.52, 0.11, 0.02), 0xf7d117, 0, 0.45, L / 2 + 0.02);   // plates
   P(new THREE.BoxGeometry(0.02, 0.03, 1.2), dark, W / 2 - 0.0, 0.7, 0.1); P(new THREE.BoxGeometry(0.02, 0.03, 1.2), dark, -W / 2 + 0.0, 0.7, 0.1);   // door lines
-  if (real) for (const g of k.parts.splice(n0)) g.dispose();
+  if (real) { for (const g of k.parts.splice(n0)) g.dispose(); (k.parked || (k.parked = [])).push({ id: model, x, z, y: 0, s: -s, c: -c, k: 1, col: new THREE.Color(col).toArray(), moves }); }      // (with windows you can see through, when you're near: seein.js)
   const l = real ? sizeOf(model)[2] / (k.sc || 1) : L, hx = Math.abs(c) * W / 2 + Math.abs(s) * l / 2, hz = Math.abs(s) * W / 2 + Math.abs(c) * l / 2;
   k.blockers.push({ x0: x - hx, x1: x + hx, z0: z - hz, z1: z + hz, y1: 1.35 });
   k.colliders.push({ min: new THREE.Vector3(x - hx * 0.9, 0, z - hz * 0.9), max: new THREE.Vector3(x + hx * 0.9, 0.85, z + hz * 0.9) });
