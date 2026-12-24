@@ -1,0 +1,3 @@
+ui2-insets 32s in sandybayroam
+ui2-insets 36s SAYS sharper: strips could not be checked
+ui2-insets 37s SAYS sharper: strips could not be checked
