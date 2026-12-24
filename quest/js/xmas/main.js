@@ -63,6 +63,7 @@ import { Solid } from './solid.js';      // (is there anything in the way of you
 import { Reach } from './reach.js';      // (the headset: what each hand's pointing at or touching, lit up; doors by their handles)
 import { HouseUi } from './vrhouse.js';      // (the headset's cards inside a house: paused, the board at the end, over Nan's head, on your wrist)
 import { Waiting, standAt } from './vrwait.js';      // (the headset: Nan's hallway round you while a house is got ready)
+import { swing } from './swing.js';
 import * as line from '../line.js';      // (what's fetched first, and what waits)
 import * as piccache from '../piccache.js';      // (FASTER LOADING: the slow-to-paint pictures (floors, the family photos) kept on the device)
 
@@ -429,7 +430,7 @@ function bite(it, hand) {
   if (it.bitesLeft <= 0) {
     later(() => sfx('gulp', null, 1), 220);
     for (const h of player.hands) if (h.held === it) h.held = null; if (player.flatHolder && player.flatHolder.held === it) player.flatHolder.held = null;
-    items.remove(it); items.queueRespawn(it.type); if (extras) extras.ate(it.def, it); if (tipsy) tipsy.drink(it.def);
+    items.remove(it); if (!it.tiny) items.queueRespawn(it.type); if (extras) extras.ate(it.def, it); if (tipsy) tipsy.drink(it.def);
   } else it.obj.scale.setScalar(0.55 + 0.45 * it.eatFraction);
 }
 // a cracker: pull it (EAT with it in your hand, or bring it to your mouth in VR): BANG, a hat, a joke
@@ -468,9 +469,9 @@ function hits() {
 // VR: swinging a hand into someone
 function slaps() {
   for (const h of player.hands) {
-    if (!h.tracked || h.held || h.heldPart || h.speed < 1.4) continue;
+    const sw = swing(h, player.rig, G.time); if (!h.tracked || h.held || h.heldPart || sw.speed < 1.4) continue;      // (your own swing, not your walking: swing.js)
     for (const c of everyone()) { if (mode && mode.noGrab && mode.noGrab(c)) continue; const part = c.partAt(h.pos, 0.09); if (!part) continue;      // (Nan's Hangry: no slapping Nan)
-      const res = c.slap(part, h.pos, h.vel); if (res) { const hw = hitWord(res === 'ko' ? 'heavy' : h.speed > 2.5 ? 'medium' : 'light', 'hand'); sfx(hw.sfx, h.pos, hw.vol); showHit(words, hw, h.pos.clone().add({ x: 0, y: 0.25, z: 0 }), c.id); h.pulse(1, 80); }
+      const res = c.slap(part, h.pos, sw.vel); if (res) { const hw = hitWord(res === 'ko' ? 'heavy' : sw.speed > 2.5 ? 'medium' : 'light', 'hand'); sfx(hw.sfx, h.pos, hw.vol); showHit(words, hw, h.pos.clone().add({ x: 0, y: 0.25, z: 0 }), c.id); h.pulse(1, 80); }
       break; }
   }
 }
@@ -482,7 +483,8 @@ const touch = useTouch({
   onMove: (x, z) => { if (player.flatMode) { player.flatMove.x = x; player.flatMove.z = z; } },
   onLook: (dx, dy) => { if (!player.flatMode || G.over) return; if (loose && loose.looking) { loose.turn(dx, dy); return; }      // (looking at a picture: drag turns it)
     const k = 1 / zoom.k; player.flatYaw -= dx * k; player.flatPitch = THREE.MathUtils.clamp(player.flatPitch - dy * k, -1.35, 1.35); },      // (zoomed in: finer looking)
-  onEat: () => { if (dream && dream.button('eat')) return; if (driving && driving.driving) { driving.horn(); return; } const h = player.flatHolder?.held; if (tubs && !(h && mode && mode.canGive && mode.canGive(h)) && tubs.act()) return; if (!h) return; if (mode && mode.give && mode.give(h) || npc && npc.give(h)) return; if (mode && mode.noEat) { touch.hint('No eating! Give it to Nan'); return; }      // (Nan's Hangry: it's all for Nan)
+  onEat: () => { if (dream && dream.button('eat')) return; if (driving && driving.driving) { driving.horn(); return; } if (loose && loose.held && loose.held.use) { loose.held.use.go(null); return; }      // (a thing that does something: Lisa's scanner. extras/held.js)
+    const h = player.flatHolder?.held; if (tubs && !(h && mode && mode.canGive && mode.canGive(h)) && tubs.act()) return; if (!h) return; if (mode && mode.give && mode.give(h) || npc && npc.give(h)) return; if (mode && mode.noEat) { touch.hint('No eating! Give it to Nan'); return; }      // (Nan's Hangry: it's all for Nan)
     if (h.def.cracker) { pullCracker(h); return; } player.flatEat(); },      // (Feed Nan: GIVE, by Nan)
   onTurbo: () => { if (driving && driving.driving && !player.menuLock) driving.turbo.next(); },
   onThrow: () => { if (dream && dream.button('grab')) return; if (driving && driving.driving) return; if (SEL.mode === 'fling' && !player.flatHolder?.held) { mode && mode.onGrabButton(); return; } grabOrThrow(); },
@@ -501,8 +503,9 @@ const touch = useTouch({
     if (bar && bar.tap(raycaster.ray)) return;
     if (dream && SEL.mode === 'roam' && dream.tap(raycaster.ray)) return;
     if (driving && driving.driving) { driving.nav.tap(raycaster.ray) || driving.turbo.tap(raycaster.ray); return; }      // (sat in a car: its sat nav)
-    if (extras && extras.tap(raycaster.ray)) return; const ray = raycaster.ray, reach = 3; if (tubs && tubs.tap(ray)) return;      // (the tub in your hand, or an open one: choctub.js)
+    if (extras && extras.tap(raycaster.ray)) return; if (tiny()) return; const ray = raycaster.ray, reach = 3; if (tubs && tubs.tap(ray)) return;      // (the tub in your hand, or an open one: choctub.js)
     if (mode && mode.onTapRay && mode.onTapRay(ray)) return;      // (Nan's Hangry, lending someone a hand: favours.js)
+    if (loose && loose.held && loose.held.use && loose.held.use.go(ray)) return;      // (something in your hand that you point and press. false: this tap's not for it, a door say)
     let best = null, bd = Infinity;
     for (const it of items.items) { if (it.heldBy || it.dead) continue;
       const along = _a.subVectors(it.pos, ray.origin).dot(ray.direction);
@@ -551,29 +554,31 @@ function updateZoom(dt) {
 }
 // ---------------- sitting down: any free seat near you (SIT on a screen, A / X in VR); moving stands you up ----------------
 function nearSeat() {
-  let best = null, bd = 1.25;
+  if (player.scale < 0.5) return null; let best = null, bd = 1.25;
   for (const s of room.park && room.park.club && room.park.club.near ? room.park.seats() : SEATS) { const d = Math.hypot(s.x - player.head.x, s.z - player.head.z); if (d < bd && Math.abs((room.floorAt ? room.floorAt(s.x, s.z) || 0 : 0) - (player.floorY || 0)) < 0.4 && !seats.taken(s, 'me')) { bd = d; best = s; } }
   return best;
 }
 function lifeSeat(s) { const ls = game.life && game.life.seats; return ls ? ls.find(o => Math.hypot(o.x - s.x, o.z - s.z) < 0.15) : null; }
+const tiny = () => player.scale < 0.5 && (touch.hint('You\'re far too small for that!'), true);      // (extras/mincepie.js)
 function toggleSit() {
   if (G.over || SEL.mode === 'fling') return; if (dream && SEL.mode === 'roam' && dream.button('sit')) return; if (extras && !(driving && driving.driving) && !player.seated && extras.sit()) return;
   if (driving && driving.driving) { driving.getOut(); return; }
   { const c = driving && canDrive() === true && driving.by(renderer.xr.isPresenting ? 1.6 : undefined); if (c && !player.seated) { driving.getIn(c); return; } }
-  if (player.seated) { player.standUp(); return; }
+  if (player.seated) { player.standUp(); return; } if (tiny()) return;
   const s = nearSeat(); if (!s) { touch.hint('No free seat here'); return; }
   seats.claim(s, 'me'); const ls = lifeSeat(s); if (ls && !ls.who) ls.who = 'me';
   player.sitAt(s); sfx('thud', null, 0.3);
 }
 player.onStand = (s) => { seats.release('me'); const ls = lifeSeat(s); if (ls && ls.who === 'me') ls.who = null; };
-player.onSitButton = () => toggleSit(); player.onJumpButton = () => { if (driving && driving.cars.some(c => c.sign.visible)) toggleSit(); else jump(); };      // (stood by a car in the headset, its sign says A or X: so A gets you in as well, not a hop on the spot)
+player.onSitButton = () => toggleSit(); player.onJumpButton = () => { if ((driving && driving.cars.some(c => c.sign.visible)) || (dream && dream.steal && dream.steal.locked())) toggleSit(); else jump(); };      // (stood by a car in the headset, its sign says A or X: so A gets you in as well, not a hop on the spot)
 // JUMP: a hop. Sat down, it gets you up
 function jump() { if (G.over || player.drive) return; if (player.seat) { toggleSit(); return; } if (player.jump()) sfx(SEL.mode === 'fling' ? 'boing' : 'whoosh', null, SEL.mode === 'fling' ? 0.4 : 0.22); }
 // the family's cars (Free Roam: in Nan's Hangry there's no time for a drive)
 const canDrive = () => SEL.mode !== 'roam' ? 'Not now: Nan\'s hungry!' : (carrier && carrier.who) || (mode && mode.busy) ? 'Hands full!' : true;
 await step(); let driving = null; if (room.cars && room.cars.length) try { driving = new Driving(game, { allowed: canDrive, hint: (t) => touch.hint(t), fade: (fn) => APP.comfort.blink(fn), empty: () => { if (loose && loose.held) loose.drop(); player.flatDrop && player.flatDrop(); }, shake: (on) => { for (const e of room.loose || []) if (e.mesh && !e.held && on(e.mesh.position)) loose && loose.wake && loose.wake(e); } }); } catch (e) { console.warn('cars', e); }
 // (a secret, at Sandy Bay: dream/dream.js)
-let farCopies = null; let dream = null; const wakeDream = () => { if (dream || W.dead || SEL.place !== 'sandybay' || SEL.mode === 'fling' || !driving || !room.park) return; import('./dream/dream.js').then(m => m.Dream.open(game, { driving, zoom, camera, renderer, hud, app: APP, touch, carols, loose, hint: (t) => touch.hint(t), hold: (on) => hold(on), restart: () => replay(), xr: () => renderer.xr.isPresenting })).then(d => { if (W.dead) return d.dispose(); dream = game.dream = d; player.claim = (h, k) => SEL.mode === 'roam' && d.press(h, k); }).catch(e => console.warn('dream', e)); };
+let farCopies = null; let dream = null; player.claim = (h, k) => !!(dream && SEL.mode === 'roam' && dream.press(h, k));      // (here before any of the surprises put themselves in front of it, whichever of them's in first)
+const wakeDream = () => { if (dream || W.dead || SEL.place !== 'sandybay' || SEL.mode === 'fling' || !driving || !room.park) return; import('./dream/dream.js').then(m => m.Dream.open(game, { driving, zoom, camera, renderer, hud, app: APP, touch, carols, loose, hint: (t) => touch.hint(t), hold: (on) => hold(on), restart: () => replay(), xr: () => renderer.xr.isPresenting })).then(d => { if (W.dead) return d.dispose(); dream = game.dream = d; }).catch(e => console.warn('dream', e)); };
 let extras = null; const wakeExtras = () => { if (extras || W.dead) return; import('./extras/extras.js').then(m => { if (W.dead || extras) return; extras = game.extras = new m.Extras(game, { driving, camera, renderer, hud, app: APP, touch, carols, loose, zoom }); return extras.load(); }).catch(e => console.warn('extras', e)); };      // (little things to find, fetched once you're in: extras/extras.js)
 // a closed door (the fridge's, a shed's, a cupboard's) between you and something: you can't reach it till you open it
 const _dr = new THREE.Ray();
@@ -624,6 +629,7 @@ function inReach() {
 }
 // what GRAB would take: whoever you're looking at, close (they're picked up like in Fling), or else food or a loose prop in reach
 function aimTarget() {
+  if (player.scale < 0.5) return null;      // (the size of a toy: extras/mincepie.js)
   if (carrier && !carrier.who) { let best = null, bd = 2.1; camera.getWorldPosition(_a); camera.getWorldDirection(_b);
     for (const c of everyone()) { if (c.down || c.seated && c === null || (mode && mode.noGrab && mode.noGrab(c))) continue; for (const pt of c.rag.list) { const p = pt.body.position; const vx = p.x - _a.x, vy = p.y - _a.y, vz = p.z - _a.z, along = vx * _b.x + vy * _b.y + vz * _b.z;
       if (along <= 0 || along > bd) continue; const dx = vx - _b.x * along, dy = vy - _b.y * along, dz = vz - _b.z * along; if (dx * dx + dy * dy + dz * dz < (pt.radius + 0.14) ** 2 && !lineBlocked(_a, _p0.set(p.x, p.y, p.z))) { bd = along; best = { c }; } } }
@@ -631,7 +637,7 @@ function aimTarget() {
   return inReach();
 }
 function grabOrThrow() {
-  if (G.over) return;
+  if (G.over || tiny()) return;
   if (mode && mode.onThrow && mode.onThrow()) return;      // (the mop's a scrub, the phone's a snap: favours.js)
   if (teddy && teddy.play.holding) { teddy.play.grab(camera); return; }      // (Teddy's in your arms: he's put down, on his feet)
   if (carrier && carrier.who) { camera.getWorldDirection(_b); _b.y = 0; _b.normalize(); const v = 3 + Math.min(5, runSpeed) * 1.1; const c = carrier.launch(_b.x, _b.z, v, 3.2);
@@ -653,9 +659,9 @@ function updateTouchUI() {
     const lh = loose && loose.held, pic = !!(lh && loose.isPicture(lh)), ted = !!(teddy && teddy.play.holding), holding = !!(held || lh || ted || (carrier && carrier.who)), B = document.body.classList;
     // the one GRAB button: dimmed until you're aiming at someone (or something) in reach; THROW while you're holding anything
     if (!B.contains('ui-grabmode')) B.add('ui-grabmode');
-    touch.setGrab(holding ? (ted ? 'PUT DOWN' : lh && lh.keepsake ? 'PLACE' : 'THROW') : 'GRAB', false); const gb = document.getElementById('btn-grab'), off = !holding && !aimTarget() && !(teddy && teddy.play.aimed(camera)); if (gb && gb.classList.contains('off') !== off) gb.classList.toggle('off', off);
+    touch.setGrab(holding ? (ted ? 'PUT DOWN' : lh && lh.keepsake ? 'PLACE' : lh && lh.scrub && lh.scrub(true) ? 'SCRUB' : 'THROW') : 'GRAB', false); const gb = document.getElementById('btn-grab'), off = !holding && !aimTarget() && !(teddy && teddy.play.aimed(camera)); if (gb && gb.classList.contains('off') !== off) gb.classList.toggle('off', off);
     touch.setZoomLabel(pic ? '🖼️ LOOK' : '🔍 ZOOM', pic ? '🖼️ LOWER' : '🔍 ZOOMED', pic ? !!loose.looking : zoom.goal > 1.05);
-    if (lh) { document.getElementById('btn-throw')?.classList.remove('off'); if (!B.contains('ui-noeat')) B.add('ui-noeat'); if (B.contains('ui-nothrow')) B.remove('ui-nothrow'); touch.setSit(!!nearSeat(), player.seated); return; }
+    if (lh) { document.getElementById('btn-throw')?.classList.remove('off'); const w = lh.use && lh.use.word; if (w) { if (eat.textContent !== w || eat.classList.contains('off')) touch.setEatLabel(w, true); } if (B.contains('ui-noeat') !== !w) B.toggle('ui-noeat', !w); if (B.contains('ui-nothrow')) B.remove('ui-nothrow'); touch.setSit(!!nearSeat(), player.seated); return; }
   }
   if (SEL.mode !== 'fling') { const c = driving && !player.seated && canDrive() === true && driving.by(), s = !!nearSeat(), w = (!c && !player.seated && extras && extras.word) || (!c && !s && dream && dream.steal && dream.steal.word); touch.setSit(!!c || s || !!w, player.seated, c ? c.C.word || 'DRIVE' : w || ''); }      // (w: the dream)
   const give = held && (mode && mode.canGive && mode.canGive(held) || npc && npc.canGive(held));
@@ -886,11 +892,11 @@ function windTick(dt) {
   _tn.k = nk; updateWind(dt, { draught, nudge: tr ? _tn : null });
 }
 function frame(simDt) {
-  const dt = (simDt ?? Math.min(clock.getDelta(), 0.05)) * (window.__timeScale || 1) * (dream ? dream.slow : 1);      // (developer mode's slow motion; the dream's)
+  const dt0 = (simDt ?? Math.min(clock.getDelta(), 0.05)) * (window.__timeScale || 1) * (dream ? dream.slow : 1), pace = extras ? extras.pace : 1, dt = pace === 1 ? dt0 : Math.min(0.06, dt0 * pace);      // (developer mode's slow motion; the dream's. pace: a sugar rush, everything going faster but the clock on it, and you in a headset: extras/sugar.js)
   carols.update();
   const xr = renderer.xr.isPresenting;
   if (xr && vrFirst) { vrFirst = false; PM('vr-frame'); }
-  if (xr) comfortTick(simDt == null ? Math.min(0.05, dt) : dt);
+  if (xr) comfortTick(simDt == null ? Math.min(0.05, dt0) : dt0);
   if (xr && W.place) W.place();      // (just come in: stood on the start spot, facing the right way)
   else if (opening && !(paused || held) && !waiting()) openTick();
   look.setEnabled(quality.postOn());
@@ -909,7 +915,7 @@ function frame(simDt) {
     look.render(scene, menuCam); return;
   }
   if (player.flatMode) updateZoom(dt);
-  player.update(dt, G.time); if (driving) driving.update(dt); if (dream && SEL.mode === 'roam') dream.update(dt); player.updateFace(dt);
+  player.update(xr ? dt0 : dt, G.time); if (driving) driving.update(dt); if (dream && SEL.mode === 'roam') dream.update(dt); player.updateFace(dt);
   if (!(mode && mode.noEat)) for (const h of player.flatMode ? [player.flatHolder] : player.hands) { const it = h && h.held; if (!it || it.dead) continue; if (mouthGap(it) < TUNING.mouthRadius) bite(it, h); }
   if (!room.floorSeen && XM.allIn) room.floorSeen = solid.tick(xr ? 0.7 : 2);      // (sorting the house's shapes, for reaching: solid.js)
   rescueFood(game, dt);      // (anything that's ended up where you can't get to it goes back on a proper spot)
@@ -946,7 +952,7 @@ function frame(simDt) {
   placeTags();
   asideTick(renderer, xr); crumbs.update(dt); words.update(dt); tint.update(dt);
   room.update && room.update(dt);
-  windTick(dt); if (extras) extras.update(dt); if (tipsy) tipsy.update(dt);
+  windTick(dt); if (extras) extras.update(dt0); if (tipsy) tipsy.update(dt);
   if (details) details.update(dt);
   if (detKnown) stageDetails();
   items.keepUp(); if (loose) loose.keepUp();      // (last of all: nothing's left in the floor)
@@ -1053,7 +1059,7 @@ const bringing = (async () => {
   if (W.dead) return;
   PM('details');
   detKnown = new Set(scene.children);
-  try { details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); }      // (then built a few milliseconds a frame: details.update)
+  try { details = game.details = initDetails(game); XM.details = details; } catch (e) { console.warn('details', e); }      // (then built a few milliseconds a frame: details.update)
   PM('all-in'); XM.allIn = true; if (!waiting()) allDown(); wakeDream(); setTimeout(wakeExtras, 2500); blackbox.step('playing');
   // (still on the menu, on a headset: the little details are got on with too, so there's none of that left to do once you're in)
   // (and on a headset's ready screen)
@@ -1085,7 +1091,7 @@ function takeMeBack() {
 // (the headset's own "recentre" button moved the middle of your room: you stay just where you were in the house)
 function recentred() { if (driving && driving.driving) { driving.place(true, true); return; } if (!W.place && W.stood) { const at = { x: player.head.x, z: player.head.z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }; W.place = () => { W.place = null; putAt(at); }; } }
 // (sat or stood, changed in the menu, or someone else has the headset on: measured again)
-function heightAgain() { if (!renderer.xr.isPresenting) return; APP.comfort.blink(() => { const was = APP.comfort.lift; player.rig.position.y += APP.comfort.measure(renderer.xr.getCamera().position.y) - was; player.resetHandHistory(); }); }
+function heightAgain() { if (!renderer.xr.isPresenting) return; APP.comfort.blink(() => { const was = APP.comfort.lift; player.rig.position.y += (APP.comfort.measure(renderer.xr.getCamera().position.y) - was) * player.scale; player.resetHandHistory(); }); }
 function comfortTick(dt) { const C = APP.comfort; C.update(dt); if (!paused && !held && !W.place && C.stood(renderer.xr.getCamera().position.y, dt)) heightAgain(); }
 function outOfVR() { if (extras) extras.clear(); if (tipsy) tipsy.clear(); const car = driving && driving.driving ? driving.quit() : null; hud.vr = game.vr = null; if (APP.ui) APP.ui.hideAll(); player.rig.position.y -= APP.comfort.lift; APP.comfort.lift = 0; APP.comfort.takeOff(); if (W.stood && !W.place) been = car || { x: player.head.x, z: player.head.z, yaw: Math.atan2(-player.fwd.x, -player.fwd.z) }; hold(false); }
 // the headset's come off for a moment (or its own menu's up): everything stops just as it is, and carries on when it's back

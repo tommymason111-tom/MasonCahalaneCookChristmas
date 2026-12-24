@@ -1,6 +1,6 @@
 // A little music box in the corner: public-domain carols played note by note on a synthesised bell (nothing recorded,
 // no audio files). Quiet, through the game's music bus, and switched off in the pause menu.
-import { audioCtx, musicBus } from '../audio.js';
+import { audioCtx, musicBus, rush } from '../audio.js';
 
 // [midi note, beats] (0 = a rest)
 const TUNES = {
@@ -25,14 +25,14 @@ export class Carols {
     const mb = musicBus(), out = mb && mb.out; if (!out) return;
     if (ctx.currentTime < quiet) return; if (this.next < ctx.currentTime) this.next = ctx.currentTime + 0.1;
     while (this.next < ctx.currentTime + 0.6) {
-      const tune = TUNES[ORDER[this.ti]], [m, beats] = tune.n[this.ni], dur = beats * 60 / tune.bpm;
+      const tune = TUNES[ORDER[this.ti]], [m, beats] = tune.n[this.ni], dur = beats * 60 / (tune.bpm * rush.beat);
       if (m) this.bell(ctx, out, m, this.next, dur);
       this.next += dur; this.ni++;
       if (this.ni >= tune.n.length) { this.ni = 0; this.ti = (this.ti + 1) % ORDER.length; this.next += 1.5; }
     }
   }
   bell(ctx, out, midi, t, dur) {
-    const f = 440 * Math.pow(2, (midi - 69) / 12), g = ctx.createGain(); g.connect(out);
+    const f = 440 * Math.pow(2, (midi - 69) / 12) * (1 + (rush.beat - 1) * 0.5), g = ctx.createGain(); g.connect(out);
     g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(this.vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + Math.max(0.5, dur * 1.6));
     for (const [mul, a, type] of [[1, 1, 'sine'], [2, 0.35, 'sine'], [3.01, 0.12, 'triangle'], [0.5, 0.25, 'sine']]) {      // (a music box: a bright bell with a soft low note under it)
       const o = ctx.createOscillator(), og = ctx.createGain(); o.type = type; o.frequency.value = f * mul; og.gain.value = a; o.connect(og).connect(g); o.start(t); o.stop(t + Math.max(0.6, dur * 1.7)); }
