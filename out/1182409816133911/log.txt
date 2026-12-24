@@ -1,0 +1,19 @@
+vg 9s up {"near":true,"state":"here","ms":872,"meshes":49,"at":[9,0],"y":1.57}
+vg 11s console sharper: strips could not be checked
+vg 16s start {"k":0,"lv":0}
+vg 16s cola button 🥤 POUR COLA
+vg 16s cola got Glass of cola booze false
+vg 16s cola drunk {"k":0,"lv":0}
+vg 16s vodka button 🥃 POUR VODKA
+vg 16s vodka got Vodka booze true
+vg 16s vodka drunk {"k":0.016848206581221846,"lv":1}
+vg 16s vodka button 🥃 POUR VODKA
+vg 16s vodka got Vodka booze true
+vg 16s vodka drunk {"k":0.13137927885942718,"lv":2}
+vg 16s rum button 🥃 POUR WHITE RUM
+vg 16s rum got White rum booze true
+vg 16s people Cyril@6.5,-5.9 Olive@9.9,3.6 Marge@10.5,4.8
+vg 16s offer to Cyril DRINK IT
+vg 16s given: held bar_w41 done 1
+vg 16s PROBLEMS 2 warning sharper: strips could not be checked
+   not given
