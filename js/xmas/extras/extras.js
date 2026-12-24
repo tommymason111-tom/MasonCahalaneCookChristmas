@@ -18,13 +18,16 @@
 //                         for as long as the thing's on; over 600 seconds, none)
 //   E.near(x, z, r)       are you within r of there?
 //   E.away                going somewhere else altogether, and home again: away.js (Away.of(E))
+//   E.pace                how fast everything goes (1; a sugar rush: 1.6. The clocks here don't change with it)
+//   Getting in a car stops whatever's going on (off), unless it was started with drive: true; the secret mode stops everything (off, then reset). Both just before they happen.
+//   sfx: the sound it comes up with. card()  a menu's come up in the headset (Y): for the one that's changed your size
 import * as THREE from 'three';
 import { Popup } from './popup.js';
 const WHICH = ['sugar', 'mincepie', 'party', 'globe', 'wardrobe', 'telly', 'cheats', 'scanner', 'wrap', 'shiny', 'suitcase', 'selfie', 'dig', 'statues', 'scooter', 'plug', 'stars'];
 
 export class Extras {
   static async open(g, o) { const E = new Extras(g, o); await E.load(); return E; }
-  constructor(g, o) { this.g = g; this.o = o; this.all = []; this.by = {}; this.on = new Map(); this.dead = false; this.pop = new Popup(this); g.player.mine = this.mine = (h, k) => this.press(h, k); }
+  constructor(g, o) { this.g = g; this.o = o; this.all = []; this.by = {}; this.on = new Map(); this.dead = false; this.pace = 1; this.pop = new Popup(this); g.player.mine = this.mine = (h, k) => this.press(h, k); }
   async load() {
     if (this.o.app && this.o.app.ui) try { await this.ready(this.pop.make()); } catch (e) { console.warn('extras pop-up', e); }      // (the headset's card: made and sent to the chip now, not the moment it's wanted)
     for (const n of WHICH) { if (this.dead) return; try { const m = await import(`./${n}.js`); if (this.dead) return; if (!m.default) continue; const it = new m.default(this); it.id = n; if (it.load) await it.load(); if (this.dead) { it.dispose && it.dispose(); return; } this.all.push(it); this.by[n] = it; } catch (e) { console.warn('extras ' + n, e); }
@@ -35,17 +38,23 @@ export class Extras {
   // a pop-up: the same words on a screen and in the headset
   tell(icon, title, line = '', secs = 4) { this.pop.tell(icon, title, line, secs); }
   run(it, secs, say = {}) {
-    const was = this.on.get(it); if (was) { was.t = Math.max(was.t, secs); was.all = was.t; was.told = false; if (it.fading) it.fading(1); } else { if (say.kind) for (const [o, s] of this.on) if (s.kind === say.kind) this.stop(o); this.on.set(it, { t: secs, all: secs, fade: say.fade || 5, kind: say.kind, over: say.over, icon: say.icon, told: false }); }
-    if (say.title) this.pop.tell(say.icon || '✨', say.title, say.line, say.secs, it); }
+    const was = this.on.get(it); if (was) { was.t = Math.max(was.t, secs); was.all = was.t; was.told = false; if (it.fading) it.fading(1); } else { if (say.kind) for (const [o, s] of this.on) if (s.kind === say.kind) this.stop(o); this.on.set(it, { t: secs, all: secs, fade: say.fade || 5, kind: say.kind, over: say.over, icon: say.icon, drive: !!say.drive, told: false }); }
+    if (say.title) this.pop.tell(say.icon || '✨', say.title, say.line, say.secs, it, say.sfx); }
   left(it) { const s = this.on.get(it); return s ? s.t : 0; }
   stop(it) { if (!this.on.delete(it)) return; try { it.off && it.off(); } catch (e) { console.warn('extras ' + it.id, e); } }
   update(dt) {
     if (this.away) this.away.update(dt);
     const d = this.g.dream, away = !!(d && d.phase !== 'off'); if (away !== this.away) { this.away = away; if (away) this.clear(); }      // (the secret mode's starting: whatever's on is over, there and then)
+    this.guard();
     for (const [it, s] of this.on) { s.t -= dt; if (s.t <= 0) { this.stop(it); continue; } if (s.t < s.fade) { if (!s.told) { s.told = true; if (s.over) this.pop.tell(s.icon || '⏳', s.over, '', 2.5, it); } if (it.fading) it.fading(s.t / s.fade); } }
     for (const it of this.all) if (it.update) try { it.update(dt); } catch (e) { if (!it.bad) { it.bad = true; console.warn('extras ' + it.id, e); } }
     this.pop.update(this.on); }
   ate(def, item) { for (const it of this.all) if (it.ate) it.ate(def, item); }
+  card() { for (const it of this.all) if (it.card) try { it.card(); } catch (e) { console.warn('extras ' + it.id, e); } }
+  // (the secret mode's about to start, or you're getting in a car: put back FIRST, so neither ever starts with you tiny, or on a beach)
+  guard() {
+    const d = this.g.dream, D = this.o.driving, E = this; if (d && this.dreams !== d) { this.dreams = d; const go = d.start; d.start = function (...a) { if (!E.dead && this.phase !== 'on' && this.isReady) E.clear(); return go.apply(this, a); }; }
+    if (D && this.drives !== D) { this.drives = D; const go = D.getIn; D.getIn = function (...a) { if (!E.dead) for (const [it, s] of [...E.on]) if (!s.drive) E.stop(it); return go.apply(this, a); }; } }
   press(h, k) { for (const it of this.all) if (it.press && it.press(h, k)) return true; return false; }
   tap(ray) { for (const it of this.all) if (it.tap && it.tap(ray)) return true; return false; }
   get word() { for (const it of this.all) if (it.word) return it.word; return null; }

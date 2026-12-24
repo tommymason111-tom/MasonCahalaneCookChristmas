@@ -51,10 +51,10 @@ export class Popup {
   constructor(E) { this.E = E; this.vr = null; this.now = null; this.next = []; this.t = 0; this.last = performance.now(); this.dials = []; this.shut = 0; this.n = 0; this.k = 0; letters(); }
   // ---------------- what's asked for ----------------
   // (one at a time: a new one waits for the one that's up to have been read, but not for long)
-  tell(icon, title, line = '', secs = 4, who = null) {
+  tell(icon, title, line = '', secs = 4, who = null, snd = 'notify') {
     title = String(title); line = String(line || ''); const N = this.now; if (N && N.title === title && N.line === line) { this.t = 0; N.secs = Math.max(N.secs, secs); N.who = who || N.who; return; }
-    const T = { icon, title, line, secs: clamp(secs, 2, 8), who }; if (N && this.t < 1.4) { this.next.push(T); if (this.next.length > 2) this.next.shift(); return; } this.show(T); }
-  show(T) { this.now = T; this.t = 0; const vr = this.E.o.hud.vr; sfx(T.quiet ? 'ting' : 'notify', null, 0.55); if (vr) this.print(T, vr); else this.page(T); }
+    const T = { icon, title, line, secs: clamp(secs, 2, 8), who, snd }; if (N && this.t < 1.4) { this.next.push(T); if (this.next.length > 2) this.next.shift(); return; } this.show(T); }
+  show(T) { this.now = T; this.t = 0; const vr = this.E.o.hud.vr; sfx(T.snd, null, 0.6); if (vr) this.print(T, vr); else this.page(T); }
   gone() { const N = this.now; this.now = null; if (this.box) this.box.classList.remove('on'); const T = this.next.shift(); if (T) this.show(T); return N; }
   clear() { this.next.length = 0; this.now = null; if (this.box) this.box.classList.remove('on'); for (const d of this.dials.splice(0)) this.off(d); if (this.G) { this.G.visible = false; for (const m of this.G.children) m.visible = false; } this.k = 0; }
   dispose() { this.clear(); const vr = this.vr; if (vr && vr.pop === this) vr.pop = null; this.vr = null; for (const e of [this.box, this.row, this.css]) if (e) e.remove(); this.box = this.row = null; if (this.G) { this.G.removeFromParent(); for (const m of this.G.children) { m.geometry.dispose(); const t = m.material.uniforms ? m.material.uniforms.map.value : m.material.map; t.dispose(); m.material.dispose(); } this.G = null; } }
@@ -93,5 +93,5 @@ export class Popup {
   fade(dt, on) { const G = this.G; if (!G) return; this.k = clamp(this.k + (this.now ? dt / 0.25 : -dt / 0.3), 0, 1); const k = ease(this.k), s = this.now && on.get(this.now.who); this.card.visible = this.big.visible = this.k > 0; this.card.material.opacity = k; const U = this.big.material.uniforms; U.uA.value = k; if (this.now) U.uK.value = s && s.all < LONG ? s.t / s.all : 1; const z = 0.96 + 0.04 * k; this.card.scale.setScalar(z);
     let i = 0; for (const d of this.dials) { const m = d.m; if (!m) continue; const x = REST - i++ * (DIAL + 0.014); d.x = d.x == null ? x : d.x + (x - d.x) * Math.min(1, dt * 8); d.a = Math.min(1, (d.a || 0) + dt / 0.3); m.position.set(d.x, 0, 0); m.visible = true; m.material.uniforms.uK.value = d.k; m.material.uniforms.uA.value = ease(d.a); m.scale.setScalar(DIAL * (d.end ? 1 + 0.07 * (0.5 - 0.5 * Math.cos(this.last * 0.009)) : 1)); } }
   // the last thing before the picture (vrhouse.js late): where the words go, m, and how big things look from there, s
-  at(m, s, open) { const G = this.G; if (!G) return; G.visible = this.here && !open; if (!G.visible) return; G.position.copy(m.position); G.quaternion.copy(m.quaternion); G.scale.setScalar(s); }
+  at(m, s, open) { if (open !== this.menu) { this.menu = open; if (open) this.E.card(); } const G = this.G; if (!G) return; G.visible = this.here && !open; if (!G.visible) return; G.position.copy(m.position); G.quaternion.copy(m.quaternion); G.scale.setScalar(s); }
 }
