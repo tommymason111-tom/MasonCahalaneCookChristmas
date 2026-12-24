@@ -17,8 +17,8 @@ import { fingerTip } from '../player.js';
 
 const KEY = 'xm_wheel', LOCK = 2.0, RATIO = 2.6, NEAR = 0.095, FAR = 0.25, clamp = THREE.MathUtils.clamp, turnTo = (a) => Math.atan2(Math.sin(a), Math.cos(a));      // (LOCK: as far as it goes round, either way: about what two hands can do without letting go)
 // each wheel's rim, about its hub (carsin.py): how big, and how far down its flat bottom is; and where its switch goes, in the car's own frame
-const RIM = { captur: { R: 0.1645, flat: 0.138 }, ecosport: { R: 0.1695 }, juke: { R: 0.1645, flat: 0.128 } };
-export const SWITCH = { captur: [-0.654, 1.004, 0.390], ecosport: [-0.644, 1.012, 0.385], juke: [-0.654, 1.006, 0.390] };
+const RIM = { captur: { R: 0.1645, flat: 0.138 }, ecosport: { R: 0.1695 }, juke: { R: 0.1645, flat: 0.128 }, bmw: { R: 0.166 } };
+export const SWITCH = { captur: [-0.654, 1.004, 0.390], ecosport: [-0.644, 1.012, 0.385], juke: [-0.654, 1.006, 0.390], bmw: [-0.665, 0.985, 0.450] };
 const SW = { w: 0.132, h: 0.094, bw: 0.122, bh: 0.041, y: 0.0225 };
 // a fist round the rim, in the hand model's own frame (worked out from its bones: the line the fingers close round, the middle of it, which way the knuckles point). The left one: the right's its mirror
 const FIST = { left: {}, right: {} }; { const a = new THREE.Vector3(0.105, -0.848, 0.52).normalize(), f = new THREE.Vector3(0, -0.522, -0.851); f.addScaledVector(a, -f.dot(a)).normalize(); for (const [k, m] of [['left', 1], ['right', -1]]) { const F = FIST[k], x = new THREE.Vector3(m, 1, 1); F.at = new THREE.Vector3(0.0096, -0.046, 0.0197).multiply(x); F.a = a.clone().multiply(x); F.f = f.clone().multiply(x); F.n = m > 0 ? new THREE.Vector3().crossVectors(F.a, F.f) : new THREE.Vector3().crossVectors(F.f, F.a); F.inv = new THREE.Matrix4().makeBasis(F.a, F.n, F.f).transpose(); } }
