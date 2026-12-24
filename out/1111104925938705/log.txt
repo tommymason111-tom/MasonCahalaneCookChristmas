@@ -20,3 +20,4 @@ ui3-insets 94s hangry:job:dials job lisa
 ui3-insets 95s   390x844 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
 ui3-insets 97s   375x667 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
 ui3-insets 98s   667x375 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump
+ui3-insets 101s   844x390 tr nh-gps nh-dzb nh-act hud-pause stick btn-sprint btn-grab btn-jump

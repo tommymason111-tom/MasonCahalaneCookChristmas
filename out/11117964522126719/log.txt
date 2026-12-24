@@ -25,3 +25,8 @@ VRP 71s    {"i":7,"text":"SHAKE IT!","secs":3.1,"moved":true}
 VRP 73s    {"i":8,"text":"Pour it into the glass","secs":2.5,"moved":true}
 VRP 74s    {"i":8,"text":"Pick up three coffee beans","secs":0.7,"moved":true}
 VRP 75s    {"i":8,"text":"Float them on the top","secs":0.8,"moved":true}
+VRP 76s    {"i":9,"text":"There you are: an espresso martini!","secs":0.7,"moved":true}
+VRP 80s espressomartini end {"id":"espressomartini","held":true,"full":0.86,"on":["beans"],"lev":[0.86,0.86,0.86],"dead":true,"sips":6}
+VRP 80s frames {"max":96,"over":1,"n":2623}
+VRP 80s PROBLEMS 5 warning sharper: strips could not be checked
+   warning WebGL: INVALID_OPERATION: readPixels: PIXEL_PACK buffer should not be bound
