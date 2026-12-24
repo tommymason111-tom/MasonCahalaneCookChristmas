@@ -1,0 +1,6 @@
+pgC 34s {"game":true,"hooked":true,"d":"1.15","button":false,"npc":["clive"]}
+pgC 40s pic 0_ask
+pgC 40s card ["Who are you playing?","","Clivehere already","Lisa","Nan","Charli","Karen","Paul","Michael","Sophie","Jimmy","Two of us, taking turns","Just knocking about"]
+pgC 42s pic 2_break
+pgC 47s pic 3_theirgo
+pgC 51s pic 4_yourgo
