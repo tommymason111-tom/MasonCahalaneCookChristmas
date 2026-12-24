@@ -1,0 +1,6 @@
+h2-quest 24s old in
+h2-quest 59s new in
+h2-quest 97s park {"old":{"x":0,"z":9.5,"npc":null,"cast":8,"bar":null,"tris":1599258,"calls":394},"new":{"x":0,"z":9.5,"npc":["hettie","len"],"cast":8,"bar":"away","tris":1745404,"calls":418}}
+h2-quest 123s park old moving it on: middle 1.40 mean of quickest 90% 1.43 95th 2.10 99th 2.80 most 6.80 | drawing: middle 3.00 mean of quickest 90% 3.17 95th 4.50 99th 5.60 most 17.10
+h2-quest 123s park new moving it on: middle 1.60 mean of quickest 90% 1.61 95th 2.40 99th 3.10 most 10.60 | drawing: middle 3.10 mean of quickest 90% 3.19 95th 4.50 99th 5.50 most 11.10
+h2-quest 123s no errors

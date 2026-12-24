@@ -1,7 +1,0 @@
-VAN 18s ready true cops true in 10344 ms
-VAN 24s ["OUT",7.5666666666666496,[["getOut","at Wreck.going (xmas/dream/wreck.js:80:327) < at Wreck.update (xmas/dream/wreck.js:39:58) < at Heat.update (xmas/dream/heat.js:26:130) < at Dream.update (xmas/dream/dream.js:57:112) < at frame (xmas/main.js:918:114)"]],["🚨 The police know you've stolen this. You need to ESCAPE! First, go and get the family","🚨 They’ve sent the BIG van! Mind out for it","Want to go faster? Press T for TURBO","⚠️ Your car's taking a beating!","💨 The engine's smoking! It won't take much more","Ten seconds out of their sight and you've lost them","🔥 Your car's on FIRE!","🔥 That's it, your car's had it!","🔥 Your car's had it! Get out and find another one"],"on",null,null,[-79.02194966866514,45.44458357578195],1.5986959164305923,-72.00786671323335]
-VAN 24s FAILED page.evaluate: TypeError: Cannot read properties of null (reading 'C')
-    at Crash.probe (http://localhost:37503/js/xmas/crash.js?v=2680223352:77:53)
-    at Crash.into (http://localhost:37503/js/xmas/crash.js?v=2680223352:95:35)
-    at Driving.into (http://localhost:37503/js/xmas/drive.js?v=634e96f
-VAN 24s PROBLEMS 1 warning sharper: strips could not be checked
