@@ -1,5 +1,0 @@
-rss-old-pc 53s 0 sandybay heap 49 buffers 245 geo/tex/prog 326/247/116 now {"browser":270,"zygote":84,"gpu-process":2513,"utility":181,"renderer":2001} most {"browser":269,"zygote":84,"gpu-process":2528,"utility":180,"renderer":2221} free 2285 of 16087
-rss-old-pc 77s 1 tewkes heap 50 buffers 202 geo/tex/prog 438/244/187 now {"browser":243,"zygote":30,"gpu-process":2122,"utility":98,"renderer":1879} most {"browser":302,"zygote":84,"gpu-process":2529,"utility":188,"renderer":2843} free 2447 of 16087
-rss-old-pc 98s 2 sandybay DIED Error: page.evaluate: Target crashed  most {"browser":308,"zygote":30,"gpu-process":2122,"utility":106,"renderer":2881} free 4219 of 16087
-rss-old-pc 98s FAILED page.evaluate: Target crashed 
-rss-old-pc 98s PROBLEMS 1 CRASH
